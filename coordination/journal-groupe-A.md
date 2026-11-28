@@ -871,6 +871,17 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   aucune route ne la rend avec le registre, l'empreinte et la version de la balance, ni n'accuse réception de
   `evenementTableau`. À prendre avec FE-125 ; à la livraison, confirmer avec A que le registre remplace la saisie de secours de
   FE-080 (lecture seule).
+- → C (28/11, FE-084, `prospera-balance-service`, inventaire de clôture) — **ouverte, non bloquante** (maquette validée le
+  28/11) : (1) aucune route ne relit un inventaire déjà enregistré : le stock final saisi n'est pas rendu au rechargement
+  (`derniereSaisie` dans le canevas `GET …/inventaire`) ; (2) `DOTATIONS_A_REAPPLIQUER` et `PROVISIONS_FISCALES_A_REAPPLIQUER` :
+  aucune route ne rejoue amortissements et provisions après l'inventaire, l'écran renvoie vers l'écran concerné (à confirmer) ;
+  (3) si C le préfère à D : `margeCommerciale` dans l'aperçu `POST …/inventaire/appliquer` (`dryRun`). Détail dans
+  `frontend-stories/FE-084.md`.
+- → D (28/11, FE-084, `prospera-bilan-service`) — **ouverte, non bloquante** : (1) le contrat ne rend aucune marge, seulement
+  `effetResultat` : l'écran la déduit (ou C l'ajoute à l'aperçu, voir ci-dessus) ; (2) le contrôle `COHERENCE_STOCKS` de la
+  liasse ne porte pas l'adresse de l'écran d'inventaire (`/atelier/inventaire`).
+- → B (28/11, FE-084) — **ouverte, non bloquante** : la lignée des versions d'une balance (« nouvelle version, d'origine
+  Inventaire ») n'a ni route de lecture ni écran ; à ranger avec FE-125.
 ## Questions à l'utilisateur ou au PO
 
 - **Parcours réel du dossier de financement (2026-11-21), avec le choix retenu par défaut** (aucune ne bloque l'écriture des fiches) :
