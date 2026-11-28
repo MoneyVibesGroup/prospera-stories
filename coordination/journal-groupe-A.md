@@ -882,6 +882,18 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   liasse ne porte pas l'adresse de l'écran d'inventaire (`/atelier/inventaire`).
 - → B (28/11, FE-084) — **ouverte, non bloquante** : la lignée des versions d'une balance (« nouvelle version, d'origine
   Inventaire ») n'a ni route de lecture ni écran ; à ranger avec FE-125.
+- → C (28/11, FE-116, `prospera-balance-service` routes `fiscal/*`, et paquet fiscal Togo) — **ouverte, non bloquante**
+  (maquette validée le 28/11) : (1) la nature d'activité de la TPU n'est jamais proposée : sans elle `GET /fiscal/tpu` rend
+  409 sans aucun chiffre ; (2) base du minimum forfaitaire : le paquet dit « dernier exercice clos », le moteur lit l'exercice
+  liquidé — **question** : lequel fait foi ? (l'écran suit le moteur) ; (3) aucune route ne garde « j'ai vérifié les
+  exonérations du minimum » ; (4) aucun acompte de TPU proposé, et l'`echeance` des versements de TPU peut-être absente alors
+  que le paquet publie les quatre dates (LPF Art. 57) — à confirmer ; (5) date limite d'une société « à confirmer » dans le
+  paquet (30/04 retenu), aucune pour une entreprise individuelle au réel ; paquet entier `a-valider-par-expert`, loi de
+  finances 2023 seule ; (6) palier de la zone franche en hypothèse (10 ans retenu, source secondaire) ; (7) case H de la liasse
+  vide en zone franche ; (8) aucune trace d'une relecture (le bouton n'écrit rien), si une trace est voulue. Détail dans
+  `frontend-stories/FE-116.md`.
+- ⏳ À A, lot séparé (décision de l'utilisateur, 28/11, FE-116 question 2) : aligner dans le prototype les acomptes de FE-112
+  (612 500 F) et l'ancien onglet FE-051 (1 402 650 F) sur l'impôt du Bilan (160 000 F).
 ## Questions à l'utilisateur ou au PO
 
 - **Parcours réel du dossier de financement (2026-11-21), avec le choix retenu par défaut** (aucune ne bloque l'écriture des fiches) :
