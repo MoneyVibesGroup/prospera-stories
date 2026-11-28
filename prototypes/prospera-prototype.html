@@ -3724,6 +3724,59 @@
   .ob-more .dp-tbl { margin-top: 0; }
   .ob-fold > summary { cursor: pointer; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-fg); margin: 0.5rem 0 0.4rem; }
   [data-ob-root] .dp-lg { white-space: normal; height: auto; min-height: 2.8rem; padding-top: 0.4rem; padding-bottom: 0.4rem; max-width: 100%; }
+  /* ═══ FE-084 · l'inventaire de clôture et la phrase de la persona cahiers (lot 7, paquet 4) ═══ */
+  .iv-phrase { display: flex; gap: 0.6rem 0.8rem; align-items: center; flex-wrap: wrap; padding: 0.7rem 0.9rem; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--hover-surface); font-size: 0.88rem; line-height: 1.45; margin-bottom: 0.9rem; }
+  .iv-phrase svg { flex: none; }
+  .iv-phrase > span { flex: 1 1 16rem; min-width: 0; }
+  .iv-phrase .btn { white-space: normal; height: auto; min-height: 2rem; }
+  [data-iv-root] .iv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem 1rem; }
+  [data-iv-root] .iv-f { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+  [data-iv-root] .iv-f label { font-size: 0.8rem; font-weight: 700; color: var(--muted-fg); }
+  [data-iv-root] .iv-f input { font: inherit; font-size: 1.05rem; font-variant-numeric: tabular-nums; height: 2.8rem; padding: 0 0.7rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: var(--card); color: var(--foreground); min-width: 0; width: 100%; text-align: right; }
+  [data-iv-root] .iv-f input:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+  [data-iv-root] .iv-f small { font-size: 0.76rem; color: var(--muted-fg); line-height: 1.4; }
+  [data-iv-root] .iv-k { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-fg); margin: 0; }
+  [data-iv-root] .iv-k code { font-size: 0.78rem; margin-right: 0.35rem; }
+  [data-iv-root] .iv-effet { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.65rem 0.85rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--hover-surface); font-size: 0.92rem; line-height: 1.45; }
+  [data-iv-root] .iv-effet svg { flex: none; margin-top: 0.15rem; }
+  [data-iv-root] .iv-effet small { display: block; font-size: 0.76rem; color: var(--muted-fg); margin-top: 0.2rem; overflow-wrap: anywhere; }
+  [data-iv-root] .iv-tblwrap { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); overflow: hidden; }
+  [data-iv-root] .iv-tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; table-layout: fixed; }
+  [data-iv-root] .iv-tbl caption { text-align: left; padding: 0.5rem 0.6rem; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-fg); background: var(--card); }
+  [data-iv-root] .iv-tbl th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--border-strong); text-align: left; }
+  [data-iv-root] .iv-tbl td { padding: 0.45rem 0.55rem; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+  [data-iv-root] .iv-tbl th.iv-n, [data-iv-root] .iv-tbl td.iv-n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 6.4rem; }
+  [data-iv-root] .iv-tbl tr.iv-tot td { font-weight: 800; border-top: 2px solid var(--border-strong); border-bottom: 0; background: var(--hover-surface); }
+  [data-iv-root] .iv-tbl td small { display: block; font-size: 0.72rem; color: var(--muted-fg); }
+  [data-iv-root] .iv-tbl td code { font-size: 0.74rem; }
+  [data-iv-root] .iv-up { color: var(--success); font-weight: 700; }
+  [data-iv-root] .iv-down { color: var(--danger); font-weight: 700; }
+  [data-iv-root] .iv-warn { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.82rem; line-height: 1.45; }
+  [data-iv-root] .iv-warn svg { flex: none; margin-top: 0.12rem; }
+  [data-iv-root] .iv-fold > summary { cursor: pointer; font-size: 0.84rem; font-weight: 700; color: var(--link); }
+  [data-iv-root] .iv-fold[open] > summary { margin-bottom: 0.6rem; }
+  [data-iv-root] .iv-autres { display: flex; flex-direction: column; gap: 0.8rem; }
+  [data-iv-root] .iv-autre { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem 0.8rem; align-items: end; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+  [data-iv-root] .iv-autre > b { font-size: 0.84rem; overflow-wrap: anywhere; }
+  [data-iv-root] .iv-autre > b small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--muted-fg); }
+  [data-iv-root] .iv-act { display: flex; gap: 0.5rem 0.9rem; align-items: center; flex-wrap: wrap; }
+  [data-iv-root] .iv-act .hint { font-size: 0.8rem; color: var(--muted-fg); }
+  [data-iv-root] .iv-act .btn { white-space: normal; height: auto; min-height: 2.8rem; padding-top: 0.4rem; padding-bottom: 0.4rem; max-width: 100%; }
+  [data-iv-root] .iv-coh { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); overflow: hidden; }
+  [data-iv-root] .iv-coh .coh-row { grid-template-columns: 1.5rem minmax(0, 1fr) auto; }
+  [data-iv-root] .iv-coh .coh-row .val { display: none; }
+  [data-iv-root] .iv-coh .coh-row .btn { margin-top: 0.5rem; white-space: normal; height: auto; min-height: 2rem; }
+  [data-iv-root] .iv-stat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-iv-root] .iv-stat div { border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.55rem 0.7rem; background: var(--card); font-size: 0.74rem; color: var(--muted-fg); min-width: 0; }
+  [data-iv-root] .iv-stat b { display: block; font-size: 1.1rem; color: var(--foreground); font-variant-numeric: tabular-nums; margin-top: 0.1rem; overflow-wrap: anywhere; }
+  [data-iv-root] .iv-stat div.net { border-color: var(--border-strong); background: var(--hover-surface); }
+  @media (max-width: 40rem) {
+    [data-iv-root] .iv-grid { grid-template-columns: 1fr; }
+    [data-iv-root] .iv-autre { grid-template-columns: 1fr; }
+    [data-iv-root] .iv-stat { grid-template-columns: 1fr; }
+    [data-iv-root] .iv-tbl th.iv-n, [data-iv-root] .iv-tbl td.iv-n { width: 5.2rem; }
+    [data-iv-root] .iv-tbl .iv-hide { display: none; }
+  }
   /* ═══ FE-097 · registre des immobilisations (lot 7, paquet 3) ═══ */
   [data-im-root] .im-tri { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
   [data-im-root] .im-tri div { border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.55rem 0.7rem; background: var(--card); font-size: 0.74rem; color: var(--muted-fg); min-width: 0; }
@@ -6794,6 +6847,10 @@
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
                       Immobilisations <span class="count">Registre</span>
                     </button>
+                    <button class="atl-tab" role="tab" data-atl-tab="inventaire" aria-selected="false" title="FE-084 : l’inventaire de clôture, le stock compté au 31/12 qui rend la marge juste.">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>
+                      Inventaire <span class="count">Stocks</span>
+                    </button>
                     <span class="grow"></span>
                     <span class="badge badge-active"><span class="d"></span>Module actif</span>
                   </div>
@@ -6869,6 +6926,33 @@
                   </div>
 
                   <!-- --- Onglet SOURCES : choisir d'où vient la balance --- -->
+                  <!-- ═════ FE-084 · L'INVENTAIRE DE CLÔTURE, ET LA PHRASE QUI MANQUE À LA PERSONA CAHIERS (lot 7, paquet 4) ═════
+                       Un cahier n'enregistre que des flux : il ne dit pas ce qu'il reste en stock, et la marge commerciale en sort fausse sans que rien ne le signale.
+                       Un geste principal : compter le stock au 31/12 et enregistrer. Le stock de départ est repris des à-nouveaux, la variation et l'effet sur le résultat sont donnés tout faits.
+                       La phrase est dite à trois endroits : l'onglet Cahiers, l'aperçu de la balance des cahiers (Rattachement) et le contrôle COHERENCE_STOCKS de la liasse. -->
+                  <div class="atl-panel atl-body" data-atl-panel="inventaire" hidden>
+                    <div class="dp-wrap" data-iv-root></div>
+                    <div class="dc-note" data-note style="margin-top:0.9rem">
+                      <b>FE-084 · l’inventaire de clôture.</b> Backend <b>livré</b> (le tracker disait « aucune livrée », la fiche réancrée le 15/11 le corrige) : STORY-534 (<code>balance-service</code>, <code>done</code> le 24/09, PR #118) et STORY-535 (<code>bilan-service</code> #136 + <code>balance-service</code> #119, <code>done</code>).
+                      Routes de <code>balance-service</code> (<code>:3007</code>, <code>/api/v1</code>), rôles <code>TENANT_ADMIN</code> et <code>TENANT_USER</code> :
+                      <code>GET /dossiers/{dossierId}/inventaire</code> (<code>CanevasInventaireDto</code> : <code>exercice</code>, <code>dateInventaire</code>, <code>applicable</code>, <code>motif</code>, <code>explication</code>, <code>base</code>, <code>tag</code>, <code>devise</code>, <code>exposant</code>, <code>balanceOuverture</code>, <code>comptes[]</code> avec <code>stockInitialOuverture</code> pré-rempli, <code>comptesNonPrisEnCharge[]</code>) ;
+                      <code>POST /dossiers/{dossierId}/inventaire/appliquer</code> (<b>aperçu par défaut</b> : <code>dryRun=true</code> ; <code>dryRun=false</code> écrit une version de balance d’origine <code>INVENTAIRE</code>, brouillon, 201 ; 200 si le contenu est identique, <code>idempotent: true</code>, ou si rien n’est à écrire, <code>balanceId: null</code>). Corps : <code>lignes[]</code> de <code>compte</code>, <code>stockInitial</code>, <code>stockFinal</code>, <code>valeurActuelle</code> (facultative), 100 lignes au plus.
+                      <br><b>Ce que la réponse rend et que l’écran lit sans rien calculer</b> : par ligne, <code>variation</code> dans la convention de sa famille (<code>SI − SF</code> pour un bien <b>acheté</b>, compte <code>603x</code> ; <code>SF − SI</code> pour un bien <b>produit</b>, compte <code>73</code>), sa <code>formuleVariation</code>, <code>effetResultat</code> (<code>SF − SI</code>, + = le résultat monte : <b>le chiffre affiché, jamais la variation seule</b>), <code>stockInitialEnBalance</code>, <code>ecartOuverture</code> (<code>stock initial saisi − stock initial en balance</code>, montré, jamais corrigé), <code>stockApresInventaire</code> ; <code>ecritures[]</code> avec leur <code>formule</code> ; <code>totalDebit</code> = <code>totalCredit</code> ; <code>avertissements[]</code> (jamais bloquants) : <code>ECART_STOCK_INITIAL</code>, <code>STOCK_EN_BALANCE_NON_INVENTORIE</code>, <code>VARIATION_DEJA_EN_BALANCE</code>, <code>DEPRECIATION_A_DECIDER</code>, <code>DOTATIONS_A_REAPPLIQUER</code>, <code>PROVISIONS_FISCALES_A_REAPPLIQUER</code>, <code>AUCUNE_ECRITURE</code> ; <code>depreciation</code> (<code>appliquee</code> toujours <code>false</code>, <code>ecritureProposee</code> toujours <code>null</code> : les comptes <code>6593</code> et <code>7593</code> ne sont pas packagés).
+                      Montants en unités mineures : l’écran divise par <code>10^exposant</code>.
+                      <br><b>Refus lus à l’écran, en une phrase, jamais le code</b> : 400 <code>EXERCICE_INDETERMINE</code>, <code>LIGNES_INVENTAIRE_INVALIDES</code> (<code>details.refus</code> : <code>COMPTE_EN_DOUBLE</code>, <code>COMPTE_HORS_PLAN_DU_DOSSIER</code>, <code>COMPTE_HORS_STOCKS</code>, <code>FAMILLE_NON_DETERMINABLE</code> pour le <code>38</code>, <code>COMPTE_DE_DEPRECIATION</code> pour le <code>39</code> : l’écran ne propose que les comptes du canevas, ces refus ne devraient pas se voir) ; 404 <code>DOSSIER_INTROUVABLE</code>, <code>BALANCE_INTROUVABLE</code> (aucune balance : rien à inventorier) ; 409 <code>DOSSIER_ARCHIVE</code>, <code>EXERCICE_CLOS</code>, <code>BALANCE_VALIDEE_IMMUABLE</code>, <code>INVENTAIRE_NON_APPLICABLE</code> (<code>details.motif</code>), <code>VERSION_BALANCE_CONCURRENTE</code>, <code>SYSTEME_COMPTABLE_INDETERMINE</code>, <code>REFERENTIEL_UNRESOLVED</code>, <code>REFERENTIEL_NON_HABILITE</code> ; 422 <code>BALANCE_DESEQUILIBREE</code> (donnée corrompue) ; 403 (droits fiscaux). Chacun a sa vue dans le banc d’essai.
+                      <br><b>Non applicable, et dit plutôt que masqué</b> (le canevas rend <code>applicable: false</code> avec <code>motif</code> et <code>explication</code>) : <code>BALANCE_HORS_CAHIERS</code> (la balance vient d’un export, d’une ingestion ou d’une saisie : ses stocks sont déjà dans les soldes, en saisir un les compterait deux fois) et <code>REFERENTIEL_SANS_STOCKS_MARCHANDS</code> (SFD, CIMA : le texte du serveur est repris tel quel).
+                      <br><b>Ce qui vient du référentiel, rien n’est saisi à la main</b> : les comptes proposés, leurs libellés, leur famille et leur compte de variation sortent du plan SYSCOHADA révisé 2.3 (<code>syscohada-revise-2.3.json</code>, table des variations de <code>inventaire.regles.ts</code> : 31, 32, 33 achetés vers 6031, 6032, 6033 ; 34 à 37 produits vers 73 ; 38 sans famille et 39 hors saisie). Les libellés de la marge (<code>TA</code>, <code>RA</code>, <code>RB</code>, <code>XA</code>) sont lus dans le compte de résultat du prototype.
+                      <br><b>Chiffres : aucun n’est écrit à la main.</b> Le script de l’écran lit le Bilan 2025 du prototype et l’<b>asserte</b> : stock au 01/01 = poste <code>BB</code> net 2024 (370 000) ; stock au 31/12 de la démo = <code>BB</code> net 2025 (620 000) ; variation d’un bien acheté = 370 000 − 620 000 = −250 000, effet sur le résultat = +250 000 = poste <code>RB</code> du compte de résultat ; marge commerciale avant = <code>TA</code> + <code>RA</code> = 12 200 000 − 8 100 000 = 4 100 000, après = 4 350 000 = poste <code>XA</code> ; écart d’ouverture = constaté − comptable ; total par famille = somme des lignes ; débit = crédit. Une assertion qui échoue écrit dans la console du navigateur (<code>window.__lot7p4a.verifier()</code>).
+                      <br><b>La phrase</b> (« Vos cahiers ne donnent pas votre stock : comptez-le à la clôture et saisissez-le ici. Sans cela, votre marge est fausse. ») est dite à <b>trois</b> endroits : l’onglet <b>Cahiers</b>, l’aperçu de balance de l’onglet <b>Rattachement</b> (là où l’avertissement « aucune écriture d’inventaire » était déjà posé, sans lien) et le contrôle <code>COHERENCE_STOCKS</code> de la liasse (vue « La phrase sur la liasse » du banc d’essai, avec la même ligne que celle du Bilan, en <b>informatif</b> : il ne rougit pas le drapeau global et n’empêche ni la validation ni le dépôt). La section n’est pas masquée pour un dossier dont la balance vient d’un export : elle <b>s’explique</b>.
+                      <br><b>Exclus, et dits à l’écran</b> : les entrées, sorties, lots, la valorisation CUMP et l’inventaire permanent sont le module <code>stock-service</code> du distributeur. La dépréciation est <b>proposée, jamais pré-cochée ni écrite</b>.
+                      <div class="dp-gap" style="margin-top:0.6rem"><span class="dp-pill">écart</span><span><b>Le contrat ne rend aucune marge.</b> <code>effetResultat</code> est donné, pas la marge commerciale avant et après. L’écran la <b>déduit</b> : avant = <code>TA</code> + <code>RA</code> lus sur le compte de résultat de la balance de base, après = avant + l’effet du compte 31. Valable tant que <code>variationsEnBalance</code> est vide. <b>Porteur : D</b> (<code>bilan-service</code>, lecture du compte de résultat de la balance de base avant inventaire) ; à défaut, C peut ajouter <code>margeCommerciale</code> avant et après à l’aperçu.</span></div>
+                      <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Aucune route ne relit un inventaire déjà enregistré.</b> Le canevas ne pré-remplit que le stock initial (<code>stockInitialOuverture</code>) : à la réouverture, le stock final saisi n’est plus rendu. L’écran garde la saisie de la séance et ne la retrouve pas au rechargement. <b>Porteur : C</b> (<code>balance-service</code> : <code>derniereSaisie</code> dans le canevas, lue sur la balance d’origine <code>INVENTAIRE</code>).</span></div>
+                      <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Le tag « origine INVENTAIRE » et la lignée des versions s’affichent, sans écran de lignée.</b> L’écran dit « nouvelle version, d’origine Inventaire, brouillon » sans numéro (le serveur rend <code>version</code> et <code>etat</code>). La lignée complète est FE-125. <b>Porteur : B</b> (frontend, FE-125).</span></div>
+                      <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Le contrôle <code>COHERENCE_STOCKS</code> n’a pas de lien.</b> <code>bilan-service</code> rend le contrôle et son message, pas l’adresse de l’écran d’inventaire : le bouton « Saisir l’inventaire » est posé par l’écran de la liasse. <b>Porteur : D</b> (un champ <code>action</code> sur le contrôle, ou la convention est écrite et l’écran la porte).</span></div>
+                      <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>La phrase « une balance bâtie dessus » repose sur deux avertissements.</b> <code>DOTATIONS_A_REAPPLIQUER</code> et <code>PROVISIONS_FISCALES_A_REAPPLIQUER</code> disent qu’il faut refaire les amortissements et les provisions : aucune route ne les rejoue en un geste. L’écran propose d’ouvrir l’écran concerné. <b>Porteur : C</b> (rejouer sur la nouvelle base), à confirmer par l’utilisateur.</span></div>
+                    </div>
+                  </div>
+
                   <div class="atl-panel atl-body" data-atl-panel="sources">
                     <div>
                       <h3 class="atl-sectitle">Choisir une source</h3>
@@ -7898,7 +7982,7 @@
                            RÉSULTAT faux, sur une balance parfaitement équilibrée. -->
                       <div class="prof-note warn">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-                        <span><b>Cette balance ne porte aucune écriture d'inventaire.</b> Ni <b>variation de stocks</b>, ni <b>amortissements</b>, ni <b>provisions</b>&nbsp;: elles restent à saisir. Pour un commerçant en achat-revente, <b>la marge est calculée sur les achats et non sur le coût des marchandises vendues</b> — le résultat est donc faux tant que le stock de clôture n'est pas passé. <b>Elle est équilibrée, ce qui ne veut pas dire qu'elle est complète.</b></span>
+                        <span><b>Cette balance ne porte aucune écriture d'inventaire.</b> Ni <b>variation de stocks</b>, ni <b>amortissements</b>, ni <b>provisions</b>&nbsp;: elles restent à saisir. Pour un commerçant en achat-revente, <b>la marge est calculée sur les achats et non sur le coût des marchandises vendues</b> — le résultat est donc faux tant que le stock de clôture n'est pas passé. <b>Elle est équilibrée, ce qui ne veut pas dire qu'elle est complète.</b> <b>Vos cahiers ne donnent pas votre stock :</b> comptez-le à la clôture et saisissez-le. <button class="linklike" type="button" data-iv-goto>Saisir l’inventaire de clôture</button></span>
                       </div>
 
                       <!-- ✅ STORY-421 : le second avertissement de `avertissements[]`. Il cite ses montants (créances et dettes
@@ -11304,6 +11388,7 @@
                          de l'autre. Les séparer en deux onglets de module aurait suggéré deux
                          chemins indépendants, alors que c'est le MÊME dossier, le MÊME exercice
                          et le MÊME ruban de mois. -->
+                    <div class="iv-phrase" data-iv-banner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg><span><b>Vos cahiers ne donnent pas votre stock :</b> comptez-le à la clôture et saisissez-le ici. Sans cela, votre marge est fausse.</span><button class="btn btn-primary btn-sm" type="button" data-iv-goto>Saisir l’inventaire</button></div>
                     <div class="cah-livres" role="tablist" aria-label="Cahier ouvert">
                       <button class="cah-livre" role="tab" aria-selected="true" type="button" data-cah-livre="recettes">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
@@ -27862,6 +27947,394 @@
         if (t) { ev.stopImmediatePropagation(); ouvrir(t.dataset.imId); }
       }, true);
       window.__lot7p3d.bad = BAD0;
+    })();
+    /* ═══ FE-084 · l’inventaire de clôture et la phrase de la persona cahiers (lot 7, paquet 4) ═══
+       Un cahier n’enregistre que des flux : il ne dit pas ce qu’il reste en stock. Sans l’inventaire de clôture, la marge commerciale est fausse.
+       Routes de balance-service (STORY-534, done) : GET /dossiers/{dossierId}/inventaire (le canevas, ou applicable:false avec son motif),
+       POST /dossiers/{dossierId}/inventaire/appliquer (dryRun=true par défaut ; dryRun=false écrit une version de balance d’origine INVENTAIRE).
+       Dossier : Ets Kossi Distribution, exercice 2025. Les comptes et leurs libellés viennent du plan SYSCOHADA révisé 2.3 (script, jamais saisis) ;
+       les montants sont LUS dans le Bilan et le compte de résultat du prototype (BB, TA, RA, RB, XA, XB) et ASSERTÉS : un montant, une seule valeur. */
+    (function () {
+      var root = document.querySelector('[data-iv-root]');
+      if (!root) return;
+      var TODAY = '2026-11-28';
+      var REF = {
+ "referentiel": "syscohada-revise@2.3",
+ "comptes": [
+  {
+   "c": "31",
+   "lib": "Marchandises",
+   "fam": "ACHETES",
+   "cv": "6031",
+   "cvLib": "Variations des stocks de marchandises"
+  },
+  {
+   "c": "32",
+   "lib": "Matières premières et fournitures liées",
+   "fam": "ACHETES",
+   "cv": "6032",
+   "cvLib": "Variations des stocks de matières premières et fournitures liées"
+  },
+  {
+   "c": "33",
+   "lib": "Autres approvisionnements",
+   "fam": "ACHETES",
+   "cv": "6033",
+   "cvLib": "Variations des stocks d'autres approvisionnements"
+  },
+  {
+   "c": "34",
+   "lib": "Produits en cours",
+   "fam": "PRODUITS",
+   "cv": "73",
+   "cvLib": "Variations des stocks de biens et services produits"
+  },
+  {
+   "c": "35",
+   "lib": "Services en cours",
+   "fam": "PRODUITS",
+   "cv": "73",
+   "cvLib": "Variations des stocks de biens et services produits"
+  },
+  {
+   "c": "36",
+   "lib": "Produits finis",
+   "fam": "PRODUITS",
+   "cv": "73",
+   "cvLib": "Variations des stocks de biens et services produits"
+  },
+  {
+   "c": "37",
+   "lib": "Produits intermédiaires et résiduels",
+   "fam": "PRODUITS",
+   "cv": "73",
+   "cvLib": "Variations des stocks de biens et services produits"
+  }
+ ],
+ "depr": {
+  "c": "39",
+  "lib": "Dépréciations des stocks"
+ },
+ "enCours": {
+  "c": "38",
+  "lib": "Stocks en cours de route, en consignation ou en dépôt"
+ }
+};
+      var NB = String.fromCharCode(8239), NBSP = String.fromCharCode(160);
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function ico(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">' + p + '</svg>'; }
+      var IC = { lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>'), ok: ico('<path d="M20 6 9 17l-5-5"/>'), arrow: ico('<path d="M5 12h14M13 6l6 6-6 6"/>') };
+      function nb(i) { var n = Math.round(i), s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NB); return (n < 0 ? '−' : '') + s; }
+      function nbS(i) { return (i > 0 ? '+' : '') + nb(i); }
+      function fr(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+      function num(t) { var neg = /[−-]/.test(t), d = String(t).replace(/\D/g, ''); if (!d) return null; return neg ? -parseInt(d, 10) : parseInt(d, 10); }
+      function virg(x) { return String(x).replace('.', ','); }
+
+      /* ── Les chiffres du dossier : LUS dans le Bilan du prototype, jamais retapés ── */
+      var bil = document.querySelector('.page[data-page="bilan"]');
+      var BAD0 = [];
+      function lire(ref, k) {
+        var rows = bil ? bil.querySelectorAll('tr') : [], i, r, c, n, l;
+        for (i = 0; i < rows.length; i++) {
+          r = rows[i]; c = r.querySelector('td.crs-ref');
+          if (c && (c.firstChild ? c.firstChild.textContent : '').trim() === ref) {
+            n = r.querySelectorAll('td.crs-n');
+            if (n.length > k) { l = r.querySelector('td.crs-lib'); return { v: num(n[k].textContent), lib: l ? l.textContent.replace(/\s*\(.*$/, '').replace(/\s+/g, ' ').trim() : ref }; }
+          }
+        }
+        BAD0.push('poste ' + ref + ' introuvable dans le Bilan du prototype'); return { v: 0, lib: ref };
+      }
+      var P = { TA: lire('TA', 0), RA: lire('RA', 0), RB: lire('RB', 0), XA: lire('XA', 0), XB: lire('XB', 0), BB25: lire('BB', 2), BB24: lire('BB', 3) };
+      function sentenceCase(s) { s = String(s || '').toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); }
+      var LIB = { TA: P.TA.lib, RA: P.RA.lib, RB: P.RB.lib, XA: sentenceCase(P.XA.lib) };
+      var SI_OUV = P.BB24.v, SF_DEMO = P.BB25.v;       /* le stock d’ouverture = le net 2024 du poste BB ; celui de clôture de la démo = le net 2025 */
+      var OUVERT = { '31': SI_OUV };                    /* ce que la balance d’ouverture (les à-nouveaux) porte sur le compte 31 */
+      var VENTES = P.TA.v, ACHATS = -P.RA.v;            /* la balance de base (cahiers) : ventes et achats, sans aucune variation de stocks */
+      var SFD_TEXTE = 'Le référentiel des SFD (sfd-bceao) n’a pas de classe 3 marchande au sens de l’inventaire de clôture : sa classe 3 porte les opérations diverses (titres de placement, débiteurs divers) et son 603 des charges sur titres. Un SFD ne tient pas de cahiers : ses stocks accessoires (3221, 612) ne se saisissent pas ici.';
+      var EXPL = { BALANCE_HORS_CAHIERS: 'La balance de cet exercice vient d’un export, d’une ingestion ou d’une saisie : ses stocks sont déjà dans les soldes. En saisir un ici les compterait deux fois, et la balance resterait équilibrée.', REFERENTIEL_SANS_STOCKS_MARCHANDS: SFD_TEXTE };
+      var REFUS = {
+        VERSION_BALANCE_CONCURRENTE: 'Une autre écriture vient de modifier la balance : rien n’a été enregistré. Réessayez.',
+        EXERCICE_CLOS: 'Cet exercice est clos : l’inventaire ne peut plus y être saisi.',
+        BALANCE_VALIDEE_IMMUABLE: 'La balance de cet exercice est déjà validée : y ajouter un inventaire ferait diverger la balance de la liasse.',
+        reseau: 'Le service ne répond pas. Rien n’a été enregistré : réessayez dans un instant.'
+      };
+      var AVERT = {
+        VARIATION_DEJA_EN_BALANCE: 'La balance porte déjà une variation de stocks sur le compte 6031 : l’inventaire s’y ajouterait. Vérifiez qu’elle n’est pas comptée deux fois.',
+        STOCK_EN_BALANCE_NON_INVENTORIE: 'La balance porte un stock sur le compte 32 que vous n’avez pas repris ici : il restera tel quel.'
+      };
+
+      var S = { mode: 'saisie', ouverture: true, bati: 'aucune', extra: 'aucun', err: 'aucun', l: {}, depOuvert: false, autresOuvert: false, applied: null, notice: null, erreur: null, bad: [] };
+      function depart() {
+        S.l = {}; REF.comptes.forEach(function (r) { S.l[r.c] = { si: S.ouverture ? (OUVERT[r.c] || 0) : null, sf: null, va: null }; });
+        S.l['31'].sf = SF_DEMO;
+      }
+      depart();
+      function estDepart() {
+        var e = S.l['31'];
+        return S.ouverture && S.extra === 'aucun' && e.si === SI_OUV && e.sf === SF_DEMO && e.va == null && !REF.comptes.some(function (r) { return r.c !== '31' && S.l[r.c].sf != null; });
+      }
+
+      /* ── Le calcul : ce que le serveur rend (variation, effet, écritures, avertissements) ── */
+      function calc() {
+        var L = [], E = [], A = [], td = 0, tc = 0, effet = 0, fam = { ACHETES: 0, PRODUITS: 0 }, dep = 0;
+        REF.comptes.forEach(function (r) {
+          var e = S.l[r.c]; if (!e) return;
+          if (r.c !== '31' && e.si == null && e.sf == null) return;
+          var si = e.si || 0, sf = e.sf || 0, enB = S.ouverture ? (OUVERT[r.c] || 0) : 0;
+          var v = r.fam === 'ACHETES' ? si - sf : sf - si;
+          var d = { statut: 'NON_EVALUEE', montant: null };
+          if (e.va != null) { if (e.va < sf) { d = { statut: 'A_DECIDER', montant: sf - e.va }; dep += sf - e.va; } else d = { statut: 'AUCUNE', montant: null }; }
+          L.push({ c: r.c, lib: r.lib, fam: r.fam, cv: r.cv, cvLib: r.cvLib, si: si, sf: sf, va: e.va, variation: v, effet: sf - si, enBalance: enB, ecart: si - enB, apres: enB - si + sf, dep: d,
+            formule: r.fam === 'ACHETES' ? 'stock initial − stock final = ' + nb(si) + ' − ' + nb(sf) + ' = ' + nb(v) : 'stock final − stock initial = ' + nb(sf) + ' − ' + nb(si) + ' = ' + nb(v) });
+          fam[r.fam] += v; effet += sf - si;
+          if (si > 0) { E.push({ c: r.cv, lib: r.cvLib, sens: 'D', m: si, f: 'annulation du stock initial du compte ' + r.c }); E.push({ c: r.c, lib: r.lib, sens: 'C', m: si, f: 'annulation du stock initial' }); td += si; tc += si; }
+          if (sf > 0) { E.push({ c: r.c, lib: r.lib, sens: 'D', m: sf, f: 'constatation du stock final du compte ' + r.c }); E.push({ c: r.cv, lib: r.cvLib, sens: 'C', m: sf, f: 'constatation du stock final' }); td += sf; tc += sf; }
+        });
+        var l31 = null; L.forEach(function (x) { if (x.c === '31') l31 = x; });
+        var ef31 = l31 ? l31.effet : 0, avant = VENTES - ACHATS, apres = avant + ef31;
+        if (td === 0 && tc === 0) A.push('AUCUNE_ECRITURE');
+        if (L.some(function (x) { return x.ecart !== 0; })) A.push('ECART_STOCK_INITIAL');
+        if (dep > 0) A.push('DEPRECIATION_A_DECIDER');
+        if (S.bati !== 'aucune') A.push('DOTATIONS_A_REAPPLIQUER');
+        if (S.bati === 'dotprov') A.push('PROVISIONS_FISCALES_A_REAPPLIQUER');
+        if (S.extra !== 'aucun') A.push(S.extra);
+        return { L: L, E: E, A: A, td: td, tc: tc, effet: effet, fam: fam, dep: dep, avant: avant, apres: apres, ef31: ef31 };
+      }
+
+      /* ── Les assertions métier : écarts = constaté − comptable ; totaux par famille = somme des lignes ; un montant, une valeur ── */
+      function verifier(C, aLaDemo) {
+        var b = BAD0.slice(), s;
+        s = 0; C.L.forEach(function (x) { s += x.effet; }); if (s !== C.effet) b.push('effet total ≠ somme des effets des lignes');
+        ['ACHETES', 'PRODUITS'].forEach(function (f) { s = 0; C.L.forEach(function (x) { if (x.fam === f) s += x.variation; }); if (s !== C.fam[f]) b.push('total ' + f + ' ≠ somme de ses lignes'); });
+        C.L.forEach(function (x) {
+          if (x.variation !== (x.fam === 'ACHETES' ? x.si - x.sf : x.sf - x.si)) b.push(x.c + ' : variation hors convention de sa famille');
+          if (x.effet !== x.sf - x.si) b.push(x.c + ' : effet ≠ stock final − stock initial');
+          if (x.ecart !== x.si - x.enBalance) b.push(x.c + ' : écart ≠ constaté − comptable');
+          if (x.apres !== x.enBalance - x.si + x.sf) b.push(x.c + ' : stock après inventaire');
+        });
+        if (C.td !== C.tc) b.push('écritures déséquilibrées : débit ' + C.td + ' ≠ crédit ' + C.tc);
+        if (C.apres - C.avant !== C.ef31) b.push('marge après − avant ≠ effet du compte 31');
+        if (aLaDemo) {
+          if (C.apres !== P.XA.v) b.push('marge après (' + C.apres + ') ≠ marge commerciale XA du compte de résultat (' + P.XA.v + ')');
+          if (P.TA.v + P.RA.v + P.RB.v !== P.XA.v) b.push('TA + RA + RB ≠ XA dans le compte de résultat du prototype');
+          if (P.RB.v !== C.ef31) b.push('RB publié (' + P.RB.v + ') ≠ effet de l’inventaire (' + C.ef31 + ')');
+          var l = C.L[0]; if (!l || l.apres !== P.BB25.v) b.push('stock après inventaire ≠ BB net 2025 du Bilan');
+        }
+        return b;
+      }
+
+      /* ── Les morceaux d’écran ── */
+      function cartouche(nom, sous) {
+        return '<div class="prj-cart"><span class="prj-cart-n"><b>' + esc(nom) + '</b><small>' + esc(sous) + '</small></span>' +
+          '<span class="prj-cart-m"><i>Exercice</i><b>2025</b><em>du ' + fr('2025-01-01') + ' au ' + fr('2025-12-31') + ' · ouvert</em></span>' +
+          '<span class="prj-cart-m"><i>Unité</i><b>franc CFA (XOF)</b><em>montants en francs</em></span>' +
+          '<span class="prj-cart-m"><i>Édité le</i><b>' + fr(TODAY) + '</b><em>date posée par l’écran<span data-note> · la réponse du serveur n’en porte aucune</span></em></span></div>';
+      }
+      var KOSSI = ['Ets Kossi Distribution', 'NIF 1000745307 · RCCM TG-LOM-2019-A-1204 · Système normal'];
+      function entete(sub, autre) {
+        var c = autre ? cartouche('Dossier de démonstration', 'un autre dossier, pour montrer ce cas') : cartouche(KOSSI[0], KOSSI[1]);
+        return '<div class="dp-head"><div><h3>Inventaire de clôture</h3>' + (sub ? '<p>' + sub + '</p>' : '') + '</div></div>' + c;
+      }
+      var PHRASE = 'Vos cahiers ne donnent pas votre stock : comptez-le à la clôture et saisissez-le ici. Sans cela, votre marge est fausse.';
+      function bandeau() {
+        var h = '';
+        if (S.notice) h += '<div class="dp-card ok"><p class="dp-sub" style="color:var(--foreground)">' + IC.ok + ' ' + S.notice + '</p></div>';
+        if (S.erreur) h += '<div class="dp-card ko"><p class="dp-sub" style="color:var(--foreground)">' + IC.warn + ' ' + esc(S.erreur) + '</p></div>';
+        return h;
+      }
+      function champ(c, k, lab, aide, val) {
+        return '<div class="iv-f"><label for="iv-' + c + '-' + k + '">' + lab + '</label><input id="iv-' + c + '-' + k + '" type="text" inputmode="numeric" autocomplete="off" data-iv-c="' + c + '" data-iv-k="' + k + '" value="' + (val == null ? '' : nb(val)) + '" placeholder="0">' + (aide ? '<small>' + aide + '</small>' : '') + '</div>';
+      }
+      function libCompte(c) { var r = REF.comptes.filter(function (x) { return x.c === c; })[0]; return r ? r.lib : c; }
+      function avertTexte(code, C) {
+        switch (code) {
+          case 'ECART_STOCK_INITIAL':
+            var e = C.L.filter(function (x) { return x.ecart !== 0; })[0];
+            return '<b>Le stock de départ (' + nb(e.si) + ') n’est pas celui de la balance (' + nb(e.enBalance) + ').</b> L’écart de ' + nb(e.ecart) + ' reste visible au bilan : Prospera le montre et ne le corrige pas. ' + (S.ouverture ? '' : '<button class="dp-link" type="button" data-iv-act="aller-aux">Reprendre mes à-nouveaux</button>');
+          case 'DEPRECIATION_A_DECIDER': return '<b>Votre stock vaut moins que prévu : une dépréciation de ' + nb(C.dep) + '&nbsp;F est possible.</b> Prospera ne l’écrit pas, c’est à vous d’en décider.';
+          case 'DOTATIONS_A_REAPPLIQUER': return '<b>Vos amortissements ont été calculés sur l’ancienne balance.</b> Refaites-les après l’inventaire. <button class="dp-link" type="button" data-iv-act="aller-immo">Ouvrir les immobilisations</button>';
+          case 'PROVISIONS_FISCALES_A_REAPPLIQUER': return '<b>Vos provisions fiscales ont été calculées sur l’ancienne balance.</b> Refaites-les aussi. <button class="dp-link" type="button" data-iv-act="aller-fiscal">Ouvrir les impôts et taxes</button>';
+          case 'AUCUNE_ECRITURE': return '<b>Stock de départ et de clôture à zéro : il n’y a rien à enregistrer.</b>';
+          default: return esc(AVERT[code] || code);
+        }
+      }
+      function effetPhrase(e) {
+        if (e > 0) return 'Votre stock a augmenté de <b>' + nb(e) + '&nbsp;F</b> : votre résultat monte d’autant.';
+        if (e < 0) return 'Votre stock a baissé de <b>' + nb(-e) + '&nbsp;F</b> : votre résultat baisse d’autant.';
+        return 'Votre stock n’a pas changé : votre résultat ne bouge pas.';
+      }
+      function tuiles(C) {
+        return '<div class="iv-stat"><div>Marge commerciale avant<b>' + nb(C.avant) + '&nbsp;F</b></div><div class="net">Marge commerciale après<b>' + nb(C.apres) + '&nbsp;F</b></div><div>Effet sur votre résultat<b>' + nbS(C.effet) + '&nbsp;F</b></div></div>';
+      }
+      function tableMarge(C) {
+        return '<div class="iv-tblwrap"><table class="iv-tbl"><caption>Votre marge commerciale, avant et après l’inventaire</caption><thead><tr><th>Ligne</th><th class="iv-n">Avant</th><th class="iv-n">Après</th></tr></thead><tbody>' +
+          '<tr><td>' + esc(LIB.TA) + ' <code>TA</code></td><td class="iv-n">' + nb(VENTES) + '</td><td class="iv-n">' + nb(VENTES) + '</td></tr>' +
+          '<tr><td>' + esc(LIB.RA) + ' <code>RA</code></td><td class="iv-n">' + nb(-ACHATS) + '</td><td class="iv-n">' + nb(-ACHATS) + '</td></tr>' +
+          '<tr><td>' + esc(LIB.RB) + ' <code>RB</code></td><td class="iv-n">0</td><td class="iv-n">' + nb(C.ef31) + '</td></tr>' +
+          '<tr class="iv-tot"><td>' + esc(LIB.XA) + ' <code>XA</code></td><td class="iv-n">' + nb(C.avant) + '</td><td class="iv-n">' + nb(C.apres) + '</td></tr></tbody></table></div>';
+      }
+      function tableEcritures(C) {
+        var h = '<div class="iv-tblwrap"><table class="iv-tbl"><caption>Les écritures que Prospera passera (' + esc(REF.referentiel) + ')</caption><thead><tr><th>Compte</th><th class="iv-n">Débit</th><th class="iv-n">Crédit</th></tr></thead><tbody>';
+        C.E.forEach(function (e) { h += '<tr><td><code>' + e.c + '</code> ' + esc(e.lib) + '<small>' + esc(e.f) + '</small></td><td class="iv-n">' + (e.sens === 'D' ? nb(e.m) : '') + '</td><td class="iv-n">' + (e.sens === 'C' ? nb(e.m) : '') + '</td></tr>'; });
+        h += '<tr class="iv-tot"><td>Total</td><td class="iv-n">' + nb(C.td) + '</td><td class="iv-n">' + nb(C.tc) + '</td></tr></tbody></table></div>';
+        C.L.forEach(function (x) { h += '<p class="dp-sub" style="margin-top:0.4rem"><code>' + x.cv + '</code> · ' + esc(x.cvLib) + ' : ' + x.formule + ' <span data-note>(convention des biens ' + (x.fam === 'ACHETES' ? 'achetés' : 'produits') + ')</span></p>'; });
+        return h;
+      }
+      function peutEnregistrer() { var e = S.l['31']; return e.sf != null && (S.ouverture || e.si != null); }
+      function live() {
+        var C = calc(), h = '', ok = peutEnregistrer(), l = C.L[0];
+        h += '<div class="iv-effet">' + IC.info + '<span>' + effetPhrase(C.effet) + (l ? '<small><code>' + l.cv + '</code> · ' + esc(l.cvLib) + ' : ' + l.formule + '</small>' : '') + '</span></div>';
+        h += tuiles(C);
+        C.A.forEach(function (a) { h += '<div class="iv-warn">' + IC.warn + '<span>' + avertTexte(a, C) + '</span></div>'; });
+        h += '<details class="iv-fold"><summary>Voir le détail de la marge et les écritures</summary><div style="display:flex;flex-direction:column;gap:0.7rem">' + tableMarge(C) + tableEcritures(C) + '</div></details>';
+        h += '<div class="iv-act"><button class="btn btn-primary dp-lg" type="button" data-iv-act="appliquer"' + (ok ? '' : ' disabled') + '>Enregistrer mon inventaire</button><span class="hint">' + (ok ? 'Aperçu : rien n’est écrit tant que vous n’avez pas enregistré.' : (S.l['31'].sf == null ? 'Saisissez le stock au ' + fr('2025-12-31') + ' pour continuer.' : 'Saisissez le stock au ' + fr('2025-01-01') + ' pour continuer.')) + '</span></div>';
+        return h;
+      }
+      function formAutres() {
+        var h = '<details class="iv-fold"' + (S.autresOuvert ? ' open' : '') + ' data-iv-fold="autres"><summary>J’ai d’autres stocks (matières, produits en cours, produits finis)</summary><div class="iv-autres">';
+        REF.comptes.forEach(function (r) {
+          if (r.c === '31') return; var e = S.l[r.c];
+          h += '<div class="iv-autre"><b><code>' + r.c + '</code> ' + esc(r.lib) + '<small>' + (r.fam === 'ACHETES' ? 'bien acheté' : 'bien produit') + ' · variation au compte ' + r.cv + '</small></b>' +
+            champ(r.c, 'si', 'Au ' + fr('2025-01-01'), '', e.si) + champ(r.c, 'sf', 'Au ' + fr('2025-12-31'), '', e.sf) + '</div>';
+        });
+        return h + '</div></details>';
+      }
+      function formDep() {
+        var e = S.l['31'];
+        return '<details class="iv-fold"' + (S.depOuvert ? ' open' : '') + ' data-iv-fold="dep"><summary>Une partie de mes marchandises est abîmée ou invendable</summary><div style="max-width:24rem">' +
+          champ('31', 'va', 'Ce que vaut vraiment le stock au ' + fr('2025-12-31'), 'Facultatif. Si c’est moins que le stock compté, Prospera vous propose le montant de la dépréciation, sans l’écrire.', e.va) + '</div></details>';
+      }
+      function vueSaisie() {
+        var e = S.l['31'];
+        var aideSi = S.ouverture ? 'Repris de vos à-nouveaux : rien à saisir.' : 'Vos à-nouveaux ne sont pas repris : saisissez ce que vous aviez en stock. <button class="dp-link" type="button" data-iv-act="aller-aux">Reprendre mes à-nouveaux</button>';
+        return entete(PHRASE) + bandeau() +
+          '<div class="dp-card"><p class="iv-k"><code>31</code>' + esc(libCompte('31')) + '</p><div class="iv-grid">' +
+          champ('31', 'si', 'Stock au ' + fr('2025-01-01'), aideSi, e.si) +
+          champ('31', 'sf', 'Stock au ' + fr('2025-12-31'), 'Ce que vous avez compté en rayon et en réserve, au prix où vous l’avez acheté.', e.sf) + '</div>' +
+          formDep() + formAutres() + '</div>' +
+          '<div class="dp-card" data-iv-live>' + live() + '</div>' +
+          '<p class="dp-sub">Les entrées, les sorties et la valeur de chaque article, c’est le module Stocks du distributeur : il n’est pas ici.</p>';
+      }
+      function vueApplique() {
+        var C = S.applied.C;
+        var h = entete('Votre inventaire est dans la balance.');
+        h += '<div class="dp-card ok"><p class="dp-big">' + IC.ok + ' Inventaire enregistré. Votre marge commerciale est maintenant de ' + nb(C.apres) + '&nbsp;F.</p><p class="dp-sub" style="color:var(--foreground)">Elle était de ' + nb(C.avant) + '&nbsp;F : la différence est votre variation de stocks. Une nouvelle version de la balance a été créée, d’origine « Inventaire » (brouillon).</p></div>';
+        h += bandeau() + tuiles(C);
+        C.A.forEach(function (a) { if (a !== 'AUCUNE_ECRITURE') h += '<div class="iv-warn">' + IC.warn + '<span>' + avertTexte(a, C) + '</span></div>'; });
+        h += '<div class="dp-card"><p class="dp-big">Étape suivante : contrôler votre bilan</p><p class="dp-sub">Le stock et la marge y sont maintenant ceux de votre inventaire.</p><div class="dp-go"><button class="btn btn-primary" type="button" data-iv-act="aller-bilan">Ouvrir le bilan ' + IC.arrow + '</button><button class="dp-link" type="button" data-iv-act="modifier">Modifier mon inventaire</button></div></div>';
+        h += '<details class="iv-fold"><summary>Voir le détail de la marge et les écritures</summary><div style="display:flex;flex-direction:column;gap:0.7rem">' + tableMarge(C) + tableEcritures(C) + '</div></details>';
+        return h;
+      }
+      function vueNonApplicable(motif) {
+        var titre = motif === 'BALANCE_HORS_CAHIERS' ? 'Rien à saisir ici : vos stocks sont déjà dans vos soldes.' : 'L’inventaire de clôture ne s’applique pas à ce référentiel.';
+        var bouton = motif === 'BALANCE_HORS_CAHIERS' ? '<button class="btn btn-ghost" type="button" data-iv-act="aller-balances">Voir les balances ' + IC.arrow + '</button>' : '';
+        return entete('Cet écran reste ouvert pour vous dire pourquoi il n’y a rien à faire.', true) +
+          '<div class="dp-card"><p class="dp-big">' + IC.info + ' ' + titre + '</p><p class="dp-sub">' + esc(EXPL[motif]) + '</p>' + (bouton ? '<div class="dp-go">' + bouton + '</div>' : '') + '</div>';
+      }
+      function vueLiasse() {
+        var pct = virg(Math.round(ACHATS / P.XB.v * 1000) / 10);
+        return entete('Voici où cette même phrase vous attend : dans le bilan, sur les contrôles de cohérence.') +
+          '<div class="iv-coh"><div class="coh-row warn"><span class="ic">!</span><span class="t"><b><code>COHERENCE_STOCKS</code> — Achats de biens stockables sans stock ni variation de stocks</b>' +
+          '<p>Achats stockables <code>RA</code> + <code>RC</code> = ' + nb(ACHATS) + ', soit ' + pct + '&nbsp;% du chiffre d’affaires, sans aucun stock ni variation de stocks. <b>' + PHRASE + '</b></p>' +
+          '<button class="btn btn-primary btn-sm" type="button" data-iv-act="saisie">Saisir l’inventaire ' + IC.arrow + '</button></span><span class="coh-cat inf">Informatif</span></div></div>' +
+          '<p class="dp-sub">Ce contrôle prévient, il ne bloque rien : ni la validation, ni le dépôt de la liasse.</p>';
+      }
+      function vueMessage(titre, sous, bouton) {
+        return entete('') + '<div class="dp-card' + (bouton && bouton.ko ? ' ko' : '') + '"><p class="dp-big">' + titre + '</p>' + (sous ? '<p class="dp-sub">' + sous + '</p>' : '') + (bouton ? '<div class="dp-go"><button class="btn ' + (bouton.p ? 'btn-primary' : 'btn-ghost') + '" type="button" data-iv-act="' + bouton.a + '">' + bouton.t + '</button></div>' : '') + '</div>';
+      }
+      function banc() {
+        var o = function (v, l, cur) { return '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + l + '</option>'; };
+        return '<div class="dp-rig" data-note><b>Banc d’essai (FE-084).</b> <label>Vue <select data-iv-rig="mode">' +
+          o('saisie', 'Saisie de l’inventaire', S.mode) + o('applique', 'Inventaire enregistré', S.mode) + o('liasse', 'La phrase sur la liasse (COHERENCE_STOCKS)', S.mode) +
+          o('hors', 'Balance venue d’un export (non applicable)', S.mode) + o('sfd', 'Référentiel SFD (non applicable)', S.mode) + o('sansbal', 'Aucune balance sur l’exercice', S.mode) +
+          o('valide', 'Balance déjà validée', S.mode) + o('clos', 'Exercice clos', S.mode) + o('archive', 'Dossier archivé', S.mode) +
+          o('chargement', 'Chargement', S.mode) + o('indispo', 'Service indisponible', S.mode) + o('acces', 'Accès refusé', S.mode) + '</select></label>' +
+          '<label>À-nouveaux <select data-iv-rig="ouverture">' + o('oui', 'Repris', S.ouverture ? 'oui' : 'non') + o('non', 'Pas repris', S.ouverture ? 'oui' : 'non') + '</select></label>' +
+          '<label>Déjà bâti sur cette balance <select data-iv-rig="bati">' + o('aucune', 'Rien', S.bati) + o('dot', 'Des amortissements', S.bati) + o('dotprov', 'Amortissements et provisions', S.bati) + '</select></label>' +
+          '<label>Autre avertissement <select data-iv-rig="extra">' + o('aucun', 'Aucun', S.extra) + o('VARIATION_DEJA_EN_BALANCE', 'Variation déjà en balance', S.extra) + o('STOCK_EN_BALANCE_NON_INVENTORIE', 'Stock en balance non repris', S.extra) + '</select></label>' +
+          '<label>Prochain envoi <select data-iv-rig="err">' + o('aucun', 'Accepté', S.err) + o('VERSION_BALANCE_CONCURRENTE', 'Refusé : version prise', S.err) + o('EXERCICE_CLOS', 'Refusé : exercice clos', S.err) + o('BALANCE_VALIDEE_IMMUABLE', 'Refusé : balance validée', S.err) + o('reseau', 'Service indisponible', S.err) + '</select></label>' +
+          '<button class="dp-link" type="button" data-iv-act="reset">Remettre l’écran de départ</button></div>';
+      }
+      function vue() {
+        var m = S.mode, h;
+        if (m === 'chargement') h = entete('') + '<div class="dp-card"><p class="dp-big"><span class="dp-spin"></span> Lecture de l’inventaire…</p></div>';
+        else if (m === 'indispo') h = vueMessage('Le service ne répond pas.', 'Rien n’a été perdu : réessayez dans un instant.', { a: 'retry', t: 'Réessayer', p: true, ko: true });
+        else if (m === 'acces') h = vueMessage(IC.lock + ' Vous n’avez pas le droit d’ouvrir l’inventaire de ce dossier.', 'Demandez l’accès à l’administrateur du cabinet.', null);
+        else if (m === 'hors') h = vueNonApplicable('BALANCE_HORS_CAHIERS');
+        else if (m === 'sfd') h = vueNonApplicable('REFERENTIEL_SANS_STOCKS_MARCHANDS');
+        else if (m === 'sansbal') h = vueMessage('Il n’y a encore aucune balance sur l’exercice 2025 : rien à inventorier.', 'L’inventaire s’ajoute à la balance que vos cahiers produisent. Commencez par eux.', { a: 'aller-cahiers', t: 'Ouvrir les cahiers ' + IC.arrow, p: true });
+        else if (m === 'valide') h = vueMessage(IC.lock + ' La balance de cet exercice est validée : l’inventaire ne s’y ajoute plus.', 'L’y ajouter ferait diverger la balance de la liasse.', null);
+        else if (m === 'clos') h = vueMessage(IC.lock + ' Cet exercice est clos : l’inventaire ne se saisit plus.', '', null);
+        else if (m === 'archive') h = vueMessage(IC.lock + ' Ce dossier est archivé : l’inventaire ne se saisit plus.', '', null);
+        else if (m === 'liasse') h = vueLiasse();
+        else if (m === 'applique' && S.applied) h = vueApplique();
+        else h = vueSaisie();
+        return h + banc();
+      }
+      function rendre() {
+        var y = window.scrollY;
+        root.innerHTML = vue();
+        S.bad = verifier(calc(), estDepart());
+        if (S.bad.length && window.console) console.error('FE-084 · assertions :', S.bad);
+        window.scrollTo(0, y);
+      }
+      window.__lot7p4a = { etat: function () { return S; }, calc: calc, verifier: function () { return verifier(calc(), estDepart()); }, bilan: P };
+
+      /* ── Le serveur simulé : refus, puis effet ── */
+      function appliquer() {
+        S.erreur = null; S.notice = null;
+        if (S.err !== 'aucun') { S.erreur = REFUS[S.err] || REFUS.reseau; return rendre(); }
+        var C = calc();
+        if (C.A.indexOf('AUCUNE_ECRITURE') >= 0) { S.notice = '<b>Rien à enregistrer.</b> Aucun stock, donc aucune écriture.'; return rendre(); }
+        var snap = JSON.stringify(C.E);
+        if (S.applied && S.applied.snap === snap) { S.notice = '<b>Rien n’a changé :</b> cet inventaire est déjà enregistré.'; S.mode = 'applique'; return rendre(); }
+        S.applied = { C: C, snap: snap }; S.mode = 'applique';
+        rendre();
+        notify('success', 'Inventaire enregistré', 'Votre marge commerciale passe de ' + nb(C.avant) + ' F à ' + nb(C.apres) + ' F.');
+      }
+      function aller(tab) { var t = document.querySelector('.atl-tab[data-atl-tab="' + tab + '"]'); if (t) t.click(); }
+      function allerBilan() { var n = document.querySelector('.nav-item[data-page="bilan"]'); if (n) n.click(); }
+
+      /* ── Les gestes ── */
+      root.addEventListener('click', function (ev) {
+        var t = ev.target.closest ? ev.target.closest('button') : null; if (!t || !root.contains(t)) return;
+        switch (t.dataset.ivAct) {
+          case 'appliquer': return appliquer();
+          case 'modifier': S.mode = 'saisie'; S.notice = null; S.erreur = null; return rendre();
+          case 'saisie': S.mode = 'saisie'; return rendre();
+          case 'retry': S.mode = 'saisie'; return rendre();
+          case 'reset': S.mode = 'saisie'; S.ouverture = true; S.bati = 'aucune'; S.extra = 'aucun'; S.err = 'aucun'; S.applied = null; S.notice = null; S.erreur = null; S.depOuvert = false; S.autresOuvert = false; depart(); return rendre();
+          case 'aller-aux': return aller('reprise');
+          case 'aller-immo': return aller('immobilisations');
+          case 'aller-fiscal': return aller('fiscal');
+          case 'aller-cahiers': return aller('cahiers');
+          case 'aller-balances': return aller('balances');
+          case 'aller-bilan': return allerBilan();
+        }
+      });
+      root.addEventListener('input', function (ev) {
+        var t = ev.target, c = t.dataset && t.dataset.ivC; if (!c) return;
+        var v = t.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '');
+        if (v.length > 13) v = v.slice(0, 13);
+        t.value = v ? v.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP) : '';
+        S.l[c][t.dataset.ivK] = v === '' ? null : parseInt(v, 10);
+        var z = root.querySelector('[data-iv-live]'); if (z) z.innerHTML = live();
+        S.bad = verifier(calc(), false); if (S.bad.length && window.console) console.error('FE-084 · assertions :', S.bad);
+      });
+      root.addEventListener('change', function (ev) {
+        var t = ev.target, k = t.dataset && t.dataset.ivRig; if (!k) return;
+        if (k === 'mode') { S.mode = t.value; S.notice = null; S.erreur = null; if (t.value === 'applique' && !S.applied) { var C = calc(); S.applied = { C: C, snap: JSON.stringify(C.E) }; } return rendre(); }
+        if (k === 'ouverture') { S.ouverture = t.value === 'oui'; depart(); return rendre(); }
+        if (k === 'bati') { S.bati = t.value; return rendre(); }
+        if (k === 'extra') { S.extra = t.value; return rendre(); }
+        if (k === 'err') { S.err = t.value; return; }
+      });
+      root.addEventListener('toggle', function (ev) { var d = ev.target && ev.target.dataset && ev.target.dataset.ivFold; if (d === 'dep') S.depOuvert = ev.target.open; if (d === 'autres') S.autresOuvert = ev.target.open; }, true);
+      document.addEventListener('click', function (ev) {
+        var g = ev.target.closest ? ev.target.closest('[data-iv-goto]') : null; if (!g) return;
+        aller('inventaire');
+      });
+      rendre();
     })();
   })();
 </script>
