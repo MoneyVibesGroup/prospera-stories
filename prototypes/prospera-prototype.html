@@ -4605,6 +4605,133 @@
     [data-mis-root] .mis-kv { grid-template-columns: minmax(0, 1fr); }
     [data-mis-root] .mis-pick { grid-template-columns: auto minmax(0, 1fr); }
   }
+  /* ═══ Lot 8 · FE-145 : la paie du mois d'un client (styles dérivés de FE-144, préfixe pai-) ═══ */
+  .jr-acte.t-mission .dot { background: #0d9488; }
+  [data-pai-root] { display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.88rem; min-width: 0; }
+  [data-pai-root] * { min-width: 0; }
+  [data-pai-root] svg { flex: none; }
+  [data-pai-root] .pai-card { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.8rem 0.95rem; }
+  [data-pai-root] .pai-head { display: flex; gap: 0.6rem 1.2rem; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+  [data-pai-root] .pai-head h3 { margin: 0; font-size: 1.05rem; }
+  [data-pai-root] .pai-head .sub { font-size: 0.8rem; color: var(--muted-fg); margin-top: 0.25rem; }
+  [data-pai-root] .btn { white-space: normal; height: auto; min-height: 2.4rem; padding-top: 0.3rem; padding-bottom: 0.3rem; max-width: 100%; text-align: left; justify-content: center; }
+  [data-pai-root] .btn.btn-sm { min-height: 2.2rem; }
+  [data-pai-root] .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  [data-pai-root] .pai-next { display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid var(--border-strong); border-radius: 0.7rem; background: var(--hover-surface); padding: 0.75rem 0.9rem; }
+  [data-pai-root] .pai-next > b { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); }
+  [data-pai-root] .pai-todo { display: flex; gap: 0.5rem 0.8rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  [data-pai-root] .pai-todo > span { flex: 1 1 15rem; line-height: 1.45; font-size: 0.92rem; }
+  [data-pai-root] .pai-todo.late > span { color: var(--danger); font-weight: 600; }
+  [data-pai-root] .pai-acts { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+  [data-pai-root] .pai-steps { display: flex; gap: 0.25rem; align-items: center; flex-wrap: wrap; font-size: 0.72rem; color: var(--muted-fg); }
+  [data-pai-root] .pai-steps i { font-style: normal; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid var(--border); }
+  [data-pai-root] .pai-steps i.fait { background: var(--success-soft); color: var(--success); border-color: transparent; }
+  [data-pai-root] .pai-steps i.cour { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 700; }
+  [data-pai-root] .pai-pill { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; border: 1px solid transparent; white-space: normal; }
+  [data-pai-root] .pai-pill.ok { background: var(--success-soft); color: var(--success); }
+  [data-pai-root] .pai-pill.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-pai-root] .pai-pill.ko { background: var(--danger-soft); color: var(--danger); }
+  [data-pai-root] .pai-pill.mute { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
+  [data-pai-root] .pai-pill.info { background: rgb(37 99 235 / 0.12); color: #2563eb; }
+  [data-pai-root] .pai-pill.soon { background: var(--hover-surface); color: var(--muted-fg); border: 1px dashed var(--border-strong); }
+  [data-pai-root] .pai-stat { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-pai-root] .pai-stat > div { border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.55rem 0.7rem; background: var(--card); font-size: 0.74rem; color: var(--muted-fg); }
+  [data-pai-root] .pai-stat b { display: block; font-size: 1.05rem; color: var(--foreground); font-variant-numeric: tabular-nums; margin-top: 0.1rem; }
+  [data-pai-root] .pai-stat > div.ko b { color: var(--danger); }
+  [data-pai-root] .pai-stat small { display: block; font-size: 0.7rem; margin-top: 0.15rem; line-height: 1.35; }
+  [data-pai-root] .pai-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
+  [data-pai-root] .pai-chip { font: inherit; font-size: 0.8rem; min-height: 2rem; padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-pai-root] .pai-chip[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-pai-root] .pai-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); overflow: hidden; }
+  [data-pai-root] .pai-list > .cap { padding: 0.5rem 0.8rem; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-fg); background: var(--hover-surface); border-bottom: 1px solid var(--border); }
+  [data-pai-root] .pai-row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(8.5rem, 1.2fr) minmax(0, 0.9fr) minmax(0, 0.9fr) auto; gap: 0.35rem 0.8rem; align-items: center; padding: 0.6rem 0.8rem; border-top: 1px solid var(--border); }
+  [data-pai-root] .pai-list > .cap + .pai-row { border-top: 0; }
+  [data-pai-root] .pai-row.pres { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+  [data-pai-root] .pai-row.cli { grid-template-columns: minmax(0, 1.6fr) repeat(5, minmax(0, 1fr)) auto; }
+  [data-pai-root] .pai-row.sub { grid-template-columns: minmax(0, 1fr) auto; background: var(--hover-surface); font-size: 0.82rem; }
+  [data-pai-root] .pai-row .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-pai-root] .pai-row small { display: block; font-size: 0.74rem; color: var(--muted-fg); font-weight: 400; margin-top: 0.1rem; }
+  [data-pai-root] .pai-row .m { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+  [data-pai-root] .pai-row .m.ko { color: var(--danger); }
+  [data-pai-root] .pai-row .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-pai-root] .pai-empty { padding: 1.3rem 1rem; text-align: center; color: var(--muted-fg); }
+  [data-pai-root] .pai-note { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.45; }
+  [data-pai-root] .pai-note.ko { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+  [data-pai-root] .pai-note.ok { background: var(--success-soft); border-color: transparent; }
+  [data-pai-root] .pai-note.warn { background: var(--warning-soft); border-color: transparent; }
+  [data-pai-root] .pai-note small { display: block; font-size: 0.76rem; color: var(--muted-fg); margin-top: 0.2rem; }
+  [data-pai-root] .pai-kv { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 0.3rem 0.8rem; margin: 0; font-size: 0.86rem; }
+  [data-pai-root] .pai-kv dt { color: var(--muted-fg); }
+  [data-pai-root] .pai-kv dd { margin: 0; overflow-wrap: anywhere; }
+  [data-pai-root] label.pai-f { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.76rem; font-weight: 600; color: var(--muted-fg); }
+  [data-pai-root] label.pai-f input, [data-pai-root] label.pai-f select, [data-pai-root] label.pai-f textarea { font: inherit; font-size: 0.92rem; font-weight: 400; min-height: 2.4rem; padding: 0.3rem 0.55rem; border: 1px solid var(--border); border-radius: 0.45rem; background: var(--card); color: var(--foreground); width: 100%; box-sizing: border-box; }
+  [data-pai-root] .pai-g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.6rem; }
+  [data-pai-root] .pai-pick { display: grid; grid-template-columns: auto minmax(0, 1fr) 7.5rem 5rem; gap: 0.4rem 0.7rem; align-items: center; padding: 0.4rem 0; border-top: 1px dashed var(--border); font-size: 0.86rem; }
+  [data-pai-root] .pai-pick:first-child { border-top: 0; }
+  [data-pai-root] .pai-pick input[type="number"] { font: inherit; min-height: 2.1rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border); border-radius: 0.4rem; width: 100%; box-sizing: border-box; background: var(--card); color: var(--foreground); text-align: right; }
+  [data-pai-root] .pai-pick input[type="checkbox"] { width: 1.15rem; height: 1.15rem; }
+  [data-pai-root] .pai-total { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  [data-pai-root] .pai-doc { border: 1px solid var(--border-strong); border-radius: 0.4rem; background: #fff; color: #1f2937; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.84rem; line-height: 1.5; }
+  [data-pai-root] .pai-doc h4 { margin: 0; font-size: 1.02rem; }
+  [data-pai-root] .pai-doc table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  [data-pai-root] .pai-doc th, [data-pai-root] .pai-doc td { padding: 0.25rem 0.4rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  [data-pai-root] .pai-doc td.r, [data-pai-root] .pai-doc th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  [data-pai-root] .pai-doc .pied { font-size: 0.72rem; color: #64748b; }
+  [data-pai-root] .pai-ov { position: fixed; inset: 0; z-index: 9990; background: rgb(0 0 0 / 0.55); display: grid; place-items: center; padding: 0.8rem; }
+  [data-pai-root].pai-ov { position: fixed; inset: 0; z-index: 9990; background: rgb(0 0 0 / 0.55); display: grid; place-items: center; padding: 0.8rem; }
+  [data-pai-root].pai-ov[hidden] { display: none; }
+  [data-pai-root] .pai-box { width: min(40rem, 100%); max-height: calc(100vh - 1.6rem); overflow: auto; background: var(--card); color: var(--foreground); border-radius: 0.8rem; box-shadow: 0 20px 50px rgb(0 0 0 / 0.35); }
+  [data-pai-root] .pai-box > header { display: flex; gap: 0.6rem; justify-content: space-between; align-items: flex-start; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); }
+  [data-pai-root] .pai-box > header b { font-size: 1rem; display: block; }
+  [data-pai-root] .pai-box > header small { color: var(--muted-fg); font-size: 0.78rem; }
+  [data-pai-root] .pai-box > .bd { padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-pai-root] .pai-box > footer { display: flex; gap: 0.5rem; justify-content: flex-end; flex-wrap: wrap; padding: 0.7rem 1rem; border-top: 1px solid var(--border); background: var(--hover-surface); }
+  [data-pai-root] .pai-pub { width: min(46rem, 100%); max-height: calc(100vh - 1.6rem); overflow: auto; background: #f1f5f9; color: #1f2937; border-radius: 0.8rem; box-shadow: 0 20px 50px rgb(0 0 0 / 0.4); }
+  [data-pai-root] .pai-pub .ruban { background: #1e293b; color: #e2e8f0; font-size: 0.74rem; padding: 0.45rem 0.9rem; display: flex; gap: 0.5rem; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  [data-pai-root] .pai-pub .ruban .btn { height: 1.9rem; min-height: 1.9rem; font-size: 0.76rem; }
+  [data-pai-root] .pai-pub .corps { padding: 1.2rem; display: flex; flex-direction: column; gap: 0.9rem; align-items: center; }
+  [data-pai-root] .pai-pub .corps > * { width: 100%; max-width: 32rem; }
+  [data-pai-root] .pai-pub .corps .pai-doc { max-width: 38rem; }
+  [data-pai-root] .pai-pub h2 { margin: 0; font-size: 1.15rem; color: #0f172a; }
+  [data-pai-root] .pai-pub p { margin: 0; line-height: 1.5; }
+  [data-pai-root] .pai-pub .code { font: inherit; font-size: 1.6rem; letter-spacing: 0.5rem; text-align: center; min-height: 3.2rem; border: 2px solid #94a3b8; border-radius: 0.5rem; width: 100%; box-sizing: border-box; background: #fff; color: #0f172a; }
+  [data-pai-root] .pai-pub .btn-primary { min-height: 3rem; font-size: 1rem; }
+  [data-pai-root] .pai-pub .msg { padding: 0.6rem 0.8rem; border-radius: 0.5rem; background: #fee2e2; color: #991b1b; font-size: 0.9rem; }
+  [data-pai-root] .pai-pub .msg.ok { background: #dcfce7; color: #166534; }
+  [data-pai-root] .pai-sms { align-self: flex-end; max-width: 16rem !important; background: #e2e8f0; border-radius: 1rem 1rem 0.2rem 1rem; padding: 0.6rem 0.8rem; font-size: 0.8rem; color: #0f172a; }
+  [data-pai-root] .pai-sms small { display: block; color: #64748b; font-size: 0.68rem; margin-bottom: 0.2rem; }
+  @media (max-width: 40rem) {
+    [data-pai-root] .pai-stat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-pai-root] .pai-row, [data-pai-root] .pai-row.pres, [data-pai-root] .pai-row.cli { grid-template-columns: minmax(0, 1fr); }
+    [data-pai-root] .pai-row .m { text-align: left; }
+    [data-pai-root] .pai-row .acts { justify-content: flex-start; }
+    [data-pai-root] .pai-kv { grid-template-columns: minmax(0, 1fr); }
+    [data-pai-root] .pai-pick { grid-template-columns: auto minmax(0, 1fr); }
+  }
+  [data-pai-root] .pai-row.bul { grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)) auto; }
+  [data-pai-root] .pai-row.bul.tot { background: var(--hover-surface); font-weight: 700; }
+  [data-pai-root] .pai-row.sal { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+  [data-pai-root] .pai-row.el { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) auto; }
+  [data-pai-root] .pai-row.taux { grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) auto; }
+  [data-pai-root] .pai-row.err { grid-template-columns: minmax(0, 1fr); }
+  [data-pai-root] .pai-row .src { font-size: 0.8rem; overflow-wrap: anywhere; }
+  [data-pai-root] .pai-row .m small { text-align: right; }
+  [data-pai-root] .pai-wait { grid-column: span 3; display: flex; gap: 0.4rem; align-items: flex-start; font-size: 0.82rem; color: #7c5300; line-height: 1.4; }
+  [data-pai-root] .pai-wait.pai-todo { color: var(--muted-fg); }
+  [data-pai-root] .pai-vues { margin-bottom: -0.3rem; }
+  [data-pai-root] .pai-fold { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.55rem 0.8rem; font-size: 0.86rem; }
+  [data-pai-root] .pai-fold summary { cursor: pointer; font-weight: 700; }
+  [data-pai-root] .pai-in { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  [data-pai-root] .pai-fisc { display: flex; gap: 0.6rem; flex-wrap: wrap; font-size: 0.8rem; }
+  [data-pai-root] .pai-doc tr.g td, [data-pai-root] .pai-doc span.g { color: #475569; }
+  [data-pai-root] .pai-doc tfoot td { border-top: 2px solid #94a3b8; }
+  @media (max-width: 40rem) {
+    [data-pai-root] .pai-stat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-pai-root] .pai-row.bul, [data-pai-root] .pai-row.sal, [data-pai-root] .pai-row.el, [data-pai-root] .pai-row.taux { grid-template-columns: minmax(0, 1fr); }
+    [data-pai-root] .pai-wait { grid-column: auto; }
+    [data-pai-root] .pai-row .m small { text-align: left; }
+  }
+  [data-pai-root] .pai-stat { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   /* ═══ Lot 8 · FE-151 : le classement suggéré (« Repris de votre classement du… ») ═══ */
   .sg-ch { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
   .sg-ch > span { display: inline-flex; gap: 0.3rem; align-items: baseline; font-size: 0.76rem; padding: 0.12rem 0.5rem; border-radius: 0.4rem; border: 1px solid var(--border); background: var(--hover-surface); color: var(--foreground); }
@@ -6150,6 +6277,7 @@
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="memoire">Choix mémorisés</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="archives">Archives du client</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="mission">Mission et factures</button>
+                <button type="button" role="tab" aria-selected="false" data-dc-tab="paie">Paie</button>
                 </div>
 
                 <!-- Panneaux d'action, mêmes mécaniques que l'édition de configuration -->
@@ -6654,6 +6782,49 @@
                     <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="ferme">Module non ouvert (bascule)</button>
                     <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="collab">Rôle collaborateur</button>
                     <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="associe">Rôle associé</button></div>
+                </div>
+              </div>
+
+              <!-- ═════ LOT 8 · FE-145 · PAIE DU MOIS (fiche dossier) ═════ -->
+              <div class="plan-wrap" data-dc-tabpanel="paie" hidden>
+                <div data-pai-root data-pai-dos></div>
+                <script type="application/json" id="paieData">{"auj":"2026-11-29","cabinet":"Cabinet Diallo & Associés","ref":{"version":"social-tg@2026.1","provisoire":true,"statutPaquet":"a-valider-par-expert","paquetSha":"8da471cc68cc","paquetCommit":"31dd81f","empreinte":"935224cc35eee8b7","calc":{"smig":52500,"plafond":null,"branches":[{"code":"prestationsFamilialesMaternite","emp":30,"sal":0},{"code":"risquesProfessionnels","emp":20,"sal":0},{"code":"pensions","emp":125,"sal":40}],"amu":{"emp":50,"sal":50},"retraiteLimite":60,"forfait":{"taux":280,"max":10000000},"famille":{"montant":10000,"max":6},"bareme":[{"de":0,"a":900000,"taux":0},{"de":900001,"a":3000000,"taux":30},{"de":3000001,"a":6000000,"taux":100},{"de":6000001,"a":9000000,"taux":150},{"de":9000001,"a":12000000,"taux":200},{"de":12000001,"a":15000000,"taux":250},{"de":15000001,"a":20000000,"taux":300},{"de":20000001,"a":null,"taux":350}],"jourLimite":15},"items":[{"code":"cnss-pf","nom":"le taux des prestations familiales et de maternité","genre":"m","lib":"CNSS — prestations familiales et maternité","valeur":"3 % employeur · 0 % salarié","source":"décret n° 2012-038/PR (taux et ventilation par branche)","date":"taux communiqués le 19/07/2026, textes le 24/11/2026 ; à relire sur les textes","etat":"PUBLIE"},{"code":"cnss-rp","nom":"le taux des risques professionnels","genre":"m","lib":"CNSS — risques professionnels","valeur":"2 % employeur · 0 % salarié","source":"décret n° 2012-038/PR (taux et ventilation par branche)","date":"taux communiqués le 19/07/2026, textes le 24/11/2026 ; à relire sur les textes","etat":"PUBLIE"},{"code":"cnss-pensions","nom":"le taux des pensions (retraite)","genre":"m","lib":"CNSS — pensions (retraite)","valeur":"12,5 % employeur · 4 % salarié","source":"décret n° 2012-038/PR (taux et ventilation par branche)","date":"taux communiqués le 19/07/2026, textes le 24/11/2026 ; à relire sur les textes","etat":"PUBLIE"},{"code":"plafond","nom":"le plafond des cotisations","genre":"m","lib":"CNSS — plafond","valeur":"aucun plafond : les cotisations portent sur toute la rémunération","source":"aucun plafond : les cotisations s'appliquent a l'integralite des remunerations (communique par l'utilisateur le 2026-11-24)","date":"communiqué le 24/11/2026 ; aucun texte cité","etat":"PUBLIE"},{"code":"amu","nom":"le taux de l’assurance maladie universelle (AMU)","genre":"m","lib":"AMU — assurance maladie universelle","valeur":"5 % employeur · 5 % salarié, sur le brut","source":"decret n° 2023-096/PR","date":"en vigueur depuis le 01/01/2024","etat":"PUBLIE"},{"code":"smig","nom":"le SMIG","genre":"m","lib":"SMIG","valeur":"52 500 FCFA par mois (302,89 FCFA l’heure)","source":"arrete n° 3790/MFPTDS/DGT du 31 decembre 2022 (abroge l'arrete n° 009/2012, 35 000 FCFA) ; vaut aussi pour le SMAG","date":"en vigueur depuis le 01/01/2023","etat":"PUBLIE"},{"code":"bareme","nom":"le barème de la retenue d’impôt sur les salaires","genre":"m","lib":"Barème de l’impôt sur les salaires","valeur":"8 tranches par an : 0 % jusqu’à 900 000, puis 3 %, 10 %, 15 %, 20 %, 25 %, 30 % et 35 % au-delà de 20 000 000","source":"CGI Art. 74 (CGI OTR 2025, loi de finances 2023)","date":"relu dans le texte le 24/11/2026","etat":"PUBLIE"},{"code":"forfait","nom":"l’abattement de 28 %","genre":"m","lib":"Abattement forfaitaire","valeur":"28 % du revenu, sur 10 000 000 par an au plus","source":"CGI Art. 26, dernier alinéa (CGI OTR 2025, loi de finances 2023)","date":"relu dans le texte le 24/11/2026","etat":"PUBLIE"},{"code":"retraite","nom":"la déduction de la retraite obligatoire","genre":"f","lib":"Déduction de la retraite obligatoire","valeur":"la part salariale des pensions se déduit, dans la limite de 6 % du brut","source":"CGI Art. 26, 1° (CGI OTR 2025, loi de finances 2023)","date":"relu dans le texte le 24/11/2026","etat":"PUBLIE"},{"code":"amu-deduction","nom":"la déduction des cotisations sociales et maladie","genre":"f","lib":"Déduction des cotisations sociales et maladie","valeur":"la part salariale de l’AMU se déduit du brut avant l’impôt","source":"CGI Art. 26, 2° (CGI OTR 2025, loi de finances 2023)","date":"relu dans le texte le 24/11/2026","etat":"PUBLIE"},{"code":"famille","nom":"la déduction des charges de famille","genre":"f","lib":"Charges de famille","valeur":"10 000 FCFA par personne à charge et par mois, 6 personnes au plus","source":"CGI Art. 72 et 73 (CGI OTR 2025, loi de finances 2023)","date":"relu dans le texte le 24/11/2026","etat":"PUBLIE"},{"code":"retenue-mois","nom":"la méthode de la retenue du mois","genre":"f","lib":"Retenue d’impôt du mois (méthode)","valeur":"l’impôt de l’année sur douze mois de ce salaire, divisé par 12, arrondi au franc inférieur","source":"décision D-348-7 de prospera-fiscal-service ; LPF Art. 26 (retenue à chaque paiement)","date":"méthode du service fiscal, à confirmer par le fiscaliste","etat":"PUBLIE"},{"code":"echeance","nom":"la date de versement","genre":"f","lib":"Date de versement","valeur":"avant le 15 du mois suivant, pour les cotisations comme pour la retenue d’impôt","source":"décret n° 2023-097/PR (AMU) ; LPF Art. 27 (retenue d’impôt) ; même date retenue pour les trois branches","date":"à confirmer pour les trois branches","etat":"PUBLIE"},{"code":"hs","nom":"le taux de majoration des heures supplémentaires","genre":"m","lib":"Majorations des heures supplémentaires","valeur":"à compléter","source":null,"date":null,"etat":"A_COMPLETER"},{"code":"duree","nom":"la durée légale du travail","genre":"f","lib":"Durée légale du travail","valeur":"à compléter","source":null,"date":null,"etat":"A_COMPLETER"}],"besoinsParDefaut":["cnss-pf","cnss-rp","cnss-pensions","plafond","amu","smig","bareme","forfait","retraite","amu-deduction","famille","retenue-mois"],"besoinsHs":["hs","duree"]},"clients":[{"id":"kossi","nom":"Ets Kossi Distribution","code":"KOSSI","salaries":[{"id":"K1","matricule":"K-001","nom":"Yao Dossou","poste":"Vendeur","categorie":"Employé","contrat":"CDI","entree":"2023-02-01","sortie":null,"base":85000,"charges":1,"mode":"VIREMENT","tel":"+228 90 •• •• 12","cnss":"1180234791"},{"id":"K2","matricule":"K-002","nom":"Mawuli Agbéko","poste":"Responsable des ventes","categorie":"Cadre","contrat":"CDI","entree":"2021-09-01","sortie":null,"base":650000,"charges":2,"mode":"VIREMENT","tel":"+228 91 •• •• 38","cnss":"1170965402"},{"id":"K3","matricule":"K-003","nom":"Ablavi Tchalla","poste":"Comptable","categorie":"Employé","contrat":"CDI","entree":"2022-06-15","sortie":null,"base":180000,"charges":1,"mode":"VIREMENT","tel":"+228 92 •• •• 74","cnss":"1180551936"},{"id":"K4","matricule":"K-004","nom":"Kodjo Amegah","poste":"Chauffeur-livreur","categorie":"Employé","contrat":"CDI","entree":"2020-01-06","sortie":"2026-11-20","base":95000,"charges":3,"mode":"MOBILE_MONEY","tel":"+228 93 •• •• 05","cnss":"1160310288"},{"id":"K5","matricule":"K-005","nom":"Essi Kpodar","poste":"Caissière","categorie":"Employé","contrat":"CDD","entree":"2026-03-02","sortie":null,"base":70000,"charges":0,"mode":"MOBILE_MONEY","tel":"+228 98 •• •• 51","cnss":"1190742655"},{"id":"K6","matricule":"K-006","nom":"Afi Lawson","poste":"Aide-magasinier","categorie":"Employé","contrat":"CDI","entree":"2024-03-01","sortie":null,"base":52500,"charges":0,"mode":"ESPECES","tel":"+228 99 •• •• 26","cnss":"1190128843"},{"id":"K7","matricule":"K-007","nom":"Dovi Mensah","poste":"Vendeur","categorie":"Employé","contrat":"CDI","entree":"2026-11-16","sortie":null,"base":120000,"charges":1,"mode":"VIREMENT","tel":"+228 90 •• •• 69","cnss":"1190877320"}],"periodes":{"2026-09":{"etat":"CLOTUREE","cloturePar":"Awa Diallo","clotureLe":"2026-10-02T16:40","elements":[{"id":"E001","sal":"K1","type":"prime","libelle":"Prime de transport","montant":15000,"heures":0,"chaqueMois":true,"origine":"SAISI"},{"id":"E002","sal":"K2","type":"prime","libelle":"Prime de responsabilité","montant":50000,"heures":0,"chaqueMois":true,"origine":"SAISI"}],"bulletins":[{"base":85000,"absence":0,"primes":15000,"rappels":0,"avantage":0,"brut":100000,"cotisable":100000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":3000,"sal":0},{"code":"risquesProfessionnels","emp":2000,"sal":0},{"code":"pensions","emp":12500,"sal":4000}],"amu":{"emp":5000,"sal":5000},"totSal":9000,"totEmp":22500,"irpp":{"brutAnnualise":1200000,"revenuNetImposable":666000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":91000,"cout":122500,"sal":"K1","matricule":"K-001","nom":"Yao Dossou","jours":30,"sur":30,"personnes":1,"num":"BUL-2026-09-KOSSI-0001","empreinte":"b858237c8d4573bd"},{"base":650000,"absence":0,"primes":50000,"rappels":0,"avantage":0,"brut":700000,"cotisable":700000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":21000,"sal":0},{"code":"risquesProfessionnels","emp":14000,"sal":0},{"code":"pensions","emp":87500,"sal":28000}],"amu":{"emp":35000,"sal":35000},"totSal":63000,"totEmp":157500,"irpp":{"brutAnnualise":8400000,"revenuNetImposable":5263000,"impotAnnuel":289300,"retenue":24108},"avance":0,"retenue":0,"net":612892,"cout":857500,"sal":"K2","matricule":"K-002","nom":"Mawuli Agbéko","jours":30,"sur":30,"personnes":2,"num":"BUL-2026-09-KOSSI-0002","empreinte":"b3a30c186f023999"},{"base":180000,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":180000,"cotisable":180000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":5400,"sal":0},{"code":"risquesProfessionnels","emp":3600,"sal":0},{"code":"pensions","emp":22500,"sal":7200}],"amu":{"emp":9000,"sal":9000},"totSal":16200,"totEmp":40500,"irpp":{"brutAnnualise":2160000,"revenuNetImposable":1295000,"impotAnnuel":11850,"retenue":987},"avance":0,"retenue":0,"net":162813,"cout":220500,"sal":"K3","matricule":"K-003","nom":"Ablavi Tchalla","jours":30,"sur":30,"personnes":1,"num":"BUL-2026-09-KOSSI-0003","empreinte":"acffcea6e3a85606"},{"base":95000,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":95000,"cotisable":95000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":2850,"sal":0},{"code":"risquesProfessionnels","emp":1900,"sal":0},{"code":"pensions","emp":11875,"sal":3800}],"amu":{"emp":4750,"sal":4750},"totSal":8550,"totEmp":21375,"irpp":{"brutAnnualise":1140000,"revenuNetImposable":386000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":86450,"cout":116375,"sal":"K4","matricule":"K-004","nom":"Kodjo Amegah","jours":30,"sur":30,"personnes":3,"num":"BUL-2026-09-KOSSI-0004","empreinte":"e4a3f072e6dea2ae"},{"base":70000,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":70000,"cotisable":70000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":2100,"sal":0},{"code":"risquesProfessionnels","emp":1400,"sal":0},{"code":"pensions","emp":8750,"sal":2800}],"amu":{"emp":3500,"sal":3500},"totSal":6300,"totEmp":15750,"irpp":{"brutAnnualise":840000,"revenuNetImposable":550000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":63700,"cout":85750,"sal":"K5","matricule":"K-005","nom":"Essi Kpodar","jours":30,"sur":30,"personnes":0,"num":"BUL-2026-09-KOSSI-0005","empreinte":"95114d551c04d9ef"},{"base":52500,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":52500,"cotisable":52500,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":1575,"sal":0},{"code":"risquesProfessionnels","emp":1050,"sal":0},{"code":"pensions","emp":6563,"sal":2100}],"amu":{"emp":2625,"sal":2625},"totSal":4725,"totEmp":11813,"irpp":{"brutAnnualise":630000,"revenuNetImposable":412000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":47775,"cout":64313,"sal":"K6","matricule":"K-006","nom":"Afi Lawson","jours":30,"sur":30,"personnes":0,"num":"BUL-2026-09-KOSSI-0006","empreinte":"68653f82477d71af"}],"livre":{"brut":1197500,"cotSal":107775,"impot":25095,"retenues":0,"net":1064630,"cotEmp":269438,"cout":1466938,"nb":6},"fiscal":[{"beneficiaireId":"BEN-a32cdeb53de1","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-09","montants":{"salaireDeBase":85000,"primes":15000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":1},{"beneficiaireId":"BEN-158e3a0d9485","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-09","montants":{"salaireDeBase":650000,"primes":50000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":2},{"beneficiaireId":"BEN-432561f7033c","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-09","montants":{"salaireDeBase":180000,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":1},{"beneficiaireId":"BEN-330fe050164f","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-09","montants":{"salaireDeBase":95000,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":3},{"beneficiaireId":"BEN-2adb371ce2f2","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-09","montants":{"salaireDeBase":70000,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":0},{"beneficiaireId":"BEN-a42b709dbeb6","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-09","montants":{"salaireDeBase":52500,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":0}],"ref":"social-tg@2026.1","echeance":"2026-10-15"},"2026-10":{"etat":"CLOTUREE","cloturePar":"Awa Diallo","clotureLe":"2026-11-03T11:15","elements":[{"id":"E003","sal":"K1","type":"prime","libelle":"Prime de transport","montant":15000,"heures":0,"chaqueMois":true,"origine":"SAISI"},{"id":"E004","sal":"K2","type":"prime","libelle":"Prime de responsabilité","montant":50000,"heures":0,"chaqueMois":true,"origine":"SAISI"},{"id":"E005","sal":"K5","type":"prime","libelle":"Prime de rendement","montant":20000,"heures":0,"chaqueMois":false,"origine":"SAISI"},{"id":"E006","sal":"K6","type":"avance","libelle":"Avance à retenir","montant":10000,"heures":0,"chaqueMois":false,"origine":"SAISI"}],"bulletins":[{"base":85000,"absence":0,"primes":15000,"rappels":0,"avantage":0,"brut":100000,"cotisable":100000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":3000,"sal":0},{"code":"risquesProfessionnels","emp":2000,"sal":0},{"code":"pensions","emp":12500,"sal":4000}],"amu":{"emp":5000,"sal":5000},"totSal":9000,"totEmp":22500,"irpp":{"brutAnnualise":1200000,"revenuNetImposable":666000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":91000,"cout":122500,"sal":"K1","matricule":"K-001","nom":"Yao Dossou","jours":31,"sur":31,"personnes":1,"num":"BUL-2026-10-KOSSI-0001","empreinte":"c02a4c07b6d8d218"},{"base":650000,"absence":0,"primes":50000,"rappels":0,"avantage":0,"brut":700000,"cotisable":700000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":21000,"sal":0},{"code":"risquesProfessionnels","emp":14000,"sal":0},{"code":"pensions","emp":87500,"sal":28000}],"amu":{"emp":35000,"sal":35000},"totSal":63000,"totEmp":157500,"irpp":{"brutAnnualise":8400000,"revenuNetImposable":5263000,"impotAnnuel":289300,"retenue":24108},"avance":0,"retenue":0,"net":612892,"cout":857500,"sal":"K2","matricule":"K-002","nom":"Mawuli Agbéko","jours":31,"sur":31,"personnes":2,"num":"BUL-2026-10-KOSSI-0002","empreinte":"b69d29723f8551af"},{"base":180000,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":180000,"cotisable":180000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":5400,"sal":0},{"code":"risquesProfessionnels","emp":3600,"sal":0},{"code":"pensions","emp":22500,"sal":7200}],"amu":{"emp":9000,"sal":9000},"totSal":16200,"totEmp":40500,"irpp":{"brutAnnualise":2160000,"revenuNetImposable":1295000,"impotAnnuel":11850,"retenue":987},"avance":0,"retenue":0,"net":162813,"cout":220500,"sal":"K3","matricule":"K-003","nom":"Ablavi Tchalla","jours":31,"sur":31,"personnes":1,"num":"BUL-2026-10-KOSSI-0003","empreinte":"e2c543d49d2afb52"},{"base":95000,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":95000,"cotisable":95000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":2850,"sal":0},{"code":"risquesProfessionnels","emp":1900,"sal":0},{"code":"pensions","emp":11875,"sal":3800}],"amu":{"emp":4750,"sal":4750},"totSal":8550,"totEmp":21375,"irpp":{"brutAnnualise":1140000,"revenuNetImposable":386000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":86450,"cout":116375,"sal":"K4","matricule":"K-004","nom":"Kodjo Amegah","jours":31,"sur":31,"personnes":3,"num":"BUL-2026-10-KOSSI-0004","empreinte":"8bb1147d242bfbfc"},{"base":70000,"absence":0,"primes":20000,"rappels":0,"avantage":0,"brut":90000,"cotisable":90000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":2700,"sal":0},{"code":"risquesProfessionnels","emp":1800,"sal":0},{"code":"pensions","emp":11250,"sal":3600}],"amu":{"emp":4500,"sal":4500},"totSal":8100,"totEmp":20250,"irpp":{"brutAnnualise":1080000,"revenuNetImposable":707000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":81900,"cout":110250,"sal":"K5","matricule":"K-005","nom":"Essi Kpodar","jours":31,"sur":31,"personnes":0,"num":"BUL-2026-10-KOSSI-0005","empreinte":"9657daf09754e69b"},{"base":52500,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":52500,"cotisable":52500,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":1575,"sal":0},{"code":"risquesProfessionnels","emp":1050,"sal":0},{"code":"pensions","emp":6563,"sal":2100}],"amu":{"emp":2625,"sal":2625},"totSal":4725,"totEmp":11813,"irpp":{"brutAnnualise":630000,"revenuNetImposable":412000,"impotAnnuel":0,"retenue":0},"avance":10000,"retenue":0,"net":37775,"cout":64313,"sal":"K6","matricule":"K-006","nom":"Afi Lawson","jours":31,"sur":31,"personnes":0,"num":"BUL-2026-10-KOSSI-0006","empreinte":"cf9f81acaf320310"}],"livre":{"brut":1217500,"cotSal":109575,"impot":25095,"retenues":10000,"net":1072830,"cotEmp":273938,"cout":1491438,"nb":6},"fiscal":[{"beneficiaireId":"BEN-a32cdeb53de1","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-10","montants":{"salaireDeBase":85000,"primes":15000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":1},{"beneficiaireId":"BEN-158e3a0d9485","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-10","montants":{"salaireDeBase":650000,"primes":50000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":2},{"beneficiaireId":"BEN-432561f7033c","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-10","montants":{"salaireDeBase":180000,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":1},{"beneficiaireId":"BEN-330fe050164f","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-10","montants":{"salaireDeBase":95000,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":3},{"beneficiaireId":"BEN-2adb371ce2f2","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-10","montants":{"salaireDeBase":70000,"primes":20000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":0},{"beneficiaireId":"BEN-a42b709dbeb6","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-10","montants":{"salaireDeBase":52500,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":0}],"ref":"social-tg@2026.1","echeance":"2026-11-15"}}},{"id":"golfe","nom":"Pharmacie du Golfe","code":"GOLFE","salaries":[{"id":"G1","matricule":"G-001","nom":"Séna Dagadzi","poste":"Pharmacien adjoint","categorie":"Cadre","contrat":"CDI","entree":"2024-08-01","sortie":null,"base":450000,"charges":1,"mode":"VIREMENT","tel":"+228 91 •• •• 17","cnss":"1190456128"},{"id":"G2","matricule":"G-002","nom":"Efua Ayivi","poste":"Préparatrice en pharmacie","categorie":"Employé","contrat":"CDI","entree":"2025-02-03","sortie":null,"base":120000,"charges":2,"mode":"VIREMENT","tel":"+228 92 •• •• 83","cnss":"1190662374"},{"id":"G3","matricule":"G-003","nom":"Yawo Adzaho","poste":"Agent d’entretien","categorie":"Employé","contrat":"CDI","entree":"2025-09-01","sortie":null,"base":52500,"charges":0,"mode":"ESPECES","tel":"+228 99 •• •• 40","cnss":"1190921057"}],"periodes":{"2026-09":{"etat":"CLOTUREE","cloturePar":"Awa Diallo","clotureLe":"2026-10-03T10:05","elements":[{"id":"E007","sal":"G1","type":"prime","libelle":"Prime de garde","montant":30000,"heures":0,"chaqueMois":true,"origine":"SAISI"}],"bulletins":[{"base":450000,"absence":0,"primes":30000,"rappels":0,"avantage":0,"brut":480000,"cotisable":480000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":14400,"sal":0},{"code":"risquesProfessionnels","emp":9600,"sal":0},{"code":"pensions","emp":60000,"sal":19200}],"amu":{"emp":24000,"sal":24000},"totSal":43200,"totEmp":108000,"irpp":{"brutAnnualise":5760000,"revenuNetImposable":3653000,"impotAnnuel":128300,"retenue":10691},"avance":0,"retenue":0,"net":426109,"cout":588000,"sal":"G1","matricule":"G-001","nom":"Séna Dagadzi","jours":30,"sur":30,"personnes":1,"num":"BUL-2026-09-GOLFE-0001","empreinte":"cb51510bd052e832"},{"base":120000,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":120000,"cotisable":120000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":3600,"sal":0},{"code":"risquesProfessionnels","emp":2400,"sal":0},{"code":"pensions","emp":15000,"sal":4800}],"amu":{"emp":6000,"sal":6000},"totSal":10800,"totEmp":27000,"irpp":{"brutAnnualise":1440000,"revenuNetImposable":703000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":109200,"cout":147000,"sal":"G2","matricule":"G-002","nom":"Efua Ayivi","jours":30,"sur":30,"personnes":2,"num":"BUL-2026-09-GOLFE-0002","empreinte":"343f17968346659f"},{"base":52500,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":52500,"cotisable":52500,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":1575,"sal":0},{"code":"risquesProfessionnels","emp":1050,"sal":0},{"code":"pensions","emp":6563,"sal":2100}],"amu":{"emp":2625,"sal":2625},"totSal":4725,"totEmp":11813,"irpp":{"brutAnnualise":630000,"revenuNetImposable":412000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":47775,"cout":64313,"sal":"G3","matricule":"G-003","nom":"Yawo Adzaho","jours":30,"sur":30,"personnes":0,"num":"BUL-2026-09-GOLFE-0003","empreinte":"64df76ab25f12b09"}],"livre":{"brut":652500,"cotSal":58725,"impot":10691,"retenues":0,"net":583084,"cotEmp":146813,"cout":799313,"nb":3},"fiscal":[{"beneficiaireId":"BEN-38d997e610fd","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-GOLFE-2026-09","montants":{"salaireDeBase":450000,"primes":30000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":1},{"beneficiaireId":"BEN-5908cd24e514","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-GOLFE-2026-09","montants":{"salaireDeBase":120000,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":2},{"beneficiaireId":"BEN-9707961bfca2","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-GOLFE-2026-09","montants":{"salaireDeBase":52500,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":0}],"ref":"social-tg@2026.1","echeance":"2026-10-15"},"2026-10":{"etat":"CLOTUREE","cloturePar":"Awa Diallo","clotureLe":"2026-11-04T09:30","elements":[{"id":"E008","sal":"G1","type":"prime","libelle":"Prime de garde","montant":30000,"heures":0,"chaqueMois":true,"origine":"SAISI"},{"id":"E009","sal":"G2","type":"prime","libelle":"Prime de caisse","montant":10000,"heures":0,"chaqueMois":false,"origine":"SAISI"}],"bulletins":[{"base":450000,"absence":0,"primes":30000,"rappels":0,"avantage":0,"brut":480000,"cotisable":480000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":14400,"sal":0},{"code":"risquesProfessionnels","emp":9600,"sal":0},{"code":"pensions","emp":60000,"sal":19200}],"amu":{"emp":24000,"sal":24000},"totSal":43200,"totEmp":108000,"irpp":{"brutAnnualise":5760000,"revenuNetImposable":3653000,"impotAnnuel":128300,"retenue":10691},"avance":0,"retenue":0,"net":426109,"cout":588000,"sal":"G1","matricule":"G-001","nom":"Séna Dagadzi","jours":31,"sur":31,"personnes":1,"num":"BUL-2026-10-GOLFE-0001","empreinte":"84fcce2a6422e9e1"},{"base":120000,"absence":0,"primes":10000,"rappels":0,"avantage":0,"brut":130000,"cotisable":130000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":3900,"sal":0},{"code":"risquesProfessionnels","emp":2600,"sal":0},{"code":"pensions","emp":16250,"sal":5200}],"amu":{"emp":6500,"sal":6500},"totSal":11700,"totEmp":29250,"irpp":{"brutAnnualise":1560000,"revenuNetImposable":782000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":118300,"cout":159250,"sal":"G2","matricule":"G-002","nom":"Efua Ayivi","jours":31,"sur":31,"personnes":2,"num":"BUL-2026-10-GOLFE-0002","empreinte":"59de393d341724a6"},{"base":52500,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":52500,"cotisable":52500,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":1575,"sal":0},{"code":"risquesProfessionnels","emp":1050,"sal":0},{"code":"pensions","emp":6563,"sal":2100}],"amu":{"emp":2625,"sal":2625},"totSal":4725,"totEmp":11813,"irpp":{"brutAnnualise":630000,"revenuNetImposable":412000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":47775,"cout":64313,"sal":"G3","matricule":"G-003","nom":"Yawo Adzaho","jours":31,"sur":31,"personnes":0,"num":"BUL-2026-10-GOLFE-0003","empreinte":"7fb1e2bca1efaea8"}],"livre":{"brut":662500,"cotSal":59625,"impot":10691,"retenues":0,"net":592184,"cotEmp":149063,"cout":811563,"nb":3},"fiscal":[{"beneficiaireId":"BEN-38d997e610fd","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-GOLFE-2026-10","montants":{"salaireDeBase":450000,"primes":30000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":1},{"beneficiaireId":"BEN-5908cd24e514","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-GOLFE-2026-10","montants":{"salaireDeBase":120000,"primes":10000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":2},{"beneficiaireId":"BEN-9707961bfca2","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-GOLFE-2026-10","montants":{"salaireDeBase":52500,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":0}],"ref":"social-tg@2026.1","echeance":"2026-11-15"}}}],"cas":{"smig":{"base":52500,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":52500,"cotisable":52500,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":1575,"sal":0},{"code":"risquesProfessionnels","emp":1050,"sal":0},{"code":"pensions","emp":6563,"sal":2100}],"amu":{"emp":2625,"sal":2625},"totSal":4725,"totEmp":11813,"irpp":{"brutAnnualise":630000,"revenuNetImposable":412000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":47775,"cout":64313},"cadre":{"base":650000,"absence":0,"primes":50000,"rappels":0,"avantage":0,"brut":700000,"cotisable":700000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":21000,"sal":0},{"code":"risquesProfessionnels","emp":14000,"sal":0},{"code":"pensions","emp":87500,"sal":28000}],"amu":{"emp":35000,"sal":35000},"totSal":63000,"totEmp":157500,"irpp":{"brutAnnualise":8400000,"revenuNetImposable":5263000,"impotAnnuel":289300,"retenue":24108},"avance":0,"retenue":0,"net":612892,"cout":857500},"hsRefuse":{"refus":["hs","duree"]}},"proposition":{"K1":{"montant":85000,"jours":30,"sur":30},"K2":{"montant":650000,"jours":30,"sur":30},"K3":{"montant":180000,"jours":30,"sur":30},"K4":{"montant":63333,"jours":20,"sur":30},"K5":{"montant":70000,"jours":30,"sur":30},"K6":{"montant":52500,"jours":30,"sur":30},"K7":{"montant":60000,"jours":15,"sur":30}},"gabarit":{"colonnes":["Matricule","Nom","Prime","Avantage en nature","Heures supplémentaires","Absence (montant retenu)","Avance à rembourser","Autre retenue"],"exemple":"Matricule;Nom;Prime;Avantage en nature;Heures supplémentaires;Absence (montant retenu);Avance à rembourser;Autre retenue\nK-001;Yao Dossou;20000;;;;;\nK-003;Ablavi Tchalla;;;;;25000;\nK-009;Nadia Test;10000;;;;;\nK-005;Essi Kpodar;15000,5;;;;;\nK-006;Afi Lawson;;;;;;-5000\nK-001;Yao Dossou;5000;;;;;\nK-007;Dovi Mensah;30000;;;;;\nK-002;Mawuli Agbéko;abc;;;;;","attendu":{"valides":3,"erreurs":[4,5,6,7,9]}},"moisEnPrep":"2026-11"}</script>
+                <div class="dc-note" data-note><b>FE-145 · la paie du mois d’un client.</b> Onglet « Paie » de la fiche dossier, pour <code>prospera-paie-service</code> (dépôt neuf, lot 8 de C, <b>non commencé</b> : aucune route à lire, tout ce qui suit est <b>« contrat à confirmer »</b>), manifeste <code>paie</code> (M41). FR-20 à FR-24, STORY-1091 et STORY-1092 (fiches à écrire par C), AP-53 pour le référentiel (console). Routes supposées, sous <code>/api/v1/paie</code> :
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Salariés</b> : <code>GET|POST /dossiers/{d}/salaries</code>, <code>PUT /salaries/{id}</code> (fiche, entrée, sortie ; champs personnels chiffrés au repos), <code>GET /salaries/{id}/numero-cnss</code> (lecture à part, tracée au journal).</li>
+  <li><b>Période</b> : <code>GET /dossiers/{d}/periodes</code>, <code>POST /dossiers/{d}/periodes</code> (corps <code>{ periode: "AAAA-MM" }</code> : reprend la période précédente, éléments « chaque mois » compris), <code>POST /periodes/{id}/elements</code>, <code>DELETE /periodes/{id}/elements/{e}</code>, <code>POST /periodes/{id}/import</code> (gabarit CSV ; réponse <code>{ prets[], erreurs[{ ligne, motif }] }</code>, rien d’écrit tant que l’écran ne confirme pas), <code>GET /periodes/gabarit</code>, <code>POST /periodes/{id}/calcul</code>, <code>POST /periodes/{id}/cloture</code>, <code>POST /periodes/{id}/rappels</code> (rappel sur la période suivante ouverte).</li>
+  <li><b>Documents</b> : <code>GET /bulletins/{id}/pdf</code> (figé, SHA-256), <code>GET /periodes/{id}/livre-de-paie.pdf</code> et <code>.xlsx</code>.</li>
+  <li><b>Droits</b> (matrice §2.3 du PRD des services du cabinet, à servir par D) : <code>paie:salarie:gerer</code>, <code>paie:periode:preparer</code>, <code>paie:consulter</code> (associé et collaborateur de son portefeuille) ; <code>paie:periode:cloturer</code> (<b>associé seul</b>). Refus d’un droit : <code>403 DROIT_INSUFFISANT</code> → « Réservé à l’associé du cabinet. » Module non ouvert : <code>403 PAIE_NOT_ENTITLED</code> → « La paie n’est pas encore ouverte pour votre cabinet. »</li>
+  <li><b>Phrases à la place des refus</b> : <code>422 REFERENTIEL_SOCIAL_INCOMPLET</code> (élément nommé dans le corps) → « Le taux de … n’est pas encore publié : Money Vibes doit compléter le référentiel. Les bulletins attendront. » <b>(le code ne s’affiche jamais ; correction de la lettre de l’AC-4 de FE-145)</b> ; période clôturée modifiée (<code>PERIODE_CLOTUREE</code>) → l’écran ne propose que « Corriger le mois suivant » ; ligne d’import invalide → une phrase par ligne (« Ligne 4 · K-009 : ce matricule n’existe pas chez ce client… »).</li>
+  <li><b>Ce qui part à la clôture</b> : écriture <code>IMPORT</code> dans <code>fiscal-service</code> (STORY-345/346) : identifiant de bénéficiaire du fiscal, type, période, montants par rubrique, <code>personnesACharge</code> ; <b>jamais</b> le nom, le matricule, le numéro CNSS, le téléphone ni le contrat. Idempotent au rejeu.</li>
+  </ul></div>
+                <div class="dc-note dc-gap" data-note><b>FE-145 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Référentiel complété par la console</b> (<b>console, AP-53</b>) : en attendant, la paie lit le paquet fiscal Togo 2026 (D-L8-4). Deux valeurs <b>n’ont aucune source dans le dépôt</b> et restent « à compléter » : <b>la majoration des heures supplémentaires</b> et <b>la durée légale du travail</b> (la note du SMIG parle de 40 h × 52 / 12, ce n’est pas une source de la durée légale). Un cadre qui fait des heures supplémentaires est donc refusé, et <b>le cas de référence « cadre avec heures supplémentaires majorées » de l’AC-3 de STORY-1092 ne peut pas être chiffré</b> tant que Money Vibes ne publie pas ces deux valeurs avec leur texte. Le plafond CNSS (« aucun ») ne cite aucun texte : communiqué par l’utilisateur le 24/11.</li>
+  <li><b>2 · Barème à confirmer par le fiscaliste</b> (<b>C</b> avec l’utilisateur) : le paquet porte la mention <code>a-valider-par-expert</code> (édition OTR 2025, consolidée à la loi de finances 2023) ; l’écran le dit, en clair, dans « Les taux utilisés ». La méthode mensuelle (impôt de l’année sur 12 mois de ce salaire ÷ 12, franc inférieur) est celle de <code>calcul-social.ts</code> (D-348-7) : elle n’a pas de texte propre.</li>
+  <li><b>3 · Qui calcule</b> (<b>C</b>) : la maquette recalcule dans le navigateur ce que le serveur calculera. Le calcul de <code>prospera-paie-service</code> doit être <b>le même code</b> que <code>calcul-social.ts</code> ou en être un appel (un seul calcul de la retenue dans la plateforme) ; sinon l’écran et la fiscalité divergent. La déduction des avantages en nature (Art. 26, 3°) n’est pas passée par <code>calcul-social.ts</code> : à trancher.</li>
+  <li><b>4 · Mois partiel</b> (<b>C</b>) : le salaire d’un salarié entré ou sorti en cours de mois est <b>proposé</b> au prorata des jours calendaires (modifiable) ; aucune règle n’est sourcée. Le plancher de l’assiette au SMIG de <code>calcul-social.ts</code> s’applique au mois entier, même partiel : à confirmer.</li>
+  <li><b>5 · <code>personnesACharge</code> dans la base envoyée</b> (<b>C</b>) : le FR-21 interdit d’envoyer la situation de famille à la fiscalité, mais STORY-348 bloque la retenue sans <code>personnesACharge</code>. L’écran montre l’envoi du nombre seul (ni nom, ni numéro) ; à trancher.</li>
+  <li><b>6 · Numéro et PDF figés</b> (<b>B</b> ou <b>C</b>, <code>document-service</code>) : le numéro <code>BUL-AAAA-MM-&lt;code client&gt;-NNNN</code> est attribué <b>à la clôture</b> (pas de trou si on recalcule) ; qui rend le PDF du bulletin et le livre (PDF et Excel) ; empreinte SHA-256 (la maquette montre une empreinte calculée dans le navigateur). Le code client est celui du dossier.</li>
+  <li><b>7 · Prévenir l’associé</b> (<b>D</b>, <code>notification-service</code>) : le collaborateur qui a calculé prévient l’associé (cloche + e-mail) ; droits <code>paie:*</code> à servir par D en attendant l’<code>auth-service</code> du lot 8. L’affichage du numéro CNSS est inscrit au journal du dossier (<b>C</b> avec <code>dossier-service</code>).</li>
+  <li><b>8 · Bientôt, rien de promis</b> : déclaration CNSS mensuelle, écriture de paie en comptabilité (STORY-1145) et ordres de virement des salaires (STORY-1170) ; les dates de versement affichées (15 du mois suivant) sont une information, rien n’est déclaré ni payé.</li>
+  </ul></div>
+                <div class="dc-note" data-note><b>FE-145 · chiffres et contrôle.</b> Aucun taux ni montant n’est écrit à la main : <code>prototypes/exemples/generer-paie-fe145.py</code> lit <code>referentiel-social-extrait-fe145.json</code> (extrait du paquet fiscal Togo 2026 de <code>prospera-fiscal-service</code>, <code>origin/dev</code> 31dd81f, empreinte du fichier d’origine incluse), calcule bulletins, livres de paie, numéros et corps envoyés à la fiscalité, et <b>s’arrête si une identité ne tient pas</b> : brut = base − absence + primes + rappels + avantages ; net = brut − retenues − impôt − avances ; coût = brut + charges patronales ; somme des bulletins = livre de paie ; numéros consécutifs ; corps fiscal sans nom ni numéro ; deux implémentations de la retenue d’impôt (entiers et fractions exactes) qui doivent s’accorder ; cas de référence : <b>un salarié au SMIG</b> (52 500 brut, 47 775 net, 64 313 de coût) et <b>un cadre</b> (700 000 brut, retenue du mois 24 108, net 612 892) ; un cadre avec heures supplémentaires <b>refusé</b>. Le JS recalcule tout et <code>window.__lot8paie.verifier()</code> rend <code>[]</code> quand tout tient (y compris : aucun code de refus visible, numéro CNSS masqué, rôle collaborateur sans clôture, période clôturée sans bouton de modification). Données fictives : noms, matricules, numéros CNSS et téléphones inventés ; aucun fichier de contribuable.</div>
+                <div class="dc-note" data-note><b>Pour la démonstration (FE-145).</b> Dossier de démonstration : <b>Ets Kossi Distribution</b> (7 salariés), puis Pharmacie du Golfe (3 salariés). Le geste principal : « Préparer la paie de novembre » (reprend octobre, primes de chaque mois comprises) → « Calculer tous les bulletins » → l’associé « Clôture ». Trois vues : <b>Le mois</b>, <b>Les salariés</b> (n° CNSS masqué, « Afficher » à la demande), <b>Les taux utilisés</b> (chaque taux avec sa source ; deux valeurs « à compléter »). En novembre, <b>Kodjo Amegah sort le 20/11</b> et <b>Dovi Mensah entre le 16/11</b> : leur salaire est proposé au prorata des jours.
+                  <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-145).</b>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pai-bench="neuf">Remettre à neuf</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pai-bench="mois">Mois en préparation (Kossi, novembre)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pai-bench="prorata">Salarié entré ou sorti en cours de mois (calculé)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pai-bench="import">Import avec erreurs ligne par ligne</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pai-bench="incomplet">Référentiel incomplet : heures supplémentaires d’un cadre</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pai-bench="amu">Référentiel incomplet : taux de l’AMU manquant</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pai-bench="cloturee">Période clôturée (octobre)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pai-bench="rappel">Corriger le mois suivant (rappel sur octobre)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pai-bench="golfe">Autre client (Pharmacie du Golfe)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pai-bench="sansalarie">Client sans salarié (Boulangerie Tokoin)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pai-bench="ferme">Module non ouvert (bascule)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pai-bench="collab">Rôle collaborateur (sans droit de clôture)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pai-bench="associe">Rôle associé</button></div>
                 </div>
               </div>
 
@@ -23637,6 +23808,7 @@
         var memPanel = open.querySelector('[data-dc-tabpanel="memoire"]'); if (memPanel) memPanel.hidden = nom !== 'memoire';
         var arcPanel = open.querySelector('[data-dc-tabpanel="archives"]'); if (arcPanel) arcPanel.hidden = nom !== 'archives';
         var misPanel = open.querySelector('[data-dc-tabpanel="mission"]'); if (misPanel) misPanel.hidden = nom !== 'mission';
+        var paiPanel = open.querySelector('[data-dc-tabpanel="paie"]'); if (paiPanel) paiPanel.hidden = nom !== 'paie';
       }
       tabs.forEach(function (b) { b.addEventListener('click', function () { afficherOnglet(b.dataset.dcTab); }); });
 
@@ -32139,6 +32311,590 @@
         return b;
       }
       window.__lot8mis = { verifier: verifier, etat: function () { return S; }, bilan: bilan, rejouer: remettre, statut: statut, banc: banc, ouvrir: ouvrir, prochaine: function (id) { return prochaineFacture(parId(S.missions, id)); }, emettre: function (id) { emettre(parId(S.factures, id)); rendTout(); } };
+      remettre();
+    })();
+    /* ═══════════════ LOT 8 · FE-145 : la paie du mois d'un client (onglet « Paie » de la fiche dossier) ═══════════════
+       Données : #paieData, produites et vérifiées par prototypes/exemples/generer-paie-fe145.py (taux lus au paquet fiscal Togo 2026,
+       jamais écrits ici). Le JS refait le calcul comme le fera le serveur (cotisations au franc le plus proche, retenue d'impôt du mois
+       = impôt de l'année sur 12 mois de ce salaire / 12) et window.__lot8paie.verifier() relit les identités. Aucun code de refus
+       n'est écrit à l'écran : des phrases ; les codes vivent dans les notes de conception. Un geste : « Préparer la paie du mois »
+       reprend le mois précédent ; tout le reste se calcule. */
+    (function () {
+      var elD = document.getElementById('paieData');
+      if (!elD) return;
+      var D0 = JSON.parse(elD.textContent), S = null, U = null, AUJ = D0.auj, OV = null;
+      var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+      var REFUS = 'Réservé à l’associé du cabinet.';
+      var TYPES = { prime: 'Prime', rappel: 'Rappel d’un mois précédent', avantage: 'Avantage en nature (logement, véhicule…)', hs: 'Heures supplémentaires', absence: 'Absence non payée', avance: 'Avance à rembourser', retenue: 'Autre retenue', salaireMois: 'Salaire du mois différent de la proposition' };
+      var TYPES_UNITE = { hs: 'heures' };
+      var MODES = { VIREMENT: 'Virement', MOBILE_MONEY: 'Mobile Money', ESPECES: 'Espèces' };
+      var BRANCHES = { prestationsFamilialesMaternite: 'CNSS · prestations familiales et maternité', risquesProfessionnels: 'CNSS · risques professionnels', pensions: 'CNSS · pensions (retraite)' };
+      function cp(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function fr(n) { return String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      function fcfa(n) { return (n < 0 ? '−' : '') + fr(n) + ' FCFA'; }
+      function jjmmaa(iso) { if (!iso) return ''; var p = String(iso).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+      function jj(iso) { var p = String(iso).slice(0, 10).split('-'); return p[2] + '/' + p[1]; }
+      function hhmm(iso) { return String(iso || '').slice(11, 16); }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function somme(a, f) { var s = 0; a.forEach(function (x) { s += f(x); }); return s; }
+      function plusMois(ym, n) { var y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1 + n; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return y + '-' + ('0' + (m + 1)).slice(-2); }
+      function moisLib(ym) { return MOIS[+ym.slice(5, 7) - 1] + ' ' + ym.slice(0, 4); }
+      function moisNom(ym) { return MOIS[+ym.slice(5, 7) - 1]; }
+      function de(ym) { var n = moisNom(ym); return (/^[aeiouhéû]/i.test(n) ? 'd’' : 'de ') + n; }
+      function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+      function nbJours(ym) { var y = +ym.slice(0, 4), m = +ym.slice(5, 7), bis = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0); return [31, bis ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]; }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+      var IC = { x: ico('<path d="M18 6 6 18M6 6l12 12"/>'), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>', 15), lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 14), plus: ico('<path d="M12 5v14M5 12h14"/>'), check: ico('<path d="M20 6 9 17l-5-5"/>', 15) };
+      function pill(c, t) { return '<span class="pai-pill ' + c + '">' + esc(t) + '</span>'; }
+      function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
+      function qui() { return admin() ? 'Awa Diallo' : 'Kofi Santos'; }
+      function hash(s) { var h = 2166136261, i, out = ''; for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } for (i = 0; i < 2; i++) { h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; out += ('00000000' + h.toString(16)).slice(-8); } return out; }
+      function maintenant() { var d = new Date(); return AUJ + 'T' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+      function nomOuvert() { var e = document.querySelector('.dc-sub[data-dc="open"] h2[data-dc-nom]'); return e ? e.textContent.trim() : ''; }
+      function parId(L, id) { var r = null; L.forEach(function (x) { if (x.id === id) r = x; }); return r; }
+
+      /* ── Le calcul : la même arithmétique entière que le script générateur ── */
+      function part(m, t) { return Math.floor((m * t + 500) / 1000); }
+      function itemRef(code) { return parId(S.ref.items.map(function (i) { return { id: i.code, i: i }; }), code); }
+      function refItem(code) { var r = null; S.ref.items.forEach(function (i) { if (i.code === code) r = i; }); return r; }
+      function manquesDe(L) {
+        var codes = S.ref.besoinsParDefaut.concat(L.hs ? S.ref.besoinsHs : []), out = [];
+        codes.forEach(function (c) { var it = refItem(c); if (!it || it.etat !== 'PUBLIE') out.push(c); });
+        return out;
+      }
+      function irppMois(brut, ret, soc, pers, K) {
+        var Un = 100000, B = brut * 12, lim = B * K.retraiteLimite * (Un / 1000), d1 = Math.min(ret * 12 * Un, lim);
+        var r2 = Math.max(0, B * Un - d1 - soc * 12 * Un), fra = Math.min(r2, K.forfait.max * Un);
+        var r3 = r2 - fra * K.forfait.taux / 1000, r4 = Math.max(0, r3 - Math.min(pers, K.famille.max) * K.famille.montant * 12 * Un);
+        var base = Math.floor(Math.floor(r4 / Un) / 1000) * 1000, tot = 0;
+        K.bareme.forEach(function (t) { var haut = t.a === null ? base : Math.min(base, t.a); tot += Math.max(0, haut - (t.de - 1)) * t.taux; });
+        var impot = Math.floor(Math.floor(tot / 1000) / 10) * 10;
+        return { brutAnnualise: B, revenuNetImposable: base, impotAnnuel: impot, retenue: Math.floor(impot / 12) };
+      }
+      function calcul(L, K) {
+        var brut = L.base - L.absence + L.primes + L.rappels + L.avantage, plancher = brut > 0 && brut < K.smig, cotisable = plancher ? K.smig : brut;
+        var cot = K.branches.map(function (b) { return { code: b.code, emp: part(cotisable, b.emp), sal: part(cotisable, b.sal) }; });
+        var amu = { emp: part(brut, K.amu.emp), sal: part(brut, K.amu.sal) };
+        var ret = 0, soc = amu.sal, totSal = amu.sal, totEmp = amu.emp;
+        cot.forEach(function (c) { if (c.code === 'pensions') ret += c.sal; else soc += c.sal; totSal += c.sal; totEmp += c.emp; });
+        var ir = irppMois(brut, ret, soc, L.personnes, K);
+        return { base: L.base, absence: L.absence, primes: L.primes, rappels: L.rappels, avantage: L.avantage, brut: brut, cotisable: cotisable, plancher: plancher, cot: cot, amu: amu, totSal: totSal, totEmp: totEmp, irpp: ir, avance: L.avance, retenue: L.retenue, net: brut - totSal - ir.retenue - L.avance - L.retenue, cout: brut + totEmp };
+      }
+      function baseMois(s, ym) {
+        var n = nbJours(ym), deb = ym + '-01', fin = ym + '-' + ('0' + n).slice(-2);
+        if (s.entree > fin || (s.sortie && s.sortie < deb)) return null;
+        var d1 = s.entree >= deb ? +s.entree.slice(8) : 1, d2 = s.sortie && s.sortie <= fin ? +s.sortie.slice(8) : n, jours = d2 - d1 + 1;
+        if (jours >= n) return { montant: s.base, jours: n, sur: n };
+        return { montant: Math.floor((s.base * jours * 2 + n) / (2 * n)), jours: jours, sur: n };
+      }
+      function ligneDe(s, ym, els) {
+        var b = baseMois(s, ym); if (!b) return null;
+        var L = { base: b.montant, absence: 0, primes: 0, rappels: 0, avantage: 0, hs: 0, avance: 0, retenue: 0, personnes: s.charges }, cle = { prime: 'primes', rappel: 'rappels', avantage: 'avantage', absence: 'absence', avance: 'avance', retenue: 'retenue' };
+        els.forEach(function (e) { if (e.sal !== s.id) return; if (e.type === 'salaireMois') L.base = e.montant; else if (e.type === 'hs') L.hs += e.heures; else L[cle[e.type]] += e.montant; });
+        return { L: L, b: b };
+      }
+      function totauxLivre(bs) {
+        var t = { brut: 0, cotSal: 0, impot: 0, retenues: 0, net: 0, cotEmp: 0, cout: 0, nb: bs.length };
+        bs.forEach(function (r) { t.brut += r.brut; t.cotSal += r.totSal; t.impot += r.irpp.retenue; t.retenues += r.avance + r.retenue; t.net += r.net; t.cotEmp += r.totEmp; t.cout += r.cout; });
+        return t;
+      }
+      function echeance(ym) { var m = plusMois(ym, 1); return m + '-' + ('0' + S.ref.calc.jourLimite).slice(-2); }
+      function phraseManque(codes) {
+        var its = codes.map(refItem).filter(Boolean), u = [];
+        its.forEach(function (i) { if (u.indexOf(i) < 0) u.push(i); });
+        if (!u.length) return '';
+        var noms = u.map(function (i) { return i.nom; });
+        var liste = noms.length === 1 ? noms[0] : noms.slice(0, -1).join(', ') + ' et ' + noms[noms.length - 1];
+        var verbe = u.length === 1 ? (u[0].genre === 'f' ? ' n’est pas encore publiée' : ' n’est pas encore publié') : ' ne sont pas encore publiés';
+        return cap(liste) + verbe + ' : Money Vibes doit compléter le référentiel. Les bulletins attendront.';
+      }
+
+      /* ── Clients, périodes, bulletins ── */
+      function codeClient(nom) { var m = nom.replace(/[^A-Za-zÀ-ÿ ]/g, ' ').split(/\s+/).filter(Boolean), w = m[m.length - 1] || 'CLIENT'; return w.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().slice(0, 6); }
+      function clientOuvert() {
+        var nom = nomOuvert(); if (!nom) return null;
+        var c = null; S.clients.forEach(function (x) { if (x.nom === nom) c = x; });
+        if (!c) { c = { id: 'c' + (++U.seq), nom: nom, code: codeClient(nom), salaries: [], periodes: {} }; S.clients.push(c); }
+        return c;
+      }
+      function mois(c) { var l = Object.keys(c.periodes); return l.sort(); }
+      function dernierClos(c) { var r = null; mois(c).forEach(function (m) { if (c.periodes[m].etat === 'CLOTUREE') r = m; }); return r; }
+      function moisProposes(c) {
+        var l = mois(c), prochain = l.length ? plusMois(l[l.length - 1], 1) : D0.moisEnPrep;
+        if (l.length && c.periodes[l[l.length - 1]].etat !== 'CLOTUREE') prochain = null;
+        if (prochain && prochain > AUJ.slice(0, 7)) prochain = null;
+        var out = l.slice(); if (prochain) out.push(prochain);
+        if (!out.length) out.push(D0.moisEnPrep);
+        return out;
+      }
+      function actifs(c, ym) { return c.salaries.filter(function (s) { return baseMois(s, ym); }); }
+      function bulletinsDe(p) { return !p ? [] : p.etat === 'CLOTUREE' ? p.bulletins : (p.calcul ? p.calcul.bulletins : []); }
+      function bulletinDe(p, sid) { var r = null; bulletinsDe(p).forEach(function (b) { if (b.sal === sid) r = b; }); return r; }
+      function refusDe(p, sid) { var r = null; if (p && p.calcul) p.calcul.refus.forEach(function (x) { if (x.sal === sid) r = x; }); return r; }
+      function invalider(c) { Object.keys(c.periodes).forEach(function (m) { if (c.periodes[m].etat !== 'CLOTUREE') c.periodes[m].calcul = null; }); }
+      function prepare(c, ym) {
+        var prev = null; mois(c).forEach(function (m) { if (m < ym) prev = m; });
+        var els = [];
+        if (prev) c.periodes[prev].elements.forEach(function (e) { if (e.chaqueMois) { var n = cp(e); n.id = 'E' + (++U.seq); n.origine = 'REPRIS'; els.push(n); } });
+        c.periodes[ym] = { etat: 'EN_PREPARATION', elements: els, calcul: null, ref: S.ref.version };
+        return c.periodes[ym];
+      }
+      function calculer(c, ym) {
+        var p = c.periodes[ym], bs = [], refus = [];
+        actifs(c, ym).forEach(function (s) {
+          var x = ligneDe(s, ym, p.elements), m = manquesDe(x.L);
+          if (m.length) { refus.push({ sal: s.id, manques: m }); return; }
+          var r = calcul(x.L, S.ref.calc); r.sal = s.id; r.matricule = s.matricule; r.nom = s.nom; r.jours = x.b.jours; r.sur = x.b.sur; r.personnes = s.charges; bs.push(r);
+        });
+        bs.sort(function (a, b) { return a.matricule < b.matricule ? -1 : 1; });
+        p.calcul = { bulletins: bs, refus: refus, ref: S.ref.version };
+      }
+      function corpsFiscal(c, ym, bs) {
+        return bs.map(function (r) {
+          var s = parId(c.salaries, r.sal);
+          return { beneficiaireId: 'BEN-' + hash(c.code + '|' + r.matricule).slice(0, 12), type: 'SALARIE', periode: ym, source: 'IMPORT', referencePaie: 'PAIE-' + c.code + '-' + ym, montants: { salaireDeBase: r.base - r.absence, primes: r.primes + r.rappels, gratifications: 0, commissions: 0, avantagesEnNature: r.avantage, remboursementsDeFrais: 0 }, personnesACharge: s.charges };
+        });
+      }
+      function cloturer(c, ym) {
+        var p = c.periodes[ym], bs = p.calcul.bulletins.map(cp);
+        bs.forEach(function (r, i) { r.num = 'BUL-' + ym + '-' + c.code + '-' + ('000' + (i + 1)).slice(-4); r.empreinte = hash(JSON.stringify(r)).slice(0, 16); });
+        p.etat = 'CLOTUREE'; p.cloturePar = qui(); p.clotureLe = maintenant(); p.bulletins = bs; p.livre = totauxLivre(bs); p.fiscal = corpsFiscal(c, ym, bs); p.echeance = echeance(ym); p.ref = S.ref.version; p.calcul = null;
+      }
+
+      /* ── Import d'un fichier : erreurs ligne par ligne ── */
+      var COL = { 'prime': 'prime', 'avantage en nature': 'avantage', 'heures supplémentaires': 'hs', 'absence (montant retenu)': 'absence', 'avance à rembourser': 'avance', 'autre retenue': 'retenue' };
+      function lireFichier(txt, c, ym) {
+        var lignes = String(txt).replace(/^﻿/, '').split(/\r?\n/).filter(function (l, i) { return l.trim() !== '' || i === 0; }), res = { prets: [], erreurs: [], total: 0 };
+        if (!lignes.length) { res.erreurs.push({ n: 1, t: 'Le fichier est vide.' }); return res; }
+        var sep = lignes[0].indexOf(';') >= 0 ? ';' : ',', cols = lignes[0].split(sep).map(function (x) { return x.trim().toLowerCase(); });
+        var idx = { mat: cols.indexOf('matricule') };
+        if (idx.mat < 0) { res.erreurs.push({ n: 1, t: 'La première ligne doit contenir la colonne « Matricule » : prenez le fichier modèle.' }); return res; }
+        var vus = {}, act = actifs(c, ym);
+        lignes.slice(1).forEach(function (l, k) {
+          var n = k + 2, cel = l.split(sep), mat = (cel[idx.mat] || '').trim(), s = null, err = [], els = [];
+          if (!l.replace(/;|,/g, '').trim()) return;
+          res.total++;
+          act.forEach(function (x) { if (x.matricule === mat) s = x; });
+          if (!mat) err.push('le matricule est vide.');
+          else if (!s) err.push('le matricule « ' + mat + ' » n’existe pas chez ce client pour ' + moisLib(ym) + '.');
+          else if (vus[mat]) err.push(mat + ' figure déjà à la ligne ' + vus[mat] + ' : une ligne par personne.');
+          Object.keys(COL).forEach(function (nomCol) {
+            var j = cols.indexOf(nomCol); if (j < 0) return;
+            var v = (cel[j] || '').trim(); if (v === '') return;
+            var type = COL[nomCol], lib = nomCol.charAt(0).toUpperCase() + nomCol.slice(1);
+            if (!/^-?\d+$/.test(v)) { err.push('« ' + lib + ' » : « ' + v + ' » n’est pas un nombre entier' + (type === 'hs' ? '.' : ' de francs.')); return; }
+            if (+v < 0) { err.push('« ' + lib + ' » : un montant ne peut pas être négatif.'); return; }
+            if (+v === 0) return;
+            els.push(type === 'hs' ? { type: 'hs', heures: +v, montant: 0, libelle: 'Heures supplémentaires' } : { type: type, montant: +v, heures: 0, libelle: type === 'prime' ? 'Prime' : type === 'avantage' ? 'Avantage en nature' : type === 'absence' ? 'Absence non payée' : type === 'avance' ? 'Avance à rembourser' : 'Autre retenue' });
+          });
+          if (mat && !vus[mat]) vus[mat] = n;
+          if (err.length) res.erreurs.push({ n: n, mat: mat, t: err.join(' ') }); else res.prets.push({ n: n, sal: s, els: els, mat: mat });
+        });
+        return res;
+      }
+      function gabaritCsv(c, ym) {
+        var cols = D0.gabarit.colonnes, l = [cols.join(';')];
+        actifs(c, ym).forEach(function (s) { l.push([s.matricule, s.nom].concat(cols.slice(2).map(function () { return ''; })).join(';')); });
+        return '﻿' + l.join('\r\n') + '\r\n';
+      }
+
+      /* ═════ Rendus ═════ */
+      function btn(act, lib, cls, id, dis, titre) { return '<button class="btn ' + (cls || 'btn-ghost') + ' btn-sm" type="button" data-pai-act="' + act + '"' + (id ? ' data-id="' + esc(id) + '"' : '') + (dis ? ' disabled title="' + esc(titre || REFUS) + '"' : '') + '>' + lib + '</button>'; }
+      function btnG(act, lib, id, dis, titre) { return '<button class="btn btn-primary" type="button" data-pai-act="' + act + '"' + (id ? ' data-id="' + esc(id) + '"' : '') + (dis ? ' disabled title="' + esc(titre || REFUS) + '"' : '') + '>' + lib + '</button>'; }
+      function nonOuvert() {
+        return '<div class="pai-card"><div class="pai-empty"><b>La paie n’est pas encore ouverte pour votre cabinet.</b><br>Demandez-en l’ouverture à Money Vibes : les salariés, les bulletins et le livre de paie de vos clients apparaîtront ici.<div style="margin-top:0.7rem"><button class="btn btn-primary" type="button" data-pai-act="demander-ouverture">Demander l’ouverture de la paie</button></div></div></div>';
+      }
+      function steps(p) {
+        var lib = ['Préparer le mois', 'Ajouter ce qui change', 'Calculer', 'Clôturer'], cur = !p ? 0 : p.etat === 'CLOTUREE' ? 4 : p.calcul && !p.calcul.refus.length ? 3 : p.calcul ? 2 : 1;
+        if (p && p.etat !== 'CLOTUREE' && p.calcul && p.calcul.refus.length) cur = 2;
+        return '<div class="pai-steps">' + lib.map(function (e, k) { return '<i class="' + (k < cur ? 'fait' : k === cur ? 'cour' : '') + '">' + e + '</i>'; }).join('→') + '</div>';
+      }
+      function pillPeriode(p) {
+        if (!p) return pill('mute', 'Pas encore préparée');
+        if (p.etat === 'CLOTUREE') return pill('ok', 'Clôturée le ' + jjmmaa(p.clotureLe));
+        if (p.calcul && !p.calcul.refus.length) return pill('info', 'Calculée, à clôturer');
+        if (p.calcul) return pill('warn', 'Des bulletins attendent');
+        return pill('mute', 'En préparation');
+      }
+      function tiles(p, ym) {
+        var bs = bulletinsDe(p), t = p && p.etat === 'CLOTUREE' ? p.livre : totauxLivre(bs), ok = bs.length > 0;
+        function v(x) { return ok ? fr(x) : '—'; }
+        var e = p && p.etat === 'CLOTUREE' ? p.echeance : echeance(ym);
+        return '<div class="pai-stat"><div>Net à payer aux salariés<b>' + v(t.net) + '</b><small>' + (ok ? 'FCFA, ' + pl(t.nb, 'bulletin', 'bulletins') : 'à calculer') + '</small></div>' +
+          '<div>Coût pour le client<b>' + v(t.cout) + '</b><small>FCFA, charges patronales comprises</small></div>' +
+          '<div>À verser à la CNSS<b>' + v(t.cotSal + t.cotEmp) + '</b><small>FCFA, AMU comprise · avant le ' + jjmmaa(e) + '</small></div>' +
+          '<div>Impôt retenu à reverser<b>' + v(t.impot) + '</b><small>FCFA · avant le ' + jjmmaa(e) + '</small></div></div>';
+      }
+
+      function suite(c, ym, p) {
+        var a = admin(), n = actifs(c, ym).length, prev = null; mois(c).forEach(function (m) { if (m < ym) prev = m; });
+        if (!c.salaries.length) return { txt: 'Ce client n’a pas encore de salarié dans Prospera. Ajoutez le premier : le reste se prépare tout seul.', main: btnG('s-ajouter', 'Ajouter le premier salarié') };
+        if (!p) return { txt: prev ? 'Les ' + pl(n, 'salarié', 'salariés') + ' et leurs primes de chaque mois sont repris de ' + moisLib(prev) + '. Il n’y a rien d’autre à saisir pour commencer.' : 'Les ' + pl(n, 'salarié', 'salariés') + ' sont repris de leur fiche. Il n’y a rien d’autre à saisir pour commencer.', main: btnG('p-preparer', 'Préparer la paie ' + de(ym), ym) };
+        if (p.etat === 'CLOTUREE') {
+          var suiv = plusMois(ym, 1), ps = c.periodes[suiv], peutPrep = !ps && suiv <= AUJ.slice(0, 7);
+          return { txt: 'La paie ' + de(ym) + ' est clôturée : les bulletins et le livre de paie sont figés. La base de rémunération est déjà dans la fiscalité.', ok: true, main: peutPrep ? btnG('p-preparer', 'Préparer la paie ' + de(suiv), suiv) : '', alt: btn('p-livre', 'Voir le livre de paie') + btn('p-rappel', 'Corriger le mois suivant', 'btn-ghost', ym) };
+        }
+        if (!p.calcul) return { txt: 'La paie ' + de(ym) + ' est prête pour ' + pl(n, 'salarié', 'salariés') + '. Ajoutez ce qui change ce mois-ci (une prime, une absence…) ou calculez tout de suite.', main: btnG('p-calculer', 'Calculer tous les bulletins', ym), alt: btn('e-ajouter', IC.plus + ' Ajouter un élément') + btn('e-import', 'Importer un fichier') };
+        if (p.calcul.refus.length) {
+          var codes = []; p.calcul.refus.forEach(function (r) { r.manques.forEach(function (m) { if (codes.indexOf(m) < 0) codes.push(m); }); });
+          var qui_ = p.calcul.refus.map(function (r) { return parId(c.salaries, r.sal).nom; }).join(', ');
+          var hsEl = p.elements.filter(function (e) { return e.type === 'hs'; });
+          var cause = codes.some(function (m) { return S.ref.besoinsHs.indexOf(m) >= 0; }) && hsEl.length;
+          return { txt: phraseManque(codes) + ' Concerné' + (p.calcul.refus.length > 1 ? 's' : '') + ' : ' + esc(qui_) + '.', late: true, main: cause ? btnG('e-retirer-hs', 'Retirer les heures supplémentaires, calculer le reste', ym) : btnG('p-prevenir-mv', 'Prévenir Money Vibes'), alt: btn('v-taux', 'Voir les taux utilisés') };
+        }
+        return { txt: 'Les ' + pl(p.calcul.bulletins.length, 'bulletin est calculé', 'bulletins sont calculés') + '. Relisez le livre de paie, puis l’associé clôture le mois.', main: a ? btnG('p-cloturer', 'Clôturer la paie ' + de(ym), ym) : btnG('p-prevenir', 'Prévenir l’associé', ym), phrase: a ? '' : 'La clôture est réservée à l’associé : vous préparez, il clôture.', alt: btn('p-livre', 'Voir le livre de paie (aperçu)') + btn('e-ajouter', IC.plus + ' Ajouter un élément') };
+      }
+
+      function listeElements(c, ym, p) {
+        if (!p) return '';
+        var clos = p.etat === 'CLOTUREE', h = '<div class="pai-list"><div class="cap">Ce qui change ce mois-ci</div>';
+        if (!p.elements.length) h += '<div class="pai-empty" style="padding:0.8rem">Rien pour l’instant : tout se calcule depuis les salaires.</div>';
+        p.elements.forEach(function (e) {
+          var s = parId(c.salaries, e.sal), val = e.type === 'hs' ? pl(e.heures, 'heure', 'heures') : fcfa(e.montant);
+          h += '<div class="pai-row el" data-pai-eid="' + esc(e.id) + '"><div class="t">' + esc(s ? s.nom : '?') + '<small>' + esc(e.libelle || TYPES[e.type]) + (e.origine === 'REPRIS' ? ' · repris du mois précédent' : e.origine === 'IMPORT' ? ' · venu du fichier' : '') + (e.chaqueMois ? ' · chaque mois' : '') + '</small></div><div class="m">' + (e.type === 'absence' || e.type === 'avance' || e.type === 'retenue' ? '−' : '') + val + '</div><div class="acts">' + (clos ? pill('mute', 'figé') : btn('e-suppr', 'Retirer', 'btn-ghost', e.id)) + '</div></div>';
+        });
+        h += '</div>';
+        return h;
+      }
+      function listeBulletins(c, ym, p) {
+        var act = actifs(c, ym), clos = p && p.etat === 'CLOTUREE', h = '<div class="pai-list"><div class="cap">Les bulletins de ' + moisLib(ym) + '</div>';
+        act.forEach(function (s) {
+          var b = p ? bulletinDe(p, s.id) : null, rf = p ? refusDe(p, s.id) : null, bm = baseMois(s, ym), note = [];
+          if (bm.jours < bm.sur) note.push((s.sortie && s.sortie <= ym + '-31' && s.sortie >= ym + '-01' ? 'sorti le ' + jj(s.sortie) : 'entré le ' + jj(s.entree)) + ' : ' + bm.jours + ' jours sur ' + bm.sur + ', salaire au prorata');
+          if (b && b.plancher) note.push('cotisations calculées sur le SMIG');
+          h += '<div class="pai-row bul" data-pai-sid="' + esc(s.id) + '"><div class="t">' + esc(s.nom) + '<small>' + esc(s.poste) + ' · ' + esc(s.categorie) + (b && b.num ? ' · ' + esc(b.num) : '') + (note.length ? '<br>' + esc(note.join(' · ')) : '') + '</small></div>';
+          if (b) h += '<div class="m">' + fr(b.brut) + '<small>brut</small></div><div class="m">' + fr(b.net) + '<small>net à payer</small></div><div class="m">' + fr(b.cout) + '<small>coût</small></div><div class="acts">' + btn('b-voir', 'Voir le bulletin', 'btn-ghost', s.id) + '</div>';
+          else if (rf) h += '<div class="pai-wait">' + IC.warn + '<span>En attente : ' + esc(phraseManque(rf.manques)) + '</span></div><div class="acts">' + pill('warn', 'En attente') + '</div>';
+          else h += '<div class="pai-wait pai-todo"><span>' + (p ? 'À calculer' : 'Pas encore préparé') + '</span></div><div class="acts">' + pill('mute', 'À calculer') + '</div>';
+          h += '</div>';
+        });
+        if (p && p.etat === 'CLOTUREE' || (p && p.calcul && p.calcul.bulletins.length)) {
+          var t = clos ? p.livre : totauxLivre(p.calcul.bulletins);
+          h += '<div class="pai-row bul tot"><div class="t">Total du livre de paie<small>' + pl(t.nb, 'bulletin', 'bulletins') + '</small></div><div class="m">' + fr(t.brut) + '<small>brut</small></div><div class="m">' + fr(t.net) + '<small>net à payer</small></div><div class="m">' + fr(t.cout) + '<small>coût</small></div><div class="acts"></div></div>';
+        }
+        return h + '</div>';
+      }
+      function blocFiscal(c, ym, p) {
+        if (!p || p.etat !== 'CLOTUREE') return '';
+        return '<details class="pai-fold"><summary>Ce qui est parti dans la fiscalité (sans nom, ni matricule, ni numéro CNSS)</summary><div class="pai-in"><p style="margin:0 0 0.4rem">La base de rémunération de ' + pl(p.fiscal.length, 'personne est arrivée', 'personnes sont arrivées') + ' toute seule dans la fiscalité du client : rien à ressaisir. Chaque personne y est un identifiant sans nom.</p>' +
+          p.fiscal.map(function (f) { return '<div class="pai-fisc"><code>' + esc(f.beneficiaireId) + '</code><span>salaire ' + fr(f.montants.salaireDeBase) + ' · primes ' + fr(f.montants.primes) + (f.montants.avantagesEnNature ? ' · avantages ' + fr(f.montants.avantagesEnNature) : '') + ' · ' + pl(f.personnesACharge, 'personne à charge', 'personnes à charge') + '</span></div>'; }).join('') + '</div></details>';
+      }
+
+      function rendMois(c) {
+        var ym = U.ym && U.cid === c.id ? U.ym : null, ms_ = moisProposes(c);
+        if (!ym || ms_.indexOf(ym) < 0) ym = ms_.filter(function (m) { return !c.periodes[m] || c.periodes[m].etat !== 'CLOTUREE'; })[0] || ms_[ms_.length - 1];
+        U.ym = ym; U.cid = c.id;
+        var p = c.periodes[ym] || null, st = suite(c, ym, p), h = '';
+        h += '<div class="pai-chips" role="group" aria-label="Mois de paie">' + ms_.map(function (m) { var q = c.periodes[m]; return '<button type="button" class="pai-chip" aria-pressed="' + (m === ym) + '" data-pai-act="p-mois" data-id="' + m + '">' + esc(moisLib(m)) + (q && q.etat === 'CLOTUREE' ? ' ' + IC.check : '') + '</button>'; }).join('') + '</div>';
+        h += '<div class="pai-next"><b>Prochaine étape</b><div class="pai-todo' + (st.late ? ' late' : '') + '"><span>' + st.txt + (st.phrase ? '<br><small style="color:var(--muted-fg);font-weight:400">' + IC.lock + ' ' + st.phrase + '</small>' : '') + '</span>' + (st.main || '') + '</div>' + (st.alt ? '<div class="pai-acts">' + st.alt + '</div>' : '') + '</div>';
+        h += '<div class="pai-card"><div class="pai-head"><div><h3>Paie ' + de(ym) + ' 2026'.slice(0, 0) + '</h3><div class="sub">' + esc(c.nom) + ' · ' + pl(actifs(c, ym).length, 'salarié', 'salariés') + (p && p.ref ? ' · taux ' + esc(p.ref) : '') + '</div></div><div>' + pillPeriode(p) + '</div></div><div style="margin-top:0.6rem">' + steps(p) + '</div></div>';
+        if (p) h += tiles(p, ym);
+        if (p && p.etat === 'CLOTUREE') h += '<div class="pai-note ok">' + IC.lock + '<span>Cette période est clôturée : rien ne s’y modifie plus. Une erreur se corrige par un rappel sur le mois suivant.<small>Clôturée le ' + jjmmaa(p.clotureLe) + ' à ' + hhmm(p.clotureLe) + ' par ' + esc(p.cloturePar) + '.</small></span></div>';
+        if (p) h += listeElements(c, ym, p);
+        h += listeBulletins(c, ym, p);
+        h += blocFiscal(c, ym, p);
+        return h;
+      }
+      function rendSalaries(c) {
+        var h = '<div class="pai-card"><div class="pai-head"><div><h3>Les salariés de ' + esc(c.nom) + '</h3><div class="sub">' + pl(c.salaries.length, 'personne', 'personnes') + ' · le numéro CNSS et les coordonnées sont masqués tant que vous ne les demandez pas</div></div><div>' + btnG('s-ajouter', IC.plus + ' Ajouter un salarié') + '</div></div></div>';
+        h += '<div class="pai-list"><div class="cap">Salariés</div>';
+        if (!c.salaries.length) h += '<div class="pai-empty">Aucun salarié pour l’instant.</div>';
+        c.salaries.forEach(function (s) {
+          var etat = s.sortie ? (s.sortie <= AUJ ? 'sorti le ' + jjmmaa(s.sortie) : 'sort le ' + jjmmaa(s.sortie)) : (s.entree > AUJ ? 'entre le ' + jjmmaa(s.entree) : 'en poste');
+          h += '<div class="pai-row sal" data-pai-sid="' + esc(s.id) + '"><div class="t">' + esc(s.nom) + '<small>' + esc(s.poste) + ' · ' + esc(s.categorie) + ' · ' + esc(s.contrat) + ' · entré le ' + jjmmaa(s.entree) + '</small></div><div class="m">' + fr(s.base) + '<small>salaire de base</small></div><div>' + pill(s.sortie ? 'mute' : 'ok', etat) + '</div><div class="acts">' + btn('s-fiche', 'Voir la fiche', 'btn-ghost', s.id) + '</div></div>';
+        });
+        return h + '</div>';
+      }
+      function rendTaux() {
+        var R = S.ref, nb = R.items.filter(function (i) { return i.etat !== 'PUBLIE'; }).length;
+        var h = '<div class="pai-card"><div class="pai-head"><div><h3>Les taux utilisés</h3><div class="sub">Référentiel social du Togo, version ' + esc(R.version) + (R.provisoire ? ' (provisoire : lu au paquet fiscal Togo 2026 en attendant la console)' : '') + ' · empreinte ' + esc(R.empreinte) + '</div></div><div>' + (nb ? pill('warn', pl(nb, 'valeur à compléter', 'valeurs à compléter')) : pill('ok', 'Complet')) + '</div></div></div>';
+        h += '<div class="pai-note warn">' + IC.warn + '<span>Ces taux et ce barème doivent encore être confirmés par votre fiscaliste : le paquet fiscal dont ils sont tirés porte la mention « à valider par un expert ». Chaque valeur dit d’où elle vient ; une valeur sans source n’est jamais devinée.</span></div>';
+        h += '<div class="pai-list"><div class="cap">Chaque taux avec sa source</div>';
+        R.items.forEach(function (i) {
+          h += '<div class="pai-row taux" data-pai-ref="' + esc(i.code) + '"><div class="t">' + esc(i.lib) + '<small>' + (i.etat === 'PUBLIE' ? esc(i.valeur) : 'Pas encore publié : Money Vibes doit compléter le référentiel. Les calculs qui en dépendent attendent.') + '</small></div><div class="src">' + (i.etat === 'PUBLIE' ? esc(i.source) + '<small>' + esc(i.date) + '</small>' : '<small>aucune source dans le dépôt</small>') + '</div><div>' + (i.etat === 'PUBLIE' ? pill('ok', 'Publié') : pill('warn', 'À compléter')) + '</div></div>';
+        });
+        return h + '</div>';
+      }
+      function rendDos() {
+        var el = document.querySelector('[data-pai-dos]'); if (!el) return;
+        if (!S) { el.innerHTML = ''; return; }
+        if (!S.ouvert) { el.innerHTML = nonOuvert(); return; }
+        var c = clientOuvert();
+        if (!c) { el.innerHTML = '<div class="pai-card"><div class="pai-empty">Ce dossier est celui du cabinet lui-même : il n’a pas de paie à préparer.</div></div>'; return; }
+        if (!c.salaries.length && U.vue === 'mois') { U.cid = c.id; }
+        var h = '<div class="pai-chips pai-vues" role="group" aria-label="Que voir ?">' + [['mois', 'Le mois'], ['salaries', 'Les salariés'], ['taux', 'Les taux utilisés']].map(function (v) { return '<button type="button" class="pai-chip" aria-pressed="' + (U.vue === v[0]) + '" data-pai-act="vue" data-id="' + v[0] + '">' + v[1] + '</button>'; }).join('') + '</div>';
+        h += U.vue === 'salaries' ? rendSalaries(c) : U.vue === 'taux' ? rendTaux() : rendMois(c);
+        el.innerHTML = h;
+      }
+
+      /* ── Documents : bulletin, livre de paie ── */
+      function ligneDoc(l, v, g) { return '<tr' + (g ? ' class="g"' : '') + '><td>' + l + '</td><td class="r">' + v + '</td></tr>'; }
+      function docBulletin(c, s, ym, b, p) {
+        var cr = U.reveal[s.id], cnss = cr ? s.cnss : '••••••• ' + s.cnss.slice(-3), clos = p.etat === 'CLOTUREE';
+        var cot = b.cot.map(function (x) { return '<tr><td>' + BRANCHES[x.code] + ' <span class="g">' + (x.sal ? '(part salarié)' : '(part employeur seule)') + '</span></td><td class="r">' + (x.sal ? '−' + fr(x.sal) : '0') + '</td><td class="r">' + fr(x.emp) + '</td></tr>'; }).join('');
+        return '<div class="pai-doc"><div><b>' + esc(S.cabinet) + '</b> pour <b>' + esc(c.nom) + '</b></div><h4>' + (clos ? 'Bulletin de paie ' + esc(b.num) : 'Aperçu du bulletin de ' + moisLib(ym) + ' (le numéro vient à la clôture)') + '</h4>' +
+          '<div>' + esc(s.nom) + ' · ' + esc(s.poste) + ' · ' + esc(s.categorie) + ', ' + esc(s.contrat) + ' · matricule ' + esc(s.matricule) + ' · n° CNSS ' + esc(cnss) + '</div><div>Période : ' + moisLib(ym) + (b.jours < b.sur ? ' (' + b.jours + ' jours sur ' + b.sur + ')' : '') + ' · paiement par ' + MODES[s.mode].toLowerCase() + '</div>' +
+          '<table><thead><tr><th>Ce que vous gagnez</th><th class="r">FCFA</th></tr></thead><tbody>' + ligneDoc('Salaire du mois', fr(b.base)) + (b.primes ? ligneDoc('Primes', fr(b.primes)) : '') + (b.rappels ? ligneDoc('Rappels de mois précédents', fr(b.rappels)) : '') + (b.avantage ? ligneDoc('Avantages en nature', fr(b.avantage)) : '') + (b.absence ? ligneDoc('Absences non payées', '−' + fr(b.absence)) : '') + ligneDoc('<b>Salaire brut</b>', '<b>' + fr(b.brut) + '</b>', 1) + '</tbody></table>' +
+          '<table><thead><tr><th>Ce qui est retenu</th><th class="r">Retenu</th><th class="r">Part patronale</th></tr></thead><tbody>' + cot + '<tr><td>AMU · assurance maladie universelle</td><td class="r">−' + fr(b.amu.sal) + '</td><td class="r">' + fr(b.amu.emp) + '</td></tr><tr><td>Impôt sur le salaire (retenue du mois)</td><td class="r">−' + fr(b.irpp.retenue) + '</td><td class="r"></td></tr>' + (b.avance ? '<tr><td>Avance remboursée</td><td class="r">−' + fr(b.avance) + '</td><td class="r"></td></tr>' : '') + (b.retenue ? '<tr><td>Autre retenue</td><td class="r">−' + fr(b.retenue) + '</td><td class="r"></td></tr>' : '') + '</tbody></table>' +
+          '<div class="pai-total">Net à payer : ' + fr(b.net) + ' FCFA</div><div>Coût pour l’employeur : ' + fr(b.cout) + ' FCFA (brut ' + fr(b.brut) + ' + charges patronales ' + fr(b.totEmp) + ').</div>' +
+          '<div class="pied">Taux ' + esc(p.ref || S.ref.version) + (clos ? ' · empreinte ' + esc(b.empreinte) + ' · figé le ' + jjmmaa(p.clotureLe) : ' · rien n’est figé avant la clôture') + (b.plancher ? ' · cotisations calculées sur le SMIG, le salaire étant en dessous' : '') + '</div></div>';
+      }
+      function docLivre(c, ym, p) {
+        var bs = bulletinsDe(p), t = p.etat === 'CLOTUREE' ? p.livre : totauxLivre(bs);
+        var lg = bs.map(function (b) { return '<tr><td>' + esc(b.nom) + '</td><td class="r">' + fr(b.brut) + '</td><td class="r">' + fr(b.totSal) + '</td><td class="r">' + fr(b.irpp.retenue) + '</td><td class="r">' + fr(b.avance + b.retenue) + '</td><td class="r">' + fr(b.net) + '</td><td class="r">' + fr(b.totEmp) + '</td><td class="r">' + fr(b.cout) + '</td></tr>'; }).join('');
+        return '<div class="pai-doc"><div><b>' + esc(S.cabinet) + '</b> pour <b>' + esc(c.nom) + '</b></div><h4>Livre de paie ' + de(ym) + ' 2026'.slice(0, 0) + (p.etat === 'CLOTUREE' ? '' : ' (aperçu)') + '</h4><table><thead><tr><th>Salarié</th><th class="r">Brut</th><th class="r">Retenues salariales</th><th class="r">Impôt</th><th class="r">Avances et retenues</th><th class="r">Net</th><th class="r">Charges patronales</th><th class="r">Coût</th></tr></thead><tbody>' + lg +
+          '</tbody><tfoot><tr><td><b>Total</b></td><td class="r"><b>' + fr(t.brut) + '</b></td><td class="r"><b>' + fr(t.cotSal) + '</b></td><td class="r"><b>' + fr(t.impot) + '</b></td><td class="r"><b>' + fr(t.retenues) + '</b></td><td class="r"><b>' + fr(t.net) + '</b></td><td class="r"><b>' + fr(t.cotEmp) + '</b></td><td class="r"><b>' + fr(t.cout) + '</b></td></tr></tfoot></table><div class="pied">Taux ' + esc(p.ref || S.ref.version) + '</div></div>';
+      }
+      function livreCsv(c, ym, p) {
+        var bs = bulletinsDe(p), t = p.etat === 'CLOTUREE' ? p.livre : totauxLivre(bs);
+        var l = [['Numéro', 'Matricule', 'Salarié', 'Brut', 'Retenues salariales', 'Impôt', 'Avances et retenues', 'Net', 'Charges patronales', 'Coût employeur'].join(';')];
+        bs.forEach(function (b) { l.push([b.num || '', b.matricule, b.nom, b.brut, b.totSal, b.irpp.retenue, b.avance + b.retenue, b.net, b.totEmp, b.cout].join(';')); });
+        l.push(['', '', 'Total', t.brut, t.cotSal, t.impot, t.retenues, t.net, t.cotEmp, t.cout].join(';'));
+        return '﻿' + l.join('\r\n') + '\r\n';
+      }
+      function telecharger(nom, txt, type) { try { var b = new Blob([txt], { type: type || 'text/html' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nom; document.body.appendChild(a); a.click(); a.remove(); notify('success', 'Téléchargé', nom); } catch (e) { notify('error', 'Téléchargement impossible', 'Réessayez dans un instant.'); } }
+
+      /* ── Fenêtres ── */
+      function ouvrir(o) { U.ov = o; rendOv(); }
+      function fermer() { U.ov = null; rendOv(); }
+      function champ(lib, nom, val, type, ph, extra) { return '<label class="pai-f">' + lib + '<input type="' + (type || 'text') + '" data-pai-f="' + nom + '" value="' + esc(val == null ? '' : val) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + (extra || '') + '></label>'; }
+      function boite(titre, sous, corps, pied) { return '<div class="pai-box" role="dialog" aria-modal="true" aria-label="' + esc(titre) + '"><header><div><b>' + esc(titre) + '</b>' + (sous ? '<small>' + sous + '</small>' : '') + '</div><button class="btn btn-ghost btn-sm" type="button" data-pai-act="fermer" aria-label="Fermer">' + IC.x + '</button></header><div class="bd">' + corps + '</div><footer>' + pied + '</footer></div>'; }
+      function rendOv() {
+        if (!OV) return;
+        var o = U && U.ov;
+        if (!o || !S) { OV.hidden = true; OV.innerHTML = ''; return; }
+        var c = S.clients.filter(function (x) { return x.id === U.cid; })[0] || clientOuvert(), ym = U.ym, p = c && c.periodes[ym], h = '', s;
+        if (!c || ((o.k === 'bulletin' || o.k === 'livre') && (!p || !bulletinsDe(p).length)) || (o.k === 'rappel' && (!p || p.etat !== 'CLOTUREE')) || (o.k === 'cloture' && (!p || !p.calcul)) || ((o.k === 'element' || o.k === 'import') && !p)) { U.ov = null; OV.hidden = true; OV.innerHTML = ''; return; }
+        if (o.k === 'salarie') {
+          s = o.sid ? parId(c.salaries, o.sid) : { id: null, nom: '', poste: '', categorie: 'Employé', contrat: 'CDI', entree: AUJ, sortie: null, base: '', charges: 0, mode: 'VIREMENT', tel: '', cnss: '' };
+          var rv = s.id && U.reveal[s.id];
+          var corps = '<div class="pai-g2">' + champ('Nom et prénom', 'nom', s.nom) + champ('Poste', 'poste', s.poste) + '</div>' +
+            '<div class="pai-g2"><label class="pai-f">Catégorie<select data-pai-f="categorie"><option' + (s.categorie === 'Employé' ? ' selected' : '') + '>Employé</option><option' + (s.categorie === 'Cadre' ? ' selected' : '') + '>Cadre</option></select></label><label class="pai-f">Contrat<select data-pai-f="contrat"><option' + (s.contrat === 'CDI' ? ' selected' : '') + '>CDI</option><option' + (s.contrat === 'CDD' ? ' selected' : '') + '>CDD</option></select></label></div>' +
+            '<div class="pai-g2">' + champ('Date d’entrée', 'entree', s.entree, 'date') + champ('Date de sortie (si la personne part)', 'sortie', s.sortie || '', 'date') + '</div>' +
+            '<div class="pai-g2">' + champ('Salaire de base par mois (FCFA)', 'base', s.base, 'number', '', ' min="0" step="1"') + champ('Personnes à charge', 'charges', s.charges, 'number', '', ' min="0" step="1"') + '</div>' +
+            '<div class="pai-g2"><label class="pai-f">Comment il est payé<select data-pai-f="mode">' + Object.keys(MODES).map(function (k) { return '<option value="' + k + '"' + (s.mode === k ? ' selected' : '') + '>' + MODES[k] + '</option>'; }).join('') + '</select></label></div>' +
+            (s.id ? '<div class="pai-note">' + IC.lock + '<span><b>Numéro CNSS :</b> ' + esc(rv ? s.cnss : '••••••• ' + s.cnss.slice(-3)) + ' · <b>Téléphone :</b> ' + esc(s.tel) + '<br><button class="btn btn-ghost btn-sm" type="button" data-pai-act="s-reveler" data-id="' + esc(s.id) + '" style="margin-top:0.3rem">' + (rv ? 'Masquer le numéro' : 'Afficher le numéro CNSS') + '</button><small>L’affichage d’un numéro est inscrit au journal du dossier. Rien de tout cela ne part dans la fiscalité.</small></span></div>' : champ('Numéro CNSS (facultatif, masqué ensuite)', 'cnss', '', 'text', '10 chiffres')) +
+            (o.err ? '<div class="pai-note ko">' + IC.warn + '<span>' + esc(o.err) + '</span></div>' : '');
+          h = boite(s.id ? s.nom : 'Nouveau salarié', s.id ? 'Matricule ' + esc(s.matricule) : 'Le matricule est donné tout seul', corps, '<button class="btn btn-ghost" type="button" data-pai-act="fermer">Annuler</button><button class="btn btn-primary" type="button" data-pai-act="s-enregistrer" data-id="' + esc(s.id || '') + '">Enregistrer</button>');
+        } else if (o.k === 'element') {
+          var act = actifs(c, ym), tp = o.type || 'prime', hs = tp === 'hs';
+          corps = '<label class="pai-f">Pour qui ?<select data-pai-f="sal">' + act.map(function (x) { return '<option value="' + x.id + '"' + (o.sal === x.id ? ' selected' : '') + '>' + esc(x.nom) + '</option>'; }).join('') + '</select></label>' +
+            '<label class="pai-f">Quoi ?<select data-pai-f="type" data-pai-redraw>' + Object.keys(TYPES).map(function (k) { return '<option value="' + k + '"' + (tp === k ? ' selected' : '') + '>' + TYPES[k] + '</option>'; }).join('') + '</select></label>' +
+            '<div class="pai-g2">' + (hs ? champ('Nombre d’heures', 'heures', o.heures || '', 'number', '', ' min="1" step="1"') : champ('Montant (FCFA, une seule saisie)', 'montant', o.montant || '', 'number', '', ' min="1" step="1"')) + champ('Intitulé (facultatif)', 'libelle', o.libelle || '', 'text', TYPES[tp]) + '</div>' +
+            (tp === 'prime' || tp === 'avance' ? '<label style="display:flex;gap:0.5rem;align-items:center;font-size:0.88rem"><input type="checkbox" data-pai-f="chaque"' + (o.chaque ? ' checked' : '') + '> Chaque mois (reprise automatique au prochain mois)</label>' : '') +
+            (hs ? '<div class="pai-note warn">' + IC.warn + '<span>' + esc(phraseManque(S.ref.besoinsHs.filter(function (m) { return refItem(m) && refItem(m).etat !== 'PUBLIE'; }))) + '<small>Vous pouvez saisir les heures : elles seront calculées dès que le référentiel sera complété.</small></span></div>' : '') +
+            (o.err ? '<div class="pai-note ko">' + IC.warn + '<span>' + esc(o.err) + '</span></div>' : '');
+          h = boite('Ajouter un élément', moisLib(ym), corps, '<button class="btn btn-ghost" type="button" data-pai-act="fermer">Annuler</button><button class="btn btn-primary" type="button" data-pai-act="e-ajouter-ok">Ajouter</button>');
+        } else if (o.k === 'import') {
+          var r = o.res;
+          corps = '<div class="pai-note">' + IC.info + '<span>Un fichier, une ligne par personne. Prenez le modèle : il contient déjà les ' + pl(actifs(c, ym).length, 'salarié', 'salariés') + '.<div style="margin-top:0.4rem"><button class="btn btn-ghost btn-sm" type="button" data-pai-act="i-gabarit">Télécharger le fichier modèle</button></div></span></div>' +
+            '<label class="pai-f">Votre fichier rempli (.csv)<input type="file" accept=".csv,.txt" data-pai-file></label><div><button class="btn btn-ghost btn-sm" type="button" data-pai-act="i-exemple">Essayer avec un fichier d’exemple</button></div>';
+          if (r) {
+            corps += '<div class="pai-note ' + (r.erreurs.length ? 'warn' : 'ok') + '">' + (r.erreurs.length ? IC.warn : IC.check) + '<span><b>' + pl(r.prets.length, 'ligne prête', 'lignes prêtes') + (r.erreurs.length ? ' · ' + pl(r.erreurs.length, 'ligne à corriger', 'lignes à corriger') : '') + '</b> sur ' + pl(r.total, 'ligne lue', 'lignes lues') + '.<small>Rien n’est importé tant que vous ne cliquez pas sur le bouton du bas.</small></span></div>';
+            if (r.erreurs.length) corps += '<div class="pai-list" data-pai-erreurs><div class="cap">À corriger dans le fichier</div>' + r.erreurs.map(function (e) { return '<div class="pai-row err"><div class="t">Ligne ' + e.n + (e.mat ? ' · ' + esc(e.mat) : '') + '<small>' + esc(e.t) + '</small></div></div>'; }).join('') + '</div>';
+          }
+          h = boite('Importer les éléments du mois', moisLib(ym), corps, '<button class="btn btn-ghost" type="button" data-pai-act="fermer">Fermer</button>' + (r ? '<button class="btn btn-primary" type="button" data-pai-act="i-importer"' + (r.prets.length ? '' : ' disabled') + '>' + (r.prets.length ? 'Importer ' + pl(r.prets.length, 'ligne prête', 'lignes prêtes') : 'Aucune ligne à importer') + '</button>' : ''));
+        } else if (o.k === 'bulletin') {
+          s = parId(c.salaries, o.sid); var b = bulletinDe(p, o.sid);
+          h = boite('Bulletin de ' + s.nom, moisLib(ym), docBulletin(c, s, ym, b, p), '<button class="btn btn-ghost" type="button" data-pai-act="s-reveler" data-id="' + esc(s.id) + '">' + (U.reveal[s.id] ? 'Masquer le numéro CNSS' : 'Afficher le numéro CNSS') + '</button><button class="btn btn-ghost" type="button" data-pai-act="b-dl" data-id="' + esc(s.id) + '">Télécharger (PDF)</button><button class="btn btn-primary" type="button" data-pai-act="fermer">Fermer</button>');
+        } else if (o.k === 'livre') {
+          h = boite('Livre de paie ' + de(ym), esc(c.nom), docLivre(c, ym, p), '<button class="btn btn-ghost" type="button" data-pai-act="l-pdf">Télécharger (PDF)</button><button class="btn btn-ghost" type="button" data-pai-act="l-xls">Télécharger (Excel)</button><button class="btn btn-primary" type="button" data-pai-act="fermer">Fermer</button>');
+        } else if (o.k === 'cloture') {
+          var t = totauxLivre(p.calcul.bulletins);
+          corps = '<div class="pai-note warn">' + IC.warn + '<span><b>Après la clôture, rien ne se modifie plus.</b> Une erreur se corrigera par un rappel sur le mois suivant.</span></div><dl class="pai-kv"><dt>Bulletins</dt><dd>' + pl(t.nb, 'bulletin', 'bulletins') + ', numérotés à la clôture</dd><dt>Net à payer</dt><dd>' + fcfa(t.net) + '</dd><dt>Coût pour le client</dt><dd>' + fcfa(t.cout) + '</dd><dt>Dans la fiscalité</dt><dd>La base de rémunération de chacun part toute seule, sans nom ni numéro CNSS.</dd></dl>';
+          h = boite('Clôturer la paie ' + de(ym), esc(c.nom), corps, '<button class="btn btn-ghost" type="button" data-pai-act="fermer">Pas maintenant</button><button class="btn btn-primary" type="button" data-pai-act="p-cloturer-ok" data-id="' + ym + '">Clôturer la paie</button>');
+        } else if (o.k === 'rappel') {
+          var cible = ym, ancien = null; mois(c).forEach(function (m) { if (m > ym && (!c.periodes[m] || c.periodes[m].etat !== 'CLOTUREE') && !ancien) ancien = m; });
+          cible = ancien || plusMois(mois(c)[mois(c).length - 1], 1); if (c.periodes[plusMois(ym, 1)] && c.periodes[plusMois(ym, 1)].etat === 'CLOTUREE') { /* le premier mois ouvert */ }
+          var pp = c.periodes[ym];
+          corps = '<div class="pai-note">' + IC.info + '<span>' + moisLib(ym) + ' ne bouge pas : le montant s’ajoute à la paie ' + de(cible) + '.' + (cible !== plusMois(ym, 1) ? '<small>' + cap(moisNom(plusMois(ym, 1))) + ' est déjà clôturé : le rappel va sur ' + moisLib(cible) + ', le premier mois ouvert.</small>' : '') + '<small>Si la personne a été payée en trop, ajoutez plutôt une retenue au mois suivant.</small></span></div>' +
+            '<label class="pai-f">Pour qui ?<select data-pai-f="sal">' + pp.bulletins.map(function (x) { return '<option value="' + x.sal + '"' + (o.sal === x.sal ? ' selected' : '') + '>' + esc(x.nom) + '</option>'; }).join('') + '</select></label>' +
+            '<div class="pai-g2">' + champ('Montant à rattraper (FCFA, brut)', 'montant', o.montant || '', 'number', '', ' min="1" step="1"') + champ('Pourquoi ?', 'libelle', o.libelle || '', 'text', 'Prime d’ancienneté oubliée') + '</div>' + (o.err ? '<div class="pai-note ko">' + IC.warn + '<span>' + esc(o.err) + '</span></div>' : '');
+          o.cible = cible;
+          h = boite('Corriger ' + moisLib(ym), esc(c.nom), corps, '<button class="btn btn-ghost" type="button" data-pai-act="fermer">Annuler</button><button class="btn btn-primary" type="button" data-pai-act="p-rappel-ok" data-id="' + ym + '">Ajouter à ' + esc(moisLib(cible)) + '</button>');
+        }
+        OV.innerHTML = h; OV.hidden = !h;
+      }
+      function lireChamps() { var o = {}; OV.querySelectorAll('[data-pai-f]').forEach(function (e) { o[e.dataset.paiF] = e.type === 'checkbox' ? e.checked : e.value; }); return o; }
+
+      /* ── Les gestes ── */
+      function agir(act, id) {
+        var a = admin(), c = S.clients.filter(function (x) { return x.id === U.cid; })[0] || clientOuvert(), ym = U.ym, p = c ? c.periodes[ym] : null, s, f, x;
+        switch (act) {
+          case 'fermer': fermer(); break;
+          case 'demander-ouverture': notify('success', 'Demande envoyée', 'Money Vibes ouvrira la paie pour votre cabinet.'); break;
+          case 'vue': U.vue = id; rendTout(); break;
+          case 'v-taux': U.vue = 'taux'; rendTout(); break;
+          case 'p-mois': U.ym = id; rendTout(); break;
+          case 'p-preparer': U.ym = id; ym = id; prepare(c, ym); notify('success', 'Paie ' + de(ym) + ' préparée', pl(actifs(c, ym).length, 'salarié repris', 'salariés repris') + ' ; vous pouvez calculer tout de suite.'); rendTout(); break;
+          case 'p-calculer': calculer(c, ym); var pc_ = c.periodes[ym]; if (pc_.calcul.refus.length) notify('warn', 'Des bulletins attendent', 'Le reste est calculé : lisez le message en haut.'); else notify('success', pl(pc_.calcul.bulletins.length, 'bulletin calculé', 'bulletins calculés'), 'Relisez le livre de paie, puis l’associé clôture.'); rendTout(); break;
+          case 'p-prevenir': notify('success', 'L’associé est prévenu', 'Il clôturera la paie ' + de(ym) + ' dès qu’il aura relu le livre de paie.'); break;
+          case 'p-prevenir-mv': notify('success', 'Money Vibes est prévenu', 'Les bulletins en attente seront calculés dès que le référentiel sera complété.'); break;
+          case 'p-cloturer': if (!a) return; ouvrir({ k: 'cloture' }); break;
+          case 'p-cloturer-ok': if (!a || !p || !p.calcul || p.calcul.refus.length) return; cloturer(c, ym); fermer(); notify('success', 'Paie ' + de(ym) + ' clôturée', 'Les bulletins sont figés ; la base de rémunération est partie dans la fiscalité.'); rendTout(); break;
+          case 'p-livre': ouvrir({ k: 'livre' }); break;
+          case 'l-pdf': telecharger('livre-de-paie-' + c.code + '-' + ym + '.html', '<!doctype html><meta charset="utf-8"><title>Livre de paie ' + esc(ym) + '</title>' + OV.querySelector('.pai-doc').outerHTML); break;
+          case 'l-xls': telecharger('livre-de-paie-' + c.code + '-' + ym + '.csv', livreCsv(c, ym, p), 'text/csv'); break;
+          case 'b-voir': ouvrir({ k: 'bulletin', sid: id }); break;
+          case 'b-dl': s = parId(c.salaries, id); x = bulletinDe(p, id); telecharger((x.num || 'apercu-' + s.matricule) + '.html', '<!doctype html><meta charset="utf-8"><title>' + esc(x.num || 'Aperçu') + '</title>' + OV.querySelector('.pai-doc').outerHTML); break;
+          case 'p-rappel': ouvrir({ k: 'rappel' }); break;
+          case 'p-rappel-ok':
+            f = lireChamps(); var mt = Math.floor(+f.montant) || 0, o = U.ov;
+            o.sal = f.sal; o.montant = mt || ''; o.libelle = f.libelle;
+            if (mt <= 0) { o.err = 'Saisissez le montant à rattraper.'; rendOv(); return; }
+            if (!c.periodes[o.cible]) prepare(c, o.cible);
+            c.periodes[o.cible].elements.push({ id: 'E' + (++U.seq), sal: f.sal, type: 'rappel', libelle: 'Rappel de ' + moisNom(ym) + (f.libelle ? ' : ' + f.libelle : ''), montant: mt, heures: 0, chaqueMois: false, origine: 'RAPPEL' });
+            c.periodes[o.cible].calcul = null; U.ym = o.cible; fermer(); notify('success', 'Rappel ajouté', moisLib(ym) + ' ne bouge pas ; le montant s’ajoute à la paie ' + de(o.cible) + '.'); rendTout(); break;
+          case 'e-ajouter': ouvrir({ k: 'element', type: 'prime' }); break;
+          case 'e-ajouter-ok':
+            f = lireChamps(); var tp = f.type, o2 = U.ov, val = tp === 'hs' ? Math.floor(+f.heures) || 0 : Math.floor(+f.montant) || 0;
+            Object.assign(o2, { sal: f.sal, type: tp, libelle: f.libelle, montant: tp === 'hs' ? 0 : val, heures: tp === 'hs' ? val : 0, chaque: !!f.chaque });
+            if (val <= 0) { o2.err = tp === 'hs' ? 'Saisissez le nombre d’heures.' : 'Saisissez un montant en francs, sans virgule.'; rendOv(); return; }
+            p.elements.push({ id: 'E' + (++U.seq), sal: f.sal, type: tp, libelle: f.libelle || '', montant: tp === 'hs' ? 0 : val, heures: tp === 'hs' ? val : 0, chaqueMois: !!f.chaque, origine: 'SAISI' });
+            p.calcul = null; fermer(); notify('success', 'Élément ajouté', 'Recalculez les bulletins pour en tenir compte.'); rendTout(); break;
+          case 'e-suppr': if (p.etat === 'CLOTUREE') return; p.elements = p.elements.filter(function (e) { return e.id !== id; }); p.calcul = null; rendTout(); break;
+          case 'e-retirer-hs': p.elements = p.elements.filter(function (e) { return e.type !== 'hs'; }); calculer(c, ym); notify('success', 'Heures supplémentaires retirées', 'Les bulletins sont calculés ; ajoutez-les quand le référentiel sera complété.'); rendTout(); break;
+          case 'e-import': ouvrir({ k: 'import', res: null }); break;
+          case 'i-gabarit': telecharger('modele-elements-du-mois-' + c.code + '.csv', gabaritCsv(c, ym), 'text/csv'); break;
+          case 'i-exemple': U.ov.res = lireFichier(D0.gabarit.exemple, c, ym); rendOv(); break;
+          case 'i-importer':
+            U.ov.res.prets.forEach(function (l) { l.els.forEach(function (e) { p.elements.push({ id: 'E' + (++U.seq), sal: l.sal.id, type: e.type, libelle: e.libelle, montant: e.montant, heures: e.heures, chaqueMois: false, origine: 'IMPORT' }); }); });
+            var nb = U.ov.res.prets.length; p.calcul = null; fermer(); notify('success', pl(nb, 'ligne importée', 'lignes importées'), 'Les lignes à corriger restent dans votre fichier : rien n’a été deviné.'); rendTout(); break;
+          case 's-ajouter': ouvrir({ k: 'salarie', sid: null }); break;
+          case 's-fiche': ouvrir({ k: 'salarie', sid: id }); break;
+          case 's-reveler': U.reveal[id] = !U.reveal[id]; rendOv(); break;
+          case 's-enregistrer':
+            f = lireChamps(); var o3 = U.ov;
+            if (!f.nom.trim()) { o3.err = 'Indiquez le nom de la personne.'; rendOv(); return; }
+            if (!(+f.base > 0) || Math.floor(+f.base) !== +f.base) { o3.err = 'Le salaire de base est un nombre entier de francs.'; rendOv(); return; }
+            if (f.sortie && f.sortie < f.entree) { o3.err = 'La sortie ne peut pas précéder l’entrée.'; rendOv(); return; }
+            if (id) { s = parId(c.salaries, id); } else { var k = c.salaries.length + 1; s = { id: 'N' + (++U.seq), matricule: c.code.charAt(0) + '-' + ('00' + k).slice(-3), cnss: (f.cnss || '').replace(/\D/g, '').padEnd(10, '0').slice(0, 10), tel: '+228 •• •• •• ••' }; c.salaries.push(s); }
+            Object.assign(s, { nom: f.nom.trim(), poste: f.poste.trim(), categorie: f.categorie, contrat: f.contrat, entree: f.entree, sortie: f.sortie || null, base: Math.floor(+f.base), charges: Math.max(0, Math.floor(+f.charges) || 0), mode: f.mode });
+            invalider(c); fermer(); notify('success', id ? 'Fiche enregistrée' : 'Salarié ajouté', id ? 'Les mois ouverts sont à recalculer ; les mois clôturés ne changent pas.' : 'Il apparaît dans la paie dès son mois d’entrée.'); rendTout(); break;
+        }
+      }
+
+      /* ═════ Événements ═════ */
+      function rendTout() { rendDos(); rendOv(); }
+      OV = document.createElement('div'); OV.setAttribute('data-pai-root', ''); OV.setAttribute('data-pai-ov', ''); OV.className = 'pai-ov'; OV.hidden = true; document.body.appendChild(OV);
+      document.addEventListener('click', function (ev) {
+        var b = ev.target.closest && ev.target.closest('[data-pai-act]'); if (!b || b.disabled || !S) return;
+        if (!b.closest('[data-pai-root]')) return;
+        agir(b.dataset.paiAct, b.dataset.id);
+      });
+      document.addEventListener('change', function (ev) {
+        var t = ev.target; if (!t.closest || !t.closest('[data-pai-root]') || !S) return;
+        if (t.hasAttribute('data-pai-redraw')) { var o = U.ov, f = lireChamps(); if (o) { Object.assign(o, { sal: f.sal, type: f.type, libelle: f.libelle, montant: f.montant, heures: f.heures }); rendOv(); } }
+        if (t.matches('[data-pai-file]')) { var fi = t.files[0]; if (!fi) return; var rd = new FileReader(); rd.onload = function () { var c = S.clients.filter(function (x) { return x.id === U.cid; })[0]; U.ov.res = lireFichier(String(rd.result), c, U.ym); rendOv(); }; rd.readAsText(fi); }
+      });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && U && U.ov) fermer(); });
+      var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(function () { if (S) rendTout(); }, 0); });
+      var tabP = document.querySelector('[data-dc-tab="paie"]'); if (tabP) tabP.addEventListener('click', function () { setTimeout(function () { if (S) rendTout(); }, 0); });
+      document.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('.dc-card[data-dc-go="open"], .nav-item[data-page]')) setTimeout(function () { if (S) rendTout(); }, 0); });
+
+      function remettre() { S = { ouvert: true, ref: cp(D0.ref), cabinet: D0.cabinet, clients: cp(D0.clients) }; U = { vue: 'mois', ym: null, cid: null, ov: null, seq: 1000, reveal: {} }; rendTout(); }
+
+      /* ═════ Banc d'essai ═════ */
+      function allerDossier(nom) {
+        var nav = document.querySelector('.nav-item[data-page="dossiers"]'); if (nav) nav.click();
+        if (typeof dcShow === 'function') dcShow('portfolio');
+        var cartes = document.querySelectorAll('.dc-card[data-dc-go="open"]'), i;
+        for (i = 0; i < cartes.length; i++) { var t = cartes[i].querySelector('h3'); if (t && t.textContent.trim() === nom) { cartes[i].click(); break; } }
+        var tab = document.querySelector('[data-dc-tab="paie"]'); if (tab) tab.click();
+        U.cid = null; U.ym = null; U.vue = 'mois'; rendTout();
+      }
+      function courant() { return clientOuvert(); }
+      function banc(k) {
+        var c, p; U.ov = null;
+        if (k === 'neuf') { remettre(); allerDossier('Ets Kossi Distribution'); return; }
+        if (k === 'mois') { remettre(); allerDossier('Ets Kossi Distribution'); c = courant(); U.ym = D0.moisEnPrep; prepare(c, U.ym); rendTout(); }
+        else if (k === 'import') { remettre(); allerDossier('Ets Kossi Distribution'); c = courant(); U.ym = D0.moisEnPrep; prepare(c, U.ym); rendTout(); ouvrir({ k: 'import', res: lireFichier(D0.gabarit.exemple, c, U.ym) }); }
+        else if (k === 'incomplet') { remettre(); allerDossier('Ets Kossi Distribution'); c = courant(); U.ym = D0.moisEnPrep; p = prepare(c, U.ym); p.elements.push({ id: 'E' + (++U.seq), sal: 'K2', type: 'hs', libelle: 'Heures supplémentaires', montant: 0, heures: 8, chaqueMois: false, origine: 'SAISI' }); calculer(c, U.ym); rendTout(); }
+        else if (k === 'amu') { remettre(); allerDossier('Ets Kossi Distribution'); c = courant(); U.ym = D0.moisEnPrep; prepare(c, U.ym); var it = refItem('amu'); it.etat = 'A_COMPLETER'; it.source = null; it.date = null; it.valeur = 'à compléter'; calculer(c, U.ym); rendTout(); }
+        else if (k === 'cloturee') { remettre(); allerDossier('Ets Kossi Distribution'); U.ym = '2026-10'; rendTout(); }
+        else if (k === 'rappel') { remettre(); allerDossier('Ets Kossi Distribution'); U.ym = '2026-10'; rendTout(); ouvrir({ k: 'rappel', sal: 'K3', montant: 12000, libelle: 'prime d’ancienneté oubliée' }); }
+        else if (k === 'prorata') { remettre(); allerDossier('Ets Kossi Distribution'); c = courant(); U.ym = D0.moisEnPrep; prepare(c, U.ym); calculer(c, U.ym); rendTout(); }
+        else if (k === 'sansalarie') { allerDossier('Boulangerie Tokoin'); }
+        else if (k === 'golfe') { allerDossier('Pharmacie du Golfe'); }
+        else if (k === 'ferme') { S.ouvert = !S.ouvert; rendTout(); notify('success', S.ouvert ? 'Paie ouverte' : 'Paie non ouverte', S.ouvert ? 'L’onglet revient.' : 'L’onglet dit que la paie n’est pas ouverte.'); }
+        else if (k === 'collab') { var r = document.querySelector('#roleSeg [data-role="user"]'); if (r) r.click(); }
+        else if (k === 'associe') { var r2 = document.querySelector('#roleSeg [data-role="admin"]'); if (r2) r2.click(); }
+      }
+      document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-pai-bench]'); if (b && S) banc(b.dataset.paiBench); });
+
+      /* ═════ Contrôles exposés : window.__lot8paie.verifier() rend [] si tout tient ═════ */
+      function verifier() {
+        var b = [], avant = U.ov;
+        function ok(c, t) { if (!c) b.push(t); }
+        var K0 = D0.ref.calc;
+        /* le référentiel : une valeur publiée porte sa source ; une valeur sans source est « à compléter » */
+        S.ref.items.forEach(function (i) { ok((i.etat === 'PUBLIE') === !!i.source, 'référentiel : ' + i.code + ' publié sans source ou source sans publication'); ok(i.etat === 'PUBLIE' || i.etat === 'A_COMPLETER', 'référentiel : état inconnu ' + i.code); });
+        ok(D0.ref.items.filter(function (i) { return i.etat !== 'PUBLIE'; }).map(function (i) { return i.code; }).join() === 'hs,duree', 'référentiel : seules les heures supplémentaires et la durée légale sont à compléter');
+        /* cas de référence */
+        var z = { absence: 0, primes: 0, rappels: 0, avantage: 0, hs: 0, avance: 0, retenue: 0 };
+        function Lz(o) { var L = Object.assign({}, z); Object.keys(o).forEach(function (k) { L[k] = o[k]; }); return L; }
+        var sm = calcul(Lz({ base: 52500, personnes: 0 }), K0), cd = calcul(Lz({ base: 650000, primes: 50000, personnes: 2 }), K0);
+        ok(sm.net === 47775 && sm.cout === 64313 && sm.irpp.retenue === 0, 'cas de référence : salarié au SMIG ' + sm.net + ' / ' + sm.cout);
+        ok(cd.brut === 700000 && cd.totSal === 63000 && cd.totEmp === 157500 && cd.irpp.retenue === 24108 && cd.net === 612892 && cd.cout === 857500, 'cas de référence : cadre');
+        ok(JSON.stringify(manquesDe(Lz({ base: 650000, hs: 8, personnes: 2 })).filter(function (m) { return S.ref.besoinsHs.indexOf(m) >= 0; })) === '["hs","duree"]' || S.ref.items.some(function (i) { return i.code === 'hs' && i.etat === 'PUBLIE'; }), 'cas de référence : heures supplémentaires non refusées sans référentiel');
+        Object.keys(D0.cas).forEach(function (k) { var g = D0.cas[k], x = k === 'smig' ? sm : k === 'cadre' ? cd : null; if (x) ['brut', 'net', 'cout', 'totSal', 'totEmp'].forEach(function (q) { ok(x[q] === g[q], 'générateur : cas ' + k + '.' + q); }); });
+        /* périodes de tous les clients */
+        S.clients.forEach(function (c) {
+          mois(c).forEach(function (ym) {
+            var p = c.periodes[ym], bs = bulletinsDe(p), nums = [];
+            ok(p.etat === 'CLOTUREE' || p.etat === 'EN_PREPARATION', c.nom + ' ' + ym + ' : état inconnu');
+            bs.forEach(function (r) {
+              var s = parId(c.salaries, r.sal);
+              ok(r.brut === r.base - r.absence + r.primes + r.rappels + r.avantage, r.nom + ' : brut ≠ base − absence + primes + rappels + avantages');
+              ok(r.net === r.brut - r.totSal - r.irpp.retenue - r.avance - r.retenue, r.nom + ' : net ≠ brut − retenues');
+              ok(r.cout === r.brut + r.totEmp, r.nom + ' : coût ≠ brut + charges patronales');
+              var x = ligneDe(s, ym, p.elements), g = x ? calcul(x.L, K0) : null;
+              ok(!!g && g.net === r.net && g.cout === r.cout && g.irpp.retenue === r.irpp.retenue && g.brut === r.brut, r.nom + ' ' + ym + ' : le bulletin ne se recalcule pas à l’identique');
+              if (r.num) nums.push(+r.num.slice(-4));
+            });
+            if (p.etat === 'CLOTUREE') {
+              var t = totauxLivre(bs);
+              Object.keys(t).forEach(function (q) { ok(t[q] === p.livre[q], c.nom + ' ' + ym + ' : livre de paie, colonne ' + q + ' ≠ somme des bulletins'); });
+              ok(nums.length === bs.length && nums.every(function (n, i) { return n === i + 1; }), c.nom + ' ' + ym + ' : numéros de bulletin non consécutifs');
+              bs.forEach(function (r) { ok(r.num.indexOf('BUL-' + ym + '-' + c.code + '-') === 0, r.num + ' : numéro mal formé'); });
+              ok(!p.calcul, c.nom + ' ' + ym + ' : période clôturée avec un calcul en cours');
+              ok(p.fiscal.length === bs.length && somme(p.fiscal, function (f) { return somme(Object.keys(f.montants), function (k) { return f.montants[k]; }); }) === somme(bs, function (r) { return r.brut; }), c.nom + ' ' + ym + ' : la base envoyée à la fiscalité ≠ les bulletins');
+              p.fiscal.forEach(function (f) { var txt = JSON.stringify(f); c.salaries.forEach(function (s) { [s.nom, s.matricule, s.cnss, s.tel, '"' + s.contrat + '"'].forEach(function (sec) { ok(txt.indexOf(sec) < 0, c.nom + ' ' + ym + ' : le corps fiscal porte « ' + sec + ' »'); }); }); });
+              ok(!!p.cloturePar && !!p.clotureLe, c.nom + ' ' + ym + ' : clôturée sans auteur ni date');
+            } else {
+              ok(!p.bulletins, c.nom + ' ' + ym + ' : bulletins figés sur une période ouverte');
+              if (p.calcul) { ok(p.calcul.bulletins.length + p.calcul.refus.length === actifs(c, ym).length, c.nom + ' ' + ym + ' : le calcul ne couvre pas tous les salariés'); bs.forEach(function (r) { ok(!r.num, 'un aperçu a un numéro'); }); }
+            }
+          });
+        });
+        /* le générateur : les périodes clôturées d'origine redonnent exactement leurs totaux */
+        D0.clients.forEach(function (gc) { Object.keys(gc.periodes).forEach(function (ym) { var g = gc.periodes[ym], tt = totauxLivre(g.bulletins); Object.keys(tt).forEach(function (q) { ok(tt[q] === g.livre[q], 'générateur : ' + gc.nom + ' ' + ym + ' ' + q); }); }); });
+        /* l'import : les lignes de l'exemple */
+        var ck = S.clients.filter(function (x) { return x.id === 'kossi'; })[0];
+        if (ck) { var rr = lireFichier(D0.gabarit.exemple, ck, D0.moisEnPrep); ok(rr.prets.length === D0.gabarit.attendu.valides && rr.erreurs.map(function (e) { return e.n; }).join() === D0.gabarit.attendu.erreurs.join(), 'import : les lignes de l’exemple ne donnent pas les erreurs attendues (' + rr.prets.length + ' prêtes, erreurs ' + rr.erreurs.map(function (e) { return e.n; }).join() + ')'); }
+        /* entrée et sortie en cours de mois */
+        if (ck) ck.salaries.forEach(function (s) { var g = D0.proposition[s.id], x = baseMois(s, D0.moisEnPrep); if (g && x && s.entree === D0.clients[0].salaries.filter(function (q) { return q.id === s.id; })[0].entree && s.sortie === D0.clients[0].salaries.filter(function (q) { return q.id === s.id; })[0].sortie && s.base === D0.clients[0].salaries.filter(function (q) { return q.id === s.id; })[0].base) ok(x.montant === g.montant && x.jours === g.jours, 'prorata de ' + s.nom); });
+        /* écrans : aucun code de refus ; données personnelles masquées ; rôle ; période clôturée figée */
+        var txt = '';
+        document.querySelectorAll('[data-pai-root]').forEach(function (r) { var cl = r.cloneNode(true); cl.querySelectorAll('[data-note], script').forEach(function (e) { e.remove(); }); txt += ' ' + cl.textContent; });
+        var pan = document.querySelector('[data-dc-tabpanel="paie"]'); if (pan) { var c2 = pan.cloneNode(true); c2.querySelectorAll('[data-note], script').forEach(function (e) { e.remove(); }); txt += ' ' + c2.textContent; }
+        var mt = /\b(REFERENTIEL_SOCIAL_INCOMPLET|PAIE_NOT_ENTITLED|PERIODE_[A-Z_]+|DROIT_INSUFFISANT|[A-Z]{3,}(?:_[A-Z]{2,})+)\b/.exec(txt); if (mt) b.push('un code de refus ou d’état est visible : ' + mt[1]);
+        ok(!/\b(400|401|403|404|409|422|429|500|503) [A-Z]+_[A-Z_]+/.test(txt), 'un code HTTP est visible');
+        S.clients.forEach(function (c) { c.salaries.forEach(function (s) { if (s.cnss && !U.reveal[s.id]) ok(txt.indexOf(s.cnss) < 0, 'le numéro CNSS de ' + s.nom + ' est visible sans demande'); }); });
+        var visible = !!document.querySelector('[data-pai-dos] [data-pai-act]');
+        if (visible && S.ouvert) {
+          var cc = S.clients.filter(function (x) { return x.id === U.cid; })[0], pp = cc && cc.periodes[U.ym];
+          if (pp && pp.etat === 'CLOTUREE') ok(!document.querySelector('[data-pai-dos] [data-pai-act="e-suppr"], [data-pai-dos] [data-pai-act="e-ajouter"], [data-pai-dos] [data-pai-act="e-import"], [data-pai-dos] [data-pai-act="p-calculer"], [data-pai-dos] [data-pai-act="p-cloturer"]'), 'période clôturée : un bouton de modification est proposé');
+          var bc = document.querySelector('[data-pai-dos] [data-pai-act="p-cloturer"]');
+          if (bc && !admin()) ok(bc.disabled, 'rôle collaborateur : la clôture est proposée');
+          if (bc && admin() && pp && pp.calcul) ok(!pp.calcul.refus.length, 'clôture proposée avec des bulletins en attente');
+        }
+        if (!S.ouvert) ok(!document.querySelector('[data-pai-dos] [data-pai-act]:not([data-pai-act="demander-ouverture"])'), 'module non ouvert : des gestes sont proposés');
+        U.ov = avant;
+        return b;
+      }
+      window.__lot8paie = { verifier: verifier, etat: function () { return S; }, rejouer: remettre, banc: banc, calcul: function (L) { return calcul(L, S.ref.calc); }, lire: function (txt, cid, ym) { return lireFichier(txt, S.clients.filter(function (x) { return x.id === cid; })[0], ym); }, phrase: phraseManque };
       remettre();
     })();
   })();
