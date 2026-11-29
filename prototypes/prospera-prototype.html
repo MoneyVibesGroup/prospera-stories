@@ -4788,6 +4788,94 @@
     [data-ecr-root] .ecr-tbl .n { width: 5rem; }
     [data-ecr-root] .ecr-tbl th, [data-ecr-root] .ecr-tbl td { padding-left: 0.5rem; padding-right: 0.5rem; }
   }
+  /* ═══ Lot 8 · FE-160 : la clôture du mois (onglet de l'Atelier, à côté des écritures proposées) ═══ */
+  [data-clm-root] { display: flex; flex-direction: column; gap: 0.9rem; }
+  [data-clm-root] .clm-head { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+  [data-clm-root] .clm-head h3 { margin: 0; font-size: 1.1rem; }
+  [data-clm-root] .clm-head p { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-clm-root] .clm-who { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-clm-root] .clm-pill { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; border: 1px solid transparent; white-space: nowrap; }
+  [data-clm-root] .clm-pill.ok { background: var(--success-soft); color: var(--success); }
+  [data-clm-root] .clm-pill.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-clm-root] .clm-pill.bad { background: var(--danger-soft); color: var(--danger); }
+  [data-clm-root] .clm-pill.mute { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
+  [data-clm-root] .clm-pill.info { background: rgb(37 99 235 / 0.12); color: #2563eb; }
+  [data-clm-root] .clm-chip { font: inherit; font-size: 0.8rem; min-height: 2rem; padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-clm-root] .clm-chip[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-clm-root] .clm-chip:focus-visible, [data-clm-root] .clm-lien:focus-visible, [data-clm-root] .clm-mois:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  [data-clm-root] .clm-cal { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-clm-root] .clm-mois { font: inherit; text-align: left; border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); color: var(--foreground); padding: 0.45rem 0.6rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.1rem; min-height: 3.1rem; }
+  [data-clm-root] .clm-mois b { font-size: 0.86rem; }
+  [data-clm-root] .clm-mois small { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-clm-root] .clm-mois.clos { background: color-mix(in srgb, var(--success-soft) 55%, var(--card)); }
+  [data-clm-root] .clm-mois.prochain { border-color: var(--warning); }
+  [data-clm-root] .clm-mois.rouvert { border-color: var(--warning); background: var(--warning-soft); }
+  [data-clm-root] .clm-mois.futur { color: var(--muted-fg); }
+  [data-clm-root] .clm-mois[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
+  [data-clm-root] .clm-prog { display: flex; gap: 0.6rem; align-items: center; font-size: 0.78rem; color: var(--muted-fg); flex-wrap: wrap; }
+  [data-clm-root] .clm-bar { flex: 1; min-width: 8rem; max-width: 18rem; height: 0.4rem; border-radius: 999px; background: var(--hover-surface); overflow: hidden; }
+  [data-clm-root] .clm-bar > i { display: block; height: 100%; background: var(--success); }
+  [data-clm-root] .clm-hero { display: flex; gap: 0.7rem 1.2rem; flex-wrap: wrap; align-items: center; justify-content: space-between; border: 1px solid var(--border-strong); border-radius: 0.8rem; padding: 0.9rem 1rem; background: var(--card); }
+  [data-clm-root] .clm-hero b { font-size: 1.05rem; display: block; }
+  [data-clm-root] .clm-hero span.sub { font-size: 0.82rem; color: var(--muted-fg); display: block; margin-top: 0.15rem; max-width: 40rem; }
+  [data-clm-root] .clm-hero.ok { background: var(--success-soft); border-color: transparent; }
+  [data-clm-root] .clm-acts { display: flex; gap: 0.4rem 0.6rem; flex-wrap: wrap; align-items: center; }
+  [data-clm-root] .clm-h { margin: 0.2rem 0 0; font-size: 0.95rem; }
+  [data-clm-root] .clm-lien { font: inherit; font-size: 0.8rem; background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; text-align: left; }
+  [data-clm-root] .clm-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-clm-root] .clm-ctl { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.6rem 0.85rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  [data-clm-root] .clm-ctl.bloque { border-color: var(--danger); }
+  [data-clm-root] .clm-ctl.expl { border-color: var(--warning); }
+  [data-clm-root] .clm-ctl .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: start; }
+  [data-clm-root] .clm-ctl .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-clm-root] .clm-ctl small { display: block; font-size: 0.78rem; color: var(--muted-fg); font-weight: 400; margin-top: 0.15rem; line-height: 1.4; }
+  [data-clm-root] .clm-ctl .acts { display: flex; gap: 0.35rem 0.6rem; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+  [data-clm-root] .clm-expl { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+  [data-clm-root] .clm-expl select, [data-clm-root] .clm-expl input, [data-clm-root] .clm-form select, [data-clm-root] .clm-form input { font: inherit; font-size: 0.82rem; min-height: 2rem; max-width: 100%; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-clm-root] .clm-expl input { flex: 1; min-width: 10rem; }
+  [data-clm-root] .clm-ok { display: flex; flex-direction: column; gap: 0.1rem; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); }
+  [data-clm-root] .clm-ok > div { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.4rem 0.85rem; font-size: 0.84rem; border-top: 1px solid var(--border); }
+  [data-clm-root] .clm-ok > div:first-child { border-top: 0; }
+  [data-clm-root] .clm-ok svg { color: var(--success); flex: none; margin-top: 0.1rem; }
+  [data-clm-root] details.clm-det { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); }
+  [data-clm-root] details.clm-det > summary { cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem; color: var(--muted-fg); list-style: none; }
+  [data-clm-root] details.clm-det > summary::-webkit-details-marker { display: none; }
+  [data-clm-root] details.clm-det > summary::before { content: "▸ "; }
+  [data-clm-root] details.clm-det[open] > summary::before { content: "▾ "; }
+  [data-clm-root] details.clm-det.in { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+  [data-clm-root] .clm-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; table-layout: fixed; }
+  [data-clm-root] .clm-tbl th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); text-align: left; padding: 0.3rem 0.85rem; }
+  [data-clm-root] .clm-tbl td { padding: 0.4rem 0.85rem; border-top: 1px solid var(--border); vertical-align: middle; overflow-wrap: anywhere; }
+  [data-clm-root] .clm-tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 6.8rem; }
+  [data-clm-root] .clm-tbl tr.neg td { background: var(--danger-soft); }
+  [data-clm-root] .clm-tbl tr.tot td { font-weight: 800; background: var(--hover-surface); }
+  [data-clm-root] .clm-reg { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); overflow: hidden; }
+  [data-clm-root] .clm-reg.att { border-color: var(--warning); }
+  [data-clm-root] .clm-reg.passee { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); }
+  [data-clm-root] .clm-reg .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; padding: 0.65rem 0.85rem; align-items: start; }
+  [data-clm-root] .clm-reg .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-clm-root] .clm-reg small { display: block; font-size: 0.78rem; color: var(--muted-fg); font-weight: 400; margin-top: 0.15rem; line-height: 1.4; }
+  [data-clm-root] .clm-reg .m { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+  [data-clm-root] .clm-reg .calc { padding: 0.2rem 0.85rem 0.6rem; font-size: 0.82rem; line-height: 1.55; }
+  [data-clm-root] .clm-reg .foot { display: flex; gap: 0.4rem 0.7rem; flex-wrap: wrap; align-items: center; padding: 0.4rem 0.85rem 0.65rem; }
+  [data-clm-root] .clm-note { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.45; }
+  [data-clm-root] .clm-note.warn { background: var(--warning-soft); border-color: transparent; }
+  [data-clm-root] .clm-note.bad { background: var(--danger-soft); border-color: transparent; }
+  [data-clm-root] .clm-empty { padding: 1.3rem 1rem; text-align: center; color: var(--muted-fg); border: 1px dashed var(--border-strong); border-radius: 0.7rem; }
+  [data-clm-root] .clm-form { border: 1px solid var(--border-strong); border-radius: 0.7rem; background: var(--card); padding: 0.75rem 0.85rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  [data-clm-root] .clm-form .row { display: flex; gap: 0.5rem 0.8rem; flex-wrap: wrap; align-items: flex-end; }
+  [data-clm-root] .clm-form label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.76rem; color: var(--muted-fg); }
+  [data-clm-root] .clm-choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-clm-root] .clm-choix > div { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.65rem 0.8rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.84rem; }
+  @media (max-width: 640px) {
+    [data-clm-root] .clm-cal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    [data-clm-root] .clm-ctl .top, [data-clm-root] .clm-reg .top { grid-template-columns: 1fr; }
+    [data-clm-root] .clm-ctl .acts { justify-content: flex-start; }
+    [data-clm-root] .clm-reg .m { text-align: left; }
+    [data-clm-root] .clm-choix { grid-template-columns: 1fr; }
+    [data-clm-root] .clm-tbl .n { width: 5rem; }
+    [data-clm-root] .clm-tbl th, [data-clm-root] .clm-tbl td { padding-left: 0.5rem; padding-right: 0.5rem; }
+  }
   /* ═══ Lot 8 · FE-151 : le classement suggéré (« Repris de votre classement du… ») ═══ */
   .sg-ch { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
   .sg-ch > span { display: inline-flex; gap: 0.3rem; align-items: baseline; font-size: 0.76rem; padding: 0.12rem 0.5rem; border-radius: 0.4rem; border: 1px solid var(--border); background: var(--hover-surface); color: var(--foreground); }
@@ -7663,6 +7751,10 @@
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                       Écritures proposées <span class="count">À passer</span>
                     </button>
+                    <button class="atl-tab" role="tab" data-atl-tab="cloture" aria-selected="false" title="FE-160 : la clôture du mois. Ce qui bloque, ce qui est à expliquer, les régularisations ; puis un geste : clore le mois.">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      Clôture du mois <span class="count">Août à clore</span>
+                    </button>
                     <button class="atl-tab" role="tab" data-atl-tab="immobilisations" aria-selected="false" title="FE-097 : le registre des immobilisations, le brut, l’amortissement cumulé et le net de chaque bien.">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
                       Immobilisations <span class="count">Registre</span>
@@ -7743,6 +7835,54 @@
                       <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="collab">Rôle collaborateur (comptabilité du cabinet)</button>
                       <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="associe">Rôle associé</button></div>
                   </div>
+                  </div>
+
+                  <!-- ═════ LOT 8 · FE-160 · La clôture du mois (EPIC-272) ═════
+                       Un seul écran, dans l'Atelier, juste après « Écritures proposées » : c'est là que le comptable passe ses écritures, c'est donc là
+                       qu'il sait qu'un mois est prêt. Les contrôles disent en phrases ce qui bloque ; « Clore le mois » ne s'allume que quand tout est vert. -->
+                  <div class="atl-panel atl-body" data-atl-panel="cloture" hidden>
+                    <div class="fac-wrap" data-clm-root></div>
+                    <script type="application/json" id="clmData">{"auj":"2026-11-29","annee":2026,"txTva":18,"tolTva":0.5,"clos":"2026-07-31","comptas":[{"id":"kossi","nom":"Ets Kossi Distribution","court":"Ets Kossi Distribution"},{"id":"cabinet","nom":"Cabinet Diallo & Associés","court":"Notre propre comptabilité"}],"plan":{"476":"Charges constatées d'avance","477":"Produits constatés d'avance","408":"Fournisseurs, factures non parvenues","418":"Clients, produits à recevoir (factures à établir)","443":"État, TVA facturée","4452":"État, TVA récupérable sur achats","616":"Primes d'assurance","6052":"Fournitures non stockables (eau, énergie)","605":"Autres achats","706":"Services vendus","707":"Produits accessoires","571":"Caisse siège social","585":"Virements internes","521":"Banques locales","471":"Débiteurs et créditeurs divers"},"mois":{"kossi":[{"m":1,"statut":"CLOS","cloLe":"2026-02-10","cloPar":"Awa Diallo"},{"m":2,"statut":"CLOS","cloLe":"2026-03-10","cloPar":"Awa Diallo"},{"m":3,"statut":"CLOS","cloLe":"2026-04-10","cloPar":"Awa Diallo"},{"m":4,"statut":"CLOS","cloLe":"2026-05-10","cloPar":"Awa Diallo"},{"m":5,"statut":"CLOS","cloLe":"2026-06-10","cloPar":"Awa Diallo"},{"m":6,"statut":"CLOS","cloLe":"2026-07-10","cloPar":"Awa Diallo"},{"m":7,"statut":"CLOS","cloLe":"2026-08-10","cloPar":"Awa Diallo"},{"m":8,"statut":"OUVERT"},{"m":9,"statut":"OUVERT"},{"m":10,"statut":"OUVERT"},{"m":11,"statut":"OUVERT"},{"m":12,"statut":"OUVERT"}],"cabinet":[{"m":1,"statut":"CLOS","cloLe":"2026-02-10","cloPar":"Awa Diallo"},{"m":2,"statut":"CLOS","cloLe":"2026-03-10","cloPar":"Awa Diallo"},{"m":3,"statut":"CLOS","cloLe":"2026-04-10","cloPar":"Awa Diallo"},{"m":4,"statut":"CLOS","cloLe":"2026-05-10","cloPar":"Awa Diallo"},{"m":5,"statut":"CLOS","cloLe":"2026-06-10","cloPar":"Awa Diallo"},{"m":6,"statut":"CLOS","cloLe":"2026-07-10","cloPar":"Awa Diallo"},{"m":7,"statut":"CLOS","cloLe":"2026-08-10","cloPar":"Awa Diallo"},{"m":8,"statut":"OUVERT"},{"m":9,"statut":"OUVERT"},{"m":10,"statut":"OUVERT"},{"m":11,"statut":"OUVERT"},{"m":12,"statut":"OUVERT"}]},"regul":{"kossi":[{"id":"R-ASS-2026-08","compta":"kossi","mois":8,"nature":"CHARGE_AVANCE","libelle":"Assurance multirisque, du 15/08/2026 au 14/08/2027","source":{"texte":"De la facture d'assurance du 15/08/2026","type":"facture"},"base":1200000,"du":"2026-08-15","au":"2027-08-14","joursTotal":365,"joursEcoules":17,"joursRestants":348,"consomme":55890,"montant":1144110,"compteCharge":"616","date":"2026-08-31","lignes":[{"compte":"476","lib":"Charges constatées d'avance","debit":1144110,"credit":0},{"compte":"616","lib":"Primes d'assurance","debit":0,"credit":1144110}],"total":1144110,"contre":{"date":"2026-09-01","lignes":[{"compte":"476","lib":"Charges constatées d'avance","debit":0,"credit":1144110},{"compte":"616","lib":"Primes d'assurance","debit":1144110,"credit":0}],"statut":null},"statut":"PROPOSEE"},{"id":"R-CEET-2026-08","compta":"kossi","mois":8,"nature":"FACTURE_NON_PARVENUE","libelle":"Électricité d'août (CEET), facture pas encore reçue","source":{"texte":"De la moyenne des quatre factures de la CEET rangées aux archives (83 295 FCFA)","type":"facture"},"ht":70589,"tva":12706,"ttc":83295,"compteCharge":"6052","date":"2026-08-31","lignes":[{"compte":"6052","lib":"Fournitures non stockables (eau, énergie)","debit":70589,"credit":0},{"compte":"4452","lib":"État, TVA récupérable sur achats","debit":12706,"credit":0},{"compte":"408","lib":"Fournisseurs, factures non parvenues","debit":0,"credit":83295}],"total":83295,"contre":{"date":"2026-09-01","lignes":[{"compte":"6052","lib":"Fournitures non stockables (eau, énergie)","debit":0,"credit":70589},{"compte":"4452","lib":"État, TVA récupérable sur achats","debit":0,"credit":12706},{"compte":"408","lib":"Fournisseurs, factures non parvenues","debit":83295,"credit":0}],"statut":null},"statut":"PROPOSEE"}],"cabinet":[]},"choixCharge":["616","6052","605"],"choixProduit":["706","707"],"caisse":{"kossi":{"8":{"ouverture":420000,"lignes":[{"date":"2026-08-05","lib":"Ventes encaissées en espèces","montant":1150000},{"date":"2026-08-14","lib":"Dépenses courantes payées en espèces","montant":-380000},{"date":"2026-08-28","lib":"Remise d'espèces en banque","montant":-800000,"v585":true}],"cloture":390000,"mini":390000,"jourMini":null},"9":{"ouverture":390000,"lignes":[{"date":"2026-09-02","lib":"Achat payé en espèces","montant":-520000},{"date":"2026-09-10","lib":"Ventes encaissées en espèces","montant":1020000},{"date":"2026-09-28","lib":"Remise d'espèces en banque","montant":-700000,"v585":true}],"cloture":190000,"mini":-130000,"jourMini":"2026-09-02"},"10":{"ouverture":190000,"lignes":[{"date":"2026-10-06","lib":"Ventes encaissées en espèces","montant":980000},{"date":"2026-10-17","lib":"Dépenses courantes payées en espèces","montant":-420000},{"date":"2026-10-30","lib":"Remise d'espèces en banque","montant":-500000,"v585":true}],"cloture":250000,"mini":190000,"jourMini":null}},"cabinet":{"10":{"ouverture":0,"lignes":[{"date":"2026-10-20","lib":"Encaissement en espèces de HON-2026-000012","montant":50000}],"cloture":50000,"mini":0,"jourMini":null}}},"virements":{"kossi":{"8":[{"date":"2026-08-28","lib":"Sortie de caisse (remise en banque)","debit":800000,"credit":0},{"date":"2026-08-29","lib":"Entrée en banque","debit":0,"credit":800000}],"9":[{"date":"2026-09-28","lib":"Sortie de caisse (remise en banque)","debit":700000,"credit":0},{"date":"2026-09-29","lib":"Entrée en banque","debit":0,"credit":700000}],"10":[{"date":"2026-10-30","lib":"Sortie de caisse (remise en banque)","debit":500000,"credit":0}]}},"tvaKossi":{"8":{"ca":24500000,"tva":4410000,"taux":18.0},"9":{"ca":23100000,"tva":3927000,"taux":17.0},"10":{"ca":26800000,"tva":4824000,"taux":18.0}},"tvaCabinet":{"8":{"ca":85000,"tva":15300},"9":{"ca":85000,"tva":15300},"10":{"ca":205000,"tva":36900},"11":{"ca":35000,"tva":6300}},"attente471":{"kossi":{"8":{"solde":35000,"date":"2026-08-12","lib":"Versement par mobile money dont le client n'est pas identifié"}}},"dettes":{"kossi":{"10":{"montant":402308,"lib":"Cotisations de la paie de septembre (CNSS, AMU, impôt retenu), à payer avant le 15/10","echeance":"2026-10-15"}}},"banque":{"kossi":{"8":{"etat":"FAIT","ecart":0},"9":{"etat":"A_FAIRE","ecart":null},"10":{"etat":"FAIT","ecart":0}},"cabinet":{"8":{"etat":"FAIT","ecart":0},"9":{"etat":"FAIT","ecart":0},"10":{"etat":"FAIT","ecart":0}}},"ceet":{"derniers":[71980,82600,88500,90100],"moyenne":83295},"ecr":[{"id":"E-HON-2026-000001","compta":"cabinet","date":"2026-02-09","statut":"PASSEE","origine":"FACTURE_EMISE","libelle":"Facture HON-2026-000001 · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",295000]]},{"id":"E-ENC-HON-2026-000001-2026-02-20","compta":"cabinet","date":"2026-02-20","statut":"PASSEE","origine":"ENCAISSEMENT","libelle":"Encaissement par virement · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",-295000]]},{"id":"E-HON-2026-000002","compta":"cabinet","date":"2026-03-01","statut":"PASSEE","origine":"FACTURE_EMISE","libelle":"Facture HON-2026-000002 · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",100300]]},{"id":"E-ENC-HON-2026-000002-2026-03-10","compta":"cabinet","date":"2026-03-10","statut":"PASSEE","origine":"ENCAISSEMENT","libelle":"Encaissement par virement · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",-100300]]},{"id":"E-HON-2026-000003","compta":"cabinet","date":"2026-03-12","statut":"PASSEE","origine":"FACTURE_EMISE","libelle":"Facture HON-2026-000003 · Pharmacie du Golfe","exercice":null,"manque":false,"tiers":[["Pharmacie du Golfe",236000]]},{"id":"E-ENC-HON-2026-000003-2026-03-25","compta":"cabinet","date":"2026-03-25","statut":"PASSEE","origine":"ENCAISSEMENT","libelle":"Encaissement par virement · Pharmacie du Golfe","exercice":null,"manque":false,"tiers":[["Pharmacie du Golfe",-236000]]},{"id":"E-HON-2026-000004","compta":"cabinet","date":"2026-04-01","statut":"PASSEE","origine":"FACTURE_EMISE","libelle":"Facture HON-2026-000004 · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",100300]]},{"id":"E-HON-2026-000005","compta":"cabinet","date":"2026-04-01","statut":"PASSEE","origine":"FACTURE_EMISE","libelle":"Facture HON-2026-000005 · Pharmacie du Golfe","exercice":null,"manque":false,"tiers":[["Pharmacie du Golfe",141600]]},{"id":"E-ENC-HON-2026-000004-2026-04-10","compta":"cabinet","date":"2026-04-10","statut":"PASSEE","origine":"ENCAISSEMENT","libelle":"Encaissement par mobile money · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",-100300]]},{"id":"E-ENC-HON-2026-000005-2026-04-13","compta":"cabinet","date":"2026-04-13","statut":"PASSEE","origine":"ENCAISSEMENT","libelle":"Encaissement par virement · Pharmacie du Golfe","exercice":null,"manque":false,"tiers":[["Pharmacie du Golfe",-141600]]},{"id":"E-HON-2026-000006","compta":"cabinet","date":"2026-05-01","statut":"PASSEE","origine":"FACTURE_EMISE","libelle":"Facture HON-2026-000006 · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",100300]]},{"id":"E-ENC-HON-2026-000006-2026-05-10","compta":"cabinet","date":"2026-05-10","statut":"PASSEE","origine":"ENCAISSEMENT","libelle":"Encaissement par virement · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",-100300]]},{"id":"E-HON-2026-000007","compta":"cabinet","date":"2026-06-01","statut":"PASSEE","origine":"FACTURE_EMISE","libelle":"Facture HON-2026-000007 · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",100300]]},{"id":"E-ENC-HON-2026-000007-2026-06-10","compta":"cabinet","date":"2026-06-10","statut":"PASSEE","origine":"ENCAISSEMENT","libelle":"Encaissement par mobile money · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",-100300]]},{"id":"E-HON-2026-000008","compta":"cabinet","date":"2026-07-01","statut":"PASSEE","origine":"FACTURE_EMISE","libelle":"Facture HON-2026-000008 · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",100300]]},{"id":"E-HON-2026-000009","compta":"cabinet","date":"2026-07-01","statut":"PASSEE","origine":"FACTURE_EMISE","libelle":"Facture HON-2026-000009 · Pharmacie du Golfe","exercice":null,"manque":false,"tiers":[["Pharmacie du Golfe",141600]]},{"id":"E-ENC-HON-2026-000008-2026-07-10","compta":"cabinet","date":"2026-07-10","statut":"PASSEE","origine":"ENCAISSEMENT","libelle":"Encaissement par virement · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",-100300]]},{"id":"E-ENC-HON-2026-000009-2026-07-13","compta":"cabinet","date":"2026-07-13","statut":"PASSEE","origine":"ENCAISSEMENT","libelle":"Encaissement par virement · Pharmacie du Golfe","exercice":null,"manque":false,"tiers":[["Pharmacie du Golfe",-141600]]},{"id":"E-HON-2026-000010","compta":"cabinet","date":"2026-08-01","statut":"PROPOSEE","origine":"FACTURE_EMISE","libelle":"Facture HON-2026-000010 · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",100300]]},{"id":"E-ENC-HON-2026-000010-2026-08-10","compta":"cabinet","date":"2026-08-10","statut":"PROPOSEE","origine":"ENCAISSEMENT","libelle":"Encaissement par mobile money · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",-100300]]},{"id":"E-HON-2026-000011","compta":"cabinet","date":"2026-09-01","statut":"PROPOSEE","origine":"FACTURE_EMISE","libelle":"Facture HON-2026-000011 · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",100300]]},{"id":"E-HON-2026-000012","compta":"cabinet","date":"2026-10-01","statut":"PROPOSEE","origine":"FACTURE_EMISE","libelle":"Facture HON-2026-000012 · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",100300]]},{"id":"E-HON-2026-000013","compta":"cabinet","date":"2026-10-01","statut":"PROPOSEE","origine":"FACTURE_EMISE","libelle":"Facture HON-2026-000013 · Pharmacie du Golfe","exercice":null,"manque":true,"tiers":[["Pharmacie du Golfe",141600]]},{"id":"E-ENC-HON-2026-000012-2026-10-20","compta":"cabinet","date":"2026-10-20","statut":"PROPOSEE","origine":"ENCAISSEMENT","libelle":"Encaissement en espèces · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",-50000]]},{"id":"E-HON-2026-000014","compta":"cabinet","date":"2026-11-01","statut":"PROPOSEE","origine":"FACTURE_EMISE","libelle":"Facture HON-2026-000014 · Ets Kossi Distribution","exercice":null,"manque":false,"tiers":[["Ets Kossi Distribution",100300]]},{"id":"E-AVO-2026-000001","compta":"cabinet","date":"2026-11-10","statut":"PROPOSEE","origine":"FACTURE_EMISE","libelle":"Avoir AVO-2026-000001 · Pharmacie du Golfe","exercice":null,"manque":false,"tiers":[["Pharmacie du Golfe",-59000]]},{"id":"E-CES-1","compta":"kossi","date":"2025-06-30","statut":"PROPOSEE","origine":"AMORTISSEMENT","libelle":"Cession de la camionnette · dotation jusqu'à la sortie","exercice":2025,"manque":false,"tiers":[]},{"id":"E-CES-2","compta":"kossi","date":"2025-06-30","statut":"PROPOSEE","origine":"AMORTISSEMENT","libelle":"Cession de la camionnette · sortie du bien","exercice":2025,"manque":false,"tiers":[]},{"id":"E-CES-3","compta":"kossi","date":"2025-06-30","statut":"PROPOSEE","origine":"AMORTISSEMENT","libelle":"Cession de la camionnette · prix de vente","exercice":2025,"manque":false,"tiers":[]},{"id":"E-DOT-2025","compta":"kossi","date":"2025-12-31","statut":"PROPOSEE","origine":"AMORTISSEMENT","libelle":"Dotations aux amortissements 2025","exercice":2025,"manque":false,"tiers":[]},{"id":"E-PAIE-2026-09","compta":"kossi","date":"2026-09-30","statut":"PROPOSEE","origine":"PAIE","libelle":"Paie de septembre 2026 · 6 bulletins","exercice":null,"manque":false,"tiers":[]},{"id":"E-PAIE-2026-10","compta":"kossi","date":"2026-10-31","statut":"PROPOSEE","origine":"PAIE","libelle":"Paie de octobre 2026 · 6 bulletins","exercice":null,"manque":false,"tiers":[]}],"motifsLevee":{"attente":["Versement de client en cours d'identification : le client a été prévenu","Erreur de la banque ou de l'opérateur, en attente de sa correction","Autre motif (à écrire)"],"banque":["Le relevé du mois n'est pas encore arrivé","Écart expliqué : opérations en transit","Autre motif (à écrire)"],"dettes":["Paiement prévu avec accord de l'organisme","Paiement fait après la clôture, en cours de saisie","Autre motif (à écrire)"],"tva":["Ventes à taux réduit ou exonérées dans le mois","Facture d'un autre mois rattachée par erreur, à corriger","Autre motif (à écrire)"],"client":["Avance reçue du client, à imputer à sa prochaine facture","Remboursement en cours","Autre motif (à écrire)"],"rouvrir":["Facture arrivée après la clôture","Erreur de saisie à corriger","Demande du client ou de l'administration","Autre motif (à écrire)"]}}</script>
+                    <div class="dc-note" data-note><b>FE-160 · la clôture du mois.</b> Onglet « Clôture du mois » de l’Atelier, juste après « Écritures proposées » (FE-159), pour <code>prospera-comptabilite-service</code> (STORY-1147, 1148, 1149 : lot 8 de C, <b>aucune des trois n’est commencée</b>). Placement : les épics parlent d’un onglet « Clôture » du <i>journal</i> ; le prototype n’a pas d’écran « journal », l’Atelier est l’endroit où l’on passe les écritures, donc c’est là que l’on voit qu’un mois est prêt à être clos. Le <b>calendrier</b> montre les douze mois (clos, à clore, rouvert, à venir) ; <b>un seul geste principal</b> change selon l’état : aller passer les écritures, passer les régularisations, expliquer un point, puis « Clore le mois d’août ». Un mois clos ne se modifie plus : l’écran offre les deux portes de STORY-1147 (écrire dans le mois ouvert avec la date d’origine en référence, ou faire rouvrir par l’associé avec un motif).
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Le lien avec FE-159, en direct</b> : ce que FE-159 laisse au brouillard se lit sur <code>window.__lot8c159</code>. Chez le cabinet, août a deux écritures non passées (facture HON-2026-000010 et son encaissement) : le contrôle « les écritures d’août sont passées » est rouge, son bouton mène à l’onglet des écritures proposées ; passez-les là-bas, revenez ici, il est vert. Chez Ets Kossi Distribution, septembre et octobre portent la paie proposée.</li>
+  <li><b>Ce que les contrôles lisent</b> (STORY-1148) : <i>bloquants</i> = écriture du mois au brouillard, caisse négative un jour du mois (le filet de STORY-1153), virements internes (compte 585) non soldés au dernier jour ; <i>à expliquer</i> = compte d’attente (471) non soldé, dettes du personnel et sociales non payées après leur date, client créditeur, fournisseur débiteur, rapprochement bancaire non fait ou avec écart, écart registre/grand livre ; <i>cohérence de la TVA</i> = TVA facturée rapportée aux ventes taxables, au taux du paquet fiscal (18 %), tolérance 0,5 point par dossier. Les points « à expliquer » se lèvent avec un motif choisi dans une courte liste (ou écrit), écrit à la piste.</li>
+  <li><b>Les régularisations</b> (STORY-1149) : Prospera prépare, d’après les factures, la charge payée d’avance (assurance du 15/08/2026 au 14/08/2027 : 17 jours en août, 348 jours reportés, <b>1 144 110 FCFA</b> au prorata des jours, hors taxes) et la facture non parvenue (électricité d’août, estimée à la moyenne des quatre factures de la CEET rangées aux archives : 83 295 FCFA). Chacune montre son calcul, ses lignes et sa <b>contrepassation prévue le 01/09</b> ; une fois passée, la contrepassation arrive au brouillard de septembre, où elle bloque septembre jusqu’à ce qu’on la passe. « Ajouter une régularisation » couvre les quatre natures (charge payée d’avance, produit encaissé d’avance, facture non parvenue, facture à établir) avec le calcul sous les yeux. Une régularisation au compte d’attente n’est pas offerte (le livre l’interdit).</li>
+  <li><b>Phrases à la place des refus</b> (jamais les codes à l’écran) : <code>PERIODE_CLOSE</code> (422, période nommée) → « Août est clos : l’écriture du 15/08 ne peut pas y être datée. Elle peut arriver le 1er septembre avec la date du 15/08 en référence, ou Awa Diallo, l’associé, peut rouvrir août » ; clôture avec un bloquant → le bouton reste grisé et la ligne rouge dit quoi faire ; mois précédent ouvert → « Il faut d’abord clore juillet » ; <code>COMPTE_ATTENTE_INTERDIT</code> → l’écran n’offre pas le 471 ; sans le droit → « Clore un mois est réservé à l’associé du cabinet » avec « Prévenir l’associé ».</li>
+  </ul></div>
+                    <div class="dc-note" data-note><b>FE-160 · routes.</b> <b>Rien n’existe</b> dans <code>prospera-comptabilite-service</code> sur <code>origin/dev</code> (lecture seule, 29/11) : ni période, ni droit <code>comptabilite:periode:cloturer</code>. Le seul garde-fou voisin est <code>publication.service</code> de la balance, qui refuse déjà de publier une balance quand un brouillard est dans la période. <b>Contrat à confirmer</b> (déduit des AC) : <code>GET /dossiers/{d}/exercices/{e}/periodes</code> (douze périodes, statut ouverte, close ou rouverte, qui et quand) ; <code>GET …/periodes/{p}/controles</code> (STORY-1148 AC-5 : sans rien écrire ; chaque contrôle a un code, une gravité, les comptes et la liste cliquable des écritures) ; <code>POST …/periodes/{p}/cloture</code> (droit <code>comptabilite:periode:cloturer</code>, refuse avec les bloquants, nomme le mois à clore d’abord) ; <code>POST …/periodes/{p}/reouverture</code> <code>{ motif }</code> (rouvre aussi les mois suivants, écrit à la piste) ; <code>POST …/periodes/{p}/controles/{code}/levee</code> <code>{ motif }</code> ; régularisations : <code>GET/POST …/regularisations?periode=</code> (nature, libellé, montant HT, du, au, compte) puis la validation d’écriture déjà là (<code>POST …/ecritures/{id}/validation</code>), la contrepassation étant <b>créée à la validation</b> au premier jour de la période suivante (AC-3). Événement <code>comptabilite.periode.cloturee@1</code> (AC-5). Refus nommés dans les AC : <code>PERIODE_CLOSE</code> (422), <code>COMPTE_ATTENTE_INTERDIT</code> ; les autres noms (clôture avec bloquants, mois précédent ouvert, motif manquant) sont <b>à confirmer</b> et ne vivent qu’ici.</div>
+                    <div class="dc-note dc-gap" data-note><b>FE-160 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Backend non commencé</b> (<b>C</b>) : STORY-1147 (5 pts), 1148 (8), 1149 (8), lot 8, derrière 1142 (plan complet) ; la table d’imputation (assurance 616, électricité 6052, TVA 4452, 476, 408…) n’existe pas : les comptes de la maquette sont ceux du plan du dépôt ou du prototype, aucun n’est inventé, mais 616 est lu du plan SFD du dépôt et 6052 du plan du prototype, <b>à confirmer sur le plan 2.4</b>.</li>
+  <li><b>2 · Les droits</b> (<b>D</b>, qui sert <code>comptabilite:periode:cloturer</code> tant qu’il tient auth, plan du lot 8) : les AC disent « associé par défaut » pour clore et <b>ne nomment aucun droit pour rouvrir</b> : la maquette suppose le même droit (question 2). Le collaborateur prépare et prévient ; la comptabilité du cabinet lui-même : associé seul (comme FE-159).</li>
+  <li><b>3 · Rapprochement bancaire</b> (<b>C</b>, avec <code>balance-service</code>, qui porte l’état de rapprochement) : le contrôle lit « l’état du mois, écart nul » <i>quand il existe</i> ; la maquette ne lit pas la maquette FE-049 (aucun état exposé) : les trois cas sont posés en données (août fait, septembre à faire, octobre fait).</li>
+  <li><b>4 · La caisse</b> (<b>C</b>) : la caisse négative se juge jour après jour, ce que le serveur calcule (filet de STORY-1153, non commencé). L’écran ne montre que le résultat et le détail des mouvements ; l’écran de la caisse elle-même est FE-162 (même bloc).</li>
+  <li><b>5 · Levée motivée</b> (<b>C</b>) : motif libre ou choisi, écrit à la piste ; <b>qui peut lever</b> (collaborateur du portefeuille ou associé seul) n’est pas écrit : la maquette laisse le collaborateur lever et l’associé clore (question 4).</li>
+  <li><b>6 · Tolérance de la TVA</b> (<b>C</b>, <b>D</b> pour le paquet fiscal) : 0,5 point est une valeur de maquette ; l’AC dit « paramétrée par dossier » sans la chiffrer. Le cas de septembre chez Ets Kossi (17,0 % au lieu de 18 %) montre la phrase.</li>
+  <li><b>7 · Événement de clôture</b> (<b>C</b> publie, <b>D</b> lit pour le fiscal et le reporting, STORY-1164) : la phrase « le suivi fiscal est prévenu » de la maquette suppose ce consommateur ; <b>aucun n’existe</b>.</li>
+  <li><b>8 · L’app de l’entreprise</b> (<b>A</b>) : les épics veulent l’écran aussi côté entreprise ; le prototype ne montre que l’app du cabinet. Côté entreprise, le même calendrier en lecture (« août est clos ») sans le geste de clore, à dessiner si l’utilisateur le confirme.</li>
+  <li><b>9 · Bientôt, rien de promis</b> : les dépréciations, les provisions et la liste ordonnée des travaux d’inventaire (FE-161) ; la clôture de l’exercice (STORY-970), qui exigera les douze mois clos ; le programme de travail du dossier (STORY-1161) qui relira ces contrôles ; la caisse et le mobile money (FE-162).</li>
+  </ul></div>
+                    <div class="dc-note" data-note><b>FE-160 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-compta-fe160.py</code> lit les écritures de FE-159 (<code>#ecrData</code>) et les factures de la CEET déjà rangées aux archives (FE-149), <b>calcule</b> les régularisations (prorata des jours, contrepassation, estimation), la caisse jour après jour, les virements internes et la TVA, et <b>s’arrête</b> si une écriture ne balance pas, si la contrepassation n’est pas l’inverse exact, si « consommé + reporté » ne fait pas la prime, si l’ouverture d’un mois n’est pas la clôture du précédent, si une écriture proposée de 2026 date d’un mois clos, ou si la TVA du cabinet, recalculée sur ses écritures, n’est pas à 18 % au centime. <code>window.__lot8c160.verifier()</code> rend <code>[]</code> quand tout tient ; il recoupe en direct avec <code>__lot8c159</code> (brouillard, TVA, clients) et vérifie l’écran : on ne peut clore que le prochain mois, le bouton reste grisé s’il reste un point, aucun code n’est affiché, un mois clos garde un moyen de le rouvrir.</div>
+                    <div class="dc-note" data-note><b>Pour la démonstration (FE-160).</b> Dossier de démonstration : <b>Ets Kossi Distribution</b> (août : deux régularisations à passer, un point à expliquer, puis « Clore le mois d’août »), puis <b>notre propre comptabilité</b> (août : deux écritures à passer dans l’onglet voisin). Le chemin en trois gestes chez Kossi : « Passer les 2 régularisations », « Lever ce point avec ce motif » (le motif est déjà choisi), « Clore le mois d’août ». Pour essayer : ouvrir un mois clos (juillet) et « Essayer d’écrire dans juillet », puis « Rouvrir juillet » avec un motif ; regarder septembre (paie, caisse négative, TVA, rapprochement) ; ouvrir « Voir les mouvements de la caisse ».
+                      <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-160).</b>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="neuf">Remettre à neuf</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="kossi">Chez Ets Kossi, août : régularisations et un point à expliquer</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="cabinet">Comptabilité du cabinet, août : écritures non passées</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="vert">Tout est vert : prêt à clore août</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="apres">Août clos : étape suivante</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="sept">Septembre : paie, caisse négative, TVA, banque</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="oct">Octobre (les mois d’avant étant clos) : virement en route, cotisations</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="nov">Novembre : le mois n’est pas fini</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="dec">Décembre : les travaux de fin d’exercice</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="clos">Mois clos : essayer d’y écrire</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="rouvert">Un mois rouvert (juillet) avec son motif</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="ferme">Module non ouvert (bascule)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="sansdroit">Sans le droit de clore</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="avecdroit">Avec le droit</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="collab">Rôle collaborateur</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="associe">Rôle associé</button></div>
+                    </div>
                   </div>
 
                   <!-- ═════ FE-097 · LE REGISTRE DES IMMOBILISATIONS (lot 7, paquet 3) ═════
@@ -33261,6 +33401,585 @@
       }
       document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-ecr-bench]'); if (b && S) banc(b.dataset.ecrBench); });
       window.__lot8c159 = { verifier: verifier, etat: function () { return S; }, rejouer: remettre, banc: banc, vue: function () { return U; } };
+      remettre();
+    })();
+    /* ═════ LOT 8 · FE-160 · La clôture du mois ═════
+       Onglet « Clôture du mois » de l'Atelier, juste après « Écritures proposées » (FE-159). Le mois se clôt et se verrouille
+       (STORY-1147), les contrôles disent d'avance ce qui bloque et ce qui est à expliquer (STORY-1148), les régularisations
+       rattachent chaque charge et chaque produit à son mois, avec leur contrepassation (STORY-1149). Les données viennent de
+       prototypes/exemples/generer-compta-fe160.py ; ce que FE-159 laisse au brouillard est LU EN DIRECT sur window.__lot8c159,
+       de sorte qu'une écriture passée là-bas change le contrôle d'ici. window.__lot8c160.verifier() rend [] si tout tient.
+       Aucun code de refus n'est écrit à l'écran : des phrases. */
+    (function () {
+      var elD = document.getElementById('clmData'), root = document.querySelector('[data-clm-root]');
+      if (!elD || !root) return;
+      var D0 = JSON.parse(elD.textContent), S = null, U = null;
+      var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+      var COURT = ['Janv.', 'Févr.', 'Mars', 'Avril', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'];
+      var NAT = { CHARGE_AVANCE: 'Une charge payée d’avance', PRODUIT_AVANCE: 'Un produit encaissé d’avance', FACTURE_NON_PARVENUE: 'Une facture fournisseur pas encore reçue', FACTURE_A_ETABLIR: 'Une facture client pas encore émise' };
+      var AUTRE = 'Autre motif (à écrire)';
+      function cp(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function fr(n) { return (n < 0 ? '−' : '') + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      function fcfa(n) { return fr(n) + ' FCFA'; }
+      function jjmmaa(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+      function nom(m) { return MOIS[m - 1]; }
+      function de(m) { return (m === 4 || m === 8 || m === 10 ? 'd’' : 'de ') + MOIS[m - 1]; }
+      function ym(m) { return D0.annee + '-' + (m < 10 ? '0' : '') + m; }
+      function finMois(m) { return new Date(Date.UTC(D0.annee, m, 0)).toISOString().slice(0, 10); }
+      function jours(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000) + 1; }
+      function pct(x) { return x.toFixed(1).replace('.', ','); }
+      function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
+      function qui() { return admin() ? 'Awa Diallo' : 'Kofi Santos'; }
+      function compta(id) { var r = null; D0.comptas.forEach(function (c) { if (c.id === id) r = c; }); return r; }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+      var IC = { ok: ico('<path d="M20 6 9 17l-5-5"/>'), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>', 15), lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 15) };
+
+      /* ── Ce que FE-159 laisse au brouillard, lu en direct ── */
+      function ecrs() {
+        var src = null;
+        try { var s = window.__lot8c159 && window.__lot8c159.etat(); if (s && s.ecritures) src = s.ecritures; } catch (x) { src = null; }
+        if (!src) return D0.ecr.map(function (e) { return { id: e.id, compta: e.compta, date: e.date, statut: e.statut, origine: e.origine, libelle: e.libelle, manque: e.manque, tiers: e.tiers, ht: null, tva: null }; });
+        return src.map(function (e) {
+          var ht = 0, tva = 0, tiers = [], manque = false;
+          e.lignes.forEach(function (l) {
+            if (!l.compte) manque = true;
+            if (l.compte === '411') tiers.push([l.aux, l.debit - l.credit]);
+            if (e.origine === 'FACTURE_EMISE') { if (l.compte === '443') tva += l.credit - l.debit; else if (l.compte !== '411') ht += l.credit - l.debit; }
+          });
+          return { id: e.id, compta: e.compta, date: e.date, statut: e.statut, origine: e.origine, libelle: e.libelle, manque: manque, tiers: tiers, ht: ht, tva: tva };
+        });
+      }
+
+      /* ── Le calendrier ── */
+      function stat(c, m) { return S.mois[c][m - 1]; }
+      function premier(c) { for (var m = 1; m <= 12; m++) if (S.mois[c][m - 1].statut !== 'CLOS') return m; return 13; }
+      function fini(m) { return finMois(m) < D0.auj; }
+      function droitClore() { return !U.sansDroit && admin(); }
+      function droitPrep() { return !U.sansDroit && (admin() || U.compta !== 'cabinet'); }
+      function nbClos(c) { return S.mois[c].filter(function (x) { return x.statut === 'CLOS'; }).length; }
+
+      /* ── Ce qui reste au brouillard du mois : écritures de FE-159, régularisations, contrepassations arrivées ── */
+      function brouillard(c, m) {
+        var it = [];
+        ecrs().forEach(function (e) { if (e.compta === c && e.statut === 'PROPOSEE' && e.date.slice(0, 7) === ym(m)) it.push({ k: 'ecr', id: e.id, lib: e.libelle, manque: e.manque }); });
+        S.regul[c].forEach(function (r) {
+          if (r.mois === m && r.statut === 'PROPOSEE') it.push({ k: 'regul', id: r.id, lib: r.libelle });
+          if (r.statut === 'PASSEE' && r.contre.date.slice(0, 7) === ym(m) && r.contre.statut === 'PROPOSEE') it.push({ k: 'contre', id: r.id, lib: 'Contrepassation : ' + r.libelle });
+        });
+        return it;
+      }
+      function mvtCaisse(c, m) { var f = D0.caisse[c] && D0.caisse[c][m]; return f || null; }
+      function soldeVirements(c, m) { var L = D0.virements[c] && D0.virements[c][m]; if (!L) return null; var s = 0; L.forEach(function (v) { s += v.debit - v.credit; }); return { lignes: L, solde: s }; }
+      function clientsCrediteurs(c, m) {
+        var fin = finMois(m), so = {}, out = [];
+        ecrs().forEach(function (e) { if (e.compta !== c || e.date > fin) return; e.tiers.forEach(function (t) { if (t[0]) so[t[0]] = (so[t[0]] || 0) + t[1]; }); });
+        Object.keys(so).forEach(function (k) { if (so[k] < 0) out.push({ client: k, montant: -so[k] }); });
+        return out;
+      }
+      function tvaDuMois(c, m) {
+        if (c === 'kossi') return D0.tvaKossi[m] || null;
+        var ht = 0, tva = 0, n = 0, direct = false;
+        ecrs().forEach(function (e) { if (e.compta === 'cabinet' && e.origine === 'FACTURE_EMISE' && e.date.slice(0, 7) === ym(m) && e.ht != null) { ht += e.ht; tva += e.tva; n++; direct = true; } });
+        if (!direct) return D0.tvaCabinet[m] || null;
+        return n ? { ca: ht, tva: tva } : null;
+      }
+      function cle(c, m, id) { return c + ':' + m + ':' + id; }
+
+      /* ── Les contrôles de STORY-1148 : bloquants, à expliquer, cohérence de la TVA ── */
+      function controles(c, m) {
+        var L = [], br = brouillard(c, m), nE = br.filter(function (x) { return x.k === 'ecr'; }), nR = br.length - nE.length, x, f, v, t, k;
+        var mq = nE.filter(function (e) { return e.manque; }).length;
+        x = { id: 'BROUILLARD', g: 'BLOQ', ok: br.length === 0, liens: [] };
+        if (x.ok) x.t = 'Toutes les écritures ' + de(m) + ' sont passées';
+        else {
+          x.t = pl(br.length, 'écriture ' + de(m) + ' n’est pas passée', 'écritures ' + de(m) + ' ne sont pas passées');
+          x.d = br.slice(0, 3).map(function (b) { return b.lib; }).join(' · ') + (br.length > 3 ? ' · et ' + (br.length - 3) + ' autre' + (br.length - 3 > 1 ? 's' : '') : '') + (mq ? ' — ' + (mq > 1 ? mq + ' attendent' : 'une attend') + ' encore un compte.' : '');
+          if (nE.length) x.liens.push({ a: 'ecritures', lib: nE.length > 1 ? 'Les voir et les passer' : 'La voir et la passer' });
+          if (nR) x.liens.push({ a: 'regul', lib: 'Voir les régularisations' });
+        }
+        L.push(x);
+        f = mvtCaisse(c, m);
+        x = { id: 'CAISSE', g: 'BLOQ', ok: !f || f.mini >= 0 };
+        if (!f) x.t = 'Aucun mouvement de caisse ' + de(m);
+        else if (x.ok) { x.t = 'La caisse n’a jamais été négative ' + (m === 8 ? 'en ' : 'en ') + nom(m); x.d = 'Elle finit le mois à ' + fcfa(f.cloture) + '.'; }
+        else { x.t = 'La caisse est négative de ' + fcfa(-f.mini) + ' le ' + jjmmaa(f.jourMini); x.d = 'Une dépense a été saisie avant l’argent qui la finance : vérifiez la date ou l’ordre des écritures. Une caisse ne peut pas devoir de l’argent.'; }
+        if (f) { x.detLib = 'Voir les mouvements de la caisse'; x.det = tblCaisse(f); }
+        L.push(x);
+        v = soldeVirements(c, m);
+        x = { id: 'VIREMENTS', g: 'BLOQ', ok: !v || v.solde === 0 };
+        if (!v) x.t = 'Aucun virement entre la caisse et la banque en cours';
+        else if (x.ok) { x.t = 'Les remises d’espèces en banque sont bien arrivées en banque'; x.d = 'Ce qui est sorti de la caisse est entré en banque : rien ne reste en route.'; }
+        else { x.t = fcfa(v.solde) + ' sont sortis de la caisse et ne sont pas encore arrivés en banque au ' + jjmmaa(finMois(m)); x.d = 'Une remise d’espèces en banque doit avoir ses deux côtés écrits avant la clôture : passez l’écriture d’entrée en banque ou vérifiez le bordereau.'; }
+        if (v) { x.detLib = 'Voir le détail des virements'; x.det = tblVirements(v); }
+        L.push(x);
+        t = D0.attente471[c] && D0.attente471[c][m];
+        x = { id: 'ATTENTE', g: 'EXPL', ok: !t, motifs: 'attente' };
+        if (!t) x.t = 'Le compte d’attente est vide'; else { x.t = fcfa(t.solde) + ' attendent dans le compte d’attente'; x.d = t.lib + ' (' + jjmmaa(t.date) + '). Trouvez le client, ou expliquez pourquoi cela peut attendre. (compte 471)'; }
+        L.push(x);
+        t = D0.dettes[c] && D0.dettes[c][m];
+        x = { id: 'DETTES', g: 'EXPL', ok: !t, motifs: 'dettes' };
+        if (!t) x.t = 'Les salaires et les cotisations dus sont payés'; else { x.t = fcfa(t.montant) + ' de cotisations ne sont toujours pas payés'; x.d = t.lib + '. Le paiement devait avoir lieu avant le ' + jjmmaa(t.echeance) + '.'; }
+        L.push(x);
+        t = clientsCrediteurs(c, m);
+        x = { id: 'CLIENT', g: 'EXPL', ok: !t.length, motifs: 'client' };
+        if (!t.length) x.t = 'Aucun client n’a payé plus que ce qu’il doit'; else { x.t = t[0].client + ' a payé ' + fcfa(t[0].montant) + ' de trop'; x.d = 'Son compte est créditeur : rendez l’argent, ou gardez-le pour sa prochaine facture. (client créditeur)'; }
+        L.push(x);
+        L.push({ id: 'FOURNISSEUR', g: 'EXPL', ok: true, t: 'Aucun fournisseur ne vous doit de l’argent' });
+        t = D0.banque[c] && D0.banque[c][m];
+        x = { id: 'BANQUE', g: 'EXPL', ok: !t || t.etat === 'FAIT', motifs: 'banque', liens: [] };
+        if (!t) x.t = 'Le rapprochement bancaire ' + de(m) + ' est fait';
+        else if (t.etat === 'FAIT') x.t = 'Le rapprochement bancaire ' + de(m) + ' est fait, sans écart';
+        else { x.t = 'Le rapprochement bancaire ' + de(m) + ' n’est pas fait'; x.d = 'Comparez le relevé de la banque et vos écritures : l’écart doit être nul, ou expliqué.'; x.liens.push({ a: 'rapprochement', lib: 'Faire le rapprochement' }); }
+        L.push(x);
+        if (c === 'kossi') L.push({ id: 'REGISTRE', g: 'EXPL', ok: true, t: 'Le registre des immobilisations et le grand livre de ' + D0.annee + ' sont d’accord', d: 'Les dotations 2025 et la cession de la camionnette relèvent de l’exercice 2025 : elles se règlent à sa clôture, pas ici.' });
+        t = tvaDuMois(c, m);
+        x = { id: 'TVA', g: 'EXPL', ok: true, motifs: 'tva' };
+        if (!t || !t.ca) x.t = 'Aucune vente taxable ' + de(m);
+        else {
+          var taux = 100 * t.tva / t.ca, ecart = Math.abs(taux - D0.txTva);
+          x.ok = ecart <= D0.tolTva + 1e-9;
+          if (x.ok) { x.t = 'La TVA facturée est bien de ' + D0.txTva + ' % des ventes taxables'; x.d = fcfa(t.tva) + ' de TVA pour ' + fcfa(t.ca) + ' de ventes.'; }
+          else { x.t = 'La TVA facturée est de ' + pct(taux) + ' % des ventes taxables : le taux est de ' + D0.txTva + ' %'; x.d = fcfa(t.tva) + ' de TVA pour ' + fcfa(t.ca) + ' de ventes. Au-delà de ' + pct(D0.tolTva) + ' point d’écart, il faut l’expliquer. (cohérence de la TVA)'; }
+        }
+        L.push(x);
+        L.forEach(function (y) { if (y.g === 'EXPL' && !y.ok) { k = cle(c, m, y.id); if (S.leves[k]) { y.ok = true; y.leve = S.leves[k]; } } });
+        return L;
+      }
+      function tblCaisse(f) {
+        var h = '<table class="clm-tbl"><thead><tr><th>Mouvement</th><th class="n">Montant</th><th class="n">Solde</th></tr></thead><tbody>', so = f.ouverture;
+        h += '<tr><td>Solde au début du mois</td><td class="n"></td><td class="n">' + fr(so) + '</td></tr>';
+        f.lignes.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).forEach(function (l) { so += l.montant; h += '<tr' + (so < 0 ? ' class="neg"' : '') + '><td>' + jjmmaa(l.date) + ' · ' + esc(l.lib) + '</td><td class="n">' + fr(l.montant) + '</td><td class="n">' + fr(so) + '</td></tr>'; });
+        return h + '<tr class="tot"><td>Solde en fin de mois</td><td class="n"></td><td class="n">' + fr(so) + '</td></tr></tbody></table>';
+      }
+      function tblVirements(v) {
+        var h = '<table class="clm-tbl"><thead><tr><th>Mouvement</th><th class="n">Sorti</th><th class="n">Arrivé</th></tr></thead><tbody>';
+        v.lignes.forEach(function (l) { h += '<tr><td>' + jjmmaa(l.date) + ' · ' + esc(l.lib) + '</td><td class="n">' + (l.debit ? fr(l.debit) : '') + '</td><td class="n">' + (l.credit ? fr(l.credit) : '') + '</td></tr>'; });
+        return h + '<tr class="tot"><td>Reste en route</td><td class="n" colspan="2">' + fr(v.solde) + '</td></tr></tbody></table>';
+      }
+
+      /* ── Les régularisations (STORY-1149) ── */
+      function regs(c, m) { return S.regul[c].filter(function (r) { return r.mois === m; }); }
+      function contresDues(c, m) { return S.regul[c].filter(function (r) { return r.statut === 'PASSEE' && r.contre.date.slice(0, 7) === ym(m); }); }
+      function nbARegler(c, m) { return regs(c, m).filter(function (r) { return r.statut === 'PROPOSEE'; }).length + contresDues(c, m).filter(function (r) { return r.contre.statut === 'PROPOSEE'; }).length; }
+      function passerRegs(c, m) {
+        var n = 0;
+        regs(c, m).forEach(function (r) { if (r.statut === 'PROPOSEE') { r.statut = 'PASSEE'; r.validePar = qui(); r.valideLe = D0.auj; r.contre.statut = 'PROPOSEE'; n++; } });
+        contresDues(c, m).forEach(function (r) { if (r.contre.statut === 'PROPOSEE') { r.contre.statut = 'PASSEE'; r.contre.validePar = qui(); r.contre.valideLe = D0.auj; n++; } });
+        return n;
+      }
+      function calcul(r) {
+        var h = '';
+        if (r.nature === 'CHARGE_AVANCE' || r.nature === 'PRODUIT_AVANCE') {
+          h = 'Sur ' + (r.nature === 'CHARGE_AVANCE' ? 'la prime' : 'le montant encaissé') + ' de <b>' + fcfa(r.base) + '</b> hors taxes, du ' + jjmmaa(r.du) + ' au ' + jjmmaa(r.au) + ' (' + r.joursTotal + ' jours) : ' + r.joursEcoules + ' jours sont ' + de(r.mois) + ', ' + fcfa(r.consomme) + ' restent ' + (r.nature === 'CHARGE_AVANCE' ? 'en charges' : 'en produits') + ' ; ' + r.joursRestants + ' jours concernent les mois suivants, <b>' + fcfa(r.montant) + '</b> sont reportés. <small style="display:inline;color:var(--muted-fg)">Calcul : ' + fr(r.base) + ' × ' + r.joursRestants + ' ÷ ' + r.joursTotal + ' = ' + fr(r.montant) + '</small>';
+        } else if (r.nature === 'FACTURE_NON_PARVENUE') h = 'Estimée à <b>' + fcfa(r.ttc) + '</b> : ' + fr(r.ht) + ' hors taxes + ' + fr(r.tva) + ' de TVA à ' + D0.txTva + ' %. Quand la vraie facture arrive, elle se lettre avec cette écriture.';
+        else h = 'À facturer : <b>' + fcfa(r.ttc) + '</b> : ' + fr(r.ht) + ' hors taxes + ' + fr(r.tva) + ' de TVA à ' + D0.txTva + ' %.';
+        return h;
+      }
+      function tblLignes(L, tot) {
+        var h = '<table class="clm-tbl"><thead><tr><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead><tbody>';
+        L.forEach(function (l) { h += '<tr><td><b>' + esc(l.compte) + '</b> ' + esc(D0.plan[l.compte] || l.lib) + '</td><td class="n">' + (l.debit ? fr(l.debit) : '') + '</td><td class="n">' + (l.credit ? fr(l.credit) : '') + '</td></tr>'; });
+        return h + '<tr class="tot"><td>Total</td><td class="n">' + fr(tot) + '</td><td class="n">' + fr(tot) + '</td></tr></tbody></table>';
+      }
+      function carteRegul(r) {
+        var passee = r.statut === 'PASSEE', j1 = jjmmaa(r.contre.date), mc = +r.contre.date.slice(5, 7);
+        var h = '<article class="clm-reg' + (passee ? ' passee' : ' att') + '" data-clm-reg="' + esc(r.id) + '"><div class="top"><div><div class="t">' + esc(r.libelle) + '</div><small>' + esc(r.source.texte) + '</small></div><div class="m">' + fcfa(r.total) + '<br>' + (passee ? '<span class="clm-pill ok">' + IC.ok + ' Passée</span>' : '<span class="clm-pill info">À passer</span>') + '</div></div>';
+        h += '<div class="calc">' + calcul(r) + '</div>';
+        h += '<details class="clm-det in"><summary>Voir les lignes et la contrepassation prévue</summary>' + tblLignes(r.lignes, r.total) + '<div style="padding:0.5rem 0.85rem 0.65rem;font-size:0.82rem">Contrepassation prévue le <b>' + j1 + '</b> : les mêmes lignes à l’envers, proposées au brouillard ' + de(mc) + (r.contre.statut === 'PASSEE' ? ' — déjà passée par ' + esc(r.contre.validePar) + ' le ' + jjmmaa(r.contre.valideLe) + '.' : r.contre.statut === 'PROPOSEE' ? ' — elle y attend votre geste.' : ', dès que celle-ci est passée.') + '</div></details>';
+        h += '<div class="foot"><span class="clm-pill ' + (r.manuel ? 'mute' : 'info') + '">' + (r.manuel ? 'Saisie par vous' : 'Proposé par Prospera') + '</span>';
+        if (passee) h += '<span class="clm-pill ok">' + IC.ok + ' Passée par ' + esc(r.validePar) + ' le ' + jjmmaa(r.valideLe) + '</span>';
+        else h += '<span style="flex:1"></span><button type="button" class="btn btn-ghost btn-sm" data-clm-act="regul1" data-id="' + esc(r.id) + '"' + (!droitPrep() ? ' disabled' : '') + '>Passer celle-ci</button>';
+        return h + '</div></article>';
+      }
+      function carteContre(r) {
+        var due = r.contre.statut === 'PROPOSEE', mc = +r.date.slice(5, 7);
+        var h = '<article class="clm-reg' + (due ? ' att' : ' passee') + '" data-clm-contre="' + esc(r.id) + '"><div class="top"><div><div class="t">Contrepassation : ' + esc(r.libelle) + '</div><small>Reçue de ' + nom(mc) + ' : l’écriture ' + de(mc) + ' s’annule le ' + jjmmaa(r.contre.date) + '.</small></div><div class="m">' + fcfa(r.total) + '<br>' + (due ? '<span class="clm-pill info">À passer</span>' : '<span class="clm-pill ok">' + IC.ok + ' Passée</span>') + '</div></div>';
+        h += '<div class="foot"><span class="clm-pill info">Proposé par Prospera</span>';
+        if (due) h += '<span style="flex:1"></span><button type="button" class="btn btn-ghost btn-sm" data-clm-act="contre1" data-id="' + esc(r.id) + '"' + (!droitPrep() ? ' disabled' : '') + '>Passer celle-ci</button>';
+        else h += '<span class="clm-pill ok">' + IC.ok + ' Passée par ' + esc(r.contre.validePar) + ' le ' + jjmmaa(r.contre.valideLe) + '</span>';
+        return h + '</div></article>';
+      }
+
+      /* ── Le formulaire « Ajouter une régularisation » ── */
+      function formDefaut(m) { return { nature: 'CHARGE_AVANCE', lib: '', montant: '', du: ym(m) + '-01', au: '', compte: D0.choixCharge[0] }; }
+      function calculForm(f, m) {
+        var base = parseInt(f.montant, 10), fin = finMois(m), r = { id: 'R-MAN-' + (S.regul[U.compta].length + 1) + '-' + ym(m), compta: U.compta, mois: m, nature: f.nature, libelle: (f.lib || '').trim(), source: { texte: 'Saisie par vous', type: 'manuel' }, manuel: true, date: fin, statut: 'PROPOSEE', contre: { date: new Date(Date.UTC(D0.annee, m, 1)).toISOString().slice(0, 10), lignes: [], statut: null } };
+        if (!(base > 0)) return { ok: false, t: 'Écrivez le montant hors taxes.' };
+        if (!r.libelle) return { ok: false, t: 'Dites en quelques mots ce que c’est.' };
+        var L, tva;
+        if (f.nature === 'CHARGE_AVANCE' || f.nature === 'PRODUIT_AVANCE') {
+          if (!f.du || !f.au || f.au < f.du) return { ok: false, t: 'Écrivez le début et la fin du service, dans cet ordre.' };
+          if (f.au <= fin) return { ok: false, t: 'Tout est consommé avant la fin ' + de(m) + ' : il n’y a rien à reporter.' };
+          if (f.du > fin) return { ok: false, t: 'Ce service commence après la fin ' + de(m) + ' : il n’y a rien à rattacher à ce mois.' };
+          r.base = base; r.du = f.du; r.au = f.au; r.joursTotal = jours(f.du, f.au); r.joursEcoules = jours(f.du, fin); r.joursRestants = r.joursTotal - r.joursEcoules;
+          r.montant = Math.round(base * r.joursRestants / r.joursTotal); r.consomme = base - r.montant; r.compteCharge = f.compte;
+          L = f.nature === 'CHARGE_AVANCE' ? [{ compte: '476', debit: r.montant, credit: 0 }, { compte: f.compte, debit: 0, credit: r.montant }] : [{ compte: f.compte, debit: r.montant, credit: 0 }, { compte: '477', debit: 0, credit: r.montant }];
+          r.total = r.montant;
+        } else {
+          tva = Math.round(base * D0.txTva / 100); r.ht = base; r.tva = tva; r.ttc = base + tva; r.compteCharge = f.compte;
+          L = f.nature === 'FACTURE_NON_PARVENUE' ? [{ compte: f.compte, debit: base, credit: 0 }, { compte: '4452', debit: tva, credit: 0 }, { compte: '408', debit: 0, credit: r.ttc }] : [{ compte: '418', debit: r.ttc, credit: 0 }, { compte: f.compte, debit: 0, credit: base }, { compte: '443', debit: 0, credit: tva }];
+          r.total = r.ttc;
+        }
+        L.forEach(function (l) { l.lib = D0.plan[l.compte]; });
+        r.lignes = L; r.contre.lignes = L.map(function (l) { return { compte: l.compte, lib: l.lib, debit: l.credit, credit: l.debit }; });
+        return { ok: true, r: r, t: calcul(r) };
+      }
+      function formulaire(c, m) {
+        var f = U.form, h = '<div class="clm-form" data-clm-form><b>Ajouter une régularisation ' + de(m) + '</b><div class="clm-who" role="group" aria-label="Ce que c’est">';
+        Object.keys(NAT).forEach(function (k) { h += '<button type="button" class="clm-chip" data-clm-nat="' + k + '" aria-pressed="' + (f.nature === k) + '">' + NAT[k] + '</button>'; });
+        var av = f.nature === 'CHARGE_AVANCE' || f.nature === 'PRODUIT_AVANCE', choix = (f.nature === 'CHARGE_AVANCE' || f.nature === 'FACTURE_NON_PARVENUE') ? D0.choixCharge : D0.choixProduit;
+        h += '</div><div class="row"><label>Ce que c’est<input type="text" data-clm-f="lib" value="' + esc(f.lib) + '" placeholder="Ex. : abonnement annuel, loyer du trimestre"></label><label>Montant hors taxes (FCFA)<input type="number" min="1" inputmode="numeric" data-clm-f="montant" value="' + esc(f.montant) + '"></label>';
+        if (av) h += '<label>Le service commence le<input type="date" data-clm-f="du" value="' + esc(f.du) + '"></label><label>et finit le<input type="date" data-clm-f="au" value="' + esc(f.au) + '"></label>';
+        h += '<label>Compte<select data-clm-f="compte">' + choix.map(function (k) { return '<option value="' + k + '"' + (k === f.compte ? ' selected' : '') + '>' + k + ' · ' + esc(D0.plan[k]) + '</option>'; }).join('') + '</select></label></div>';
+        h += '<div class="clm-note" data-clm-prev></div><div class="clm-acts"><button type="button" class="btn btn-primary btn-sm" data-clm-act="proposer">Proposer cette régularisation</button><button type="button" class="btn btn-ghost btn-sm" data-clm-act="annuler">Annuler</button></div></div>';
+        return h;
+      }
+      function majPrev() {
+        var p = root.querySelector('[data-clm-prev]'); if (!p || !U.form) return;
+        var r = calculForm(U.form, U.m);
+        p.innerHTML = IC.info + '<span>' + (r.ok ? r.t + ' La contrepassation sera proposée le ' + jjmmaa(r.r.contre.date) + '.' : esc(r.t)) + '</span>';
+        var b = root.querySelector('[data-clm-act="proposer"]'); if (b) b.disabled = !r.ok || !droitPrep();
+      }
+
+      /* ── Rendu ── */
+      function pastille() {
+        var c = document.querySelector('.atl-tab[data-atl-tab="cloture"] .count'); if (!c || !S) return;
+        if (!S.ouvert) { c.textContent = 'Bientôt'; return; }
+        var p = premier(U.compta); c.textContent = p > 12 ? 'À jour' : cap(nom(p)) + (fini(p) ? ' à clore' : ' en cours');
+      }
+      function carteCtl(x, c, m) {
+        var h = '<div class="clm-ctl ' + (x.g === 'BLOQ' ? 'bloque' : 'expl') + '" data-clm-ctl="' + x.id + '"><div class="top"><div><div class="t">' + esc(x.t) + '</div>' + (x.d ? '<small>' + esc(x.d) + '</small>' : '') + '</div><div class="acts">';
+        (x.liens || []).forEach(function (l) { h += '<button type="button" class="btn btn-ghost btn-sm" data-clm-act="aller" data-id="' + l.a + '">' + esc(l.lib) + '</button>'; });
+        h += '</div></div>';
+        if (x.det) h += '<details class="clm-det in" data-clm-det="' + x.id + '"' + (U.ouv[x.id] ? ' open' : '') + '><summary>' + esc(x.detLib) + '</summary>' + x.det + '</details>';
+        if (x.g === 'EXPL' && !x.ok) {
+          var M = D0.motifsLevee[x.motifs], i = U.motifs[x.id] || 0, autre = M[i] === AUTRE, txt = U.textes[x.id] || '';
+          h += '<div class="clm-expl"><select data-clm-motif="' + x.id + '" aria-label="Pourquoi on peut clore malgré tout">' + M.map(function (s, j) { return '<option value="' + j + '"' + (j === i ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>';
+          if (autre) h += '<input type="text" data-clm-texte="' + x.id + '" value="' + esc(txt) + '" placeholder="Écrivez le motif">';
+          h += '<button type="button" class="btn btn-ghost btn-sm" data-clm-act="lever" data-id="' + x.id + '"' + (!droitPrep() || (autre && !txt.trim()) ? ' disabled' : '') + '>Lever ce point avec ce motif</button></div>';
+        }
+        return h + '</div>';
+      }
+      function lignesOk(x) {
+        var h = '<div data-clm-ctl="' + x.id + '">' + IC.ok + '<span><b style="font-weight:600">' + esc(x.t) + '</b>' + (x.d ? '<br><small style="color:var(--muted-fg)">' + esc(x.d) + '</small>' : '');
+        if (x.leve) h += '<br><small style="color:var(--muted-fg)">Expliqué par ' + esc(x.leve.par) + ' le ' + jjmmaa(x.leve.le) + ' : « ' + esc(x.leve.motif) + ' » <button type="button" class="clm-lien" data-clm-act="reprendre" data-id="' + x.id + '">Reprendre</button></small>';
+        if (x.det) h += '<details class="clm-det in" style="border:0"><summary style="padding-left:0">' + esc(x.detLib) + '</summary>' + x.det + '</details>';
+        return h + '</span></div>';
+      }
+      function piste(c, m) {
+        var L = [], b = D0.mois[c][m - 1];
+        if (b.statut === 'CLOS') L.push({ act: 'CLOS', par: b.cloPar, le: b.cloLe });
+        S.histo[c].forEach(function (x) { if (x.m === m) L.push(x); });
+        if (!L.length) return '';
+        var h = '<details class="clm-det" data-clm-piste><summary>La piste de ' + nom(m) + ' · ' + pl(L.length, 'ligne', 'lignes') + '</summary><div class="clm-list" style="padding:0.2rem 0.85rem 0.7rem;font-size:0.84rem">';
+        L.forEach(function (x) {
+          h += '<div>' + (x.act === 'CLOS' ? IC.lock + ' Clos le ' + jjmmaa(x.le) + ' par ' + esc(x.par) : IC.warn + ' Rouvert le ' + jjmmaa(x.le) + ' par ' + esc(x.par) + ' — motif : « ' + esc(x.motif) + ' »' + (x.aussi && x.aussi.length ? ' (rouvre aussi ' + x.aussi.join(', ') + ')' : '')) + ((x.leves && x.leves.length) ? '<br><small style="color:var(--muted-fg)">Points expliqués à la clôture : ' + x.leves.map(function (z) { return '« ' + esc(z.motif) + ' »'; }).join(' · ') + '</small>' : '') + '</div>';
+        });
+        return h + '</div></details>';
+      }
+      function calendrier(c) {
+        var pr = premier(c), h = '<div class="clm-cal" role="group" aria-label="Les mois de ' + D0.annee + '">';
+        for (var m = 1; m <= 12; m++) {
+          var s = stat(c, m), cl = 'clm-mois', lib;
+          if (s.statut === 'CLOS') { cl += ' clos'; lib = 'Clos ✓'; }
+          else if (s.statut === 'ROUVERT') { cl += ' rouvert'; lib = 'Rouvert'; }
+          else if (m === pr) { cl += ' prochain'; lib = fini(m) ? 'À clore' : 'En cours'; }
+          else { cl += ' futur'; lib = fini(m) ? 'Après ' + nom(pr) : 'À venir'; }
+          h += '<button type="button" class="' + cl + '" data-clm-mois="' + m + '" aria-pressed="' + (U.m === m) + '"><b>' + COURT[m - 1] + '</b><small>' + lib + '</small></button>';
+        }
+        var n = nbClos(c);
+        return h + '</div><div class="clm-prog"><span>' + pl(n, 'mois clos', 'mois clos') + ' sur 12</span><span class="clm-bar"><i style="width:' + Math.round(100 * n / 12) + '%"></i></span><span>L’exercice ne se clôt que lorsque les douze mois sont clos.</span></div>';
+      }
+      function vueClos(c, m) {
+        var s = stat(c, m), pr = premier(c), cc = compta(c), h;
+        var suite = pr <= 12 ? cap(nom(pr)) : null;
+        h = '<div class="clm-hero ok"><div><b>' + IC.lock + ' ' + cap(nom(m)) + ' est clos</b><span class="sub">Clos le ' + jjmmaa(s.cloLe) + ' par ' + esc(s.cloPar) + '. Plus rien ne s’y écrit : une écriture datée ' + de(m) + ' arrive au premier jour du mois ouvert' + (pr <= 12 ? ' (le 1er ' + nom(pr) + ')' : '') + ', avec sa date d’origine en référence.</span></div><div class="clm-acts">';
+        if (pr <= 12) h += '<button type="button" class="btn btn-primary" data-clm-act="prochain">Préparer ' + nom(pr) + '</button>';
+        h += '<button type="button" class="btn btn-ghost" data-clm-act="rouvrir"' + (!droitClore() ? ' disabled' : '') + '>Rouvrir ' + nom(m) + '</button></div></div>';
+        if (!droitClore()) h += '<div class="clm-note warn">' + IC.warn + '<span>Rouvrir un mois est réservé à l’associé du cabinet (Awa Diallo). <button type="button" class="clm-lien" data-clm-act="prevenir">Le prévenir</button></span></div>';
+        if (U.rouvrir) h += panneauRouvrir(c, m);
+        if (U.refus === m) h += refus(c, m);
+        h += '<div class="clm-choix"><div><b>Une écriture manque dans ' + nom(m) + ' ?</b><span>Deux façons de faire, sans rien casser.</span>';
+        h += '<span>1 · L’écrire dans le mois ouvert' + (pr <= 12 ? ' (' + nom(pr) + ')' : '') + ' : elle garde sa vraie date en référence.</span><span>2 · Faire rouvrir ' + nom(m) + ' par l’associé, avec un motif : les mois suivants sont rouverts aussi.</span></div>';
+        h += '<div><b>Pour essayer</b><span>Écrire une écriture datée du 15/' + (m < 10 ? '0' : '') + m + '/' + D0.annee + '.</span><button type="button" class="btn btn-ghost btn-sm" data-clm-act="essayer">Essayer d’écrire dans ' + nom(m) + '</button><button type="button" class="btn btn-ghost btn-sm" data-clm-act="aller" data-id="ecritures">Ouvrir les écritures proposées</button></div></div>';
+        return h + piste(c, m);
+      }
+      function refus(c, m) {
+        var pr = premier(c), qui_ = 'Awa Diallo';
+        return '<div class="clm-note bad" data-clm-refus>' + IC.warn + '<span><b>' + cap(nom(m)) + ' est clos : l’écriture du 15/' + (m < 10 ? '0' : '') + m + '/' + D0.annee + ' ne peut pas y être datée.</b> Elle peut arriver le 1er ' + nom(pr) + ' (premier jour ouvert) avec la date du 15/' + (m < 10 ? '0' : '') + m + ' en référence, ou ' + qui_ + ', l’associé, peut rouvrir ' + nom(m) + '. <button type="button" class="clm-lien" data-clm-act="aller" data-id="ecritures">Écrire dans ' + nom(pr) + '</button> · <button type="button" class="clm-lien" data-clm-act="rouvrir">Faire rouvrir ' + nom(m) + '</button></span></div>';
+      }
+      function panneauRouvrir(c, m) {
+        var M = D0.motifsLevee.rouvrir, i = U.motifs.rouvrir || 0, autre = M[i] === AUTRE, txt = U.textes.rouvrir || '', aussi = [];
+        for (var k = m + 1; k <= 12; k++) if (stat(c, k).statut === 'CLOS') aussi.push(nom(k));
+        return '<div class="clm-form" data-clm-rouvrir><b>Rouvrir ' + nom(m) + '</b><span style="font-size:0.84rem">' + (aussi.length ? 'Rouvrir ' + nom(m) + ' rouvre aussi : ' + aussi.join(', ') + '. Il faudra les reclore dans l’ordre. ' : '') + 'La réouverture est écrite à la piste, avec votre nom et le motif.</span><div class="clm-expl"><select data-clm-motif="rouvrir" aria-label="Motif de la réouverture">' + M.map(function (s, j) { return '<option value="' + j + '"' + (j === i ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>' + (autre ? '<input type="text" data-clm-texte="rouvrir" value="' + esc(txt) + '" placeholder="Écrivez le motif">' : '') + '</div><div class="clm-acts"><button type="button" class="btn btn-primary btn-sm" data-clm-act="rouvrirok"' + (!droitClore() || (autre && !txt.trim()) ? ' disabled' : '') + '>Rouvrir ' + nom(m) + '</button><button type="button" class="btn btn-ghost btn-sm" data-clm-act="annuler">Annuler</button></div></div>';
+      }
+      function vueAttendre(c, m, pr) {
+        var h = '<div class="clm-hero"><div><b>Il faut d’abord clore ' + nom(pr) + '</b><span class="sub">Les mois se closent dans l’ordre : ' + nom(m) + ' ' + (fini(m) ? 'attend ' + nom(pr) + '.' : 'n’est pas encore fini.') + '</span></div><div class="clm-acts"><button type="button" class="btn btn-primary" data-clm-act="prochain">Aller à ' + nom(pr) + '</button></div></div>';
+        if (m === 12) h += finExercice(c);
+        return h;
+      }
+      function finExercice(c) {
+        return '<div class="clm-note">' + IC.info + '<span><b>Décembre ferme l’exercice.</b> Avant de le clore, les travaux de fin d’exercice se font dans l’ordre : les amortissements (<button type="button" class="clm-lien" data-clm-act="aller" data-id="immobilisations">Immobilisations</button>), le stock final (<button type="button" class="clm-lien" data-clm-act="aller" data-id="inventaire">Inventaire</button>), puis les créances douteuses, les risques et l’impôt. La liste ordonnée de ces travaux arrive bientôt ; l’exercice ne se clôt que si les douze mois sont clos.</span></div>';
+      }
+      function vuePasFini(c, m) {
+        var h = '<div class="clm-hero"><div><b>' + cap(nom(m)) + ' n’est pas fini</b><span class="sub">Il se termine le ' + jjmmaa(finMois(m)) + '. Les contrôles se lancent à la fin du mois : en attendant, passez vos écritures au fil de l’eau.</span></div><div class="clm-acts"><button type="button" class="btn btn-primary" data-clm-act="aller" data-id="ecritures">Voir les écritures proposées</button></div></div>';
+        return h;
+      }
+      function vueOuvrable(c, m) {
+        var ctl = controles(c, m), bq = ctl.filter(function (x) { return x.g === 'BLOQ' && !x.ok; }), ex = ctl.filter(function (x) { return x.g === 'EXPL' && !x.ok; }), ok = ctl.filter(function (x) { return x.ok; });
+        var br = brouillard(c, m), nE = br.filter(function (x) { return x.k === 'ecr'; }).length, nReg = nbARegler(c, m), pret = !bq.length && !ex.length, s = stat(c, m);
+        var h = '', prim, sec = '', droitC = droitClore();
+        var btnClore = '<button type="button" class="btn ' + (pret ? 'btn-primary' : 'btn-ghost') + '" data-clm-act="clore"' + (pret && droitC ? '' : ' disabled') + (pret && !droitC ? ' title="Clore un mois est réservé à l’associé"' : (!pret ? ' title="Il reste des points à régler"' : '')) + '>Clore le mois ' + de(m) + '</button>';
+        if (pret) {
+          h += '<div class="clm-hero ok"><div><b>' + IC.ok + ' ' + cap(nom(m)) + ' est prêt à être clos</b><span class="sub">Rien ne bloque, rien n’est à expliquer. Une fois clos, plus personne ne peut y dater une écriture sans que l’associé le rouvre.</span></div><div class="clm-acts">' + btnClore + '</div></div>';
+        } else {
+          if (nE) prim = '<button type="button" class="btn btn-primary" data-clm-act="aller" data-id="ecritures">Aller passer ' + (nE > 1 ? 'les ' + nE + ' écritures ' + de(m) : 'l’écriture ' + de(m)) + '</button>';
+          else if (nReg) prim = '<button type="button" class="btn btn-primary" data-clm-act="regulTout"' + (!droitPrep() ? ' disabled' : '') + '>' + (nReg > 1 ? 'Passer les ' + nReg + ' régularisations' : 'Passer la régularisation') + '</button>';
+          else if (bq.length) prim = '<button type="button" class="btn btn-primary" data-clm-act="voir" data-id="bloq">Voir ce qui bloque</button>';
+          else prim = '<button type="button" class="btn btn-primary" data-clm-act="voir" data-id="expl">Expliquer ' + (ex.length > 1 ? 'les ' + ex.length + ' points' : 'le point') + '</button>';
+          var rest = [];
+          if (bq.length) rest.push(pl(bq.length, 'point bloquant', 'points bloquants'));
+          if (ex.length) rest.push(pl(ex.length, 'point à expliquer', 'points à expliquer'));
+          h += '<div class="clm-hero"><div><b>' + cap(nom(m)) + ' n’est pas encore prêt</b><span class="sub">Il reste ' + rest.join(' et ') + '. Chaque ligne ci-dessous dit quoi faire et mène au bon endroit. ' + cap(nom(m)) + ' se clôt normalement le 10/' + (m + 1 < 10 ? '0' : '') + (m + 1) + '.</span></div><div class="clm-acts">' + prim + btnClore + '</div></div>';
+        }
+        if (!droitC) h += '<div class="clm-note warn">' + IC.warn + '<span>Clore un mois est réservé à l’associé du cabinet. Vous pouvez tout préparer et le prévenir quand c’est prêt. <button type="button" class="clm-lien" data-clm-act="prevenir">Prévenir l’associé</button></span></div>';
+        if (s.statut === 'ROUVERT') h += '<div class="clm-note warn">' + IC.warn + '<span>' + cap(nom(m)) + ' a été rouvert le ' + jjmmaa(s.rouvertLe) + ' par ' + esc(s.rouvertPar) + ' : « ' + esc(s.motif) + ' ». Il faut le reclore, puis les mois suivants dans l’ordre.</span></div>';
+        if (bq.length) h += '<div data-clm-bloc="bloq"><h4 class="clm-h">Ce qui bloque</h4><div class="clm-list">' + bq.map(function (x) { return carteCtl(x, c, m); }).join('') + '</div></div>';
+        if (ex.length) h += '<div data-clm-bloc="expl"><h4 class="clm-h">À expliquer avant de clore</h4><div class="clm-list">' + ex.map(function (x) { return carteCtl(x, c, m); }).join('') + '</div></div>';
+        h += '<div data-clm-bloc="ok"><h4 class="clm-h">Tout est en ordre · ' + ok.length + '</h4><div class="clm-ok">' + ok.map(lignesOk).join('') + '</div></div>';
+        /* les régularisations */
+        var R = regs(c, m), CD = contresDues(c, m);
+        h += '<div data-clm-bloc="regul"><h4 class="clm-h">Ce qu’il faut rattacher ' + (m === 4 || m === 8 || m === 10 ? 'à ' : 'à ') + nom(m) + '</h4><p style="margin:0.15rem 0 0.5rem;font-size:0.82rem;color:var(--muted-fg)">Les charges et les produits qui appartiennent au mois, même si la facture n’est pas arrivée ou si elle couvre d’autres mois. Prospera les a préparés d’après vos factures ; chacune s’annule toute seule au premier jour du mois suivant.</p><div class="clm-list">';
+        if (!R.length && !CD.length) h += '<div class="clm-empty">Rien à rattacher ' + (m === 8 || m === 4 || m === 10 ? 'à ' : 'à ') + nom(m) + ' : aucune facture ne couvre d’autres mois.</div>';
+        CD.forEach(function (r) { h += carteContre(r); });
+        R.forEach(function (r) { h += carteRegul(r); });
+        h += '</div>';
+        if (U.form) h += formulaire(c, m);
+        else h += '<div><button type="button" class="btn btn-ghost btn-sm" data-clm-act="ajouter"' + (!droitPrep() ? ' disabled' : '') + '>Ajouter une régularisation</button></div>';
+        h += '</div>';
+        if (m === 12) h += finExercice(c);
+        return h + piste(c, m);
+      }
+      function rend() {
+        if (!S) return;
+        pastille();
+        if (!S.ouvert) { root.innerHTML = '<div class="clm-head"><div><h3>Clôture du mois</h3></div></div><div class="clm-empty"><p style="margin:0 0 0.6rem">La clôture du mois n’est pas encore ouverte pour votre cabinet.</p><button type="button" class="btn btn-primary btn-sm" data-clm-act="demander">Demander l’ouverture</button></div>'; return; }
+        var c = U.compta, m = U.m, cc = compta(c), s = stat(c, m), pr = premier(c);
+        var h = '<div class="clm-head"><div><h3>Clôture du mois</h3><p>' + (c === 'kossi' ? 'Avant de clore un mois, Prospera vérifie ' + esc(cc.nom) + ' et dit en clair ce qui reste à faire.' : 'Avant de clore un mois, Prospera vérifie la comptabilité du cabinet lui-même et dit en clair ce qui reste à faire.') + ' Un mois clos ne se modifie plus.</p></div>';
+        h += '<div class="clm-who" role="group" aria-label="Quelle comptabilité">' + D0.comptas.map(function (x) { var p = premier(x.id); return '<button type="button" class="clm-chip" data-clm-compta="' + x.id + '" aria-pressed="' + (U.compta === x.id) + '">' + esc(x.court) + (p <= 12 ? ' · ' + nom(p) + ' à clore' : ' · à jour') + '</button>'; }).join('') + '</div></div>';
+        if (U.msg) h += '<div class="clm-note" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
+        h += calendrier(c);
+        if (s.statut === 'CLOS') h += vueClos(c, m);
+        else if (m > pr) h += vueAttendre(c, m, pr);
+        else if (!fini(m)) h += vuePasFini(c, m);
+        else h += vueOuvrable(c, m);
+        root.innerHTML = h;
+        if (U.form) majPrev();
+      }
+
+      /* ── Les gestes ── */
+      function aller(a, c) {
+        if (a === 'regul') { var el = root.querySelector('[data-clm-bloc="regul"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); return; }
+        var tb = document.querySelector('.atl-tab[data-atl-tab="' + a + '"]'); if (tb) tb.click();
+        if (a === 'ecritures') { var b = document.querySelector('[data-ecr-compta="' + c + '"]'); if (b) b.click(); }
+      }
+      function clore(c, m) {
+        var s = stat(c, m), lev = [];
+        Object.keys(S.leves).forEach(function (k) { if (k.indexOf(c + ':' + m + ':') === 0) lev.push({ id: k.split(':')[2], motif: S.leves[k].motif }); });
+        s.statut = 'CLOS'; s.cloLe = D0.auj; s.cloPar = qui(); delete s.rouvertLe; delete s.rouvertPar; delete s.motif;
+        S.histo[c].push({ m: m, act: 'CLOS', par: s.cloPar, le: D0.auj, leves: lev });
+      }
+      function rouvrir(c, m, motif) {
+        var aussi = [], par = qui(), k, s;
+        for (k = m; k <= 12; k++) {
+          s = stat(c, k);
+          if (s.statut === 'CLOS') { s.statut = 'ROUVERT'; s.rouvertLe = D0.auj; s.rouvertPar = par; s.motif = k === m ? motif : 'Rouvert avec ' + nom(m); if (k > m) aussi.push(nom(k)); }
+        }
+        S.histo[c].push({ m: m, act: 'ROUVERT', par: par, le: D0.auj, motif: motif, aussi: aussi });
+        return aussi;
+      }
+      function motifChoisi(id, cat) { var M = D0.motifsLevee[cat], i = U.motifs[id] || 0; return M[i] === AUTRE ? (U.textes[id] || '').trim() : M[i]; }
+      function lever(c, m, id, motif) { S.leves[cle(c, m, id)] = { motif: motif, par: qui(), le: D0.auj }; }
+      function agir(a, id) {
+        var c = U.compta, m = U.m, n, r;
+        if (a === 'clore') {
+          if (!droitClore() || premier(c) !== m) return;
+          var ctl = controles(c, m); if (ctl.some(function (x) { return !x.ok; })) return;
+          clore(c, m);
+          var p = premier(c);
+          U.msg = cap(nom(m)) + ' est clos, le suivi fiscal en est prévenu. ' + (p <= 12 ? cap(nom(p)) + ' est le prochain mois à clore.' : 'Les douze mois sont clos.');
+          notify('success', cap(nom(m)) + ' est clos', 'Plus rien ne s’y écrit sans que l’associé le rouvre.');
+          U.m = Math.min(p, 12); U.form = null;
+        } else if (a === 'regulTout') { if (!droitPrep()) return; n = passerRegs(c, m); U.msg = pl(n, 'régularisation passée', 'régularisations passées') + '. Chacune garde la mention « proposé par Prospera » et son annulation est prévue au premier jour du mois suivant.'; notify('success', pl(n, 'régularisation passée', 'régularisations passées'), 'Leur contrepassation arrive au brouillard du mois suivant.'); }
+        else if (a === 'regul1') { r = S.regul[c].filter(function (x) { return x.id === id; })[0]; if (!r || !droitPrep() || r.statut !== 'PROPOSEE') return; r.statut = 'PASSEE'; r.validePar = qui(); r.valideLe = D0.auj; r.contre.statut = 'PROPOSEE'; U.msg = 'Régularisation passée : ' + r.libelle + '.'; }
+        else if (a === 'contre1') { r = S.regul[c].filter(function (x) { return x.id === id; })[0]; if (!r || !droitPrep() || r.contre.statut !== 'PROPOSEE') return; r.contre.statut = 'PASSEE'; r.contre.validePar = qui(); r.contre.valideLe = D0.auj; U.msg = 'Contrepassation passée : ' + r.libelle + '.'; }
+        else if (a === 'lever') { if (!droitPrep()) return; var cat = null; controles(c, m).forEach(function (x) { if (x.id === id) cat = x.motifs; }); if (!cat) return; var mo = motifChoisi(id, cat); if (!mo) return; lever(c, m, id, mo); U.msg = null; }
+        else if (a === 'reprendre') { delete S.leves[cle(c, m, id)]; U.msg = null; }
+        else if (a === 'aller') { aller(id, c); return; }
+        else if (a === 'voir') { var el = root.querySelector('[data-clm-bloc="' + id + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); return; }
+        else if (a === 'prochain') { U.m = Math.min(premier(c), 12); U.msg = null; U.rouvrir = false; U.refus = null; U.form = null; }
+        else if (a === 'rouvrir') { U.rouvrir = true; }
+        else if (a === 'rouvrirok') {
+          if (!droitClore()) return; var mo2 = motifChoisi('rouvrir', 'rouvrir'); if (!mo2) return;
+          var aussi = rouvrir(c, m, mo2); U.rouvrir = false; U.refus = null; U.msg = cap(nom(m)) + ' est rouvert' + (aussi.length ? ', ' + aussi.join(' et ') + ' aussi' : '') + '. Le motif et votre nom sont à la piste.';
+          notify('success', cap(nom(m)) + ' rouvert', 'À reclore dans l’ordre quand c’est corrigé.');
+        }
+        else if (a === 'essayer') { U.refus = m; }
+        else if (a === 'ajouter') { if (!droitPrep()) return; U.form = formDefaut(m); }
+        else if (a === 'annuler') { U.form = null; U.rouvrir = false; }
+        else if (a === 'proposer') {
+          if (!droitPrep() || !U.form) return; var cf = calculForm(U.form, m); if (!cf.ok) return; S.regul[c].push(cf.r); U.form = null; U.msg = 'Régularisation ajoutée : ' + cf.r.libelle + '. Elle attend votre geste.';
+        }
+        else if (a === 'prevenir') { notify('success', 'Associé prévenu', 'Awa Diallo reçoit une cloche et un e-mail : ' + nom(m) + ' attend sa décision.'); return; }
+        else if (a === 'demander') { notify('success', 'Demande envoyée', 'Money Vibes ouvre la clôture du mois pour votre cabinet.'); return; }
+        rend();
+      }
+      root.addEventListener('click', function (ev) {
+        var mo = ev.target.closest('[data-clm-mois]'), co = ev.target.closest('[data-clm-compta]'), na = ev.target.closest('[data-clm-nat]'), b = ev.target.closest('[data-clm-act]');
+        if (mo) { U.m = +mo.dataset.clmMois; U.msg = null; U.rouvrir = false; U.refus = null; U.form = null; return rend(); }
+        if (co) { U.compta = co.dataset.clmCompta; U.m = Math.min(premier(U.compta), 12); U.msg = null; U.rouvrir = false; U.refus = null; U.form = null; return rend(); }
+        if (na) { var f = U.form; if (f) { f.nature = na.dataset.clmNat; f.compte = (f.nature === 'CHARGE_AVANCE' || f.nature === 'FACTURE_NON_PARVENUE') ? D0.choixCharge[0] : D0.choixProduit[0]; } return rend(); }
+        if (b && !b.disabled) agir(b.dataset.clmAct, b.dataset.id);
+      });
+      root.addEventListener('toggle', function (ev) { var d = ev.target; if (d.getAttribute && d.hasAttribute('data-clm-det')) U.ouv[d.getAttribute('data-clm-det')] = d.open; }, true);
+      root.addEventListener('change', function (ev) {
+        var t = ev.target; if (!t.matches) return;
+        if (t.matches('[data-clm-motif]')) { U.motifs[t.dataset.clmMotif] = +t.value; return rend(); }
+        if (t.matches('[data-clm-f="compte"]')) { U.form.compte = t.value; majPrev(); }
+      });
+      root.addEventListener('input', function (ev) {
+        var t = ev.target; if (!t.matches) return;
+        if (t.matches('[data-clm-texte]')) { U.textes[t.dataset.clmTexte] = t.value; var bt = t.parentNode.parentNode.querySelector('[data-clm-act="lever"],[data-clm-act="rouvrirok"]'); if (bt) bt.disabled = !t.value.trim() || (bt.dataset.clmAct === 'lever' ? !droitPrep() : !droitClore()); return; }
+        if (t.matches('[data-clm-f]') && U.form) { U.form[t.dataset.clmF] = t.value; majPrev(); }
+      });
+      var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(rend, 0); });
+      document.addEventListener('click', function (ev) { var t = ev.target.closest && ev.target.closest('.atl-tab, [data-ecr-root], [data-ecr-bench]'); if (t && S) setTimeout(rend, 0); });
+
+      function remettre() {
+        S = { ouvert: true, mois: cp(D0.mois), regul: cp(D0.regul), leves: {}, histo: { kossi: [], cabinet: [] } };
+        U = { compta: 'kossi', m: premier0(), msg: null, sansDroit: false, rouvrir: false, refus: null, form: null, motifs: {}, textes: {}, ouv: {} };
+        rend();
+      }
+      function premier0() { return premier('kossi'); }
+
+      /* ═════ Contrôles exposés : window.__lot8c160.verifier() rend [] si tout tient ═════ */
+      function verifier() {
+        var bad = [], ids = ['kossi', 'cabinet'], k;
+        /* les mois : clos dans l'ordre, avec qui et quand ; rouverts avec leur motif */
+        ids.forEach(function (c) {
+          var vu = false, n = 0;
+          for (k = 1; k <= 12; k++) {
+            var s = stat(c, k);
+            if (s.statut === 'CLOS') { n++; if (vu) bad.push(c + ' : ' + nom(k) + ' est clos après un mois ouvert'); if (!s.cloPar || !s.cloLe) bad.push(c + ' : ' + nom(k) + ' clos sans nom ni date'); }
+            else vu = true;
+            if (s.statut === 'ROUVERT' && (!s.rouvertPar || !s.motif)) bad.push(c + ' : ' + nom(k) + ' rouvert sans motif');
+          }
+          if (D0.mois[c].filter(function (x) { return x.statut === 'CLOS'; }).length !== D0.clos.slice(5, 7) * 1) bad.push(c + ' : les mois clos au départ ne sont pas ceux de FE-159 (' + D0.clos + ')');
+        });
+        /* aucune écriture proposée de FE-159 dans un mois clos de l'exercice ; aucun mois clos avec un brouillard */
+        ecrs().forEach(function (e) {
+          if (e.statut !== 'PROPOSEE' || e.date.slice(0, 4) !== String(D0.annee)) return;
+          var m = +e.date.slice(5, 7); if (stat(e.compta, m).statut === 'CLOS') bad.push(e.id + ' : écriture proposée dans ' + nom(m) + ', qui est clos');
+        });
+        ids.forEach(function (c) { for (k = 1; k <= 12; k++) if (stat(c, k).statut === 'CLOS' && brouillard(c, k).length) bad.push(c + ' : ' + nom(k) + ' est clos avec ' + brouillard(c, k).length + ' écriture(s) au brouillard'); });
+        /* les régularisations : équilibre, contrepassation inverse, calcul au prorata */
+        ids.forEach(function (c) {
+          S.regul[c].forEach(function (r) {
+            var d = 0, cr = 0, d2 = 0, c2 = 0;
+            r.lignes.forEach(function (l) { d += l.debit; cr += l.credit; if (!D0.plan[l.compte]) bad.push(r.id + ' : compte ' + l.compte + ' inconnu du plan'); if (l.compte === '471') bad.push(r.id + ' : régularisation au compte d’attente'); });
+            r.contre.lignes.forEach(function (l, i) { d2 += l.debit; c2 += l.credit; if (l.debit !== r.lignes[i].credit || l.credit !== r.lignes[i].debit || l.compte !== r.lignes[i].compte) bad.push(r.id + ' : la contrepassation n’est pas l’inverse'); });
+            if (d !== cr || d !== r.total) bad.push(r.id + ' : débit ' + d + ' ≠ crédit ' + cr);
+            if (d2 !== c2 || d2 !== d) bad.push(r.id + ' : contrepassation déséquilibrée');
+            if (r.contre.date !== new Date(Date.UTC(D0.annee, r.mois, 1)).toISOString().slice(0, 10)) bad.push(r.id + ' : la contrepassation n’est pas au premier jour du mois suivant');
+            if (r.nature === 'CHARGE_AVANCE' || r.nature === 'PRODUIT_AVANCE') {
+              if (r.joursEcoules + r.joursRestants !== r.joursTotal || r.joursTotal !== jours(r.du, r.au) || r.joursEcoules !== jours(r.du, finMois(r.mois))) bad.push(r.id + ' : les jours ne se recoupent pas');
+              if (r.montant !== Math.round(r.base * r.joursRestants / r.joursTotal) || r.montant + r.consomme !== r.base) bad.push(r.id + ' : prorata ' + r.montant + ' + ' + r.consomme + ' ≠ ' + r.base);
+            } else if (r.ht + r.tva !== r.ttc || r.tva !== Math.round(r.ht * D0.txTva / 100)) bad.push(r.id + ' : HT + TVA ≠ TTC');
+            if (r.statut === 'PASSEE' && (!r.validePar || !r.valideLe || !r.contre.statut)) bad.push(r.id + ' : passée sans nom, sans date ou sans contrepassation proposée');
+            if (r.statut === 'PROPOSEE' && r.contre.statut) bad.push(r.id + ' : contrepassation proposée avant la régularisation');
+            if (stat(c, r.mois).statut === 'CLOS' && (r.statut !== 'PASSEE')) bad.push(r.id + ' : mois clos avec une régularisation non passée');
+          });
+        });
+        var rA = S.regul.kossi.filter(function (r) { return r.id === 'R-ASS-2026-08'; })[0];
+        if (rA && (rA.joursTotal !== 365 || rA.montant !== 1144110 || rA.consomme !== 55890)) bad.push('assurance : 1 144 110 attendus, ' + rA.montant);
+        var rC = S.regul.kossi.filter(function (r) { return r.id === 'R-CEET-2026-08'; })[0];
+        if (rC && (rC.ttc !== D0.ceet.moyenne || rC.ttc !== Math.round(D0.ceet.derniers.reduce(function (a, b) { return a + b; }, 0) / D0.ceet.derniers.length))) bad.push('électricité : l’estimation n’est pas la moyenne des factures de la CEET');
+        /* la caisse jour après jour, et les virements internes */
+        ids.forEach(function (c) {
+          var prev = null;
+          Object.keys(D0.caisse[c] || {}).map(Number).sort(function (a, b) { return a - b; }).forEach(function (m) {
+            var f = D0.caisse[c][m], so = f.ouverture, mini = so;
+            if (prev !== null && prev.m === m - 1 && prev.c !== f.ouverture) bad.push(c + ' caisse : l’ouverture de ' + nom(m) + ' n’est pas la clôture de ' + nom(m - 1));
+            f.lignes.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).forEach(function (l) { so += l.montant; if (so < mini) mini = so; });
+            if (so !== f.cloture || mini !== f.mini) bad.push(c + ' caisse ' + nom(m) + ' : clôture ' + so + ' ≠ ' + f.cloture);
+            prev = { m: m, c: f.cloture };
+          });
+          Object.keys(D0.virements[c] || {}).forEach(function (m) {
+            var v = soldeVirements(c, m), remise = 0; (D0.caisse[c][m] ? D0.caisse[c][m].lignes : []).forEach(function (l) { if (l.v585) remise -= l.montant; });
+            var sortie = 0; v.lignes.forEach(function (l) { sortie += l.debit; }); if (sortie !== remise) bad.push(c + ' virements ' + nom(+m) + ' : sorti ' + sortie + ' ≠ remises de la caisse ' + remise);
+          });
+        });
+        /* la TVA : celle du cabinet est recalculée sur les écritures de FE-159 */
+        for (k = 8; k <= 11; k++) {
+          var tc = tvaDuMois('cabinet', k), ref = D0.tvaCabinet[k];
+          if (tc && ref && (tc.ca !== ref.ca || tc.tva !== ref.tva)) bad.push('TVA du cabinet ' + nom(k) + ' : ' + tc.tva + ' / ' + tc.ca + ' ≠ ' + ref.tva + ' / ' + ref.ca);
+          if (tc && tc.ca && tc.tva !== Math.round(tc.ca * D0.txTva / 100)) bad.push('TVA du cabinet ' + nom(k) + ' : pas ' + D0.txTva + ' %');
+        }
+        /* l'écran dit ce que l'état contient */
+        rend();
+        if (S.ouvert) {
+          var c = U.compta, m = U.m, s = stat(c, m), pr = premier(c), bt = root.querySelector('[data-clm-act="clore"]');
+          if (/\b[A-Z]{2,}(?:_[A-Z0-9]+)+\b/.test(root.textContent)) bad.push('écran : un code de refus ou de contrôle s’affiche');
+          if (root.querySelectorAll('[data-clm-mois]').length !== 12) bad.push('écran : le calendrier n’a pas douze mois');
+          if (s.statut !== 'CLOS' && m === pr && fini(m)) {
+            var ctl = controles(c, m), nk = ctl.filter(function (x) { return !x.ok; }).length;
+            if (root.querySelectorAll('[data-clm-ctl]').length !== ctl.length) bad.push('écran : ' + root.querySelectorAll('[data-clm-ctl]').length + ' contrôles pour ' + ctl.length);
+            if (!bt) bad.push('écran : pas de bouton pour clore ' + nom(m));
+            else {
+              if (nk && !bt.disabled) bad.push('écran : on peut clore ' + nom(m) + ' alors que ' + nk + ' point(s) restent');
+              if (!nk && droitClore() && bt.disabled) bad.push('écran : tout est vert mais le bouton est grisé');
+              if (bt.textContent.indexOf(nom(m)) < 0) bad.push('écran : le bouton ne nomme pas ' + nom(m));
+            }
+            if (!droitClore() && bt && !bt.disabled) bad.push('écran : le bouton est actif sans le droit de clore');
+          } else if (bt && !bt.disabled) bad.push('écran : un bouton de clôture est actif sur ' + nom(m) + ', qui n’est pas le prochain mois à clore');
+          if (s.statut === 'CLOS' && !root.querySelector('[data-clm-act="rouvrir"]')) bad.push('écran : un mois clos sans moyen de le rouvrir');
+          if (s.statut === 'CLOS' && !droitClore() && !root.querySelector('[data-clm-act="rouvrir"]').disabled) bad.push('écran : la réouverture est active sans le droit');
+        }
+        return bad;
+      }
+
+      /* ═════ Banc d'essai ═════ */
+      function fermerAout(c) {
+        if (c === 'kossi') { passerRegs('kossi', 8); controles('kossi', 8).forEach(function (x) { if (x.g === 'EXPL' && !x.ok) lever('kossi', 8, x.id, D0.motifsLevee[x.motifs][0]); }); }
+        clore(c, 8);
+      }
+      function banc(k) {
+        var r;
+        if (k === 'neuf') { remettre(); return; }
+        if (!S.ouvert && k !== 'ferme') S.ouvert = true;
+        if (['oct', 'nov', 'ferme', 'sansdroit', 'avecdroit', 'collab', 'associe'].indexOf(k) < 0 && window.__lot8c159) window.__lot8c159.rejouer();
+        if (k === 'kossi') { remettre(); }
+        else if (k === 'cabinet') { remettre(); U.compta = 'cabinet'; U.m = premier('cabinet'); }
+        else if (k === 'vert') { remettre(); passerRegs('kossi', 8); controles('kossi', 8).forEach(function (x) { if (x.g === 'EXPL' && !x.ok) lever('kossi', 8, x.id, D0.motifsLevee[x.motifs][0]); }); }
+        else if (k === 'apres') { remettre(); fermerAout('kossi'); U.m = 8; }
+        else if (k === 'sept') { remettre(); fermerAout('kossi'); U.m = 9; }
+        else if (k === 'oct') { remettre(); if (window.__lot8c159) window.__lot8c159.banc('passe'); fermerAout('kossi'); passerRegs('kossi', 9); clore('kossi', 9); U.m = 10; }
+        else if (k === 'clos') { remettre(); U.m = 7; U.refus = 7; }
+        else if (k === 'rouvert') { remettre(); rouvrir('kossi', 7, D0.motifsLevee.rouvrir[0]); U.m = 7; }
+        else if (k === 'dec') { remettre(); U.m = 12; }
+        else if (k === 'nov') { remettre(); if (window.__lot8c159) window.__lot8c159.banc('passe'); fermerAout('kossi'); passerRegs('kossi', 9); clore('kossi', 9); clore('kossi', 10); U.m = 11; }
+        else if (k === 'ferme') { S.ouvert = !S.ouvert; notify('success', S.ouvert ? 'Clôture du mois ouverte' : 'Clôture du mois non ouverte', S.ouvert ? 'L’onglet revient.' : 'L’onglet dit que le module n’est pas ouvert.'); }
+        else if (k === 'sansdroit') { U.sansDroit = true; }
+        else if (k === 'avecdroit') { U.sansDroit = false; }
+        else if (k === 'collab') { r = document.querySelector('#roleSeg [data-role="user"]'); if (r) r.click(); U.compta = 'kossi'; }
+        else if (k === 'associe') { r = document.querySelector('#roleSeg [data-role="admin"]'); if (r) r.click(); }
+        var tb = document.querySelector('.atl-tab[data-atl-tab="cloture"]'); if (tb) tb.click();
+        rend();
+      }
+      document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-clm-bench]'); if (b && S) banc(b.dataset.clmBench); });
+      window.__lot8c160 = { verifier: verifier, etat: function () { return S; }, rejouer: remettre, banc: banc, vue: function () { return U; }, controles: controles };
       remettre();
     })();
   })();
