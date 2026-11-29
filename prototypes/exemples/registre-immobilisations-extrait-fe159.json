@@ -1,0 +1,23 @@
+{
+  "source": "Registre des immobilisations du prototype (FE-097 / FE-098), dossier Ets Kossi Distribution, relevé de window.__lot7p3c() à l'état de départ. Une ligne par bien : identifiant, désignation, compte d'immobilisation, compte d'amortissement, valeur d'origine, dotation de l'exercice 2025, cumul à fin 2025 (ou à la sortie), date de sortie, annulé.",
+  "exercice": 2025,
+  "biens": [
+    ["i01", "Logiciel de gestion commerciale et de caisse", "213", "2813", 400000, 80000, 400000, null, false],
+    ["i02", "Site internet vitrine", "213", "2813", 200000, 0, 200000, null, false],
+    ["i03", "Licence ERP, module comptabilité", "213", "2813", 180000, 0, 0, null, false],
+    ["i04", "Licence ERP, module stocks", "213", "2813", 120000, 0, 0, null, false],
+    ["i05", "Terrain de Bè-Kpota (titre foncier)", "22", "282", 1500000, 0, 0, null, false],
+    ["i06", "Entrepôt de Bè-Kpota (sol propre)", "231", "2831", 2000000, 200000, 800000, null, false],
+    ["i07", "Aménagement du magasin de Tokoin", "235", "2835", 700000, 140000, 700000, null, false],
+    ["i08", "Aménagements du premier dépôt", "235", "2835", 700000, 0, 700000, null, false],
+    ["i09", "Mobilier de bureau et rayonnages", "244", "2844", 335000, 0, 335000, null, false],
+    ["i10", "Matériel informatique et caisses", "244", "2844", 250000, 50000, 250000, null, false],
+    ["i11", "Groupe froid (chambre froide)", "241", "2841", 200000, 80000, 80000, null, false],
+    ["i12", "Matériel de manutention", "241", "2841", 240000, 35000, 35000, null, false],
+    ["i13", "Camionnette de livraison", "245", "2845", 540000, 90000, 495000, "2025-06-30", false],
+    ["i14", "Moto de livraison", "245", "2845", 80000, 20000, 65000, null, false],
+    ["i15", "Camion plateau", "245", "2845", 320000, 80000, 160000, null, false],
+    ["i16", "Imprimante d'étiquettes (saisie en double)", "244", "2844", 85000, 0, 0, null, true]
+  ],
+  "cession": {"bien": "i13", "date": "2025-06-30", "prix": 300000, "tva": false}
+}
