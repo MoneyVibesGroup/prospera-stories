@@ -41,7 +41,7 @@
 | 15, 16 | **FE-097, FE-098** | le registre des immobilisations, le plan d'amortissement | 526 → 528 ✅ | ✅ validées (27/11) | février |
 | 17 | **FE-084** | l'inventaire de clôture | 534, 535 ✅ | ✅ validée (28/11) | février |
 | 18 → 20 | **FE-116, FE-117, FE-118** | la liquidation et la TPU relues, les déficits, le régime dérogatoire | ✅ | ✅ validées (28/11 et 29/11) | février |
-| 21 | **FE-077** | l'export de l'état de rapprochement | STORY-1020 (C) | ⏳ | quand C l'a livrée |
+| 21 | **FE-077** | l'export de l'état de rapprochement | STORY-1020 (C) ✅ | ✅ validée (29/11) | février |
 
 **Maquettes d'abord, par paquets.** Comme au lot 6 : un paquet de 3 ou 4 écrans ajoutés au prototype, validés par
 l'utilisateur, puis le code écran par écran. Premier paquet : AP-56 et PRA-10 (console et coque). Deuxième : FE-038,
