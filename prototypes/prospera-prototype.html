@@ -5296,6 +5296,194 @@
   [data-ano-root] .ano-ecr .ano-tbl { table-layout: auto; }
   [data-ano-root] .ano-card.exp .top, [data-ano-root] .ano-card .top { align-items: start; }
   @media (max-width: 640px) { [data-ano-root] .ano-tr { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-ano-root] .ano-lev { flex-direction: column; align-items: flex-start; } }
+  [data-rev-root] { display: flex; flex-direction: column; gap: 0.9rem; }
+  [data-rev-root] .rev-head { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+  [data-rev-root] .rev-head h3 { margin: 0; font-size: 1.1rem; }
+  [data-rev-root] .rev-head p { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-rev-root] .rev-who { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-rev-root] .rev-pill { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; border: 1px solid transparent; white-space: nowrap; }
+  [data-rev-root] .rev-pill.ok { background: var(--success-soft); color: var(--success); }
+  [data-rev-root] .rev-pill.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-rev-root] .rev-pill.bad { background: var(--danger-soft); color: var(--danger); }
+  [data-rev-root] .rev-pill.mute { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
+  [data-rev-root] .rev-pill.info { background: rgb(37 99 235 / 0.12); color: #2563eb; }
+  [data-rev-root] .rev-chip { font: inherit; font-size: 0.8rem; min-height: 2rem; padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-rev-root] .rev-chip[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-rev-root] .rev-hero { display: flex; gap: 0.7rem 1.2rem; flex-wrap: wrap; align-items: center; justify-content: space-between; border: 1px solid var(--border-strong); border-radius: 0.8rem; padding: 0.9rem 1rem; background: var(--card); }
+  [data-rev-root] .rev-hero b { font-size: 1.05rem; display: block; }
+  [data-rev-root] .rev-hero span.sub { font-size: 0.82rem; color: var(--muted-fg); display: block; margin-top: 0.15rem; max-width: 40rem; }
+  [data-rev-root] .rev-hero.ok { background: var(--success-soft); border-color: transparent; }
+  [data-rev-root] .rev-acts { display: flex; gap: 0.4rem 0.6rem; flex-wrap: wrap; align-items: center; }
+  [data-rev-root] .rev-h { margin: 0.2rem 0 0; font-size: 0.95rem; }
+  [data-rev-root] .rev-lien { font: inherit; font-size: 0.8rem; background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; text-align: left; }
+  [data-rev-root] .rev-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-rev-root] details.rev-det { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); }
+  [data-rev-root] details.rev-det > summary { cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem; color: var(--muted-fg); list-style: none; }
+  [data-rev-root] details.rev-det > summary::-webkit-details-marker { display: none; }
+  [data-rev-root] details.rev-det > summary::before { content: "▸ "; }
+  [data-rev-root] details.rev-det[open] > summary::before { content: "▾ "; }
+  [data-rev-root] details.rev-det.in { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+  [data-rev-root] .rev-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; table-layout: fixed; }
+  [data-rev-root] .rev-tbl th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); text-align: left; padding: 0.3rem 0.85rem; }
+  [data-rev-root] .rev-tbl td { padding: 0.4rem 0.85rem; border-top: 1px solid var(--border); vertical-align: middle; overflow-wrap: anywhere; }
+  [data-rev-root] .rev-tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 6.8rem; }
+  [data-rev-root] .rev-tbl tr.neg td { background: var(--danger-soft); }
+  [data-rev-root] .rev-tbl tr.tot td { font-weight: 800; background: var(--hover-surface); }
+  [data-rev-root] .rev-note { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.45; }
+  [data-rev-root] .rev-note.warn { background: var(--warning-soft); border-color: transparent; }
+  [data-rev-root] .rev-note.bad { background: var(--danger-soft); border-color: transparent; }
+  [data-rev-root] .rev-hero.bad { background: var(--danger-soft); border-color: var(--danger); }
+  [data-rev-root] .rev-empty { padding: 1.3rem 1rem; text-align: center; color: var(--muted-fg); border: 1px dashed var(--border-strong); border-radius: 0.7rem; }
+  [data-rev-root] .rev-form { border: 1px solid var(--border-strong); border-radius: 0.7rem; background: var(--card); padding: 0.75rem 0.85rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  [data-rev-root] .rev-form .row { display: flex; gap: 0.5rem 0.8rem; flex-wrap: wrap; align-items: flex-end; }
+  [data-rev-root] .rev-form label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.76rem; color: var(--muted-fg); }
+  [data-rev-root] .rev-ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  [data-rev-root] .rev-et { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: start; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.6rem 0.85rem; }
+  [data-rev-root] .rev-et.a_faire { border-color: var(--warning); }
+  [data-rev-root] .rev-et.fait { background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); }
+  [data-rev-root] .rev-et.sans_objet { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); color: var(--muted-fg); }
+  [data-rev-root] .rev-et.ouv { box-shadow: 0 0 0 1px var(--primary) inset; }
+  [data-rev-root] .rev-n { width: 1.7rem; height: 1.7rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.82rem; background: var(--hover-surface); border: 1px solid var(--border); }
+  [data-rev-root] .rev-et .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-rev-root] .rev-et small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; line-height: 1.4; }
+  [data-rev-root] .rev-et-r { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+  [data-rev-root] .rev-et-r .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-rev-root] .rev-pre { display: flex; gap: 0.3rem 1rem; flex-wrap: wrap; align-items: baseline; font-size: 0.8rem; color: var(--muted-fg); }
+  [data-rev-root] .rev-pre b { color: var(--foreground); }
+  [data-rev-root] .rev-pre em { font-style: normal; }
+  [data-rev-root] .rev-pan { border-top: 2px solid var(--border-strong); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-rev-root] .rev-pan-h h4 { margin: 0; font-size: 1rem; }
+  [data-rev-root] .rev-pan-h p { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-rev-root] .rev-tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-rev-root] .rev-tr > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.45rem 0.6rem; display: flex; flex-direction: column; gap: 0.05rem; }
+  [data-rev-root] .rev-tr small { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-rev-root] .rev-tr b { font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+  [data-rev-root] .rev-tr span { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-rev-root] .rev-bar { padding: 0 0.85rem 0.8rem; }
+  [data-rev-root] .rev-bar-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-rev-root] .rev-bar-g label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.74rem; color: var(--muted-fg); }
+  [data-rev-root] .rev-bar-g input { width: 4.5rem; }
+  [data-rev-root] .rev-bar input, [data-rev-root] .rev-form textarea { font: inherit; font-size: 0.82rem; min-height: 2rem; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-rev-root] .rev-card { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); overflow: hidden; }
+  [data-rev-root] .rev-card.att { border-color: var(--warning); }
+  [data-rev-root] .rev-card.passee { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); }
+  [data-rev-root] .rev-card .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; padding: 0.65rem 0.85rem; align-items: start; }
+  [data-rev-root] .rev-card .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-rev-root] .rev-card small { display: block; font-size: 0.78rem; color: var(--muted-fg); font-weight: 400; margin-top: 0.15rem; line-height: 1.4; }
+  [data-rev-root] .rev-card .foot { display: flex; gap: 0.4rem 0.7rem; flex-wrap: wrap; align-items: center; padding: 0.3rem 0.85rem 0.6rem; }
+  [data-rev-root] .rev-m { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
+  [data-rev-root] .rev-m small { font-weight: 400; }
+  [data-rev-root] .rev-m.up { color: #7c5300; }
+  [data-rev-root] .rev-m.dn { color: var(--success); }
+  [data-rev-root] .rev-pr { padding: 0 0.85rem 0.5rem; font-size: 0.8rem; line-height: 1.5; }
+  [data-rev-root] .rev-cond { display: flex; gap: 0.3rem 1rem; flex-wrap: wrap; padding: 0 0.85rem 0.4rem; font-size: 0.8rem; }
+  [data-rev-root] .rev-cond label { display: inline-flex; gap: 0.35rem; align-items: center; }
+  [data-rev-root] .rev-cond input { width: 1.1rem; height: 1.1rem; }
+  [data-rev-root] .rev-dec { display: flex; gap: 0.4rem 0.7rem; flex-wrap: wrap; align-items: center; padding: 0 0.85rem 0.5rem; }
+  [data-rev-root] .rev-dec small { margin: 0; }
+  [data-rev-root] .rev-card .rev-form { margin: 0 0.85rem 0.7rem; }
+  [data-rev-root] .rev-tbl .cpt { font-weight: 700; font-variant-numeric: tabular-nums; }
+  [data-rev-root] .rev-chip:focus-visible, [data-rev-root] .rev-lien:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  [data-rev-root] .rev-form select, [data-rev-root] .rev-form input[type="text"], [data-rev-root] .rev-form input[type="number"] { font: inherit; font-size: 0.82rem; min-height: 2rem; max-width: 100%; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-rev-root] .rev-lien:disabled { color: var(--muted-fg); cursor: not-allowed; }
+  @media (max-width: 640px) {
+    [data-rev-root] .rev-et { grid-template-columns: 2rem minmax(0, 1fr); }
+    [data-rev-root] .rev-et-r { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; }
+    [data-rev-root] .rev-et-r .acts { justify-content: flex-start; }
+    [data-rev-root] .rev-tr, [data-rev-root] .rev-bar-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-rev-root] .rev-card .top { grid-template-columns: 1fr; }
+    [data-rev-root] .rev-m { text-align: left; }
+    [data-rev-root] .rev-tbl .n { width: 5rem; }
+    [data-rev-root] .rev-tbl th, [data-rev-root] .rev-tbl td { padding-left: 0.5rem; padding-right: 0.5rem; }
+  }
+  [data-rev-root] b > svg, [data-rev-root] small > svg { display: inline-block; vertical-align: -3px; margin-right: 0.25rem; }
+  [data-rev-root] .rev-card.bad { border-color: var(--danger); }
+  [data-rev-root] .rev-card.ferme { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); color: var(--muted-fg); }
+  [data-rev-root] .rev-card .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-rev-root] .rev-card .foot small { flex: 1; min-width: 12rem; margin: 0; }
+  [data-rev-root] .rev-card .top > div:first-child small { margin-top: 0.2rem; }
+  [data-rev-root] .rev-gros { display: block; font-size: 1.15rem; color: var(--foreground); font-variant-numeric: tabular-nums; }
+  [data-rev-root] .rev-sc { overflow-x: auto; }
+  [data-rev-root] .rev-tbl td small { display: block; font-size: 0.7rem; color: var(--muted-fg); }
+  [data-rev-root] .rev-tbl tr.att td { color: var(--muted-fg); font-style: italic; }
+  [data-rev-root] .rev-tbl tr.mute td { color: var(--muted-fg); }
+  [data-rev-root] .rev-tbl.rev-journal-t { table-layout: auto; }
+  [data-rev-root] .rev-tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-rev-root] .rev-tr > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.45rem 0.6rem; display: flex; flex-direction: column; }
+  [data-rev-root] .rev-tr small { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-rev-root] .rev-tr b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  [data-rev-root] .rev-pan { border-top: 2px solid var(--border-strong); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-rev-root] .rev-pan-h h4 { margin: 0; font-size: 1rem; }
+  [data-rev-root] .rev-pan-h p { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-rev-root] .rev-bil { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.35rem 0.8rem; margin-top: 0.5rem; }
+  [data-rev-root] .rev-cb { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem 5.5rem; gap: 0.4rem; align-items: center; font-size: 0.8rem; }
+  [data-rev-root] .rev-cb em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted-fg); }
+  [data-rev-root] .rev-cb input, [data-rev-root] .rev-form select, [data-rev-root] .rev-sig select, [data-rev-root] .rev-form input[type="date"], [data-rev-root] .rev-form input[type="number"], [data-rev-root] .rev-form input[type="text"] { font: inherit; font-size: 0.82rem; min-height: 2rem; max-width: 100%; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-rev-root] .rev-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-rev-root] .rev-etapes { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-rev-root] .rev-sig { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: center; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.55rem 0.85rem; }
+  [data-rev-root] .rev-sig small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.1rem; }
+  [data-rev-root] .rev-sig .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+  [data-rev-root] .rev-fige { border: 1px solid var(--success); border-radius: 0.7rem; background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); padding: 0.65rem 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-rev-root] .rev-fige .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: start; }
+  [data-rev-root] .rev-fige small, [data-rev-root] .rev-ecr small, [data-rev-root] .rev-susp small, [data-rev-root] .rev-fich small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; line-height: 1.4; }
+  [data-rev-root] .rev-fige code { font-size: 0.7rem; overflow-wrap: anywhere; }
+  [data-rev-root] .rev-ecr { display: flex; flex-direction: column; gap: 0.4rem; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+  [data-rev-root] .rev-fich, [data-rev-root] .rev-susp { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.55rem 0.85rem; display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.82rem; }
+  [data-rev-root] .rev-susp { border-color: var(--warning); }
+  [data-rev-root] .rev-profil { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.4rem; font-size: 0.8rem; }
+  [data-rev-root] .rev-profil em { font-style: normal; font-weight: 700; }
+  [data-rev-root] .rev-corr { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-rev-root] .rev-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-rev-root] .rev-card.att { border-color: var(--warning); }
+  @media (max-width: 640px) {
+    [data-rev-root] .rev-sig, [data-rev-root] .rev-fige .top { grid-template-columns: 1fr; }
+    [data-rev-root] .rev-sig .acts { justify-content: flex-start; }
+    [data-rev-root] .rev-card .acts { justify-content: flex-start; }
+    [data-rev-root] .rev-tr { grid-template-columns: 1fr; }
+    [data-rev-root] .rev-cb { grid-template-columns: minmax(0, 1fr) 4rem 4.5rem; }
+  }
+  /* ═══ Lot 8 · FE-163 : anomalies du journal et export des écritures (compléments) ═══ */
+  [data-rev-root] .rev-card.S { border-left: 4px solid var(--danger); }
+  [data-rev-root] .rev-card.V { border-left: 4px solid var(--warning); }
+  [data-rev-root] .rev-card.exp { border-color: var(--border-strong); }
+  [data-rev-root] .rev-ph { font-size: 0.86rem; color: var(--foreground); margin-top: 0.3rem; }
+  [data-rev-root] .rev-voir { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
+  [data-rev-root] .rev-ecr { border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.5rem 0.7rem; background: var(--hover-surface); }
+  [data-rev-root] .rev-ecr > small { display: block; font-size: 0.76rem; color: var(--muted-fg); margin: 0.1rem 0 0.4rem; }
+  [data-rev-root] .rev-lev { display: flex; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.5rem 0.75rem; background: var(--card); }
+  [data-rev-root] .rev-lev small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; }
+  [data-rev-root] .rev-preuve { margin: 0 0.85rem 0.7rem; border: 1px solid var(--success); border-radius: 0.7rem; padding: 0.7rem 0.85rem; background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); display: flex; flex-direction: column; gap: 0.55rem; }
+  [data-rev-root] .rev-tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-rev-root] .rev-tr > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.4rem 0.6rem; display: flex; flex-direction: column; }
+  [data-rev-root] .rev-hashl small { display: block; font-size: 0.74rem; color: var(--muted-fg); }
+  [data-rev-root] .rev-hash { display: block; font-size: 0.72rem; overflow-wrap: anywhere; user-select: all; }
+  [data-rev-root] .rev-fmt { padding: 0 0.85rem 0.7rem; font-size: 0.82rem; line-height: 1.5; }
+  [data-rev-root] .rev-fmt p { margin: 0.3rem 0; }
+  [data-rev-root] .rev-cols { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  [data-rev-root] .rev-cols span { font-size: 0.74rem; border: 1px solid var(--border); border-radius: 0.35rem; padding: 0.05rem 0.45rem; background: var(--card); }
+  [data-rev-root] .rev-ol li { display: block; font-size: 0.84rem; padding: 0.15rem 0.85rem; }
+  [data-rev-root] .rev-ol li small { display: block; font-size: 0.76rem; color: var(--muted-fg); margin-top: 0.1rem; }
+  [data-rev-root] .rev-sm { font-size: 0.74rem; color: var(--muted-fg); }
+  [data-rev-root] .rev-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-rev-root] .rev-ecr .rev-tbl { table-layout: auto; }
+  [data-rev-root] .rev-card.exp .top, [data-rev-root] .rev-card .top { align-items: start; }
+  @media (max-width: 640px) { [data-rev-root] .rev-tr { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-rev-root] .rev-lev { flex-direction: column; align-items: flex-start; } }
+  [data-rev-root] .btn { height: auto; min-height: 2rem; white-space: normal; text-align: left; padding-top: 0.25rem; padding-bottom: 0.25rem; }
+  [data-rev-root] .rev-pr { display: flex; gap: 0.4rem; align-items: flex-start; }
+  [data-rev-root] .rev-pr svg { margin-top: 3px; }
+  [data-rev-root] .mut { color: var(--muted-fg); font-size: 0.78rem; }
+  [data-rev-root] .rev-tbl tr.sig td { background: color-mix(in srgb, var(--warning-soft) 45%, var(--card)); }
+  [data-rev-root] .rev-fige.vieille { border-color: var(--warning); background: var(--warning-soft); }
+  [data-rev-root] .rev-card .top > .rev-m { align-self: start; }
+  [data-rev-root] .rev-et li, [data-rev-root] .rev-et { align-items: start; }
+  [data-rev-root] .rev-et select { font: inherit; font-size: 0.78rem; min-height: 1.8rem; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: inherit; }
+  [data-rev-root] .rev-form textarea, [data-rev-root] .rev-form input[type="date"] { font: inherit; font-size: 0.82rem; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: inherit; padding: 0.3rem 0.5rem; max-width: 100%; }
+  [data-rev-root] .rev-form input[type="text"] { min-width: min(100%, 22rem); }
+  [data-rev-root] .rev-card.passee .rev-pr { color: var(--foreground); }
+  [data-rev-root] .rev-chip small { color: var(--muted-fg); font-weight: 400; }
+  [data-rev-root] .rev-chip[aria-pressed="true"] small { color: inherit; }
+
   /* ═══ Lot 8 · FE-151 : le classement suggéré (« Repris de votre classement du… ») ═══ */
   .sg-ch { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
   .sg-ch > span { display: inline-flex; gap: 0.3rem; align-items: baseline; font-size: 0.76rem; padding: 0.12rem 0.5rem; border-radius: 0.4rem; border: 1px solid var(--border); background: var(--hover-surface); color: var(--foreground); }
@@ -6842,6 +7030,7 @@
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="archives">Archives du client</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="mission">Mission et factures</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="paie">Paie</button>
+                <button type="button" role="tab" aria-selected="false" data-dc-tab="revision">Révision</button>
                 </div>
 
                 <!-- Panneaux d'action, mêmes mécaniques que l'édition de configuration -->
@@ -7391,6 +7580,69 @@
                     <button class="btn btn-ghost btn-sm" type="button" data-pai-bench="associe">Rôle associé</button></div>
                 </div>
               </div>
+
+              <!-- ═════ LOT 8 · FE-164 · LE DOSSIER DE RÉVISION DU CABINET ═════
+                   Un geste principal qui change avec l’état : expliquer ce qui a bougé, revoir une feuille, voir ce qui reste, faire la lettre, terminer.
+                   Quatre parties (puces) : ce qui a bougé, les soldes, le travail, pour le client. -->
+              <div class="plan-wrap" data-dc-tabpanel="revision" hidden>
+                <div data-rev-root></div>
+                <script type="application/json" id="revData">{"auj":"2026-11-29","exercice":2025,"n1":2024,"cloture":"2025-12-31","depot":"2026-04-30","depotJourMois":"30-04","client":{"nom":"Ets Kossi Distribution","gerant":"Komlan Kossi","nif":"1000745307"},"balance":{"version":2,"source":"Sage 100","valideeLe":"2026-02-04","refN1":"Balance 2024 de référence","empreinte":"0b647bf2b1ee3abcb4636b32f7f26154919d7f0063b25e3d218b106562838f1f"},"ca":16000000,"seuilPct":15.0,"seuilCaPct":0.5,"seuilMontant":80000,"personnes":["Awa Diallo","Kofi Santos"],"comptes":[{"n":"101","l":"Capital social","s":"C","N":3000000,"N1":3000000,"sugg":null},{"n":"12","l":"Report à nouveau","s":"C","N":1000000,"N1":200000,"sugg":"Le bénéfice de 2024 (800 000 F) a été mis en report à nouveau."},{"n":"14","l":"Subventions d'investissement","s":"C","N":150000,"N1":180000,"sugg":null},{"n":"16","l":"Emprunts et dettes assimilées","s":"C","N":700000,"N1":900000,"sugg":"Une partie de l’emprunt a été remboursée dans l’année (200 000 F)."},{"n":"22","l":"Terrains","s":"D","N":1500000,"N1":1500000,"sugg":null},{"n":"213","l":"Logiciels et sites internet","s":"D","N":900000,"N1":900000,"sugg":null},{"n":"231","l":"Bâtiments industriels, agricoles, administratifs et commerciaux sur sol propre","s":"D","N":3400000,"N1":3400000,"sugg":null},{"n":"244","l":"Matériel et mobilier","s":"D","N":1025000,"N1":500000,"sugg":"Du matériel et du mobilier ont été achetés en 2025 (525 000 F)."},{"n":"245","l":"Matériel de transport","s":"D","N":400000,"N1":700000,"sugg":"Un véhicule a été vendu en 2025 : il sort du matériel de transport."},{"n":"27","l":"Autres immobilisations financières","s":"D","N":250000,"N1":250000,"sugg":null},{"n":"2813","l":"Amortissements des logiciels","s":"C","N":600000,"N1":520000,"sugg":null},{"n":"2831","l":"Amortissements des bâtiments","s":"C","N":2200000,"N1":1860000,"sugg":"Amortissement de l’année sur le bâtiment (10 % de 3 400 000 F)."},{"n":"2844","l":"Amortissements du mobilier et du matériel de bureau","s":"C","N":700000,"N1":450000,"sugg":"Amortissement du matériel acheté en 2025 et du matériel déjà là."},{"n":"2845","l":"Amortissements du matériel de transport","s":"C","N":225000,"N1":290000,"sugg":null},{"n":"31","l":"Marchandises","s":"D","N":620000,"N1":370000,"sugg":"Le stock compté au 31/12/2025 est plus élevé (inventaire de clôture)."},{"n":"401","l":"Fournisseurs, dettes en compte","s":"C","N":420000,"N1":600000,"sugg":"Les fournisseurs ont été payés plus vite : la dette est passée de 600 000 F à 420 000 F."},{"n":"411","l":"Clients","s":"D","N":430000,"N1":690000,"sugg":"Des clients ont payé : 260 000 F encaissés de plus que ce qui a été facturé en fin d’année."},{"n":"421","l":"Personnel, avances et acomptes","s":"D","N":20000,"N1":25000,"sugg":null},{"n":"431","l":"Sécurité sociale","s":"C","N":110000,"N1":130000,"sugg":null},{"n":"444","l":"État, TVA due ou crédit de TVA","s":"C","N":80000,"N1":90000,"sugg":null},{"n":"447","l":"État, impôts retenus à la source","s":"C","N":40000,"N1":50000,"sugg":null},{"n":"471","l":"Débiteurs et créditeurs divers","s":"D","N":30000,"N1":35000,"sugg":null},{"n":"521","l":"Banques locales","s":"D","N":780000,"N1":740000,"sugg":null},{"n":"56","l":"Banques, crédits de trésorerie et d'escompte","s":"C","N":0,"N1":100000,"sugg":"Le découvert bancaire de 100 000 F a été remboursé : le compte n’existe plus."},{"n":"571","l":"Caisse siège social","s":"D","N":70000,"N1":60000,"sugg":null},{"n":"601","l":"Achats de marchandises","s":"D","N":8100000,"N1":8600000,"sugg":null},{"n":"6031","l":"Variations des stocks de marchandises","s":"D","N":-250000,"N1":120000,"sugg":"Même raison que le stock : il a augmenté de 250 000 F, ce qui diminue les achats."},{"n":"605","l":"Autres achats","s":"D","N":1180000,"N1":1050000,"sugg":null},{"n":"61","l":"Transports","s":"D","N":420000,"N1":380000,"sugg":null},{"n":"62","l":"Services extérieurs A","s":"D","N":1150000,"N1":1020000,"sugg":null},{"n":"63","l":"Services extérieurs B","s":"D","N":810000,"N1":680000,"sugg":"Honoraires et assurance en hausse (à confirmer avec le gérant)."},{"n":"64","l":"Impôts et taxes","s":"D","N":385000,"N1":366000,"sugg":null},{"n":"65","l":"Autres charges","s":"D","N":145000,"N1":70000,"sugg":null},{"n":"66","l":"Charges de personnel","s":"D","N":2980000,"N1":2720000,"sugg":null},{"n":"67","l":"Frais financiers et charges assimilées","s":"D","N":190000,"N1":148000,"sugg":null},{"n":"681","l":"Dotations aux amortissements d'exploitation","s":"D","N":860000,"N1":640000,"sugg":"Les dotations de l’année : logiciels 80 000 + bâtiment 340 000 + matériel 250 000 + véhicule 190 000 F."},{"n":"81","l":"Valeurs comptables des cessions d'immobilisations","s":"D","N":45000,"N1":0,"sugg":null},{"n":"89","l":"Impôts sur le résultat","s":"D","N":160000,"N1":234000,"sugg":null},{"n":"701","l":"Ventes de marchandises","s":"C","N":12200000,"N1":13500000,"sugg":null},{"n":"706","l":"Services vendus","s":"C","N":3560000,"N1":3100000,"sugg":null},{"n":"707","l":"Produits accessoires","s":"C","N":240000,"N1":180000,"sugg":null},{"n":"75","l":"Autres produits","s":"C","N":60000,"N1":40000,"sugg":null},{"n":"77","l":"Revenus financiers et produits assimilés","s":"C","N":15000,"N1":8000,"sugg":null},{"n":"82","l":"Produits des cessions d'immobilisations","s":"C","N":300000,"N1":0,"sugg":"Vente du véhicule : 300 000 F encaissés."}],"expliquesAuDepart":{"245":{"motif":"Un véhicule a été vendu en 2025 : il sort du matériel de transport.","par":"Kofi Santos","le":"2026-11-27"},"82":{"motif":"Vente du véhicule : 300 000 F encaissés.","par":"Kofi Santos","le":"2026-11-27"},"244":{"motif":"Du matériel et du mobilier ont été achetés en 2025 (525 000 F).","par":"Kofi Santos","le":"2026-11-27"},"2844":{"motif":"Amortissement du matériel acheté en 2025 et du matériel déjà là.","par":"Kofi Santos","le":"2026-11-27"},"2831":{"motif":"Amortissement de l’année sur le bâtiment (10 % de 3 400 000 F).","par":"Kofi Santos","le":"2026-11-27"},"681":{"motif":"Les dotations de l’année : logiciels 80 000 + bâtiment 340 000 + matériel 250 000 + véhicule 190 000 F.","par":"Kofi Santos","le":"2026-11-27"},"12":{"motif":"Le bénéfice de 2024 (800 000 F) a été mis en report à nouveau.","par":"Kofi Santos","le":"2026-11-27"},"16":{"motif":"Une partie de l’emprunt a été remboursée dans l’année (200 000 F).","par":"Kofi Santos","le":"2026-11-27"}},"feuilles":[{"id":"tres","cycle":"Trésorerie","titre":"L’argent en banque et en caisse","terme":"trésorerie","comptes":[["521",1],["571",1]],"elements":[{"id":"tres1","k":"releve","lib":"Relevé de la banque BOA au 31/12/2025","m":790000,"lien":{"t":"ajouter","txt":"Le relevé de décembre n’est pas encore aux archives du client"}},{"id":"tres2","k":"rapprochement","lib":"Chèques émis et pas encore débités par la banque (état de rapprochement au 31/12/2025)","m":-10000,"lien":{"t":"tab","tab":"rapprochement","txt":"Voir le rapprochement"}},{"id":"tres3","k":"piece","lib":"Procès-verbal de caisse du 31/12/2025, signé","m":70000,"lien":null}],"statut":"PREPAREE","prepPar":"Awa Diallo","prepLe":"2026-11-26","revuPar":null,"revuLe":null,"ecartMotif":null,"phrase":""},{"id":"cli","cycle":"Clients","titre":"Ce que les clients vous doivent","terme":"clients","comptes":[["411",1]],"elements":[{"id":"cli1","k":"detail","lib":"Mairie de Kara : factures non payées","m":250000,"lien":null},{"id":"cli2","k":"detail","lib":"Pharmacie du Golfe : factures non payées","m":90000,"lien":null},{"id":"cli3","k":"detail","lib":"Boulangerie Tokoin : factures non payées","m":60000,"lien":null},{"id":"cli4","k":"detail","lib":"Autres clients : quatre factures de moins de 20 000 F","m":30000,"lien":null}],"statut":"PREPAREE","prepPar":"Kofi Santos","prepLe":"2026-11-27","revuPar":null,"revuLe":null,"ecartMotif":null,"phrase":""},{"id":"fou","cycle":"Fournisseurs","titre":"Ce que vous devez aux fournisseurs","terme":"fournisseurs","comptes":[["401",1]],"elements":[{"id":"fou1","k":"piece","lib":"CEET : facture FA-0127","m":106200,"lien":{"t":"arc","arc":"pc17","txt":"Voir aux archives"}},{"id":"fou2","k":"piece","lib":"SODIGAZ : facture SG-4100","m":56640,"lien":{"t":"arc","arc":"pc18","txt":"Voir aux archives"}},{"id":"fou3","k":"detail","lib":"Autres factures de décembre non payées (détail du compte, non lettré)","m":257160,"lien":null}],"statut":"A_PREPARER","prepPar":null,"prepLe":null,"revuPar":null,"revuLe":null,"ecartMotif":null,"phrase":""},{"id":"per","cycle":"Personnel","titre":"Les avances faites aux employés","terme":"personnel","comptes":[["421",1]],"elements":[{"id":"per1","k":"piece","lib":"Avance sur salaire du 12/12/2025, reçu signé","m":20000,"lien":null}],"statut":"A_PREPARER","prepPar":null,"prepLe":null,"revuPar":null,"revuLe":null,"ecartMotif":null,"phrase":""},{"id":"etat","cycle":"État et organismes sociaux","titre":"Ce que vous devez à l’État et à la CNSS","terme":"État et organismes sociaux","comptes":[["431",1],["447",1],["444",1]],"elements":[{"id":"etat1","k":"piece","lib":"CNSS : cotisations de décembre","m":110000,"lien":null},{"id":"etat2","k":"piece","lib":"Impôts retenus sur les salaires et les honoraires de décembre","m":40000,"lien":null},{"id":"etat3","k":"piece","lib":"TVA de décembre due, déclaration déposée","m":80000,"lien":{"t":"arc","arc":"pc21","txt":"Voir aux archives"}}],"statut":"A_PREPARER","prepPar":null,"prepLe":null,"revuPar":null,"revuLe":null,"ecartMotif":null,"phrase":""},{"id":"immo","cycle":"Immobilisations","titre":"Ce que l’entreprise possède (terrains, bâtiments, matériel)","terme":"immobilisations, valeur nette","comptes":[["22",1],["213",1],["231",1],["244",1],["245",1],["27",1],["2813",-1],["2831",-1],["2844",-1],["2845",-1]],"elements":[{"id":"immo1","k":"registre","lib":"Terrains","m":1500000,"lien":{"t":"tab","tab":"immobilisations","txt":"Voir le registre"}},{"id":"immo2","k":"registre","lib":"Bâtiments, après amortissement","m":1200000,"lien":{"t":"tab","tab":"immobilisations","txt":"Voir le registre"}},{"id":"immo3","k":"registre","lib":"Logiciels, après amortissement","m":300000,"lien":{"t":"tab","tab":"immobilisations","txt":"Voir le registre"}},{"id":"immo4","k":"registre","lib":"Matériel et mobilier, après amortissement","m":325000,"lien":{"t":"tab","tab":"immobilisations","txt":"Voir le registre"}},{"id":"immo5","k":"registre","lib":"Matériel de transport, après amortissement","m":175000,"lien":{"t":"tab","tab":"immobilisations","txt":"Voir le registre"}},{"id":"immo6","k":"registre","lib":"Dépôts et prêts","m":250000,"lien":{"t":"tab","tab":"immobilisations","txt":"Voir le registre"}}],"statut":"REVUE","prepPar":"Kofi Santos","prepLe":"2026-11-20","revuPar":"Awa Diallo","revuLe":"2026-11-22","ecartMotif":null,"phrase":""},{"id":"stk","cycle":"Stocks","titre":"Le stock de marchandises","terme":"stocks","comptes":[["31",1]],"elements":[{"id":"stk1","k":"piece","lib":"Inventaire de clôture du 31/12/2025, valeur retenue","m":620000,"lien":{"t":"tab","tab":"inventaire","txt":"Voir l’inventaire"}}],"statut":"REVUE","prepPar":"Kofi Santos","prepLe":"2026-11-20","revuPar":"Awa Diallo","revuLe":"2026-11-22","ecartMotif":null,"phrase":""},{"id":"cp","cycle":"Capitaux propres","titre":"Ce que le patron a mis dans l’entreprise","terme":"capitaux propres","comptes":[["101",1],["12",1],["14",1]],"elements":[{"id":"cp1","k":"piece","lib":"Capital : statuts à jour","m":3000000,"lien":null},{"id":"cp2","k":"piece","lib":"Report à nouveau : décision d’affecter le bénéfice de 2024 (800 000 F) + report antérieur (200 000 F)","m":1000000,"lien":null},{"id":"cp3","k":"tableau","lib":"Subvention d’investissement : tableau de reprise","m":150000,"lien":null}],"statut":"REVUE","prepPar":"Awa Diallo","prepLe":"2026-11-18","revuPar":"Kofi Santos","revuLe":"2026-11-19","ecartMotif":null,"phrase":""},{"id":"det","cycle":"Dettes financières","titre":"Ce qui reste à rembourser à la banque","terme":"dettes financières","comptes":[["16",1]],"elements":[{"id":"det1","k":"tableau","lib":"Tableau de remboursement de l’emprunt : capital restant dû au 31/12/2025","m":700000,"lien":null}],"statut":"REVUE","prepPar":"Kofi Santos","prepLe":"2026-11-21","revuPar":"Awa Diallo","revuLe":"2026-11-22","ecartMotif":null,"phrase":""},{"id":"att","cycle":"Compte d’attente","titre":"Les sommes qui attendent d’être classées","terme":"compte d’attente","comptes":[["471",1]],"elements":[{"id":"att1","k":"releve","lib":"Versement du 19/12/2025 sur le relevé de la banque, client non identifié","m":20000,"lien":null}],"statut":"A_PREPARER","prepPar":null,"prepLe":null,"revuPar":null,"revuLe":null,"ecartMotif":null,"phrase":"Il reste 10 000 F que rien n’explique."}],"motifsEcart":["Erreur de saisie, corrigée par une écriture en janvier 2026","Le client a été prévenu, la somme sera classée à son prochain paiement","Autre motif (à écrire)"],"taches":[{"id":"t01","cycle":"Pour commencer","lib":"Vérifier que la balance d’ouverture est celle de la clôture de l’an dernier","preuve":{"t":"texte","txt":"Balance 2024 de référence"},"resp":"Kofi Santos","off":15,"auto":null,"statut":"FAIT","par":"Kofi Santos","le":"2026-02-10","motif":null},{"id":"t02","cycle":"Pour commencer","lib":"Passer les contrôles de la balance : aucune anomalie bloquante","preuve":{"t":"texte","txt":"Contrôles de la balance 2025"},"resp":"Kofi Santos","off":20,"auto":null,"statut":"FAIT","par":"Kofi Santos","le":"2026-02-12","motif":null},{"id":"t03","cycle":"Ce qui a bougé","lib":"Expliquer les comptes qui ont bougé de plus de 15 % (revue analytique)","preuve":{"t":"vue","vue":"revue","txt":"La revue ci-dessus"},"resp":"Kofi Santos","off":45,"auto":"revue","statut":"A_FAIRE","par":null,"le":null,"motif":null},{"id":"t04","cycle":"Les soldes","lib":"Rapprocher la banque au 31/12/2025","preuve":{"t":"tab","tab":"rapprochement","txt":"État de rapprochement"},"resp":"Kofi Santos","off":45,"auto":null,"statut":"A_FAIRE","par":null,"le":null,"motif":null},{"id":"t05","cycle":"Les soldes","lib":"Compter le stock et signer l’inventaire de clôture","preuve":{"t":"tab","tab":"inventaire","txt":"Inventaire de clôture"},"resp":"Awa Diallo","off":40,"auto":null,"statut":"FAIT","par":"Awa Diallo","le":"2026-02-08","motif":null},{"id":"t06","cycle":"Les soldes","lib":"Passer les amortissements et la vente du véhicule","preuve":{"t":"tab","tab":"immobilisations","txt":"Registre des immobilisations"},"resp":"Kofi Santos","off":40,"auto":null,"statut":"FAIT","par":"Kofi Santos","le":"2026-02-09","motif":null},{"id":"t07","cycle":"Les soldes","lib":"Justifier chaque solde : une feuille par poste, revue par une autre personne","preuve":{"t":"vue","vue":"soldes","txt":"Les feuilles ci-dessus"},"resp":"Kofi Santos","off":75,"auto":"feuilles","statut":"A_FAIRE","par":null,"le":null,"motif":null},{"id":"t08","cycle":"Les soldes","lib":"Contrôler la paie de décembre et les dettes sociales","preuve":{"t":"dossier","tab":"paie","txt":"La paie du client"},"resp":"Kofi Santos","off":50,"auto":null,"statut":"A_FAIRE","par":null,"le":null,"motif":null},{"id":"t09","cycle":"Les soldes","lib":"Vérifier que la TVA de décembre est déclarée","preuve":{"t":"arc","arc":"pc21","txt":"Déclaration aux archives"},"resp":"Awa Diallo","off":45,"auto":null,"statut":"A_FAIRE","par":null,"le":null,"motif":null},{"id":"t10","cycle":"Les soldes","lib":"Estimer ce que les clients ne paieront pas (dépréciations)","preuve":{"t":"tab","tab":"finexo","txt":"Fin d’exercice"},"resp":"Awa Diallo","off":60,"auto":null,"statut":"SANS_OBJET","par":"Awa Diallo","le":"2026-02-11","motif":"Aucun client en retard de plus de six mois au 31/12/2025."},{"id":"t11","cycle":"Les états","lib":"Relire le Bilan et le compte de résultat avec la balance","preuve":{"t":"texte","txt":"Bilan et compte de résultat 2025"},"resp":"Awa Diallo","off":80,"auto":null,"statut":"FAIT","par":"Awa Diallo","le":"2026-02-13","motif":null},{"id":"t12","cycle":"Les états","lib":"Calculer l’impôt sur les bénéfices et les acomptes","preuve":{"t":"tab","tab":"fiscal","txt":"Impôts et taxes"},"resp":"Awa Diallo","off":85,"auto":null,"statut":"A_FAIRE","par":null,"le":null,"motif":null},{"id":"t13","cycle":"Les états","lib":"Remettre la lettre de recommandations au client","preuve":{"t":"vue","vue":"client","txt":"La lettre ci-dessous"},"resp":"Awa Diallo","off":100,"auto":"lettre","statut":"A_FAIRE","par":null,"le":null,"motif":null}],"echeances":{"t01":"2026-01-15","t02":"2026-01-20","t03":"2026-02-14","t04":"2026-02-14","t05":"2026-02-09","t06":"2026-02-09","t07":"2026-03-16","t08":"2026-02-19","t09":"2026-02-14","t10":"2026-03-01","t11":"2026-03-21","t12":"2026-03-26","t13":"2026-04-10"},"grille":{"version":"2026.1","statut":"proposée, à valider par l’expert du cabinet","questions":[{"id":"q1","q":"La même personne saisit les factures et les paie ?","att":"Non","risque":"Une erreur ou un détournement ne serait vu par personne.","reco":"Faire saisir les factures par une personne et valider les paiements par une autre (le gérant ou son adjoint)."},{"id":"q2","q":"Chaque vente donne-t-elle une facture numérotée ?","att":"Oui","risque":"Des ventes pourraient ne pas être enregistrées.","reco":"Numéroter les factures de vente sans trou, et garder le carnet."},{"id":"q3","q":"La caisse est-elle comptée chaque semaine et signée ?","att":"Oui","risque":"Un manque de caisse n’est vu qu’à la fin de l’année.","reco":"Compter la caisse une fois par semaine et signer le procès-verbal."},{"id":"q4","q":"Garde-t-on un reçu pour chaque dépense payée en espèces ?","att":"Oui","risque":"Des dépenses sans pièce peuvent être refusées en cas de contrôle fiscal.","reco":"Exiger un reçu ou une facture pour toute dépense, et le ranger avec le journal de caisse."},{"id":"q5","q":"Le stock est-il compté au moins une fois par an ?","att":"Oui","risque":"Le stock et la marge seraient faux.","reco":"Faire l’inventaire au 31 décembre, compté par deux personnes."},{"id":"q6","q":"Les relevés de la banque sont-ils rapprochés chaque mois ?","att":"Oui","risque":"Une erreur de la banque ou un paiement oublié resterait longtemps.","reco":"Rapprocher la banque à la fin de chaque mois."},{"id":"q7","q":"Le gérant mélange-t-il ses dépenses personnelles et celles de l’entreprise ?","att":"Non","risque":"Les charges de l’entreprise sont faussées et l’impôt aussi.","reco":"Séparer les comptes et payer ses dépenses personnelles de son propre compte."},{"id":"q8","q":"Chaque salaire est-il payé sur la base d’un bulletin écrit ?","att":"Oui","risque":"Litige possible avec un employé ou la CNSS.","reco":"Établir un bulletin pour chaque paie et le faire signer."},{"id":"q9","q":"Les factures des fournisseurs sont-elles classées et gardées ?","att":"Oui","risque":"Des charges sans facture ne sont pas déductibles.","reco":"Classer les factures par mois et les remettre au cabinet chaque semaine."},{"id":"q10","q":"Un seul mot de passe est-il partagé par tous pour le logiciel de caisse ?","att":"Non","risque":"On ne sait plus qui a fait quoi.","reco":"Un accès par personne, et changer le mot de passe quand quelqu’un part."}],"reponses":{"q1":"Oui","q2":"Oui","q3":"Non","q4":"Non","q5":null,"q6":"Oui","q7":"Non","q8":"Oui","q9":"Oui","q10":null}},"precedentes":[{"id":"p1","constat":"Les factures d’achat n’étaient pas classées par mois.","reco":"Classer les factures par mois dans le classeur.","statut":"VERIFIEE","verifLe":"2026-02-14","verifTxt":"Corrigé : le classeur est tenu à jour."},{"id":"p2","constat":"Le stock n’était pas compté en fin d’année.","reco":"Faire l’inventaire au 31 décembre.","statut":"VERIFIEE","verifLe":"2026-02-14","verifTxt":"Corrigé : l’inventaire du 31/12/2025 est signé."},{"id":"p3","constat":"Le registre des immobilisations n’était pas tenu à jour.","reco":"Inscrire chaque achat de matériel au registre le jour de l’achat.","statut":"OUVERTE","verifLe":"2026-02-14","verifTxt":"Pas corrigé : deux achats de 2025 n’y étaient pas."}],"plan":{"101":"Capital social","12":"Report à nouveau","14":"Subventions d'investissement","16":"Emprunts et dettes assimilées","22":"Terrains","213":"Logiciels et sites internet","231":"Bâtiments industriels, agricoles, administratifs et commerciaux sur sol propre","244":"Matériel et mobilier","245":"Matériel de transport","27":"Autres immobilisations financières","2813":"Amortissements des logiciels","2831":"Amortissements des bâtiments","2844":"Amortissements du mobilier et du matériel de bureau","2845":"Amortissements du matériel de transport","31":"Marchandises","401":"Fournisseurs, dettes en compte","411":"Clients","421":"Personnel, avances et acomptes","431":"Sécurité sociale","444":"État, TVA due ou crédit de TVA","447":"État, impôts retenus à la source","471":"Débiteurs et créditeurs divers","521":"Banques locales","56":"Banques, crédits de trésorerie et d'escompte","571":"Caisse siège social","601":"Achats de marchandises","6031":"Variations des stocks de marchandises","605":"Autres achats","61":"Transports","62":"Services extérieurs A","63":"Services extérieurs B","64":"Impôts et taxes","65":"Autres charges","66":"Charges de personnel","67":"Frais financiers et charges assimilées","681":"Dotations aux amortissements d'exploitation","81":"Valeurs comptables des cessions d'immobilisations","89":"Impôts sur le résultat","701":"Ventes de marchandises","706":"Services vendus","707":"Produits accessoires","75":"Autres produits","77":"Revenus financiers et produits assimilés","82":"Produits des cessions d'immobilisations"},"attendu":{"signales":["12","16","244","245","2831","2844","31","401","411","56","6031","63","681","82"],"aExpliquer":["31","401","411","56","6031","63"],"empreinteBalance":"0b647bf2b1ee3abcb4636b32f7f26154919d7f0063b25e3d218b106562838f1f","debit":25850000,"credit":25850000,"totalSoldes":11200000,"revu":9220000,"soldesFeuilles":{"tres":850000,"cli":430000,"fou":420000,"per":20000,"etat":230000,"immo":3750000,"stk":620000,"cp":4150000,"det":700000,"att":30000},"empreintesFeuilles":{"immo":"39e9808be49bac1faa2548a45ce133f423c94a722f1b317d6dbd30ceae9b697b","stk":"f856a4c6fa8401c6cee025681b7e9187b1f2c8234a5b04e307d6fb604612f99f","cp":"2cccfbef4d564966a920bea60f3a2b88ee205359eff8ba71affa1283084c0992","det":"d1360da46f266ed15d110531c8b2b048fba6506c0791602c4de040556035912b"},"nonConformes":["q1","q3","q4"],"resultat":[200000,800000],"signalesSeuilsLarges":["12","16","244","245","2813","2831","2844","2845","31","401","411","56","6031","605","62","63","65","67","681","706","707","81","82","89"],"signalesSeuilsSerres":["12","244","245","2844","31","411","6031","681","82"]}}</script>
+                <div class="dc-note" data-note><b>FE-164 · le dossier de révision d’un client.</b> Onglet « Révision » de la fiche dossier, juste après « Paie » (FE-145), pour <code>balance-service</code> (STORY-1159 à 1162 : lot 8 de B, <b>aucune n’est commencée</b> ; les routes de lecture d’une balance existent, rien de la révision). Dossier détaillé : <b>Ets Kossi Distribution, exercice 2025</b> (Bilan et compte de résultat du prototype, balance version 2 validée le 04/02/2026, comparée à 2024). Les autres clients disent « pas encore de dossier de révision ».
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Un geste principal qui change avec l’état</b> : « Garder les explications proposées » tant que des comptes attendent ; puis « Terminer la revue » ; puis « Revoir la première » feuille ; puis « Voir ce qui reste » ; puis « Faire la lettre » ; enfin « Terminer le dossier ». Rien à lire pour commencer : une phrase par ligne.</li>
+  <li><b>Ce qui a bougé (STORY-1159)</b> : pour chaque compte, le solde de 2025, celui de 2024, l’écart en francs et en pourcentage. <b>Double seuil</b> : un compte n’est signalé que s’il dépasse <b>15 %</b> <b>et</b> <b>0,5 % du chiffre d’affaires</b> (80 000 FCFA sur 16 000 000), valeurs <b>proposées</b>, modifiables par dossier par un associé. Un compte nouveau ou disparu est signalé dès qu’il dépasse le montant (le modèle 30 du livre les ignore : défaut non repris). Les cas limites sont montrés dans « Tous les comptes » : le compte des logiciels est <b>exactement</b> au seuil en montant (80 000) et n’est pas signalé ; « autres charges » a +107 % pour 75 000 F et ne l’est pas ; « autres achats » +130 000 F pour 12 % ne l’est pas ; un véhicule vendu (compte 82, nouveau) l’est. <b>Une explication par compte, en une phrase</b> : Prospera en propose une (un clic) ou on en écrit une autre ; le motif, le nom et la date sont gardés. Quand tout est expliqué, « Terminer la revue » la <b>fige avec la version de la balance</b> (empreinte SHA-256).</li>
+  <li><b>Les soldes (STORY-1160)</b> : une feuille par poste (trésorerie, clients, fournisseurs, personnel, État et CNSS, immobilisations, stocks, capitaux propres, dettes financières, compte d’attente ; pas de feuille pour les provisions, sans solde). Chaque feuille montre son solde, <b>les éléments qui le justifient (déjà pré-remplis)</b>, le total et l’écart, qui doit être <b>nul ou expliqué</b>. Trois états dits simplement : <b>à justifier</b>, <b>à revoir</b>, <b>justifié</b>. <b>La revue est faite par une autre personne que la préparation</b> : le bouton est grisé avec une phrase pour qui l’a préparée (pratique de révision du cabinet, pas une séparation des tâches de la tenue). Une feuille revue est figée (empreinte) ; « Préparer les feuilles de 2026 » reprend la structure, pas les montants. Le <b>taux de justification</b> se lit en haut (nombre de feuilles et part des montants).</li>
+  <li><b>Le travail (STORY-1161)</b> : treize travaux par cycle, avec <b>qui</b> (modifiable par l’associé), <b>pour quand</b> (calculé : clôture du 31/12/2025 + un délai du cabinet <i>proposé</i>) et <b>la preuve</b> (un lien vers l’état de rapprochement, l’inventaire, le registre des immobilisations, les archives). Trois travaux <b>se cochent tout seuls</b> : la revue de ce qui a bougé, la justification des soldes, la lettre. « C’est fait » ou « Sans objet » (le motif est obligatoire). <b>La date de dépôt de la liasse (30/04/2026) est lue au paquet fiscal du Togo</b>, jamais écrite dans l’écran. « Terminer le dossier » n’est actif que quand tout est vert, réservé à l’associé ; ensuite plus rien ne se modifie.</li>
+  <li><b>Pour le client (STORY-1162)</b> : dix questions, oui ou non ; <b>chaque question porte sa réponse attendue</b> (« la même personne saisit les factures et les paie ? » attend <b>Non</b> : le modèle 49 du livre compte le « Oui » comme conforme, défaut non repris, un contrôle du prototype le vérifie). Une réponse qui n’est pas celle qu’on espère <b>ouvre une recommandation toute écrite</b> (constat, risque, recommandation, qui chez le client, pour quand), qu’on peut changer. Le journal peut aussi y verser ses points (STORY-1157, onglet « Anomalies et export »). On voit ce qui avait été recommandé en 2024 et si c’est corrigé. <b>La lettre</b> se fait en un clic (associé), reprend les recommandations de l’année et celles de l’an dernier avec leur état, se fige (numéro, empreinte) et se télécharge ; si une recommandation change ensuite, l’écran dit que la lettre n’est plus à jour. <b>La matrice des risques de fraude n’est pas reprise</b> : l’échelle d’efficacité du modèle 48 est fausse.</li>
+  <li><b>Phrases à la place des refus</b> : aucun code (« revue par le préparateur », « exercice non clos »…) n’apparaît ; les gestes sans droit sont grisés avec une phrase. Le module peut ne pas être ouvert (« Demander l’ouverture »).</li>
+  </ul></div>
+                <div class="dc-note" data-note><b>FE-164 · routes.</b> Relevé le 29/11 en lecture seule sur <code>origin/dev</code> de <code>balance-service</code> (<code>1bc539d</code>). <b>Existe</b> (tout sous <code>/api/v1/dossiers/{d}/balances</code>, rôles <code>TENANT_ADMIN</code> et <code>TENANT_USER</code>, portail Balance) : <code>GET …/reference?au=</code> (STORY-1117, la balance retenue à une date, <b>sans ses lignes</b>, <code>{ balance: null }</code> quand il n’y en a pas), <code>GET …/{id}</code>, <code>GET …/{id}/controles</code>, <code>POST …/{id}/valider</code>, <code>GET …/{id}/export</code>. <b>N’existe pas</b> (<code>git grep</code> sur <code>src</code> : seule la « justification fiscale » des minimums existe, sans rapport) : revue analytique, feuilles de justification, programme de travail, observations, grille de contrôle interne, lettre. <b>Contrat à confirmer</b> (déduit des AC) : <code>GET …/exercices/{e}/revue-analytique</code> → <code>{ seuilPourcentage, seuilMontant, comptes[ { compte, soldeN, soldeN1, variation, pourcentage, signale, explication? } ], statut, empreinte }</code> ; <code>PUT …/revue-analytique/seuils</code> ; <code>PUT …/revue-analytique/explications/{compte}</code> ; <code>POST …/revue-analytique/terminer</code> ; <code>GET|POST …/exercices/{e}/feuilles</code>, <code>PUT …/feuilles/{id}/elements</code>, <code>POST …/feuilles/{id}/preparer|revoir|renvoyer</code> (la revue est refusée au préparateur) ; <code>GET …/exercices/{e}/programme</code>, <code>PUT …/programme/{tacheId}</code> (A_FAIRE, FAIT, SANS_OBJET motivé), <code>POST …/programme/terminer</code> ; <code>GET|PUT …/exercices/{e}/controle-interne</code>, <code>GET|PUT …/observations</code>, <code>POST …/lettre</code> (PDF figé, SHA-256, rangé à la GED). Les échéances viennent de la clôture et du calendrier de dépôt du paquet fiscal (STORY-539). <b>Refus à dire en phrase</b> : revue par la personne qui a préparé, écart non expliqué, compte non expliqué, tâche sans motif, dossier terminé.</div>
+                <div class="dc-note dc-gap" data-note><b>FE-164 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Backend non commencé</b> (<b>B</b>, titulaire de <code>balance-service</code> au lot 8) : STORY-1159 (5 pts), 1160 (8), 1161 (5), 1162 (5), derrière 1148 et 1157 (1161 et 1162 en dépendent) ; 1160 lit les pièces de la GED (<b>D</b>, information).</li>
+  <li><b>2 · La balance de référence est servie sans ses lignes</b> (<b>B</b>) : la revue compare les lignes de deux balances ; il faut que le serveur serve les lignes de la balance de N-1 retenue (STORY-1117), ou que la revue les lise elle-même.</li>
+  <li><b>3 · Le rapprochement bancaire du prototype n’est pas celui du Bilan</b> (<b>A</b>, écran FE-049/077) : l’état de rapprochement montre 122 500 000 F au 31/03/2026, le Bilan 850 000 F de trésorerie au 31/12/2025. La feuille « trésorerie » cite un état de rapprochement au 31/12/2025 sans reprendre ces chiffres ; à aligner quand FE-049 sera rejouée. FE-077 dit toujours « ranger au dossier de révision » <b>sans bouton</b> : ce dossier est son destinataire, à brancher (<b>A</b> ; la route de dépôt de la pièce : <b>B</b> ou <b>D</b>, <code>document-service</code>).</li>
+  <li><b>4 · Les pièces des feuilles</b> (<b>D</b>, <b>A</b>) : le lien vers les archives (FE-143) n’existe que pour les pièces déjà versées (CEET FA-0127, SODIGAZ SG-4100, TVA de décembre) ; le relevé de décembre de la banque n’est pas aux archives, l’écran le dit. Le lien « feuille ↔ pièce de la GED » est à définir avec <code>document-service</code>.</li>
+  <li><b>5 · Les éléments des feuilles sont des exemples</b> (<b>B</b>) : quand l’exercice est tenu au journal, le détail non lettré du compte se lit de la comptabilité ; ici 2025 vient d’un import Sage, les lignes (clients, fournisseurs…) sont illustratives et totalisent exactement le solde.</li>
+  <li><b>6 · La date du jour de la démonstration (29/11/2026) est postérieure à toutes les échéances de 2025</b> (<b>A</b>) : l’écran le dit une fois (« date passée ») ; à rejouer sur l’exercice 2026 quand sa balance existera.</li>
+  <li><b>7 · La date de dépôt</b> (<b>C</b>, <code>fiscal-service</code>) : l’échéance « société » du paquet (30-04) est servie « non constatable » par le moteur pour un établissement ; la maquette la montre telle quelle, <b>à confirmer</b> avec le type de contribuable du dossier.</li>
+  <li><b>8 · Les droits</b> (<b>D</b>) : aucun droit n’est nommé pour préparer, revoir ou terminer. Maquette : tout collaborateur prépare et explique, toute autre personne revoit, <b>l’associé seul</b> change les seuils, change le responsable d’un travail, fait la lettre et termine le dossier.</li>
+  <li><b>9 · Le journal de l’année en cours dans la lettre</b> (<b>C</b>) : les points de FE-163 portent sur le journal 2026, la révision sur 2025 ; le bouton « En faire des recommandations » le montre pour l’exemple (STORY-1162 AC-2 : une anomalie ouvre une observation de l’exercice).</li>
+  <li><b>10 · La lettre en PDF figé rangé à la GED</b> (<b>B</b>, <b>D</b>) : non livré (rangement aux archives, FE-151 bloqué) ; la maquette produit un <b>texte</b> avec son empreinte et le dit.</li>
+  <li><b>11 · Bientôt, rien de promis</b> : la charge par collaborateur et l’avancement au portefeuille (AC-4 de 1161, AC-5 de 1160) sont des écrans voisins ; l’app de l’entreprise n’est pas maquettée.</li>
+  </ul></div>
+                <div class="dc-note" data-note><b>FE-164 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-compta-fe164.py</code> lit le Bilan et le compte de résultat 2025/2024 d’Ets Kossi (<code>#anaData</code> et les lignes du Bilan), le plan SYSCOHADA du dépôt et les échéances du paquet fiscal, construit la balance par compte et <b>s’arrête</b> si : la balance n’est pas équilibrée (2025 comme 2024) ; un compte est inconnu du plan ; un poste du Bilan ou du compte de résultat ne se retrouve pas en additionnant les comptes (immobilisations nettes 3 750 000, stocks, clients, fournisseurs, trésorerie, capitaux propres, chiffre d’affaires 16 000 000, personnel, dotations 860 000…) ; le résultat des comptes de gestion n’est pas 200 000 (et 800 000 en 2024) ; le report à nouveau n’est pas celui de 2024 plus le résultat de 2024 ; les dotations ne s’expliquent pas par les amortissements et la vente du véhicule (cession 300 000, valeur comptable 45 000) ; un solde de feuille n’égale pas ses éléments (sauf le compte d’attente, écart voulu de 10 000) ; un cas limite tombe du mauvais côté (compte exactement au seuil, 14,8 %, grand pourcentage sur peu d’argent, compte nouveau sous le seuil) ; la date de dépôt ne se lit pas au paquet. <b>Au départ</b> : 14 comptes signalés (8 expliqués, 6 à expliquer), 10 feuilles pour 11 200 000 FCFA dont 4 revues (82 % des montants), 13 travaux dont 5 faits et 1 sans objet. <code>window.__lot8c164.verifier()</code> rend <code>[]</code> quand tout tient : balance équilibrée et à l’empreinte du générateur, comptes signalés identiques à ceux du générateur aux seuils proposés, larges et serrés, aucun compte terminé sans explication, soldes et empreintes de feuilles recalculés, jamais une feuille revue par son préparateur, échéances recalculées, dossier terminé seulement si tout est vert, une recommandation par réponse non conforme, aucun code visible, gestes grisés sans le droit, pour un collaborateur et dossier terminé, et FE-159 à FE-163 relus.</div>
+                <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-164).</b> (1) <b>Les seuils (15 % et 0,5 % du chiffre d’affaires) et les délais du programme (15 à 100 jours après la clôture) conviennent-ils ?</b> Oui par défaut, proposés, modifiables par dossier par un associé. (2) <b>Qui revoit une feuille ?</b> Toute personne autre que celle qui l’a préparée (règle de STORY-1160), l’associé en pratique ; l’écran grise le bouton pour le préparateur. (3) <b>Une revue ou un dossier terminé se rouvre-t-il ?</b> Non à l’écran : la maquette n’a pas de bouton « rouvrir », on refait une nouvelle version. (4) <b>Qui fait la lettre et termine le dossier ?</b> L’associé seul. (5) <b>La lettre part-elle en PDF figé rangé aux archives ?</b> Oui, à la livraison ; en attendant, un texte avec son empreinte.</div>
+                <div class="dc-note" data-note><b>Pour la démonstration (FE-164).</b> Le chemin en trois gestes chez Ets Kossi (rôle associé) : (1) ouvrir le dossier, onglet « Révision » : <b>6 comptes ont bougé sans explication</b> ; <b>« Garder les 6 explications proposées »</b>, puis <b>« Terminer la revue »</b> (elle se fige avec la balance) ; (2) l’onglet <b>« Les soldes »</b> : <b>« Revoir la première »</b> (les clients, préparés par Kofi) puis « Tout est bon : valider » ; la feuille « trésorerie », préparée par Awa, est grisée pour elle ; (3) l’onglet <b>« Pour le client »</b> : trois recommandations déjà écrites (réponses « Oui » à la même personne qui saisit et paie, « Non » à la caisse comptée chaque semaine et au reçu pour toute dépense en espèces) ; <b>« Faire la lettre »</b>. Pour voir le dossier prêt à être terminé : le banc « Tout est vert sauf la dernière étape ».
+                  <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-164).</b> « Remettre à neuf » ne touche que cet écran.
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="neuf">Remettre à neuf</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="depart">Départ : 6 comptes à expliquer</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="expliquer">Une explication à écrire</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="toutexplique">Tout est expliqué : la revue peut se terminer</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="seuilslarges">Seuils plus bas (10 % et 40 000) : plus de comptes</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="seuilsserres">Seuils plus hauts (30 % et 200 000) : moins de comptes</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="revuefigee">Revue terminée et figée</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="feuille">Une feuille ouverte (fournisseurs)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="ecart">Un écart à expliquer (compte d’attente)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="sapropre">Une feuille que l’on a préparée (trésorerie, Awa)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="toutjustifie">Toutes les feuilles justifiées</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="travail">Le travail : tout fait sauf la lettre</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="sansobjet">Un travail « sans objet » : le motif à écrire</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="client">Pour le client : questions et recommandations</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="lettre">La lettre est faite</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="lettrevieille">La lettre n’est plus à jour</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="presquefini">Tout est vert sauf la dernière étape</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="termine">Dossier terminé</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="autre">Autre client (Pharmacie du Golfe)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="ferme">Module non ouvert (bascule)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="sansdroit">Collaborateur sans le droit de modifier</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="avecdroit">Avec le droit</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="collab">Rôle collaborateur</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-rev-bench="associe">Rôle associé</button>
+                  </div>
+                </div>
+              </div>
+
 
               <div class="fin" data-dc-tabpanel="financement" data-fin-root hidden>
 
@@ -24661,6 +24913,7 @@
         var arcPanel = open.querySelector('[data-dc-tabpanel="archives"]'); if (arcPanel) arcPanel.hidden = nom !== 'archives';
         var misPanel = open.querySelector('[data-dc-tabpanel="mission"]'); if (misPanel) misPanel.hidden = nom !== 'mission';
         var paiPanel = open.querySelector('[data-dc-tabpanel="paie"]'); if (paiPanel) paiPanel.hidden = nom !== 'paie';
+        var revPanel = open.querySelector('[data-dc-tabpanel="revision"]'); if (revPanel) revPanel.hidden = nom !== 'revision';
       }
       tabs.forEach(function (b) { b.addEventListener('click', function () { afficherOnglet(b.dataset.dcTab); }); });
 
@@ -36477,6 +36730,606 @@
       }
       document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-ano-bench]'); if (b && S) banc(b.dataset.anoBench); });
       window.__lot8c163 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, moteur: moteur, journal: journal, fichier: fichier, verifPiste: verifPiste, sha256: sha256 };
+      remettre();
+    })();
+
+    /* ═════ LOT 8 · FE-164 · Le dossier de révision du cabinet ═════
+       Onglet « Révision » de la fiche dossier, juste après « Paie » (FE-145), pour balance-service (STORY-1159 à 1162 : lot 8, aucune n'est commencée).
+       Quatre parties, un geste chacune : expliquer ce qui a bougé contre l'an dernier (revue analytique), justifier chaque solde (feuilles, préparées par
+       l'un, revues par l'autre), faire le programme de travail avant le dépôt, remettre au client la liste de ce qu'il doit corriger (lettre).
+       Les données viennent de prototypes/exemples/generer-compta-fe164.py ; le calcul (variations, seuils, soldes de feuilles, échéances, empreintes)
+       est refait ici et recoupé par window.__lot8c164.verifier(), qui rend [] si tout tient. Aucun code de refus n'est écrit à l'écran. */
+    (function () {
+      var elD = document.getElementById('revData'), root = document.querySelector('[data-rev-root]');
+      if (!elD || !root) return;
+      var D0 = JSON.parse(elD.textContent), S = null, U = null;
+      var NOM_DOSSIER = D0.client.nom;
+      function cp(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function fr(n) { return (n < 0 ? '−' : '') + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      function fcfa(n) { return fr(n) + ' FCFA'; }
+      function jjmmaa(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function plus(iso, n) { return new Date(Date.parse(iso) + n * 86400000).toISOString().slice(0, 10); }
+      function jours(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
+      function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
+      function qui() { return admin() ? 'Awa Diallo' : 'Kofi Santos'; }
+      function droit() { return !U.sansDroit && !S.fini; }
+      function droitAssocie() { return droit() && admin(); }
+      function nomOuvert() { var e = document.querySelector('.dc-sub[data-dc="open"] h2[data-dc-nom]'); return e ? e.textContent.trim() : ''; }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+      var IC = { ok: ico('<path d="M20 6 9 17l-5-5"/>'), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), lock: ico('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', 14), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>', 15) };
+/* ── SHA-256 (même fonction que FE-163, vérifiée contre les vecteurs de test) ── */
+      var K256 = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+      function sha256(str) {
+        var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], m = unescape(encodeURIComponent(str)), l = m.length, w = [], i, j, a, W, g0, g1, s0, s1, e, ae, S1, ch, t1, S0, mj;
+        for (i = 0; i < l; i++) w[i >> 2] |= m.charCodeAt(i) << (24 - (i % 4) * 8);
+        w[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
+        w[(((l + 8) >> 6) << 4) + 15] = l * 8;
+        for (j = 0; j < w.length; j += 16) {
+          a = H.slice(); W = [];
+          for (i = 0; i < 64; i++) {
+            if (i < 16) W[i] = w[j + i] | 0;
+            else { g0 = W[i - 15]; g1 = W[i - 2]; s0 = ((g0 >>> 7) | (g0 << 25)) ^ ((g0 >>> 18) | (g0 << 14)) ^ (g0 >>> 3); s1 = ((g1 >>> 17) | (g1 << 15)) ^ ((g1 >>> 19) | (g1 << 13)) ^ (g1 >>> 10); W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0; }
+            e = a[4]; ae = a[0];
+            S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7)); ch = (e & a[5]) ^ (~e & a[6]); t1 = (a[7] + S1 + ch + K256[i] + W[i]) | 0;
+            S0 = ((ae >>> 2) | (ae << 30)) ^ ((ae >>> 13) | (ae << 19)) ^ ((ae >>> 22) | (ae << 10)); mj = (ae & a[1]) ^ (ae & a[2]) ^ (a[1] & a[2]);
+            a = [(t1 + ((S0 + mj) | 0)) | 0, a[0], a[1], a[2], (a[3] + t1) | 0, a[4], a[5], a[6]];
+          }
+          for (i = 0; i < 8; i++) H[i] = (H[i] + a[i]) | 0;
+        }
+        return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+      }
+      var STF = { A_PREPARER: ['À justifier', 'warn'], PREPAREE: ['À revoir', 'info'], REVUE: ['Justifié', 'ok'] };
+      var PHRASE_PRET = 'Vous n’avez pas le droit de modifier ce dossier.';
+
+      /* ═════ La revue analytique ═════ */
+      function lignes() { return D0.comptes; }
+      function ligne(n) { var r = null; D0.comptes.forEach(function (c) { if (c.n === n) r = c; }); return r; }
+      function varia(c) { return c.N - c.N1; }
+      function pct(c) { return c.N1 ? varia(c) * 100 / Math.abs(c.N1) : null; }
+      function signale(c, p, m) {
+        var v = Math.abs(varia(c));
+        if (v <= m) return false;
+        if (c.N1 === 0 || c.N === 0) return true;
+        return v * 100 / Math.abs(c.N1) > p;
+      }
+      function signales(p, m) { return D0.comptes.filter(function (c) { return signale(c, p == null ? S.seuilPct : p, m == null ? S.seuilMontant : m); }); }
+      function nexpl() { return signales().filter(function (c) { return !S.expl[c.n]; }); }
+      function empreinteBalance() { return sha256(D0.comptes.slice().sort(function (a, b) { return a.n < b.n ? -1 : a.n > b.n ? 1 : 0; }).map(function (c) { return c.n + '|' + c.N + '|' + c.N1; }).join('\n')); }
+      function sensTxt(c) {
+        if (c.N1 === 0) return 'Nouveau en ' + D0.exercice;
+        if (c.N === 0) return 'N’existe plus en ' + D0.exercice;
+        return '';
+      }
+      function histo(acte, objet, texte) { S.histo.push({ acte: acte, objet: objet, par: qui(), le: D0.auj, texte: texte || '' }); }
+
+      /* ═════ Les feuilles ═════ */
+      function feuille(id) { var r = null; D0.feuilles.forEach(function (f) { if (f.id === id) r = f; }); return r; }
+      function solde(f) { return f.comptes.reduce(function (t, c) { var l = ligne(c[0]); return t + c[1] * (l ? l.N : 0); }, 0); }
+      function somEl(F) { return F.elements.reduce(function (t, e) { return t + e.m; }, 0); }
+      function ecart(f) { return solde(f) - somEl(S.feu[f.id]); }
+      function shaFeuille(f, F) { return sha256(JSON.stringify([f.id, solde(f), F.elements.map(function (e) { return [e.k, e.lib, e.m]; }), F.ecartMotif || null, F.prepPar, F.revuPar])); }
+      function prete(f) { var F = S.feu[f.id]; return ecart(f) === 0 || !!F.ecartMotif; }
+      function nbRevues() { return D0.feuilles.filter(function (f) { return S.feu[f.id].statut === 'REVUE'; }).length; }
+      function totalSoldes() { return D0.feuilles.reduce(function (t, f) { return t + solde(f); }, 0); }
+      function totalRevu() { return D0.feuilles.reduce(function (t, f) { return t + (S.feu[f.id].statut === 'REVUE' ? solde(f) : 0); }, 0); }
+      function tauxJustif() { return Math.round(totalRevu() * 100 / totalSoldes()); }
+
+      /* ═════ Le programme de travail ═════ */
+      function tache(id) { var r = null; D0.taches.forEach(function (t) { if (t.id === id) r = t; }); return r; }
+      function echeance(t) { return plus(D0.cloture, t.off); }
+      function etatTache(t) {
+        var T = S.tac[t.id];
+        if (t.auto === 'revue') return S.revue ? { statut: 'FAIT', par: S.revue.par, le: S.revue.le } : { statut: 'A_FAIRE' };
+        if (t.auto === 'feuilles') { var tout = D0.feuilles.every(function (f) { return S.feu[f.id].statut === 'REVUE'; }); return tout ? { statut: 'FAIT', par: dernierRevu().par, le: dernierRevu().le } : { statut: 'A_FAIRE' }; }
+        if (t.auto === 'lettre') return S.lettre && !lettreVieille() ? { statut: 'FAIT', par: S.lettre.par, le: S.lettre.le } : { statut: 'A_FAIRE' };
+        return { statut: T.statut, par: T.par, le: T.le, motif: T.motif };
+      }
+      function dernierRevu() { var r = { par: '', le: '' }; D0.feuilles.forEach(function (f) { var F = S.feu[f.id]; if (F.revuLe && F.revuLe >= r.le) r = { par: F.revuPar, le: F.revuLe }; }); return r; }
+      function nbFaits() { return D0.taches.filter(function (t) { return etatTache(t).statut !== 'A_FAIRE'; }).length; }
+      function restants() { return D0.taches.filter(function (t) { return etatTache(t).statut === 'A_FAIRE'; }); }
+      function respTache(t) { return S.tac[t.id].resp || t.resp; }
+
+      /* ═════ Le contrôle interne, les recommandations, la lettre ═════ */
+      function question(id) { var r = null; D0.grille.questions.forEach(function (q) { if (q.id === id) r = q; }); return r; }
+      function conforme(q, rep) { return rep == null ? null : rep === q.att; }
+      function nouvelleObs(q, rep) {
+        return { id: 'o-' + q.id, src: q.id, constat: '« ' + q.q.replace(/ \?$/, '') + ' » : la réponse est « ' + rep + ' ».', risque: q.risque, reco: q.reco, resp: D0.client.gerant, ech: plus(D0.auj, 60), statut: 'OUVERTE' };
+      }
+      function synchroObs() {
+        D0.grille.questions.forEach(function (q) {
+          var rep = S.rep[q.id], ok = conforme(q, rep), i = -1;
+          S.obs.forEach(function (o, k) { if (o.src === q.id) i = k; });
+          if (ok === false && i < 0) S.obs.push(nouvelleObs(q, rep));
+          if ((ok !== false) && i >= 0) S.obs.splice(i, 1);
+        });
+      }
+      function texteLettre() {
+        var t = 'Cabinet Diallo & Associés\nLettre de recommandations — ' + NOM_DOSSIER + ' — exercice ' + D0.exercice + '\n\n';
+        t += 'À l’attention de ' + D0.client.gerant + ', gérant.\n\nVoici ce que nous vous conseillons de corriger.\n\n';
+        var o = S.obs.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; });
+        if (!o.length) t += 'Cette année, nous n’avons rien à vous recommander.\n\n';
+        o.forEach(function (x, i) { t += (i + 1) + '. ' + x.constat + '\n   Ce que cela risque : ' + x.risque + '\n   Ce que nous recommandons : ' + x.reco + '\n   Qui s’en occupe chez vous : ' + x.resp + ' · pour le ' + jjmmaa(x.ech) + '\n\n'; });
+        t += 'Ce que nous avions recommandé l’an dernier (' + D0.n1 + ') :\n';
+        S.prec.forEach(function (p) { t += ' - ' + p.constat + ' ' + (p.statut === 'VERIFIEE' ? 'Corrigé.' : 'Toujours à corriger.') + ' ' + p.verifTxt + '\n'; });
+        return t;
+      }
+      function lettreVieille() { return !!S.lettre && sha256(texteLettre()) !== S.lettre.sha; }
+
+      /* ═════ Le dossier peut-il se terminer ? ═════ */
+      function pourTerminer() { return !S.fini && S.revue && restants().length === 0; }
+
+      /* ═════ Les gestes du bouton principal ═════ */
+      function etape() {
+        var ne = nexpl().length, pr = [], rv = [], i;
+        if (S.fini) return { vue: 'travail', ok: true, t: 'Le dossier de révision est terminé', s: 'Terminé le ' + jjmmaa(S.fini.le) + ' par ' + S.fini.par + '. Rien ne s’y modifie plus.' };
+        if (!S.revue) {
+          if (ne) return { vue: 'revue', t: pl(ne, 'compte a bougé', 'comptes ont bougé') + ' sans explication', s: 'Une phrase par compte. Prospera en propose une : un geste pour toutes les garder.', b: [['garder-tout', 'Garder les ' + ne + ' explications proposées', 1], ['premier', 'Expliquer le premier', 0]] };
+          return { vue: 'revue', t: 'Tout ce qui a bougé est expliqué', s: 'Terminez la revue : elle se fige avec cette version de la balance.', b: [['terminer-revue', 'Terminer la revue', 1]] };
+        }
+        D0.feuilles.forEach(function (f) { var st = S.feu[f.id].statut; if (st === 'A_PREPARER') pr.push(f); if (st === 'PREPAREE' && S.feu[f.id].prepPar !== qui()) rv.push(f); });
+        if (rv.length) return { vue: 'soldes', t: pl(rv.length, 'feuille attend', 'feuilles attendent') + ' votre revue', s: 'Une autre personne que celle qui l’a préparée la revoit : c’est vous.', b: [['ouvrir-feuille', 'Revoir la première', 1, rv[0].id]] };
+        if (pr.length) return { vue: 'soldes', t: pl(pr.length, 'solde reste', 'soldes restent') + ' à justifier', s: 'Les éléments sont déjà là, vérifiez-les et dites « prête ».', b: [['ouvrir-feuille', 'Préparer la première', 1, pr[0].id]] };
+        var ouv = restants().filter(function (t) { return !t.auto; });
+        if (ouv.length) return { vue: 'travail', t: pl(ouv.length, 'travail reste', 'travaux restent') + ' à faire', s: 'Le prochain : ' + ouv[0].lib + '.', b: [['voir-travail', 'Voir ce qui reste', 1]] };
+        if (!S.lettre || lettreVieille()) return { vue: 'client', t: S.lettre ? 'La lettre n’est plus à jour' : 'Il reste la lettre au client', s: S.obs.length ? pl(S.obs.length, 'recommandation y figure', 'recommandations y figurent') + '.' : 'Rien à recommander cette année.', b: [['lettre', S.lettre ? 'Refaire la lettre' : 'Faire la lettre', 1]] };
+        if (pourTerminer()) return { vue: 'travail', t: 'Tout est vert', s: 'Il ne reste qu’à terminer le dossier : plus rien ne s’y modifiera.', b: [['terminer', 'Terminer le dossier', 1]] };
+        return { vue: 'travail', t: 'Presque fini', s: 'Il reste ' + pl(restants().length, 'travail', 'travaux') + '.', b: [['voir-travail', 'Voir ce qui reste', 1]] };
+      }
+
+      /* ═════ Rendu : l’entête ═════ */
+      function pastille() {
+        var c = document.querySelector('[data-dc-tab="revision"]'); if (!c || !S) return;
+        var n = S.ouvert ? nexpl().length + (S.revue ? 0 : 0) : 0;
+        var s = c.querySelector('.rev-n'); if (!s) { s = document.createElement('span'); s.className = 'rev-n'; s.style.cssText = 'margin-left:0.35rem;font-size:0.7rem;font-weight:700;color:var(--muted-fg)'; c.appendChild(s); }
+        s.textContent = S.fini ? '· ✓' : (!S.revue && n ? '· ' + n : (restants().length ? '· ' + restants().length : ''));
+      }
+      function lib(n) { return D0.plan[n] || ''; }
+      function btn(a, l, o) {
+        o = o || {};
+        var dis = o.dis || (o.droit && !droit()) || (o.assoc && !droitAssocie());
+        return '<button type="button" class="btn ' + (o.p ? 'btn-primary' : 'btn-ghost') + ' btn-sm" data-rev-act="' + a + '"' + (o.id != null ? ' data-id="' + esc(o.id) + '"' : '') + (o.droit || o.assoc ? ' data-rev-droit="1"' : '') + (dis ? ' disabled' : '') + (o.titre ? ' title="' + esc(o.titre) + '"' : '') + '>' + l + '</button>';
+      }
+      function hero() {
+        var e = etape();
+        var h = '<div class="rev-hero' + (e.ok ? ' ok' : '') + '"><div>' + (e.ok ? IC.lock + ' ' : '') + '<b>' + e.t + '</b><span class="sub">' + esc(e.s) + '</span></div><div class="rev-acts">';
+        (e.b || []).forEach(function (b) {
+          h += btn(b[0], b[1], { p: b[2], id: b[3], droit: b[0] !== 'ouvrir-feuille' && b[0] !== 'voir-travail' && b[0] !== 'premier', assoc: b[0] === 'terminer' || b[0] === 'lettre' });
+        });
+        return h + '</div></div>';
+      }
+      function chips() {
+        var ne = nexpl().length, sg = signales().length;
+        var L = [['revue', 'Ce qui a bougé', S.revue ? 'terminée' : (ne ? ne + ' à expliquer' : 'tout expliqué')], ['soldes', 'Les soldes', nbRevues() + ' sur ' + D0.feuilles.length + ' justifiés'], ['travail', 'Le travail', nbFaits() + ' sur ' + D0.taches.length + ' faits'], ['client', 'Pour le client', S.obs.length ? pl(S.obs.length, 'recommandation', 'recommandations') : 'rien à corriger']];
+        return '<div class="rev-chips" role="group" aria-label="Les quatre parties du dossier">' + L.map(function (z) { return '<button type="button" class="rev-chip" data-rev-vue="' + z[0] + '" aria-pressed="' + (U.vue === z[0]) + '">' + z[1] + ' <small>· ' + z[2] + '</small></button>'; }).join('') + '</div>';
+      }
+
+      /* ═════ Rendu : ce qui a bougé ═════ */
+      function carteCompte(c) {
+        var E = S.expl[c.n], v = varia(c), p = pct(c), lock = !!S.revue, h = '';
+        var ph = sensTxt(c);
+        var ligneVar = '<span class="rev-m ' + (v > 0 ? 'up' : 'dn') + '">' + (v > 0 ? '+' : '') + fr(v) + (p == null ? '' : ' <small>(' + (v > 0 ? '+' : '−') + Math.abs(Math.round(p)) + ' %)</small>') + '</span>';
+        h += '<div class="rev-card' + (E ? ' passee' : ' att') + '" data-rev-cpt="' + esc(c.n) + '"><div class="top"><div><div class="t"><span class="cpt">' + esc(c.n) + '</span> ' + esc(c.l) + (ph ? ' <span class="rev-pill info">' + ph + '</span>' : '') + '</div>' +
+          '<small>' + fr(c.N1) + ' en ' + D0.n1 + ' → ' + fr(c.N) + ' en ' + D0.exercice + '</small></div>' + ligneVar + '</div>';
+        if (E) {
+          h += '<div class="rev-pr">' + IC.ok + '<span><b>' + esc(E.motif) + '</b> <small>' + esc(E.par) + ', le ' + jjmmaa(E.le) + '</small></span></div>';
+          h += '<div class="foot">' + btn('changer-expl', 'Changer l’explication', { droit: true, id: c.n, dis: lock }) + '</div>';
+        } else if (U.ecrire === c.n) {
+          h += '<div class="rev-form" data-rev-form><label>Votre explication, en une phrase<input type="text" data-rev-texte value="' + esc(U.texte) + '" placeholder="Par exemple : achat d’un nouveau camion"></label><div class="row">' + btn('garder-texte', 'Garder cette explication', { p: 1, droit: true, id: c.n, dis: !(U.texte || '').trim() }) + btn('annuler', 'Annuler') + '</div></div>';
+        } else {
+          h += '<div class="foot">' + btn('garder', 'Garder : « ' + esc(c.sugg) + ' »', { p: 1, droit: true, id: c.n, dis: lock }) + btn('autre', 'Écrire une autre explication', { droit: true, id: c.n, dis: lock }) + '</div>';
+        }
+        return h + '</div>';
+      }
+      function vueRevue() {
+        var sg = signales(), ne = nexpl(), h = '';
+        h += '<div class="rev-note">' + IC.info + '<span>Un compte est signalé quand il a bougé de plus de <b>' + S.seuilPct + ' %</b> <b>et</b> de plus de <b>' + fcfa(S.seuilMontant) + '</b> (0,5 % du chiffre d’affaires de ' + D0.exercice + ', soit ' + fcfa(D0.ca) + '), par rapport à ' + D0.n1 + '. <span class="rev-pill mute">proposé</span> ' +
+          (S.seuilsChanges ? '<span class="rev-pill warn">changé pour ce dossier</span> ' : '') + '<button type="button" class="rev-lien" data-rev-act="seuils" ' + (droitAssocie() && !S.revue ? '' : 'disabled') + ' data-rev-droit="1">Changer les seuils</button></span></div>';
+        if (U.seuils) h += '<div class="rev-form" data-rev-form><div class="row"><label>Pourcentage<input type="number" min="1" max="100" step="1" data-rev-pct value="' + esc(U.seuils.pct) + '"></label><label>Montant en FCFA<input type="number" min="0" step="1000" data-rev-mt value="' + esc(U.seuils.mt) + '"></label>' + btn('seuils-ok', 'Appliquer', { p: 1, assoc: true }) + btn('seuils-def', 'Remettre les valeurs proposées', { assoc: true }) + btn('annuler', 'Fermer') + '</div><small>Seul un associé change les seuils, pour ce dossier seulement. Le réglage du cabinet reste celui proposé.</small></div>';
+        h += '<div class="rev-tr"><div><small>Comptes qui ont bougé</small><b>' + sg.length + '</b></div><div><small>Déjà expliqués</small><b>' + (sg.length - ne.length) + '</b></div><div><small>À expliquer</small><b>' + ne.length + '</b></div></div>';
+        if (S.revue) h += '<div class="rev-fige"><div class="top"><div>' + IC.lock + ' <b>Revue terminée le ' + jjmmaa(S.revue.le) + ' par ' + esc(S.revue.par) + '</b><small>Elle est figée avec la balance version ' + D0.balance.version + ' (' + esc(D0.balance.source) + ', validée le ' + jjmmaa(D0.balance.valideeLe) + ') : ' + pl(S.revue.n, 'compte expliqué', 'comptes expliqués') + ', seuils ' + S.revue.pct + ' % et ' + fcfa(S.revue.mt) + '. Empreinte <code>' + esc(S.revue.sha.slice(0, 16)) + '…</code></small></div></div></div>';
+
+
+        h += '<div class="rev-list" data-rev-liste>' + sg.map(carteCompte).join('') + '</div>';
+        if (!sg.length) h += '<div class="rev-empty">Aucun compte n’a bougé de plus que les seuils.</div>';
+        h += '<details class="rev-det" data-rev-det="tous"' + (U.ouv.tous ? ' open' : '') + '><summary>Tous les comptes (' + D0.comptes.length + ')</summary><div class="rev-sc"><table class="rev-tbl"><thead><tr><th>Compte</th><th class="n">' + D0.n1 + '</th><th class="n">' + D0.exercice + '</th><th class="n">Écart</th></tr></thead><tbody>';
+        D0.comptes.forEach(function (c) {
+          var v = varia(c), p = pct(c), s = signale(c, S.seuilPct, S.seuilMontant);
+          h += '<tr class="' + (s ? 'sig' : 'mute') + '"><td><span class="cpt">' + esc(c.n) + '</span> ' + esc(c.l) + (s ? ' <span class="rev-pill ' + (S.expl[c.n] ? 'ok' : 'warn') + '">' + (S.expl[c.n] ? 'expliqué' : 'à expliquer') + '</span>' : '') + '</td><td class="n">' + fr(c.N1) + '</td><td class="n">' + fr(c.N) + '</td><td class="n">' + (v > 0 ? '+' : '') + fr(v) + (p == null ? '' : '<small>' + (v > 0 ? '+' : '−') + Math.abs(Math.round(p)) + ' %</small>') + '</td></tr>';
+        });
+        h += '</tbody></table></div></details>';
+        h += '<div class="rev-note">' + IC.info + '<span>Un compte nouveau ou qui a disparu est signalé dès qu’il dépasse le montant, même sans pourcentage.</span></div>';
+        return h;
+      }
+
+      /* ═════ Rendu : les soldes ═════ */
+      function lienPiece(l) {
+        if (!l) return '';
+        if (l.t === 'ajouter') return '<span class="rev-pill warn">' + esc(l.txt) + '</span>';
+        return '<button type="button" class="rev-lien" data-rev-act="lien" data-id="' + esc(JSON.stringify(l)) + '">' + esc(l.txt) + '</button>';
+      }
+      function carteFeuille(f) {
+        var F = S.feu[f.id], s = solde(f), ec = ecart(f), st = STF[F.statut], ouv = !!U.ouvertes[f.id], h = '';
+        var moi = qui(), pasMoi = F.prepPar && F.prepPar !== moi;
+        h += '<div class="rev-card' + (F.statut === 'A_PREPARER' ? ' att' : (F.statut === 'REVUE' ? ' passee' : '')) + '" data-rev-feuille="' + f.id + '"><div class="top"><div><div class="t">' + esc(f.titre) + ' <span class="rev-pill ' + st[1] + '">' + st[0] + '</span></div>' +
+          '<small>' + esc(f.terme) + ' · comptes ' + f.comptes.map(function (c) { return esc(c[0]); }).join(', ') + '</small>' +
+          (F.prepPar ? '<small>Préparée par ' + esc(F.prepPar) + ' le ' + jjmmaa(F.prepLe) + (F.revuPar ? ' · revue par ' + esc(F.revuPar) + ' le ' + jjmmaa(F.revuLe) : '') + '</small>' : '') + '</div>' +
+          '<span class="rev-m">' + fr(s) + '<small>' + (ec === 0 ? 'justifié en entier' : (F.ecartMotif ? 'écart de ' + fr(ec) + ' expliqué' : 'il manque ' + fr(ec))) + '</small></span></div>';
+        if (ouv) {
+          h += '<div class="rev-sc"><table class="rev-tbl"><thead><tr><th>Ce qui justifie le solde</th><th class="n">Montant</th></tr></thead><tbody>';
+          F.elements.forEach(function (e) {
+            h += '<tr><td>' + esc(e.lib) + '<small>' + ({ releve: 'Relevé ou état de rapprochement', rapprochement: 'Relevé ou état de rapprochement', piece: 'Pièce', detail: 'Détail du compte', registre: 'Registre', tableau: 'Tableau' }[e.k] || '') + '</small>' + (e.lien ? ' ' + lienPiece(e.lien) : '') + (e.ajout && F.statut !== 'REVUE' ? ' ' + btn('retirer', 'Retirer', { droit: true, id: f.id + '|' + e.id }) : '') + '</td><td class="n">' + fr(e.m) + '</td></tr>';
+          });
+          h += '<tr class="tot"><td>Total justifié</td><td class="n">' + fr(somEl(F)) + '</td></tr><tr><td>Solde de la balance</td><td class="n">' + fr(s) + '</td></tr><tr class="' + (ec === 0 ? 'tot' : 'neg') + '"><td>' + (ec === 0 ? 'Rien ne manque' : 'Écart à expliquer') + '</td><td class="n">' + fr(ec) + '</td></tr></tbody></table></div>';
+          if (ec !== 0 && F.statut !== 'REVUE') {
+            if (F.ecartMotif) h += '<div class="rev-pr">' + IC.ok + ' <b>' + esc(F.ecartMotif) + '</b> ' + btn('ecart-retirer', 'Changer', { droit: true, id: f.id }) + '</div>';
+            else if (U.ecartFeuille === f.id) {
+              h += '<div class="rev-form" data-rev-form><label>Pourquoi cet écart ?<select data-rev-ecart-motif><option value="">Choisir…</option>' + D0.motifsEcart.map(function (m, i) { return '<option value="' + i + '"' + (U.ecartMotif === i ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') + '</select></label>' +
+                (U.ecartMotif === D0.motifsEcart.length - 1 ? '<label>Votre phrase<input type="text" data-rev-ecart-texte value="' + esc(U.texte) + '"></label>' : '') + '<div class="row">' + btn('ecart-garder', 'Garder ce motif', { p: 1, droit: true, id: f.id, dis: U.ecartMotif == null || (U.ecartMotif === D0.motifsEcart.length - 1 && !(U.texte || '').trim()) }) + btn('annuler', 'Annuler') + '</div></div>';
+            } else h += '<div class="foot">' + btn('ecart-ouvrir', 'Expliquer l’écart', { droit: true, id: f.id }) + btn('ajout-ouvrir', 'Ajouter un élément', { droit: true, id: f.id }) + '</div>';
+          }
+          if (U.ajout === f.id) h += '<div class="rev-form" data-rev-form><div class="row"><label>Ce que c’est<input type="text" data-rev-aj-lib value="' + esc(U.ajLib) + '"></label><label>Montant<input type="number" step="1" data-rev-aj-m value="' + esc(U.ajM) + '"></label>' + btn('ajout-ok', 'Ajouter', { p: 1, droit: true, id: f.id }) + btn('annuler', 'Annuler') + '</div></div>';
+        }
+        h += '<div class="foot">';
+        h += '<button type="button" class="rev-lien" data-rev-act="plier" data-id="' + f.id + '">' + (ouv ? 'Cacher le détail' : 'Voir le détail') + '</button>';
+        if (F.statut === 'A_PREPARER') h += btn('preparer', 'C’est prête à être revue', { p: 1, droit: true, id: f.id, dis: !prete(f), titre: prete(f) ? '' : 'Il manque ' + fr(ec) + ' : expliquez l’écart ou ajoutez un élément.' });
+        if (F.statut === 'PREPAREE') {
+          var peut = pasMoi;
+          h += btn('revoir', 'Tout est bon : valider', { p: peut, droit: true, id: f.id, dis: !peut, titre: peut ? '' : 'Vous l’avez préparée : une autre personne doit la revoir.' }) + btn('renvoyer', 'Renvoyer à reprendre', { droit: true, id: f.id, dis: !peut });
+          if (!peut) h += '<small class="mut">' + IC.lock + ' Vous l’avez préparée : une autre personne doit la revoir.</small>';
+        }
+        if (F.statut === 'REVUE') h += '<small class="mut">' + IC.lock + ' Figée le ' + jjmmaa(F.revuLe) + ' · empreinte <code>' + esc((F.sha || '').slice(0, 12)) + '…</code></small>';
+        return h + '</div></div>';
+      }
+      function vueSoldes() {
+        var h = '<div class="rev-tr"><div><small>Feuilles justifiées</small><b>' + nbRevues() + ' sur ' + D0.feuilles.length + '</b></div><div><small>Montants justifiés</small><b>' + tauxJustif() + ' %</b></div><div><small>Reste à justifier</small><b>' + fr(totalSoldes() - totalRevu()) + '</b></div></div>';
+        h += '<div class="rev-note">' + IC.info + '<span>Une feuille par poste. Les éléments sont déjà là, tirés des archives, du rapprochement, de l’inventaire et du registre. <b>Une feuille se prépare par une personne et se revoit par une autre</b> ; une fois revue, elle est figée.</span></div>';
+        h += '<div class="rev-list" data-rev-liste-f>' + D0.feuilles.map(carteFeuille).join('') + '</div>';
+        h += '<div class="rev-note">' + IC.info + '<span>Pas de feuille pour les provisions (aucun solde) ni pour le résultat : il se justifie par le compte de résultat (' + fcfa(D0.attendu.resultat[0]) + ').</span></div>';
+        h += '<div class="foot">' + btn('reconduire', 'Préparer les feuilles de ' + (D0.exercice + 1) + ' (sans les montants)', { droit: true }) + (S.reconduit ? '<small class="mut">' + IC.ok + ' Les ' + D0.feuilles.length + ' feuilles sont reprises pour ' + (D0.exercice + 1) + ', vides.</small>' : '') + '</div>';
+        return h;
+      }
+
+      /* ═════ Rendu : le travail ═════ */
+      function lienPreuve(p) {
+        if (!p) return '';
+        if (p.t === 'texte') return '<small class="mut">Preuve : ' + esc(p.txt) + '</small>';
+        return '<button type="button" class="rev-lien" data-rev-act="lien" data-id="' + esc(JSON.stringify(p)) + '">Preuve : ' + esc(p.txt) + '</button>';
+      }
+      function vueTravail() {
+        var h = '', cycles = [], i;
+        D0.taches.forEach(function (t) { if (cycles.indexOf(t.cycle) < 0) cycles.push(t.cycle); });
+        var rest = restants().length;
+        h += '<div class="rev-tr"><div><small>Travaux faits</small><b>' + nbFaits() + ' sur ' + D0.taches.length + '</b></div><div><small>À faire</small><b>' + rest + '</b></div><div><small>À finir avant le dépôt</small><b>' + jjmmaa(D0.depot) + '</b></div></div>';
+        h += '<div class="rev-note">' + IC.info + '<span>Les dates se calculent depuis la clôture du ' + jjmmaa(D0.cloture) + ' et les délais du cabinet <span class="rev-pill mute">proposés</span> ; le dépôt de la liasse vient du paquet fiscal du Togo (' + jjmmaa(D0.depot) + '). ' + (jours(D0.depot, D0.auj) > 0 ? 'Cette date est passée de ' + pl(jours(D0.depot, D0.auj), 'jour', 'jours') + ' pour la démonstration (nous sommes le ' + jjmmaa(D0.auj) + ').' : '') + '</span></div>';
+        cycles.forEach(function (cy) {
+          h += '<h4 class="rev-h">' + esc(cy) + '</h4><ol class="rev-ol">';
+          D0.taches.filter(function (t) { return t.cycle === cy; }).forEach(function (t) {
+            var e = etatTache(t), k = e.statut.toLowerCase(), ech = echeance(t), n = D0.taches.indexOf(t) + 1;
+            h += '<li class="rev-et ' + k + '" data-rev-tache="' + t.id + '"><span class="rev-n">' + (e.statut === 'FAIT' ? '✓' : (e.statut === 'SANS_OBJET' ? '–' : n)) + '</span><div><div class="t">' + esc(t.lib) + '</div>' +
+              '<small>' + (e.statut === 'FAIT' ? 'Fait par ' + esc(e.par) + ' le ' + jjmmaa(e.le) : (e.statut === 'SANS_OBJET' ? 'Sans objet : ' + esc(e.motif) + ' (' + esc(e.par) + ', ' + jjmmaa(e.le) + ')' : 'Pour le ' + jjmmaa(ech) + ' · ' + (admin() && !S.fini && !t.auto ? '<select data-rev-resp="' + t.id + '" aria-label="Qui le fait">' + D0.personnes.map(function (p) { return '<option' + (p === respTache(t) ? ' selected' : '') + '>' + esc(p) + '</option>'; }).join('') + '</select>' : 'à faire par ' + esc(respTache(t))) + (ech < D0.auj ? ' · <span class="rev-pill warn">date passée</span>' : ''))) + '</small>' + lienPreuve(t.preuve) + '</div>' +
+              '<div class="rev-et-r"><div class="acts">';
+            if (t.auto) h += '<small class="mut">' + (e.statut === 'FAIT' ? 'Se coche tout seul' : 'Se coche tout seul quand c’est fini') + '</small>';
+            else if (e.statut === 'A_FAIRE') h += btn('fait', 'C’est fait', { p: 1, droit: true, id: t.id }) + btn('sans-objet', 'Sans objet', { droit: true, id: t.id });
+            else h += btn('defaire', 'Défaire', { droit: true, id: t.id });
+            h += '</div></div>';
+            if (U.sansObjet === t.id) h += '<div class="rev-form" style="grid-column:1/-1" data-rev-form><label>Pourquoi n’y a-t-il rien à faire ?<input type="text" data-rev-texte value="' + esc(U.texte) + '"></label><div class="row">' + btn('so-ok', 'Garder ce motif', { p: 1, droit: true, id: t.id, dis: !(U.texte || '').trim() }) + btn('annuler', 'Annuler') + '</div></div>';
+            h += '</li>';
+          });
+          h += '</ol>';
+        });
+        h += '<div class="rev-hero' + (pourTerminer() || S.fini ? ' ok' : '') + '"><div><b>' + (S.fini ? 'Dossier terminé' : (pourTerminer() ? 'Tout est vert' : 'Terminer le dossier')) + '</b><span class="sub">' + (S.fini ? 'Terminé le ' + jjmmaa(S.fini.le) + ' par ' + esc(S.fini.par) + ' · empreinte ' + esc(S.fini.sha.slice(0, 16)) + '…' : (pourTerminer() ? 'Un associé le termine : plus rien ne s’y modifie ensuite.' : 'Il reste ' + pl(rest, 'travail', 'travaux') + (S.revue ? '' : ' et la revue de ce qui a bougé') + '.')) + '</span></div><div class="rev-acts">' + btn('terminer', 'Terminer le dossier', { p: 1, assoc: true, dis: !pourTerminer() || !admin() || S.fini || U.sansDroit, titre: !admin() ? 'Seul un associé termine le dossier.' : '' }) + '</div></div>';
+        return h;
+      }
+
+      /* ═════ Rendu : pour le client ═════ */
+      function vueClient() {
+        var h = '', rep = S.rep;
+        var rpd = D0.grille.questions.filter(function (q) { return rep[q.id] != null; }).length;
+        h += '<div class="rev-tr"><div><small>Questions répondues</small><b>' + rpd + ' sur ' + D0.grille.questions.length + '</b></div><div><small>À corriger chez le client</small><b>' + S.obs.length + '</b></div><div><small>Reprises de ' + D0.n1 + '</small><b>' + S.prec.length + '</b></div></div>';
+        h += '<h4 class="rev-h">Dix questions sur la façon de travailler du client</h4><div class="rev-note">' + IC.info + '<span>Répondez par oui ou non. Quand la réponse n’est pas celle qu’on espère, Prospera écrit la recommandation à votre place. Grille ' + esc(D0.grille.version) + ' <span class="rev-pill mute">' + esc(D0.grille.statut) + '</span>.</span></div><div class="rev-list">';
+        D0.grille.questions.forEach(function (q, i) {
+          var r = rep[q.id], ok = conforme(q, r);
+          h += '<div class="rev-sig" data-rev-q="' + q.id + '"><div><b>' + (i + 1) + '. ' + esc(q.q) + '</b>' + (ok === false ? '<small>' + IC.warn + ' À corriger : ' + esc(q.risque) + '</small>' : '') + '</div><div class="acts">' +
+            (ok === true ? '<span class="rev-pill ok">Bien</span>' : (ok === false ? '<span class="rev-pill warn">À corriger</span>' : '<span class="rev-pill mute">À répondre</span>')) +
+            ['Oui', 'Non'].map(function (v) { return '<button type="button" class="rev-chip" aria-pressed="' + (r === v) + '" data-rev-act="repondre" data-id="' + q.id + '|' + v + '" data-rev-droit="1"' + (droit() ? '' : ' disabled') + '>' + v + '</button>'; }).join('') + '</div></div>';
+        });
+        h += '</div>';
+        h += '<h4 class="rev-h">Ce que le client doit corriger</h4>';
+        var jr = (function () { try { var m = window.__lot8c163 && window.__lot8c163.moteur('kossi'), lev = window.__lot8c163 && window.__lot8c163.etat().levees.kossi; return m ? m.filter(function (a) { return !lev[a.key]; }).length : 0; } catch (x) { return 0; } })();
+        if (jr && !S.jrPris) h += '<div class="rev-note">' + IC.info + '<span>Le journal tenu en cours d’année a ' + pl(jr, 'point', 'points') + ' à regarder (onglet « Anomalies et export » de l’Atelier). ' + btn('reprendre-journal', 'En faire des recommandations', { droit: true }) + '</span></div>';
+        if (!S.obs.length) h += '<div class="rev-empty">Rien à corriger pour l’instant.</div>';
+        S.obs.forEach(function (o) {
+          h += '<div class="rev-card att" data-rev-obs="' + esc(o.id) + '"><div class="top"><div><div class="t">' + esc(o.constat) + '</div><small>Ce que cela risque : ' + esc(o.risque) + '</small></div><span class="rev-pill warn">' + ({ OUVERTE: 'Ouverte', TRAITEE: 'Corrigée' }[o.statut] || 'Ouverte') + '</span></div>';
+          if (U.editObs === o.id) h += '<div class="rev-form" data-rev-form><label>Ce que nous recommandons<textarea rows="2" data-rev-reco>' + esc(U.texte) + '</textarea></label><label>Pour le<input type="date" data-rev-ech value="' + esc(U.ech) + '"></label><div class="row">' + btn('obs-ok', 'Garder', { p: 1, droit: true, id: o.id, dis: !(U.texte || '').trim() }) + btn('annuler', 'Annuler') + '</div></div>';
+          else h += '<div class="rev-pr"><b>Nous recommandons :</b> ' + esc(o.reco) + '<br><small>Chez le client : ' + esc(o.resp) + ' · pour le ' + jjmmaa(o.ech) + '</small></div><div class="foot">' + btn('obs-edit', 'Changer', { droit: true, id: o.id }) + '</div>';
+          h += '</div>';
+        });
+        h += '<h4 class="rev-h">Ce qui avait été recommandé en ' + D0.n1 + '</h4><div class="rev-list">';
+        S.prec.forEach(function (p) {
+          h += '<div class="rev-sig" data-rev-prec="' + p.id + '"><div><b>' + esc(p.constat) + '</b><small>' + esc(p.verifTxt) + ' (vérifié le ' + jjmmaa(p.verifLe) + ')</small></div><div class="acts"><span class="rev-pill ' + (p.statut === 'VERIFIEE' ? 'ok' : 'warn') + '">' + (p.statut === 'VERIFIEE' ? 'Corrigé' : 'Toujours à corriger') + '</span>' + btn('prec-bascule', p.statut === 'VERIFIEE' ? 'Pas corrigé' : 'Corrigé', { assoc: true, id: p.id }) + '</div></div>';
+        });
+        h += '</div>';
+        h += '<h4 class="rev-h">La lettre au client</h4>';
+        if (S.lettre) {
+          var vi = lettreVieille();
+          h += '<div class="rev-fige' + (vi ? ' vieille' : '') + '"><div class="top"><div>' + (vi ? IC.warn : IC.lock) + ' <b>Lettre n° ' + S.lettre.v + ' · ' + jjmmaa(S.lettre.le) + ' · ' + esc(S.lettre.par) + '</b><small>' + pl(S.lettre.nbObs, 'recommandation', 'recommandations') + ' · empreinte <code>' + esc(S.lettre.sha.slice(0, 16)) + '…</code> ' + (vi ? '· <b>elle n’est plus à jour : refaites-la.</b>' : '· figée') + '</small></div></div></div>';
+        }
+        h += '<div class="rev-acts">' + btn('lettre', S.lettre ? 'Refaire la lettre' : 'Faire la lettre', { p: !S.lettre || lettreVieille(), assoc: true, titre: !admin() ? 'Seul un associé remet la lettre.' : '' }) + btn('lettre-dl', 'Télécharger la lettre', { dis: !S.lettre }) + btn('lettre-arc', 'La ranger aux archives du client', { dis: true, titre: 'Pas encore possible : le rangement aux archives n’est pas livré.' }) + '</div>';
+        h += '<small class="mut">La lettre se télécharge en texte ; le PDF figé et son rangement aux archives viennent à la livraison.</small>';
+        return h;
+      }
+
+      /* ═════ Rendu : l’ensemble ═════ */
+      function rend() {
+        if (!S) return;
+        pastille();
+        if (!S.ouvert) { root.innerHTML = '<div class="rev-head"><div><h3>Révision du dossier</h3></div></div><div class="rev-empty"><p style="margin:0 0 0.6rem">Le dossier de révision n’est pas encore ouvert pour votre cabinet.</p><button type="button" class="btn btn-primary btn-sm" data-rev-act="demander">Demander l’ouverture</button></div>'; return; }
+        var nom = nomOuvert();
+        if (nom && nom !== NOM_DOSSIER) { root.innerHTML = '<div class="rev-head"><div><h3>Révision du dossier</h3><p>' + esc(nom) + '</p></div></div><div class="rev-empty"><p style="margin:0 0 0.6rem">Ce client n’a pas encore de dossier de révision pour ' + D0.exercice + '.</p><button type="button" class="btn btn-primary btn-sm" data-rev-act="creer">Préparer le dossier de révision</button></div>'; return; }
+        var h = '<div class="rev-head"><div><h3>Révision du dossier</h3><p>' + esc(NOM_DOSSIER) + ' · exercice ' + D0.exercice + ' clos le ' + jjmmaa(D0.cloture) + ' · balance version ' + D0.balance.version + ' (' + esc(D0.balance.source) + ', validée le ' + jjmmaa(D0.balance.valideeLe) + '), comparée à ' + (D0.n1) + '.</p></div><div class="rev-who">' + (S.fini ? '<span class="rev-pill ok">' + IC.lock + ' terminé</span>' : '') + (U.sansDroit ? '<span class="rev-pill mute">lecture seule</span>' : '') + '</div></div>';
+        if (U.msg) h += '<div class="rev-note" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
+        if (U.sansDroit) h += '<div class="rev-note warn">' + IC.lock + '<span>' + PHRASE_PRET + ' Les gestes sont grisés.</span></div>';
+        h += hero() + chips();
+        h += U.vue === 'revue' ? vueRevue() : (U.vue === 'soldes' ? vueSoldes() : (U.vue === 'travail' ? vueTravail() : vueClient()));
+        h += '<details class="rev-det" data-rev-det="histo"' + (U.ouv.histo ? ' open' : '') + '><summary>Ce qui a été fait dans ce dossier (' + S.histo.length + ')</summary><div style="padding:0.2rem 0.85rem 0.7rem;font-size:0.8rem">' + (S.histo.length ? S.histo.slice(-8).reverse().map(function (x) { return '<div>' + jjmmaa(x.le) + ' · ' + esc(x.par) + ' · ' + esc(x.texte) + '</div>'; }).join('') : '<span class="mut">Rien pour l’instant.</span>') + '</div></details>';
+        root.innerHTML = h;
+        if (U.scroll) { var cb = root.querySelector('[data-rev-cpt="' + U.scroll + '"]'); U.scroll = null; try { if (cb && cb.scrollIntoView) cb.scrollIntoView({ block: 'nearest' }); } catch (x2) { /* défilement refusé : sans conséquence */ } }
+      }
+
+      /* ═════ Les gestes ═════ */
+      function versAtelier(tab) { var n = document.querySelector('.nav-item[data-page="atelier"]'); if (n) n.click(); var t = document.querySelector('.atl-tab[data-atl-tab="' + tab + '"]'); if (t) t.click(); }
+      function versDossier(tab) { var t = document.querySelector('[data-dc-tab="' + tab + '"]'); if (t) t.click(); }
+      function terminerRevue() {
+        var sg = signales(); if (nexpl().length || S.revue) return;
+        S.revue = { le: D0.auj, par: qui(), n: sg.length, pct: S.seuilPct, mt: S.seuilMontant, balance: empreinteBalance(), sha: sha256(JSON.stringify([empreinteBalance(), S.seuilPct, S.seuilMontant, sg.map(function (c) { return [c.n, S.expl[c.n].motif]; })])) };
+        histo('REVUE_TERMINEE', 'revue', 'Revue de ce qui a bougé terminée : ' + pl(sg.length, 'compte expliqué', 'comptes expliqués'));
+        U.msg = 'La revue est terminée et figée avec la balance version ' + D0.balance.version + '.';
+        notify('success', 'Revue terminée', 'Elle est figée avec cette version de la balance.');
+      }
+      function agir(a, id) {
+        var c, f, F, t, x;
+        if (a === 'demander') { notify('success', 'Demande envoyée', 'Money Vibes ouvrira le dossier de révision pour votre cabinet.'); return; }
+        if (a === 'creer') { notify('success', 'Dossier préparé', 'Il sera construit à partir de la dernière balance validée de ce client (maquette : seul Ets Kossi Distribution est détaillé).'); return; }
+        if (a === 'lien') { var l = JSON.parse(id); if (l.t === 'tab') versAtelier(l.tab); else if (l.t === 'arc') versDossier('archives'); else if (l.t === 'dossier') versDossier(l.tab); else if (l.t === 'vue') { U.vue = l.vue; } rend(); return; }
+        if (a === 'voir-travail') { U.vue = 'travail'; var r1 = restants()[0]; U.scrollT = r1 ? r1.id : null; }
+        else if (a === 'plier') { U.ouvertes[id] = !U.ouvertes[id]; }
+        else if (a === 'annuler') { U.ecrire = null; U.texte = ''; U.seuils = null; U.ecartFeuille = null; U.ecartMotif = null; U.ajout = null; U.sansObjet = null; U.editObs = null; }
+        else if (a === 'premier') { var n1 = nexpl()[0]; if (n1) { U.vue = 'revue'; U.scroll = n1.n; } }
+        else if (a === 'ouvrir-feuille') { U.vue = 'soldes'; U.ouvertes[id] = true; U.scrollF = id; }
+        else if (a === 'lettre-dl') { if (!S.lettre) return; telecharger('lettre-recommandations-' + D0.exercice + '-ets-kossi.txt', S.lettre.texte); notify('success', 'Lettre téléchargée', 'En texte ; le PDF figé vient à la livraison.'); return; }
+        else if (!droit()) return;
+        else if (a === 'garder') { c = ligne(id); if (!c || S.revue || S.expl[id]) return; S.expl[id] = { motif: c.sugg, par: qui(), le: D0.auj, h: 1 }; histo('EXPLICATION_GARDEE', id, 'Compte ' + id + ' expliqué : ' + c.sugg); U.msg = 'C’est noté pour le compte ' + id + ' (' + lib(id) + '). L’explication est gardée.'; }
+        else if (a === 'autre') { if (S.revue) return; U.ecrire = id; U.texte = ''; }
+        else if (a === 'garder-texte') { var tx = (U.texte || '').trim(); if (!tx || S.revue) return; S.expl[id] = { motif: tx, par: qui(), le: D0.auj, h: 1 }; histo('EXPLICATION_GARDEE', id, 'Compte ' + id + ' expliqué : ' + tx); U.ecrire = null; U.texte = ''; U.msg = 'C’est noté pour le compte ' + id + '.'; }
+        else if (a === 'changer-expl') { if (S.revue) return; delete S.expl[id]; U.msg = 'Le compte ' + id + ' est de nouveau à expliquer.'; }
+        else if (a === 'garder-tout') { if (S.revue) return; var l1 = nexpl(); l1.forEach(function (z) { S.expl[z.n] = { motif: z.sugg, par: qui(), le: D0.auj, h: 1 }; histo('EXPLICATION_GARDEE', z.n, 'Compte ' + z.n + ' expliqué : ' + z.sugg); }); U.msg = pl(l1.length, 'explication gardée', 'explications gardées') + '. Relisez-les si besoin, puis terminez la revue.'; }
+        else if (a === 'terminer-revue') { terminerRevue(); }
+        else if (a === 'seuils') { if (S.revue || !admin()) return; U.seuils = { pct: S.seuilPct, mt: S.seuilMontant }; }
+        else if (a === 'seuils-ok') {
+          if (!admin() || S.revue) return; var p = +U.seuils.pct, m = +U.seuils.mt; if (!(p >= 1 && p <= 100 && m >= 0 && Math.floor(m) === m)) { U.msg = 'Le pourcentage va de 1 à 100 et le montant est un nombre entier de francs.'; rend(); return; }
+          S.seuilPct = p; S.seuilMontant = m; S.seuilsChanges = !(p === D0.seuilPct && m === D0.seuilMontant); histo('SEUILS_CHANGES', 'revue', 'Seuils de ce dossier : ' + p + ' % et ' + fcfa(m)); U.seuils = null; U.msg = 'Seuils changés pour ce dossier : ' + pl(signales().length, 'compte est signalé', 'comptes sont signalés') + '.';
+        }
+        else if (a === 'seuils-def') { if (!admin() || S.revue) return; S.seuilPct = D0.seuilPct; S.seuilMontant = D0.seuilMontant; S.seuilsChanges = false; U.seuils = null; U.msg = 'Les seuils proposés sont remis.'; }
+        else if (a === 'ecart-ouvrir') { U.ecartFeuille = id; U.ecartMotif = null; U.texte = ''; U.ouvertes[id] = true; }
+        else if (a === 'ecart-garder') {
+          F = S.feu[id]; if (F.statut === 'REVUE' || U.ecartMotif == null) return; var ms = D0.motifsEcart, mot = U.ecartMotif === ms.length - 1 ? (U.texte || '').trim() : ms[U.ecartMotif]; if (!mot) return;
+          F.ecartMotif = mot; F.touche = true; histo('ECART_EXPLIQUE', id, 'Écart de la feuille « ' + feuille(id).titre + ' » : ' + mot); U.ecartFeuille = null; U.ecartMotif = null; U.texte = '';
+        }
+        else if (a === 'ecart-retirer') { F = S.feu[id]; if (F.statut === 'REVUE') return; F.ecartMotif = null; F.touche = true; }
+        else if (a === 'ajout-ouvrir') { U.ajout = id; U.ajLib = ''; U.ajM = ''; U.ouvertes[id] = true; }
+        else if (a === 'ajout-ok') {
+          F = S.feu[id]; var mm = +U.ajM; if (F.statut === 'REVUE' || !(U.ajLib || '').trim() || !isFinite(mm) || U.ajM === '' || Math.floor(mm) !== mm) { U.msg = 'Dites ce que c’est, avec un montant entier en francs.'; rend(); return; }
+          F.elements.push({ id: id + 'x' + (++S.seq), k: 'tableau', lib: U.ajLib.trim(), m: mm, lien: null, ajout: 1 }); F.touche = true; U.ajout = null; U.msg = 'Élément ajouté à la feuille.';
+        }
+        else if (a === 'retirer') { var pp = id.split('|'); F = S.feu[pp[0]]; if (F.statut === 'REVUE') return; F.elements = F.elements.filter(function (e) { return e.id !== pp[1]; }); F.touche = true; }
+        else if (a === 'preparer') { f = feuille(id); F = S.feu[id]; if (!prete(f) || F.statut !== 'A_PREPARER') return; F.statut = 'PREPAREE'; F.prepPar = qui(); F.prepLe = D0.auj; F.touche = true; histo('FEUILLE_PREPAREE', id, 'Feuille « ' + f.titre + ' » prête à être revue'); U.msg = 'La feuille « ' + f.titre + ' » est prête : une autre personne doit la revoir.'; }
+        else if (a === 'revoir') {
+          f = feuille(id); F = S.feu[id]; if (F.statut !== 'PREPAREE') return;
+          if (F.prepPar === qui()) { U.msg = 'Vous avez préparé cette feuille : une autre personne doit la revoir.'; rend(); return; }
+          F.statut = 'REVUE'; F.revuPar = qui(); F.revuLe = D0.auj; F.sha = shaFeuille(f, F); F.touche = true; histo('FEUILLE_REVUE', id, 'Feuille « ' + f.titre + ' » revue et figée'); U.msg = 'La feuille « ' + f.titre + ' » est justifiée et figée.';
+        }
+        else if (a === 'renvoyer') { f = feuille(id); F = S.feu[id]; if (F.statut !== 'PREPAREE' || F.prepPar === qui()) return; F.statut = 'A_PREPARER'; F.touche = true; histo('FEUILLE_RENVOYEE', id, 'Feuille « ' + f.titre + ' » renvoyée à reprendre'); U.msg = 'La feuille est renvoyée à la personne qui l’a préparée.'; }
+        else if (a === 'reconduire') { S.reconduit = true; histo('FEUILLES_RECONDUITES', 'feuilles', 'Feuilles ' + (D0.exercice + 1) + ' préparées, sans les montants'); notify('success', 'Feuilles reprises', 'La structure se reprend, pas les montants.'); }
+        else if (a === 'fait') { t = tache(id); S.tac[id] = Object.assign(S.tac[id], { statut: 'FAIT', par: qui(), le: D0.auj, motif: null }); histo('TACHE_FAITE', id, 'Fait : ' + t.lib); }
+        else if (a === 'sans-objet') { U.sansObjet = id; U.texte = ''; }
+        else if (a === 'so-ok') { t = tache(id); var mo = (U.texte || '').trim(); if (!mo) return; S.tac[id] = Object.assign(S.tac[id], { statut: 'SANS_OBJET', par: qui(), le: D0.auj, motif: mo }); histo('TACHE_SANS_OBJET', id, 'Sans objet : ' + t.lib + ' (' + mo + ')'); U.sansObjet = null; U.texte = ''; }
+        else if (a === 'defaire') { t = tache(id); S.tac[id] = Object.assign(S.tac[id], { statut: 'A_FAIRE', par: null, le: null, motif: null }); histo('TACHE_DEFAITE', id, 'À refaire : ' + t.lib); }
+        else if (a === 'repondre') {
+          var q2 = id.split('|'); var qq = question(q2[0]); if (!qq) return; S.rep[qq.id] = q2[1]; synchroObs(); histo('REPONSE', qq.id, qq.q + ' → ' + q2[1]);
+        }
+        else if (a === 'reprendre-journal') {
+          try {
+            var m3 = window.__lot8c163.moteur('kossi'), lev3 = window.__lot8c163.etat().levees.kossi;
+            var PH = {
+              FACTURE_EN_DOUBLE: ['Une facture d’un fournisseur est inscrite deux fois.', 'Une dépense comptée deux fois fausse le résultat.', 'Vérifier chaque facture avant de l’inscrire.'],
+              SANS_PIECE: ['Des dépenses n’ont aucune pièce.', 'Une dépense sans pièce peut être refusée en cas de contrôle.', 'Demander un reçu pour toute dépense et le ranger avec le journal de caisse.'],
+              ATTENTE_ANCIEN: ['Une somme attend depuis longtemps au compte d’attente.', 'Une somme non classée fausse les comptes de tiers.', 'Identifier le client et classer la somme.']
+            };
+            m3.filter(function (z) { return !lev3[z.key]; }).forEach(function (z) {
+              var ph = PH[z.regle] || ['Un point du journal reste à regarder.', 'Une erreur peut se cacher dans le journal.', 'Regarder ce point avec le client.'];
+              if (!S.obs.some(function (o) { return o.id === 'o-j-' + z.regle; })) S.obs.push({ id: 'o-j-' + z.regle, src: 'journal', constat: ph[0], risque: ph[1], reco: ph[2], resp: D0.client.gerant, ech: plus(D0.auj, 60), statut: 'OUVERTE' });
+            });
+            S.jrPris = true; U.msg = 'Les points du journal sont devenus des recommandations.';
+          } catch (x3) { U.msg = 'Le journal n’est pas disponible.'; }
+        }
+        else if (a === 'obs-edit') { x = S.obs.filter(function (o) { return o.id === id; })[0]; if (!x) return; U.editObs = id; U.texte = x.reco; U.ech = x.ech; }
+        else if (a === 'obs-ok') { x = S.obs.filter(function (o) { return o.id === id; })[0]; if (!x || !(U.texte || '').trim()) return; x.reco = U.texte.trim(); if (U.ech) x.ech = U.ech; U.editObs = null; U.texte = ''; histo('RECOMMANDATION_CHANGEE', id, 'Recommandation changée'); }
+        else if (a === 'prec-bascule') { if (!admin()) return; x = S.prec.filter(function (p) { return p.id === id; })[0]; x.statut = x.statut === 'VERIFIEE' ? 'OUVERTE' : 'VERIFIEE'; x.verifTxt = x.statut === 'VERIFIEE' ? 'Corrigé.' : 'Pas corrigé.'; x.verifLe = D0.auj; }
+        else if (a === 'lettre') {
+          if (!admin()) return; var tl = texteLettre(); S.lettre = { v: (S.lettre ? S.lettre.v : 0) + 1, sha: sha256(tl), le: D0.auj, par: qui(), nbObs: S.obs.length, texte: tl };
+          histo('LETTRE_GENEREE', 'lettre', 'Lettre de recommandations n° ' + S.lettre.v + ' faite (' + pl(S.obs.length, 'recommandation', 'recommandations') + ')'); U.msg = 'La lettre est faite et figée. Téléchargez-la pour la remettre au client.'; notify('success', 'Lettre faite', 'Empreinte et version gardées.');
+        }
+        else if (a === 'terminer') {
+          if (!admin() || !pourTerminer()) return;
+          S.fini = { le: D0.auj, par: qui(), sha: sha256(JSON.stringify([S.revue.sha, D0.feuilles.map(function (z) { return S.feu[z.id].sha; }), S.lettre && S.lettre.sha, D0.taches.map(function (z) { return etatTache(z).statut; })])) };
+          histo('DOSSIER_TERMINE', 'dossier', 'Dossier de révision terminé'); U.vue = 'travail'; U.msg = 'Le dossier de révision est terminé. Plus rien ne s’y modifie.'; notify('success', 'Dossier terminé', 'La revue, les feuilles, le programme et la lettre sont figés.');
+        }
+        synchroObs();
+        rend();
+        if (U.scrollF) { var cf = root.querySelector('[data-rev-feuille="' + U.scrollF + '"]'); U.scrollF = null; try { if (cf && cf.scrollIntoView) cf.scrollIntoView({ block: 'nearest' }); } catch (x4) { /* sans conséquence */ } }
+        if (U.scrollT) { var ct = root.querySelector('[data-rev-tache="' + U.scrollT + '"]'); U.scrollT = null; try { if (ct && ct.scrollIntoView) ct.scrollIntoView({ block: 'nearest' }); } catch (x5) { /* sans conséquence */ } }
+      }
+      function telecharger(nom, txt) {
+        try { var b = new Blob([txt], { type: 'text/plain;charset=utf-8' }), u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = nom; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(u); }, 500); } catch (x) { /* téléchargement refusé : sans conséquence */ }
+      }
+      root.addEventListener('click', function (ev) {
+        var v = ev.target.closest('[data-rev-vue]'), b = ev.target.closest('[data-rev-act]');
+        if (v) { U.vue = v.dataset.revVue; U.msg = null; return rend(); }
+        if (b && !b.disabled) { U.msg = (b.dataset.revAct === 'lien' || b.dataset.revAct === 'plier') ? U.msg : null; agir(b.dataset.revAct, b.dataset.id); }
+      });
+      root.addEventListener('toggle', function (ev) { var d = ev.target; if (d.getAttribute && d.hasAttribute('data-rev-det')) U.ouv[d.getAttribute('data-rev-det')] = d.open; }, true);
+      root.addEventListener('change', function (ev) {
+        var t = ev.target; if (!t.matches) return;
+        if (t.matches('[data-rev-ecart-motif]')) { U.ecartMotif = t.value === '' ? null : +t.value; return rend(); }
+        if (t.matches('[data-rev-resp]')) { if (admin() && droit()) { S.tac[t.dataset.revResp].resp = t.value; histo('RESPONSABLE_CHANGE', t.dataset.revResp, 'Responsable changé : ' + t.value); } return rend(); }
+      });
+      root.addEventListener('input', function (ev) {
+        var t = ev.target; if (!t.matches) return;
+        if (t.matches('[data-rev-texte], [data-rev-ecart-texte], [data-rev-reco]')) { U.texte = t.value; var f = t.closest('[data-rev-form]'), bg = f && f.querySelector('[data-rev-act]:not([data-rev-act="annuler"])'); if (bg) bg.disabled = !droit() || !(U.texte || '').trim(); }
+        else if (t.matches('[data-rev-ech]')) { U.ech = t.value; }
+        else if (t.matches('[data-rev-pct]')) { U.seuils.pct = t.value; }
+        else if (t.matches('[data-rev-mt]')) { U.seuils.mt = t.value; }
+        else if (t.matches('[data-rev-aj-lib]')) { U.ajLib = t.value; }
+        else if (t.matches('[data-rev-aj-m]')) { U.ajM = t.value; }
+      });
+      var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(rend, 0); });
+      document.addEventListener('click', function (ev) { var t = ev.target.closest && ev.target.closest('.dc-card[data-dc-go="open"], .nav-item[data-page], [data-dc-tab], [data-pai-bench], [data-rev-bench]'); if (t && S) setTimeout(rend, 0); });
+
+      function remettre() {
+        var feu = {}, tac = {}, rep = {};
+        D0.feuilles.forEach(function (f) { feu[f.id] = { elements: cp(f.elements), statut: f.statut, prepPar: f.prepPar, prepLe: f.prepLe, revuPar: f.revuPar, revuLe: f.revuLe, ecartMotif: f.ecartMotif || null, sha: null, touche: false }; });
+        D0.taches.forEach(function (t) { tac[t.id] = { statut: t.statut, par: t.par, le: t.le, motif: t.motif, resp: null }; });
+        D0.grille.questions.forEach(function (q) { rep[q.id] = D0.grille.reponses[q.id]; });
+        S = { ouvert: true, seuilPct: D0.seuilPct, seuilMontant: D0.seuilMontant, seuilsChanges: false, expl: cp(D0.expliquesAuDepart), revue: null, feu: feu, tac: tac, rep: rep, obs: [], prec: cp(D0.precedentes), lettre: null, fini: null, histo: [], seq: 0, reconduit: false, jrPris: false };
+        D0.feuilles.forEach(function (f) { if (feu[f.id].statut === 'REVUE') feu[f.id].sha = shaFeuille(f, feu[f.id]); });
+        U = { vue: 'revue', ouv: {}, ouvertes: {}, msg: null, sansDroit: false, texte: '', ecrire: null, seuils: null, ecartFeuille: null, ecartMotif: null, ajout: null, ajLib: '', ajM: '', sansObjet: null, editObs: null, ech: '', scroll: null };
+        synchroObs();
+        U.vue = etape().vue;
+        rend();
+      }
+
+      /* ═════ Contrôles exposés : window.__lot8c164.verifier() rend [] si tout tient ═════ */
+      function verifier() {
+        var bad = [];
+        function eq(a, b, m) { if (a !== b) bad.push(m + ' : ' + a + ' ≠ ' + b); }
+        if (!S) return ['l’écran n’est pas prêt'];
+        var A = D0.attendu, deb = 0, cre = 0, d1 = 0, c1 = 0, rg = D0.comptes;
+        rg.forEach(function (c) { var sg = c.s === 'D' ? 1 : -1; if (sg * c.N > 0) deb += Math.abs(c.N); else cre += Math.abs(c.N); if (sg * c.N1 > 0) d1 += Math.abs(c.N1); else c1 += Math.abs(c.N1); });
+        eq(deb, cre, 'la balance ' + D0.exercice + ' n’est pas équilibrée'); eq(d1, c1, 'la balance ' + D0.n1 + ' n’est pas équilibrée'); eq(deb, A.debit, 'total de la balance');
+        eq(empreinteBalance(), A.empreinteBalance, 'empreinte de la balance');
+        eq(signales(D0.seuilPct, D0.seuilMontant).map(function (c) { return c.n; }).sort().join(','), A.signales.join(','), 'comptes signalés aux seuils proposés');
+        eq(signales(10, 40000).map(function (c) { return c.n; }).sort().join(','), A.signalesSeuilsLarges.join(','), 'comptes signalés aux seuils larges');
+        eq(signales(30, 200000).map(function (c) { return c.n; }).sort().join(','), A.signalesSeuilsSerres.join(','), 'comptes signalés aux seuils serrés');
+        if (!S.seuilsChanges) eq(D0.seuilMontant, Math.round(D0.ca * D0.seuilCaPct / 100), 'seuil en montant = 0,5 % du chiffre d’affaires');
+        /* le cas limite et les cas négatifs de l'AC-2, AC-3 */
+        if (signale(ligne('2813'), 15, 80000)) bad.push('le compte exactement au seuil en montant est signalé');
+        if (!signale(ligne('82'), 15, 80000) || !signale(ligne('56'), 15, 80000)) bad.push('un compte nouveau ou disparu au-delà du seuil n’est pas signalé');
+        if (signale(ligne('81'), 15, 80000)) bad.push('un compte nouveau sous le seuil en montant est signalé');
+        /* revue */
+        var sg = signales();
+        sg.forEach(function (c) { var E = S.expl[c.n]; if (E && !(E.motif || '').trim()) bad.push('compte ' + c.n + ' : explication vide'); if (E && E.h && !S.histo.some(function (h) { return h.acte === 'EXPLICATION_GARDEE' && h.objet === c.n && h.texte.indexOf(E.motif) >= 0; })) bad.push('compte ' + c.n + ' : l’explication n’est pas à l’historique'); });
+        if (!S.seuilsChanges && !S.revue && D0.attendu.aExpliquer.length) { /* départ */ }
+        if (S.revue) {
+          if (sg.some(function (c) { return !S.expl[c.n]; })) bad.push('revue terminée avec un compte sans explication');
+          eq(S.revue.balance, empreinteBalance(), 'la revue n’est plus figée avec la balance');
+        }
+        /* feuilles */
+        D0.feuilles.forEach(function (f) {
+          var F = S.feu[f.id], s = solde(f);
+          eq(s, A.soldesFeuilles[f.id], 'solde de la feuille ' + f.id);
+          if (!F.touche) eq(ecart(f), f.id === 'att' ? 10000 : 0, 'écart de départ de la feuille ' + f.id);
+          if (F.statut === 'PREPAREE' || F.statut === 'REVUE') { if (ecart(f) !== 0 && !F.ecartMotif) bad.push('feuille ' + f.id + ' prête avec un écart non expliqué'); if (!F.prepPar) bad.push('feuille ' + f.id + ' sans préparateur'); }
+          if (F.statut === 'REVUE') {
+            if (!F.revuPar || F.revuPar === F.prepPar) bad.push('feuille ' + f.id + ' revue par son préparateur');
+            if (F.sha !== shaFeuille(f, F)) bad.push('feuille ' + f.id + ' : l’empreinte ne se recalcule pas');
+            if (!F.touche && A.empreintesFeuilles[f.id] && F.sha !== A.empreintesFeuilles[f.id]) bad.push('feuille ' + f.id + ' : l’empreinte n’est pas celle du générateur');
+          }
+        });
+        eq(D0.feuilles.reduce(function (t, f) { return t + solde(f); }, 0), A.totalSoldes, 'total des soldes des feuilles');
+        if (!D0.feuilles.some(function (f) { return S.feu[f.id].touche; })) eq(totalRevu(), A.revu, 'montants justifiés au départ');
+        /* programme */
+        D0.taches.forEach(function (t) {
+          eq(echeance(t), D0.echeances[t.id], 'échéance de ' + t.id);
+          var e = etatTache(t);
+          if (e.statut === 'SANS_OBJET' && !(e.motif || '').trim()) bad.push('tâche ' + t.id + ' sans objet sans motif');
+          if (e.statut !== 'A_FAIRE' && (!e.par || !e.le)) bad.push('tâche ' + t.id + ' faite sans nom ni date');
+          if (echeance(t) >= D0.depot) bad.push('tâche ' + t.id + ' : échéance après le dépôt');
+        });
+        eq(D0.depot, D0.exercice + 1 + '-04-30', 'date de dépôt lue au paquet fiscal');
+        if (S.fini && restants().length) bad.push('dossier terminé alors qu’il reste des travaux');
+        if (S.fini && !S.revue) bad.push('dossier terminé sans revue');
+        if (S.fini && S.feu && D0.feuilles.some(function (f) { return S.feu[f.id].statut !== 'REVUE'; })) bad.push('dossier terminé avec une feuille non revue');
+        /* contrôle interne */
+        var q1 = question('q1'); if (conforme(q1, 'Oui') !== false || conforme(q1, 'Non') !== true) bad.push('la question « la même personne saisit et paie » n’a pas la bonne réponse attendue');
+        D0.grille.questions.forEach(function (q) {
+          var nc = conforme(q, S.rep[q.id]) === false, o = S.obs.filter(function (x) { return x.src === q.id; }).length;
+          if (nc && o !== 1) bad.push('question ' + q.id + ' non conforme sans recommandation'); if (!nc && o) bad.push('question ' + q.id + ' conforme avec une recommandation');
+        });
+        eq(D0.grille.questions.filter(function (q) { return conforme(q, D0.grille.reponses[q.id]) === false; }).map(function (q) { return q.id; }).join(','), A.nonConformes.join(','), 'questions non conformes au départ');
+        if (S.lettre) { if (S.lettre.sha !== sha256(S.lettre.texte)) bad.push('la lettre ne se recalcule pas'); if (S.lettre.nbObs > 0 && S.lettre.texte.indexOf(S.obs[0] ? S.obs[0].reco : '') < 0 && !lettreVieille()) bad.push('la lettre ne reprend pas les recommandations'); }
+        /* écran */
+        var txt = root.textContent || '';
+        if (/\b[A-Z]{2,}_[A-Z_]{2,}\b/.test(txt)) bad.push('écran : un code technique est visible (' + (txt.match(/\b[A-Z]{2,}_[A-Z_]{2,}\b/) || [''])[0] + ')');
+        var onglet = document.querySelector('[data-dc-tabpanel="revision"]');
+        if (S.ouvert && nomOuvert() === NOM_DOSSIER) {
+          if (U.vue === 'revue') eq(root.querySelectorAll('[data-rev-cpt]').length, sg.length, 'écran : une carte par compte signalé');
+          if (U.vue === 'soldes') eq(root.querySelectorAll('[data-rev-feuille]').length, D0.feuilles.length, 'écran : une carte par feuille');
+          if (U.vue === 'travail') eq(root.querySelectorAll('[data-rev-tache]').length, D0.taches.length, 'écran : une ligne par travail');
+          if (U.vue === 'client') eq(root.querySelectorAll('[data-rev-q]').length, D0.grille.questions.length, 'écran : une ligne par question');
+          if (U.sansDroit || S.fini) [].forEach.call(root.querySelectorAll('[data-rev-droit="1"]'), function (b) { if (!b.disabled) bad.push('écran : un geste reste actif ' + (S.fini ? 'dossier terminé' : 'sans le droit') + ' : ' + (b.getAttribute('data-rev-act') || '')); });
+          if (!admin()) [].forEach.call(root.querySelectorAll('[data-rev-act="terminer"], [data-rev-act="lettre"], [data-rev-act="seuils"], [data-rev-act="seuils-ok"], [data-rev-act="prec-bascule"]'), function (b) { if (!b.disabled) bad.push('écran : un collaborateur peut faire un geste d’associé : ' + b.getAttribute('data-rev-act')); });
+          [].forEach.call(root.querySelectorAll('[data-rev-feuille]'), function (c) { var F = S.feu[c.getAttribute('data-rev-feuille')]; var b = c.querySelector('[data-rev-act="revoir"]'); if (b && F.prepPar === qui() && !b.disabled) bad.push('écran : on peut revoir sa propre feuille'); });
+        }
+        ['__lot8c159', '__lot8c160', '__lot8c161', '__lot8c162', '__lot8c163'].forEach(function (n) { try { var v2 = window[n] && window[n].verifier(); if (v2 && v2.length) bad.push(n.replace('__lot8c', 'FE-') + ' ne tient plus : ' + v2[0]); } catch (x2) { /* l'écran voisin n'est pas là */ } });
+        return bad;
+      }
+      function allerDossier(nom) {
+        var nav = document.querySelector('.nav-item[data-page="dossiers"]'); if (nav) nav.click();
+        var cartes = document.querySelectorAll('.dc-card[data-dc-go="open"]'), i;
+        for (i = 0; i < cartes.length; i++) { var t = cartes[i].querySelector('h3'); if (t && t.textContent.trim() === nom) { cartes[i].click(); break; } }
+        var tab = document.querySelector('[data-dc-tab="revision"]'); if (tab) tab.click();
+      }
+      function banc(k) {
+        var r;
+        if (k === 'neuf') { remettre(); }
+        else {
+          if (!S.ouvert && k !== 'ferme') S.ouvert = true;
+          if (['ferme', 'sansdroit', 'avecdroit', 'collab', 'associe', 'autre'].indexOf(k) < 0) remettre();
+          if (k === 'autre') { /* ne change que de client */ }
+          var tout = function () { nexpl().forEach(function (z) { S.expl[z.n] = { motif: z.sugg, par: 'Kofi Santos', le: D0.auj }; }); };
+          var rev = function () { D0.feuilles.forEach(function (f) { var F = S.feu[f.id]; if (F.statut === 'REVUE') return; if (F.statut === 'A_PREPARER') { if (!prete(f)) { F.ecartMotif = D0.motifsEcart[0]; } F.statut = 'PREPAREE'; F.prepPar = 'Kofi Santos'; F.prepLe = D0.auj; } F.statut = 'REVUE'; if (F.prepPar === 'Awa Diallo') { F.revuPar = 'Kofi Santos'; } else { F.revuPar = 'Awa Diallo'; } F.revuLe = D0.auj; F.touche = true; F.sha = shaFeuille(f, F); }); };
+          var taches = function () { D0.taches.forEach(function (t) { if (!t.auto && S.tac[t.id].statut === 'A_FAIRE') S.tac[t.id] = Object.assign(S.tac[t.id], { statut: 'FAIT', par: 'Kofi Santos', le: D0.auj }); }); };
+          var lettre = function () { var tl = texteLettre(); S.lettre = { v: 1, sha: sha256(tl), le: D0.auj, par: 'Awa Diallo', nbObs: S.obs.length, texte: tl }; };
+          if (k === 'depart') { U.vue = 'revue'; }
+          else if (k === 'expliquer') { U.vue = 'revue'; var n0 = nexpl()[0]; if (n0) { U.ecrire = n0.n; U.texte = ''; } }
+          else if (k === 'toutexplique') { tout(); U.vue = 'revue'; }
+          else if (k === 'seuilslarges') { S.seuilPct = 10; S.seuilMontant = 40000; S.seuilsChanges = true; U.vue = 'revue'; }
+          else if (k === 'seuilsserres') { S.seuilPct = 30; S.seuilMontant = 200000; S.seuilsChanges = true; U.vue = 'revue'; }
+          else if (k === 'revuefigee') { tout(); terminerRevue(); U.vue = 'revue'; }
+          else if (k === 'feuille') { U.vue = 'soldes'; U.ouvertes.fou = true; }
+          else if (k === 'ecart') { U.vue = 'soldes'; U.ouvertes.att = true; U.ecartFeuille = 'att'; U.ecartMotif = null; }
+          else if (k === 'sapropre') { U.vue = 'soldes'; U.ouvertes.tres = true; }
+          else if (k === 'toutjustifie') { rev(); U.vue = 'soldes'; }
+          else if (k === 'travail') { tout(); terminerRevue(); rev(); taches(); U.vue = 'travail'; }
+          else if (k === 'sansobjet') { U.vue = 'travail'; U.sansObjet = 't04'; U.texte = ''; }
+          else if (k === 'client') { U.vue = 'client'; }
+          else if (k === 'lettre') { U.vue = 'client'; lettre(); }
+          else if (k === 'lettrevieille') { U.vue = 'client'; lettre(); S.rep.q5 = 'Non'; synchroObs(); }
+          else if (k === 'presquefini') { tout(); terminerRevue(); rev(); taches(); lettre(); U.vue = 'travail'; }
+          else if (k === 'termine') { tout(); terminerRevue(); rev(); taches(); lettre(); S.fini = { le: D0.auj, par: 'Awa Diallo', sha: sha256('termine') }; U.vue = 'travail'; }
+          else if (k === 'ferme') { S.ouvert = !S.ouvert; notify('success', S.ouvert ? 'Révision ouverte' : 'Révision non ouverte', S.ouvert ? 'L’onglet revient.' : 'L’onglet dit que le module n’est pas ouvert.'); }
+          else if (k === 'sansdroit') U.sansDroit = true;
+          else if (k === 'avecdroit') U.sansDroit = false;
+          else if (k === 'collab') { r = document.querySelector('#roleSeg [data-role="user"]'); if (r) r.click(); }
+          else if (k === 'associe') { r = document.querySelector('#roleSeg [data-role="admin"]'); if (r) r.click(); }
+        }
+        allerDossier(k === 'autre' ? 'Pharmacie du Golfe' : NOM_DOSSIER);
+        rend();
+      }
+      document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-rev-bench]'); if (b && S) banc(b.dataset.revBench); });
+      window.__lot8c164 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, signales: signales, solde: function (id) { return solde(feuille(id)); }, sha256: sha256, etape: etape };
       remettre();
     })();
   })();
