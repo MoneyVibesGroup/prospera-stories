@@ -4502,6 +4502,109 @@
   [data-arc-root] .arc-ligne-bt { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; gap: 0.4rem; align-items: center; }
   [data-arc-root] .arc-gap { display: flex; gap: 0.5rem; align-items: flex-start; margin-top: 0.5rem; font-size: 0.78rem; }
   [data-arc-root] .arc-gap .arc-pill { flex: none; }
+  /* ═══ Lot 8 · FE-144 : les missions et les factures d'honoraires du cabinet ═══ */
+  .jr-acte.t-mission .dot { background: #0d9488; }
+  [data-mis-root] { display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.88rem; min-width: 0; }
+  [data-mis-root] * { min-width: 0; }
+  [data-mis-root] svg { flex: none; }
+  [data-mis-root] .mis-card { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.8rem 0.95rem; }
+  [data-mis-root] .mis-head { display: flex; gap: 0.6rem 1.2rem; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+  [data-mis-root] .mis-head h3 { margin: 0; font-size: 1.05rem; }
+  [data-mis-root] .mis-head .sub { font-size: 0.8rem; color: var(--muted-fg); margin-top: 0.25rem; }
+  [data-mis-root] .btn { white-space: normal; height: auto; min-height: 2.4rem; padding-top: 0.3rem; padding-bottom: 0.3rem; max-width: 100%; text-align: left; justify-content: center; }
+  [data-mis-root] .btn.btn-sm { min-height: 2.2rem; }
+  [data-mis-root] .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  [data-mis-root] .mis-next { display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid var(--border-strong); border-radius: 0.7rem; background: var(--hover-surface); padding: 0.75rem 0.9rem; }
+  [data-mis-root] .mis-next > b { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); }
+  [data-mis-root] .mis-todo { display: flex; gap: 0.5rem 0.8rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  [data-mis-root] .mis-todo > span { flex: 1 1 15rem; line-height: 1.45; font-size: 0.92rem; }
+  [data-mis-root] .mis-todo.late > span { color: var(--danger); font-weight: 600; }
+  [data-mis-root] .mis-acts { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+  [data-mis-root] .mis-steps { display: flex; gap: 0.25rem; align-items: center; flex-wrap: wrap; font-size: 0.72rem; color: var(--muted-fg); }
+  [data-mis-root] .mis-steps i { font-style: normal; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid var(--border); }
+  [data-mis-root] .mis-steps i.fait { background: var(--success-soft); color: var(--success); border-color: transparent; }
+  [data-mis-root] .mis-steps i.cour { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 700; }
+  [data-mis-root] .mis-pill { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; border: 1px solid transparent; white-space: normal; }
+  [data-mis-root] .mis-pill.ok { background: var(--success-soft); color: var(--success); }
+  [data-mis-root] .mis-pill.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-mis-root] .mis-pill.ko { background: var(--danger-soft); color: var(--danger); }
+  [data-mis-root] .mis-pill.mute { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
+  [data-mis-root] .mis-pill.info { background: rgb(37 99 235 / 0.12); color: #2563eb; }
+  [data-mis-root] .mis-pill.soon { background: var(--hover-surface); color: var(--muted-fg); border: 1px dashed var(--border-strong); }
+  [data-mis-root] .mis-stat { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-mis-root] .mis-stat > div { border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.55rem 0.7rem; background: var(--card); font-size: 0.74rem; color: var(--muted-fg); }
+  [data-mis-root] .mis-stat b { display: block; font-size: 1.05rem; color: var(--foreground); font-variant-numeric: tabular-nums; margin-top: 0.1rem; }
+  [data-mis-root] .mis-stat > div.ko b { color: var(--danger); }
+  [data-mis-root] .mis-stat small { display: block; font-size: 0.7rem; margin-top: 0.15rem; line-height: 1.35; }
+  [data-mis-root] .mis-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
+  [data-mis-root] .mis-chip { font: inherit; font-size: 0.8rem; min-height: 2rem; padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-mis-root] .mis-chip[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-mis-root] .mis-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); overflow: hidden; }
+  [data-mis-root] .mis-list > .cap { padding: 0.5rem 0.8rem; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-fg); background: var(--hover-surface); border-bottom: 1px solid var(--border); }
+  [data-mis-root] .mis-row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(8.5rem, 1.2fr) minmax(0, 0.9fr) minmax(0, 0.9fr) auto; gap: 0.35rem 0.8rem; align-items: center; padding: 0.6rem 0.8rem; border-top: 1px solid var(--border); }
+  [data-mis-root] .mis-list > .cap + .mis-row { border-top: 0; }
+  [data-mis-root] .mis-row.pres { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+  [data-mis-root] .mis-row.cli { grid-template-columns: minmax(0, 1.6fr) repeat(5, minmax(0, 1fr)) auto; }
+  [data-mis-root] .mis-row.sub { grid-template-columns: minmax(0, 1fr) auto; background: var(--hover-surface); font-size: 0.82rem; }
+  [data-mis-root] .mis-row .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-mis-root] .mis-row small { display: block; font-size: 0.74rem; color: var(--muted-fg); font-weight: 400; margin-top: 0.1rem; }
+  [data-mis-root] .mis-row .m { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+  [data-mis-root] .mis-row .m.ko { color: var(--danger); }
+  [data-mis-root] .mis-row .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-mis-root] .mis-empty { padding: 1.3rem 1rem; text-align: center; color: var(--muted-fg); }
+  [data-mis-root] .mis-note { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.45; }
+  [data-mis-root] .mis-note.ko { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+  [data-mis-root] .mis-note.ok { background: var(--success-soft); border-color: transparent; }
+  [data-mis-root] .mis-note.warn { background: var(--warning-soft); border-color: transparent; }
+  [data-mis-root] .mis-note small { display: block; font-size: 0.76rem; color: var(--muted-fg); margin-top: 0.2rem; }
+  [data-mis-root] .mis-kv { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 0.3rem 0.8rem; margin: 0; font-size: 0.86rem; }
+  [data-mis-root] .mis-kv dt { color: var(--muted-fg); }
+  [data-mis-root] .mis-kv dd { margin: 0; overflow-wrap: anywhere; }
+  [data-mis-root] label.mis-f { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.76rem; font-weight: 600; color: var(--muted-fg); }
+  [data-mis-root] label.mis-f input, [data-mis-root] label.mis-f select, [data-mis-root] label.mis-f textarea { font: inherit; font-size: 0.92rem; font-weight: 400; min-height: 2.4rem; padding: 0.3rem 0.55rem; border: 1px solid var(--border); border-radius: 0.45rem; background: var(--card); color: var(--foreground); width: 100%; box-sizing: border-box; }
+  [data-mis-root] .mis-g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.6rem; }
+  [data-mis-root] .mis-pick { display: grid; grid-template-columns: auto minmax(0, 1fr) 7.5rem 5rem; gap: 0.4rem 0.7rem; align-items: center; padding: 0.4rem 0; border-top: 1px dashed var(--border); font-size: 0.86rem; }
+  [data-mis-root] .mis-pick:first-child { border-top: 0; }
+  [data-mis-root] .mis-pick input[type="number"] { font: inherit; min-height: 2.1rem; padding: 0.2rem 0.4rem; border: 1px solid var(--border); border-radius: 0.4rem; width: 100%; box-sizing: border-box; background: var(--card); color: var(--foreground); text-align: right; }
+  [data-mis-root] .mis-pick input[type="checkbox"] { width: 1.15rem; height: 1.15rem; }
+  [data-mis-root] .mis-total { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  [data-mis-root] .mis-doc { border: 1px solid var(--border-strong); border-radius: 0.4rem; background: #fff; color: #1f2937; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.84rem; line-height: 1.5; }
+  [data-mis-root] .mis-doc h4 { margin: 0; font-size: 1.02rem; }
+  [data-mis-root] .mis-doc table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  [data-mis-root] .mis-doc th, [data-mis-root] .mis-doc td { padding: 0.25rem 0.4rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  [data-mis-root] .mis-doc td.r, [data-mis-root] .mis-doc th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  [data-mis-root] .mis-doc .pied { font-size: 0.72rem; color: #64748b; }
+  [data-mis-root] .mis-ov { position: fixed; inset: 0; z-index: 9990; background: rgb(0 0 0 / 0.55); display: grid; place-items: center; padding: 0.8rem; }
+  [data-mis-root].mis-ov { position: fixed; inset: 0; z-index: 9990; background: rgb(0 0 0 / 0.55); display: grid; place-items: center; padding: 0.8rem; }
+  [data-mis-root].mis-ov[hidden] { display: none; }
+  [data-mis-root] .mis-box { width: min(40rem, 100%); max-height: calc(100vh - 1.6rem); overflow: auto; background: var(--card); color: var(--foreground); border-radius: 0.8rem; box-shadow: 0 20px 50px rgb(0 0 0 / 0.35); }
+  [data-mis-root] .mis-box > header { display: flex; gap: 0.6rem; justify-content: space-between; align-items: flex-start; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); }
+  [data-mis-root] .mis-box > header b { font-size: 1rem; display: block; }
+  [data-mis-root] .mis-box > header small { color: var(--muted-fg); font-size: 0.78rem; }
+  [data-mis-root] .mis-box > .bd { padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-mis-root] .mis-box > footer { display: flex; gap: 0.5rem; justify-content: flex-end; flex-wrap: wrap; padding: 0.7rem 1rem; border-top: 1px solid var(--border); background: var(--hover-surface); }
+  [data-mis-root] .mis-pub { width: min(46rem, 100%); max-height: calc(100vh - 1.6rem); overflow: auto; background: #f1f5f9; color: #1f2937; border-radius: 0.8rem; box-shadow: 0 20px 50px rgb(0 0 0 / 0.4); }
+  [data-mis-root] .mis-pub .ruban { background: #1e293b; color: #e2e8f0; font-size: 0.74rem; padding: 0.45rem 0.9rem; display: flex; gap: 0.5rem; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  [data-mis-root] .mis-pub .ruban .btn { height: 1.9rem; min-height: 1.9rem; font-size: 0.76rem; }
+  [data-mis-root] .mis-pub .corps { padding: 1.2rem; display: flex; flex-direction: column; gap: 0.9rem; align-items: center; }
+  [data-mis-root] .mis-pub .corps > * { width: 100%; max-width: 32rem; }
+  [data-mis-root] .mis-pub .corps .mis-doc { max-width: 38rem; }
+  [data-mis-root] .mis-pub h2 { margin: 0; font-size: 1.15rem; color: #0f172a; }
+  [data-mis-root] .mis-pub p { margin: 0; line-height: 1.5; }
+  [data-mis-root] .mis-pub .code { font: inherit; font-size: 1.6rem; letter-spacing: 0.5rem; text-align: center; min-height: 3.2rem; border: 2px solid #94a3b8; border-radius: 0.5rem; width: 100%; box-sizing: border-box; background: #fff; color: #0f172a; }
+  [data-mis-root] .mis-pub .btn-primary { min-height: 3rem; font-size: 1rem; }
+  [data-mis-root] .mis-pub .msg { padding: 0.6rem 0.8rem; border-radius: 0.5rem; background: #fee2e2; color: #991b1b; font-size: 0.9rem; }
+  [data-mis-root] .mis-pub .msg.ok { background: #dcfce7; color: #166534; }
+  [data-mis-root] .mis-sms { align-self: flex-end; max-width: 16rem !important; background: #e2e8f0; border-radius: 1rem 1rem 0.2rem 1rem; padding: 0.6rem 0.8rem; font-size: 0.8rem; color: #0f172a; }
+  [data-mis-root] .mis-sms small { display: block; color: #64748b; font-size: 0.68rem; margin-bottom: 0.2rem; }
+  @media (max-width: 40rem) {
+    [data-mis-root] .mis-stat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-mis-root] .mis-row, [data-mis-root] .mis-row.pres, [data-mis-root] .mis-row.cli { grid-template-columns: minmax(0, 1fr); }
+    [data-mis-root] .mis-row .m { text-align: left; }
+    [data-mis-root] .mis-row .acts { justify-content: flex-start; }
+    [data-mis-root] .mis-kv { grid-template-columns: minmax(0, 1fr); }
+    [data-mis-root] .mis-pick { grid-template-columns: auto minmax(0, 1fr); }
+  }
   /* ═══ Lot 8 · FE-151 : le classement suggéré (« Repris de votre classement du… ») ═══ */
   .sg-ch { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
   .sg-ch > span { display: inline-flex; gap: 0.3rem; align-items: baseline; font-size: 0.76rem; padding: 0.12rem 0.5rem; border-radius: 0.4rem; border: 1px solid var(--border); background: var(--hover-surface); color: var(--foreground); }
@@ -4611,6 +4714,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
             Choix mémorisés
           </button>
+          <button class="nav-item" data-page="catalogue" data-admin-only>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><path d="M7 7h.01"/></svg>
+            Catalogue
+          </button>
           <button class="nav-item" data-page="me">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             Mon profil
@@ -4647,6 +4754,11 @@
           <button class="nav-item" data-page="dossiers">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
             Dossiers clients <span class="count">6</span>
+          </button>
+
+          <button class="nav-item" data-page="honoraires">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h16v20l-3-2-2.5 2L12 20l-2.5 2L7 20l-3 2Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+            Facturation des clients <span class="count" hidden></span>
           </button>
 
           <span class="sb-label">Modules</span>
@@ -5137,6 +5249,7 @@
                 <button type="button" role="tab" aria-selected="true">Identité</button>
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="plan">Plan comptable</button>
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="memoire">Choix mémorisés</button>
+                <button type="button" role="tab" aria-selected="false" data-plan-goto="catalogue">Catalogue</button>
               </div>
 
 
@@ -5368,6 +5481,7 @@
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="profile">Identité</button>
                 <button type="button" role="tab" aria-selected="true">Plan comptable</button>
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="memoire">Choix mémorisés</button>
+                <button type="button" role="tab" aria-selected="false" data-plan-goto="catalogue">Catalogue</button>
               </div>
               <div class="card-surface" style="margin-top:1rem">
                 <div class="plan-body" data-plan-ctx="cab"></div>
@@ -5393,6 +5507,7 @@
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="profile">Identité</button>
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="plan">Plan comptable</button>
                 <button type="button" role="tab" aria-selected="true">Choix mémorisés</button>
+                <button type="button" role="tab" aria-selected="false" data-plan-goto="catalogue">Catalogue</button>
               </div>
               <div class="card-surface" style="margin-top:1rem;padding:1.1rem"><div data-mem-root="cab"></div></div>
               <div class="dc-note" data-note><b>FE-150 · mémoire du cabinet.</b> <code>GET /cabinet/memoire-des-choix</code> (écritures, STORY-1098) et <code>GET /cahiers/memoire-des-choix</code> (cahiers, STORY-1099) ; oublier : <code>DELETE …/{memoireId}</code>, réservé à <code>TENANT_ADMIN</code> (403 <code>TENANT_ADMIN_REQUIS</code>) ; journal des oublis : <code>…/actes</code>. Utilisez le sélecteur de rôle de la barre du haut pour voir le collaborateur : il lit, il n’oublie pas. La mémoire du cabinet ne garde que le <b>libellé</b> de la catégorie d’un cahier (D-1099-2). Aucune mémoire n’est partagée entre cabinets.</div>
@@ -5400,6 +5515,25 @@
               <div class="dc-note" data-note><b>FE-151 · mémoire de classement du cabinet.</b> <code>GET /api/v1/ged/cabinet/memoire-de-classement</code> (<code>document-service</code>, STORY-1100 ; <code>ged:fonds:gerer</code>) rend <code>{ memoires, oublis }</code> pour les deux étages ; oublier : <code>DELETE …/memoire-de-classement/{memoireId}</code> (acte <code>MEMOIRE_OUBLIEE</code> en ajout seul, rien n’est effacé ; <code>404 MEMOIRE_INTROUVABLE</code>). Cette mémoire est celle des <b>archives</b> (nature d’une pièce, tiers) : elle ne se confond pas avec les « choix mémorisés » des écritures ci-dessus (comptes, FE-150). Les natures réservées (paie) ne s’affichent pas ; la cote d’une mémoire du cabinet vient du rangement d’un <b>autre</b> client : l’écran ne la montre ni ne la reprend (écart 2 de FE-151).</div>
             </section>
 
+
+            <!-- ================== LOT 8 · FE-144 · Profil du cabinet › Catalogue ================== -->
+            <section class="page" data-page="catalogue" hidden>
+              <div class="fin-tabs" role="tablist" aria-label="Sections du profil du cabinet" data-admin-only style="margin-top:0">
+                <button type="button" role="tab" aria-selected="false" data-plan-goto="profile">Identité</button>
+                <button type="button" role="tab" aria-selected="false" data-plan-goto="plan">Plan comptable</button>
+                <button type="button" role="tab" aria-selected="false" data-plan-goto="memoire">Choix mémorisés</button>
+                <button type="button" role="tab" aria-selected="true">Catalogue</button>
+              </div>
+              <div data-mis-root data-mis-cat style="margin-top:1rem"></div>
+              <div class="dc-note" data-note><b>FE-144 · catalogue.</b> Créer, modifier, retirer une prestation (AC-2) ; une prestation déjà facturée ne se supprime pas (pas de bouton « Supprimer », seulement « Retirer », qui la cache des nouvelles missions et la garde sur les factures émises). Un forfait se facture une fois, un abonnement à chaque période, un volume à l’unité. Le prix et la TVA d’une mission sont une <b>copie</b> prise à la composition : changer le catalogue ne touche pas une lettre signée. Réglages : abonnement en brouillon ou émis directement (AC-3), compte d’encaissement choisi <b>parmi les comptes du cabinet seulement</b> (aucun compte de Money Vibes n’est proposé). Droit <code>missions:catalogue:gerer</code> (associé) ; le collaborateur ne voit pas cette page (comme le profil du cabinet) mais compose ses missions depuis ce catalogue. Contrat à confirmer (voir l’onglet « Mission et factures » d’un dossier, notes de conception).</div>
+            </section>
+
+            <!-- ================== LOT 8 · FE-144 · Facturation des clients ================== -->
+            <section class="page" data-page="honoraires" hidden>
+              <div data-mis-root data-mis-fac></div>
+              <div class="dc-note" data-note><b>FE-144 · facturation des clients.</b> Vue par client et totale : facturé, encaissé, reste dû, en retard, crédit (AC-4). Distincte de <code>/billing</code> (« Abonnement » : ce que le cabinet paie à Prospera). Un seul bouton par situation : « Tout émettre » (lot en un clic, numéros attribués à la suite), « Saisir un paiement » (<b>un seul montant</b> : l’écran répartit sur les factures, la plus ancienne d’abord), « Faire un avoir » (toute la facture, ou une partie par un seul montant HT). Le banc d’essai est dans les notes de conception de l’onglet « Mission et factures » d’un dossier.
+                  <div class="dp-rig" style="margin-top:0.5rem"><b>Pour la démonstration.</b> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="neuf">Remettre à neuf</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="retard">Voir les retards</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="dix">Émettre dix factures d’un coup</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="ferme">Module non ouvert (bascule)</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="collab">Rôle collaborateur</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="associe">Rôle associé</button></div></div>
+            </section>
 
             <!-- ===== FE-015 · Mon profil (collaborateur ET administrateur) =====
                  Un collaborateur n'a PAS accès au profil du cabinet : il dispose de
@@ -6015,6 +6149,7 @@
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="plan">Plan comptable</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="memoire">Choix mémorisés</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="archives">Archives du client</button>
+                <button type="button" role="tab" aria-selected="false" data-dc-tab="mission">Mission et factures</button>
                 </div>
 
                 <!-- Panneaux d'action, mêmes mécaniques que l'édition de configuration -->
@@ -6474,6 +6609,52 @@
                     <button class="btn btn-ghost btn-sm" type="button" data-sug-bench="oubli">Oublier SODIGAZ (fonds et cabinet)</button>
                     <button class="btn btn-ghost btn-sm" type="button" data-sug-bench="cabinetB">Le même client chez un autre cabinet</button>
                     <span style="font-size:0.78rem;color:var(--muted-fg)">Rôle « Collaborateur » : sélecteur du bandeau (il lit, il n’oublie pas).</span></div></div>
+              </div>
+
+
+              <!-- ═════ LOT 8 · FE-144 · MISSION ET FACTURES (fiche dossier) ═════
+                   Un geste : l’étape suivante est proposée en haut. Tout est pré-rempli ; le collaborateur prépare, l’associé envoie, émet et signe. -->
+              <div class="plan-wrap" data-dc-tabpanel="mission" hidden>
+                <div data-mis-root data-mis-dos></div>
+                <script type="application/json" id="misData">{"auj":"2026-11-29","delai":30,"tvaDefaut":18,"cabinet":{"nom":"Cabinet Diallo & Associés","adresse":"12 rue des Experts, Lomé","nif":"1000330219","rccm":"TG-LOM-2016-B-0091","tel":"+228 90 12 34 56"},"modele":{"version":"2026.1","publieLe":"2026-11-20","note":"Modèle de base publié par Money Vibes. Aucun modèle de l'Ordre n'a été trouvé : à faire relire par votre cabinet avant usage."},"reglages":{"abonnement":"BROUILLON","compte":"pispi-1","delai":30,"tva":18},"comptes":[{"id":"pispi-1","libelle":"Compte professionnel du cabinet · PI-SPI (Banque Atlantique Togo, •••• 4821)"},{"id":"feda-1","libelle":"Compte FedaPay du cabinet · Mobile Money"}],"prestations":[{"id":"P01","libelle":"Mise en place de la comptabilité","type":"FORFAIT","periodicite":null,"unite":null,"pu":250000,"tva":18,"etat":"ACTIVE"},{"id":"P02","libelle":"Suivi comptable mensuel","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"pu":85000,"tva":18,"etat":"ACTIVE"},{"id":"P03","libelle":"Suivi fiscal trimestriel","type":"ABONNEMENT","periodicite":"TRIMESTRIELLE","unite":null,"pu":120000,"tva":18,"etat":"ACTIVE"},{"id":"P04","libelle":"États financiers de fin d'exercice","type":"ABONNEMENT","periodicite":"ANNUELLE","unite":null,"pu":300000,"tva":18,"etat":"ACTIVE"},{"id":"P05","libelle":"Dossier de financement bancaire","type":"FORFAIT","periodicite":null,"unite":null,"pu":400000,"tva":18,"etat":"ACTIVE"},{"id":"P06","libelle":"Archivage à la boîte","type":"VOLUME","periodicite":null,"unite":"boîte","pu":2575,"tva":18,"etat":"ACTIVE"},{"id":"P07","libelle":"Bulletin de paie","type":"VOLUME","periodicite":null,"unite":"bulletin","pu":3500,"tva":18,"etat":"ACTIVE"},{"id":"P08","libelle":"Tenue de caisse (ancienne formule)","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"pu":40000,"tva":18,"etat":"RETIREE"}],"clients":[{"id":"kossi","nom":"Ets Kossi Distribution","nif":"1000745307","adresse":"Boulevard du 13 Janvier, Lomé","signataire":{"nom":"Komlan Kossi","fonction":"Gérant","email":"k.kossi@kossi-distribution.example","tel":"+228 90 •• •• 41"},"responsable":"Kofi Santos"},{"id":"golfe","nom":"Pharmacie du Golfe","nif":"1000512880","adresse":"Route de Aného, Baguida","signataire":{"nom":"Dr Yawa Agbeko","fonction":"Pharmacienne titulaire","email":"y.agbeko@pharmacie-golfe.example","tel":"+228 91 •• •• 07"},"responsable":"Fatou Adjovi"},{"id":"mutuelle","nom":"Mutuelle d'Épargne Bè","nif":"1000889014","adresse":"Rue des Artisans, Bè, Lomé","signataire":{"nom":"Ama Lawson","fonction":"Présidente du comité de gestion","email":"a.lawson@mutuelle-be.example","tel":"+228 92 •• •• 56"},"responsable":"Awa Diallo"},{"id":"togble","nom":"Menuiserie Togblé","nif":"1000934771","adresse":"Zone industrielle, Lomé","signataire":{"nom":"Edem Togblé","fonction":"Gérant","email":"e.togble@menuiserie-togble.example","tel":"+228 93 •• •• 18"},"responsable":"Kofi Santos"},{"id":"tokoin","nom":"Boulangerie Tokoin","nif":"1000401993","adresse":"Rue de Tokoin, Lomé","signataire":{"nom":"Sena Aklassou","fonction":"Gérante","email":"s.aklassou@boulangerie-tokoin.example","tel":"+228 98 •• •• 63"},"responsable":"Fatou Adjovi"}],"missions":[{"id":"M-KOSSI","client":"kossi","responsable":"Kofi Santos","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","type":"FORFAIT","periodicite":null,"unite":null,"qte":1,"pu":250000,"tva":18},{"prest":"P02","lib":"Suivi comptable mensuel","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"qte":1,"pu":85000,"tva":18},{"prest":"P06","lib":"Archivage à la boîte","type":"VOLUME","periodicite":null,"unite":"boîte","qte":37,"pu":2575,"tva":18}],"effet":"2026-03-01","duree":12,"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l'exercice.","prepareePar":"Kofi Santos","courante":{"n":1,"etat":"SIGNEE","envoyeLe":"2026-02-02","signataire":{"nom":"Komlan Kossi","fonction":"Gérant","email":"k.kossi@kossi-distribution.example","tel":"+228 90 •• •• 41"},"lien":{"etat":"UTILISE","code":"482619","essais":0},"signeLe":"2026-02-09T10:14","mode":"LIEN","canalCode":"SMS","empreinte":"f93be1a786c8d650","fichier":null},"historique":[]},{"id":"M-GOLFE","client":"golfe","responsable":"Fatou Adjovi","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","type":"FORFAIT","periodicite":null,"unite":null,"qte":1,"pu":200000,"tva":18},{"prest":"P03","lib":"Suivi fiscal trimestriel","type":"ABONNEMENT","periodicite":"TRIMESTRIELLE","unite":null,"qte":1,"pu":120000,"tva":18},{"prest":"P05","lib":"Dossier de financement bancaire","type":"FORFAIT","periodicite":null,"unite":null,"qte":1,"pu":400000,"tva":18}],"effet":"2026-04-01","duree":12,"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l'exercice.","prepareePar":"Fatou Adjovi","courante":{"n":1,"etat":"SIGNEE","envoyeLe":null,"signataire":{"nom":"Dr Yawa Agbeko","fonction":"Pharmacienne titulaire","email":"y.agbeko@pharmacie-golfe.example","tel":"+228 91 •• •• 07"},"lien":null,"signeLe":"2026-03-12T16:05","mode":"SCAN","canalCode":null,"empreinte":"29dc2d1e5d43f045","fichier":{"nom":"lettre-mission-golfe-signee.pdf","taille":"412 Ko"}},"historique":[]},{"id":"M-MUTUELLE","client":"mutuelle","responsable":"Awa Diallo","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"qte":1,"pu":85000,"tva":18},{"prest":"P04","lib":"États financiers de fin d'exercice","type":"ABONNEMENT","periodicite":"ANNUELLE","unite":null,"qte":1,"pu":300000,"tva":18}],"effet":"2027-01-01","duree":12,"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l'exercice.","prepareePar":"Awa Diallo","courante":{"n":1,"etat":"ENVOYEE","envoyeLe":"2026-11-24","signataire":{"nom":"Ama Lawson","fonction":"Présidente du comité de gestion","email":"a.lawson@mutuelle-be.example","tel":"+228 92 •• •• 56"},"lien":{"etat":"ACTIF","code":"731905","essais":0},"signeLe":null,"mode":null,"canalCode":null,"empreinte":null,"fichier":null},"historique":[]},{"id":"M-TOGBLE","client":"togble","responsable":"Kofi Santos","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","type":"FORFAIT","periodicite":null,"unite":null,"qte":1,"pu":180000,"tva":18},{"prest":"P02","lib":"Suivi comptable mensuel","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"qte":1,"pu":60000,"tva":18}],"effet":"2026-12-01","duree":12,"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l'exercice.","prepareePar":"Kofi Santos","courante":{"n":1,"etat":"BROUILLON","envoyeLe":null,"signataire":{"nom":"Edem Togblé","fonction":"Gérant","email":"e.togble@menuiserie-togble.example","tel":"+228 93 •• •• 18"},"lien":null,"signeLe":null,"mode":null,"canalCode":null,"empreinte":null,"fichier":null},"historique":[]}],"factures":[{"id":"F-001","client":"kossi","mission":"M-KOSSI","objet":"Forfait de mise en place","numero":"HON-2026-000001","etat":"EMISE","periode":null,"creeLe":"2026-02-09","creePar":"Awa Diallo","emiseLe":"2026-02-09","emisePar":"Awa Diallo","echeance":"2026-03-11","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","qte":1,"pu":250000,"tva":18,"ht":250000,"tvaMt":45000,"ttc":295000}],"ht":250000,"tva":45000,"ttc":295000,"paiements":[{"date":"2026-02-20","montant":295000,"mode":"VIREMENT"}]},{"id":"F-002","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — mars 2026","numero":"HON-2026-000002","etat":"EMISE","periode":"2026-03","creeLe":"2026-03-01","creePar":"Awa Diallo","emiseLe":"2026-03-01","emisePar":"Awa Diallo","echeance":"2026-03-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — mars 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-03-10","montant":100300,"mode":"VIREMENT"}]},{"id":"F-003","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — avril 2026","numero":"HON-2026-000004","etat":"EMISE","periode":"2026-04","creeLe":"2026-04-01","creePar":"Awa Diallo","emiseLe":"2026-04-01","emisePar":"Awa Diallo","echeance":"2026-05-01","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — avril 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-04-10","montant":100300,"mode":"MOBILE_MONEY"}]},{"id":"F-004","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — mai 2026","numero":"HON-2026-000006","etat":"EMISE","periode":"2026-05","creeLe":"2026-05-01","creePar":"Awa Diallo","emiseLe":"2026-05-01","emisePar":"Awa Diallo","echeance":"2026-05-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — mai 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-05-10","montant":100300,"mode":"VIREMENT"}]},{"id":"F-005","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — juin 2026","numero":"HON-2026-000007","etat":"EMISE","periode":"2026-06","creeLe":"2026-06-01","creePar":"Awa Diallo","emiseLe":"2026-06-01","emisePar":"Awa Diallo","echeance":"2026-07-01","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — juin 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-06-10","montant":100300,"mode":"MOBILE_MONEY"}]},{"id":"F-006","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — juillet 2026","numero":"HON-2026-000008","etat":"EMISE","periode":"2026-07","creeLe":"2026-07-01","creePar":"Awa Diallo","emiseLe":"2026-07-01","emisePar":"Awa Diallo","echeance":"2026-07-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — juillet 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-07-10","montant":100300,"mode":"VIREMENT"}]},{"id":"F-007","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — août 2026","numero":"HON-2026-000010","etat":"EMISE","periode":"2026-08","creeLe":"2026-08-01","creePar":"Awa Diallo","emiseLe":"2026-08-01","emisePar":"Awa Diallo","echeance":"2026-08-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — août 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-08-10","montant":100300,"mode":"MOBILE_MONEY"}]},{"id":"F-008","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — septembre 2026","numero":"HON-2026-000011","etat":"EMISE","periode":"2026-09","creeLe":"2026-09-01","creePar":"Awa Diallo","emiseLe":"2026-09-01","emisePar":"Awa Diallo","echeance":"2026-10-01","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — septembre 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[]},{"id":"F-009","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — octobre 2026","numero":"HON-2026-000012","etat":"EMISE","periode":"2026-10","creeLe":"2026-10-01","creePar":"Awa Diallo","emiseLe":"2026-10-01","emisePar":"Awa Diallo","echeance":"2026-10-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — octobre 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-10-20","montant":50000,"mode":"ESPECES"}]},{"id":"F-010","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — novembre 2026","numero":"HON-2026-000014","etat":"EMISE","periode":"2026-11","creeLe":"2026-11-01","creePar":"Awa Diallo","emiseLe":"2026-11-01","emisePar":"Awa Diallo","echeance":"2026-12-01","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — novembre 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[]},{"id":"F-011","client":"golfe","mission":"M-GOLFE","objet":"Forfait de mise en place","numero":"HON-2026-000003","etat":"EMISE","periode":null,"creeLe":"2026-03-12","creePar":"Awa Diallo","emiseLe":"2026-03-12","emisePar":"Awa Diallo","echeance":"2026-04-11","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","qte":1,"pu":200000,"tva":18,"ht":200000,"tvaMt":36000,"ttc":236000}],"ht":200000,"tva":36000,"ttc":236000,"paiements":[{"date":"2026-03-25","montant":236000,"mode":"VIREMENT"}]},{"id":"F-012","client":"golfe","mission":"M-GOLFE","objet":"Suivi fiscal trimestriel — 2e trimestre 2026","numero":"HON-2026-000005","etat":"EMISE","periode":"2026-04","creeLe":"2026-04-01","creePar":"Awa Diallo","emiseLe":"2026-04-01","emisePar":"Awa Diallo","echeance":"2026-05-01","lignes":[{"prest":"P03","lib":"Suivi fiscal trimestriel — 2e trimestre 2026","qte":1,"pu":120000,"tva":18,"ht":120000,"tvaMt":21600,"ttc":141600}],"ht":120000,"tva":21600,"ttc":141600,"paiements":[{"date":"2026-04-13","montant":141600,"mode":"VIREMENT"}]},{"id":"F-013","client":"golfe","mission":"M-GOLFE","objet":"Suivi fiscal trimestriel — 3e trimestre 2026","numero":"HON-2026-000009","etat":"EMISE","periode":"2026-07","creeLe":"2026-07-01","creePar":"Awa Diallo","emiseLe":"2026-07-01","emisePar":"Awa Diallo","echeance":"2026-07-31","lignes":[{"prest":"P03","lib":"Suivi fiscal trimestriel — 3e trimestre 2026","qte":1,"pu":120000,"tva":18,"ht":120000,"tvaMt":21600,"ttc":141600}],"ht":120000,"tva":21600,"ttc":141600,"paiements":[{"date":"2026-07-13","montant":141600,"mode":"VIREMENT"}]},{"id":"F-014","client":"golfe","mission":"M-GOLFE","objet":"Suivi fiscal trimestriel — 4e trimestre 2026","numero":"HON-2026-000013","etat":"EMISE","periode":"2026-10","creeLe":"2026-10-01","creePar":"Awa Diallo","emiseLe":"2026-10-01","emisePar":"Awa Diallo","echeance":"2026-10-31","lignes":[{"prest":"P03","lib":"Suivi fiscal trimestriel — 4e trimestre 2026","qte":1,"pu":120000,"tva":18,"ht":120000,"tvaMt":21600,"ttc":141600}],"ht":120000,"tva":21600,"ttc":141600,"paiements":[]},{"id":"F-015","client":"kossi","mission":"M-KOSSI","objet":"Archivage de 37 boîtes","numero":null,"etat":"BROUILLON","periode":null,"creeLe":"2026-11-28","creePar":"Kofi Santos","emiseLe":null,"emisePar":null,"echeance":null,"lignes":[{"prest":"P06","lib":"Archivage à la boîte","qte":37,"pu":2575,"tva":18,"ht":95275,"tvaMt":17150,"ttc":112425}],"ht":95275,"tva":17150,"ttc":112425,"paiements":[]},{"id":"F-016","client":"golfe","mission":"M-GOLFE","objet":"Dossier de financement bancaire","numero":null,"etat":"BROUILLON","periode":null,"creeLe":"2026-11-27","creePar":"Fatou Adjovi","emiseLe":null,"emisePar":null,"echeance":null,"lignes":[{"prest":"P05","lib":"Dossier de financement bancaire","qte":1,"pu":400000,"tva":18,"ht":400000,"tvaMt":72000,"ttc":472000}],"ht":400000,"tva":72000,"ttc":472000,"paiements":[]}],"avoirs":[{"id":"A-001","numero":"AVO-2026-000001","facture":"F-013","date":"2026-11-10","par":"Awa Diallo","motif":"Remise accordée sur le 3e trimestre","lignes":[{"prest":null,"lib":"Remise sur le suivi fiscal du 3e trimestre 2026","qte":1,"pu":50000,"tva":18,"ht":50000,"tvaMt":9000,"ttc":59000}],"ht":50000,"tva":9000,"ttc":59000}],"totaux":{"kossi":{"facture":1197700,"avoirs":0,"encaisse":946800,"resteDu":250900,"retard":150600,"credit":0},"golfe":{"facture":660800,"avoirs":59000,"encaisse":519200,"resteDu":141600,"retard":141600,"credit":59000},"mutuelle":{"facture":0,"avoirs":0,"encaisse":0,"resteDu":0,"retard":0,"credit":0},"togble":{"facture":0,"avoirs":0,"encaisse":0,"resteDu":0,"retard":0,"credit":0},"tokoin":{"facture":0,"avoirs":0,"encaisse":0,"resteDu":0,"retard":0,"credit":0},"cabinet":{"facture":1858500,"avoirs":59000,"encaisse":1466000,"resteDu":392500,"retard":292200,"credit":59000}}}</script>
+                <div class="dc-note" data-note><b>FE-144 · missions et factures d’honoraires.</b> Écrans pour <code>prospera-cabinet-service</code> (dépôt neuf, lot 8 de C, <b>non commencé</b> : aucune route à lire, tout ce qui suit est <b>« contrat à confirmer »</b>), manifeste <code>missions</code> (M39) ; rien n’est codé. FR-12 à FR-15, STORY-1089 et STORY-1090 (fiches à écrire par C), AP-52 pour le modèle de lettre (console). Routes supposées, sous <code>/api/v1/cabinet</code> :
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Catalogue et réglages</b> : <code>GET|POST /catalogue</code>, <code>PUT /catalogue/{id}</code>, <code>POST /catalogue/{id}/retrait</code> et <code>/retablissement</code>, <code>DELETE /catalogue/{id}</code> (refusé si la prestation a une ligne de facture émise), <code>GET|PUT /reglages-facturation</code> (TVA par défaut, délai, abonnement en brouillon ou direct, compte d’encaissement choisi parmi <b>les comptes déclarés du cabinet</b>).</li>
+  <li><b>Mission et lettre</b> : <code>GET /dossiers/{d}/mission</code>, <code>POST /dossiers/{d}/missions</code> (états <code>BROUILLON</code> → <code>ENVOYEE</code> → <code>SIGNEE</code> → <code>TERMINEE</code> | <code>RESILIEE</code>), <code>PUT /missions/{id}</code> (brouillon seulement), <code>GET /missions/{id}/lettre</code> (PDF figé, copie du modèle du cabinet, lui-même copie du modèle de base de la console, AP-52 ; le modèle dit qu’aucun modèle de l’Ordre n’a été trouvé, Q-SC-2), <code>POST /missions/{id}/envoi</code> (signataire déclaré), <code>POST /missions/{id}/lien/annulation</code>, <code>POST /missions/{id}/signature</code> (scan, multipart), <code>POST /missions/{id}/avenants</code> (une lettre signée est immuable).</li>
+  <li><b>Page du client, sans compte</b> : <code>GET /acceptation/{jeton}</code> (état seulement, jamais la lettre avant le code), <code>POST /acceptation/{jeton}/code</code> (6 chiffres, SMS, <b>trois essais</b> puis blocage), <code>POST /acceptation/{jeton}/acceptation</code> (enregistre signataire déclaré, horodatage, empreinte de la lettre, canal du code). Lien à usage unique, <b>7 jours</b>, annulable. Refus nommés : <code>LIEN_EXPIRE</code>, <code>LIEN_DEJA_UTILISE</code>, <code>LIEN_ANNULE</code>, <code>CODE_FAUX</code>, <code>LIEN_BLOQUE</code> ; l’écran du client dit une phrase, jamais le code.</li>
+  <li><b>Factures</b> : <code>GET /factures?client&amp;statut</code>, <code>POST /missions/{id}/factures</code> (brouillon <b>pré-rempli</b> depuis la mission : forfait pas encore facturé, échéance d’abonnement du mois qui vient), <code>PUT|DELETE /factures/{id}</code> (brouillon seulement), <code>POST /factures/{id}/emission</code> et <code>POST /factures/emissions</code> (lot, numéros consécutifs, <b>attribués à l’émission</b>, <code>HON-AAAA-NNNNNN</code>), <code>GET /factures/{id}/pdf</code> (figé), <code>POST /factures/{id}/avoirs</code> (<code>AVO-AAAA-NNNNNN</code>, cite sa facture), <code>POST /factures/{id}/paiements</code>, <code>GET /factures/{id}/lien-de-paiement</code> (404 sans compte d’encaissement), <code>GET /facturation/synthese?client</code> (facturé, encaissé, reste dû, en retard, crédit). Chaque facture émise devient une créance de <code>paiement-service</code> (bénéficiaire : l’organisation du cabinet ; <code>moduleAppelant: missions</code>).</li>
+  <li><b>Droits</b> (catalogue de permissions, à servir par D) : <code>missions:catalogue:gerer</code> (associé), <code>missions:mission:preparer</code> et <code>missions:facture:preparer</code> (associé et collaborateur), <code>missions:mission:envoyer</code>, <code>missions:facture:emettre</code>, <code>missions:paiement:saisir</code> (associé). Refus d’un droit : <code>403 DROIT_INSUFFISANT</code> → « Réservé à l’associé du cabinet. » Module non ouvert : <code>403 MISSIONS_NOT_ENTITLED</code> → « Les missions et les factures ne sont pas encore ouvertes pour votre cabinet » (aucun code à l’écran).</li>
+  <li><b>Phrases à la place des refus</b> : facture émise modifiée (<code>FACTURE_EMISE_IMMUABLE</code>) → l’écran ne propose que « Faire un avoir » ; avoir trop grand (<code>AVOIR_SUPERIEUR_A_LA_FACTURE</code>) → « Cet avoir dépasse ce qui reste à corriger… » ; paiement trop grand (<code>PAIEMENT_SUPERIEUR_AU_RESTE_DU</code>) → « Ce client ne doit que… » ; prestation déjà facturée supprimée (<code>PRESTATION_DEJA_FACTUREE</code>) → pas de bouton « Supprimer », seulement « Retirer » ; lien de paiement sans compte (<code>COMPTE_ENCAISSEMENT_ABSENT</code>) → pas de bouton ; compte de Money Vibes (<code>COMPTE_NON_AUTORISE</code>) → il n’est jamais proposé.</li>
+  </ul></div>
+                <div class="dc-note dc-gap" data-note><b>FE-144 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Créance du cabinet, paiement partiel et crédit</b> (<code>paiement-service</code>, <b>B</b>) : une créance dont le bénéficiaire est une organisation cabinet, le lien de paiement vers <b>son</b> compte (PI-SPI ou FedaPay) et le paiement partiel n’existent pas encore (STORY-1090 les demande à B). Qui garde le <b>crédit</b> d’un avoir sur une facture déjà payée (cabinet-service ou paiement-service) est à décider avant le code ; la maquette le calcule côté cabinet.</li>
+  <li><b>2 · PDF figés</b> (<b>B</b> ou <b>C</b>, à décider) : la lettre et la facture sont rendues par <code>document-service</code> ou par <code>cabinet-service</code> ? La maquette montre l’aperçu et télécharge une page imprimable ; le serveur rendra le PDF figé et son empreinte.</li>
+  <li><b>3 · Règles de calcul à publier</b> (<b>C</b>) : arrondi de la TVA (par ligne, au franc, demi vers le haut), imputation d’un paiement unique sur plusieurs factures (la plus ancienne d’abord, la facture choisie en tête), imputation du crédit à l’émission de la facture suivante, période d’une échéance d’abonnement portée par la facture, émission en lot atomique (dix émissions simultanées : dix numéros consécutifs).</li>
+  <li><b>4 · Journal du dossier</b> (<b>C</b>, avec <code>dossier-service</code>) : la mission signée ajoute une preuve de mandat au journal (<code>MANDAT_ATTESTE</code> reste valable) ; il faut un fait <code>mission.signee</code> consommé par <code>dossier-service</code>, ou une route d’ajout de preuve. La maquette montre la ligne « Preuve de mandat ajoutée » dans le journal du dossier.</li>
+  <li><b>5 · Message du lien et code SMS</b> (<b>D</b>, <code>notification-service</code>) : e-mail avec lien et SMS avec code sont deux envois liés à un jeton ; la route d’envoi, le gabarit sans donnée du cabinet et la preuve de livraison du SMS sont à demander. Les rappels automatiques de retard ne sont <b>pas promis</b> (voir le bandeau du bas). Les droits <code>missions:*</code> sont à servir par D en attendant l’<code>auth-service</code> du lot 8.</li>
+  <li><b>6 · La page publique du client</b> (<b>A</b>) : route de l’app cabinet hors de la garde de session (ou petite app à part), sans cookie ni donnée du cabinet ; à décider avec D (domaine, délai d’expiration, jeton). La maquette la montre dans une fenêtre.</li>
+  <li><b>7 · « Tout émettre » et le paiement unique</b> (<b>A</b>) : si C ne publie pas de route en lot, l’écran boucle une émission après l’autre (numéros non garantis consécutifs sous concurrence) ; si le paiement unique n’a pas de route de répartition, l’écran répartit lui-même (c’est ce que fait la maquette).</li>
+  <li><b>8 · Bientôt, rien de promis</b> : relances automatiques des factures en retard, temps passé et facture au temps (lot suivant, FR-16), envoi de la facture par e-mail, rapprochement automatique avec un relevé de banque.</li>
+  </ul></div>
+                <div class="dc-note" data-note><b>FE-144 · chiffres et contrôle.</b> Aucun montant n’est écrit à la main : lignes, TVA par ligne arrondie au franc, totaux, reste dû, retard, crédit et numéros sont calculés par <code>prototypes/exemples/generer-honoraires-fe144.py</code> (qui s’arrête si une identité ne tient pas : totaux = sommes, TTC = HT + TVA, numéros consécutifs sans trou par année, avoir ≤ facture, <b>facturé − avoirs − encaissé = reste dû − crédit</b> par client et pour le cabinet), puis recalculés par l’écran. Les NIF des clients sont relus des cartes du portefeuille. Contrôle exposé : <code>window.__lot8mis.verifier()</code> rend <code>[]</code> quand tout tient (totaux, numéros, immuabilité à l’écran, liens, journal, aucun compte de Money Vibes, aucun code de refus visible). Quand le client n’a pas de crédit, la formule se lit simplement facturé − encaissé = reste dû.</div>
+                <div class="dc-note" data-note><b>Pour la démonstration (FE-144).</b> Trois écrans, une seule logique : <b>Profil du cabinet › Catalogue</b> (menu « Catalogue »), l’onglet <b>« Mission et factures »</b> de la fiche dossier (ici), la page <b>« Facturation des clients »</b> (menu Clients) ; la page <code>/billing</code> (« Abonnement », l’abonnement du cabinet à Prospera) n’est pas touchée. Chaque état tient en un clic : brouillon (Menuiserie Togblé), envoyée avec lien valable ou expiré (Mutuelle d’Épargne Bè), signée par lien d’acceptation (Ets Kossi Distribution, dossier de démonstration) ou par scan (Pharmacie du Golfe), facture partiellement payée ou en retard (Kossi : septembre et octobre ; Pharmacie : 4e trimestre), avoir supérieur au reste dû (Pharmacie : 59 000 FCFA de crédit, déduits de la prochaine facture émise), module non ouvert, rôle collaborateur. « Voir ce que reçoit le client » ouvre la page publique d’acceptation (lien + code SMS) : le SMS y est simulé, le code du brouillon de Mutuelle est 731905, trois codes faux bloquent le lien. Le collaborateur prépare (mission, lettre, brouillons), l’associé envoie, émet, fait l’avoir et saisit le paiement.
+                  <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-144).</b>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="neuf">Remettre à neuf</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="brouillon">Mission en brouillon (Menuiserie Togblé)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="envoyee">Lettre envoyée, lien valable (Mutuelle d’Épargne Bè)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="expire">Lien expiré (Mutuelle d’Épargne Bè)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="signee">Signée par lien d’acceptation (Ets Kossi Distribution)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="scan">Signée par scan (Pharmacie du Golfe)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="aucune">Pas encore de mission (Boulangerie Tokoin)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="partielle">Factures partiellement payées</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="retard">Factures en retard</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="credit">Avoir supérieur au reste dû : crédit (Pharmacie du Golfe)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="dix">Émettre dix factures d’un coup (numéros consécutifs)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="ferme">Module non ouvert (bascule)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="collab">Rôle collaborateur</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="associe">Rôle associé</button></div>
+                </div>
               </div>
 
               <div class="fin" data-dc-tabpanel="financement" data-fin-root hidden>
@@ -19043,7 +19224,7 @@
     /* Pages où l'activation du cabinet (stepper + bandeau KYC) n'a rien à faire :
        ce bloc pilote l'ONBOARDING, pas la consultation d'une fiche. Le répéter
        au-dessus du profil parasitait l'écran (retour PO, 2026-07-22). */
-    var ACTIVATION_HIDDEN_ON = ["home", "profile", "plan", "memoire", "me", "dossiers", "activite"];
+    var ACTIVATION_HIDDEN_ON = ["home", "profile", "plan", "memoire", "catalogue", "honoraires", "me", "dossiers", "activite"];
 
     var titles = {
       home:    ["Accueil", "Les modules ouverts pour votre cabinet"],
@@ -19051,6 +19232,8 @@
       profile: ["Profil du cabinet", "Identité et coordonnées de votre cabinet"],
       plan:    ["Plan comptable", "Profil du cabinet › les comptes et les journaux propres à votre cabinet"],
       memoire: ["Choix mémorisés", "Profil du cabinet › ce que Prospera reprend d’office de vos choix"],
+      catalogue: ["Catalogue", "Profil du cabinet › les prestations que vous facturez et vos réglages de facturation"],
+      honoraires: ["Facturation des clients", "Vos honoraires : ce qui est facturé, encaissé, en retard"],
       me: ["Mon profil", "Vos informations personnelles"],
       users:   ["Utilisateurs", "Gérez les accès de votre cabinet"],
       kyc:     ["Vérification KYC", "Justificatifs légaux du cabinet"],
@@ -23453,6 +23636,7 @@
         var planPanel = open.querySelector('[data-dc-tabpanel="plan"]'); if (planPanel) planPanel.hidden = nom !== 'plan';
         var memPanel = open.querySelector('[data-dc-tabpanel="memoire"]'); if (memPanel) memPanel.hidden = nom !== 'memoire';
         var arcPanel = open.querySelector('[data-dc-tabpanel="archives"]'); if (arcPanel) arcPanel.hidden = nom !== 'archives';
+        var misPanel = open.querySelector('[data-dc-tabpanel="mission"]'); if (misPanel) misPanel.hidden = nom !== 'mission';
       }
       tabs.forEach(function (b) { b.addEventListener('click', function () { afficherOnglet(b.dataset.dcTab); }); });
 
@@ -31302,6 +31486,660 @@
       window.__lot8sug = { verifier: verifierSug, suggerer: suggerer, memoire: function () { return { fonds: S.memoires, cabinet: CAB.memoires, oublis: CAB.oublis }; }, autreCabinet: entrerB, retour: sortirB, apprendre: apprendre };
 
       window.__lot8arc = { etat: function () { return S; }, dossiers: function () { return ETATS; }, mesures: function () { return S ? mesures() : null; }, verifier: verifier, rejouer: remettre, aller: function (s) { U.sec = s; rend(); }, resultats: function () { return resultats().length; }, gestes: GESTES };
+    })();
+    /* ═══════════════ LOT 8 · FE-144 : les missions et les factures d'honoraires du cabinet ═══════════════
+       Données : #misData, produites et vérifiées par prototypes/exemples/generer-honoraires-fe144.py. Le JS recalcule
+       ce que le serveur calculera aussi (TVA par ligne arrondie au franc, totaux, reste dû, retard, crédit, numéros
+       attribués à l'émission) et window.__lot8mis.verifier() relit les identités. Aucun code de refus n'est écrit à
+       l'écran : des phrases ; les codes vivent dans les notes de conception. Trois écrans, une seule logique :
+       Profil du cabinet › Catalogue, onglet « Mission et factures » du dossier, page « Facturation des clients ». */
+    (function () {
+      var elD = document.getElementById('misData');
+      if (!elD) return;
+      var D0 = JSON.parse(elD.textContent), S, U, AUJ = D0.auj;
+      var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+      var MODES = { ESPECES: 'Espèces', CHEQUE: 'Chèque', VIREMENT: 'Virement', MOBILE_MONEY: 'Mobile Money', CREDIT: 'Crédit du client' };
+      var TYPES = { FORFAIT: 'Forfait', ABONNEMENT: 'Abonnement', VOLUME: 'Au volume' };
+      var PERIO = { MENSUELLE: 'mensuel', TRIMESTRIELLE: 'trimestriel', ANNUELLE: 'annuel' };
+      var ETAPES = ['BROUILLON', 'ENVOYEE', 'SIGNEE', 'TERMINEE'], ETAPE_LIB = { BROUILLON: 'Brouillon', ENVOYEE: 'Envoyée', SIGNEE: 'Signée', TERMINEE: 'Terminée' };
+      var REFUS = 'Réservé à l’associé du cabinet.';
+      function copie(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function fr(n) { return String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      function fcfa(n) { return (n < 0 ? '−' : '') + fr(n) + ' FCFA'; }
+      function jjmmaa(iso) { if (!iso) return ''; var p = String(iso).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+      function hhmm(iso) { return String(iso || '').slice(11, 16); }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function ms(iso) { var p = iso.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+      function ecartJours(de, a) { return Math.round((ms(String(a).slice(0, 10)) - ms(String(de).slice(0, 10))) / 86400000); }
+      function plusJours(iso, n) { return new Date(ms(iso) + n * 86400000).toISOString().slice(0, 10); }
+      function plusMois(ym, n) { var y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1 + n; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return y + '-' + ('0' + (m + 1)).slice(-2); }
+      function pad6(n) { return ('000000' + n).slice(-6); }
+      function somme(a, f) { var s = 0; a.forEach(function (x) { s += f(x); }); return s; }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+      var IC = { x: ico('<path d="M18 6 6 18M6 6l12 12"/>'), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>', 15), lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 14), plus: ico('<path d="M12 5v14M5 12h14"/>') };
+      function pill(c, t) { return '<span class="mis-pill ' + c + '">' + esc(t) + '</span>'; }
+      function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
+      function qui() { return admin() ? 'Awa Diallo' : 'Kofi Santos'; }
+      function hash(s) { var h = 2166136261, i, out = ''; for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } for (i = 0; i < 2; i++) { h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; out += ('00000000' + h.toString(16)).slice(-8); } return out; }
+      function maintenant() { var d = new Date(); return AUJ + 'T' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+
+      /* ── Calculs : tout se déduit des lignes ── */
+      function ligneCalc(l) { var ht = l.qte * l.pu, t = Math.floor((ht * l.tva + 50) / 100); return { ht: ht, tva: t, ttc: ht + t }; }
+      function recalc(f) { f.lignes.forEach(function (l) { var c = ligneCalc(l); l.ht = c.ht; l.tvaMt = c.tva; l.ttc = c.ttc; }); f.ht = somme(f.lignes, function (l) { return l.ht; }); f.tva = somme(f.lignes, function (l) { return l.tvaMt; }); f.ttc = f.ht + f.tva; }
+      function avoirsDe(f) { return S.avoirs.filter(function (a) { return a.facture === f.id; }); }
+      function mesF(f) {
+        var av = somme(avoirsDe(f), function (a) { return a.ttc; }), cash = somme(f.paiements.filter(function (p) { return p.mode !== 'CREDIT'; }), function (p) { return p.montant; });
+        var cr = somme(f.paiements.filter(function (p) { return p.mode === 'CREDIT'; }), function (p) { return p.montant; });
+        var net = f.ttc - av, reste = Math.max(0, net - cash - cr), exces = Math.max(0, cash + cr - net);
+        return { av: av, cash: cash, cr: cr, net: net, reste: reste, exces: exces, ret: reste > 0 && f.echeance < AUJ ? ecartJours(f.echeance, AUJ) : 0 };
+      }
+      function statut(f) {
+        if (f.etat === 'BROUILLON') return { k: 'brouillon', lib: 'Brouillon', cls: 'mute' };
+        var m = mesF(f);
+        if (m.net === 0) return { k: 'annulee', lib: 'Annulée par avoir', cls: 'mute' };
+        if (m.reste === 0) return { k: 'payee', lib: 'Payée', cls: 'ok' };
+        if (m.ret > 0) return { k: 'retard', lib: 'En retard de ' + pl(m.ret, 'jour', 'jours'), cls: 'ko', partielle: m.cash + m.cr > 0 };
+        if (m.cash + m.cr > 0) return { k: 'partielle', lib: 'Payée en partie', cls: 'warn', partielle: true };
+        return { k: 'apayer', lib: 'À payer', cls: 'info' };
+      }
+      function bilan(cl) {
+        var b = { facture: 0, avoirs: 0, encaisse: 0, resteDu: 0, retard: 0, credit: 0 };
+        S.factures.forEach(function (f) { if (f.etat !== 'EMISE' || (cl && f.client !== cl)) return; var m = mesF(f); b.facture += f.ttc; b.avoirs += m.av; b.encaisse += m.cash; b.resteDu += m.reste; if (m.ret > 0) b.retard += m.reste; b.credit += m.exces - m.cr; });
+        return b;
+      }
+      function parId(L, id) { var r = null; L.forEach(function (x) { if (x.id === id) r = x; }); return r; }
+      function clientDe(id) { return parId(S.clients, id); }
+      function missionDe(cid) { var r = null; S.missions.forEach(function (m) { if (m.client === cid) r = m; }); return r; }
+      function nomOuvert() { var e = document.querySelector('.dc-sub[data-dc="open"] h2[data-dc-nom]'); return e ? e.textContent.trim() : ''; }
+      function nbFacturee(pid) { var n = 0; S.factures.forEach(function (f) { if (f.etat === 'EMISE') f.lignes.forEach(function (l) { if (l.prest === pid) n++; }); }); return n; }
+      function compte() { return parId(S.comptes, S.reglages.compte); }
+      function lienEtat(m) {
+        var c = m.courante, l = c.lien;
+        if (c.etat === 'SIGNEE') return 'UTILISE';
+        if (!l) return null;
+        if (l.etat !== 'ACTIF') return l.etat;
+        return ecartJours(c.envoyeLe, AUJ) > 7 ? 'EXPIRE' : 'ACTIF';
+      }
+      function prixLigne(l) { return ligneCalc(l).ttc; }
+      function honoraires(m) {
+        var g = { FORFAIT: 0, MENSUELLE: 0, TRIMESTRIELLE: 0, ANNUELLE: 0, VOLUME: 0 };
+        m.lignes.forEach(function (l) { var t = prixLigne(l); if (l.type === 'FORFAIT') g.FORFAIT += t; else if (l.type === 'VOLUME') g.VOLUME += t; else g[l.periodicite] += t; });
+        var p = [];
+        if (g.FORFAIT) p.push(fcfa(g.FORFAIT) + ' une fois');
+        if (g.MENSUELLE) p.push(fcfa(g.MENSUELLE) + ' par mois');
+        if (g.TRIMESTRIELLE) p.push(fcfa(g.TRIMESTRIELLE) + ' par trimestre');
+        if (g.ANNUELLE) p.push(fcfa(g.ANNUELLE) + ' par an');
+        if (g.VOLUME) p.push('et au réel pour l’archivage ou les bulletins');
+        return p.join(' · ');
+      }
+      function labelPeriode(l, ym) {
+        var y = ym.slice(0, 4), mo = +ym.slice(5, 7);
+        if (l.periodicite === 'MENSUELLE') return MOIS[mo - 1] + ' ' + y;
+        if (l.periodicite === 'TRIMESTRIELLE') return 'trimestre ' + (Math.floor((mo - 1) / 3) + 1) + ' ' + y;
+        return 'année ' + y;
+      }
+      /* la prochaine facture d'une mission signée : forfaits pas encore facturés + échéances d'abonnement du mois qui vient */
+      function prochaineFacture(m) {
+        if (!m || m.courante.etat !== 'SIGNEE') return null;
+        var lignes = [], per = null, objets = [];
+        m.lignes.forEach(function (l) {
+          var deja = S.factures.filter(function (f) { return f.mission === m.id && f.lignes.some(function (x) { return x.prest === l.prest; }); });
+          if (l.type === 'FORFAIT' && !deja.length) { lignes.push({ prest: l.prest, lib: l.lib, qte: 1, pu: l.pu, tva: l.tva }); objets.push('Forfait'); }
+          if (l.type === 'ABONNEMENT') {
+            var last = null; deja.forEach(function (f) { if (f.periode && (!last || f.periode > last)) last = f.periode; });
+            var n = l.periodicite === 'MENSUELLE' ? 1 : l.periodicite === 'TRIMESTRIELLE' ? 3 : 12, next = last ? plusMois(last, n) : m.effet.slice(0, 7);
+            if (plusJours(next + '-01', 0) <= plusJours(AUJ, 31)) { lignes.push({ prest: l.prest, lib: l.lib + ' — ' + labelPeriode(l, next), qte: 1, pu: l.pu, tva: l.tva }); per = per && per > next ? per : next; objets.push(l.lib + ' — ' + labelPeriode(l, next)); }
+          }
+        });
+        return lignes.length ? { lignes: lignes, periode: per, objet: objets.join(' · ') } : null;
+      }
+
+      /* ── Numéros, émission, crédit, paiement, avoir ── */
+      function dernierNumero(pref, an) { var n = 0, deb = pref + '-' + an + '-'; S.factures.concat(S.avoirs).forEach(function (x) { if (x.numero && x.numero.indexOf(deb) === 0) n = Math.max(n, +x.numero.slice(-6)); }); return n; }
+      function appliquerCredit(f) { var c = bilan(f.client).credit; if (c > 0) { var u = Math.min(c, mesF(f).reste); if (u > 0) f.paiements.push({ date: AUJ, montant: u, mode: 'CREDIT' }); } }
+      function emettre(f) {
+        var an = AUJ.slice(0, 4);
+        f.numero = 'HON-' + an + '-' + pad6(dernierNumero('HON', an) + 1); f.etat = 'EMISE'; f.emiseLe = AUJ; f.emisePar = qui(); f.echeance = plusJours(AUJ, S.reglages.delai);
+        appliquerCredit(f); journalise('Facture ' + f.numero + ' émise');
+      }
+      function nouvelleFacture(m, pf) {
+        var f = { id: 'F-' + (++U.seq), client: m.client, mission: m.id, objet: pf.objet, numero: null, etat: 'BROUILLON', periode: pf.periode || null, creeLe: AUJ, creePar: qui(), emiseLe: null, emisePar: null, echeance: null, lignes: copie(pf.lignes), paiements: [] };
+        recalc(f); S.factures.push(f); return f;
+      }
+      function allouer(cid, montant, premiere) {
+        var L = S.factures.filter(function (f) { return f.etat === 'EMISE' && f.client === cid && mesF(f).reste > 0; });
+        L.sort(function (a, b) { if (a.id === premiere) return -1; if (b.id === premiere) return 1; return a.emiseLe < b.emiseLe ? -1 : a.emiseLe > b.emiseLe ? 1 : a.numero < b.numero ? -1 : 1; });
+        var parts = [], rest = montant;
+        L.forEach(function (f) { var r = mesF(f).reste, v = Math.min(rest, r); if (v > 0) { parts.push({ f: f, m: v }); rest -= v; } });
+        return { parts: parts, reste: rest, du: somme(L, function (f) { return mesF(f).reste; }) };
+      }
+      function restantAvoirTtc(f) { return f.ttc - somme(avoirsDe(f), function (a) { return a.ttc; }); }
+      function faireAvoir(f, ht, total, motif) {
+        var an = AUJ.slice(0, 4), lignes;
+        if (total) lignes = f.lignes.map(function (l) { return { prest: l.prest, lib: l.lib, qte: l.qte, pu: l.pu, tva: l.tva }; });
+        else lignes = [{ prest: null, lib: 'Avoir sur ' + f.numero, qte: 1, pu: ht, tva: S.reglages.tva }];
+        var a = { id: 'A-' + (++U.seq), numero: 'AVO-' + an + '-' + pad6(dernierNumero('AVO', an) + 1), facture: f.id, date: AUJ, par: qui(), motif: motif || 'Correction de la facture', lignes: lignes };
+        recalc(a); S.avoirs.push(a); journalise('Avoir ' + a.numero + ' sur ' + f.numero); return a;
+      }
+      function journalise() { /* la trace vit dans le journal du dossier (serveur) : rien à écrire ici */ }
+
+      /* ── Documents (lettre, facture) ── */
+      function docLettre(m, cl) {
+        var c = m.courante, sg = c.signataire, ca = S.cabinet;
+        var lg = m.lignes.map(function (l) { return '<tr><td>' + esc(l.lib) + (l.type === 'VOLUME' ? ' (' + l.qte + ' ' + (l.unite || 'unité') + (l.qte > 1 ? 's' : '') + ' prévues)' : '') + '<br><span style="color:#64748b">' + esc(TYPES[l.type]) + (l.periodicite ? ', ' + PERIO[l.periodicite] : '') + '</span></td><td class="r">' + fr(l.pu) + (l.type === 'VOLUME' ? ' / ' + (l.unite || 'unité') : '') + '</td><td class="r">' + fr(ligneCalc(l).ttc) + '</td></tr>'; }).join('');
+        return '<div class="mis-doc"><div><b>' + esc(ca.nom) + '</b><br>' + esc(ca.adresse) + ' · NIF ' + esc(ca.nif) + ' · RCCM ' + esc(ca.rccm) + '</div>' +
+          '<h4>Lettre de mission' + (c.n > 1 ? ' — avenant n° ' + c.n : '') + '</h4>' +
+          '<div>À l’attention de <b>' + esc(sg.nom) + '</b>, ' + esc(sg.fonction.toLowerCase()) + ' de <b>' + esc(cl.nom) + '</b> (NIF ' + esc(cl.nif) + ').</div>' +
+          '<div><b>Objet.</b> ' + esc(m.perimetre) + '</div>' +
+          '<table><thead><tr><th>Prestation</th><th class="r">Prix HT (FCFA)</th><th class="r">TTC</th></tr></thead><tbody>' + lg + '</tbody></table>' +
+          '<div><b>Durée.</b> ' + m.duree + ' mois à compter du ' + jjmmaa(m.effet) + '.</div>' +
+          '<div><b>Honoraires.</b> ' + esc(honoraires(m)) + ', TVA de ' + S.reglages.tva + ' % comprise. Facturation à la signature pour les forfaits, à chaque échéance pour les abonnements ; paiement sous ' + S.reglages.delai + ' jours.</div>' +
+          '<div><b>Responsabilités.</b> Le cabinet tient la mission avec diligence et la confie à ' + esc(m.responsable) + '. Le client remet ses pièces dans les délais convenus et répond de l’exactitude de ses déclarations.</div>' +
+          '<div style="margin-top:0.4rem">Bon pour accord, ' + esc(sg.nom) + ' — <i>' + (c.etat === 'SIGNEE' ? 'signée le ' + jjmmaa(c.signeLe) : 'signature') + '</i></div>' +
+          '<div class="pied">Modèle de base ' + esc(D0.modele.version) + ' de Money Vibes · version ' + c.n + (c.empreinte ? ' · empreinte ' + esc(c.empreinte) : '') + '</div></div>';
+      }
+      function docFacture(f, cl) {
+        var ca = S.cabinet, st = statut(f), taux = {};
+        f.lignes.forEach(function (l) { var t = taux[l.tva] || (taux[l.tva] = { ht: 0, tva: 0 }); t.ht += l.ht; t.tva += l.tvaMt; });
+        var lg = f.lignes.map(function (l) { return '<tr><td>' + esc(l.lib) + '</td><td class="r">' + l.qte + '</td><td class="r">' + fr(l.pu) + '</td><td class="r">' + l.tva + ' %</td><td class="r">' + fr(l.ht) + '</td><td class="r">' + fr(l.tvaMt) + '</td><td class="r">' + fr(l.ttc) + '</td></tr>'; }).join('');
+        var par = Object.keys(taux).map(function (k) { return 'TVA ' + k + ' % : base ' + fr(taux[k].ht) + ' → ' + fr(taux[k].tva) + ' FCFA'; }).join(' · ');
+        var m = parId(S.missions, f.mission);
+        return '<div class="mis-doc"><div><b>' + esc(ca.nom) + '</b><br>' + esc(ca.adresse) + '<br>NIF ' + esc(ca.nif) + ' · RCCM ' + esc(ca.rccm) + '</div>' +
+          '<h4>' + (f.numero ? 'Facture ' + esc(f.numero) : 'Brouillon de facture (sans numéro)') + '</h4>' +
+          '<div>Client : <b>' + esc(cl.nom) + '</b>, ' + esc(cl.adresse) + ' · NIF ' + esc(cl.nif) + '</div>' +
+          '<div>' + (f.emiseLe ? 'Émise le ' + jjmmaa(f.emiseLe) + ' · à payer avant le ' + jjmmaa(f.echeance) : 'Préparée le ' + jjmmaa(f.creeLe) + ' : le numéro et les dates viennent à l’émission') + (m ? ' · mission ' + esc(m.id) : '') + '</div>' +
+          '<table><thead><tr><th>Désignation</th><th class="r">Qté</th><th class="r">PU HT</th><th class="r">TVA</th><th class="r">HT</th><th class="r">TVA</th><th class="r">TTC</th></tr></thead><tbody>' + lg + '</tbody></table>' +
+          '<div>' + par + '</div><div class="mis-total">Total HT ' + fr(f.ht) + ' · TVA ' + fr(f.tva) + ' · TTC ' + fr(f.ttc) + ' FCFA</div>' +
+          (f.numero ? '<div class="pied">' + esc(st.lib) + (mesF(f).reste ? ' · reste à payer ' + fr(mesF(f).reste) + ' FCFA' : '') + '</div>' : '') + '</div>';
+      }
+      function docAvoir(a, cl) {
+        var f = parId(S.factures, a.facture), ca = S.cabinet;
+        var lg = a.lignes.map(function (l) { return '<tr><td>' + esc(l.lib) + '</td><td class="r">' + fr(l.ht) + '</td><td class="r">' + fr(l.tvaMt) + '</td><td class="r">' + fr(l.ttc) + '</td></tr>'; }).join('');
+        return '<div class="mis-doc"><div><b>' + esc(ca.nom) + '</b> · NIF ' + esc(ca.nif) + '</div><h4>Avoir ' + esc(a.numero) + '</h4><div>Corrige la facture <b>' + esc(f.numero) + '</b> de ' + esc(cl.nom) + ' · émis le ' + jjmmaa(a.date) + ' · ' + esc(a.motif) + '</div>' +
+          '<table><thead><tr><th>Désignation</th><th class="r">HT</th><th class="r">TVA</th><th class="r">TTC</th></tr></thead><tbody>' + lg + '</tbody></table><div class="mis-total">Avoir : ' + fr(a.ttc) + ' FCFA TTC</div></div>';
+      }
+
+      /* ── Journal du dossier : une lettre signée est une preuve de mandat de plus ── */
+      function parseJr(txt) { var m = /(\d{1,2})\s+([a-zéûô]+)\s+(\d{4})/i.exec(txt); if (!m) return 0; var i = MOIS.indexOf(m[2].toLowerCase()); return +m[3] * 10000 + (i + 1) * 100 + (+m[1]); }
+      function syncJournal() {
+        var tb = document.querySelector('.dc-sub[data-dc="open"] [data-dc-panel-edit="journal"] tbody'); if (!tb) return;
+        tb.querySelectorAll('tr[data-mis-jr]').forEach(function (r) { r.remove(); });
+        var cl = S.clients.filter(function (c) { return c.nom === nomOuvert(); })[0], n = 0;
+        var badge = document.querySelector('.dc-sub[data-dc="open"] [data-dc-panel-edit="journal"] .dc-badge.mute');
+        if (badge && !badge.dataset.misBase) badge.dataset.misBase = String(parseInt(badge.textContent, 10) || 0);
+        var m = cl && missionDe(cl.id);
+        if (m) {
+          var preuves = m.historique.filter(function (h) { return h.etat === 'SIGNEE'; }).concat(m.courante.etat === 'SIGNEE' ? [m.courante] : []);
+          preuves.forEach(function (c) {
+            var d = c.signeLe.slice(0, 10), k = +d.replace(/-/g, ''), tr = document.createElement('tr'), cible = null;
+            Array.prototype.forEach.call(tb.querySelectorAll('tr:not([data-mis-jr])'), function (r) { var w = r.querySelector('.jr-when'); if (!cible && w && parseJr(w.textContent) < k) cible = r; });
+            tr.setAttribute('data-mis-jr', '1');
+            tr.innerHTML = '<td class="jr-when"><b>' + hhmm(c.signeLe) + '</b>' + (+d.slice(8)) + ' ' + MOIS[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4) + '</td><td class="jr-acte t-mission"><span class="dot"></span>Preuve de mandat ajoutée</td><td class="jr-qui">' + esc(c.mode === 'LIEN' ? c.signataire.nom + ' (lien d’acceptation)' : m.responsable) + '</td><td><div class="jr-fields"><div class="jr-f"><span class="k">Lettre de mission</span><span class="a vide">non signée</span><span class="arrow">→</span><span class="b">version ' + c.n + ' signée</span></div><div class="jr-f"><span class="k">Attestation de mandat</span><span class="b">toujours valable</span></div></div></td>';
+            if (cible) tb.insertBefore(tr, cible); else tb.appendChild(tr);
+            n++;
+          });
+        }
+        if (badge && badge.dataset.misBase) badge.textContent = (+badge.dataset.misBase + n) + ' actes';
+      }
+
+      /* ═════ Rendus ═════ */
+      function nonOuvert() {
+        return '<div class="mis-card"><div class="mis-empty"><b>Les missions et les factures ne sont pas encore ouvertes pour votre cabinet.</b><br>Demandez-en l’ouverture à Money Vibes : le catalogue, les lettres et les factures apparaîtront ici.<div style="margin-top:0.7rem"><button class="btn btn-primary" type="button" data-mis-act="demander-ouverture">Demander l’ouverture</button></div></div></div>';
+      }
+      function steps(m) {
+        var c = m.courante, i = ETAPES.indexOf(c.etat);
+        return '<div class="mis-steps">' + ETAPES.map(function (e, k) { return '<i class="' + (k < i ? 'fait' : k === i ? 'cour' : '') + '">' + ETAPE_LIB[e] + '</i>'; }).join('→') + '</div>';
+      }
+      function pillMission(m) {
+        var c = m.courante, le = lienEtat(m);
+        if (c.etat === 'BROUILLON') return pill('mute', 'Brouillon');
+        if (c.etat === 'ENVOYEE') return le === 'ACTIF' ? pill('info', 'Envoyée au client') : pill('ko', le === 'EXPIRE' ? 'Lien expiré' : le === 'BLOQUE' ? 'Lien bloqué' : 'Lien annulé');
+        if (c.etat === 'SIGNEE') return pill('ok', 'Signée le ' + jjmmaa(c.signeLe));
+        return pill('mute', ETAPE_LIB[c.etat]);
+      }
+      function tiles(b, avecAvoirs) {
+        return '<div class="mis-stat"><div>Facturé<b>' + fr(b.facture) + '</b><small>FCFA TTC' + (avecAvoirs && b.avoirs ? ' · dont avoirs −' + fr(b.avoirs) : '') + '</small></div><div>Encaissé<b>' + fr(b.encaisse) + '</b><small>FCFA reçus</small></div><div>Reste dû<b>' + fr(b.resteDu) + '</b><small>FCFA à encaisser</small></div><div class="' + (b.retard ? 'ko' : '') + '">En retard<b>' + fr(b.retard) + '</b><small>' + (b.retard ? 'FCFA dépassés' : 'rien de dépassé') + '</small></div><div>Crédit du client<b>' + fr(b.credit) + '</b><small>' + (b.credit ? 'déduit de sa prochaine facture' : 'aucun') + '</small></div></div>';
+      }
+      function btn(act, lib, cls, id, dis, titre) { return '<button class="btn ' + (cls || 'btn-ghost') + ' btn-sm" type="button" data-mis-act="' + act + '"' + (id ? ' data-id="' + esc(id) + '"' : '') + (dis ? ' disabled title="' + esc(titre || REFUS) + '"' : '') + '>' + lib + '</button>'; }
+      function btnG(act, lib, id, dis) { return '<button class="btn btn-primary" type="button" data-mis-act="' + act + '"' + (id ? ' data-id="' + esc(id) + '"' : '') + (dis ? ' disabled title="' + REFUS + '"' : '') + '>' + lib + '</button>'; }
+
+      /* — l'étape suivante de la mission — */
+      function suite(cl, m) {
+        var a = admin();
+        if (!m) return { txt: 'Ce client n’a pas encore de mission. Choisissez ses prestations : la lettre se prépare toute seule.', main: btnG('m-compo', 'Composer la mission', cl.id) };
+        var c = m.courante, le = lienEtat(m), sg = c.signataire;
+        if (c.etat === 'BROUILLON') return { txt: 'La lettre est prête à partir. ' + esc(sg.nom) + ' recevra un lien par e-mail et un code par SMS.', main: btnG('m-envoyer', 'Envoyer la lettre à ' + esc(sg.nom), m.id, !a), alt: btn('m-modif', 'Changer les prestations', 'btn-ghost', m.id) + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : 'Votre brouillon attend l’associé : seul l’associé envoie la lettre.' };
+        if (c.etat === 'ENVOYEE') {
+          if (le === 'ACTIF') { var reste = 7 - ecartJours(c.envoyeLe, AUJ); return { txt: 'En attente de ' + esc(sg.nom) + ' : le lien est valable jusqu’au ' + jjmmaa(plusJours(c.envoyeLe, 7)) + (reste >= 0 ? ' (encore ' + pl(reste, 'jour', 'jours') + ')' : '') + '.', main: btnG('m-scan', 'Déposer la lettre signée', m.id, !a), alt: btn('m-page', 'Voir ce que reçoit le client', 'btn-ghost', m.id) + btn('m-annuler', 'Annuler le lien', 'btn-ghost', m.id, !a) + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : REFUS }; }
+          var why = le === 'EXPIRE' ? 'Le lien a expiré le ' + jjmmaa(plusJours(c.envoyeLe, 7)) + ' : ' + esc(sg.nom) + ' ne peut plus l’ouvrir.' : le === 'BLOQUE' ? 'Trois codes faux : le lien est bloqué.' : 'Vous avez annulé le lien.';
+          return { txt: why, late: true, main: btnG('m-envoyer', 'Envoyer un nouveau lien', m.id, !a), alt: btn('m-scan', 'Déposer la lettre signée', 'btn-ghost', m.id, !a) + btn('m-page', 'Voir ce que verrait le client', 'btn-ghost', m.id), phrase: a ? '' : REFUS };
+        }
+        if (c.etat === 'SIGNEE') {
+          var pf = prochaineFacture(m), br = S.factures.filter(function (f) { return f.mission === m.id && f.etat === 'BROUILLON'; });
+          if (br.length) return { txt: br.length === 1 ? 'Une facture est prête : elle attend l’associé pour être émise.' : br.length + ' factures sont prêtes : elles attendent l’associé pour être émises.', main: btnG('f-tout', br.length === 1 ? 'Émettre la facture' : 'Tout émettre', m.id, !a), phrase: a ? '' : 'L’associé émet les factures.' };
+          if (pf) return { txt: 'Prochaine étape : facturer ' + esc(pf.objet.toLowerCase()) + ' (' + fcfa(somme(pf.lignes, function (l) { return ligneCalc(l).ttc; })) + ' TTC).', main: btnG('f-preparer', 'Préparer cette facture', m.id) };
+          return { txt: 'Tout est à jour : rien à facturer avant la prochaine échéance.', ok: true };
+        }
+        return { txt: 'Mission terminée.', ok: true };
+      }
+
+      function rendDos() {
+        var el = document.querySelector('[data-mis-dos]'); if (!el) return;
+        if (!S.ouvert) { el.innerHTML = nonOuvert(); return; }
+        var cl = S.clients.filter(function (c) { return c.nom === nomOuvert(); })[0];
+        if (!cl) { el.innerHTML = '<div class="mis-card"><div class="mis-empty">Ce dossier est celui du cabinet lui-même : il n’a ni mission ni facture à préparer.</div></div>'; return; }
+        var m = missionDe(cl.id), st = suite(cl, m), h = '', fl = S.factures.filter(function (f) { return f.client === cl.id; });
+        h += '<div class="mis-card"><div class="mis-head"><div><h3>Mission de ' + esc(cl.nom) + '</h3><div class="sub">' + (m ? 'Responsable : ' + esc(m.responsable) + ' · à compter du ' + jjmmaa(m.effet) + ' pour ' + m.duree + ' mois' : 'Aucune mission pour l’instant') + '</div></div><div>' + (m ? pillMission(m) : pill('mute', 'Pas de mission')) + '</div></div>';
+        if (m) h += '<div style="margin-top:0.6rem">' + steps(m) + '</div>';
+        h += '</div>';
+        h += '<div class="mis-next"><b>Prochaine étape</b><div class="mis-todo' + (st.late ? ' late' : '') + '"><span>' + st.txt + (st.phrase ? '<br><small style="color:var(--muted-fg);font-weight:400">' + IC.lock + ' ' + st.phrase + '</small>' : '') + '</span>' + (st.main || '') + '</div>' + (st.alt ? '<div class="mis-acts">' + st.alt + '</div>' : '') + '</div>';
+        if (m) {
+          var c = m.courante;
+          h += '<div class="mis-card"><div class="mis-head"><div><h3 style="font-size:0.95rem">Ce que le client a accepté</h3></div>' + (c.etat === 'SIGNEE' ? btn('m-avenant', 'Faire un avenant', 'btn-ghost', m.id, !admin()) : (c.etat === 'BROUILLON' ? btn('m-modif', 'Modifier', 'btn-ghost', m.id) : '')) + '</div>';
+          h += '<div class="mis-list" style="margin-top:0.5rem"><div class="cap">Prestations</div>' + m.lignes.map(function (l) { var t = ligneCalc(l); return '<div class="mis-row pres"><div class="t">' + esc(l.lib) + '<small>' + esc(TYPES[l.type]) + (l.periodicite ? ', ' + PERIO[l.periodicite] : '') + (l.type === 'VOLUME' ? ' · ' + l.qte + ' ' + (l.unite || 'unité') + (l.qte > 1 ? 's' : '') + ' prévues' : '') + '</small></div><div class="m">' + fr(l.pu) + ' HT' + (l.type === 'VOLUME' ? ' / ' + esc(l.unite || 'unité') : '') + '</div><div class="m">TVA ' + l.tva + ' %</div><div class="m">' + fr(t.ttc) + ' TTC</div><span></span></div>'; }).join('') + '</div>';
+          h += '<p style="margin:0.6rem 0 0" class="mis-total">' + esc(honoraires(m)) + '</p>';
+          h += '<dl class="mis-kv" style="margin-top:0.6rem"><dt>Périmètre</dt><dd>' + esc(m.perimetre) + '</dd><dt>Signataire déclaré</dt><dd>' + esc(c.signataire.nom) + ', ' + esc(c.signataire.fonction.toLowerCase()) + ' · ' + esc(c.signataire.tel) + '</dd><dt>Lettre</dt><dd>version ' + c.n + ' · ' + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id) + '</dd>';
+          if (c.etat === 'SIGNEE') h += '<dt>Signature</dt><dd>' + (c.mode === 'LIEN' ? 'Acceptée par ' + esc(c.signataire.nom) + ' le ' + jjmmaa(c.signeLe) + ' à ' + hhmm(c.signeLe) + ' · code reçu par SMS' : 'Lettre signée déposée le ' + jjmmaa(c.signeLe) + ' (' + esc(c.fichier ? c.fichier.nom : 'scan') + ')') + '<br><small style="color:var(--muted-fg)">Empreinte de la lettre : ' + esc(c.empreinte) + ' · une lettre signée ne se modifie plus ; un avenant crée une nouvelle version.</small></dd>';
+          h += '</dl>';
+          if (m.historique.length) h += '<p style="margin:0.5rem 0 0;font-size:0.8rem;color:var(--muted-fg)">Versions précédentes : ' + m.historique.map(function (x) { return 'v' + x.n + ' signée le ' + jjmmaa(x.signeLe); }).join(' · ') + '</p>';
+          h += '</div>';
+          var pre = m.historique.filter(function (x) { return x.etat === 'SIGNEE'; }).concat(c.etat === 'SIGNEE' ? [c] : []);
+          h += '<div class="mis-note ' + (pre.length ? 'ok' : '') + '">' + IC.info + '<span><b>Preuves du mandat.</b> L’attestation du 12 janvier 2024 reste valable' + (pre.length ? ', et ' + (pre.length > 1 ? 'les lettres de mission signées s’y ajoutent' : 'la lettre de mission signée le ' + jjmmaa(pre[0].signeLe) + ' s’y ajoute') + ' (voir le journal du dossier).' : '. Une fois la lettre signée, elle s’y ajoutera.') + '</span></div>';
+        }
+        h += '<div class="mis-card"><div class="mis-head"><div><h3 style="font-size:0.95rem">Factures de ' + esc(cl.nom) + '</h3><div class="sub">Une facture émise ne se modifie plus : on fait un avoir.</div></div></div>';
+        if (fl.length) { var b = bilan(cl.id); h += '<div style="margin-top:0.6rem">' + tiles(b, true) + '</div>'; if (b.resteDu > 0) h += '<div class="mis-acts" style="margin-top:0.6rem">' + btn('f-payer', 'Saisir un paiement', 'btn-primary', cl.id, !admin()) + (admin() ? '' : '<small style="color:var(--muted-fg)">' + REFUS + '</small>') + '</div>'; }
+        h += '<div style="margin-top:0.6rem">' + tableFactures(fl, false) + '</div>' + (m && m.courante.etat === 'SIGNEE' ? '<div class="mis-acts" style="margin-top:0.6rem">' + btn('f-autre', 'Facturer autre chose (archivage, bulletins…)', 'btn-ghost', m.id) + '</div>' : '') + '</div>';
+        el.innerHTML = h;
+      }
+
+      function tableFactures(L, avecClient) {
+        if (!L.length) return '<div class="mis-list"><div class="mis-empty">Aucune facture pour l’instant.</div></div>';
+        var a = admin();
+        L = L.slice().sort(function (x, y) { var bx = x.etat === 'BROUILLON' ? 0 : 1, by = y.etat === 'BROUILLON' ? 0 : 1; if (bx !== by) return bx - by; return (y.emiseLe || y.creeLe) < (x.emiseLe || x.creeLe) ? -1 : 1; });
+        var h = '<div class="mis-list"><div class="cap">Factures</div>';
+        L.forEach(function (f) {
+          var st = statut(f), m = f.etat === 'EMISE' ? mesF(f) : null, cl = clientDe(f.client);
+          h += '<div class="mis-row" data-mis-fid="' + f.id + '" data-mis-etat="' + f.etat + '"><div class="t">' + (f.numero ? esc(f.numero) : 'Brouillon') + (avecClient ? ' · ' + esc(cl.nom) : '') + '<small>' + esc(f.objet) + ' · ' + (f.emiseLe ? 'émise le ' + jjmmaa(f.emiseLe) + ', à payer avant le ' + jjmmaa(f.echeance) : 'préparée le ' + jjmmaa(f.creeLe) + ' par ' + esc(f.creePar)) + '</small></div>';
+          h += '<div>' + pill(st.cls, st.lib) + (st.partielle && st.k === 'retard' ? '<small>et payée en partie</small>' : '') + '</div>';
+          h += '<div class="m">' + fr(f.ttc) + '<small>TTC</small></div>';
+          h += '<div class="m ' + (st.k === 'retard' ? 'ko' : '') + '">' + (m ? (m.reste ? fr(m.reste) + '<small>reste dû</small>' : '—') : '<small>pas encore due</small>') + '</div>';
+          h += '<div class="acts">';
+          if (f.etat === 'BROUILLON') h += btn('f-emettre', 'Émettre', 'btn-primary', f.id, !a) + btn('f-modif', 'Modifier', 'btn-ghost', f.id) + btn('f-voir', 'Voir', 'btn-ghost', f.id) + btn('f-suppr', 'Supprimer', 'btn-ghost', f.id);
+          else {
+            if (m.reste > 0 && a) h += btn('f-payer', 'Saisir un paiement', 'btn-primary', f.id);
+            h += btn('f-voir', 'Voir et télécharger', 'btn-ghost', f.id);
+            if (m.reste > 0 && compte()) h += btn('f-lien', 'Lien de paiement', 'btn-ghost', f.id);
+            if (m.net > 0 && a) h += btn('f-avoir', 'Faire un avoir', 'btn-ghost', f.id);
+          }
+          h += '</div></div>';
+          if (f.etat === 'BROUILLON' && !a) h += '<div class="mis-row sub"><span>' + IC.lock + ' L’associé émet cette facture : <b>' + REFUS + '</b></span><span></span></div>';
+          avoirsDe(f).forEach(function (av) { h += '<div class="mis-row sub" data-mis-aid="' + av.id + '"><span>Avoir <b>' + esc(av.numero) + '</b> du ' + jjmmaa(av.date) + ' sur ' + esc(f.numero) + ' : −' + fr(av.ttc) + ' FCFA' + (m && m.exces > 0 ? ' · le client a déjà payé : ' + fr(m.exces) + ' FCFA de crédit' : '') + '</span>' + btn('a-voir', 'Voir l’avoir', 'btn-ghost', av.id) + '</div>'; });
+          (f.paiements || []).forEach(function (p) { h += '<div class="mis-row sub"><span>' + (p.mode === 'CREDIT' ? 'Crédit du client déduit' : 'Paiement reçu') + ' le ' + jjmmaa(p.date) + ' · ' + MODES[p.mode] + ' : ' + fr(p.montant) + ' FCFA</span><span></span></div>'; });
+        });
+        return h + '</div>';
+      }
+
+      function rendFac() {
+        var el = document.querySelector('[data-mis-fac]'); if (!el) return;
+        if (!S.ouvert) { el.innerHTML = nonOuvert(); return; }
+        var a = admin(), h = '', br = S.factures.filter(function (f) { return f.etat === 'BROUILLON'; }), late = S.factures.filter(function (f) { return f.etat === 'EMISE' && mesF(f).ret > 0; });
+        var b = bilan(null);
+        h += '<div class="mis-card"><div class="mis-head"><div><h3>Facturation des clients</h3><div class="sub">Les honoraires de votre cabinet : ce que vous avez facturé, ce qui est arrivé, ce qu’il reste à encaisser. L’abonnement de votre cabinet à Prospera est ailleurs (menu Abonnement).</div></div></div><div style="margin-top:0.7rem">' + tiles(b, true) + '</div></div>';
+        var cp = compte();
+        h += '<div class="mis-note ' + (cp ? '' : 'warn') + '">' + IC.info + '<span>' + (cp ? 'Les liens de paiement arrivent sur <b>votre</b> compte : ' + esc(cp.libelle) + '.' : 'Aucun compte d’encaissement n’est déclaré : pas de lien de paiement. Vous saisissez les paiements à la main, ou vous déclarez votre compte dans Catalogue › Réglages.') + '</span></div>';
+        var todo = [];
+        if (br.length) todo.push('<div class="mis-todo"><span>' + (br.length === 1 ? 'Une facture est préparée et attend d’être émise.' : br.length + ' factures sont préparées et attendent d’être émises.') + (a ? ' Les numéros seront attribués maintenant, à la suite.' : '') + '</span>' + btnG('f-tout', br.length === 1 ? 'Émettre la facture' : 'Tout émettre', null, !a) + '</div>');
+        if (late.length) todo.push('<div class="mis-todo late"><span>' + (late.length === 1 ? 'Une facture est en retard' : late.length + ' factures sont en retard') + ' : ' + fcfa(somme(late, function (f) { return mesF(f).reste; })) + ' à relancer.</span>' + btn('fil', 'Voir les retards', 'btn-ghost', 'retard') + '</div>');
+        h += '<div class="mis-next"><b>Prochaine étape</b>' + (todo.length ? todo.join('') : '<div class="mis-todo"><span>Rien à faire aujourd’hui : tout est émis et rien n’est en retard.</span></div>') + (a ? '' : '<small style="color:var(--muted-fg)">' + IC.lock + ' ' + REFUS + ' Vous préparez les brouillons, l’associé les émet.</small>') + '</div>';
+        h += '<div class="mis-list"><div class="cap">Par client</div>' + S.clients.map(function (c) {
+          var x = bilan(c.id), m = missionDe(c.id);
+          return '<div class="mis-row cli"><div class="t">' + esc(c.nom) + '<small>' + (m ? ETAPE_LIB[m.courante.etat].toLowerCase() : 'sans mission') + '</small></div><div class="m">' + fr(x.facture) + '<small>facturé</small></div><div class="m">' + fr(x.encaisse) + '<small>encaissé</small></div><div class="m">' + fr(x.resteDu) + '<small>reste dû</small></div><div class="m ' + (x.retard ? 'ko' : '') + '">' + fr(x.retard) + '<small>en retard</small></div><div class="m">' + fr(x.credit) + '<small>crédit</small></div><div class="acts">' + btn('go-dossier', 'Ouvrir', 'btn-ghost', c.nom) + (x.resteDu > 0 ? btn('f-payer', 'Saisir un paiement', 'btn-primary', c.id, !a) : '') + '</div></div>';
+        }).join('') + '</div>';
+        var FIL = [['tous', 'Toutes'], ['brouillon', 'À émettre'], ['apayer', 'À encaisser'], ['retard', 'En retard'], ['payee', 'Payées']];
+        h += '<div class="mis-chips" role="group" aria-label="Filtrer les factures"><span style="font-size:0.74rem;font-weight:700;text-transform:uppercase;color:var(--muted-fg)">Voir</span>' + FIL.map(function (f) { return '<button type="button" class="mis-chip" data-mis-act="fil" data-id="' + f[0] + '" aria-pressed="' + (U.fil === f[0]) + '">' + f[1] + '</button>'; }).join('') + '</div>';
+        var L = S.factures.filter(function (f) { var k = statut(f).k; return U.fil === 'tous' || (U.fil === 'brouillon' && k === 'brouillon') || (U.fil === 'apayer' && (k === 'apayer' || k === 'partielle' || k === 'retard')) || (U.fil === 'retard' && k === 'retard') || (U.fil === 'payee' && k === 'payee'); });
+        h += tableFactures(L, true);
+        el.innerHTML = h;
+      }
+
+      function rendCat() {
+        var el = document.querySelector('[data-mis-cat]'); if (!el) return;
+        if (!S.ouvert) { el.innerHTML = nonOuvert(); return; }
+        var a = admin(), h = '', F = U.form;
+        h += '<div class="mis-card"><div class="mis-head"><div><h3>Mon catalogue de prestations</h3><div class="sub">Ce que vous facturez à vos clients. Chaque mission le reprend ; changer un prix ici ne change pas les lettres déjà signées.</div></div>' + btnG('cat-ajouter', IC.plus + ' Ajouter une prestation', null, !a) + '</div>';
+        if (F) {
+          var tt = ligneCalc({ qte: 1, pu: +F.pu || 0, tva: +F.tva || 0 });
+          h += '<div style="margin-top:0.8rem;border-top:1px solid var(--border);padding-top:0.8rem"><div class="mis-g2"><label class="mis-f">Nom de la prestation<input type="text" data-mis-cf="lib" value="' + esc(F.lib) + '" placeholder="Ex. : Déclaration de TVA"></label><label class="mis-f">Comment la facturer<select data-mis-cf="type" data-mis-redraw><option value="FORFAIT"' + (F.type === 'FORFAIT' ? ' selected' : '') + '>Forfait (une fois)</option><option value="ABONNEMENT"' + (F.type === 'ABONNEMENT' ? ' selected' : '') + '>Abonnement (chaque période)</option><option value="VOLUME"' + (F.type === 'VOLUME' ? ' selected' : '') + '>Au volume (à l’unité)</option></select></label>' +
+            (F.type === 'ABONNEMENT' ? '<label class="mis-f">Tous les<select data-mis-cf="periodicite"><option value="MENSUELLE"' + (F.periodicite === 'MENSUELLE' ? ' selected' : '') + '>mois</option><option value="TRIMESTRIELLE"' + (F.periodicite === 'TRIMESTRIELLE' ? ' selected' : '') + '>trimestres</option><option value="ANNUELLE"' + (F.periodicite === 'ANNUELLE' ? ' selected' : '') + '>ans</option></select></label>' : '') +
+            (F.type === 'VOLUME' ? '<label class="mis-f">Unité<input type="text" data-mis-cf="unite" value="' + esc(F.unite) + '" placeholder="boîte, bulletin…"></label>' : '') +
+            '<label class="mis-f">Prix HT (FCFA)<input type="number" min="0" step="1" inputmode="numeric" data-mis-cf="pu" value="' + esc(F.pu) + '"></label></div>' +
+            '<p style="margin:0.5rem 0 0" data-mis-ttc>TVA ' + F.tva + ' % comprise : <b>' + fr(tt.ttc) + ' FCFA</b> TTC.</p>' + (F.err ? '<div class="mis-note ko" style="margin-top:0.5rem">' + IC.warn + '<span>' + esc(F.err) + '</span></div>' : '') +
+            '<div class="mis-acts" style="margin-top:0.6rem">' + btnG('cat-enreg', F.id ? 'Enregistrer' : 'Ajouter au catalogue') + btn('cat-annuler', 'Annuler', 'btn-ghost') + '</div></div>';
+        }
+        h += '<div class="mis-list" style="margin-top:0.8rem"><div class="cap">Prestations</div>';
+        S.prestations.forEach(function (p) {
+          var n = nbFacturee(p.id), ttc = ligneCalc({ qte: 1, pu: p.pu, tva: p.tva }).ttc;
+          h += '<div class="mis-row pres" data-mis-pid="' + p.id + '"><div class="t">' + esc(p.libelle) + '<small>' + esc(TYPES[p.type]) + (p.periodicite ? ', ' + PERIO[p.periodicite] : '') + (p.unite ? ' · par ' + esc(p.unite) : '') + '</small></div><div>' + (p.etat === 'RETIREE' ? pill('mute', 'Retirée') : n ? pill('info', 'Facturée ' + n + ' fois') : pill('ok', 'Disponible')) + '</div><div class="m">' + fr(p.pu) + '<small>HT</small></div><div class="m">' + fr(ttc) + '<small>TTC (TVA ' + p.tva + ' %)</small></div><div class="acts">' +
+            btn('cat-modifier', 'Modifier', 'btn-ghost', p.id, !a) + (p.etat === 'RETIREE' ? btn('cat-retablir', 'Rétablir', 'btn-ghost', p.id, !a) : btn('cat-retirer', 'Retirer', 'btn-ghost', p.id, !a)) + (n ? '' : btn('cat-suppr', 'Supprimer', 'btn-ghost', p.id, !a)) + '</div></div>';
+        });
+        h += '</div><p style="margin:0.6rem 0 0;font-size:0.8rem;color:var(--muted-fg)">« Retirer » cache la prestation des nouvelles missions ; elle reste sur les factures déjà émises. Une prestation déjà facturée ne se supprime pas.</p></div>';
+        var R = S.reglages;
+        h += '<div class="mis-card"><div class="mis-head"><div><h3>Mes réglages de facturation</h3><div class="sub">Posés une fois, repris partout. Chaque changement s’enregistre tout de suite.</div></div></div><div class="mis-g2" style="margin-top:0.7rem">' +
+          '<label class="mis-f">TVA par défaut (%)<input type="number" min="0" max="100" step="1" data-mis-set="tva" value="' + R.tva + '"' + (a ? '' : ' disabled') + '></label>' +
+          '<label class="mis-f">Délai de paiement (jours)<input type="number" min="0" max="120" step="1" data-mis-set="delai" value="' + R.delai + '"' + (a ? '' : ' disabled') + '></label>' +
+          '<label class="mis-f">Facture d’un abonnement<select data-mis-set="abonnement"' + (a ? '' : ' disabled') + '><option value="BROUILLON"' + (R.abonnement === 'BROUILLON' ? ' selected' : '') + '>Je la valide avant l’envoi</option><option value="DIRECT"' + (R.abonnement === 'DIRECT' ? ' selected' : '') + '>Elle est émise toute seule</option></select></label>' +
+          '<label class="mis-f">Où arrive l’argent des liens de paiement<select data-mis-set="compte"' + (a ? '' : ' disabled') + '>' + S.comptes.map(function (c) { return '<option value="' + c.id + '"' + (R.compte === c.id ? ' selected' : '') + '>' + esc(c.libelle) + '</option>'; }).join('') + '<option value=""' + (!R.compte ? ' selected' : '') + '>Aucun : je saisis les paiements à la main</option></select></label></div>' +
+          '<p style="margin:0.6rem 0 0;font-size:0.8rem;color:var(--muted-fg)">L’argent des honoraires va toujours sur <b>votre</b> compte, jamais chez Money Vibes.</p></div>';
+        el.innerHTML = h;
+      }
+
+      /* ═════ Fenêtres ═════ */
+      var OV = null;
+      function boite(titre, sous, corps, pied, large) { return '<div class="mis-box"' + (large ? ' style="width:min(46rem,100%)"' : '') + ' role="dialog" aria-modal="true" aria-label="' + esc(titre) + '"><header><div><b>' + esc(titre) + '</b>' + (sous ? '<small>' + sous + '</small>' : '') + '</div><button class="btn btn-ghost btn-sm" type="button" data-mis-act="ov-fermer" aria-label="Fermer">' + IC.x + '</button></header><div class="bd">' + corps + '</div><footer>' + (pied || '') + '</footer></div>'; }
+      function ouvrir(o) { U.ov = o; rendOv(); }
+      function fermer() { U.ov = null; rendOv(); }
+      function totalCompo(el) {
+        var t = 0, un = 0, p = 0;
+        el.querySelectorAll('[data-mis-pk]').forEach(function (r) { var c = r.querySelector('input[type="checkbox"]'); if (!c.checked) return; var pu = +r.querySelector('[data-mis-pu]').value || 0, q = r.querySelector('[data-mis-q]'), qte = q ? (+q.value || 0) : 1; t += ligneCalc({ qte: qte, pu: pu, tva: +r.dataset.tva }).ttc; });
+        return t;
+      }
+      function rendOv() {
+        var el = OV; if (!el) return;
+        var o = U.ov;
+        if (!o) { el.hidden = true; el.innerHTML = ''; return; }
+        var h = '', cl = o.cid ? clientDe(o.cid) : null, m = o.mid ? parId(S.missions, o.mid) : null, f = o.fid ? parId(S.factures, o.fid) : null;
+        if (m && !cl) cl = clientDe(m.client); if (f && !cl) cl = clientDe(f.client);
+        if (o.k === 'compo') {
+          var ed = m ? m.lignes : null, pref = {};
+          if (ed) ed.forEach(function (l) { pref[l.prest] = l; });
+          h = boite(m ? 'Changer la mission' : 'Composer la mission', esc(cl.nom),
+            '<div>' + S.prestations.filter(function (p) { return p.etat === 'ACTIVE'; }).map(function (p) { var l = pref[p.id], on = ed ? !!l : (p.id === 'P01' || p.id === 'P02'); return '<div class="mis-pick" data-mis-pk="' + p.id + '" data-tva="' + p.tva + '"><input type="checkbox" ' + (on ? 'checked' : '') + ' aria-label="' + esc(p.libelle) + '"><span><b>' + esc(p.libelle) + '</b><br><small style="color:var(--muted-fg)">' + esc(TYPES[p.type]) + (p.periodicite ? ', ' + PERIO[p.periodicite] : '') + (p.unite ? ' · par ' + esc(p.unite) : '') + '</small></span><span><input type="number" min="0" step="1" data-mis-pu value="' + (l ? l.pu : p.pu) + '" aria-label="Prix HT"></span>' + (p.type === 'VOLUME' ? '<span><input type="number" min="1" step="1" data-mis-q value="' + (l ? l.qte : 10) + '" aria-label="Quantité prévue"></span>' : '<span></span>') + '</div>'; }).join('') + '</div>' +
+            '<div class="mis-g2"><label class="mis-f">Début<input type="date" data-mis-mf="effet" value="' + (m ? m.effet : '2026-12-01') + '"></label><label class="mis-f">Durée<select data-mis-mf="duree">' + [6, 12, 24, 36].map(function (d) { return '<option value="' + d + '"' + ((m ? m.duree : 12) === d ? ' selected' : '') + '>' + d + ' mois</option>'; }).join('') + '</select></label><label class="mis-f">Responsable<select data-mis-mf="responsable">' + ['Awa Diallo', 'Kofi Santos', 'Fatou Adjovi'].map(function (r) { return '<option' + ((m ? m.responsable : cl.responsable) === r ? ' selected' : '') + '>' + r + '</option>'; }).join('') + '</select></label></div>' +
+            '<label class="mis-f">Ce que couvre la mission<textarea rows="2" data-mis-mf="perimetre">' + esc(m ? m.perimetre : 'Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l’exercice.') + '</textarea></label>' +
+            '<div class="mis-total" data-mis-live>Total : ' + fcfa(0) + ' TTC</div>' + (o.err ? '<div class="mis-note ko">' + IC.warn + '<span>' + esc(o.err) + '</span></div>' : ''),
+            btn('ov-fermer', 'Annuler', 'btn-ghost') + btnG('m-generer', 'Générer la lettre', m ? m.id : null));
+          el.innerHTML = h; el.hidden = false;
+          var live = el.querySelector('[data-mis-live]'); if (live) live.textContent = 'Total : ' + fcfa(totalCompo(el)) + ' TTC (une seule fois pour les forfaits, à chaque échéance pour les abonnements)'; return;
+        }
+        if (o.k === 'envoi') {
+          var sg = m.courante.signataire;
+          h = boite('Envoyer la lettre', esc(cl.nom), '<p style="margin:0">' + esc(sg.nom) + ' recevra un <b>lien par e-mail</b> et un <b>code à 6 chiffres par SMS</b>. Le lien est valable <b>7 jours</b> et ne sert qu’une fois. Tout est déjà rempli : vérifiez et envoyez.</p><div class="mis-g2"><label class="mis-f">Nom du signataire<input data-mis-sg="nom" value="' + esc(sg.nom) + '"></label><label class="mis-f">Fonction<input data-mis-sg="fonction" value="' + esc(sg.fonction) + '"></label><label class="mis-f">E-mail<input data-mis-sg="email" value="' + esc(sg.email) + '"></label><label class="mis-f">Téléphone du SMS<input data-mis-sg="tel" value="' + esc(sg.tel) + '"></label></div>', btn('ov-fermer', 'Annuler', 'btn-ghost') + btnG('m-envoi-ok', 'Envoyer le lien', m.id));
+        } else if (o.k === 'scan') {
+          h = boite('Déposer la lettre signée', esc(cl.nom), '<p style="margin:0">Choisissez la photo ou le PDF de la lettre signée par ' + esc(m.courante.signataire.nom) + '.</p><label class="mis-f">La lettre signée<input type="file" accept="application/pdf,image/*" data-mis-file></label><div data-mis-fileinfo style="font-size:0.84rem;color:var(--muted-fg)">Aucun fichier choisi.</div>', btn('ov-fermer', 'Annuler', 'btn-ghost') + '<button class="btn btn-primary" type="button" data-mis-act="m-scan-ok" data-id="' + m.id + '" disabled data-mis-scan-ok>Enregistrer la lettre signée</button>');
+        } else if (o.k === 'lettre') {
+          h = boite('Lettre de mission', 'Version ' + m.courante.n + ' · ' + esc(cl.nom), docLettre(m, cl) + '<p style="margin:0;font-size:0.78rem;color:var(--muted-fg)">' + esc(D0.modele.note) + '</p>', btn('ov-fermer', 'Fermer', 'btn-primary'), 1);
+        } else if (o.k === 'facture') {
+          h = boite(f.numero ? 'Facture ' + f.numero : 'Brouillon de facture', esc(cl.nom), docFacture(f, cl), btn('f-dl', 'Télécharger', 'btn-ghost', f.id) + btn('ov-fermer', 'Fermer', 'btn-primary'), 1);
+        } else if (o.k === 'avoirdoc') {
+          var av = parId(S.avoirs, o.aid), ff = parId(S.factures, av.facture);
+          h = boite('Avoir ' + av.numero, esc(clientDe(ff.client).nom), docAvoir(av, clientDe(ff.client)), btn('ov-fermer', 'Fermer', 'btn-primary'), 1);
+        } else if (o.k === 'emettre') {
+          h = boite('Émettre cette facture ?', esc(cl.nom), '<p style="margin:0"><b>' + esc(f.objet) + '</b> : ' + fcfa(f.ttc) + ' TTC.</p><div class="mis-note warn">' + IC.warn + '<span>Elle prendra le prochain numéro (HON-' + AUJ.slice(0, 4) + '-' + pad6(dernierNumero('HON', AUJ.slice(0, 4)) + 1) + ') et ne se modifiera plus. Pour la corriger, vous ferez un avoir.</span></div>' + (bilan(f.client).credit > 0 ? '<div class="mis-note ok">' + IC.info + '<span>Le client a ' + fcfa(bilan(f.client).credit) + ' de crédit : il sera déduit de cette facture.</span></div>' : ''), btn('ov-fermer', 'Pas maintenant', 'btn-ghost') + btnG('f-emettre-ok', 'Émettre la facture', f.id));
+        } else if (o.k === 'lot') {
+          h = boite(o.ids.length === 1 ? 'Facture émise' : o.ids.length + ' factures émises', '', '<div class="mis-note ok">' + IC.info + '<span>' + o.ids.map(function (i) { var x = parId(S.factures, i); return '<b>' + esc(x.numero) + '</b> · ' + esc(clientDe(x.client).nom); }).join('<br>') + '</span></div><p style="margin:0">Les numéros se suivent, sans trou. Pour corriger l’une d’elles, faites un avoir.</p>', btn('ov-fermer', 'Terminé', 'btn-primary'));
+        } else if (o.k === 'paiement') {
+          var cid = o.cid, du = allouer(cid, 1e12, o.premiere).du, fp = o.premiere ? parId(S.factures, o.premiere) : null, def = fp ? mesF(fp).reste : du;
+          h = boite('Saisir un paiement', esc(clientDe(cid).nom), '<label class="mis-f">Montant reçu (FCFA)<input type="number" min="1" step="1" inputmode="numeric" data-mis-pay="montant" value="' + (o.montant != null ? o.montant : def) + '"></label><div class="mis-g2"><label class="mis-f">Reçu par<select data-mis-pay="mode"><option value="VIREMENT">Virement</option><option value="MOBILE_MONEY">Mobile Money</option><option value="ESPECES">Espèces</option><option value="CHEQUE">Chèque</option></select></label><label class="mis-f">Le<input type="date" data-mis-pay="date" value="' + AUJ + '"></label></div><div data-mis-alloc></div>', btn('ov-fermer', 'Annuler', 'btn-ghost') + '<button class="btn btn-primary" type="button" data-mis-act="f-payer-ok" data-id="' + cid + '" data-mis-payok>Enregistrer le paiement</button>');
+          el.innerHTML = h; el.hidden = false; majAlloc(); return;
+        } else if (o.k === 'avoir') {
+          var rest = restantAvoirTtc(f), mm = mesF(f), aucun = !avoirsDe(f).length;
+          h = boite('Faire un avoir', esc(f.numero) + ' · ' + esc(cl.nom), '<div class="mis-chips"><button type="button" class="mis-chip" data-mis-act="avoir-mode" data-id="total" aria-pressed="' + (o.mode === 'total') + '"' + (aucun ? '' : ' disabled') + '>Toute la facture</button><button type="button" class="mis-chip" data-mis-act="avoir-mode" data-id="partie" aria-pressed="' + (o.mode === 'partie') + '">Une partie</button></div>' + (o.mode === 'partie' ? '<label class="mis-f">Montant à retirer, HT (FCFA)<input type="number" min="1" step="1" inputmode="numeric" data-mis-av="ht" value="' + (o.ht || '') + '"></label>' : '') + '<div data-mis-avinfo></div>' + (o.err ? '<div class="mis-note ko">' + IC.warn + '<span>' + esc(o.err) + '</span></div>' : ''), btn('ov-fermer', 'Annuler', 'btn-ghost') + '<button class="btn btn-primary" type="button" data-mis-act="f-avoir-ok" data-id="' + f.id + '">Faire l’avoir</button>');
+          el.innerHTML = h; el.hidden = false; majAvoir(); return;
+        } else if (o.k === 'lien') {
+          var cp = compte();
+          h = boite('Lien de paiement', esc(f.numero) + ' · ' + esc(cl.nom), '<p style="margin:0">Envoyez ce lien à ' + esc(cl.nom) + ' : il règle <b>' + fcfa(mesF(f).reste) + '</b>, et l’argent arrive sur <b>votre</b> compte.</p><div class="mis-note">' + IC.info + '<span data-mis-url>https://paiement.prospera.example/l/' + hash(f.numero).slice(0, 8) + '</span></div><p style="margin:0;font-size:0.8rem;color:var(--muted-fg)">Compte : ' + esc(cp ? cp.libelle : '') + '</p>', btn('ov-fermer', 'Fermer', 'btn-ghost') + btnG('f-copier', 'Copier le lien', f.id));
+        } else if (o.k === 'autre') {
+          h = boite('Facturer autre chose', esc(cl.nom), '<p style="margin:0">Choisissez la prestation de la mission à facturer ; le brouillon se prépare tout seul.</p>' + m.lignes.filter(function (l) { return l.type !== 'ABONNEMENT'; }).map(function (l, i) { return '<label class="mis-f" style="flex-direction:row;align-items:center;gap:0.6rem;font-weight:400;color:var(--foreground)"><input type="radio" name="mis-aut" value="' + l.prest + '"' + (i === 0 ? ' checked' : '') + ' style="width:1.1rem;height:1.1rem">' + esc(l.lib) + (l.type === 'VOLUME' ? ' <input type="number" min="1" step="1" data-mis-aq="' + l.prest + '" value="' + l.qte + '" style="width:5rem;min-height:2rem;font:inherit"> ' + esc(l.unite || 'unité') + 's' : '') + '</label>'; }).join(''), btn('ov-fermer', 'Annuler', 'btn-ghost') + btnG('f-autre-ok', 'Préparer le brouillon', m.id));
+        } else if (o.k === 'modif') {
+          h = boite('Modifier le brouillon', esc(cl.nom), '<p style="margin:0">Seules les quantités se changent. Le numéro viendra à l’émission.</p>' + f.lignes.map(function (l, i) { return '<label class="mis-f">' + esc(l.lib) + ' (' + fr(l.pu) + ' FCFA HT)<input type="number" min="1" step="1" data-mis-lq="' + i + '" value="' + l.qte + '"></label>'; }).join(''), btn('ov-fermer', 'Annuler', 'btn-ghost') + btnG('f-modif-ok', 'Enregistrer', f.id));
+        } else if (o.k === 'public') { return rendPublic(o); }
+        el.innerHTML = h; el.hidden = false;
+      }
+
+      function majAlloc() {
+        var el = OV.querySelector('[data-mis-alloc]'), v = OV.querySelector('[data-mis-pay="montant"]'), o = U.ov; if (!el) return;
+        var mt = Math.floor(+v.value) || 0, r = allouer(o.cid, mt, o.premiere), ok = OV.querySelector('[data-mis-payok]');
+        var msg = '', bad = false;
+        if (mt <= 0) { msg = 'Saisissez le montant reçu.'; bad = true; } else if (r.reste > 0) { msg = 'Ce client ne doit que ' + fcfa(r.du) + ' : le montant est trop élevé.'; bad = true; }
+        el.innerHTML = bad ? '<div class="mis-note ko">' + IC.warn + '<span>' + msg + '</span></div>' : '<div class="mis-note ok">' + IC.info + '<span><b>L’écran répartit pour vous :</b><br>' + r.parts.map(function (p) { return esc(p.f.numero) + ' : ' + fcfa(p.m) + (mesF(p.f).reste === p.m ? ' (soldée)' : ' (il en reste ' + fr(mesF(p.f).reste - p.m) + ')'); }).join('<br>') + '</span></div>';
+        if (ok) ok.disabled = bad;
+      }
+      function majAvoir() {
+        var el = OV.querySelector('[data-mis-avinfo]'), o = U.ov, f = parId(S.factures, o.fid); if (!el) return;
+        var ttc, ht;
+        if (o.mode === 'total') { ttc = restantAvoirTtc(f); } else { ht = Math.floor(+((OV.querySelector('[data-mis-av="ht"]') || {}).value) || 0); ttc = ligneCalc({ qte: 1, pu: ht, tva: S.reglages.tva }).ttc; }
+        var m = mesF(f), cred = Math.max(0, ttc - m.reste);
+        el.innerHTML = '<div class="mis-note">' + IC.info + '<span>Avoir de <b>' + fcfa(ttc) + '</b> TTC sur ' + esc(f.numero) + (m.reste ? ' (reste dû avant : ' + fcfa(m.reste) + ')' : '') + '.' + (cred > 0 ? '<br><b>Le client a déjà payé : ' + fcfa(cred) + ' de crédit seront déduits de sa prochaine facture</b> (Prospera ne rembourse jamais).' : '') + '</span></div>';
+      }
+
+      /* — la page que voit le client : sans compte, sans autre donnée du cabinet — */
+      function rendPublic(o) {
+        var m = parId(S.missions, o.mid), cl = clientDe(m.client), c = m.courante, P = U.pub, h = '', le = lienEtat(m), sg = c.signataire;
+        var refus = null;
+        if (c.etat === 'SIGNEE') refus = 'Cette lettre a déjà été acceptée. Merci.'; else if (!c.lien) refus = 'Ce lien n’est plus valable. Demandez-en un nouveau au cabinet.'; else if (le === 'EXPIRE') refus = 'Ce lien a expiré. Demandez-en un nouveau au cabinet.'; else if (le === 'ANNULE') refus = 'Ce lien n’est plus valable. Demandez-en un nouveau au cabinet.'; else if (le === 'BLOQUE') refus = 'Ce lien est bloqué après trois codes faux. Demandez-en un nouveau au cabinet.';
+        var corps;
+        if (P.etape === 'fait') corps = '<h2>Merci, la lettre est acceptée.</h2><div class="msg ok">Acceptée par ' + esc(sg.nom) + ' le ' + jjmmaa(c.signeLe) + ' à ' + hhmm(c.signeLe) + '. Le cabinet en a été informé. Vous pouvez fermer cette page.</div>';
+        else if (refus) corps = '<h2>Lettre de mission</h2><div class="msg">' + refus + '</div>';
+        else if (P.etape === 'code') corps = '<h2>Lettre de mission à accepter</h2><p>Pour vérifier que c’est bien vous, saisissez le code à 6 chiffres reçu par SMS au <b>' + esc(sg.tel) + '</b>.</p><input class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" data-mis-pub-code placeholder="••••••" aria-label="Code reçu par SMS">' + (P.msg ? '<div class="msg">' + esc(P.msg) + '</div>' : '') + '<button class="btn btn-primary" type="button" data-mis-act="p-code-ok">Continuer</button>';
+        else corps = '<h2>Lettre de mission à accepter</h2>' + docLettre(m, cl) + '<button class="btn btn-primary" type="button" data-mis-act="p-accepter">J’accepte cette lettre de mission</button><p style="font-size:0.78rem;color:#64748b;text-align:center">Aucun compte à créer. Votre acceptation est enregistrée avec la date, l’heure et l’empreinte de la lettre.</p>';
+        var sms = (!refus && P.etape !== 'fait') ? '<div class="mis-sms"><small>Simulation du SMS reçu au ' + esc(sg.tel) + '</small>Prospera : votre code pour accepter la lettre de mission est <b>' + esc(c.lien.code) + '</b>. Ne le donnez à personne.</div>' : '';
+        OV.innerHTML = '<div class="mis-pub" role="dialog" aria-modal="true" aria-label="Page du client"><div class="ruban"><span>Page du client : sans compte, rien d’autre que la lettre</span><button class="btn btn-ghost btn-sm" type="button" data-mis-act="p-fermer">Quitter la démonstration</button></div><div class="corps">' + corps + sms + '</div></div>'; OV.hidden = false;
+      }
+      function essaiCode() {
+        var m = parId(S.missions, U.ov.mid), l = m.courante.lien, v = (OV.querySelector('[data-mis-pub-code]') || {}).value || '';
+        if (v.trim() === l.code) { U.pub.etape = 'lettre'; U.pub.msg = ''; }
+        else { l.essais++; if (l.essais >= 3) { l.etat = 'BLOQUE'; } else U.pub.msg = 'Ce code n’est pas le bon. Il vous reste ' + pl(3 - l.essais, 'essai', 'essais') + '.'; }
+        rendOv(); rendTout(true);
+      }
+      function accepter() {
+        var m = parId(S.missions, U.ov.mid), c = m.courante;
+        c.etat = 'SIGNEE'; c.signeLe = maintenant(); c.mode = 'LIEN'; c.canalCode = 'SMS'; c.lien.etat = 'UTILISE'; c.empreinte = hash(m.id + '-v' + c.n + '-' + c.signeLe);
+        U.pub.etape = 'fait'; rendOv(); rendTout(true);
+      }
+
+      /* ═════ Actions ═════ */
+      function lireCompo() {
+        var lignes = [], mf = {};
+        OV.querySelectorAll('[data-mis-pk]').forEach(function (r) { if (!r.querySelector('input[type="checkbox"]').checked) return; var p = parId(S.prestations, r.dataset.misPk), q = r.querySelector('[data-mis-q]'); lignes.push({ prest: p.id, lib: p.libelle, type: p.type, periodicite: p.periodicite, unite: p.unite, qte: q ? Math.max(1, +q.value || 1) : 1, pu: Math.max(0, Math.floor(+r.querySelector('[data-mis-pu]').value) || 0), tva: p.tva }); });
+        OV.querySelectorAll('[data-mis-mf]').forEach(function (e) { mf[e.dataset.misMf] = e.value; });
+        return { lignes: lignes, mf: mf };
+      }
+      function agir(act, id, ev) {
+        var a = admin(), m, f, cl;
+        switch (act) {
+          case 'ov-fermer': fermer(); break;
+          case 'demander-ouverture': notify('success', 'Demande envoyée', 'Money Vibes ouvre le module pour votre cabinet et vous prévient.'); break;
+          /* catalogue */
+          case 'cat-ajouter': if (!a) return; U.form = { id: null, lib: '', type: 'FORFAIT', periodicite: 'MENSUELLE', unite: 'unité', pu: '', tva: S.reglages.tva, err: '' }; rendCat(); break;
+          case 'cat-modifier': var p = parId(S.prestations, id); U.form = { id: p.id, lib: p.libelle, type: p.type, periodicite: p.periodicite || 'MENSUELLE', unite: p.unite || 'unité', pu: p.pu, tva: p.tva, err: '' }; rendCat(); break;
+          case 'cat-annuler': U.form = null; rendCat(); break;
+          case 'cat-enreg':
+            var F = U.form; F.pu = Math.floor(+F.pu) || 0;
+            if (!F.lib.trim() || F.pu <= 0) { F.err = 'Donnez un nom et un prix à la prestation.'; rendCat(); return; }
+            if (F.id) { var q = parId(S.prestations, F.id); q.libelle = F.lib.trim(); q.type = F.type; q.periodicite = F.type === 'ABONNEMENT' ? F.periodicite : null; q.unite = F.type === 'VOLUME' ? F.unite : null; q.pu = F.pu; notify('success', 'Prestation enregistrée', 'Les lettres déjà signées ne changent pas.'); }
+            else { S.prestations.push({ id: 'P' + ('0' + (S.prestations.length + 1)).slice(-2) + (++U.seq), libelle: F.lib.trim(), type: F.type, periodicite: F.type === 'ABONNEMENT' ? F.periodicite : null, unite: F.type === 'VOLUME' ? F.unite : null, pu: F.pu, tva: +F.tva, etat: 'ACTIVE' }); notify('success', 'Prestation ajoutée', 'Elle est proposée dans les nouvelles missions.'); }
+            U.form = null; rendTout(); break;
+          case 'cat-retirer': parId(S.prestations, id).etat = 'RETIREE'; notify('success', 'Prestation retirée', nbFacturee(id) ? 'Elle reste sur les factures déjà émises.' : 'Elle n’est plus proposée.'); rendTout(); break;
+          case 'cat-retablir': parId(S.prestations, id).etat = 'ACTIVE'; rendTout(); break;
+          case 'cat-suppr': if (nbFacturee(id)) { notify('error', 'Prestation déjà facturée', 'On ne la supprime pas : retirez-la.'); return; } S.prestations = S.prestations.filter(function (x) { return x.id !== id; }); rendTout(); break;
+          /* mission */
+          case 'm-compo': ouvrir({ k: 'compo', cid: id }); break;
+          case 'm-modif': ouvrir({ k: 'compo', mid: id }); break;
+          case 'm-generer':
+            var r = lireCompo(); if (!r.lignes.length) { U.ov.err = 'Choisissez au moins une prestation.'; rendOv(); return; }
+            if (id) { m = parId(S.missions, id); m.lignes = r.lignes; m.effet = r.mf.effet; m.duree = +r.mf.duree; m.responsable = r.mf.responsable; m.perimetre = r.mf.perimetre; }
+            else { cl = clientDe(U.ov.cid); m = { id: 'M-' + (++U.seq), client: cl.id, responsable: r.mf.responsable, lignes: r.lignes, effet: r.mf.effet, duree: +r.mf.duree, perimetre: r.mf.perimetre, prepareePar: qui(), courante: { n: 1, etat: 'BROUILLON', envoyeLe: null, signataire: copie(cl.signataire), lien: null, signeLe: null, mode: null, canalCode: null, empreinte: null, fichier: null }, historique: [] }; S.missions.push(m); }
+            fermer(); notify('success', 'Lettre prête', 'La lettre de mission est générée depuis votre modèle.'); rendTout(); ouvrir({ k: 'lettre', mid: m.id }); break;
+          case 'm-lettre': ouvrir({ k: 'lettre', mid: id }); break;
+          case 'm-envoyer': if (!a) return; ouvrir({ k: 'envoi', mid: id }); break;
+          case 'm-envoi-ok':
+            m = parId(S.missions, id); OV.querySelectorAll('[data-mis-sg]').forEach(function (e) { m.courante.signataire[e.dataset.misSg] = e.value; });
+            m.courante.etat = 'ENVOYEE'; m.courante.envoyeLe = AUJ; m.courante.lien = { etat: 'ACTIF', code: String(100000 + Math.floor(Math.random() * 899999)), essais: 0 };
+            fermer(); notify('success', 'Lettre envoyée', m.courante.signataire.nom + ' reçoit le lien par e-mail et le code par SMS.'); rendTout(); break;
+          case 'm-annuler': if (!a) return; m = parId(S.missions, id); m.courante.lien.etat = 'ANNULE'; notify('success', 'Lien annulé', 'Il ne s’ouvre plus.'); rendTout(); break;
+          case 'm-scan': if (!a) return; ouvrir({ k: 'scan', mid: id }); break;
+          case 'm-scan-ok':
+            m = parId(S.missions, id); var fi = OV.querySelector('[data-mis-file]').files[0]; if (!fi) return;
+            m.courante.etat = 'SIGNEE'; m.courante.mode = 'SCAN'; m.courante.signeLe = maintenant(); m.courante.canalCode = null; m.courante.fichier = { nom: fi.name, taille: Math.max(1, Math.round(fi.size / 1024)) + ' Ko', url: URL.createObjectURL(fi) }; m.courante.empreinte = hash(m.id + '-v' + m.courante.n + '-' + fi.name + fi.size); if (m.courante.lien && m.courante.lien.etat === 'ACTIF') m.courante.lien.etat = 'ANNULE';
+            fermer(); notify('success', 'Lettre signée enregistrée', 'La preuve du mandat s’ajoute au journal du dossier.'); rendTout(); break;
+          case 'm-page': m = parId(S.missions, id); U.pub = { etape: 'code', msg: '' }; ouvrir({ k: 'public', mid: id }); break;
+          case 'p-code-ok': essaiCode(); break;
+          case 'p-accepter': accepter(); break;
+          case 'p-fermer': fermer(); break;
+          case 'm-avenant': if (!a) return; m = parId(S.missions, id); var cc = m.courante; m.historique.push({ n: cc.n, etat: 'SIGNEE', signeLe: cc.signeLe, mode: cc.mode, empreinte: cc.empreinte, signataire: cc.signataire }); m.courante = { n: cc.n + 1, etat: 'BROUILLON', envoyeLe: null, signataire: copie(cc.signataire), lien: null, signeLe: null, mode: null, canalCode: null, empreinte: null, fichier: null }; notify('success', 'Avenant n° ' + m.courante.n + ' en brouillon', 'La version signée ne bouge pas.'); rendTout(); ouvrir({ k: 'compo', mid: id }); break;
+          /* factures */
+          case 'f-preparer': m = parId(S.missions, id); var pf = prochaineFacture(m); if (!pf) return; f = nouvelleFacture(m, pf); notify('success', 'Brouillon préparé', S.reglages.abonnement === 'DIRECT' ? 'Il sera émis tout seul à l’échéance.' : 'L’associé n’a plus qu’à l’émettre.'); rendTout(); break;
+          case 'f-autre': ouvrir({ k: 'autre', mid: id }); break;
+          case 'f-autre-ok':
+            m = parId(S.missions, id); var ch = OV.querySelector('input[name="mis-aut"]:checked'); if (!ch) return; var ln = m.lignes.filter(function (l) { return l.prest === ch.value; })[0], qq = OV.querySelector('[data-mis-aq="' + ch.value + '"]');
+            nouvelleFacture(m, { objet: ln.lib + (qq ? ' (' + (+qq.value || 1) + ' ' + (ln.unite || 'unité') + ')' : ''), lignes: [{ prest: ln.prest, lib: ln.lib, qte: qq ? Math.max(1, +qq.value || 1) : 1, pu: ln.pu, tva: ln.tva }] });
+            fermer(); notify('success', 'Brouillon préparé', 'Il attend l’associé.'); rendTout(); break;
+          case 'f-modif': ouvrir({ k: 'modif', fid: id }); break;
+          case 'f-modif-ok': f = parId(S.factures, id); OV.querySelectorAll('[data-mis-lq]').forEach(function (e) { f.lignes[+e.dataset.misLq].qte = Math.max(1, Math.floor(+e.value) || 1); }); recalc(f); fermer(); rendTout(); break;
+          case 'f-suppr': S.factures = S.factures.filter(function (x) { return x.id !== id || x.etat !== 'BROUILLON'; }); notify('success', 'Brouillon supprimé', 'Il n’avait pas de numéro : rien n’est perdu dans la série.'); rendTout(); break;
+          case 'f-emettre': if (!a) return; ouvrir({ k: 'emettre', fid: id }); break;
+          case 'f-emettre-ok': f = parId(S.factures, id); if (f.etat !== 'BROUILLON') return; emettre(f); fermer(); notify('success', 'Facture émise', f.numero); rendTout(); break;
+          case 'f-tout':
+            if (!a) return; var ids = S.factures.filter(function (x) { return x.etat === 'BROUILLON' && (!id || x.mission === id); }).sort(function (x, y) { return x.creeLe < y.creeLe ? -1 : 1; }).map(function (x) { return x.id; });
+            if (!ids.length) return; ids.forEach(function (i) { emettre(parId(S.factures, i)); }); rendTout(); ouvrir({ k: 'lot', ids: ids }); break;
+          case 'f-voir': ouvrir({ k: 'facture', fid: id }); break;
+          case 'a-voir': ouvrir({ k: 'avoirdoc', aid: id }); break;
+          case 'f-dl': f = parId(S.factures, id); telecharger((f.numero || 'brouillon') + '.html', '<!doctype html><meta charset="utf-8"><title>' + esc(f.numero || 'Brouillon') + '</title>' + OV.querySelector('.mis-doc').outerHTML); break;
+          case 'f-lien': ouvrir({ k: 'lien', fid: id }); break;
+          case 'f-copier': var u = OV.querySelector('[data-mis-url]').textContent; try { navigator.clipboard.writeText(u); } catch (e) { } notify('success', 'Lien copié', 'Collez-le dans un message au client.'); break;
+          case 'f-payer': if (!a) return; f = parId(S.factures, id); ouvrir({ k: 'paiement', cid: f ? f.client : id, premiere: f ? f.id : null }); break;
+          case 'f-payer-ok':
+            var mt = Math.floor(+OV.querySelector('[data-mis-pay="montant"]').value) || 0, md = OV.querySelector('[data-mis-pay="mode"]').value, dt = OV.querySelector('[data-mis-pay="date"]').value || AUJ, al = allouer(id, mt, U.ov.premiere);
+            if (mt <= 0 || al.reste > 0) return; al.parts.forEach(function (x) { x.f.paiements.push({ date: dt, montant: x.m, mode: md }); }); fermer(); notify('success', 'Paiement enregistré', fcfa(mt) + ' répartis sur ' + pl(al.parts.length, 'facture', 'factures') + '.'); rendTout(); break;
+          case 'f-avoir': if (!a) return; f = parId(S.factures, id); ouvrir({ k: 'avoir', fid: id, mode: avoirsDe(f).length ? 'partie' : 'total', ht: '' }); break;
+          case 'avoir-mode': U.ov.mode = id; U.ov.err = ''; rendOv(); break;
+          case 'f-avoir-ok':
+            f = parId(S.factures, id); var o = U.ov, ht = Math.floor(+((OV.querySelector('[data-mis-av="ht"]') || {}).value) || 0), tot = o.mode === 'total', ttc = tot ? restantAvoirTtc(f) : ligneCalc({ qte: 1, pu: ht, tva: S.reglages.tva }).ttc;
+            if (!tot && ht <= 0) { o.err = 'Saisissez le montant à retirer.'; o.ht = ''; rendOv(); return; }
+            if (ttc > restantAvoirTtc(f) || ttc <= 0) { o.err = 'Cet avoir dépasse ce qui reste à corriger sur la facture (' + fcfa(restantAvoirTtc(f)) + ' TTC).'; o.ht = ht; rendOv(); return; }
+            var av = faireAvoir(f, ht, tot, 'Correction de la facture'), ex = mesF(f).exces; fermer(); notify('success', 'Avoir ' + av.numero, ex > 0 ? 'Le client a ' + fcfa(ex) + ' de crédit, déduit de sa prochaine facture.' : 'Le reste dû est réduit d’autant.'); rendTout(); break;
+          case 'fil': U.fil = id; rendFac(); break;
+          case 'go-dossier': allerDossier(id); break;
+        }
+      }
+      function telecharger(nom, txt) { try { var b = new Blob([txt], { type: 'text/html' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nom; document.body.appendChild(a); a.click(); a.remove(); notify('success', 'Téléchargé', nom); } catch (e) { notify('error', 'Téléchargement impossible', 'Réessayez.'); } }
+      function allerDossier(nom, onglet) {
+        var nav = document.querySelector('.nav-item[data-page="dossiers"]'); if (nav) nav.click();
+        if (typeof dcShow === 'function') dcShow('portfolio');
+        var cartes = document.querySelectorAll('.dc-card[data-dc-go="open"]'), i;
+        for (i = 0; i < cartes.length; i++) { var t = cartes[i].querySelector('h3'); if (t && t.textContent.trim() === nom) { cartes[i].click(); break; } }
+        var tab = document.querySelector('[data-dc-tab="mission"]'); if (tab && onglet !== false) tab.click();
+        rendTout();
+      }
+
+      /* ═════ Événements ═════ */
+      function rendTout(sans) { rendCat(); rendDos(); rendFac(); if (!sans) rendOv(); syncJournal(); majPastilles(); }
+      function majPastilles() { var n = S.factures.filter(function (f) { return f.etat === 'BROUILLON'; }).length, nv = document.querySelector('.nav-item[data-page="honoraires"] .count'); if (nv) { nv.textContent = n ? String(n) : ''; nv.hidden = !n; } }
+      OV = document.createElement('div'); OV.setAttribute('data-mis-root', ''); OV.setAttribute('data-mis-ov', ''); OV.className = 'mis-ov'; OV.hidden = true; document.body.appendChild(OV);
+      document.addEventListener('click', function (ev) {
+        var b = ev.target.closest && ev.target.closest('[data-mis-act]'); if (!b || b.disabled) return;
+        if (!b.closest('[data-mis-root]')) return;
+        agir(b.dataset.misAct, b.dataset.id, ev);
+      });
+      document.addEventListener('input', function (ev) {
+        var t = ev.target;
+        if (!t.closest || !t.closest('[data-mis-root]')) return;
+        if (t.dataset.misCf) { U.form[t.dataset.misCf] = t.value; var tt = ligneCalc({ qte: 1, pu: Math.floor(+U.form.pu) || 0, tva: +U.form.tva }), e = document.querySelector('[data-mis-ttc]'); if (e) e.innerHTML = 'TVA ' + U.form.tva + ' % comprise : <b>' + fr(tt.ttc) + ' FCFA</b> TTC.'; }
+        if (t.matches('[data-mis-pu], [data-mis-q], [data-mis-pk] input[type="checkbox"]')) { var lv = OV.querySelector('[data-mis-live]'); if (lv) lv.textContent = 'Total : ' + fcfa(totalCompo(OV)) + ' TTC (une seule fois pour les forfaits, à chaque échéance pour les abonnements)'; }
+        if (t.matches('[data-mis-pay="montant"]')) majAlloc();
+        if (t.matches('[data-mis-av="ht"]')) { U.ov.ht = t.value; majAvoir(); }
+        if (t.matches('[data-mis-file]')) { var fi = t.files[0], ok = OV.querySelector('[data-mis-scan-ok]'), inf = OV.querySelector('[data-mis-fileinfo]'); if (fi) { inf.innerHTML = esc(fi.name) + ' · ' + Math.max(1, Math.round(fi.size / 1024)) + ' Ko'; ok.disabled = false; } }
+      });
+      document.addEventListener('change', function (ev) {
+        var t = ev.target; if (!t.closest || !t.closest('[data-mis-root]')) return;
+        if (t.dataset.misCf && t.hasAttribute('data-mis-redraw')) { U.form[t.dataset.misCf] = t.value; rendCat(); }
+        if (t.dataset.misSet) { var k = t.dataset.misSet, v = t.value; if (!admin()) return; S.reglages[k] = (k === 'tva' || k === 'delai') ? Math.max(0, Math.floor(+v) || 0) : v; notify('success', 'Réglage enregistré', 'Il s’applique à partir de maintenant.'); rendTout(); }
+        if (t.matches('[data-mis-file]')) { var fi = t.files[0], ok = OV.querySelector('[data-mis-scan-ok]'), inf = OV.querySelector('[data-mis-fileinfo]'); if (fi) { inf.innerHTML = esc(fi.name) + ' · ' + Math.max(1, Math.round(fi.size / 1024)) + ' Ko'; ok.disabled = false; } }
+      });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && U && U.ov) fermer(); });
+      var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(function () { if (S) rendTout(); }, 0); });
+      var tabM = document.querySelector('[data-dc-tab="mission"]'); if (tabM) tabM.addEventListener('click', function () { setTimeout(rendTout, 0); });
+      document.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('.dc-card[data-dc-go="open"], .nav-item[data-page]')) setTimeout(function () { if (S) rendTout(); }, 0); });
+
+      function remettre() { S = copie(D0); S.ouvert = true; U = { fil: 'tous', form: null, ov: null, seq: 1000, pub: { etape: 'code', msg: '' } }; rendTout(); }
+
+      /* ═════ Banc d'essai ═════ */
+      function banc(k) {
+        var m;
+        if (k === 'neuf') { remettre(); return; }
+        if (k === 'brouillon') { allerDossier('Menuiserie Togblé'); }
+        else if (k === 'envoyee') { allerDossier('Mutuelle d\'Épargne Bè'); }
+        else if (k === 'signee') { allerDossier('Ets Kossi Distribution'); }
+        else if (k === 'scan') { allerDossier('Pharmacie du Golfe'); }
+        else if (k === 'aucune') { allerDossier('Boulangerie Tokoin'); }
+        else if (k === 'expire') { m = parId(S.missions, 'M-MUTUELLE'); m.courante.etat = 'ENVOYEE'; m.courante.envoyeLe = '2026-11-20'; m.courante.lien = { etat: 'ACTIF', code: '731905', essais: 0 }; rendTout(); allerDossier('Mutuelle d\'Épargne Bè'); }
+        else if (k === 'partielle' || k === 'retard') { U.fil = k === 'retard' ? 'retard' : 'apayer'; rendTout(); var n = document.querySelector('.nav-item[data-page="honoraires"]'); if (n) n.click(); }
+        else if (k === 'credit') { U.fil = 'tous'; rendTout(); var n2 = document.querySelector('.nav-item[data-page="honoraires"]'); if (n2) n2.click(); }
+        else if (k === 'ferme') { S.ouvert = !S.ouvert; rendTout(); notify('success', S.ouvert ? 'Module ouvert' : 'Module non ouvert', S.ouvert ? 'Les écrans reviennent.' : 'Les trois écrans disent que le module n’est pas ouvert.'); }
+        else if (k === 'collab') { var r = document.querySelector('#roleSeg [data-role="user"]') || document.querySelector('#roleSeg [data-role]:not([data-role="admin"])'); if (r) r.click(); }
+        else if (k === 'associe') { var r2 = document.querySelector('#roleSeg [data-role="admin"]'); if (r2) r2.click(); }
+        else if (k === 'dix') {
+          var cl = S.clients.filter(function (c) { return missionDe(c.id) && missionDe(c.id).courante.etat === 'SIGNEE'; }), i;
+          for (i = 0; i < 10; i++) { var mm = missionDe(cl[i % cl.length].id); nouvelleFacture(mm, { objet: 'Archivage (essai ' + (i + 1) + ')', lignes: [{ prest: 'P06', lib: 'Archivage à la boîte', qte: 3 + i, pu: 2575, tva: 18 }] }); }
+          var avant = S.factures.filter(function (f) { return f.etat === 'EMISE'; }).length;
+          var ids = S.factures.filter(function (x) { return x.etat === 'BROUILLON'; }).map(function (x) { return x.id; }); ids.forEach(function (j) { emettre(parId(S.factures, j)); });
+          var n3 = document.querySelector('.nav-item[data-page="honoraires"]'); if (n3) n3.click(); rendTout(); ouvrir({ k: 'lot', ids: ids });
+        }
+      }
+      document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-mis-bench]'); if (b) banc(b.dataset.misBench); });
+
+      /* ═════ Contrôles exposés : window.__lot8mis.verifier() rend [] si tout tient ═════ */
+      function verifier() {
+        var b = [], i, avant = U.ov;
+        function ok(c, t) { if (!c) b.push(t); }
+        var an = {}, nums = {}, avn = [];
+        S.factures.forEach(function (f) {
+          ok(f.ht === somme(f.lignes, function (l) { return l.ht; }) && f.tva === somme(f.lignes, function (l) { return l.tvaMt; }) && f.ttc === f.ht + f.tva, f.id + ' : totaux ≠ somme des lignes');
+          f.lignes.forEach(function (l) { var c = ligneCalc(l); ok(l.ht === c.ht && l.tvaMt === c.tva && l.ttc === c.ttc, f.id + ' : TVA de ligne non arrondie au franc'); ok(Math.floor(l.qte) === l.qte && Math.floor(l.pu) === l.pu, f.id + ' : montant non entier'); });
+          if (f.etat === 'BROUILLON') { ok(f.numero === null && !f.emiseLe && !f.paiements.length, f.id + ' : un brouillon a un numéro ou des paiements'); }
+          else { ok(/^HON-\d{4}-\d{6}$/.test(f.numero || ''), f.id + ' : numéro mal formé'); if (f.numero) { var y = f.numero.slice(4, 8); (nums[y] = nums[y] || []).push(+f.numero.slice(-6)); ok(f.numero.slice(4, 8) === f.emiseLe.slice(0, 4), f.id + ' : année du numéro ≠ année d’émission'); } var m = mesF(f); ok(m.cash + m.cr <= f.ttc - m.av + m.exces, f.id + ' : paiements incohérents'); var st = statut(f); if (st.k === 'payee') ok(m.reste === 0, f.id + ' : payée avec un reste dû'); if (st.k === 'retard') ok(m.reste > 0 && f.echeance < AUJ, f.id + ' : en retard à tort'); if (st.k === 'partielle') ok(m.cash + m.cr > 0 && m.reste > 0, f.id + ' : partiellement payée à tort'); }
+        });
+        Object.keys(nums).forEach(function (y) { var s = nums[y].slice().sort(function (p, q) { return p - q; }); s.forEach(function (n, k) { if (n !== k + 1) b.push('HON ' + y + ' : trou ou doublon au rang ' + (k + 1)); }); });
+        var av = {}; S.avoirs.forEach(function (a) { ok(/^AVO-\d{4}-\d{6}$/.test(a.numero), a.id + ' : numéro d’avoir mal formé'); var y = a.numero.slice(4, 8); (av[y] = av[y] || []).push(+a.numero.slice(-6)); var f = parId(S.factures, a.facture); ok(f && f.etat === 'EMISE', a.id + ' : avoir sans facture émise'); if (f) ok(a.ttc <= f.ttc && somme(avoirsDe(f), function (x) { return x.ttc; }) <= f.ttc, a.id + ' : avoirs > facture'); ok(a.ht === somme(a.lignes, function (l) { return l.ht; }) && a.ttc === a.ht + a.tva, a.id + ' : totaux d’avoir'); });
+        Object.keys(av).forEach(function (y) { av[y].sort(function (p, q) { return p - q; }).forEach(function (n, k) { if (n !== k + 1) b.push('AVO ' + y + ' : trou ou doublon'); }); });
+        /* identités par client et pour le cabinet */
+        var tot = bilan(null), sc = { facture: 0, avoirs: 0, encaisse: 0, resteDu: 0, retard: 0, credit: 0 };
+        S.clients.forEach(function (c) { var x = bilan(c.id); ok(x.facture - x.avoirs - x.encaisse === x.resteDu - x.credit, c.nom + ' : facturé − avoirs − encaissé ≠ reste dû − crédit'); Object.keys(sc).forEach(function (k) { sc[k] += x[k]; }); });
+        Object.keys(sc).forEach(function (k) { ok(sc[k] === tot[k], 'cabinet : ' + k + ' ≠ somme des clients'); });
+        ok(tot.facture - tot.avoirs - tot.encaisse === tot.resteDu - tot.credit, 'cabinet : identité des totaux');
+        /* le générateur : un état neuf redonne exactement ses totaux */
+        var gard = S, grd = U; S = copie(D0); U = { fil: 'tous', form: null, ov: null, seq: 1000, pub: { etape: 'code', msg: '' } };
+        Object.keys(D0.totaux).forEach(function (k) { var x = k === 'cabinet' ? bilan(null) : bilan(k), g = D0.totaux[k]; Object.keys(g).forEach(function (q) { if (x[q] !== g[q]) b.push('générateur : ' + k + '.' + q + ' (' + x[q] + ' ≠ ' + g[q] + ')'); }); });
+        S = gard; U = grd;
+        /* missions et liens */
+        S.missions.forEach(function (m) {
+          var c = m.courante; ok(['BROUILLON', 'ENVOYEE', 'SIGNEE', 'TERMINEE', 'RESILIEE'].indexOf(c.etat) >= 0, m.id + ' : état inconnu');
+          if (c.etat === 'SIGNEE') { ok(!!c.signeLe && !!c.empreinte, m.id + ' : signée sans date ni empreinte'); if (c.mode === 'LIEN') ok(!!c.canalCode && !!c.signataire && !!c.signataire.nom && c.lien && c.lien.etat === 'UTILISE', m.id + ' : acceptation sans signataire, canal ou lien utilisé'); else ok(c.mode === 'SCAN' && !!c.fichier, m.id + ' : signée sans scan'); }
+          if (c.lien) { ok(/^\d{6}$/.test(c.lien.code), m.id + ' : code à 6 chiffres'); ok(c.lien.essais <= 3, m.id + ' : plus de 3 essais'); if (c.lien.etat === 'ACTIF' && c.etat === 'ENVOYEE') ok(lienEtat(m) === (ecartJours(c.envoyeLe, AUJ) > 7 ? 'EXPIRE' : 'ACTIF'), m.id + ' : expiration à 7 jours'); }
+          if (c.etat === 'ENVOYEE') ok(!!c.lien || !!c.fichier, m.id + ' : envoyée sans lien');
+        });
+        /* le journal du dossier porte une preuve de plus pour une mission signée du dossier ouvert */
+        var cl = S.clients.filter(function (c) { return c.nom === nomOuvert(); })[0], mo = cl && missionDe(cl.id);
+        if (mo && mo.courante.etat === 'SIGNEE') ok(!!document.querySelector('.dc-sub[data-dc="open"] tr[data-mis-jr]'), 'journal : preuve de mandat absente');
+        if (!mo || mo.courante.etat !== 'SIGNEE') ok(!document.querySelector('.dc-sub[data-dc="open"] tr[data-mis-jr]') || (mo && mo.historique.length), 'journal : preuve sans mission signée');
+        /* argent : jamais un compte de Money Vibes, lien seulement si compte du cabinet */
+        S.comptes.forEach(function (c) { ok(!/money\s*vibes|moneyvibes/i.test(c.libelle), 'compte « ' + c.libelle + ' » : un compte de Money Vibes est proposé'); });
+        var sel = document.querySelector('[data-mis-set="compte"]'); if (sel) Array.prototype.forEach.call(sel.options, function (o) { ok(!/money\s*vibes/i.test(o.textContent), 'réglage : option Money Vibes'); });
+        ok(!!compte() === !!document.querySelector('[data-mis-fac] [data-mis-act="f-lien"], [data-mis-dos] [data-mis-act="f-lien"]') || !S.factures.some(function (f) { return f.etat === 'EMISE' && mesF(f).reste > 0; }) || !S.ouvert, 'lien de paiement ≠ compte déclaré');
+        /* écrans : aucune facture émise ne se modifie ; aucun code de refus ; brouillons sans numéro */
+        document.querySelectorAll('[data-mis-fid]').forEach(function (r) { var f = parId(S.factures, r.dataset.misFid); if (!f) { b.push('ligne de facture inconnue'); return; } if (f.etat === 'EMISE') { ok(!r.querySelector('[data-mis-act="f-modif"], [data-mis-act="f-suppr"], [data-mis-act="f-emettre"]'), f.numero + ' : une facture émise se modifie à l’écran'); } else ok(!/HON-/.test(r.querySelector('.t').textContent), 'brouillon avec un numéro à l’écran'); });
+        document.querySelectorAll('[data-mis-pid]').forEach(function (r) { var p = parId(S.prestations, r.dataset.misPid); ok(!(nbFacturee(p.id) && r.querySelector('[data-mis-act="cat-suppr"]')), p.libelle + ' : prestation facturée supprimable'); });
+        var txt = '';
+        document.querySelectorAll('[data-mis-root]').forEach(function (r) { var c = r.cloneNode(true); c.querySelectorAll('[data-note]').forEach(function (e) { e.remove(); }); txt += ' ' + c.textContent; });
+        var pan = document.querySelector('[data-dc-tabpanel="mission"]'); if (pan) { var c2 = pan.cloneNode(true); c2.querySelectorAll('[data-note], script').forEach(function (e) { e.remove(); }); txt += ' ' + c2.textContent; }
+        var mt = /\b(MISSIONS_NOT_ENTITLED|DROIT_INSUFFISANT|PARTIELLEMENT_PAYEE|MANDAT_ATTESTE|LIEN_EXPIRE|LIEN_[A-Z_]+|CODE_[A-Z_]+|[A-Z]{3,}(?:_[A-Z]{2,})+)\b/.exec(txt); if (mt) b.push('un code de refus ou d’état est visible : ' + mt[1]);
+        ok(!/\b(400|401|403|404|409|422|429|500|503) [A-Z]+_[A-Z_]+/.test(txt), 'un code HTTP est visible');
+        U.ov = avant;
+        return b;
+      }
+      window.__lot8mis = { verifier: verifier, etat: function () { return S; }, bilan: bilan, rejouer: remettre, statut: statut, banc: banc, ouvrir: ouvrir, prochaine: function (id) { return prochaineFacture(parId(S.missions, id)); }, emettre: function (id) { emettre(parId(S.factures, id)); rendTout(); } };
+      remettre();
     })();
   })();
 </script>
