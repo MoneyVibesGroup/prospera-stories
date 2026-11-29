@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""FE-143 : les données de l'écran « Archives du client » (Ets Kossi Distribution).
+"""FE-143 + FE-151 : les données de l'écran « Archives du client » (Ets Kossi Distribution).
 
 Produit le JSON de #arcData du prototype. Rien n'est inventé côté écran : les champs, les états et les natures
 sont ceux de document-service (STORY-1087, 1088, 1119-1125, ged-cabinet-2026.3.json). Les montants et les dates
 des factures de 2026 sont RELUS dans #facData du prototype (une seule valeur par montant) ; le script s'arrête si
 une identité n'est pas tenue (pièces = lots + pièces déposées ; pièces = boîtes + pièces sans papier).
+
+FE-151 (29/11) : la mémoire de classement (STORY-1100, document-service ged 1.3.0) est ENGENDRÉE des pièces contrôlées du
+fonds, pas écrite à la main : une mémoire par émetteur et par étage (fonds, cabinet), le dernier choix remplace l'ancien ;
+le NIF relu de #facData (mémoire des écritures) sert de clé quand il est connu. Le script rejoue la reconnaissance du
+serveur (le NIF ou le nom retenu se lit dans le texte lu ; un nom de moins de 4 lettres n'est jamais reconnu) et
+s'arrête si une pièce « à classer » n'est pas reconnue comme prévu, si une mémoire ne se rattache à aucune pièce, ou si
+la facture comptabilisée n'est pas au brouillard de #facData.
 
 Usage : python generer-archives-fe143.py [chemin du prototype]  → JSON sur la sortie standard
 """
@@ -13,19 +20,34 @@ import io
 import json
 import re
 import sys
+import unicodedata
 
 AUJ = '2026-11-29'
 
 
-def lire_fac(chemin):
+def lire_fac_tout(chemin):
     t = io.open(chemin, encoding='utf-8', newline='').read()
     m = re.search(r'<script type="application/json" id="facData">(.*?)</script>', t, re.S)
-    d = json.loads(m.group(1))
-    return {b['ref']: b for b in d['brouillards']}
+    return json.loads(m.group(1))
+
+
+def normaliser(s):
+    """Comme le serveur : sans accents, casse, ponctuation ni espace."""
+    s = unicodedata.normalize('NFD', s)
+    s = ''.join(c for c in s if not unicodedata.combining(c)).lower()
+    return re.sub(r'[^a-z0-9]', '', s)
 
 
 def construire(chemin):
-    fac = lire_fac(chemin)
+    fd = lire_fac_tout(chemin)
+    fac = {b['ref']: b for b in fd['brouillards']}
+    # les NIF déjà connus du prototype (mémoire des écritures, FE-150) : nom normalisé -> (NIF, nom)
+    connus = {}
+    for niveau in ('dossier', 'cabinet'):
+        for m in fd['memoire']['ecritures'][niveau]:
+            if m.get('cle', '').startswith('NIF '):
+                connus[normaliser(m['nom'])] = (m['cle'][4:], m['nom'])
+    autres_ecr = {m['ref']: m for niveau in ('dossier', 'cabinet') for m in fd['memoire']['ecritures'][niveau]}
 
     def de_fac(ref):
         b = fac[ref]
@@ -133,6 +155,20 @@ def construire(chemin):
     p('LIASSE', 2025, '2025-12-31', 'Ets Kossi Distribution', 'LIASSE-2025', None, None, None,
       'liasse 2025 bilan compte de résultat Ets Kossi Distribution')
 
+    # --- FE-151 : le courrier à classer qui s'ajoute, et la facture venue de la comptabilité -------------------------
+    t418 = [x for x in fd['pieces'] if x.get('num') == 'T-0418'][0]
+    p(fa, 2026, None, None, None, None, L15, None, 'TOGOCOM facture téléphone avril 2026', controle='EN_CONTROLE',
+      indexee=False, lu=dict(nature=fa, exercice=2026, date=t418['date'], tiers='TOGOCOM', reference='T-0418',
+                             montant=t418['ttc']))
+    b3 = fac['LOY-03']
+    assert b3['statut'] in ('BROUILLARD', 'VALIDEE') and b3['debit'] == b3['credit'], 'LOY-03 : pas une écriture tenue'
+    e3 = autres_ecr['LOY-03']
+    # une facture inscrite au brouillard rejoint le fonds : pré-indexée, À CONTRÔLER, jamais versée sans le geste
+    p(fa, 2026, b3['date'], 'M. AMEGAN', 'LOY-03', b3['debit'], None, None, 'M. AMEGAN loyer mars 2026',
+      controle='EN_CONTROLE',
+      compta=dict(ecritureId='ecr-' + b3['id'], numero=b3['num'], statut=b3['statut'], libelle=b3['libelle'],
+                  inscritePar=e3['par'], inscriteLe=e3['le']))
+
     # --- les lots (états de document-service : EN_ATTENTE … ARCHIVE, ANOMALIE) ------------------------------------
     lots = [
         dict(lotId=L11, reference='LOT-2026-00011', origine='Reprise du papier 2019 à 2025', flux='REPRISE',
@@ -140,13 +176,13 @@ def construire(chemin):
         dict(lotId=L14, reference='LOT-2026-00014', origine='Courrier de février et mars 2026', flux='COURANT',
              documentsAnnonces=3, pagesAnnoncees=5, etat='CONTROLE_QUALITE', creeLe='2026-11-18'),
         dict(lotId=L15, reference='LOT-2026-00015', origine='Courrier du 16/11', flux='COURANT',
-             documentsAnnonces=2, pagesAnnoncees=2, etat='INDEXATION', creeLe='2026-11-26'),
+             documentsAnnonces=3, pagesAnnoncees=3, etat='INDEXATION', creeLe='2026-11-26'),
         dict(lotId='lt16', reference='LOT-2026-00016', origine='Boîtes reçues le 25/11, à numériser', flux='COURANT',
              documentsAnnonces=40, pagesAnnoncees=220, etat='EN_ATTENTE', creeLe='2026-11-27'),
     ]
 
     # --- le versement : un bordereau (rang 0) couvre tout ce qui est contrôlé au 15/10 -------------------------------
-    deja = [x['pieceId'] for x in P if x['lotId'] == L11 or x['lotId'] is None]
+    deja = [x['pieceId'] for x in P if x['lotId'] == L11 or (x['lotId'] is None and 'compta' not in x)]
     bordereaux = [dict(rang=0, numero='ARC-2026-KOSSI-00001', verseLe='2026-10-15', versePar='Awa Diallo',
                        pieceIds=deja, scelle=True, scelleLe='2026-10-15')]
     for x in P:
@@ -168,6 +204,92 @@ def construire(chemin):
              date='2023-03-02', tiers='CEET', reference='FA-0066', montant=35400, cote='L2 / T3 / TAB1 / B1 / R1'),
     ]
 
+    # --- FE-151 : la mémoire de classement (engendrée des pièces CONTRÔLÉES du circuit du cabinet, lot LOT-2026-00011) ------
+    FONDS_NUM = 'ARC-2026-KOSSI-00001'
+    LE, PAR = '2026-10-14', 'Awa Diallo'
+    boite_de = {b['boiteId']: b for b in boites}
+
+    def cote_txt(c):
+        return ' / '.join([c['local'], c['travee'], c['tablette'], c['boite'], c['rang']])
+
+    dernier = {}
+    for x in sorted([y for y in P if y['lotId'] == L11], key=lambda y: (y['date'], y['pieceId'])):
+        dernier[normaliser(x['tiers'])] = x          # le dernier choix remplace l'ancien
+
+    def entree(mid, etage, x, par, le):
+        nif = connus.get(normaliser(x['tiers']), (None,))[0]
+        b = boite_de.get(x['boiteId'])
+        e = dict(memoireId=mid, etage=etage, emetteur=('nif:' + nif) if nif else 'nom:' + normaliser(x['tiers']),
+                 nature=x['nature'], tiers=x['tiers'], pieceRef=x['pieceId'], choisiLe=le, choisiPar=par)
+        if etage == 'FONDS':
+            e['fondsNumero'] = FONDS_NUM
+        if nif:
+            e['nifTiers'] = nif
+        if b and b['cote']:
+            e['boiteId'] = b['boiteId']
+            e['cote'] = cote_txt(b['cote'])
+        return e
+
+    m_fonds, m_cab = [], []
+    for i, (cle, x) in enumerate(dernier.items(), 1):
+        m_fonds.append(entree('mf%d' % i, 'FONDS', x, PAR, LE))
+        if cle != 'togocom':
+            m_cab.append(entree('mc%d' % i, 'CABINET', x, PAR, LE))
+    # TOGOCOM : le fonds a OUBLIÉ son classement (24/11) ; le cabinet garde celui d'un autre client (le plus récent)
+    togo_f = [m for m in m_fonds if m['tiers'] == 'TOGOCOM'][0]
+    togo_f['oubliee'] = dict(le='2026-11-24', par='Awa Diallo')
+    c2 = autres_ecr['T-0391']
+    assert c2['nom'] == 'TOGOCOM' and c2['par'] == 'Fatou Adjovi'
+    m_cab.append(dict(memoireId='mc90', etage='CABINET', emetteur='nif:' + connus['togocom'][0], nature='FACTURE_ACHAT',
+                      tiers='TOGOCOM', nifTiers=connus['togocom'][0], boiteId='bx-autre-client', cote='L2 / T1 / TAB1 / B4 / R2',
+                      pieceRef='ext-T-0391', choisiLe='2026-11-18', choisiPar=c2['par']))
+    c3 = autres_ecr['E-2601']
+    m_cab.append(dict(memoireId='mc91', etage='CABINET', emetteur='nif:' + connus[normaliser(c3['nom'])][0],
+                      nature='FACTURE_ACHAT', tiers=c3['nom'], nifTiers=connus[normaliser(c3['nom'])][0],
+                      pieceRef='ext-E-2601', choisiLe='2026-11-09', choisiPar=c3['par']))
+    oublis = [dict(memoireId=togo_f['memoireId'], acte='MEMOIRE_OUBLIEE', le='2026-11-24', par='Awa Diallo', etage='FONDS',
+                   fondsNumero=FONDS_NUM, nature=togo_f['nature'], tiers=togo_f['tiers'])]
+
+    ids = {x['pieceId']: x for x in P}
+    for m in m_fonds:
+        x = ids[m['pieceRef']]
+        assert x['lotId'] == L11 and x['nature'] == m['nature'] and x['tiers'] == m['tiers'], 'mémoire ≠ pièce : ' + m['memoireId']
+        assert m['choisiLe'] >= [l for l in lots if l['lotId'] == L11][0]['creeLe'], 'mémoire plus ancienne que son lot'
+        assert ('cote' in m) == bool(boite_de.get(x['boiteId'], {}).get('cote')), 'cote de mémoire ≠ cote de la boîte'
+    cles = [(m['etage'], m.get('fondsNumero'), m['emetteur']) for m in m_fonds + m_cab]
+    assert len(cles) == len(set(cles)), 'deux mémoires pour le même émetteur et le même étage'
+
+    def reconnu(m, texte):
+        tx, nif, nom = normaliser(texte), normaliser(m.get('nifTiers', '')), normaliser(m['tiers'])
+        return bool(nif and nif in tx) or (len(nom) >= 4 and nom in tx)      # un nom de moins de 4 lettres : jamais
+
+    def suggerer(x, fonds, cab):
+        for etage, liste in (('FONDS', [m for m in fonds if not m.get('oubliee')]), ('CABINET', cab)):
+            for m in liste:
+                if reconnu(m, x['texteLu']):
+                    return etage, m
+        return None
+
+    attendu = {'SG-5498': ('FONDS', 'SODIGAZ'), 'SG-5521': ('FONDS', 'SODIGAZ'), 'T-0418': ('CABINET', 'TOGOCOM')}
+    for x in P:
+        if not x['indexee']:
+            r = suggerer(x, m_fonds, m_cab)
+            assert r and (r[0], r[1]['tiers']) == attendu[x['lu']['reference']], 'suggestion inattendue : ' + x['lu']['reference']
+    assert not reconnu([m for m in m_fonds if m['tiers'] == 'UTB'][0], 'UTB relevé de compte'), 'UTB (3 lettres) ne se reconnaît pas'
+
+    # le même client suivi par UN AUTRE cabinet (AC-3) : son fonds, son courrier, SA mémoire ; rien de celle du cabinet A
+    sg = [x for x in P if not x['indexee'] and x['lu']['reference'] == 'SG-5498'][0]
+    m_b = [dict(memoireId='mb1', etage='CABINET', emetteur='nif:' + connus['togocom'][0], nature='FACTURE_ACHAT', tiers='TOGOCOM',
+                nifTiers=connus['togocom'][0], pieceRef='ext-B-T-0102', choisiLe='2026-11-05', choisiPar='Edem Lawson')]
+    assert suggerer(sg, [], m_b) is None, 'le cabinet B ne doit rien reconnaître de SODIGAZ'
+    autre = dict(
+        cabinet='Cabinet Lawson et Associés (exemple)', fondsNumero='ARC-2026-KOSSI-00007', ouvertLe='2026-10-20',
+        ouvertPar='Edem Lawson', lot=dict(lotId='ltB1', reference='LOT-2026-00003', origine='Courrier du 16/11', flux='COURANT',
+                                           documentsAnnonces=1, pagesAnnoncees=1, etat='INDEXATION', creeLe='2026-11-26'),
+        piece=dict(pieceId='pcB1', nature=fa, exercice=2026, date=None, tiers=None, reference=None, montant=None, lotId='ltB1',
+                   boiteId=None, texteLu=sg['texteLu'], controle='EN_CONTROLE', indexee=False, bordereau=None, lu=dict(sg['lu'])),
+        memoires=m_b)
+
     d = dict(
         auj=AUJ,
         dossier=dict(nom='Ets Kossi Distribution', nif='1000745307', gerant='Komlan Kossi'),
@@ -179,6 +301,7 @@ def construire(chemin):
         sorties=sorties, recolements=[], restitutions=[], autres=autres,
         verification=dict(le='2026-11-02', pieces=len(deja), ecarts=0),
         quota=dict(volumeOctets=431292416, quotaOctets=21474836480, source='SERVICE', depasse=False),
+        memoire=dict(fonds=m_fonds, cabinet=m_cab, oublis=oublis), autreCabinet=autre,
         pieceDeposees=[], tolerance=0, cles=dict(lotSuivant=17, receptionSuivante=6, restitutionSuivante=1),
     )
 
