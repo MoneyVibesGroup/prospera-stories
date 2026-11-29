@@ -30386,7 +30386,7 @@
       function qui() { return admin() ? 'Awa Diallo' : 'Kofi Santos'; }
       /* droits : CAB_COLLABORATEUR = ged:piece:consulter seul ; l'archiviste ou l'administrateur : les sept (STORY-979) */
       function peut(d) { return admin() || d === 'consulter'; }
-      var REFUS_DROIT = '403 DROIT_INSUFFISANT : réservé à l’archiviste du cabinet.';
+      var REFUS_DROIT = 'Réservé à l’archiviste du cabinet.';
 
       /* ── Lecture du référentiel et des liens ── */
       function nat(code) { var r = null; S.natures.forEach(function (n) { if (n.code === code) r = n; }); return r || { code: code, libelle: code, sensible: false, ans: 10, pointDeDepart: 'FIN_EXERCICE' }; }
@@ -30615,7 +30615,7 @@
         S.bordereaux.forEach(function (b) {
           h += '<div class="arc-row sub"><div class="t">Bordereau ' + esc(b.numero) + '<small>' + pl(b.pieceIds.length, 'pièce', 'pièces') + ' · classé le ' + jjmmaa(b.verseLe) + ' par ' + esc(b.versePar) + ' · ' + (b.scelle ? 'verrouillé le ' + jjmmaa(b.scelleLe) : 'pas encore verrouillé') + '</small></div><div class="acts">' + (b.scelle ? pill('ok', 'Verrouillé (scellé)') : gerer('sceller', 'Verrouiller', 'btn-primary btn-sm', b.rang)) + '</div></div>';
         });
-        h += '<div class="arc-row sub"><div class="t">' + (neuves.length ? pl(neuves.length, 'pièce attend', 'pièces attendent') + ' d’être classées au fonds' : 'Tout est au fonds') + '<small>' + (fer ? '409 FONDS_FERME : ce fonds est fermé, plus aucun versement.' : 'Un seul geste : toutes les pièces arrivées depuis le dernier bordereau partent dans le suivant.') + '</small></div><div class="acts">' + (fer ? '<button type="button" class="btn btn-ghost btn-sm" disabled>Classer au fonds</button>' : gerer('verser', 'Classer au fonds', neuves.length ? 'btn-primary btn-sm' : 'btn-ghost btn-sm')) + '</div></div></div>';
+        h += '<div class="arc-row sub"><div class="t">' + (neuves.length ? pl(neuves.length, 'pièce attend', 'pièces attendent') + ' d’être classées au fonds' : 'Tout est au fonds') + '<small>' + (fer ? 'Ce fonds est fermé : plus aucun versement.' : 'Un seul geste : toutes les pièces arrivées depuis le dernier bordereau partent dans le suivant.') + '</small></div><div class="acts">' + (fer ? '<button type="button" class="btn btn-ghost btn-sm" disabled>Classer au fonds</button>' : gerer('verser', 'Classer au fonds', neuves.length ? 'btn-primary btn-sm' : 'btn-ghost btn-sm')) + '</div></div></div>';
         return h;
       }
 
@@ -30681,7 +30681,7 @@
         return '<div class="arc-box" role="dialog" aria-modal="true" aria-label="' + esc(titre) + '"><header><div><b>' + esc(titre) + '</b><small>' + esc(sous || '') + '</small></div><button type="button" class="btn btn-ghost btn-sm" data-arc="fermer" aria-label="Fermer">' + IC.x + '</button></header><div class="bd">' + corps + '</div><footer>' + pied + '</footer></div>';
       }
       function champ(nom, lib, v, type, extra) { return '<label class="arc-f"><span>' + lib + '</span><input data-arc-f="' + nom + '" type="' + (type || 'text') + '" value="' + esc(v == null ? '' : v) + '"' + (extra || '') + '></label>'; }
-      function errHtml(d) { return d.err ? '<div class="arc-note ko">' + IC.warn + '<span><b>' + esc(d.err.code) + '</b> · ' + esc(d.err.msg) + (d.err.liste ? '<small>' + d.err.liste + '</small>' : '') + '</span></div>' : ''; }
+      function errHtml(d) { return d.err ? '<div class="arc-note ko">' + IC.warn + '<span>' + esc(d.err.msg) + (d.err.liste ? '<small>' + d.err.liste + '</small>' : '') + '<small data-note>Code serveur : ' + esc(d.err.code) + '</small></span></div>' : ''; }
       function boutonFermer(t) { return '<button type="button" class="btn btn-ghost" data-arc="fermer">' + (t || 'Fermer') + '</button>'; }
       function qr(seed) {
         var h = hash(seed), s = '', i, j, n = 17, c = 5, bits = h + h + h + h;
@@ -30709,7 +30709,7 @@
             return dlgShell('Où range-t-on cette boîte ?', 'Emplacement (cote)', h, boutonFermer('Plus tard') + '<button type="button" class="btn btn-primary" data-arc="coteOk" data-id="' + b.boiteId + '">Poser l’emplacement</button>');
           case 'etiq':
             b = boiteDe(d.id);
-            if (!b.cote) return dlgShell('Étiquette de la boîte', b.libelle, '<div class="arc-note ko">' + IC.warn + '<span><b>409 COTE_ABSENTE</b> · Posez d’abord l’emplacement de cette boîte.</span></div>', boutonFermer() + btn('cote', 'Poser l’emplacement', 'btn-primary', b.boiteId));
+            if (!b.cote) return dlgShell('Étiquette de la boîte', b.libelle, '<div class="arc-note ko">' + IC.warn + '<span>Posez d’abord l’emplacement de cette boîte.<small data-note>Code serveur : 409 COTE_ABSENTE</small></span></div>', boutonFermer() + btn('cote', 'Poser l’emplacement', 'btn-primary', b.boiteId));
             h = cartouche() + '<div class="arc-doc"><div class="arc-etiq"><div><div style="font-size:0.78rem;color:#64748b">' + esc(S.dossier.nom) + '</div><div class="arc-cote">' + esc(coteTxt(b.cote)) + '</div><div>' + esc(b.libelle) + '</div><div style="font-size:0.78rem;color:#64748b">Fonds ' + esc(S.fonds.numero) + (b.periode ? ' · ' + jjmmaa(b.periode[0]) + ' → ' + jjmmaa(b.periode[1]) : '') + '</div></div>' + qr(b.boiteId + coteTxt(b.cote)) + '</div></div><small style="color:var(--muted-fg)">Le code QR porte l’identifiant de la boîte et son emplacement : scanné, il ouvre la boîte à l’écran.</small>';
             return dlgShell('Étiquette de la boîte', b.libelle, (d.neuf ? '<div class="arc-note ok">' + IC.info + '<span>Emplacement posé. Imprimez l’étiquette et collez-la.</span></div>' : '') + h, boutonFermer() + '<button type="button" class="btn btn-primary" data-arc="pdf" data-id="Étiquette de la boîte ' + esc(coteTxt(b.cote)) + '">Télécharger le PDF</button>');
           case 'sortir':
@@ -30750,9 +30750,9 @@
             h = errHtml(d) + '<div class="arc-note">' + IC.box + '<span><b>' + esc(CUR) + '</b><small>Le code est proposé d’après la raison sociale : changez-le seulement s’il ne vous convient pas.</small></span></div>' + champ('code', 'Code du fonds (2 à 8 lettres ou chiffres)', d.v.code, 'text', ' maxlength="8" style="text-transform:uppercase"') + '<div class="arc-grid2">' + champ('debut', 'Période : du', d.v.debut, 'date') + champ('fin', 'Période : au', d.v.fin, 'date') + '</div>';
             return dlgShell('Ouvrir le fonds d’archives', CUR, h, boutonFermer() + '<button type="button" class="btn btn-primary" data-arc="fondsOk">Ouvrir le fonds</button>');
           case 'refus':
-            return dlgShell(d.titre, d.sous || '', '<div class="arc-note ko">' + IC.warn + '<span><b>' + esc(d.code) + '</b> · ' + esc(d.msg) + (d.liste ? '<small>' + d.liste + '</small>' : '') + '</span></div>', boutonFermer());
+            return dlgShell(d.titre, d.sous || '', '<div class="arc-note ko">' + IC.warn + '<span>' + esc(d.msg) + (d.liste ? '<small>' + d.liste + '</small>' : '') + '<small data-note>Code serveur : ' + esc(d.code) + '</small></span></div>', boutonFermer());
           case 'fermer':
-            h = errHtml(d) + '<div class="arc-note">' + IC.warn + '<span>Après la fermeture, plus aucun versement : <b>409 FONDS_FERME</b>. Les pièces restent lisibles et exportables. On ne rouvre pas un fonds.</span></div><div class="arc-opt"><label class="arc-chk"><input type="radio" name="arcMotif" data-arc-f="motif" value="FIN_DE_MISSION"' + (d.v.motif === 'FIN_DE_MISSION' ? ' checked' : '') + '> La mission est terminée</label><label class="arc-chk"><input type="radio" name="arcMotif" data-arc-f="motif" value="DEPART_DU_CLIENT"' + (d.v.motif === 'DEPART_DU_CLIENT' ? ' checked' : '') + '> Le client s’en va</label></div>' + champ('observation', 'Un mot de plus ? (facultatif)', d.v.observation);
+            h = errHtml(d) + '<div class="arc-note">' + IC.warn + '<span>Après la fermeture, plus aucun versement. Les pièces restent lisibles et exportables. On ne rouvre pas un fonds.</span></div><div class="arc-opt"><label class="arc-chk"><input type="radio" name="arcMotif" data-arc-f="motif" value="FIN_DE_MISSION"' + (d.v.motif === 'FIN_DE_MISSION' ? ' checked' : '') + '> La mission est terminée</label><label class="arc-chk"><input type="radio" name="arcMotif" data-arc-f="motif" value="DEPART_DU_CLIENT"' + (d.v.motif === 'DEPART_DU_CLIENT' ? ' checked' : '') + '> Le client s’en va</label></div>' + champ('observation', 'Un mot de plus ? (facultatif)', d.v.observation);
             return dlgShell('Fermer le fonds ?', S.fonds.numero, h, boutonFermer('Garder ouvert') + '<button type="button" class="btn btn-primary" data-arc="fermerOk">Fermer le fonds</button>');
         }
         return '';
