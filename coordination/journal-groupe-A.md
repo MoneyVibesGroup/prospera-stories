@@ -904,6 +904,16 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   (4) amortissements réputés différés (art. 100) non suivis : ni durée, ni plafond, ni stock dans le paquet ; (5) « perdue »
   n'est pas un champ (c'est le `restant` d'une perte `perime`), sans effet au Togo (report illimité) ; (6) `exercicesImputation`
   donne les années consommées, pas les montants. Détail dans `frontend-stories/FE-117.md`.
+- → C (29/11, FE-118, régime dérogatoire : `prospera-dossier-service` axes (STORY-492, 496 ; porteur exact du dépôt à confirmer)
+  et `prospera-balance-service` moteur (STORY-901), paquet fiscal Togo) — **ouverte, non bloquante** (maquette validée le 29/11 ;
+  les points de FE-116 et FE-117 ne sont pas répétés ; complète le point 6 de FE-116) : (1) `GET /pays/{code}` ne dit pas quels
+  régimes sont servis (`PaquetFiscalPaysDto` n'a que `cle` et `annee`) ; (2) un agrément postérieur au début de l'exercice ne
+  joue qu'à l'exercice suivant (`DATE_AGREMENT_POSTERIEURE_EFFET`) : la branche « agrément postérieur ⇒ année 1 » du moteur est
+  donc inatteignable par cette route — **question** : est-ce voulu ? ; (3) aucune route ne publie début, fin et palier suivant
+  de l'avantage : l'écran calcule les dates (proposition : `derogation.avantage { debut, fin, prochainPalier }`) ; (4) durée
+  « de 10 à 15 ans selon le secteur » : le dossier ne porte ni secteur ni choix de durée, 10 ans retenus (contenu à fixer avec le
+  fiscaliste de l'utilisateur) ; (5) conditions de maintien (80 % de la production exportée, retrait, reprise rétroactive) non
+  suivies ; retirer = nouvelle décision `AUCUN` avec motif. Détail dans `frontend-stories/FE-118.md`.
 ## Questions à l'utilisateur ou au PO
 
 - **Parcours réel du dossier de financement (2026-11-21), avec le choix retenu par défaut** (aucune ne bloque l'écriture des fiches) :
