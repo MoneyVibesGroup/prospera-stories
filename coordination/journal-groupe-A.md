@@ -914,6 +914,13 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   « de 10 à 15 ans selon le secteur » : le dossier ne porte ni secteur ni choix de durée, 10 ans retenus (contenu à fixer avec le
   fiscaliste de l'utilisateur) ; (5) conditions de maintien (80 % de la production exportée, retrait, reprise rétroactive) non
   suivies ; retirer = nouvelle décision `AUCUN` avec motif. Détail dans `frontend-stories/FE-118.md`.
+- → C (29/11, FE-077, `prospera-balance-service`, export de l'état de rapprochement, STORY-1020) — **ouverte, non bloquante**
+  (maquette validée le 29/11) : (1) ranger la pièce exportée au dossier de révision : aucune route ni écran ne la reçoit
+  (classement d'archives FE-151 bloqué) — l'écran le dit « pas encore disponible » ; (2) le moteur d'export ne lit ni le logo
+  ni la couleur du cabinet (comme pour FE-038). Détail dans `frontend-stories/FE-077.md`.
+- ⏳ À A, avec l'alignement des impôts de FE-116 (lot séparé) : rendre cohérent l'écran de rapprochement de démo (FE-049) —
+  l'équation donne 12 000 000 de crédits et 4 500 000 de débits non rapprochés, « Les écarts de mars » n'en chiffre que
+  5 200 000 et 1 355 000, « Reste à pointer » dit 7 lignes — et noter que la démo du rapprochement est en 2026, la liasse en 2025.
 ## Questions à l'utilisateur ou au PO
 
 - **Parcours réel du dossier de financement (2026-11-21), avec le choix retenu par défaut** (aucune ne bloque l'écriture des fiches) :
