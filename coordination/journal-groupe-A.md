@@ -921,6 +921,13 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   (maquette validée le 29/11) : (1) ranger la pièce exportée au dossier de révision : aucune route ni écran ne la reçoit
   (classement d'archives FE-151 bloqué) — l'écran le dit « pas encore disponible » ; (2) le moteur d'export ne lit ni le logo
   ni la couleur du cabinet (comme pour FE-038). Détail dans `frontend-stories/FE-077.md`.
+- → B (29/11, FE-143, `document-service`, circuit des lots) — **ouverte, à servir avant le code de FE-143** (maquette validée le
+  29/11) : aucune route ne liste les lots (seuls `POST /lots`, `GET /lots/{id}`, `POST /lots/{id}/etat`) et un lot n'est rattaché
+  à aucun client à sa création. Demande : un `dossierId` ou `fondsNumero` facultatif à `POST /lots` et un `GET …/lots?fonds=`.
+  Sans cela l'écran ne montre que les lots dont une pièce est déjà au fonds. Détail dans `frontend-stories/FE-143.md` (écart 1).
+- → D (29/11, FE-143, `notification-service`) — **ouverte, non bloquante** : les rappels par e-mail d'un original sorti et rendu
+  en retard ne partent pas (le fait n'est pas consommé) ; à couvrir par STORY-1166 du lot 8 (cloche et e-mail des faits `ged.*`)
+  si le fait du retard en fait partie. L'écran dit « bientôt », sans rien promettre. Détail dans `frontend-stories/FE-143.md` (écart 4).
 - ✅ (fait le 29/11 : 4 crédits = 12 000 000, 3 débits = 4 500 000, « Reste à pointer » 7, « Restent en écart » et « au total » 13 ; équation et dates inchangées ; `window.__lot7corr.verifier()` vide) À A, avec l'alignement des impôts de FE-116 (lot séparé) : rendre cohérent l'écran de rapprochement de démo (FE-049) —
   l'équation donne 12 000 000 de crédits et 4 500 000 de débits non rapprochés, « Les écarts de mars » n'en chiffre que
   5 200 000 et 1 355 000, « Reste à pointer » dit 7 lignes — et noter que la démo du rapprochement est en 2026, la liasse en 2025.
