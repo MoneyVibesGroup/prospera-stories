@@ -4732,6 +4732,62 @@
     [data-pai-root] .pai-row .m small { text-align: left; }
   }
   [data-pai-root] .pai-stat { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* ── FE-159 · Écritures proposées par les flux ── */
+  [data-ecr-root] { display: flex; flex-direction: column; gap: 0.9rem; }
+  [data-ecr-root] .ecr-head { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+  [data-ecr-root] .ecr-head h3 { margin: 0; font-size: 1.1rem; }
+  [data-ecr-root] .ecr-head p { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-ecr-root] .ecr-who { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-ecr-root] .ecr-pill { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; border: 1px solid transparent; white-space: normal; }
+  [data-ecr-root] .ecr-pill.ok { background: var(--success-soft); color: var(--success); }
+  [data-ecr-root] .ecr-pill.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-ecr-root] .ecr-pill.mute { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
+  [data-ecr-root] .ecr-pill.info { background: rgb(37 99 235 / 0.12); color: #2563eb; }
+  [data-ecr-root] .ecr-hero { display: flex; gap: 0.7rem 1.2rem; flex-wrap: wrap; align-items: center; justify-content: space-between; border: 1px solid var(--border-strong); border-radius: 0.8rem; padding: 0.9rem 1rem; background: var(--card); }
+  [data-ecr-root] .ecr-hero b { font-size: 1.05rem; display: block; }
+  [data-ecr-root] .ecr-hero span.sub { font-size: 0.82rem; color: var(--muted-fg); display: block; margin-top: 0.15rem; }
+  [data-ecr-root] .ecr-hero.ok { background: var(--success-soft); border-color: transparent; }
+  [data-ecr-root] .ecr-acts { display: flex; gap: 0.4rem 0.6rem; flex-wrap: wrap; align-items: center; }
+  [data-ecr-root] .ecr-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
+  [data-ecr-root] .ecr-chip { font: inherit; font-size: 0.8rem; min-height: 2rem; padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-ecr-root] .ecr-chip[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-ecr-root] .ecr-chip:focus-visible, [data-ecr-root] .ecr-lien:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  [data-ecr-root] .ecr-list { display: flex; flex-direction: column; gap: 0.6rem; }
+  [data-ecr-root] .ecr-card { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); overflow: hidden; }
+  [data-ecr-root] .ecr-card.att { border-color: var(--warning); }
+  [data-ecr-root] .ecr-card.passee { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); }
+  [data-ecr-root] .ecr-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; padding: 0.65rem 0.85rem; align-items: start; }
+  [data-ecr-root] .ecr-top .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-ecr-root] .ecr-top small { display: block; font-size: 0.78rem; color: var(--muted-fg); font-weight: 400; margin-top: 0.15rem; line-height: 1.4; }
+  [data-ecr-root] .ecr-top .m { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+  [data-ecr-root] .ecr-lien { font: inherit; font-size: 0.8rem; background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; text-align: left; }
+  [data-ecr-root] .ecr-foot { display: flex; gap: 0.4rem 0.7rem; flex-wrap: wrap; align-items: center; padding: 0.4rem 0.85rem 0.65rem; }
+  [data-ecr-root] details.ecr-det { border-top: 1px solid var(--border); }
+  [data-ecr-root] details.ecr-det > summary { cursor: pointer; padding: 0.45rem 0.85rem; font-size: 0.8rem; color: var(--muted-fg); list-style: none; }
+  [data-ecr-root] details.ecr-det > summary::-webkit-details-marker { display: none; }
+  [data-ecr-root] details.ecr-det > summary::before { content: "▸ "; }
+  [data-ecr-root] details.ecr-det[open] > summary::before { content: "▾ "; }
+  [data-ecr-root] .ecr-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; table-layout: fixed; }
+  [data-ecr-root] .ecr-tbl th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); text-align: left; padding: 0.3rem 0.85rem; }
+  [data-ecr-root] .ecr-tbl td { padding: 0.4rem 0.85rem; border-top: 1px solid var(--border); vertical-align: middle; overflow-wrap: anywhere; }
+  [data-ecr-root] .ecr-tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 6.8rem; }
+  [data-ecr-root] .ecr-tbl tr.tot td { font-weight: 800; background: var(--hover-surface); }
+  [data-ecr-root] .ecr-tbl tr.manque td { background: var(--warning-soft); }
+  [data-ecr-root] .ecr-tbl .cpt { font-weight: 700; font-variant-numeric: tabular-nums; }
+  [data-ecr-root] .ecr-tbl select { font: inherit; font-size: 0.82rem; min-height: 2rem; max-width: 100%; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.4rem; }
+  [data-ecr-root] .ecr-note { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.45; }
+  [data-ecr-root] .ecr-note.warn { background: var(--warning-soft); border-color: transparent; }
+  [data-ecr-root] .ecr-empty { padding: 1.3rem 1rem; text-align: center; color: var(--muted-fg); border: 1px dashed var(--border-strong); border-radius: 0.7rem; }
+  [data-ecr-root] .ecr-stat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-ecr-root] .ecr-stat > div { border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.5rem 0.7rem; background: var(--card); font-size: 0.74rem; color: var(--muted-fg); }
+  [data-ecr-root] .ecr-stat b { display: block; font-size: 1.05rem; color: var(--foreground); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) {
+    [data-ecr-root] .ecr-stat { grid-template-columns: 1fr; }
+    [data-ecr-root] .ecr-top { grid-template-columns: 1fr; }
+    [data-ecr-root] .ecr-top .m { text-align: left; }
+    [data-ecr-root] .ecr-tbl .n { width: 5rem; }
+    [data-ecr-root] .ecr-tbl th, [data-ecr-root] .ecr-tbl td { padding-left: 0.5rem; padding-right: 0.5rem; }
+  }
   /* ═══ Lot 8 · FE-151 : le classement suggéré (« Repris de votre classement du… ») ═══ */
   .sg-ch { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
   .sg-ch > span { display: inline-flex; gap: 0.3rem; align-items: baseline; font-size: 0.76rem; padding: 0.12rem 0.5rem; border-radius: 0.4rem; border: 1px solid var(--border); background: var(--hover-surface); color: var(--foreground); }
@@ -7603,6 +7659,10 @@
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
                       Factures <span class="count">Achats · Ventes</span>
                     </button>
+                    <button class="atl-tab" role="tab" data-atl-tab="ecritures" aria-selected="false" title="FE-159 : les écritures que Prospera propose à partir des factures, des encaissements, de la paie et des immobilisations. Un geste : les passer.">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                      Écritures proposées <span class="count">À passer</span>
+                    </button>
                     <button class="atl-tab" role="tab" data-atl-tab="immobilisations" aria-selected="false" title="FE-097 : le registre des immobilisations, le brut, l’amortissement cumulé et le net de chaque bien.">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
                       Immobilisations <span class="count">Registre</span>
@@ -7638,6 +7698,50 @@
                     <p style="margin:0.6rem 0 0"><b>Maquette FE-149</b> · routes de STORY-1097 (comptabilite 0.4.0, contrat #751) sous <code>/dossiers/{d}/exercices/{e}/factures/lots</code> : déposer <code>POST</code> (multipart : <code>fichiers</code> 1 à 50, PDF/JPEG/PNG, 10 Mo ; <code>sens</code> ; <code>avoir</code> ; <code>devise</code>), lire <code>GET /{lotId}</code> (la proposition est recalculée à chaque lecture), inscrire <code>POST /{lotId}/inscrire</code> (<code>pieces[].corrections</code> : ce qui est appliqué est ce qui a été relu). Droit : <code>comptabilite:ecriture:saisir</code>. <b>Le dépôt n’écrit aucune écriture</b> ; l’inscription crée un brouillard par pièce, jamais une écriture validée. Les fichiers déposés sont contrôlés pour de vrai (format, 10 Mo, 50 fichiers, doublon par empreinte SHA-256) mais ne partent nulle part ; le prototype n’a pas de lecteur de factures, la lecture reprend le lot d’exemple (CEET FA-0143 : HT 100&nbsp;000, TVA 18&nbsp;000, TTC 118&nbsp;000 pour la valeur de référence de l’AC-1).</p>
                     <p style="margin:0.5rem 0 0"><b>Servi par le serveur</b> : <code>compteurs</code>, <code>pieces[].lecture</code> (valeur et confiance), <code>proposition</code> (journal, tiers connu ou <code>tiersACreer</code>, compte et sa <code>source</code>, TVA, lignes, totaux), <code>signaux</code> (codes stables : <code>ECART_HT_TVA_TTC</code>, <code>TVA_ABSENTE</code>, <code>DOUBLON_PROBABLE</code>, <code>TIERS_A_CREER</code>, <code>TIERS_A_CHOISIR</code>, <code>COMPTE_A_CHOISIR</code>, <code>LECTURE_ECHOUEE</code>…), <code>inscriptible</code>. <b>Rédigé par la maquette</b> : le texte de chaque signal (le serveur publie le code, le <code>message</code> est à aligner), et l’équilibre recalculé à l’écran après une correction (demandé par la fiche). À la vente, l’OCR ne lit que l’émetteur : le client est toujours à choisir (D-1097-3). <b>Absent du contrat</b> : l’édition libre des lignes de l’écriture (ajouter, supprimer, changer un débit ou un crédit : dessinée à la demande de l’utilisateur, ticket pour C ; seuls les montants, le compte, le tiers, le journal et la TVA se corrigent à l’inscription) ; « écarter » une pièce illisible (elle reste dans le lot) ; la saisie à la main d’une pièce illisible ; le numéro d’exercice d’une date hors exercice n’est pas proposé par un geste (<code>AUTRE_EXERCICE</code> se dit, la facture se redépose là).</p>
                     <p style="margin:0.5rem 0 0"><b>FE-150</b> · la marque « Repris de vos choix » lit <code>proposition.compte.source</code> (<code>MEMOIRE_DOSSIER</code>, <code>MEMOIRE_CABINET</code>, STORY-1098 #755) et le champ facultatif <code>suggestion</code> des lignes de cahiers (STORY-1099, #758). <code>COMPTE_PAR_DEFAUT_DU_TIERS</code> n’est pas une mémoire : il porte une mention grise, pas la marque. Une mémoire écartée (compte désactivé) est dite, jamais effacée en silence (<code>COMPTE_A_CHOISIR</code>, <code>details.ecarte</code>).</p>
+                  </div>
+                  </div>
+
+                  <!-- ═════ LOT 8 · FE-159 · Les écritures proposées par les flux (EPIC-271) ═════
+                       Un seul écran, dans l'Atelier, à côté de « Factures » : c'est là que FE-149 inscrit déjà les écritures au brouillard.
+                       Un geste : « Passer les N écritures ». Chaque écriture dit d'où elle vient ; un lien ouvre la source. -->
+                  <div class="atl-panel atl-body" data-atl-panel="ecritures" hidden>
+                    <div class="fac-wrap" data-ecr-root></div>
+                    <script type="application/json" id="ecrData">{"auj":"2026-11-29","clos":"2026-07-31","comptas":[{"id":"kossi","nom":"Ets Kossi Distribution","court":"Ets Kossi Distribution","exercice":2026},{"id":"cabinet","nom":"Cabinet Diallo & Associés","court":"Notre propre comptabilité","exercice":2026}],"plan":{"411":"Clients","443":"État, TVA facturée","706":"Services vendus","707":"Produits accessoires","521":"Banques locales","571":"Caisse siège social","552":"Monnaie électronique (mobile money)","661":"Rémunérations directes du personnel national","664":"Charges sociales","422":"Personnel, rémunérations dues","421":"Personnel, avances et acomptes","431":"Sécurité sociale","433":"Organismes sociaux (AMU)","447":"État, impôts retenus à la source","681":"Dotations aux amortissements d'exploitation","812":"Valeurs comptables des cessions d'immobilisations","822":"Produits des cessions d'immobilisations","485":"Créances sur cessions d'immobilisations","2813":"Amortissements des logiciels","2831":"Amortissements des bâtiments","2835":"Amortissements des aménagements","2841":"Amortissements du matériel","2844":"Amortissements du mobilier et du matériel de bureau","2845":"Amortissements du matériel de transport","245":"Matériel de transport"},"choixProduit":["706","707"],"ecritures":[{"id":"E-HON-2026-000001","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-02-09","piece":"HON-2026-000001","libelle":"Facture HON-2026-000001 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000001","id":"F-001","texte":"De la facture HON-2026-000001","montant":295000},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":295000,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Forfait de mise en place","debit":0,"credit":250000,"nature":"Forfait de mise en place","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":45000}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-02-09","total":295000},{"id":"E-ENC-HON-2026-000001-2026-02-20","compta":"cabinet","origine":"ENCAISSEMENT","journal":"BQ","date":"2026-02-20","piece":"HON-2026-000001","libelle":"Encaissement par virement · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000001","id":"F-001","texte":"De l'encaissement affecté à la facture HON-2026-000001","montant":295000},"lignes":[{"compte":"521","lib":"Encaissement par virement","debit":295000,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":295000,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000001","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-02-20","total":295000},{"id":"E-HON-2026-000002","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-03-01","piece":"HON-2026-000002","libelle":"Facture HON-2026-000002 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000002","id":"F-002","texte":"De la facture HON-2026-000002","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — mars 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — mars 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-03-01","total":100300},{"id":"E-ENC-HON-2026-000002-2026-03-10","compta":"cabinet","origine":"ENCAISSEMENT","journal":"BQ","date":"2026-03-10","piece":"HON-2026-000002","libelle":"Encaissement par virement · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000002","id":"F-002","texte":"De l'encaissement affecté à la facture HON-2026-000002","montant":100300},"lignes":[{"compte":"521","lib":"Encaissement par virement","debit":100300,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":100300,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000002","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-03-10","total":100300},{"id":"E-HON-2026-000003","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-03-12","piece":"HON-2026-000003","libelle":"Facture HON-2026-000003 · Pharmacie du Golfe","source":{"type":"facture","ref":"HON-2026-000003","id":"F-011","texte":"De la facture HON-2026-000003","montant":236000},"lignes":[{"compte":"411","lib":"Pharmacie du Golfe","debit":236000,"credit":0,"aux":"Pharmacie du Golfe","nif":"1000512880"},{"compte":"706","lib":"Forfait de mise en place","debit":0,"credit":200000,"nature":"Forfait de mise en place","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":36000}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-03-12","total":236000},{"id":"E-ENC-HON-2026-000003-2026-03-25","compta":"cabinet","origine":"ENCAISSEMENT","journal":"BQ","date":"2026-03-25","piece":"HON-2026-000003","libelle":"Encaissement par virement · Pharmacie du Golfe","source":{"type":"facture","ref":"HON-2026-000003","id":"F-011","texte":"De l'encaissement affecté à la facture HON-2026-000003","montant":236000},"lignes":[{"compte":"521","lib":"Encaissement par virement","debit":236000,"credit":0},{"compte":"411","lib":"Pharmacie du Golfe","debit":0,"credit":236000,"aux":"Pharmacie du Golfe","nif":"1000512880"}],"lettrage":{"avec":"HON-2026-000003","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-03-25","total":236000},{"id":"E-HON-2026-000004","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-04-01","piece":"HON-2026-000004","libelle":"Facture HON-2026-000004 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000004","id":"F-003","texte":"De la facture HON-2026-000004","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — avril 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — avril 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-04-01","total":100300},{"id":"E-HON-2026-000005","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-04-01","piece":"HON-2026-000005","libelle":"Facture HON-2026-000005 · Pharmacie du Golfe","source":{"type":"facture","ref":"HON-2026-000005","id":"F-012","texte":"De la facture HON-2026-000005","montant":141600},"lignes":[{"compte":"411","lib":"Pharmacie du Golfe","debit":141600,"credit":0,"aux":"Pharmacie du Golfe","nif":"1000512880"},{"compte":"706","lib":"Suivi fiscal trimestriel — 2e trimestre 2026","debit":0,"credit":120000,"nature":"Suivi fiscal trimestriel — 2e trimestre 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":21600}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-04-01","total":141600},{"id":"E-ENC-HON-2026-000004-2026-04-10","compta":"cabinet","origine":"ENCAISSEMENT","journal":"MM","date":"2026-04-10","piece":"HON-2026-000004","libelle":"Encaissement par mobile money · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000004","id":"F-003","texte":"De l'encaissement affecté à la facture HON-2026-000004","montant":100300},"lignes":[{"compte":"552","lib":"Encaissement par mobile money","debit":100300,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":100300,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000004","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-04-10","total":100300},{"id":"E-ENC-HON-2026-000005-2026-04-13","compta":"cabinet","origine":"ENCAISSEMENT","journal":"BQ","date":"2026-04-13","piece":"HON-2026-000005","libelle":"Encaissement par virement · Pharmacie du Golfe","source":{"type":"facture","ref":"HON-2026-000005","id":"F-012","texte":"De l'encaissement affecté à la facture HON-2026-000005","montant":141600},"lignes":[{"compte":"521","lib":"Encaissement par virement","debit":141600,"credit":0},{"compte":"411","lib":"Pharmacie du Golfe","debit":0,"credit":141600,"aux":"Pharmacie du Golfe","nif":"1000512880"}],"lettrage":{"avec":"HON-2026-000005","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-04-13","total":141600},{"id":"E-HON-2026-000006","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-05-01","piece":"HON-2026-000006","libelle":"Facture HON-2026-000006 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000006","id":"F-004","texte":"De la facture HON-2026-000006","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — mai 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — mai 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-05-01","total":100300},{"id":"E-ENC-HON-2026-000006-2026-05-10","compta":"cabinet","origine":"ENCAISSEMENT","journal":"BQ","date":"2026-05-10","piece":"HON-2026-000006","libelle":"Encaissement par virement · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000006","id":"F-004","texte":"De l'encaissement affecté à la facture HON-2026-000006","montant":100300},"lignes":[{"compte":"521","lib":"Encaissement par virement","debit":100300,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":100300,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000006","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-05-10","total":100300},{"id":"E-HON-2026-000007","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-06-01","piece":"HON-2026-000007","libelle":"Facture HON-2026-000007 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000007","id":"F-005","texte":"De la facture HON-2026-000007","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — juin 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — juin 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-06-01","total":100300},{"id":"E-ENC-HON-2026-000007-2026-06-10","compta":"cabinet","origine":"ENCAISSEMENT","journal":"MM","date":"2026-06-10","piece":"HON-2026-000007","libelle":"Encaissement par mobile money · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000007","id":"F-005","texte":"De l'encaissement affecté à la facture HON-2026-000007","montant":100300},"lignes":[{"compte":"552","lib":"Encaissement par mobile money","debit":100300,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":100300,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000007","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-06-10","total":100300},{"id":"E-HON-2026-000008","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-07-01","piece":"HON-2026-000008","libelle":"Facture HON-2026-000008 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000008","id":"F-006","texte":"De la facture HON-2026-000008","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — juillet 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — juillet 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-07-01","total":100300},{"id":"E-HON-2026-000009","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-07-01","piece":"HON-2026-000009","libelle":"Facture HON-2026-000009 · Pharmacie du Golfe","source":{"type":"facture","ref":"HON-2026-000009","id":"F-013","texte":"De la facture HON-2026-000009","montant":141600},"lignes":[{"compte":"411","lib":"Pharmacie du Golfe","debit":141600,"credit":0,"aux":"Pharmacie du Golfe","nif":"1000512880"},{"compte":"706","lib":"Suivi fiscal trimestriel — 3e trimestre 2026","debit":0,"credit":120000,"nature":"Suivi fiscal trimestriel — 3e trimestre 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":21600}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-07-01","total":141600},{"id":"E-ENC-HON-2026-000008-2026-07-10","compta":"cabinet","origine":"ENCAISSEMENT","journal":"BQ","date":"2026-07-10","piece":"HON-2026-000008","libelle":"Encaissement par virement · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000008","id":"F-006","texte":"De l'encaissement affecté à la facture HON-2026-000008","montant":100300},"lignes":[{"compte":"521","lib":"Encaissement par virement","debit":100300,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":100300,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000008","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-07-10","total":100300},{"id":"E-ENC-HON-2026-000009-2026-07-13","compta":"cabinet","origine":"ENCAISSEMENT","journal":"BQ","date":"2026-07-13","piece":"HON-2026-000009","libelle":"Encaissement par virement · Pharmacie du Golfe","source":{"type":"facture","ref":"HON-2026-000009","id":"F-013","texte":"De l'encaissement affecté à la facture HON-2026-000009","montant":141600},"lignes":[{"compte":"521","lib":"Encaissement par virement","debit":141600,"credit":0},{"compte":"411","lib":"Pharmacie du Golfe","debit":0,"credit":141600,"aux":"Pharmacie du Golfe","nif":"1000512880"}],"lettrage":{"avec":"HON-2026-000009","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-07-13","total":141600},{"id":"E-HON-2026-000010","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-08-01","piece":"HON-2026-000010","libelle":"Facture HON-2026-000010 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000010","id":"F-007","texte":"De la facture HON-2026-000010","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — août 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — août 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PROPOSEE","total":100300},{"id":"E-ENC-HON-2026-000010-2026-08-10","compta":"cabinet","origine":"ENCAISSEMENT","journal":"MM","date":"2026-08-10","piece":"HON-2026-000010","libelle":"Encaissement par mobile money · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000010","id":"F-007","texte":"De l'encaissement affecté à la facture HON-2026-000010","montant":100300},"lignes":[{"compte":"552","lib":"Encaissement par mobile money","debit":100300,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":100300,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000010","mode":"TOTAL","reste":0},"statut":"PROPOSEE","total":100300},{"id":"E-HON-2026-000011","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-09-01","piece":"HON-2026-000011","libelle":"Facture HON-2026-000011 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000011","id":"F-008","texte":"De la facture HON-2026-000011","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — septembre 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — septembre 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PROPOSEE","total":100300},{"id":"E-HON-2026-000012","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-10-01","piece":"HON-2026-000012","libelle":"Facture HON-2026-000012 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000012","id":"F-009","texte":"De la facture HON-2026-000012","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — octobre 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — octobre 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PROPOSEE","total":100300},{"id":"E-HON-2026-000013","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-10-01","piece":"HON-2026-000013","libelle":"Facture HON-2026-000013 · Pharmacie du Golfe","source":{"type":"facture","ref":"HON-2026-000013","id":"F-014","texte":"De la facture HON-2026-000013","montant":141600},"lignes":[{"compte":"411","lib":"Pharmacie du Golfe","debit":141600,"credit":0,"aux":"Pharmacie du Golfe","nif":"1000512880"},{"compte":null,"lib":"Suivi fiscal trimestriel — 4e trimestre 2026","debit":0,"credit":120000,"nature":"Suivi fiscal trimestriel — 4e trimestre 2026","aChoisir":true},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":21600}],"statut":"PROPOSEE","total":141600},{"id":"E-ENC-HON-2026-000012-2026-10-20","compta":"cabinet","origine":"ENCAISSEMENT","journal":"CA","date":"2026-10-20","piece":"HON-2026-000012","libelle":"Encaissement en espèces · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000012","id":"F-009","texte":"De l'encaissement affecté à la facture HON-2026-000012","montant":50000},"lignes":[{"compte":"571","lib":"Encaissement en espèces","debit":50000,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":50000,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000012","mode":"PARTIEL","reste":50300},"statut":"PROPOSEE","total":50000},{"id":"E-HON-2026-000014","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-11-01","piece":"HON-2026-000014","libelle":"Facture HON-2026-000014 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000014","id":"F-010","texte":"De la facture HON-2026-000014","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — novembre 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — novembre 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PROPOSEE","total":100300},{"id":"E-AVO-2026-000001","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-11-10","piece":"AVO-2026-000001","libelle":"Avoir AVO-2026-000001 · Pharmacie du Golfe","source":{"type":"facture","ref":"AVO-2026-000001","id":"F-013","texte":"De l'avoir AVO-2026-000001 (sur la facture HON-2026-000009)","montant":59000},"lignes":[{"compte":"706","lib":"Remise accordée","debit":50000,"credit":0},{"compte":"443","lib":"TVA facturée à 18 %","debit":9000,"credit":0},{"compte":"411","lib":"Pharmacie du Golfe","debit":0,"credit":59000,"aux":"Pharmacie du Golfe","nif":"1000512880"}],"liee":"HON-2026-000009","partiel":true,"statut":"PROPOSEE","total":59000},{"id":"E-CES-1","compta":"kossi","origine":"AMORTISSEMENT","journal":"OD","date":"2025-06-30","piece":"CESSION-i13","libelle":"Cession de la camionnette · dotation jusqu'à la sortie","source":{"type":"plan","ref":"Camionnette de livraison","id":"i13","texte":"De la cession de la camionnette (30/06/2025), dotation jusqu'à la sortie","montant":90000},"lignes":[{"compte":"681","lib":"Dotation du 01/01 au 30/06/2025 (180 jours)","debit":90000,"credit":0},{"compte":"2845","lib":"Amortissements du matériel de transport","debit":0,"credit":90000}],"statut":"PROPOSEE","exercice":2025,"cession":1,"total":90000},{"id":"E-CES-2","compta":"kossi","origine":"AMORTISSEMENT","journal":"OD","date":"2025-06-30","piece":"CESSION-i13","libelle":"Cession de la camionnette · sortie du bien","source":{"type":"plan","ref":"Camionnette de livraison","id":"i13","texte":"De la cession de la camionnette (30/06/2025), sortie du bien","montant":540000},"lignes":[{"compte":"2845","lib":"Amortissements du matériel de transport","debit":495000,"credit":0},{"compte":"812","lib":"Valeurs comptables des cessions d'immobilisations","debit":45000,"credit":0},{"compte":"245","lib":"Matériel de transport","debit":0,"credit":540000}],"statut":"PROPOSEE","exercice":2025,"cession":2,"total":540000},{"id":"E-CES-3","compta":"kossi","origine":"AMORTISSEMENT","journal":"OD","date":"2025-06-30","piece":"CESSION-i13","libelle":"Cession de la camionnette · prix de vente","source":{"type":"plan","ref":"Camionnette de livraison","id":"i13","texte":"De la cession de la camionnette (30/06/2025), prix de vente","montant":300000},"lignes":[{"compte":"485","lib":"Créances sur cessions d'immobilisations","debit":300000,"credit":0},{"compte":"822","lib":"Produits des cessions d'immobilisations","debit":0,"credit":300000}],"statut":"PROPOSEE","exercice":2025,"cession":3,"total":300000},{"id":"E-DOT-2025","compta":"kossi","origine":"AMORTISSEMENT","journal":"OD","date":"2025-12-31","piece":"DOT-2025","libelle":"Dotations aux amortissements 2025","source":{"type":"plan","ref":"registre 2025","id":null,"texte":"Du plan d'amortissement du registre (exercice 2025)","montant":685000},"lignes":[{"compte":"681","lib":"Dotations de l'exercice 2025","debit":685000,"credit":0},{"compte":"2813","lib":"Amortissements des logiciels","debit":0,"credit":80000},{"compte":"2831","lib":"Amortissements des bâtiments","debit":0,"credit":200000},{"compte":"2835","lib":"Amortissements des aménagements","debit":0,"credit":140000},{"compte":"2841","lib":"Amortissements du matériel","debit":0,"credit":115000},{"compte":"2844","lib":"Amortissements du mobilier et du matériel de bureau","debit":0,"credit":50000},{"compte":"2845","lib":"Amortissements du matériel de transport","debit":0,"credit":100000}],"statut":"PROPOSEE","exercice":2025,"total":685000},{"id":"E-PAIE-2026-09","compta":"kossi","origine":"PAIE","journal":"OD","date":"2026-09-30","piece":"PAIE-2026-09","libelle":"Paie de septembre 2026 · 6 bulletins","source":{"type":"paie","ref":"2026-09","texte":"De la paie de septembre 2026, clôturée le 02/10","montant":1466938},"lignes":[{"compte":"661","lib":"Salaires bruts du mois","debit":1197500,"credit":0},{"compte":"664","lib":"Cotisations patronales (CNSS et AMU)","debit":269438,"credit":0},{"compte":"422","lib":"Net à payer au personnel","debit":0,"credit":1064630},{"compte":"431","lib":"À verser à la CNSS (part salarié et part employeur)","debit":0,"credit":257463},{"compte":"433","lib":"À verser pour l'AMU (part salarié et part employeur)","debit":0,"credit":119750},{"compte":"447","lib":"Impôt retenu sur les salaires, à reverser","debit":0,"credit":25095}],"statut":"PROPOSEE","livre":{"cout":1466938,"brut":1197500,"net":1064630},"total":1466938},{"id":"E-PAIE-2026-10","compta":"kossi","origine":"PAIE","journal":"OD","date":"2026-10-31","piece":"PAIE-2026-10","libelle":"Paie de octobre 2026 · 6 bulletins","source":{"type":"paie","ref":"2026-10","texte":"De la paie de octobre 2026, clôturée le 03/11","montant":1491438},"lignes":[{"compte":"661","lib":"Salaires bruts du mois","debit":1217500,"credit":0},{"compte":"664","lib":"Cotisations patronales (CNSS et AMU)","debit":273938,"credit":0},{"compte":"422","lib":"Net à payer au personnel","debit":0,"credit":1072830},{"compte":"421","lib":"Avances et retenues reprises sur le net","debit":0,"credit":10000},{"compte":"431","lib":"À verser à la CNSS (part salarié et part employeur)","debit":0,"credit":261763},{"compte":"433","lib":"À verser pour l'AMU (part salarié et part employeur)","debit":0,"credit":121750},{"compte":"447","lib":"Impôt retenu sur les salaires, à reverser","debit":0,"credit":25095}],"statut":"PROPOSEE","livre":{"cout":1491438,"brut":1217500,"net":1072830},"total":1491438}],"registre":{"dotation2025":775000,"ordinaires":685000,"cession":90000,"prix":300000,"vnc":45000,"plusValue":255000}}</script>
+                  <div class="dc-note" data-note><b>FE-159 · les écritures proposées par les flux.</b> Onglet « Écritures proposées » de l’Atelier, juste après « Factures » (FE-149), pour <code>prospera-comptabilite-service</code> (STORY-1143 → 1146, lot 8 de C : <b>aucune des quatre stories n’est commencée</b>). Placement : l’Atelier est l’endroit où le comptable inscrit déjà les écritures proposées des factures déposées et où il les valide ; une écriture née d’un flux est de la même famille (proposée, jamais passée seule), donc le même endroit, avec le même geste. Un onglet de plus dans la fiche dossier aurait séparé ce qui se passe au même brouillard.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Ce qui existe déjà et que l’écran lit</b> (<code>origin/dev</code>, lecture seule) : <code>GET /dossiers/{d}/exercices/{e}/ecritures</code> (brouillard et définitives, 200 au plus), <code>POST …/ecritures/{id}/validation</code> (droit <code>comptabilite:ecriture:valider</code>), <code>PUT …/{id}</code> (correction d’un brouillard), <code>POST …/{id}/contre-passation</code>. La provenance <code>PROPOSE_PAR_LA_MACHINE</code> y est déjà (STORY-1097) ; <b>le champ <code>origine</code> et le fait source n’y sont pas</b>.</li>
+  <li><b>Contrat à confirmer</b> (tout ce qui suit est supposé d’après les AC) : <code>GET …/ecritures?statut=BROUILLARD&amp;origine=FACTURE_EMISE|ENCAISSEMENT|PAIE|AMORTISSEMENT</code> ; chaque écriture porte <code>origine</code>, <code>fait</code> (<code>{ type, ref, id }</code> : la facture, la créance, la période de paie, le plan d’amortissement), <code>lignes[].compte</code> (ou <code>IMPUTATION_A_CHOISIR</code>), <code>lettragePropose</code> ; <code>PUT …/{id}</code> pour changer un compte ; <code>POST …/ecritures/validation-en-lot</code> (<code>{ ids[] }</code>, tout ou rien par écriture, réponse écriture par écriture).</li>
+  <li><b>Phrases à la place des refus</b> (jamais les codes à l’écran) : <code>IMPUTATION_A_CHOISIR</code> → « Il manque un compte » ; <code>PERIODE_CLOTUREE</code> → « Ce mois est clos : l’écriture ne se modifie plus » ; <code>DROIT_INSUFFISANT</code> → « Passer les écritures est réservé à l’associé du cabinet » ; <code>PAIE_ECART_LIVRE</code> → « Le total des charges ne retrouve pas le livre de paie » ; garde du module : <code>403 ECRITURES_PROPOSEES_NOT_ENTITLED</code> → « Les écritures proposées ne sont pas encore ouvertes pour votre cabinet ».</li>
+  <li><b>Les deux comptabilités</b> : la fiche d’Ets Kossi Distribution porte la paie, les dotations et la cession ; les factures d’honoraires, leurs avoirs et leurs encaissements sont ceux du <b>cabinet</b> (FE-144) et vont dans <b>sa propre comptabilité</b>. L’écran les sépare par deux boutons en haut, sans deux écrans. Chez le client, une facture d’honoraires reçue est un achat (FE-149), pas une vente.</li>
+  </ul></div>
+                  <div class="dc-note dc-gap" data-note><b>FE-159 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Backend non commencé</b> (<b>C</b>) : STORY-1143 → 1146 (lot 8) ; la table d’imputation versionnée (nature d’opération → compte, résolue sur le plan du dossier) n’existe pas. Les comptes de la maquette sont ceux du plan SYSCOHADA révisé du dépôt ou déjà portés par le prototype ; <b>aucun compte n’est inventé</b>, mais le détail (6812 ou 6813 pour la dotation, 4431 pour la TVA facturée, 552 par portefeuille) se lira dans cette table.</li>
+  <li><b>2 · Faits à publier</b> (<b>B</b> pour l’encaissement affecté et son éventuel trop-perçu, <b>C</b> pour la facture, l’avoir, la paie et le registre) : <code>paiement.encaissement.affecte</code> (à confirmer au registre de schémas), <code>facturation.facture.emise@1</code>, <code>facturation.avoir.emis@1</code>, <code>paie.periode.cloturee@1</code>, publication des dotations par <code>balance-service</code>. Les factures d’honoraires du cabinet sont émises par <code>cabinet-service</code> (FE-144) : <b>à décider</b> si elles passent par <code>prospera-ventes-service</code> ou publient elles-mêmes ce fait.</li>
+  <li><b>3 · Validation en lot</b> (<b>C</b>) : aucune route ne valide plusieurs écritures ; sans elle l’écran boucle sur <code>POST …/validation</code>, une écriture après l’autre, et dit celles qui ont échoué. Confort, pas bloquant.</li>
+  <li><b>4 · « Qui a validé »</b> (<b>C</b> et <b>D</b>) : la piste distingue déjà « proposé par la machine » de « validé par X » ; le nom de X suppose la résolution du <code>sub</code> du jeton (<code>auth-service</code>).</li>
+  <li><b>5 · Le droit</b> (<b>D</b>) : <code>comptabilite:ecriture:valider</code> existe ; savoir si le collaborateur le détient sur son portefeuille est une décision (question 4). Pour la comptabilité du cabinet lui-même, l’écran suppose l’associé seul.</li>
+  <li><b>6 · Lettrage proposé</b> (<b>C</b>) : « lettrée avec la facture » reprend la règle de STORY-969 (référence puis montant) ; le lettrage n’est proposé qu’<b>à la validation</b> de l’encaissement, l’écran le dit mais ne l’accomplit pas.</li>
+  <li><b>7 · Bientôt, rien de promis</b> : le trop-perçu (STORY-1148), les frais du prestataire de paiement (ligne distincte, seulement quand le fait les publie : <b>la maquette n’en invente aucun</b>), la contre-passation d’un encaissement annulé, la TVA sur cession (la cession de la camionnette n’y est pas soumise ici), la dotation recalculée (écart seul).</li>
+  </ul></div>
+                  <div class="dc-note" data-note><b>FE-159 · chiffres et contrôle.</b> Aucun montant n’est écrit à la main : <code>prototypes/exemples/generer-compta-fe159.py</code> lit les factures, avoirs et encaissements de <code>generer-honoraires-fe144.py</code>, la paie clôturée de <code>#paieData</code> (FE-145) et le registre des immobilisations (<code>registre-immobilisations-extrait-fe159.json</code>, relevé de FE-097/098), et <b>s’arrête</b> si une écriture ne balance pas, si le TTC d’une écriture n’est pas celui de sa facture, si le total des charges de paie n’est pas le coût employeur du livre, si les dotations (685 000 + 90 000 de la cession) ne font pas la dotation 2025 du registre (<b>775 000</b>), ou si la cession ne donne pas prix 300 000, valeur nette 45 000, plus-value 255 000. <code>window.__lot8c159.verifier()</code> rend <code>[]</code> quand tout tient ; il <b>recoupe en direct</b> avec <code>__lot8mis</code> (factures, avoirs, paiements), <code>__lot8paie</code> (livre de paie) et <code>__lot7p3c</code> (registre), vérifie que l’écran dit ce que l’état contient et qu’aucun code ne s’y affiche. Ordre de grandeur : <b>HON-2026-000012</b> (octobre, 100 300 FCFA : 85 000 HT + 15 300 de TVA à 18 %), l’encaissement de 50 000 en espèces est lettré <b>en partie</b> (il reste 50 300) ; l’avoir AVO-2026-000001 (59 000) est partiel sur HON-2026-000009 (141 600) ; la paie d’octobre coûte 1 491 438 FCFA à l’employeur et celle de septembre 1 466 938. Les mois jusqu’à juillet 2026 sont clos : leurs écritures sont déjà passées (par Awa Diallo, à la date de la pièce) ; celles d’août à novembre attendent. La facture HON-2026-000013 (suivi fiscal du 4e trimestre) est le cas « il manque un compte » : la nature n’a pas de compte dans la table du dossier, et aucun compte de repli n’est mis.</div>
+                  <div class="dc-note" data-note><b>Pour la démonstration (FE-159).</b> Dossier de démonstration : <b>Ets Kossi Distribution</b> (paie, dotations, cession), puis <b>notre propre comptabilité</b> (factures d’honoraires). Le geste : « Passer les N écritures ». Pour essayer : changer un compte (« Changer » dans les lignes), ouvrir la source (le lien sous le titre), filtrer par origine, passer une écriture à la fois.
+                    <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-159).</b>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="neuf">Remettre à neuf</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="kossi">Chez Ets Kossi Distribution (paie, dotations, cession)</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="cabinet">Comptabilité du cabinet (honoraires)</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="compte">Il manque un compte (HON-2026-000013)</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="choisi">Le compte est choisi : tout est prêt</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="encaissement">Encaissements lettrés (total et partiel)</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="paie">Paie de septembre et d’octobre</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="cession">Dotations et cession de la camionnette</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="clos">Mois clos : écritures déjà passées</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="passe">Tout est passé : à jour</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="ferme">Module non ouvert (bascule)</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="sansdroit">Sans le droit de passer</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="avecdroit">Avec le droit</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="collab">Rôle collaborateur (comptabilité du cabinet)</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-ecr-bench="associe">Rôle associé</button></div>
                   </div>
                   </div>
 
@@ -32895,6 +32999,268 @@
         return b;
       }
       window.__lot8paie = { verifier: verifier, etat: function () { return S; }, rejouer: remettre, banc: banc, calcul: function (L) { return calcul(L, S.ref.calc); }, lire: function (txt, cid, ym) { return lireFichier(txt, S.clients.filter(function (x) { return x.id === cid; })[0], ym); }, phrase: phraseManque };
+      remettre();
+    })();
+    /* ═════ LOT 8 · FE-159 · Les écritures proposées par les flux de l'entreprise ═════
+       Onglet « Écritures proposées » de l'Atelier, à côté de « Factures ». Les écritures viennent de quatre flux :
+       la facture émise et l'avoir (STORY-1143), l'encaissement affecté (1144), la paie clôturée (1145), les dotations et
+       les cessions du registre (1146). Les données sont produites par prototypes/exemples/generer-compta-fe159.py, qui
+       lit les montants de FE-144, FE-145 et FE-097/098 ; window.__lot8c159.verifier() les relit et les recoupe en direct
+       avec ces trois écrans. Une écriture proposée n'est jamais passée sans le geste de l'utilisateur ; aucun code de
+       refus n'est écrit à l'écran : des phrases. */
+    (function () {
+      var elD = document.getElementById('ecrData'), root = document.querySelector('[data-ecr-root]');
+      if (!elD || !root) return;
+      var D0 = JSON.parse(elD.textContent), S = null, U = null;
+      var ORIG = { FACTURE_EMISE: 'Factures et avoirs', ENCAISSEMENT: 'Encaissements', PAIE: 'Paie', AMORTISSEMENT: 'Amortissements et cessions' };
+      var JOURNAL = { VE: 'Journal des ventes', BQ: 'Journal de banque', MM: 'Journal du mobile money', CA: 'Journal de caisse', OD: 'Journal des opérations diverses' };
+      var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+      function cp(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function fr(n) { return String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      function fcfa(n) { return fr(n) + ' FCFA'; }
+      function jjmmaa(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
+      function qui() { return admin() ? 'Awa Diallo' : 'Kofi Santos'; }
+      function ecr(id) { var r = null; (S ? S.ecritures : []).forEach(function (e) { if (e.id === id) r = e; }); return r; }
+      function compta(id) { var r = null; D0.comptas.forEach(function (c) { if (c.id === id) r = c; }); return r; }
+      function complete(e) { return e.lignes.every(function (l) { return !!l.compte; }); }
+      function equilibre(e) { var d = 0, c = 0; e.lignes.forEach(function (l) { d += l.debit; c += l.credit; }); return d === c && d > 0; }
+      function prete(e) { return e.statut === 'PROPOSEE' && complete(e) && equilibre(e); }
+      function droit() { return !U.sansDroit && (admin() || U.compta !== 'cabinet'); }
+      function dansFiltre(e) { return U.filtre === 'ALL' || e.origine === U.filtre; }
+      function deLaCompta(e) { return e.compta === U.compta; }
+      function proposees() { return S.ecritures.filter(function (e) { return deLaCompta(e) && e.statut === 'PROPOSEE'; }); }
+      function pretes() { return proposees().filter(function (e) { return dansFiltre(e) && prete(e); }); }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+      var IC = { ok: ico('<path d="M20 6 9 17l-5-5"/>'), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>', 15), next: ico('<path d="M5 12h14M12 5l7 7-7 7"/>') };
+
+      /* ── Les comptes qu'on peut mettre à la place d'un autre : la même famille du plan ── */
+      function famille(c) { var k = String(c).charAt(0); return (k === '4') ? String(c).slice(0, 2) : k; }
+      function choixPour(c, l) {
+        if (!c) return D0.choixProduit.slice();
+        var f = famille(c), out = [];
+        Object.keys(D0.plan).forEach(function (k) { if (famille(k) === f && k !== '245') out.push(k); });
+        if (out.indexOf(c) < 0) out.push(c);
+        return out.sort();
+      }
+      function libCompte(c) { return c ? c + ' · ' + (D0.plan[c] || '') : ''; }
+
+      /* ── Rendu ── */
+      function pastille() {
+        var n = S.ecritures.filter(function (e) { return e.statut === 'PROPOSEE'; }).length;
+        var c = document.querySelector('.atl-tab[data-atl-tab="ecritures"] .count');
+        if (c) c.textContent = S.ouvert ? (n ? n + ' à passer' : 'À jour') : 'Bientôt';
+      }
+      function carte(e) {
+        var passee = e.statut === 'PASSEE', manque = !passee && !complete(e), clos = passee, c;
+        var h = '<article class="ecr-card' + (manque ? ' att' : '') + (passee ? ' passee' : '') + '" data-ecr-card="' + esc(e.id) + '">';
+        h += '<div class="ecr-top"><div><div class="t">' + esc(e.libelle) + '</div><small>' + jjmmaa(e.date) + ' · ' + JOURNAL[e.journal] + (e.exercice ? ' · exercice ' + e.exercice : '') + '</small>';
+        h += '<small><button type="button" class="ecr-lien" data-ecr-act="source" data-id="' + esc(e.id) + '">' + esc(e.source.texte) + '</button></small>';
+        if (e.lettrage) h += '<small>' + (e.lettrage.mode === 'TOTAL' ? 'Réglée en entier : elle sera lettrée avec la facture.' : 'Réglée en partie : elle sera lettrée en partie, il reste ' + fcfa(e.lettrage.reste) + ' à payer.') + '</small>';
+        if (e.liee) h += '<small>' + (e.partiel ? 'Avoir partiel : seul son montant est repris sur la facture ' + esc(e.liee) + '.' : 'Annule la facture ' + esc(e.liee) + '.') + '</small>';
+        h += '</div><div class="m">' + fcfa(e.total) + '<br>' + (passee ? '<span class="ecr-pill ok">' + IC.ok + ' Passée</span>' : manque ? '<span class="ecr-pill warn">Il manque un compte</span>' : '<span class="ecr-pill info">À passer</span>') + '</div></div>';
+        h += '<details class="ecr-det" data-ecr-det="' + esc(e.id) + '"' + (manque || U.ouv[e.id] || (U.edit && U.edit.indexOf(e.id + ':') === 0) ? ' open' : '') + '><summary>' + (manque ? 'Choisir le compte qui manque' : 'Voir les lignes') + ' · ' + e.lignes.length + ' lignes</summary>';
+        h += '<table class="ecr-tbl"><thead><tr><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead><tbody>';
+        e.lignes.forEach(function (l, i) {
+          var cle = e.id + ':' + i, edit = U.edit === cle, nu = !l.compte;
+          h += '<tr' + (nu ? ' class="manque"' : '') + '><td>';
+          if (nu || edit) {
+            h += '<select data-ecr-cpt="' + esc(cle) + '" aria-label="Compte de la ligne ' + esc(l.lib) + '"><option value="">Choisir le compte…</option>' + choixPour(l.compte, l).map(function (k) { return '<option value="' + k + '"' + (k === l.compte ? ' selected' : '') + '>' + esc(libCompte(k)) + '</option>'; }).join('') + '</select>';
+            if (nu) h += ' <button type="button" class="btn btn-ghost btn-sm" data-ecr-act="prendre" data-id="' + esc(cle) + '">Prendre ' + esc(libCompte(D0.choixProduit[0])) + '</button>';
+          } else {
+            h += '<span class="cpt">' + esc(l.compte) + '</span> ' + esc(D0.plan[l.compte] || '') + (l.modifie ? ' <span class="ecr-pill mute">changé</span>' : '');
+            if (!clos) h += ' <button type="button" class="ecr-lien" data-ecr-act="changer" data-id="' + esc(cle) + '">Changer</button>';
+          }
+          h += '<br><small style="color:var(--muted-fg)">' + esc(l.lib) + (l.aux ? ' · compte client' : '') + '</small></td><td class="n">' + (l.debit ? fr(l.debit) : '') + '</td><td class="n">' + (l.credit ? fr(l.credit) : '') + '</td></tr>';
+        });
+        h += '<tr class="tot"><td>Total</td><td class="n">' + fr(e.total) + '</td><td class="n">' + fr(e.total) + '</td></tr></tbody></table></details>';
+        h += '<div class="ecr-foot">';
+        h += '<span class="ecr-pill info">Proposé par Prospera</span>';
+        if (passee) h += '<span class="ecr-pill ok">' + IC.ok + ' Passé par ' + esc(e.validePar) + ' le ' + jjmmaa(e.valideLe) + '</span>';
+        else {
+          h += '<span class="grow" style="flex:1"></span>';
+          h += '<button type="button" class="btn btn-ghost btn-sm" data-ecr-act="une" data-id="' + esc(e.id) + '"' + (!droit() || manque ? ' disabled' : '') + '>Passer celle-ci</button>';
+        }
+        return h + '</div></article>';
+      }
+      function rend() {
+        if (!S) return;
+        pastille();
+        if (!S.ouvert) { root.innerHTML = '<div class="ecr-head"><div><h3>Écritures proposées</h3></div></div><div class="ecr-empty"><p style="margin:0 0 0.6rem">Les écritures proposées ne sont pas encore ouvertes pour votre cabinet.</p><button type="button" class="btn btn-ghost" data-ecr-act="demander">Demander l’ouverture à Money Vibes</button></div>'; return; }
+        var mes = S.ecritures.filter(deLaCompta), prop = mes.filter(function (e) { return e.statut === 'PROPOSEE'; }), pas = mes.filter(function (e) { return e.statut === 'PASSEE'; });
+        var vis = prop.filter(dansFiltre), nPret = pretes().length, nMq = prop.filter(function (e) { return !complete(e); }).length;
+        var cc = compta(U.compta), h = '<div class="ecr-head"><div><h3>Écritures proposées</h3><p>' + (U.compta === 'kossi' ? 'Prospera a préparé ces écritures à partir de la paie, du registre des immobilisations et des cessions de ' + esc(cc.nom) + '. ' : 'Prospera a préparé ces écritures à partir des factures, des avoirs et des encaissements d’honoraires du cabinet. ') + 'Rien n’est passé tant que vous ne l’avez pas décidé.</p></div>';
+        h += '<div class="ecr-who" role="group" aria-label="Quelle comptabilité">' + D0.comptas.map(function (c) { var n = S.ecritures.filter(function (e) { return e.compta === c.id && e.statut === 'PROPOSEE'; }).length; return '<button type="button" class="ecr-chip" data-ecr-compta="' + c.id + '" aria-pressed="' + (c.id === U.compta) + '">' + esc(c.court) + (n ? ' · ' + n : '') + '</button>'; }).join('') + '</div></div>';
+        if (U.msg) h += '<div class="ecr-note" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
+        if (!droit()) h += '<div class="ecr-note warn">' + IC.warn + '<span>Passer les écritures est réservé à l’associé du cabinet. Vous pouvez tout relire et choisir les comptes. <button type="button" class="ecr-lien" data-ecr-act="prevenir">Prévenir l’associé</button></span></div>';
+        h += '<div class="ecr-stat"><div>Prêtes à passer<b>' + prop.filter(prete).length + '</b></div><div>Attendent un compte<b>' + nMq + '</b></div><div>Déjà passées<b>' + pas.length + '</b></div></div>';
+        if (nPret) h += '<div class="ecr-hero"><div><b>' + pl(nPret, 'écriture est prête', 'écritures sont prêtes') + '</b><span class="sub">' + (nMq && (U.filtre === 'ALL' || vis.some(function (e) { return !complete(e); })) ? 'Chacune est équilibrée et complète. ' + (nMq > 1 ? pl(nMq, 'autre attend', 'autres attendent') : 'Une autre attend') + ' un compte : elle reste là, en jaune.' : 'Chacune est équilibrée et complète.') + '</span></div><div class="ecr-acts"><button type="button" class="btn btn-primary btn-lg" data-ecr-act="passer"' + (droit() ? '' : ' disabled') + '>' + IC.ok + ' Passer les ' + nPret + ' écritures</button></div></div>';
+        else if (vis.length) h += '<div class="ecr-hero"><div><b>Il reste une écriture à compléter</b><span class="sub">Choisissez le compte qui manque : le reste est déjà rempli.</span></div></div>';
+        else h += '<div class="ecr-hero ok"><div><b>' + IC.ok + ' Tout est à jour</b><span class="sub">Aucune écriture n’attend votre décision' + (U.filtre === 'ALL' ? '.' : ' dans cette catégorie.') + '</span></div><div class="ecr-acts"><button type="button" class="btn btn-ghost" data-ecr-act="suite">' + (U.compta === 'cabinet' ? 'Étape suivante : rapprocher la banque' : 'Étape suivante : l’inventaire de clôture') + ' ' + IC.next + '</button></div></div>';
+        var cnt = { ALL: prop.length }; Object.keys(ORIG).forEach(function (k) { cnt[k] = prop.filter(function (e) { return e.origine === k; }).length; });
+        var cles = ['ALL'].concat(Object.keys(ORIG).filter(function (k) { return mes.some(function (e) { return e.origine === k; }); }));
+        h += '<div class="ecr-chips" role="group" aria-label="Filtrer par origine">' + cles.map(function (k) { return '<button type="button" class="ecr-chip" data-ecr-filtre="' + k + '" aria-pressed="' + (U.filtre === k) + '">' + (k === 'ALL' ? 'Toutes' : ORIG[k]) + ' · ' + cnt[k] + '</button>'; }).join('') + '</div>';
+        h += '<div class="ecr-list">' + (vis.length ? vis.map(carte).join('') : '') + '</div>';
+        if (pas.length) {
+          var pv = pas.filter(dansFiltre).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+          h += '<details class="ecr-det" data-ecr-passees' + (U.passees ? ' open' : '') + ' style="border:1px solid var(--border);border-radius:0.7rem;background:var(--card)"><summary>Déjà passées · ' + pv.length + '</summary><div class="ecr-list" style="padding:0.5rem">'
+            + '<div class="ecr-note">' + IC.info + '<span>Les mois jusqu’à ' + MOIS[+D0.clos.slice(5, 7) - 1] + ' ' + D0.clos.slice(0, 4) + ' sont clos : ces écritures ne se modifient plus. Chacune garde la mention « proposé par Prospera » et le nom de qui l’a passée.</span></div>'
+            + pv.map(carte).join('') + '</div></details>';
+        }
+        root.innerHTML = h;
+      }
+
+      /* ── Les gestes ── */
+      function passer(liste, qui_) {
+        liste.forEach(function (e) { e.statut = 'PASSEE'; e.validePar = qui_; e.valideLe = D0.auj; });
+      }
+      function sourceOuvrir(e) {
+        var s = e.source;
+        if (s.type === 'facture') { if (window.__lot8mis && window.__lot8mis.ouvrir) window.__lot8mis.ouvrir({ k: 'facture', fid: s.id }); }
+        else if (s.type === 'paie') {
+          var nav = document.querySelector('.nav-item[data-page="dossiers"]'); if (nav) nav.click();
+          if (typeof dcShow === 'function') dcShow('portfolio');
+          var cartes = document.querySelectorAll('.dc-card[data-dc-go="open"]'), i;
+          for (i = 0; i < cartes.length; i++) { var t = cartes[i].querySelector('h3'); if (t && t.textContent.trim() === compta('kossi').nom) { cartes[i].click(); break; } }
+          var tab = document.querySelector('[data-dc-tab="paie"]'); if (tab) tab.click();
+        } else {
+          var tb = document.querySelector('.atl-tab[data-atl-tab="immobilisations"]'); if (tb) tb.click();
+          if (s.id && window.__lot7p3d) window.__lot7p3d.ouvrir(s.id);
+        }
+      }
+      function agir(a, id) {
+        var e;
+        if (a === 'passer') {
+          if (!droit()) return;
+          var L = pretes(); if (!L.length) return;
+          var q = qui(); passer(L, q);
+          U.msg = pl(L.length, 'écriture passée', 'écritures passées') + '. Elles gardent la mention « proposé par Prospera » et votre nom.';
+          notify('success', pl(L.length, 'écriture passée', 'écritures passées'), 'Elles sont au journal, avec la mention « proposé par Prospera ».');
+        } else if (a === 'une') { e = ecr(id); if (!e || !droit() || !prete(e)) return; passer([e], qui()); U.msg = 'Écriture passée : ' + e.libelle + '.'; }
+        else if (a === 'source') { e = ecr(id); if (e) sourceOuvrir(e); return; }
+        else if (a === 'changer') { U.edit = id; }
+        else if (a === 'prendre') { appliquer(id, D0.choixProduit[0]); }
+        else if (a === 'prevenir') { notify('success', 'Associé prévenu', 'Awa Diallo reçoit une cloche et un e-mail : des écritures attendent sa décision.'); return; }
+        else if (a === 'demander') { notify('success', 'Demande envoyée', 'Money Vibes ouvre les écritures proposées pour votre cabinet.'); return; }
+        else if (a === 'suite') { var tn = document.querySelector('.atl-tab[data-atl-tab="' + (U.compta === 'cabinet' ? 'rapprochement' : 'inventaire') + '"]'); if (tn) tn.click(); return; }
+        rend();
+      }
+      function appliquer(cle, compte) {
+        var p = cle.split(':'), e = ecr(p[0]); if (!e || e.statut !== 'PROPOSEE') return;
+        var l = e.lignes[+p[1]]; if (!l) return;
+        if (compte && D0.plan[compte]) { if (l.compte && l.compte !== compte) l.modifie = true; if (!l.compte) l.modifie = false; l.compte = compte; l.aChoisir = false; }
+        U.edit = null; U.msg = null;
+      }
+      root.addEventListener('click', function (ev) {
+        var f = ev.target.closest('[data-ecr-filtre]'), c = ev.target.closest('[data-ecr-compta]'), b = ev.target.closest('[data-ecr-act]');
+        if (f) { U.filtre = f.dataset.ecrFiltre; U.msg = null; return rend(); }
+        if (c) { U.compta = c.dataset.ecrCompta; U.filtre = 'ALL'; U.msg = null; return rend(); }
+        if (b && !b.disabled) agir(b.dataset.ecrAct, b.dataset.id);
+      });
+      root.addEventListener('toggle', function (ev) { var d = ev.target; if (!d.hasAttribute) return; if (d.hasAttribute('data-ecr-passees')) U.passees = d.open; else if (d.hasAttribute('data-ecr-det')) U.ouv[d.getAttribute('data-ecr-det')] = d.open; }, true);
+      root.addEventListener('change', function (ev) {
+        var t = ev.target; if (!t.matches || !t.matches('[data-ecr-cpt]')) return;
+        if (t.value) appliquer(t.dataset.ecrCpt, t.value); else U.edit = null;
+        rend();
+      });
+      var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(rend, 0); });
+
+      function remettre() { S = { ouvert: true, ecritures: cp(D0.ecritures) }; U = { compta: 'kossi', filtre: 'ALL', edit: null, msg: null, sansDroit: false, passees: false, ouv: {} }; rend(); }
+
+      /* ═════ Contrôles exposés : window.__lot8c159.verifier() rend [] si tout tient ═════ */
+      function verifier() {
+        var bad = [], R = D0.registre, mis = null, pai = null, reg = null;
+        try { mis = window.__lot8mis && window.__lot8mis.etat(); } catch (x) { mis = null; }
+        try { pai = window.__lot8paie && window.__lot8paie.etat(); } catch (x) { pai = null; }
+        try { reg = window.__lot7p3c && window.__lot7p3c(); } catch (x) { reg = null; }
+        S.ecritures.forEach(function (e) {
+          var d = 0, c = 0; e.lignes.forEach(function (l) { d += l.debit; c += l.credit; });
+          if (d !== c) bad.push(e.id + ' : débit ' + d + ' ≠ crédit ' + c);
+          if (e.total !== d) bad.push(e.id + ' : total ' + e.total + ' ≠ ' + d);
+          if (e.statut === 'PASSEE' && (!e.validePar || !e.valideLe)) bad.push(e.id + ' : passée sans nom ni date');
+          if (e.statut === 'PASSEE' && !complete(e)) bad.push(e.id + ' : passée alors qu’un compte manque');
+          if (!e.source || !e.source.texte) bad.push(e.id + ' : sans source');
+        });
+        /* factures, avoirs, encaissements : les montants de FE-144 */
+        if (mis && mis.factures) S.ecritures.forEach(function (e) {
+          if (e.source.type !== 'facture') return;
+          var f = null; mis.factures.forEach(function (x) { if (x.id === e.source.id) f = x; });
+          if (!f) { bad.push(e.id + ' : facture source introuvable'); return; }
+          if (e.origine === 'FACTURE_EMISE' && e.piece === f.numero) {
+            var tva = 0, prod = 0, cli = 0; e.lignes.forEach(function (l) { if (l.compte === '443') tva += l.credit; else if (l.compte === '411') cli += l.debit; else prod += l.credit; });
+            if (cli !== f.ttc) bad.push(e.id + ' : TTC ' + cli + ' ≠ facture ' + f.ttc);
+            if (tva !== f.tva) bad.push(e.id + ' : TVA ' + tva + ' ≠ facture ' + f.tva);
+            if (prod !== f.ht) bad.push(e.id + ' : produits ' + prod + ' ≠ HT ' + f.ht);
+          } else if (e.origine === 'ENCAISSEMENT') {
+            var ok = (f.paiements || []).some(function (p) { return p.date === e.date && p.montant === e.total; });
+            if (!ok) bad.push(e.id + ' : aucun paiement de ' + e.total + ' le ' + e.date + ' sur ' + f.numero);
+          } else if (e.origine === 'FACTURE_EMISE') {
+            var av = null; (mis.avoirs || []).forEach(function (x) { if (x.numero === e.piece) av = x; });
+            if (!av) bad.push(e.id + ' : avoir introuvable'); else if (av.ttc !== e.total) bad.push(e.id + ' : avoir ' + av.ttc + ' ≠ ' + e.total);
+          }
+        });
+        /* paie : le coût employeur du livre */
+        if (pai && pai.clients) S.ecritures.forEach(function (e) {
+          if (e.origine !== 'PAIE') return;
+          var cl = null; pai.clients.forEach(function (x) { if (x.id === 'kossi') cl = x; });
+          var p = cl && cl.periodes[e.piece.slice(5)]; if (!p || !p.livre) { bad.push(e.id + ' : période de paie introuvable'); return; }
+          var ch = 0; e.lignes.forEach(function (l) { if (l.compte === '661' || l.compte === '664') ch += l.debit; });
+          if (ch !== p.livre.cout) bad.push(e.id + ' : charges ' + ch + ' ≠ coût du livre ' + p.livre.cout);
+          var net = 0; e.lignes.forEach(function (l) { if (l.compte === '422') net += l.credit; });
+          if (net !== p.livre.net) bad.push(e.id + ' : net ' + net + ' ≠ livre ' + p.livre.net);
+        });
+        /* registre : dotation 2025 et cession */
+        if (reg && reg.items) {
+          var dot = 0; reg.items.forEach(function (i) { if (!i.annule && i.att) dot += i.att.dot; });
+          if (dot !== R.dotation2025) bad.push('dotation 2025 du registre ' + dot + ' ≠ ' + R.dotation2025);
+        }
+        var ed = ecr('E-DOT-2025'), e1 = ecr('E-CES-1'), e2 = ecr('E-CES-2'), e3 = ecr('E-CES-3');
+        if (!ed || !e1 || !e2 || !e3) bad.push('écritures d’inventaire manquantes');
+        else {
+          if (ed.total + e1.total !== R.dotation2025) bad.push('dotations ' + (ed.total + e1.total) + ' ≠ registre ' + R.dotation2025);
+          if (e3.total !== R.prix) bad.push('prix de cession ' + e3.total + ' ≠ ' + R.prix);
+          var vnc = 0, pv = 0; e2.lignes.forEach(function (l) { if (l.compte === '812') vnc += l.debit; }); pv = e3.total - vnc;
+          if (vnc !== R.vnc || pv !== R.plusValue) bad.push('cession : valeur nette ' + vnc + ' / plus-value ' + pv);
+        }
+        /* l'écran dit ce que l'état contient */
+        if (S.ouvert) {
+          var cartes = root.querySelectorAll('[data-ecr-card]').length, attendu = S.ecritures.filter(function (e) { return e.compta === U.compta && (e.statut === 'PASSEE' ? dansFiltre(e) : dansFiltre(e)); }).length;
+          if (cartes !== attendu) bad.push('écran : ' + cartes + ' cartes pour ' + attendu + ' écritures');
+          var bt = root.querySelector('[data-ecr-act="passer"]');
+          if (bt) { var m = /(\d+)\s+écritures/.exec(bt.textContent); if (!m || +m[1] !== pretes().length) bad.push('écran : le bouton ne dit pas ' + pretes().length); }
+          if (!bt && pretes().length) bad.push('écran : écritures prêtes sans bouton');
+          if (/\b[A-Z]{2,}(?:_[A-Z0-9]+)+\b/.test(root.textContent)) bad.push('écran : un code de refus ou d’origine s’affiche');
+          if (U.sansDroit && bt && !bt.disabled) bad.push('écran : le bouton est actif sans le droit');
+        }
+        return bad;
+      }
+
+      /* ═════ Banc d'essai ═════ */
+      function banc(k) {
+        var r;
+        if (k === 'neuf') { remettre(); return; }
+        if (!S.ouvert && k !== 'ferme') S.ouvert = true;
+        if (k === 'kossi') { remettre(); }
+        else if (k === 'cabinet') { remettre(); U.compta = 'cabinet'; }
+        else if (k === 'compte') { remettre(); U.compta = 'cabinet'; U.filtre = 'FACTURE_EMISE'; }
+        else if (k === 'choisi') { remettre(); U.compta = 'cabinet'; S.ecritures.forEach(function (e) { e.lignes.forEach(function (l, i) { if (!l.compte) appliquer(e.id + ':' + i, D0.choixProduit[0]); }); }); }
+        else if (k === 'encaissement') { remettre(); U.compta = 'cabinet'; U.filtre = 'ENCAISSEMENT'; }
+        else if (k === 'cession') { remettre(); U.compta = 'kossi'; U.filtre = 'AMORTISSEMENT'; }
+        else if (k === 'paie') { remettre(); U.compta = 'kossi'; U.filtre = 'PAIE'; }
+        else if (k === 'passe') { remettre(); S.ecritures.forEach(function (e) { e.lignes.forEach(function (l, i) { if (!l.compte) appliquer(e.id + ':' + i, D0.choixProduit[0]); }); }); passer(S.ecritures.filter(function (e) { return e.statut === 'PROPOSEE'; }), 'Awa Diallo'); U.compta = 'cabinet'; }
+        else if (k === 'clos') { remettre(); U.compta = 'cabinet'; U.passees = true; }
+        else if (k === 'ferme') { S.ouvert = !S.ouvert; notify('success', S.ouvert ? 'Écritures proposées ouvertes' : 'Écritures proposées non ouvertes', S.ouvert ? 'L’onglet revient.' : 'L’onglet dit que le module n’est pas ouvert.'); }
+        else if (k === 'sansdroit') { U.sansDroit = true; }
+        else if (k === 'avecdroit') { U.sansDroit = false; }
+        else if (k === 'collab') { r = document.querySelector('#roleSeg [data-role="user"]'); if (r) r.click(); U.compta = 'cabinet'; }
+        else if (k === 'associe') { r = document.querySelector('#roleSeg [data-role="admin"]'); if (r) r.click(); }
+        var tb = document.querySelector('.atl-tab[data-atl-tab="ecritures"]'); if (tb) tb.click();
+        rend();
+      }
+      document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-ecr-bench]'); if (b && S) banc(b.dataset.ecrBench); });
+      window.__lot8c159 = { verifier: verifier, etat: function () { return S; }, rejouer: remettre, banc: banc, vue: function () { return U; } };
       remettre();
     })();
   })();
