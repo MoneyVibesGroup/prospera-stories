@@ -3839,6 +3839,98 @@
     [data-df-root] .df-tbl { font-size: 0.78rem; }
     [data-df-root] .df-f input { width: 100%; }
   }
+  /* ═══ FE-118 · le régime dérogatoire : se déclare, se lit tout fait (lot 7, paquet 4) ═══ */
+  [data-rd-root] .rd-stat { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-rd-root] .rd-stat.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-rd-root] .rd-stat > div { border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.55rem 0.7rem; background: var(--card); font-size: 0.74rem; color: var(--muted-fg); min-width: 0; }
+  [data-rd-root] .rd-stat b { display: block; font-size: 1.12rem; color: var(--foreground); font-variant-numeric: tabular-nums; margin-top: 0.1rem; overflow-wrap: anywhere; }
+  [data-rd-root] .rd-stat small { display: block; font-size: 0.7rem; color: var(--muted-fg); margin-top: 0.15rem; line-height: 1.35; }
+  [data-rd-root] .rd-stat > div.net { border-color: var(--border-strong); background: var(--hover-surface); }
+  [data-rd-root] .rd-note { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.45; }
+  [data-rd-root] .rd-note svg { flex: none; margin-top: 0.15rem; }
+  [data-rd-root] .rd-note small { display: block; font-size: 0.76rem; color: var(--muted-fg); margin-top: 0.2rem; overflow-wrap: anywhere; }
+  [data-rd-root] .rd-note.warn { background: var(--warning-soft); border-color: color-mix(in srgb, var(--warning) 40%, transparent); }
+  [data-rd-root] .rd-tblwrap { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); overflow-x: auto; }
+  [data-rd-root] .rd-tbl td:first-child, [data-rd-root] .rd-tbl th:first-child { min-width: 5.5rem; }
+  [data-rd-root] .rd-tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  [data-rd-root] .rd-tbl caption { text-align: left; padding: 0.5rem 0.6rem; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-fg); background: var(--hover-surface); }
+  [data-rd-root] .rd-tbl th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--border-strong); text-align: left; }
+  [data-rd-root] .rd-tbl td { padding: 0.45rem 0.55rem; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+  [data-rd-root] .rd-tbl th.rd-n, [data-rd-root] .rd-tbl td.rd-n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 4.6rem; }
+  [data-rd-root] .rd-tbl tr.rd-tot td { font-weight: 800; border-top: 2px solid var(--border-strong); background: var(--hover-surface); }
+  [data-rd-root] .rd-tbl tr.rd-off td { color: var(--muted-fg); }
+  [data-rd-root] .rd-tbl td small { display: block; font-size: 0.72rem; color: var(--muted-fg); font-weight: 400; }
+  [data-rd-root] .rd-tbl td code { font-size: 0.74rem; }
+  [data-rd-root] .rd-fold > summary { cursor: pointer; font-size: 0.84rem; font-weight: 700; color: var(--link); }
+  [data-rd-root] .rd-fold[open] > summary { margin-bottom: 0.6rem; }
+  [data-rd-root] .rd-fold .rd-in { display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-rd-root] .rd-act { display: flex; gap: 0.5rem 0.9rem; align-items: center; flex-wrap: wrap; }
+  [data-rd-root] .rd-act .hint { font-size: 0.8rem; color: var(--muted-fg); }
+  [data-rd-root] .rd-act .btn, [data-rd-root] .dp-lg { white-space: normal; height: auto; min-height: 2.8rem; padding-top: 0.4rem; padding-bottom: 0.4rem; max-width: 100%; }
+  [data-rd-root] .rd-ul { margin: 0; padding-left: 1.1rem; font-size: 0.84rem; line-height: 1.5; }
+  [data-rd-root] .rd-ul li + li { margin-top: 0.3rem; }
+  [data-rd-root] .rd-form { display: flex; gap: 0.6rem 0.9rem; flex-wrap: wrap; align-items: flex-end; }
+  [data-rd-root] .rd-f { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+  [data-rd-root] .rd-f label { font-size: 0.8rem; font-weight: 700; color: var(--muted-fg); }
+  [data-rd-root] .rd-f input, [data-rd-root] .rd-f select { font: inherit; font-size: 1.05rem; height: 2.8rem; padding: 0 0.7rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: var(--card); color: var(--foreground); max-width: 100%; }
+  [data-rd-root] .rd-f input { font-variant-numeric: tabular-nums; width: 11rem; }
+  [data-rd-root] .rd-f input:focus-visible, [data-rd-root] .rd-f select:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+  [data-rd-root] .rd-f small { font-size: 0.76rem; color: var(--muted-fg); }
+  [data-rd-root] .rd-bar { display: flex; height: 0.9rem; border-radius: 999px; overflow: hidden; border: 1px solid var(--border-strong); background: var(--hover-surface); }
+  [data-rd-root] .rd-bar i { display: block; height: 100%; }
+  [data-rd-root] .rd-bar i.u { background: var(--primary); }
+  [data-rd-root] .rd-bar i.g { background: var(--success); }
+  [data-rd-root] .rd-bar i.x { background: var(--danger); }
+  [data-rd-root] .rd-leg { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-size: 0.78rem; color: var(--muted-fg); }
+  [data-rd-root] .rd-leg b { color: var(--foreground); font-variant-numeric: tabular-nums; }
+  [data-rd-root] .rd-leg i { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.3rem; }
+  [data-rd-root] .dp-pill { white-space: normal; }
+  [data-rd-root] .btn svg { flex: none; }
+  [data-rd-root] code { overflow-wrap: anywhere; }
+  [data-rd-root] .dp-rig { max-width: 100%; }
+  [data-rd-root] .dp-rig label { max-width: 100%; display: inline-flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+  [data-rd-root] .dp-rig select { max-width: 100%; min-width: 0; }
+  @media (max-width: 40rem) {
+    [data-rd-root] .rd-stat, [data-rd-root] .rd-stat.trois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-rd-root] .rd-tbl th.rd-n, [data-rd-root] .rd-tbl td.rd-n { min-width: 3.3rem; padding-left: 0.25rem; padding-right: 0.25rem; }
+    [data-rd-root] .rd-tbl th { font-size: 0.58rem; padding-left: 0.25rem; padding-right: 0.25rem; }
+    [data-rd-root] .rd-tbl td:first-child, [data-rd-root] .rd-tbl th:first-child { min-width: 2.9rem; padding-left: 0.4rem; }
+    [data-rd-root] .rd-tbl td:first-child small { display: none; }
+    [data-rd-root] .rd-tbl td.rd-n small { font-size: 0.62rem; }
+    [data-rd-root] .rd-tbl { font-size: 0.78rem; }
+    [data-rd-root] .rd-f input { width: 100%; }
+  }
+  [data-rd-root] .rd-note.ok { background: var(--success-soft); border-color: color-mix(in srgb, var(--success) 40%, transparent); }
+  [data-rd-root] .rd-tbl tr.rd-cur td { font-weight: 700; background: var(--hover-surface); }
+  [data-rd-root] .rd-tbl tr.rd-off td { color: var(--muted-fg); }
+  [data-rd-root] .rd-hist { list-style: none; padding-left: 0; }
+  [data-rd-root] .rd-hist li { padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
+  [data-rd-root] .rd-hist li small { display: block; font-size: 0.74rem; color: var(--muted-fg); margin-top: 0.1rem; }
+  [data-rd-root] .rd-radios { display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.9rem; }
+  [data-rd-root] .rd-radios label { display: flex; gap: 0.5rem; align-items: center; cursor: pointer; min-height: 2.4rem; }
+  [data-rd-root] .rd-radios input { width: 1.1rem; height: 1.1rem; flex: none; }
+  [data-rd-root] .rd-frise { display: flex; flex-direction: column; gap: 0.5rem; padding-bottom: 0.2rem; }
+  [data-rd-root] .rd-fbar { position: relative; display: flex; height: 0.9rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--card); margin-bottom: 1.5rem; }
+  [data-rd-root] .rd-fbar i { display: block; height: 100%; }
+  [data-rd-root] .rd-fbar i.z { background: var(--success); border-radius: 999px 0 0 999px; }
+  [data-rd-root] .rd-fbar i.n { background: var(--warning); border-radius: 0 999px 999px 0; }
+  [data-rd-root] .rd-fbar { margin-bottom: 2.3rem; }
+  [data-rd-root] .rd-here { position: absolute; top: -0.3rem; width: 0; height: 0; }
+  [data-rd-root] .rd-here::before { content: ""; position: absolute; left: -1.5px; top: 0; width: 3px; height: 1.5rem; border-radius: 2px; background: var(--foreground); }
+  [data-rd-root] .rd-here b { position: absolute; top: 1.6rem; left: 0; transform: translateX(-50%); white-space: nowrap; font-size: 0.74rem; color: var(--foreground); }
+  [data-rd-root] .rd-here.end b { transform: translateX(-100%); }
+  [data-rd-root] .rd-here.start b { transform: none; }
+  [data-rd-root] .rd-leg { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-size: 0.78rem; color: var(--muted-fg); }
+  [data-rd-root] .rd-leg b { color: var(--foreground); font-variant-numeric: tabular-nums; }
+  [data-rd-root] .rd-leg i { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.3rem; }
+  [data-rd-root] .rd-leg i.z { background: var(--success); }
+  [data-rd-root] .rd-leg i.n { background: var(--warning); }
+  [data-rd-root] .rd-f input[type="date"] { width: 11rem; }
+  [data-rd-root] .rd-f input[type="text"] { width: 14rem; font-variant-numeric: normal; }
+  @media (max-width: 40rem) {
+    [data-rd-root] .rd-f input[type="date"], [data-rd-root] .rd-f input[type="text"] { width: 100%; }
+    [data-rd-root] .rd-f { flex: 1 1 100%; }
+  }
   /* ═══ FE-116 · l'impôt à payer : la liquidation et la TPU relues (lot 7, paquet 4) ═══ */
   [data-lq-root] .lq-stat { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
   [data-lq-root] .lq-stat.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -9178,6 +9270,7 @@
                            donc sur la TPU, pas sur une section vide. -->
                     <div class="fis-nav" role="tablist" aria-label="Sections fiscales">
                       <button class="fis-t" role="tab" data-fis-tab="resultat" data-fis-only="REEL" aria-selected="true" title="FE-050 — réintégrations, déductions, imputation des déficits reportables, articulation avec le compte de résultat (STORY-091).">Résultat fiscal</button>
+                      <button class="fis-t" role="tab" data-fis-tab="regime" data-fis-only="REEL" aria-selected="false" title="FE-118 — le régime dérogatoire : la zone franche se déclare avec son agrément ; les dates, le palier et l’effet sur l’impôt se lisent tout faits.">Régime dérogatoire <span class="badge badge-new" data-note>FE-118</span></button>
                       <button class="fis-t" role="tab" data-fis-tab="impot" aria-selected="false" title="FE-116 — l’impôt à payer, relu : le paquet du pays, le régime, le palier et la date limite, au réel comme à la TPU.">Impôt à payer <span class="badge badge-new" data-note>FE-116</span></button>
                       <button class="fis-t" role="tab" data-fis-tab="deficits" data-fis-only="REEL" aria-selected="false" title="FE-117 — les pertes passées : ce qui sert cette année, ce qui reste, jusqu’à quand ; une perte non reportée se reporte en un clic.">Déficits <span class="badge badge-new" data-note>FE-117</span></button>
                       <button class="fis-t" role="tab" data-fis-tab="liquidation" data-fis-only="REEL" aria-selected="false">Liquidation de l'impôt</button>
@@ -10554,6 +10647,31 @@
                          ⚠ ET IL PUBLIE CE QU'IL N'ECRIT PAS. Une balance provisionnee
                            est PLUS JUSTE qu'avant, elle n'est pas COMPLETE — et le
                            taire la rendrait lisse et fausse. -->
+                    <!-- ═══════════════ SECTION : LE RÉGIME DÉROGATOIRE (FE-118, lot 7 paquet 4) ═══════════════
+                         Un seul geste : déclarer l'agrément (date + numéro), puis continuer vers « l'impôt à payer ». Début et fin de l'avantage, année en cours, palier, taux et effet sur l'impôt sont rendus tout faits.
+                         Les paliers, la durée et l'exonération du minimum viennent du paquet « togo-zonefranche@2026 » (bloc lot7p4dData), jamais du code.
+                         Même liquidation que FE-116 : le régime déclaré ici est celui que « l'impôt à payer » lit pour le même dossier. -->
+                    <div class="fis-slot" data-fis-panel="regime" hidden>
+                      <div class="dp-wrap" data-rd-root></div>
+                      <div class="dc-note" data-note style="margin-top:0.9rem">
+                        <b>FE-118 · le régime dérogatoire.</b> Backend <b>livré</b> (le tracker disait déjà « done », la lecture de <code>origin/dev</code> de <code>dossier-service</code> et de <code>balance-service</code> le confirme) : STORY-492 (registre des pays), STORY-496 (troisième axe <code>AUCUN</code> | <code>ZONE_FRANCHE</code>, <code>dateAgrement</code>, <code>numeroAgrement</code>), STORY-901 (surcouche zone franche intégrée au moteur).
+                        Routes de <code>dossier-service</code> (<code>:3009</code>) : <code>GET /dossiers/{dossierId}/axes?exerciceId=</code> (<code>AxesVueDto</code> : <code>effectifs</code> avec <code>decision</code>, <code>herite</code>, <code>exercice</code>, puis <code>historique</code> complet) ; <code>POST /dossiers/{dossierId}/axes</code> (<code>DeciderAxesDto</code> : <code>systemeComptable</code>, <code>regimeFiscal</code>, <code>regimeDerogatoire?</code>, <code>dateAgrement?</code>, <code>numeroAgrement?</code>, <code>motif?</code>, <code>effetADater?</code>). Aucune route <code>PATCH</code> ni <code>DELETE</code> : la collection est <i>append-only</i>.
+                        Côté impôt, <code>GET …/fiscal/liquidation</code> de <code>balance-service</code> publie <code>derogation</code> : <code>regimeDerogatoire</code>, <code>anneeExploitation</code>, <code>palierIs</code> (<code>de</code>, <code>a</code>, <code>taux</code>), <code>rubriquesDerogatoiresNonAppliquees</code>, <code>avertissementsRegimeDerogatoire</code>.
+                        <br><b>Règles lues, jamais écrites</b> : l'année d'exploitation se compte depuis la <b>date d'agrément</b> (années pleines écoulées jusqu'au <b>début de l'exercice</b>, plus une : <code>calculerAnneeExploitation</code>) ; sans date, le barème est refusé (<code>DATE_AGREMENT_REQUISE</code>), jamais remplacé par la date de création. Le palier vient de <code>is.paliers</code> du paquet (1 à 10 ans : 0 %, dès la 11<sup>e</sup> : 15 %), le droit commun de <code>is.taux</code> (27 %), l'exonération du minimum de <code>minimumForfaitairePerception.exonerationRegime</code>. Tout est extrait par script de <code>paquet-fiscal-togo-zonefranche-2026.json</code> (bloc <code>lot7p4dData</code>) ; les paliers sont comparés à ceux que lit FE-116.
+                        <br><b>Axes datés</b> : une décision vaut pour les exercices dont le <b>début</b> est postérieur ou égal à sa date d'effet (par défaut le début de l'exercice ouvert) ; elle ne peut pas remonter avant (<code>EFFET_A_DATER_RETROACTIF</code>). Les exercices déjà commencés gardent leur régime : l'écran le dit, et le tableau « exercice par exercice » le montre.
+                        <br><b>Refus lus à l'écran, en une phrase, jamais le code</b> : <code>DATE_AGREMENT_INVALIDE</code> (la date n'existe pas : dite sous le champ) ; <code>DATE_AGREMENT_POSTERIEURE_EFFET</code> (ne peut pas arriver : l'écran avance la date d'effet jusqu'à l'agrément et dit que le régime joue à l'exercice suivant, écart 2) ; <code>MOTIF_AXES_REQUIS</code> (ne peut pas arriver : le motif est écrit par l'écran) ; <code>REGIME_DEROGATOIRE_REQUIS</code> (ne peut pas arriver : l'écran répète toujours le régime en vigueur) ; <code>REGIME_DEROGATOIRE_NON_SERVI</code> (mode « Pays sans régime servi ») ; <code>AUCUN_EXERCICE_OUVERT</code> et <code>DECISION_POSTERIEURE_EXISTANTE</code> (modes du banc d'essai) ; <code>EFFET_A_DATER_INVALIDE</code> et <code>EFFET_A_DATER_RETROACTIF</code> ne peuvent pas arriver (l'écran n'envoie jamais <code>effetADater</code> avant le début de l'exercice). Un dossier hors de portée rend 404, jamais 403.
+                        <br><b>Chiffres : aucun n'est écrit à la main.</b> Impôt sans le régime : recalculé comme FE-116 (27 %, assiette arrondie à 1 000 F, minimum forfaitaire) ; impôt avec le régime : <b>celui que rend « Impôt à payer »</b> pour le même dossier (menu « Dossier de démonstration » des deux onglets). Agro-export Kpalimé est le dossier de FE-116 (agrément du 15/03/2021, 4<sup>e</sup> année en 2025) ; deux dossiers sont ajoutés aux deux écrans (Atelier Mawuli, à déclarer ; Brasserie Sika, exonération terminée). <b>Les chiffres validés de Kossi (impôt de 160 000 F), de Menuiserie Tchalla et d'Épicerie Akossiwa ne bougent pas</b> : le dossier de Kossi reste au droit commun et n'est pas proposé ici.
+                        <br><b>Ce que le serveur ne dit pas</b> : aucune route ne donne la date de fin de l'avantage ; elle est calculée à l'écran (agrément + durée du premier palier − 1 jour), jamais écrite à la main (écart 3).
+                        <br><b>Pas de « agréé » ni de « validé »</b> : le numéro d'agrément est une chaîne libre que personne ne vérifie ; l'état se dit « régime déclaré ». <b>Placement à la livraison</b> : le panneau d'axes de la fiche du dossier (FE-069, A7, B12 et B15) ; cet onglet de l'Atelier en est la maquette, comme « Impôt à payer ».
+                        <div class="dp-gap" style="margin-top:0.6rem"><span class="dp-pill">écart</span><span><b>1. Le registre des pays ne dit pas quels régimes sont servis.</b> La fiche suppose que <code>GET /pays/{code}</code> les publie ; <code>PaquetFiscalPaysDto</code> ne porte que <code>cle</code> (« togo-zonefranche@2026 ») et <code>annee</code> : le champ <code>regimeDerogatoire</code> existe dans le miroir interne (<code>paquets-packages.miroir.ts</code>) mais n'est pas dans la réponse. L'écran propose la zone franche parce que la clé du paquet le dit (fragile) ; le seul signal sûr est le 409 à la décision. Porteur : <code>dossier-service</code> (STORY-492), porteur exact à confirmer dans les journaux ; non bloquant.</span></div>
+                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>2. Un agrément postérieur au début de l'exercice ne joue qu'à l'exercice suivant.</b> L'effet ne peut pas précéder le début de l'exercice ouvert et l'agrément ne peut pas suivre l'effet : agréé le 12/03/2025, un dossier paie le droit commun en 2025 et entre en zone franche en 2026. La branche « agrément postérieur ⇒ année 1 » de <code>calculerAnneeExploitation</code> n'est donc jamais atteinte par cette route. L'écran le dit avant de déclarer. À confirmer : est-ce voulu ? Porteur : C (<code>balance-service</code>) avec <code>dossier-service</code> ; question 4.</span></div>
+                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>3. Aucune route ne publie début, fin et palier suivant de l'avantage.</b> La liquidation donne <code>anneeExploitation</code> et le palier retenu, pas les dates ; le palier suivant et le dernier exercice exonéré demandent le barème entier, lisible seulement dans l'artefact du paquet. Proposition : <code>derogation.avantage { debut, fin, prochainPalier }</code> sur la liquidation. Porteur : C (<code>balance-service</code>). Non bloquant : l'écran calcule.</span></div>
+                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>4. La durée dépend du secteur, le dossier n'en porte pas.</b> « De 10 à 15 ans selon le secteur » : 10 ans retenu (suite de l'écart 6 de FE-116), mais aucun champ du dossier ne dit le secteur ni ne permet de choisir 10, 12 ou 15. Si le fiscaliste confirme une table par secteur, il faudra un champ sur l'axe ou sur l'agrément. Porteur : C (paquet) et l'utilisateur (validation par un fiscaliste).</span></div>
+                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>5. Les conditions de maintien ne sont pas suivies.</b> Exporter au moins 80 % de la production, mise en demeure, suspension, retrait et reprise rétroactive : rubrique <code>conditionsAgrement</code> packagée et <b>non consommée</b>. Retirer le régime se fait par une décision <code>AUCUN</code> avec motif ; aucune date de retrait propre, aucune alerte. Porteur : C (paquet).</span></div>
+                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>6. Le numéro d'agrément n'est contrôlé nulle part.</b> Chaîne libre de 100 signes au plus, aucun format publié, aucun annuaire de l'autorité de la zone franche. L'écran le dit (« déclaré, non vérifié ») et n'emploie jamais « agréé ». Pas un manque du backend : une limite à garder visible. Porteur : aucun (décision produit).</span></div>
+                      </div>
+                    </div>
+
                     <div class="fis-slot" data-fis-panel="provisions" hidden>
 
                       <div class="fis-sect">
@@ -18616,6 +18734,7 @@
   </div>
 <script type="application/json" id="lot7p2Data">{"feuilles":[["Page de garde","P","page de garde du formulaire : le livrable v1.3 y écrit la date de clôture (E16) et la dénomination (E20), depuis la liasse et le dossier ; le NIF (F29) est pré-rempli et verrouillé par l'OTR ; « NOM COMMERCIAL » (E23) reste au cabinet (STORY-537, revue C2)"],["FICHE CONDITIONS","C","aucune case de saisie (0 cellule déverrouillée, aucune formule) : texte fixe des conditions de recevabilité"],["FICHE DEPOT","C","aucune case de saisie (0 cellule déverrouillée, 6 formules) : recopie de la page de garde (clôture, dénomination, sigle, adresse, NIF) — elle se remplit quand la page de garde l'est"],["NAEMA","C","aucune case de saisie (0 cellule déverrouillée, aucune formule) : table de référence de la nomenclature d'activités (code, désignation), sans saisie : le code d'activité se saisit dans la fiche d'identification"],["TABLE DES CODES","C","aucune case de saisie (0 cellule déverrouillée, aucune formule) : « NOTE 36 : TABLE DES CODES » — tables de codes de référence (forme juridique, pays…)"],["FICHE IDENTIFICATION 1","P","fiche d'identification : le livrable v1.3 y écrit 9 cases (début d'exercice, fin et durée N-1, dénomination, sigle, visa de l'expert-comptable, signataire) depuis la liasse, le dossier et la demande ; le reste de la fiche (activité, banques, effectifs…) reste au cabinet"],["FICHE IDENTIFICATION 2","N","renseignements divers d'identification (activités, capital, participations) (475 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["FICHE DIRIGEANTS","N","dirigeants et commissaires aux comptes (634 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["BILAN ACTIF","P","état produit par bilan-service (source BILAN_ACTIF) : le livrable v1.3 y écrit brut, amortissements, net et net N-1 ligne par ligne"],["BILAN PASSIF","P","état produit par bilan-service (source BILAN_PASSIF, résultat placé par la cascade) : le livrable v1.3 y écrit N et N-1 ligne par ligne"],["COMPTE DE RESULTAT","P","état produit par bilan-service (source COMPTE_RESULTAT) : le livrable v1.3 y écrit N et N-1 ligne par ligne, charges saisies négatives"],["TFT","P","état produit par bilan-service (source TFT) : le livrable v1.3 y écrit N et N-1 ligne par ligne"],["FR 4","N","« FICHE RÉCAPITULATIVE DES NOTES ANNEXES PRÉSENTÉES » : colonnes A / N/A à cocher note par note (90 cases de saisie) — aucun producteur ne la renseigne, aucune case au gabarit v1.3"],["NOTE 1","A","feuille de la note 1 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 0 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 111 case(s) de trame (lignes libres ou imprimées) ; 15 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 2","N","« NOTE 2 : INFORMATIONS OBLIGATOIRES » — note narrative (déclaration de conformité, règles et méthodes, dérogations : texte libre, 121 cases de saisie), hors référentiel par décision user du 2026-09-24 (STORY-559)"],["TABLEAU immo note 3A","A","feuille de la note 3A — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 0 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 96 case(s) de trame (lignes libres ou imprimées) ; 25 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["TABLEAU IMMO note 3 B","A","feuille de la note 3B — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 0 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 59 case(s) de trame (lignes libres ou imprimées) ; 1 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 3C AMORTISSEMENT","A","feuille de la note 3C — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 0 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 44 case(s) de trame (lignes libres ou imprimées) ; 13 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 3D","A","feuille de la note 3D — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 n’y écrit aucune case : 36 case(s) de saisie tracée(s) non sourcée(s), motif à la trace (STORY-701)"],["NOTE 3E","A","feuille de la note 3E — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 0 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 24 case(s) de trame (lignes libres ou imprimées) ; 4 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 4","A","feuille de la note 4 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 18 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 27 case(s) de trame (lignes libres ou imprimées) ; 42 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 5","P","feuille de la note 5 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 14 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 0 case(s) de trame (lignes libres ou imprimées) ; 4 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 6","P","feuille de la note 6 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 9 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 0 case(s) de trame (lignes libres ou imprimées) ; 13 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 7","A","feuille de la note 7 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 24 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 36 case(s) de trame (lignes libres ou imprimées) ; 16 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 8","A","feuille de la note 8 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 22 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 33 case(s) de trame (lignes libres ou imprimées) ; 1 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 8A","A","feuille de la note 8A — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 n’y écrit aucune case : 97 case(s) de saisie tracée(s) non sourcée(s), motif à la trace (STORY-701)"],["NOTE 9","P","feuille de la note 9 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 16 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 0 case(s) de trame (lignes libres ou imprimées) ; 1 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 10","P","feuille de la note 10 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 14 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 0 case(s) de trame (lignes libres ou imprimées) ; 1 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 11","P","feuille de la note 11 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 26 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 0 case(s) de trame (lignes libres ou imprimées) ; 4 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 12","A","feuille de la note 12 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 n’y écrit aucune case : 90 case(s) de saisie tracée(s) non sourcée(s), motif à la trace (STORY-701)"],["NOTE 13","A","feuille de la note 13 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 0 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 132 case(s) de trame (lignes libres ou imprimées) ; 49 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 14","P","feuille de la note 14 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 28 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 0 case(s) de trame (lignes libres ou imprimées) ; 1 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 15 A","A","feuille de la note 15A — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 36 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 54 case(s) de trame (lignes libres ou imprimées) ; 6 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 15B","A","feuille de la note 15B — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 0 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 24 case(s) de trame (lignes libres ou imprimées) ; 1 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 16A","A","feuille de la note 16A — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 56 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 81 case(s) de trame (lignes libres ou imprimées) ; 12 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 16 B","A","feuille de la note 16B — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 0 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 26 case(s) de trame (lignes libres ou imprimées) ; 18 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 16 B bis","A","feuille de la note 16Bbis — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 0 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 6 case(s) de trame (lignes libres ou imprimées) ; 18 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 16 C","A","feuille de la note 16C — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 n’y écrit aucune case : 113 case(s) de saisie tracée(s) non sourcée(s), motif à la trace (STORY-701)"],["NOTE 17","A","feuille de la note 17 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 16 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 27 case(s) de trame (lignes libres ou imprimées) ; 1 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 18","A","feuille de la note 18 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 28 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 70 case(s) de trame (lignes libres ou imprimées) ; 8 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 19","A","feuille de la note 19 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 36 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 54 case(s) de trame (lignes libres ou imprimées) ; 1 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 20","P","feuille de la note 20 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 14 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 0 case(s) de trame (lignes libres ou imprimées) ; 1 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 21","T","feuille de la note 21 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 n’y écrit aucune case : 43 case(s) de saisie tracée(s) non sourcée(s), motif à la trace (STORY-701)"],["NOTE 22","T","feuille de la note 22 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 n’y écrit aucune case : 41 case(s) de saisie tracée(s) non sourcée(s), motif à la trace (STORY-701)"],["NOTE 23 24","P","feuille de les notes 23 et 24 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 38 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 0 case(s) de trame (lignes libres ou imprimées) ; 4 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 25","P","feuille de la note 25 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 10 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 0 case(s) de trame (lignes libres ou imprimées) ; 1 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 26","T","feuille de la note 26 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 n’y écrit aucune case : 17 case(s) de saisie tracée(s) non sourcée(s), motif à la trace (STORY-701)"],["NOTE 27A","P","feuille de la note 27A — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 12 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 0 case(s) de trame (lignes libres ou imprimées) ; 3 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 27 B","A","feuille de la note 27B — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 0 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 72 case(s) de trame (lignes libres ou imprimées) ; 100 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 28","A","feuille de la note 28 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 0 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 91 case(s) de trame (lignes libres ou imprimées) ; 1 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 29","P","feuille de la note 29 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 36 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 0 case(s) de trame (lignes libres ou imprimées) ; 6 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 30","T","feuille de la note 30 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 n’y écrit aucune case : 91 case(s) de saisie tracée(s) non sourcée(s), motif à la trace (STORY-701)"],["NOTE 31","A","feuille de la note 31 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 n’y écrit aucune case : 110 case(s) de saisie tracée(s) non sourcée(s), motif à la trace (STORY-701)"],["NOTE 32","A","feuille de la note 32 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 0 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 378 case(s) de trame (lignes libres ou imprimées) ; 28 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 33","A","feuille de la note 33 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 0 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 468 case(s) de trame (lignes libres ou imprimées) ; 30 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 34","A","feuille de la note 34 — correspondance feuille ↔ note de STORY-559 ; le gabarit v1.3 y écrit 0 case(s) rattachée(s) aux comptes du plan SYSCOHADA révisé et 120 case(s) de trame (lignes libres ou imprimées) ; 2 autre(s) case(s) tracée(s) non sourcée(s) (STORY-701)"],["NOTE 35","N","« NOTE 35 : LISTE DES INFORMATIONS SOCIALES, ENVIRONNEMENTALES ET SOCIÉTALES » (entités de plus de 250 salariés) — note narrative, aucune case de saisie dans le classeur : l'information se fournit hors formulaire ; hors référentiel par décision user du 2026-09-24 (STORY-559)"],["Page de garde Etats Comp","C","aucune case de saisie (0 cellule déverrouillée, 5 formules) : page de garde des états complémentaires, recopiée de la fiche de dépôt"],["Fiche recap Etat Comp","C","aucune case de saisie (0 cellule déverrouillée, aucune formule) : liste fixe des états complémentaires (pages 58 à 86)"],["Résultat fiscal","N","détermination du résultat fiscal (83 cases de saisie) — le référentiel déclare des postes RESULTAT_FISCAL, mais la liasse figée ne les produit pas (bilan, compte de résultat, TFT, notes et contrôles seulement) ; aucune case au gabarit v1.3"],["Détail Autres réintég.","N","détail des autres réintégrations fiscales (400 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["Détail Autres déductions","N","détail des autres déductions fiscales (352 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["Liquidation IS_IR_MP","N","liquidation de l'IS / IR / minimum de perception (19 cases de saisie) — le référentiel déclare des postes LIQUIDATION_IS, mais la liasse figée ne les produit pas ; aucune case au gabarit v1.3"],["Liquidation DP","N","liquidation de la taxe DP (4009 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["Gestion défcits-Crédit et A","N","déficits reportables, crédits d’impôt et amortissements réputés différés (191 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["Autres Renseig.","N","prélèvements et retenues à la source, terrains et bâtiments (1901 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P64 Détail des charges","N","état complémentaire : détail des charges (53 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P65 Détail des charges","N","état complémentaire : détail des charges (75 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P66 Détail des charges","N","état complémentaire : détail des charges (80 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P67 Détail des charges","N","état complémentaire : détail des charges (32 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P68 DETAIL PRODUITS","N","état complémentaire : détail des produits (79 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P69 Détail des produits","N","état complémentaire : détail des produits (37 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P70 Transactions intragroupe","N","état complémentaire : transactions avec les entreprises liées (4000 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P71 Analyse coût dachat","N","état complémentaire : analyse du coût d'achat (523 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P72 Analyse Production","N","état complémentaire : analyse de la production (462 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P73 Analyse des Ventes","N","état complémentaire : analyse des ventes (415 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P74 CA Fiscal","N","état complémentaire : chiffre d'affaires fiscal (183 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P75 Capro& DEFIRAS","N","état complémentaire : CAPRO et DEFIRAS (120 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P 76 Détail DETTES FISCALES","N","état complémentaire : détail des dettes fiscales (140 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P77 Détail CREANCES FISCALES","N","état complémentaire : détail des créances fiscales (140 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P78 Détail CREANCES CLIENTS ET","N","état complémentaire : détail des créances clients (185 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P79 TVA","N","état complémentaire : TVA (65 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P80 TVM","N","état complémentaire : TVM (6354 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P81 Provision const.","N","état complémentaire : provisions constituées (7999 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P82 Trait. fiscal des prov.","N","état complémentaire : traitement fiscal des provisions (36 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["Liste principaux clients","N","liste des principaux clients (847 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["Liste principaux fournisseurs","N","liste des principaux fournisseurs (858 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P85 Tableau des amort.","N","état complémentaire : tableau des amortissements (2251 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["P86 Autres Renseignements Compl","N","état complémentaire : autres renseignements (20 cases de saisie) — matière hors liasse : ni la liasse figée de bilan-service ni le dossier ne la portent, aucune case au gabarit v1.3"],["Balance (Optionnel)","N","balance jointe au dépôt, facultative (105 cases de saisie) — aucune case au gabarit v1.3 ; sa production est STORY-555"],["Contôle de Cohérence","C","aucune case de saisie (0 cellule déverrouillée, 296 formules) : le classeur juge ce qu'on y dépose : 8 contrôles intermontants (E12 à E36) et la cotation « si nombre » des postes — cf. `controles`"],["Type de Contôles","C","aucune case de saisie (0 cellule déverrouillée, 154 formules) : synthèse 0/1 des 8 contrôles intermontants (B13 à B20) et de la cotation des valeurs numériques — cf. `controles`"]],"controles":[[1,"Contrôle Egalité Actif du Bilan et Passif du Bilan en N","EQUILIBRE_BILAN"],[2,"Contrôle Egalité Résultat Net Comptable au CR et au Passif du Bilan en N","RESULTAT_NON_AFFECTE"],[3,"Contrôle Egalité Résultat Net Comptable au CR & au  Détermination Résultat Fiscal",null],[4,"Contrôle Egalité Résultat Fiscal au Détermination Résultat Fiscal & au Liquidation IR",null],[5,"Contrôle Egalité CA (CR) et CA (Liquidation IS_IR_MP)",null],[6,"Contrôle Egalité CA (Liquidation IS_IR_MP) et CA (Liquidation DP)",null],[7,"Equivalence Si un Numéro de Compte Bancaire est renseigné",null],[8,"Equivalence Effectifs Numéro de Compte Bancaire renseigné et Identité banque",null]],"paquet":{"pays":"TG","etat":"DSF","version":"1.3","checksum":"sha256:daababcc483587b11166466dc03beac28ecb43f915f466cb3404ee8ffc87147a"}}</script>
   <script type="application/json" id="lot7p4cData">{"paquet":"togo@2026","exo":2025,"regle":{"plafondPourcentageBenefice":0.5,"dureeReportAnnees":null,"source":"Art. 101 CGI","texte":"deficit imputable dans la limite de 50% du benefice de l'exercice ; solde reportable sans limitation de duree"},"imputationObligatoire":null,"amort":{"code":"12","libelle":"Amortissements réputés différés créés au titre de l'exercice","art":"Art. 100 CGI"},"dossiers":{"menu":{"nom":"Menuiserie Tchalla (exemple)","sous":"Dossier de démonstration · Système normal · pertes reportées","ca":40000000,"res":1600000,"reint":0,"ded":0,"cree":2020,"hist":[{"exo":2022,"res":-1400000,"ca":30000000},{"exo":2023,"res":-600000,"ca":33000000},{"exo":2024,"res":800000,"ca":36000000}],"stock":[{"id":"d2022","origine":2022,"montant":1400000,"dejaImpute":400000,"source":"declare","justification":"Perte 2022 constatée à la liasse déposée."},{"id":"d2023","origine":2023,"montant":600000,"dejaImpute":0,"source":"declare","justification":"Perte 2023 constatée à la liasse déposée."}]},"epic":{"nom":"Épicerie Akossiwa (exemple)","sous":"Dossier de démonstration · Système normal · une perte à reporter","ca":24000000,"res":2000000,"reint":0,"ded":0,"cree":2022,"hist":[{"exo":2024,"res":-750000,"ca":22000000}],"stock":[]}}}</script>
+  <script type="application/json" id="lot7p4dData">{"paquet":"togo-zonefranche@2026","base":"togo@2026","regime":"ZONE_FRANCHE","statut":"a-valider-par-expert","annee":2026,"source":"scripts/referentiels/sources/paquet-fiscal-togo-zonefranche-2026.json (balance-service, origin/dev), extrait par script le 29/11/2026","is":{"paliers":[{"de":1,"a":10,"taux":0.0},{"de":11,"a":null,"taux":0.15}],"rappel":0.27},"duree":{"valeur":10,"plage":[10,15],"motif":"Durée d'exonération d'IS « de 10 à 15 ans selon le secteur » ; la source ne publie pas la table par secteur. La borne basse est retenue (l'hypothèse qui ne sous-impose pas).","confirmePar":"texte de la loi sur la zone franche et son décret d'application ; fiscaliste togolais"},"tauxApres":{"valeur":0.15,"alternatives":[0.25,0.28],"motif":"Taux d'IS après l'exonération : le corps de la source donne 15 % (« au lieu de 28 % »), sa FAQ 25 % ; le droit commun est de 27 % (Art. 113 CGI). 15 % est retenu, comme le texte principal."},"mfpExo":{"code":"ZONE_FRANCHE","libelle":"entreprises agréées au statut de zone franche : exonération totale du minimum forfaitaire de perception","source":"Art. 121 CGI (entreprises agréées au titre des régimes dérogatoires) ; Africarrières, Zones franches (Togo), 06/08/2026 : « exonération totale »"},"nonConsommees":["revenusValeursMobilieres","taxeProfessionnelle","fiscaliteDePorte","conditionsAgrement"],"condition":{"partProductionExporteeMin":0.8,"nature":"obligation continue du bénéficiaire ; manquement : mise en demeure, suspension, retrait de l'agrément et reprise rétroactive des avantages"},"taxeProfessionnelleAnnees":5,"rvm":{"taux":0.05,"rappel":0.15}}</script>
   <!-- FE-158 : confirmation du choix de la tenue (une phrase, le caractère définitif dit). -->
   <div class="fin-ap" data-tn-ap hidden role="alertdialog" aria-modal="true" aria-label="Confirmer la tenue de l’exercice">
     <div class="fin-ap-box tn-ap-box"><div class="fin-ap-h"><div><b data-tn-titre></b></div></div>
@@ -28738,14 +28857,15 @@
             get impotN1() { var x = window.__lot7p4c; return x ? x.impotN1(k) : 0; }, cree: d.cree };
         });
       } catch (e) { BAD0.push('bloc lot7p4cData illisible'); }
-      var S = { cas: 'kossi', mode: 'normal', rig: { depot: 'ok', nature: 'ok' }, vers: { kossi: [], zf: [] }, notice: null, erreur: null, bad: [], natureCh: 'PRODUCTION_COMMERCE' };
+      var S = { cas: 'kossi', mode: 'normal', rig: { depot: 'ok', nature: 'ok' }, vers: { kossi: [], zf: [], nouv: [], echu: [] }, notice: null, erreur: null, bad: [], natureCh: 'PRODUCTION_COMMERCE' };
       function C0() { return CASES[S.cas]; }
       function iso(jj) { var p = jj.split('-'); return EUR + '-' + p[1] + '-' + p[0]; }
       function echeanceIso(c) { return iso(c.kind === 'TPU' ? REF.depot.tpu.jj : REF.depot[c.depot].jj); }
 
       /* ── Le calcul : ce que le serveur rend ── */
+      function palZf(an) { var r = REF.zf.palier[0]; REF.zf.palier.forEach(function (p) { if (an >= p.de && (p.a === null || an <= p.a)) r = p; }); return r; }
       function calcReel(c) {
-        var zf = c.zf, tauxIs = zf ? REF.zf.palier[0].taux : REF.is.taux, pas = REF.is.pas;
+        var zf = c.zf, tauxIs = zf ? palZf(zf.annee).taux : REF.is.taux, pas = REF.is.pas;
         var resFisc = c.resCompta + c.reint - c.ded - c.defic, base = Math.floor(Math.max(resFisc, 0) / pas) * pas;
         var is = Math.round(base * tauxIs), mfpBrut = Math.max(Math.round(c.ca * REF.mfp.taux), REF.mfp.min), exo = !!zf, mfp = exo ? 0 : mfpBrut;
         var du = Math.max(is, mfp), retenu = mfp > is ? 'MFP' : 'IS', vers = S.vers[S.cas] || [], theo = Math.floor(c.impotN1 / REF.acomptes.echeances.length / 1000) * 1000;
@@ -28831,6 +28951,7 @@
       }
       function pourquoiReel(R) {
         var c = R.c;
+        if (R.exo && R.tauxIs > 0) return 'Votre entreprise est en zone franche : l’exonération de ' + REF.zf.palier[0].a + ' ans est terminée, l’impôt sur les bénéfices est de <b>' + pct(R.tauxIs) + '</b> (vous êtes dans la ' + c.zf.annee + '<sup>e</sup> année), et le minimum forfaitaire reste exonéré.';
         if (R.exo) return 'Votre entreprise est en zone franche : <b>0&nbsp;% d’impôt sur les bénéfices</b> pendant les ' + REF.zf.palier[0].a + ' premières années d’exploitation (vous êtes dans la ' + c.zf.annee + '<sup>e</sup>), et le minimum forfaitaire est exonéré.';
         if (R.retenu === 'MFP') return 'C’est le <b>minimum forfaitaire de perception</b> : ' + pct(REF.mfp.taux) + ' de votre chiffre d’affaires (' + F(c.ca) + '). Il est plus élevé que l’impôt sur vos bénéfices (' + F(R.is) + '), alors c’est lui qui s’applique.';
         return 'C’est l’<b>impôt sur vos bénéfices</b> : ' + pct(R.tauxIs) + ' de ' + F(R.base) + '. Il est plus élevé que le minimum forfaitaire (' + F(R.mfp) + '), alors c’est lui qui s’applique.';
@@ -28844,7 +28965,7 @@
           tuile(solde, F(R.solde), R.sens === 'A_PAYER' ? 'impôt − crédits − acomptes' : 'jamais « − ' + nb(R.solde) + ' à payer »', 'net') + '</div>';
       }
       function tableReel(R) {
-        var c = R.c, ph = R.exo ? REF.zf.palier[0] : null;
+        var c = R.c, ph = R.exo ? palZf(c.zf.annee) : null;
         var L = [
           ['Résultat avant impôt', 'compte de résultat ' + EXO + (S.cas === 'kossi' ? ' (<code>XG</code> + <code>XH</code>)' : ''), c.resCompta],
           ['+ Réintégrations', 'charges non déductibles', c.reint], ['− Déductions', 'produits non imposables', -c.ded], ['− Déficits des années passées', 'imputés sur ce résultat', -c.defic]];
@@ -28852,7 +28973,7 @@
         L.forEach(function (x) { h += '<tr><td>' + x[0] + '<small>' + x[1] + '</small></td><td class="lq-n">' + nb(x[2]) + '</td></tr>'; });
         h += '<tr class="lq-tot"><td>= Résultat fiscal<small>base de l’impôt</small></td><td class="lq-n">' + nb(R.resFisc) + '</td></tr>' +
           '<tr><td>Base arrondie<small>les fractions de moins de ' + F(REF.is.pas) + ' sont négligées (' + esc(REF.is.art) + ')</small></td><td class="lq-n">' + nb(R.base) + '</td></tr>' +
-          '<tr><td>Impôt sur les bénéfices à ' + pct(R.tauxIs) + '<small>' + (R.exo ? 'palier de la ' + c.zf.annee + '<sup>e</sup> année : de ' + ph.de + ' à ' + ph.a + ' ans, ' + pct(ph.taux) + ' (droit commun : ' + pct(REF.zf.rappel) + ')' : esc(REF.is.art)) + '</small></td><td class="lq-n">' + nb(R.is) + '</td></tr>' +
+          '<tr><td>Impôt sur les bénéfices à ' + pct(R.tauxIs) + '<small>' + (R.exo ? 'palier de la ' + c.zf.annee + '<sup>e</sup> année : ' + (ph.a === null ? 'dès la ' + ph.de + '<sup>e</sup> année' : 'de ' + ph.de + ' à ' + ph.a + ' ans') + ', ' + pct(ph.taux) + ' (droit commun : ' + pct(REF.zf.rappel) + ')' : esc(REF.is.art)) + '</small></td><td class="lq-n">' + nb(R.is) + '</td></tr>' +
           '<tr><td>Chiffre d’affaires<small>' + (S.cas === 'kossi' ? 'compte de résultat ' + EXO + ', poste <code>XB</code>' : 'balance ' + EXO) + '</small></td><td class="lq-n">' + nb(c.ca) + '</td></tr>' +
           '<tr><td>Minimum forfaitaire à ' + pct(REF.mfp.taux) + '<small>' + (R.exo ? 'exonéré : zone franche <code data-note>' + esc(REF.zf.mfpExo) + '</code>' : 'plancher de ' + F(REF.mfp.min) + ' pour le régime réel : ' + (R.mfpBrut > REF.mfp.min ? 'non atteint' : 'appliqué') + ' · ' + esc(REF.mfp.art)) + '</small></td><td class="lq-n">' + nb(R.mfp) + '</td></tr>' +
           '<tr class="lq-tot"><td>= Impôt à payer<small>le plus élevé des deux : ' + (R.retenu === 'MFP' ? 'le minimum' : 'l’impôt sur les bénéfices') + (R.mfp === R.is ? ' (à égalité, l’impôt reste celui de droit commun)' : '') + '</small></td><td class="lq-n">' + nb(R.du) + '</td></tr>' +
@@ -28950,7 +29071,7 @@
       }
       function banc() {
         var o = function (v, l, cur) { return '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + l + '</option>'; };
-        return '<div class="dp-rig"><label><b>Dossier de démonstration</b> <select data-lq-rig="cas">' + o('kossi', 'Ets Kossi Distribution (réel, minimum forfaitaire)', S.cas) + o('zf', 'Agro-export Kpalimé (réel, zone franche)', S.cas) + o('menu', 'Menuiserie Tchalla (réel, pertes reportées)', S.cas) + o('epic', 'Épicerie Akossiwa (réel, perte à reporter)', S.cas) + o('adjo', 'Boutique Adjo (TPU, barème)', S.cas) + o('couture', 'Atelier de couture Ayawa (TPU, 8 %)', S.cas) + '</select></label><span class="dp-rig" data-note style="margin:0"><b>Banc d’essai (FE-116).</b> ' +
+        return '<div class="dp-rig"><label><b>Dossier de démonstration</b> <select data-lq-rig="cas">' + o('kossi', 'Ets Kossi Distribution (réel, minimum forfaitaire)', S.cas) + o('zf', 'Agro-export Kpalimé (réel, zone franche)', S.cas) + o('nouv', 'Atelier Mawuli (réel, agrément à déclarer)', S.cas) + o('echu', 'Brasserie Sika Lomé (réel, exonération terminée)', S.cas) + o('menu', 'Menuiserie Tchalla (réel, pertes reportées)', S.cas) + o('epic', 'Épicerie Akossiwa (réel, perte à reporter)', S.cas) + o('adjo', 'Boutique Adjo (TPU, barème)', S.cas) + o('couture', 'Atelier de couture Ayawa (TPU, 8 %)', S.cas) + '</select></label><span class="dp-rig" data-note style="margin:0"><b>Banc d’essai (FE-116).</b> ' +
           '<label>Vue <select data-lq-rig="mode">' + o('normal', 'Écran normal', S.mode) + o('nature', 'TPU : nature d’activité absente', S.mode) + o('horspays', 'Dossier hors Togo (paquet non publié)', S.mode) + o('canon', 'Chiffre d’affaires non sourcé', S.mode) + o('sansbal', 'Aucune balance sur l’exercice', S.mode) + o('echu', 'Abonnement échu (lecture seule)', S.mode) +
           o('chargement', 'Chargement', S.mode) + o('indispo', 'Service indisponible', S.mode) + o('acces', 'Accès refusé', S.mode) + '</select></label>' +
           '<label>Date limite <select data-lq-rig="depot">' + o('ok', 'Publiée', S.rig.depot) + o('absente', 'Non publiée', S.rig.depot) + '</select></label>' +
@@ -28985,7 +29106,7 @@
         switch (t.dataset.lqAct) {
           case 'suite': return fis('obligations');
           case 'retry': S.mode = 'normal'; return rendre();
-          case 'reset': S.cas = 'kossi'; S.mode = 'normal'; S.rig = { depot: 'ok', nature: 'ok' }; S.vers = { kossi: [], zf: [] }; S.notice = null; S.erreur = null; return rendre();
+          case 'reset': S.cas = 'kossi'; S.mode = 'normal'; S.rig = { depot: 'ok', nature: 'ok' }; S.vers = { kossi: [], zf: [], nouv: [], echu: [] }; S.notice = null; S.erreur = null; return rendre();
           case 'aller-balances': return aller('balances');
           case 'nature':
             CASES[S.cas].nature = S.natureCh; S.mode = 'normal';
@@ -29404,6 +29525,393 @@
       });
       var tab = document.querySelector('.fis-t[data-fis-tab="deficits"]');
       if (tab) tab.addEventListener('click', function () { rendre(); });
+      var tabImpot = document.querySelector('.fis-t[data-fis-tab="impot"]');
+      if (tabImpot) tabImpot.addEventListener('click', function () { majLq(); });
+      rendre();
+    })();
+    /* ═══ FE-118 · le régime dérogatoire : la zone franche se déclare avec son agrément, et le palier se lit tout fait (lot 7, paquet 4) ═══
+       Le contribuable ne saisit que ce que le serveur ne peut pas savoir : la date et le numéro de l’agrément. Dates de début et de fin, année d’exploitation, palier, taux et effet sur l’impôt sont rendus tout faits.
+       Routes (dossier-service, STORY-303/496, done) : GET /dossiers/{dossierId}/axes?exerciceId= (axes effectifs + historique), POST /dossiers/{dossierId}/axes (décision datée, append-only) ;
+       balance-service lit la décision : GET …/fiscal/liquidation (derogation : regimeDerogatoire, anneeExploitation, palierIs).
+       Les paliers, la durée, le taux de droit commun et l’exonération du minimum : LUS dans le paquet « togo-zonefranche@2026 » (bloc JSON lot7p4dData, extrait par script de balance-service), jamais saisis.
+       Même liquidation que FE-116 : le régime déclaré ici est celui que « Impôt à payer » lit (getter zf des dossiers de démonstration) ; l’impôt affiché ici EST celui de FE-116. */
+    (function () {
+      var root = document.querySelector('[data-rd-root]');
+      var LQ = window.__lot7p4b, dataEl = document.getElementById('lot7p4dData');
+      if (!root || !LQ || !dataEl) return;
+      var RD = JSON.parse(dataEl.textContent), REF = LQ.ref, TODAY = '2026-11-29', EXO = 2025, DEBUT = EXO + '-01-01';
+      var NB = String.fromCharCode(8239), NBSP = String.fromCharCode(160);
+      var PAL = RD.is.paliers, DUREE = PAL[0].a, TAUX_CC = RD.is.rappel;
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function ico(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">' + p + '</svg>'; }
+      var IC = {
+        lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'),
+        info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'),
+        warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>'),
+        ok: ico('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'),
+        arrow: ico('<path d="M5 12h14M12 5l7 7-7 7"/>')
+      };
+      function nb(i) { var n = Math.round(i), s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NB); return (n < 0 ? '−' : '') + s; }
+      function F(i) { return nb(i) + NBSP + 'F'; }
+      function pct(x) { return String(Math.round(x * 1000) / 10).replace('.', ',') + NBSP + '%'; }
+      function fr(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+      function ord(n) { return n + (n === 1 ? '<sup>re</sup>' : '<sup>e</sup>'); }
+
+      /* ── Les dates : calendaires, en UTC, sans arithmétique de millisecondes (comme le moteur) ── */
+      function parse(iso) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')), y, mo, d, t;
+        if (!m) return null;
+        y = +m[1]; mo = +m[2]; d = +m[3]; t = new Date(Date.UTC(y, mo - 1, d));
+        return t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d ? { y: y, m: mo, d: d } : null;
+      }
+      function isoOf(t) { var p = function (n) { return (n < 10 ? '0' : '') + n; }; return t.getUTCFullYear() + '-' + p(t.getUTCMonth() + 1) + '-' + p(t.getUTCDate()); }
+      /* Année d’exploitation : années pleines écoulées entre l’agrément et le DÉBUT de l’exercice, plus une (calculerAnneeExploitation). */
+      function annee(agrIso, debutIso) {
+        var a = parse(agrIso), b = parse(debutIso), pleines = b.y - a.y, atteint = b.m > a.m || (b.m === a.m && b.d >= a.d);
+        return Math.max(1, pleines - (atteint ? 0 : 1) + 1);
+      }
+      /* Dernier jour d’un palier qui dure n ans : l’agrément + n ans, moins un jour. */
+      function finPalier(agrIso, n) { var a = parse(agrIso); return isoOf(new Date(Date.UTC(a.y + n, a.m - 1, a.d - 1))); }
+      function palierDe(an) { var r = null; PAL.forEach(function (p) { if (an >= p.de && (p.a === null || an <= p.a)) r = p; }); return r; }
+      function max(a, b) { return a > b ? a : b; }
+
+      /* ── Les dossiers de démonstration : Kpalimé est celui de FE-116 (intact) ; deux dossiers ajoutés aux deux écrans ── */
+      LQ.cas.nouv = { kind: 'REEL', nom: 'Atelier Mawuli Transformation (exemple)', sous: 'Dossier de démonstration · Système normal · droit commun', ca: 48000000, resCompta: 5200000, reint: 0, ded: 0, defic: 0, depot: 'societe', impotN1: 0, cree: 2023 };
+      LQ.cas.echu = { kind: 'REEL', nom: 'Brasserie Sika Lomé (exemple)', sous: 'Dossier de démonstration · Système normal · zone franche', ca: 140000000, resCompta: 12000000, reint: 0, ded: 0, defic: 0, depot: 'societe', impotN1: 0, cree: 2008 };
+      var KEYS = ['nouv', 'zf', 'echu'];
+      var LIB = { nouv: 'Atelier Mawuli (droit commun, agrément à déclarer)', zf: 'Agro-export Kpalimé (zone franche, 4e année)', echu: 'Brasserie Sika Lomé (zone franche, exonération terminée)' };
+      function decisionInit(k) {
+        if (k === 'zf') return { date: '2021-03-15', numero: 'ZF/2021/0042', effet: DEBUT, motif: '', par: 'Kofi Santos', le: '2026-11-20' };
+        if (k === 'echu') return { date: '2012-05-04', numero: 'ZF/2012/0007', effet: DEBUT, motif: '', par: 'Kofi Santos', le: '2026-11-20' };
+        return null;
+      }
+      function init() {
+        var s = { cas: 'nouv', mode: 'normal', decl: {}, hist: {}, form: { date: '', numero: '' }, corr: { date: '', numero: '' }, retrait: '', notice: null, erreur: null, bad: [] };
+        KEYS.forEach(function (k) {
+          var d = decisionInit(k);
+          s.decl[k] = d;
+          s.hist[k] = [{ effet: DEBUT, regime: d ? 'ZONE_FRANCHE' : 'AUCUN', date: d ? d.date : null, numero: d ? d.numero : null, motif: '', par: d ? d.par : 'Kofi Santos', le: d ? d.le : '2026-01-05' }];
+        });
+        return s;
+      }
+      var S = init();
+      function D0() { return LQ.cas[S.cas]; }
+
+      /* ── Ce que le moteur tire d’un agrément ── */
+      function applique(k) {
+        var d = S.decl[k], an, p;
+        if (!d || d.effet > DEBUT) return null;
+        an = annee(d.date, DEBUT); p = palierDe(an);
+        return p ? { an: an, p: p, taux: p.taux } : null;
+      }
+      KEYS.forEach(function (k) {
+        Object.defineProperty(LQ.cas[k], 'zf', { configurable: true, enumerable: true, get: function () { var r = applique(k); return r ? { agrement: S.decl[k].date, annee: r.an } : undefined; } });
+      });
+      function duDC(c) {
+        var base = Math.floor(max(c.resCompta + c.reint - c.ded - c.defic, 0) / REF.is.pas) * REF.is.pas;
+        return max(Math.round(base * REF.is.taux), max(Math.round(c.ca * REF.mfp.taux), REF.mfp.min));
+      }
+      function duAvec(c, taux) {
+        var base = Math.floor(max(c.resCompta + c.reint - c.ded - c.defic, 0) / REF.is.pas) * REF.is.pas;
+        return Math.round(base * taux);
+      }
+      function impotLQ(k) { var st = LQ.etat(), old = st.cas, R; st.cas = k; R = LQ.calc(); st.cas = old; return R; }
+      /* Premier exercice dont le 1er janvier suit la prise d’effet. */
+      function premierExo(effet) { var y = EXO; while ((y + '-01-01') < effet) y++; return y; }
+      function dernierExo0(date) { var y = parse(date).y, last = null; for (; y < parse(date).y + 40; y++) { var p = palierDe(annee(date, y + '-01-01')); if (p && p.taux === PAL[0].taux) last = y; } return last; }
+      function etat(k) {
+        var c = LQ.cas[k], d = S.decl[k], ap = applique(k), R = impotLQ(k), e = { k: k, c: c, d: d, ap: ap, R: R, du: R.du, du0: duDC(c) };
+        e.eco = e.du0 - e.du;
+        if (d) {
+          e.fin = finPalier(d.date, DUREE);
+          e.terminee = e.fin < DEBUT;
+          e.dernier0 = dernierExo0(d.date);
+          e.premier1 = e.dernier0 + 1;
+          e.hors = !ap;
+          e.debutExo = premierExo(d.effet);
+        }
+        return e;
+      }
+      /* Ce que donnerait un agrément qu’on est en train de saisir (aperçu, rien n’est écrit). */
+      function hyp(k, dateIso) {
+        var c = LQ.cas[k], effet = max(dateIso, DEBUT), h = { effet: effet, applique: effet <= DEBUT, du0: duDC(c), premier: premierExo(effet) };
+        h.fin = finPalier(dateIso, DUREE);
+        if (h.applique) { h.an = annee(dateIso, DEBUT); h.p = palierDe(h.an); h.taux = h.p.taux; h.du = duAvec(c, h.taux); } else { h.du = h.du0; h.taux = TAUX_CC; }
+        return h;
+      }
+
+      /* ── Les assertions métier ── */
+      function verifier() {
+        var b = [], ECH = LQ.ref.zf.palier;
+        if (JSON.stringify(PAL) !== JSON.stringify(ECH)) b.push('paliers du paquet (bloc lot7p4dData) ≠ paliers lus par FE-116');
+        if (RD.is.rappel !== REF.zf.rappel || RD.is.rappel !== REF.is.taux) b.push('taux de droit commun incohérent entre les blocs');
+        KEYS.forEach(function (k) {
+          var E = etat(k), d = E.d, a, mois, an2, taux, dueAttendu, mfp;
+          if (!d) {
+            if (E.ap) b.push(k + ' : aucun régime déclaré, mais un taux de palier est appliqué');
+            if (E.du !== E.du0) b.push(k + ' : sans régime, l’impôt de FE-116 (' + E.du + ') ≠ droit commun (' + E.du0 + ')');
+            return;
+          }
+          /* date de fin = début + durée du paquet (calcul indépendant, par les mois) */
+          a = parse(d.date); mois = (a.y + DUREE) * 12 + (a.m - 1);
+          var f = parse(E.fin), fin2 = new Date(Date.UTC(Math.floor(mois / 12), mois % 12, a.d - 1));
+          if (isoOf(fin2) !== E.fin || !f) b.push(k + ' : fin ≠ début + ' + DUREE + ' ans − 1 jour');
+          /* année = années pleines + 1 (calcul indépendant, par les mois) */
+          var b0 = parse(DEBUT); mois = (b0.y * 12 + b0.m - 1) - (a.y * 12 + a.m - 1) - (b0.d < a.d ? 1 : 0);
+          an2 = Math.max(1, Math.floor(mois / 12) + 1);
+          if (E.ap) {
+            if (E.ap.an !== an2) b.push(k + ' : année d’exploitation (' + E.ap.an + ') ≠ années pleines + 1 (' + an2 + ')');
+            if (E.ap.taux !== (an2 <= DUREE ? PAL[0].taux : PAL[1].taux)) b.push(k + ' : le palier en cours ne correspond pas à l’année ' + an2);
+            taux = E.ap.taux;
+            /* un régime échu ne réduit plus l’impôt à zéro */
+            if (an2 > DUREE && !(taux > 0)) b.push(k + ' : exonération échue mais taux nul');
+            /* l’impôt affiché égale celui de FE-116 pour le même dossier */
+            mfp = 0; dueAttendu = max(duAvec(E.c, taux), mfp);
+            if (E.du !== dueAttendu) b.push(k + ' : impôt de FE-116 (' + E.du + ') ≠ impôt recalculé au palier (' + dueAttendu + ')');
+            if (E.R.tauxIs !== taux) b.push(k + ' : taux d’IS de FE-116 (' + E.R.tauxIs + ') ≠ taux du palier (' + taux + ')');
+            if (E.du > E.du0) b.push(k + ' : le régime augmente l’impôt');
+          } else if (E.du !== E.du0) b.push(k + ' : régime pas encore en vigueur, mais l’impôt de FE-116 change');
+        });
+        if (LQ.cas.kossi.zf !== undefined) b.push('kossi : un régime dérogatoire est apparu sur le dossier de référence');
+        if (impotLQ('kossi').du !== -LQ.bilan.RS) b.push('kossi : l’impôt de FE-116 (' + impotLQ('kossi').du + ') ≠ impôt du Bilan (' + (-LQ.bilan.RS) + ')');
+        if (impotLQ('kossi').du !== 160000) b.push('kossi : l’impôt validé (160 000 F) a bougé');
+        return b;
+      }
+
+      /* ── Les morceaux d’écran ── */
+      function cartouche(c) {
+        return '<div class="prj-cart"><span class="prj-cart-n"><b>' + esc(c.nom) + '</b><small>' + esc(c.sous) + '</small></span>' +
+          '<span class="prj-cart-m"><i>Exercice</i><b>' + EXO + '</b><em>du ' + fr(EXO + '-01-01') + ' au ' + fr(EXO + '-12-31') + '</em></span>' +
+          '<span class="prj-cart-m"><i>Unité</i><b>franc CFA (XOF)</b><em>montants en francs</em></span>' +
+          '<span class="prj-cart-m"><i>Édité le</i><b>' + fr(TODAY) + '</b><em>date posée par l’écran<span data-note> · la réponse du serveur n’en porte aucune</span></em></span>' +
+          '<span class="prj-cart-m"><i>Paquet fiscal</i><b>' + esc(RD.paquet) + '</b><em>' + esc(RD.base) + ' + zone franche</em></span></div>';
+      }
+      function entete(titre, sub, c) { return '<div class="dp-head"><div><h3>' + titre + '</h3>' + (sub ? '<p>' + sub + '</p>' : '') + '</div></div>' + cartouche(c); }
+      function bandeau() {
+        var h = '';
+        if (S.notice) h += '<div class="dp-card ok"><p class="dp-sub" style="color:var(--foreground)">' + IC.ok + ' ' + S.notice + '</p></div>';
+        if (S.erreur) h += '<div class="dp-card ko"><p class="dp-sub" style="color:var(--foreground)">' + IC.warn + ' ' + S.erreur + '</p></div>';
+        return h;
+      }
+      function tampon() {
+        return '<div class="dp-card"><div class="rd-tamp" style="display:flex;gap:0.4rem 0.6rem;flex-wrap:wrap;align-items:center;font-size:0.8rem;color:var(--muted-fg)"><span class="dp-pill todo">' + IC.warn + ' Zone franche ' + esc(REF.pays) + ' ' + RD.annee + ' · à valider par un expert</span>' +
+          '<span>Source secondaire<span data-note> · <code>' + esc(RD.paquet) + '</code>, statut <code>' + esc(RD.statut) + '</code></span></span></div>' +
+          '<p class="dp-sub">Les durées et les taux de la zone franche viennent d’une source secondaire, pas du texte de loi : aucun fiscaliste togolais ne les a encore validés. Le paquet fiscal du Togo ' + REF.annee + ' n’est pas non plus validé (FE-116, écart 5).</p></div>';
+      }
+      function tuile(k, v, src, cl) { return '<div' + (cl ? ' class="' + cl + '"' : '') + '>' + k + '<b>' + v + '</b><small>' + src + '</small></div>'; }
+      function suiteBtn(txt) { return '<button class="btn btn-primary dp-lg" type="button" data-rd-act="suite">' + txt + ' ' + IC.arrow + '</button>'; }
+      function ecrire() { return S.mode !== 'sansexo'; }
+
+      /* La frise des paliers : où se trouve l’exercice. */
+      function frise(E) {
+        var an = E.ap ? E.ap.an : null, tot = DUREE + 5, w1 = Math.round(DUREE / tot * 1000) / 10, pos = an === null ? null : Math.min(an - 0.5, tot - 0.5) / tot * 100;
+        return '<div class="rd-frise" role="img" aria-label="Paliers : ' + pct(PAL[0].taux) + ' de la 1re à la ' + DUREE + 'e année, puis ' + pct(PAL[1].taux) + (an ? '. Exercice ' + EXO + ' : ' + an + 'e année.' : '') + '">' +
+          '<div class="rd-fbar"><i class="z" style="width:' + w1 + '%"></i><i class="n" style="width:' + (100 - w1) + '%"></i>' + (pos === null ? '' : '<span class="rd-here' + (pos > 85 ? ' end' : pos < 12 ? ' start' : '') + '" style="left:' + (Math.round(pos * 10) / 10) + '%"><b>Vous êtes ici</b></span>') + '</div>' +
+          '<div class="rd-leg"><span><i class="z"></i><b>' + pct(PAL[0].taux) + '</b> de la 1<sup>re</sup> à la ' + DUREE + '<sup>e</sup> année</span><span><i class="n"></i><b>' + pct(PAL[1].taux) + '</b> dès la ' + ord(PAL[1].de) + ' année</span><span>droit commun : <b>' + pct(TAUX_CC) + '</b></span></div></div>';
+      }
+
+      function tableau(E) {
+        var d = E.d, h = '<div class="rd-tblwrap"><table class="rd-tbl"><caption>Exercice par exercice, du premier au dernier palier</caption><thead><tr><th>Exercice</th><th>Régime</th><th class="rd-n">Année</th><th class="rd-n">Impôt sur les bénéfices</th></tr></thead><tbody>', y, an, p, cur;
+        for (y = EXO - 1; y <= EXO + 8; y++) {
+          cur = y === EXO;
+          if ((y + '-01-01') < d.effet) h += '<tr' + (cur ? ' class="rd-cur"' : ' class="rd-off"') + '><td>' + y + '</td><td>droit commun<small>commencé avant la décision</small></td><td class="rd-n">—</td><td class="rd-n">' + pct(TAUX_CC) + '</td></tr>';
+          else { an = annee(d.date, y + '-01-01'); p = palierDe(an); h += '<tr' + (cur ? ' class="rd-cur"' : '') + '><td>' + y + (cur ? '<small>votre exercice</small>' : '') + '</td><td>zone franche</td><td class="rd-n">' + an + '</td><td class="rd-n">' + pct(p.taux) + '</td></tr>'; }
+        }
+        return h + '</tbody></table></div><p class="dp-sub">Le taux se juge au <b>1<sup>er</sup> jour de l’exercice</b> : un exercice ne change jamais de taux en cours d’année. L’exonération finit le ' + fr(E.fin) + ' : ' + E.dernier0 + ' est le dernier exercice à ' + pct(PAL[0].taux) + ', ' + E.premier1 + ' le premier à ' + pct(PAL[1].taux) + '.</p>';
+      }
+
+      function foldNonVerifie(E) {
+        var li = '<li><b>Le numéro et la date d’agrément sont déclarés, pas vérifiés.</b> Prospera ne peut pas les comparer à ce que l’autorité de la zone franche a délivré : ce sont les vôtres, recopiés tels quels.<span data-note> (<code>numeroAgrement</code>, chaîne libre de 100 signes au plus ; aucun contrôle de format.)</span></li>';
+        li += '<li><b>La durée de l’exonération est une hypothèse : ' + DUREE + ' ans.</b> La source dit « de ' + RD.duree.plage[0] + ' à ' + RD.duree.plage[1] + ' ans selon le secteur » sans publier la table par secteur ; la durée la plus courte est retenue. Si votre secteur donne plus, l’exonération dure plus longtemps. Un fiscaliste doit le confirmer.<span data-note> (<code>' + esc(RD.duree.confirmePar) + '</code>)</span></li>';
+        li += '<li><b>Après l’exonération, ' + pct(PAL[1].taux) + '.</b> La source donne aussi ' + RD.tauxApres.alternatives.map(pct).join(' et ') + ' ailleurs dans son texte : ' + pct(PAL[1].taux) + ' est retenu, comme le texte principal.</li>';
+        li += '<li><b>Les conditions de l’agrément ne sont pas suivies</b> : exporter au moins ' + pct(RD.condition.partProductionExporteeMin) + ' de la production, par exemple. En cas de manquement, l’agrément peut être retiré et les avantages repris rétroactivement. Prospera ne le contrôle pas.<span data-note> (<code>conditionsAgrement</code> : rubrique non consommée.)</span></li>';
+        li += '<li><b>Seuls l’impôt sur les bénéfices et le minimum forfaitaire changent.</b> Le minimum forfaitaire est exonéré tant que le régime est déclaré (<code data-note>' + esc(RD.mfpExo.code) + '</code>). La patente (exonérée ' + RD.taxeProfessionnelleAnnees + ' ans), l’impôt sur les dividendes (' + pct(RD.rvm.taux) + ' au lieu de ' + pct(RD.rvm.rappel) + ') et les droits de douane ne sont calculés nulle part dans Prospera.</li>';
+        li += '<li><b>Les exercices déjà commencés gardent leur régime.</b> Une décision vaut pour les exercices qui <i>commencent</i> à sa date ou après : déclarer un agrément ne refait jamais un exercice passé.</li>';
+        return '<details class="rd-fold"><summary>Ce que Prospera ne peut pas vérifier</summary><div class="rd-in"><ul class="rd-ul">' + li + '</ul></div></details>';
+      }
+      function foldHistorique(k) {
+        var li = S.hist[k].slice().reverse().map(function (x) {
+          return '<li><b>' + fr(x.effet) + '</b> · ' + (x.regime === 'AUCUN' ? 'droit commun' : 'zone franche, agrément n° ' + esc(x.numero) + ' du ' + fr(x.date)) + (x.motif ? ' · <i>' + esc(x.motif) + '</i>' : ' · première décision') + '<small>décidé par ' + esc(x.par) + ' le ' + fr(x.le) + '</small></li>';
+        }).join('');
+        return '<details class="rd-fold"><summary>Voir les décisions déjà prises</summary><div class="rd-in"><ul class="rd-ul rd-hist">' + li + '</ul>' +
+          '<p class="dp-sub">Une décision ne s’efface jamais : corriger, c’est en prendre une nouvelle, et l’ancienne reste lisible.</p>' +
+          '<p class="dp-sub" data-note><code>GET /dossiers/{dossierId}/axes?exerciceId=</code> : <code>effectifs</code> (<code>decision</code>, <code>herite</code>, <code>exercice</code>) et <code>historique</code>, de la plus récente à la plus ancienne. Chaque décision écrit une entrée <code>AXES_DECIDES</code> au journal du dossier, avec <code>regimeDerogatoireAvant</code>, <code>dateAgrementAvant</code> et <code>numeroAgrementAvant</code>.</p></div></details>';
+      }
+
+      /* ── Dossier sans régime : un seul geste, déclarer l’agrément ── */
+      function apercu(k) {
+        var f = S.form, p = parse(f.date), h;
+        if (!f.date) return '<p class="dp-sub">Dès que vous indiquez la date, l’écran montre ce que l’agrément change pour votre impôt ' + EXO + '.</p>';
+        if (!p) return '<p class="dp-sub" style="color:var(--danger)">' + IC.warn + ' Cette date n’existe pas au calendrier. Recopiez-la telle qu’elle est écrite sur l’agrément.</p>';
+        h = hyp(k, f.date);
+        if (!h.applique) return '<div class="rd-note warn">' + IC.warn + '<span><b>Cet agrément date d’après le début de l’exercice ' + EXO + '.</b> Le régime jouera à partir de l’exercice <b>' + h.premier + '</b> : votre impôt ' + EXO + ' ne change pas.<small>Un changement de régime ne vaut que pour les exercices qui commencent à sa date ou après (jamais pour un exercice déjà commencé).</small></span></div>';
+        return '<div class="rd-note ok">' + IC.ok + '<span><b>Avec cet agrément, ' + EXO + ' serait votre ' + ord(h.an) + ' année d’exploitation : ' + pct(h.taux) + ' d’impôt sur les bénéfices.</b> Votre impôt ' + EXO + ' passerait de <b>' + F(h.du0) + '</b> à <b>' + F(h.du) + '</b>.' +
+          '<small>' + (h.taux === 0 ? 'Exonération jusqu’au ' + fr(h.fin) + ' (' + DUREE + ' ans, hypothèse du paquet).' : 'L’exonération de ' + DUREE + ' ans est terminée depuis le ' + fr(h.fin) + ' : le taux suivant s’applique.') + ' Effet dès le ' + fr(h.effet) + ', début de l’exercice.</small></span></div>';
+      }
+      function formOk() { var f = S.form; return !!parse(f.date) && f.numero.trim().length > 0 && f.numero.trim().length <= 100; }
+      function carteDeclarer(E) {
+        var c = E.c, h = '';
+        h += '<div class="dp-card"><p class="dp-big">' + esc(c.nom.replace(' (exemple)', '')) + ' est au droit commun : aucun régime particulier n’est déclaré.</p>' +
+          '<p class="dp-sub" style="color:var(--foreground)">Le Togo propose un régime : la <b>zone franche</b> (' + pct(PAL[0].taux) + ' d’impôt sur les bénéfices pendant ' + DUREE + ' ans, puis ' + pct(PAL[1].taux) + '). Si ce dossier a un agrément, déclarez-le : le reste se calcule.</p>' +
+          '<div class="rd-stat trois">' + tuile('Impôt ' + EXO + ' aujourd’hui', F(E.du), 'lu dans « Impôt à payer » · droit commun à ' + pct(TAUX_CC)) + tuile('Régime déclaré', 'aucun', 'décision en vigueur depuis le ' + fr(DEBUT)) + tuile('Régime proposé', 'zone franche', 'seul régime servi pour ' + esc(REF.pays)) + '</div></div>';
+        h += '<div class="dp-card"><p class="dp-big">Ce dossier a un agrément de zone franche ?</p>' +
+          '<div class="rd-form"><div class="rd-f"><label for="rd-date">Date de l’agrément</label><input id="rd-date" type="date" data-rd-date value="' + esc(S.form.date) + '"' + (ecrire() ? '' : ' disabled') + '><small>Écrite sur l’agrément.</small></div>' +
+          '<div class="rd-f"><label for="rd-num">Numéro de l’agrément</label><input id="rd-num" type="text" data-rd-num maxlength="100" placeholder="ZF/2023/0000" value="' + esc(S.form.numero) + '" autocomplete="off"' + (ecrire() ? '' : ' disabled') + '><small>Recopié tel quel, non vérifié.</small></div></div>' +
+          '<div data-rd-prev>' + apercu(E.k) + '</div>' +
+          (ecrire() ? '' : '<div class="rd-note warn">' + IC.warn + '<span><b>Aucun exercice n’est ouvert sur ce dossier.</b> Ouvrez l’exercice ' + EXO + ' d’abord : une décision a besoin d’un exercice pour prendre effet.</span></div>') +
+          '<div class="rd-act"><button class="btn btn-primary dp-lg" type="button" data-rd-act="declarer"' + (formOk() && ecrire() ? '' : ' disabled') + '>Déclarer la zone franche ' + IC.arrow + '</button><span class="hint">Effet au ' + fr(DEBUT) + ', début de l’exercice ouvert. Le motif est écrit pour vous.</span></div>' +
+          '<p class="dp-sub" data-note><code>POST /dossiers/{dossierId}/axes</code> : <code>systemeComptable</code> et <code>regimeFiscal</code> (le couple en vigueur, recopié : une décision porte toujours un couple complet), <code>regimeDerogatoire: ZONE_FRANCHE</code>, <code>dateAgrement</code> (AAAA-MM-JJ) et <code>numeroAgrement</code> (exigés avec un régime, interdits sans), <code>motif</code> (exigé dès que le couple change : <code>MOTIF_AXES_REQUIS</code>), <code>effetADater</code> (par défaut le début de l’exercice ouvert).</p></div>';
+        h += foldNonVerifie(E) + foldHistorique(E.k);
+        return h;
+      }
+
+      /* ── Dossier avec régime : tout est relu, un seul geste (continuer) ── */
+      function carteRegime(E) {
+        var d = E.d, ap = E.ap, c = E.c, titre, why, tuiles, h = '';
+        if (!ap) { titre = 'Le régime est déclaré, mais il ne joue pas encore : il commence à l’exercice ' + E.debutExo + '.'; why = 'L’agrément date du ' + fr(d.date) + ', après le début de l’exercice ' + EXO + '. Votre impôt ' + EXO + ' reste au droit commun.'; }
+        else if (ap.taux === 0) { titre = 'Ce dossier est en zone franche : ' + pct(0) + ' d’impôt sur les bénéfices en ' + EXO + '.'; why = 'Vous êtes dans la ' + ord(ap.an) + ' année d’exploitation sur ' + DUREE + ' d’exonération. Le minimum forfaitaire est exonéré aussi.'; }
+        else { titre = 'L’exonération de ' + DUREE + ' ans est terminée : l’impôt sur les bénéfices est de ' + pct(ap.taux) + ' en ' + EXO + '.'; why = 'Vous êtes dans la ' + ord(ap.an) + ' année d’exploitation. Le taux suivant du régime (' + pct(ap.taux) + ') reste sous le droit commun (' + pct(TAUX_CC) + '). Le minimum forfaitaire reste exonéré.'; }
+        h += '<div class="dp-card' + (ap && ap.taux === 0 ? ' ok' : '') + '"><p class="dp-big">' + titre + '</p><p class="dp-sub" style="color:var(--foreground)">' + why + '</p>' +
+          '<p class="dp-sub"><span class="dp-pill">' + IC.info + ' Régime déclaré</span> Agrément n° <b>' + esc(d.numero) + '</b> du <b>' + fr(d.date) + '</b>, déclaré par le cabinet : Prospera ne le vérifie pas.</p>';
+        tuiles = '<div class="rd-stat">' + tuile('Début de l’avantage', fr(d.date), 'date de l’agrément, déclarée') +
+          tuile('Fin de l’exonération', fr(E.fin), E.terminee ? 'terminée · ' + DUREE + ' ans après l’agrément' : 'agrément + ' + DUREE + ' ans (durée du paquet, à confirmer)') +
+          tuile('Année en cours', ap ? ord(ap.an) + ' année' : 'pas encore', 'au 1<sup>er</sup> janvier ' + EXO + ', début de l’exercice') +
+          tuile('Taux d’impôt appliqué', ap ? pct(ap.taux) : pct(TAUX_CC), ap ? 'palier de la ' + ord(ap.p.de) + (ap.p.a === null ? ' année et au-delà' : ' à la ' + ord(ap.p.a) + ' année') + ' · droit commun ' + pct(TAUX_CC) : 'droit commun') + '</div>';
+        h += tuiles + (ap ? frise(E) : '') + '</div>';
+        h += '<div class="dp-card"><p class="dp-big">Ce que le régime change pour votre impôt ' + EXO + '</p>' +
+          '<div class="rd-stat trois">' + tuile('Sans le régime', F(E.du0), 'droit commun, ' + pct(TAUX_CC) + ' · calculé comme dans « Impôt à payer »') +
+          tuile('Avec le régime', F(E.du), 'le montant de « Impôt à payer »', 'net') + tuile('Vous économisez', F(E.eco), E.eco > 0 ? 'sur l’exercice ' + EXO : 'aucun effet cette année') + '</div>' +
+          '<div class="rd-act">' + suiteBtn('Tout est juste : revoir l’impôt à payer') + '<span class="hint">Rien n’est modifié en continuant.</span></div></div>';
+        h += '<details class="rd-fold"><summary>Voir exercice par exercice</summary><div class="rd-in">' + tableau(E) + '</div></details>';
+        h += foldCorriger(E) + foldHistorique(E.k) + foldNonVerifie(E);
+        return h;
+      }
+      function foldCorriger(E) {
+        var d = E.d, corrOk = !!parse(S.corr.date) && S.corr.numero.trim().length > 0 && (S.corr.date !== d.date || S.corr.numero.trim() !== d.numero);
+        var retr = ['L’agrément a été retiré ou n’est plus valable', 'Le régime avait été déclaré par erreur', 'Autre raison'];
+        return '<details class="rd-fold"><summary>Corriger l’agrément ou retirer le régime</summary><div class="rd-in">' +
+          '<p class="dp-sub">Une erreur de date ou de numéro ? Corrigez-la : l’écran refait les calculs. Le motif est écrit pour vous.</p>' +
+          '<div class="rd-form"><div class="rd-f"><label for="rd-cdate">Date de l’agrément</label><input id="rd-cdate" type="date" data-rd-cdate value="' + esc(S.corr.date || d.date) + '"' + (ecrire() ? '' : ' disabled') + '></div>' +
+          '<div class="rd-f"><label for="rd-cnum">Numéro de l’agrément</label><input id="rd-cnum" type="text" data-rd-cnum maxlength="100" value="' + esc(S.corr.numero || d.numero) + '"' + (ecrire() ? '' : ' disabled') + '></div></div>' +
+          '<div class="rd-act"><button class="btn btn-ghost" type="button" data-rd-act="corriger"' + (corrOk && ecrire() ? '' : ' disabled') + '>Enregistrer la correction</button></div>' +
+          '<hr style="border:0;border-top:1px solid var(--border);width:100%;margin:0.2rem 0">' +
+          '<p class="dp-sub"><b>Le régime ne s’applique plus ?</b> Dites pourquoi : c’est la seule chose que Prospera ne peut pas deviner.</p>' +
+          '<div class="rd-radios" role="radiogroup" aria-label="Pourquoi retirer le régime">' + retr.map(function (t, i) { return '<label><input type="radio" name="rd-retrait" data-rd-retrait value="' + i + '"' + (S.retrait === String(i) ? ' checked' : '') + (ecrire() ? '' : ' disabled') + '> ' + t + '</label>'; }).join('') + '</div>' +
+          '<div class="rd-act"><button class="btn btn-ghost" type="button" data-rd-act="retirer"' + (S.retrait !== '' && ecrire() ? '' : ' disabled') + '>Retirer la zone franche</button><span class="hint">Le dossier repasse au droit commun dès le ' + fr(DEBUT) + '.</span></div>' +
+          '<p class="dp-sub" data-note>Même route : <code>POST …/axes</code> avec <code>regimeDerogatoire: AUCUN</code> (sans <code>dateAgrement</code> ni <code>numeroAgrement</code>, qui sont alors interdits) et un <code>motif</code>. Taire le régime dans une décision alors qu’un régime est en vigueur est refusé (<code>REGIME_DEROGATOIRE_REQUIS</code>) : l’écran le répète toujours.</p></div></details>';
+      }
+
+      function vueNormale() {
+        var E = etat(S.cas), h = entete('Le régime fiscal particulier du dossier', 'Rien à calculer : vous donnez l’agrément, Prospera en tire les dates, le taux et l’effet sur votre impôt.', E.c) + bandeau();
+        h += E.d ? carteRegime(E) : carteDeclarer(E);
+        return h + tampon();
+      }
+      function vueMessage(titre, sous, ko) {
+        return entete('Le régime fiscal particulier du dossier', '', D0()) + '<div class="dp-card' + (ko ? ' ko' : '') + '"><p class="dp-big">' + titre + '</p>' + (sous ? '<p class="dp-sub">' + sous + '</p>' : '') + '</div>';
+      }
+      function banc() {
+        var o = function (v, l, cur) { return '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + l + '</option>'; };
+        return '<div class="dp-rig"><label><b>Dossier de démonstration</b> <select data-rd-rig="cas">' + KEYS.map(function (k) { return o(k, LIB[k], S.cas); }).join('') + '</select></label>' +
+          '<span class="dp-rig" data-note style="margin:0"><b>Banc d’essai (FE-118).</b> <label>Vue <select data-rd-rig="mode">' + o('normal', 'Écran normal', S.mode) + o('chargement', 'Chargement', S.mode) + o('indispo', 'Service indisponible', S.mode) + o('acces', 'Dossier hors de votre portée (404)', S.mode) +
+          o('horspays', 'Pays sans régime servi (409)', S.mode) + o('sansexo', 'Aucun exercice ouvert', S.mode) + o('conflit', 'Décision plus récente existante', S.mode) + '</select></label> ' +
+          '<button class="dp-link" type="button" data-rd-act="reset">Remettre l’écran de départ</button></span></div>';
+      }
+      function vue() {
+        var m = S.mode, d = D0(), h;
+        if (m === 'chargement') h = entete('Le régime fiscal particulier du dossier', '', d) + '<div class="dp-card"><p class="dp-big"><span class="dp-spin"></span> Lecture du régime du dossier…</p></div>';
+        else if (m === 'indispo') h = vueMessage('Le service ne répond pas.', 'Rien n’a été perdu : réessayez dans un instant.', true) + '<div class="dp-card"><div class="rd-act"><button class="btn btn-primary" type="button" data-rd-act="retry">Réessayer</button></div></div>';
+        else if (m === 'acces') h = vueMessage(IC.lock + ' Ce dossier n’existe pas ou n’est pas dans votre portefeuille.', 'Demandez l’accès à l’administrateur du cabinet.', false);
+        else if (m === 'horspays') h = vueMessage('Aucun régime particulier n’est prévu pour ce pays.', 'Le dossier reste au droit commun. Si un régime existe sur place, il n’est pas encore pris en charge par Prospera : rien à déclarer ici.<span data-note> <code>409 REGIME_DEROGATOIRE_NON_SERVI</code> : aucun paquet fiscal dérogatoire n’est packagé pour (pays du dossier, régime).</span>', false) + '<div class="dp-card"><div class="rd-act">' + suiteBtn('Revoir l’impôt à payer') + '</div></div>';
+        else h = vueNormale();
+        return h + banc();
+      }
+      function rendre() {
+        var y = window.scrollY;
+        root.innerHTML = vue();
+        S.bad = verifier();
+        if (S.bad.length && window.console) console.error('FE-118 · assertions :', S.bad);
+        window.scrollTo(0, y);
+      }
+      window.__lot7p4d = { etat: function () { return S; }, calc: function () { return etat(S.cas); }, verifier: verifier, hyp: hyp, annee: annee, finPalier: finPalier, rejouer: function () { S = init(); rendre(); } };
+
+      /* ── Les gestes ── */
+      function fis(sec) { var t = document.querySelector('.fis-t[data-fis-tab="' + sec + '"]'); if (t) t.click(); }
+      function aller(tab) { var t = document.querySelector('.atl-tab[data-atl-tab="' + tab + '"]'); if (t) t.click(); }
+      function majLq(cas) {
+        var sel = document.querySelector('[data-lq-rig="cas"]'), st = LQ.etat();
+        if (!sel) return;
+        if (cas) { sel.value = cas; st.mode = 'normal'; }
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      function decider(k, regime, date, numero, motif) {
+        var effet = regime === 'AUCUN' ? DEBUT : max(date, DEBUT);
+        S.hist[k].push({ effet: effet, regime: regime, date: regime === 'AUCUN' ? null : date, numero: regime === 'AUCUN' ? null : numero, motif: motif, par: 'Vous', le: TODAY });
+        S.decl[k] = regime === 'AUCUN' ? null : { date: date, numero: numero, effet: effet, motif: motif, par: 'Vous', le: TODAY };
+      }
+      function refus() {
+        if (S.mode === 'conflit') { S.erreur = 'Une décision plus récente existe déjà pour ce dossier : celle-ci ne peut plus s’insérer. Rechargez l’écran pour la voir.'; return true; }
+        if (S.mode === 'sansexo') { S.erreur = 'Ce dossier n’a aucun exercice ouvert : ouvrez l’exercice ' + EXO + ' avant de décider un régime.'; return true; }
+        return false;
+      }
+      function majApercu() {
+        var p = root.querySelector('[data-rd-prev]'), b = root.querySelector('[data-rd-act="declarer"]');
+        if (p) p.innerHTML = apercu(S.cas);
+        if (b) b.disabled = !(formOk() && ecrire());
+      }
+      function majCorr() {
+        var b = root.querySelector('[data-rd-act="corriger"]'), d = S.decl[S.cas];
+        if (b && d) b.disabled = !(parse(S.corr.date) && S.corr.numero.trim().length > 0 && (S.corr.date !== d.date || S.corr.numero.trim() !== d.numero) && ecrire());
+      }
+      root.addEventListener('click', function (ev) {
+        var t = ev.target.closest ? ev.target.closest('button') : null, k = S.cas, num, date, h;
+        if (!t || !root.contains(t) || t.disabled) return;
+        switch (t.dataset.rdAct) {
+          case 'suite': S.mode = 'normal'; aller('fiscal'); fis('impot'); return majLq(k);
+          case 'retry': S.mode = 'normal'; return rendre();
+          case 'reset': S = init(); rendre(); return majLq('kossi');
+          case 'declarer':
+            S.notice = null; S.erreur = null;
+            if (refus()) return rendre();
+            num = S.form.numero.trim(); date = S.form.date;
+            h = hyp(k, date);
+            decider(k, 'ZONE_FRANCHE', date, num, 'Zone franche : agrément n° ' + num + ' du ' + fr(date) + '.');
+            S.notice = '<b>Zone franche déclarée</b> : agrément n° ' + esc(num) + ' du ' + fr(date) + (h.applique ? '. Votre impôt ' + EXO + ' passe de ' + F(h.du0) + ' à ' + F(h.du) + '.' : '. Elle jouera à partir de l’exercice ' + h.premier + '.');
+            S.form = { date: '', numero: '' }; S.corr = { date: '', numero: '' };
+            rendre(); majLq(k); return notify('success', 'Zone franche déclarée', h.applique ? 'Impôt ' + EXO + ' : ' + F(h.du) + '.' : 'À partir de l’exercice ' + h.premier + '.');
+          case 'corriger':
+            S.notice = null; S.erreur = null;
+            if (refus()) return rendre();
+            num = S.corr.numero.trim(); date = S.corr.date;
+            decider(k, 'ZONE_FRANCHE', date, num, 'Correction de l’agrément : n° ' + num + ' du ' + fr(date) + '.');
+            S.notice = '<b>Correction enregistrée</b> : agrément n° ' + esc(num) + ' du ' + fr(date) + '. Les dates, le palier et l’impôt sont refaits.';
+            S.corr = { date: '', numero: '' };
+            rendre(); majLq(k); return notify('success', 'Agrément corrigé', 'Les calculs sont refaits.');
+          case 'retirer':
+            S.notice = null; S.erreur = null;
+            if (refus()) return rendre();
+            decider(k, 'AUCUN', null, null, ['L’agrément a été retiré ou n’est plus valable', 'Le régime avait été déclaré par erreur', 'Autre raison'][+S.retrait]);
+            S.notice = '<b>Zone franche retirée</b> : le dossier repasse au droit commun dès le ' + fr(DEBUT) + '. L’ancienne décision reste lisible dans l’historique.';
+            S.retrait = ''; S.corr = { date: '', numero: '' };
+            rendre(); majLq(k); return notify('success', 'Régime retiré', 'Le dossier est au droit commun.');
+        }
+      });
+      root.addEventListener('input', function (ev) {
+        var t = ev.target;
+        if (t.matches('[data-rd-date]')) { S.form.date = t.value; return majApercu(); }
+        if (t.matches('[data-rd-num]')) { S.form.numero = t.value; return majApercu(); }
+        if (t.matches('[data-rd-cdate]')) { S.corr.date = t.value; return majCorr(); }
+        if (t.matches('[data-rd-cnum]')) { S.corr.numero = t.value; return majCorr(); }
+      });
+      root.addEventListener('change', function (ev) {
+        var t = ev.target, k = t.dataset && t.dataset.rdRig;
+        if (t.matches && t.matches('[data-rd-retrait]')) { S.retrait = t.value; var b = root.querySelector('[data-rd-act="retirer"]'); if (b) b.disabled = !ecrire(); return; }
+        if (!k) return;
+        S.notice = null; S.erreur = null;
+        if (k === 'cas') { S.cas = t.value; S.form = { date: '', numero: '' }; S.corr = { date: '', numero: '' }; S.retrait = ''; return rendre(); }
+        if (k === 'mode') { S.mode = t.value; return rendre(); }
+      });
+      var tab = document.querySelector('.fis-t[data-fis-tab="regime"]');
+      if (tab) tab.addEventListener('click', function () { var c = LQ.etat().cas; if (KEYS.indexOf(c) >= 0) S.cas = c; rendre(); });
       var tabImpot = document.querySelector('.fis-t[data-fis-tab="impot"]');
       if (tabImpot) tabImpot.addEventListener('click', function () { majLq(); });
       rendre();
