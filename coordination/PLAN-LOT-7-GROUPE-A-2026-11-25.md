@@ -31,8 +31,14 @@
 | 3 | **AP-56** | mettre une organisation en service (naissance, répétition, mise en service, sorties de l'essai) | 1113 ✅ | ✅ validée (25/11, #35) | avant le 15/01 |
 | 4 | **AP-55** | installer l'offre en un clic, reprendre un plan inachevé, l'état publié ; l'octroi par `PUT` retiré | 1080 ✅ | ✅ validée (#34) | février |
 | 5 | **AP-59** | le métier de l'organisation, lu, filtré, changé en un geste | 1114 ✅ | ✅ validée (#34) | février |
-| 6 | **PRA-10** | le module d'écran `reseau` | coque | ⏳ à faire | S6 |
+| 6 | ~~**PRA-10**~~ | le module d'écran `reseau` | coque | **sortie du lot 7 (29/11)** | — |
 | 7 | **PRA-11** | l'Integration Gate de la coque sur le vrai moteur | coque | — | **≤ 18/12** |
+
+> **Décision de l'utilisateur (29/11)** : « non, le module réseau, non pour le moment : il n'est pas lié à l'application
+> prospera-expert-comptable ». PRA-10 (module `reseau`, distributeur) sort du lot 7 de A ; sa maquette n'est pas faite.
+> Le lot 7 de A reste centré sur le cabinet. **PRA-11** dépendait de PRA-10 : son gate se jouera sur la coque seule
+> (registre, menu, garde, écrans d'état, tuile), sans module métier, ou attendra qu'un module y soit ; à trancher à
+> l'ouverture de PRA-11.
 | 8 | **FE-150** | les suggestions « Repris de vos choix » dans les cahiers | 1098, 1099 ✅ | ✅ validée (#762) | février |
 | 9 | **FE-038** | l'export PDF / Excel de la liasse | ✅ | ✅ validée (25/11) | février |
 | 10 → 12 | **FE-081, FE-096, FE-095** | le dépôt et son accusé, le classeur e-DSF, le rejet | ✅ | ✅ validée (25/11) | février |
