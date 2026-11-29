@@ -928,6 +928,17 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - → D (29/11, FE-143, `notification-service`) — **ouverte, non bloquante** : les rappels par e-mail d'un original sorti et rendu
   en retard ne partent pas (le fait n'est pas consommé) ; à couvrir par STORY-1166 du lot 8 (cloche et e-mail des faits `ged.*`)
   si le fait du retard en fait partie. L'écran dit « bientôt », sans rien promettre. Détail dans `frontend-stories/FE-143.md` (écart 4).
+- → B (29/11, FE-151, `document-service`, mémoire de classement, STORY-1100) — **ouverte ; points 2 et 3 à corriger avant le code**
+  (maquette validée le 29/11) : (1) l'indexation ne garde pas l'origine du classement : ajouter un `indexation.source` facultatif
+  (`MEMOIRE_FONDS`, `MEMOIRE_CABINET`, `LECTURE`, `SAISIE`) avec le `memoireId` ; (2) ⚠️ **fuite** : une suggestion `MEMOIRE_CABINET`
+  et la liste du cabinet rendent `boiteId` et `cote` de la boîte d'un AUTRE client — ne pas les rendre pour l'étage `CABINET` ;
+  (3) ⚠️ **fuite** : un bulletin de paie fait retenir le tiers (« Employé n° 1 ») et la liste du fonds, lisible avec
+  `ged:piece:consulter`, le rend à tout membre — ne pas retenir le tiers d'une nature sensible, ou filtrer par `ged:sensible:consulter`.
+  L'écran masque 2 et 3, mais la donnée part quand même au navigateur. Détail dans `frontend-stories/FE-151.md` (écarts 1 à 3).
+- → C (29/11, FE-151, comptabilité, avec B) — **ouverte, non bloquante** : (1) la copie d'une facture comptabilisée ne porte que
+  `origine.id` et `origine.empreinte`, pas l'exercice : confirmer que `GET /dossiers/{d}/pieces/{empreinte}/ecritures` suffit pour
+  « Voir l'écriture », sinon ajouter `exerciceId` à `origine` ; (2) les factures qui attendent l'ouverture d'un fonds
+  (`ged_factures_a_ranger`) n'ont pas de route de lecture (porteur B). Détail dans `frontend-stories/FE-151.md` (écart 4).
 - ✅ (fait le 29/11 : 4 crédits = 12 000 000, 3 débits = 4 500 000, « Reste à pointer » 7, « Restent en écart » et « au total » 13 ; équation et dates inchangées ; `window.__lot7corr.verifier()` vide) À A, avec l'alignement des impôts de FE-116 (lot séparé) : rendre cohérent l'écran de rapprochement de démo (FE-049) —
   l'équation donne 12 000 000 de crédits et 4 500 000 de débits non rapprochés, « Les écarts de mars » n'en chiffre que
   5 200 000 et 1 355 000, « Reste à pointer » dit 7 lignes — et noter que la démo du rapprochement est en 2026, la liasse en 2025.
