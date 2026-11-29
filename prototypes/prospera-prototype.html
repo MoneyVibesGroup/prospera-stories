@@ -5123,6 +5123,179 @@
     [data-cai-root] .cai-tr { grid-template-columns: 1fr; }
     [data-cai-root] .cai-cb { grid-template-columns: minmax(0, 1fr) 4rem 4.5rem; }
   }
+  [data-ano-root] { display: flex; flex-direction: column; gap: 0.9rem; }
+  [data-ano-root] .ano-head { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+  [data-ano-root] .ano-head h3 { margin: 0; font-size: 1.1rem; }
+  [data-ano-root] .ano-head p { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-ano-root] .ano-who { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-ano-root] .ano-pill { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; border: 1px solid transparent; white-space: nowrap; }
+  [data-ano-root] .ano-pill.ok { background: var(--success-soft); color: var(--success); }
+  [data-ano-root] .ano-pill.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-ano-root] .ano-pill.bad { background: var(--danger-soft); color: var(--danger); }
+  [data-ano-root] .ano-pill.mute { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
+  [data-ano-root] .ano-pill.info { background: rgb(37 99 235 / 0.12); color: #2563eb; }
+  [data-ano-root] .ano-chip { font: inherit; font-size: 0.8rem; min-height: 2rem; padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-ano-root] .ano-chip[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-ano-root] .ano-hero { display: flex; gap: 0.7rem 1.2rem; flex-wrap: wrap; align-items: center; justify-content: space-between; border: 1px solid var(--border-strong); border-radius: 0.8rem; padding: 0.9rem 1rem; background: var(--card); }
+  [data-ano-root] .ano-hero b { font-size: 1.05rem; display: block; }
+  [data-ano-root] .ano-hero span.sub { font-size: 0.82rem; color: var(--muted-fg); display: block; margin-top: 0.15rem; max-width: 40rem; }
+  [data-ano-root] .ano-hero.ok { background: var(--success-soft); border-color: transparent; }
+  [data-ano-root] .ano-acts { display: flex; gap: 0.4rem 0.6rem; flex-wrap: wrap; align-items: center; }
+  [data-ano-root] .ano-h { margin: 0.2rem 0 0; font-size: 0.95rem; }
+  [data-ano-root] .ano-lien { font: inherit; font-size: 0.8rem; background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; text-align: left; }
+  [data-ano-root] .ano-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-ano-root] details.ano-det { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); }
+  [data-ano-root] details.ano-det > summary { cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem; color: var(--muted-fg); list-style: none; }
+  [data-ano-root] details.ano-det > summary::-webkit-details-marker { display: none; }
+  [data-ano-root] details.ano-det > summary::before { content: "▸ "; }
+  [data-ano-root] details.ano-det[open] > summary::before { content: "▾ "; }
+  [data-ano-root] details.ano-det.in { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+  [data-ano-root] .ano-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; table-layout: fixed; }
+  [data-ano-root] .ano-tbl th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); text-align: left; padding: 0.3rem 0.85rem; }
+  [data-ano-root] .ano-tbl td { padding: 0.4rem 0.85rem; border-top: 1px solid var(--border); vertical-align: middle; overflow-wrap: anywhere; }
+  [data-ano-root] .ano-tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 6.8rem; }
+  [data-ano-root] .ano-tbl tr.neg td { background: var(--danger-soft); }
+  [data-ano-root] .ano-tbl tr.tot td { font-weight: 800; background: var(--hover-surface); }
+  [data-ano-root] .ano-note { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.45; }
+  [data-ano-root] .ano-note.warn { background: var(--warning-soft); border-color: transparent; }
+  [data-ano-root] .ano-note.bad { background: var(--danger-soft); border-color: transparent; }
+  [data-ano-root] .ano-hero.bad { background: var(--danger-soft); border-color: var(--danger); }
+  [data-ano-root] .ano-empty { padding: 1.3rem 1rem; text-align: center; color: var(--muted-fg); border: 1px dashed var(--border-strong); border-radius: 0.7rem; }
+  [data-ano-root] .ano-form { border: 1px solid var(--border-strong); border-radius: 0.7rem; background: var(--card); padding: 0.75rem 0.85rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  [data-ano-root] .ano-form .row { display: flex; gap: 0.5rem 0.8rem; flex-wrap: wrap; align-items: flex-end; }
+  [data-ano-root] .ano-form label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.76rem; color: var(--muted-fg); }
+  [data-ano-root] .ano-ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  [data-ano-root] .ano-et { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: start; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.6rem 0.85rem; }
+  [data-ano-root] .ano-et.a_faire { border-color: var(--warning); }
+  [data-ano-root] .ano-et.fait { background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); }
+  [data-ano-root] .ano-et.sans_objet { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); color: var(--muted-fg); }
+  [data-ano-root] .ano-et.ouv { box-shadow: 0 0 0 1px var(--primary) inset; }
+  [data-ano-root] .ano-n { width: 1.7rem; height: 1.7rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.82rem; background: var(--hover-surface); border: 1px solid var(--border); }
+  [data-ano-root] .ano-et .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-ano-root] .ano-et small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; line-height: 1.4; }
+  [data-ano-root] .ano-et-r { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+  [data-ano-root] .ano-et-r .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-ano-root] .ano-pre { display: flex; gap: 0.3rem 1rem; flex-wrap: wrap; align-items: baseline; font-size: 0.8rem; color: var(--muted-fg); }
+  [data-ano-root] .ano-pre b { color: var(--foreground); }
+  [data-ano-root] .ano-pre em { font-style: normal; }
+  [data-ano-root] .ano-pan { border-top: 2px solid var(--border-strong); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-ano-root] .ano-pan-h h4 { margin: 0; font-size: 1rem; }
+  [data-ano-root] .ano-pan-h p { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-ano-root] .ano-tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-ano-root] .ano-tr > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.45rem 0.6rem; display: flex; flex-direction: column; gap: 0.05rem; }
+  [data-ano-root] .ano-tr small { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-ano-root] .ano-tr b { font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+  [data-ano-root] .ano-tr span { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-ano-root] .ano-bar { padding: 0 0.85rem 0.8rem; }
+  [data-ano-root] .ano-bar-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-ano-root] .ano-bar-g label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.74rem; color: var(--muted-fg); }
+  [data-ano-root] .ano-bar-g input { width: 4.5rem; }
+  [data-ano-root] .ano-bar input, [data-ano-root] .ano-form textarea { font: inherit; font-size: 0.82rem; min-height: 2rem; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-ano-root] .ano-card { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); overflow: hidden; }
+  [data-ano-root] .ano-card.att { border-color: var(--warning); }
+  [data-ano-root] .ano-card.passee { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); }
+  [data-ano-root] .ano-card .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; padding: 0.65rem 0.85rem; align-items: start; }
+  [data-ano-root] .ano-card .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-ano-root] .ano-card small { display: block; font-size: 0.78rem; color: var(--muted-fg); font-weight: 400; margin-top: 0.15rem; line-height: 1.4; }
+  [data-ano-root] .ano-card .foot { display: flex; gap: 0.4rem 0.7rem; flex-wrap: wrap; align-items: center; padding: 0.3rem 0.85rem 0.6rem; }
+  [data-ano-root] .ano-m { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
+  [data-ano-root] .ano-m small { font-weight: 400; }
+  [data-ano-root] .ano-m.up { color: #7c5300; }
+  [data-ano-root] .ano-m.dn { color: var(--success); }
+  [data-ano-root] .ano-pr { padding: 0 0.85rem 0.5rem; font-size: 0.8rem; line-height: 1.5; }
+  [data-ano-root] .ano-cond { display: flex; gap: 0.3rem 1rem; flex-wrap: wrap; padding: 0 0.85rem 0.4rem; font-size: 0.8rem; }
+  [data-ano-root] .ano-cond label { display: inline-flex; gap: 0.35rem; align-items: center; }
+  [data-ano-root] .ano-cond input { width: 1.1rem; height: 1.1rem; }
+  [data-ano-root] .ano-dec { display: flex; gap: 0.4rem 0.7rem; flex-wrap: wrap; align-items: center; padding: 0 0.85rem 0.5rem; }
+  [data-ano-root] .ano-dec small { margin: 0; }
+  [data-ano-root] .ano-card .ano-form { margin: 0 0.85rem 0.7rem; }
+  [data-ano-root] .ano-tbl .cpt { font-weight: 700; font-variant-numeric: tabular-nums; }
+  [data-ano-root] .ano-chip:focus-visible, [data-ano-root] .ano-lien:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  [data-ano-root] .ano-form select, [data-ano-root] .ano-form input[type="text"], [data-ano-root] .ano-form input[type="number"] { font: inherit; font-size: 0.82rem; min-height: 2rem; max-width: 100%; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-ano-root] .ano-lien:disabled { color: var(--muted-fg); cursor: not-allowed; }
+  @media (max-width: 640px) {
+    [data-ano-root] .ano-et { grid-template-columns: 2rem minmax(0, 1fr); }
+    [data-ano-root] .ano-et-r { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; }
+    [data-ano-root] .ano-et-r .acts { justify-content: flex-start; }
+    [data-ano-root] .ano-tr, [data-ano-root] .ano-bar-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-ano-root] .ano-card .top { grid-template-columns: 1fr; }
+    [data-ano-root] .ano-m { text-align: left; }
+    [data-ano-root] .ano-tbl .n { width: 5rem; }
+    [data-ano-root] .ano-tbl th, [data-ano-root] .ano-tbl td { padding-left: 0.5rem; padding-right: 0.5rem; }
+  }
+  [data-ano-root] b > svg, [data-ano-root] small > svg { display: inline-block; vertical-align: -3px; margin-right: 0.25rem; }
+  [data-ano-root] .ano-card.bad { border-color: var(--danger); }
+  [data-ano-root] .ano-card.ferme { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); color: var(--muted-fg); }
+  [data-ano-root] .ano-card .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-ano-root] .ano-card .foot small { flex: 1; min-width: 12rem; margin: 0; }
+  [data-ano-root] .ano-card .top > div:first-child small { margin-top: 0.2rem; }
+  [data-ano-root] .ano-gros { display: block; font-size: 1.15rem; color: var(--foreground); font-variant-numeric: tabular-nums; }
+  [data-ano-root] .ano-sc { overflow-x: auto; }
+  [data-ano-root] .ano-tbl td small { display: block; font-size: 0.7rem; color: var(--muted-fg); }
+  [data-ano-root] .ano-tbl tr.att td { color: var(--muted-fg); font-style: italic; }
+  [data-ano-root] .ano-tbl tr.mute td { color: var(--muted-fg); }
+  [data-ano-root] .ano-tbl.ano-journal-t { table-layout: auto; }
+  [data-ano-root] .ano-tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-ano-root] .ano-tr > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.45rem 0.6rem; display: flex; flex-direction: column; }
+  [data-ano-root] .ano-tr small { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-ano-root] .ano-tr b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  [data-ano-root] .ano-pan { border-top: 2px solid var(--border-strong); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-ano-root] .ano-pan-h h4 { margin: 0; font-size: 1rem; }
+  [data-ano-root] .ano-pan-h p { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-ano-root] .ano-bil { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.35rem 0.8rem; margin-top: 0.5rem; }
+  [data-ano-root] .ano-cb { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem 5.5rem; gap: 0.4rem; align-items: center; font-size: 0.8rem; }
+  [data-ano-root] .ano-cb em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted-fg); }
+  [data-ano-root] .ano-cb input, [data-ano-root] .ano-form select, [data-ano-root] .ano-sig select, [data-ano-root] .ano-form input[type="date"], [data-ano-root] .ano-form input[type="number"], [data-ano-root] .ano-form input[type="text"] { font: inherit; font-size: 0.82rem; min-height: 2rem; max-width: 100%; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-ano-root] .ano-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-ano-root] .ano-etapes { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-ano-root] .ano-sig { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: center; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.55rem 0.85rem; }
+  [data-ano-root] .ano-sig small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.1rem; }
+  [data-ano-root] .ano-sig .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+  [data-ano-root] .ano-fige { border: 1px solid var(--success); border-radius: 0.7rem; background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); padding: 0.65rem 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-ano-root] .ano-fige .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: start; }
+  [data-ano-root] .ano-fige small, [data-ano-root] .ano-ecr small, [data-ano-root] .ano-susp small, [data-ano-root] .ano-fich small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; line-height: 1.4; }
+  [data-ano-root] .ano-fige code { font-size: 0.7rem; overflow-wrap: anywhere; }
+  [data-ano-root] .ano-ecr { display: flex; flex-direction: column; gap: 0.4rem; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+  [data-ano-root] .ano-fich, [data-ano-root] .ano-susp { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.55rem 0.85rem; display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.82rem; }
+  [data-ano-root] .ano-susp { border-color: var(--warning); }
+  [data-ano-root] .ano-profil { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.4rem; font-size: 0.8rem; }
+  [data-ano-root] .ano-profil em { font-style: normal; font-weight: 700; }
+  [data-ano-root] .ano-corr { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-ano-root] .ano-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-ano-root] .ano-card.att { border-color: var(--warning); }
+  @media (max-width: 640px) {
+    [data-ano-root] .ano-sig, [data-ano-root] .ano-fige .top { grid-template-columns: 1fr; }
+    [data-ano-root] .ano-sig .acts { justify-content: flex-start; }
+    [data-ano-root] .ano-card .acts { justify-content: flex-start; }
+    [data-ano-root] .ano-tr { grid-template-columns: 1fr; }
+    [data-ano-root] .ano-cb { grid-template-columns: minmax(0, 1fr) 4rem 4.5rem; }
+  }
+  /* ═══ Lot 8 · FE-163 : anomalies du journal et export des écritures (compléments) ═══ */
+  [data-ano-root] .ano-card.S { border-left: 4px solid var(--danger); }
+  [data-ano-root] .ano-card.V { border-left: 4px solid var(--warning); }
+  [data-ano-root] .ano-card.exp { border-color: var(--border-strong); }
+  [data-ano-root] .ano-ph { font-size: 0.86rem; color: var(--foreground); margin-top: 0.3rem; }
+  [data-ano-root] .ano-voir { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
+  [data-ano-root] .ano-ecr { border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.5rem 0.7rem; background: var(--hover-surface); }
+  [data-ano-root] .ano-ecr > small { display: block; font-size: 0.76rem; color: var(--muted-fg); margin: 0.1rem 0 0.4rem; }
+  [data-ano-root] .ano-lev { display: flex; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.5rem 0.75rem; background: var(--card); }
+  [data-ano-root] .ano-lev small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; }
+  [data-ano-root] .ano-preuve { margin: 0 0.85rem 0.7rem; border: 1px solid var(--success); border-radius: 0.7rem; padding: 0.7rem 0.85rem; background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); display: flex; flex-direction: column; gap: 0.55rem; }
+  [data-ano-root] .ano-tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-ano-root] .ano-tr > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.4rem 0.6rem; display: flex; flex-direction: column; }
+  [data-ano-root] .ano-hashl small { display: block; font-size: 0.74rem; color: var(--muted-fg); }
+  [data-ano-root] .ano-hash { display: block; font-size: 0.72rem; overflow-wrap: anywhere; user-select: all; }
+  [data-ano-root] .ano-fmt { padding: 0 0.85rem 0.7rem; font-size: 0.82rem; line-height: 1.5; }
+  [data-ano-root] .ano-fmt p { margin: 0.3rem 0; }
+  [data-ano-root] .ano-cols { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  [data-ano-root] .ano-cols span { font-size: 0.74rem; border: 1px solid var(--border); border-radius: 0.35rem; padding: 0.05rem 0.45rem; background: var(--card); }
+  [data-ano-root] .ano-ol li { display: block; font-size: 0.84rem; padding: 0.15rem 0.85rem; }
+  [data-ano-root] .ano-ol li small { display: block; font-size: 0.76rem; color: var(--muted-fg); margin-top: 0.1rem; }
+  [data-ano-root] .ano-sm { font-size: 0.74rem; color: var(--muted-fg); }
+  [data-ano-root] .ano-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-ano-root] .ano-ecr .ano-tbl { table-layout: auto; }
+  [data-ano-root] .ano-card.exp .top, [data-ano-root] .ano-card .top { align-items: start; }
+  @media (max-width: 640px) { [data-ano-root] .ano-tr { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-ano-root] .ano-lev { flex-direction: column; align-items: flex-start; } }
   /* ═══ Lot 8 · FE-151 : le classement suggéré (« Repris de votre classement du… ») ═══ */
   .sg-ch { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
   .sg-ch > span { display: inline-flex; gap: 0.3rem; align-items: baseline; font-size: 0.76rem; padding: 0.12rem 0.5rem; border-radius: 0.4rem; border: 1px solid var(--border); background: var(--hover-surface); color: var(--foreground); }
@@ -8010,6 +8183,10 @@
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
                       Caisse et mobile money <span class="count">3 à faire</span>
                     </button>
+                    <button class="atl-tab" role="tab" data-atl-tab="anomalies" aria-selected="false" title="FE-163 : les points du journal qui ressemblent à une erreur (on dit « c’est normal » avec la raison, ou on va corriger), puis le fichier des écritures et la preuve qu’il est entier.">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+                      Anomalies et export <span class="count">3 à regarder</span>
+                    </button>
                     <button class="atl-tab" role="tab" data-atl-tab="immobilisations" aria-selected="false" title="FE-097 : le registre des immobilisations, le brut, l’amortissement cumulé et le net de chaque bien.">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
                       Immobilisations <span class="count">Registre</span>
@@ -8256,6 +8433,65 @@
                       </div>
                     </div>
                   </div>
+
+                  <!-- ═════ LOT 8 · FE-163 · Les anomalies du journal et l'export des écritures (EPIC-118, EPIC-120) ═════
+                       Un seul onglet, après « Caisse et mobile money » : ce que les règles de STORY-1157 trouvent d'anormal dans le journal (on dit « c'est normal »
+                       avec la raison, ou on va corriger), puis le fichier des écritures de STORY-1158 avec sa preuve (empreinte, lignes, débit = crédit, tête de la piste). -->
+                  <div class="atl-panel atl-body" data-atl-panel="anomalies" hidden>
+                    <div class="fac-wrap" data-ano-root></div>
+                    <script type="application/json" id="anoData">{"auj":"2026-11-29","annee":2026,"par":"Awa Diallo","joursAttente":8,"joursMemeMontant":7,"closJusquaMois":7,"comptas":[{"id":"kossi","nom":"Ets Kossi Distribution","court":"Ets Kossi Distribution"},{"id":"cabinet","nom":"Cabinet Diallo & Associés","court":"Notre propre comptabilité"}],"personnes":{"kossi":["Awa Diallo","Kofi Santos"],"cabinet":["Awa Diallo","Kofi Santos"]},"regles":[{"code":"FACTURE_EN_DOUBLE","g":"S","nom":"La même facture d’un fournisseur est inscrite deux fois","detail":"Même fournisseur et même numéro de facture dans deux écritures."},{"code":"MEME_MONTANT_7J","g":"V","nom":"Deux paiements du même montant au même fournisseur en une semaine","detail":"Même fournisseur, même montant, à sept jours d’écart au plus, avec deux numéros de facture différents."},{"code":"FOURNISSEUR_DEBITEUR","g":"V","nom":"Un fournisseur vous doit de l’argent","detail":"Le compte d’un fournisseur est débiteur : on lui a payé plus que ce qu’on lui devait."},{"code":"CLIENT_CREDITEUR","g":"V","nom":"Un client a payé plus que ce qu’il doit","detail":"Le compte d’un client est créditeur : rendez-lui l’argent ou gardez-le pour sa prochaine facture."},{"code":"ATTENTE_ANCIEN","g":"V","nom":"Une somme attend depuis plus de huit jours dans le compte d’attente","detail":"Un mouvement non identifié reste au compte d’attente (471) plus de huit jours."},{"code":"SANS_PIECE","g":"S","nom":"Une écriture n’a aucune pièce rattachée","detail":"Ni facture, ni reçu, ni relevé n’est attaché à l’écriture."},{"code":"ESPECES_AU_DELA_DU_PLAFOND","g":"S","nom":"Une dépense en espèces dépasse le plafond du dossier","detail":"Le plafond est fixé dans la caisse (FE-162) ; sans plafond, cette règle attend."},{"code":"PAIEMENT_PORTEFEUILLE_NEUF","g":"S","nom":"Un paiement part vers un portefeuille ou un compte ouvert ce mois-ci","detail":"Le paiement à un fournisseur passe par un portefeuille de mobile money ou un compte bancaire ouvert dans le mois."},{"code":"COMPENSATION_SANS_CONVENTION","g":"S","nom":"Un client et un fournisseur se compensent sans convention","detail":"Une même écriture solde un compte de client contre un compte de fournisseur, sans convention écrite."},{"code":"CONTREPASSATION_DOUBLE","g":"S","nom":"Une écriture déjà contrepassée l’est une seconde fois","detail":"Deux contre-passations pour la même écriture."}],"motifs":{"FACTURE_EN_DOUBLE":["Deux factures différentes qui portent le même numéro chez le fournisseur","Facture réémise par le fournisseur, l’ancienne est annulée","Autre motif (à écrire)"],"MEME_MONTANT_7J":["Deux achats réels du même montant","Autre motif (à écrire)"],"FOURNISSEUR_DEBITEUR":["Avance versée au fournisseur, facture à venir","Remboursement attendu du fournisseur","Autre motif (à écrire)"],"CLIENT_CREDITEUR":["Avance reçue du client, à imputer à sa prochaine facture","Remboursement en cours","Autre motif (à écrire)"],"ATTENTE_ANCIEN":["Versement en cours d’identification : le client a été prévenu","Erreur de la banque ou de l’opérateur, en attente de sa correction","Autre motif (à écrire)"],"SANS_PIECE":["Pièce perdue : une attestation du fournisseur est demandée","Petite dépense sans facture, reçue du gérant","Autre motif (à écrire)"],"ESPECES_AU_DELA_DU_PLAFOND":["Dépense urgente, accord du gérant écrit","Autre motif (à écrire)"],"PAIEMENT_PORTEFEUILLE_NEUF":["Le fournisseur a changé de numéro, confirmé par téléphone","Autre motif (à écrire)"],"COMPENSATION_SANS_CONVENTION":["Convention de compensation signée, classée aux archives","Autre motif (à écrire)"],"CONTREPASSATION_DOUBLE":["Erreur de manipulation, la seconde est annulée","Autre motif (à écrire)"]},"colonnes":["journal","numero","date","piece","compte","auxiliaire","libelle","debit","credit","lettrage","date_validation","auteur","origine"],"plan":{"401":"Fournisseurs","4452":"État, TVA récupérable sur achats","6052":"Fournitures non stockables (eau, énergie)","6053":"Fournitures non stockables (gaz)","622300":"Loyer boutique Bè","571":"Caisse siège social","552":"Monnaie électronique (mobile money)","471":"Débiteurs et créditeurs divers","411":"Clients","443":"État, TVA facturée","706":"Services vendus","521":"Banques locales"},"achats":[{"id":"ACH-000041","num":"ACH-000041","date":"2026-02-27","journal":"ACH","statut":"VALIDEE","lib":"CEET — FA-0139","tiers":"CEET","ref":"FA-0139","sens":"ACHAT","piece":"FA-0139","mode":null,"lignes":[{"compte":"6052","aux":null,"debit":80000,"credit":0},{"compte":"4452","aux":null,"debit":14400,"credit":0},{"compte":"401","aux":"CEET","debit":0,"credit":94400}],"origine":"FACTURE_RECUE","validePar":"Awa Diallo","valideLe":"2026-02-27","lettrage":null,"contreDe":null},{"id":"ACH-BR-000209","num":null,"date":"2026-03-03","journal":"ACH","statut":"BROUILLARD","lib":"SODIGAZ — SG-5498","tiers":"SODIGAZ","ref":"SG-5498","sens":"ACHAT","piece":"SG-5498","mode":null,"lignes":[{"compte":"6053","aux":null,"debit":80000,"credit":0},{"compte":"4452","aux":null,"debit":14400,"credit":0},{"compte":"401","aux":"SODIGAZ","debit":0,"credit":94400}],"origine":"FACTURE_RECUE","validePar":null,"valideLe":null,"lettrage":null,"contreDe":null},{"id":"ACH-BR-000210","num":null,"date":"2026-03-12","journal":"ACH","statut":"BROUILLARD","lib":"CEET — FA-0142","tiers":"CEET","ref":"FA-0142","sens":"ACHAT","piece":"FA-0142","mode":null,"lignes":[{"compte":"6052","aux":null,"debit":100000,"credit":0},{"compte":"4452","aux":null,"debit":18000,"credit":0},{"compte":"401","aux":"CEET","debit":0,"credit":118000}],"origine":"FACTURE_RECUE","validePar":null,"valideLe":null,"lettrage":null,"contreDe":null},{"id":"ACH-BR-000211","num":null,"date":"2026-03-02","journal":"ACH","statut":"BROUILLARD","lib":"M. AMEGAN — LOY-03","tiers":"M. AMEGAN","ref":"LOY-03","sens":"ACHAT","piece":"LOY-03","mode":null,"lignes":[{"compte":"622300","aux":null,"debit":75000,"credit":0},{"compte":"401","aux":"M. AMEGAN","debit":0,"credit":75000}],"origine":"FACTURE_RECUE","validePar":null,"valideLe":null,"lettrage":null,"contreDe":null},{"id":"ACH-BR-000212","num":null,"date":"2026-03-28","journal":"ACH","statut":"BROUILLARD","lib":"SODIGAZ — SG-5521","tiers":"SODIGAZ","ref":"SG-5521","sens":"ACHAT","piece":"SG-5521","mode":null,"lignes":[{"compte":"6053","aux":null,"debit":80000,"credit":0},{"compte":"4452","aux":null,"debit":14400,"credit":0},{"compte":"401","aux":"SODIGAZ","debit":0,"credit":94400}],"origine":"FACTURE_RECUE","validePar":null,"valideLe":null,"lettrage":null,"contreDe":null},{"id":"ACH-BR-000213","num":null,"date":"2026-04-15","journal":"ACH","statut":"BROUILLARD","lib":"SODIGAZ — SG-5521","tiers":"SODIGAZ","ref":"SG-5521","sens":"ACHAT","piece":"SG-5521","mode":null,"lignes":[{"compte":"6053","aux":null,"debit":80000,"credit":0},{"compte":"4452","aux":null,"debit":14400,"credit":0},{"compte":"401","aux":"SODIGAZ","debit":0,"credit":94400}],"origine":"FACTURE_RECUE","validePar":null,"valideLe":null,"lettrage":null,"contreDe":null}],"versement":[{"id":"ATT-2026-08-12","num":null,"date":"2026-08-12","journal":"MM","statut":"BROUILLARD","lib":"Versement par mobile money dont le client n'est pas identifié","tiers":null,"ref":null,"sens":null,"piece":"Relevé de l’opérateur","mode":null,"lignes":[{"compte":"552","aux":null,"debit":35000,"credit":0},{"compte":"471","aux":null,"debit":0,"credit":35000}],"origine":"RAPPROCHEMENT","validePar":null,"valideLe":null,"lettrage":null,"contreDe":null}],"attendu":{"anomalies":{"cabinet":[],"kossi":[{"regle":"FACTURE_EN_DOUBLE","ids":["ACH-BR-000212","ACH-BR-000213"]},{"regle":"ATTENTE_ANCIEN","ids":["ATT-2026-08-12"]},{"regle":"SANS_PIECE","ids":["K-CA-02","K-CA-04","K-CA-08","K-CA-12"]}]},"sansPiece":{"ids":["K-CA-02","K-CA-04","K-CA-08","K-CA-12"],"montant":1610000},"export":{"cabinet":{"lignes":45,"ecritures":18,"debit":2631400,"credit":2631400,"ids":["E-ENC-HON-2026-000001-2026-02-20","E-ENC-HON-2026-000002-2026-03-10","E-ENC-HON-2026-000003-2026-03-25","E-ENC-HON-2026-000005-2026-04-13","E-ENC-HON-2026-000006-2026-05-10","E-ENC-HON-2026-000008-2026-07-10","E-ENC-HON-2026-000009-2026-07-13","E-ENC-HON-2026-000004-2026-04-10","E-ENC-HON-2026-000007-2026-06-10","E-HON-2026-000001","E-HON-2026-000002","E-HON-2026-000003","E-HON-2026-000004","E-HON-2026-000005","E-HON-2026-000006","E-HON-2026-000007","E-HON-2026-000008","E-HON-2026-000009"],"sha":"eab9c5fb4497b1dc901234ff6cbf269068247184fa9aedb042798fcacc90d4c1","jusquau":"2026-07-31"},"kossi":{"lignes":3,"ecritures":1,"debit":94400,"credit":94400,"ids":["ACH-000041"],"sha":"bc5abc77b70d73ac2166381613e10c6ca081d34290ba18c5d2ef0b664c91a83f","jusquau":"2026-07-31"}},"pisteN":{"cabinet":19,"kossi":2},"pisteTete":{"cabinet":{"rang":19,"h":"f14357fb1a3f900421498468f690142ade64d6461eb69c575e6dd454f34dcb05"},"kossi":{"rang":2,"h":"a377186ebf6f3b3ed8e0c2e6e95cd3605f9d1d77f4df62c5f1ec52bf40b133ed"}},"plafondEssai":{"montant":400000,"ids":["K-CA-04","K-CA-08"]}}}</script>
+                    <div class="dc-note" data-note><b>FE-163 · les anomalies du journal et l’export des écritures.</b> Onglet « Anomalies et export » de l’Atelier, juste après « Caisse et mobile money » (FE-162), pour <code>prospera-comptabilite-service</code> (STORY-1157 et STORY-1158 : lot 8 de C, <b>aucune n’est commencée</b> ; seule la vérification de la piste existe). Deux gestes, un par besoin : <b>regarder ce qui ressemble à une erreur</b>, et <b>sortir le fichier des écritures</b>.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Un geste principal qui change avec l’état</b> : « Regarder le premier » tant qu’il reste un point ; puis « Exporter les écritures ». Rien à lire pour commencer : une phrase par point, deux boutons.</li>
+  <li><b>Les règles sont celles de STORY-1157 (AC-1), et rien d’autre</b> : même facture d’un fournisseur inscrite deux fois ; même montant au même fournisseur en sept jours ; fournisseur débiteur ; client créditeur ; compte d’attente de plus de huit jours ; écriture sans pièce ; dépense en espèces au-delà du plafond ; paiement vers un portefeuille ou un compte ouvert dans le mois ; compensation client/fournisseur sans convention ; contre-passation d’une écriture déjà contrepassée. Les 10 sont listées dans « Ce que la machine regarde », avec ce que chacune trouve (« Rien » est une réponse). <b>Pas dans la story, donc pas à l’écran</b> : écriture un dimanche ou un jour férié, montant rond, TVA à un taux inattendu (le 17 % de septembre chez Ets Kossi reste un contrôle de <b>fin de mois</b> de FE-160, STORY-1148), caisse créditrice (STORY-1153 la <b>refuse</b> avant qu’elle existe, FE-162).</li>
+  <li><b>Chaque point = une phrase, les écritures concernées, deux gestes</b> : « Voir l’écriture » déplie les lignes (comptes, débit, crédit, pièce) ; « C’est normal » demande <b>une raison dans une courte liste</b> (ou « Autre motif », à écrire), puis « Garder ce motif ». Le motif, le nom de la personne et la date sont <b>écrits à l’historique du dossier</b> (la piste d’audit) ; le point passe dans « Déjà expliquées » et peut être « remis à regarder ». <b>La machine ne change jamais le journal</b> (AC-3). Un point regroupe ses écritures (les 4 dépenses sans pièce sont <b>un</b> point) ; si une écriture s’y ajoute plus tard, le point revient.</li>
+  <li><b>Filtre par gravité</b> : « À regarder en premier » (doublon, pièce manquante, plafond dépassé…) ou « À vérifier ». Gravités <b>proposées</b>, à valider par l’expert du cabinet.</li>
+  <li><b>Une seule source par fait</b> : les anomalies d’Ets Kossi viennent de ce que les autres écrans montrent déjà. <b>Le compte d’attente de 35 000 FCFA du 12/08</b> est celui de FE-160 (contrôle « à expliquer ») ; <b>les 4 dépenses payées en espèces</b> sans pièce sont celles de la caisse de FE-162 (lues en direct : corrigées là-bas, elles changent ici) ; <b>la facture SG-5521 de SODIGAZ inscrite deux fois</b> vient de FE-149 (la pièce que FE-149 signale « doublon probable » et que « Inscrire quand même » inscrirait une seconde fois). <b>Le client créditeur</b> se lit comme FE-160 le lit (soldes des comptes de clients du cabinet, lus en direct sur FE-159) : il n’y en a pas au départ ; le banc « Un client a payé trop » en montre un. <b>Le plafond de dépense en espèces</b> est celui que FE-162 laisse fixer (<b>aucune valeur par défaut</b>) : tant qu’aucun associé n’en a fixé un, la règle est « en attente » ; le banc « Plafond fixé à 400 000 » la déclenche sur 2 dépenses.</li>
+  <li><b>Le fichier des écritures (STORY-1158)</b> : « Exporter les écritures » en un clic, <b>réservé à l’associé</b> (le fichier part chez le contrôleur). Toutes les écritures <b>validées</b> des <b>mois clos</b> (lus en direct sur FE-160), dans l’ordre des numéros, <b>une ligne par mouvement</b> : journal, numéro, date, pièce, compte, tiers, libellé, débit, crédit, lettrage, validée le, validée par, origine. CSV téléchargeable ; <b>Excel est grisé</b> (« à la livraison » : la maquette ne produit que le CSV). <b>L’exercice 2026 n’est pas clos</b> : l’écran le dit en une phrase (« le fichier porte seulement les mois déjà clos, de janvier à juillet »), sans bloquer. Le format est celui de Prospera (le Togo n’en impose pas) et un manifeste décrivant les colonnes est joint (D-1158-1).</li>
+  <li><b>La preuve</b> : après l’export, l’écran montre le nombre d’écritures et de lignes, le total des débits et des crédits (<b>égaux</b>, dit en une phrase), l’<b>empreinte SHA-256 du fichier</b> (calculée dans la page, elle change si une ligne change) et la <b>tête de l’historique</b> à la date de l’export. « Télécharger la preuve » donne ces chiffres en texte. <b>L’export est lui-même écrit à l’historique</b> (AC-5). « Vérifier l’historique » relit la chaîne d’un bout à l’autre : « entier, N entrées, dernière empreinte… » ou « plus entier à partir de l’entrée n° X (dernière date connue : …) » (le banc retire une ligne au milieu).</li>
+  <li><b>Phrases à la place des refus</b> : les motifs de rupture de la piste (<code>ENTREE_HORS_CHAINE</code>, <code>RANG_INATTENDU</code>, <code>EMPREINTE_ALTEREE</code>, <code>MAILLON_ROMPU</code>, <code>TETE_DISCORDANTE</code>) et les refus de droit n’apparaissent jamais à l’écran. Les noms de code des 10 règles ne sont pas dans la story : ils sont une <b>proposition de la maquette</b> (contrat à confirmer).</li>
+  <li><b>Deux comptabilités</b> : <b>Ets Kossi Distribution</b> (3 points ; une seule écriture validée dans les mois clos, donc un export de 3 lignes) et <b>notre propre comptabilité</b> (rien à signaler ; 18 écritures validées, 45 lignes).</li>
+  </ul></div>
+                    <div class="dc-note" data-note><b>FE-163 · routes.</b> Relevé le 29/11 en lecture seule sur <code>origin/dev</code> de <code>prospera-comptabilite-service</code> (<code>69ea8ab</code>). <b>Existe</b> : <code>GET /api/v1/dossiers/{d}/exercices/{e}/piste/verification</code> (STORY-964, droit <code>comptabilite:piste:consulter</code>, déjà au manifeste « piste d’audit et fichier des écritures ») → <code>200 { dossierId, exerciceId, intacte, entrees, tete: { rang, empreinte } | null, rupture?: { rang, motif, entreeId? }, verifieeLe }</code> ; une chaîne rompue n’est <b>pas</b> une erreur de la route (200, <code>intacte: false</code>) ; la chaîne est celle de <code>src/piste/chaine.ts</code> (SHA-256 d’une forme canonique, empreinte de l’entrée précédente, tête). Le prototype la recalcule avec la <b>même idée</b> (rang, empreinte précédente, empreinte) sur une forme canonique plus simple : <b>sa forme n’est pas celle du serveur</b> (écart 3). <b>N’existe pas</b> : ni catalogue de règles, ni anomalies, ni levée, ni export, ni fichier des écritures, ni manifeste (<code>git grep</code> « anomal », « fichier des écritures », « csv » : seulement l’import du plan Sage). <b>Contrat à confirmer</b> (déduit des AC) : <code>GET …/anomalies/regles</code> (AC-5 : le catalogue, lu aussi par <code>assistant-service</code>) ; <code>POST …/anomalies/analyse</code> (« à la demande », AC-3) ; <code>GET …/exercices/{e}/anomalies?gravite=&amp;etat=</code> → liste <code>{ regle, gravite, ecritures[], compteRevelateur, etat, levee? }</code> ; <code>POST …/anomalies/{id}/levee</code> <code>{ motif }</code> (patron de STORY-328 : motif obligatoire, qui, quand, écrit à la piste) ; <code>GET …/exercices/{e}/ecritures/export?format=csv|xlsx&amp;jusqua=</code> → fichier + en-têtes d’empreinte, ou un objet <code>{ lien, sha256, lignes, totalDebit, totalCredit, teteRang, teteEmpreinte }</code> ; <code>GET …/manifeste</code> du format. Un exercice non clos se dit par le champ <code>exerciceClos: false</code> et <code>jusquau</code> (le dernier mois clos), pas par un refus.</div>
+                    <div class="dc-note dc-gap" data-note><b>FE-163 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Backend non commencé</b> (<b>C</b>) : STORY-1157 (8 pts) et STORY-1158 (5 pts), lot 8, derrière 1147 ; STORY-1158 est <b>avancée</b> parce que sa forme est celle que lit l’import de D (STORY-1173).</li>
+  <li><b>2 · Plusieurs règles lisent des écrans qui n’existent pas encore côté serveur</b> (<b>C</b>) : la règle « plafond » lit le plafond de la caisse (STORY-1154), la règle « portefeuille ouvert dans le mois » lit les portefeuilles (STORY-1155), la règle « compte d’attente » le 471 de STORY-1148. L’écran lit les mêmes faits que FE-160 et FE-162 ; au vrai produit, <b>une seule source</b>, celle du serveur.</li>
+  <li><b>3 · La chaîne du prototype n’est pas celle du serveur</b> (<b>C</b>, <b>A</b>) : la maquette calcule l’empreinte d’un maillon sur <code>[version, rang, précédente, acte, objet, auteur, date]</code> ; le serveur utilise <code>formeCanonique</code> (organisation, dossier, exercice, provenance, proposition, données). L’écran affichera ce que <code>…/piste/verification</code> répond ; la phrase en cas de rupture est construite à partir de <code>rupture.rang</code> et de la date de l’entrée voisine (à servir).</li>
+  <li><b>4 · L’empreinte du fichier</b> (<b>C</b>) : AC-3 dit « empreinte SHA-256 » ; l’écran la montre telle quelle et la recalcule à l’ouverture de la preuve. Le serveur doit publier l’empreinte <b>avec</b> le fichier et la <b>tête de la piste à cet instant</b> (la maquette garde les deux dans la fiche de l’export).</li>
+  <li><b>5 · XLSX</b> (<b>C</b>) : AC-1 demande CSV et XLSX ; la maquette ne fabrique que le CSV (Excel grisé). Même contenu, même empreinte ? <b>À décider</b> : l’empreinte d’un XLSX change à chaque génération ; la preuve repose sur le CSV.</li>
+  <li><b>6 · Les droits</b> (<b>D</b>) : le droit <code>comptabilite:piste:consulter</code> existe ; aucun droit n’est nommé pour <b>lever une anomalie</b>. La maquette suppose le droit de saisie (l’<b>associé seul</b> pour la comptabilité du cabinet, comme FE-159) et réserve l’<b>export à l’associé</b>.</li>
+  <li><b>7 · Les brouillards de mars de FE-149</b> (<b>A</b>, écran) : FE-149 montre cinq écritures d’achat au brouillard en mars (ACH-BR-000209 à 000212) alors que FE-160 dit mars <b>clos</b> pour Ets Kossi. L’écart existe avant FE-163 ; FE-163 le reprend tel quel (le doublon SG-5521 est dit sans parler de mois). <b>À aligner</b> quand FE-149 sera rejouée sur le calendrier de FE-160.</li>
+  <li><b>8 · Les pièces des dépenses de caisse</b> (<b>C</b>, <b>B</b>) : le journal de caisse de FE-162 ne porte pas de pièce ; les 4 dépenses sont donc « sans pièce » partout. Au vrai produit, la pièce se rattache depuis la GED (EPIC-267).</li>
+  <li><b>9 · L’app de l’entreprise</b> (<b>A</b>) : non maquetté ici ; l’écran de l’entreprise ne montrerait que « C’est normal » et « Voir l’écriture ».</li>
+  <li><b>10 · Bientôt, rien de promis</b> : un score appris par <code>assistant-service</code> (Q3bis), la suite du livre (les 25 anomalies : seul le premier lot est écrit), l’observation du dossier de révision (FE-165).</li>
+  </ul></div>
+                    <div class="dc-note" data-note><b>FE-163 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-compta-fe163.py</code> lit les écritures du cabinet de FE-159, les mois clos et le compte d’attente de FE-160, les dépenses en espèces et les portefeuilles de FE-162 et les achats de FE-149, <b>applique chacune des règles</b> et <b>s’arrête</b> si : une écriture ne balance pas ; une règle ne trouve pas ce qu’elle doit trouver (doublon SG-5521 ; 4 dépenses sans pièce pour 1 610 000 FCFA ; 35 000 FCFA en attente depuis 109 jours) ou trouve ce que son cas négatif refuse (le même montant de SODIGAZ est à <b>25 jours</b>, pas à sept ; aucun portefeuille n’est ouvert ce mois-ci ; aucun compte de client ou de fournisseur n’est à l’envers) ; le plafond d’essai de 400 000 FCFA ne retombe pas sur 2 dépenses ; un client à l’envers ne se voit pas ; le fichier n’est pas équilibré, pas dans l’ordre des numéros, contient une écriture non validée ou hors des mois clos ; la chaîne ne se recalcule pas. Chiffres de départ : <b>cabinet</b> 18 écritures validées, 45 lignes, 2 631 400 FCFA de chaque côté ; <b>Ets Kossi</b> 1 écriture validée (ACH-000041, 3 lignes, 94 400 FCFA). <code>window.__lot8c163.verifier()</code> rend <code>[]</code> quand tout tient : les anomalies attendues sont trouvées avec leurs écritures, chaque point a une phrase, « Voir » et « C’est normal », un motif levé est écrit à l’historique, le fichier est équilibré et se recalcule à la même empreinte (et à celle du générateur au départ), l’export est écrit à l’historique, la chaîne est entière (sauf quand le banc la rompt, et alors elle est vue), aucun code de refus n’est visible, les gestes sont grisés sans le droit et FE-159 à FE-162 relus en direct.</div>
+                    <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-163).</b> (1) <b>L’export est-il réservé à l’associé ?</b> Oui par défaut : le fichier part chez le contrôleur ; un collaborateur voit l’écran et la preuve, pas le bouton. (2) <b>Peut-on expliquer un point d’un clic quand le motif est dans la liste ?</b> Oui : « C’est normal », une raison dans une courte liste, « Garder ce motif » ; « Autre motif » demande une phrase. (3) <b>Un exercice non clos s’exporte-t-il ?</b> Oui, jusqu’au dernier mois clos, avec une phrase qui le dit ; sans mois clos, rien à exporter. (4) <b>Les gravités</b> (« en premier » pour la facture en double, la pièce manquante, le plafond dépassé, le portefeuille neuf, la compensation, la double contre-passation ; « à vérifier » pour le reste) <b>sont-elles bonnes ?</b> Proposition, à valider par l’expert du cabinet. (5) <b>Excel</b> : la maquette ne produit que le CSV, Excel est grisé « à la livraison » ; le contrôleur fiscal lit-il du CSV ?</div>
+                    <div class="dc-note" data-note><b>Pour la démonstration (FE-163).</b> Le chemin en trois gestes chez Ets Kossi : (1) ouvrir l’onglet « Anomalies et export » : <b>3 points à regarder</b> (la facture SG-5521 en double, les 4 dépenses sans pièce, les 35 000 FCFA en attente) ; <b>« Regarder le premier »</b> déplie l’écriture ; (2) <b>« C’est normal »</b> sur le compte d’attente, choisir une raison, <b>« Garder ce motif »</b> : le point passe dans « Déjà expliquées » ; (3) passer à « Notre propre comptabilité » (rien à signaler) et <b>« Exporter les écritures »</b> : le fichier est prêt (18 écritures, 45 lignes, débit = crédit = 2 631 400 FCFA), avec son empreinte et la tête de l’historique ; « Télécharger le fichier » et « Télécharger la preuve » marchent. Pour voir la chaîne cassée : le banc « Une ligne retirée de l’historique ». Pour voir une règle de plus : « Plafond fixé à 400 000 » (deux dépenses le dépassent) ou « Un client a payé trop » (chez le cabinet).
+                      <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-163).</b> « Remettre à neuf » remet aussi FE-159, FE-160, FE-161 et FE-162 à neuf.
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="neuf">Remettre à neuf</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="kossi">Chez Ets Kossi : 3 points à regarder</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="cabinet">Comptabilité du cabinet : rien à signaler</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="doublon">La facture en double, écritures dépliées</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="normal">« C’est normal » : le motif à choisir</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="levee">Un point expliqué</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="tout">Tout est expliqué : l’export est proposé</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="plafond">Plafond fixé à 400 000 : deux dépenses le dépassent</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="client">Un client a payé trop (cabinet)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="exporteCabinet">Export du cabinet fait (preuve)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="exporteKossi">Export d’Ets Kossi fait (une seule écriture)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="verifie">Historique vérifié : entier</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="rupture">Une ligne retirée de l’historique : rompu</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="ferme">Module non ouvert (bascule)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="sansdroit">Sans le droit de passer des écritures</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="avecdroit">Avec le droit</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="collab">Rôle collaborateur</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ano-bench="associe">Rôle associé</button>
+                      </div>
+                    </div>
+                  </div>
+
 
                   <!-- ═════ FE-097 · LE REGISTRE DES IMMOBILISATIONS (lot 7, paquet 3) ═════
                        Brut, amortissement cumulé et net restitués par le produit : rien à calculer. Un geste principal (mettre en service ce qui attend, sinon ajouter un bien).
@@ -35764,6 +36000,483 @@
       }
       document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-cai-bench]'); if (b && S) banc(b.dataset.caiBench); });
       window.__lot8c162 = { verifier: verifier, etat: function () { return S; }, rejouer: remettre, banc: banc, vue: function () { return U; }, soldeCaisse: soldeCaisse, soldePf: soldePf, negCaisse: negCaisse, refus: refus, sha256: sha256 };
+      remettre();
+    })();
+    /* ═════ LOT 8 · FE-163 · Les anomalies du journal et l'export des écritures ═════
+       Onglet « Anomalies et export » de l'Atelier, après « Caisse et mobile money » (FE-162). Deux choses, un geste chacune :
+       regarder ce que les règles de STORY-1157 trouvent d'anormal dans le journal (puis dire « c'est normal » avec un motif, ou aller
+       corriger), et sortir le fichier des écritures avec la preuve qu'il est entier (STORY-1158 : empreinte, nombre de lignes, débit = crédit,
+       tête de la piste d'audit). Les données viennent de prototypes/exemples/generer-compta-fe163.py ; le journal est LU EN DIRECT sur
+       window.__lot8c159 (écritures du cabinet), __lot8c160 (mois clos) et __lot8c162 (caisse d'Ets Kossi, plafond, portefeuilles).
+       Une anomalie ne change rien au journal. window.__lot8c163.verifier() rend [] si tout tient. Aucun code de refus n'est écrit à l'écran. */
+    (function () {
+      var elD = document.getElementById('anoData'), root = document.querySelector('[data-ano-root]');
+      if (!elD || !root) return;
+      var D0 = JSON.parse(elD.textContent), S = null, U = null;
+      var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+      var ORIGINE = new Array(65).join('0');
+      var JNOM = { ACH: 'Achats', VE: 'Ventes', BQ: 'Banque', MM: 'Mobile money', CA: 'Caisse', OD: 'Opérations diverses' };
+      var ACTE = { EXERCICE_OUVERT: 'Exercice ouvert', ECRITURE_VALIDEE: 'Écriture validée', ANOMALIE_LEVEE: 'Anomalie expliquée', FICHIER_EXPORTE: 'Fichier des écritures exporté', VERIFICATION_LANCEE: 'Vérification relancée' };
+      function cp(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function fr(n) { return (n < 0 ? '−' : '') + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      function fcfa(n) { return fr(n) + ' FCFA'; }
+      function jjmm(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] : ''; }
+      function jjmmaa(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
+      function qui() { return admin() ? 'Awa Diallo' : 'Kofi Santos'; }
+      function droitPrep() { return !U.sansDroit && (admin() || U.compta !== 'cabinet'); }
+      function droitExport() { return !U.sansDroit && admin(); }
+      function compta(id) { var r = null; D0.comptas.forEach(function (c) { if (c.id === id) r = c; }); return r; }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+      var IC = { ok: ico('<path d="M20 6 9 17l-5-5"/>'), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>', 15), lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 15) };
+      function aller(tab) { var t = document.querySelector('.atl-tab[data-atl-tab="' + tab + '"]'); if (t) t.click(); }
+      function lib(n) { return n ? (D0.plan[n] || '') : ''; }
+      function regle(code) { var r = null; D0.regles.forEach(function (x) { if (x.code === code) r = x; }); return r; }
+      function finDeMois(m) { return new Date(Date.UTC(D0.annee, m, 0)).toISOString().slice(0, 10); }
+      function jours(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
+      /* ── SHA-256, pour figer le procès-verbal (STORY-1154 AC-2) ── */
+      var K256 = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+      function sha256(str) {
+        var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], m = unescape(encodeURIComponent(str)), l = m.length, w = [], i, j, a, W, g0, g1, s0, s1, e, ae, S1, ch, t1, S0, mj;
+        for (i = 0; i < l; i++) w[i >> 2] |= m.charCodeAt(i) << (24 - (i % 4) * 8);
+        w[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
+        w[(((l + 8) >> 6) << 4) + 15] = l * 8;
+        for (j = 0; j < w.length; j += 16) {
+          a = H.slice(); W = [];
+          for (i = 0; i < 64; i++) {
+            if (i < 16) W[i] = w[j + i] | 0;
+            else { g0 = W[i - 15]; g1 = W[i - 2]; s0 = ((g0 >>> 7) | (g0 << 25)) ^ ((g0 >>> 18) | (g0 << 14)) ^ (g0 >>> 3); s1 = ((g1 >>> 17) | (g1 << 15)) ^ ((g1 >>> 19) | (g1 << 13)) ^ (g1 >>> 10); W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0; }
+            e = a[4]; ae = a[0];
+            S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7)); ch = (e & a[5]) ^ (~e & a[6]); t1 = (a[7] + S1 + ch + K256[i] + W[i]) | 0;
+            S0 = ((ae >>> 2) | (ae << 30)) ^ ((ae >>> 13) | (ae << 19)) ^ ((ae >>> 22) | (ae << 10)); mj = (ae & a[1]) ^ (ae & a[2]) ^ (a[1] & a[2]);
+            a = [(t1 + ((S0 + mj) | 0)) | 0, a[0], a[1], a[2], (a[3] + t1) | 0, a[4], a[5], a[6]];
+          }
+          for (i = 0; i < 8; i++) H[i] = (H[i] + a[i]) | 0;
+        }
+        return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+      }
+
+      /* ═════ Les voisins, lus en direct ═════ */
+      function s159() { try { var s = window.__lot8c159 && window.__lot8c159.etat(); return s && s.ecritures ? s : null; } catch (x) { return null; } }
+      function s160() { try { var s = window.__lot8c160 && window.__lot8c160.etat(); return s && s.mois ? s : null; } catch (x) { return null; } }
+      function s162() { try { var s = window.__lot8c162 && window.__lot8c162.etat(); return s && s.cais ? s : null; } catch (x) { return null; } }
+      function dernierClos(c) {
+        var s = s160(), m = s && s.mois && s.mois[c], n = 0, i;
+        if (!m) return D0.closJusquaMois;
+        for (i = 0; i < 12; i++) { if (m[i].statut === 'CLOS') n = i + 1; else break; }
+        return n;
+      }
+      function plafond(c) { var s = s162(); return s && s.cais && s.cais[c] && s.cais[c].plafD != null ? s.cais[c].plafD : null; }
+
+      /* ═════ Le journal, sous une seule forme ═════ */
+      function numeroter(L) {
+        var par = {};
+        L.filter(function (e) { return e.statut === 'PASSEE' || e.statut === 'VALIDEE'; }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); }).forEach(function (e) {
+          if (e.num) return;
+          par[e.journal] = (par[e.journal] || 0) + 1; e.num = e.journal + '-' + ('000000' + par[e.journal]).slice(-6);
+        });
+      }
+      function journal(c) {
+        var out = [];
+        if (c === 'cabinet') {
+          var s = s159();
+          if (s) s.ecritures.forEach(function (e) {
+            if (e.compta !== 'cabinet') return;
+            out.push({ id: e.id, num: null, date: e.date, journal: e.journal, statut: e.statut, lib: e.libelle, tiers: null, ref: null, sens: null, piece: e.piece || null, mode: null,
+              lignes: e.lignes.map(function (l) { return { compte: l.compte, aux: l.aux || null, debit: l.debit, credit: l.credit }; }), origine: e.origine,
+              validePar: e.validePar || null, valideLe: e.valideLe || null, lettrage: (e.lettrage && e.lettrage.avec) || null, contreDe: null });
+          });
+        } else {
+          D0.achats.forEach(function (e) { out.push(cp(e)); });
+          D0.versement.forEach(function (e) { out.push(cp(e)); });
+          var s2 = s162();
+          if (s2 && s2.cais && s2.cais.kossi) s2.cais.kossi.lignes.forEach(function (l) {
+            if (l.montant < 0 && !l.v585 && !l.ecart && !l.estFrais) out.push({ id: l.id, num: null, date: l.date, journal: 'CA', statut: 'BROUILLARD', lib: l.lib, tiers: null, ref: null, sens: null, piece: null, mode: 'ESPECES', montant: -l.montant,
+              lignes: [{ compte: '571', aux: null, debit: 0, credit: -l.montant }], origine: 'CAISSE', validePar: null, valideLe: null, lettrage: null, contreDe: null, caisse: true });
+          });
+        }
+        (S.extra[c] || []).forEach(function (e) { out.push(cp(e)); });
+        numeroter(out);
+        return out;
+      }
+      function tot(e) { var d = 0, c = 0; e.lignes.forEach(function (l) { d += l.debit; c += l.credit; }); return Math.max(d, c); }
+      function parId(L, id) { var r = null; L.forEach(function (e) { if (e.id === id) r = e; }); return r; }
+
+      /* ═════ Les règles de STORY-1157 (les mêmes que celles du générateur) ═════ */
+      function portefeuilles(c) { var s = s162(); return s && s.pf && s.pf[c] ? s.pf[c] : []; }
+      function moteur(c) {
+        var J = journal(c), A = [], ach = J.filter(function (e) { return e.sens === 'ACHAT'; }), vus = {}, i, j;
+        ach.forEach(function (e) { var k = e.tiers + '|' + e.ref; (vus[k] = vus[k] || []).push(e.id); });
+        Object.keys(vus).sort().forEach(function (k) { if (vus[k].length > 1) A.push({ regle: 'FACTURE_EN_DOUBLE', cle: k, ids: vus[k] }); });
+        for (i = 0; i < ach.length; i++) for (j = i + 1; j < ach.length; j++) {
+          var a = ach[i], b = ach[j];
+          if (a.tiers === b.tiers && a.ref !== b.ref && tot(a) === tot(b) && Math.abs(jours(a.date, b.date)) <= D0.joursMemeMontant) A.push({ regle: 'MEME_MONTANT_7J', cle: a.id + '|' + b.id, ids: [a.id, b.id] });
+        }
+        [['401', 'FOURNISSEUR_DEBITEUR', 1], ['411', 'CLIENT_CREDITEUR', -1]].forEach(function (t) {
+          var so = {}, ids = {};
+          J.forEach(function (e) { e.lignes.forEach(function (l) { if (l.compte === t[0] && l.aux) { so[l.aux] = (so[l.aux] || 0) + l.debit - l.credit; (ids[l.aux] = ids[l.aux] || []).push(e.id); } }); });
+          Object.keys(so).sort().forEach(function (k) { if ((t[2] === 1 && so[k] > 0) || (t[2] === -1 && so[k] < 0)) A.push({ regle: t[1], cle: k, ids: ids[k].filter(function (x, n, z) { return z.indexOf(x) === n; }).sort(), montant: Math.abs(so[k]) }); });
+        });
+        J.forEach(function (e) { e.lignes.forEach(function (l) { if (l.compte === '471' && l.credit > l.debit && jours(e.date, D0.auj) > D0.joursAttente) A.push({ regle: 'ATTENTE_ANCIEN', cle: e.id, ids: [e.id], montant: l.credit - l.debit }); }); });
+        var sp = J.filter(function (e) { return !e.piece; }).map(function (e) { return e.id; });
+        if (sp.length) A.push({ regle: 'SANS_PIECE', cle: 'toutes', ids: sp });
+        var pf = plafond(c);
+        if (pf != null) { var ids7 = J.filter(function (e) { return e.mode === 'ESPECES' && e.montant > pf; }).map(function (e) { return e.id; }); if (ids7.length) A.push({ regle: 'ESPECES_AU_DELA_DU_PLAFOND', cle: 'toutes', ids: ids7 }); }
+        portefeuilles(c).forEach(function (p) { p.lignes.forEach(function (l) { if (l.contre === '401' && l.montant < 0 && p.ouvertLe && l.date.slice(0, 7) === p.ouvertLe.slice(0, 7)) A.push({ regle: 'PAIEMENT_PORTEFEUILLE_NEUF', cle: l.id, ids: [l.id] }); }); });
+        J.forEach(function (e) { var cps = e.lignes.map(function (l) { return l.compte; }); if (cps.indexOf('411') >= 0 && cps.indexOf('401') >= 0) A.push({ regle: 'COMPENSATION_SANS_CONVENTION', cle: e.id, ids: [e.id] }); });
+        var cnt = {}; J.forEach(function (e) { if (e.contreDe) (cnt[e.contreDe] = cnt[e.contreDe] || []).push(e.id); });
+        Object.keys(cnt).sort().forEach(function (o) { if (cnt[o].length > 1) A.push({ regle: 'CONTREPASSATION_DOUBLE', cle: o, ids: cnt[o] }); });
+        A.forEach(function (a) { a.key = a.regle + '|' + a.cle + '|' + a.ids.join(','); a.c = c; });
+        return A;
+      }
+      function levee(a) { return (S.levees[a.c] || {})[a.key] || null; }
+      function ouvertes(c) { return moteur(c).filter(function (a) { return !levee(a); }); }
+      function nbOuvertes() { return D0.comptas.reduce(function (n, x) { return n + ouvertes(x.id).length; }, 0); }
+      function pastille() {
+        var cnt = document.querySelector('.atl-tab[data-atl-tab="anomalies"] .count'); if (!cnt || !S) return;
+        if (!S.ouvert) { cnt.textContent = 'Bientôt'; return; }
+        var n = nbOuvertes(); cnt.textContent = n ? n + ' à regarder' : 'Rien à signaler';
+      }
+
+      /* ── La phrase de chaque anomalie : une seule, sans code ── */
+      function phrase(a, J) {
+        var E = a.ids.map(function (id) { return parId(J, id); }).filter(function (e) { return e; }), e0 = E[0] || { lignes: [] }, m = a.montant;
+        switch (a.regle) {
+          case 'FACTURE_EN_DOUBLE': return 'La facture ' + esc(e0.ref) + ' de ' + esc(e0.tiers) + ' est inscrite ' + (a.ids.length === 2 ? 'deux fois' : a.ids.length + ' fois') + ', chaque fois pour ' + fcfa(tot(e0)) + '.';
+          case 'MEME_MONTANT_7J': return esc(e0.tiers) + ' a été payé deux fois ' + fcfa(tot(e0)) + ' en ' + pl(Math.abs(jours(E[0].date, E[1].date)), 'jour', 'jours') + ' (factures ' + esc(E[0].ref) + ' et ' + esc(E[1].ref) + ').';
+          case 'FOURNISSEUR_DEBITEUR': return esc(a.cle) + ' vous doit ' + fcfa(m) + ' : on lui a payé plus que ce qu’on lui devait.';
+          case 'CLIENT_CREDITEUR': return esc(a.cle) + ' a payé ' + fcfa(m) + ' de trop : son compte est créditeur.';
+          case 'ATTENTE_ANCIEN': return fcfa(m) + ' attendent depuis le ' + jjmmaa(e0.date) + ' dans le compte d’attente (' + pl(jours(e0.date, D0.auj), 'jour', 'jours') + ') : ' + esc(String(e0.lib).charAt(0).toLowerCase() + String(e0.lib).slice(1)) + '.';
+          case 'SANS_PIECE': { var somme = E.reduce(function (t, e) { return t + tot(e); }, 0), esp = E.every(function (e) { return e.mode === 'ESPECES'; });
+            return pl(E.length, esp ? 'dépense payée en espèces n’a' : 'écriture n’a', esp ? 'dépenses payées en espèces n’ont' : 'écritures n’ont') + ' aucune pièce rattachée : ' + fcfa(somme) + ' en tout. La facture ou le reçu manque.'; }
+          case 'ESPECES_AU_DELA_DU_PLAFOND': return pl(E.length, 'dépense en espèces dépasse', 'dépenses en espèces dépassent') + ' le plafond fixé à ' + fcfa(plafond(a.c)) + ' (' + fcfa(E.reduce(function (t, e) { return t + e.montant; }, 0)) + ' en tout).';
+          case 'PAIEMENT_PORTEFEUILLE_NEUF': return 'Un paiement est parti le ' + jjmmaa(a.ids.length ? portefeuilleLigne(a.c, a.ids[0]).date : '') + ' vers un portefeuille ouvert le même mois.';
+          case 'COMPENSATION_SANS_CONVENTION': return 'Un client et un fournisseur sont soldés l’un contre l’autre dans une même écriture, sans convention écrite.';
+          default: return 'Une écriture déjà contrepassée l’est une seconde fois.';
+        }
+      }
+      function portefeuilleLigne(c, id) { var r = { date: '' }; portefeuilles(c).forEach(function (p) { p.lignes.forEach(function (l) { if (l.id === id) r = l; }); }); return r; }
+
+      /* ═════ La piste d'audit, chaînée en SHA-256 (STORY-964, STORY-1158 AC-3, AC-4) ═════ */
+      function maillon(rang, prec, acte, objet, par, le) { return JSON.stringify([1, rang, prec, acte, objet, par, le]); }
+      function ajouter(c, acte, objet, par, le) {
+        var P = S.piste[c], prec = P.length ? S.tete[c].h : ORIGINE, rang = (P.length ? S.tete[c].rang : 0) + 1;
+        var m = { rang: rang, acte: acte, objet: objet, par: par, le: le, prec: prec, h: sha256(maillon(rang, prec, acte, objet, par, le)) };
+        P.push(m); S.tete[c] = { rang: rang, h: m.h }; return m;
+      }
+      function synchro(c) {
+        journal(c).filter(function (e) { return (e.statut === 'PASSEE' || e.statut === 'VALIDEE') && e.valideLe && !S.vus[c][e.id]; })
+          .sort(function (a, b) { return a.valideLe < b.valideLe ? -1 : a.valideLe > b.valideLe ? 1 : (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); })
+          .forEach(function (e) { S.vus[c][e.id] = 1; ajouter(c, 'ECRITURE_VALIDEE', e.id, e.validePar, e.valideLe); });
+      }
+      function verifPiste(c) {
+        var P = S.piste[c], prec = ORIGINE, i, m, r = { intacte: true, n: P.length, tete: S.tete[c], rupture: null };
+        for (i = 0; i < P.length; i++) {
+          m = P[i];
+          if (m.rang !== i + 1 || m.prec !== prec || sha256(maillon(m.rang, m.prec, m.acte, m.objet, m.par, m.le)) !== m.h) { r.intacte = false; r.rupture = { rang: i + 1, le: m.le }; break; }
+          prec = m.h;
+        }
+        if (r.intacte && P.length && (P[P.length - 1].h !== S.tete[c].h || P[P.length - 1].rang !== S.tete[c].rang)) { r.intacte = false; r.rupture = { rang: P.length + 1, le: P[P.length - 1].le }; }
+        return r;
+      }
+
+      /* ═════ Le fichier des écritures (STORY-1158) ═════ */
+      function champ(v) { var s = v == null ? '' : String(v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+      function fichier(c) {
+        var m = dernierClos(c), J = journal(c), fin = m ? finDeMois(m) : '', rows = [D0.colonnes.join(';')], d = 0, cr = 0, ids = [];
+        var ecr = m ? J.filter(function (e) { return (e.statut === 'PASSEE' || e.statut === 'VALIDEE') && e.date <= fin; }).sort(function (a, b) { return a.num < b.num ? -1 : a.num > b.num ? 1 : (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); }) : [];
+        ecr.forEach(function (e) {
+          ids.push(e.id);
+          e.lignes.forEach(function (l) {
+            var lettre = e.lettrage && l.compte === '411' ? 'L-' + e.lettrage : '';
+            rows.push([e.journal, e.num, e.date, e.piece || '', l.compte || '', l.aux || '', e.lib, l.debit, l.credit, lettre, e.valideLe || '', e.validePar || '', e.origine].map(champ).join(';'));
+            d += l.debit; cr += l.credit;
+          });
+        });
+        var texte = rows.join('\n') + '\n';
+        return { texte: texte, lignes: rows.length - 1, ecritures: ecr.length, debit: d, credit: cr, ids: ids, sha: sha256(texte), jusquau: fin, mois: m };
+      }
+      function nomFichier(c, f) { return 'ecritures-' + D0.annee + '-01-a-' + f.jusquau + '-' + c + '.csv'; }
+      function telecharger(nom, txt) {
+        try { var b = new Blob([txt], { type: 'text/plain;charset=utf-8' }), u = URL.createObjectURL(b), l = document.createElement('a'); l.href = u; l.download = nom; document.body.appendChild(l); l.click(); document.body.removeChild(l); setTimeout(function () { URL.revokeObjectURL(u); }, 500); } catch (x) { /* le navigateur refuse : le message suffit */ }
+      }
+      function texteDePreuve(c, x) {
+        return ['Preuve du fichier des écritures — ' + compta(c).nom, 'Fichier : ' + x.nom, 'Période : du 01/01/' + D0.annee + ' au ' + jjmmaa(x.jusquau) + ' (mois clos)', 'Écritures : ' + x.ecritures, 'Lignes : ' + x.lignes,
+          'Total des débits : ' + fcfa(x.debit), 'Total des crédits : ' + fcfa(x.credit), 'Empreinte SHA-256 du fichier : ' + x.sha, 'Tête de la piste d’audit à cette date : entrée n° ' + x.teteRang + ', empreinte ' + x.teteH,
+          'Exporté par ' + x.par + ' le ' + jjmmaa(x.le) + '.', 'Format : texte UTF-8, séparateur point-virgule, montants entiers en FCFA, une ligne par mouvement (format de Prospera : le Togo n’en impose pas).'].join('\n') + '\n';
+      }
+
+      /* ═════ L'écran ═════ */
+      function detailEcr(a, J) {
+        var h = '<div class="ano-voir" data-ano-voir="' + esc(a.key) + '">';
+        a.ids.forEach(function (id) {
+          var e = parId(J, id), pf = portefeuilleLigne(a.c, id);
+          if (!e) { h += '<div class="ano-note">' + IC.info + '<span>Mouvement ' + esc(id) + ' du ' + jjmmaa(pf.date) + ' : ' + esc(pf.lib || '') + ', ' + fcfa(Math.abs(pf.montant || 0)) + '.</span></div>'; return; }
+          h += '<div class="ano-ecr"><b>' + (e.num ? 'Écriture ' + esc(e.num) : 'Écriture ' + esc(e.id)) + '</b> <small>' + jjmmaa(e.date) + ' · ' + esc(JNOM[e.journal] || e.journal) + ' · ' + (e.statut === 'BROUILLARD' ? 'au brouillard' : 'validée par ' + esc(e.validePar) + ' le ' + jjmmaa(e.valideLe)) + (e.piece ? ' · pièce ' + esc(e.piece) : ' · aucune pièce') + '</small>';
+          h += '<div class="ano-sc"><table class="ano-tbl"><thead><tr><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead><tbody>';
+          e.lignes.forEach(function (l) { h += '<tr><td><span class="cpt">' + esc(l.compte || 'à choisir') + '</span> ' + esc(lib(l.compte) || (l.aux || '')) + (l.aux && lib(l.compte) ? ' <small>' + esc(l.aux) + '</small>' : '') + '</td><td class="n">' + (l.debit ? fr(l.debit) : '') + '</td><td class="n">' + (l.credit ? fr(l.credit) : '') + '</td></tr>'; });
+          h += '</tbody></table></div>';
+          if (e.caisse) h += '<button type="button" class="ano-lien" data-ano-act="caisse">Ouvrir la caisse pour la corriger</button>';
+          else if (e.sens === 'ACHAT') h += '<button type="button" class="ano-lien" data-ano-act="factures">Ouvrir les factures d’achat</button>';
+          h += '</div>';
+        });
+        return h + '</div>';
+      }
+      function carte(a, J) {
+        var r = regle(a.regle), open = !!U.voir[a.key], form = U.lever === a.key, motifs = D0.motifs[a.regle] || [], dp = droitPrep();
+        var h = '<div class="ano-card ' + r.g + '" data-ano-anom="' + esc(a.key) + '"><div class="top"><div><div class="t"><span class="ano-pill ' + (r.g === 'S' ? 'bad' : 'warn') + '">' + (r.g === 'S' ? 'À regarder en premier' : 'À vérifier') + '</span> ' + esc(r.nom) + '</div><small class="ano-ph">' + phrase(a, J) + '</small></div>';
+        h += '<div class="acts"><button type="button" class="btn btn-ghost btn-sm" data-ano-act="voir" data-id="' + esc(a.key) + '" aria-expanded="' + open + '">' + (open ? 'Masquer l’écriture' : 'Voir l’écriture') + '</button>';
+        h += '<button type="button" class="btn btn-primary btn-sm" data-ano-act="normal" data-id="' + esc(a.key) + '" data-ano-droit="1"' + (dp ? '' : ' disabled') + '>C’est normal</button></div></div>';
+        if (!dp) h += '<div class="foot"><small>' + IC.lock + ' ' + (U.sansDroit ? 'Vous n’avez pas le droit de passer des écritures : vous pouvez regarder, pas expliquer.' : 'Seul l’associé explique un point de la comptabilité du cabinet.') + '</small></div>';
+        if (open) h += '<div class="foot" style="display:block">' + detailEcr(a, J) + '</div>';
+        if (form && dp) {
+          var autre = U.motif === motifs.length - 1;
+          h += '<div class="ano-form" data-ano-form><label>Pourquoi est-ce normal ?<select data-ano-motif>' + '<option value="">Choisir…</option>' + motifs.map(function (m, i) { return '<option value="' + i + '"' + (U.motif === i ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') + '</select></label>';
+          if (autre) h += '<label>Votre explication<input type="text" data-ano-texte value="' + esc(U.texte) + '" placeholder="Une phrase suffit"></label>';
+          h += '<div class="row"><button type="button" class="btn btn-primary btn-sm" data-ano-act="garder" data-id="' + esc(a.key) + '" data-ano-droit="1"' + (U.motif == null || (autre && !(U.texte || '').trim()) ? ' disabled' : '') + '>Garder ce motif</button> <button type="button" class="btn btn-ghost btn-sm" data-ano-act="annuler">Annuler</button> <small>Le motif et votre nom sont gardés dans l’historique du dossier.</small></div></div>';
+        }
+        return h + '</div>';
+      }
+      function carteLevee(a, J) {
+        var l = levee(a), r = regle(a.regle);
+        return '<div class="ano-lev" data-ano-levee="' + esc(a.key) + '"><div><b>' + esc(r.nom) + '</b><small>' + phrase(a, J) + '</small><small>' + IC.ok + ' Expliqué par ' + esc(l.par) + ' le ' + jjmmaa(l.le) + ' : « ' + esc(l.motif) + ' »</small></div>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-ano-act="rouvrir" data-id="' + esc(a.key) + '" data-ano-droit="1"' + (droitPrep() ? '' : ' disabled') + '>Remettre à regarder</button></div>';
+      }
+      function hero(c, ouv) {
+        var n = ouv.length, x = S.exp[c];
+        if (n) {
+          var gs = ouv.filter(function (a) { return regle(a.regle).g === 'S'; }).length;
+          return '<div class="ano-hero bad"><div><b>' + pl(n, 'point à regarder', 'points à regarder') + ' dans le journal de ' + esc(compta(c).court) + '</b><span class="sub">' + (gs ? pl(gs, 'est sérieux', 'sont sérieux') + '. ' : '') + 'La machine ne change rien au journal : pour chaque point, vous dites « C’est normal » (avec la raison) ou vous allez corriger l’écriture.</span></div><div class="ano-acts"><button type="button" class="btn btn-primary" data-ano-act="premier">Regarder le premier</button></div></div>';
+        }
+        return '<div class="ano-hero ok"><div><b>' + IC.ok + ' Rien d’anormal dans le journal de ' + esc(compta(c).court) + '</b><span class="sub">Les ' + D0.regles.length + ' règles ont été passées' + (S.lancee[c] ? ' le ' + jjmmaa(S.lancee[c]) : ' à la dernière clôture de mois') + '. Étape suivante : sortir le fichier des écritures.</span></div><div class="ano-acts"><button type="button" class="btn btn-primary" data-ano-act="exporter" data-ano-droit="1"' + (droitExport() ? '' : ' disabled') + '>' + (x ? 'Exporter de nouveau' : 'Exporter les écritures') + '</button></div></div>';
+      }
+      function cartesRegles(c) {
+        var tous = moteur(c), pf = plafond(c), h = '<details class="ano-det"' + (U.ouv.regles ? ' open' : '') + ' data-ano-det="regles"><summary>Ce que la machine regarde (' + D0.regles.length + ' règles)</summary><ul class="ano-ol">';
+        D0.regles.forEach(function (r) {
+          var n = tous.filter(function (a) { return a.regle === r.code; }).length, att = r.code === 'ESPECES_AU_DELA_DU_PLAFOND' && pf == null;
+          h += '<li><span class="ano-pill ' + (att ? 'mute' : n ? (r.g === 'S' ? 'bad' : 'warn') : 'ok') + '">' + (att ? 'En attente' : n ? n + ' trouvé' + (n > 1 ? 's' : '') : 'Rien') + '</span> <b>' + esc(r.nom) + '</b><small>' + esc(r.detail) + (att ? ' Aucun plafond n’est fixé pour ce dossier : <button type="button" class="ano-lien" data-ano-act="caisse">fixer un plafond dans la caisse</button>.' : '') + '</small></li>';
+        });
+        return h + '</ul><div class="ano-acts" style="padding:0 0.85rem 0.6rem"><button type="button" class="btn btn-ghost btn-sm" data-ano-act="relancer">Relancer la vérification</button> <small class="ano-sm">Elles passent à chaque clôture de mois, et quand vous le demandez. Gravité et seuils (huit jours, sept jours) proposés, à valider par l’expert du cabinet. Le plafond n’a aucune valeur par défaut.</small></div></details>';
+      }
+      function carteExport(c) {
+        var f = fichier(c), x = S.exp[c], de = droitExport(), non = true, h;
+        h = '<div class="ano-card exp" data-ano-export><div class="top"><div><div class="t">' + ico('<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M9 15h6M9 11h3"/>', 16) + ' Le fichier des écritures</div>';
+        if (!f.mois) h += '<small>Aucun mois n’est encore clos : il n’y a rien à exporter. Le fichier se fait à partir de la clôture du mois.</small>';
+        else h += '<small>Pour le contrôleur fiscal : tout le journal général, écriture par écriture, avec de quoi prouver qu’aucune ligne n’a été retirée. Il portera <b>' + pl(f.ecritures, 'écriture validée', 'écritures validées') + '</b>, <b>' + pl(f.lignes, 'ligne', 'lignes') + '</b>, débit = crédit = <b>' + fcfa(f.debit) + '</b>.</small>';
+        h += '</div><div class="acts"><button type="button" class="btn btn-primary" data-ano-act="exporter" data-ano-droit="1"' + (de && f.mois ? '' : ' disabled') + '>Exporter les écritures</button></div></div>';
+        if (non) h += '<div class="foot"><div class="ano-note">' + IC.info + '<span>' + (f.mois ? 'L’exercice ' + D0.annee + ' n’est pas clos : le fichier porte seulement les mois déjà clos, de janvier à ' + MOIS[f.mois - 1] + '. Les mois suivants et les écritures encore au brouillard n’y sont pas.' : 'L’exercice ' + D0.annee + ' n’est pas clos.') + '</span></div></div>';
+        if (!de) h += '<div class="foot"><small>' + IC.lock + ' ' + (U.sansDroit ? 'Vous n’avez pas le droit de consulter la piste d’audit : l’export est fermé.' : 'L’export est réservé à l’associé du cabinet : il part chez le contrôleur.') + '</small></div>';
+        if (x) {
+          var vue = verifPiste(c), nouveau = f.mois && f.jusquau !== x.jusquau;
+          h += '<div class="ano-preuve" data-ano-preuve><b>' + IC.ok + ' Fichier prêt : ' + esc(x.nom) + '</b><div class="ano-tr"><div><small>Écritures</small><b>' + x.ecritures + '</b></div><div><small>Lignes</small><b>' + x.lignes + '</b></div><div><small>Total des débits</small><b>' + fcfa(x.debit) + '</b></div><div><small>Total des crédits</small><b>' + fcfa(x.credit) + '</b></div></div>';
+          h += '<div class="ano-note ' + (x.debit === x.credit ? '' : 'bad') + '">' + (x.debit === x.credit ? IC.ok + '<span>Les débits et les crédits sont égaux : le fichier est équilibré.</span>' : IC.warn + '<span>Les débits et les crédits ne sont pas égaux.</span>') + '</div>';
+          h += '<div class="ano-hashl"><small>Empreinte du fichier (SHA-256) : si une seule ligne change, elle change</small><code class="ano-hash" data-ano-sha>' + esc(x.sha) + '</code></div>';
+          h += '<div class="ano-hashl"><small>Tête de la piste d’audit à la date de l’export : entrée n° ' + x.teteRang + '</small><code class="ano-hash">' + esc(x.teteH) + '</code></div>';
+          h += '<div class="ano-acts"><button type="button" class="btn btn-primary btn-sm" data-ano-act="dl">Télécharger le fichier (CSV)</button> <button type="button" class="btn btn-ghost btn-sm" data-ano-act="dlpreuve">Télécharger la preuve</button> <button type="button" class="btn btn-ghost btn-sm" disabled title="Le fichier Excel arrive à la livraison : la maquette ne produit que le CSV">Excel (à la livraison)</button></div>';
+          if (nouveau) h += '<div class="ano-note warn">' + IC.warn + '<span>Un mois de plus a été clos depuis cet export : refaites-le pour que le fichier porte aussi ' + MOIS[f.mois - 1] + '.</span></div>';
+          h += '<div class="ano-note ' + (vue.intacte ? '' : 'bad') + '">' + (vue.intacte ? IC.ok + '<span>Exporté par ' + esc(x.par) + ' le ' + jjmmaa(x.le) + ', et écrit dans l’historique du dossier.</span>' : IC.warn + '<span>L’historique du dossier n’est plus entier : vérifiez-le ci-dessous avant de remettre ce fichier.</span>') + '</div></div>';
+        }
+        h += '<details class="ano-det in" data-ano-det="format"' + (U.ouv.format ? ' open' : '') + '><summary>Ce que contient le fichier</summary><div class="ano-fmt"><p>Un fichier texte (UTF-8), séparateur point-virgule, montants entiers en FCFA, <b>une ligne par mouvement</b>, dans l’ordre des numéros d’écriture. C’est le format de Prospera : le Togo n’en impose pas, et on ne reprend pas le format français. Un manifeste décrivant les colonnes est joint au fichier.</p><p class="ano-cols">' + ['Journal', 'Numéro', 'Date', 'Pièce', 'Compte', 'Tiers', 'Libellé', 'Débit', 'Crédit', 'Lettrage', 'Validée le', 'Validée par', 'Origine'].map(function (z) { return '<span>' + z + '</span>'; }).join('') + '</p></div></details>';
+        return h + '</div>';
+      }
+      function cartePiste(c) {
+        var v = U.vp[c], h = '<div class="ano-card" data-ano-piste><div class="top"><div><div class="t">' + ico('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>', 16) + ' L’historique du dossier est-il entier ?</div><small>Chaque écriture validée, chaque explication et chaque export y sont écrits à la suite, comme les maillons d’une chaîne. On peut la relire d’un bout à l’autre : si une ligne a été retirée, on le voit.</small></div><div class="acts"><button type="button" class="btn btn-ghost btn-sm" data-ano-act="verifier">Vérifier l’historique</button></div></div>';
+        if (v) h += '<div class="foot" style="display:block"><div class="ano-note ' + (v.intacte ? '' : 'bad') + '" data-ano-verif="' + (v.intacte ? 'ok' : 'rompue') + '">' + (v.intacte ? IC.ok + '<span>L’historique est entier : ' + pl(v.n, 'entrée', 'entrées') + ', la dernière porte l’empreinte ' + esc(v.tete.h.slice(0, 12)) + '… (entrée n° ' + v.tete.rang + ').</span>' : IC.warn + '<span>L’historique n’est plus entier à partir de l’entrée n° ' + v.rupture.rang + ' (dernière date connue : ' + jjmmaa(v.rupture.le) + ') : une écriture a été retirée ou modifiée. Ne remettez pas de fichier avant d’avoir compris pourquoi.</span>') + '</div></div>';
+        var P = S.piste[c].slice(-4).reverse();
+        h += '<details class="ano-det in" data-ano-det="histo"' + (U.ouv.histo ? ' open' : '') + '><summary>Les dernières lignes de l’historique (' + S.piste[c].length + ' en tout)</summary><ul class="ano-ol">' + P.map(function (m) { return '<li><b>n° ' + m.rang + '</b> · ' + esc(ACTE[m.acte] || m.acte) + (m.acte === 'ECRITURE_VALIDEE' ? ' ' + esc(m.objet) : '') + ' <small>' + esc(m.par) + ', ' + jjmmaa(m.le) + (m.texte ? ' : ' + esc(m.texte) : '') + '</small></li>'; }).join('') + '</ul></details>';
+        return h + '</div>';
+      }
+      function rend() {
+        if (!S) return;
+        synchro('kossi'); synchro('cabinet');
+        pastille();
+        if (!S.ouvert) { root.innerHTML = '<div class="ano-head"><div><h3>Anomalies et export des écritures</h3></div></div><div class="ano-empty"><p style="margin:0 0 0.6rem">Les anomalies du journal et l’export des écritures ne sont pas encore ouverts pour votre cabinet.</p><button type="button" class="btn btn-primary btn-sm" data-ano-act="demander">Demander l’ouverture</button></div>'; return; }
+        var c = U.compta, J = journal(c), A = moteur(c), ouv = A.filter(function (a) { return !levee(a); }), lev = A.filter(function (a) { return levee(a); });
+        var vis = ouv.filter(function (a) { return U.filtre === 'tout' || regle(a.regle).g === U.filtre; });
+        var nS = ouv.filter(function (a) { return regle(a.regle).g === 'S'; }).length, nV = ouv.length - nS;
+        var h = '<div class="ano-head"><div><h3>Anomalies et export des écritures</h3><p>' + (c === 'kossi' ? 'Le journal de ' + esc(compta(c).nom) + ' : ce qui ressemble à une erreur, puis le fichier à remettre au contrôleur.' : 'Le journal du cabinet lui-même : ses factures d’honoraires et ses encaissements.') + '</p></div>';
+        h += '<div class="ano-who" role="group" aria-label="Quelle comptabilité">' + D0.comptas.map(function (x) { var n = ouvertes(x.id).length; return '<button type="button" class="ano-chip" data-ano-compta="' + x.id + '" aria-pressed="' + (U.compta === x.id) + '">' + esc(x.court) + (n ? ' · ' + pl(n, 'point', 'points') : ' · rien à signaler') + '</button>'; }).join('') + '</div></div>';
+        if (U.msg) h += '<div class="ano-note" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
+        h += hero(c, ouv);
+        if (ouv.length) {
+          h += '<div class="ano-chips" role="group" aria-label="Filtrer par gravité">' + [['tout', 'Tous (' + ouv.length + ')'], ['S', 'À regarder en premier (' + nS + ')'], ['V', 'À vérifier (' + nV + ')']].map(function (z) { return '<button type="button" class="ano-chip" data-ano-filtre="' + z[0] + '" aria-pressed="' + (U.filtre === z[0]) + '">' + z[1] + '</button>'; }).join('') + '</div>';
+          h += '<div class="ano-list" data-ano-liste>' + vis.map(function (a) { return carte(a, J); }).join('') + '</div>';
+          if (!vis.length) h += '<div class="ano-empty">Aucun point dans cette gravité.</div>';
+        }
+        if (lev.length) h += '<details class="ano-det" data-ano-det="levees"' + (U.ouv.levees ? ' open' : '') + '><summary>Déjà expliquées (' + lev.length + ')</summary><div class="ano-list" style="padding:0.4rem 0.85rem 0.7rem">' + lev.map(function (a) { return carteLevee(a, J); }).join('') + '</div></details>';
+        h += cartesRegles(c);
+        h += '<div class="ano-note">' + IC.info + '<span>Les contrôles de fin de mois (TVA, caisse, banque, dettes sociales) se lisent dans <button type="button" class="ano-lien" data-ano-act="cloture">la clôture du mois</button>.</span></div>';
+        h += '<h4 class="ano-h">Le fichier à remettre au contrôleur</h4>';
+        h += carteExport(c);
+        h += cartePiste(c);
+        root.innerHTML = h;
+      }
+
+      /* ═════ Les gestes ═════ */
+      function trouve(key) { var r = null; moteur(U.compta).forEach(function (a) { if (a.key === key) r = a; }); return r; }
+      function agir(a, id) {
+        var c = U.compta, x, mot;
+        if (a === 'demander') { notify('success', 'Demande envoyée', 'Money Vibes ouvrira les anomalies et l’export pour votre cabinet.'); return; }
+        if (a === 'caisse') { aller('caissemm'); return; }
+        if (a === 'factures') { aller('factures'); return; }
+        if (a === 'cloture') { aller('cloture'); return; }
+        if (a === 'voir') { U.voir[id] = !U.voir[id]; }
+        else if (a === 'premier') { var o = ouvertes(c); if (o.length) { U.voir[o[0].key] = true; U.filtre = 'tout'; U.scroll = o[0].key; } }
+        else if (a === 'normal') { if (!droitPrep()) return; U.lever = id; U.motif = null; U.texte = ''; }
+        else if (a === 'annuler') { U.lever = null; U.motif = null; U.texte = ''; }
+        else if (a === 'garder') {
+          if (!droitPrep()) return; x = trouve(id); var ms = D0.motifs[x.regle]; if (U.motif == null) return;
+          mot = U.motif === ms.length - 1 ? (U.texte || '').trim() : ms[U.motif]; if (!mot) return;
+          (S.levees[c] = S.levees[c] || {})[id] = { motif: mot, par: qui(), le: D0.auj };
+          var mm = ajouter(c, 'ANOMALIE_LEVEE', regle(x.regle).code.toLowerCase().replace(/_/g, '-') + ':' + x.cle, qui(), D0.auj); mm.texte = mot;
+          U.lever = null; U.motif = null; U.texte = ''; U.msg = 'C’est noté : « ' + mot + ' ». Le motif et votre nom sont dans l’historique du dossier.';
+          notify('success', 'Anomalie expliquée', 'Le motif est gardé dans l’historique du dossier.');
+        }
+        else if (a === 'rouvrir') { if (!droitPrep()) return; delete S.levees[c][id]; U.msg = 'Le point est de nouveau à regarder.'; }
+        else if (a === 'exporter') {
+          if (!droitExport()) return; var f = fichier(c); if (!f.mois) return;
+          var v = verifPiste(c), tete = S.tete[c];
+          S.exp[c] = { nom: nomFichier(c, f), texte: f.texte, sha: f.sha, lignes: f.lignes, ecritures: f.ecritures, debit: f.debit, credit: f.credit, jusquau: f.jusquau, mois: f.mois, ids: f.ids, teteRang: tete.rang, teteH: tete.h, par: qui(), le: D0.auj, intacteAlExport: v.intacte };
+          var me = ajouter(c, 'FICHIER_EXPORTE', 'ecritures-' + c + '-' + f.jusquau, qui(), D0.auj); me.texte = 'janvier à ' + MOIS[f.mois - 1] + ', ' + f.ecritures + ' écritures';
+          U.msg = 'Le fichier est prêt : ' + pl(f.ecritures, 'écriture', 'écritures') + ', ' + pl(f.lignes, 'ligne', 'lignes') + ', débit = crédit. L’export est écrit dans l’historique du dossier.';
+          notify('success', 'Fichier des écritures prêt', 'Empreinte et preuve en dessous.');
+        }
+        else if (a === 'dl') { x = S.exp[c]; if (x) { telecharger(x.nom, x.texte); notify('success', 'Fichier téléchargé', x.nom); } return; }
+        else if (a === 'dlpreuve') { x = S.exp[c]; if (x) { telecharger('preuve-' + x.nom.replace(/\.csv$/, '') + '.txt', texteDePreuve(c, x)); notify('success', 'Preuve téléchargée', 'Elle donne l’empreinte, les totaux et la tête de l’historique.'); } return; }
+        else if (a === 'verifier') { U.vp[c] = verifPiste(c); }
+        else if (a === 'relancer') { S.lancee[c] = D0.auj; var nn = ouvertes(c).length; U.msg = 'Les ' + D0.regles.length + ' règles ont été repassées sur le journal : ' + (nn ? pl(nn, 'point reste à regarder', 'points restent à regarder') : 'rien d’anormal') + '. Le journal n’a pas changé.'; }
+        rend();
+        if (U.scroll) { var cb = root.querySelector('[data-ano-anom="' + U.scroll.replace(/"/g, '\\"') + '"]'); U.scroll = null; try { if (cb && cb.scrollIntoView) cb.scrollIntoView({ block: 'nearest' }); } catch (x2) { /* défilement refusé : sans conséquence */ } }
+      }
+      root.addEventListener('click', function (ev) {
+        var co = ev.target.closest('[data-ano-compta]'), b = ev.target.closest('[data-ano-act]'), fl = ev.target.closest('[data-ano-filtre]');
+        if (co) { U.compta = co.dataset.anoCompta; U.msg = null; U.lever = null; U.motif = null; return rend(); }
+        if (fl) { U.filtre = fl.dataset.anoFiltre; return rend(); }
+        if (b && !b.disabled) agir(b.dataset.anoAct, b.dataset.id);
+      });
+      root.addEventListener('toggle', function (ev) { var d = ev.target; if (d.getAttribute && d.hasAttribute('data-ano-det')) U.ouv[d.getAttribute('data-ano-det')] = d.open; }, true);
+      root.addEventListener('change', function (ev) {
+        var t = ev.target; if (!t.matches) return;
+        if (t.matches('[data-ano-motif]')) { U.motif = t.value === '' ? null : +t.value; return rend(); }
+      });
+      root.addEventListener('input', function (ev) {
+        var t = ev.target; if (!t.matches) return;
+        if (t.matches('[data-ano-texte]')) { U.texte = t.value; var bg = root.querySelector('[data-ano-act="garder"]'); if (bg) bg.disabled = !droitPrep() || !(U.texte || '').trim(); }
+      });
+      var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(rend, 0); });
+      document.addEventListener('click', function (ev) { var t = ev.target.closest && ev.target.closest('.atl-tab, [data-ecr-root], [data-ecr-bench], [data-clm-root], [data-clm-bench], [data-fxe-root], [data-fxe-bench], [data-cai-root], [data-cai-bench]'); if (t && S) setTimeout(rend, 0); });
+
+      function remettre() {
+        S = { ouvert: true, levees: { kossi: {}, cabinet: {} }, extra: { kossi: [], cabinet: [] }, piste: { kossi: [], cabinet: [] }, tete: { kossi: null, cabinet: null }, vus: { kossi: {}, cabinet: {} }, exp: { kossi: null, cabinet: null }, lancee: { kossi: null, cabinet: null } };
+        D0.comptas.forEach(function (cc) { ajouter(cc.id, 'EXERCICE_OUVERT', 'exercice-' + D0.annee, D0.par, D0.annee + '-01-02'); });
+        U = { compta: 'kossi', filtre: 'tout', voir: {}, lever: null, motif: null, texte: '', msg: null, sansDroit: false, ouv: {}, vp: { kossi: null, cabinet: null }, scroll: null };
+        rend();
+      }
+
+      /* ═════ Contrôles exposés : window.__lot8c163.verifier() rend [] si tout tient ═════ */
+      function verifier() {
+        var bad = [];
+        function eq(a, b, m) { if (a !== b) bad.push(m + ' : ' + a + ' ≠ ' + b); }
+        if (sha256('abc') !== 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad') bad.push('SHA-256 : le vecteur de test « abc » ne tombe pas juste');
+        if (sha256('abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq') !== '248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1') bad.push('SHA-256 : le vecteur de 56 octets (deux blocs) ne tombe pas juste');
+        var att = D0.attendu;
+        D0.comptas.forEach(function (cc) {
+          var c = cc.id, J = journal(c), A = moteur(c);
+          /* 1 · les anomalies attendues sont là, ouvertes ou expliquées, avec leurs écritures */
+          (att.anomalies[c] || []).forEach(function (w) {
+            var t = A.filter(function (a) { return a.regle === w.regle && a.ids.join(',') === w.ids.join(','); })[0];
+            if (!t && !(c === 'kossi' && w.regle === 'SANS_PIECE' && !s162())) bad.push(c + ' : l’anomalie attendue ' + w.regle + ' (' + w.ids.join(', ') + ') n’est pas trouvée');
+          });
+          A.forEach(function (a) {
+            if (!a.ids.length) bad.push(c + ' : une anomalie sans écriture (' + a.regle + ')');
+            a.ids.forEach(function (id) { if (!parId(J, id) && !portefeuilleLigne(c, id).id) bad.push(c + ' : l’anomalie ' + a.regle + ' cite une écriture inconnue ' + id); });
+            var l = levee(a); if (l && (!l.motif || !l.par || !l.le)) bad.push(c + ' : une anomalie expliquée sans motif ou sans nom');
+          });
+          Object.keys(S.levees[c]).forEach(function (k) { if (!S.piste[c].some(function (m) { return m.acte === 'ANOMALIE_LEVEE' && m.texte === S.levees[c][k].motif; })) bad.push(c + ' : un motif n’est pas écrit dans l’historique'); });
+          /* 2 · le fichier : débit = crédit, ordre des numéros, validées seules, mois clos seuls */
+          var f = fichier(c);
+          eq(f.debit, f.credit, c + ' : le fichier n’est pas équilibré');
+          eq(f.texte.split('\n').length - 2, f.lignes, c + ' : nombre de lignes du fichier');
+          J.filter(function (e) { return f.ids.indexOf(e.id) >= 0; }).forEach(function (e) { if (e.statut === 'BROUILLARD' || e.statut === 'PROPOSEE') bad.push(c + ' : ' + e.id + ' est exportée sans être validée'); if (f.mois && e.date > finDeMois(f.mois)) bad.push(c + ' : ' + e.id + ' est exportée hors des mois clos'); });
+          var nums = f.ids.map(function (id) { return parId(J, id).num; }); eq(nums.join(','), nums.slice().sort().join(','), c + ' : ordre des numéros');
+          var x = S.exp[c];
+          if (x) {
+            eq(sha256(x.texte), x.sha, c + ' : l’empreinte du fichier exporté ne se recalcule pas');
+            eq(x.texte.split('\n').length - 2, x.lignes, c + ' : lignes de l’export');
+            eq(x.debit, x.credit, c + ' : l’export n’est pas équilibré');
+            if (!/^[0-9a-f]{64}$/.test(x.sha) || !/^[0-9a-f]{64}$/.test(x.teteH)) bad.push(c + ' : empreinte absente ou mal formée');
+            if (!S.piste[c].some(function (m) { return m.acte === 'FICHIER_EXPORTE'; })) bad.push(c + ' : l’export n’est pas écrit dans l’historique');
+            if (!S.piste[c].some(function (m) { return m.rang === x.teteRang && m.h === x.teteH; }) && !S.rompue) bad.push(c + ' : la tête de l’historique de l’export n’est plus dans la chaîne');
+          }
+          /* 3 · la chaîne : intacte, sauf quand le banc l'a rompue */
+          var v = verifPiste(c);
+          if (S.rompue === c) { if (v.intacte) bad.push(c + ' : l’historique rompu par le banc n’est pas vu'); } else if (!v.intacte) bad.push(c + ' : l’historique n’est pas entier (entrée n° ' + v.rupture.rang + ')');
+          if (S.piste[c].length === att.pisteN[c] && !S.rompue && !(S.exp[c]) && !Object.keys(S.levees[c]).length) eq(S.tete[c].h, att.pisteTete[c].h, c + ' : tête de l’historique de départ');
+        });
+        /* 4 · l'état de départ redonne le fichier du générateur (empreinte comprise) */
+        D0.comptas.forEach(function (cc) {
+          var c = cc.id, f = fichier(c), w = att.export[c];
+          if (f.mois === D0.closJusquaMois && f.ids.join(',') === w.ids.join(',')) { eq(f.sha, w.sha, c + ' : l’empreinte du fichier de départ'); eq(f.lignes, w.lignes, c + ' : lignes du fichier de départ'); eq(f.debit, w.debit, c + ' : débits du fichier de départ'); }
+        });
+        /* 5 · l'écran */
+        if (S.ouvert) {
+          var c2 = U.compta, o2 = ouvertes(c2), bh = root.querySelector('.ano-hero'); if (!bh) bad.push('écran : pas de geste principal');
+          if (o2.length && !root.querySelector('[data-ano-act="premier"]')) bad.push('écran : pas de bouton « regarder le premier »');
+          if (!o2.length && !root.querySelector('.ano-hero.ok')) bad.push('écran : rien à signaler mais le geste ne propose pas l’export');
+          eq(root.querySelectorAll('[data-ano-anom]').length, o2.filter(function (a) { return U.filtre === 'tout' || regle(a.regle).g === U.filtre; }).length, 'écran : une carte par anomalie visible');
+          [].forEach.call(root.querySelectorAll('[data-ano-anom]'), function (k) {
+            if (!k.querySelector('[data-ano-act="voir"]') || !k.querySelector('[data-ano-act="normal"]')) bad.push('écran : une anomalie sans « Voir l’écriture » ou sans « C’est normal »');
+            if (!k.querySelector('.ano-ph') || !k.querySelector('.ano-ph').textContent.trim()) bad.push('écran : une anomalie sans phrase');
+          });
+          if (!root.querySelector('[data-ano-export]')) bad.push('écran : pas d’export');
+          if (!/n’est pas clos/.test(root.textContent)) bad.push('écran : l’exercice non clos n’est pas dit en une phrase');
+          if (S.exp[c2] && (!root.querySelector('[data-ano-sha]') || root.querySelector('[data-ano-sha]').textContent !== S.exp[c2].sha)) bad.push('écran : l’empreinte affichée n’est pas celle du fichier');
+          if (U.sansDroit) [].forEach.call(root.querySelectorAll('[data-ano-droit="1"]'), function (b) { if (!b.disabled) bad.push('écran : un geste reste actif sans le droit : ' + b.getAttribute('data-ano-act')); });
+          if (!admin()) [].forEach.call(root.querySelectorAll('[data-ano-act="exporter"]'), function (b) { if (!b.disabled) bad.push('écran : un collaborateur peut exporter'); });
+          var txt = root.textContent; if (/\b[A-Z]{3,}(_[A-Z0-9]+)+\b/.test(txt)) bad.push('écran : un code de refus est visible (' + (txt.match(/\b[A-Z]{3,}(_[A-Z0-9]+)+\b/) || [''])[0] + ')');
+          if (/\bundefined\b|\bNaN\b|\[object/.test(txt)) bad.push('écran : un texte vide ou illisible est visible');
+        }
+        /* 6 · les écrans voisins relisent le même fil */
+        ['__lot8c159', '__lot8c160', '__lot8c161', '__lot8c162'].forEach(function (n) { try { var v2 = window[n] && window[n].verifier(); if (v2 && v2.length) bad.push(n.replace('__lot8c', 'FE-') + ' ne tient plus : ' + v2[0]); } catch (x2) { /* l'écran voisin n'est pas là */ } });
+        return bad;
+      }
+
+      /* ═════ Banc d'essai ═════ */
+      function voisins() { try { window.__lot8c159.rejouer(); window.__lot8c160.rejouer(); window.__lot8c161.rejouer(); window.__lot8c162.rejouer(); } catch (x) { /* les écrans voisins reviennent à neuf s'ils sont là */ } }
+      function lever(c, regleCode) { var a = moteur(c).filter(function (z) { return z.regle === regleCode && !levee(z); })[0]; if (!a) return; U.compta = c; (S.levees[c] = S.levees[c] || {})[a.key] = { motif: D0.motifs[a.regle][0], par: 'Awa Diallo', le: D0.auj }; var m = ajouter(c, 'ANOMALIE_LEVEE', a.regle.toLowerCase().replace(/_/g, '-') + ':' + a.cle, 'Awa Diallo', D0.auj); m.texte = D0.motifs[a.regle][0]; }
+      function banc(k) {
+        var r;
+        if (k === 'neuf') { voisins(); remettre(); }
+        else {
+          if (!S.ouvert && k !== 'ferme') S.ouvert = true;
+          if (['ferme', 'sansdroit', 'avecdroit', 'collab', 'associe'].indexOf(k) < 0) { voisins(); remettre(); }
+          if (k === 'kossi') { /* l'état de départ */ }
+          else if (k === 'cabinet') { U.compta = 'cabinet'; }
+          else if (k === 'doublon') { U.voir[moteur('kossi').filter(function (a) { return a.regle === 'FACTURE_EN_DOUBLE'; })[0].key] = true; }
+          else if (k === 'normal') { var a0 = moteur('kossi').filter(function (a) { return a.regle === 'ATTENTE_ANCIEN'; })[0]; U.lever = a0.key; U.motif = null; }
+          else if (k === 'levee') { lever('kossi', 'FACTURE_EN_DOUBLE'); U.ouv.levees = true; }
+          else if (k === 'tout') { ['FACTURE_EN_DOUBLE', 'ATTENTE_ANCIEN', 'SANS_PIECE'].forEach(function (z) { lever('kossi', z); }); }
+          else if (k === 'plafond') { try { window.__lot8c162.etat().cais.kossi.plafD = D0.attendu.plafondEssai.montant; } catch (x) { /* sans la caisse, pas de plafond */ } }
+          else if (k === 'client') { var J = journal('cabinet'), so = 0; J.forEach(function (e) { e.lignes.forEach(function (l) { if (l.compte === '411' && l.aux === 'Pharmacie du Golfe') so += l.debit - l.credit; }); });
+            S.extra.cabinet.push({ id: 'DEMO-TROP-PERCU', num: null, date: D0.auj, journal: 'BQ', statut: 'BROUILLARD', lib: 'Encaissement de Pharmacie du Golfe (exemple de démonstration)', tiers: null, ref: null, sens: null, piece: 'Relevé de la banque', mode: null,
+              lignes: [{ compte: '521', aux: null, debit: so + 59000, credit: 0 }, { compte: '411', aux: 'Pharmacie du Golfe', debit: 0, credit: so + 59000 }], origine: 'ENCAISSEMENT', validePar: null, valideLe: null, lettrage: null, contreDe: null }); U.compta = 'cabinet'; }
+          else if (k === 'exporteCabinet') { U.compta = 'cabinet'; agir('exporter'); }
+          else if (k === 'exporteKossi') { U.compta = 'kossi'; agir('exporter'); }
+          else if (k === 'rupture') { U.compta = 'cabinet'; agir('exporter'); var P = S.piste.cabinet, i = Math.floor(P.length / 2); P.splice(i, 1); S.rompue = 'cabinet'; U.vp.cabinet = verifPiste('cabinet'); }
+          else if (k === 'verifie') { U.compta = 'cabinet'; U.vp.cabinet = verifPiste('cabinet'); }
+          else if (k === 'ferme') { S.ouvert = !S.ouvert; notify('success', S.ouvert ? 'Anomalies et export ouverts' : 'Anomalies et export non ouverts', S.ouvert ? 'L’onglet revient.' : 'L’onglet dit que le module n’est pas ouvert.'); }
+          else if (k === 'sansdroit') U.sansDroit = true;
+          else if (k === 'avecdroit') U.sansDroit = false;
+          else if (k === 'collab') { r = document.querySelector('#roleSeg [data-role="user"]'); if (r) r.click(); U.compta = 'kossi'; }
+          else if (k === 'associe') { r = document.querySelector('#roleSeg [data-role="admin"]'); if (r) r.click(); }
+        }
+        var tb = document.querySelector('.atl-tab[data-atl-tab="anomalies"]'); if (tb) tb.click();
+        rend();
+      }
+      document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-ano-bench]'); if (b && S) banc(b.dataset.anoBench); });
+      window.__lot8c163 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, moteur: moteur, journal: journal, fichier: fichier, verifPiste: verifPiste, sha256: sha256 };
       remettre();
     })();
   })();
