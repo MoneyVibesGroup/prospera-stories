@@ -4410,6 +4410,108 @@
     [data-re-root] .re-tbl th { width: 7rem; }
     [data-re-root] .re-tbl { font-size: 0.8rem; }
   }
+  /* ═══ Lot 8 · FE-143 : les archives du client (fonds, boîtes, lots, recherche) ═══ */
+  [data-arc-root] { display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.88rem; min-width: 0; }
+  [data-arc-root] * { min-width: 0; }
+  [data-arc-root] svg { flex: none; }
+  [data-arc-root] .arc-card { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.8rem 0.95rem; }
+  [data-arc-root] .arc-head { display: flex; gap: 0.8rem 1.2rem; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+  [data-arc-root] .arc-head h3 { margin: 0; font-size: 1.05rem; }
+  [data-arc-root] .arc-head .sub { font-size: 0.8rem; color: var(--muted-fg); margin-top: 0.25rem; display: flex; gap: 0.3rem 0.6rem; flex-wrap: wrap; align-items: center; }
+  [data-arc-root] .arc-stat { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-arc-root] .arc-stat > div { border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.55rem 0.7rem; background: var(--card); font-size: 0.74rem; color: var(--muted-fg); }
+  [data-arc-root] .arc-stat b { display: block; font-size: 1.15rem; color: var(--foreground); font-variant-numeric: tabular-nums; margin-top: 0.1rem; }
+  [data-arc-root] .arc-stat small { display: block; font-size: 0.7rem; color: var(--muted-fg); margin-top: 0.15rem; line-height: 1.35; }
+  [data-arc-root] .arc-next { display: flex; flex-direction: column; gap: 0.45rem; border: 1px solid var(--border-strong); border-radius: 0.7rem; background: var(--hover-surface); padding: 0.7rem 0.85rem; }
+  [data-arc-root] .arc-next > b { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); }
+  [data-arc-root] .arc-todo { display: flex; gap: 0.5rem 0.8rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  [data-arc-root] .arc-todo > span { flex: 1 1 14rem; line-height: 1.4; }
+  [data-arc-root] .arc-todo.late > span { color: var(--danger); font-weight: 600; }
+  [data-arc-root] .btn { white-space: normal; height: auto; min-height: 2.4rem; padding-top: 0.3rem; padding-bottom: 0.3rem; max-width: 100%; text-align: left; justify-content: center; }
+  [data-arc-root] .btn.btn-sm { min-height: 2.2rem; }
+  [data-arc-root] .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  [data-arc-root] .arc-tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+  [data-arc-root] .arc-tabs button { font: inherit; font-size: 0.85rem; font-weight: 600; min-height: 2.4rem; padding: 0.3rem 0.85rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted-fg); cursor: pointer; }
+  [data-arc-root] .arc-tabs button[aria-selected="true"] { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+  [data-arc-root] .arc-search { display: flex; flex-direction: column; gap: 0.6rem; }
+  [data-arc-root] .arc-search input[type="search"], [data-arc-root] .arc-search input[type="text"] { width: 100%; font: inherit; font-size: 1rem; min-height: 2.9rem; padding: 0.4rem 0.8rem; border: 1px solid var(--border-strong); border-radius: 0.6rem; background: var(--card); color: var(--foreground); }
+  [data-arc-root] .arc-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
+  [data-arc-root] .arc-chips .lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); margin-right: 0.2rem; }
+  [data-arc-root] .arc-chip { font: inherit; font-size: 0.8rem; min-height: 2rem; padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-arc-root] .arc-chip[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-arc-root] details.arc-more > summary { cursor: pointer; font-size: 0.84rem; font-weight: 700; color: var(--link); }
+  [data-arc-root] .arc-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; margin-top: 0.6rem; }
+  [data-arc-root] label.arc-f { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.76rem; font-weight: 600; color: var(--muted-fg); }
+  [data-arc-root] label.arc-f input, [data-arc-root] label.arc-f select, [data-arc-root] label.arc-f textarea { font: inherit; font-size: 0.9rem; font-weight: 400; min-height: 2.4rem; padding: 0.3rem 0.55rem; border: 1px solid var(--border-strong); border-radius: 0.45rem; background: var(--card); color: var(--foreground); width: 100%; }
+  [data-arc-root] label.arc-chk { display: flex; gap: 0.5rem; align-items: center; font-size: 0.86rem; min-height: 2.2rem; }
+  [data-arc-root] .arc-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); overflow: hidden; }
+  [data-arc-root] .arc-list > .cap { padding: 0.5rem 0.8rem; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-fg); background: var(--hover-surface); border-bottom: 1px solid var(--border); }
+  [data-arc-root] .arc-row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 2fr) auto; gap: 0.35rem 0.8rem; align-items: center; padding: 0.6rem 0.8rem; border-top: 1px solid var(--border); }
+  [data-arc-root] .arc-list > .cap + .arc-row { border-top: 0; }
+  [data-arc-root] .arc-row .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-arc-root] .arc-row small { display: block; font-size: 0.74rem; color: var(--muted-fg); font-weight: 400; }
+  [data-arc-root] .arc-row .m { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+  [data-arc-root] .arc-row .o { font-size: 0.82rem; line-height: 1.4; overflow-wrap: anywhere; }
+  [data-arc-root] .arc-row .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-arc-root] .arc-row.boite { grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.3fr) auto; }
+  [data-arc-root] .arc-row.lot { grid-template-columns: minmax(0, 1fr); }
+  [data-arc-root] .arc-row.sub { grid-template-columns: minmax(0, 1fr) auto; background: var(--hover-surface); }
+  [data-arc-root] .arc-empty { padding: 1.4rem 1rem; text-align: center; color: var(--muted-fg); }
+  [data-arc-root] .arc-pill { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; border: 1px solid transparent; white-space: normal; }
+  [data-arc-root] .arc-pill.ok { background: var(--success-soft); color: var(--success); }
+  [data-arc-root] .arc-pill.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-arc-root] .arc-pill.ko { background: var(--danger-soft); color: var(--danger); }
+  [data-arc-root] .arc-pill.mute { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
+  [data-arc-root] .arc-pill.info { background: rgb(37 99 235 / 0.12); color: #2563eb; }
+  [data-arc-root] .arc-pill.soon { background: var(--hover-surface); color: var(--muted-fg); border: 1px dashed var(--border-strong); }
+  [data-arc-root] .arc-steps { display: flex; gap: 0.25rem; align-items: center; flex-wrap: wrap; font-size: 0.72rem; color: var(--muted-fg); }
+  [data-arc-root] .arc-steps i { font-style: normal; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid var(--border); }
+  [data-arc-root] .arc-steps i.fait { background: var(--success-soft); color: var(--success); border-color: transparent; }
+  [data-arc-root] .arc-steps i.cour { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 700; }
+  [data-arc-root] .arc-steps i.ano { background: var(--danger-soft); color: var(--danger); border-color: transparent; font-weight: 700; }
+  [data-arc-root] .arc-bar { height: 0.45rem; border-radius: 999px; background: var(--border); overflow: hidden; }
+  [data-arc-root] .arc-bar > i { display: block; height: 100%; background: var(--success); }
+  [data-arc-root] .arc-note { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.45; }
+  [data-arc-root] .arc-note.ko { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+  [data-arc-root] .arc-note.ok { background: var(--success-soft); border-color: transparent; }
+  [data-arc-root] .arc-note small { display: block; font-size: 0.76rem; color: var(--muted-fg); margin-top: 0.2rem; }
+  [data-arc-root] .arc-kv { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.3rem 0.8rem; margin: 0; font-size: 0.86rem; }
+  [data-arc-root] .arc-kv dt { color: var(--muted-fg); }
+  [data-arc-root] .arc-kv dd { margin: 0; overflow-wrap: anywhere; }
+  [data-arc-root] .arc-cart { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.2rem 0.8rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; padding: 0.5rem 0.7rem; background: var(--hover-surface); font-size: 0.78rem; }
+  [data-arc-root] .arc-cart span { color: var(--muted-fg); display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  [data-arc-root] .arc-cart b { overflow-wrap: anywhere; }
+  [data-arc-root] .arc-doc { border: 1px solid var(--border-strong); border-radius: 0.4rem; background: #fff; color: #1f2937; padding: 1rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.84rem; }
+  [data-arc-root] .arc-doc h4 { margin: 0; font-size: 1rem; }
+  [data-arc-root] .arc-doc .ln { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dotted #cbd5e1; padding-bottom: 0.2rem; }
+  [data-arc-root] .arc-etiq { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.8rem; align-items: center; }
+  [data-arc-root] .arc-cote { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.02em; }
+  [data-arc-root] .arc-qr { width: 5.6rem; height: 5.6rem; }
+  [data-arc-root] .arc-cp { display: flex; flex-direction: column; gap: 0.4rem; }
+  [data-arc-root] .arc-cp .it { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.4rem 0; border-top: 1px dashed var(--border); }
+  [data-arc-root] .arc-cp .it:first-child { border-top: 0; }
+  [data-arc-root] .arc-cp .it > span { flex: 1; }
+  [data-arc-root] .arc-ov { position: fixed; inset: 0; z-index: 96; background: rgb(0 0 0 / 0.55); display: grid; place-items: center; padding: 0.8rem; }
+  [data-arc-root] .arc-ov[hidden] { display: none; }
+  [data-arc-root] .arc-box { width: min(38rem, 100%); max-height: calc(100vh - 1.6rem); overflow: auto; background: var(--card); color: var(--foreground); border-radius: 0.8rem; border: 1px solid var(--border-strong); display: flex; flex-direction: column; }
+  [data-arc-root] .arc-box > header { display: flex; gap: 0.6rem; justify-content: space-between; align-items: flex-start; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); }
+  [data-arc-root] .arc-box > header b { font-size: 1rem; display: block; }
+  [data-arc-root] .arc-box > header small { color: var(--muted-fg); font-size: 0.78rem; }
+  [data-arc-root] .arc-box > .bd { padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-arc-root] .arc-box > footer { display: flex; gap: 0.5rem; justify-content: flex-end; flex-wrap: wrap; padding: 0.7rem 1rem; border-top: 1px solid var(--border); background: var(--hover-surface); }
+  [data-arc-root] .arc-ligne-bt { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; gap: 0.4rem; align-items: center; }
+  [data-arc-root] .arc-gap { display: flex; gap: 0.5rem; align-items: flex-start; margin-top: 0.5rem; font-size: 0.78rem; }
+  [data-arc-root] .arc-gap .arc-pill { flex: none; }
+  @media (max-width: 40rem) {
+    [data-arc-root] .arc-stat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-arc-root] .arc-row, [data-arc-root] .arc-row.boite { grid-template-columns: minmax(0, 1fr); }
+    [data-arc-root] .arc-row .m { text-align: left; }
+    [data-arc-root] .arc-row .acts { justify-content: flex-start; }
+    [data-arc-root] .arc-kv { grid-template-columns: minmax(0, 1fr); }
+    [data-arc-root] .arc-cart { grid-template-columns: minmax(0, 1fr); }
+    [data-arc-root] .arc-etiq { grid-template-columns: minmax(0, 1fr); }
+    [data-arc-root] .arc-box > footer .btn { flex: 1 1 100%; }
+  }
 </style>
 
 <div class="ribbon">
@@ -5891,6 +5993,7 @@
                   <button type="button" role="tab" aria-selected="false" data-dc-tab="financement">Financement</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="plan">Plan comptable</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="memoire">Choix mémorisés</button>
+                <button type="button" role="tab" aria-selected="false" data-dc-tab="archives">Archives du client</button>
                 </div>
 
                 <!-- Panneaux d'action, mêmes mécaniques que l'édition de configuration -->
@@ -6297,6 +6400,34 @@
               <div class="plan-wrap" data-dc-tabpanel="memoire" hidden>
                 <div class="card-surface" style="padding:1.1rem"><div data-mem-root="dos"></div></div>
                 <div class="dc-note" data-note><b>FE-150 · mémoire du dossier.</b> <code>GET /dossiers/{d}/memoire-des-choix</code> et <code>…/cahiers/memoire-des-choix</code> ; oublier : <code>DELETE …/{memoireId}</code> (qui peut saisir), journalisé. La mémoire du dossier apprend à l’inscription ; celle du cabinet à la validation ; un brouillard abandonné désapprend (essayez « Abandonner » dans le brouillard).</div>
+              </div>
+
+              <!-- ═════ LOT 8 · FE-143 · LES ARCHIVES DU CLIENT ═════
+                   Un geste : chercher. L’étape suivante est proposée en haut ; le vocabulaire d’archiviste se dit simplement
+                   (emplacement = cote, vérifier le rangement = récolement, classer au fonds = verser). -->
+              <div class="plan-wrap" data-dc-tabpanel="archives" hidden>
+                <div data-arc-root></div>
+                <script type="application/json" id="arcData">{"auj":"2026-11-29","dossier":{"nom":"Ets Kossi Distribution","nif":"1000745307","gerant":"Komlan Kossi"},"fonds":{"numero":"ARC-2026-KOSSI-00001","code":"KOSSI","periode":["2019-01-01","2026-12-31"],"etat":"OUVERT","ouvertLe":"2026-10-12","ouvertPar":"Awa Diallo","fermeture":null,"naturesAttendues":["FACTURE_ACHAT","FACTURE_VENTE","RELEVE_BANCAIRE","BULLETIN_PAIE","DECLARATION_FISCALE","LIASSE","STATUTS","EXTRAIT_RCCM","CARTE_NIF_CFE"]},"referentiel":{"version":"2026.3","source":"AUDCIF art. 24, livres et pièces justificatives, 10 ans (à confirmer : Q-SC-3)"},"natures":[{"code":"FACTURE_ACHAT","libelle":"Facture d'achat","rubrique":"ANNUEL","sousRubrique":"ACHATS","sensible":false,"ans":10,"pointDeDepart":"FIN_EXERCICE"},{"code":"FACTURE_VENTE","libelle":"Facture de vente","rubrique":"ANNUEL","sousRubrique":"VENTES","sensible":false,"ans":10,"pointDeDepart":"FIN_EXERCICE"},{"code":"RELEVE_BANCAIRE","libelle":"Relevé bancaire","rubrique":"ANNUEL","sousRubrique":"TRESORERIE","sensible":false,"ans":10,"pointDeDepart":"FIN_EXERCICE"},{"code":"BULLETIN_PAIE","libelle":"Bulletin de paie","rubrique":"ANNUEL","sousRubrique":"SOCIAL","sensible":true,"ans":10,"pointDeDepart":"FIN_EXERCICE"},{"code":"DECLARATION_FISCALE","libelle":"Déclaration fiscale","rubrique":"ANNUEL","sousRubrique":"FISCAL","sensible":false,"ans":10,"pointDeDepart":"FIN_EXERCICE"},{"code":"LIASSE","libelle":"Liasse","rubrique":"ANNUEL","sousRubrique":"ETATS","sensible":false,"ans":10,"pointDeDepart":"FIN_EXERCICE"},{"code":"STATUTS","libelle":"Statuts","rubrique":"PERMANENT","sousRubrique":"JURIDIQUE","sensible":false,"ans":10,"pointDeDepart":"FIN_MISSION"},{"code":"EXTRAIT_RCCM","libelle":"Extrait RCCM","rubrique":"PERMANENT","sousRubrique":"JURIDIQUE","sensible":false,"ans":10,"pointDeDepart":"FIN_MISSION"},{"code":"CARTE_NIF_CFE","libelle":"Carte NIF ou CFE","rubrique":"PERMANENT","sousRubrique":"JURIDIQUE","sensible":false,"ans":10,"pointDeDepart":"FIN_MISSION"}],"receptions":[{"numero":"REC-2026-00004","remisPar":"Komlan Kossi","remisLe":"2026-10-12","periode":["2019-01-01","2025-12-31"],"boiteIds":["bx1","bx2","bx3","bx4","bx5","bx6"]},{"numero":"REC-2026-00005","remisPar":"Komlan Kossi","remisLe":"2026-11-25","periode":["2025-01-01","2026-11-25"],"boiteIds":["bx7"]}],"boites":[{"boiteId":"bx1","receptionNumero":"REC-2026-00004","rang":1,"libelle":"2019 : achats et statuts","periode":["2019-01-01","2019-12-31"],"etat":"BON","cote":{"local":"L1","travee":"T1","tablette":"TAB1","boite":"B1","rang":"R1"},"presence":"EN_PLACE"},{"boiteId":"bx2","receptionNumero":"REC-2026-00004","rang":2,"libelle":"2020 : achats et relevés","periode":["2020-01-01","2020-12-31"],"etat":"BON","cote":{"local":"L1","travee":"T1","tablette":"TAB1","boite":"B2","rang":"R1"},"presence":"SORTIE"},{"boiteId":"bx3","receptionNumero":"REC-2026-00004","rang":3,"libelle":"2021 : achats et relevés","periode":["2021-01-01","2021-12-31"],"etat":"ABIME","observation":"Coin écrasé, pièces lisibles","cote":{"local":"L1","travee":"T1","tablette":"TAB1","boite":"B3","rang":"R1"},"presence":"EN_PLACE"},{"boiteId":"bx4","receptionNumero":"REC-2026-00004","rang":4,"libelle":"2022 et 2023 : achats","periode":["2022-01-01","2023-12-31"],"etat":"BON","cote":{"local":"L1","travee":"T1","tablette":"TAB1","boite":"B4","rang":"R1"},"presence":"EN_PLACE"},{"boiteId":"bx5","receptionNumero":"REC-2026-00004","rang":5,"libelle":"2024 : achats et ventes","periode":["2024-01-01","2024-12-31"],"etat":"BON","cote":{"local":"L1","travee":"T1","tablette":"TAB2","boite":"B1","rang":"R1"},"presence":"EN_PLACE"},{"boiteId":"bx6","receptionNumero":"REC-2026-00004","rang":6,"libelle":"2025 : achats, paie et courrier","periode":["2025-01-01","2025-12-31"],"etat":"BON","cote":{"local":"L1","travee":"T1","tablette":"TAB2","boite":"B2","rang":"R1"},"presence":"EN_PLACE"},{"boiteId":"bx7","receptionNumero":"REC-2026-00005","rang":1,"libelle":"Courrier divers","periode":["2025-01-01","2026-11-25"],"etat":"INCOMPLET","observation":"Il manque la couverture","cote":null,"presence":"EN_PLACE"}],"lots":[{"lotId":"lt11","reference":"LOT-2026-00011","origine":"Reprise du papier 2019 à 2025","flux":"REPRISE","documentsAnnonces":21,"pagesAnnoncees":48,"etat":"ARCHIVE","creeLe":"2026-10-13"},{"lotId":"lt14","reference":"LOT-2026-00014","origine":"Courrier de février et mars 2026","flux":"COURANT","documentsAnnonces":3,"pagesAnnoncees":5,"etat":"CONTROLE_QUALITE","creeLe":"2026-11-18"},{"lotId":"lt15","reference":"LOT-2026-00015","origine":"Courrier du 16/11","flux":"COURANT","documentsAnnonces":2,"pagesAnnoncees":2,"etat":"INDEXATION","creeLe":"2026-11-26"},{"lotId":"lt16","reference":"LOT-2026-00016","origine":"Boîtes reçues le 25/11, à numériser","flux":"COURANT","documentsAnnonces":40,"pagesAnnoncees":220,"etat":"EN_ATTENTE","creeLe":"2026-11-27"}],"pieces":[{"pieceId":"pc01","nature":"FACTURE_ACHAT","exercice":2019,"date":"2019-06-14","tiers":"CEET","reference":"FA-0007","montant":71980,"lotId":"lt11","boiteId":"bx1","texteLu":"CEET facture électricité Lomé juin 2019","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc02","nature":"FACTURE_ACHAT","exercice":2019,"date":"2019-09-05","tiers":"TOGOCOM","reference":"T-0102","montant":17700,"lotId":"lt11","boiteId":"bx1","texteLu":"TOGOCOM facture téléphone septembre 2019","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc03","nature":"FACTURE_ACHAT","exercice":2020,"date":"2020-02-11","tiers":"CEET","reference":"FA-0031","montant":82600,"lotId":"lt11","boiteId":"bx2","texteLu":"CEET facture électricité Lomé février 2020","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc04","nature":"RELEVE_BANCAIRE","exercice":2020,"date":"2020-03-31","tiers":"UTB","reference":"RB-2020-03","montant":null,"lotId":"lt11","boiteId":"bx2","texteLu":"UTB relevé de compte mars 2020","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc05","nature":"FACTURE_ACHAT","exercice":2020,"date":"2020-07-20","tiers":"SODIGAZ","reference":"SG-2210","montant":47200,"lotId":"lt11","boiteId":"bx2","texteLu":"SODIGAZ facture gaz juillet 2020","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc06","nature":"FACTURE_ACHAT","exercice":2021,"date":"2021-05-08","tiers":"CEET","reference":"FA-0058","montant":88500,"lotId":"lt11","boiteId":"bx3","texteLu":"CEET facture électricité Lomé mai 2021","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc07","nature":"RELEVE_BANCAIRE","exercice":2021,"date":"2021-06-30","tiers":"UTB","reference":"RB-2021-06","montant":null,"lotId":"lt11","boiteId":"bx3","texteLu":"UTB relevé de compte juin 2021","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc08","nature":"FACTURE_ACHAT","exercice":2021,"date":"2021-10-12","tiers":"TOGOCOM","reference":"T-0188","montant":23600,"lotId":"lt11","boiteId":"bx3","texteLu":"TOGOCOM facture téléphone octobre 2021","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc09","nature":"FACTURE_ACHAT","exercice":2022,"date":"2022-03-09","tiers":"CEET","reference":"FA-0084","montant":90100,"lotId":"lt11","boiteId":"bx4","texteLu":"CEET facture électricité Lomé mars 2022","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc10","nature":"FACTURE_ACHAT","exercice":2022,"date":"2022-11-02","tiers":"SODIGAZ","reference":"SG-3305","montant":53100,"lotId":"lt11","boiteId":"bx4","texteLu":"SODIGAZ facture gaz novembre 2022","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc11","nature":"FACTURE_ACHAT","exercice":2023,"date":"2023-04-17","tiers":"CEET","reference":"FA-0102","montant":96760,"lotId":"lt11","boiteId":"bx4","texteLu":"CEET facture électricité Lomé avril 2023","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc12","nature":"RELEVE_BANCAIRE","exercice":2023,"date":"2023-12-31","tiers":"UTB","reference":"RB-2023-12","montant":null,"lotId":"lt11","boiteId":"bx4","texteLu":"UTB relevé de compte décembre 2023","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc13","nature":"FACTURE_ACHAT","exercice":2024,"date":"2024-01-23","tiers":"CEET","reference":"FA-0118","montant":101270,"lotId":"lt11","boiteId":"bx5","texteLu":"CEET facture électricité Lomé janvier 2024","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc14","nature":"FACTURE_VENTE","exercice":2024,"date":"2024-05-15","tiers":"Mairie de Kara","reference":"FV-0210","montant":1180000,"lotId":"lt11","boiteId":"bx5","texteLu":"Mairie de Kara facture de vente fournitures mai 2024","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc15","nature":"FACTURE_ACHAT","exercice":2024,"date":"2024-08-21","tiers":"TOGOCOM","reference":"T-0301","montant":27140,"lotId":"lt11","boiteId":"bx5","texteLu":"TOGOCOM facture téléphone août 2024","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc16","nature":"RELEVE_BANCAIRE","exercice":2024,"date":"2024-12-31","tiers":"UTB","reference":"RB-2024-12","montant":null,"lotId":"lt11","boiteId":"bx5","texteLu":"UTB relevé de compte décembre 2024","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc17","nature":"FACTURE_ACHAT","exercice":2025,"date":"2025-02-10","tiers":"CEET","reference":"FA-0127","montant":106200,"lotId":"lt11","boiteId":"bx6","texteLu":"CEET facture électricité Lomé février 2025","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc18","nature":"FACTURE_ACHAT","exercice":2025,"date":"2025-06-18","tiers":"SODIGAZ","reference":"SG-4100","montant":56640,"lotId":"lt11","boiteId":"bx6","texteLu":"SODIGAZ facture gaz juin 2025","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc19","nature":"BULLETIN_PAIE","exercice":2025,"date":"2025-03-31","tiers":"Employé n° 1","reference":"BP-2025-03-01","montant":null,"lotId":"lt11","boiteId":"bx6","texteLu":"bulletin de paie mars 2025","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc20","nature":"BULLETIN_PAIE","exercice":2025,"date":"2025-03-31","tiers":"Employé n° 2","reference":"BP-2025-03-02","montant":null,"lotId":"lt11","boiteId":"bx6","texteLu":"bulletin de paie mars 2025","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc21","nature":"DECLARATION_FISCALE","exercice":2025,"date":"2026-01-15","tiers":"DGI","reference":"TVA-2025-12","montant":null,"lotId":"lt11","boiteId":"bx6","texteLu":"DGI déclaration de TVA décembre 2025","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc22","nature":"FACTURE_ACHAT","exercice":2026,"date":"2026-02-27","tiers":"CEET","reference":"FA-0139","montant":94400,"lotId":"lt14","boiteId":null,"texteLu":"CEET facture électricité Lomé février 2026","controle":"EN_CONTROLE","indexee":true,"bordereau":null},{"pieceId":"pc23","nature":"FACTURE_ACHAT","exercice":2026,"date":"2026-03-12","tiers":"CEET","reference":"FA-0142","montant":118000,"lotId":"lt14","boiteId":null,"texteLu":"CEET facture électricité Lomé mars 2026","controle":"EN_CONTROLE","indexee":true,"bordereau":null},{"pieceId":"pc24","nature":"RELEVE_BANCAIRE","exercice":2026,"date":"2026-02-28","tiers":"UTB","reference":"RB-2026-02","montant":null,"lotId":"lt14","boiteId":null,"texteLu":"UTB relevé de compte février 2026","controle":"EN_CONTROLE","indexee":true,"bordereau":null},{"pieceId":"pc25","nature":"FACTURE_ACHAT","exercice":2026,"date":null,"tiers":null,"reference":null,"montant":null,"lotId":"lt15","boiteId":null,"texteLu":"SODIGAZ facture gaz SG-5498","controle":"EN_CONTROLE","indexee":false,"lu":{"nature":"FACTURE_ACHAT","exercice":2026,"date":"2026-03-03","tiers":"SODIGAZ","reference":"SG-5498","montant":94400},"bordereau":null},{"pieceId":"pc26","nature":"FACTURE_ACHAT","exercice":2026,"date":null,"tiers":null,"reference":null,"montant":null,"lotId":"lt15","boiteId":null,"texteLu":"SODIGAZ facture gaz SG-5521","controle":"EN_CONTROLE","indexee":false,"lu":{"nature":"FACTURE_ACHAT","exercice":2026,"date":"2026-03-28","tiers":"SODIGAZ","reference":"SG-5521","montant":94400},"bordereau":null},{"pieceId":"pc27","nature":"STATUTS","exercice":null,"date":"2019-03-02","tiers":"Ets Kossi Distribution","reference":"STATUTS-2019","montant":null,"lotId":null,"boiteId":null,"texteLu":"statuts Ets Kossi Distribution Lomé gérant Komlan Kossi","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc28","nature":"EXTRAIT_RCCM","exercice":null,"date":"2019-03-20","tiers":"Ets Kossi Distribution","reference":"TG-LOM-2019-A-1204","montant":null,"lotId":null,"boiteId":null,"texteLu":"extrait du registre du commerce TG-LOM-2019-A-1204","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc29","nature":"CARTE_NIF_CFE","exercice":null,"date":"2019-03-25","tiers":"Ets Kossi Distribution","reference":"1000745307","montant":null,"lotId":null,"boiteId":null,"texteLu":"carte NIF 1000745307 Ets Kossi Distribution","controle":"CONTROLEE","indexee":true,"bordereau":0},{"pieceId":"pc30","nature":"LIASSE","exercice":2025,"date":"2025-12-31","tiers":"Ets Kossi Distribution","reference":"LIASSE-2025","montant":null,"lotId":null,"boiteId":null,"texteLu":"liasse 2025 bilan compte de résultat Ets Kossi Distribution","controle":"CONTROLEE","indexee":true,"bordereau":0}],"bordereaux":[{"rang":0,"numero":"ARC-2026-KOSSI-00001","verseLe":"2026-10-15","versePar":"Awa Diallo","pieceIds":["pc01","pc02","pc03","pc04","pc05","pc06","pc07","pc08","pc09","pc10","pc11","pc12","pc13","pc14","pc15","pc16","pc17","pc18","pc19","pc20","pc21","pc27","pc28","pc29","pc30"],"scelle":true,"scelleLe":"2026-10-15"}],"sorties":[{"sortieId":"so1","boiteId":"bx2","pieceId":null,"motif":"Contrôle fiscal : justificatifs 2020","emprunteur":"Kofi Santos","retourPrevuLe":"2026-11-20","sortiLe":"2026-11-10","sortiPar":"Awa Diallo","rentreLe":null},{"sortieId":"so2","boiteId":"bx1","pieceId":"pc02","motif":"Litige sur la facture de septembre 2019","emprunteur":"Kofi Santos","retourPrevuLe":"2026-12-02","sortiLe":"2026-11-25","sortiPar":"Awa Diallo","rentreLe":null}],"recolements":[],"restitutions":[],"autres":[{"dossier":"Agro-export Kpalimé (exemple)","fonds":"ARC-2026-AGRO-00001","nature":"FACTURE_ACHAT","exercice":2024,"date":"2024-09-10","tiers":"CEET","reference":"FA-0412","montant":142700,"cote":"L2 / T1 / TAB1 / B4 / R2"},{"dossier":"Boutique Adjo (exemple)","fonds":"ARC-2026-ADJO-00001","nature":"FACTURE_ACHAT","exercice":2023,"date":"2023-03-02","tiers":"CEET","reference":"FA-0066","montant":35400,"cote":"L2 / T3 / TAB1 / B1 / R1"}],"verification":{"le":"2026-11-02","pieces":25,"ecarts":0},"quota":{"volumeOctets":431292416,"quotaOctets":21474836480,"source":"SERVICE","depasse":false},"pieceDeposees":[],"tolerance":0,"cles":{"lotSuivant":17,"receptionSuivante":6,"restitutionSuivante":1}}</script>
+                <div class="dc-note" data-note><b>FE-143 · les archives du client.</b> Onglet « Archives du client » de la fiche dossier (le mot « archiver » reste à la fermeture du dossier, D-SC-5). Routes de <code>document-service</code> (STORY-1087, 1088, 1119 → 1125), sous <code>/api/v1/ged/cabinet</code>, droits lus par <code>GET /moi/droits</code> : l’archiviste a les sept, le collaborateur seulement <code>ged:piece:consulter</code>, l’associé <code>ged:fonds:gerer</code> + consulter + sensible. Rôle « Collaborateur » du bandeau : lecture seule, <code>403 DROIT_INSUFFISANT</code> sur le reste.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Retrouver</b> : <code>GET …/fonds/{numero}/recherche?q&amp;mois&amp;nature&amp;exercice&amp;montantMin&amp;montantMax</code> (un texte lu se cherche par mot entier, un tiers ou une référence par début de mot ; le texte d’une nature sensible n’est jamais cherché) ; « chez mes autres clients » : <code>GET …/cabinet/recherche</code> (STORY-1122). La copie : <code>GET …/pieces/{id}/versions/{v}/contenu</code> ; la cote de l’original vient de <code>GET …/pieces/{id}</code> (<code>original</code>).</li>
+  <li><b>Boîtes</b> : <code>POST …/fonds/{n}/receptions</code> (1 à 500 boîtes, <code>BON|ABIME|INCOMPLET</code>), <code>PUT …/boites/{id}/cote</code> (<code>409 COTE_PRISE</code>), <code>GET …/boites/{id}/etiquette</code> (PDF + QR, <code>409 COTE_ABSENTE</code>), <code>PUT …/pieces/{id}/original</code>, <code>POST …/boites/{id}/sorties</code> (<code>409 DEJA_SORTIE</code>, <code>PIECE_HORS_BOITE</code>), <code>POST …/sorties/{id}/retour</code> (<code>409 DEJA_RENTREE</code>), <code>GET …/sorties?enRetard=true</code>, <code>POST …/recolements</code> (écarts <code>MANQUANTE</code>, <code>EN_TROP</code>, <code>SORTIE_NON_RENTREE</code>), <code>POST …/restitutions</code> (<code>409 BOITE_SORTIE</code>).</li>
+  <li><b>Numériser et classer</b> : <code>POST …/lots</code>, <code>POST …/lots/{id}/etat</code> (<code>409 LOT_NON_CONTROLE</code> avec les pièces nommées, <code>400 MOTIF_D_ANOMALIE</code>, <code>409 TRANSITION_INTERDITE</code>, <code>409 LOT_FERME</code>), <code>POST …/pieces/{id}/indexation</code> et <code>/controle</code>, <code>POST …/fonds/{n}/versements</code> (<code>409 AUCUNE_PIECE_NOUVELLE</code>, <code>409 FONDS_FERME</code>), <code>POST …/bordereaux/{rang}/scellement</code> (<code>409 SCELLE_PRECEDENT_ABSENT</code>, <code>DEJA_SCELLE</code>), <code>POST …/verification</code>.</li>
+  <li><b>Le fonds</b> : durée de conservation lue du référentiel <code>ged-cabinet-2026.3</code> (10 ans après la fin de l’exercice, ou de la mission pour le dossier permanent ; D-1088-7), jamais saisie ; <code>GET …/quota</code> (alerte seulement, jamais un blocage) ; contrôle des empreintes, certificat d’intégrité, attestation de numérisation (STORY-1119) ; <code>POST …/fonds/{n}/fermeture</code> et exports (STORY-1120).</li>
+  </ul></div>
+                <div class="dc-note dc-gap" data-note><b>Écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Pas de liste des lots</b> (<code>document-service</code>, <b>B</b>) : seuls <code>POST /lots</code>, <code>GET /lots/{id}</code> et <code>POST /lots/{id}/etat</code> existent ; un lot n’est lié à aucun client à sa création (le lien vient de ses pièces). L’écran ne sait donc lister que les lots dont une pièce est déjà au fonds ; le lot « reçu le 25/11, à numériser » (vide) suppose un <code>dossierId</code> ou <code>fondsNumero</code> facultatif à la création et un <code>GET …/lots?fonds=</code>. À demander à B avant le code.</li>
+  <li><b>Pas de route en lot</b> pour « Garder ce qui a été lu » et « Tout valider » (<b>A</b>) : l’écran boucle sur <code>…/indexation</code> et <code>…/controle</code>, une pièce après l’autre.</li>
+  <li><code>GET …/sorties</code> rend les sorties de tout le cabinet (<b>A</b>) : l’écran garde celles du fonds par <code>fondsNumero</code>.</li>
+  <li><b>Bientôt, rien de promis</b> : la destruction visée des pièces échues (STORY-1121, livrée côté serveur, écran à part : fiche à écrire par A) ; les rappels par e-mail d’un retard (le fait est publié, <code>notification-service</code> chez D ne le consomme pas encore) ; la suggestion de classement « Repris de votre classement du 12/03 » (FE-151, après validation de cette maquette).</li>
+  </ul></div>
+                <div class="dc-note" data-note><b>Chiffres : aucun n’est écrit à la main.</b> Les pièces de 2026 reprennent les factures et les dates du prototype (<code>#facData</code> : CEET FA-0139 et FA-0142, SODIGAZ SG-5498 et SG-5521) ; les relevés sont UTB comme au rapprochement. Le nombre de pièces du fonds est la somme de ses lots et de ses pièces déposées directement, et aussi la somme de ses boîtes et de ses pièces sans papier ; une pièce sortie n’est jamais « en place » ; la durée de conservation vient du référentiel. Le script <code>prototypes/exemples/generer-archives-fe143.py</code> s’arrête si une identité ne tient pas, et <code>window.__lot8arc.verifier()</code> rend <code>[]</code> si tout tient.
+                  <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-143).</b>
+                    <button class="btn btn-ghost btn-sm" type="button" data-arc-bench="rejouer">Remettre l’écran à neuf</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-arc-bench="trois">Une facture de 2019 en trois gestes</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-arc-bench="quota">Quota dépassé</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-arc-bench="ferme">Fonds fermé</button></div></div>
               </div>
 
               <div class="fin" data-dc-tabpanel="financement" data-fin-root hidden>
@@ -23275,6 +23406,7 @@
         root.hidden = nom !== 'financement';
         var planPanel = open.querySelector('[data-dc-tabpanel="plan"]'); if (planPanel) planPanel.hidden = nom !== 'plan';
         var memPanel = open.querySelector('[data-dc-tabpanel="memoire"]'); if (memPanel) memPanel.hidden = nom !== 'memoire';
+        var arcPanel = open.querySelector('[data-dc-tabpanel="archives"]'); if (arcPanel) arcPanel.hidden = nom !== 'archives';
       }
       tabs.forEach(function (b) { b.addEventListener('click', function () { afficherOnglet(b.dataset.dcTab); }); });
 
@@ -30220,6 +30352,663 @@
         return b;
       }
       window.__lot7corr = { verifier: verifier };
+    })();
+    /* ═══════════════ LOT 8 · FE-143 : les archives du client (fonds, boîtes, lots, recherche) ═══════════════
+       Données : #arcData, produites et vérifiées par prototypes/exemples/generer-archives-fe143.py (les montants de 2026
+       sont RELUS de #facData). Le JS ne recalcule que ce que le serveur calcule aussi : la durée de conservation
+       (référentiel ged-cabinet-2026.3), la présence d'une boîte ou d'une pièce, les écarts d'un récolement, le retard
+       d'une sortie. Les refus portent les codes de document-service (STORY-1087, 1088, 1119, 1120). */
+    (function () {
+      var root = document.querySelector('[data-arc-root]'), elD = document.getElementById('arcData');
+      if (!root || !elD) return;
+      var D0 = JSON.parse(elD.textContent), S, U, ETATS, CUR, SEQ;
+      var AUJ = D0.auj;
+      function copie(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function fr(n) { return String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      function jjmmaa(iso) { if (!iso) return ''; var p = String(iso).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+      function jj(iso) { var p = String(iso).split('-'); return p[2] + '/' + p[1]; }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function ms(iso) { var p = iso.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+      function ecartJours(de, a) { return Math.round((ms(a) - ms(de)) / 86400000); }
+      function plusJours(iso, n) { var d = new Date(ms(iso) + n * 86400000); return d.toISOString().slice(0, 10); }
+      function norm(s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+      var IC = {
+        box: ico('<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/>'),
+        search: ico('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+        plus: ico('<path d="M12 5v14M5 12h14"/>'), x: ico('<path d="M18 6 6 18M6 6l12 12"/>'),
+        warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>', 15),
+        info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 14),
+        next: ico('<path d="M5 12h14M12 5l7 7-7 7"/>', 15)
+      };
+      function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
+      function qui() { return admin() ? 'Awa Diallo' : 'Kofi Santos'; }
+      /* droits : CAB_COLLABORATEUR = ged:piece:consulter seul ; l'archiviste ou l'administrateur : les sept (STORY-979) */
+      function peut(d) { return admin() || d === 'consulter'; }
+      var REFUS_DROIT = '403 DROIT_INSUFFISANT : réservé à l’archiviste du cabinet.';
+
+      /* ── Lecture du référentiel et des liens ── */
+      function nat(code) { var r = null; S.natures.forEach(function (n) { if (n.code === code) r = n; }); return r || { code: code, libelle: code, sensible: false, ans: 10, pointDeDepart: 'FIN_EXERCICE' }; }
+      function pieceDe(id) { var r = null; S.pieces.forEach(function (p) { if (p.pieceId === id) r = p; }); return r; }
+      function boiteDe(id) { var r = null; S.boites.forEach(function (b) { if (b.boiteId === id) r = b; }); return r; }
+      function lotDe(id) { var r = null; S.lots.forEach(function (l) { if (l.lotId === id) r = l; }); return r; }
+      function coteTxt(c) { return c ? [c.local, c.travee, c.tablette, c.boite, c.rang].join(' / ') : ''; }
+      function cleCote(c) { return [c.local, c.travee, c.tablette, c.boite, c.rang].map(function (x) { return String(x).trim().toUpperCase(); }).join('|'); }
+      function visible(p) { return !nat(p.nature).sensible || peut('sensible') && admin(); }
+      function sortieOuverte(f) { var r = null; S.sorties.forEach(function (s) { if (!s.rentreLe && f(s)) r = s; }); return r; }
+      function retard(s) { if (s.rentreLe) return 0; var j = ecartJours(s.retourPrevuLe, AUJ) - S.tolerance; return j > 0 ? j : 0; }
+      /* la présence d'une pièce : une pièce sortie n'est JAMAIS « en place » */
+      function presencePiece(p) {
+        if (!p.boiteId) return { k: 'AUCUNE' };
+        var b = boiteDe(p.boiteId), s = sortieOuverte(function (x) { return x.boiteId === p.boiteId && (!x.pieceId || x.pieceId === p.pieceId); });
+        if (s) return { k: 'SORTIE', s: s, b: b };
+        if (b.presence === 'RESTITUEE') return { k: 'RESTITUEE', b: b };
+        return { k: 'EN_PLACE', b: b };
+      }
+      function conservation(p) {
+        var n = nat(p.nature), fin = S.fonds.periode[1];
+        if (n.pointDeDepart === 'FIN_MISSION') return { ans: n.ans, depart: 'la fin de la mission', jusquau: (+fin.slice(0, 4) + n.ans) + '-12-31' };
+        if (!p.exercice) return { ans: n.ans, depart: 'la fin de l’exercice', jusquau: null };
+        return { ans: n.ans, depart: 'la fin de l’exercice ' + p.exercice, jusquau: (p.exercice + n.ans) + '-12-31' };
+      }
+      function hash(s) { var h = 2166136261, i, out = ''; for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } for (i = 0; i < 4; i++) { h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; out += ('00000000' + h.toString(16)).slice(-8); } return out; }
+      function boitesVivantes() { return S.boites.filter(function (b) { return b.presence !== 'RESTITUEE'; }); }
+      function dejaVersee(p) { return p.bordereau !== null && p.bordereau !== undefined; }
+
+      /* ── Mesures affichées (jamais saisies) ── */
+      function mesures() {
+        var P = S.pieces, B = S.boites, m = {};
+        m.n = P.length;
+        m.parLot = P.filter(function (p) { return p.lotId; }).length;
+        m.deposees = P.filter(function (p) { return !p.lotId; }).length;
+        m.relies = P.filter(function (p) { return p.boiteId; }).length;
+        m.sansPapier = m.n - m.relies;
+        m.boites = B.length;
+        m.enPlace = B.filter(function (b) { return b.presence === 'EN_PLACE'; }).length;
+        m.sorties = B.filter(function (b) { return b.presence === 'SORTIE'; }).length;
+        m.rendues = B.filter(function (b) { return b.presence === 'RESTITUEE'; }).length;
+        m.sansCote = B.filter(function (b) { return !b.cote && b.presence !== 'RESTITUEE'; }).length;
+        m.versees = P.filter(dejaVersee).length;
+        m.masquees = P.filter(function (p) { return !visible(p); }).length;
+        m.piecesDehors = S.sorties.filter(function (s) { return !s.rentreLe && s.pieceId; }).length;
+        return m;
+      }
+
+      /* ── Pièces de présentation ── */
+      function pill(k, t) { return '<span class="arc-pill ' + k + '">' + t + '</span>'; }
+      function btn(act, t, cls, id, dis) { return '<button type="button" class="btn ' + (cls || 'btn-ghost btn-sm') + '" data-arc="' + act + '"' + (id != null ? ' data-id="' + esc(id) + '"' : '') + (dis ? ' disabled title="' + esc(REFUS_DROIT) + '"' : '') + '>' + t + '</button>'; }
+      function gerer(act, t, cls, id) { return btn(act, t, cls, id, !peut('gerer')); }
+      function cartouche(edite) {
+        return '<div class="arc-cart"><div><span>Dénomination</span><b>' + esc(S.dossier.nom) + '</b></div><div><span>Fonds</span><b>' + esc(S.fonds.numero) + '</b></div><div><span>Édité le</span><b>' + jjmmaa(edite || AUJ) + '</b></div></div>';
+      }
+      var ETAT_LOT = { EN_ATTENTE: 'Reçu', SCAN_EN_COURS: 'Numérisation', INDEXATION: 'Classement', CONTROLE_QUALITE: 'Contrôle', ARCHIVE: 'Archivé', ANOMALIE: 'Anomalie' };
+      var ORDRE_LOT = ['EN_ATTENTE', 'SCAN_EN_COURS', 'INDEXATION', 'CONTROLE_QUALITE', 'ARCHIVE'];
+      var SUIVANT = { EN_ATTENTE: 'SCAN_EN_COURS', SCAN_EN_COURS: 'INDEXATION', INDEXATION: 'CONTROLE_QUALITE', CONTROLE_QUALITE: 'ARCHIVE' };
+      var VERBE_LOT = { EN_ATTENTE: 'Commencer la numérisation', SCAN_EN_COURS: 'Passer au classement', INDEXATION: 'Passer au contrôle', CONTROLE_QUALITE: 'Archiver le lot' };
+      var ETAT_BOITE = { BON: 'Bon état', ABIME: 'Abîmée', INCOMPLET: 'Incomplète' };
+      var ETAT_CTRL = { EN_CONTROLE: ['warn', 'À contrôler'], CONTROLEE: ['ok', 'Contrôlée'], REJETEE: ['ko', 'Rejetée'] };
+
+      function origine(p) {
+        var pr = presencePiece(p);
+        if (pr.k === 'AUCUNE') return '<span class="arc-pill mute">Pas de papier relié</span>' + (peut('gerer') && !p.boiteId && S.boites.length ? ' ' + btn('relier', 'Relier à sa boîte', 'btn-ghost btn-sm', p.pieceId) : '');
+        var b = pr.b, txt = esc(b.libelle) + (b.cote ? ' · <b>' + esc(coteTxt(b.cote)) + '</b>' : ' · emplacement à poser');
+        if (pr.k === 'SORTIE') { var r = retard(pr.s); return pill(r ? 'ko' : 'warn', 'Sortie') + ' chez ' + esc(pr.s.emprunteur) + ', retour prévu le ' + jjmmaa(pr.s.retourPrevuLe) + (r ? ' ' + pill('ko', pl(r, 'jour', 'jours') + ' de retard') : '') + '<small>Boîte : ' + txt + '</small>'; }
+        if (pr.k === 'RESTITUEE') return pill('mute', 'Rendue au client') + '<small>Boîte : ' + esc(b.libelle) + '</small>';
+        return pill('ok', 'En place') + ' ' + txt;
+      }
+
+      /* ── La recherche (FR-9 : retrouver en moins de trois gestes) ── */
+      function mots(s) { return norm(s).split(/[^a-z0-9\-]+/).filter(Boolean); }
+      function trouve(p, q) {
+        var w = mots(q), idx = mots([p.tiers, p.reference].join(' ')), lu = nat(p.nature).sensible ? [] : mots(p.texteLu);
+        return w.every(function (x) { return idx.some(function (t) { return t.indexOf(x) === 0; }) || lu.indexOf(x) >= 0; });
+      }
+      function resultats() {
+        var f = U.f, out = S.pieces.filter(function (p) {
+          if (!visible(p) || !p.indexee) return false;
+          if (f.q && !trouve(p, f.q)) return false;
+          if (f.nature && p.nature !== f.nature) return false;
+          if (f.ex && String(p.exercice) !== f.ex) return false;
+          if (f.mois && String(p.date || '').slice(0, 7) !== f.mois) return false;
+          if (f.min !== '' && (p.montant == null || p.montant < +f.min)) return false;
+          if (f.max !== '' && (p.montant == null || p.montant > +f.max)) return false;
+          return true;
+        });
+        out.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+        return out;
+      }
+      function autresResultats() {
+        if (!U.f.tous) return [];
+        var f = U.f;
+        return S.autres.filter(function (a) {
+          if (f.q && !trouve({ tiers: a.tiers, reference: a.reference, nature: a.nature, texteLu: a.tiers + ' ' + a.reference }, f.q)) return false;
+          if (f.nature && a.nature !== f.nature) return false;
+          if (f.ex && String(a.exercice) !== f.ex) return false;
+          if (f.mois && a.date.slice(0, 7) !== f.mois) return false;
+          if (f.min !== '' && a.montant < +f.min) return false;
+          if (f.max !== '' && a.montant > +f.max) return false;
+          return true;
+        });
+      }
+      function ligneP(p) {
+        var n = nat(p.nature);
+        return '<div class="arc-row" data-arc-piece="' + p.pieceId + '"><div class="t">' + esc(p.tiers) + ' · ' + esc(p.reference) + '<small>' + esc(n.libelle) + (p.exercice ? ' · exercice ' + p.exercice : ' · dossier permanent') + (n.sensible ? ' · réservée' : '') + '</small></div>'
+          + '<div>' + jjmmaa(p.date) + '</div><div class="m">' + (p.montant != null ? fr(p.montant) + ' F' : '<small>sans montant</small>') + '</div>'
+          + '<div class="o">' + origine(p) + '</div><div class="acts">' + btn('piece', 'Ouvrir la copie', 'btn-primary btn-sm', p.pieceId) + '</div></div>';
+      }
+      function ligneAutre(a) {
+        return '<div class="arc-row"><div class="t">' + esc(a.tiers) + ' · ' + esc(a.reference) + '<small>' + esc(nat(a.nature).libelle) + ' · client : ' + esc(a.dossier) + '</small></div><div>' + jjmmaa(a.date) + '</div><div class="m">' + fr(a.montant) + ' F</div>'
+          + '<div class="o"><span class="arc-pill ok">En place</span> <b>' + esc(a.cote) + '</b><small>Fonds ' + esc(a.fonds) + '</small></div><div class="acts">' + pill('mute', 'Autre dossier') + '</div></div>';
+      }
+      function rendRes() {
+        var host = root.querySelector('[data-arc-res]'); if (!host) return;
+        var r = resultats(), a = autresResultats(), nb = r.length + a.length, actifs = U.f.q || U.f.nature || U.f.ex || U.f.mois || U.f.min !== '' || U.f.max !== '';
+        var h = '<div class="arc-list"><div class="cap">' + (actifs ? pl(nb, 'pièce trouvée', 'pièces trouvées') : 'Les dernières pièces du fonds (' + r.length + ')') + '</div>';
+        if (!nb) h += '<div class="arc-empty">Rien ne correspond. Essayez un seul mot (« CEET »), ou enlevez un filtre.</div>';
+        (actifs ? r : r.slice(0, 6)).forEach(function (p) { h += ligneP(p); });
+        a.forEach(function (x) { h += ligneAutre(x); });
+        h += '</div>';
+        var mq = S.pieces.filter(function (p) { return !visible(p); }).length;
+        if (mq) h += '<div class="arc-note">' + IC.lock + '<span>' + pl(mq, 'pièce réservée n’est pas affichée', 'pièces réservées ne sont pas affichées') + ' (paie, contrats, identités). Le texte de ces pièces n’est jamais cherché.</span></div>';
+        host.innerHTML = h;
+      }
+      function secRetrouver() {
+        var f = U.f, ex = {}, nats = {}, h = '';
+        S.pieces.forEach(function (p) { if (p.exercice) ex[p.exercice] = 1; if (visible(p)) nats[p.nature] = 1; });
+        h += '<div class="arc-card arc-search"><label class="arc-f"><span>Retrouver une pièce</span><input type="search" data-arc-in="q" value="' + esc(f.q) + '" placeholder="Un fournisseur, un numéro, un mot… par exemple : CEET" autocomplete="off"></label>';
+        h += '<div class="arc-chips"><span class="lbl">Année</span><button type="button" class="arc-chip" data-arc="ex" data-id="" aria-pressed="' + (!f.ex) + '">Toutes</button>';
+        Object.keys(ex).sort().reverse().forEach(function (y) { h += '<button type="button" class="arc-chip" data-arc="ex" data-id="' + y + '" aria-pressed="' + (f.ex === y) + '">' + y + '</button>'; });
+        h += '</div><div class="arc-chips"><span class="lbl">Sorte</span><button type="button" class="arc-chip" data-arc="nat" data-id="" aria-pressed="' + (!f.nature) + '">Toutes</button>';
+        Object.keys(nats).forEach(function (c) { h += '<button type="button" class="arc-chip" data-arc="nat" data-id="' + c + '" aria-pressed="' + (f.nature === c) + '">' + esc(nat(c).libelle) + '</button>'; });
+        h += '</div><details class="arc-more"' + (f.mois || f.min !== '' || f.max !== '' || f.tous ? ' open' : '') + '><summary>Plus de critères</summary><div class="arc-grid2">'
+          + '<label class="arc-f"><span>Mois</span><input type="month" data-arc-in="mois" value="' + esc(f.mois) + '"></label>'
+          + '<label class="arc-f"><span>Montant à partir de (F)</span><input type="number" min="0" data-arc-in="min" value="' + esc(f.min) + '"></label>'
+          + '<label class="arc-f"><span>Montant jusqu’à (F)</span><input type="number" min="0" data-arc-in="max" value="' + esc(f.max) + '"></label></div>'
+          + '<label class="arc-chk" style="margin-top:0.5rem"><input type="checkbox" data-arc-in="tous"' + (f.tous ? ' checked' : '') + '> Chercher aussi chez mes autres clients</label></details></div>';
+        h += '<div data-arc-res></div>';
+        return h;
+      }
+
+      /* ── Les boîtes ── */
+      function pill_boite(b) {
+        var s = sortieOuverte(function (x) { return x.boiteId === b.boiteId && !x.pieceId });
+        if (b.presence === 'RESTITUEE') return pill('mute', 'Rendue au client');
+        if (s) { var r = retard(s); return pill(r ? 'ko' : 'warn', 'Sortie') + '<small>chez ' + esc(s.emprunteur) + ', retour prévu le ' + jjmmaa(s.retourPrevuLe) + (r ? ' · ' + pl(r, 'jour', 'jours') + ' de retard' : '') + '</small>'; }
+        var dehors = S.sorties.filter(function (x) { return !x.rentreLe && x.boiteId === b.boiteId && x.pieceId; }).length;
+        return pill('ok', 'En place') + (dehors ? '<small>' + pl(dehors, 'pièce est sortie', 'pièces sont sorties') + ' de cette boîte</small>' : '');
+      }
+      function ligneB(b) {
+        var pcs = S.pieces.filter(function (p) { return p.boiteId === b.boiteId; }), s = sortieOuverte(function (x) { return x.boiteId === b.boiteId && !x.pieceId; });
+        var h = '<div class="arc-row boite" data-arc-boite="' + b.boiteId + '"><div class="t">' + esc(b.libelle) + '<small>' + esc(b.receptionNumero) + ' · ' + pl(pcs.length, 'pièce reliée', 'pièces reliées') + ' · ' + ETAT_BOITE[b.etat] + (b.observation ? ' (' + esc(b.observation) + ')' : '') + '</small></div>';
+        h += '<div class="o">' + (b.cote ? '<b>' + esc(coteTxt(b.cote)) + '</b>' : (b.presence === 'RESTITUEE' ? '<small>Emplacement rendu</small>' : gerer('cote', 'Poser l’emplacement', 'btn-primary btn-sm', b.boiteId))) + '</div>';
+        h += '<div class="o">' + pill_boite(b) + '</div><div class="acts">';
+        if (b.presence !== 'RESTITUEE') {
+          h += btn('etiq', 'Étiquette', 'btn-ghost btn-sm', b.boiteId);
+          h += s ? gerer('retour', 'Rendre la boîte', 'btn-primary btn-sm', s.sortieId) : gerer('sortir', 'Sortir', 'btn-ghost btn-sm', b.boiteId);
+        }
+        return h + '</div></div>';
+      }
+      function secBoites() {
+        var m = mesures(), h = '<div class="arc-list"><div class="cap">Les boîtes de papier (' + S.boites.length + ')</div>';
+        S.boites.forEach(function (b) { h += ligneB(b); });
+        h += '</div><div class="arc-chips">' + gerer('recol', 'Vérifier le rangement (récolement)', 'btn-ghost btn-sm') + gerer('rendre', 'Rendre des boîtes au client', 'btn-ghost btn-sm') + '</div>';
+        var ou = S.sorties.filter(function (s) { return !s.rentreLe; });
+        if (ou.length) {
+          h += '<div class="arc-list"><div class="cap">Ce qui est sorti (' + ou.length + ')</div>';
+          ou.forEach(function (s) { var b = boiteDe(s.boiteId), p = s.pieceId ? pieceDe(s.pieceId) : null, r = retard(s);
+            h += '<div class="arc-row sub"><div class="t">' + (p ? esc(p.tiers) + ' · ' + esc(p.reference) + ' <small>de la boîte ' + esc(b.libelle) + '</small>' : esc(b.libelle) + ' <small>boîte entière</small>') + '<small>' + esc(s.motif) + ' · chez ' + esc(s.emprunteur) + ' · sortie le ' + jjmmaa(s.sortiLe) + ' · retour prévu le ' + jjmmaa(s.retourPrevuLe) + '</small>' + (r ? '<small style="color:var(--danger);font-weight:700">' + pl(r, 'jour', 'jours') + ' de retard</small>' : '') + '</div><div class="acts">' + gerer('retour', 'Rendre', 'btn-primary btn-sm', s.sortieId) + '</div></div>'; });
+          h += '</div>';
+        }
+        if (S.recolements.length) {
+          h += '<div class="arc-list"><div class="cap">Rangements vérifiés</div>';
+          S.recolements.forEach(function (r) { h += '<div class="arc-row sub"><div class="t">Le ' + jjmmaa(r.faitLe) + '<small>' + pl(r.trouvees, 'boîte trouvée', 'boîtes trouvées') + ' · ' + (r.ecarts.length ? r.ecarts.map(function (e) { return esc(e.libelle); }).join(' ; ') : 'aucun écart') + '</small></div><div class="acts">' + (r.ecarts.length ? pill('warn', pl(r.ecarts.length, 'écart', 'écarts')) : pill('ok', 'Aucun écart')) + '</div></div>'; });
+          h += '</div>';
+        }
+        if (S.restitutions.length) {
+          h += '<div class="arc-list"><div class="cap">Boîtes rendues au client</div>';
+          S.restitutions.forEach(function (r) { h += '<div class="arc-row sub"><div class="t">' + esc(r.numero) + ' · remises à ' + esc(r.remisA) + '<small>le ' + jjmmaa(r.remisLe) + ' · ' + pl(r.boiteIds.length, 'boîte', 'boîtes') + ' · ' + esc(r.motif) + '</small></div><div class="acts">' + btn('docRes', 'Voir le bordereau', 'btn-ghost btn-sm', r.numero) + '</div></div>'; });
+          h += '</div>';
+        }
+        return h + '<div class="arc-note">' + IC.info + '<span>Le papier de référence reste dans ses boîtes ; les copies numériques restent au fonds, même quand une boîte est rendue.<small>Les rappels par e-mail pour un retour en retard viendront plus tard : pour l’instant, le retard se lit ici.</small></span></div>';
+      }
+
+      /* ── La numérisation : réceptions, lots, fonds ── */
+      function stepsLot(l) {
+        var cour = l.etat === 'ANOMALIE' ? l.avant : l.etat, i = ORDRE_LOT.indexOf(cour);
+        return '<div class="arc-steps">' + ORDRE_LOT.map(function (e, k) { return '<i class="' + (k < i || (l.etat === 'ARCHIVE' && k === i) ? 'fait' : (k === i ? (l.etat === 'ANOMALIE' ? 'ano' : 'cour') : '')) + '">' + ETAT_LOT[e] + '</i>'; }).join('<span>›</span>') + (l.etat === 'ANOMALIE' ? ' ' + pill('ko', 'Anomalie') : '') + '</div>';
+      }
+      function cardLot(l) {
+        var pcs = S.pieces.filter(function (p) { return p.lotId === l.lotId; }), lus = pcs.length, pct = l.documentsAnnonces ? Math.min(100, Math.round(100 * lus / l.documentsAnnonces)) : 0;
+        var h = '<div class="arc-row lot"><div style="display:flex;gap:0.5rem 1rem;justify-content:space-between;flex-wrap:wrap;align-items:flex-start"><div class="t">' + esc(l.origine) + '<small>' + esc(l.reference) + ' · ' + (l.flux === 'REPRISE' ? 'reprise de papier' : 'courrier courant') + ' · créé le ' + jjmmaa(l.creeLe) + '</small></div><div style="text-align:right">' + (l.etat === 'ANOMALIE' ? pill('ko', 'Anomalie') : pill(l.etat === 'ARCHIVE' ? 'ok' : 'info', ETAT_LOT[l.etat])) + '</div></div>';
+        h += stepsLot(l) + '<div style="font-size:0.82rem">' + lus + ' lus sur ' + l.documentsAnnonces + ' · ' + l.pagesAnnoncees + ' pages annoncées</div><div class="arc-bar"><i style="width:' + pct + '%"></i></div>';
+        if (l.etat === 'ANOMALIE') h += '<div class="arc-note ko">' + IC.warn + '<span>' + esc(l.motifAnomalie) + '<small>Le lot reprend à l’étape « ' + ETAT_LOT[l.avant] + ' ».</small></span></div>';
+        if (pcs.length) {
+          h += '<details><summary style="cursor:pointer;font-size:0.84rem;font-weight:700;color:var(--link)">Voir les ' + pcs.length + ' pièces</summary><div class="arc-cp" style="margin-top:0.4rem">';
+          pcs.forEach(function (p) {
+            var c = ETAT_CTRL[p.controle];
+            h += '<div class="it"><span>' + (p.indexee ? '<b>' + esc(p.tiers) + ' · ' + esc(p.reference) + '</b> <small style="color:var(--muted-fg)">' + jjmmaa(p.date) + (p.montant != null ? ' · ' + fr(p.montant) + ' F' : '') + '</small>' : '<b>Pièce lue par la machine</b> : ' + esc(p.lu.tiers) + ' · ' + esc(p.lu.reference) + ' · ' + jjmmaa(p.lu.date) + ' · ' + fr(p.lu.montant) + ' F <small style="color:var(--muted-fg)">(à garder ou corriger)</small>') + '</span>' + (p.indexee ? pill(c[0], c[1]) : pill('warn', 'À classer')) + (dejaVersee(p) ? pill('mute', 'Au fonds') : '') + '</div>';
+          });
+          h += '</div></details>';
+        }
+        h += '<div class="acts" style="justify-content:flex-start;display:flex;gap:0.4rem;flex-wrap:wrap">' + boutonsLot(l, pcs) + '</div></div>';
+        return h;
+      }
+      function boutonsLot(l, pcs) {
+        var h = '';
+        if (l.etat === 'ARCHIVE') return pill('ok', 'Lot archivé : il ne change plus');
+        if (l.etat === 'ANOMALIE') return gerer('lotEtat', 'Reprendre le lot', 'btn-primary btn-sm', l.lotId);
+        if (l.etat === 'INDEXATION' && pcs.some(function (p) { return !p.indexee; })) h += gerer('garder', 'Garder ce que la machine a lu', 'btn-primary btn-sm', l.lotId);
+        if (l.etat === 'CONTROLE_QUALITE' && pcs.some(function (p) { return p.controle === 'EN_CONTROLE'; })) h += gerer('valider', 'Tout valider', 'btn-primary btn-sm', l.lotId);
+        h += gerer('lotEtat', VERBE_LOT[l.etat], (h ? 'btn-ghost btn-sm' : 'btn-primary btn-sm'), l.lotId);
+        return h + gerer('anomalie', 'Signaler un problème', 'btn-ghost btn-sm', l.lotId);
+      }
+      function secNumeriser() {
+        var h = '<div class="arc-list"><div class="cap">Papier reçu (' + S.receptions.length + ' réceptions)</div>';
+        S.receptions.slice().reverse().forEach(function (r) { h += '<div class="arc-row sub"><div class="t">' + esc(r.numero) + '<small>reçu le ' + jjmmaa(r.remisLe) + ' de ' + esc(r.remisPar) + ' · ' + pl(r.boiteIds.length, 'boîte', 'boîtes') + ' · ' + jjmmaa(r.periode[0]) + ' → ' + jjmmaa(r.periode[1]) + '</small></div><div class="acts">' + btn('docRec', 'Voir le bordereau', 'btn-ghost btn-sm', r.numero) + '</div></div>'; });
+        h += '</div><div class="arc-list"><div class="cap">Les lots à numériser (' + S.lots.length + ')</div>';
+        S.lots.forEach(function (l) { h += cardLot(l); });
+        h += '</div>';
+        /* le versement : tout ce qui est arrivé depuis le dernier bordereau */
+        var neuves = S.pieces.filter(function (p) { return !dejaVersee(p); }), fer = S.fonds.etat === 'FERME';
+        h += '<div class="arc-list"><div class="cap">Classer au fonds (' + S.bordereaux.length + ' bordereaux)</div>';
+        S.bordereaux.forEach(function (b) {
+          h += '<div class="arc-row sub"><div class="t">Bordereau ' + esc(b.numero) + '<small>' + pl(b.pieceIds.length, 'pièce', 'pièces') + ' · classé le ' + jjmmaa(b.verseLe) + ' par ' + esc(b.versePar) + ' · ' + (b.scelle ? 'verrouillé le ' + jjmmaa(b.scelleLe) : 'pas encore verrouillé') + '</small></div><div class="acts">' + (b.scelle ? pill('ok', 'Verrouillé (scellé)') : gerer('sceller', 'Verrouiller', 'btn-primary btn-sm', b.rang)) + '</div></div>';
+        });
+        h += '<div class="arc-row sub"><div class="t">' + (neuves.length ? pl(neuves.length, 'pièce attend', 'pièces attendent') + ' d’être classées au fonds' : 'Tout est au fonds') + '<small>' + (fer ? '409 FONDS_FERME : ce fonds est fermé, plus aucun versement.' : 'Un seul geste : toutes les pièces arrivées depuis le dernier bordereau partent dans le suivant.') + '</small></div><div class="acts">' + (fer ? '<button type="button" class="btn btn-ghost btn-sm" disabled>Classer au fonds</button>' : gerer('verser', 'Classer au fonds', neuves.length ? 'btn-primary btn-sm' : 'btn-ghost btn-sm')) + '</div></div></div>';
+        return h;
+      }
+
+      /* ── Le fonds : conservation, preuve, fermeture ── */
+      function secFonds() {
+        var f = S.fonds, m = mesures(), h = '<div class="arc-card"><dl class="arc-kv">'
+          + '<dt>Numéro du fonds</dt><dd><b>' + esc(f.numero) + '</b> ' + (f.etat === 'OUVERT' ? pill('ok', 'Ouvert') : pill('mute', 'Fermé')) + '</dd>'
+          + '<dt>Période</dt><dd>' + jjmmaa(f.periode[0]) + ' → ' + jjmmaa(f.periode[1]) + '</dd>'
+          + '<dt>Ouvert</dt><dd>le ' + jjmmaa(f.ouvertLe) + ' par ' + esc(f.ouvertPar) + '</dd>'
+          + (f.fermeture ? '<dt>Fermé</dt><dd>le ' + jjmmaa(f.fermeture.le) + ' par ' + esc(f.fermeture.par) + ' · ' + esc(f.fermeture.motifLib) + '</dd>' : '')
+          + '<dt>Espace utilisé</dt><dd>' + Math.round(S.quota.volumeOctets / 1048576) + ' Mo sur ' + Math.round(S.quota.quotaOctets / 1073741824) + ' Go ' + (S.quota.depasse ? pill('warn', 'Quota dépassé : vous pouvez continuer, Money Vibes sera prévenu') : pill('ok', 'Rien à craindre')) + '<small style="display:block;color:var(--muted-fg)">Le quota ne bloque jamais le dépôt ni la consultation.</small></dd></dl></div>';
+        /* conservation : la durée vient du référentiel, jamais saisie */
+        var vus = {}, lignes = '';
+        S.pieces.forEach(function (p) { var c = conservation(p), n = nat(p.nature), cle = p.nature; if (vus[cle]) return; vus[cle] = 1; lignes += '<div class="it"><span><b>' + esc(n.libelle) + '</b><small style="display:block;color:var(--muted-fg)">' + c.ans + ' ans après ' + c.depart.replace(/ \d{4}$/, '') + '</small></span>' + (n.sensible ? pill('warn', 'Réservée') : '') + '</div>'; });
+        var prochaine = null; S.pieces.forEach(function (p) { var c = conservation(p); if (c.jusquau && (!prochaine || c.jusquau < prochaine)) prochaine = c.jusquau; });
+        h += '<div class="arc-card"><b>Combien de temps garder ?</b><div class="arc-cp" style="margin-top:0.4rem">' + lignes + '</div><div class="arc-note" style="margin-top:0.5rem">' + IC.info + '<span>Durées du référentiel ' + esc(S.referentiel.version) + ' (' + esc(S.referentiel.source) + '). ' + (prochaine ? 'Première échéance : <b>' + jjmmaa(prochaine) + '</b>. Rien n’est à détruire avant.' : '') + '<small>La destruction visée de ce qui arrive à échéance aura son propre écran ' + pill('soon', 'bientôt') + '</small></span></div></div>';
+        /* preuve */
+        var v = S.verification;
+        h += '<div class="arc-card"><b>Preuve que rien n’a changé</b><p style="margin:0.35rem 0 0.5rem;color:var(--muted-fg)">Dernier contrôle des empreintes : le ' + jjmmaa(v.le) + ', ' + pl(v.pieces, 'pièce', 'pièces') + ', ' + (v.ecarts ? pl(v.ecarts, 'écart', 'écarts') : 'aucun écart') + '.</p><div class="arc-chips">' + gerer('verifier', 'Contrôler maintenant', 'btn-ghost btn-sm') + gerer('certificat', 'Certificat d’intégrité', 'btn-ghost btn-sm') + gerer('attestation', 'Attestation de numérisation', 'btn-ghost btn-sm') + '</div></div>';
+        /* fermeture et export */
+        h += '<div class="arc-card"><b>Fin de mission ou départ du client</b><p style="margin:0.35rem 0 0.5rem;color:var(--muted-fg)">' + (f.etat === 'OUVERT' ? 'Fermer le fonds : plus de nouveaux versements, tout reste lisible et exportable.' : 'Ce fonds est fermé. Tout reste lisible et exportable.') + '</p><div class="arc-chips">' + (f.etat === 'OUVERT' ? gerer('fermerFonds', 'Fermer le fonds', 'btn-ghost btn-sm') : '') + gerer('export', 'Préparer l’export complet', 'btn-ghost btn-sm') + '</div>';
+        if (S.exports.length) S.exports.forEach(function (e) { h += '<div class="arc-note ok" style="margin-top:0.5rem">' + IC.info + '<span><b>' + esc(e.numero) + '</b> · ' + pill('ok', 'Terminé') + ' ' + pl(e.fichiers, 'fichier', 'fichiers') + ', ' + pl(e.volumes, 'volume', 'volumes') + '<small>Empreinte SHA-256 : ' + e.empreinte.slice(0, 16) + '…</small></span></div>'; });
+        return h + '</div>';
+      }
+
+      /* ── L'en-tête, les chiffres, l'étape suivante ── */
+      function todo() {
+        var t = [], gr = peut('gerer');
+        S.sorties.forEach(function (s) { var r = retard(s); if (r) t.push({ late: 1, txt: 'La boîte « ' + esc(boiteDe(s.boiteId).libelle) + ' » devait revenir le ' + jjmmaa(s.retourPrevuLe) + ' (' + pl(r, 'jour', 'jours') + ' de retard, chez ' + esc(s.emprunteur) + ').', b: gerer('retour', 'Rendre la boîte', 'btn-primary btn-sm', s.sortieId) }); });
+        var sc = S.boites.filter(function (b) { return !b.cote && b.presence !== 'RESTITUEE'; });
+        if (sc.length) t.push({ txt: pl(sc.length, 'boîte reçue attend', 'boîtes reçues attendent') + ' son emplacement.', b: gerer('cote', 'Poser l’emplacement', 'btn-primary btn-sm', sc[0].boiteId) });
+        S.lots.forEach(function (l) {
+          var pcs = S.pieces.filter(function (p) { return p.lotId === l.lotId; });
+          if (l.etat === 'INDEXATION' && pcs.some(function (p) { return !p.indexee; })) t.push({ txt: pl(pcs.filter(function (p) { return !p.indexee; }).length, 'pièce lue', 'pièces lues') + ' par la machine : à garder ou à corriger.', b: gerer('garder', 'Garder ce qui a été lu', 'btn-primary btn-sm', l.lotId) });
+          if (l.etat === 'CONTROLE_QUALITE' && pcs.some(function (p) { return p.controle === 'EN_CONTROLE'; })) t.push({ txt: pl(pcs.filter(function (p) { return p.controle === 'EN_CONTROLE'; }).length, 'pièce attend', 'pièces attendent') + ' son contrôle (' + esc(l.reference) + ').', b: gerer('valider', 'Tout valider', 'btn-primary btn-sm', l.lotId) });
+          if (l.etat === 'EN_ATTENTE') t.push({ txt: 'Le lot ' + esc(l.reference) + ' (' + pl(l.documentsAnnonces, 'document', 'documents') + ') attend sa numérisation.', b: gerer('lotEtat', 'Commencer la numérisation', 'btn-primary btn-sm', l.lotId) });
+        });
+        var nv = S.pieces.filter(function (p) { return !dejaVersee(p) && p.controle === 'CONTROLEE' && p.indexee; }).length;
+        if (nv && S.fonds.etat === 'OUVERT') t.push({ txt: pl(nv, 'pièce contrôlée est prête', 'pièces contrôlées sont prêtes') + ' pour le fonds.', b: gerer('verser', 'Classer au fonds', 'btn-primary btn-sm') });
+        S.bordereaux.forEach(function (b) { if (!b.scelle) t.push({ txt: 'Le bordereau ' + esc(b.numero) + ' n’est pas encore verrouillé.', b: gerer('sceller', 'Verrouiller', 'btn-primary btn-sm', b.rang) }); });
+        return t;
+      }
+      function rendEntete() {
+        var m = mesures(), t = todo(), f = S.fonds;
+        var h = '<div class="arc-card"><div class="arc-head"><div><h3>Archives de ' + esc(S.dossier.nom) + '</h3><div class="sub"><span>Fonds <b>' + esc(f.numero) + '</b></span>' + (f.etat === 'OUVERT' ? pill('ok', 'Ouvert') : pill('mute', 'Fermé')) + '<span>' + jjmmaa(f.periode[0]) + ' → ' + jjmmaa(f.periode[1]) + '</span><span>édité le ' + jjmmaa(AUJ) + '</span></div></div>' + gerer('recevoir', IC.plus + ' Recevoir des archives papier', 'btn-primary') + '</div></div>';
+        h += '<div class="arc-stat"><div>Pièces du fonds<b>' + m.n + '</b><small>' + m.parLot + ' venues par un lot + ' + m.deposees + ' déposées directement' + (m.masquees ? ' · dont ' + m.masquees + ' réservées' : '') + '</small></div>'
+          + '<div>Boîtes de papier<b>' + m.boites + '</b><small>' + m.enPlace + ' en place · ' + m.sorties + ' sorties · ' + m.rendues + ' rendues' + (m.piecesDehors ? ' · ' + pl(m.piecesDehors, 'pièce dehors', 'pièces dehors') : '') + '</small></div>'
+          + '<div>Papier relié<b>' + m.relies + '</b><small>pièces avec leur original · ' + m.sansPapier + ' sans papier relié</small></div>'
+          + '<div>Déjà au fonds<b>' + m.versees + '</b><small>sur ' + m.n + ' · ' + pl(S.bordereaux.length, 'bordereau', 'bordereaux') + '</small></div></div>';
+        if (peut('gerer')) {
+          h += '<div class="arc-next"><b>' + (t.length ? 'Maintenant' : 'À jour') + '</b>';
+          t.slice(0, 3).forEach(function (x) { h += '<div class="arc-todo' + (x.late ? ' late' : '') + '"><span>' + x.txt + '</span>' + x.b + '</div>'; });
+          if (!t.length) h += '<div class="arc-todo"><span>Rien ne vous attend. Cherchez une pièce, ou recevez du papier.</span></div>';
+          h += '</div>';
+        } else {
+          h += '<div class="arc-note">' + IC.lock + '<span>Vous pouvez chercher et ouvrir les copies. Recevoir du papier, ranger, sortir et classer au fonds sont réservés à l’archiviste du cabinet.<small>' + esc(REFUS_DROIT) + '</small></span></div>';
+        }
+        return h;
+      }
+
+      /* ── Les fenêtres : chacune relit l'état qui l'ouvre ── */
+      function dlgShell(titre, sous, corps, pied, ok) {
+        return '<div class="arc-box" role="dialog" aria-modal="true" aria-label="' + esc(titre) + '"><header><div><b>' + esc(titre) + '</b><small>' + esc(sous || '') + '</small></div><button type="button" class="btn btn-ghost btn-sm" data-arc="fermer" aria-label="Fermer">' + IC.x + '</button></header><div class="bd">' + corps + '</div><footer>' + pied + '</footer></div>';
+      }
+      function champ(nom, lib, v, type, extra) { return '<label class="arc-f"><span>' + lib + '</span><input data-arc-f="' + nom + '" type="' + (type || 'text') + '" value="' + esc(v == null ? '' : v) + '"' + (extra || '') + '></label>'; }
+      function errHtml(d) { return d.err ? '<div class="arc-note ko">' + IC.warn + '<span><b>' + esc(d.err.code) + '</b> · ' + esc(d.err.msg) + (d.err.liste ? '<small>' + d.err.liste + '</small>' : '') + '</span></div>' : ''; }
+      function boutonFermer(t) { return '<button type="button" class="btn btn-ghost" data-arc="fermer">' + (t || 'Fermer') + '</button>'; }
+      function qr(seed) {
+        var h = hash(seed), s = '', i, j, n = 17, c = 5, bits = h + h + h + h;
+        for (i = 0; i < n; i++) for (j = 0; j < n; j++) {
+          var coin = (i < 5 && j < 5) || (i < 5 && j >= n - 5) || (i >= n - 5 && j < 5), on;
+          if (coin) on = (i % 4 === 0 || i === 4 || j % 4 === 0 || j === 4 || (i === 2 && j === 2) || (i === 2 && j === n - 3) || (i === n - 3 && j === 2) || (i % 4 === 0 && j % 4 === 0));
+          else on = (parseInt(bits[(i * n + j) % bits.length], 16) + i + j) % 3 === 0;
+          if (on) s += '<rect x="' + (j * c) + '" y="' + (i * c) + '" width="' + c + '" height="' + c + '" fill="#111"/>';
+        }
+        return '<svg class="arc-qr" width="90" height="90" viewBox="0 0 ' + (n * c) + ' ' + (n * c) + '" role="img" aria-label="Code QR de la boîte"><rect width="' + (n * c) + '" height="' + (n * c) + '" fill="#fff"/>' + s + '</svg>';
+      }
+      function dlgHtml() {
+        var d = U.dlg; if (!d) return '';
+        var p, b, l, s, h;
+        switch (d.k) {
+          case 'piece':
+            p = pieceDe(d.id); var n = nat(p.nature), c = conservation(p), pr = presencePiece(p);
+            h = cartouche() + '<div class="arc-doc"><h4>' + esc(n.libelle) + ' · ' + esc(p.reference) + '</h4><div class="ln"><span>Tiers</span><b>' + esc(p.tiers) + '</b></div><div class="ln"><span>Date</span><b>' + jjmmaa(p.date) + '</b></div>' + (p.montant != null ? '<div class="ln"><span>Montant TTC</span><b>' + fr(p.montant) + ' F</b></div>' : '') + '<div class="ln"><span>Exercice</span><b>' + (p.exercice || 'dossier permanent') + '</b></div><div class="ln"><span>Copie numérique</span><b>empreinte ' + hash(p.pieceId).slice(0, 16) + '…</b></div></div>';
+            h += '<dl class="arc-kv"><dt>Original papier</dt><dd>' + origine(p) + '</dd><dt>Conservation</dt><dd>' + (c.jusquau ? 'jusqu’au <b>' + jjmmaa(c.jusquau) + '</b> (' + c.ans + ' ans après ' + c.depart + ')' : c.ans + ' ans après la fin de l’exercice : date connue quand l’exercice sera daté') + '</dd><dt>Au fonds</dt><dd>' + (dejaVersee(p) ? 'oui, bordereau ' + esc(S.bordereaux[p.bordereau].numero) : 'pas encore') + '</dd></dl>';
+            if (n.sensible) h += '<div class="arc-note">' + IC.lock + '<span>Pièce réservée : cette consultation est inscrite au journal d’intégrité du fonds.</span></div>';
+            return dlgShell('Copie de la pièce', p.tiers + ' · ' + p.reference, h, (pr.b && pr.k === 'EN_PLACE' && peut('gerer') && pr.b.presence === 'EN_PLACE' ? btn('sortirPiece', 'Sortir cette pièce', 'btn-ghost', p.pieceId) : '') + (pr.b ? btn('voirBoite', 'Voir la boîte', 'btn-ghost', pr.b.boiteId) : '') + boutonFermer());
+          case 'cote':
+            b = boiteDe(d.id); var v = d.v;
+            h = errHtml(d) + '<div class="arc-note">' + IC.box + '<span><b>' + esc(b.libelle) + '</b><small>Déjà rempli d’après la dernière boîte rangée : changez seulement ce qui diffère.</small></span></div><div class="arc-grid2">' + champ('local', 'Local', v.local) + champ('travee', 'Travée', v.travee) + champ('tablette', 'Tablette', v.tablette) + champ('boite', 'Boîte', v.boite) + champ('rang', 'Rang', v.rang) + '</div>';
+            return dlgShell('Où range-t-on cette boîte ?', 'Emplacement (cote)', h, boutonFermer('Plus tard') + '<button type="button" class="btn btn-primary" data-arc="coteOk" data-id="' + b.boiteId + '">Poser l’emplacement</button>');
+          case 'etiq':
+            b = boiteDe(d.id);
+            if (!b.cote) return dlgShell('Étiquette de la boîte', b.libelle, '<div class="arc-note ko">' + IC.warn + '<span><b>409 COTE_ABSENTE</b> · Posez d’abord l’emplacement de cette boîte.</span></div>', boutonFermer() + btn('cote', 'Poser l’emplacement', 'btn-primary', b.boiteId));
+            h = cartouche() + '<div class="arc-doc"><div class="arc-etiq"><div><div style="font-size:0.78rem;color:#64748b">' + esc(S.dossier.nom) + '</div><div class="arc-cote">' + esc(coteTxt(b.cote)) + '</div><div>' + esc(b.libelle) + '</div><div style="font-size:0.78rem;color:#64748b">Fonds ' + esc(S.fonds.numero) + (b.periode ? ' · ' + jjmmaa(b.periode[0]) + ' → ' + jjmmaa(b.periode[1]) : '') + '</div></div>' + qr(b.boiteId + coteTxt(b.cote)) + '</div></div><small style="color:var(--muted-fg)">Le code QR porte l’identifiant de la boîte et son emplacement : scanné, il ouvre la boîte à l’écran.</small>';
+            return dlgShell('Étiquette de la boîte', b.libelle, (d.neuf ? '<div class="arc-note ok">' + IC.info + '<span>Emplacement posé. Imprimez l’étiquette et collez-la.</span></div>' : '') + h, boutonFermer() + '<button type="button" class="btn btn-primary" data-arc="pdf" data-id="Étiquette de la boîte ' + esc(coteTxt(b.cote)) + '">Télécharger le PDF</button>');
+          case 'sortir':
+            b = boiteDe(d.id); var pcs = S.pieces.filter(function (x) { return x.boiteId === b.boiteId && !sortieOuverte(function (y) { return y.boiteId === b.boiteId && y.pieceId === x.pieceId; }); }), v2 = d.v;
+            h = errHtml(d) + '<div class="arc-note">' + IC.box + '<span><b>' + esc(b.libelle) + '</b>' + (b.cote ? '<small>' + esc(coteTxt(b.cote)) + '</small>' : '') + '</span></div>' + champ('emprunteur', 'Qui l’emprunte ?', v2.emprunteur) + champ('motif', 'Pourquoi ?', v2.motif, 'text', ' placeholder="Par exemple : contrôle fiscal, litige, audit"') + champ('retourPrevuLe', 'Retour prévu le', v2.retourPrevuLe, 'date')
+              + '<label class="arc-f"><span>Quoi ?</span><select data-arc-f="piece"><option value="">La boîte entière</option>' + pcs.map(function (x) { return '<option value="' + x.pieceId + '"' + (v2.piece === x.pieceId ? ' selected' : '') + '>Seulement : ' + esc(x.tiers) + ' · ' + esc(x.reference) + '</option>'; }).join('') + '</select></label>';
+            return dlgShell('Sortir du papier', 'Il reste inscrit : on saura toujours où il est', h, boutonFermer() + '<button type="button" class="btn btn-primary" data-arc="sortirOk" data-id="' + b.boiteId + '">Sortir</button>');
+          case 'recevoir':
+            h = errHtml(d) + '<div class="arc-grid2">' + champ('remisPar', 'Remis par', d.v.remisPar) + champ('remisLe', 'Reçu le', d.v.remisLe, 'date') + champ('debut', 'Période : du', d.v.debut, 'date') + champ('fin', 'Période : au', d.v.fin, 'date') + '</div>';
+            h += '<div class="arc-chips"><label class="arc-f" style="flex:0 0 9rem"><span>Combien de boîtes ?</span><input data-arc-f="nb" type="number" min="1" max="500" value="' + d.v.nb + '"></label>' + btn('recvAjouter', 'Ajouter', 'btn-ghost btn-sm') + '</div>';
+            h += '<div class="arc-cp">' + d.lignes.map(function (x, i) { return '<div class="it"><span><input data-arc-f="lib' + i + '" value="' + esc(x.libelle) + '" style="width:100%;font:inherit;min-height:2.2rem;padding:0.2rem 0.5rem;border:1px solid var(--border-strong);border-radius:0.4rem;background:var(--card);color:var(--foreground)"></span><select data-arc-f="etat' + i + '" style="font:inherit;min-height:2.2rem;border:1px solid var(--border-strong);border-radius:0.4rem;background:var(--card);color:var(--foreground)">' + ['BON', 'ABIME', 'INCOMPLET'].map(function (e) { return '<option value="' + e + '"' + (x.etat === e ? ' selected' : '') + '>' + ETAT_BOITE[e] + '</option>'; }).join('') + '</select>' + (d.lignes.length > 1 ? btn('recvRetirer', IC.x, 'btn-ghost btn-sm', i) : '') + '</div>'; }).join('') + '</div>';
+            return dlgShell('Recevoir des archives papier', S.dossier.nom + ' · ' + S.fonds.numero, h, boutonFermer() + '<button type="button" class="btn btn-primary" data-arc="recevoirOk">Recevoir ' + pl(d.lignes.length, 'boîte', 'boîtes') + '</button>');
+          case 'recu':
+            var r = d.r; h = '<div class="arc-note ok">' + IC.info + '<span><b>' + esc(r.numero) + '</b> : ' + pl(r.boiteIds.length, 'boîte créée', 'boîtes créées') + '. Étape suivante : leur donner un emplacement.</span></div>' + docRec(r);
+            return dlgShell('Papier reçu', r.numero, h, btn('docPdf', 'Télécharger le bordereau (PDF)', 'btn-ghost', 'Bordereau de réception ' + r.numero) + '<button type="button" class="btn btn-primary" data-arc="versBoites">Poser les emplacements</button>');
+          case 'doc':
+            return dlgShell(d.titre, d.sous, d.corps, boutonFermer() + '<button type="button" class="btn btn-primary" data-arc="pdf" data-id="' + esc(d.titre) + '">Télécharger le PDF</button>');
+          case 'recol':
+            h = errHtml(d) + '<div class="arc-note">' + IC.info + '<span>Cochez les boîtes que vous <b>voyez sur l’étagère</b>. Tout est déjà coché pour celles qui devraient y être.<small>Le récolement constate, il ne corrige rien.</small></span></div><div class="arc-cp">'
+              + boitesVivantes().map(function (x) { return '<label class="it arc-chk"><input type="checkbox" data-arc-f="tr:' + x.boiteId + '"' + (d.v['tr:' + x.boiteId] ? ' checked' : '') + '><span>' + esc(x.libelle) + (x.cote ? ' <small style="color:var(--muted-fg)">' + esc(coteTxt(x.cote)) + '</small>' : ' <small style="color:var(--muted-fg)">sans emplacement</small>') + (x.presence === 'SORTIE' ? ' ' + pill('warn', 'sortie') : '') + '</span></label>'; }).join('') + '</div>'
+              + champ('enTrop', 'Une boîte en trop, absente de la liste ? (son nom)', d.v.enTrop, 'text', ' placeholder="Laissez vide s’il n’y en a pas"') + champ('faitLe', 'Fait le', d.v.faitLe, 'date');
+            return dlgShell('Vérifier le rangement', S.fonds.numero, h, boutonFermer() + '<button type="button" class="btn btn-primary" data-arc="recolOk">Constater</button>');
+          case 'recolRes':
+            var rc = d.r; h = rc.ecarts.length ? '<div class="arc-note">' + IC.warn + '<span><b>' + pl(rc.ecarts.length, 'écart', 'écarts') + '</b> constaté' + (rc.ecarts.length > 1 ? 's' : '') + '.</span></div><div class="arc-cp">' + rc.ecarts.map(function (e) { return '<div class="it"><span>' + esc(e.libelle) + '</span>' + pill(e.nom === 'MANQUANTE' ? 'ko' : 'warn', e.nom === 'MANQUANTE' ? 'Manquante' : e.nom === 'EN_TROP' ? 'En trop' : 'Sortie, non rentrée') + '</div>'; }).join('') + '</div>' : '<div class="arc-note ok">' + IC.info + '<span><b>Aucun écart.</b> Les ' + pl(rc.trouvees, 'boîte', 'boîtes') + ' attendues sont là.</span></div>';
+            return dlgShell('Rangement vérifié', 'Le ' + jjmmaa(rc.faitLe), h + '<small style="color:var(--muted-fg)">Corriger passe par une sortie, un retour ou une restitution : rien n’a été modifié.</small>', boutonFermer());
+          case 'rendre':
+            h = errHtml(d) + '<div class="arc-cp">' + boitesVivantes().map(function (x) { var dehors = sortieOuverte(function (y) { return y.boiteId === x.boiteId; }); return '<label class="it arc-chk"><input type="checkbox" data-arc-f="rd:' + x.boiteId + '"' + (d.v['rd:' + x.boiteId] ? ' checked' : '') + '><span>' + esc(x.libelle) + (dehors ? ' ' + pill('warn', dehors.pieceId ? 'une pièce est sortie' : 'sortie') : '') + '</span></label>'; }).join('') + '</div><div class="arc-grid2">' + champ('remisA', 'Remises à', d.v.remisA) + champ('remisLe', 'Le', d.v.remisLe, 'date') + '</div>' + champ('motif', 'Pourquoi ?', d.v.motif);
+            return dlgShell('Rendre des boîtes au client', 'Les copies numériques restent au fonds', h, boutonFermer() + '<button type="button" class="btn btn-primary" data-arc="rendreOk">Rendre</button>');
+          case 'relier':
+            p = pieceDe(d.id);
+            h = errHtml(d) + '<div class="arc-note">' + IC.info + '<span><b>' + esc(p.tiers) + ' · ' + esc(p.reference) + '</b><small>Dans quelle boîte est le papier ?</small></span></div><label class="arc-f"><span>Boîte</span><select data-arc-f="boite">' + boitesVivantes().map(function (x) { return '<option value="' + x.boiteId + '">' + esc(x.libelle) + (x.cote ? ' · ' + esc(coteTxt(x.cote)) : '') + '</option>'; }).join('') + '</select></label>' + champ('emplacement', 'Où dans la boîte ? (facultatif)', '', 'text', ' placeholder="Par exemple : intercalaire 3"');
+            return dlgShell('Relier la copie à son papier', S.fonds.numero, h, boutonFermer() + '<button type="button" class="btn btn-primary" data-arc="relierOk" data-id="' + p.pieceId + '">Relier</button>');
+          case 'anomalie':
+            l = lotDe(d.id);
+            h = errHtml(d) + '<label class="arc-f"><span>Qu’est-ce qui ne va pas ? (10 caractères au moins)</span><textarea data-arc-f="motif" rows="3">' + esc(d.v.motif) + '</textarea></label>';
+            return dlgShell('Signaler un problème', l.reference + ' · ' + l.origine, h, boutonFermer() + '<button type="button" class="btn btn-primary" data-arc="anomalieOk" data-id="' + l.lotId + '">Signaler</button>');
+          case 'ouvrirFonds':
+            h = errHtml(d) + '<div class="arc-note">' + IC.box + '<span><b>' + esc(CUR) + '</b><small>Le code est proposé d’après la raison sociale : changez-le seulement s’il ne vous convient pas.</small></span></div>' + champ('code', 'Code du fonds (2 à 8 lettres ou chiffres)', d.v.code, 'text', ' maxlength="8" style="text-transform:uppercase"') + '<div class="arc-grid2">' + champ('debut', 'Période : du', d.v.debut, 'date') + champ('fin', 'Période : au', d.v.fin, 'date') + '</div>';
+            return dlgShell('Ouvrir le fonds d’archives', CUR, h, boutonFermer() + '<button type="button" class="btn btn-primary" data-arc="fondsOk">Ouvrir le fonds</button>');
+          case 'refus':
+            return dlgShell(d.titre, d.sous || '', '<div class="arc-note ko">' + IC.warn + '<span><b>' + esc(d.code) + '</b> · ' + esc(d.msg) + (d.liste ? '<small>' + d.liste + '</small>' : '') + '</span></div>', boutonFermer());
+          case 'fermer':
+            h = errHtml(d) + '<div class="arc-note">' + IC.warn + '<span>Après la fermeture, plus aucun versement : <b>409 FONDS_FERME</b>. Les pièces restent lisibles et exportables. On ne rouvre pas un fonds.</span></div><div class="arc-opt"><label class="arc-chk"><input type="radio" name="arcMotif" data-arc-f="motif" value="FIN_DE_MISSION"' + (d.v.motif === 'FIN_DE_MISSION' ? ' checked' : '') + '> La mission est terminée</label><label class="arc-chk"><input type="radio" name="arcMotif" data-arc-f="motif" value="DEPART_DU_CLIENT"' + (d.v.motif === 'DEPART_DU_CLIENT' ? ' checked' : '') + '> Le client s’en va</label></div>' + champ('observation', 'Un mot de plus ? (facultatif)', d.v.observation);
+            return dlgShell('Fermer le fonds ?', S.fonds.numero, h, boutonFermer('Garder ouvert') + '<button type="button" class="btn btn-primary" data-arc="fermerOk">Fermer le fonds</button>');
+        }
+        return '';
+      }
+      function docRec(r) {
+        var bs = r.boiteIds.map(boiteDe);
+        return cartouche(r.remisLe) + '<div class="arc-doc"><h4>Bordereau de réception ' + esc(r.numero) + '</h4><div class="ln"><span>Remis par</span><b>' + esc(r.remisPar) + '</b></div><div class="ln"><span>Reçu le</span><b>' + jjmmaa(r.remisLe) + '</b></div><div class="ln"><span>Période</span><b>' + jjmmaa(r.periode[0]) + ' → ' + jjmmaa(r.periode[1]) + '</b></div>' + bs.map(function (b) { return '<div class="ln"><span>' + b.rang + '. ' + esc(b.libelle) + '</span><b>' + ETAT_BOITE[b.etat] + '</b></div>'; }).join('') + '</div>';
+      }
+      function docRes(r) {
+        return cartouche(r.remisLe) + '<div class="arc-doc"><h4>Bordereau de restitution ' + esc(r.numero) + '</h4><div class="ln"><span>Remis à</span><b>' + esc(r.remisA) + '</b></div><div class="ln"><span>Le</span><b>' + jjmmaa(r.remisLe) + '</b></div><div class="ln"><span>Motif</span><b>' + esc(r.motif) + '</b></div>' + r.boiteIds.map(function (id) { var b = boiteDe(id); return '<div class="ln"><span>' + esc(b.libelle) + '</span><b>' + esc(coteTxt(b.cote) || 'sans emplacement') + '</b></div>'; }).join('') + '<div class="ln" style="margin-top:0.8rem"><span>Signature du client</span><b>………………………</b></div></div>';
+      }
+
+      /* ── Les gestes : chacun rend {code, msg} s'il est refusé, comme le serveur ── */
+      function refus(code, msg, liste) { return { code: code, msg: msg, liste: liste }; }
+      function ouvrir(d) { U.dlg = d; rend(); var f = root.querySelector('.arc-ov [data-arc-f]'); if (f) f.focus(); }
+      function fermer() { U.dlg = null; rend(); }
+      function lire(d) {
+        var out = {}; root.querySelectorAll('.arc-ov [data-arc-f]').forEach(function (e) { var k = e.dataset.arcF; if (e.type === 'checkbox') out[k] = e.checked; else if (e.type === 'radio') { if (e.checked) out[k] = e.value; } else out[k] = e.value; });
+        return out;
+      }
+      function prochaineCote() {
+        var best = null; S.boites.forEach(function (b) { if (b.cote && (!best || cleCote(b.cote) > cleCote(best))) best = b.cote; });
+        if (!best) return { local: 'L1', travee: 'T1', tablette: 'TAB1', boite: 'B1', rang: 'R1' };
+        var m = /^(\D*)(\d+)$/.exec(best.boite); return { local: best.local, travee: best.travee, tablette: best.tablette, boite: m ? m[1] + (+m[2] + 1) : best.boite, rang: best.rang };
+      }
+      function numero(pref, n) { return pref + '-2026-' + ('00000' + n).slice(-5); }
+      var GESTES = {
+        sec: function (id) { U.sec = id; rend(); },
+        ex: function (id) { U.f.ex = id; rend(); }, nat: function (id) { U.f.nature = id; rend(); },
+        piece: function (id) { ouvrir({ k: 'piece', id: id }); },
+        voirBoite: function (id) { U.dlg = null; U.sec = 'boites'; rend(); var e = root.querySelector('[data-arc-boite="' + id + '"]'); if (e) { e.scrollIntoView({ block: 'center' }); e.style.outline = '2px solid var(--primary)'; } },
+        cote: function (id) { ouvrir({ k: 'cote', id: id || (S.boites.filter(function (b) { return !b.cote && b.presence !== 'RESTITUEE'; })[0] || {}).boiteId, v: prochaineCote() }); },
+        coteOk: function (id) {
+          var d = U.dlg, v = lire(d), c = { local: v.local.trim(), travee: v.travee.trim(), tablette: v.tablette.trim(), boite: v.boite.trim(), rang: v.rang.trim() };
+          d.v = c;
+          if (!peut('gerer')) { d.err = refus('403 DROIT_INSUFFISANT', REFUS_DROIT); return rend(); }
+          if (!c.local || !c.travee || !c.tablette || !c.boite || !c.rang) { d.err = refus('400', 'Les cinq cases sont à remplir : local, travée, tablette, boîte, rang.'); return rend(); }
+          var pris = S.boites.filter(function (b) { return b.cote && b.boiteId !== id && cleCote(b.cote) === cleCote(c); })[0];
+          if (pris) { d.err = refus('409 COTE_PRISE', 'Cet emplacement est déjà celui de « ' + pris.libelle + ' ». Prenez-en un autre.'); return rend(); }
+          boiteDe(id).cote = c; ouvrir({ k: 'etiq', id: id, neuf: true });
+        },
+        etiq: function (id) { ouvrir({ k: 'etiq', id: id }); },
+        sortir: function (id) { ouvrir({ k: 'sortir', id: id, v: { emprunteur: qui(), motif: '', retourPrevuLe: plusJours(AUJ, 7), piece: '' } }); },
+        sortirPiece: function (id) { var p = pieceDe(id); ouvrir({ k: 'sortir', id: p.boiteId, v: { emprunteur: qui(), motif: '', retourPrevuLe: plusJours(AUJ, 7), piece: id } }); },
+        sortirOk: function (id) {
+          var d = U.dlg, v = lire(d), b = boiteDe(id); d.v = v;
+          if (b.presence === 'RESTITUEE') { d.err = refus('409 BOITE_RESTITUEE', 'Cette boîte a été rendue au client.'); return rend(); }
+          if (sortieOuverte(function (x) { return x.boiteId === id && !x.pieceId; })) { d.err = refus('409 DEJA_SORTIE', 'Cette boîte est déjà sortie : rendez-la d’abord.'); return rend(); }
+          if (!v.piece && sortieOuverte(function (x) { return x.boiteId === id; })) { d.err = refus('409 PIECE_SORTIE', 'Une pièce de cette boîte est dehors : la boîte ne sort pas entière tant qu’elle n’est pas rentrée.'); return rend(); }
+          if (v.piece && !pieceDe(v.piece).boiteId) { d.err = refus('409 PIECE_HORS_BOITE', 'Le papier de cette pièce n’est relié à aucune boîte.'); return rend(); }
+          if (v.piece && sortieOuverte(function (x) { return x.pieceId === v.piece; })) { d.err = refus('409 PIECE_SORTIE', 'Cette pièce est déjà sortie.'); return rend(); }
+          if (!v.motif.trim() || !v.emprunteur.trim()) { d.err = refus('400', 'Dites qui l’emprunte et pourquoi.'); return rend(); }
+          if (v.retourPrevuLe < AUJ) { d.err = refus('400', 'Le retour prévu ne peut pas être avant aujourd’hui.'); return rend(); }
+          S.sorties.push({ sortieId: 'so' + (S.sorties.length + 1), boiteId: id, pieceId: v.piece || null, motif: v.motif.trim(), emprunteur: v.emprunteur.trim(), retourPrevuLe: v.retourPrevuLe, sortiLe: AUJ, sortiPar: qui(), rentreLe: null });
+          if (!v.piece) b.presence = 'SORTIE';
+          U.dlg = null; U.sec = 'boites'; rend(); notify('success', 'Sorti', esc(v.piece ? 'La pièce est' : 'La boîte est') + ' inscrite chez ' + esc(v.emprunteur.trim()) + ', retour prévu le ' + jjmmaa(v.retourPrevuLe) + '.');
+        },
+        retour: function (id) {
+          if (!peut('gerer')) return notify('error', 'Refusé', REFUS_DROIT);
+          var s = S.sorties.filter(function (x) { return x.sortieId === id; })[0];
+          if (s.rentreLe) return ouvrir({ k: 'refus', titre: 'Déjà rentrée', code: '409 DEJA_RENTREE', msg: 'Cette sortie est déjà rentrée.' });
+          s.rentreLe = AUJ; if (!s.pieceId) boiteDe(s.boiteId).presence = 'EN_PLACE';
+          rend(); notify('success', 'Rentré', (s.pieceId ? 'La pièce' : 'La boîte') + ' est de retour en place.');
+        },
+        recevoir: function () { ouvrir({ k: 'recevoir', v: { remisPar: S.dossier.gerant, remisLe: AUJ, debut: S.fonds.periode[0], fin: S.fonds.periode[1], nb: 1 }, lignes: [{ libelle: 'Boîte 1', etat: 'BON' }] }); },
+        recvAjouter: function () {
+          var d = U.dlg, v = lire(d), n = Math.max(1, Math.min(500, parseInt(v.nb, 10) || 1)); syncRecu(d, v);
+          for (var i = 0; i < n; i++) d.lignes.push({ libelle: 'Boîte ' + (d.lignes.length + 1), etat: 'BON' });
+          if (d.lignes.length > 500) { d.lignes.length = 500; d.err = refus('400', 'Cinq cents boîtes au plus par réception.'); }
+          rend();
+        },
+        recvRetirer: function (id) { var d = U.dlg; syncRecu(d, lire(d)); d.lignes.splice(+id, 1); rend(); },
+        recevoirOk: function () {
+          var d = U.dlg, v = lire(d); syncRecu(d, v);
+          if (S.fonds.etat === 'FERME') { d.err = refus('409 FONDS_FERME', 'Ce fonds est fermé.'); return rend(); }
+          if (!v.remisPar.trim()) { d.err = refus('400', 'Dites qui a remis ce papier.'); return rend(); }
+          var num = numero('REC', S.cles.receptionSuivante++), rang = 0, ids = [];
+          d.lignes.forEach(function (x) { rang++; var id = 'bx' + (S.boites.length + 1); S.boites.push({ boiteId: id, receptionNumero: num, rang: rang, libelle: x.libelle.trim() || 'Boîte ' + rang, periode: [v.debut, v.fin], etat: x.etat, cote: null, presence: 'EN_PLACE' }); ids.push(id); });
+          var r = { numero: num, remisPar: v.remisPar.trim(), remisLe: v.remisLe, periode: [v.debut, v.fin], boiteIds: ids }; S.receptions.push(r); ouvrir({ k: 'recu', r: r });
+        },
+        versBoites: function () { U.dlg = null; U.sec = 'boites'; rend(); },
+        docRec: function (id) { var r = S.receptions.filter(function (x) { return x.numero === id; })[0]; ouvrir({ k: 'doc', titre: 'Bordereau de réception ' + id, sous: 'À voir avant de télécharger', corps: docRec(r) }); },
+        docRes: function (id) { var r = S.restitutions.filter(function (x) { return x.numero === id; })[0]; ouvrir({ k: 'doc', titre: 'Bordereau de restitution ' + id, sous: 'Avec la place de la signature du client', corps: docRes(r) }); },
+        docPdf: function (id) { notify('success', 'Bordereau prêt', esc(id) + ' : téléchargé en PDF.'); },
+        pdf: function (id) { notify('success', 'PDF prêt', esc(id) + ' : téléchargé.'); },
+        recol: function () { var v = { enTrop: '', faitLe: AUJ }; boitesVivantes().forEach(function (b) { v['tr:' + b.boiteId] = b.presence === 'EN_PLACE'; }); ouvrir({ k: 'recol', v: v }); },
+        recolOk: function () {
+          var d = U.dlg, v = lire(d), ecarts = [], tr = 0; d.v = v;
+          boitesVivantes().forEach(function (b) {
+            var vue = !!v['tr:' + b.boiteId]; if (vue) tr++;
+            if (b.presence === 'EN_PLACE' && !vue) ecarts.push({ nom: 'MANQUANTE', boiteId: b.boiteId, libelle: 'Manquante : « ' + b.libelle + ' »' + (b.cote ? ' (' + coteTxt(b.cote) + ')' : '') });
+            if (b.presence === 'SORTIE' && vue) ecarts.push({ nom: 'SORTIE_NON_RENTREE', boiteId: b.boiteId, libelle: 'Trouvée alors qu’elle est notée sortie : « ' + b.libelle + ' »' });
+          });
+          if (v.enTrop.trim()) ecarts.push({ nom: 'EN_TROP', libelle: 'En trop : « ' + v.enTrop.trim() + ' »' });
+          var rc = { faitLe: v.faitLe, trouvees: tr, ecarts: ecarts, par: qui() }; S.recolements.push(rc); ouvrir({ k: 'recolRes', r: rc });
+        },
+        rendre: function () { var v = { remisA: S.dossier.gerant, remisLe: AUJ, motif: 'Fin de mission' }; boitesVivantes().forEach(function (b) { v['rd:' + b.boiteId] = false; }); ouvrir({ k: 'rendre', v: v }); },
+        rendreOk: function () {
+          var d = U.dlg, v = lire(d), ids = boitesVivantes().filter(function (b) { return v['rd:' + b.boiteId]; }).map(function (b) { return b.boiteId; }); d.v = v;
+          if (!ids.length) { d.err = refus('400', 'Cochez au moins une boîte.'); return rend(); }
+          var dehors = ids.filter(function (id) { return sortieOuverte(function (x) { return x.boiteId === id && !x.pieceId; }); });
+          if (dehors.length) { d.err = refus('409 BOITE_SORTIE', 'Une boîte sortie ne se rend pas : rendez-la d’abord au rayon.', dehors.map(function (id) { return esc(boiteDe(id).libelle); }).join(' ; ')); return rend(); }
+          var pd = ids.filter(function (id) { return sortieOuverte(function (x) { return x.boiteId === id && x.pieceId; }); });
+          if (pd.length) { d.err = refus('409 PIECE_SORTIE', 'Une pièce de cette boîte est dehors : remettez-la d’abord.', pd.map(function (id) { return esc(boiteDe(id).libelle); }).join(' ; ')); return rend(); }
+          if (!v.remisA.trim() || !v.motif.trim()) { d.err = refus('400', 'Dites à qui, et pourquoi.'); return rend(); }
+          var num = numero('RES', S.cles.restitutionSuivante++), r = { numero: num, remisA: v.remisA.trim(), remisLe: v.remisLe, motif: v.motif.trim(), boiteIds: ids };
+          ids.forEach(function (id) { boiteDe(id).presence = 'RESTITUEE'; boiteDe(id).restitution = num; }); S.restitutions.push(r);
+          ouvrir({ k: 'doc', titre: 'Bordereau de restitution ' + num, sous: 'Les copies numériques restent au fonds', corps: '<div class="arc-note ok">' + IC.info + '<span>' + pl(ids.length, 'boîte rendue', 'boîtes rendues') + '. Faites signer le bordereau par le client.</span></div>' + docRes(r) });
+        },
+        relier: function (id) { ouvrir({ k: 'relier', id: id }); },
+        relierOk: function (id) { var v = lire(U.dlg); pieceDe(id).boiteId = v.boite; U.dlg = null; rend(); notify('success', 'Relié', 'La copie renvoie maintenant à son papier.'); },
+        lotEtat: function (id) {
+          var l = lotDe(id), pcs = S.pieces.filter(function (p) { return p.lotId === id; });
+          if (l.etat === 'ARCHIVE') return ouvrir({ k: 'refus', titre: 'Lot archivé', code: '409 LOT_FERME', msg: 'Ce lot est archivé : il ne change plus.' });
+          var vers = l.etat === 'ANOMALIE' ? l.avant : SUIVANT[l.etat];
+          if (vers === 'ARCHIVE') {
+            var nc = pcs.filter(function (p) { return p.controle === 'EN_CONTROLE'; });
+            if (nc.length) return ouvrir({ k: 'refus', titre: 'Le lot ne se ferme pas', code: '409 LOT_NON_CONTROLE', msg: 'Des pièces attendent leur contrôle ou leur lecture.', liste: nc.map(function (p) { return esc(p.tiers || 'pièce lue') + ' · ' + esc(p.reference || ''); }).join(' ; ') });
+          }
+          l.etat = vers; delete l.avant; delete l.motifAnomalie; rend(); notify('success', 'Lot ' + esc(l.reference), 'Étape : ' + ETAT_LOT[vers] + '.');
+        },
+        garder: function (id) { var n = 0; S.pieces.forEach(function (p) { if (p.lotId === id && !p.indexee) { var x = p.lu; p.nature = x.nature; p.exercice = x.exercice; p.date = x.date; p.tiers = x.tiers; p.reference = x.reference; p.montant = x.montant; p.indexee = true; n++; } }); rend(); notify('success', 'Gardé', pl(n, 'pièce classée', 'pièces classées') + ' comme la machine les a lues.'); },
+        valider: function (id) { var n = 0; S.pieces.forEach(function (p) { if (p.lotId === id && p.controle === 'EN_CONTROLE' && p.indexee) { p.controle = 'CONTROLEE'; n++; } }); var rest = S.pieces.filter(function (p) { return p.lotId === id && p.controle === 'EN_CONTROLE'; }).length; rend(); notify('success', 'Contrôlé', pl(n, 'pièce validée', 'pièces validées') + (rest ? ' · ' + pl(rest, 'reste à classer d’abord', 'restent à classer d’abord') : '') + '.'); },
+        anomalie: function (id) { ouvrir({ k: 'anomalie', id: id, v: { motif: '' } }); },
+        anomalieOk: function (id) {
+          var d = U.dlg, v = lire(d), l = lotDe(id); d.v = v;
+          if (l.etat === 'ARCHIVE') { d.err = refus('409 LOT_FERME', 'Ce lot est archivé : il ne change plus.'); return rend(); }
+          if (l.etat === 'ANOMALIE') { d.err = refus('409 TRANSITION_INTERDITE', 'Ce lot est déjà en anomalie.'); return rend(); }
+          if (v.motif.trim().length < 10) { d.err = refus('400 MOTIF_D_ANOMALIE', 'Un lot passe en anomalie avec son motif (10 caractères au moins).'); return rend(); }
+          l.avant = l.etat; l.motifAnomalie = v.motif.trim(); l.etat = 'ANOMALIE'; U.dlg = null; rend();
+        },
+        verser: function () {
+          if (!peut('gerer')) return notify('error', 'Refusé', REFUS_DROIT);
+          if (S.fonds.etat === 'FERME') return ouvrir({ k: 'refus', titre: 'Fonds fermé', code: '409 FONDS_FERME', msg: 'Ce fonds est fermé le ' + jjmmaa(S.fonds.fermeture.le) + ' (' + S.fonds.fermeture.motifLib + ') : plus aucun versement.' });
+          var neuves = S.pieces.filter(function (p) { return !dejaVersee(p); });
+          if (!neuves.length) return ouvrir({ k: 'refus', titre: 'Rien à classer', code: '409 AUCUNE_PIECE_NOUVELLE', msg: 'Aucune pièce ni version nouvelle depuis le dernier bordereau.' });
+          var rang = S.bordereaux.length;
+          S.bordereaux.push({ rang: rang, numero: S.fonds.numero + '/C' + rang, verseLe: AUJ, versePar: qui(), pieceIds: neuves.map(function (p) { return p.pieceId; }), scelle: false });
+          neuves.forEach(function (p) { p.bordereau = rang; }); U.sec = 'numeriser'; rend(); notify('success', 'Classé au fonds', pl(neuves.length, 'pièce', 'pièces') + ' dans le bordereau ' + S.fonds.numero + '/C' + rang + '. Il reste à le verrouiller.');
+        },
+        sceller: function (id) {
+          var b = S.bordereaux[+id];
+          if (b.scelle) return ouvrir({ k: 'refus', titre: 'Déjà verrouillé', code: '409 DEJA_SCELLE', msg: 'Ce bordereau est déjà verrouillé.' });
+          if (+id > 0 && !S.bordereaux[+id - 1].scelle) return ouvrir({ k: 'refus', titre: 'Pas encore', code: '409 SCELLE_PRECEDENT_ABSENT', msg: 'Le bordereau précédent n’est pas verrouillé : le nouveau se lie à lui.' });
+          var bl = b.pieceIds.map(pieceDe).filter(function (p) { return p.controle !== 'CONTROLEE'; });
+          if (bl.length) return ouvrir({ k: 'refus', titre: 'Le bordereau ne se verrouille pas', code: '409 PIECES_NON_CONTROLEES', msg: 'Une pièce est encore en contrôle ou rejetée : validez-la d’abord, dans son lot.', liste: bl.map(function (p) { return esc(p.tiers || 'pièce lue') + ' · ' + esc(p.reference || '') + ' (' + ETAT_CTRL[p.controle][1].toLowerCase() + ')'; }).join(' ; ') });
+          b.scelle = true; b.scelleLe = AUJ; rend(); notify('success', 'Verrouillé', 'Le bordereau ' + esc(b.numero) + ' est verrouillé.');
+        },
+        verifier: function () { S.verification = { le: AUJ, pieces: S.bordereaux.reduce(function (a, b) { return a + b.pieceIds.length; }, 0), ecarts: 0 }; rend(); notify('success', 'Contrôle fait', 'Aucune différence avec les empreintes gardées.'); },
+        certificat: function () { var n = S.bordereaux.reduce(function (a, b) { return a + b.pieceIds.length; }, 0), nb = S.bordereaux.filter(function (b) { return b.scelle; }).length; ouvrir({ k: 'doc', titre: 'Certificat d’intégrité', sous: S.fonds.numero, corps: cartouche() + '<div class="arc-doc"><h4>Certificat d’intégrité du fonds</h4><div class="ln"><span>Pièces au fonds</span><b>' + n + '</b></div><div class="ln"><span>Bordereaux verrouillés</span><b>' + nb + ' sur ' + S.bordereaux.length + '</b></div><div class="ln"><span>Dernier contrôle</span><b>' + jjmmaa(S.verification.le) + ' · ' + (S.verification.ecarts ? pl(S.verification.ecarts, 'écart', 'écarts') : 'aucun écart') + '</b></div><div class="ln"><span>Empreinte du fonds</span><b>' + hash(S.fonds.numero + n).slice(0, 24) + '…</b></div></div>' }); },
+        attestation: function () { var b = S.bordereaux.filter(function (x) { return x.scelle; })[0]; if (!b) return ouvrir({ k: 'refus', titre: 'Pas encore', code: '409', msg: 'Verrouillez d’abord un bordereau.' }); ouvrir({ k: 'doc', titre: 'Attestation de numérisation', sous: 'Bordereau ' + b.numero, corps: cartouche() + '<div class="arc-doc"><h4>Attestation de numérisation</h4><div class="ln"><span>Bordereau</span><b>' + esc(b.numero) + '</b></div><div class="ln"><span>Pièces numérisées</span><b>' + b.pieceIds.length + '</b></div><div class="ln"><span>Verrouillé le</span><b>' + jjmmaa(b.scelleLe) + '</b></div></div>' }); },
+        fermerFonds: function () { ouvrir({ k: 'fermer', v: { motif: 'FIN_DE_MISSION', observation: '' } }); },
+        fermerOk: function () {
+          var d = U.dlg, v = lire(d); d.v = v;
+          if (S.fonds.etat === 'FERME') { d.err = refus('409 FONDS_DEJA_FERME', 'Ce fonds est déjà fermé.'); return rend(); }
+          S.fonds.etat = 'FERME'; S.fonds.fermeture = { le: AUJ, par: qui(), motif: v.motif, motifLib: v.motif === 'FIN_DE_MISSION' ? 'fin de mission' : 'départ du client' }; U.dlg = null; U.sec = 'fonds'; rend();
+          notify('success', 'Fonds fermé', 'Plus aucun versement ; tout reste lisible et exportable.');
+        },
+        export: function () { var n = S.pieces.length, e = { numero: numero('EXP', S.exports.length + 1), fichiers: n, volumes: 1, empreinte: hash('export' + S.exports.length + n) }; S.exports.push(e); rend(); notify('success', 'Export prêt', esc(e.numero) + ' : ' + pl(n, 'copie', 'copies') + ' avec leur index et leurs empreintes.'); },
+        ouvrirFonds: function () { ouvrir({ k: 'ouvrirFonds', v: { code: codeSuggere(CUR), debut: '2026-01-01', fin: '2026-12-31' } }); },
+        fondsOk: function () {
+          var d = U.dlg, v = lire(d); d.v = v; v.code = v.code.trim().toUpperCase();
+          if (!peut('gerer')) { d.err = refus('403 DROIT_INSUFFISANT', REFUS_DROIT); return rend(); }
+          if (CUR === 'Boulangerie Tokoin') { d.err = refus('409 DOSSIER_ARCHIVE', 'Ce dossier est archivé : on n’y ouvre plus de fonds.'); return rend(); }
+          if (!/^[A-Z0-9]{2,8}$/.test(v.code)) { d.err = refus('400', 'Le code : 2 à 8 lettres ou chiffres.'); return rend(); }
+          if (Object.keys(ETATS).some(function (n) { return ETATS[n].fonds.code === v.code; })) { d.err = refus('409 CODE_DE_FONDS_PRIS', 'Ce code est déjà celui du fonds d’un autre client du cabinet : prenez-en un autre.'); return rend(); }
+          if (v.fin < v.debut) { d.err = refus('400 PERIODE_INVALIDE', 'La fin de période est avant le début.'); return rend(); }
+          ETATS[CUR] = fondsVide(CUR, v.code, v.debut, v.fin); S = ETATS[CUR]; U.dlg = null; rend(); notify('success', 'Fonds ouvert', esc(S.fonds.numero) + ' : vous pouvez recevoir du papier.');
+        },
+        fermerDlg: function () { fermer(); }
+      };
+      function syncRecu(d, v) { d.v = { remisPar: v.remisPar, remisLe: v.remisLe, debut: v.debut, fin: v.fin, nb: v.nb }; d.lignes.forEach(function (x, i) { if (v['lib' + i] != null) x.libelle = v['lib' + i]; if (v['etat' + i] != null) x.etat = v['etat' + i]; }); }
+
+      /* ── Rendu général ── */
+      var SECS = [['retrouver', 'Retrouver'], ['boites', 'Boîtes'], ['numeriser', 'Numériser et classer'], ['fonds', 'Le fonds']];
+      function vide() {
+        return '<div class="arc-card arc-empty"><b style="color:var(--foreground);font-size:1rem">Aucun fonds d’archives pour ' + esc(CUR) + '</b><p style="margin:0.4rem 0 0.8rem">Un fonds réunit tout le papier et toutes les copies d’un client, pour la période de la mission.</p>' + gerer('ouvrirFonds', IC.plus + ' Ouvrir le fonds d’archives', 'btn-primary') + (peut('gerer') ? '' : '<p style="margin:0.6rem 0 0"><small>' + esc(REFUS_DROIT) + '</small></p>') + '</div>'
+          + '<div class="arc-ov"' + (U.dlg ? '' : ' hidden') + ' data-arc-ov>' + dlgHtml() + '</div>';
+      }
+      function rend() {
+        if (!S) { root.innerHTML = vide(); return; }
+        var h = rendEntete() + '<div class="arc-tabs" role="tablist" aria-label="Sections des archives">' + SECS.map(function (s) { return '<button type="button" role="tab" aria-selected="' + (U.sec === s[0]) + '" data-arc="sec" data-id="' + s[0] + '">' + s[1] + (s[0] === 'boites' ? ' (' + S.boites.length + ')' : '') + '</button>'; }).join('') + '</div>';
+        h += U.sec === 'retrouver' ? secRetrouver() : U.sec === 'boites' ? secBoites() : U.sec === 'numeriser' ? secNumeriser() : secFonds();
+        h += '<div class="arc-ov"' + (U.dlg ? '' : ' hidden') + ' data-arc-ov>' + dlgHtml() + '</div>';
+        root.innerHTML = h; rendRes();
+      }
+      function nomLive() { var e = document.querySelector('.dc-sub[data-dc="open"] h2[data-dc-nom]'); return e ? e.textContent.trim() : D0.dossier.nom; }
+      function nouvelU() { return { sec: 'retrouver', dlg: null, f: { q: '', nature: '', ex: '', mois: '', min: '', max: '', tous: false } }; }
+      function choisir() {
+        var nom = nomLive(); if (nom !== CUR || !U) { CUR = nom; U = nouvelU(); }
+        S = ETATS[CUR] || null; rend();
+      }
+      function remettre() {
+        var k = copie(D0); k.exports = []; k.lots.forEach(function (l) { delete l.avant; });
+        ETATS = {}; ETATS[D0.dossier.nom] = k; SEQ = 2; CUR = null; U = null; choisir();
+      }
+      function codeSuggere(nom) {
+        var w = nom.replace(/[^A-Za-zÀ-ÿ' -]/g, '').split(/[ '’-]+/).filter(function (x) { return x && !/^(ets|de|du|la|le|des|d|l|et|pharmacie|boulangerie|menuiserie|mutuelle|cabinet|boutique)$/i.test(x); });
+        return norm(w[0] || nom).replace(/[^a-z0-9]/g, '').toUpperCase().slice(0, 8);
+      }
+      function fondsVide(nom, code, debut, fin) {
+        var k = copie(D0), a = +debut.slice(0, 4);
+        k.dossier = { nom: nom, nif: '', gerant: '' }; k.fonds = { numero: 'ARC-2026-' + code + '-' + ('00000' + SEQ++).slice(-5), code: code, periode: [debut, fin], etat: 'OUVERT', ouvertLe: AUJ, ouvertPar: qui(), fermeture: null, naturesAttendues: D0.natures.map(function (x) { return x.code; }) };
+        k.receptions = []; k.boites = []; k.lots = []; k.pieces = []; k.bordereaux = []; k.sorties = []; k.recolements = []; k.restitutions = []; k.autres = []; k.exports = [];
+        k.verification = { le: AUJ, pieces: 0, ecarts: 0 }; k.cles = { lotSuivant: 1, receptionSuivante: 6, restitutionSuivante: 1 };
+        return k;
+      }
+      root.addEventListener('click', function (ev) {
+        var t = ev.target.closest('[data-arc]');
+        if (!t) { if (ev.target.matches('[data-arc-ov]')) fermer(); return; }
+        if (t.disabled) return;
+        var a = t.dataset.arc, g = a === 'fermer' ? GESTES.fermerDlg : GESTES[a];
+        if (g) g(t.dataset.id);
+      });
+      root.addEventListener('input', function (ev) {
+        var k = ev.target.dataset.arcIn; if (!k) return;
+        U.f[k] = ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value; rendRes();
+      });
+      root.addEventListener('change', function (ev) { if (ev.target.dataset.arcIn === 'tous') rendRes(); });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && U && U.dlg && root.offsetParent) fermer(); });
+      var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(function () { if (U) rend(); }, 0); });
+      var tabA = document.querySelector('[data-dc-tab="archives"]'); if (tabA) tabA.addEventListener('click', function () { setTimeout(choisir, 0); });
+      document.querySelectorAll('.dc-card[data-dc-go="open"]').forEach(function (c) { c.addEventListener('click', function () { setTimeout(choisir, 0); }); });
+      remettre();
+      /* banc d'essai (notes de conception) : chaque bouton remet l'écran dans l'état voulu */
+      document.addEventListener('click', function (ev) {
+        var t = ev.target.closest('[data-arc-bench]'); if (!t) return;
+        var k = t.dataset.arcBench; remettre();
+        if (k === 'quota') { S.quota.depasse = true; S.quota.volumeOctets = S.quota.quotaOctets + 104857600; U.sec = 'fonds'; }
+        if (k === 'ferme') { S.fonds.etat = 'FERME'; S.fonds.fermeture = { le: AUJ, par: 'Awa Diallo', motif: 'FIN_DE_MISSION', motifLib: 'fin de mission' }; U.sec = 'fonds'; }
+        if (k === 'trois') { U.sec = 'retrouver'; U.f.q = 'CEET'; U.f.ex = '2019'; }
+        rend();
+      });
+
+      /* ── Les contrôles exposés : window.__lot8arc.verifier() rend [] si tout tient ── */
+      function verifier() {
+        if (!S) return [];
+        var b = [], m = mesures(), P = S.pieces;
+        var somLots = S.lots.reduce(function (a, l) { return a + P.filter(function (p) { return p.lotId === l.lotId; }).length; }, 0), somBoites = S.boites.reduce(function (a, x) { return a + P.filter(function (p) { return p.boiteId === x.boiteId; }).length; }, 0);
+        if (m.n !== somLots + P.filter(function (p) { return !p.lotId; }).length) b.push('pièces ≠ lots + pièces déposées');
+        if (m.n !== somBoites + P.filter(function (p) { return !p.boiteId; }).length) b.push('pièces ≠ boîtes + pièces sans papier');
+        if (m.boites !== m.enPlace + m.sorties + m.rendues) b.push('boîtes ≠ en place + sorties + rendues');
+        P.forEach(function (p) {
+          var pr = presencePiece(p), dehors = S.sorties.some(function (s) { return !s.rentreLe && s.boiteId === p.boiteId && (!s.pieceId || s.pieceId === p.pieceId); });
+          if (dehors && pr.k === 'EN_PLACE') b.push('pièce sortie « en place » : ' + p.pieceId);
+          if (p.montant != null && (typeof p.montant !== 'number' || p.montant < 0)) b.push('montant invalide : ' + p.pieceId);
+        });
+        var cotes = {}; S.boites.forEach(function (x) { if (x.cote) { var k = cleCote(x.cote); if (cotes[k]) b.push('cote en double : ' + k); cotes[k] = 1; } });
+        S.sorties.forEach(function (s) { if (!s.rentreLe && s.pieceId && !pieceDe(s.pieceId).boiteId) b.push('pièce sortie sans boîte : ' + s.pieceId); });
+        P.forEach(function (p) { var c = conservation(p); if (c.jusquau && +c.jusquau.slice(0, 4) - c.ans !== (nat(p.nature).pointDeDepart === 'FIN_MISSION' ? +S.fonds.periode[1].slice(0, 4) : p.exercice)) b.push('conservation incohérente : ' + p.pieceId); });
+        S.bordereaux.forEach(function (x) { x.pieceIds.forEach(function (id) { if (pieceDe(id).bordereau !== x.rang) b.push('bordereau incohérent : ' + id); }); });
+        var F = document.getElementById('facData'); if (F) { var fd = JSON.parse(F.textContent), br = {}; fd.brouillards.forEach(function (x) { br[x.ref] = x; });
+          P.forEach(function (p) { if (p.exercice === 2026 && p.indexee && br[p.reference] && (br[p.reference].debit !== p.montant || br[p.reference].date !== p.date)) b.push('montant ≠ prototype : ' + p.reference); }); }
+        return b;
+      }
+      window.__lot8arc = { etat: function () { return S; }, dossiers: function () { return ETATS; }, mesures: function () { return S ? mesures() : null; }, verifier: verifier, rejouer: remettre, aller: function (s) { U.sec = s; rend(); }, resultats: function () { return resultats().length; }, gestes: GESTES };
     })();
   })();
 </script>
