@@ -4876,6 +4876,106 @@
     [data-clm-root] .clm-tbl .n { width: 5rem; }
     [data-clm-root] .clm-tbl th, [data-clm-root] .clm-tbl td { padding-left: 0.5rem; padding-right: 0.5rem; }
   }
+  /* ═══ Lot 8 · FE-161 : les travaux de fin d'exercice, la dépréciation des créances et le registre des provisions (onglet de l'Atelier, après la clôture du mois) ═══ */
+  [data-fxe-root] { display: flex; flex-direction: column; gap: 0.9rem; }
+  [data-fxe-root] .fxe-head { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+  [data-fxe-root] .fxe-head h3 { margin: 0; font-size: 1.1rem; }
+  [data-fxe-root] .fxe-head p { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-fxe-root] .fxe-who { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-fxe-root] .fxe-pill { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; border: 1px solid transparent; white-space: nowrap; }
+  [data-fxe-root] .fxe-pill.ok { background: var(--success-soft); color: var(--success); }
+  [data-fxe-root] .fxe-pill.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-fxe-root] .fxe-pill.bad { background: var(--danger-soft); color: var(--danger); }
+  [data-fxe-root] .fxe-pill.mute { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
+  [data-fxe-root] .fxe-pill.info { background: rgb(37 99 235 / 0.12); color: #2563eb; }
+  [data-fxe-root] .fxe-chip { font: inherit; font-size: 0.8rem; min-height: 2rem; padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-fxe-root] .fxe-chip[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-fxe-root] .fxe-hero { display: flex; gap: 0.7rem 1.2rem; flex-wrap: wrap; align-items: center; justify-content: space-between; border: 1px solid var(--border-strong); border-radius: 0.8rem; padding: 0.9rem 1rem; background: var(--card); }
+  [data-fxe-root] .fxe-hero b { font-size: 1.05rem; display: block; }
+  [data-fxe-root] .fxe-hero span.sub { font-size: 0.82rem; color: var(--muted-fg); display: block; margin-top: 0.15rem; max-width: 40rem; }
+  [data-fxe-root] .fxe-hero.ok { background: var(--success-soft); border-color: transparent; }
+  [data-fxe-root] .fxe-acts { display: flex; gap: 0.4rem 0.6rem; flex-wrap: wrap; align-items: center; }
+  [data-fxe-root] .fxe-h { margin: 0.2rem 0 0; font-size: 0.95rem; }
+  [data-fxe-root] .fxe-lien { font: inherit; font-size: 0.8rem; background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; text-align: left; }
+  [data-fxe-root] .fxe-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-fxe-root] details.fxe-det { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); }
+  [data-fxe-root] details.fxe-det > summary { cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem; color: var(--muted-fg); list-style: none; }
+  [data-fxe-root] details.fxe-det > summary::-webkit-details-marker { display: none; }
+  [data-fxe-root] details.fxe-det > summary::before { content: "▸ "; }
+  [data-fxe-root] details.fxe-det[open] > summary::before { content: "▾ "; }
+  [data-fxe-root] details.fxe-det.in { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+  [data-fxe-root] .fxe-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; table-layout: fixed; }
+  [data-fxe-root] .fxe-tbl th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); text-align: left; padding: 0.3rem 0.85rem; }
+  [data-fxe-root] .fxe-tbl td { padding: 0.4rem 0.85rem; border-top: 1px solid var(--border); vertical-align: middle; overflow-wrap: anywhere; }
+  [data-fxe-root] .fxe-tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 6.8rem; }
+  [data-fxe-root] .fxe-tbl tr.neg td { background: var(--danger-soft); }
+  [data-fxe-root] .fxe-tbl tr.tot td { font-weight: 800; background: var(--hover-surface); }
+  [data-fxe-root] .fxe-note { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.45; }
+  [data-fxe-root] .fxe-note.warn { background: var(--warning-soft); border-color: transparent; }
+  [data-fxe-root] .fxe-note.bad { background: var(--danger-soft); border-color: transparent; }
+  [data-fxe-root] .fxe-empty { padding: 1.3rem 1rem; text-align: center; color: var(--muted-fg); border: 1px dashed var(--border-strong); border-radius: 0.7rem; }
+  [data-fxe-root] .fxe-form { border: 1px solid var(--border-strong); border-radius: 0.7rem; background: var(--card); padding: 0.75rem 0.85rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  [data-fxe-root] .fxe-form .row { display: flex; gap: 0.5rem 0.8rem; flex-wrap: wrap; align-items: flex-end; }
+  [data-fxe-root] .fxe-form label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.76rem; color: var(--muted-fg); }
+  [data-fxe-root] .fxe-ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  [data-fxe-root] .fxe-et { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: start; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.6rem 0.85rem; }
+  [data-fxe-root] .fxe-et.a_faire { border-color: var(--warning); }
+  [data-fxe-root] .fxe-et.fait { background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); }
+  [data-fxe-root] .fxe-et.sans_objet { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); color: var(--muted-fg); }
+  [data-fxe-root] .fxe-et.ouv { box-shadow: 0 0 0 1px var(--primary) inset; }
+  [data-fxe-root] .fxe-n { width: 1.7rem; height: 1.7rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.82rem; background: var(--hover-surface); border: 1px solid var(--border); }
+  [data-fxe-root] .fxe-et .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-fxe-root] .fxe-et small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; line-height: 1.4; }
+  [data-fxe-root] .fxe-et-r { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+  [data-fxe-root] .fxe-et-r .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-fxe-root] .fxe-pre { display: flex; gap: 0.3rem 1rem; flex-wrap: wrap; align-items: baseline; font-size: 0.8rem; color: var(--muted-fg); }
+  [data-fxe-root] .fxe-pre b { color: var(--foreground); }
+  [data-fxe-root] .fxe-pre em { font-style: normal; }
+  [data-fxe-root] .fxe-pan { border-top: 2px solid var(--border-strong); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-fxe-root] .fxe-pan-h h4 { margin: 0; font-size: 1rem; }
+  [data-fxe-root] .fxe-pan-h p { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-fxe-root] .fxe-tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-fxe-root] .fxe-tr > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.45rem 0.6rem; display: flex; flex-direction: column; gap: 0.05rem; }
+  [data-fxe-root] .fxe-tr small { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-fxe-root] .fxe-tr b { font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+  [data-fxe-root] .fxe-tr span { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-fxe-root] .fxe-bar { padding: 0 0.85rem 0.8rem; }
+  [data-fxe-root] .fxe-bar-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-fxe-root] .fxe-bar-g label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.74rem; color: var(--muted-fg); }
+  [data-fxe-root] .fxe-bar-g input { width: 4.5rem; }
+  [data-fxe-root] .fxe-bar input, [data-fxe-root] .fxe-form textarea { font: inherit; font-size: 0.82rem; min-height: 2rem; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-fxe-root] .fxe-cli { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); overflow: hidden; }
+  [data-fxe-root] .fxe-cli.att { border-color: var(--warning); }
+  [data-fxe-root] .fxe-cli.passee { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); }
+  [data-fxe-root] .fxe-cli .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; padding: 0.65rem 0.85rem; align-items: start; }
+  [data-fxe-root] .fxe-cli .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-fxe-root] .fxe-cli small { display: block; font-size: 0.78rem; color: var(--muted-fg); font-weight: 400; margin-top: 0.15rem; line-height: 1.4; }
+  [data-fxe-root] .fxe-cli .foot { display: flex; gap: 0.4rem 0.7rem; flex-wrap: wrap; align-items: center; padding: 0.3rem 0.85rem 0.6rem; }
+  [data-fxe-root] .fxe-m { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
+  [data-fxe-root] .fxe-m small { font-weight: 400; }
+  [data-fxe-root] .fxe-m.up { color: #7c5300; }
+  [data-fxe-root] .fxe-m.dn { color: var(--success); }
+  [data-fxe-root] .fxe-pr { padding: 0 0.85rem 0.5rem; font-size: 0.8rem; line-height: 1.5; }
+  [data-fxe-root] .fxe-cond { display: flex; gap: 0.3rem 1rem; flex-wrap: wrap; padding: 0 0.85rem 0.4rem; font-size: 0.8rem; }
+  [data-fxe-root] .fxe-cond label { display: inline-flex; gap: 0.35rem; align-items: center; }
+  [data-fxe-root] .fxe-cond input { width: 1.1rem; height: 1.1rem; }
+  [data-fxe-root] .fxe-dec { display: flex; gap: 0.4rem 0.7rem; flex-wrap: wrap; align-items: center; padding: 0 0.85rem 0.5rem; }
+  [data-fxe-root] .fxe-dec small { margin: 0; }
+  [data-fxe-root] .fxe-cli .fxe-form { margin: 0 0.85rem 0.7rem; }
+  [data-fxe-root] .fxe-tbl .cpt { font-weight: 700; font-variant-numeric: tabular-nums; }
+  [data-fxe-root] .fxe-chip:focus-visible, [data-fxe-root] .fxe-lien:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  [data-fxe-root] .fxe-form select, [data-fxe-root] .fxe-form input[type="text"], [data-fxe-root] .fxe-form input[type="number"] { font: inherit; font-size: 0.82rem; min-height: 2rem; max-width: 100%; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-fxe-root] .fxe-lien:disabled { color: var(--muted-fg); cursor: not-allowed; }
+  @media (max-width: 640px) {
+    [data-fxe-root] .fxe-et { grid-template-columns: 2rem minmax(0, 1fr); }
+    [data-fxe-root] .fxe-et-r { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; }
+    [data-fxe-root] .fxe-et-r .acts { justify-content: flex-start; }
+    [data-fxe-root] .fxe-tr, [data-fxe-root] .fxe-bar-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-fxe-root] .fxe-cli .top { grid-template-columns: 1fr; }
+    [data-fxe-root] .fxe-m { text-align: left; }
+    [data-fxe-root] .fxe-tbl .n { width: 5rem; }
+    [data-fxe-root] .fxe-tbl th, [data-fxe-root] .fxe-tbl td { padding-left: 0.5rem; padding-right: 0.5rem; }
+  }
   /* ═══ Lot 8 · FE-151 : le classement suggéré (« Repris de votre classement du… ») ═══ */
   .sg-ch { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
   .sg-ch > span { display: inline-flex; gap: 0.3rem; align-items: baseline; font-size: 0.76rem; padding: 0.12rem 0.5rem; border-radius: 0.4rem; border: 1px solid var(--border); background: var(--hover-surface); color: var(--foreground); }
@@ -7755,6 +7855,10 @@
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                       Clôture du mois <span class="count">Août à clore</span>
                     </button>
+                    <button class="atl-tab" role="tab" data-atl-tab="finexo" aria-selected="false" title="FE-161 : les travaux de fin d’exercice dans l’ordre, la dépréciation des créances clients et le registre des provisions. Un geste par travail.">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                      Fin d’exercice <span class="count">8 travaux</span>
+                    </button>
                     <button class="atl-tab" role="tab" data-atl-tab="immobilisations" aria-selected="false" title="FE-097 : le registre des immobilisations, le brut, l’amortissement cumulé et le net de chaque bien.">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
                       Immobilisations <span class="count">Registre</span>
@@ -7882,6 +7986,57 @@
                         <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="avecdroit">Avec le droit</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="collab">Rôle collaborateur</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-clm-bench="associe">Rôle associé</button></div>
+                    </div>
+                  </div>
+
+                  <!-- ═════ LOT 8 · FE-161 · Les travaux de fin d'exercice, la dépréciation des créances, le registre des provisions (EPIC-272) ═════
+                       Un seul onglet, juste après « Clôture du mois » : la liste ordonnée des travaux de STORY-1152 renvoie par lien aux écrans qui existent
+                       (FE-160, FE-159, FE-084, FE-051) et ouvre, dessous, les deux écrans neufs : les clients qui ne paient pas (STORY-1150) et les risques connus (STORY-1151). -->
+                  <div class="atl-panel atl-body" data-atl-panel="finexo" hidden>
+                    <div class="fac-wrap" data-fxe-root></div>
+                    <script type="application/json" id="fxeData">{"auj":"2026-11-29","arrete":"2026-11-29","annee":2026,"txTva":18,"par":"Awa Diallo","comptas":[{"id":"kossi","nom":"Ets Kossi Distribution","court":"Ets Kossi Distribution"},{"id":"cabinet","nom":"Cabinet Diallo & Associés","court":"Notre propre comptabilité"}],"plan":{"411":"Clients","416":"Clients douteux ou litigieux","491":"Dépréciations des comptes clients","443":"État, TVA facturée","6594":"Charges pour dépréciations sur créances","7594":"Reprises de charges pour dépréciations sur créances","651":"Pertes sur créances adhérents, clients et autres débiteurs","6911":"Dotations aux provisions pour risques et charges","7911":"Reprises de provisions pour risques et charges","191":"Provisions pour litiges","1981":"Provisions pour amendes et pénalités","1988":"Provisions pour divers risques et charges"},"bareme":[{"code":"T0","lib":"Moins de 30 jours (ou pas encore dû)","court":"Moins de 30 j","de":null,"a":30,"taux":0},{"code":"T1","lib":"De 31 à 90 jours","court":"31 à 90 j","de":31,"a":90,"taux":25},{"code":"T2","lib":"De 91 à 180 jours","court":"91 à 180 j","de":91,"a":180,"taux":50},{"code":"T3","lib":"De 181 jours à 1 an","court":"181 j à 1 an","de":181,"a":365,"taux":75},{"code":"T4","lib":"Plus d'un an","court":"Plus d'un an","de":366,"a":null,"taux":100}],"imputation":{"LITIGE":{"lib":"Un litige","prov":"191","dot":"6911","rep":"7911"},"GARANTIE":{"lib":"Une garantie donnée","prov":"1988","dot":"6911","rep":"7911"},"AMENDE":{"lib":"Une amende ou une pénalité","prov":"1981","dot":"6911","rep":"7911"},"RESTRUCTURATION":{"lib":"Une restructuration","prov":"1988","dot":"6911","rep":"7911"},"AUTRE":{"lib":"Un autre risque","prov":"1988","dot":"6911","rep":"7911"}},"etapes":[{"id":"regul","titre":"Rattacher à chaque mois ses charges et ses produits","court":"les régularisations","tab":"cloture","ref":"FE-160 · STORY-1149"},{"id":"amort","titre":"Constater ce que le matériel a perdu de sa valeur","court":"les amortissements","tab":"immobilisations","ref":"FE-098 · STORY-1146"},{"id":"stocks","titre":"Compter le stock à la fin de l’année","court":"le stock final","tab":"inventaire","ref":"FE-084 · STORY-534"},{"id":"creances","titre":"Tenir compte des clients qui ne paient pas","court":"les créances douteuses","tab":null,"ref":"FE-161 · STORY-1150"},{"id":"provisions","titre":"Mettre de côté ce que les risques connus peuvent coûter","court":"les risques et charges","tab":null,"ref":"FE-161 · STORY-1151"},{"id":"resultat","titre":"Lire le résultat avant impôt","court":"le résultat avant impôt","tab":null,"ref":"balance-service"},{"id":"impot","titre":"Passer l’impôt de l’année","court":"l’impôt de l’exercice","tab":"fiscal","ref":"FE-051 · STORY-092"},{"id":"net","titre":"Lire le résultat net","court":"le résultat net","tab":null,"ref":"balance-service"}],"prealables":[{"id":"rapprochement","titre":"Rapprochement bancaire de décembre","tab":"rapprochement","ref":"FE-049"}],"creances":{"kossi":[{"id":"k-kara","nom":"Mairie de Kara","existant":200000,"procedure":null,"factures":[{"num":"FV-0052","ech":"2026-09-30","ttc":1180000,"ht":1000000,"tva":180000,"jours":60,"tr":1,"lib":""},{"num":"FV-0038","ech":"2026-07-15","ttc":590000,"ht":500000,"tva":90000,"jours":137,"tr":2,"lib":""}]},{"id":"k-kodjo","nom":"Kodjo","existant":80000,"procedure":null,"factures":[{"num":"FV-0071","ech":"2026-11-14","ttc":354000,"ht":300000,"tva":54000,"jours":15,"tr":0,"lib":""}]},{"id":"k-sodigaz","nom":"SODIGAZ (vente)","existant":250000,"procedure":null,"factures":[{"num":"FV-0021","ech":"2026-05-31","ttc":826000,"ht":700000,"tva":126000,"jours":182,"tr":3,"lib":""},{"num":"FV-0066","ech":"2026-11-20","ttc":472000,"ht":400000,"tva":72000,"jours":9,"tr":0,"lib":""}]},{"id":"k-tchalim","nom":"Épicerie Tchalim","existant":300000,"procedure":null,"factures":[{"num":"FV-0009","ech":"2025-09-15","ttc":413000,"ht":350000,"tva":63000,"jours":440,"tr":4,"lib":""}]},{"id":"k-awoyo","nom":"Transports Awoyo","existant":0,"procedure":{"taux":50,"motif":"Procédure de redressement ouverte : créance déclarée au mandataire","piece":"Déclaration de créance Awoyo.pdf","par":"Awa Diallo","le":"2026-11-20"},"factures":[{"num":"FV-0044","ech":"2026-06-20","ttc":944000,"ht":800000,"tva":144000,"jours":162,"tr":2,"lib":""}]}],"cabinet":[{"id":"cab-kossi","nom":"Ets Kossi Distribution","existant":0,"procedure":null,"factures":[{"num":"HON-2026-000011","ech":"2026-10-01","ttc":100300,"ht":85000,"tva":15300,"jours":59,"tr":1,"lib":"Suivi comptable mensuel — septembre 2026"},{"num":"HON-2026-000012","ech":"2026-10-31","ttc":50300,"ht":42627,"tva":7673,"jours":29,"tr":0,"lib":"Suivi comptable mensuel — octobre 2026"},{"num":"HON-2026-000014","ech":"2026-12-01","ttc":100300,"ht":85000,"tva":15300,"jours":-2,"tr":0,"lib":"Suivi comptable mensuel — novembre 2026"}]},{"id":"cab-golfe","nom":"Pharmacie du Golfe","existant":0,"procedure":null,"factures":[{"num":"HON-2026-000013","ech":"2026-10-31","ttc":141600,"ht":120000,"tva":21600,"jours":29,"tr":0,"lib":"Suivi fiscal trimestriel — 4e trimestre 2026"}]}]},"avoirs":{"kossi":[],"cabinet":[{"num":"AVO-2026-000001","client":"Pharmacie du Golfe","ttc":59000,"date":"2026-11-10"}]},"provisions":{"kossi":[{"id":"P-1","nature":"LITIGE","lib":"Un ancien employé demande des indemnités devant le tribunal du travail","piece":"Assignation du 12-06-2026.pdf","montant":1800000,"proba":"PROBABLE","c1":true,"c2":true,"c3":true,"existant":1200000,"statut":"OUVERT","date":"2026-06-12"},{"id":"P-2","nature":"GARANTIE","lib":"Reprise des marchandises invendues garantie à un grossiste","piece":"Contrat grossiste Lomé-Nord.pdf","montant":350000,"proba":"PROBABLE","c1":true,"c2":true,"c3":true,"existant":0,"statut":"OUVERT","date":"2026-09-01"},{"id":"P-3","nature":"AMENDE","lib":"Redressement notifié par l'administration, contesté","piece":"Notification de redressement.pdf","montant":900000,"proba":"POSSIBLE","c1":true,"c2":false,"c3":true,"existant":0,"statut":"OUVERT","date":"2026-10-05"},{"id":"P-4","nature":"LITIGE","lib":"Litige avec un transporteur : jugement favorable reçu","piece":"Jugement du 03-11-2026.pdf","montant":400000,"proba":"QUASI_NULLE","c1":true,"c2":false,"c3":true,"existant":400000,"statut":"A_REPRENDRE","date":"2025-12-31","fin":{"motif":"Le risque a disparu : jugement favorable","piece":"Jugement du 03-11-2026.pdf","par":"Kofi Santos","le":"2026-11-10"}}],"cabinet":[]},"attendu":{"kossi":{"besoin":1775000,"existant":830000,"dotation":1025000,"reprise":80000,"ecritures":[["DEP-DOT",1025000],["DEP-REP",80000],["DEP-REC",3953000]],"ttc":4779000,"ht":4050000},"cabinet":{"besoin":21250,"existant":0,"dotation":21250,"reprise":0,"ecritures":[["DEP-DOT",21250],["DEP-REC",100300]],"ttc":392500,"ht":332627}},"attenduProv":{"dot":950000,"rep":400000},"sansObjet":{"cabinet":{"amort":"Le cabinet n'a aucune immobilisation au registre (donnée de démonstration)","stocks":"Un cabinet de services n'a pas de stock"},"kossi":{}},"motifsPerte":["Jugement de clôture pour insuffisance d’actif","Procès-verbal de carence de l’huissier","Client disparu, introuvable (constat écrit)","Autre motif (à écrire)"],"motifsFin":["Le risque a disparu : jugement ou accord en notre faveur","Le risque s’est réalisé : la dépense a été payée","Le client ou l’administration a renoncé","Autre motif (à écrire)"],"motifsProcedure":["Procédure de redressement ouverte : créance déclarée au mandataire","Procédure de liquidation ouverte","Autre motif (à écrire)"],"probas":{"QUASI_NULLE":"Quasi nulle","POSSIBLE":"Possible","PROBABLE":"Probable","QUASI_CERTAINE":"Quasi certaine"}}</script>
+                    <div class="dc-note" data-note><b>FE-161 · les travaux de fin d’exercice, la dépréciation des créances, le registre des provisions.</b> Onglet « Fin d’exercice » de l’Atelier, juste après « Clôture du mois » (FE-160), pour <code>prospera-comptabilite-service</code> (STORY-1150, 1151, 1152 : lot 8 de C, <b>aucune des trois n’est commencée</b> ; 1149 pour les régularisations). <b>Un seul onglet</b> : la <b>liste ordonnée</b> des huit travaux de STORY-1152 (régularisations, amortissements, stock final, créances douteuses, risques et charges, résultat avant impôt, impôt, résultat net), chacun avec son état (à faire, fait, sans objet avec son motif) et <b>le bouton qui y mène</b> ; les écrans qui existent sont repris par lien, pas refaits (régularisations → clôture du mois FE-160 ; amortissements → écritures proposées FE-159 et immobilisations FE-097/098 ; stock → inventaire FE-084 ; impôt → impôts et taxes FE-051 ; rapprochement bancaire FE-049 en « avant de commencer »). Les deux travaux neufs s’ouvrent dessous.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Un geste principal qui change avec l’état</b> : le prochain travail à faire, dans l’ordre (« Aller passer les régularisations », « Aller compter le stock », « Calculer les créances douteuses », « Faire la revue des risques »…), et <b>« Centraliser l’exercice » grisé</b> tant qu’il manque un travail ou un mois : son titre et la note dessous <b>nomment ce qui manque</b> (STORY-1152 AC-3 ; STORY-1147 AC-4 : la clôture de l’exercice exige douze mois clos). Aujourd’hui (29/11) la centralisation ne peut pas partir : novembre n’est pas fini et décembre pas commencé, même quand tous les travaux sont faits (banc d’essai « Tous les travaux faits »).</li>
+  <li><b>Les clients qui ne paient pas</b> (STORY-1150). La balance âgée se lit sur cinq tranches de retard <i>depuis l’échéance</i>, avec le <b>barème du cabinet</b> en clair : 0 % (moins de 30 jours ou pas encore dû), 25 % (31 à 90), 50 % (91 à 180), 75 % (181 jours à un an), 100 % (plus d’un an). Ces cinq taux sont <b>les valeurs proposées de STORY-1150 AC-1, marquées « à valider par l’expert »</b> : l’écran dit « Proposé, à valider par l’expert », ils se modifient (ils restent croissants) et l’associé les valide d’un geste (« Validé par Awa Diallo le … ») ; ce sont des paramètres du cabinet, jamais une règle écrite dans l’écran. <b>Le calcul se fait sur le hors taxes</b> (AC-2 : on ne déprécie pas la TVA), client par client ; la différence avec ce qui est déjà de côté (compte 491) donne <b>une dotation (6594) ou une reprise (7594) de la seule différence</b> (AC-3) ; ce qui est dû depuis longtemps est <b>reclassé en client douteux (416)</b> par une écriture proposée (AC-4). <b>Un seul geste : « Passer les 3 écritures »</b> (dotation, reprise, reclassement), aucune saisie. Un client <b>en procédure</b> se traite à part, <b>au cas par cas, avec un motif et la pièce</b> (« Au cas par cas : 50 % fixé à la main par Awa Diallo le 20/11 »). Une créance <b>perdue</b> s’ouvre par le petit lien « Cette créance est perdue » : motif choisi dans une courte liste, pièce exigée, l’écran montre ce que ça écrit (perte 651, régularisation de la TVA facturée <i>si le paquet fiscal le permet</i>, reprise de ce qui était de côté) puis « Passer la perte » (AC-5). Rien n’est jamais passé sans le geste de l’utilisateur (AC-6).</li>
+  <li><b>Les risques et charges connus</b> (STORY-1151) : le registre (ce que c’est, en quelques mots, la pièce, le montant estimé, la probabilité), <b>les trois conditions cochées une à une</b> (« l’entreprise doit déjà quelque chose », « il faudra probablement payer », « le montant est estimé de façon fiable ») : <b>une provision n’est proposée que si les trois le sont</b> ; sinon le risque reste au registre et se dit « Pas de provision : à signaler dans l’annexe », sans écriture (AC-2). Chaque ligne dit ce qu’on en fait : à mettre de côté, à ajuster, on garde tel quel, à reprendre. <b>Un seul geste : « Faire la revue et passer les 2 écritures »</b> : il revoit toutes les lignes (la revue exigée à chaque clôture, AC-4, écrite à la piste) et passe la dotation (6911 contre le compte de provision) et la reprise (7911). « Le risque a disparu ou s’est réalisé » demande le motif et la pièce. Registre vide : « Aucun risque connu : le dire » (motif « aucune opération » à la piste).</li>
+  <li><b>Phrases à la place des codes</b> : <code>TRANCHES_INVALIDES</code>, <code>TRAVAUX_INVENTAIRE_INCOMPLETS</code> (étapes nommées) et les refus des comptes de la table d’imputation n’apparaissent jamais à l’écran : la centralisation grisée dit « il manque l’impôt de l’exercice » ; un barème qui décroît est corrigé à la saisie (les taux voisins suivent) ; sans le droit, le bouton est grisé avec sa phrase.</li>
+  <li><b>Deux comptabilités</b>, comme FE-159 et FE-160 : <b>Ets Kossi Distribution</b> (cinq clients de démonstration répartis sur toutes les tranches, dont un client en procédure et une créance de plus d’un an ; un registre de quatre risques : un litige à ajuster, une garantie à mettre de côté, une amende contestée qui reste dans l’annexe, un litige gagné à reprendre) et <b>notre propre comptabilité</b> (la balance âgée est <b>calculée sur nos factures d’honoraires</b> de FE-144 : la facture de septembre est à 59 jours de retard, 25 % de 85 000 = 21 250 FCFA à mettre de côté ; pas de risque connu ; seul l’associé passe les écritures de notre comptabilité).</li>
+  </ul></div>
+                    <div class="dc-note" data-note><b>FE-161 · routes.</b> <b>Une seule existe</b> (<code>origin/dev</code> de <code>prospera-comptabilite-service</code>, lecture seule, 29/11) : la <b>balance âgée</b> de STORY-968, <code>GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/tiers/balance-agee</code>, par tiers et par tranche, montants signés d’après les lignes non lettrées des collectifs, bornes paramétrables (<code>tranches=30,90,180,365</code> donne exactement les cinq tranches du barème, avec « non échu » à part ; le jour 30 reste dans « 0-30 », ce qui lève le doute que les AC de 1150 laissent sur ce jour). <b>Tout le reste n’existe pas</b> : ni dépréciation (aucune trace de 491, 6594, 7594 dans <code>src</code>), ni registre des provisions, ni liste des travaux. <b>Contrat à confirmer</b> (déduit des AC) : <code>GET /dossiers/{d}/exercices/{e}/depreciations/creances</code> (barème, balance âgée par client avec les tranches, besoin, existant, différence ; <b>sans rien écrire</b>) ; <code>PUT …/depreciations/bareme</code> (<code>a-valider-par-expert</code> levé par l’associé) ; <code>POST …/depreciations/creances/proposition</code> (écritures proposées, origine <code>DEPRECIATION</code>, le fait source), puis la validation d’écriture existante ; <code>POST …/depreciations/creances/{client}/irrecouvrable</code> <code>{ motif, pieceId }</code> ; <code>GET/POST …/provisions</code> (le registre, les trois conditions, la pièce), <code>POST …/provisions/revue</code> (une ligne par risque : maintenue, ajustée, reprise ; à la piste) ; <code>GET …/travaux-inventaire</code> (les huit étapes, leur statut <code>A_FAIRE</code>, <code>FAIT</code>, <code>SANS_OBJET</code> et son motif, le lien vers leurs écritures) ; événement <code>comptabilite.travaux-inventaire.change@1</code> si D le lit. La centralisation de STORY-970 refuserait avec <code>TRAVAUX_INVENTAIRE_INCOMPLETS</code>, étapes nommées : le nom est <b>à confirmer</b>, il ne s’écrit qu’ici.</div>
+                    <div class="dc-note dc-gap" data-note><b>FE-161 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Backend non commencé</b> (<b>C</b>) : STORY-1150 (8 pts), 1151 (5), 1152 (5), lot 8, derrière 1142 (plan complet) et 1146 ; la table d’imputation (491, 6594, 7594, 651, 6911, 7911, 191, 1981, 1988, 416) n’existe pas : les comptes de la maquette sont ceux des AC ou ceux du plan du dépôt (SYCEBNL pour les 19x, 6594, 7594, 651, 6911, 7911), <b>à confirmer sur le plan 2.4</b>. Le compte 192 des garanties n’est pas au plan du dépôt : la maquette met la garantie en 1988 (« divers »). Les natures « HAO » ou « financière » de l’AC-3 ne sont pas outillées (tout va au 6911/7911).</li>
+  <li><b>2 · Le hors taxes</b> (<b>C</b>) : la balance âgée de STORY-968 rend des montants <b>toutes taxes</b> par ligne ; l’AC-2 de 1150 veut une base <b>hors taxe</b>. La maquette calcule HT = TTC / 1,18 (arrondi à l’entier, moitié vers le haut), ce qui est <b>faux dès qu’une facture mêle des taux de TVA</b> : 1150 doit lire le HT sur la facture (ou la TVA de la ligne). À trancher.</li>
+  <li><b>3 · Le barème</b> (<b>C</b>, <b>D</b> pour les droits) : « paramètre du cabinet » ou « paramètre du dossier » ? les AC disent « barème du cabinet » ; la maquette le pose au cabinet (un seul pour les deux comptabilités). <b>Qui valide</b> n’est pas écrit : la maquette laisse l’associé seul lever « à valider par l’expert ».</li>
+  <li><b>4 · Les droits</b> (<b>D</b>) : aucun droit n’est nommé pour dépréciation, provisions ou travaux ; la maquette suppose le droit de saisie pour passer (l’associé seul pour la comptabilité du cabinet, comme FE-159) et l’associé seul pour valider le barème.</li>
+  <li><b>5 · L’état des étapes des autres écrans</b> (<b>C</b> avec <b>B</b> et <b>D</b>) : l’état « amortissements » et « régularisations » est <b>lu en direct</b> sur FE-159 et FE-160 ; « stock final » (FE-084, aucune route ne relit un inventaire enregistré, écart déjà noté) et « impôt de l’exercice » (FE-051, <code>balance-service</code> : liquidation, STORY-092) n’exposent <b>aucun état</b> : leur « fait » n’est atteignable dans la maquette que par le banc d’essai. STORY-1152 AC-2 (« fait exige une écriture validée ou un motif ») est ce qui les rendra lisibles.</li>
+  <li><b>6 · L’impôt</b> (<b>C</b>, <b>D</b> pour le paquet fiscal) : l’écriture d’impôt (891, 895 pour le minimum forfaitaire) reprend « le montant liquidé » (STORY-1152 AC-4) ; la maquette la renvoie à l’onglet « Impôts et taxes » et ne l’écrit pas.</li>
+  <li><b>7 · La TVA d’une créance perdue</b> (<b>D</b>, paquet fiscal) : la régularisation de la TVA facturée n’est offerte que « quand le paquet fiscal le permet » ; le paquet fiscal ne dit pas encore à quelles conditions : la maquette montre la ligne et dit « contrat à confirmer ».</li>
+  <li><b>8 · La centralisation</b> (<b>C</b>) : STORY-970 reste son propre écran ; le bouton de la maquette ne fait que dire que l’exercice est prêt. Il ne peut pas partir avant décembre.</li>
+  <li><b>9 · L’app de l’entreprise</b> (<b>A</b>) : les épics ne demandent FE-161 que côté cabinet ; rien n’est maquetté côté entreprise.</li>
+  <li><b>10 · Bientôt, rien de promis</b> : les écrans de justification des comptes et de revue analytique (FE-164), la caisse (FE-162), les anomalies du journal (FE-163).</li>
+  </ul></div>
+                    <div class="dc-note" data-note><b>FE-161 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-compta-fe161.py</code> lit les factures d’honoraires et l’avoir du cabinet (FE-144), <b>calcule</b> le retard de chaque créance depuis son échéance, sa tranche, le besoin sur le hors taxes, la différence avec l’existant, les trois écritures et les provisions, et <b>s’arrête</b> si une écriture ne balance pas, si dotation − reprise ≠ besoin − existant, si HT + TVA ≠ TTC, si le barème n’est pas croissant de 0 à 100, si une provision est proposée sans ses trois conditions, si un compte n’est pas porté par un plan du dépôt, ou si <b>la balance âgée du cabinet moins ses avoirs n’est pas le solde du compte 411</b> des écritures de FE-159 (333 500). Chez Ets Kossi (<b>données de démonstration</b>, aucun fichier de contribuable) : besoin 1 775 000 sur 4 050 000 de créances hors taxes, déjà de côté 830 000, dotation 1 025 000, reprise 80 000, reclassement en 416 de 3 953 000 toutes taxes ; risques : dotation 950 000, reprise 400 000. <code>window.__lot8c161.verifier()</code> rend <code>[]</code> quand tout tient : il recalcule tout depuis les factures, refait chaque écriture, relit en direct <code>window.__lot8c159</code> et <code>window.__lot8c160</code> (amortissements et régularisations), vérifie l’ordre des huit travaux, que la centralisation est grisée et nomme ce qui manque, et qu’aucun code ne s’affiche.</div>
+                    <div class="dc-note" data-note><b>Pour la démonstration (FE-161).</b> Le chemin en trois gestes chez Ets Kossi : (1) ouvrir l’onglet « Fin d’exercice », les créances s’affichent déjà ; (2) « Passer les 3 écritures » (dotation, reprise, reclassement : les créances passent à « Fait » et le travail 4 se coche) ; (3) « Faire la revue » dans le travail 5 : « Faire la revue et passer les 2 écritures ». La centralisation reste grisée et dit ce qui manque (les régularisations d’août, les amortissements, le stock, l’impôt, puis les mois). Pour essayer : ouvrir un client (« Voir les factures et le calcul »), changer un taux du barème, « Cette créance est perdue » chez l’Épicerie Tchalim, cocher ou décocher une condition d’un risque (l’amende se met de côté dès que les trois sont cochées), « Le risque a disparu ou s’est réalisé », puis passer à notre propre comptabilité.
+                      <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-161).</b> « Remettre à neuf » remet aussi FE-159 et FE-160 à neuf.
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="neuf">Remettre à neuf</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="kossi">Chez Ets Kossi : les travaux et les créances</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="cabinet">Comptabilité du cabinet : une dotation, aucun risque</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="creances">Créances passées : tout est à jour</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="procedure">Un client en procédure (taux au cas par cas)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="perte">Une créance perdue (motif et pièce)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="bareme">Barème modifié, à valider</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="provisions">Le registre des risques et charges</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="revue">Revue des risques faite</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="vide">Registre vide (cabinet)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="tout">Tous les travaux faits : la centralisation attend les mois</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="ferme">Module non ouvert (bascule)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="sansdroit">Sans le droit de passer des écritures</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="avecdroit">Avec le droit</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="collab">Rôle collaborateur</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="associe">Rôle associé</button>
+                      </div>
                     </div>
                   </div>
 
@@ -33721,7 +33876,7 @@
         return h;
       }
       function finExercice(c) {
-        return '<div class="clm-note">' + IC.info + '<span><b>Décembre ferme l’exercice.</b> Avant de le clore, les travaux de fin d’exercice se font dans l’ordre : les amortissements (<button type="button" class="clm-lien" data-clm-act="aller" data-id="immobilisations">Immobilisations</button>), le stock final (<button type="button" class="clm-lien" data-clm-act="aller" data-id="inventaire">Inventaire</button>), puis les créances douteuses, les risques et l’impôt. La liste ordonnée de ces travaux arrive bientôt ; l’exercice ne se clôt que si les douze mois sont clos.</span></div>';
+        return '<div class="clm-note">' + IC.info + '<span><b>Décembre ferme l’exercice.</b> Avant de le clore, les travaux de fin d’exercice se font dans l’ordre : les amortissements (<button type="button" class="clm-lien" data-clm-act="aller" data-id="immobilisations">Immobilisations</button>), le stock final (<button type="button" class="clm-lien" data-clm-act="aller" data-id="inventaire">Inventaire</button>), puis les créances douteuses, les risques et l’impôt. <button type="button" class="clm-lien" data-clm-act="aller" data-id="finexo">La liste ordonnée de ces travaux</button> est dans l’onglet « Fin d’exercice » ; l’exercice ne se clôt que si les douze mois sont clos.</span></div>';
       }
       function vuePasFini(c, m) {
         var h = '<div class="clm-hero"><div><b>' + cap(nom(m)) + ' n’est pas fini</b><span class="sub">Il se termine le ' + jjmmaa(finMois(m)) + '. Les contrôles se lancent à la fin du mois : en attendant, passez vos écritures au fil de l’eau.</span></div><div class="clm-acts"><button type="button" class="btn btn-primary" data-clm-act="aller" data-id="ecritures">Voir les écritures proposées</button></div></div>';
@@ -33980,6 +34135,634 @@
       }
       document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-clm-bench]'); if (b && S) banc(b.dataset.clmBench); });
       window.__lot8c160 = { verifier: verifier, etat: function () { return S; }, rejouer: remettre, banc: banc, vue: function () { return U; }, controles: controles };
+      remettre();
+    })();
+    /* ═════ LOT 8 · FE-161 · Dépréciations, provisions et travaux d'inventaire ═════
+       Onglet « Fin d'exercice » de l'Atelier, juste après « Clôture du mois » (FE-160). La liste ordonnée des travaux (STORY-1152)
+       reprend par lien les écrans qui existent (régularisations FE-160, amortissements FE-098, stock FE-084, impôt FE-051) et
+       porte deux écrans neufs : la dépréciation des créances par ancienneté (STORY-1150) et le registre des provisions (STORY-1151).
+       Les données viennent de prototypes/exemples/generer-compta-fe161.py ; ce que FE-159 et FE-160 laissent à faire est LU EN
+       DIRECT sur window.__lot8c159 et window.__lot8c160. window.__lot8c161.verifier() rend [] si tout tient.
+       Aucun code de refus n'est écrit à l'écran : des phrases. */
+    (function () {
+      var elD = document.getElementById('fxeData'), root = document.querySelector('[data-fxe-root]');
+      if (!elD || !root) return;
+      var D0 = JSON.parse(elD.textContent), S = null, U = null;
+      var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+      var AUTRE = 'Autre motif (à écrire)';
+      var ORDRE = ['regul', 'amort', 'stocks', 'creances', 'provisions', 'resultat', 'impot', 'net'];
+      function cp(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function fr(n) { return (n < 0 ? '−' : '') + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      function fcfa(n) { return fr(n) + ' FCFA'; }
+      function jjmmaa(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+      function jours(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
+      function rond(x) { return Math.floor(x + 0.5); }
+      function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
+      function qui() { return admin() ? 'Awa Diallo' : 'Kofi Santos'; }
+      function droitPrep() { return !U.sansDroit && (admin() || U.compta !== 'cabinet'); }
+      function droitAssoc() { return !U.sansDroit && admin(); }
+      function compta(id) { var r = null; D0.comptas.forEach(function (c) { if (c.id === id) r = c; }); return r; }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+      var IC = { ok: ico('<path d="M20 6 9 17l-5-5"/>'), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>', 15), lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 15) };
+      function tranche(j) { return j <= 30 ? 0 : j <= 90 ? 1 : j <= 180 ? 2 : j <= 365 ? 3 : 4; }
+      function lib(n) { return D0.plan[n] || ''; }
+
+      /* ── Ce que FE-159 et FE-160 laissent à faire, lu en direct ── */
+      function s159() { try { var s = window.__lot8c159 && window.__lot8c159.etat(); return s && s.ecritures ? s : null; } catch (x) { return null; } }
+      function s160() { try { var s = window.__lot8c160 && window.__lot8c160.etat(); return s && s.regul ? s : null; } catch (x) { return null; } }
+      function nbMoisClos(c) { var s = s160(); return s ? s.mois[c].filter(function (m) { return m.statut === 'CLOS'; }).length : 0; }
+
+      /* ═════ Les créances : la balance âgée, le barème, le besoin, la différence avec l'existant ═════ */
+      function clients(c) {
+        var R = S.cre[c], out = [];
+        D0.creances[c].forEach(function (cl) { if (R.perdus[cl.id]) return; out.push(cl); });
+        return out;
+      }
+      function tauxDe(cl, f) { return cl.procedure ? cl.procedure.taux : S.bareme[f.tr]; }
+      function calc(c) {
+        var R = S.cre[c], k = { clients: [], tr: [0, 0, 0, 0, 0], ht: 0, ttc: 0, besoin: 0, exist: 0, dot: 0, rep: 0 };
+        clients(c).forEach(function (cl) {
+          var o = { cl: cl, tr: [0, 0, 0, 0, 0], ht: 0, ttc: 0, besoin: 0, facs: [], recl: 0 };
+          cl.factures.forEach(function (f) {
+            var t = tauxDe(cl, f), b = rond(f.ht * t / 100);
+            o.tr[f.tr] += f.ht; o.ht += f.ht; o.ttc += f.ttc; o.besoin += b;
+            if (t > 0 && !R.reclasse[f.num]) o.recl += f.ttc;
+            o.facs.push({ f: f, taux: t, besoin: b });
+          });
+          o.exist = R.exist[cl.id] != null ? R.exist[cl.id] : cl.existant;
+          o.delta = o.besoin - o.exist;
+          k.clients.push(o);
+          for (var i = 0; i < 5; i++) k.tr[i] += o.tr[i];
+          k.ht += o.ht; k.ttc += o.ttc; k.besoin += o.besoin; k.exist += o.exist;
+          if (o.delta > 0) k.dot += o.delta; else k.rep -= o.delta;
+        });
+        return k;
+      }
+      function ligneE(compte, debit, credit, aux, texte) { return { compte: compte, lib: texte || lib(compte), aux: aux || null, debit: debit, credit: credit }; }
+      function pack(c) {
+        var k = calc(c), LD = [], LR = [], LC = [], out = [], recl = 0;
+        k.clients.forEach(function (o) {
+          if (o.delta > 0) LD.push(ligneE('491', 0, o.delta, o.cl.nom)); else if (o.delta < 0) LR.push(ligneE('491', -o.delta, 0, o.cl.nom));
+          if (o.recl > 0) { LC.push(ligneE('416', o.recl, 0, o.cl.nom)); LC.push(ligneE('411', 0, o.recl, o.cl.nom)); recl += o.recl; }
+        });
+        if (k.dot) out.push({ id: 'DEP-DOT', lib: 'Dotation : ce que les clients en retard vont probablement coûter', origine: 'DEPRECIATION', total: k.dot, lignes: [ligneE('6594', k.dot, 0)].concat(LD) });
+        if (k.rep) out.push({ id: 'DEP-REP', lib: 'Reprise : ce que des clients ont fini par payer', origine: 'DEPRECIATION', total: k.rep, lignes: LR.concat([ligneE('7594', 0, k.rep)]) });
+        if (recl) out.push({ id: 'DEP-REC', lib: 'Classement en clients douteux de ce qui est dû depuis longtemps', origine: 'DEPRECIATION', total: recl, lignes: LC });
+        return out;
+      }
+      function passerPack(c, par, le) {
+        var R = S.cre[c], P = pack(c), k = calc(c);
+        P.forEach(function (e) { R.journal.push({ id: e.id, lib: e.lib, total: e.total, lignes: cp(e.lignes), par: par, le: le }); });
+        k.clients.forEach(function (o) { R.exist[o.cl.id] = o.besoin; o.facs.forEach(function (x) { if (x.taux > 0) R.reclasse[x.f.num] = true; }); });
+        R.pristine = false;
+        S.piste[c].push({ le: le, par: par, t: 'Dépréciation des créances : ' + pl(P.length, 'écriture passée', 'écritures passées') + ' (' + P.map(function (e) { return fcfa(e.total); }).join(', ') + ').' });
+        return P.length;
+      }
+      function perteEcr(c, cl, motif, piece) {
+        var R = S.cre[c], o = calc(c).clients.filter(function (x) { return x.cl.id === cl.id; })[0], ht = 0, tva = 0, ttc = 0, cpte = true;
+        o.facs.forEach(function (x) { ht += x.f.ht; tva += x.f.tva; ttc += x.f.ttc; if (!R.reclasse[x.f.num]) cpte = false; });
+        var ce = cpte ? '416' : '411';
+        var E = [{ id: 'PERTE', lib: 'Créance perdue : ' + cl.nom, origine: 'DEPRECIATION', total: ttc, motif: motif, piece: piece, lignes: [ligneE('651', ht, 0, cl.nom), ligneE('443', tva, 0, cl.nom, 'État, TVA facturée à régulariser (si le paquet fiscal le permet)'), ligneE(ce, 0, ttc, cl.nom)] }];
+        if (o.exist > 0) E.push({ id: 'PERTE-REP', lib: 'Reprise de ce qui avait été mis de côté pour ' + cl.nom, origine: 'DEPRECIATION', total: o.exist, lignes: [ligneE('491', o.exist, 0, cl.nom), ligneE('7594', 0, o.exist)] });
+        return E;
+      }
+      function passerPerte(c, id, motif, piece) {
+        var R = S.cre[c], cl = D0.creances[c].filter(function (x) { return x.id === id; })[0], par = qui();
+        var E = perteEcr(c, cl, motif, piece);
+        E.forEach(function (e) { R.journal.push({ id: e.id, lib: e.lib, total: e.total, lignes: cp(e.lignes), par: par, le: D0.auj, motif: motif, piece: piece }); });
+        R.perdus[id] = { par: par, le: D0.auj, motif: motif, piece: piece, total: E[0].total }; R.pristine = false;
+        S.piste[c].push({ le: D0.auj, par: par, t: 'Créance perdue : ' + cl.nom + ' (' + fcfa(E[0].total) + ' toutes taxes), motif « ' + motif + ' », pièce ' + piece + '.' });
+      }
+      function etatCre(c) {
+        var R = S.cre[c], P = pack(c), k = calc(c);
+        if (!k.clients.length && !R.journal.length) return { s: 'SANS_OBJET', motif: 'Aucune créance client n’est ouverte', t: 'Aucun client ne vous doit rien.' };
+        if (P.length) return { s: 'A_FAIRE', t: pl(P.length, 'écriture prête', 'écritures prêtes') + ' : à constater ' + (k.dot ? fcfa(k.dot) + ' de dotation' : '') + (k.dot && k.rep ? ' et ' : '') + (k.rep ? fcfa(k.rep) + ' de reprise' : '') + '.' };
+        if (R.journal.length) return { s: 'FAIT', t: 'Passé par ' + R.journal[R.journal.length - 1].par + ' le ' + jjmmaa(R.journal[R.journal.length - 1].le) + ' : ' + fcfa(k.besoin) + ' mis de côté sur ' + fcfa(k.ht) + ' hors taxes.' };
+        return { s: 'SANS_OBJET', motif: 'Aucune créance n’est assez ancienne : rien à déprécier', t: 'Rien à mettre de côté : aucune créance n’a plus de 30 jours de retard.' };
+      }
+
+      /* ═════ Les risques et charges : le registre, les trois conditions, la revue ═════ */
+      function itemsProv(c) { return S.prov[c].items; }
+      function calcProv(c) {
+        var out = { lignes: [], besoin: 0, exist: 0, dot: 0, rep: 0 };
+        itemsProv(c).forEach(function (p) {
+          var ouvert = p.statut === 'OUVERT', cond = !!(p.c1 && p.c2 && p.c3), besoin = ouvert && cond ? p.montant : 0, delta = besoin - p.existant, dec;
+          if (!ouvert) dec = p.existant > 0 ? 'REPRENDRE' : 'CLOS';
+          else if (delta > 0) dec = p.existant > 0 ? 'AJUSTER' : 'DOTER';
+          else if (delta < 0) dec = besoin > 0 ? 'AJUSTER' : 'REPRENDRE';
+          else dec = besoin > 0 ? 'MAINTENIR' : 'EVENTUEL';
+          var o = { p: p, besoin: besoin, delta: delta, dec: dec, cond: cond };
+          out.lignes.push(o);
+          out.besoin += besoin; out.exist += p.existant;
+          if (delta > 0) out.dot += delta; else out.rep -= delta;
+        });
+        return out;
+      }
+      function packProv(c) {
+        var k = calcProv(c), out = [], D = [], Cr = [], Dr = [], Rp = [], dotC = {}, repC = {};
+        k.lignes.forEach(function (o) {
+          var im = D0.imputation[o.p.nature];
+          if (o.delta > 0) { dotC[im.dot] = (dotC[im.dot] || 0) + o.delta; Cr.push(ligneE(im.prov, 0, o.delta, o.p.lib, im.prov + ' · ' + lib(im.prov))); }
+          else if (o.delta < 0) { repC[im.rep] = (repC[im.rep] || 0) - o.delta; Dr.push(ligneE(im.prov, -o.delta, 0, o.p.lib, im.prov + ' · ' + lib(im.prov))); }
+        });
+        if (k.dot) { Object.keys(dotC).forEach(function (a) { D.push(ligneE(a, dotC[a], 0)); }); out.push({ id: 'PRV-DOT', lib: 'Dotation : ce que les risques connus peuvent coûter', origine: 'PROVISION', total: k.dot, lignes: D.concat(Cr) }); }
+        if (k.rep) { Object.keys(repC).forEach(function (a) { Rp.push(ligneE(a, 0, repC[a])); }); out.push({ id: 'PRV-REP', lib: 'Reprise : des risques qui ont disparu ou se sont réalisés', origine: 'PROVISION', total: k.rep, lignes: Dr.concat(Rp) }); }
+        return out;
+      }
+      function sigProv(c) { return JSON.stringify(calcProv(c).lignes.map(function (o) { return [o.p.id, o.dec, o.besoin, o.p.existant, o.p.statut]; })); }
+      function passerProv(c, par, le) {
+        var R = S.prov[c], P = packProv(c), k = calcProv(c), revue = [];
+        P.forEach(function (e) { R.journal.push({ id: e.id, lib: e.lib, total: e.total, lignes: cp(e.lignes), par: par, le: le }); });
+        k.lignes.forEach(function (o) {
+          revue.push({ id: o.p.id, dec: o.dec });
+          o.p.existant = o.besoin;
+          if (o.p.statut === 'A_REPRENDRE') o.p.statut = 'REPRIS';
+        });
+        R.revue = { par: par, le: le, sig: sigProv(c), lignes: revue };
+        S.piste[c].push({ le: le, par: par, t: 'Revue des risques et charges : ' + pl(revue.length, 'ligne revue', 'lignes revues') + ', ' + pl(P.length, 'écriture passée', 'écritures passées') + '.' });
+        return P.length;
+      }
+      function etatProv(c) {
+        var R = S.prov[c], k = calcProv(c), P = packProv(c);
+        if (!itemsProv(c).length) return R.aucun ? { s: 'SANS_OBJET', motif: R.aucun.motif, t: 'Aucun risque connu : déclaré par ' + R.aucun.par + ' le ' + jjmmaa(R.aucun.le) + '.' } : { s: 'A_FAIRE', t: 'Aucun risque au registre : dites-le, ou ajoutez-en un.' };
+        if (R.revue && R.revue.sig === sigProv(c)) return { s: 'FAIT', t: 'Revue faite par ' + R.revue.par + ' le ' + jjmmaa(R.revue.le) + ' : ' + fcfa(k.besoin) + ' mis de côté.' };
+        return { s: 'A_FAIRE', t: 'Revue à faire : ' + pl(itemsProv(c).filter(function (p) { return p.statut === 'OUVERT' || p.existant > 0; }).length, 'risque à relire', 'risques à relire') + (P.length ? ', ' + pl(P.length, 'écriture prête', 'écritures prêtes') : '') + '.' };
+      }
+
+      /* ═════ Les travaux d'inventaire, dans l'ordre (STORY-1152) ═════ */
+      function etatRegul(c) {
+        var s = s160(); if (!s) return { s: 'A_FAIRE', t: 'La clôture du mois n’est pas lue.' };
+        var R = s.regul[c] || [], att = R.filter(function (r) { return r.statut === 'PROPOSEE'; });
+        if (att.length) return { s: 'A_FAIRE', t: pl(att.length, 'régularisation attend', 'régularisations attendent') + ' votre geste (' + att.map(function (r) { return MOIS[r.mois - 1]; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ') + ').' };
+        if (R.length) return { s: 'FAIT', t: pl(R.length, 'régularisation passée', 'régularisations passées') + ' dans la clôture du mois.' };
+        return { s: 'SANS_OBJET', motif: 'Aucune facture ne couvre d’autres mois', t: 'Rien à rattacher : aucune facture ne couvre d’autres mois.' };
+      }
+      function etatAmort(c) {
+        if (D0.sansObjet[c].amort) return { s: 'SANS_OBJET', motif: D0.sansObjet[c].amort, t: D0.sansObjet[c].amort + '.' };
+        var s = s159(); if (!s) return { s: 'A_FAIRE', t: 'Les écritures proposées ne sont pas lues.' };
+        var A = s.ecritures.filter(function (e) { return e.compta === c && e.origine === 'AMORTISSEMENT'; }), att = A.filter(function (e) { return e.statut === 'PROPOSEE'; });
+        if (att.length) return { s: 'A_FAIRE', t: pl(att.length, 'écriture d’amortissement ou de cession attend', 'écritures d’amortissement ou de cession attendent') + ' votre geste.' };
+        if (A.length) return { s: 'FAIT', t: pl(A.length, 'écriture passée', 'écritures passées') + ' (amortissements et cession).' };
+        return { s: 'SANS_OBJET', motif: 'Aucune immobilisation à amortir', t: 'Aucun bien à amortir.' };
+      }
+      function etatStocks(c) {
+        if (D0.sansObjet[c].stocks) return { s: 'SANS_OBJET', motif: D0.sansObjet[c].stocks, t: D0.sansObjet[c].stocks + '.' };
+        if (S.stocks[c] === 'FAIT') return { s: 'FAIT', t: 'Stock final compté et écriture de variation passée.' };
+        return { s: 'A_FAIRE', t: 'Le stock compté au 31 décembre n’est pas encore saisi : sans lui, la marge est fausse.' };
+      }
+      function etat(c, id) {
+        var e;
+        if (id === 'regul') return etatRegul(c);
+        if (id === 'amort') return etatAmort(c);
+        if (id === 'stocks') return etatStocks(c);
+        if (id === 'creances') return etatCre(c);
+        if (id === 'provisions') return etatProv(c);
+        if (id === 'resultat') {
+          for (var i = 0; i < 5; i++) { e = etat(c, ORDRE[i]); if (e.s === 'A_FAIRE') return { s: 'A_FAIRE', attend: ORDRE[i], t: 'Se lit dans la balance dès que ' + D0.etapes[i].court + ' sont faits.' }; }
+          return { s: 'FAIT', t: 'Prêt : le résultat avant impôt se lit dans la balance une fois ces travaux passés.' };
+        }
+        if (id === 'impot') {
+          if (S.impot[c] === 'FAIT') return { s: 'FAIT', t: 'Écriture d’impôt passée avec le montant liquidé.' };
+          e = etat(c, 'resultat');
+          return { s: 'A_FAIRE', attend: e.s === 'A_FAIRE' ? 'resultat' : null, t: 'L’écriture reprend le montant que le calcul de l’impôt a trouvé, jamais un taux appliqué au résultat.' };
+        }
+        e = etat(c, 'impot');
+        return e.s === 'FAIT' ? { s: 'FAIT', t: 'Le résultat de l’exercice est arrêté.' } : { s: 'A_FAIRE', attend: 'impot', t: 'Se lit une fois l’impôt passé.' };
+      }
+      function manques(c) { var m = []; ORDRE.forEach(function (id, i) { if (etat(c, id).s === 'A_FAIRE') m.push(D0.etapes[i].court); }); return m; }
+      function nomEtape(id) { return D0.etapes[ORDRE.indexOf(id)].court; }
+      function nbAFaire(c) { return manques(c).length; }
+      function prochaine(c) { for (var i = 0; i < ORDRE.length; i++) { var id = ORDRE[i]; if (id === 'resultat' || id === 'net') continue; if (etat(c, id).s === 'A_FAIRE') return id; } return null; }
+
+      /* ── Les écrans voisins ── */
+      function aller(a, c) {
+        var tb = document.querySelector('.atl-tab[data-atl-tab="' + a + '"]'); if (tb) tb.click();
+        if (a === 'ecritures') { var b = document.querySelector('[data-ecr-compta="' + c + '"]'); if (b) b.click(); }
+        if (a === 'cloture') {
+          try {
+            var v = window.__lot8c160.vue(), s = s160(), m = 12;
+            (s.regul[c] || []).forEach(function (r) { if (r.statut === 'PROPOSEE' && r.mois < m) m = r.mois; });
+            if (m === 12) { for (var i = 1; i <= 12; i++) if (s.mois[c][i - 1].statut !== 'CLOS') { m = i; break; } }
+            v.compta = c; v.m = m;
+          } catch (x) { /* l'onglet s'ouvre quand même */ }
+        }
+      }
+
+      /* ═════ Rendu ═════ */
+      var PILL = { A_FAIRE: ['warn', 'À faire'], FAIT: ['ok', 'Fait'], SANS_OBJET: ['mute', 'Sans objet'] };
+      function pill(s, extra) { return '<span class="fxe-pill ' + PILL[s][0] + '">' + (s === 'FAIT' ? IC.ok + ' ' : '') + PILL[s][1] + (extra || '') + '</span>'; }
+      function pastille() {
+        var cnt = document.querySelector('.atl-tab[data-atl-tab="finexo"] .count'); if (!cnt || !S) return;
+        var n = nbAFaire(U.compta); cnt.textContent = n ? pl(n, 'à faire', 'à faire') : 'Tout est fait';
+      }
+      function carteEtape(c, id, i) {
+        var E = D0.etapes[i], e = etat(c, id), ouv = U.vue === id, btn = '';
+        var attend = e.attend ? ' <span class="fxe-pill mute">Après ' + esc(nomEtape(e.attend)) + '</span>' : '';
+        var lien = function (tab, lbl, prim) { return '<button type="button" class="btn ' + (prim ? 'btn-primary' : 'btn-ghost') + ' btn-sm" data-fxe-act="aller" data-id="' + tab + '">' + lbl + '</button>'; };
+        if (id === 'regul') btn = lien('cloture', e.s === 'A_FAIRE' ? 'Aller passer les régularisations' : 'Voir la clôture du mois', e.s === 'A_FAIRE');
+        else if (id === 'amort') btn = c === 'cabinet' ? '' : lien('ecritures', e.s === 'A_FAIRE' ? 'Aller passer les amortissements' : 'Voir les écritures', e.s === 'A_FAIRE') + lien('immobilisations', 'Immobilisations', false);
+        else if (id === 'stocks') btn = c === 'cabinet' ? '' : lien('inventaire', e.s === 'A_FAIRE' ? 'Aller compter le stock' : 'Voir l’inventaire', e.s === 'A_FAIRE');
+        else if (id === 'creances' || id === 'provisions') btn = '<button type="button" class="btn ' + (e.s === 'A_FAIRE' ? 'btn-primary' : 'btn-ghost') + ' btn-sm" data-fxe-act="vue" data-id="' + id + '" aria-expanded="' + ouv + '">' + (ouv ? 'Refermer' : (e.s === 'A_FAIRE' ? (id === 'creances' ? 'Calculer et passer' : 'Faire la revue') : 'Revoir')) + '</button>';
+        else if (id === 'impot') btn = lien('fiscal', 'Impôts et taxes', e.s === 'A_FAIRE' && !e.attend);
+        else if (id === 'resultat') btn = '';
+        return '<li class="fxe-et ' + e.s.toLowerCase() + (ouv ? ' ouv' : '') + '" data-fxe-etape="' + id + '" data-etat="' + e.s + '"><span class="fxe-n" aria-hidden="true">' + (i + 1) + '</span><div class="fxe-et-c"><div class="t">' + esc(E.titre) + '</div><small>' + esc(e.t) + (e.s === 'SANS_OBJET' ? ' <i>(motif : ' + esc(e.motif) + ')</i>' : '') + '</small></div><div class="fxe-et-r">' + pill(e.s) + attend + '<div class="acts">' + btn + '</div></div></li>';
+      }
+      function prealablesHtml(c) {
+        var h = '<div class="fxe-pre"><b>Avant de commencer</b>';
+        D0.prealables.forEach(function (p) { h += '<span>' + esc(p.titre) + ' : <button type="button" class="fxe-lien" data-fxe-act="aller" data-id="' + p.tab + '">ouvrir</button> <em>(' + esc(p.ref) + ')</em></span>'; });
+        return h + '</div>';
+      }
+      function heroListe(c) {
+        var n = nbAFaire(c), mc = nbMoisClos(c), id = prochaine(c), m = manques(c), h;
+        var bC = '<button type="button" class="btn btn-ghost" data-fxe-act="centraliser" disabled title="' + (m.length ? 'Il manque : ' + esc(m.join(', ')) : 'Les douze mois ne sont pas tous clos') + '">Centraliser l’exercice</button>';
+        if (n === 0 && mc === 12) bC = '<button type="button" class="btn btn-primary" data-fxe-act="centraliser">Centraliser l’exercice</button>';
+        if (id) {
+          var E = D0.etapes[ORDRE.indexOf(id)], e = etat(c, id), lbl;
+          if (id === 'regul') lbl = 'Aller passer les régularisations'; else if (id === 'amort') lbl = 'Aller passer les amortissements'; else if (id === 'stocks') lbl = 'Aller compter le stock';
+          else if (id === 'creances') lbl = 'Calculer les créances douteuses'; else if (id === 'provisions') lbl = 'Faire la revue des risques'; else lbl = 'Aller passer l’impôt';
+          h = '<div class="fxe-hero"><div><b>' + pl(n, 'travail reste', 'travaux restent') + ' avant de centraliser l’exercice</b><span class="sub">Le prochain : <b style="display:inline;font-size:inherit">' + esc(E.titre.charAt(0).toLowerCase() + E.titre.slice(1)) + '</b>. ' + esc(e.t) + '</span></div><div class="fxe-acts"><button type="button" class="btn btn-primary" data-fxe-act="prochaine" data-id="' + id + '">' + lbl + '</button>' + bC + '</div></div>';
+        } else if (n === 0 && mc < 12) {
+          h = '<div class="fxe-hero ok"><div><b>' + IC.ok + ' Tous les travaux sont faits</b><span class="sub">Il reste à clore les mois : ' + pl(mc, 'mois clos', 'mois clos') + ' sur 12. La centralisation de l’exercice attend les douze.</span></div><div class="fxe-acts"><button type="button" class="btn btn-primary" data-fxe-act="aller" data-id="cloture">Aller clore les mois</button>' + bC + '</div></div>';
+        } else if (n === 0) {
+          h = '<div class="fxe-hero ok"><div><b>' + IC.ok + ' Tout est prêt</b><span class="sub">Les travaux sont faits et les douze mois sont clos.</span></div><div class="fxe-acts">' + bC + '</div></div>';
+        } else {
+          h = '<div class="fxe-hero"><div><b>' + pl(n, 'travail reste', 'travaux restent') + '</b><span class="sub">Ils se lisent au fur et à mesure que les travaux d’avant sont faits.</span></div><div class="fxe-acts">' + bC + '</div></div>';
+        }
+        return h;
+      }
+      function noteCentraliser(c) {
+        var m = manques(c), mc = nbMoisClos(c), t;
+        if (m.length) t = 'La centralisation reste grisée : il manque ' + m.join(', ') + '.';
+        else if (mc < 12) t = 'La centralisation reste grisée : ' + pl(12 - mc, 'mois reste', 'mois restent') + ' à clore (' + mc + ' sur 12 sont clos).';
+        else t = 'La centralisation de l’exercice est prête : c’est la clôture de l’exercice (STORY-970), hors de cet écran.';
+        return '<div class="fxe-note' + (m.length || mc < 12 ? ' warn' : '') + '" data-fxe-centr>' + (m.length || mc < 12 ? IC.warn : IC.ok) + '<span>' + esc(t) + '</span></div>';
+      }
+
+      /* ── La balance âgée ── */
+      function tuiles(k) {
+        var h = '<div class="fxe-tr" data-fxe-tranches>';
+        S.bareme.forEach(function (t, i) { h += '<div><small>' + esc(D0.bareme[i].court) + '</small><b>' + fr(k.tr[i]) + '</b><span>' + t + ' % mis de côté</span></div>'; });
+        return h + '</div>';
+      }
+      function baremeHtml(c) {
+        var dv = S.baremeValide, mod = S.bareme.some(function (t, i) { return t !== D0.bareme[i].taux; });
+        var h = '<details class="fxe-det" data-fxe-det="bareme"' + (U.ouv.bareme ? ' open' : '') + '><summary>Barème du cabinet : ce qu’on met de côté selon le retard ' + (dv && !mod ? '<span class="fxe-pill ok">Validé</span>' : '<span class="fxe-pill warn">Proposé, à valider par l’expert</span>') + '</summary><div class="fxe-bar">';
+        h += '<p style="margin:0 0 0.5rem;font-size:0.82rem;color:var(--muted-fg)">Le retard se compte depuis la date d’échéance de la facture. Ces taux sont ceux que Prospera propose : ce sont des paramètres du cabinet, pas une règle. Un client en procédure se traite à part, avec un motif.</p><div class="fxe-bar-g">';
+        D0.bareme.forEach(function (b, i) { h += '<label>' + esc(b.lib) + '<span><input type="number" min="0" max="100" step="1" inputmode="numeric" data-fxe-taux="' + i + '" value="' + S.bareme[i] + '"' + (!droitAssoc() ? ' disabled' : '') + '> %</span></label>'; });
+        h += '</div><div class="fxe-acts" style="margin-top:0.6rem">';
+        if (dv && !mod) h += '<span class="fxe-pill ok">' + IC.ok + ' Validé par ' + esc(dv.par) + ' le ' + jjmmaa(dv.le) + '</span>';
+        else h += '<button type="button" class="btn btn-ghost btn-sm" data-fxe-act="validerBareme"' + (!droitAssoc() ? ' disabled' : '') + '>Valider ce barème</button>' + (!droitAssoc() ? '<small style="color:var(--muted-fg)">Seul l’associé valide le barème.</small>' : '');
+        h += (mod ? '<button type="button" class="btn btn-ghost btn-sm" data-fxe-act="baremeInitial"' + (!droitAssoc() ? ' disabled' : '') + '>Revenir aux taux proposés</button>' : '');
+        return h + '</div></div></details>';
+      }
+      function tblLignes(L, total) {
+        var h = '<table class="fxe-tbl"><thead><tr><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead><tbody>', d = 0, cr = 0;
+        L.forEach(function (l) { d += l.debit; cr += l.credit; h += '<tr><td><span class="cpt">' + esc(l.compte) + '</span> ' + esc(l.lib) + (l.aux ? '<br><small>' + esc(l.aux) + '</small>' : '') + '</td><td class="n">' + (l.debit ? fr(l.debit) : '') + '</td><td class="n">' + (l.credit ? fr(l.credit) : '') + '</td></tr>'; });
+        return h + '<tr class="tot"><td>Total</td><td class="n">' + fr(d) + '</td><td class="n">' + fr(cr) + '</td></tr></tbody></table>';
+      }
+      function carteClient(c, o) {
+        var cl = o.cl, pr = cl.procedure, R = S.cre[c], d = o.delta, plus = Math.max.apply(null, o.facs.map(function (x) { return x.f.jours; }));
+        var m = d > 0 ? '<span class="fxe-m up">+ ' + fr(d) + '<small>à mettre de côté en plus</small></span>' : d < 0 ? '<span class="fxe-m dn">− ' + fr(-d) + '<small>à reprendre</small></span>' : '<span class="fxe-m">' + (o.besoin ? 'À jour' : 'Rien à mettre de côté') + '<small>' + (o.exist ? fcfa(o.exist) + ' déjà de côté' : '') + '</small></span>';
+        var h = '<article class="fxe-cli' + (d ? ' att' : '') + '" data-fxe-cli="' + esc(cl.id) + '"><div class="top"><div><div class="t">' + esc(cl.nom) + (pr ? ' <span class="fxe-pill info">Au cas par cas</span>' : '') + '</div><small>' + pl(cl.factures.length, 'facture ouverte', 'factures ouvertes') + ' · ' + fcfa(o.ttc) + ' toutes taxes · ' + (plus > 0 ? 'jusqu’à ' + pl(plus, 'jour', 'jours') + ' de retard' : 'rien n’est encore dû') + '</small></div>' + m + '</div>';
+        if (pr) h += '<div class="fxe-pr"><b>' + pr.taux + ' % fixé à la main</b> par ' + esc(pr.par) + ' le ' + jjmmaa(pr.le) + ' : ' + esc(pr.motif) + ' <span class="fxe-pill mute">Pièce : ' + esc(pr.piece) + '</span></div>';
+        h += '<details class="fxe-det in" data-fxe-det="cl-' + esc(cl.id) + '"' + (U.ouv['cl-' + cl.id] ? ' open' : '') + '><summary>Voir les factures et le calcul</summary><table class="fxe-tbl"><thead><tr><th>Facture</th><th class="n">Hors taxes</th><th class="n">Retard</th><th class="n">Mis de côté</th></tr></thead><tbody>';
+        o.facs.forEach(function (x) { h += '<tr><td>' + esc(x.f.num) + '<br><small>échéance ' + jjmmaa(x.f.ech) + '</small></td><td class="n">' + fr(x.f.ht) + '</td><td class="n">' + (x.f.jours > 0 ? x.f.jours + ' j' : 'pas dû') + '</td><td class="n">' + x.taux + ' % · ' + fr(x.besoin) + '</td></tr>'; });
+        h += '<tr class="tot"><td>Total</td><td class="n">' + fr(o.ht) + '</td><td class="n"></td><td class="n">' + fr(o.besoin) + '</td></tr></tbody></table><p style="margin:0.3rem 0.85rem 0.5rem;font-size:0.76rem;color:var(--muted-fg)">On compte les montants hors taxes : la TVA d’une créance ne se met pas de côté. Déjà de côté pour ce client : ' + fcfa(o.exist) + '.</p></details>';
+        if (U.perte === cl.id) h += formPerte(c, cl);
+        else h += '<div class="foot"><span style="flex:1"></span><button type="button" class="fxe-lien" data-fxe-act="perte" data-id="' + esc(cl.id) + '"' + (!droitPrep() ? ' disabled' : '') + '>Cette créance est perdue</button></div>';
+        return h + '</article>';
+      }
+      function selMotif(id, liste, i) { return '<select data-fxe-motif="' + id + '" aria-label="Le motif">' + liste.map(function (s, j) { return '<option value="' + j + '"' + (j === i ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>'; }
+      function motifChoisi(id, liste) { var i = U.motifs[id] || 0; return liste[i] === AUTRE ? (U.textes[id] || '').trim() : liste[i]; }
+      function formPerte(c, cl) {
+        var id = 'perte', i = U.motifs[id] || 0, autre = D0.motifsPerte[i] === AUTRE, ok = motifChoisi(id, D0.motifsPerte) && (U.pieces.perte || '').trim() && droitPrep();
+        var E = perteEcr(c, cl, motifChoisi(id, D0.motifsPerte), U.pieces.perte || '');
+        var h = '<div class="fxe-form" data-fxe-perte><b>' + esc(cl.nom) + ' ne paiera pas</b><span style="font-size:0.82rem;color:var(--muted-fg)">La perte se passe en charge ; ce qui avait été mis de côté pour ce client est repris. Le motif et la pièce sont exigés et gardés à la piste.</span><div class="row">';
+        h += '<label>Pourquoi ?' + selMotif(id, D0.motifsPerte, i) + '</label>';
+        if (autre) h += '<label>Le motif<input type="text" data-fxe-texte="' + id + '" value="' + esc(U.textes[id] || '') + '" placeholder="Écrivez le motif"></label>';
+        h += '<label>La pièce (nom du fichier rangé aux archives)<input type="text" data-fxe-piece="perte" value="' + esc(U.pieces.perte || '') + '" placeholder="Ex. : Procès-verbal de carence.pdf"></label></div>';
+        h += '<details class="fxe-det in" open><summary>Ce que ça écrit</summary>' + E.map(function (e) { return '<div style="padding:0 0 0.4rem"><div style="padding:0.2rem 0.85rem;font-size:0.8rem;font-weight:700">' + esc(e.lib) + '</div>' + tblLignes(e.lignes, e.total) + '</div>'; }).join('') + '<p style="margin:0.2rem 0.85rem 0.5rem;font-size:0.76rem;color:var(--muted-fg)">La ligne de TVA n’est proposée que si le paquet fiscal le permet (contrat à confirmer).</p></details>';
+        return h + '<div class="fxe-acts"><button type="button" class="btn btn-primary btn-sm" data-fxe-act="perteok"' + (ok ? '' : ' disabled') + '>Passer la perte</button><button type="button" class="btn btn-ghost btn-sm" data-fxe-act="annuler">Annuler</button></div></div>';
+      }
+      function panneauCre(c) {
+        var k = calc(c), P = pack(c), R = S.cre[c], pa = new Date(D0.arrete + 'T00:00:00Z');
+        var h = '<section class="fxe-pan" data-fxe-pan="creances"><div class="fxe-pan-h"><h4>Les clients qui ne paient pas</h4><p>Ce que vos clients vous doivent, et depuis combien de temps, au ' + jjmmaa(D0.arrete) + ' (Prospera refait le calcul au 31/12). Rien n’est écrit sans votre geste.</p></div>';
+        if (!k.clients.length) h += '<div class="fxe-empty">Aucune créance client ouverte' + (Object.keys(R.perdus).length ? ' : les clients restants ont été passés en perte' : '') + '.</div>';
+        else {
+          h += tuiles(k) + baremeHtml(c);
+          var nd = P.length, lp = [];
+          if (k.dot) lp.push(fcfa(k.dot) + ' de dotation'); if (k.rep) lp.push(fcfa(k.rep) + ' de reprise');
+          if (nd) h += '<div class="fxe-hero"><div><b>Prospera a calculé ce qu’il faut constater</b><span class="sub">' + lp.join(' et ') + ', client par client, sur ' + fcfa(k.ht) + ' hors taxes de créances. ' + (S.baremeValide && S.bareme.every(function (t, i) { return t === D0.bareme[i].taux; }) ? '' : 'Le barème attend la validation de l’expert : l’écriture se passe quand même, il se corrige ensuite.') + '</span></div><div class="fxe-acts"><button type="button" class="btn btn-primary" data-fxe-act="passerCre"' + (!droitPrep() ? ' disabled' : '') + '>Passer les ' + nd + ' écritures</button></div></div>';
+          else h += '<div class="fxe-hero ok"><div><b>' + IC.ok + ' Les créances sont à jour</b><span class="sub">' + (R.journal.length ? 'Dernière écriture passée par ' + esc(R.journal[R.journal.length - 1].par) + ' le ' + jjmmaa(R.journal[R.journal.length - 1].le) + '. ' : '') + fcfa(k.besoin) + ' sont mis de côté pour ' + fcfa(k.ht) + ' hors taxes.</span></div></div>';
+          if (!droitPrep()) h += '<div class="fxe-note warn">' + IC.warn + '<span>' + (U.compta === 'cabinet' ? 'La comptabilité du cabinet lui-même est réservée à l’associé.' : 'Passer ces écritures demande le droit de saisie.') + ' Vous pouvez tout regarder.</span></div>';
+          h += '<div class="fxe-list">' + k.clients.map(function (o) { return carteClient(c, o); }).join('') + '</div>';
+          (D0.avoirs[c] || []).forEach(function (a) { h += '<div class="fxe-note">' + IC.info + '<span>' + esc(a.client) + ' a un avoir de ' + fcfa(a.ttc) + ' (' + esc(a.num) + ') : il ne se met pas de côté et ne réduit pas encore une facture ouverte.</span></div>'; });
+          if (P.length) h += '<details class="fxe-det" data-fxe-det="ecr"' + (U.ouv.ecr ? ' open' : '') + '><summary>Voir les ' + P.length + ' écritures avant de les passer</summary>' + P.map(function (e) { return '<div style="padding-bottom:0.5rem"><div style="padding:0.4rem 0.85rem 0.1rem;font-size:0.82rem;font-weight:700">' + esc(e.lib) + ' <span class="fxe-pill info">Proposé par Prospera</span></div>' + tblLignes(e.lignes, e.total) + '</div>'; }).join('') + '</details>';
+        }
+        var per = Object.keys(R.perdus);
+        if (per.length) h += '<details class="fxe-det" data-fxe-det="perdus"><summary>Passées en perte · ' + per.length + '</summary><div style="padding:0.2rem 0.85rem 0.6rem;font-size:0.82rem">' + per.map(function (id) { var p = R.perdus[id], cl = D0.creances[c].filter(function (x) { return x.id === id; })[0]; return '<div>' + esc(cl.nom) + ' · ' + fcfa(p.total) + ' · ' + esc(p.motif) + ' · pièce ' + esc(p.piece) + ' · ' + esc(p.par) + ' le ' + jjmmaa(p.le) + '</div>'; }).join('') + '</div></details>';
+        return h + '</section>';
+      }
+
+      /* ── Le registre des provisions ── */
+      var DEC = {
+        DOTER: ['warn', 'À mettre de côté'], AJUSTER: ['warn', 'À ajuster'], REPRENDRE: ['info', 'À reprendre'],
+        MAINTENIR: ['ok', 'On garde tel quel'], EVENTUEL: ['mute', 'Pas de provision : à signaler dans l’annexe'], CLOS: ['mute', 'Terminé']
+      };
+      function carteProv(c, o) {
+        var p = o.p, im = D0.imputation[p.nature], dec = DEC[o.dec], d = o.delta;
+        var m = d > 0 ? '<span class="fxe-m up">+ ' + fr(d) + '<small>à mettre de côté en plus</small></span>' : d < 0 ? '<span class="fxe-m dn">− ' + fr(-d) + '<small>à reprendre</small></span>' : '<span class="fxe-m">' + (p.existant ? fcfa(p.existant) : '—') + '<small>déjà de côté</small></span>';
+        var h = '<article class="fxe-cli' + (d ? ' att' : '') + (p.statut === 'REPRIS' ? ' passee' : '') + '" data-fxe-prov="' + esc(p.id) + '" data-dec="' + o.dec + '"><div class="top"><div><div class="t">' + esc(p.lib) + '</div><small><span class="fxe-pill mute">' + esc(im.lib) + '</span> estimé à ' + fcfa(p.montant) + ' · ' + esc(D0.probas[p.proba]) + ' · pièce : ' + esc(p.piece) + '</small></div>' + m + '</div>';
+        if (p.statut === 'OUVERT') {
+          h += '<div class="fxe-cond" role="group" aria-label="Les trois conditions"><label><input type="checkbox" data-fxe-cond="' + esc(p.id) + ':c1"' + (p.c1 ? ' checked' : '') + (!droitPrep() ? ' disabled' : '') + '> L’entreprise doit déjà quelque chose</label><label><input type="checkbox" data-fxe-cond="' + esc(p.id) + ':c2"' + (p.c2 ? ' checked' : '') + (!droitPrep() ? ' disabled' : '') + '> Il faudra probablement payer</label><label><input type="checkbox" data-fxe-cond="' + esc(p.id) + ':c3"' + (p.c3 ? ' checked' : '') + (!droitPrep() ? ' disabled' : '') + '> Le montant est estimé de façon fiable</label></div>';
+        }
+        h += '<div class="fxe-dec"><span class="fxe-pill ' + dec[0] + '">' + esc(dec[1]) + '</span>';
+        if (o.dec === 'EVENTUEL') h += '<small>Les trois conditions ne sont pas toutes réunies : le risque reste au registre et s’écrit dans l’annexe, sans écriture.</small>';
+        else if (p.statut === 'A_REPRENDRE' && p.fin) h += '<small>' + esc(p.fin.motif) + ' · pièce ' + esc(p.fin.piece) + ' · par ' + esc(p.fin.par) + ' le ' + jjmmaa(p.fin.le) + '</small>';
+        else if (o.besoin) h += '<small>Compte ' + esc(im.prov) + ' · ' + esc(lib(im.prov)) + ' ; dotation au ' + esc(im.dot) + ', reprise au ' + esc(im.rep) + '.</small>';
+        h += '</div>';
+        if (U.fin === p.id) {
+          var i = U.motifs.fin || 0, autre = D0.motifsFin[i] === AUTRE, ok = motifChoisi('fin', D0.motifsFin) && (U.pieces.fin || '').trim() && droitPrep();
+          h += '<div class="fxe-form" data-fxe-fin><b>Ce risque est fini</b><div class="row"><label>Pourquoi ?' + selMotif('fin', D0.motifsFin, i) + '</label>' + (autre ? '<label>Le motif<input type="text" data-fxe-texte="fin" value="' + esc(U.textes.fin || '') + '" placeholder="Écrivez le motif"></label>' : '') + '<label>La pièce<input type="text" data-fxe-piece="fin" value="' + esc(U.pieces.fin || '') + '" placeholder="Ex. : Jugement.pdf"></label></div><div class="fxe-acts"><button type="button" class="btn btn-primary btn-sm" data-fxe-act="finok"' + (ok ? '' : ' disabled') + '>Marquer comme fini</button><button type="button" class="btn btn-ghost btn-sm" data-fxe-act="annuler">Annuler</button></div></div>';
+        } else if (p.statut === 'OUVERT') h += '<div class="foot"><span style="flex:1"></span><button type="button" class="fxe-lien" data-fxe-act="fin" data-id="' + esc(p.id) + '"' + (!droitPrep() ? ' disabled' : '') + '>Le risque a disparu ou s’est réalisé</button></div>';
+        return h + '</article>';
+      }
+      function formProv(c) {
+        var f = U.formP, im = D0.imputation[f.nature], ok = f.lib.trim() && f.piece.trim() && +f.montant > 0 && droitPrep();
+        var cond = f.c1 && f.c2 && f.c3;
+        var h = '<div class="fxe-form" data-fxe-formp><b>Ajouter un risque connu</b><div class="row">';
+        h += '<label>Ce que c’est<select data-fxe-fp="nature">' + Object.keys(D0.imputation).map(function (k) { return '<option value="' + k + '"' + (k === f.nature ? ' selected' : '') + '>' + esc(D0.imputation[k].lib) + '</option>'; }).join('') + '</select></label>';
+        h += '<label>En quelques mots<input type="text" data-fxe-fp="lib" value="' + esc(f.lib) + '" placeholder="Ex. : un client réclame des dommages"></label><label>Montant estimé (FCFA)<input type="number" min="0" step="1" inputmode="numeric" data-fxe-fp="montant" value="' + esc(f.montant) + '"></label>';
+        h += '<label>Probabilité<select data-fxe-fp="proba">' + Object.keys(D0.probas).map(function (k) { return '<option value="' + k + '"' + (k === f.proba ? ' selected' : '') + '>' + esc(D0.probas[k]) + '</option>'; }).join('') + '</select></label><label>La pièce<input type="text" data-fxe-fp="piece" value="' + esc(f.piece) + '" placeholder="Ex. : Courrier de l’avocat.pdf"></label></div>';
+        h += '<div class="fxe-cond" role="group" aria-label="Les trois conditions"><label><input type="checkbox" data-fxe-fpc="c1"' + (f.c1 ? ' checked' : '') + '> L’entreprise doit déjà quelque chose</label><label><input type="checkbox" data-fxe-fpc="c2"' + (f.c2 ? ' checked' : '') + '> Il faudra probablement payer</label><label><input type="checkbox" data-fxe-fpc="c3"' + (f.c3 ? ' checked' : '') + '> Le montant est estimé de façon fiable</label></div>';
+        h += '<div class="fxe-note" data-fxe-prevp>' + IC.info + '<span>' + (cond && +f.montant > 0 ? 'Prospera mettra ' + fcfa(+f.montant) + ' de côté (compte ' + esc(im.prov) + ', dotation au ' + esc(im.dot) + ').' : 'Tant que les trois conditions ne sont pas réunies, le risque reste au registre et s’écrit seulement dans l’annexe.') + '</span></div>';
+        return h + '<div class="fxe-acts"><button type="button" class="btn btn-primary btn-sm" data-fxe-act="ajouterok"' + (ok ? '' : ' disabled') + '>Ajouter au registre</button><button type="button" class="btn btn-ghost btn-sm" data-fxe-act="annuler">Annuler</button></div></div>';
+      }
+      function panneauProv(c) {
+        var k = calcProv(c), P = packProv(c), R = S.prov[c], e = etatProv(c), n = itemsProv(c).length;
+        var h = '<section class="fxe-pan" data-fxe-pan="provisions"><div class="fxe-pan-h"><h4>Les risques et charges connus</h4><p>Ce que le client risque de devoir payer demain, pour une raison née avant la fin de l’année. Une somme n’est mise de côté que si les trois conditions sont réunies ; sinon le risque est seulement signalé dans l’annexe.</p></div>';
+        if (!n) {
+          h += '<div class="fxe-empty">Aucun risque connu au registre.</div>';
+          h += '<div class="fxe-acts"><button type="button" class="btn ' + (e.s === 'A_FAIRE' ? 'btn-primary' : 'btn-ghost') + '" data-fxe-act="aucun"' + (!droitPrep() || e.s !== 'A_FAIRE' ? ' disabled' : '') + '>' + (e.s === 'A_FAIRE' ? 'Aucun risque connu : le dire' : 'Aucun risque connu : dit') + '</button></div>';
+        } else {
+          var ouv = k.lignes.length;
+          if (e.s === 'FAIT') h += '<div class="fxe-hero ok"><div><b>' + IC.ok + ' La revue est faite</b><span class="sub">' + esc(e.t) + '</span></div></div>';
+          else h += '<div class="fxe-hero"><div><b>Prospera a relu chaque risque</b><span class="sub">' + (k.dot ? fcfa(k.dot) + ' à mettre de côté' : '') + (k.dot && k.rep ? ' et ' : '') + (k.rep ? fcfa(k.rep) + ' à reprendre' : '') + (!k.dot && !k.rep ? 'Rien à changer' : '') + '. Un geste fait la revue de toutes les lignes et passe ' + (P.length ? pl(P.length, 'l’écriture', 'les écritures') : 'aucune écriture') + '.</span></div><div class="fxe-acts"><button type="button" class="btn btn-primary" data-fxe-act="passerProv"' + (!droitPrep() ? ' disabled' : '') + '>' + (P.length ? 'Faire la revue et passer ' + (P.length > 1 ? 'les ' + P.length + ' écritures' : 'l’écriture') : 'Valider la revue') + '</button></div></div>';
+          if (!droitPrep()) h += '<div class="fxe-note warn">' + IC.warn + '<span>' + (U.compta === 'cabinet' ? 'La comptabilité du cabinet lui-même est réservée à l’associé.' : 'Passer ces écritures demande le droit de saisie.') + ' Vous pouvez tout regarder.</span></div>';
+          h += '<div class="fxe-list">' + k.lignes.filter(function (o) { return o.p.statut !== 'REPRIS'; }).map(function (o) { return carteProv(c, o); }).join('') + '</div>';
+          var clos = k.lignes.filter(function (o) { return o.p.statut === 'REPRIS'; });
+          if (clos.length) h += '<details class="fxe-det" data-fxe-det="repris"><summary>Risques terminés · ' + clos.length + '</summary><div class="fxe-list" style="padding:0.4rem 0.6rem">' + clos.map(function (o) { return carteProv(c, o); }).join('') + '</div></details>';
+          if (P.length) h += '<details class="fxe-det" data-fxe-det="ecrp"' + (U.ouv.ecrp ? ' open' : '') + '><summary>Voir les ' + P.length + ' écritures avant de les passer</summary>' + P.map(function (x) { return '<div style="padding-bottom:0.5rem"><div style="padding:0.4rem 0.85rem 0.1rem;font-size:0.82rem;font-weight:700">' + esc(x.lib) + ' <span class="fxe-pill info">Proposé par Prospera</span></div>' + tblLignes(x.lignes, x.total) + '</div>'; }).join('') + '</details>';
+        }
+        if (U.formP) h += formProv(c);
+        else h += '<div><button type="button" class="btn btn-ghost btn-sm" data-fxe-act="ajouter"' + (!droitPrep() ? ' disabled' : '') + '>Ajouter un risque connu</button></div>';
+        return h + '</section>';
+      }
+      function piste(c) {
+        var L = S.piste[c];
+        var h = '<details class="fxe-det" data-fxe-piste><summary>La piste de ' + (c === 'kossi' ? 'cet exercice' : 'cet exercice') + ' · ' + pl(L.length, 'ligne', 'lignes') + '</summary><div style="padding:0.2rem 0.85rem 0.7rem;font-size:0.8rem;display:flex;flex-direction:column;gap:0.25rem">';
+        if (!L.length) h += '<span style="color:var(--muted-fg)">Rien n’a encore été écrit pour ces travaux.</span>';
+        L.forEach(function (x) { h += '<span>' + jjmmaa(x.le) + ' · ' + esc(x.par) + ' · ' + esc(x.t) + '</span>'; });
+        return h + '</div></details>';
+      }
+      function rend() {
+        if (!S) return;
+        pastille();
+        if (!S.ouvert) { root.innerHTML = '<div class="fxe-head"><div><h3>Travaux de fin d’exercice</h3></div></div><div class="fxe-empty"><p style="margin:0 0 0.6rem">Les travaux de fin d’exercice ne sont pas encore ouverts pour votre cabinet.</p><button type="button" class="btn btn-primary btn-sm" data-fxe-act="demander">Demander l’ouverture</button></div>'; return; }
+        var c = U.compta, cc = compta(c), ids = ORDRE;
+        var h = '<div class="fxe-head"><div><h3>Travaux de fin d’exercice</h3><p>' + (c === 'kossi' ? 'Avant de centraliser l’exercice de ' + esc(cc.nom) + ', les travaux se font dans cet ordre. Chacun dit où il en est et mène à l’endroit où le faire.' : 'Avant de centraliser l’exercice du cabinet lui-même, les travaux se font dans cet ordre. Chacun dit où il en est et mène à l’endroit où le faire.') + '</p></div>';
+        h += '<div class="fxe-who" role="group" aria-label="Quelle comptabilité">' + D0.comptas.map(function (x) { var n = nbAFaire(x.id); return '<button type="button" class="fxe-chip" data-fxe-compta="' + x.id + '" aria-pressed="' + (U.compta === x.id) + '">' + esc(x.court) + (n ? ' · ' + pl(n, 'travail', 'travaux') : ' · tout est fait') + '</button>'; }).join('') + '</div></div>';
+        if (U.msg) h += '<div class="fxe-note" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
+        h += heroListe(c);
+        h += '<ol class="fxe-ol" data-fxe-liste>' + ids.map(function (id, i) { return carteEtape(c, id, i); }).join('') + '</ol>';
+        h += noteCentraliser(c) + prealablesHtml(c);
+        if (U.vue === 'creances') h += panneauCre(c);
+        else if (U.vue === 'provisions') h += panneauProv(c);
+        h += piste(c);
+        root.innerHTML = h;
+      }
+
+      /* ── Les gestes ── */
+      function agir(a, id) {
+        var c = U.compta, n, r;
+        if (a === 'vue') { U.vue = U.vue === id ? null : id; U.perte = null; U.fin = null; U.formP = null; }
+        else if (a === 'aller') { aller(id, c); return; }
+        else if (a === 'prochaine') {
+          if (id === 'creances' || id === 'provisions') { U.vue = id; U.msg = null; }
+          else { aller(D0.etapes[ORDRE.indexOf(id)].tab, c); return; }
+        }
+        else if (a === 'centraliser') { notify('success', 'Exercice prêt à centraliser', 'La centralisation est la clôture de l’exercice : elle a son propre écran.'); return; }
+        else if (a === 'passerCre') {
+          if (!droitPrep() || !pack(c).length) return;
+          n = passerPack(c, qui(), D0.auj); U.msg = pl(n, 'écriture passée', 'écritures passées') + ' : la dépréciation des créances est à jour. Chacune garde la mention « proposé par Prospera ».';
+          notify('success', pl(n, 'écriture passée', 'écritures passées'), 'Les créances sont à jour.');
+        }
+        else if (a === 'validerBareme') { if (!droitAssoc()) return; S.baremeValide = { par: qui(), le: D0.auj }; S.piste[c].push({ le: D0.auj, par: qui(), t: 'Barème de dépréciation validé : ' + S.bareme.join(' / ') + ' %.' }); U.msg = 'Barème validé par ' + qui() + '.'; }
+        else if (a === 'baremeInitial') { if (!droitAssoc()) return; S.bareme = D0.bareme.map(function (b) { return b.taux; }); S.baremeValide = null; U.msg = null; }
+        else if (a === 'perte') { if (!droitPrep()) return; U.perte = id; U.motifs.perte = 0; U.pieces.perte = ''; }
+        else if (a === 'perteok') { var mo = motifChoisi('perte', D0.motifsPerte); if (!droitPrep() || !mo || !(U.pieces.perte || '').trim()) return; passerPerte(c, U.perte, mo, U.pieces.perte.trim()); U.perte = null; U.msg = 'Créance passée en perte : le motif et la pièce sont à la piste.'; }
+        else if (a === 'passerProv') { if (!droitPrep()) return; n = passerProv(c, qui(), D0.auj); U.msg = 'Revue faite' + (n ? ', ' + pl(n, 'écriture passée', 'écritures passées') : ', aucune écriture à passer') + '. Chaque ligne relue est écrite à la piste.'; notify('success', 'Revue des risques faite', n ? pl(n, 'écriture passée', 'écritures passées') + '.' : 'Aucune écriture à passer.'); }
+        else if (a === 'aucun') { if (!droitPrep()) return; S.prov[c].aucun = { par: qui(), le: D0.auj, motif: 'Aucune opération : aucun risque connu à la clôture' }; S.piste[c].push({ le: D0.auj, par: qui(), t: 'Registre des risques : aucun risque connu à la clôture.' }); U.msg = 'C’est écrit : aucun risque connu à la clôture.'; }
+        else if (a === 'fin') { if (!droitPrep()) return; U.fin = id; U.motifs.fin = 0; U.pieces.fin = ''; }
+        else if (a === 'finok') {
+          var mf = motifChoisi('fin', D0.motifsFin); if (!droitPrep() || !mf || !(U.pieces.fin || '').trim()) return;
+          itemsProv(c).forEach(function (p) { if (p.id === U.fin) { p.statut = 'A_REPRENDRE'; p.fin = { motif: mf, piece: U.pieces.fin.trim(), par: qui(), le: D0.auj }; } });
+          S.piste[c].push({ le: D0.auj, par: qui(), t: 'Risque fini : « ' + mf + ' », pièce ' + U.pieces.fin.trim() + '.' }); U.fin = null; U.msg = 'Le risque est marqué comme fini : sa reprise attend la revue.';
+        }
+        else if (a === 'ajouter') { if (!droitPrep()) return; U.formP = { nature: 'LITIGE', lib: '', montant: '', proba: 'PROBABLE', piece: '', c1: false, c2: false, c3: false }; }
+        else if (a === 'ajouterok') {
+          var f = U.formP; if (!droitPrep() || !f || !f.lib.trim() || !f.piece.trim() || !(+f.montant > 0)) return;
+          S.prov[c].seq = (S.prov[c].seq || 4) + 1; itemsProv(c).push({ id: 'P-' + S.prov[c].seq, nature: f.nature, lib: f.lib.trim(), piece: f.piece.trim(), montant: Math.round(+f.montant), proba: f.proba, c1: f.c1, c2: f.c2, c3: f.c3, existant: 0, statut: 'OUVERT', date: D0.auj });
+          S.piste[c].push({ le: D0.auj, par: qui(), t: 'Risque ajouté au registre : ' + f.lib.trim() + ' (' + fcfa(Math.round(+f.montant)) + ').' }); U.formP = null; U.msg = 'Risque ajouté au registre.';
+        }
+        else if (a === 'annuler') { U.perte = null; U.fin = null; U.formP = null; }
+        else if (a === 'demander') { notify('success', 'Demande envoyée', 'Money Vibes ouvre les travaux de fin d’exercice pour votre cabinet.'); return; }
+        rend();
+      }
+      root.addEventListener('click', function (ev) {
+        var co = ev.target.closest('[data-fxe-compta]'), b = ev.target.closest('[data-fxe-act]');
+        if (co) { U.compta = co.dataset.fxeCompta; U.msg = null; U.perte = null; U.fin = null; U.formP = null; U.vue = U.compta === 'kossi' ? 'creances' : 'creances'; return rend(); }
+        if (b && !b.disabled) agir(b.dataset.fxeAct, b.dataset.id);
+      });
+      root.addEventListener('toggle', function (ev) { var d = ev.target; if (d.getAttribute && d.hasAttribute('data-fxe-det')) U.ouv[d.getAttribute('data-fxe-det')] = d.open; }, true);
+      root.addEventListener('change', function (ev) {
+        var t = ev.target; if (!t.matches) return;
+        if (t.matches('[data-fxe-motif]')) { U.motifs[t.dataset.fxeMotif] = +t.value; return rend(); }
+        if (t.matches('[data-fxe-taux]')) { var i = +t.dataset.fxeTaux, v = Math.max(0, Math.min(100, Math.round(+t.value || 0))); if (!droitAssoc()) return rend(); S.bareme[i] = v; for (var j = i + 1; j < 5; j++) if (S.bareme[j] < v) S.bareme[j] = v; for (j = i - 1; j >= 0; j--) if (S.bareme[j] > v) S.bareme[j] = v; return rend(); }
+        if (t.matches('[data-fxe-cond]')) { var q = t.dataset.fxeCond.split(':'); itemsProv(U.compta).forEach(function (p) { if (p.id === q[0]) p[q[1]] = t.checked; }); return rend(); }
+        if (t.matches('[data-fxe-fp]') && U.formP) { U.formP[t.dataset.fxeFp] = t.value; return rend(); }
+        if (t.matches('[data-fxe-fpc]') && U.formP) { U.formP[t.dataset.fxeFpc] = t.checked; return rend(); }
+      });
+      root.addEventListener('input', function (ev) {
+        var t = ev.target; if (!t.matches) return;
+        function maj(sel, ok) { var bt = root.querySelector(sel); if (bt) bt.disabled = !ok; }
+        if (t.matches('[data-fxe-texte]')) { U.textes[t.dataset.fxeTexte] = t.value; }
+        else if (t.matches('[data-fxe-piece]')) { U.pieces[t.dataset.fxePiece] = t.value; }
+        else if (t.matches('[data-fxe-fp]') && U.formP) { U.formP[t.dataset.fxeFp] = t.value; }
+        else return;
+        if (U.perte) maj('[data-fxe-act="perteok"]', motifChoisi('perte', D0.motifsPerte) && (U.pieces.perte || '').trim() && droitPrep());
+        if (U.fin) maj('[data-fxe-act="finok"]', motifChoisi('fin', D0.motifsFin) && (U.pieces.fin || '').trim() && droitPrep());
+        if (U.formP) maj('[data-fxe-act="ajouterok"]', U.formP.lib.trim() && U.formP.piece.trim() && +U.formP.montant > 0 && droitPrep());
+      });
+      var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(rend, 0); });
+      document.addEventListener('click', function (ev) { var t = ev.target.closest && ev.target.closest('.atl-tab, [data-ecr-root], [data-ecr-bench], [data-clm-root], [data-clm-bench]'); if (t && S) setTimeout(rend, 0); });
+
+      function remettre() {
+        S = { ouvert: true, bareme: D0.bareme.map(function (b) { return b.taux; }), baremeValide: null, stocks: { kossi: 'A_FAIRE', cabinet: 'SANS' }, impot: { kossi: 'A_FAIRE', cabinet: 'A_FAIRE' },
+              cre: {}, prov: {}, piste: { kossi: [], cabinet: [] } };
+        ['kossi', 'cabinet'].forEach(function (c) {
+          S.cre[c] = { exist: {}, reclasse: {}, perdus: {}, journal: [], pristine: true };
+          S.prov[c] = { items: cp(D0.provisions[c]), journal: [], revue: null, aucun: null, seq: 4 };
+        });
+        U = { compta: 'kossi', vue: 'creances', msg: null, sansDroit: false, perte: null, fin: null, formP: null, motifs: {}, textes: {}, pieces: {}, ouv: {} };
+        rend();
+      }
+
+      /* ═════ Contrôles exposés : window.__lot8c161.verifier() rend [] si tout tient ═════ */
+      function verifier() {
+        var bad = [], k, i;
+        for (i = 1; i < 5; i++) if (S.bareme[i] < S.bareme[i - 1]) bad.push('barème : les taux ne croissent pas avec le retard');
+        S.bareme.forEach(function (t) { if (!(t >= 0 && t <= 100)) bad.push('barème : un taux hors de 0 à 100'); });
+        if (S.baremeValide && !S.baremeValide.par) bad.push('barème validé sans nom');
+        D0.etapes.forEach(function (e, j) { if (e.id !== ORDRE[j]) bad.push('travaux : l’ordre n’est pas celui de STORY-1152'); });
+        ['kossi', 'cabinet'].forEach(function (c) {
+          var R = S.cre[c], K = calc(c), P = pack(c), sT = 0, sB = 0, dd = 0, rr = 0;
+          K.clients.forEach(function (o) {
+            var b = 0, t = [0, 0, 0, 0, 0];
+            o.cl.factures.forEach(function (f) {
+              if (f.ht + f.tva !== f.ttc) bad.push(c + ' ' + f.num + ' : HT + TVA ≠ TTC');
+              if (f.ht !== rond(f.ttc * 100 / (100 + D0.txTva))) bad.push(c + ' ' + f.num + ' : le hors taxes n’est pas TTC / 1,18');
+              var j = jours(f.ech, D0.arrete); if (j !== f.jours || tranche(j) !== f.tr) bad.push(c + ' ' + f.num + ' : le retard ou la tranche ne se recoupent pas');
+              var tx = tauxDe(o.cl, f); if (tx < 0 || tx > 100) bad.push(c + ' ' + f.num + ' : taux hors de 0 à 100');
+              b += rond(f.ht * tx / 100); t[f.tr] += f.ht;
+            });
+            if (b !== o.besoin) bad.push(c + ' ' + o.cl.nom + ' : le besoin ne se recoupe pas');
+            if (o.delta !== o.besoin - o.exist) bad.push(c + ' ' + o.cl.nom + ' : la différence ≠ besoin − existant');
+            if (o.cl.procedure && (!o.cl.procedure.motif || !o.cl.procedure.piece)) bad.push(c + ' ' + o.cl.nom + ' : taux au cas par cas sans motif ni pièce');
+            sT += o.ht; sB += o.besoin; dd += Math.max(o.delta, 0); rr += Math.max(-o.delta, 0);
+          });
+          for (i = 0; i < 5; i++) if (K.tr[i] < 0) bad.push(c + ' tranche négative');
+          if (K.tr.reduce(function (a, b) { return a + b; }, 0) !== K.ht || sT !== K.ht) bad.push(c + ' : les tranches ne font pas le total hors taxes');
+          if (K.dot - K.rep !== K.besoin - K.exist || dd !== K.dot || rr !== K.rep) bad.push(c + ' : dotation − reprise ≠ besoin − existant');
+          P.concat(R.journal).forEach(function (e) {
+            var d = 0, cr = 0; e.lignes.forEach(function (l) { d += l.debit; cr += l.credit; if (!D0.plan[l.compte]) bad.push(e.id + ' : compte ' + l.compte + ' inconnu du plan'); });
+            if (d !== cr || d !== e.total || d <= 0) bad.push(c + ' ' + e.id + ' : écriture déséquilibrée ' + d + ' / ' + cr);
+          });
+          R.journal.forEach(function (e) { if (!e.par || !e.le) bad.push(c + ' ' + e.id + ' : écriture passée sans nom ni date'); if (e.id === 'PERTE' && (!e.motif || !e.piece)) bad.push(c + ' : perte sans motif ni pièce'); });
+          Object.keys(R.perdus).forEach(function (id) { var p = R.perdus[id]; if (!p.motif || !p.piece || !p.par) bad.push(c + ' : créance perdue sans motif, pièce ou nom'); });
+          /* les provisions */
+          var KP = calcProv(c), PP = packProv(c), exP = 0, bP = 0;
+          KP.lignes.forEach(function (o) {
+            if (o.besoin > 0 && !(o.p.c1 && o.p.c2 && o.p.c3 && o.p.statut === 'OUVERT')) bad.push(c + ' ' + o.p.id + ' : provision proposée sans ses trois conditions');
+            if (!D0.imputation[o.p.nature]) bad.push(c + ' ' + o.p.id + ' : nature sans imputation');
+            else ['prov', 'dot', 'rep'].forEach(function (x) { if (!D0.plan[D0.imputation[o.p.nature][x]]) bad.push(c + ' ' + o.p.id + ' : compte ' + D0.imputation[o.p.nature][x] + ' hors plan'); });
+            if ((o.p.statut === 'A_REPRENDRE' || o.p.statut === 'REPRIS') && (!o.p.fin || !o.p.fin.motif || !o.p.fin.piece)) bad.push(c + ' ' + o.p.id + ' : risque fini sans motif ni pièce');
+            if (!o.p.piece) bad.push(c + ' ' + o.p.id + ' : risque sans pièce');
+            exP += o.p.existant; bP += o.besoin;
+          });
+          if (KP.dot - KP.rep !== bP - exP) bad.push(c + ' provisions : dotation − reprise ≠ besoin − existant');
+          PP.concat(S.prov[c].journal).forEach(function (e) { var d = 0, cr = 0; e.lignes.forEach(function (l) { d += l.debit; cr += l.credit; if (!D0.plan[l.compte]) bad.push(e.id + ' : compte ' + l.compte + ' inconnu du plan'); }); if (d !== cr || d !== e.total) bad.push(c + ' ' + e.id + ' : écriture de provision déséquilibrée'); });
+          /* les travaux */
+          ORDRE.forEach(function (id) {
+            var e = etat(c, id);
+            if (e.s === 'SANS_OBJET' && !e.motif) bad.push(c + ' ' + id + ' : sans objet sans motif');
+            if (id === 'creances' && e.s === 'FAIT' && !R.journal.length) bad.push(c + ' : créances faites sans écriture passée');
+            if (id === 'provisions' && e.s === 'FAIT' && !S.prov[c].revue) bad.push(c + ' : provisions faites sans revue');
+            if (['A_FAIRE', 'FAIT', 'SANS_OBJET'].indexOf(e.s) < 0) bad.push(c + ' ' + id + ' : statut inconnu');
+          });
+        });
+        /* recoupé en direct avec FE-159 et FE-160 */
+        var s9 = s159(), s0 = s160();
+        if (s9) {
+          var net = 0; s9.ecritures.forEach(function (e) { if (e.compta !== 'cabinet') return; e.lignes.forEach(function (l) { if (l.compte === '411') net += l.debit - l.credit; }); });
+          var ouv = 0, av = 0; D0.creances.cabinet.forEach(function (cl) { cl.factures.forEach(function (f) { ouv += f.ttc; }); }); D0.avoirs.cabinet.forEach(function (a) { av += a.ttc; });
+          if (ouv - av !== net) bad.push('balance âgée du cabinet − avoirs (' + (ouv - av) + ') ≠ compte 411 de FE-159 (' + net + ')');
+          ['kossi', 'cabinet'].forEach(function (c) {
+            if (D0.sansObjet[c].amort) return;
+            var att = s9.ecritures.filter(function (e) { return e.compta === c && e.origine === 'AMORTISSEMENT' && e.statut === 'PROPOSEE'; }).length, e = etat(c, 'amort');
+            if ((att > 0) !== (e.s === 'A_FAIRE')) bad.push(c + ' : l’étape des amortissements ne suit pas FE-159');
+          });
+        }
+        if (s0) ['kossi', 'cabinet'].forEach(function (c) {
+          var att = (s0.regul[c] || []).filter(function (r) { return r.statut === 'PROPOSEE'; }).length;
+          if ((att > 0) !== (etat(c, 'regul').s === 'A_FAIRE')) bad.push(c + ' : l’étape des régularisations ne suit pas FE-160');
+        });
+        if (S.cre.kossi.pristine && S.bareme.every(function (t, j) { return t === D0.bareme[j].taux; })) {
+          var a = D0.attendu.kossi, kk = calc('kossi');
+          if (kk.besoin !== a.besoin || kk.exist !== a.existant || kk.dot !== a.dotation || kk.rep !== a.reprise) bad.push('Kossi : besoin, dotation et reprise ne sont pas ceux du générateur');
+          if (JSON.stringify(pack('kossi').map(function (e) { return [e.id, e.total]; })) !== JSON.stringify(a.ecritures)) bad.push('Kossi : les écritures ne sont pas celles du générateur');
+        }
+        /* l'écran dit ce que l'état contient */
+        rend();
+        if (S.ouvert) {
+          var c = U.compta;
+          if (/\b[A-Z]{2,}(?:_[A-Z0-9]+)+\b/.test(root.textContent)) bad.push('écran : un code de refus ou de statut s’affiche');
+          if (root.querySelectorAll('[data-fxe-etape]').length !== 8) bad.push('écran : la liste n’a pas ses huit travaux');
+          var ords = [].map.call(root.querySelectorAll('[data-fxe-etape]'), function (x) { return x.dataset.fxeEtape; }).join(',');
+          if (ords !== ORDRE.join(',')) bad.push('écran : les travaux ne sont pas dans l’ordre');
+          [].forEach.call(root.querySelectorAll('[data-fxe-etape]'), function (li) { if (li.dataset.etat !== etat(c, li.dataset.fxeEtape).s) bad.push('écran : l’état de ' + li.dataset.fxeEtape + ' ne suit pas le calcul'); });
+          var m = manques(c), mc = nbMoisClos(c), bt = root.querySelector('[data-fxe-act="centraliser"]'), nt = root.querySelector('[data-fxe-centr]');
+          if (!bt) bad.push('écran : pas de bouton pour centraliser');
+          else {
+            var doitGriser = m.length > 0 || mc < 12;
+            if (doitGriser && !bt.disabled) bad.push('écran : on peut centraliser alors qu’il manque ' + (m.join(', ') || 'des mois clos'));
+            if (!doitGriser && bt.disabled) bad.push('écran : tout est prêt mais la centralisation est grisée');
+            if (m.length && bt.getAttribute('title').indexOf(m[0]) < 0) bad.push('écran : la centralisation grisée ne nomme pas ce qui manque');
+          }
+          if (nt && m.length && nt.textContent.indexOf(m[0]) < 0) bad.push('écran : la note ne nomme pas le travail qui manque');
+          if (U.vue === 'creances' && calc(c).clients.length) {
+            if (root.querySelectorAll('[data-fxe-tranches] > div').length !== 5) bad.push('écran : la balance âgée n’a pas cinq tranches');
+            if (root.querySelectorAll('[data-fxe-cli]').length !== calc(c).clients.length) bad.push('écran : une carte par client attendue');
+            var bp = root.querySelector('[data-fxe-act="passerCre"]'); if (pack(c).length && (!bp || (droitPrep() && bp.disabled))) bad.push('écran : écritures prêtes mais pas de bouton pour les passer');
+            if (!pack(c).length && bp) bad.push('écran : un bouton pour passer des écritures qui n’existent pas');
+          }
+          if (U.vue === 'provisions' && itemsProv(c).length && root.querySelectorAll('[data-fxe-prov]').length === 0) bad.push('écran : le registre n’affiche aucun risque');
+        }
+        return bad;
+      }
+
+      /* ═════ Banc d'essai ═════ */
+      function tout() {
+        ['kossi', 'cabinet'].forEach(function (c) {
+          var R = S.cre[c], P = S.prov[c]; passerPack(c, 'Awa Diallo', D0.auj);
+          if (!P.items.length) P.aucun = { par: 'Awa Diallo', le: D0.auj, motif: 'Aucune opération : aucun risque connu à la clôture' }; else passerProv(c, 'Awa Diallo', D0.auj);
+        });
+        S.stocks.kossi = 'FAIT'; S.impot.kossi = 'FAIT'; S.impot.cabinet = 'FAIT';
+        try {
+          window.__lot8c159.banc('passe');
+          s160().regul.kossi.forEach(function (r) { if (r.statut === 'PROPOSEE') { r.statut = 'PASSEE'; r.validePar = 'Awa Diallo'; r.valideLe = D0.auj; r.contre.statut = 'PROPOSEE'; } });
+        } catch (x) { /* les écrans voisins ne sont pas là */ }
+      }
+      function banc(k) {
+        var r;
+        if (k === 'neuf') { try { window.__lot8c159.rejouer(); window.__lot8c160.rejouer(); } catch (x) { /* les écrans voisins reviennent à neuf s'ils sont là */ } remettre(); }
+        else {
+          if (!S.ouvert && k !== 'ferme') S.ouvert = true;
+          if (['ferme', 'sansdroit', 'avecdroit', 'collab', 'associe'].indexOf(k) < 0) { try { window.__lot8c159.rejouer(); window.__lot8c160.rejouer(); } catch (x) { /* idem */ } }
+          if (k === 'kossi') remettre();
+          else if (k === 'cabinet') { remettre(); U.compta = 'cabinet'; }
+          else if (k === 'creances') { remettre(); passerPack('kossi', 'Awa Diallo', D0.auj); }
+          else if (k === 'procedure') { remettre(); U.ouv['cl-k-awoyo'] = true; }
+          else if (k === 'perte') { remettre(); U.perte = 'k-tchalim'; U.motifs.perte = 1; U.pieces.perte = 'Procès-verbal de carence Tchalim.pdf'; }
+          else if (k === 'bareme') { remettre(); S.bareme = [0, 20, 40, 60, 100]; U.ouv.bareme = true; }
+          else if (k === 'provisions') { remettre(); U.vue = 'provisions'; }
+          else if (k === 'revue') { remettre(); passerProv('kossi', 'Awa Diallo', D0.auj); U.vue = 'provisions'; }
+          else if (k === 'vide') { remettre(); U.compta = 'cabinet'; U.vue = 'provisions'; }
+          else if (k === 'tout') { remettre(); tout(); U.vue = null; }
+          else if (k === 'ferme') { S.ouvert = !S.ouvert; notify('success', S.ouvert ? 'Fin d’exercice ouverte' : 'Fin d’exercice non ouverte', S.ouvert ? 'L’onglet revient.' : 'L’onglet dit que le module n’est pas ouvert.'); }
+          else if (k === 'sansdroit') U.sansDroit = true;
+          else if (k === 'avecdroit') U.sansDroit = false;
+          else if (k === 'collab') { r = document.querySelector('#roleSeg [data-role="user"]'); if (r) r.click(); U.compta = 'kossi'; }
+          else if (k === 'associe') { r = document.querySelector('#roleSeg [data-role="admin"]'); if (r) r.click(); }
+        }
+        var tb = document.querySelector('.atl-tab[data-atl-tab="finexo"]'); if (tb) tb.click();
+        rend();
+      }
+      document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-fxe-bench]'); if (b && S) banc(b.dataset.fxeBench); });
+      window.__lot8c161 = { verifier: verifier, etat: function () { return S; }, rejouer: remettre, banc: banc, vue: function () { return U; }, travaux: function (c) { return ORDRE.map(function (id) { return [id, etat(c, id).s]; }); }, calc: calc, pack: pack };
       remettre();
     })();
   })();
