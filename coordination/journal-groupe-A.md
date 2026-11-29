@@ -952,6 +952,17 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - → D (29/11, FE-144, `notification-service` et droits) — **ouverte, non bloquante** : l'envoi du lien d'acceptation par e-mail et du
   code à six chiffres par SMS ; les droits `missions:*` à servir en attendant l'`auth-service` du lot 8 ; à décider avec A : la page
   publique d'acceptation (route hors garde de session ou petite app à part). Détail dans `frontend-stories/FE-144.md` (écarts 5 et 6).
+- → console (29/11, FE-145, AP-53 référentiel social `social-tg`, porteur A) — **ouverte, bloque le cas de référence « heures
+  supplémentaires » de STORY-1092** : la majoration des heures supplémentaires et la durée légale du travail n'ont aucune source dans le
+  dépôt (« à compléter ») ; l'absence de plafond CNSS vient de l'utilisateur (24/11) sans texte cité. À sourcer avec le fiscaliste.
+- → C (29/11, FE-145, `prospera-paie-service` et `prospera-fiscal-service`, STORY-1091 et 1092) — **ouverte, à lire avant d'écrire les
+  fiches 1091 et 1092** : (1) barème `a-valider-par-expert` et méthode mensuelle D-348-7 sans texte propre ; (2) un seul calcul : la
+  paie réutilise (ou appelle) `calcul-social.ts`, et les avantages en nature (Art. 26, 3°) n'y passent pas encore ; (3) mois partiel :
+  prorata des jours calendaires sans règle sourcée, plancher SMIG appliqué au mois entier, à confirmer ; (4) à trancher : FR-21 interdit
+  d'envoyer la situation de famille à la fiscalité, STORY-348 exige `personnesACharge` (la maquette envoie le nombre seul) ; (5) avec B :
+  numéro attribué à la clôture, PDF figé du bulletin et livre de paie PDF et Excel (SHA-256). Détail : `frontend-stories/FE-145.md`.
+- → D (29/11, FE-145) — **ouverte, non bloquante** : « Prévenir l'associé » quand la paie est prête à clôturer (`notification-service`) ;
+  droits `paie:*` à servir en attendant l'`auth-service` du lot 8 ; trace de l'affichage du n° CNSS au journal du dossier (avec C).
 - ✅ (fait le 29/11 : 4 crédits = 12 000 000, 3 débits = 4 500 000, « Reste à pointer » 7, « Restent en écart » et « au total » 13 ; équation et dates inchangées ; `window.__lot7corr.verifier()` vide) À A, avec l'alignement des impôts de FE-116 (lot séparé) : rendre cohérent l'écran de rapprochement de démo (FE-049) —
   l'équation donne 12 000 000 de crédits et 4 500 000 de débits non rapprochés, « Les écarts de mars » n'en chiffre que
   5 200 000 et 1 355 000, « Reste à pointer » dit 7 lignes — et noter que la démo du rapprochement est en 2026, la liasse en 2025.
