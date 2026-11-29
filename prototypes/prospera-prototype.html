@@ -4389,6 +4389,27 @@
   .fac-tbl .fac-in.num { text-align: right; font-variant-numeric: tabular-nums; min-width: 6.5rem; }
   .fac-lact { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-top: 0.5rem; }
   .fac-fields label > span .rep { margin: 0 0 0 0.4rem; font-size: 0.66rem; padding: 0.05rem 0.35rem; }
+  /* ═══ FE-077 · exporter l'état de rapprochement (lot 7, paquet 4) ═══ */
+  [data-re-root] .re-tblwrap { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); overflow-x: auto; }
+  [data-re-root] .re-tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  [data-re-root] .re-tbl caption { text-align: left; padding: 0.5rem 0.6rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-fg); background: var(--hover-surface); border-bottom: 1px solid var(--border); }
+  [data-re-root] .re-tbl th, [data-re-root] .re-tbl td { padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  [data-re-root] .re-tbl tr:last-child th, [data-re-root] .re-tbl tr:last-child td { border-bottom: 0; }
+  [data-re-root] .re-tbl th { font-weight: 600; color: var(--muted-fg); width: 11rem; }
+  [data-re-root] .re-tbl[data-re-eq] th { width: auto; }
+  [data-re-root] .re-tbl td.re-n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  [data-re-root] .re-tbl tr.re-som td, [data-re-root] .re-tbl tr.re-som th { font-weight: 800; color: var(--foreground); background: var(--hover-surface); }
+  [data-re-root] .re-tbl small { display: block; font-size: 0.72rem; color: var(--muted-fg); font-weight: 400; }
+  [data-re-root] .re-act .btn, [data-re-root] .dp-lg { white-space: normal; height: auto; min-height: 2.8rem; padding-top: 0.4rem; padding-bottom: 0.4rem; max-width: 100%; }
+  [data-re-root] .btn svg { flex: none; }
+  [data-re-root] code { overflow-wrap: anywhere; }
+  [data-re-root] .dp-pill { white-space: normal; }
+  [data-re-root] .dp-rig { max-width: 100%; }
+  [data-re-root] .dp-rig select { max-width: 100%; min-width: 0; }
+  @media (max-width: 40rem) {
+    [data-re-root] .re-tbl th { width: 7rem; }
+    [data-re-root] .re-tbl { font-size: 0.8rem; }
+  }
 </style>
 
 <div class="ribbon">
@@ -9037,6 +9058,35 @@
                         </div>
                       </div>
 
+                      <!-- ═════ LOT 7 (paquet 4) · FE-077 · EXPORTER L'ÉTAT DE RAPPROCHEMENT ═════
+                           Un geste : télécharger, le PDF proposé d'office. Le cartouche et l'équation sont montrés avant de partir.
+                           Les montants sont ceux de l'équation ci-dessus (une seule valeur par montant) ; le JS les relit pour le vérifier. -->
+                      <div class="dp-wrap" data-re-root></div>
+                      <div class="dc-note" data-note>
+                        <b>FE-077 · exporter l'état de rapprochement.</b> <code>GET /api/v1/dossiers/{dossierId}/rapprochement/etat/export?compteId=&amp;exerciceDebut=&amp;exerciceFin=&amp;au=&amp;format=pdf|xlsx</code> sur <code>balance-service</code> (STORY-1020, <b>livrée</b> : balance-service #165, manifeste <code>balance</code> 1.2.0). Mêmes paramètres et mêmes gardes que <code>GET …/rapprochement/etat</code> (<code>TENANT_ADMIN</code> ou <code>TENANT_USER</code>, accès Balance), plus <code>format</code> ; <b>rien d'autre</b> n'est accepté (400 sur tout autre paramètre : aucun réglage ne retire « PROVISOIRE »). <b>Un seul compte par état</b> : un état se signe banque par banque. Réponse <code>200</code> : le fichier en pièce jointe, nommé <code>etat-rapprochement-AAAA-MM-JJ[-provisoire].pdf|xlsx</code> (jour d'arrêté, jamais un nom de client ou de compte), <code>Cache-Control: no-store</code> et l'en-tête <code>X-Empreinte-Document</code> (SHA-256 du contenu non daté, la même pour les deux formats). <b>Génération synchrone</b> : une attente (« Préparation du fichier »), jamais de barre de progression. <b>Limite 10 exports par minute</b> (429). Servi même sous un module suspendu ou désinstallé (sorte « export »).
+                        <br><b>Le contenu vient du modèle serveur</b>, pas de l'écran : cartouche (dénomination, compte de trésorerie, compte comptable, devise, exercice, arrêté, nature « recalculé au tirage, non conservé », balance de référence), l'équation, les avertissements, la situation du compte, les lignes du relevé non rapprochées (toutes qualifications, plafond d'impression 3 000 lignes, totaux sur toutes) et les motifs des lignes justifiées. <b>PROVISOIRE</b> tant que la balance de référence n'est pas <code>VALIDÉE</code> (brouillon, rejetée ou absente), sur chaque page du PDF et en première ligne du classeur. Les écarts côté cahiers (tout le dossier) n'y figurent pas, et le document le dit.
+                        <br><b>L'état est recalculé</b> à chaque téléchargement (D-090-4) et n'est pas conservé : deux fichiers de même empreinte disent la même chose, une qualification d'écart faite entre deux changent l'empreinte. L'écran dit donc « recalculé au téléchargement » et affiche la date d'édition ; il ne promet pas de retrouver le fichier plus tard.
+                        <br><b>Refus lus, en une phrase, jamais le code</b> : <code>404 COMPTE_TRESORERIE_INTROUVABLE</code>, <code>400 EXERCICE_INDETERMINE</code>, <code>403 KYC_NOT_APPROVED</code>, <code>429</code>, service injoignable. <code>format</code> absent ou inconnu (400) ne peut pas arriver depuis l'écran : le format vient du bouton.
+                        <div class="dp-gap" style="margin-top:0.5rem"><span class="dp-pill">écart</span><span><b>La fiche FE-077 était périmée</b> (« aucune route d'export », <code>blocked</code>) : corrigée. Le choix A (côté client) ou B (serveur) est tranché : <b>B</b>, livré par STORY-1020.</span></div>
+                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Ranger la pièce au dossier de révision</b> : aucune route ni aucun écran ne reçoit la pièce (pas de dossier de révision dans le produit ; le classement d'archives, FE-151, est bloqué). L'étape suivante proposée est donc de décider des écarts ouverts. <b>Porteur : C</b> (<code>balance-service</code>, ou le module d'archivage s'il vient) ; question n° 3.</span></div>
+                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Le logo et la couleur du cabinet</b> : le moteur d'export de <code>balance-service</code> ne les lit pas (même limite que FE-038). L'écran ne promet pas un document à l'en-tête du cabinet. <b>Porteur : C</b>, si le cabinet le veut.</span></div>
+                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Les chiffres de l'écran de rapprochement ne se recoupent pas partout</b> : l'équation donne 12 000 000 de crédits et 4 500 000 de débits non rapprochés, alors que « Les écarts de mars » ne chiffre que 5 200 000 et 1 355 000 côté relevé, et que « Reste à pointer » dit 7 lignes. C'est la démonstration de FE-049, pas l'export : l'export reprend l'équation telle quelle. <b>Porteur : A</b> ; question n° 1.</span></div>
+                        <div class="dp-rig"><b>Banc d'essai (FE-077).</b>
+                          <button class="btn btn-ghost btn-sm" type="button" data-re-bench="brouillon">Balance en brouillon (comme à l'écran)</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-re-bench="validee">Balance validée</button>
+                          <button class="btn btn-ghost btn-sm" type="button" data-re-bench="sans">Aucune balance</button>
+                          <label>Prochaine réponse du serveur :
+                            <select data-re-rig aria-label="Prochaine réponse du serveur (export de l'état)">
+                              <option value="">200 · le fichier part</option>
+                              <option value="COMPTE_TRESORERIE_INTROUVABLE">404 · COMPTE_TRESORERIE_INTROUVABLE</option>
+                              <option value="EXERCICE_INDETERMINE">400 · EXERCICE_INDETERMINE</option>
+                              <option value="KYC_NOT_APPROVED">403 · KYC_NOT_APPROVED</option>
+                              <option value="429">429 · plus de 10 exports par minute</option>
+                              <option value="reseau">Service injoignable</option>
+                            </select></label>
+                        </div>
+                      </div>
+
                       <!-- ⚠ FE-031 a établi la règle et elle vaut ici mot pour mot :
                            UN ÉQUILIBRE NE PROUVE PAS L'EXACTITUDE. Un écart nul dit que
                            les deux colonnes se rejoignent, pas que les chiffres sont
@@ -9067,13 +9117,6 @@
                         Les écarts que vous avez <b>justifiés</b> ne comptent plus dans le «&nbsp;reste à pointer&nbsp;»&nbsp;: vous avez tranché, ils ne sont plus du travail en attente.
                       </p>
 
-                      <!-- ⛔ MANQUE ASSUMÉ, dessiné mais non servi : aucune route ne rend
-                           l'état en PDF/Excel. Le dire ici plutôt que de laisser croire
-                           que le bouton viendra tout seul. -->
-                      <div class="imp-actions">
-                        <button class="btn btn-ghost btn-sm" type="button" disabled aria-disabled="true">Exporter l'état (PDF)</button>
-                        <span class="helper" style="text-align:left">Pas encore servi&nbsp;: <b>aucune route ne rend l'état en PDF ou Excel</b>. L'état se lit à l'écran. L'export au dossier de révision est fiché — <b data-note>FE-077</b>.</span>
-                      </div>
                     </div>
 
                     <!-- ═════════════ ÉTAT 7 · LES REFUS ═════════════ -->
@@ -9163,7 +9206,7 @@
                             paramétrer avant le premier import ;
                          ⑥ un « relevé » de CAISSE vient du client, pas d'un tiers, et
                             élève pourtant au même niveau de preuve `fichier` ;
-                         ⑦ pas d'export de l'état de rapprochement ;
+                         ⑦ (levé le 25/11 : STORY-1020, l'export existe — voir FE-077) ;
                          ⑧ la doc du DTO dit « écarts côté cahier calculés sur toute
                             l'organisation » alors que le code les charge PAR DOSSIER. -->
                   </div>
@@ -29914,6 +29957,146 @@
       if (tab) tab.addEventListener('click', function () { var c = LQ.etat().cas; if (KEYS.indexOf(c) >= 0) S.cas = c; rendre(); });
       var tabImpot = document.querySelector('.fis-t[data-fis-tab="impot"]');
       if (tabImpot) tabImpot.addEventListener('click', function () { majLq(); });
+      rendre();
+    })();
+    /* ═══ FE-077 · exporter l’état de rapprochement (lot 7, paquet 4) ═══
+       Un geste : télécharger le PDF (proposé d’office) ou l’Excel. Avant de partir, l’écran montre ce qui part : le cartouche (dénomination, exercice, compte, devise, arrêté, date d’édition) et l’équation.
+       Route (balance-service, STORY-1020, done) : GET /dossiers/{dossierId}/rapprochement/etat/export?compteId&exerciceDebut&exerciceFin&au&format=pdf|xlsx ; en-tête X-Empreinte-Document ; nom etat-rapprochement-AAAA-MM-JJ[-provisoire].ext.
+       Les montants sont ceux de l’équation de l’écran de rapprochement (FE-049) : une seule valeur par montant, relue dans la page et comparée. Aucun montant n’est calculé hors de l’équation : théorique = relevé − crédits + débits ; écart = théorique − balance.
+       PROVISOIRE tant que la balance de référence n’est pas VALIDÉE (brouillon, rejetée ou absente) : même règle fermée que le serveur. Le fichier n’est pas conservé : l’état est recalculé à chaque téléchargement. */
+    (function () {
+      var root = document.querySelector('[data-re-root]');
+      var slotEtat = document.querySelector('[data-rap-slot="etat"]');
+      if (!root || !slotEtat) return;
+      var NB = String.fromCharCode(8239), NBSP = String.fromCharCode(160);
+      var DENOM = 'Ets Kossi Distribution', COMPTE = 'BOA — courant Kossi', CPT_COMPTA = '52110000';
+      var EXO_DEBUT = '01/01/2026', EXO_FIN = '31/12/2026', ARRETE = '31/03/2026', ARRETE_ISO = '2026-03-31', EDITE = '29/11/2026';
+      var C = { releve: 130000000, credit: 12000000, debit: 4500000, balance: 122500000, lignes: 7 };
+      var EMPREINTE = 'sha256:c41e7a02…9b5d';
+      var REFUS = {
+        COMPTE_TRESORERIE_INTROUVABLE: 'Ce compte n’existe plus dans ce dossier. Revenez à la liste des comptes et choisissez-le de nouveau.',
+        EXERCICE_INDETERMINE: 'Aucun exercice ne correspond à cette date. Choisissez l’exercice, puis recommencez.',
+        KYC_NOT_APPROVED: 'Le dossier d’identité du cabinet doit d’abord être approuvé.',
+        429: 'Trop de téléchargements d’affilée. Patientez une minute, puis recommencez.',
+        reseau: 'Le service ne répond pas. Rien n’a été enregistré : réessayez dans un instant.'
+      };
+      var R = { bal: 'brouillon', busy: null, done: null, err: null };
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function ico(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">' + p + '</svg>'; }
+      var IC = {
+        dl: ico('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'),
+        warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>'),
+        ok: ico('<path d="M20 6 9 17l-5-5"/>'),
+        lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>')
+      };
+      function nb(i) { return String(Math.abs(Math.round(i))).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP); }
+      function F(i) { return (i < 0 ? '−' : '') + nb(i) + NBSP + 'F'; }
+      function calc() {
+        var sans = R.bal === 'sans';
+        var theo = C.releve - C.credit + C.debit;
+        return { theo: theo, balance: sans ? null : C.balance, ecart: sans ? null : theo - C.balance };
+      }
+      function provisoire() { return R.bal !== 'validee'; }
+      function nomFichier(ext) { return 'etat-rapprochement-' + ARRETE_ISO + (provisoire() ? '-provisoire' : '') + '.' + ext; }
+      function balLib() {
+        if (R.bal === 'validee') return 'version 3 · validée';
+        if (R.bal === 'sans') return 'aucune balance pour cet exercice';
+        return 'version 3 · brouillon';
+      }
+      function rendre() {
+        var c = calc(), p = provisoire(), h = '';
+        h += '<div class="dp-head"><div><h3>Emporter l’état de rapprochement</h3><p>' + esc(DENOM) + ' · ' + esc(COMPTE) + ' · arrêté au ' + ARRETE + '</p></div><span class="grow"></span></div>';
+        h += '<div class="dp-card' + (p ? ' warn' : '') + '">';
+        h += p
+          ? '<div><span class="dp-pill todo">' + IC.warn + ' Provisoire — ' + (R.bal === 'sans' ? 'aucune balance de référence' : 'balance en brouillon') + '</span></div><p class="dp-big">L’état est prêt à télécharger.</p><p class="dp-sub">Le fichier portera la mention « PROVISOIRE » sur chaque page, jusqu’à ce que la balance soit validée.</p>'
+          : '<div><span class="dp-pill done">' + IC.lock + ' Balance validée</span></div><p class="dp-big">L’état est prêt à télécharger.</p><p class="dp-sub">La balance de référence est validée : le fichier ne porte aucune mention provisoire.</p>';
+        h += '<div class="dp-go re-act"><button class="btn btn-primary dp-lg" type="button" data-re-act="pdf"' + (R.busy ? ' disabled' : '') + '>' + (R.busy === 'pdf' ? '<span class="dp-spin"></span> Préparation du fichier…' : IC.dl + ' ' + (p ? 'Télécharger le PDF provisoire' : 'Télécharger le PDF')) + '</button>'
+          + '<button class="btn btn-ghost dp-lg" type="button" data-re-act="xlsx"' + (R.busy ? ' disabled' : '') + '>' + (R.busy === 'xlsx' ? '<span class="dp-spin"></span> Préparation du fichier…' : IC.dl + ' Excel') + '</button>'
+          + '<span class="hint">Le PDF se verse au dossier, l’Excel sert à retraiter les chiffres.</span></div>';
+        h += '</div>';
+        if (R.err) h += '<div class="fin-notice ko" role="alert">' + IC.warn + '<span>' + esc(R.err) + '</span></div>';
+        if (R.done) {
+          h += '<div class="fin-notice okk" role="status">' + IC.ok + '<span><b>' + esc(R.done) + '</b> est téléchargé.</span></div>';
+          h += '<div class="tn-next"><p><b>Étape suivante : décider des écarts encore ouverts.</b></p><button class="btn btn-primary" type="button" data-re-act="ecarts">Voir les écarts</button></div>';
+        }
+        h += '<div class="re-tblwrap"><table class="re-tbl"><caption>Ce qui part dans le fichier</caption><tbody>'
+          + '<tr><th scope="row">Dénomination</th><td>' + esc(DENOM) + '</td></tr>'
+          + '<tr><th scope="row">Compte</th><td>' + esc(COMPTE) + ' · banque<small>Compte comptable ' + CPT_COMPTA + '</small></td></tr>'
+          + '<tr><th scope="row">Exercice</th><td>du ' + EXO_DEBUT + ' au ' + EXO_FIN + '</td></tr>'
+          + '<tr><th scope="row">État arrêté au</th><td>' + ARRETE + '</td></tr>'
+          + '<tr><th scope="row">Montants en</th><td>F CFA</td></tr>'
+          + '<tr><th scope="row">Édité le</th><td>' + EDITE + '<small>L’état est recalculé à chaque téléchargement.</small></td></tr>'
+          + '<tr><th scope="row">Balance de référence</th><td>' + balLib() + '</td></tr>'
+          + '</tbody></table></div>';
+        h += '<div class="re-tblwrap"><table class="re-tbl" data-re-eq><caption>L’équation, telle qu’elle est écrite dans le fichier</caption><tbody>'
+          + '<tr><th scope="row">Solde du relevé au ' + ARRETE.slice(0, 5) + '</th><td class="re-n" data-re-v="releve">' + F(C.releve) + '</td></tr>'
+          + '<tr><th scope="row">Moins : crédits non rapprochés</th><td class="re-n" data-re-v="credit">' + F(C.credit) + '</td></tr>'
+          + '<tr><th scope="row">Plus : débits non rapprochés</th><td class="re-n" data-re-v="debit">' + F(C.debit) + '</td></tr>'
+          + '<tr class="re-som"><th scope="row">Solde comptable théorique</th><td class="re-n" data-re-v="theo">' + F(c.theo) + '</td></tr>'
+          + '<tr><th scope="row">Solde du compte ' + CPT_COMPTA + ' dans la balance</th><td class="re-n" data-re-v="balance">' + (c.balance == null ? '—' : F(c.balance)) + '</td></tr>'
+          + '<tr class="re-som"><th scope="row">Écart</th><td class="re-n" data-re-v="ecart">' + (c.ecart == null ? '—' : F(c.ecart)) + '</td></tr>'
+          + '</tbody></table></div>';
+        if (R.bal === 'sans') h += '<p class="dp-sub">Sans balance de référence, le solde comptable et l’écart restent vides : ils ne sont jamais mis à zéro.</p>';
+        else h += '<p class="dp-sub">Le fichier liste aussi les ' + C.lignes + ' lignes du relevé encore non rapprochées : leurs totaux (' + F(C.credit) + ' en crédit, ' + F(C.debit) + ' en débit) sont ceux de l’équation.</p>';
+        h += '<details class="tn-more"><summary>Détails</summary><table class="dp-tbl"><tbody>'
+          + '<tr><td class="k">Nom du fichier</td><td><code>' + esc(nomFichier('pdf')) + '</code> · <code>' + esc(nomFichier('xlsx')) + '</code></td></tr>'
+          + '<tr><td class="k">Contenu</td><td>Le cartouche, l’équation, les avertissements, la situation du compte, les lignes du relevé non rapprochées avec leur qualification et le motif de celles qui sont justifiées.</td></tr>'
+          + '<tr><td class="k">Un seul compte</td><td>Un état se signe banque par banque : il n’existe pas d’export de plusieurs comptes.</td></tr>'
+          + '<tr><td class="k">Empreinte</td><td>' + (R.done ? '<code>' + EMPREINTE + '</code> · la même pour le PDF et l’Excel d’un même état' : 'Donnée au téléchargement : deux fichiers de même empreinte disent la même chose.') + '</td></tr>'
+          + '<tr><td class="k">Limite</td><td>Au-delà de 3 000 lignes non rapprochées, le fichier le dit et ses totaux portent sur toutes.</td></tr>'
+          + '<tr><td class="k">Logo du cabinet</td><td><span class="dp-pill">pas encore disponible</span> Le document n’est pas à l’en-tête du cabinet.</td></tr>'
+          + '<tr><td class="k">Ranger au dossier de révision</td><td><span class="dp-pill">pas encore disponible</span> Gardez le fichier téléchargé : le produit ne le conserve pas.</td></tr>'
+          + '</tbody></table></details>';
+        root.innerHTML = h;
+      }
+      function sel() { var s = document.querySelector('[data-re-rig]'); return s ? s.value : ''; }
+      function telecharger(fmt) {
+        var r = sel(), s = document.querySelector('[data-re-rig]'); if (s) s.value = '';
+        R.err = null; R.done = null; R.busy = fmt; rendre();
+        setTimeout(function () {
+          R.busy = null;
+          if (r) R.err = REFUS[r] || r;
+          else { R.done = nomFichier(fmt); notify('success', 'Fichier téléchargé', R.done); }
+          rendre();
+        }, 900);
+      }
+      root.addEventListener('click', function (ev) {
+        var b = ev.target.closest && ev.target.closest('[data-re-act]');
+        if (!b) return;
+        var a = b.dataset.reAct;
+        if (a === 'pdf' || a === 'xlsx') telecharger(a);
+        else if (a === 'ecarts') { var g = slotEtat.querySelector('[data-rap-goto="ecarts"]'); if (g) g.click(); }
+      });
+      document.addEventListener('click', function (ev) {
+        var b = ev.target.closest && ev.target.closest('[data-re-bench]');
+        if (!b) return;
+        R = { bal: b.dataset.reBench, busy: null, done: null, err: null };
+        var s = document.querySelector('[data-re-rig]'); if (s) s.value = '';
+        rendre();
+      });
+      /* Le contrôle : les montants de l’export sont ceux de l’équation de l’écran (une seule valeur par montant), et l’équation se tient. */
+      function lireEcran() {
+        var v = slotEtat.querySelectorAll('.rap-eq .v');
+        function n(x) { return x ? +String(x.textContent).replace(/[^0-9]/g, '') : NaN; }
+        return { releve: n(v[0]), credit: n(v[1]), debit: n(v[2]), theo: n(v[3]), balance: n(v[4]), ecart: n(v[5]) };
+      }
+      function verifier() {
+        var b = [], e = lireEcran(), c = calc(), sauve = R.bal;
+        if (e.releve !== C.releve) b.push('solde du relevé ≠ celui de l’écran');
+        if (e.credit !== C.credit) b.push('crédits non rapprochés ≠ ceux de l’écran');
+        if (e.debit !== C.debit) b.push('débits non rapprochés ≠ ceux de l’écran');
+        if (e.theo !== C.releve - C.credit + C.debit) b.push('solde théorique de l’écran ≠ relevé − crédits + débits');
+        if (e.balance !== C.balance) b.push('solde de la balance ≠ celui de l’écran');
+        if (C.releve !== c.theo + C.credit - C.debit) b.push('solde comptable + rapprochements ≠ solde du relevé');
+        if (c.ecart !== e.ecart) b.push('écart ≠ celui de l’écran');
+        R.bal = 'validee'; if (nomFichier('pdf').indexOf('provisoire') >= 0) b.push('une balance validée ne doit pas porter -provisoire');
+        R.bal = 'brouillon'; if (nomFichier('pdf').indexOf('-provisoire.pdf') < 0) b.push('une balance en brouillon doit porter -provisoire');
+        R.bal = 'sans'; if (calc().ecart !== null || calc().balance !== null) b.push('sans balance, le solde comptable et l’écart doivent rester vides');
+        if (!provisoire()) b.push('sans balance, l’état est provisoire');
+        R.bal = sauve;
+        return b;
+      }
+      window.__lot7p4e = { etat: function () { return R; }, calc: calc, verifier: verifier, nomFichier: nomFichier, rejouer: function (x) { R = Object.assign({ bal: 'brouillon', busy: null, done: null, err: null }, x || {}); rendre(); } };
       rendre();
     })();
   })();
