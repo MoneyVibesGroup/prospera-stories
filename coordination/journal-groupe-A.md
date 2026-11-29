@@ -892,8 +892,11 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   finances 2023 seule ; (6) palier de la zone franche en hypothèse (10 ans retenu, source secondaire) ; (7) case H de la liasse
   vide en zone franche ; (8) aucune trace d'une relecture (le bouton n'écrit rien), si une trace est voulue. Détail dans
   `frontend-stories/FE-116.md`.
-- ⏳ À A, lot séparé (décision de l'utilisateur, 28/11, FE-116 question 2) : aligner dans le prototype les acomptes de FE-112
-  (612 500 F) et l'ancien onglet FE-051 (1 402 650 F) sur l'impôt du Bilan (160 000 F).
+- ✅ À A, lot séparé (décision de l'utilisateur, 28/11, FE-116 question 2) : aligner dans le prototype les acomptes de FE-112
+  (612 500 F) et l'ancien onglet FE-051 (1 402 650 F) sur l'impôt du Bilan (160 000 F). FAIT le 29/11 : les acomptes de FE-112 sont calculés
+  (quart de l'impôt 2025 du Bilan, 160 000 F, arrondi au millier = 40 000 F ; 4 échéances du paquet) au lieu de 612 500 F ; FE-116 garde ses
+  58 000 F (acomptes de 2025, sur l'impôt 2024 de 234 000 F) : deux exercices, une règle. Les onglets de FE-051 (Résultat fiscal, Liquidation,
+  Provisions) portent un bandeau : « Dossier importé de Sage (exemple), exercice 2024 », distinct de Kossi ; leurs 1 402 650 F ne sont plus ceux de Kossi.
 - → C (29/11, FE-117, `prospera-balance-service` routes `fiscal/deficits`, `resultat-fiscal`, `liquidation`, et paquet fiscal
   Togo) — **ouverte ; le point 1 est à trancher AVANT le code de FE-117** (maquette validée le 29/11 ; les points 1 à 8 de
   FE-116 ne sont pas répétés) : (1) **le bornage n'est jamais retenu à la clôture** : c'est un paramètre de lecture non
@@ -918,7 +921,7 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   (maquette validée le 29/11) : (1) ranger la pièce exportée au dossier de révision : aucune route ni écran ne la reçoit
   (classement d'archives FE-151 bloqué) — l'écran le dit « pas encore disponible » ; (2) le moteur d'export ne lit ni le logo
   ni la couleur du cabinet (comme pour FE-038). Détail dans `frontend-stories/FE-077.md`.
-- ⏳ À A, avec l'alignement des impôts de FE-116 (lot séparé) : rendre cohérent l'écran de rapprochement de démo (FE-049) —
+- ✅ (fait le 29/11 : 4 crédits = 12 000 000, 3 débits = 4 500 000, « Reste à pointer » 7, « Restent en écart » et « au total » 13 ; équation et dates inchangées ; `window.__lot7corr.verifier()` vide) À A, avec l'alignement des impôts de FE-116 (lot séparé) : rendre cohérent l'écran de rapprochement de démo (FE-049) —
   l'équation donne 12 000 000 de crédits et 4 500 000 de débits non rapprochés, « Les écarts de mars » n'en chiffre que
   5 200 000 et 1 355 000, « Reste à pointer » dit 7 lignes — et noter que la démo du rapprochement est en 2026, la liasse en 2025.
 ## Questions à l'utilisateur ou au PO
