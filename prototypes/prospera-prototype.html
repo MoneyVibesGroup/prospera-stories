@@ -8836,7 +8836,7 @@
                         <div class="imp-tile bal-ok"><div class="k">Pointés d'office</div><div class="v">71</div><div class="u">montant exact, sens cohérent, date dans la tolérance</div></div>
                         <div class="imp-tile"><div class="k">À trancher</div><div class="v">6</div><div class="u">proposés — sans effet tant que vous n'avez pas confirmé</div></div>
                         <div class="imp-tile"><div class="k">Preuves élevées</div><div class="v">71</div><div class="u">lignes de cahier passées en «&nbsp;fichier&nbsp;»</div></div>
-                        <div class="imp-tile dep-attn"><div class="k">Restent en écart</div><div class="v">11</div><div class="u"><button class="linklike" type="button" data-rap-goto="ecarts">les examiner</button></div></div>
+                        <div class="imp-tile dep-attn"><div class="k">Restent en écart</div><div class="v">13</div><div class="u"><button class="linklike" type="button" data-rap-goto="ecarts">les examiner</button></div></div>
                       </div>
 
                       <div class="prof-note info">
@@ -8944,7 +8944,7 @@
                     <div class="rap-slot" data-rap-slot="ecarts" hidden>
                       <div class="rap-sect">
                         <h4>Les écarts de mars 2026</h4>
-                        <span class="c">11 au total — c'est ici que se trouve la valeur du contrôle.</span>
+                        <span class="c">13 au total — c'est ici que se trouve la valeur du contrôle.</span>
                       </div>
 
                       <!-- ⚠ LES DEUX CÔTÉS N'ONT PAS LA MÊME PORTÉE, et le taire ferait
@@ -8958,15 +8958,15 @@
 
                       <div class="rap-ecs">
                         <div class="rap-ec grave">
-                          <span class="n">3</span>
+                          <span class="n">4</span>
                           <span class="t">Encaissements non déclarés</span>
-                          <span class="m">5 200 000 F CFA</span>
+                          <span class="m">12 000 000 F CFA</span>
                           <span class="why">De l'argent est <b>entré en banque</b> sans recette au cahier. C'est un <b>produit potentiellement non déclaré</b> — TVA et impôt sur les sociétés en dépendent. Le plus lourd des quatre.</span>
                         </div>
                         <div class="rap-ec attn">
-                          <span class="n">2</span>
+                          <span class="n">3</span>
                           <span class="t">Décaissements non déclarés</span>
-                          <span class="m">1 355 000 F CFA</span>
+                          <span class="m">4 500 000 F CFA</span>
                           <span class="why">De l'argent est <b>sorti</b> sans dépense au cahier&nbsp;: frais bancaires, prélèvements. <b>Charge oubliée</b> — l'impôt est payé en trop.</span>
                         </div>
                         <div class="rap-ec">
@@ -8989,12 +8989,32 @@
                         <table class="imp-table">
                           <thead><tr><th>Date</th><th>Origine</th><th>Libellé</th><th class="num">Montant</th><th>Décision</th></tr></thead>
                           <tbody>
-                            <tr>
+                            <tr data-rap-ecart="credit">
                               <td class="cpt">07/03</td><td>Relevé</td><td>VERSEMENT ESPECES GUICHET</td><td class="num">3 500 000</td>
                               <td><div class="rap-qual"><button class="btn btn-ghost btn-sm" type="button" data-rap-goto="qualifier">Justifier</button><button class="btn btn-ghost btn-sm" type="button">À corriger</button></div></td>
                             </tr>
-                            <tr>
+                            <tr data-rap-ecart="debit">
                               <td class="cpt">09/03</td><td>Relevé</td><td>FRAIS TENUE DE COMPTE MARS</td><td class="num">15 000</td>
+                              <td><div class="rap-qual"><button class="btn btn-ghost btn-sm" type="button" data-rap-goto="qualifier">Justifier</button><button class="btn btn-ghost btn-sm" type="button">À corriger</button></div></td>
+                            </tr>
+                            <tr data-rap-ecart="credit">
+                              <td class="cpt">14/03</td><td>Relevé</td><td>VIR RECU CLIENT LOME NORD</td><td class="num">4 000 000</td>
+                              <td><div class="rap-qual"><button class="btn btn-ghost btn-sm" type="button" data-rap-goto="qualifier">Justifier</button><button class="btn btn-ghost btn-sm" type="button">À corriger</button></div></td>
+                            </tr>
+                            <tr data-rap-ecart="debit">
+                              <td class="cpt">16/03</td><td>Relevé</td><td>PRLV ECHEANCE PRET BOA MARS</td><td class="num">3 600 000</td>
+                              <td><div class="rap-qual"><button class="btn btn-ghost btn-sm" type="button" data-rap-goto="qualifier">Justifier</button><button class="btn btn-ghost btn-sm" type="button">À corriger</button></div></td>
+                            </tr>
+                            <tr data-rap-ecart="credit">
+                              <td class="cpt">20/03</td><td>Relevé</td><td>VERSEMENT ESPECES GUICHET</td><td class="num">2 800 000</td>
+                              <td><div class="rap-qual"><button class="btn btn-ghost btn-sm" type="button" data-rap-goto="qualifier">Justifier</button><button class="btn btn-ghost btn-sm" type="button">À corriger</button></div></td>
+                            </tr>
+                            <tr data-rap-ecart="debit">
+                              <td class="cpt">25/03</td><td>Relevé</td><td>PRLV TAXES ET COTISATIONS</td><td class="num">885 000</td>
+                              <td><div class="rap-qual"><button class="btn btn-ghost btn-sm" type="button" data-rap-goto="qualifier">Justifier</button><button class="btn btn-ghost btn-sm" type="button">À corriger</button></div></td>
+                            </tr>
+                            <tr data-rap-ecart="credit">
+                              <td class="cpt">27/03</td><td>Relevé</td><td>VIR RECU SOCIETE TOGO FRET</td><td class="num">1 700 000</td>
                               <td><div class="rap-qual"><button class="btn btn-ghost btn-sm" type="button" data-rap-goto="qualifier">Justifier</button><button class="btn btn-ghost btn-sm" type="button">À corriger</button></div></td>
                             </tr>
                             <tr>
@@ -9070,7 +9090,7 @@
                         <div class="dp-gap" style="margin-top:0.5rem"><span class="dp-pill">écart</span><span><b>La fiche FE-077 était périmée</b> (« aucune route d'export », <code>blocked</code>) : corrigée. Le choix A (côté client) ou B (serveur) est tranché : <b>B</b>, livré par STORY-1020.</span></div>
                         <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Ranger la pièce au dossier de révision</b> : aucune route ni aucun écran ne reçoit la pièce (pas de dossier de révision dans le produit ; le classement d'archives, FE-151, est bloqué). L'étape suivante proposée est donc de décider des écarts ouverts. <b>Porteur : C</b> (<code>balance-service</code>, ou le module d'archivage s'il vient) ; question n° 3.</span></div>
                         <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Le logo et la couleur du cabinet</b> : le moteur d'export de <code>balance-service</code> ne les lit pas (même limite que FE-038). L'écran ne promet pas un document à l'en-tête du cabinet. <b>Porteur : C</b>, si le cabinet le veut.</span></div>
-                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Les chiffres de l'écran de rapprochement ne se recoupent pas partout</b> : l'équation donne 12 000 000 de crédits et 4 500 000 de débits non rapprochés, alors que « Les écarts de mars » ne chiffre que 5 200 000 et 1 355 000 côté relevé, et que « Reste à pointer » dit 7 lignes. C'est la démonstration de FE-049, pas l'export : l'export reprend l'équation telle quelle. <b>Porteur : A</b> ; question n° 1.</span></div>
+                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Les chiffres de l'écran de rapprochement se recoupent désormais (correction du 29/11).</b> Les lignes de relevé non rapprochées de « Les écarts de mars » sont 4 crédits pour 12 000 000 F et 3 débits pour 4 500 000 F, soit les 7 lignes de « Reste à pointer » et les deux montants de l'équation, que l'export reprend telle quelle. Les dates restent en 2026.</span></div>
                         <div class="dp-rig"><b>Banc d'essai (FE-077).</b>
                           <button class="btn btn-ghost btn-sm" type="button" data-re-bench="brouillon">Balance en brouillon (comme à l'écran)</button>
                           <button class="btn btn-ghost btn-sm" type="button" data-re-bench="validee">Balance validée</button>
@@ -9093,7 +9113,7 @@
                            bons — et c'est sur cette phrase-là que le cabinet signe. -->
                       <div class="prof-note info">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-                        <span><b>Un écart nul ne prouve pas que la comptabilité est juste.</b> Il dit que le relevé et la balance se rejoignent <b>après</b> avoir mis de côté 11 écarts. Ce sont eux le contrôle&nbsp;: <button class="linklike" type="button" data-rap-goto="ecarts">3 encaissements non déclarés restent ouverts</button>.</span>
+                        <span><b>Un écart nul ne prouve pas que la comptabilité est juste.</b> Il dit que le relevé et la balance se rejoignent <b>après</b> avoir mis de côté 13 écarts. Ce sont eux le contrôle&nbsp;: <button class="linklike" type="button" data-rap-goto="ecarts">4 encaissements non déclarés restent ouverts</button>.</span>
                       </div>
 
                       <!-- Le cas qui rend un état de rapprochement bancaire INUTILISABLE
@@ -9395,6 +9415,13 @@
                            code 20 y est FUSIONNE en une case, origine `MIXTE`. Un seul
                            tableau ferait perdre soit la tracabilite, soit la case. -->
                     <div class="fis-slot" data-fis-panel="resultat">
+
+                      <div class="prof-note info" data-dossier-sage>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                        <div>
+                          <b>Dossier montré ici&nbsp;: «&nbsp;Dossier importé de Sage (exemple)&nbsp;», exercice 2024.</b> Ce n'est pas Ets Kossi Distribution&nbsp;: l'impôt 2025 de Kossi (160&nbsp;000&nbsp;F, minimum forfaitaire) se lit dans l'onglet «&nbsp;Impôt à payer&nbsp;». Un même dossier n'a jamais deux impôts&nbsp;; ici, le dossier d'exemple a le sien.
+                        </div>
+                      </div>
 
                       <div class="fis-sect">
                         <h4>Du résultat comptable au résultat fiscal</h4>
@@ -9907,6 +9934,13 @@
 
                     <!-- ══════════════════ SECTION : LIQUIDATION ══════════════════ -->
                     <div class="fis-slot" data-fis-panel="liquidation">
+
+                      <div class="prof-note info" data-dossier-sage>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                        <div>
+                          <b>Dossier montré ici&nbsp;: «&nbsp;Dossier importé de Sage (exemple)&nbsp;», exercice 2024.</b> Ce n'est pas Ets Kossi Distribution&nbsp;: l'impôt 2025 de Kossi (160&nbsp;000&nbsp;F, minimum forfaitaire) se lit dans l'onglet «&nbsp;Impôt à payer&nbsp;». Un même dossier n'a jamais deux impôts&nbsp;; ici, le dossier d'exemple a le sien.
+                        </div>
+                      </div>
 
                       <div class="fis-sect">
                         <h4>Liquidation de l'impôt sur les sociétés</h4>
@@ -10650,7 +10684,7 @@
                         <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Le palier de la zone franche est une hypothèse.</b> « De 10 à 15 ans selon le secteur » : le paquet retient 10 ans et 0 % puis 15 %, source secondaire, paramétrable. L’écran lit <code>palierIs</code> ; ce qu’il montre vaut ce que vaut le paquet. La déclaration du régime sur un dossier est FE-118. <b>Porteur : C</b> (paquet).</span></div>
                         <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>La case H de la liasse reste vide en zone franche</b> (<code>POSTES_LIASSE_REGIME_DEROGATOIRE_NON_TRANSCRITS</code>) : l’impôt est calculé, case G, mais pas reporté en H. L’écran le dit. <b>Porteur : C</b>. Non bloquant.</span></div>
                         <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Le bouton « Tout est juste » n’écrit rien.</b> Aucune route ne garde une relecture (« relu par … le … ») : le bouton ne fait que mener à la déclaration (onglet Obligations, FE-112). L’écran ne dit donc jamais « validé » ni « liquidé ». <b>Porteur : C</b>, si une trace de relecture est voulue.</span></div>
-                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Dans le prototype, deux anciens écrans publient d’autres chiffres.</b> Les onglets « Liquidation de l’impôt » et « Taxe professionnelle unique » (FE-051, août) montrent encore un impôt de 1 402 650 F sur un dossier générique ; et FE-112 (Obligations) affiche des acomptes de 612 500 F alors que l’impôt 2025 du Bilan est de 160 000 F. Cette maquette suit le Bilan (le voisin validé) et ne touche pas ces deux écrans. <b>Porteur : A</b>, sur décision de l’utilisateur.</span></div>
+                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Les deux anciens écrans ont été réalignés le 29/11 (décision de l’utilisateur).</b> FE-112 (Obligations) calcule maintenant ses acomptes 2026 comme le quart de l’impôt 2025 du Bilan (160 000 F), soit 40 000 F chacun, au lieu d’un montant écrit à la main ; FE-116 propose les acomptes de 2025 sur l’impôt 2024 (58 000 F) : deux exercices, une seule règle. Les onglets « Liquidation de l’impôt » et « Provisions à la balance » (FE-051) disent désormais qu’ils montrent un autre dossier, « Dossier importé de Sage (exemple) », exercice 2024 : son impôt de 1 402 650 F n’est plus celui d’Ets Kossi Distribution.</span></div>
                       </div>
                     </div>
 
@@ -10716,6 +10750,13 @@
                     </div>
 
                     <div class="fis-slot" data-fis-panel="provisions" hidden>
+
+                      <div class="prof-note info" data-dossier-sage>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                        <div>
+                          <b>Dossier montré ici&nbsp;: «&nbsp;Dossier importé de Sage (exemple)&nbsp;», exercice 2024.</b> Ce n'est pas Ets Kossi Distribution&nbsp;: l'impôt 2025 de Kossi (160&nbsp;000&nbsp;F, minimum forfaitaire) se lit dans l'onglet «&nbsp;Impôt à payer&nbsp;». Un même dossier n'a jamais deux impôts&nbsp;; ici, le dossier d'exemple a le sien.
+                        </div>
+                      </div>
 
                       <div class="fis-sect">
                         <h4>Porter l'impôt en balance</h4>
@@ -26173,7 +26214,7 @@
        les codes de refus ne s'affichent jamais : l'écran dit une phrase et propose le geste suivant.
        Dossier : Ets Kossi Distribution, exercice 2025, date du jour 22/07/2026 (comme l'onglet Dépôt). Seules les dates
        de la DSF (30/04) et des acomptes (31/01, 31/05, 31/07, 31/10) sont celles du paquet (STORY-316) ; les autres dates
-       et tous les montants sont illustratifs. */
+       et les montants hors acomptes sont illustratifs. Les acomptes (correction du 29/11) sont calculés : quart de l'impôt 2025 du Bilan. */
     (function () {
       var root = document.querySelector('[data-ob-root]'), ap = document.querySelector('[data-ob-ap]');
       if (!root || !ap) return;
@@ -26215,6 +26256,24 @@
       function idx(st) { return CYC.indexOf(st); }
       function suivant(st) { var i = idx(st); return i < CYC.length - 1 ? CYC[i + 1] : null; }
 
+      /* ── l'acompte : jamais tapé à la main (correction du 29/11) ──
+         Règle du paquet fiscal togo@2026 (Art. 114-116 CGI ; FE-116 la lit de la même façon) : quatre acomptes aux échéances
+         31/01, 31/05, 31/07 et 31/10, chacun égal au quart de l'impôt de l'année précédente, arrondi au millier inférieur.
+         Les acomptes de 2026 ont donc pour base l'impôt 2025 du Bilan (poste RS, 160 000 F pour Kossi) : 40 000 F chacun.
+         (FE-116 propose, lui, les acomptes de 2025 sur l'impôt 2024 : 58 000 F. Deux exercices, deux bases, une seule règle.) */
+      var ECH_AC = ['31-01', '31-05', '31-07', '31-10'];
+      function impotBilan() {
+        var bil = document.querySelector('.page[data-page="bilan"]'), rows = bil ? bil.querySelectorAll('tr') : [], i, c, n;
+        for (i = 0; i < rows.length; i++) {
+          c = rows[i].querySelector('td.crs-ref');
+          if (c && (c.firstChild ? c.firstChild.textContent : '').trim() === 'RS') { n = rows[i].querySelectorAll('td.crs-n'); return n.length ? Math.abs(parseInt(String(n[0].textContent).replace(/\D/g, ''), 10) || 0) : 0; }
+        }
+        return 0;
+      }
+      var IMPOT_N1 = impotBilan(), ACOMPTE = Math.floor(IMPOT_N1 / ECH_AC.length / 1000) * 1000;
+      var POURQUOI_AC = 'Chaque acompte de 2026 vaut le quart de l’impôt 2025 du Bilan (' + String(IMPOT_N1).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' F), arrondi au millier.';
+      window.__lot7p3acompte = { impotN1: IMPOT_N1, acompte: ACOMPTE, echeances: ECH_AC.length };
+
       /* ── le jeu d'essai : onze obligations de l'exercice ── */
       function ano(code, grav, expl, action, bloque, levable) { return { code: code, gravite: grav, etat: 'OUVERTE', explication: expl, action: action, bloque: bloque, levable: levable, levee: null }; }
       function jeu() {
@@ -26227,20 +26286,20 @@
           { id: 'tvaj', court: 'TVA juin 2026', lib: 'TVA de juin 2026', ech: '2026-07-15', st: 'A_VALIDER', active: true, red: 'L’entreprise', pourquoi: 'Le dossier est assujetti à la TVA : une déclaration par mois.', canal: 'téléservice de l’administration',
             montants: { calcule: 1482000, origine: 'MOTEUR', declare: null, paye: null }, visa: null, coh: 'TVA',
             anomalies: [ano('BASE_PROVISOIRE', 'BLOQUANTE', 'Les montants reposent sur une balance encore en brouillon (version 3).', 'Validez la balance de l’exercice, ou levez ce point en motivant de poursuivre sur une balance provisoire.', ['VALIDEE'], true)], blocage: null },
-          { id: 'ac3', court: 'Acompte d’impôt n° 3', lib: 'Acompte d’impôt sur les sociétés n° 3', ech: '2026-07-31', st: 'A_PREPARER', active: true, red: 'L’entreprise', pourquoi: 'Une société au réel verse quatre acomptes : 31/01, 31/05, 31/07 et 31/10.', canal: 'téléservice de l’administration',
-            montants: { calcule: 612500, origine: 'MOTEUR', declare: null, paye: null }, visa: null, coh: 'IS_ACOMPTE', anomalies: [], blocage: null },
+          { id: 'ac3', court: 'Acompte d’impôt n° 3', lib: 'Acompte d’impôt sur les sociétés n° 3', ech: '2026-07-31', st: 'A_PREPARER', active: true, red: 'L’entreprise', pourquoi: 'Une société au réel verse quatre acomptes : 31/01, 31/05, 31/07 et 31/10. ' + POURQUOI_AC, canal: 'téléservice de l’administration',
+            montants: { calcule: ACOMPTE, origine: 'MOTEUR', declare: null, paye: null }, visa: null, coh: 'IS_ACOMPTE', anomalies: [], blocage: null },
           { id: 'tvajl', court: 'TVA juillet 2026', lib: 'TVA de juillet 2026', ech: '2026-08-15', st: 'A_PREPARER', active: true, red: 'L’entreprise', pourquoi: 'Le dossier est assujetti à la TVA : une déclaration par mois.', canal: 'téléservice de l’administration',
             montants: { calcule: null, origine: null, declare: null, paye: null }, visa: null, coh: 'TVA', anomalies: [], blocage: null },
-          { id: 'ac4', court: 'Acompte d’impôt n° 4', lib: 'Acompte d’impôt sur les sociétés n° 4', ech: '2026-10-31', st: 'A_PREPARER', active: true, red: 'L’entreprise', pourquoi: 'Une société au réel verse quatre acomptes : 31/01, 31/05, 31/07 et 31/10.', canal: 'téléservice de l’administration',
-            montants: { calcule: 612500, origine: 'MOTEUR', declare: null, paye: null }, visa: null, coh: 'IS_ACOMPTE', anomalies: [], blocage: null },
+          { id: 'ac4', court: 'Acompte d’impôt n° 4', lib: 'Acompte d’impôt sur les sociétés n° 4', ech: '2026-10-31', st: 'A_PREPARER', active: true, red: 'L’entreprise', pourquoi: 'Une société au réel verse quatre acomptes : 31/01, 31/05, 31/07 et 31/10. ' + POURQUOI_AC, canal: 'téléservice de l’administration',
+            montants: { calcule: ACOMPTE, origine: 'MOTEUR', declare: null, paye: null }, visa: null, coh: 'IS_ACOMPTE', anomalies: [], blocage: null },
           { id: 'cnss', court: 'Cotisations CNSS de juin', lib: 'Cotisations CNSS de juin 2026', ech: null, motifNonDatee: 'Le paquet fiscal ne publie pas encore cette date.', st: 'A_PREPARER', active: true, red: 'L’entreprise', pourquoi: 'Le dossier emploie du personnel déclaré à la CNSS.', canal: 'portail de la CNSS',
             montants: { calcule: null, origine: null, declare: null, paye: null }, aSaisir: true, visa: null, anomalies: [], blocage: null },
           { id: 'rsh', court: 'Retenue sur salaires', lib: 'Retenue sur salaires de juillet 2026', ech: '2026-07-15', st: 'A_PREPARER', active: false, red: 'L’entreprise', pourquoi: 'Une retenue est due quand le dossier verse des salaires.', canal: 'téléservice de l’administration', montants: null, visa: null, anomalies: [], blocage: null,
             desactivation: { motif: 'Le client n’emploie aucun salarié : la taxe ne s’applique pas.', par: 'Awa Diallo', le: '18/06/2026' } },
-          { id: 'ac1', court: 'Acompte d’impôt n° 1', lib: 'Acompte d’impôt sur les sociétés n° 1', ech: '2026-01-31', st: 'CLOTUREE', active: true, red: 'L’entreprise', pourquoi: 'Une société au réel verse quatre acomptes.', canal: 'téléservice de l’administration',
-            montants: { calcule: 612500, origine: 'MOTEUR', declare: 612500, paye: 612500 }, visa: { nom: 'Awa Diallo', le: '28/01/2026' }, anomalies: [], blocage: null },
-          { id: 'ac2', court: 'Acompte d’impôt n° 2', lib: 'Acompte d’impôt sur les sociétés n° 2', ech: '2026-05-31', st: 'CLOTUREE', active: true, red: 'L’entreprise', pourquoi: 'Une société au réel verse quatre acomptes.', canal: 'téléservice de l’administration',
-            montants: { calcule: 612500, origine: 'MOTEUR', declare: 612500, paye: 612500 }, visa: { nom: 'Awa Diallo', le: '27/05/2026' }, anomalies: [], blocage: null },
+          { id: 'ac1', court: 'Acompte d’impôt n° 1', lib: 'Acompte d’impôt sur les sociétés n° 1', ech: '2026-01-31', st: 'CLOTUREE', active: true, red: 'L’entreprise', pourquoi: 'Une société au réel verse quatre acomptes. ' + POURQUOI_AC, canal: 'téléservice de l’administration',
+            montants: { calcule: ACOMPTE, origine: 'MOTEUR', declare: ACOMPTE, paye: ACOMPTE }, visa: { nom: 'Awa Diallo', le: '28/01/2026' }, anomalies: [], blocage: null },
+          { id: 'ac2', court: 'Acompte d’impôt n° 2', lib: 'Acompte d’impôt sur les sociétés n° 2', ech: '2026-05-31', st: 'CLOTUREE', active: true, red: 'L’entreprise', pourquoi: 'Une société au réel verse quatre acomptes. ' + POURQUOI_AC, canal: 'téléservice de l’administration',
+            montants: { calcule: ACOMPTE, origine: 'MOTEUR', declare: ACOMPTE, paye: ACOMPTE }, visa: { nom: 'Awa Diallo', le: '27/05/2026' }, anomalies: [], blocage: null },
           { id: 'tvam', court: 'TVA mai 2026', lib: 'TVA de mai 2026', ech: '2026-06-15', st: 'CLOTUREE', active: true, red: 'L’entreprise', pourquoi: 'Le dossier est assujetti à la TVA : une déclaration par mois.', canal: 'téléservice de l’administration',
             montants: { calcule: 1395000, origine: 'MOTEUR', declare: 1395000, paye: 1395000 }, visa: { nom: 'Awa Diallo', le: '12/06/2026' }, anomalies: [], blocage: null }
         ];
@@ -30098,6 +30157,69 @@
       }
       window.__lot7p4e = { etat: function () { return R; }, calc: calc, verifier: verifier, nomFichier: nomFichier, rejouer: function (x) { R = Object.assign({ bal: 'brouillon', busy: null, done: null, err: null }, x || {}); rendre(); } };
       rendre();
+    })();
+
+    /* ═══ Corrections du prototype cabinet · 29/11 · contrôle de cohérence ═══
+       Trois choses décidées par l'utilisateur, une seule fonction qui les relit : window.__lot7corr.verifier() rend [] si tout tient.
+       ① L'impôt d'Ets Kossi Distribution 2025 est celui du Bilan (poste RS, 160 000 F) ; les acomptes de FE-112 en dérivent (un quart,
+         arrondi au millier : 40 000 F) et FE-116 garde les siens (exercice 2025, sur l'impôt 2024 : 58 000 F).
+       ② Les onglets de FE-051 qui montrent 1 402 650 F le disent : c'est un autre dossier (« importé de Sage », exercice 2024).
+       ③ FE-049 : les lignes de relevé non rapprochées font les montants de l'équation (12 000 000 en crédit, 4 500 000 en débit). */
+    (function () {
+      function n(t) { var d = String(t == null ? '' : t).replace(/\D/g, ''); return d ? parseInt(d, 10) : null; }
+      function verifier() {
+        var b = [], i, x, rows, s, A = window.__lot7p3acompte, L = window.__lot7p4b, O = window.__lot7p3 ? window.__lot7p3() : null;
+        /* ① l'impôt de Kossi et les acomptes */
+        var bil = document.querySelector('.page[data-page="bilan"]'), rs2025 = null, rs2024 = null, tr = bil ? bil.querySelectorAll('tr') : [];
+        for (i = 0; i < tr.length; i++) { var c = tr[i].querySelector('td.crs-ref'); if (c && (c.firstChild ? c.firstChild.textContent : '').trim() === 'RS') { var q = tr[i].querySelectorAll('td.crs-n'); rs2025 = n(q[0].textContent); rs2024 = n(q[1].textContent); break; } }
+        if (rs2025 !== 160000) b.push('l’impôt 2025 du Bilan (RS) n’est pas 160 000 F : ' + rs2025);
+        if (!A) b.push('FE-112 ne publie pas ses acomptes'); else {
+          if (A.impotN1 !== rs2025) b.push('base des acomptes de FE-112 ≠ impôt 2025 du Bilan');
+          if (L && L.ref && L.ref.acomptes && A.echeances !== L.ref.acomptes.echeances.length) b.push('nombre d’échéances de FE-112 ≠ celui du paquet fiscal');
+          if (A.acompte !== Math.floor(rs2025 / A.echeances / 1000) * 1000) b.push('acompte de FE-112 ≠ quart de l’impôt 2025 arrondi au millier');
+          if (A.acompte * A.echeances > rs2025) b.push('les quatre acomptes dépassent l’impôt 2025');
+        }
+        if (!O) b.push('FE-112 ne publie pas ses obligations'); else {
+          var ids = ['ac1', 'ac2', 'ac3', 'ac4'], vus = 0;
+          O.rows.forEach(function (r) { if (ids.indexOf(r.id) >= 0) { vus++; if (!A || r.montants.calcule !== A.acompte) b.push(r.id + ' : calculé ≠ acompte de la règle'); if (r.montants.declare != null && r.montants.declare !== A.acompte) b.push(r.id + ' : déclaré ≠ acompte'); if (r.montants.paye != null && r.montants.paye !== A.acompte) b.push(r.id + ' : payé ≠ acompte'); } });
+          if (vus !== 4) b.push('FE-112 doit porter ses quatre acomptes');
+        }
+        if (L && L.calc) { var cc = L.calc(); if (cc && cc.kind === 'REEL' && cc.c && cc.c.nom === 'Ets Kossi Distribution') { if (cc.du !== 160000) b.push('FE-116 : impôt dû de Kossi ≠ 160 000 F'); if (cc.theo !== Math.floor(rs2024 / 4 / 1000) * 1000) b.push('FE-116 : acompte proposé ≠ quart de l’impôt 2024'); } }
+        var cl = document.body.cloneNode(true); cl.querySelectorAll('script,style').forEach(function (e) { e.remove(); });
+        if (/612\D{0,2}500/.test(cl.textContent || '')) b.push('un acompte de 612 500 F traîne encore dans la page');
+        /* ② FE-051 : le dossier est nommé là où 1 402 650 F s’affiche */
+        ['resultat', 'liquidation', 'provisions'].forEach(function (k) {
+          var p = document.querySelector('[data-fis-panel="' + k + '"]');
+          if (!p) b.push('onglet ' + k + ' introuvable');
+          else if (!p.querySelector('[data-dossier-sage]')) b.push('onglet ' + k + ' : le dossier montré n’est pas nommé');
+        });
+        var liq = document.querySelector('[data-fis-panel="liquidation"]');
+        if (liq && (liq.textContent.indexOf('160') >= 0 && /Ets Kossi/.test((liq.querySelector('[data-dossier-sage]') || {}).textContent || '') === false)) b.push('l’onglet Liquidation ne distingue pas Kossi du dossier Sage');
+        /* ③ FE-049 : les lignes non rapprochées font l’équation */
+        var slot = document.querySelector('[data-rap-slot="etat"]'), eq = slot ? slot.querySelectorAll('.rap-eq-row .v') : [];
+        var releve = n(eq[0] && eq[0].textContent), cr = n(eq[1] && eq[1].textContent), de = n(eq[2] && eq[2].textContent), th = n(eq[3] && eq[3].textContent);
+        if (releve !== 130000000 || cr !== 12000000 || de !== 4500000 || th !== 122500000) b.push('l’équation de FE-049/FE-077 a bougé : ' + [releve, cr, de, th].join(' / '));
+        if (releve - cr + de !== th) b.push('l’équation de FE-049 ne tombe pas juste');
+        var sc = 0, sd = 0, nc = 0, nd = 0;
+        document.querySelectorAll('[data-rap-slot="ecarts"] tr[data-rap-ecart]').forEach(function (r) { var m = n(r.querySelector('td.num').textContent); if (r.getAttribute('data-rap-ecart') === 'credit') { sc += m; nc++; } else { sd += m; nd++; } });
+        if (sc !== cr) b.push('crédits non rapprochés listés (' + sc + ') ≠ équation (' + cr + ')');
+        if (sd !== de) b.push('débits non rapprochés listés (' + sd + ') ≠ équation (' + de + ')');
+        var cats = document.querySelectorAll('[data-rap-slot="ecarts"] .rap-ec'), enc = null, dec = null;
+        cats.forEach(function (e) { var t = (e.querySelector('.t') || {}).textContent || ''; if (t === 'Encaissements non déclarés') enc = e; if (t === 'Décaissements non déclarés') dec = e; });
+        if (!enc || !dec) b.push('cartes des écarts du relevé introuvables'); else {
+          if (n(enc.querySelector('.m').textContent) !== cr || n(enc.querySelector('.n').textContent) !== nc) b.push('carte « Encaissements non déclarés » ≠ lignes listées');
+          if (n(dec.querySelector('.m').textContent) !== de || n(dec.querySelector('.n').textContent) !== nd) b.push('carte « Décaissements non déclarés » ≠ lignes listées');
+        }
+        var tot = 0; cats.forEach(function (e) { tot += n(e.querySelector('.n').textContent) || 0; });
+        var tuileEcart = null; document.querySelectorAll('[data-rap-slot] .imp-tile').forEach(function (t) { if (/Restent en écart/.test(t.textContent)) tuileEcart = n(t.querySelector('.v').textContent); });
+        if (tuileEcart !== tot) b.push('« Restent en écart » (' + tuileEcart + ') ≠ total des quatre cartes (' + tot + ')');
+        var entete = document.querySelector('[data-rap-slot="ecarts"] .rap-sect .c'); if (!entete || n(entete.textContent) !== tot) b.push('l’en-tête des écarts ne dit pas ' + tot);
+        var reste = null; document.querySelectorAll('[data-rap-slot="etat"] .imp-tile').forEach(function (t) { if (/Reste à pointer/.test(t.textContent)) reste = n(t.querySelector('.v').textContent); });
+        if (reste !== nc + nd) b.push('« Reste à pointer » (' + reste + ') ≠ lignes non rapprochées (' + (nc + nd) + ')');
+        if (window.__lot7p4e && window.__lot7p4e.calc) { /* l’export ne doit pas avoir bougé */ var ex = window.__lot7p4e.calc(); if (ex.theo !== th) b.push('l’export FE-077 ≠ équation'); }
+        return b;
+      }
+      window.__lot7corr = { verifier: verifier };
     })();
   })();
 </script>
