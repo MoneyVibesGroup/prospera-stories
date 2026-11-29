@@ -4976,6 +4976,153 @@
     [data-fxe-root] .fxe-tbl .n { width: 5rem; }
     [data-fxe-root] .fxe-tbl th, [data-fxe-root] .fxe-tbl td { padding-left: 0.5rem; padding-right: 0.5rem; }
   }
+  [data-cai-root] { display: flex; flex-direction: column; gap: 0.9rem; }
+  [data-cai-root] .cai-head { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+  [data-cai-root] .cai-head h3 { margin: 0; font-size: 1.1rem; }
+  [data-cai-root] .cai-head p { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-cai-root] .cai-who { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-cai-root] .cai-pill { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; border: 1px solid transparent; white-space: nowrap; }
+  [data-cai-root] .cai-pill.ok { background: var(--success-soft); color: var(--success); }
+  [data-cai-root] .cai-pill.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-cai-root] .cai-pill.bad { background: var(--danger-soft); color: var(--danger); }
+  [data-cai-root] .cai-pill.mute { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
+  [data-cai-root] .cai-pill.info { background: rgb(37 99 235 / 0.12); color: #2563eb; }
+  [data-cai-root] .cai-chip { font: inherit; font-size: 0.8rem; min-height: 2rem; padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-cai-root] .cai-chip[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-cai-root] .cai-hero { display: flex; gap: 0.7rem 1.2rem; flex-wrap: wrap; align-items: center; justify-content: space-between; border: 1px solid var(--border-strong); border-radius: 0.8rem; padding: 0.9rem 1rem; background: var(--card); }
+  [data-cai-root] .cai-hero b { font-size: 1.05rem; display: block; }
+  [data-cai-root] .cai-hero span.sub { font-size: 0.82rem; color: var(--muted-fg); display: block; margin-top: 0.15rem; max-width: 40rem; }
+  [data-cai-root] .cai-hero.ok { background: var(--success-soft); border-color: transparent; }
+  [data-cai-root] .cai-acts { display: flex; gap: 0.4rem 0.6rem; flex-wrap: wrap; align-items: center; }
+  [data-cai-root] .cai-h { margin: 0.2rem 0 0; font-size: 0.95rem; }
+  [data-cai-root] .cai-lien { font: inherit; font-size: 0.8rem; background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; text-align: left; }
+  [data-cai-root] .cai-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-cai-root] details.cai-det { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); }
+  [data-cai-root] details.cai-det > summary { cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem; color: var(--muted-fg); list-style: none; }
+  [data-cai-root] details.cai-det > summary::-webkit-details-marker { display: none; }
+  [data-cai-root] details.cai-det > summary::before { content: "▸ "; }
+  [data-cai-root] details.cai-det[open] > summary::before { content: "▾ "; }
+  [data-cai-root] details.cai-det.in { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+  [data-cai-root] .cai-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; table-layout: fixed; }
+  [data-cai-root] .cai-tbl th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); text-align: left; padding: 0.3rem 0.85rem; }
+  [data-cai-root] .cai-tbl td { padding: 0.4rem 0.85rem; border-top: 1px solid var(--border); vertical-align: middle; overflow-wrap: anywhere; }
+  [data-cai-root] .cai-tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 6.8rem; }
+  [data-cai-root] .cai-tbl tr.neg td { background: var(--danger-soft); }
+  [data-cai-root] .cai-tbl tr.tot td { font-weight: 800; background: var(--hover-surface); }
+  [data-cai-root] .cai-note { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.45; }
+  [data-cai-root] .cai-note.warn { background: var(--warning-soft); border-color: transparent; }
+  [data-cai-root] .cai-note.bad { background: var(--danger-soft); border-color: transparent; }
+  [data-cai-root] .cai-hero.bad { background: var(--danger-soft); border-color: var(--danger); }
+  [data-cai-root] .cai-empty { padding: 1.3rem 1rem; text-align: center; color: var(--muted-fg); border: 1px dashed var(--border-strong); border-radius: 0.7rem; }
+  [data-cai-root] .cai-form { border: 1px solid var(--border-strong); border-radius: 0.7rem; background: var(--card); padding: 0.75rem 0.85rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  [data-cai-root] .cai-form .row { display: flex; gap: 0.5rem 0.8rem; flex-wrap: wrap; align-items: flex-end; }
+  [data-cai-root] .cai-form label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.76rem; color: var(--muted-fg); }
+  [data-cai-root] .cai-ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  [data-cai-root] .cai-et { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: start; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.6rem 0.85rem; }
+  [data-cai-root] .cai-et.a_faire { border-color: var(--warning); }
+  [data-cai-root] .cai-et.fait { background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); }
+  [data-cai-root] .cai-et.sans_objet { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); color: var(--muted-fg); }
+  [data-cai-root] .cai-et.ouv { box-shadow: 0 0 0 1px var(--primary) inset; }
+  [data-cai-root] .cai-n { width: 1.7rem; height: 1.7rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.82rem; background: var(--hover-surface); border: 1px solid var(--border); }
+  [data-cai-root] .cai-et .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-cai-root] .cai-et small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; line-height: 1.4; }
+  [data-cai-root] .cai-et-r { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+  [data-cai-root] .cai-et-r .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-cai-root] .cai-pre { display: flex; gap: 0.3rem 1rem; flex-wrap: wrap; align-items: baseline; font-size: 0.8rem; color: var(--muted-fg); }
+  [data-cai-root] .cai-pre b { color: var(--foreground); }
+  [data-cai-root] .cai-pre em { font-style: normal; }
+  [data-cai-root] .cai-pan { border-top: 2px solid var(--border-strong); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-cai-root] .cai-pan-h h4 { margin: 0; font-size: 1rem; }
+  [data-cai-root] .cai-pan-h p { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-cai-root] .cai-tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-cai-root] .cai-tr > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.45rem 0.6rem; display: flex; flex-direction: column; gap: 0.05rem; }
+  [data-cai-root] .cai-tr small { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-cai-root] .cai-tr b { font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+  [data-cai-root] .cai-tr span { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-cai-root] .cai-bar { padding: 0 0.85rem 0.8rem; }
+  [data-cai-root] .cai-bar-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-cai-root] .cai-bar-g label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.74rem; color: var(--muted-fg); }
+  [data-cai-root] .cai-bar-g input { width: 4.5rem; }
+  [data-cai-root] .cai-bar input, [data-cai-root] .cai-form textarea { font: inherit; font-size: 0.82rem; min-height: 2rem; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-cai-root] .cai-card { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); overflow: hidden; }
+  [data-cai-root] .cai-card.att { border-color: var(--warning); }
+  [data-cai-root] .cai-card.passee { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); }
+  [data-cai-root] .cai-card .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; padding: 0.65rem 0.85rem; align-items: start; }
+  [data-cai-root] .cai-card .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-cai-root] .cai-card small { display: block; font-size: 0.78rem; color: var(--muted-fg); font-weight: 400; margin-top: 0.15rem; line-height: 1.4; }
+  [data-cai-root] .cai-card .foot { display: flex; gap: 0.4rem 0.7rem; flex-wrap: wrap; align-items: center; padding: 0.3rem 0.85rem 0.6rem; }
+  [data-cai-root] .cai-m { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
+  [data-cai-root] .cai-m small { font-weight: 400; }
+  [data-cai-root] .cai-m.up { color: #7c5300; }
+  [data-cai-root] .cai-m.dn { color: var(--success); }
+  [data-cai-root] .cai-pr { padding: 0 0.85rem 0.5rem; font-size: 0.8rem; line-height: 1.5; }
+  [data-cai-root] .cai-cond { display: flex; gap: 0.3rem 1rem; flex-wrap: wrap; padding: 0 0.85rem 0.4rem; font-size: 0.8rem; }
+  [data-cai-root] .cai-cond label { display: inline-flex; gap: 0.35rem; align-items: center; }
+  [data-cai-root] .cai-cond input { width: 1.1rem; height: 1.1rem; }
+  [data-cai-root] .cai-dec { display: flex; gap: 0.4rem 0.7rem; flex-wrap: wrap; align-items: center; padding: 0 0.85rem 0.5rem; }
+  [data-cai-root] .cai-dec small { margin: 0; }
+  [data-cai-root] .cai-card .cai-form { margin: 0 0.85rem 0.7rem; }
+  [data-cai-root] .cai-tbl .cpt { font-weight: 700; font-variant-numeric: tabular-nums; }
+  [data-cai-root] .cai-chip:focus-visible, [data-cai-root] .cai-lien:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  [data-cai-root] .cai-form select, [data-cai-root] .cai-form input[type="text"], [data-cai-root] .cai-form input[type="number"] { font: inherit; font-size: 0.82rem; min-height: 2rem; max-width: 100%; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-cai-root] .cai-lien:disabled { color: var(--muted-fg); cursor: not-allowed; }
+  @media (max-width: 640px) {
+    [data-cai-root] .cai-et { grid-template-columns: 2rem minmax(0, 1fr); }
+    [data-cai-root] .cai-et-r { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; }
+    [data-cai-root] .cai-et-r .acts { justify-content: flex-start; }
+    [data-cai-root] .cai-tr, [data-cai-root] .cai-bar-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-cai-root] .cai-card .top { grid-template-columns: 1fr; }
+    [data-cai-root] .cai-m { text-align: left; }
+    [data-cai-root] .cai-tbl .n { width: 5rem; }
+    [data-cai-root] .cai-tbl th, [data-cai-root] .cai-tbl td { padding-left: 0.5rem; padding-right: 0.5rem; }
+  }
+  [data-cai-root] b > svg, [data-cai-root] small > svg { display: inline-block; vertical-align: -3px; margin-right: 0.25rem; }
+  [data-cai-root] .cai-card.bad { border-color: var(--danger); }
+  [data-cai-root] .cai-card.ferme { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); color: var(--muted-fg); }
+  [data-cai-root] .cai-card .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-cai-root] .cai-card .foot small { flex: 1; min-width: 12rem; margin: 0; }
+  [data-cai-root] .cai-card .top > div:first-child small { margin-top: 0.2rem; }
+  [data-cai-root] .cai-gros { display: block; font-size: 1.15rem; color: var(--foreground); font-variant-numeric: tabular-nums; }
+  [data-cai-root] .cai-sc { overflow-x: auto; }
+  [data-cai-root] .cai-tbl td small { display: block; font-size: 0.7rem; color: var(--muted-fg); }
+  [data-cai-root] .cai-tbl tr.att td { color: var(--muted-fg); font-style: italic; }
+  [data-cai-root] .cai-tbl tr.mute td { color: var(--muted-fg); }
+  [data-cai-root] .cai-tbl.cai-journal-t { table-layout: auto; }
+  [data-cai-root] .cai-tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-cai-root] .cai-tr > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.45rem 0.6rem; display: flex; flex-direction: column; }
+  [data-cai-root] .cai-tr small { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-cai-root] .cai-tr b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  [data-cai-root] .cai-pan { border-top: 2px solid var(--border-strong); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-cai-root] .cai-pan-h h4 { margin: 0; font-size: 1rem; }
+  [data-cai-root] .cai-pan-h p { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-cai-root] .cai-bil { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.35rem 0.8rem; margin-top: 0.5rem; }
+  [data-cai-root] .cai-cb { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem 5.5rem; gap: 0.4rem; align-items: center; font-size: 0.8rem; }
+  [data-cai-root] .cai-cb em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted-fg); }
+  [data-cai-root] .cai-cb input, [data-cai-root] .cai-form select, [data-cai-root] .cai-sig select, [data-cai-root] .cai-form input[type="date"], [data-cai-root] .cai-form input[type="number"], [data-cai-root] .cai-form input[type="text"] { font: inherit; font-size: 0.82rem; min-height: 2rem; max-width: 100%; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-cai-root] .cai-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-cai-root] .cai-etapes { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-cai-root] .cai-sig { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: center; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.55rem 0.85rem; }
+  [data-cai-root] .cai-sig small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.1rem; }
+  [data-cai-root] .cai-sig .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+  [data-cai-root] .cai-fige { border: 1px solid var(--success); border-radius: 0.7rem; background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); padding: 0.65rem 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-cai-root] .cai-fige .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: start; }
+  [data-cai-root] .cai-fige small, [data-cai-root] .cai-ecr small, [data-cai-root] .cai-susp small, [data-cai-root] .cai-fich small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; line-height: 1.4; }
+  [data-cai-root] .cai-fige code { font-size: 0.7rem; overflow-wrap: anywhere; }
+  [data-cai-root] .cai-ecr { display: flex; flex-direction: column; gap: 0.4rem; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+  [data-cai-root] .cai-fich, [data-cai-root] .cai-susp { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.55rem 0.85rem; display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.82rem; }
+  [data-cai-root] .cai-susp { border-color: var(--warning); }
+  [data-cai-root] .cai-profil { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.4rem; font-size: 0.8rem; }
+  [data-cai-root] .cai-profil em { font-style: normal; font-weight: 700; }
+  [data-cai-root] .cai-corr { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-cai-root] .cai-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-cai-root] .cai-card.att { border-color: var(--warning); }
+  @media (max-width: 640px) {
+    [data-cai-root] .cai-sig, [data-cai-root] .cai-fige .top { grid-template-columns: 1fr; }
+    [data-cai-root] .cai-sig .acts { justify-content: flex-start; }
+    [data-cai-root] .cai-card .acts { justify-content: flex-start; }
+    [data-cai-root] .cai-tr { grid-template-columns: 1fr; }
+    [data-cai-root] .cai-cb { grid-template-columns: minmax(0, 1fr) 4rem 4.5rem; }
+  }
   /* ═══ Lot 8 · FE-151 : le classement suggéré (« Repris de votre classement du… ») ═══ */
   .sg-ch { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
   .sg-ch > span { display: inline-flex; gap: 0.3rem; align-items: baseline; font-size: 0.76rem; padding: 0.12rem 0.5rem; border-radius: 0.4rem; border: 1px solid var(--border); background: var(--hover-surface); color: var(--foreground); }
@@ -7859,6 +8006,10 @@
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                       Fin d’exercice <span class="count">8 travaux</span>
                     </button>
+                    <button class="atl-tab" role="tab" data-atl-tab="caissemm" aria-selected="false" title="FE-162 : compter la caisse, tenir un portefeuille de mobile money par opérateur, importer le relevé de l’opérateur. Un compte de caisse ne devient jamais créditeur.">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+                      Caisse et mobile money <span class="count">3 à faire</span>
+                    </button>
                     <button class="atl-tab" role="tab" data-atl-tab="immobilisations" aria-selected="false" title="FE-097 : le registre des immobilisations, le brut, l’amortissement cumulé et le net de chaque bien.">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
                       Immobilisations <span class="count">Registre</span>
@@ -8036,6 +8187,72 @@
                         <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="avecdroit">Avec le droit</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="collab">Rôle collaborateur</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-fxe-bench="associe">Rôle associé</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- ═════ LOT 8 · FE-162 · La caisse et le mobile money de l'entreprise (EPIC-273) ═════
+                       Un seul onglet, après « Fin d'exercice » : la caisse (arrêté, billetage facultatif, procès-verbal à deux), les portefeuilles de mobile money (journal, frais,
+                       import du relevé) et la règle qui domine tout : un compte de caisse ou de monnaie électronique ne devient jamais créditeur (STORY-1153 à 1156). -->
+                  <div class="atl-panel atl-body" data-atl-panel="caissemm" hidden>
+                    <div class="fac-wrap" data-cai-root></div>
+                    <script type="application/json" id="caiData">{"auj":"2026-11-29","annee":2026,"par":"Awa Diallo","comptas":[{"id":"kossi","nom":"Ets Kossi Distribution","court":"Ets Kossi Distribution"},{"id":"cabinet","nom":"Cabinet Diallo & Associés","court":"Notre propre comptabilité"}],"plan":{"411":"Clients","521":"Banques locales","585":"Virements internes","552":"Monnaie électronique (mobile money)","571":"Caisse siège social","471":"Débiteurs et créditeurs divers","631":"Frais bancaires","401":"Fournisseurs, dettes en compte"},"personnes":{"kossi":["Komlan Kossi (gérant)","Awa Diallo","Kofi Santos"],"cabinet":["Awa Diallo","Kofi Santos"]},"coupures":{"statut":"À confirmer sur le site de la BCEAO : aucune table n’est dans le dépôt","billets":[10000,5000,2000,1000,500],"pieces":[500,250,200,100,50,25,10,5,1]},"caisse":{"kossi":{"compte":"571","lib":"Caisse siège social","ouverture":{"date":"2026-08-01","solde":420000},"lignes":[{"id":"K-CA-01","date":"2026-08-05","lib":"Ventes encaissées en espèces","montant":1150000,"v585":false,"src":"FE-160"},{"id":"K-CA-02","date":"2026-08-14","lib":"Dépenses courantes payées en espèces","montant":-380000,"v585":false,"src":"FE-160"},{"id":"K-CA-03","date":"2026-08-28","lib":"Remise d'espèces en banque","montant":-800000,"v585":true,"src":"FE-160"},{"id":"K-CA-04","date":"2026-09-02","lib":"Achat payé en espèces","montant":-520000,"v585":false,"src":"FE-160"},{"id":"K-CA-05","date":"2026-09-10","lib":"Ventes encaissées en espèces","montant":1020000,"v585":false,"src":"FE-160"},{"id":"K-CA-06","date":"2026-09-28","lib":"Remise d'espèces en banque","montant":-700000,"v585":true,"src":"FE-160"},{"id":"K-CA-07","date":"2026-10-06","lib":"Ventes encaissées en espèces","montant":980000,"v585":false,"src":"FE-160"},{"id":"K-CA-08","date":"2026-10-17","lib":"Dépenses courantes payées en espèces","montant":-420000,"v585":false,"src":"FE-160"},{"id":"K-CA-09","date":"2026-10-30","lib":"Remise d'espèces en banque","montant":-500000,"v585":true,"src":"FE-160"},{"id":"K-CA-10","date":"2026-11-03","lib":"Ventes encaissées en espèces","montant":860000,"v585":false,"src":"FE-162"},{"id":"K-CA-11","date":"2026-11-09","lib":"Retrait Moov Money en agence (espèces reçues)","montant":60000,"v585":true,"src":"FE-162"},{"id":"K-CA-12","date":"2026-11-12","lib":"Dépenses courantes payées en espèces","montant":-290000,"v585":false,"src":"FE-162"},{"id":"K-CA-13","date":"2026-11-20","lib":"Ventes encaissées en espèces","montant":740000,"v585":false,"src":"FE-162"},{"id":"K-CA-14","date":"2026-11-21","lib":"Retrait Moov Money en agence (espèces reçues)","montant":20000,"v585":true,"src":"FE-162"},{"id":"K-CA-15","date":"2026-11-27","lib":"Remise d'espèces en banque","montant":-900000,"v585":true,"src":"FE-162"}]},"cabinet":{"compte":"571","lib":"Caisse du cabinet","ouverture":{"date":"2026-01-01","solde":0},"lignes":[{"id":"C-CA-01","date":"2026-10-20","lib":"Encaissement en espèces · Ets Kossi Distribution","montant":50000,"v585":false,"src":"FE-159","fe159":"E-ENC-HON-2026-000012-2026-10-20","statutInitial":"PROPOSEE"}]}},"portefeuilles":{"kossi":[{"id":"pf-mixx-k","operateur":"Mixx by Yas","numero":"+228 90 00 00 01","titulaire":"Ets Kossi Distribution","statut":"OUVERT","ouvertLe":"2026-07-01","sous":"552-01","journal":"MM","ouverture":{"date":"2026-11-01","solde":420000},"lignes":[{"id":"MX-01","date":"2026-11-02","lib":"Paiement d'un client","montant":180000,"frais":0,"contre":"411","ref":"MXY-DEMO-0001"},{"id":"MX-02","date":"2026-11-08","lib":"Paiement d'un client","montant":75000,"frais":0,"contre":"411","ref":"MXY-DEMO-0002"},{"id":"MX-03","date":"2026-11-13","lib":"Paiement à un fournisseur","montant":-210000,"frais":0,"contre":"401","ref":"MXY-DEMO-0003"},{"id":"MX-04","date":"2026-11-18","lib":"Remise en banque (virement vers le compte bancaire)","montant":-300000,"frais":0,"contre":"585","ref":"MXY-DEMO-0004","v585":true},{"id":"MX-05","date":"2026-11-20","lib":"Paiement d'un client noté par le boutiquier","montant":35000,"frais":0,"contre":"411","ref":"MXY-DEMO-0005"}],"soldeCloture":200000},{"id":"pf-moov-k","operateur":"Moov Money","numero":"+228 99 00 00 02","titulaire":"Ets Kossi Distribution","statut":"OUVERT","ouvertLe":"2026-03-15","sous":"552-02","journal":"MM","ouverture":{"date":"2026-11-01","solde":150000},"lignes":[{"id":"MV-01","date":"2026-11-05","lib":"Paiement d'un client","montant":95000,"frais":0,"contre":"411","ref":"MOV-DEMO-0001","v585":false,"type":"recu"},{"id":"MV-02","date":"2026-11-09","lib":"Retrait en agence (espèces versées en caisse)","montant":-60000,"frais":1000,"contre":"585","ref":"MOV-DEMO-0002","v585":true,"type":"retrait"},{"id":"MV-03","date":"2026-11-15","lib":"Paiement à un fournisseur (transfert)","montant":-45000,"frais":0,"contre":"401","ref":"MOV-DEMO-0003","v585":false,"type":"transfert"},{"id":"MV-04","date":"2026-11-21","lib":"Retrait en agence (espèces versées en caisse)","montant":-20000,"frais":320,"contre":"585","ref":"MOV-DEMO-0004","v585":true,"type":"retrait"},{"id":"MV-05","date":"2026-11-26","lib":"Paiement d'un client","montant":130000,"frais":0,"contre":"411","ref":"MOV-DEMO-0005","v585":false,"type":"recu"}],"soldeCloture":248680},{"id":"pf-mixx-k0","operateur":"Mixx by Yas","numero":"+228 90 00 00 00","titulaire":"Ets Kossi Distribution","statut":"FERME","ouvertLe":"2025-02-01","fermeLe":"2026-06-30","sous":"552-00","journal":"MM","motifFermeture":"Le numéro a changé : un nouveau portefeuille a été ouvert le 01/07 (un numéro ne se modifie pas).","ouverture":{"date":"2026-11-01","solde":0},"lignes":[]}],"cabinet":[{"id":"pf-mixx-c","operateur":"Mixx by Yas","numero":"+228 90 00 00 03","titulaire":"Cabinet Diallo & Associés","statut":"OUVERT","ouvertLe":"2026-01-05","sous":"552-01","journal":"MM","ouverture":{"date":"2026-01-01","solde":0},"lignes":[{"id":"C-MX-01","date":"2026-04-10","lib":"Encaissement par mobile money · Ets Kossi Distribution","montant":100300,"frais":0,"contre":"411","ref":"FEDA-DEMO-0001","fe159":"E-ENC-HON-2026-000004-2026-04-10","statutInitial":"PASSEE"},{"id":"C-MX-02","date":"2026-06-10","lib":"Encaissement par mobile money · Ets Kossi Distribution","montant":100300,"frais":0,"contre":"411","ref":"FEDA-DEMO-0002","fe159":"E-ENC-HON-2026-000007-2026-06-10","statutInitial":"PASSEE"},{"id":"C-MX-03","date":"2026-08-10","lib":"Encaissement par mobile money · Ets Kossi Distribution","montant":100300,"frais":0,"contre":"411","ref":"FEDA-DEMO-0003","fe159":"E-ENC-HON-2026-000010-2026-08-10","statutInitial":"PROPOSEE"}],"soldeCloture":300900}]},"v585":[{"id":"V1","lib":"Remise en banque depuis Mixx by Yas","de":"MX-04","montant":300000,"debit":"2026-11-18","credit":"2026-11-19","versBanque":true},{"id":"V2","lib":"Retrait Moov Money versé en caisse","de":"MV-02","montant":60000,"debit":"2026-11-09","credit":"2026-11-09","vers":"K-CA-11"},{"id":"V3","lib":"Retrait Moov Money versé en caisse","de":"MV-04","montant":20000,"debit":"2026-11-21","credit":"2026-11-21","vers":"K-CA-14"},{"id":"V4","lib":"Remise d'espèces en banque","de":"K-CA-15","montant":900000,"debit":"2026-11-27","credit":"2026-11-28","versBanque":true}],"releve":{"kossi":{"pf-mixx-k":{"operateur":"Mixx by Yas","fichier":"releve-mixx-by-yas-novembre-2026.csv","type":"CSV","profil":{"source":"déclaré par le cabinet (aucun format d’opérateur n’est connu)","separateur":";","formatDate":"JJ/MM/AAAA","colonnes":[["date","Date"],["ref","Référence"],["lib","Libellé"],["montant","Montant"],["frais","Frais"],["solde","Solde"]]},"ouverture":420000,"lignes":[{"date":"2026-11-02","ref":"MXY-DEMO-0001","lib":"Paiement reçu","montant":180000,"frais":0,"solde":600000},{"date":"2026-11-08","ref":"MXY-DEMO-0002","lib":"Paiement reçu","montant":75000,"frais":0,"solde":675000},{"date":"2026-11-13","ref":"MXY-DEMO-0003","lib":"Transfert émis","montant":-210000,"frais":0,"solde":465000},{"date":"2026-11-18","ref":"MXY-DEMO-0004","lib":"Transfert vers la banque","montant":-300000,"frais":1500,"solde":163500},{"date":"2026-11-24","ref":"MXY-DEMO-0006","lib":"Paiement reçu","montant":60000,"frais":0,"solde":223500}],"cloture":223500}}},"attendu":{"ecrRel":[{"id":"REL-1","ref":"MXY-DEMO-0006","lib":"Paiement reçu le 24/11, absent du journal (le client n'est pas identifié)","date":"2026-11-24","lignes":[{"compte":"552","debit":60000,"credit":0},{"compte":"471","debit":0,"credit":60000}]},{"id":"REL-2","ref":"MXY-DEMO-0004","lib":"Frais de l'opérateur sur le transfert du 18/11","date":"2026-11-18","lignes":[{"compte":"631","debit":1500,"credit":0},{"compte":"552","debit":0,"credit":1500}]}],"soldeApresImport":258500,"suspensJournal":["MXY-DEMO-0005"],"caisseKossi":740000,"caisseNegative":{"date":"2026-09-02","solde":-130000}},"demo":{"compte":735000,"ecart":-5000,"billetage":{"10000":40,"5000":30,"2000":40,"1000":15,"500":10,"p250":340},"ecriture":[{"compte":"471","debit":5000,"credit":0},{"compte":"571","debit":0,"credit":5000}]},"grilles":{"floozRetrait":[[500,50],[1000,75],[5000,100],[15000,280],[20000,320],[50000,600],[100000,1000]],"floozRetraitMax":100000,"floozGratuits":3,"mixxGratuits":6,"source":"Pages publiques des opérateurs (recherche du 27/11) : à confirmer sur un relevé réel"},"operateurs":["Mixx by Yas","Moov Money","Autre opérateur (à déclarer)"],"motifsApurement":["Manquant imputé au caissier, à rembourser","Manquant passé en perte : erreur de rendu de monnaie","Excédent : vente non enregistrée, retrouvée","Autre motif (à écrire)"]}</script>
+                    <div class="dc-note" data-note><b>FE-162 · la caisse et le mobile money de l’entreprise.</b> Onglet « Caisse et mobile money » de l’Atelier, juste après « Fin d’exercice » (FE-161), pour <code>prospera-comptabilite-service</code> (STORY-1153, 1154, 1155 : lot 8 de C, <b>aucune n’est commencée</b>) et <code>balance-service</code> (STORY-1156 : lot 8 de B, coupée en deux, voir écart 2). Quatre gestes, un par besoin : <b>compter la caisse</b>, <b>tenir un portefeuille par opérateur</b>, <b>importer le relevé de l’opérateur</b>, et <b>ne jamais laisser un compte de caisse ou de monnaie électronique devenir créditeur</b>.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Un geste principal qui change avec l’état</b> : corriger la caisse négative, passer les encaissements en attente (FE-159), compter la caisse, importer le relevé, décider d’un écart ; puis « tout est à jour ».</li>
+  <li><b>Arrêté de caisse (STORY-1154)</b> : le boutiquier ne donne <b>qu’un seul total</b> (déjà rempli avec ce que les écritures attendent : il le corrige s’il a compté autre chose). <b>Le billetage est facultatif</b> : la ligne « Compter par coupure » ouvre la table (billets de 10 000, 5 000, 2 000, 1 000, 500 ; pièces de 500, 250, 200, 100, 50, 25, 10, 5, 1) et le total devient la somme des coupures ; le procès-verbal porte le détail quand il est donné. <b>La table des coupures est à confirmer sur le site de la BCEAO</b> : rien dans le dépôt ne la donne. L’écart se dit en une phrase (« Il manque 5 000 FCFA dans la caisse… ») et propose <b>une écriture d’écart au compte d’attente (471)</b>, jamais absorbée ailleurs. <b>Deux signatures de deux personnes différentes</b> (le caissier d’abord, un contrôleur ensuite) ; à la seconde, le procès-verbal est <b>figé</b> (empreinte SHA-256 calculée sur le texte), « rangé aux archives du dossier » et téléchargeable. L’écart passé reste au compte d’attente jusqu’à une <b>décision écrite</b> (manquant ou excédent).</li>
+  <li><b>Plafonds (AC-4)</b> : l’argent en caisse et la dépense en espèces ont chacun un plafond <b>facultatif, sans valeur par défaut</b> (aucune n’est inventée). Un dépassement est un point à expliquer, jamais un refus ; seul l’associé fixe un plafond.</li>
+  <li><b>Un portefeuille par opérateur (STORY-1155)</b> : Mixx by Yas, Moov Money ou un autre opérateur déclaré ; numéro marchand ; titulaire = l’entreprise, jamais un salarié (non modifiable). Il a son sous-compte de 552 et son journal. <b>Le numéro ne se modifie pas</b> : on ferme le portefeuille (associé seul, solde nul exigé, motif choisi) et on en ouvre un autre ; le portefeuille fermé garde son journal (chez Ets Kossi, l’ancien numéro Mixx fermé le 30/06). Les <b>frais sont calculés</b> avec ce que l’opérateur <b>publie</b> et rien d’autre : retrait Moov Money jusqu’à 100 000 FCFA (grille publiée), 3 premiers transferts gratuits chez Moov Money, 6 premiers transferts du jour gratuits chez Mixx puis 1 % ; tout le reste dit « à lire sur le relevé ». Les frais sont une <b>ligne distincte</b> (compte 631), jamais mélangés au montant.</li>
+  <li><b>Import du relevé (STORY-1156)</b> : l’écran suit la décision D-L8-12 : <b>aucun format d’opérateur n’est supposé</b> (aucun relevé réel de Mixx by Yas ni de Moov Money n’a été trouvé) ; les colonnes sont un <b>profil déclaré par le cabinet</b>, retenu pour le relevé suivant. Prospera retrouve par référence ce que le boutiquier a noté, met à part ce qui n’est que d’un côté (<b>des suspens, jamais écartés</b>), propose les écritures de ce qui manque en un geste, sépare les frais en lignes à part et <b>contrôle le solde de clôture</b> (ouverture + mouvements − frais). Le relevé de la démonstration est <b>un exemple inventé et marqué comme tel</b>.</li>
+  <li><b>Jamais créditeur (STORY-1153)</b> : un mouvement qui rendrait la caisse ou un portefeuille négatif, <b>à sa date ou à une date postérieure</b>, n’est pas passé ; l’écran dit la date, le solde qu’il aurait, ce qu’il manque et propose deux issues (dater la sortie plus tard, ajouter d’abord l’entrée qui manque). <b>Un solde créditeur déjà hérité n’est pas rejugé</b> (AC-4), il est signalé : chez Ets Kossi, la caisse du 02/09.</li>
+  <li><b>La caisse du 02/09, source de FE-160</b> : la caisse d’Ets Kossi d’août à octobre est <b>celle que FE-160 montre</b> (le générateur s’arrête si les soldes, le plus bas ou le jour du plus bas diffèrent). Ici on voit le journal, la ligne rouge « −130 000 le 02/09 », et la correction : dater l’achat du 10/09 (première date où la caisse suffit) ou ajouter l’entrée qui manquait.</li>
+  <li><b>Deux comptabilités</b> : <b>Ets Kossi Distribution</b> (caisse, deux portefeuilles ouverts, un fermé) et <b>notre propre comptabilité</b> (caisse et portefeuille Mixx dont les encaissements sont ceux de FE-159, <b>leur statut lu en direct</b> : tant qu’ils ne sont pas passés, ils n’entrent pas dans le solde).</li>
+  <li><b>Phrases à la place des refus</b> : <code>TRESORERIE_CREDITRICE</code> (422 : compte, date, solde), <code>PV_MEME_SIGNATAIRE</code> et le refus de fermeture d’un portefeuille non vide n’apparaissent jamais à l’écran.</li>
+  </ul></div>
+                    <div class="dc-note" data-note><b>FE-162 · routes.</b> <b>Rien ne porte la caisse ni le mobile money</b> sur <code>origin/dev</code> (lecture seule, 29/11) : ni arrêté, ni billetage, ni portefeuille, ni compte 552 au plan publié, ni <code>TRESORERIE_CREDITRICE</code>, ni nature de journal <code>MONNAIE_ELECTRONIQUE</code> (le plan de journaux ne connaît que <code>CAISSE</code>). <b>Existe et sera réutilisé</b> : dans <code>prospera-comptabilite-service</code>, <code>GET /api/v1/dossiers/{d}/journaux</code> et les écritures (<code>POST|GET|PUT|DELETE …/ecritures</code>, <code>POST …/ecritures/{id}/validation</code>, <code>POST …/ecritures/{id}/contre-passation</code>) ; dans <code>balance-service</code>, le rapprochement <code>/api/v1/dossiers/{d}/rapprochement/{lancer, apparier, ecarts, ecarts/qualifier, etat, situation, appariements}</code> et l’import des relevés avec son <b>profil de correspondance des colonnes</b> (<code>mapping-releve.regles.ts</code>), que le profil déclaré de l’écran prolonge. <b>Contrat à confirmer</b> (déduit des AC) : <code>GET …/tresorerie/comptes/{compte}/solde?date=</code> et le contrôle à la validation (refus <code>TRESORERIE_CREDITRICE</code> 422, avec compte, date et solde) ; <code>POST …/caisses/{compte}/arretes</code> <code>{ date, total, billetage? }</code>, <code>POST …/arretes/{id}/signatures</code> <code>{ role: CAISSIER|CONTROLEUR }</code> (refus <code>PV_MEME_SIGNATAIRE</code> si le même utilisateur), <code>GET …/arretes/{id}/proces-verbal</code> (PDF figé + SHA-256, rangé à la GED) ; <code>GET|PUT …/parametres/caisse</code> (plafonds, sans défaut) ; <code>GET|POST …/portefeuilles</code> <code>{ operateur, numero }</code>, <code>POST …/portefeuilles/{id}/fermeture</code> <code>{ motif }</code> ; <code>POST …/tresorerie/releves</code> (dépôt + profil), <code>GET …/portefeuilles/{id}/suspens</code> ; événement <code>comptabilite.arrete-caisse.signe@1</code> (à annoncer au journal des contrats avant le code). Les noms des refus restent ici et dans le journal des contrats, <b>jamais à l’écran</b>.</div>
+                    <div class="dc-note dc-gap" data-note><b>FE-162 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Backend non commencé</b> (<b>C</b>) : STORY-1153 (3 pts), 1154 (5), 1155 (5), lot 8, derrière 1142 (compte 552 au plan publié) ; le sous-compte de 552 par portefeuille (« 552-01 ») est <b>une convention de la maquette</b>, à confirmer ; le plan de journaux gagne la nature <code>MONNAIE_ELECTRONIQUE</code> par ajout (version 2 du plan SN, AC-2 de 1155).</li>
+  <li><b>2 · Aucun relevé réel</b> (<b>B</b>, geste de l’<b>utilisateur</b>) : STORY-1156 (<code>balance-service</code>) ne peut pas livrer les profils tout faits de Mixx by Yas et de Moov Money sans <b>deux relevés réels anonymisés par opérateur</b> (Q-3, D-L8-12). La maquette montre la moitié qui ne dépend d’aucun opérateur : profil déclaré, frais en lignes distinctes, contrôle du solde, rapprochement par référence. Le relevé de la démonstration est inventé (références « MXY-DEMO-… »).</li>
+  <li><b>3 · Les frais</b> (<b>B</b>, <b>C</b>) : seule la grille de <b>retrait</b> de Moov Money est publiée (et seulement jusqu’à 100 000 FCFA : au-delà, des fourchettes) ; Mixx by Yas ne publie pas de grille de retrait ; la <b>TAF de 10 %</b> sur les commissions est-elle ventilée ou comprise dans les frais ? <b>À confirmer sur un relevé réel</b>. L’écran ne calcule que ce qui est publié et dit « à lire sur le relevé » pour le reste. Les commissions perçues par l’entreprise (produit, AC-3 de 1155) ne sont pas maquettées : aucune commission marchand fiable n’est connue.</li>
+  <li><b>4 · La table des coupures</b> (<b>C</b>) : « donnée versionnée » (AC-1 de 1154) ; la liste de la maquette (billets 10 000, 5 000, 2 000, 1 000, 500 ; pièces 500, 250, 200, 100, 50, 25, 10, 5, 1) est <b>à confirmer sur le site de la BCEAO</b>.</li>
+  <li><b>5 · FE-160 lit sa propre copie de la caisse</b> (<b>C</b>, <b>A</b>) : les mois d’août à octobre sont <b>identiques</b> (le générateur le garantit), mais dater l’achat du 02/09 au 10/09 <b>ici</b> ne change pas l’écran de la clôture, qui lit ses propres chiffres. Au vrai produit, une seule source ; dans la maquette, « Remettre à neuf » remet FE-159, FE-160, FE-161 et FE-162 ensemble.</li>
+  <li><b>6 · Les droits</b> (<b>D</b>) : aucun droit n’est nommé pour arrêter la caisse, signer, ouvrir ou fermer un portefeuille, fixer un plafond ; la maquette suppose le droit de saisie (l’associé seul pour la comptabilité du cabinet, comme FE-159) et l’<b>associé seul pour fermer un portefeuille et fixer un plafond</b>.</li>
+  <li><b>7 · La signature à deux</b> (<b>B</b> avec <code>document-service</code> et <code>auth-service</code>) : la maquette fait signer « la personne connectée » et propose « Faire signer X (démonstration) » pour l’autre ; au vrai produit, le contrôleur reçoit une demande et signe depuis son appareil. Le PDF figé, l’empreinte SHA-256 et le rangement à la GED sont ceux d’EPIC-267 ; le fichier de la maquette est un texte.</li>
+  <li><b>8 · Le compte d’attente</b> (<b>C</b>) : STORY-1154 AC-3 ne dit pas comment un écart se <b>solde</b> (créance sur le caissier, perte, produit) : la maquette n’écrit que <b>la décision</b> (motif choisi dans une courte liste) et laisse l’écriture d’apurement à confirmer ; STORY-1148 signale l’écart tant qu’il n’est pas décidé.</li>
+  <li><b>9 · La banque en face de la remise</b> (<b>C</b> avec <b>B</b>) : une remise d’espèces ou un transfert vers la banque passe par le 585 en deux écritures ; le côté banque arrive par le relevé (FE-049, FE-077) ; la maquette ne montre que le côté caisse ou portefeuille et la date d’arrivée prévue.</li>
+  <li><b>10 · L’app de l’entreprise</b> (<b>A</b>) : l’épic demande l’écran aussi côté entreprise (le boutiquier compte sa caisse) ; non maquetté ici, le même écran serait repris.</li>
+  <li><b>11 · Bientôt, rien de promis</b> : la dépense en espèces au-delà du plafond comme anomalie du journal (STORY-1157, FE-163), le guichet de la microfinance (EPIC-192, non touché).</li>
+  </ul></div>
+                    <div class="dc-note" data-note><b>FE-162 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-compta-fe162.py</code> lit la caisse d’Ets Kossi d’août à octobre telle que FE-160 la montre et les encaissements en espèces et par mobile money du cabinet de FE-159, <b>calcule</b> le solde jour après jour de chaque compte, les frais d’un retrait Moov Money d’après la grille publiée, le billetage d’un comptage de démonstration (735 000 FCFA pour 740 000 attendus), le rapprochement du relevé et les deux écritures qui en naissent, et <b>s’arrête</b> si un compte de caisse ou de monnaie électronique est créditeur un jour nouveau, si la caisse d’août à octobre ne redonne pas FE-160, si un frais ne retombe pas sur la grille, si un virement interne n’a pas ses deux côtés, si le solde du relevé ne suit pas, si journal + écritures du relevé ne redonnent pas le relevé aux suspens près, si une écriture ne balance pas ou si le billetage ne fait pas le total. Chiffres d’Ets Kossi : caisse 740 000 FCFA au 29/11 (négative de 130 000 le 02/09, hérité) ; Mixx by Yas 200 000, puis 258 500 après le relevé (relevé 223 500 + 35 000 en suspens) ; Moov Money 248 680 (frais 1 000 et 320). <code>window.__lot8c162.verifier()</code> rend <code>[]</code> quand tout tient : soldes recalculés = soldes affichés, aucun compte créditeur sauf le solde hérité, frais = grille, caissier ≠ contrôleur et pas de contrôleur avant le caissier, procès-verbal figé = deux signatures + empreinte qui se recalcule, écriture d’écart équilibrée, relevé continu, suspens, aucun code de refus visible, droits grisés, et FE-160 relu en direct.</div>
+                    <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-162).</b> (1) <b>Le billetage est facultatif</b> : un seul total suffit, le détail par coupure reste possible et figure au procès-verbal quand il est donné. (2) Le total compté est <b>déjà rempli</b> avec le solde attendu, à corriger. (3) Le caissier est la personne connectée, le contrôleur une autre ; l’écran refuse que ce soit la même. (4) L’écriture d’écart se passe en un clic <b>après les deux signatures</b> ; l’écart est ensuite à décider par écrit. (5) <b>Seul l’associé</b> ferme un portefeuille (solde nul exigé) et fixe un plafond ; aucun plafond n’est imposé.</div>
+                    <div class="dc-note" data-note><b>Pour la démonstration (FE-162).</b> Le chemin en trois gestes chez Ets Kossi : (1) ouvrir l’onglet « Caisse et mobile money » : la caisse négative du 02/09 est en tête, <b>« Dater l’achat du 10/09 »</b> la corrige d’un clic ; (2) « Compter la caisse » : le total est déjà rempli, <b>« C’est ce que j’ai compté »</b>, puis « Signer » et « Faire signer le contrôleur » (le procès-verbal est figé, téléchargeable) ; (3) « Importer le relevé » de Mixx by Yas, puis <b>« Passer les 2 écritures »</b> : le solde passe à 258 500 et la ligne « suspens » reste. Pour voir un écart, le banc « Arrêté avec un écart » compte 735 000 FCFA (il manque 5 000, écriture d’écart proposée) ; « Billetage par coupure » remplit les billets et les pièces. Pour voir le refus, « Une sortie refusée » tente 800 000 FCFA le 28/11 : « La caisse passerait à −60 000 le 28/11 : il manque une entrée de 60 000 ». Chez le cabinet, deux encaissements de FE-159 attendent : tant qu’ils ne sont pas passés dans l’onglet « Écritures proposées », ils n’entrent pas dans le solde.
+                      <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-162).</b> « Remettre à neuf » remet aussi FE-159, FE-160 et FE-161 à neuf.
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="neuf">Remettre à neuf</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="kossi">Chez Ets Kossi : la caisse négative, l’arrêté, le relevé</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="cabinet">Comptabilité du cabinet : encaissements de FE-159</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="negative">La caisse négative du 02/09 (journal et correction)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="corrigee">Caisse corrigée : l’achat est daté du 10/09</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="refus">Une sortie refusée (−60 000 le 28/11)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="refusPf">Un retrait refusé sur Moov Money</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="fraisPf">Un retrait de 40 000 : frais calculés</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="arreteJuste">Arrêté sans écart (un seul total)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="arreteEcart">Arrêté avec un écart de 5 000 (un seul total)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="billetage">Billetage par coupure</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="signe">Procès-verbal signé et figé, écriture d’écart proposée</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="ecart">Écart passé : à décider</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="plafond">Plafonds fixés : la caisse les dépasse</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="releve">Relevé de Mixx by Yas à importer</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="releveLu">Relevé lu : deux écritures proposées</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="recevePasse">Relevé passé : rapproché, un suspens</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="sansReleve">Moov Money : aucun relevé de démonstration</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="ouvrir">Ouvrir un portefeuille</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="tout">Tout est passé : caisse corrigée, arrêtée, relevé passé</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="ferme">Module non ouvert (bascule)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="sansdroit">Sans le droit de passer des écritures</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="avecdroit">Avec le droit</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="collab">Rôle collaborateur</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-cai-bench="associe">Rôle associé</button>
                       </div>
                     </div>
                   </div>
@@ -34763,6 +34980,790 @@
       }
       document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-fxe-bench]'); if (b && S) banc(b.dataset.fxeBench); });
       window.__lot8c161 = { verifier: verifier, etat: function () { return S; }, rejouer: remettre, banc: banc, vue: function () { return U; }, travaux: function (c) { return ORDRE.map(function (id) { return [id, etat(c, id).s]; }); }, calc: calc, pack: pack };
+      remettre();
+    })();
+    /* ═════ LOT 8 · FE-162 · La caisse et le mobile money de l'entreprise ═════
+       Onglet « Caisse et mobile money » de l'Atelier, après « Fin d'exercice » (FE-161). Quatre choses, un geste chacune :
+       compter la caisse (arrêté, billetage facultatif, procès-verbal à deux signatures), tenir un portefeuille par opérateur
+       (journal, frais calculés), importer le relevé de l'opérateur (opérations rapprochées, frais en lignes distinctes, solde contrôlé,
+       suspens jamais écartés) et ne jamais laisser un compte de caisse ou de monnaie électronique devenir créditeur (STORY-1153).
+       Les données viennent de prototypes/exemples/generer-compta-fe162.py. La caisse d'août à octobre d'Ets Kossi Distribution est
+       celle que FE-160 montre : c'est ici qu'est la SOURCE de la « caisse négative de 130 000 FCFA le 02/09 ». Les encaissements du
+       cabinet viennent de FE-159 et leur statut est LU EN DIRECT sur window.__lot8c159. window.__lot8c162.verifier() rend [] si tout tient.
+       Aucun code de refus n'est écrit à l'écran : des phrases. */
+    (function () {
+      var elD = document.getElementById('caiData'), root = document.querySelector('[data-cai-root]');
+      if (!elD || !root) return;
+      var D0 = JSON.parse(elD.textContent), S = null, U = null;
+      var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+      var AUTRE = 'Autre motif (à écrire)';
+      function cp(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function fr(n) { return (n < 0 ? '−' : '') + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      function fcfa(n) { return fr(n) + ' FCFA'; }
+      function jjmm(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] : ''; }
+      function jjmmaa(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+      function rond(x) { return Math.floor(x + 0.5); }
+      function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
+      function qui() { return admin() ? 'Awa Diallo' : 'Kofi Santos'; }
+      function droitPrep() { return !U.sansDroit && (admin() || U.compta !== 'cabinet'); }
+      function droitAssoc() { return !U.sansDroit && admin(); }
+      function compta(id) { var r = null; D0.comptas.forEach(function (c) { if (c.id === id) r = c; }); return r; }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+      var IC = { ok: ico('<path d="M20 6 9 17l-5-5"/>'), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>', 15), lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 15) };
+      function lib(n) { return D0.plan[n] || ''; }
+      function aller(tab) { var t = document.querySelector('.atl-tab[data-atl-tab="' + tab + '"]'); if (t) t.click(); }
+
+      /* ── SHA-256, pour figer le procès-verbal (STORY-1154 AC-2) ── */
+      var K256 = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+      function sha256(str) {
+        var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], m = unescape(encodeURIComponent(str)), l = m.length, w = [], i, j, a, W, g0, g1, s0, s1, e, ae, S1, ch, t1, S0, mj;
+        for (i = 0; i < l; i++) w[i >> 2] |= m.charCodeAt(i) << (24 - (i % 4) * 8);
+        w[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
+        w[(((l + 64) >> 9) << 4) + 15] = l * 8;
+        for (j = 0; j < w.length; j += 16) {
+          a = H.slice(); W = [];
+          for (i = 0; i < 64; i++) {
+            if (i < 16) W[i] = w[j + i] | 0;
+            else { g0 = W[i - 15]; g1 = W[i - 2]; s0 = ((g0 >>> 7) | (g0 << 25)) ^ ((g0 >>> 18) | (g0 << 14)) ^ (g0 >>> 3); s1 = ((g1 >>> 17) | (g1 << 15)) ^ ((g1 >>> 19) | (g1 << 13)) ^ (g1 >>> 10); W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0; }
+            e = a[4]; ae = a[0];
+            S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7)); ch = (e & a[5]) ^ (~e & a[6]); t1 = (a[7] + S1 + ch + K256[i] + W[i]) | 0;
+            S0 = ((ae >>> 2) | (ae << 30)) ^ ((ae >>> 13) | (ae << 19)) ^ ((ae >>> 22) | (ae << 10)); mj = (ae & a[1]) ^ (ae & a[2]) ^ (a[1] & a[2]);
+            a = [(t1 + ((S0 + mj) | 0)) | 0, a[0], a[1], a[2], (a[3] + t1) | 0, a[4], a[5], a[6]];
+          }
+          for (i = 0; i < 8; i++) H[i] = (H[i] + a[i]) | 0;
+        }
+        return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+      }
+
+      /* ═════ Les lignes d'un compte de trésorerie, et la règle « jamais créditeur » ═════ */
+      function s159() { try { var s = window.__lot8c159 && window.__lot8c159.etat(); return s && s.ecritures ? s : null; } catch (x) { return null; } }
+      function statut159(id) { var s = s159(), r = null; if (s) s.ecritures.forEach(function (e) { if (e.id === id) r = e.statut; }); return r; }
+      function actif(l) { if (!l.fe159) return true; var st = statut159(l.fe159) || l.statutInitial; return st === 'PASSEE'; }
+      function enAttente(l) { return !!l.fe159 && !actif(l); }
+      function ordre(L) { return L.map(function (l, i) { return { l: l, i: i }; }).sort(function (a, b) { return a.l.date < b.l.date ? -1 : a.l.date > b.l.date ? 1 : ((b.l.montant > 0) - (a.l.montant > 0)) || (a.i - b.i); }).map(function (x) { return x.l; }); }
+      /* solde en fin de journée, pour chaque date : [[date, solde], …] */
+      function jours(ouv, L) {
+        var par = {}, ds = [], s = ouv;
+        L.forEach(function (l) { if (!actif(l)) return; if (par[l.date] == null) { par[l.date] = 0; ds.push(l.date); } par[l.date] += l.montant; });
+        ds.sort();
+        return ds.map(function (d) { s += par[d]; return [d, s]; });
+      }
+      function soldeAu(ouv, L, date) { var s = ouv; jours(ouv, L).forEach(function (j) { if (!date || j[0] <= date) s = j[1]; }); return s; }
+      function negJours(ouv, L) { return jours(ouv, L).filter(function (j) { return j[1] < 0; }); }
+      /* un mouvement qui rendrait le compte créditeur à sa date ou à une date postérieure (STORY-1153 AC-1, AC-2) :
+         on compare chaque jour AVANT et APRÈS ; un solde créditeur déjà là (hérité) n'est pas rejugé (AC-4) tant qu'on ne l'aggrave pas */
+      function refus(ouv, L, ajouts) {
+        var dmin = ajouts.reduce(function (m, a) { return a.date < m ? a.date : m; }, '9999-99-99'), av = jours(ouv, L), premier = null;
+        function avant(d) { var x = ouv; av.forEach(function (j) { if (j[0] <= d) x = j[1]; }); return x; }
+        jours(ouv, L.concat(ajouts)).forEach(function (j) { if (!premier && j[0] >= dmin && j[1] < 0 && j[1] < avant(j[0])) premier = { date: j[0], solde: j[1], manque: -j[1] }; });
+        return premier;
+      }
+      function plusTot(ouv, L, ligne) {
+        /* la première date où la sortie passe, toutes les dates suivantes comprises */
+        var ds = {}, d0 = ligne.date, out = null, k;
+        L.forEach(function (l) { ds[l.date] = 1; }); ds[D0.auj] = 1;
+        Object.keys(ds).sort().forEach(function (d) { if (out || d < d0) return; var t = cp(ligne); t.date = d; if (!refus(ouv, L, [t])) out = d; });
+        return out;
+      }
+
+      /* ═════ Les comptes ═════ */
+      function ca(c) { return S.cais[c]; }
+      function ouvCaisse(c) { return D0.caisse[c].ouverture.solde; }
+      function soldeCaisse(c) { return soldeAu(ouvCaisse(c), ca(c).lignes, D0.auj); }
+      function negCaisse(c) { return negJours(ouvCaisse(c), ca(c).lignes); }
+      function pfs(c) { return S.pf[c]; }
+      function pf(c, id) { var r = null; S.pf[c].forEach(function (p) { if (p.id === id) r = p; }); return r; }
+      function soldePf(p) { return soldeAu(p.ouverture.solde, p.lignes, D0.auj); }
+      /* frais calculés d'un mouvement de portefeuille : seulement ce que l'opérateur publie */
+      function fraisCalcules(op, type, montant, date, p) {
+        var G = D0.grilles;
+        if (type === 'retrait') {
+          if (op === 'Moov Money') {
+            if (montant > G.floozRetraitMax) return { f: null, txt: 'Au-delà de ' + fcfa(G.floozRetraitMax) + ', l’opérateur ne publie que des fourchettes : les frais se lisent sur son relevé.' };
+            var f = null; G.floozRetrait.forEach(function (t) { if (f == null && montant <= t[0]) f = t[1]; });
+            return { f: f, txt: 'Grille publiée par Moov Money pour un retrait' };
+          }
+          return { f: null, txt: 'Mixx by Yas ne publie pas sa grille de retrait : les frais se lisent sur son relevé.' };
+        }
+        if (type === 'remise') return { f: null, txt: 'Les frais d’une remise en banque se lisent sur le relevé de l’opérateur.' };
+        if (type === 'paye') {
+          var n = 0; p.lignes.forEach(function (l) { if (l.type === 'transfert' || l.typeMvt === 'paye') n++; });
+          if (op === 'Moov Money') return n < G.floozGratuits ? { f: 0, txt: 'Les ' + G.floozGratuits + ' premiers transferts sont gratuits chez Moov Money' } : { f: null, txt: 'Au-delà des ' + G.floozGratuits + ' transferts gratuits, le montant n’est pas publié : il se lit sur le relevé.' };
+          if (op === 'Mixx by Yas') {
+            var nj = 0; p.lignes.forEach(function (l) { if (l.date === date && l.typeMvt === 'paye') nj++; });
+            return nj < G.mixxGratuits ? { f: 0, txt: 'Les ' + G.mixxGratuits + ' premiers transferts de la journée sont gratuits chez Mixx by Yas' } : { f: rond(montant / 100), txt: 'À partir du ' + (G.mixxGratuits + 1) + 'e transfert du jour : 1 %' };
+          }
+        }
+        return { f: 0, txt: '' };
+      }
+      /* un mouvement saisi + ses frais, en lignes distinctes (STORY-1156 AC-3) */
+      function expand(L) {
+        var out = [];
+        L.forEach(function (l) {
+          var t = cp(l); var f = t.frais || 0; t.frais = 0; out.push(t);
+          if (f) out.push({ id: t.id + '-F', date: t.date, lib: 'Frais de l’opérateur : ' + t.lib.charAt(0).toLowerCase() + t.lib.slice(1), montant: -f, frais: 0, contre: '631', ref: t.ref, estFrais: true, fe159: null });
+        });
+        return out;
+      }
+
+      /* ── Ce qu'il reste à faire ── */
+      function arrAFaire(c) { var A = ca(c).A; return !A || A.etat !== 'FIGE'; }
+      function pfRel(c) { return (D0.releve[c] || {}); }
+      function relAFaire(c) { var n = 0; Object.keys(pfRel(c)).forEach(function (id) { var p = pf(c, id); if (p && p.statut === 'OUVERT' && (S.imp[c][id] || {}).etat !== 'PASSE') n++; }); return n; }
+      function enAttenteLignes(c) { var n = 0; ca(c).lignes.forEach(function (l) { if (enAttente(l)) n++; }); pfs(c).forEach(function (p) { p.lignes.forEach(function (l) { if (enAttente(l)) n++; }); }); return n; }
+      function ecartsOuverts(c) { return ca(c).ecarts.filter(function (e) { return e.etat === 'A_APURER'; }); }
+      function nbAFaire(c) { return (negCaisse(c).length ? 1 : 0) + (enAttenteLignes(c) ? 1 : 0) + (arrAFaire(c) ? 1 : 0) + relAFaire(c) + ecartsOuverts(c).length; }
+      function pastille() {
+        var cnt = document.querySelector('.atl-tab[data-atl-tab="caissemm"] .count'); if (!cnt || !S) return;
+        if (!S.ouvert) { cnt.textContent = 'Bientôt'; return; }
+        var n = nbAFaire(U.compta); cnt.textContent = n ? pl(n, 'à faire', 'à faire') : 'À jour';
+      }
+      function pisterE(c, t) { S.piste[c].push({ le: D0.auj, par: qui(), t: t }); }
+
+      /* ═════ L'arrêté de caisse ═════ */
+      function arrNeuf(c) { return { etat: 'ATTENTE', mode: 'total', total: null, coupures: {}, caissier: qui(), controleur: null, sigCaissier: null, sigControleur: null, demande: false, fige: null, theo: null, ecartPasse: false }; }
+      function A(c) { var a = ca(c).A; if (!a) a = ca(c).A = arrNeuf(c); return a; }
+      function totalDetail(a) { var t = 0; Object.keys(a.coupures).forEach(function (k) { t += (k.charAt(0) === 'p' ? +k.slice(1) : +k) * (+a.coupures[k] || 0); }); return t; }
+      function compteAr(c) { var a = A(c); if (a.etat !== 'ATTENTE' && a.compte != null) return a.compte; if (a.mode === 'detail') return totalDetail(a); return a.total != null && a.total !== '' ? Math.round(+a.total) : soldeCaisse(c); }
+      function theoAr(c) { var a = A(c); return a.etat !== 'ATTENTE' && a.theo != null ? a.theo : soldeCaisse(c); }
+      function phraseEcart(compte, theo) {
+        var e = compte - theo;
+        if (e === 0) return 'La caisse est juste : vous avez compté exactement ce que les écritures attendent (' + fcfa(theo) + ').';
+        if (e < 0) return 'Il manque ' + fcfa(-e) + ' dans la caisse : vous avez compté ' + fcfa(compte) + ', les écritures en attendent ' + fcfa(theo) + '.';
+        return 'Il y a ' + fcfa(e) + ' de trop dans la caisse : vous avez compté ' + fcfa(compte) + ', les écritures en attendent ' + fcfa(theo) + '.';
+      }
+      function ecrEcart(e) { return e < 0 ? [{ compte: '471', debit: -e, credit: 0 }, { compte: '571', debit: 0, credit: -e }] : [{ compte: '571', debit: e, credit: 0 }, { compte: '471', debit: 0, credit: e }]; }
+      function autreQue(c, nom) { var r = null; D0.personnes[c].forEach(function (p) { if (!r && p !== nom) r = p; }); return r; }
+      function pvTexte(c, a) {
+        var L = ['PROCÈS-VERBAL D’ARRÊTÉ DE CAISSE', compta(c).nom + ' — ' + lib('571'), 'Arrêté au ' + jjmmaa(D0.auj),
+          'Solde attendu d’après les écritures : ' + fcfa(a.theo), 'Total compté : ' + fcfa(a.compte), 'Écart : ' + fcfa(a.compte - a.theo)];
+        if (a.mode === 'detail') Object.keys(a.coupures).forEach(function (k) { if (+a.coupures[k]) L.push('  ' + (k.charAt(0) === 'p' ? 'pièce de ' + k.slice(1) : 'billet de ' + k) + ' × ' + a.coupures[k]); });
+        L.push('Caissier : ' + a.caissier + ' — signé le ' + jjmmaa(a.sigCaissier.le));
+        L.push('Contrôleur : ' + a.controleur + ' — signé le ' + jjmmaa(a.sigControleur.le));
+        return L.join('\n');
+      }
+
+      /* ═════ Les écritures qui naissent du relevé ═════ */
+      function ecrReleve(c, id) {
+        var R = D0.releve[c] && D0.releve[c][id], p = pf(c, id), ops = [], fr2 = [];
+        if (!R || !p) return [];
+        var refs = {}; p.lignes.forEach(function (l) { if (l.ref && !l.estFrais) refs[l.ref] = l; });
+        R.lignes.forEach(function (x) {
+          if (!refs[x.ref]) ops.push({ id: 'REL-' + x.ref, ref: x.ref, date: x.date, lib: x.montant >= 0 ? 'Paiement reçu le ' + jjmm(x.date) + ', absent du journal (le client n’est pas identifié)' : 'Paiement fait le ' + jjmm(x.date) + ', absent du journal',
+            lignes: x.montant >= 0 ? [{ compte: '552', debit: x.montant, credit: 0 }, { compte: '471', debit: 0, credit: x.montant }] : [{ compte: '471', debit: -x.montant, credit: 0 }, { compte: '552', debit: 0, credit: -x.montant }], montant: x.montant, kind: 'op' });
+          if (x.frais && !p.lignes.some(function (l) { return l.estFrais && l.ref === x.ref; })) fr2.push({ id: 'RELF-' + x.ref, ref: x.ref, date: x.date, lib: 'Frais de l’opérateur sur le transfert du ' + jjmm(x.date), lignes: [{ compte: '631', debit: x.frais, credit: 0 }, { compte: '552', debit: 0, credit: x.frais }], montant: -x.frais, kind: 'frais' });
+        });
+        return ops.concat(fr2);
+      }
+      function rapprochement(c, id) {
+        var R = D0.releve[c][id], p = pf(c, id), refsJ = {}, refsR = {}, ok = [], seulR = [], seulJ = [];
+        p.lignes.forEach(function (l) { if (l.ref && !l.estFrais) refsJ[l.ref] = l; });
+        R.lignes.forEach(function (x) { refsR[x.ref] = x; if (refsJ[x.ref]) ok.push(x); else seulR.push(x); });
+        p.lignes.forEach(function (l) { if (l.ref && !l.estFrais && !refsR[l.ref] && l.date >= R.lignes[0].date.slice(0, 8) + '01') seulJ.push(l); });
+        var s = R.ouverture, cont = true; R.lignes.forEach(function (x) { s += x.montant - x.frais; if (s !== x.solde) cont = false; });
+        return { ok: ok, seulR: seulR, seulJ: seulJ, continu: cont && s === R.cloture, calcule: s };
+      }
+
+      /* ═════ Rendu ═════ */
+      function pill(t, k) { return '<span class="cai-pill ' + k + '">' + esc(t) + '</span>'; }
+      function btn(label, act, opt) {
+        opt = opt || {};
+        var dis = opt.dis ? ' disabled' : '';
+        return '<button type="button" class="btn ' + (opt.prim ? 'btn-primary' : 'btn-ghost') + (opt.sm === false ? '' : ' btn-sm') + '" data-cai-act="' + act + '"' + (opt.id ? ' data-id="' + esc(opt.id) + '"' : '') + (opt.droit ? ' data-cai-droit="1"' : '') + (opt.title ? ' title="' + esc(opt.title) + '"' : '') + dis + '>' + label + '</button>';
+      }
+      function lien(label, act, id, dis) { return '<button type="button" class="cai-lien" data-cai-act="' + act + '"' + (id ? ' data-id="' + esc(id) + '"' : '') + (dis ? ' disabled' : '') + '>' + label + '</button>'; }
+
+      function hero(c) {
+        var n, p, h = '', cc = compta(c).nom;
+        var neg = negCaisse(c);
+        if (neg.length) {
+          var j = neg[0];
+          return '<div class="cai-hero bad"><div><b>La caisse a été négative : ' + fcfa(j[1]) + ' le ' + jjmm(j[0]) + '</b><span class="sub">Une dépense a été saisie avant l’argent qui la finance. La clôture de ce mois-là reste bloquée tant que ce n’est pas corrigé.</span></div><div class="cai-acts">' + btn('Voir comment corriger', 'vue', { prim: true, id: 'jcaisse', sm: false }) + '</div></div>';
+        }
+        n = enAttenteLignes(c);
+        if (n) return '<div class="cai-hero"><div><b>' + pl(n, 'encaissement attend', 'encaissements attendent') + ' d’être passé' + (n > 1 ? 's' : '') + '</b><span class="sub">Tant qu’il n’est pas passé, il n’entre ni dans la caisse ni dans le portefeuille : les soldes ci-dessous n’en tiennent pas compte.</span></div><div class="cai-acts">' + btn('Aller les passer', 'aller', { prim: true, id: 'ecritures', sm: false }) + '</div></div>';
+        if (arrAFaire(c)) {
+          var a = A(c);
+          var msg = a.etat === 'ATTENTE' ? 'Comptez les billets et les pièces, puis donnez le total : tout le reste se calcule.' : (a.sigCaissier ? 'Le caissier a signé : il reste la signature du contrôleur, une autre personne.' : 'Le comptage est enregistré : il manque les deux signatures.');
+          return '<div class="cai-hero"><div><b>' + (a.etat === 'ATTENTE' ? 'Comptez la caisse' : 'Terminez l’arrêté de caisse') + '</b><span class="sub">' + msg + '</span></div><div class="cai-acts">' + btn(a.etat === 'ATTENTE' ? 'Compter la caisse' : 'Reprendre l’arrêté', 'vue', { prim: true, id: 'arrete', sm: false }) + '</div></div>';
+        }
+        var ec = ecartsOuverts(c);
+        if (ec.length) return '<div class="cai-hero"><div><b>Un écart de caisse attend sa décision</b><span class="sub">' + fcfa(Math.abs(ec[0].montant)) + ' sont au compte d’attente. Dites ce qu’il est devenu : un manquant ou un excédent ne disparaît jamais seul.</span></div><div class="cai-acts">' + btn('Décider', 'apurer', { prim: true, id: ec[0].id, sm: false, droit: true, dis: !droitPrep() }) + '</div></div>';
+        n = relAFaire(c);
+        if (n) { var id = Object.keys(pfRel(c)).filter(function (i) { return (S.imp[c][i] || {}).etat !== 'PASSE'; })[0], P = pf(c, id), st = (S.imp[c][id] || {}).etat;
+          return '<div class="cai-hero"><div><b>' + (st === 'LU' ? 'Le relevé de ' + esc(P.operateur) + ' est lu : passez ce qui manque' : 'Importez le relevé de novembre de ' + esc(P.operateur)) + '</b><span class="sub">' + (st === 'LU' ? 'Prospera a retrouvé ce que vous aviez noté et propose le reste en un geste.' : 'Le fichier que l’opérateur vous a remis : Prospera retrouve ce que vous avez déjà noté et propose le reste.') + '</span></div><div class="cai-acts">' + btn(st === 'LU' ? 'Voir et passer' : 'Importer le relevé', 'vue', { prim: true, id: 'imp:' + id, sm: false }) + '</div></div>'; }
+        return '<div class="cai-hero ok"><div><b>' + IC.ok + ' Caisse et mobile money sont à jour</b><span class="sub">Rien ne manque pour ' + esc(cc) + ' : la caisse est comptée, les relevés sont passés.</span></div><div class="cai-acts">' + btn('Ajouter un mouvement de caisse', 'vue', { id: 'mvtc', sm: false, droit: true, dis: !droitPrep() }) + '</div></div>';
+      }
+
+      function carteCaisse(c) {
+        var a = A(c), neg = negCaisse(c), s = soldeCaisse(c), h = '';
+        var etatArr = a.etat === 'FIGE' ? pill('Arrêtée le ' + jjmmaa(D0.auj) + (a.compte - a.theo === 0 ? ' : juste' : ' : écart ' + fcfa(a.compte - a.theo)), a.compte - a.theo === 0 ? 'ok' : 'warn') : pill('Pas encore comptée', 'mute');
+        h += '<section class="cai-card' + (neg.length ? ' bad' : '') + '" data-cai-caisse><div class="top"><div><div class="t">' + esc(D0.caisse[c].lib) + ' <small style="display:inline">(compte ' + '571' + ')</small></div><small>Solde attendu au ' + jjmmaa(D0.auj) + ' : <b data-cai-solde-caisse>' + fcfa(s) + '</b> · ' + etatArr + '</small></div><div class="acts">' + btn('Compter la caisse', 'vue', { prim: arrAFaire(c) && !neg.length, id: 'arrete' }) + btn('Voir le journal', 'vue', { id: 'jcaisse' }) + btn('Ajouter un mouvement', 'vue', { id: 'mvtc', droit: true, dis: !droitPrep() }) + '</div></div>';
+        if (neg.length) h += '<div class="cai-note bad" style="margin:0 0.85rem 0.7rem">' + IC.warn + '<span>' + phraseNeg(c) + '</span></div>';
+        var pe = ca(c).plafE; if (pe != null && s > pe) h += '<div class="cai-note warn" style="margin:0 0.85rem 0.7rem">' + IC.warn + '<span>L’argent en caisse (' + fcfa(s) + ') dépasse le plafond que vous avez fixé (' + fcfa(pe) + '). Ce n’est pas un blocage : c’est à expliquer avant de clore le mois, par exemple en faisant une remise en banque.</span></div>';
+        return h + '</section>';
+      }
+      function phraseNeg(c) {
+        var neg = negCaisse(c), j = neg[0];
+        return 'La caisse a été à <b>' + fcfa(j[1]) + '</b> le ' + jjmm(j[0]) + ' : il manque une entrée de ' + fcfa(-j[1]) + ' avant cette date' + (neg.length > 1 ? ' (et ' + pl(neg.length - 1, 'autre jour', 'autres jours') + ' dans le même cas)' : '') + '. Ces écritures étaient déjà passées avant le contrôle : elles ne sont pas refusées, mais le mois ne peut pas être clos.';
+      }
+
+      function carteMM(c) {
+        var h = '<h4 class="cai-h">Mobile money</h4>';
+        var L = pfs(c);
+        h += '<div class="cai-list">' + L.map(function (p) { return cartePf(c, p); }).join('') + '</div>';
+        h += '<div class="cai-acts">' + btn('Ouvrir un portefeuille', 'vue', { id: 'ouvrir', droit: true, dis: !droitPrep() }) + '</div>';
+        return h;
+      }
+      function cartePf(c, p) {
+        var s = soldePf(p), ferme = p.statut === 'FERME', R = D0.releve[c] && D0.releve[c][p.id], im = (S.imp[c][p.id] || {}).etat;
+        var h = '<section class="cai-card' + (ferme ? ' ferme' : '') + '" data-cai-pf="' + esc(p.id) + '"><div class="top"><div><div class="t">' + esc(p.operateur) + ' ' + (ferme ? pill('Fermé le ' + jjmmaa(p.fermeLe), 'mute') : pill('Ouvert', 'ok')) + '</div><small>Numéro marchand ' + esc(p.numero) + ' · titulaire : ' + esc(p.titulaire) + ' · sous-compte ' + esc(p.sous) + ' de 552 · journal du mobile money</small>';
+        if (!ferme) h += '<small>Solde au ' + jjmmaa(D0.auj) + ' : <b data-cai-solde-pf="' + esc(p.id) + '">' + fcfa(s) + '</b>' + (R ? ' · ' + (im === 'PASSE' ? pill('Relevé passé', 'ok') : im === 'LU' ? pill('Relevé lu, à passer', 'warn') : pill('Relevé de novembre à importer', 'warn')) : '') + '</small>';
+        else h += '<small>' + esc(p.motifFermeture || 'Fermé.') + '</small>';
+        h += '</div><div class="acts">';
+        if (!ferme) h += btn(R ? (im === 'PASSE' ? 'Revoir le relevé' : 'Importer le relevé') : 'Importer un relevé', 'vue', { prim: !!R && im !== 'PASSE' && !negCaisse(c).length && !enAttenteLignes(c) && !arrAFaire(c), id: 'imp:' + p.id }) + btn('Voir le journal', 'vue', { id: 'jpf:' + p.id }) + btn('Ajouter un mouvement', 'vue', { id: 'mvtp:' + p.id, droit: true, dis: !droitPrep() });
+        else h += btn('Voir le journal', 'vue', { id: 'jpf:' + p.id });
+        h += '</div></div>';
+        if (!ferme) h += '<div class="foot"><small>Un numéro ne se modifie pas : s’il change, on ferme ce portefeuille et on en ouvre un autre, et c’est écrit à la piste.</small>' + lien('Fermer ce portefeuille', 'vue', 'fermer:' + p.id, !droitAssoc()) + (droitAssoc() ? '' : '<small>Seul l’associé ferme un portefeuille.</small>') + '</div>';
+        return h + '</section>';
+      }
+
+      /* ── le journal d'un compte ── */
+      function tblJournal(ouv, L, p) {
+        var O = ordre(L), s = ouv, h = '<div class="cai-sc"><table class="cai-tbl" data-cai-journal><thead><tr><th>Date</th><th>Ce qui s’est passé</th><th class="n">Entrée</th><th class="n">Sortie</th><th class="n">Solde</th></tr></thead><tbody>';
+        h += '<tr class="mute"><td>' + jjmm(p ? p.ouverture.date : D0.caisse[U.compta].ouverture.date) + '</td><td>Solde de départ</td><td class="n"></td><td class="n"></td><td class="n">' + fr(ouv) + '</td></tr>';
+        O.forEach(function (l) {
+          var ac = actif(l); if (ac) s += l.montant;
+          var neg = ac && s < 0;
+          var sub = [];
+          if (l.contre) sub.push('en face : ' + l.contre + ' ' + lib(l.contre));
+          if (l.ref) sub.push('réf. ' + l.ref);
+          if (l.estFrais) sub.push('ligne distincte');
+          if (l.corrige) sub.push('date corrigée (avant : ' + jjmm(l.corrige.de) + ')');
+          if (l.fe159 && !ac) sub.push('proposée, pas encore passée');
+          h += '<tr class="' + (neg ? 'neg' : '') + (ac ? '' : ' att') + '" data-cai-ligne="' + esc(l.id) + '"><td>' + jjmm(l.date) + '</td><td>' + esc(l.lib) + (sub.length ? '<small>' + esc(sub.join(' · ')) + '</small>' : '') + '</td><td class="n">' + (l.montant > 0 ? fr(l.montant) : '') + '</td><td class="n">' + (l.montant < 0 ? fr(-l.montant) : '') + '</td><td class="n">' + (ac ? fr(s) : '') + '</td></tr>';
+        });
+        return h + '</tbody></table></div>';
+      }
+      function panneauJournalCaisse(c) {
+        var h = '<section class="cai-pan" data-cai-pan="jcaisse"><div class="cai-pan-h"><h4>Journal de caisse</h4><p>Chaque entrée et chaque sortie d’espèces, avec le solde après chacune. Une ligne rouge veut dire que la caisse était à moins de zéro.</p></div>';
+        if (negCaisse(c).length) h += blocCorriger(c);
+        h += tblJournal(ouvCaisse(c), ca(c).lignes, null);
+        return h + '<div class="cai-acts">' + btn('Refermer', 'fermerVue') + '</div></section>';
+      }
+      function blocCorriger(c) {
+        var neg = negCaisse(c), j = neg[0], L = ca(c).lignes, cand = null, fix = null;
+        L.forEach(function (l) { if (l.date === j[0] && l.montant < 0 && (!cand || l.montant < cand.montant)) cand = l; });
+        if (cand) { var sans = L.filter(function (l) { return l.id !== cand.id; }); fix = plusTot(ouvCaisse(c), sans, cp(cand)); }
+        var h = '<div class="cai-corr" data-cai-corriger><div class="cai-note bad">' + IC.warn + '<span><b>Comment corriger.</b> ' + phraseNeg(c) + '</span></div><div class="cai-acts">';
+        if (cand && fix) h += btn('Dater « ' + esc(cand.lib.charAt(0).toLowerCase() + cand.lib.slice(1)) + ' » du ' + jjmmaa(fix), 'corriger', { prim: true, id: cand.id + '|' + fix, droit: true, dis: !droitPrep(), sm: false });
+        h += btn('Ajouter l’entrée qui manque', 'entreeManque', { id: j[0] + '|' + (-j[1]), droit: true, dis: !droitPrep(), sm: false }) + btn('Voir ce que dit la clôture du mois', 'aller', { id: 'cloture', sm: false }) + '</div>';
+        if (cand && fix) h += '<small style="color:var(--muted-fg)">Le mois est ouvert : la dépense est contre-passée puis passée de nouveau à la bonne date, et les deux écritures restent à la piste.</small>';
+        return h + '</div>';
+      }
+
+      function panneauJournalPf(c, id) {
+        var p = pf(c, id); if (!p) return '';
+        var h = '<section class="cai-pan" data-cai-pan="jpf"><div class="cai-pan-h"><h4>Journal de ' + esc(p.operateur) + ' · ' + esc(p.numero) + '</h4><p>Les paiements reçus et faits, les retraits et les remises en banque. Les frais de l’opérateur sont des lignes à part, jamais mélangées au montant.</p></div>';
+        h += tblJournal(p.ouverture.solde, p.lignes, p);
+        return h + '<div class="cai-acts">' + btn('Refermer', 'fermerVue') + '</div></section>';
+      }
+
+      /* ── l'arrêté ── */
+      function panneauArrete(c) {
+        var a = A(c), enreg = a.etat !== 'ATTENTE', theo = theoAr(c), cpt = compteAr(c), e = cpt - theo, h = '';
+        var fig = a.etat === 'FIGE';
+        h += '<section class="cai-pan" data-cai-pan="arrete"><div class="cai-pan-h"><h4>Arrêté de caisse du ' + jjmmaa(D0.auj) + '</h4><p>Comptez ce qu’il y a dans la caisse, donnez le total : Prospera le compare à ce que les écritures attendent, dit l’écart en une phrase et prépare le procès-verbal.</p></div>';
+        h += '<div class="cai-form" data-cai-form-arr><div class="row"><label>Ce que les écritures attendent<b class="cai-gros" data-cai-theo>' + fcfa(theo) + '</b></label>';
+        if (a.mode === 'total' || enreg) h += '<label>Total compté (en FCFA)<input type="number" min="0" step="1" inputmode="numeric" data-cai-total value="' + cpt + '"' + (enreg ? ' disabled' : '') + '></label>';
+        else h += '<label>Total compté<b class="cai-gros" data-cai-total-d>' + fcfa(cpt) + '</b></label>';
+        h += '</div>';
+        if (!enreg) h += '<small>Le total est déjà rempli avec ce que les écritures attendent : corrigez-le si votre comptage est différent.</small>';
+        if (enAttenteLignes(c) && c === 'cabinet') h += '<small>Une entrée en espèces du cabinet n’est pas encore passée : le solde attendu n’en tient pas compte.</small>';
+        h += '<div class="cai-note ' + (e === 0 ? '' : 'warn') + '" data-cai-ecart role="status">' + (e === 0 ? IC.ok : IC.warn) + '<span>' + esc(phraseEcart(cpt, theo)) + '</span></div>';
+        /* le billetage : facultatif */
+        h += '<details class="cai-det" data-cai-det="bille"' + (U.ouv.bille || a.mode === 'detail' ? ' open' : '') + '><summary>Compter par coupure (facultatif) <small style="display:inline;color:var(--muted-fg)">· un seul total suffit</small></summary><div style="padding:0.2rem 0.85rem 0.8rem">';
+        h += '<small>La table des coupures en francs CFA est à confirmer sur le site de la BCEAO. Remplir une ligne bascule le total sur la somme des coupures.</small>';
+        h += '<div class="cai-bil">' + D0.coupures.billets.map(function (b) { return ligneBil('billet', String(b), b, a, enreg); }).join('') + D0.coupures.pieces.map(function (b) { return ligneBil('pièce', 'p' + b, b, a, enreg); }).join('') + '</div>';
+        if (a.mode === 'detail' && !enreg) h += '<div class="cai-acts" style="margin-top:0.4rem">' + btn('Revenir à un seul total', 'totalSeul') + '</div>';
+        h += '</div></details>';
+        /* plafonds */
+        h += '<details class="cai-det" data-cai-det="plaf"' + (U.ouv.plaf ? ' open' : '') + '><summary>Plafonds de ce dossier (facultatifs) <small style="display:inline;color:var(--muted-fg)">· aucun n’est imposé</small></summary><div style="padding:0.2rem 0.85rem 0.8rem"><div class="row"><label>Plafond de l’argent en caisse<input type="number" min="0" step="1000" data-cai-plaf="E" value="' + (ca(c).plafE == null ? '' : ca(c).plafE) + '" placeholder="aucun" ' + (droitAssoc() ? '' : 'disabled') + '></label><label>Plafond d’une dépense en espèces<input type="number" min="0" step="1000" data-cai-plaf="D" value="' + (ca(c).plafD == null ? '' : ca(c).plafD) + '" placeholder="aucun" ' + (droitAssoc() ? '' : 'disabled') + '></label></div><small>Un dépassement n’empêche rien : il est à expliquer avant de clore le mois. Seul l’associé fixe un plafond.</small></div></details>';
+        h += '</div>';
+        /* étapes */
+        if (!enreg) {
+          h += '<div class="cai-acts" data-cai-etape="compte">' + btn(a.mode === 'detail' ? 'Enregistrer ce comptage' : (cpt === soldeCaisse(c) ? 'C’est ce que j’ai compté' : 'Enregistrer le comptage'), 'compter', { prim: true, droit: true, dis: !droitPrep(), sm: false }) + '</div>';
+        } else {
+          h += '<div class="cai-etapes" data-cai-etape="signatures">' + blocSign(c, a) + '</div>';
+          if (!fig && a.etat === 'COMPTE') h += '<div class="cai-acts">' + lien('Modifier le comptage', 'recompter', null, !droitPrep()) + '</div>';
+        }
+        if (fig) h += blocFige(c, a);
+        h += '<div class="cai-acts">' + btn('Refermer', 'fermerVue') + '</div></section>';
+        return h;
+      }
+      function ligneBil(nature, k, v, a, enreg) { var n = a.coupures[k] || ''; return '<label class="cai-cb"><span>' + (nature === 'billet' ? 'Billet de ' : 'Pièce de ') + fr(v) + '</span><input type="number" min="0" step="1" inputmode="numeric" data-cai-coup="' + k + '" value="' + n + '"' + (enreg ? ' disabled' : '') + '><em>' + (n ? fr(v * n) : '') + '</em></label>'; }
+      function blocSign(c, a) {
+        var h = '', moi = qui(), pers = D0.personnes[c];
+        h += '<div class="cai-sig"><div><b>1 · Le caissier</b><small>' + (a.sigCaissier ? IC.ok + ' ' + esc(a.caissier) + ' a signé le ' + jjmmaa(a.sigCaissier.le) : 'Celui qui a compté') + '</small></div>';
+        h += '<div class="acts">';
+        if (!a.sigCaissier) {
+          h += '<select data-cai-qui="caissier"' + (!droitPrep() ? ' disabled' : '') + '>' + pers.map(function (p) { return '<option' + (p === a.caissier ? ' selected' : '') + '>' + esc(p) + '</option>'; }).join('') + '</select>';
+          h += a.caissier === moi ? btn('Signer', 'signerCaissier', { prim: true, droit: true, dis: !droitPrep() }) : btn('Faire signer ' + esc(a.caissier) + ' (démonstration)', 'signerCaissier', { droit: true, dis: !droitPrep() });
+        }
+        h += '</div></div>';
+        h += '<div class="cai-sig"><div><b>2 · Le contrôleur</b><small>' + (a.sigControleur ? IC.ok + ' ' + esc(a.controleur) + ' a signé le ' + jjmmaa(a.sigControleur.le) : 'Une autre personne, qui vérifie le comptage') + '</small></div><div class="acts">';
+        if (!a.sigControleur) {
+          if (!a.sigCaissier) h += '<small>Après le caissier.</small>';
+          else {
+            var autres = pers.filter(function (p) { return p !== a.caissier; });
+            if (!a.controleur || a.controleur === a.caissier) a.controleur = autres[0];
+            h += '<select data-cai-qui="controleur">' + autres.map(function (p) { return '<option' + (p === a.controleur ? ' selected' : '') + '>' + esc(p) + '</option>'; }).join('') + '</select>';
+            h += a.controleur === moi ? btn('Signer', 'signerControleur', { prim: true, droit: true, dis: !droitPrep() }) : btn('Faire signer ' + esc(a.controleur) + ' (démonstration)', 'signerControleur', { prim: true, droit: true, dis: !droitPrep() });
+          }
+        }
+        h += '</div></div>';
+        if (a.sigCaissier && !a.sigControleur) h += '<small style="color:var(--muted-fg)">Le caissier et le contrôleur sont deux personnes différentes : la même personne ne peut pas signer les deux fois.</small>';
+        return h;
+      }
+      function blocFige(c, a) {
+        var e = a.compte - a.theo, h = '<div class="cai-fige" data-cai-fige><div class="top"><div><b>' + IC.lock + ' Procès-verbal signé et figé</b><small>Rangé dans les archives du dossier. Empreinte (SHA-256) : <code data-cai-sha>' + esc(a.fige.sha) + '</code></small></div><div class="acts">' + btn('Télécharger le procès-verbal', 'pv', { prim: true }) + '</div></div>';
+        if (e !== 0) {
+          if (a.ecartPasse) h += '<div class="cai-note">' + IC.ok + '<span>L’écart de ' + fcfa(Math.abs(e)) + ' est au compte d’attente (471). Il reste à décider ce qu’il est devenu, dans « Écarts à décider » plus bas.</span></div>';
+          else h += '<div class="cai-ecr"><b>Écriture d’écart proposée</b><small>Le compte d’attente reçoit l’écart, il ne disparaît jamais dans une autre ligne. Tant qu’il n’est pas décidé, la clôture du mois le signale.</small>' + tblEcr(ecrEcart(e)) + '<div class="cai-acts">' + btn('Passer l’écriture d’écart', 'passerEcart', { prim: true, droit: true, dis: !droitPrep(), sm: false }) + '</div></div>';
+        }
+        return h + '</div>';
+      }
+      function tblEcr(L) {
+        var h = '<div class="cai-sc"><table class="cai-tbl"><thead><tr><th>Compte</th><th>Libellé</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead><tbody>';
+        L.forEach(function (l) { h += '<tr><td class="cpt">' + esc(l.compte) + '</td><td>' + esc(lib(l.compte)) + '</td><td class="n">' + (l.debit ? fr(l.debit) : '') + '</td><td class="n">' + (l.credit ? fr(l.credit) : '') + '</td></tr>'; });
+        return h + '</tbody></table></div>';
+      }
+
+      /* ── un mouvement saisi ── */
+      var TYPES_C = [['recu', 'J’ai encaissé en espèces'], ['paye', 'J’ai payé en espèces'], ['remise', 'Remise d’espèces en banque']];
+      var TYPES_P = [['recu', 'Paiement reçu'], ['paye', 'Paiement fait'], ['retrait', 'Retrait en agence'], ['remise', 'Remise en banque']];
+      var LIB_TYPE = { recu: "Paiement d'un client", paye: 'Paiement à un fournisseur', retrait: 'Retrait en agence (espèces versées en caisse)', remise: 'Remise en banque (virement vers le compte bancaire)' };
+      function nouveauMvt(kind, pfid) { return { kind: kind, pf: pfid || null, type: 'recu', date: D0.auj, montant: '', lib: kind === 'caisse' ? 'Ventes encaissées en espèces' : LIB_TYPE.recu }; }
+      function mvLignes(c) {
+        var m = U.mv, mt = Math.round(+m.montant || 0), out = [], sens = (m.type === 'recu' || (m.kind === 'caisse' && m.type === 'recu')) ? 1 : -1;
+        if (!(mt > 0) || !m.date) return { lignes: [], mt: mt, f: null, calc: null };
+        var l = { id: 'N-' + (S.seq + 1), date: m.date, lib: m.lib || '', montant: sens * mt, frais: 0, contre: m.type === 'recu' ? '411' : (m.type === 'paye' ? '401' : '585'), ref: m.kind === 'caisse' ? null : 'SAISI-' + (S.seq + 1), v585: m.type === 'remise' || m.type === 'retrait', typeMvt: m.type, fe159: null };
+        var calc = null;
+        if (m.kind === 'pf') {
+          var p = pf(c, m.pf); calc = fraisCalcules(p.operateur, m.type, mt, m.date, p);
+          if (calc.f) l.frais = calc.f;
+        }
+        out.push(l);
+        return { lignes: m.kind === 'pf' ? expand(out) : out, mt: mt, calc: calc, brut: l };
+      }
+      function ouvDe(c, m) { return m.kind === 'caisse' ? ouvCaisse(c) : pf(c, m.pf).ouverture.solde; }
+      function lignesDe(c, m) { return m.kind === 'caisse' ? ca(c).lignes : pf(c, m.pf).lignes; }
+      function liveMvt(c) {
+        var m = U.mv, r = mvLignes(c), ph = '', ok = false, h = '';
+        if (!(r.mt > 0)) return { html: '<small>Donnez un montant : Prospera calcule le reste.</small>', ok: false };
+        var rf = refus(ouvDe(c, m), lignesDe(c, m), r.lignes);
+        var nom = m.kind === 'caisse' ? 'La caisse' : 'Le portefeuille ' + pf(c, m.pf).operateur;
+        if (rf) {
+          ph = nom + ' passerait à <b>' + fcfa(rf.solde) + '</b> le ' + jjmm(rf.date) + ' : il manque une entrée de ' + fcfa(rf.manque) + ' avant cette date.';
+          var t = r.lignes[0], fix = plusTot(ouvDe(c, m), lignesDe(c, m), t);
+          h = '<div class="cai-note bad" data-cai-refus role="alert">' + IC.warn + '<span>' + ph + ' <b>Ce qu’il faut faire :</b> ' + (fix ? 'mettre la sortie au ' + jjmmaa(fix) + ', ou ' : '') + 'passer d’abord l’entrée qui manque (une vente, une remise de la banque).</span></div><div class="cai-acts">' + (fix ? btn('Mettre la sortie au ' + jjmmaa(fix), 'dateMvt', { id: fix, sm: true }) : '') + btn('Ajouter l’entrée qui manque', 'entreeManque', { id: rf.date + '|' + rf.manque, droit: true, dis: !droitPrep() }) + '</div>';
+          ok = false;
+        } else {
+          ok = true;
+          var pd = ca(c).plafD;
+          if (m.kind === 'caisse' && m.type === 'paye' && pd != null && r.mt > pd) h += '<div class="cai-note warn" role="status">' + IC.warn + '<span>Cette dépense dépasse le plafond d’une dépense en espèces (' + fcfa(pd) + '). Elle passe, mais elle sera à expliquer avant de clore le mois.</span></div>';
+          if (r.calc && m.type !== 'recu') {
+            h += '<div class="cai-note" role="status" data-cai-frais>' + IC.info + '<span>' + (r.calc.f != null ? '<b>Frais calculés : ' + fcfa(r.calc.f) + '.</b> ' + esc(r.calc.txt) + (r.calc.f ? '. Ils seront passés sur une ligne à part.' : '.') : esc(r.calc.txt)) + '</span></div>';
+          }
+          h += '<small>' + (m.kind === 'caisse' ? 'La caisse passe de ' + fcfa(soldeAu(ouvDe(c, m), lignesDe(c, m), m.date)) + ' à ' + fcfa(soldeAu(ouvDe(c, m), lignesDe(c, m).concat(r.lignes), m.date)) + ' le ' + jjmmaa(m.date) + '.' : '') + (m.type === 'retrait' ? ' Les espèces entrent en caisse le même jour, par les virements internes (585).' : (m.type === 'remise' ? ' Le mouvement passe par les virements internes (585) : l’arrivée en banque doit suivre pour que le mois puisse être clos.' : '')) + '</small>';
+        }
+        return { html: h, ok: ok };
+      }
+      function panneauMvt(c) {
+        var m = U.mv, caisse = m.kind === 'caisse', T = caisse ? TYPES_C : TYPES_P;
+        var h = '<section class="cai-pan" data-cai-pan="mvt"><div class="cai-pan-h"><h4>' + (caisse ? 'Ajouter un mouvement de caisse' : 'Ajouter un mouvement : ' + esc(pf(c, m.pf).operateur)) + '</h4><p>Un compte de caisse ou de monnaie électronique ne devient jamais créditeur : si le mouvement le rend négatif, Prospera le dit et propose quoi faire.</p></div>';
+        h += '<div class="cai-form"><div class="cai-chips" role="group" aria-label="Nature du mouvement">' + T.map(function (t) { return '<button type="button" class="cai-chip" data-cai-type="' + t[0] + '" aria-pressed="' + (m.type === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
+        h += '<div class="row"><label>Date<input type="date" data-cai-mv="date" value="' + esc(m.date) + '" max="' + D0.auj + '"></label><label>Montant (FCFA)<input type="number" min="0" step="1" inputmode="numeric" data-cai-mv="montant" value="' + esc(m.montant) + '"></label><label style="flex:1;min-width:12rem">Ce que c’est<input type="text" data-cai-mv="lib" value="' + esc(m.lib) + '"></label></div>';
+        var lv = liveMvt(c);
+        h += '<div data-cai-live>' + lv.html + '</div>';
+        h += '<div class="cai-acts">' + btn('Passer ce mouvement', 'passerMvt', { prim: true, droit: true, dis: !lv.ok || !droitPrep(), sm: false }) + btn('Annuler', 'fermerVue') + '</div></div></section>';
+        return h;
+      }
+
+      /* ── ouvrir / fermer un portefeuille ── */
+      function panneauOuvrir(c) {
+        var o = U.ouvrir, h = '<section class="cai-pan" data-cai-pan="ouvrir"><div class="cai-pan-h"><h4>Ouvrir un portefeuille de mobile money</h4><p>Un portefeuille par opérateur et par numéro. Il ouvre son propre sous-compte de 552 et son propre journal.</p></div><div class="cai-form"><div class="row"><label>Opérateur<select data-cai-ou="operateur">' + D0.operateurs.map(function (x) { return '<option' + (x === o.operateur ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></label>';
+        if (o.operateur.indexOf('Autre') === 0) h += '<label>Nom de l’opérateur<input type="text" data-cai-ou="autre" value="' + esc(o.autre) + '"></label>';
+        h += '<label>Numéro marchand<input type="text" inputmode="tel" data-cai-ou="numero" value="' + esc(o.numero) + '" placeholder="+228 …"></label></div>';
+        h += '<small>Le titulaire est toujours l’entreprise (' + esc(compta(c).nom) + '), jamais un salarié : ce n’est pas modifiable.</small>';
+        h += '<div class="cai-acts">' + btn('Ouvrir le portefeuille', 'ouvrirok', { prim: true, droit: true, dis: !droitPrep() || !(o.numero.replace(/\D/g, '').length >= 8) || (o.operateur.indexOf('Autre') === 0 && !o.autre.trim()), sm: false }) + btn('Annuler', 'fermerVue') + '</div></div></section>';
+        return h;
+      }
+      function panneauFermer(c, id) {
+        var p = pf(c, id), s = soldePf(p), h = '<section class="cai-pan" data-cai-pan="fermer"><div class="cai-pan-h"><h4>Fermer le portefeuille ' + esc(p.operateur) + ' · ' + esc(p.numero) + '</h4><p>Un portefeuille fermé garde son journal, mais plus aucun mouvement ne peut y être saisi.</p></div><div class="cai-form">';
+        if (s !== 0) h += '<div class="cai-note bad" role="alert">' + IC.warn + '<span>Il reste ' + fcfa(s) + ' dans ce portefeuille : videz-le d’abord par une remise en banque, puis fermez-le.</span></div><div class="cai-acts">' + btn('Faire la remise en banque', 'vue', { id: 'mvtp:' + p.id, droit: true, dis: !droitPrep() }) + btn('Annuler', 'fermerVue') + '</div>';
+        else h += '<div class="row"><label style="flex:1;min-width:14rem">Pourquoi ?<select data-cai-ou="motifFerm">' + ['Le numéro a changé', 'Le contrat avec l’opérateur est terminé', 'Le portefeuille n’est plus utilisé', AUTRE].map(function (x, i) { return '<option value="' + i + '"' + (U.motifFerm === i ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></label></div><div class="cai-acts">' + btn('Fermer le portefeuille', 'fermerpf', { prim: true, id: p.id, droit: true, dis: !droitAssoc(), sm: false }) + btn('Annuler', 'fermerVue') + '</div>';
+        return h + '</div></section>';
+      }
+
+      /* ── l'import du relevé ── */
+      function panneauImport(c, id) {
+        var p = pf(c, id), R = D0.releve[c] && D0.releve[c][id], I = S.imp[c][id] || { etat: 'NON' };
+        var h = '<section class="cai-pan" data-cai-pan="imp"><div class="cai-pan-h"><h4>Relevé de ' + esc(p.operateur) + ' · ' + esc(p.numero) + '</h4><p>Déposez le fichier que l’opérateur vous a remis, tel quel. Prospera retrouve ce que vous avez déjà noté, met à part ce qui manque et vérifie que le solde tombe juste.</p></div>';
+        if (!R) {
+          h += '<div class="cai-empty"><p style="margin:0 0 0.5rem">Aucun relevé de démonstration pour ce portefeuille.</p><small>Le format des relevés de ' + esc(p.operateur) + ' n’est pas connu (aucun relevé réel n’a encore été fourni). Au premier dépôt, vous dites une fois quelle colonne est la date, la référence, le montant, les frais et le solde : Prospera retient ce choix pour les relevés suivants.</small><div class="cai-acts" style="justify-content:center;margin-top:0.6rem">' + btn('Choisir un fichier', 'noop', { dis: true }) + '</div></div>';
+          return h + '<div class="cai-acts">' + btn('Refermer', 'fermerVue') + '</div></section>';
+        }
+        h += '<div class="cai-fich"><b>' + esc(R.fichier) + '</b><small>Exemple de démonstration (ce n’est pas un vrai relevé de l’opérateur) · fichier ' + esc(R.type) + ' · ouverture ' + fcfa(R.ouverture) + '</small></div>';
+        h += '<details class="cai-det" data-cai-det="profil"><summary>Les colonnes retenues <small style="display:inline;color:var(--muted-fg)">· ' + esc(R.profil.source) + '</small></summary><div style="padding:0.2rem 0.85rem 0.7rem"><small>Dates au format ' + esc(R.profil.formatDate) + ', séparateur « ' + esc(R.profil.separateur) + ' ». Ce choix est gardé pour ce portefeuille.</small><div class="cai-profil">' + R.profil.colonnes.map(function (x) { return '<span><em>' + esc(x[0] === 'date' ? 'Date' : x[0] === 'ref' ? 'Référence' : x[0] === 'lib' ? 'Libellé' : x[0] === 'montant' ? 'Montant' : x[0] === 'frais' ? 'Frais' : 'Solde') + '</em> ← colonne « ' + esc(x[1]) + ' »</span>'; }).join('') + '</div></div></details>';
+        if (I.etat === 'NON') {
+          h += '<div class="cai-acts">' + btn('Importer le relevé', 'importer', { id: id, prim: true, droit: true, dis: !droitPrep(), sm: false }) + btn('Refermer', 'fermerVue') + '</div></section>';
+          return h;
+        }
+        var Rp = rapprochement(c, id), ec = ecrReleve(c, id);
+        h += '<div class="cai-note ' + (Rp.continu ? '' : 'bad') + '" data-cai-solde-releve>' + (Rp.continu ? IC.ok : IC.warn) + '<span>' + (Rp.continu ? 'Le solde du relevé tombe juste : ' + fcfa(R.ouverture) + ' au départ, plus ce qui est entré, moins ce qui est sorti et les frais, donne ' + fcfa(R.cloture) + '.' : 'Le solde du relevé ne tombe pas juste : ' + fcfa(Rp.calcule) + ' calculés contre ' + fcfa(R.cloture) + ' lus. Vérifiez le fichier avant de passer quoi que ce soit.') + '</span></div>';
+        h += '<div class="cai-tr" data-cai-resume><div><small>Retrouvées dans votre journal</small><b>' + Rp.ok.length + '</b></div><div><small>Dans le relevé seulement</small><b>' + Rp.seulR.length + '</b></div><div><small>Dans votre journal seulement</small><b>' + Rp.seulJ.length + '</b></div></div>';
+        if (ec.length) {
+          h += '<div class="cai-hero"><div><b>Prospera propose ' + pl(ec.length, 'écriture', 'écritures') + '</b><span class="sub">' + ec.map(function (e) { return esc(e.lib) + ' (' + fcfa(Math.abs(e.montant)) + ')'; }).join(' ; ') + '.</span></div><div class="cai-acts">' + btn('Passer ' + (ec.length > 1 ? 'les ' + ec.length + ' écritures' : 'l’écriture'), 'passerRel', { id: id, prim: true, droit: true, dis: !droitPrep(), sm: false }) + '</div></div>';
+          ec.forEach(function (e) { h += '<details class="cai-det"><summary>' + esc(e.lib) + '</summary>' + tblEcr(e.lignes) + '</details>'; });
+        } else h += '<div class="cai-note">' + IC.ok + '<span>Tout ce que le relevé contient est dans votre journal : rien à passer.</span></div>';
+        if (Rp.seulJ.length) {
+          h += '<div class="cai-susp" data-cai-suspens><b>Ce qui reste en suspens</b><small>Ces opérations sont dans votre journal mais pas sur le relevé : elles ne sont jamais écartées, elles attendent d’être retrouvées.</small>' + Rp.seulJ.map(function (l) { return '<span>' + jjmm(l.date) + ' · ' + esc(l.lib) + ' · ' + fcfa(l.montant) + ' · réf. ' + esc(l.ref) + '</span>'; }).join('') + '</div>';
+        }
+        if (I.etat === 'PASSE') {
+          var sj = soldePf(p), sus = Rp.seulJ.reduce(function (t, l) { return t + l.montant; }, 0);
+          h += '<div class="cai-note" data-cai-equation>' + (sj === R.cloture + sus ? IC.ok : IC.warn) + '<span>Solde du relevé ' + fcfa(R.cloture) + ' + opérations du journal en suspens ' + fcfa(sus) + ' = journal ' + fcfa(sj) + (sj === R.cloture + sus ? '. Le portefeuille est rapproché.' : '. Il reste un écart à comprendre.') + '</span></div>';
+        }
+        return h + '<div class="cai-acts">' + btn('Refermer', 'fermerVue') + '</div></section>';
+      }
+
+      /* ── les écarts de caisse à décider ── */
+      function panneauEcarts(c) {
+        var L = ca(c).ecarts; if (!L.length) return '';
+        var h = '<section class="cai-pan" data-cai-pan="ecarts"><div class="cai-pan-h"><h4>Écarts de caisse à décider</h4><p>Un manquant ou un excédent reste au compte d’attente jusqu’à une décision écrite.</p></div><div class="cai-list">';
+        L.forEach(function (e) {
+          h += '<div class="cai-card' + (e.etat === 'A_APURER' ? ' att' : '') + '" data-cai-ecart-l="' + esc(e.id) + '"><div class="top"><div><div class="t">' + (e.montant < 0 ? 'Manquant' : 'Excédent') + ' de ' + fcfa(Math.abs(e.montant)) + ' · arrêté du ' + jjmmaa(e.date) + '</div><small>' + (e.etat === 'APURE' ? IC.ok + ' ' + esc(e.motif) + ' (' + esc(e.par) + ', le ' + jjmmaa(e.le) + ')' : 'Au compte d’attente depuis le ' + jjmmaa(e.date) + '.') + '</small></div><div class="acts">' + (e.etat === 'A_APURER' && U.apurer !== e.id ? btn('Décider', 'apurer', { id: e.id, prim: true, droit: true, dis: !droitPrep() }) : '') + '</div></div>';
+          if (U.apurer === e.id && e.etat === 'A_APURER') {
+            var autre = U.motifA === D0.motifsApurement.length - 1, ok = !autre || (U.texteA || '').trim();
+            h += '<div class="cai-form" style="margin:0 0.85rem 0.7rem"><div class="row"><label style="flex:1;min-width:14rem">Ce que cet écart est devenu<select data-cai-motifa>' + D0.motifsApurement.filter(function (x, i) { return e.montant < 0 ? x.indexOf('Excédent') !== 0 : x.indexOf('Excédent') === 0 || x === AUTRE; }).map(function (x) { var i = D0.motifsApurement.indexOf(x); return '<option value="' + i + '"' + (U.motifA === i ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></label>' + (autre ? '<label>Le motif<input type="text" data-cai-texte value="' + esc(U.texteA || '') + '" placeholder="Écrivez le motif"></label>' : '') + '</div><div class="cai-acts">' + btn('Écrire la décision', 'apurerok', { id: e.id, prim: true, droit: true, dis: !droitPrep() || !ok }) + btn('Annuler', 'fermerVue') + '</div></div>';
+          }
+          h += '</div>';
+        });
+        return h + '</div></section>';
+      }
+
+      function piste(c) {
+        var L = S.piste[c];
+        var h = '<details class="cai-det" data-cai-piste><summary>La piste · ' + pl(L.length, 'ligne', 'lignes') + '</summary><div style="padding:0.2rem 0.85rem 0.7rem;font-size:0.8rem;display:flex;flex-direction:column;gap:0.25rem">';
+        if (!L.length) h += '<span style="color:var(--muted-fg)">Rien n’a encore été écrit pour la caisse et le mobile money.</span>';
+        L.forEach(function (x) { h += '<span>' + jjmmaa(x.le) + ' · ' + esc(x.par) + ' · ' + esc(x.t) + '</span>'; });
+        return h + '</div></details>';
+      }
+
+      function rend() {
+        if (!S) return;
+        pastille();
+        if (!S.ouvert) { root.innerHTML = '<div class="cai-head"><div><h3>Caisse et mobile money</h3></div></div><div class="cai-empty"><p style="margin:0 0 0.6rem">La caisse et le mobile money ne sont pas encore ouverts pour votre cabinet.</p><button type="button" class="btn btn-primary btn-sm" data-cai-act="demander">Demander l’ouverture</button></div>'; return; }
+        var c = U.compta, cc = compta(c), v = U.vue || '';
+        var h = '<div class="cai-head"><div><h3>Caisse et mobile money</h3><p>' + (c === 'kossi' ? 'La caisse et les portefeuilles de ' + esc(cc.nom) + ' : on compte, on importe le relevé, et rien ne devient jamais négatif.' : 'La caisse et le portefeuille du cabinet lui-même : leurs encaissements viennent des factures d’honoraires.') + '</p></div>';
+        h += '<div class="cai-who" role="group" aria-label="Quelle comptabilité">' + D0.comptas.map(function (x) { var n = nbAFaire(x.id); return '<button type="button" class="cai-chip" data-cai-compta="' + x.id + '" aria-pressed="' + (U.compta === x.id) + '">' + esc(x.court) + (n ? ' · ' + pl(n, 'point', 'points') : ' · à jour') + '</button>'; }).join('') + '</div></div>';
+        if (U.msg) h += '<div class="cai-note" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
+        h += hero(c);
+        h += carteCaisse(c);
+        if (v === 'arrete') h += panneauArrete(c);
+        else if (v === 'jcaisse') h += panneauJournalCaisse(c);
+        else if (v === 'mvtc' && U.mv) h += panneauMvt(c);
+        h += carteMM(c);
+        if (v.indexOf('jpf:') === 0) h += panneauJournalPf(c, v.slice(4));
+        else if (v.indexOf('imp:') === 0) h += panneauImport(c, v.slice(4));
+        else if (v.indexOf('mvtp:') === 0 && U.mv) h += panneauMvt(c);
+        else if (v === 'ouvrir') h += panneauOuvrir(c);
+        else if (v.indexOf('fermer:') === 0) h += panneauFermer(c, v.slice(7));
+        h += panneauEcarts(c);
+        h += piste(c);
+        root.innerHTML = h;
+      }
+
+      /* ═════ Les gestes ═════ */
+      function ouvrirVue(id) {
+        var c = U.compta;
+        U.vue = id; U.msg = null; U.mv = null; U.apurer = null;
+        if (id === 'mvtc') U.mv = nouveauMvt('caisse');
+        else if (id.indexOf('mvtp:') === 0) U.mv = nouveauMvt('pf', id.slice(5));
+        else if (id === 'ouvrir') U.ouvrir = { operateur: D0.operateurs[0], autre: '', numero: '' };
+        else if (id.indexOf('fermer:') === 0) U.motifFerm = 0;
+      }
+      function ajouterLigne(c, l) { ca(c).lignes.push(l); }
+      function passerMvt() {
+        var c = U.compta, m = U.mv, r = mvLignes(c); if (!droitPrep() || !(r.mt > 0) || refus(ouvDe(c, m), lignesDe(c, m), r.lignes)) return;
+        S.seq++;
+        r.lignes.forEach(function (l, i) { l.id = (i ? 'N-' + S.seq + '-F' : 'N-' + S.seq); l.src = 'FE-162'; });
+        r.lignes.forEach(function (l) { lignesDe(c, m).push(l); });
+        if (m.kind === 'pf' && m.type === 'retrait') { S.seq++; ca(c).lignes.push({ id: 'N-' + S.seq, date: m.date, lib: 'Retrait ' + pf(c, m.pf).operateur + ' (espèces reçues)', montant: r.mt, v585: true, contre: '585', src: 'FE-162' }); }
+        pisterE(c, 'Mouvement passé : ' + (m.lib || LIB_TYPE[m.type]) + ' (' + fcfa(r.lignes[0].montant) + ') le ' + jjmmaa(m.date) + (m.kind === 'pf' ? ', ' + pf(c, m.pf).operateur : ', caisse') + '.');
+        U.msg = 'Mouvement passé : ' + (m.kind === 'caisse' ? 'la caisse est à ' + fcfa(soldeCaisse(c)) : 'le portefeuille est à ' + fcfa(soldePf(pf(c, m.pf)))) + '.';
+        U.vue = null; U.mv = null;
+      }
+      function agir(a, id) {
+        var c = U.compta, x, n, p;
+        if (a === 'vue') { if (U.vue === id) { U.vue = null; U.mv = null; } else ouvrirVue(id); }
+        else if (a === 'fermerVue') { U.vue = null; U.mv = null; U.apurer = null; }
+        else if (a === 'aller') { aller(id); return; }
+        else if (a === 'demander') { notify('success', 'Demande envoyée', 'Money Vibes ouvre la caisse et le mobile money pour votre cabinet.'); return; }
+        else if (a === 'noop') { return; }
+        else if (a === 'compter') {
+          if (!droitPrep()) return;
+          var ar = A(c); ar.compte = compteAr(c); ar.theo = soldeCaisse(c); ar.etat = 'COMPTE'; ar.caissier = qui(); ar.controleur = autreQue(c, ar.caissier);
+          pisterE(c, 'Caisse comptée : ' + fcfa(ar.compte) + ' pour ' + fcfa(ar.theo) + ' attendus' + (ar.mode === 'detail' ? ' (comptage par coupure)' : '') + '.');
+          U.msg = null;
+        }
+        else if (a === 'recompter') { if (!droitPrep()) return; var a2 = A(c); a2.etat = 'ATTENTE'; a2.total = a2.compte; a2.sigCaissier = null; a2.sigControleur = null; }
+        else if (a === 'totalSeul') { var a3 = A(c); a3.mode = 'total'; a3.total = totalDetail(a3); a3.coupures = {}; }
+        else if (a === 'signerCaissier') { if (!droitPrep()) return; var s1 = A(c); s1.sigCaissier = { par: s1.caissier, le: D0.auj }; if (s1.controleur === s1.caissier) s1.controleur = autreQue(c, s1.caissier); pisterE(c, 'Procès-verbal d’arrêté de caisse signé par le caissier : ' + s1.caissier + '.'); }
+        else if (a === 'signerControleur') {
+          if (!droitPrep()) return; var s2 = A(c);
+          if (!s2.sigCaissier) return;
+          if (s2.controleur === s2.caissier) { U.msg = 'Le caissier et le contrôleur doivent être deux personnes différentes.'; rend(); return; }
+          s2.sigControleur = { par: s2.controleur, le: D0.auj };
+          s2.etat = 'FIGE'; s2.fige = { sha: sha256(pvTexte(c, s2)), le: D0.auj };
+          pisterE(c, 'Procès-verbal signé par le contrôleur ' + s2.controleur + ', figé et rangé aux archives du dossier.');
+          notify('success', 'Procès-verbal figé', 'Il est rangé aux archives du dossier.');
+        }
+        else if (a === 'pv') { telechargerPv(c); return; }
+        else if (a === 'passerEcart') {
+          if (!droitPrep()) return; var s3 = A(c), e = s3.compte - s3.theo; if (!e || s3.ecartPasse) return;
+          S.seq++; ajouterLigne(c, { id: 'ECART-' + S.seq, date: D0.auj, lib: e < 0 ? 'Manquant constaté à l’arrêté de caisse' : 'Excédent constaté à l’arrêté de caisse', montant: e, contre: '471', src: 'FE-162', ecart: true });
+          s3.ecartPasse = true; ca(c).ecarts.push({ id: 'EC-' + S.seq, montant: e, date: D0.auj, etat: 'A_APURER' });
+          pisterE(c, 'Écriture d’écart passée au compte d’attente : ' + fcfa(Math.abs(e)) + ' (' + (e < 0 ? 'manquant' : 'excédent') + ').');
+          U.msg = 'Écriture d’écart passée : la caisse attendue est maintenant ' + fcfa(soldeCaisse(c)) + '.';
+        }
+        else if (a === 'apurer') { if (!droitPrep()) return; U.vue = null; U.apurer = id; U.motifA = null; U.texteA = ''; ca(c).ecarts.forEach(function (z) { if (z.id === id) U.motifA = z.montant < 0 ? 0 : 2; }); }
+        else if (a === 'apurerok') {
+          if (!droitPrep()) return; var mo = D0.motifsApurement[U.motifA], tx = U.motifA === D0.motifsApurement.length - 1 ? (U.texteA || '').trim() : mo; if (!tx) return;
+          ca(c).ecarts.forEach(function (z) { if (z.id === id) { z.etat = 'APURE'; z.motif = tx; z.par = qui(); z.le = D0.auj; } });
+          pisterE(c, 'Écart de caisse décidé : ' + tx + '.'); U.apurer = null; U.msg = 'La décision est écrite à la piste.';
+        }
+        else if (a === 'corriger') {
+          if (!droitPrep()) return; x = id.split('|');
+          ca(c).lignes.forEach(function (l) { if (l.id === x[0]) { l.corrige = { de: l.date, par: qui(), le: D0.auj }; l.date = x[1]; } });
+          pisterE(c, 'Dépense du ' + jjmmaa(ca(c).lignes.filter(function (l) { return l.id === x[0]; })[0].corrige.de) + ' contre-passée et passée de nouveau le ' + jjmmaa(x[1]) + '.');
+          U.msg = 'La dépense est datée du ' + jjmmaa(x[1]) + ' : la caisse n’est plus jamais négative.';
+        }
+        else if (a === 'entreeManque') {
+          if (!droitPrep()) return; x = id.split('|');
+          U.vue = 'mvtc'; U.mv = nouveauMvt('caisse'); U.mv.type = 'recu'; U.mv.date = x[0]; U.mv.montant = +x[1]; U.mv.lib = 'Entrée qui manquait (à justifier par la pièce)';
+        }
+        else if (a === 'dateMvt') { U.mv.date = id; }
+        else if (a === 'passerMvt') { passerMvt(); }
+        else if (a === 'importer') { if (!droitPrep()) return; S.imp[c][id] = { etat: 'LU' }; pisterE(c, 'Relevé ' + D0.releve[c][id].fichier + ' importé.'); }
+        else if (a === 'passerRel') {
+          if (!droitPrep()) return; p = pf(c, id); var E = ecrReleve(c, id);
+          E.forEach(function (e) {
+            S.seq++;
+            var l = { id: 'N-' + S.seq, date: e.date, lib: e.lib, montant: e.montant, frais: 0, contre: e.kind === 'frais' ? '631' : '471', ref: e.ref, src: 'relevé', estFrais: e.kind === 'frais', fe159: null };
+            p.lignes.push(l);
+            S.passees.push({ id: e.id, compte: c, pf: id, lignes: e.lignes });
+          });
+          S.imp[c][id] = { etat: 'PASSE' }; pisterE(c, pl(E.length, 'écriture passée', 'écritures passées') + ' d’après le relevé de ' + p.operateur + '.');
+          U.msg = pl(E.length, 'écriture passée', 'écritures passées') + ' : le portefeuille est à ' + fcfa(soldePf(p)) + ', rapproché du relevé.';
+          notify('success', pl(E.length, 'écriture passée', 'écritures passées'), 'Le portefeuille est rapproché du relevé.');
+        }
+        else if (a === 'ouvrirok') {
+          if (!droitPrep()) return; var o = U.ouvrir, nom = o.operateur.indexOf('Autre') === 0 ? o.autre.trim() : o.operateur; S.seq++;
+          var sn = pfs(c).length;
+          pfs(c).push({ id: 'pf-n-' + S.seq, operateur: nom, numero: o.numero.trim(), titulaire: compta(c).nom, statut: 'OUVERT', ouvertLe: D0.auj, sous: '552-' + (sn < 10 ? '0' : '') + sn, journal: 'MM', ouverture: { date: D0.auj, solde: 0 }, lignes: [] });
+          pisterE(c, 'Portefeuille ouvert : ' + nom + ' ' + o.numero.trim() + ', titulaire ' + compta(c).nom + '.'); U.vue = null; U.msg = 'Portefeuille ouvert : ' + nom + ' ' + o.numero.trim() + '.';
+        }
+        else if (a === 'fermerpf') {
+          if (!droitAssoc()) return; p = pf(c, id); if (soldePf(p) !== 0) return;
+          p.statut = 'FERME'; p.fermeLe = D0.auj; p.motifFermeture = ['Le numéro a changé.', 'Le contrat avec l’opérateur est terminé.', 'Le portefeuille n’est plus utilisé.', 'Fermé.'][U.motifFerm] || 'Fermé.';
+          pisterE(c, 'Portefeuille fermé : ' + p.operateur + ' ' + p.numero + ' (' + p.motifFermeture + ')'); U.vue = null; U.msg = 'Portefeuille fermé : son journal reste consultable.';
+        }
+        rend();
+      }
+      function telechargerPv(c) {
+        var a = A(c); if (a.etat !== 'FIGE') return;
+        var txt = pvTexte(c, a) + '\nEmpreinte SHA-256 : ' + a.fige.sha + '\n';
+        try { var b = new Blob([txt], { type: 'text/plain;charset=utf-8' }), u = URL.createObjectURL(b), l = document.createElement('a'); l.href = u; l.download = 'PV-arrete-de-caisse-' + c + '-' + D0.auj + '.txt'; document.body.appendChild(l); l.click(); document.body.removeChild(l); setTimeout(function () { URL.revokeObjectURL(u); }, 500); } catch (x) { /* le navigateur refuse : le message suffit */ }
+        notify('success', 'Procès-verbal téléchargé', 'Le fichier d’exemple est un texte ; le vrai procès-verbal est un PDF figé.');
+      }
+      root.addEventListener('click', function (ev) {
+        var co = ev.target.closest('[data-cai-compta]'), b = ev.target.closest('[data-cai-act]'), t = ev.target.closest('[data-cai-type]');
+        if (co) { U.compta = co.dataset.caiCompta; U.msg = null; U.vue = null; U.mv = null; U.apurer = null; return rend(); }
+        if (t && U.mv) { U.mv.type = t.dataset.caiType; U.mv.lib = U.mv.kind === 'caisse' ? ({ recu: 'Ventes encaissées en espèces', paye: 'Dépenses courantes payées en espèces', remise: 'Remise d’espèces en banque' })[U.mv.type] : LIB_TYPE[U.mv.type]; return rend(); }
+        if (b && !b.disabled) agir(b.dataset.caiAct, b.dataset.id);
+      });
+      root.addEventListener('toggle', function (ev) { var d = ev.target; if (d.getAttribute && d.hasAttribute('data-cai-det')) U.ouv[d.getAttribute('data-cai-det')] = d.open; }, true);
+      root.addEventListener('change', function (ev) {
+        var t = ev.target, c = U.compta; if (!t.matches) return;
+        if (t.matches('select[data-cai-qui]')) { var a = A(c); if (t.dataset.caiQui === 'caissier') { a.caissier = t.value; if (a.controleur === a.caissier) a.controleur = autreQue(c, a.caissier); } else { a.controleur = t.value; } return rend(); }
+        if (t.matches('select[data-cai-ou]')) { if (t.dataset.caiOu === 'motifFerm') U.motifFerm = +t.value; else U.ouvrir[t.dataset.caiOu] = t.value; return rend(); }
+        if (t.matches('[data-cai-motifa]')) { U.motifA = +t.value; return rend(); }
+        if (t.matches('[data-cai-plaf]')) { if (!droitAssoc()) return rend(); var v = t.value === '' ? null : Math.max(0, Math.round(+t.value)); if (t.dataset.caiPlaf === 'E') ca(c).plafE = v; else ca(c).plafD = v; pisterE(c, 'Plafond ' + (t.dataset.caiPlaf === 'E' ? 'de l’argent en caisse' : 'd’une dépense en espèces') + ' ' + (v == null ? 'retiré' : 'fixé à ' + fcfa(v)) + '.'); return rend(); }
+      });
+      root.addEventListener('input', function (ev) {
+        var t = ev.target, c = U.compta; if (!t.matches) return;
+        function maj() {
+          var e = root.querySelector('[data-cai-ecart]');
+          if (e) { var th = theoAr(c), cp2 = compteAr(c), z = cp2 - th; e.className = 'cai-note' + (z === 0 ? '' : ' warn'); e.innerHTML = (z === 0 ? IC.ok : IC.warn) + '<span>' + esc(phraseEcart(cp2, th)) + '</span>'; }
+          var bt = root.querySelector('[data-cai-act="compter"]'); if (bt) bt.textContent = A(c).mode === 'detail' ? 'Enregistrer ce comptage' : (compteAr(c) === soldeCaisse(c) ? 'C’est ce que j’ai compté' : 'Enregistrer le comptage');
+        }
+        if (t.matches('[data-cai-total]')) { var a = A(c); a.total = t.value === '' ? null : Math.max(0, Math.round(+t.value)); maj(); }
+        else if (t.matches('[data-cai-coup]')) {
+          var a2 = A(c), k = t.dataset.caiCoup, n = Math.max(0, Math.round(+t.value || 0));
+          if (n) a2.coupures[k] = n; else delete a2.coupures[k];
+          var avantMode = a2.mode; a2.mode = Object.keys(a2.coupures).length ? 'detail' : 'total';
+          var em = t.parentNode.querySelector('em'); if (em) em.textContent = n ? fr((k.charAt(0) === 'p' ? +k.slice(1) : +k) * n) : '';
+          var dt = root.querySelector('[data-cai-total-d]'), ti = root.querySelector('[data-cai-total]');
+          if (a2.mode !== avantMode) { rend(); var ni = root.querySelector('[data-cai-coup="' + k + '"]'); if (ni) { ni.focus(); try { ni.setSelectionRange(ni.value.length, ni.value.length); } catch (x3) { /* number : pas de sélection */ } } return; }
+          if (dt) dt.textContent = fcfa(totalDetail(a2));
+          maj();
+        }
+        else if (t.matches('[data-cai-mv]') && U.mv) {
+          U.mv[t.dataset.caiMv] = t.value;
+          var lv = liveMvt(c), zone = root.querySelector('[data-cai-live]'); if (zone) zone.innerHTML = lv.html;
+          var bt2 = root.querySelector('[data-cai-act="passerMvt"]'); if (bt2) bt2.disabled = !lv.ok || !droitPrep();
+        }
+        else if (t.matches('[data-cai-ou="numero"]') || t.matches('[data-cai-ou="autre"]')) {
+          U.ouvrir[t.dataset.caiOu] = t.value;
+          var bo = root.querySelector('[data-cai-act="ouvrirok"]'); if (bo) bo.disabled = !droitPrep() || !(U.ouvrir.numero.replace(/\D/g, '').length >= 8) || (U.ouvrir.operateur.indexOf('Autre') === 0 && !U.ouvrir.autre.trim());
+        }
+        else if (t.matches('[data-cai-texte]')) { U.texteA = t.value; var ba = root.querySelector('[data-cai-act="apurerok"]'); if (ba) ba.disabled = !droitPrep() || !(U.texteA || '').trim(); }
+      });
+      var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(rend, 0); });
+      document.addEventListener('click', function (ev) { var t = ev.target.closest && ev.target.closest('.atl-tab, [data-ecr-root], [data-ecr-bench], [data-clm-root], [data-clm-bench], [data-fxe-root], [data-fxe-bench]'); if (t && S) setTimeout(rend, 0); });
+
+      function remettre() {
+        S = { ouvert: true, seq: 100, cais: {}, pf: {}, imp: {}, passees: [], piste: { kossi: [], cabinet: [] } };
+        D0.comptas.forEach(function (cc) {
+          var c = cc.id;
+          S.cais[c] = { lignes: cp(D0.caisse[c].lignes), A: null, ecarts: [], plafE: null, plafD: null };
+          S.pf[c] = D0.portefeuilles[c].map(function (p) { var q = cp(p); q.lignes = expand(p.lignes); q.lignes.forEach(function (l) { l.typeMvt = l.type ? (l.type === 'transfert' ? 'paye' : l.type) : (l.contre === '401' ? 'paye' : l.contre === '585' ? 'remise' : 'recu'); }); return q; });
+          S.imp[c] = {};
+        });
+        U = { compta: 'kossi', vue: null, mv: null, msg: null, sansDroit: false, ouv: {}, ouvrir: null, motifFerm: 0, motifA: null, texteA: '', apurer: null };
+        rend();
+      }
+
+      /* ═════ Contrôles exposés : window.__lot8c162.verifier() rend [] si tout tient ═════ */
+      function verifier() {
+        var bad = [];
+        function eq(a, b, m) { if (a !== b) bad.push(m + ' : ' + a + ' ≠ ' + b); }
+        if (sha256('abc') !== 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad') bad.push('SHA-256 : le vecteur de test « abc » ne tombe pas juste');
+        /* 1 · la caisse d'Ets Kossi redonne ce que FE-160 montre */
+        try {
+          var clm = JSON.parse(document.getElementById('clmData').textContent);
+          [8, 9, 10].forEach(function (m) {
+            var f = clm.caisse.kossi[String(m)], fin = '2026-' + (m < 10 ? '0' : '') + m + '-31', js = jours(D0.caisse.kossi.ouverture.solde, D0.caisse.kossi.lignes), sol = null, mini = null, jourMini = null;
+            js.forEach(function (j) { if (j[0] <= fin) sol = j[1]; if (j[0].slice(0, 7) === '2026-' + (m < 10 ? '0' : '') + m && j[1] < f.ouverture && (mini === null || j[1] < mini)) { mini = j[1]; jourMini = j[0]; } });
+            eq(sol, f.cloture, 'caisse de Kossi ' + MOIS[m - 1] + ' : clôture');
+            if (f.jourMini) { eq(jourMini, f.jourMini, 'caisse de Kossi ' + MOIS[m - 1] + ' : jour du plus bas'); eq(mini, f.mini, 'caisse de Kossi ' + MOIS[m - 1] + ' : plus bas'); }
+          });
+        } catch (x) { bad.push('FE-160 : ses chiffres de caisse sont illisibles (' + x.message + ')'); }
+        eq(D0.attendu.caisseNegative.solde, -130000, 'la caisse négative d’origine');
+        /* 2 · aucun compte n'est créditeur, sauf le seul jour hérité et non corrigé */
+        D0.comptas.forEach(function (cc) {
+          var c = cc.id, neg = negCaisse(c), herite = c === 'kossi';
+          neg.forEach(function (j) { if (!(herite && j[0] === D0.attendu.caisseNegative.date && j[1] === D0.attendu.caisseNegative.solde)) bad.push(c + ' : la caisse est créditrice de ' + j[1] + ' le ' + j[0] + ' sans être le solde hérité'); });
+          pfs(c).forEach(function (p) { if (p.statut === 'OUVERT') negJours(p.ouverture.solde, p.lignes).forEach(function (j) { bad.push(c + ' : le portefeuille ' + p.operateur + ' est créditeur de ' + j[1] + ' le ' + j[0]); }); });
+          /* 3 · les frais Moov Money retombent sur la grille publiée */
+          pfs(c).forEach(function (p) { p.lignes.forEach(function (l, i) { if (l.type === 'retrait' && p.operateur === 'Moov Money') { var fr2 = fraisCalcules(p.operateur, 'retrait', -l.montant, l.date, p).f, ligF = p.lignes.filter(function (z) { return z.id === l.id + '-F'; })[0]; eq(ligF ? -ligF.montant : 0, fr2, 'frais du retrait ' + l.id); } }); });
+          /* 4 · la caisse affichée = la caisse calculée */
+          var sc = root.querySelector('[data-cai-solde-caisse]');
+          if (U.compta === c && sc && sc.textContent !== fcfa(soldeCaisse(c))) bad.push('écran : le solde de caisse affiché ne suit pas le calcul');
+          pfs(c).forEach(function (p) { var e = U.compta === c && root.querySelector('[data-cai-solde-pf="' + p.id + '"]'); if (e && e.textContent !== fcfa(soldePf(p))) bad.push('écran : le solde de ' + p.operateur + ' affiché ne suit pas le calcul'); });
+          /* 5 · l'arrêté */
+          var a = ca(c).A;
+          if (a && a.etat !== 'ATTENTE') {
+            if (a.ecartPasse && !ca(c).lignes.some(function (l) { return l.ecart && l.montant === a.compte - a.theo; })) bad.push('arrêté ' + c + ' : l’écart passé n’est pas au journal de caisse');
+            if (a.mode === 'detail') eq(totalDetail(a), a.compte, 'arrêté ' + c + ' : billetage = total compté');
+            if (a.sigCaissier && a.sigControleur && a.sigCaissier.par === a.sigControleur.par) bad.push('arrêté ' + c + ' : le caissier et le contrôleur sont la même personne');
+            if (a.sigControleur && !a.sigCaissier) bad.push('arrêté ' + c + ' : le contrôleur a signé avant le caissier');
+            if (a.etat === 'FIGE' && (!a.sigCaissier || !a.sigControleur || !a.fige || !/^[0-9a-f]{64}$/.test(a.fige.sha))) bad.push('arrêté ' + c + ' : figé sans deux signatures ou sans empreinte');
+            if (a.etat === 'FIGE' && a.fige && sha256(pvTexte(c, a)) !== a.fige.sha) bad.push('arrêté ' + c + ' : le procès-verbal ne redonne pas son empreinte');
+            var e = a.compte - a.theo; if (e) { var d = 0, cr = 0; ecrEcart(e).forEach(function (l) { d += l.debit; cr += l.credit; }); eq(d, cr, 'écriture d’écart ' + c); eq(d, Math.abs(e), 'écriture d’écart ' + c + ' : montant'); }
+            if (a.ecartPasse && !ca(c).ecarts.length) bad.push('arrêté ' + c + ' : écart passé sans écart à décider');
+          }
+        });
+        /* 6 · les données : billetage, virements internes, relevé */
+        var td = 0; Object.keys(D0.demo.billetage).forEach(function (k) { var v = k.charAt(0) === 'p' ? +k.slice(1) : +k; if ((k.charAt(0) === 'p' ? D0.coupures.pieces : D0.coupures.billets).indexOf(v) < 0) bad.push('billetage : coupure absente de la table ' + k); td += v * D0.demo.billetage[k]; });
+        eq(td, D0.demo.compte, 'billetage de démonstration');
+        D0.v585.forEach(function (v) { var l = null; D0.portefeuilles.kossi.forEach(function (p) { p.lignes.forEach(function (z) { if (z.id === v.de) l = z; }); }); D0.caisse.kossi.lignes.forEach(function (z) { if (z.id === v.de) l = z; }); if (!l || Math.abs(l.montant) !== v.montant) bad.push('virement interne ' + v.id + ' : côté sortie'); });
+        Object.keys(D0.releve).forEach(function (c) { Object.keys(D0.releve[c]).forEach(function (id) {
+          var R = D0.releve[c][id], s = R.ouverture; R.lignes.forEach(function (x) { s += x.montant - x.frais; if (s !== x.solde) bad.push('relevé ' + id + ' : le solde après ' + x.ref + ' ne suit pas'); });
+          eq(s, R.cloture, 'relevé ' + id + ' : clôture');
+          var E = D0.attendu.ecrRel; E.forEach(function (e2) { var d = 0, cr = 0; e2.lignes.forEach(function (l) { d += l.debit; cr += l.credit; }); eq(d, cr, 'écriture du relevé ' + e2.id); });
+          var I = S.imp[c][id] || { etat: 'NON' }, p = pf(c, id), ec = ecrReleve(c, id);
+          if (I.etat !== 'PASSE' && !p.lignes.some(function (l) { return l.src === 'relevé'; })) { eq(ec.length, D0.attendu.ecrRel.length, 'relevé ' + id + ' : écritures proposées'); ec.forEach(function (e4, i) { eq(JSON.stringify(e4.lignes), JSON.stringify(D0.attendu.ecrRel[i].lignes), 'relevé ' + id + ' : écriture ' + i); }); }
+          if (I.etat === 'PASSE') { var Rp = rapprochement(c, id), sus = Rp.seulJ.reduce(function (t, l) { return t + l.montant; }, 0); eq(soldePf(p), R.cloture + sus, 'relevé ' + id + ' : journal = relevé + suspens'); eq(soldePf(p), D0.attendu.soldeApresImport, 'relevé ' + id + ' : solde après import'); eq(ec.length, 0, 'relevé ' + id + ' : il reste des écritures à passer'); }
+        }); });
+        /* 7 · l'écran */
+        if (S.ouvert) {
+          var c2 = U.compta, bh = root.querySelector('.cai-hero'); if (!bh) bad.push('écran : pas de geste principal');
+          eq(root.querySelectorAll('[data-cai-pf]').length, pfs(c2).length, 'écran : une carte par portefeuille');
+          if (U.vue === 'jcaisse') eq(root.querySelectorAll('[data-cai-journal] tbody tr').length, ca(c2).lignes.length + 1, 'écran : une ligne par mouvement de caisse');
+          if (U.vue === 'jcaisse' && negCaisse(c2).length && !root.querySelector('[data-cai-corriger]')) bad.push('écran : la caisse négative n’explique pas comment la corriger');
+          if (U.vue === 'arrete') { if (!root.querySelector('[data-cai-ecart]')) bad.push('écran : l’écart n’est pas dit en une phrase'); }
+          if (U.vue === 'arrete' && A(c2).etat === 'COMPTE' && !root.querySelector('[data-cai-act="signerCaissier"]') && !A(c2).sigCaissier) bad.push('écran : pas de signature du caissier');
+          if (U.vue && U.vue.indexOf('mvt') === 0 && U.mv) { var lv = liveMvt(c2), bp = root.querySelector('[data-cai-act="passerMvt"]'); if (bp && !lv.ok && !bp.disabled) bad.push('écran : un mouvement refusé peut être passé'); if (lv.ok === false && lv.html.indexOf('data-cai-refus') >= 0 && !root.querySelector('[data-cai-refus]')) bad.push('écran : le refus n’est pas dit'); }
+          if (U.sansDroit) [].forEach.call(root.querySelectorAll('[data-cai-droit="1"]'), function (b) { if (!b.disabled) bad.push('écran : un geste d’écriture reste actif sans le droit : ' + b.getAttribute('data-cai-act')); });
+          var txt = root.textContent; if (/\b[A-Z]{3,}(_[A-Z0-9]+)+\b/.test(txt)) bad.push('écran : un code de refus est visible (' + (txt.match(/\b[A-Z]{3,}(_[A-Z0-9]+)+\b/) || [''])[0] + ')');
+          if (/\bundefined\b|\bNaN\b|\[object/.test(txt)) bad.push('écran : un texte vide ou illisible est visible');
+        }
+        /* 8 · FE-161 et FE-160 relisent le même fil */
+        try { var v160 = window.__lot8c160 && window.__lot8c160.verifier(); if (v160 && v160.length) bad.push('FE-160 ne tient plus : ' + v160[0]); } catch (x2) { /* l'écran voisin n'est pas là */ }
+        return bad;
+      }
+
+      /* ═════ Banc d'essai ═════ */
+      function compter(c, mode) {
+        var a = A(c); a.mode = mode === 'detail' ? 'detail' : 'total';
+        if (mode === 'detail') { a.coupures = cp(D0.demo.billetage); a.total = null; } else if (mode === 'ecart') { a.total = D0.demo.compte; } else { a.total = null; }
+        a.compte = compteAr(c); a.theo = soldeCaisse(c); a.etat = 'COMPTE'; a.caissier = 'Awa Diallo'; a.controleur = autreQue(c, 'Awa Diallo');
+      }
+      function signer(c) {
+        var a = A(c); a.sigCaissier = { par: a.caissier, le: D0.auj }; a.sigControleur = { par: a.controleur, le: D0.auj }; a.etat = 'FIGE'; a.fige = { sha: sha256(pvTexte(c, a)), le: D0.auj };
+      }
+      function voisins() { try { window.__lot8c159.rejouer(); window.__lot8c160.rejouer(); window.__lot8c161.rejouer(); } catch (x) { /* les écrans voisins reviennent à neuf s'ils sont là */ } }
+      function banc(k) {
+        var r;
+        if (k === 'neuf') { voisins(); remettre(); }
+        else {
+          if (!S.ouvert && k !== 'ferme') S.ouvert = true;
+          if (['ferme', 'sansdroit', 'avecdroit', 'collab', 'associe'].indexOf(k) < 0) { voisins(); }
+          if (k === 'kossi') remettre();
+          else if (k === 'cabinet') { remettre(); U.compta = 'cabinet'; }
+          else if (k === 'negative') { remettre(); U.vue = 'jcaisse'; }
+          else if (k === 'corrigee') { remettre(); var cd = ca('kossi').lignes.filter(function (l) { return l.date === '2026-09-02' && l.montant < 0; })[0]; cd.corrige = { de: cd.date, par: 'Awa Diallo', le: D0.auj }; cd.date = '2026-09-10'; U.vue = 'jcaisse'; }
+          else if (k === 'refus') { remettre(); ouvrirVue('mvtc'); U.mv.type = 'paye'; U.mv.date = '2026-11-28'; U.mv.montant = 800000; U.mv.lib = 'Achat de marchandises payé en espèces'; }
+          else if (k === 'refusPf') { remettre(); ouvrirVue('mvtp:pf-moov-k'); U.mv.type = 'retrait'; U.mv.date = '2026-11-28'; U.mv.montant = 300000; U.mv.lib = LIB_TYPE.retrait; }
+          else if (k === 'fraisPf') { remettre(); ouvrirVue('mvtp:pf-moov-k'); U.mv.type = 'retrait'; U.mv.date = '2026-11-28'; U.mv.montant = 40000; U.mv.lib = LIB_TYPE.retrait; }
+          else if (k === 'arreteJuste') { remettre(); compter('kossi', 'total'); U.vue = 'arrete'; }
+          else if (k === 'arreteEcart') { remettre(); compter('kossi', 'ecart'); U.vue = 'arrete'; }
+          else if (k === 'billetage') { remettre(); compter('kossi', 'detail'); U.vue = 'arrete'; U.ouv.bille = true; }
+          else if (k === 'signe') { remettre(); compter('kossi', 'ecart'); signer('kossi'); U.vue = 'arrete'; }
+          else if (k === 'ecart') { remettre(); compter('kossi', 'ecart'); signer('kossi'); var a = A('kossi'), e = a.compte - a.theo; ca('kossi').lignes.push({ id: 'ECART-1', date: D0.auj, lib: 'Manquant constaté à l’arrêté de caisse', montant: e, contre: '471', src: 'FE-162', ecart: true }); a.ecartPasse = true; ca('kossi').ecarts.push({ id: 'EC-1', montant: e, date: D0.auj, etat: 'A_APURER' }); U.vue = null; }
+          else if (k === 'plafond') { remettre(); ca('kossi').plafE = 500000; ca('kossi').plafD = 200000; U.vue = 'arrete'; U.ouv.plaf = true; }
+          else if (k === 'releve') { remettre(); S.imp.kossi['pf-mixx-k'] = { etat: 'NON' }; U.vue = 'imp:pf-mixx-k'; }
+          else if (k === 'releveLu') { remettre(); S.imp.kossi['pf-mixx-k'] = { etat: 'LU' }; U.vue = 'imp:pf-mixx-k'; }
+          else if (k === 'recevePasse') { remettre(); agir('importer', 'pf-mixx-k'); agir('passerRel', 'pf-mixx-k'); U.vue = 'imp:pf-mixx-k'; }
+          else if (k === 'ouvrir') { remettre(); ouvrirVue('ouvrir'); }
+          else if (k === 'sansReleve') { remettre(); U.vue = 'imp:pf-moov-k'; }
+          else if (k === 'tout') { remettre(); var cd2 = ca('kossi').lignes.filter(function (l) { return l.date === '2026-09-02' && l.montant < 0; })[0]; cd2.corrige = { de: cd2.date, par: 'Awa Diallo', le: D0.auj }; cd2.date = '2026-09-10'; compter('kossi', 'total'); signer('kossi'); S.imp.kossi['pf-mixx-k'] = { etat: 'LU' }; agir('passerRel', 'pf-mixx-k'); U.vue = null; }
+          else if (k === 'ferme') { S.ouvert = !S.ouvert; notify('success', S.ouvert ? 'Caisse et mobile money ouverts' : 'Caisse et mobile money non ouverts', S.ouvert ? 'L’onglet revient.' : 'L’onglet dit que le module n’est pas ouvert.'); }
+          else if (k === 'sansdroit') U.sansDroit = true;
+          else if (k === 'avecdroit') U.sansDroit = false;
+          else if (k === 'collab') { r = document.querySelector('#roleSeg [data-role="user"]'); if (r) r.click(); U.compta = 'kossi'; }
+          else if (k === 'associe') { r = document.querySelector('#roleSeg [data-role="admin"]'); if (r) r.click(); }
+        }
+        var tb = document.querySelector('.atl-tab[data-atl-tab="caissemm"]'); if (tb) tb.click();
+        rend();
+      }
+      document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-cai-bench]'); if (b && S) banc(b.dataset.caiBench); });
+      window.__lot8c162 = { verifier: verifier, etat: function () { return S; }, rejouer: remettre, banc: banc, vue: function () { return U; }, soldeCaisse: soldeCaisse, soldePf: soldePf, negCaisse: negCaisse, refus: refus, sha256: sha256 };
       remettre();
     })();
   })();
