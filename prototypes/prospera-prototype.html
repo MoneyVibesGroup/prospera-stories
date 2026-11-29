@@ -31366,7 +31366,7 @@
         return '<div class="arc-note sg-demo">' + IC.info + '<span><b>Pour la démonstration</b> : vous voyez ce même client chez un autre cabinet (' + esc(D0.autreCabinet.cabinet) + '). Il n’y retrouve rien de ce que votre cabinet a classé.</span>' + btn('retourCab', 'Revenir à mon cabinet', 'btn-primary btn-sm') + '</div>';
       }
       function rendCab() {
-        var el = document.querySelector('[data-sug-cab]'); if (!el) return;
+        var el = document.querySelector('[data-sug-cab]'); if (!el || !S) return;
         var L = vivantes(CAB.memoires), V = L.filter(function (m) { return !nat(m.nature).sensible; }), mq = L.length - V.length;
         var h = '<h3 style="margin:0 0 0.2rem;font-size:1.05rem">Classement d’archives</h3><p style="margin:0 0 0.7rem;color:var(--muted-fg);font-size:0.86rem">Le cabinet retient comment ses pièces sont classées, pour tous ses clients : la prochaine pièce du même émetteur arrive déjà classée. Seul votre cabinet voit cette mémoire.' + (ALT ? ' <b>Démonstration : vue de ' + esc(D0.autreCabinet.cabinet) + '.</b>' : '') + '</p>';
         h += '<div class="sg-list"><div class="cap">Ce que le cabinet retient (' + V.length + ')</div>';
