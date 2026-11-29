@@ -5123,6 +5123,218 @@
     [data-cai-root] .cai-tr { grid-template-columns: 1fr; }
     [data-cai-root] .cai-cb { grid-template-columns: minmax(0, 1fr) 4rem 4.5rem; }
   }
+  [data-mdr-root] { display: flex; flex-direction: column; gap: 0.9rem; }
+  [data-mdr-root] .mdr-head { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+  [data-mdr-root] .mdr-head h3 { margin: 0; font-size: 1.1rem; }
+  [data-mdr-root] .mdr-head p { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-mdr-root] .mdr-who { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-mdr-root] .mdr-pill { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; border: 1px solid transparent; white-space: nowrap; }
+  [data-mdr-root] .mdr-pill.ok { background: var(--success-soft); color: var(--success); }
+  [data-mdr-root] .mdr-pill.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-mdr-root] .mdr-pill.bad { background: var(--danger-soft); color: var(--danger); }
+  [data-mdr-root] .mdr-pill.mute { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
+  [data-mdr-root] .mdr-pill.info { background: rgb(37 99 235 / 0.12); color: #2563eb; }
+  [data-mdr-root] .mdr-chip { font: inherit; font-size: 0.8rem; min-height: 2rem; padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-mdr-root] .mdr-chip[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-mdr-root] .mdr-hero { display: flex; gap: 0.7rem 1.2rem; flex-wrap: wrap; align-items: center; justify-content: space-between; border: 1px solid var(--border-strong); border-radius: 0.8rem; padding: 0.9rem 1rem; background: var(--card); }
+  [data-mdr-root] .mdr-hero b { font-size: 1.05rem; display: block; }
+  [data-mdr-root] .mdr-hero span.sub { font-size: 0.82rem; color: var(--muted-fg); display: block; margin-top: 0.15rem; max-width: 40rem; }
+  [data-mdr-root] .mdr-hero.ok { background: var(--success-soft); border-color: transparent; }
+  [data-mdr-root] .mdr-acts { display: flex; gap: 0.4rem 0.6rem; flex-wrap: wrap; align-items: center; }
+  [data-mdr-root] .mdr-h { margin: 0.2rem 0 0; font-size: 0.95rem; }
+  [data-mdr-root] .mdr-lien { font: inherit; font-size: 0.8rem; background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; text-align: left; }
+  [data-mdr-root] .mdr-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-mdr-root] details.mdr-det { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); }
+  [data-mdr-root] details.mdr-det > summary { cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem; color: var(--muted-fg); list-style: none; }
+  [data-mdr-root] details.mdr-det > summary::-webkit-details-marker { display: none; }
+  [data-mdr-root] details.mdr-det > summary::before { content: "▸ "; }
+  [data-mdr-root] details.mdr-det[open] > summary::before { content: "▾ "; }
+  [data-mdr-root] details.mdr-det.in { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+  [data-mdr-root] .mdr-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; table-layout: fixed; }
+  [data-mdr-root] .mdr-tbl th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); text-align: left; padding: 0.3rem 0.85rem; }
+  [data-mdr-root] .mdr-tbl td { padding: 0.4rem 0.85rem; border-top: 1px solid var(--border); vertical-align: middle; overflow-wrap: anywhere; }
+  [data-mdr-root] .mdr-tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 6.8rem; }
+  [data-mdr-root] .mdr-tbl tr.neg td { background: var(--danger-soft); }
+  [data-mdr-root] .mdr-tbl tr.tot td { font-weight: 800; background: var(--hover-surface); }
+  [data-mdr-root] .mdr-note { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.45; }
+  [data-mdr-root] .mdr-note.warn { background: var(--warning-soft); border-color: transparent; }
+  [data-mdr-root] .mdr-note.bad { background: var(--danger-soft); border-color: transparent; }
+  [data-mdr-root] .mdr-hero.bad { background: var(--danger-soft); border-color: var(--danger); }
+  [data-mdr-root] .mdr-empty { padding: 1.3rem 1rem; text-align: center; color: var(--muted-fg); border: 1px dashed var(--border-strong); border-radius: 0.7rem; }
+  [data-mdr-root] .mdr-form { border: 1px solid var(--border-strong); border-radius: 0.7rem; background: var(--card); padding: 0.75rem 0.85rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  [data-mdr-root] .mdr-form .row { display: flex; gap: 0.5rem 0.8rem; flex-wrap: wrap; align-items: flex-end; }
+  [data-mdr-root] .mdr-form label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.76rem; color: var(--muted-fg); }
+  [data-mdr-root] .mdr-ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  [data-mdr-root] .mdr-et { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: start; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.6rem 0.85rem; }
+  [data-mdr-root] .mdr-et.a_faire { border-color: var(--warning); }
+  [data-mdr-root] .mdr-et.fait { background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); }
+  [data-mdr-root] .mdr-et.sans_objet { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); color: var(--muted-fg); }
+  [data-mdr-root] .mdr-et.ouv { box-shadow: 0 0 0 1px var(--primary) inset; }
+  [data-mdr-root] .mdr-n { width: 1.7rem; height: 1.7rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.82rem; background: var(--hover-surface); border: 1px solid var(--border); }
+  [data-mdr-root] .mdr-et .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-mdr-root] .mdr-et small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; line-height: 1.4; }
+  [data-mdr-root] .mdr-et-r { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+  [data-mdr-root] .mdr-et-r .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-mdr-root] .mdr-pre { display: flex; gap: 0.3rem 1rem; flex-wrap: wrap; align-items: baseline; font-size: 0.8rem; color: var(--muted-fg); }
+  [data-mdr-root] .mdr-pre b { color: var(--foreground); }
+  [data-mdr-root] .mdr-pre em { font-style: normal; }
+  [data-mdr-root] .mdr-pan { border-top: 2px solid var(--border-strong); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-mdr-root] .mdr-pan-h h4 { margin: 0; font-size: 1rem; }
+  [data-mdr-root] .mdr-pan-h p { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-mdr-root] .mdr-tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-mdr-root] .mdr-tr > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.45rem 0.6rem; display: flex; flex-direction: column; gap: 0.05rem; }
+  [data-mdr-root] .mdr-tr small { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-mdr-root] .mdr-tr b { font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+  [data-mdr-root] .mdr-tr span { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-mdr-root] .mdr-bar { padding: 0 0.85rem 0.8rem; }
+  [data-mdr-root] .mdr-bar-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-mdr-root] .mdr-bar-g label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.74rem; color: var(--muted-fg); }
+  [data-mdr-root] .mdr-bar-g input { width: 4.5rem; }
+  [data-mdr-root] .mdr-bar input, [data-mdr-root] .mdr-form textarea { font: inherit; font-size: 0.82rem; min-height: 2rem; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-mdr-root] .mdr-card { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); overflow: hidden; }
+  [data-mdr-root] .mdr-card.att { border-color: var(--warning); }
+  [data-mdr-root] .mdr-card.passee { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); }
+  [data-mdr-root] .mdr-card .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; padding: 0.65rem 0.85rem; align-items: start; }
+  [data-mdr-root] .mdr-card .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-mdr-root] .mdr-card small { display: block; font-size: 0.78rem; color: var(--muted-fg); font-weight: 400; margin-top: 0.15rem; line-height: 1.4; }
+  [data-mdr-root] .mdr-card .foot { display: flex; gap: 0.4rem 0.7rem; flex-wrap: wrap; align-items: center; padding: 0.3rem 0.85rem 0.6rem; }
+  [data-mdr-root] .mdr-m { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
+  [data-mdr-root] .mdr-m small { font-weight: 400; }
+  [data-mdr-root] .mdr-m.up { color: #7c5300; }
+  [data-mdr-root] .mdr-m.dn { color: var(--success); }
+  [data-mdr-root] .mdr-pr { padding: 0 0.85rem 0.5rem; font-size: 0.8rem; line-height: 1.5; }
+  [data-mdr-root] .mdr-cond { display: flex; gap: 0.3rem 1rem; flex-wrap: wrap; padding: 0 0.85rem 0.4rem; font-size: 0.8rem; }
+  [data-mdr-root] .mdr-cond label { display: inline-flex; gap: 0.35rem; align-items: center; }
+  [data-mdr-root] .mdr-cond input { width: 1.1rem; height: 1.1rem; }
+  [data-mdr-root] .mdr-dec { display: flex; gap: 0.4rem 0.7rem; flex-wrap: wrap; align-items: center; padding: 0 0.85rem 0.5rem; }
+  [data-mdr-root] .mdr-dec small { margin: 0; }
+  [data-mdr-root] .mdr-card .mdr-form { margin: 0 0.85rem 0.7rem; }
+  [data-mdr-root] .mdr-tbl .cpt { font-weight: 700; font-variant-numeric: tabular-nums; }
+  [data-mdr-root] .mdr-chip:focus-visible, [data-mdr-root] .mdr-lien:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  [data-mdr-root] .mdr-form select, [data-mdr-root] .mdr-form input[type="text"], [data-mdr-root] .mdr-form input[type="number"] { font: inherit; font-size: 0.82rem; min-height: 2rem; max-width: 100%; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-mdr-root] .mdr-lien:disabled { color: var(--muted-fg); cursor: not-allowed; }
+  @media (max-width: 640px) {
+    [data-mdr-root] .mdr-et { grid-template-columns: 2rem minmax(0, 1fr); }
+    [data-mdr-root] .mdr-et-r { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; }
+    [data-mdr-root] .mdr-et-r .acts { justify-content: flex-start; }
+    [data-mdr-root] .mdr-tr, [data-mdr-root] .mdr-bar-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-mdr-root] .mdr-card .top { grid-template-columns: 1fr; }
+    [data-mdr-root] .mdr-m { text-align: left; }
+    [data-mdr-root] .mdr-tbl .n { width: 5rem; }
+    [data-mdr-root] .mdr-tbl th, [data-mdr-root] .mdr-tbl td { padding-left: 0.5rem; padding-right: 0.5rem; }
+  }
+  [data-mdr-root] b > svg, [data-mdr-root] small > svg { display: inline-block; vertical-align: -3px; margin-right: 0.25rem; }
+  [data-mdr-root] .mdr-card.bad { border-color: var(--danger); }
+  [data-mdr-root] .mdr-card.ferme { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); color: var(--muted-fg); }
+  [data-mdr-root] .mdr-card .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-mdr-root] .mdr-card .foot small { flex: 1; min-width: 12rem; margin: 0; }
+  [data-mdr-root] .mdr-card .top > div:first-child small { margin-top: 0.2rem; }
+  [data-mdr-root] .mdr-gros { display: block; font-size: 1.15rem; color: var(--foreground); font-variant-numeric: tabular-nums; }
+  [data-mdr-root] .mdr-sc { overflow-x: auto; }
+  [data-mdr-root] .mdr-tbl td small { display: block; font-size: 0.7rem; color: var(--muted-fg); }
+  [data-mdr-root] .mdr-tbl tr.att td { color: var(--muted-fg); font-style: italic; }
+  [data-mdr-root] .mdr-tbl tr.mute td { color: var(--muted-fg); }
+  [data-mdr-root] .mdr-tbl.mdr-journal-t { table-layout: auto; }
+  [data-mdr-root] .mdr-tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-mdr-root] .mdr-tr > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.45rem 0.6rem; display: flex; flex-direction: column; }
+  [data-mdr-root] .mdr-tr small { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-mdr-root] .mdr-tr b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  [data-mdr-root] .mdr-pan { border-top: 2px solid var(--border-strong); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-mdr-root] .mdr-pan-h h4 { margin: 0; font-size: 1rem; }
+  [data-mdr-root] .mdr-pan-h p { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-mdr-root] .mdr-bil { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.35rem 0.8rem; margin-top: 0.5rem; }
+  [data-mdr-root] .mdr-cb { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem 5.5rem; gap: 0.4rem; align-items: center; font-size: 0.8rem; }
+  [data-mdr-root] .mdr-cb em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted-fg); }
+  [data-mdr-root] .mdr-cb input, [data-mdr-root] .mdr-form select, [data-mdr-root] .mdr-sig select, [data-mdr-root] .mdr-form input[type="date"], [data-mdr-root] .mdr-form input[type="number"], [data-mdr-root] .mdr-form input[type="text"] { font: inherit; font-size: 0.82rem; min-height: 2rem; max-width: 100%; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-mdr-root] .mdr-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-mdr-root] .mdr-etapes { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-mdr-root] .mdr-sig { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: center; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.55rem 0.85rem; }
+  [data-mdr-root] .mdr-sig small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.1rem; }
+  [data-mdr-root] .mdr-sig .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+  [data-mdr-root] .mdr-fige { border: 1px solid var(--success); border-radius: 0.7rem; background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); padding: 0.65rem 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-mdr-root] .mdr-fige .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: start; }
+  [data-mdr-root] .mdr-fige small, [data-mdr-root] .mdr-ecr small, [data-mdr-root] .mdr-susp small, [data-mdr-root] .mdr-fich small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; line-height: 1.4; }
+  [data-mdr-root] .mdr-fige code { font-size: 0.7rem; overflow-wrap: anywhere; }
+  [data-mdr-root] .mdr-ecr { display: flex; flex-direction: column; gap: 0.4rem; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+  [data-mdr-root] .mdr-fich, [data-mdr-root] .mdr-susp { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.55rem 0.85rem; display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.82rem; }
+  [data-mdr-root] .mdr-susp { border-color: var(--warning); }
+  [data-mdr-root] .mdr-profil { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.4rem; font-size: 0.8rem; }
+  [data-mdr-root] .mdr-profil em { font-style: normal; font-weight: 700; }
+  [data-mdr-root] .mdr-corr { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-mdr-root] .mdr-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-mdr-root] .mdr-card.att { border-color: var(--warning); }
+  @media (max-width: 640px) {
+    [data-mdr-root] .mdr-sig, [data-mdr-root] .mdr-fige .top { grid-template-columns: 1fr; }
+    [data-mdr-root] .mdr-sig .acts { justify-content: flex-start; }
+    [data-mdr-root] .mdr-card .acts { justify-content: flex-start; }
+    [data-mdr-root] .mdr-tr { grid-template-columns: 1fr; }
+    [data-mdr-root] .mdr-cb { grid-template-columns: minmax(0, 1fr) 4rem 4.5rem; }
+  }
+  /* ═══ Lot 8 · FE-165 : le reporting mensuel du dirigeant (compléments) ═══ */
+  [data-mdr-root] .mdr-hero.warn { background: var(--warning-soft); border-color: var(--warning); }
+  [data-mdr-root] .mdr-sec { border: 1px solid var(--border); border-radius: 0.8rem; background: var(--card); padding: 0.75rem 0.9rem; display: flex; flex-direction: column; gap: 0.55rem; }
+  [data-mdr-root] .mdr-sec .mdr-h { margin: 0; font-size: 0.98rem; }
+  [data-mdr-root] .mdr-sm { margin: 0; font-size: 0.78rem; color: var(--muted-fg); line-height: 1.5; }
+  [data-mdr-root] .mdr-sm b { color: var(--foreground); }
+  [data-mdr-root] .mdr-mois { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+  [data-mdr-root] .mdr-m small { font-size: 0.66rem; color: var(--muted-fg); font-weight: 400; margin-left: 0.15rem; }
+  [data-mdr-root] .mdr-m[aria-pressed="true"] small { color: inherit; }
+  [data-mdr-root] .mdr-m:disabled { opacity: 0.5; cursor: not-allowed; }
+  [data-mdr-root] .mdr-msgs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-mdr-root] .mdr-msg { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.6rem; align-items: start; border: 1px solid var(--border); border-left-width: 4px; border-radius: 0.7rem; padding: 0.6rem 0.8rem; background: var(--card); }
+  [data-mdr-root] .mdr-msg.bad { border-left-color: var(--danger); }
+  [data-mdr-root] .mdr-msg.ok { border-left-color: var(--success); }
+  [data-mdr-root] .mdr-msg.info { border-left-color: var(--border-strong); }
+  [data-mdr-root] .mdr-msg .ic { width: 1.7rem; height: 1.7rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: var(--hover-surface); }
+  [data-mdr-root] .mdr-msg.bad .ic { background: var(--danger-soft); color: var(--danger); }
+  [data-mdr-root] .mdr-msg.ok .ic { background: var(--success-soft); color: var(--success); }
+  [data-mdr-root] .mdr-msg b { font-size: 0.95rem; line-height: 1.4; display: block; }
+  [data-mdr-root] .mdr-msg small { display: block; font-size: 0.8rem; color: var(--muted-fg); margin-top: 0.2rem; line-height: 1.4; }
+  [data-mdr-root] .mdr-v { font-size: 0.74rem; font-weight: 700; color: var(--muted-fg); white-space: nowrap; }
+  [data-mdr-root] .mdr-v.up { color: var(--success); }
+  [data-mdr-root] .mdr-v.dn { color: var(--danger); }
+  [data-mdr-root] .mdr-tbl { table-layout: auto; }
+  [data-mdr-root] .mdr-tbl td:first-child { overflow-wrap: anywhere; }
+  [data-mdr-root] .mdr-tbl .n { width: auto; }
+  [data-mdr-root] .mdr-gr { display: flex; flex-direction: column; gap: 0.3rem; overflow-x: auto; }
+  [data-mdr-root] .mdr-svg { display: block; }
+  [data-mdr-root] .mdr-svg .mdr-ln { stroke: var(--border-strong); }
+  [data-mdr-root] .mdr-svg .mdr-ax { fill: var(--muted-fg); font-size: 10px; }
+  [data-mdr-root] .mdr-svg .mdr-ax.sel { fill: var(--foreground); font-weight: 800; }
+  [data-mdr-root] .mdr-svg .mdr-b25 { fill: var(--border-strong); }
+  [data-mdr-root] .mdr-svg .mdr-b26 { fill: color-mix(in srgb, var(--primary) 70%, var(--card)); }
+  [data-mdr-root] .mdr-svg .mdr-b26.sel { fill: var(--primary); }
+  [data-mdr-root] .mdr-leg { display: flex; gap: 0.9rem; font-size: 0.76rem; color: var(--muted-fg); }
+  [data-mdr-root] .mdr-leg i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.3rem; vertical-align: -1px; }
+  [data-mdr-root] .mdr-k26 { background: var(--primary); }
+  [data-mdr-root] .mdr-k25 { background: var(--border-strong); }
+  [data-mdr-root] .mdr-ch { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+  [data-mdr-root] .mdr-ch li { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) 6rem 3.5rem; gap: 0.5rem; align-items: center; font-size: 0.82rem; }
+  [data-mdr-root] .mdr-ch .b { height: 0.7rem; background: var(--hover-surface); border-radius: 999px; overflow: hidden; display: block; }
+  [data-mdr-root] .mdr-ch .b i { display: block; height: 100%; background: color-mix(in srgb, var(--primary) 70%, var(--card)); border-radius: 999px; }
+  [data-mdr-root] .mdr-ch .n { text-align: right; font-variant-numeric: tabular-nums; }
+  [data-mdr-root] .mdr-ch .v { text-align: right; }
+  [data-mdr-root] .mdr-pre > div { background: var(--hover-surface); }
+  [data-mdr-root] .mdr-tr .warnt { color: #7c5300; font-weight: 700; }
+  [data-mdr-root] .mdr-tr { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  [data-mdr-root] .mdr-tr.mdr-pre { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-mdr-root] .mdr-ol li small { display: block; font-size: 0.76rem; color: var(--muted-fg); margin-top: 0.1rem; }
+  [data-mdr-root] .mdr-ol li { display: block; font-size: 0.84rem; padding: 0.15rem 0; }
+  [data-mdr-root] .mdr-ta { font: inherit; font-size: 0.86rem; width: 100%; box-sizing: border-box; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: var(--card); color: inherit; padding: 0.45rem 0.6rem; resize: vertical; }
+  [data-mdr-root] .mdr-ta:disabled { background: var(--hover-surface); color: var(--muted-fg); }
+  [data-mdr-root] .mdr-det > summary { padding: 0.1rem 0; }
+  [data-mdr-root] .mdr-who { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-mdr-root] .btn { height: auto; min-height: 2rem; white-space: normal; text-align: left; }
+  @media (max-width: 640px) {
+    [data-mdr-root] .mdr-tr, [data-mdr-root] .mdr-tr.mdr-pre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-mdr-root] .mdr-ch li { grid-template-columns: minmax(0, 1fr) 5rem; }
+    [data-mdr-root] .mdr-ch .b { grid-column: 1 / -1; grid-row: 2; }
+    [data-mdr-root] .mdr-ch .v { display: none; }
+    [data-mdr-root] .mdr-hero { padding: 0.75rem; }
+  }
+  [data-mdr-root] .mdr-tbl { min-width: 34rem; }
+  [data-mdr-root] .mdr-tbl td:first-child { min-width: 9.5rem; overflow-wrap: normal; }
+  [data-mdr-root] .mdr-tbl .n { white-space: nowrap; }
   [data-ano-root] { display: flex; flex-direction: column; gap: 0.9rem; }
   [data-ano-root] .ano-head { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
   [data-ano-root] .ano-head h3 { margin: 0; font-size: 1.1rem; }
@@ -8439,6 +8651,10 @@
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
                       Anomalies et export <span class="count">3 à regarder</span>
                     </button>
+                    <button class="atl-tab" role="tab" data-atl-tab="reporting" aria-selected="false" title="FE-165 : le reporting du mois, écrit pour le dirigeant : trois messages, les chiffres, l’argent disponible, ce qui est dû. Un seul geste : l’envoyer.">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+                      Reporting du dirigeant <span class="count">5 à envoyer</span>
+                    </button>
                     <button class="atl-tab" role="tab" data-atl-tab="immobilisations" aria-selected="false" title="FE-097 : le registre des immobilisations, le brut, l’amortissement cumulé et le net de chaque bien.">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
                       Immobilisations <span class="count">Registre</span>
@@ -8744,6 +8960,67 @@
                     </div>
                   </div>
 
+
+                  <!-- ═════ LOT 8 · FE-165 · Le reporting mensuel du dirigeant (EPIC-276, STORY-1164) ═════
+                       Un seul onglet, après « Anomalies et export » : une page par mois CLOS, écrite pour le dirigeant (trois messages en phrases simples,
+                       chiffres comparés, argent disponible, ce qui est dû), et un seul geste : « Envoyer au dirigeant ». -->
+                  <div class="atl-panel atl-body" data-atl-panel="reporting" hidden>
+                    <div class="fac-wrap" data-mdr-root></div>
+                    <script type="application/json" id="mdrData">{"auj":"2026-11-29","annee":2026,"par":"Awa Diallo","nMois":10,"comptas":[{"id":"kossi","nom":"Ets Kossi Distribution","court":"Ets Kossi Distribution","dirigeant":"le dirigeant d’Ets Kossi Distribution","a":"au dirigeant d’Ets Kossi Distribution","canal":"email"},{"id":"cabinet","nom":"Cabinet Diallo & Associés","court":"Notre propre comptabilité","dirigeant":"les associés du cabinet","a":"aux associés du cabinet","canal":"email"}],"closJusquaMois":7,"mois":{"kossi":[{"ca":21800000,"caMarch":20928000,"caServ":654000,"caAcc":218000,"cout":17789000,"marge":4011000,"charges":{"personnel":1380000,"loyers":1130000,"transports":458000,"impots":130000,"autres":45000,"financiers":40000,"amort":57083},"chargesTot":3240083,"resultat":770917,"m":1,"tva":3924000,"tvaTaux":18.0,"sociales":378000,"sociales_estime":true,"tresorerie":{"banque":5200000,"caisse":310000,"mm":0,"banqueEtat":"FAIT","total":5510000},"clients":{"tard":413000,"recent":0,"courant":20579000,"c30":14405000,"c60":6174000,"aVenir":0,"total":20992000},"fournisseurs":{"total":12576000,"echus":1509000,"f30":6640000,"f60":4427000,"achatsTtc":22864860},"delaiClients":24,"delaiFournisseurs":17,"recoit":413000,"cumulResultat":770917,"cumulCa":21800000,"tresoA30":11801000,"tresoA60":13548000,"tresoA30Prudent":11388000,"tresoA60Prudent":13135000,"points":[]},{"ca":20900000,"caMarch":20064000,"caServ":627000,"caAcc":209000,"cout":17095000,"marge":3805000,"charges":{"personnel":1380000,"loyers":1120000,"transports":439000,"impots":130000,"autres":45000,"financiers":40000,"amort":57083},"chargesTot":3211083,"resultat":593917,"m":2,"tva":3762000,"tvaTaux":18.0,"sociales":378000,"sociales_estime":true,"tresorerie":{"banque":5650000,"caisse":350000,"mm":0,"banqueEtat":"FAIT","total":6000000},"clients":{"tard":413000,"recent":0,"courant":19730000,"c30":13811000,"c60":5919000,"aVenir":0,"total":20143000},"fournisseurs":{"total":12106000,"echus":1453000,"f30":6392000,"f60":4261000,"achatsTtc":22011720},"delaiClients":25,"delaiFournisseurs":16,"recoit":413000,"cumulResultat":1364834,"cumulCa":42700000,"tresoA30":12001000,"tresoA60":13659000,"tresoA30Prudent":11588000,"tresoA60Prudent":13246000,"points":[]},{"ca":23200000,"caMarch":22272000,"caServ":696000,"caAcc":232000,"cout":18887000,"marge":4313000,"charges":{"personnel":1395000,"loyers":1150000,"transports":487000,"impots":130000,"autres":45000,"financiers":40000,"amort":57083},"chargesTot":3304083,"resultat":1008917,"m":3,"tva":4176000,"tvaTaux":18.0,"sociales":383000,"sociales_estime":true,"tresorerie":{"banque":6100000,"caisse":280000,"mm":0,"banqueEtat":"FAIT","total":6380000},"clients":{"tard":413000,"recent":0,"courant":21901000,"c30":15331000,"c60":6570000,"aVenir":0,"total":22314000},"fournisseurs":{"total":13320000,"echus":1598000,"f30":7033000,"f60":4689000,"achatsTtc":24218320},"delaiClients":24,"delaiFournisseurs":16,"recoit":413000,"cumulResultat":2373751,"cumulCa":65900000,"tresoA30":13110000,"tresoA60":14991000,"tresoA30Prudent":12697000,"tresoA60Prudent":14578000,"points":[]},{"ca":22600000,"caMarch":21696000,"caServ":678000,"caAcc":226000,"cout":18463000,"marge":4137000,"charges":{"personnel":1395000,"loyers":1140000,"transports":475000,"impots":130000,"autres":45000,"financiers":40000,"amort":57083},"chargesTot":3282083,"resultat":854917,"m":4,"tva":4068000,"tvaTaux":18.0,"sociales":383000,"sociales_estime":true,"tresorerie":{"banque":6020000,"caisse":395000,"mm":0,"banqueEtat":"FAIT","total":6415000},"clients":{"tard":413000,"recent":0,"courant":21334000,"c30":14934000,"c60":6400000,"aVenir":0,"total":21747000},"fournisseurs":{"total":13031000,"echus":1564000,"f30":6880000,"f60":4587000,"achatsTtc":23692040},"delaiClients":24,"delaiFournisseurs":17,"recoit":413000,"cumulResultat":3228668,"cumulCa":88500000,"tresoA30":12935000,"tresoA60":14748000,"tresoA30Prudent":12522000,"tresoA60Prudent":14335000,"points":[]},{"ca":24000000,"caMarch":23040000,"caServ":720000,"caAcc":240000,"cout":19561000,"marge":4439000,"charges":{"personnel":1410000,"loyers":1160000,"transports":504000,"impots":130000,"autres":45000,"financiers":40000,"amort":57083},"chargesTot":3346083,"resultat":1092917,"m":5,"tva":4320000,"tvaTaux":18.0,"sociales":387000,"sociales_estime":true,"tresorerie":{"banque":6640000,"caisse":360000,"mm":0,"banqueEtat":"FAIT","total":7000000},"clients":{"tard":413000,"recent":826000,"courant":22656000,"c30":15859000,"c60":6797000,"aVenir":944000,"total":24839000},"fournisseurs":{"total":13775000,"echus":1653000,"f30":7273000,"f60":4849000,"achatsTtc":25045500},"delaiClients":26,"delaiFournisseurs":16,"recoit":1239000,"cumulResultat":4321585,"cumulCa":112500000,"tresoA30":14785000,"tresoA60":16733000,"tresoA30Prudent":14372000,"tresoA60Prudent":16320000,"points":[]},{"ca":25100000,"caMarch":24096000,"caServ":753000,"caAcc":251000,"cout":20554000,"marge":4546000,"charges":{"personnel":1410000,"loyers":1155000,"transports":527000,"impots":130000,"autres":45000,"financiers":40000,"amort":57083},"chargesTot":3364083,"resultat":1181917,"m":6,"tva":4518000,"tvaTaux":18.0,"sociales":387000,"sociales_estime":true,"tresorerie":{"banque":7010000,"caisse":440000,"mm":0,"banqueEtat":"FAIT","total":7450000},"clients":{"tard":413000,"recent":1770000,"courant":23694000,"c30":16586000,"c60":7108000,"aVenir":590000,"total":26467000},"fournisseurs":{"total":14431000,"echus":1732000,"f30":7619000,"f60":5080000,"achatsTtc":26238480},"delaiClients":27,"delaiFournisseurs":16,"recoit":2183000,"cumulResultat":5503502,"cumulCa":137600000,"tresoA30":16481000,"tresoA60":18509000,"tresoA30Prudent":16068000,"tresoA60Prudent":18096000,"points":[]},{"ca":24800000,"caMarch":23808000,"caServ":744000,"caAcc":248000,"cout":20237000,"marge":4563000,"charges":{"personnel":1425000,"loyers":1170000,"transports":521000,"impots":130000,"autres":45000,"financiers":40000,"amort":57083},"chargesTot":3388083,"resultat":1174917,"m":7,"tva":4464000,"tvaTaux":18.0,"sociales":391000,"sociales_estime":true,"tresorerie":{"banque":7350000,"caisse":420000,"mm":0,"banqueEtat":"FAIT","total":7770000},"clients":{"tard":2183000,"recent":590000,"courant":23411000,"c30":16388000,"c60":7023000,"aVenir":0,"total":26184000},"fournisseurs":{"total":14231000,"echus":1708000,"f30":7514000,"f60":5009000,"achatsTtc":25875040},"delaiClients":27,"delaiFournisseurs":16,"recoit":2773000,"cumulResultat":6678419,"cumulCa":162400000,"tresoA30":17318000,"tresoA60":19332000,"tresoA30Prudent":15135000,"tresoA60Prudent":17149000,"points":[]},{"ca":24500000,"caMarch":23520000,"caServ":735000,"caAcc":245000,"cout":19968000,"marge":4532000,"charges":{"personnel":1440000,"loyers":1185000,"transports":515000,"impots":130000,"autres":45000,"financiers":40000,"amort":57083},"chargesTot":3412083,"resultat":1119917,"m":8,"tva":4410000,"tvaTaux":18.0,"sociales":395000,"sociales_estime":true,"tresorerie":{"banque":7910000,"caisse":390000,"mm":0,"banqueEtat":"FAIT","total":8300000},"clients":{"tard":2773000,"recent":0,"courant":23128000,"c30":16190000,"c60":6938000,"aVenir":1180000,"total":27081000},"fournisseurs":{"total":14063000,"echus":1688000,"f30":7425000,"f60":4950000,"achatsTtc":25568240},"delaiClients":28,"delaiFournisseurs":17,"recoit":2773000,"cumulResultat":7798336,"cumulCa":186900000,"tresoA30":17755000,"tresoA60":19743000,"tresoA30Prudent":14982000,"tresoA60Prudent":16970000,"points":[{"k":"attente","montant":35000}]},{"ca":23100000,"caMarch":22176000,"caServ":693000,"caAcc":231000,"cout":19249000,"marge":3851000,"charges":{"personnel":1466938,"loyers":1190000,"transports":485000,"impots":130000,"autres":45000,"financiers":40000,"amort":57083},"chargesTot":3414021,"resultat":436979,"m":9,"tva":3927000,"tvaTaux":17.0,"sociales":402308,"sociales_estime":false,"tresorerie":{"banque":7480000,"caisse":190000,"mm":0,"banqueEtat":"A_FAIRE","total":7670000},"clients":{"tard":2773000,"recent":1180000,"courant":21806000,"c30":15264000,"c60":6542000,"aVenir":0,"total":25759000},"fournisseurs":{"total":13580000,"echus":1630000,"f30":7170000,"f60":4780000,"achatsTtc":24690320},"delaiClients":28,"delaiFournisseurs":17,"recoit":3953000,"cumulResultat":8235315,"cumulCa":210000000,"tresoA30":17684692,"tresoA60":19446692,"tresoA30Prudent":14911692,"tresoA60Prudent":16673692,"points":[{"k":"tva","taux":17.0},{"k":"caisse","montant":-130000,"le":"2026-09-02"},{"k":"banque"}]},{"ca":26800000,"caMarch":25728000,"caServ":804000,"caAcc":268000,"cout":21766000,"marge":5034000,"charges":{"personnel":1491438,"loyers":1205000,"transports":563000,"impots":130000,"autres":45000,"financiers":40000,"amort":57083},"chargesTot":3531521,"resultat":1502479,"m":10,"tva":4824000,"tvaTaux":18.0,"sociales":408608,"sociales_estime":false,"tresorerie":{"banque":8330000,"caisse":250000,"mm":0,"banqueEtat":"FAIT","total":8580000},"clients":{"tard":3953000,"recent":0,"courant":25299000,"c30":17709000,"c60":7590000,"aVenir":826000,"total":30078000},"fournisseurs":{"total":15274000,"echus":1833000,"f30":8065000,"f60":5376000,"achatsTtc":27770120},"delaiClients":29,"delaiFournisseurs":17,"recoit":3953000,"cumulResultat":9737794,"cumulCa":236800000,"tresoA30":19935392,"tresoA60":22149392,"tresoA30Prudent":15982392,"tresoA60Prudent":18196392,"points":[]}],"cabinet":[{"m":1,"ca":0,"caMarch":0,"caServ":0,"caAcc":0,"cout":0,"marge":0,"charges":{"personnel":25000,"loyers":30000,"autres":20000},"chargesTot":75000,"resultat":-75000,"tva":0,"tvaTaux":18.0,"sociales":0,"sociales_estime":false,"tresorerie":{"banque":2325000,"caisse":0,"mm":0,"banqueEtat":"FAIT","total":2325000},"clients":{"tard":0,"recent":0,"courant":0,"c30":0,"c60":0,"aVenir":0,"total":0},"fournisseurs":{"total":30000,"echus":0,"f30":30000,"f60":0,"achatsTtc":75000},"delaiClients":0,"delaiFournisseurs":30,"recoit":0,"cumulResultat":-75000,"cumulCa":0,"tresoA30":2295000,"tresoA60":2295000,"tresoA30Prudent":2295000,"tresoA60Prudent":2295000,"points":[]},{"m":2,"ca":250000,"caMarch":0,"caServ":250000,"caAcc":0,"cout":0,"marge":250000,"charges":{"personnel":25000,"loyers":30000,"autres":20000},"chargesTot":75000,"resultat":175000,"tva":0,"tvaTaux":18.0,"sociales":0,"sociales_estime":false,"tresorerie":{"banque":2545000,"caisse":0,"mm":0,"banqueEtat":"FAIT","total":2545000},"clients":{"tard":0,"recent":0,"courant":0,"c30":0,"c60":0,"aVenir":0,"total":0},"fournisseurs":{"total":30000,"echus":0,"f30":30000,"f60":0,"achatsTtc":75000},"delaiClients":0,"delaiFournisseurs":30,"recoit":0,"cumulResultat":100000,"cumulCa":250000,"tresoA30":2515000,"tresoA60":2515000,"tresoA30Prudent":2515000,"tresoA60Prudent":2515000,"points":[]},{"m":3,"ca":285000,"caMarch":0,"caServ":285000,"caAcc":0,"cout":0,"marge":285000,"charges":{"personnel":25000,"loyers":30000,"autres":20000},"chargesTot":75000,"resultat":210000,"tva":0,"tvaTaux":18.0,"sociales":0,"sociales_estime":false,"tresorerie":{"banque":2806300,"caisse":0,"mm":0,"banqueEtat":"FAIT","total":2806300},"clients":{"tard":0,"recent":0,"courant":0,"c30":0,"c60":0,"aVenir":0,"total":0},"fournisseurs":{"total":30000,"echus":0,"f30":30000,"f60":0,"achatsTtc":75000},"delaiClients":0,"delaiFournisseurs":30,"recoit":0,"cumulResultat":310000,"cumulCa":535000,"tresoA30":2776300,"tresoA60":2776300,"tresoA30Prudent":2776300,"tresoA60Prudent":2776300,"points":[]},{"m":4,"ca":205000,"caMarch":0,"caServ":205000,"caAcc":0,"cout":0,"marge":205000,"charges":{"personnel":25000,"loyers":30000,"autres":20000},"chargesTot":75000,"resultat":130000,"tva":0,"tvaTaux":18.0,"sociales":0,"sociales_estime":false,"tresorerie":{"banque":2872900,"caisse":0,"mm":100300,"banqueEtat":"FAIT","total":2973200},"clients":{"tard":0,"recent":0,"courant":0,"c30":0,"c60":0,"aVenir":0,"total":0},"fournisseurs":{"total":30000,"echus":0,"f30":30000,"f60":0,"achatsTtc":75000},"delaiClients":0,"delaiFournisseurs":30,"recoit":0,"cumulResultat":440000,"cumulCa":740000,"tresoA30":2943200,"tresoA60":2943200,"tresoA30Prudent":2943200,"tresoA60Prudent":2943200,"points":[]},{"m":5,"ca":85000,"caMarch":0,"caServ":85000,"caAcc":0,"cout":0,"marge":85000,"charges":{"personnel":25000,"loyers":30000,"autres":20000},"chargesTot":75000,"resultat":10000,"tva":0,"tvaTaux":18.0,"sociales":0,"sociales_estime":false,"tresorerie":{"banque":2898200,"caisse":0,"mm":100300,"banqueEtat":"FAIT","total":2998500},"clients":{"tard":0,"recent":0,"courant":0,"c30":0,"c60":0,"aVenir":0,"total":0},"fournisseurs":{"total":30000,"echus":0,"f30":30000,"f60":0,"achatsTtc":75000},"delaiClients":0,"delaiFournisseurs":30,"recoit":0,"cumulResultat":450000,"cumulCa":825000,"tresoA30":2968500,"tresoA60":2968500,"tresoA30Prudent":2968500,"tresoA60Prudent":2968500,"points":[]},{"m":6,"ca":85000,"caMarch":0,"caServ":85000,"caAcc":0,"cout":0,"marge":85000,"charges":{"personnel":25000,"loyers":30000,"autres":20000},"chargesTot":75000,"resultat":10000,"tva":0,"tvaTaux":18.0,"sociales":0,"sociales_estime":false,"tresorerie":{"banque":2823200,"caisse":0,"mm":200600,"banqueEtat":"FAIT","total":3023800},"clients":{"tard":0,"recent":0,"courant":0,"c30":0,"c60":0,"aVenir":0,"total":0},"fournisseurs":{"total":30000,"echus":0,"f30":30000,"f60":0,"achatsTtc":75000},"delaiClients":0,"delaiFournisseurs":30,"recoit":0,"cumulResultat":460000,"cumulCa":910000,"tresoA30":2993800,"tresoA60":2993800,"tresoA30Prudent":2993800,"tresoA60Prudent":2993800,"points":[]},{"m":7,"ca":205000,"caMarch":0,"caServ":205000,"caAcc":0,"cout":0,"marge":205000,"charges":{"personnel":25000,"loyers":30000,"autres":20000},"chargesTot":75000,"resultat":130000,"tva":0,"tvaTaux":18.0,"sociales":0,"sociales_estime":false,"tresorerie":{"banque":2990100,"caisse":0,"mm":200600,"banqueEtat":"FAIT","total":3190700},"clients":{"tard":0,"recent":0,"courant":0,"c30":0,"c60":0,"aVenir":0,"total":0},"fournisseurs":{"total":30000,"echus":0,"f30":30000,"f60":0,"achatsTtc":75000},"delaiClients":0,"delaiFournisseurs":30,"recoit":0,"cumulResultat":590000,"cumulCa":1115000,"tresoA30":3160700,"tresoA60":3160700,"tresoA30Prudent":3160700,"tresoA60Prudent":3160700,"points":[]},{"m":8,"ca":85000,"caMarch":0,"caServ":85000,"caAcc":0,"cout":0,"marge":85000,"charges":{"personnel":25000,"loyers":30000,"autres":20000},"chargesTot":75000,"resultat":10000,"tva":0,"tvaTaux":18.0,"sociales":0,"sociales_estime":false,"tresorerie":{"banque":2915100,"caisse":0,"mm":300900,"banqueEtat":"FAIT","total":3216000},"clients":{"tard":0,"recent":0,"courant":0,"c30":0,"c60":0,"aVenir":0,"total":0},"fournisseurs":{"total":30000,"echus":0,"f30":30000,"f60":0,"achatsTtc":75000},"delaiClients":0,"delaiFournisseurs":30,"recoit":0,"cumulResultat":600000,"cumulCa":1200000,"tresoA30":3186000,"tresoA60":3186000,"tresoA30Prudent":3186000,"tresoA60Prudent":3186000,"points":[]},{"m":9,"ca":85000,"caMarch":0,"caServ":85000,"caAcc":0,"cout":0,"marge":85000,"charges":{"personnel":25000,"loyers":30000,"autres":20000},"chargesTot":75000,"resultat":10000,"tva":0,"tvaTaux":18.0,"sociales":0,"sociales_estime":false,"tresorerie":{"banque":2840100,"caisse":0,"mm":300900,"banqueEtat":"FAIT","total":3141000},"clients":{"tard":0,"recent":0,"courant":100300,"c30":100300,"c60":0,"aVenir":0,"total":100300},"fournisseurs":{"total":30000,"echus":0,"f30":30000,"f60":0,"achatsTtc":75000},"delaiClients":30,"delaiFournisseurs":30,"recoit":0,"cumulResultat":610000,"cumulCa":1285000,"tresoA30":3211300,"tresoA60":3211300,"tresoA30Prudent":3211300,"tresoA60Prudent":3211300,"points":[]},{"m":10,"ca":205000,"caMarch":0,"caServ":205000,"caAcc":0,"cout":0,"marge":205000,"charges":{"personnel":25000,"loyers":30000,"autres":20000},"chargesTot":75000,"resultat":130000,"tva":0,"tvaTaux":18.0,"sociales":0,"sociales_estime":false,"tresorerie":{"banque":2765100,"caisse":50000,"mm":300900,"banqueEtat":"FAIT","total":3116000},"clients":{"tard":0,"recent":292200,"courant":0,"c30":0,"c60":0,"aVenir":0,"total":292200},"fournisseurs":{"total":30000,"echus":0,"f30":30000,"f60":0,"achatsTtc":75000},"delaiClients":36,"delaiFournisseurs":30,"recoit":292200,"cumulResultat":740000,"cumulCa":1490000,"tresoA30":3378200,"tresoA60":3378200,"tresoA30Prudent":3378200,"tresoA60Prudent":3378200,"points":[]}]},"n1":{"kossi":[{"ca":20400000,"caMarch":19584000,"caServ":612000,"caAcc":204000,"cout":16686000,"marge":3714000,"charges":{"personnel":1305000,"loyers":1058000,"transports":428000,"impots":120000,"autres":40000,"financiers":45000,"amort":70000},"chargesTot":3066000,"resultat":648000,"m":1,"cumulResultat":648000,"cumulCa":20400000},{"ca":19700000,"caMarch":18912000,"caServ":591000,"caAcc":197000,"cout":16113000,"marge":3587000,"charges":{"personnel":1310000,"loyers":1066000,"transports":414000,"impots":120000,"autres":40000,"financiers":45000,"amort":70000},"chargesTot":3065000,"resultat":522000,"m":2,"cumulResultat":1170000,"cumulCa":40100000},{"ca":21900000,"caMarch":21024000,"caServ":657000,"caAcc":219000,"cout":17912000,"marge":3988000,"charges":{"personnel":1315000,"loyers":1074000,"transports":460000,"impots":120000,"autres":40000,"financiers":45000,"amort":70000},"chargesTot":3124000,"resultat":864000,"m":3,"cumulResultat":2034000,"cumulCa":62000000},{"ca":21000000,"caMarch":20160000,"caServ":630000,"caAcc":210000,"cout":17176000,"marge":3824000,"charges":{"personnel":1320000,"loyers":1082000,"transports":441000,"impots":120000,"autres":40000,"financiers":45000,"amort":70000},"chargesTot":3118000,"resultat":706000,"m":4,"cumulResultat":2740000,"cumulCa":83000000},{"ca":22300000,"caMarch":21408000,"caServ":669000,"caAcc":223000,"cout":18240000,"marge":4060000,"charges":{"personnel":1325000,"loyers":1090000,"transports":468000,"impots":120000,"autres":40000,"financiers":45000,"amort":70000},"chargesTot":3158000,"resultat":902000,"m":5,"cumulResultat":3642000,"cumulCa":105300000},{"ca":23000000,"caMarch":22080000,"caServ":690000,"caAcc":230000,"cout":18812000,"marge":4188000,"charges":{"personnel":1330000,"loyers":1098000,"transports":483000,"impots":120000,"autres":40000,"financiers":45000,"amort":70000},"chargesTot":3186000,"resultat":1002000,"m":6,"cumulResultat":4644000,"cumulCa":128300000},{"ca":23600000,"caMarch":22656000,"caServ":708000,"caAcc":236000,"cout":19303000,"marge":4297000,"charges":{"personnel":1335000,"loyers":1106000,"transports":496000,"impots":120000,"autres":40000,"financiers":45000,"amort":70000},"chargesTot":3212000,"resultat":1085000,"m":7,"cumulResultat":5729000,"cumulCa":151900000},{"ca":27800000,"caMarch":26688000,"caServ":834000,"caAcc":278000,"cout":22818000,"marge":4982000,"charges":{"personnel":1340000,"loyers":1114000,"transports":584000,"impots":120000,"autres":40000,"financiers":45000,"amort":70000},"chargesTot":3313000,"resultat":1669000,"m":8,"cumulResultat":7398000,"cumulCa":179700000},{"ca":21500000,"caMarch":20640000,"caServ":645000,"caAcc":215000,"cout":17585000,"marge":3915000,"charges":{"personnel":1345000,"loyers":1122000,"transports":452000,"impots":120000,"autres":40000,"financiers":45000,"amort":70000},"chargesTot":3194000,"resultat":721000,"m":9,"cumulResultat":8119000,"cumulCa":201200000},{"ca":24900000,"caMarch":23904000,"caServ":747000,"caAcc":249000,"cout":20366000,"marge":4534000,"charges":{"personnel":1350000,"loyers":1130000,"transports":523000,"impots":120000,"autres":40000,"financiers":45000,"amort":70000},"chargesTot":3278000,"resultat":1256000,"m":10,"cumulResultat":9375000,"cumulCa":226100000},{"ca":25600000,"caMarch":24576000,"caServ":768000,"caAcc":256000,"cout":20939000,"marge":4661000,"charges":{"personnel":1355000,"loyers":1138000,"transports":538000,"impots":120000,"autres":40000,"financiers":45000,"amort":70000},"chargesTot":3306000,"resultat":1355000,"m":11,"cumulResultat":10730000,"cumulCa":251700000},{"ca":28400000,"caMarch":27264000,"caServ":852000,"caAcc":284000,"cout":23229000,"marge":5171000,"charges":{"personnel":1360000,"loyers":1146000,"transports":596000,"impots":120000,"autres":40000,"financiers":45000,"amort":70000},"chargesTot":3377000,"resultat":1794000,"m":12,"cumulResultat":12524000,"cumulCa":280100000}],"cabinet":null},"premierMoisCabinet":2,"envois":{"kossi":[{"m":1,"le":"2026-02-12","par":"Awa Diallo","canal":"email","a":"au dirigeant d’Ets Kossi Distribution"},{"m":2,"le":"2026-03-12","par":"Awa Diallo","canal":"email","a":"au dirigeant d’Ets Kossi Distribution"},{"m":3,"le":"2026-04-12","par":"Awa Diallo","canal":"email","a":"au dirigeant d’Ets Kossi Distribution"},{"m":4,"le":"2026-05-12","par":"Awa Diallo","canal":"email","a":"au dirigeant d’Ets Kossi Distribution"},{"m":5,"le":"2026-06-12","par":"Awa Diallo","canal":"email","a":"au dirigeant d’Ets Kossi Distribution"},{"m":6,"le":"2026-07-12","par":"Awa Diallo","canal":"email","a":"au dirigeant d’Ets Kossi Distribution"}],"cabinet":[{"m":1,"le":"2026-02-12","par":"Awa Diallo","canal":"email","a":"aux associés du cabinet"},{"m":2,"le":"2026-03-12","par":"Awa Diallo","canal":"email","a":"aux associés du cabinet"},{"m":3,"le":"2026-04-12","par":"Awa Diallo","canal":"email","a":"aux associés du cabinet"}]},"oblig":{"cnssJour":15,"cnssSource":"paquet fiscal : au plus tard le 15 du mois suivant","tvaDateAConfirmer":true},"libelles":{"personnel":"Les salaires et cotisations","loyers":"Loyers, énergie, assurances et services","transports":"Les transports","impots":"Impôts et taxes","autres":"Autres charges","financiers":"Intérêts de l'emprunt","amort":"Le matériel qui s'use (amortissements)"},"attendu":{"tvaKossi":{"8":24500000,"9":23100000,"10":26800000},"paie":{"9":1466938,"10":1491438},"caisseKossi":{"8":390000,"9":190000,"10":250000},"ecartCabinet161":-59000,"caCabinet":{"1":0,"2":250000,"3":285000,"4":205000,"5":85000,"6":85000,"7":205000,"8":85000,"9":85000,"10":205000},"clients161":392500}}</script>
+                    <div class="dc-note" data-note><b>FE-165 · le reporting mensuel du dirigeant.</b> Onglet « Reporting du dirigeant » de l’Atelier, juste après « Anomalies et export » (FE-163), pour <code>prospera-comptabilite-service</code> (STORY-1164, lot 8 de C : <b>non commencée</b>, derrière STORY-1147 qui publie la clôture du mois). Une page par <b>mois clos</b>, pour le <b>dirigeant</b> et non pour le comptable.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Un seul geste</b> : « Envoyer au dirigeant ». Le texte du mois est déjà écrit (trois messages, chiffres, un mot proposé) ; s’il reste plusieurs mois en attente, « Envoyer les N mois en attente » les envoie d’un clic. L’étape suivante est proposée (« Passer au mois à envoyer »).</li>
+  <li><b>Les trois choses à retenir</b> sont des phrases, choisies par la machine parmi cinq (ventes, ce qu’il reste après les achats, argent disponible, clients en retard, résultat) selon ce qui a le plus bougé ; les ventes y sont toujours (« Vos ventes ont baissé de 12 % : elles passent de 27,8 millions (août 2025) à 24,5 millions »), avec la cause visible quand les chiffres la donnent. Jamais un code, jamais un terme comptable seul (« ce qu’il reste après les achats » pour la marge).</li>
+  <li><b>Les cinq blocs d’AC-1</b> : chiffres du mois et du cumul (ventes, marge, charges, résultat) comparés au <b>mois précédent</b> et au <b>même mois de l’an dernier</b> quand il existe (le cabinet commence en 2026 : « pas de mois comparable ») ; l’argent disponible et sa prévision à 30 et 60 jours ; les délais constatés des clients et des fournisseurs ; ce qui attend le mois suivant ; le mot du cabinet (texte saisi, proposé à partir des chiffres).</li>
+  <li><b>Mois ouvert : une phrase, pas de chiffres</b> (AC-2 : « ne se produit que pour un mois clos »). « Le mois d’août n’est pas encore clos » et un bouton « Clore le mois d’août » qui ouvre la clôture (FE-160). Pas de chiffres provisoires.</li>
+  <li><b>Une seule source par fait</b>, lue en direct : les <b>mois clos</b> sont ceux de FE-160 (clore août dans FE-160 fait apparaître août ici) ; le chiffre d’affaires et la TVA d’août à octobre sont ceux de FE-160 ; la <b>caisse</b> de fin de mois est celle de FE-162 (420 000 au 31/07, 390 000, 190 000, 250 000) ; les charges de personnel de septembre et d’octobre et les cotisations à payer (402 308 FCFA) sont la <b>paie</b> de FE-159 ; les honoraires, les encaissements et ce que doivent les clients du <b>cabinet</b> sont les écritures de FE-159 ; les clients en retard d’Ets Kossi sont les factures de FE-161 ; l’état du rapprochement bancaire est celui de FE-160 (septembre : « relevé pas encore rapproché », dit à l’écran). Les points d’attention de FE-160 (compte d’attente, TVA à 17 %, caisse négative) sont repris en une phrase « À savoir avant d’envoyer ».</li>
+  <li><b>Le document</b> : texte du reporting + empreinte SHA-256 gardée à l’envoi, téléchargeable. Le PDF figé rangé à la GED (AC-3) n’existe pas encore : la maquette donne le texte.</li>
+  <li><b>L’envoi</b> : par <b>e-mail</b>, canal du dossier. WhatsApp est déclaré <b>non disponible</b> dans <code>prospera-notification-service</code> (capacités du canal à <code>false</code>) : le bouton est grisé et le dit.</li>
+  <li><b>Droits</b> : un collaborateur lit et écrit le mot ; <b>l’associé seul envoie</b>. Sans le droit de passer des écritures, tout est lecture. Module non ouvert : une phrase et « Demander l’ouverture ».</li>
+  <li><b>Deux comptabilités</b> : Ets Kossi Distribution (janvier à juillet clos, 6 envoyés, juillet à envoyer ; 2025 pour comparer) et « notre propre comptabilité » (janvier à juillet clos, 3 envoyés).</li>
+  </ul></div>
+                    <div class="dc-note" data-note><b>FE-165 · routes.</b> Relevé le 29/11 en lecture seule sur <code>origin/dev</code>. <b>Existe</b> (<code>prospera-comptabilite-service</code>, <code>69ea8ab</code>) : la balance âgée <code>GET /api/v1/dossiers/{d}/exercices/{e}/tiers/balance-agee</code> (STORY-968), la balance et la clôture (<code>POST …/cloture</code>, <code>GET …/cloture</code>) ; <code>balance-service</code> : <code>GET …/balances/reference?au=</code>. <b>N’existe pas</b> : aucune route de reporting. <b>Contrat à confirmer</b> : <code>GET …/reporting/mois/{aaaa-mm}</code> (refusé tant que le mois n’est pas clos) ; <code>PUT …/reporting/mois/{aaaa-mm}/faits-marquants</code> ; <code>POST …/reporting/mois/{aaaa-mm}/envoi</code> <code>{ canal }</code> (empreinte, PDF figé à la GED, demande à <code>prospera-notification-service</code>) ; <code>GET …/reporting/envois</code> ; <code>GET …/reporting/mois/{aaaa-mm}/pdf</code>. Événement lu : <code>comptabilite.periode.cloturee@1</code> (STORY-1147 AC-5). Les refus (mois ouvert, droit) ne sont que des phrases à l’écran.</div>
+                    <div class="dc-note dc-gap" data-note><b>FE-165 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Backend non commencé</b> (<b>C</b>) : STORY-1164 (5 pts), lot 8, derrière 1147 ; elle lit la balance au dernier jour du mois clos, la balance âgée (968) et les échéances du fiscal.</li>
+  <li><b>2 · Le bilan 2025 du prototype n’a pas l’échelle des mois de 2026</b> (<b>A</b>) : le chiffre d’affaires 2025 du Bilan d’Ets Kossi est de 16 millions pour l’année, alors que FE-160 donne 24 millions par mois en 2026. La maquette suit FE-160 (une seule source) et invente 2025 à la même échelle ; le résultat mensuel (autour d’un million) n’a aucun lien avec le résultat de 200 000 FCFA de FE-164.</li>
+  <li><b>3 · Janvier à juillet, 2025, la banque et les fournisseurs sont des exemples</b> (<b>C</b>) : aucune balance réelle ; seuls août à octobre ont leurs faits recoupés (liste ci-dessus).</li>
+  <li><b>4 · Le mobile money d’Ets Kossi est à zéro avant novembre</b> (<b>A</b>, <b>C</b>) : FE-162 ouvre les portefeuilles le 01/11 ; le reporting d’octobre n’en montre donc aucun. Le cabinet montre les siens (écritures de FE-159, tous statuts : le mois clos les compte, alors que FE-162 ne compte que ceux déjà passés).</li>
+  <li><b>5 · Le « délai » des clients et des fournisseurs</b> (<b>C</b>) : la formule (solde TTC divisé par les ventes ou achats TTC du mois, fois 30 jours) est celle de la maquette ; STORY-461 et le compte de résultat de <code>bilan-service</code> font foi (AC-4 : aucun second calcul). À confirmer par un test sur une même balance.</li>
+  <li><b>6 · La prévision à 30 et 60 jours</b> (<b>C</b>) : on suppose que tout ce qui est échu sera payé (une variante « sans les clients en retard » est donnée) ; les échéances des fournisseurs sont supposées (12 % déjà échus, 60 % sous 30 jours). La règle de répartition est à valider avec l’expert.</li>
+  <li><b>7 · La date de la TVA</b> (<b>D</b>, <b>C</b>) : le paquet fiscal ne tranche pas « mensuelle ou trimestrielle » ; l’écran le dit. La date des cotisations (« le 15 du mois suivant ») est lue au paquet.</li>
+  <li><b>8 · Le PDF figé et la GED</b> (<b>B</b> avec <code>document-service</code>, <b>C</b>) : AC-3 ; la maquette donne le texte et son empreinte.</li>
+  <li><b>9 · WhatsApp</b> (<b>D</b>) : déclaré non disponible dans les capacités du canal ; à rouvrir avec EPIC-063. L’envoi au « canal choisi au dossier » suppose un réglage du dossier (e-mail du dirigeant) qui n’existe pas : <b>contrat à confirmer</b>.</li>
+  <li><b>10 · Les droits</b> (<b>D</b>) : aucun droit nommé pour écrire le mot ou envoyer ; maquette : droit de saisie pour le mot, l’associé seul pour envoyer.</li>
+  <li><b>11 · FE-161 compte les factures, pas l’avoir</b> (<b>A</b>) : au 29/11, ce que doivent les clients du cabinet est de 392 500 FCFA chez FE-161 et de 333 500 en comptabilité (l’avoir de 59 000 y est déduit) ; le reporting suit la comptabilité.</li>
+  <li><b>12 · L’app de l’entreprise</b> (<b>A</b>) : le dirigeant reçoit un e-mail ; l’écran de lecture dans l’app de l’entreprise n’est pas maquetté. Bientôt, rien de promis : le reporting de groupe (plusieurs dossiers), le rapport commenté par l’assistant.</li>
+  </ul></div>
+                    <div class="dc-note" data-note><b>FE-165 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-compta-fe165.py</code> lit FE-159, FE-160 et FE-161, calcule les dix mois de 2026 (et ceux de 2025 d’Ets Kossi) et <b>s’arrête</b> si le chiffre d’affaires d’août à octobre n’est pas celui de FE-160, si les charges de septembre et d’octobre ne retombent pas sur la paie, si la caisse du 31/07 n’est pas 420 000, si un total n’est pas la somme de ses parties, si le résultat n’est pas la marge moins les charges, si les clients du cabinet ne retombent pas sur le compte 411 de FE-159 ou si la trésorerie à 30 et 60 jours n’est pas celle de la formule. <code>window.__lot8c165.verifier()</code> rend <code>[]</code> quand tout tient, relit les mêmes faits en direct sur FE-159, FE-160 et FE-162, recalcule chaque empreinte d’envoi et rejoue les contrôles des écrans voisins. Chiffres de démonstration (aucun fichier de contribuable lu) : Ets Kossi, juillet, ventes 24,8 millions, résultat 1 174 917 FCFA.</div>
+                    <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-165).</b> (1) <b>Un mois ouvert est-il refusé, sans chiffres provisoires ?</b> Oui par défaut (AC-2). (2) <b>Le dirigeant reçoit-il un seul message par mois, par e-mail ?</b> Oui par défaut ; WhatsApp quand il sera ouvert. (3) <b>L’associé seul envoie ?</b> Oui par défaut ; le collaborateur prépare et écrit le mot. (4) <b>Le mot du cabinet est-il proposé à partir des chiffres (clients en retard, cotisations) ?</b> Oui par défaut, modifiable. (5) <b>Un mois envoyé est-il figé ?</b> Oui par défaut : texte et empreinte ne changent plus ; pour corriger, rouvrir le mois dans FE-160 puis réenvoyer une nouvelle version.</div>
+                    <div class="dc-note" data-note><b>Pour la démonstration (FE-165).</b> Le chemin en trois gestes chez Ets Kossi : (1) ouvrir l’onglet « Reporting du dirigeant » : <b>juillet</b> est prêt, trois messages en phrases ; (2) lire, au besoin changer le mot proposé ; (3) « Envoyer au dirigeant ». Pour voir un mois ouvert : cliquer « août » (la phrase et « Clore le mois d’août »). Pour voir le message le plus parlant : « Août clos » (ventes en baisse de 12 % sur août 2025).
+                      <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-165).</b> « Remettre à neuf » remet aussi FE-159, FE-160, FE-161, FE-162 et FE-163 à neuf ; les mois « clos » des bancs sont clos dans FE-160.
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="neuf">Remettre à neuf</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="juillet">Juillet, prêt à envoyer</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="ouvert">Août, mois pas encore clos</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="novembre">Novembre, mois en cours</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="aout">Août clos : ventes en baisse de 12 %</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="sept">Septembre clos : la marge baisse, banque non rapprochée</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="oct">Octobre clos : clients en retard</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="envoye">Un mois déjà envoyé</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="envoyer">Juillet envoyé (empreinte)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="mot">Un mot écrit par le cabinet</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="cabinet">Comptabilité du cabinet</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="cabinetjanvier">Cabinet, janvier : rien vendu</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="cabinetoct">Cabinet, octobre clos</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="lot">Envoyer d’un clic les mois en attente (cabinet)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="ferme">Module non ouvert (bascule)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="sansdroit">Sans le droit de passer des écritures</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="avecdroit">Avec le droit</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="collab">Rôle collaborateur</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-mdr-bench="associe">Rôle associé</button>
+                      </div>
+                    </div>
+                  </div>
 
                   <!-- ═════ FE-097 · LE REGISTRE DES IMMOBILISATIONS (lot 7, paquet 3) ═════
                        Brut, amortissement cumulé et net restitués par le produit : rien à calculer. Un geste principal (mettre en service ce qui attend, sinon ajouter un bien).
@@ -37330,6 +37607,436 @@
       }
       document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-rev-bench]'); if (b && S) banc(b.dataset.revBench); });
       window.__lot8c164 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, signales: signales, solde: function (id) { return solde(feuille(id)); }, sha256: sha256, etape: etape };
+      remettre();
+    })();
+
+    /* ═════ LOT 8 · FE-165 · Le reporting mensuel du dirigeant (EPIC-276, STORY-1164) ═════
+       Onglet « Reporting du dirigeant » de l'Atelier, après « Anomalies et export » (FE-163). Une page par mois CLOS : trois messages en phrases
+       simples, les chiffres du mois comparés au mois précédent et au même mois de l'an dernier, où part l'argent, l'argent disponible (banque,
+       caisse, mobile money), ce que les clients doivent et ce qu'on doit, ce qui attend le mois suivant, le mot du cabinet ; puis un seul geste :
+       « Envoyer au dirigeant ». Un mois ouvert n'a pas de reporting : une phrase et le chemin vers la clôture (FE-160).
+       Les données viennent de prototypes/exemples/generer-compta-fe165.py ; les mois clos, la caisse, la paie, la TVA et les écritures du cabinet
+       sont LUS EN DIRECT sur window.__lot8c160, __lot8c162, __lot8c159 et leurs données. window.__lot8c165.verifier() rend [] si tout tient.
+       Aucun code de refus n'est écrit à l'écran. */
+    (function () {
+      var elD = document.getElementById('mdrData'), root = document.querySelector('[data-mdr-root]');
+      if (!elD || !root) return;
+      var D0 = JSON.parse(elD.textContent), S = null, U = null;
+      var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+      var SHORT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+      var INI = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+      function cp(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function fr(n) { return (n < 0 ? '−' : '') + String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      function fcfa(n) { return fr(n) + ' FCFA'; }
+      function dec1(x) { return (Math.round(x * 10) / 10).toFixed(1).replace('.', ','); }
+      function mil(n) { var a = Math.abs(n); return a >= 1000000 ? (n < 0 ? '−' : '') + dec1(a / 1000000) + ' million' + (a >= 2000000 ? 's' : '') : fcfa(n); }
+      function jjmmaa(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function deMois(m) { var n = MOIS[m - 1]; return /^[aeiouéè]/.test(n) ? 'd’' + n : 'de ' + n; }
+      function pct(a, b) { return b ? Math.round((a - b) / b * 100) : 0; }
+      function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
+      function qui() { return admin() ? 'Awa Diallo' : 'Kofi Santos'; }
+      function droitSaisie() { return !U.sansDroit; }
+      function droitEnvoi() { return !U.sansDroit && admin(); }
+      function compta(id) { var r = null; D0.comptas.forEach(function (c) { if (c.id === id) r = c; }); return r; }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+      var IC = { ok: ico('<path d="M20 6 9 17l-5-5"/>'), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>'), lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 14),
+        up: ico('<path d="m5 12 7-7 7 7M12 19V5"/>'), dn: ico('<path d="m19 12-7 7-7-7M12 5v14"/>'), eq: ico('<path d="M5 12h14"/>') };
+      function aller(tab) { var t = document.querySelector('.atl-tab[data-atl-tab="' + tab + '"]'); if (t) t.click(); }
+      function X(c, m) { return D0.mois[c][m - 1] || null; }
+      function N1(c, m) { return D0.n1[c] ? D0.n1[c][m - 1] || null : null; }
+      function prec(c, m) { return m > 1 ? X(c, m - 1) : null; }
+      function ymd(m) { return D0.annee + '-' + ('0' + m).slice(-2); }
+      function finDeMois(m) { return new Date(Date.UTC(D0.annee, m, 0)).toISOString().slice(0, 10); }
+      /* ── SHA-256 (même fonction que FE-163, vérifiée contre les vecteurs de test) ── */
+      var K256 = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+      function sha256(str) {
+        var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], m = unescape(encodeURIComponent(str)), l = m.length, w = [], i, j, a, W, g0, g1, s0, s1, e, ae, S1, ch, t1, S0, mj;
+        for (i = 0; i < l; i++) w[i >> 2] |= m.charCodeAt(i) << (24 - (i % 4) * 8);
+        w[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
+        w[(((l + 8) >> 6) << 4) + 15] = l * 8;
+        for (j = 0; j < w.length; j += 16) {
+          a = H.slice(); W = [];
+          for (i = 0; i < 64; i++) {
+            if (i < 16) W[i] = w[j + i] | 0;
+            else { g0 = W[i - 15]; g1 = W[i - 2]; s0 = ((g0 >>> 7) | (g0 << 25)) ^ ((g0 >>> 18) | (g0 << 14)) ^ (g0 >>> 3); s1 = ((g1 >>> 17) | (g1 << 15)) ^ ((g1 >>> 19) | (g1 << 13)) ^ (g1 >>> 10); W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0; }
+            e = a[4]; ae = a[0];
+            S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7)); ch = (e & a[5]) ^ (~e & a[6]); t1 = (a[7] + S1 + ch + K256[i] + W[i]) | 0;
+            S0 = ((ae >>> 2) | (ae << 30)) ^ ((ae >>> 13) | (ae << 19)) ^ ((ae >>> 22) | (ae << 10)); mj = (ae & a[1]) ^ (ae & a[2]) ^ (a[1] & a[2]);
+            a = [(t1 + ((S0 + mj) | 0)) | 0, a[0], a[1], a[2], (a[3] + t1) | 0, a[4], a[5], a[6]];
+          }
+          for (i = 0; i < 8; i++) H[i] = (H[i] + a[i]) | 0;
+        }
+        return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+      }
+
+      /* ═════ Les voisins, lus en direct ═════ */
+      function s159() { try { var s = window.__lot8c159 && window.__lot8c159.etat(); return s && s.ecritures ? s : null; } catch (x) { return null; } }
+      function s160() { try { var s = window.__lot8c160 && window.__lot8c160.etat(); return s && s.mois ? s : null; } catch (x) { return null; } }
+      function s162() { try { var s = window.__lot8c162 && window.__lot8c162.etat(); return s && s.cais ? s : null; } catch (x) { return null; } }
+      function donnees(id) { try { return JSON.parse(document.getElementById(id).textContent); } catch (x) { return null; } }
+      function statutMois(c, m) {
+        if (S && S.simClos && m <= S.simClos[c]) return 'CLOS';
+        var s = s160(), l = s && s.mois && s.mois[c] && s.mois[c][m - 1];
+        if (!l) return m <= D0.closJusquaMois ? 'CLOS' : 'OUVERT';
+        return l.statut;
+      }
+      function clos(c, m) { return statutMois(c, m) === 'CLOS'; }
+      function dernierClos(c) { var n = 0, i; for (i = 1; i <= 12; i++) { if (clos(c, i)) n = i; else break; } return n; }
+      function envoye(c, m) { return S.envois[c][m] || null; }
+      function aEnvoyer(c) { var r = []; for (var m = 1; m <= D0.nMois; m++) if (clos(c, m) && !envoye(c, m)) r.push(m); return r; }
+      function pastille() {
+        var cnt = document.querySelector('.atl-tab[data-atl-tab="reporting"] .count'); if (!cnt || !S) return;
+        if (!S.ouvert) { cnt.textContent = 'Bientôt'; return; }
+        var n = D0.comptas.reduce(function (t, c) { return t + aEnvoyer(c.id).length; }, 0); cnt.textContent = n ? n + ' à envoyer' : 'Tout est envoyé';
+      }
+
+      /* ═════ Les trois messages : des phrases, jamais un code ═════ */
+      function msgs(c, m) {
+        var x = X(c, m), n1 = N1(c, m), pv = prec(c, m), L = [], rf, nom;
+        function tx(y) { return y.ca ? y.marge / y.ca * 100 : 0; }
+        /* 1 · les ventes */
+        if (!x.ca) L.push({ id: 'ventes', sc: 100, ton: 'info', h: 'Vous n’avez rien vendu en ' + MOIS[m - 1] + '.', why: 'Aucune facture n’a été établie ce mois-ci.' });
+        else {
+          rf = n1 || pv; nom = n1 ? MOIS[m - 1] + ' ' + (D0.annee - 1) : 'le mois dernier';
+          if (!rf || !rf.ca) L.push({ id: 'ventes', sc: 100, ton: 'info', h: 'Vos ventes du mois sont de ' + mil(x.ca) + '.', why: 'Il n’y a pas encore de mois avec lequel les comparer.' });
+          else {
+            var p = pct(x.ca, rf.ca), why = '';
+            if (n1 && x.caMarch !== undefined) {
+              var dM = x.caMarch - n1.caMarch, dS = (x.caServ + x.caAcc) - (n1.caServ + n1.caAcc);
+              why = (Math.abs(dM) >= Math.abs(dS) ? 'Cela vient surtout des ventes de marchandises (' + (dM < 0 ? '−' : '+') + mil(Math.abs(dM)) + ').' : 'Cela vient surtout des services et des produits annexes.');
+            }
+            if (n1 && pv) why += ' Par rapport à ' + MOIS[m - 2] + ', c’est ' + (pct(x.ca, pv.ca) === 0 ? 'identique' : (pct(x.ca, pv.ca) > 0 ? '+' : '−') + Math.abs(pct(x.ca, pv.ca)) + ' %') + '.';
+            if (Math.abs(p) < 3) L.push({ id: 'ventes', sc: 100, ton: 'ok', h: 'Vos ventes sont stables : ' + mil(x.ca) + ', comme en ' + nom + '.', why: why });
+            else L.push({ id: 'ventes', sc: 100, ton: p < 0 ? 'bad' : 'ok', h: 'Vos ventes ont ' + (p < 0 ? 'baissé' : 'augmenté') + ' de ' + Math.abs(p) + ' % : elles passent de ' + mil(rf.ca) + ' (' + nom + ') à ' + mil(x.ca) + '.', why: why });
+          }
+        }
+        /* 2 · ce qu'il reste après les achats */
+        if (x.cout && pv && pv.cout) {
+          var d = tx(x) - tx(pv);
+          if (Math.abs(d) >= 1) L.push({ id: 'marge', sc: 60 + Math.abs(d) * 5, ton: d < 0 ? 'bad' : 'ok', h: 'Sur 100 F vendus, il vous reste ' + dec1(tx(x)) + ' F après les achats, contre ' + dec1(tx(pv)) + ' F le mois dernier.', why: d < 0 ? 'Vous avez vendu moins cher ou acheté plus cher : regardez les achats du mois.' : 'Vos achats ont pesé moins sur vos ventes.' });
+          else L.push({ id: 'marge', sc: 20, ton: 'ok', h: 'Votre marge est stable : il vous reste ' + dec1(tx(x)) + ' F sur 100 F vendus après les achats.', why: '' });
+        }
+        /* 3 · l'argent disponible */
+        var t = x.tresorerie.total;
+        if (pv) {
+          var dt = t - pv.tresorerie.total, pt = pct(t, pv.tresorerie.total);
+          L.push({ id: 'tresorerie', sc: 25 + Math.abs(pt) * 4, ton: dt < 0 ? 'bad' : 'ok', h: 'Vous avez ' + mil(t) + ' de disponible (banque, caisse et mobile money), ' + (dt === 0 ? 'comme' : mil(Math.abs(dt)) + (dt < 0 ? ' de moins que' : ' de plus que')) + ' le mois dernier.', why: x.tresorerie.banqueEtat === 'A_FAIRE' ? 'Le relevé de la banque de ' + MOIS[m - 1] + ' n’est pas encore rapproché : ce chiffre peut bouger.' : '' });
+        } else L.push({ id: 'tresorerie', sc: 25, ton: 'info', h: 'Vous avez ' + mil(t) + ' de disponible (banque, caisse et mobile money).', why: '' });
+        /* 4 · les clients en retard */
+        var cl = x.clients;
+        if (cl.tard > 0) L.push({ id: 'clients', sc: 30 + (cl.total ? cl.tard / cl.total * 150 : 0), ton: cl.tard / Math.max(cl.total, 1) > 0.1 ? 'bad' : 'info', h: 'Vos clients vous doivent ' + mil(cl.total) + ', dont ' + mil(cl.tard) + ' depuis plus de 30 jours.', why: 'Une relance rapide protège votre trésorerie.' });
+        else L.push({ id: 'clients', sc: 10, ton: 'ok', h: 'Aucun client n’est en retard de plus de 30 jours.', why: cl.total ? 'Ils vous doivent ' + mil(cl.total) + ', dans les délais.' : '' });
+        /* 5 · le résultat */
+        var rs = x.resultat;
+        L.push({ id: 'resultat', sc: 35 + (n1 && n1.resultat > 0 && pct(rs, n1.resultat) < -25 ? 25 : 0), ton: rs < 0 ? 'bad' : 'ok', h: (rs >= 0 ? 'Le mois se termine sur un bénéfice de ' : 'Le mois se termine sur une perte de ') + mil(Math.abs(rs)) + ' ; depuis janvier, ' + (x.cumulResultat >= 0 ? 'vous avez gagné ' : 'vous avez perdu ') + mil(Math.abs(x.cumulResultat)) + '.', why: n1 ? 'Au même mois de ' + (D0.annee - 1) + ', le résultat était de ' + mil(n1.resultat) + '.' : '' });
+        return L.map(function (z, i) { z.i = i; return z; }).sort(function (a, b) { return b.sc - a.sc || a.i - b.i; }).slice(0, 3);
+      }
+      function points(c, m) {
+        return X(c, m).points.map(function (p) {
+          if (p.k === 'attente') return 'Un versement de ' + fcfa(p.montant) + ' est resté dans le compte d’attente : le client n’est pas identifié.';
+          if (p.k === 'tva') return 'La TVA de ' + MOIS[m - 1] + ' a été facturée à ' + String(p.taux).replace('.', ',') + ' % au lieu de 18 % : à regarder avant la déclaration.';
+          if (p.k === 'caisse') return 'La caisse est passée sous zéro le ' + jjmmaa(p.le) + ' (' + fcfa(p.montant) + ') : une dépense a été datée avant l’argent qui la couvrait.';
+          return 'Le relevé de la banque de ' + MOIS[m - 1] + ' n’est pas encore rapproché.';
+        });
+      }
+      function note(c, m) {
+        var s = S.notes[c][m]; if (s != null) return { t: s, propose: false };
+        var x = X(c, m), a = [];
+        if (x.clients.tard > 0) a.push('Décision attendue : relancer les clients en retard (' + mil(x.clients.tard) + ').');
+        if (x.sociales) a.push('Penser à payer les cotisations de ' + MOIS[m - 1] + ' avant le ' + D0.oblig.cnssJour + ' ' + MOIS[m % 12] + ' (' + fcfa(x.sociales) + ').');
+        return { t: a.join(' '), propose: true };
+      }
+      function rapportTexte(c, m) {
+        var x = X(c, m), n1 = N1(c, m), pv = prec(c, m), L = [], f = function (v) { return fcfa(v); };
+        L.push('REPORTING DE ' + MOIS[m - 1].toUpperCase() + ' ' + D0.annee + ' · ' + compta(c).nom);
+        L.push('Mois clos. Les chiffres sont calculés depuis la balance au ' + jjmmaa(finDeMois(m)) + '.'); L.push('');
+        msgs(c, m).forEach(function (z, i) { L.push((i + 1) + '. ' + z.h + (z.why ? ' ' + z.why : '')); });
+        L.push(''); L.push('Chiffre d’affaires : ' + f(x.ca) + (pv ? ' (mois précédent ' + f(pv.ca) + ')' : '') + (n1 ? ' (' + MOIS[m - 1] + ' ' + (D0.annee - 1) + ' : ' + f(n1.ca) + ')' : ''));
+        L.push('Marge après achats : ' + f(x.marge)); L.push('Charges : ' + f(x.chargesTot)); L.push('Résultat du mois : ' + f(x.resultat) + ' ; depuis janvier : ' + f(x.cumulResultat));
+        L.push('Argent disponible : ' + f(x.tresorerie.total) + ' (banque ' + f(x.tresorerie.banque) + ', caisse ' + f(x.tresorerie.caisse) + ', mobile money ' + f(x.tresorerie.mm) + ')');
+        L.push('Les clients vous doivent : ' + f(x.clients.total) + ' dont ' + f(x.clients.tard) + ' depuis plus de 30 jours ; vous devez ' + f(x.fournisseurs.total) + ' aux fournisseurs.');
+        var nt = note(c, m).t; if (nt) { L.push(''); L.push('Le mot de votre cabinet : ' + nt); }
+        return L.join('\n');
+      }
+      function telecharger(nom, texte) {
+        try { var b = new Blob(['﻿' + texte], { type: 'text/plain;charset=utf-8' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nom; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 200); } catch (e) { /* téléchargement refusé : sans conséquence */ }
+      }
+
+      /* ═════ Le dessin : deux années, mois par mois (SVG simple, sa taille écrite dedans) ═════ */
+      function graphique(c, m) {
+        var W = 640, H = 190, bx = 40, bw = 560, by = 20, bh = 130, mx = 1, i, h = '', gw = bw / 12;
+        for (i = 1; i <= Math.min(m, D0.nMois); i++) { mx = Math.max(mx, X(c, i).ca, (N1(c, i) || { ca: 0 }).ca); }
+        function y(v) { return by + bh - v / mx * bh; }
+        h += '<svg class="mdr-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Chiffre d’affaires, mois par mois, ' + D0.annee + ' contre ' + (D0.annee - 1) + '" style="max-width:100%;height:auto"><title>Chiffre d’affaires mois par mois</title>';
+        h += '<line class="mdr-ln" x1="' + bx + '" y1="' + (by + bh) + '" x2="' + (bx + bw) + '" y2="' + (by + bh) + '" stroke-width="1"/>';
+        h += '<text class="mdr-ax" x="' + (bx - 6) + '" y="' + (by + 8) + '" text-anchor="end">' + dec1(mx / 1000000) + ' M</text><text class="mdr-ax" x="' + (bx - 6) + '" y="' + (by + bh) + '" text-anchor="end">0</text>';
+        for (i = 1; i <= 12; i++) {
+          var gx = bx + (i - 1) * gw, a = i <= Math.min(m, D0.nMois) ? X(c, i) : null, b = i <= m ? N1(c, i) : null;
+          if (b) h += '<rect class="mdr-b25" x="' + (gx + 4) + '" y="' + y(b.ca) + '" width="' + (gw / 2 - 5) + '" height="' + (by + bh - y(b.ca)) + '" rx="2"/>';
+          if (a) h += '<rect class="mdr-b26' + (i === m ? ' sel' : '') + '" x="' + (gx + gw / 2) + '" y="' + y(a.ca) + '" width="' + (gw / 2 - 5) + '" height="' + Math.max(by + bh - y(a.ca), 0) + '" rx="2"/>';
+          h += '<text class="mdr-ax' + (i === m ? ' sel' : '') + '" x="' + (gx + gw / 2) + '" y="' + (by + bh + 16) + '" text-anchor="middle">' + INI[i - 1] + '</text>';
+        }
+        return h + '</svg>';
+      }
+
+      /* ═════ L'écran ═════ */
+      function variation(a, b) {
+        if (b == null || !b) return '<span class="mdr-v">—</span>';
+        var p = pct(a, b);
+        return '<span class="mdr-v ' + (p > 0 ? 'up' : p < 0 ? 'dn' : '') + '">' + (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p) + ' %</span>';
+      }
+      function ligne(nom, k, x, pv, n1, cum, cum1, fort) {
+        var v = function (y) { return y == null ? '<td class="n mute">—</td>' : '<td class="n">' + fr(k(y)) + '</td>'; };
+        return '<tr' + (fort ? ' class="tot"' : '') + '><td>' + nom + '</td><td class="n"><b>' + fr(k(x)) + '</b></td>' + v(pv) + v(n1) + '<td class="n">' + fr(cum[0]) + '</td>' + (cum1 == null ? '<td class="n mute">—</td>' : '<td class="n">' + fr(cum1) + '</td>') + '</tr>';
+      }
+      function somme(c, m, f, an) { var t = 0, i, y; for (i = 1; i <= m; i++) { y = an ? N1(c, i) : X(c, i); if (!y) return null; t += f(y); } return t; }
+      function chiffres(c, m) {
+        var x = X(c, m), pv = prec(c, m), n1 = N1(c, m), h;
+        h = '<section class="mdr-sec" data-mdr-chiffres><h4 class="mdr-h">Vos chiffres de ' + MOIS[m - 1] + '</h4><div class="mdr-sc"><table class="mdr-tbl"><thead><tr><th></th><th class="n">' + MOIS[m - 1] + '</th><th class="n">' + (m > 1 ? MOIS[m - 2] : 'mois d’avant') + '</th><th class="n">' + MOIS[m - 1] + ' ' + (D0.annee - 1) + '</th><th class="n">Depuis janvier</th><th class="n">Depuis janvier ' + (D0.annee - 1) + '</th></tr></thead><tbody>';
+        [['Ce que vous avez vendu', function (y) { return y.ca; }, 0], ['Ce qu’il reste après les achats', function (y) { return y.marge; }, 0], ['Vos charges', function (y) { return y.chargesTot; }, 0], ['Le résultat', function (y) { return y.resultat; }, 1]].forEach(function (r) {
+          h += ligne(r[0], r[1], x, pv, n1, [somme(c, m, r[1], false)], somme(c, m, r[1], true), r[2]);
+        });
+        h += '</tbody></table></div>';
+        h += '<p class="mdr-sm">' + (n1 ? 'Face à ' + MOIS[m - 1] + ' ' + (D0.annee - 1) + ' : ventes ' + variation(x.ca, n1.ca) + ', résultat ' + variation(x.resultat, n1.resultat) + '.' : 'Pas de mois comparable de ' + (D0.annee - 1) + ' : la comptabilité du cabinet commence en ' + D0.annee + '.') + (pv ? ' Face à ' + MOIS[m - 2] + ' : ventes ' + variation(x.ca, pv.ca) + ', résultat ' + variation(x.resultat, pv.resultat) + '.' : '') + '</p>';
+        h += '<div class="mdr-gr">' + graphique(c, m) + '<div class="mdr-leg"><span><i class="mdr-k26"></i> ' + D0.annee + '</span>' + (D0.n1[c] ? '<span><i class="mdr-k25"></i> ' + (D0.annee - 1) + '</span>' : '') + '</div></div>';
+        return h + '</section>';
+      }
+      function chargesBloc(c, m) {
+        var x = X(c, m), pv = prec(c, m), ks = Object.keys(x.charges).filter(function (k) { return x.charges[k] > 0; }).sort(function (a, b) { return x.charges[b] - x.charges[a]; }), mx = x.charges[ks[0]] || 1;
+        var h = '<section class="mdr-sec"><h4 class="mdr-h">Où part l’argent</h4><ul class="mdr-ch">';
+        ks.forEach(function (k) {
+          var v = x.charges[k], w = Math.max(2, Math.round(v / mx * 100)), pvv = pv ? pv.charges[k] : null;
+          h += '<li><span class="t">' + esc(D0.libelles[k]) + '</span><span class="b"><i style="width:' + w + '%"></i></span><span class="n">' + fr(v) + '</span><span class="v">' + (pvv ? variation(v, pvv) : '') + '</span></li>';
+        });
+        return h + '</ul><p class="mdr-sm">Total : <b>' + fcfa(x.chargesTot) + '</b>, soit ' + (x.ca ? dec1(x.chargesTot / x.ca * 100) + ' % des ventes' : 'sans vente ce mois-ci') + '. Les achats de marchandises sont déjà retirés de « ce qu’il reste après les achats ».</p></section>';
+      }
+      function tresoBloc(c, m) {
+        var x = X(c, m), t = x.tresorerie, pv = prec(c, m);
+        var h = '<section class="mdr-sec" data-mdr-treso><h4 class="mdr-h">L’argent dont vous disposez</h4><div class="mdr-tr"><div><small>En tout</small><b>' + fcfa(t.total) + '</b>' + (pv ? '<span>' + variation(t.total, pv.tresorerie.total) + ' face à ' + MOIS[m - 2] + '</span>' : '') + '</div><div><small>À la banque</small><b>' + fcfa(t.banque) + '</b>' + (t.banqueEtat === 'A_FAIRE' ? '<span class="warnt">relevé pas encore rapproché</span>' : '<span>rapproché</span>') + '</div><div><small>Dans la caisse</small><b>' + fcfa(t.caisse) + '</b></div><div><small>Sur le mobile money</small><b>' + fcfa(t.mm) + '</b>' + (t.mm === 0 && c === 'kossi' ? '<span>aucun portefeuille avant novembre</span>' : '') + '</div></div>';
+        h += '<div class="mdr-tr mdr-pre"><div><small>Dans 30 jours</small><b>' + fcfa(x.tresoA30) + '</b><span>si les clients paient ce qui est échu</span></div><div><small>Dans 60 jours</small><b>' + fcfa(x.tresoA60) + '</b></div><div><small>Dans 30 jours, sans les clients en retard</small><b>' + fcfa(x.tresoA30Prudent) + '</b><span>plus prudent</span></div></div>';
+        h += '<p class="mdr-sm">Ce sont des prévisions, pas des faits : on ajoute ce que les clients doivent payer, on retire ce que vous devez aux fournisseurs et aux organismes (cotisations de ' + MOIS[m - 1] + ' : ' + fcfa(x.sociales) + (x.sociales_estime ? ', estimées' : '') + ').</p>';
+        return h + '</section>';
+      }
+      function dettesBloc(c, m) {
+        var x = X(c, m), cl = x.clients, fo = x.fournisseurs;
+        var h = '<section class="mdr-sec"><h4 class="mdr-h">Ce que les clients vous doivent, ce que vous devez</h4><div class="mdr-sc"><table class="mdr-tbl"><thead><tr><th></th><th class="n">Au total</th><th class="n">Déjà dû</th><th class="n">Dans 30 jours</th><th class="n">Plus tard</th></tr></thead><tbody>';
+        h += '<tr><td>Les clients vous doivent<small>dont ' + fcfa(cl.tard) + ' depuis plus de 30 jours</small></td><td class="n"><b>' + fr(cl.total) + '</b></td><td class="n">' + fr(cl.tard + cl.recent) + '</td><td class="n">' + fr(cl.c30) + '</td><td class="n">' + fr(cl.c60 + cl.aVenir) + '</td></tr>';
+        h += '<tr><td>Vous devez aux fournisseurs</td><td class="n"><b>' + fr(fo.total) + '</b></td><td class="n">' + fr(fo.echus) + '</td><td class="n">' + fr(fo.f30) + '</td><td class="n">' + fr(fo.f60) + '</td></tr></tbody></table></div>';
+        h += '<p class="mdr-sm">En moyenne, vos clients vous paient en <b>' + pl(x.delaiClients, 'jour', 'jours') + '</b> et vous payez vos fournisseurs en <b>' + pl(x.delaiFournisseurs, 'jour', 'jours') + '</b>.' + (x.delaiClients > x.delaiFournisseurs ? ' Vous payez avant d’être payé : c’est ce qui pèse sur la caisse.' : '') + '</p>';
+        return h + '</section>';
+      }
+      function suivantBloc(c, m) {
+        var x = X(c, m), o = D0.oblig, h = '<section class="mdr-sec"><h4 class="mdr-h">Ce qui vous attend en ' + MOIS[m % 12] + '</h4><ul class="mdr-ol">';
+        if (x.sociales) h += '<li><b>Cotisations de la paie de ' + MOIS[m - 1] + '</b> (CNSS, AMU, impôt retenu sur les salaires) : ' + fcfa(x.sociales) + (x.sociales_estime ? ' (estimé)' : '') + ', à payer au plus tard le ' + o.cnssJour + ' ' + MOIS[m % 12] + '.<small>Date lue au paquet fiscal : « au plus tard le 15 du mois suivant ».</small></li>';
+        if (x.tva) h += '<li><b>TVA de ' + MOIS[m - 1] + '</b> : ' + fcfa(x.tva) + ' de TVA facturée à vos clients, avant de retirer la TVA payée sur vos achats.<small>La date de dépôt n’est pas encore tranchée (déclaration mensuelle ou trimestrielle) : à confirmer.</small></li>';
+        if (!x.sociales && !x.tva) h += '<li>Rien de particulier à payer en ' + MOIS[m % 12] + ' pour ce dossier.</li>';
+        return h + '</ul></section>';
+      }
+      function motBloc(c, m) {
+        var n = note(c, m), de = droitSaisie(), e = envoye(c, m);
+        var h = '<section class="mdr-sec" data-mdr-mot><h4 class="mdr-h">Votre mot au dirigeant</h4><p class="mdr-sm">' + (n.propose ? 'Un texte est déjà proposé à partir des chiffres : gardez-le ou changez-le.' : 'Ce texte sera dans le reporting.') + '</p>';
+        h += '<textarea class="mdr-ta" rows="3" data-mdr-texte aria-label="Faits marquants et décisions attendues"' + (de && !e ? '' : ' disabled') + '>' + esc(n.t) + '</textarea>';
+        h += '<div class="mdr-acts"><button type="button" class="btn btn-ghost btn-sm" data-mdr-act="mot" data-mdr-droit="1"' + (de && !e ? '' : ' disabled') + '>Garder mon texte</button>' + (e ? '<small class="mdr-sm">' + IC.lock + ' Le reporting est parti : le texte ne change plus.</small>' : !de ? '<small class="mdr-sm">' + IC.lock + ' Vous n’avez pas le droit de passer des écritures : vous pouvez lire, pas écrire.</small>' : '') + '</div></section>';
+        return h;
+      }
+      function historique(c) {
+        var ms = Object.keys(S.envois[c]).map(Number).sort(function (a, b) { return b - a; });
+        var h = '<section class="mdr-sec" data-mdr-histo><details class="mdr-det"' + (U.ouvH ? ' open' : '') + ' data-mdr-det="histo"><summary>Déjà envoyés (' + ms.length + ')</summary><ul class="mdr-ol">';
+        if (!ms.length) h += '<li>Aucun reporting n’a encore été envoyé pour ce dossier.</li>';
+        ms.forEach(function (m) { var e = S.envois[c][m]; h += '<li><button type="button" class="mdr-lien" data-mdr-act="voir" data-m="' + m + '">' + MOIS[m - 1] + '</button> · envoyé le ' + jjmmaa(e.le) + ' par ' + esc(e.par) + ', par e-mail ' + esc(e.a) + '<small>' + (e.sha ? 'Empreinte du document : ' + esc(e.sha.slice(0, 16)) + '…' : 'Envoyé avant la maquette : pas d’empreinte gardée') + '</small></li>'; });
+        return h + '</ul></details></section>';
+      }
+      function hero(c, m) {
+        var e = envoye(c, m), att = aEnvoyer(c);
+        if (e) return '<div class="mdr-hero ok"><div><b>' + IC.ok + ' Le reporting ' + deMois(m) + ' est parti le ' + jjmmaa(e.le) + '</b><span class="sub">Envoyé par ' + esc(e.par) + ', par e-mail ' + esc(e.a) + '. Il est aussi rangé aux archives.' + (att.length ? ' Il reste ' + pl(att.length, 'mois à envoyer', 'mois à envoyer') + ' : ' + att.map(function (z) { return MOIS[z - 1]; }).join(', ') + '.' : ' Tout est envoyé.') + '</span></div><div class="mdr-acts"><button type="button" class="btn btn-ghost" data-mdr-act="dl">Télécharger le document</button>' + (att.length ? '<button type="button" class="btn btn-primary" data-mdr-act="suivant">Passer au mois à envoyer</button>' : '') + '</div></div>';
+        var h = '<div class="mdr-hero"><div><b>Le reporting ' + deMois(m) + ' est prêt</b><span class="sub">Lisez les trois messages, ajoutez un mot si vous voulez, puis envoyez ' + compta(c).a + '. Les chiffres sont ceux de la balance au ' + jjmmaa(finDeMois(m)) + '.</span></div><div class="mdr-acts">';
+        h += '<button type="button" class="btn btn-primary" data-mdr-act="envoyer" data-mdr-droit="1"' + (droitEnvoi() ? '' : ' disabled') + '>Envoyer au dirigeant</button>';
+        if (att.length > 1) h += '<button type="button" class="btn btn-ghost" data-mdr-act="lot" data-mdr-droit="1"' + (droitEnvoi() ? '' : ' disabled') + '>Envoyer les ' + att.length + ' mois en attente</button>';
+        h += '<button type="button" class="btn btn-ghost" data-mdr-act="dl">Télécharger le document</button></div></div>';
+        if (!droitEnvoi()) h += '<div class="mdr-note">' + IC.lock + '<span>' + (U.sansDroit ? 'Vous n’avez pas le droit de passer des écritures : vous pouvez lire le reporting, pas l’envoyer.' : 'Seul l’associé envoie le reporting au dirigeant ; un collaborateur le prépare.') + '</span></div>';
+        return h;
+      }
+      function canaux(c) {
+        return '<div class="mdr-note">' + IC.info + '<span>Il part <b>par e-mail</b>, en pièce jointe, ' + compta(c).a + ' (le canal choisi pour ce dossier). <button type="button" class="mdr-lien" disabled title="Le canal WhatsApp n’est pas encore disponible côté notifications">WhatsApp : pas encore disponible</button></span></div>';
+      }
+      function rend() {
+        if (!S) return;
+        pastille();
+        if (!S.ouvert) { root.innerHTML = '<div class="mdr-head"><div><h3>Reporting du dirigeant</h3></div></div><div class="mdr-empty"><p style="margin:0 0 0.6rem">Le reporting mensuel du dirigeant n’est pas encore ouvert pour votre cabinet.</p><button type="button" class="btn btn-primary btn-sm" data-mdr-act="demander">Demander l’ouverture</button></div>'; return; }
+        var c = U.compta, m = U.mois[c], x = m <= D0.nMois ? X(c, m) : null, ouv = clos(c, m) && x;
+        var h = '<div class="mdr-head"><div><h3>Reporting du dirigeant</h3><p>Une page par mois clos, écrite pour le dirigeant et non pour le comptable : ce que le mois a donné, l’argent disponible, ce qui est dû.</p></div>';
+        h += '<div class="mdr-who" role="group" aria-label="Quelle comptabilité">' + D0.comptas.map(function (z) { var n = aEnvoyer(z.id).length; return '<button type="button" class="mdr-chip" data-mdr-compta="' + z.id + '" aria-pressed="' + (c === z.id) + '">' + esc(z.court) + (n ? ' · ' + n + ' à envoyer' : ' · tout est envoyé') + '</button>'; }).join('') + '</div></div>';
+        h += '<div class="mdr-mois" role="group" aria-label="Quel mois">' + MOIS.map(function (nm, i) {
+          var k = i + 1, cl = clos(c, k), en = envoye(c, k), dispo = k <= D0.nMois || k === 11;
+          return '<button type="button" class="mdr-chip mdr-m" data-mdr-mois="' + k + '" aria-pressed="' + (m === k) + '"' + (k > 11 ? ' disabled' : '') + '>' + SHORT[i] + ' <small>' + (cl ? (en ? 'envoyé' : 'clos') : (k > 11 ? 'à venir' : 'ouvert')) + '</small></button>';
+        }).join('') + '</div>';
+        if (U.msg) h += '<div class="mdr-note" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
+        if (!ouv) {
+          if (clos(c, m) && !x) h += '<div class="mdr-hero bad"><div><b>' + IC.warn + ' Pas de chiffres pour ' + MOIS[m - 1] + '</b><span class="sub">Ce mois est clos mais la maquette n’a pas de balance pour lui.</span></div></div>';
+          else h += '<div class="mdr-hero warn" data-mdr-ferme><div><b>' + IC.warn + ' Le mois ' + deMois(m) + ' n’est pas encore clos</b><span class="sub">Le reporting se fait une fois le mois clos : tant que des écritures peuvent encore bouger, on ne donne pas de chiffres au dirigeant. Fermez d’abord le mois.</span></div><div class="mdr-acts"><button type="button" class="btn btn-primary" data-mdr-act="cloture">Clore le mois ' + deMois(m) + '</button></div></div>';
+          if (aEnvoyer(c).length) h += '<div class="mdr-note">' + IC.info + '<span>Des mois clos attendent d’être envoyés : <button type="button" class="mdr-lien" data-mdr-act="suivant">voir ' + MOIS[aEnvoyer(c)[0] - 1] + '</button>.</span></div>';
+          h += historique(c);
+          root.innerHTML = h; return;
+        }
+        h += hero(c, m);
+        h += '<section class="mdr-sec" data-mdr-msgs><h4 class="mdr-h">Les trois choses à retenir</h4><ol class="mdr-msgs">' + msgs(c, m).map(function (z) { return '<li class="mdr-msg ' + z.ton + '" data-mdr-msg="' + z.id + '"><span class="ic">' + (z.ton === 'bad' ? IC.dn : z.ton === 'ok' ? IC.up : IC.eq) + '</span><div><b>' + esc(z.h) + '</b>' + (z.why ? '<small>' + esc(z.why) + '</small>' : '') + '</div></li>'; }).join('') + '</ol>';
+        var pts = points(c, m); if (pts.length) h += '<div class="mdr-note warn" data-mdr-points>' + IC.warn + '<span><b>À savoir avant d’envoyer.</b> ' + pts.map(esc).join(' ') + ' <button type="button" class="mdr-lien" data-mdr-act="cloture">Voir la clôture du mois</button></span></div>';
+        h += '</section>';
+        h += chiffres(c, m) + chargesBloc(c, m) + tresoBloc(c, m) + dettesBloc(c, m) + suivantBloc(c, m) + motBloc(c, m);
+        h += canaux(c) + historique(c);
+        root.innerHTML = h;
+      }
+
+      /* ═════ Les gestes ═════ */
+      function envoyer(c, m) {
+        var t = rapportTexte(c, m);
+        S.envois[c][m] = { le: D0.auj, par: qui(), canal: 'email', a: compta(c).a, sha: sha256(t), texte: t };
+      }
+      function agir(a, id) {
+        var c = U.compta, m = U.mois[c], k;
+        if (a === 'demander') { notify('success', 'Demande envoyée', 'Money Vibes ouvrira le reporting du dirigeant pour votre cabinet.'); return; }
+        if (a === 'cloture') { aller('cloture'); return; }
+        if (a === 'voir') { U.mois[c] = +id; U.msg = null; }
+        else if (a === 'suivant') { var l = aEnvoyer(c); if (l.length) U.mois[c] = l[0]; U.msg = null; }
+        else if (a === 'mot') { if (!droitSaisie()) return; var ta = root.querySelector('[data-mdr-texte]'); S.notes[c][m] = ta ? ta.value : ''; U.msg = 'Votre mot est gardé pour le reporting ' + deMois(m) + '.'; }
+        else if (a === 'envoyer') {
+          if (!droitEnvoi() || envoye(c, m)) return; var ta2 = root.querySelector('[data-mdr-texte]'); if (ta2 && S.notes[c][m] == null) S.notes[c][m] = ta2.value; envoyer(c, m);
+          U.msg = 'Le reporting ' + deMois(m) + ' est parti par e-mail ' + compta(c).a + '. Une copie est rangée aux archives.'; notify('success', 'Reporting envoyé', MOIS[m - 1].charAt(0).toUpperCase() + MOIS[m - 1].slice(1) + ' : parti par e-mail.');
+        }
+        else if (a === 'lot') {
+          if (!droitEnvoi()) return; var L = aEnvoyer(c); L.forEach(function (z) { envoyer(c, z); });
+          U.msg = pl(L.length, 'reporting est parti', 'reportings sont partis') + ' par e-mail ' + compta(c).a + '.'; notify('success', 'Reportings envoyés', pl(L.length, 'mois', 'mois') + ' envoyés.');
+        }
+        else if (a === 'dl') { var e = envoye(c, m), t = e ? e.texte : rapportTexte(c, m); telecharger('reporting-' + c + '-' + ymd(m) + '.txt', t); notify('success', 'Document téléchargé', 'Le PDF figé arrive à la livraison : la maquette donne le texte.'); return; }
+        rend();
+      }
+      root.addEventListener('click', function (ev) {
+        var co = ev.target.closest('[data-mdr-compta]'), mo = ev.target.closest('[data-mdr-mois]'), b = ev.target.closest('[data-mdr-act]');
+        if (co) { U.compta = co.dataset.mdrCompta; U.msg = null; return rend(); }
+        if (mo && !mo.disabled) { U.mois[U.compta] = +mo.dataset.mdrMois; U.msg = null; return rend(); }
+        if (b && !b.disabled) agir(b.dataset.mdrAct, b.dataset.m);
+      });
+      root.addEventListener('toggle', function (ev) { var d = ev.target; if (d.getAttribute && d.hasAttribute('data-mdr-det')) U.ouvH = d.open; }, true);
+      var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(rend, 0); });
+      document.addEventListener('click', function (ev) { var t = ev.target.closest && ev.target.closest('.atl-tab, [data-clm-root], [data-clm-bench], [data-ecr-root], [data-ecr-bench], [data-cai-root], [data-cai-bench], [data-ano-root], [data-ano-bench]'); if (t && S) setTimeout(rend, 0); });
+
+      function remettre() {
+        S = { ouvert: true, notes: { kossi: {}, cabinet: {} }, envois: { kossi: {}, cabinet: {} } };
+        D0.comptas.forEach(function (z) { D0.envois[z.id].forEach(function (e) { S.envois[z.id][e.m] = { le: e.le, par: e.par, canal: e.canal, a: e.a, sha: null, texte: null }; }); });
+        U = { compta: 'kossi', mois: { kossi: 7, cabinet: 7 }, msg: null, sansDroit: false, ouvH: false };
+        rend();
+      }
+
+      /* ═════ Contrôles exposés : window.__lot8c165.verifier() rend [] si tout tient ═════ */
+      function verifier() {
+        var bad = [];
+        function eq(a, b, m) { if (a !== b) bad.push(m + ' : ' + a + ' ≠ ' + b); }
+        if (sha256('abc') !== 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad') bad.push('SHA-256 : le vecteur « abc » ne tombe pas juste');
+        /* 1 · les identités des chiffres */
+        D0.comptas.forEach(function (z) {
+          var c = z.id, cumR = 0, cumC = 0, m, x, s, t;
+          for (m = 1; m <= D0.nMois; m++) {
+            x = X(c, m); s = 0; Object.keys(x.charges).forEach(function (k) { s += x.charges[k]; });
+            eq(s, x.chargesTot, c + ' ' + m + ' : total des charges'); eq(x.ca - x.cout, x.marge, c + ' ' + m + ' : marge');
+            eq(x.marge - x.chargesTot, x.resultat, c + ' ' + m + ' : résultat'); eq(x.caMarch + x.caServ + x.caAcc, x.ca, c + ' ' + m + ' : parties du chiffre d’affaires');
+            cumR += x.resultat; cumC += x.ca; eq(cumR, x.cumulResultat, c + ' ' + m + ' : résultat cumulé'); eq(cumC, x.cumulCa, c + ' ' + m + ' : chiffre d’affaires cumulé');
+            t = x.tresorerie; eq(t.banque + t.caisse + t.mm, t.total, c + ' ' + m + ' : trésorerie');
+            eq(x.clients.tard + x.clients.recent + x.clients.aVenir + x.clients.courant, x.clients.total, c + ' ' + m + ' : clients' ) ;
+            eq(x.fournisseurs.echus + x.fournisseurs.f30 + x.fournisseurs.f60, x.fournisseurs.total, c + ' ' + m + ' : fournisseurs');
+            eq(t.total + x.clients.tard + x.clients.recent + x.clients.c30 - (x.fournisseurs.echus + x.fournisseurs.f30 + x.sociales), x.tresoA30, c + ' ' + m + ' : trésorerie à 30 jours');
+            eq(x.tresoA30 + x.clients.c60 - x.fournisseurs.f60, x.tresoA60, c + ' ' + m + ' : trésorerie à 60 jours');
+          }
+        });
+        /* 2 · les mêmes faits que les écrans voisins, lus en direct */
+        var cm = donnees('clmData'), ca = donnees('caiData'), a159 = s159(), a162 = s162();
+        if (cm && cm.tvaKossi) [8, 9, 10].forEach(function (m) { eq(X('kossi', m).ca, cm.tvaKossi[m].ca, 'FE-160 : chiffre d’affaires de ' + MOIS[m - 1]); eq(X('kossi', m).tva, cm.tvaKossi[m].tva, 'FE-160 : TVA de ' + MOIS[m - 1]); });
+        if (cm && cm.tvaCabinet) [8, 9, 10].forEach(function (m) { eq(X('cabinet', m).ca, cm.tvaCabinet[m].ca, 'FE-160 : chiffre d’affaires du cabinet de ' + MOIS[m - 1]); });
+        if (a162 && ca && ca.caisse && a162.cais.kossi) [8, 9, 10].forEach(function (m) {
+          var s = ca.caisse.kossi.ouverture.solde; a162.cais.kossi.lignes.forEach(function (l) { if (l.date <= finDeMois(m)) s += l.montant; });
+          eq(X('kossi', m).tresorerie.caisse, s, 'FE-162 : caisse d’Ets Kossi à la fin de ' + MOIS[m - 1]);
+        });
+        if (a159) {
+          a159.ecritures.forEach(function (e) {
+            if (e.compta === 'kossi' && e.origine === 'PAIE') { var m = +e.date.slice(5, 7), v = 0; e.lignes.forEach(function (l) { if (l.compte === '661' || l.compte === '664') v += l.debit; }); eq(X('kossi', m).charges.personnel, v, 'FE-159 : personnel de ' + MOIS[m - 1]); }
+          });
+          for (var m2 = 1; m2 <= D0.nMois; m2++) {
+            var vc = 0, cl = 0, fin = finDeMois(m2), ds = ymd(m2);
+            a159.ecritures.forEach(function (e) {
+              if (e.compta !== 'cabinet') return;
+              if (e.date.slice(0, 7) === ds && e.origine === 'FACTURE_EMISE') e.lignes.forEach(function (l) { if (l.compte !== '411' && l.compte !== '443') vc += (l.credit || 0) - (l.debit || 0); });
+              if (e.date <= fin) e.lignes.forEach(function (l) { if (l.compte === '411') cl += (l.debit || 0) - (l.credit || 0); });
+            });
+            eq(X('cabinet', m2).ca, vc, 'FE-159 : honoraires du cabinet de ' + MOIS[m2 - 1]); eq(X('cabinet', m2).clients.total, cl, 'FE-159 : ce que doivent les clients du cabinet à la fin de ' + MOIS[m2 - 1]);
+          }
+        }
+        /* 3 · les envois : l'empreinte se recalcule */
+        D0.comptas.forEach(function (z) {
+          Object.keys(S.envois[z.id]).forEach(function (m) {
+            var e = S.envois[z.id][m];
+            if (!clos(z.id, +m) && +m > D0.closJusquaMois) bad.push(z.id + ' : le mois ' + m + ' est envoyé sans être clos');
+            if (e.texte && sha256(e.texte) !== e.sha) bad.push(z.id + ' : l’empreinte du reporting ' + m + ' ne se recalcule pas');
+            if (e.sha && !/^[0-9a-f]{64}$/.test(e.sha)) bad.push(z.id + ' : empreinte mal formée');
+          });
+        });
+        /* 4 · l'écran */
+        if (S.ouvert) {
+          var c2 = U.compta, m3 = U.mois[c2], ouv = clos(c2, m3) && m3 <= D0.nMois, txt = root.textContent;
+          if (!root.querySelector('.mdr-hero')) bad.push('écran : pas de geste principal');
+          if (ouv) {
+            eq(root.querySelectorAll('[data-mdr-msg]').length, 3, 'écran : trois messages');
+            if (!root.querySelector('[data-mdr-chiffres]') || !root.querySelector('[data-mdr-treso]')) bad.push('écran : chiffres ou trésorerie absents');
+            if (!envoye(c2, m3) && !root.querySelector('[data-mdr-act="envoyer"]')) bad.push('écran : pas de bouton « Envoyer au dirigeant »');
+            [].forEach.call(root.querySelectorAll('svg.mdr-svg'), function (v) { if (!v.getAttribute('width') || !v.getAttribute('height')) bad.push('écran : un dessin sans largeur ou sans hauteur'); });
+            if (!/Les trois choses à retenir/.test(txt)) bad.push('écran : les trois messages n’ont pas de titre');
+          } else {
+            if (root.querySelector('[data-mdr-chiffres]') || root.querySelector('[data-mdr-msgs]')) bad.push('écran : des chiffres sont montrés pour un mois ouvert');
+            if (!clos(c2, m3) && !/n’est pas encore clos/.test(txt)) bad.push('écran : le mois ouvert n’est pas dit en une phrase');
+          }
+          if (U.sansDroit) [].forEach.call(root.querySelectorAll('[data-mdr-droit="1"]'), function (b) { if (!b.disabled) bad.push('écran : un geste reste actif sans le droit'); });
+          if (!admin()) [].forEach.call(root.querySelectorAll('[data-mdr-act="envoyer"], [data-mdr-act="lot"]'), function (b) { if (!b.disabled) bad.push('écran : un collaborateur peut envoyer'); });
+          if (/\b[A-Z]{3,}(_[A-Z0-9]+)+\b/.test(txt)) bad.push('écran : un code de refus est visible (' + (txt.match(/\b[A-Z]{3,}(_[A-Z0-9]+)+\b/) || [''])[0] + ')');
+          if (/\bundefined\b|\bNaN\b|\[object/.test(txt)) bad.push('écran : un texte vide ou illisible est visible');
+        }
+        /* 5 · les écrans voisins relisent le même fil */
+        ['__lot8c159', '__lot8c160', '__lot8c161', '__lot8c162', '__lot8c163'].forEach(function (n) { try { var v2 = window[n] && window[n].verifier(); if (v2 && v2.length) bad.push(n.replace('__lot8c', 'FE-') + ' ne tient plus : ' + v2[0]); } catch (x2) { /* l'écran voisin n'est pas là */ } });
+        return bad;
+      }
+
+      /* ═════ Banc d'essai ═════ */
+      function voisins() { try { window.__lot8c159.rejouer(); window.__lot8c160.rejouer(); window.__lot8c161.rejouer(); window.__lot8c162.rejouer(); window.__lot8c163.rejouer(); } catch (x) { /* les écrans voisins reviennent à neuf s'ils sont là */ } }
+      function clore(c, jusqua) { S.simClos = S.simClos || {}; S.simClos[c] = jusqua; }
+      function banc(k) {
+        var r;
+        if (k === 'neuf') { voisins(); remettre(); }
+        else {
+          if (!S.ouvert && k !== 'ferme') S.ouvert = true;
+          if (['ferme', 'sansdroit', 'avecdroit', 'collab', 'associe'].indexOf(k) < 0) { voisins(); remettre(); }
+          if (k === 'juillet') { /* l'état de départ */ }
+          else if (k === 'ouvert') { U.mois.kossi = 8; }
+          else if (k === 'novembre') { U.mois.kossi = 11; }
+          else if (k === 'aout') { clore('kossi', 8); U.mois.kossi = 8; }
+          else if (k === 'sept') { clore('kossi', 9); U.mois.kossi = 9; }
+          else if (k === 'oct') { clore('kossi', 10); U.mois.kossi = 10; }
+          else if (k === 'cabinet') { U.compta = 'cabinet'; }
+          else if (k === 'cabinetjanvier') { U.compta = 'cabinet'; U.mois.cabinet = 1; }
+          else if (k === 'cabinetoct') { clore('cabinet', 10); U.compta = 'cabinet'; U.mois.cabinet = 10; }
+          else if (k === 'envoye') { U.mois.kossi = 6; }
+          else if (k === 'envoyer') { agir('envoyer'); }
+          else if (k === 'lot') { U.compta = 'cabinet'; U.mois.cabinet = 7; agir('lot'); }
+          else if (k === 'mot') { S.notes.kossi[7] = 'Les ventes tiennent bon. Décision attendue : changer de fournisseur de carburant.'; }
+          else if (k === 'ferme') { S.ouvert = !S.ouvert; notify('success', S.ouvert ? 'Reporting ouvert' : 'Reporting non ouvert', S.ouvert ? 'L’onglet revient.' : 'L’onglet dit que le module n’est pas ouvert.'); }
+          else if (k === 'sansdroit') U.sansDroit = true;
+          else if (k === 'avecdroit') U.sansDroit = false;
+          else if (k === 'collab') { r = document.querySelector('#roleSeg [data-role="user"]'); if (r) r.click(); }
+          else if (k === 'associe') { r = document.querySelector('#roleSeg [data-role="admin"]'); if (r) r.click(); }
+        }
+        var tb = document.querySelector('.atl-tab[data-atl-tab="reporting"]'); if (tb) tb.click();
+        rend();
+      }
+      document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-mdr-bench]'); if (b && S) banc(b.dataset.mdrBench); });
+      window.__lot8c165 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, messages: msgs, rapport: rapportTexte, sha256: sha256 };
       remettre();
     })();
   })();
