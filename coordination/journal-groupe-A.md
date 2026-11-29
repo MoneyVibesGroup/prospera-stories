@@ -894,6 +894,16 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   `frontend-stories/FE-116.md`.
 - ⏳ À A, lot séparé (décision de l'utilisateur, 28/11, FE-116 question 2) : aligner dans le prototype les acomptes de FE-112
   (612 500 F) et l'ancien onglet FE-051 (1 402 650 F) sur l'impôt du Bilan (160 000 F).
+- → C (29/11, FE-117, `prospera-balance-service` routes `fiscal/deficits`, `resultat-fiscal`, `liquidation`, et paquet fiscal
+  Togo) — **ouverte ; le point 1 est à trancher AVANT le code de FE-117** (maquette validée le 29/11 ; les points 1 à 8 de
+  FE-116 ne sont pas répétés) : (1) **le bornage n'est jamais retenu à la clôture** : c'est un paramètre de lecture non
+  persisté (D-417-2) et `ConstatImputationDeficitsService.preparer` n'a aucun plafond, il constate toujours le maximum ; un
+  utilisateur qui « garde 681 000 F pour plus tard » les perd à l'arrêté ; (2) garder du report est-il permis ? l'art. 101 dit
+  « est déduit », le paquet laisse `imputationObligatoire: null` (« levier conseil fiscal ») — à trancher avec le fiscaliste de
+  l'utilisateur ; (3) aucune route ne propose les pertes passées : l'écran relit `resultat-fiscal` exercice par exercice ;
+  (4) amortissements réputés différés (art. 100) non suivis : ni durée, ni plafond, ni stock dans le paquet ; (5) « perdue »
+  n'est pas un champ (c'est le `restant` d'une perte `perime`), sans effet au Togo (report illimité) ; (6) `exercicesImputation`
+  donne les années consommées, pas les montants. Détail dans `frontend-stories/FE-117.md`.
 ## Questions à l'utilisateur ou au PO
 
 - **Parcours réel du dossier de financement (2026-11-21), avec le choix retenu par défaut** (aucune ne bloque l'écriture des fiches) :
