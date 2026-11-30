@@ -5712,6 +5712,88 @@
   [data-ime-root] .ime-fmt p { margin: 0.2rem 0 0.4rem; }
   [data-ime-root] .ime-ph { font-size: 0.86rem; color: var(--foreground); margin-top: 0.3rem; overflow-wrap: anywhere; }
   @media (max-width: 640px) { [data-ime-root] .ime-card .acts select { width: 100%; } [data-ime-root] .ime-dropzone { padding: 0.9rem; } }
+  /* ═══ Lot 8 · FE-170 : les règles d'affectation du cabinet ═══ */
+  .rep.rgl { background: rgb(5 150 105 / 0.14); color: #047857; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rep.rgl { color: #6ee7b7; } }
+  :root[data-theme="dark"] .rep.rgl { color: #6ee7b7; }
+  .rep-lien { font: inherit; font-size: 0.74rem; background: none; border: 0; padding: 0 0 0 0.4rem; color: var(--primary); text-decoration: underline; cursor: pointer; }
+  [data-rg-root] { display: flex; flex-direction: column; gap: 0.9rem; }
+  [data-rg-root] .rg-head, .rg-modal .rg-mh { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+  [data-rg-root] .rg-head h3 { margin: 0; font-size: 1.1rem; }
+  [data-rg-root] .rg-head p { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-rg-root] .rg-acts, .rg-modal .rg-mf { display: flex; gap: 0.4rem 0.6rem; flex-wrap: wrap; align-items: center; }
+  [data-rg-root] .rg-pill { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; }
+  [data-rg-root] .rg-pill.ok { background: var(--success-soft); color: var(--success); }
+  [data-rg-root] .rg-pill.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-rg-root] .rg-pill.mute { background: var(--hover-surface); color: var(--muted-fg); border: 1px solid var(--border); }
+  [data-rg-root] .rg-pill.dos { background: rgb(37 99 235 / 0.12); color: #2563eb; }
+  [data-rg-root] .rg-pill.cab { background: rgb(124 58 237 / 0.12); color: #6d28d9; }
+  [data-rg-root] .rg-ordre { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-rg-root] .rg-ordre li, [data-rg-root] .rg-et li { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.55rem 0.7rem; display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.84rem; }
+  [data-rg-root] .rg-ordre li.cible, [data-rg-root] .rg-et li.gagne { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
+  [data-rg-root] .rg-et li.apres { opacity: 0.6; }
+  [data-rg-root] .rg-ordre small, [data-rg-root] .rg-et small, [data-rg-root] .rg-card small { display: block; font-size: 0.78rem; color: var(--muted-fg); font-weight: 400; margin-top: 0.15rem; line-height: 1.4; }
+  [data-rg-root] .rg-et small .bad, [data-rg-root] .rg-card small.bad { color: var(--danger); }
+  [data-rg-root] .rg-num { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; background: var(--primary); color: #fff; }
+  [data-rg-root] .rg-ordre-p { margin: 0; font-size: 0.82rem; color: var(--muted-fg); max-width: 50rem; }
+  [data-rg-root] .rg-h { margin: 0.2rem 0 0; font-size: 0.95rem; }
+  [data-rg-root] .rg-h small { font-weight: 400; color: var(--muted-fg); }
+  [data-rg-root] .rg-list, [data-rg-root] .rg-et, [data-rg-root] .rg-ol { display: flex; flex-direction: column; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  [data-rg-root] .rg-card { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); overflow: hidden; }
+  [data-rg-root] .rg-card.att { border-color: var(--warning); }
+  [data-rg-root] .rg-card.essai { border-style: dashed; }
+  [data-rg-root] .rg-card.off { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); color: var(--muted-fg); }
+  [data-rg-root] .rg-card .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; padding: 0.65rem 0.85rem; align-items: start; }
+  [data-rg-root] .rg-card .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-rg-root] .rg-card .side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; }
+  [data-rg-root] .rg-n { font-size: 0.74rem; font-weight: 800; padding: 0.1rem 0.45rem; border-radius: 0.35rem; background: var(--hover-surface); border: 1px solid var(--border); margin-right: 0.3rem; white-space: nowrap; }
+  [data-rg-root] .rg-card .foot { padding: 0.2rem 0.85rem 0.6rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  [data-rg-root] .rg-card .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
+  [data-rg-root] .rg-det { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); }
+  [data-rg-root] .rg-card .rg-det { border: 0; background: none; }
+  [data-rg-root] .rg-det > summary { cursor: pointer; padding: 0.45rem 0.85rem; font-size: 0.82rem; color: var(--muted-fg); list-style: none; }
+  [data-rg-root] .rg-card .rg-det > summary { padding-left: 0; }
+  [data-rg-root] .rg-det > summary::-webkit-details-marker { display: none; }
+  [data-rg-root] .rg-det > summary::before { content: "▸ "; }
+  [data-rg-root] .rg-det[open] > summary::before { content: "▾ "; }
+  [data-rg-root] .rg-det ul { margin: 0; padding: 0 0.85rem 0.6rem 1.9rem; font-size: 0.82rem; }
+  [data-rg-root] .rg-card .rg-det ul { padding-left: 1.1rem; }
+  [data-rg-root] .rg-ex { padding: 0 0.85rem 0.8rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  [data-rg-root] .rg-ou { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; padding-left: 0.85rem; }
+  [data-rg-root] .rg-det > .rg-ordre-p { padding: 0 0.85rem 0.7rem; }
+  [data-rg-root] .rg-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-rg-root] .rg-chip { font: inherit; font-size: 0.8rem; min-height: 2rem; padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-rg-root] .rg-chip[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-rg-root] .rg-fin { margin: 0; font-size: 0.86rem; display: flex; gap: 0.4rem; align-items: flex-start; }
+  [data-rg-root] .rg-prop { border: 1px solid var(--primary); border-radius: 0.8rem; background: color-mix(in srgb, var(--primary) 6%, var(--card)); padding: 0.75rem 0.9rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  [data-rg-root] .rg-prop > div > b { display: block; }
+  [data-rg-root] .rg-prop small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.12rem; }
+  [data-rg-root] .rg-ol li { display: flex; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+  [data-rg-root] .rg-note, .rg-modal .rg-note { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.82rem; }
+  [data-rg-root] .rg-note.ok { background: var(--success-soft); border-color: transparent; }
+  [data-rg-root] .rg-note.bad, .rg-modal .rg-note.bad { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+  [data-rg-root] .rg-empty { padding: 1.1rem 1rem; text-align: center; color: var(--muted-fg); border: 1px dashed var(--border-strong); border-radius: 0.7rem; }
+  [data-rg-root] .rg-lien, .rg-modal .rg-lien { font: inherit; font-size: 0.8rem; background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; }
+  [data-rg-root] .cpt, .rg-modal .cpt { font-family: var(--font-mono); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .rg-modal { position: fixed; inset: 0; z-index: 300; background: rgb(0 0 0 / 0.45); display: flex; align-items: flex-start; justify-content: center; padding: 1.5rem 1rem; overflow: auto; }
+  .rg-modal .rg-box { background: var(--card); color: var(--foreground); border: 1px solid var(--border-strong); border-radius: 0.9rem; width: min(42rem, 100%); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.75rem; box-shadow: var(--shadow-sm); }
+  .rg-modal h4 { margin: 0; font-size: 1.05rem; }
+  .rg-modal .rg-mh p { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--muted-fg); }
+  .rg-modal .rg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .rg-modal fieldset { border: 1px solid var(--border); border-radius: 0.7rem; padding: 0.5rem 0.75rem 0.75rem; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+  .rg-modal legend { font-weight: 800; font-size: 0.82rem; padding: 0 0.3rem; }
+  .rg-modal label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.78rem; color: var(--muted-fg); min-width: 0; }
+  .rg-modal input[type="text"], .rg-modal select { font: inherit; font-size: 0.88rem; padding: 0.4rem 0.55rem; border: 1px solid var(--border-strong); border-radius: 0.45rem; background: var(--card); color: var(--foreground); min-height: 2.2rem; width: 100%; box-sizing: border-box; }
+  .rg-modal .rg-row { display: flex; gap: 0.5rem 0.8rem; flex-wrap: wrap; align-items: flex-end; }
+  .rg-modal .rg-row > label { flex: 1; min-width: 7rem; }
+  .rg-modal .rg-seg { display: flex; gap: 0.6rem 1rem; flex-wrap: wrap; }
+  .rg-modal .rg-seg label { flex-direction: row; align-items: center; gap: 0.35rem; font-size: 0.84rem; color: var(--foreground); }
+  .rg-modal .rg-essai { border: 1px solid var(--success); border-radius: 0.7rem; background: var(--success-soft); padding: 0.6rem 0.8rem; font-size: 0.86rem; display: flex; flex-direction: column; gap: 0.35rem; }
+  .rg-modal .rg-essai small { color: var(--muted-fg); font-size: 0.76rem; }
+  .rg-modal ul.rg-chg { margin: 0; padding-left: 1.1rem; font-size: 0.8rem; }
+  .rg-modal .rg-m { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .rg-modal .rg-mf { justify-content: flex-end; }
+  @media (max-width: 640px) { [data-rg-root] .rg-ordre { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-rg-root] .rg-card .top { grid-template-columns: 1fr; } [data-rg-root] .rg-card .side { align-items: flex-start; flex-direction: row; flex-wrap: wrap; } .rg-modal .rg-grid { grid-template-columns: 1fr; } .rg-modal { padding: 0.5rem; } }
   [data-ime-root] .ime-acts .btn, [data-ime-root] .ime-card .acts .btn { white-space: normal; height: auto; min-height: 2rem; text-align: left; }
   [data-rev-root] { display: flex; flex-direction: column; gap: 0.9rem; }
   [data-rev-root] .rev-head { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
@@ -6254,6 +6336,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
             Choix mémorisés
           </button>
+          <button class="nav-item" data-page="regles">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10"/><path d="M4 12h16"/><path d="M4 18h7"/><path d="m16 4 4 2-4 2"/><path d="m14 16 3 3 4-5"/></svg>
+            Règles d’affectation
+          </button>
           <button class="nav-item" data-page="catalogue" data-admin-only>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><path d="M7 7h.01"/></svg>
             Catalogue
@@ -6792,6 +6878,7 @@
                 <button type="button" role="tab" aria-selected="true">Identité</button>
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="plan">Plan comptable</button>
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="memoire">Choix mémorisés</button>
+                <button type="button" role="tab" aria-selected="false" data-plan-goto="regles">Règles d’affectation</button>
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="catalogue">Catalogue</button>
               </div>
 
@@ -7024,6 +7111,7 @@
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="profile">Identité</button>
                 <button type="button" role="tab" aria-selected="true">Plan comptable</button>
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="memoire">Choix mémorisés</button>
+                <button type="button" role="tab" aria-selected="false" data-plan-goto="regles">Règles d’affectation</button>
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="catalogue">Catalogue</button>
               </div>
               <div class="card-surface" style="margin-top:1rem">
@@ -7050,6 +7138,7 @@
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="profile">Identité</button>
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="plan">Plan comptable</button>
                 <button type="button" role="tab" aria-selected="true">Choix mémorisés</button>
+                <button type="button" role="tab" aria-selected="false" data-plan-goto="regles">Règles d’affectation</button>
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="catalogue">Catalogue</button>
               </div>
               <div class="card-surface" style="margin-top:1rem;padding:1.1rem"><div data-mem-root="cab"></div></div>
@@ -7059,12 +7148,74 @@
             </section>
 
 
+            <!-- ================== LOT 8 · FE-170 · Profil du cabinet › Règles d'affectation (EPIC-281, STORY-1203 et 1204) ==================
+                 Une règle dit : quand le tiers, le libellé ou le montant ressemble à ceci, mets tel compte, telle TVA, tel axe. Elle passe AVANT la
+                 mémoire des choix (FE-150) et la suggestion (FE-056) ; l'ordre est montré en quatre étapes et chaque ligne dit d'où vient son compte. -->
+            <section class="page" data-page="regles" hidden>
+              <div class="fin-tabs" role="tablist" aria-label="Sections du profil du cabinet" data-admin-only style="margin-top:0">
+                <button type="button" role="tab" aria-selected="false" data-plan-goto="profile">Identité</button>
+                <button type="button" role="tab" aria-selected="false" data-plan-goto="plan">Plan comptable</button>
+                <button type="button" role="tab" aria-selected="false" data-plan-goto="memoire">Choix mémorisés</button>
+                <button type="button" role="tab" aria-selected="true">Règles d’affectation</button>
+                <button type="button" role="tab" aria-selected="false" data-plan-goto="catalogue">Catalogue</button>
+              </div>
+              <div class="card-surface" style="margin-top:1rem;padding:1.1rem"><div data-rg-root="cab"></div></div>
+              <script type="application/json" id="rgData">{"auj":"2026-11-30","par":"Awa Diallo","debut":"2026-05-01","fin":"2026-10-31","dossier":{"id":"kossi","nom":"Ets Kossi Distribution"},"plan":[{"n":"601100","actif":true,"l":"Achats de marchandises locales"},{"n":"6052","actif":true,"l":"Fournitures non stockables (eau, énergie)"},{"n":"6053","actif":true,"l":"Fournitures non stockables (gaz)"},{"n":"6041","actif":true,"l":"Achats stockés de fournitures consommables"},{"n":"611","actif":true,"l":"Transports sur achats"},{"n":"622300","actif":true,"l":"Loyer boutique Bè"},{"n":"628","actif":true,"l":"Frais de télécommunications"},{"n":"6055","actif":true,"l":"Autres achats"},{"n":"605900","actif":false,"l":"Autres achats"},{"n":"601","actif":true,"l":"Achats de marchandises"},{"n":"631","actif":true,"l":"Frais bancaires"}],"modele":{"6052":"Fournitures non stockables (eau, énergie)","6053":"Fournitures non stockables (gaz)","631":"Frais bancaires","625":"Primes d’assurance","628":"Frais de télécommunications","6041":"Achats stockés de fournitures consommables","6055":"Autres achats","611":"Transports sur achats","622300":"Loyer boutique Bè"},"axes":["Boutique de Bè","Dépôt de Kara"],"regles":[{"n":1,"portee":"cabinet","prio":1,"si":{"tiers":["CEET"],"libelle":[],"min":null,"max":null},"alors":{"compte":"6052","tva":"RECUPERABLE","axe":null},"statut":"active","essaiLe":"2026-09-14","versions":[{"v":1,"le":"2026-02-20","par":"Fatou Adjovi","resume":"Création : le tiers CEET va au compte 6052."},{"v":2,"le":"2026-09-14","par":"Awa Diallo","resume":"La TVA passe de « non précisée » à « récupérable »."}]},{"n":2,"portee":"cabinet","prio":2,"si":{"tiers":[],"libelle":["gaz"],"min":null,"max":null},"alors":{"compte":"6053","tva":"RECUPERABLE","axe":null},"statut":"active","essaiLe":"2026-03-02","versions":[{"v":1,"le":"2026-03-02","par":"Awa Diallo","resume":"Création : un libellé qui parle de gaz va au compte 6053."}]},{"n":3,"portee":"cabinet","prio":3,"si":{"tiers":[],"libelle":["agios","frais bancaires"],"min":null,"max":null},"alors":{"compte":"631","tva":"AUCUNE","axe":null},"statut":"active","essaiLe":"2026-05-18","versions":[{"v":1,"le":"2026-05-18","par":"Fatou Adjovi","resume":"Création : agios et frais bancaires vont au compte 631, sans TVA."}]},{"n":4,"portee":"cabinet","prio":4,"si":{"tiers":[],"libelle":["assurance"],"min":null,"max":null},"alors":{"compte":"625","tva":"AUCUNE","axe":null},"statut":"active","essaiLe":"2026-06-03","versions":[{"v":1,"le":"2026-06-03","par":"Awa Diallo","resume":"Création : un libellé d'assurance va au compte 625, sans TVA."}]},{"n":5,"portee":"dossier","dossier":"kossi","prio":1,"si":{"tiers":["SODIGAZ"],"libelle":[],"min":null,"max":null},"alors":{"compte":"6053","tva":"RECUPERABLE","axe":"Dépôt de Kara"},"statut":"active","essaiLe":"2026-10-08","versions":[{"v":1,"le":"2026-10-08","par":"Kofi Santos","resume":"Création : le tiers SODIGAZ va au compte 6053, axe « Dépôt de Kara »."}]},{"n":6,"portee":"dossier","dossier":"kossi","prio":2,"si":{"tiers":["M. AMEGAN"],"libelle":[],"min":50000,"max":100000},"alors":{"compte":"622300","tva":"AUCUNE","axe":"Boutique de Bè"},"statut":"active","essaiLe":"2026-10-08","versions":[{"v":1,"le":"2026-10-08","par":"Kofi Santos","resume":"Création : le loyer de M. AMEGAN (50 000 à 100 000 FCFA) va au compte 622300."},{"v":2,"le":"2026-10-20","par":"Awa Diallo","resume":"Le loyer est replacé sur l'axe « Boutique de Bè »."}]},{"n":7,"portee":"dossier","dossier":"kossi","prio":3,"si":{"tiers":[],"libelle":["transit","transport"],"min":null,"max":null},"alors":{"compte":"611","tva":"RECUPERABLE","axe":null},"statut":"active","essaiLe":"2026-10-08","versions":[{"v":1,"le":"2026-10-08","par":"Kofi Santos","resume":"Création : transit et transport vont au compte 611."}]},{"n":8,"portee":"dossier","dossier":"kossi","prio":4,"si":{"tiers":[],"libelle":["timbre","enveloppe"],"min":null,"max":10000},"alors":{"compte":"6055","tva":"AUCUNE","axe":null},"statut":"active","essaiLe":"2026-10-21","versions":[{"v":1,"le":"2026-10-21","par":"Awa Diallo","resume":"Création : timbres et enveloppes (10 000 FCFA au plus) vont au compte 6055."}]},{"n":9,"portee":"dossier","dossier":"kossi","prio":5,"si":{"tiers":["TOTAL TOGO"],"libelle":[],"min":null,"max":null},"alors":{"compte":"6041","tva":"RECUPERABLE","axe":null},"statut":"essai","essaiLe":null,"versions":[{"v":1,"le":"2026-11-27","par":"Kofi Santos","resume":"Création : le tiers TOTAL TOGO va au compte 6041. Pas encore activée."}]}],"historique":[{"id":"H-01","date":"2026-05-12","tiers":"CEET","libelle":"CEET : facture 05/2026","ht":80000,"compte":"6052","tva":"RECUPERABLE"},{"id":"H-02","date":"2026-06-11","tiers":"CEET","libelle":"CEET : facture 06/2026","ht":82000,"compte":"6052","tva":"RECUPERABLE"},{"id":"H-03","date":"2026-07-13","tiers":"CEET","libelle":"CEET : facture 07/2026","ht":85000,"compte":"6053","tva":"RECUPERABLE"},{"id":"H-04","date":"2026-08-11","tiers":"CEET","libelle":"CEET : facture 08/2026","ht":92000,"compte":"6052","tva":"RECUPERABLE"},{"id":"H-05","date":"2026-09-10","tiers":"CEET","libelle":"CEET : facture 09/2026","ht":85000,"compte":"6052","tva":"RECUPERABLE"},{"id":"H-06","date":"2026-10-09","tiers":"CEET","libelle":"CEET : facture 10/2026","ht":90000,"compte":"6052","tva":"RECUPERABLE"},{"id":"H-07","date":"2026-05-19","tiers":"SODIGAZ","libelle":"SODIGAZ : gaz du mois 05","ht":78000,"compte":"6053","tva":"RECUPERABLE"},{"id":"H-08","date":"2026-07-17","tiers":"SODIGAZ","libelle":"SODIGAZ : gaz du mois 07","ht":80000,"compte":"6053","tva":"RECUPERABLE"},{"id":"H-09","date":"2026-08-19","tiers":"SODIGAZ","libelle":"SODIGAZ : gaz du mois 08","ht":80000,"compte":"6053","tva":"RECUPERABLE"},{"id":"H-10","date":"2026-09-16","tiers":"SODIGAZ","libelle":"SODIGAZ : gaz du mois 09","ht":80000,"compte":"6052","tva":"RECUPERABLE"},{"id":"H-11","date":"2026-10-20","tiers":"SODIGAZ","libelle":"SODIGAZ : gaz du mois 10","ht":80000,"compte":"6053","tva":"RECUPERABLE"},{"id":"H-12","date":"2026-05-02","tiers":"M. AMEGAN","libelle":"Loyer boutique, mois 05","ht":75000,"compte":"622300","tva":"AUCUNE"},{"id":"H-13","date":"2026-06-02","tiers":"M. AMEGAN","libelle":"Loyer boutique, mois 06","ht":75000,"compte":"622300","tva":"AUCUNE"},{"id":"H-14","date":"2026-07-02","tiers":"M. AMEGAN","libelle":"Loyer boutique, mois 07","ht":75000,"compte":"622300","tva":"AUCUNE"},{"id":"H-15","date":"2026-08-02","tiers":"M. AMEGAN","libelle":"Loyer boutique, mois 08","ht":75000,"compte":"622300","tva":"AUCUNE"},{"id":"H-16","date":"2026-09-02","tiers":"M. AMEGAN","libelle":"Loyer boutique, mois 09","ht":75000,"compte":"622300","tva":"AUCUNE"},{"id":"H-17","date":"2026-10-02","tiers":"M. AMEGAN","libelle":"Loyer boutique, mois 10","ht":75000,"compte":"622300","tva":"AUCUNE"},{"id":"H-18","date":"2026-07-23","tiers":"TRANSIT EXPRESS","libelle":"Transit Express : transport de marchandises","ht":50000,"compte":"611","tva":"RECUPERABLE"},{"id":"H-19","date":"2026-09-23","tiers":"TRANSPORTS AGBODJAN","libelle":"Transport de marchandises","ht":100000,"compte":"601","tva":"RECUPERABLE"},{"id":"H-20","date":"2026-07-31","tiers":"","libelle":"Frais bancaires, mois 07","ht":6500,"compte":"631","tva":"AUCUNE"},{"id":"H-21","date":"2026-08-31","tiers":"","libelle":"Frais bancaires, mois 08","ht":6500,"compte":"631","tva":"AUCUNE"},{"id":"H-22","date":"2026-09-30","tiers":"","libelle":"Frais bancaires, mois 09","ht":6500,"compte":"631","tva":"AUCUNE"},{"id":"H-23","date":"2026-08-12","tiers":"","libelle":"Timbres et enveloppes","ht":4000,"compte":"6055","tva":"AUCUNE"},{"id":"H-24","date":"2026-10-12","tiers":"","libelle":"Timbres et enveloppes","ht":5000,"compte":"6055","tva":"AUCUNE"},{"id":"H-25","date":"2026-05-05","tiers":"TOGOCOM","libelle":"Togocom : abonnement 05","ht":25000,"compte":"628","tva":"RECUPERABLE"},{"id":"H-26","date":"2026-06-05","tiers":"TOGOCOM","libelle":"Togocom : abonnement 06","ht":25000,"compte":"628","tva":"RECUPERABLE"},{"id":"H-27","date":"2026-07-05","tiers":"TOGOCOM","libelle":"Togocom : abonnement 07","ht":25000,"compte":"628","tva":"RECUPERABLE"},{"id":"H-28","date":"2026-08-05","tiers":"TOGOCOM","libelle":"Togocom : abonnement 08","ht":25000,"compte":"628","tva":"RECUPERABLE"},{"id":"H-29","date":"2026-09-05","tiers":"TOGOCOM","libelle":"Togocom : abonnement 09","ht":25000,"compte":"628","tva":"RECUPERABLE"},{"id":"H-30","date":"2026-06-14","tiers":"TOTAL TOGO","libelle":"Total Togo : carburant 06","ht":60000,"compte":"6041","tva":"RECUPERABLE"},{"id":"H-31","date":"2026-07-15","tiers":"TOTAL TOGO","libelle":"Total Togo : carburant 07","ht":55000,"compte":"6041","tva":"RECUPERABLE"},{"id":"H-32","date":"2026-08-17","tiers":"TOTAL TOGO","libelle":"Total Togo : carburant 08","ht":62000,"compte":"6041","tva":"RECUPERABLE"},{"id":"H-33","date":"2026-10-16","tiers":"TOTAL TOGO","libelle":"Total Togo : carburant 10","ht":58000,"compte":"6041","tva":"RECUPERABLE"},{"id":"H-34","date":"2026-06-20","tiers":"IMPRIMERIE DU GOLFE","libelle":"Imprimerie du Golfe : impression 06","ht":30000,"compte":"6055","tva":"NON_RECUPERABLE"},{"id":"H-35","date":"2026-08-22","tiers":"IMPRIMERIE DU GOLFE","libelle":"Imprimerie du Golfe : impression 08","ht":28000,"compte":"6055","tva":"NON_RECUPERABLE"},{"id":"H-36","date":"2026-10-25","tiers":"IMPRIMERIE DU GOLFE","libelle":"Imprimerie du Golfe : impression 10","ht":32000,"compte":"6055","tva":"NON_RECUPERABLE"}],"suggestions":{"CEET":"6052","SODIGAZ":"6053","TOGOCOM":"628","TOTAL TOGO":"6041","IMPRIMERIE DU GOLFE":"6055"},"echantillons":[{"id":"e1","titre":"SODIGAZ, gaz de novembre","tiers":"SODIGAZ","libelle":"SODIGAZ : gaz de novembre","ht":80000,"attendu":"regle_dossier:5"},{"id":"e2","titre":"CEET, facture de novembre","tiers":"CEET","libelle":"CEET : facture de novembre","ht":90000,"attendu":"regle_cabinet:1"},{"id":"e3","titre":"TOGOCOM, abonnement de novembre","tiers":"TOGOCOM","libelle":"Togocom : abonnement de novembre","ht":25000,"attendu":"memoire"},{"id":"e4","titre":"TOTAL TOGO, carburant de novembre","tiers":"TOTAL TOGO","libelle":"Total Togo : carburant de novembre","ht":60000,"attendu":"suggestion"},{"id":"e5","titre":"Assurance du véhicule, novembre","tiers":"","libelle":"Assurance du véhicule de livraison","ht":48000,"attendu":null}],"memoire":{"dossier":[{"id":"m1","cle":"NIF 1000234567","nom":"CEET","sens":"ACHAT","compte":"6052","tva":"RECUPERABLE","journal":"ACH","tiers":"CEET","ref":"FA-0142","le":"2026-03-12","par":"Kofi Santos"},{"id":"m2","cle":"NOM · M. AMEGAN","nom":"M. AMEGAN","sens":"ACHAT","compte":"622300","tva":"RECUPERABLE","journal":"ACH","tiers":"M. AMEGAN","ref":"LOY-03","le":"2026-03-02","par":"Kofi Santos"},{"id":"m3","cle":"NIF 1000456789","nom":"SODIGAZ","sens":"ACHAT","compte":"6053","tva":"RECUPERABLE","journal":"ACH","tiers":"SODIGAZ","ref":"SG-5498","le":"2026-03-03","par":"Kofi Santos"},{"id":"m4","cle":"NOM · ETS KOSSI DISTRIBUTION","nom":"Vos ventes","sens":"VENTE","compte":"701100","tva":"FACTUREE","journal":"VTE","tiers":null,"ref":"FV-0098","le":"2026-03-05","par":"Fatou Adjovi"}],"cabinet":[{"id":"c1","cle":"NIF 1000234567","nom":"CEET","sens":"ACHAT","compte":"6052","tva":"RECUPERABLE","journal":"ACH","ref":"FA-0127","le":"2026-02-20","par":"Fatou Adjovi"},{"id":"c2","cle":"NIF 1000876543","nom":"TOGOCOM","sens":"ACHAT","compte":"628","tva":"RECUPERABLE","journal":"ACH","ref":"T-0391","le":"2026-02-20","par":"Fatou Adjovi"},{"id":"c3","cle":"NIF 1000612345","nom":"SOCIÉTÉ TOGOLAISE DES EAUX","sens":"ACHAT","compte":"6051","tva":"RECUPERABLE","journal":"ACH","ref":"E-2601","le":"2026-01-30","par":"Awa Diallo"},{"id":"c4","cle":"NOM · IMPRIMERIE DU GOLFE","nom":"IMPRIMERIE DU GOLFE","sens":"ACHAT","compte":"6055","tva":"NON_RECUPERABLE","journal":"ACH","ref":"IG-310","le":"2026-01-16","par":"Awa Diallo"}]},"attendu":{"regles":9,"cabinet":4,"dossier":5,"historique":36,"essais":{"1":{"concernees":6,"gagnees":6,"changees":1,"depassees":0,"nonAppliquees":0},"2":{"concernees":5,"gagnees":0,"changees":0,"depassees":5,"nonAppliquees":0},"3":{"concernees":3,"gagnees":3,"changees":0,"depassees":0,"nonAppliquees":0},"4":{"concernees":0,"gagnees":0,"changees":0,"depassees":0,"nonAppliquees":0},"5":{"concernees":5,"gagnees":5,"changees":1,"depassees":0,"nonAppliquees":0},"6":{"concernees":6,"gagnees":6,"changees":0,"depassees":0,"nonAppliquees":0},"7":{"concernees":2,"gagnees":2,"changees":1,"depassees":0,"nonAppliquees":0},"8":{"concernees":2,"gagnees":2,"changees":0,"depassees":0,"nonAppliquees":0},"9":{"concernees":4,"gagnees":4,"changees":0,"depassees":0,"nonAppliquees":0}},"echantillons":{"e1":"regle_dossier:5","e2":"regle_cabinet:1","e3":"memoire","e4":"suggestion","e5":null},"pieces":{"p1":{"retenue":"regle_cabinet:1","regle":1},"p2":{"retenue":"memoire","regle":null},"p3":{"retenue":"suggestion","regle":null},"p4":{"retenue":"regle_dossier:6","regle":6},"p5":{"retenue":"regle_dossier:5","regle":5},"p6":{"retenue":"regle_dossier:7","regle":7},"p7":{"retenue":null,"regle":null}},"propositions":["IMPRIMERIE DU GOLFE","TOGOCOM"]}}</script>
+              <div class="dc-note" data-note><b>FE-170 · les règles d’affectation du cabinet.</b> Deux endroits pour un seul écran : <b>les règles de tout le cabinet</b> dans le profil du cabinet, juste à côté des « Choix mémorisés » (c’est le même geste de fond, en plus fort : la mémoire apprend toute seule, la règle est décidée) ; <b>les règles d’un client</b> dans l’onglet « Règles d’affectation » de sa fiche dossier, juste à côté de ses choix mémorisés, parce que c’est là que le collaborateur corrige un compte et pense « à chaque fois ». Les mêmes cartes servent aux deux.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>L’ordre est montré, pas expliqué</b> : quatre cases numérotées en tête (règle du dossier, règle du cabinet, choix mémorisés, suggestion de Prospera) et une phrase : « le premier qui connaît la ligne l’emporte ». En dessous, « Voir l’ordre sur un exemple de ligne » rejoue les quatre étapes sur cinq lignes types (SODIGAZ, CEET, TOGOCOM, TOTAL TOGO, une assurance) : on lit ce que chaque étape a répondu, laquelle a gagné, et pourquoi une règle n’a pas servi (« la règle n° 2 irait aussi, mais une règle plus forte a déjà répondu » ; « son compte n’est pas au plan de ce dossier »).</li>
+  <li><b>D’où vient le compte, sur chaque ligne proposée</b> : « Règle n° 5 · SODIGAZ → 6053 (règle du dossier) » à la place de « Repris de votre saisie du 03/03 » dans le lot de factures (FE-149/150) ; même mention, en phrase, sous une ligne sans compte d’un fichier importé (FE-169). La provenance « règle » cite toujours la règle ; un clic sur l’écran des règles la retrouve.</li>
+  <li><b>Une règle est une phrase, jamais du code</b> : « Quand le tiers est M. AMEGAN et que le montant hors taxes est entre 50 000 et 100 000 FCFA : compte 622300 · sans TVA · axe « Boutique de Bè » ». Trois conditions au plus (un ou plusieurs tiers, un ou plusieurs mots du libellé, une fourchette de montant), toutes à la fois ; au moins une est exigée. Même ligne, même règle, même résultat : le moteur ne lit ni expression ni script.</li>
+  <li><b>Portée, priorité, versions</b> : une règle est « Ce dossier » ou « Cabinet ». La règle du dossier passe avant celle du cabinet ; à portée égale, la priorité la plus basse passe d’abord, et se change d’un clic (▲ ▼) ou à la création (« avant toutes les autres », « juste avant la règle n° 3 »). Chaque modification fait une <b>nouvelle version</b> (« Avant : … Après : … ») ; les anciennes restent lisibles sous la carte.</li>
+  <li><b>Un compte absent du plan est refusé à l’enregistrement</b> (règle d’un dossier) : « Le compte 625 n’est pas dans le plan d’Ets Kossi Distribution : choisissez un compte du plan, ou créez-le d’abord dans le plan comptable du dossier. » Pour une règle du cabinet, le compte doit être connu du plan du cabinet ; si un dossier ne l’a pas (la règle n° 4, assurance, chez Ets Kossi), la règle <b>n’est pas appliquée dans ce dossier</b> et la carte le dit, avec un lien vers le plan du dossier. Un compte désactivé est refusé de la même façon.</li>
+  <li><b>Les trois gestes qui évitent d’écrire une règle</b> : (1) <b>« Faire une règle de ce choix »</b>, sous une ligne de facture dont le compte vient d’être corrigé : tiers, compte et TVA sont déjà remplis, l’essai sur l’historique est déjà fait, il ne reste que « Activer la règle ». (2) <b>« Prospera a remarqué 2 choix répétés »</b> : les tiers que le cabinet range toujours au même compte et qui n’ont pas de règle (TOGOCOM, IMPRIMERIE DU GOLFE) ; « Faire les 2 règles » les active d’un clic. (3) <b>« Essayer sur l’historique »</b> : une phrase dit ce qui aurait changé (« 5 écritures sur six mois seraient rangées par cette règle, dont 1 aurait pris un autre compte »), avec les lignes concernées et le compte avant → après.</li>
+  <li><b>Activer, c’est après l’essai</b> : « Activer la règle » n’est proposé qu’une fois l’essai lu ; « Enregistrer sans l’activer » garde la règle « À essayer » (carte en pointillés). Une règle active se désactive d’un clic ; ses lignes retrouvent la mémoire ou la suggestion, sans rien perdre.</li>
+  <li><b>Tout reste au brouillard</b> : une règle propose, elle ne valide pas. Les écritures déjà passées ne changent pas ; une ligne que le collaborateur corrige à la main redevient « Modifié par vous » (la règle ne la reprend pas).</li>
+  <li><b>Droits</b> (catalogue de permissions, à servir par D) : l’<b>associé</b> gère les règles du cabinet ; le <b>collaborateur</b> gère celles d’un dossier et lit celles du cabinet ; sans le droit, tout se lit et s’essaie, rien ne se change (la phrase le dit). Module non ouvert : une phrase et « Demander l’ouverture ».</li>
+  <li><b>Où elles s’appliquent</b> : le bloc « Où les règles s’appliquent » dit l’état des trois entrées : lots de factures (en service, lu en direct sur le lot en cours), fichier importé (en service pour une ligne sans compte, affichage seulement), relevés bancaires (bientôt).</li>
+  </ul></div>
+              <div class="dc-note" data-note><b>FE-170 · routes.</b> Relevé le 30/11 en lecture seule sur <code>origin/dev</code> de <code>prospera-comptabilite-service</code> : <b>aucun module d’affectation n’existe</b> (pas de dossier <code>automatisation</code>) ; existent seulement la mémoire des choix (<code>src/memoire</code>, STORY-1098 : <code>GET /dossiers/{d}/memoire-des-choix</code>, <code>GET /cabinet/memoire-des-choix</code>, <code>DELETE …/{memoireId}</code>) dont l’écran lit la provenance <code>MEMOIRE_DOSSIER</code> / <code>MEMOIRE_CABINET</code>. Tout le reste est <b>contrat à confirmer</b>, proposé par la maquette : <code>GET /cabinet/regles-d-affectation</code> et <code>GET /dossiers/{d}/regles-d-affectation</code> (règles, versions, état, compte de chaque règle contrôlé contre le plan) ; <code>POST</code> (une règle : <code>{ si: { tiers[], libelle[], montantMin, montantMax }, alors: { compte, traitementTva, axe }, portee, priorite }</code>) ; <code>PUT …/{n}</code> (nouvelle version) ; <code>POST …/{n}/activer</code> et <code>…/desactiver</code> ; <code>POST …/{n}/priorite</code> ; <code>POST …/regles-d-affectation/simuler</code> (une règle non enregistrée ou enregistrée, sur l’historique des six derniers mois : <code>{ concernees, gagnees, changees, depassees, nonAppliquees, lignes[] }</code>) ; <code>GET …/regles-d-affectation/propositions</code> (tiers répétés au même compte). Provenance sur les propositions du lot de factures (STORY-1097, 1100), de l’import (1173) et des relevés : <code>proposition.compte.source</code> prend <code>REGLE_DOSSIER</code> / <code>REGLE_CABINET</code> avec <code>{ regle, version }</code>. Droits supposés : <code>comptabilite:regle:gerer</code> (cabinet : associé ; dossier : collaborateur). Événement supposé : <code>comptabilite.regle.changee@1</code>. Refus à écrire en phrases : compte absent du plan, compte désactivé, règle sans condition, mêmes conditions qu’une autre règle, montant mini supérieur au maxi.</div>
+              <div class="dc-note dc-gap" data-note><b>FE-170 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Backend non commencé</b> (<b>D</b>) : STORY-1203 (8 pts) et 1204 (5 pts), lot 8, derrière STORY-1173 ; aucune route ni collection n’existe. L’ordre « règle du dossier, règle du cabinet, mémoire, suggestion » est celui du plan (§4.1, ligne 21) : <b>la mémoire (<code>src/memoire</code>, B)</b> et la suggestion du serveur doivent savoir qu’une règle les précède.</li>
+  <li><b>2 · Le moteur côté serveur</b> (<b>D</b>) : la maquette définit « qui l’emporte » (dossier avant cabinet, puis la priorité la plus basse) et « tous les critères à la fois » ; le serveur dira si une priorité égale est refusée ou départagée par la date. Aucune expression libre, jamais.</li>
+  <li><b>3 · Le compte contre le plan</b> (<b>B</b>, <b>D</b>) : une règle du <b>dossier</b> est contrôlée contre le plan du dossier (<code>plan-propre</code>, FE-148) à l’enregistrement ; une règle du <b>cabinet</b> contre le modèle du cabinet, et contre le plan de <b>chaque dossier au moment de l’appliquer</b> (non appliquée sinon). La maquette ne montre pas de notification quand un compte disparaît du plan après coup : à décider.</li>
+  <li><b>4 · L’historique de l’essai est inventé</b> (<b>A</b>) : 36 écritures d’achats d’Ets Kossi, du 1er mai au 31 octobre 2026, fabriquées par le générateur (deux erreurs de compte glissées pour que l’essai ait quelque chose à dire) ; elles ne sont pas celles du journal de FE-163. Chez le serveur, l’essai lit les écritures d’achats du dossier (journal et brouillard) ; pour une règle du cabinet, <b>tous les dossiers</b> (la démonstration n’en lit qu’un). Volume et durée de l’essai à fixer (<b>D</b>).</li>
+  <li><b>5 · Les axes</b> (<b>C</b>, <b>D</b>) : « Boutique de Bè » et « Dépôt de Kara » sont des exemples ; le prototype n’a pas encore d’écran d’axes analytiques. Si le contrat n’a pas d’axe en février, la colonne disparaît sans toucher le reste.</li>
+  <li><b>6 · Les relevés ne lisent pas encore la provenance « règle »</b> (<b>A</b>, écran du rapprochement) : annoncé « Bientôt » dans l’écran. Le lot de factures (FE-149/150) et le fichier importé (FE-169) la lisent depuis cette maquette : <b>modifs minimales dans ces deux écrans</b> (une ligne de provenance et un bouton « Faire une règle de ce choix » dans FE-149/150 ; une phrase sous « ligne sans compte » dans FE-169), sans changer leurs chiffres ni leurs contrôles. Le lot d’exemple de FE-149/150 est donc maintenant rangé par les règles : SODIGAZ, M. AMEGAN et TRANSIT EXPRESS par une règle du dossier, CEET par une règle du cabinet, TOGOCOM par la mémoire, TOTAL TOGO par la suggestion.</li>
+  <li><b>7 · Le plan d’Ets Kossi n’est pas le même partout</b> (<b>A</b>) : le plan que lisent les règles réunit celui de FE-149/150 et celui de FE-169 (six comptes de charges de plus). À rapprocher quand les plans seront servis par le serveur (FE-148).</li>
+  <li><b>8 · FE-171 et FE-172</b> (<b>A</b>) : les actions en masse (réimputer) et les écritures récurrentes proposées doivent aussi porter la provenance « règle » ; rien n’est maquetté ici pour eux.</li>
+  <li><b>9 · Bientôt, rien de promis</b> : une règle qui propose une écriture entière (plusieurs lignes), une règle écrite en langage courant par l’assistant, l’export des règles d’un cabinet vers un autre.</li>
+  </ul></div>
+              <div class="dc-note" data-note><b>FE-170 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-regles-fe170.py</code> lit le plan et les libellés d’Ets Kossi, la mémoire des choix et les huit pièces du lot de démonstration de FE-149/150 (<code>#facData</code>), le plan tenu par FE-169 (<code>#imeData</code>), <b>fabrique</b> l’historique de six mois (36 écritures) et les neuf règles (quatre du cabinet, cinq d’Ets Kossi, avec leurs versions), <b>refait le calcul</b> du moteur et <b>s’arrête</b> si : un numéro ou une priorité est en double ; un compte d’une règle du dossier n’est pas au plan ; une règle n’a aucune condition ou est active sans avoir été essayée ; la dernière version n’est pas la règle ; une écriture de l’historique sort des six mois ; un compteur d’essai n’est pas la somme de ses parties (concernées = rangées + dépassées + non appliquées) ; un exemple ou une pièce du lot ne donne pas le résultat annoncé (SODIGAZ → règle n° 5, CEET → règle n° 1, TOGOCOM → mémoire, TOTAL TOGO → suggestion, assurance → rien ; la règle n° 2 « gaz » du cabinet dépassée cinq fois par la règle n° 5 ; la règle n° 4 non appliquée chez Ets Kossi) ; les propositions ne sont pas celles attendues. <code>window.__lot8d170.verifier()</code> refait le calcul dans la page et le recoupe : les chiffres de chaque règle, les exemples, l’ordre des quatre étapes, les huit pièces du lot de FE-149/150 (celles qui sont en cours, jusque dans leur provenance), les invariants de l’état courant (numéros, priorités, comptes au plan, essai avant activation, versions), l’écran (une carte par règle, l’ordre montré, aucun code, aucun geste sans le droit, aucun geste du collaborateur sur une règle du cabinet), et rappelle <code>__lot8d169.verifier()</code>.</div>
+              <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-170).</b> (1) <b>Qui l’emporte entre deux règles qui s’appliquent ?</b> Par défaut : la règle du dossier avant celle du cabinet, puis la priorité la plus basse ; la plus récente ne gagne pas d’office. (2) <b>Une règle du cabinet dont le compte manque dans un dossier ?</b> Par défaut : elle n’est pas appliquée dans ce dossier, la carte le dit, on passe à la mémoire. (3) <b>Qui change une règle ?</b> Par défaut : l’associé les règles du cabinet, le collaborateur celles d’un dossier. (4) <b>« Activer » exige-t-il l’essai ?</b> Par défaut : oui, l’essai sur l’historique est lu avant d’activer ; il suffit d’un clic. (5) <b>Une règle remplace-t-elle le choix déjà mémorisé ?</b> Par défaut : oui, elle passe avant ; le choix mémorisé n’est pas effacé, il reprend la main si la règle est désactivée.</div>
+              <div class="dc-note" data-note><b>Pour la démonstration (FE-170).</b> Le chemin en trois gestes : (1) ouvrir <b>Profil du cabinet › Règles d’affectation</b> : l’ordre en quatre étapes, les neuf règles, « Prospera a remarqué 2 choix répétés » ; (2) cliquer <b>« Faire les 2 règles »</b> : TOGOCOM et IMPRIMERIE DU GOLFE deviennent des règles actives, déjà essayées (« 5 écritures sur six mois, aucune n’aurait changé de compte ») ; (3) <b>Atelier › Factures › « Essayer avec des factures d’exemple »</b> : chaque ligne dit d’où vient son compte (« Règle n° 5 · SODIGAZ → 6053 », « Règle n° 1 · CEET → 6052 »). Pour « Faire une règle de ce choix » : sur une ligne, changer le compte, puis le lien qui apparaît sous « Modifié par vous ». Pour l’ordre : « Voir l’ordre sur un exemple de ligne », puis les cinq lignes types. Les mêmes écrans sont dans la fiche du dossier d’Ets Kossi, onglet « Règles d’affectation ».
+                <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-170).</b> « Remettre à neuf » remet aussi le lot de factures (règles lues à nouveau).
+                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="neuf">Remettre à neuf</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="proposees">Deux choix répétés proposés</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="essai">Essayer la règle n° 9 (à activer)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="choix">Faire une règle de ce choix (Quincaillerie Adjovi)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="refus">Un compte absent du plan est refusé (625)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="depasse">L’ordre : SODIGAZ, la règle du dossier passe avant</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="memoire">L’ordre : TOGOCOM, la mémoire répond</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="sansregle">L’ordre : assurance, rien n’est proposé</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="desactive">La règle n° 5 désactivée : les lignes reviennent à la mémoire</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="ferme">Module non ouvert (bascule)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="sansdroit">Sans le droit de gérer les règles</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="avecdroit">Avec le droit</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="collab">Rôle collaborateur</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="associe">Rôle associé</button>
+                </div>
+              </div>
+            </section>
+
             <!-- ================== LOT 8 · FE-144 · Profil du cabinet › Catalogue ================== -->
             <section class="page" data-page="catalogue" hidden>
               <div class="fin-tabs" role="tablist" aria-label="Sections du profil du cabinet" data-admin-only style="margin-top:0">
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="profile">Identité</button>
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="plan">Plan comptable</button>
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="memoire">Choix mémorisés</button>
+                <button type="button" role="tab" aria-selected="false" data-plan-goto="regles">Règles d’affectation</button>
                 <button type="button" role="tab" aria-selected="true">Catalogue</button>
               </div>
               <div data-mis-root data-mis-cat style="margin-top:1rem"></div>
@@ -7712,6 +7863,7 @@
                   <button type="button" role="tab" aria-selected="false" data-dc-tab="financement">Financement</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="plan">Plan comptable</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="memoire">Choix mémorisés</button>
+                <button type="button" role="tab" aria-selected="false" data-dc-tab="regles">Règles d’affectation</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="archives">Archives du client</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="mission">Mission et factures</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="paie">Paie</button>
@@ -8123,6 +8275,13 @@
               <div class="plan-wrap" data-dc-tabpanel="memoire" hidden>
                 <div class="card-surface" style="padding:1.1rem"><div data-mem-root="dos"></div></div>
                 <div class="dc-note" data-note><b>FE-150 · mémoire du dossier.</b> <code>GET /dossiers/{d}/memoire-des-choix</code> et <code>…/cahiers/memoire-des-choix</code> ; oublier : <code>DELETE …/{memoireId}</code> (qui peut saisir), journalisé. La mémoire du dossier apprend à l’inscription ; celle du cabinet à la validation ; un brouillard abandonné désapprend (essayez « Abandonner » dans le brouillard).</div>
+              </div>
+
+              <!-- ═════ LOT 8 · FE-170 · LES RÈGLES D'AFFECTATION DU DOSSIER ═════
+                   Même écran que celui du profil du cabinet, vu depuis le client : ses règles passent avant celles du cabinet. -->
+              <div class="plan-wrap" data-dc-tabpanel="regles" hidden>
+                <div class="card-surface" style="padding:1.1rem"><div data-rg-root="dos"></div></div>
+                <div class="dc-note" data-note><b>FE-170 · règles du dossier.</b> Les règles propres à ce client se lisent et se règlent ici, dans la fiche du dossier, parce que c’est là que le collaborateur corrige un compte ; celles de tout le cabinet sont dans le profil du cabinet, à côté des choix mémorisés. Mêmes cartes, mêmes gestes : voir les notes de l’écran « Règles d’affectation » du profil du cabinet.</div>
               </div>
 
               <!-- ═════ LOT 8 · FE-143 · LES ARCHIVES DU CLIENT ═════
@@ -21426,7 +21585,7 @@
     /* Pages où l'activation du cabinet (stepper + bandeau KYC) n'a rien à faire :
        ce bloc pilote l'ONBOARDING, pas la consultation d'une fiche. Le répéter
        au-dessus du profil parasitait l'écran (retour PO, 2026-07-22). */
-    var ACTIVATION_HIDDEN_ON = ["home", "profile", "plan", "memoire", "catalogue", "honoraires", "me", "dossiers", "activite"];
+    var ACTIVATION_HIDDEN_ON = ["home", "profile", "plan", "memoire", "regles", "catalogue", "honoraires", "me", "dossiers", "activite"];
 
     var titles = {
       home:    ["Accueil", "Les modules ouverts pour votre cabinet"],
@@ -21434,6 +21593,7 @@
       profile: ["Profil du cabinet", "Identité et coordonnées de votre cabinet"],
       plan:    ["Plan comptable", "Profil du cabinet › les comptes et les journaux propres à votre cabinet"],
       memoire: ["Choix mémorisés", "Profil du cabinet › ce que Prospera reprend d’office de vos choix"],
+      regles: ["Règles d’affectation", "Profil du cabinet › ce que Prospera range tout seul, et dans quel ordre"],
       catalogue: ["Catalogue", "Profil du cabinet › les prestations que vous facturez et vos réglages de facturation"],
       honoraires: ["Facturation des clients", "Vos honoraires : ce qui est facturé, encaissé, en retard"],
       me: ["Mon profil", "Vos informations personnelles"],
@@ -25837,6 +25997,7 @@
         root.hidden = nom !== 'financement';
         var planPanel = open.querySelector('[data-dc-tabpanel="plan"]'); if (planPanel) planPanel.hidden = nom !== 'plan';
         var memPanel = open.querySelector('[data-dc-tabpanel="memoire"]'); if (memPanel) memPanel.hidden = nom !== 'memoire';
+        var rglPanel = open.querySelector('[data-dc-tabpanel="regles"]'); if (rglPanel) rglPanel.hidden = nom !== 'regles';
         var arcPanel = open.querySelector('[data-dc-tabpanel="archives"]'); if (arcPanel) arcPanel.hidden = nom !== 'archives';
         var misPanel = open.querySelector('[data-dc-tabpanel="mission"]'); if (misPanel) misPanel.hidden = nom !== 'mission';
         var paiPanel = open.querySelector('[data-dc-tabpanel="paie"]'); if (paiPanel) paiPanel.hidden = nom !== 'paie';
@@ -27492,9 +27653,10 @@
         /* la marque : ce qui vient de la MÉMOIRE se distingue toujours de ce que la machine a LU */
         var s = w.source, h = '';
         if (w.ecarte && !w.compte) return '<span class="rep ecarte">' + IC.warn + 'Votre mémoire proposait ' + esc(w.ecarte) + ', désactivé au plan du dossier : il n’est pas repris.</span>';
-        if (w.compteChange) return '<span class="rep chg">' + IC.mem + (w.initial ? 'Modifié par vous' : 'Choisi par vous') + ' : ce choix sera retenu pour les prochaines factures de ce fournisseur.</span>';
+        if (w.compteChange) return '<span class="rep chg">' + IC.mem + (w.initial ? 'Modifié par vous' : 'Choisi par vous') + ' : ce choix sera retenu pour les prochaines factures de ce fournisseur.</span><button type="button" class="rep-lien" data-rg-depuis="' + esc(w.id) + '">Faire une règle de ce choix</button>';
         if (!s || !w.compte) return '';
-        if (s.origine === 'MEMOIRE_DOSSIER') h = '<span class="rep dos">' + IC.mem + 'Repris de votre saisie du ' + jj(s.choisiLe) + (s.pieceRef ? ', facture ' + esc(s.pieceRef) : '') + '</span>';
+        if (s.origine === 'REGLE_DOSSIER' || s.origine === 'REGLE_CABINET') h = '<span class="rep rgl">' + IC.mem + 'Règle n° ' + s.regle + ' · ' + esc(s.texte) + (s.origine === 'REGLE_CABINET' ? ' (règle du cabinet)' : ' (règle du dossier)') + '</span>';
+        else if (s.origine === 'MEMOIRE_DOSSIER') h = '<span class="rep dos">' + IC.mem + 'Repris de votre saisie du ' + jj(s.choisiLe) + (s.pieceRef ? ', facture ' + esc(s.pieceRef) : '') + '</span>';
         else if (s.origine === 'MEMOIRE_CABINET') h = '<span class="rep cab">' + IC.mem + 'Repris du choix du cabinet chez un autre client, le ' + jj(s.choisiLe) + '</span>';
         else h = '<span class="rep def">Compte habituel de ce ' + (w.sens === 'VENTE' ? 'client' : 'fournisseur') + '</span>';
         return h;
@@ -27566,7 +27728,19 @@
       }
       function appliquerMemoire(w) {
         /* ce qui est proposé est ce que la mémoire retient AUJOURD'HUI : un choix remplacé est repris à jour, un choix oublié n'est plus proposé (FE-150 AC-2, AC-3) */
-        if (!w.memId || w.compteChange || w.statut === 'INSCRITE') return;
+        if (w.compteChange || w.statut === 'INSCRITE') return;
+        /* FE-170 : une règle d'affectation (dossier, puis cabinet) passe avant la mémoire des choix ; sans règle, on revient à ce qu'il y avait */
+        var rg = null;
+        try { rg = (w.sens !== 'VENTE' && window.__lot8d170 && window.__lot8d170.pourLigne) ? window.__lot8d170.pourLigne({ tiers: w.fournisseur, libelle: w.fournisseur + ' ' + w.nom, ht: num(w.ht) }) : null; } catch (x) { rg = null; }
+        if (rg) {
+          if (!w.base) w.base = { compte: w.compte, initial: w.initial, source: w.source, traitement: w.traitement, ecarte: w.ecarte };
+          w.compte = rg.compte; w.initial = rg.compte; w.ecarte = '';
+          w.source = { origine: rg.portee === 'dossier' ? 'REGLE_DOSSIER' : 'REGLE_CABINET', regle: rg.n, texte: rg.titre, choisiLe: rg.le, choisiPar: rg.par };
+          if (rg.tva === 'RECUPERABLE' || rg.tva === 'NON_RECUPERABLE') w.traitement = rg.tva;
+          return;
+        }
+        if (w.source && /^REGLE_/.test(w.source.origine) && w.base) { w.compte = w.base.compte; w.initial = w.base.initial; w.source = w.base.source; w.traitement = w.base.traitement; w.ecarte = w.base.ecarte; }
+        if (!w.memId) return;
         var e = memEntree(w.memId);
         if (!e) { w.compte = ''; w.initial = ''; w.source = null; return; }
         w.compte = e.compte; w.initial = e.compte; w.ecarte = '';
@@ -28197,6 +28371,7 @@
         var g = ev.target.closest && ev.target.closest('[data-plan-goto]'); if (g && g.dataset.planGoto === 'memoire') { /* géré par la navigation commune */ }
       });
       window.__fac = function () { return { S: S, W: W, MEM: MEM }; };
+      window.__facMaj = function () { majMemoire(); if (root && S.vue === 'relecture') { majListe(); rendreDetail(); } };
       initFac(); rendre(); rendMem(); cahMajMarques();
       var roleSeg = document.getElementById('roleSeg'); if (roleSeg) roleSeg.addEventListener('click', function () { setTimeout(function () { rendMem(); if (S && S.vue === 'brouillard') rendre(); }, 0); });
     })();
@@ -40759,6 +40934,7 @@
       }
       function carteEcriture(c, e, p) {
         var cle = e.g.cle + '#' + p.t + (p.ligne ? ':' + p.ligne.n : ''), open = !!U.voir[cle], aide = aideProbleme(p);
+        if (p.t === 'sans_compte') { try { var rgx = window.__lot8d170 && window.__lot8d170.pourLigne({ tiers: '', libelle: e.g.lib || '', ht: Math.max(e.debit, e.credit) }); if (rgx) aide = (aide ? aide + ' ' : '') + 'Une règle connaît cette ligne et propose le compte ' + rgx.compte + ' (Règle n° ' + rgx.n + ' · ' + rgx.titre + ') : à vous de le mettre dans le fichier, rien n’est ajouté tout seul.'; } catch (x) { /* les règles ne sont pas là */ } }
         var h = '<div class="ime-card att" data-ime-prob="' + esc(cle) + '"><div class="top"><div><div class="t"><span class="ime-pill warn">À corriger dans le fichier</span></div><div class="ime-ph">' + phraseProbleme(e, p) + '</div>' + (aide ? '<small>' + aide + '</small>' : '') + '</div>';
         h += '<div class="acts"><button type="button" class="btn btn-ghost btn-sm" data-ime-act="voir" data-id="' + esc(cle) + '" aria-expanded="' + open + '">' + (open ? 'Masquer les lignes' : 'Voir les lignes') + '</button>' + (p.t === 'clos' ? '<button type="button" class="btn btn-ghost btn-sm" data-ime-act="cloture">La clôture du mois</button>' : '') + '</div></div>';
         if (open) h += '<div class="foot" style="display:block">' + ligneTable(e, S.dec[c]) + '</div>';
@@ -41035,6 +41211,558 @@
       document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-ime-bench]'); if (b && S) banc(b.dataset.imeBench); });
       window.__lot8d169 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, lire: lire, etudier: etudier, etudierSur: etudierSur, charger: charger, sha256: sha256 };
       remettre();
+    })();
+    /* ═════ LOT 8 · FE-170 · Les règles d'affectation du cabinet (EPIC-281, STORY-1203 et 1204) ═════
+       Une règle dit : « quand le tiers est X, ou que le libellé contient Y, ou que le montant est entre A et B, mets tel compte, telle TVA,
+       tel axe ». Elle est déterministe (jamais de code libre), a une portée (le dossier ou tout le cabinet), une priorité explicite et des
+       versions. Elle passe AVANT la mémoire des choix (FE-150) et la suggestion de Prospera (FE-056) : règle du dossier, règle du cabinet,
+       mémoire, suggestion ; le premier qui sait l'emporte. Un compte absent du plan du dossier est refusé quand on enregistre la règle d'un
+       dossier ; une règle du cabinet dont le compte manque dans un dossier n'est pas appliquée dans ce dossier. Une règle s'essaie sur
+       l'historique avant d'être activée. Elle se lit sur les lots de factures (FE-149/150, par window.__lot8d170.pourLigne) et sur les
+       lignes sans compte d'un fichier importé (FE-169, affichage seulement). Tout reste au brouillard. Les données (neuf règles, l'historique
+       de six mois, les échantillons, les chiffres attendus) viennent de prototypes/exemples/generer-regles-fe170.py ;
+       window.__lot8d170.verifier() refait le calcul. Aucun code de refus n'est écrit à l'écran : des phrases. */
+    (function () {
+      var elD = document.getElementById('rgData'), roots = document.querySelectorAll('[data-rg-root]');
+      if (!elD || !roots.length) return;
+      var D0 = JSON.parse(elD.textContent), S = null, U = null;
+      function cp(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function fr(n) { return String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      function fcfa(n) { return fr(n) + ' FCFA'; }
+      function jjmmaa(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+      function jjmm(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] : ''; }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function norm(s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase(); }
+      function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
+      function qui() { return admin() ? 'Awa Diallo' : 'Kofi Santos'; }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+      var IC = {
+        ok: ico('<path d="M20 6 9 17l-5-5"/>', 14), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>', 15),
+        lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 14), x: ico('<path d="M18 6 6 18M6 6l12 12"/>'),
+        up: ico('<path d="m18 15-6-6-6 6"/>', 14), down: ico('<path d="m6 9 6 6 6-6"/>', 14), plus: ico('<path d="M12 5v14M5 12h14"/>', 14)
+      };
+      var ETAPES = { regle_dossier: 'Règle du dossier', regle_cabinet: 'Règle du cabinet', memoire: 'Choix mémorisés', suggestion: 'Suggestion de Prospera' };
+      var TVA = { RECUPERABLE: 'TVA récupérable', NON_RECUPERABLE: 'TVA non récupérable', AUCUNE: 'sans TVA' };
+
+      function remettre() {
+        S = { ouvert: true, regles: cp(D0.regles), next: 10, actes: [], demande: false };
+        U = { sansDroit: false, modal: null, ouv: { ordre: true }, prop: true, ech: 'e1', msg: '' };
+      }
+
+      /* ── Le plan du dossier et le modèle du cabinet ── */
+      function cptPlan(n) { var r = null; D0.plan.forEach(function (c) { if (c.n === n) r = c; }); return r; }
+      function dansPlan(n) { var c = cptPlan(n); return !!c && c.actif !== false; }
+      function libC(n) { var c = cptPlan(n); return c ? c.l : (D0.modele[n] || ''); }
+      function nomC(n) { return n + ' · ' + libC(n); }
+
+      /* ── Le moteur : déterministe, aucune évaluation de code ── */
+      function correspond(r, l) {
+        var si = r.si, ok = false;
+        if (si.tiers && si.tiers.length) { ok = true; var t = norm(l.tiers); if (!si.tiers.some(function (x) { return norm(x) === t; })) return false; }
+        if (si.libelle && si.libelle.length) { ok = true; var lb = norm(l.libelle); if (!si.libelle.some(function (m) { return lb.indexOf(norm(m)) >= 0; })) return false; }
+        if (si.min != null || si.max != null) { ok = true; if (si.min != null && l.ht < si.min) return false; if (si.max != null && l.ht > si.max) return false; }
+        return ok;
+      }
+      var FIGE = false;
+      function memoire() {
+        if (FIGE) return D0.memoire;
+        try { var f = window.__fac && window.__fac(); if (f && f.MEM && f.MEM.ecritures) return { dossier: f.MEM.ecritures.dossier, cabinet: f.MEM.ecritures.cabinet }; } catch (x) { /* la mémoire de FE-150 n'est pas là : on lit la copie */ }
+        return D0.memoire;
+      }
+      function evaluer(l, regles) {
+        regles = regles || S.regles;
+        var etapes = [];
+        [['regle_dossier', 'dossier'], ['regle_cabinet', 'cabinet']].forEach(function (p) {
+          var cand = regles.filter(function (r) { return r.portee === p[1] && r.statut === 'active' && correspond(r, l); }).sort(function (a, b) { return a.prio - b.prio; });
+          var trouve = null, ign = [];
+          cand.forEach(function (r) { if (trouve) return; if (!dansPlan(r.alors.compte)) { ign.push(r.n); return; } trouve = r; });
+          etapes.push({ niveau: p[0], regle: trouve, n: trouve ? trouve.n : null, compte: trouve ? trouve.alors.compte : null, ignorees: ign, aussi: cand.filter(function (r) { return r !== trouve && dansPlan(r.alors.compte); }).map(function (r) { return r.n; }) });
+        });
+        var m = memoire(), mem = null;
+        ['dossier', 'cabinet'].forEach(function (k) { if (mem) return; (m[k] || []).forEach(function (x) { if (!mem && x.sens === 'ACHAT' && norm(x.nom) === norm(l.tiers)) mem = { compte: x.compte, de: k, tva: x.tva }; }); });
+        var ecartee = !!mem && !dansPlan(mem.compte);
+        etapes.push({ niveau: 'memoire', compte: (!mem || ecartee) ? null : mem.compte, de: mem ? mem.de : null, ecartee: ecartee ? mem.compte : null, tva: mem ? mem.tva : null });
+        var sg = D0.suggestions[norm(l.tiers)];
+        etapes.push({ niveau: 'suggestion', compte: sg && dansPlan(sg) ? sg : null });
+        var retenue = null;
+        etapes.forEach(function (e) { if (!retenue && e.compte) retenue = e.niveau + (e.n ? ':' + e.n : ''); });
+        return { etapes: etapes, retenue: retenue };
+      }
+      function cle(r) { return [r.portee === 'dossier' ? 0 : 1, r.prio]; }
+      function avant(a, b) { var x = cle(a), y = cle(b); return x[0] < y[0] || (x[0] === y[0] && x[1] < y[1]); }
+      function essai(r, regles) {
+        var out = { concernees: 0, gagnees: 0, changees: 0, depassees: 0, nonAppliquees: 0, lignes: [], plusForte: null };
+        D0.historique.forEach(function (l) {
+          if (!correspond(r, l)) return;
+          out.concernees++;
+          if (!dansPlan(r.alors.compte)) { out.nonAppliquees++; return; }
+          var fort = regles.filter(function (o) { return o.n !== r.n && o.statut === 'active' && correspond(o, l) && dansPlan(o.alors.compte) && avant(o, r); })[0];
+          if (fort) { out.depassees++; out.plusForte = out.plusForte || fort.n; return; }
+          out.gagnees++;
+          if (l.compte !== r.alors.compte) { out.changees++; out.lignes.push(l); }
+        });
+        return out;
+      }
+
+      /* ── Les phrases ── */
+      function condTxt(si) {
+        var p = [];
+        if (si.tiers && si.tiers.length) p.push(si.tiers.join(' ou '));
+        if (si.libelle && si.libelle.length) p.push(si.libelle.map(function (m) { return '« ' + m + ' »'; }).join(' ou '));
+        if (si.min != null || si.max != null) p.push(si.min != null && si.max != null ? fr(si.min) + ' à ' + fr(si.max) + ' FCFA' : si.min != null ? 'au moins ' + fr(si.min) + ' FCFA' : 'au plus ' + fr(si.max) + ' FCFA');
+        return p.join(', ');
+      }
+      function titre(r) { return condTxt(r.si) + ' → ' + r.alors.compte; }
+      function quand(r) {
+        var p = [], si = r.si;
+        if (si.tiers && si.tiers.length) p.push('le tiers est ' + si.tiers.join(' ou '));
+        if (si.libelle && si.libelle.length) p.push('le libellé contient ' + si.libelle.map(function (m) { return '« ' + m + ' »'; }).join(' ou '));
+        if (si.min != null || si.max != null) p.push('le montant hors taxes est ' + (si.min != null && si.max != null ? 'entre ' + fr(si.min) + ' et ' + fr(si.max) + ' FCFA' : si.min != null ? 'd’au moins ' + fr(si.min) + ' FCFA' : 'd’au plus ' + fr(si.max) + ' FCFA'));
+        return 'Quand ' + p.join(' et que ');
+      }
+      function alors(r) { return 'compte ' + nomC(r.alors.compte) + ' · ' + TVA[r.alors.tva] + (r.alors.axe ? ' · axe « ' + r.alors.axe + ' »' : ''); }
+      function derniere(r) { return r.versions[r.versions.length - 1]; }
+      function phraseEssai(r, e) {
+        if (!e.concernees) return 'Aucune écriture des six derniers mois n’aurait été touchée par cette règle.';
+        if (e.nonAppliquees) return 'Cette règle ne serait pas appliquée : le compte ' + r.alors.compte + ' n’est pas au plan de ' + D0.dossier.nom + '.';
+        if (!e.gagnees) return 'Aucune écriture n’aurait été rangée par cette règle : les ' + pl(e.depassees, 'écriture concernée est', 'écritures concernées sont') + ' déjà rangée' + (e.depassees > 1 ? 's' : '') + ' par une règle plus forte (n° ' + e.plusForte + ').';
+        var s = pl(e.gagnees, 'écriture', 'écritures') + ' sur six mois ' + (e.gagnees > 1 ? 'seraient rangées' : 'serait rangée') + ' par cette règle, ' + (e.changees ? 'dont ' + e.changees + (e.changees > 1 ? ' auraient pris un autre compte.' : ' aurait pris un autre compte.') : 'aucune n’aurait changé de compte.');
+        if (e.depassees) s += ' ' + pl(e.depassees, 'autre reste', 'autres restent') + ' rangée' + (e.depassees > 1 ? 's' : '') + ' par une règle plus forte.';
+        return s;
+      }
+      function listeChangees(e, r) {
+        if (!e.lignes.length) return '';
+        return '<ul class="rg-chg">' + e.lignes.map(function (l) { return '<li><b>' + jjmm(l.date) + '</b> · ' + esc(l.libelle) + ' <span class="rg-m">' + fcfa(l.ht) + '</span> <span class="cpt">' + esc(l.compte) + '</span> → <span class="cpt">' + esc(r.alors.compte) + '</span></li>'; }).join('') + '</ul>';
+      }
+
+      /* ── Droits ── */
+      function peutRegle(r) { return !U.sansDroit && (r.portee === 'dossier' || admin()); }
+      function peutNouvelle(ctx) { return !U.sansDroit && (ctx === 'dos' || admin()); }
+      function raison(r) { return U.sansDroit ? 'Vous n’avez pas le droit de gérer les règles.' : 'Réservé à l’associé : une règle du cabinet sert tous les dossiers.'; }
+
+      /* ── Ce que les autres écrans lisent ── */
+      function pourLigne(l) {
+        if (!S || !S.ouvert) return null;
+        var e = evaluer(l), x = e.etapes[0].regle ? e.etapes[0] : (e.etapes[1].regle ? e.etapes[1] : null);
+        if (!x) return null;
+        var r = x.regle, v = derniere(r);
+        return { n: r.n, portee: r.portee, compte: r.alors.compte, tva: r.alors.tva, axe: r.alors.axe, titre: titre(r), le: v.le, par: v.par };
+      }
+      function majVoisins() { try { if (window.__facMaj) window.__facMaj(); } catch (x) { /* l'écran des factures n'est pas là */ } }
+
+      /* ── Les propositions : ce que le cabinet fait toujours pareil ── */
+      function propositions() {
+        var par = {}, out = [];
+        D0.historique.forEach(function (l) { if (l.tiers) (par[l.tiers] = par[l.tiers] || []).push(l); });
+        Object.keys(par).forEach(function (t) {
+          var ls = par[t], comptes = {};
+          if (ls.length < 3) return;
+          ls.forEach(function (x) { comptes[x.compte] = 1; });
+          if (Object.keys(comptes).length !== 1) return;
+          if (S.regles.some(function (r) { return r.statut !== 'off' && correspond(r, ls[0]); })) return;
+          out.push({ tiers: t, compte: ls[0].compte, tva: ls[0].tva, fois: ls.length });
+        });
+        return out;
+      }
+      function regleDeProp(p, portee) { return { n: 0, portee: portee, prio: 0, si: { tiers: [p.tiers], libelle: [], min: null, max: null }, alors: { compte: p.compte, tva: p.tva, axe: null }, statut: 'active' }; }
+
+      /* ── Rendu ── */
+      function pastille() {
+        var n = S.regles.filter(function (r) { return r.statut === 'active'; }).length, el = document.querySelector('.nav-item[data-page="regles"]');
+        if (!el) return;
+        var c = el.querySelector('.count'); if (!c) { c = document.createElement('span'); c.className = 'count'; el.appendChild(c); }
+        c.textContent = S.ouvert ? String(n) : '';
+      }
+      function pill(cls, t) { return '<span class="rg-pill ' + cls + '">' + t + '</span>'; }
+      function ordre(ctx) {
+        var m = memoire(), nm = 0, nd = 0, nc = 0;
+        ['dossier', 'cabinet'].forEach(function (k) { (m[k] || []).forEach(function (x) { if (x.sens === 'ACHAT') nm++; }); });
+        S.regles.forEach(function (r) { if (r.statut === 'active') { if (r.portee === 'dossier') nd++; else nc++; } });
+        var c = [['Règle du dossier', ctx === 'dos' ? pl(nd, 'règle active', 'règles actives') : 'propres à chaque dossier', ctx === 'dos'], ['Règle du cabinet', pl(nc, 'règle active', 'règles actives'), ctx === 'cab'], ['Vos choix mémorisés', pl(nm, 'choix', 'choix'), false], ['Suggestion de Prospera', 'toujours là en dernier', false]];
+        return '<ol class="rg-ordre" data-rg-ordre aria-label="L’ordre dans lequel Prospera cherche le compte">' + c.map(function (x, i) { return '<li' + (x[2] ? ' class="cible"' : '') + '><span class="rg-num">' + (i + 1) + '</span><span><b>' + x[0] + '</b><small>' + x[1] + '</small></span></li>'; }).join('') + '</ol>'
+          + '<p class="rg-ordre-p">Pour chaque ligne proposée, Prospera cherche le compte dans cet ordre : <b>le premier qui connaît la ligne l’emporte</b>, les suivants ne servent que s’il n’y en a pas. Chaque ligne dit d’où vient son compte.</p>';
+      }
+      function carte(ctx, r) {
+        var peut = peutRegle(r) && (ctx === 'dos' || r.portee === 'cabinet'), e = essai(r, S.regles), dr = derniere(r), horsPlan = !dansPlan(r.alors.compte);
+        var cabDansDos = ctx === 'dos' && r.portee === 'cabinet';
+        var pg = cabDansDos ? false : peut, dis = pg ? '' : ' disabled title="' + esc(cabDansDos ? 'Une règle du cabinet se modifie dans le profil du cabinet.' : raison(r)) + '"';
+        var h = '<article class="rg-card' + (r.statut !== 'active' ? ' ' + r.statut : '') + (horsPlan && ctx === 'dos' ? ' att' : '') + '" data-rg-regle="' + r.n + '"><div class="top"><div><div class="t"><span class="rg-n">Règle n° ' + r.n + '</span> ' + esc(titre(r)) + '</div>';
+        h += '<small>' + esc(quand(r)) + ' : ' + esc(alors(r)) + '.</small>';
+        if (horsPlan && ctx === 'dos') h += '<small class="bad">' + IC.warn + ' Le compte ' + esc(r.alors.compte) + ' n’est pas au plan de ' + esc(D0.dossier.nom) + ' : cette règle n’est pas appliquée dans ce dossier. <button type="button" class="rg-lien" data-rg-act="plan">Voir le plan du dossier</button></small>';
+        else if (r.statut === 'active') h += '<small>' + (e.concernees ? (e.gagnees ? pl(e.gagnees, 'écriture rangée', 'écritures rangées') + ' par cette règle sur six mois' : 'Aucune écriture rangée par cette règle sur six mois') + (e.depassees ? ' · ' + pl(e.depassees, 'passe', 'passent') + ' par la règle n° ' + e.plusForte + ', qui est plus forte' : '') + '.' : 'Aucune écriture concernée sur six mois.') + '</small>';
+        else if (r.statut === 'essai') h += '<small>Pas encore active : essayez-la sur l’historique, puis activez-la.</small>';
+        else h += '<small>Désactivée : elle ne sert plus, ses versions restent lisibles.</small>';
+        h += '</div><div class="side">' + pill(r.portee === 'dossier' ? 'dos' : 'cab', r.portee === 'dossier' ? 'Ce dossier' : 'Cabinet') + ' ' + (r.statut === 'active' ? pill('ok', 'Active') : r.statut === 'essai' ? pill('warn', 'À essayer') : pill('mute', 'Désactivée')) + '<small>Priorité ' + r.prio + '</small></div></div>';
+        h += '<div class="foot"><div class="acts">';
+        if (r.statut === 'active') h += '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="essayer" data-n="' + r.n + '">Essayer sur l’historique</button>';
+        else h += '<button type="button" class="btn btn-primary btn-sm" data-rg-act="essayer" data-n="' + r.n + '" data-rg-droit="1"' + dis + '>Essayer et activer</button>';
+        h += '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="modifier" data-n="' + r.n + '" data-rg-droit="1"' + dis + '>Modifier</button>';
+        if (r.statut === 'active') h += '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="desactiver" data-n="' + r.n + '" data-rg-droit="1"' + dis + '>Désactiver</button>';
+        else if (r.statut === 'off') h += '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="essayer" data-n="' + r.n + '" data-rg-droit="1"' + dis + '>Réactiver</button>';
+        h += '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="monter" data-n="' + r.n + '" data-rg-droit="1" aria-label="Passer avant la règle précédente"' + dis + '>' + IC.up + '</button><button type="button" class="btn btn-ghost btn-sm" data-rg-act="descendre" data-n="' + r.n + '" data-rg-droit="1" aria-label="Passer après la règle suivante"' + dis + '>' + IC.down + '</button>';
+        if (cabDansDos) h += '<button type="button" class="rg-lien" data-plan-goto="regles">Modifier dans le profil du cabinet</button>';
+        h += '</div><details class="rg-det"><summary>Version ' + dr.v + ' · ' + jjmmaa(dr.le) + ' · ' + esc(dr.par) + '</summary><ul>' + r.versions.slice().reverse().map(function (v) { return '<li><b>Version ' + v.v + '</b> · ' + jjmmaa(v.le) + ' · ' + esc(v.par) + ' : ' + esc(v.resume) + '</li>'; }).join('') + '</ul></details></div></article>';
+        return h;
+      }
+      function liste(ctx) {
+        var tri = function (p) { return S.regles.filter(function (r) { return r.portee === p; }).sort(function (a, b) { return a.prio - b.prio; }); };
+        var h = '';
+        if (ctx === 'dos') {
+          var d = tri('dossier');
+          h += '<h4 class="rg-h">Les règles de ' + esc(D0.dossier.nom) + ' <small>(elles passent en premier)</small></h4>';
+          h += d.length ? '<div class="rg-list" data-rg-liste="dossier">' + d.map(function (r) { return carte(ctx, r); }).join('') + '</div>' : '<div class="rg-empty">Ce client n’a pas encore de règle propre. Corrigez un compte dans un lot de factures, puis « Faire une règle de ce choix ».</div>';
+        }
+        var c = tri('cabinet');
+        h += '<h4 class="rg-h">' + (ctx === 'dos' ? 'Les règles du cabinet <small>(elles passent après celles du dossier)</small>' : 'Les règles de tout le cabinet') + '</h4>';
+        h += c.length ? '<div class="rg-list" data-rg-liste="cabinet">' + c.map(function (r) { return carte(ctx, r); }).join('') + '</div>' : '<div class="rg-empty">Le cabinet n’a pas encore de règle commune.</div>';
+        if (ctx === 'cab') h += '<p class="rg-ordre-p">Les règles propres à un client se règlent dans la fiche de son dossier, onglet « Règles d’affectation » : ' + pl(S.regles.filter(function (r) { return r.portee === 'dossier'; }).length, 'règle', 'règles') + ' pour ' + esc(D0.dossier.nom) + ' dans cette démonstration.</p>';
+        return h;
+      }
+      function panneauProp(ctx) {
+        var ps = propositions(), portee = ctx === 'cab' ? 'cabinet' : 'dossier', peut = peutNouvelle(ctx);
+        if (!ps.length || !U.prop) return '';
+        var dis = peut ? '' : ' disabled title="' + esc(U.sansDroit ? 'Vous n’avez pas le droit de gérer les règles.' : 'Réservé à l’associé.') + '"';
+        var h = '<section class="rg-prop" data-rg-prop><div><b>Prospera a remarqué ' + pl(ps.length, 'choix répété', 'choix répétés') + '</b><small>Chaque fois, le même compte : autant en faire des règles. Chacune a été essayée sur l’historique, vous n’avez rien à régler.</small></div><ul class="rg-ol">';
+        ps.forEach(function (p) {
+          var r = regleDeProp(p, portee), e = essai(r, S.regles);
+          h += '<li><div><b>' + esc(p.tiers) + ' → ' + esc(p.compte) + '</b> <small>' + pl(p.fois, 'facture', 'factures') + ' sur six mois, toujours au même compte (' + esc(libC(p.compte)) + ') · ' + TVA[p.tva] + '</small><small>' + esc(phraseEssai(r, e)) + '</small></div><button type="button" class="btn btn-ghost btn-sm" data-rg-act="prop" data-id="' + esc(p.tiers) + '" data-rg-droit="1"' + dis + '>Faire cette règle</button></li>';
+        });
+        h += '</ul><div class="rg-acts">' + (ps.length > 1 ? '<button type="button" class="btn btn-primary btn-sm" data-rg-act="proptout" data-rg-droit="1"' + dis + '>Faire les ' + ps.length + ' règles</button>' : '') + '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="plustard">Plus tard</button></div></section>';
+        return h;
+      }
+      function lots() {
+        var f = null, W = {}; try { f = window.__fac && window.__fac(); W = f && f.W ? f.W : {}; } catch (x) { W = {}; }
+        var ids = Object.keys(W).filter(function (k) { return W[k].statut !== 'ILLISIBLE'; });
+        return { n: ids.length, nr: ids.filter(function (k) { return W[k].source && /^REGLE_/.test(W[k].source.origine); }).length };
+      }
+      function ouEst() {
+        var L = lots(), h = '<details class="rg-det" data-rg-ou' + (U.ouv.ou ? ' open' : '') + ' data-rg-det="ou"><summary>Où les règles s’appliquent</summary><ul class="rg-ou">';
+        h += '<li>' + pill('ok', 'En service') + ' <b>Lots de factures</b> : ' + (L.n ? pl(L.nr, 'ligne', 'lignes') + ' sur ' + L.n + ' ' + (L.nr > 1 ? 'viennent' : 'vient') + ' d’une règle dans le lot en cours.' : 'aucun lot en cours ; dès que vous déposez des factures, la règle qui connaît le fournisseur propose le compte, la TVA et l’axe.') + '</li>';
+        h += '<li>' + pill('ok', 'En service') + ' <b>Fichier importé</b> : une ligne sans compte reçoit, sous la phrase qui la signale, le compte que la règle propose ; rien n’est ajouté tout seul.</li>';
+        h += '<li>' + pill('mute', 'Bientôt') + ' <b>Relevés bancaires</b> : même règle quand une ligne de relevé devient une écriture ; l’écran du rapprochement ne montre pas encore la provenance « règle ».</li></ul><p class="rg-ordre-p">Dans tous les cas, l’écriture reste au brouillard, avec la mention « Règle n° … » ; un humain du cabinet la valide.</p></details>';
+        return h;
+      }
+      function blocOrdre() {
+        var e = D0.echantillons.filter(function (x) { return x.id === U.ech; })[0] || D0.echantillons[0], r = evaluer(e);
+        var h = '<details class="rg-det" data-rg-det="ordre"' + (U.ouv.ordre ? ' open' : '') + '><summary>Voir l’ordre sur un exemple de ligne</summary><div class="rg-ex"><div class="rg-chips" role="group" aria-label="Une ligne d’exemple">' + D0.echantillons.map(function (x) { return '<button type="button" class="rg-chip" data-rg-ech="' + x.id + '" aria-pressed="' + (x.id === e.id) + '">' + esc(x.titre) + '</button>'; }).join('') + '</div>';
+        h += '<p class="rg-ordre-p">Ligne : <b>' + esc(e.libelle) + '</b>, ' + fcfa(e.ht) + ' hors taxes, chez ' + esc(D0.dossier.nom) + '.</p><ol class="rg-et" data-rg-et>';
+        var trouve = false, retenueTxt = '';
+        r.etapes.forEach(function (s, i) {
+          var gagne = !trouve && !!s.compte, apres = trouve, t = '';
+          if (s.niveau === 'regle_dossier' || s.niveau === 'regle_cabinet') {
+            if (s.regle) { var rr = s.regle; t = 'Règle n° ' + rr.n + ' · ' + esc(titre(rr)) + ' : compte ' + esc(nomC(rr.alors.compte)); if (gagne) retenueTxt = 'Règle n° ' + rr.n + ' · ' + titre(rr); }
+            else t = 'Aucune règle ' + (s.niveau === 'regle_dossier' ? 'du dossier' : 'du cabinet') + ' ne s’applique.';
+            if (s.ignorees.length) t += ' <span class="bad">' + IC.warn + ' La règle n° ' + s.ignorees.join(', ') + ' irait, mais son compte n’est pas au plan de ce dossier : elle est laissée de côté.</span>';
+            if (trouve && s.aussi.concat(s.regle ? [s.regle.n] : []).length) t = 'La règle n° ' + s.aussi.concat(s.regle ? [s.regle.n] : []).join(', ') + ' irait aussi, mais une règle plus forte a déjà répondu.';
+          } else if (s.niveau === 'memoire') {
+            if (s.compte) { t = 'Votre mémoire propose ' + esc(nomC(s.compte)) + ' (choix ' + (s.de === 'dossier' ? 'de ce client' : 'du cabinet') + ').'; if (gagne) retenueTxt = 'Repris de vos choix mémorisés'; }
+            else if (s.ecartee) t = 'Votre mémoire proposait ' + esc(s.ecartee) + ', désactivé au plan du dossier : il n’est pas repris.';
+            else t = 'Rien de mémorisé pour ce tiers.';
+          } else { if (s.compte) { t = 'Prospera suggère ' + esc(nomC(s.compte)) + '.'; if (gagne) retenueTxt = 'Compte proposé par Prospera'; } else t = 'Prospera n’a pas de suggestion.'; }
+          h += '<li class="' + (gagne ? 'gagne' : apres ? 'apres' : '') + '"><span class="rg-num">' + (i + 1) + '</span><span><b>' + ETAPES[s.niveau] + '</b>' + (gagne ? ' ' + pill('ok', IC.ok + ' retenu') : '') + '<small>' + t + '</small></span></li>';
+          if (gagne) trouve = true;
+        });
+        h += '</ol><p class="rg-fin" data-rg-fin>' + (retenueTxt ? IC.ok + ' La ligne arrive au brouillard avec le compte ' + esc(r.retenue ? nomCompteRetenu(r) : '') + ' et la mention « <b>' + esc(retenueTxt) + '</b> ».' : IC.info + ' Rien n’est proposé : vous choisissez le compte, à la main.') + '</p></div></details>';
+        return h;
+      }
+      function nomCompteRetenu(r) { var c = null; r.etapes.forEach(function (s) { if (!c && s.compte) c = s.compte; }); return c ? nomC(c) : ''; }
+      function journal() {
+        if (!S.actes.length) return '';
+        return '<details class="rg-det"><summary>Ce qui a changé (' + S.actes.length + ')</summary><ul>' + S.actes.map(function (a) { return '<li>' + jjmmaa(a.le) + ' · ' + esc(a.par) + ' : ' + esc(a.texte) + '</li>'; }).join('') + '</ul></details>';
+      }
+      function html(ctx) {
+        var dos = ctx === 'dos', peut = peutNouvelle(ctx);
+        var h = '<div class="rg-head"><div><h3>' + (dos ? 'Règles d’affectation de ' + esc(D0.dossier.nom) : 'Règles d’affectation du cabinet') + '</h3><p>' + (dos ? 'Quand une facture, un fichier ou un relevé de ce client ressemble à une règle, Prospera propose le compte, la TVA et l’axe. Vous gardez la main : tout arrive au brouillard.' : 'Ce que Prospera fait pour tous vos clients quand une ligne ressemble à une règle. Un dossier peut avoir ses propres règles, qui passent avant celles du cabinet.') + '</p></div>';
+        if (!S.ouvert) {
+          return h + '</div><div class="rg-empty" data-rg-ferme><p style="margin:0 0 0.6rem">Les règles d’affectation ne sont pas encore ouvertes pour votre cabinet.</p>' + (S.demande ? '<span class="rg-pill ok">' + IC.ok + ' Demande envoyée</span>' : '<button type="button" class="btn btn-primary btn-sm" data-rg-act="demander">Demander l’ouverture</button>') + '</div>';
+        }
+        h += '<div class="rg-acts">' + (!U.prop && propositions().length ? '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="proposer">Proposer des règles</button>' : '') + '<button type="button" class="btn btn-primary btn-sm" data-rg-act="nouvelle" data-rg-droit="1"' + (peut ? '' : ' disabled title="' + esc(U.sansDroit ? 'Vous n’avez pas le droit de gérer les règles.' : 'Réservé à l’associé : une règle du cabinet sert tous les dossiers.') + '"') + '>' + IC.plus + ' Nouvelle règle</button></div></div>';
+        if (!peut) h += '<div class="rg-note">' + IC.lock + '<span>' + (U.sansDroit ? 'Vous n’avez pas le droit de gérer les règles : vous pouvez les lire et les essayer, pas les changer.' : 'Seul l’associé change les règles du cabinet : vous pouvez les lire et les essayer.') + '</span></div>';
+        if (U.msg) h += '<div class="rg-note ok" role="status" data-rg-msg>' + IC.ok + '<span>' + U.msg + '</span></div>';
+        h += ordre(ctx) + panneauProp(ctx) + liste(ctx) + blocOrdre() + ouEst() + journal();
+        return h;
+      }
+      function rend() {
+        if (!S) return;
+        pastille();
+        document.querySelectorAll('[data-rg-root]').forEach(function (el) { el.innerHTML = html(el.dataset.rgRoot); });
+        rendModal();
+      }
+
+      /* ── La fenêtre : formulaire, essai ── */
+      function lis(s) { return String(s || '').split(';').map(function (x) { return x.trim(); }).filter(Boolean); }
+      function nb(s) { var t = String(s == null ? '' : s).replace(/[^\d]/g, ''); return t === '' ? null : parseInt(t, 10); }
+      function enRegle(f, n) {
+        return { n: n || 0, portee: f.portee, prio: 0, statut: 'essai', si: { tiers: lis(f.tiers), libelle: lis(f.libelle), min: nb(f.min), max: nb(f.max) }, alors: { compte: String(f.compte || '').trim(), tva: f.tva, axe: f.axe || null } };
+      }
+      function memeConditions(a, b) { return JSON.stringify(a.si) === JSON.stringify(b.si); }
+      function valider(f, n) {
+        var r = enRegle(f, n), si = r.si;
+        if (!si.tiers.length && !si.libelle.length && si.min == null && si.max == null) return 'Dites au moins un tiers, un mot du libellé ou un montant : sans condition, la règle s’appliquerait à toutes les lignes.';
+        if (si.min != null && si.max != null && si.min > si.max) return 'Le montant le plus bas doit être inférieur au montant le plus haut.';
+        if (!r.alors.compte) return 'Choisissez le compte que la règle doit mettre.';
+        if (r.portee === 'dossier') {
+          var c = cptPlan(r.alors.compte);
+          if (!c) return 'Le compte ' + r.alors.compte + ' n’est pas dans le plan de ' + D0.dossier.nom + ' : choisissez un compte du plan, ou créez-le d’abord dans le plan comptable du dossier.';
+          if (c.actif === false) return 'Le compte ' + r.alors.compte + ' est désactivé dans le plan de ' + D0.dossier.nom + ' : choisissez un compte actif.';
+        } else if (!D0.modele[r.alors.compte]) return 'Le compte ' + r.alors.compte + ' n’est pas dans le plan comptable du cabinet : choisissez un compte connu, ou ajoutez-le d’abord au plan du cabinet.';
+        var dbl = S.regles.filter(function (o) { return o.n !== n && o.portee === r.portee && o.statut !== 'off' && memeConditions(o, r); })[0];
+        if (dbl) return 'La règle n° ' + dbl.n + ' a déjà les mêmes conditions : modifiez-la plutôt que d’en faire une deuxième.';
+        return '';
+      }
+      function prioPour(f, n) {
+        var m = S.regles.filter(function (o) { return o.portee === f.portee && o.n !== n; }).sort(function (a, b) { return a.prio - b.prio; });
+        if (f.place === 'debut') return 0.5;
+        if (/^avant:/.test(f.place)) { var c = S.regles.filter(function (o) { return o.n === +f.place.slice(6); })[0]; return c ? c.prio - 0.5 : m.length + 1; }
+        return m.length + 1;
+      }
+      function renumeroter(portee) { S.regles.filter(function (o) { return o.portee === portee; }).sort(function (a, b) { return a.prio - b.prio; }).forEach(function (o, i) { o.prio = i + 1; }); }
+      function essaiForm(f, n) {
+        var r = enRegle(f, n), rg = S.regles.filter(function (o) { return o.n !== n; }), p = prioPour(f, n);
+        r.prio = p; r.statut = 'active'; rg.push(r);
+        return { r: r, e: essai(r, rg) };
+      }
+      function ouvrirForm(opt) {
+        var base = { tiers: '', libelle: '', min: '', max: '', compte: '', tva: 'RECUPERABLE', axe: '', portee: 'dossier', place: 'fin' };
+        var f = Object.assign(base, opt.f || {}), n = opt.n || null;
+        U.modal = { kind: 'form', n: n, f: f, titre: opt.titre || (n ? 'Modifier la règle n° ' + n : 'Nouvelle règle'), sous: opt.sous || '', err: '', essai: null };
+        if (opt.auto) { var er = valider(f, n); if (er) U.modal.err = er; else U.modal.essai = essaiForm(f, n); }
+        rendModal(true);
+      }
+      function lireForm() {
+        var m = U.modal, el = document.querySelector('[data-rg-modal]'); if (!m || m.kind !== 'form' || !el) return;
+        el.querySelectorAll('[data-rg-f]').forEach(function (x) { if (x.type === 'radio') { if (x.checked) m.f[x.name] = x.value; } else m.f[x.dataset.rgF] = x.value; });
+      }
+      function formHtml(m) {
+        var f = m.f, edit = !!m.n, plan = D0.plan.filter(function (c) { return c.actif !== false; });
+        var tiers = {}; D0.historique.forEach(function (l) { if (l.tiers) tiers[l.tiers] = 1; });
+        var h = '<datalist id="rgTiers">' + Object.keys(tiers).map(function (t) { return '<option value="' + esc(t) + '"></option>'; }).join('') + '</datalist><datalist id="rgComptes">' + plan.map(function (c) { return '<option value="' + esc(c.n) + '">' + esc(c.l) + '</option>'; }).join('') + Object.keys(D0.modele).filter(function (k) { return !cptPlan(k); }).map(function (k) { return '<option value="' + esc(k) + '">' + esc(D0.modele[k]) + '</option>'; }).join('') + '</datalist>';
+        h += '<div class="rg-grid"><fieldset><legend>Quand…</legend><label>le tiers est<input type="text" data-rg-f="tiers" list="rgTiers" value="' + esc(f.tiers) + '" placeholder="SODIGAZ"><small>Plusieurs : séparez-les par un point-virgule.</small></label>';
+        h += '<label>ou le libellé contient<input type="text" data-rg-f="libelle" value="' + esc(f.libelle) + '" placeholder="gaz"></label>';
+        h += '<div class="rg-row"><label>montant hors taxes, de<input type="text" inputmode="numeric" data-rg-f="min" value="' + esc(f.min) + '" placeholder="facultatif"></label><label>à<input type="text" inputmode="numeric" data-rg-f="max" value="' + esc(f.max) + '" placeholder="facultatif"></label></div></fieldset>';
+        h += '<fieldset><legend>…alors</legend><label>mettre le compte<input type="text" data-rg-f="compte" list="rgComptes" value="' + esc(f.compte) + '" placeholder="6053" inputmode="numeric"><small data-rg-lib>' + (f.compte && libC(f.compte) ? esc(libC(f.compte)) : '') + '</small></label>';
+        h += '<div class="rg-row"><label>TVA<select data-rg-f="tva">' + ['RECUPERABLE', 'NON_RECUPERABLE', 'AUCUNE'].map(function (k) { return '<option value="' + k + '"' + (f.tva === k ? ' selected' : '') + '>' + TVA[k] + '</option>'; }).join('') + '</select></label>';
+        h += '<label>axe<select data-rg-f="axe"><option value="">aucun axe</option>' + D0.axes.map(function (a) { return '<option' + (f.axe === a ? ' selected' : '') + '>' + esc(a) + '</option>'; }).join('') + '</select></label></div></fieldset></div>';
+        h += '<div class="rg-row">';
+        if (!edit) {
+          h += '<div class="rg-seg" role="group" aria-label="Où la règle s’applique"><label><input type="radio" name="portee" value="dossier" data-rg-f="portee"' + (f.portee === 'dossier' ? ' checked' : '') + '> Ce dossier seulement</label><label><input type="radio" name="portee" value="cabinet" data-rg-f="portee"' + (f.portee === 'cabinet' ? ' checked' : '') + (admin() ? '' : ' disabled') + '> Tout le cabinet' + (admin() ? '' : ' (associé)') + '</label></div>';
+          h += '<label>Sa place<select data-rg-f="place"><option value="fin">après les autres règles (par défaut)</option><option value="debut"' + (f.place === 'debut' ? ' selected' : '') + '>avant toutes les autres</option>' + S.regles.filter(function (o) { return o.portee === f.portee; }).sort(function (a, b) { return a.prio - b.prio; }).map(function (o) { return '<option value="avant:' + o.n + '"' + (f.place === 'avant:' + o.n ? ' selected' : '') + '>juste avant la règle n° ' + o.n + '</option>'; }).join('') + '</select></label>';
+        } else h += '<small>' + (f.portee === 'dossier' ? 'Règle de ce dossier.' : 'Règle de tout le cabinet.') + ' Chaque modification fait une nouvelle version ; les anciennes restent lisibles.</small>';
+        h += '</div>';
+        if (m.err) h += '<div class="rg-note bad" role="alert" data-rg-err>' + IC.warn + '<span>' + esc(m.err) + '</span></div>';
+        if (m.essai) h += '<div class="rg-essai" data-rg-essai><b>' + IC.ok + ' ' + esc(phraseEssai(m.essai.r, m.essai.e)) + '</b>' + listeChangees(m.essai.e, m.essai.r) + '<small>Rien n’est écrit tant que vous n’avez pas activé la règle.</small></div>';
+        return h;
+      }
+      function essaiHtml(m) {
+        var r = S.regles.filter(function (o) { return o.n === m.n; })[0]; if (!r) return '';
+        var e = essai(r, S.regles);
+        return '<p class="rg-ordre-p" style="margin:0"><b>Règle n° ' + r.n + '</b> · ' + esc(titre(r)) + '<br>' + esc(quand(r)) + ' : ' + esc(alors(r)) + '.</p><div class="rg-essai" data-rg-essai><b>' + IC.ok + ' ' + esc(phraseEssai(r, e)) + '</b>' + listeChangees(e, r) + '<small>Les écritures déjà passées ne changent pas : la règle ne sert que pour les prochaines lignes proposées, qui restent au brouillard.</small></div>';
+      }
+      function pied(m) {
+        if (m.kind === 'essai') {
+          var r = S.regles.filter(function (o) { return o.n === m.n; })[0], pe = r && peutRegle(r);
+          return '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="fermer">Fermer</button>' + (r && r.statut !== 'active' ? '<button type="button" class="btn btn-primary btn-sm" data-rg-act="activer" data-n="' + m.n + '"' + (pe ? '' : ' disabled') + '>Activer la règle</button>' : '');
+        }
+        var h = '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="fermer">Annuler</button>';
+        if (m.essai) h += '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="enregistrer">Enregistrer sans l’activer</button><button type="button" class="btn btn-primary btn-sm" data-rg-act="enregistreractiver">Activer la règle</button>';
+        else h += '<button type="button" class="btn btn-primary btn-sm" data-rg-act="essaiform">Essayer sur l’historique</button>';
+        return h;
+      }
+      function rendModal(focus) {
+        var el = document.querySelector('[data-rg-modal]'), m = U && U.modal;
+        if (!m) { if (el) el.remove(); return; }
+        if (!el) { el = document.createElement('div'); el.className = 'rg-modal'; el.setAttribute('data-rg-modal', ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'rgMt'); document.body.appendChild(el); }
+        var corps = m.kind === 'form' ? formHtml(m) : essaiHtml(m);
+        el.innerHTML = '<div class="rg-box"><div class="rg-mh"><div><h4 id="rgMt">' + esc(m.kind === 'form' ? m.titre : 'Essayer sur l’historique') + '</h4>' + (m.sous ? '<p>' + esc(m.sous) + '</p>' : '') + '</div><button type="button" class="btn btn-ghost btn-sm" data-rg-act="fermer" aria-label="Fermer">' + IC.x + '</button></div>' + corps + '<div class="rg-mf">' + pied(m) + '</div></div>';
+        if (focus) { var f1 = el.querySelector('input[type="text"],button.btn-primary'); if (f1) f1.focus(); }
+      }
+
+      /* ── Les gestes ── */
+      function acte(t) { S.actes.unshift({ le: D0.auj, par: qui(), texte: t }); }
+      function regle(n) { return S.regles.filter(function (o) { return o.n === +n; })[0]; }
+      function creer(f, activer) {
+        var n = S.next++, r = enRegle(f, n);
+        r.prio = prioPour(f, 0); r.statut = activer ? 'active' : 'essai'; r.essaiLe = activer ? D0.auj : null;
+        r.versions = [{ v: 1, le: D0.auj, par: qui(), resume: 'Création : ' + titre(r) + '.' }];
+        if (f.portee === 'dossier') r.dossier = D0.dossier.id;
+        S.regles.push(r); renumeroter(r.portee); acte('Règle n° ' + n + ' créée' + (activer ? ' et activée' : '') + ' : ' + titre(r) + '.');
+        return r;
+      }
+      function modifier(n, f, activer) {
+        var r = regle(n), av = titre(r), tv = r.alors.tva, ax = r.alors.axe, nr = enRegle(f, n);
+        r.si = nr.si; r.alors = nr.alors;
+        var res = 'Avant : ' + av + '. Après : ' + titre(r) + '.' + (tv !== r.alors.tva ? ' TVA : ' + TVA[tv] + ' → ' + TVA[r.alors.tva] + '.' : '') + (ax !== r.alors.axe ? ' Axe : ' + (ax || 'aucun') + ' → ' + (r.alors.axe || 'aucun') + '.' : '');
+        r.versions.push({ v: r.versions.length + 1, le: D0.auj, par: qui(), resume: res });
+        r.statut = activer ? 'active' : 'essai'; r.essaiLe = activer ? D0.auj : null;
+        acte('Règle n° ' + n + ' modifiée (version ' + derniere(r).v + ')' + (activer ? ' et activée' : ', à essayer') + '.');
+        return r;
+      }
+      function fait(titreN, texte) { try { notify('success', titreN, texte); } catch (x) { /* notify absent */ } majVoisins(); rend(); }
+      function agir(a, b) {
+        var n = b.dataset.n, ctx = (b.closest('[data-rg-root]') || {}).dataset ? b.closest('[data-rg-root]').dataset.rgRoot : 'dos', r;
+        if (a === 'demander') { S.demande = true; try { notify('success', 'Demande envoyée', 'Money Vibes ouvrira les règles d’affectation pour votre cabinet.'); } catch (x) { /* */ } rend(); return; }
+        if (a === 'plan') { var t = document.querySelector('[data-dc-tab="plan"]'); if (t) t.click(); return; }
+        if (a === 'plustard') { U.prop = false; rend(); return; }
+        if (a === 'proposer') { U.prop = true; rend(); return; }
+        if (a === 'fermer') { U.modal = null; rend(); return; }
+        if (a === 'nouvelle') { ouvrirForm({ f: { portee: ctx === 'cab' ? 'cabinet' : 'dossier' } }); return; }
+        if (a === 'prop' || a === 'proptout') {
+          var portee = ctx === 'cab' ? 'cabinet' : 'dossier', ps = propositions().filter(function (p) { return a === 'proptout' || p.tiers === b.dataset.id; }), mots = [];
+          ps.forEach(function (p) { var x = creer({ tiers: p.tiers, libelle: '', min: '', max: '', compte: p.compte, tva: p.tva, axe: '', portee: portee, place: 'fin' }, true); mots.push('n° ' + x.n); });
+          U.msg = ps.length > 1 ? ps.length + ' règles faites et activées (' + mots.join(', ') + ') : elles servent dès la prochaine facture.' : 'La règle ' + mots[0] + ' est faite et activée : elle sert dès la prochaine facture.';
+          fait(ps.length > 1 ? 'Règles activées' : 'Règle activée', ps.length > 1 ? ps.length + ' règles servent dès la prochaine facture.' : 'La règle sert dès la prochaine facture.'); return;
+        }
+        if (a === 'essayer') { r = regle(n); if (!r) return; U.modal = { kind: 'essai', n: r.n }; rendModal(true); return; }
+        if (a === 'activer') { r = regle(n); if (!r || !peutRegle(r)) return; r.statut = 'active'; r.essaiLe = D0.auj; acte('Règle n° ' + r.n + ' activée.'); U.modal = null; U.msg = 'La règle n° ' + r.n + ' est active : elle sert dès la prochaine ligne proposée.'; fait('Règle activée', titre(r)); return; }
+        if (a === 'desactiver') { r = regle(n); if (!r || !peutRegle(r)) return; r.statut = 'off'; acte('Règle n° ' + r.n + ' désactivée.'); U.msg = 'La règle n° ' + r.n + ' est désactivée : les lignes qu’elle rangeait retrouvent la mémoire ou la suggestion.'; fait('Règle désactivée', titre(r)); return; }
+        if (a === 'monter' || a === 'descendre') {
+          r = regle(n); if (!r || !peutRegle(r)) return;
+          var m = S.regles.filter(function (o) { return o.portee === r.portee; }).sort(function (x, y) { return x.prio - y.prio; }), i = m.indexOf(r), j = a === 'monter' ? i - 1 : i + 1;
+          if (j < 0 || j >= m.length) return;
+          var t2 = m[j].prio; m[j].prio = r.prio; r.prio = t2; acte('Règle n° ' + r.n + ' passe ' + (a === 'monter' ? 'avant' : 'après') + ' la règle n° ' + m[j].n + '.'); U.msg = ''; fait('Priorité changée', 'La règle n° ' + r.n + ' passe ' + (a === 'monter' ? 'avant' : 'après') + ' la règle n° ' + m[j].n + '.'); return;
+        }
+        if (a === 'modifier') {
+          r = regle(n); if (!r || !peutRegle(r)) return;
+          ouvrirForm({ n: r.n, f: { tiers: r.si.tiers.join('; '), libelle: r.si.libelle.join('; '), min: r.si.min == null ? '' : String(r.si.min), max: r.si.max == null ? '' : String(r.si.max), compte: r.alors.compte, tva: r.alors.tva, axe: r.alors.axe || '', portee: r.portee, place: 'garde' } }); return;
+        }
+        if (a === 'essaiform') {
+          lireForm(); var m2 = U.modal, er = valider(m2.f, m2.n);
+          m2.err = er; m2.essai = er ? null : essaiForm(m2.f, m2.n); rendModal(true); return;
+        }
+        if (a === 'enregistrer' || a === 'enregistreractiver') {
+          lireForm(); var m3 = U.modal, er3 = valider(m3.f, m3.n); if (er3) { m3.err = er3; m3.essai = null; rendModal(true); return; }
+          var act = a === 'enregistreractiver', x2 = m3.n ? modifier(m3.n, m3.f, act) : creer(m3.f, act);
+          U.modal = null; U.msg = 'La règle n° ' + x2.n + (m3.n ? ' a une nouvelle version' : ' est faite') + (act ? ' et elle est active : elle sert dès la prochaine ligne proposée.' : '. Elle attend d’être activée.');
+          fait(act ? 'Règle activée' : 'Règle enregistrée', titre(x2)); return;
+        }
+      }
+      /* « Faire une règle de ce choix » : depuis une ligne que le cabinet vient de corriger (FE-149/150) */
+      function depuisChoix(c) {
+        if (!S || !S.ouvert) { try { notify('info', 'Règles non ouvertes', 'Demandez l’ouverture des règles d’affectation dans le profil du cabinet.'); } catch (x) { /* */ } return; }
+        if (U.sansDroit) { try { notify('info', 'Droit manquant', 'Vous n’avez pas le droit de gérer les règles.'); } catch (x) { /* */ } return; }
+        ouvrirForm({ titre: 'Faire une règle de ce choix', sous: 'Vous avez mis ' + c.compte + ' pour ' + c.tiers + ' : Prospera le ferait tout seul pour les prochaines factures de ce tiers.',
+          f: { tiers: c.tiers, compte: c.compte, tva: c.tva === 'NON_RECUPERABLE' ? 'NON_RECUPERABLE' : 'RECUPERABLE', portee: 'dossier', place: 'fin' }, auto: true });
+      }
+
+      /* ── Écoute ── */
+      document.addEventListener('click', function (ev) {
+        var t = ev.target; if (!t.closest) return;
+        var m = t.closest('[data-rg-modal]'); if (m && t === m) { U.modal = null; rend(); return; }
+        var b = t.closest('[data-rg-act]'); if (b && S && !b.disabled) { agir(b.dataset.rgAct, b); return; }
+        b = t.closest('[data-rg-ech]'); if (b && S) { U.ech = b.dataset.rgEch; rend(); return; }
+        b = t.closest('[data-rg-depuis]'); if (b && S) { var f = null; try { f = window.__fac && window.__fac(); } catch (x) { f = null; } var w = f && f.W ? f.W[b.dataset.rgDepuis] : null; if (w) depuisChoix({ tiers: w.fournisseur, compte: w.compte, tva: w.traitement, ht: parseInt(String(w.ht).replace(/[^\d]/g, ''), 10) || 0 }); return; }
+        b = t.closest('[data-rg-bench]'); if (b && S) banc(b.dataset.rgBench);
+      });
+      document.addEventListener('toggle', function (ev) { var d = ev.target; if (d && d.dataset && d.dataset.rgDet) U.ouv[d.dataset.rgDet] = d.open; }, true);
+      document.addEventListener('input', function (ev) {
+        var t = ev.target; if (!t.dataset || !t.dataset.rgF || !U || !U.modal || U.modal.kind !== 'form') return;
+        if (t.dataset.rgF === 'compte') { var s = document.querySelector('[data-rg-lib]'); if (s) s.textContent = libC(String(t.value).trim()) || ''; }
+        /* l'essai lu ne vaut plus rien dès qu'on change une condition : on le retire, il faut le refaire */
+        var m = U.modal;
+        if (m.essai || m.err) {
+          lireForm(); m.essai = null; m.err = '';
+          var box = document.querySelector('[data-rg-modal]'); if (!box) return;
+          ['[data-rg-essai]', '[data-rg-err]'].forEach(function (q) { var e = box.querySelector(q); if (e) e.remove(); });
+          var mf = box.querySelector('.rg-mf'); if (mf) mf.innerHTML = pied(m);
+        }
+      });
+      document.addEventListener('change', function (ev) { var t = ev.target; if (t.dataset && t.dataset.rgF === 'portee' && U && U.modal && U.modal.kind === 'form') { lireForm(); U.modal.essai = null; U.modal.err = ''; rendModal(); } });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && U && U.modal) { U.modal = null; rend(); } });
+      var roleSeg = document.getElementById('roleSeg'); if (roleSeg) roleSeg.addEventListener('click', function () { setTimeout(function () { if (S) rend(); }, 0); });
+      ['plan', 'memoire', 'regles', 'client', 'mission'].forEach(function (k) { var tb = document.querySelector('[data-dc-tab="' + k + '"]'); if (tb) tb.addEventListener('click', function () { setTimeout(function () { if (S) rend(); }, 0); }); });
+
+      /* ═════ Banc d'essai ═════ */
+      function banc(k) {
+        var r;
+        if (['ferme', 'sansdroit', 'avecdroit', 'collab', 'associe'].indexOf(k) < 0) { remettre(); majVoisins(); }
+        if (!S.ouvert && k !== 'ferme') S.ouvert = true;
+        if (k === 'ferme') { S.ouvert = !S.ouvert; U.modal = null; try { notify('success', S.ouvert ? 'Règles ouvertes' : 'Règles non ouvertes', S.ouvert ? 'Les écrans reviennent.' : 'Les écrans disent que le module n’est pas ouvert.'); } catch (x) { /* */ } majVoisins(); }
+        else if (k === 'sansdroit') U.sansDroit = true;
+        else if (k === 'avecdroit') U.sansDroit = false;
+        else if (k === 'collab') { r = document.querySelector('#roleSeg [data-role="user"]'); if (r) r.click(); }
+        else if (k === 'associe') { r = document.querySelector('#roleSeg [data-role="admin"]'); if (r) r.click(); }
+        else if (k === 'proposees') { U.prop = true; }
+        else if (k === 'essai') { U.modal = { kind: 'essai', n: 9 }; }
+        else if (k === 'choix') { rend(); depuisChoix({ tiers: 'QUINCAILLERIE ADJOVI', compte: '6055', tva: 'RECUPERABLE', ht: 120000 }); return; }
+        else if (k === 'refus') { rend(); ouvrirForm({ n: null, f: { libelle: 'assurance', compte: '625', tva: 'AUCUNE', portee: 'dossier' } }); lireForm(); U.modal.err = valider(U.modal.f, null); rendModal(true); return; }
+        else if (k === 'depasse') { U.ech = 'e1'; U.ouv.ordre = true; }
+        else if (k === 'memoire') { U.ech = 'e3'; }
+        else if (k === 'sansregle') { U.ech = 'e5'; }
+        else if (k === 'desactive') { r = regle(5); r.statut = 'off'; majVoisins(); }
+        rend();
+      }
+
+      /* ═════ Contrôles exposés : window.__lot8d170.verifier() rend [] si tout tient ═════ */
+      function verifier() {
+        var bad = [], A = D0.attendu, rg = D0.regles, hi = D0.historique;
+        /* 1. Le moteur, rejoué sur les données d'origine, redonne les chiffres du générateur */
+        var avantEtat = S; var neuf = { ouvert: true, regles: cp(D0.regles), next: 10, actes: [], demande: false }; S = neuf; FIGE = true;
+        try {
+          if (rg.length !== A.regles) bad.push('nombre de règles : ' + rg.length + ' au lieu de ' + A.regles);
+          if (hi.length !== A.historique) bad.push('historique : ' + hi.length + ' écritures au lieu de ' + A.historique);
+          rg.forEach(function (r) {
+            var e = essai(r, neuf.regles), a = A.essais[String(r.n)];
+            if (!a) { bad.push('règle ' + r.n + ' sans chiffre attendu'); return; }
+            ['concernees', 'gagnees', 'changees', 'depassees', 'nonAppliquees'].forEach(function (c) { if (e[c] !== a[c]) bad.push('règle ' + r.n + ' : ' + c + ' ' + e[c] + ' au lieu de ' + a[c]); });
+            if (e.concernees !== e.gagnees + e.depassees + e.nonAppliquees) bad.push('règle ' + r.n + ' : les compteurs ne font pas la somme');
+            if (JSON.stringify(evaluer({ tiers: 'CEET', libelle: 'CEET', ht: 1 }, neuf.regles)) !== JSON.stringify(evaluer({ tiers: 'CEET', libelle: 'CEET', ht: 1 }, neuf.regles))) bad.push('le moteur n’est pas déterministe');
+          });
+          D0.echantillons.forEach(function (e) { var x = evaluer(e, neuf.regles); if (x.retenue !== e.attendu) bad.push('exemple « ' + e.titre + ' » : ' + x.retenue + ' au lieu de ' + e.attendu); });
+          /* l'ordre : une règle du dossier l'emporte sur celle du cabinet, la règle sur la mémoire, la mémoire sur la suggestion */
+          var ordreOk = ['regle_dossier', 'regle_cabinet', 'memoire', 'suggestion'], x1 = evaluer(D0.echantillons[0], neuf.regles);
+          if (x1.etapes.map(function (s) { return s.niveau; }).join() !== ordreOk.join()) bad.push('l’ordre des étapes n’est pas celui de la conception');
+          if (!(x1.etapes[1].aussi.length || x1.etapes[1].regle) && D0.echantillons[0].attendu === 'regle_dossier:5') bad.push('la règle « gaz » du cabinet devrait aussi concerner SODIGAZ');
+          if (propositions().map(function (p) { return p.tiers; }).sort().join() !== A.propositions.join()) bad.push('propositions : ' + propositions().map(function (p) { return p.tiers; }).sort().join() + ' au lieu de ' + A.propositions.join());
+          /* les pièces du lot de démonstration de FE-149/150 */
+          var fd = JSON.parse(document.getElementById('facData').textContent);
+          fd.pieces.forEach(function (p) {
+            if (p.statut === 'ILLISIBLE') return;
+            var x = evaluer({ tiers: p.fournisseur, libelle: p.fournisseur + ' ' + p.nom, ht: p.ht }, neuf.regles), a = A.pieces[p.id], n = x.etapes[0].n || x.etapes[1].n;
+            if (!a || x.retenue !== a.retenue || n !== a.regle) bad.push('pièce ' + p.id + ' : ' + x.retenue + ' au lieu de ' + (a && a.retenue));
+          });
+        } finally { S = avantEtat; FIGE = false; }
+        /* 2. Les règles de l'état courant tiennent leurs invariants */
+        var ns = {}, ps = { dossier: {}, cabinet: {} };
+        S.regles.forEach(function (r) {
+          if (ns[r.n]) bad.push('numéro ' + r.n + ' en double'); ns[r.n] = 1;
+          if (ps[r.portee][r.prio]) bad.push('priorité ' + r.prio + ' en double (' + r.portee + ')'); ps[r.portee][r.prio] = 1;
+          if (!((r.si.tiers && r.si.tiers.length) || (r.si.libelle && r.si.libelle.length) || r.si.min != null || r.si.max != null)) bad.push('règle ' + r.n + ' sans condition');
+          if (r.portee === 'dossier' && !dansPlan(r.alors.compte)) bad.push('règle ' + r.n + ' : compte absent du plan du dossier');
+          if (r.portee === 'cabinet' && !D0.modele[r.alors.compte]) bad.push('règle ' + r.n + ' : compte inconnu du modèle du cabinet');
+          if (r.statut === 'active' && !r.essaiLe) bad.push('règle ' + r.n + ' active sans essai');
+          if (r.versions[r.versions.length - 1].v !== r.versions.length) bad.push('règle ' + r.n + ' : versions mal numérotées');
+          if (['active', 'essai', 'off'].indexOf(r.statut) < 0) bad.push('règle ' + r.n + ' : état inconnu');
+        });
+        /* 3. Le lot de factures lit la même règle, jusque dans sa provenance */
+        try {
+          var f = window.__fac && window.__fac(), W = f && f.W ? f.W : {};
+          Object.keys(W).forEach(function (id) {
+            var w = W[id]; if (!w || w.statut === 'ILLISIBLE' || w.statut === 'INSCRITE' || w.compteChange || w.sens === 'VENTE') return;
+            var p = S.ouvert ? pourLigne({ tiers: w.fournisseur, libelle: w.fournisseur + ' ' + w.nom, ht: parseInt(String(w.ht).replace(/[^\d]/g, ''), 10) || 0 }) : null, o = w.source && w.source.origine;
+            if (p && (!o || o !== (p.portee === 'dossier' ? 'REGLE_DOSSIER' : 'REGLE_CABINET') || w.source.regle !== p.n || w.compte !== p.compte)) bad.push('pièce ' + id + ' : la règle n° ' + p.n + ' n’est pas lue par le lot de factures');
+            if (!p && /^REGLE_/.test(o || '')) bad.push('pièce ' + id + ' : une provenance « règle » sans règle');
+          });
+        } catch (x) { bad.push('lot de factures illisible : ' + x.message); }
+        /* 4. L'écran : une carte par règle, des phrases, aucun code, aucun geste sans le droit */
+        var cab = document.querySelector('[data-rg-root="cab"]'), dos = document.querySelector('[data-rg-root="dos"]');
+        if (!cab || !dos) bad.push('un des deux écrans manque');
+        else if (S.ouvert) {
+          var nCab = S.regles.filter(function (r) { return r.portee === 'cabinet'; }).length, nDos = S.regles.filter(function (r) { return r.portee === 'dossier'; }).length;
+          if (cab.querySelectorAll('[data-rg-regle]').length !== nCab) bad.push('écran du cabinet : ' + cab.querySelectorAll('[data-rg-regle]').length + ' cartes pour ' + nCab + ' règles');
+          if (dos.querySelectorAll('[data-rg-regle]').length !== nCab + nDos) bad.push('écran du dossier : ' + dos.querySelectorAll('[data-rg-regle]').length + ' cartes pour ' + (nCab + nDos) + ' règles');
+          [cab, dos].forEach(function (el) {
+            if (!el.querySelector('[data-rg-ordre]')) bad.push('l’ordre des quatre étapes n’est pas montré');
+            if (/\b[A-Z]{3,}(?:_[A-Z]{2,})+\b/.test(el.textContent)) bad.push('un code est écrit à l’écran');
+            if (U.sansDroit && el.querySelectorAll('[data-rg-droit]:not([disabled])').length) bad.push('des gestes restent permis sans le droit');
+          });
+          if (!U.sansDroit && !admin() && cab.querySelectorAll('[data-rg-droit]:not([disabled])').length) bad.push('le collaborateur peut changer une règle du cabinet');
+        } else if (cab && cab.querySelector('[data-rg-act]:not([data-rg-act="demander"])')) bad.push('module non ouvert : des gestes sont proposés');
+        ['__lot8d169'].forEach(function (nom) { try { var v2 = window[nom] && window[nom].verifier(); if (v2 && v2.length) bad.push(nom + ' : ' + v2.join(' | ')); } catch (x) { bad.push(nom + ' : ' + x.message); } });
+        return bad;
+      }
+      window.__lot8d170 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); majVoisins(); rend(); }, banc: banc, vue: function () { return U; }, pourLigne: pourLigne, evaluer: evaluer, essai: essai, titre: titre, depuisChoix: depuisChoix, propositions: propositions };
+      remettre(); rend();
     })();
   })();
 </script>
