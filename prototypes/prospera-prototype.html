@@ -5732,6 +5732,98 @@
     [data-arc-root] .arc-etiq { grid-template-columns: minmax(0, 1fr); }
     [data-arc-root] .arc-box > footer .btn { flex: 1 1 100%; }
   }
+  /* ═════ LOT 8 · FE-167 · Travailler avec l’entreprise cliente (onglet « Avec le client » de la fiche dossier) ═════ */
+  [data-avc-root] { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+  [data-avc-root] .avc-head { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+  [data-avc-root] .avc-head h3 { margin: 0; font-size: 1.1rem; }
+  [data-avc-root] .avc-head p { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-avc-root] .avc-pill { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; border: 1px solid transparent; white-space: nowrap; }
+  [data-avc-root] .avc-pill.ok { background: var(--success-soft); color: var(--success); }
+  [data-avc-root] .avc-pill.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-avc-root] .avc-pill.bad { background: var(--danger-soft); color: var(--danger); }
+  [data-avc-root] .avc-pill.mute { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
+  [data-avc-root] .avc-pill.info { background: rgb(37 99 235 / 0.12); color: #2563eb; }
+  [data-avc-root] .avc-vues { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  [data-avc-root] .avc-chip { font: inherit; font-size: 0.82rem; min-height: 2.1rem; padding: 0.15rem 0.8rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-avc-root] .avc-chip[aria-selected="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-avc-root] .avc-n { display: inline-block; min-width: 1.2rem; text-align: center; font-size: 0.7rem; font-weight: 700; border-radius: 999px; padding: 0 0.3rem; background: var(--primary); color: #fff; margin-left: 0.2rem; }
+  [data-avc-root] .avc-hero { display: flex; gap: 0.7rem 1.2rem; flex-wrap: wrap; align-items: center; justify-content: space-between; border: 1px solid var(--border-strong); border-radius: 0.8rem; padding: 0.9rem 1rem; background: var(--card); }
+  [data-avc-root] .avc-hero b { font-size: 1.05rem; display: block; }
+  [data-avc-root] .avc-hero .sub { font-size: 0.82rem; color: var(--muted-fg); display: block; margin-top: 0.15rem; max-width: 40rem; }
+  [data-avc-root] .avc-hero.ok { background: var(--success-soft); border-color: transparent; }
+  [data-avc-root] .avc-hero select { margin-top: 0.4rem; }
+  [data-avc-root] .avc-acts { display: flex; gap: 0.4rem 0.6rem; flex-wrap: wrap; align-items: center; }
+  [data-avc-root] .avc-card { border: 1px solid var(--border); border-radius: 0.8rem; padding: 0.8rem 1rem; background: var(--card); min-width: 0; }
+  [data-avc-root] .avc-card.ferme { background: color-mix(in srgb, var(--hover-surface) 70%, var(--card)); }
+  [data-avc-root] .avc-card-h { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+  [data-avc-root] .avc-card h4 { margin: 0; font-size: 0.98rem; }
+  [data-avc-root] .avc-sub { margin: 0.15rem 0 0; font-size: 0.8rem; color: var(--muted-fg); }
+  [data-avc-root] .avc-etat { margin: 0.6rem 0 0.35rem; font-size: 0.88rem; }
+  [data-avc-root] .avc-bar { height: 0.45rem; border-radius: 999px; background: var(--hover-surface); overflow: hidden; margin-bottom: 0.6rem; }
+  [data-avc-root] .avc-bar i { display: block; height: 100%; background: var(--success); }
+  [data-avc-root] .avc-lignes, [data-avc-root] .avc-gens, [data-avc-root] .avc-cal, [data-avc-root] .avc-histo { list-style: none; margin: 0; padding: 0; }
+  [data-avc-root] .avc-lignes.prev { border: 1px dashed var(--border-strong); border-radius: 0.6rem; padding: 0.2rem 0.7rem; }
+  [data-avc-root] .avc-li, [data-avc-root] .avc-gen { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.3rem 0.7rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid var(--border); }
+  [data-avc-root] .avc-gen { grid-template-columns: 2rem minmax(0, 1fr) auto auto; }
+  [data-avc-root] .avc-li:first-child, [data-avc-root] .avc-gen:first-child { border-top: 0; }
+  [data-avc-root] .avc-li-ic { width: 2rem; height: 2rem; border-radius: 0.55rem; background: var(--hover-surface); color: var(--muted-fg); display: inline-flex; align-items: center; justify-content: center; }
+  [data-avc-root] .avc-li-ic.ok { background: var(--success-soft); color: var(--success); }
+  [data-avc-root] .avc-li-a { display: inline-flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-avc-root] .avc-tx { display: flex; flex-direction: column; min-width: 0; }
+  [data-avc-root] .avc-tx b { font-size: 0.88rem; }
+  [data-avc-root] .avc-tx small, [data-avc-root] .avc-note { font-size: 0.78rem; color: var(--muted-fg); line-height: 1.4; }
+  [data-avc-root] .avc-note { margin: 0.4rem 0 0; }
+  [data-avc-root] .avc-li-fil, [data-avc-root] .avc-form.full { grid-column: 1 / -1; }
+  [data-avc-root] .avc-li-fil { margin-top: 0.4rem; }
+  [data-avc-root] .avc-dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: #d97706; margin-left: 0.3rem; }
+  [data-avc-root] .avc-chk { font-size: 0.78rem; display: inline-flex; gap: 0.3rem; align-items: center; }
+  [data-avc-root] .avc-champ { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.78rem; color: var(--muted-fg); margin: 0.2rem 0; }
+  [data-avc-root] input[type="date"], [data-avc-root] input[type="text"], [data-avc-root] select, [data-avc-root] textarea { font: inherit; font-size: 0.88rem; min-height: 2.2rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; padding: 0.25rem 0.6rem; background: var(--card); color: var(--foreground); max-width: 100%; box-sizing: border-box; }
+  [data-avc-root] .avc-champ select, [data-avc-root] .avc-champ input { max-width: 28rem; }
+  [data-avc-root] .avc-form { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.6rem; padding: 0.7rem; border: 1px solid var(--border-strong); border-radius: 0.6rem; background: var(--hover-surface); font-size: 0.85rem; }
+  [data-avc-root] .avc-msg-ok, [data-avc-root] .avc-msg-bad { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0; padding: 0.55rem 0.75rem; border-radius: 0.5rem; font-size: 0.84rem; line-height: 1.4; }
+  [data-avc-root] .avc-msg-ok { background: var(--success-soft); color: var(--success); }
+  [data-avc-root] .avc-msg-bad { background: var(--danger-soft); color: var(--danger); }
+  [data-avc-root] .avc-msg-ok svg, [data-avc-root] .avc-msg-bad svg { flex: none; margin-top: 0.1rem; }
+  [data-avc-root] .avc-vide { margin: 0; font-size: 0.86rem; color: var(--muted-fg); }
+  [data-avc-root] .avc-seg { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; }
+  [data-avc-root] .avc-seg button { font: inherit; font-size: 0.82rem; min-height: 2.1rem; padding: 0.15rem 0.8rem; border-radius: 0.5rem; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-avc-root] .avc-seg button[aria-checked="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-avc-root] .avc-seg button:disabled { cursor: not-allowed; opacity: 0.6; }
+  [data-avc-root] .avc-regle { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.6rem; }
+  [data-avc-root] .avc-regle label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.78rem; color: var(--muted-fg); }
+  [data-avc-root] .avc-cal { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.84rem; }
+  [data-avc-root] .avc-cal li span, [data-avc-root] .avc-histo li span { display: inline-block; min-width: 5.2rem; font-variant-numeric: tabular-nums; color: var(--muted-fg); }
+  [data-avc-root] .avc-cal li.fait { color: var(--muted-fg); text-decoration: line-through; }
+  [data-avc-root] .avc-cal li.next { font-weight: 700; }
+  [data-avc-root] .avc-histo { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.82rem; margin-top: 0.5rem; }
+  [data-avc-root] .avc-det, [data-avc-root] .avc-fin { border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.5rem 0.8rem; background: var(--card); }
+  [data-avc-root] .avc-det summary, [data-avc-root] .avc-fin summary { cursor: pointer; font-size: 0.86rem; font-weight: 600; }
+  [data-avc-root] .avc-fin .avc-card { margin-top: 0.6rem; }
+  [data-avc-root] .avc-sms { margin-top: 0.5rem; font-size: 0.84rem; }
+  [data-avc-root] .avc-sms p { margin: 0.3rem 0; padding: 0.5rem 0.7rem; border-radius: 0.6rem; background: var(--hover-surface); }
+  [data-avc-root] .avc-fil { border-left: 3px solid var(--border-strong); padding-left: 0.8rem; margin-top: 0.4rem; }
+  [data-avc-root] .avc-fil-h { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; justify-content: space-between; font-size: 0.85rem; }
+  [data-avc-root] .avc-msg { margin-top: 0.5rem; padding: 0.45rem 0.7rem; border-radius: 0.6rem; background: var(--hover-surface); }
+  [data-avc-root] .avc-msg.client { background: color-mix(in srgb, var(--primary) 8%, var(--card)); }
+  [data-avc-root] .avc-msg.new { outline: 2px solid #d97706; }
+  [data-avc-root] .avc-msg-h { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; font-size: 0.8rem; }
+  [data-avc-root] .avc-msg-h small { color: var(--muted-fg); }
+  [data-avc-root] .avc-msg p { margin: 0.2rem 0 0; font-size: 0.86rem; overflow-wrap: anywhere; }
+  [data-avc-root] .avc-msg mark { background: rgb(37 99 235 / 0.15); color: inherit; border-radius: 0.25rem; padding: 0 0.15rem; }
+  [data-avc-root] .avc-compo { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  [data-avc-root] .avc-compo textarea { width: 100%; resize: vertical; }
+  [data-avc-root] .avc-slot { display: flex; justify-content: center; border: 1px dashed var(--border-strong); border-radius: 0.8rem; padding: 0.8rem; background: var(--hover-surface); }
+  [data-avc-root] .avc-phone { width: 100%; max-width: 390px; min-height: 10rem; border: 2px solid var(--border-strong); border-radius: 1.4rem; padding: 1.2rem 1rem; background: var(--card); display: flex; flex-direction: column; gap: 0.5rem; justify-content: center; text-align: center; box-sizing: border-box; }
+  [data-avc-root] .avc-phone small { color: var(--muted-fg); font-size: 0.78rem; }
+  [data-avc-badge] { display: inline-block; min-width: 1.15rem; margin-left: 0.35rem; padding: 0 0.3rem; border-radius: 999px; background: var(--primary); color: #fff; font-size: 0.68rem; font-weight: 700; text-align: center; }
+  [data-avc-badge][hidden] { display: none; }
+  @media (max-width: 40rem) {
+    [data-avc-root] .avc-li { grid-template-columns: 2rem minmax(0, 1fr); }
+    [data-avc-root] .avc-li > .avc-li-a, [data-avc-root] .avc-li > .avc-chk { grid-column: 2; justify-content: flex-start; }
+    [data-avc-root] .avc-gen { grid-template-columns: 2rem minmax(0, 1fr); }
+    [data-avc-root] .avc-gen > .avc-pill, [data-avc-root] .avc-gen > .avc-acts { grid-column: 2; justify-self: start; }
+  }
   /* ═════ LOT 8 · FE-166 · La double authentification (Mon profil, connexion, Utilisateurs du cabinet) ═════ */
   [data-tf-host] .tf-row { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto auto; gap: 0.5rem 0.8rem; align-items: center; padding: 0.7rem 0; border-top: 1px solid var(--border); }
   [data-tf-host] .tf-row.sub { grid-template-columns: minmax(0, 1fr) auto; padding: 0.4rem 0; }
@@ -7356,6 +7448,7 @@
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="mission">Mission et factures</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="paie">Paie</button>
                 <button type="button" role="tab" aria-selected="false" data-dc-tab="revision">Révision</button>
+                <button type="button" role="tab" aria-selected="false" data-dc-tab="client">Avec le client<span data-avc-badge hidden></span></button>
                 </div>
 
                 <!-- Panneaux d'action, mêmes mécaniques que l'édition de configuration -->
@@ -7968,6 +8061,62 @@
                 </div>
               </div>
 
+
+              <!-- ═════ LOT 8 · FE-167 · AVEC LE CLIENT (inviter, demander des pièces, relances, commentaires) ═════
+                   Onglet de la fiche dossier, après « Révision ». Un geste principal qui change avec l’état : ranger la pièce que le client vient d’envoyer,
+                   sinon « Demander les pièces qui manquent » (liste, motif et échéance déjà prêts, un clic envoie), sinon voir les relances.
+                   L’espace du dirigeant (FE-168) s’accroche à [data-fe168-slot]. -->
+              <div class="plan-wrap" data-dc-tabpanel="client" hidden>
+                <div data-avc-root></div>
+                <script type="application/json" id="avcData">{"auj":"2026-11-30","dossier":{"nom":"Ets Kossi Distribution","gerant":"Komlan Kossi","nif":"1000745307"},"cabinet":"Cabinet Diallo & Associés","delaiDemande":7,"validiteInvitation":7,"regle":{"avantJours":3,"apresJours":2,"pasJours":7,"maxApres":3,"canal":"email"},"utilisateurs":{"awa":{"nom":"Awa Diallo","cote":"cabinet","role":"admin"},"kofi":{"nom":"Kofi Santos","cote":"cabinet","role":"user"},"komlan":{"nom":"Komlan Kossi","cote":"client","role":"CLIENT_DIRIGEANT"}},"personnes":[{"id":"komlan","nom":"Komlan Kossi","poste":"Gérant","prenom":"Komlan","email":"komlan.kossi@kossi-distribution.example","sortie":null},{"id":"K1","nom":"Yao Dossou","poste":"Vendeur","prenom":"Yao","tel":"+228 90 •• •• 12","sortie":null},{"id":"K2","nom":"Mawuli Agbéko","poste":"Responsable des ventes","prenom":"Mawuli","tel":"+228 91 •• •• 38","sortie":null},{"id":"K3","nom":"Ablavi Tchalla","poste":"Comptable","prenom":"Ablavi","tel":"+228 92 •• •• 74","sortie":null},{"id":"K4","nom":"Kodjo Amegah","poste":"Chauffeur-livreur","prenom":"Kodjo","tel":"+228 93 •• •• 05","sortie":"2026-11-20"},{"id":"K5","nom":"Essi Kpodar","poste":"Caissière","prenom":"Essi","tel":"+228 98 •• •• 51","sortie":null},{"id":"K6","nom":"Afi Lawson","poste":"Aide-magasinier","prenom":"Afi","tel":"+228 99 •• •• 26","sortie":null},{"id":"K7","nom":"Dovi Mensah","poste":"Vendeur","prenom":"Dovi","tel":"+228 90 •• •• 69","sortie":null}],"sources":[{"id":"K-CA-02","type":"depense","lib":"Le reçu de la dépense du 14/08 (380 000 F, payée en espèces)","montant":380000,"date":"2026-08-14","motif":"dépense en espèces sans pièce","de":"FE-163"},{"id":"K-CA-04","type":"depense","lib":"Le reçu de la dépense du 02/09 (520 000 F, payée en espèces)","montant":520000,"date":"2026-09-02","motif":"dépense en espèces sans pièce","de":"FE-163"},{"id":"K-CA-08","type":"depense","lib":"Le reçu de la dépense du 17/10 (420 000 F, payée en espèces)","montant":420000,"date":"2026-10-17","motif":"dépense en espèces sans pièce","de":"FE-163"},{"id":"K-CA-12","type":"depense","lib":"Le reçu de la dépense du 12/11 (290 000 F, payée en espèces)","montant":290000,"date":"2026-11-12","motif":"dépense en espèces sans pièce","de":"FE-163"},{"id":"IMG_0537","type":"facture","lib":"Une nouvelle photo de la facture IMG_0537 (la première est illisible)","montant":null,"date":null,"motif":"facture illisible","de":"FE-149"},{"id":"Q-209","type":"facture","lib":"Une photo plus nette de la facture Quincaillerie Adjovi Q-209 (143 000 F)","montant":143000,"date":"2026-04-09","motif":"montants mal lus","de":"FE-149"},{"id":"TE-77","type":"fournisseur","lib":"Le numéro d’identification (NIF) de Transit Express","montant":null,"date":"2026-03-14","motif":"fournisseur à créer","de":"FE-149"},{"id":"V-0812","type":"versement","lib":"Le nom du client qui a payé 35 000 F le 12/08","montant":35000,"date":"2026-08-12","motif":"versement non identifié","de":"FE-163"}],"acces":[{"id":"I1","perso":"komlan","role":"CLIENT_DIRIGEANT","canal":"email","contact":"komlan.kossi@kossi-distribution.example","envoyeLe":"2026-11-10","expireLe":"2026-11-17","emp":"abea1616b6a1bca5ca0b293d60329d4bc422b7e5e2b3ae80013ab0dd34c795b0","statut":"active","par":"awa","activeLe":"2026-11-12","revoqueLe":null,"rappels":0,"a2f":"2026-11-12"},{"id":"I2","perso":"K1","role":"CLIENT_SALARIE","canal":"sms","contact":"+228 90 •• •• 12","envoyeLe":"2026-11-16","expireLe":"2026-11-23","emp":"495151bee74dc383a1c43f3588d2e91301914800eacb6c00929a64b4808d93d7","statut":"active","par":"awa","activeLe":"2026-11-18","revoqueLe":null,"rappels":0,"a2f":null},{"id":"I3","perso":"K3","role":"CLIENT_SALARIE","canal":"sms","contact":"+228 92 •• •• 74","envoyeLe":"2026-11-25","expireLe":"2026-12-02","emp":"19ba143dc404c8f1877a2f5677ed69b14ee26d0e7ff98682154aea84976c925d","statut":"invitee","par":"kofi","activeLe":null,"revoqueLe":null,"rappels":0,"a2f":null},{"id":"I4","perso":"K4","role":"CLIENT_SALARIE","canal":"sms","contact":"+228 93 •• •• 05","envoyeLe":"2026-11-02","expireLe":"2026-11-09","emp":"219f614fa2c7c418a12f822095c4a9dd206ecfafbbd5bd4c54aa0ddb92b28865","statut":"revoquee","par":"awa","activeLe":"2026-11-04","revoqueLe":"2026-11-21","rappels":0,"a2f":null}],"demandes":[{"id":"D1","titre":"Pièces pour passer les factures d’avril","motif":"Ces factures ne peuvent pas encore être passées en comptabilité.","envoyeLe":"2026-11-24","par":"awa","a":"komlan","canal":"email","echeance":"2026-12-08","close":null,"relances":[],"lignes":[{"id":"D1-l1","src":"TE-77","lib":"Le numéro d’identification (NIF) de Transit Express","recue":{"fichier":"NIF-Transit-Express.jpg","le":"2026-11-27","par":"komlan"}},{"id":"D1-l2","src":"Q-209","lib":"Une photo plus nette de la facture Quincaillerie Adjovi Q-209 (143 000 F)","recue":{"fichier":"Q-209-photo-nette.jpg","le":"2026-11-28","par":"komlan"}},{"id":"D1-l3","src":"IMG_0537","lib":"Une nouvelle photo de la facture IMG_0537 (la première est illisible)","recue":null},{"id":"D1-l4","src":"V-0812","lib":"Le nom du client qui a payé 35 000 F le 12/08","recue":null}]}],"tray":[{"id":"F1","fichier":"IMG_0611.jpg","le":"2026-11-29","par":"komlan","taille":"1,4 Mo"}],"threads":[{"id":"t1","objet":{"type":"ligne","ref":"D1-l3"},"visible":true,"msgs":[{"id":"c1","par":"awa","le":"2026-11-26T09:12","texte":"Pouvez-vous refaire la photo bien à plat, avec la date visible ?","mentions":[],"lus":["awa","kofi"]},{"id":"c2","par":"komlan","le":"2026-11-29T18:40","texte":"D’accord, je la refais demain à la boutique.","mentions":[],"lus":["komlan"]}]},{"id":"t2","objet":{"type":"ecriture","ref":"ACH-BR-000211"},"visible":false,"msgs":[{"id":"c3","par":"kofi","le":"2026-11-28T15:05","texte":"@Awa le bail dit bien 75 000 F par mois ? Je n’ai pas la quittance de mars.","mentions":["awa"],"lus":["kofi"]}]},{"id":"t3","objet":{"type":"demande","ref":"D1"},"visible":true,"msgs":[{"id":"c4","par":"komlan","le":"2026-11-27T11:20","texte":"Je vous envoie le reste avant vendredi.","mentions":[],"lus":["awa","kofi","komlan"]}]}],"ecritures":[{"id":"ACH-BR-000209","lib":"SODIGAZ — SG-5498","montant":94400},{"id":"ACH-BR-000210","lib":"CEET — FA-0142","montant":118000},{"id":"ACH-BR-000211","lib":"M. AMEGAN — LOY-03","montant":75000},{"id":"ACH-BR-000212","lib":"SODIGAZ — SG-5521","montant":94400}],"exigerA2f":"dirigeant","motifsClose":["Le client n’a pas la pièce : une attestation est établie","Petite dépense sans pièce, assumée par le gérant","Cette pièce n’est plus utile","Autre motif (à écrire)"],"attendu":{"depensesEspeces":4,"sommeEspeces":1610000,"lignesD1":4,"recuesD1":2,"relanceD1":"2026-12-05","invites":4,"salaries":7,"nonInvites":4}}</script>
+                <div class="dc-note" data-note><b>FE-167 · travailler avec l’entreprise cliente (STORY-1174, 1176, 1177, 1178).</b> Onglet « Avec le client » de la fiche dossier, juste après « Révision » : c’est là qu’un comptable cherche ce qu’il attend du client, avec le dossier sous les yeux (pas dans un menu à part, pas dans la messagerie). Quatre vues : <b>Demandes</b>, <b>Accès</b>, <b>Relances</b>, <b>Commentaires</b> ; une pastille sur l’onglet compte ce qui attend le cabinet (pièces reçues à ranger, commentaires non lus).
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Un geste principal qui change avec l’état</b> : (1) le client a envoyé une pièce non rangée : « Ranger cette pièce » (elle va sur la première ligne qui l’attend, modifiable) ; (2) sinon « Demander les pièces qui manquent » : la liste vient de ce que le cabinet sait déjà (les 4 dépenses payées en espèces sans reçu de FE-163 : 1 610 000 F ; les factures que FE-149 ne peut pas lire ; le versement de 35 000 F du 12/08 que FE-160 ne sait pas attribuer), le motif est écrit, l’échéance est proposée (jour + 7), <b>un clic envoie</b> ; (3) sinon « Voir les relances ». Tout le reste est un lien, jamais un formulaire à remplir pour commencer.</li>
+  <li><b>La demande (STORY-1176)</b> : une liste de pièces attendues, un motif, une échéance. États <b>ouverte → partielle → satisfaite</b>, ou <b>close avec motif</b> (liste courte + « Autre motif »). L’état se lit en une phrase : « 2 pièces reçues sur 4, relance prévue le 05/12 ». Une pièce que le client téléverse arrive dans « reçu, pas encore rangé » ; un clic la rattache à une ligne ; la ligne passe « reçue », la demande avance toute seule. Une pièce demandée ne se redemande pas : la proposition exclut ce qui est déjà dans une demande.</li>
+  <li><b>Les accès (STORY-1174)</b> : le dirigeant (rôle <code>CLIENT_DIRIGEANT</code>) et chaque salarié (rôle de salarié, nom <b>à confirmer</b>) sont invités par e-mail ou par SMS, au patron de l’invitation de STORY-569 : lien à usage unique dont <b>seule l’empreinte SHA-256 est gardée</b>, valable 7 jours, « Renvoyer » (l’ancien lien meurt), « Retirer l’accès » (associé seul : connexions fermées, pièces déjà déposées gardées). Les salariés viennent de la paie (FE-145) : un SMS au numéro connu suffit, un salarié sorti ne s’invite plus. <b>Double authentification</b> (cohérence FE-166) : par défaut le dirigeant doit l’activer à sa première connexion ; l’associé peut l’étendre aux salariés ou la laisser facultative.</li>
+  <li><b>Les relances (STORY-1177)</b> : une règle du cabinet (réglée par un associé) : 3 jours avant l’échéance, puis 2 jours après, puis chaque semaine, 3 au plus ; elle s’<b>arrête dès que la demande est satisfaite ou close</b> ; « Relancer maintenant » reste possible à la main. Le calendrier de chaque demande est lisible (faite, prochaine, prévue).</li>
+  <li><b>Les commentaires (STORY-1178)</b> : un fil par pièce, par demande ou par écriture ; <code>@</code> mentionne (Awa, Kofi, Komlan) ; lu / non lu par personne. Un fil sur une <b>écriture est interne au cabinet</b> (le dirigeant n’y est ni lu ni mentionnable) ; un fil de pièce ou de demande est visible du dirigeant, l’étiquette le dit. <b>Un commentaire ne modifie jamais l’objet</b> : le contrôle compare les demandes, les pièces et les écritures avant et après.</li>
+  <li><b>Pour FE-168</b> : « Voir ce que reçoit le dirigeant » ouvre un cadre téléphone (390 px) vide, <code>[data-fe168-slot]</code>, avec en une ligne ce qu’il contiendra ; <code>window.__lot8d167.contexteDirigeant()</code> rend exactement ce que l’espace du dirigeant doit lire (ses demandes ouvertes et leurs lignes, les fils visibles, sa double authentification), sans fil interne ni écriture.</li>
+  <li><b>Phrases à la place des refus</b> : aucun code n’apparaît ; sans le droit, les boutons sont grisés et une phrase le dit ; le module peut ne pas être ouvert (« Bientôt »).</li>
+  </ul></div>
+                <div class="dc-note" data-note><b>FE-167 · routes (contrat à confirmer).</b> Relevé le 30/11 en lecture seule sur <code>origin/dev</code>. <b>Existe</b> : l’invitation d’un collaborateur et le renvoi dans <code>auth-service</code> (patron de STORY-569 : <code>admin-organizations</code> <code>resend-invitation</code>, invitation au réel) ; le dépôt de pièces d’un dossier dans <code>document-service</code> (<code>dossiers/{d}/pieces</code>, FE-149/150) ; une file « relance-echeance » dans le service de notification (autre usage). <b>N’existe pas</b> : aucun rôle <code>CLIENT_*</code>, aucune demande de pièces, aucun fil de commentaires, aucune règle de relance. Maquette : <code>POST /dossiers/{d}/acces-client</code> (personne, canal), <code>…/{id}/renvoi</code>, <code>DELETE …/{id}</code> ; <code>POST /dossiers/{d}/demandes-de-pieces</code> (lignes, motif, échéance), <code>POST …/{id}/lignes/{l}/piece</code> (rattacher), <code>POST …/{id}/relance</code>, <code>POST …/{id}/cloture</code> (motif) ; <code>PUT /organizations/me/relances</code> (règle) ; <code>GET|POST /dossiers/{d}/fils?objet=</code>, <code>POST …/fils/{f}/lecture</code>.</div>
+                <div class="dc-note dc-gap" data-note><b>FE-167 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Backend non commencé</b> (<b>D</b>, lot 8) : STORY-1174, 1176, 1177, 1178 (EPIC-278) ; les rôles <code>CLIENT_DIRIGEANT</code> et salarié sont nouveaux (<b>B</b> pour <code>auth-service</code> : un utilisateur d’une autre sorte que ceux du cabinet, qui ne voit que son dossier).</li>
+  <li><b>2 · Rôle et nom du salarié</b> (<b>D</b>) : le nom <code>CLIENT_SALARIE</code> est une hypothèse de la maquette ; son périmètre (« ne voit que ce qui le concerne ») reste à définir avec FE-168.</li>
+  <li><b>3 · Les pièces manquantes viennent de trois services</b> (<b>C</b>, <b>B</b>) : les dépenses sans pièce (comptabilité, FE-163), les factures non lisibles (<code>document-service</code>, FE-149), le versement non identifié (FE-160). La maquette les rassemble ; au vrai produit, un seul point de lecture « ce qui manque au dossier » est à fournir.</li>
+  <li><b>4 · Rattacher une pièce téléversée par le client</b> (<b>B</b>, <b>D</b>) : la GED range la pièce, la demande la désigne ; le lien « pièce ↔ ligne » n’existe pas (EPIC-267, rattachement GED).</li>
+  <li><b>5 · Relances par SMS</b> (<b>D</b>) : le canal SMS du service de notification n’est pas branché ; la maquette propose e-mail et SMS, le SMS est à confirmer. Aucune relance par WhatsApp (réduction CH-P2).</li>
+  <li><b>6 · Minuterie des relances</b> (<b>D</b>) : une tâche planifiée par jour calcule les relances dues ; la maquette les recalcule à l’écran quand on avance la date.</li>
+  <li><b>7 · Mentions et « lu »</b> (<b>D</b>) : une mention doit prévenir la personne (notification) ; le service de notification n’est pas encore branché sur ce sujet.</li>
+  <li><b>8 · Identité de démonstration</b> (<b>A</b>) : le cabinet est Awa Diallo (associé) ou Kofi Santos (collaborateur) selon le rôle choisi en haut ; Komlan Kossi est le seul interlocuteur côté client dans la maquette.</li>
+  <li><b>9 · Adresse et téléphones fictifs</b> (<b>A</b>) : l’adresse est en <code>.example</code>, les téléphones sont masqués comme dans la paie (FE-145).</li>
+  </ul></div>
+                <div class="dc-note" data-note><b>FE-167 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-client-fe167.py</code> lit les dépenses en espèces d’Ets Kossi (FE-162), les factures de FE-149, le versement non identifié (FE-163), les salariés de la paie (FE-145) et <b>s’arrête</b> si les dépenses ne sont pas quatre pour 1 610 000 F, si une ligne cite une source absente, si une demande a plus de lignes reçues que de lignes, si une invitation n’expire pas sept jours après son envoi, si une empreinte n’est pas le SHA-256 de son jeton, s’il n’y a pas exactement un dirigeant actif, si un salarié sorti est actif, ou si un commentaire cite un auteur ou un objet inconnu. <code>window.__lot8d167.verifier()</code> rejoue les gestes sur des copies (ouverte, partielle, satisfaite, close ; relances avant et après, arrêt ; invitation, renvoi, expiration, retrait ; commentaires sans effet sur l’objet ; non lus ; ce que reçoit le dirigeant) et lit l’écran.</div>
+                <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-167).</b> (1) <b>La liste « Demander les pièces qui manquent » est-elle pré-remplie par le cabinet (dépenses sans pièce, factures illisibles, versement non attribué), un clic envoyant la demande ?</b> Oui par défaut ; la liste et la date restent modifiables. (2) <b>Les relances : 3 jours avant l’échéance, 2 jours après, puis chaque semaine, 3 au plus, arrêtées dès que la demande est satisfaite ou close ?</b> Oui par défaut, règle du cabinet réglée par un associé. (3) <b>Le dirigeant doit-il activer la double authentification à sa première connexion, les salariés non ?</b> Oui par défaut, extensible aux salariés. (4) <b>Un fil sur une écriture reste-t-il interne au cabinet, ceux d’une pièce ou d’une demande étant visibles du dirigeant ?</b> Oui par défaut. (5) <b>Seul un associé retire un accès et règle les relances, tout collaborateur invite, demande et commente ?</b> Oui par défaut.</div>
+                <div class="dc-note" data-note><b>Pour la démonstration (FE-167).</b> Le chemin en trois gestes chez Ets Kossi (rôle associé) : (1) ouvrir le dossier, onglet « Avec le client » : <b>« Ranger cette pièce »</b> (Komlan a envoyé IMG_0611.jpg, la demande passe de 2 à 3 pièces sur 4) ; (2) <b>« Demander les pièces qui manquent »</b> : 4 reçus de dépenses en espèces, échéance au 07/12, <b>un clic</b> ; (3) « Voir les relances » : la prochaine est le 04/12 ; dans « Accès », <b>« Renvoyer l’invitation »</b> à Ablavi Tchalla (elle expire dans 2 jours). « Voir ce que reçoit le dirigeant » ouvre le cadre vide de FE-168. Les commentaires non lus (Awa : 2) sont dans la vue « Commentaires ».
+                  <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-167).</b> « Remettre à neuf » ne touche que cet écran.
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="neuf">Remettre à neuf</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="aucune">Aucune demande : 8 pièces à demander</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="envoyer">La demande des 4 reçus est envoyée</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="recevoir">Le client envoie une pièce (démo)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="satisfaite">Demande satisfaite</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="close">Demande close avec motif</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="relance5">Au 05/12 : relance avant l’échéance faite</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="echue">Au 10/12 : échéance dépassée</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="acces">Les accès</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="sansdirigeant">Dirigeant pas encore invité</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="expiree">Au 03/12 : une invitation a expiré</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="fil">Les commentaires</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="ferme">Module non ouvert (bascule)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="sansdroit">Sans le droit</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="avecdroit">Avec le droit</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="collab">Rôle collaborateur</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="associe">Rôle associé</button>
+                  </div>
+                  <span style="display:block;margin-top:0.4rem"><code>window.__lot8d167.verifier()</code> rend <code>[]</code> quand tout tient. Données : <code>prototypes/exemples/generer-client-fe167.py</code>. Jetons, adresses et téléphones sont factices.</span>
+                </div>
+              </div>
 
               <div class="fin" data-dc-tabpanel="financement" data-fin-root hidden>
 
@@ -25308,6 +25457,7 @@
         var misPanel = open.querySelector('[data-dc-tabpanel="mission"]'); if (misPanel) misPanel.hidden = nom !== 'mission';
         var paiPanel = open.querySelector('[data-dc-tabpanel="paie"]'); if (paiPanel) paiPanel.hidden = nom !== 'paie';
         var revPanel = open.querySelector('[data-dc-tabpanel="revision"]'); if (revPanel) revPanel.hidden = nom !== 'revision';
+        var cliPanel = open.querySelector('[data-dc-tabpanel="client"]'); if (cliPanel) cliPanel.hidden = nom !== 'client';
       }
       tabs.forEach(function (b) { b.addEventListener('click', function () { afficherOnglet(b.dataset.dcTab); }); });
 
@@ -38763,6 +38913,631 @@
         return pb;
       }
       window.__lot8d166 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, logique: { testerCode: testerCode, testerSecours: testerSecours, reinitialiser: reinitialiser, changerRegle: changerRegle, codeSecond: codeSecond, sha256: sha256, etatNeuf: etatNeuf, activer: activer }, donnees: D0 };
+      remettre();
+    })();
+
+    /* ═════ LOT 8 · FE-167 · Travailler avec l’entreprise cliente, côté cabinet (EPIC-278, STORY-1174, 1176, 1177, 1178) ═════
+       Onglet « Avec le client » de la fiche dossier : inviter le dirigeant et les salariés, demander les pièces qui manquent et suivre la
+       demande, les relances, les commentaires. Les données viennent de prototypes/exemples/generer-client-fe167.py (qui lit les écrans voisins :
+       dépenses en espèces de FE-162/163, factures de FE-149, salariés de FE-145). Les jetons d’invitation sont des chaînes de démonstration dont
+       seule l’empreinte SHA-256 est gardée. Toute la logique travaille sur un état passé en argument : window.__lot8d167.verifier() la rejoue sur
+       des copies et rend [] si tout tient. Un commentaire ne modifie JAMAIS l’objet commenté. Aucun code de refus n’est écrit à l’écran.
+       Le point d’accroche de FE-168 (l’espace du dirigeant) est [data-fe168-slot] et window.__lot8d167.contexteDirigeant(). */
+    (function () {
+      var elD = document.getElementById('avcData'), root = document.querySelector('[data-avc-root]');
+      if (!elD || !root) return;
+      var D0 = JSON.parse(elD.textContent), S = null, U = null;
+      function cp(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function jj(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+      function jm(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] : ''; }
+      function hhmm(iso) { return String(iso || '').slice(11, 16).replace(':', ' h '); }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function plus(iso, n) { var p = iso.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)); return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2); }
+      function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
+      function moi() { return admin() ? 'awa' : 'kofi'; }
+      function perso(id) { var r = null; D0.personnes.forEach(function (p) { if (p.id === id) r = p; }); return r; }
+      function nom(id) { var u = D0.utilisateurs[id], p = perso(id); return u ? u.nom : (p ? p.nom : id); }
+      function prenom(id) { return nom(id).split(' ')[0]; }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '" aria-hidden="true">' + p + '</svg>'; }
+      var IC = {
+        ok: ico('<path d="M20 6 9 17l-5-5"/>', 15), clock: ico('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>', 15),
+        msg: ico('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', 15), send: ico('<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>', 16),
+        user: ico('<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>', 16), phone: ico('<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>', 16),
+        warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4M12 17h.01"/>', 15), clip: ico('<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>', 15)
+      };
+      var K256 = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+      function sha256(str) {
+        var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], m = unescape(encodeURIComponent(str)), l = m.length, w = [], i, j, a, W, g0, g1, s0, s1, e, ae, S1, ch, t1, S0, mj;
+        for (i = 0; i < l; i++) w[i >> 2] |= m.charCodeAt(i) << (24 - (i % 4) * 8);
+        w[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
+        w[(((l + 8) >> 6) << 4) + 15] = l * 8;
+        for (j = 0; j < w.length; j += 16) {
+          a = H.slice(); W = [];
+          for (i = 0; i < 64; i++) {
+            if (i < 16) W[i] = w[j + i] | 0;
+            else { g0 = W[i - 15]; g1 = W[i - 2]; s0 = ((g0 >>> 7) | (g0 << 25)) ^ ((g0 >>> 18) | (g0 << 14)) ^ (g0 >>> 3); s1 = ((g1 >>> 17) | (g1 << 15)) ^ ((g1 >>> 19) | (g1 << 13)) ^ (g1 >>> 10); W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0; }
+            e = a[4]; ae = a[0];
+            S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7)); ch = (e & a[5]) ^ (~e & a[6]); t1 = (a[7] + S1 + ch + K256[i] + W[i]) | 0;
+            S0 = ((ae >>> 2) | (ae << 30)) ^ ((ae >>> 13) | (ae << 19)) ^ ((ae >>> 22) | (ae << 10)); mj = (ae & a[1]) ^ (ae & a[2]) ^ (a[1] & a[2]);
+            a = [(t1 + ((S0 + mj) | 0)) | 0, a[0], a[1], a[2], (a[3] + t1) | 0, a[4], a[5], a[6]];
+          }
+          for (i = 0; i < 8; i++) H[i] = (H[i] + a[i]) | 0;
+        }
+        return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+      }
+
+      /* ═════ La logique, sans écran : chaque fonction travaille sur l’état qu’on lui donne ═════ */
+      function etatNeuf() { return { ouvert: true, auj: D0.auj, regle: cp(D0.regle), acces: cp(D0.acces), demandes: cp(D0.demandes), tray: cp(D0.tray), threads: cp(D0.threads), a2f: D0.exigerA2f, histo: [], n: { d: D0.demandes.length, i: D0.acces.length, f: 1, m: 4 } }; }
+      function demande(st, id) { var r = null; st.demandes.forEach(function (d) { if (d.id === id) r = d; }); return r; }
+      function ligneDe(st, lid) { var r = null; st.demandes.forEach(function (d) { d.lignes.forEach(function (l) { if (l.id === lid) r = { d: d, l: l }; }); }); return r; }
+      function source(id) { var r = null; D0.sources.forEach(function (s) { if (s.id === id) r = s; }); return r; }
+      function recues(d) { return d.lignes.filter(function (l) { return !!l.recue; }).length; }
+      function etat(d) { var r = recues(d); return d.close ? 'close' : (r === d.lignes.length ? 'satisfaite' : (r === 0 ? 'ouverte' : 'partielle')); }
+      function enCours(d) { var e = etat(d); return e === 'ouverte' || e === 'partielle'; }
+      var LIB_ETAT = { ouverte: 'Ouverte', partielle: 'Partielle', satisfaite: 'Satisfaite', close: 'Close' };
+      function histo(st, par, quoi, texte) { st.histo.push({ le: st.auj, par: par, quoi: quoi, texte: texte }); }
+      /* relances : une avant l’échéance, puis après, puis chaque semaine ; la règle est celle du cabinet */
+      function calendrier(d, regle) {
+        var r = [], av = regle.avantJours > 0 ? plus(d.echeance, -regle.avantJours) : null, k;
+        if (av && av > d.envoyeLe) r.push({ le: av, sens: 'avant' });
+        for (k = 0; k < regle.maxApres; k++) r.push({ le: plus(d.echeance, regle.apresJours + k * regle.pasJours), sens: 'apres' });
+        return r;
+      }
+      function faite(d, le) { return d.relances.some(function (x) { return x.le === le; }); }
+      function prochaine(st, d) {
+        var r = null;
+        if (!enCours(d)) return null;
+        calendrier(d, st.regle).forEach(function (c) { if (!r && !faite(d, c.le)) r = c; });
+        return r;
+      }
+      function phrase(st, d) {
+        var e = etat(d), r = recues(d), n = d.lignes.length, p = prochaine(st, d), s, derniere = '';
+        if (e === 'close') return 'Close le ' + jm(d.close.le) + ' : ' + d.close.motif + '. Plus de relance.';
+        if (e === 'satisfaite') { d.lignes.forEach(function (l) { if (l.recue.le > derniere) derniere = l.recue.le; }); return 'Les ' + n + ' pièces sont reçues (la dernière le ' + jm(derniere) + '). Plus de relance.'; }
+        s = r === 0 ? 'Aucune pièce reçue sur ' + n : pl(r, 'pièce reçue', 'pièces reçues') + ' sur ' + n;
+        if (d.echeance < st.auj) s += ', échéance dépassée depuis le ' + jm(d.echeance);
+        s += p ? ', relance prévue le ' + jm(p.le) : ', plus de relance prévue';
+        return s;
+      }
+      function avancer(st, iso) {
+        var n = 0;
+        st.demandes.forEach(function (d) {
+          if (!enCours(d)) return;
+          calendrier(d, st.regle).forEach(function (c) { if (c.le <= iso && !faite(d, c.le)) { d.relances.push({ le: c.le, sens: c.sens, canal: st.regle.canal, auto: true }); n++; } });
+        });
+        st.auj = iso; return n;
+      }
+      function relancerMaintenant(st, id, par) {
+        var d = demande(st, id);
+        if (!d || !enCours(d)) return { ok: false, msg: 'Cette demande n’a plus besoin de relance.' };
+        d.relances.push({ le: st.auj, sens: 'manuelle', canal: st.regle.canal, auto: false }); histo(st, par, 'RELANCE', 'Relance faite : ' + d.titre);
+        return { ok: true, msg: 'Relance envoyée à ' + nom(d.a) + '.' };
+      }
+      function dirigeantActif(st) { return st.acces.filter(function (a) { return a.role === 'CLIENT_DIRIGEANT' && statutAcces(st, a) === 'active'; })[0] || null; }
+      function proposer(st) {
+        var deja = {}, l = [];
+        st.demandes.forEach(function (d) { d.lignes.forEach(function (x) { deja[x.src] = 1; }); });
+        D0.sources.forEach(function (s) { if (!deja[s.id]) l.push(s); });
+        return { lignes: l, echeance: plus(st.auj, D0.delaiDemande) };
+      }
+      function envoyer(st, par, ids, echeance) {
+        var d, n, motifs = [], titre;
+        if (!dirigeantActif(st)) return { ok: false, msg: 'Le dirigeant n’a pas encore d’accès actif : invitez-le d’abord, il recevra alors votre demande.' };
+        if (!ids.length) return { ok: false, msg: 'Choisissez au moins une pièce à demander.' };
+        if (!echeance || echeance < st.auj) return { ok: false, msg: 'Cette date est déjà passée : choisissez une échéance à venir.' };
+        n = ++st.n.d; d = { id: 'D' + n, titre: '', motif: '', envoyeLe: st.auj, par: par, a: 'komlan', canal: st.regle.canal, echeance: echeance, close: null, relances: [], lignes: [] };
+        ids.forEach(function (id, k) { var s = source(id); if (!s) return; d.lignes.push({ id: d.id + '-l' + (k + 1), src: id, lib: s.lib, recue: null }); if (motifs.indexOf(s.motif) < 0) motifs.push(s.motif); });
+        titre = d.lignes.every(function (l) { return source(l.src).type === 'depense'; }) ? 'Reçus des dépenses payées en espèces' : 'Les pièces qui manquent';
+        d.titre = titre; d.motif = 'Pour passer ou justifier : ' + motifs.join(', ') + '.';
+        st.demandes.push(d); histo(st, par, 'DEMANDE', 'Demande envoyée à ' + nom('komlan') + ' : ' + pl(d.lignes.length, 'pièce', 'pièces') + ' avant le ' + jm(echeance));
+        return { ok: true, d: d, msg: 'Demande envoyée à ' + nom('komlan') + ' : ' + pl(d.lignes.length, 'pièce', 'pièces') + ' avant le ' + jm(echeance) + (prochaine(st, d) ? ', relance prévue le ' + jm(prochaine(st, d).le) : '') + '.' };
+      }
+      function rattacher(st, lid, fid, par) {
+        var x = ligneDe(st, lid), f = null, k;
+        st.tray.forEach(function (t, i) { if (t.id === fid) { f = t; k = i; } });
+        if (!x || !f) return { ok: false, msg: 'Cette pièce ou cette ligne n’existe plus.' };
+        if (x.l.recue) return { ok: false, msg: 'Cette ligne a déjà sa pièce.' };
+        if (x.d.close) return { ok: false, msg: 'Cette demande est close : rouvrez-la d’abord.' };
+        x.l.recue = { fichier: f.fichier, le: st.auj, par: f.par }; st.tray.splice(k, 1);
+        histo(st, par, 'PIECE', f.fichier + ' rattaché à « ' + x.l.lib + ' »');
+        return { ok: true, d: x.d, msg: f.fichier + ' est rattachée. ' + phrase(st, x.d) };
+      }
+      function clientEnvoie(st) {
+        if (!dirigeantActif(st)) return { ok: false, msg: 'Le dirigeant n’a pas d’accès actif.' };
+        st.n.f++; st.tray.push({ id: 'F' + st.n.f, fichier: 'IMG_' + (610 + st.n.f) + '.jpg', le: st.auj, par: 'komlan', taille: '1,2 Mo' });
+        return { ok: true };
+      }
+      function clore(st, id, choix, texte, par) {
+        var d = demande(st, id), m;
+        if (!d) return { ok: false, msg: 'Cette demande n’existe plus.' };
+        if (etat(d) === 'satisfaite') return { ok: false, msg: 'Cette demande est déjà satisfaite : rien à clore.' };
+        if (d.close) return { ok: false, msg: 'Cette demande est déjà close.' };
+        if (choix == null || choix === '') return { ok: false, msg: 'Dites pourquoi vous la clôturez : choisissez un motif dans la liste.' };
+        m = D0.motifsClose[+choix]; if (m == null) return { ok: false, msg: 'Choisissez un motif dans la liste.' };
+        if (+choix === D0.motifsClose.length - 1) { if (!String(texte || '').trim()) return { ok: false, msg: 'Écrivez quelques mots pour ce motif.' }; m = String(texte).trim(); }
+        d.close = { le: st.auj, par: par, motif: m }; histo(st, par, 'CLOSE', 'Demande close : ' + d.titre + ' (' + m + ')');
+        return { ok: true, msg: 'La demande est close. Elle ne sera plus relancée.' };
+      }
+      /* les accès */
+      function statutAcces(st, a) { return (a.statut === 'invitee' && st.auj > a.expireLe) ? 'expiree' : a.statut; }
+      function accesDe(st, pid) { var r = null; st.acces.forEach(function (a) { if (a.perso === pid) r = a; }); return r; }
+      function ceQuiBloque(st, pid) {
+        var a = accesDe(st, pid), p = perso(pid), s = a ? statutAcces(st, a) : null;
+        if (p && p.sortie && p.sortie <= st.auj) return nom(pid) + ' a quitté l’entreprise le ' + jm(p.sortie) + ' : il n’y a plus d’accès à donner.';
+        if (s === 'active') return nom(pid) + ' a déjà un accès.';
+        if (s === 'invitee') return nom(pid) + ' a déjà une invitation en cours : renvoyez-la plutôt.';
+        return null;
+      }
+      function inviter(st, pid, canal, contact, par) {
+        var p = perso(pid), b = ceQuiBloque(st, pid), c = contact, a, ancien;
+        if (!p) return { ok: false, msg: 'Cette personne n’est pas connue du dossier.' };
+        if (b) return { ok: false, msg: b };
+        if (canal === 'sms') { c = c || p.tel; if (!c) return { ok: false, msg: 'Aucun numéro de téléphone connu pour ' + p.nom + ' : écrivez-le d’abord.' }; }
+        else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(c || p.email || ''))) return { ok: false, msg: 'Cette adresse e-mail ne paraît pas complète : vérifiez-la.' };
+        else c = c || p.email;
+        ancien = accesDe(st, pid); if (ancien) st.acces.splice(st.acces.indexOf(ancien), 1);
+        a = { id: 'I' + (++st.n.i), perso: pid, role: pid === 'komlan' ? 'CLIENT_DIRIGEANT' : 'CLIENT_SALARIE', canal: canal, contact: c, envoyeLe: st.auj, expireLe: plus(st.auj, D0.validiteInvitation), emp: sha256('JETON-DEMO-I' + st.n.i), statut: 'invitee', par: par, activeLe: null, revoqueLe: null, rappels: 0, a2f: null };
+        st.acces.push(a); histo(st, par, 'INVITATION', nom(pid) + ' invité' + (pid === 'K3' ? 'e' : '') + ' par ' + (canal === 'sms' ? 'SMS' : 'e-mail'));
+        return { ok: true, a: a, msg: 'Invitation envoyée à ' + nom(pid) + ' par ' + (canal === 'sms' ? 'SMS' : 'e-mail') + '. Le lien est valable jusqu’au ' + jm(a.expireLe) + '.' };
+      }
+      function renvoyer(st, pid, par) {
+        var a = accesDe(st, pid), s = a ? statutAcces(st, a) : null;
+        if (!a || (s !== 'invitee' && s !== 'expiree')) return { ok: false, msg: 'Il n’y a pas d’invitation à renvoyer à ' + nom(pid) + '.' };
+        a.rappels++; a.envoyeLe = st.auj; a.expireLe = plus(st.auj, D0.validiteInvitation); a.emp = sha256('JETON-DEMO-' + a.id + '-r' + a.rappels); a.statut = 'invitee';
+        histo(st, par, 'INVITATION', 'Invitation renvoyée à ' + nom(pid));
+        return { ok: true, a: a, msg: 'Invitation renvoyée à ' + nom(pid) + '. L’ancien lien ne marche plus ; le nouveau est valable jusqu’au ' + jm(a.expireLe) + '.' };
+      }
+      function revoquer(st, pid, par) {
+        var a = accesDe(st, pid);
+        if (par !== 'awa') return { ok: false, msg: 'Seul un associé du cabinet peut retirer l’accès d’une personne de l’entreprise.' };
+        if (!a || a.statut === 'revoquee') return { ok: false, msg: nom(pid) + ' n’a pas d’accès à retirer.' };
+        a.statut = 'revoquee'; a.revoqueLe = st.auj; histo(st, par, 'REVOCATION', 'Accès retiré à ' + nom(pid));
+        return { ok: true, msg: 'L’accès de ' + nom(pid) + ' est retiré. Ses connexions en cours sont fermées ; ce qu’il a déjà déposé reste au dossier.' };
+      }
+      function activerCompte(st, pid) { var a = accesDe(st, pid); if (!a || statutAcces(st, a) !== 'invitee') return { ok: false }; a.statut = 'active'; a.activeLe = st.auj; return { ok: true }; }
+      function exigeA2f(st, a) { return st.a2f === 'tous' || (st.a2f === 'dirigeant' && a.role === 'CLIENT_DIRIGEANT'); }
+      function regleA2f(st, v, par) {
+        if (par !== 'awa') return { ok: false, msg: 'Seul un associé peut changer cette règle.' };
+        if (['aucune', 'dirigeant', 'tous'].indexOf(v) < 0) return { ok: false, msg: 'Choisissez l’une des trois règles.' };
+        st.a2f = v; return { ok: true, msg: v === 'aucune' ? 'La double authentification est facultative pour l’entreprise.' : (v === 'dirigeant' ? 'Le dirigeant devra activer la double authentification à sa prochaine connexion.' : 'Le dirigeant et les salariés devront l’activer à leur prochaine connexion.') };
+      }
+      function regleRelance(st, cle, v, par) {
+        var ok = { avantJours: [0, 1, 2, 3, 5], apresJours: [1, 2, 3, 5], pasJours: [3, 7, 14], maxApres: [1, 2, 3, 5] };
+        if (par !== 'awa') return { ok: false, msg: 'Seul un associé règle les relances du cabinet.' };
+        if (cle === 'canal') { if (v !== 'email' && v !== 'sms') return { ok: false, msg: 'Choisissez e-mail ou SMS.' }; st.regle.canal = v; return { ok: true }; }
+        if (!ok[cle] || ok[cle].indexOf(+v) < 0) return { ok: false, msg: 'Cette valeur n’est pas proposée.' };
+        st.regle[cle] = +v; return { ok: true };
+      }
+      /* les commentaires : un fil par pièce (ligne), demande ou écriture ; ils ne touchent jamais à l’objet */
+      function filDe(st, type, ref) { var r = null; st.threads.forEach(function (t) { if (t.objet.type === type && t.objet.ref === ref) r = t; }); return r; }
+      function objetLib(st, o) {
+        var x, e = null;
+        if (o.type === 'ligne') { x = ligneDe(st, o.ref); return x ? 'Pièce : ' + x.l.lib : 'Pièce'; }
+        if (o.type === 'demande') { x = demande(st, o.ref); return x ? 'Demande : ' + x.titre : 'Demande'; }
+        D0.ecritures.forEach(function (z) { if (z.id === o.ref) e = z; });
+        return e ? 'Écriture ' + e.id + ' · ' + e.lib : 'Écriture';
+      }
+      function creerFil(st, type, ref) {
+        var t = filDe(st, type, ref); if (t) return t;
+        t = { id: 't' + (++st.n.m), objet: { type: type, ref: ref }, visible: type !== 'ecriture', msgs: [] }; st.threads.push(t); return t;
+      }
+      function mentionsDe(texte) {
+        var r = [], re = /@([A-Za-zÀ-ÿ]+)/g, m, id;
+        while ((m = re.exec(texte))) { for (id in D0.utilisateurs) if (prenomU(id).toLowerCase() === m[1].toLowerCase() && r.indexOf(id) < 0) r.push(id); }
+        return r;
+      }
+      function prenomU(id) { return D0.utilisateurs[id].nom.split(' ')[0]; }
+      function commenter(st, tid, par, texte, now) {
+        var t = null, ms, tx = String(texte || '').trim(), d = new Date(now), p2 = function (n) { return ('0' + n).slice(-2); };
+        st.threads.forEach(function (x) { if (x.id === tid) t = x; });
+        if (!t) return { ok: false, msg: 'Ce fil n’existe plus.' };
+        if (!tx) return { ok: false, msg: 'Écrivez quelques mots avant d’envoyer.' };
+        ms = mentionsDe(tx);
+        if (!t.visible && ms.indexOf('komlan') >= 0) return { ok: false, msg: 'Ce fil est interne au cabinet : le dirigeant ne peut pas y être mentionné.' };
+        t.msgs.push({ id: 'c' + (++st.n.m), par: par, le: d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + 'T' + p2(d.getHours()) + ':' + p2(d.getMinutes()), texte: tx, mentions: ms, lus: [par] });
+        return { ok: true, msg: ms.length ? 'Commentaire envoyé ; ' + ms.map(prenomU).join(' et ') + ' sera prévenu.' : 'Commentaire envoyé.' };
+      }
+      function nonLusFil(t, user) { return t.msgs.filter(function (m) { return m.par !== user && m.lus.indexOf(user) < 0; }).length; }
+      function nonLus(st, user) { var n = 0; st.threads.forEach(function (t) { if (t.visible || D0.utilisateurs[user].cote === 'cabinet') n += nonLusFil(t, user); }); return n; }
+      function lire(st, tid, user) { st.threads.forEach(function (t) { if (t.id === tid) t.msgs.forEach(function (m) { if (m.lus.indexOf(user) < 0) m.lus.push(user); }); }); }
+      /* ce que recevra le dirigeant : jamais un fil interne, jamais une écriture (FE-168 s’y accroche) */
+      function contexteDirigeant(st) {
+        return {
+          dossier: D0.dossier.nom, cabinet: D0.cabinet, a2f: exigeA2f(st, { role: 'CLIENT_DIRIGEANT' }),
+          demandes: st.demandes.filter(function (d) { return !d.close; }).map(function (d) { return { id: d.id, titre: d.titre, motif: d.motif, echeance: d.echeance, etat: etat(d), lignes: d.lignes.map(function (l) { return { id: l.id, lib: l.lib, recue: !!l.recue }; }) }; }),
+          fils: st.threads.filter(function (t) { return t.visible; }).map(function (t) { return { id: t.id, objet: t.objet, msgs: t.msgs.map(function (m) { return { par: m.par, le: m.le, texte: m.texte }; }) }; })
+        };
+      }
+      function histoComplet(st) {
+        var h = [], k = 0;
+        st.acces.forEach(function (a) {
+          h.push({ le: a.envoyeLe, t: 'Invitation de ' + nom(a.perso) + ' envoyée par ' + (a.canal === 'sms' ? 'SMS' : 'e-mail') + ' (' + nom(a.par) + ')', k: k++ });
+          if (a.activeLe) h.push({ le: a.activeLe, t: nom(a.perso) + ' a activé son compte', k: k++ });
+          if (a.revoqueLe) h.push({ le: a.revoqueLe, t: 'Accès de ' + nom(a.perso) + ' retiré', k: k++ });
+        });
+        st.demandes.forEach(function (d) {
+          h.push({ le: d.envoyeLe, t: 'Demande « ' + d.titre + ' » envoyée (' + pl(d.lignes.length, 'pièce', 'pièces') + ', avant le ' + jm(d.echeance) + ')', k: k++ });
+          d.lignes.forEach(function (l) { if (l.recue) h.push({ le: l.recue.le, t: l.recue.fichier + ' reçu et rattaché à « ' + l.lib + ' »', k: k++ }); });
+          d.relances.forEach(function (r) { h.push({ le: r.le, t: 'Relance ' + (r.sens === 'manuelle' ? 'faite à la main' : (r.sens === 'avant' ? 'avant l’échéance' : 'après l’échéance')) + ' : ' + d.titre, k: k++ }); });
+          if (d.close) h.push({ le: d.close.le, t: 'Demande « ' + d.titre + ' » close : ' + d.close.motif, k: k++ });
+        });
+        h.sort(function (a, b) { return a.le < b.le ? 1 : (a.le > b.le ? -1 : b.k - a.k); });
+        return h;
+      }
+
+      /* ═════ Les petites pièces d’écran ═════ */
+      function droit() { return !U.sansDroit; }
+      function pillEtat(e) { return '<span class="avc-pill ' + ({ ouverte: 'info', partielle: 'warn', satisfaite: 'ok', close: 'mute' }[e]) + '">' + LIB_ETAT[e] + '</span>'; }
+      function bouton(act, id, txt, cls, off, extra) { return '<button class="btn ' + (cls || 'btn-ghost') + ' btn-sm" type="button" data-avc-act="' + act + '"' + (id != null ? ' data-id="' + esc(id) + '"' : '') + (off ? ' disabled' : '') + (extra || '') + '>' + txt + '</button>'; }
+      function phraseDroit() { return '<p class="avc-note">Vous pouvez lire, mais pas agir : demandez à un associé d’ouvrir ce droit sur ce dossier.</p>'; }
+      function lignesBrouillon() { return proposer(S).lignes.filter(function (s) { return !U.bro || U.bro.sel[s.id] !== false; }); }
+
+      function htmlFil(t) {
+        var h = '<div class="avc-fil" data-avc-fil="' + t.id + '"><div class="avc-fil-h"><b>' + esc(objetLib(S, t.objet)) + '</b><span class="avc-pill ' + (t.visible ? 'info' : 'mute') + '">' + (t.visible ? 'Visible du dirigeant' : 'Interne au cabinet') + '</span></div>', me = moi(), nv = U.nouveaux || {};
+        t.msgs.forEach(function (m) {
+          h += '<div class="avc-msg' + (m.par === 'komlan' ? ' client' : '') + (nv[m.id] ? ' new' : '') + '"><div class="avc-msg-h"><b>' + esc(nom(m.par)) + '</b><small>' + jj(m.le) + ' à ' + hhmm(m.le) + '</small>' + (nv[m.id] ? '<span class="avc-pill warn">Nouveau</span>' : '') + '</div><p>' + esc(m.texte).replace(/@([A-Za-zÀ-ÿ]+)/g, '<mark>@$1</mark>') + '</p></div>';
+        });
+        if (!t.msgs.length) h += '<p class="avc-note">Aucun commentaire pour l’instant.</p>';
+        if (droit()) {
+          h += '<div class="avc-compo"><textarea rows="2" data-avc-texte="' + t.id + '" placeholder="Écrivez ici, @ pour mentionner quelqu’un">' + esc(U.texte || '') + '</textarea><div class="avc-acts">';
+          Object.keys(D0.utilisateurs).forEach(function (id) { if (id !== me && (t.visible || id !== 'komlan')) h += bouton('mention', id, '@' + prenomU(id), 'btn-ghost', false, ' data-fil="' + t.id + '"'); });
+          h += bouton('commenter', t.id, 'Envoyer', 'btn-primary') + '</div><small class="avc-note">Un commentaire ne change ni la demande, ni la pièce, ni l’écriture.</small></div>';
+        } else h += phraseDroit();
+        return h + '</div>';
+      }
+      function htmlLigne(d, l) {
+        var s = source(l.src), t = filDe(S, 'ligne', l.id), n = t ? t.msgs.length : 0, nl = t ? nonLusFil(t, moi()) : 0, h, att = ligneAttendue(l) && enCours(d);
+        h = '<li class="avc-li' + (l.recue ? ' fait' : '') + '" data-avc-ligne="' + l.id + '"><span class="avc-li-ic' + (l.recue ? ' ok' : '') + '">' + (l.recue ? IC.ok : IC.clock) + '</span><div class="avc-tx"><b>' + esc(l.lib) + '</b><small>' +
+          (l.recue ? 'Reçue le ' + jm(l.recue.le) + ' · ' + esc(l.recue.fichier) + ' · envoyée par ' + esc(prenom(l.recue.par)) : (d.close ? 'Pas reçue, demande close' : 'Attendue avant le ' + jm(d.echeance))) + '</small></div><span class="avc-li-a">';
+        if (att && S.tray.length && droit()) h += bouton('rattacher', l.id, 'Y mettre ' + esc(S.tray[0].fichier), 'btn-primary');
+        h += bouton('fil', 'ligne|' + l.id, IC.msg + (n ? ' ' + n : ' Commenter') + (nl ? '<span class="avc-dot" title="À lire"></span>' : '')) + '</span>';
+        if (U.fil === 'ligne|' + l.id) h += '<div class="avc-li-fil">' + htmlFil(creerFilLecture('ligne', l.id)) + '</div>';
+        return h + '</li>';
+      }
+      function ligneAttendue(l) { return !l.recue; }
+      function creerFilLecture(type, ref) { return filDe(S, type, ref) || { id: 'nouveau|' + type + '|' + ref, objet: { type: type, ref: ref }, visible: type !== 'ecriture', msgs: [] }; }
+      function htmlDemande(d) {
+        var e = etat(d), r = recues(d), n = d.lignes.length, h, t = filDe(S, 'demande', d.id), nl = t ? nonLusFil(t, moi()) : 0, ouvert = U.clore === d.id;
+        h = '<article class="avc-card" data-avc-demande="' + d.id + '" data-etat="' + e + '"><div class="avc-card-h"><div><h4>' + esc(d.titre) + '</h4><p class="avc-sub">Envoyée le ' + jm(d.envoyeLe) + ' par ' + esc(prenom(d.par)) + ' à ' + esc(nom(d.a)) + ' · échéance le ' + jm(d.echeance) + '</p></div>' + pillEtat(e) + '</div>';
+        h += '<p class="avc-etat"><b>' + esc(phrase(S, d)) + '</b></p><div class="avc-bar" role="img" aria-label="' + r + ' sur ' + n + '"><i style="width:' + Math.round(100 * r / n) + '%"></i></div>';
+        h += '<ul class="avc-lignes">' + d.lignes.map(function (l) { return htmlLigne(d, l); }).join('') + '</ul>';
+        h += '<div class="avc-acts">' + (enCours(d) ? bouton('relancer', d.id, 'Relancer maintenant', 'btn-ghost', !droit()) + bouton('clore-ouvre', d.id, 'Clore la demande', 'btn-ghost', !droit()) : '') + bouton('fil', 'demande|' + d.id, IC.msg + ' ' + (t && t.msgs.length ? pl(t.msgs.length, 'commentaire', 'commentaires') : 'Commenter la demande') + (nl ? '<span class="avc-dot" title="À lire"></span>' : '')) + '</div>';
+        if (U.fil === 'demande|' + d.id) h += '<div class="avc-li-fil">' + htmlFil(creerFilLecture('demande', d.id)) + '</div>';
+        if (ouvert) {
+          h += '<div class="avc-form"><b>Pourquoi clore cette demande ?</b><select data-avc-motif>' + '<option value="">Choisir…</option>' + D0.motifsClose.map(function (m, i) { return '<option value="' + i + '"' + (String(U.motif) === String(i) ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') + '</select>';
+          if (+U.motif === D0.motifsClose.length - 1) h += '<input type="text" data-avc-motif-texte value="' + esc(U.motifTexte || '') + '" placeholder="Quelques mots">';
+          h += '<div class="avc-acts">' + bouton('clore', d.id, 'Clore, sans relance', 'btn-primary') + bouton('clore-annule', null, 'Annuler') + '</div></div>';
+        }
+        return h + '</article>';
+      }
+
+      /* ═════ Vue « Demandes » ═════ */
+      function vueDemandes() {
+        var h = '', prop = proposer(S), att = [], hero, cible;
+        S.demandes.forEach(function (d) { if (enCours(d)) d.lignes.forEach(function (l) { if (!l.recue) att.push({ d: d, l: l }); }); });
+        if (S.tray.length) {
+          cible = att.filter(function (x) { return x.l.id === U.cible; })[0] || att[0];
+          hero = '<section class="avc-hero" data-avc-hero="recu"><div><b>' + esc(prenom(S.tray[0].par)) + ' a envoyé « ' + esc(S.tray[0].fichier) + ' »</b><span class="sub">' + (cible ? 'Il va sur : ' + esc(cible.l.lib) + '.' : 'Aucune ligne n’attend de pièce : rangez-la plus tard.') + '</span>' +
+            (att.length > 1 ? '<select data-avc-cible aria-label="Où ranger cette pièce">' + att.map(function (x) { return '<option value="' + x.l.id + '"' + (cible && cible.l.id === x.l.id ? ' selected' : '') + '>' + esc(x.l.lib) + '</option>'; }).join('') + '</select>' : '') + '</div><div class="avc-acts">' +
+            (cible ? bouton('rattacher-hero', cible.l.id, IC.clip + ' Ranger cette pièce', 'btn-primary', !droit()) : '') + '</div></section>';
+        } else if (prop.lignes.length) {
+          var sel = lignesBrouillon(), ech = U.bro && U.bro.ech ? U.bro.ech : prop.echeance, tot = prop.lignes.reduce(function (a, s) { return a + (s.type === 'depense' ? s.montant : 0); }, 0), nd = prop.lignes.filter(function (s) { return s.type === 'depense'; }).length;
+          hero = '<section class="avc-hero" data-avc-hero="demander"><div><b>' + pl(prop.lignes.length, 'pièce manque', 'pièces manquent') + ' chez ' + esc(D0.dossier.nom) + '</b><span class="sub">' +
+            (nd ? pl(nd, 'dépense payée en espèces', 'dépenses payées en espèces') + ' sans reçu (' + tot.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' F)' + (prop.lignes.length > nd ? ', et ' + pl(prop.lignes.length - nd, 'autre pièce', 'autres pièces') : '') : 'Le cabinet les connaît déjà.') + '. La liste est prête, avec une échéance au ' + jm(ech) + ', pour ' + esc(nom('komlan')) + ' (' + (S.regle.canal === 'sms' ? 'SMS' : 'e-mail') + ').</span></div><div class="avc-acts">' +
+            bouton('demander', null, IC.send + ' Demander les pièces qui manquent' + (U.bro && sel.length !== prop.lignes.length ? ' (' + sel.length + ')' : ''), 'btn-primary', !droit() || !sel.length) + bouton('liste', null, U.bro ? 'Fermer la liste' : 'Changer la liste ou la date') + '</div></section>';
+          if (!droit()) hero += phraseDroit();
+          hero += '<ul class="avc-lignes prev" data-avc-prev>' + prop.lignes.map(function (s) {
+            var on = !U.bro || U.bro.sel[s.id] !== false;
+            return '<li class="avc-li"><span class="avc-li-ic">' + IC.clock + '</span><div class="avc-tx"><b>' + esc(s.lib) + '</b><small>Vient de ' + esc(s.motif) + ' (' + s.de + ')</small></div>' + (U.bro ? '<label class="avc-chk"><input type="checkbox" data-avc-sel="' + s.id + '"' + (on ? ' checked' : '') + '> Demander</label>' : '') + '</li>';
+          }).join('') + '</ul>';
+          if (U.bro) hero += '<label class="avc-champ">Échéance<input type="date" data-avc-ech value="' + esc(ech) + '" min="' + S.auj + '"></label>';
+          if (U.bro && U.bro.erreur) hero += '<p class="avc-msg-bad">' + IC.warn + ' ' + esc(U.bro.erreur) + '</p>';
+        } else {
+          hero = '<section class="avc-hero ok" data-avc-hero="rien"><div><b>Rien d’autre ne manque</b><span class="sub">Toutes les pièces connues du cabinet sont demandées ou reçues. Prochaine étape : voir quand les relances partent.</span></div><div class="avc-acts">' + bouton('vue', 'relances', 'Voir les relances', 'btn-primary') + '</div></section>';
+        }
+        h += hero;
+        var cours = S.demandes.filter(enCours), fin = S.demandes.filter(function (d) { return !enCours(d); });
+        if (!S.demandes.length) h += '<p class="avc-vide">Aucune demande pour l’instant : elles apparaîtront ici avec leur avancement.</p>';
+        h += cours.map(htmlDemande).join('');
+        if (fin.length) h += '<details class="avc-fin" data-avc-det="fin"' + (U.ouv.fin ? ' open' : '') + '><summary>' + pl(fin.length, 'demande terminée', 'demandes terminées') + '</summary>' + fin.map(htmlDemande).join('') + '</details>';
+        return h;
+      }
+
+      /* ═════ Vue « Accès » ═════ */
+      function libAcces(a) {
+        var s = statutAcces(S, a), p = perso(a.perso), via = a.canal === 'sms' ? 'SMS au ' + a.contact : 'e-mail à ' + a.contact;
+        if (s === 'active') return 'Accès actif depuis le ' + jm(a.activeLe) + (a.role === 'CLIENT_DIRIGEANT' || exigeA2f(S, a) ? (a.a2f ? ' · double authentification activée' : (exigeA2f(S, a) ? ' · devra activer sa double authentification à sa prochaine connexion' : '')) : '');
+        if (s === 'invitee') { var j = Math.round((Date.parse(a.expireLe) - Date.parse(S.auj)) / 86400000); return 'Invitation envoyée le ' + jm(a.envoyeLe) + ' (' + via + ') · expire ' + (j <= 0 ? 'aujourd’hui' : (j === 1 ? 'demain' : 'dans ' + j + ' jours, le ' + jm(a.expireLe))); }
+        if (s === 'expiree') return 'L’invitation du ' + jm(a.envoyeLe) + ' a expiré le ' + jm(a.expireLe) + ' : renvoyez-la.';
+        return 'Accès retiré le ' + jm(a.revoqueLe) + (p && p.sortie ? ' (a quitté l’entreprise le ' + jm(p.sortie) + ')' : '');
+      }
+      function vueAcces() {
+        var h = '', pr = D0.personnes.filter(function (p) { return p.id !== 'komlan'; }), invitables = pr.filter(function (p) { return !accesDe(S, p.id) && !(p.sortie && p.sortie <= S.auj); }), proches = S.acces.filter(function (a) { var s = statutAcces(S, a); return s === 'expiree' || (s === 'invitee' && Date.parse(a.expireLe) - Date.parse(S.auj) <= 3 * 86400000); }), dir = accesDe(S, 'komlan'), hero;
+        if (!dir || statutAcces(S, dir) === 'revoquee' || statutAcces(S, dir) === 'expiree') {
+          hero = '<section class="avc-hero" data-avc-hero="dirigeant"><div><b>Invitez ' + esc(nom('komlan')) + ', le dirigeant</b><span class="sub">Sans lui, aucune demande ne peut partir. Un e-mail à ' + esc(perso('komlan').email) + ', un lien valable ' + D0.validiteInvitation + ' jours.</span></div><div class="avc-acts">' + bouton('inviter', 'komlan|email', IC.send + ' Inviter ' + esc(prenom('komlan')) + ' par e-mail', 'btn-primary', !droit()) + '</div></section>';
+        } else if (proches.length) {
+          var q = proches[0], pq = perso(q.perso);
+          hero = '<section class="avc-hero" data-avc-hero="renvoyer"><div><b>Renvoyez l’invitation à ' + esc(pq.nom) + '</b><span class="sub">' + esc(libAcces(q)) + '</span></div><div class="avc-acts">' + bouton('renvoyer', q.perso, IC.send + ' Renvoyer l’invitation', 'btn-primary', !droit()) + '</div></section>';
+        } else if (invitables.length) {
+          hero = '<section class="avc-hero" data-avc-hero="salaries"><div><b>' + pl(invitables.length, 'salarié n’a pas encore d’accès', 'salariés n’ont pas encore d’accès') + '</b><span class="sub">Un SMS au numéro connu de la paie suffit : ' + invitables.map(function (p) { return esc(p.prenom); }).join(', ') + '.</span></div><div class="avc-acts">' + bouton('inviter-tous', null, IC.send + ' Les inviter tous par SMS', 'btn-primary', !droit()) + '</div></section>';
+        } else hero = '<section class="avc-hero ok" data-avc-hero="rien"><div><b>Tout le monde a son accès</b><span class="sub">Rien à envoyer. Prochaine étape : demander les pièces qui manquent.</span></div><div class="avc-acts">' + bouton('vue', 'demandes', 'Voir les demandes', 'btn-primary') + '</div></section>';
+        if (!droit()) hero += phraseDroit();
+        h += hero;
+        h += '<section class="avc-card" data-avc-a2f><div class="avc-card-h"><div><h4>Double authentification de l’entreprise</h4><p class="avc-sub">Même principe que pour votre cabinet (Utilisateurs du cabinet › Double authentification).</p></div></div><div class="avc-seg" role="radiogroup" aria-label="Qui doit l’activer">' +
+          [['dirigeant', 'Le dirigeant (proposé)'], ['tous', 'Le dirigeant et les salariés'], ['aucune', 'Facultative']].map(function (o) { return '<button type="button" role="radio" aria-checked="' + (S.a2f === o[0]) + '" data-avc-act="a2f" data-id="' + o[0] + '"' + (admin() && droit() ? '' : ' disabled') + '>' + o[1] + '</button>'; }).join('') + '</div>' + (admin() ? '' : '<p class="avc-note">Seul un associé change cette règle.</p>') + '</section>';
+        h += '<section class="avc-card"><div class="avc-card-h"><div><h4>Qui a accès à ' + esc(D0.dossier.nom) + '</h4><p class="avc-sub">Le dirigeant voit tout son dossier ; chaque salarié ne voit que ce qui le concerne.</p></div></div><ul class="avc-gens">';
+        D0.personnes.forEach(function (p) {
+          var a = accesDe(S, p.id), s = a ? statutAcces(S, a) : null, pill, btns = '', sortie = p.sortie && p.sortie <= S.auj, role = p.id === 'komlan' ? 'Dirigeant' : 'Salarié';
+          if (sortie && (!a || s !== 'active') && !(a && s === 'invitee')) pill = '<span class="avc-pill mute">' + (s === 'revoquee' ? 'Accès retiré' : 'A quitté l’entreprise') + '</span>';
+          else pill = { active: '<span class="avc-pill ok">Accès actif</span>', invitee: '<span class="avc-pill warn">Invitation en attente</span>', expiree: '<span class="avc-pill bad">Invitation expirée</span>', revoquee: '<span class="avc-pill mute">Accès retiré</span>' }[s] || '<span class="avc-pill mute">Pas invité</span>';
+          if (!ceQuiBloque(S, p.id) || s === 'expiree') btns += bouton('inviter', p.id + '|' + (p.id === 'komlan' ? 'email' : 'sms'), 'Inviter par ' + (p.id === 'komlan' ? 'e-mail' : 'SMS'), 'btn-ghost', !droit() || !!sortie);
+          if (s === 'invitee' || s === 'expiree') btns += bouton('renvoyer', p.id, 'Renvoyer', 'btn-ghost', !droit());
+          if (s === 'active' || s === 'invitee') btns += bouton('revoquer-ouvre', p.id, 'Retirer l’accès', 'btn-ghost', !droit() || !admin());
+          h += '<li class="avc-gen" data-avc-perso="' + p.id + '"><span class="avc-li-ic">' + IC.user + '</span><div class="avc-tx"><b>' + esc(p.nom) + ' <small>' + role + (p.poste ? ' · ' + esc(p.poste) : '') + '</small></b><small>' + (a ? esc(libAcces(a)) : (sortie ? 'A quitté l’entreprise le ' + jm(p.sortie) : 'Pas encore invité' + (p.tel ? ' · SMS possible au ' + esc(p.tel) : ''))) + '</small></div>' + pill + '<span class="avc-acts">' + btns + '</span>';
+          if (U.retire === p.id) h += '<div class="avc-form full"><b>Retirer l’accès de ' + esc(p.nom) + ' ?</b><span>Ses connexions en cours seront fermées tout de suite. Ce qu’il a déjà déposé reste au dossier.</span><div class="avc-acts">' + bouton('revoquer', p.id, 'Oui, retirer l’accès', 'btn-primary') + bouton('revoquer-annule', null, 'Non, garder') + '</div></div>';
+          h += '</li>';
+        });
+        h += '</ul>' + (!admin() ? '<p class="avc-note">Seul un associé retire un accès.</p>' : '') + '</section>';
+        h += '<details class="avc-det" data-avc-det="msg"' + (U.ouv.msg ? ' open' : '') + '><summary>Voir le message que reçoit la personne invitée</summary><div class="avc-sms"><b>SMS · e-mail</b><p>« ' + esc(D0.cabinet) + ' vous invite à rejoindre l’espace d’' + esc(D0.dossier.nom) + ' sur Prospera. Ouvrez ce lien pour choisir votre mot de passe : prospera.example/invitation/••••••••. Le lien est valable ' + D0.validiteInvitation + ' jours. »</p><small>Le lien ne sert qu’une fois ; le cabinet n’en garde que l’empreinte (SHA-256) : même lui ne peut pas le relire.</small></div></details>';
+        return h;
+      }
+
+      /* ═════ Vue « Relances » ═════ */
+      function sel(cle, vals, fmt) { return '<select data-avc-regle="' + cle + '"' + (admin() && droit() ? '' : ' disabled') + '>' + vals.map(function (v) { return '<option value="' + v + '"' + (+S.regle[cle] === v ? ' selected' : '') + '>' + fmt(v) + '</option>'; }).join('') + '</select>'; }
+      function vueRelances() {
+        var h = '', r = S.regle;
+        h += '<section class="avc-card" data-avc-regle><div class="avc-card-h"><div><h4>Quand le cabinet relance</h4><p class="avc-sub">Une relance ' + (r.avantJours ? r.avantJours + ' jour' + (r.avantJours > 1 ? 's' : '') + ' avant l’échéance, puis ' : 'le jour même, puis ') + r.apresJours + ' jour' + (r.apresJours > 1 ? 's' : '') + ' après, puis tous les ' + r.pasJours + ' jours, ' + r.maxApres + ' au plus après l’échéance. Elle s’arrête dès que la demande est satisfaite ou close.</p></div></div><div class="avc-regle">' +
+          '<label>Avant l’échéance' + sel('avantJours', [0, 1, 2, 3, 5], function (v) { return v ? v + ' jour' + (v > 1 ? 's' : '') + ' avant' : 'pas de relance avant'; }) + '</label>' +
+          '<label>Première après' + sel('apresJours', [1, 2, 3, 5], function (v) { return v + ' jour' + (v > 1 ? 's' : '') + ' après'; }) + '</label>' +
+          '<label>Ensuite' + sel('pasJours', [3, 7, 14], function (v) { return 'tous les ' + v + ' jours'; }) + '</label>' +
+          '<label>Au plus' + sel('maxApres', [1, 2, 3, 5], function (v) { return v + ' après l’échéance'; }) + '</label>' +
+          '<label>Par<select data-avc-regle="canal"' + (admin() && droit() ? '' : ' disabled') + '><option value="email"' + (r.canal === 'email' ? ' selected' : '') + '>E-mail</option><option value="sms"' + (r.canal === 'sms' ? ' selected' : '') + '>SMS</option></select></label></div>' + (admin() ? '' : '<p class="avc-note">Seul un associé règle les relances du cabinet.</p>') + '</section>';
+        var suivi = S.demandes.filter(enCours);
+        if (!suivi.length) h += '<p class="avc-vide">Aucune demande en cours : rien à relancer.</p>';
+        suivi.forEach(function (d) {
+          h += '<article class="avc-card" data-avc-rel="' + d.id + '"><div class="avc-card-h"><div><h4>' + esc(d.titre) + '</h4><p class="avc-sub">' + esc(phrase(S, d)) + '</p></div>' + bouton('relancer', d.id, 'Relancer maintenant', 'btn-ghost', !droit()) + '</div><ul class="avc-cal">';
+          var cal = calendrier(d, S.regle), nx = prochaine(S, d);
+          cal.forEach(function (c) { var f = faite(d, c.le), ps = nx && nx.le === c.le; h += '<li class="' + (f ? 'fait' : (ps ? 'next' : '')) + '"><span>' + jj(c.le) + '</span> ' + (c.sens === 'avant' ? 'Avant l’échéance' : 'Après l’échéance') + ' · ' + (f ? 'faite' : (ps ? 'prochaine' : 'prévue')) + '</li>'; });
+          d.relances.filter(function (x) { return x.sens === 'manuelle'; }).forEach(function (x) { h += '<li class="fait"><span>' + jj(x.le) + '</span> Faite à la main · faite</li>'; });
+          h += '</ul></article>';
+        });
+        S.demandes.filter(function (d) { return !enCours(d); }).forEach(function (d) { h += '<p class="avc-note" data-avc-stop="' + d.id + '">« ' + esc(d.titre) + ' » : ' + (etat(d) === 'close' ? 'close' : 'satisfaite') + ', les relances sont arrêtées.</p>'; });
+        return h;
+      }
+
+      /* ═════ Vue « Commentaires » ═════ */
+      function vueCommentaires() {
+        var h = '', me = moi(), opts = [];
+        S.demandes.forEach(function (d) { opts.push(['demande|' + d.id, 'Demande : ' + d.titre]); d.lignes.forEach(function (l) { opts.push(['ligne|' + l.id, 'Pièce : ' + l.lib]); }); });
+        D0.ecritures.forEach(function (e) { opts.push(['ecriture|' + e.id, 'Écriture ' + e.id + ' · ' + e.lib]); });
+        h += '<section class="avc-card"><div class="avc-card-h"><div><h4>Les commentaires</h4><p class="avc-sub">Un fil par pièce, par demande ou par écriture. Ceux d’une écriture restent entre vous : le dirigeant ne les voit pas.</p></div></div>';
+        h += '<label class="avc-champ">Commenter…<select data-avc-nouveau' + (droit() ? '' : ' disabled') + '><option value="">Choisir une pièce, une demande ou une écriture</option>' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('') + '</select></label></section>';
+        if (!S.threads.length) h += '<p class="avc-vide">Aucun commentaire pour l’instant.</p>';
+        S.threads.slice().sort(function (a, b) { return nonLusFil(b, me) - nonLusFil(a, me); }).forEach(function (t) {
+          var k = t.objet.type + '|' + t.objet.ref, nl = (t.visible || D0.utilisateurs[me].cote === 'cabinet') ? nonLusFil(t, me) : 0, last = t.msgs[t.msgs.length - 1];
+          h += '<article class="avc-card" data-avc-th="' + t.id + '"><div class="avc-card-h"><div><h4>' + esc(objetLib(S, t.objet)) + '</h4><p class="avc-sub">' + (last ? esc(prenom(last.par)) + ' : « ' + esc(last.texte.length > 90 ? last.texte.slice(0, 90) + '…' : last.texte) + ' »' : 'Aucun commentaire') + '</p></div><span class="avc-acts"><span class="avc-pill ' + (t.visible ? 'info' : 'mute') + '">' + (t.visible ? 'Visible du dirigeant' : 'Interne au cabinet') + '</span>' + (nl ? '<span class="avc-pill warn">' + pl(nl, 'non lu', 'non lus') + '</span>' : '<span class="avc-pill ok">Tout est lu</span>') + '</span></div>' +
+            '<div class="avc-acts">' + bouton('fil', k, IC.msg + (U.fil === k ? ' Fermer le fil' : ' Ouvrir le fil')) + '</div>' + (U.fil === k ? '<div class="avc-li-fil">' + htmlFil(t) + '</div>' : '') + '</article>';
+        });
+        return h;
+      }
+
+      /* ═════ L’écran ═════ */
+      function resume() {
+        var sal = S.acces.filter(function (a) { return a.role === 'CLIENT_SALARIE' && statutAcces(S, a) === 'active'; }).length, dir = dirigeantActif(S), nd = S.demandes.filter(enCours).length, nl = nonLus(S, moi());
+        return (dir ? esc(nom('komlan')) + ' (dirigeant)' + (sal ? ' et ' + pl(sal, 'salarié', 'salariés') + ' ont' : ' a') + ' accès' : 'Personne n’a encore accès') + ' · ' + (nd ? pl(nd, 'demande en cours', 'demandes en cours') : 'aucune demande en cours') + (nl ? ' · ' + pl(nl, 'commentaire à lire', 'commentaires à lire') : '');
+      }
+      function rend() {
+        var h, vues, badge, n;
+        if (!S || !U) return;
+        n = S.ouvert ? S.tray.length + nonLus(S, moi()) : 0;
+        badge = document.querySelector('[data-avc-badge]'); if (badge) { badge.textContent = n ? String(n) : ''; badge.hidden = !n; }
+        if (!S.ouvert) { root.innerHTML = '<section class="avc-card ferme" data-avc-ferme><h4>Travailler avec le client n’est pas encore ouvert pour votre cabinet</h4><p class="avc-sub">Inviter le dirigeant, demander des pièces et suivre les réponses arriveront avec ce module. Rien d’autre n’est touché.</p><span class="avc-pill mute">Bientôt</span></section>'; return; }
+        var nbDem = S.demandes.filter(enCours).length, nbAcc = S.acces.filter(function (a) { return statutAcces(S, a) === 'active'; }).length, nl = nonLus(S, moi());
+        vues = [['demandes', 'Demandes', nbDem], ['acces', 'Accès', nbAcc], ['relances', 'Relances', 0], ['comm', 'Commentaires', nl]];
+        h = '<div class="avc-head"><div><h3>Avec le client</h3><p>' + resume() + '</p></div><div class="avc-acts">' + bouton('slot', null, U.slot ? 'Fermer l’aperçu' : 'Voir ce que reçoit le dirigeant') + '</div></div>';
+        if (U.slot) h += '<div class="avc-slot" data-fe168-slot><div class="avc-phone"><b>Ici viendra l’espace du dirigeant sur son téléphone</b><small>Emplacement réservé à FE-168. Il lira ce que le cabinet vient de poser : ' + (function () { var c = contexteDirigeant(S), nb = 0; c.demandes.forEach(function (d) { d.lignes.forEach(function (l) { if (!l.recue) nb++; }); }); return pl(nb, 'pièce attendue', 'pièces attendues') + ', ' + pl(c.fils.length, 'fil de commentaires visible', 'fils de commentaires visibles') + (c.a2f ? ', double authentification à activer' : ''); })() + '.</small></div></div>';
+        h += '<div class="avc-vues" role="tablist">' + vues.map(function (v) { return '<button type="button" class="avc-chip" role="tab" aria-selected="' + (U.vue === v[0]) + '" data-avc-vue="' + v[0] + '">' + v[1] + (v[2] ? ' <span class="avc-n">' + v[2] + '</span>' : '') + '</button>'; }).join('') + '</div>';
+        if (U.msg) h += '<p class="avc-msg-' + (U.msgKo ? 'bad' : 'ok') + '" data-avc-msg>' + (U.msgKo ? IC.warn : IC.ok) + ' ' + esc(U.msg) + '</p>';
+        h += U.vue === 'acces' ? vueAcces() : (U.vue === 'relances' ? vueRelances() : (U.vue === 'comm' ? vueCommentaires() : vueDemandes()));
+        var hi = histoComplet(S);
+        h += '<details class="avc-det" data-avc-det="histo"' + (U.ouv.histo ? ' open' : '') + '><summary>Historique (' + hi.length + ')</summary><ul class="avc-histo">' + hi.map(function (x) { return '<li><span>' + jj(x.le) + '</span> ' + esc(x.t) + '</li>'; }).join('') + '</ul></details>';
+        root.innerHTML = h;
+      }
+      function dit(r, ok) { U.msg = r.msg || null; U.msgKo = !r.ok; if (ok === false) U.msgKo = true; }
+      function agir(a, id) {
+        var r, p, par = moi();
+        if (a === 'vue') { U.vue = id; U.msg = null; return; }
+        if (a === 'slot') { U.slot = !U.slot; return; }
+        if (a === 'liste') { U.bro = U.bro ? null : { sel: {}, ech: null, erreur: null }; return; }
+        if (a === 'demander') {
+          if (!droit()) return;
+          var ids = lignesBrouillon().map(function (s) { return s.id; });
+          r = envoyer(S, par, ids, U.bro && U.bro.ech ? U.bro.ech : proposer(S).echeance);
+          if (!r.ok && U.bro) { U.bro.erreur = r.msg; return; }
+          dit(r); if (r.ok) { U.bro = null; notify('success', 'Demande envoyée', r.msg); } return;
+        }
+        if (a === 'rattacher' || a === 'rattacher-hero') {
+          if (!droit() || !S.tray.length) return;
+          var lid = id;
+          r = rattacher(S, lid, S.tray[0].id, par); dit(r); if (r.ok) { U.cible = null; notify('success', 'Pièce rangée', r.msg); } return;
+        }
+        if (a === 'relancer') { if (!droit()) return; r = relancerMaintenant(S, id, par); dit(r); if (r.ok) notify('success', 'Relance envoyée', r.msg); return; }
+        if (a === 'clore-ouvre') { U.clore = id; U.motif = ''; U.motifTexte = ''; return; }
+        if (a === 'clore-annule') { U.clore = null; return; }
+        if (a === 'clore') { if (!droit()) return; r = clore(S, id, U.motif, U.motifTexte, par); dit(r); if (r.ok) { U.clore = null; notify('success', 'Demande close', r.msg); } return; }
+        if (a === 'inviter') { if (!droit()) return; p = id.split('|'); r = inviter(S, p[0], p[1], null, par); dit(r); if (r.ok) notify('success', 'Invitation envoyée', r.msg); return; }
+        if (a === 'inviter-tous') {
+          if (!droit()) return; var ok = [], ko = [];
+          D0.personnes.forEach(function (x) { if (x.id !== 'komlan' && !accesDe(S, x.id) && !(x.sortie && x.sortie <= S.auj)) { var z = inviter(S, x.id, 'sms', null, par); (z.ok ? ok : ko).push(x.prenom); } });
+          U.msg = ok.length ? pl(ok.length, 'invitation envoyée', 'invitations envoyées') + ' par SMS (' + ok.join(', ') + ').' : 'Personne à inviter.'; U.msgKo = !ok.length; if (ok.length) notify('success', 'Invitations envoyées', U.msg); return;
+        }
+        if (a === 'renvoyer') { if (!droit()) return; r = renvoyer(S, id, par); dit(r); if (r.ok) notify('success', 'Invitation renvoyée', r.msg); return; }
+        if (a === 'revoquer-ouvre') { U.retire = id; return; }
+        if (a === 'revoquer-annule') { U.retire = null; return; }
+        if (a === 'revoquer') { if (!droit()) return; r = revoquer(S, id, par); dit(r); U.retire = null; if (r.ok) notify('success', 'Accès retiré', r.msg); return; }
+        if (a === 'a2f') { if (!droit()) return; r = regleA2f(S, id, par); dit(r); return; }
+        if (a === 'fil') {
+          if (U.fil === id) { U.fil = null; return; }
+          p = id.split('|'); var t = filDe(S, p[0], p[1]); U.nouveaux = {};
+          if (t) { t.msgs.forEach(function (m) { if (m.par !== par && m.lus.indexOf(par) < 0) U.nouveaux[m.id] = 1; }); lire(S, t.id, par); }
+          U.fil = id; U.texte = ''; return;
+        }
+        if (a === 'mention') { U.texte = (U.texte || '') + (U.texte && !/\s$/.test(U.texte) ? ' ' : '') + '@' + prenomU(id) + ' '; return; }
+        if (a === 'commenter') {
+          if (!droit()) return; p = (U.fil || '').split('|'); var th = creerFil(S, p[0], p[1]);
+          r = commenter(S, th.id, par, U.texte, Date.now());
+          if (!r.ok) { dit(r); if (S.threads[S.threads.length - 1] === th && !th.msgs.length) S.threads.pop(); return; }
+          lire(S, th.id, par); U.texte = ''; dit(r); return;
+        }
+      }
+      root.addEventListener('click', function (ev) {
+        var v = ev.target.closest('[data-avc-vue]'), b = ev.target.closest('[data-avc-act]');
+        if (v) { U.vue = v.dataset.avcVue; U.msg = null; return rend(); }
+        if (b && !b.disabled) {
+          if (b.dataset.avcAct !== 'mention' && b.dataset.avcAct !== 'fil' && b.dataset.avcAct !== 'liste' && b.dataset.avcAct !== 'slot') U.msg = null;
+          agir(b.dataset.avcAct, b.dataset.id); rend();
+        }
+      });
+      root.addEventListener('toggle', function (ev) { var d = ev.target; if (d.getAttribute && d.hasAttribute('data-avc-det')) U.ouv[d.getAttribute('data-avc-det')] = d.open; }, true);
+      root.addEventListener('change', function (ev) {
+        var t = ev.target; if (!t.matches) return;
+        if (t.matches('[data-avc-sel]')) { U.bro.sel[t.dataset.avcSel] = t.checked; U.bro.erreur = null; return rend(); }
+        if (t.matches('[data-avc-ech]')) { U.bro.ech = t.value; U.bro.erreur = null; return rend(); }
+        if (t.matches('[data-avc-cible]')) { U.cible = t.value; return rend(); }
+        if (t.matches('[data-avc-motif]')) { U.motif = t.value; return rend(); }
+        if (t.matches('[data-avc-regle]')) { var r = regleRelance(S, t.dataset.avcRegle, t.value, moi()); if (!r.ok) dit(r); return rend(); }
+        if (t.matches('[data-avc-nouveau]') && t.value) { var p = t.value.split('|'); U.fil = t.value; U.nouveaux = {}; creerFil(S, p[0], p[1]); U.texte = ''; return rend(); }
+      });
+      root.addEventListener('input', function (ev) {
+        var t = ev.target; if (!t.matches) return;
+        if (t.matches('[data-avc-texte]')) U.texte = t.value;
+        else if (t.matches('[data-avc-motif-texte]')) U.motifTexte = t.value;
+      });
+      var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(rend, 0); });
+      document.addEventListener('click', function (ev) { var t = ev.target.closest && ev.target.closest('.dc-card[data-dc-go="open"], .nav-item[data-page], [data-dc-tab], [data-avc-bench]'); if (t && S) setTimeout(rend, 0); });
+      function remettre() { S = etatNeuf(); U = { vue: 'demandes', sansDroit: false, msg: null, msgKo: false, bro: null, cible: null, clore: null, motif: '', motifTexte: '', retire: null, fil: null, nouveaux: {}, texte: '', ouv: {}, slot: false }; rend(); }
+
+      /* ═════ Contrôles exposés : window.__lot8d167.verifier() rend [] si tout tient ═════ */
+      function verifier() {
+        var pb = [], T0 = Date.UTC(2026, 10, 30, 12, 0, 4), st, r, d, i, x;
+        function ko(s) { pb.push(s); }
+        /* les données et leur recoupement avec les écrans voisins */
+        if (sha256('abc') !== 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad') ko('SHA-256 : vecteur « abc »');
+        if (sha256(new Array(201).join('é')) === sha256(new Array(200).join('é'))) ko('SHA-256 : deux textes longs confondus');
+        D0.acces.forEach(function (a) { if (a.emp !== sha256('JETON-DEMO-' + a.id)) ko('empreinte fausse : ' + a.id); if (a.expireLe !== plus(a.envoyeLe, D0.validiteInvitation)) ko('expiration fausse : ' + a.id); });
+        if (D0.acces.filter(function (a) { return a.role === 'CLIENT_DIRIGEANT' && a.statut === 'active'; }).length !== 1) ko('un seul dirigeant actif attendu');
+        if (D0.sources.filter(function (s) { return s.type === 'depense'; }).length !== D0.attendu.depensesEspeces) ko('les dépenses en espèces ne sont pas celles de FE-163');
+        if (D0.sources.filter(function (s) { return s.type === 'depense'; }).reduce(function (a, s) { return a + s.montant; }, 0) !== D0.attendu.sommeEspeces) ko('la somme des dépenses en espèces n’est pas 1 610 000 F');
+        try { if (window.__lot8c163 && window.__lot8c163.verifier().length) ko('FE-163 ne tient plus : la liste des pièces manquantes s’appuie dessus'); } catch (e1) { /* écran voisin absent */ }
+        /* l’état de départ : « 2 pièces reçues sur 4, relance prévue le 05/12 » */
+        st = etatNeuf(); d = demande(st, 'D1');
+        if (etat(d) !== 'partielle' || recues(d) !== D0.attendu.recuesD1 || d.lignes.length !== D0.attendu.lignesD1) ko('D1 doit être partielle, 2 reçues sur 4');
+        if (phrase(st, d) !== '2 pièces reçues sur 4, relance prévue le 05/12') ko('la phrase de D1 : ' + phrase(st, d));
+        if (prochaine(st, d).le !== D0.attendu.relanceD1) ko('la prochaine relance de D1 doit être le 05/12');
+        /* la proposition : ce que le cabinet sait déjà manquer, sans redemander ce qui l’est */
+        x = proposer(st); if (x.lignes.length !== 4 || x.lignes.some(function (s) { return s.type !== 'depense'; })) ko('la proposition de départ : les 4 reçus des dépenses en espèces');
+        if (x.echeance !== plus(st.auj, D0.delaiDemande)) ko('l’échéance proposée est la date du jour + le délai du cabinet');
+        r = envoyer(st, 'awa', x.lignes.map(function (s) { return s.id; }), x.echeance);
+        if (!r.ok || r.d.lignes.length !== 4 || etat(r.d) !== 'ouverte' || proposer(st).lignes.length !== 0) ko('un clic doit envoyer les 4 pièces et vider la proposition');
+        if (!/relance prévue le 04\/12/.test(r.msg)) ko('la demande envoyée doit dire sa relance : ' + r.msg);
+        st = etatNeuf(); r = envoyer(st, 'awa', [], plus(st.auj, 7)); if (r.ok) ko('une demande sans pièce ne part pas');
+        r = envoyer(st, 'awa', ['K-CA-02'], plus(st.auj, -1)); if (r.ok) ko('une échéance passée est refusée');
+        st.acces[0].statut = 'revoquee'; r = envoyer(st, 'awa', ['K-CA-02'], plus(st.auj, 7)); if (r.ok) ko('sans dirigeant actif, aucune demande ne part');
+        /* ouverte → partielle → satisfaite */
+        st = etatNeuf(); x = proposer(st); r = envoyer(st, 'awa', ['K-CA-02', 'K-CA-04'], plus(st.auj, 7)); d = r.d;
+        if (etat(d) !== 'ouverte') ko('une demande neuve est ouverte');
+        clientEnvoie(st); r = rattacher(st, d.id + '-l1', st.tray[st.tray.length - 1].id, 'awa'); if (!r.ok || etat(d) !== 'partielle') ko('une pièce rattachée rend la demande partielle');
+        r = rattacher(st, d.id + '-l1', 'F9', 'awa'); if (r.ok) ko('on ne rattache pas une pièce inconnue');
+        clientEnvoie(st); r = rattacher(st, d.id + '-l1', st.tray[st.tray.length - 1].id, 'awa'); if (r.ok) ko('une ligne ne reçoit qu’une pièce');
+        r = rattacher(st, d.id + '-l2', st.tray[st.tray.length - 1].id, 'awa'); if (!r.ok || etat(d) !== 'satisfaite') ko('la dernière pièce rend la demande satisfaite');
+        r = clore(st, d.id, 0, '', 'awa'); if (r.ok) ko('une demande satisfaite ne se clôture pas');
+        /* relances : avant, après, et l’arrêt dès que satisfaite ou close */
+        st = etatNeuf(); i = avancer(st, '2026-12-05'); if (i !== 1 || demande(st, 'D1').relances.length !== 1 || demande(st, 'D1').relances[0].sens !== 'avant') ko('au 05/12, une relance « avant l’échéance »');
+        i = avancer(st, '2026-12-05'); if (i !== 0) ko('une relance ne part pas deux fois');
+        i = avancer(st, '2026-12-17'); if (i !== 2 || demande(st, 'D1').relances.length !== 3) ko('au 17/12, deux relances après l’échéance (10 et 17)');
+        if (prochaine(st, demande(st, 'D1')).le !== '2026-12-24') ko('la dernière relance est le 24/12');
+        i = avancer(st, '2027-03-01'); if (demande(st, 'D1').relances.length !== 4 || prochaine(st, demande(st, 'D1')) !== null || !/plus de relance prévue/.test(phrase(st, demande(st, 'D1')))) ko('au plus trois relances après l’échéance');
+        st = etatNeuf(); d = demande(st, 'D1'); st.tray = []; d.lignes.forEach(function (l) { if (!l.recue) l.recue = { fichier: 'x.jpg', le: st.auj, par: 'komlan' }; });
+        if (etat(d) !== 'satisfaite' || avancer(st, '2026-12-31') !== 0 || d.relances.length) ko('une demande satisfaite n’est plus relancée');
+        if (relancerMaintenant(st, 'D1', 'awa').ok) ko('on ne relance pas une demande satisfaite');
+        st = etatNeuf(); r = clore(st, 'D1', '', '', 'awa'); if (r.ok) ko('clore exige un motif');
+        r = clore(st, 'D1', D0.motifsClose.length - 1, '  ', 'awa'); if (r.ok) ko('« Autre motif » exige quelques mots');
+        r = clore(st, 'D1', 1, '', 'awa'); if (!r.ok || etat(demande(st, 'D1')) !== 'close' || avancer(st, '2026-12-31') !== 0 || demande(st, 'D1').relances.length) ko('une demande close n’est plus relancée');
+        if (!/^Close le 30\/11 : /.test(phrase(st, demande(st, 'D1')))) ko('la phrase d’une demande close dit le motif');
+        st = etatNeuf(); if (regleRelance(st, 'avantJours', 2, 'kofi').ok) ko('un collaborateur ne règle pas les relances');
+        if (!regleRelance(st, 'avantJours', 1, 'awa').ok || prochaine(st, demande(st, 'D1')).le !== '2026-12-07') ko('la règle du cabinet change le calendrier');
+        if (regleRelance(st, 'maxApres', 9, 'awa').ok) ko('une valeur non proposée est refusée');
+        /* les accès */
+        st = etatNeuf(); r = inviter(st, 'K2', 'sms', null, 'awa'); if (!r.ok || r.a.role !== 'CLIENT_SALARIE' || r.a.expireLe !== plus(st.auj, 7) || r.a.emp !== sha256('JETON-DEMO-I' + st.n.i)) ko('une invitation de salarié : rôle, expiration, empreinte');
+        if (JSON.stringify(st.acces).indexOf('JETON-DEMO') >= 0) ko('le jeton ne doit pas être gardé, seulement son empreinte');
+        if (inviter(st, 'K2', 'sms', null, 'awa').ok) ko('on n’invite pas deux fois la même personne');
+        if (inviter(st, 'K4', 'sms', null, 'awa').ok) ko('on n’invite pas un salarié sorti');
+        st.acces = st.acces.filter(function (a) { return a.perso !== 'komlan'; }); if (inviter(st, 'komlan', 'email', 'pas-une-adresse', 'awa').ok) ko('une adresse incomplète est refusée');
+        i = accesDe(st, 'K3').emp; r = renvoyer(st, 'K3', 'kofi'); if (!r.ok || accesDe(st, 'K3').emp === i || accesDe(st, 'K3').expireLe !== plus(st.auj, 7)) ko('renvoyer change le lien et repousse l’expiration');
+        st.auj = '2026-12-09'; if (statutAcces(st, accesDe(st, 'K2')) !== 'expiree') ko('une invitation expire après sept jours');
+        st = etatNeuf(); if (revoquer(st, 'K1', 'kofi').ok) ko('un collaborateur ne retire pas un accès');
+        r = revoquer(st, 'K1', 'awa'); if (!r.ok || statutAcces(st, accesDe(st, 'K1')) !== 'revoquee' || !accesDe(st, 'K1').revoqueLe) ko('révoquer retire l’accès et date le geste');
+        if (revoquer(st, 'K1', 'awa').ok) ko('on ne retire pas deux fois');
+        if (regleA2f(st, 'tous', 'kofi').ok || !regleA2f(st, 'tous', 'awa').ok || !exigeA2f(st, accesDe(st, 'K1'))) ko('la règle de double authentification est celle de l’associé');
+        st = etatNeuf(); if (!exigeA2f(st, accesDe(st, 'komlan')) || exigeA2f(st, accesDe(st, 'K1'))) ko('par défaut, seul le dirigeant doit l’activer');
+        /* les commentaires ne modifient jamais l’objet */
+        st = etatNeuf(); var avant = JSON.stringify([st.demandes, st.tray, D0.ecritures]);
+        r = commenter(st, 't1', 'awa', 'Merci, à demain.', T0); if (!r.ok) ko('un commentaire simple doit passer');
+        r = commenter(st, 't2', 'awa', '@Kofi voyez avec le bail.', T0); if (!r.ok || st.threads[1].msgs[st.threads[1].msgs.length - 1].mentions.join() !== 'kofi') ko('la mention doit être lue');
+        r = commenter(st, 't2', 'awa', '@Komlan pouvez-vous confirmer ?', T0); if (r.ok) ko('on ne mentionne pas le dirigeant dans un fil interne');
+        r = commenter(st, 't1', 'awa', '   ', T0); if (r.ok) ko('un commentaire vide est refusé');
+        creerFil(st, 'ecriture', 'ACH-BR-000212'); if (filDe(st, 'ecriture', 'ACH-BR-000212').visible) ko('un fil d’écriture est interne');
+        if (JSON.stringify([st.demandes, st.tray, D0.ecritures]) !== avant) ko('un commentaire a modifié une demande, une pièce ou une écriture');
+        st = etatNeuf(); if (nonLus(st, 'awa') !== 2 || nonLus(st, 'kofi') !== 1) ko('non lus de départ : Awa 2 (réponse du client, mention), Kofi 1 : ' + nonLus(st, 'awa') + '/' + nonLus(st, 'kofi'));
+        lire(st, 't2', 'awa'); if (nonLus(st, 'awa') !== 1) ko('lire un fil le marque lu pour soi seulement');
+        commenter(st, 't3', 'kofi', 'Merci.', T0); if (nonLus(st, 'awa') !== 2) ko('un commentaire d’un autre est non lu pour moi');
+        /* ce que recevra le dirigeant */
+        st = etatNeuf(); x = contexteDirigeant(st);
+        if (JSON.stringify(x).indexOf('@Awa') >= 0 || JSON.stringify(x).indexOf('ACH-BR') >= 0 || x.fils.length !== 2) ko('le dirigeant ne reçoit ni fil interne ni écriture');
+        if (x.demandes.length !== 1 || x.demandes[0].lignes.length !== 4 || x.a2f !== true) ko('le contexte du dirigeant : sa demande et sa double authentification');
+        /* l’historique tient ses comptes */
+        st = etatNeuf(); if (histoComplet(st).length !== D0.acces.length + D0.acces.filter(function (a) { return a.activeLe; }).length + D0.acces.filter(function (a) { return a.revoqueLe; }).length + 1 + 2) ko('l’historique ne recoupe pas les accès et la demande');
+        /* l’écran lit l’état */
+        if (S) {
+          var txt = root.textContent, bad = /\b(HTTP|AUTH_[A-Z_]+|ERR_[A-Z_]+|[A-Z]{3,}_[A-Z_]{3,}|undefined|NaN|\[object|CLIENT_DIRIGEANT|CLIENT_SALARIE)\b/.exec(txt);
+          if (bad) ko('un code ou une valeur brute à l’écran : ' + bad[0]);
+          if (S.ouvert) {
+            if (U.vue === 'demandes') {
+              var nbC = root.querySelectorAll('[data-avc-demande]').length, att = S.demandes.length; if (nbC !== att) ko('une carte par demande attendue : ' + nbC + ' / ' + att);
+              S.demandes.forEach(function (z) { var c = root.querySelector('[data-avc-demande="' + z.id + '"]'); if (c && c.dataset.etat !== etat(z)) ko('l’état affiché de ' + z.id + ' ne suit pas l’état'); if (c && c.textContent.indexOf(phrase(S, z)) < 0) ko('la phrase de ' + z.id + ' manque'); });
+              if (root.querySelectorAll('[data-avc-hero]').length !== 1) ko('un seul geste principal attendu');
+            }
+            if (U.vue === 'acces' && root.querySelectorAll('[data-avc-perso]').length !== D0.personnes.length) ko('une ligne par personne attendue');
+          }
+        }
+        return pb;
+      }
+      function banc(k) {
+        var seg = function (r) { var b = document.querySelector('#roleSeg [data-role="' + r + '"]'); if (b) b.click(); }, tab;
+        if (['ferme', 'sansdroit', 'avecdroit', 'collab', 'associe'].indexOf(k) < 0) remettre();
+        else if (!S.ouvert && k !== 'ferme') S.ouvert = true;
+        if (k === 'aucune') { S.demandes = []; S.tray = []; }
+        else if (k === 'envoyer') { var pr = proposer(S); envoyer(S, moi(), pr.lignes.map(function (s) { return s.id; }), pr.echeance); U.msg = 'Demande envoyée : voyez sa carte.'; U.msgKo = false; }
+        else if (k === 'recevoir') { clientEnvoie(S); }
+        else if (k === 'satisfaite') { S.tray = []; demande(S, 'D1').lignes.forEach(function (l) { if (!l.recue) l.recue = { fichier: 'Piece-' + l.id + '.jpg', le: S.auj, par: 'komlan' }; }); }
+        else if (k === 'close') { clore(S, 'D1', 1, '', 'awa'); U.ouv.fin = true; }
+        else if (k === 'relance5') { avancer(S, '2026-12-05'); U.vue = 'relances'; }
+        else if (k === 'echue') { avancer(S, '2026-12-10'); U.vue = 'relances'; }
+        else if (k === 'sansdirigeant') { S.acces = S.acces.filter(function (a) { return a.perso !== 'komlan'; }); U.vue = 'acces'; }
+        else if (k === 'expiree') { S.auj = '2026-12-03'; U.vue = 'acces'; }
+        else if (k === 'acces') { U.vue = 'acces'; }
+        else if (k === 'fil') { U.vue = 'comm'; }
+        else if (k === 'ferme') { S.ouvert = !S.ouvert; notify('success', S.ouvert ? 'Module ouvert' : 'Module non ouvert', S.ouvert ? 'L’onglet revient.' : 'L’onglet dit en une phrase que le module n’est pas ouvert.'); }
+        else if (k === 'sansdroit') U.sansDroit = true;
+        else if (k === 'avecdroit') U.sansDroit = false;
+        else if (k === 'collab') seg('user');
+        else if (k === 'associe') seg('admin');
+        tab = document.querySelector('[data-dc-tab="client"]'); if (tab) tab.click();
+        rend();
+      }
+      document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-avc-bench]'); if (b && S) banc(b.dataset.avcBench); });
+      window.__lot8d167 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, contexteDirigeant: function () { return contexteDirigeant(S); }, emplacementDirigeant: function () { return document.querySelector('[data-fe168-slot]'); }, logique: { envoyer: envoyer, proposer: proposer, rattacher: rattacher, avancer: avancer, clore: clore, inviter: inviter, renvoyer: renvoyer, revoquer: revoquer, commenter: commenter, lire: lire, phrase: phrase, etat: etat, etatNeuf: etatNeuf, sha256: sha256 }, donnees: D0 };
       remettre();
     })();
   })();
