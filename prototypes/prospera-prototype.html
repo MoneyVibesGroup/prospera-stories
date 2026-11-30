@@ -6068,6 +6068,30 @@
     [data-tps-root] .tps-form label, [data-tps-root] .tps-form select { width: 100%; }
     [data-tps-root] .tps-form .btn { width: 100%; }
   }
+  /* ═══ Lot 8 · FE-174 : la facture au temps passé et la rentabilité (vue « À facturer », fiche dossier, Catalogue, page « Rentabilité ») ═══ */
+  [data-tft-root] .tft-mets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-tft-root] .tft-mets > div { border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.3rem 0.55rem; background: var(--card); }
+  [data-tft-root] .tft-mets small { display: block; font-size: 0.7rem; color: var(--muted-fg); margin: 0; }
+  [data-tft-root] .tft-mets b { font-size: 0.92rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  [data-tft-root] .tft-mets .bad b { color: var(--danger); }
+  [data-tft-root] .tft-mets .ok b { color: var(--success); }
+  [data-tft-root] .tft-mets .warn b { color: #7c5300; }
+  [data-tft-root] .tps-stat.tft-kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  [data-tft-root] .tps-stat.tft-kpi b { font-size: 1.05rem; overflow-wrap: anywhere; }
+  [data-tft-root] .tps-stat.tft-kpi small { display: block; font-size: 0.7rem; }
+  [data-tft-root] .tps-stat.tft-kpi .bad b { color: var(--danger); }
+  [data-tft-root] .tps-stat.tft-kpi .ok b { color: var(--success); }
+  [data-tps-root] .tft-tbl td small { display: block; font-size: 0.76rem; color: var(--muted-fg); }
+  [data-tps-root] .tft-tbl input { width: 6.6rem; text-align: right; }
+  [data-tft-root] .tft-opt { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.4rem 0; border-top: 1px solid var(--border); }
+  [data-tft-root] .tft-opt input { min-height: 0; margin-top: 0.2rem; }
+  [data-tft-root] .tft-opt small { display: block; font-size: 0.78rem; color: var(--muted-fg); }
+  [data-tps-root] .tps-card small { overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    [data-tft-root] .tft-mets, [data-tft-root] .tps-stat.tft-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-tps-root] .tft-tbl input { width: 4.8rem; padding-left: 0.3rem; padding-right: 0.3rem; }
+    [data-tps-root] .tft-tbl th, [data-tps-root] .tft-tbl td { padding-left: 0.25rem; padding-right: 0.25rem; }
+  }
   @media (max-width: 640px) {
     [data-rec-root] .rec-card { grid-template-columns: minmax(0, 1fr); }
     [data-rec-root] .rec-card .m { text-align: left; }
@@ -6680,6 +6704,11 @@
           <button class="nav-item" data-page="temps">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             Temps <span class="count" hidden></span>
+          </button>
+
+          <button class="nav-item" data-page="rentabilite" data-admin-only>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+            Rentabilité <span class="count" hidden></span>
           </button>
 
           <span class="sb-label">Modules</span>
@@ -7514,6 +7543,7 @@
                 <button type="button" role="tab" aria-selected="true">Catalogue</button>
               </div>
               <div data-mis-root data-mis-cat style="margin-top:1rem"></div>
+              <div data-tps-root data-tft-root data-tft-taux style="margin-top:1rem"></div>
               <div class="dc-note" data-note><b>FE-144 · catalogue.</b> Créer, modifier, retirer une prestation (AC-2) ; une prestation déjà facturée ne se supprime pas (pas de bouton « Supprimer », seulement « Retirer », qui la cache des nouvelles missions et la garde sur les factures émises). Un forfait se facture une fois, un abonnement à chaque période, un volume à l’unité. Le prix et la TVA d’une mission sont une <b>copie</b> prise à la composition : changer le catalogue ne touche pas une lettre signée. Réglages : abonnement en brouillon ou émis directement (AC-3), compte d’encaissement choisi <b>parmi les comptes du cabinet seulement</b> (aucun compte de Money Vibes n’est proposé). Droit <code>missions:catalogue:gerer</code> (associé) ; le collaborateur ne voit pas cette page (comme le profil du cabinet) mais compose ses missions depuis ce catalogue. Contrat à confirmer (voir l’onglet « Mission et factures » d’un dossier, notes de conception).</div>
             </section>
 
@@ -7563,6 +7593,47 @@
                   <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="awa">Je suis Awa (associée)</button>
                   <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="emmanuel">Je suis Emmanuel (associé)</button></div></div>
             </section>
+
+            <!-- ═════ LOT 8 · FE-174 · RENTABILITÉ ═════
+                 Pour l'associé : trois phrases d'abord (le dossier qui coûte, le plus rentable, le temps validé pas encore facturé), puis les chiffres. -->
+            <section class="page" data-page="rentabilite" hidden>
+              <div data-tps-root data-tft-root data-tft-rent></div>
+              <script type="application/json" id="tftData">{"auj":"2026-11-30","debut":"2026-11-02","taux":{"awa":{"fact":20000,"cout":12000},"emmanuel":{"fact":20000,"cout":12000},"kofi":{"fact":10000,"cout":6000},"fatou":{"fact":8000,"cout":5000},"mariam":{"fact":8000,"cout":4000}},"facturable":{"M-KOSSI":true,"M-GOLFE":false,"M-MUTUELLE":false,"M-TOGBLE":false},"genre":{"kossi":"m","golfe":"f","mutuelle":"f","togble":"f","tokoin":"f"},"attendus":{"signature":{"verrouillees":9,"entrees":56,"minutes":5835,"factures":16,"avoirs":1},"dossiers":{"M-KOSSI":{"fact":1015000,"enc":802373,"min":6795,"valo":832000,"marge":183000},"M-GOLFE":{"fact":510000,"enc":390000,"min":3900,"valo":575500,"marge":-65500},"M-MUTUELLE":{"fact":0,"enc":0,"min":0,"valo":0,"marge":0},"M-TOGBLE":{"fact":0,"enc":0,"min":0,"valo":0,"marge":0}},"collaborateurs":{"kofi":{"fact":803585,"enc":633069,"min":5460,"valo":546000,"marge":257585},"awa":{"fact":264185,"enc":205147,"min":1905,"valo":381000,"marge":-116815},"emmanuel":{"fact":242051,"enc":188105,"min":1740,"valo":348000,"marge":-105949},"fatou":{"fact":215179,"enc":166052,"min":1590,"valo":132500,"marge":82679}},"sans":{"fact":0,"enc":0},"mois":{"AVANT":{"fact":1490000,"enc":1192373,"valo":666500,"marge":823500},"2026-11":{"fact":35000,"enc":0,"valo":741000,"marge":-706000}},"total":{"fact":1525000,"enc":1192373,"valo":1407500,"marge":117500},"interne":{"min":780,"valo":132000},"aFacturer":{"2026-11":{"M-KOSSI":{"min":2430,"ht":525000,"lignes":[{"membre":"awa","min":360,"taux":20000,"ht":120000},{"membre":"emmanuel","min":360,"taux":20000,"ht":120000},{"membre":"kofi","min":1710,"taux":10000,"ht":285000}]}}}}}</script>
+              <div class="dc-note" data-note><b>FE-174 · la facture au temps passé et la rentabilité.</b> Écrans pour <code>prospera-cabinet-service</code> (lot 8 de D, <b>non commencé</b> : STORY-1182 et STORY-1183, aucune route sur <code>origin/dev</code>, relevé du 30/11). <b>Où.</b> (1) <b>La facture au temps passé</b> : vue « À facturer » de la page « Temps » (réservée à l’associé) et carte « Temps à facturer » dans l’onglet « Mission et factures » du dossier ; « Facturer les 40 h 30 validées de novembre » prépare <b>un brouillon de facture d’honoraires de FE-144</b> (une ligne par collaborateur, heures × taux ; même série <code>HON-</code>, TVA par ligne arrondie au franc, brouillon sans numéro, numéro attribué à l’émission : jamais une seconde numérotation) et ouvre l’émission. (2) <b>Les taux horaires</b> : dans le Catalogue, à côté des réglages de facturation de FE-144 ; deux taux par collaborateur (ce qu’on facture, ce que coûte l’heure) et le choix des missions dont le temps se facture en plus ; seul l’associé les change. (3) <b>La rentabilité</b> : page « Rentabilité » du menu Clients (associé seul : elle montre le coût de chaque collaborateur), par dossier et mission, par collaborateur et par mois.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>À facturer</b> : <code>GET /temps/a-facturer?mois=AAAA-MM</code> rend, par mission, <code>{ minutes, nonValideMinutes, lignes: [{ membreId, minutes, tauxHoraire, montantHT, tempsIds[] }] }</code> ; ne contient que le temps d’une <b>semaine verrouillée</b> (fait <code>temps.semaine.validee</code> de FE-173), d’une mission <b>signée</b> dont le temps se facture, jamais le temps du cabinet, jamais un temps déjà repris.</li>
+  <li><b>Préparer</b> : <code>POST /missions/{id}/factures-temps</code> <code>{ mois }</code> crée le brouillon (FE-144, source <code>TEMPS</code>) ; chaque ligne garde ses <code>tempsIds</code>, les minutes et le taux du jour. Un temps n’entre que dans <b>une</b> facture (unicité de <code>tempsId</code>) : un second essai est refusé en phrase (« Ces heures sont déjà dans la facture HON-… : un temps ne se facture qu’une fois »). Un brouillon supprimé libère ses temps ; une facture émise ne les libère jamais, un avoir non plus. L’émission est celle de FE-144 (<code>POST /factures/{id}/emission</code>).</li>
+  <li><b>Taux et réglage</b> : <code>GET|PUT /cabinet/taux-horaires</code> <code>{ membreId, tauxFactureHT, coutHoraire }</code> (droit proposé <code>facturation:taux:gerer</code>, associé) ; <code>PUT /missions/{id}/facturation-temps</code> <code>{ actif }</code>. Un taux changé ne touche aucune ligne déjà préparée ; le coût de l’heure recalcule la rentabilité.</li>
+  <li><b>Rentabilité</b> : <code>GET /rentabilite?axe=dossier|collaborateur|mois&amp;de&amp;a</code> rend <code>{ facture, encaisse, minutes, valorise, marge, margePct }</code> par ligne (droit proposé <code>rentabilite:consulter</code>, associé). Sources : facturé et encaissé de FE-144 (<code>facture.emise</code>, <code>avoir.emis</code>, <code>encaissement.affecte</code>), temps de FE-173 ; aucune autre saisie.</li>
+  <li><b>Règles</b> : marge = facturé HT (avoirs déduits) − temps valorisé au coût de l’heure ; encaissé HT = paiements ramenés au HT de leur facture, sans dépasser son HT net ; la part d’un collaborateur = honoraires du dossier au prorata de ses heures (plus fort reste, en entiers) ; le temps de la vie du cabinet n’est rattaché à aucun dossier.</li>
+  <li><b>Phrases à la place des refus</b> : temps déjà facturé, taux manquant, mission non signée, rien de validé, module non ouvert, sans le droit : des phrases claires ; les codes de l’API vivent ici seulement (<code>TEMPS_DEJA_FACTURE</code>, <code>TAUX_MANQUANT</code>, <code>MISSION_NON_SIGNEE</code>, <code>TEMPS_NON_VALIDE</code>).</li>
+  </ul></div>
+              <div class="dc-note dc-gap" data-note><b>FE-174 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · La facture d’honoraires de FE-144 n’a pas de ligne « temps »</b> (<b>C</b>, <code>prospera-cabinet-service</code>, avec <b>D</b>) : la ligne porte une prestation du catalogue ; il faut une ligne de source <code>TEMPS</code> (membre, minutes, taux, liste de <code>tempsIds</code> unique). En attendant, la maquette range ces champs sur la ligne du brouillon, et « Modifier le brouillon » ne touche pas ces lignes (les heures viennent du temps validé).</li>
+  <li><b>2 · Taux horaires et réglage « temps facturé en plus »</b> (<b>D</b>, STORY-1182/1183) : aucun champ aujourd’hui ; deux taux par membre, entiers en francs, et un indicateur par mission. Droit à ajouter au catalogue de permissions (<b>D</b>) ; le membre vient d’<code>auth-service</code> (<b>B</b>), un membre suspendu garde ses taux et son temps passé.</li>
+  <li><b>3 · Le temps de FE-173</b> (<b>D</b>) : la facture lit les semaines verrouillées ; le temps repris d’avant le 02/11 (total par mission et par membre, sans détail) n’est jamais facturable et se range dans « Avant novembre » (reprise de données, EPIC-161, <b>A</b>/<b>D</b>).</li>
+  <li><b>4 · Facturé, encaissé et avoirs</b> (<b>C</b>) : l’encaissé HT se déduit des paiements TTC ; le service rendra directement <code>encaisseHT</code> par facture pour qu’on ne recalcule pas côté écran. Un trop-perçu et le « crédit du client » ne sont pas de l’encaissé.</li>
+  <li><b>5 · Rentabilité et confidentialité</b> (<b>D</b>, <b>B</b>) : le coût de l’heure d’un collaborateur ne se lit pas par un autre collaborateur ; la route et le menu sont réservés à l’associé.</li>
+  <li><b>6 · Bientôt, rien de promis</b> : facture certifiée OTR (après février), relance du temps non facturé, export de la rentabilité, budget en francs (et non en heures), coût chargé (cotisations) de la paie de FE-145.</li>
+  </ul></div>
+              <div class="dc-note" data-note><b>FE-174 · chiffres et contrôle.</b> Aucun montant n’est écrit à la main : <code>prototypes/exemples/generer-facturetemps-fe174.py</code> lit les factures, avoirs et paiements de FE-144 et les saisies et semaines validées de FE-173, calcule les taux, la marge par dossier, collaborateur et mois, et la facture au temps passé de la démonstration ; il s’arrête si facturé, encaissé ou temps valorisé ne se retrouvent pas à l’identique par dossier, par collaborateur et par mois, si heures × taux ≠ montant d’une ligne, si un taux manque, ou si la démonstration ne tient plus (Pharmacie du Golfe coûte plus qu’elle ne rapporte, Ets Kossi rapporte et a du temps validé à facturer). Le JS refait tous les calculs et <code>window.__lot8e174.verifier()</code> relit : mêmes totaux par dossier, par collaborateur et par mois ; facturé = HT émis − avoirs de FE-144 ; chaque ligne au temps = minutes × taux, un temps jamais repris deux fois, jamais hors d’une semaine validée, jamais celui du cabinet ; rien de proposé hors d’une mission signée dont le temps se facture ; un collaborateur ne voit ni marge, ni taux, ni bouton de facturation ; aucun code à l’écran ; <code>__lot8mis.verifier()</code> reste à <code>[]</code> (FE-144 : la facture émise y est comptée, dans la même série <code>HON-</code>, sans trou).</div>
+              <div class="dc-note" data-note><b>Pour la démonstration (FE-174).</b> Aujourd’hui, c’est le lundi 30/11/2026. Awa (associée) voit la rentabilité : <b>Pharmacie du Golfe vous coûte plus qu’elle ne rapporte</b> (son temps est compris dans le forfait), <b>Ets Kossi Distribution</b> est le dossier le plus rentable, et <b>40 h 30 validées de novembre</b> chez Ets Kossi attendent d’être facturées (page « Temps », vue « À facturer », ou onglet « Mission et factures » du dossier). « Facturer » prépare le brouillon et ouvre l’émission ; la facture émise apparaît dans « Facturation des clients » et la marge d’Ets Kossi monte. Les heures de la semaine du 23/11 s’ajoutent dès que l’associé valide les semaines de l’équipe.
+                <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-174).</b>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="neuf">Remettre à neuf</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="brouillon">Préparer la facture au temps de novembre (brouillon)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="emise">Préparer et émettre cette facture</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="refacturer">Essayer de refacturer ces heures</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="valider">Valider les semaines de l’équipe (ajoute des heures à facturer)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="golfe">Facturer aussi le temps de Pharmacie du Golfe (bascule)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="tauxvide">Taux de Kofi non indiqué</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="ferme">Module non ouvert</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="ouvert">Module ouvert</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="kofi">Je suis Kofi (collaborateur : sans le droit)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="awa">Je suis Awa (associée)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="emmanuel">Je suis Emmanuel (associé)</button></div></div>
+            </section>
+
 
 
             <!-- ===== FE-015 · Mon profil (collaborateur ET administrateur) =====
@@ -8678,6 +8749,7 @@
                    Un geste : l’étape suivante est proposée en haut. Tout est pré-rempli ; le collaborateur prépare, l’associé envoie, émet et signe. -->
               <div class="plan-wrap" data-dc-tabpanel="mission" hidden>
                 <div data-tps-root data-tps-rappel></div>
+                <div data-tps-root data-tft-root data-tft-dos></div>
                 <div data-mis-root data-mis-dos></div>
                 <script type="application/json" id="misData">{"auj":"2026-11-29","delai":30,"tvaDefaut":18,"cabinet":{"nom":"Cabinet Diallo & Associés","adresse":"12 rue des Experts, Lomé","nif":"1000330219","rccm":"TG-LOM-2016-B-0091","tel":"+228 90 12 34 56"},"modele":{"version":"2026.1","publieLe":"2026-11-20","note":"Modèle de base publié par Money Vibes. Aucun modèle de l'Ordre n'a été trouvé : à faire relire par votre cabinet avant usage."},"reglages":{"abonnement":"BROUILLON","compte":"pispi-1","delai":30,"tva":18},"comptes":[{"id":"pispi-1","libelle":"Compte professionnel du cabinet · PI-SPI (Banque Atlantique Togo, •••• 4821)"},{"id":"feda-1","libelle":"Compte FedaPay du cabinet · Mobile Money"}],"prestations":[{"id":"P01","libelle":"Mise en place de la comptabilité","type":"FORFAIT","periodicite":null,"unite":null,"pu":250000,"tva":18,"etat":"ACTIVE"},{"id":"P02","libelle":"Suivi comptable mensuel","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"pu":85000,"tva":18,"etat":"ACTIVE"},{"id":"P03","libelle":"Suivi fiscal trimestriel","type":"ABONNEMENT","periodicite":"TRIMESTRIELLE","unite":null,"pu":120000,"tva":18,"etat":"ACTIVE"},{"id":"P04","libelle":"États financiers de fin d'exercice","type":"ABONNEMENT","periodicite":"ANNUELLE","unite":null,"pu":300000,"tva":18,"etat":"ACTIVE"},{"id":"P05","libelle":"Dossier de financement bancaire","type":"FORFAIT","periodicite":null,"unite":null,"pu":400000,"tva":18,"etat":"ACTIVE"},{"id":"P06","libelle":"Archivage à la boîte","type":"VOLUME","periodicite":null,"unite":"boîte","pu":2575,"tva":18,"etat":"ACTIVE"},{"id":"P07","libelle":"Bulletin de paie","type":"VOLUME","periodicite":null,"unite":"bulletin","pu":3500,"tva":18,"etat":"ACTIVE"},{"id":"P08","libelle":"Tenue de caisse (ancienne formule)","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"pu":40000,"tva":18,"etat":"RETIREE"}],"clients":[{"id":"kossi","nom":"Ets Kossi Distribution","nif":"1000745307","adresse":"Boulevard du 13 Janvier, Lomé","signataire":{"nom":"Komlan Kossi","fonction":"Gérant","email":"k.kossi@kossi-distribution.example","tel":"+228 90 •• •• 41"},"responsable":"Kofi Santos"},{"id":"golfe","nom":"Pharmacie du Golfe","nif":"1000512880","adresse":"Route de Aného, Baguida","signataire":{"nom":"Dr Yawa Agbeko","fonction":"Pharmacienne titulaire","email":"y.agbeko@pharmacie-golfe.example","tel":"+228 91 •• •• 07"},"responsable":"Fatou Adjovi"},{"id":"mutuelle","nom":"Mutuelle d'Épargne Bè","nif":"1000889014","adresse":"Rue des Artisans, Bè, Lomé","signataire":{"nom":"Ama Lawson","fonction":"Présidente du comité de gestion","email":"a.lawson@mutuelle-be.example","tel":"+228 92 •• •• 56"},"responsable":"Awa Diallo"},{"id":"togble","nom":"Menuiserie Togblé","nif":"1000934771","adresse":"Zone industrielle, Lomé","signataire":{"nom":"Edem Togblé","fonction":"Gérant","email":"e.togble@menuiserie-togble.example","tel":"+228 93 •• •• 18"},"responsable":"Kofi Santos"},{"id":"tokoin","nom":"Boulangerie Tokoin","nif":"1000401993","adresse":"Rue de Tokoin, Lomé","signataire":{"nom":"Sena Aklassou","fonction":"Gérante","email":"s.aklassou@boulangerie-tokoin.example","tel":"+228 98 •• •• 63"},"responsable":"Fatou Adjovi"}],"missions":[{"id":"M-KOSSI","client":"kossi","responsable":"Kofi Santos","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","type":"FORFAIT","periodicite":null,"unite":null,"qte":1,"pu":250000,"tva":18},{"prest":"P02","lib":"Suivi comptable mensuel","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"qte":1,"pu":85000,"tva":18},{"prest":"P06","lib":"Archivage à la boîte","type":"VOLUME","periodicite":null,"unite":"boîte","qte":37,"pu":2575,"tva":18}],"effet":"2026-03-01","duree":12,"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l'exercice.","prepareePar":"Kofi Santos","courante":{"n":1,"etat":"SIGNEE","envoyeLe":"2026-02-02","signataire":{"nom":"Komlan Kossi","fonction":"Gérant","email":"k.kossi@kossi-distribution.example","tel":"+228 90 •• •• 41"},"lien":{"etat":"UTILISE","code":"482619","essais":0},"signeLe":"2026-02-09T10:14","mode":"LIEN","canalCode":"SMS","empreinte":"f93be1a786c8d650","fichier":null},"historique":[]},{"id":"M-GOLFE","client":"golfe","responsable":"Fatou Adjovi","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","type":"FORFAIT","periodicite":null,"unite":null,"qte":1,"pu":200000,"tva":18},{"prest":"P03","lib":"Suivi fiscal trimestriel","type":"ABONNEMENT","periodicite":"TRIMESTRIELLE","unite":null,"qte":1,"pu":120000,"tva":18},{"prest":"P05","lib":"Dossier de financement bancaire","type":"FORFAIT","periodicite":null,"unite":null,"qte":1,"pu":400000,"tva":18}],"effet":"2026-04-01","duree":12,"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l'exercice.","prepareePar":"Fatou Adjovi","courante":{"n":1,"etat":"SIGNEE","envoyeLe":null,"signataire":{"nom":"Dr Yawa Agbeko","fonction":"Pharmacienne titulaire","email":"y.agbeko@pharmacie-golfe.example","tel":"+228 91 •• •• 07"},"lien":null,"signeLe":"2026-03-12T16:05","mode":"SCAN","canalCode":null,"empreinte":"29dc2d1e5d43f045","fichier":{"nom":"lettre-mission-golfe-signee.pdf","taille":"412 Ko"}},"historique":[]},{"id":"M-MUTUELLE","client":"mutuelle","responsable":"Awa Diallo","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"qte":1,"pu":85000,"tva":18},{"prest":"P04","lib":"États financiers de fin d'exercice","type":"ABONNEMENT","periodicite":"ANNUELLE","unite":null,"qte":1,"pu":300000,"tva":18}],"effet":"2027-01-01","duree":12,"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l'exercice.","prepareePar":"Awa Diallo","courante":{"n":1,"etat":"ENVOYEE","envoyeLe":"2026-11-24","signataire":{"nom":"Ama Lawson","fonction":"Présidente du comité de gestion","email":"a.lawson@mutuelle-be.example","tel":"+228 92 •• •• 56"},"lien":{"etat":"ACTIF","code":"731905","essais":0},"signeLe":null,"mode":null,"canalCode":null,"empreinte":null,"fichier":null},"historique":[]},{"id":"M-TOGBLE","client":"togble","responsable":"Kofi Santos","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","type":"FORFAIT","periodicite":null,"unite":null,"qte":1,"pu":180000,"tva":18},{"prest":"P02","lib":"Suivi comptable mensuel","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"qte":1,"pu":60000,"tva":18}],"effet":"2026-12-01","duree":12,"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l'exercice.","prepareePar":"Kofi Santos","courante":{"n":1,"etat":"BROUILLON","envoyeLe":null,"signataire":{"nom":"Edem Togblé","fonction":"Gérant","email":"e.togble@menuiserie-togble.example","tel":"+228 93 •• •• 18"},"lien":null,"signeLe":null,"mode":null,"canalCode":null,"empreinte":null,"fichier":null},"historique":[]}],"factures":[{"id":"F-001","client":"kossi","mission":"M-KOSSI","objet":"Forfait de mise en place","numero":"HON-2026-000001","etat":"EMISE","periode":null,"creeLe":"2026-02-09","creePar":"Awa Diallo","emiseLe":"2026-02-09","emisePar":"Awa Diallo","echeance":"2026-03-11","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","qte":1,"pu":250000,"tva":18,"ht":250000,"tvaMt":45000,"ttc":295000}],"ht":250000,"tva":45000,"ttc":295000,"paiements":[{"date":"2026-02-20","montant":295000,"mode":"VIREMENT"}]},{"id":"F-002","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — mars 2026","numero":"HON-2026-000002","etat":"EMISE","periode":"2026-03","creeLe":"2026-03-01","creePar":"Awa Diallo","emiseLe":"2026-03-01","emisePar":"Awa Diallo","echeance":"2026-03-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — mars 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-03-10","montant":100300,"mode":"VIREMENT"}]},{"id":"F-003","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — avril 2026","numero":"HON-2026-000004","etat":"EMISE","periode":"2026-04","creeLe":"2026-04-01","creePar":"Awa Diallo","emiseLe":"2026-04-01","emisePar":"Awa Diallo","echeance":"2026-05-01","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — avril 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-04-10","montant":100300,"mode":"MOBILE_MONEY"}]},{"id":"F-004","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — mai 2026","numero":"HON-2026-000006","etat":"EMISE","periode":"2026-05","creeLe":"2026-05-01","creePar":"Awa Diallo","emiseLe":"2026-05-01","emisePar":"Awa Diallo","echeance":"2026-05-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — mai 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-05-10","montant":100300,"mode":"VIREMENT"}]},{"id":"F-005","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — juin 2026","numero":"HON-2026-000007","etat":"EMISE","periode":"2026-06","creeLe":"2026-06-01","creePar":"Awa Diallo","emiseLe":"2026-06-01","emisePar":"Awa Diallo","echeance":"2026-07-01","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — juin 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-06-10","montant":100300,"mode":"MOBILE_MONEY"}]},{"id":"F-006","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — juillet 2026","numero":"HON-2026-000008","etat":"EMISE","periode":"2026-07","creeLe":"2026-07-01","creePar":"Awa Diallo","emiseLe":"2026-07-01","emisePar":"Awa Diallo","echeance":"2026-07-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — juillet 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-07-10","montant":100300,"mode":"VIREMENT"}]},{"id":"F-007","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — août 2026","numero":"HON-2026-000010","etat":"EMISE","periode":"2026-08","creeLe":"2026-08-01","creePar":"Awa Diallo","emiseLe":"2026-08-01","emisePar":"Awa Diallo","echeance":"2026-08-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — août 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-08-10","montant":100300,"mode":"MOBILE_MONEY"}]},{"id":"F-008","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — septembre 2026","numero":"HON-2026-000011","etat":"EMISE","periode":"2026-09","creeLe":"2026-09-01","creePar":"Awa Diallo","emiseLe":"2026-09-01","emisePar":"Awa Diallo","echeance":"2026-10-01","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — septembre 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[]},{"id":"F-009","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — octobre 2026","numero":"HON-2026-000012","etat":"EMISE","periode":"2026-10","creeLe":"2026-10-01","creePar":"Awa Diallo","emiseLe":"2026-10-01","emisePar":"Awa Diallo","echeance":"2026-10-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — octobre 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-10-20","montant":50000,"mode":"ESPECES"}]},{"id":"F-010","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — novembre 2026","numero":"HON-2026-000014","etat":"EMISE","periode":"2026-11","creeLe":"2026-11-01","creePar":"Awa Diallo","emiseLe":"2026-11-01","emisePar":"Awa Diallo","echeance":"2026-12-01","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — novembre 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[]},{"id":"F-011","client":"golfe","mission":"M-GOLFE","objet":"Forfait de mise en place","numero":"HON-2026-000003","etat":"EMISE","periode":null,"creeLe":"2026-03-12","creePar":"Awa Diallo","emiseLe":"2026-03-12","emisePar":"Awa Diallo","echeance":"2026-04-11","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","qte":1,"pu":200000,"tva":18,"ht":200000,"tvaMt":36000,"ttc":236000}],"ht":200000,"tva":36000,"ttc":236000,"paiements":[{"date":"2026-03-25","montant":236000,"mode":"VIREMENT"}]},{"id":"F-012","client":"golfe","mission":"M-GOLFE","objet":"Suivi fiscal trimestriel — 2e trimestre 2026","numero":"HON-2026-000005","etat":"EMISE","periode":"2026-04","creeLe":"2026-04-01","creePar":"Awa Diallo","emiseLe":"2026-04-01","emisePar":"Awa Diallo","echeance":"2026-05-01","lignes":[{"prest":"P03","lib":"Suivi fiscal trimestriel — 2e trimestre 2026","qte":1,"pu":120000,"tva":18,"ht":120000,"tvaMt":21600,"ttc":141600}],"ht":120000,"tva":21600,"ttc":141600,"paiements":[{"date":"2026-04-13","montant":141600,"mode":"VIREMENT"}]},{"id":"F-013","client":"golfe","mission":"M-GOLFE","objet":"Suivi fiscal trimestriel — 3e trimestre 2026","numero":"HON-2026-000009","etat":"EMISE","periode":"2026-07","creeLe":"2026-07-01","creePar":"Awa Diallo","emiseLe":"2026-07-01","emisePar":"Awa Diallo","echeance":"2026-07-31","lignes":[{"prest":"P03","lib":"Suivi fiscal trimestriel — 3e trimestre 2026","qte":1,"pu":120000,"tva":18,"ht":120000,"tvaMt":21600,"ttc":141600}],"ht":120000,"tva":21600,"ttc":141600,"paiements":[{"date":"2026-07-13","montant":141600,"mode":"VIREMENT"}]},{"id":"F-014","client":"golfe","mission":"M-GOLFE","objet":"Suivi fiscal trimestriel — 4e trimestre 2026","numero":"HON-2026-000013","etat":"EMISE","periode":"2026-10","creeLe":"2026-10-01","creePar":"Awa Diallo","emiseLe":"2026-10-01","emisePar":"Awa Diallo","echeance":"2026-10-31","lignes":[{"prest":"P03","lib":"Suivi fiscal trimestriel — 4e trimestre 2026","qte":1,"pu":120000,"tva":18,"ht":120000,"tvaMt":21600,"ttc":141600}],"ht":120000,"tva":21600,"ttc":141600,"paiements":[]},{"id":"F-015","client":"kossi","mission":"M-KOSSI","objet":"Archivage de 37 boîtes","numero":null,"etat":"BROUILLON","periode":null,"creeLe":"2026-11-28","creePar":"Kofi Santos","emiseLe":null,"emisePar":null,"echeance":null,"lignes":[{"prest":"P06","lib":"Archivage à la boîte","qte":37,"pu":2575,"tva":18,"ht":95275,"tvaMt":17150,"ttc":112425}],"ht":95275,"tva":17150,"ttc":112425,"paiements":[]},{"id":"F-016","client":"golfe","mission":"M-GOLFE","objet":"Dossier de financement bancaire","numero":null,"etat":"BROUILLON","periode":null,"creeLe":"2026-11-27","creePar":"Fatou Adjovi","emiseLe":null,"emisePar":null,"echeance":null,"lignes":[{"prest":"P05","lib":"Dossier de financement bancaire","qte":1,"pu":400000,"tva":18,"ht":400000,"tvaMt":72000,"ttc":472000}],"ht":400000,"tva":72000,"ttc":472000,"paiements":[]}],"avoirs":[{"id":"A-001","numero":"AVO-2026-000001","facture":"F-013","date":"2026-11-10","par":"Awa Diallo","motif":"Remise accordée sur le 3e trimestre","lignes":[{"prest":null,"lib":"Remise sur le suivi fiscal du 3e trimestre 2026","qte":1,"pu":50000,"tva":18,"ht":50000,"tvaMt":9000,"ttc":59000}],"ht":50000,"tva":9000,"ttc":59000}],"totaux":{"kossi":{"facture":1197700,"avoirs":0,"encaisse":946800,"resteDu":250900,"retard":150600,"credit":0},"golfe":{"facture":660800,"avoirs":59000,"encaisse":519200,"resteDu":141600,"retard":141600,"credit":59000},"mutuelle":{"facture":0,"avoirs":0,"encaisse":0,"resteDu":0,"retard":0,"credit":0},"togble":{"facture":0,"avoirs":0,"encaisse":0,"resteDu":0,"retard":0,"credit":0},"tokoin":{"facture":0,"avoirs":0,"encaisse":0,"resteDu":0,"retard":0,"credit":0},"cabinet":{"facture":1858500,"avoirs":59000,"encaisse":1466000,"resteDu":392500,"retard":292200,"credit":59000}}}</script>
                 <div class="dc-note" data-note><b>FE-144 · missions et factures d’honoraires.</b> Écrans pour <code>prospera-cabinet-service</code> (dépôt neuf, lot 8 de C, <b>non commencé</b> : aucune route à lire, tout ce qui suit est <b>« contrat à confirmer »</b>), manifeste <code>missions</code> (M39) ; rien n’est codé. FR-12 à FR-15, STORY-1089 et STORY-1090 (fiches à écrire par C), AP-52 pour le modèle de lettre (console). Routes supposées, sous <code>/api/v1/cabinet</code> :
@@ -22194,7 +22266,7 @@
     /* Pages où l'activation du cabinet (stepper + bandeau KYC) n'a rien à faire :
        ce bloc pilote l'ONBOARDING, pas la consultation d'une fiche. Le répéter
        au-dessus du profil parasitait l'écran (retour PO, 2026-07-22). */
-    var ACTIVATION_HIDDEN_ON = ["home", "profile", "plan", "memoire", "regles", "catalogue", "honoraires", "temps", "me", "dossiers", "activite"];
+    var ACTIVATION_HIDDEN_ON = ["home", "profile", "plan", "memoire", "regles", "catalogue", "honoraires", "temps", "rentabilite", "me", "dossiers", "activite"];
 
     var titles = {
       home:    ["Accueil", "Les modules ouverts pour votre cabinet"],
@@ -22206,6 +22278,7 @@
       catalogue: ["Catalogue", "Profil du cabinet › les prestations que vous facturez et vos réglages de facturation"],
       honoraires: ["Facturation des clients", "Vos honoraires : ce qui est facturé, encaissé, en retard"],
       temps: ["Temps", "Le temps passé : votre semaine, vos missions, le budget d’heures"],
+      rentabilite: ["Rentabilité", "Ce que chaque dossier rapporte, une fois le temps de l’équipe compté"],
       me: ["Mon profil", "Vos informations personnelles"],
       users:   ["Utilisateurs", "Gérez les accès de votre cabinet"],
       kyc:     ["Vérification KYC", "Justificatifs légaux du cabinet"],
@@ -34882,7 +34955,7 @@
         } else if (o.k === 'autre') {
           h = boite('Facturer autre chose', esc(cl.nom), '<p style="margin:0">Choisissez la prestation de la mission à facturer ; le brouillon se prépare tout seul.</p>' + m.lignes.filter(function (l) { return l.type !== 'ABONNEMENT'; }).map(function (l, i) { return '<label class="mis-f" style="flex-direction:row;align-items:center;gap:0.6rem;font-weight:400;color:var(--foreground)"><input type="radio" name="mis-aut" value="' + l.prest + '"' + (i === 0 ? ' checked' : '') + ' style="width:1.1rem;height:1.1rem">' + esc(l.lib) + (l.type === 'VOLUME' ? ' <input type="number" min="1" step="1" data-mis-aq="' + l.prest + '" value="' + l.qte + '" style="width:5rem;min-height:2rem;font:inherit"> ' + esc(l.unite || 'unité') + 's' : '') + '</label>'; }).join(''), btn('ov-fermer', 'Annuler', 'btn-ghost') + btnG('f-autre-ok', 'Préparer le brouillon', m.id));
         } else if (o.k === 'modif') {
-          h = boite('Modifier le brouillon', esc(cl.nom), '<p style="margin:0">Seules les quantités se changent. Le numéro viendra à l’émission.</p>' + f.lignes.map(function (l, i) { return '<label class="mis-f">' + esc(l.lib) + ' (' + fr(l.pu) + ' FCFA HT)<input type="number" min="1" step="1" data-mis-lq="' + i + '" value="' + l.qte + '"></label>'; }).join(''), btn('ov-fermer', 'Annuler', 'btn-ghost') + btnG('f-modif-ok', 'Enregistrer', f.id));
+          h = boite('Modifier le brouillon', esc(cl.nom), '<p style="margin:0">Seules les quantités se changent. Le numéro viendra à l’émission.</p>' + f.lignes.map(function (l, i) { if (l.tps) return '<p class="mis-note" style="margin:0.4rem 0">' + esc(l.lib) + ' : ces heures viennent du temps validé, elles ne se changent pas.</p>'; return '<label class="mis-f">' + esc(l.lib) + ' (' + fr(l.pu) + ' FCFA HT)<input type="number" min="1" step="1" data-mis-lq="' + i + '" value="' + l.qte + '"></label>'; }).join(''), btn('ov-fermer', 'Annuler', 'btn-ghost') + btnG('f-modif-ok', 'Enregistrer', f.id));
         } else if (o.k === 'public') { return rendPublic(o); }
         el.innerHTML = h; el.hidden = false;
       }
@@ -35128,7 +35201,7 @@
         U.ov = avant;
         return b;
       }
-      window.__lot8mis = { verifier: verifier, etat: function () { return S; }, bilan: bilan, rejouer: remettre, statut: statut, banc: banc, ouvrir: ouvrir, prochaine: function (id) { return prochaineFacture(parId(S.missions, id)); }, emettre: function (id) { emettre(parId(S.factures, id)); rendTout(); } };
+      window.__lot8mis = { verifier: verifier, etat: function () { return S; }, bilan: bilan, rejouer: remettre, statut: statut, banc: banc, ouvrir: ouvrir, prochaine: function (id) { return prochaineFacture(parId(S.missions, id)); }, emettre: function (id) { emettre(parId(S.factures, id)); rendTout(); }, mes: function (f) { return mesF(f); }, brouillon: function (mid, objet, lignes) { var m = parId(S.missions, mid); if (!m || (m.courante.etat !== 'SIGNEE' && m.courante.etat !== 'TERMINEE')) return null; var f = nouvelleFacture(m, { objet: objet, lignes: lignes, periode: null }); rendTout(); return f.id; } };
       remettre();
     })();
     /* ═══════════════ LOT 8 · FE-145 : la paie du mois d'un client (onglet « Paie » de la fiche dossier) ═══════════════
@@ -43503,7 +43576,8 @@
       h += '<div class="tps-chips" role="group" aria-label="Que voulez-vous voir">'
         + '<button type="button" class="tps-chip" data-tps-vue="semaine" aria-pressed="' + (U.vue === 'semaine') + '">Ma semaine</button>'
         + '<button type="button" class="tps-chip" data-tps-vue="budgets" aria-pressed="' + (U.vue === 'budgets') + '">Budgets des missions</button>'
-        + (admin() ? '<button type="button" class="tps-chip" data-tps-vue="equipe" aria-pressed="' + (U.vue === 'equipe') + '">L’équipe' + (np ? ' · ' + np + ' à valider' : '') + '</button>' : '') + '</div>';
+        + (admin() ? '<button type="button" class="tps-chip" data-tps-vue="equipe" aria-pressed="' + (U.vue === 'equipe') + '">L’équipe' + (np ? ' · ' + np + ' à valider' : '') + '</button>' : '')
+        + (admin() && window.__lot8e174 ? '<button type="button" class="tps-chip" data-tps-vue="facturer" aria-pressed="' + (U.vue === 'facturer') + '">À facturer' + (window.__lot8e174.nbAfacturer() ? ' · ' + window.__lot8e174.nbAfacturer() + ' à préparer' : '') + '</button>' : '') + '</div>';
       return h;
     }
     function chronoBloc() {
@@ -43636,7 +43710,7 @@
     }
     function rend() {
       if (!S || !root) return;
-      if (U.vue === 'equipe' && !admin()) U.vue = 'semaine';
+      if ((U.vue === 'equipe' || U.vue === 'facturer') && !admin()) U.vue = 'semaine';
       var h;
       if (!S.ouvert) {
         root.innerHTML = '<div class="tps-head"><div><h3>Temps passé</h3></div></div><div class="tps-empty"><p style="margin:0 0 0.6rem">Le temps passé n’est pas encore ouvert pour votre cabinet.</p><button type="button" class="btn btn-primary" data-tps-act="demander">Demander l’ouverture</button></div>';
@@ -43644,7 +43718,7 @@
       }
       if (sems().indexOf(U.sem) < 0) U.sem = lundi(S.auj);
       h = entete();
-      h += U.vue === 'budgets' ? vueBudgets() : U.vue === 'equipe' ? vueEquipe() : vueSemaine();
+      h += U.vue === 'budgets' ? vueBudgets() : U.vue === 'equipe' ? vueEquipe() : U.vue === 'facturer' && window.__lot8e174 ? window.__lot8e174.vueFacturer() : vueSemaine();
       root.innerHTML = h;
       majNav(); rendRappel();
     }
@@ -43853,6 +43927,510 @@
       valider: function () { var r = validerMoi(U.sem); rend(); return r; }, validerEquipe: function () { var r = validerEquipe(); rend(); return r; },
       demarrer: function (mi) { var r = demarrer(mi); rend(); return r; }, arreter: function () { var r = arreter(); rend(); return r; },
       reprendre: function () { var r = reprendre(moi().id, U.sem); rend(); return r; }, aller: aller, lundi: lundi, total: totalSem, rendre: rend
+    };
+    remettre();
+  })();
+  /* ═══════════════ LOT 8 · FE-174 : la facture au temps passé et la rentabilité ═══════════════
+     Données : #tftData, produites et vérifiées par prototypes/exemples/generer-facturetemps-fe174.py (taux horaires, missions dont le temps
+     se facture, chiffres ATTENDUS). Les chiffres affichés ne sont JAMAIS recopiés : ils viennent de FE-144 (factures émises, avoirs,
+     paiements : window.__lot8mis.etat()) et de FE-173 (saisies, semaines validées : window.__lot8e173.etat()), une seule source chacun.
+     La facture au temps passé est un brouillon de FE-144 (même série HON-, même TVA par ligne, émission par l'associé) : chaque ligne porte
+     la liste des temps qu'elle reprend ; un temps repris dans une facture (brouillon ou émise) ne se refacture pas, un brouillon supprimé
+     libère ses temps. window.__lot8e174.verifier() relit les identités. Aucun code de refus n'est écrit à l'écran : des phrases. */
+  (function () {
+    var elD = document.getElementById('tftData'), elT = document.getElementById('tpsData');
+    if (!elD || !elT) return;
+    var D0 = JSON.parse(elD.textContent), TP = JSON.parse(elT.textContent), S, U;
+    var rootDos = document.querySelector('[data-tft-dos]'), rootTaux = document.querySelector('[data-tft-taux]'), rootRent = document.querySelector('[data-tft-rent]');
+    var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    function cp(o) { return JSON.parse(JSON.stringify(o)); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function pad(n) { return ('0' + n).slice(-2); }
+    function fr(n) { return String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function sf(n) { return (n < 0 ? '−' : '') + fr(n); }
+    function fcfa(n) { return sf(n) + ' F'; }
+    function hm(min) {
+      min = Math.round(min); var neg = min < 0; if (neg) min = -min;
+      var h = Math.floor(min / 60), m = min % 60, s;
+      if (!h) s = m + ' min'; else if (!m) s = h + ' h'; else s = h + ' h ' + pad(m);
+      return (neg ? '−' : '') + s;
+    }
+    function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+    function somme(a, f) { var s = 0; a.forEach(function (x) { s += f(x); }); return s; }
+    function jjmmaa(iso) { if (!iso) return ''; var p = String(iso).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+    function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+    var IC = { ok: ico('<path d="M20 6 9 17l-5-5"/>'), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>', 15), lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 14) };
+    function moiLabel(k) { return k === 'AVANT' ? 'Avant novembre' : MOIS[+k.slice(5, 7) - 1] + ' ' + k.slice(0, 4); }
+    function moisNom(k) { return MOIS[+k.slice(5, 7) - 1]; }
+    function mk(iso) { return String(iso).slice(0, 7) < TP.debut.slice(0, 7) ? 'AVANT' : String(iso).slice(0, 7); }
+    function valo(min, taux) { return Math.floor((min * taux * 2 + 60) / 120); }
+
+    /* ── les sources ── */
+    function M() { try { return window.__lot8mis ? window.__lot8mis.etat() : null; } catch (x) { return null; } }
+    function T() { try { return window.__lot8e173 ? window.__lot8e173.etat() : null; } catch (x) { return null; } }
+    function moi() { return window.membreConnecte ? window.membreConnecte() : { id: 'awa', name: 'Awa Diallo', role: 'admin' }; }
+    function admin() { return moi().role === 'admin'; }
+    function ouvert() { var m = M(), t = T(); return !!(m && t && m.ouvert && t.ouvert && !U.ferme); }
+    function membre(id) { var r = null; TP.membres.forEach(function (x) { if (x.id === id) r = x; }); return r; }
+    function nomDe(id) { var m = membre(id); return m ? m.nom : id; }
+    function lundi(iso) { return window.__lot8e173.lundi(iso); }
+    function clientDe(m, id) { var r = null; m.clients.forEach(function (c) { if (c.id === id) r = c; }); return r; }
+    function missionDe(m, id) { var r = null; m.missions.forEach(function (x) { if (x.id === id) r = x; }); return r; }
+    function signee(mi) { return !!mi && (mi.courante.etat === 'SIGNEE' || mi.courante.etat === 'TERMINEE'); }
+    function nomMission(m, id) { var mi = missionDe(m, id), c = mi && clientDe(m, mi.client); return c ? c.nom : id; }
+    function genreDe(m, id) { var mi = missionDe(m, id); return (mi && D0.genre[mi.client]) || 'm'; }
+    function semStatut(t, mem, sem) { var r = 'OUVERTE'; t.semaines.forEach(function (s) { if (s.membre === mem && s.sem === sem) r = s.statut; }); return r; }
+    function cout(mem) { var x = S.taux[mem]; return x && x.cout > 0 ? x.cout : 0; }
+    function tauxF(mem) { var x = S.taux[mem]; return x && x.fact > 0 ? x.fact : 0; }
+
+    /* ── la rentabilité : tout se calcule, une seule source par fait ── */
+    function repartir(total, poids) {
+      var ks = Object.keys(poids).sort(), s0 = 0, out = {}, rs = [], i, reste;
+      ks.forEach(function (k) { s0 += poids[k]; });
+      ks.forEach(function (k) { var num = total * poids[k], q = Math.floor(num / s0); out[k] = q; rs.push({ r: num - q * s0, k: k }); });
+      rs.sort(function (a, b) { return b.r - a.r || (a.k < b.k ? -1 : 1); });
+      reste = total - somme(ks, function (k) { return out[k]; });
+      for (i = 0; i < reste; i++) out[rs[i].k]++;
+      return out;
+    }
+    function calc() {
+      var m = M(), t = T(); if (!m || !t) return null;
+      var c = { dos: {}, ordre: [], mem: {}, mois: {}, sans: { fact: 0, enc: 0 }, tot: { fact: 0, enc: 0, valo: 0, marge: 0 }, interne: { min: 0, valo: 0 }, manque: {} }, parMem = {}, avTot = {}, fi = {};
+      function mo(k) { return c.mois[k] || (c.mois[k] = { fact: 0, enc: 0, valo: 0 }); }
+      m.missions.forEach(function (mi) { c.dos[mi.id] = { id: mi.id, nom: nomMission(m, mi.id), fact: 0, enc: 0, min: 0, valo: 0 }; c.ordre.push(mi.id); });
+      m.avoirs.forEach(function (a) { avTot[a.facture] = (avTot[a.facture] || 0) + a.ht; });
+      m.factures.forEach(function (f) {
+        if (f.etat !== 'EMISE' || !c.dos[f.mission]) return;
+        fi[f.id] = f;
+        var d = c.dos[f.mission], net = Math.max(0, f.ht - (avTot[f.id] || 0)), cum = 0;
+        d.fact += f.ht; mo(mk(f.emiseLe)).fact += f.ht;
+        f.paiements.filter(function (p) { return p.mode !== 'CREDIT'; }).slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }).forEach(function (p) {
+          var h = Math.floor((p.montant * f.ht * 2 + f.ttc) / (2 * f.ttc)), take = Math.min(h, net - cum); cum += take; d.enc += take; mo(mk(p.date)).enc += take;
+        });
+      });
+      m.avoirs.forEach(function (a) { var f = fi[a.facture]; if (!f) return; c.dos[f.mission].fact -= a.ht; mo(mk(a.date)).fact -= a.ht; });
+      TP.anterieur.map(function (a) { return { mission: a.mission, membre: a.membre, min: a.min, mois: 'AVANT' }; }).concat(t.entrees.map(function (e) { return { mission: e.mission, membre: e.membre, min: e.min, mois: mk(e.date) }; })).forEach(function (l) {
+        var co = cout(l.membre), v = valo(l.min, co); if (!co) c.manque[l.membre] = true;
+        if (l.mission === 'INTERNE') { c.interne.min += l.min; c.interne.valo += v; return; }
+        var d = c.dos[l.mission]; if (!d) return;
+        d.min += l.min; d.valo += v; (parMem[l.mission] = parMem[l.mission] || {})[l.membre] = (parMem[l.mission][l.membre] || 0) + l.min;
+        mo(l.mois).valo += v;
+        var x = c.mem[l.membre] || (c.mem[l.membre] = { id: l.membre, nom: nomDe(l.membre), fact: 0, enc: 0, min: 0, valo: 0 }); x.min += l.min; x.valo += v;
+      });
+      c.ordre.forEach(function (id) {
+        var d = c.dos[id]; d.marge = d.fact - d.valo; c.tot.fact += d.fact; c.tot.enc += d.enc; c.tot.valo += d.valo;
+        if (d.min && d.fact >= 0 && (d.fact || d.enc)) {
+          var pf = repartir(d.fact, parMem[id]), pe = repartir(d.enc, parMem[id]);
+          Object.keys(parMem[id]).forEach(function (k) { c.mem[k].fact += pf[k]; c.mem[k].enc += pe[k]; });
+        } else { c.sans.fact += d.fact; c.sans.enc += d.enc; }
+      });
+      c.tot.marge = c.tot.fact - c.tot.valo;
+      Object.keys(c.mem).forEach(function (k) { c.mem[k].marge = c.mem[k].fact - c.mem[k].valo; });
+      Object.keys(c.mois).forEach(function (k) { c.mois[k].marge = c.mois[k].fact - c.mois[k].valo; });
+      return c;
+    }
+    function pct(x) { return x.fact > 0 ? Math.round(x.marge * 100 / x.fact) : null; }
+    function dit(x) { return (x.marge < 0 ? '−' : x.marge > 0 ? '+' : '') + fr(x.marge) + ' F' + (pct(x) != null && pct(x) > -100 ? ' · ' + (x.marge < 0 ? '−' : '') + Math.abs(pct(x)) + ' %' : ''); }
+    function ton(x) { return x.marge < 0 ? 'bad' : (pct(x) != null && pct(x) < 10 ? 'warn' : 'ok'); }
+
+    /* ── la facture au temps passé ── */
+    function marques() { var o = {}, m = M(); if (m) m.factures.forEach(function (f) { f.lignes.forEach(function (l) { (l.tps || []).forEach(function (id) { o[id] = f; }); }); }); return o; }
+    function moisDispo() {
+      var m = M(), t = T(), o = {}; if (!m || !t) return [];
+      t.entrees.forEach(function (e) { var mi = missionDe(m, e.mission); if (e.mission !== 'INTERNE' && signee(mi) && S.facturable[e.mission]) o[e.date.slice(0, 7)] = 1; });
+      o[t.auj.slice(0, 7)] = 1; return Object.keys(o).sort();
+    }
+    function moisDef() {
+      var l = moisDispo(), r = null; l.forEach(function (k) { if (candidats(k).missions.length) r = k; });
+      return r || T().auj.slice(0, 7);
+    }
+    function moisCourant() { var l = moisDispo(); return U.mois && l.indexOf(U.mois) >= 0 ? U.mois : moisDef(); }
+    function candidats(mois) {
+      var m = M(), t = T(), out = { mois: mois, missions: [], nonValide: {}, deja: {}, min: 0, ht: 0 };
+      if (!m || !t) return out;
+      var mq = marques(), par = {};
+      t.entrees.forEach(function (e) {
+        var mi = missionDe(m, e.mission);
+        if (e.mission === 'INTERNE' || e.date.slice(0, 7) !== mois || !signee(mi) || !S.facturable[e.mission]) return;
+        if (mq[e.id]) { var dj = out.deja[e.mission] = out.deja[e.mission] || {}, f = mq[e.id]; (dj[f.id] = dj[f.id] || { f: f, min: 0 }).min += e.min; return; }
+        if (semStatut(t, e.membre, lundi(e.date)) !== 'VERROUILLEE') { out.nonValide[e.mission] = (out.nonValide[e.mission] || 0) + e.min; return; }
+        var p = par[e.mission] = par[e.mission] || {}, q = p[e.membre] = p[e.membre] || { min: 0, ids: [] }; q.min += e.min; q.ids.push(e.id);
+      });
+      Object.keys(par).sort().forEach(function (mid) {
+        var x = { id: mid, nom: nomMission(m, mid), lignes: [], min: 0, ht: 0, manque: [] };
+        Object.keys(par[mid]).sort().forEach(function (mem) {
+          var q = par[mid][mem], tx = tauxF(mem), l = { membre: mem, nom: nomDe(mem), min: q.min, taux: tx, ht: valo(q.min, tx), ids: q.ids };
+          if (!tx) x.manque.push(l.nom);
+          x.lignes.push(l); x.min += l.min; x.ht += l.ht;
+        });
+        out.missions.push(x); if (!x.manque.length) { out.min += x.min; out.ht += x.ht; }
+      });
+      return out;
+    }
+    function nbAfacturer() { return ouvert() ? candidats(moisCourant()).missions.length : 0; }
+    function phraseDeja(f) { return 'Ces heures sont déjà dans ' + (f.numero ? 'la facture ' + f.numero : 'un brouillon de facture, qui attend d’être émis') + ' : un temps ne se facture qu’une fois.'; }
+    function creer(mid, mois, lignes) {
+      var mq = marques(), dup = null;
+      lignes.forEach(function (l) { l.ids.forEach(function (id) { if (mq[id]) dup = mq[id]; }); });
+      if (dup) return { ok: false, msg: phraseDeja(dup) };
+      var tva = M().reglages.tva, L = lignes.map(function (l) { return { prest: null, lib: 'Temps passé — ' + l.nom + ' : ' + hm(l.min) + ' à ' + fr(l.taux) + ' F de l’heure (' + moiLabel(mois) + ')', qte: 1, pu: l.ht, tva: tva, tps: l.ids.slice(), tpsMin: l.min, tpsTaux: l.taux, tpsMembre: l.membre }; });
+      var fid = window.__lot8mis.brouillon(mid, 'Temps passé — ' + moiLabel(mois), L);
+      if (!fid) return { ok: false, msg: 'La mission n’est pas encore signée : on ne facture pas son temps.' };
+      return { ok: true, fid: fid, msg: 'Brouillon préparé : ' + hm(somme(L, function (l) { return l.tpsMin; })) + ' de temps validé, ' + fr(somme(L, function (l) { return l.pu; })) + ' F HT. Il prend son numéro HON- à l’émission.' };
+    }
+    function refusGeneral() {
+      if (!ouvert()) return 'La facture au temps passé s’ouvre avec les missions et le temps passé : demandez l’ouverture à Money Vibes.';
+      if (!admin()) return 'Seul l’associé prépare et émet les factures.';
+      return '';
+    }
+    function facturer(mid, mois) {
+      var r = refusGeneral(); if (r) return { ok: false, msg: r };
+      var c = candidats(mois), x = null; c.missions.forEach(function (y) { if (y.id === mid) x = y; });
+      if (!x) {
+        var dj = c.deja[mid]; if (dj) { var k = Object.keys(dj)[0]; return { ok: false, msg: phraseDeja(dj[k].f) }; }
+        return { ok: false, msg: 'Rien à facturer pour ' + moisNom(mois) + ' : le temps doit d’abord être validé par l’associé.' };
+      }
+      if (x.manque.length) return { ok: false, msg: 'Indiquez le taux horaire de ' + x.manque.join(' et ') + ' dans le Catalogue, puis revenez ici.' };
+      return creer(mid, mois, x.lignes);
+    }
+    function toutFacturer(mois) {
+      var r = refusGeneral(); if (r) return { ok: false, msg: r };
+      var c = candidats(mois), fids = [], bloques = [];
+      c.missions.forEach(function (x) { if (x.manque.length) { bloques.push(x.nom + ' (taux de ' + x.manque.join(' et ') + ')'); return; } var q = creer(x.id, mois, x.lignes); if (q.ok) fids.push(q.fid); });
+      if (!fids.length) return { ok: false, msg: bloques.length ? 'Indiquez d’abord les taux horaires manquants dans le Catalogue : ' + bloques.join(', ') + '.' : 'Rien à facturer pour ' + moisNom(mois) + ' : le temps doit d’abord être validé par l’associé.' };
+      return { ok: true, fids: fids, fid: fids[0], msg: pl(fids.length, 'brouillon préparé', 'brouillons préparés') + '. ' + (fids.length > 1 ? 'Ils prennent leur numéro' : 'Il prend son numéro') + ' HON- à l’émission.' + (bloques.length ? ' Pas préparé : ' + bloques.join(', ') + '.' : '') };
+    }
+    function nav(page) { var n = document.querySelector('.nav-item[data-page="' + page + '"]'); if (n) n.click(); }
+    function rafraichir() { rendre(); if (window.__lot8e173 && window.__lot8e173.vue && window.__lot8e173.vue().vue === 'facturer') window.__lot8e173.rendre(); }
+    function dire(r) { U.msg = r.ok ? r.msg : null; U.err = r.ok ? null : r.msg; U.fids = r.ok ? (r.fids || [r.fid]) : null; if (window.notify) { if (r.ok) notify('success', 'C’est préparé', esc(r.msg)); else notify('error', 'Pas possible', esc(r.msg)); } }
+
+    /* ── des phrases, pas des tableaux ── */
+    function messages(c) {
+      var out = [], m = M(), ids = c.ordre.filter(function (id) { return c.dos[id].fact || c.dos[id].min; }), pire = null, meilleur = null, cand = candidats(moisCourant());
+      ids.forEach(function (id) { var d = c.dos[id]; if (!pire || d.marge < c.dos[pire].marge) pire = id; if (d.marge > 0 && (!meilleur || d.marge > c.dos[meilleur].marge)) meilleur = id; });
+      if (pire && c.dos[pire].marge < 0) {
+        var d = c.dos[pire], f = genreDe(m, pire) === 'f', pf = !S.facturable[pire];
+        out.push({ ton: 'bad', id: pire, txt: d.nom + ' vous coûte plus ' + (f ? 'qu’elle' : 'qu’il') + ' ne rapporte : ' + fr(d.fact) + ' F facturés pour ' + fr(d.valo) + ' F de temps passé (' + hm(d.min) + '), soit ' + fcfa(d.marge) + '.' + (pf ? ' Son temps ne se facture pas en plus du forfait : proposez un avenant, ou facturez ses heures au temps passé.' : ' Pensez à facturer ses heures validées.'), flag: pf ? pire : null });
+      } else out.push({ ton: 'ok', txt: 'Aucun dossier ne vous coûte plus qu’il ne rapporte : chacun couvre son temps passé.' });
+      if (meilleur) { var b = c.dos[meilleur]; out.push({ ton: 'ok', txt: b.nom + ' est votre dossier le plus rentable : ' + fr(b.marge) + ' F de marge' + (pct(b) != null ? ' (' + pct(b) + ' % de ce que vous lui avez facturé)' : '') + '.' }); }
+      if (cand.missions.length) {
+        var un = cand.missions.length === 1 ? cand.missions[0] : null, apres = '';
+        if (un && !un.manque.length && c.dos[un.id]) { var d2 = c.dos[un.id], x2 = { fact: d2.fact + un.ht, marge: d2.marge + un.ht }; apres = ' En les facturant, sa marge passe de ' + fcfa(d2.marge) + ' à ' + fcfa(x2.marge) + '.'; }
+        out.push({ ton: 'warn', txt: 'Le temps validé de ' + moisNom(cand.mois) + ' n’est pas encore facturé : ' + hm(somme(cand.missions, function (x) { return x.min; })) + ' chez ' + cand.missions.map(function (x) { return x.nom; }).join(' et ') + ', soit ' + fr(somme(cand.missions, function (x) { return x.ht; })) + ' F HT à facturer.' + apres, facturer: true });
+      } else out.push({ ton: 'ok', txt: 'Tout le temps validé qui se facture est déjà dans une facture.' });
+      return out;
+    }
+    function lignesMem(x) { return x.lignes.map(function (l) { return esc(l.nom) + ' ' + hm(l.min) + ' × ' + (l.taux ? fr(l.taux) + ' F' : 'taux à fixer') + ' = ' + (l.taux ? fr(l.ht) + ' F' : '—'); }); }
+
+    /* ── Rendus : la page « Temps », vue « À facturer » ── */
+    function carteFacturer(x, mois, seule) {
+      var h = '<article class="tps-card" data-tft-carte="' + x.id + '" data-tft-min="' + x.min + '" data-tft-ht="' + x.ht + '"><div class="top"><div><b>' + esc(x.nom) + '</b><small>' + hm(x.min) + ' validées de ' + moisNom(mois) + ' · ' + fr(x.ht) + ' F HT, TVA en plus</small></div>' + (x.manque.length ? '<span class="tps-pill warn">Taux à fixer</span>' : '<span class="tps-pill info">À facturer</span>') + '</div>';
+      h += '<table class="tps-tbl tft-tbl"><thead><tr><th>Collaborateur</th><th class="n">Heures</th><th class="n">Taux</th><th class="n">Montant HT</th></tr></thead><tbody>' + x.lignes.map(function (l) { return '<tr><td>' + esc(l.nom) + '</td><td class="n">' + hm(l.min) + '</td><td class="n">' + (l.taux ? fr(l.taux) + ' F' : 'à fixer') + '</td><td class="n">' + (l.taux ? fr(l.ht) + ' F' : '—') + '</td></tr>'; }).join('') + '</tbody></table>';
+      if (x.manque.length) h += '<div class="tps-note warn">' + IC.warn + '<span>Le taux de ' + esc(x.manque.join(' et ')) + ' n’est pas indiqué : on ne peut pas facturer ses heures. <button type="button" class="tps-lien" data-tft-act="taux">Régler les taux</button></span></div>';
+      if (!seule) h += '<div class="tps-acts"><button type="button" class="btn btn-ghost btn-sm" data-tft-act="facturer" data-id="' + x.id + '" data-mois="' + mois + '"' + (x.manque.length || !admin() ? ' disabled' : '') + '>Facturer seulement ce dossier</button></div>';
+      return h + '</article>';
+    }
+    function carteDeja(mid, dj, m) {
+      var h = '<article class="tps-card off" data-tft-deja="' + mid + '"><div class="top"><div><b>' + esc(nomMission(m, mid)) + '</b><small>Déjà facturé : ' + hm(somme(Object.keys(dj), function (k) { return dj[k].min; })) + '</small></div><span class="tps-pill ok">' + IC.ok + ' Facturé</span></div>';
+      Object.keys(dj).forEach(function (k) {
+        var f = dj[k].f;
+        h += '<p class="tps-phrase">' + hm(dj[k].min) + ' dans ' + (f.numero ? 'la facture <b>' + esc(f.numero) + '</b>, émise le ' + jjmmaa(f.emiseLe) : 'un <b>brouillon</b> de facture (sans numéro)') + '. Ces heures ne se refacturent pas.</p><div class="tps-acts">'
+          + (f.etat === 'BROUILLON' && admin() ? '<button type="button" class="btn btn-primary btn-sm" data-tft-act="emettre" data-fid="' + f.id + '">Émettre la facture</button>' : '')
+          + '<button type="button" class="btn btn-ghost btn-sm" data-tft-act="voir" data-fid="' + f.id + '">Voir la facture</button></div>';
+      });
+      return h + '</article>';
+    }
+    function vueFacturer() {
+      var m = M(), t = T(); if (!m || !t) return '';
+      if (!admin()) return '<div class="tps-empty">Seul l’associé prépare les factures au temps passé.</div>';
+      if (!ouvert()) return '<div class="tps-empty"><p style="margin:0 0 0.6rem">La facture au temps passé s’ouvre avec les missions et le temps passé.</p><button type="button" class="btn btn-primary" data-tps-act="demander">Demander l’ouverture</button></div>';
+      var mois = moisCourant(), c = candidats(mois), h = '', dispo = moisDispo(), nvTot = somme(Object.keys(c.nonValide), function (k) { return c.nonValide[k]; });
+      if (U.msg) h += '<div class="tps-note ok" role="status" data-tft-msg>' + IC.ok + '<span>' + esc(U.msg) + (U.fids && U.fids.length ? ' <button type="button" class="tps-lien" data-tft-act="voir-liste">Voir les factures</button>' : '') + '</span></div>';
+      if (U.err) h += '<div class="tps-note bad" role="alert">' + IC.warn + '<span>' + esc(U.err) + '</span></div>';
+      if (dispo.length > 1) h += '<div class="tps-acts"><label style="display:flex;gap:0.4rem;align-items:center;font-size:0.82rem;color:var(--muted-fg)">Mois <select data-tft-f="mois" aria-label="Mois à facturer">' + dispo.map(function (k) { return '<option value="' + k + '"' + (k === mois ? ' selected' : '') + '>' + esc(moiLabel(k)) + '</option>'; }).join('') + '</select></label></div>';
+      if (c.missions.length) {
+        var pret = c.missions.filter(function (x) { return !x.manque.length; }), n = pret.length;
+        h += '<div class="tps-hero" data-tft-hero="afacturer" data-tft-min="' + c.min + '" data-tft-ht="' + c.ht + '"><div><b>' + hm(somme(c.missions, function (x) { return x.min; })) + ' validées de ' + moisNom(mois) + ' sont prêtes à facturer</b><span class="sub">' + fr(somme(c.missions, function (x) { return x.ht; })) + ' F HT, TVA en plus, chez ' + c.missions.map(function (x) { return esc(x.nom); }).join(' et ') + '. Une facture d’honoraires par dossier, numérotée à la suite des vôtres.</span></div>'
+          + '<div class="tps-acts"><button type="button" class="btn btn-primary" data-tft-act="tout" data-mois="' + mois + '"' + (n ? '' : ' disabled') + '>' + (n > 1 ? 'Tout facturer (' + n + ' factures)' : 'Facturer les ' + hm(pret.length ? pret[0].min : c.missions[0].min) + ' validées de ' + moisNom(mois)) + '</button></div></div>';
+        h += '<div class="tps-list">' + c.missions.map(function (x) { return carteFacturer(x, mois, c.missions.length === 1); }).join('') + '</div>';
+      } else {
+        var ok = Object.keys(c.deja).length;
+        h += '<div class="tps-hero ok" data-tft-hero="rien"><div><b>' + IC.ok + ' ' + (ok ? 'Tout le temps validé de ' + moisNom(mois) + ' est facturé' : 'Rien à facturer pour ' + moisNom(mois)) + '</b><span class="sub">' + (nvTot ? hm(nvTot) + ' attendent encore votre validation : une fois les semaines validées, elles arrivent ici.' : 'Le temps validé qui se facture arrive ici tout seul.') + '</span></div>' + (nvTot ? '<div class="tps-acts"><button type="button" class="btn btn-primary" data-tps-vue="equipe">Valider les semaines de l’équipe</button></div>' : '') + '</div>';
+      }
+      if (nvTot && c.missions.length) h += '<div class="tps-note">' + IC.info + '<span>' + hm(nvTot) + ' de ' + moisNom(mois) + ' ne sont pas encore validées par l’associé : elles ne se facturent pas. <button type="button" class="tps-lien" data-tps-vue="equipe">Valider les semaines de l’équipe</button></span></div>';
+      var dk = Object.keys(c.deja); if (dk.length) h += '<div class="tps-list">' + dk.map(function (k) { return carteDeja(k, c.deja[k], m); }).join('') + '</div>';
+      var nf = m.missions.filter(function (mi) { return signee(mi) && !S.facturable[mi.id]; });
+      if (nf.length) h += '<div class="tps-note">' + IC.info + '<span>Le temps de ' + nf.map(function (mi) { return '<b>' + esc(nomMission(m, mi.id)) + '</b>'; }).join(' et ') + ' ne se facture pas en plus du forfait ou de l’abonnement ; il compte dans la rentabilité. ' + nf.map(function (mi) { return '<button type="button" class="tps-lien" data-tft-act="flag" data-id="' + mi.id + '">Facturer aussi le temps de ' + esc(nomMission(m, mi.id)) + '</button>'; }).join(' · ') + '</span></div>';
+      return h;
+    }
+
+    /* ── la fiche dossier, onglet « Mission et factures » ── */
+    function rendDos() {
+      var el = rootDos; if (!el) return;
+      var m = M(), t = T(), d = window.dossierOuvert ? window.dossierOuvert() : null, h = '';
+      if (!m || !t || !d || d.mine) { el.innerHTML = ''; return; }
+      var mi = null; m.missions.forEach(function (x) { if (nomMission(m, x.id) === d.nom) mi = x; });
+      if (!mi) { el.innerHTML = ''; return; }
+      if (!ouvert()) { el.innerHTML = '<section class="tps-card off"><b>Temps à facturer</b><small>La facture au temps passé s’ouvre avec les missions et le temps passé.</small></section>'; return; }
+      if (!signee(mi)) { el.innerHTML = '<section class="tps-card off"><b>Temps à facturer</b><small>La mission n’est pas encore signée : il n’y a pas de temps à facturer.</small></section>'; return; }
+      var mois = moisCourant(), c = candidats(mois), x = null; c.missions.forEach(function (y) { if (y.id === mi.id) x = y; });
+      var dj = c.deja[mi.id], nv = c.nonValide[mi.id] || 0;
+      h += '<section class="tps-card" data-tft-dos-carte data-tft-min="' + (x ? x.min : 0) + '"><div class="top"><div><b>Temps à facturer chez ' + esc(d.nom) + '</b><small>Le temps validé de ' + moisNom(mois) + ', au taux de chaque collaborateur.</small></div>' + (x ? '<span class="tps-pill info">À facturer</span>' : S.facturable[mi.id] ? '<span class="tps-pill ok">À jour</span>' : '<span class="tps-pill mute">Compris dans le forfait</span>') + '</div>';
+      if (U.msg && U.fids && U.dos === mi.id) h += '<div class="tps-note ok" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
+      if (U.err && U.dos === mi.id) h += '<div class="tps-note bad" role="alert">' + IC.warn + '<span>' + esc(U.err) + '</span></div>';
+      if (!S.facturable[mi.id]) {
+        h += '<p class="tps-phrase">Le temps de ce dossier ne se facture pas en plus de ses honoraires : il compte seulement dans la rentabilité.</p>' + (admin() ? '<div class="tps-acts"><button type="button" class="btn btn-ghost btn-sm" data-tft-act="flag" data-id="' + mi.id + '">Facturer aussi son temps</button></div>' : '');
+      } else if (x) {
+        h += '<p class="tps-phrase"><b>' + hm(x.min) + '</b> validées de ' + moisNom(mois) + ' : ' + fr(x.ht) + ' F HT (' + lignesMem(x).join(' · ') + ').</p>';
+        if (x.manque.length) h += '<div class="tps-note warn">' + IC.warn + '<span>Le taux de ' + esc(x.manque.join(' et ')) + ' n’est pas indiqué : on ne peut pas facturer ses heures.</span></div>';
+        h += admin() ? '<div class="tps-acts"><button type="button" class="btn btn-primary" data-tft-act="facturer" data-id="' + mi.id + '" data-mois="' + mois + '"' + (x.manque.length ? ' disabled' : '') + '>Facturer les ' + hm(x.min) + ' validées de ' + moisNom(mois) + '</button></div>' : '<small>' + IC.lock + ' Seul l’associé prépare et émet les factures : il voit ce temps à facturer.</small>';
+      } else {
+        h += '<p class="tps-phrase">' + (dj ? 'Tout le temps validé de ' + moisNom(mois) + ' est déjà facturé.' : 'Rien de validé à facturer pour ' + moisNom(mois) + '.') + '</p>';
+        if (dj) Object.keys(dj).forEach(function (k) { var f = dj[k].f; h += '<small>' + hm(dj[k].min) + ' dans ' + (f.numero ? 'la facture ' + esc(f.numero) : 'un brouillon de facture, à émettre ci-dessus') + '. Ces heures ne se refacturent pas.</small>'; });
+      }
+      if (nv) h += '<small>' + IC.info + ' ' + hm(nv) + ' attendent la validation de l’associé : elles ne se facturent pas encore.</small>';
+      el.innerHTML = h + '</section>';
+    }
+
+    /* ── Catalogue : taux horaires de l'équipe ── */
+    function rendTaux() {
+      var el = rootTaux; if (!el) return;
+      var m = M(), t = T(); if (!m || !t) { el.innerHTML = ''; return; }
+      if (!ouvert()) { el.innerHTML = '<div class="tps-card off"><b>Taux horaires de l’équipe</b><small>Ils se règlent quand les missions et le temps passé sont ouverts.</small></div>'; return; }
+      if (!admin()) { el.innerHTML = '<div class="tps-card off"><b>Taux horaires de l’équipe</b><small>' + IC.lock + ' Réservé à l’associé du cabinet.</small></div>'; return; }
+      var h = '<div class="tps-card" data-tft-taux-carte><div class="top"><div><b>Taux horaires de l’équipe</b><small>Le taux facturé sert à facturer le temps passé ; le coût de l’heure sert à calculer la rentabilité. Seul l’associé les change.</small></div></div>';
+      if (U.errTaux) h += '<div class="tps-note bad" role="alert">' + IC.warn + '<span>' + esc(U.errTaux) + '</span></div>';
+      h += '<table class="tps-tbl tft-tbl"><thead><tr><th>Collaborateur</th><th class="n">Facturé</th><th class="n">Coût</th></tr></thead><tbody>';
+      TP.membres.forEach(function (x) {
+        var tx = S.taux[x.id] || { fact: 0, cout: 0 };
+        h += '<tr data-tft-membre="' + x.id + '"><td>' + esc(x.nom) + '<small>' + (x.role === 'admin' ? 'Associé' : 'Collaborateur') + (x.statut === 'suspended' ? ' · plus dans l’équipe' : x.statut === 'invited' ? ' · invité' : '') + '</small></td>'
+          + '<td class="n"><input type="number" min="0" step="500" inputmode="numeric" value="' + (tx.fact || '') + '" data-tft-taux-f="' + x.id + '" data-tft-k="fact" aria-label="Taux facturé de ' + esc(x.nom) + '"></td>'
+          + '<td class="n"><input type="number" min="0" step="500" inputmode="numeric" value="' + (tx.cout || '') + '" data-tft-taux-f="' + x.id + '" data-tft-k="cout" aria-label="Coût de l’heure de ' + esc(x.nom) + '"></td></tr>';
+      });
+      h += '</tbody></table><small>Taux en francs HT par heure. « Facturé » : ce que le client paie. « Coût » : ce que l’heure coûte au cabinet. Un membre qui a quitté l’équipe garde ses taux : ses heures passées restent comptées.</small>';
+      h += '<div class="tps-list"><b style="font-size:0.9rem">Quel temps se facture en plus ?</b>';
+      m.missions.forEach(function (mi) {
+        if (!signee(mi)) return;
+        h += '<label class="tft-opt"><input type="checkbox" data-tft-flag="' + mi.id + '"' + (S.facturable[mi.id] ? ' checked' : '') + '><span><b>' + esc(nomMission(m, mi.id)) + '</b><small>' + (S.facturable[mi.id] ? 'Le temps validé se facture à l’heure, en plus de l’abonnement.' : 'Le temps est compris dans le forfait ou l’abonnement.') + '</small></span></label>';
+      });
+      h += '</div><small>Un taux changé ne touche pas les factures déjà préparées ou émises : chaque ligne garde le taux du jour. Le coût de l’heure, lui, recalcule la rentabilité.</small></div>';
+      el.innerHTML = h;
+    }
+
+    /* ── la page « Rentabilité » ── */
+    function metriques(x) {
+      return '<div class="tft-mets"><div><small>Facturé</small><b>' + fr(x.fact) + '</b></div><div><small>Encaissé</small><b>' + fr(x.enc) + '</b></div><div><small>Temps valorisé</small><b>' + fr(x.valo) + '</b></div><div class="' + ton(x) + '"><small>Marge</small><b>' + dit(x) + '</b></div></div>';
+    }
+    function rendRent() {
+      var el = rootRent; if (!el) return;
+      var c = calc(); if (!c) { el.innerHTML = ''; return; }
+      var h = '<div class="tps-head"><div><h3>Rentabilité</h3><p>Ce que chaque dossier rapporte, une fois le temps de l’équipe compté. Vous êtes ' + esc(moi().name) + '.</p></div></div>';
+      if (!ouvert()) { el.innerHTML = h + '<div class="tps-empty"><p style="margin:0 0 0.6rem">La rentabilité s’ouvre avec les missions et le temps passé.</p><button type="button" class="btn btn-primary" data-tps-act="demander">Demander l’ouverture</button></div>'; return; }
+      if (!admin()) { el.innerHTML = h + '<div class="tps-empty" data-tft-refus>' + IC.lock + ' Réservé à l’associé du cabinet : la rentabilité montre ce que coûte le temps de chaque collaborateur.</div>'; return; }
+      var ms = messages(c);
+      h += '<div class="tps-list" data-tft-messages>' + ms.map(function (x) { return '<div class="tps-note ' + (x.ton === 'ok' ? 'ok' : x.ton) + ' tft-msg" data-tft-msg-ton="' + x.ton + '">' + (x.ton === 'ok' ? IC.ok : IC.warn) + '<span>' + esc(x.txt) + (x.flag && admin() ? ' <button type="button" class="tps-lien" data-tft-act="flag" data-id="' + x.flag + '">Facturer aussi son temps</button>' : '') + (x.facturer ? ' <button type="button" class="tps-lien" data-tft-act="aller-facturer">Facturer ce temps</button>' : '') + '</span></div>'; }).join('') + '</div>';
+      h += '<div class="tps-stat tft-kpi" data-tft-total data-tft-fact="' + c.tot.fact + '" data-tft-enc="' + c.tot.enc + '" data-tft-valo="' + c.tot.valo + '"><div>Facturé<b>' + fr(c.tot.fact) + '</b><small>F HT, avoirs déduits</small></div><div>Encaissé<b>' + fr(c.tot.enc) + '</b><small>F HT reçus</small></div><div>Temps valorisé<b>' + fr(c.tot.valo) + '</b><small>F, au coût de l’heure</small></div><div class="' + ton(c.tot) + '">Marge<b>' + dit(c.tot) + '</b><small>facturé − temps valorisé</small></div></div>';
+      h += '<div class="tps-chips" role="group" aria-label="Par quoi regarder">'
+        + [['dossiers', 'Par dossier et mission'], ['collab', 'Par collaborateur'], ['mois', 'Par mois']].map(function (v) { return '<button type="button" class="tps-chip" data-tft-vue="' + v[0] + '" aria-pressed="' + (U.vue === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>';
+      h += '<div class="tps-list" data-tft-vue-liste="' + U.vue + '">';
+      if (U.vue === 'collab') {
+        TP.membres.forEach(function (mb) { var x = c.mem[mb.id]; if (!x) return; h += '<article class="tps-card" data-tft-ligne="' + x.id + '" data-tft-fact="' + x.fact + '" data-tft-enc="' + x.enc + '" data-tft-valo="' + x.valo + '"><div class="top"><div><b>' + esc(x.nom) + '</b><small>' + hm(x.min) + ' sur les dossiers' + (mb.statut === 'suspended' ? ' · ne fait plus partie de l’équipe' : '') + '</small></div><span class="tps-pill ' + ton(x) + '">' + dit(x) + '</span></div>' + metriques(x) + '</article>'; });
+        if (c.sans.fact || c.sans.enc) h += '<small>Honoraires sans temps noté : ' + fr(c.sans.fact) + ' F facturés, non attribués à un collaborateur.</small>';
+        h += '<small>La part d’un collaborateur : les honoraires de chaque dossier, au prorata de ses heures sur ce dossier.</small>';
+      } else if (U.vue === 'mois') {
+        Object.keys(c.mois).sort().forEach(function (k) { var x = c.mois[k]; h += '<article class="tps-card" data-tft-ligne="' + k + '" data-tft-fact="' + x.fact + '" data-tft-enc="' + x.enc + '" data-tft-valo="' + x.valo + '"><div class="top"><div><b>' + esc(moiLabel(k)) + '</b><small>' + (k === 'AVANT' ? 'Temps repris sans détail : à ne pas comparer aux mois suivants.' : 'Honoraires émis ce mois-là, contre le temps noté ce mois-là.') + '</small></div><span class="tps-pill ' + ton(x) + '">' + dit(x) + '</span></div>' + metriques(x) + '</article>'; });
+        var dn = Object.keys(c.mois).sort().pop(), cm = candidats(moisCourant());
+        if (dn && dn !== 'AVANT' && c.mois[dn].marge < 0 && cm.missions.length) h += '<div class="tps-note">' + IC.info + '<span>Le mois de ' + moisNom(dn) + ' est en perte tant que le temps validé n’est pas facturé : ' + hm(cm.min) + ' sont prêtes à facturer. <button type="button" class="tps-lien" data-tft-act="aller-facturer">Les facturer</button></span></div>';
+      } else {
+        c.ordre.forEach(function (id) {
+          var x = c.dos[id], mi = missionDe(M(), id); if (!signee(mi) && !x.fact && !x.min) return;
+          h += '<article class="tps-card' + (x.marge < 0 ? ' bad' : '') + '" data-tft-ligne="' + id + '" data-tft-fact="' + x.fact + '" data-tft-enc="' + x.enc + '" data-tft-valo="' + x.valo + '"><div class="top"><div><b>' + esc(x.nom) + '</b><small>Mission' + (mi ? ' depuis le ' + jjmmaa(mi.effet) : '') + ' · ' + hm(x.min) + ' notées · ' + (S.facturable[id] ? 'temps facturé en plus' : 'temps compris dans le forfait') + '</small></div><span class="tps-pill ' + ton(x) + '">' + dit(x) + '</span></div>' + metriques(x) + '</article>';
+        });
+        var nn = c.ordre.filter(function (id) { return !signee(missionDe(M(), id)) && !c.dos[id].fact && !c.dos[id].min; }).length;
+        if (nn) h += '<small>' + pl(nn, 'mission pas encore signée n’apparaît', 'missions pas encore signées n’apparaissent') + ' pas : elles n’ont ni honoraires ni temps.</small>';
+      }
+      h += '</div>';
+      if (c.interne.min) h += '<small>Le temps de la vie du cabinet (réunions, formation) n’est rattaché à aucun dossier : ' + hm(c.interne.min) + ', soit ' + fr(c.interne.valo) + ' F de temps valorisé, non compté dans les marges ci-dessus.</small>';
+      var mq = Object.keys(c.manque).map(nomDe); if (mq.length) h += '<div class="tps-note warn">' + IC.warn + '<span>Le coût de l’heure de ' + esc(mq.join(' et ')) + ' n’est pas indiqué : son temps compte pour zéro.</span></div>';
+      h += '<div class="tps-acts"><button type="button" class="btn btn-ghost btn-sm" data-tft-act="taux">Régler les taux horaires</button></div>';
+      h += '<small>Marge = facturé HT (avoirs déduits) − temps valorisé au coût de l’heure de chaque collaborateur. L’encaissé est montré à côté : il ne change pas la marge.</small>';
+      el.innerHTML = h;
+    }
+    function majNav() { var n = document.querySelector('.nav-item[data-page="rentabilite"]'); if (n) n.hidden = !admin(); }
+    function rendre() { if (!S) return; rendDos(); rendTaux(); rendRent(); majNav(); }
+
+    /* ── gestes ── */
+    function agir(a, b) {
+      var r;
+      switch (a) {
+        case 'facturer': {
+          r = facturer(b.dataset.id, b.dataset.mois || moisCourant()); U.dos = b.dataset.id; dire(r);
+          if (r.ok) { rafraichir(); window.__lot8mis.ouvrir({ k: 'emettre', fid: r.fid }); } else rafraichir();
+          return;
+        }
+        case 'tout': {
+          r = toutFacturer(b.dataset.mois || moisCourant()); U.dos = null; dire(r); rafraichir();
+          if (r.ok && r.fids.length === 1) window.__lot8mis.ouvrir({ k: 'emettre', fid: r.fids[0] });
+          return;
+        }
+        case 'emettre': window.__lot8mis.ouvrir({ k: 'emettre', fid: b.dataset.fid }); return;
+        case 'voir': window.__lot8mis.ouvrir({ k: 'facture', fid: b.dataset.fid }); return;
+        case 'voir-liste': nav('honoraires'); return;
+        case 'flag': {
+          if (!admin()) { dire({ ok: false, msg: 'Seul l’associé règle ce qui se facture au temps passé.' }); rafraichir(); return; }
+          S.facturable[b.dataset.id] = !S.facturable[b.dataset.id]; S.modif = true; U.msg = S.facturable[b.dataset.id] ? 'Le temps de ce dossier se facture maintenant en plus de ses honoraires.' : 'Le temps de ce dossier est de nouveau compris dans ses honoraires.'; U.err = null; U.fids = null; rafraichir(); return;
+        }
+        case 'taux': nav('catalogue'); return;
+        case 'aller-facturer': { nav('temps'); setTimeout(function () { var t = window.__lot8e173; if (t && t.aller) t.aller('facturer'); }, 10); return; }
+      }
+    }
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-tft-act]');
+      if (b && !b.disabled) { agir(b.dataset.tftAct, b); return; }
+      var v = ev.target.closest && ev.target.closest('[data-tft-vue]');
+      if (v && rootRent && rootRent.contains(v)) { U.vue = v.dataset.tftVue; rendRent(); return; }
+      if (!ev.target.closest || !ev.target.closest('[data-tft-root]')) setTimeout(function () { if (S) rendre(); }, 0);
+    });
+    document.addEventListener('change', function (ev) {
+      var t = ev.target; if (!t.closest) return;
+      if (t.dataset.tftF === 'mois') { U.mois = t.value; U.msg = U.err = null; U.fids = null; rafraichir(); return; }
+      if (t.dataset.tftTauxF) {
+        var id = t.dataset.tftTauxF, k = t.dataset.tftK, v = Math.round(+t.value);
+        if (!admin()) { U.errTaux = 'Seul l’associé change les taux horaires.'; rendTaux(); return; }
+        if (!(v >= 0) || t.value === '' || v > 1000000) { U.errTaux = 'Indiquez un montant en francs, par exemple 10 000.'; rendTaux(); return; }
+        S.taux[id] = S.taux[id] || { fact: 0, cout: 0 }; S.taux[id][k] = v; S.modif = true; U.errTaux = '';
+        if (window.notify) notify('success', 'Taux enregistré', esc(nomDe(id)) + ' : ' + (k === 'fact' ? 'facturé ' : 'coût de l’heure ') + fr(v) + ' F. Les factures déjà préparées gardent leur taux.');
+        rafraichir(); return;
+      }
+      if (t.dataset.tftFlag) {
+        if (!admin()) { rendTaux(); return; }
+        S.facturable[t.dataset.tftFlag] = t.checked; S.modif = true; rafraichir();
+      }
+    });
+    var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(function () { if (S) { U.msg = U.err = null; U.fids = null; rafraichir(); } }, 0); });
+
+    function remettre() {
+      S = { taux: cp(D0.taux), facturable: cp(D0.facturable), modif: false };
+      U = { vue: 'dossiers', mois: null, msg: null, err: null, fids: null, dos: null, errTaux: '', ferme: false };
+      rendre();
+    }
+
+    /* ═════ Contrôle : window.__lot8e174.verifier() rend [] si tout tient ═════ */
+    function verifier() {
+      var bad = [], m = M(), t = T();
+      function eq(a, b, x) { if (a !== b) bad.push(x + ' : ' + a + ' ≠ ' + b); }
+      if (!m || !t) return ['FE-144 ou FE-173 absent'];
+      var c = calc(), i;
+      /* 1 · une seule source par fait : mêmes totaux par dossier, par collaborateur et par mois */
+      var sm = { fact: 0, enc: 0, valo: 0 }, sc = { fact: 0, enc: 0, valo: 0 }, so = { fact: 0, enc: 0, valo: 0 };
+      c.ordre.forEach(function (id) { var d = c.dos[id]; sm.fact += d.fact; sm.enc += d.enc; sm.valo += d.valo; eq(d.marge, d.fact - d.valo, id + ' : marge ≠ facturé − valorisé'); if (d.enc > d.fact) bad.push(id + ' : encaissé > facturé'); });
+      Object.keys(c.mem).forEach(function (k) { var x = c.mem[k]; sc.fact += x.fact; sc.enc += x.enc; sc.valo += x.valo; eq(x.marge, x.fact - x.valo, k + ' : marge de collaborateur'); });
+      sc.fact += c.sans.fact; sc.enc += c.sans.enc;
+      Object.keys(c.mois).forEach(function (k) { var x = c.mois[k]; so.fact += x.fact; so.enc += x.enc; so.valo += x.valo; eq(x.marge, x.fact - x.valo, k + ' : marge du mois'); });
+      ['fact', 'enc', 'valo'].forEach(function (k) { eq(sc[k], sm[k], 'collaborateurs ≠ dossiers (' + k + ')'); eq(so[k], sm[k], 'mois ≠ dossiers (' + k + ')'); eq(c.tot[k], sm[k], 'total ≠ dossiers (' + k + ')'); });
+      eq(c.tot.marge, c.tot.fact - c.tot.valo, 'marge totale');
+      var ht = 0; m.factures.forEach(function (f) { if (f.etat === 'EMISE') ht += f.ht; }); m.avoirs.forEach(function (a) { ht -= a.ht; });
+      eq(c.tot.fact, ht, 'facturé ≠ HT émis − avoirs de FE-144');
+      var bil = window.__lot8mis.bilan(null); if (c.tot.enc > bil.encaisse) bad.push('encaissé HT > encaissé TTC de FE-144');
+      /* temps : somme des saisies = somme par dossier + cabinet */
+      var tout = somme(TP.anterieur, function (a) { return a.min; }) + somme(t.entrees, function (e) { return e.min; });
+      eq(somme(c.ordre, function (id) { return c.dos[id].min; }) + c.interne.min, tout, 'minutes : dossiers + cabinet ≠ saisies de FE-173');
+      eq(somme(Object.keys(c.mem), function (k) { return c.mem[k].min; }), somme(c.ordre, function (id) { return c.dos[id].min; }), 'minutes : collaborateurs ≠ dossiers');
+      /* 2 · les lignes de facture au temps : heures × taux = montant, un temps n'est repris qu'une fois, en semaine validée, sur la bonne mission */
+      var vus = {}, nl = 0;
+      m.factures.forEach(function (f) {
+        f.lignes.forEach(function (l) {
+          if (!l.tps) return; nl++;
+          eq(l.tpsMin, somme(l.tps, function (id) { var e = null; t.entrees.forEach(function (x) { if (x.id === id) e = x; }); if (!e) bad.push(f.id + ' : temps ' + id + ' inconnu'); return e ? e.min : 0; }), f.id + ' : minutes de la ligne ≠ somme des temps repris');
+          eq(l.pu, valo(l.tpsMin, l.tpsTaux), f.id + ' : montant ≠ heures × taux');
+          eq(l.qte, 1, f.id + ' : quantité d’une ligne au temps');
+          l.tps.forEach(function (id) {
+            if (vus[id]) bad.push(id + ' : temps facturé deux fois'); vus[id] = 1;
+            var e = null; t.entrees.forEach(function (x) { if (x.id === id) e = x; });
+            if (e) { eq(e.mission, f.mission, id + ' : temps d’une autre mission'); eq(e.membre, l.tpsMembre, id + ' : temps d’un autre collaborateur'); eq(semStatut(t, e.membre, lundi(e.date)), 'VERROUILLEE', id + ' : temps non validé dans une facture'); if (e.mission === 'INTERNE') bad.push(id + ' : temps du cabinet facturé'); }
+          });
+        });
+        if (f.lignes.some(function (l) { return l.tps; })) { var mi = missionDe(m, f.mission); if (!signee(mi)) bad.push(f.id + ' : facture au temps sur une mission non signée'); if (f.etat === 'EMISE') eq(/^HON-\d{4}-\d{6}$/.test(f.numero || ''), true, f.id + ' : facture au temps hors de la série HON-'); else eq(f.numero, null, f.id + ' : un brouillon au temps a un numéro'); }
+      });
+      /* 3 · à facturer : jamais du non validé, jamais du déjà repris, jamais du cabinet */
+      moisDispo().forEach(function (k) {
+        var cd = candidats(k), mq = marques();
+        cd.missions.forEach(function (x) {
+          eq(x.min, somme(x.lignes, function (l) { return l.min; }), k + ' ' + x.id + ' : minutes à facturer');
+          eq(x.ht, somme(x.lignes, function (l) { return l.ht; }), k + ' ' + x.id + ' : montant à facturer');
+          x.lignes.forEach(function (l) { eq(l.ht, valo(l.min, l.taux), k + ' ' + x.id + ' ' + l.membre + ' : heures × taux'); l.ids.forEach(function (id) { var e = null; t.entrees.forEach(function (y) { if (y.id === id) e = y; }); if (mq[id]) bad.push(id + ' : proposé alors que déjà facturé'); if (e && semStatut(t, e.membre, lundi(e.date)) !== 'VERROUILLEE') bad.push(id + ' : proposé sans validation'); if (e && e.mission === 'INTERNE') bad.push(id + ' : temps du cabinet proposé'); }); });
+          if (!S.facturable[x.id]) bad.push(x.id + ' : proposé alors que son temps ne se facture pas');
+        });
+      });
+      /* 4 · taux */
+      Object.keys(S.taux).forEach(function (k) { var x = S.taux[k]; if (!(x.fact >= 0 && x.cout >= 0) || Math.round(x.fact) !== x.fact || Math.round(x.cout) !== x.cout) bad.push(k + ' : taux non entier'); });
+      TP.membres.forEach(function (mb) { if (c.mem[mb.id] && !cout(mb.id)) { /* signalé à l'écran, pas une erreur de calcul */ } });
+      /* 5 · le générateur : tant que rien n'a bougé, les chiffres à l'écran sont ceux qu'il a calculés */
+      var A = D0.attendus, sg = A.signature;
+      if (!S.modif && t.entrees.length === sg.entrees && somme(t.entrees, function (e) { return e.min; }) === sg.minutes && t.semaines.filter(function (s2) { return s2.statut === 'VERROUILLEE'; }).length === sg.verrouillees && m.factures.length === sg.factures && m.avoirs.length === sg.avoirs) {
+        c.ordre.forEach(function (id) { var d = c.dos[id], g = A.dossiers[id]; ['fact', 'enc', 'min', 'valo', 'marge'].forEach(function (q) { if (d[q] !== g[q]) bad.push('générateur : ' + id + '.' + q + ' (' + d[q] + ' ≠ ' + g[q] + ')'); }); });
+        Object.keys(A.collaborateurs).forEach(function (k) { var d = c.mem[k], g = A.collaborateurs[k]; ['fact', 'enc', 'min', 'valo', 'marge'].forEach(function (q) { if (!d || d[q] !== g[q]) bad.push('générateur : ' + k + '.' + q); }); });
+        Object.keys(A.mois).forEach(function (k) { var d = c.mois[k], g = A.mois[k]; ['fact', 'enc', 'valo', 'marge'].forEach(function (q) { if (!d || d[q] !== g[q]) bad.push('générateur : mois ' + k + '.' + q); }); });
+        ['fact', 'enc', 'valo', 'marge'].forEach(function (q) { if (c.tot[q] !== A.total[q]) bad.push('générateur : total.' + q); });
+        var g1 = A.aFacturer['2026-11'], c1 = candidats('2026-11'); if (c1.missions.length !== Object.keys(g1).length) bad.push('générateur : missions à facturer');
+        c1.missions.forEach(function (x) { var g = g1[x.id]; if (!g || g.min !== x.min || g.ht !== x.ht) bad.push('générateur : à facturer ' + x.id); });
+      }
+      /* 6 · écrans */
+      var txt = '';
+      document.querySelectorAll('[data-tft-root]').forEach(function (r) { var k = r.cloneNode(true); k.querySelectorAll('[data-note]').forEach(function (e) { e.remove(); }); txt += ' ' + k.textContent; });
+      var vf = document.querySelector('[data-tps-page] [data-tft-hero]'); if (vf) txt += ' ' + vf.textContent;
+      var mt = /\b(TEMPS_DEJA_FACTURE|TAUX_MANQUANT|[A-Z]{3,}(?:_[A-Z]{2,})+)\b/.exec(txt); if (mt) bad.push('un code de refus est visible : ' + mt[1]);
+      if (/\b(400|401|403|404|409|422|429|500|503) [A-Z]+_[A-Z_]+/.test(txt)) bad.push('un code HTTP est visible');
+      if (!admin()) {
+        ok2(!document.querySelector('[data-tft-rent] [data-tft-mets], [data-tft-rent] .tft-mets, [data-tft-rent] [data-tft-total]'), 'un collaborateur voit des marges');
+        ok2(!document.querySelector('[data-tft-taux] input'), 'un collaborateur voit des taux');
+        ok2(!document.querySelector('[data-tft-act="facturer"]:not([disabled]), [data-tft-act="tout"]:not([disabled])'), 'un collaborateur peut facturer');
+        ok2(!document.querySelector('[data-tps-vue="facturer"]'), 'un collaborateur voit « À facturer »');
+      } else if (ouvert() && rootRent && rootRent.innerHTML) {
+        var tt = rootRent.querySelector('[data-tft-total]'); if (tt) { eq(+tt.dataset.tftFact, c.tot.fact, 'écran : facturé total'); eq(+tt.dataset.tftValo, c.tot.valo, 'écran : valorisé total'); }
+        var lg = rootRent.querySelectorAll('[data-tft-ligne]'), sf2 = 0, sv = 0; lg.forEach(function (r) { sf2 += +r.dataset.tftFact; sv += +r.dataset.tftValo; });
+        if (lg.length && tt && U.vue === 'dossiers') { eq(sf2, c.tot.fact, 'écran : somme des dossiers = total facturé'); eq(sv, c.tot.valo, 'écran : somme des dossiers = total valorisé'); }
+        if (lg.length && tt && U.vue === 'mois') { eq(sf2, c.tot.fact, 'écran : somme des mois = total facturé'); eq(sv, c.tot.valo, 'écran : somme des mois = total valorisé'); }
+        if (lg.length && tt && U.vue === 'collab') { eq(sf2 + c.sans.fact, c.tot.fact, 'écran : collaborateurs + sans temps = total facturé'); eq(sv, c.tot.valo, 'écran : somme des collaborateurs = total valorisé'); }
+      }
+      var dc = document.querySelector('[data-tft-dos-carte]'), bt = dc && dc.querySelector('[data-tft-act="facturer"]');
+      if (bt) { var cc = candidats(bt.dataset.mois), xx = null; cc.missions.forEach(function (y) { if (y.id === bt.dataset.id) xx = y; }); eq(bt.textContent, 'Facturer les ' + hm(xx ? xx.min : -1) + ' validées de ' + moisNom(bt.dataset.mois), 'dossier : bouton ≠ heures validées'); }
+      var hr = document.querySelector('[data-tps-page] [data-tft-hero="afacturer"]'); if (hr) { var cm = candidats(moisCourant()); eq(+hr.dataset.tftMin, cm.min, 'À facturer : heures de l’écran'); eq(+hr.dataset.tftHt, cm.ht, 'À facturer : montant de l’écran'); }
+      return bad;
+      function ok2(c2, x) { if (!c2) bad.push(x); }
+    }
+    /* essai forcé : refaire une facture avec des temps déjà repris doit être refusé, en phrase, sans rien changer */
+    function tenter() {
+      var m = M(), mq = marques(), ids = Object.keys(mq), avant = m.factures.length;
+      if (!ids.length) return { refuse: false, phrase: 'Aucun temps n’est encore facturé : préparez d’abord une facture.', intact: true };
+      var f = mq[ids[0]], l0 = null; f.lignes.forEach(function (l) { if (!l0 && l.tps && l.tps.indexOf(ids[0]) >= 0) l0 = l; });
+      var r = creer(f.mission, moisCourant(), [{ membre: l0.tpsMembre, nom: nomDe(l0.tpsMembre), min: 15, taux: l0.tpsTaux, ht: valo(15, l0.tpsTaux), ids: [ids[0]] }]);
+      U.err = r.ok ? null : r.msg; U.msg = null; rafraichir();
+      return { refuse: !r.ok, phrase: r.msg, intact: M().factures.length === avant };
+    }
+
+    /* ═════ Banc d'essai ═════ */
+    function banc(k) {
+      var m = moi(), r;
+      if (k === 'neuf') { if (window.__lot8mis) window.__lot8mis.rejouer(); if (window.__lot8e173) window.__lot8e173.rejouer(); remettre(); rafraichir(); return; }
+      if (k === 'brouillon') { r = toutFacturer(moisCourant()); dire(r); }
+      else if (k === 'emise') { r = toutFacturer(moisCourant()); dire(r); if (r.ok) r.fids.forEach(function (id) { window.__lot8mis.emettre(id); }); if (r.ok) { U.msg = 'Facture émise : elle est dans la série HON- de Facturation des clients.'; } }
+      else if (k === 'valider') { var v = window.__lot8e173.validerEquipe(); U.msg = v && v.msg || null; U.err = v && !v.ok ? v.msg : null; }
+      else if (k === 'refacturer') { tenter(); return; }
+      else if (k === 'tauxvide') { S.taux.kofi.fact = 0; S.modif = true; U.msg = U.err = null; }
+      else if (k === 'golfe') { S.facturable['M-GOLFE'] = !S.facturable['M-GOLFE']; S.modif = true; }
+      else if (k === 'ferme') U.ferme = true;
+      else if (k === 'ouvert') U.ferme = false;
+      else if (k === 'kofi' || k === 'awa' || k === 'emmanuel') { if (window.membreConnecte && window.membreConnecte.choisir) window.membreConnecte.choisir(k); }
+      rafraichir();
+    }
+    document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-tft-bench]'); if (b) banc(b.dataset.tftBench); });
+
+    window.__lot8e174 = {
+      verifier: verifier, etat: function () { return S; }, vue: function () { return U; }, rejouer: function () { remettre(); }, banc: banc, tenter: tenter,
+      calc: calc, candidats: candidats, marques: marques, facturer: function (mid, mois) { var r = facturer(mid, mois || moisCourant()); dire(r); rafraichir(); return r; },
+      toutFacturer: function (mois) { var r = toutFacturer(mois || moisCourant()); dire(r); rafraichir(); return r; },
+      vueFacturer: vueFacturer, nbAfacturer: nbAfacturer, moisDef: moisDef, rendre: rendre
     };
     remettre();
   })();
