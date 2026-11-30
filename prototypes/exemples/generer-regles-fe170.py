@@ -139,15 +139,16 @@ def main():
     chemin = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ICI, '..', 'prospera-prototype.html')
     H = lire(chemin)
     fac = json_de(H, 'facData')
-    ime = json_de(H, 'imeData')
+    PU = json_de(H, 'planDossierData')     # le plan UNIQUE d'Ets Kossi (generer-plan-dossier.py) : lu, jamais recopié ici
+    K = PU['plan']['kossi']
     refs = fac['plan']['refs']
-    propres = fac['plan']['propres']
+    propres = {n: K[n] for n in PU['propres']}
 
     def libelle(n):
         if n in propres:
             return propres[n]
-        if n in ime['plan']['kossi']:
-            return ime['plan']['kossi'][n]
+        if n in K:
+            return K[n]
         if n in refs:
             return refs[n]
         for k in range(len(n) - 1, 2, -1):
@@ -155,15 +156,8 @@ def main():
                 return refs[n[:k]]
         raise AssertionError('compte sans libellé : ' + n)
 
-    # ── Plan d'Ets Kossi pour les règles : ce que FE-149 propose + ce que FE-169 tient d'office ──
-    plan = []
-    for c in fac['comptes']:
-        plan.append({'n': c['n'], 'actif': c.get('actif', True)})
-    for n in ime['plan']['kossi']:
-        if re.match(r'^6', n) and not any(c['n'] == n for c in plan):
-            plan.append({'n': n, 'actif': True})
-    for c in plan:
-        c['l'] = libelle(c['n'])
+    # ── Plan d'Ets Kossi pour les règles : le plan unique ; seuls les comptes DÉSACTIVÉS (FE-149) ne sont plus proposés ──
+    plan = [{'n': n, 'actif': n not in PU['desactives']['kossi'], 'l': K[n]} for n in K]
     assert any(c['n'] == '605900' and not c['actif'] for c in plan), 'le compte désactivé de FE-149 a changé'
     assert not any(c['n'] == '625' for c in plan), '625 ne doit pas être au plan d\'Ets Kossi (cas « non appliquée »)'
     # Modèle du cabinet (FE-148) : un compte de règle du cabinet doit être connu du référentiel (trois premiers chiffres)
@@ -312,7 +306,7 @@ def main():
     attendu = {'regles': len(regles), 'cabinet': 4, 'dossier': 5, 'historique': len(hist), 'essais': essais, 'echantillons': dict((e['id'], e['attendu']) for e in ech),
                'pieces': pieces, 'propositions': sorted(p['tiers'] for p in props)}
     assert sum(1 for r in regles if r['portee'] == 'cabinet') == attendu['cabinet'] and sum(1 for r in regles if r['portee'] == 'dossier') == attendu['dossier']
-    out = {'auj': AUJ, 'par': PAR, 'debut': DEBUT, 'fin': FIN, 'dossier': {'id': 'kossi', 'nom': 'Ets Kossi Distribution'}, 'plan': plan, 'modele': modele,
+    out = {'auj': AUJ, 'par': PAR, 'debut': DEBUT, 'fin': FIN, 'dossier': {'id': 'kossi', 'nom': 'Ets Kossi Distribution'}, 'modele': modele,
            'axes': AXES, 'regles': regles, 'historique': hist, 'suggestions': dict((k, v_) for k, v_ in suggestions.items()), 'echantillons': ech,
            'memoire': memoire, 'attendu': attendu}
     sys.stdout.buffer.write(json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode('utf-8'))

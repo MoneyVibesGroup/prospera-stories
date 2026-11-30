@@ -3,7 +3,7 @@
 """FE-172 : les écritures récurrentes du dossier et la lecture d'une pièce par l'assistant (données de #recData du prototype).
 
 Ce que le script fabrique, et ce qu'il lit :
-  - il LIT le plan de chaque comptabilité (#broData de FE-171), les mois clos (#clmData de FE-160) et le total des factures (#facData de FE-149) ;
+  - il LIT le plan UNIQUE de chaque comptabilité (#planDossierData), les mois clos (#clmData de FE-160) et le total des factures (#facData de FE-149) ;
   - l'échéancier de l'emprunt du camion se CALCULE (25 000 000 FCFA, 12 % l'an, 48 mois, le projet de FE-140/FE-152 : mensualité 658 346,
     dernière échéance 658 339, intérêts 6 600 601 : les chiffres de la fiche « Le projet » de FE-152) ; capital et intérêts séparés à chaque échéance ;
   - les modèles de départ (loyer, abonnement TOGOCOM), les suggestions « faire revenir chaque mois » et trois pièces que la lecture automatique n'a pas lues.
@@ -53,7 +53,7 @@ def main():
     chemin = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ICI, '..', 'prospera-prototype.html')
     H = lire(chemin)
     BRO, CLM, FAC = json_de(H, 'broData'), json_de(H, 'clmData'), json_de(H, 'facData')
-    plan = BRO['plan']
+    plan = json_de(H, 'planDossierData')['plan']    # le plan UNIQUE de chaque comptabilité (generer-plan-dossier.py) : lu, jamais recopié ici
     clos = [m['m'] for m in CLM['mois']['kossi'] if m['statut'] == 'CLOS']
     assert clos == list(range(1, max(clos) + 1)), 'les mois clos de FE-160 ne se suivent pas'
     refs = FAC['plan']['refs']

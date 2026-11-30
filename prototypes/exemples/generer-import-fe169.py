@@ -3,9 +3,11 @@
 """FE-169 : importer des écritures depuis un fichier (données de #imeData du prototype).
 
 Le script LIT, dans le prototype :
-  - #anoData (FE-163) : les colonnes du fichier des écritures, le plan des comptes d'Ets Kossi (ceux de son journal), les mois clos
-    (janvier à juillet), les écritures de ses achats (pour vérifier que le fichier d'exemple n'en reprend aucune) ;
-  - #ecrData (FE-159) : le plan et les écritures du cabinet (idem) ;
+  - #planDossierData (generer-plan-dossier.py) : le plan UNIQUE d'Ets Kossi et celui du cabinet (jamais recopiés ici) ; les comptes de l'exemple que
+    les gestes ajoutent (625, 632, 658 ; 604, 622, 625, 631 pour le cabinet) doivent en être ABSENTS au départ ;
+  - #anoData (FE-163) : les colonnes du fichier des écritures, les mois clos (janvier à juillet), les écritures de ses achats (pour vérifier que
+    le fichier d'exemple n'en reprend aucune) ;
+  - #ecrData (FE-159) : les écritures du cabinet (idem) ;
   - le générateur de FE-148 (generer-plan-sage-fe148.py) : le référentiel des comptes SYSCOHADA que Prospera propose, d'où viennent
     les libellés des comptes qu'on « crée » à l'import (aucun numéro de compte n'est inventé).
 Il FABRIQUE deux fichiers d'exemple au format documenté de l'import (un par comptabilité) : celui d'Ets Kossi sort « d'un autre
@@ -252,9 +254,7 @@ def main():
     clos = ANO['closJusquaMois']
     assert clos == 7 and ANO['annee'] == ANNEE and ANO['auj'] == AUJ, 'FE-163 a changé de calendrier'
 
-    plan = {'kossi': dict(ANO['plan']), 'cabinet': dict(ECR['plan'])}
-    for c in ('601', '611', '631'):
-        plan['kossi'][c] = REF[c]
+    plan = json_de(H, 'planDossierData')['plan']    # le plan UNIQUE de chaque comptabilité : lu, jamais recopié
     for c in plan['kossi']:
         assert plan['kossi'][c], 'compte sans libellé : ' + c
     # les comptes que FE-163 range dans le journal d'Ets Kossi sont tous au plan d'Ets Kossi
@@ -313,7 +313,7 @@ def main():
 
     out = {
         'auj': AUJ, 'annee': ANNEE, 'par': PAR_DEF, 'closJusquaMois': clos, 'colonnes': ANO['colonnes'],
-        'comptas': ANO['comptas'], 'plan': plan, 'ref': REF, 'journaux': JOURNAUX,
+        'comptas': ANO['comptas'], 'ref': REF, 'journaux': JOURNAUX,
         'exemples': fichiers, 'modele': modele, 'entete': MODELE_ENTETE.split(';'), 'attendu': attendu,
     }
     sys.stdout.write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))

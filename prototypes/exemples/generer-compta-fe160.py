@@ -33,13 +33,22 @@ PAR_DEF = 'Awa Diallo'
 TX_TVA = 18
 TOLERANCE_TVA = 0.5            # points de pourcentage, par dossier (paramétrable, STORY-1148 AC-3)
 
-PLAN = {
-    '476': "Charges constatées d'avance", '477': "Produits constatés d'avance", '408': 'Fournisseurs, factures non parvenues',
-    '418': 'Clients, produits à recevoir (factures à établir)', '443': 'État, TVA facturée',
-    '4452': 'État, TVA récupérable sur achats', '616': "Primes d'assurance", '6052': 'Fournitures non stockables (eau, énergie)',
-    '605': 'Autres achats', '706': 'Services vendus', '707': 'Produits accessoires',
-    '571': 'Caisse siège social', '585': 'Virements internes', '521': 'Banques locales', '471': 'Débiteurs et créditeurs divers',
-}
+PLAN = {}    # rempli par construire() depuis le plan unique (#planDossierData) : jamais recopié ici
+
+
+def plan_du_dossier(H):
+    """Le plan UNIQUE (generer-plan-dossier.py), lu dans #planDossierData du prototype : aucun écran n'en garde de copie."""
+    m = re.search(r'id="planDossierData"[^>]*>(.*?)</script>', H, re.S)
+    assert m, '#planDossierData introuvable : poser d\'abord generer-plan-dossier.py'
+    return json.loads(m.group(1))
+
+
+def plan_a_plat(H):
+    """Les deux plans à plat (Ets Kossi prime), pour les écrans qui lisent un compte sans connaître la comptabilité."""
+    P = plan_du_dossier(H)['plan']
+    out = dict(P['cabinet'])
+    out.update(P['kossi'])
+    return out
 
 
 def lire(chemin):
@@ -123,6 +132,8 @@ def regul_fnp(rid, lib, source, ht, compte_charge, mois, estime):
 
 def construire(chemin):
     H = lire(chemin)
+    PLAN.clear()
+    PLAN.update(plan_a_plat(H))
     E = json.loads(re.search(r'<script type="application/json" id="ecrData">(.*?)</script>', H, re.S).group(1))
     ecr = E['ecritures']
     assert E['clos'] == '2026-07-31', 'FE-159 : les mois jusqu\'à juillet sont clos'
@@ -238,7 +249,6 @@ def construire(chemin):
         'auj': AUJ, 'annee': ANNEE, 'txTva': TX_TVA, 'tolTva': TOLERANCE_TVA, 'clos': E['clos'],
         'comptas': [{'id': 'kossi', 'nom': 'Ets Kossi Distribution', 'court': 'Ets Kossi Distribution'},
                     {'id': 'cabinet', 'nom': 'Cabinet Diallo & Associés', 'court': 'Notre propre comptabilité'}],
-        'plan': PLAN,
         'mois': {'kossi': mois_initiaux(), 'cabinet': mois_initiaux()},
         'regul': {'kossi': regul, 'cabinet': []},
         'choixCharge': ['616', '6052', '605'], 'choixProduit': ['706', '707'],

@@ -30,20 +30,23 @@ CLOS_JUSQUA = '2026-07-31'      # les mois jusqu'à juillet 2026 sont clos : leu
 PAR_DEF = 'Awa Diallo'
 NATURE_SANS_COMPTE = 'Suivi fiscal trimestriel'
 
-PLAN = {
-    '411': 'Clients', '443': 'État, TVA facturée', '706': 'Services vendus', '707': 'Produits accessoires',
-    '521': 'Banques locales', '571': 'Caisse siège social', '552': 'Monnaie électronique (mobile money)',
-    '661': 'Rémunérations directes du personnel national', '664': 'Charges sociales',
-    '422': 'Personnel, rémunérations dues', '421': 'Personnel, avances et acomptes', '431': 'Sécurité sociale',
-    '433': 'Organismes sociaux (AMU)', '447': 'État, impôts retenus à la source',
-    '681': "Dotations aux amortissements d'exploitation", '812': "Valeurs comptables des cessions d'immobilisations",
-    '822': "Produits des cessions d'immobilisations", '485': "Créances sur cessions d'immobilisations",
-    '2813': 'Amortissements des logiciels', '2831': 'Amortissements des bâtiments',
-    '2835': 'Amortissements des aménagements', '2841': 'Amortissements du matériel',
-    '2844': 'Amortissements du mobilier et du matériel de bureau', '2845': 'Amortissements du matériel de transport',
-    '245': 'Matériel de transport',
-}
+PLAN = {}    # rempli par construire() depuis le plan unique (#planDossierData) : jamais recopié ici
 CANAL = {'VIREMENT': ('521', 'BQ', 'par virement'), 'MOBILE_MONEY': ('552', 'MM', 'par mobile money'), 'ESPECES': ('571', 'CA', 'en espèces')}
+
+
+def plan_du_dossier(H):
+    """Le plan UNIQUE (generer-plan-dossier.py), lu dans #planDossierData du prototype : aucun écran n'en garde de copie."""
+    m = re.search(r'id="planDossierData"[^>]*>(.*?)</script>', H, re.S)
+    assert m, '#planDossierData introuvable : poser d\'abord generer-plan-dossier.py'
+    return json.loads(m.group(1))
+
+
+def plan_a_plat(H):
+    """Les deux plans à plat (Ets Kossi prime), pour les écrans qui lisent un compte sans connaître la comptabilité."""
+    P = plan_du_dossier(H)['plan']
+    out = dict(P['cabinet'])
+    out.update(P['kossi'])
+    return out
 
 
 def charger(nom, chemin):
@@ -81,6 +84,8 @@ def passee(e, date):
 def construire(chemin):
     hon = charger('hon', 'generer-honoraires-fe144.py').construire(chemin)
     H = io.open(chemin, encoding='utf-8', newline='').read()
+    PLAN.clear()
+    PLAN.update(plan_a_plat(H))
     paie = json.loads(re.search(r'<script type="application/json" id="paieData">(.*?)</script>', H, re.S).group(1))
     reg = json.load(io.open(os.path.join(ICI, 'registre-immobilisations-extrait-fe159.json'), encoding='utf-8'))
     cl = {c['id']: c for c in hon['clients']}
@@ -208,7 +213,7 @@ def construire(chemin):
                 'De la cession de la camionnette (30/06/2025), prix de vente'))
 
     E.sort(key=lambda e: (e['compta'], e['date'], e['id']))
-    return {'auj': AUJ, 'clos': CLOS_JUSQUA, 'comptas': [kos_c, cab], 'plan': PLAN, 'choixProduit': ['706', '707'], 'ecritures': E,
+    return {'auj': AUJ, 'clos': CLOS_JUSQUA, 'comptas': [kos_c, cab], 'choixProduit': ['706', '707'], 'ecritures': E,
             'registre': {'dotation2025': dot_tot, 'ordinaires': tot_ord, 'cession': dot_ces, 'prix': prix, 'vnc': vnc, 'plusValue': pv}}
 
 
