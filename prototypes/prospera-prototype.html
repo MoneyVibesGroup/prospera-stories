@@ -6092,6 +6092,32 @@
     [data-tps-root] .tft-tbl input { width: 4.8rem; padding-left: 0.3rem; padding-right: 0.3rem; }
     [data-tps-root] .tft-tbl th, [data-tps-root] .tft-tbl td { padding-left: 0.25rem; padding-right: 0.25rem; }
   }
+  /* ═══ Lot 8 · FE-175 : les prospects du cabinet (page « Prospects ») ═══ */
+  [data-prs-root] .prs-stat { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  [data-prs-root] .prs-stat > div { font-size: 0.74rem; }
+  [data-prs-root] .prs-et h4 { margin: 0 0 0.4rem; font-size: 0.98rem; display: flex; gap: 0.5rem; align-items: center; }
+  [data-prs-root] .prs-et { display: block; }
+  [data-prs-root] .prs-act { display: flex; gap: 0.4rem; align-items: flex-start; flex-wrap: wrap; }
+  [data-prs-root] .prs-act > .prs-txt { flex: 1 1 14rem; font-weight: 600; overflow-wrap: anywhere; }
+  [data-prs-root] .prs-du .tps-row { border-top: 0; padding-top: 0.1rem; }
+  [data-prs-root] .tps-phrase > svg { display: inline-block; vertical-align: -3px; margin-right: 0.15rem; }
+  [data-prs-root] .prs-carte .tps-acts { margin-top: 0.1rem; }
+  [data-prs-root] .prs-droit { font-size: 0.78rem; color: var(--muted-fg); display: block; padding: 0 0 0.3rem; }
+  [data-prs-root] .prs-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.2rem 0.9rem; margin: 0; font-size: 0.86rem; }
+  [data-prs-root] .prs-kv dt { color: var(--muted-fg); }
+  [data-prs-root] .prs-kv dd { margin: 0; overflow-wrap: anywhere; }
+  [data-prs-root] .prs-saisir { color: var(--muted-fg); font-style: italic; }
+  [data-prs-root] .tps-form label.prs-chk { flex-direction: row; align-items: flex-start; gap: 0.5rem; font-size: 0.86rem; color: var(--foreground); }
+  [data-prs-root] .tps-form label.prs-chk input { min-height: 0; width: 1.1rem; height: 1.1rem; margin-top: 0.15rem; }
+  [data-prs-root] .tps-form > small { font-size: 0.78rem; color: var(--muted-fg); }
+  [data-prs-root] .prs-du .tps-form { margin: 0.3rem 0 0.2rem; }
+  [data-prs-root] .prs-du > .prs-droit { padding-top: 0.2rem; }
+  @media (max-width: 640px) {
+    [data-prs-root] .prs-stat { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    [data-prs-root] .prs-kv { grid-template-columns: minmax(0, 1fr); }
+    [data-prs-root] .prs-kv dd { margin-bottom: 0.25rem; }
+    [data-prs-root] .tps-acts .btn { flex: 1 1 100%; }
+  }
   @media (max-width: 640px) {
     [data-rec-root] .rec-card { grid-template-columns: minmax(0, 1fr); }
     [data-rec-root] .rec-card .m { text-align: left; }
@@ -6691,6 +6717,11 @@
           <!-- FE-D00 : le portefeuille. Le dossier est le CONTEXTE de tout l'espace
                comptable — placé avant les modules, parce qu'on ouvre un dossier AVANT
                de choisir une source. -->
+          <button class="nav-item" data-page="prospects">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+            Prospects <span class="count" hidden></span>
+          </button>
+
           <button class="nav-item" data-page="dossiers">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
             Dossiers clients <span class="count">6</span>
@@ -7632,6 +7663,48 @@
                   <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="kofi">Je suis Kofi (collaborateur : sans le droit)</button>
                   <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="awa">Je suis Awa (associée)</button>
                   <button class="btn btn-ghost btn-sm" type="button" data-tft-bench="emmanuel">Je suis Emmanuel (associé)</button></div></div>
+            </section>
+
+            <!-- ═════ LOT 8 · FE-175 · PROSPECTS ═════
+                 « Ajouter un prospect » = un nom et un téléphone ; en tête, les actions du jour ; cinq étapes ; la proposition est une mission de FE-144 ;
+                 « gagné » = la lettre est signée et le dossier client est ouvert. -->
+            <section class="page" data-page="prospects" hidden>
+              <div data-tps-root data-prs-root data-prs-page></div>
+              <script type="application/json" id="prsData">{"auj":"2026-11-30","etapes":[["A_CONTACTER","À contacter"],["RDV","Rendez-vous"],["PROPOSITION","Proposition"],["GAGNE","Gagné"],["PERDU","Perdu"]],"origines":[["RECO_CLIENT","Recommandé par un client"],["CONFRERE","Adressé par un confrère"],["APPEL","Appel ou visite au cabinet"],["RESEAUX","Site ou réseaux sociaux"],["SALON","Salon ou rencontre"],["AUTRE","Autre ou pas précisé"]],"motifs":[["PRIX","Le prix"],["AUTRE_CABINET","Il a choisi un autre cabinet"],["PAS_PRET","Il n’est pas prêt maintenant"],["SANS_REPONSE","Il ne répond plus"],["AUTRE","Autre raison"]],"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l’exercice.","prospects":[{"id":"PR-01","nom":"Pharmacie Nouvelle Aurore","contact":"Dr Mawuli Kpodar","tel":"+228 90 •• •• 12","email":"","adresse":"Avenue de la Libération, Lomé","activite":"Pharmacie","origine":"RECO_CLIENT","origineDe":"Pharmacie du Golfe","resp":"awa","etape":"A_CONTACTER","action":{"txt":"Appeler le Dr Kpodar pour fixer un rendez-vous","date":"2026-11-30"},"creeLe":"2026-11-24"},{"id":"PR-02","nom":"Quincaillerie Adjanohoun","contact":"M. Koffi Adjanohoun","tel":"+228 91 •• •• 38","email":"k.adjanohoun@quincaillerie-adjanohoun.example","adresse":"Marché de Hanoukopé, Lomé","activite":"Quincaillerie","origine":"APPEL","origineDe":"","resp":"kofi","etape":"RDV","action":{"txt":"Rendez-vous avec M. Adjanohoun au cabinet, mercredi à 10 h","date":"2026-12-02"},"creeLe":"2026-11-20"},{"id":"PR-03","nom":"Garage Amétépé","contact":"M. Yaovi Amétépé","tel":"+228 92 •• •• 77","email":"y.ametepe@garage-ametepe.example","adresse":"Route de Kpalimé, Agoè","activite":"Garage automobile","origine":"CONFRERE","origineDe":"Cabinet Agbodjan","resp":"kofi","etape":"PROPOSITION","mission":"M-PR03","creeLe":"2026-11-13","client":"pr-03","prixAttendu":{"unique":295000,"MENSUELLE":100300,"TRIMESTRIELLE":0,"ANNUELLE":0}},{"id":"PR-04","nom":"Cabinet dentaire Gbédé","contact":"Dr Sénam Gbédé","tel":"+228 93 •• •• 50","email":"s.gbede@dentaire-gbede.example","adresse":"Rue des Cocotiers, Tokoin, Lomé","activite":"Cabinet dentaire","origine":"SALON","origineDe":"","resp":"awa","etape":"PROPOSITION","mission":"M-PR04","creeLe":"2026-11-18","client":"pr-04","prixAttendu":{"unique":295000,"MENSUELLE":100300,"TRIMESTRIELLE":141600,"ANNUELLE":0}},{"id":"PR-05","nom":"Restaurant Chez Dédé","contact":"","tel":"+228 98 •• •• 04","email":"","adresse":"","activite":"","origine":"RESEAUX","origineDe":"","resp":"kofi","etape":"A_CONTACTER","action":{"txt":"Envoyer un message pour proposer un rendez-vous","date":"2026-12-04"},"creeLe":"2026-11-28"},{"id":"PR-06","nom":"Ets Kossi Distribution","contact":"Komlan Kossi","tel":"+228 90 •• •• 41","email":"k.kossi@kossi-distribution.example","adresse":"Boulevard du 13 Janvier, Lomé","activite":"Distribution de produits alimentaires","origine":"APPEL","origineDe":"","resp":"kofi","etape":"GAGNE","client":"kossi","creeLe":"2026-01-19","gagneLe":"2026-02-09","dossierOuvert":true,"prixAttendu":{"unique":295000,"MENSUELLE":100300,"TRIMESTRIELLE":0,"ANNUELLE":0}},{"id":"PR-07","nom":"Pharmacie du Golfe","contact":"Dr Yawa Agbeko","tel":"+228 91 •• •• 07","email":"y.agbeko@pharmacie-golfe.example","adresse":"Route de Aného, Baguida","activite":"Pharmacie","origine":"RECO_CLIENT","origineDe":"Ets Kossi Distribution","resp":"awa","etape":"GAGNE","client":"golfe","creeLe":"2026-02-23","gagneLe":"2026-03-12","dossierOuvert":true,"prixAttendu":{"unique":708000,"MENSUELLE":0,"TRIMESTRIELLE":141600,"ANNUELLE":0}},{"id":"PR-08","nom":"Hôtel Bon Séjour","contact":"Mme Adjoa Mensah","tel":"+228 99 •• •• 63","email":"","adresse":"Boulevard de la Marina, Lomé","activite":"Hôtellerie","origine":"RESEAUX","origineDe":"","resp":"awa","etape":"PERDU","creeLe":"2026-10-26","motif":{"code":"PRIX","texte":"Elle a trouvé un cabinet moins cher pour la tenue mensuelle.","le":"2026-11-12"}}],"clients":[{"id":"pr-03","nom":"Garage Amétépé","nif":"","adresse":"Route de Kpalimé, Agoè","signataire":{"nom":"M. Yaovi Amétépé","fonction":"Dirigeant","email":"y.ametepe@garage-ametepe.example","tel":"+228 92 •• •• 77"},"responsable":"Kofi Santos","prospect":true},{"id":"pr-04","nom":"Cabinet dentaire Gbédé","nif":"","adresse":"Rue des Cocotiers, Tokoin, Lomé","signataire":{"nom":"Dr Sénam Gbédé","fonction":"Dirigeant","email":"s.gbede@dentaire-gbede.example","tel":"+228 93 •• •• 50"},"responsable":"Awa Diallo","prospect":true}],"missions":[{"id":"M-PR03","client":"pr-03","responsable":"Kofi Santos","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","type":"FORFAIT","periodicite":null,"unite":null,"qte":1,"pu":250000,"tva":18},{"prest":"P02","lib":"Suivi comptable mensuel","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"qte":1,"pu":85000,"tva":18}],"effet":"2026-12-01","duree":12,"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l’exercice.","prepareePar":"Kofi Santos","courante":{"n":1,"etat":"ENVOYEE","envoyeLe":"2026-11-27","signataire":{"nom":"M. Yaovi Amétépé","fonction":"Dirigeant","email":"y.ametepe@garage-ametepe.example","tel":"+228 92 •• •• 77"},"lien":{"etat":"ACTIF","code":"604217","essais":0},"signeLe":null,"mode":null,"canalCode":null,"empreinte":null,"fichier":null},"historique":[]},{"id":"M-PR04","client":"pr-04","responsable":"Awa Diallo","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","type":"FORFAIT","periodicite":null,"unite":null,"qte":1,"pu":250000,"tva":18},{"prest":"P02","lib":"Suivi comptable mensuel","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"qte":1,"pu":85000,"tva":18},{"prest":"P03","lib":"Suivi fiscal trimestriel","type":"ABONNEMENT","periodicite":"TRIMESTRIELLE","unite":null,"qte":1,"pu":120000,"tva":18}],"effet":"2026-12-01","duree":12,"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l’exercice.","prepareePar":"Awa Diallo","courante":{"n":1,"etat":"BROUILLON","envoyeLe":null,"signataire":{"nom":"Dr Sénam Gbédé","fonction":"Dirigeant","email":"s.gbede@dentaire-gbede.example","tel":"+228 93 •• •• 50"},"lien":null,"signeLe":null,"mode":null,"canalCode":null,"empreinte":null,"fichier":null},"historique":[]}],"attendus":{"parEtape":{"A_CONTACTER":2,"RDV":1,"PROPOSITION":2,"GAGNE":2,"PERDU":1},"total":8,"dues":["PR-01","PR-03","PR-04"],"prix":{"PR-03":{"unique":295000,"MENSUELLE":100300,"TRIMESTRIELLE":0,"ANNUELLE":0},"PR-04":{"unique":295000,"MENSUELLE":100300,"TRIMESTRIELLE":141600,"ANNUELLE":0},"PR-06":{"unique":295000,"MENSUELLE":100300,"TRIMESTRIELLE":0,"ANNUELLE":0},"PR-07":{"unique":708000,"MENSUELLE":0,"TRIMESTRIELLE":141600,"ANNUELLE":0}}}}</script>
+              <div class="dc-note" data-note><b>FE-175 · les prospects du cabinet, jusqu’au dossier ouvert.</b> Écran pour <code>prospera-cabinet-service</code> (lot 8 de D : STORY-1184, <b>non commencée</b>, aucune route de prospect sur <code>origin/dev</code>, relevé du 30/11). <b>Où.</b> Une page « Prospects » du menu Clients, juste avant « Dossiers clients » : le chemin va du prospect au dossier. Pas de seconde fiche, pas de tableau de bord : en tête, <b>« 3 actions à faire aujourd’hui »</b>, puis cinq étapes (à contacter, rendez-vous, proposition, gagné, perdu) ; chaque prospect porte son <b>origine</b>, sa <b>prochaine action en une phrase</b> et <b>sa date</b>.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Ajouter</b> : <code>POST /prospects</code> <code>{ nom, telephone }</code> ; l’étape est « à contacter », la prochaine action « Appeler … pour proposer un rendez-vous » aujourd’hui, le responsable est la personne connectée. Le reste (personne à contacter, e-mail, adresse, activité, origine) se complète après, <code>PATCH /prospects/{id}</code>. Un prospect qui porte déjà le nom d’un client ou d’un autre prospect est refusé en phrase.</li>
+  <li><b>Avancer</b> : « Rendez-vous pris » (date et heure préremplies au prochain jour ouvré, 10 h) → étape rendez-vous ; « Pas de réponse : rappeler dans 3 jours » décale la date ; <code>POST /prospects/{id}/rendez-vous</code> et <code>/prochaine-action</code>.</li>
+  <li><b>Faire une proposition</b> : ouvre <b>le composeur de FE-144</b> (prestations du catalogue préchargées, prix modifiables, TVA 18 % par ligne arrondie au franc, début, durée, responsable) ; « Générer la lettre » crée <b>une mission de FE-144</b> et le prospect passe en « proposition » tout seul. Le prix lu sur la carte est celui de la mission, jamais ressaisi. <code>POST /prospects/{id}/proposition</code> crée la mission (voir l’écart 1).</li>
+  <li><b>La proposition envoyée suit le lien d’acceptation de FE-144</b> (e-mail + code SMS, 7 jours, usage unique, signataire déclaré) : la prochaine action se <b>déduit</b> de la mission (lettre prête : l’envoyer ; lettre envoyée : relancer trois jours après l’envoi ; lien expiré, annulé ou bloqué : en envoyer un nouveau ; signée : ouvrir le dossier). Aucune action n’est saisie à la main pour une proposition.</li>
+  <li><b>Gagné</b> : il n’y a pas de bouton « gagné ». Quand la lettre est signée (lien, ou scan déposé par l’associé), la carte dit « M. Yaovi Amétépé a signé la lettre : ouvrir son dossier client » ; <b>« Ouvrir le dossier »</b> montre ce que l’on sait déjà (société, dirigeant, téléphone, e-mail, adresse, activité ; NIF et RCCM « à saisir dans le dossier ») et demande seulement la forme juridique (SARL, à confirmer) et le type de client ; le mandat est la lettre signée (case cochée, avec sa date). Le dossier est créé par <code>POST /api/v1/dossiers</code> de <code>dossier-service</code> (réservé à l’associé) : <code>raisonSociale</code>, <code>formeJuridique</code>, <code>typeEntite</code>, <code>pays: TG</code>, <code>dirigeants[0] = { nom, fonction }</code>, <code>telephone</code>, <code>email</code>, <code>adresse</code>, <code>attestationMandat = { confirme: true, qualiteSignataire, reference: empreinte de la lettre }</code> ; un dossier sans NIF est accepté (saisie progressive). La fiche dossier s’ouvre sur l’onglet « Mission et factures », où <b>la mission signée</b> apparaît.</li>
+  <li><b>Perdu</b> : un motif en un clic (le prix, un autre cabinet, pas prêt, ne répond plus, autre) et un mot facultatif ; le motif reste sur la carte. Une lettre dont le lien est encore actif est annulée par le même geste. « Reprendre contact » remet le prospect dans « à contacter » et garde le motif ancien. Une lettre signée ne se « perd » plus.</li>
+  <li><b>Droits</b> (choix proposé, voir la question 1) : l’associé voit tous les prospects du cabinet (filtre « Les miens ») ; <b>un collaborateur voit et gère les siens</b> (il les ajoute, avance les étapes, compose la proposition et la voit), mais <b>l’associé envoie la lettre et ouvre le dossier</b>, comme dans FE-144 et dans l’assistant « Nouveau dossier client » (réservé à l’associé). Droits proposés : <code>prospects:consulter</code>, <code>prospects:gerer</code> ; l’ouverture du dossier garde le rôle d’associé de <code>dossier-service</code>.</li>
+  <li><b>Faits</b> : <code>prospect.cree</code>, <code>prospect.perdu</code>, <code>prospect.gagne</code> (<code>dossierId</code>), pour la piste d’audit et le fil d’activité. Rejouer « gagné » ne crée jamais un second dossier : le prospect garde son <code>dossierId</code>.</li>
+  <li><b>Phrases à la place des refus</b> : nom ou téléphone manquant, doublon, lettre pas encore signée, mandat non confirmé, réservé à l’associé, module non ouvert : des phrases claires ; les codes de l’API vivent ici seulement.</li>
+  </ul></div>
+              <div class="dc-note dc-gap" data-note><b>FE-175 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · La mission de FE-144 est rattachée à un dossier</b> (<code>POST /dossiers/{d}/missions</code>) <b>et un prospect n’en a pas encore</b> (<b>C</b>, avec <b>D</b>) : la maquette range la proposition dans FE-144 sous un « client » marqué prospect (caché de « Facturation des clients », jamais facturé) et le promeut au dossier à l’ouverture. Contrat à fixer : la mission porte <code>prospectId</code> puis <code>dossierId</code> au « gagné » (défaut proposé), ou un dossier brouillon est créé dès la proposition (écarté : cela remplirait le portefeuille de dossiers qui n’existeront jamais).</li>
+  <li><b>2 · Création du dossier</b> (<b>D</b>, <b>B</b>) : <code>POST /dossiers</code> exige le rôle d’associé (<code>TENANT_ADMIN</code>) et une attestation de mandat ; un jeton de service ne suffit pas. Le service du cabinet appelle donc la route <b>avec le jeton de l’associé qui clique</b> ; <code>reference</code> reçoit l’empreinte de la lettre signée. Forme juridique et type d’entité sont obligatoires côté serveur : la maquette propose SARL et « Entreprise », à confirmer.</li>
+  <li><b>3 · L’assistant « Nouveau dossier client »</b> (FE-D01, <b>A</b>) n’est pas piloté par des données : « Ouvrir le dossier » crée ici directement la carte du portefeuille (« NIF à saisir », « Dossier à compléter »). À reprendre quand l’assistant sera branché : il devra s’ouvrir <b>pré-rempli</b> depuis un prospect.</li>
+  <li><b>4 · Aucun droit de prospect au catalogue de permissions</b> (<b>D</b>, <b>B</b>) : <code>prospects:consulter</code> (soi-même ou tous) et <code>prospects:gerer</code> à ajouter ; « les siens » se juge sur le responsable du prospect.</li>
+  <li><b>5 · Prochaine action d’une proposition déduite de la mission</b> (<b>D</b>) : le service lit l’état de la mission (envoyée le, lien, signature) ; seule la date de la dernière relance se stocke. Une action manuelle reste possible aux étapes « à contacter » et « rendez-vous ».</li>
+  <li><b>6 · Ne pas confondre avec le parrainage</b> (FE-178, <b>C</b>) : « Adressé par un confrère » est une <b>origine commerciale</b> (un autre cabinet envoie un client) ; elle ne donne <b>aucun mois offert</b> ni code. Le parrainage de FE-178 lie deux <b>cabinets</b> pour leur abonnement à Prospera, pas un cabinet et ses clients.</li>
+  <li><b>7 · Bientôt, rien de promis</b> : le rappel des actions du jour par notification ou e-mail (<code>notification-service</code>), le changement de responsable, l’import d’une liste de contacts, le suivi des honoraires attendus par étape.</li>
+  </ul></div>
+              <div class="dc-note" data-note><b>FE-175 · chiffres et contrôle.</b> Aucun prix n’est écrit à la main : <code>prototypes/exemples/generer-prospects-fe175.py</code> lit le catalogue, la TVA, les clients et les signatures de FE-144 (<code>#misData</code>) et la date et l’équipe de FE-173 (<code>#tpsData</code>), fabrique huit prospects fictifs répartis dans les cinq étapes et les deux propositions déjà composées (un brouillon, une lettre envoyée), et <b>s’arrête</b> si une étape n’a personne, si la somme des compteurs n’est pas le total, si un prospect gagné n’a pas de mission signée ou de dossier, si une proposition n’a pas sa mission, si un perdu n’a pas de motif, si la TVA n’est pas celle de FE-144, ou si la démonstration ne montre pas exactement trois actions à faire aujourd’hui. Le JS refait les calculs et <code>window.__lot8e175.verifier()</code> relit : compteurs par étape (tuile, section, cartes) = somme = prospects visibles ; actions du jour ; chaque prospect gagné a un dossier unique dans le portefeuille, un client de FE-144 et une mission signée ; chaque proposition a une mission de FE-144 cohérente (client, lignes, TVA 18 % par ligne arrondie au franc, prix de la carte = prix de la mission) ; un perdu garde son motif et n’a plus de lien actif ; un prospect de FE-144 ne figure pas dans « Facturation des clients » ; un collaborateur ne voit que les siens et ne peut ni envoyer une lettre ni ouvrir un dossier ; aucun code à l’écran ; <code>__lot8mis.verifier()</code> reste à <code>[]</code>. Ordre de grandeur : une proposition « mise en place + suivi mensuel » coûte <b>295 000 F</b> une fois (250 000 HT + 45 000 de TVA) puis <b>100 300 F</b> par mois (85 000 HT + 15 300).</div>
+              <div class="dc-note" data-note><b>Pour la démonstration (FE-175).</b> Aujourd’hui, c’est le lundi 30/11/2026. Awa (associée) voit huit prospects et <b>trois actions à faire aujourd’hui</b> : envoyer la lettre au <b>Cabinet dentaire Gbédé</b> (lettre prête), relancer le <b>Garage Amétépé</b> (lettre envoyée le 27/11), appeler la <b>Pharmacie Nouvelle Aurore</b> (recommandée par Pharmacie du Golfe). <b>Le chemin en trois gestes</b> : (1) à la <b>Quincaillerie Adjanohoun</b> (rendez-vous le 02/12), « Faire une proposition » puis « Générer la lettre » (tout est déjà coché et chiffré) ; (2) l’associé « Envoie la lettre à M. Adjanohoun » ; (3) quand elle est signée (banc d’essai : « Le Garage Amétépé signe la lettre »), « Ouvrir son dossier » puis « Ouvrir le dossier » : la fiche s’ouvre sur « Mission et factures », avec la lettre signée. Kofi (collaborateur) ne voit que quatre prospects, dont une relance à faire aujourd’hui ; il ne peut ni envoyer la lettre ni ouvrir le dossier. Ets Kossi Distribution et Pharmacie du Golfe sont déjà « gagnés » (leur lettre est signée, leur dossier est ouvert) ; l’Hôtel Bon Séjour est « perdu » avec son motif.
+                <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-175).</b>
+                  <button class="btn btn-ghost btn-sm" type="button" data-prs-bench="neuf">Remettre à neuf</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-prs-bench="ajout">Ajouter « Boutique Mensah » (un nom, un téléphone)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-prs-bench="signe">Le Garage Amétépé signe la lettre</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-prs-bench="expire">Le lien du Garage Amétépé expire</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-prs-bench="ferme">Module non ouvert</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-prs-bench="ouvert">Module ouvert</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-prs-bench="kofi">Je suis Kofi (collaborateur : ses prospects seulement)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-prs-bench="awa">Je suis Awa (associée)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-prs-bench="emmanuel">Je suis Emmanuel (associé)</button></div></div>
             </section>
 
 
@@ -22266,7 +22339,7 @@
     /* Pages où l'activation du cabinet (stepper + bandeau KYC) n'a rien à faire :
        ce bloc pilote l'ONBOARDING, pas la consultation d'une fiche. Le répéter
        au-dessus du profil parasitait l'écran (retour PO, 2026-07-22). */
-    var ACTIVATION_HIDDEN_ON = ["home", "profile", "plan", "memoire", "regles", "catalogue", "honoraires", "temps", "rentabilite", "me", "dossiers", "activite"];
+    var ACTIVATION_HIDDEN_ON = ["home", "profile", "plan", "memoire", "regles", "catalogue", "honoraires", "temps", "rentabilite", "prospects", "me", "dossiers", "activite"];
 
     var titles = {
       home:    ["Accueil", "Les modules ouverts pour votre cabinet"],
@@ -22279,6 +22352,7 @@
       honoraires: ["Facturation des clients", "Vos honoraires : ce qui est facturé, encaissé, en retard"],
       temps: ["Temps", "Le temps passé : votre semaine, vos missions, le budget d’heures"],
       rentabilite: ["Rentabilité", "Ce que chaque dossier rapporte, une fois le temps de l’équipe compté"],
+      prospects: ["Prospects", "Ceux qui pourraient devenir vos clients : la prochaine action de chacun"],
       me: ["Mon profil", "Vos informations personnelles"],
       users:   ["Utilisateurs", "Gérez les accès de votre cabinet"],
       kyc:     ["Vérification KYC", "Justificatifs légaux du cabinet"],
@@ -34693,7 +34767,7 @@
         var lg = m.lignes.map(function (l) { return '<tr><td>' + esc(l.lib) + (l.type === 'VOLUME' ? ' (' + l.qte + ' ' + (l.unite || 'unité') + (l.qte > 1 ? 's' : '') + ' prévues)' : '') + '<br><span style="color:#64748b">' + esc(TYPES[l.type]) + (l.periodicite ? ', ' + PERIO[l.periodicite] : '') + '</span></td><td class="r">' + fr(l.pu) + (l.type === 'VOLUME' ? ' / ' + (l.unite || 'unité') : '') + '</td><td class="r">' + fr(ligneCalc(l).ttc) + '</td></tr>'; }).join('');
         return '<div class="mis-doc"><div><b>' + esc(ca.nom) + '</b><br>' + esc(ca.adresse) + ' · NIF ' + esc(ca.nif) + ' · RCCM ' + esc(ca.rccm) + '</div>' +
           '<h4>Lettre de mission' + (c.n > 1 ? ' — avenant n° ' + c.n : '') + '</h4>' +
-          '<div>À l’attention de <b>' + esc(sg.nom) + '</b>, ' + esc(sg.fonction.toLowerCase()) + ' de <b>' + esc(cl.nom) + '</b> (NIF ' + esc(cl.nif) + ').</div>' +
+          '<div>À l’attention de <b>' + esc(sg.nom) + '</b>, ' + esc(sg.fonction.toLowerCase()) + ' de <b>' + esc(cl.nom) + '</b> ' + (cl.nif ? ' (NIF ' + esc(cl.nif) + ')' : '') + '.</div>' +
           '<div><b>Objet.</b> ' + esc(m.perimetre) + '</div>' +
           '<table><thead><tr><th>Prestation</th><th class="r">Prix HT (FCFA)</th><th class="r">TTC</th></tr></thead><tbody>' + lg + '</tbody></table>' +
           '<div><b>Durée.</b> ' + m.duree + ' mois à compter du ' + jjmmaa(m.effet) + '.</div>' +
@@ -34855,7 +34929,7 @@
         if (br.length) todo.push('<div class="mis-todo"><span>' + (br.length === 1 ? 'Une facture est préparée et attend d’être émise.' : br.length + ' factures sont préparées et attendent d’être émises.') + (a ? ' Les numéros seront attribués maintenant, à la suite.' : '') + '</span>' + btnG('f-tout', br.length === 1 ? 'Émettre la facture' : 'Tout émettre', null, !a) + '</div>');
         if (late.length) todo.push('<div class="mis-todo late"><span>' + (late.length === 1 ? 'Une facture est en retard' : late.length + ' factures sont en retard') + ' : ' + fcfa(somme(late, function (f) { return mesF(f).reste; })) + ' à relancer.</span>' + btn('fil', 'Voir les retards', 'btn-ghost', 'retard') + '</div>');
         h += '<div class="mis-next"><b>Prochaine étape</b>' + (todo.length ? todo.join('') : '<div class="mis-todo"><span>Rien à faire aujourd’hui : tout est émis et rien n’est en retard.</span></div>') + (a ? '' : '<small style="color:var(--muted-fg)">' + IC.lock + ' ' + REFUS + ' Vous préparez les brouillons, l’associé les émet.</small>') + '</div>';
-        h += '<div class="mis-list"><div class="cap">Par client</div>' + S.clients.map(function (c) {
+        h += '<div class="mis-list"><div class="cap">Par client</div>' + S.clients.filter(function (c) { return !c.prospect; }).map(function (c) {
           var x = bilan(c.id), m = missionDe(c.id);
           return '<div class="mis-row cli"><div class="t">' + esc(c.nom) + '<small>' + (m ? ETAPE_LIB[m.courante.etat].toLowerCase() : 'sans mission') + '</small></div><div class="m">' + fr(x.facture) + '<small>facturé</small></div><div class="m">' + fr(x.encaisse) + '<small>encaissé</small></div><div class="m">' + fr(x.resteDu) + '<small>reste dû</small></div><div class="m ' + (x.retard ? 'ko' : '') + '">' + fr(x.retard) + '<small>en retard</small></div><div class="m">' + fr(x.credit) + '<small>crédit</small></div><div class="acts">' + btn('go-dossier', 'Ouvrir', 'btn-ghost', c.nom) + (x.resteDu > 0 ? btn('f-payer', 'Saisir un paiement', 'btn-primary', c.id, !a) : '') + '</div></div>';
         }).join('') + '</div>';
@@ -35125,7 +35199,7 @@
       var tabM = document.querySelector('[data-dc-tab="mission"]'); if (tabM) tabM.addEventListener('click', function () { setTimeout(rendTout, 0); });
       document.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('.dc-card[data-dc-go="open"], .nav-item[data-page]')) setTimeout(function () { if (S) rendTout(); }, 0); });
 
-      function remettre() { S = copie(D0); S.ouvert = true; U = { fil: 'tous', form: null, ov: null, seq: 1000, pub: { etape: 'code', msg: '' } }; rendTout(); }
+      function remettre() { S = copie(D0); S.ouvert = true; U = { fil: 'tous', form: null, ov: null, seq: 1000, pub: { etape: 'code', msg: '' } }; rendTout(); if (window.__lot8e175 && window.__lot8e175.surReset) window.__lot8e175.surReset(); }
 
       /* ═════ Banc d'essai ═════ */
       function banc(k) {
@@ -35201,7 +35275,7 @@
         U.ov = avant;
         return b;
       }
-      window.__lot8mis = { verifier: verifier, etat: function () { return S; }, bilan: bilan, rejouer: remettre, statut: statut, banc: banc, ouvrir: ouvrir, prochaine: function (id) { return prochaineFacture(parId(S.missions, id)); }, emettre: function (id) { emettre(parId(S.factures, id)); rendTout(); }, mes: function (f) { return mesF(f); }, brouillon: function (mid, objet, lignes) { var m = parId(S.missions, mid); if (!m || (m.courante.etat !== 'SIGNEE' && m.courante.etat !== 'TERMINEE')) return null; var f = nouvelleFacture(m, { objet: objet, lignes: lignes, periode: null }); rendTout(); return f.id; } };
+      window.__lot8mis = { verifier: verifier, etat: function () { return S; }, bilan: bilan, rejouer: remettre, statut: statut, banc: banc, ouvrir: ouvrir, prochaine: function (id) { return prochaineFacture(parId(S.missions, id)); }, emettre: function (id) { emettre(parId(S.factures, id)); rendTout(); }, mes: function (f) { return mesF(f); }, agir: function (a, id) { agir(a, id); }, rafraichir: function () { rendTout(); }, ajouter: function (cl, mi) { var c0 = parId(S.clients, cl.id); if (!c0) S.clients.push(copie(cl)); else if (c0.prospect) { c0.nom = cl.nom; c0.adresse = cl.adresse; c0.signataire = copie(cl.signataire); } if (mi && !parId(S.missions, mi.id)) S.missions.push(copie(mi)); rendTout(); }, promouvoir: function (cid) { var c0 = parId(S.clients, cid); if (c0) { delete c0.prospect; rendTout(); } return !!c0; }, annulerLien: function (mid) { var m0 = parId(S.missions, mid); if (m0 && m0.courante.lien && m0.courante.lien.etat === 'ACTIF') { m0.courante.lien.etat = 'ANNULE'; rendTout(); return true; } return false; }, signer: function (mid) { var m0 = parId(S.missions, mid); if (!m0 || m0.courante.etat !== 'ENVOYEE' || !m0.courante.lien || lienEtat(m0) !== 'ACTIF') return false; var c0 = m0.courante; c0.etat = 'SIGNEE'; c0.signeLe = maintenant(); c0.mode = 'LIEN'; c0.canalCode = 'SMS'; c0.lien.etat = 'UTILISE'; c0.empreinte = hash(m0.id + '-v' + c0.n + '-' + c0.signeLe); rendTout(); return true; }, brouillon: function (mid, objet, lignes) { var m = parId(S.missions, mid); if (!m || (m.courante.etat !== 'SIGNEE' && m.courante.etat !== 'TERMINEE')) return null; var f = nouvelleFacture(m, { objet: objet, lignes: lignes, periode: null }); rendTout(); return f.id; } };
       remettre();
     })();
     /* ═══════════════ LOT 8 · FE-145 : la paie du mois d'un client (onglet « Paie » de la fiche dossier) ═══════════════
@@ -43997,7 +44071,7 @@
       var m = M(), t = T(); if (!m || !t) return null;
       var c = { dos: {}, ordre: [], mem: {}, mois: {}, sans: { fact: 0, enc: 0 }, tot: { fact: 0, enc: 0, valo: 0, marge: 0 }, interne: { min: 0, valo: 0 }, manque: {} }, parMem = {}, avTot = {}, fi = {};
       function mo(k) { return c.mois[k] || (c.mois[k] = { fact: 0, enc: 0, valo: 0 }); }
-      m.missions.forEach(function (mi) { c.dos[mi.id] = { id: mi.id, nom: nomMission(m, mi.id), fact: 0, enc: 0, min: 0, valo: 0 }; c.ordre.push(mi.id); });
+      m.missions.forEach(function (mi) { var cl0 = clientDe(m, mi.client); if (cl0 && cl0.prospect) return; c.dos[mi.id] = { id: mi.id, nom: nomMission(m, mi.id), fact: 0, enc: 0, min: 0, valo: 0 }; c.ordre.push(mi.id); });
       m.avoirs.forEach(function (a) { avTot[a.facture] = (avTot[a.facture] || 0) + a.ht; });
       m.factures.forEach(function (f) {
         if (f.etat !== 'EMISE' || !c.dos[f.mission]) return;
@@ -44368,7 +44442,7 @@
       /* 5 · le générateur : tant que rien n'a bougé, les chiffres à l'écran sont ceux qu'il a calculés */
       var A = D0.attendus, sg = A.signature;
       if (!S.modif && t.entrees.length === sg.entrees && somme(t.entrees, function (e) { return e.min; }) === sg.minutes && t.semaines.filter(function (s2) { return s2.statut === 'VERROUILLEE'; }).length === sg.verrouillees && m.factures.length === sg.factures && m.avoirs.length === sg.avoirs) {
-        c.ordre.forEach(function (id) { var d = c.dos[id], g = A.dossiers[id]; ['fact', 'enc', 'min', 'valo', 'marge'].forEach(function (q) { if (d[q] !== g[q]) bad.push('générateur : ' + id + '.' + q + ' (' + d[q] + ' ≠ ' + g[q] + ')'); }); });
+        c.ordre.forEach(function (id) { var d = c.dos[id], g = A.dossiers[id]; if (!g) return; ['fact', 'enc', 'min', 'valo', 'marge'].forEach(function (q) { if (d[q] !== g[q]) bad.push('générateur : ' + id + '.' + q + ' (' + d[q] + ' ≠ ' + g[q] + ')'); }); });
         Object.keys(A.collaborateurs).forEach(function (k) { var d = c.mem[k], g = A.collaborateurs[k]; ['fact', 'enc', 'min', 'valo', 'marge'].forEach(function (q) { if (!d || d[q] !== g[q]) bad.push('générateur : ' + k + '.' + q); }); });
         Object.keys(A.mois).forEach(function (k) { var d = c.mois[k], g = A.mois[k]; ['fact', 'enc', 'valo', 'marge'].forEach(function (q) { if (!d || d[q] !== g[q]) bad.push('générateur : mois ' + k + '.' + q); }); });
         ['fact', 'enc', 'valo', 'marge'].forEach(function (q) { if (c.tot[q] !== A.total[q]) bad.push('générateur : total.' + q); });
@@ -44431,6 +44505,468 @@
       calc: calc, candidats: candidats, marques: marques, facturer: function (mid, mois) { var r = facturer(mid, mois || moisCourant()); dire(r); rafraichir(); return r; },
       toutFacturer: function (mois) { var r = toutFacturer(mois || moisCourant()); dire(r); rafraichir(); return r; },
       vueFacturer: vueFacturer, nbAfacturer: nbAfacturer, moisDef: moisDef, rendre: rendre
+    };
+    remettre();
+  })();
+  /* ═══════════════ LOT 8 · FE-175 : les prospects du cabinet, jusqu'au dossier ouvert ═══════════════
+     Données : #prsData, produites et vérifiées par prototypes/exemples/generer-prospects-fe175.py (huit prospects, leurs étapes, les deux
+     propositions déjà composées, les chiffres ATTENDUS). Une seule source par fait : le prospect porte son identité, son origine, son étape et sa
+     prochaine action ; la proposition est une MISSION de FE-144 (window.__lot8mis : composeur, lettre, lien d'acceptation, signature) : son prix,
+     son état et la prochaine action d'un prospect en « proposition » se LISENT dans la mission, jamais recopiés. « Gagné » = la lettre est signée
+     et le dossier client est ouvert (carte du portefeuille, window.dossierOuvert) : la mission signée apparaît dans l'onglet « Mission et factures ».
+     window.__lot8e175.verifier() relit les identités. Aucun code de refus n'est écrit à l'écran : des phrases. */
+  (function () {
+    var elD = document.getElementById('prsData'), elT = document.getElementById('tpsData');
+    if (!elD || !elT) return;
+    var D0 = JSON.parse(elD.textContent), TP = JSON.parse(elT.textContent), S, U;
+    var root = document.querySelector('[data-prs-page]');
+    var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    var FORMES = [['SARL', 'SARL'], ['SA', 'SA'], ['SAS', 'SAS'], ['SUARL', 'SARL unipersonnelle'], ['EI', 'Entreprise individuelle'], ['AUTRE', 'Autre']];
+    var TYPES_C = [['ENTREPRISE', 'Entreprise'], ['MICROFINANCE', 'Microfinance'], ['ASSURANCE', 'Assurance']];
+    function cp(o) { return JSON.parse(JSON.stringify(o)); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function pad(n) { return ('0' + n).slice(-2); }
+    function fr(n) { return String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+    function somme(a, f) { var s = 0; a.forEach(function (x) { s += f(x); }); return s; }
+    function jjmmaa(iso) { if (!iso) return ''; var p = String(iso).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+    function jjmm(iso) { return jjmmaa(iso).slice(0, 5); }
+    function ms(iso) { var p = String(iso).slice(0, 10).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+    function ecart(de, a) { return Math.round((ms(a) - ms(de)) / 86400000); }
+    function plusJours(iso, n) { return new Date(ms(iso) + n * 86400000).toISOString().slice(0, 10); }
+    function jourSem(iso) { return new Date(ms(iso)).getUTCDay(); }
+    function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+    var IC = { info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>', 15), lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 14), plus: ico('<path d="M12 5v14M5 12h14"/>') };
+    var AUJ = D0.auj;
+
+    /* ── les sources ── */
+    function M() { try { return window.__lot8mis ? window.__lot8mis.etat() : null; } catch (x) { return null; } }
+    function moi() { return window.membreConnecte ? window.membreConnecte() : { id: 'awa', name: 'Awa Diallo', role: 'admin' }; }
+    function admin() { return moi().role === 'admin'; }
+    function ouvert() { var m = M(); return !!(m && m.ouvert && !U.ferme); }
+    function membre(id) { var r = null; TP.membres.forEach(function (x) { if (x.id === id) r = x; }); return r; }
+    function nomDe(id) { var m = membre(id); return m ? m.nom : id; }
+    function lib(liste, code) { var r = code; liste.forEach(function (x) { if (x[0] === code) r = x[1]; }); return r; }
+    function parId(id) { var r = null; S.prospects.forEach(function (p) { if (p.id === id) r = p; }); return r; }
+    function clientMis(p) { var m = M(), r = null; if (m && p.client) m.clients.forEach(function (c) { if (c.id === p.client) r = c; }); return r; }
+    function missionMis(p) { var m = M(), r = null; if (m && p.client) m.missions.forEach(function (x) { if (x.client === p.client) r = x; }); return r; }
+    function lienEtat(mi) {
+      var c = mi.courante, l = c.lien;
+      if (c.etat === 'SIGNEE') return 'UTILISE';
+      if (!l) return null;
+      if (l.etat !== 'ACTIF') return l.etat;
+      return ecart(c.envoyeLe, M().auj) > 7 ? 'EXPIRE' : 'ACTIF';
+    }
+    function ligneTtc(l) { var ht = l.qte * l.pu, t = Math.floor((ht * l.tva + 50) / 100); return ht + t; }
+    function prixMission(mi) {
+      var p = { unique: 0, MENSUELLE: 0, TRIMESTRIELLE: 0, ANNUELLE: 0, volume: false };
+      mi.lignes.forEach(function (l) { var t = ligneTtc(l); if (l.type === 'FORFAIT') p.unique += t; else if (l.type === 'ABONNEMENT') p[l.periodicite] += t; else p.volume = true; });
+      return p;
+    }
+    function phrasePrix(p) {
+      var a = [];
+      if (p.unique) a.push(fr(p.unique) + ' F une fois');
+      if (p.MENSUELLE) a.push(fr(p.MENSUELLE) + ' F par mois');
+      if (p.TRIMESTRIELLE) a.push(fr(p.TRIMESTRIELLE) + ' F par trimestre');
+      if (p.ANNUELLE) a.push(fr(p.ANNUELLE) + ' F par an');
+      return a.join(' · ') + (a.length ? ' (TTC)' : '') + (p.volume ? (a.length ? ', ' : '') + 'et l’archivage ou les bulletins au réel' : '');
+    }
+    function quand(iso) {
+      var d = ecart(AUJ, iso);
+      if (d === -1) return 'hier';
+      if (d < 0) return 'en retard depuis le ' + jjmm(iso);
+      if (d === 0) return 'aujourd’hui';
+      if (d === 1) return 'demain';
+      if (d < 7) return JOURS[jourSem(iso)] + ' ' + jjmm(iso);
+      return 'le ' + jjmmaa(iso);
+    }
+    function tonDate(iso) { var d = ecart(AUJ, iso); return d < -1 ? 'bad' : d <= 0 ? 'warn' : 'mute'; }
+    function prochainJourOuvre(iso) { var d = plusJours(iso, 1); while (jourSem(d) === 0 || jourSem(d) === 6) d = plusJours(d, 1); return d; }
+    function initiales(nom) { var m = String(nom).replace(/[^A-Za-zÀ-ÿ ]/g, ' ').split(/\s+/).filter(Boolean); return ((m[0] || '?').charAt(0) + (m[1] || '').charAt(0)).toUpperCase(); }
+    function cle(nom) { return String(nom).toLowerCase().replace(/\s+/g, ' ').trim(); }
+    function nomLong(p) { return p.contact || p.nom; }
+
+    /* ── qui voit quoi : l'associé voit tous les prospects du cabinet, un collaborateur seulement les siens ── */
+    function visible(p) { return admin() ? (U.filtre !== 'miens' || p.resp === moi().id) : p.resp === moi().id; }
+    function visibles() { return S.prospects.filter(visible); }
+
+    /* ── la prochaine action : saisie pour une étape ouverte, DÉDUITE de la mission pour une proposition ── */
+    function action(p) {
+      var mi, c, le, sg;
+      if (p.etape === 'A_CONTACTER') return { txt: p.action.txt, date: p.action.date, main: { act: 'rdv', lib: 'Rendez-vous pris' }, alts: [{ act: 'rappel', lib: 'Pas de réponse : rappeler dans 3 jours' }] };
+      if (p.etape === 'RDV') return { txt: p.action.txt, date: p.action.date, main: { act: 'proposer', lib: 'Faire une proposition' }, alts: [{ act: 'rdv', lib: 'Changer la date' }] };
+      if (p.etape !== 'PROPOSITION') return null;
+      mi = missionMis(p); if (!mi) return null;
+      c = mi.courante; le = lienEtat(mi); sg = c.signataire;
+      if (c.etat === 'BROUILLON') return { txt: 'Envoyer la lettre de mission à ' + sg.nom, date: AUJ, kind: 'envoyer', mid: mi.id, main: { act: 'envoyer', lib: 'Envoyer la lettre à ' + sg.nom, admin: true }, alts: [{ act: 'mis', mis: 'm-lettre', lib: 'Voir la lettre' }, { act: 'mis', mis: 'm-modif', lib: 'Changer les prestations' }] };
+      if (c.etat === 'SIGNEE') return { txt: sg.nom + ' a signé la lettre : ouvrir son dossier client', date: String(c.signeLe).slice(0, 10), kind: 'dossier', mid: mi.id, main: { act: 'dossier', lib: 'Ouvrir son dossier', admin: true }, alts: [{ act: 'mis', mis: 'm-lettre', lib: 'Voir la lettre signée' }] };
+      if (le === 'ACTIF') {
+        var fin = plusJours(c.envoyeLe, 7), rel = plusJours(p.relanceLe || c.envoyeLe, 3);
+        return { txt: 'Relancer ' + sg.nom + ' : le lien est valable jusqu’au ' + jjmmaa(fin), date: rel, kind: 'relancer', mid: mi.id, main: { act: 'relance', lib: 'Relance faite' }, alts: [{ act: 'mis', mis: 'm-scan', lib: 'Déposer la lettre signée', admin: true }, { act: 'mis', mis: 'm-page', lib: 'Voir ce que reçoit ' + sg.nom }, { act: 'mis', mis: 'm-lettre', lib: 'Voir la lettre' }] };
+      }
+      return { txt: 'Le lien de ' + sg.nom + (le === 'BLOQUE' ? ' est bloqué' : le === 'ANNULE' ? ' a été annulé' : ' a expiré') + ' : envoyer un nouveau lien', date: AUJ, kind: 'envoyer', mid: mi.id, main: { act: 'envoyer', lib: 'Envoyer un nouveau lien', admin: true }, alts: [{ act: 'mis', mis: 'm-scan', lib: 'Déposer la lettre signée', admin: true }] };
+    }
+    function enRetardOuJour(p) { var a = action(p); return !!a && a.date <= AUJ; }
+    function dues() { return visibles().filter(enRetardOuJour).sort(function (a, b) { var x = action(a).date, y = action(b).date; return x < y ? -1 : x > y ? 1 : (a.nom < b.nom ? -1 : 1); }); }
+    function sync() {
+      S.prospects.forEach(function (p) {
+        if ((p.etape === 'A_CONTACTER' || p.etape === 'RDV') && p.client && missionMis(p)) p.etape = 'PROPOSITION';
+        else if (p.etape === 'PROPOSITION' && !missionMis(p)) { p.etape = 'RDV'; p.action = { txt: 'Refaire une proposition à ' + nomLong(p), date: AUJ }; }
+      });
+    }
+
+    /* ── gestes ── */
+    function dire(ok, msg, titre) { U.msg = ok ? msg : null; U.err = ok ? null : msg; if (window.notify) notify(ok ? 'success' : 'error', titre || (ok ? 'C’est fait' : 'Pas possible'), esc(msg)); }
+    function lire() {
+      var v = {}; if (!root) return v;
+      root.querySelectorAll('[data-prs-f]').forEach(function (e) { v[e.dataset.prsF] = e.type === 'checkbox' ? e.checked : e.value; });
+      return v;
+    }
+    function creer(nom, tel) {
+      nom = String(nom || '').trim(); tel = String(tel || '').trim();
+      if (!ouvert()) return { ok: false, msg: 'Les prospects ne sont pas encore ouverts pour votre cabinet.' };
+      if (!nom) return { ok: false, msg: 'Indiquez le nom du prospect.' };
+      if (tel.replace(/\D/g, '').length < 8) return { ok: false, msg: 'Indiquez son téléphone, avec au moins 8 chiffres : sans lui, personne ne pourra le rappeler.' };
+      var ex = null; S.prospects.forEach(function (p) { if (cle(p.nom) === cle(nom)) ex = p; });
+      if (ex) return { ok: false, msg: ex.etape === 'GAGNE' ? nom + ' est déjà client du cabinet.' : nom + ' est déjà dans vos prospects.' };
+      var cl = null; (M() ? M().clients : []).forEach(function (c) { if (cle(c.nom) === cle(nom)) cl = c; });
+      if (cl) return { ok: false, msg: nom + ' est déjà client du cabinet.' };
+      S.seq += 1;
+      var p = { id: 'PR-' + pad(S.seq), nom: nom, contact: '', tel: tel, email: '', adresse: '', activite: '', origine: 'AUTRE', origineDe: '', resp: moi().id, etape: 'A_CONTACTER', action: { txt: 'Appeler ' + nom + ' pour proposer un rendez-vous', date: AUJ }, creeLe: AUJ };
+      S.prospects.unshift(p); S.modif = true;
+      return { ok: true, id: p.id, msg: nom + ' est dans « À contacter » : appelez-le aujourd’hui.' };
+    }
+    function fixerRdv(p, date, heure) {
+      if (!date || date < AUJ) return { ok: false, msg: 'Choisissez une date à partir d’aujourd’hui.' };
+      p.etape = 'RDV'; p.action = { txt: 'Rendez-vous avec ' + nomLong(p) + ' le ' + jjmm(date) + (heure ? ' à ' + heure.replace(':', ' h ').replace(/ h 00$/, ' h') : ''), date: date };
+      S.modif = true; return { ok: true, msg: 'Rendez-vous noté pour ' + p.nom + ', ' + quand(date) + '.' };
+    }
+    function enregistrerClient(p) {
+      p.client = p.client || 'pr-' + p.id.slice(3).toLowerCase();
+      var resp = nomDe(p.resp); if (['Awa Diallo', 'Kofi Santos', 'Fatou Adjovi'].indexOf(resp) < 0) resp = 'Awa Diallo';
+      window.__lot8mis.ajouter({ id: p.client, nom: p.nom, nif: '', adresse: p.adresse, signataire: { nom: p.contact, fonction: 'Dirigeant', email: p.email, tel: p.tel }, responsable: resp, prospect: true });
+    }
+    function proposer(p) {
+      if (!ouvert()) return { ok: false, msg: 'Les missions ne sont pas encore ouvertes pour votre cabinet.' };
+      if (!p.contact) { U.edit = { id: p.id, k: 'signataire' }; return { ok: true, silencieux: true }; }
+      enregistrerClient(p); U.edit = null;
+      window.__lot8mis.ouvrir({ k: 'compo', cid: p.client });
+      return { ok: true, silencieux: true };
+    }
+    function relancer(p) { p.relanceLe = AUJ; S.modif = true; var a = action(p); return { ok: true, msg: 'Relance notée. Prochaine relance : ' + quand(a ? a.date : plusJours(AUJ, 3)) + '.' }; }
+    function perdre(p, motif, texte) {
+      if (!motif) return { ok: false, msg: 'Dites pourquoi, en un clic : c’est ce qui permet de ne pas refaire la même erreur.' };
+      var mi = missionMis(p);
+      if (mi && mi.courante.etat === 'SIGNEE') return { ok: false, msg: 'La lettre est signée : ce n’est plus un prospect perdu.' };
+      if (mi && mi.courante.lien && mi.courante.lien.etat === 'ACTIF') window.__lot8mis.annulerLien(mi.id);
+      p.etape = 'PERDU'; p.motif = { code: motif, texte: String(texte || '').trim() || lib(D0.motifs, motif), le: AUJ }; p.action = null; S.modif = true;
+      return { ok: true, msg: p.nom + ' est classé perdu : ' + lib(D0.motifs, motif).toLowerCase() + '.' };
+    }
+    function reprendre(p) {
+      p.etape = 'A_CONTACTER'; p.action = { txt: 'Reprendre contact avec ' + nomLong(p), date: AUJ }; S.modif = true;
+      return { ok: true, msg: p.nom + ' revient dans « À contacter ». Son ancien motif reste noté.' };
+    }
+    function completer(p, v) {
+      p.contact = String(v.contact || '').trim(); p.email = String(v.email || '').trim(); p.adresse = String(v.adresse || '').trim(); p.activite = String(v.activite || '').trim();
+      p.origine = v.origine || p.origine; p.origineDe = p.origine === 'RECO_CLIENT' || p.origine === 'CONFRERE' ? String(v.origineDe || '').trim() : '';
+      if (p.origine === 'RECO_CLIENT' && !p.origineDe) return { ok: false, msg: 'Quel client l’a recommandé ? Un nom suffit.' };
+      var cl = clientMis(p); if (cl && cl.prospect) window.__lot8mis.ajouter({ id: p.client, nom: p.nom, nif: '', adresse: p.adresse, signataire: { nom: p.contact, fonction: 'Dirigeant', email: p.email, tel: p.tel }, responsable: cl.responsable, prospect: true });
+      S.modif = true; return { ok: true, msg: 'La fiche de ' + p.nom + ' est à jour.' };
+    }
+    function allerDossier(nom) {
+      var nav = document.querySelector('.nav-item[data-page="dossiers"]'); if (nav) nav.click();
+      if (typeof dcShow === 'function') dcShow('portfolio');
+      var cartes = document.querySelectorAll('.dc-card[data-dc-go="open"]'), i;
+      for (i = 0; i < cartes.length; i++) { var t = cartes[i].querySelector('h3'); if (t && t.textContent.trim() === nom) { cartes[i].click(); break; } }
+      var tab = document.querySelector('[data-dc-tab="mission"]'); if (tab) tab.click();
+    }
+    function carteDossier(nom) { var r = null; document.querySelectorAll('.dc-card[data-owner]').forEach(function (c) { var h = c.querySelector('h3'); if (h && h.textContent.trim() === nom) r = c; }); return r; }
+    function ouvrirDossier(p, v) {
+      if (!admin()) return { ok: false, msg: 'Seul l’associé ouvre un dossier client.' };
+      if (!ouvert()) return { ok: false, msg: 'Les missions ne sont pas encore ouvertes pour votre cabinet.' };
+      var mi = missionMis(p);
+      if (!mi || mi.courante.etat !== 'SIGNEE') return { ok: false, msg: 'La lettre de mission n’est pas encore signée : le dossier s’ouvre à la signature.' };
+      if (!v.mandat) return { ok: false, msg: 'Confirmez le mandat : la lettre de mission signée en tient lieu.' };
+      if (carteDossier(p.nom)) return { ok: false, msg: 'Un dossier à ce nom existe déjà dans le portefeuille.' };
+      var owner = ['awa', 'kofi', 'fatou'].indexOf(p.resp) >= 0 ? p.resp : 'awa', nouv = document.createElement('button');
+      nouv.type = 'button'; nouv.className = 'dc-card'; nouv.setAttribute('data-dc-go', 'open'); nouv.setAttribute('data-owner', owner); nouv.setAttribute('data-etat', 'config'); nouv.setAttribute('data-prs-carte', p.id);
+      nouv.innerHTML = '<div class="dc-top"><div class="dc-av a2">' + esc(initiales(p.nom)) + '</div><div><h3>' + esc(p.nom) + '</h3><p class="dc-ident">NIF à saisir · ' + esc(p.tel) + '</p></div></div>'
+        + '<div class="dc-chips"><span class="dc-chip type">' + esc(lib(TYPES_C, v.type)) + '</span><span class="dc-chip">' + esc(lib(FORMES, v.forme)) + '</span><span class="dc-chip">Togo</span></div>'
+        + '<div class="dc-foot"><span class="dc-dot warn"></span><span class="grow">Dossier à compléter · <span class="who">' + esc(mi.responsable) + '</span></span><span class="go">Compléter ' + ico('<path d="m9 18 6-6-6-6"/>', 14) + '</span></div>';
+      var fin = document.querySelector('.dc-card.dc-new'), grille = fin ? fin.parentNode : null; if (!grille) return { ok: false, msg: 'Le portefeuille n’est pas disponible.' };
+      grille.insertBefore(nouv, fin);
+      nouv.addEventListener('click', function () { window.dossierOuvert.ouvrir(nouv); if (typeof dcShow === 'function') dcShow('open'); });
+      window.__lot8mis.promouvoir(p.client);
+      p.etape = 'GAGNE'; p.gagneLe = String(mi.courante.signeLe).slice(0, 10); p.dossierOuvert = true; p.action = null; p.dossier = { forme: v.forme, type: v.type, pays: 'TG' }; S.modif = true;
+      if (typeof dcApplyScope === 'function') dcApplyScope();
+      return { ok: true, msg: 'Le dossier de ' + p.nom + ' est ouvert : la lettre signée est dans « Mission et factures ».', aller: true };
+    }
+
+    /* ── l'écran ── */
+    function pill(c, t) { return '<span class="tps-pill ' + c + '">' + esc(t) + '</span>'; }
+    function btn(act, texte, cls, id, dis, extra) { return '<button type="button" class="btn ' + (cls || 'btn-ghost') + ' btn-sm" data-prs-act="' + act + '"' + (id ? ' data-id="' + esc(id) + '"' : '') + (extra || '') + (dis ? ' disabled' : '') + '>' + texte + '</button>'; }
+    function lien(act, texte, id) { return '<button type="button" class="tps-lien" data-prs-act="' + act + '" data-id="' + esc(id) + '">' + texte + '</button>'; }
+    function origineTxt(p) { return lib(D0.origines, p.origine) + (p.origineDe && (p.origine === 'RECO_CLIENT' || p.origine === 'CONFRERE') ? ' : ' + p.origineDe : ''); }
+
+    function panneau(p) {
+      var e = U.edit; if (!e || e.id !== p.id) return '';
+      var h = '', v = e.v || {};
+      if (e.k === 'rdv') {
+        var d0 = v.date || (p.etape === 'RDV' ? p.action.date : prochainJourOuvre(AUJ));
+        h = '<div class="tps-form" data-prs-form="rdv"><b>' + (p.etape === 'RDV' ? 'Quelle nouvelle date ?' : 'Quand est le rendez-vous ?') + '</b><div class="row"><label>Le<input type="date" data-prs-f="date" min="' + AUJ + '" value="' + esc(d0) + '"></label><label>À<input type="time" data-prs-f="heure" value="' + esc(v.heure || '10:00') + '"></label>'
+          + btn('rdv-ok', 'Enregistrer', 'btn-primary', p.id) + btn('annuler', 'Annuler', 'btn-ghost', p.id) + '</div></div>';
+      } else if (e.k === 'signataire') {
+        h = '<div class="tps-form" data-prs-form="signataire"><b>Qui signera la lettre de mission ?</b><div class="row"><label class="grow">Nom du signataire<input data-prs-f="contact" value="' + esc(v.contact || '') + '" autocomplete="off"></label><label class="grow">E-mail (facultatif)<input type="email" data-prs-f="email" value="' + esc(v.email || p.email) + '" autocomplete="off"></label>'
+          + btn('signataire-ok', 'Continuer vers la proposition', 'btn-primary', p.id) + btn('annuler', 'Annuler', 'btn-ghost', p.id) + '</div></div>';
+      } else if (e.k === 'perdu') {
+        h = '<div class="tps-form" data-prs-form="perdu"><b>Pourquoi ne se fera-t-il pas ?</b><div class="tps-chips" role="group" aria-label="Motif">' + D0.motifs.map(function (m) { return '<button type="button" class="tps-chip" data-prs-act="motif" data-id="' + m[0] + '" aria-pressed="' + (e.motif === m[0]) + '">' + esc(m[1]) + '</button>'; }).join('') + '</div>'
+          + '<label class="grow">Un mot de plus (facultatif)<input data-prs-f="texte" value="' + esc(v.texte || '') + '" autocomplete="off"></label><div class="row">' + btn('perdu-ok', 'Classer perdu', 'btn-primary', p.id, !e.motif) + btn('annuler', 'Garder ce prospect', 'btn-ghost', p.id) + '</div></div>';
+      } else if (e.k === 'fiche') {
+        var o = v.origine || p.origine;
+        h = '<div class="tps-form" data-prs-form="fiche"><b>Compléter la fiche de ' + esc(p.nom) + '</b><div class="row"><label class="grow">Personne à contacter<input data-prs-f="contact" value="' + esc(v.contact != null ? v.contact : p.contact) + '"></label><label class="grow">E-mail<input type="email" data-prs-f="email" value="' + esc(v.email != null ? v.email : p.email) + '"></label></div>'
+          + '<div class="row"><label class="grow">Adresse<input data-prs-f="adresse" value="' + esc(v.adresse != null ? v.adresse : p.adresse) + '"></label><label class="grow">Activité<input data-prs-f="activite" value="' + esc(v.activite != null ? v.activite : p.activite) + '"></label></div>'
+          + '<div class="row"><label>Comment nous a-t-il connus ?<select data-prs-f="origine">' + D0.origines.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === o ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>'
+          + (o === 'RECO_CLIENT' || o === 'CONFRERE' ? '<label class="grow">' + (o === 'RECO_CLIENT' ? 'Quel client ?' : 'Quel cabinet ?') + '<input data-prs-f="origineDe" value="' + esc(v.origineDe != null ? v.origineDe : p.origineDe) + '"></label>' : '') + '</div>'
+          + (o === 'CONFRERE' ? '<small>Un confrère qui adresse un client ne reçoit rien : ce n’est pas le parrainage de Prospera, qui lie deux cabinets entre eux.</small>' : '')
+          + '<div class="row">' + btn('fiche-ok', 'Enregistrer', 'btn-primary', p.id) + btn('annuler', 'Annuler', 'btn-ghost', p.id) + '</div></div>';
+      } else if (e.k === 'dossier') {
+        var mi = missionMis(p), c = mi && mi.courante, vide = '<span class="prs-saisir">à saisir dans le dossier</span>';
+        h = '<div class="tps-form" data-prs-form="dossier"><b>Ouvrir le dossier de ' + esc(p.nom) + '</b><small>Tout ce que l’on sait déjà est repris. Le reste se complète dans le dossier : rien ne bloque l’ouverture.</small>'
+          + '<dl class="prs-kv"><dt>Société</dt><dd>' + esc(p.nom) + '</dd><dt>Dirigeant</dt><dd>' + esc(p.contact) + '</dd><dt>Téléphone</dt><dd>' + esc(p.tel) + '</dd><dt>E-mail</dt><dd>' + (p.email ? esc(p.email) : vide) + '</dd><dt>Adresse</dt><dd>' + (p.adresse ? esc(p.adresse) : vide) + '</dd><dt>Activité</dt><dd>' + (p.activite ? esc(p.activite) : vide) + '</dd><dt>NIF, RCCM</dt><dd>' + vide + '</dd></dl>'
+          + '<div class="row"><label>Forme juridique<select data-prs-f="forme">' + FORMES.map(function (x) { return '<option value="' + x[0] + '"' + ((v.forme || 'SARL') === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label><label>Type de client<select data-prs-f="type">' + TYPES_C.map(function (x) { return '<option value="' + x[0] + '"' + ((v.type || 'ENTREPRISE') === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label></div>'
+          + '<small>La forme juridique est celle d’une société courante : à confirmer avec le client dans le dossier.</small>'
+          + '<label class="prs-chk"><input type="checkbox" data-prs-f="mandat" checked><span>Le mandat de ' + esc(p.nom) + ' est la lettre de mission signée le ' + jjmmaa(c.signeLe) + (c.mode === 'LIEN' ? ' par ' + esc(c.signataire.nom) : '') + '.</span></label>'
+          + '<div class="row">' + btn('dossier-ok', 'Ouvrir le dossier', 'btn-primary', p.id) + btn('annuler', 'Plus tard', 'btn-ghost', p.id) + '</div></div>';
+      }
+      return h;
+    }
+
+    function carte(p, enHero) {
+      var a = action(p), h = '', mi = missionMis(p), pr = mi ? prixMission(mi) : null, ad = admin(), pn = panneau(p), attr = '';
+      if (pr) attr = ' data-prs-unique="' + pr.unique + '" data-prs-mensuel="' + pr.MENSUELLE + '" data-prs-trim="' + pr.TRIMESTRIELLE + '" data-prs-annuel="' + pr.ANNUELLE + '"';
+      h += '<article class="tps-card prs-carte' + (p.etape === 'PERDU' ? ' off' : '') + '" data-prs-id="' + p.id + '" data-prs-etape="' + p.etape + '"' + attr + '>';
+      h += '<div class="top"><div><b>' + esc(p.nom) + '</b><small>' + (p.contact ? esc(p.contact) + ' · ' : '') + esc(p.tel) + (p.activite ? ' · ' + esc(p.activite) : '') + '</small></div><div class="tps-chips">' + pill('mute', origineTxt(p)) + (ad && p.resp !== moi().id ? pill('info', 'Suivi par ' + nomDe(p.resp)) : '') + '</div></div>';
+      if (p.etape === 'PROPOSITION' && mi) {
+        var c = mi.courante, le = lienEtat(mi), etat = c.etat === 'BROUILLON' ? pill('warn', 'Lettre prête, pas encore envoyée') : c.etat === 'SIGNEE' ? pill('ok', 'Lettre signée le ' + jjmmaa(c.signeLe)) : le === 'ACTIF' ? pill('info', 'Lettre envoyée le ' + jjmmaa(c.envoyeLe)) : pill('bad', le === 'BLOQUE' ? 'Lien bloqué' : le === 'ANNULE' ? 'Lien annulé' : 'Lien expiré');
+        h += '<p class="tps-phrase" data-prs-prix>' + IC.info + ' Proposition : ' + esc(phrasePrix(pr)) + ' ' + etat + '</p>';
+      }
+      if (p.etape === 'GAGNE') {
+        var mg = missionMis(p);
+        h += '<p class="tps-phrase">' + pill('ok', 'Gagné le ' + jjmmaa(p.gagneLe)) + ' ' + (mg ? 'Mission signée : ' + esc(phrasePrix(prixMission(mg))) : '') + '</p>';
+        h += '<div class="tps-acts">' + btn('aller', 'Ouvrir le dossier', 'btn-ghost', p.id) + '</div>';
+      } else if (p.etape === 'PERDU') {
+        h += '<p class="tps-phrase" data-prs-motif>' + pill('mute', 'Perdu le ' + jjmmaa(p.motif.le)) + ' ' + esc(lib(D0.motifs, p.motif.code)) + (p.motif.texte && p.motif.texte !== lib(D0.motifs, p.motif.code) ? ' : ' + esc(p.motif.texte) : '') + '</p>';
+        h += '<div class="tps-acts">' + btn('reprendre', 'Reprendre contact', 'btn-ghost', p.id) + '</div>';
+      } else if (a) {
+        if (p.motif) h += '<small data-prs-ancien>Déjà classé perdu le ' + jjmmaa(p.motif.le) + ' : ' + esc(lib(D0.motifs, p.motif.code).toLowerCase()) + '.</small>';
+        h += '<p class="tps-phrase prs-act" data-prs-action>' + ico('<path d="M5 12h14M13 6l6 6-6 6"/>', 15) + ' <span class="prs-txt">' + esc(a.txt) + '</span> ' + pill(tonDate(a.date), quand(a.date)) + '</p>';
+        if (!enHero) h += pn;
+        h += '<div class="tps-acts">' + boutons(p, a) + '</div>';
+      }
+      h += '</article>';
+      return h;
+    }
+    function boutons(p, a) {
+      var ad = admin(), h = '', dis = a.main.admin && !ad;
+      h += btn(a.main.act, esc(a.main.lib), 'btn-primary', p.id, dis);
+      a.alts.forEach(function (x) { h += x.act === 'mis' ? btn('mis', esc(x.lib), 'btn-ghost', a.mid || p.id, x.admin && !ad, ' data-mis="' + x.mis + '"') : btn(x.act, esc(x.lib), 'btn-ghost', p.id); });
+      if (p.etape !== 'PERDU' && !(a.kind === 'dossier')) h += lien('perdu', 'Perdu', p.id);
+      h += lien('fiche', 'Compléter sa fiche', p.id);
+      if (dis) h += '<small class="prs-droit">' + IC.lock + ' ' + (a.kind === 'dossier' ? 'L’associé ouvre le dossier.' : 'L’associé envoie la lettre.') + '</small>';
+      return h;
+    }
+    function ferme() {
+      return '<div class="tps-card off" data-prs-ferme><b>Les prospects ne sont pas encore ouverts pour votre cabinet.</b><small>Demandez-en l’ouverture à Money Vibes : vous suivrez ici chaque personne que vous pourriez accompagner, jusqu’à l’ouverture de son dossier.</small><div class="tps-acts"><button type="button" class="btn btn-primary" data-prs-act="demander">Demander l’ouverture</button></div></div>';
+    }
+    function rendre() {
+      if (!S || !root) return;
+      sync(); majNav();
+      if (!ouvert()) { root.innerHTML = ferme(); return; }
+      var vs = visibles(), dl = dues(), ad = admin(), h = '', hero = {};
+      dl.forEach(function (p) { hero[p.id] = true; });
+      h += '<div class="tps-head"><div><h3>' + (ad ? 'Prospects' : 'Vos prospects') + '</h3><p>Ceux qui pourraient devenir vos clients : chacun a une prochaine action et sa date. ' + (ad ? '' : 'Vous voyez ceux dont vous avez la charge ; l’associé envoie les lettres et ouvre les dossiers.') + '</p></div>'
+        + '<div class="tps-acts">' + btn('ajout', IC.plus + ' Ajouter un prospect', 'btn-primary', null, false, ' aria-expanded="' + !!U.ajout + '"') + '</div></div>';
+      if (U.ajout) h += '<div class="tps-form" data-prs-form="ajout"><b>Un nom et un téléphone suffisent : le reste viendra après.</b><div class="row"><label class="grow">Nom de l’entreprise ou du prospect<input data-prs-f="nom" autocomplete="off" value="' + esc(U.ajoutNom || '') + '"></label><label class="grow">Téléphone<input data-prs-f="tel" type="tel" inputmode="tel" autocomplete="off" value="' + esc(U.ajoutTel || '') + '"></label>' + btn('ajout-ok', 'Ajouter', 'btn-primary') + btn('ajout', 'Annuler', 'btn-ghost') + '</div></div>';
+      if (U.err) h += '<div class="tps-note bad" role="alert" data-prs-err>' + IC.warn + '<span>' + esc(U.err) + '</span></div>';
+      else if (U.msg) h += '<div class="tps-note ok" role="status" data-prs-msg>' + IC.info + '<span>' + esc(U.msg) + '</span></div>';
+      /* trois actions d'abord */
+      h += '<div class="tps-hero ' + (dl.length ? '' : 'ok') + '" data-prs-hero data-prs-n="' + dl.length + '"><div><b>' + (dl.length ? pl(dl.length, 'action à faire aujourd’hui', 'actions à faire aujourd’hui') : 'Rien à faire aujourd’hui') + '</b><span class="sub">' + (dl.length ? 'La plus pressée en premier.' : 'Les prochaines actions sont datées plus bas.') + '</span></div></div>';
+      if (dl.length) h += '<div class="tps-list">' + dl.map(function (p) {
+        var a = action(p), dis = a.main.admin && !ad;
+        return '<div class="tps-day prs-du" data-prs-du="' + p.id + '"><div class="tps-row"><div><span class="t">' + esc(p.nom) + '</span><small>' + esc(a.txt) + ' · ' + esc(quand(a.date)) + '</small></div><span></span><div class="act">' + btn(a.main.act, esc(a.main.lib), 'btn-primary', p.id, dis) + '</div></div>' + (dis ? '<small class="prs-droit">' + IC.lock + ' ' + (a.kind === 'dossier' ? 'L’associé ouvre le dossier.' : 'L’associé envoie la lettre.') + '</small>' : '') + panneau(p) + '</div>';
+      }).join('') + '</div>';
+      if (ad) h += '<div class="tps-chips" role="group" aria-label="Voir">' + [['tous', 'Tous les prospects du cabinet'], ['miens', 'Les miens']].map(function (x) { return '<button type="button" class="tps-chip" data-prs-act="filtre" data-id="' + x[0] + '" aria-pressed="' + (U.filtre === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+      /* les cinq étapes, avec leurs compteurs */
+      h += '<div class="tps-stat prs-stat" data-prs-compteurs>' + D0.etapes.map(function (e) { return '<div data-prs-tuile="' + e[0] + '"><b>' + vs.filter(function (p) { return p.etape === e[0]; }).length + '</b>' + esc(e[1]) + '</div>'; }).join('') + '</div>';
+      D0.etapes.forEach(function (e) {
+        var L = vs.filter(function (p) { return p.etape === e[0]; });
+        L.sort(function (a, b) { var x, y; if (e[0] === 'GAGNE') { x = b.gagneLe; y = a.gagneLe; } else if (e[0] === 'PERDU') { x = b.motif.le; y = a.motif.le; } else { x = action(a).date; y = action(b).date; } return x < y ? -1 : x > y ? 1 : (a.nom < b.nom ? -1 : 1); });
+        h += '<section class="prs-et" data-prs-etape-liste="' + e[0] + '" data-prs-n="' + L.length + '"><h4>' + esc(e[1]) + ' <span class="tps-pill mute">' + L.length + '</span></h4>'
+          + (L.length ? '<div class="tps-list">' + L.map(function (p) { return carte(p, !!hero[p.id]); }).join('') + '</div>' : '<div class="tps-empty">Personne ici pour l’instant.</div>') + '</section>';
+      });
+      root.innerHTML = h;
+    }
+    function majNav() {
+      var n = document.querySelector('.nav-item[data-page="prospects"] .count'); if (!n || !S) return;
+      var k = ouvert() ? dues().length : 0; n.textContent = k ? String(k) : ''; n.hidden = !k;
+    }
+
+    /* ── clics ── */
+    function agir(a, b) {
+      var id = b.dataset.id, p = id ? parId(id) : null, r, v;
+      if (p && !visible(p) && a !== 'filtre') return;
+      U.msg = null; U.err = null;
+      switch (a) {
+        case 'demander': if (window.notify) notify('success', 'Demande envoyée', 'Money Vibes ouvre le module pour votre cabinet et vous prévient.'); break;
+        case 'ajout': U.ajout = !U.ajout; U.ajoutNom = U.ajoutTel = ''; break;
+        case 'ajout-ok': v = lire(); U.ajoutNom = v.nom; U.ajoutTel = v.tel; r = creer(v.nom, v.tel); if (r.ok) { U.ajout = false; U.ajoutNom = U.ajoutTel = ''; } dire(r.ok, r.msg, r.ok ? 'Prospect ajouté' : 'Pas possible'); break;
+        case 'filtre': U.filtre = id; break;
+        case 'rdv': U.edit = { id: id, k: 'rdv' }; break;
+        case 'rdv-ok': v = lire(); r = fixerRdv(p, v.date, v.heure); if (r.ok) U.edit = null; else U.edit.v = v; dire(r.ok, r.msg, r.ok ? 'Rendez-vous noté' : 'Pas possible'); break;
+        case 'rappel': p.action = { txt: p.action.txt, date: plusJours(AUJ, 3) }; S.modif = true; dire(true, 'Noté : vous rappelez ' + p.nom + ' ' + quand(p.action.date) + '.', 'Rappel décalé'); break;
+        case 'proposer': r = proposer(p); if (!r.ok) dire(false, r.msg); break;
+        case 'signataire-ok':
+          v = lire(); if (!String(v.contact || '').trim()) { U.edit.v = v; dire(false, 'Indiquez le nom de la personne qui signera.'); break; }
+          p.contact = String(v.contact).trim(); p.email = String(v.email || '').trim(); S.modif = true; r = proposer(p); break;
+        case 'envoyer': r = action(p); if (r && r.mid) window.__lot8mis.agir('m-envoyer', r.mid); break;
+        case 'mis': window.__lot8mis.agir(b.dataset.mis, id); break;
+        case 'relance': r = relancer(p); dire(r.ok, r.msg, 'Relance notée'); break;
+        case 'perdu': U.edit = { id: id, k: 'perdu', motif: null }; break;
+        case 'motif': U.edit.v = lire(); U.edit.motif = b.dataset.id; break;
+        case 'perdu-ok': v = lire(); r = perdre(p, U.edit.motif, v.texte); if (r.ok) U.edit = null; dire(r.ok, r.msg, r.ok ? 'Prospect classé perdu' : 'Pas possible'); break;
+        case 'reprendre': r = reprendre(p); dire(r.ok, r.msg, 'Prospect repris'); break;
+        case 'fiche': U.edit = { id: id, k: 'fiche' }; break;
+        case 'fiche-ok': v = lire(); r = completer(p, v); if (r.ok) U.edit = null; else U.edit.v = v; dire(r.ok, r.msg, r.ok ? 'Fiche enregistrée' : 'Pas possible'); break;
+        case 'dossier': if (!admin()) { dire(false, 'Seul l’associé ouvre un dossier client.'); break; } U.edit = { id: id, k: 'dossier' }; break;
+        case 'dossier-ok': v = lire(); r = ouvrirDossier(p, v); if (r.ok) U.edit = null; else U.edit.v = v; dire(r.ok, r.msg, r.ok ? 'Dossier ouvert' : 'Pas possible'); if (r.ok) { rendre(); allerDossier(p.nom); return; } break;
+        case 'aller': allerDossier(p.nom); return;
+        case 'annuler': U.edit = null; break;
+      }
+      rendre();
+    }
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-prs-act]');
+      if (b && root && root.contains(b)) { if (!b.disabled) agir(b.dataset.prsAct, b); return; }
+      if (!ev.target.closest || !ev.target.closest('[data-prs-root]')) setTimeout(function () { if (S) rendre(); }, 0);
+    });
+    document.addEventListener('change', function (ev) {
+      var t = ev.target; if (!t.closest || !root || !root.contains(t)) return;
+      if (t.dataset.prsF === 'origine' && U.edit && U.edit.k === 'fiche') { U.edit.v = lire(); rendre(); }
+    });
+    document.addEventListener('keydown', function (ev) {
+      var t = ev.target; if (ev.key !== 'Enter' || !t.closest || !root || !root.contains(t) || !t.dataset || !t.dataset.prsF) return;
+      var f = t.closest('[data-prs-form]'); var ok = f && f.querySelector('[data-prs-act$="-ok"]'); if (ok && !ok.disabled) { ev.preventDefault(); ok.click(); }
+    });
+    var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(function () { if (S) { U.edit = null; U.msg = U.err = null; rendre(); } }, 0); });
+
+    /* ── remise à neuf : les prospects, leurs propositions (missions de FE-144) et les dossiers ouverts pendant l'essai ── */
+    function remettre() {
+      document.querySelectorAll('[data-prs-carte]').forEach(function (c) { c.remove(); });
+      if (typeof dcApplyScope === 'function') dcApplyScope();
+      S = { prospects: cp(D0.prospects), seq: D0.prospects.length, modif: false };
+      U = { filtre: 'tous', ajout: false, ajoutNom: '', ajoutTel: '', edit: null, msg: null, err: null, ferme: false };
+      if (window.__lot8mis && window.__lot8mis.ajouter) D0.clients.forEach(function (c) { var mi = null; D0.missions.forEach(function (x) { if (x.client === c.id) mi = x; }); window.__lot8mis.ajouter(c, mi); });
+      if (window.dossierOuvert && window.dossierOuvert().nom && !carteDossier(window.dossierOuvert().nom)) window.dossierOuvert.ouvrirParNom('Ets Kossi Distribution');
+      rendre();
+    }
+
+    /* ── contrôle exposé : window.__lot8e175.verifier() rend [] quand tout tient ── */
+    function verifier() {
+      var bad = [], m = M(), ids = {};
+      function eq(a, b, x) { if (a !== b) bad.push(x + ' : ' + a + ' ≠ ' + b); }
+      function ok(c, x) { if (!c) bad.push(x); }
+      if (!m) return ['FE-144 absent'];
+      var codesE = D0.etapes.map(function (e) { return e[0]; });
+      S.prospects.forEach(function (p) {
+        var nom = p.nom + ' : ';
+        ok(!ids[p.id], nom + 'identifiant en double'); ids[p.id] = true;
+        ok(codesE.indexOf(p.etape) >= 0, nom + 'étape inconnue'); ok(!!p.nom.trim() && !!p.tel.trim(), nom + 'sans nom ou sans téléphone');
+        ok(D0.origines.some(function (o) { return o[0] === p.origine; }), nom + 'origine inconnue'); ok(!!membre(p.resp), nom + 'responsable inconnu');
+        ok(p.origine !== 'RECO_CLIENT' || !!p.origineDe, nom + 'recommandé par qui ?');
+        var a = action(p), mi = missionMis(p), cl = clientMis(p);
+        if (p.etape === 'A_CONTACTER' || p.etape === 'RDV') { ok(!!a && !!a.txt && /^\d{4}-\d{2}-\d{2}$/.test(a.date), nom + 'une étape ouverte sans prochaine action datée'); ok(!mi, nom + 'une mission avant la proposition'); }
+        if (p.etape === 'PROPOSITION') {
+          ok(!!mi && !!cl, nom + 'proposition sans mission de FE-144'); ok(!!a && !!a.txt && /^\d{4}-\d{2}-\d{2}$/.test(a.date), nom + 'proposition sans prochaine action');
+          if (mi) {
+            eq(mi.client, p.client, nom + 'la mission n’est pas celle du prospect'); ok(mi.lignes.length > 0, nom + 'mission sans prestation');
+            ['BROUILLON', 'ENVOYEE', 'SIGNEE'].indexOf(mi.courante.etat) >= 0 || bad.push(nom + 'état de mission inattendu');
+            mi.lignes.forEach(function (l) { var ht = l.qte * l.pu, t = Math.floor((ht * l.tva + 50) / 100); eq(ligneTtc(l), ht + t, nom + 'TVA de la ligne ' + l.lib); eq(l.tva, 18, nom + 'TVA de la ligne ' + l.lib + ' ≠ 18 %'); });
+            ok(!cl || cl.prospect === true, nom + 'un prospect déjà marqué client');
+            ok(!!mi.courante.signataire && !!mi.courante.signataire.nom, nom + 'mission sans signataire');
+          }
+        }
+        if (p.etape === 'GAGNE') {
+          ok(p.dossierOuvert === true, nom + 'gagné sans dossier'); ok(!!cl && !cl.prospect, nom + 'gagné sans client de FE-144'); ok(!!mi && mi.courante.etat === 'SIGNEE', nom + 'gagné sans mission signée');
+          ok(!!carteDossier(p.nom), nom + 'gagné sans carte dans le portefeuille'); ok(!!p.gagneLe, nom + 'gagné sans date');
+          ok(document.querySelectorAll('.dc-card[data-owner]').length > 0 && [].filter.call(document.querySelectorAll('.dc-card[data-owner] h3'), function (h) { return h.textContent.trim() === p.nom; }).length === 1, nom + 'le dossier n’est pas unique dans le portefeuille');
+          ok(!a, nom + 'un prospect gagné garde une action');
+        }
+        if (p.etape === 'PERDU') {
+          ok(!!p.motif && D0.motifs.some(function (x) { return x[0] === p.motif.code; }) && !!p.motif.texte && !!p.motif.le, nom + 'perdu sans motif'); ok(!a, nom + 'un prospect perdu garde une action');
+          if (mi) ok(!mi.courante.lien || lienEtat(mi) !== 'ACTIF', nom + 'perdu mais son lien d’acceptation est encore actif');
+        }
+        if (cl && cl.prospect) ok(p.etape !== 'GAGNE', nom + 'client encore marqué prospect');
+      });
+      /* le client de FE-144 qui n'est pas encore un client ne figure pas dans « Facturation des clients » */
+      S.prospects.forEach(function (p) { var cl = clientMis(p); if (cl && cl.prospect) document.querySelectorAll('[data-mis-fac] .mis-row.cli .t').forEach(function (e) { if (e.textContent.indexOf(p.nom) === 0) bad.push(p.nom + ' : un prospect figure dans « Facturation des clients »'); }); });
+      /* compteurs : par étape, et leur somme = les prospects visibles */
+      if (root && ouvert()) {
+        var vs = visibles(), tot = 0;
+        D0.etapes.forEach(function (e) {
+          var n = vs.filter(function (p) { return p.etape === e[0]; }).length, tu = root.querySelector('[data-prs-tuile="' + e[0] + '"] b'), sec = root.querySelector('[data-prs-etape-liste="' + e[0] + '"]');
+          eq(tu ? +tu.textContent : -1, n, 'tuile « ' + e[1] + ' »'); eq(sec ? +sec.dataset.prsN : -1, n, 'section « ' + e[1] + ' »'); eq(sec ? sec.querySelectorAll('.prs-carte').length : -1, n, 'cartes de « ' + e[1] + ' »'); tot += n;
+        });
+        eq(tot, vs.length, 'la somme des étapes ≠ les prospects visibles');
+        var dl = dues(), hero = root.querySelector('[data-prs-hero]'); eq(hero ? +hero.dataset.prsN : -1, dl.length, 'actions du jour');
+        eq(root.querySelectorAll('.prs-du').length, dl.length, 'lignes des actions du jour');
+        /* le prix à l'écran = la mission */
+        root.querySelectorAll('.prs-carte[data-prs-unique]').forEach(function (c) {
+          var p = parId(c.dataset.prsId), mi = p && missionMis(p); if (!mi) { bad.push('une carte au prix sans mission'); return; }
+          var x = prixMission(mi); eq(+c.dataset.prsUnique, x.unique, p.nom + ' : prix une fois'); eq(+c.dataset.prsMensuel, x.MENSUELLE, p.nom + ' : prix mensuel'); eq(+c.dataset.prsTrim, x.TRIMESTRIELLE, p.nom + ' : prix trimestriel');
+          var t = c.querySelector('[data-prs-prix]'); if (p.etape === 'PROPOSITION') ok(!!t && t.textContent.indexOf(phrasePrix(x)) >= 0, p.nom + ' : le prix affiché ne dit pas la mission');
+        });
+        /* droits : un collaborateur ne voit que les siens et n'envoie ni n'ouvre */
+        if (!admin()) {
+          vs.forEach(function (p) { eq(p.resp, moi().id, 'un collaborateur voit le prospect de ' + p.resp); });
+          root.querySelectorAll('[data-prs-act="envoyer"], [data-prs-act="dossier"]').forEach(function (b) { ok(b.disabled, 'un collaborateur peut envoyer une lettre ou ouvrir un dossier'); });
+          ok(!root.querySelector('[data-prs-act="filtre"]'), 'un collaborateur voit le filtre de l’associé');
+        } else root.querySelectorAll('[data-prs-act="envoyer"], [data-prs-act="dossier"]').forEach(function (b) { ok(!b.disabled, 'l’associé ne peut pas envoyer ni ouvrir'); });
+      } else if (root) { ok(!!root.querySelector('[data-prs-ferme]') || ouvert(), 'module non ouvert : l’écran ne le dit pas'); }
+      /* générateur : tant que rien n'a bougé, les chiffres à l'écran sont ceux qu'il a calculés */
+      var A = D0.attendus;
+      if (!S.modif && ouvert()) {
+        D0.etapes.forEach(function (e) { eq(S.prospects.filter(function (p) { return p.etape === e[0]; }).length, A.parEtape[e[0]], 'générateur : compteur ' + e[0]); });
+        eq(S.prospects.length, A.total, 'générateur : total'); eq(S.prospects.filter(enRetardOuJour).map(function (p) { return p.id; }).sort().join(), A.dues.join(), 'générateur : actions du jour');
+        Object.keys(A.prix).forEach(function (k) { var p = parId(k), mi = p && missionMis(p); if (!mi) { bad.push('générateur : mission de ' + k); return; } var x = prixMission(mi); ['unique', 'MENSUELLE', 'TRIMESTRIELLE', 'ANNUELLE'].forEach(function (q) { if (x[q] !== A.prix[k][q]) bad.push('générateur : prix ' + k + ' ' + q + ' (' + x[q] + ' ≠ ' + A.prix[k][q] + ')'); }); });
+      }
+      /* écran : aucun code de refus ni d'état */
+      if (root) {
+        var c2 = root.cloneNode(true); c2.querySelectorAll('[data-note], script').forEach(function (e) { e.remove(); });
+        var tx = c2.textContent, mt = /\b[A-Z]{3,}(?:_[A-Z]{2,})+\b/.exec(tx); if (mt) bad.push('un code est visible : ' + mt[0]);
+        ok(!/\b(400|401|403|404|409|422|429|500|503) [A-Z]+_[A-Z_]+/.test(tx), 'un code HTTP est visible');
+      }
+      var vm = window.__lot8mis.verifier(); if (vm.length) bad.push('FE-144 : ' + vm.slice(0, 2).join(' ; '));
+      return bad;
+    }
+
+    /* ── banc d'essai ── */
+    function banc(k) {
+      var r;
+      if (k === 'neuf') { if (window.__lot8mis) window.__lot8mis.rejouer(); if (window.__lot8e173) window.__lot8e173.rejouer(); if (window.__lot8e174) window.__lot8e174.rejouer(); remettre(); return; }
+      if (k === 'ajout') { r = creer('Boutique Mensah', '+228 90 12 34 56'); dire(r.ok, r.msg, r.ok ? 'Prospect ajouté' : 'Pas possible'); }
+      else if (k === 'signe') { var p3 = parId('PR-03'), mi3 = p3 && missionMis(p3); r = mi3 ? window.__lot8mis.signer(mi3.id) : false; if (r) U.msg = 'Le Garage Amétépé a accepté la lettre depuis son lien : son dossier peut s’ouvrir.'; else U.err = 'La lettre du Garage Amétépé n’est pas en attente de signature.'; }
+      else if (k === 'expire') { var p4 = parId('PR-03'), mi4 = p4 && missionMis(p4); if (mi4 && mi4.courante.etat === 'ENVOYEE') { mi4.courante.envoyeLe = '2026-11-20'; window.__lot8mis.rafraichir(); U.msg = 'Le lien du Garage Amétépé a expiré : il faut en envoyer un nouveau.'; } }
+      else if (k === 'ferme') U.ferme = true;
+      else if (k === 'ouvert') U.ferme = false;
+      else if (k === 'kofi' || k === 'awa' || k === 'emmanuel') { if (window.membreConnecte && window.membreConnecte.choisir) window.membreConnecte.choisir(k); }
+      U.edit = null; rendre();
+    }
+    document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-prs-bench]'); if (b) banc(b.dataset.prsBench); });
+
+    window.__lot8e175 = {
+      verifier: verifier, etat: function () { return S; }, vue: function () { return U; }, rejouer: function () { remettre(); }, surReset: function () { remettre(); }, banc: banc,
+      creer: function (n, t) { var r = creer(n, t); dire(r.ok, r.msg); rendre(); return r; }, action: action, dues: dues, rendre: rendre, ouvrirDossier: function (id, v) { var p = parId(id), r = p ? ouvrirDossier(p, v || { forme: 'SARL', type: 'ENTREPRISE', mandat: true }) : { ok: false }; rendre(); return r; },
+      perdre: function (id, mo, tx) { var r = perdre(parId(id), mo, tx); rendre(); return r; }, fixerRdv: function (id, d, h) { var r = fixerRdv(parId(id), d, h); rendre(); return r; }, proposer: function (id) { var r = proposer(parId(id)); rendre(); return r; }
     };
     remettre();
   })();
