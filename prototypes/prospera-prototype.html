@@ -148,6 +148,13 @@
   .seg button[aria-selected="true"] { background: var(--orange-500); color: var(--neutral-950); font-weight: 600; }
   .seg button:focus-visible { outline: 2px solid var(--orange-400); outline-offset: 2px; }
   .ribbon .spacer { flex: 1; }
+  /* petit écran : le ruban passe à la ligne au lieu de faire défiler toute la page (inchangé au-delà de 760 px) */
+  @media (max-width: 760px) {
+    .ribbon { height: auto; min-height: 2.75rem; flex-wrap: wrap; gap: 0.35rem 0.6rem; padding: 0.35rem 0.9rem; }
+    .ribbon .spacer { display: none; }
+    .ribbon .seg { max-width: 100%; }
+    .ribbon .seg button { padding: 0.3rem 0.6rem; font-size: 0.76rem; }
+  }
   .ribbon .r-toggle {
     width: 2.1rem; height: 2.1rem; display: grid; place-items: center;
     border-radius: 0.5rem; border: 1px solid rgb(255 255 255 / 0.12);
@@ -7813,7 +7820,7 @@
   <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
   <li><b>1 · Backend non commencé</b> (<b>B</b>, titulaire de <code>balance-service</code> au lot 8) : STORY-1159 (5 pts), 1160 (8), 1161 (5), 1162 (5), derrière 1148 et 1157 (1161 et 1162 en dépendent) ; 1160 lit les pièces de la GED (<b>D</b>, information).</li>
   <li><b>2 · La balance de référence est servie sans ses lignes</b> (<b>B</b>) : la revue compare les lignes de deux balances ; il faut que le serveur serve les lignes de la balance de N-1 retenue (STORY-1117), ou que la revue les lise elle-même.</li>
-  <li><b>3 · Le rapprochement bancaire du prototype n’est pas celui du Bilan</b> (<b>A</b>, écran FE-049/077) : l’état de rapprochement montre 122 500 000 F au 31/03/2026, le Bilan 850 000 F de trésorerie au 31/12/2025. La feuille « trésorerie » cite un état de rapprochement au 31/12/2025 sans reprendre ces chiffres ; à aligner quand FE-049 sera rejouée. FE-077 dit toujours « ranger au dossier de révision » <b>sans bouton</b> : ce dossier est son destinataire, à brancher (<b>A</b> ; la route de dépôt de la pièce : <b>B</b> ou <b>D</b>, <code>document-service</code>).</li>
+  <li><b>3 · Le rapprochement bancaire du prototype n’est pas celui du Bilan</b> (<b>A</b>, écran FE-049/077) : l’état de rapprochement montre 122 500 000 F au 31/03/2026, le Bilan 850 000 F de trésorerie au 31/12/2025. La feuille « trésorerie » cite un état de rapprochement au 31/12/2025 sans reprendre ces chiffres ; à aligner quand FE-049 sera rejouée. <b>Corrigé le 29/11 (finition du bloc)</b> : FE-077 a maintenant son bouton « Ranger au dossier de révision », qui dépose une ligne dans la feuille « L’argent en banque et en caisse » (<code>window.__lot8c164.ranger</code>) ; la route de dépôt de la pièce reste à confirmer (<b>B</b> ou <b>D</b>, <code>document-service</code>).</li>
   <li><b>4 · Les pièces des feuilles</b> (<b>D</b>, <b>A</b>) : le lien vers les archives (FE-143) n’existe que pour les pièces déjà versées (CEET FA-0127, SODIGAZ SG-4100, TVA de décembre) ; le relevé de décembre de la banque n’est pas aux archives, l’écran le dit. Le lien « feuille ↔ pièce de la GED » est à définir avec <code>document-service</code>.</li>
   <li><b>5 · Les éléments des feuilles sont des exemples</b> (<b>B</b>) : quand l’exercice est tenu au journal, le détail non lettré du compte se lit de la comptabilité ; ici 2025 vient d’un import Sage, les lignes (clients, fournisseurs…) sont illustratives et totalisent exactement le solde.</li>
   <li><b>6 · La date du jour de la démonstration (29/11/2026) est postérieure à toutes les échéances de 2025</b> (<b>A</b>) : l’écran le dit une fois (« date passée ») ; à rejouer sur l’exercice 2026 quand sa balance existera.</li>
@@ -8756,11 +8763,13 @@
   <li><b>1 · Backend non commencé</b> (<b>C</b>) : STORY-1147 (5 pts), 1148 (8), 1149 (8), lot 8, derrière 1142 (plan complet) ; la table d’imputation (assurance 616, électricité 6052, TVA 4452, 476, 408…) n’existe pas : les comptes de la maquette sont ceux du plan du dépôt ou du prototype, aucun n’est inventé, mais 616 est lu du plan SFD du dépôt et 6052 du plan du prototype, <b>à confirmer sur le plan 2.4</b>.</li>
   <li><b>2 · Les droits</b> (<b>D</b>, qui sert <code>comptabilite:periode:cloturer</code> tant qu’il tient auth, plan du lot 8) : les AC disent « associé par défaut » pour clore et <b>ne nomment aucun droit pour rouvrir</b> : la maquette suppose le même droit (question 2). Le collaborateur prépare et prévient ; la comptabilité du cabinet lui-même : associé seul (comme FE-159).</li>
   <li><b>3 · Rapprochement bancaire</b> (<b>C</b>, avec <code>balance-service</code>, qui porte l’état de rapprochement) : le contrôle lit « l’état du mois, écart nul » <i>quand il existe</i> ; la maquette ne lit pas la maquette FE-049 (aucun état exposé) : les trois cas sont posés en données (août fait, septembre à faire, octobre fait).</li>
-  <li><b>4 · La caisse</b> (<b>C</b>) : la caisse négative se juge jour après jour, ce que le serveur calcule (filet de STORY-1153, non commencé). L’écran ne montre que le résultat et le détail des mouvements ; l’écran de la caisse elle-même est FE-162 (même bloc).</li>
+  <li><b>4 · La caisse</b> (<b>C</b>) : la caisse négative se juge jour après jour, ce que le serveur calcule (filet de STORY-1153, non commencé) ; l’écran lit la caisse en direct sur FE-162 (une seule source, finition du 29/11). L’écran ne montre que le résultat et le détail des mouvements ; l’écran de la caisse elle-même est FE-162 (même bloc).</li>
   <li><b>5 · Levée motivée</b> (<b>C</b>) : motif libre ou choisi, écrit à la piste ; <b>qui peut lever</b> (collaborateur du portefeuille ou associé seul) n’est pas écrit : la maquette laisse le collaborateur lever et l’associé clore (question 4).</li>
   <li><b>6 · Tolérance de la TVA</b> (<b>C</b>, <b>D</b> pour le paquet fiscal) : 0,5 point est une valeur de maquette ; l’AC dit « paramétrée par dossier » sans la chiffrer. Le cas de septembre chez Ets Kossi (17,0 % au lieu de 18 %) montre la phrase.</li>
   <li><b>7 · Événement de clôture</b> (<b>C</b> publie, <b>D</b> lit pour le fiscal et le reporting, STORY-1164) : la phrase « le suivi fiscal est prévenu » de la maquette suppose ce consommateur ; <b>aucun n’existe</b>.</li>
   <li><b>8 · L’app de l’entreprise</b> (<b>A</b>) : les épics veulent l’écran aussi côté entreprise ; le prototype ne montre que l’app du cabinet. Côté entreprise, le même calendrier en lecture (« août est clos ») sans le geste de clore, à dessiner si l’utilisateur le confirme.</li>
+  <li><b>8 bis · Les brouillards de mars de FE-149</b> (<b>A</b>) : tranché le 29/11. La règle de cet écran fait foi : un mois clos ne reçoit plus rien, et les quatre pièces de mars restées au brouillard dans « Factures » se valideront au premier jour du mois ouvert. L’écran de mars le dit en une phrase (lue sur les données de FE-149).</li>
+  <li><b>8 ter · L’échelle d’Ets Kossi</b> (<b>A</b>, non corrigé) : le Bilan 2025 du prototype a un chiffre d’affaires de 16 000 000 F par an, alors que les mois de 2026 montrés ici sont à environ 23 000 000 F par mois. Les ramener à l’échelle du Bilan casserait la paie validée (personnel 1 467 000 F par mois), le rapprochement bancaire, la TVA et les acomptes : rien n’est forcé, l’utilisateur décide s’il faut refaire le dossier de démonstration à une seule échelle.</li>
   <li><b>9 · Bientôt, rien de promis</b> : les dépréciations, les provisions et la liste ordonnée des travaux d’inventaire (FE-161) ; la clôture de l’exercice (STORY-970), qui exigera les douze mois clos ; le programme de travail du dossier (STORY-1161) qui relira ces contrôles ; la caisse et le mobile money (FE-162).</li>
   </ul></div>
                     <div class="dc-note" data-note><b>FE-160 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-compta-fe160.py</code> lit les écritures de FE-159 (<code>#ecrData</code>) et les factures de la CEET déjà rangées aux archives (FE-149), <b>calcule</b> les régularisations (prorata des jours, contrepassation, estimation), la caisse jour après jour, les virements internes et la TVA, et <b>s’arrête</b> si une écriture ne balance pas, si la contrepassation n’est pas l’inverse exact, si « consommé + reporté » ne fait pas la prime, si l’ouverture d’un mois n’est pas la clôture du précédent, si une écriture proposée de 2026 date d’un mois clos, ou si la TVA du cabinet, recalculée sur ses écritures, n’est pas à 18 % au centime. <code>window.__lot8c160.verifier()</code> rend <code>[]</code> quand tout tient ; il recoupe en direct avec <code>__lot8c159</code> (brouillard, TVA, clients) et vérifie l’écran : on ne peut clore que le prochain mois, le bouton reste grisé s’il reste un point, aucun code n’est affiché, un mois clos garde un moyen de le rouvrir.</div>
@@ -8861,7 +8870,7 @@
   <li><b>2 · Aucun relevé réel</b> (<b>B</b>, geste de l’<b>utilisateur</b>) : STORY-1156 (<code>balance-service</code>) ne peut pas livrer les profils tout faits de Mixx by Yas et de Moov Money sans <b>deux relevés réels anonymisés par opérateur</b> (Q-3, D-L8-12). La maquette montre la moitié qui ne dépend d’aucun opérateur : profil déclaré, frais en lignes distinctes, contrôle du solde, rapprochement par référence. Le relevé de la démonstration est inventé (références « MXY-DEMO-… »).</li>
   <li><b>3 · Les frais</b> (<b>B</b>, <b>C</b>) : seule la grille de <b>retrait</b> de Moov Money est publiée (et seulement jusqu’à 100 000 FCFA : au-delà, des fourchettes) ; Mixx by Yas ne publie pas de grille de retrait ; la <b>TAF de 10 %</b> sur les commissions est-elle ventilée ou comprise dans les frais ? <b>À confirmer sur un relevé réel</b>. L’écran ne calcule que ce qui est publié et dit « à lire sur le relevé » pour le reste. Les commissions perçues par l’entreprise (produit, AC-3 de 1155) ne sont pas maquettées : aucune commission marchand fiable n’est connue.</li>
   <li><b>4 · La table des coupures</b> (<b>C</b>) : « donnée versionnée » (AC-1 de 1154) ; la liste de la maquette (billets 10 000, 5 000, 2 000, 1 000, 500 ; pièces 500, 250, 200, 100, 50, 25, 10, 5, 1) est <b>à confirmer sur le site de la BCEAO</b>.</li>
-  <li><b>5 · FE-160 lit sa propre copie de la caisse</b> (<b>C</b>, <b>A</b>) : les mois d’août à octobre sont <b>identiques</b> (le générateur le garantit), mais dater l’achat du 02/09 au 10/09 <b>ici</b> ne change pas l’écran de la clôture, qui lit ses propres chiffres. Au vrai produit, une seule source ; dans la maquette, « Remettre à neuf » remet FE-159, FE-160, FE-161 et FE-162 ensemble.</li>
+  <li><b>5 · Une seule source pour la caisse</b> (<b>C</b>, <b>A</b>) : <b>corrigé le 29/11 (finition du bloc)</b>. FE-160 (clôture) et FE-165 (reporting) lisent la caisse de chaque mois <b>en direct</b> sur cet écran (<code>window.__lot8c162.caisseMois</code>) : dater l’achat du 02/09 au 10/09 <b>ici</b> efface le signalement de septembre dans les deux. Dans la maquette, « Remettre à neuf » remet FE-159, FE-160, FE-161 et FE-162 ensemble.</li>
   <li><b>6 · Les droits</b> (<b>D</b>) : aucun droit n’est nommé pour arrêter la caisse, signer, ouvrir ou fermer un portefeuille, fixer un plafond ; la maquette suppose le droit de saisie (l’associé seul pour la comptabilité du cabinet, comme FE-159) et l’<b>associé seul pour fermer un portefeuille et fixer un plafond</b>.</li>
   <li><b>7 · La signature à deux</b> (<b>B</b> avec <code>document-service</code> et <code>auth-service</code>) : la maquette fait signer « la personne connectée » et propose « Faire signer X (démonstration) » pour l’autre ; au vrai produit, le contrôleur reçoit une demande et signe depuis son appareil. Le PDF figé, l’empreinte SHA-256 et le rangement à la GED sont ceux d’EPIC-267 ; le fichier de la maquette est un texte.</li>
   <li><b>8 · Le compte d’attente</b> (<b>C</b>) : STORY-1154 AC-3 ne dit pas comment un écart se <b>solde</b> (créance sur le caissier, perte, produit) : la maquette n’écrit que <b>la décision</b> (motif choisi dans une courte liste) et laisse l’écriture d’apurement à confirmer ; STORY-1148 signale l’écart tant qu’il n’est pas décidé.</li>
@@ -8929,7 +8938,7 @@
   <li><b>4 · L’empreinte du fichier</b> (<b>C</b>) : AC-3 dit « empreinte SHA-256 » ; l’écran la montre telle quelle et la recalcule à l’ouverture de la preuve. Le serveur doit publier l’empreinte <b>avec</b> le fichier et la <b>tête de la piste à cet instant</b> (la maquette garde les deux dans la fiche de l’export).</li>
   <li><b>5 · XLSX</b> (<b>C</b>) : AC-1 demande CSV et XLSX ; la maquette ne fabrique que le CSV (Excel grisé). Même contenu, même empreinte ? <b>À décider</b> : l’empreinte d’un XLSX change à chaque génération ; la preuve repose sur le CSV.</li>
   <li><b>6 · Les droits</b> (<b>D</b>) : le droit <code>comptabilite:piste:consulter</code> existe ; aucun droit n’est nommé pour <b>lever une anomalie</b>. La maquette suppose le droit de saisie (l’<b>associé seul</b> pour la comptabilité du cabinet, comme FE-159) et réserve l’<b>export à l’associé</b>.</li>
-  <li><b>7 · Les brouillards de mars de FE-149</b> (<b>A</b>, écran) : FE-149 montre cinq écritures d’achat au brouillard en mars (ACH-BR-000209 à 000212) alors que FE-160 dit mars <b>clos</b> pour Ets Kossi. L’écart existe avant FE-163 ; FE-163 le reprend tel quel (le doublon SG-5521 est dit sans parler de mois). <b>À aligner</b> quand FE-149 sera rejouée sur le calendrier de FE-160.</li>
+  <li><b>7 · Les brouillards de mars de FE-149</b> (<b>A</b>, écran) : FE-149 montre cinq écritures d’achat au brouillard en mars (ACH-BR-000209 à 000212) alors que FE-160 dit mars <b>clos</b> pour Ets Kossi. L’écart existe avant FE-163 ; FE-163 le reprend tel quel (le doublon SG-5521 est dit sans parler de mois). <b>Tranché le 29/11 (finition du bloc)</b> : la règle de FE-160 fait foi (un mois clos ne reçoit plus rien ; ces pièces se valident au premier jour du mois ouvert) et l’écran de mars de FE-160 le dit en une phrase, lue sur les données de FE-149.</li>
   <li><b>8 · Les pièces des dépenses de caisse</b> (<b>C</b>, <b>B</b>) : le journal de caisse de FE-162 ne porte pas de pièce ; les 4 dépenses sont donc « sans pièce » partout. Au vrai produit, la pièce se rattache depuis la GED (EPIC-267).</li>
   <li><b>9 · L’app de l’entreprise</b> (<b>A</b>) : non maquetté ici ; l’écran de l’entreprise ne montrerait que « C’est normal » et « Voir l’écriture ».</li>
   <li><b>10 · Bientôt, rien de promis</b> : un score appris par <code>assistant-service</code> (Q3bis), la suite du livre (les 25 anomalies : seul le premier lot est écrit), l’observation du dossier de révision (FE-165).</li>
@@ -8983,7 +8992,7 @@
                     <div class="dc-note dc-gap" data-note><b>FE-165 · écarts, avec leur porteur.</b>
   <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
   <li><b>1 · Backend non commencé</b> (<b>C</b>) : STORY-1164 (5 pts), lot 8, derrière 1147 ; elle lit la balance au dernier jour du mois clos, la balance âgée (968) et les échéances du fiscal.</li>
-  <li><b>2 · Le bilan 2025 du prototype n’a pas l’échelle des mois de 2026</b> (<b>A</b>) : le chiffre d’affaires 2025 du Bilan d’Ets Kossi est de 16 millions pour l’année, alors que FE-160 donne 24 millions par mois en 2026. La maquette suit FE-160 (une seule source) et invente 2025 à la même échelle ; le résultat mensuel (autour d’un million) n’a aucun lien avec le résultat de 200 000 FCFA de FE-164.</li>
+  <li><b>2 · Le bilan 2025 du prototype n’a pas l’échelle des mois de 2026</b> (<b>A</b>) : le chiffre d’affaires 2025 du Bilan d’Ets Kossi est de 16 millions pour l’année, alors que FE-160 donne 24 millions par mois en 2026. La maquette suit FE-160 (une seule source) et invente 2025 à la même échelle ; le résultat mensuel (autour d’un million) n’a aucun lien avec le résultat de 200 000 FCFA de FE-164. <b>Non corrigé, volontairement</b> : ramener les mois à l’échelle du Bilan (environ 1 300 000 F par mois) casserait la paie validée (personnel 1 467 000 F par mois), le rapprochement bancaire (122 500 000 F), la TVA et les acomptes ; c’est à l’utilisateur de décider s’il faut refaire tout le dossier de démonstration à une seule échelle.</li>
   <li><b>3 · Janvier à juillet, 2025, la banque et les fournisseurs sont des exemples</b> (<b>C</b>) : aucune balance réelle ; seuls août à octobre ont leurs faits recoupés (liste ci-dessus).</li>
   <li><b>4 · Le mobile money d’Ets Kossi est à zéro avant novembre</b> (<b>A</b>, <b>C</b>) : FE-162 ouvre les portefeuilles le 01/11 ; le reporting d’octobre n’en montre donc aucun. Le cabinet montre les siens (écritures de FE-159, tous statuts : le mois clos les compte, alors que FE-162 ne compte que ceux déjà passés).</li>
   <li><b>5 · Le « délai » des clients et des fournisseurs</b> (<b>C</b>) : la formule (solde TTC divisé par les ventes ou achats TTC du mois, fois 30 jours) est celle de la maquette ; STORY-461 et le compte de résultat de <code>bilan-service</code> font foi (AC-4 : aucun second calcul). À confirmer par un test sur une même balance.</li>
@@ -8992,7 +9001,7 @@
   <li><b>8 · Le PDF figé et la GED</b> (<b>B</b> avec <code>document-service</code>, <b>C</b>) : AC-3 ; la maquette donne le texte et son empreinte.</li>
   <li><b>9 · WhatsApp</b> (<b>D</b>) : déclaré non disponible dans les capacités du canal ; à rouvrir avec EPIC-063. L’envoi au « canal choisi au dossier » suppose un réglage du dossier (e-mail du dirigeant) qui n’existe pas : <b>contrat à confirmer</b>.</li>
   <li><b>10 · Les droits</b> (<b>D</b>) : aucun droit nommé pour écrire le mot ou envoyer ; maquette : droit de saisie pour le mot, l’associé seul pour envoyer.</li>
-  <li><b>11 · FE-161 compte les factures, pas l’avoir</b> (<b>A</b>) : au 29/11, ce que doivent les clients du cabinet est de 392 500 FCFA chez FE-161 et de 333 500 en comptabilité (l’avoir de 59 000 y est déduit) ; le reporting suit la comptabilité.</li>
+  <li><b>11 · FE-161 et l’avoir</b> (<b>A</b>) : <b>corrigé le 29/11 (finition du bloc)</b>. FE-161 montre maintenant « les factures ouvertes font 392 500 FCFA ; moins 59 000 FCFA d’avoir, vos clients vous doivent 333 500 FCFA », comme la comptabilité ; le reporting suit la comptabilité.</li>
   <li><b>12 · L’app de l’entreprise</b> (<b>A</b>) : le dirigeant reçoit un e-mail ; l’écran de lecture dans l’app de l’entreprise n’est pas maquetté. Bientôt, rien de promis : le reporting de groupe (plusieurs dossiers), le rapport commenté par l’assistant.</li>
   </ul></div>
                     <div class="dc-note" data-note><b>FE-165 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-compta-fe165.py</code> lit FE-159, FE-160 et FE-161, calcule les dix mois de 2026 (et ceux de 2025 d’Ets Kossi) et <b>s’arrête</b> si le chiffre d’affaires d’août à octobre n’est pas celui de FE-160, si les charges de septembre et d’octobre ne retombent pas sur la paie, si la caisse du 31/07 n’est pas 420 000, si un total n’est pas la somme de ses parties, si le résultat n’est pas la marge moins les charges, si les clients du cabinet ne retombent pas sur le compte 411 de FE-159 ou si la trésorerie à 30 et 60 jours n’est pas celle de la formule. <code>window.__lot8c165.verifier()</code> rend <code>[]</code> quand tout tient, relit les mêmes faits en direct sur FE-159, FE-160 et FE-162, recalcule chaque empreinte d’envoi et rejoue les contrôles des écrans voisins. Chiffres de démonstration (aucun fichier de contribuable lu) : Ets Kossi, juillet, ventes 24,8 millions, résultat 1 174 917 FCFA.</div>
@@ -10998,7 +11007,7 @@
                         <br><b>L'état est recalculé</b> à chaque téléchargement (D-090-4) et n'est pas conservé : deux fichiers de même empreinte disent la même chose, une qualification d'écart faite entre deux changent l'empreinte. L'écran dit donc « recalculé au téléchargement » et affiche la date d'édition ; il ne promet pas de retrouver le fichier plus tard.
                         <br><b>Refus lus, en une phrase, jamais le code</b> : <code>404 COMPTE_TRESORERIE_INTROUVABLE</code>, <code>400 EXERCICE_INDETERMINE</code>, <code>403 KYC_NOT_APPROVED</code>, <code>429</code>, service injoignable. <code>format</code> absent ou inconnu (400) ne peut pas arriver depuis l'écran : le format vient du bouton.
                         <div class="dp-gap" style="margin-top:0.5rem"><span class="dp-pill">écart</span><span><b>La fiche FE-077 était périmée</b> (« aucune route d'export », <code>blocked</code>) : corrigée. Le choix A (côté client) ou B (serveur) est tranché : <b>B</b>, livré par STORY-1020.</span></div>
-                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Ranger la pièce au dossier de révision</b> : aucune route ni aucun écran ne reçoit la pièce (pas de dossier de révision dans le produit ; le classement d'archives, FE-151, est bloqué). L'étape suivante proposée est donc de décider des écarts ouverts. <b>Porteur : C</b> (<code>balance-service</code>, ou le module d'archivage s'il vient) ; question n° 3.</span></div>
+                        <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Ranger la pièce au dossier de révision</b> : <b>l'écran existe depuis le 29/11</b> (FE-164, onglet « Révision » de la fiche du client). Après le téléchargement, « Ranger au dossier de révision » dépose une ligne dans la feuille « L'argent en banque et en caisse » (compte, arrêté, empreinte), sans montant ; le fichier n'est toujours pas conservé. Refusé en une phrase si le dossier de révision n'est pas ouvert, est terminé, si la feuille est déjà revue ou si le collaborateur n'a pas le droit. <b>Contrat à confirmer</b> (<b>C</b>, <code>balance-service</code>, STORY-1159 à 1162 du lot 8) : une route qui reçoit la pièce (ou son empreinte) pour une feuille ; aujourd'hui seul l'écran le montre. L'étape suivante proposée devient « ranger », puis « décider des écarts ».</span></div>
                         <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Le logo et la couleur du cabinet</b> : le moteur d'export de <code>balance-service</code> ne les lit pas (même limite que FE-038). L'écran ne promet pas un document à l'en-tête du cabinet. <b>Porteur : C</b>, si le cabinet le veut.</span></div>
                         <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Les chiffres de l'écran de rapprochement se recoupent désormais (correction du 29/11).</b> Les lignes de relevé non rapprochées de « Les écarts de mars » sont 4 crédits pour 12 000 000 F et 3 débits pour 4 500 000 F, soit les 7 lignes de « Reste à pointer » et les deux montants de l'équation, que l'export reprend telle quelle. Les dates restent en 2026.</span></div>
                         <div class="dp-rig"><b>Banc d'essai (FE-077).</b>
@@ -31955,7 +31964,7 @@
         429: 'Trop de téléchargements d’affilée. Patientez une minute, puis recommencez.',
         reseau: 'Le service ne répond pas. Rien n’a été enregistré : réessayez dans un instant.'
       };
-      var R = { bal: 'brouillon', busy: null, done: null, err: null };
+      var R = { bal: 'brouillon', busy: null, done: null, err: null, rg: null };
       function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
       function ico(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">' + p + '</svg>'; }
       var IC = {
@@ -31992,7 +32001,8 @@
         if (R.err) h += '<div class="fin-notice ko" role="alert">' + IC.warn + '<span>' + esc(R.err) + '</span></div>';
         if (R.done) {
           h += '<div class="fin-notice okk" role="status">' + IC.ok + '<span><b>' + esc(R.done) + '</b> est téléchargé.</span></div>';
-          h += '<div class="tn-next"><p><b>Étape suivante : décider des écarts encore ouverts.</b></p><button class="btn btn-primary" type="button" data-re-act="ecarts">Voir les écarts</button></div>';
+          if (R.rg) h += '<div class="fin-notice okk" role="status" data-re-range>' + IC.ok + '<span><b>Rangé au dossier de révision</b> ' + esc(R.rg) + '</span></div>';
+          h += '<div class="tn-next"><p><b>Étape suivante : ' + (R.rg ? 'décider des écarts encore ouverts.' : 'ranger l’état au dossier de révision.') + '</b></p>' + (R.rg ? '' : '<button class="btn btn-primary" type="button" data-re-act="ranger">Ranger au dossier de révision</button> ') + '<button class="btn ' + (R.rg ? 'btn-primary' : 'btn-ghost') + '" type="button" data-re-act="ecarts">Voir les écarts</button></div>';
         }
         h += '<div class="re-tblwrap"><table class="re-tbl"><caption>Ce qui part dans le fichier</caption><tbody>'
           + '<tr><th scope="row">Dénomination</th><td>' + esc(DENOM) + '</td></tr>'
@@ -32020,7 +32030,7 @@
           + '<tr><td class="k">Empreinte</td><td>' + (R.done ? '<code>' + EMPREINTE + '</code> · la même pour le PDF et l’Excel d’un même état' : 'Donnée au téléchargement : deux fichiers de même empreinte disent la même chose.') + '</td></tr>'
           + '<tr><td class="k">Limite</td><td>Au-delà de 3 000 lignes non rapprochées, le fichier le dit et ses totaux portent sur toutes.</td></tr>'
           + '<tr><td class="k">Logo du cabinet</td><td><span class="dp-pill">pas encore disponible</span> Le document n’est pas à l’en-tête du cabinet.</td></tr>'
-          + '<tr><td class="k">Ranger au dossier de révision</td><td><span class="dp-pill">pas encore disponible</span> Gardez le fichier téléchargé : le produit ne le conserve pas.</td></tr>'
+          + '<tr><td class="k">Ranger au dossier de révision</td><td>Un geste, après le téléchargement : une ligne est déposée dans la feuille « L’argent en banque et en caisse » du dossier de révision (FE-164), avec le compte, l’arrêté et l’empreinte. Le fichier lui-même n’est pas conservé.</td></tr>'
           + '</tbody></table></details>';
         root.innerHTML = h;
       }
@@ -32040,12 +32050,19 @@
         if (!b) return;
         var a = b.dataset.reAct;
         if (a === 'pdf' || a === 'xlsx') telecharger(a);
+        else if (a === 'ranger') ranger();
         else if (a === 'ecarts') { var g = slotEtat.querySelector('[data-rap-goto="ecarts"]'); if (g) g.click(); }
       });
+      function ranger() {
+        var api = window.__lot8c164, r = api && api.ranger ? api.ranger({ lib: 'État de rapprochement au ' + ARRETE + ' · ' + COMPTE + (provisoire() ? ' (provisoire)' : '') + ' · ' + EMPREINTE }) : { ok: false, t: 'Le dossier de révision n’est pas disponible pour le moment.' };
+        R.err = null;
+        if (r.ok) { R.rg = r.t; notify('success', 'Rangé au dossier de révision', r.t); } else R.err = r.t;
+        rendre();
+      }
       document.addEventListener('click', function (ev) {
         var b = ev.target.closest && ev.target.closest('[data-re-bench]');
         if (!b) return;
-        R = { bal: b.dataset.reBench, busy: null, done: null, err: null };
+        R = { bal: b.dataset.reBench, busy: null, done: null, err: null, rg: null };
         var s = document.querySelector('[data-re-rig]'); if (s) s.value = '';
         rendre();
       });
@@ -32071,7 +32088,7 @@
         R.bal = sauve;
         return b;
       }
-      window.__lot7p4e = { etat: function () { return R; }, calc: calc, verifier: verifier, nomFichier: nomFichier, rejouer: function (x) { R = Object.assign({ bal: 'brouillon', busy: null, done: null, err: null }, x || {}); rendre(); } };
+      window.__lot7p4e = { etat: function () { return R; }, calc: calc, verifier: verifier, nomFichier: nomFichier, rejouer: function (x) { R = Object.assign({ bal: 'brouillon', busy: null, done: null, err: null, rg: null }, x || {}); rendre(); } };
       rendre();
     })();
 
@@ -34609,7 +34626,11 @@
         });
         return it;
       }
-      function mvtCaisse(c, m) { var f = D0.caisse[c] && D0.caisse[c][m]; return f || null; }
+      /* la caisse d'un mois : LUE EN DIRECT sur FE-162 (une seule source) ; la copie du générateur ne sert que si FE-162 n'est pas là */
+      function mvtCaisse(c, m) {
+        try { var v = window.__lot8c162 && window.__lot8c162.caisseMois && window.__lot8c162.caisseMois(c, +m); if (v && D0.caisse[c] && D0.caisse[c][m]) return v; } catch (x) { /* repli sur la copie */ }
+        var f = D0.caisse[c] && D0.caisse[c][m]; return f || null;
+      }
       function soldeVirements(c, m) { var L = D0.virements[c] && D0.virements[c][m]; if (!L) return null; var s = 0; L.forEach(function (v) { s += v.debit - v.credit; }); return { lignes: L, solde: s }; }
       function clientsCrediteurs(c, m) {
         var fin = finMois(m), so = {}, out = [];
@@ -34830,10 +34851,16 @@
         var n = nbClos(c);
         return h + '</div><div class="clm-prog"><span>' + pl(n, 'mois clos', 'mois clos') + ' sur 12</span><span class="clm-bar"><i style="width:' + Math.round(100 * n / 12) + '%"></i></span><span>L’exercice ne se clôt que lorsque les douze mois sont clos.</span></div>';
       }
+      /* les écritures de ce mois encore au brouillard dans « Factures » (FE-149) : un mois clos ne les bloque pas, elles arrivent au premier jour du mois ouvert */
+      function brouillardsRestes(c, m) {
+        var n = 0; if (c !== 'kossi') return 0;
+        try { JSON.parse(document.getElementById('facData').textContent).brouillards.forEach(function (b) { if (b.statut === 'BROUILLARD' && b.date.slice(0, 7) === D0.annee + '-' + (m < 10 ? '0' : '') + m) n++; }); } catch (x) { n = 0; }
+        return n;
+      }
       function vueClos(c, m) {
-        var s = stat(c, m), pr = premier(c), cc = compta(c), h;
+        var s = stat(c, m), pr = premier(c), cc = compta(c), h, nb = brouillardsRestes(c, m);
         var suite = pr <= 12 ? cap(nom(pr)) : null;
-        h = '<div class="clm-hero ok"><div><b>' + IC.lock + ' ' + cap(nom(m)) + ' est clos</b><span class="sub">Clos le ' + jjmmaa(s.cloLe) + ' par ' + esc(s.cloPar) + '. Plus rien ne s’y écrit : une écriture datée ' + de(m) + ' arrive au premier jour du mois ouvert' + (pr <= 12 ? ' (le 1er ' + nom(pr) + ')' : '') + ', avec sa date d’origine en référence.</span></div><div class="clm-acts">';
+        h = '<div class="clm-hero ok"><div><b>' + IC.lock + ' ' + cap(nom(m)) + ' est clos</b><span class="sub">Clos le ' + jjmmaa(s.cloLe) + ' par ' + esc(s.cloPar) + '. Plus rien ne s’y écrit : une écriture datée ' + de(m) + ' arrive au premier jour du mois ouvert' + (pr <= 12 ? ' (le 1er ' + nom(pr) + ')' : '') + ', avec sa date d’origine en référence.' + (nb && pr <= 12 ? ' ' + (nb === 1 ? 'Une pièce de ce mois est restée' : nb + ' pièces de ce mois sont restées') + ' au brouillard dans « Factures » : ' + (nb === 1 ? 'elle sera validée' : 'elles seront validées') + ' le 1er ' + nom(pr) + ', sans rouvrir ' + nom(m) + '.' : '') + '</span></div><div class="clm-acts">';
         if (pr <= 12) h += '<button type="button" class="btn btn-primary" data-clm-act="prochain">Préparer ' + nom(pr) + '</button>';
         h += '<button type="button" class="btn btn-ghost" data-clm-act="rouvrir"' + (!droitClore() ? ' disabled' : '') + '>Rouvrir ' + nom(m) + '</button></div></div>';
         if (!droitClore()) h += '<div class="clm-note warn">' + IC.warn + '<span>Rouvrir un mois est réservé à l’associé du cabinet (Awa Diallo). <button type="button" class="clm-lien" data-clm-act="prevenir">Le prévenir</button></span></div>';
@@ -35048,14 +35075,14 @@
         ids.forEach(function (c) {
           var prev = null;
           Object.keys(D0.caisse[c] || {}).map(Number).sort(function (a, b) { return a - b; }).forEach(function (m) {
-            var f = D0.caisse[c][m], so = f.ouverture, mini = so;
+            var f = mvtCaisse(c, m), so = f.ouverture, mini = so;
             if (prev !== null && prev.m === m - 1 && prev.c !== f.ouverture) bad.push(c + ' caisse : l’ouverture de ' + nom(m) + ' n’est pas la clôture de ' + nom(m - 1));
             f.lignes.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).forEach(function (l) { so += l.montant; if (so < mini) mini = so; });
             if (so !== f.cloture || mini !== f.mini) bad.push(c + ' caisse ' + nom(m) + ' : clôture ' + so + ' ≠ ' + f.cloture);
             prev = { m: m, c: f.cloture };
           });
           Object.keys(D0.virements[c] || {}).forEach(function (m) {
-            var v = soldeVirements(c, m), remise = 0; (D0.caisse[c][m] ? D0.caisse[c][m].lignes : []).forEach(function (l) { if (l.v585) remise -= l.montant; });
+            var v = soldeVirements(c, m), remise = 0; (mvtCaisse(c, m) ? mvtCaisse(c, m).lignes : []).forEach(function (l) { if (l.v585) remise -= l.montant; });
             var sortie = 0; v.lignes.forEach(function (l) { sortie += l.debit; }); if (sortie !== remise) bad.push(c + ' virements ' + nom(+m) + ' : sorti ' + sortie + ' ≠ remises de la caisse ' + remise);
           });
         });
@@ -35436,13 +35463,15 @@
         if (!k.clients.length) h += '<div class="fxe-empty">Aucune créance client ouverte' + (Object.keys(R.perdus).length ? ' : les clients restants ont été passés en perte' : '') + '.</div>';
         else {
           h += tuiles(k) + baremeHtml(c);
+          var avT = 0; (D0.avoirs[c] || []).forEach(function (a) { avT += a.ttc; });
+          if (avT) h += '<div class="fxe-note" data-fxe-net>' + IC.info + '<span>Les factures ouvertes font <b>' + fcfa(k.ttc) + '</b> ; moins <b>' + fcfa(avT) + '</b> d’avoir, vos clients vous doivent <b>' + fcfa(k.ttc - avT) + '</b> : c’est le solde du compte clients de la comptabilité.</span></div>';
           var nd = P.length, lp = [];
           if (k.dot) lp.push(fcfa(k.dot) + ' de dotation'); if (k.rep) lp.push(fcfa(k.rep) + ' de reprise');
           if (nd) h += '<div class="fxe-hero"><div><b>Prospera a calculé ce qu’il faut constater</b><span class="sub">' + lp.join(' et ') + ', client par client, sur ' + fcfa(k.ht) + ' hors taxes de créances. ' + (S.baremeValide && S.bareme.every(function (t, i) { return t === D0.bareme[i].taux; }) ? '' : 'Le barème attend la validation de l’expert : l’écriture se passe quand même, il se corrige ensuite.') + '</span></div><div class="fxe-acts"><button type="button" class="btn btn-primary" data-fxe-act="passerCre"' + (!droitPrep() ? ' disabled' : '') + '>Passer les ' + nd + ' écritures</button></div></div>';
           else h += '<div class="fxe-hero ok"><div><b>' + IC.ok + ' Les créances sont à jour</b><span class="sub">' + (R.journal.length ? 'Dernière écriture passée par ' + esc(R.journal[R.journal.length - 1].par) + ' le ' + jjmmaa(R.journal[R.journal.length - 1].le) + '. ' : '') + fcfa(k.besoin) + ' sont mis de côté pour ' + fcfa(k.ht) + ' hors taxes.</span></div></div>';
           if (!droitPrep()) h += '<div class="fxe-note warn">' + IC.warn + '<span>' + (U.compta === 'cabinet' ? 'La comptabilité du cabinet lui-même est réservée à l’associé.' : 'Passer ces écritures demande le droit de saisie.') + ' Vous pouvez tout regarder.</span></div>';
           h += '<div class="fxe-list">' + k.clients.map(function (o) { return carteClient(c, o); }).join('') + '</div>';
-          (D0.avoirs[c] || []).forEach(function (a) { h += '<div class="fxe-note">' + IC.info + '<span>' + esc(a.client) + ' a un avoir de ' + fcfa(a.ttc) + ' (' + esc(a.num) + ') : il ne se met pas de côté et ne réduit pas encore une facture ouverte.</span></div>'; });
+          (D0.avoirs[c] || []).forEach(function (a) { h += '<div class="fxe-note">' + IC.info + '<span>' + esc(a.client) + ' a un avoir de ' + fcfa(a.ttc) + ' (' + esc(a.num) + ') : il est déduit de ce que le client doit, mais il ne se met rien de côté sur ce que l’on doit au client.</span></div>'; });
           if (P.length) h += '<details class="fxe-det" data-fxe-det="ecr"' + (U.ouv.ecr ? ' open' : '') + '><summary>Voir les ' + P.length + ' écritures avant de les passer</summary>' + P.map(function (e) { return '<div style="padding-bottom:0.5rem"><div style="padding:0.4rem 0.85rem 0.1rem;font-size:0.82rem;font-weight:700">' + esc(e.lib) + ' <span class="fxe-pill info">Proposé par Prospera</span></div>' + tblLignes(e.lignes, e.total) + '</div>'; }).join('') + '</details>';
         }
         var per = Object.keys(R.perdus);
@@ -35788,7 +35817,7 @@
         var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], m = unescape(encodeURIComponent(str)), l = m.length, w = [], i, j, a, W, g0, g1, s0, s1, e, ae, S1, ch, t1, S0, mj;
         for (i = 0; i < l; i++) w[i >> 2] |= m.charCodeAt(i) << (24 - (i % 4) * 8);
         w[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
-        w[(((l + 64) >> 9) << 4) + 15] = l * 8;
+        w[(((l + 8) >> 6) << 4) + 15] = l * 8;
         for (j = 0; j < w.length; j += 16) {
           a = H.slice(); W = [];
           for (i = 0; i < 64; i++) {
@@ -36419,6 +36448,7 @@
         var bad = [];
         function eq(a, b, m) { if (a !== b) bad.push(m + ' : ' + a + ' ≠ ' + b); }
         if (sha256('abc') !== 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad') bad.push('SHA-256 : le vecteur de test « abc » ne tombe pas juste');
+        if (sha256('abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq') !== '248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1') bad.push('SHA-256 : le vecteur de 56 octets (deux blocs) ne tombe pas juste');
         /* 1 · la caisse d'Ets Kossi redonne ce que FE-160 montre */
         try {
           var clm = JSON.parse(document.getElementById('clmData').textContent);
@@ -36529,7 +36559,18 @@
         rend();
       }
       document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-cai-bench]'); if (b && S) banc(b.dataset.caiBench); });
-      window.__lot8c162 = { verifier: verifier, etat: function () { return S; }, rejouer: remettre, banc: banc, vue: function () { return U; }, soldeCaisse: soldeCaisse, soldePf: soldePf, negCaisse: negCaisse, refus: refus, sha256: sha256 };
+      /* La caisse d'un mois, telle qu'elle est ICI (lignes passées seulement) : FE-160 (clôture) et FE-165 (reporting) la lisent en direct
+         au lieu d'en garder une copie. Rend null hors de la période connue. */
+      function caisseMois(c, m) {
+        var k = S && S.cais && S.cais[c], o = D0.caisse[c] && D0.caisse[c].ouverture; if (!k || !o) return null;
+        var p2 = function (n) { return (n < 10 ? '0' : '') + n; }, an = D0.annee, deb = an + '-' + p2(m) + '-01', fin = an + '-' + p2(m) + '-31', avant = (m === 1 ? (an - 1) + '-12' : an + '-' + p2(m - 1)) + '-31';
+        if (fin < o.date) return null;
+        var ouv = o.solde, L = k.lignes, op = soldeAu(ouv, L, avant), mini = op, jour = null;
+        jours(ouv, L).forEach(function (j) { if (j[0] >= deb && j[0] <= fin && j[1] < mini) { mini = j[1]; jour = j[0]; } });
+        var lg = ordre(L).filter(function (l) { return actif(l) && l.date >= deb && l.date <= fin; }).map(function (l) { return { date: l.date, lib: l.lib, montant: l.montant, v585: !!l.v585 }; });
+        return { ouverture: op, lignes: lg, cloture: soldeAu(ouv, L, fin), mini: mini, jourMini: mini < 0 ? jour : null };
+      }
+      window.__lot8c162 = { verifier: verifier, etat: function () { return S; }, rejouer: remettre, banc: banc, vue: function () { return U; }, soldeCaisse: soldeCaisse, soldePf: soldePf, negCaisse: negCaisse, refus: refus, sha256: sha256, caisseMois: caisseMois };
       remettre();
     })();
     /* ═════ LOT 8 · FE-163 · Les anomalies du journal et l'export des écritures ═════
@@ -37236,7 +37277,7 @@
         if (ouv) {
           h += '<div class="rev-sc"><table class="rev-tbl"><thead><tr><th>Ce qui justifie le solde</th><th class="n">Montant</th></tr></thead><tbody>';
           F.elements.forEach(function (e) {
-            h += '<tr><td>' + esc(e.lib) + '<small>' + ({ releve: 'Relevé ou état de rapprochement', rapprochement: 'Relevé ou état de rapprochement', piece: 'Pièce', detail: 'Détail du compte', registre: 'Registre', tableau: 'Tableau' }[e.k] || '') + '</small>' + (e.lien ? ' ' + lienPiece(e.lien) : '') + (e.ajout && F.statut !== 'REVUE' ? ' ' + btn('retirer', 'Retirer', { droit: true, id: f.id + '|' + e.id }) : '') + '</td><td class="n">' + fr(e.m) + '</td></tr>';
+            h += '<tr><td>' + esc(e.lib) + '<small>' + ({ releve: 'Relevé ou état de rapprochement', rapprochement: 'Relevé ou état de rapprochement', piece: 'Pièce', detail: 'Détail du compte', registre: 'Registre', tableau: 'Tableau' }[e.k] || '') + '</small>' + (e.lien ? ' ' + lienPiece(e.lien) : '') + (e.ajout && F.statut !== 'REVUE' ? ' ' + btn('retirer', 'Retirer', { droit: true, id: f.id + '|' + e.id }) : '') + '</td><td class="n">' + (e.sansMontant ? '—' : fr(e.m)) + '</td></tr>';
           });
           h += '<tr class="tot"><td>Total justifié</td><td class="n">' + fr(somEl(F)) + '</td></tr><tr><td>Solde de la balance</td><td class="n">' + fr(s) + '</td></tr><tr class="' + (ec === 0 ? 'tot' : 'neg') + '"><td>' + (ec === 0 ? 'Rien ne manque' : 'Écart à expliquer') + '</td><td class="n">' + fr(ec) + '</td></tr></tbody></table></div>';
           if (ec !== 0 && F.statut !== 'REVUE') {
@@ -37606,7 +37647,21 @@
         rend();
       }
       document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-rev-bench]'); if (b && S) banc(b.dataset.revBench); });
-      window.__lot8c164 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, signales: signales, solde: function (id) { return solde(feuille(id)); }, sha256: sha256, etape: etape };
+      /* Une pièce rangée depuis un autre écran (FE-077 : l'état de rapprochement) : une ligne dans la feuille de la trésorerie, sans montant ;
+         le fichier lui-même n'est pas conservé, la ligne garde ce qu'il dit (compte, arrêté, empreinte). Rend { ok, t } : la phrase à dire. */
+      function rangerPiece(p) {
+        if (!S || !S.ouvert) return { ok: false, t: 'Le dossier de révision n’est pas encore ouvert pour votre cabinet : demandez-le depuis la fiche du client.' };
+        var nom = nomOuvert(); if (nom && nom !== NOM_DOSSIER) return { ok: false, t: 'Ce client n’a pas encore de dossier de révision pour ' + D0.exercice + '.' };
+        if (S.fini) return { ok: false, t: 'Le dossier de révision est terminé : plus rien ne s’y ajoute.' };
+        if (!droit()) return { ok: false, t: PHRASE_PRET };
+        var f = feuille('tres'), F = S.feu.tres;
+        if (F.statut === 'REVUE') return { ok: false, t: 'La feuille « ' + f.titre + ' » est déjà revue et figée : elle ne reçoit plus de pièce.' };
+        F.elements = F.elements.filter(function (e) { return e.id !== 'tres-etat-rap'; });
+        F.elements.push({ id: 'tres-etat-rap', k: 'rapprochement', lib: p.lib, m: 0, sansMontant: true, lien: null, ajout: 1 }); F.touche = true;
+        histo('PIECE_RANGEE', 'tres', p.lib); rend();
+        return { ok: true, t: 'dans la feuille « ' + f.titre + ' ».' };
+      }
+      window.__lot8c164 = { ranger: rangerPiece, verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, signales: signales, solde: function (id) { return solde(feuille(id)); }, sha256: sha256, etape: etape };
       remettre();
     })();
 
@@ -37644,7 +37699,19 @@
       var IC = { ok: ico('<path d="M20 6 9 17l-5-5"/>'), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>'), lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 14),
         up: ico('<path d="m5 12 7-7 7 7M12 19V5"/>'), dn: ico('<path d="m19 12-7 7-7-7M12 5v14"/>'), eq: ico('<path d="M5 12h14"/>') };
       function aller(tab) { var t = document.querySelector('.atl-tab[data-atl-tab="' + tab + '"]'); if (t) t.click(); }
-      function X(c, m) { return D0.mois[c][m - 1] || null; }
+      /* la caisse (et la trésorerie qui l'inclut) est LUE EN DIRECT sur FE-162 : corriger la caisse là-bas change ce reporting */
+      function X(c, m) {
+        var x = D0.mois[c][m - 1] || null, v = null, d, pts;
+        if (!x) return null;
+        try { v = window.__lot8c162 && window.__lot8c162.caisseMois ? window.__lot8c162.caisseMois(c, m) : null; } catch (e) { v = null; }
+        if (!v || (v.cloture === x.tresorerie.caisse && (v.mini < 0) === !!x.points.filter(function (p) { return p.k === 'caisse'; }).length)) return x;
+        d = v.cloture - x.tresorerie.caisse; x = JSON.parse(JSON.stringify(x));
+        x.tresorerie.caisse = v.cloture; x.tresorerie.total += d;
+        ['tresoA30', 'tresoA60', 'tresoA30Prudent', 'tresoA60Prudent'].forEach(function (k) { if (x[k] != null) x[k] += d; });
+        pts = x.points.filter(function (p) { return p.k !== 'caisse'; });
+        if (v.mini < 0) pts.splice(Math.min(1, pts.length), 0, { k: 'caisse', montant: v.mini, le: v.jourMini });
+        x.points = pts; return x;
+      }
       function N1(c, m) { return D0.n1[c] ? D0.n1[c][m - 1] || null : null; }
       function prec(c, m) { return m > 1 ? X(c, m - 1) : null; }
       function ymd(m) { return D0.annee + '-' + ('0' + m).slice(-2); }
