@@ -997,6 +997,28 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   (elles ouvrent une session) ; `document-service` : empreinte SHA-256 du contenu, format HEIC des iPhone, lien pièce ↔ ligne de
   demande ; `comptabilite` : `GET …/ecritures` ne porte ni l'origine ni le fait source (filtre `origine` à étendre : IMPORT, REGLE,
   RECURRENTE, MODELE) ; la mémoire des choix doit savoir qu'une règle la précède ; STORY-1158 dont l'import lit la forme.
+- → D (30/11, bloc FE-173 → FE-178, lot 8 de D : STORY-1181 → 1189, EPIC-279 et EPIC-280) — **ouverte, à lire avant d'écrire les
+  fiches backend** (maquettes validées le 30/11 ; contrats « à confirmer » dans les fiches) : (1) temps passé : saisie et chrono,
+  validation hebdomadaire du collaborateur puis verrou de l'associé, budget d'heures par mission ; droits `temps:saisir`,
+  `temps:valider` (FE-173) ; (2) deux taux par collaborateur (facturé, coût de l'heure), une heure ne se facture qu'une fois,
+  rentabilité réservée à l'associé, « pas encore facturé » distinct d'une perte (FE-174) ; (3) prospects : droits `prospects:*`,
+  « gagné » seulement à la signature de la lettre (jamais par un clic), ouverture du dossier pré-rempli (FE-175) ; (4) devis et
+  proforma de la PME : acceptation par code SMS sans compte (patron du lien de 1089 : usage unique, expiration, signataire
+  déclaré), transformation en facture sans trou de numérotation, avoirs en série `AV-` de `prospera-ventes-service` (FE-176) ;
+  (5) récurrentes : planificateur idempotent par modèle + échéance, facture créée en brouillon ; relances avant, à et après
+  l'échéance, arrêt au paiement complet, paiements partiels ; `facture.emise@1` émis sans `dossierId` côté PME ⇒ rattachement au
+  dossier du cabinet à définir pour les écritures proposées (FE-177) ; (6) installation de l'offre « facturation » chez la PME
+  par le cabinet, sans accord préalable du client (choix par défaut) ; prix et payeur NON fixés par l'utilisateur.
+- → C (30/11, bloc FE-173 → FE-178 + AP-63, lot 8 de C : STORY-1208 → 1211, EPIC-282, `prospera-paiement-service`) — **ouverte** :
+  (1) parrainage jamais validé à la création du compte (premier paiement + 30 jours sans remboursement), version du programme
+  figée à la naissance du parrainage, plafond annuel de 12 mois gagnés ; (2) rattacher un code jusqu'au premier paiement et
+  annuler avant J+30, motif obligatoire et tracé (AP-63) ; (3) refus en phrases à l'écran, codes (`PARRAINAGE_TROP_TARD`,
+  `AUTO_PARRAINAGE`…) dans les seules notes de conception ; (4) côté comptabilité : `budgetMinutes` sur la mission, ligne de
+  facture d'honoraires de type TEMPS, montant encaissé HT pour la rentabilité (FE-174).
+- → B (30/11, bloc FE-173 → FE-178 + AP-63) — **ouverte** : droit `parrainage:gerer` au catalogue des permissions (profil
+  « Équipe commerciale » de la console) et relais du BFF admin ; NIF inconnu de `paiement` au moment du parrainage ; rôles
+  CLIENT (dirigeant) pour l'acceptation des devis et « Mes ventes » sur téléphone ; envoi des SMS (code d'acceptation,
+  relances) ; dépendances entre offres (« facturation » installable seule chez la PME) au moteur d'installation.
 - ✅ (fait le 29/11 : 4 crédits = 12 000 000, 3 débits = 4 500 000, « Reste à pointer » 7, « Restent en écart » et « au total » 13 ; équation et dates inchangées ; `window.__lot7corr.verifier()` vide) À A, avec l'alignement des impôts de FE-116 (lot séparé) : rendre cohérent l'écran de rapprochement de démo (FE-049) —
   l'équation donne 12 000 000 de crédits et 4 500 000 de débits non rapprochés, « Les écarts de mars » n'en chiffre que
   5 200 000 et 1 355 000, « Reste à pointer » dit 7 lignes — et noter que la démo du rapprochement est en 2026, la liasse en 2025.
