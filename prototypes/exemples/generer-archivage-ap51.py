@@ -9,15 +9,15 @@ EXACTEMENT les chiffres que son application affiche : 431 292 416 octets sur 20 
   - boitesCotees  = les boîtes cotées sur les rayons ; fonds / fondsOuverts / fondsFermes ; volumeOctets = les versions stockées ;
   - quota = { quotaOctets, source: OFFRE | SERVICE, offre?, poseLe?, posePar? } ; utilisationPourcent = entier arrondi par défaut ; depasse = volume > quota.
 Il FABRIQUE (marqué [ASSUMPTION] dans les notes de l'écran) : la répartition mensuelle de Diallo (on sait qu'il a ouvert le fonds de démonstration le 12/10 et versé
-le bordereau le 15/10 ; les deux autres fonds du cabinet sont placés en septembre), et les trois autres cabinets de la console (Lomé Digital Services, Ouaga Tech Labs,
-Thiès Média Group : un proche du quota, un au-dessus, un loin du quota). Les noms et paliers d'offre (« Pack 5 Go », « Pack 50 Go ») sont des exemples : le quota
+le bordereau le 15/10 ; les deux autres fonds du cabinet sont placés en septembre), et les trois autres cabinets de la console (Cabinet Agbéko & Associés, Cabinet Ouédraogo Audit,
+Cabinet Ndiaye Conseil : un proche du quota, un au-dessus, un loin du quota). Les noms et paliers d'offre (« Pack 5 Go », « Pack 50 Go ») sont des exemples : le quota
 et le prix de l'offre sont la question Q-SC-5, restée à l'utilisateur.
 Aucun nom de pièce, de dossier, de client ni de tiers n'est écrit dans le JSON : des compteurs seulement (AC-3).
 Il s'arrête si :
   - une identité du cabinet ne tient pas (volume 431 292 416 ; quota 20 Go, source SERVICE ; 25 lignes au bordereau scellé ; 6 boîtes cotées + 2 des deux autres fonds ;
     48 pages au lot de reprise) ;
   - le total d'un cabinet n'est pas la somme de ses mois ;
-  - un cabinet ne tombe pas dans l'état voulu (Diallo : loin ; Lomé : proche, 80 % et plus ; Ouaga : au-dessus ; Thiès : loin).
+  - un cabinet ne tombe pas dans l'état voulu (Diallo : loin ; Agbéko : proche, 80 % et plus ; Ouédraogo : au-dessus ; Ndiaye : loin).
 Aucune donnée de contribuable n'est lue.
 
 Usage : python -I generer-archivage-ap51.py [chemin du prototype du cabinet]  -> JSON sur la sortie standard
@@ -132,24 +132,24 @@ def construire(chemin):
                       'boitesCotees': boites[i], 'volumeOctets': octets_mo[i] * MO}
         return out
     lome = cabinet(
-        'ORG-10063', 'Lomé Digital Services', 'Togo',
+        'ORG-10172', 'Cabinet Agbéko & Associés', 'Togo',
         {'quotaOctets': 20 * GO, 'source': 'SERVICE'},
         serie([3100, 2900, 3400, 3300, 2950, 2150], [4, 3, 5, 2, 3, 2], [0, 1, 0, 0, 1, 0], [310, 280, 340, 300, 260, 190],
               [920, 840, 1010, 890, 790, 560], [12, 9, 14, 11, 10, 6]))
     ouaga = cabinet(
-        'ORG-10090', 'Ouaga Tech Labs', 'Burkina Faso',
+        'ORG-10174', 'Cabinet Ouédraogo Audit', 'Burkina Faso',
         {'quotaOctets': 5 * GO, 'source': 'OFFRE', 'offre': 'Pack 5 Go', 'poseLe': '2026-03-02', 'posePar': 'admin@moneyvibes.io'},
         serie([900, 1100, 1000, 1200, 900, 550], [2, 1, 2, 1, 1, 0], [0, 0, 0, 0, 0, 0], [120, 150, 140, 160, 110, 70],
               [340, 410, 390, 450, 300, 180], [4, 5, 4, 6, 3, 2]))
     thies = cabinet(
-        'ORG-10152', 'Thiès Média Group', 'Sénégal',
+        'ORG-10176', 'Cabinet Ndiaye Conseil', 'Sénégal',
         {'quotaOctets': 50 * GO, 'source': 'OFFRE', 'offre': 'Pack 50 Go', 'poseLe': '2026-05-18', 'posePar': 'admin@moneyvibes.io'},
         serie([1900, 2300, 2100, 1800, 2000, 1500], [3, 2, 4, 2, 3, 1], [0, 0, 1, 0, 0, 0], [260, 300, 280, 240, 270, 200],
               [780, 900, 850, 720, 810, 600], [9, 7, 10, 6, 8, 5]))
     cabs = [diallo, lome, ouaga, thies]
 
     # --- identités -------------------------------------------------------------------------------------------------------------
-    voulu = {'ORG-10004': ('ok', 2), 'ORG-10063': ('proche', 86), 'ORG-10090': ('depasse', 110), 'ORG-10152': ('ok', 22)}
+    voulu = {'ORG-10004': ('ok', 2), 'ORG-10172': ('proche', 86), 'ORG-10174': ('depasse', 110), 'ORG-10176': ('ok', 22)}
     attendu = {'proches': 0, 'depasses': 0, 'archivent': len(cabs)}
     for c in cabs:
         pct, dep = etat(c)
@@ -166,7 +166,7 @@ def construire(chemin):
         'attendu': {
             'proches': attendu['proches'], 'depasses': attendu['depasses'], 'archivent': attendu['archivent'],
             'diallo': {'volumeOctets': 431292416, 'pourcent': 2, 'fonds': 3, 'pieces': 27, 'pages': 48, 'boites': 8},
-            'ordre': ['ORG-10090', 'ORG-10063', 'ORG-10152', 'ORG-10004'],
+            'ordre': ['ORG-10174', 'ORG-10172', 'ORG-10176', 'ORG-10004'],
         },
     }
 
