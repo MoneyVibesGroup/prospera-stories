@@ -6118,6 +6118,100 @@
     [data-prs-root] .prs-kv dd { margin-bottom: 0.25rem; }
     [data-prs-root] .tps-acts .btn { flex: 1 1 100%; }
   }
+  /* ═══ Lot 8 · FE-176 : la PME facture ses clients (onglet « Mes ventes » du téléphone, bandeau du cabinet, page du client) ═══ */
+  .pme-phone .pme-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pme-phone .pme-tabs button span { font-size: 0.7rem; white-space: nowrap; }
+  .vte-tel .pme-lien { display: inline-flex; align-items: center; gap: 0.2rem; }
+  .vte-tel .pme-ligne { justify-content: flex-start; }
+  .vte-tel .pme-ligne.pme-centre-h { justify-content: center; }
+  .vte-tel { display: flex; flex-direction: column; gap: 0.8rem; min-width: 0; }
+  .vte-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+  .vte-vide { font-size: 0.86rem; color: var(--muted-fg); padding: 0.3rem 0; }
+  .vte-af { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.7rem; border: 1px solid var(--primary); border-radius: 0.9rem; background: var(--hover-surface); font-size: 0.88rem; line-height: 1.35; }
+  .vte-af p { margin: 0; }
+  .vte-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; width: 100%; padding: 0.6rem 0.7rem; border: 1px solid var(--border); border-radius: 0.8rem; background: var(--card); color: inherit; font: inherit; text-align: left; cursor: pointer; box-sizing: border-box; min-height: 3.2rem; }
+  .vte-row:hover { background: var(--hover-surface); }
+  .vte-row-t { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; font-size: 0.88rem; }
+  .vte-row-t small { color: var(--muted-fg); font-size: 0.76rem; }
+  .vte-row-m { display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; font-size: 0.86rem; font-weight: 700; white-space: nowrap; }
+  .vte-pro { font-style: normal; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-fg); border: 1px solid var(--border-strong); border-radius: 999px; padding: 0 0.35rem; margin-left: 0.2rem; }
+  .vte-b { display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--hover-surface); color: var(--muted-fg); white-space: nowrap; }
+  .vte-b-ATTENTE { background: var(--info-soft, #dbeafe); color: var(--info, #1d4ed8); }
+  .vte-b-ACCEPTE, .vte-b-FAIT, .vte-b-FACTURE { background: var(--success-soft); color: var(--success); }
+  .vte-b-LIEN_PERDU, .vte-b-DEPASSE { background: var(--warning-soft); color: #7c5300; }
+  .vte-b-REFUSE, .vte-b-ANNULE { background: var(--danger-soft); color: var(--danger); }
+  .vte-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border-strong); border-radius: 0.8rem; overflow: hidden; }
+  .vte-seg button { min-height: 2.6rem; border: 0; background: var(--card); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+  .vte-seg button[aria-pressed="true"] { background: var(--primary); color: var(--primary-fg); }
+  .vte-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .vte-chip { min-height: 2.5rem; padding: 0.3rem 0.8rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--card); color: inherit; font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-align: left; }
+  .vte-chip[aria-pressed="true"] { background: var(--primary); color: var(--primary-fg); border-color: transparent; }
+  .vte-arts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+  .vte-arts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 0.6rem; align-items: center; padding: 0.55rem 0.65rem; border: 1px solid var(--border); border-radius: 0.8rem; }
+  .vte-arts li.on { border-color: var(--primary); background: var(--hover-surface); }
+  .vte-art-t { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; font-size: 0.88rem; }
+  .vte-art-t small { color: var(--muted-fg); font-size: 0.74rem; }
+  .vte-step { display: flex; align-items: center; gap: 0.5rem; }
+  .vte-step button { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--card); color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+  .vte-step button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .vte-step b { min-width: 1.5rem; text-align: center; font-size: 1.05rem; }
+  .vte-pu { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--muted-fg); }
+  .vte-pu .pme-in { min-height: 2.4rem; font-size: 0.92rem; max-width: 9rem; }
+  .vte-bas { position: sticky; bottom: 0; background: var(--card); padding: 0.4rem 0; border-top: 1px solid var(--border); }
+  .vte-bas-t { margin: 0; font-size: 1.25rem; font-weight: 800; }
+  .vte-bas-t small { display: block; font-size: 0.74rem; font-weight: 500; color: var(--muted-fg); }
+  .vte-bas-v { font-size: 0.95rem; font-weight: 600; color: var(--muted-fg); }
+  .vte-val { margin: 0; font-size: 0.8rem; }
+  .vte-doc { border: 1px solid var(--border); border-radius: 0.9rem; padding: 0.7rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .vte-doc p { margin: 0; }
+  .vte-doc-t { font-size: 0.95rem; }
+  .vte-doc-s { font-size: 0.8rem; color: var(--muted-fg); }
+  .vte-ls { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+  .vte-l { display: flex; flex-direction: column; gap: 0.05rem; font-size: 0.84rem; padding-bottom: 0.3rem; border-bottom: 1px dashed var(--border); }
+  .vte-l-m { color: var(--muted-fg); font-size: 0.8rem; }
+  .vte-tot { margin: 0.2rem 0 0; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.84rem; }
+  .vte-tot > div { display: flex; justify-content: space-between; gap: 0.6rem; }
+  .vte-tot dt { color: var(--muted-fg); }
+  .vte-tot dd { margin: 0; font-weight: 600; }
+  .vte-tot .vte-ttc { font-size: 1.05rem; padding-top: 0.2rem; border-top: 1px solid var(--border); }
+  .vte-tot .vte-ttc dt { color: inherit; font-weight: 700; }
+  .vte-tot .vte-ttc dd { font-weight: 800; }
+  .vte-trace { border: 1px solid var(--success); background: var(--success-soft); color: var(--success); border-radius: 0.9rem; padding: 0.6rem 0.7rem; font-size: 0.84rem; }
+  .vte-trace p { margin: 0 0 0.2rem; }
+  .vte-trace svg { vertical-align: -3px; }
+  .vte-trace b { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .vte-emp { color: var(--muted-fg); font-size: 0.74rem; }
+  .vte-emp code, .vte-men { font-family: var(--font-mono, monospace); }
+  .vte-men { font-size: 0.78rem; margin: 0.3rem 0; line-height: 1.4; }
+  .vte-cab .avc-champ input { min-height: 2.6rem; max-width: 22rem; }
+  /* la page du client de la PME */
+  .vte-ov { position: fixed; inset: 0; z-index: 90; background: rgb(15 23 42 / 0.6); display: flex; align-items: center; justify-content: center; padding: 0.8rem; box-sizing: border-box; }
+  .vte-ov[hidden] { display: none; }
+  .vte-pub { width: min(46rem, 100%); max-height: calc(100vh - 1.6rem); overflow: auto; background: #f1f5f9; color: #1f2937; border-radius: 0.8rem; box-shadow: 0 20px 50px rgb(0 0 0 / 0.4); }
+  .vte-pub .ruban { background: #1e293b; color: #e2e8f0; font-size: 0.74rem; padding: 0.45rem 0.9rem; display: flex; gap: 0.5rem; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  .vte-pub .ruban .btn { height: 1.9rem; min-height: 1.9rem; font-size: 0.76rem; }
+  .vte-pub .corps { padding: 1.2rem; display: flex; flex-direction: column; gap: 0.9rem; align-items: center; }
+  .vte-pub .corps > * { width: 100%; max-width: 32rem; box-sizing: border-box; }
+  .vte-pub h2 { margin: 0; font-size: 1.15rem; color: #0f172a; }
+  .vte-pub p { margin: 0; line-height: 1.5; }
+  .vte-pub .code { font: inherit; font-size: 1.6rem; letter-spacing: 0.5rem; text-align: center; min-height: 3.2rem; border: 2px solid #94a3b8; border-radius: 0.5rem; background: #fff; color: #0f172a; }
+  .vte-pub .btn-primary { min-height: 3rem; font-size: 1rem; }
+  .vte-pub .msg { padding: 0.6rem 0.8rem; border-radius: 0.5rem; background: #fee2e2; color: #991b1b; font-size: 0.9rem; }
+  .vte-pub .msg.ok { background: #dcfce7; color: #166534; }
+  .vte-pdoc { background: #fff; border: 1px solid #cbd5e1; border-radius: 0.6rem; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; color: #1f2937; }
+  .vte-pdoc .vte-l { border-bottom-color: #e2e8f0; }
+  .vte-pdoc .vte-l-m, .vte-pdoc .vte-tot dt { color: #475569; }
+  .vte-pdoc .vte-tot .vte-ttc { border-top-color: #cbd5e1; }
+  .vte-pe { font-size: 0.78rem; color: #475569; }
+  .vte-pnom { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.86rem; font-weight: 600; color: #0f172a; }
+  .vte-pnom input { min-height: 3rem; border: 1px solid #94a3b8; border-radius: 0.5rem; padding: 0 0.7rem; font: inherit; font-size: 1rem; background: #fff; color: #0f172a; }
+  .vte-plien { background: none; border: 0; color: #475569; text-decoration: underline; font: inherit; font-size: 0.84rem; cursor: pointer; padding: 0.3rem; }
+  .vte-sms { border: 1px dashed #94a3b8; border-radius: 0.5rem; padding: 0.5rem 0.7rem; font-size: 0.84rem; background: #fff; color: #1f2937; }
+  .vte-sms small { display: block; font-size: 0.7rem; color: #64748b; margin-bottom: 0.15rem; }
+  @media (max-width: 640px) {
+    .vte-pub .corps { padding: 0.9rem; }
+    .vte-row-m { font-size: 0.82rem; }
+  }
   @media (max-width: 640px) {
     [data-rec-root] .rec-card { grid-template-columns: minmax(0, 1fr); }
     [data-rec-root] .rec-card .m { text-align: left; }
@@ -9075,6 +9169,55 @@
                   </div>
                   <span style="display:block;margin-top:0.4rem"><code>window.__lot8d168.verifier()</code> rend <code>[]</code> quand tout tient. Données : <code>prototypes/exemples/generer-pme-fe168.py</code>. Clés, codes de secours, fichiers et empreintes sont factices ; « Prendre en photo » simule l'appareil.</span>
                 </div>
+              <!-- ═════ LOT 8 · FE-176 · LA PME FACTURE SES CLIENTS (1) ═════
+                   Pas de nouvelle page : un onglet « Mes ventes » dans le téléphone de FE-168 (dirigeant) et un bandeau « Facturation de l'entreprise » en tête de
+                   l'onglet « Avec le client » (FE-167) qui dit si l'offre est installée chez Ets Kossi et l'installe d'un geste. -->
+              <script type="application/json" id="vteData">{"auj":"2026-11-30","delai":30,"validite":15,"lienJours":7,"emetteur":{"nom":"Ets Kossi Distribution","nif":"1000745307","rccm":"TG-LOM-2019-A-1204","adresse":"Boulevard du 13 Janvier, Lomé","tel":"+228 90 •• •• 41","dirigeant":"Komlan Kossi","fonction":"Gérant"},"reprise":{"dernier":142,"annee":2026,"par":"Awa Diallo","le":"2026-11-20"},"prefixes":{"DEVIS":"DEV-","PROFORMA":"PRO-","FACTURE":"FAC-"},"articles":[{"id":"A01","ref":"RIZ-25","lib":"Riz brisé","unite":"sac de 25 kg","pu":14500,"tva":18},{"id":"A02","ref":"HUI-20","lib":"Huile végétale","unite":"bidon de 20 L","pu":28000,"tva":18},{"id":"A03","ref":"SUC-10","lib":"Sucre en poudre","unite":"carton de 10 kg","pu":9800,"tva":18},{"id":"A04","ref":"FAR-50","lib":"Farine de blé","unite":"sac de 50 kg","pu":21500,"tva":18},{"id":"A05","ref":"TOM-24","lib":"Tomate concentrée","unite":"carton de 24 boîtes","pu":17400,"tva":18},{"id":"A06","ref":"SAV-24","lib":"Savon de ménage","unite":"carton de 24","pu":12000,"tva":18},{"id":"A07","ref":"EAU-12","lib":"Eau minérale","unite":"pack de 12","pu":3600,"tva":18}],"clients":[{"id":"c1","nom":"Boutique Chez Ablavi","contact":"Mme Ablavi Dosseh","tel":"+228 91 •• •• 12","adresse":"Marché de Bè, Lomé","nif":null},{"id":"c2","nom":"Épicerie du Marché de Hanoukopé","contact":"M. Kokou Mensah","tel":"+228 92 •• •• 33","adresse":"Hanoukopé, Lomé","nif":null},{"id":"c3","nom":"Revendeur Tchalla et Frères","contact":"M. Moussa Tchalla","tel":"+228 93 •• •• 54","adresse":"Zongo, Lomé","nif":"1000398421"},{"id":"c4","nom":"Restaurant Le Palmier","contact":"Mme Afi Gbeto","tel":"+228 90 •• •• 68","adresse":"Agoè, Lomé","nif":null},{"id":"c5","nom":"Supérette d’Adidogomé","contact":"M. Yao Koffi","tel":"+228 91 •• •• 75","adresse":"Adidogomé, Lomé","nif":"1000611203"},{"id":"c6","nom":"Boutique Ahlon","contact":"Mme Sika Ahlon","tel":"+228 92 •• •• 81","adresse":"Tokoin, Lomé","nif":null}],"docs":[{"id":"D1","type":"DEVIS","numero":"DEV-2026-000001","client":"c2","lignes":[{"art":"A01","lib":"Riz brisé, sac de 25 kg","ref":"RIZ-25","qte":20,"pu":14500,"tva":18,"ht":290000},{"art":"A02","lib":"Huile végétale, bidon de 20 L","ref":"HUI-20","qte":5,"pu":28000,"tva":18,"ht":140000}],"creeLe":"2026-11-21","envoyeLe":"2026-11-21","valableJusquau":"2026-12-06","etat":"FACTURE","lien":{"code":"482913","envoyeLe":"2026-11-21","etat":"UTILISE","essais":0},"acceptation":{"par":"Kokou Mensah","le":"2026-11-22T09:15","canal":"SMS","empreinteDoc":"8c323b57087a66eb6bf529e8c6a5b966fd74e3a8664ccbbd2e08d68544b1125a","empreinte":"6e1372ee597cd7e2d731f4eca1fdc717041b0ac1014d0322f286828cd22a081b"},"refus":null,"facture":"F1","ht":430000,"tvaParTaux":[{"taux":18,"base":430000,"mt":77400}],"tva":77400,"ttc":507400},{"id":"D2","type":"DEVIS","numero":"DEV-2026-000002","client":"c3","lignes":[{"art":"A04","lib":"Farine de blé, sac de 50 kg","ref":"FAR-50","qte":10,"pu":21500,"tva":18,"ht":215000},{"art":"A03","lib":"Sucre en poudre, carton de 10 kg","ref":"SUC-10","qte":20,"pu":9800,"tva":18,"ht":196000}],"creeLe":"2026-11-22","envoyeLe":"2026-11-22","valableJusquau":"2026-12-07","etat":"ENVOYE","lien":{"code":"730456","envoyeLe":"2026-11-22","etat":"ACTIF","essais":0},"acceptation":null,"refus":null,"facture":null,"ht":411000,"tvaParTaux":[{"taux":18,"base":411000,"mt":73980}],"tva":73980,"ttc":484980},{"id":"D3","type":"DEVIS","numero":"DEV-2026-000003","client":"c4","lignes":[{"art":"A02","lib":"Huile végétale, bidon de 20 L","ref":"HUI-20","qte":2,"pu":28000,"tva":18,"ht":56000},{"art":"A05","lib":"Tomate concentrée, carton de 24 boîtes","ref":"TOM-24","qte":6,"pu":17400,"tva":18,"ht":104400}],"creeLe":"2026-11-23","envoyeLe":"2026-11-23","valableJusquau":"2026-12-08","etat":"REFUSE","lien":{"code":"155208","envoyeLe":"2026-11-23","etat":"UTILISE","essais":0},"acceptation":null,"refus":{"le":"2026-11-24T16:05","motif":"Le prix est trop élevé pour ce mois-ci."},"facture":null,"ht":160400,"tvaParTaux":[{"taux":18,"base":160400,"mt":28872}],"tva":28872,"ttc":189272},{"id":"D4","type":"DEVIS","numero":"DEV-2026-000004","client":"c1","lignes":[{"art":"A01","lib":"Riz brisé, sac de 25 kg","ref":"RIZ-25","qte":10,"pu":14500,"tva":18,"ht":145000},{"art":"A07","lib":"Eau minérale, pack de 12","ref":"EAU-12","qte":30,"pu":3600,"tva":18,"ht":108000},{"art":"A06","lib":"Savon de ménage, carton de 24","ref":"SAV-24","qte":4,"pu":12000,"tva":18,"ht":48000}],"creeLe":"2026-11-26","envoyeLe":"2026-11-26","valableJusquau":"2026-12-11","etat":"ACCEPTE","lien":{"code":"609371","envoyeLe":"2026-11-26","etat":"UTILISE","essais":0},"acceptation":{"par":"Ablavi Dosseh","le":"2026-11-28T10:42","canal":"SMS","empreinteDoc":"bad7cdeb2438717de0588c72ef75aac45d8563d21f819f81be4f756f105de9cd","empreinte":"5dc16fe2082468c98ae05f7682904463fec3aafed0f46bbfe1453c554394d950"},"refus":null,"facture":null,"ht":301000,"tvaParTaux":[{"taux":18,"base":301000,"mt":54180}],"tva":54180,"ttc":355180},{"id":"D5","type":"DEVIS","numero":"DEV-2026-000005","client":"c5","lignes":[{"art":"A04","lib":"Farine de blé, sac de 50 kg","ref":"FAR-50","qte":20,"pu":21500,"tva":18,"ht":430000},{"art":"A01","lib":"Riz brisé, sac de 25 kg","ref":"RIZ-25","qte":15,"pu":14500,"tva":18,"ht":217500}],"creeLe":"2026-11-27","envoyeLe":"2026-11-27","valableJusquau":"2026-12-12","etat":"ENVOYE","lien":{"code":"274850","envoyeLe":"2026-11-27","etat":"ACTIF","essais":0},"acceptation":null,"refus":null,"facture":null,"ht":647500,"tvaParTaux":[{"taux":18,"base":647500,"mt":116550}],"tva":116550,"ttc":764050},{"id":"D6","type":"PROFORMA","numero":"PRO-2026-000001","client":"c4","lignes":[{"art":"A02","lib":"Huile végétale, bidon de 20 L","ref":"HUI-20","qte":4,"pu":28000,"tva":18,"ht":112000},{"art":"A07","lib":"Eau minérale, pack de 12","ref":"EAU-12","qte":20,"pu":3600,"tva":18,"ht":72000}],"creeLe":"2026-11-28","envoyeLe":"2026-11-28","valableJusquau":"2026-12-13","etat":"ENVOYE","lien":{"code":"918042","envoyeLe":"2026-11-28","etat":"ACTIF","essais":0},"acceptation":null,"refus":null,"facture":null,"ht":184000,"tvaParTaux":[{"taux":18,"base":184000,"mt":33120}],"tva":33120,"ttc":217120},{"id":"D7","type":"DEVIS","numero":null,"client":"c6","lignes":[{"art":"A01","lib":"Riz brisé, sac de 25 kg","ref":"RIZ-25","qte":4,"pu":14500,"tva":18,"ht":58000}],"creeLe":"2026-11-29","envoyeLe":null,"valableJusquau":null,"etat":"BROUILLON","lien":null,"acceptation":null,"refus":null,"facture":null,"ht":58000,"tvaParTaux":[{"taux":18,"base":58000,"mt":10440}],"tva":10440,"ttc":68440}],"factures":[{"id":"F1","numero":"FAC-2026-000143","doc":"D1","client":"c2","lignes":[{"art":"A01","lib":"Riz brisé, sac de 25 kg","ref":"RIZ-25","qte":20,"pu":14500,"tva":18,"ht":290000},{"art":"A02","lib":"Huile végétale, bidon de 20 L","ref":"HUI-20","qte":5,"pu":28000,"tva":18,"ht":140000}],"emiseLe":"2026-11-23","echeance":"2026-12-23","envoyeeLe":"2026-11-23","mentions":{"emetteur":{"nom":"Ets Kossi Distribution","nif":"1000745307","rccm":"TG-LOM-2019-A-1204","adresse":"Boulevard du 13 Janvier, Lomé","tel":"+228 90 •• •• 41"},"client":{"nom":"Épicerie du Marché de Hanoukopé","adresse":"Hanoukopé, Lomé","nif":null}},"ht":430000,"tvaParTaux":[{"taux":18,"base":430000,"mt":77400}],"tva":77400,"ttc":507400},{"id":"F2","numero":"FAC-2026-000144","doc":null,"client":"c1","lignes":[{"art":"A07","lib":"Eau minérale, pack de 12","ref":"EAU-12","qte":40,"pu":3600,"tva":18,"ht":144000}],"emiseLe":"2026-11-25","echeance":"2026-12-25","envoyeeLe":"2026-11-25","mentions":{"emetteur":{"nom":"Ets Kossi Distribution","nif":"1000745307","rccm":"TG-LOM-2019-A-1204","adresse":"Boulevard du 13 Janvier, Lomé","tel":"+228 90 •• •• 41"},"client":{"nom":"Boutique Chez Ablavi","adresse":"Marché de Bè, Lomé","nif":null}},"ht":144000,"tvaParTaux":[{"taux":18,"base":144000,"mt":25920}],"tva":25920,"ttc":169920}],"attendus":{"enAttente":["D5","D6"],"aTransformer":["D4"],"lienExpire":["D2"],"factures":2,"facturesTtc":677320,"prochaines":{"FACTURE":"FAC-2026-000145","DEVIS":"DEV-2026-000006","PROFORMA":"PRO-2026-000002"}}}</script>
+              <div class="dc-note" data-note><b>FE-176 · la PME facture ses clients (1) : devis, proforma, acceptation en ligne, facture (STORY-1185, 1186).</b> Écrans pour <code>prospera-ventes-service</code> (module <code>facturation</code>, lot 8 de D : <b>1185 et 1186 non commencées</b>). <b>Où.</b> C’est Ets Kossi Distribution qui facture <i>ses</i> clients (boutiques, revendeurs, restaurants) : l’écran vit donc dans l’espace du dirigeant, <b>un 4<sup>e</sup> onglet « Mes ventes » du téléphone de FE-168</b>, ouvert depuis le cabinet par « Voir ce que reçoit le dirigeant ». Un devis tient sur 390 px parce qu’il se réduit à <b>un client, des articles et un total</b> : pas de vue « ordinateur » à part (une seconde vue doublerait tout, et Komlan est un boutiquier pressé, pas un comptable ; la vue large viendra avec FE-177 si les récurrentes l’exigent). Le téléphone reste cohérent : mêmes boutons, mêmes pastilles, même cadre. <b>Côté cabinet</b>, un bandeau en tête de l’onglet « Avec le client » : « <b>Pas installée</b> » (un champ prérempli, un bouton « Installer chez Ets Kossi », réservé à l’associé) ou « <b>Installée le 20/11</b> » avec trois chiffres (devis en attente, acceptés à transformer, factures émises) et « Voir ses ventes sur son téléphone ». Le prototype ne montrait aucun moteur d’installation ni catalogue de modules : l’installation est donc un <b>geste du bandeau</b> (la réalité passe par le moteur d’installation, EPIC-142 → 160, manifeste <code>facturation</code> de STORY-1185 ; voir l’écart 2).
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Faire un devis, un geste</b> : « Faire un devis » → on touche le client (ou « Un autre client » : un nom et un téléphone) → on touche <b>+</b> sur les articles du catalogue de la PME (le prix et la TVA 18 % viennent seuls, le total à payer reste en bas de l’écran ; le prix d’une ligne se change si besoin) → <b>« Envoyer à Mme Ablavi Dosseh »</b>. Le numéro (<code>DEV-AAAA-NNNNNN</code>) est donné <b>à l’envoi</b>, jamais avant : un brouillon n’en a pas, un numéro annulé ne se reprend jamais. « Garder en brouillon » existe en lien discret. Une proforma est le même parcours, marquée « proforma » (série <code>PRO-</code>, « ne demande aucun paiement »).</li>
+  <li><b>Le client de la PME</b> reçoit un lien par SMS (patron de FE-144 : <b>usage unique</b>, <b>expire après 7 jours</b>, code à 6 chiffres reçu par SMS, trois essais puis blocage, <b>signataire déclaré</b> : il écrit son nom, prérempli avec son contact). Page sans compte : l’identité d’Ets Kossi (NIF, RCCM, adresse), le devis, « <b>J’accepte ce devis</b> » ; en lien discret « Ce devis ne me convient pas » (motif facultatif). Le devis est valable <b>15 jours</b> (valeur de la maquette) ; le lien, 7 jours : un lien perdu se renvoie sans changer le numéro. Chaque cas d’échec est dit en phrase (déjà accepté, expiré, bloqué, retiré, plus valable).</li>
+  <li><b>L’acceptation est tracée</b> : le nom déclaré, la date et l’heure, le canal (code SMS), l’empreinte SHA-256 du devis (numéro, client, lignes, totaux) et celle de l’acceptation. Elle se lit sur la fiche du devis. Le lien se ferme (usage unique).</li>
+  <li><b>« Transformer en facture » : un clic.</b> Les lignes, les prix, la TVA et le client sont ceux du devis accepté, <b>sans rien ressaisir</b> ; la facture prend le numéro suivant (<code>FAC-AAAA-NNNNNN</code>, la suite <b>reprise</b> au dernier numéro d’avant Prospera : le bandeau du cabinet demande ce numéro à l’installation et dit « la prochaine sera FAC-2026-000143 : aucun trou »). Elle garde ses <b>mentions légales figées</b> à l’émission (NIF et RCCM d’Ets Kossi, adresse, client, numéro, date, échéance à 30 jours) ; « elle ne se modifie plus : une erreur se corrige par un avoir ». Un devis ne se facture qu’une fois.</li>
+  <li><b>Rien n’est bloquant sans le dire</b> : offre pas encore demandée → l’onglet propose « Demander à mon cabinet » (et le bandeau du cabinet le dit : « Komlan l’a demandée ») ; offre non ouverte pour le cabinet → « Bientôt » ; droit de lecture seule → les boutons sont grisés et l’écran dit « Vous pouvez lire vos ventes, pas en créer ».</li>
+  </ul></div>
+              <div class="dc-note" data-note><b>FE-176 · routes de <code>prospera-ventes-service</code> (contrat à confirmer, STORY-1185 et 1186).</b> Relevé le 30/11 en lecture seule sur <code>origin/dev</code> (module <code>facturation</code>, manifeste M09 1.2.0). <b>Existent</b> : <code>POST /api/v1/facturation/factures</code> (<code>{ commandeId }</code>, <code>Idempotency-Key</code>, droit <code>facturation:facture:emettre</code>) qui <b>émet la facture d’une commande validée</b> au prix figé, numéro <code>FAC-AAAA-NNNNNN</code>, TVA par taux sur le total HT (un arrondi par taux), mentions figées, échéance ; <code>GET /factures/{id}</code> et <code>/pdf</code> ; <code>POST /factures/{id}/liens</code>, <code>GET /factures/{id}/liens</code>, <code>POST /factures/{id}/liens/{lienId}/revocation</code> et la route publique <code>GET /facturation/liens-publics/{jeton}</code> (jeton de 22 caractères, empreinte SHA-256 gardée, <b>donne le PDF de la facture</b>, jamais une acceptation) ; <code>POST /factures/{id}/avoirs</code> (<code>facturation:avoir:emettre</code>, validation au-delà d’un seuil) ; <code>GET|PUT /facturation/numerotation/{serie}</code> (séries <code>factures</code> et <code>avoirs</code>, suite reprise : préfixe, année, largeur ; droit <code>facturation:numerotation:administrer</code>) ; <code>GET|PUT /facturation/parametres</code> (mentions légales, durée du lien ; <code>facturation:parametres:modifier</code>). Une mention manquante <b>refuse l’émission sans consommer de numéro</b> (la maquette le dit en phrase). <b>N’existent pas</b> : aucune route de <b>devis</b> ni de <b>proforma</b>, aucune <b>acceptation</b>, aucune série <code>devis</code> ou <code>proformas</code> ; le manifeste promet l’onglet « Proformas » et le droit <code>facturation:proforma:gerer</code>, rien n’est codé.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Proposé pour STORY-1186</b> (vocabulaire du service gardé : facture, avoir, série, lien, mentions) : <code>POST /facturation/devis</code> <code>{ type: DEVIS|PROFORMA, clientId | client: { nom, telephone }, lignes: [{ articleId, quantite, prixUnitaireHt? }] }</code> → brouillon (aucun numéro) ; <code>PUT|DELETE /facturation/devis/{id}</code> (brouillon seul) ; <code>POST /facturation/devis/{id}/envoi</code> (donne le numéro de la série <code>devis</code> ou <code>proformas</code>, crée le lien, envoie le SMS ; <code>Idempotency-Key</code>) ; <code>POST /facturation/devis/{id}/liens</code> (nouveau lien, l’ancien est révoqué) ; <code>POST /facturation/devis/{id}/annulation</code> ; route publique <code>GET /facturation/liens-publics-devis/{jeton}</code>, <code>POST …/{jeton}/code</code> (3 essais), <code>POST …/{jeton}/acceptation</code> <code>{ nom }</code> et <code>…/refus</code> <code>{ motif? }</code> ; <code>POST /facturation/devis/{id}/facture</code> (<code>Idempotency-Key</code>, refuse un devis non accepté ou déjà facturé). Droits : <code>facturation:proforma:gerer</code> (déjà au manifeste) pour le devis, <code>facturation:facture:emettre</code> pour la conversion.</li>
+  <li><b>Valeurs de la maquette, à confirmer</b> : validité du devis 15 jours ; lien 7 jours (patron de FE-144) ; code SMS à 6 chiffres, 3 essais ; échéance de la facture 30 jours ; séries <code>DEV-</code>, <code>PRO-</code> (la série <code>factures</code> de 1059 s’appelle <code>FAC-</code>).</li>
+  </ul></div>
+              <div class="dc-note dc-gap" data-note><b>FE-176 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Backend non commencé</b> (<b>D</b>, lot 8, EPIC-280) : STORY-1185 (offre seule) et STORY-1186 (devis, proforma, acceptation, conversion). Le service n’émet aujourd’hui qu’<b>à partir d’une commande validée</b> : « Transformer en facture » exige soit une conversion devis → commande chiffrée → facture, soit une émission directe depuis un devis accepté (à trancher, <b>D</b>). La facture sans devis ni commande (comptoir, le cas de FAC-2026-000144 dans la démonstration) n’existe pas non plus.</li>
+  <li><b>2 · Installer l’offre seule</b> (<b>B</b>, <b>D</b>) : le manifeste <code>facturation</code> porte trois dépendances dures (<code>catalogue</code>, <code>pdv</code>, <code>paiement</code>) ; une PME n’a pas de point de vente ni de réseau. STORY-1185 doit livrer un profil « PME » (client = fiche simple, article = catalogue d’articles de la PME) et l’offre au catalogue par le moteur (recopie, <b>B</b>). Le geste « Installer » du bandeau devra appeler le moteur ; sa durée et ses vérifications (C13) ne sont pas montrées ici.</li>
+  <li><b>3 · Qui est le dirigeant pour le service ?</b> (<b>B</b>) : un membre sans rôle <code>DIST_*</code> n’a aucun droit dans <code>ventes</code>, et le rôle <code>CLIENT_DIRIGEANT</code> n’existe pas (déjà noté par FE-168). Il faut un rôle « dirigeant de PME » portant <code>facturation:facture:emettre</code>, <code>consulter</code> et <code>proforma:gerer</code>.</li>
+  <li><b>4 · Reprise de la suite</b> (<b>D</b>) : <code>PUT /numerotation/factures</code> reprend un format canonique (préfixe, année, largeur). La maquette ne demande que le dernier numéro (<code>FAC-AAAA-NNNNNN</code>) ; une suite d’un autre format (Sage, <code>FA/00142</code>) passe par la reprise de STORY-1061.</li>
+  <li><b>5 · Catalogue d’articles et clients de la PME</b> (<b>D</b>) : la maquette suppose un catalogue de 7 articles et 6 clients de démonstration ; le catalogue du distributeur (<code>catalogue</code>, <code>pdv</code>) n’est pas celui d’une PME seule. Le client saisi à la volée (nom + téléphone) est une fiche minimale ; le NIF du client est facultatif (« NIF non communiqué » sur la facture).</li>
+  <li><b>6 · SMS du lien et du code</b> (<b>B</b>, <b>D</b>) : le canal SMS n’est pas branché au service de notification (déjà noté par FE-168 ; réduction CH-P2 : ni WhatsApp). Sans SMS, le lien part par e-mail seul et le code ne peut pas être « reçu » : à décider avant le code.</li>
+  <li><b>7 · Créance et paiement</b> (<b>D</b>) : à l’émission, le service ouvre la Créance de la facture chez <code>paiement</code> (OUVERTE, A_OUVRIR, REFUSEE). La maquette ne montre ni reste dû ni relance : <b>FE-177</b>.</li>
+  <li><b>8 · Mentions légales</b> (<b>D</b>, le cabinet) : la liste de travail du manifeste reste à valider par l’expert-comptable du client (décision du PO du 12/11). La maquette montre NIF, RCCM, adresse, client, numéro, date, échéance et la durée de conservation (10 ans) ; elle ne prétend pas qu’elle est complète.</li>
+  <li><b>9 · Changements dans FE-167 et FE-168</b> (<b>A</b>) : un 4<sup>e</sup> onglet au téléphone (les trois autres ne bougent pas) et un bandeau en tête de l’onglet « Avec le client ». Les contrôles de FE-167 et FE-168 restent à <code>[]</code>.</li>
+  </ul></div>
+              <div class="dc-note" data-note><b>FE-176 · chiffres et contrôle.</b> Aucun montant n’est écrit à la main : <code>prototypes/exemples/generer-ventes-fe176.py</code> lit la fiche d’Ets Kossi (<code>#misData</code>, son NIF et son RCCM écrits ailleurs dans le prototype) et le dirigeant (<code>#pmeData</code>), fabrique le catalogue de la PME (7 articles), 6 clients fictifs, 6 devis et proformas, 2 factures et la suite reprise (dernier numéro d’avant : FAC-2026-000142), et <b>s’arrête</b> si un total n’est pas la somme de ses lignes, si la TVA n’est pas celle de la règle (<b>par taux</b>, un seul arrondi par taux, au franc), si des numéros d’une série ne se suivent pas, si un brouillon porte un numéro, si une facture n’est pas son devis accepté ligne à ligne et total à total, si une acceptation n’a pas son nom, sa date, son canal et ses deux empreintes justes, si un lien utilisé reste actif, ou si l’un des chiffres attendus (2 devis en attente, 1 à transformer, 1 lien expiré, 2 factures pour 677 320 F, prochains numéros FAC-2026-000145, DEV-2026-000006, PRO-2026-000002) ne se retrouve pas. <code>window.__lot8e176.verifier()</code> relit tout cela à l’écran : totaux = sommes, numéros consécutifs, <b>facture = devis accepté sans écart</b>, <b>acceptation tracée</b>, mentions légales de l’émetteur, droits, offre non installée, aucun code visible ; il <b>rejoue</b> sur une copie l’acceptation, la conversion, l’envoi, l’annulation (le numéro annulé n’est jamais repris) et les refus, puis rejoue le contrôle de FE-168. Les noms, téléphones et NIF des clients sont <b>fictifs</b> ; le NIF et le RCCM d’Ets Kossi sont ceux que le prototype porte déjà.</div>
+              <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-176).</b> (1) <b>Le cabinet installe-t-il l’offre sans l’accord de Komlan ?</b> Oui par défaut (l’associé l’installe d’un geste, Komlan est prévenu et voit « Mes ventes ») ; <i>ce que ça change</i> : la facturation de la PME est-elle payante pour elle, et qui paie ? Le prix n’est pas montré (« exemple » : rien d’inventé), à fixer avant le code. (2) <b>Le client de la PME doit-il saisir un code SMS pour accepter un devis ?</b> Oui par défaut, comme la lettre de mission de FE-144 (c’est le patron demandé) ; sans code, le lien seul suffit, c’est plus facile pour un boutiquier mais l’acceptation est moins sûre. (3) <b>« Transformer en facture » émet-il tout de suite ?</b> Oui par défaut, en un clic (la facture est émise, numérotée, figée) ; l’autre choix est un brouillon de facture à relire avant d’émettre, plus sûr mais un geste de plus pour Komlan. (4) <b>Validité du devis : 15 jours</b>, lien 7 jours : bonnes valeurs ? Défaut : oui. (5) <b>Le cabinet voit-il le détail des devis de son client ?</b> Non par défaut : il voit trois chiffres et l’état de l’offre ; ses écritures viendront avec FE-177.</div>
+              <div class="dc-note" data-note><b>Pour la démonstration (FE-176).</b> Aujourd’hui, c’est le lundi 30/11/2026. Ets Kossi Distribution a la facturation <b>installée depuis le 20/11</b> (par Awa, suite reprise après FAC-2026-000142). Komlan a 2 devis qui attendent une réponse (Supérette d’Adidogomé, proforma du Restaurant Le Palmier), 1 devis <b>accepté à transformer</b> (Boutique Chez Ablavi, accepté le 28/11 à 10 h 42), 1 lien expiré (Revendeur Tchalla et Frères), 1 brouillon, 1 devis refusé, 2 factures. <b>Le chemin en trois gestes</b> (rôle associé ou collaborateur, dossier Ets Kossi) : (1) onglet « Avec le client » : le bandeau dit « Installée » ; <b>« Voir ses ventes sur son téléphone »</b> ouvre « Mes ventes » ; (2) <b>« Faire un devis »</b> → toucher « Revendeur Tchalla et Frères », toucher <b>+</b> sur deux articles → <b>« Envoyer à M. Moussa Tchalla »</b> ; sur la fiche, <b>« Voir ce que voit M. Moussa Tchalla »</b> ouvre la page du client (le SMS simulé donne le code), « J’accepte ce devis » ; (3) retour sur « Mes ventes » : <b>« Transformer en facture »</b> : FAC-2026-000145. Pour le devis déjà accepté, « Transformer en facture » est dans « À faire ». Le collaborateur voit les mêmes ventes (c’est l’espace du dirigeant), mais ne peut pas <b>installer</b> (« Seul l’associé installe une offre »).
+                <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-176).</b> Chaque bouton ouvre « Mes ventes » dans le téléphone. « Remettre à neuf » ne touche que cet écran.
+                  <button class="btn btn-ghost btn-sm" type="button" data-vte-bench="neuf">Remettre à neuf</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vte-bench="page">La page du client (Supérette d’Adidogomé, avec son code)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vte-bench="accepte">La Supérette d’Adidogomé accepte son devis</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vte-bench="bloque">Trois codes faux : le lien se bloque</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vte-bench="perdu">Le lien du devis d’Adidogomé expire</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vte-bench="depasse">Le devis d’Adidogomé n’est plus valable</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vte-bench="brouillon">Un brouillon de plus (Boutique Ahlon)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vte-bench="pasinstallee">Offre pas installée</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vte-bench="demande">Offre pas installée, Komlan l’a demandée</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vte-bench="ferme">Module non ouvert pour le cabinet</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vte-bench="lecture">Sans le droit : lecture seule</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vte-bench="kofi">Je suis Kofi (collaborateur)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vte-bench="awa">Je suis Awa (associée)</button>
+                </div>
+                <span style="display:block;margin-top:0.4rem"><code>window.__lot8e176.verifier()</code> rend <code>[]</code> quand tout tient. Données : <code>prototypes/exemples/generer-ventes-fe176.py</code>. Noms, téléphones, NIF des clients et codes SMS sont factices.</span>
+              </div>
               </div>
 
               <div class="fin" data-dc-tabpanel="financement" data-fin-root hidden>
@@ -40683,6 +40826,7 @@
         var nbDem = S.demandes.filter(enCours).length, nbAcc = S.acces.filter(function (a) { return statutAcces(S, a) === 'active'; }).length, nl = nonLus(S, moi());
         vues = [['demandes', 'Demandes', nbDem], ['acces', 'Accès', nbAcc], ['relances', 'Relances', 0], ['comm', 'Commentaires', nl]];
         h = '<div class="avc-head"><div><h3>Avec le client</h3><p>' + resume() + '</p></div><div class="avc-acts">' + bouton('slot', null, U.slot ? 'Fermer l’aperçu' : 'Voir ce que reçoit le dirigeant') + '</div></div>';
+        if (window.__lot8e176) h += window.__lot8e176.bandeauCabinet();
         if (U.slot) h += '<div class="avc-slot" data-fe168-slot></div>'; /* rempli par FE-168 (espace du dirigeant) à chaque rendu */
         h += '<div class="avc-vues" role="tablist">' + vues.map(function (v) { return '<button type="button" class="avc-chip" role="tab" aria-selected="' + (U.vue === v[0]) + '" data-avc-vue="' + v[0] + '">' + v[1] + (v[2] ? ' <span class="avc-n">' + v[2] + '</span>' : '') + '</button>'; }).join('') + '</div>';
         if (U.msg) h += '<p class="avc-msg-' + (U.msgKo ? 'bad' : 'ok') + '" data-avc-msg>' + (U.msgKo ? IC.warn : IC.ok) + ' ' + esc(U.msg) + '</p>';
@@ -41072,7 +41216,7 @@
       function ongletsHtml(st, p) {
         var nm = nbNonLus(st), nn = nbNotifs(st, p);
         function o(k, ic, txt, n) { return '<button type="button" role="tab" aria-selected="' + (p.onglet === k) + '" data-pme-act="onglet" data-o="' + k + '">' + ic + '<span>' + txt + '</span>' + (n ? '<i class="pme-n" data-pme-n="' + k + '">' + n + '</i>' : '') + '</button>'; }
-        return '<div class="pme-tabs" role="tablist">' + o('pieces', IC.file, 'Mes pièces', 0) + o('messages', IC.msg, 'Messages', nm) + o('notifs', IC.bell, 'Rappels', nn) + '</div>';
+        return '<div class="pme-tabs" role="tablist">' + o('pieces', IC.file, 'Mes pièces', 0) + o('messages', IC.msg, 'Messages', nm) + (window.__lot8e176 ? o('ventes', window.__lot8e176.icone, 'Mes ventes', window.__lot8e176.pastille()) : '') + o('notifs', IC.bell, 'Rappels', nn) + '</div>';
       }
       function pieceActuelle(st, p) {
         var r = null;
@@ -41139,7 +41283,7 @@
         if (e === 'code2') return cadre(e, ecranCode2(st, p), '', st);
         if (e === 'secoursSaisie') return cadre(e, ecranSecoursSaisie(st, p), '', st);
         ctx = L7.contexteDirigeant(st);
-        corps = (p.accueilNote ? '<p class="pme-ok" data-pme-bienvenue>' + IC.ok + '<span>' + esc(p.accueilNote) + '</span></p>' : '') + (p.onglet === 'messages' ? vueMessages(st, p, ctx) : (p.onglet === 'notifs' ? vueRappels(st, p) : vuePieces(st, p, ctx)));
+        corps = (p.accueilNote ? '<p class="pme-ok" data-pme-bienvenue>' + IC.ok + '<span>' + esc(p.accueilNote) + '</span></p>' : '') + (p.onglet === 'ventes' && window.__lot8e176 ? window.__lot8e176.htmlTel() : p.onglet === 'messages' ? vueMessages(st, p, ctx) : (p.onglet === 'notifs' ? vueRappels(st, p) : vuePieces(st, p, ctx)));
         tabs = ongletsHtml(st, p);
         return cadre('accueil', corps, tabs, st);
       }
@@ -44969,6 +45113,665 @@
       perdre: function (id, mo, tx) { var r = perdre(parId(id), mo, tx); rendre(); return r; }, fixerRdv: function (id, d, h) { var r = fixerRdv(parId(id), d, h); rendre(); return r; }, proposer: function (id) { var r = proposer(parId(id)); rendre(); return r; }
     };
     remettre();
+  })();
+  /* ═══════════════ LOT 8 · FE-176 : la PME facture ses clients (1) : devis, proforma, acceptation en ligne, facture ═══════════════
+     Où : l'onglet « Mes ventes » du téléphone du dirigeant (FE-168), et, côté cabinet, un bandeau de l'onglet « Avec le client » (FE-167) qui dit si
+     l'offre « facturation » est installée chez Ets Kossi et l'installe d'un geste. Données : #vteData, produites et vérifiées par
+     prototypes/exemples/generer-ventes-fe176.py. Montants : TVA par taux sur le total HT, un arrondi par taux (règle de prospera-ventes-service).
+     Une facture émise ne se modifie pas ; les numéros ne se reprennent jamais ; l'acceptation garde le nom déclaré, la date, le canal et deux empreintes.
+     window.__lot8e176.verifier() relit les identités. Aucun code de refus n'est écrit à l'écran : des phrases. */
+  (function () {
+    var elD = document.getElementById('vteData'), B7 = window.__lot8d167, B8 = window.__lot8d168;
+    if (!elD || !B7 || !B8 || !B7.logique || !B7.logique.sha256) return;
+    var D0 = JSON.parse(elD.textContent), S, U, sha = B7.logique.sha256, AUJ = D0.auj;
+    var NOMS = { DEVIS: 'devis', PROFORMA: 'proforma' };
+    function cp(o) { return JSON.parse(JSON.stringify(o)); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function fr(n) { return (n < 0 ? '-' : '') + String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function f(n) { return fr(n) + ' F'; }
+    function pad(n, k) { return ('000000000000' + n).slice(-(k || 2)); }
+    function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+    function jjmmaa(iso) { if (!iso) return ''; var p = String(iso).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+    function jjmm(iso) { return jjmmaa(iso).slice(0, 5); }
+    function hhmm(iso) { return String(iso || '').slice(11, 16).replace(':', ' h '); }
+    function ms(iso) { var p = String(iso).slice(0, 10).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+    function ecart(de, a) { return Math.round((ms(a) - ms(de)) / 86400000); }
+    function plusJours(iso, n) { return new Date(ms(iso) + n * 86400000).toISOString().slice(0, 10); }
+    function maintenant() { var d = new Date(); return AUJ + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+    function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '" aria-hidden="true">' + p + '</svg>'; }
+    var IC = {
+      cart: ico('<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>', 20),
+      ok: ico('<path d="M20 6 9 17l-5-5"/>'), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4M12 17h.01"/>'),
+      plus: ico('<path d="M12 5v14M5 12h14"/>', 18), moins: ico('<path d="M5 12h14"/>', 18), doc: ico('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>', 18),
+      eye: ico('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'), lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 14),
+      back: ico('<path d="m15 18-6-6 6-6"/>')
+    };
+
+    /* ── l'état, la personne connectée ── */
+    function neuf() {
+      var s = cp(D0);
+      s.ouverte = true; s.installee = true; s.installeeLe = D0.reprise.le; s.installePar = D0.reprise.par; s.demande = false; s.droit = 'tout'; s.bienvenue = false; s.modif = false; s.seq = 100;
+      return s;
+    }
+    function uNeuf() { return { vue: 'liste', sel: null, form: null, ov: null, pub: null, msg: null, ko: false, cab: { dernier: 'FAC-' + D0.reprise.annee + '-' + pad(D0.reprise.dernier, 6), msg: null, ko: false } }; }
+    function moi() { return window.membreConnecte ? window.membreConnecte() : { id: 'awa', name: 'Awa Diallo', role: 'admin' }; }
+    function admin() { return moi().role === 'admin'; }
+    function parId(l, id) { var r = null; l.forEach(function (x) { if (x.id === id) r = x; }); return r; }
+    function client(id) { return parId(S.clients, id); }
+    function article(id) { return parId(S.articles, id); }
+    function doc(id) { return parId(S.docs, id); }
+    function fact(id) { return parId(S.factures, id); }
+    function peutEmettre() { return S.droit === 'tout'; }
+
+    /* ── les montants : TVA par taux sur le total HT, un seul arrondi par taux ── */
+    function calcul(lignes) {
+      var ht = 0, bases = {}, par = [], tva = 0;
+      lignes.forEach(function (l) { l.ht = l.qte * l.pu; ht += l.ht; bases[l.tva] = (bases[l.tva] || 0) + l.ht; });
+      Object.keys(bases).map(Number).sort(function (a, b) { return a - b; }).forEach(function (t) { var mt = Math.floor((bases[t] * t + 50) / 100); par.push({ taux: t, base: bases[t], mt: mt }); tva += mt; });
+      return { ht: ht, tvaParTaux: par, tva: tva, ttc: ht + tva };
+    }
+    function canon(d) { return [d.numero, d.client, d.lignes.map(function (l) { return l.art + ':' + l.qte + ':' + l.pu + ':' + l.tva; }).join(','), d.ht, d.tva, d.ttc].join('|'); }
+    function empDoc(d) { return sha(canon(d)); }
+    function empAcc(d, par, le) { return sha(empDoc(d) + '|' + par + '|' + le); }
+    function numero(typ, n) { return D0.prefixes[typ] + D0.reprise.annee + '-' + pad(n, 6); }
+    function dernier(typ) {
+      var m = 0;
+      if (typ === 'FACTURE') { m = S.reprise.dernier; S.factures.forEach(function (x) { var n = +x.numero.slice(-6); if (n > m) m = n; }); return m; }
+      S.docs.forEach(function (d) { if (d.type === typ && d.numero) { var n = +d.numero.slice(-6); if (n > m) m = n; } });
+      return m;
+    }
+    function prochain(typ) { return numero(typ, dernier(typ) + 1); }
+    function codeSms(num, le) { var h = sha('code|' + num + '|' + le); return pad(parseInt(h.slice(0, 8), 16) % 1000000, 6); }
+
+    /* ── l'état d'un devis, déduit des dates : jamais deux sources ── */
+    function lienEtat(d) {
+      var l = d.lien;
+      if (d.etat === 'ACCEPTE' || d.etat === 'FACTURE' || d.etat === 'REFUSE') return 'UTILISE';
+      if (!l) return null;
+      if (l.etat !== 'ACTIF') return l.etat;
+      return ecart(l.envoyeLe, AUJ) > D0.lienJours ? 'EXPIRE' : 'ACTIF';
+    }
+    function etatDe(d) {
+      if (d.etat !== 'ENVOYE') return d.etat;
+      if (d.valableJusquau && d.valableJusquau < AUJ) return 'DEPASSE';
+      return lienEtat(d) === 'ACTIF' ? 'ATTENTE' : 'LIEN_PERDU';
+    }
+    var LIB = { BROUILLON: 'Brouillon', ATTENTE: 'Envoyé', LIEN_PERDU: 'Lien expiré', DEPASSE: 'Plus valable', ACCEPTE: 'Accepté', REFUSE: 'Refusé', FACTURE: 'Facturé', ANNULE: 'Annulé' };
+    function aFaire() { return S.docs.filter(function (d) { return d.etat === 'ACCEPTE'; }); }
+    function liensPerdus() { return S.docs.filter(function (d) { var e = etatDe(d); return e === 'LIEN_PERDU' || e === 'DEPASSE'; }); }
+    function enAttente() { return S.docs.filter(function (d) { return etatDe(d) === 'ATTENTE'; }); }
+    function nomDoc(d) { return d.numero || 'Brouillon'; }
+
+    /* ═════ La logique, sans écran ═════ */
+    function ouvertOk() { return S.ouverte && S.installee; }
+    function refus(msg) { return { ok: false, msg: msg }; }
+    function lignesDe(qte, pu) {
+      var r = [];
+      S.articles.forEach(function (a) { var q = Math.floor(+qte[a.id]) || 0; if (q > 0) r.push({ art: a.id, lib: a.lib + ', ' + a.unite, ref: a.ref, qte: q, pu: pu && pu[a.id] != null && pu[a.id] !== '' ? Math.max(0, Math.floor(+pu[a.id]) || 0) : a.pu, tva: a.tva }); });
+      return r;
+    }
+    function garde(droit) {
+      if (!S.ouverte) return refus('Cette offre n’est pas encore ouverte pour votre cabinet.');
+      if (!S.installee) return refus('La facturation n’est pas encore ouverte chez vous. Demandez-la au cabinet.');
+      if (droit && !peutEmettre()) return refus('Vous pouvez lire vos ventes, pas en créer : demandez ce droit au cabinet.');
+      return null;
+    }
+    function nouveauClient(nom, tel) {
+      var n = String(nom || '').trim(), id;
+      if (!n) return null;
+      var ex = null; S.clients.forEach(function (c) { if (c.nom.toLowerCase() === n.toLowerCase()) ex = c; });
+      if (ex) return ex;
+      id = 'cn' + (++S.seq); S.clients.push({ id: id, nom: n, contact: '', tel: String(tel || '').trim(), adresse: '', nif: null, nouveau: true });
+      return client(id);
+    }
+    function envoyer(d) {
+      var le = maintenant(), cl = client(d.client);
+      d.type = d.type || 'DEVIS';
+      if (!d.numero) d.numero = prochain(d.type);
+      d.envoyeLe = AUJ; d.valableJusquau = plusJours(AUJ, D0.validite); d.etat = 'ENVOYE';
+      d.lien = { code: codeSms(d.numero, le + '|' + d.envoyeLe + '|' + (++S.seq)), envoyeLe: AUJ, etat: 'ACTIF', essais: 0 };
+      return { ok: true, msg: (d.type === 'PROFORMA' ? 'La proforma ' : 'Le devis ') + d.numero + (d.type === 'PROFORMA' ? ' est partie' : ' est parti') + (cl && cl.contact ? ' chez ' + cl.contact : ' chez ' + (cl ? cl.nom : 'votre client')) + ' : un lien par SMS, sans compte à créer.', doc: d };
+    }
+    function creer(p, envoye) {
+      var g = garde(true), cl, ls, d;
+      if (g) return g;
+      ls = lignesDe(p.qte || {}, p.pu || {});
+      cl = p.client ? client(p.client) : nouveauClient(p.nom, p.tel);
+      if (!cl) return refus('Choisissez le client, ou écrivez son nom.');
+      if (!ls.length) return refus('Ajoutez au moins un article.');
+      if (p.reprise) { d = doc(p.reprise); if (!d || d.etat !== 'BROUILLON') return refus('Ce document n’est plus un brouillon : il ne se modifie plus.'); d.client = cl.id; d.lignes = ls; d.type = p.type || d.type; }
+      else { d = { id: 'D' + (++S.seq), type: p.type || 'DEVIS', numero: null, client: cl.id, lignes: ls, creeLe: AUJ, envoyeLe: null, valableJusquau: null, etat: 'BROUILLON', lien: null, acceptation: null, refus: null, facture: null }; S.docs.push(d); }
+      Object.assign(d, calcul(d.lignes));
+      S.modif = true;
+      if (!envoye) return { ok: true, msg: 'Gardé en brouillon. Il n’a pas de numéro tant qu’il n’est pas envoyé.', doc: d };
+      return envoyer(d);
+    }
+    function envoyerBrouillon(id) {
+      var g = garde(true), d = doc(id);
+      if (g) return g;
+      if (!d || d.etat !== 'BROUILLON') return refus('Ce document est déjà parti.');
+      S.modif = true; return envoyer(d);
+    }
+    function renvoyerLien(id) {
+      var g = garde(true), d = doc(id), e = d ? etatDe(d) : null, num;
+      if (g) return g;
+      if (!d || (e !== 'LIEN_PERDU' && e !== 'DEPASSE' && e !== 'ATTENTE')) return refus('Ce document n’attend plus de réponse.');
+      if (d.lien) d.lien.etat = 'REVOQUE';
+      if (d.valableJusquau < AUJ) d.valableJusquau = plusJours(AUJ, D0.validite);
+      d.lien = { code: codeSms(d.numero, AUJ + '|' + (++S.seq)), envoyeLe: AUJ, etat: 'ACTIF', essais: 0 };
+      S.modif = true;
+      return { ok: true, msg: 'Un nouveau lien est parti. L’ancien ne marche plus.' };
+    }
+    function annuler(id) {
+      var g = garde(true), d = doc(id), e = d ? etatDe(d) : null;
+      if (g) return g;
+      if (!d || ['ATTENTE', 'LIEN_PERDU', 'DEPASSE'].indexOf(e) < 0) return refus('Ce document ne peut plus être annulé.');
+      d.etat = 'ANNULE'; if (d.lien) d.lien.etat = 'REVOQUE'; S.modif = true;
+      return { ok: true, msg: nomDoc(d) + ' est annulé. Son numéro reste utilisé : il ne sera jamais repris.' };
+    }
+    function supprimerBrouillon(id) {
+      var d = doc(id), i = S.docs.indexOf(d);
+      if (!d || d.etat !== 'BROUILLON') return refus('Seul un brouillon se supprime.');
+      S.docs.splice(i, 1); S.modif = true; return { ok: true, msg: 'Brouillon supprimé.' };
+    }
+    /* la page publique du client de la PME */
+    function pubRefus(d) {
+      var e = d.etat, le = lienEtat(d);
+      if (e === 'ACCEPTE' || e === 'FACTURE') return 'Ce ' + NOMS[d.type] + ' a déjà été accepté. Merci.';
+      if (e === 'REFUSE') return 'Vous avez déjà répondu à ce ' + NOMS[d.type] + '.';
+      if (e === 'ANNULE') return 'Ce ' + NOMS[d.type] + ' a été retiré par ' + S.emetteur.nom + '. Contactez-les si besoin.';
+      if (le === 'BLOQUE') return 'Ce lien est bloqué après trois codes faux. Demandez-en un nouveau à ' + S.emetteur.nom + '.';
+      if (le === 'REVOQUE' || le === null) return 'Ce lien n’est plus valable. Demandez-en un nouveau à ' + S.emetteur.nom + '.';
+      if (le === 'EXPIRE') return 'Ce lien a expiré. Demandez-en un nouveau à ' + S.emetteur.nom + '.';
+      if (d.valableJusquau < AUJ) return 'Ce ' + NOMS[d.type] + ' n’est plus valable depuis le ' + jjmmaa(d.valableJusquau) + '. Demandez-en un nouveau à ' + S.emetteur.nom + '.';
+      return null;
+    }
+    function verifierCode(d, saisie) {
+      var l = d.lien;
+      if (String(saisie || '').trim() === l.code) return { ok: true };
+      l.essais++;
+      if (l.essais >= 3) { l.etat = 'BLOQUE'; return { ok: false, bloque: true, msg: 'Ce lien est bloqué après trois codes faux. Demandez-en un nouveau à ' + S.emetteur.nom + '.' }; }
+      return { ok: false, msg: 'Ce code n’est pas le bon. Il vous reste ' + pl(3 - l.essais, 'essai', 'essais') + '.' };
+    }
+    function accepter(id, nom) {
+      var d = doc(id), n = String(nom || '').trim(), le;
+      if (!d) return refus('Ce document n’existe plus.');
+      if (pubRefus(d)) return refus(pubRefus(d));
+      if (!n) return refus('Écrivez votre nom pour accepter.');
+      le = maintenant();
+      d.etat = 'ACCEPTE'; d.lien.etat = 'UTILISE';
+      d.acceptation = { par: n, le: le, canal: 'SMS', empreinteDoc: empDoc(d), empreinte: empAcc(d, n, le) };
+      S.modif = true;
+      return { ok: true, msg: 'Merci, c’est accepté.' };
+    }
+    function refuser(id, motif) {
+      var d = doc(id);
+      if (!d || pubRefus(d)) return refus(d ? pubRefus(d) : 'Ce document n’existe plus.');
+      d.etat = 'REFUSE'; d.lien.etat = 'UTILISE'; d.refus = { le: maintenant(), motif: String(motif || '').trim() || 'Sans motif donné.' };
+      S.modif = true; return { ok: true, msg: 'C’est noté.' };
+    }
+    /* la conversion : un clic, rien à ressaisir, un numéro de plus à la suite */
+    function facturer(id) {
+      var g = garde(true), d = doc(id), cl, fa;
+      if (g) return g;
+      if (!d) return refus('Ce document n’existe plus.');
+      if (d.facture) return refus('Ce ' + NOMS[d.type] + ' est déjà facturé : ' + fact(d.facture).numero + '.');
+      if (d.etat !== 'ACCEPTE') return refus('On ne facture qu’un ' + NOMS[d.type] + ' que le client a accepté.');
+      cl = client(d.client);
+      fa = { id: 'F' + (++S.seq), numero: prochain('FACTURE'), doc: d.id, client: d.client, lignes: cp(d.lignes), emiseLe: AUJ, echeance: plusJours(AUJ, D0.delai), envoyeeLe: null,
+             mentions: { emetteur: { nom: S.emetteur.nom, nif: S.emetteur.nif, rccm: S.emetteur.rccm, adresse: S.emetteur.adresse, tel: S.emetteur.tel }, client: { nom: cl.nom, adresse: cl.adresse, nif: cl.nif } } };
+      Object.assign(fa, calcul(fa.lignes));
+      S.factures.push(fa); d.etat = 'FACTURE'; d.facture = fa.id; S.modif = true;
+      return { ok: true, msg: 'La facture ' + fa.numero + ' est faite : ' + f(fa.ttc) + ' pour ' + cl.nom + '. Elle ne se modifie plus.', facture: fa };
+    }
+    function envoyerFacture(id) {
+      var g = garde(true), fa = fact(id);
+      if (g) return g;
+      if (!fa) return refus('Cette facture n’existe plus.');
+      fa.envoyeeLe = AUJ; S.modif = true;
+      return { ok: true, msg: 'La facture ' + fa.numero + ' est partie chez ' + client(fa.client).nom + '.' };
+    }
+    /* le cabinet installe l'offre ; le dirigeant la demande */
+    function lireNumero(txt) {
+      var m = /^\s*FAC-(\d{4})-(\d{1,9})\s*$/i.exec(String(txt || ''));
+      if (!m) return null;
+      return { annee: +m[1], n: +m[2] };
+    }
+    function installer(txt) {
+      var r = lireNumero(txt);
+      if (!S.ouverte) return refus('Cette offre n’est pas encore ouverte pour votre cabinet.');
+      if (!admin()) return refus('Seul l’associé installe une offre chez un client.');
+      if (S.installee) return refus('La facturation est déjà installée chez ' + S.emetteur.nom + '.');
+      if (!r || r.annee !== D0.reprise.annee) return refus('Écrivez le dernier numéro tel qu’il est sur sa dernière facture, par exemple FAC-' + D0.reprise.annee + '-000142.');
+      S.reprise = { dernier: r.n, annee: r.annee, par: moi().name, le: AUJ }; S.installee = true; S.installeeLe = AUJ; S.installePar = moi().name; S.bienvenue = true; S.demande = false; S.modif = true;
+      return { ok: true, msg: 'La facturation est installée chez ' + S.emetteur.nom + '. Sa prochaine facture sera ' + prochain('FACTURE') + '. ' + D0.emetteur.dirigeant.split(' ')[0] + ' est prévenu.' };
+    }
+    function demander() {
+      if (S.installee || S.demande) return refus('La demande est déjà partie.');
+      S.demande = true; return { ok: true, msg: 'C’est demandé. Le cabinet vous ouvre la facturation et vous prévient.' };
+    }
+
+    /* ═════ L'écran : le téléphone du dirigeant ═════ */
+    function big(act, txt, ic, extra) { return '<button type="button" class="pme-big" data-vte-act="' + act + '"' + (extra || '') + '>' + (ic || '') + '<span>' + txt + '</span></button>'; }
+    function bt(act, txt, cls, extra) { return '<button type="button" class="pme-btn ' + (cls || '') + '" data-vte-act="' + act + '"' + (extra || '') + '>' + txt + '</button>'; }
+    function badge(d) { var e = etatDe(d); return '<span class="vte-b vte-b-' + e + '" data-vte-etat="' + e + '">' + LIB[e] + '</span>'; }
+    function note(msg, ko) { return msg ? '<p class="pme-' + (ko ? 'bad' : 'ok') + '" role="' + (ko ? 'alert' : 'status') + '" data-vte-msg>' + (ko ? IC.warn : IC.ok) + '<span>' + esc(msg) + '</span></p>' : ''; }
+    function ligneHtml(l) { return '<li class="vte-l" data-vte-ligne><span class="vte-l-t">' + esc(l.lib) + '</span><span class="vte-l-m">' + fr(l.qte) + ' × ' + fr(l.pu) + ' = <b>' + fr(l.qte * l.pu) + '</b></span></li>'; }
+    function totauxHtml(d, tel) {
+      var h = '<dl class="vte-tot" data-vte-tot><div><dt>Total HT</dt><dd data-vte-ht>' + f(d.ht) + '</dd></div>';
+      d.tvaParTaux.forEach(function (p) { h += '<div><dt>TVA ' + p.taux + ' %</dt><dd>' + f(p.mt) + '</dd></div>'; });
+      return h + '<div class="vte-ttc"><dt>À payer</dt><dd data-vte-ttc>' + f(d.ttc) + '</dd></div></dl>';
+    }
+    function f2(n) { return f(n); }
+    function docHtml(d, fa) {
+      var x = fa || d, cl = client(x.client), h = '';
+      h += '<section class="vte-doc" data-vte-doc="' + (fa ? 'facture' : 'devis') + '"><p class="vte-doc-t"><b>' + esc(nomDoc(x)) + '</b>' + (fa ? '' : ' · ' + (d.type === 'PROFORMA' ? 'proforma' : 'devis')) + '</p>';
+      h += '<p class="vte-doc-s">Pour <b>' + esc(cl ? cl.nom : '') + '</b></p><ul class="vte-ls">' + x.lignes.map(ligneHtml).join('') + '</ul>' + totauxHtml(x);
+      if (fa) h += '<p class="vte-doc-s">Émise le ' + jjmmaa(fa.emiseLe) + ' · à payer avant le ' + jjmmaa(fa.echeance) + '</p>';
+      else if (d.valableJusquau) h += '<p class="vte-doc-s">Valable jusqu’au ' + jjmmaa(d.valableJusquau) + '.</p>';
+      return h + '</section>';
+    }
+    function mentionsHtml(fa) {
+      var e = fa.mentions.emetteur, c = fa.mentions.client;
+      return '<details class="pme-det" data-vte-mentions><summary>Mentions de la facture</summary><p class="vte-men"><b>' + esc(e.nom) + '</b><br>NIF ' + esc(e.nif) + ' · RCCM ' + esc(e.rccm) + '<br>' + esc(e.adresse) + ' · ' + esc(e.tel) + '</p><p class="vte-men"><b>Client</b> : ' + esc(c.nom) + (c.adresse ? ', ' + esc(c.adresse) : '') + (c.nif ? ' · NIF ' + esc(c.nif) : ' · NIF non communiqué') + '</p><p class="vte-men">Facture n° ' + esc(fa.numero) + ' · date ' + jjmmaa(fa.emiseLe) + ' · échéance ' + jjmmaa(fa.echeance) + '. TVA calculée par taux sur le total hors taxe. À conserver 10 ans.</p></details>';
+    }
+    function traceHtml(d) {
+      var a = d.acceptation;
+      if (!a) return '';
+      return '<section class="vte-trace" data-vte-trace><p><b>' + IC.ok + ' Accepté par ' + esc(a.par) + '</b></p><p class="vte-doc-s">Le ' + jjmmaa(a.le) + ' à ' + hhmm(a.le) + ', depuis le lien envoyé par SMS (code saisi).</p><p class="vte-emp">Empreinte du ' + NOMS[d.type] + ' : <code data-vte-emp>' + a.empreinteDoc.slice(0, 12) + '…</code><br>Empreinte de l’acceptation : <code>' + a.empreinte.slice(0, 12) + '…</code></p></section>';
+    }
+    function carteAFaire(d) {
+      var e = etatDe(d), cl = client(d.client), h = '<li class="vte-af" data-vte-af="' + d.id + '">';
+      if (e === 'ACCEPTE') h += '<p><b>' + esc(cl.nom) + '</b> a accepté le ' + NOMS[d.type] + ' <b>' + esc(d.numero) + '</b> (' + jjmm(d.acceptation.le) + ') · ' + f(d.ttc) + '</p>' + bt('facturer', 'Transformer en facture', 'pme-btn-fort', ' data-id="' + d.id + '"' + (peutEmettre() ? '' : ' disabled'));
+      else if (e === 'BROUILLON') h += '<p>Brouillon pour <b>' + esc(cl.nom) + '</b> · ' + f(d.ttc) + '</p>' + bt('reprendre', 'Reprendre', 'pme-btn-fort', ' data-id="' + d.id + '"' + (peutEmettre() ? '' : ' disabled'));
+      else h += '<p>' + (e === 'DEPASSE' ? 'Le ' + NOMS[d.type] + ' <b>' + esc(d.numero) + '</b> de <b>' + esc(cl.nom) + '</b> n’est plus valable' : 'Le lien du ' + NOMS[d.type] + ' <b>' + esc(d.numero) + '</b> de <b>' + esc(cl.nom) + '</b> a expiré') + '.</p>' + bt('renvoyer', 'Renvoyer le lien', 'pme-btn-fort', ' data-id="' + d.id + '"' + (peutEmettre() ? '' : ' disabled'));
+      return h + '</li>';
+    }
+    function rangDoc(d) {
+      var cl = client(d.client);
+      return '<li><button type="button" class="vte-row" data-vte-act="ouvrir" data-id="' + d.id + '" data-vte-doc-id="' + d.id + '"><span class="vte-row-t"><b>' + esc(d.numero || (d.type === 'PROFORMA' ? 'Proforma' : 'Devis') + ' sans numéro') + '</b>' + (d.type === 'PROFORMA' ? ' <i class="vte-pro">proforma</i>' : '') + '<small>' + esc(cl ? cl.nom : '') + '</small></span><span class="vte-row-m">' + f(d.ttc) + badge(d) + '</span></button></li>';
+    }
+    function rangFacture(fa) {
+      return '<li><button type="button" class="vte-row" data-vte-act="ouvrir-f" data-id="' + fa.id + '" data-vte-fact-id="' + fa.id + '"><span class="vte-row-t"><b>' + esc(fa.numero) + '</b><small>' + esc(client(fa.client).nom) + '</small></span><span class="vte-row-m">' + f(fa.ttc) + '<span class="vte-b vte-b-FAIT">' + (fa.envoyeeLe ? 'Envoyée' : 'À envoyer') + '</span></span></button></li>';
+    }
+    function vueListe() {
+      var h = '', af = aFaire().concat(S.docs.filter(function (d) { return d.etat === 'BROUILLON'; }), liensPerdus());
+      h += '<h3 class="pme-h">Mes ventes</h3><p class="pme-sub">' + (af.length ? 'Il y a ' + pl(af.length, 'chose', 'choses') + ' à faire.' : 'Tout est à jour.') + '</p>';
+      if (S.bienvenue) h += note('Votre cabinet vient d’ouvrir la facturation chez vous. Faites votre premier devis.', false);
+      if (U.msg) h += note(U.msg, U.ko);
+      h += big('nouveau', 'Faire un devis', IC.doc, peutEmettre() ? '' : ' disabled');
+      h += '<p class="pme-ligne pme-centre-h">' + (peutEmettre() ? '<button type="button" class="pme-lien" data-vte-act="nouveau-pro">Faire une proforma</button>' : '') + '</p>';
+      if (!peutEmettre()) h += '<p class="pme-warn" data-vte-lecture>' + IC.lock + '<span>Vous pouvez lire vos ventes, pas en créer. Demandez ce droit au cabinet.</span></p>';
+      if (af.length) h += '<p class="pme-etape">À faire</p><ul class="vte-liste" data-vte-afaire>' + af.map(carteAFaire).join('') + '</ul>';
+      var ds = S.docs.slice().sort(function (a, b) { return (b.creeLe + b.id) < (a.creeLe + a.id) ? -1 : 1; });
+      h += '<p class="pme-etape">Devis et proformas</p><ul class="vte-liste" data-vte-docs>' + (ds.length ? ds.map(rangDoc).join('') : '<li class="vte-vide">Aucun devis pour le moment.</li>') + '</ul>';
+      var fs = S.factures.slice().reverse();
+      h += '<p class="pme-etape">Factures</p><ul class="vte-liste" data-vte-factures>' + (fs.length ? fs.map(rangFacture).join('') : '<li class="vte-vide">Aucune facture pour le moment.</li>') + '</ul>';
+      return h;
+    }
+    function totalForm() { var ls = lignesDe(U.form.qte, U.form.pu); return calcul(ls); }
+    function vueForm() {
+      var F = U.form, h = '', t = totalForm(), cl = F.client ? client(F.client) : null, n = lignesDe(F.qte, F.pu).length, nom = NOMS[F.type];
+      h += '<p class="pme-ligne"><button type="button" class="pme-lien" data-vte-act="retour">' + IC.back + ' Mes ventes</button></p>';
+      h += '<h3 class="pme-h">' + (F.type === 'PROFORMA' ? 'Une proforma' : 'Un devis') + '</h3>';
+      h += '<div class="vte-seg" role="group" aria-label="Devis ou proforma"><button type="button" aria-pressed="' + (F.type === 'DEVIS') + '" data-vte-act="type" data-t="DEVIS">Devis</button><button type="button" aria-pressed="' + (F.type === 'PROFORMA') + '" data-vte-act="type" data-t="PROFORMA">Proforma</button></div>';
+      h += '<p class="pme-etape">Pour qui ?</p><div class="vte-chips" data-vte-clients>' + S.clients.map(function (c) { return '<button type="button" class="vte-chip" aria-pressed="' + (F.client === c.id) + '" data-vte-act="client" data-id="' + c.id + '">' + esc(c.nom) + '</button>'; }).join('') + '<button type="button" class="vte-chip" aria-pressed="' + (!F.client && F.autre) + '" data-vte-act="autre">Un autre client</button></div>';
+      if (!F.client && F.autre) h += '<label class="pme-champ"><span>Son nom</span><input class="pme-in" data-vte-in="nom" type="text" value="' + esc(F.nom) + '" placeholder="Boutique, restaurant…" autocomplete="off"/></label><label class="pme-champ"><span>Son téléphone (le lien part par SMS)</span><input class="pme-in" data-vte-in="tel" type="tel" value="' + esc(F.tel) + '" placeholder="+228 …" autocomplete="off"/></label>';
+      h += '<p class="pme-etape">Quoi ?</p><ul class="vte-arts" data-vte-articles>' + S.articles.map(function (a) {
+        var q = Math.floor(+F.qte[a.id]) || 0, p = F.pu[a.id] != null && F.pu[a.id] !== '' ? F.pu[a.id] : a.pu;
+        return '<li class="' + (q ? 'on' : '') + '" data-vte-art="' + a.id + '"><div class="vte-art-t"><b>' + esc(a.lib) + '</b><small>' + esc(a.unite) + ' · ' + fr(a.pu) + ' F HT</small></div><div class="vte-step"><button type="button" aria-label="Un de moins : ' + esc(a.lib) + '" data-vte-act="moins" data-id="' + a.id + '"' + (q ? '' : ' disabled') + '>' + IC.moins + '</button><b data-vte-q>' + q + '</b><button type="button" aria-label="Un de plus : ' + esc(a.lib) + '" data-vte-act="plus" data-id="' + a.id + '">' + IC.plus + '</button></div>' +
+          (q ? '<label class="vte-pu"><span>Prix HT</span><input class="pme-in" data-vte-in="pu" data-id="' + a.id + '" type="number" inputmode="numeric" min="0" value="' + esc(p) + '"/></label>' : '') + '</li>';
+      }).join('') + '</ul>';
+      h += '<div class="vte-bas" data-vte-bas>' + (n ? '<p class="vte-bas-t" data-vte-total>' + f(t.ttc) + '<small> à payer · ' + f(t.ht) + ' HT + ' + f(t.tva) + ' de TVA</small></p>' : '<p class="vte-bas-t vte-bas-v" data-vte-total>Choisissez des articles</p>') + '</div>';
+      h += '<p class="pme-sub vte-val">Valable ' + D0.validite + ' jours (jusqu’au ' + jjmmaa(plusJours(AUJ, D0.validite)) + '). Le numéro se donne à l’envoi.</p>';
+      if (F.err) h += note(F.err, true);
+      var pret = (F.client || (F.autre && F.nom.trim())) && n > 0;
+      h += big('envoyer', 'Envoyer' + (cl ? ' à ' + esc(cl.contact || cl.nom) : ' au client'), '', pret ? '' : ' disabled data-vte-envoi');
+      h += '<p class="pme-ligne pme-centre-h"><button type="button" class="pme-lien" data-vte-act="brouillon">Garder en brouillon</button></p>';
+      return h;
+    }
+    function vueDoc() {
+      var d = doc(U.sel), h = '', e, cl;
+      if (!d) { U.vue = 'liste'; return vueListe(); }
+      e = etatDe(d); cl = client(d.client);
+      h += '<p class="pme-ligne"><button type="button" class="pme-lien" data-vte-act="retour">' + IC.back + ' Mes ventes</button></p>';
+      h += '<p class="pme-ligne"><span class="pme-h" style="font-size:1.1rem">' + esc(nomDoc(d)) + '</span>' + badge(d) + '</p>';
+      if (U.msg) h += note(U.msg, U.ko);
+      h += docHtml(d);
+      if (e === 'ATTENTE') h += '<p class="pme-sub" data-vte-sit>' + esc(cl.contact || cl.nom) + ' n’a pas encore répondu (envoyé le ' + jjmm(d.envoyeLe) + '). Le lien marche jusqu’au ' + jjmm(plusJours(d.lien.envoyeLe, D0.lienJours)) + '.</p>';
+      if (e === 'LIEN_PERDU') h += '<p class="pme-warn" data-vte-sit>' + IC.warn + '<span>Le lien a ' + (lienEtat(d) === 'EXPIRE' ? 'expiré' : 'cessé de marcher') + '. Renvoyez-en un : le numéro ne change pas.</span></p>';
+      if (e === 'DEPASSE') h += '<p class="pme-warn" data-vte-sit>' + IC.warn + '<span>Ce ' + NOMS[d.type] + ' n’est plus valable depuis le ' + jjmm(d.valableJusquau) + '. Renvoyez-le : il vaut de nouveau ' + D0.validite + ' jours.</span></p>';
+      if (d.type === 'PROFORMA' && e !== 'FACTURE') h += '<p class="pme-sub vte-val">Une proforma n’est pas une facture : elle ne demande aucun paiement.</p>';
+      if (d.acceptation) h += traceHtml(d);
+      if (e === 'REFUSE') h += '<p class="pme-warn" data-vte-sit>' + IC.warn + '<span>' + esc(cl.nom) + ' a refusé le ' + jjmm(d.refus.le) + ' : « ' + esc(d.refus.motif) + ' »</span></p>';
+      if (e === 'ANNULE') h += '<p class="pme-sub" data-vte-sit>Annulé. Le numéro ' + esc(d.numero) + ' reste pris : il ne sera jamais repris.</p>';
+      if (e === 'ACCEPTE') h += big('facturer', 'Transformer en facture', '', (peutEmettre() ? '' : ' disabled') + ' data-id="' + d.id + '"');
+      if (e === 'FACTURE') h += '<p class="pme-ok" data-vte-sit>' + IC.ok + '<span>Facturé : ' + esc(fact(d.facture).numero) + '.</span></p>' + bt('ouvrir-f', 'Voir la facture', 'pme-btn-fort', ' data-id="' + d.facture + '"');
+      if (e === 'BROUILLON') h += big('reprendre', 'Reprendre', '', ' data-id="' + d.id + '"' + (peutEmettre() ? '' : ' disabled')) + '<p class="pme-ligne pme-centre-h">' + bt('envoyer-brouillon', 'Envoyer tel quel', '', ' data-id="' + d.id + '"' + (peutEmettre() ? '' : ' disabled')) + '<button type="button" class="pme-lien" data-vte-act="supprimer" data-id="' + d.id + '">Supprimer</button></p>';
+      if (e === 'LIEN_PERDU' || e === 'DEPASSE') h += big('renvoyer', 'Renvoyer le lien', '', ' data-id="' + d.id + '"' + (peutEmettre() ? '' : ' disabled'));
+      if (['ATTENTE', 'LIEN_PERDU', 'DEPASSE'].indexOf(e) >= 0) h += '<p class="pme-ligne pme-centre-h">' + bt('voir-client', IC.eye + ' Voir ce que voit ' + esc(cl.contact || cl.nom), '', ' data-id="' + d.id + '"') + '<button type="button" class="pme-lien" data-vte-act="annuler" data-id="' + d.id + '"' + (peutEmettre() ? '' : ' disabled') + '>Annuler</button></p>';
+      return h;
+    }
+    function vueFacture() {
+      var fa = fact(U.sel), h = '', d, cl;
+      if (!fa) { U.vue = 'liste'; return vueListe(); }
+      d = fa.doc ? doc(fa.doc) : null; cl = client(fa.client);
+      h += '<p class="pme-ligne"><button type="button" class="pme-lien" data-vte-act="' + (U.depuis ? 'retour-doc' : 'retour') + '">' + IC.back + ' ' + (U.depuis ? 'Le ' + NOMS[d.type] : 'Mes ventes') + '</button></p>';
+      h += '<p class="pme-ligne"><span class="pme-h" style="font-size:1.1rem">' + esc(fa.numero) + '</span><span class="vte-b vte-b-FAIT">' + (fa.envoyeeLe ? 'Envoyée' : 'À envoyer') + '</span></p>';
+      if (U.msg) h += note(U.msg, U.ko);
+      h += docHtml(null, fa) + mentionsHtml(fa);
+      h += '<p class="pme-sub vte-val" data-vte-fixe>' + IC.lock + ' Une facture émise ne se modifie plus. Une erreur se corrige par un avoir, avec votre cabinet.' + (d ? ' Faite à partir du ' + NOMS[d.type] + ' ' + esc(d.numero) + ', accepté par ' + esc(d.acceptation.par) + '.' : '') + '</p>';
+      if (!fa.envoyeeLe) h += big('envoyer-f', 'Envoyer à ' + esc(cl.contact || cl.nom), '', ' data-id="' + fa.id + '"' + (peutEmettre() ? '' : ' disabled'));
+      else h += '<p class="pme-sub">Envoyée le ' + jjmm(fa.envoyeeLe) + '.</p>';
+      return h;
+    }
+    function vueFermee() {
+      if (!S.ouverte) return '<div class="pme-centre">' + IC.cart + '<h3 class="pme-h">Bientôt</h3><p class="pme-sub">La facturation de vos clients n’est pas encore ouverte. Vous serez prévenu dès qu’elle le sera.</p></div>';
+      return '<div class="pme-centre">' + IC.cart + '<h3 class="pme-h">Facturez vos clients d’ici</h3><p class="pme-sub">Un devis, une proforma, puis la facture : en quelques secondes, depuis ce téléphone. Votre cabinet l’ouvre pour vous.</p></div>' +
+        (S.demande ? '<p class="pme-ok" data-vte-demande>' + IC.ok + '<span>C’est demandé. Votre cabinet vous l’ouvre et vous prévient.</span></p>' : big('demander', 'Demander à mon cabinet', '', '')) + (U.msg ? note(U.msg, U.ko) : '');
+    }
+    function htmlTel() {
+      var h;
+      if (!ouvertOk()) h = vueFermee();
+      else if (U.vue === 'nouveau' && U.form) h = vueForm();
+      else if (U.vue === 'doc') h = vueDoc();
+      else if (U.vue === 'facture') h = vueFacture();
+      else h = vueListe();
+      return '<div class="vte-tel" data-vte-root data-vte-tel data-vte-vue="' + (ouvertOk() ? U.vue : 'ferme') + '">' + h + '</div>';
+    }
+
+    /* ═════ La page du client de la PME : sans compte, rien d'autre que le devis ═════ */
+    var OV = document.createElement('div'); OV.className = 'vte-ov'; OV.hidden = true; OV.setAttribute('data-vte-ov', ''); document.body.appendChild(OV);
+    function rendOv() {
+      if (!U.ov) { OV.hidden = true; OV.innerHTML = ''; return; }
+      var d = doc(U.ov), P = U.pub, cl, r, corps, sms = '', e = S.emetteur, nom = NOMS[d.type];
+      cl = client(d.client);
+      r = pubRefus(d);
+      if (P.etape === 'fait') corps = '<h2>Merci, c’est ' + (P.refus ? 'noté' : 'accepté') + '.</h2><div class="msg ok">' + (P.refus ? esc(e.nom) + ' a bien reçu votre réponse.' : 'Accepté par ' + esc(d.acceptation.par) + ' le ' + jjmmaa(d.acceptation.le) + ' à ' + hhmm(d.acceptation.le) + '. ' + esc(e.nom) + ' en a été informé. Vous pouvez fermer cette page.') + '</div>';
+      else if (r) corps = '<h2>' + (d.type === 'PROFORMA' ? 'Proforma' : 'Devis') + ' de ' + esc(e.nom) + '</h2><div class="msg" data-vte-pub-refus>' + esc(r) + '</div>';
+      else if (P.etape === 'code') corps = '<h2>' + (d.type === 'PROFORMA' ? 'Proforma' : 'Devis') + ' de ' + esc(e.nom) + '</h2><p>Pour vérifier que c’est bien vous, saisissez le code à 6 chiffres reçu par SMS au <b>' + esc(cl.tel) + '</b>.</p><input class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" data-vte-pub-code placeholder="••••••" aria-label="Code reçu par SMS">' + (P.msg ? '<div class="msg">' + esc(P.msg) + '</div>' : '') + '<button class="btn btn-primary" type="button" data-vte-act="p-code">Continuer</button>';
+      else {
+        corps = '<h2>' + (d.type === 'PROFORMA' ? 'Proforma à accepter' : 'Devis à accepter') + '</h2><div class="vte-pdoc" data-vte-pdoc><p class="vte-pe"><b>' + esc(e.nom) + '</b><br>NIF ' + esc(e.nif) + ' · RCCM ' + esc(e.rccm) + '<br>' + esc(e.adresse) + '</p><p><b>' + esc(nomDoc(d)) + '</b> du ' + jjmmaa(d.envoyeLe) + ' · pour <b>' + esc(cl.nom) + '</b></p><ul class="vte-ls">' + d.lignes.map(ligneHtml).join('') + '</ul>' + totauxHtml(d) + '<p class="vte-pe">Valable jusqu’au ' + jjmmaa(d.valableJusquau) + '.' + (d.type === 'PROFORMA' ? ' Une proforma n’est pas une facture : rien à payer maintenant.' : '') + '</p></div>' +
+          '<label class="vte-pnom">Votre nom<input type="text" data-vte-pub-nom value="' + esc(P.nom != null ? P.nom : cl.contact.replace(/^(M\.|Mme)\s+/, '')) + '" autocomplete="name"></label>' + (P.msg ? '<div class="msg">' + esc(P.msg) + '</div>' : '') +
+          '<button class="btn btn-primary" type="button" data-vte-act="p-accepter">J’accepte ce ' + nom + '</button>' +
+          (P.refus ? '<label class="vte-pnom">Pourquoi ? (facultatif)<input type="text" data-vte-pub-motif value="" placeholder="Trop cher, plus besoin…"></label><button class="btn btn-ghost" type="button" data-vte-act="p-refuser">Envoyer mon refus</button>' : '<button class="vte-plien" type="button" data-vte-act="p-refus-ouvrir">Ce ' + nom + ' ne me convient pas</button>') +
+          '<p class="vte-pe">Aucun compte à créer. Votre acceptation est gardée avec votre nom, la date, l’heure et l’empreinte du ' + nom + '.</p>';
+      }
+      if (!r && P.etape !== 'fait') sms = '<div class="vte-sms"><small>Simulation du SMS reçu au ' + esc(cl.tel) + '</small>' + esc(e.nom) + ' : votre code pour accepter le ' + nom + ' ' + esc(d.numero) + ' est <b>' + esc(d.lien.code) + '</b>. Ne le donnez à personne.</div>';
+      OV.innerHTML = '<div class="vte-pub" role="dialog" aria-modal="true" aria-label="Page du client"><div class="ruban"><span>Page du client de la PME : sans compte, rien d’autre que le ' + nom + '</span><button class="btn btn-ghost btn-sm" type="button" data-vte-act="p-fermer">Quitter la démonstration</button></div><div class="corps">' + corps + sms + '</div></div>';
+      OV.hidden = false;
+    }
+
+    /* ═════ Le cabinet : l'offre « facturation » chez Ets Kossi (onglet « Avec le client ») ═════ */
+    function bandeauCabinet() {
+      var C, h = '', nA, nAt, nF;
+      if (!S || !U) return '';
+      C = U.cab; nA = aFaire().length; nAt = enAttente().length; nF = S.factures.length;
+      h += '<section class="avc-card vte-cab" data-vte-cab data-vte-cab-etat="' + (!S.ouverte ? 'ferme' : (S.installee ? 'installee' : 'non')) + '"><div class="avc-card-h"><div><h4>Facturation de l’entreprise</h4>';
+      if (!S.ouverte) h += '<p class="avc-sub">Cette offre n’est pas encore ouverte pour votre cabinet : quand elle le sera, vous pourrez la mettre chez ' + esc(S.emetteur.nom) + ' en un geste.</p></div><span class="avc-pill mute">Bientôt</span></div><div class="avc-acts"><button type="button" class="btn btn-ghost btn-sm" data-vte-cab-act="ouverture">Demander l’ouverture</button></div></section>';
+      else if (!S.installee) {
+        h += '<p class="avc-sub">' + esc(D0.emetteur.dirigeant.split(' ')[0]) + ' pourrait faire ses devis, ses proformas et ses factures depuis son téléphone. Pas encore installé chez ' + esc(S.emetteur.nom) + '.</p></div><span class="avc-pill mute">Pas installée</span></div>';
+        if (S.demande) h += '<p class="avc-msg-ok" data-vte-demande-cab>' + IC.ok + ' ' + esc(D0.emetteur.dirigeant.split(' ')[0]) + ' l’a demandée.</p>';
+        if (admin()) {
+          h += '<label class="avc-champ">Dernier numéro de facture déjà utilisé<input type="text" data-vte-cab-in="dernier" value="' + esc(C.dernier) + '" autocomplete="off"></label><p class="avc-sub" data-vte-cab-suite>' + suiteCab(C.dernier) + '</p>';
+          if (C.msg) h += '<p class="avc-msg-' + (C.ko ? 'bad' : 'ok') + '" data-vte-cab-msg>' + (C.ko ? IC.warn : IC.ok) + ' ' + esc(C.msg) + '</p>';
+          h += '<div class="avc-acts"><button type="button" class="btn btn-primary" data-vte-cab-act="installer">Installer chez ' + esc(S.emetteur.nom) + '</button></div>';
+        } else h += '<p class="avc-sub" data-vte-cab-seul>Seul l’associé installe une offre chez un client. Dites-le-lui.</p><div class="avc-acts"><button type="button" class="btn btn-primary" disabled>Installer chez ' + esc(S.emetteur.nom) + '</button></div>';
+        h += '</section>';
+      } else {
+        h += '<p class="avc-sub">Installée le ' + jjmmaa(S.installeeLe) + ' par ' + esc(S.installePar) + ' · les factures continuent après ' + esc(numero('FACTURE', S.reprise.dernier)) + ' · prochaine : <b data-vte-cab-prochain>' + esc(prochain('FACTURE')) + '</b></p></div><span class="avc-pill info">Installée</span></div>';
+        h += '<p class="avc-sub" data-vte-cab-chiffres>' + (nAt ? pl(nAt, 'devis attend', 'devis attendent') + ' une réponse' : 'Aucun devis en attente') + ' · ' + (nA ? pl(nA, 'accepté à transformer', 'acceptés à transformer') : 'rien à transformer') + ' · ' + pl(nF, 'facture émise', 'factures émises') + '.</p>';
+        if (C.msg) h += '<p class="avc-msg-' + (C.ko ? 'bad' : 'ok') + '" data-vte-cab-msg>' + (C.ko ? IC.warn : IC.ok) + ' ' + esc(C.msg) + '</p>';
+        h += '<div class="avc-acts"><button type="button" class="btn btn-ghost btn-sm" data-vte-cab-act="voir">' + IC.eye + ' Voir ses ventes sur son téléphone</button></div></section>';
+      }
+      return h;
+    }
+    function suiteCab(txt) { var r = lireNumero(txt); return r && r.annee === D0.reprise.annee ? 'La prochaine facture de l’entreprise sera <b>' + esc(numero('FACTURE', r.n + 1)) + '</b> : aucun trou.' : 'Écrivez le numéro de sa dernière facture (FAC-' + D0.reprise.annee + '-…).'; }
+
+    /* ═════ Les gestes ═════ */
+    function nouvForm(typ, d) {
+      var F = { type: typ || 'DEVIS', client: null, autre: false, nom: '', tel: '', qte: {}, pu: {}, err: '', reprise: null };
+      if (d) { F.type = d.type; F.client = d.client; F.reprise = d.id; d.lignes.forEach(function (l) { F.qte[l.art] = l.qte; F.pu[l.art] = l.pu; }); }
+      return F;
+    }
+    function dire(r) { U.msg = r.msg || null; U.ko = !r.ok; }
+    function ouvrirPage(id) { U.ov = id; U.pub = { etape: 'code', msg: '', nom: null, refus: false }; rendOv(); }
+    var LEGER = { moins: 1, plus: 1, type: 1, client: 1, autre: 1 };
+    function agir(a, id, el) {
+      var r, F = U.form, q;
+      switch (a) {
+        case 'demander': r = demander(); dire(r); break;
+        case 'nouveau': U.form = nouvForm('DEVIS'); U.vue = 'nouveau'; U.msg = null; break;
+        case 'nouveau-pro': U.form = nouvForm('PROFORMA'); U.vue = 'nouveau'; U.msg = null; break;
+        case 'reprendre': U.form = nouvForm('DEVIS', doc(id)); U.vue = 'nouveau'; U.msg = null; break;
+        case 'retour': U.vue = 'liste'; U.sel = null; U.form = null; U.depuis = false; break;
+        case 'retour-doc': U.vue = 'doc'; U.sel = fact(U.sel).doc; U.depuis = false; U.msg = null; break;
+        case 'type': F.type = el.dataset.t; break;
+        case 'client': F.client = F.client === id ? null : id; F.autre = false; F.err = ''; break;
+        case 'autre': F.client = null; F.autre = true; break;
+        case 'plus': F.qte[id] = (Math.floor(+F.qte[id]) || 0) + 1; break;
+        case 'moins': q = (Math.floor(+F.qte[id]) || 0) - 1; if (q <= 0) { delete F.qte[id]; delete F.pu[id]; } else F.qte[id] = q; break;
+        case 'envoyer': case 'brouillon':
+          r = creer({ type: F.type, client: F.client, nom: F.nom, tel: F.tel, qte: F.qte, pu: F.pu, reprise: F.reprise }, a === 'envoyer');
+          if (!r.ok) { F.err = r.msg; break; }
+          U.form = null; U.vue = 'doc'; U.sel = r.doc.id; dire(r); break;
+        case 'ouvrir': U.vue = 'doc'; U.sel = id; U.msg = null; U.depuis = false; break;
+        case 'ouvrir-f': U.depuis = U.vue === 'doc'; U.vue = 'facture'; U.sel = id; U.msg = null; break;
+        case 'envoyer-brouillon': r = envoyerBrouillon(id); dire(r); break;
+        case 'supprimer': r = supprimerBrouillon(id); dire(r); U.vue = 'liste'; U.sel = null; break;
+        case 'renvoyer': r = renvoyerLien(id); dire(r); break;
+        case 'annuler': r = annuler(id); dire(r); break;
+        case 'facturer': r = facturer(id); dire(r); if (r.ok) { U.depuis = false; U.vue = 'facture'; U.sel = r.facture.id; U.depuis = true; } break;
+        case 'envoyer-f': r = envoyerFacture(id); dire(r); break;
+        case 'voir-client': ouvrirPage(id); return 'ov';
+        default: return false;
+      }
+      if (a !== 'demander') S.bienvenue = false;
+      return LEGER[a] ? 'leger' : 'plein';
+    }
+    function majTel() { var t = document.querySelector('[data-vte-tel]'); if (t) { var tmp = document.createElement('div'); tmp.innerHTML = htmlTel(); t.replaceWith(tmp.firstChild); } }
+    function majTout() { if (B7.redessiner) B7.redessiner(); }
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-vte-act]'), r;
+      if (!b || b.disabled) return;
+      var a = b.dataset.vteAct;
+      if (a.indexOf('p-') === 0) { agirPublic(a, b); return; }
+      if (!b.closest('[data-vte-tel]')) return;
+      r = agir(a, b.dataset.id, b);
+      if (r === 'leger') majTel(); else if (r === 'plein') majTout();
+    });
+    function agirPublic(a, b) {
+      var P = U.pub, d = U.ov ? doc(U.ov) : null, r, v, el;
+      if (a === 'p-fermer') { U.ov = null; U.pub = null; U.msg = null; rendOv(); majTout(); return; }
+      if (!d) return;
+      if (a === 'p-code') {
+        el = OV.querySelector('[data-vte-pub-code]'); v = el ? el.value : ''; r = verifierCode(d, v);
+        if (r.ok) { P.etape = 'doc'; P.msg = ''; } else P.msg = r.msg;
+      } else if (a === 'p-accepter') {
+        el = OV.querySelector('[data-vte-pub-nom]'); P.nom = el ? el.value : P.nom; r = accepter(d.id, P.nom);
+        if (r.ok) { P.etape = 'fait'; P.refus = false; P.msg = ''; } else P.msg = r.msg;
+      } else if (a === 'p-refus-ouvrir') { el = OV.querySelector('[data-vte-pub-nom]'); if (el) P.nom = el.value; P.refus = true; }
+      else if (a === 'p-refuser') { el = OV.querySelector('[data-vte-pub-motif]'); r = refuser(d.id, el ? el.value : ''); if (r.ok) { P.etape = 'fait'; P.refus = true; } else P.msg = r.msg; }
+      rendOv();
+      if (a === 'p-accepter' || a === 'p-refuser') majTout();
+    }
+    document.addEventListener('input', function (ev) {
+      var t = ev.target, F = U.form, el, tt, n, pret;
+      if (!t.matches) return;
+      if (t.matches('[data-vte-tel] [data-vte-in]')) {
+        if (!F) return;
+        if (t.dataset.vteIn === 'nom') F.nom = t.value; else if (t.dataset.vteIn === 'tel') F.tel = t.value; else if (t.dataset.vteIn === 'pu') F.pu[t.dataset.id] = t.value;
+        tt = totalForm(); n = lignesDe(F.qte, F.pu).length;
+        el = document.querySelector('[data-vte-total]'); if (el && n) el.innerHTML = f(tt.ttc) + '<small> à payer · ' + f(tt.ht) + ' HT + ' + f(tt.tva) + ' de TVA</small>';
+        pret = (F.client || (F.autre && F.nom.trim())) && n > 0; el = document.querySelector('[data-vte-tel] .pme-big[data-vte-act="envoyer"]'); if (el) el.disabled = !pret;
+      } else if (t.matches('[data-vte-cab-in]')) {
+        U.cab.dernier = t.value; U.cab.msg = null; el = document.querySelector('[data-vte-cab-suite]'); if (el) el.innerHTML = suiteCab(t.value);
+      }
+    });
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-vte-cab-act]'), r, a;
+      if (!b) return;
+      a = b.dataset.vteCabAct;
+      if (a === 'installer') { r = installer(U.cab.dernier); U.cab.msg = r.msg; U.cab.ko = !r.ok; if (r.ok) U.msg = null; if (r.ok && typeof notify === 'function') notify('success', 'Facturation installée', r.msg); majTout(); }
+      else if (a === 'ouverture') { if (typeof notify === 'function') notify('success', 'Demande envoyée', 'Money Vibes ouvre l’offre pour votre cabinet et vous prévient.'); }
+      else if (a === 'voir') ouvrirTel();
+    });
+    function ouvrirTel() {
+      var tab = document.querySelector('[data-dc-tab="client"]'), u, b;
+      B8.etat().onglet = 'ventes';
+      if (tab) tab.click();
+      u = B7.vue();
+      if (B7.etat().ouvert && u && !u.slot) { b = document.querySelector('[data-avc-root] [data-avc-act="slot"]'); if (b) b.click(); } else majTout();
+    }
+    function remettre() { S = neuf(); U = uNeuf(); rendOv(); }
+    remettre();
+    var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(majTout, 0); });
+
+    /* ═════ Contrôles exposés : window.__lot8e176.verifier() rend [] si tout tient ═════ */
+    function verifier() {
+      var bad = [], T = S, i;
+      function ok(c, m) { if (!c) bad.push(m); }
+      function eq(a, b, m) { if (a !== b) bad.push(m + ' (' + a + ' ≠ ' + b + ')'); }
+      ok(sha('abc') === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad', 'SHA-256 : vecteur « abc »');
+      /* 1 · les totaux sont des sommes, la TVA suit la règle par taux */
+      T.docs.concat(T.factures).forEach(function (x) {
+        var c = calcul(cp(x.lignes)), nom = nomDoc(x);
+        eq(x.ht, c.ht, nom + ' : HT = somme des lignes'); eq(x.tva, c.tva, nom + ' : TVA par taux'); eq(x.ttc, c.ttc, nom + ' : TTC = HT + TVA');
+        eq(JSON.stringify(x.tvaParTaux), JSON.stringify(c.tvaParTaux), nom + ' : TVA par taux (détail)');
+        x.lignes.forEach(function (l) { eq(l.ht, l.qte * l.pu, nom + ' : ligne ' + l.art); ok(l.qte > 0 && l.pu >= 0, nom + ' : quantité ou prix faux'); });
+      });
+      /* 2 · numéros consécutifs, aucun trou, aucun doublon, jamais sur un brouillon */
+      ['DEVIS', 'PROFORMA'].forEach(function (typ) {
+        var ns = T.docs.filter(function (d) { return d.type === typ && d.numero; }).map(function (d) { return +d.numero.slice(-6); }).sort(function (a, b) { return a - b; });
+        ns.forEach(function (n, k) { eq(n, k + 1, 'série ' + typ + ' : le numéro ' + (k + 1) + ' manque ou est en double'); });
+        T.docs.filter(function (d) { return d.type === typ && d.numero; }).forEach(function (d) { ok(d.numero.indexOf(D0.prefixes[typ] + D0.reprise.annee + '-') === 0, d.numero + ' : forme du numéro'); });
+      });
+      var nf = T.factures.map(function (x) { return +x.numero.slice(-6); });
+      nf.forEach(function (n, k) { eq(n, T.reprise.dernier + k + 1, 'série des factures : trou ou doublon à la ' + (k + 1) + 'e'); });
+      for (i = 1; i < T.factures.length; i++) ok(T.factures[i - 1].emiseLe <= T.factures[i].emiseLe, 'les factures ne suivent pas l’ordre des dates');
+      T.docs.forEach(function (d) { ok(d.etat === 'BROUILLON' ? d.numero === null : !!d.numero, nomDoc(d) + ' : un brouillon n’a pas de numéro, un envoyé en a un'); });
+      /* 3 · la facture est le devis accepté, sans écart ; un devis ne se facture qu'une fois */
+      var vus = {};
+      T.factures.forEach(function (fa) {
+        ok(/^FAC-\d{4}-\d{6}$/.test(fa.numero), fa.numero + ' : forme');
+        if (!fa.doc) return;
+        var d = doc(fa.doc); ok(!!d, fa.numero + ' : son devis n’existe plus'); if (!d) return;
+        ok(!vus[fa.doc], fa.numero + ' : ' + d.numero + ' est facturé deux fois'); vus[fa.doc] = 1;
+        eq(d.etat, 'FACTURE', d.numero + ' : état'); eq(d.facture, fa.id, d.numero + ' : renvoi vers sa facture'); eq(fa.client, d.client, fa.numero + ' : client');
+        eq(JSON.stringify(fa.lignes.map(function (l) { return [l.art, l.qte, l.pu, l.tva]; })), JSON.stringify(d.lignes.map(function (l) { return [l.art, l.qte, l.pu, l.tva]; })), fa.numero + ' : lignes ≠ ' + d.numero);
+        eq(fa.ht + '/' + fa.tva + '/' + fa.ttc, d.ht + '/' + d.tva + '/' + d.ttc, fa.numero + ' : totaux ≠ ' + d.numero);
+        ok(!!d.acceptation, d.numero + ' : facturé sans acceptation');
+      });
+      T.docs.forEach(function (d) { if (d.etat === 'FACTURE') ok(!!d.facture && !!fact(d.facture), d.numero + ' : « facturé » sans facture'); });
+      /* 4 · l'acceptation est tracée : qui, quand, canal, deux empreintes */
+      T.docs.forEach(function (d) {
+        var a = d.acceptation, n = nomDoc(d);
+        if (d.etat === 'ACCEPTE' || d.etat === 'FACTURE') {
+          ok(!!a && !!a.par && !!a.le && a.canal === 'SMS', n + ' : acceptation sans nom, date ou canal');
+          if (a) { eq(a.empreinteDoc, empDoc(d), n + ' : empreinte du document'); eq(a.empreinte, empAcc(d, a.par, a.le), n + ' : empreinte de l’acceptation'); }
+          ok(d.lien && d.lien.etat === 'UTILISE', n + ' : le lien d’une acceptation doit être fermé (usage unique)');
+        } else ok(!a, n + ' : une acceptation sur un ' + d.etat);
+        if (d.etat === 'REFUSE') ok(!!d.refus && !!d.refus.le, n + ' : refus sans date');
+        if (d.lien && d.lien.etat === 'UTILISE') ok(['ACCEPTE', 'FACTURE', 'REFUSE'].indexOf(d.etat) >= 0, n + ' : lien utilisé sans réponse');
+        if (d.etat === 'ENVOYE') ok(!!d.lien && /^\d{6}$/.test(d.lien.code) && !!d.valableJusquau, n + ' : envoyé sans lien ou sans validité');
+      });
+      /* mentions légales : figées à l'émission, celles de l'émetteur */
+      T.factures.forEach(function (fa) {
+        var e = fa.mentions && fa.mentions.emetteur;
+        ok(!!e && e.nif === D0.emetteur.nif && e.rccm === D0.emetteur.rccm && !!e.adresse && !!e.nom, fa.numero + ' : mentions légales de l’émetteur');
+        ok(!!fa.mentions.client && !!fa.mentions.client.nom, fa.numero + ' : mentions du client');
+        eq(fa.echeance, plusJours(fa.emiseLe, D0.delai), fa.numero + ' : échéance');
+      });
+      /* générateur : tant que rien n'a bougé, les chiffres sont ceux qu'il a calculés */
+      var A = D0.attendus;
+      if (!T.modif && T.installee) {
+        eq(enAttente().map(function (d) { return d.id; }).sort().join(), A.enAttente.join(), 'générateur : devis en attente');
+        eq(aFaire().map(function (d) { return d.id; }).sort().join(), A.aTransformer.join(), 'générateur : devis à transformer');
+        eq(liensPerdus().map(function (d) { return d.id; }).sort().join(), A.lienExpire.join(), 'générateur : liens expirés');
+        eq(T.factures.length, A.factures, 'générateur : factures'); eq(T.factures.reduce(function (s, x) { return s + x.ttc; }, 0), A.facturesTtc, 'générateur : total facturé');
+        ['FACTURE', 'DEVIS', 'PROFORMA'].forEach(function (k) { eq(prochain(k), A.prochaines[k], 'générateur : prochain ' + k); });
+      }
+      /* rejeu de la conversion et de l'acceptation sur une copie : rien ne se perd, rien ne se double */
+      (function () {
+        var sS = S, sU = U, d, r, r2, fa, n0, tot0;
+        S = cp(sS); U = cp(sU); S.ouverte = true; S.installee = true; S.droit = 'tout';
+        d = S.docs.filter(function (x) { return x.etat === 'ENVOYE' && lienEtat(x) === 'ACTIF'; })[0];
+        if (d) {
+          n0 = S.factures.length; tot0 = d.ttc;
+          r = accepter(d.id, ''); ok(!r.ok, 'accepter sans nom doit être refusé');
+          r = facturer(d.id); ok(!r.ok, 'facturer un devis non accepté doit être refusé');
+          r = accepter(d.id, 'Essai Nom'); ok(r.ok && d.etat === 'ACCEPTE' && !!d.acceptation, 'accepter');
+          r = accepter(d.id, 'Essai Nom'); ok(!r.ok, 'un lien ne sert qu’une fois');
+          r = facturer(d.id); ok(r.ok, 'facturer un devis accepté'); fa = r.facture;
+          if (fa) { eq(fa.ttc, tot0, 'la facture reprend le total du devis'); eq(fa.numero, numero('FACTURE', S.reprise.dernier + n0 + 1), 'la facture prend le numéro suivant'); }
+          r2 = facturer(d.id); ok(!r2.ok, 'un devis ne se facture pas deux fois'); eq(S.factures.length, n0 + 1, 'une seule facture de plus');
+        }
+        var br = S.docs.filter(function (x) { return x.etat === 'BROUILLON'; })[0];
+        if (br) { var dn = dernier(br.type); r = envoyerBrouillon(br.id); ok(r.ok && br.numero === numero(br.type, dn + 1), 'l’envoi donne le numéro suivant'); }
+        var an = S.docs.filter(function (x) { return etatDe(x) === 'ATTENTE'; })[0];
+        if (an) { var num = an.numero, dn2 = dernier(an.type); r = annuler(an.id); ok(r.ok && an.numero === num, 'annuler garde le numéro'); r = creer({ type: an.type, client: 'c1', qte: { A01: 1 } }, true); ok(r.ok && r.doc.numero === numero(an.type, dn2 + 1), 'le numéro annulé n’est jamais repris'); }
+        S.droit = 'lecture'; r = creer({ client: 'c1', qte: { A01: 1 } }, true); ok(!r.ok, 'sans le droit, rien ne se crée');
+        S.droit = 'tout'; S.installee = false; r = creer({ client: 'c1', qte: { A01: 1 } }, true); ok(!r.ok, 'offre non installée, rien ne se crée');
+        S = sS; U = sU;
+      })();
+      /* écran : le téléphone et le bandeau disent la même chose que l'état */
+      var tel = document.querySelector('[data-vte-tel]');
+      if (tel) {
+        if (!ouvertOk()) { ok(!tel.querySelector('[data-vte-act="nouveau"]'), 'offre fermée ou non installée : « Faire un devis » est proposé'); }
+        else if (U.vue === 'liste') {
+          eq(tel.querySelectorAll('[data-vte-docs] .vte-row').length, S.docs.length, 'lignes de devis à l’écran'); eq(tel.querySelectorAll('[data-vte-factures] .vte-row').length, S.factures.length, 'lignes de facture à l’écran');
+          eq(tel.querySelectorAll('[data-vte-afaire] .vte-af').length, aFaire().length + S.docs.filter(function (d) { return d.etat === 'BROUILLON'; }).length + liensPerdus().length, 'cartes « à faire »');
+          if (!peutEmettre()) { var bn = tel.querySelector('[data-vte-act="nouveau"]'); ok(!bn || bn.disabled, 'sans le droit, « Faire un devis » est actif'); ok(!!tel.querySelector('[data-vte-lecture]'), 'sans le droit, l’écran ne le dit pas'); }
+        } else if (U.vue === 'nouveau' && U.form) {
+          var tt = totalForm(), el = tel.querySelector('[data-vte-total]'); if (tt.ttc && el) ok(el.textContent.indexOf(f(tt.ttc)) === 0, 'le total à l’écran n’est pas la somme');
+        } else if (U.vue === 'doc' && doc(U.sel)) {
+          var dd = doc(U.sel), te = tel.querySelector('[data-vte-ttc]'); ok(!te || te.textContent === f(dd.ttc), 'total du document à l’écran');
+          eq(tel.querySelectorAll('[data-vte-ligne]').length, dd.lignes.length, 'lignes du document à l’écran');
+        } else if (U.vue === 'facture' && fact(U.sel)) {
+          var ff = fact(U.sel), te2 = tel.querySelector('[data-vte-ttc]'); ok(!te2 || te2.textContent === f(ff.ttc), 'total de la facture à l’écran'); ok(!!tel.querySelector('[data-vte-mentions]'), 'les mentions légales manquent à la facture');
+        }
+        var c2 = tel.cloneNode(true); c2.querySelectorAll('[data-note], script').forEach(function (e) { e.remove(); });
+        var tx = c2.textContent, mt = /\b[A-Z]{3,}(?:_[A-Z]{2,})+\b/.exec(tx); if (mt) bad.push('un code est visible : ' + mt[0]);
+        ok(!/\b(400|401|403|404|409|422|429|500|503) [A-Z]+_[A-Z_]+|undefined|NaN|\[object/.test(tx), 'un code ou un trou est visible à l’écran');
+      }
+      var cab = document.querySelector('[data-vte-cab]');
+      if (cab) {
+        eq(cab.dataset.vteCabEtat, !S.ouverte ? 'ferme' : (S.installee ? 'installee' : 'non'), 'le bandeau du cabinet ne dit pas l’état');
+        if (S.installee) { var pr = cab.querySelector('[data-vte-cab-prochain]'); ok(!!pr && pr.textContent === prochain('FACTURE'), 'prochain numéro dans le bandeau'); }
+        if (!S.installee && S.ouverte && !admin()) { var ib = cab.querySelector('[data-vte-cab-act="installer"]'); ok(!ib, 'un collaborateur peut installer l’offre'); }
+      }
+      if (U.ov) { var d3 = doc(U.ov); ok(!!d3, 'la page du client pointe un document absent'); }
+      var v8 = B8.verifier(); if (v8.length) bad.push('FE-168 : ' + v8.slice(0, 2).join(' ; '));
+      return bad;
+    }
+
+    /* ── banc d'essai ── */
+    function banc(k) {
+      var d, r, i, garderOv = false;
+      if (k === 'neuf') { remettre(); }
+      else if (k === 'pasinstallee') { remettre(); S.installee = false; S.docs = []; S.factures = []; S.modif = true; }
+      else if (k === 'demande') { remettre(); S.installee = false; S.docs = []; S.factures = []; S.demande = true; S.modif = true; }
+      else if (k === 'ferme') { remettre(); S.ouverte = false; S.installee = false; S.docs = []; S.factures = []; S.modif = true; }
+      else if (k === 'lecture') { remettre(); S.droit = 'lecture'; S.modif = true; }
+      else if (k === 'accepte') { d = doc('D5'); if (d && etatDe(d) === 'ATTENTE') { U.ov = 'D5'; U.pub = { etape: 'fait', msg: '', nom: 'Yao Koffi', refus: false }; accepter('D5', 'Yao Koffi'); rendOv(); garderOv = true; } }
+      else if (k === 'perdu') { d = doc('D5'); if (d && d.etat === 'ENVOYE') { d.lien.envoyeLe = '2026-11-20'; S.modif = true; } }
+      else if (k === 'depasse') { d = doc('D5'); if (d && d.etat === 'ENVOYE') { d.envoyeLe = '2026-11-10'; d.valableJusquau = '2026-11-25'; d.lien.envoyeLe = '2026-11-10'; S.modif = true; } }
+      else if (k === 'bloque') { d = doc('D5'); if (d && d.etat === 'ENVOYE') { ouvrirPage('D5'); for (i = 0; i < 3; i++) verifierCode(d, '000000'); S.modif = true; rendOv(); garderOv = true; } }
+      else if (k === 'page') { d = doc('D5'); if (d && d.etat === 'ENVOYE') { ouvrirPage('D5'); garderOv = true; } }
+      else if (k === 'brouillon') { r = creer({ client: 'c6', qte: { A02: 2, A07: 10 } }, false); dire(r); }
+      if (k === 'kofi' || k === 'awa' || k === 'emmanuel') { if (window.membreConnecte && window.membreConnecte.choisir) window.membreConnecte.choisir(k); majTout(); return; }
+      if (!garderOv) { U.ov = null; U.pub = null; rendOv(); }
+      if (k !== 'brouillon') { U.vue = 'liste'; U.sel = null; U.form = null; }
+      ouvrirTel(); majTout();
+    }
+    document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-vte-bench]'); if (b) banc(b.dataset.vteBench); });
+
+    window.__lot8e176 = {
+      verifier: verifier, etat: function () { return S; }, vue: function () { return U; }, rejouer: function () { remettre(); }, banc: banc, htmlTel: htmlTel, bandeauCabinet: bandeauCabinet, icone: IC.cart,
+      pastille: function () { return ouvertOk() ? aFaire().length : 0; }, ouvrirTel: ouvrirTel,
+      logique: { creer: creer, envoyerBrouillon: envoyerBrouillon, renvoyerLien: renvoyerLien, annuler: annuler, accepter: accepter, refuser: refuser, facturer: facturer, envoyerFacture: envoyerFacture, installer: installer, demander: demander, calcul: calcul, etatDe: etatDe, prochain: prochain, verifierCode: verifierCode, agir: agir, ouvrirPage: ouvrirPage, rendOv: rendOv, lignesDe: lignesDe, empDoc: empDoc, cp: cp, remplacer: function (s) { S = s; } }
+    };
+    B7.redessiner();
   })();
   })();
 </script>
