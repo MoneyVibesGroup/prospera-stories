@@ -981,6 +981,22 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   lever une anomalie, préparer/revoir/terminer la révision, écrire le mot et envoyer le reporting) ; consommateur de l'événement de
   clôture du mois ; envoi du reporting par e-mail (WhatsApp non disponible), adresse du dirigeant et canal choisi au dossier ;
   date de dépôt de la TVA (mensuelle ou trimestrielle) au paquet fiscal.
+- → D (30/11, bloc FE-166 → FE-172, lot 8 de D : STORY-1171 → 1180, 1173, 1203 → 1207) — **ouverte, à lire avant d'écrire les
+  fiches backend** (maquettes validées le 30/11 ; contrats « à confirmer » dans les sept fiches) : (1) double authentification : vrai
+  TOTP, limite d'essais (5, puis 15 min), jeton de défi entre mot de passe et jetons, e-mail au membre réinitialisé (FE-166) ;
+  (2) espace client : nom du rôle salarié (`CLIENT_SALARIE` supposé), SMS, tâche planifiée des relances (3 j avant, 2 j après, puis
+  hebdo, 3 au plus), notifications de mention, routes `/espace-client/…`, politique de mot de passe (FE-167, FE-168) ; (3) import :
+  clé de reconnaissance d'une pièce, import partiel (les prêtes partent), limites de taille et d'encodage (FE-169) ; (4) règles :
+  priorité égale à départager, volume et durée de l'essai sur l'historique (FE-170) ; (5) actions en masse : contrat
+  `…/ecritures/actions-en-masse`, une ligne de piste par écriture citant l'action (FE-171) ; (6) récurrentes : planificateur
+  idempotent par modèle + période ; lecture par l'assistant : contrat, coût, confidentialité (avec Dev A, `prospera-ia-service`
+  absent) (FE-172) ; (7) **mois clos, règle commune retenue** : refus nommé, puis report au 1er du mois ouvert d'un geste explicite,
+  jamais de redatation silencieuse (STORY-1206, 1173, 1205 et le refus serveur côté C pour la comptabilité).
+- → B (30/11, bloc FE-166 → FE-172) — **ouverte** : `auth-service` : état intermédiaire du login (second facteur) et rôles
+  `CLIENT_DIRIGEANT` / salarié limités à leur dossier ; BFF : reporter le `User-Agent` sur les routes du second code et de l'activation
+  (elles ouvrent une session) ; `document-service` : empreinte SHA-256 du contenu, format HEIC des iPhone, lien pièce ↔ ligne de
+  demande ; `comptabilite` : `GET …/ecritures` ne porte ni l'origine ni le fait source (filtre `origine` à étendre : IMPORT, REGLE,
+  RECURRENTE, MODELE) ; la mémoire des choix doit savoir qu'une règle la précède ; STORY-1158 dont l'import lit la forme.
 - ✅ (fait le 29/11 : 4 crédits = 12 000 000, 3 débits = 4 500 000, « Reste à pointer » 7, « Restent en écart » et « au total » 13 ; équation et dates inchangées ; `window.__lot7corr.verifier()` vide) À A, avec l'alignement des impôts de FE-116 (lot séparé) : rendre cohérent l'écran de rapprochement de démo (FE-049) —
   l'équation donne 12 000 000 de crédits et 4 500 000 de débits non rapprochés, « Les écarts de mars » n'en chiffre que
   5 200 000 et 1 355 000, « Reste à pointer » dit 7 lignes — et noter que la démo du rapprochement est en 2026, la liasse en 2025.
