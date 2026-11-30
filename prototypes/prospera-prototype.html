@@ -41134,7 +41134,7 @@
           grp[key].lignes.push(l); R.nbLignes++;
         }
         if (!R.ecritures.length) { R.refus = 'Ce fichier ne contient que la ligne des titres : il n’y a aucune écriture à lire.'; return R; }
-        if (t.indexOf('�') >= 0) R.avert.push('Des lettres accentuées semblent abîmées : enregistrez le fichier en « UTF-8 » dans votre logiciel pour que les libellés restent lisibles.');
+        if (t.indexOf('\uFFFD') >= 0) R.avert.push('Des lettres accentuées semblent abîmées : enregistrez le fichier en « UTF-8 » dans votre logiciel pour que les libellés restent lisibles.');
         R.ok = true; return R;
       }
 
