@@ -5515,6 +5515,204 @@
   [data-ano-root] .ano-ecr .ano-tbl { table-layout: auto; }
   [data-ano-root] .ano-card.exp .top, [data-ano-root] .ano-card .top { align-items: start; }
   @media (max-width: 640px) { [data-ano-root] .ano-tr { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-ano-root] .ano-lev { flex-direction: column; align-items: flex-start; } }
+  [data-ime-root] { display: flex; flex-direction: column; gap: 0.9rem; }
+  [data-ime-root] .ime-head { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+  [data-ime-root] .ime-head h3 { margin: 0; font-size: 1.1rem; }
+  [data-ime-root] .ime-head p { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-ime-root] .ime-who { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-ime-root] .ime-pill { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; border: 1px solid transparent; white-space: nowrap; }
+  [data-ime-root] .ime-pill.ok { background: var(--success-soft); color: var(--success); }
+  [data-ime-root] .ime-pill.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-ime-root] .ime-pill.bad { background: var(--danger-soft); color: var(--danger); }
+  [data-ime-root] .ime-pill.mute { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
+  [data-ime-root] .ime-pill.info { background: rgb(37 99 235 / 0.12); color: #2563eb; }
+  [data-ime-root] .ime-chip { font: inherit; font-size: 0.8rem; min-height: 2rem; padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-ime-root] .ime-chip[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-ime-root] .ime-hero { display: flex; gap: 0.7rem 1.2rem; flex-wrap: wrap; align-items: center; justify-content: space-between; border: 1px solid var(--border-strong); border-radius: 0.8rem; padding: 0.9rem 1rem; background: var(--card); }
+  [data-ime-root] .ime-hero b { font-size: 1.05rem; display: block; }
+  [data-ime-root] .ime-hero span.sub { font-size: 0.82rem; color: var(--muted-fg); display: block; margin-top: 0.15rem; max-width: 40rem; }
+  [data-ime-root] .ime-hero.ok { background: var(--success-soft); border-color: transparent; }
+  [data-ime-root] .ime-acts { display: flex; gap: 0.4rem 0.6rem; flex-wrap: wrap; align-items: center; }
+  [data-ime-root] .ime-h { margin: 0.2rem 0 0; font-size: 0.95rem; }
+  [data-ime-root] .ime-lien { font: inherit; font-size: 0.8rem; background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; text-align: left; }
+  [data-ime-root] .ime-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-ime-root] details.ime-det { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); }
+  [data-ime-root] details.ime-det > summary { cursor: pointer; padding: 0.5rem 0.85rem; font-size: 0.82rem; color: var(--muted-fg); list-style: none; }
+  [data-ime-root] details.ime-det > summary::-webkit-details-marker { display: none; }
+  [data-ime-root] details.ime-det > summary::before { content: "▸ "; }
+  [data-ime-root] details.ime-det[open] > summary::before { content: "▾ "; }
+  [data-ime-root] details.ime-det.in { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+  [data-ime-root] .ime-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; table-layout: fixed; }
+  [data-ime-root] .ime-tbl th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); text-align: left; padding: 0.3rem 0.85rem; }
+  [data-ime-root] .ime-tbl td { padding: 0.4rem 0.85rem; border-top: 1px solid var(--border); vertical-align: middle; overflow-wrap: anywhere; }
+  [data-ime-root] .ime-tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; width: 6.8rem; }
+  [data-ime-root] .ime-tbl tr.neg td { background: var(--danger-soft); }
+  [data-ime-root] .ime-tbl tr.tot td { font-weight: 800; background: var(--hover-surface); }
+  [data-ime-root] .ime-note { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.84rem; line-height: 1.45; }
+  [data-ime-root] .ime-note.warn { background: var(--warning-soft); border-color: transparent; }
+  [data-ime-root] .ime-note.bad { background: var(--danger-soft); border-color: transparent; }
+  [data-ime-root] .ime-hero.bad { background: var(--danger-soft); border-color: var(--danger); }
+  [data-ime-root] .ime-empty { padding: 1.3rem 1rem; text-align: center; color: var(--muted-fg); border: 1px dashed var(--border-strong); border-radius: 0.7rem; }
+  [data-ime-root] .ime-form { border: 1px solid var(--border-strong); border-radius: 0.7rem; background: var(--card); padding: 0.75rem 0.85rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  [data-ime-root] .ime-form .row { display: flex; gap: 0.5rem 0.8rem; flex-wrap: wrap; align-items: flex-end; }
+  [data-ime-root] .ime-form label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.76rem; color: var(--muted-fg); }
+  [data-ime-root] .ime-ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  [data-ime-root] .ime-et { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: start; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.6rem 0.85rem; }
+  [data-ime-root] .ime-et.a_faire { border-color: var(--warning); }
+  [data-ime-root] .ime-et.fait { background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); }
+  [data-ime-root] .ime-et.sans_objet { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); color: var(--muted-fg); }
+  [data-ime-root] .ime-et.ouv { box-shadow: 0 0 0 1px var(--primary) inset; }
+  [data-ime-root] .ime-n { width: 1.7rem; height: 1.7rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.82rem; background: var(--hover-surface); border: 1px solid var(--border); }
+  [data-ime-root] .ime-et .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-ime-root] .ime-et small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; line-height: 1.4; }
+  [data-ime-root] .ime-et-r { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+  [data-ime-root] .ime-et-r .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-ime-root] .ime-pre { display: flex; gap: 0.3rem 1rem; flex-wrap: wrap; align-items: baseline; font-size: 0.8rem; color: var(--muted-fg); }
+  [data-ime-root] .ime-pre b { color: var(--foreground); }
+  [data-ime-root] .ime-pre em { font-style: normal; }
+  [data-ime-root] .ime-pan { border-top: 2px solid var(--border-strong); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-ime-root] .ime-pan-h h4 { margin: 0; font-size: 1rem; }
+  [data-ime-root] .ime-pan-h p { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-ime-root] .ime-tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-ime-root] .ime-tr > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.45rem 0.6rem; display: flex; flex-direction: column; gap: 0.05rem; }
+  [data-ime-root] .ime-tr small { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-ime-root] .ime-tr b { font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+  [data-ime-root] .ime-tr span { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-ime-root] .ime-bar { padding: 0 0.85rem 0.8rem; }
+  [data-ime-root] .ime-bar-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-ime-root] .ime-bar-g label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.74rem; color: var(--muted-fg); }
+  [data-ime-root] .ime-bar-g input { width: 4.5rem; }
+  [data-ime-root] .ime-bar input, [data-ime-root] .ime-form textarea { font: inherit; font-size: 0.82rem; min-height: 2rem; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-ime-root] .ime-card { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); overflow: hidden; }
+  [data-ime-root] .ime-card.att { border-color: var(--warning); }
+  [data-ime-root] .ime-card.passee { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); }
+  [data-ime-root] .ime-card .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; padding: 0.65rem 0.85rem; align-items: start; }
+  [data-ime-root] .ime-card .t { font-weight: 700; overflow-wrap: anywhere; }
+  [data-ime-root] .ime-card small { display: block; font-size: 0.78rem; color: var(--muted-fg); font-weight: 400; margin-top: 0.15rem; line-height: 1.4; }
+  [data-ime-root] .ime-card .foot { display: flex; gap: 0.4rem 0.7rem; flex-wrap: wrap; align-items: center; padding: 0.3rem 0.85rem 0.6rem; }
+  [data-ime-root] .ime-m { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
+  [data-ime-root] .ime-m small { font-weight: 400; }
+  [data-ime-root] .ime-m.up { color: #7c5300; }
+  [data-ime-root] .ime-m.dn { color: var(--success); }
+  [data-ime-root] .ime-pr { padding: 0 0.85rem 0.5rem; font-size: 0.8rem; line-height: 1.5; }
+  [data-ime-root] .ime-cond { display: flex; gap: 0.3rem 1rem; flex-wrap: wrap; padding: 0 0.85rem 0.4rem; font-size: 0.8rem; }
+  [data-ime-root] .ime-cond label { display: inline-flex; gap: 0.35rem; align-items: center; }
+  [data-ime-root] .ime-cond input { width: 1.1rem; height: 1.1rem; }
+  [data-ime-root] .ime-dec { display: flex; gap: 0.4rem 0.7rem; flex-wrap: wrap; align-items: center; padding: 0 0.85rem 0.5rem; }
+  [data-ime-root] .ime-dec small { margin: 0; }
+  [data-ime-root] .ime-card .ime-form { margin: 0 0.85rem 0.7rem; }
+  [data-ime-root] .ime-tbl .cpt { font-weight: 700; font-variant-numeric: tabular-nums; }
+  [data-ime-root] .ime-chip:focus-visible, [data-ime-root] .ime-lien:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  [data-ime-root] .ime-form select, [data-ime-root] .ime-form input[type="text"], [data-ime-root] .ime-form input[type="number"] { font: inherit; font-size: 0.82rem; min-height: 2rem; max-width: 100%; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-ime-root] .ime-lien:disabled { color: var(--muted-fg); cursor: not-allowed; }
+  @media (max-width: 640px) {
+    [data-ime-root] .ime-et { grid-template-columns: 2rem minmax(0, 1fr); }
+    [data-ime-root] .ime-et-r { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; }
+    [data-ime-root] .ime-et-r .acts { justify-content: flex-start; }
+    [data-ime-root] .ime-tr, [data-ime-root] .ime-bar-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-ime-root] .ime-card .top { grid-template-columns: 1fr; }
+    [data-ime-root] .ime-m { text-align: left; }
+    [data-ime-root] .ime-tbl .n { width: 5rem; }
+    [data-ime-root] .ime-tbl th, [data-ime-root] .ime-tbl td { padding-left: 0.5rem; padding-right: 0.5rem; }
+  }
+  [data-ime-root] b > svg, [data-ime-root] small > svg { display: inline-block; vertical-align: -3px; margin-right: 0.25rem; }
+  [data-ime-root] .ime-card.bad { border-color: var(--danger); }
+  [data-ime-root] .ime-card.ferme { background: color-mix(in srgb, var(--hover-surface) 60%, var(--card)); color: var(--muted-fg); }
+  [data-ime-root] .ime-card .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+  [data-ime-root] .ime-card .foot small { flex: 1; min-width: 12rem; margin: 0; }
+  [data-ime-root] .ime-card .top > div:first-child small { margin-top: 0.2rem; }
+  [data-ime-root] .ime-gros { display: block; font-size: 1.15rem; color: var(--foreground); font-variant-numeric: tabular-nums; }
+  [data-ime-root] .ime-sc { overflow-x: auto; }
+  [data-ime-root] .ime-tbl td small { display: block; font-size: 0.7rem; color: var(--muted-fg); }
+  [data-ime-root] .ime-tbl tr.att td { color: var(--muted-fg); font-style: italic; }
+  [data-ime-root] .ime-tbl tr.mute td { color: var(--muted-fg); }
+  [data-ime-root] .ime-tbl.ime-journal-t { table-layout: auto; }
+  [data-ime-root] .ime-tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-ime-root] .ime-tr > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.45rem 0.6rem; display: flex; flex-direction: column; }
+  [data-ime-root] .ime-tr small { font-size: 0.7rem; color: var(--muted-fg); }
+  [data-ime-root] .ime-tr b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  [data-ime-root] .ime-pan { border-top: 2px solid var(--border-strong); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.7rem; }
+  [data-ime-root] .ime-pan-h h4 { margin: 0; font-size: 1rem; }
+  [data-ime-root] .ime-pan-h p { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-ime-root] .ime-bil { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.35rem 0.8rem; margin-top: 0.5rem; }
+  [data-ime-root] .ime-cb { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem 5.5rem; gap: 0.4rem; align-items: center; font-size: 0.8rem; }
+  [data-ime-root] .ime-cb em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted-fg); }
+  [data-ime-root] .ime-cb input, [data-ime-root] .ime-form select, [data-ime-root] .ime-sig select, [data-ime-root] .ime-form input[type="date"], [data-ime-root] .ime-form input[type="number"], [data-ime-root] .ime-form input[type="text"] { font: inherit; font-size: 0.82rem; min-height: 2rem; max-width: 100%; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-ime-root] .ime-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-ime-root] .ime-etapes { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-ime-root] .ime-sig { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: center; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.55rem 0.85rem; }
+  [data-ime-root] .ime-sig small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.1rem; }
+  [data-ime-root] .ime-sig .acts { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+  [data-ime-root] .ime-fige { border: 1px solid var(--success); border-radius: 0.7rem; background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); padding: 0.65rem 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-ime-root] .ime-fige .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.8rem; align-items: start; }
+  [data-ime-root] .ime-fige small, [data-ime-root] .ime-ecr small, [data-ime-root] .ime-susp small, [data-ime-root] .ime-fich small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; line-height: 1.4; }
+  [data-ime-root] .ime-fige code { font-size: 0.7rem; overflow-wrap: anywhere; }
+  [data-ime-root] .ime-ecr { display: flex; flex-direction: column; gap: 0.4rem; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+  [data-ime-root] .ime-fich, [data-ime-root] .ime-susp { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.55rem 0.85rem; display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.82rem; }
+  [data-ime-root] .ime-susp { border-color: var(--warning); }
+  [data-ime-root] .ime-profil { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.4rem; font-size: 0.8rem; }
+  [data-ime-root] .ime-profil em { font-style: normal; font-weight: 700; }
+  [data-ime-root] .ime-corr { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-ime-root] .ime-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-ime-root] .ime-card.att { border-color: var(--warning); }
+  @media (max-width: 640px) {
+    [data-ime-root] .ime-sig, [data-ime-root] .ime-fige .top { grid-template-columns: 1fr; }
+    [data-ime-root] .ime-sig .acts { justify-content: flex-start; }
+    [data-ime-root] .ime-card .acts { justify-content: flex-start; }
+    [data-ime-root] .ime-tr { grid-template-columns: 1fr; }
+    [data-ime-root] .ime-cb { grid-template-columns: minmax(0, 1fr) 4rem 4.5rem; }
+  }
+  /* ═══ Lot 8 · FE-163 : anomalies du journal et export des écritures (compléments) ═══ */
+  [data-ime-root] .ime-card.S { border-left: 4px solid var(--danger); }
+  [data-ime-root] .ime-card.V { border-left: 4px solid var(--warning); }
+  [data-ime-root] .ime-card.exp { border-color: var(--border-strong); }
+  [data-ime-root] .ime-ph { font-size: 0.86rem; color: var(--foreground); margin-top: 0.3rem; }
+  [data-ime-root] .ime-voir { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
+  [data-ime-root] .ime-ecr { border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.5rem 0.7rem; background: var(--hover-surface); }
+  [data-ime-root] .ime-ecr > small { display: block; font-size: 0.76rem; color: var(--muted-fg); margin: 0.1rem 0 0.4rem; }
+  [data-ime-root] .ime-lev { display: flex; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.5rem 0.75rem; background: var(--card); }
+  [data-ime-root] .ime-lev small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; }
+  [data-ime-root] .ime-preuve { margin: 0 0.85rem 0.7rem; border: 1px solid var(--success); border-radius: 0.7rem; padding: 0.7rem 0.85rem; background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); display: flex; flex-direction: column; gap: 0.55rem; }
+  [data-ime-root] .ime-tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; }
+  [data-ime-root] .ime-tr > div { border: 1px solid var(--border); border-radius: 0.6rem; background: var(--card); padding: 0.4rem 0.6rem; display: flex; flex-direction: column; }
+  [data-ime-root] .ime-hashl small { display: block; font-size: 0.74rem; color: var(--muted-fg); }
+  [data-ime-root] .ime-hash { display: block; font-size: 0.72rem; overflow-wrap: anywhere; user-select: all; }
+  [data-ime-root] .ime-fmt { padding: 0 0.85rem 0.7rem; font-size: 0.82rem; line-height: 1.5; }
+  [data-ime-root] .ime-fmt p { margin: 0.3rem 0; }
+  [data-ime-root] .ime-cols { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  [data-ime-root] .ime-cols span { font-size: 0.74rem; border: 1px solid var(--border); border-radius: 0.35rem; padding: 0.05rem 0.45rem; background: var(--card); }
+  [data-ime-root] .ime-ol li { display: block; font-size: 0.84rem; padding: 0.15rem 0.85rem; }
+  [data-ime-root] .ime-ol li small { display: block; font-size: 0.76rem; color: var(--muted-fg); margin-top: 0.1rem; }
+  [data-ime-root] .ime-sm { font-size: 0.74rem; color: var(--muted-fg); }
+  [data-ime-root] .ime-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  [data-ime-root] .ime-ecr .ime-tbl { table-layout: auto; }
+  [data-ime-root] .ime-card.exp .top, [data-ime-root] .ime-card .top { align-items: start; }
+  @media (max-width: 640px) { [data-ime-root] .ime-tr { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-ime-root] .ime-lev { flex-direction: column; align-items: flex-start; } }
+  /* ═══ Lot 8 · FE-169 : importer des écritures (compléments) ═══ */
+  [data-ime-root] .ime-dropzone { display: flex; gap: 0.8rem 1.2rem; align-items: center; flex-wrap: wrap; justify-content: space-between; border: 2px dashed var(--border-strong); border-radius: 0.9rem; padding: 1.1rem 1.2rem; background: var(--card); }
+  [data-ime-root] .ime-dropzone:focus-visible, [data-ime-root] .ime-dropzone.sur { outline: 2px solid var(--ring); outline-offset: 2px; border-color: var(--primary); }
+  [data-ime-root] .ime-dropzone > div:nth-child(2) { flex: 1; min-width: 12rem; }
+  [data-ime-root] .ime-dropzone b { display: block; font-size: 1rem; }
+  [data-ime-root] .ime-dropzone small { display: block; font-size: 0.82rem; color: var(--muted-fg); margin-top: 0.15rem; }
+  [data-ime-root] .ime-up { color: var(--primary); display: inline-flex; }
+  [data-ime-root] .ime-ex { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+  [data-ime-root] .ime-ex > small { color: var(--muted-fg); font-size: 0.8rem; }
+  [data-ime-root] .ime-chip:disabled { opacity: 0.55; cursor: not-allowed; }
+  [data-ime-root] .ime-fich { display: flex; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.55rem 0.85rem; }
+  [data-ime-root] .ime-fich { text-align: left; }
+  [data-ime-root] .ime-fich b { overflow-wrap: anywhere; }
+  [data-ime-root] .ime-fich small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.15rem; overflow-wrap: anywhere; }
+  [data-ime-root] code { font-size: 0.74rem; overflow-wrap: anywhere; }
+  [data-ime-root] .ime-m { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+  [data-ime-root] .ime-card.fait { border-color: var(--success); background: color-mix(in srgb, var(--success-soft) 40%, var(--card)); }
+  [data-ime-root] .ime-card .acts select { font: inherit; font-size: 0.82rem; min-height: 2rem; max-width: 100%; border: 1px solid var(--border-strong); border-radius: 0.4rem; background: var(--card); color: var(--foreground); padding: 0 0.5rem; }
+  [data-ime-root] .ime-ol li { font-size: 0.82rem; line-height: 1.5; overflow-wrap: anywhere; }
+  [data-ime-root] details.ime-det .ime-ol { padding: 0.2rem 0.85rem 0.7rem; }
+  [data-ime-root] .ime-fmt { padding: 0 0.85rem 0.7rem; font-size: 0.82rem; line-height: 1.5; }
+  [data-ime-root] .ime-fmt p { margin: 0.2rem 0 0.4rem; }
+  [data-ime-root] .ime-ph { font-size: 0.86rem; color: var(--foreground); margin-top: 0.3rem; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { [data-ime-root] .ime-card .acts select { width: 100%; } [data-ime-root] .ime-dropzone { padding: 0.9rem; } }
+  [data-ime-root] .ime-acts .btn, [data-ime-root] .ime-card .acts .btn { white-space: normal; height: auto; min-height: 2rem; text-align: left; }
   [data-rev-root] { display: flex; flex-direction: column; gap: 0.9rem; }
   [data-rev-root] .rev-head { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
   [data-rev-root] .rev-head h3 { margin: 0; font-size: 1.1rem; }
@@ -9033,6 +9231,10 @@
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
                       Anomalies et export <span class="count">3 à regarder</span>
                     </button>
+                    <button class="atl-tab" role="tab" data-atl-tab="importecr" aria-selected="false" title="FE-169 : importer des écritures depuis un fichier (le fichier des écritures de Prospera ou un CSV venu d’un autre logiciel) : tout arrive au brouillard, rien n’est validé.">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                      Importer des écritures <span class="count">Importer</span>
+                    </button>
                     <button class="atl-tab" role="tab" data-atl-tab="reporting" aria-selected="false" title="FE-165 : le reporting du mois, écrit pour le dirigeant : trois messages, les chiffres, l’argent disponible, ce qui est dû. Un seul geste : l’envoyer.">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
                       Reporting du dirigeant <span class="count">5 à envoyer</span>
@@ -9344,6 +9546,68 @@
                     </div>
                   </div>
 
+
+                  <!-- ═════ LOT 8 · FE-169 · Importer des écritures depuis un fichier (EPIC-277, STORY-1173) ═════
+                       Un seul onglet, après « Anomalies et export » dont il est le sens inverse : on dépose un fichier (le fichier des écritures de Prospera, ou un CSV
+                       documenté venu d'un autre logiciel), l'écran dit en une phrase ce qu'il a compris, puis les problèmes en phrases, puis un seul geste :
+                       « Mettre les N écritures au brouillard ». Rien n'est validé par l'import. -->
+                  <div class="atl-panel atl-body" data-atl-panel="importecr" hidden>
+                    <div class="fac-wrap" data-ime-root></div>
+                    <script type="application/json" id="imeData">{"auj":"2026-11-29","annee":2026,"par":"Awa Diallo","closJusquaMois":7,"colonnes":["journal","numero","date","piece","compte","auxiliaire","libelle","debit","credit","lettrage","date_validation","auteur","origine"],"comptas":[{"id":"kossi","nom":"Ets Kossi Distribution","court":"Ets Kossi Distribution"},{"id":"cabinet","nom":"Cabinet Diallo & Associés","court":"Notre propre comptabilité"}],"plan":{"kossi":{"401":"Fournisseurs","4452":"État, TVA récupérable sur achats","6052":"Fournitures non stockables (eau, énergie)","6053":"Fournitures non stockables (gaz)","622300":"Loyer boutique Bè","571":"Caisse siège social","552":"Monnaie électronique (mobile money)","471":"Débiteurs et créditeurs divers","411":"Clients","443":"État, TVA facturée","706":"Services vendus","521":"Banques locales","601":"Achats de marchandises","611":"Transports sur achats","631":"Frais bancaires"},"cabinet":{"411":"Clients","443":"État, TVA facturée","706":"Services vendus","707":"Produits accessoires","521":"Banques locales","571":"Caisse siège social","552":"Monnaie électronique (mobile money)","661":"Rémunérations directes du personnel national","664":"Charges sociales","422":"Personnel, rémunérations dues","421":"Personnel, avances et acomptes","431":"Sécurité sociale","433":"Organismes sociaux (AMU)","447":"État, impôts retenus à la source","681":"Dotations aux amortissements d'exploitation","812":"Valeurs comptables des cessions d'immobilisations","822":"Produits des cessions d'immobilisations","485":"Créances sur cessions d'immobilisations","2813":"Amortissements des logiciels","2831":"Amortissements des bâtiments","2835":"Amortissements des aménagements","2841":"Amortissements du matériel","2844":"Amortissements du mobilier et du matériel de bureau","2845":"Amortissements du matériel de transport","245":"Matériel de transport"}},"ref":{"101":"Capital social","104":"Primes liées au capital social","111":"Réserve légale","118":"Autres réserves","121":"Report à nouveau créditeur","129":"Report à nouveau débiteur","131":"Résultat net : bénéfice","139":"Résultat net : perte","161":"Emprunts obligataires","162":"Emprunts auprès des établissements de crédit","213":"Logiciels","231":"Bâtiments industriels, agricoles et commerciaux","241":"Matériel et outillage industriels","244":"Matériel et mobilier de bureau","245":"Matériel de transport","311":"Marchandises A","312":"Marchandises B","321":"Matières premières","401":"Fournisseurs, dettes en compte","402":"Fournisseurs, effets à payer","408":"Fournisseurs, factures non parvenues","409":"Fournisseurs débiteurs","411":"Clients","412":"Clients, effets à recevoir","416":"Clients douteux ou litigieux","418":"Clients, produits non encore facturés","419":"Clients créditeurs","421":"Personnel, avances et acomptes","422":"Personnel, rémunérations dues","431":"Sécurité sociale","432":"Caisses de retraite","441":"État, impôt sur les bénéfices","443":"État, TVA facturée","445":"État, TVA récupérable","447":"État, impôts retenus à la source","471":"Débiteurs et créditeurs divers","481":"Fournisseurs d’investissements","491":"Dépréciations des comptes clients","511":"Effets à encaisser","512":"Effets à l’encaissement","513":"Chèques à encaisser","514":"Chèques à l’encaissement","515":"Cartes bancaires à encaisser","518":"Autres valeurs à l’encaissement","521":"Banques locales","522":"Banques autres États de la région","523":"Banques autres États de la zone monétaire","524":"Banques hors zone monétaire","525":"Banques, dépôts à terme","526":"Banques, intérêts courus","571":"Caisse siège social","572":"Caisse succursale A","573":"Caisse succursale B","601":"Achats de marchandises","602":"Achats de matières premières","604":"Achats stockés de fournitures consommables","605":"Autres achats","608":"Achats d’emballages","611":"Transports sur achats","612":"Transports sur ventes","621":"Sous-traitance générale","622":"Locations et charges locatives","624":"Entretien, réparations et maintenance","625":"Primes d’assurance","627":"Publicité et relations publiques","628":"Frais de télécommunications","631":"Frais bancaires","632":"Rémunérations d’intermédiaires et de conseils","641":"Impôts et taxes directs","661":"Rémunérations directes du personnel national","664":"Charges sociales","671":"Intérêts des emprunts","701":"Ventes de marchandises","702":"Ventes de produits finis","706":"Services vendus","707":"Produits accessoires"},"journaux":{"ACH":"Journal des achats","VE":"Journal des ventes","BQ":"Journal de banque","MM":"Journal du mobile money","CA":"Journal de caisse","OD":"Journal des opérations diverses"},"exemples":{"kossi":{"nom":"ancien-logiciel-kossi-2026-06-a-10.csv","texte":"journal;date;piece;compte;auxiliaire;libelle;debit;credit\r\nACH;26/06/2026;FA-0188;6052;;CEET — facture de juin;80000;0\r\nACH;26/06/2026;FA-0188;4452;;CEET — facture de juin;14400;0\r\nACH;26/06/2026;FA-0188;401;CEET;CEET — facture de juin;0;94400\r\nACH;03/07/2026;LOY-07;622300;;Loyer boutique, juillet;75000;0\r\nACH;03/07/2026;LOY-07;401;M. AMEGAN;Loyer boutique, juillet;0;75000\r\nACH;04/08/2026;LOY-08;622300;;Loyer boutique, août;75000;0\r\nACH;04/08/2026;LOY-08;401;M. AMEGAN;Loyer boutique, août;0;75000\r\nACH;11/08/2026;FA-0201;6052;;CEET — facture d’août;92000;0\r\nACH;11/08/2026;FA-0201;4452;;CEET — facture d’août;16560;0\r\nACH;11/08/2026;FA-0201;401;CEET;CEET — facture d’août;0;108560\r\nACH;19/08/2026;SG-5603;6053;;SODIGAZ — gaz d’août;80000;0\r\nACH;19/08/2026;SG-5603;4452;;SODIGAZ — gaz d’août;14400;0\r\nACH;19/08/2026;SG-5603;401;SODIGAZ;SODIGAZ — gaz d’août;0;94400\r\nBQ;22/08/2026;ASS-Q3;625;;Prime d’assurance, 3e trimestre;135000;0\r\nBQ;22/08/2026;ASS-Q3;521;;Prime d’assurance, 3e trimestre;0;135000\r\nBQ;25/08/2026;VIR-0825;401;CEET;Paiement CEET FA-0201;108560;0\r\nBQ;25/08/2026;VIR-0825;521;;Paiement CEET FA-0201;0;108560\r\nBQ;31/08/2026;FRAIS-08;631;;Frais bancaires, août;6500;0\r\nBQ;31/08/2026;FRAIS-08;521;;Frais bancaires, août;0;6500\r\nACH;02/09/2026;LOY-09;622300;;Loyer boutique, septembre;75000;0\r\nACH;02/09/2026;LOY-09;401;M. AMEGAN;Loyer boutique, septembre;0;75000\r\nACH;10/09/2026;FA-0224;6052;;CEET — facture de septembre;85000;0\r\nACH;10/09/2026;FA-0224;4452;;CEET — facture de septembre;15300;0\r\nACH;10/09/2026;FA-0224;401;CEET;CEET — facture de septembre;0;100300\r\nACH;16/09/2026;SG-5640;6053;;SODIGAZ — gaz de septembre;80000;0\r\nACH;16/09/2026;SG-5640;4452;;SODIGAZ — gaz de septembre;14400;0\r\nACH;16/09/2026;SG-5640;401;SODIGAZ;SODIGAZ — gaz de septembre;0;94400\r\nBQ;20/09/2026;VIR-0920;401;SODIGAZ;Paiement SODIGAZ SG-5603;94400;0\r\nBQ;20/09/2026;VIR-0920;521;;Paiement SODIGAZ SG-5603;0;94400\r\nACH;23/09/2026;FA-0231;611;;Transport de marchandises;100000;0\r\nACH;23/09/2026;FA-0231;4452;;Transport de marchandises;18000;0\r\nACH;23/09/2026;FA-0231;401;Transports Agbodjan;Transport de marchandises;0;100000\r\nBQ;28/09/2026;ASS-VEH;625;;Assurance du véhicule de livraison;48000;0\r\nBQ;28/09/2026;ASS-VEH;521;;Assurance du véhicule de livraison;0;48000\r\nBQ;30/09/2026;FRAIS-09;631;;Frais bancaires, septembre;6500;0\r\nBQ;30/09/2026;FRAIS-09;521;;Frais bancaires, septembre;0;6500\r\nBQ;31/09/2026;VIR-0931;401;CEET;Paiement du fournisseur de septembre;50000;0\r\nBQ;31/09/2026;VIR-0931;521;;Paiement du fournisseur de septembre;0;50000\r\nACH;02/10/2026;LOY-10;622300;;Loyer boutique, octobre;75000;0\r\nACH;02/10/2026;LOY-10;401;M. AMEGAN;Loyer boutique, octobre;0;75000\r\nACH;09/10/2026;FA-0247;6052;;CEET — facture d’octobre;90000;0\r\nACH;09/10/2026;FA-0247;4452;;CEET — facture d’octobre;16200;0\r\nACH;09/10/2026;FA-0247;401;CEET;CEET — facture d’octobre;0;106200\r\nCA;12/10/2026;CAI-1012;;;Timbres et enveloppes;5000;0\r\nCA;12/10/2026;CAI-1012;571;;Timbres et enveloppes;0;5000\r\nBQ;15/10/2026;VIR-1015;401;CEET;Paiement CEET FA-0224;100300;0\r\nBQ;15/10/2026;VIR-1015;521;;Paiement CEET FA-0224;0;100300\r\nCA;17/10/2026;CAI-1017;601;;Sacs d’emballage;25000;0\r\nCA;17/10/2026;CAI-1017;571;;Sacs d’emballage;0;25000\r\nACH;20/10/2026;SG-5671;6053;;SODIGAZ — gaz d’octobre;80000;0\r\nACH;20/10/2026;SG-5671;4452;;SODIGAZ — gaz d’octobre;14400;0\r\nACH;20/10/2026;SG-5671;401;SODIGAZ;SODIGAZ — gaz d’octobre;0;94400\r\nCA;22/10/2026;CAI-1022;658;;Cotisation de l’association des commerçants;15000;0\r\nCA;22/10/2026;CAI-1022;571;;Cotisation de l’association des commerçants;0;15000\r\nBQ;24/10/2026;ASS-INC;625;;Assurance incendie du dépôt;72000;0\r\nBQ;24/10/2026;ASS-INC;521;;Assurance incendie du dépôt;0;72000\r\nBQ;28/10/2026;HON-ANC;632;;Honoraires de l’ancien comptable;150000;0\r\nBQ;28/10/2026;HON-ANC;521;;Honoraires de l’ancien comptable;0;150000\r\nBQ;29/10/2026;AGIOS-10;631;;Agios du trimestre;12500,5;0\r\nBQ;29/10/2026;AGIOS-10;521;;Agios du trimestre;0;12500,5\r\nBQ;30/10/2026;VIR-1030;401;SODIGAZ;Paiement SODIGAZ SG-5640;94400;0\r\nBQ;30/10/2026;VIR-1030;521;;Paiement SODIGAZ SG-5640;0;94400\r\n","lib":"Écritures d’Ets Kossi Distribution tenues jusqu’ici dans l’ancien logiciel (Sage), de fin juin à fin octobre"},"cabinet":{"nom":"cabinet-2026-09-a-10.csv","texte":"journal;date;piece;compte;auxiliaire;libelle;debit;credit\nBQ;05/09/2026;FRAIS-09;631;;Frais bancaires, septembre;4500;0\nBQ;05/09/2026;FRAIS-09;521;;Frais bancaires, septembre;0;4500\nBQ;12/09/2026;LOY-CAB-09;622;;Loyer du cabinet, septembre;250000;0\nBQ;12/09/2026;LOY-CAB-09;521;;Loyer du cabinet, septembre;0;250000\nCA;14/10/2026;CAI-1014;604;;Café et fournitures du bureau;18000;0\nCA;14/10/2026;CAI-1014;571;;Café et fournitures du bureau;0;18000\nBQ;12/10/2026;LOY-CAB-10;622;;Loyer du cabinet, octobre;250000;0\nBQ;12/10/2026;LOY-CAB-10;521;;Loyer du cabinet, octobre;0;250000\nBQ;20/10/2026;ASS-CAB;625;;Prime d’assurance du cabinet;96000;0\nBQ;20/10/2026;ASS-CAB;521;;Prime d’assurance du cabinet;0;96000\nBQ;30/10/2026;FRAIS-10;631;;Frais bancaires, octobre;4500;0\nBQ;30/10/2026;FRAIS-10;521;;Frais bancaires, octobre;0;4500\n","lib":"Charges du cabinet de septembre et d’octobre, tenues dans un tableur"}},"modele":{"nom":"modele-import-ecritures.csv","texte":"journal;date;piece;compte;auxiliaire;libelle;debit;credit\r\nBQ;15/10/2026;VIR-0001;631;;Frais bancaires d’octobre;6500;0\r\nBQ;15/10/2026;VIR-0001;521;;Frais bancaires d’octobre;0;6500\r\n"},"entete":["journal","date","piece","compte","auxiliaire","libelle","debit","credit"],"attendu":{"kossi":{"ecritures":27,"lignes":62,"du":"2026-06-26","au":"2026-10-30","equilibrees":25,"debit":2021320,"credit":2003320,"sansProbleme":16,"categories":{"clos":2,"compte_creable":4,"compte_inconnu":1,"date":1,"equilibre":1,"montant":1,"sans_compte":1},"comptesAbsents":[{"compte":"625","lignes":3,"ecritures":3,"creable":true},{"compte":"632","lignes":1,"ecritures":1,"creable":true},{"compte":"658","lignes":1,"ecritures":1,"creable":false}],"prets":20,"sha":"c155038e5ed051a92d1df7c59364459aedaccae570332abb057c286a7914867f","octets":4186,"pieces":{"FA-0188":["clos"],"LOY-07":["clos"],"LOY-08":[],"FA-0201":[],"SG-5603":[],"ASS-Q3":["compte_creable"],"VIR-0825":[],"FRAIS-08":[],"LOY-09":[],"FA-0224":[],"SG-5640":[],"VIR-0920":[],"FA-0231":["equilibre"],"ASS-VEH":["compte_creable"],"FRAIS-09":[],"VIR-0931":["date"],"LOY-10":[],"FA-0247":[],"CAI-1012":["sans_compte"],"VIR-1015":[],"CAI-1017":[],"SG-5671":[],"CAI-1022":["compte_inconnu"],"ASS-INC":["compte_creable"],"HON-ANC":["compte_creable"],"AGIOS-10":["montant"],"VIR-1030":[]}},"cabinet":{"ecritures":6,"lignes":12,"du":"2026-09-05","au":"2026-10-30","equilibrees":6,"debit":623000,"credit":623000,"sansProbleme":0,"categories":{"compte_creable":6},"comptesAbsents":[{"compte":"604","lignes":1,"ecritures":1,"creable":true},{"compte":"622","lignes":2,"ecritures":2,"creable":true},{"compte":"625","lignes":1,"ecritures":1,"creable":true},{"compte":"631","lignes":2,"ecritures":2,"creable":true}],"prets":6,"sha":"17f85772d976de4174d926f26b28d42f65e64064ef7db8553688e290b2ade107","octets":832,"pieces":{"FRAIS-09":["compte_creable"],"LOY-CAB-09":["compte_creable"],"CAI-1014":["compte_creable"],"LOY-CAB-10":["compte_creable"],"ASS-CAB":["compte_creable"],"FRAIS-10":["compte_creable"]}}}}</script>
+                    <div class="dc-note" data-note><b>FE-169 · importer des écritures depuis un fichier.</b> Onglet « Importer des écritures » de l’Atelier, juste après « Anomalies et export » (FE-163), pour <code>prospera-comptabilite-service</code> (STORY-1173, EPIC-277, dossier <code>import-ecritures</code> ; lot 8 de D, non commencée, derrière STORY-1158 de B). <b>Un cabinet qui reprend un client venu d’un autre logiciel dépose le fichier ; tout arrive au brouillard, jamais validé seul.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Un geste principal qui change avec l’état</b> : déposer le fichier ; puis « Mettre les N écritures au brouillard ». Rien à lire pour commencer : une phrase de ce qui a été compris (« J’ai lu 27 écritures (62 lignes), du 26/06/2026 au 30/10/2026 »), les problèmes en phrases, un bouton. « Pour essayer » propose le fichier d’exemple, le fichier exporté par Prospera et le modèle à télécharger.</li>
+  <li><b>Deux formats, lus par leurs titres de colonnes</b> : le <b>fichier des écritures de Prospera</b> (celui de FE-163 : journal, numéro, date, pièce, compte, auxiliaire, libellé, débit, crédit, lettrage, date de validation, auteur, origine), reconnu à ses colonnes, et un <b>CSV documenté</b> (journal, date, pièce, compte, libellé, débit, crédit, et l’auxiliaire si on l’a) : séparateur point-virgule (virgule ou tabulation aussi reconnus), JJ/MM/AAAA ou AAAA-MM-JJ, montants entiers en FCFA. Les lignes d’une même pièce (même journal, même date, même numéro de pièce) forment <b>une écriture</b> ; le fichier de Prospera les groupe par numéro. Un fichier sans colonne « compte », vide ou qui n’est pas du texte (Excel, PDF) est refusé <b>en une phrase qui nomme la colonne</b> ou dit d’exporter en CSV.</li>
+  <li><b>Le contrôle d’équilibre se fait par pièce</b> : une pièce qui ne s’équilibre pas (« 118 000 FCFA au débit, 100 000 au crédit, il manque 18 000 au crédit ») attend, <b>sans que Prospera ajoute rien pour l’équilibrer</b>. Elle n’empêche pas les autres.</li>
+  <li><b>Les comptes sont résolus sur le plan du dossier, jamais de compte de repli</b> : un compte absent du plan est un problème <b>groupé par compte</b> (« Le compte 625 n’est pas dans le plan d’Ets Kossi Distribution : 3 lignes dans 3 écritures »). Deux gestes, jamais un choix fait à la place de l’utilisateur : <b>« Créer ce compte »</b> (seulement si le référentiel de Prospera le connaît ; libellé repris du référentiel de FE-148) ou <b>« Choisir un compte proche »</b> (les comptes du plan de la même classe, du plus proche au plus éloigné, aucun n’est pré-choisi). Un seul choix vaut pour toutes les lignes du fichier qui portent ce compte ; « Créer d’un coup les N comptes » règle tous les comptes connus. Rien ne change avant « Mettre au brouillard » : un choix s’annule. Les comptes créés sont ajoutés au plan <b>seulement s’ils servent</b> à une écriture importée.</li>
+  <li><b>Un mois clos ne reçoit rien</b> (règle de FE-160, lue en direct) : une pièce de juin ou de juillet est refusée en une phrase, avec un lien vers la clôture du mois. Une date qui n’existe pas (31/09), un montant à centimes, une ligne sans compte, un journal que le dossier n’a pas, une année qui n’est pas l’exercice sont dits chacun en une phrase, avec la ligne du fichier.</li>
+  <li><b>Les écritures prêtes partent sans attendre les autres</b> (choix par défaut de la maquette, <b>contrat à confirmer</b> : STORY-1173 dit « contrôle d’équilibre par pièce » sans dire si le fichier passe entier ou pas du tout). Celles qui posent problème restent ici ; on les corrige et on redépose le fichier : <b>ce qui est déjà au brouillard n’est jamais repris</b>.</li>
+  <li><b>Un fichier importé deux fois ne crée rien de plus</b>, de deux façons : par l’<b>empreinte du fichier</b> (« Ce fichier a déjà été importé le 29/11/2026 par Awa Diallo : rien n’a été ajouté. ») et, plus finement, par <b>pièce</b> (même journal, même pièce, même date, même montant : une écriture déjà au journal ou déjà au brouillard est reconnue, même dans un autre fichier). Le fichier exporté par Prospera, redéposé, est reconnu pour ce qu’il est : « Ce fichier est celui que Prospera a exporté : les écritures qu’il porte sont déjà dans la comptabilité ».</li>
+  <li><b>Tout arrive au brouillard avec sa provenance</b> : chaque écriture importée porte « Import · brouillard » (même famille que les provenances de FE-159), le fichier d’où elle vient et son empreinte ; <b>aucune n’est validée</b>, ni par l’import ni plus tard sans le geste d’un humain du cabinet (FE-159, ou la validation en masse de FE-171). Les numéros du fichier ne sont pas repris : Prospera numérote à la validation. « Retirer du brouillard » défait un import (les comptes créés restent au plan).</li>
+  <li><b>Droits</b> : lire le fichier est libre ; importer, créer un compte, choisir un compte, retirer demandent le droit de passer des écritures (<b>l’associé seul</b> pour la comptabilité du cabinet, comme FE-159 et FE-163). Module non ouvert : une phrase et « Demander l’ouverture ». Aucun code de refus à l’écran.</li>
+  <li><b>Deux comptabilités</b> : <b>Ets Kossi Distribution</b> (le fichier d’exemple sort de son ancien logiciel, de fin juin à fin octobre : 27 écritures, 62 lignes) et <b>notre propre comptabilité</b> (6 charges de septembre et d’octobre dont aucun compte n’est encore au plan).</li>
+  <li><b>Le dossier « importé de Sage (exemple) » de FE-148 n’est pas réutilisé</b> : son propre encadré dit que ce n’est pas Ets Kossi (exercice 2024, plan seulement, aucune écriture). Le cas de reprise est joué sur Ets Kossi, dont le plan, les mois clos et le journal sont ceux des écrans voisins.</li>
+  </ul></div>
+                    <div class="dc-note" data-note><b>FE-169 · routes.</b> Relevé le 30/11 en lecture seule sur <code>origin/dev</code> de <code>prospera-comptabilite-service</code> : <b>aucun import d’écritures n’existe</b> (pas de dossier <code>import-ecritures</code>). Existent seulement <code>src/plan-propre/import-sage.ts</code> et <code>import-du-plan.service.ts</code> (l’import du <b>plan</b> et des journaux depuis un export Sage, FE-148 : aperçu, empreinte du fichier, plan versionné) et les schémas <code>src/instance/contrat/import-c13-*.schema.json</code> (le contrat de reprise du moteur d’installation) : le vocabulaire en est repris (aperçu avant écriture, empreinte du fichier, « refus nommé »), rien n’est contredit. <b>Contrat à confirmer</b> : <code>POST /api/v1/dossiers/{d}/exercices/{e}/imports/ecritures/apercu</code> (fichier en multipart → <code>{ format, empreinte, ecritures, lignes, du, au, deja, problemes[], comptesAbsents[] }</code>, rien n’est écrit) ; <code>POST …/imports/ecritures</code> <code>{ empreinte, decisions: { comptes: { creer[], remplacer[{de, vers}] } } }</code> (rejoue l’aperçu côté serveur avec les décisions, écrit les écritures au brouillard avec <code>provenance: "import"</code> et l’empreinte du fichier ; idempotent par empreinte et par pièce) ; <code>GET …/imports/ecritures</code> (l’historique) ; <code>DELETE …/imports/ecritures/{i}</code> (retire du brouillard) ; <code>GET …/imports/ecritures/modele</code> (le CSV documenté) ; « Créer ce compte » = une nouvelle version du plan du dossier (<code>plan-propre</code>, FE-148). Droit à nommer (D) : <code>comptabilite:ecriture:importer</code> (supposé). Événement à émettre : <code>comptabilite.import-ecritures.termine@1</code> (supposé).</div>
+                    <div class="dc-note dc-gap" data-note><b>FE-169 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Backend non commencé</b> (<b>D</b>) : STORY-1173 (8 pts), lot 8, derrière STORY-1158 (B) dont elle lit la forme du fichier. Les colonnes du fichier des écritures sont celles de FE-163 ; si B les change, l’import change avec.</li>
+  <li><b>2 · FE-159 ne connaît pas la provenance « import »</b> (<b>A</b>, écran) : les écritures importées sont montrées <b>dans cet onglet</b> (« Ce qui a été importé »), pas dans « Écritures proposées », qui ne liste que ses quatre flux. À faire à la finition du bloc : que FE-159 liste aussi l’origine « Import de fichier » (et FE-171 pour les actions en masse).</li>
+  <li><b>3 · La clé de reconnaissance d’une pièce</b> (<b>D</b>) : « même journal, même pièce, même date, même montant » est une proposition de la maquette ; l’empreinte du fichier est calculée sur le texte entier. Le serveur dira laquelle fait foi, et ce qui arrive à deux pièces qui portent le même numéro le même jour dans le même journal (la maquette les groupe en une écriture).</li>
+  <li><b>4 · Fichier partiel</b> (<b>D</b>) : « les prêtes partent, les autres attendent » est un choix par défaut (question 1) ; le tout-ou-rien est plus simple à rejouer côté serveur.</li>
+  <li><b>5 · Les mois clos</b> (<b>C</b>, <b>B</b>) : la règle est celle de FE-160 (un mois clos ne reçoit plus rien). Le serveur doit refuser lui-même une écriture datée d’un mois clos ; la maquette ne propose pas de la dater du premier jour du mois ouvert.</li>
+  <li><b>6 · Les journaux</b> (<b>D</b>, <b>A</b>) : un journal que le dossier n’a pas est refusé en une phrase ; <b>aucun geste pour en créer un</b> n’est maquetté (même mécanique que les comptes si l’utilisateur le demande).</li>
+  <li><b>7 · Les tiers</b> (<b>D</b>) : l’auxiliaire est lu et gardé comme texte ; <b>aucun tiers n’est créé</b> à l’import. À décider : rapprochement avec les tiers du dossier, création à la validation.</li>
+  <li><b>8 · Le référentiel des comptes</b> (<b>B</b>) : « Créer ce compte » n’est proposé que pour les numéros dont les trois premiers chiffres sont au référentiel de Prospera (celui de FE-148). Les autres sont refusés avec « Choisir un compte proche ». Le référentiel complet est à confirmer avec le paquet SYSCOHADA.</li>
+  <li><b>9 · Les limites</b> (<b>D</b>) : taille du fichier, nombre de lignes, encodage (la maquette lit en UTF-8 et prévient quand les accents sont abîmés ; Sage exporte souvent en ANSI) : valeurs à fixer. Excel (.xlsx) est refusé avec la consigne d’exporter en CSV.</li>
+  <li><b>10 · Les chiffres du fichier d’exemple sont inventés</b> (<b>A</b>) : montants factices, tiers d’Ets Kossi ailleurs dans le prototype (CEET, SODIGAZ, M. AMEGAN) ; aucun fichier de contribuable lu.</li>
+  <li><b>11 · Bientôt, rien de promis</b> : un format propre à un logiciel (Sage, Ciel, Odoo) lu sans passer par le CSV documenté, la reprise des à-nouveaux et du plan (déjà : FE-148 et l’onglet « À-nouveaux »), une aide de l’assistant pour choisir le compte proche.</li>
+  </ul></div>
+                    <div class="dc-note" data-note><b>FE-169 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-import-fe169.py</code> lit les colonnes, le plan d’Ets Kossi et les mois clos de FE-163, le plan et les écritures du cabinet de FE-159, et le référentiel des comptes de FE-148 ; il <b>fabrique</b> les deux fichiers d’exemple et le modèle, <b>refait le calcul</b> de l’écran (lecture, regroupement par pièce, équilibre, comptes, mois clos) et <b>s’arrête</b> si : une pièce n’est pas dans la catégorie voulue (Ets Kossi : 27 écritures, 62 lignes, 25 équilibrées, 16 prêtes d’emblée ; 2 en mois clos, 4 à comptes créables — 625 trois fois, 632 une fois —, 1 compte que le référentiel ne connaît pas — 658 —, 1 pièce non équilibrée de 18 000 FCFA, 1 ligne sans compte, 1 date qui n’existe pas, 1 montant à centimes) ; un compte « à créer » n’est pas au référentiel ou un compte « absent » est au plan ; une pièce d’exemple est déjà au journal de la comptabilité ; le fichier n’est pas relu à l’identique. <code>window.__lot8d169.verifier()</code> refait le calcul dans la page et le recoupe : l’empreinte SHA-256 de chaque fichier (aussi calculée par le générateur), les compteurs, les comptes absents, le cas « tout réglé » (21 écritures prêtes chez Ets Kossi, 6 chez le cabinet), le second import qui ne crée rien, le fichier exporté par FE-163 relu à l’identique (écritures, lignes, débits, crédits, empreinte) et reconnu comme déjà là, l’état courant (brouillard équilibré, comptes au plan, hors mois clos, provenance « import », historique), l’écran (une carte par problème, aucun geste sans le droit, aucun code), et rappelle <code>__lot8c163.verifier()</code> (qui rappelle FE-159 à FE-162).</div>
+                    <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-169).</b> (1) <b>Un fichier dont une partie est bonne passe-t-il en partie ?</b> Oui par défaut : les écritures prêtes partent au brouillard, les autres attendent sans bloquer ; le tout-ou-rien reste possible. (2) <b>Un compte absent du plan se crée-t-il d’un clic ?</b> Oui par défaut, seulement si le référentiel de Prospera le connaît ; sinon on choisit un compte proche, <b>jamais de compte de repli</b> choisi par la machine. (3) <b>Une pièce d’un mois clos est-elle refusée ?</b> Oui par défaut, sans la dater du mois ouvert. (4) <b>Qui importe ?</b> Le collaborateur chez les clients, l’associé seul dans la comptabilité du cabinet (même droit que FE-159 et FE-163). (5) <b>Un fichier déjà importé est-il reconnu par son empreinte et par pièce ?</b> Oui par défaut : « Ce fichier a déjà été importé : rien n’a été ajouté. »</div>
+                    <div class="dc-note" data-note><b>Pour la démonstration (FE-169).</b> Le chemin en trois gestes chez Ets Kossi : (1) ouvrir l’onglet « Importer des écritures » et cliquer l’exemple « Écritures d’Ets Kossi Distribution tenues jusqu’ici dans l’ancien logiciel » (ou déposer un vrai fichier CSV) : <b>J’ai lu 27 écritures (62 lignes), du 26/06/2026 au 30/10/2026</b> ; (2) « Créer d’un coup les 2 comptes que Prospera connaît (625, 632) », puis, pour le compte 658 que Prospera ne connaît pas, choisir un compte proche dans la liste : <b>21 écritures sont prêtes</b> ; (3) « Mettre les 21 écritures au brouillard » : elles sont au brouillard avec la provenance « import », 6 attendent (deux en mois clos, une non équilibrée, une ligne sans compte, une date qui n’existe pas, un montant à centimes). Puis redéposez le fichier exporté par Prospera : « Ce fichier est celui que Prospera a exporté : l’écriture qu’il porte est déjà dans la comptabilité ».
+                      <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-169).</b> « Remettre à neuf » remet aussi FE-159 à FE-163 à neuf.
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="neuf">Remettre à neuf</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="lu">Ets Kossi : l’exemple lu (27 écritures)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="equilibre">Une pièce non équilibrée, lignes dépliées</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="clos">Une pièce d’un mois clos</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="regle">Comptes réglés : 21 écritures prêtes</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="importe">Importé : 21 au brouillard, 6 en attente</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="retire">Un import retiré du brouillard</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="memefichier">Le même fichier redéposé : rien n’est ajouté (cabinet)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="exportkossi">Le fichier exporté par Prospera : Ets Kossi</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="exportcabinet">Le fichier exporté par Prospera : cabinet</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="illisible">Fichier sans colonne « compte »</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="excel">Fichier Excel</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="cabinet">Comptabilité du cabinet : l’exemple lu</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="ferme">Module non ouvert (bascule)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="sansdroit">Sans le droit de passer des écritures</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="avecdroit">Avec le droit</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="collab">Rôle collaborateur (cabinet)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="associe">Rôle associé</button>
+                      </div>
+                    </div>
+                  </div>
 
                   <!-- ═════ LOT 8 · FE-165 · Le reporting mensuel du dirigeant (EPIC-276, STORY-1164) ═════
                        Un seul onglet, après « Anomalies et export » : une page par mois CLOS, écrite pour le dirigeant (trois messages en phrases simples,
@@ -40238,6 +40502,539 @@
       window.__lot8d168 = { verifier: verifier, etat: function () { assurer(); return P; }, rejouer: function () { banc('neuf'); }, banc: banc, ecran: function () { assurer(); return ecranDe(S(), P); }, html: function (st, p) { return htmlTel(st, p); },
         logique: { controler: controler, televerser: televerser, ecrire: ecrire, notifs: notifs, ecranDe: ecranDe, nbNonLus: nbNonLus, cible: cible, empreinte: empreinte, taille: taille, genererCodes: genererCodes, pNeuf: pNeuf, tNeuf: tNeuf }, donnees: D };
       assurer(); remplir();
+    })();
+    /* ═════ LOT 8 · FE-169 · Importer des écritures depuis un fichier (EPIC-277, STORY-1173) ═════
+       Onglet « Importer des écritures » de l'Atelier, juste après « Anomalies et export » (FE-163), dont il lit le fichier des écritures
+       et dont il est le sens inverse. Un fichier est déposé ; l'écran dit en une phrase ce qu'il a compris, puis les problèmes en phrases,
+       puis un seul geste : « Mettre les N écritures au brouillard ». Rien n'est jamais validé par l'import : tout arrive au brouillard avec la
+       provenance « import ». Les comptes sont résolus sur le plan du dossier (refus nommé, jamais de compte de repli), l'équilibre se contrôle
+       par pièce, un mois clos ne reçoit rien, un fichier importé deux fois ne crée rien de plus. Les données (deux fichiers d'exemple, le
+       modèle, les chiffres attendus) viennent de prototypes/exemples/generer-import-fe169.py ; window.__lot8d169.verifier() refait le calcul
+       et le recoupe en direct avec FE-163 (fichier exporté, journal), FE-160 (mois clos) et le plan des comptes. Aucun code de refus à l'écran. */
+    (function () {
+      var elD = document.getElementById('imeData'), root = document.querySelector('[data-ime-root]');
+      if (!elD || !root) return;
+      var D0 = JSON.parse(elD.textContent), S = null, U = null;
+      var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+      function cp(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function fr(n) { return String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+      function fcfa(n) { return fr(n) + ' FCFA'; }
+      function jjmmaa(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
+      function qui() { return admin() ? 'Awa Diallo' : 'Kofi Santos'; }
+      function droit() { return !U.sansDroit && (admin() || U.compta !== 'cabinet'); }
+      function compta(id) { var r = null; D0.comptas.forEach(function (c) { if (c.id === id) r = c; }); return r; }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+      var IC = { ok: ico('<path d="M20 6 9 17l-5-5"/>'), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>', 15), lock: ico('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 14), up: ico('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/>', 22) };
+      function aller(tab) { var t = document.querySelector('.atl-tab[data-atl-tab="' + tab + '"]'); if (t) t.click(); }
+      /* ── SHA-256 (même fonction que FE-163, vérifiée contre les vecteurs de test) ── */
+      var K256 = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+      function sha256(str) {
+        var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], m = unescape(encodeURIComponent(str)), l = m.length, w = [], i, j, a, W, g0, g1, s0, s1, e, ae, S1, ch, t1, S0, mj;
+        for (i = 0; i < l; i++) w[i >> 2] |= m.charCodeAt(i) << (24 - (i % 4) * 8);
+        w[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
+        w[(((l + 8) >> 6) << 4) + 15] = l * 8;
+        for (j = 0; j < w.length; j += 16) {
+          a = H.slice(); W = [];
+          for (i = 0; i < 64; i++) {
+            if (i < 16) W[i] = w[j + i] | 0;
+            else { g0 = W[i - 15]; g1 = W[i - 2]; s0 = ((g0 >>> 7) | (g0 << 25)) ^ ((g0 >>> 18) | (g0 << 14)) ^ (g0 >>> 3); s1 = ((g1 >>> 17) | (g1 << 15)) ^ ((g1 >>> 19) | (g1 << 13)) ^ (g1 >>> 10); W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0; }
+            e = a[4]; ae = a[0];
+            S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7)); ch = (e & a[5]) ^ (~e & a[6]); t1 = (a[7] + S1 + ch + K256[i] + W[i]) | 0;
+            S0 = ((ae >>> 2) | (ae << 30)) ^ ((ae >>> 13) | (ae << 19)) ^ ((ae >>> 22) | (ae << 10)); mj = (ae & a[1]) ^ (ae & a[2]) ^ (a[1] & a[2]);
+            a = [(t1 + ((S0 + mj) | 0)) | 0, a[0], a[1], a[2], (a[3] + t1) | 0, a[4], a[5], a[6]];
+          }
+          for (i = 0; i < 8; i++) H[i] = (H[i] + a[i]) | 0;
+        }
+        return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+      }
+
+      /* ═════ Les voisins, lus en direct ═════ */
+      function s160() { try { var s = window.__lot8c160 && window.__lot8c160.etat(); return s && s.mois ? s : null; } catch (x) { return null; } }
+      function dernierClos(c) {
+        var s = s160(), m = s && s.mois && s.mois[c], n = 0, i;
+        if (!m) return D0.closJusquaMois;
+        for (i = 0; i < 12; i++) { if (m[i].statut === 'CLOS') n = i + 1; else break; }
+        return n;
+      }
+      function j163(c) { try { return (window.__lot8c163 && window.__lot8c163.journal(c)) || []; } catch (x) { return []; } }
+      function fichier163(c) { try { return window.__lot8c163 ? window.__lot8c163.fichier(c) : null; } catch (x) { return null; } }
+      function nomExport(c, f) { return 'ecritures-' + D0.annee + '-01-a-' + f.jusquau + '-' + c + '.csv'; }
+      function total(e) { var d = 0, c = 0; e.lignes.forEach(function (l) { d += l.debit; c += l.credit; }); return Math.max(d, c); }
+
+      /* ═════ Lire le fichier : colonnes reconnues, une ligne = un mouvement, les lignes d'une même pièce forment une écriture ═════ */
+      var ALIAS = { journal: ['journal', 'jnl', 'code journal'], date: ['date', 'date d ecriture', 'date ecriture'], piece: ['piece', 'n piece', 'no piece', 'numero de piece', 'reference'],
+        compte: ['compte', 'compte general', 'n compte', 'numero de compte'], auxiliaire: ['auxiliaire', 'tiers', 'compte tiers'], libelle: ['libelle', 'designation', 'intitule'],
+        debit: ['debit'], credit: ['credit'], numero: ['numero', 'n ecriture', 'numero d ecriture'], date_validation: ['date validation'], auteur: ['auteur'], origine: ['origine'], lettrage: ['lettrage'] };
+      var NOMCOL = { journal: 'journal', date: 'date', piece: 'pièce', compte: 'compte', libelle: 'libellé', debit: 'débit', credit: 'crédit', numero: 'numéro' };
+      function norm(s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').replace(/^ | $/g, ''); }
+      function sniff(l) { var n = { ';': 0, ',': 0, '\t': 0 }; Object.keys(n).forEach(function (k) { n[k] = l.split(k).length - 1; }); return n[';'] >= n[','] && n[';'] >= n['\t'] ? ';' : (n[','] >= n['\t'] ? ',' : '\t'); }
+      function champs(l, sep) {
+        var out = [], cur = '', q = false, i, ch;
+        for (i = 0; i < l.length; i++) {
+          ch = l.charAt(i);
+          if (q) { if (ch === '"' && l.charAt(i + 1) === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+          else if (ch === '"') q = true;
+          else if (ch === sep) { out.push(cur); cur = ''; }
+          else cur += ch;
+        }
+        out.push(cur); return out;
+      }
+      function montantDe(s) {
+        var t = String(s == null ? '' : s).replace(/[\s  ]/g, ''), m;
+        if (t === '') return { v: 0 };
+        if (/^\d+$/.test(t)) return { v: +t };
+        m = /^(\d+)[.,](\d+)$/.exec(t);
+        if (m) return /^0+$/.test(m[2]) ? { v: +m[1] } : { err: 'centimes' };
+        if (t.charAt(0) === '-') return { err: 'negatif' };
+        return { err: 'illisible' };
+      }
+      function dateIso(b) {
+        var s = String(b == null ? '' : b).trim(), m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s), a, mo, j, d;
+        if (m) { j = +m[1]; mo = +m[2]; a = +m[3]; }
+        else { m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (!m) return null; a = +m[1]; mo = +m[2]; j = +m[3]; }
+        d = new Date(Date.UTC(a, mo - 1, j));
+        if (d.getUTCFullYear() !== a || d.getUTCMonth() !== mo - 1 || d.getUTCDate() !== j) return null;
+        return d.toISOString().slice(0, 10);
+      }
+      function lire(texte) {
+        var R = { ok: false, refus: null, avert: [], format: null, nbLignes: 0, ecritures: [] }, t = String(texte == null ? '' : texte), raw, sep, ent, col = {}, prosp, req, manque, grp = {}, i, k, j;
+        if (t.charCodeAt(0) === 0xFEFF) t = t.slice(1);
+        if (t.indexOf('\u0000') >= 0 || /^PK/.test(t)) { R.refus = 'Ce fichier n’est pas un fichier texte. Dans votre logiciel ou votre tableur, exportez-le en « CSV » (séparateur point-virgule) puis déposez-le de nouveau.'; return R; }
+        raw = t.split(/\r\n|\n|\r/);
+        if (!raw.some(function (l) { return l.replace(/[\s;,]/g, '') !== ''; })) { R.refus = 'Ce fichier est vide : il n’y a aucune écriture à lire.'; return R; }
+        i = 0; while (raw[i].replace(/[\s;,]/g, '') === '') i++;
+        sep = sniff(raw[i]); ent = champs(raw[i], sep).map(norm);
+        Object.keys(ALIAS).forEach(function (n) { for (j = 0; j < ent.length; j++) if (ALIAS[n].indexOf(ent[j]) >= 0 && col[n] === undefined) { col[n] = j; break; } });
+        prosp = col.numero !== undefined && col.date_validation !== undefined && col.auteur !== undefined && col.origine !== undefined;
+        req = prosp ? ['journal', 'date', 'numero', 'compte', 'libelle', 'debit', 'credit'] : ['journal', 'date', 'piece', 'compte', 'libelle', 'debit', 'credit'];
+        manque = req.filter(function (n) { return col[n] === undefined; });
+        if (manque.length) {
+          R.refus = 'Je ne peux pas lire ce fichier : il manque ' + (manque.length > 1 ? 'les colonnes ' + manque.map(function (n) { return '« ' + NOMCOL[n] + ' »'; }).join(' et ') : 'la colonne « ' + NOMCOL[manque[0]] + ' »') + '. Les colonnes attendues sont : journal, date, pièce, compte, libellé, débit, crédit (et, si vous les avez, auxiliaire). Le modèle à télécharger montre à quoi le fichier ressemble.';
+          return R;
+        }
+        R.format = prosp ? 'PROSPERA' : 'CSV';
+        for (k = i + 1; k < raw.length; k++) {
+          if (raw[k].replace(/[\s;,]/g, '') === '') continue;
+          var c = champs(raw[k], sep), g = function (n) { return col[n] === undefined ? '' : String(c[col[n]] == null ? '' : c[col[n]]).trim(); };
+          var d = montantDe(g('debit')), cr = montantDe(g('credit')), l = { n: k + 1, compte: g('compte'), aux: g('auxiliaire'), debit: d.v || 0, credit: cr.v || 0, err: d.err || cr.err || null }, key;
+          if (!l.err) { if (l.debit && l.credit) l.err = 'deux'; else if (!l.debit && !l.credit) l.err = 'vide'; }
+          key = prosp ? g('journal') + '|' + g('numero') : g('journal') + '|' + g('date') + '|' + g('piece');
+          if (!grp[key]) { grp[key] = { cle: key, journal: g('journal'), dateBrute: g('date'), piece: prosp ? g('piece') : g('piece'), num: prosp ? g('numero') : '', lib: g('libelle'), lignes: [] }; R.ecritures.push(grp[key]); }
+          grp[key].lignes.push(l); R.nbLignes++;
+        }
+        if (!R.ecritures.length) { R.refus = 'Ce fichier ne contient que la ligne des titres : il n’y a aucune écriture à lire.'; return R; }
+        if (t.indexOf('�') >= 0) R.avert.push('Des lettres accentuées semblent abîmées : enregistrez le fichier en « UTF-8 » dans votre logiciel pour que les libellés restent lisibles.');
+        R.ok = true; return R;
+      }
+
+      /* ═════ Étudier le fichier contre le plan du dossier : prêtes, en attente, déjà là ═════ */
+      function planDe(c, plus) { var p = {}; Object.keys(D0.plan[c]).forEach(function (n) { p[n] = D0.plan[c][n]; }); Object.keys(plus || {}).forEach(function (n) { p[n] = plus[n]; }); return p; }
+      function creable(n) { return !!D0.ref[String(n).slice(0, 3)]; }
+      function libRef(n) { return D0.ref[String(n).slice(0, 3)] || ''; }
+      function dejaDe(c, e, J, brou) {
+        var g = e.g, tot = Math.max(e.debit, e.credit), i, x;
+        if (e.erreur || !e.iso) return null;
+        for (i = 0; i < J.length; i++) { x = J[i]; if (g.num && x.num === g.num && x.journal === g.journal) return { ou: 'journal', ref: x.num || x.id }; if (x.journal === g.journal && g.piece && x.piece === g.piece && x.date === e.iso && total(x) === tot) return { ou: 'journal', ref: x.num || x.id }; }
+        for (i = 0; i < brou.length; i++) { x = brou[i]; if (x.cle === g.cle || (x.journal === g.journal && g.piece && x.piece === g.piece && x.date === e.iso && x.total === tot)) return { ou: 'brouillard', ref: x.id }; }
+        return null;
+      }
+      function etudierSur(c, L, ctx) {
+        var P = planDe(c, ctx.planPlus), clos = dernierClos(c), J = j163(c), R = { L: L, E: [], prets: [], attente: [], deja: [], comptes: [], cartes: [], du: null, au: null, nL: L.nbLignes, equilibrees: 0, debit: 0, credit: 0 }, idx = {};
+        L.ecritures.forEach(function (g) {
+          var e = { g: g, iso: dateIso(g.dateBrute), debit: 0, credit: 0, probs: [], statut: null, deja: null, erreur: false };
+          g.lignes.forEach(function (l) { e.debit += l.debit; e.credit += l.credit; if (l.err) e.erreur = true; });
+          R.debit += e.debit; R.credit += e.credit;
+          var lm = g.lignes.filter(function (l) { return l.err; }); if (lm.length) e.probs.push({ t: 'montant', ligne: lm[0], nb: lm.length });
+          var ls = g.lignes.filter(function (l) { return !l.compte; }); if (ls.length) e.probs.push({ t: 'sans_compte', ligne: ls[0], nb: ls.length });
+          if (!e.iso) e.probs.push({ t: 'date' });
+          else {
+            if (!R.du || e.iso < R.du) R.du = e.iso; if (!R.au || e.iso > R.au) R.au = e.iso;
+            if (+e.iso.slice(0, 4) !== D0.annee) e.probs.push({ t: 'exercice' });
+            else if (+e.iso.slice(5, 7) <= clos) e.probs.push({ t: 'clos', mois: +e.iso.slice(5, 7) });
+          }
+          if (!D0.journaux[g.journal]) e.probs.push({ t: 'journal' });
+          if (!e.erreur && e.debit !== e.credit) e.probs.push({ t: 'equilibre', ecart: Math.abs(e.debit - e.credit), cote: e.debit > e.credit ? 'crédit' : 'débit' });
+          if (!e.erreur && e.debit === e.credit) R.equilibrees++;
+          e.deja = dejaDe(c, e, J, ctx.brou);
+          g.lignes.forEach(function (l) {
+            if (!l.compte || P[l.compte] || e.deja) return;
+            var a = idx[l.compte];
+            if (!a) { a = idx[l.compte] = { compte: l.compte, lignes: 0, ecrs: [], libs: [], creable: creable(l.compte), lib: libRef(l.compte), dec: ctx.dec[l.compte] || null }; R.comptes.push(a); }
+            a.lignes++; if (a.ecrs.indexOf(g.cle) < 0) { a.ecrs.push(g.cle); a.libs.push(g.lib || g.piece); }
+            if (e.probs.filter(function (p) { return p.t === 'compte' && p.compte === l.compte; }).length === 0) e.probs.push({ t: 'compte', compte: l.compte, resolu: !!a.dec });
+          });
+          e.statut = e.deja ? 'DEJA' : (e.probs.filter(function (p) { return !(p.t === 'compte' && p.resolu); }).length ? 'ATTENTE' : 'PRETE');
+          R.E.push(e); (e.statut === 'DEJA' ? R.deja : e.statut === 'ATTENTE' ? R.attente : R.prets).push(e);
+        });
+        R.comptes.sort(function (a, b) { return a.compte < b.compte ? -1 : a.compte > b.compte ? 1 : 0; });
+        return R;
+      }
+      function etudier(c) { var cur = S.cur[c]; return cur && cur.lecture.ok ? etudierSur(c, cur.lecture, { dec: S.dec[c], planPlus: S.planPlus[c], brou: S.brou[c] }) : null; }
+      function lignesEff(e, dec) { return e.g.lignes.map(function (l) { var d = dec[l.compte]; return { compte: d && d.t === 'proche' ? d.vers : l.compte, orig: l.compte, aux: l.aux || '', debit: l.debit, credit: l.credit }; }); }
+      function construire(c, e, dec, id, imp, nom) {
+        return { id: id, cle: e.g.cle, import: imp, journal: e.g.journal, date: e.iso, piece: e.g.piece, lib: e.g.lib, total: Math.max(e.debit, e.credit), lignes: lignesEff(e, dec), statut: 'BROUILLARD', origine: 'IMPORT', fichier: nom, par: qui(), le: D0.auj };
+      }
+      function proches(c, n) {
+        var P = planDe(c, S.planPlus[c]), pad = function (x) { return +((String(x) + '000000').slice(0, 6)); }, k = String(n).charAt(0), t = pad(n);
+        return Object.keys(P).filter(function (x) { return x.charAt(0) === k && x !== n; }).sort(function (a, b) { return Math.abs(pad(a) - t) - Math.abs(pad(b) - t) || (a < b ? -1 : 1); }).slice(0, 8);
+      }
+      function nomPlan(c, n) { var P = planDe(c, S.planPlus[c]); return n + ' · ' + (P[n] || ''); }
+
+      /* ═════ Le dépôt ═════ */
+      function charger(c, nom, texte, octets) {
+        var L = lire(texte);
+        S.cur[c] = { nom: nom, texte: texte, sha: sha256(texte), octets: octets != null ? octets : unescape(encodeURIComponent(texte)).length, lecture: L };
+        S.dec[c] = {};
+        U.voir = {}; U.msg = null;
+      }
+      function nomFichierDe(f) { return f && f.name ? f.name : 'fichier.csv'; }
+      function deposer(f) {
+        var c = U.compta, nom = nomFichierDe(f), rd;
+        if (/\.(xlsx?|xlsm|ods|pdf|docx?|zip)$/i.test(nom)) { S.cur[c] = { nom: nom, texte: '', sha: '', octets: f.size || 0, lecture: { ok: false, refus: 'Ce fichier n’est pas un fichier texte. Dans votre logiciel ou votre tableur, exportez-le en « CSV » (séparateur point-virgule) puis déposez-le de nouveau.', avert: [], ecritures: [] } }; S.dec[c] = {}; U.msg = null; return rend(); }
+        rd = new FileReader();
+        rd.onload = function () { charger(c, nom, String(rd.result), f.size); rend(); };
+        rd.onerror = function () { S.cur[c] = { nom: nom, texte: '', sha: '', octets: 0, lecture: { ok: false, refus: 'Je n’ai pas pu ouvrir ce fichier. Essayez de le déposer de nouveau.', avert: [], ecritures: [] } }; rend(); };
+        rd.readAsText(f, 'utf-8');
+      }
+      function telecharger(nom, txt) {
+        try { var b = new Blob([txt], { type: 'text/plain;charset=utf-8' }), u = URL.createObjectURL(b), l = document.createElement('a'); l.href = u; l.download = nom; document.body.appendChild(l); l.click(); document.body.removeChild(l); setTimeout(function () { URL.revokeObjectURL(u); }, 500); }
+        catch (x) { notify('info', 'Téléchargement', 'Le fichier « ' + nom + ' » est prêt, mais ce navigateur ne le télécharge pas depuis l’aperçu.'); }
+      }
+      function dejaImporte(c, sha) { var r = null; (S.imports[c] || []).forEach(function (i) { if (i.sha === sha && !i.retire) r = i; }); return r; }
+      function pretsTotal() { var n = 0; if (!S) return 0; D0.comptas.forEach(function (x) { var R = etudier(x.id); if (R) n += R.prets.length; }); return n; }
+
+      /* ═════ Rendu ═════ */
+      function pastille() {
+        var cnt = document.querySelector('.atl-tab[data-atl-tab="importecr"] .count'); if (!cnt || !S) return;
+        if (!S.ouvert) { cnt.textContent = 'Bientôt'; return; }
+        var n = pretsTotal(); cnt.textContent = n ? n + ' à importer' : 'Importer';
+      }
+      var FMT = { PROSPERA: 'Fichier des écritures de Prospera', CSV: 'Fichier CSV au format documenté' };
+      function ligneTable(e, dec) {
+        var h = '<div class="ime-sc"><table class="ime-tbl"><thead><tr><th>Ligne du fichier</th><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead><tbody>';
+        e.g.lignes.forEach(function (l) {
+          var d = dec && dec[l.compte];
+          h += '<tr' + (l.err || !l.compte ? ' class="neg"' : '') + '><td>' + l.n + '</td><td><span class="cpt">' + esc(l.compte || 'à choisir') + '</span>' + (d && d.t === 'proche' ? ' → <span class="cpt">' + esc(d.vers) + '</span>' : '') + (l.aux ? ' <small>' + esc(l.aux) + '</small>' : '') + '</td><td class="n">' + (l.debit ? fr(l.debit) : '') + '</td><td class="n">' + (l.credit ? fr(l.credit) : '') + '</td></tr>';
+        });
+        return h + '</tbody></table></div>';
+      }
+      function intituleEcr(e) { return '« ' + esc(e.g.piece || e.g.lib || 'sans numéro') + ' »' + (e.iso ? ' du ' + jjmmaa(e.iso) : (e.g.dateBrute ? ' datée du ' + esc(e.g.dateBrute) : '')); }
+      function phraseProbleme(e, p) {
+        var g = e.g, t = intituleEcr(e);
+        switch (p.t) {
+          case 'equilibre': return 'La pièce ' + t + ' n’est pas équilibrée : ' + fcfa(e.debit) + ' au débit, ' + fcfa(e.credit) + ' au crédit, il manque ' + fcfa(p.ecart) + ' au ' + p.cote + '. Prospera n’ajoute rien pour l’équilibrer.';
+          case 'clos': return 'La pièce ' + t + ' est datée ' + (/^[aeiou]/.test(MOIS[p.mois - 1]) ? 'd’' : 'de ') + MOIS[p.mois - 1] + ', un mois déjà clos : elle ne peut pas être ajoutée.';
+          case 'date': return 'La pièce ' + t + ' a une date qui n’existe pas (' + esc(g.dateBrute || 'vide') + ').';
+          case 'exercice': return 'La pièce ' + t + ' n’est pas de l’exercice ' + D0.annee + ' : elle ne peut pas être ajoutée à cette comptabilité.';
+          case 'journal': return 'La pièce ' + t + ' est dans un journal que ce dossier n’a pas (« ' + esc(g.journal || 'vide') + ' »). Prospera ne crée pas de journal à l’import.';
+          case 'sans_compte': return 'La pièce ' + t + ' a une ligne sans compte (ligne ' + p.ligne.n + ' du fichier). Prospera ne choisit jamais un compte à votre place.';
+          case 'montant': {
+            var l = p.ligne, w = l.err === 'centimes' ? 'a un montant avec des centimes : le franc CFA n’en a pas' : l.err === 'negatif' ? 'a un montant négatif : mettez-le dans l’autre colonne' : l.err === 'deux' ? 'a un débit et un crédit sur la même ligne' : l.err === 'vide' ? 'n’a ni débit ni crédit' : 'a un montant illisible';
+            return 'La ligne ' + l.n + ' de la pièce ' + t + ' ' + w + (p.nb > 1 ? ' (et ' + pl(p.nb - 1, 'autre ligne', 'autres lignes') + ' dans le même cas)' : '') + '.';
+          }
+        }
+        return '';
+      }
+      function aideProbleme(p) {
+        if (p.t === 'equilibre') return 'Corrigez-la dans votre logiciel et redéposez le fichier : ce qui est déjà au brouillard ne sera pas doublé.';
+        if (p.t === 'clos') return 'Pour l’ajouter, il faudrait d’abord rouvrir le mois dans la clôture.';
+        if (p.t === 'date' || p.t === 'montant' || p.t === 'sans_compte') return 'Corrigez la ligne dans le fichier et redéposez-le : ce qui est déjà au brouillard ne sera pas doublé.';
+        return '';
+      }
+      function carteCompte(c, a, dp) {
+        var d = a.dec, h = '<div class="ime-card' + (d ? ' fait' : ' att') + '" data-ime-prob="compte:' + esc(a.compte) + '"><div class="top"><div><div class="t">' + (d ? IC.ok + ' ' : '') + 'Le compte <span class="cpt">' + esc(a.compte) + '</span> n’est pas dans le plan de ' + esc(compta(c).court) + '</div>';
+        h += '<small>' + pl(a.lignes, 'ligne', 'lignes') + ' dans ' + pl(a.ecrs.length, 'écriture', 'écritures') + ' (' + esc(a.libs.slice(0, 2).join(' ; ')) + (a.libs.length > 2 ? ' et ' + (a.libs.length - 2) + ' autre' + (a.libs.length > 3 ? 's' : '') : '') + ').</small>';
+        if (!d) h += '<small>' + (a.creable ? 'Prospera connaît ce numéro : « ' + esc(a.lib) + ' ».' : 'Ce numéro n’est pas dans le référentiel que Prospera propose : on ne le crée pas, il faut choisir un compte du plan.') + '</small>';
+        h += '</div><div class="acts">';
+        if (d) {
+          h += '<span class="ime-pill ok">' + (d.t === 'creer' ? 'Sera créé : ' + esc(a.compte) + ' · ' + esc(d.lib) : 'Sera remplacé par ' + esc(nomPlan(c, d.vers))) + '</span> <button type="button" class="btn btn-ghost btn-sm" data-ime-act="defaire" data-id="' + esc(a.compte) + '" data-ime-droit="1"' + (dp ? '' : ' disabled') + '>Annuler</button>';
+        } else {
+          if (a.creable) h += '<button type="button" class="btn btn-primary btn-sm" data-ime-act="creer" data-id="' + esc(a.compte) + '" data-ime-droit="1"' + (dp ? '' : ' disabled') + '>Créer ce compte</button>';
+          h += '<select data-ime-proche="' + esc(a.compte) + '" data-ime-droit="1" aria-label="Choisir un compte proche pour ' + esc(a.compte) + '"' + (dp ? '' : ' disabled') + '><option value="">Choisir un compte proche…</option>' + proches(c, a.compte).map(function (n) { return '<option value="' + esc(n) + '">' + esc(nomPlan(c, n)) + '</option>'; }).join('') + '</select>';
+        }
+        return h + '</div></div></div>';
+      }
+      function carteEcriture(c, e, p) {
+        var cle = e.g.cle + '#' + p.t + (p.ligne ? ':' + p.ligne.n : ''), open = !!U.voir[cle], aide = aideProbleme(p);
+        var h = '<div class="ime-card att" data-ime-prob="' + esc(cle) + '"><div class="top"><div><div class="t"><span class="ime-pill warn">À corriger dans le fichier</span></div><div class="ime-ph">' + phraseProbleme(e, p) + '</div>' + (aide ? '<small>' + aide + '</small>' : '') + '</div>';
+        h += '<div class="acts"><button type="button" class="btn btn-ghost btn-sm" data-ime-act="voir" data-id="' + esc(cle) + '" aria-expanded="' + open + '">' + (open ? 'Masquer les lignes' : 'Voir les lignes') + '</button>' + (p.t === 'clos' ? '<button type="button" class="btn btn-ghost btn-sm" data-ime-act="cloture">La clôture du mois</button>' : '') + '</div></div>';
+        if (open) h += '<div class="foot" style="display:block">' + ligneTable(e, S.dec[c]) + '</div>';
+        return h + '</div>';
+      }
+      function nbCartes(R) { var n = R.comptes.length; R.E.forEach(function (e) { if (e.statut !== 'DEJA') e.probs.forEach(function (p) { if (p.t !== 'compte') n++; }); }); return n; }
+      function resteAFaire(c, R) {
+        var dp = droit(), h = '', cartes = [];
+        R.comptes.forEach(function (a) { cartes.push(carteCompte(c, a, dp)); });
+        R.E.forEach(function (e) { if (e.statut === 'DEJA') return; e.probs.forEach(function (p) { if (p.t !== 'compte') cartes.push(carteEcriture(c, e, p)); }); });
+        if (!cartes.length) return '';
+        var nc = R.comptes.filter(function (a) { return !a.dec && a.creable; });
+        h += '<h4 class="ime-h">Ce qui reste à régler</h4>';
+        if (nc.length > 1) h += '<div class="ime-acts"><button type="button" class="btn btn-ghost btn-sm" data-ime-act="creertous" data-ime-droit="1"' + (dp ? '' : ' disabled') + '>Créer d’un coup les ' + nc.length + ' comptes que Prospera connaît (' + nc.map(function (a) { return esc(a.compte); }).join(', ') + ')</button></div>';
+        h += '<div class="ime-list" data-ime-liste>' + cartes.join('') + '</div>';
+        return h;
+      }
+      function listeEcritures(arr, dec, att) {
+        return '<ul class="ime-ol">' + arr.map(function (e) { return '<li><b>' + jjmmaa(e.iso) + '</b> · ' + esc(D0.journaux[e.g.journal] || e.g.journal) + ' · ' + esc(e.g.piece) + ' · ' + esc(e.g.lib) + ' <span class="ime-m">' + fcfa(Math.max(e.debit, e.credit)) + '</span>' + (att && e.deja ? ' <small>' + (e.deja.ou === 'journal' ? 'déjà dans la comptabilité (' + esc(e.deja.ref) + ')' : 'déjà au brouillard (' + esc(e.deja.ref) + ')') + '</small>' : '') + '</li>'; }).join('') + '</ul>';
+      }
+      function hero(c, R, cur) {
+        var dp = droit(), n = R.prets.length, nA = R.attente.length, nD = R.deja.length, nE = R.E.length, dej = dejaImporte(c, cur.sha), f = fichier163(c), exporte = f && f.sha === cur.sha;
+        if (dej && !n && !nA) return '<div class="ime-hero ok" data-ime-hero="deja-fichier"><div><b>' + IC.ok + ' Ce fichier a déjà été importé le ' + jjmmaa(dej.le) + ' par ' + esc(dej.par) + ' : rien n’a été ajouté.</b><span class="sub">Ses ' + pl(nE, 'écriture est', 'écritures sont') + ' déjà au brouillard. Importer le même fichier deux fois ne crée jamais rien de plus.</span></div><div class="ime-acts"><button type="button" class="btn btn-ghost" data-ime-act="autre">Choisir un autre fichier</button></div></div>';
+        if (nD === nE) return '<div class="ime-hero ok" data-ime-hero="deja"><div><b>' + IC.ok + ' ' + (exporte ? 'Ce fichier est celui que Prospera a exporté' + (S.expDate ? ' le ' + jjmmaa(S.expDate) : '') + ' : ' + (nE > 1 ? 'ses ' + nE + ' écritures sont' : 'son écriture est') + ' déjà dans la comptabilité, rien n’a été ajouté.' : (nE > 1 ? 'Les ' + nE + ' écritures de ce fichier sont' : 'L’écriture de ce fichier est') + ' déjà ' + (R.deja.every(function (e) { return e.deja.ou === 'brouillard'; }) ? 'au brouillard' : 'dans la comptabilité') + ' : rien n’a été ajouté.') + '</b><span class="sub">Une pièce déjà là (même journal, même pièce, même date, même montant) n’est jamais reprise une seconde fois.</span></div><div class="ime-acts"><button type="button" class="btn btn-ghost" data-ime-act="autre">Choisir un autre fichier</button></div></div>';
+        var phrase = 'J’ai lu ' + pl(nE, 'écriture', 'écritures') + ' (' + pl(R.nL, 'ligne', 'lignes') + ')' + (R.du ? ', du ' + jjmmaa(R.du) + ' au ' + jjmmaa(R.au) : '') + '.';
+        var sub = (R.equilibrees === nE ? 'Toutes sont équilibrées. ' : pl(R.equilibrees, 'est équilibrée', 'sont équilibrées') + '. ');
+        sub += n ? pl(n, 'peut aller', 'peuvent aller') + ' au brouillard tout de suite' : 'Aucune ne peut encore aller au brouillard';
+        sub += nA ? ', ' + pl(nA, 'attend', 'attendent') + ' un geste de votre part ou une correction du fichier (ci-dessous), sans bloquer les autres.' : '.';
+        if (nD) sub += ' ' + pl(nD, 'est', 'sont') + ' déjà ' + (R.deja.every(function (e) { return e.deja.ou === 'brouillard'; }) ? 'au brouillard' : 'dans la comptabilité') + '.';
+        var h = '<div class="ime-hero' + (n ? '' : (nA ? (nD ? '' : ' bad') : ' ok')) + '" data-ime-hero="lu"><div><b>' + phrase + '</b><span class="sub">' + sub + '</span></div><div class="ime-acts">';
+        h += '<button type="button" class="btn btn-primary" data-ime-act="importer" data-ime-droit="1"' + (dp && n ? '' : ' disabled') + '>' + (n > 1 ? 'Mettre les ' + n + ' écritures au brouillard' : n === 1 ? 'Mettre l’écriture au brouillard' : 'Rien à mettre au brouillard pour l’instant') + '</button>';
+        h += '</div></div>';
+        if (!dp) h += '<div class="ime-note">' + IC.lock + '<span>' + (U.sansDroit ? 'Vous n’avez pas le droit de passer des écritures : vous pouvez lire le fichier, pas l’importer.' : 'Seul l’associé importe des écritures dans la comptabilité du cabinet : vous pouvez lire le fichier, pas l’importer.') + '</span></div>';
+        if (dej) h += '<div class="ime-note">' + IC.info + '<span>Ce fichier a déjà été importé le ' + jjmmaa(dej.le) + ' : ce qui est déjà au brouillard ne sera pas repris.</span></div>';
+        return h;
+      }
+      function carteFichier(c, cur, R) {
+        var L = cur.lecture, h = '<div class="ime-fich" data-ime-fichier><div><b>' + ico('<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/>', 16) + ' ' + esc(cur.nom) + '</b>';
+        h += '<small>' + (cur.octets ? (cur.octets < 1024 ? cur.octets + ' octets' : (Math.round(cur.octets / 102.4) / 10).toString().replace('.', ',') + ' Ko') : '') + (L.ok ? ' · ' + esc(FMT[L.format]) : '') + (cur.sha ? ' · empreinte ' : '') + (cur.sha ? '<code data-ime-sha title="SHA-256 du fichier : si une seule ligne change, elle change">' + esc(cur.sha.slice(0, 16)) + '…</code>' : '') + '</small></div><button type="button" class="btn btn-ghost btn-sm" data-ime-act="autre">Choisir un autre fichier</button></div>';
+        (L.avert || []).forEach(function (a) { h += '<div class="ime-note warn">' + IC.warn + '<span>' + esc(a) + '</span></div>'; });
+        return h;
+      }
+      function zoneDepot(c, compact) {
+        var h = '<div class="ime-dropzone" data-ime-drop tabindex="0"><div class="ime-up">' + IC.up + '</div><div><b>Déposez le fichier des écritures ici</b><small>Un fichier CSV venu d’un autre logiciel, ou le fichier des écritures que Prospera exporte.</small></div><div class="ime-acts"><label class="btn btn-primary" data-ime-choisir>Choisir un fichier<input type="file" accept=".csv,.txt,text/csv,text/plain,.xlsx,.xls,.pdf" data-ime-file hidden></label></div></div>';
+        h += '<div class="ime-ex" data-ime-exemples><small>Pour essayer :</small> ';
+        h += '<button type="button" class="ime-chip" data-ime-act="exemple">' + esc(D0.exemples[c].lib) + '</button>';
+        var f = fichier163(c);
+        h += '<button type="button" class="ime-chip" data-ime-act="export"' + (f && f.ecritures ? '' : ' disabled') + '>Le fichier exporté par Prospera (' + (f && f.ecritures ? pl(f.ecritures, 'écriture', 'écritures') : 'rien à exporter') + ')</button>';
+        h += '<button type="button" class="ime-chip" data-ime-act="modele">Télécharger le modèle de fichier</button></div>';
+        return h;
+      }
+      function formatDoc() {
+        return '<details class="ime-det" data-ime-det="format"' + (U.ouv.format ? ' open' : '') + '><summary>Comment le fichier doit être fait</summary><div class="ime-fmt"><p>Un fichier texte (CSV, UTF-8), séparateur point-virgule, <b>une ligne par mouvement</b>. Les lignes d’une même pièce (même journal, même date, même numéro de pièce) forment <b>une écriture</b> et doivent s’équilibrer. Les dates s’écrivent JJ/MM/AAAA ou AAAA-MM-JJ, les montants sont des entiers de FCFA.</p><ul class="ime-ol"><li><b>journal</b> : le code d’un journal du dossier (' + Object.keys(D0.journaux).join(', ') + ').</li><li><b>date</b>, <b>pièce</b>, <b>compte</b> (un compte du plan du dossier), <b>libellé</b>, <b>débit</b>, <b>crédit</b> : obligatoires.</li><li><b>auxiliaire</b> : le tiers, facultatif.</li></ul><p>Le fichier des écritures que Prospera exporte (' + D0.colonnes.join(', ') + ') est lu tel quel. Le modèle à télécharger montre une écriture complète.</p></div></details>';
+      }
+      function carteImport(c, i) {
+        var ent = S.brou[c].filter(function (x) { return x.import === i.id; }), open = !!U.ouv['imp' + i.id], dp = droit();
+        var h = '<div class="ime-card' + (i.retire ? ' ferme' : '') + '" data-ime-import="' + esc(i.id) + '"><div class="top"><div><div class="t">' + esc(i.nom) + '</div><small>Importé le ' + jjmmaa(i.le) + ' par ' + esc(i.par) + ' · ' + (i.retire ? 'retiré du brouillard' : pl(i.mises, 'écriture au brouillard', 'écritures au brouillard') + ' sur ' + i.lues + ' lues') + (i.comptesCrees.length ? ' · ' + pl(i.comptesCrees.length, 'compte créé', 'comptes créés') + ' (' + esc(i.comptesCrees.join(', ')) + ')' : '') + '</small><small>Empreinte <code>' + esc(i.sha.slice(0, 16)) + '…</code> · provenance « import »</small></div>';
+        h += '<div class="acts">' + (i.retire ? '' : '<button type="button" class="btn btn-ghost btn-sm" data-ime-act="deplier" data-id="' + esc(i.id) + '" aria-expanded="' + open + '">' + (open ? 'Masquer' : 'Voir ces écritures') + '</button><button type="button" class="btn btn-ghost btn-sm" data-ime-act="retirer" data-id="' + esc(i.id) + '" data-ime-droit="1"' + (dp ? '' : ' disabled') + '>Retirer du brouillard</button>') + '</div></div>';
+        if (open && !i.retire) h += '<div class="foot" style="display:block"><ul class="ime-ol">' + ent.map(function (x) { return '<li><span class="ime-pill info">Import · brouillard</span> <b>' + jjmmaa(x.date) + '</b> · ' + esc(D0.journaux[x.journal] || x.journal) + ' · ' + esc(x.piece) + ' · ' + esc(x.lib) + ' <span class="ime-m">' + fcfa(x.total) + '</span></li>'; }).join('') + '</ul></div>';
+        return h + '</div>';
+      }
+      function rend() {
+        if (!S) return;
+        pastille();
+        if (!S.ouvert) { root.innerHTML = '<div class="ime-head"><div><h3>Importer des écritures</h3></div></div><div class="ime-empty"><p style="margin:0 0 0.6rem">L’import d’écritures n’est pas encore ouvert pour votre cabinet.</p><button type="button" class="btn btn-primary btn-sm" data-ime-act="demander">Demander l’ouverture</button></div>'; return; }
+        var c = U.compta, cur = S.cur[c], R = etudier(c), h;
+        h = '<div class="ime-head"><div><h3>Importer des écritures</h3><p>' + (c === 'kossi' ? 'Reprendre ce qu’' + esc(compta(c).nom) + ' a tenu ailleurs : tout arrive au brouillard, rien n’est validé tout seul.' : 'Reprendre dans la comptabilité du cabinet ce qu’un tableur ou un autre logiciel a tenu : tout arrive au brouillard.') + '</p></div>';
+        h += '<div class="ime-who" role="group" aria-label="Quelle comptabilité">' + D0.comptas.map(function (x) { return '<button type="button" class="ime-chip" data-ime-compta="' + x.id + '" aria-pressed="' + (U.compta === x.id) + '">' + esc(x.court) + '</button>'; }).join('') + '</div></div>';
+        if (U.msg) h += '<div class="ime-note" role="status" data-ime-msg>' + IC.ok + '<span>' + U.msg + '</span></div>';
+        if (!cur) h += '<div class="ime-hero" data-ime-hero="depot"><div><b>Déposez le fichier : je vous dis ce que j’y ai compris.</b><span class="sub">Rien n’est ajouté avant votre geste, et rien n’est validé : tout arrive au brouillard.</span></div></div>' + zoneDepot(c);
+        else if (!cur.lecture.ok) h += '<div class="ime-hero bad" data-ime-hero="refus"><div><b>' + IC.warn + ' ' + esc(cur.lecture.refus) + '</b></div><div class="ime-acts"><button type="button" class="btn btn-primary" data-ime-act="autre">Choisir un autre fichier</button><button type="button" class="btn btn-ghost" data-ime-act="modele">Télécharger le modèle</button></div></div>' + carteFichier(c, cur);
+        else {
+          h += carteFichier(c, cur, R) + hero(c, R, cur);
+          if (R.prets.length || R.attente.length) h += resteAFaire(c, R);
+          if (R.prets.length) h += '<details class="ime-det" data-ime-det="prets"' + (U.ouv.prets ? ' open' : '') + '><summary>Ce qui part au brouillard (' + R.prets.length + ')</summary>' + listeEcritures(R.prets, S.dec[c]) + '</details>';
+          if (R.deja.length && R.deja.length < R.E.length) h += '<details class="ime-det" data-ime-det="deja"' + (U.ouv.deja ? ' open' : '') + '><summary>Déjà là, rien n’est refait (' + R.deja.length + ')</summary>' + listeEcritures(R.deja, S.dec[c], true) + '</details>';
+        }
+        var imps = S.imports[c];
+        if (imps.length) h += '<h4 class="ime-h">Ce qui a été importé</h4><div class="ime-list" data-ime-histo>' + imps.slice().reverse().map(function (i) { return carteImport(c, i); }).join('') + '</div><div class="ime-note">' + IC.info + '<span>Les écritures importées attendent au brouillard, avec leur provenance « import » : un humain du cabinet les valide, une à une ou en masse. L’import ne valide jamais.</span></div>';
+        h += formatDoc();
+        root.innerHTML = h;
+      }
+
+      /* ═════ Les gestes ═════ */
+      function nouvelleDecision(c, compte, d) { S.dec[c][compte] = d; }
+      function importer(c) {
+        var R = etudier(c), cur = S.cur[c], dec = S.dec[c], imp, ids = [], crees = [], remp = [], n;
+        if (!droit() || !R || !R.prets.length) return;
+        imp = { id: 'IM-' + ('000' + S.seqI[c]++).slice(-3), nom: cur.nom, sha: cur.sha, format: cur.lecture.format, le: D0.auj, par: qui(), lues: R.E.length, mises: 0, attente: R.attente.length, deja: R.deja.length, comptesCrees: [], remplaces: [], ids: [], retire: false };
+        R.prets.forEach(function (e) {
+          e.g.lignes.forEach(function (l) { var d = dec[l.compte]; if (d && d.t === 'creer' && !S.planPlus[c][l.compte]) { S.planPlus[c][l.compte] = d.lib; crees.push(l.compte); } });
+        });
+        R.prets.forEach(function (e) {
+          var b = construire(c, e, dec, 'IMP-' + c.toUpperCase().slice(0, 3) + '-' + ('000000' + S.seqE[c]++).slice(-6), imp.id, cur.nom);
+          S.brou[c].push(b); imp.ids.push(b.id);
+          b.lignes.forEach(function (l) { if (l.compte !== l.orig && !remp.some(function (r) { return r.de === l.orig; })) remp.push({ de: l.orig, vers: l.compte }); });
+        });
+        imp.mises = imp.ids.length; imp.comptesCrees = crees.filter(function (x, i, z) { return z.indexOf(x) === i; }); imp.remplaces = remp;
+        S.imports[c].push(imp); n = imp.mises;
+        U.msg = '<b>' + (n > 1 ? n + ' écritures sont au brouillard' : 'Une écriture est au brouillard') + '</b>, rien n’est validé' + (imp.comptesCrees.length ? ' · ' + pl(imp.comptesCrees.length, 'compte ajouté', 'comptes ajoutés') + ' au plan (' + esc(imp.comptesCrees.join(', ')) + ')' : '') + '.' + (R.attente.length ? ' ' + pl(R.attente.length, 'écriture attend', 'écritures attendent') + ' encore : elles n’ont bloqué personne.' : '');
+        notify('success', 'Écritures au brouillard', (n > 1 ? n + ' écritures importées' : 'Une écriture importée') + ' : rien n’est validé.');
+      }
+      function retirer(c, id) {
+        var i = null; S.imports[c].forEach(function (x) { if (x.id === id) i = x; }); if (!i || i.retire || !droit()) return;
+        S.brou[c] = S.brou[c].filter(function (x) { return x.import !== id; }); i.retire = true;
+        U.msg = 'Les ' + i.mises + ' écritures de cet import sont retirées du brouillard' + (i.comptesCrees.length ? ' ; les comptes créés restent au plan' : '') + '.';
+      }
+      function agir(a, id) {
+        var c = U.compta, x;
+        if (a === 'demander') { notify('success', 'Demande envoyée', 'Money Vibes ouvrira l’import d’écritures pour votre cabinet.'); return; }
+        if (a === 'cloture') { aller('cloture'); return; }
+        if (a === 'modele') { telecharger(D0.modele.nom, D0.modele.texte); notify('success', 'Modèle téléchargé', D0.modele.nom); return; }
+        if (a === 'autre') { S.cur[c] = null; S.dec[c] = {}; U.msg = null; }
+        else if (a === 'exemple') { var ex = D0.exemples[c]; charger(c, ex.nom, ex.texte); }
+        else if (a === 'export') { var f = fichier163(c); if (!f || !f.ecritures) return; S.expDate = (window.__lot8c163 && window.__lot8c163.etat().exp && window.__lot8c163.etat().exp[c] ? window.__lot8c163.etat().exp[c].le : null); charger(c, nomExport(c, f), f.texte); }
+        else if (a === 'voir') U.voir[id] = !U.voir[id];
+        else if (a === 'deplier') U.ouv['imp' + id] = !U.ouv['imp' + id];
+        else if (a === 'creer') { if (!droit()) return; nouvelleDecision(c, id, { t: 'creer', lib: libRef(id) }); }
+        else if (a === 'creertous') { if (!droit()) return; (etudier(c) || { comptes: [] }).comptes.forEach(function (z) { if (!z.dec && z.creable) nouvelleDecision(c, z.compte, { t: 'creer', lib: z.lib }); }); }
+        else if (a === 'defaire') { if (!droit()) return; delete S.dec[c][id]; }
+        else if (a === 'importer') importer(c);
+        else if (a === 'retirer') retirer(c, id);
+        rend();
+      }
+      root.addEventListener('click', function (ev) {
+        var co = ev.target.closest('[data-ime-compta]'), b = ev.target.closest('[data-ime-act]');
+        if (co) { U.compta = co.dataset.imeCompta; U.msg = null; return rend(); }
+        if (b && !b.disabled) agir(b.dataset.imeAct, b.dataset.id);
+      });
+      root.addEventListener('toggle', function (ev) { var d = ev.target; if (d.getAttribute && d.hasAttribute('data-ime-det')) U.ouv[d.getAttribute('data-ime-det')] = d.open; }, true);
+      root.addEventListener('change', function (ev) {
+        var t = ev.target; if (!t.matches) return;
+        if (t.matches('[data-ime-file]')) { if (t.files && t.files[0]) deposer(t.files[0]); return; }
+        if (t.matches('[data-ime-proche]')) { if (!droit() || !t.value) return; nouvelleDecision(U.compta, t.dataset.imeProche, { t: 'proche', vers: t.value }); rend(); }
+      });
+      root.addEventListener('dragover', function (ev) { if (ev.target.closest && ev.target.closest('[data-ime-drop]')) { ev.preventDefault(); } });
+      root.addEventListener('drop', function (ev) { var z = ev.target.closest && ev.target.closest('[data-ime-drop]'); if (!z) return; ev.preventDefault(); var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]; if (f) deposer(f); });
+      var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(rend, 0); });
+      document.addEventListener('click', function (ev) { var t = ev.target.closest && ev.target.closest('.atl-tab, [data-ano-root], [data-ano-bench], [data-ecr-root], [data-ecr-bench], [data-clm-root], [data-clm-bench]'); if (t && S) setTimeout(rend, 0); });
+
+      function remettre() {
+        S = { ouvert: true, cur: { kossi: null, cabinet: null }, dec: { kossi: {}, cabinet: {} }, planPlus: { kossi: {}, cabinet: {} }, brou: { kossi: [], cabinet: [] }, imports: { kossi: [], cabinet: [] }, seqE: { kossi: 1, cabinet: 1 }, seqI: { kossi: 1, cabinet: 1 }, expDate: null };
+        U = { compta: 'kossi', voir: {}, ouv: {}, msg: null, sansDroit: false };
+        rend();
+      }
+
+      /* ═════ Contrôles exposés : window.__lot8d169.verifier() rend [] si tout tient ═════ */
+      function verifier() {
+        var bad = [];
+        function eq(a, b, m) { if (a !== b) bad.push(m + ' : ' + a + ' ≠ ' + b); }
+        if (sha256('abc') !== 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad') bad.push('SHA-256 : le vecteur de test « abc » ne tombe pas juste');
+        if (sha256('abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq') !== '248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1') bad.push('SHA-256 : le vecteur de 56 octets (deux blocs) ne tombe pas juste');
+        var vide = { dec: {}, planPlus: {}, brou: [] };
+        /* 1 · les fichiers d'exemple redonnent les chiffres du générateur */
+        D0.comptas.forEach(function (cc) {
+          var c = cc.id, w = D0.attendu[c], ex = D0.exemples[c], L = lire(ex.texte), R, cats = {};
+          if (!L.ok) { bad.push(c + ' : le fichier d’exemple n’est pas lisible'); return; }
+          R = etudierSur(c, L, vide);
+          eq(L.format, 'CSV', c + ' : format de l’exemple');
+          eq(R.E.length, w.ecritures, c + ' : écritures du fichier'); eq(R.nL, w.lignes, c + ' : lignes du fichier');
+          eq(R.du, w.du, c + ' : première date'); eq(R.au, w.au, c + ' : dernière date');
+          eq(R.debit, w.debit, c + ' : total des débits'); eq(R.credit, w.credit, c + ' : total des crédits'); eq(R.equilibrees, w.equilibrees, c + ' : écritures équilibrées');
+          eq(sha256(ex.texte), w.sha, c + ' : l’empreinte du fichier d’exemple'); eq(unescape(encodeURIComponent(ex.texte)).length, w.octets, c + ' : taille du fichier');
+          R.E.forEach(function (e) { e.probs.forEach(function (p) { var k = p.t === 'compte' ? (creable(p.compte) ? 'compte_creable' : 'compte_inconnu') : p.t; if (cats[k] !== undefined && cats[k].indexOf(e.g.cle) >= 0) return; (cats[k] = cats[k] || []).push(e.g.cle); }); });
+          Object.keys(w.categories).forEach(function (k) { eq((cats[k] || []).length, w.categories[k], c + ' : pièces « ' + k + ' »'); });
+          Object.keys(cats).forEach(function (k) { if (w.categories[k] === undefined) bad.push(c + ' : catégorie inattendue ' + k); });
+          eq(R.comptes.map(function (a) { return a.compte + ':' + a.lignes + ':' + a.ecrs.length + ':' + a.creable; }).join(), w.comptesAbsents.map(function (a) { return a.compte + ':' + a.lignes + ':' + a.ecritures + ':' + a.creable; }).join(), c + ' : les comptes absents du plan');
+          eq(R.prets.length, w.sansProbleme, c + ' : sans aucune décision, seules les écritures sans problème sont prêtes (jamais de compte de repli)');
+          R.attente.forEach(function (e) { if (!e.probs.length) bad.push(c + ' : une écriture en attente sans problème'); });
+          /* 2 · toutes les décisions prises : prêtes = prévu ; puis le même fichier une seconde fois ne crée rien de plus */
+          var dec = {}, plus = {}, brou = [];
+          R.comptes.forEach(function (a) { if (a.creable) { dec[a.compte] = { t: 'creer', lib: a.lib }; plus[a.compte] = a.lib; } else dec[a.compte] = { t: 'proche', vers: proches(c, a.compte)[0] }; });
+          var R2 = etudierSur(c, L, { dec: dec, planPlus: plus, brou: brou });
+          eq(R2.prets.length, w.sansProbleme + w.comptesAbsents.reduce(function (n, a) { return n + a.ecritures; }, 0), c + ' : prêtes une fois les comptes réglés');
+          R2.prets.forEach(function (e, i) { brou.push(construire(c, e, dec, 'T-' + i, 'IM-T', ex.nom)); });
+          var R3 = etudierSur(c, L, { dec: dec, planPlus: plus, brou: brou });
+          eq(R3.prets.length, 0, c + ' : un fichier importé deux fois ne crée rien de plus');
+          eq(R3.deja.length, R2.prets.length, c + ' : les pièces déjà au brouillard sont reconnues');
+          var Pf = planDe(c, plus);
+          brou.forEach(function (b) {
+            var d = 0, cr = 0; b.lignes.forEach(function (l) { d += l.debit; cr += l.credit; if (!Pf[l.compte]) bad.push(c + ' : ' + b.piece + ' porte un compte absent du plan : ' + l.compte); });
+            if (d !== cr) bad.push(c + ' : ' + b.piece + ' importée sans équilibre'); if (b.statut !== 'BROUILLARD' || b.origine !== 'IMPORT') bad.push(c + ' : ' + b.piece + ' n’arrive pas au brouillard avec la provenance « import »');
+          });
+        });
+        /* 3 · le fichier exporté par FE-163 se relit à l'identique, et chacune de ses écritures est déjà au journal */
+        D0.comptas.forEach(function (cc) {
+          var c = cc.id, f = fichier163(c), L, R;
+          if (!f || !f.ecritures) return;
+          L = lire(f.texte);
+          if (!L.ok) { bad.push(c + ' : le fichier exporté par FE-163 n’est pas lisible : ' + L.refus); return; }
+          eq(L.format, 'PROSPERA', c + ' : le fichier exporté est reconnu');
+          eq(f.texte.split('\n')[0], D0.colonnes.join(';'), c + ' : les colonnes du fichier exporté sont celles de FE-163');
+          R = etudierSur(c, L, vide);
+          eq(R.E.length, f.ecritures, c + ' : écritures du fichier exporté'); eq(R.nL, f.lignes, c + ' : lignes du fichier exporté');
+          eq(R.debit, f.debit, c + ' : débits du fichier exporté'); eq(R.credit, f.credit, c + ' : crédits du fichier exporté');
+          eq(R.deja.length, R.E.length, c + ' : le fichier exporté est déjà tout entier dans la comptabilité'); eq(R.prets.length + R.attente.length, 0, c + ' : le fichier exporté ne crée rien');
+          eq(sha256(f.texte), f.sha, c + ' : l’empreinte du fichier exporté');
+        });
+        /* 4 · le fichier illisible est refusé en phrase, jamais lu à moitié */
+        eq(lire('date;libelle;montant\r\n01/09/2026;Loyer;75000\r\n').ok, false, 'un fichier sans colonne « compte » est refusé');
+        if (!/« compte »/.test(lire('date;libelle;montant\r\n01/09/2026;Loyer;75000\r\n').refus || '')) bad.push('le refus ne nomme pas la colonne manquante');
+        eq(lire('').ok, false, 'un fichier vide est refusé');
+        /* 5 · l'état courant : brouillard, plan, mois clos, historique */
+        D0.comptas.forEach(function (cc) {
+          var c = cc.id, P = planDe(c, S.planPlus[c]), clos = dernierClos(c), n = 0;
+          S.brou[c].forEach(function (b) {
+            var d = 0, cr = 0;
+            b.lignes.forEach(function (l) { d += l.debit; cr += l.credit; if (!P[l.compte]) bad.push(c + ' : ' + b.piece + ' porte un compte absent du plan : ' + l.compte); });
+            if (d !== cr || d !== b.total) bad.push(c + ' : ' + b.piece + ' importée sans équilibre');
+            if (b.statut !== 'BROUILLARD' || b.origine !== 'IMPORT' || b.validePar || b.valideLe) bad.push(c + ' : ' + b.piece + ' n’est pas au brouillard avec la provenance « import »');
+            if (+b.date.slice(0, 4) !== D0.annee || +b.date.slice(5, 7) <= clos) bad.push(c + ' : ' + b.piece + ' est datée d’un mois clos');
+            if (!S.imports[c].some(function (i) { return i.id === b.import && !i.retire; })) bad.push(c + ' : ' + b.piece + ' n’appartient à aucun import');
+          });
+          S.imports[c].forEach(function (i) { if (!i.retire) n += i.mises; if (i.mises !== i.ids.length) bad.push(c + ' : ' + i.id + ' : le nombre d’écritures ne suit pas la liste'); if (i.retire && S.brou[c].some(function (b) { return b.import === i.id; })) bad.push(c + ' : un import retiré a encore des écritures'); if (!/^[0-9a-f]{64}$/.test(i.sha)) bad.push(c + ' : ' + i.id + ' : empreinte absente'); });
+          eq(S.brou[c].length, n, c + ' : les écritures au brouillard ne sont pas la somme des imports');
+          Object.keys(S.planPlus[c]).forEach(function (k) { if (!D0.ref[k.slice(0, 3)]) bad.push(c + ' : le compte créé ' + k + ' n’est pas au référentiel'); if (D0.plan[c][k]) bad.push(c + ' : le compte créé ' + k + ' était déjà au plan'); });
+          var R = etudier(c); if (R) {
+            eq(R.prets.length + R.attente.length + R.deja.length, R.E.length, c + ' : prêtes + en attente + déjà là ≠ écritures lues');
+            R.prets.forEach(function (e) { if (e.probs.some(function (p) { return !(p.t === 'compte' && p.resolu); })) bad.push(c + ' : une écriture prête a un problème non réglé'); });
+          }
+        });
+        /* 6 · l'écran */
+        if (S.ouvert) {
+          var c2 = U.compta, R4 = etudier(c2), cur = S.cur[c2], txt = root.textContent, hr = root.querySelector('[data-ime-hero]');
+          if (!hr) bad.push('écran : pas de phrase principale');
+          if (!cur && !root.querySelector('[data-ime-drop]')) bad.push('écran : pas de zone de dépôt');
+          if (R4) {
+            var hb = root.querySelector('[data-ime-act="importer"]');
+            if (R4.prets.length && !hb && !root.querySelector('[data-ime-hero="deja"], [data-ime-hero="deja-fichier"]')) bad.push('écran : pas de geste « mettre au brouillard »');
+            if (hb && hb.textContent.indexOf(String(R4.prets.length)) < 0 && R4.prets.length > 1) bad.push('écran : le bouton ne dit pas combien d’écritures partent');
+            eq(root.querySelectorAll('[data-ime-prob]').length, nbCartes(R4), 'écran : une carte par problème');
+            if (!/J’ai lu /.test(txt) && !root.querySelector('[data-ime-hero="deja"], [data-ime-hero="deja-fichier"]')) bad.push('écran : la phrase « ce que j’ai compris » manque');
+          }
+          if (!droit()) [].forEach.call(root.querySelectorAll('[data-ime-droit="1"]'), function (b) { if (!b.disabled) bad.push('écran : un geste reste actif sans le droit : ' + (b.getAttribute('data-ime-act') || 'choix de compte')); });
+          if (/\b[A-Z]{3,}(_[A-Z0-9]+)+\b/.test(txt)) bad.push('écran : un code de refus est visible (' + (txt.match(/\b[A-Z]{3,}(_[A-Z0-9]+)+\b/) || [''])[0] + ')');
+          if (/\b(400|401|403|404|409|413|415|422|500)\s[A-Z]{3,}_[A-Z_]+/.test(txt)) bad.push('écran : un code HTTP est visible');
+          if (/\bundefined\b|\bNaN\b|\[object/.test(txt)) bad.push('écran : un texte vide ou illisible est visible');
+        } else if (root.querySelector('[data-ime-act]:not([data-ime-act="demander"])')) bad.push('module non ouvert : des gestes sont proposés');
+        /* 7 · les écrans voisins relisent le même fil */
+        ['__lot8c163'].forEach(function (n) { try { var v2 = window[n] && window[n].verifier(); if (v2 && v2.length) bad.push(n.replace('__lot8c', 'FE-') + ' ne tient plus : ' + v2[0]); } catch (x2) { /* l'écran voisin n'est pas là */ } });
+        return bad;
+      }
+
+      /* ═════ Banc d'essai ═════ */
+      function voisins() { try { window.__lot8c159.rejouer(); window.__lot8c160.rejouer(); window.__lot8c161.rejouer(); window.__lot8c162.rejouer(); window.__lot8c163.rejouer(); } catch (x) { /* les écrans voisins reviennent à neuf s'ils sont là */ } }
+      function tousRegler(c) { var R = etudier(c); R.comptes.forEach(function (a) { if (a.creable) nouvelleDecision(c, a.compte, { t: 'creer', lib: a.lib }); else nouvelleDecision(c, a.compte, { t: 'proche', vers: proches(c, a.compte)[0] }); }); }
+      function banc(k) {
+        var r;
+        if (k === 'neuf') { voisins(); remettre(); }
+        else {
+          if (!S.ouvert && k !== 'ferme') S.ouvert = true;
+          if (['ferme', 'sansdroit', 'avecdroit', 'collab', 'associe'].indexOf(k) < 0) { voisins(); remettre(); }
+          if (k === 'lu') { U.compta = 'kossi'; agir('exemple'); }
+          else if (k === 'equilibre') { U.compta = 'kossi'; agir('exemple'); var e = etudier('kossi').attente.filter(function (z) { return z.probs.some(function (p) { return p.t === 'equilibre'; }); })[0]; U.voir[e.g.cle + '#equilibre'] = true; }
+          else if (k === 'clos') { U.compta = 'kossi'; agir('exemple'); var z = etudier('kossi').attente.filter(function (q) { return q.probs.some(function (p) { return p.t === 'clos'; }); })[0]; U.voir[z.g.cle + '#clos'] = true; }
+          else if (k === 'regle') { U.compta = 'kossi'; agir('exemple'); tousRegler('kossi'); }
+          else if (k === 'importe') { U.compta = 'kossi'; agir('exemple'); tousRegler('kossi'); importer('kossi'); }
+          else if (k === 'memefichier') { U.compta = 'cabinet'; agir('exemple'); tousRegler('cabinet'); importer('cabinet'); agir('autre'); agir('exemple'); }
+          else if (k === 'exportkossi') { U.compta = 'kossi'; agir('export'); }
+          else if (k === 'exportcabinet') { U.compta = 'cabinet'; agir('export'); }
+          else if (k === 'illisible') { U.compta = 'kossi'; charger('kossi', 'releve.csv', 'date;libelle;montant\r\n01/09/2026;Loyer;75000\r\n'); }
+          else if (k === 'excel') { U.compta = 'kossi'; S.cur.kossi = { nom: 'ecritures-sage.xlsx', texte: '', sha: '', octets: 48210, lecture: { ok: false, refus: 'Ce fichier n’est pas un fichier texte. Dans votre logiciel ou votre tableur, exportez-le en « CSV » (séparateur point-virgule) puis déposez-le de nouveau.', avert: [], ecritures: [] } }; }
+          else if (k === 'retire') { U.compta = 'kossi'; agir('exemple'); tousRegler('kossi'); importer('kossi'); retirer('kossi', 'IM-001'); }
+          else if (k === 'cabinet') { U.compta = 'cabinet'; agir('exemple'); }
+          else if (k === 'ferme') { S.ouvert = !S.ouvert; notify('success', S.ouvert ? 'Import d’écritures ouvert' : 'Import d’écritures non ouvert', S.ouvert ? 'L’onglet revient.' : 'L’onglet dit que le module n’est pas ouvert.'); }
+          else if (k === 'sansdroit') U.sansDroit = true;
+          else if (k === 'avecdroit') U.sansDroit = false;
+          else if (k === 'collab') { r = document.querySelector('#roleSeg [data-role="user"]'); if (r) r.click(); U.compta = 'cabinet'; agir('exemple'); }
+          else if (k === 'associe') { r = document.querySelector('#roleSeg [data-role="admin"]'); if (r) r.click(); }
+        }
+        var tb = document.querySelector('.atl-tab[data-atl-tab="importecr"]'); if (tb) tb.click();
+        rend();
+      }
+      document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-ime-bench]'); if (b && S) banc(b.dataset.imeBench); });
+      window.__lot8d169 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, lire: lire, etudier: etudier, etudierSur: etudierSur, charger: charger, sha256: sha256 };
+      remettre();
     })();
   })();
 </script>
