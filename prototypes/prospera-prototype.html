@@ -5732,6 +5732,88 @@
     [data-arc-root] .arc-etiq { grid-template-columns: minmax(0, 1fr); }
     [data-arc-root] .arc-box > footer .btn { flex: 1 1 100%; }
   }
+  /* ═════ LOT 8 · FE-166 · La double authentification (Mon profil, connexion, Utilisateurs du cabinet) ═════ */
+  [data-tf-host] .tf-row { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto auto; gap: 0.5rem 0.8rem; align-items: center; padding: 0.7rem 0; border-top: 1px solid var(--border); }
+  [data-tf-host] .tf-row.sub { grid-template-columns: minmax(0, 1fr) auto; padding: 0.4rem 0; }
+  [data-tf-host] .tf-ic { width: 2.2rem; height: 2.2rem; border-radius: 0.6rem; background: var(--hover-surface); color: var(--muted-fg); display: inline-flex; align-items: center; justify-content: center; }
+  [data-tf-host] .tf-ic.ok { background: var(--success-soft); color: var(--success); }
+  [data-tf-host] .tf-tx { display: flex; flex-direction: column; min-width: 0; }
+  [data-tf-host] .tf-tx b { font-size: 0.9rem; }
+  [data-tf-host] .tf-tx small { font-size: 0.78rem; color: var(--muted-fg); line-height: 1.4; }
+  [data-tf-host] .tf-pill { display: inline-flex; align-items: center; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; background: var(--hover-surface); color: var(--muted-fg); border: 1px solid var(--border); }
+  [data-tf-host] .tf-pill.ok { background: var(--success-soft); color: var(--success); border-color: transparent; }
+  [data-tf-host] .tf-pill.warn { background: var(--warning-soft); color: #7c5300; border-color: transparent; }
+  [data-tf-host] .tf-msg { display: flex; gap: 0.5rem; align-items: flex-start; flex-wrap: wrap; margin: 0.6rem 0 0; padding: 0.55rem 0.75rem; border-radius: 0.5rem; font-size: 0.84rem; line-height: 1.45; background: var(--hover-surface); }
+  [data-tf-host] .tf-msg svg { flex: none; margin-top: 0.1rem; }
+  [data-tf-host] .tf-msg > span:not(.tf-acts) { flex: 1 1 12rem; min-width: 0; }
+  [data-tf-host] .tf-msg.bad { background: var(--danger-soft); color: var(--danger); }
+  [data-tf-host] .tf-msg.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-tf-host] .tf-msg.ok { background: var(--success-soft); color: var(--success); }
+  [data-tf-host] .tf-panel { border: 1px solid var(--border-strong); border-radius: 0.8rem; padding: 0.9rem 1rem; margin-top: 0.8rem; background: var(--card); }
+  [data-tf-host] .tf-panel h4 { margin: 0 0 0.5rem; font-size: 1rem; }
+  [data-tf-host] .tf-lead { margin: 0.5rem 0; font-size: 0.88rem; line-height: 1.5; }
+  [data-tf-host] .tf-steps { list-style: none; margin: 0 0 0.6rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.78rem; color: var(--muted-fg); }
+  [data-tf-host] .tf-steps li { display: inline-flex; align-items: center; gap: 0.35rem; }
+  [data-tf-host] .tf-steps b { width: 1.35rem; height: 1.35rem; border-radius: 999px; background: var(--hover-surface); display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; }
+  [data-tf-host] .tf-steps li.now { color: var(--foreground); font-weight: 700; }
+  [data-tf-host] .tf-steps li.now b { background: var(--primary); color: #fff; }
+  [data-tf-host] .tf-steps li.fait b { background: var(--success-soft); color: var(--success); }
+  [data-tf-host] .tf-scan { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem 1.2rem; align-items: start; }
+  [data-tf-host] .tf-qr { display: flex; flex-direction: column; gap: 0.3rem; max-width: 11.5rem; }
+  [data-tf-host] .tf-qr svg { border: 1px solid var(--border-strong); border-radius: 0.5rem; max-width: 100%; height: auto; }
+  [data-tf-host] .tf-qr small { font-size: 0.68rem; color: var(--muted-fg); }
+  [data-tf-host] .tf-key { font-family: var(--font-mono, monospace); font-size: 0.9rem; letter-spacing: 0.04em; overflow-wrap: anywhere; }
+  [data-tf-host] .tf-lien { font: inherit; font-size: 0.8rem; background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; text-align: left; display: inline-flex; gap: 0.25rem; align-items: center; }
+  [data-tf-host] .tf-lien:disabled { color: var(--muted-fg); text-decoration: none; cursor: not-allowed; }
+  [data-tf-host] .tf-liens { margin: 0.9rem 0 0; font-size: 0.82rem; color: var(--muted-fg); }
+  [data-tf-host] .tf-champ { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.78rem; color: var(--muted-fg); margin: 0.4rem 0; }
+  [data-tf-host] .tf-champ input { font: inherit; font-size: 0.9rem; min-height: 2.3rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; padding: 0.3rem 0.6rem; background: var(--card); color: var(--foreground); max-width: 100%; box-sizing: border-box; }
+  [data-tf-host] .tf-champ input.tf-code-in { font-family: var(--font-mono, monospace); font-size: 1.5rem; letter-spacing: 0.22em; text-align: center; min-height: 3.2rem; max-width: 16rem; width: 100%; }
+  [data-tf-host] .tf-acts { display: flex; gap: 0.4rem 0.6rem; flex-wrap: wrap; align-items: center; margin-top: 0.7rem; }
+  [data-tf-host] .tf-msg .tf-acts { margin-top: 0; }
+  [data-tf-host] .tf-tel { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; border: 1px dashed var(--border-strong); border-radius: 0.6rem; padding: 0.45rem 0.7rem; margin: 0.6rem 0; background: var(--hover-surface); font-size: 0.74rem; color: var(--muted-fg); }
+  [data-tf-host] .tf-tel small { flex: 1 1 100%; display: inline-flex; gap: 0.3rem; align-items: center; }
+  [data-tf-host] .tf-tel b { font-family: var(--font-mono, monospace); font-size: 1.25rem; letter-spacing: 0.12em; color: var(--foreground); font-variant-numeric: tabular-nums; }
+  [data-tf-host] .tf-tel i { flex: 1 1 4rem; height: 0.3rem; border-radius: 999px; background: var(--border); overflow: hidden; display: block; min-width: 3rem; }
+  [data-tf-host] .tf-tel u { display: block; height: 100%; background: var(--primary); text-decoration: none; }
+  [data-tf-host] .tf-sheet { list-style: none; margin: 0.6rem 0; padding: 0.7rem; border: 1px solid var(--border-strong); border-radius: 0.6rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 1rem; background: var(--hover-surface); }
+  [data-tf-host] .tf-sheet li { display: flex; gap: 0.5rem; align-items: baseline; }
+  [data-tf-host] .tf-sheet i { font-style: normal; font-size: 0.7rem; color: var(--muted-fg); width: 1.2rem; text-align: right; }
+  [data-tf-host] .tf-sheet code { font-family: var(--font-mono, monospace); font-size: 1rem; letter-spacing: 0.08em; font-weight: 700; }
+  [data-tf-host] .tf-det { margin: 0.4rem 0; font-size: 0.82rem; }
+  [data-tf-host] .tf-det > summary { cursor: pointer; color: var(--primary); }
+  [data-tf-host] .tf-card { border: 1px solid var(--border); border-radius: 0.8rem; background: var(--card); padding: 0.9rem 1rem; margin-top: 1rem; }
+  [data-tf-host] .tf-head { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+  [data-tf-host] .tf-head h3 { margin: 0; font-size: 1.05rem; }
+  [data-tf-host] .tf-head p { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--muted-fg); max-width: 40rem; }
+  [data-tf-host] .tf-seg { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.8rem; }
+  [data-tf-host] .tf-seg button, [data-tf-host] .tf-chip { font: inherit; font-size: 0.82rem; min-height: 2.2rem; padding: 0.2rem 0.8rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-tf-host] .tf-seg button[aria-checked="true"], [data-tf-host] .tf-chip[aria-checked="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, var(--card)); font-weight: 700; }
+  [data-tf-host] .tf-seg button:disabled { opacity: 0.6; cursor: not-allowed; }
+  [data-tf-host] .tf-membres { list-style: none; margin: 0.8rem 0 0; padding: 0; display: flex; flex-direction: column; }
+  [data-tf-host] .tf-m { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto auto; gap: 0.3rem 0.7rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid var(--border); }
+  [data-tf-host] .tf-av { width: 2rem; height: 2rem; border-radius: 999px; color: #fff; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  [data-tf-host] .tf-mn { display: flex; flex-direction: column; min-width: 0; }
+  [data-tf-host] .tf-mn small { font-size: 0.74rem; color: var(--muted-fg); }
+  [data-tf-host] .tf-form { grid-column: 1 / -1; border: 1px solid var(--border-strong); border-radius: 0.6rem; padding: 0.6rem 0.8rem; background: var(--hover-surface); }
+  [data-tf-host] .tf-form p { margin: 0 0 0.4rem; font-size: 0.84rem; }
+  [data-tf-host] .tf-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  [data-tf-host] .tf-piste { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8rem; }
+  [data-tf-host] .tf-piste time { color: var(--muted-fg); font-variant-numeric: tabular-nums; margin-right: 0.3rem; }
+  [data-tf-host="login"] h2 { margin: 0.7rem 0 0.3rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+  [data-tf-host="login"] .lead { margin: 0 0 1rem; font-size: 0.88rem; color: var(--muted-fg); }
+  [data-tf-host="login"] .tf-acts .btn { min-height: 2.6rem; }
+  [data-tf-host="login"] .tf-scan { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 40rem) {
+    .me-grid { grid-template-columns: minmax(0, 1fr); }
+    [data-tf-host] .tf-row { grid-template-columns: 2.2rem minmax(0, 1fr); }
+    [data-tf-host] .tf-row > .btn, [data-tf-host] .tf-row > .tf-pill { grid-column: 2; justify-self: start; }
+    [data-tf-host] .tf-scan { grid-template-columns: minmax(0, 1fr); }
+    [data-tf-host] .tf-m { grid-template-columns: 2rem minmax(0, 1fr); }
+    [data-tf-host] .tf-m > .tf-pill, [data-tf-host] .tf-m > .btn { grid-column: 2; justify-self: start; }
+    [data-tf-host] .tf-sheet { grid-template-columns: minmax(0, 1fr); }
+    [data-tf-host] .tf-champ input.tf-code-in { font-size: 1.3rem; letter-spacing: 0.16em; }
+  }
 </style>
 
 <div class="ribbon">
@@ -6188,6 +6270,9 @@
                   </div>
                 </div>
               </div>
+              <div data-tf-host="cab"></div>
+              <script type="application/json" id="tfData">{"auj":"2026-11-30","pas":30,"regle":"associes","essaisMax":5,"blocageMinutes":15,"membres":[{"id":"awa","nom":"Awa Diallo","courriel":"awa.diallo@cabinet-diallo.tg","role":"admin","statut":"active","couleur":"#1d4ed8","ini":"AD","actif":true,"depuis":"2026-11-02","secret":"MJCVOF2NIUNUVOMI","secretNouveau":"XDKE5IQSQ477IGRM","secours":[{"emp":"153f475b65427b6ef6b1cc64fe7e850667e0f3cfa64c1c1751de7709eff91b8a","utilise":true},{"emp":"2d53348a648a5b070c866251d089c4564296ce7c9784c43ebe82269c9482499f","utilise":true},{"emp":"82c81a32c601aaaafa35e5dfc535dfcef1d78f2e44e12857921ca5f4be933b08","utilise":false},{"emp":"509cd9f63e5ec52f98dfa9630456025fddaa6a200cc31af9e42dd286d3bc0d8c","utilise":false},{"emp":"5d96da9c5cd8a228328f5ec77e653eaa1a4ac2d96e1d893ba72e62a9362d6e4b","utilise":false},{"emp":"e64243c8caf3f8dd96f9b4e7f2338e3cf5ac8326ec7a35e3e4eadaf542a11870","utilise":false},{"emp":"4f07a95a17e380cac50bedce5f4d0dac1879b490d41652419d12960381e6ffab","utilise":false},{"emp":"20a1252dcd2e091f6170f5624ffecec44582559d2471f921da5f084c46a824bb","utilise":false},{"emp":"b5fa4b119679300faaa89dc1f8ad3d27c7ce4edfeab9fbeca549a0fd88b59782","utilise":false},{"emp":"9199f6f9dd39799c58e8d84af56fd13891d6dfab050a0ea0be704102a85815b7","utilise":false}]},{"id":"kofi","nom":"Kofi Santos","courriel":"kofi.santos@cabinet-diallo.tg","role":"user","statut":"active","couleur":"#3f6212","ini":"KS","actif":false,"depuis":null,"secret":null,"secretNouveau":"WJDYQWXEITNCHNZT","secours":[]},{"id":"mariam","nom":"Mariam Bello","courriel":"mariam.bello@cabinet-diallo.tg","role":"user","statut":"invited","couleur":"#7c2d12","ini":"MB","actif":false,"depuis":null,"secret":null,"secretNouveau":"SCZT7LC4ZKQTM4MV","secours":[]},{"id":"emmanuel","nom":"Emmanuel Koffi","courriel":"e.koffi@cabinet-diallo.tg","role":"admin","statut":"active","couleur":"#155e75","ini":"EK","actif":true,"depuis":"2026-11-05","secret":"6M7KT2OBQLCNX5ZW","secretNouveau":"JRQE5QEBAR5NTOOE","secours":[{"emp":"bde9d96051e0f7fbf472e2028f0a2959d4507ddfa8880af0b2cebeea514a1c16","utilise":false},{"emp":"ebe55c0dbffdf6732124aad46a286aae1a216cfacdb17a762346d7d5eb56d181","utilise":false},{"emp":"fba0f9ea359b765e7be431c8ffcfb528334b20f048c765fcf46977811f45ffa1","utilise":false},{"emp":"ba7f7b267340137e19189f7f5ec219feeee5d3d5aea274efb0dce6ab2ec86321","utilise":false},{"emp":"35ef9da1eefa3f76854cc5935f02f9f1c4eda95755ea8ffb2a99a51cafe68dad","utilise":false},{"emp":"5531940e86732b943e353a9dca4299a3d010a21f49b590b71984d7f17676ccaf","utilise":false},{"emp":"d8770d0f830213f76fe71b731acb94bb6f0869cbf99fa32329738b69151bdf3e","utilise":false},{"emp":"ee2fa65d6b84832ea1e033cc2b481b62f61e50bf402f87c08b3a18fa0d9c17ae","utilise":false},{"emp":"3cc6f39ebc57b31d01c1247f7862c2ad402ca522f427cc979b38af51698fd208","utilise":false},{"emp":"5bee9b5b9baaabaaaf673d6870c45ec72bc6f821ffa538a2d42c50fb6578c506","utilise":false}]},{"id":"fatou","nom":"Fatou Adjovi","courriel":"fatou.adjovi@cabinet-diallo.tg","role":"user","statut":"suspended","couleur":"#6b21a8","ini":"FA","actif":false,"depuis":null,"secret":null,"secretNouveau":"7RR2RHWSVVM4TXYA","secours":[]}],"piste":[{"id":"p1","le":"2026-11-02T09:14","par":"awa","action":"ACTIVEE","cible":"awa","motif":null},{"id":"p2","le":"2026-11-05T16:40","par":"emmanuel","action":"ACTIVEE","cible":"emmanuel","motif":null},{"id":"p3","le":"2026-11-12T11:02","par":"awa","action":"REGLE","cible":null,"motif":null,"regle":"associes"}],"qr":["1111111010101000101111111","1000001001110001101000001","1011101001101101001011101","1011101010011100101011101","1011101010110100001011101","1000001010110101001000001","1111111010001110001111111","0000000011001101100000000","1100010110100110100110110","1000010101100010011100000","1111011111010110101000111","1111010100010001110001111","0000100011111001101101001","1101111010101110111111101","1010100101011010110111000","1011010101111010110101000","1111111010100010001110001","0000000000011111001101101","1111111010101001010101010","1000001011100111011001001","1011101001111111010110101","1011101011010100010001110","1011101000100011111001101","1000001001001101010100000","1111111000110000110011111"],"vecteurs":[{"secret":"MJCVOF2NIUNUVOMI","fenetre":56789012,"code":"160148"},{"secret":"MJCVOF2NIUNUVOMI","fenetre":56789013,"code":"261340"},{"secret":"6M7KT2OBQLCNX5ZW","fenetre":56789012,"code":"618475"}],"feuillesDemo":{"awa":["ZW99-8SMN","KUF4-FJ2P","NDMX-NUJ2","6RPG-VR5V","V4CH-XVXR","RTL7-4RW9","4YZ8-JEYK","3RHR-JX6V","9E3U-LL7L","QCJZ-3GT4"],"emmanuel":["8WQM-P7WA","Y9XQ-FK9W","6LH5-ZAJP","2WPF-PFRV","7XHC-LCR5","YWMM-G8BN","3GBX-74LZ","Z4J8-YEUE","E8NC-MCLL","HTWL-XJF7"]},"motifs":["Téléphone perdu","Téléphone changé","Départ du collaborateur","Autre"]}</script>
+              <div class="dc-note" data-note><b>FE-166 · Règle du cabinet et réinitialisation.</b> Page réservée à l’associé (le menu l’est déjà). La règle est un réglage par organisation ; les jetons de service ne sont pas concernés. Le banc d’essai est dans <b>Mon profil › Sécurité</b>.</div>
               <p class="helper">Démo des états réutilisables <code>LoadingState</code> · <code>EmptyState</code> · <code>ErrorState</code> — bascule ci-dessus.</p>
             </section>
 
@@ -6695,6 +6780,27 @@
                       <span class="mr-txt"><b>Appareils connectés</b><small>3 sessions ouvertes · détail ci-dessous</small></span>
                       <button class="btn btn-ghost btn-sm" type="button">Se déconnecter</button>
                     </div>
+                  <div class="tf-zone" data-tf-host="me"></div>
+                  <div class="dc-note" data-note><b>FE-166 · la double authentification (STORY-1171, STORY-1172).</b> Trois endroits, une logique : <b>Mon profil › Sécurité</b> (« Activer en 2 minutes » : scanner, taper le code, garder les 10 codes de secours, fini), <b>la connexion</b> (un seul champ de 6 chiffres, collage accepté, « J’ai perdu mon téléphone » mène au code de secours ; le cabinet qui l’impose conduit le membre à l’activation avant d’entrer) et <b>Utilisateurs du cabinet</b> (l’associé choisit Facultative, Associés ou Tous, réinitialise un membre avec un motif, la piste trace tout). Le QR code et les secrets sont factices ; le second code de la maquette est tiré du SHA-256 de « secret:fenêtre » (pas le vrai TOTP de la RFC 6238, que fournit STORY-1171). Les refus s’écrivent en phrases ; les codes de refus du serveur restent ici : essais ratés (5) puis blocage 15 minutes, code expiré, code de secours déjà utilisé, droit manquant, motif absent.</div>
+                  <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-166).</b> (1) <b>Le cabinet peut-il imposer la double authentification, aux associés ou à tous ?</b> Oui par défaut ; facultative tant que personne ne l’impose. (2) <b>Un membre qui ne l’a pas est-il conduit à l’activer à sa prochaine connexion, sans pouvoir passer ?</b> Oui par défaut (pas de « Plus tard » quand le cabinet l’impose). (3) <b>Dix codes de secours, affichés une seule fois, rangés par empreinte ?</b> Oui par défaut, avec « Refaire mes codes » (code actuel exigé). (4) <b>La réinitialisation par un associé exige-t-elle un motif ?</b> Oui par défaut, trace dans la piste et déblocage du compte. (5) <b>Le collaborateur est-il prévenu par e-mail quand on réinitialise la sienne ?</b> Oui par défaut (à confirmer avec la notification).</div>
+                  <div class="dc-note" data-note><b>Pour la démonstration (FE-166).</b> Le chemin en trois gestes : (1) en <b>Collaborateur</b>, Mon profil › Sécurité › « Activer en 2 minutes » ; (2) « Remplir pour moi » (le code du téléphone de démonstration) ; (3) « J’ai gardé mes codes, terminer ». La connexion se joue avec « Connexion » en haut : le bouton « Se connecter » marche sans rien saisir.
+                    <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-166).</b>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="neuf">Remettre à neuf</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="kofi">Kofi, sans second code</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="kofi-oblige">Kofi, cabinet qui impose à tous</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="awa">Awa, déjà activée</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="login-awa">Connexion d’Awa</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="login-kofi">Connexion de Kofi (impose à tous)</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="perdu">Téléphone perdu</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="ancien">Code expiré</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="bloque">Compte bloqué</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="tous">Imposée à tous</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="facultative">Facultative</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="reset">Réinitialiser Kofi</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="sansdroit">Sans le droit</button>
+                      <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="ferme">Module non ouvert</button>
+                    </div>
+                    <span style="display:block;margin-top:0.4rem"><code>window.__lot8d166.verifier()</code> rend <code>[]</code> quand tout tient : codes de secours (dix, distincts, empreintes recalculées), second code, blocage, expiration, règle, réinitialisation tracée, aucun code brut à l’écran. Données : <code>prototypes/exemples/generer-secu-fe166.py</code>.</span></div>
                   </div>
                   <p class="gap-note" data-note>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
@@ -20177,6 +20283,8 @@
           </form>
 
           <p class="helper" style="margin-top:1.1rem">Pas encore de compte ? <a href="#" data-goto-register>Créer un compte</a></p>
+          <div data-tf-host="login"></div>
+          <div class="dc-note" data-note><b>FE-166 · connexion.</b> « Se connecter » marche sans rien saisir (Awa en associée, Kofi en collaborateur selon le rôle choisi en haut). <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="login-awa">Awa</button> <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="login-kofi">Kofi (impose à tous)</button> <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="perdu">Téléphone perdu</button> <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="ancien">Code expiré</button> <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="bloque">Compte bloqué</button></div>
         </div>
       </div>
     </div>
@@ -38104,6 +38212,557 @@
       }
       document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-mdr-bench]'); if (b && S) banc(b.dataset.mdrBench); });
       window.__lot8c165 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, messages: msgs, rapport: rapportTexte, sha256: sha256 };
+      remettre();
+    })();
+
+    /* ═════ LOT 8 · FE-166 · La double authentification (EPIC-277, STORY-1171 et STORY-1172) ═════
+       Trois endroits, une seule logique : Mon profil › Sécurité (activer en 2 minutes, mes codes de secours), la connexion (le second code,
+       « J’ai perdu mon téléphone », l’activation exigée par le cabinet) et Utilisateurs du cabinet (l’associé impose la règle, réinitialise un
+       membre avec un motif, la piste le trace). Les données viennent de prototypes/exemples/generer-secu-fe166.py ; les secrets, les codes et le
+       motif de QR code sont FACTICES. Le second code de la maquette est tiré du SHA-256 de « secret:fenêtre » (ce n’est PAS le vrai TOTP de
+       la RFC 6238 : c’est STORY-1171 qui le fournit). Toute la logique est faite de fonctions qui travaillent sur un état passé en argument :
+       window.__lot8d166.verifier() les rejoue sur des copies et rend [] si tout tient. Aucun code de refus n’est écrit à l’écran. */
+    (function () {
+      var elD = document.getElementById('tfData');
+      if (!elD) return;
+      var D0 = JSON.parse(elD.textContent), S = null, U = null, E = null, L = null;
+      function cp(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function jjmmaaaa(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+      function hhmm(iso) { return String(iso || '').slice(11, 16).replace(':', ' h '); }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '" aria-hidden="true">' + p + '</svg>'; }
+      var IC = {
+        shield: ico('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>', 18),
+        warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4M12 17h.01"/>', 15),
+        ok: ico('<path d="M20 6 9 17l-5-5"/>', 15), phone: ico('<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>', 16),
+        dl: ico('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>', 15), pr: ico('<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/>', 15),
+        cp: ico('<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>', 15)
+      };
+      var K256 = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+      function sha256(str) {
+        var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], m = unescape(encodeURIComponent(str)), l = m.length, w = [], i, j, a, W, g0, g1, s0, s1, e, ae, S1, ch, t1, S0, mj;
+        for (i = 0; i < l; i++) w[i >> 2] |= m.charCodeAt(i) << (24 - (i % 4) * 8);
+        w[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
+        w[(((l + 8) >> 6) << 4) + 15] = l * 8;
+        for (j = 0; j < w.length; j += 16) {
+          a = H.slice(); W = [];
+          for (i = 0; i < 64; i++) {
+            if (i < 16) W[i] = w[j + i] | 0;
+            else { g0 = W[i - 15]; g1 = W[i - 2]; s0 = ((g0 >>> 7) | (g0 << 25)) ^ ((g0 >>> 18) | (g0 << 14)) ^ (g0 >>> 3); s1 = ((g1 >>> 17) | (g1 << 15)) ^ ((g1 >>> 19) | (g1 << 13)) ^ (g1 >>> 10); W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0; }
+            e = a[4]; ae = a[0];
+            S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7)); ch = (e & a[5]) ^ (~e & a[6]); t1 = (a[7] + S1 + ch + K256[i] + W[i]) | 0;
+            S0 = ((ae >>> 2) | (ae << 30)) ^ ((ae >>> 13) | (ae << 19)) ^ ((ae >>> 22) | (ae << 10)); mj = (ae & a[1]) ^ (ae & a[2]) ^ (a[1] & a[2]);
+            a = [(t1 + ((S0 + mj) | 0)) | 0, a[0], a[1], a[2], (a[3] + t1) | 0, a[4], a[5], a[6]];
+          }
+          for (i = 0; i < 8; i++) H[i] = (H[i] + a[i]) | 0;
+        }
+        return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+      }
+
+      /* ═════ La logique, sans écran : chaque fonction travaille sur l’état qu’on lui donne ═════ */
+      function codeSecond(secret, w) { return ('000000' + (parseInt(sha256(secret + ':' + w).slice(0, 8), 16) % 1000000)).slice(-6); }
+      function fenetre(t) { return Math.floor(t / 1000 / D0.pas); }
+      function membre(st, id) { var r = null; st.membres.forEach(function (m) { if (m.id === id) r = m; }); return r; }
+      function concerne(st, m) { return st.regle === 'tous' || (st.regle === 'associes' && m.role === 'admin'); }
+      function doitActiver(st, m) { return m.statut !== 'suspended' && !m.actif && concerne(st, m); }
+      function secretNouveau(m) { return m.secretNouveau + new Array((m.gen || 0) + 1).join('A'); }
+      function restants(m) { return m.secours.filter(function (s) { return !s.utilise; }).length; }
+      function nomCourt(m) { return m.nom.split(' ')[0]; }
+      function maintenant() { return Date.now(); }
+      function pisteAjoute(st, o, now) {
+        var d = new Date(now), p = function (n) { return ('0' + n).slice(-2); };
+        o.id = 'p' + (st.piste.length + 1);
+        o.le = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+        st.piste.push(o);
+      }
+      function essaiRate(st, cle, now) {
+        st.essais[cle] = (st.essais[cle] || 0) + 1;
+        if (st.essais[cle] >= D0.essaisMax) { st.bloque[cle] = now + D0.blocageMinutes * 60000; st.essais[cle] = 0; return true; }
+        return false;
+      }
+      function msgBloque(st, cle, now) {
+        var min = Math.max(1, Math.ceil((st.bloque[cle] - now) / 60000));
+        return 'Trop d’essais. Par sécurité, patientez ' + min + ' minute' + (min > 1 ? 's' : '') + ' avant de réessayer. Si c’est urgent, un associé de votre cabinet peut réinitialiser votre double authentification.';
+      }
+      /* le second code : accepte la fenêtre en cours, la précédente et la suivante (décalage d’horloge) ; une fenêtre plus ancienne est « expirée » */
+      function testerCode(st, cle, secret, saisie, now) {
+        var d = String(saisie || '').replace(/\D/g, ''), w = fenetre(now), k, r;
+        if (st.bloque[cle] && st.bloque[cle] > now) return { ok: false, kind: 'bloque', msg: msgBloque(st, cle, now) };
+        if (d.length !== 6) return { ok: false, kind: 'forme', msg: 'Le code a 6 chiffres : tapez ceux que l’application affiche en ce moment.' };
+        for (k = -1; k <= 1; k++) if (codeSecond(secret, w + k) === d) { st.essais[cle] = 0; return { ok: true, kind: 'ok', msg: '' }; }
+        for (k = 2; k <= 4; k++) if (codeSecond(secret, w - k) === d) {
+          r = essaiRate(st, cle, now);
+          return r ? { ok: false, kind: 'bloque', msg: msgBloque(st, cle, now) } : { ok: false, kind: 'expire', msg: 'Ce code a expiré. Tapez celui que l’application affiche maintenant.' };
+        }
+        r = essaiRate(st, cle, now);
+        if (r) return { ok: false, kind: 'bloque', msg: msgBloque(st, cle, now) };
+        return { ok: false, kind: 'faux', msg: 'Ce n’est pas le bon code. Vérifiez que vous lisez bien celui de Prospera dans l’application, puis tapez-le de nouveau. Il vous reste ' + pl(D0.essaisMax - st.essais[cle], 'essai', 'essais') + '.' };
+      }
+      function normSecours(s) { return String(s || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase(); }
+      function testerSecours(st, id, saisie, now) {
+        var n = normSecours(saisie), m = membre(st, id), emp, e = null, r;
+        if (st.bloque[id] && st.bloque[id] > now) return { ok: false, kind: 'bloque', msg: msgBloque(st, id, now) };
+        if (n.length !== 8) return { ok: false, kind: 'forme', msg: 'Un code de secours a 8 caractères, comme 4F7K-92QD. Regardez la feuille que vous avez gardée.' };
+        emp = sha256(n);
+        m.secours.forEach(function (s) { if (s.emp === emp) e = s; });
+        if (e && e.utilise) { r = essaiRate(st, id, now); return r ? { ok: false, kind: 'bloque', msg: msgBloque(st, id, now) } : { ok: false, kind: 'deja', msg: 'Ce code de secours a déjà servi. Prenez-en un autre sur votre feuille.' }; }
+        if (!e) {
+          r = essaiRate(st, id, now);
+          return r ? { ok: false, kind: 'bloque', msg: msgBloque(st, id, now) } : { ok: false, kind: 'faux', msg: 'Ce code de secours n’est pas sur votre feuille. Vérifiez-le caractère par caractère. Il vous reste ' + pl(D0.essaisMax - st.essais[id], 'essai', 'essais') + '.' };
+        }
+        e.utilise = true; st.essais[id] = 0;
+        pisteAjoute(st, { par: id, action: 'SECOURS', cible: id, motif: null }, now);
+        return { ok: true, kind: 'ok', msg: '', restants: restants(m) };
+      }
+      var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      function nouveauxCodes() {
+        var r = [], c, i, b, a = new Uint8Array(8);
+        while (r.length < 10) {
+          if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a); else for (i = 0; i < 8; i++) a[i] = Math.floor(Math.random() * 256);
+          c = ''; for (i = 0; i < 8; i++) c += ALPHA.charAt(a[i] % 32);
+          c = c.slice(0, 4) + '-' + c.slice(4);
+          if (r.indexOf(c) < 0) r.push(c);
+        }
+        return r;
+      }
+      function empreintes(codes) { return codes.map(function (c) { return { emp: sha256(normSecours(c)), utilise: false }; }); }
+      function activer(st, id, codes, now) {
+        var m = membre(st, id);
+        m.actif = true; m.depuis = D0.auj; m.secret = secretNouveau(m); m.secours = empreintes(codes);
+        st.essais[id] = 0; st.essais[id + ':enrol'] = 0;
+        pisteAjoute(st, { par: id, action: 'ACTIVEE', cible: id, motif: null }, now);
+      }
+      function refaireCodes(st, id, codes, now) { var m = membre(st, id); m.secours = empreintes(codes); pisteAjoute(st, { par: id, action: 'CODES', cible: id, motif: null }, now); }
+      function desactiver(st, id, now) {
+        var m = membre(st, id);
+        if (concerne(st, m)) return { ok: false, msg: 'Votre cabinet l’impose : vous ne pouvez pas la retirer vous-même.' };
+        m.actif = false; m.secret = null; m.secours = []; m.depuis = null; m.gen = (m.gen || 0) + 1;
+        pisteAjoute(st, { par: id, action: 'DESACTIVEE', cible: id, motif: null }, now);
+        return { ok: true, msg: 'La double authentification est retirée. Votre compte n’est plus protégé que par le mot de passe.' };
+      }
+      function aActiver(st) { return st.membres.filter(function (m) { return doitActiver(st, m); }); }
+      function changerRegle(st, parId, regle, now) {
+        var p = membre(st, parId), n, noms;
+        if (!p || p.role !== 'admin') return { ok: false, msg: 'Seul un associé peut changer cette règle.' };
+        if (st.regle === regle) return { ok: true, msg: '', change: false };
+        st.regle = regle;
+        pisteAjoute(st, { par: parId, action: 'REGLE', cible: null, motif: null, regle: regle }, now);
+        n = aActiver(st);
+        if (regle === 'aucune') return { ok: true, change: true, msg: 'Le cabinet n’impose plus la double authentification. Ceux qui l’ont déjà la gardent.' };
+        if (!n.length) return { ok: true, change: true, msg: (regle === 'tous' ? 'Tous les membres' : 'Tous les associés') + ' l’ont déjà activée : rien à faire.' };
+        noms = n.map(function (m) { return m.nom + (m.statut === 'invited' ? ' (invité)' : ''); });
+        return { ok: true, change: true, msg: pl(n.length, 'membre sera conduit', 'membres seront conduits') + ' à l’activer dès sa prochaine connexion : ' + noms.join(', ') + '.' };
+      }
+      function reinitialiser(st, parId, cibleId, motif, texte, now) {
+        var p = membre(st, parId), c = membre(st, cibleId), mm = String(motif || ''), tx = String(texte || '').trim(), phrase;
+        if (!p || p.role !== 'admin') return { ok: false, msg: 'Seul un associé peut réinitialiser la double authentification d’un collègue.' };
+        if (!c || p.id === c.id) return { ok: false, msg: 'Pour la vôtre, passez par Mon profil.' };
+        if (!c.actif) return { ok: false, msg: c.nom + ' n’a pas activé la double authentification : il n’y a rien à réinitialiser.' };
+        if (!mm || (mm === 'Autre' && !tx)) return { ok: false, msg: 'Dites en quelques mots pourquoi : le motif est gardé dans la piste du cabinet.' };
+        c.actif = false; c.secret = null; c.secours = []; c.depuis = null; c.gen = (c.gen || 0) + 1;
+        st.essais[c.id] = 0; delete st.bloque[c.id];
+        pisteAjoute(st, { par: parId, action: 'REINIT', cible: cibleId, motif: mm === 'Autre' ? tx : mm }, now);
+        phrase = concerne(st, c) ? nomCourt(c) + ' devra l’activer de nouveau à sa prochaine connexion.' : nomCourt(c) + ' pourra la réactiver depuis Mon profil.';
+        return { ok: true, msg: 'La double authentification de ' + c.nom + ' est réinitialisée. ' + phrase };
+      }
+      function lignePiste(st, p) {
+        var par = membre(st, p.par), c = p.cible ? membre(st, p.cible) : null, pn = par ? par.nom : 'Un membre', cn = c ? c.nom : '';
+        if (p.action === 'ACTIVEE') return pn + ' a activé sa double authentification.';
+        if (p.action === 'DESACTIVEE') return pn + ' a retiré sa double authentification.';
+        if (p.action === 'CODES') return pn + ' a refait sa feuille de codes de secours.';
+        if (p.action === 'SECOURS') return pn + ' s’est connecté avec un code de secours.';
+        if (p.action === 'REGLE') return pn + ' a fixé la règle : ' + ({ aucune: 'facultative', associes: 'obligatoire pour les associés', tous: 'obligatoire pour tous' }[p.regle]) + '.';
+        if (p.action === 'REINIT') return pn + ' a réinitialisé la double authentification de ' + cn + ' — motif : ' + p.motif + '.';
+        return pn + ' : ' + p.action;
+      }
+      function statutMembre(st, m) {
+        if (m.statut === 'suspended') return { k: 'mute', t: 'Suspendu' };
+        if (m.actif) return { k: 'ok', t: 'Activée depuis le ' + jjmmaaaa(m.depuis) };
+        if (m.statut === 'invited') return { k: concerne(st, m) ? 'warn' : 'mute', t: concerne(st, m) ? 'À activer à sa première connexion' : 'Invitation en attente' };
+        return doitActiver(st, m) ? { k: 'warn', t: 'À activer à la prochaine connexion' } : { k: 'mute', t: 'Pas activée' };
+      }
+      function compteurs(st) {
+        var actifs = st.membres.filter(function (m) { return m.statut === 'active'; });
+        return { actifs: actifs.length, actives: actifs.filter(function (m) { return m.actif; }).length, aActiver: aActiver(st).length };
+      }
+
+      /* ═════ L’état de la démonstration ═════ */
+      function etatNeuf() { return { regle: D0.regle, ouvert: true, membres: cp(D0.membres), piste: cp(D0.piste), essais: {}, bloque: {} }; }
+      function remettre() {
+        S = etatNeuf(); U = { sansDroit: false, reset: null, motif: '', texte: '', msg: null, msgRegle: null };
+        E = { me: { etape: null, erreur: '', codes: null, garde: false, confirmer: false }, login: { etape: null, erreur: '', codes: null, garde: false, confirmer: false } };
+        L = null; rend();
+      }
+      function moi() { return membre(S, admin() ? 'awa' : 'kofi'); }
+
+      /* ═════ Les petites pièces d’écran ═════ */
+      function pastille(k, t) { return '<span class="tf-pill ' + k + '">' + esc(t) + '</span>'; }
+      function qrSvg() {
+        var q = D0.qr, n = q.length, d = '', x, y;
+        for (y = 0; y < n; y++) for (x = 0; x < n; x++) if (q[y].charAt(x) === '1') d += 'M' + (x + 2) + ' ' + (y + 2) + 'h1v1h-1z';
+        return '<svg viewBox="0 0 ' + (n + 4) + ' ' + (n + 4) + '" width="176" height="176" shape-rendering="crispEdges" role="img" aria-label="QR code factice de démonstration"><rect width="' + (n + 4) + '" height="' + (n + 4) + '" fill="#fff"/><path d="' + d + '" fill="#111"/></svg>';
+      }
+      function cleLisible(s) { return s.replace(/(.{4})/g, '$1 ').trim(); }
+      function groupe6(c) { return c.slice(0, 3) + ' ' + c.slice(3); }
+      function telBox(secret, rempl) {
+        return '<div class="tf-tel" data-tf-demo><small>' + IC.phone + ' Démonstration : l’écran de votre téléphone</small><b data-tf-tick data-secret="' + esc(secret) + '">--- ---</b><i aria-hidden="true"><u data-tf-bar></u></i>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-tf-act="' + (rempl || 'fill') + '">Remplir pour moi</button></div>';
+      }
+      function tick() {
+        var t = maintenant(), w = fenetre(t), reste = D0.pas - ((t / 1000) % D0.pas);
+        document.querySelectorAll('[data-tf-tick]').forEach(function (el) { el.textContent = groupe6(codeSecond(el.dataset.secret, w)); });
+        document.querySelectorAll('[data-tf-bar]').forEach(function (el) { el.style.width = Math.round(reste / D0.pas * 100) + '%'; });
+      }
+      function champCode(valeur, aide, sec) {
+        return '<label class="tf-champ"><span>' + esc(aide) + '</span><input class="tf-code-in" data-tf-in="' + (sec ? 'secours' : 'code') + '" type="text" ' + (sec ? 'inputmode="text" maxlength="12" placeholder="XXXX-XXXX" autocapitalize="characters"' : 'inputmode="numeric" maxlength="12" placeholder="000 000"') + ' autocomplete="' + (sec ? 'off' : 'one-time-code') + '" value="' + esc(valeur || '') + '" aria-label="' + esc(aide) + '"/></label>';
+      }
+      function erreurBloc(msg) { return msg ? '<p class="tf-msg bad" role="alert">' + IC.warn + '<span>' + esc(msg) + '</span></p>' : ''; }
+      function etapes(n) {
+        var t = ['Scanner', 'Taper le code', 'Garder les codes'];
+        return '<ol class="tf-steps" aria-label="Trois étapes">' + t.map(function (x, i) { return '<li class="' + (i + 1 < n ? 'fait' : i + 1 === n ? 'now' : '') + '"><b>' + (i + 1 < n ? '✓' : i + 1) + '</b> ' + x + '</li>'; }).join('') + '</ol>';
+      }
+
+      /* ═════ L’activation (même pièce dans Mon profil et dans la connexion) ═════ */
+      function rendEnrol(h, m) {
+        var e = E[h], html = '';
+        if (e.etape === 'scan') {
+          html = etapes(2) + '<div class="tf-scan"><div class="tf-qr">' + qrSvg() + '<small>Image factice de démonstration : le vrai carré est fabriqué par le serveur.</small></div>' +
+            '<div class="tf-scan-d"><p class="tf-lead"><b>1.</b> Ouvrez l’application d’authentification de votre téléphone et scannez ce carré.</p>' +
+            '<details class="tf-det"><summary>Pas de caméra ? Recopiez la clé</summary><p><span class="tf-key">' + esc(cleLisible(secretNouveau(m))) + '</span> <button type="button" class="tf-lien" data-tf-act="copier-cle">' + IC.cp + ' Copier</button></p></details>' +
+            '<p class="tf-lead"><b>2.</b> Tapez le code à 6 chiffres qu’elle affiche.</p>' + champCode('', 'Code à 6 chiffres', false) + erreurBloc(e.erreur) + telBox(secretNouveau(m)) + '</div></div>' +
+            '<div class="tf-acts"><button type="button" class="btn btn-primary" data-tf-act="enrol-ok">Continuer</button>' + (h === 'login' && e.obligatoire ? '' : '<button type="button" class="btn btn-ghost" data-tf-act="enrol-annuler">Plus tard</button>') + '</div>';
+        } else if (e.etape === 'secours' && e.codes) {
+          html = etapes(3) + '<p class="tf-lead"><b>Gardez ces 10 codes de secours.</b> Si vous perdez votre téléphone, chacun vous laisse entrer une fois. Ils ne seront <b>plus jamais affichés</b>.</p>' +
+            '<ol class="tf-sheet">' + e.codes.map(function (c, i) { return '<li><i>' + (i + 1) + '</i><code>' + esc(c) + '</code></li>'; }).join('') + '</ol>' +
+            '<div class="tf-acts"><button type="button" class="btn btn-ghost btn-sm" data-tf-act="sec-dl">' + IC.dl + ' Télécharger</button><button type="button" class="btn btn-ghost btn-sm" data-tf-act="sec-pr">' + IC.pr + ' Imprimer</button><button type="button" class="btn btn-ghost btn-sm" data-tf-act="sec-cp">' + IC.cp + ' Copier</button></div>' +
+            (e.confirmer && !e.garde ? '<p class="tf-msg warn" role="alert">' + IC.warn + '<span>Vous n’avez pas encore gardé cette feuille. Sans elle, un téléphone perdu vous laisse à la porte jusqu’à ce qu’un associé réinitialise votre compte.</span></p>' : '') +
+            '<div class="tf-acts"><button type="button" class="btn btn-primary" data-tf-act="enrol-fini">' + (e.confirmer && !e.garde ? 'Terminer quand même' : 'J’ai gardé mes codes, terminer') + '</button></div>';
+        } else if (e.etape === 'regen') {
+          html = '<p class="tf-lead"><b>Refaire ma feuille de codes de secours.</b> Les anciens codes cesseront de marcher. Pour confirmer que c’est bien vous, tapez le code actuel de l’application.</p>' + champCode('', 'Code à 6 chiffres', false) + erreurBloc(e.erreur) + telBox(m.secret) +
+            '<div class="tf-acts"><button type="button" class="btn btn-primary" data-tf-act="regen-ok">Refaire mes codes</button><button type="button" class="btn btn-ghost" data-tf-act="enrol-annuler">Annuler</button></div>';
+        }
+        return html;
+      }
+
+      /* ═════ Mon profil › Sécurité ═════ */
+      function rendMe() {
+        var host = document.querySelector('[data-tf-host="me"]'), m, e, st, h = '';
+        if (!host || !S) return;
+        m = moi(); e = E.me; st = statutMembre(S, m);
+        if (!S.ouvert) { host.innerHTML = '<div class="tf-row"><span class="tf-ic">' + IC.shield + '</span><span class="tf-tx"><b>Double authentification</b><small>Votre cabinet n’a pas encore ouvert cette option.</small></span>' + pastille('mute', 'Bientôt') + '</div>'; return; }
+        if (e.etape === 'scan' || e.etape === 'secours' || e.etape === 'regen') { host.innerHTML = '<div class="tf-panel"><h4>' + (e.etape === 'regen' ? 'Mes codes de secours' : 'Activer la double authentification') + '</h4>' + rendEnrol('me', m) + '</div>'; focus(host); tick(); return; }
+        if (doitActiver(S, m)) h += '<p class="tf-msg warn" role="alert">' + IC.warn + '<span><b>Votre cabinet demande la double authentification.</b> Activez-la maintenant, en 2 minutes : sinon on vous y conduira à votre prochaine connexion.</span></p>';
+        if (m.actif) {
+          h += '<div class="tf-row"><span class="tf-ic ok">' + IC.shield + '</span><span class="tf-tx"><b>Double authentification</b><small>Un second code, pris sur votre téléphone, en plus du mot de passe.</small></span>' + pastille('ok', 'Activée depuis le ' + jjmmaaaa(m.depuis)) + '</div>';
+          var r = restants(m);
+          h += '<div class="tf-row"><span class="tf-ic">' + IC.dl + '</span><span class="tf-tx"><b>Codes de secours</b><small>' + (r <= 3 ? 'Il ne vous en reste que ' + r + ' sur 10 : refaites votre feuille avant d’être à court.' : pl(r, 'code reste', 'codes restent') + ' sur 10.') + ' Ils ne sont plus affichés : pour en avoir de nouveaux, refaites la feuille.</small></span><button type="button" class="btn ' + (r <= 3 ? 'btn-primary' : 'btn-ghost') + ' btn-sm" data-tf-act="regen-start">Refaire mes codes</button></div>';
+          if (e.etape === 'desact') h += '<div class="tf-msg warn">' + IC.warn + '<span>Retirer la double authentification ? Votre compte ne serait plus protégé que par le mot de passe.</span><span class="tf-acts"><button type="button" class="btn btn-ghost btn-sm" data-tf-act="desact-oui">Oui, la retirer</button><button type="button" class="btn btn-primary btn-sm" data-tf-act="enrol-annuler">Non, la garder</button></span></div>';
+          else h += '<div class="tf-row sub"><span class="tf-tx"><small>' + (concerne(S, m) ? 'Votre cabinet l’impose : elle ne peut pas être retirée.' : 'Elle reste facultative dans votre cabinet.') + '</small></span><button type="button" class="tf-lien" data-tf-act="desact-start"' + (concerne(S, m) ? ' disabled' : '') + '>La retirer</button></div>';
+        } else {
+          h += '<div class="tf-row"><span class="tf-ic">' + IC.shield + '</span><span class="tf-tx"><b>Double authentification</b><small>Un second code, pris sur votre téléphone, en plus du mot de passe. Un mot de passe volé ne suffit plus.</small></span>' + pastille(st.k, 'Pas encore activée') + '<button type="button" class="btn btn-primary btn-sm" data-tf-act="enrol-start">Activer en 2 minutes</button></div>';
+        }
+        if (e.msg) h += '<p class="tf-msg ok" role="status">' + IC.ok + '<span>' + esc(e.msg) + '</span></p>';
+        host.innerHTML = h; tick();
+      }
+
+      /* ═════ Utilisateurs du cabinet ═════ */
+      function rendCab() {
+        var host = document.querySelector('[data-tf-host="cab"]'), c, h = '', regles, droit;
+        if (!host || !S) return;
+        if (!S.ouvert) { host.innerHTML = '<div class="tf-card"><div class="tf-head"><h3>Double authentification</h3><p>Cette option n’est pas encore ouverte pour votre cabinet.</p></div></div>'; return; }
+        c = compteurs(S); droit = admin() && !U.sansDroit;
+        regles = [['aucune', 'Facultative'], ['associes', 'Obligatoire pour les associés'], ['tous', 'Obligatoire pour tous']];
+        h += '<div class="tf-card"><div class="tf-head"><div><h3>Double authentification</h3><p>Un second code, pris sur le téléphone, en plus du mot de passe. L’associé choisit qui doit l’avoir.</p></div>' +
+          pastille(c.aActiver ? 'warn' : 'ok', c.actives + ' membre' + (c.actives > 1 ? 's' : '') + ' sur ' + c.actifs + ' l’' + (c.actives > 1 ? 'ont' : 'a') + ' activée') + '</div>';
+        h += '<div class="tf-seg" role="radiogroup" aria-label="Qui doit avoir la double authentification">' + regles.map(function (r) { return '<button type="button" role="radio" aria-checked="' + (S.regle === r[0]) + '" data-tf-act="regle" data-v="' + r[0] + '"' + (droit ? '' : ' disabled') + '>' + r[1] + '</button>'; }).join('') + '</div>';
+        if (!droit) h += '<p class="tf-msg info" role="status">' + IC.warn + '<span>' + (admin() ? 'Vous n’avez pas le droit de changer la double authentification du cabinet. Demandez-le à un associé qui l’a.' : 'Seul un associé peut changer cette règle.') + '</span></p>';
+        if (U.msgRegle) h += '<p class="tf-msg ok" role="status">' + IC.ok + '<span>' + esc(U.msgRegle) + '</span></p>';
+        else if (c.aActiver) h += '<p class="tf-msg warn" role="status">' + IC.warn + '<span>' + pl(c.aActiver, 'membre doit', 'membres doivent') + ' encore l’activer : ' + aActiver(S).map(function (m) { return esc(m.nom) + (m.statut === 'invited' ? ' (invité)' : ''); }).join(', ') + '. On les y conduit à leur prochaine connexion.</span></p>';
+        h += '<ul class="tf-membres">' + S.membres.map(function (m) {
+          var s = statutMembre(S, m), form = '';
+          if (U.reset === m.id) {
+            form = '<div class="tf-form"><p><b>Pourquoi réinitialiser ?</b> Ce motif est gardé dans la piste.</p><div class="tf-chips" role="radiogroup" aria-label="Motif">' + D0.motifs.map(function (x) { return '<button type="button" role="radio" aria-checked="' + (U.motif === x) + '" class="tf-chip" data-tf-act="motif" data-v="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
+              (U.motif === 'Autre' ? '<label class="tf-champ"><span>En quelques mots</span><input type="text" data-tf-in="texte" maxlength="120" value="' + esc(U.texte) + '" placeholder="Ex. : appareil volé"/></label>' : '') + (U.erreur ? erreurBloc(U.erreur) : '') +
+              '<div class="tf-acts"><button type="button" class="btn btn-primary btn-sm" data-tf-act="reset-ok" data-id="' + m.id + '">Réinitialiser</button><button type="button" class="btn btn-ghost btn-sm" data-tf-act="reset-annuler">Annuler</button></div></div>';
+          }
+          return '<li class="tf-m"><span class="tf-av" style="background:' + m.couleur + '">' + esc(m.ini) + '</span><span class="tf-mn"><b>' + esc(m.nom) + '</b><small>' + (m.role === 'admin' ? 'Associé' : 'Collaborateur') + '</small></span>' + pastille(s.k, s.t) +
+            (m.actif && m.id !== 'awa' ? '<button type="button" class="btn btn-ghost btn-sm" data-tf-act="reset-open" data-id="' + m.id + '"' + (droit ? '' : ' disabled') + '>Réinitialiser</button>' : '<span></span>') + form + '</li>';
+        }).join('') + '</ul>';
+        if (U.msg) h += '<p class="tf-msg ok" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></p>';
+        h += '<details class="tf-det"><summary>La piste (' + pl(S.piste.length, 'ligne', 'lignes') + ')</summary><ol class="tf-piste">' + S.piste.slice().reverse().map(function (p) { return '<li><time>' + jjmmaaaa(p.le) + ' à ' + hhmm(p.le) + '</time> ' + esc(lignePiste(S, p)) + '</li>'; }).join('') + '</ol></details></div>';
+        host.innerHTML = h;
+      }
+
+      /* ═════ La connexion ═════ */
+      function maskLogin(on) {
+        var f = document.querySelector('#view-login .login-form'); if (!f) return;
+        Array.prototype.forEach.call(f.children, function (el) {
+          if (el.hasAttribute('data-tf-host') || el.classList.contains('persona-chip') || el.hasAttribute('data-note')) return;
+          if (on) { if (el.dataset.tfAvant == null) el.dataset.tfAvant = el.style.display; el.style.display = 'none'; }
+          else if (el.dataset.tfAvant != null) { el.style.display = el.dataset.tfAvant; delete el.dataset.tfAvant; }
+        });
+      }
+      function rendLogin() {
+        var host = document.querySelector('[data-tf-host="login"]'), m, h;
+        if (!host || !S) return;
+        if (!L) { host.innerHTML = ''; maskLogin(false); return; }
+        m = membre(S, L.id); maskLogin(true);
+        if (L.etape === 'code') {
+          h = '<h2>Second code</h2><p class="lead">Bonjour ' + esc(nomCourt(m)) + '. Ouvrez l’application d’authentification de votre téléphone et tapez le code à 6 chiffres.</p>' + champCode('', 'Code à 6 chiffres', false) + erreurBloc(L.erreur) + telBox(m.secret) +
+            '<div class="tf-acts"><button type="button" class="btn btn-primary" data-tf-act="login-code" style="flex:1 1 100%">Se connecter</button></div><p class="tf-liens"><button type="button" class="tf-lien" data-tf-act="login-perdu">J’ai perdu mon téléphone</button> · <button type="button" class="tf-lien" data-tf-act="login-retour">Retour</button></p>';
+        } else if (L.etape === 'secours') {
+          h = '<h2>Un code de secours</h2><p class="lead">Prenez la feuille de codes que vous avez gardée et tapez-en un. Chaque code ne sert qu’une fois.</p>' + champCode('', 'Code de secours', true) + erreurBloc(L.erreur) +
+            '<div class="tf-tel" data-tf-demo><small>' + IC.phone + ' Démonstration : une feuille de secours d’' + esc(nomCourt(m)) + '</small><button type="button" class="btn btn-ghost btn-sm" data-tf-act="fill-secours">Remplir pour moi</button></div>' +
+            '<div class="tf-acts"><button type="button" class="btn btn-primary" data-tf-act="login-secours" style="flex:1 1 100%">Se connecter</button></div><p class="tf-liens"><button type="button" class="tf-lien" data-tf-act="login-retour-code">Retour au code de l’application</button></p>';
+        } else if (L.etape === 'enrol') {
+          h = '<h2>Une dernière chose</h2><p class="lead"><b>Votre cabinet demande la double authentification.</b> Activez-la en 2 minutes pour entrer.</p>' + rendEnrol('login', m);
+        } else if (L.etape === 'bloque') {
+          h = '<h2>Connexion en pause</h2>' + erreurBloc(L.erreur) + '<div class="tf-acts"><button type="button" class="btn btn-ghost" data-tf-act="login-retour">Retour</button></div>';
+        } else if (L.etape === 'refus') {
+          h = '<h2>Connexion impossible</h2>' + erreurBloc(L.erreur) + '<div class="tf-acts"><button type="button" class="btn btn-ghost" data-tf-act="login-retour">Retour</button></div>';
+        }
+        host.innerHTML = h; focus(host); tick();
+      }
+      function focus(host) { var i = host.querySelector('input[data-tf-in]'); if (i && host.closest('#view-login, .page:not([hidden])')) { try { i.focus({ preventScroll: true }); } catch (x) { } } }
+      function entrer(id) {
+        var m = membre(S, id), r = document.querySelector('#roleSeg [data-role="' + m.role + '"]'), t = document.querySelector('.seg [data-view="app"]');
+        if (r && r.getAttribute('aria-selected') !== 'true') r.click();
+        L = null; E.login = { etape: null, erreur: '', codes: null, garde: false, confirmer: false };
+        if (t) t.click();
+        rend(); notify('success', 'Bienvenue ' + esc(nomCourt(m)), 'Vous êtes connecté à l’espace du cabinet.');
+      }
+      function connecter() {
+        var mail = String((document.getElementById('l-email') || {}).value || '').trim().toLowerCase(), m = null, now = maintenant();
+        S.membres.forEach(function (x) { if (x.courriel.toLowerCase() === mail) m = x; });
+        if (!m) m = membre(S, admin() ? 'awa' : 'kofi');
+        if (m.statut === 'suspended') { L = { etape: 'refus', id: m.id, erreur: 'Ce compte est suspendu. Contactez un associé de votre cabinet.' }; return rend(); }
+        if (m.statut === 'invited') { L = { etape: 'refus', id: m.id, erreur: 'Votre invitation n’a pas encore été acceptée. Ouvrez le message d’invitation que vous avez reçu.' }; return rend(); }
+        if (S.bloque[m.id] && S.bloque[m.id] > now) { L = { etape: 'bloque', id: m.id, erreur: msgBloque(S, m.id, now) }; return rend(); }
+        if (!S.ouvert) return entrer(m.id);
+        if (m.actif) { L = { etape: 'code', id: m.id, erreur: '' }; return rend(); }
+        if (doitActiver(S, m)) { E.login = { etape: 'scan', erreur: '', codes: null, garde: false, confirmer: false, obligatoire: true }; L = { etape: 'enrol', id: m.id, erreur: '' }; return rend(); }
+        entrer(m.id);
+      }
+
+      function rend() { rendMe(); rendCab(); rendLogin(); rendTels(); }
+      function rendTels() { tick(); }
+
+      /* ═════ Les gestes ═════ */
+      function lireChamp(hostEl) { var i = hostEl.querySelector('input[data-tf-in="code"], input[data-tf-in="secours"]'); return i ? i.value : ''; }
+      function hoteDe(el) { var h = el.closest('[data-tf-host]'); return h ? h.dataset.tfHost : null; }
+      function soumettreEnrol(h, hostEl) {
+        var e = E[h], m = h === 'login' ? membre(S, L.id) : moi(), r = testerCode(S, m.id + ':enrol', secretNouveau(m), lireChamp(hostEl), maintenant());
+        if (!r.ok) { e.erreur = r.msg; return rend(); }
+        e.codes = nouveauxCodes(); e.etape = 'secours'; e.erreur = ''; e.garde = false; e.confirmer = false;
+        activer(S, m.id, e.codes, maintenant()); rend();
+      }
+      function texteFeuille(m, codes) { return 'Codes de secours Prospera — ' + m.nom + '\nChaque code ne sert qu’une fois. Gardez cette feuille en lieu sûr.\n\n' + codes.map(function (c, i) { return (i + 1) + '. ' + c; }).join('\n') + '\n'; }
+      function finirEnrol(h) {
+        var e = E[h], m = h === 'login' ? membre(S, L.id) : moi();
+        if (!e.garde && !e.confirmer) { e.confirmer = true; return rend(); }
+        e.codes = null; e.etape = null; e.confirmer = false;
+        if (h === 'login') return entrer(m.id);
+        e.msg = 'C’est fait : votre compte est protégé par un second code. Vos 10 codes de secours ne seront plus affichés.'; rend();
+        notify('success', 'Double authentification activée', 'Un second code vous sera demandé à chaque connexion.');
+      }
+      function geste(act, el) {
+        var h = hoteDe(el), hostEl = el.closest('[data-tf-host]'), e = h ? E[h] : null, m, r, now = maintenant();
+        if (act === 'enrol-start') { E.me = { etape: 'scan', erreur: '', codes: null, garde: false, confirmer: false }; return rend(); }
+        if (act === 'enrol-annuler') { E.me = { etape: null, erreur: '', codes: null, garde: false, confirmer: false }; return rend(); }
+        if (act === 'enrol-ok') return soumettreEnrol(h, hostEl);
+        if (act === 'enrol-fini') return finirEnrol(h);
+        if (act === 'copier-cle') { m = h === 'login' ? membre(S, L.id) : moi(); try { navigator.clipboard.writeText(secretNouveau(m)); } catch (x) { } return notify('success', 'Clé copiée', 'Collez-la dans l’application d’authentification.'); }
+        if (act === 'sec-dl') {
+          m = h === 'login' ? membre(S, L.id) : moi();
+          try { var b = new Blob([texteFeuille(m, e.codes)], { type: 'text/plain;charset=utf-8' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'codes-de-secours-prospera.txt'; document.body.appendChild(a); a.click(); a.remove(); } catch (x) { }
+          e.garde = true; return notify('success', 'Feuille téléchargée', 'Rangez-la ailleurs que sur ce poste.');
+        }
+        if (act === 'sec-pr') {
+          m = h === 'login' ? membre(S, L.id) : moi();
+          try { var w = window.open('', '_blank'); if (w) { w.document.write('<pre style="font:16px monospace">' + esc(texteFeuille(m, e.codes)) + '</pre>'); w.document.close(); w.print(); } } catch (x) { }
+          e.garde = true; return notify('success', 'Feuille prête à imprimer', 'Gardez-la en lieu sûr.');
+        }
+        if (act === 'sec-cp') { try { navigator.clipboard.writeText(texteFeuille(h === 'login' ? membre(S, L.id) : moi(), e.codes)); } catch (x) { } e.garde = true; return notify('success', 'Codes copiés', 'Collez-les dans un endroit sûr, puis videz le presse-papiers.'); }
+        if (act === 'regen-start') { E.me = { etape: 'regen', erreur: '', codes: null, garde: false, confirmer: false }; return rend(); }
+        if (act === 'regen-ok') {
+          m = moi(); r = testerCode(S, m.id, m.secret, lireChamp(hostEl), now);
+          if (!r.ok) { E.me.erreur = r.msg; return rend(); }
+          E.me.codes = nouveauxCodes(); refaireCodes(S, m.id, E.me.codes, now); E.me.etape = 'secours'; E.me.erreur = ''; return rend();
+        }
+        if (act === 'desact-start') { E.me = { etape: 'desact', erreur: '', codes: null, garde: false, confirmer: false }; return rend(); }
+        if (act === 'desact-oui') { r = desactiver(S, moi().id, now); E.me = { etape: null, erreur: '', codes: null, garde: false, confirmer: false, msg: r.msg }; return rend(); }
+        if (act === 'regle') { if (!admin() || U.sansDroit) return; r = changerRegle(S, 'awa', el.dataset.v, now); U.msgRegle = r.ok && r.change ? r.msg : null; return rend(); }
+        if (act === 'reset-open') { U.reset = el.dataset.id; U.motif = ''; U.texte = ''; U.erreur = ''; U.msg = null; return rend(); }
+        if (act === 'reset-annuler') { U.reset = null; U.erreur = ''; return rend(); }
+        if (act === 'motif') { U.motif = el.dataset.v; U.erreur = ''; return rend(); }
+        if (act === 'reset-ok') {
+          if (U.sansDroit) return;
+          r = reinitialiser(S, admin() ? 'awa' : 'kofi', el.dataset.id, U.motif, U.texte, now);
+          if (!r.ok) { U.erreur = r.msg; return rend(); }
+          U.reset = null; U.erreur = ''; U.msg = r.msg; return rend();
+        }
+        if (act === 'login') return connecter();
+        if (act === 'login-perdu') { L.etape = 'secours'; L.erreur = ''; return rend(); }
+        if (act === 'login-retour-code') { L.etape = 'code'; L.erreur = ''; return rend(); }
+        if (act === 'login-retour') { L = null; return rend(); }
+        if (act === 'login-code') {
+          m = membre(S, L.id); r = testerCode(S, m.id, m.secret, lireChamp(hostEl), now);
+          if (r.kind === 'bloque') { L = { etape: 'bloque', id: m.id, erreur: r.msg }; return rend(); }
+          if (!r.ok) { L.erreur = r.msg; return rend(); }
+          return entrer(m.id);
+        }
+        if (act === 'login-secours') {
+          m = membre(S, L.id); r = testerSecours(S, m.id, lireChamp(hostEl), now);
+          if (r.kind === 'bloque') { L = { etape: 'bloque', id: m.id, erreur: r.msg }; return rend(); }
+          if (!r.ok) { L.erreur = r.msg; return rend(); }
+          entrer(m.id);
+          return notify('success', 'Code de secours accepté', r.restants <= 3 ? 'Il ne vous reste que ' + r.restants + ' codes de secours : refaites votre feuille dans Mon profil.' : 'Il vous reste ' + pl(r.restants, 'code de secours', 'codes de secours') + '.');
+        }
+        if (act === 'fill' || act === 'fill-secours') {
+          var inp = hostEl.querySelector('input[data-tf-in="code"], input[data-tf-in="secours"]'), tk = hostEl.querySelector('[data-tf-tick]');
+          if (act === 'fill' && tk && inp) { inp.value = codeSecond(tk.dataset.secret, fenetre(now)); inp.dispatchEvent(new Event('input', { bubbles: true })); }
+          if (act === 'fill-secours' && inp) {
+            var fe = D0.feuillesDemo[L.id], mm = membre(S, L.id), i;
+            if (fe) for (i = 0; i < fe.length; i++) { if (!mm.secours[i].utilise) { inp.value = fe[i]; break; } }
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        }
+      }
+      document.addEventListener('click', function (ev) {
+        var b = ev.target.closest && ev.target.closest('[data-tf-act]');
+        if (b && S && !b.disabled && (b.closest('[data-tf-host]') || b.id === 'loginSubmit')) geste(b.dataset.tfAct, b);
+        var bn = ev.target.closest && ev.target.closest('[data-tf-bench]'); if (bn && S) banc(bn.dataset.tfBench);
+        if (ev.target.closest && ev.target.closest('#loginSubmit') && S) { ev.preventDefault(); connecter(); }
+      });
+      document.addEventListener('input', function (ev) {
+        var i = ev.target, hostEl = i.closest && i.closest('[data-tf-host]'), h, v;
+        if (!hostEl || !i.dataset || !S) return;
+        if (i.dataset.tfIn === 'texte') { U.texte = i.value; return; }
+        if (i.dataset.tfIn === 'code') { v = i.value.replace(/\D/g, '').slice(0, 6); i.value = v.length > 3 ? groupe6(v) : v; if (v.length === 6) { h = hostEl.dataset.tfHost; geste(h === 'login' ? (L.etape === 'enrol' ? 'enrol-ok' : 'login-code') : (E.me.etape === 'regen' ? 'regen-ok' : 'enrol-ok'), i); } return; }
+        if (i.dataset.tfIn === 'secours') { v = normSecours(i.value).slice(0, 8); i.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v; if (v.length === 8) geste('login-secours', i); }
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Enter' || !S) return; var i = ev.target, hostEl = i.closest && i.closest('[data-tf-host]'); if (!hostEl || !i.dataset || !i.dataset.tfIn || i.dataset.tfIn === 'texte') return;
+        var h = hostEl.dataset.tfHost; ev.preventDefault();
+        geste(i.dataset.tfIn === 'secours' ? 'login-secours' : h === 'login' ? (L.etape === 'enrol' ? 'enrol-ok' : 'login-code') : (E.me.etape === 'regen' ? 'regen-ok' : 'enrol-ok'), i);
+      });
+      var roleSeg = document.getElementById('roleSeg'); if (roleSeg) roleSeg.addEventListener('click', function () { setTimeout(function () { if (S) { E.me = { etape: null, erreur: '', codes: null, garde: false, confirmer: false }; U.reset = null; rend(); } }, 0); });
+      setInterval(tick, 1000);
+
+      /* ═════ Le banc d’essai ═════ */
+      function aller(page) { var n = document.querySelector('.nav-item[data-page="' + page + '"]'); if (n) n.click(); }
+      function vue(v) { var t = document.querySelector('.seg [data-view="' + v + '"]'); if (t) t.click(); }
+      function role(r) { var b = document.querySelector('#roleSeg [data-role="' + r + '"]'); if (b && b.getAttribute('aria-selected') !== 'true') b.click(); }
+      function banc(k) {
+        var fe, i, inp;
+        if (k === 'neuf') { remettre(); return notify('success', 'Double authentification remise à neuf', 'Facultative pour personne… sauf les associés, qui l’ont déjà.'); }
+        remettre();
+        if (k === 'kofi') { vue('app'); role('user'); aller('me'); }
+        else if (k === 'awa') { vue('app'); role('admin'); aller('me'); }
+        else if (k === 'tous') { S.regle = 'tous'; vue('app'); role('admin'); aller('users'); }
+        else if (k === 'kofi-oblige') { S.regle = 'tous'; vue('app'); role('user'); aller('me'); }
+        else if (k === 'facultative') { S.regle = 'aucune'; vue('app'); role('admin'); aller('users'); }
+        else if (k === 'login-awa') { vue('login'); role('admin'); document.getElementById('l-email').value = 'awa.diallo@cabinet-diallo.tg'; connecter(); }
+        else if (k === 'login-kofi') { S.regle = 'tous'; vue('login'); role('user'); document.getElementById('l-email').value = 'kofi.santos@cabinet-diallo.tg'; connecter(); }
+        else if (k === 'perdu') { vue('login'); role('admin'); document.getElementById('l-email').value = 'awa.diallo@cabinet-diallo.tg'; connecter(); L.etape = 'secours'; rend(); }
+        else if (k === 'ancien') {
+          vue('login'); role('admin'); document.getElementById('l-email').value = 'awa.diallo@cabinet-diallo.tg'; connecter();
+          inp = document.querySelector('[data-tf-host="login"] input[data-tf-in="code"]'); if (inp) { inp.value = codeSecond(membre(S, 'awa').secret, fenetre(maintenant()) - 3); }
+          var r0 = testerCode(S, 'awa', membre(S, 'awa').secret, inp ? inp.value : '', maintenant()); L.erreur = r0.msg; rend();
+        }
+        else if (k === 'bloque') { S.bloque.awa = maintenant() + D0.blocageMinutes * 60000; vue('login'); role('admin'); document.getElementById('l-email').value = 'awa.diallo@cabinet-diallo.tg'; connecter(); }
+        else if (k === 'reset') { membre(S, 'kofi').actif = true; membre(S, 'kofi').depuis = '2026-11-20'; membre(S, 'kofi').secret = secretNouveau(membre(S, 'kofi')); membre(S, 'kofi').secours = empreintes(nouveauxCodes()); vue('app'); role('admin'); aller('users'); U.reset = 'kofi'; rend(); }
+        else if (k === 'ferme') { S.ouvert = false; vue('app'); role('admin'); aller('users'); }
+        else if (k === 'sansdroit') { U.sansDroit = true; vue('app'); role('admin'); aller('users'); }
+        else if (k === 'collab') { vue('app'); role('user'); aller('me'); }
+        else if (k === 'associe') { vue('app'); role('admin'); aller('users'); }
+        rend();
+      }
+
+      /* ═════ Contrôles exposés : window.__lot8d166.verifier() rend [] si tout tient ═════ */
+      function verifier() {
+        var pb = [], T0 = Date.UTC(2026, 10, 30, 12, 0, 4), i, st, r, cp0, m, sec, ids = {};
+        function ko(s) { pb.push(s); }
+        /* les données */
+        D0.membres.forEach(function (x) {
+          if (ids[x.id]) ko('deux membres ont le même identifiant : ' + x.id); ids[x.id] = 1;
+          if (x.actif !== (x.secours.length === 10)) ko('un membre activé doit avoir dix codes de secours : ' + x.id);
+          if (x.actif && !D0.feuillesDemo[x.id]) ko('feuille de démonstration manquante : ' + x.id);
+          if (D0.feuillesDemo[x.id]) {
+            if (D0.feuillesDemo[x.id].length !== 10 || new Set(D0.feuillesDemo[x.id]).size !== 10) ko('dix codes distincts attendus : ' + x.id);
+            D0.feuillesDemo[x.id].forEach(function (c, j) { if (!/^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(c)) ko('forme du code de secours ' + c); if (x.secours[j].emp !== sha256(normSecours(c))) ko('empreinte fausse : ' + x.id + ' #' + (j + 1)); });
+          }
+          if (x.actif && !x.secret) ko('membre activé sans secret : ' + x.id); if (!x.actif && x.secret) ko('membre non activé avec un secret : ' + x.id);
+        });
+        D0.vecteurs.forEach(function (v) { if (codeSecond(v.secret, v.fenetre) !== v.code) ko('le second code ne donne pas le vecteur de test ' + v.fenetre); });
+        if (sha256('abc') !== 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad') ko('SHA-256 : vecteur « abc »');
+        if (sha256(new Array(201).join('é')) === sha256(new Array(200).join('é'))) ko('SHA-256 : deux textes longs confondus');
+        for (i = 0; i < 3; i++) { var x0 = [0, D0.qr.length - 7, 0][i], y0 = [0, 0, D0.qr.length - 7][i]; if (D0.qr[y0].substr(x0, 7) !== '1111111' || D0.qr[y0 + 3].substr(x0, 7) !== '1011101') ko('repère du motif de QR code absent'); }
+        /* les gestes, rejoués sur des copies */
+        st = etatNeuf(); sec = membre(st, 'awa').secret;
+        r = testerCode(st, 'awa', sec, codeSecond(sec, fenetre(T0)), T0); if (!r.ok) ko('le code de la fenêtre en cours doit passer');
+        r = testerCode(st, 'awa', sec, codeSecond(sec, fenetre(T0) - 1), T0); if (!r.ok) ko('le code de la fenêtre précédente doit passer');
+        r = testerCode(st, 'awa', sec, codeSecond(sec, fenetre(T0) - 3), T0); if (r.ok || r.kind !== 'expire' || !/expiré/.test(r.msg)) ko('un code trop ancien doit être dit expiré');
+        r = testerCode(st, 'awa', sec, '12', T0); if (r.ok || r.kind !== 'forme') ko('un code trop court doit être refusé en une phrase');
+        r = testerCode(st, 'awa', sec, '000 000', T0); if (r.ok && codeSecond(sec, fenetre(T0)) !== '000000') ko('un faux code est accepté');
+        st = etatNeuf();
+        for (i = 0; i < D0.essaisMax; i++) r = testerCode(st, 'awa', sec, '111111', T0);
+        if (r.kind !== 'bloque' || !st.bloque.awa) ko('cinq essais ratés doivent bloquer le compte');
+        r = testerCode(st, 'awa', sec, codeSecond(sec, fenetre(T0)), T0 + 1000); if (r.ok) ko('un compte bloqué doit refuser même le bon code');
+        r = testerCode(st, 'awa', sec, codeSecond(sec, fenetre(T0 + 16 * 60000)), T0 + 16 * 60000); if (!r.ok) ko('le blocage doit se lever après le délai');
+        st = etatNeuf(); i = D0.feuillesDemo.awa;
+        r = testerSecours(st, 'awa', i[2].toLowerCase(), T0); if (!r.ok || r.restants !== 7) ko('un code de secours doit passer une fois et laisser 7 codes');
+        r = testerSecours(st, 'awa', i[2], T0); if (r.ok || r.kind !== 'deja') ko('un code de secours ne sert qu’une fois');
+        r = testerSecours(st, 'awa', i[0], T0); if (r.ok || r.kind !== 'deja') ko('un code déjà utilisé au départ doit être refusé');
+        r = testerSecours(st, 'awa', 'AB', T0); if (r.ok || r.kind !== 'forme') ko('un code de secours trop court doit être refusé en une phrase');
+        if (st.piste[st.piste.length - 1].action !== 'SECOURS') ko('l’usage d’un code de secours doit être tracé');
+        /* l’activation */
+        st = etatNeuf(); var codes = nouveauxCodes(); if (codes.length !== 10 || new Set(codes).size !== 10) ko('l’activation doit donner dix codes distincts');
+        activer(st, 'kofi', codes, T0); m = membre(st, 'kofi');
+        if (!m.actif || m.secours.length !== 10 || JSON.stringify(m).indexOf(codes[0]) >= 0) ko('seules les empreintes des codes doivent être gardées');
+        r = testerSecours(st, 'kofi', codes[4], T0); if (!r.ok || r.restants !== 9) ko('un code neuf doit passer');
+        /* la règle */
+        st = etatNeuf(); r = changerRegle(st, 'kofi', 'tous', T0); if (r.ok) ko('un collaborateur ne doit pas changer la règle');
+        r = changerRegle(st, 'awa', 'tous', T0); if (!r.ok || aActiver(st).length !== 2 || !/Kofi Santos/.test(r.msg) || !/Mariam Bello \(invité\)/.test(r.msg)) ko('la règle « tous » doit citer Kofi et Mariam');
+        r = changerRegle(st, 'awa', 'associes', T0); if (!r.ok || aActiver(st).length !== 0) ko('la règle « associés » ne concerne que les associés (déjà activés)');
+        if (doitActiver(st, membre(st, 'fatou'))) ko('un membre suspendu n’est jamais conduit à l’activation');
+        cp0 = compteurs(st); if (cp0.actifs !== 3 || cp0.actives !== 2) ko('compteurs de départ : 2 sur 3');
+        /* la réinitialisation */
+        st = etatNeuf(); st.regle = 'tous';
+        r = reinitialiser(st, 'kofi', 'awa', 'Téléphone perdu', '', T0); if (r.ok) ko('un collaborateur ne doit pas réinitialiser');
+        r = reinitialiser(st, 'awa', 'emmanuel', '', '', T0); if (r.ok || !/pourquoi/.test(r.msg)) ko('la réinitialisation exige un motif');
+        r = reinitialiser(st, 'awa', 'emmanuel', 'Autre', '  ', T0); if (r.ok) ko('« Autre » exige quelques mots');
+        r = reinitialiser(st, 'awa', 'kofi', 'Téléphone perdu', '', T0); if (r.ok) ko('on ne réinitialise pas qui n’a rien activé');
+        r = reinitialiser(st, 'awa', 'awa', 'Téléphone perdu', '', T0); if (r.ok) ko('un associé ne se réinitialise pas lui-même ici');
+        r = reinitialiser(st, 'awa', 'emmanuel', 'Téléphone perdu', '', T0);
+        if (!r.ok || membre(st, 'emmanuel').actif || membre(st, 'emmanuel').secours.length || membre(st, 'emmanuel').secret) ko('la réinitialisation doit effacer secret et codes');
+        if (!doitActiver(st, membre(st, 'emmanuel'))) ko('après réinitialisation, la règle doit reconduire le membre à l’activation');
+        i = st.piste[st.piste.length - 1]; if (i.action !== 'REINIT' || i.motif !== 'Téléphone perdu' || i.par !== 'awa' || i.cible !== 'emmanuel') ko('la réinitialisation doit être tracée avec son motif');
+        if (!/Emmanuel Koffi/.test(lignePiste(st, i)) || !/Téléphone perdu/.test(lignePiste(st, i))) ko('la piste doit nommer le membre et le motif');
+        if (secretNouveau(membre(st, 'emmanuel')) === D0.membres[3].secretNouveau) ko('un secret réinitialisé doit changer');
+        for (i = 1; i < st.piste.length; i++) if (st.piste[i].le < st.piste[i - 1].le) ko('la piste doit rester dans l’ordre du temps');
+        /* retrait */
+        st = etatNeuf(); r = desactiver(st, 'awa', T0); if (r.ok) ko('un associé ne retire pas la double authentification quand le cabinet l’impose aux associés');
+        st.regle = 'aucune'; r = desactiver(st, 'awa', T0); if (!r.ok || membre(st, 'awa').actif) ko('facultative : le retrait doit marcher');
+        /* l’écran lit l’état */
+        if (S) {
+          var c2 = compteurs(S), host = document.querySelector('[data-tf-host="cab"]'), txt, bad;
+          if (host && S.ouvert) {
+            var rows = host.querySelectorAll('.tf-m').length; if (rows !== S.membres.length) ko('une ligne par membre attendue : ' + rows);
+            var pil = host.querySelector('.tf-head .tf-pill'); if (pil && pil.textContent.indexOf(c2.actives + ' membre') !== 0) ko('le compteur de l’écran ne suit pas l’état');
+            if (host.querySelectorAll('.tf-seg [aria-checked="true"]').length !== 1) ko('une seule règle doit être cochée');
+            if (S.piste.length && host.querySelectorAll('.tf-piste li').length !== S.piste.length) ko('la piste affichée n’a pas toutes les lignes');
+          }
+          txt = Array.prototype.map.call(document.querySelectorAll('[data-tf-host]'), function (n) { return n.textContent; }).join(' ');
+          bad = /\b(40[0-9]|42[0-9]|50[0-9]|HTTP|AUTH_[A-Z_]+|MFA_[A-Z_]+|TOTP_[A-Z_]+|ERR_[A-Z_]+|undefined|NaN|\[object)\b/.exec(txt); if (bad) ko('un code ou une valeur brute à l’écran : ' + bad[0]);
+          [E.me, E.login].forEach(function (e) { if (e.codes && e.etape !== 'secours') ko('les codes de secours ne doivent rester que pendant leur affichage'); });
+          document.querySelectorAll('[data-tf-host] .tf-sheet').forEach(function (n) { if (!E.me.codes && !E.login.codes) ko('une feuille de codes est affichée alors qu’elle ne doit plus l’être'); });
+        }
+        return pb;
+      }
+      window.__lot8d166 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, logique: { testerCode: testerCode, testerSecours: testerSecours, reinitialiser: reinitialiser, changerRegle: changerRegle, codeSecond: codeSecond, sha256: sha256, etatNeuf: etatNeuf, activer: activer }, donnees: D0 };
       remettre();
     })();
   })();
