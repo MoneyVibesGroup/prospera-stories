@@ -12,7 +12,9 @@ Règles de calcul (les mêmes que le JS, qui les relit dans window.__lot8e174.ve
   - facturé d'une mission = HT des factures émises moins HT des avoirs (le brouillon ne compte pas) ;
   - encaissé d'une mission = paiements reçus (hors « crédit du client »), ramenés au HT de leur facture, sans dépasser le HT net de la facture ;
   - marge = facturé - temps valorisé de la mission ; le temps « vie du cabinet » n'est pas rattaché à un dossier ;
-  - part d'un collaborateur dans une mission = facturé de la mission au prorata de ses minutes (plus fort reste, en entiers) ;
+  - part d'un collaborateur dans une mission = facturé de la mission réparti selon ce que valent ses heures au TAUX FACTURÉ (minutes x taux facturé,
+    plus fort reste, en entiers) : une heure d'associé pèse plus qu'une heure de collaborateur ; sa marge = sa part - le coût de ses heures ;
+  - le mois en cours (celui de « aujourd'hui ») n'est pas une perte : son temps pas encore facturé (temps valorisé - facturé, s'il est positif) est montré à part ;
   - un mois d'avant novembre 2026 se range dans « Avant novembre » (le temps détaillé commence le 02/11) ;
   - facture au temps : une ligne par collaborateur, montant = heures x taux facturé, arrondi au franc ; seul le temps VALIDÉ (semaine verrouillée
     par l'associé), d'une mission signée dont le temps se facture, et pas déjà dans une facture, y entre.
@@ -128,6 +130,7 @@ def main():
     lignes = [{'mission': a['mission'], 'membre': a['membre'], 'min': a['min'], 'mois': 'AVANT'} for a in TPS['anterieur']]
     lignes += [{'mission': e['mission'], 'membre': e['membre'], 'min': e['min'], 'mois': mois_de(e['date'], debut)} for e in TPS['entrees']]
     min_m, val_m, par_mem, interne = {}, {}, {}, {'min': 0, 'valo': 0}
+    poids_m = {}
     val_mois = {}
     mem_t = {}
     for l in lignes:
@@ -142,6 +145,8 @@ def main():
         val_m[mi] = val_m.get(mi, 0) + v
         par_mem.setdefault(mi, {})
         par_mem[mi][l['membre']] = par_mem[mi].get(l['membre'], 0) + l['min']
+        poids_m.setdefault(mi, {})
+        poids_m[mi][l['membre']] = poids_m[mi].get(l['membre'], 0) + l['min'] * TAUX[l['membre']][0]
         val_mois[l['mois']] = val_mois.get(l['mois'], 0) + v
         t = mem_t.setdefault(l['membre'], {'min': 0, 'valo': 0})
         t['min'] += l['min']
@@ -157,8 +162,8 @@ def main():
     part, part_e, sans = {}, {}, {'fact': 0, 'enc': 0}
     for mi, d in dos.items():
         if d['min'] and (d['fact'] or d['enc']):
-            pf = repartir(d['fact'], par_mem[mi]) if d['fact'] >= 0 else None
-            pe = repartir(d['enc'], par_mem[mi])
+            pf = repartir(d['fact'], poids_m[mi]) if d['fact'] >= 0 else None
+            pe = repartir(d['enc'], poids_m[mi])
             for mem in par_mem[mi]:
                 part[mem] = part.get(mem, 0) + pf[mem]
                 part_e[mem] = part_e.get(mem, 0) + pe[mem]
@@ -173,6 +178,9 @@ def main():
     for k in set(fact_m) | set(enc_m) | set(val_mois):
         mois[k] = {'fact': fact_m.get(k, 0), 'enc': enc_m.get(k, 0), 'valo': val_mois.get(k, 0)}
         mois[k]['marge'] = mois[k]['fact'] - mois[k]['valo']
+        if k == TPS['auj'][:7]:
+            mois[k]['enCours'] = True
+            mois[k]['attente'] = max(0, mois[k]['valo'] - mois[k]['fact'])
     tot = {'fact': sum(d['fact'] for d in dos.values()), 'enc': sum(d['enc'] for d in dos.values()), 'valo': sum(d['valo'] for d in dos.values())}
     tot['marge'] = tot['fact'] - tot['valo']
 
@@ -205,6 +213,8 @@ def main():
         demo[mi] = {'min': sum(x['min'] for x in L), 'ht': sum(x['ht'] for x in L), 'lignes': L}
 
     # --- la démonstration tient --------------------------------------------------------------------------------------
+    for k_, x_ in mem.items():
+        assert x_['marge'] > -0.25 * max(1, x_['valo']), ('un collaborateur très en perte : la règle de répartition est à revoir', k_, x_)
     assert dos['M-GOLFE']['marge'] < 0, 'Pharmacie du Golfe doit coûter plus qu\'elle ne rapporte'
     assert dos['M-KOSSI']['marge'] > 0, 'Ets Kossi doit rapporter'
     assert not FACTURABLE['M-GOLFE'] and 'M-GOLFE' not in demo

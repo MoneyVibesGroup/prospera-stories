@@ -22,7 +22,7 @@ import re
 import sys
 from datetime import date, timedelta
 
-AUJ = '2026-11-29'
+AUJ = '2026-11-30'
 DELAI = 30
 TVA = 18
 
