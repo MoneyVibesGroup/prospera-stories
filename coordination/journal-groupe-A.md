@@ -963,6 +963,24 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   numéro attribué à la clôture, PDF figé du bulletin et livre de paie PDF et Excel (SHA-256). Détail : `frontend-stories/FE-145.md`.
 - → D (29/11, FE-145) — **ouverte, non bloquante** : « Prévenir l'associé » quand la paie est prête à clôturer (`notification-service`) ;
   droits `paie:*` à servir en attendant l'`auth-service` du lot 8 ; trace de l'affichage du n° CNSS au journal du dossier (avec C).
+- → C (30/11, bloc comptabilité FE-159 → FE-165, `prospera-comptabilite-service` et `prospera-balance-service`, STORY-1143 → 1164)
+  — **ouverte, à lire avant d'écrire les fiches backend** (maquettes validées le 30/11) : aucune route de ces épics n'existe sur
+  `origin/dev` ; les contrats des sept fiches sont « à confirmer ». Points principaux : table d'imputation des flux et route de
+  validation en lot (FE-159) ; périodes, contrôles avant clôture, régularisations et contrepassation, droit de rouvrir (FE-160) ;
+  balance âgée en hors taxes (STORY-968 rend du TTC), comptes 192 / 1988, natures HAO (FE-161) ; journal `MONNAIE_ELECTRONIQUE`,
+  sous-comptes 552-xx, table des coupures BCEAO à confirmer (FE-162) ; empreinte du fichier des écritures publiée avec la tête de la
+  piste, XLSX à décider (FE-163) ; balance N-1 servie avec ses lignes, route de dépôt au dossier de révision (FE-164, avec B pour
+  `balance-service`) ; formules des délais et de la prévision à 30/60 jours, PDF figé du reporting (FE-165). Détail : sections
+  « Écarts » de `frontend-stories/FE-159.md` → `FE-165.md`.
+- → B (30/11, bloc FE-159 → FE-165) — **ouverte, non bloquante** : fait « encaissement affecté » (FE-159) ; qui publie le fait des
+  factures d'honoraires (`ventes-service` ou `cabinet-service`, avec C) ; STORY-1156 attend deux relevés réels anonymisés par
+  opérateur (Mixx by Yas, Moov Money : geste de l'utilisateur), frais Mixx de retrait et TAF non publiés (FE-162) ; signature à deux
+  et PDF figés via `document-service` (procès-verbal de caisse, lettre au client, reporting) ; lignes de la balance N-1 (FE-164).
+- → D (30/11, bloc FE-159 → FE-165) — **ouverte, non bloquante** : nommer les droits des nouveaux gestes (valider les écritures
+  proposées, clore et rouvrir un mois, déprécier et provisionner, arrêter la caisse et signer, ouvrir/fermer un portefeuille,
+  lever une anomalie, préparer/revoir/terminer la révision, écrire le mot et envoyer le reporting) ; consommateur de l'événement de
+  clôture du mois ; envoi du reporting par e-mail (WhatsApp non disponible), adresse du dirigeant et canal choisi au dossier ;
+  date de dépôt de la TVA (mensuelle ou trimestrielle) au paquet fiscal.
 - ✅ (fait le 29/11 : 4 crédits = 12 000 000, 3 débits = 4 500 000, « Reste à pointer » 7, « Restent en écart » et « au total » 13 ; équation et dates inchangées ; `window.__lot7corr.verifier()` vide) À A, avec l'alignement des impôts de FE-116 (lot séparé) : rendre cohérent l'écran de rapprochement de démo (FE-049) —
   l'équation donne 12 000 000 de crédits et 4 500 000 de débits non rapprochés, « Les écarts de mars » n'en chiffre que
   5 200 000 et 1 355 000, « Reste à pointer » dit 7 lignes — et noter que la démo du rapprochement est en 2026, la liasse en 2025.
