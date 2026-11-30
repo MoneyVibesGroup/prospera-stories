@@ -6,7 +6,7 @@ Le brouillard n'a PAS de liste commune dans le prototype : les écritures y arri
 écritures (FE-149 factures déposées, FE-159 écritures proposées par les flux, FE-160 régularisations, FE-169 import). L'écran
 « Brouillard » les LIT EN DIRECT (une seule source par fait) ; ce script ne fabrique donc aucune écriture. Il fabrique seulement
 ce que les sources ne portent pas :
-  - le plan de chaque comptabilité (union des plans que les écrans voisins montrent pour elle), pour refuser un compte absent ;
+  - le plan UNIQUE de chaque comptabilité (#planDossierData, generer-plan-dossier.py : jamais recopié ici), pour refuser un compte absent ;
   - les lignes des quatre brouillards de factures d'Ets Kossi (FE-149 ne garde que leurs totaux) : HT, TVA récupérable, tiers.
 Il s'ARRÊTE si : un libellé de compte manque ; un compte d'une écriture proposée, d'une régularisation ou d'une facture n'est pas au
 plan de sa comptabilité ; les lignes d'une facture ne retrouvent pas son total (débit = crédit = total de FE-149) ; un mois clos de
@@ -57,28 +57,20 @@ FACT = [
 def main():
     chemin = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ICI, '..', 'prospera-prototype.html')
     H = lire(chemin)
-    ECR, CLM, FAC, IME = json_de(H, 'ecrData'), json_de(H, 'clmData'), json_de(H, 'facData'), json_de(H, 'imeData')
+    ECR, CLM, FAC = json_de(H, 'ecrData'), json_de(H, 'clmData'), json_de(H, 'facData')
     assert CLM['clos'] == ECR['clos'], 'les mois clos de FE-160 ne sont pas ceux de FE-159'
-    # le plan de chaque comptabilité : ce que les écrans voisins en montrent
-    plan = {'kossi': dict(IME['plan']['kossi']), 'cabinet': dict(IME['plan']['cabinet'])}
-    for n, l in CLM['plan'].items():
-        plan['kossi'].setdefault(n, l)
+    # le plan de chaque comptabilité : le plan UNIQUE (generer-plan-dossier.py), lu dans #planDossierData, jamais recopié ici
+    plan = json_de(H, 'planDossierData')['plan']
     for e in ECR['ecritures']:
         for l in e['lignes']:
-            if l['compte'] and l['compte'] not in plan[e['compta']]:
-                assert l['compte'] in ECR['plan'], 'compte ' + l['compte'] + ' sans libellé (FE-159)'
-                plan[e['compta']][l['compte']] = ECR['plan'][l['compte']]
+            if l['compte']:
+                assert l['compte'] in plan[e['compta']], 'FE-159 : compte ' + l['compte'] + ' hors plan (' + e['compta'] + ')'
     for r in CLM['regul']['kossi'] + CLM['regul']['cabinet']:
         for l in r['lignes'] + r['contre']['lignes']:
             assert l['compte'] in plan[r['compta']], 'régularisation ' + r['id'] + ' : compte ' + l['compte'] + ' hors plan'
-    # les comptes que FE-149 propose pour les factures d'achat sont au plan du dossier (libellé de FE-149, sinon celui du référentiel de FE-148)
-    REF = referentiel()
+    # les comptes que FE-149 propose pour les factures d'achat sont au plan du dossier
     for c in FAC['comptes']:
-        if c.get('actif') is False:
-            continue
-        lib = c['l'] or REF.get(c['n'][:3])
-        assert lib, 'compte ' + c['n'] + ' de FE-149 sans libellé'
-        plan['kossi'].setdefault(c['n'], lib)
+        assert c['n'] in plan['kossi'], 'compte ' + c['n'] + ' de FE-149 hors plan d\'Ets Kossi'
     tva = FAC['tva']['compte']
     assert tva in plan['kossi'], 'le compte de TVA récupérable n\'est pas au plan d\'Ets Kossi'
     br = {b['ref']: b for b in FAC['brouillards']}
@@ -94,16 +86,12 @@ def main():
             L.append({'compte': tva, 'lib': 'TVA récupérable', 'debit': tv, 'credit': 0})
         L.append({'compte': cpt, 'lib': tiers, 'debit': 0, 'credit': ttc})
         lignes[ref] = L
-    for c in plan:
-        for n, l in plan[c].items():
-            assert l, 'compte sans libellé : ' + c + ' ' + n
-        assert any(n[0] in '67' for n in plan[c]), c + ' : aucun compte de charge ou de produit'
     out = {
         'auj': ECR['auj'], 'annee': CLM['annee'], 'tva': tva,
         'comptas': [{'id': 'kossi', 'nom': 'Ets Kossi Distribution', 'court': 'Ets Kossi Distribution'},
                     {'id': 'cabinet', 'nom': 'Cabinet Diallo & Associés', 'court': 'Notre propre comptabilité'}],
-        'plan': plan, 'facLignes': lignes,
-        'attendu': {'plan': {c: len(plan[c]) for c in plan}, 'facturesKossi': len(FACT)},
+        'facLignes': lignes,
+        'attendu': {'facturesKossi': len(FACT)},
     }
     sys.stdout.buffer.write(json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode('utf-8'))
 

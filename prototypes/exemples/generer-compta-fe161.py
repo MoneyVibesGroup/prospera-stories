@@ -27,6 +27,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -53,6 +54,21 @@ IMPUTATION = {
 
 PLAN_PROTO = {'411': 'Clients', '416': 'Clients douteux ou litigieux', '491': 'Dépréciations des comptes clients', '443': 'État, TVA facturée'}
 COMPTES_SYCEBNL = ['6594', '7594', '651', '6911', '7911', '191', '1981', '1988']
+
+
+def plan_du_dossier(H):
+    """Le plan UNIQUE (generer-plan-dossier.py), lu dans #planDossierData du prototype : aucun écran n'en garde de copie."""
+    m = re.search(r'id="planDossierData"[^>]*>(.*?)</script>', H, re.S)
+    assert m, '#planDossierData introuvable : poser d\'abord generer-plan-dossier.py'
+    return json.loads(m.group(1))
+
+
+def plan_a_plat(H):
+    """Les deux plans à plat (Ets Kossi prime), pour les écrans qui lisent un compte sans connaître la comptabilité."""
+    P = plan_du_dossier(H)['plan']
+    out = dict(P['cabinet'])
+    out.update(P['kossi'])
+    return out
 
 
 def charger(nom, chemin):
@@ -135,16 +151,10 @@ def construire(chemin):
     hon = charger('hon', 'generer-honoraires-fe144.py').construire(chemin)
     e159 = charger('e159', 'generer-compta-fe159.py').construire(chemin)
 
-    # plan : libellés lus du dépôt
-    sy = json.load(io.open(os.path.join(ICI, '..', '..', 'referentiels', 'plan-comptable-sycebnl.json'), encoding='utf-8'))
-    liste = sy['comptes'] if isinstance(sy, dict) and 'comptes' in sy else sy
-    lib = {str(x['numero']): x['libelle'] for x in liste if isinstance(x, dict) and 'numero' in x}
-    plan = dict(PLAN_PROTO)
-    for c in COMPTES_SYCEBNL:
-        assert c in lib, 'compte absent du plan du dépôt : ' + c
-        plan[c] = lib[c]
-    plan['6594'] = 'Charges pour dépréciations sur créances'
-    plan['7594'] = 'Reprises de charges pour dépréciations sur créances'
+    # plan : celui d'Ets Kossi, lu dans le plan unique (#planDossierData), jamais recopié ici
+    plan = plan_du_dossier(io.open(chemin, encoding='utf-8', newline='').read())['plan']['kossi']
+    for c in list(PLAN_PROTO) + COMPTES_SYCEBNL:
+        assert c in plan, 'compte absent du plan d’Ets Kossi : ' + c
 
     # barème de départ
     taux = [b['taux'] for b in BAREME]
@@ -249,7 +259,7 @@ def construire(chemin):
         'auj': AUJ, 'arrete': AUJ, 'annee': 2026, 'txTva': TX_TVA, 'par': PAR_DEF,
         'comptas': [{'id': 'kossi', 'nom': 'Ets Kossi Distribution', 'court': 'Ets Kossi Distribution'},
                     {'id': 'cabinet', 'nom': 'Cabinet Diallo & Associés', 'court': 'Notre propre comptabilité'}],
-        'plan': plan, 'bareme': BAREME, 'imputation': IMPUTATION, 'etapes': etapes, 'prealables': prealables,
+        'bareme': BAREME, 'imputation': IMPUTATION, 'etapes': etapes, 'prealables': prealables,
         'creances': {'kossi': kossi_clients, 'cabinet': cab_clients},
         'avoirs': {'kossi': [], 'cabinet': avoirs_cab},
         'provisions': {'kossi': prov, 'cabinet': []},

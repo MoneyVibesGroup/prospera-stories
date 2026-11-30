@@ -95,7 +95,7 @@ BALANCE = [
 ]
 # Comptes déjà expliqués au départ (par Kofi Santos, le 27/11) ; les autres signalés attendent une explication.
 EXPLIQUES_AU_DEPART = ['245', '82', '244', '2844', '2831', '681', '12', '16']
-LIBELLES_PROTO = {  # comptes du prototype (FE-159) absents du plan du dépôt
+LIBELLES_PROTO = {  # repli : comptes du prototype absents du plan du dépôt (le plan d'Ets Kossi, lu dans #planDossierData, prime)
     '2813': 'Amortissements des logiciels', '2831': 'Amortissements des bâtiments', '2844': 'Amortissements du mobilier et du matériel de bureau',
     '2845': 'Amortissements du matériel de transport', '471': 'Débiteurs et créditeurs divers', '521': 'Banques locales', '571': 'Caisse siège social',
 }
@@ -126,11 +126,11 @@ def sha(s):
 def construire(chemin):
     html = io.open(chemin, encoding='utf-8', newline='').read()
     plan = {x['numero']: x['libelle'] for x in json.load(io.open(os.path.join(DEPOT, 'referentiels', 'plan-comptable-syscohada.json'), encoding='utf-8'))}
-    plan_proto = lire_json(html, 'ecrData')['plan']
+    plan_kossi = lire_json(html, 'planDossierData')['plan']['kossi']    # le plan unique d'Ets Kossi (generer-plan-dossier.py), jamais recopié ici
     ana = lire_json(html, 'anaData')['masses']
     lib = {}
     for c, _s, _n, _n1, _x in BALANCE:
-        l = LIBELLES_PROTO.get(c) or plan_proto.get(c) or plan.get(c)
+        l = plan_kossi.get(c) or LIBELLES_PROTO.get(c) or plan.get(c)
         assert l, 'compte %s inconnu du plan du dépôt et du prototype' % c
         lib[c] = l
 
@@ -405,7 +405,6 @@ def construire(chemin):
         'taches': TACHES, 'echeances': echeances,
         'grille': {'version': '2026.1', 'statut': 'proposée, à valider par l’expert du cabinet', 'questions': QUESTIONS, 'reponses': REPONSES},
         'precedentes': PRECEDENTES,
-        'plan': lib,
         'attendu': {
             'signales': sorted(sign), 'aExpliquer': sorted(a_expliquer), 'empreinteBalance': empreinte_balance,
             'debit': deb, 'credit': cre, 'totalSoldes': total_soldes, 'revu': revu,

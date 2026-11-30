@@ -361,10 +361,6 @@ def construire(chemin):
                     {'id': 'cabinet', 'nom': 'Cabinet Diallo & Associés', 'court': 'Notre propre comptabilité'}],
         'personnes': {'kossi': ['Awa Diallo', 'Kofi Santos'], 'cabinet': ['Awa Diallo', 'Kofi Santos']},
         'regles': REGLES, 'motifs': MOTIFS, 'colonnes': COLONNES,
-        'plan': {'401': 'Fournisseurs', '4452': 'État, TVA récupérable sur achats', '6052': 'Fournitures non stockables (eau, énergie)',
-                 '6053': 'Fournitures non stockables (gaz)', '622300': 'Loyer boutique Bè', '571': 'Caisse siège social',
-                 '552': 'Monnaie électronique (mobile money)', '471': 'Débiteurs et créditeurs divers', '411': 'Clients', '443': 'État, TVA facturée',
-                 '706': 'Services vendus', '521': 'Banques locales'},
         'achats': [e for e in J['kossi'] if e['id'].startswith('ACH-')],
         'versement': [e for e in J['kossi'] if e['id'].startswith('ATT-')],
         'attendu': {

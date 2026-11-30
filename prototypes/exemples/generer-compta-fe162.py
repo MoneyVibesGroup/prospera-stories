@@ -31,6 +31,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -50,6 +51,21 @@ FLOOZ_TRANSFERTS_GRATUITS = 3
 
 PLAN_PROTO = {'411': 'Clients', '521': 'Banques locales', '585': 'Virements internes'}
 COMPTES_DEPOT = ['552', '571', '471', '631', '401']
+
+
+def plan_du_dossier(H):
+    """Le plan UNIQUE (generer-plan-dossier.py), lu dans #planDossierData du prototype : aucun écran n'en garde de copie."""
+    m = re.search(r'id="planDossierData"[^>]*>(.*?)</script>', H, re.S)
+    assert m, '#planDossierData introuvable : poser d\'abord generer-plan-dossier.py'
+    return json.loads(m.group(1))
+
+
+def plan_a_plat(H):
+    """Les deux plans à plat (Ets Kossi prime), pour les écrans qui lisent un compte sans connaître la comptabilité."""
+    P = plan_du_dossier(H)['plan']
+    out = dict(P['cabinet'])
+    out.update(P['kossi'])
+    return out
 
 
 def charger(nom, chemin):
@@ -109,16 +125,10 @@ def construire(chemin):
     e159 = charger('e159', 'generer-compta-fe159.py').construire(chemin)
     e160 = charger('e160', 'generer-compta-fe160.py').construire(chemin)
 
-    # plan : libellés lus du dépôt
-    sy = json.load(io.open(os.path.join(ICI, '..', '..', 'referentiels', 'plan-comptable-sycebnl.json'), encoding='utf-8'))
-    liste = sy['comptes'] if isinstance(sy, dict) and 'comptes' in sy else sy
-    lib = {str(x['numero']): x['libelle'] for x in liste if isinstance(x, dict) and 'numero' in x}
-    plan = dict(PLAN_PROTO)
-    for c in COMPTES_DEPOT:
-        assert c in lib, 'compte absent du plan du dépôt : ' + c
-        plan[c] = lib[c]
-    plan['571'] = 'Caisse siège social'
-    plan['552'] = 'Monnaie électronique (mobile money)'
+    # plan : celui d'Ets Kossi, lu dans le plan unique (#planDossierData), jamais recopié ici
+    plan = plan_du_dossier(io.open(chemin, encoding='utf-8', newline='').read())['plan']['kossi']
+    for c in list(PLAN_PROTO) + COMPTES_DEPOT:
+        assert c in plan, 'compte absent du plan d’Ets Kossi : ' + c
 
     # ── 1. La caisse d'Ets Kossi : août à octobre = FE-160 ; novembre = FE-162 ─────────────────────────
     lignes_k, seq = [], 0
@@ -307,7 +317,6 @@ def construire(chemin):
         'auj': AUJ, 'annee': 2026, 'par': PAR_DEF,
         'comptas': [{'id': 'kossi', 'nom': 'Ets Kossi Distribution', 'court': 'Ets Kossi Distribution'},
                     {'id': 'cabinet', 'nom': 'Cabinet Diallo & Associés', 'court': 'Notre propre comptabilité'}],
-        'plan': plan,
         'personnes': {'kossi': ['Komlan Kossi (gérant)', 'Awa Diallo', 'Kofi Santos'], 'cabinet': ['Awa Diallo', 'Kofi Santos']},
         'coupures': {'statut': 'À confirmer sur le site de la BCEAO : aucune table n’est dans le dépôt', 'billets': BILLETS, 'pieces': PIECES},
         'caisse': caisse,
