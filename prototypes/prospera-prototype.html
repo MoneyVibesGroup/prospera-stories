@@ -5906,6 +5906,76 @@
     [data-tf-host] .tf-sheet { grid-template-columns: minmax(0, 1fr); }
     [data-tf-host] .tf-champ input.tf-code-in { font-size: 1.3rem; letter-spacing: 0.16em; }
   }
+  /* ═════ LOT 8 · FE-168 · l'espace de la PME sur son téléphone (rempli dans [data-fe168-slot] de FE-167) ═════ */
+  [data-fe168-slot] { box-sizing: border-box; min-width: 0; }
+  .pme-wrap { width: 100%; max-width: 390px; box-sizing: border-box; min-width: 0; }
+  .pme-phone { border: 2px solid var(--border-strong); border-radius: 1.6rem; background: var(--card); overflow: hidden; display: flex; flex-direction: column; min-height: 34rem; box-sizing: border-box; }
+  .pme-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.55rem 0.9rem; background: var(--hover-surface); border-bottom: 1px solid var(--border); font-size: 0.74rem; color: var(--muted-fg); }
+  .pme-bar b { color: var(--primary); font-size: 0.82rem; }
+  .pme-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .pme-body { flex: 1; padding: 1rem 0.9rem; display: flex; flex-direction: column; gap: 0.8rem; min-width: 0; text-align: left; }
+  .pme-body * { min-width: 0; overflow-wrap: anywhere; }
+  .pme-centre { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-align: center; padding-top: 0.6rem; color: var(--primary); }
+  .pme-centre .pme-h, .pme-centre .pme-sub { color: inherit; }
+  .pme-centre .pme-h { color: var(--foreground, inherit); }
+  .pme-centre .pme-sub { color: var(--muted-fg); }
+  .pme-h { font-size: 1.3rem; font-weight: 800; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+  .pme-sub { margin: 0.25rem 0 0; font-size: 0.88rem; color: var(--muted-fg); line-height: 1.4; }
+  .pme-fin { margin: 0; font-size: 0.78rem; color: var(--muted-fg); text-align: center; }
+  .pme-etape { margin: 0; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted-fg); }
+  .pme-big { display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; min-height: 3.7rem; border: 0; border-radius: 1rem; background: var(--primary); color: var(--primary-fg); font-size: 1.12rem; font-weight: 700; cursor: pointer; box-sizing: border-box; }
+  .pme-big:hover:not(:disabled) { filter: brightness(0.95); }
+  .pme-big:disabled { opacity: 0.45; cursor: not-allowed; }
+  .pme-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.6rem; padding: 0.4rem 0.9rem; border-radius: 0.7rem; border: 1px solid var(--border-strong); background: var(--card); color: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; text-align: center; box-sizing: border-box; max-width: 100%; white-space: normal; }
+  .pme-btn-fort { background: var(--primary); color: var(--primary-fg); border-color: transparent; width: 100%; min-height: 3rem; }
+  .pme-btn-ok { background: var(--success-soft); color: var(--success); border-color: transparent; }
+  .pme-lien { background: none; border: 0; padding: 0.3rem 0; color: var(--primary); font-size: 0.84rem; font-weight: 600; text-decoration: underline; cursor: pointer; text-align: left; }
+  .pme-ligne { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; margin: 0; }
+  .pme-ligne small { color: var(--muted-fg); font-size: 0.8rem; }
+  .pme-centre-h { justify-content: center; }
+  .pme-ok, .pme-bad, .pme-warn { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0; padding: 0.65rem 0.75rem; border-radius: 0.8rem; font-size: 0.86rem; line-height: 1.35; }
+  .pme-ok { background: var(--success-soft); color: var(--success); }
+  .pme-bad { background: var(--danger-soft); color: var(--danger); }
+  .pme-warn { background: var(--warning-soft); color: #7c5300; }
+  .pme-ok svg, .pme-bad svg, .pme-warn svg { flex: none; margin-top: 0.1rem; }
+  .pme-recu div { display: flex; flex-direction: column; gap: 0.15rem; }
+  .pme-recu b { font-size: 0.95rem; }
+  .pme-recu span { color: inherit; opacity: 0.9; }
+  .pme-lignes, .pme-choix, .pme-notifs, .pme-codes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+  .pme-lignes li { display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.88rem; padding: 0.6rem 0.65rem; border: 1px solid var(--border); border-radius: 0.8rem; line-height: 1.35; }
+  .pme-lignes li svg { flex: none; margin-top: 0.1rem; color: var(--muted-fg); }
+  .pme-lignes li.fait { color: var(--muted-fg); background: var(--hover-surface); }
+  .pme-lignes li.fait svg { color: var(--success); }
+  .pme-lignes li em { font-style: normal; font-size: 0.72rem; font-weight: 700; color: var(--success); margin-left: 0.3rem; }
+  .pme-choix .pme-btn { width: 100%; justify-content: flex-start; text-align: left; }
+  .pme-champ { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.84rem; font-weight: 600; }
+  .pme-in { width: 100%; box-sizing: border-box; min-height: 3rem; border: 1px solid var(--border-strong); border-radius: 0.8rem; padding: 0 0.8rem; font-size: 1rem; background: var(--card); color: inherit; font-family: inherit; }
+  .pme-in.pme-code { font-family: var(--font-mono, monospace); font-size: 1.5rem; letter-spacing: 0.2em; text-align: center; }
+  textarea.pme-in { padding: 0.55rem 0.8rem; min-height: 4rem; resize: vertical; }
+  .pme-tel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem 0.7rem; border: 1px dashed var(--border-strong); border-radius: 0.8rem; padding: 0.5rem 0.7rem; background: var(--hover-surface); }
+  .pme-tel small { flex: 1 1 100%; font-size: 0.72rem; color: var(--muted-fg); }
+  .pme-tel b { font-family: var(--font-mono, monospace); font-size: 1.25rem; letter-spacing: 0.12em; }
+  .pme-det { font-size: 0.82rem; border: 1px solid var(--border); border-radius: 0.8rem; padding: 0.5rem 0.7rem; }
+  .pme-det summary { cursor: pointer; font-weight: 600; color: var(--primary); }
+  .pme-cle code { font-family: var(--font-mono, monospace); font-size: 0.9rem; letter-spacing: 0.08em; }
+  .pme-qr { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+  .pme-qr small { color: var(--muted-fg); font-size: 0.72rem; }
+  .pme-codes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 0.6rem; }
+  .pme-codes li { font-family: var(--font-mono, monospace); font-size: 1rem; letter-spacing: 0.06em; text-align: center; padding: 0.5rem 0.2rem; border: 1px solid var(--border-strong); border-radius: 0.6rem; background: var(--hover-surface); }
+  .pme-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--border); background: var(--card); }
+  .pme-tabs button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; min-height: 3.3rem; padding: 0.4rem 0.2rem; border: 0; background: none; color: var(--muted-fg); font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+  .pme-tabs button[aria-selected="true"] { color: var(--primary); }
+  .pme-tabs .pme-n { position: absolute; top: 0.3rem; left: calc(50% + 0.4rem); min-width: 1.1rem; height: 1.1rem; padding: 0 0.25rem; box-sizing: border-box; border-radius: 999px; background: var(--danger); color: #fff; font-size: 0.66rem; font-style: normal; line-height: 1.1rem; text-align: center; }
+  .pme-objet { margin: 0 0 0.2rem; font-size: 0.78rem; font-weight: 700; color: var(--muted-fg); }
+  .pme-fil { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.7rem; border: 1px solid var(--border); border-radius: 0.9rem; }
+  .pme-bulle { max-width: 88%; padding: 0.5rem 0.7rem; border-radius: 0.9rem; font-size: 0.88rem; line-height: 1.35; background: var(--hover-surface); align-self: flex-start; }
+  .pme-bulle.moi { align-self: flex-end; background: var(--primary); color: var(--primary-fg); }
+  .pme-bulle small { display: block; font-size: 0.68rem; opacity: 0.8; margin-bottom: 0.1rem; }
+  .pme-notifs li { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.6rem 0.7rem; border: 1px solid var(--border); border-radius: 0.8rem; font-size: 0.88rem; }
+  .pme-notifs li.neuf { border-color: var(--primary); background: var(--hover-surface); }
+  .pme-notifs li small { color: var(--muted-fg); font-size: 0.72rem; }
+  .pme-demo { margin: 0.5rem 0 0; font-size: 0.72rem; color: var(--muted-fg); text-align: center; }
+  @media (max-width: 40rem) { .pme-phone { border-radius: 1.2rem; } }
 </style>
 
 <div class="ribbon">
@@ -8115,6 +8185,56 @@
                     <button class="btn btn-ghost btn-sm" type="button" data-avc-bench="associe">Rôle associé</button>
                   </div>
                   <span style="display:block;margin-top:0.4rem"><code>window.__lot8d167.verifier()</code> rend <code>[]</code> quand tout tient. Données : <code>prototypes/exemples/generer-client-fe167.py</code>. Jetons, adresses et téléphones sont factices.</span>
+                </div>
+                <!-- ═════ LOT 8 · FE-168 · L'ESPACE DE LA PME SUR SON TÉLÉPHONE (côté dirigeant) ═════
+                     Pas de nouvelle page : le cadre téléphone [data-fe168-slot] de FE-167 (bouton « Voir ce que reçoit le dirigeant ») est REMPLI à chaque rendu. -->
+                <script type="application/json" id="pmeData">{"auj":"2026-11-30","dossier":"Ets Kossi Distribution","cabinet":"Cabinet Diallo & Associés","prenom":"Komlan","secret":"KOMLANDEMOFACTICE2","pas":30,"essaisMax":5,"blocageMinutes":15,"secours":[{"emp":"151e22cd3c96b84acf52a4741bfb22ca8712cb1af51c73639cf2c60ac57b505e","utilise":false},{"emp":"d3cf0898a50580ecfa8a315727cd5d2e09436f9dc50ed6e0f39b6e1a92923072","utilise":false},{"emp":"c2c5adfb17527ef6cb9f2682d843809c100d58a995e1999cf04d73f3462da9d1","utilise":false},{"emp":"89afcce17b0c2f8c9a591e85b2f2b84dc3d746b0b2d61437633731ddd1445e1b","utilise":false},{"emp":"7078bb3b3a486980a88fa8e980c26ea21dc44e96cf8e7ec548968af1b4b69a64","utilise":false},{"emp":"d205e10a5e46275f76b910884a4e77dde00f352755b293a5dbb946a4afb8204e","utilise":false},{"emp":"faf8658cf07c8aa03002cecff5aaa467e6476c952790b03f266c30b7e8f99e21","utilise":false},{"emp":"f336f6d1d0ea93ad765b03c6550a4ee4645085a4d71921a336e4ef9c06f9fbd1","utilise":false},{"emp":"5cb71571e8f35c3e14e9d1bac743077db8936029ccaf9f31eebdda5b8d707dc7","utilise":false},{"emp":"2f69573ee921dac1b9752058a5e0a6d5a3fffc2ab0514a5b6ea6a9c1ef9e333f","utilise":false}],"secoursDemo":["SVSA-UZGN","7JVK-5C97","M4QQ-NKGP","Z4Z7-PFK3","5YB2-ULDA","YU3H-5QRS","X8NV-2QWU","FDT5-UQDS","6CML-R5P7","SV7E-QSLR"],"maxOctets":10485760,"types":["image/jpeg","image/png","image/heic","application/pdf"],"extensions":[".jpg",".jpeg",".png",".heic",".pdf"],"connues":[{"nom":"NIF-Transit-Express.jpg","octets":1250000,"le":"2026-11-27","emp":"e5f53ee0fff130ae90ceab93fd422f3dfeb7e2c68d04baeb5a241e1b8d5d0b99"},{"nom":"Q-209-photo-nette.jpg","octets":1251000,"le":"2026-11-28","emp":"500defe6d8219e7dd72ac881dc292ee75dd84f214013d37fcd7590f10ccdc915"},{"nom":"IMG_0611.jpg","octets":1468006,"le":"2026-11-29","emp":"8d2ef944aeab510f10cf97f047a5d4ffdf209c75439d2ca7f4f9744113e5d3b1"}],"prises":[{"id":"facture","nom":"IMG_0612.jpg","octets":1782579,"mime":"image/jpeg","src":"IMG_0537","lu":"la facture IMG_0537, bien à plat","taille":"1,7 Mo","emp":"7884637eefb844daee1f55cf829023078b14e6485bb44ef77f9533f6fc461f52"},{"id":"bordereau","nom":"IMG_0613.jpg","octets":1153434,"mime":"image/jpeg","src":"V-0812","lu":"un bordereau de versement de 35 000 F, le 12/08","taille":"1,1 Mo","emp":"3edc42b06e4b360386de2ed03ab0930a667fdaaace828d23e4826a731fc827f0"},{"id":"autre","nom":"IMG_0614.jpg","octets":1362395,"mime":"image/jpeg","src":null,"lu":"un reçu de 380 000 F, le 14/08","taille":"1,3 Mo","emp":"48647d28ef3f2b61fa513b6bb91436e30b42128d8a5f6da485120f8323d79de4"},{"id":"pdf","nom":"Facture-Sodigaz-novembre.pdf","octets":314572,"mime":"application/pdf","src":null,"lu":"une facture Sodigaz de novembre","taille":"307 Ko","emp":"9f0686a522316465398c2efbfd548bcb054db95342b6e941a50bcb765288fbec"},{"id":"lourde","nom":"IMG_0615.heic","octets":12882912,"mime":"image/heic","src":null,"lu":"","taille":"12,3 Mo","emp":"acce25ef5e352297bbe1ac9be86a89cdffae0678a55e9727aa45e2c3e53dbb53"},{"id":"refuse","nom":"Liste-des-prix.docx","octets":48000,"mime":"application/vnd.openxmlformats-officedocument.wordprocessingml.document","src":null,"lu":"","taille":"47 Ko","emp":"dea505338567544b1f1dd1b920164268b4a15bce66bca5f8e21c9a210c76d81e"},{"id":"doublon","nom":"IMG_0611.jpg","octets":1468006,"mime":"image/jpeg","src":null,"lu":"la photo envoyée hier","taille":"1,4 Mo","emp":"8d2ef944aeab510f10cf97f047a5d4ffdf209c75439d2ca7f4f9744113e5d3b1"}],"ordreDemo":["facture","bordereau","autre","pdf"],"attendu":{"lignesOuvertes":2,"lignes":4,"filsVisibles":2}}</script>
+                <div class="dc-note" data-note><b>FE-168 · l'espace de la PME sur son téléphone (STORY-1174, 1175, 1176, 1178, 1179).</b> Ouvrez l'onglet « Avec le client » puis <b>« Voir ce que reçoit le dirigeant »</b> : le cadre téléphone (390 px) montre ce que voit Komlan Kossi, gérant d'Ets Kossi Distribution, boutiquier pressé. L'écran lit <code>window.__lot8d167.contexteDirigeant()</code> <b>en direct</b> (une seule source : aucun second état) et écrit dans l'état de FE-167 : tout ce que fait le dirigeant se voit tout de suite dans les onglets du cabinet, et inversement (une demande envoyée par le cabinet, une relance, un commentaire d'Awa changent le téléphone).
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Un seul geste</b> : l'accueil dit « Le cabinet vous demande 2 pièces » (les deux lignes encore ouvertes de la demande D1, qui en compte quatre), avant le 08/12, et un gros bouton <b>« Prendre en photo »</b>. Chaque photo <b>se range seule</b> sur la ligne qui l'attend (la machine la devine : la facture IMG_0537 va sur sa ligne, le bordereau de versement sur la ligne du 12/08) ; « Ce n'est pas la bonne ligne ? » propose les autres lignes, ou « Le cabinet la rangera ». Une pièce que personne n'a demandée est acceptée aussi : elle attend le rangement du cabinet. Un fichier de l'ordinateur se choisit aussi (photo ou PDF). Rien d'autre à lire.</li>
+  <li><b>Les contrôles de STORY-1175, dits en phrases</b> : un fichier d'un type refusé (« Envoyez une photo ou un PDF »), un fichier de plus de 10 Mo (« Reprenez-la un peu plus loin, ou envoyez-la en PDF »), une pièce déjà envoyée (empreinte SHA-256 du fichier : « déjà envoyée le 29/11, rien à refaire »). Aucun code de refus n'est écrit nulle part ; ils ne sont que dans les routes plus bas. La pièce déposée porte « déposée par le client » : au cabinet, la ligne dit « envoyée par Komlan depuis son téléphone (déposée par le client) » et la pièce entre dans le circuit existant <b>dépôt → lecture → écriture proposée au brouillard</b> (FE-149, FE-150), où un humain du cabinet valide : rien n'est jamais validé par le seul dépôt du client.</li>
+  <li><b>Activer son compte</b> : lien de l'invitation → mot de passe (un champ) → <b>double authentification</b> (la logique de FE-166 réutilisée telle quelle : second code de 6 chiffres qui se valide au sixième chiffre, cinq essais puis blocage, dix codes de secours affichés une seule fois, « J'ai perdu mon téléphone ») → accueil. Si le cabinet n'exige pas la double authentification (règle de FE-167), le parcours s'arrête au mot de passe. Les cas : lien expiré (« Recevoir un nouveau lien »), dirigeant pas invité, accès retiré, module non ouvert (« Bientôt »).</li>
+  <li><b>Messages et rappels</b> : les fils de pièce ou de demande sont visibles du dirigeant, il répond ; <b>un fil d'écriture est interne au cabinet et n'apparaît jamais</b> (ni message, ni rappel, ni pastille). Les rappels rassemblent la demande, les relances du cabinet, ses messages et les accusés de réception ; une pastille compte ce qui est nouveau.</li>
+  </ul></div>
+                <div class="dc-note" data-note><b>FE-168 · routes de l'API mobile (contrat à confirmer, STORY-1179).</b> Relevé le 30/11 en lecture seule sur <code>origin/dev</code> : <b>aucune route <code>/espace-client/…</code>, aucun rôle <code>CLIENT_DIRIGEANT</code></b> dans <code>auth-service</code>, <code>document-service</code>, <code>dossier-service</code> ni le BFF ; existent le dépôt de pièces d'un dossier (<code>document-service</code>, <code>dossiers/{d}/pieces</code>) et la connexion de FE-166 (à venir). Tout est préfixé <code>/espace-client</code> et ne rend que le dossier du dirigeant connecté :
+  <code>GET /espace-client/invitation/{jeton}</code> (le lien est-il valable ?), <code>POST /espace-client/activation</code> <code>{ jeton, motDePasse }</code> (ouvre la session : le BFF reporte le <code>User-Agent</code>, comme à la connexion), double authentification = celle de FE-166 (<code>POST /auth/login</code> puis <code>/auth/login/second-facteur</code>, enrôlement et codes de secours) ouverte au rôle client ; <code>GET /espace-client/demandes</code> (demandes ouvertes et leurs lignes), <code>POST /espace-client/pieces</code> (multipart : fichier, ligne facultative ; contrôles de taille, de type et d'empreinte côté serveur ; refus : taille 413, type 415, doublon 409, rendus à l'écran en phrases), <code>PUT /espace-client/pieces/{id}/ligne</code> (corriger tant que le cabinet n'a pas rangé), <code>GET|POST /espace-client/fils</code> et <code>POST …/fils/{f}/messages</code> (fils visibles seulement), <code>GET /espace-client/notifications</code>, <code>POST …/notifications/lecture</code>. Le fichier arrive dans <code>dossier-pieces</code> avec l'origine <b>« client »</b> ; sa lecture et l'écriture proposée suivent le circuit existant.</div>
+                <div class="dc-note dc-gap" data-note><b>FE-168 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Backend non commencé</b> (<b>D</b>, lot 8) : STORY-1174, 1175, 1176, 1178, 1179 (EPIC-278) ; rôle <code>CLIENT_DIRIGEANT</code> et sa limite « ne voit que son dossier » à créer dans <code>auth-service</code> (<b>B</b>).</li>
+  <li><b>2 · Une application, ou une page web ?</b> (<b>A</b>, <b>D</b>) : la maquette est un écran de téléphone ; l'app de la PME (<code>prospera-frontend-client</code>, nom à confirmer au tracker) n'existe pas. L'API est mobile, l'écran peut être une application web installable : à trancher avant le code.</li>
+  <li><b>3 · Photo directe et PDF</b> (<b>A</b>) : la maquette simule l'appareil ; au vrai produit, <code>&lt;input type="file" capture&gt;</code> ouvre l'appareil photo du téléphone ; HEIC (iPhone) à convertir ou à lire côté serveur (<b>B</b>, <code>document-service</code>).</li>
+  <li><b>4 · Empreinte du fichier</b> (<b>B</b>) : la maquette calcule « nom + taille » ; le serveur doit calculer le SHA-256 du contenu. Le doublon se juge par dossier, pas par demande.</li>
+  <li><b>5 · Ranger seul</b> (<b>B</b>, <b>D</b>) : la maquette devine la ligne par ce que la photo « contient » (démonstration) ; au vrai produit, c'est la lecture de la pièce (FE-149/150) qui propose la ligne ; sans lecture, la première ligne ouverte. Le lien « pièce ↔ ligne de demande » n'existe pas encore (GED, EPIC-267), déjà noté par FE-167.</li>
+  <li><b>6 · Notifications</b> (<b>D</b>) : les rappels sont lus sur l'état ; envoyés au téléphone, ils passent par le service de notification (e-mail, SMS non branché ; pas de WhatsApp, réduction CH-P2) et le « nouveau » est gardé côté serveur.</li>
+  <li><b>7 · Salariés</b> (<b>D</b>) : seul le dirigeant a un espace ; le périmètre du rôle salarié (déjà noté par FE-167) reste à définir, la maquette ne le montre pas.</li>
+  <li><b>8 · Mot de passe</b> (<b>D</b>) : « 8 caractères au moins » est une valeur de la maquette ; la politique de <code>auth-service</code> fait foi.</li>
+  <li><b>9 · Changement minimal dans FE-167</b> (<b>A</b>) : le cadre vide est maintenant rempli ; FE-167 expose en plus <code>redessiner</code> et, dans <code>logique</code>, <code>deposer</code>, <code>deplacer</code>, <code>contexteDirigeant</code> et quelques lectures ; la ligne reçue d'une pièce du client porte « déposée par le client ».</li>
+  </ul></div>
+                <div class="dc-note" data-note><b>FE-168 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-pme-fe168.py</code> lit le dirigeant, la demande D1 et la pièce non rangée de FE-167 et la durée du second code de FE-166, et <b>s'arrête</b> si la feuille de secours n'a pas dix codes distincts XXXX-XXXX ou si une empreinte n'est pas le SHA-256 de son code, si le dirigeant n'a pas un accès actif, si la demande D1 n'a plus deux lignes reçues sur quatre, si une prise de vue cite une ligne absente de la demande, si la prise « trop lourde » ne dépasse pas la limite, si le fichier « type refusé » est accepté, si le doublon n'a pas l'empreinte d'une pièce connue ou si une autre prise de vue l'a. <code>window.__lot8d168.verifier()</code> rejoue les gestes sur des copies de l'état (contrôles de type, de taille et de doublon ; rangement seul, correction, pièce non demandée ; demande qui avance côté cabinet ; messages sans effet sur l'objet et jamais dans un fil interne ; rappels ; écrans selon l'accès ; activation avec la logique de FE-166 ; aucun mot interne ni code brut dans les huit écrans) et lit le cadre quand il est ouvert (largeur ≤ 390 px).</div>
+                <div class="dc-note" data-note><b>Questions pour l'utilisateur (FE-168).</b> (1) <b>L'espace du dirigeant est-il une application installable sur le téléphone (ou une page web), avec la photo comme geste principal ?</b> Oui par défaut ; l'API mobile <code>/espace-client</code> sert l'un ou l'autre. (2) <b>La photo se range seule sur la ligne qui l'attend, avec « Ce n'est pas la bonne ligne ? » pour corriger ?</b> Oui par défaut. (3) <b>Le dirigeant peut-il envoyer une pièce que personne ne lui a demandée (elle attend le rangement du cabinet) ?</b> Oui par défaut. (4) <b>Le dirigeant voit-il les commentaires de pièce et de demande, et y répond-il ?</b> Oui par défaut (jamais ceux d'une écriture). (5) <b>Les rappels (demande, relances, messages) sont-ils lus dans l'application avant d'être envoyés par e-mail ou SMS ?</b> Oui par défaut.</div>
+                <div class="dc-note" data-note><b>Pour la démonstration (FE-168).</b> Le chemin en trois gestes (rôle associé ou collaborateur, dossier Ets Kossi) : (1) onglet « Avec le client » › <b>« Voir ce que reçoit le dirigeant »</b> : l'accueil dit « Le cabinet vous demande 2 pièces » ; (2) <b>« Prendre en photo »</b> deux fois : la facture IMG_0537 et le bordereau du 12/08 se rangent seuls, la demande devient satisfaite ; (3) fermez l'aperçu : au cabinet, « Les 4 pièces sont reçues », et chaque ligne arrivée par le téléphone dit « déposée par le client ». Pour <b>activer le compte</b> : « Première visite » puis « Commencer », mot de passe de 8 caractères, « Remplir pour moi » (le code courant est fabriqué par la maquette, comme dans FE-166), « Copier les codes », « J'ai gardé mes codes ». Le code de secours de démonstration se remplit tout seul sur l'écran « J'ai perdu mon téléphone ».
+                  <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d'essai (FE-168).</b> Chaque bouton ouvre l'onglet et le cadre du téléphone. « Remettre à neuf » ne touche que l'onglet « Avec le client ».
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="neuf">Remettre à neuf</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="invite">Première visite : le lien de l'invitation</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="sans2f">Première visite, double authentification non exigée</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="reco">Il se reconnecte (second code)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="prise-facture">Il photographie la facture IMG_0537</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="prise-bordereau">Il photographie le bordereau du 12/08</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="prise-autre">Une pièce que le cabinet n'a pas demandée</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="prise-pdf">Un PDF</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="prise-lourde">Une photo trop lourde (12 Mo)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="prise-refuse">Un fichier Word (type refusé)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="prise-doublon">Une pièce déjà envoyée (doublon)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="satisfaite">Les deux pièces envoyées : demande satisfaite</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="rappel5">Au 05/12 : le rappel arrive</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="echue">Au 10/12 : l'échéance est dépassée</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="cabinetEcrit">Awa lui écrit</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="expiree">Le lien de l'invitation a expiré</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="nonInvite">Le dirigeant n'est pas invité</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="retire">Son accès est retiré (sans le droit)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-pme-bench="ferme">Module non ouvert</button>
+                  </div>
+                  <span style="display:block;margin-top:0.4rem"><code>window.__lot8d168.verifier()</code> rend <code>[]</code> quand tout tient. Données : <code>prototypes/exemples/generer-pme-fe168.py</code>. Clés, codes de secours, fichiers et empreintes sont factices ; « Prendre en photo » simule l'appareil.</span>
                 </div>
               </div>
 
@@ -39039,7 +39159,7 @@
         if (!x || !f) return { ok: false, msg: 'Cette pièce ou cette ligne n’existe plus.' };
         if (x.l.recue) return { ok: false, msg: 'Cette ligne a déjà sa pièce.' };
         if (x.d.close) return { ok: false, msg: 'Cette demande est close : rouvrez-la d’abord.' };
-        x.l.recue = { fichier: f.fichier, le: st.auj, par: f.par }; st.tray.splice(k, 1);
+        x.l.recue = { fichier: f.fichier, le: st.auj, par: f.par, depose: !!f.depose, taille: f.taille, emp: f.emp }; st.tray.splice(k, 1);
         histo(st, par, 'PIECE', f.fichier + ' rattaché à « ' + x.l.lib + ' »');
         return { ok: true, d: x.d, msg: f.fichier + ' est rattachée. ' + phrase(st, x.d) };
       }
@@ -39149,6 +39269,33 @@
           fils: st.threads.filter(function (t) { return t.visible; }).map(function (t) { return { id: t.id, objet: t.objet, msgs: t.msgs.map(function (m) { return { par: m.par, le: m.le, texte: m.texte }; }) }; })
         };
       }
+      /* FE-168 : ce que le dirigeant fait depuis son téléphone, dans le MÊME état (une seule source) */
+      function retirerPieceClient(st, fichier) {
+        var r = null;
+        st.demandes.forEach(function (d) { d.lignes.forEach(function (l) { if (!r && l.recue && l.recue.depose && l.recue.fichier === fichier) { r = { fichier: l.recue.fichier, taille: l.recue.taille, emp: l.recue.emp }; l.recue = null; } }); });
+        if (!r) st.tray.forEach(function (f, i) { if (!r && f.depose && f.fichier === fichier) { r = { fichier: f.fichier, taille: f.taille, emp: f.emp }; st.tray.splice(i, 1); } });
+        return r;
+      }
+      function deposer(st, pc, lid) {
+        var x = lid ? ligneDe(st, lid) : null;
+        if (!dirigeantActif(st)) return { ok: false, msg: 'Votre accès n’est plus actif : le cabinet doit vous réinviter.' };
+        if (lid && (!x || x.l.recue || x.d.close)) return { ok: false, msg: 'Cette ligne n’attend plus de pièce.' };
+        if (x) {
+          x.l.recue = { fichier: pc.fichier, le: st.auj, par: 'komlan', depose: true, taille: pc.taille, emp: pc.emp };
+          histo(st, 'komlan', 'PIECE', pc.fichier + ' déposée par le client sur « ' + x.l.lib + ' »');
+          return { ok: true, d: x.d, l: x.l };
+        }
+        st.n.f++; st.tray.push({ id: 'F' + st.n.f, fichier: pc.fichier, le: st.auj, par: 'komlan', taille: pc.taille, emp: pc.emp, depose: true });
+        histo(st, 'komlan', 'PIECE', pc.fichier + ' déposée par le client, en attente de rangement');
+        return { ok: true, tray: true };
+      }
+      function deplacer(st, fichier, lid) {
+        var pc = retirerPieceClient(st, fichier), r;
+        if (!pc) return { ok: false, msg: 'Cette pièce est déjà entre les mains du cabinet.' };
+        r = deposer(st, pc, lid);
+        if (!r.ok) deposer(st, pc, null);
+        return r;
+      }
       function histoComplet(st) {
         var h = [], k = 0;
         st.acces.forEach(function (a) {
@@ -39189,7 +39336,7 @@
       function htmlLigne(d, l) {
         var s = source(l.src), t = filDe(S, 'ligne', l.id), n = t ? t.msgs.length : 0, nl = t ? nonLusFil(t, moi()) : 0, h, att = ligneAttendue(l) && enCours(d);
         h = '<li class="avc-li' + (l.recue ? ' fait' : '') + '" data-avc-ligne="' + l.id + '"><span class="avc-li-ic' + (l.recue ? ' ok' : '') + '">' + (l.recue ? IC.ok : IC.clock) + '</span><div class="avc-tx"><b>' + esc(l.lib) + '</b><small>' +
-          (l.recue ? 'Reçue le ' + jm(l.recue.le) + ' · ' + esc(l.recue.fichier) + ' · envoyée par ' + esc(prenom(l.recue.par)) : (d.close ? 'Pas reçue, demande close' : 'Attendue avant le ' + jm(d.echeance))) + '</small></div><span class="avc-li-a">';
+          (l.recue ? 'Reçue le ' + jm(l.recue.le) + ' · ' + esc(l.recue.fichier) + ' · envoyée par ' + esc(prenom(l.recue.par)) + (l.recue.depose ? ' depuis son téléphone (déposée par le client)' : '') : (d.close ? 'Pas reçue, demande close' : 'Attendue avant le ' + jm(d.echeance))) + '</small></div><span class="avc-li-a">';
         if (att && S.tray.length && droit()) h += bouton('rattacher', l.id, 'Y mettre ' + esc(S.tray[0].fichier), 'btn-primary');
         h += bouton('fil', 'ligne|' + l.id, IC.msg + (n ? ' ' + n : ' Commenter') + (nl ? '<span class="avc-dot" title="À lire"></span>' : '')) + '</span>';
         if (U.fil === 'ligne|' + l.id) h += '<div class="avc-li-fil">' + htmlFil(creerFilLecture('ligne', l.id)) + '</div>';
@@ -39336,7 +39483,7 @@
         var nbDem = S.demandes.filter(enCours).length, nbAcc = S.acces.filter(function (a) { return statutAcces(S, a) === 'active'; }).length, nl = nonLus(S, moi());
         vues = [['demandes', 'Demandes', nbDem], ['acces', 'Accès', nbAcc], ['relances', 'Relances', 0], ['comm', 'Commentaires', nl]];
         h = '<div class="avc-head"><div><h3>Avec le client</h3><p>' + resume() + '</p></div><div class="avc-acts">' + bouton('slot', null, U.slot ? 'Fermer l’aperçu' : 'Voir ce que reçoit le dirigeant') + '</div></div>';
-        if (U.slot) h += '<div class="avc-slot" data-fe168-slot><div class="avc-phone"><b>Ici viendra l’espace du dirigeant sur son téléphone</b><small>Emplacement réservé à FE-168. Il lira ce que le cabinet vient de poser : ' + (function () { var c = contexteDirigeant(S), nb = 0; c.demandes.forEach(function (d) { d.lignes.forEach(function (l) { if (!l.recue) nb++; }); }); return pl(nb, 'pièce attendue', 'pièces attendues') + ', ' + pl(c.fils.length, 'fil de commentaires visible', 'fils de commentaires visibles') + (c.a2f ? ', double authentification à activer' : ''); })() + '.</small></div></div>';
+        if (U.slot) h += '<div class="avc-slot" data-fe168-slot></div>'; /* rempli par FE-168 (espace du dirigeant) à chaque rendu */
         h += '<div class="avc-vues" role="tablist">' + vues.map(function (v) { return '<button type="button" class="avc-chip" role="tab" aria-selected="' + (U.vue === v[0]) + '" data-avc-vue="' + v[0] + '">' + v[1] + (v[2] ? ' <span class="avc-n">' + v[2] + '</span>' : '') + '</button>'; }).join('') + '</div>';
         if (U.msg) h += '<p class="avc-msg-' + (U.msgKo ? 'bad' : 'ok') + '" data-avc-msg>' + (U.msgKo ? IC.warn : IC.ok) + ' ' + esc(U.msg) + '</p>';
         h += U.vue === 'acces' ? vueAcces() : (U.vue === 'relances' ? vueRelances() : (U.vue === 'comm' ? vueCommentaires() : vueDemandes()));
@@ -39537,8 +39684,560 @@
         rend();
       }
       document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-avc-bench]'); if (b && S) banc(b.dataset.avcBench); });
-      window.__lot8d167 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, contexteDirigeant: function () { return contexteDirigeant(S); }, emplacementDirigeant: function () { return document.querySelector('[data-fe168-slot]'); }, logique: { envoyer: envoyer, proposer: proposer, rattacher: rattacher, avancer: avancer, clore: clore, inviter: inviter, renvoyer: renvoyer, revoquer: revoquer, commenter: commenter, lire: lire, phrase: phrase, etat: etat, etatNeuf: etatNeuf, sha256: sha256 }, donnees: D0 };
+      window.__lot8d167 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); }, banc: banc, vue: function () { return U; }, contexteDirigeant: function () { return contexteDirigeant(S); }, emplacementDirigeant: function () { return document.querySelector('[data-fe168-slot]'); }, redessiner: function () { rend(); }, logique: { contexteDirigeant: contexteDirigeant, deposer: deposer, deplacer: deplacer, creerFil: creerFil, filDe: filDe, nonLusFil: nonLusFil, activerCompte: activerCompte, dirigeantActif: dirigeantActif, prochaine: prochaine, enCours: enCours, etatDemande: etat, envoyer: envoyer, proposer: proposer, rattacher: rattacher, avancer: avancer, clore: clore, inviter: inviter, renvoyer: renvoyer, revoquer: revoquer, commenter: commenter, lire: lire, phrase: phrase, etat: etat, etatNeuf: etatNeuf, sha256: sha256 }, donnees: D0 };
       remettre();
+    })();
+
+    /* ═════ LOT 8 · FE-168 · L’espace de la PME sur son téléphone, côté dirigeant (EPIC-278, STORY-1174, 1175, 1176, 1178, 1179) ═════
+       Le cadre téléphone [data-fe168-slot] de FE-167 est REMPLI ici, à chaque rendu de l’onglet « Avec le client » : le dirigeant ne dessine aucun
+       second état. Il lit window.__lot8d167.contexteDirigeant() (ses demandes ouvertes, les fils visibles, sa double authentification : jamais un
+       fil interne ni une écriture) et écrit dans le même état par deposer / deplacer / commenter / activerCompte (window.__lot8d167.logique).
+       La double authentification réutilise la logique de FE-166 (second code, dix codes de secours à usage unique, cinq essais puis blocage) sur un
+       état à part qui ne contient que le dirigeant. Données : prototypes/exemples/generer-pme-fe168.py (#pmeData). Clés, codes et fichiers sont
+       FACTICES ; « Prendre en photo » simule l’appareil. Aucun code de refus n’est écrit à l’écran : des phrases. window.__lot8d168.verifier()
+       rejoue les gestes sur des copies de l’état et rend [] si tout tient. */
+    (function () {
+      var elD = document.getElementById('pmeData'), root = document.querySelector('[data-avc-root]'), B7 = window.__lot8d167, B6 = window.__lot8d166;
+      if (!elD || !root || !B7 || !B6) return;
+      var D = JSON.parse(elD.textContent), L7 = B7.logique, L6 = B6.logique, P = null, T = null;
+      var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      function cp(o) { return JSON.parse(JSON.stringify(o)); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function jm(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] : ''; }
+      function jj(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : ''; }
+      function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+      function S() { return B7.etat(); }
+      function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 18) + '" height="' + (w || 18) + '" aria-hidden="true">' + p + '</svg>'; }
+      var IC = {
+        cam: ico('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>', 26),
+        ok: ico('<path d="M20 6 9 17l-5-5"/>', 16), circ: ico('<circle cx="12" cy="12" r="9"/>', 16), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4M12 17h.01"/>', 16),
+        file: ico('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>', 20), msg: ico('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', 20),
+        bell: ico('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>', 20), shield: ico('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>', 28)
+      };
+      function sha(s) { return L7.sha256(s); }
+
+      /* ═════ La logique, sans écran : chaque fonction travaille sur l’état qu’on lui donne ═════ */
+      function taille(o) { return o >= 1048576 ? (Math.round(o / 104857.6) / 10).toString().replace('.', ',') + ' Mo' : Math.round(o / 1024) + ' Ko'; }
+      function empreinte(nom, octets) { return sha(nom + '|' + octets); }
+      function accesDirigeant(st) { var r = null; st.acces.forEach(function (a) { if (a.perso === 'komlan') r = a; }); return r; }
+      function lignesOuvertes(st) { var r = []; st.demandes.forEach(function (d) { if (d.close) return; d.lignes.forEach(function (l) { if (!l.recue) r.push({ d: d, l: l }); }); }); return r; }
+      function connues(st) {
+        var m = {};
+        D.connues.forEach(function (c) { m[c.emp] = c.le; });
+        st.demandes.forEach(function (d) { d.lignes.forEach(function (l) { if (l.recue && l.recue.emp) m[l.recue.emp] = l.recue.le; }); });
+        st.tray.forEach(function (f) { if (f.emp) m[f.emp] = f.le; });
+        return m;
+      }
+      function cible(st, pr) {
+        var o = lignesOuvertes(st), r = null;
+        if (pr.src === null) return null;
+        if (pr.src !== undefined) { o.forEach(function (x) { if (!r && x.l.src === pr.src) r = x; }); return r ? r.l.id : null; }
+        return o.length ? o[0].l.id : null;
+      }
+      /* les contrôles de STORY-1175 : type, taille, doublon par empreinte ; la ligne se devine ensuite */
+      function controler(st, pr) {
+        var ext = (/\.[A-Za-z0-9]+$/.exec(pr.nom) || [''])[0].toLowerCase(), okType = pr.mime ? D.types.indexOf(pr.mime) >= 0 : D.extensions.indexOf(ext) >= 0, emp, vu;
+        if (!okType) return { ok: false, kind: 'type', msg: 'Ce type de fichier n’est pas accepté. Envoyez une photo (JPG, PNG ou HEIC) ou un PDF.' };
+        if (!pr.octets) return { ok: false, kind: 'vide', msg: 'Ce fichier est vide. Reprenez la photo.' };
+        if (pr.octets > D.maxOctets) return { ok: false, kind: 'lourde', msg: 'Cette photo pèse ' + taille(pr.octets) + ', c’est trop lourd (10 Mo au plus). Reprenez-la un peu plus loin, ou envoyez-la en PDF.' };
+        emp = empreinte(pr.nom, pr.octets); vu = connues(st)[emp];
+        if (vu) return { ok: false, kind: 'doublon', msg: 'Cette pièce a déjà été envoyée le ' + jj(vu) + '. Il n’y a rien à refaire.' };
+        return { ok: true, kind: 'ok', emp: emp, lid: cible(st, pr) };
+      }
+      function televerser(st, pr) {
+        var c = controler(st, pr), r;
+        if (!c.ok) return c;
+        r = L7.deposer(st, { fichier: pr.nom, taille: taille(pr.octets), emp: c.emp }, c.lid);
+        if (!r.ok) return { ok: false, kind: 'acces', msg: r.msg };
+        return { ok: true, kind: 'ok', fichier: pr.nom, taille: taille(pr.octets), emp: c.emp, lid: c.lid };
+      }
+      function ecrire(st, tid, texte, now) {
+        var t = null, r;
+        st.threads.forEach(function (x) { if (x.id === tid) t = x; });
+        if (!t || !t.visible) return { ok: false, msg: 'Cette conversation n’existe plus.' };
+        r = L7.commenter(st, tid, 'komlan', texte, now);
+        if (r.ok) { L7.lire(st, tid, 'komlan'); r.msg = 'Message envoyé au cabinet.'; }
+        return r;
+      }
+      function nbNonLus(st) { var n = 0; st.threads.forEach(function (t) { if (t.visible) n += L7.nonLusFil(t, 'komlan'); }); return n; }
+      function exigeA2f(st) { return L7.contexteDirigeant(st).a2f; }
+      function ecranDe(st, p) {
+        var a;
+        if (!st.ouvert) return 'ferme';
+        a = accesDirigeant(st);
+        if (!a) return 'pasInvite';
+        if (a.statut === 'revoquee') return 'retire';
+        if (a.statut === 'invitee') return st.auj > a.expireLe ? 'expire' : (p.ecran || 'lien');
+        if (!p.session) return p.secoursSaisie ? 'secoursSaisie' : 'code2';
+        return 'accueil';
+      }
+      function libelle(ctx, objet) {
+        var r = 'Votre dossier';
+        ctx.demandes.forEach(function (d) { if (objet.type === 'demande' && d.id === objet.ref) r = d.titre; d.lignes.forEach(function (l) { if (objet.type === 'ligne' && l.id === objet.ref) r = l.lib; }); });
+        return r;
+      }
+      function notifs(st) {
+        var r = [], ctx = L7.contexteDirigeant(st), noms = B7.donnees.utilisateurs;
+        st.demandes.forEach(function (d) {
+          if (d.close) return;
+          var reste = d.lignes.filter(function (l) { return !l.recue; }).length;
+          r.push({ id: 'dem-' + d.id, le: d.envoyeLe + 'T08:00', t: 'Le cabinet vous demande ' + pl(d.lignes.length, 'pièce', 'pièces') + ', avant le ' + jm(d.echeance) + '.' });
+          d.relances.forEach(function (x) { r.push({ id: 'rel-' + d.id + '-' + x.le, le: x.le + 'T08:00', t: reste ? 'Petit rappel : il vous reste ' + pl(reste, 'pièce', 'pièces') + ' à envoyer.' : 'Petit rappel du cabinet.' }); });
+          d.lignes.forEach(function (l) { if (l.recue && l.recue.par === 'komlan') r.push({ id: 'rec-' + l.id, le: l.recue.le + 'T12:00', t: 'Bien reçu : ' + l.recue.fichier + '.', own: true }); });
+        });
+        ctx.fils.forEach(function (f) {
+          f.msgs.forEach(function (m) {
+            if (m.par === 'komlan') return;
+            r.push({ id: 'msg-' + f.id + '-' + m.le, le: m.le, t: (noms[m.par] ? noms[m.par].nom.split(' ')[0] : 'Le cabinet') + ' vous a écrit : « ' + (m.texte.length > 70 ? m.texte.slice(0, 70) + '…' : m.texte) + ' »' });
+          });
+        });
+        r.sort(function (a, b) { return a.le < b.le ? 1 : (a.le > b.le ? -1 : 0); });
+        return r;
+      }
+      function nbNotifs(st, p) { return notifs(st).filter(function (x) { return !x.own && !p.lus[x.id]; }).length; }
+      function genererCodes() {
+        var r = [], c, i, a = new Uint8Array(8);
+        while (r.length < 10) {
+          if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a); else for (i = 0; i < 8; i++) a[i] = Math.floor(Math.random() * 256);
+          c = ''; for (i = 0; i < 8; i++) c += ALPHA.charAt(a[i] % 32);
+          c = c.slice(0, 4) + '-' + c.slice(4);
+          if (r.indexOf(c) < 0) r.push(c);
+        }
+        return r;
+      }
+      function pNeuf() { return { sref: S(), session: true, ecran: null, mdp: '', voir: false, msg: null, msgKo: false, onglet: 'pieces', dernier: null, changer: false, rang: 0, texte: {}, lus: {}, neufs: {}, gardes: false, avert: false, codes: null, secoursSaisie: false, focus: null, accueilNote: null }; }
+      function tNeuf(actif) { return { regle: 'aucune', membres: [{ id: 'komlan', nom: 'Komlan Kossi', role: 'client', statut: 'active', actif: !!actif, depuis: actif ? '2026-11-12' : null, secret: actif ? D.secret : null, secretNouveau: D.secret, secours: actif ? cp(D.secours) : [], gen: 0 }], piste: [], essais: {}, bloque: {} }; }
+      function assurer() { if (!P || P.sref !== S()) { P = pNeuf(); T = tNeuf(true); } }
+      function fenetre() { return Math.floor(Date.now() / 1000 / D.pas); }
+
+      /* ═════ Les petites pièces d’écran ═════ */
+      function big(act, txt, ic) { return '<button type="button" class="pme-big" data-pme-act="' + act + '">' + (ic || '') + '<span>' + txt + '</span></button>'; }
+      function btn(act, txt, cls, extra) { return '<button type="button" class="pme-btn ' + (cls || '') + '" data-pme-act="' + act + '"' + (extra || '') + '>' + txt + '</button>'; }
+      function note(p) { return p.msg ? '<p class="pme-' + (p.msgKo ? 'bad' : 'ok') + '" role="' + (p.msgKo ? 'alert' : 'status') + '" data-pme-msg>' + (p.msgKo ? IC.warn : IC.ok) + '<span>' + esc(p.msg) + '</span></p>' : ''; }
+      function cadre(ecran, corps, tabs, st) {
+        return '<div class="pme-wrap" data-pme-root data-pme-ecran="' + ecran + '"><div class="pme-phone"><div class="pme-bar"><b>Prospera</b><span>' + esc(D.dossier) + '</span></div><div class="pme-body">' + corps + '</div>' + (tabs || '') + '</div>' +
+          '<p class="pme-demo">Démonstration : « Prendre en photo » simule l’appareil photo ; « Choisir un fichier » envoie un vrai fichier de cet ordinateur. Rien ne quitte la page.</p></div>';
+      }
+      function qrSvg() {
+        var q = B6.donnees.qr, n = q.length, d = '', x, y;
+        for (y = 0; y < n; y++) for (x = 0; x < n; x++) if (q[y].charAt(x) === '1') d += 'M' + (x + 2) + ' ' + (y + 2) + 'h1v1h-1z';
+        return '<svg viewBox="0 0 ' + (n + 4) + ' ' + (n + 4) + '" width="150" height="150" shape-rendering="crispEdges" role="img" aria-label="QR code factice de démonstration"><rect width="' + (n + 4) + '" height="' + (n + 4) + '" fill="#fff"/><path d="' + d + '" fill="#111"/></svg>';
+      }
+      function groupe6(c) { return c.slice(0, 3) + ' ' + c.slice(3); }
+      function telBox(secours) {
+        return '<div class="pme-tel" data-pme-demo><small>Démonstration : l’écran de votre téléphone</small><b data-pme-tick>' + (secours ? esc(secours) : groupe6(L6.codeSecond(D.secret, fenetre()))) + '</b><button type="button" class="pme-btn" data-pme-act="' + (secours ? 'secours-remplir' : 'code-remplir') + '">Remplir pour moi</button></div>';
+      }
+      function champCode(valeur, aide, sec) {
+        return '<label class="pme-champ"><span>' + esc(aide) + '</span><input class="pme-in pme-code" data-pme-in="' + (sec ? 'secours' : 'code') + '" type="text" ' + (sec ? 'maxlength="12" placeholder="XXXX-XXXX" autocapitalize="characters" autocomplete="off"' : 'inputmode="numeric" maxlength="12" placeholder="000 000" autocomplete="one-time-code"') + ' value="' + esc(valeur || '') + '"/></label>';
+      }
+
+      /* ═════ Les écrans ═════ */
+      function ecranLien(st, p) {
+        var a = accesDirigeant(st);
+        return '<div class="pme-centre">' + IC.shield + '<h3 class="pme-h">Bonjour Komlan</h3><p class="pme-sub">Le ' + esc(D.cabinet) + ' vous ouvre un espace pour lui envoyer vos factures en photo. Cela prend une minute.</p></div>' +
+          big('commencer', 'Commencer') + '<p class="pme-fin">Ce lien est à vous seul. Il est valable jusqu’au ' + jm(a.expireLe) + '.</p>';
+      }
+      function ecranMdp(st, p) {
+        var nb = exigeA2f(st) ? 3 : 1;
+        return '<p class="pme-etape">Étape 1 sur ' + nb + '</p><h3 class="pme-h">Choisissez votre mot de passe</h3>' +
+          '<label class="pme-champ"><span>Votre mot de passe</span><input class="pme-in" data-pme-in="mdp" type="' + (p.voir ? 'text' : 'password') + '" autocomplete="new-password" value="' + esc(p.mdp) + '"/></label>' +
+          '<div class="pme-ligne">' + btn('mdp-voir', p.voir ? 'Cacher' : 'Afficher') + '<small data-pme-aide>' + (p.mdp.length >= 8 ? 'C’est bon.' : '8 caractères au moins.') + '</small></div>' + note(p) +
+          big('mdp-ok', 'Continuer').replace('class="pme-big"', 'class="pme-big" data-pme-mdp-ok' + (p.mdp.length >= 8 ? '' : ' disabled'));
+      }
+      function ecranA2f(st, p) {
+        return '<p class="pme-etape">Étape 2 sur 3</p><h3 class="pme-h">Une sécurité de plus</h3><p class="pme-sub">Votre cabinet protège vos factures avec un second code, lu dans l’application d’authentification de ce téléphone.</p>' +
+          btn('app-ouvrir', 'Ouvrir mon application', 'pme-btn-fort') + '<details class="pme-det"><summary>Je préfère recopier la clé ou scanner depuis un ordinateur</summary><p class="pme-cle"><code>' + esc(D.secret.replace(/(.{4})/g, '$1 ').trim()) + '</code></p><div class="pme-qr">' + qrSvg() + '<small>Image factice de démonstration.</small></div></details>' +
+          telBox() + champCode(p.code, 'Tapez le code de l’application', false) + note(p);
+      }
+      function ecranSecours(st, p) {
+        var h = '<p class="pme-etape">Étape 3 sur 3</p><h3 class="pme-h">Gardez ces 10 codes</h3><p class="pme-sub">Si vous perdez ce téléphone, chacun vous laisse entrer une fois. Ils ne s’afficheront plus jamais.</p>';
+        h += '<ul class="pme-codes" data-pme-codes>' + (p.codes || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>';
+        h += btn('codes-copier', p.gardes ? 'Copiés' : 'Copier les codes', p.gardes ? 'pme-btn-ok' : '');
+        if (p.avert) h += '<p class="pme-warn" role="alert">' + IC.warn + '<span>Vous n’avez pas encore copié ni noté vos codes, et ils ne s’afficheront plus. Terminer quand même ?</span></p>' + btn('terminer-quand-meme', 'Terminer quand même');
+        return h + big('terminer', 'J’ai gardé mes codes');
+      }
+      function ecranCode2(st, p) {
+        return '<div class="pme-centre">' + IC.shield + '<h3 class="pme-h">Votre second code</h3><p class="pme-sub">Tapez les 6 chiffres que votre application affiche.</p></div>' + telBox() + champCode(p.code, 'Le code de l’application', false) + note(p) +
+          '<div class="pme-ligne">' + btn('secours-perdu', 'J’ai perdu mon téléphone') + '</div>';
+      }
+      function ecranSecoursSaisie(st, p) {
+        var libre = T.membres[0].secours.filter(function (s) { return !s.utilise; }).length, premier = '';
+        D.secoursDemo.forEach(function (c, i) { if (!premier && !T.membres[0].secours[i].utilise) premier = c; });
+        return '<div class="pme-centre">' + IC.shield + '<h3 class="pme-h">Un code de secours</h3><p class="pme-sub">Prenez-en un sur la feuille que vous avez gardée. Chacun ne marche qu’une fois.</p></div>' + (libre ? telBox(premier) : '') + champCode(p.code, 'Un code de votre feuille', true) + note(p) +
+          '<div class="pme-ligne">' + btn('retour-code', 'Retrouver mon téléphone') + '</div>';
+      }
+      function ecranMessage(titre, texte, bouton) {
+        return '<div class="pme-centre">' + IC.shield + '<h3 class="pme-h">' + titre + '</h3><p class="pme-sub">' + texte + '</p></div>' + (bouton || '');
+      }
+      function ongletsHtml(st, p) {
+        var nm = nbNonLus(st), nn = nbNotifs(st, p);
+        function o(k, ic, txt, n) { return '<button type="button" role="tab" aria-selected="' + (p.onglet === k) + '" data-pme-act="onglet" data-o="' + k + '">' + ic + '<span>' + txt + '</span>' + (n ? '<i class="pme-n" data-pme-n="' + k + '">' + n + '</i>' : '') + '</button>'; }
+        return '<div class="pme-tabs" role="tablist">' + o('pieces', IC.file, 'Mes pièces', 0) + o('messages', IC.msg, 'Messages', nm) + o('notifs', IC.bell, 'Rappels', nn) + '</div>';
+      }
+      function pieceActuelle(st, p) {
+        var r = null;
+        if (!p.dernier) return null;
+        st.demandes.forEach(function (d) { d.lignes.forEach(function (l) { if (l.recue && l.recue.depose && l.recue.fichier === p.dernier.fichier) r = { ligne: l }; }); });
+        if (!r) st.tray.forEach(function (f) { if (f.depose && f.fichier === p.dernier.fichier) r = { ligne: null }; });
+        return r;
+      }
+      function vuePieces(st, p, ctx) {
+        var ouv = [], tot = 0, ech = null, h = '', cur = pieceActuelle(st, p), enAttente = st.tray.filter(function (f) { return f.par === 'komlan'; });
+        ctx.demandes.forEach(function (d) { d.lignes.forEach(function (l) { tot++; if (!l.recue) ouv.push(l); }); if (d.etat !== 'satisfaite' && (!ech || d.echeance < ech)) ech = d.echeance; });
+        h += '<div data-pme-hero="' + (ouv.length ? 'attend' : 'rien') + '"><h3 class="pme-h">' + (ouv.length ? 'Le cabinet vous demande ' + pl(ouv.length, 'pièce', 'pièces') : (tot ? 'Vous avez tout envoyé. Merci !' : 'Le cabinet ne vous demande rien pour le moment')) + '</h3>' +
+          '<p class="pme-sub">' + (ouv.length ? (ech && ech < st.auj ? 'C’était attendu pour le ' + jm(ech) + ' : envoyez-les dès que vous pouvez.' : 'Avant le ' + jm(ech) + '.') : 'Vous pouvez envoyer une facture quand vous en avez une : le cabinet la range.') + '</p></div>';
+        h += big('photo', 'Prendre en photo', IC.cam);
+        h += '<p class="pme-ligne pme-centre-h"><button type="button" class="pme-lien" data-pme-act="choisir">Choisir un fichier (photo ou PDF)</button><input type="file" accept="image/*,application/pdf" data-pme-file hidden/></p>';
+        h += note(p);
+        if (p.dernier && cur) {
+          var lib = cur.ligne ? cur.ligne.lib : null, opts = lignesOuvertes(st);
+          h += '<div class="pme-ok pme-recu" data-pme-recu>' + IC.ok + '<div><b>C’est envoyé</b><span>' + esc(p.dernier.fichier) + ' · ' + esc(p.dernier.taille) + '</span><span>' + (lib ? 'Rangée sur : ' + esc(lib) : 'Le cabinet la rangera lui-même.') + '</span>' +
+            '<button type="button" class="pme-lien" data-pme-act="changer">' + (p.changer ? 'Garder comme ça' : 'Ce n’est pas la bonne ligne ?') + '</button></div></div>';
+          if (p.changer) {
+            h += '<ul class="pme-choix" data-pme-choix>' + opts.map(function (x) { return '<li><button type="button" class="pme-btn" data-pme-act="ranger" data-lid="' + esc(x.l.id) + '">' + esc(x.l.lib) + '</button></li>'; }).join('') +
+              (lib ? '<li><button type="button" class="pme-btn" data-pme-act="ranger" data-lid="">Une autre pièce : le cabinet la rangera</button></li>' : '') + '</ul>';
+          }
+        }
+        if (tot) {
+          h += '<ul class="pme-lignes" data-pme-lignes>';
+          ctx.demandes.forEach(function (d) { d.lignes.forEach(function (l) { h += '<li class="' + (l.recue ? 'fait' : '') + '" data-pme-ligne="' + esc(l.id) + '">' + (l.recue ? IC.ok : IC.circ) + '<span>' + esc(l.lib) + (l.recue ? ' <em>Envoyée</em>' : '') + '</span></li>'; }); });
+          h += '</ul>';
+        }
+        if (enAttente.length) h += '<p class="pme-fin" data-pme-attente>Déjà envoyée, le cabinet la range : ' + enAttente.map(function (f) { return esc(f.fichier); }).join(', ') + '.</p>';
+        return h;
+      }
+      function vueMessages(st, p, ctx) {
+        var h = '<h3 class="pme-h">Vos messages</h3>';
+        if (!ctx.fils.length) return h + '<p class="pme-sub">Aucun message pour le moment. Si vous avez une question sur une facture, écrivez au cabinet ici.</p>';
+        ctx.fils.forEach(function (f) {
+          h += '<section class="pme-fil" data-pme-fil="' + esc(f.id) + '"><p class="pme-objet">' + esc(libelle(ctx, f.objet)) + '</p>';
+          f.msgs.forEach(function (m, i) {
+            var moi = m.par === 'komlan', u = B7.donnees.utilisateurs[m.par];
+            h += '<div class="pme-bulle ' + (moi ? 'moi' : 'eux') + '" data-pme-msg-id="' + esc(f.id + '-' + i) + '"><small>' + esc(moi ? 'Vous' : (u ? u.nom.split(' ')[0] : 'Cabinet')) + ' · ' + jm(m.le) + (!moi && p.neufs[f.id + '-' + m.le] ? ' · <b>nouveau</b>' : '') + '</small>' + esc(m.texte) + '</div>';
+          });
+          h += '<label class="pme-champ"><span>Votre réponse</span><textarea class="pme-in pme-ta" rows="2" data-pme-in="texte" data-tid="' + esc(f.id) + '" placeholder="Écrivez ici">' + esc(p.texte[f.id] || '') + '</textarea></label>' + btn('envoyer-msg', 'Envoyer', 'pme-btn-fort', ' data-tid="' + esc(f.id) + '"') + '</section>';
+        });
+        return h + note(p);
+      }
+      function vueRappels(st, p) {
+        var l = notifs(st), h = '<h3 class="pme-h">Vos rappels</h3>';
+        if (!l.length) return h + '<p class="pme-sub">Rien de nouveau.</p>';
+        h += '<ul class="pme-notifs" data-pme-notifs>';
+        l.forEach(function (x) { h += '<li class="' + (p.neufs[x.id] ? 'neuf' : '') + '" data-pme-notif="' + esc(x.id) + '"><small>' + jm(x.le) + (p.neufs[x.id] ? ' · <b>nouveau</b>' : '') + '</small><span>' + esc(x.t) + '</span></li>'; });
+        return h + '</ul>';
+      }
+      function htmlTel(st, p) {
+        var e = ecranDe(st, p), ctx, corps, tabs = '';
+        if (e === 'ferme') return cadre(e, ecranMessage('Bientôt', 'L’espace avec votre cabinet n’est pas encore ouvert. Vous serez prévenu dès qu’il le sera.'), '', st);
+        if (e === 'pasInvite') return cadre(e, ecranMessage('Pas encore d’accès', 'Le cabinet ne vous a pas encore invité. Appelez-le : il vous envoie un lien en une minute.'), '', st);
+        if (e === 'retire') return cadre(e, ecranMessage('Cet accès est fermé', 'Le cabinet a retiré cet accès. Ce que vous avez déjà envoyé reste dans votre dossier. Pour le rouvrir, appelez le cabinet.'), '', st);
+        if (e === 'expire') return cadre(e, ecranMessage('Ce lien n’est plus valable', 'Il est trop ancien. Demandez-en un nouveau : il arrive tout de suite.', btn('nouveau-lien', 'Recevoir un nouveau lien', 'pme-btn-fort') + note(p)), '', st);
+        if (e === 'lien') return cadre(e, ecranLien(st, p), '', st);
+        if (e === 'mdp') return cadre(e, ecranMdp(st, p), '', st);
+        if (e === 'a2f') return cadre(e, ecranA2f(st, p), '', st);
+        if (e === 'secours') return cadre(e, ecranSecours(st, p), '', st);
+        if (e === 'code2') return cadre(e, ecranCode2(st, p), '', st);
+        if (e === 'secoursSaisie') return cadre(e, ecranSecoursSaisie(st, p), '', st);
+        ctx = L7.contexteDirigeant(st);
+        corps = (p.accueilNote ? '<p class="pme-ok" data-pme-bienvenue>' + IC.ok + '<span>' + esc(p.accueilNote) + '</span></p>' : '') + (p.onglet === 'messages' ? vueMessages(st, p, ctx) : (p.onglet === 'notifs' ? vueRappels(st, p) : vuePieces(st, p, ctx)));
+        tabs = ongletsHtml(st, p);
+        return cadre('accueil', corps, tabs, st);
+      }
+
+      /* ═════ L’écran vivant ═════ */
+      function dessiner(slot) {
+        var s = S(), f;
+        assurer();
+        if (!s) return;
+        slot.innerHTML = htmlTel(s, P);
+        if (P.focus) { f = slot.querySelector('[data-pme-in="' + P.focus + '"]'); if (f) { f.focus(); } P.focus = null; }
+      }
+      function remplir() {
+        var slot = document.querySelector('[data-fe168-slot]');
+        if (slot && !slot.querySelector('[data-pme-root]')) dessiner(slot);
+      }
+      function tout() { var slot = document.querySelector('[data-fe168-slot]'); if (slot) dessiner(slot); }
+      function etatFE167() { B7.redessiner(); }
+      new MutationObserver(function () { remplir(); }).observe(root, { childList: true, subtree: true });
+      setInterval(function () {
+        var els = root.querySelectorAll('[data-pme-tick]'), w = fenetre(), i;
+        for (i = 0; i < els.length; i++) if (els[i].parentNode.querySelector('[data-pme-act="code-remplir"]')) els[i].textContent = groupe6(L6.codeSecond(D.secret, w));
+      }, 1000);
+
+      function dire(ok, msg) { P.msg = msg || null; P.msgKo = !ok; }
+      function marquerLus(st) {
+        var t, msgs = {};
+        st.threads.forEach(function (x) { if (x.visible) x.msgs.forEach(function (m) { if (m.par !== 'komlan' && m.lus.indexOf('komlan') < 0) msgs[x.id + '-' + m.le] = 1; }); });
+        P.neufs = msgs;
+        st.threads.forEach(function (x) { if (x.visible) L7.lire(st, x.id, 'komlan'); });
+      }
+      function choisirOnglet(st, o) {
+        P.onglet = o; P.msg = null; P.neufs = {};
+        if (o === 'messages') marquerLus(st);
+        if (o === 'notifs') { notifs(st).forEach(function (x) { if (!x.own && !P.lus[x.id]) { P.neufs[x.id] = 1; P.lus[x.id] = 1; } }); }
+      }
+      function envoyerPrise(st, pr) {
+        var r = televerser(st, pr);
+        if (!r.ok) { dire(false, r.msg); P.dernier = null; return r; }
+        P.dernier = { fichier: r.fichier, taille: r.taille }; P.changer = false; dire(true, null);
+        return r;
+      }
+      function priseSuivante() { var id = D.ordreDemo[P.rang % D.ordreDemo.length], r = null; P.rang++; D.prises.forEach(function (x) { if (x.id === id) r = x; }); return r; }
+      function priseId(id) { var r = null; D.prises.forEach(function (x) { if (x.id === id) r = x; }); return r; }
+      function terminerActivation(st) {
+        var a = accesDirigeant(st), now = Date.now();
+        if (exigeA2f(st) && P.codes) { L6.activer(T, 'komlan', P.codes, now); a.a2f = st.auj; }
+        L7.activerCompte(st, 'komlan');
+        P.codes = null; P.gardes = false; P.avert = false; P.mdp = ''; P.ecran = null; P.session = true; P.onglet = 'pieces';
+        P.accueilNote = 'Bienvenue, ' + D.prenom + ' ! Votre espace est prêt.';
+      }
+      function agir(a, el) {
+        var st = S(), r, v, i;
+        assurer();
+        if (a === 'commencer') { P.ecran = 'mdp'; P.msg = null; return true; }
+        if (a === 'mdp-voir') { P.voir = !P.voir; return false; }
+        if (a === 'mdp-ok') {
+          if (P.mdp.length < 8) { dire(false, 'Il faut 8 caractères au moins.'); return false; }
+          if (exigeA2f(st)) { P.ecran = 'a2f'; P.code = ''; P.msg = null; return false; }
+          terminerActivation(st); return true;
+        }
+        if (a === 'app-ouvrir') { dire(true, 'Votre application s’ouvre : elle affiche un code de 6 chiffres. Tapez-le ci-dessous.'); return false; }
+        if (a === 'code-remplir') { v = L6.codeSecond(D.secret, fenetre()); return traiterCode(st, v); }
+        if (a === 'secours-remplir') { D.secoursDemo.forEach(function (c, k) { if (!v && !T.membres[0].secours[k].utilise) v = c; }); return traiterSecours(st, v); }
+        if (a === 'codes-copier') {
+          P.gardes = true; P.avert = false;
+          try { if (navigator.clipboard && P.codes) navigator.clipboard.writeText(P.codes.join('\n')).catch(function () { /* démonstration : rien à copier */ }); } catch (e) { /* démonstration : rien à copier */ }
+          return false;
+        }
+        if (a === 'terminer') { if (!P.gardes && !P.avert) { P.avert = true; return false; } terminerActivation(st); return true; }
+        if (a === 'terminer-quand-meme') { terminerActivation(st); return true; }
+        if (a === 'nouveau-lien') { r = L7.renvoyer(st, 'komlan', 'komlan'); P.ecran = null; dire(r.ok, r.ok ? 'Un nouveau lien vient d’arriver.' : r.msg); return true; }
+        if (a === 'secours-perdu') { P.secoursSaisie = true; P.code = ''; P.msg = null; return false; }
+        if (a === 'retour-code') { P.secoursSaisie = false; P.code = ''; P.msg = null; return false; }
+        if (a === 'onglet') { choisirOnglet(st, el.dataset.o); return false; }
+        if (a === 'photo') { P.accueilNote = null; r = envoyerPrise(st, priseSuivante()); return r.ok; }
+        if (a === 'choisir') { var fi = root.querySelector('[data-pme-file]'); if (fi) fi.click(); return false; }
+        if (a === 'changer') { P.changer = !P.changer; return false; }
+        if (a === 'ranger') {
+          if (!P.dernier) return false;
+          r = L7.deplacer(st, P.dernier.fichier, el.dataset.lid || null); P.changer = false;
+          if (!r.ok) dire(false, r.msg); else dire(true, null);
+          return r.ok;
+        }
+        if (a === 'envoyer-msg') {
+          var tid = el.dataset.tid; r = ecrire(st, tid, P.texte[tid], Date.now());
+          if (r.ok) { P.texte[tid] = ''; } dire(r.ok, r.msg);
+          return r.ok;
+        }
+        return false;
+      }
+      function traiterCode(st, saisie) {
+        var r, now = Date.now();
+        if (P.ecran === 'a2f' || ecranDe(st, P) === 'a2f') {
+          r = L6.testerCode(T, 'komlan:enrol', D.secret, saisie, now);
+          if (r.ok) { P.codes = genererCodes(); P.gardes = false; P.avert = false; P.ecran = 'secours'; P.code = ''; P.msg = null; return false; }
+          P.code = ''; P.focus = 'code'; dire(false, r.msg); return false;
+        }
+        r = L6.testerCode(T, 'komlan', T.membres[0].secret, saisie, now);
+        if (r.ok) { P.session = true; P.code = ''; P.msg = null; P.accueilNote = null; return false; }
+        P.code = ''; P.focus = 'code'; dire(false, r.msg); return false;
+      }
+      function traiterSecours(st, saisie) {
+        var r = L6.testerSecours(T, 'komlan', saisie, Date.now());
+        if (r.ok) { P.session = true; P.secoursSaisie = false; P.code = ''; P.msg = null; P.accueilNote = 'Bienvenue. Il vous reste ' + pl(r.restants, 'code de secours', 'codes de secours') + '.'; return false; }
+        P.code = ''; P.focus = 'secours'; dire(false, r.msg); return false;
+      }
+      root.addEventListener('click', function (ev) {
+        var b = ev.target.closest && ev.target.closest('[data-fe168-slot] [data-pme-act]'), cible;
+        if (!b || b.disabled) return;
+        ev.stopPropagation();
+        cible = agir(b.dataset.pmeAct, b);
+        if (cible) etatFE167(); else tout();
+      });
+      root.addEventListener('input', function (ev) {
+        var t = ev.target, d, st = S(), btn2;
+        if (!t.matches || !t.matches('[data-fe168-slot] [data-pme-in]')) return;
+        assurer();
+        if (t.dataset.pmeIn === 'mdp') {
+          P.mdp = t.value; btn2 = root.querySelector('[data-pme-mdp-ok]'); if (btn2) btn2.disabled = P.mdp.length < 8;
+          var aide = root.querySelector('[data-pme-aide]'); if (aide) aide.textContent = P.mdp.length >= 8 ? 'C’est bon.' : '8 caractères au moins.';
+        } else if (t.dataset.pmeIn === 'texte') { P.texte[t.dataset.tid] = t.value; }
+        else if (t.dataset.pmeIn === 'code') { d = t.value.replace(/\D/g, ''); P.code = t.value; if (d.length >= 6) { if (traiterCode(st, t.value)) etatFE167(); else tout(); } }
+        else if (t.dataset.pmeIn === 'secours') { d = t.value.replace(/[^A-Za-z0-9]/g, ''); P.code = t.value; if (d.length >= 8) { if (traiterSecours(st, t.value)) etatFE167(); else tout(); } }
+      });
+      root.addEventListener('change', function (ev) {
+        var t = ev.target, f, r, st = S();
+        if (!t.matches || !t.matches('[data-fe168-slot] [data-pme-file]')) return;
+        f = t.files && t.files[0]; if (!f) return;
+        assurer(); P.accueilNote = null;
+        r = envoyerPrise(st, { nom: f.name, octets: f.size, mime: f.type });
+        if (r.ok) etatFE167(); else tout();
+      });
+
+      /* ═════ Banc d’essai ═════ */
+      function ouvrir() {
+        var tab = document.querySelector('[data-dc-tab="client"]'), u, b;
+        if (tab) tab.click();
+        u = B7.vue();
+        if (S().ouvert && u && !u.slot) { b = root.querySelector('[data-avc-act="slot"]'); if (b) b.click(); }
+      }
+      function reinviter(st, expiree) {
+        var a;
+        st.acces = st.acces.filter(function (x) { return x.perso !== 'komlan'; });
+        L7.inviter(st, 'komlan', 'email', null, 'awa');
+        if (expiree) { a = accesDirigeant(st); a.envoyeLe = '2026-11-20'; a.expireLe = '2026-11-27'; }
+      }
+      function banc(k) {
+        var st, id;
+        if (['neuf', 'invite', 'invite2f', 'sans2f', 'expiree', 'nonInvite', 'retire', 'reco', 'ferme', 'rappel5', 'echue'].indexOf(k) >= 0) B7.rejouer();
+        st = S(); assurer();
+        if (['invite', 'sans2f', 'expiree'].indexOf(k) >= 0) T = tNeuf(false);
+        if (k === 'invite') reinviter(st);
+        else if (k === 'sans2f') { st.a2f = 'aucune'; reinviter(st); }
+        else if (k === 'expiree') reinviter(st, true);
+        else if (k === 'nonInvite') st.acces = st.acces.filter(function (x) { return x.perso !== 'komlan'; });
+        else if (k === 'retire') L7.revoquer(st, 'komlan', 'awa');
+        else if (k === 'reco') { P.session = false; T = tNeuf(true); }
+        else if (k === 'ferme') st.ouvert = false;
+        else if (k === 'rappel5') L7.avancer(st, '2026-12-05');
+        else if (k === 'echue') L7.avancer(st, '2026-12-10');
+        else if (k === 'cabinetEcrit') L7.commenter(st, 't3', 'awa', 'Merci. Il reste la facture IMG_0537 et le versement du 12/08.', Date.now());
+        else if (k.indexOf('prise-') === 0) { id = k.slice(6); P.onglet = 'pieces'; P.accueilNote = null; if (accesDirigeant(st) && accesDirigeant(st).statut === 'active') envoyerPrise(st, priseId(id)); }
+        else if (k === 'satisfaite') { envoyerPrise(st, priseId('facture')); envoyerPrise(st, priseId('bordereau')); }
+        ouvrir(); B7.redessiner(); tout();
+      }
+      document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-pme-bench]'); if (b) banc(b.dataset.pmeBench); });
+      var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(function () { var s = document.querySelector('[data-fe168-slot]'); if (s) remplir(); }, 0); });
+
+      /* ═════ Contrôles exposés : window.__lot8d168.verifier() rend [] si tout tient ═════ */
+      function verifier() {
+        var pb = [], T0 = Date.UTC(2026, 10, 30, 12, 0, 4), st, r, i, x, avant, pe, tt, ctx, fixe;
+        function ko(s) { pb.push(s); }
+        var BRUT = /\b(HTTP|AUTH_[A-Z_]+|ERR_[A-Z_]+|[A-Z]{3,}_[A-Z_]{3,}|undefined|NaN|\[object|CLIENT_DIRIGEANT|CLIENT_SALARIE|DU03)\b|(erreur|code) ?[45]\d\d/;
+        /* les données */
+        if (sha('abc') !== 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad') ko('SHA-256 : vecteur « abc »');
+        if (D.secoursDemo.length !== 10 || D.secours.length !== 10) ko('dix codes de secours attendus');
+        D.secoursDemo.forEach(function (c, k) { if (!/^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(c)) ko('forme du code ' + (k + 1)); if (D.secours[k].emp !== sha(c.replace('-', ''))) ko('empreinte du code ' + (k + 1)); });
+        if (D.secoursDemo.filter(function (c, k, a) { return a.indexOf(c) === k; }).length !== 10) ko('les codes de secours doivent être distincts');
+        D.prises.forEach(function (p) { if (p.emp !== empreinte(p.nom, p.octets)) ko('empreinte fausse : ' + p.nom); });
+        D.connues.forEach(function (p) { if (p.emp !== empreinte(p.nom, p.octets)) ko('empreinte connue fausse : ' + p.nom); });
+        /* ce que lit le dirigeant : sa demande, jamais l’interne */
+        st = L7.etatNeuf(); ctx = L7.contexteDirigeant(st);
+        if (ctx.demandes.length !== 1 || ctx.demandes[0].lignes.length !== D.attendu.lignes || lignesOuvertes(st).length !== D.attendu.lignesOuvertes) ko('le dirigeant lit sa demande : quatre lignes dont deux ouvertes');
+        if (ctx.fils.length !== D.attendu.filsVisibles || JSON.stringify(ctx).indexOf('ACH-BR') >= 0 || JSON.stringify(ctx).indexOf('quittance') >= 0) ko('le dirigeant ne lit aucun fil interne ni écriture');
+        /* les contrôles de la pièce (STORY-1175) */
+        st = L7.etatNeuf();
+        [['lourde', 'lourde'], ['refuse', 'type'], ['doublon', 'doublon']].forEach(function (c) {
+          r = televerser(st, priseId(c[0]));
+          if (r.ok || r.kind !== c[1]) ko('la prise « ' + c[0] + ' » doit être refusée (' + c[1] + ')');
+          if (BRUT.test(r.msg || '') || !r.msg) ko('le refus de « ' + c[0] + ' » n’est pas une phrase');
+        });
+        if (JSON.stringify(st.tray) !== JSON.stringify(L7.etatNeuf().tray)) ko('un refus ne doit rien déposer');
+        r = televerser(st, { nom: 'vide.jpg', octets: 0, mime: 'image/jpeg' }); if (r.ok) ko('un fichier vide est refusé');
+        r = televerser(st, { nom: 'scan.PDF', octets: 1000, mime: '' }); if (!r.ok) ko('un PDF sans type déclaré est reconnu par son extension');
+        /* la photo se range seule et fait avancer la demande ; la même photo une deuxième fois est un doublon */
+        st = L7.etatNeuf(); avant = JSON.stringify(st.threads);
+        r = televerser(st, priseId('facture'));
+        if (!r.ok || r.lid !== 'D1-l3') ko('la facture IMG_0537 doit se ranger seule sur sa ligne');
+        if (!st.demandes[0].lignes[2].recue || !st.demandes[0].lignes[2].recue.depose || st.demandes[0].lignes[2].recue.par !== 'komlan') ko('la pièce porte « déposée par le client »');
+        if (L7.phrase(st, st.demandes[0]).indexOf('3 pièces reçues sur 4') < 0) ko('la demande avance côté cabinet : ' + L7.phrase(st, st.demandes[0]));
+        if (st.tray.length !== 1) ko('une pièce rangée seule ne passe pas par « Ranger cette pièce »');
+        r = televerser(st, priseId('facture')); if (r.ok || r.kind !== 'doublon') ko('la même facture une deuxième fois est un doublon');
+        r = televerser(st, priseId('bordereau')); if (!r.ok || r.lid !== 'D1-l4') ko('le bordereau doit se ranger sur la ligne du versement');
+        if (L7.etatDemande(st.demandes[0]) !== 'satisfaite') ko('les deux photos satisfont la demande');
+        if (L7.prochaine(st, st.demandes[0]) !== null) ko('une demande satisfaite n’est plus relancée');
+        if (JSON.stringify(st.threads) !== avant) ko('envoyer une pièce ne touche à aucun fil');
+        /* une pièce que le cabinet n’a pas demandée attend son rangement ; on peut corriger */
+        st = L7.etatNeuf(); r = televerser(st, priseId('autre'));
+        if (!r.ok || r.lid !== null || st.tray.length !== 2 || !st.tray[1].depose) ko('une pièce non demandée va au rangement du cabinet');
+        r = televerser(st, priseId('facture')); x = L7.deplacer(st, 'IMG_0612.jpg', 'D1-l4');
+        if (!x.ok || st.demandes[0].lignes[3].recue.fichier !== 'IMG_0612.jpg' || st.demandes[0].lignes[2].recue) ko('corriger déplace la pièce et rouvre l’ancienne ligne');
+        x = L7.deplacer(st, 'IMG_0612.jpg', null);
+        if (!x.ok || st.tray.length !== 3 || st.demandes[0].lignes[3].recue) ko('corriger vers « le cabinet la rangera » la met au rangement');
+        x = L7.deplacer(st, 'NIF-Transit-Express.jpg', null); if (x.ok) ko('une pièce du cabinet ne se déplace pas depuis le téléphone');
+        pe = 0; st.demandes[0].lignes.forEach(function (l) { if (l.recue) pe++; }); if (pe + st.tray.length !== 5) ko('corriger ne perd ni ne double une pièce : ' + (pe + st.tray.length));
+        /* sans accès actif, rien ne part */
+        st = L7.etatNeuf(); st.acces = st.acces.filter(function (a) { return a.perso !== 'komlan'; });
+        r = televerser(st, priseId('facture')); if (r.ok || BRUT.test(r.msg)) ko('sans accès actif, aucune pièce ne part');
+        /* les commentaires du dirigeant */
+        st = L7.etatNeuf(); avant = JSON.stringify([st.demandes, st.tray, st.ecritures || null]);
+        i = st.threads.length; var ti = JSON.stringify(st.threads[1]);
+        r = ecrire(st, 't3', '  Je vous envoie la photo demain.  ', T0);
+        if (!r.ok || st.threads[2].msgs.length !== 2 || st.threads[2].msgs[1].par !== 'komlan' || st.threads[2].msgs[1].texte !== 'Je vous envoie la photo demain.') ko('le message du dirigeant arrive dans le fil, sans espaces en trop');
+        if (JSON.stringify([st.demandes, st.tray, st.ecritures || null]) !== avant) ko('un message ne modifie jamais l’objet');
+        if (JSON.stringify(st.threads[1]) !== ti) ko('le fil interne n’est pas touché');
+        r = ecrire(st, 't2', 'Bonjour', T0); if (r.ok) ko('le dirigeant ne peut pas écrire dans un fil interne');
+        r = ecrire(st, 't3', '   ', T0); if (r.ok || BRUT.test(r.msg)) ko('un message vide est refusé par une phrase');
+        if (nbNonLus(L7.etatNeuf()) !== 1) ko('un message du cabinet non lu compte pour le dirigeant');
+        st = L7.etatNeuf(); L7.commenter(st, 't2', 'kofi', 'Note interne.', T0); if (nbNonLus(st) !== 1 || notifs(st).some(function (n) { return n.t.indexOf('interne') >= 0; })) ko('un fil interne ne fait ni badge ni rappel chez le dirigeant');
+        /* les rappels */
+        st = L7.etatNeuf(); x = notifs(st);
+        if (x.length < 3 || x[0].le < x[x.length - 1].le) ko('les rappels sont rangés du plus récent au plus ancien');
+        L7.avancer(st, '2026-12-05'); if (!notifs(st).some(function (n) { return n.id.indexOf('rel-') === 0 && n.t.indexOf('2 pièces') > 0; })) ko('la relance du cabinet devient un rappel pour le dirigeant');
+        if (notifs(st).some(function (n) { return BRUT.test(n.t); })) ko('un rappel contient un code brut');
+        /* l’accès : les écrans selon l’état */
+        st = L7.etatNeuf(); fixe = pNeuf(); fixe.sref = st;
+        if (ecranDe(st, fixe) !== 'accueil') ko('le dirigeant actif arrive sur son accueil');
+        fixe.session = false; if (ecranDe(st, fixe) !== 'code2') ko('une nouvelle session demande le second code');
+        st.ouvert = false; if (ecranDe(st, fixe) !== 'ferme') ko('module non ouvert');
+        st = L7.etatNeuf(); st.acces = st.acces.filter(function (a) { return a.perso !== 'komlan'; }); if (ecranDe(st, pNeuf()) !== 'pasInvite') ko('dirigeant pas invité');
+        st = L7.etatNeuf(); L7.revoquer(st, 'komlan', 'awa'); if (ecranDe(st, pNeuf()) !== 'retire') ko('accès retiré');
+        st = L7.etatNeuf(); reinviter(st); if (ecranDe(st, pNeuf()) !== 'lien') ko('invitation en cours : l’écran du lien');
+        reinviter(st, true); if (ecranDe(st, pNeuf()) !== 'expire') ko('invitation expirée');
+        r = L7.renvoyer(st, 'komlan', 'komlan'); if (!r.ok || ecranDe(st, pNeuf()) !== 'lien') ko('un nouveau lien remet l’écran du lien');
+        /* l’activation, avec la logique de FE-166 */
+        tt = tNeuf(false); st = L7.etatNeuf(); reinviter(st);
+        if (!exigeA2f(st)) ko('par défaut, la double authentification du dirigeant est exigée');
+        r = L6.testerCode(tt, 'komlan:enrol', D.secret, '000000', T0); if (r.ok || r.kind !== 'faux' || BRUT.test(r.msg)) ko('un mauvais code est refusé par une phrase');
+        r = L6.testerCode(tt, 'komlan:enrol', D.secret, L6.codeSecond(D.secret, Math.floor(T0 / 1000 / D.pas)), T0); if (!r.ok) ko('le bon code est accepté');
+        var feuille = genererCodes(); if (feuille.length !== 10 || feuille.filter(function (c, k, a) { return a.indexOf(c) === k; }).length !== 10 || !feuille.every(function (c) { return /^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(c); })) ko('la feuille de secours : dix codes distincts XXXX-XXXX');
+        L6.activer(tt, 'komlan', feuille, T0);
+        if (!tt.membres[0].actif || tt.membres[0].secours.length !== 10 || JSON.stringify(tt).indexOf(feuille[0]) >= 0) ko('seules les empreintes des codes sont gardées');
+        r = L6.testerSecours(tt, 'komlan', feuille[0].toLowerCase().replace('-', ' '), T0); if (!r.ok || r.restants !== 9) ko('un code de secours entre une fois et dit combien il en reste');
+        r = L6.testerSecours(tt, 'komlan', feuille[0], T0); if (r.ok || r.kind !== 'deja') ko('un code de secours ne sert qu’une fois');
+        tt = tNeuf(true); for (i = 0; i < D.essaisMax; i++) r = L6.testerCode(tt, 'komlan', D.secret, '111111', T0);
+        if (r.kind !== 'bloque' || BRUT.test(r.msg)) ko('cinq essais ratés bloquent, par une phrase');
+        /* l’activation va au bout dans l’état partagé */
+        var vivant = P, tvivant = T, sv = S();
+        st = L7.etatNeuf(); reinviter(st);
+        if (!L7.activerCompte(st, 'komlan').ok || !L7.dirigeantActif(st)) ko('activer le compte rend le dirigeant actif pour le cabinet');
+        P = vivant; T = tvivant;
+        /* aucun interne ni code brut dans ce que le téléphone écrit */
+        ['neuf', 'invite', 'expiree', 'nonInvite', 'retire', 'ferme'].forEach(function (k) {
+          var s2 = L7.etatNeuf(), p2 = pNeuf(), h, txt, o;
+          p2.sref = s2;
+          if (k === 'invite') reinviter(s2); if (k === 'expiree') reinviter(s2, true); if (k === 'nonInvite') s2.acces = s2.acces.filter(function (a) { return a.perso !== 'komlan'; }); if (k === 'retire') L7.revoquer(s2, 'komlan', 'awa'); if (k === 'ferme') s2.ouvert = false;
+          ['pieces', 'messages', 'notifs'].forEach(function (onglet) {
+            p2.onglet = onglet; h = htmlTel(s2, p2); txt = h.replace(/<[^>]*>/g, ' ');
+            if (/ACH-BR|LOY-03|quittance|Kofi|Note interne|1 610 000|brouillard|CLIENT_|écriture/i.test(txt)) ko('le téléphone (' + k + ', ' + onglet + ') montre quelque chose d’interne');
+            if (BRUT.test(txt)) ko('le téléphone (' + k + ', ' + onglet + ') écrit un code brut : ' + BRUT.exec(txt)[0]);
+          });
+        });
+        /* l’accueil dit la bonne chose : « 2 pièces » et un gros bouton */
+        st = L7.etatNeuf(); pe = pNeuf(); pe.sref = st; x = htmlTel(st, pe);
+        if (x.indexOf('Le cabinet vous demande 2 pièces') < 0 || x.indexOf('Prendre en photo') < 0 || (x.match(/class="pme-big"/g) || []).length !== 1) ko('l’accueil : une phrase, un seul gros bouton « Prendre en photo »');
+        if ((x.match(/data-pme-ligne=/g) || []).length !== 4) ko('l’accueil liste les quatre lignes');
+        /* l’écran vivant */
+        var slot = document.querySelector('[data-fe168-slot]');
+        if (slot) {
+          var vr = slot.querySelector('[data-pme-root]'), ph = slot.querySelector('.pme-phone');
+          if (!vr) ko('le cadre téléphone de FE-167 n’est pas rempli');
+          else {
+            if (ph && ph.scrollWidth > ph.clientWidth + 1) ko('le téléphone déborde : ' + ph.scrollWidth + ' > ' + ph.clientWidth);
+            if (ph && ph.getBoundingClientRect().width > 392) ko('le cadre dépasse 390 px');
+            var live = L7.contexteDirigeant(S()), nbOuv = 0; live.demandes.forEach(function (d) { d.lignes.forEach(function (l) { if (!l.recue) nbOuv++; }); });
+            if (vr.dataset.pmeEcran === 'accueil' && P.onglet === 'pieces') {
+              if (slot.querySelectorAll('[data-pme-ligne]').length !== live.demandes.reduce(function (n, d) { return n + d.lignes.length; }, 0)) ko('une ligne affichée par ligne demandée');
+              var hh = slot.querySelector('[data-pme-hero] h3'); if (hh && nbOuv && hh.textContent.indexOf(pl(nbOuv, 'pièce', 'pièces')) < 0) ko('l’accueil ne suit pas le contexte du dirigeant');
+            }
+            if (BRUT.test(slot.textContent)) ko('un code ou une valeur brute à l’écran : ' + BRUT.exec(slot.textContent)[0]);
+          }
+        }
+        return pb;
+      }
+      window.__lot8d168 = { verifier: verifier, etat: function () { assurer(); return P; }, rejouer: function () { banc('neuf'); }, banc: banc, ecran: function () { assurer(); return ecranDe(S(), P); }, html: function (st, p) { return htmlTel(st, p); },
+        logique: { controler: controler, televerser: televerser, ecrire: ecrire, notifs: notifs, ecranDe: ecranDe, nbNonLus: nbNonLus, cible: cible, empreinte: empreinte, taille: taille, genererCodes: genererCodes, pNeuf: pNeuf, tNeuf: tNeuf }, donnees: D };
+      assurer(); remplir();
     })();
   })();
 </script>
