@@ -5988,6 +5988,86 @@
   [data-rec-root] .rec-bar i { display: block; height: 100%; background: var(--primary); }
   [data-rec-root] .rec-tbl tr.relire td { background: var(--warning-soft); }
   [data-rec-root] .rec-tbl tr.vide td { background: var(--danger-soft); }
+  /* ═══ Lot 8 · FE-173 : le temps passé (page « Temps » et rappel de la fiche dossier) ═══ */
+  [data-tps-root] { display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.88rem; min-width: 0; }
+  [data-tps-root] * { min-width: 0; }
+  [data-tps-root] svg { flex: none; }
+  [data-tps-root] .tps-head { display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+  [data-tps-root] .tps-head h3 { margin: 0; font-size: 1.1rem; }
+  [data-tps-root] .tps-head p { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--muted-fg); max-width: 46rem; }
+  [data-tps-root] .tps-pill { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 0.35rem; padding: 0.12rem 0.5rem; border: 1px solid transparent; white-space: nowrap; }
+  [data-tps-root] .tps-pill.ok { background: var(--success-soft); color: var(--success); }
+  [data-tps-root] .tps-pill.warn { background: var(--warning-soft); color: #7c5300; }
+  [data-tps-root] .tps-pill.bad { background: var(--danger-soft); color: var(--danger); }
+  [data-tps-root] .tps-pill.mute { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
+  [data-tps-root] .tps-pill.info { background: rgb(37 99 235 / 0.12); color: #2563eb; }
+  [data-tps-root] .tps-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
+  [data-tps-root] .tps-chip { font: inherit; font-size: 0.82rem; min-height: 2.2rem; padding: 0.15rem 0.8rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+  [data-tps-root] .tps-chip[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  [data-tps-root] .tps-chip:focus-visible, [data-tps-root] .tps-lien:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  [data-tps-root] .tps-nav { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  [data-tps-root] .tps-nav b { font-size: 0.95rem; }
+  [data-tps-root] .btn { white-space: normal; height: auto; min-height: 2.2rem; padding-top: 0.3rem; padding-bottom: 0.3rem; max-width: 100%; text-align: left; justify-content: center; }
+  [data-tps-root] .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  [data-tps-root] .tps-stat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  [data-tps-root] .tps-stat > div { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.45rem 0.8rem; font-size: 0.78rem; color: var(--muted-fg); }
+  [data-tps-root] .tps-stat b { display: block; font-size: 1.25rem; color: var(--foreground); font-variant-numeric: tabular-nums; }
+  [data-tps-root] .tps-hero { display: flex; gap: 0.7rem 1.2rem; flex-wrap: wrap; align-items: center; justify-content: space-between; border: 1px solid var(--border-strong); border-radius: 0.8rem; background: var(--card); padding: 0.8rem 1rem; }
+  [data-tps-root] .tps-hero b { font-size: 1.05rem; display: block; }
+  [data-tps-root] .tps-hero span.sub { font-size: 0.82rem; color: var(--muted-fg); display: block; margin-top: 0.15rem; max-width: 40rem; }
+  [data-tps-root] .tps-hero.ok { background: var(--success-soft); border-color: transparent; }
+  [data-tps-root] .tps-hero.run { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, var(--card)); }
+  [data-tps-root] .tps-hero.mute { background: var(--hover-surface); }
+  [data-tps-root] .tps-acts { display: flex; gap: 0.4rem 0.6rem; flex-wrap: wrap; align-items: center; }
+  [data-tps-root] .tps-tic { font-variant-numeric: tabular-nums; font-size: 1.4rem; font-weight: 800; }
+  [data-tps-root] select, [data-tps-root] input { font: inherit; font-size: 0.9rem; min-height: 2.2rem; padding: 0.2rem 0.5rem; border: 1px solid var(--border-strong); border-radius: 0.5rem; background: var(--card); color: var(--foreground); max-width: 100%; }
+  [data-tps-root] .tps-lien { font: inherit; font-size: 0.8rem; background: none; border: 0; padding: 0; color: var(--primary); text-decoration: underline; cursor: pointer; text-align: left; }
+  [data-tps-root] .tps-note { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: var(--hover-surface); border: 1px solid var(--border); font-size: 0.82rem; }
+  [data-tps-root] .tps-note.warn { background: var(--warning-soft); border-color: transparent; }
+  [data-tps-root] .tps-note.bad { background: var(--danger-soft); border-color: transparent; }
+  [data-tps-root] .tps-note.ok { background: var(--success-soft); border-color: transparent; }
+  [data-tps-root] .tps-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-tps-root] .tps-day { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.55rem 0.8rem; }
+  [data-tps-root] .tps-day > .dh { display: flex; justify-content: space-between; gap: 0.6rem; font-weight: 700; padding-bottom: 0.3rem; }
+  [data-tps-root] .tps-day > .dh span.n { font-variant-numeric: tabular-nums; }
+  [data-tps-root] .tps-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.3rem 0.6rem; align-items: center; border-top: 1px solid var(--border); padding: 0.4rem 0; }
+  [data-tps-root] .tps-row .t { font-weight: 600; overflow-wrap: anywhere; }
+  [data-tps-root] .tps-row small { display: block; font-size: 0.78rem; color: var(--muted-fg); margin-top: 0.1rem; overflow-wrap: anywhere; }
+  [data-tps-root] .tps-row .n { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+  [data-tps-root] .tps-row.prevu { border: 1px dashed var(--border-strong); border-radius: 0.5rem; padding: 0.4rem 0.6rem; margin-top: 0.3rem; background: var(--hover-surface); }
+  [data-tps-root] .tps-form { border: 1px solid var(--border-strong); border-radius: 0.8rem; background: var(--card); padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-tps-root] .tps-form .row { display: flex; gap: 0.5rem 0.8rem; flex-wrap: wrap; align-items: flex-end; }
+  [data-tps-root] .tps-form label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.76rem; color: var(--muted-fg); }
+  [data-tps-root] .tps-form label.grow { flex: 1 1 10rem; }
+  [data-tps-root] .tps-card { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); padding: 0.75rem 0.95rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  [data-tps-root] .tps-card.bad { border-color: var(--danger); }
+  [data-tps-root] .tps-card.warn { border-color: var(--warning); }
+  [data-tps-root] .tps-card.off { opacity: 0.8; background: var(--hover-surface); }
+  [data-tps-root] .tps-card .top { display: flex; gap: 0.4rem 1rem; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; }
+  [data-tps-root] .tps-card .top b { font-size: 1rem; }
+  [data-tps-root] .tps-card small { font-size: 0.78rem; color: var(--muted-fg); display: block; overflow-wrap: anywhere; }
+  [data-tps-root] .tps-barre { height: 0.6rem; border-radius: 999px; background: var(--hover-surface); border: 1px solid var(--border); overflow: hidden; }
+  [data-tps-root] .tps-barre i { display: block; height: 100%; background: var(--primary); }
+  [data-tps-root] .tps-barre.warn i { background: var(--warning); }
+  [data-tps-root] .tps-barre.bad i { background: var(--danger); }
+  [data-tps-root] .tps-phrase { margin: 0; font-size: 0.92rem; }
+  [data-tps-root] .tps-sem { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.3rem 0.6rem; align-items: center; border-top: 1px solid var(--border); padding: 0.4rem 0; }
+  [data-tps-root] .tps-sem .n { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+  [data-tps-root] .tps-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  [data-tps-root] .tps-tbl th { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); text-align: left; padding: 0.25rem 0.5rem; }
+  [data-tps-root] .tps-tbl td { padding: 0.3rem 0.5rem; border-top: 1px solid var(--border); }
+  [data-tps-root] .tps-tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  [data-tps-root] .tps-empty { padding: 1.3rem 1rem; text-align: center; color: var(--muted-fg); border: 1px dashed var(--border-strong); border-radius: 0.8rem; }
+  [data-tps-root] b > svg, [data-tps-root] small > svg { display: inline-block; vertical-align: -3px; margin-right: 0.25rem; }
+  @media (max-width: 640px) {
+    [data-tps-root] .tps-row, [data-tps-root] .tps-sem { grid-template-columns: minmax(0, 1fr) auto; }
+    [data-tps-root] .tps-row .act, [data-tps-root] .tps-sem .act { grid-column: 1 / -1; }
+    [data-tps-root] .tps-stat > div { padding: 0.4rem 0.5rem; }
+    [data-tps-root] .tps-hero .tps-acts { width: 100%; }
+    [data-tps-root] .tps-acts .btn { flex: 1 1 100%; }
+    [data-tps-root] .tps-form label, [data-tps-root] .tps-form select { width: 100%; }
+    [data-tps-root] .tps-form .btn { width: 100%; }
+  }
   @media (max-width: 640px) {
     [data-rec-root] .rec-card { grid-template-columns: minmax(0, 1fr); }
     [data-rec-root] .rec-card .m { text-align: left; }
@@ -6595,6 +6675,11 @@
           <button class="nav-item" data-page="honoraires">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h16v20l-3-2-2.5 2L12 20l-2.5 2L7 20l-3 2Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
             Facturation des clients <span class="count" hidden></span>
+          </button>
+
+          <button class="nav-item" data-page="temps">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Temps <span class="count" hidden></span>
           </button>
 
           <span class="sb-label">Modules</span>
@@ -7438,6 +7523,47 @@
               <div class="dc-note" data-note><b>FE-144 · facturation des clients.</b> Vue par client et totale : facturé, encaissé, reste dû, en retard, crédit (AC-4). Distincte de <code>/billing</code> (« Abonnement » : ce que le cabinet paie à Prospera). Un seul bouton par situation : « Tout émettre » (lot en un clic, numéros attribués à la suite), « Saisir un paiement » (<b>un seul montant</b> : l’écran répartit sur les factures, la plus ancienne d’abord), « Faire un avoir » (toute la facture, ou une partie par un seul montant HT). Le banc d’essai est dans les notes de conception de l’onglet « Mission et factures » d’un dossier.
                   <div class="dp-rig" style="margin-top:0.5rem"><b>Pour la démonstration.</b> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="neuf">Remettre à neuf</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="retard">Voir les retards</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="dix">Émettre dix factures d’un coup</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="ferme">Module non ouvert (bascule)</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="collab">Rôle collaborateur</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="associe">Rôle associé</button></div></div>
             </section>
+
+            <!-- ═════ LOT 8 · FE-173 · TEMPS PASSÉ ═════
+                 Un geste : « Démarrer le chrono » depuis le dossier ouvert, puis « Valider ma semaine ». Tout est pré-rempli (chrono, habitudes). -->
+            <section class="page" data-page="temps" hidden>
+              <div data-tps-root data-tps-page></div>
+              <script type="application/json" id="tpsData">{"auj":"2026-11-30","debut":"2026-11-02","journeeMax":1440,"seuilAlerte":80,"interne":{"id":"INTERNE","libelle":"Vie du cabinet (hors client)"},"membres":[{"id":"awa","nom":"Awa Diallo","role":"admin","statut":"active","ini":"AD"},{"id":"kofi","nom":"Kofi Santos","role":"user","statut":"active","ini":"KS"},{"id":"mariam","nom":"Mariam Bello","role":"user","statut":"invited","ini":"MB"},{"id":"emmanuel","nom":"Emmanuel Koffi","role":"admin","statut":"active","ini":"EK"},{"id":"fatou","nom":"Fatou Adjovi","role":"user","statut":"suspended","ini":"FA"}],"missions":[{"id":"M-KOSSI","client":"kossi","clientNom":"Ets Kossi Distribution","etat":"SIGNEE","effet":"2026-03-01","responsable":"Kofi Santos","budgetMin":8400},{"id":"M-GOLFE","client":"golfe","clientNom":"Pharmacie du Golfe","etat":"SIGNEE","effet":"2026-04-01","responsable":"Fatou Adjovi","budgetMin":3600},{"id":"M-MUTUELLE","client":"mutuelle","clientNom":"Mutuelle d'Épargne Bè","etat":"ENVOYEE","effet":"2027-01-01","responsable":"Awa Diallo","budgetMin":1800},{"id":"M-TOGBLE","client":"togble","clientNom":"Menuiserie Togblé","etat":"BROUILLON","effet":"2026-12-01","responsable":"Kofi Santos","budgetMin":2400}],"anterieur":[{"mission":"M-KOSSI","membre":"kofi","min":2400},{"mission":"M-KOSSI","membre":"awa","min":390},{"mission":"M-KOSSI","membre":"emmanuel","min":300},{"mission":"M-KOSSI","membre":"fatou","min":390},{"mission":"M-GOLFE","membre":"fatou","min":1200},{"mission":"M-GOLFE","membre":"kofi","min":360},{"mission":"M-GOLFE","membre":"awa","min":300},{"mission":"M-GOLFE","membre":"emmanuel","min":300}],"habitudes":[{"id":"H-KOFI-1","membre":"kofi","jour":1,"mission":"M-KOSSI","min":120,"lib":"Saisie des pièces de la semaine"},{"id":"H-KOFI-3","membre":"kofi","jour":3,"mission":"M-KOSSI","min":90,"lib":"Rapprochement de la banque"},{"id":"H-KOFI-5","membre":"kofi","jour":5,"mission":"INTERNE","min":60,"lib":"Point d’équipe"},{"id":"H-AWA-1","membre":"awa","jour":1,"mission":"INTERNE","min":60,"lib":"Point d’équipe"},{"id":"H-AWA-2","membre":"awa","jour":2,"mission":"M-KOSSI","min":60,"lib":"Revue du dossier"},{"id":"H-AWA-4","membre":"awa","jour":4,"mission":"M-GOLFE","min":90,"lib":"Suivi fiscal"},{"id":"H-EMM-2","membre":"emmanuel","jour":2,"mission":"M-KOSSI","min":120,"lib":"Contrôle des écritures"},{"id":"H-EMM-5","membre":"emmanuel","jour":5,"mission":"INTERNE","min":60,"lib":"Point d’équipe"}],"entrees":[{"id":"T001","membre":"kofi","date":"2026-11-02","mission":"M-KOSSI","min":120,"src":"HABITUDE","note":"Saisie des pièces de la semaine","habitude":"H-KOFI-1"},{"id":"T002","membre":"kofi","date":"2026-11-03","mission":"M-KOSSI","min":210,"src":"CHRONO","note":""},{"id":"T003","membre":"kofi","date":"2026-11-04","mission":"M-KOSSI","min":90,"src":"HABITUDE","note":"Rapprochement de la banque","habitude":"H-KOFI-3"},{"id":"T004","membre":"kofi","date":"2026-11-04","mission":"M-GOLFE","min":60,"src":"SAISIE","note":"Pièces du trimestre"},{"id":"T005","membre":"kofi","date":"2026-11-05","mission":"M-KOSSI","min":165,"src":"CHRONO","note":""},{"id":"T006","membre":"kofi","date":"2026-11-06","mission":"INTERNE","min":60,"src":"HABITUDE","note":"Point d’équipe","habitude":"H-KOFI-5"},{"id":"T007","membre":"awa","date":"2026-11-02","mission":"INTERNE","min":60,"src":"HABITUDE","note":"Point d’équipe","habitude":"H-AWA-1"},{"id":"T008","membre":"awa","date":"2026-11-03","mission":"M-KOSSI","min":60,"src":"HABITUDE","note":"Revue du dossier","habitude":"H-AWA-2"},{"id":"T009","membre":"awa","date":"2026-11-04","mission":"M-GOLFE","min":120,"src":"SAISIE","note":"Lettre à la banque"},{"id":"T010","membre":"awa","date":"2026-11-05","mission":"M-GOLFE","min":90,"src":"HABITUDE","note":"Suivi fiscal","habitude":"H-AWA-4"},{"id":"T011","membre":"awa","date":"2026-11-06","mission":"M-KOSSI","min":75,"src":"CHRONO","note":""},{"id":"T012","membre":"emmanuel","date":"2026-11-03","mission":"M-KOSSI","min":120,"src":"HABITUDE","note":"Contrôle des écritures","habitude":"H-EMM-2"},{"id":"T013","membre":"emmanuel","date":"2026-11-05","mission":"M-GOLFE","min":165,"src":"SAISIE","note":"Déclaration du trimestre"},{"id":"T014","membre":"emmanuel","date":"2026-11-06","mission":"INTERNE","min":60,"src":"HABITUDE","note":"Point d’équipe","habitude":"H-EMM-5"},{"id":"T015","membre":"kofi","date":"2026-11-09","mission":"M-KOSSI","min":120,"src":"HABITUDE","note":"Saisie des pièces de la semaine","habitude":"H-KOFI-1"},{"id":"T016","membre":"kofi","date":"2026-11-10","mission":"M-KOSSI","min":180,"src":"CHRONO","note":""},{"id":"T017","membre":"kofi","date":"2026-11-11","mission":"M-KOSSI","min":90,"src":"HABITUDE","note":"Rapprochement de la banque","habitude":"H-KOFI-3"},{"id":"T018","membre":"kofi","date":"2026-11-11","mission":"M-GOLFE","min":75,"src":"SAISIE","note":"Pièces du trimestre"},{"id":"T019","membre":"kofi","date":"2026-11-12","mission":"M-KOSSI","min":180,"src":"CHRONO","note":""},{"id":"T020","membre":"kofi","date":"2026-11-13","mission":"INTERNE","min":60,"src":"HABITUDE","note":"Point d’équipe","habitude":"H-KOFI-5"},{"id":"T021","membre":"awa","date":"2026-11-09","mission":"INTERNE","min":60,"src":"HABITUDE","note":"Point d’équipe","habitude":"H-AWA-1"},{"id":"T022","membre":"awa","date":"2026-11-10","mission":"M-KOSSI","min":60,"src":"HABITUDE","note":"Revue du dossier","habitude":"H-AWA-2"},{"id":"T023","membre":"awa","date":"2026-11-11","mission":"M-GOLFE","min":135,"src":"SAISIE","note":"Lettre à la banque"},{"id":"T024","membre":"awa","date":"2026-11-12","mission":"M-GOLFE","min":90,"src":"HABITUDE","note":"Suivi fiscal","habitude":"H-AWA-4"},{"id":"T025","membre":"awa","date":"2026-11-13","mission":"M-KOSSI","min":45,"src":"CHRONO","note":""},{"id":"T026","membre":"emmanuel","date":"2026-11-10","mission":"M-KOSSI","min":120,"src":"HABITUDE","note":"Contrôle des écritures","habitude":"H-EMM-2"},{"id":"T027","membre":"emmanuel","date":"2026-11-12","mission":"M-GOLFE","min":180,"src":"SAISIE","note":"Déclaration du trimestre"},{"id":"T028","membre":"emmanuel","date":"2026-11-13","mission":"INTERNE","min":60,"src":"HABITUDE","note":"Point d’équipe","habitude":"H-EMM-5"},{"id":"T029","membre":"kofi","date":"2026-11-16","mission":"M-KOSSI","min":120,"src":"HABITUDE","note":"Saisie des pièces de la semaine","habitude":"H-KOFI-1"},{"id":"T030","membre":"kofi","date":"2026-11-17","mission":"M-KOSSI","min":195,"src":"CHRONO","note":""},{"id":"T031","membre":"kofi","date":"2026-11-18","mission":"M-KOSSI","min":90,"src":"HABITUDE","note":"Rapprochement de la banque","habitude":"H-KOFI-3"},{"id":"T032","membre":"kofi","date":"2026-11-18","mission":"M-GOLFE","min":90,"src":"SAISIE","note":"Pièces du trimestre"},{"id":"T033","membre":"kofi","date":"2026-11-19","mission":"M-KOSSI","min":150,"src":"CHRONO","note":""},{"id":"T034","membre":"kofi","date":"2026-11-20","mission":"INTERNE","min":60,"src":"HABITUDE","note":"Point d’équipe","habitude":"H-KOFI-5"},{"id":"T035","membre":"awa","date":"2026-11-16","mission":"INTERNE","min":60,"src":"HABITUDE","note":"Point d’équipe","habitude":"H-AWA-1"},{"id":"T036","membre":"awa","date":"2026-11-17","mission":"M-KOSSI","min":60,"src":"HABITUDE","note":"Revue du dossier","habitude":"H-AWA-2"},{"id":"T037","membre":"awa","date":"2026-11-18","mission":"M-GOLFE","min":150,"src":"SAISIE","note":"Lettre à la banque"},{"id":"T038","membre":"awa","date":"2026-11-19","mission":"M-GOLFE","min":90,"src":"HABITUDE","note":"Suivi fiscal","habitude":"H-AWA-4"},{"id":"T039","membre":"awa","date":"2026-11-20","mission":"M-KOSSI","min":60,"src":"CHRONO","note":""},{"id":"T040","membre":"emmanuel","date":"2026-11-17","mission":"M-KOSSI","min":120,"src":"HABITUDE","note":"Contrôle des écritures","habitude":"H-EMM-2"},{"id":"T041","membre":"emmanuel","date":"2026-11-19","mission":"M-GOLFE","min":150,"src":"SAISIE","note":"Déclaration du trimestre"},{"id":"T042","membre":"emmanuel","date":"2026-11-20","mission":"INTERNE","min":60,"src":"HABITUDE","note":"Point d’équipe","habitude":"H-EMM-5"},{"id":"T043","membre":"kofi","date":"2026-11-23","mission":"M-KOSSI","min":120,"src":"HABITUDE","note":"Saisie des pièces de la semaine","habitude":"H-KOFI-1"},{"id":"T044","membre":"kofi","date":"2026-11-24","mission":"M-KOSSI","min":210,"src":"CHRONO","note":""},{"id":"T045","membre":"kofi","date":"2026-11-25","mission":"M-KOSSI","min":90,"src":"HABITUDE","note":"Rapprochement de la banque","habitude":"H-KOFI-3"},{"id":"T046","membre":"kofi","date":"2026-11-25","mission":"M-GOLFE","min":60,"src":"SAISIE","note":"Pièces du trimestre"},{"id":"T047","membre":"kofi","date":"2026-11-26","mission":"M-KOSSI","min":165,"src":"CHRONO","note":""},{"id":"T048","membre":"kofi","date":"2026-11-27","mission":"INTERNE","min":60,"src":"HABITUDE","note":"Point d’équipe","habitude":"H-KOFI-5"},{"id":"T049","membre":"awa","date":"2026-11-23","mission":"INTERNE","min":60,"src":"HABITUDE","note":"Point d’équipe","habitude":"H-AWA-1"},{"id":"T050","membre":"awa","date":"2026-11-24","mission":"M-KOSSI","min":60,"src":"HABITUDE","note":"Revue du dossier","habitude":"H-AWA-2"},{"id":"T051","membre":"awa","date":"2026-11-25","mission":"M-GOLFE","min":120,"src":"SAISIE","note":"Lettre à la banque"},{"id":"T052","membre":"emmanuel","date":"2026-11-24","mission":"M-KOSSI","min":120,"src":"HABITUDE","note":"Contrôle des écritures","habitude":"H-EMM-2"},{"id":"T053","membre":"emmanuel","date":"2026-11-26","mission":"M-GOLFE","min":165,"src":"SAISIE","note":"Déclaration du trimestre"},{"id":"T054","membre":"emmanuel","date":"2026-11-27","mission":"INTERNE","min":60,"src":"HABITUDE","note":"Point d’équipe","habitude":"H-EMM-5"},{"id":"T055","membre":"kofi","date":"2026-11-30","mission":"M-KOSSI","min":120,"src":"HABITUDE","note":"Saisie des pièces de la semaine","habitude":"H-KOFI-1"},{"id":"T056","membre":"awa","date":"2026-11-30","mission":"INTERNE","min":60,"src":"HABITUDE","note":"Point d’équipe","habitude":"H-AWA-1"}],"semaines":[{"membre":"awa","sem":"2026-11-02","statut":"VERROUILLEE","soumisLe":"2026-11-06","validePar":"emmanuel","valideLe":"2026-11-10"},{"membre":"kofi","sem":"2026-11-02","statut":"VERROUILLEE","soumisLe":"2026-11-06","validePar":"awa","valideLe":"2026-11-10"},{"membre":"emmanuel","sem":"2026-11-02","statut":"VERROUILLEE","soumisLe":"2026-11-06","validePar":"awa","valideLe":"2026-11-10"},{"membre":"awa","sem":"2026-11-09","statut":"VERROUILLEE","soumisLe":"2026-11-13","validePar":"emmanuel","valideLe":"2026-11-17"},{"membre":"kofi","sem":"2026-11-09","statut":"VERROUILLEE","soumisLe":"2026-11-13","validePar":"awa","valideLe":"2026-11-17"},{"membre":"emmanuel","sem":"2026-11-09","statut":"VERROUILLEE","soumisLe":"2026-11-13","validePar":"awa","valideLe":"2026-11-17"},{"membre":"awa","sem":"2026-11-16","statut":"VERROUILLEE","soumisLe":"2026-11-20","validePar":"emmanuel","valideLe":"2026-11-24"},{"membre":"kofi","sem":"2026-11-16","statut":"VERROUILLEE","soumisLe":"2026-11-20","validePar":"awa","valideLe":"2026-11-24"},{"membre":"emmanuel","sem":"2026-11-16","statut":"VERROUILLEE","soumisLe":"2026-11-20","validePar":"awa","valideLe":"2026-11-24"},{"membre":"kofi","sem":"2026-11-23","statut":"SOUMISE","soumisLe":"2026-11-27","validePar":null,"valideLe":null},{"membre":"emmanuel","sem":"2026-11-23","statut":"SOUMISE","soumisLe":"2026-11-28","validePar":null,"valideLe":null}]}</script>
+              <div class="dc-note" data-note><b>FE-173 · le temps passé.</b> Écrans pour <code>prospera-cabinet-service</code> (lot 8 de D, <b>non commencé</b> : aucune route de temps sur <code>origin/dev</code>, relevé du 30/11). <b>Où.</b> Une page « Temps » dans le menu Clients (le temps est celui d’un collaborateur, pas d’un dossier : elle ne dépend pas du dossier actif), juste après « Facturation des clients » ; et un rappel dans l’onglet « Mission et factures » de la fiche dossier (le budget d’heures est celui de la mission, le chrono se lance là où l’on travaille). <b>Un geste.</b> « Démarrer le chrono » (le dossier ouvert est déjà choisi), puis « Valider ma semaine » ; la semaine est pré-remplie par ce que le chrono a compté et par les habitudes (« Tout reprendre », jamais deux fois la même habitude dans une semaine). L’associé valide toute l’équipe en un clic.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Saisie et chrono</b> : <code>GET /temps?membre&amp;semaine</code>, <code>POST /temps</code> <code>{ missionId | interne, date, minutes, source: CHRONO|SAISIE|HABITUDE, note? }</code>, <code>PATCH|DELETE /temps/{id}</code> (refusés si la semaine n’est plus ouverte) ; <code>POST /temps/chrono</code> (un seul chrono par membre) et <code>POST /temps/chrono/arret</code> : la durée est l’écart des horloges <b>du serveur</b>, jamais celle du navigateur.</li>
+  <li><b>Habitudes</b> : <code>GET /temps/habitudes</code>, <code>POST /temps/habitudes/reprise</code> <code>{ semaine }</code>, idempotent par clé (habitude + semaine).</li>
+  <li><b>Semaines</b> : états <code>OUVERTE</code> → <code>SOUMISE</code> (envoi par le collaborateur, réouverture possible) → <code>VERROUILLEE</code> (validation par l’associé, définitive) ; <code>POST /temps/semaines/{s}/envoi</code>, <code>/reouverture</code>, <code>POST /temps/semaines/validation</code> <code>{ lot: [{ membre, semaine }] }</code> (un seul appel pour toute l’équipe). Un associé qui valide sa propre semaine la verrouille directement.</li>
+  <li><b>Budget d’heures</b> : <code>PUT /missions/{id}/budget-heures</code> <code>{ minutes }</code> ; <code>GET /missions/{id}/temps</code> rend <code>{ budgetMinutes, consommeMinutes, nonValideMinutes, parMembre[] }</code>. Le consommé compte <b>tout le temps noté</b>, validé ou non (l’alerte ne doit pas attendre la validation) ; l’écran dit la part « pas encore validée ».</li>
+  <li><b>Droits</b> (catalogue de permissions, à servir par D) : <code>temps:saisir</code> (collaborateur et associé, son propre temps), <code>temps:valider</code> et <code>temps:budget:gerer</code> (associé), <code>temps:equipe:consulter</code> (associé). Module non ouvert : une phrase et « Demander l’ouverture ». Sans le droit : on lit, on ne saisit pas.</li>
+  <li><b>Faits à publier</b> : <code>temps.semaine.validee</code> (FE-174 en tire les lignes de la facture au temps passé), <code>temps.budget.depasse</code> (cloche de l’associé).</li>
+  <li><b>Phrases à la place des refus</b> : semaine verrouillée (<code>SEMAINE_VERROUILLEE</code>) → « validée par … : elle ne se modifie plus », la correction se note dans la semaine en cours ; mission non signée (<code>MISSION_NON_SIGNEE</code>) ; journée de plus de 24 h (<code>JOURNEE_TROP_LONGUE</code>) ; temps à venir (<code>TEMPS_A_VENIR</code>) ; second chrono (<code>CHRONO_DEJA_EN_MARCHE</code>). Aucun code à l’écran.</li>
+  </ul></div>
+              <div class="dc-note dc-gap" data-note><b>FE-173 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Le budget d’heures n’existe pas dans la mission de FE-144</b> (<b>C</b>, <code>prospera-cabinet-service</code>, avec <b>D</b>) : la mission porte des lignes de catalogue (forfait, abonnement, volume), pas d’heures. La maquette range le budget à côté, par identifiant de mission (<code>#tpsData</code>), sans toucher aux données ni aux contrôles de FE-144. Cible : un champ <code>budgetMinutes</code> sur la mission (modifiable par l’associé, tracé).</li>
+  <li><b>2 · Les membres et leur rôle</b> (<b>B</b>, <code>auth-service</code>) : « associé » = rôle administrateur du cabinet (FE-166) ; le temps lit l’identité du membre connecté, jamais un nom saisi. Un membre suspendu garde ses heures passées et n’apparaît plus dans l’équipe.</li>
+  <li><b>3 · Temps repris d’avant le 2 novembre</b> (<b>D</b>, <b>A</b>) : la maquette garde un total par mission et par membre pour l’avant ; le serveur gardera le détail, ou une reprise en bloc (<b>reprise de données</b>, EPIC-161).</li>
+  <li><b>4 · Horloge du chrono</b> (<b>D</b>) : le chrono mesuré par le serveur survit à la fermeture de l’onglet ; ici une seconde compte une minute, pour la démonstration. Un chrono oublié la veille : à arrêter avec une durée plafonnée à confirmer.</li>
+  <li><b>5 · Le temps ne s’ouvre qu’à la signature de la mission</b> (<b>D</b>, règle de la maquette, question 1) ; le temps « vie du cabinet » (réunion, formation) n’a ni mission ni budget.</li>
+  <li><b>6 · Bientôt, rien de promis</b> : la facture au temps passé et la rentabilité (FE-174, STORY-1182 et 1183) ; la valorisation au taux horaire du collaborateur ; l’envoi automatique d’un rappel le vendredi ; l’export du temps.</li>
+  </ul></div>
+              <div class="dc-note" data-note><b>FE-173 · chiffres et contrôle.</b> Aucun total n’est écrit à la main : <code>prototypes/exemples/generer-temps-fe173.py</code> lit les missions de FE-144 et les membres de FE-166, fabrique les saisies des semaines du 2 au 30 novembre et s’arrête si le temps d’un membre ne se retrouve pas à l’identique par jour, par mission et par semaine, si une semaine verrouillée ne l’a pas été par un associé, si une mission non signée porte du temps ou si les deux alertes de la démonstration ne tiennent plus (Pharmacie du Golfe dépasse son budget, Ets Kossi est à plus de 80 %). <code>window.__lot8e173.verifier()</code> relit tout : heures par jour = par mission = total (état <b>et</b> écran) ; consommé recalculé, restant et dépassement ; consommé jamais plus grand que tout le temps noté ; aucune ligne d’une semaine verrouillée n’a bougé ; une habitude jamais prise deux fois ; pas de « undefined » ni de code de refus à l’écran ; missions et clients ceux de FE-144. Il rend <code>[]</code>.</div>
+              <div class="dc-note" data-note><b>Pour la démonstration (FE-173).</b> Aujourd’hui, c’est le lundi 30/11/2026. Kofi (collaborateur) a déjà ses 2 h d’habitude du lundi (« Nous sommes vendredi 04/12 » prépare le reste de sa semaine et permet de la valider) ; Awa (associée) voit deux semaines de l’équipe à valider (Kofi et Emmanuel, semaine du 23/11) et sa propre semaine du 23/11 à compléter (« Tout reprendre », puis « Valider ma semaine ») ; Pharmacie du Golfe a dépassé son budget, Ets Kossi est à 81 %. Rôle : sélecteur du bandeau, ou boutons ci-dessous.
+                <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-173).</b>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="neuf">Remettre à neuf</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="vendredi">Nous sommes vendredi 04/12</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="chrono">Chrono déjà en marche (1 h 10, Ets Kossi)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="budget">Budget d’Ets Kossi réduit à 100 h (dépassé)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="verrou">Voir une semaine verrouillée (16/11)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="ferme">Module non ouvert</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="ouvert">Module ouvert</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="sansdroit">Sans le droit de saisir (bascule)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="kofi">Je suis Kofi (collaborateur)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="awa">Je suis Awa (associée)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="emmanuel">Je suis Emmanuel (associé)</button></div></div>
+            </section>
+
 
             <!-- ===== FE-015 · Mon profil (collaborateur ET administrateur) =====
                  Un collaborateur n'a PAS accès au profil du cabinet : il dispose de
@@ -8551,6 +8677,7 @@
               <!-- ═════ LOT 8 · FE-144 · MISSION ET FACTURES (fiche dossier) ═════
                    Un geste : l’étape suivante est proposée en haut. Tout est pré-rempli ; le collaborateur prépare, l’associé envoie, émet et signe. -->
               <div class="plan-wrap" data-dc-tabpanel="mission" hidden>
+                <div data-tps-root data-tps-rappel></div>
                 <div data-mis-root data-mis-dos></div>
                 <script type="application/json" id="misData">{"auj":"2026-11-29","delai":30,"tvaDefaut":18,"cabinet":{"nom":"Cabinet Diallo & Associés","adresse":"12 rue des Experts, Lomé","nif":"1000330219","rccm":"TG-LOM-2016-B-0091","tel":"+228 90 12 34 56"},"modele":{"version":"2026.1","publieLe":"2026-11-20","note":"Modèle de base publié par Money Vibes. Aucun modèle de l'Ordre n'a été trouvé : à faire relire par votre cabinet avant usage."},"reglages":{"abonnement":"BROUILLON","compte":"pispi-1","delai":30,"tva":18},"comptes":[{"id":"pispi-1","libelle":"Compte professionnel du cabinet · PI-SPI (Banque Atlantique Togo, •••• 4821)"},{"id":"feda-1","libelle":"Compte FedaPay du cabinet · Mobile Money"}],"prestations":[{"id":"P01","libelle":"Mise en place de la comptabilité","type":"FORFAIT","periodicite":null,"unite":null,"pu":250000,"tva":18,"etat":"ACTIVE"},{"id":"P02","libelle":"Suivi comptable mensuel","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"pu":85000,"tva":18,"etat":"ACTIVE"},{"id":"P03","libelle":"Suivi fiscal trimestriel","type":"ABONNEMENT","periodicite":"TRIMESTRIELLE","unite":null,"pu":120000,"tva":18,"etat":"ACTIVE"},{"id":"P04","libelle":"États financiers de fin d'exercice","type":"ABONNEMENT","periodicite":"ANNUELLE","unite":null,"pu":300000,"tva":18,"etat":"ACTIVE"},{"id":"P05","libelle":"Dossier de financement bancaire","type":"FORFAIT","periodicite":null,"unite":null,"pu":400000,"tva":18,"etat":"ACTIVE"},{"id":"P06","libelle":"Archivage à la boîte","type":"VOLUME","periodicite":null,"unite":"boîte","pu":2575,"tva":18,"etat":"ACTIVE"},{"id":"P07","libelle":"Bulletin de paie","type":"VOLUME","periodicite":null,"unite":"bulletin","pu":3500,"tva":18,"etat":"ACTIVE"},{"id":"P08","libelle":"Tenue de caisse (ancienne formule)","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"pu":40000,"tva":18,"etat":"RETIREE"}],"clients":[{"id":"kossi","nom":"Ets Kossi Distribution","nif":"1000745307","adresse":"Boulevard du 13 Janvier, Lomé","signataire":{"nom":"Komlan Kossi","fonction":"Gérant","email":"k.kossi@kossi-distribution.example","tel":"+228 90 •• •• 41"},"responsable":"Kofi Santos"},{"id":"golfe","nom":"Pharmacie du Golfe","nif":"1000512880","adresse":"Route de Aného, Baguida","signataire":{"nom":"Dr Yawa Agbeko","fonction":"Pharmacienne titulaire","email":"y.agbeko@pharmacie-golfe.example","tel":"+228 91 •• •• 07"},"responsable":"Fatou Adjovi"},{"id":"mutuelle","nom":"Mutuelle d'Épargne Bè","nif":"1000889014","adresse":"Rue des Artisans, Bè, Lomé","signataire":{"nom":"Ama Lawson","fonction":"Présidente du comité de gestion","email":"a.lawson@mutuelle-be.example","tel":"+228 92 •• •• 56"},"responsable":"Awa Diallo"},{"id":"togble","nom":"Menuiserie Togblé","nif":"1000934771","adresse":"Zone industrielle, Lomé","signataire":{"nom":"Edem Togblé","fonction":"Gérant","email":"e.togble@menuiserie-togble.example","tel":"+228 93 •• •• 18"},"responsable":"Kofi Santos"},{"id":"tokoin","nom":"Boulangerie Tokoin","nif":"1000401993","adresse":"Rue de Tokoin, Lomé","signataire":{"nom":"Sena Aklassou","fonction":"Gérante","email":"s.aklassou@boulangerie-tokoin.example","tel":"+228 98 •• •• 63"},"responsable":"Fatou Adjovi"}],"missions":[{"id":"M-KOSSI","client":"kossi","responsable":"Kofi Santos","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","type":"FORFAIT","periodicite":null,"unite":null,"qte":1,"pu":250000,"tva":18},{"prest":"P02","lib":"Suivi comptable mensuel","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"qte":1,"pu":85000,"tva":18},{"prest":"P06","lib":"Archivage à la boîte","type":"VOLUME","periodicite":null,"unite":"boîte","qte":37,"pu":2575,"tva":18}],"effet":"2026-03-01","duree":12,"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l'exercice.","prepareePar":"Kofi Santos","courante":{"n":1,"etat":"SIGNEE","envoyeLe":"2026-02-02","signataire":{"nom":"Komlan Kossi","fonction":"Gérant","email":"k.kossi@kossi-distribution.example","tel":"+228 90 •• •• 41"},"lien":{"etat":"UTILISE","code":"482619","essais":0},"signeLe":"2026-02-09T10:14","mode":"LIEN","canalCode":"SMS","empreinte":"f93be1a786c8d650","fichier":null},"historique":[]},{"id":"M-GOLFE","client":"golfe","responsable":"Fatou Adjovi","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","type":"FORFAIT","periodicite":null,"unite":null,"qte":1,"pu":200000,"tva":18},{"prest":"P03","lib":"Suivi fiscal trimestriel","type":"ABONNEMENT","periodicite":"TRIMESTRIELLE","unite":null,"qte":1,"pu":120000,"tva":18},{"prest":"P05","lib":"Dossier de financement bancaire","type":"FORFAIT","periodicite":null,"unite":null,"qte":1,"pu":400000,"tva":18}],"effet":"2026-04-01","duree":12,"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l'exercice.","prepareePar":"Fatou Adjovi","courante":{"n":1,"etat":"SIGNEE","envoyeLe":null,"signataire":{"nom":"Dr Yawa Agbeko","fonction":"Pharmacienne titulaire","email":"y.agbeko@pharmacie-golfe.example","tel":"+228 91 •• •• 07"},"lien":null,"signeLe":"2026-03-12T16:05","mode":"SCAN","canalCode":null,"empreinte":"29dc2d1e5d43f045","fichier":{"nom":"lettre-mission-golfe-signee.pdf","taille":"412 Ko"}},"historique":[]},{"id":"M-MUTUELLE","client":"mutuelle","responsable":"Awa Diallo","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"qte":1,"pu":85000,"tva":18},{"prest":"P04","lib":"États financiers de fin d'exercice","type":"ABONNEMENT","periodicite":"ANNUELLE","unite":null,"qte":1,"pu":300000,"tva":18}],"effet":"2027-01-01","duree":12,"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l'exercice.","prepareePar":"Awa Diallo","courante":{"n":1,"etat":"ENVOYEE","envoyeLe":"2026-11-24","signataire":{"nom":"Ama Lawson","fonction":"Présidente du comité de gestion","email":"a.lawson@mutuelle-be.example","tel":"+228 92 •• •• 56"},"lien":{"etat":"ACTIF","code":"731905","essais":0},"signeLe":null,"mode":null,"canalCode":null,"empreinte":null,"fichier":null},"historique":[]},{"id":"M-TOGBLE","client":"togble","responsable":"Kofi Santos","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","type":"FORFAIT","periodicite":null,"unite":null,"qte":1,"pu":180000,"tva":18},{"prest":"P02","lib":"Suivi comptable mensuel","type":"ABONNEMENT","periodicite":"MENSUELLE","unite":null,"qte":1,"pu":60000,"tva":18}],"effet":"2026-12-01","duree":12,"perimetre":"Tenue de la comptabilité, déclarations fiscales de la période et états financiers de l'exercice.","prepareePar":"Kofi Santos","courante":{"n":1,"etat":"BROUILLON","envoyeLe":null,"signataire":{"nom":"Edem Togblé","fonction":"Gérant","email":"e.togble@menuiserie-togble.example","tel":"+228 93 •• •• 18"},"lien":null,"signeLe":null,"mode":null,"canalCode":null,"empreinte":null,"fichier":null},"historique":[]}],"factures":[{"id":"F-001","client":"kossi","mission":"M-KOSSI","objet":"Forfait de mise en place","numero":"HON-2026-000001","etat":"EMISE","periode":null,"creeLe":"2026-02-09","creePar":"Awa Diallo","emiseLe":"2026-02-09","emisePar":"Awa Diallo","echeance":"2026-03-11","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","qte":1,"pu":250000,"tva":18,"ht":250000,"tvaMt":45000,"ttc":295000}],"ht":250000,"tva":45000,"ttc":295000,"paiements":[{"date":"2026-02-20","montant":295000,"mode":"VIREMENT"}]},{"id":"F-002","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — mars 2026","numero":"HON-2026-000002","etat":"EMISE","periode":"2026-03","creeLe":"2026-03-01","creePar":"Awa Diallo","emiseLe":"2026-03-01","emisePar":"Awa Diallo","echeance":"2026-03-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — mars 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-03-10","montant":100300,"mode":"VIREMENT"}]},{"id":"F-003","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — avril 2026","numero":"HON-2026-000004","etat":"EMISE","periode":"2026-04","creeLe":"2026-04-01","creePar":"Awa Diallo","emiseLe":"2026-04-01","emisePar":"Awa Diallo","echeance":"2026-05-01","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — avril 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-04-10","montant":100300,"mode":"MOBILE_MONEY"}]},{"id":"F-004","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — mai 2026","numero":"HON-2026-000006","etat":"EMISE","periode":"2026-05","creeLe":"2026-05-01","creePar":"Awa Diallo","emiseLe":"2026-05-01","emisePar":"Awa Diallo","echeance":"2026-05-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — mai 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-05-10","montant":100300,"mode":"VIREMENT"}]},{"id":"F-005","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — juin 2026","numero":"HON-2026-000007","etat":"EMISE","periode":"2026-06","creeLe":"2026-06-01","creePar":"Awa Diallo","emiseLe":"2026-06-01","emisePar":"Awa Diallo","echeance":"2026-07-01","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — juin 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-06-10","montant":100300,"mode":"MOBILE_MONEY"}]},{"id":"F-006","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — juillet 2026","numero":"HON-2026-000008","etat":"EMISE","periode":"2026-07","creeLe":"2026-07-01","creePar":"Awa Diallo","emiseLe":"2026-07-01","emisePar":"Awa Diallo","echeance":"2026-07-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — juillet 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-07-10","montant":100300,"mode":"VIREMENT"}]},{"id":"F-007","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — août 2026","numero":"HON-2026-000010","etat":"EMISE","periode":"2026-08","creeLe":"2026-08-01","creePar":"Awa Diallo","emiseLe":"2026-08-01","emisePar":"Awa Diallo","echeance":"2026-08-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — août 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-08-10","montant":100300,"mode":"MOBILE_MONEY"}]},{"id":"F-008","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — septembre 2026","numero":"HON-2026-000011","etat":"EMISE","periode":"2026-09","creeLe":"2026-09-01","creePar":"Awa Diallo","emiseLe":"2026-09-01","emisePar":"Awa Diallo","echeance":"2026-10-01","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — septembre 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[]},{"id":"F-009","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — octobre 2026","numero":"HON-2026-000012","etat":"EMISE","periode":"2026-10","creeLe":"2026-10-01","creePar":"Awa Diallo","emiseLe":"2026-10-01","emisePar":"Awa Diallo","echeance":"2026-10-31","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — octobre 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[{"date":"2026-10-20","montant":50000,"mode":"ESPECES"}]},{"id":"F-010","client":"kossi","mission":"M-KOSSI","objet":"Suivi comptable mensuel — novembre 2026","numero":"HON-2026-000014","etat":"EMISE","periode":"2026-11","creeLe":"2026-11-01","creePar":"Awa Diallo","emiseLe":"2026-11-01","emisePar":"Awa Diallo","echeance":"2026-12-01","lignes":[{"prest":"P02","lib":"Suivi comptable mensuel — novembre 2026","qte":1,"pu":85000,"tva":18,"ht":85000,"tvaMt":15300,"ttc":100300}],"ht":85000,"tva":15300,"ttc":100300,"paiements":[]},{"id":"F-011","client":"golfe","mission":"M-GOLFE","objet":"Forfait de mise en place","numero":"HON-2026-000003","etat":"EMISE","periode":null,"creeLe":"2026-03-12","creePar":"Awa Diallo","emiseLe":"2026-03-12","emisePar":"Awa Diallo","echeance":"2026-04-11","lignes":[{"prest":"P01","lib":"Mise en place de la comptabilité","qte":1,"pu":200000,"tva":18,"ht":200000,"tvaMt":36000,"ttc":236000}],"ht":200000,"tva":36000,"ttc":236000,"paiements":[{"date":"2026-03-25","montant":236000,"mode":"VIREMENT"}]},{"id":"F-012","client":"golfe","mission":"M-GOLFE","objet":"Suivi fiscal trimestriel — 2e trimestre 2026","numero":"HON-2026-000005","etat":"EMISE","periode":"2026-04","creeLe":"2026-04-01","creePar":"Awa Diallo","emiseLe":"2026-04-01","emisePar":"Awa Diallo","echeance":"2026-05-01","lignes":[{"prest":"P03","lib":"Suivi fiscal trimestriel — 2e trimestre 2026","qte":1,"pu":120000,"tva":18,"ht":120000,"tvaMt":21600,"ttc":141600}],"ht":120000,"tva":21600,"ttc":141600,"paiements":[{"date":"2026-04-13","montant":141600,"mode":"VIREMENT"}]},{"id":"F-013","client":"golfe","mission":"M-GOLFE","objet":"Suivi fiscal trimestriel — 3e trimestre 2026","numero":"HON-2026-000009","etat":"EMISE","periode":"2026-07","creeLe":"2026-07-01","creePar":"Awa Diallo","emiseLe":"2026-07-01","emisePar":"Awa Diallo","echeance":"2026-07-31","lignes":[{"prest":"P03","lib":"Suivi fiscal trimestriel — 3e trimestre 2026","qte":1,"pu":120000,"tva":18,"ht":120000,"tvaMt":21600,"ttc":141600}],"ht":120000,"tva":21600,"ttc":141600,"paiements":[{"date":"2026-07-13","montant":141600,"mode":"VIREMENT"}]},{"id":"F-014","client":"golfe","mission":"M-GOLFE","objet":"Suivi fiscal trimestriel — 4e trimestre 2026","numero":"HON-2026-000013","etat":"EMISE","periode":"2026-10","creeLe":"2026-10-01","creePar":"Awa Diallo","emiseLe":"2026-10-01","emisePar":"Awa Diallo","echeance":"2026-10-31","lignes":[{"prest":"P03","lib":"Suivi fiscal trimestriel — 4e trimestre 2026","qte":1,"pu":120000,"tva":18,"ht":120000,"tvaMt":21600,"ttc":141600}],"ht":120000,"tva":21600,"ttc":141600,"paiements":[]},{"id":"F-015","client":"kossi","mission":"M-KOSSI","objet":"Archivage de 37 boîtes","numero":null,"etat":"BROUILLON","periode":null,"creeLe":"2026-11-28","creePar":"Kofi Santos","emiseLe":null,"emisePar":null,"echeance":null,"lignes":[{"prest":"P06","lib":"Archivage à la boîte","qte":37,"pu":2575,"tva":18,"ht":95275,"tvaMt":17150,"ttc":112425}],"ht":95275,"tva":17150,"ttc":112425,"paiements":[]},{"id":"F-016","client":"golfe","mission":"M-GOLFE","objet":"Dossier de financement bancaire","numero":null,"etat":"BROUILLON","periode":null,"creeLe":"2026-11-27","creePar":"Fatou Adjovi","emiseLe":null,"emisePar":null,"echeance":null,"lignes":[{"prest":"P05","lib":"Dossier de financement bancaire","qte":1,"pu":400000,"tva":18,"ht":400000,"tvaMt":72000,"ttc":472000}],"ht":400000,"tva":72000,"ttc":472000,"paiements":[]}],"avoirs":[{"id":"A-001","numero":"AVO-2026-000001","facture":"F-013","date":"2026-11-10","par":"Awa Diallo","motif":"Remise accordée sur le 3e trimestre","lignes":[{"prest":null,"lib":"Remise sur le suivi fiscal du 3e trimestre 2026","qte":1,"pu":50000,"tva":18,"ht":50000,"tvaMt":9000,"ttc":59000}],"ht":50000,"tva":9000,"ttc":59000}],"totaux":{"kossi":{"facture":1197700,"avoirs":0,"encaisse":946800,"resteDu":250900,"retard":150600,"credit":0},"golfe":{"facture":660800,"avoirs":59000,"encaisse":519200,"resteDu":141600,"retard":141600,"credit":59000},"mutuelle":{"facture":0,"avoirs":0,"encaisse":0,"resteDu":0,"retard":0,"credit":0},"togble":{"facture":0,"avoirs":0,"encaisse":0,"resteDu":0,"retard":0,"credit":0},"tokoin":{"facture":0,"avoirs":0,"encaisse":0,"resteDu":0,"retard":0,"credit":0},"cabinet":{"facture":1858500,"avoirs":59000,"encaisse":1466000,"resteDu":392500,"retard":292200,"credit":59000}}}</script>
                 <div class="dc-note" data-note><b>FE-144 · missions et factures d’honoraires.</b> Écrans pour <code>prospera-cabinet-service</code> (dépôt neuf, lot 8 de C, <b>non commencé</b> : aucune route à lire, tout ce qui suit est <b>« contrat à confirmer »</b>), manifeste <code>missions</code> (M39) ; rien n’est codé. FR-12 à FR-15, STORY-1089 et STORY-1090 (fiches à écrire par C), AP-52 pour le modèle de lettre (console). Routes supposées, sous <code>/api/v1/cabinet</code> :
@@ -22067,7 +22194,7 @@
     /* Pages où l'activation du cabinet (stepper + bandeau KYC) n'a rien à faire :
        ce bloc pilote l'ONBOARDING, pas la consultation d'une fiche. Le répéter
        au-dessus du profil parasitait l'écran (retour PO, 2026-07-22). */
-    var ACTIVATION_HIDDEN_ON = ["home", "profile", "plan", "memoire", "regles", "catalogue", "honoraires", "me", "dossiers", "activite"];
+    var ACTIVATION_HIDDEN_ON = ["home", "profile", "plan", "memoire", "regles", "catalogue", "honoraires", "temps", "me", "dossiers", "activite"];
 
     var titles = {
       home:    ["Accueil", "Les modules ouverts pour votre cabinet"],
@@ -22078,6 +22205,7 @@
       regles: ["Règles d’affectation", "Profil du cabinet › ce que Prospera range tout seul, et dans quel ordre"],
       catalogue: ["Catalogue", "Profil du cabinet › les prestations que vous facturez et vos réglages de facturation"],
       honoraires: ["Facturation des clients", "Vos honoraires : ce qui est facturé, encaissé, en retard"],
+      temps: ["Temps", "Le temps passé : votre semaine, vos missions, le budget d’heures"],
       me: ["Mon profil", "Vos informations personnelles"],
       users:   ["Utilisateurs", "Gérez les accès de votre cabinet"],
       kyc:     ["Vérification KYC", "Justificatifs légaux du cabinet"],
@@ -43162,5 +43290,571 @@
       window.__lot8d172 = { plan: function (c) { return window.planDossier.ajoutsDe('fe172', c); }, verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); rend(); }, banc: banc, vue: function () { return U; }, brouillard: brouillard, accepter: accepter, retirer: retirer, depuis: depuis, planifier: planifier, lire: function (id) { lire(id); rend(); }, echeancier: function () { return ECH; } };
       remettre(); rend();
     })();
+
+  /* ═══════════════ LOT 8 · FE-173 : le temps passé du cabinet ═══════════════
+     Données : #tpsData, produites et vérifiées par prototypes/exemples/generer-temps-fe173.py. Les missions, leurs clients et leur état sont
+     ceux de FE-144 (lus dans window.__lot8mis.etat() quand il est là) ; le membre connecté est celui de FE-166 (window.membreConnecte()),
+     le dossier ouvert celui de window.dossierOuvert(). Aucune somme n'est écrite à la main : heures par jour, par mission, par semaine,
+     consommé et restant d'un budget sont CALCULÉS ici et window.__lot8e173.verifier() les relit (par jour = par mission = total ; consommé
+     recalculé ; rien ne bouge après un verrou). Aucun code de refus à l'écran : des phrases. Deux endroits : la page « Temps » (menu Clients)
+     et un rappel dans l'onglet « Mission et factures » de la fiche dossier. */
+  (function () {
+    var elD = document.getElementById('tpsData');
+    if (!elD) return;
+    var D0 = JSON.parse(elD.textContent), S, U, root = document.querySelector('[data-tps-root][data-tps-page]'), rap = document.querySelector('[data-tps-rappel]');
+    var JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+    var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    var MC = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+    var DURS = [15, 30, 45, 60, 75, 90, 105, 120, 150, 180, 210, 240, 270, 300, 360, 420, 480, 540, 600];
+    var SRC = { CHRONO: 'Chrono', SAISIE: 'Saisi', HABITUDE: 'Habitude' };
+    var MAX = D0.journeeMax;
+    function cp(o) { return JSON.parse(JSON.stringify(o)); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function pad(n) { return ('0' + n).slice(-2); }
+    function jjmmaa(iso) { if (!iso) return ''; var p = String(iso).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+    function ms(iso) { var p = iso.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+    function plus(iso, n) { return new Date(ms(iso) + n * 86400000).toISOString().slice(0, 10); }
+    function jsem(iso) { return (new Date(ms(iso)).getUTCDay() + 6) % 7; }
+    function lundi(iso) { return plus(iso, -jsem(iso)); }
+    function jolie(iso) { var p = iso.split('-'); return +p[2] + ' ' + MC[+p[1] - 1]; }
+    function jourLong(iso) { var p = iso.split('-'); return JOURS[jsem(iso)] + ' ' + (+p[2]) + ' ' + MOIS[+p[1] - 1]; }
+    function hm(min) {
+      min = Math.round(min); var neg = min < 0; if (neg) min = -min;
+      var h = Math.floor(min / 60), m = min % 60, s;
+      if (!h) s = m + ' min'; else if (!m) s = h + ' h'; else s = h + ' h ' + pad(m);
+      return (neg ? '−' : '') + s;
+    }
+    function hmCourt(min) { var h = Math.floor(min / 60), m = min % 60; return h + ':' + pad(m); }
+    function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+    function somme(a, f) { var s = 0; a.forEach(function (x) { s += f(x); }); return s; }
+    function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+    var IC = { ok: ico('<path d="M20 6 9 17l-5-5"/>'), info: ico('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>', 15), lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 14), play: ico('<polygon points="6 3 20 12 6 21 6 3"/>', 16) };
+
+    /* ── qui, quoi ── */
+    function moi() { return window.membreConnecte ? window.membreConnecte() : { id: 'kofi', name: 'Kofi Santos', role: 'user' }; }
+    function admin() { return moi().role === 'admin'; }
+    function membre(id) { var r = null; D0.membres.forEach(function (m) { if (m.id === id) r = m; }); return r; }
+    function nomDe(id) { var m = membre(id); return m ? m.nom : id; }
+    function equipe() { return D0.membres.filter(function (m) { return m.statut === 'active'; }); }
+    function mission(id) { var r = null; D0.missions.forEach(function (m) { if (m.id === id) r = m; }); return r; }
+    function signee(id) { if (id === 'INTERNE') return true; var m = mission(id); return !!m && (m.etat === 'SIGNEE' || m.etat === 'TERMINEE'); }
+    function libMis(id) { if (id === 'INTERNE') return D0.interne.libelle; var m = mission(id); return m ? m.clientNom : id; }
+    function misDuDossier() { var d = window.dossierOuvert ? window.dossierOuvert() : null, r = null; if (d) D0.missions.forEach(function (m) { if (m.clientNom === d.nom) r = m; }); return r; }
+    function budgetDe(id) { return S.budgets[id] || 0; }
+
+    /* ── le temps : tout se calcule depuis les saisies ── */
+    function sems() { var out = [], d = D0.debut, fin = lundi(S.auj); while (d <= fin) { out.push(d); d = plus(d, 7); } return out; }
+    function lignes(mem, sem) { return S.entrees.filter(function (e) { return e.membre === mem && lundi(e.date) === sem; }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.id < b.id ? -1 : 1); }); }
+    function totalSem(mem, sem) { return somme(lignes(mem, sem), function (e) { return e.min; }); }
+    function totalJour(mem, jour) { return somme(S.entrees, function (e) { return e.membre === mem && e.date === jour ? e.min : 0; }); }
+    function st(mem, sem) { var r = null; S.semaines.forEach(function (s) { if (s.membre === mem && s.sem === sem) r = s; }); return r || { membre: mem, sem: sem, statut: 'OUVERTE', soumisLe: null, validePar: null, valideLe: null }; }
+    function poser(mem, sem, o) {
+      var k = null; S.semaines.forEach(function (s, i) { if (s.membre === mem && s.sem === sem) k = i; });
+      var n = { membre: mem, sem: sem, statut: o.statut, soumisLe: o.soumisLe || null, validePar: o.validePar || null, valideLe: o.valideLe || null };
+      if (k == null) S.semaines.push(n); else S.semaines[k] = n;
+    }
+    function gele(mem, sem) { lignes(mem, sem).forEach(function (e) { S.gel[e.id] = JSON.stringify(e); }); }
+    function conso(mi) { return somme(D0.anterieur, function (a) { return a.mission === mi ? a.min : 0; }) + somme(S.entrees, function (e) { return e.mission === mi ? e.min : 0; }); }
+    function consoMembre(mi, mem) { return somme(D0.anterieur, function (a) { return a.mission === mi && a.membre === mem ? a.min : 0; }) + somme(S.entrees, function (e) { return e.mission === mi && e.membre === mem ? e.min : 0; }); }
+    function nonValide(mi) { return somme(S.entrees, function (e) { return e.mission === mi && st(e.membre, lundi(e.date)).statut !== 'VERROUILLEE' ? e.min : 0; }); }
+    function reste(mi) { return Math.max(0, budgetDe(mi) - conso(mi)); }
+    function depasse(mi) { return Math.max(0, conso(mi) - budgetDe(mi)); }
+    function pct(mi) { var b = budgetDe(mi); return b ? Math.round(conso(mi) * 100 / b) : 0; }
+    function enAttente() {
+      var out = [];
+      S.semaines.forEach(function (s) { if (s.statut === 'SOUMISE' && s.membre !== moi().id) out.push(s); });
+      return out.sort(function (a, b) { return a.sem < b.sem ? -1 : a.sem > b.sem ? 1 : (a.membre < b.membre ? -1 : 1); });
+    }
+    function prises(mem, sem) { var o = {}; lignes(mem, sem).forEach(function (e) { if (e.habitude) o[e.habitude] = 1; }); return o; }
+    function habitudesA(mem, sem) {
+      var p = prises(mem, sem), out = [];
+      D0.habitudes.forEach(function (h) { var j = plus(sem, h.jour - 1); if (h.membre === mem && j <= S.auj && !p[h.id]) out.push({ h: h, date: j }); });
+      return out;
+    }
+    function modifiable(mem, sem) { return S.ouvert && !U.sansDroit && mem === moi().id && st(mem, sem).statut === 'OUVERTE'; }
+    function phraseVerrou(s) { return 'Cette semaine est validée par ' + nomDe(s.validePar) + ' le ' + jjmmaa(s.valideLe) + ' : elle ne se modifie plus. Une erreur ? Notez-la dans la semaine en cours, avec son motif.'; }
+    function refusSemaine(mem, sem) {
+      var s = st(mem, sem);
+      if (!S.ouvert) return 'Le temps passé n’est pas encore ouvert pour votre cabinet.';
+      if (U.sansDroit) return 'Vous pouvez consulter le temps, pas le saisir : demandez ce droit à l’associé.';
+      if (mem !== moi().id) return 'On ne note que son propre temps.';
+      if (s.statut === 'VERROUILLEE') return phraseVerrou(s);
+      if (s.statut === 'SOUMISE') return 'Votre semaine est déjà envoyée à l’associé : rouvrez-la pour la modifier.';
+      return '';
+    }
+    function peutValider(mem, sem) {
+      var s = st(mem, sem), tot = totalSem(mem, sem);
+      if (!S.ouvert || U.sansDroit) return { ok: false, why: 'Vous pouvez consulter le temps, pas le valider : demandez ce droit à l’associé.' };
+      if (s.statut === 'VERROUILLEE') return { ok: false, why: '' };
+      if (s.statut === 'SOUMISE') return { ok: false, why: '' };
+      if (!tot) return { ok: false, why: 'Rien à valider : aucune heure notée cette semaine.' };
+      if (plus(sem, 4) > S.auj) return { ok: false, why: 'Vous pourrez valider votre semaine vendredi.' };
+      return { ok: true, why: '' };
+    }
+
+    /* ── l'horloge de la démonstration : une seconde compte une minute ── */
+    function maintenant() { return Math.min(23 * 60 + 59, 10 * 60 + 30 + S.avance + Math.floor((Date.now() - S.t0) / 1000)); }
+    function hhmm(m) { return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+    function chrono() { return S.chronos[moi().id] || null; }
+
+    /* ── les gestes (chacun rend {ok, msg}) ── */
+    function ajouter(mem, date, mi, min, src, note, habitude) {
+      var sem = lundi(date), r = refusSemaine(mem, sem);
+      if (r) return { ok: false, msg: r };
+      if (!signee(mi)) return { ok: false, msg: 'Cette mission n’est pas encore signée : le temps s’ouvre à sa signature.' };
+      if (date > S.auj) return { ok: false, msg: 'On ne note pas du temps à venir.' };
+      if (!(min > 0)) return { ok: false, msg: 'Choisissez une durée.' };
+      if (totalJour(mem, date) + min > MAX) return { ok: false, msg: 'Une journée ne dépasse pas 24 h : ce jour-là, il reste ' + hm(MAX - totalJour(mem, date)) + '.' };
+      S.seq++;
+      var e = { id: 'T' + ('00' + S.seq).slice(-3), membre: mem, date: date, mission: mi, min: Math.round(min), src: src, note: note || '' };
+      if (habitude) e.habitude = habitude;
+      S.entrees.push(e);
+      return { ok: true, msg: hm(min) + ' notées sur ' + libMis(mi) + ', ' + jourLong(date) + '.', e: e };
+    }
+    function retirer(id) {
+      var e = null; S.entrees.forEach(function (x) { if (x.id === id) e = x; }); if (!e) return { ok: false, msg: 'Cette ligne n’existe plus.' };
+      var r = refusSemaine(e.membre, lundi(e.date)); if (r) { S.tentatives++; return { ok: false, msg: r }; }
+      S.entrees = S.entrees.filter(function (x) { return x.id !== id; });
+      return { ok: true, msg: 'Ligne retirée.' };
+    }
+    function changerDuree(id, min) {
+      var e = null; S.entrees.forEach(function (x) { if (x.id === id) e = x; }); if (!e) return { ok: false, msg: 'Cette ligne n’existe plus.' };
+      var r = refusSemaine(e.membre, lundi(e.date)); if (r) { S.tentatives++; return { ok: false, msg: r }; }
+      if (totalJour(e.membre, e.date) - e.min + min > MAX) return { ok: false, msg: 'Une journée ne dépasse pas 24 h.' };
+      e.min = Math.round(min); if (e.src === 'CHRONO') e.src = 'SAISIE';
+      return { ok: true, msg: 'Durée changée.' };
+    }
+    function demarrer(mi) {
+      var r = refusSemaine(moi().id, lundi(S.auj)); if (r) return { ok: false, msg: r };
+      if (!signee(mi)) return { ok: false, msg: 'Cette mission n’est pas encore signée : le temps s’ouvre à sa signature.' };
+      if (chrono()) return { ok: false, msg: 'Un chrono est déjà en marche : arrêtez-le d’abord.' };
+      S.chronos[moi().id] = { mission: mi, debut: maintenant() };
+      return { ok: true, msg: 'Chrono démarré sur ' + libMis(mi) + '.' };
+    }
+    function arreter() {
+      var c = chrono(); if (!c) return { ok: false, msg: 'Aucun chrono en marche.' };
+      var min = Math.max(1, maintenant() - c.debut), libre = MAX - totalJour(moi().id, S.auj);
+      if (libre <= 0) { return { ok: false, msg: 'Une journée ne dépasse pas 24 h.' }; }
+      min = Math.min(min, libre);
+      var r = ajouter(moi().id, S.auj, c.mission, min, 'CHRONO', '');
+      if (r.ok) delete S.chronos[moi().id];
+      return r;
+    }
+    function reprendre(mem, sem) {
+      var L = habitudesA(mem, sem), n = 0, t = 0, premier = null;
+      L.forEach(function (x) { var r = ajouter(mem, x.date, x.h.mission, x.h.min, 'HABITUDE', x.h.lib, x.h.id); if (r.ok) { n++; t += x.h.min; } else if (!premier) premier = r; });
+      if (!n) return premier || { ok: false, msg: 'Rien à reprendre cette semaine.' };
+      return { ok: true, msg: pl(n, 'ligne reprise', 'lignes reprises') + ' (' + hm(t) + ') : modifiez ce qui a changé, puis validez.' };
+    }
+    function validerMoi(sem) {
+      var v = peutValider(moi().id, sem); if (!v.ok) return { ok: false, msg: v.why || 'Cette semaine ne peut pas être validée.' };
+      var tot = totalSem(moi().id, sem);
+      if (admin()) { poser(moi().id, sem, { statut: 'VERROUILLEE', soumisLe: S.auj, validePar: moi().id, valideLe: S.auj }); gele(moi().id, sem); return { ok: true, msg: 'Votre semaine (' + hm(tot) + ') est validée et verrouillée.' }; }
+      poser(moi().id, sem, { statut: 'SOUMISE', soumisLe: S.auj });
+      return { ok: true, msg: 'Votre semaine (' + hm(tot) + ') est envoyée à l’associé. Vous pouvez la rouvrir tant qu’il ne l’a pas validée.' };
+    }
+    function rouvrir(sem) {
+      var s = st(moi().id, sem);
+      if (s.statut === 'VERROUILLEE') { S.tentatives++; return { ok: false, msg: phraseVerrou(s) }; }
+      if (s.statut !== 'SOUMISE') return { ok: false, msg: 'Cette semaine est déjà ouverte.' };
+      poser(moi().id, sem, { statut: 'OUVERTE' });
+      return { ok: true, msg: 'Votre semaine est rouverte : vous pouvez la modifier.' };
+    }
+    function validerEquipe(seuls) {
+      if (!admin()) return { ok: false, msg: 'Seul un associé valide les semaines de l’équipe.' };
+      if (!S.ouvert || U.sansDroit) return { ok: false, msg: 'Vous pouvez consulter le temps, pas le valider : demandez ce droit à l’associé.' };
+      var L = enAttente().filter(function (s) { return !seuls || (seuls.membre === s.membre && seuls.sem === s.sem); });
+      if (!L.length) return { ok: false, msg: 'Aucune semaine n’attend votre validation.' };
+      var h = 0;
+      L.forEach(function (s) { h += totalSem(s.membre, s.sem); poser(s.membre, s.sem, { statut: 'VERROUILLEE', soumisLe: s.soumisLe, validePar: moi().id, valideLe: S.auj }); gele(s.membre, s.sem); });
+      return { ok: true, msg: pl(L.length, 'semaine validée', 'semaines validées') + ' (' + hm(h) + ') : elles ne se modifient plus.', n: L.length, h: h };
+    }
+    function fixerBudget(mi, min) {
+      if (!admin()) return { ok: false, msg: 'Seul un associé change le budget d’une mission.' };
+      if (!(min > 0) || min > 5000 * 60) return { ok: false, msg: 'Saisissez un budget en heures (par exemple 80).' };
+      S.budgets[mi] = Math.round(min);
+      return { ok: true, msg: 'Budget de ' + libMis(mi) + ' : ' + hm(min) + '.' };
+    }
+
+    /* ── Rendu : la page ── */
+    function defMis() {
+      if (U.form.mission && signee(U.form.mission)) return U.form.mission;
+      var m = misDuDossier(); if (m && signee(m.id)) return m.id;
+      var c = chrono(); if (c) return c.mission;
+      var mine = S.entrees.filter(function (e) { return e.membre === moi().id; }).sort(function (a, b) { return a.id < b.id ? 1 : -1; })[0];
+      return mine ? mine.mission : 'INTERNE';
+    }
+    function optsMis(sel) {
+      var h = ''; D0.missions.forEach(function (m) { if (signee(m.id)) h += '<option value="' + m.id + '"' + (m.id === sel ? ' selected' : '') + '>' + esc(m.clientNom) + '</option>'; });
+      return h + '<option value="INTERNE"' + (sel === 'INTERNE' ? ' selected' : '') + '>' + esc(D0.interne.libelle) + '</option>';
+    }
+    function optsDur(sel) {
+      var l = DURS.slice(); if (l.indexOf(sel) < 0 && sel) { l.push(sel); l.sort(function (a, b) { return a - b; }); }
+      return l.map(function (d) { return '<option value="' + d + '"' + (d === sel ? ' selected' : '') + '>' + hm(d) + '</option>'; }).join('');
+    }
+    function pillStatut(s) {
+      if (s.statut === 'VERROUILLEE') return '<span class="tps-pill ok">' + IC.lock + ' Validée</span>';
+      if (s.statut === 'SOUMISE') return '<span class="tps-pill info">Envoyée à l’associé</span>';
+      return '<span class="tps-pill mute">Ouverte</span>';
+    }
+    function entete() {
+      var m = moi(), h = '<div class="tps-head"><div><h3>Temps passé</h3><p>' + (admin() ? 'Votre temps, celui de l’équipe et ce que consomme chaque mission.' : 'Votre temps, par dossier et par mission.') + ' Vous êtes ' + esc(m.name) + '.</p></div></div>';
+      var np = enAttente().length;
+      h += '<div class="tps-chips" role="group" aria-label="Que voulez-vous voir">'
+        + '<button type="button" class="tps-chip" data-tps-vue="semaine" aria-pressed="' + (U.vue === 'semaine') + '">Ma semaine</button>'
+        + '<button type="button" class="tps-chip" data-tps-vue="budgets" aria-pressed="' + (U.vue === 'budgets') + '">Budgets des missions</button>'
+        + (admin() ? '<button type="button" class="tps-chip" data-tps-vue="equipe" aria-pressed="' + (U.vue === 'equipe') + '">L’équipe' + (np ? ' · ' + np + ' à valider' : '') + '</button>' : '') + '</div>';
+      return h;
+    }
+    function chronoBloc() {
+      var c = chrono(), cur = U.sem === lundi(S.auj);
+      if (!cur) return '';
+      if (c) {
+        return '<div class="tps-hero run" data-tps-chrono="on"><div><b>' + IC.play + ' Chrono en marche · <span class="tps-tic" data-tps-tic>' + hmCourt(maintenant() - c.debut) + '</span></b><span class="sub">' + esc(libMis(c.mission)) + ', commencé à ' + hhmm(c.debut) + '. (Démonstration : une seconde compte une minute.)</span></div>'
+          + '<div class="tps-acts"><button type="button" class="btn btn-primary" data-tps-act="arreter">Arrêter et noter le temps</button></div></div>';
+      }
+      var sel = defMis();
+      return '<div class="tps-hero" data-tps-chrono="off"><div><b>Sur quoi travaillez-vous ?</b><span class="sub">Le dossier ouvert est déjà choisi. Le temps se note tout seul à l’arrêt.</span></div>'
+        + '<div class="tps-acts"><select data-tps-f="mission" aria-label="Dossier ou mission">' + optsMis(sel) + '</select>'
+        + '<button type="button" class="btn btn-primary" data-tps-act="demarrer"' + (modifiable(moi().id, U.sem) ? '' : ' disabled') + '>' + IC.play + ' Démarrer le chrono</button></div></div>';
+    }
+    function vueSemaine() {
+      var me = moi().id, sem = U.sem, s = st(me, sem), L = lignes(me, sem), tot = totalSem(me, sem), h = '';
+      var tous = sems(), i = tous.indexOf(sem);
+      h += '<div class="tps-nav"><button type="button" class="btn btn-ghost btn-sm" data-tps-act="prec"' + (i <= 0 ? ' disabled' : '') + ' aria-label="Semaine précédente">‹</button><b data-tps-sem>Semaine du ' + jolie(sem) + ' au ' + jolie(plus(sem, 6)) + '</b><button type="button" class="btn btn-ghost btn-sm" data-tps-act="suiv"' + (i >= tous.length - 1 ? ' disabled' : '') + ' aria-label="Semaine suivante">›</button>'
+        + (sem !== lundi(S.auj) ? '<button type="button" class="tps-lien" data-tps-act="courante">Revenir à cette semaine</button>' : '<span class="tps-pill info">Cette semaine</span>') + ' ' + pillStatut(s) + '</div>';
+      if (U.sansDroit) h += '<div class="tps-note warn">' + IC.warn + '<span>Vous pouvez consulter votre temps, pas le noter : l’associé doit vous en donner le droit. <button type="button" class="tps-lien" data-tps-act="prevenir">Prévenir l’associé</button></span></div>';
+      if (U.msg) h += '<div class="tps-note ok" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
+      if (U.err) h += '<div class="tps-note bad" role="alert">' + IC.warn + '<span>' + esc(U.err) + '</span></div>';
+      var np = enAttente();
+      if (admin() && np.length) {
+        h += '<div class="tps-hero" data-tps-hero="equipe"><div><b>' + pl(np.length, 'semaine de l’équipe attend', 'semaines de l’équipe attendent') + ' votre validation</b><span class="sub">' + np.map(function (x) { return esc(nomDe(x.membre)) + ' (' + jolie(x.sem) + ', ' + hm(totalSem(x.membre, x.sem)) + ')'; }).join(' · ') + '</span></div>'
+          + '<div class="tps-acts"><button type="button" class="btn btn-primary" data-tps-act="valider-equipe"' + (!S.ouvert || U.sansDroit ? ' disabled' : '') + '>Valider les semaines de l’équipe</button></div></div>';
+      }
+      h += chronoBloc();
+      var an = null; sems().forEach(function (x) { if (!an && x < lundi(S.auj) && x !== sem && st(me, x).statut === 'OUVERTE' && totalSem(me, x) && !U.sansDroit && S.ouvert) an = x; });
+      if (an) h += '<div class="tps-hero" data-tps-hero="ancienne"><div><b>Votre semaine du ' + jolie(an) + ' n’est pas validée</b><span class="sub">' + hm(totalSem(me, an)) + ' notées : relisez-les et validez.</span></div><div class="tps-acts"><button type="button" class="btn btn-primary" data-tps-act="ouvrir-semaine" data-sem="' + an + '">Ouvrir cette semaine</button></div></div>';
+      var hab = s.statut === 'OUVERTE' ? habitudesA(me, sem) : [];
+      if (s.statut === 'VERROUILLEE') h += '<div class="tps-note" data-tps-verrou>' + IC.lock + '<span>' + esc(phraseVerrou(s)) + '</span></div>';
+      else if (s.statut === 'SOUMISE') h += '<div class="tps-hero ok"><div><b>' + IC.ok + ' Votre semaine est envoyée à l’associé</b><span class="sub">Il la valide quand il l’a relue. Tant qu’il ne l’a pas fait, vous pouvez la rouvrir.</span></div><div class="tps-acts"><button type="button" class="btn btn-ghost" data-tps-act="rouvrir">Rouvrir ma semaine</button></div></div>';
+      else if (hab.length && modifiable(me, sem)) {
+        h += '<div class="tps-hero" data-tps-hero="habitudes"><div><b>Prospera a préparé votre semaine</b><span class="sub">' + pl(hab.length, 'ligne', 'lignes') + ', ' + hm(somme(hab, function (x) { return x.h.min; })) + ' : ' + hab.map(function (x) { return esc(x.h.lib); }).slice(0, 3).join(', ') + (hab.length > 3 ? '…' : '') + '.</span></div>'
+          + '<div class="tps-acts"><button type="button" class="btn btn-primary" data-tps-act="reprendre">Tout reprendre</button></div></div>';
+      }
+      var jours = [0, 1, 2, 3, 4, 5, 6].filter(function (k) { var j = plus(sem, k); return j <= S.auj && (k < 5 || L.some(function (e) { return e.date === j; })); });
+      var nbj = jours.filter(function (k) { return L.some(function (e) { return e.date === plus(sem, k); }); }).length;
+      h += '<div class="tps-stat"><div>Cette semaine<b data-tps-total-min="' + tot + '">' + hm(tot) + '</b></div><div>Jours notés<b>' + nbj + '</b></div><div>Dossiers<b>' + Object.keys(L.reduce(function (o, e) { o[e.mission] = 1; return o; }, {})).length + '</b></div></div>';
+      h += '<div class="tps-list">';
+      jours.forEach(function (k) {
+        var j = plus(sem, k), Lj = L.filter(function (e) { return e.date === j; }), tj = somme(Lj, function (e) { return e.min; });
+        h += '<section class="tps-day" data-tps-jour="' + j + '"><div class="dh"><span>' + esc(jourLong(j)) + (j === S.auj ? ' · aujourd’hui' : '') + '</span><span class="n" data-tps-jour-min="' + tj + '">' + (tj ? hm(tj) : '') + '</span></div>';
+        Lj.forEach(function (e) {
+          var ed = modifiable(me, sem);
+          h += '<div class="tps-row" data-tps-ligne="' + e.id + '"><div><div class="t">' + esc(libMis(e.mission)) + '</div><small>' + (e.note ? esc(e.note) + ' · ' : '') + '<span class="tps-pill mute">' + SRC[e.src] + '</span></small></div>'
+            + '<div class="n" data-tps-min="' + e.min + '">' + (ed ? '<select data-tps-dur="' + e.id + '" aria-label="Durée de la ligne ' + esc(libMis(e.mission)) + '">' + optsDur(e.min) + '</select>' : hm(e.min)) + '</div>'
+            + '<div class="act">' + (ed ? '<button type="button" class="tps-lien" data-tps-act="retirer" data-id="' + e.id + '">Retirer</button>' : (s.statut === 'VERROUILLEE' ? IC.lock : '')) + '</div></div>';
+        });
+        if (modifiable(me, sem)) habitudesA(me, sem).filter(function (x) { return x.date === j; }).forEach(function (x) {
+          h += '<div class="tps-row prevu" data-tps-prevu="' + x.h.id + '"><div><div class="t">Prévu : ' + esc(x.h.lib) + '</div><small>' + esc(libMis(x.h.mission)) + ' · votre habitude du ' + JOURS[x.h.jour - 1] + '</small></div><div class="n">' + hm(x.h.min) + '</div><div class="act"><button type="button" class="tps-lien" data-tps-act="reprendre-une" data-id="' + x.h.id + '" data-date="' + j + '">Reprendre</button></div></div>';
+        });
+        if (!Lj.length && !(modifiable(me, sem) && habitudesA(me, sem).some(function (x) { return x.date === j; }))) h += '<small style="color:var(--muted-fg)">Rien noté ce jour-là.</small>';
+        h += '</section>';
+      });
+      if (!jours.length) h += '<div class="tps-empty">Rien à montrer pour cette semaine.</div>';
+      h += '</div>';
+      var parM = {}; L.forEach(function (e) { parM[e.mission] = (parM[e.mission] || 0) + e.min; });
+      if (tot) h += '<section class="tps-card"><b>Par dossier cette semaine</b><table class="tps-tbl"><tbody>' + Object.keys(parM).sort().map(function (k) { return '<tr><td>' + esc(libMis(k)) + '</td><td class="n" data-tps-mis-min="' + parM[k] + '">' + hm(parM[k]) + '</td></tr>'; }).join('') + '</tbody></table></section>';
+      if (modifiable(me, sem)) {
+        var js = [0, 1, 2, 3, 4].filter(function (k) { return plus(sem, k) <= S.auj; }), dsel = U.form.jour && js.some(function (k) { return plus(sem, k) === U.form.jour; }) ? U.form.jour : plus(sem, js[js.length - 1]);
+        h += '<div class="tps-form"><b>Ajouter du temps</b><div class="row"><label>Jour<select data-tps-f="jour">' + js.map(function (k) { var j = plus(sem, k); return '<option value="' + j + '"' + (j === dsel ? ' selected' : '') + '>' + esc(jourLong(j)) + '</option>'; }).join('') + '</select></label>'
+          + '<label>Dossier ou mission<select data-tps-f="mission">' + optsMis(defMis()) + '</select></label><label>Durée<select data-tps-f="min">' + optsDur(U.form.min || 60) + '</select></label>'
+          + '<label class="grow">Note (facultatif)<input type="text" data-tps-f="note" value="' + esc(U.form.note || '') + '" maxlength="80" placeholder="Ce que vous avez fait"></label>'
+          + '<button type="button" class="btn btn-ghost" data-tps-act="ajouter">Ajouter</button></div></div>';
+      }
+      var v = peutValider(me, sem);
+      if (s.statut === 'OUVERTE') {
+        h += '<div class="tps-hero' + (v.ok ? '' : ' mute') + '" data-tps-hero="valider"><div><b>' + (v.ok ? 'Votre semaine est prête : ' + hm(tot) : 'Valider ma semaine') + '</b><span class="sub">' + (v.ok ? (admin() ? 'Vous êtes associé : votre semaine est verrouillée dès que vous la validez.' : 'Elle part chez l’associé, qui la valide à son tour.') : esc(v.why)) + '</span></div>'
+          + '<div class="tps-acts"><button type="button" class="btn btn-primary" data-tps-act="valider"' + (v.ok ? '' : ' disabled') + '>Valider ma semaine</button></div></div>';
+      }
+      return h;
+    }
+    function phraseBudget(mi) {
+      var b = budgetDe(mi), c = conso(mi);
+      if (c > b) return '<b>' + hm(c) + ' sur ' + hm(b) + '</b> : le budget est dépassé de ' + hm(c - b) + '.';
+      return '<b>' + hm(c) + ' sur ' + hm(b) + '</b>, il reste ' + hm(b - c) + '.';
+    }
+    function alerteBudget(mi) {
+      var c = conso(mi), b = budgetDe(mi);
+      if (c > b) return admin() ? 'Le budget est dépassé de ' + hm(c - b) + '. Vous pouvez l’augmenter ci-dessous, ou en parler au client avant de continuer.' : 'Le budget est dépassé de ' + hm(c - b) + '. Parlez-en à l’associé avant de continuer.';
+      if (b && c * 100 >= b * D0.seuilAlerte) return 'Le budget est consommé à ' + pct(mi) + ' % : il ne reste que ' + hm(b - c) + '. ' + (admin() ? 'Pensez à en parler au client.' : 'Prévenez l’associé si le travail déborde.');
+      return '';
+    }
+    function carteBudget(m) {
+      var mi = m.id, ok = signee(mi), c = conso(mi), b = budgetDe(mi), over = c > b, proche = !over && b && c * 100 >= b * D0.seuilAlerte, al = alerteBudget(mi);
+      var h = '<article class="tps-card' + (over ? ' bad' : proche ? ' warn' : '') + (ok ? '' : ' off') + '" data-tps-budget="' + mi + '" data-tps-conso="' + c + '" data-tps-restant="' + reste(mi) + '" data-tps-depasse="' + depasse(mi) + '">';
+      h += '<div class="top"><div><b>' + esc(m.clientNom) + '</b><small>' + (ok ? 'Mission signée, depuis le ' + jjmmaa(m.effet) + ' · responsable ' + esc(m.responsable) : 'Mission pas encore signée : le temps s’ouvre à sa signature.') + '</small></div>'
+        + (over ? '<span class="tps-pill bad">Budget dépassé</span>' : proche ? '<span class="tps-pill warn">Bientôt atteint</span>' : ok ? '<span class="tps-pill ok">Dans le budget</span>' : '<span class="tps-pill mute">Pas commencée</span>') + '</div>';
+      h += '<div class="tps-barre' + (over ? ' bad' : proche ? ' warn' : '') + '" role="img" aria-label="' + pct(mi) + ' % du budget"><i style="width:' + Math.min(100, pct(mi)) + '%"></i></div>';
+      h += '<p class="tps-phrase">' + (b ? phraseBudget(mi) : 'Pas de budget d’heures pour cette mission.') + '</p>';
+      if (al) h += '<div class="tps-note ' + (over ? 'bad' : 'warn') + '">' + IC.warn + '<span>' + esc(al) + '</span></div>';
+      var nv = nonValide(mi); if (nv) h += '<small>Dont ' + hm(nv) + ' pas encore validées par l’associé.</small>';
+      if (admin() && c) h += '<small>' + D0.membres.filter(function (x) { return consoMembre(mi, x.id) > 0; }).map(function (x) { return esc(x.nom) + ' ' + hm(consoMembre(mi, x.id)); }).join(' · ') + '</small>';
+      h += '<div class="tps-acts">' + (ok ? '<button type="button" class="btn btn-ghost btn-sm" data-tps-act="demarrer-mis" data-id="' + mi + '"' + (!S.ouvert || U.sansDroit ? ' disabled' : '') + '>' + IC.play + ' Démarrer le chrono</button>' : '');
+      if (admin()) h += '<label style="display:flex;align-items:center;gap:0.4rem;font-size:0.8rem;color:var(--muted-fg)">Budget en heures <input type="number" min="1" step="0.5" value="' + (b / 60) + '" data-tps-bud="' + mi + '" style="width:5.5rem"></label><button type="button" class="btn btn-ghost btn-sm" data-tps-act="budget" data-id="' + mi + '">Enregistrer le budget</button>';
+      return h + '</div></article>';
+    }
+    function vueBudgets() {
+      var h = '';
+      if (U.msg) h += '<div class="tps-note ok" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
+      if (U.err) h += '<div class="tps-note bad" role="alert">' + IC.warn + '<span>' + esc(U.err) + '</span></div>';
+      h += '<p class="tps-phrase" style="color:var(--muted-fg)">Le budget d’heures vient de la mission signée ; le temps noté par toute l’équipe s’y ajoute tout de suite, validé ou non.</p><div class="tps-list">';
+      D0.missions.slice().sort(function (a, b) { return (signee(a.id) ? 0 : 1) - (signee(b.id) ? 0 : 1); }).forEach(function (m) { h += carteBudget(m); });
+      return h + '</div>';
+    }
+    function vueEquipe() {
+      var np = enAttente(), h = '';
+      if (U.msg) h += '<div class="tps-note ok" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
+      if (U.err) h += '<div class="tps-note bad" role="alert">' + IC.warn + '<span>' + esc(U.err) + '</span></div>';
+      h += np.length
+        ? '<div class="tps-hero" data-tps-hero="equipe"><div><b>' + pl(np.length, 'semaine attend', 'semaines attendent') + ' votre validation</b><span class="sub">' + hm(somme(np, function (x) { return totalSem(x.membre, x.sem); })) + ' en tout. Une fois validées, elles ne se modifient plus.</span></div><div class="tps-acts"><button type="button" class="btn btn-primary" data-tps-act="valider-equipe"' + (!S.ouvert || U.sansDroit ? ' disabled' : '') + '>Valider les semaines de l’équipe</button></div></div>'
+        : '<div class="tps-hero ok"><div><b>' + IC.ok + ' Tout est validé</b><span class="sub">Aucune semaine n’attend votre décision.</span></div></div>';
+      h += '<div class="tps-list">';
+      equipe().forEach(function (m) {
+        h += '<article class="tps-card" data-tps-membre="' + m.id + '"><div class="top"><div><b>' + esc(m.nom) + (m.id === moi().id ? ' (vous)' : '') + '</b><small>' + (m.role === 'admin' ? 'Associé' : 'Collaborateur') + '</small></div></div>';
+        sems().slice().reverse().forEach(function (sem) {
+          var s = st(m.id, sem), tot = totalSem(m.id, sem), soi = m.id === moi().id;
+          h += '<div class="tps-sem"><div>Semaine du ' + jolie(sem) + ' <small>' + (s.statut === 'VERROUILLEE' ? 'Validée par ' + esc(nomDe(s.validePar)) + ' le ' + jjmmaa(s.valideLe) : s.statut === 'SOUMISE' ? 'Envoyée le ' + jjmmaa(s.soumisLe) : sem === lundi(S.auj) ? 'Semaine en cours' : tot ? 'Pas encore envoyée' : 'Rien de noté') + '</small></div><div class="n">' + hm(tot) + '</div><div class="act">';
+          if (s.statut === 'SOUMISE' && !soi) h += '<button type="button" class="btn btn-ghost btn-sm" data-tps-act="valider-une" data-id="' + m.id + '" data-sem="' + sem + '"' + (!S.ouvert || U.sansDroit ? ' disabled' : '') + '>Valider cette semaine</button>';
+          else if (s.statut === 'OUVERTE' && tot && !soi && sem !== lundi(S.auj)) h += '<button type="button" class="tps-lien" data-tps-act="prevenir-un" data-id="' + m.id + '">Lui rappeler</button>';
+          else if (s.statut === 'OUVERTE' && soi && tot) h += '<button type="button" class="tps-lien" data-tps-act="ouvrir-semaine" data-sem="' + sem + '">Ouvrir ma semaine</button>';
+          else h += pillStatut(s);
+          h += '</div></div>';
+        });
+        h += '</article>';
+      });
+      return h + '</div>';
+    }
+    function rend() {
+      if (!S || !root) return;
+      if (U.vue === 'equipe' && !admin()) U.vue = 'semaine';
+      var h;
+      if (!S.ouvert) {
+        root.innerHTML = '<div class="tps-head"><div><h3>Temps passé</h3></div></div><div class="tps-empty"><p style="margin:0 0 0.6rem">Le temps passé n’est pas encore ouvert pour votre cabinet.</p><button type="button" class="btn btn-primary" data-tps-act="demander">Demander l’ouverture</button></div>';
+        majNav(); rendRappel(); return;
+      }
+      if (sems().indexOf(U.sem) < 0) U.sem = lundi(S.auj);
+      h = entete();
+      h += U.vue === 'budgets' ? vueBudgets() : U.vue === 'equipe' ? vueEquipe() : vueSemaine();
+      root.innerHTML = h;
+      majNav(); rendRappel();
+    }
+    function majNav() {
+      var n = document.querySelector('.nav-item[data-page="temps"] .count'); if (!n) return;
+      var np = S.ouvert && admin() ? enAttente().length : 0, c = S.ouvert && chrono();
+      n.textContent = c ? 'En cours' : np ? np + ' à valider' : ''; n.hidden = !(c || np);
+    }
+
+    /* ── Rendu : le rappel dans la fiche du dossier ── */
+    function rendRappel() {
+      if (!rap || !S) return;
+      var d = window.dossierOuvert ? window.dossierOuvert() : null, m = misDuDossier(), h = '';
+      if (!S.ouvert) { rap.innerHTML = '<section class="tps-card off" data-tps-rappel-carte><b>Temps passé</b><small>Le temps passé n’est pas encore ouvert pour votre cabinet.</small></section>'; return; }
+      if (!d || d.mine) { rap.innerHTML = '<section class="tps-card off" data-tps-rappel-carte><b>Temps passé</b><small>Le temps de la vie du cabinet se note depuis la page « Temps ».</small><div class="tps-acts"><button type="button" class="btn btn-ghost btn-sm" data-tps-act="aller" data-id="semaine">Ouvrir ma semaine</button></div></section>'; return; }
+      if (!m || !signee(m.id)) { rap.innerHTML = '<section class="tps-card off" data-tps-rappel-carte><b>Temps passé sur ' + esc(d.nom) + '</b><small>' + (m ? 'La mission n’est pas encore signée : le temps s’ouvre à sa signature.' : 'Ce dossier n’a pas de mission : pas de budget d’heures.') + '</small></section>'; return; }
+      var c = conso(m.id), b = budgetDe(m.id), over = c > b, proche = !over && c * 100 >= b * D0.seuilAlerte, cur = lignes(moi().id, lundi(S.auj)).filter(function (e) { return e.mission === m.id; }), tcur = somme(cur, function (e) { return e.min; }), run = chrono();
+      h += '<section class="tps-card' + (over ? ' bad' : proche ? ' warn' : '') + '" data-tps-rappel-carte data-tps-conso="' + c + '"><div class="top"><div><b>Temps passé sur ' + esc(d.nom) + '</b><small>Votre temps cette semaine : ' + (tcur ? hm(tcur) : 'rien encore') + '</small></div>'
+        + (over ? '<span class="tps-pill bad">Budget dépassé</span>' : proche ? '<span class="tps-pill warn">Bientôt atteint</span>' : '<span class="tps-pill ok">Dans le budget</span>') + '</div>';
+      h += '<div class="tps-barre' + (over ? ' bad' : proche ? ' warn' : '') + '"><i style="width:' + Math.min(100, pct(m.id)) + '%"></i></div><p class="tps-phrase">' + phraseBudget(m.id) + '</p>';
+      var al = alerteBudget(m.id); if (al) h += '<div class="tps-note ' + (over ? 'bad' : 'warn') + '">' + IC.warn + '<span>' + esc(al) + '</span></div>';
+      h += '<div class="tps-acts">' + (run && run.mission === m.id
+        ? '<button type="button" class="btn btn-primary btn-sm" data-tps-act="arreter">Arrêter le chrono · <span data-tps-tic>' + hmCourt(maintenant() - run.debut) + '</span></button>'
+        : '<button type="button" class="btn btn-primary btn-sm" data-tps-act="demarrer-mis" data-id="' + m.id + '"' + (U.sansDroit ? ' disabled' : '') + '>' + IC.play + ' Démarrer le chrono sur ce dossier</button>')
+        + '<button type="button" class="btn btn-ghost btn-sm" data-tps-act="aller" data-id="budgets">Voir le temps</button></div></section>';
+      rap.innerHTML = h;
+    }
+
+    /* ── Événements ── */
+    function dire(r) {
+      U.msg = r.ok ? r.msg : null; U.err = r.ok ? null : r.msg;
+      if (r.ok) notify('success', 'C’est noté', esc(r.msg)); else notify('error', 'Pas possible', esc(r.msg));
+    }
+    function aller(vue, sem) {
+      var nav = document.querySelector('.nav-item[data-page="temps"]'); if (nav) nav.click();
+      if (vue) U.vue = vue; if (sem) U.sem = sem; rend();
+    }
+    function agir(a, b) {
+      var id = b.dataset.id, r;
+      switch (a) {
+        case 'demarrer': r = demarrer(U.form.mission || (root.querySelector('[data-tps-chrono] [data-tps-f="mission"]') || {}).value || defMis()); break;
+        case 'demarrer-mis': r = demarrer(id); break;
+        case 'arreter': r = arreter(); break;
+        case 'prec': case 'suiv': { var t = sems(), i = t.indexOf(U.sem) + (a === 'suiv' ? 1 : -1); if (i >= 0 && i < t.length) U.sem = t[i]; U.msg = U.err = null; return rend(); }
+        case 'courante': U.sem = lundi(S.auj); U.msg = U.err = null; return rend();
+        case 'reprendre': r = reprendre(moi().id, U.sem); break;
+        case 'reprendre-une': { var hb = null; D0.habitudes.forEach(function (x) { if (x.id === id) hb = x; }); r = hb ? ajouter(moi().id, b.dataset.date, hb.mission, hb.min, 'HABITUDE', hb.lib, hb.id) : { ok: false, msg: 'Cette habitude n’existe plus.' }; break; }
+        case 'retirer': r = retirer(id); break;
+        case 'ajouter': {
+          var F = U.form, jour = F.jour || (root.querySelector('[data-tps-f="jour"]') || {}).value;
+          r = ajouter(moi().id, jour, F.mission || defMis(), +(F.min || 60), 'SAISIE', F.note || '');
+          if (r.ok) { U.form.note = ''; }
+          break;
+        }
+        case 'valider': r = validerMoi(U.sem); break;
+        case 'rouvrir': r = rouvrir(U.sem); break;
+        case 'valider-equipe': r = validerEquipe(); break;
+        case 'valider-une': r = validerEquipe({ membre: id, sem: b.dataset.sem }); break;
+        case 'budget': { var inp = root.querySelector('[data-tps-bud="' + id + '"]'); r = fixerBudget(id, Math.round(+(inp ? inp.value : 0) * 60)); break; }
+        case 'prevenir': notify('success', 'Associé prévenu', 'Awa Diallo reçoit une cloche et un e-mail : un collaborateur demande le droit de noter son temps.'); return;
+        case 'prevenir-un': notify('success', 'Rappel envoyé', esc(nomDe(id)) + ' reçoit une cloche : sa semaine attend d’être envoyée.'); return;
+        case 'demander': notify('success', 'Demande envoyée', 'Money Vibes ouvre le temps passé pour votre cabinet.'); return;
+        case 'ouvrir-semaine': U.vue = 'semaine'; U.sem = b.dataset.sem; U.msg = U.err = null; return rend();
+        case 'aller': aller(id); return;
+      }
+      if (r) { dire(r); rend(); }
+    }
+    document.addEventListener('click', function (ev) {
+      var v = ev.target.closest && ev.target.closest('[data-tps-vue]');
+      if (v && root && root.contains(v)) { U.vue = v.dataset.tpsVue; U.msg = U.err = null; return rend(); }
+      var b = ev.target.closest && ev.target.closest('[data-tps-act]'); if (!b || b.disabled) return;
+      if (!b.closest('[data-tps-root]')) return;
+      agir(b.dataset.tpsAct, b);
+    });
+    document.addEventListener('change', function (ev) {
+      var t = ev.target; if (!t.closest || !t.closest('[data-tps-root]')) return;
+      if (t.dataset.tpsF) { U.form[t.dataset.tpsF] = t.dataset.tpsF === 'min' ? +t.value : t.value; if (t.dataset.tpsF === 'mission') rend(); return; }
+      if (t.dataset.tpsDur) { var r = changerDuree(t.dataset.tpsDur, +t.value); if (!r.ok) dire(r); else { U.msg = null; U.err = null; } rend(); }
+    });
+    document.addEventListener('input', function (ev) { var t = ev.target; if (t.dataset && t.dataset.tpsF === 'note') U.form.note = t.value; });
+    var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(function () { if (S) { U.msg = U.err = null; rend(); } }, 0); });
+    document.addEventListener('click', function (ev) {
+      var n = ev.target.closest && ev.target.closest('.nav-item[data-page="temps"]'); if (n && S) { U.sem = lundi(S.auj); U.vue = 'semaine'; U.msg = U.err = null; }
+      if (ev.target.closest && ev.target.closest('.dc-card[data-dc-go="open"], .nav-item[data-page], [data-dc-tab="mission"]')) setTimeout(function () { if (S) rend(); }, 0);
+    });
+    setInterval(function () {
+      if (!S) return;
+      var c = chrono(); if (!c) return;
+      [].forEach.call(document.querySelectorAll('[data-tps-tic]'), function (e) { e.textContent = hmCourt(maintenant() - c.debut); });
+    }, 1000);
+
+    function remettre() {
+      S = { auj: D0.auj, ouvert: true, entrees: cp(D0.entrees), semaines: cp(D0.semaines), budgets: {}, chronos: {}, gel: {}, seq: 500, tentatives: 0, avance: 0, t0: Date.now() };
+      D0.missions.forEach(function (m) { S.budgets[m.id] = m.budgetMin; });
+      S.semaines.forEach(function (s) { if (s.statut === 'VERROUILLEE') gele(s.membre, s.sem); });
+      U = { vue: 'semaine', sem: lundi(S.auj), form: {}, msg: null, err: null, sansDroit: false };
+      rend();
+    }
+
+    /* ═════ Contrôle : window.__lot8e173.verifier() rend [] si tout tient ═════ */
+    function verifier() {
+      var bad = [], me = moi().id;
+      function eq(a, b, x) { if (a !== b) bad.push(x + ' : ' + a + ' ≠ ' + b); }
+      var mis = null; try { mis = window.__lot8mis && window.__lot8mis.etat(); } catch (x) { mis = null; }
+      /* les saisies */
+      S.entrees.forEach(function (e) {
+        if (!membre(e.membre)) bad.push(e.id + ' : membre inconnu');
+        if (!(e.min > 0) || e.min > MAX) bad.push(e.id + ' : durée hors limites');
+        if (e.date > S.auj) bad.push(e.id + ' : du temps à venir');
+        if (!signee(e.mission)) bad.push(e.id + ' : temps sur une mission non signée');
+        if (!SRC[e.src]) bad.push(e.id + ' : source inconnue');
+      });
+      /* par jour = par mission = total, pour chaque membre et chaque semaine */
+      D0.membres.forEach(function (m) {
+        sems().forEach(function (sem) {
+          var L = lignes(m.id, sem), pj = {}, pm = {}, t = 0;
+          L.forEach(function (e) { pj[e.date] = (pj[e.date] || 0) + e.min; pm[e.mission] = (pm[e.mission] || 0) + e.min; t += e.min; });
+          var sj = 0, sm = 0; Object.keys(pj).forEach(function (k) { sj += pj[k]; if (pj[k] > MAX) bad.push(m.id + ' ' + k + ' : plus de 24 h dans la journée'); }); Object.keys(pm).forEach(function (k) { sm += pm[k]; });
+          eq(sj, t, m.id + ' ' + sem + ' : somme par jour'); eq(sm, t, m.id + ' ' + sem + ' : somme par mission'); eq(totalSem(m.id, sem), t, m.id + ' ' + sem + ' : total de la semaine');
+        });
+      });
+      /* les semaines */
+      var vus = {};
+      S.semaines.forEach(function (s) {
+        var k = s.membre + '|' + s.sem; if (vus[k]) bad.push(k + ' : deux états pour une même semaine'); vus[k] = 1;
+        if (s.statut === 'VERROUILLEE') {
+          var v = membre(s.validePar); if (!v || v.role !== 'admin') bad.push(k + ' : verrouillée sans associé');
+          if (!s.valideLe || !s.soumisLe || s.soumisLe > s.valideLe) bad.push(k + ' : dates de validation incohérentes');
+        }
+        if (s.statut === 'SOUMISE' && !s.soumisLe) bad.push(k + ' : envoyée sans date');
+      });
+      /* aucune modification après verrou : chaque ligne d'une semaine verrouillée est celle qui a été gelée */
+      var nv = 0;
+      S.entrees.forEach(function (e) {
+        if (st(e.membre, lundi(e.date)).statut === 'VERROUILLEE') { nv++; if (S.gel[e.id] !== JSON.stringify(e)) bad.push(e.id + ' : modifiée alors que la semaine est verrouillée'); }
+      });
+      eq(Object.keys(S.gel).length, nv, 'lignes verrouillées et lignes gelées');
+      /* les habitudes : jamais deux fois dans une semaine */
+      var hs = {}; S.entrees.forEach(function (e) { if (e.habitude) { var k = e.membre + '|' + e.habitude + '|' + lundi(e.date); if (hs[k]) bad.push(k + ' : habitude prise deux fois'); hs[k] = 1; } });
+      /* les chronos */
+      Object.keys(S.chronos).forEach(function (k) { if (!signee(S.chronos[k].mission)) bad.push('chrono de ' + k + ' sur une mission non signée'); });
+      /* les budgets : consommé recalculé, restant et dépassement ; consommé ≤ tout ce qui a été noté */
+      var tout = somme(D0.anterieur, function (a) { return a.min; }) + somme(S.entrees, function (e) { return e.min; });
+      D0.missions.forEach(function (m) {
+        var c = conso(m.id), b = budgetDe(m.id);
+        eq(somme(D0.membres, function (x) { return consoMembre(m.id, x.id); }), c, m.id + ' : consommé par membre');
+        eq(reste(m.id) - depasse(m.id), b - c, m.id + ' : restant et dépassement');
+        if (c > tout) bad.push(m.id + ' : consommé plus grand que tout le temps noté');
+        if (!signee(m.id) && c) bad.push(m.id + ' : du temps sur une mission non signée');
+        if (mis && mis.missions) {
+          var f = null; mis.missions.forEach(function (x) { if (x.id === m.id) f = x; });
+          if (!f) bad.push(m.id + ' : mission de FE-144 introuvable');
+          else { if (f.client !== m.client) bad.push(m.id + ' : client différent de FE-144'); var e1 = f.courante ? f.courante.etat : f.etat; if (e1 && e1 !== m.etat && (e1 === 'SIGNEE') !== signee(m.id)) bad.push(m.id + ' : état différent de FE-144'); }
+        }
+      });
+      /* l'écran dit la même chose que l'état */
+      if (root && S.ouvert) {
+        var txt = root.textContent + (rap ? rap.textContent : '');
+        if (/undefined|NaN|\[object/.test(txt)) bad.push('« undefined » ou « NaN » à l’écran');
+        if (/\b[A-Z]{3,}(_[A-Z]{2,})+\b/.test(txt)) bad.push('un code de refus s’affiche à l’écran');
+        if (U.vue === 'semaine') {
+          var t = root.querySelector('[data-tps-total-min]'), sj = 0, sm = 0;
+          if (t) {
+            [].forEach.call(root.querySelectorAll('[data-tps-jour-min]'), function (e) { sj += +e.dataset.tpsJourMin; });
+            [].forEach.call(root.querySelectorAll('[data-tps-mis-min]'), function (e) { sm += +e.dataset.tpsMisMin; });
+            var tt = totalSem(me, U.sem);
+            eq(+t.dataset.tpsTotalMin, tt, 'écran : total de la semaine'); eq(sj, tt, 'écran : somme par jour'); eq(sm, tt, 'écran : somme par mission');
+          }
+        }
+        [].forEach.call(root.querySelectorAll('[data-tps-budget]'), function (c) {
+          var mi = c.dataset.tpsBudget; eq(+c.dataset.tpsConso, conso(mi), 'écran : consommé de ' + mi); eq(+c.dataset.tpsRestant, reste(mi), 'écran : restant de ' + mi); eq(+c.dataset.tpsDepasse, depasse(mi), 'écran : dépassement de ' + mi);
+          var al = c.querySelector('.tps-note'); if (!!al !== (conso(mi) > budgetDe(mi) || conso(mi) * 100 >= budgetDe(mi) * D0.seuilAlerte)) bad.push('écran : alerte de ' + mi + ' absente ou en trop');
+        });
+        var rc = rap && rap.querySelector('[data-tps-rappel-carte][data-tps-conso]'); if (rc) { var m2 = misDuDossier(); if (m2) eq(+rc.dataset.tpsConso, conso(m2.id), 'écran : consommé du rappel'); }
+      }
+      return bad;
+    }
+    /* essais de modification d'une semaine verrouillée (pour les bancs) : rien ne doit bouger */
+    function tenter(action, id) {
+      var avant = JSON.stringify(S.entrees), r;
+      if (action === 'retirer') r = retirer(id); else if (action === 'duree') r = changerDuree(id, 15); else if (action === 'rouvrir') { var e = S.entrees.filter(function (x) { return x.id === id; })[0]; r = e ? rouvrir(lundi(e.date)) : { ok: false, msg: '' }; }
+      else r = { ok: false, msg: 'Action inconnue.' };
+      return { refuse: !r.ok, phrase: r.msg, intact: JSON.stringify(S.entrees) === avant };
+    }
+
+    /* ═════ Banc d'essai ═════ */
+    function banc(k) {
+      var m = moi();
+      if (k === 'neuf') { remettre(); return; }
+      if (k === 'vendredi') { S.auj = '2026-12-04'; U.sem = lundi(S.auj); }
+      else if (k === 'chrono') { S.chronos[m.id] = { mission: 'M-KOSSI', debut: maintenant() - 70 }; U.sem = lundi(S.auj); U.vue = 'semaine'; }
+      else if (k === 'budget') { S.budgets['M-KOSSI'] = 100 * 60; U.vue = 'budgets'; }
+      else if (k === 'ferme') S.ouvert = false;
+      else if (k === 'ouvert') S.ouvert = true;
+      else if (k === 'sansdroit') U.sansDroit = !U.sansDroit;
+      else if (k === 'verrou') { U.sem = '2026-11-16'; U.vue = 'semaine'; }
+      else if (k === 'equipe') { U.vue = 'equipe'; }
+      else if (k === 'kofi' || k === 'awa' || k === 'emmanuel') { if (window.membreConnecte && window.membreConnecte.choisir) window.membreConnecte.choisir(k); }
+      U.msg = U.err = null; rend();
+    }
+    document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-tps-bench]'); if (b) banc(b.dataset.tpsBench); });
+
+    window.__lot8e173 = {
+      verifier: verifier, etat: function () { return S; }, vue: function () { return U; }, rejouer: function () { remettre(); }, banc: banc, tenter: tenter,
+      conso: conso, reste: reste, depasse: depasse, ajouter: function (d, mi, min, note) { var r = ajouter(moi().id, d, mi, min, 'SAISIE', note || ''); rend(); return r; },
+      valider: function () { var r = validerMoi(U.sem); rend(); return r; }, validerEquipe: function () { var r = validerEquipe(); rend(); return r; },
+      demarrer: function (mi) { var r = demarrer(mi); rend(); return r; }, arreter: function () { var r = arreter(); rend(); return r; },
+      reprendre: function () { var r = reprendre(moi().id, U.sem); rend(); return r; }, aller: aller, lundi: lundi, total: totalSem, rendre: rend
+    };
+    remettre();
+  })();
   })();
 </script>
