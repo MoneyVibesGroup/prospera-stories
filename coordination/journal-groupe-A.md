@@ -1019,6 +1019,22 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   « Équipe commerciale » de la console) et relais du BFF admin ; NIF inconnu de `paiement` au moment du parrainage ; rôles
   CLIENT (dirigeant) pour l'acceptation des devis et « Mes ventes » sur téléphone ; envoi des SMS (code d'acceptation,
   relances) ; dépendances entre offres (« facturation » installable seule chez la PME) au moteur d'installation.
+- → B (30/11, bloc console AP-50 → AP-53, validé le 30/11) — **ouverte** : (1) `platform-catalog-service` ne sert que des paquets
+  (`POST/GET /catalog/admin/referentiels`, `PATCH …/:code/:version`) : il faut UN mécanisme de référentiel à contenu éditable pour
+  les trois familles `exigences-bancaires-uemoa`, `modele-lettre-mission`, `social-tg` (brouillon, date d'effet, une seule version
+  programmée, version publiée figée, comparaison, source par publication ou par valeur, état « à confirmer » / « à relire »,
+  relecture tracée qui ne couvre pas la version suivante) ; (2) droits `exigences-bancaires:publier`, `modele-lettre:publier`,
+  `referentiel-social:publier` au catalogue des permissions (avec D) et relais du BFF admin ; (3) archivage (AP-51, routes de
+  STORY-1125) : compteur « archives scellées » absent, nom du cabinet à joindre depuis l'annuaire, forme de `posePar` à confirmer.
+- → C (30/11, bloc console AP-50 → AP-53) — **ouverte** : (1) `bilan-service/financement` ne lit aucune exigence bancaire : publier
+  la version 1 (D-L8-3) puis lire la version en vigueur (STORY-1085, 1105) ; conditions des pièces (`SI_MATERIEL`,
+  `SI_CA_A_JUSTIFIER`, `SI_JEUNE_SOCIETE`) à confirmer ; (2) `prospera-cabinet-service` (lot M1) lit la version en vigueur du modèle
+  de lettre, garde son numéro dans la lettre et sert la liste des informations connues ; le composeur FE-144 lira ce modèle au lieu
+  de porter ses phrases (A au codage) ; (3) `prospera-paie-service` lit `social-tg` en vigueur à la date du bulletin et garde son
+  nom et son empreinte dans le bulletin clôturé ; aucun taux dans le code (AC-1 de 1092).
+- → D (30/11, bloc console AP-50 → AP-53) — **ouverte** : l'alerte `ged.quota.depasse` n'est pas consommée par `notification`
+  (« Money Vibes en est prévenu » d'AP-51 pas encore vrai) ; notifier les cabinets d'une nouvelle version d'un référentiel publié ;
+  les trois droits `…:publier` avec B.
 - ✅ (fait le 29/11 : 4 crédits = 12 000 000, 3 débits = 4 500 000, « Reste à pointer » 7, « Restent en écart » et « au total » 13 ; équation et dates inchangées ; `window.__lot7corr.verifier()` vide) À A, avec l'alignement des impôts de FE-116 (lot séparé) : rendre cohérent l'écran de rapprochement de démo (FE-049) —
   l'équation donne 12 000 000 de crédits et 4 500 000 de débits non rapprochés, « Les écarts de mars » n'en chiffre que
   5 200 000 et 1 355 000, « Reste à pointer » dit 7 lignes — et noter que la démo du rapprochement est en 2026, la liasse en 2025.
