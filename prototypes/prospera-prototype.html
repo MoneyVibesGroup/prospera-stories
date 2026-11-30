@@ -6212,6 +6212,70 @@
     .vte-pub .corps { padding: 0.9rem; }
     .vte-row-m { font-size: 0.82rem; }
   }
+  /* ═══ Lot 8 · FE-177 : la PME facture ses clients (2) : qui me doit, factures qui reviennent, relances, ventes dans la comptabilité du dossier ═══ */
+  .vtf-top { display: flex; flex-direction: column; gap: 0.6rem; }
+  .vtf-date { display: flex; align-items: center; gap: 0.35rem; margin: 0; }
+  .vtf-carte { display: flex; align-items: center; gap: 0.7rem; width: 100%; padding: 0.75rem 0.8rem; border: 1px solid var(--border-strong); border-radius: 0.9rem; background: var(--card); color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 3.2rem; }
+  .vtf-carte:hover { background: var(--hover-surface); }
+  .vtf-carte.vtf-retard { border-color: var(--danger); background: var(--danger-soft); }
+  .vtf-carte-i { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--hover-surface); color: var(--primary); }
+  .vtf-retard .vtf-carte-i { background: var(--card); color: var(--danger); }
+  .vtf-carte-t { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; font-size: 0.92rem; }
+  .vtf-carte-t small { color: var(--muted-fg); font-size: 0.8rem; line-height: 1.3; }
+  .vtf-carte-t small i { font-style: normal; font-weight: 700; color: var(--danger); }
+  .vtf-carte-b { border-style: dashed; }
+  .vtf-etape-r { color: var(--danger); }
+  .vtf-du { display: flex; flex-direction: column; gap: 0.2rem; list-style: none; border: 1px solid var(--border); border-radius: 0.9rem; padding: 0.25rem 0.25rem 0.35rem; background: var(--card); }
+  .vtf-du .vte-row { border: 0; background: transparent; }
+  .vtf-du-retard { border-color: var(--danger); }
+  .vtf-du-b { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; padding: 0 0.3rem; }
+  .vtf-mini { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.76rem; color: var(--muted-fg); }
+  .vtf-mini svg { width: 14px; height: 14px; }
+  .vtf-b-retard { background: var(--danger-soft); color: var(--danger); }
+  .vtf-b-reste { background: var(--warning-soft); color: #7c5300; }
+  .vtf-sw { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.4rem; cursor: pointer; font-size: 0.84rem; }
+  .vtf-sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .vtf-sw-b { flex: none; position: relative; width: 2.4rem; height: 1.4rem; border-radius: 999px; background: var(--border-strong); transition: background 0.15s; }
+  .vtf-sw-b::after { content: ""; position: absolute; top: 0.15rem; left: 0.15rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+  .vtf-sw input:checked + .vtf-sw-b { background: var(--primary); }
+  .vtf-sw input:checked + .vtf-sw-b::after { transform: translateX(1rem); }
+  .vtf-sw input:focus-visible + .vtf-sw-b { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .vtf-sw input:disabled + .vtf-sw-b { opacity: 0.45; }
+  .vtf-cal { border: 1px solid var(--border); border-radius: 0.9rem; padding: 0.7rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .vtf-cal p { margin: 0; }
+  .vtf-cal-t { font-size: 0.9rem; font-weight: 600; }
+  .vtf-etapes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+  .vtf-etapes li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .vtf-pas { display: inline-flex; gap: 0.3rem; }
+  .vtf-pas button { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--card); color: inherit; font: inherit; font-size: 1.1rem; cursor: pointer; padding: 0; }
+  .vtf-pas button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .vtf-canaux { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+  .vtf-etat { border: 1px solid var(--border); border-radius: 0.9rem; padding: 0.7rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .vtf-etat[data-vtf-etat="PAYEE"] { border-color: var(--success); background: var(--success-soft); }
+  .vtf-etat[data-vtf-etat="RETARD"] { border-color: var(--danger); }
+  .vtf-etat p { margin: 0; }
+  .vtf-etat-t { font-size: 0.92rem; }
+  .vtf-etat-t svg { vertical-align: -3px; }
+  .vtf-mvts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; }
+  .vtf-mvts li { display: flex; justify-content: space-between; gap: 0.6rem; border-bottom: 1px dashed var(--border); padding-bottom: 0.2rem; }
+  .vtf-mvts li span { color: var(--muted-fg); min-width: 0; flex: 1 1 0; overflow-wrap: anywhere; }
+  .vtf-mvts li b { white-space: nowrap; }
+  .vtf-acts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .vtf-acts .pme-btn { flex: 1 1 100%; }
+  .vtf-danger { color: var(--danger); }
+  .vtf-mod { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.7rem; border: 1px solid var(--border); border-radius: 0.9rem; list-style: none; }
+  .vtf-mod p { margin: 0; font-size: 0.9rem; }
+  .vtf-mod[data-vtf-etat="ARRETEE"], .vtf-mod[data-vtf-etat="TERMINEE"] { opacity: 0.7; }
+  .vtf-champ { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.86rem; font-weight: 600; }
+  .vtf-champ input { min-height: 2.8rem; border: 1px solid var(--border-strong); border-radius: 0.6rem; padding: 0 0.7rem; font: inherit; background: var(--card); color: inherit; }
+  .vtf-phrase { margin: 0; padding: 0.6rem 0.7rem; border-radius: 0.8rem; background: var(--hover-surface); font-size: 0.88rem; line-height: 1.4; }
+  .vtf-ecr { margin-bottom: 0.9rem; }
+  .vtf-ecr[hidden] { display: none; }
+  .vtf-ecr-h { display: flex; gap: 0.7rem 1.2rem; flex-wrap: wrap; align-items: center; justify-content: space-between; border: 1px solid var(--border-strong); border-radius: 0.8rem; padding: 0.7rem 0.9rem; background: var(--card); }
+  .vtf-ecr-h b { font-size: 1.02rem; display: block; }
+  .vtf-ecr-h .sub { font-size: 0.82rem; color: var(--muted-fg); display: block; margin-top: 0.15rem; max-width: 46rem; }
+  .vtf-cab { margin-top: 0.4rem; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+  .vtf-etat .pme-sub svg { vertical-align: -3px; margin-right: 0.25rem; }
   @media (max-width: 640px) {
     [data-rec-root] .rec-card { grid-template-columns: minmax(0, 1fr); }
     [data-rec-root] .rec-card .m { text-align: left; }
@@ -9218,6 +9282,67 @@
                 </div>
                 <span style="display:block;margin-top:0.4rem"><code>window.__lot8e176.verifier()</code> rend <code>[]</code> quand tout tient. Données : <code>prototypes/exemples/generer-ventes-fe176.py</code>. Noms, téléphones, NIF des clients et codes SMS sont factices.</span>
               </div>
+              <!-- ═════ LOT 8 · FE-177 · LA PME FACTURE SES CLIENTS (2) ═════
+                   Même onglet « Mes ventes » que FE-176 (même état, mêmes factures, même série FAC-) : « Qui me doit de l'argent » en tête, « Factures qui reviennent », le pied de chaque facture
+                   (reste dû, paiements, relances). Côté cabinet : un bloc dans le bandeau de FE-167, un bloc en tête de « Écritures proposées » (FE-159) et la provenance « Ventes de l'entreprise »
+                   dans le Brouillard (FE-171). -->
+              <script type="application/json" id="vtfData">{"auj":"2026-11-30","delai":30,"comptes":{"client":"411","ventes":"701100","tva":"443","mobile":"521","caisse":"571"},"libelles":{"411":"Clients","701100":"Ventes de marchandises Lomé","443":"État, TVA facturée","521":"Banques locales","571":"Caisse siège social"},"calendrier":[{"k":"av3","jours":-3,"actif":true},{"k":"j0","jours":0,"actif":true},{"k":"ap7","jours":7,"actif":true},{"k":"ap15","jours":15,"actif":true},{"k":"ap30","jours":30,"actif":true}],"canaux":{"sms":true,"email":true},"emails":{"c1":"ablavi.dosseh@exemple.tg","c2":null,"c3":"tchalla.freres@exemple.tg","c4":null,"c5":"yao.koffi@exemple.tg","c6":null},"paiements":[{"id":"P1","facture":"F1","le":"2026-11-27","montant":300000,"mode":"TMONEY","via":"LIEN"}],"avoirs":[{"id":"A1","numero":"AV-2026-000001","facture":"F2","le":"2026-11-28","lignes":[{"art":"A07","lib":"Eau minérale, pack de 12","ref":"EAU-12","qte":4,"pu":3600,"tva":18,"ht":14400}],"motif":"Quatre packs d’eau repris : abîmés à la livraison.","par":"Awa Diallo (cabinet)","ht":14400,"tva":2592,"ttc":16992}],"modeles":[{"id":"M1","client":"c1","lignes":[{"art":"A07","lib":"Eau minérale, pack de 12","ref":"EAU-12","qte":40,"pu":3600,"tva":18,"ht":144000}],"per":"M","jour":25,"debut":"2026-12-25","fin":"2027-03-25","mode":"BROUILLON","source":"F2","sourceNum":"FAC-2026-000144","creeLe":"2026-11-25","creePar":"Komlan Kossi","suspendu":false,"arrete":false,"ht":144000,"tva":25920,"ttc":169920}],"lien":{"hote":"https://paiement.prospera.example/l/","modes":{"TMONEY":"TMoney","FLOOZ":"Moov Money","ESPECES":"Espèces","VIREMENT":"Virement"}},"attendus":{"restes":{"F1":207400,"F2":152928},"dus":360328,"ecritures":[{"id":"E-FAC-2026-000143","date":"2026-11-23","journal":"VE","lignes":[["411",507400,0],["701100",0,430000],["443",0,77400]],"ttc":507400},{"id":"E-FAC-2026-000144","date":"2026-11-25","journal":"VE","lignes":[["411",169920,0],["701100",0,144000],["443",0,25920]],"ttc":169920},{"id":"E-ENC-FAC-2026-000143-2026-11-27","date":"2026-11-27","journal":"MM","lignes":[["521",300000,0],["411",0,300000]],"ttc":300000},{"id":"E-AV-2026-000001","date":"2026-11-28","journal":"VE","lignes":[["701100",14400,0],["443",2592,0],["411",0,16992]],"ttc":16992}],"relances":{"2026-12-28":4,"2027-01-05":6,"2027-01-30":10},"brouillons":{"2026-12-28":1,"2027-01-05":1,"2027-01-30":2,"2027-04-01":4},"echeances":["2026-12-25","2027-01-25","2027-02-25","2027-03-25"]}}</script>
+              <div class="dc-note" data-note><b>FE-177 · la PME facture ses clients (2) : factures qui reviennent, relances des impayés, ventes dans la comptabilité du dossier (STORY-1187, 1188, 1189).</b> Écrans pour <code>prospera-ventes-service</code> (module <code>facturation</code>, lot 8 de D : <b>1187, 1188 et 1189 non commencées</b>) et <code>prospera-notification-service</code> (1188). <b>Où.</b> Dans le téléphone du dirigeant de FE-168 (Komlan), au même endroit que FE-176 : l’onglet « Mes ventes ». Trois raisons : le boutiquier y fait déjà ses devis et ses factures ; ce qu’il attend d’une relance (« qui me doit de l’argent, et est-ce que quelqu’un les relance ? ») se lit en une carte ; et le cabinet n’a rien à y faire à sa place. Côté cabinet, il n’y a pas de nouvel écran : <b>les ventes arrivent dans l’écran qui existe déjà</b> pour les écritures proposées (FE-159) et se valident au Brouillard (FE-171).
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Qui me doit de l’argent, en tête de « Mes ventes »</b> : une carte (« 360 328 F · 2 factures · personne n’est en retard »), un geste pour l’ouvrir. Dedans : <b>en retard</b> (en rouge, en tête), puis <b>à venir</b>, chaque facture avec son <b>reste dû</b> (TTC − avoirs − paiements, jamais saisi), son échéance, ce qu’elle a déjà reçu, le nombre de relances parties et <b>un interrupteur par client</b> (« Relancer ce client tout seul »). Un paiement partiel laisse la facture dans la liste avec le reste.</li>
+  <li><b>Le calendrier de relances est proposé, pas à construire</b> : 3 jours avant l’échéance, le jour même, 7, 15 puis 30 jours après (puis on s’arrête : c’est à Komlan de téléphoner). « Changer les dates ou les moyens » ouvre un interrupteur par étape, un <b>−</b> et un <b>+</b> pour décaler les jours, et le choix SMS / e-mail. Le jour de l’échéance ne se déplace pas ; « avant » reste avant, « après » reste après.</li>
+  <li><b>Ce que reçoit le client</b> (« Voir ce que reçoit Kokou » sur la facture) : <b>un SMS</b> au numéro du carnet (« … il reste 207 400 F. Payez ici : https://paiement.prospera.example/l/… ») et <b>un e-mail</b> s’il en a un (sinon la page le dit : « il ne reçoit que le SMS »). Le lien est celui de <code>prospera-paiement-service</code> : une page sans compte, qui dit le total, le déjà payé, le reste, et laisse payer <b>tout ou une partie</b> avec TMoney ou Moov Money ; payée en totalité, la page le dit et ne propose plus rien. C’est <b>le même lien pour toute la vie de la facture</b> : il ne s’invente pas à chaque relance.</li>
+  <li><b>Arrêt au paiement complet, relance du reste au paiement partiel</b> : une relance ne part jamais pour une facture soldée ; son montant est le <b>reste dû à la date de l’étape</b> (après un paiement partiel, le reste ; après un avoir, le reste corrigé). Une facture <b>pas encore envoyée</b> n’est pas relancée (le client ne l’a pas reçue). Si Komlan coupe un client, l’étape du jour est notée « non envoyée : relances coupées pour ce client » et <b>ne se rattrape pas</b> quand il rallume. « Relancer maintenant » : un geste, une fois par jour. « Il a payé en espèces » : un geste, le reste est soldé.</li>
+  <li><b>Faire revenir une facture</b> : sur une facture envoyée, « <b>Faire revenir cette facture chaque mois</b> » (un lien discret vers les trimestres et les années). Trois réponses, toutes préremplies : quand (chaque mois, trimestre, année), jusqu’à quand (sans fin, ou une date), et <b>que faire à la date</b> : « un brouillon à relire » (<b>défaut</b>) ou « émise et envoyée ». Une phrase le redit avant de valider : « La prochaine facture sera préparée en brouillon le 23/12/2026, puis chaque mois le 23, sans fin. » Un brouillon n’a pas de numéro ; il est numéroté <b>à l’envoi</b>, à la suite de la série (comme tout le reste de FE-176). « Factures qui reviennent » liste les modèles (prochaine date, dernière date, nombre en tout), avec « Mettre en pause » et « Arrêter ».</li>
+  <li><b>Jamais deux factures pour une même échéance</b> : chaque échéance traitée est retenue sous la clé <code>modèle|échéance</code> (brouillon, émise, supprimée ou sautée). Le planificateur qui <b>redémarre</b>, ou qui tourne deux fois le même jour, ne crée rien de plus : c’est le banc « Le planificateur redémarre ». Un brouillon supprimé ne se refait pas ; une pause ne se rattrape pas à la reprise.</li>
+  <li><b>Côté cabinet, rien ne se passe sans le cabinet</b> : le dossier d’Ets Kossi reçoit, <b>sans ressaisie</b>, une écriture <b>proposée</b> par facture, par avoir et par encaissement (411 Clients, 701100 Ventes de marchandises, 443 TVA facturée, 521 ou 571 pour l’encaissement : tous au plan unique d’Ets Kossi, <code>window.planDossier('kossi')</code> ; <b>aucun compte n’est inventé ni ajouté</b>). Elles apparaissent en tête de « Écritures proposées » (FE-159) et dans le <b>Brouillard</b> (FE-171) avec la provenance « <b>Ventes de l’entreprise</b> » ; on les valide une à une ou en masse, avec les mêmes contrôles que les autres (équilibre, compte au plan, mois clos). Les montants sont ceux de FE-176 et de ses avoirs, <b>au franc près</b> : le contrôle le vérifie.</li>
+  <li><b>Rien ne bloque sans le dire</b> : offre pas installée ou non ouverte → les écrans de FE-176 (« Demander à mon cabinet », « Bientôt ») ; sans le droit d’émettre → les gestes sont grisés et l’écran dit « Vous pouvez lire vos ventes, pas relancer vos clients » ; un paiement plus grand que le reste → « Cette facture ne demande plus que 207 400 F ».</li>
+  </ul></div>
+              <div class="dc-note" data-note><b>FE-177 · routes et faits (contrat à confirmer, STORY-1187, 1188, 1189).</b> Relevé le 30/11 en lecture seule sur <code>origin/dev</code> de <code>prospera-ventes-service</code>, <code>prospera-paiement-service</code>, <code>prospera-notification-service</code>. <b>Existent</b> : à l’émission d’une facture, <code>facturation</code> publie <code>facturation.facture.emise@1</code> (outbox, clé <code>organisationId:factureId</code>, montants en unité mineure) et <code>facturation.avoir.emis@1</code>, et <b>ouvre la Créance</b> chez <code>paiement</code> (OUVERTE, A_REESSAYER, REFUSEE) ; <code>paiement</code> a des <b>liens de paiement publics</b> (<code>GET /api/v1/…/liens/{jeton}</code>, jeton de 256 bits, états dont <code>PARTIELLEMENT_PAYEE</code> avec le reste à régler), les créances, les soldes et les encaissements ; <code>notification</code> a un adaptateur SMS (<code>sms-http</code>) et un mécanisme de relances (celui de l’assurance, pour les pièces). <b>N’existent pas</b> : aucune facture récurrente, aucun planificateur, aucune relance de facture, aucun fait portant un dossier.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Proposé pour STORY-1187</b> : <code>POST /facturation/modeles-recurrents</code> <code>{ factureSourceId | lignes, clientId, periodicite: MENSUELLE|TRIMESTRIELLE|ANNUELLE, jour, premiereEcheance, finLe?, mode: BROUILLON|EMISE }</code> ; <code>GET</code> la liste ; <code>POST …/{id}/suspension</code>, <code>…/reprise</code>, <code>…/arret</code> ; un planificateur quotidien (BullMQ comme les relances de pièces) qui génère chaque échéance ≤ aujourd’hui absente de la table <code>(modeleId, echeance)</code> <b>à clé unique</b> — c’est elle, pas la mémoire du planificateur, qui garantit « jamais deux » ; le brouillon de facture est un nouvel état de la facture (aujourd’hui seule la facture émise existe) ; <code>POST /facturation/factures/{id}/emission</code> pour le brouillon.</li>
+  <li><b>Proposé pour STORY-1188</b> : <code>GET|PUT /facturation/parametres/relances</code> <code>{ etapes: [{ joursParRapportALEcheance, actif }], canaux: { sms, email } }</code> ; <code>PUT /facturation/tiers/{id}/relances</code> <code>{ actif }</code> ; <code>POST /facturation/factures/{id}/relances</code> (« Relancer maintenant », une par jour) ; le planificateur lit le <b>reste dû</b> de la Créance chez <code>paiement</code> (jamais recalculé côté <code>ventes</code>) et demande un envoi à <code>notification</code> avec le lien de la Créance ; une relance = une ligne <code>(factureId, etape)</code> à clé unique ; l’arrêt vient du fait « Créance soldée » de <code>paiement</code>.</li>
+  <li><b>Proposé pour STORY-1189</b> : la PME est <b>rattachée au dossier</b> de son cabinet (le moteur d’installation de STORY-1185 porte ce lien) ; les faits <code>facturation.facture.emise</code>, <code>facturation.avoir.emis</code> et l’encaissement affecté portent un <code>dossierId</code> (<b>champ à ajouter</b> : le schéma de la facture émise n’en a aucun aujourd’hui) ; <code>comptabilite</code> les consomme (STORY-1143 et 1144 de B) et crée des écritures de provenance <code>PROPOSE_PAR_LA_MACHINE</code> avec le fait source ; la validation reste <code>POST …/ecritures/{id}/validation</code>.</li>
+  <li><b>Valeurs de la maquette, à confirmer</b> : étapes −3, 0, +7, +15, +30 jours ; SMS et e-mail ; un message par étape ; relance manuelle une fois par jour ; avoir <code>AV-AAAA-NNNNNN</code> (la série <code>avoirs</code> existe, son préfixe n’est pas relevé) ; comptes 411, 701100, 443, 521 (mobile money, banque), 571 (espèces).</li>
+  </ul></div>
+              <div class="dc-note dc-gap" data-note><b>FE-177 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Backend non commencé</b> (<b>D</b>, lot 8, EPIC-280) : STORY-1187, 1188, 1189 ; 1188 dépend de 1186 et de 1187 ; 1189 dépend de 1185 et, pour la preuve de bout en bout, de STORY-1143 de B (dette nommée sinon).</li>
+  <li><b>2 · Une facture sans commande n’existe pas</b> (<b>D</b>) : le schéma <code>facture.emise@1</code> exige <code>commandeId</code> et <code>livraisonId</code>. Une facture qui revient, une facture de comptoir ou une facture issue d’un devis n’ont ni l’un ni l’autre : le schéma passe en version 2 (champs facultatifs, <code>dossierId</code> ajouté).</li>
+  <li><b>3 · Le brouillon de facture</b> (<b>D</b>) : aujourd’hui la facture n’existe qu’émise (immuable). Un brouillon « à relire » est un nouvel état, sans numéro ; le numéro est donné à l’émission pour qu’il n’y ait aucun trou.</li>
+  <li><b>4 · Qui possède le reste dû ?</b> (<b>B</b>, <b>D</b>) : la maquette le calcule (TTC − avoirs − paiements) ; côté serveur c’est la Créance de <code>paiement</code>. Le paiement partiel et l’<b>avoir sur une facture déjà en partie payée</b> (crédit, trop-perçu) ne sont pas arrêtés (déjà noté par FE-144, écart 1 : STORY-1090 les demande à B).</li>
+  <li><b>5 · Un client de la PME n’a pas de compte</b> (<b>B</b>) : le lien de paiement est sans compte (AD-9) ; sans adresse e-mail dans le carnet de la PME, seul le SMS part. Le <b>canal SMS n’est pas branché</b> à <code>notification</code> (déjà noté par FE-168 et FE-176, réduction CH-P2 : ni WhatsApp).</li>
+  <li><b>6 · Le compte d’encaissement de la PME</b> (<b>B</b>, <b>D</b>) : le lien doit arriver sur <b>le compte de la PME</b> (PI-SPI ou FedaPay), pas sur celui de Prospera (même écart que FE-144 écart 1, pour une PME). La maquette montre TMoney et Moov Money sans les raccorder.</li>
+  <li><b>7 · Le planificateur</b> (<b>D</b>) : l’heure d’exécution, le fuseau (Lomé = UTC), la reprise après panne (la maquette traite chaque jour une fois et ne rattrape que les échéances de brouillon ou d’émission, jamais une relance passée) et les limites d’envoi par jour restent à fixer.</li>
+  <li><b>8 · Modèles de messages</b> (<b>D</b>, <b>C</b>) : les textes du SMS et de l’e-mail (ton, mention légale, désinscription) sont ceux de la maquette, à valider avec le cabinet ; le français seulement.</li>
+  <li><b>9 · Branchements dans FE-159, FE-167, FE-168, FE-171, FE-176</b> (<b>A</b>) : un bloc dans « Écritures proposées », une provenance dans le Brouillard, trois vues et un pied de facture dans « Mes ventes » ; les contrôles de FE-159, 160, 161, 167, 168, 169, 171, 172 et 176 restent à <code>[]</code>.</li>
+  <li><b>10 · Pas encore</b> : la facture certifiée OTR (après février, réduction CH-P5), les avoirs depuis le téléphone (ils se font avec le cabinet), le relevé de compte client, la lettre de relance en PDF, l’escalade vers un recouvrement.</li>
+  </ul></div>
+              <div class="dc-note" data-note><b>FE-177 · chiffres et contrôle.</b> Aucun montant n’est écrit à la main : <code>prototypes/exemples/generer-relances-fe177.py</code> lit les deux factures de FE-176 (<code>#vteData</code>), le plan unique d’Ets Kossi (<code>#planDossierData</code>), fabrique un paiement partiel (300 000 F par le lien sur FAC-2026-000143 : reste 207 400 F), un avoir (AV-2026-000001, 16 992 F sur FAC-2026-000144 : reste 152 928 F), le calendrier, une facture qui revient (modèle tiré de FAC-2026-000144 : chaque mois le 25, du 25/12/2026 au 25/03/2027, quatre échéances) et les quatre écritures proposées ; il <b>s’arrête</b> si un compte n’est pas au plan, si une écriture ne balance pas ou n’est pas le TTC de son fait, si un avoir ou un paiement dépasse le reste, ou si le nombre de relances à une date (4 au 28/12, 6 au 05/01, 10 au 30/01) n’est pas celui d’un calcul indépendant. <code>window.__lot8e177.verifier()</code> relit en direct : reste dû = TTC − avoirs − paiements ; jamais deux factures (ou brouillons) pour une échéance ; une relance par facture et par étape, à la date de l’échéance plus l’étape, au montant du reste à cette date, jamais après le paiement complet, jamais sur une facture non envoyée ; écritures équilibrées, au plan, au franc près des factures, avoirs et encaissements de FE-176 ; le Brouillard de FE-171 les liste une fois chacune ; rejouer le planificateur deux fois ne crée rien ; aucun code ni « undefined » à l’écran ; les réglages sont éteints sans le droit.</div>
+              <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-177).</b> (1) <b>Une facture qui revient est-elle émise toute seule ?</b> Non par défaut : un <b>brouillon à relire</b> (Komlan voit le montant avant que le client le reçoive) ; le réglage « émise et envoyée » existe pour une livraison identique chaque mois. (2) <b>Quel calendrier de relances ?</b> Défaut : 3 jours avant, le jour même, puis 7, 15 et 30 jours après ; deux canaux, SMS et e-mail ; une relance manuelle par jour au plus ; après 30 jours on s’arrête et on dit à Komlan de téléphoner. (3) <b>Un paiement partiel relance-t-il le reste ?</b> Oui par défaut (le client reçoit « il reste 207 400 F ») ; l’autre choix est de n’être relancé que pour la facture entière. (4) <b>Le client peut-il payer une partie ?</b> Oui par défaut, avec le même lien ; sinon, tout ou rien. (5) <b>Les ventes de la PME passent-elles seules en comptabilité ?</b> Non par défaut : écritures <b>proposées</b>, le cabinet valide (une à une ou en masse) ; passer seules serait plus rapide mais le cabinet n’aurait plus rien à contrôler.</div>
+              <div class="dc-note" data-note><b>Pour la démonstration (FE-177).</b> Aujourd’hui, c’est le lundi 30/11/2026. Ets Kossi Distribution a deux factures : FAC-2026-000143 (Épicerie du Marché de Hanoukopé, 507 400 F, <b>300 000 F déjà payés par le lien</b> le 27/11, <b>reste 207 400 F</b>) et FAC-2026-000144 (Boutique Chez Ablavi, 169 920 F moins un avoir de 16 992 F, <b>reste 152 928 F</b>), soit 360 328 F à recevoir, rien en retard. Une facture <b>revient déjà</b> : celle d’Ablavi, chaque mois le 25, brouillon à relire, jusqu’au 25/03/2027. <b>Le chemin en trois gestes</b> (rôle associé ou collaborateur, dossier Ets Kossi) : (1) onglet « Avec le client » → « Voir ses ventes sur son téléphone » → la carte <b>« Qui me doit de l’argent »</b> ; (2) ouvrir la facture d’Hanoukopé → <b>« Faire revenir cette facture chaque mois »</b> → « Émise et envoyée » → « Faire revenir » ; (3) dans le banc ci-dessous, <b>« Le temps passe : le 28/12 »</b> : les relances sont parties, la facture qui revient a fait son brouillon, et au cabinet les ventes attendent au <b>Brouillard</b> (« Ventes de l’entreprise »).
+                <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-177).</b> Chaque bouton ouvre « Mes ventes » dans le téléphone (sauf le dernier, qui ouvre le Brouillard). « Remettre à neuf » remet aussi FE-176 : les deux écrans partagent leurs factures. Le temps avance <b>jour après jour</b>, comme le planificateur.
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="neuf">Remettre à neuf (30/11)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="retard">Le temps passe : le 28/12 (relances parties, brouillon fait)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="longtemps">Le 30/01/2027 (cinq relances chacune)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="fin">Le 01/04/2027 (la facture qui revient est terminée)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="reprise">Le planificateur redémarre (trois fois : rien de plus)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="revient">Hanoukopé revient aussi, émise toute seule (le 05/01)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="brouillon">Le brouillon du 25/12 à relire</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="paiement">Hanoukopé paie le reste (les relances s’arrêtent)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="partiel">Ablavi paie 50 000 F (le reste est relancé)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="coupe">Ablavi : relances coupées (non envoyées)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="client">Ce que reçoit Hanoukopé (SMS seul, sans e-mail)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="clientmail">Ce que reçoit Ablavi (SMS et e-mail)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="pasinstallee">Offre pas installée</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="ferme">Module non ouvert pour le cabinet</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="lecture">Sans le droit : lecture seule</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="kofi">Je suis Kofi (collaborateur)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="awa">Je suis Awa (associée)</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-vtf-bench="ecritures">Les ventes d’Ets Kossi au Brouillard</button>
+                </div>
+                <span style="display:block;margin-top:0.4rem"><code>window.__lot8e177.verifier()</code> rend <code>[]</code> quand tout tient. Données : <code>prototypes/exemples/generer-relances-fe177.py</code>. Noms, e-mails, téléphones et liens sont factices.</span>
+              </div>
               </div>
 
               <div class="fin" data-dc-tabpanel="financement" data-fin-root hidden>
@@ -10073,6 +10198,7 @@
                        Un seul écran, dans l'Atelier, à côté de « Factures » : c'est là que FE-149 inscrit déjà les écritures au brouillard.
                        Un geste : « Passer les N écritures ». Chaque écriture dit d'où elle vient ; un lien ouvre la source. -->
                   <div class="atl-panel atl-body" data-atl-panel="ecritures" hidden>
+                    <div class="vtf-ecr" data-vtf-ecr hidden></div>
                     <div class="fac-wrap" data-ecr-root></div>
                     <script type="application/json" id="ecrData">{"auj":"2026-11-29","clos":"2026-07-31","comptas":[{"id":"kossi","nom":"Ets Kossi Distribution","court":"Ets Kossi Distribution","exercice":2026},{"id":"cabinet","nom":"Cabinet Diallo & Associés","court":"Notre propre comptabilité","exercice":2026}],"choixProduit":["706","707"],"ecritures":[{"id":"E-HON-2026-000001","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-02-09","piece":"HON-2026-000001","libelle":"Facture HON-2026-000001 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000001","id":"F-001","texte":"De la facture HON-2026-000001","montant":295000},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":295000,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Forfait de mise en place","debit":0,"credit":250000,"nature":"Forfait de mise en place","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":45000}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-02-09","total":295000},{"id":"E-ENC-HON-2026-000001-2026-02-20","compta":"cabinet","origine":"ENCAISSEMENT","journal":"BQ","date":"2026-02-20","piece":"HON-2026-000001","libelle":"Encaissement par virement · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000001","id":"F-001","texte":"De l'encaissement affecté à la facture HON-2026-000001","montant":295000},"lignes":[{"compte":"521","lib":"Encaissement par virement","debit":295000,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":295000,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000001","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-02-20","total":295000},{"id":"E-HON-2026-000002","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-03-01","piece":"HON-2026-000002","libelle":"Facture HON-2026-000002 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000002","id":"F-002","texte":"De la facture HON-2026-000002","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — mars 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — mars 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-03-01","total":100300},{"id":"E-ENC-HON-2026-000002-2026-03-10","compta":"cabinet","origine":"ENCAISSEMENT","journal":"BQ","date":"2026-03-10","piece":"HON-2026-000002","libelle":"Encaissement par virement · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000002","id":"F-002","texte":"De l'encaissement affecté à la facture HON-2026-000002","montant":100300},"lignes":[{"compte":"521","lib":"Encaissement par virement","debit":100300,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":100300,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000002","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-03-10","total":100300},{"id":"E-HON-2026-000003","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-03-12","piece":"HON-2026-000003","libelle":"Facture HON-2026-000003 · Pharmacie du Golfe","source":{"type":"facture","ref":"HON-2026-000003","id":"F-011","texte":"De la facture HON-2026-000003","montant":236000},"lignes":[{"compte":"411","lib":"Pharmacie du Golfe","debit":236000,"credit":0,"aux":"Pharmacie du Golfe","nif":"1000512880"},{"compte":"706","lib":"Forfait de mise en place","debit":0,"credit":200000,"nature":"Forfait de mise en place","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":36000}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-03-12","total":236000},{"id":"E-ENC-HON-2026-000003-2026-03-25","compta":"cabinet","origine":"ENCAISSEMENT","journal":"BQ","date":"2026-03-25","piece":"HON-2026-000003","libelle":"Encaissement par virement · Pharmacie du Golfe","source":{"type":"facture","ref":"HON-2026-000003","id":"F-011","texte":"De l'encaissement affecté à la facture HON-2026-000003","montant":236000},"lignes":[{"compte":"521","lib":"Encaissement par virement","debit":236000,"credit":0},{"compte":"411","lib":"Pharmacie du Golfe","debit":0,"credit":236000,"aux":"Pharmacie du Golfe","nif":"1000512880"}],"lettrage":{"avec":"HON-2026-000003","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-03-25","total":236000},{"id":"E-HON-2026-000004","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-04-01","piece":"HON-2026-000004","libelle":"Facture HON-2026-000004 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000004","id":"F-003","texte":"De la facture HON-2026-000004","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — avril 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — avril 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-04-01","total":100300},{"id":"E-HON-2026-000005","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-04-01","piece":"HON-2026-000005","libelle":"Facture HON-2026-000005 · Pharmacie du Golfe","source":{"type":"facture","ref":"HON-2026-000005","id":"F-012","texte":"De la facture HON-2026-000005","montant":141600},"lignes":[{"compte":"411","lib":"Pharmacie du Golfe","debit":141600,"credit":0,"aux":"Pharmacie du Golfe","nif":"1000512880"},{"compte":"706","lib":"Suivi fiscal trimestriel — 2e trimestre 2026","debit":0,"credit":120000,"nature":"Suivi fiscal trimestriel — 2e trimestre 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":21600}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-04-01","total":141600},{"id":"E-ENC-HON-2026-000004-2026-04-10","compta":"cabinet","origine":"ENCAISSEMENT","journal":"MM","date":"2026-04-10","piece":"HON-2026-000004","libelle":"Encaissement par mobile money · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000004","id":"F-003","texte":"De l'encaissement affecté à la facture HON-2026-000004","montant":100300},"lignes":[{"compte":"552","lib":"Encaissement par mobile money","debit":100300,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":100300,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000004","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-04-10","total":100300},{"id":"E-ENC-HON-2026-000005-2026-04-13","compta":"cabinet","origine":"ENCAISSEMENT","journal":"BQ","date":"2026-04-13","piece":"HON-2026-000005","libelle":"Encaissement par virement · Pharmacie du Golfe","source":{"type":"facture","ref":"HON-2026-000005","id":"F-012","texte":"De l'encaissement affecté à la facture HON-2026-000005","montant":141600},"lignes":[{"compte":"521","lib":"Encaissement par virement","debit":141600,"credit":0},{"compte":"411","lib":"Pharmacie du Golfe","debit":0,"credit":141600,"aux":"Pharmacie du Golfe","nif":"1000512880"}],"lettrage":{"avec":"HON-2026-000005","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-04-13","total":141600},{"id":"E-HON-2026-000006","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-05-01","piece":"HON-2026-000006","libelle":"Facture HON-2026-000006 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000006","id":"F-004","texte":"De la facture HON-2026-000006","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — mai 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — mai 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-05-01","total":100300},{"id":"E-ENC-HON-2026-000006-2026-05-10","compta":"cabinet","origine":"ENCAISSEMENT","journal":"BQ","date":"2026-05-10","piece":"HON-2026-000006","libelle":"Encaissement par virement · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000006","id":"F-004","texte":"De l'encaissement affecté à la facture HON-2026-000006","montant":100300},"lignes":[{"compte":"521","lib":"Encaissement par virement","debit":100300,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":100300,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000006","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-05-10","total":100300},{"id":"E-HON-2026-000007","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-06-01","piece":"HON-2026-000007","libelle":"Facture HON-2026-000007 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000007","id":"F-005","texte":"De la facture HON-2026-000007","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — juin 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — juin 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-06-01","total":100300},{"id":"E-ENC-HON-2026-000007-2026-06-10","compta":"cabinet","origine":"ENCAISSEMENT","journal":"MM","date":"2026-06-10","piece":"HON-2026-000007","libelle":"Encaissement par mobile money · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000007","id":"F-005","texte":"De l'encaissement affecté à la facture HON-2026-000007","montant":100300},"lignes":[{"compte":"552","lib":"Encaissement par mobile money","debit":100300,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":100300,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000007","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-06-10","total":100300},{"id":"E-HON-2026-000008","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-07-01","piece":"HON-2026-000008","libelle":"Facture HON-2026-000008 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000008","id":"F-006","texte":"De la facture HON-2026-000008","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — juillet 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — juillet 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-07-01","total":100300},{"id":"E-HON-2026-000009","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-07-01","piece":"HON-2026-000009","libelle":"Facture HON-2026-000009 · Pharmacie du Golfe","source":{"type":"facture","ref":"HON-2026-000009","id":"F-013","texte":"De la facture HON-2026-000009","montant":141600},"lignes":[{"compte":"411","lib":"Pharmacie du Golfe","debit":141600,"credit":0,"aux":"Pharmacie du Golfe","nif":"1000512880"},{"compte":"706","lib":"Suivi fiscal trimestriel — 3e trimestre 2026","debit":0,"credit":120000,"nature":"Suivi fiscal trimestriel — 3e trimestre 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":21600}],"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-07-01","total":141600},{"id":"E-ENC-HON-2026-000008-2026-07-10","compta":"cabinet","origine":"ENCAISSEMENT","journal":"BQ","date":"2026-07-10","piece":"HON-2026-000008","libelle":"Encaissement par virement · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000008","id":"F-006","texte":"De l'encaissement affecté à la facture HON-2026-000008","montant":100300},"lignes":[{"compte":"521","lib":"Encaissement par virement","debit":100300,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":100300,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000008","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-07-10","total":100300},{"id":"E-ENC-HON-2026-000009-2026-07-13","compta":"cabinet","origine":"ENCAISSEMENT","journal":"BQ","date":"2026-07-13","piece":"HON-2026-000009","libelle":"Encaissement par virement · Pharmacie du Golfe","source":{"type":"facture","ref":"HON-2026-000009","id":"F-013","texte":"De l'encaissement affecté à la facture HON-2026-000009","montant":141600},"lignes":[{"compte":"521","lib":"Encaissement par virement","debit":141600,"credit":0},{"compte":"411","lib":"Pharmacie du Golfe","debit":0,"credit":141600,"aux":"Pharmacie du Golfe","nif":"1000512880"}],"lettrage":{"avec":"HON-2026-000009","mode":"TOTAL","reste":0},"statut":"PASSEE","validePar":"Awa Diallo","valideLe":"2026-07-13","total":141600},{"id":"E-HON-2026-000010","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-08-01","piece":"HON-2026-000010","libelle":"Facture HON-2026-000010 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000010","id":"F-007","texte":"De la facture HON-2026-000010","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — août 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — août 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PROPOSEE","total":100300},{"id":"E-ENC-HON-2026-000010-2026-08-10","compta":"cabinet","origine":"ENCAISSEMENT","journal":"MM","date":"2026-08-10","piece":"HON-2026-000010","libelle":"Encaissement par mobile money · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000010","id":"F-007","texte":"De l'encaissement affecté à la facture HON-2026-000010","montant":100300},"lignes":[{"compte":"552","lib":"Encaissement par mobile money","debit":100300,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":100300,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000010","mode":"TOTAL","reste":0},"statut":"PROPOSEE","total":100300},{"id":"E-HON-2026-000011","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-09-01","piece":"HON-2026-000011","libelle":"Facture HON-2026-000011 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000011","id":"F-008","texte":"De la facture HON-2026-000011","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — septembre 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — septembre 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PROPOSEE","total":100300},{"id":"E-HON-2026-000012","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-10-01","piece":"HON-2026-000012","libelle":"Facture HON-2026-000012 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000012","id":"F-009","texte":"De la facture HON-2026-000012","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — octobre 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — octobre 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PROPOSEE","total":100300},{"id":"E-HON-2026-000013","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-10-01","piece":"HON-2026-000013","libelle":"Facture HON-2026-000013 · Pharmacie du Golfe","source":{"type":"facture","ref":"HON-2026-000013","id":"F-014","texte":"De la facture HON-2026-000013","montant":141600},"lignes":[{"compte":"411","lib":"Pharmacie du Golfe","debit":141600,"credit":0,"aux":"Pharmacie du Golfe","nif":"1000512880"},{"compte":null,"lib":"Suivi fiscal trimestriel — 4e trimestre 2026","debit":0,"credit":120000,"nature":"Suivi fiscal trimestriel — 4e trimestre 2026","aChoisir":true},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":21600}],"statut":"PROPOSEE","total":141600},{"id":"E-ENC-HON-2026-000012-2026-10-20","compta":"cabinet","origine":"ENCAISSEMENT","journal":"CA","date":"2026-10-20","piece":"HON-2026-000012","libelle":"Encaissement en espèces · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000012","id":"F-009","texte":"De l'encaissement affecté à la facture HON-2026-000012","montant":50000},"lignes":[{"compte":"571","lib":"Encaissement en espèces","debit":50000,"credit":0},{"compte":"411","lib":"Ets Kossi Distribution","debit":0,"credit":50000,"aux":"Ets Kossi Distribution","nif":"1000745307"}],"lettrage":{"avec":"HON-2026-000012","mode":"PARTIEL","reste":50300},"statut":"PROPOSEE","total":50000},{"id":"E-HON-2026-000014","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-11-01","piece":"HON-2026-000014","libelle":"Facture HON-2026-000014 · Ets Kossi Distribution","source":{"type":"facture","ref":"HON-2026-000014","id":"F-010","texte":"De la facture HON-2026-000014","montant":100300},"lignes":[{"compte":"411","lib":"Ets Kossi Distribution","debit":100300,"credit":0,"aux":"Ets Kossi Distribution","nif":"1000745307"},{"compte":"706","lib":"Suivi comptable mensuel — novembre 2026","debit":0,"credit":85000,"nature":"Suivi comptable mensuel — novembre 2026","aChoisir":false},{"compte":"443","lib":"TVA facturée à 18 %","debit":0,"credit":15300}],"statut":"PROPOSEE","total":100300},{"id":"E-AVO-2026-000001","compta":"cabinet","origine":"FACTURE_EMISE","journal":"VE","date":"2026-11-10","piece":"AVO-2026-000001","libelle":"Avoir AVO-2026-000001 · Pharmacie du Golfe","source":{"type":"facture","ref":"AVO-2026-000001","id":"F-013","texte":"De l'avoir AVO-2026-000001 (sur la facture HON-2026-000009)","montant":59000},"lignes":[{"compte":"706","lib":"Remise accordée","debit":50000,"credit":0},{"compte":"443","lib":"TVA facturée à 18 %","debit":9000,"credit":0},{"compte":"411","lib":"Pharmacie du Golfe","debit":0,"credit":59000,"aux":"Pharmacie du Golfe","nif":"1000512880"}],"liee":"HON-2026-000009","partiel":true,"statut":"PROPOSEE","total":59000},{"id":"E-CES-1","compta":"kossi","origine":"AMORTISSEMENT","journal":"OD","date":"2025-06-30","piece":"CESSION-i13","libelle":"Cession de la camionnette · dotation jusqu'à la sortie","source":{"type":"plan","ref":"Camionnette de livraison","id":"i13","texte":"De la cession de la camionnette (30/06/2025), dotation jusqu'à la sortie","montant":90000},"lignes":[{"compte":"681","lib":"Dotation du 01/01 au 30/06/2025 (180 jours)","debit":90000,"credit":0},{"compte":"2845","lib":"Amortissements du matériel de transport","debit":0,"credit":90000}],"statut":"PROPOSEE","exercice":2025,"cession":1,"total":90000},{"id":"E-CES-2","compta":"kossi","origine":"AMORTISSEMENT","journal":"OD","date":"2025-06-30","piece":"CESSION-i13","libelle":"Cession de la camionnette · sortie du bien","source":{"type":"plan","ref":"Camionnette de livraison","id":"i13","texte":"De la cession de la camionnette (30/06/2025), sortie du bien","montant":540000},"lignes":[{"compte":"2845","lib":"Amortissements du matériel de transport","debit":495000,"credit":0},{"compte":"812","lib":"Valeurs comptables des cessions d'immobilisations","debit":45000,"credit":0},{"compte":"245","lib":"Matériel de transport","debit":0,"credit":540000}],"statut":"PROPOSEE","exercice":2025,"cession":2,"total":540000},{"id":"E-CES-3","compta":"kossi","origine":"AMORTISSEMENT","journal":"OD","date":"2025-06-30","piece":"CESSION-i13","libelle":"Cession de la camionnette · prix de vente","source":{"type":"plan","ref":"Camionnette de livraison","id":"i13","texte":"De la cession de la camionnette (30/06/2025), prix de vente","montant":300000},"lignes":[{"compte":"485","lib":"Créances sur cessions d'immobilisations","debit":300000,"credit":0},{"compte":"822","lib":"Produits des cessions d'immobilisations","debit":0,"credit":300000}],"statut":"PROPOSEE","exercice":2025,"cession":3,"total":300000},{"id":"E-DOT-2025","compta":"kossi","origine":"AMORTISSEMENT","journal":"OD","date":"2025-12-31","piece":"DOT-2025","libelle":"Dotations aux amortissements 2025","source":{"type":"plan","ref":"registre 2025","id":null,"texte":"Du plan d'amortissement du registre (exercice 2025)","montant":685000},"lignes":[{"compte":"681","lib":"Dotations de l'exercice 2025","debit":685000,"credit":0},{"compte":"2813","lib":"Amortissements des logiciels","debit":0,"credit":80000},{"compte":"2831","lib":"Amortissements des bâtiments","debit":0,"credit":200000},{"compte":"2835","lib":"Amortissements des aménagements","debit":0,"credit":140000},{"compte":"2841","lib":"Amortissements du matériel","debit":0,"credit":115000},{"compte":"2844","lib":"Amortissements du mobilier et du matériel de bureau","debit":0,"credit":50000},{"compte":"2845","lib":"Amortissements du matériel de transport","debit":0,"credit":100000}],"statut":"PROPOSEE","exercice":2025,"total":685000},{"id":"E-PAIE-2026-09","compta":"kossi","origine":"PAIE","journal":"OD","date":"2026-09-30","piece":"PAIE-2026-09","libelle":"Paie de septembre 2026 · 6 bulletins","source":{"type":"paie","ref":"2026-09","texte":"De la paie de septembre 2026, clôturée le 02/10","montant":1466938},"lignes":[{"compte":"661","lib":"Salaires bruts du mois","debit":1197500,"credit":0},{"compte":"664","lib":"Cotisations patronales (CNSS et AMU)","debit":269438,"credit":0},{"compte":"422","lib":"Net à payer au personnel","debit":0,"credit":1064630},{"compte":"431","lib":"À verser à la CNSS (part salarié et part employeur)","debit":0,"credit":257463},{"compte":"433","lib":"À verser pour l'AMU (part salarié et part employeur)","debit":0,"credit":119750},{"compte":"447","lib":"Impôt retenu sur les salaires, à reverser","debit":0,"credit":25095}],"statut":"PROPOSEE","livre":{"cout":1466938,"brut":1197500,"net":1064630},"total":1466938},{"id":"E-PAIE-2026-10","compta":"kossi","origine":"PAIE","journal":"OD","date":"2026-10-31","piece":"PAIE-2026-10","libelle":"Paie de octobre 2026 · 6 bulletins","source":{"type":"paie","ref":"2026-10","texte":"De la paie de octobre 2026, clôturée le 03/11","montant":1491438},"lignes":[{"compte":"661","lib":"Salaires bruts du mois","debit":1217500,"credit":0},{"compte":"664","lib":"Cotisations patronales (CNSS et AMU)","debit":273938,"credit":0},{"compte":"422","lib":"Net à payer au personnel","debit":0,"credit":1072830},{"compte":"421","lib":"Avances et retenues reprises sur le net","debit":0,"credit":10000},{"compte":"431","lib":"À verser à la CNSS (part salarié et part employeur)","debit":0,"credit":261763},{"compte":"433","lib":"À verser pour l'AMU (part salarié et part employeur)","debit":0,"credit":121750},{"compte":"447","lib":"Impôt retenu sur les salaires, à reverser","debit":0,"credit":25095}],"statut":"PROPOSEE","livre":{"cout":1491438,"brut":1217500,"net":1072830},"total":1491438}],"registre":{"dotation2025":775000,"ordinaires":685000,"cession":90000,"prix":300000,"vnc":45000,"plusValue":255000}}</script>
                   <div class="dc-note" data-note><b>FE-159 · les écritures proposées par les flux.</b> Onglet « Écritures proposées » de l’Atelier, juste après « Factures » (FE-149), pour <code>prospera-comptabilite-service</code> (STORY-1143 → 1146, lot 8 de C : <b>aucune des quatre stories n’est commencée</b>). Placement : l’Atelier est l’endroit où le comptable inscrit déjà les écritures proposées des factures déposées et où il les valide ; une écriture née d’un flux est de la même famille (proposée, jamais passée seule), donc le même endroit, avec le même geste. Un onglet de plus dans la fiche dossier aurait séparé ce qui se passe au même brouillard.
@@ -42703,8 +42829,8 @@
       var elD = document.getElementById('broData'), root = document.querySelector('[data-bro-root]');
       if (!elD || !root) return;
       var D0 = JSON.parse(elD.textContent), S = null, U = null;
-      var PROV = { facture: 'Facture', flux: 'Flux', import: 'Import', regle: 'Règle', regul: 'Régularisation', recurrente: 'Récurrente', modele: 'Lu par l’assistant' };
-      var PCLS = { facture: 'info', flux: 'mute', import: 'warn', regle: 'ok', regul: 'mute', recurrente: 'info', modele: 'warn' };
+      var PROV = { facture: 'Facture', flux: 'Flux', import: 'Import', regle: 'Règle', regul: 'Régularisation', recurrente: 'Récurrente', modele: 'Lu par l’assistant', vente: 'Ventes de l’entreprise' };
+      var PCLS = { facture: 'info', flux: 'mute', import: 'warn', regle: 'ok', regul: 'mute', recurrente: 'info', modele: 'warn', vente: 'ok' };
       var JNOM = { ACH: 'Achats', VTE: 'Ventes', VE: 'Ventes', BQ: 'Banque', MM: 'Mobile money', CA: 'Caisse', OD: 'Opérations diverses' };
       var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
       function cp(o) { return JSON.parse(JSON.stringify(o)); }
@@ -42764,6 +42890,7 @@
           out.push({ id: 'F149:' + x.id, src: 'F149', o: x, w: w, compta: 'kossi', prov: rg ? 'regle' : 'facture', provTxt: rg ? 'Règle n° ' + w.source.regle + ' · ' + (w.source.texte || '') : 'Facture déposée', date: x.date, lib: x.libelle, journal: String(x.num).indexOf('VTE') === 0 ? 'VTE' : 'ACH', lignes: lignesFac(x, w), val: x.statut === 'VALIDEE', par: x.validePar || '', le: x.valideLe || '', piece: true, pieceTxt: 'Pièce ' + x.ref });
         });
         var g172 = ok_(function () { return window.__lot8d172 && window.__lot8d172.brouillard(); }); if (g172) g172.forEach(function (e) { out.push(e); });
+        var g177 = ok_(function () { return window.__lot8e177 && window.__lot8e177.brouillard(); }); if (g177) g177.forEach(function (e) { out.push(e); });
         out.forEach(function (e) { e.debit = 0; e.credit = 0; e.lignes.forEach(function (l) { e.debit += l.debit; e.credit += l.credit; }); e.total = Math.max(e.debit, e.credit); });
         return out;
       }
@@ -42802,6 +42929,7 @@
         }
         if (g === 'supprimer') {
           if (e.val) return 'Elle est déjà validée : on ne la supprime pas, on la contre-passe.';
+          if (e.src === 'F177') return 'Elle vient d’une vente de l’entreprise (' + e.provTxt + ') : on corrige la facture ou l’avoir à la source, on ne la supprime pas d’ici.';
           if (e.src === 'F159') return 'Prospera l’a calculée (' + e.provTxt.toLowerCase() + ') : on corrige la source, on ne la supprime pas d’ici.';
           if (e.src === 'F160') return 'Elle vient de la clôture du mois : on la reprend là-bas, pas d’ici.';
           return null;
@@ -42832,6 +42960,7 @@
           else if (e.src === 'F160') { o.statut = 'PASSEE'; o.validePar = q; o.valideLe = d; if (o.contre) o.contre.statut = 'PROPOSEE'; }
           else if (e.src === 'F169') { o.statut = 'VALIDEE'; o.validePar = q; o.valideLe = d; }
           else if (e.src === 'F172') { window.__lot8d172.accepter(o, q, d, rp); }
+          else if (e.src === 'F177') { window.__lot8e177.accepter(o, q, d, rp); }
           else {
             f = f149(); o.statut = 'VALIDEE'; o.numDef = (String(o.num).indexOf('VTE') === 0 ? 'VTE-' : 'ACH-') + ('000000' + (f.S.defn++)).slice(-6); o.validePar = q; o.valideLe = d;
             var m = o.mem && f.MEM ? memE(f.MEM, o.mem) : null;
@@ -42843,7 +42972,7 @@
           t = cible(e); S.modif[e.id] = true;
           if (e.src === 'F159') { o.lignes[t.i].compte = cpt; o.lignes[t.i].modifie = true; o.lignes[t.i].aChoisir = false; }
           else if (e.src === 'F160') { o.lignes[t.i].compte = cpt; if (o.contre && o.contre.lignes[t.i]) o.contre.lignes[t.i].compte = cpt; if (o.compteCharge) o.compteCharge = cpt; }
-          else if (e.src === 'F169' || e.src === 'F172') { o.lignes[t.i].compte = cpt; }
+          else if (e.src === 'F169' || e.src === 'F172' || e.src === 'F177') { o.lignes[t.i].compte = cpt; }
           else { w = e.w; if (w) { w.compte = cpt; w.compteChange = true; if (w.L) w.L.forEach(function (l) { if (l.role === 'CHARGE' || l.role === 'PRODUIT') { l.compte = cpt; l.mod = true; } }); } else S.sur[o.id] = cpt; }
         } else if (g === 'supprimer') {
           if (e.src === 'F172') { window.__lot8d172.retirer(o); }
@@ -42899,7 +43028,7 @@
       }
       function choisir() { U.sel = {}; visibles().forEach(function (e) { if (!e.val) U.sel[e.id] = true; }); U.auto = true; }
       function aReporter() { return Object.keys(U.sel).filter(function (k) { return U.sel[k]; }).map(parId).filter(function (e) { return e && !refus(e, 'reporter'); }); }
-      function revenable(e) { return e.src !== 'F172' && e.src !== 'F160' && !e.contre && e.lignes.length >= 2 && e.lignes.length <= 3 && e.debit === e.credit && e.lignes.every(function (l) { return l.compte; }); }
+      function revenable(e) { return e.src !== 'F172' && e.src !== 'F177' && e.src !== 'F160' && !e.contre && e.lignes.length >= 2 && e.lignes.length <= 3 && e.debit === e.credit && e.lignes.every(function (l) { return l.compte; }); }
       function nSel() { return Object.keys(U.sel).filter(function (k) { return U.sel[k]; }).length; }
       function importsActifs(c) { var s = s169(), out = []; if (!s) return out; (s.imports[c] || []).forEach(function (i) { if (!i.retire && s.brou[c].some(function (x) { return x.import === i.id && x.statut !== 'VALIDEE'; })) out.push(i); }); return out; }
       function pastille() {
@@ -43058,7 +43187,7 @@
         });
         /* une seule source par fait : chaque écriture des sources est listée une fois */
         var a = s159(), b = s160(), c = s169(), f = f149(), n = 0;
-        if (a) n += a.ecritures.length; if (b) ['kossi', 'cabinet'].forEach(function (z) { n += (b.regul[z] || []).length + (b.regul[z] || []).filter(contreListee).length; }); if (c) ['kossi', 'cabinet'].forEach(function (z) { n += c.brou[z].length; }); if (f) n += f.S.brouillards.length; n += ok_(function () { return window.__lot8d172.brouillard().length; }) || 0;
+        if (a) n += a.ecritures.length; if (b) ['kossi', 'cabinet'].forEach(function (z) { n += (b.regul[z] || []).length + (b.regul[z] || []).filter(contreListee).length; }); if (c) ['kossi', 'cabinet'].forEach(function (z) { n += c.brou[z].length; }); if (f) n += f.S.brouillards.length; n += ok_(function () { return window.__lot8d172.brouillard().length; }) || 0; n += ok_(function () { return window.__lot8e177.brouillard().length; }) || 0;
         if (n !== T.length) bad.push('la liste (' + T.length + ') ne retrouve pas les sources (' + n + ')');
         if (f) T.forEach(function (e) { if (e.src === 'F149' && !e.val && e.debit !== e.o.debit) bad.push(e.lib + ' : lignes ' + e.debit + ' ≠ total de FE-149 ' + e.o.debit); });
         /* la piste : une ligne par écriture, l'action citée ; ok + refus = taille de la sélection */
@@ -43092,13 +43221,13 @@
           if (U.res) { var sentence = root.querySelector('[data-bro-res] b'); if (!sentence || !sentence.textContent) bad.push('écran : le résultat n’a pas de phrase'); }
         } else if (root.querySelector('[data-bro-act]:not([data-bro-act="demander"])')) bad.push('module non ouvert : des gestes sont proposés');
         /* les écrans voisins relisent les mêmes écritures et tiennent encore */
-        ['__lot8c159', '__lot8c160', '__lot8c161', '__lot8d169', '__lot8d172'].forEach(function (nm) { try { var v2 = window[nm] && window[nm].verifier(); if (v2 && v2.length) bad.push(nm + ' : ' + v2.join(' | ')); } catch (x2) { bad.push(nm + ' : ' + x2.message); } });
+        ['__lot8c159', '__lot8c160', '__lot8c161', '__lot8d169', '__lot8d172', '__lot8e177'].forEach(function (nm) { try { var v2 = window[nm] && window[nm].verifier(); if (v2 && v2.length) bad.push(nm + ' : ' + v2.join(' | ')); } catch (x2) { bad.push(nm + ' : ' + x2.message); } });
         return bad;
       }
 
       /* ═════ Banc d'essai ═════ */
       function voisins() {
-        ['__lot8c159', '__lot8c160', '__lot8c161', '__lot8c162', '__lot8c163', '__lot8d169', '__lot8d172'].forEach(function (nm) { try { if (window[nm] && window[nm].rejouer) window[nm].rejouer(); } catch (x) { /* l'écran voisin n'est pas là */ } });
+        ['__lot8c159', '__lot8c160', '__lot8c161', '__lot8c162', '__lot8c163', '__lot8d169', '__lot8d172', '__lot8e177'].forEach(function (nm) { try { if (window[nm] && window[nm].rejouer) window[nm].rejouer(); } catch (x) { /* l'écran voisin n'est pas là */ } });
         var fb = document.querySelector('[data-fac-bench="depot"]'); if (fb) fb.click();
       }
       function aller() { var tb = document.querySelector('.atl-tab[data-atl-tab="brouillard"]'); if (tb) tb.click(); }
@@ -45392,13 +45521,14 @@
       return '<li><button type="button" class="vte-row" data-vte-act="ouvrir" data-id="' + d.id + '" data-vte-doc-id="' + d.id + '"><span class="vte-row-t"><b>' + esc(d.numero || (d.type === 'PROFORMA' ? 'Proforma' : 'Devis') + ' sans numéro') + '</b>' + (d.type === 'PROFORMA' ? ' <i class="vte-pro">proforma</i>' : '') + '<small>' + esc(cl ? cl.nom : '') + '</small></span><span class="vte-row-m">' + f(d.ttc) + badge(d) + '</span></button></li>';
     }
     function rangFacture(fa) {
-      return '<li><button type="button" class="vte-row" data-vte-act="ouvrir-f" data-id="' + fa.id + '" data-vte-fact-id="' + fa.id + '"><span class="vte-row-t"><b>' + esc(fa.numero) + '</b><small>' + esc(client(fa.client).nom) + '</small></span><span class="vte-row-m">' + f(fa.ttc) + '<span class="vte-b vte-b-FAIT">' + (fa.envoyeeLe ? 'Envoyée' : 'À envoyer') + '</span></span></button></li>';
+      return '<li><button type="button" class="vte-row" data-vte-act="ouvrir-f" data-id="' + fa.id + '" data-vte-fact-id="' + fa.id + '"><span class="vte-row-t"><b>' + esc(fa.numero) + '</b><small>' + esc(client(fa.client).nom) + '</small></span><span class="vte-row-m">' + f(fa.ttc) + '<span class="vte-b vte-b-FAIT">' + (fa.envoyeeLe ? 'Envoyée' : 'À envoyer') + '</span>' + (window.__lot8e177 ? window.__lot8e177.puce(fa.id) : '') + '</span></button></li>';
     }
     function vueListe() {
       var h = '', af = aFaire().concat(S.docs.filter(function (d) { return d.etat === 'BROUILLON'; }), liensPerdus());
       h += '<h3 class="pme-h">Mes ventes</h3><p class="pme-sub">' + (af.length ? 'Il y a ' + pl(af.length, 'chose', 'choses') + ' à faire.' : 'Tout est à jour.') + '</p>';
       if (S.bienvenue) h += note('Votre cabinet vient d’ouvrir la facturation chez vous. Faites votre premier devis.', false);
       if (U.msg) h += note(U.msg, U.ko);
+      if (window.__lot8e177) h += window.__lot8e177.carteListe(U);
       h += big('nouveau', 'Faire un devis', IC.doc, peutEmettre() ? '' : ' disabled');
       h += '<p class="pme-ligne pme-centre-h">' + (peutEmettre() ? '<button type="button" class="pme-lien" data-vte-act="nouveau-pro">Faire une proforma</button>' : '') + '</p>';
       if (!peutEmettre()) h += '<p class="pme-warn" data-vte-lecture>' + IC.lock + '<span>Vous pouvez lire vos ventes, pas en créer. Demandez ce droit au cabinet.</span></p>';
@@ -45459,7 +45589,7 @@
       h += '<p class="pme-ligne"><button type="button" class="pme-lien" data-vte-act="' + (U.depuis ? 'retour-doc' : 'retour') + '">' + IC.back + ' ' + (U.depuis ? 'Le ' + NOMS[d.type] : 'Mes ventes') + '</button></p>';
       h += '<p class="pme-ligne"><span class="pme-h" style="font-size:1.1rem">' + esc(fa.numero) + '</span><span class="vte-b vte-b-FAIT">' + (fa.envoyeeLe ? 'Envoyée' : 'À envoyer') + '</span></p>';
       if (U.msg) h += note(U.msg, U.ko);
-      h += docHtml(null, fa) + mentionsHtml(fa);
+      h += docHtml(null, fa) + (window.__lot8e177 ? window.__lot8e177.piedFacture(fa) : '') + mentionsHtml(fa);
       h += '<p class="pme-sub vte-val" data-vte-fixe>' + IC.lock + ' Une facture émise ne se modifie plus. Une erreur se corrige par un avoir, avec votre cabinet.' + (d ? ' Faite à partir du ' + NOMS[d.type] + ' ' + esc(d.numero) + ', accepté par ' + esc(d.acceptation.par) + '.' : '') + '</p>';
       if (!fa.envoyeeLe) h += big('envoyer-f', 'Envoyer à ' + esc(cl.contact || cl.nom), '', ' data-id="' + fa.id + '"' + (peutEmettre() ? '' : ' disabled'));
       else h += '<p class="pme-sub">Envoyée le ' + jjmm(fa.envoyeeLe) + '.</p>';
@@ -45476,6 +45606,7 @@
       else if (U.vue === 'nouveau' && U.form) h = vueForm();
       else if (U.vue === 'doc') h = vueDoc();
       else if (U.vue === 'facture') h = vueFacture();
+      else if (window.__lot8e177 && window.__lot8e177.vues.indexOf(U.vue) >= 0) h = window.__lot8e177.html(U);
       else h = vueListe();
       return '<div class="vte-tel" data-vte-root data-vte-tel data-vte-vue="' + (ouvertOk() ? U.vue : 'ferme') + '">' + h + '</div>';
     }
@@ -45522,6 +45653,7 @@
         h += '<p class="avc-sub">Installée le ' + jjmmaa(S.installeeLe) + ' par ' + esc(S.installePar) + ' · les factures continuent après ' + esc(numero('FACTURE', S.reprise.dernier)) + ' · prochaine : <b data-vte-cab-prochain>' + esc(prochain('FACTURE')) + '</b></p></div><span class="avc-pill info">Installée</span></div>';
         h += '<p class="avc-sub" data-vte-cab-chiffres>' + (nAt ? pl(nAt, 'devis attend', 'devis attendent') + ' une réponse' : 'Aucun devis en attente') + ' · ' + (nA ? pl(nA, 'accepté à transformer', 'acceptés à transformer') : 'rien à transformer') + ' · ' + pl(nF, 'facture émise', 'factures émises') + '.</p>';
         if (C.msg) h += '<p class="avc-msg-' + (C.ko ? 'bad' : 'ok') + '" data-vte-cab-msg>' + (C.ko ? IC.warn : IC.ok) + ' ' + esc(C.msg) + '</p>';
+        if (window.__lot8e177) h += window.__lot8e177.cabinetLigne();
         h += '<div class="avc-acts"><button type="button" class="btn btn-ghost btn-sm" data-vte-cab-act="voir">' + IC.eye + ' Voir ses ventes sur son téléphone</button></div></section>';
       }
       return h;
@@ -45564,7 +45696,7 @@
         case 'facturer': r = facturer(id); dire(r); if (r.ok) { U.depuis = false; U.vue = 'facture'; U.sel = r.facture.id; U.depuis = true; } break;
         case 'envoyer-f': r = envoyerFacture(id); dire(r); break;
         case 'voir-client': ouvrirPage(id); return 'ov';
-        default: return false;
+        default: return window.__lot8e177 ? window.__lot8e177.agir(a, id, el, U) : false;
       }
       if (a !== 'demander') S.bienvenue = false;
       return LEGER[a] ? 'leger' : 'plein';
@@ -45623,7 +45755,7 @@
       u = B7.vue();
       if (B7.etat().ouvert && u && !u.slot) { b = document.querySelector('[data-avc-root] [data-avc-act="slot"]'); if (b) b.click(); } else majTout();
     }
-    function remettre() { S = neuf(); U = uNeuf(); rendOv(); }
+    function remettre() { S = neuf(); U = uNeuf(); rendOv(); if (window.__lot8e177) window.__lot8e177.rejouer(); }
     remettre();
     var seg = document.getElementById('roleSeg'); if (seg) seg.addEventListener('click', function () { setTimeout(majTout, 0); });
 
@@ -45772,6 +45904,705 @@
       logique: { creer: creer, envoyerBrouillon: envoyerBrouillon, renvoyerLien: renvoyerLien, annuler: annuler, accepter: accepter, refuser: refuser, facturer: facturer, envoyerFacture: envoyerFacture, installer: installer, demander: demander, calcul: calcul, etatDe: etatDe, prochain: prochain, verifierCode: verifierCode, agir: agir, ouvrirPage: ouvrirPage, rendOv: rendOv, lignesDe: lignesDe, empDoc: empDoc, cp: cp, remplacer: function (s) { S = s; } }
     };
     B7.redessiner();
+  })();
+
+  /* ═══════════════ LOT 8 · FE-177 : la PME facture ses clients (2) : factures qui reviennent, relances des impayés, ventes dans la comptabilité du dossier ═══════════════
+     Où : le même onglet « Mes ventes » du téléphone du dirigeant que FE-176 (même état, mêmes factures, même série FAC-) ; côté cabinet, un bloc dans le bandeau « Facturation de
+     l'entreprise » (FE-167), un bloc en tête de « Écritures proposées » (FE-159) et la provenance « Ventes de l'entreprise » dans le Brouillard (FE-171).
+     Données : #vtfData, produites et vérifiées par prototypes/exemples/generer-relances-fe177.py. Le reste dû se CALCULE (TTC − avoirs − paiements) ; une facture qui revient ne se génère
+     qu'une fois par échéance (clé modèle|échéance) ; une relance ne part qu'une fois par facture et par étape, et jamais après le paiement complet ; une écriture n'est que PROPOSÉE.
+     window.__lot8e177.verifier() relit tout. Aucun code de refus n'est écrit à l'écran : des phrases. */
+  (function () {
+    var elD = document.getElementById('vtfData'), E6 = window.__lot8e176, B7 = window.__lot8d167;
+    if (!elD || !E6 || !E6.logique || !B7 || !B7.logique || !B7.logique.sha256) return;
+    var D0 = JSON.parse(elD.textContent), R = null, sha = B7.logique.sha256, OV = null, SLOT = null;
+    var VUES = ['dus', 'rec', 'recform', 'brou'];
+    var PER = { M: ['chaque mois', 'mois', 1], T: ['chaque trimestre', 'trimestre', 3], A: ['chaque année', 'année', 12] };
+    var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    function cp(o) { return JSON.parse(JSON.stringify(o)); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function fr(n) { return (n < 0 ? '-' : '') + String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function f(n) { return fr(n) + ' F'; }
+    function pad(n, k) { return ('000000000000' + n).slice(-(k || 2)); }
+    function pl(n, a, b) { return n + ' ' + (n > 1 ? b : a); }
+    function jjmmaa(iso) { if (!iso) return ''; var p = String(iso).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+    function jjmm(iso) { return jjmmaa(iso).slice(0, 5); }
+    function ms(iso) { var p = String(iso).slice(0, 10).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+    function ecart(de, a) { return Math.round((ms(a) - ms(de)) / 86400000); }
+    function plus(iso, n) { return new Date(ms(iso) + n * 86400000).toISOString().slice(0, 10); }
+    function addMois(iso, n, jour) {
+      var p = String(iso).split('-'), y = +p[0], m = +p[1] - 1 + n, dm;
+      y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; dm = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      return y + '-' + pad(m + 1) + '-' + pad(Math.min(jour, dm));
+    }
+    function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '" aria-hidden="true">' + p + '</svg>'; }
+    var IC = {
+      ok: ico('<path d="M20 6 9 17l-5-5"/>'), warn: ico('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4M12 17h.01"/>'),
+      back: ico('<path d="m15 18-6-6 6-6"/>'), loop: ico('<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>', 18),
+      coin: ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.7-2.5.7-2.5 1.7 1 1.8 2.5 1.8 2.5-.8 2.5-1.8"/>', 18),
+      bell: ico('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'), eye: ico('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+      lock: ico('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 14)
+    };
+
+    /* ── l'état : ce que FE-177 ajoute à FE-176 (qui garde les factures, les clients, les droits) ── */
+    function S6() { return E6.etat(); }
+    function neuf() {
+      return { auj: D0.auj, calendrier: cp(D0.calendrier), canaux: cp(D0.canaux), coupes: {}, modeles: cp(D0.modeles), cles: {}, brouillons: [], paiements: cp(D0.paiements), avoirs: cp(D0.avoirs),
+        relances: [], ecr: {}, piste: [], seq: 10, modif: false, ui: { form: null, cal: false, depuisDus: false, ov: null, pub: null } };
+    }
+    function ensure() { if (!R) R = neuf(); return R; }
+    function moi() { return window.membreConnecte ? window.membreConnecte() : { id: 'awa', name: 'Awa Diallo', role: 'admin' }; }
+    function ouvertOk() { var s = S6(); return !!(s && s.ouverte && s.installee); }
+    function peutEmettre() { return S6().droit === 'tout'; }
+    function refus(m) { return { ok: false, msg: m }; }
+    function parId(l, id) { var r = null; (l || []).forEach(function (x) { if (x.id === id) r = x; }); return r; }
+    function fact(id) { return parId(S6().factures, id); }
+    function client(id) { return parId(S6().clients, id); }
+    function modele(id) { return parId(R.modeles, id); }
+    function email(cid) { var s = D0.emails[cid]; return s === undefined ? null : s; }
+    function calcul(l) { return E6.logique.calcul(l); }
+    function garde(droit) {
+      var s = S6();
+      if (!s.ouverte) return refus('Cette offre n’est pas encore ouverte pour votre cabinet.');
+      if (!s.installee) return refus('La facturation n’est pas encore ouverte chez vous. Demandez-la au cabinet.');
+      if (droit && !peutEmettre()) return refus('Vous pouvez lire vos ventes, pas en créer : demandez ce droit au cabinet.');
+      return null;
+    }
+
+    /* ── ce que doit chaque facture : TTC − avoirs − paiements, jusqu'à une date ── */
+    function resteAu(fa, au) {
+      var r = fa.ttc;
+      R.avoirs.forEach(function (a) { if (a.facture === fa.id && a.le <= au) r -= a.ttc; });
+      R.paiements.forEach(function (p) { if (p.facture === fa.id && p.le <= au) r -= p.montant; });
+      return r;
+    }
+    function reste(fa) { return resteAu(fa, R.auj); }
+    function paye(fa) { var t = 0; R.paiements.forEach(function (p) { if (p.facture === fa.id) t += p.montant; }); return t; }
+    function retard(fa) { return reste(fa) > 0 && R.auj > fa.echeance ? ecart(fa.echeance, R.auj) : 0; }
+    function dus() { return S6().factures.filter(function (x) { return reste(x) > 0; }).sort(function (a, b) { return a.echeance < b.echeance ? -1 : a.echeance > b.echeance ? 1 : a.id < b.id ? -1 : 1; }); }
+    function enRetard() { return dus().filter(function (x) { return retard(x) > 0; }); }
+    function somme(l) { return l.reduce(function (s, x) { return s + reste(x); }, 0); }
+    function etatPaie(fa) { var r = reste(fa); return r <= 0 ? 'PAYEE' : (retard(fa) > 0 ? 'RETARD' : (paye(fa) > 0 ? 'PARTIELLE' : 'ATTENTE')); }
+    function lienDe(fa) { return D0.lien.hote + sha('lien|' + fa.numero).slice(0, 8); }
+    function modeLib(k) { return D0.lien.modes[k] || k; }
+
+    /* ── le calendrier de relances ── */
+    function libEtape(s) {
+      var n = Math.abs(s.jours);
+      return s.jours < 0 ? pl(n, 'jour', 'jours') + ' avant l’échéance' : (s.jours === 0 ? 'Le jour de l’échéance' : pl(n, 'jour', 'jours') + ' après l’échéance');
+    }
+    function etapes() { return R.calendrier.filter(function (s) { return s.actif; }); }
+    function phraseCal() {
+      var e = etapes();
+      if (!e.length) return 'Aucune relance automatique n’est prévue.';
+      return 'Vos clients sont relancés : ' + e.map(function (s) { return s.jours < 0 ? Math.abs(s.jours) + ' j avant' : (s.jours === 0 ? 'le jour même' : s.jours + ' j après'); }).join(', ') + '.';
+    }
+    function canauxDe(cid) {
+      var c = [];
+      if (R.canaux.sms) c.push('SMS');
+      if (R.canaux.email && email(cid)) c.push('E-MAIL');
+      return c;
+    }
+    function relanceActive(cid) { return R.coupes[cid] !== true; }
+    function cleR(fa, k) { return fa.id + '|' + k; }
+    function relancesDe(fid) { return R.relances.filter(function (x) { return x.facture === fid; }); }
+    function texteSms(fa, montant, jours) {
+      var s = S6(), cl = client(fa.client), qui = cl.contact.replace(/^(M\.|Mme)\s+/, '').split(' ')[0];
+      return 'Bonjour ' + qui + ', ' + s.emetteur.nom + ' : la facture ' + fa.numero + (jours > 0 ? ' devait être payée avant le ' : ' est à payer avant le ') + jjmm(fa.echeance) + '. Il reste ' + f(montant) + '. Payez ici : ' + lienDe(fa);
+    }
+
+    /* ── les factures qui reviennent ── */
+    function echeanceN(m, k) { return addMois(m.debut, k * PER[m.per][2], m.jour); }
+    function echeances(m, jusque) {
+      var r = [], k = 0, d;
+      for (; k < 400; k++) { d = echeanceN(m, k); if (d > jusque || (m.fin && d > m.fin)) break; r.push(d); }
+      return r;
+    }
+    function toutes(m) { return m.fin ? echeances(m, m.fin) : null; }
+    function prochaine(m) {
+      var k = 0, d;
+      for (; k < 400; k++) { d = echeanceN(m, k); if (m.fin && d > m.fin) return null; if (!R.cles[m.id + '|' + d]) return d; }
+      return null;
+    }
+    function etatModele(m) { return m.arrete ? 'ARRETEE' : (m.suspendu ? 'SUSPENDUE' : (prochaine(m) ? 'ACTIVE' : 'TERMINEE')); }
+    function phraseModele(m) {
+      var p = prochaine(m), t = toutes(m), h = PER[m.per][0].charAt(0).toUpperCase() + PER[m.per][0].slice(1) + ', le ' + m.jour;
+      h += ' · ' + (m.mode === 'EMISE' ? 'émise et envoyée toute seule' : 'brouillon à relire');
+      if (m.arrete) return h + ' · arrêtée';
+      if (m.suspendu) return h + ' · en pause';
+      if (!p) return h + ' · terminée (' + pl(t ? t.length : 0, 'facture faite', 'factures faites') + ')';
+      return h + ' · prochaine le ' + jjmmaa(p) + (m.fin ? ' · dernière le ' + jjmmaa(t[t.length - 1]) + ' (' + pl(t.length, 'facture', 'factures') + ' en tout)' : ' · sans fin');
+    }
+    function phraseForm(F) {
+      var fa = fact(F.fid); if (!fa) return '';
+      var m = brouillonModele(F), p = m ? m.debut : '', t = m && m.fin ? echeances(m, m.fin) : null, h;
+      if (!m) return 'Choisissez une date de fin qui tombe après la première facture.';
+      h = 'La prochaine facture ' + (m.mode === 'EMISE' ? 'sera émise et envoyée' : 'sera préparée en brouillon') + ' le <b>' + jjmmaa(p) + '</b>, puis ' + PER[m.per][0] + ' le ' + m.jour;
+      h += m.fin ? ', jusqu’au <b>' + jjmmaa(m.fin) + '</b> (' + pl(t.length, 'facture', 'factures') + ' en tout).' : ', sans fin.';
+      return h;
+    }
+    function brouillonModele(F) {
+      var fa = fact(F.fid), jour, step, d;
+      if (!fa) return null;
+      jour = +fa.emiseLe.slice(8); step = PER[F.per][2]; d = addMois(fa.emiseLe, step, jour);
+      while (d <= R.auj) d = addMois(d, step, jour);
+      if (F.fin === 'date' && (!F.finDate || F.finDate < d)) return null;
+      var m = { id: 'M' + (R.seq + 1), client: fa.client, lignes: cp(fa.lignes), per: F.per, jour: jour, debut: d, fin: F.fin === 'date' ? F.finDate : null, mode: F.mode, source: fa.id, sourceNum: fa.numero };
+      return Object.assign(m, calcul(m.lignes), { lignes: m.lignes });
+    }
+    function creerModele(F) {
+      var g = garde(true), fa, m, ex;
+      if (g) return g;
+      fa = fact(F.fid);
+      if (!fa) return refus('Cette facture n’existe plus.');
+      R.modeles.forEach(function (x) { if (x.source === fa.id && !x.arrete) ex = x; });
+      if (ex) return refus('Cette facture revient déjà : ' + phraseModele(ex).split(' · ').slice(0, 1)[0].toLowerCase() + '.');
+      m = brouillonModele(F);
+      if (!m) return refus('La date de fin doit tomber après la première facture.');
+      R.seq++; m.creeLe = R.auj; m.creePar = S6().emetteur.dirigeant; m.suspendu = false; m.arrete = false; R.modeles.push(m); R.modif = true;
+      return { ok: true, msg: 'C’est fait : la facture ' + fa.numero + ' revient ' + PER[m.per][0] + '. La prochaine est prévue le ' + jjmmaa(m.debut) + (m.mode === 'EMISE' ? ' et partira toute seule.' : ' : un brouillon à relire vous attendra.'), modele: m };
+    }
+    function numeroneuf() { return E6.logique.prochain('FACTURE'); }
+    /* émettre une facture (à partir d'un brouillon qui revient) : même série, même numérotation, mêmes mentions que « Transformer en facture » de FE-176 */
+    function emettre(b, jour, envoyer) {
+      var s = S6(), cl = client(b.client), fa = { id: 'F' + (++s.seq), numero: numeroneuf(), doc: null, client: b.client, lignes: cp(b.lignes), emiseLe: jour, echeance: plus(jour, D0.delai), envoyeeLe: envoyer ? jour : null,
+        mentions: { emetteur: { nom: s.emetteur.nom, nif: s.emetteur.nif, rccm: s.emetteur.rccm, adresse: s.emetteur.adresse, tel: s.emetteur.tel }, client: { nom: cl.nom, adresse: cl.adresse, nif: cl.nif } },
+        recurrence: { modele: b.modele, echeance: b.echeance } };
+      Object.assign(fa, calcul(fa.lignes)); s.factures.push(fa); s.modif = true; R.modif = true;
+      return fa;
+    }
+    function genere(m, ech, jour) {
+      var cle = m.id + '|' + ech, b = { id: 'B' + (++R.seq), modele: m.id, echeance: ech, creeLe: jour, client: m.client, lignes: cp(m.lignes) }, fa;
+      Object.assign(b, calcul(b.lignes));
+      if (m.mode === 'EMISE') { fa = emettre(b, jour, true); R.cles[cle] = 'EMISE'; R.piste.unshift({ le: jour, texte: 'Facture ' + fa.numero + ' émise toute seule pour ' + client(m.client).nom + ' (échéance du ' + jjmmaa(ech) + ').' }); }
+      else { R.brouillons.push(b); R.cles[cle] = 'BROUILLON'; R.piste.unshift({ le: jour, texte: 'Brouillon préparé pour ' + client(m.client).nom + ' (échéance du ' + jjmmaa(ech) + ') : à relire.' }); }
+      R.modif = true;
+    }
+    function planRec(jour) {
+      var att = [], n = 0;
+      R.modeles.forEach(function (m) {
+        if (m.arrete || m.suspendu) return;
+        echeances(m, jour).forEach(function (d) { if (!R.cles[m.id + '|' + d]) att.push({ m: m, d: d }); });
+      });
+      att.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.m.id < b.m.id ? -1 : 1; });
+      att.forEach(function (x) { if (!R.cles[x.m.id + '|' + x.d]) { genere(x.m, x.d, jour); n++; } });
+      return n;
+    }
+    function emettreBrouillon(id) {
+      var g = garde(true), b = parId(R.brouillons, id), fa, cl;
+      if (g) return g;
+      if (!b) return refus('Ce brouillon n’existe plus.');
+      fa = emettre(b, R.auj, true); R.brouillons = R.brouillons.filter(function (x) { return x.id !== id; }); R.cles[b.modele + '|' + b.echeance] = 'EMISE'; cl = client(b.client);
+      return { ok: true, msg: 'La facture ' + fa.numero + ' est partie chez ' + cl.nom + ' : ' + f(fa.ttc) + '. Elle ne se modifie plus.', facture: fa };
+    }
+    function supprimerBrouillon(id) {
+      var g = garde(true), b = parId(R.brouillons, id);
+      if (g) return g;
+      if (!b) return refus('Ce brouillon n’existe plus.');
+      R.brouillons = R.brouillons.filter(function (x) { return x.id !== id; }); R.cles[b.modele + '|' + b.echeance] = 'SUPPRIMEE'; R.modif = true;
+      return { ok: true, msg: 'Brouillon supprimé. Cette échéance ne sera pas refaite ; la suivante reste prévue.' };
+    }
+    function pauseModele(id, pause) {
+      var g = garde(true), m = modele(id);
+      if (g) return g;
+      if (!m || m.arrete) return refus('Cette facture ne revient plus.');
+      m.suspendu = !!pause; R.modif = true;
+      if (!pause) { echeances(m, R.auj).forEach(function (d) { if (!R.cles[m.id + '|' + d]) R.cles[m.id + '|' + d] = 'SAUTEE'; }); }
+      return { ok: true, msg: pause ? 'C’est en pause : rien n’est préparé tant que vous ne la reprenez pas.' : 'Elle reprend à la prochaine échéance. Ce qui est passé pendant la pause n’est pas rattrapé.' };
+    }
+    function arreterModele(id) {
+      var g = garde(true), m = modele(id);
+      if (g) return g;
+      if (!m || m.arrete) return refus('Cette facture ne revient plus.');
+      m.arrete = true; R.modif = true;
+      return { ok: true, msg: 'C’est arrêté. Les factures déjà faites restent ; aucune autre ne sera préparée.' };
+    }
+
+    /* ── les relances : une par facture et par étape, jamais après le paiement complet ── */
+    function planRel(jour) {
+      var n = 0;
+      S6().factures.forEach(function (fa) {
+        if (!fa.envoyeeLe) return;
+        R.calendrier.forEach(function (s) {
+          if (!s.actif || plus(fa.echeance, s.jours) !== jour) return;
+          var cle = cleR(fa, s.k), m = resteAu(fa, plus(jour, -1)), ca, st;
+          if (R.relances.some(function (x) { return x.cle === cle; }) || m <= 0) return;
+          ca = canauxDe(fa.client); st = !relanceActive(fa.client) ? 'COUPEE' : (ca.length ? 'ENVOYEE' : 'SANS_CANAL');
+          R.relances.push({ cle: cle, facture: fa.id, etape: s.k, lib: libEtape(s), date: jour, montant: m, canaux: ca, statut: st, manuel: false });
+          if (st === 'ENVOYEE') n++;
+        });
+      });
+      return n;
+    }
+    function relancer(fid) {
+      var g = garde(true), fa = fact(fid), ca, m;
+      if (g) return g;
+      if (!fa) return refus('Cette facture n’existe plus.');
+      m = reste(fa);
+      if (m <= 0) return refus('Cette facture est payée en totalité : il n’y a rien à relancer.');
+      if (!fa.envoyeeLe) return refus('Cette facture n’est pas encore partie chez le client : envoyez-la d’abord.');
+      if (R.relances.some(function (x) { return x.facture === fid && x.manuel && x.date === R.auj; })) return refus('Vous l’avez déjà relancé aujourd’hui.');
+      ca = canauxDe(fa.client);
+      if (!ca.length) return refus('Aucun moyen de joindre ce client : ni SMS, ni e-mail.');
+      R.relances.push({ cle: fid + '|M' + (++R.seq), facture: fid, etape: 'MANUEL', lib: 'À votre demande', date: R.auj, montant: m, canaux: ca, statut: 'ENVOYEE', manuel: true }); R.modif = true;
+      return { ok: true, msg: client(fa.client).nom + ' est relancé : il reste ' + f(m) + ', avec le lien pour payer.' };
+    }
+    function planifier(jour) { var a = planRec(jour), b = planRel(jour); publier(); return { rec: a, rel: b }; }
+    /* le temps passe, jour après jour : le planificateur tourne chaque jour ; un jour rejoué ne crée rien de plus */
+    function avancer(vers) {
+      var d = R.auj, t = { rec: 0, rel: 0 }, r;
+      while (d < vers) { d = plus(d, 1); R.auj = d; r = planifier(d); t.rec += r.rec; t.rel += r.rel; }
+      return t;
+    }
+
+    /* ── les paiements ── */
+    function payer(fid, montant, mode, via) {
+      var g = garde(via !== 'LIEN'), fa = fact(fid), m, p;
+      if (g) return g;
+      if (!fa) return refus('Cette facture n’existe plus.');
+      m = reste(fa); montant = Math.floor(+montant) || 0;
+      if (m <= 0) return refus('Cette facture est déjà payée en totalité.');
+      if (montant <= 0) return refus('Écrivez le montant que vous payez.');
+      if (montant > m) return refus('Cette facture ne demande plus que ' + f(m) + '.');
+      p = { id: 'P' + (++R.seq), facture: fid, le: R.auj, montant: montant, mode: mode, via: via }; R.paiements.push(p); R.modif = true; publier();
+      return { ok: true, paiement: p, solde: montant === m, msg: montant === m ? 'Payée en totalité : ' + f(montant) + '. Les relances s’arrêtent.' : f(montant) + ' reçus. Il reste ' + f(m - montant) + ' : les relances continuent pour ce reste.' };
+    }
+
+    /* ── les ventes dans la comptabilité du dossier : des écritures PROPOSÉES, jamais passées seules ── */
+    var C = D0.comptes;
+    function ligneC(c, d, k, lib, aux) { var o = { compte: c, lib: lib, debit: d, credit: k }; if (aux) o.aux = aux; return o; }
+    function entreeVente(fa, sens, ref, jour, lib, ttc, ht, tva, nomCl, prov, kind, piece) {
+      var L = sens > 0 ? [ligneC(C.client, ttc, 0, nomCl, nomCl), ligneC(C.ventes, 0, ht, 'Ventes de marchandises'), tva ? ligneC(C.tva, 0, tva, 'TVA facturée') : null]
+        : [ligneC(C.ventes, ht, 0, 'Ventes de marchandises'), tva ? ligneC(C.tva, tva, 0, 'TVA facturée') : null, ligneC(C.client, 0, ttc, nomCl, nomCl)];
+      return { id: 'E-' + ref, kind: kind, fait: ref, facture: fa.id, date: jour, journal: 'VE', lib: lib, lignes: L.filter(Boolean), prov: prov, piece: piece, statut: 'PROPOSEE', validePar: '', valideLe: '' };
+    }
+    function publier() {
+      var s = S6(), vus = {};
+      if (!s || !s.installee) return;
+      s.factures.forEach(function (fa) {
+        var k = 'F|' + fa.id, nomCl = client(fa.client).nom; vus[k] = 1;
+        if (!R.ecr[k]) R.ecr[k] = entreeVente(fa, 1, fa.numero, fa.emiseLe, 'Facture ' + fa.numero + ' · ' + nomCl, fa.ttc, fa.ht, fa.tva, nomCl, 'Facture ' + fa.numero + ' émise le ' + jjmmaa(fa.emiseLe) + ' depuis le téléphone de ' + s.emetteur.dirigeant.split(' ')[0], 'facture', 'La facture ' + fa.numero + ' (PDF figé, ' + f(fa.ttc) + ')');
+      });
+      R.avoirs.forEach(function (a) {
+        var fa = fact(a.facture), k = 'A|' + a.id, nomCl; if (!fa) return; vus[k] = 1; nomCl = client(fa.client).nom;
+        if (!R.ecr[k]) { R.ecr[k] = entreeVente(fa, -1, a.numero, a.le, 'Avoir ' + a.numero + ' · ' + nomCl, a.ttc, a.ht, a.tva, nomCl, 'Avoir ' + a.numero + ' sur la facture ' + fa.numero + ' (fait avec le cabinet)', 'avoir', 'L’avoir ' + a.numero + ' (' + f(a.ttc) + ')'); R.ecr[k].fait = a.id; }
+      });
+      R.paiements.forEach(function (p) {
+        var fa = fact(p.facture), k = 'P|' + p.id, nomCl, cpt, jr, o; if (!fa) return; vus[k] = 1; nomCl = client(fa.client).nom;
+        if (R.ecr[k]) return;
+        cpt = p.mode === 'ESPECES' ? C.caisse : C.mobile; jr = p.mode === 'ESPECES' ? 'CA' : 'MM';
+        o = { id: 'E-ENC-' + fa.numero + '-' + p.le + (p.id === 'P1' ? '' : '-' + p.id), kind: 'encaissement', fait: p.id, facture: fa.id, date: p.le, journal: jr, lib: 'Encaissement ' + modeLib(p.mode) + ' · ' + nomCl,
+          lignes: [ligneC(cpt, p.montant, 0, 'Encaissement ' + modeLib(p.mode)), ligneC(C.client, 0, p.montant, nomCl, nomCl)], prov: 'Encaissement de ' + f(p.montant) + ' sur la facture ' + fa.numero + ' (' + (p.via === 'LIEN' ? 'par le lien de paiement' : 'noté par Komlan') + ', ' + modeLib(p.mode) + ')', piece: 'Le paiement de ' + f(p.montant) + ' (' + modeLib(p.mode) + ', le ' + jjmmaa(p.le) + ')', statut: 'PROPOSEE', validePar: '', valideLe: '' };
+        R.ecr[k] = o;
+      });
+      Object.keys(R.ecr).forEach(function (k) { if (!vus[k] && R.ecr[k].statut !== 'VALIDEE') delete R.ecr[k]; });
+    }
+    function listeEcr() { ensure(); publier(); return Object.keys(R.ecr).map(function (k) { return R.ecr[k]; }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1; }); }
+    function brouillard() {
+      if (!R || !ouvertOk()) return [];
+      return listeEcr().map(function (o) {
+        return { id: 'F177:' + o.id, src: 'F177', o: o, compta: 'kossi', prov: 'vente', provTxt: o.prov, date: o.date, lib: o.lib, journal: o.journal,
+          lignes: o.lignes.map(function (l) { return { compte: l.compte || '', lib: l.lib || '', debit: l.debit || 0, credit: l.credit || 0 }; }),
+          val: o.statut === 'VALIDEE', par: o.validePar || '', le: o.valideLe || '', piece: true, pieceTxt: o.piece };
+      });
+    }
+    function accepter(o, q, d, rp) {
+      o.statut = 'VALIDEE'; o.validePar = q; o.valideLe = d; if (rp) o.reportee = rp; R.modif = true;
+      R.piste.unshift({ le: d, texte: 'Écriture « ' + o.lib + ' » validée par ' + q + ' depuis le Brouillard.' });
+    }
+
+    /* ═════ Ce que voit le dirigeant : le téléphone ═════ */
+    function big(act, txt, ic, extra) { return '<button type="button" class="pme-big" data-vte-act="' + act + '"' + (extra || '') + '>' + (ic || '') + '<span>' + txt + '</span></button>'; }
+    function bt(act, txt, cls, extra) { return '<button type="button" class="pme-btn ' + (cls || '') + '" data-vte-act="' + act + '"' + (extra || '') + '>' + txt + '</button>'; }
+    function lien(act, txt, extra) { return '<button type="button" class="pme-lien" data-vte-act="' + act + '"' + (extra || '') + '>' + txt + '</button>'; }
+    function note(msg, ko) { return msg ? '<p class="pme-' + (ko ? 'bad' : 'ok') + '" role="' + (ko ? 'alert' : 'status') + '" data-vte-msg>' + (ko ? IC.warn : IC.ok) + '<span>' + esc(msg) + '</span></p>' : ''; }
+    function dis() { return peutEmettre() ? '' : ' disabled'; }
+    function puceEtat(fa) {
+      var e = etatPaie(fa), r = reste(fa);
+      if (e === 'PAYEE') return '<span class="vte-b vte-b-FAIT" data-vtf-paie="PAYEE">Payée</span>';
+      if (e === 'RETARD') return '<span class="vte-b vtf-b-retard" data-vtf-paie="RETARD">En retard · ' + f(r) + '</span>';
+      if (e === 'PARTIELLE') return '<span class="vte-b vtf-b-reste" data-vtf-paie="PARTIELLE">Reste ' + f(r) + '</span>';
+      return '<span class="vte-b vtf-b-reste" data-vtf-paie="ATTENTE">À payer ' + f(r) + '</span>';
+    }
+    function puce(id) { if (!R || !ouvertOk()) return ''; var fa = fact(id); return fa ? ' ' + puceEtat(fa) : ''; }
+    function date0() { return R.auj !== D0.auj ? '<p class="pme-sub vtf-date" data-vtf-date>' + IC.bell + ' Pour la démonstration, nous sommes le ' + jjmmaa(R.auj) + '.</p>' : ''; }
+    /* en tête de « Mes ventes » : qui me doit, ce qui est à relire, ce qui revient */
+    function carteListe(U) {
+      ensure(); R.ui.depuisDus = false;
+      var d = dus(), t = somme(d), er = enRetard(), h = '<section class="vtf-top" data-vtf-top>', bs = R.brouillons, ms = R.modeles.filter(function (m) { return !m.arrete; }), p, np;
+      h += date0();
+      h += '<button type="button" class="vtf-carte' + (er.length ? ' vtf-retard' : '') + '" data-vte-act="dus" data-vtf-carte="dus"><span class="vtf-carte-i">' + IC.coin + '</span><span class="vtf-carte-t"><b>Qui me doit de l’argent</b><small>' +
+        (d.length ? f(t) + ' · ' + pl(d.length, 'facture', 'factures') + (er.length ? ' · <i>' + er.length + ' en retard</i>' : ' · personne n’est en retard') : 'Personne ne vous doit rien.') + '</small></span></button>';
+      if (bs.length) {
+        h += '<p class="pme-etape">À relire avant d’envoyer</p><ul class="vte-liste" data-vtf-brouillons>' + bs.map(function (b) {
+          return '<li class="vte-af" data-vtf-brou="' + b.id + '"><p>Facture qui revient pour <b>' + esc(client(b.client).nom) + '</b> · échéance du ' + jjmmaa(b.echeance) + ' · ' + f(b.ttc) + '</p>' + bt('brou', 'Relire et envoyer', 'pme-btn-fort', ' data-id="' + b.id + '"') + '</li>';
+        }).join('') + '</ul>';
+      }
+      np = ms.map(function (m) { return prochaine(m); }).filter(Boolean).sort()[0];
+      h += '<button type="button" class="vtf-carte vtf-carte-b" data-vte-act="rec" data-vtf-carte="rec"><span class="vtf-carte-i">' + IC.loop + '</span><span class="vtf-carte-t"><b>Factures qui reviennent</b><small>' +
+        (ms.length ? pl(ms.length, 'facture revient', 'factures reviennent') + (np ? ' · prochaine le ' + jjmmaa(np) : ' · plus rien de prévu') : 'Aucune pour le moment. Ouvrez une facture et touchez « Faire revenir ».') + '</small></span></button>';
+      return h + '</section>';
+    }
+    function html(U) {
+      ensure();
+      var h = '';
+      if (U.vue === 'dus') h = vueDus(U); else if (U.vue === 'rec') h = vueRec(U); else if (U.vue === 'recform') h = vueForm(U); else if (U.vue === 'brou') h = vueBrou(U);
+      return h;
+    }
+    function retour(act, txt) { return '<p class="pme-ligne"><button type="button" class="pme-lien" data-vte-act="' + act + '">' + IC.back + ' ' + txt + '</button></p>'; }
+    function sw(cid, on, txt, droit) { return '<label class="vtf-sw"><input type="checkbox" data-vtf-in="client" data-id="' + cid + '"' + (on ? ' checked' : '') + (droit ? '' : ' disabled') + '><span class="vtf-sw-b" aria-hidden="true"></span><span class="vtf-sw-t">' + txt + '</span></label>'; }
+    function rangDu(fa) {
+      var cl = client(fa.client), r = reste(fa), rt = retard(fa), e = etatPaie(fa), h, nR = relancesDe(fa.id).filter(function (x) { return x.statut === 'ENVOYEE'; }).length, on = relanceActive(fa.client);
+      h = '<li class="vtf-du' + (rt ? ' vtf-du-retard' : '') + '" data-vtf-du="' + fa.id + '" data-vtf-etat="' + e + '">';
+      h += '<button type="button" class="vte-row" data-vte-act="ouvrir-fd" data-id="' + fa.id + '"><span class="vte-row-t"><b>' + esc(cl.nom) + '</b><small>' + esc(fa.numero) + ' · ' + (rt ? 'en retard de ' + pl(rt, 'jour', 'jours') : 'à payer avant le ' + jjmmaa(fa.echeance)) + '</small></span><span class="vte-row-m">' + f(r) + '</span></button>';
+      h += '<div class="vtf-du-b">' + (paye(fa) ? '<span class="vtf-mini">' + IC.ok + ' ' + f(paye(fa)) + ' déjà payés</span>' : '') + (nR ? '<span class="vtf-mini">' + IC.bell + ' ' + pl(nR, 'relance envoyée', 'relances envoyées') + '</span>' : '') + sw(fa.client, on, 'Relancer ce client tout seul', peutEmettre()) + '</div></li>';
+      return h;
+    }
+    function vueDus(U) {
+      var d = dus(), er = enRetard(), av = d.filter(function (x) { return retard(x) === 0; }), h = '';
+      h += retour('retour', 'Mes ventes');
+      h += '<h3 class="pme-h">Qui me doit de l’argent</h3><p class="pme-sub" data-vtf-total>' + (d.length ? f(somme(d)) + ' à recevoir sur ' + pl(d.length, 'facture', 'factures') + '.' : 'Personne ne vous doit rien. Bravo.') + '</p>';
+      h += date0();
+      if (U.msg) h += note(U.msg, U.ko);
+      if (!peutEmettre()) h += '<p class="pme-warn" data-vte-lecture>' + IC.lock + '<span>Vous pouvez lire vos ventes, pas relancer vos clients. Demandez ce droit au cabinet.</span></p>';
+      if (er.length) h += '<p class="pme-etape vtf-etape-r">En retard · ' + f(somme(er)) + '</p><ul class="vte-liste" data-vtf-retard>' + er.map(rangDu).join('') + '</ul>';
+      if (av.length) h += '<p class="pme-etape">À venir · ' + f(somme(av)) + '</p><ul class="vte-liste" data-vtf-avenir>' + av.map(rangDu).join('') + '</ul>';
+      if (!er.length && d.length) h += '<p class="pme-sub" data-vtf-aucun-retard>Personne n’est en retard aujourd’hui.</p>';
+      h += '<p class="pme-etape">Les relances</p><section class="vtf-cal" data-vtf-cal><p class="vtf-cal-t">' + esc(phraseCal()) + '</p><p class="pme-sub">' + esc(canauxPhrase()) + ' Chaque message contient le lien pour payer. Dès que la facture est payée en totalité, tout s’arrête ; un paiement partiel relance le reste.</p>';
+      if (R.ui.cal) h += calEdit(); else h += '<p class="pme-ligne">' + lien('cal-ouvrir', 'Changer les dates ou les moyens') + '</p>';
+      h += '</section>';
+      return h;
+    }
+    function canauxPhrase() { var c = []; if (R.canaux.sms) c.push('par SMS'); if (R.canaux.email) c.push('par e-mail quand le client en a un'); return c.length ? 'Les messages partent ' + c.join(' et ') + '.' : 'Aucun moyen n’est choisi : rien ne part.'; }
+    function calEdit() {
+      var h = '<ul class="vtf-etapes" data-vtf-etapes>';
+      R.calendrier.forEach(function (s) {
+        h += '<li data-vtf-etape="' + s.k + '"><label class="vtf-sw"><input type="checkbox" data-vtf-in="etape" data-id="' + s.k + '"' + (s.actif ? ' checked' : '') + (peutEmettre() ? '' : ' disabled') + '><span class="vtf-sw-b" aria-hidden="true"></span><span class="vtf-sw-t">' + esc(libEtape(s)) + '</span></label>' +
+          '<span class="vtf-pas"><button type="button" aria-label="Un jour de moins" data-vte-act="cal-moins" data-id="' + s.k + '"' + dis() + '>−</button><button type="button" aria-label="Un jour de plus" data-vte-act="cal-plus" data-id="' + s.k + '"' + dis() + '>+</button></span></li>';
+      });
+      h += '</ul><div class="vtf-canaux"><label class="vtf-sw"><input type="checkbox" data-vtf-in="canal" data-id="sms"' + (R.canaux.sms ? ' checked' : '') + (peutEmettre() ? '' : ' disabled') + '><span class="vtf-sw-b" aria-hidden="true"></span><span class="vtf-sw-t">Par SMS</span></label>' +
+        '<label class="vtf-sw"><input type="checkbox" data-vtf-in="canal" data-id="email"' + (R.canaux.email ? ' checked' : '') + (peutEmettre() ? '' : ' disabled') + '><span class="vtf-sw-b" aria-hidden="true"></span><span class="vtf-sw-t">Par e-mail</span></label></div>';
+      return h + '<p class="pme-ligne">' + bt('cal-fermer', 'C’est bon', 'pme-btn-fort') + '</p>';
+    }
+    /* sur la facture : où elle en est, ce qu'elle a reçu, les relances, et le geste « Faire revenir » */
+    function piedFacture(fa) {
+      ensure();
+      var h = '', r = reste(fa), e = etatPaie(fa), rl = relancesDe(fa.id), cl = client(fa.client), av = R.avoirs.filter(function (a) { return a.facture === fa.id; }), ps = R.paiements.filter(function (p) { return p.facture === fa.id; }), m;
+      if (R.ui.depuisDus) h += '<p class="pme-ligne">' + lien('dus', 'Qui me doit de l’argent') + '</p>';
+      h += '<section class="vtf-etat" data-vtf-pied="' + fa.id + '" data-vtf-etat="' + e + '"><p class="vtf-etat-t">' + (e === 'PAYEE' ? IC.ok + ' Payée en totalité' : 'Il reste <b>' + f(r) + '</b> à payer' + (retard(fa) ? ' · en retard de ' + pl(retard(fa), 'jour', 'jours') : ' · avant le ' + jjmmaa(fa.echeance))) + '</p>';
+      if (av.length || ps.length) {
+        h += '<ul class="vtf-mvts" data-vtf-mvts>' + ps.map(function (p) { return '<li data-vtf-paiement="' + p.id + '"><span>' + jjmm(p.le) + ' · reçu ' + (p.via === 'LIEN' ? 'par le lien (' + esc(modeLib(p.mode)) + ')' : 'noté par vous (' + esc(modeLib(p.mode)) + ')') + '</span><b>− ' + f(p.montant) + '</b></li>'; }).join('') +
+          av.map(function (a) { return '<li data-vtf-avoir="' + a.id + '"><span>' + jjmm(a.le) + ' · avoir ' + esc(a.numero) + ' fait avec le cabinet</span><b>− ' + f(a.ttc) + '</b></li>'; }).join('') + '</ul>';
+      }
+      if (e !== 'PAYEE') {
+        if (!fa.envoyeeLe) h += '<p class="pme-sub">Cette facture n’est pas encore partie : on ne relance que ce que le client a reçu.</p>';
+        else {
+          h += '<div class="vtf-acts">' + bt('paye-main', 'Il a payé en espèces', 'pme-btn-fort', ' data-id="' + fa.id + '"' + dis()) + bt('relancer', 'Relancer maintenant', '', ' data-id="' + fa.id + '"' + dis()) + bt('voir-relance', IC.eye + ' Voir ce que reçoit ' + esc(cl.contact.replace(/^(M\.|Mme)\s+/, '').split(' ')[0]), '', ' data-id="' + fa.id + '"') + '</div>';
+          h += '<p class="pme-ligne">' + sw(fa.client, relanceActive(fa.client), 'Relancer ' + esc(cl.nom) + ' tout seul', peutEmettre()) + '</p>';
+        }
+      }
+      if (rl.length) h += '<p class="pme-etape">Relances faites</p><ul class="vtf-mvts" data-vtf-relances>' + rl.map(function (x) {
+        return '<li data-vtf-relance="' + x.etape + '" data-vtf-statut="' + x.statut + '"><span>' + jjmm(x.date) + ' · ' + esc(x.lib || libEtapeDe(x.etape)) + ' · ' + (x.statut === 'ENVOYEE' ? x.canaux.map(function (c) { return c === 'E-MAIL' ? 'e-mail' : 'SMS'; }).join(' + ') : (x.statut === 'COUPEE' ? 'non envoyée : relances coupées pour ce client' : 'non envoyée : aucun moyen de le joindre')) + '</span><b>' + f(x.montant) + '</b></li>';
+      }).join('') + '</ul>';
+      if (e === 'PAYEE' && rl.length) h += '<p class="pme-sub">Les relances sont arrêtées : la facture est payée en totalité.</p>';
+      m = null; R.modeles.forEach(function (x) { if (x.source === fa.id && !x.arrete) m = x; });
+      if (fa.recurrence) { var mm = modele(fa.recurrence.modele); h += '<p class="pme-sub" data-vtf-recurrence>' + IC.loop + ' Facture qui revient : échéance du ' + jjmmaa(fa.recurrence.echeance) + (mm ? ' (' + PER[mm.per][0] + ')' : '') + '.</p>'; }
+      if (m) h += '<p class="pme-sub" data-vtf-revient>' + IC.loop + ' Cette facture revient : ' + esc(phraseModele(m).split(' · ').join(' · ')) + '.</p>' + '<p class="pme-ligne">' + lien('rec', 'Voir les factures qui reviennent') + '</p>';
+      else if (fa.envoyeeLe) h += '<p class="pme-ligne">' + bt('recform', IC.loop + ' Faire revenir cette facture chaque mois', '', ' data-id="' + fa.id + '"' + dis()) + '</p>';
+      return h + '</section>';
+    }
+    function libEtapeDe(k) { var s = parId(R.calendrier.map(function (x) { return { id: x.k, jours: x.jours }; }), k); return s ? libEtape(s) : ''; }
+    function vueRec(U) {
+      var h = retour('retour', 'Mes ventes'), ms = R.modeles.filter(function (m) { return !m.arrete; }), ar = R.modeles.filter(function (m) { return m.arrete; });
+      h += '<h3 class="pme-h">Factures qui reviennent</h3><p class="pme-sub">Une facture faite une fois, refaite toute seule à chaque date. Jamais deux pour la même date.</p>' + date0();
+      if (U.msg) h += note(U.msg, U.ko);
+      if (!peutEmettre()) h += '<p class="pme-warn" data-vte-lecture>' + IC.lock + '<span>Vous pouvez les lire, pas les changer. Demandez ce droit au cabinet.</span></p>';
+      h += '<ul class="vte-liste" data-vtf-modeles>' + (ms.length ? ms.map(carteModele).join('') : '<li class="vte-vide">Aucune facture ne revient pour le moment. Ouvrez une facture envoyée et touchez « Faire revenir cette facture chaque mois ».</li>') + '</ul>';
+      if (ar.length) h += '<p class="pme-etape">Arrêtées</p><ul class="vte-liste">' + ar.map(carteModele).join('') + '</ul>';
+      return h;
+    }
+    function carteModele(m) {
+      var e = etatModele(m), cl = client(m.client), fe = Object.keys(R.cles).filter(function (k) { return k.indexOf(m.id + '|') === 0 && R.cles[k] !== 'DEJA'; }).length;
+      return '<li class="vtf-mod" data-vtf-modele="' + m.id + '" data-vtf-etat="' + e + '"><p><b>' + esc(cl.nom) + '</b> · ' + f(m.ttc) + '</p><p class="vte-doc-s">' + esc(phraseModele(m)) + '</p><p class="vte-doc-s">Faite à partir de la facture ' + esc(m.sourceNum) + (fe ? ' · ' + pl(fe, 'échéance traitée', 'échéances traitées') : '') + '.</p>' +
+        (e === 'ACTIVE' || e === 'SUSPENDUE' ? '<div class="vtf-acts">' + bt(e === 'SUSPENDUE' ? 'rec-reprise' : 'rec-pause', e === 'SUSPENDUE' ? 'Reprendre' : 'Mettre en pause', '', ' data-id="' + m.id + '"' + dis()) + bt('rec-stop', 'Arrêter', 'vtf-danger', ' data-id="' + m.id + '"' + dis()) + '</div>' : '') + '</li>';
+    }
+    function vueForm(U) {
+      var F = R.ui.form, fa = F ? fact(F.fid) : null, h = '', m;
+      if (!F || !fa) { U.vue = 'liste'; return ''; }
+      h += retour('retour-form', 'La facture');
+      h += '<h3 class="pme-h">Faire revenir cette facture</h3><p class="pme-sub">' + esc(fa.numero) + ' · ' + esc(client(fa.client).nom) + ' · ' + f(fa.ttc) + '</p>';
+      if (U.msg) h += note(U.msg, U.ko);
+      h += '<p class="pme-etape">Quand ?</p><div class="vte-chips" data-vtf-per>' + Object.keys(PER).map(function (k) { return '<button type="button" class="vte-chip" aria-pressed="' + (F.per === k) + '" data-vte-act="rf-per" data-v="' + k + '">' + PER[k][0].charAt(0).toUpperCase() + PER[k][0].slice(1) + '</button>'; }).join('') + '</div>';
+      h += '<p class="pme-etape">Jusqu’à quand ?</p><div class="vte-chips" data-vtf-fin><button type="button" class="vte-chip" aria-pressed="' + (F.fin === 'none') + '" data-vte-act="rf-fin" data-v="none">Sans fin</button><button type="button" class="vte-chip" aria-pressed="' + (F.fin === 'date') + '" data-vte-act="rf-fin" data-v="date">Jusqu’à une date</button></div>';
+      if (F.fin === 'date') h += '<label class="vtf-champ">Dernière date<input type="date" data-vtf-in="fin" value="' + esc(F.finDate) + '"></label>';
+      h += '<p class="pme-etape">Que faire à chaque date ?</p><div class="vte-seg" data-vtf-mode><button type="button" aria-pressed="' + (F.mode === 'BROUILLON') + '" data-vte-act="rf-mode" data-v="BROUILLON">Un brouillon à relire</button><button type="button" aria-pressed="' + (F.mode === 'EMISE') + '" data-vte-act="rf-mode" data-v="EMISE">Émise et envoyée</button></div>';
+      m = brouillonModele(F);
+      h += '<p class="vtf-phrase" data-vtf-phrase>' + phraseForm(F) + '</p>';
+      h += big('rf-ok', 'Faire revenir cette facture', IC.loop, (m && peutEmettre()) ? '' : ' disabled');
+      if (!peutEmettre()) h += '<p class="pme-warn" data-vte-lecture>' + IC.lock + '<span>Vous pouvez lire vos ventes, pas en créer. Demandez ce droit au cabinet.</span></p>';
+      return h;
+    }
+    function vueBrou(U) {
+      var b = parId(R.brouillons, U.sel), h = '', cl;
+      if (!b) { U.vue = 'liste'; U.sel = null; return ''; }
+      cl = client(b.client);
+      h += retour('retour', 'Mes ventes');
+      h += '<h3 class="pme-h">Facture à relire</h3><p class="pme-sub">Préparée le ' + jjmmaa(b.creeLe) + ' pour l’échéance du ' + jjmmaa(b.echeance) + '. Elle n’a pas encore de numéro : il lui sera donné à l’envoi.</p>';
+      if (U.msg) h += note(U.msg, U.ko);
+      h += '<section class="vte-doc" data-vtf-brou-doc><p class="vte-doc-t"><b>Brouillon</b></p><p class="vte-doc-s">Pour <b>' + esc(cl.nom) + '</b></p><ul class="vte-ls">' + b.lignes.map(function (l) { return '<li class="vte-l"><span class="vte-l-t">' + esc(l.lib) + '</span><span class="vte-l-m">' + fr(l.qte) + ' × ' + fr(l.pu) + ' = <b>' + fr(l.qte * l.pu) + '</b></span></li>'; }).join('') + '</ul>' +
+        '<dl class="vte-tot">' + b.tvaParTaux.map(function (p) { return '<div><dt>TVA ' + p.taux + ' %</dt><dd>' + f(p.mt) + '</dd></div>'; }).join('') + '<div class="vte-ttc"><dt>Total à payer</dt><dd>' + f(b.ttc) + '</dd></div></dl></section>';
+      h += big('brou-emettre', 'Envoyer à ' + esc(cl.contact || cl.nom), '', ' data-id="' + b.id + '"' + dis());
+      h += '<p class="pme-ligne pme-centre-h">' + (peutEmettre() ? lien('brou-suppr', 'Supprimer ce brouillon', ' data-id="' + b.id + '"') : '') + '</p>';
+      if (!peutEmettre()) h += '<p class="pme-warn" data-vte-lecture>' + IC.lock + '<span>Vous pouvez lire vos ventes, pas en créer. Demandez ce droit au cabinet.</span></p>';
+      return h;
+    }
+
+    /* ═════ Les gestes du téléphone (appelés par FE-176 pour tout geste qu'il ne connaît pas) ═════ */
+    function dire(U, r) { U.msg = r.msg || null; U.ko = !r.ok; }
+    function agir(a, id, el, U) {
+      ensure();
+      var r, F = R.ui.form;
+      switch (a) {
+        case 'dus': U.vue = 'dus'; U.sel = null; U.msg = null; R.ui.depuisDus = false; return 'plein';
+        case 'rec': U.vue = 'rec'; U.sel = null; U.msg = null; return 'plein';
+        case 'ouvrir-fd': U.vue = 'facture'; U.sel = id; U.depuis = false; U.msg = null; R.ui.depuisDus = true; return 'plein';
+        case 'recform': R.ui.form = { fid: id, per: 'M', fin: 'none', finDate: '', mode: 'BROUILLON' }; U.vue = 'recform'; U.msg = null; return 'plein';
+        case 'retour-form': U.vue = 'facture'; U.sel = F ? F.fid : null; U.msg = null; return 'plein';
+        case 'rf-per': F.per = el.dataset.v; return 'leger';
+        case 'rf-fin': F.fin = el.dataset.v; return 'leger';
+        case 'rf-mode': F.mode = el.dataset.v; return 'leger';
+        case 'rf-ok': r = creerModele(F); dire(U, r); if (r.ok) { U.vue = 'rec'; R.ui.form = null; } return 'plein';
+        case 'rec-pause': r = pauseModele(id, true); dire(U, r); return 'plein';
+        case 'rec-reprise': r = pauseModele(id, false); dire(U, r); return 'plein';
+        case 'rec-stop': r = arreterModele(id); dire(U, r); return 'plein';
+        case 'brou': U.vue = 'brou'; U.sel = id; U.msg = null; return 'plein';
+        case 'brou-emettre': r = emettreBrouillon(id); dire(U, r); if (r.ok) { U.vue = 'facture'; U.sel = r.facture.id; U.depuis = false; R.ui.depuisDus = false; } return 'plein';
+        case 'brou-suppr': r = supprimerBrouillon(id); dire(U, r); U.vue = 'liste'; U.sel = null; return 'plein';
+        case 'cal-ouvrir': R.ui.cal = true; return 'plein';
+        case 'cal-fermer': R.ui.cal = false; U.msg = null; return 'plein';
+        case 'cal-moins': case 'cal-plus': r = decaler(id, a === 'cal-plus' ? 1 : -1); dire(U, r); return 'plein';
+        case 'relancer': r = relancer(id); dire(U, r); return 'plein';
+        case 'paye-main': r = payer(id, reste(fact(id)), 'ESPECES', 'MAIN'); dire(U, r); return 'plein';
+        case 'voir-relance': ouvrirOv(id); return 'ov';
+        default: return false;
+      }
+    }
+    function decaler(k, d) {
+      var g = garde(true), s = parId(R.calendrier.map(function (x) { return { id: x.k, jours: x.jours, o: x }; }), k), o, n;
+      if (g) return g;
+      o = s.o; n = o.jours + d;
+      if (o.jours < 0 && n >= 0) return refus('Une relance « avant » reste avant l’échéance : au plus 1 jour avant.');
+      if (o.jours > 0 && n <= 0) return refus('Une relance « après » reste après l’échéance : au moins 1 jour après.');
+      if (Math.abs(n) > 60) return refus('Pas plus de 60 jours.');
+      if (o.jours === 0) return refus('Le jour de l’échéance ne se déplace pas.');
+      o.jours = n; R.modif = true;
+      return { ok: true, msg: libEtape(o) + '.' };
+    }
+    document.addEventListener('change', function (ev) {
+      var t = ev.target, k, v, r;
+      if (!t || !t.matches || !t.matches('[data-vtf-in]') || !R) return;
+      k = t.dataset.vtfIn; v = t.checked;
+      if (!peutEmettre() && k !== 'fin') { t.checked = !v; return; }
+      if (k === 'client') { R.coupes[t.dataset.id] = !v; R.modif = true; refaire(); }
+      else if (k === 'etape') { R.calendrier.forEach(function (s) { if (s.k === t.dataset.id) s.actif = v; }); R.modif = true; refaire(); }
+      else if (k === 'canal') { R.canaux[t.dataset.id] = v; R.modif = true; refaire(); }
+      else if (k === 'fin') { R.ui.form.finDate = t.value; refaire(); }
+    });
+    function refaire() {
+      var t = document.querySelector('[data-vte-tel]');
+      if (B7.redessiner) B7.redessiner(); else if (t) { var tmp = document.createElement('div'); tmp.innerHTML = E6.htmlTel(); t.replaceWith(tmp.firstChild); }
+      try { if (window.__lot8d171 && window.__lot8d171.rend) window.__lot8d171.rend(); } catch (x) { /* le Brouillard n'est pas là */ }
+    }
+
+    /* ═════ La page de ce que reçoit le client de la PME : le SMS, l'e-mail, la page de paiement (le lien de paiement existant) ═════ */
+    function ouvrirOv(fid) { var fa = fact(fid); R.ui.ov = fid; R.ui.pub = { msg: '', fait: false, montant: null, rest0: fa ? reste(fa) : 0, jours0: fa ? retard(fa) : 0 }; rendOv(); }
+    function rendOv() {
+      var fa, cl, s = S6(), P, r, jours, corps = '', mail = '', jeton;
+      if (!OV) { OV = document.createElement('div'); OV.className = 'vte-ov'; OV.hidden = true; OV.setAttribute('data-vtf-ov', ''); document.body.appendChild(OV); }
+      if (!R || !R.ui.ov) { OV.hidden = true; OV.innerHTML = ''; return; }
+      fa = fact(R.ui.ov); if (!fa) { R.ui.ov = null; OV.hidden = true; return; }
+      cl = client(fa.client); P = R.ui.pub; r = reste(fa); jours = retard(fa); jeton = lienDe(fa);
+      if (P.rest0 > 0) corps += '<div class="vte-sms" data-vtf-sms><small>Simulation du SMS reçu au ' + esc(cl.tel) + '</small>' + esc(texteSms(fa, P.rest0, P.jours0)) + '</div>';
+      if (P.rest0 <= 0) { /* déjà payée à l'ouverture : rien n'est reçu */ } else if (email(fa.client)) corps += '<div class="vte-sms" data-vtf-mail><small>Simulation de l’e-mail reçu à ' + esc(email(fa.client)) + '</small><b>Facture ' + esc(fa.numero) + ' : il reste ' + f(P.rest0) + ' à payer</b><br>Bonjour ' + esc(cl.contact) + ', voici un rappel de ' + esc(s.emetteur.nom) + '. La facture ' + esc(fa.numero) + ' de ' + f(fa.ttc) + ' est à payer avant le ' + jjmmaa(fa.echeance) + '. Pour la régler : ' + esc(jeton) + '</div>';
+      else corps += '<p class="vte-pe" data-vtf-sans-mail>' + esc(cl.nom) + ' n’a pas d’adresse e-mail dans votre carnet : il ne reçoit que le SMS.</p>';
+      if (P.fait) corps += '<h2>Merci, c’est payé.</h2><div class="msg ok" data-vtf-ok>' + esc(P.msg) + '</div>' + (r > 0 ? '<p class="vte-pe">Le lien reste valable pour le reste, ' + f(r) + '.</p>' : '<p class="vte-pe">Cette facture est payée. Vous pouvez fermer cette page.</p>');
+      else if (r <= 0) corps += '<h2>Cette facture est payée</h2><div class="msg ok" data-vtf-ok>Il n’y a plus rien à régler. Merci.</div>';
+      else {
+        corps += '<h2>Payer la facture ' + esc(fa.numero) + '</h2><div class="vte-pdoc" data-vtf-page><p class="vte-pe"><b>' + esc(s.emetteur.nom) + '</b><br>NIF ' + esc(s.emetteur.nif) + '</p><dl class="vte-tot"><div><dt>Total de la facture</dt><dd>' + f(fa.ttc) + '</dd></div>' +
+          (paye(fa) ? '<div><dt>Déjà payé</dt><dd>' + f(paye(fa)) + '</dd></div>' : '') + (fa.ttc - paye(fa) - r > 0 ? '<div><dt>Avoir</dt><dd>' + f(fa.ttc - paye(fa) - r) + '</dd></div>' : '') + '<div class="vte-ttc"><dt>Reste à payer</dt><dd>' + f(r) + '</dd></div></dl></div>' +
+          '<label class="vte-pnom">Montant à payer<input type="text" inputmode="numeric" data-vtf-ov-montant value="' + esc(P.montant != null ? P.montant : r) + '"></label>' + (P.msg ? '<div class="msg" data-vtf-ov-msg>' + esc(P.msg) + '</div>' : '') +
+          '<button class="btn btn-primary" type="button" data-vtf-ov-act="payer">Payer avec TMoney ou Moov Money</button><p class="vte-pe">Vous pouvez payer une partie maintenant : le reste restera à payer avec le même lien. Aucun compte à créer.</p>';
+      }
+      OV.innerHTML = '<div class="vte-pub" role="dialog" aria-modal="true" aria-label="Ce que reçoit le client"><div class="ruban"><span>Ce que reçoit le client de la PME : un SMS, un e-mail, une page de paiement sans compte</span><button class="btn btn-ghost btn-sm" type="button" data-vtf-ov-act="fermer">Quitter la démonstration</button></div><div class="corps">' + corps + '</div></div>';
+      OV.hidden = false;
+    }
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-vtf-ov-act]'), a, el, r, P;
+      if (!b || !R) return;
+      a = b.dataset.vtfOvAct; P = R.ui.pub;
+      if (a === 'fermer') { R.ui.ov = null; R.ui.pub = null; rendOv(); refaire(); return; }
+      if (a === 'payer') {
+        el = OV.querySelector('[data-vtf-ov-montant]'); P.montant = el ? el.value.replace(/\s/g, '') : P.montant;
+        r = payer(R.ui.ov, P.montant, 'TMONEY', 'LIEN');
+        if (r.ok) { P.fait = true; P.msg = 'Vous avez payé ' + f(r.paiement.montant) + ' avec ' + modeLib('TMONEY') + '. ' + (r.solde ? 'La facture est payée en totalité.' : 'Il reste ' + f(reste(fact(R.ui.ov))) + ' à payer.'); } else P.msg = r.msg;
+        rendOv(); if (r.ok) refaire();
+      }
+    });
+
+    /* ═════ Le cabinet : le bandeau de FE-167, le bloc de FE-159, la provenance de FE-171 ═════ */
+    function nEcr(st) { return listeEcr().filter(function (o) { return !st || o.statut === st; }).length; }
+    function cabinetLigne() {
+      if (!R) ensure();
+      var n = nEcr('PROPOSEE'), v = nEcr('VALIDEE'), d = dus(), er = enRetard(), nR = R.relances.filter(function (x) { return x.statut === 'ENVOYEE'; }).length, h;
+      h = '<div class="vtf-cab" data-vtf-cab><p class="avc-sub"><b>Ses ventes dans sa comptabilité</b> · rattachée au dossier ' + esc(S6().emetteur.nom) + ' de votre cabinet : ' + (n ? pl(n, 'écriture proposée attend', 'écritures proposées attendent') + ' votre validation' : 'rien n’attend votre validation') + (v ? ' · ' + pl(v, 'validée', 'validées') : '') + '. Rien n’est passé sans vous.</p>';
+      h += '<p class="avc-sub" data-vtf-cab-chiffres>' + (d.length ? f(somme(d)) + ' à recevoir de ses clients' + (er.length ? ' dont ' + f(somme(er)) + ' en retard' : ' · rien en retard') : 'Rien à recevoir') + ' · ' + pl(nR, 'relance envoyée', 'relances envoyées') + ' · ' + pl(R.modeles.filter(function (m) { return !m.arrete; }).length, 'facture qui revient', 'factures qui reviennent') + '.</p>';
+      h += '<div class="avc-acts"><button type="button" class="btn btn-ghost btn-sm" data-bro-vers="kossi" data-vtf-cab-act="brouillard">Voir ses ventes au Brouillard</button></div></div>';
+      return h;
+    }
+    function ecrSlot() {
+      var panel = document.querySelector('[data-atl-panel="ecritures"]'), root = panel && panel.querySelector('[data-ecr-root]'), n, v, p, h;
+      if (!panel || !root) return;
+      SLOT = panel.querySelector('[data-vtf-ecr]'); if (!SLOT) { SLOT = document.createElement('div'); SLOT.setAttribute('data-vtf-ecr', ''); SLOT.className = 'vtf-ecr'; panel.insertBefore(SLOT, root); }
+      if (!R || !ouvertOk()) { SLOT.innerHTML = ''; SLOT.hidden = true; return; }
+      n = nEcr('PROPOSEE'); v = nEcr('VALIDEE'); p = listeEcr().filter(function (o) { return o.statut === 'PROPOSEE'; }).reduce(function (s, o) { return s + (o.kind === 'facture' ? o.lignes[0].debit : 0); }, 0);
+      h = '<div class="ecr-hero vtf-ecr-h"><div><b>Les ventes d’Ets Kossi Distribution : ' + (n ? pl(n, 'écriture proposée', 'écritures proposées') : 'à jour') + '</b><span class="sub">Ses factures, ses avoirs et ses encaissements, faits depuis son téléphone, arrivent ici sans ressaisie' + (n && p ? ' (' + f(p) + ' de ventes TTC à passer)' : '') + (v ? ' · ' + pl(v, 'déjà validée', 'déjà validées') : '') + '. Vous les validez au Brouillard, avec la provenance « Ventes de l’entreprise ».</span></div>' +
+        '<div class="ecr-acts"><button type="button" class="btn btn-primary btn-sm" data-bro-vers="kossi" data-vtf-cab-act="brouillard">Les voir au Brouillard</button></div></div>';
+      SLOT.hidden = false; SLOT.innerHTML = h;
+    }
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-vtf-cab-act="brouillard"]');
+      if (b) setTimeout(function () { var B = window.__lot8d171; if (B && B.vue) { B.vue().prov = 'vente'; if (B.rend) B.rend(); } }, 0);
+      setTimeout(ecrSlot, 30);
+    });
+
+    /* ═════ Contrôles exposés : window.__lot8e177.verifier() rend [] si tout tient ═════ */
+    function nbRelancesAu(jour, depuis) {
+      var n = 0;
+      S6().factures.forEach(function (fa) { if (!fa.envoyeeLe) return; R.calendrier.forEach(function (s) { var d = plus(fa.echeance, s.jours); if (s.actif && d > depuis && d <= jour && resteAu(fa, plus(d, -1)) > 0) n++; }); });
+      return n;
+    }
+    function ln(o, c) { var r = { debit: 0, credit: 0 }; o.lignes.forEach(function (l) { if (l.compte === c) r = l; }); return r; }
+    function verifier() {
+      ensure();
+      var bad = [], s = S6(), A = D0.attendus, i;
+      function ok(c, m) { if (!c) bad.push(m); }
+      function eq(a, b, m) { if (a !== b) bad.push(m + ' (' + a + ' ≠ ' + b + ')'); }
+      if (!s.installee) { var v0 = E6.verifier(); if (v0.length) bad.push('FE-176 : ' + v0.slice(0, 2).join(' ; ')); return bad; }
+      publier();
+      /* 1 · le reste dû est TTC − avoirs − paiements, jamais négatif, jamais plus que le TTC */
+      s.factures.forEach(function (fa) {
+        var r = reste(fa), av = 0, pa = 0;
+        R.avoirs.forEach(function (a) { if (a.facture === fa.id) av += a.ttc; }); R.paiements.forEach(function (p) { if (p.facture === fa.id) pa += p.montant; });
+        eq(r, fa.ttc - av - pa, fa.numero + ' : reste dû'); ok(r >= 0, fa.numero + ' : reste dû négatif'); ok(av + pa <= fa.ttc, fa.numero + ' : plus de paiements et d’avoirs que de TTC');
+      });
+      R.avoirs.forEach(function (a) { var c = calcul(cp(a.lignes)); eq(a.ht + '/' + a.tva + '/' + a.ttc, c.ht + '/' + c.tva + '/' + c.ttc, a.numero + ' : totaux de l’avoir'); ok(!!fact(a.facture), a.numero + ' : sa facture n’existe plus'); });
+      /* 2 · jamais deux factures pour une même échéance ; une clé par échéance traitée */
+      var vus = {};
+      s.factures.forEach(function (fa) { if (!fa.recurrence) return; var k = fa.recurrence.modele + '|' + fa.recurrence.echeance; ok(!vus[k], 'deux factures pour l’échéance ' + k); vus[k] = 1; ok(R.cles[k] === 'EMISE', 'facture ' + fa.numero + ' sans clé d’échéance'); });
+      R.brouillons.forEach(function (b) { var k = b.modele + '|' + b.echeance; ok(!vus[k], 'un brouillon et une facture (ou deux brouillons) pour l’échéance ' + k); vus[k] = 1; ok(R.cles[k] === 'BROUILLON', 'brouillon ' + b.id + ' sans clé d’échéance'); eq(calcul(cp(b.lignes)).ttc, b.ttc, 'brouillon ' + b.id + ' : TTC'); });
+      R.modeles.forEach(function (m) {
+        var c = calcul(cp(m.lignes)); eq(c.ttc, m.ttc, 'modèle ' + m.id + ' : TTC'); ok(!!client(m.client), 'modèle ' + m.id + ' : client'); ok(!!fact(m.source), 'modèle ' + m.id + ' : sa facture d’origine');
+        var e = echeances(m, plus(R.auj, 4000)), pr = prochaine(m);
+        for (i = 1; i < e.length; i++) ok(e[i] > e[i - 1], 'modèle ' + m.id + ' : échéances qui ne se suivent pas');
+        if (m.fin) e.forEach(function (d) { ok(d <= m.fin, 'modèle ' + m.id + ' : échéance après la fin'); });
+        if (pr) ok(pr > '1900-01-01' && !R.cles[m.id + '|' + pr], 'modèle ' + m.id + ' : prochaine échéance déjà traitée');
+        Object.keys(R.cles).forEach(function (k) { if (k.indexOf(m.id + '|') === 0 && R.cles[k] !== 'DEJA') ok(k.slice(m.id.length + 1) <= R.auj, 'modèle ' + m.id + ' : une échéance du futur a été traitée (' + k + ')'); });
+      });
+      /* 3 · les relances : une par facture et par étape, jamais après le paiement complet, jamais sur une facture non envoyée */
+      var rv = {};
+      R.relances.forEach(function (x) {
+        var fa = fact(x.facture); ok(!rv[x.cle], 'relance en double : ' + x.cle); rv[x.cle] = 1; ok(!!fa, 'relance d’une facture absente : ' + x.cle); if (!fa) return;
+        ok(!!fa.envoyeeLe, fa.numero + ' : relancée sans avoir été envoyée');
+        if (!x.manuel) { var st = parId(R.calendrier.map(function (c) { return { id: c.k, jours: c.jours }; }), x.etape); ok(!!st && plus(fa.echeance, st.jours) === x.date, fa.numero + ' : date de relance ≠ échéance + étape'); }
+        if (x.manuel) ok(x.montant >= resteAu(fa, x.date) && x.montant <= resteAu(fa, plus(x.date, -1)), fa.numero + ' : montant relancé hors du reste dû du jour'); else eq(x.montant, resteAu(fa, plus(x.date, -1)), fa.numero + ' : montant relancé = reste dû au matin de la date'); ok(x.montant > 0, fa.numero + ' : relance d’une facture payée');
+        if (x.statut === 'ENVOYEE') ok(x.canaux.length > 0, fa.numero + ' : relance envoyée sans moyen');
+      });
+      /* 4 · les ventes dans la comptabilité : équilibrées, au plan, au franc près de leur fait */
+      var P = window.planDossier ? window.planDossier('kossi') : null;
+      listeEcr().forEach(function (o) {
+        var d = 0, c = 0, fa = fact(o.facture);
+        o.lignes.forEach(function (l) { d += l.debit; c += l.credit; if (P) ok(!!P[l.compte], o.id + ' : compte ' + l.compte + ' hors plan'); });
+        eq(d, c, o.id + ' : débit ≠ crédit');
+        if (!fa) return;
+        if (o.kind === 'facture' && o.statut !== 'VALIDEE') { eq(ln(o, C.client).debit, fa.ttc, o.id + ' : client ≠ TTC de la facture'); eq(ln(o, C.ventes).credit, fa.ht, o.id + ' : ventes ≠ HT'); eq(ln(o, C.tva).credit, fa.tva, o.id + ' : TVA'); }
+        if (o.kind === 'avoir' && o.statut !== 'VALIDEE') { var a = parId(R.avoirs, o.fait); eq(ln(o, C.client).credit, a.ttc, o.id + ' : client ≠ TTC de l’avoir'); eq(ln(o, C.ventes).debit, a.ht, o.id + ' : ventes ≠ HT de l’avoir'); }
+        if (o.kind === 'encaissement' && o.statut !== 'VALIDEE') { var p = parId(R.paiements, o.fait); eq(ln(o, C.client).credit, p.montant, o.id + ' : client ≠ paiement'); }
+        ok(o.statut === 'PROPOSEE' || (o.statut === 'VALIDEE' && !!o.validePar && !!o.valideLe), o.id + ' : validée sans nom ni date');
+      });
+      s.factures.forEach(function (fa) { ok(!!R.ecr['F|' + fa.id], fa.numero + ' : aucune écriture proposée'); });
+      var t = window.__lot8d171 && window.__lot8d171.tout ? window.__lot8d171.tout() : null;
+      if (t) eq(t.filter(function (e) { return e.src === 'F177'; }).length, Object.keys(R.ecr).length, 'le Brouillard de FE-171 ne liste pas les ventes une fois chacune');
+      /* 5 · le générateur : tant que rien n'a bougé, les chiffres sont ceux qu'il a calculés */
+      if (!R.modif && !s.modif) {
+        eq(dus().map(function (x) { return x.id + ':' + reste(x); }).join(), 'F1:' + A.restes.F1 + ',F2:' + A.restes.F2, 'générateur : restes dus'); eq(somme(dus()), A.dus, 'générateur : total dû');
+        eq(listeEcr().map(function (o) { return o.id + ':' + o.date + ':' + o.journal + ':' + o.lignes.map(function (l) { return l.compte + '/' + l.debit + '/' + l.credit; }).join(';'); }).join('|'),
+          A.ecritures.map(function (e) { return e.id + ':' + e.date + ':' + e.journal + ':' + e.lignes.map(function (l) { return l[0] + '/' + l[1] + '/' + l[2]; }).join(';'); }).join('|'), 'générateur : écritures proposées');
+        Object.keys(A.relances).forEach(function (d) { eq(nbRelancesAu(d, R.auj), A.relances[d], 'générateur : relances au ' + d); });
+        eq(echeances(R.modeles[0], '2099-12-31').join(), A.echeances.join(), 'générateur : échéances de la facture qui revient');
+        Object.keys(A.brouillons).forEach(function (d) { eq(echeances(R.modeles[0], d).length, A.brouillons[d], 'générateur : brouillons au ' + d); });
+      }
+      /* 6 · rejouer le planificateur ne crée rien de plus */
+      (function () {
+        var n0 = R.relances.length, b0 = R.brouillons.length, f0 = s.factures.length, e0 = Object.keys(R.ecr).length;
+        planifier(R.auj); planifier(R.auj);
+        eq(R.relances.length + '/' + R.brouillons.length + '/' + s.factures.length + '/' + Object.keys(R.ecr).length, n0 + '/' + b0 + '/' + f0 + '/' + e0, 'le planificateur rejoué crée quelque chose de plus');
+      })();
+      /* 7 · l'écran dit ce que l'état contient */
+      var tel = document.querySelector('[data-vte-tel]');
+      if (tel && ouvertOk()) {
+        var vue = tel.getAttribute('data-vte-vue'), tx = tel.textContent;
+        if (/\b[A-Z]{3,}(?:_[A-Z0-9]+)+\b/.test(tx)) bad.push('écran : un code est visible (' + (tx.match(/\b[A-Z]{3,}(?:_[A-Z0-9]+)+\b/) || [''])[0] + ')');
+        if (/\bundefined\b|\bNaN\b|\[object|\bnull\b/.test(tx)) bad.push('écran : un texte vide ou illisible est visible');
+        if (vue === 'dus') {
+          eq(tel.querySelectorAll('[data-vtf-du]').length, dus().length, 'écran : lignes « qui me doit » ≠ factures non soldées');
+          [].forEach.call(tel.querySelectorAll('[data-vtf-du]'), function (li) { var fa = fact(li.getAttribute('data-vtf-du')); if (fa) ok(li.textContent.indexOf(fr(reste(fa))) >= 0, fa.numero + ' : le reste dû n’est pas écrit'); });
+          if (!peutEmettre()) [].forEach.call(tel.querySelectorAll('input[data-vtf-in], [data-vte-act="cal-moins"], [data-vte-act="cal-plus"]'), function (x) { ok(x.disabled, 'sans le droit : un réglage reste actif'); });
+        }
+        if (vue === 'liste') { ok(!!tel.querySelector('[data-vtf-carte="dus"]'), 'écran : « Qui me doit de l’argent » manque en tête de Mes ventes'); eq(tel.querySelectorAll('[data-vtf-brou]').length, R.brouillons.length, 'écran : brouillons à relire'); }
+        if (vue === 'rec') eq(tel.querySelectorAll('[data-vtf-modele]').length, R.modeles.length, 'écran : cartes ≠ modèles');
+      }
+      var v8 = E6.verifier(); if (v8.length) bad.push('FE-176 : ' + v8.slice(0, 2).join(' ; '));
+      return bad;
+    }
+
+    /* ── banc d'essai ── */
+    function banc(k) {
+      var U, fa, r, b;
+      if (['neuf', 'ferme', 'lecture', 'pasinstallee', 'demande', 'kofi', 'awa', 'emmanuel'].indexOf(k) >= 0) { E6.banc(k); return; }
+      ensure();
+      if (k === 'retard') avancer('2026-12-28');
+      else if (k === 'longtemps') avancer('2027-01-30');
+      else if (k === 'fin') avancer('2027-04-01');
+      else if (k === 'reprise') { avancer('2026-12-28'); planifier(R.auj); planifier(R.auj); planifier(R.auj); }
+      else if (k === 'revient') { if (!R.modeles.some(function (m) { return m.source === 'F1' && !m.arrete; })) creerModele({ fid: 'F1', per: 'M', fin: 'none', finDate: '', mode: 'EMISE' }); avancer('2027-01-05'); }
+      else if (k === 'paiement') { avancer('2026-12-28'); fa = fact('F1'); if (reste(fa) > 0) payer('F1', reste(fa), 'TMONEY', 'LIEN'); }
+      else if (k === 'partiel') { avancer('2026-12-28'); payer('F2', 50000, 'TMONEY', 'LIEN'); }
+      else if (k === 'coupe') { R.coupes.c1 = true; R.modif = true; avancer('2026-12-28'); }
+      else if (k === 'brouillon') avancer('2026-12-28');
+      else if (k === 'client' || k === 'clientmail') { avancer('2026-12-28'); fa = fact(k === 'client' ? 'F1' : 'F2'); if (fa) ouvrirOv(fa.id); }
+      if (k !== 'client' && k !== 'clientmail') { R.ui.ov = null; R.ui.pub = null; rendOv(); }
+      U = E6.vue(); U.msg = null; U.sel = null; R.ui.depuisDus = false;
+      if (k === 'brouillon' && R.brouillons[0]) { U.vue = 'brou'; U.sel = R.brouillons[0].id; }
+      else if (k === 'sansmail') { U.vue = 'facture'; U.sel = 'F2'; R.ui.depuisDus = true; }
+      else if (k === 'fin' || k === 'revient') U.vue = 'rec';
+      else if (k === 'ecritures') U.vue = 'liste';
+      else U.vue = 'dus';
+      if (k === 'ecritures') {
+        var nav = document.querySelector('.nav-item[data-page="atelier"]'); if (nav) nav.click();
+        b = document.createElement('button'); b.setAttribute('data-bro-vers', 'kossi'); document.body.appendChild(b); b.click(); b.remove();
+        var Bx = window.__lot8d171; if (Bx && Bx.vue) { Bx.vue().prov = 'vente'; if (Bx.rend) Bx.rend(); }
+      } else E6.ouvrirTel();
+      refaire(); ecrSlot();
+    }
+    document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-vtf-bench]'); if (b) banc(b.dataset.vtfBench); });
+
+    window.__lot8e177 = {
+      verifier: verifier, etat: function () { return ensure(); }, rejouer: function () { R = neuf(); R.ui.ov = null; rendOv(); }, banc: banc, brouillard: brouillard, accepter: accepter, vues: VUES, html: html, carteListe: carteListe, piedFacture: piedFacture,
+      puce: puce, agir: agir, cabinetLigne: cabinetLigne, avancer: avancer, planifier: planifier,
+      logique: { payer: payer, relancer: relancer, creerModele: creerModele, emettreBrouillon: emettreBrouillon, supprimerBrouillon: supprimerBrouillon, pauseModele: pauseModele, arreterModele: arreterModele, reste: reste, dus: dus, listeEcr: listeEcr, echeances: echeances, prochaine: prochaine, resteAu: resteAu, nbRelancesAu: nbRelancesAu, ouvrirOv: ouvrirOv, rendOv: rendOv, decaler: decaler }
+    };
+    ensure(); publier(); ecrSlot();
+    try { if (window.__lot8d171 && window.__lot8d171.rejouer) window.__lot8d171.rejouer(); } catch (x) { /* le Brouillard n'est pas là */ }
   })();
   })();
 </script>
