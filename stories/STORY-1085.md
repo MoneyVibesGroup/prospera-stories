@@ -1,7 +1,7 @@
 # STORY-1085 : Ce que la banque exige, et ce qu'il manque
 
-Status: in-progress — **fiche écrite le 2026-12-01** (groupe C, lot 8, n° 11), juste avant le code ; contrat annoncé dans
-« ⚠ Contrats » du journal de C avant le code. La story n'avait pas de fiche : sa source est son bloc de
+Status: done — **livrée le 2026-12-01** (groupe C, lot 8, n° 11) : `prospera-bilan-service` #205 (`dev` `174d6bb`) ;
+contrat annoncé avant le code (#1196) — **fiche écrite le 2026-12-01** juste avant le code ; « ⚠ Contrats » du journal de C. La story n'avait pas de fiche : sa source est son bloc de
 `epics-services-cabinet-2026-11-18.md` (AC-1 → AC-5, amendement du 21/11 AC-6 → AC-14).
 
 **Service :** `prospera-bilan-service`, module `financement` (dossier de C) ; lit les pièces du dossier client dans
@@ -140,8 +140,8 @@ est le tableau `attendu` de `#finPiecesData` du prototype du cabinet : sept cas,
   `POST …/documents` sert la cible `PIECE_EXIGENCE` (et `dateDocument`) ; `cibleId` accepte un code (`CODE` ou
   `CODE:<id>`) en plus d'un identifiant ; une banque ajoutée garde la version en vigueur ; le refus de `PRET`. Refus neufs :
   404 `EXIGENCE_INTROUVABLE`, `BANQUE_INTROUVABLE` (`?banqueId=` d'une autre demande) ; 409
-  `EXIGENCES_BANCAIRES_INCOMPLETES` ; 422 `MOTIF_REQUIS`, `SANS_OBJET_INTERDIT`, `REFERENTIEL_INTROUVABLE`,
-  `AUCUNE_PIECE_A_DEMANDER`. Piste : `FINANCEMENT_MODIFIE`, `projet: 'EXIGENCES'`, gestes `SANS_OBJET`,
+  `EXIGENCES_BANCAIRES_INCOMPLETES` ; 422 `MOTIF_REQUIS` (code déjà connu depuis 1105, repris), `SANS_OBJET_INTERDIT`,
+  `REFERENTIEL_INTROUVABLE`, `AUCUNE_PIECE_A_DEMANDER`. Piste : `FINANCEMENT_MODIFIE`, `projet: 'EXIGENCES'`, gestes `SANS_OBJET`,
   `SANS_OBJET_RETIRE`, `DEMANDE_PIECES`. Manifeste M49 **0.9.0** : deux lectures dans `routesLectureSeule`, **aucun droit
   neuf, aucun fait**.
 
@@ -184,6 +184,31 @@ est le tableau `attendu` de `#finPiecesData` du prototype du cabinet : sept cas,
 50 %, dépôt à terme, fonds de garantie et assurance 0 %, autre 30 %, caution : formule du patrimoine) et seuils (couverture
 1,20, endettement 1, autonomie 33 %, 3 exercices, apport 20 à 30 % / 30 à 40 %, couverture des garanties 100 % / 150 %,
 taux indicatif 12 %, assurance 0,30 %, marge brute 25 %) : ceux d'AP-50.
+
+## Livraison (2026-12-01) — groupe C, lot 8, n° 11
+
+- **Code** : `prospera-bilan-service` #205, fusionnée en rebase (`dev` `174d6bb`, départ `487d70c`). Dossier de C
+  `modules/financement` : `exigences/` (référentiel et sa version 1.0, reconnaissance, calcul pur, ports, service),
+  `FinancementExigencesController`, DTO ; `documents-financement.service` (cible `PIECE_EXIGENCE`, `dateDocument`),
+  `financement.service` (garde de `PRET`, version gardée à l'ajout d'une banque), lettre de demande (`redaction/`).
+  Fichiers communs annoncés (D-L8-1) : copie du manifeste 0.9.0 et `ORIGINE.json`, comptes de contrôleurs gardés.
+- **D-1085-14 — Avant toute date d'effet** (horloge en retard sur la date d'effet), la source rend la **première** version,
+  jamais une version programmée ; la 1.0 prend effet le 2026-12-01.
+- **D-1085-15 — Les comptes de contrôleurs** : quatre nombres d'un seul fait (le contrôleur neuf) : 33 gardés et 21 hors
+  consolidation (`test/bilan-dossier-portee-collaborateur.e2e-spec.ts`), 38 et 33 nichés
+  (`dossier-scope.invariant.spec.ts`) ; l'annonce en citait deux.
+- **D-1085-16 — Le formulaire d'ouverture de compte** se dépose (D-1109-1 : rien ne le génère) : il figure donc dans le
+  message au client.
+- **D-1085-17 — L'étiquette chez document-service** : D n'admet pas « : » dans `cibleId` (`[A-Za-z0-9_-]{1,64}`) ; une pièce
+  « par banque » (`CODE:<banqueId>` dans bilan) s'y range sous `CODE-<banqueId>`. Relevé par la pile grp-c réelle (le
+  dépôt de la lettre signée échouait), corrigé et rejoué ; la cible publiée par bilan ne change pas.
+- **Preuves** :
+  - unitaires neufs : `exigences.spec.ts` (les sept cas d'AC-10 écrits en dur, 35 tests) et `ports.spec.ts` (6) ;
+  - e2e neuf `test/financement-exigences.e2e-spec.ts` : 15 tests (référentiel et version gardée, statuts, dépôts et validité, cibles refusées, lettre par banque, vue d’une banque, sans objet, droits, message et demande, PRET refusé puis accepté, lettre de demande, OpenAPI) ;
+  - Node 24 (image `verification` de la branche) : e2e 52 suites (3 951) sur `aeb380b`, puis 5 suites rejouées sur `a8fc958` (824) ; unitaires 1/2 200 suites (7 943 réussis, 6 sautés), 2/2 200 suites (5 485 réussis, 3 sautés) ; invariant de portée 7/7 ;
+  - mutations : 53/53 tuées (51 de la passe, dont une survivante tuée par un test ajouté, plus l’étiquette de D-1085-17) ;
+  - **pile grp-c avec bilan et VRAI document-service (95a9466)** : 26/26 contrôles OK (statuts lus chez D avec le jeton du membre, dépôts rangés chez D, CNSS expirée puis remplacée, octets relus à l’identique, lettre signée par banque, PRET refusé par banque ; 0 jeton dans les journaux) ; une première passe a relevé le « : » refusé par D (D-1085-17).
+- **Verrou** : 22:15 → 22:27 (Node 24, passe 1), 22:30 → 22:41 (passe 2 et pile), 23:03 → 23:06 (pile), 23:11 → 23:19 (passe finale) ; B et D sont passés entre les passes ; rendu par `trap`, aucun conteneur `grp-c`.
 
 ## Hors périmètre
 

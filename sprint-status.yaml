@@ -1802,13 +1802,18 @@ reserved_ranges:
       15 suites rouges préexistantes. Sans Docker (D-L4-3). Lot 4 de B, n° 4 de la ligne du plan (EPIC-266,
       lot F1, FR-3, FR-4, FR-6). NON SLOTTÉE.
   - range: "STORY-1085"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 11 — ce que la banque exige, et ce qu'il manque : version 1.0 du référentiel exigences-bancaires-uemoa publiée par bilan (D-L8-3, à relire par une banque), exigences par profil et par relation, six statuts, validités, sans objet saisi, demande au client, PRET refusé EXIGENCES_BANCAIRES_INCOMPLETES ; bilan-service"
     source_doc: "prospera-stories/stories/STORY-1085.md"
     reserved_on: "2026-11-18"
     note: >
-      Fiche écrite le 2026-12-01 juste avant le code (D-1085-1 → 13) ; contrat annoncé dans « ⚠ Contrats » du journal de C ;
-      manifeste financement 0.9.0. Dépend de 1104, 1105, 1109 → 1111 (livrées). Suivante : STORY-1086.
+      🏁 DONE le 2026-12-01 — prospera-bilan-service#205 (dev 174d6bb ; départ 487d70c) ; annonce « ⚠ Contrats » et
+      « ⚠ Communs » avant le code et la fusion (docs #1196). Version 1.0 du référentiel exigences-bancaires-uemoa publiée par
+      bilan (D-L8-3, à relire par une banque), port SourceDesExigencesBancaires, six statuts par banque, validités,
+      pièces du dossier client chez document-service, sans objet saisi, demande au client, PRET refusé
+      EXIGENCES_BANCAIRES_INCOMPLETES ; manifeste 0.9.0. Les sept cas du banc d'essai FE-140 écrits en dur.
+      Node 24 : e2e 52 suites (3 951) sur `aeb380b`, puis 5 suites rejouées sur `a8fc958` (824) ; unitaires 1/2 200 suites (7 943 réussis, 6 sautés), 2/2 200 suites (5 485 réussis, 3 sautés) ; invariant de portée 7/7 ; mutations 53/53 tuées (51 de la passe, dont une survivante tuée par un test ajouté, plus l’étiquette de D-1085-17) ; pile grp-c avec document-service réel : 26/26 contrôles OK (statuts lus chez D avec le jeton du membre, dépôts rangés chez D, CNSS expirée puis remplacée, octets relus à l’identique, lettre signée par banque, PRET refusé par banque ; 0 jeton dans les journaux) ; une première passe a relevé le « : » refusé par D (D-1085-17).
+      Ouvert : → B recopie 0.9.0 ; → D e-mail de la demande de pièces (après le lot 8). Lot 8 de C, n° 11. Suivante : STORY-1086.
   - range: "STORY-1093"
     status: "RÉSERVÉ"
     owner: "Lot 4, porté par B (backend du cabinet) — la comptabilité branchée : comptabilite-service dans INGESTION_SOURCE_SYSTEMS de balance-service, le service dans la pile de recette et dans l AUTH_AUDIENCE de l IdP (balance, recette)"
