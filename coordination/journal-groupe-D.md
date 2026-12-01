@@ -149,6 +149,15 @@
   - **Suivante : STORY-1174** (l'entreprise cliente a ses comptes : le cabinet invite le dirigeant et ses salariés ;
     `auth-service` et `dossier-service`, prêtés par B).
 
+- **STORY-1174** ⏳ 👥 — l'entreprise cliente a ses comptes : le cabinet invite le dirigeant et ses salariés
+  (`auth-service` et `dossier-service` module `acces`, prêtés par B ; worktrees `_wt-d-auth`, `_wt-d-dossier` ; le modèle
+  de l'invitation dans `prospera-notification-service`). **EN COURS** — fiche `stories/STORY-1174.md` (D-1174-1 → 13,
+  Q-D-41) et contrat annoncés avant le code (« ⚠ Contrats », « ⚠ Communs »). **Rituel (01/12)** : aucune demande neuve
+  à D chez A, B, C dans ces dépôts ; prêts toujours en cours ; aucune PR ouverte (auth `fc2d8df`, dossier `ba10363`,
+  notification `2d5bd6a`). Sert la demande de A « → D (30/11, bloc FE-166 → FE-172) », point (2), pour le nom du rôle
+  salarié (`CLIENT_MEMBRE`, le nom du plan) et le SMS de l'invitation, et la part « rôles `CLIENT_*` » de « → B » du
+  même bloc (`auth-service` est prêté à D).
+
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
   STORY-1166) » ; fiche `stories/STORY-1166.md` (« Nommé, non fait », D-1166-11). Aucun identifiant neuf. Sous-session à
@@ -1420,6 +1429,18 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-01, STORY-1174, avant le code)** — dépôts **prêtés par B** (D-L8-1 ; dit aussi dans « Passations »).
+  `auth-service` (branche `MNV-1174`) : **`app.module.ts`** (module neuf `acces-client`), `auth.service.ts` (émission
+  du jeton : audience et claim du client), `token.service.ts`, `strategies/jwt.strategy.ts` (audience `espace-client`
+  acceptée), `rbac/tenant-system-roles.ts` (deux rôles du socle), `regle-du-cabinet.ts` (1172), l'attribution et la
+  surcharge des rôles métier, `invitations-au-reel.service.ts`, `user-management.service.ts`, la file de notification
+  (`mail.constants.ts`, `messages-de-compte.ts`, `notification.client.ts` : le canal) ; **collection neuve**
+  `acces_client` (index, aucune migration de données) ; aucun `package.json`, Dockerfile ni variable d'environnement.
+  `dossier-service` (branche `MNV-1174`) : `auth/strategies/jwt.strategy.ts`, `current-user.decorator.ts`,
+  `dossiers/portee.util.ts`, `dossiers.controller.ts` (deux routes marquées), le module `acces` (garde, décorateur) ;
+  aucun module neuf, aucune migration, aucun manifeste. `prospera-notification-service` (titulaire D) : le socle des
+  modèles (un modèle système de plus) ; aucun manifeste.
+
 - **FUSIONNÉ (2026-12-01, prospera-dossier-service#64, `dev` `f73ebaf`), conforme à l'annonce ; base à jour (`45e5d6f`),
   arbre de `dev` identique à l'arbre éprouvé ; ANNONCÉ (2026-12-01, demande de B STORY-1142 sur `dossier-service`,
   prêté à D), avant la fusion** — une **copie de
@@ -1645,6 +1666,35 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-01, STORY-1174, avant le code) — l'entreprise cliente a ses comptes** (`auth-service` et
+  `dossier-service`, prêtés par B ; `notification-service`). Fiche `stories/STORY-1174.md`, D-1174-1 → 13. **Rien ne
+  change pour un membre du cabinet** (son jeton, ses routes, sa règle de double authentification).
+  - **Rôles** : `CLIENT_DIRIGEANT`, `CLIENT_MEMBRE` — rôles métier du socle de tenant (vertical cabinet, **aucun
+    droit**), sur le rôle socle `TENANT_USER` ; attribués par l'invitation seule : ailleurs `422
+    ROLE_CLIENT_PAR_INVITATION` (`PUT …/members/{userId}/tenant-role` et sa route de console, `PUT
+    …/tenant-roles/{roleName}/surcharge`, invitation au réel, `PATCH /users/{id}` d'un compte client).
+  - **Routes neuves** (associé, `TENANT_ADMIN`, organisation du jeton) : `POST /organizations/me/acces-client`
+    `{ dossierId, role, prenom, nom, email, canal?: EMAIL | SMS, telephone? }` (201 l'accès) ; `GET
+    /organizations/me/acces-client?dossierId=` ; `POST /organizations/me/acces-client/{id}/renvoi` ; `DELETE
+    /organizations/me/acces-client/{id}` `{ motif? }`. Vue : `{ id, dossierId, userId, role, prenom, nom, email,
+    canal, etat: EN_ATTENTE | EXPIREE | ACTIF | RETIRE, inviteLe, expireLe, renvois, retireLe, motifRetrait }` —
+    jamais un jeton ni une empreinte. Refus : `404 ACCES_CLIENT_INTROUVABLE` (autre organisation compris), `409`
+    générique (adresse connue), `409 DIRIGEANT_DEJA_INVITE`, `RENVOIS_EPUISES`, `ACCES_NON_EN_ATTENTE`,
+    `ACCES_DEJA_RETIRE` ; `422` (téléphone absent ou invalide pour le SMS).
+  - **Jeton d'un membre client** : audience **`espace-client`** (au lieu de la liste `AUTH_AUDIENCE`) et claim additif
+    **`dossiersClient: string[]`** ; `roleMetier` = `CLIENT_DIRIGEANT` | `CLIENT_MEMBRE`. **Tout service qui n'accepte
+    que son nom le refuse (401)** : c'est voulu. Pour ouvrir une route au client, un service ajoute `espace-client` à
+    ses audiences et garde la route (patron de `dossier-service` ci-dessous).
+  - **`dossier-service`** : `GET /dossiers` et `GET /dossiers/{id}` ouverts au client, bornés à `dossiersClient` dans
+    l'organisation du jeton ; toute autre route `403 ESPACE_CLIENT_HORS_PORTEE` ; un jeton client illisible `401
+    JETON_CLIENT_INVALIDE`.
+  - **Double authentification** : la règle de 1172 vise toujours `CLIENT_DIRIGEANT`, et `CLIENT_MEMBRE` sous `TOUS`.
+  - **`notification-service`** : modèle système neuf `invitation-espace-client` (e-mail et SMS, fr et en ; `nom`,
+    `cabinetNom`, `lien`, `dateLimite` ; porteur de secret ; appelant `auth-service`). Aucun fait Kafka neuf, aucun
+    manifeste. **→ A** (information, ici) : FE-167 et FE-168 génèrent leurs types depuis l'OpenAPI vivant d'`auth-service`
+    ; le salarié s'appelle `CLIENT_MEMBRE`. **→ B** (information) : rien à recopier au catalogue (aucun droit) ; le
+    BFF de l'espace client est 1179 (D).
+
 - **PUBLIÉ (2026-12-01, prospera-auth-service#56, `dev` `fc2d8df` ; prospera-notification-service#96, `dev`
   `2d5bd6a`) conforme à l'annonce, sans écart ; ANNONCÉ (2026-12-01, STORY-1172, avant le code) — le cabinet impose la double authentification, l'associé la
   réinitialise, la piste la trace** (`auth-service`, prêté par B ; partie d'`origin/dev` `bcd9a68`). Fiche
@@ -1745,6 +1795,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Questions à l'utilisateur ou au PO
 
+- **Q-D-41 (2026-12-01, STORY-1174, choix par défaut appliqué) — une invitation par SMS : l'adresse e-mail donnée par le
+  cabinet est-elle tenue pour vérifiée à l'activation ?** **Choix par défaut** : oui (le lien prouve le téléphone ; le
+  cabinet connaît son client et répond de l'adresse). Autre choix : un e-mail de vérification à l'activation d'un compte
+  invité par SMS.
 - **Q-D-40 (2026-12-01, STORY-1172, livrée avec le choix par défaut) — la règle imposée doit-elle couper une session déjà ouverte ?** **Choix par
   défaut** : oui, au rafraîchissement suivant (15 minutes au plus, `401 SECOND_FACTEUR_A_ACTIVER`) ; le membre se
   reconnecte et s'enrôle. Autre choix : attendre sa prochaine connexion au mot de passe (jusqu'à sept jours, et jamais
