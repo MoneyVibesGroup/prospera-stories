@@ -292,6 +292,21 @@ reserved_ranges:
       1164 = reporting mensuel. Écrans : FE-159 → FE-165, réservés ici (aucune entrée dans
       frontend-sprint-status.yaml avant le slotting). Aucune n'est slottée. Sans lien avec 1138 → 1141 de D.
 
+  - range: "STORY-1142"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 1 — le plan SYSCOHADA révisé complet, chargé depuis le texte officiel (EPIC-270, 8 points) : syscohada-revise@2.4 et smt-togo@1.1 (balance-service, bilan-service, prospera-comptabilite-service, platform-catalog-service)"
+    source_doc: "prospera-stories/stories/STORY-1142.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      🏁 DONE le 2026-12-01 — bilan-service #196 (dev e9d89db), balance-service #181 (dev d4c4620), comptabilité #23 (dev
+      56bc40d), catalogue #93 (dev 3af822f) ; annonce et fiche avant le code (stories #1101, main 572f823). Plan relevé
+      dans le texte officiel (AUDCIF et SYSCOHADA révisé, pages 223 à 276, PDF hors dépôt, sha256 a42d966c) par
+      l'extracteur de balance : 1 410 comptes (classes 1 à 9), page, sens normal et catégorie par compte ; corrections
+      du texte (4125, 908, 911 → 918, quatre coquilles) et écarts avec @2.3 listés (6 absents, 34 libellés, 1 119 ajouts) ;
+      tables @2.3 + 404, 413, 415 (AC-4 mesuré) ; pont SN @2.4 en tête, SMT @1.1 puis @1.0 ; plan publié de la
+      comptabilité régénéré ; packs SYSCOHADA à @2.4. Node 25 : bilan 12 689 verts (suites du poste rejouées avec une
+      doublure Kafka), balance 5 950 + e2e 212, comptabilité 1 067, catalogue 259 + e2e 17 ; mutations 12/12 et 11/11 ;
+      sans Docker. D-1142-1 → 14. Lot 8 de B, n° 1. Suivante : STORY-1147. NON SLOTTÉE.
   - range: "STORY-1030"
     status: "RÉSERVÉ"
     owner: "Le squelette de reseau-service sur la pile du moteur — module reseau, gate RESEAU_NOT_ENTITLED, profil, manifeste copié à l'octet, démarrage dégradé sans Kafka, port 3419 (reseau-service)"

@@ -101,6 +101,16 @@
     non pris. Rituel : aucune branche ni PR de D dans `dossier-service` ; aucune demande neuve à B chez A, C et D hors
     D-L8B-3. **D prévenu à la fusion** (`moneyvibes-apps-d2`) : `dossier-service` libre pour son prêt (« Passations »).
     Recopie permanente : les versions suivantes du paquet passent par une demande à D pendant le prêt.
+  - **1 — STORY-1142 (01/12) — faite** : le plan SYSCOHADA révisé complet, relevé dans le texte officiel. **bilan #196**
+    (`e9d89db`), **balance #181** (`d4c4620`), **comptabilité #23** (`56bc40d`), **catalogue #93** (`3af822f`) ; annonce
+    et fiche avant le code (stories #1101, `572f823`) ; arbres identiques, aucune PR de C ou D en vol. `syscohada-revise@2.4`
+    (`e7a3d1a3…`) et `smt-togo@1.1` (`e92560dd…`) : 1 410 comptes, page de chaque compte (pages 223 à 276), sens normal et
+    catégorie ; tables `@2.3` + 404, 413, 415 ; pont `SN` `@2.4` en tête, `SMT` `@1.1` puis `@1.0` ; 413, 415, 404
+    réévaluables ; plan publié de la comptabilité et packs du catalogue à `@2.4`. Preuves Node 25 (bilan 12 689, balance
+    5 950 + e2e 212, comptabilité 1 067, catalogue 259 + e2e 17 ; suites rouges du poste rejouées avec une doublure du
+    client Kafka) ; mutations 12/12 (extracteur) et 11/11 ; lint 0 ; `nest build` 0 ×4. **Verrou Docker jamais pris**.
+    Décisions D-1142-1 → 14 ; demandes → D (miroir de `dossier-service`), → C (2393 / 2394 / 2395 dans la table), → A
+    (information). FE-159 → 162 : écarts du plan répondus dans la fiche (192, 552, 616, 6052, 4452, 6812, 6813, 4431).
 
 ### Lot 7 (ouvert le 2026-11-25)
 
@@ -1657,6 +1667,20 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ D (01/12, STORY-1142) : `dossier-service` (prêté à D) — le miroir des paquets** — **ouverte, non bloquante** :
+  ajouter `syscohada-revise@2.4` et `smt-togo@1.1` à `src/modules/pays/paquets-packages.miroir.ts` (patron de 701 et 671 :
+  zone `OHADA`, pays de leur `meta`, `packageDans: ['balance-service', 'bilan-service']`). `registre-pays.coherence.spec`
+  (garde locale qui lit les dépôts voisins) rougit sur le poste jusque-là ; l'image ne la joue pas.
+- **→ C (01/12, STORY-1142) : la table de passage de la liasse (`bilan-service`)** — **ouverte, décision attendue** :
+  2393 « Ouvrages d'infrastructure en cours » (texte, p. 233) est rangé en `AL` (aménagements) depuis STORY-676, d'après
+  un libellé de site ; au sens du texte il va avec 233 en `AK` ; 2394 et 2395 (aménagements en cours) tombent en `AK` par
+  239. Et 687, gardé « hors texte » dans `@2.4` parce que la table le range en `RN`. 1142 ne les corrige pas (AC-4 : la
+  liasse ne bouge pas) ; une correction serait un `@2.5` (fiche STORY-1142, D-1142-8).
+- **→ A (01/12, STORY-1142) : information** — le plan servi aux dossiers `syscohada-revise@2.4` porte les libellés du
+  texte (capitales pour les comptes à 2 et 3 chiffres) ; la console peut citer `@2.4` et `smt-togo@1.1`
+  (`referentiels-servis.ts`, miroir manuel) ; `CompteReferentielDto` de bilan : `sensNormal`, `categorie`, `page`,
+  `horsTexte` facultatifs.
+
 - **→ D (01/12, ouverture du lot 8 de B) : les demandes de A sur `document-service`, qui est à vous au lot 8** — **ouverte**
   (journal de A, 29/11 et 30/11 ; détail dans `frontend-stories/FE-143.md`, `FE-151.md`, `FE-166.md` → `FE-172.md`,
   `AP-51`) : (1) ⚠️ **deux fuites** (FE-151, points 2 et 3) : une suggestion `MEMOIRE_CABINET` et la liste du cabinet
@@ -2754,6 +2778,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les droits `reprise:*` n'entrent au catalogue de tenant qu'à ce moment (D-949-1).
 
 ## ⚠ Contrats
+
+- **2026-12-01, STORY-1142 (lot 8, n° 1) — LIVRÉ** (bilan #196 `e9d89db`, balance #181 `d4c4620`, comptabilité #23
+  `56bc40d`, catalogue #93 `3af822f`) : conforme à l'annonce ci-dessous, sans écart ; une garde ajoutée (pont `SMT`).
+  **→ A** : `CompteReferentielDto` de bilan porte les quatre champs facultatifs (types à régénérer si l'écran lit le plan
+  du bilan) ; aucun écran débloqué par 1142 seule.
 
 - **2026-12-01, STORY-1142 (lot 8, n° 1) — le plan SYSCOHADA révisé complet, relevé dans le texte officiel, annoncé
   AVANT la fusion** (fiche `stories/STORY-1142.md`, D-1142-1 → 14 ; branches `MNV-1142` poussées : bilan `15bd861`,
@@ -5065,6 +5094,21 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **Un nom de branche de docs peut déjà exister sur le distant** (STORY-1142) : `docs-1142` portait le découpage du 26/11 ;
+  `git push -u origin docs-1142` a été refusé (non fast-forward) et `gh pr create --head docs-1142` a ouvert la PR sur
+  l'ANCIENNE branche (#1100, fermée). Avant `gh pr create` : `git ls-remote origin <branche>` ; si elle existe, un autre nom
+  (`docs-<n>-annonce`), et relire `gh pr view --json files` avant de fusionner.
+- **`pdftotext -layout` mêle deux colonnes d'une liste** (STORY-1142, page 251 du SYSCOHADA : 4812 → 4818 rangés à côté de
+  leurs libellés décalés) : `-simple` (xpdf 4.00 de Git for Windows) garde l'ordre de lecture. Et une regex de tête de
+  classe (`CLASSE`) avale « 93 COMPTES DE RECLASSEMENTS » : ancrer `^\s*CLASSE\s*\d`.
+- **`python -I` ignore `PYTHONIOENCODING`** (mode isolé) : un script qui imprime « → » plante sous cp1252 ; `python -I -X utf8`.
+- **Les plans de comptes plus profonds changent les racines des tests** (STORY-1142) : 521100 passe sous 5211, 411100
+  sous 4111, « 9999 » et « 911100 » sont au plan (classe 9) ; un test « hors plan » prend un numéro sans racine au
+  SYSCOHADA révisé (74, 76, 80, 20, 30) et restreint les référentiels du contexte (la CIMA et le SFD ont 74).
+- **Une suite rouge du poste à cause du client Kafka de Confluent se rejoue sous Node 25 avec une doublure du module**
+  (`moduleNameMapper` vers un stub `KafkaJS.Kafka`, config jest temporaire hors dépôt) quand la story touche une suite qui
+  ne charge Kafka que par câblage (bilan `referentiel-catalogue.spec`) — sinon elle n'est jouée nulle part avant l'image.
 
 - **`TaskStop` sur une preuve lancée en arrière-plan ne tue pas son `bash`** (STORY-1135) : la passe arrêtée a continué,
   une seconde est partie, et les deux ont visé la même centrale en même temps (résultats mêlés, journal brouillé). Avant de
