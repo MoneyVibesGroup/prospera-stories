@@ -1,6 +1,7 @@
 # STORY-1156 : Les relevés de mobile money — le profil déclaré par le cabinet (moitié sans opérateur, D-L8-12)
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-01). Lot 8 de B, n° 10,
+Status: done — **livrée le 2026-12-01** : balance-service **#185** (`dev` `95ce641`) ; fiche et contrat annoncés avant
+le code (stories **#1200**). Lot 8 de B, n° 10,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 10 et §2.4 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-273 · **Points :** 5 · **Dépôt :** `balance-service` (`modules/tresorerie`, profils de relevés,
@@ -155,3 +156,40 @@ Routes « à confirmer » : `POST …/tresorerie/releves` est la route existante
   4) : le rapprochement de balance confronte le relevé aux cahiers ; confronter le journal de la comptabilité est un
   autre chantier, nommé pour plus tard.
 - Passer en un geste les écritures de ce qui manque (« Passer les 2 écritures ») : comptabilité, nommé pour plus tard.
+
+## Livraison (2026-12-01)
+
+- **balance-service #185** (`dev` **`95ce641`**, `headRefOid` `9ed59d5`, arbres identiques) : `MNV-1156`, conforme à
+  l'annonce (stories #1200). Aucune route, aucun droit, aucun fait, aucune migration, aucune collection ; manifeste
+  `balance` inchangé (pas de recopie au catalogue). Fichier commun (D-L8-1) : le contrat OpenAPI seulement.
+- Fichiers : `balance/imports` (types, règles du mapping de relevé, cible, DTO, schéma, service, exception
+  `FORMAT_HORS_CIBLE`), `tresorerie` (lecteur, règles, service, DTO, schémas, `retenirProfilReleve`, exception
+  `PROFIL_RELEVE_A_DECLARER`), `rapprochement` (règle `REFERENCE`, vivier) ; quatre spécifications neuves
+  (`formats-releve.regles`, `frais-et-solde.regles`, `reference.regles`, `dto/tresorerie-response`) et des cas
+  ajoutés aux spécifications du parseur, du service des relevés, du service des profils, du service de
+  rapprochement et à l'e2e `tresorerie-releves`.
+
+### Preuves
+
+- **Node 24** (image `verification` construite depuis l'archive de la branche `9ed59d5`) : **307/307 suites, 6 137 tests**
+  (21 ignorés).
+- **Node 25** (poste) : 6 096 tests verts ; 2 rouges du poste seulement (chemins Windows de
+  `devise-paquet.exhaustivite`, client Kafka natif absent pour `app-cablage`) et 12 suites que le client Kafka natif
+  empêche de lancer — vertes sous Node 24. **e2e 38/38 suites, 2 342 tests** (contrat OpenAPI observé, dont le
+  scénario neuf de `tresorerie-releves` : profil déclaré, `PROFIL_RELEVE_A_DECLARER`, profil retenu, lignes `FRAIS` et
+  `COMMISSION`, `controleSolde` sur la réponse et le lot).
+- Après rebase local sur `dev` `878d7d5` (deux commits CORRECTIFS-1, sans recouvrement) : trésorerie, rapprochement,
+  imports 26 suites / 710 tests, e2e ciblés 5 suites / 415 tests ; arbres identiques après `gh pr merge --rebase`.
+- **Mutation : 50/50 tués** (lecteur de montant et de date, parseur, éclatement, continuité, contrôle du solde,
+  service, règle `REFERENCE` et vivier, profils, projections) ; aucun survivant, aucun mutant invalide.
+- Lint (eslint, prettier) 0, `tsc` 0, `nest build` 0.
+- **Verrou Docker** 23:30 → 23:36 (construction et suite Node 24 seulement), rendu ; aucun conteneur `grp-b` ; C et D
+  prévenus. Aucune pile : aucun module Nest, aucune dépendance, aucun Dockerfile ne change (D-1156-10).
+
+### Écarts à l'annonce
+
+- **D-1156-7, précisé** : sans aucun solde **déclaré**, le contrôle est entièrement déduit des soldes lus ; son écart
+  n'est alors que la somme des ruptures que la continuité signale déjà ligne à ligne. Il reste rendu
+  (`controleSolde`), sans second avertissement. Un solde déclaré (ouverture ou clôture) rend l'avertissement.
+- `lues` compte les lignes **après éclatement** (une opération avec frais et commission compte trois lignes), comme
+  `nouvelles` et les totaux.
