@@ -501,6 +501,15 @@ reserved_ranges:
       POINTS_A_EXPLIQUER ; manifeste 0.8.0, aucun droit ni fait neuf. Node 24 : 1 182 ; socle grp-b : 6 suites, 99 tests ;
       mutation 18/18 ; compose up sain. Verrou 05:09 → 05:17. D-1148-1 → 14. Lot 8 de B, n° 3. Suivante : STORY-1143.
       NON SLOTTÉE.
+  - range: "STORY-1158"
+    status: "in-progress"
+    owner: "Groupe B, lot 8, n° 11 — le fichier des écritures, et la preuve qu'il est entier (EPIC-120, 5 points) : prospera-comptabilite-service"
+    source_doc: "prospera-stories/stories/STORY-1158.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      Fiche et contrat annoncés avant le code le 2026-12-01 : export CSV et XLSX gardé et retéléchargeable (format
+      prospera-fichier-des-ecritures 1.0.0, lu par l'import de D, 1173), SHA-256 ancré dans la piste, vérification qui
+      rapproche les écritures validées ; droit neuf comptabilite:ecritures:exporter (→ D). Lot 8 de B, n° 11, avancée.
   - range: "STORY-1156"
     status: "done"
     owner: "Groupe B, lot 8, n° 10 — les relevés de mobile money, profil déclaré par le cabinet (EPIC-273, 5 points, amendée D-L8-12) : balance-service"
