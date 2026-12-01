@@ -1,7 +1,7 @@
 # STORY-979 : les droits de la facture et des archives du cabinet au catalogue de tenant d'auth
 
-Status: in-progress (neuvième suite, « Neuvième suite (2026-12-01) » en fin de fiche ; rouverte et refermée huit fois
-avant pour ses suites : « Suite du 2026-11-24 », « Suite du 2026-11-24 (soir) », « Suite du 2026-11-25 », « Quatrième
+Status: done (rouverte et refermée neuf fois pour ses suites, en fin de fiche, la dernière : « Neuvième suite
+(2026-12-01) » ; avant : « Suite du 2026-11-24 », « Suite du 2026-11-24 (soir) », « Suite du 2026-11-25 », « Quatrième
 suite (2026-11-25) », « Cinquième suite (2026-11-26) », « Sixième suite (2026-11-27) », « Septième suite (2026-11-27) »
 et « Huitième suite (2026-12-01) »)
 
@@ -860,3 +860,55 @@ B. C choisit la **voie b** : C7 accepte un droit dont le préfixe est rattaché 
   champ `droits` du schéma du manifeste dans cette story. La forme du schéma ne change pas, donc aucune majeure.
 - **D-979-54 — Sans Docker.** Aucun module Nest, aucune dépendance, aucun Dockerfile ne change. `verifierPublication`
   est pure, et les tests des copies la jouent sur les 48 manifestes, graphe entier.
+
+### Livraison de la neuvième suite (01/12)
+
+- **Catalogue #96** : **`19b9763` sur `dev`**, fusionnée en rebase ; `headRefOid` `efaa018` = SHA poussé ; arbre identique
+  à `origin/dev` après rejeu (`059f47e`). Aucune autre PR ouverte dans le catalogue ; `origin/dev` n'avait pas bougé
+  depuis `6d2c585`.
+  - Fichiers : `regles-de-publication.ts` (`droitDuModule`), `droits-effectifs.ts` (commentaire),
+    `contrat/manifeste-module.schema.json` et `manifeste-module.schema.ts` (description de `droits`), `copies.json`
+    (`declarations` 1.1.0, origine `prospera-stories@8515feb`), `divergences.json` (`{}`, le blob d'avant 1147).
+  - Tests : `manifeste.spec.ts` (quatre cas C7) et `manifestes-seed.service.spec.ts`.
+- **Annonce avant la fusion** : stories **#1116** (`main` `6b1c198`). Elle contient l'amendement de C7 dans
+  `CONTRAT-DE-MODULE-2026-11-09.md`, cette section, « ⚠ Contrats » et la ligne « c » de l'ordre.
+- **C prévenue** à la fusion (`moneyvibes-apps-d5`), une ligne avec la PR et le SHA.
+
+### Preuves de la neuvième suite (01/12)
+
+Node 25, sans Docker (D-979-54), verrou non pris.
+
+- **Garde** : `manifestes:garde` **verte (48)** contre le worktree `_wt-b-stories` à `origin/main` (`8515feb`, D-979-50).
+  Deux mutations de la garde la font **rougir (2/2)** :
+  - la version de `declarations` remise à 1.0.0 : « diverge, sans motif » ;
+  - l'ancienne divergence remise : « motif périmé ».
+- **Tests par chemin** : `src/modules/catalog/manifeste` et `droits-effectifs.spec.ts`, **4 suites, 84 tests verts**,
+  dont :
+  - les refus de publication de chaque copie, graphe entier : `declarations` 1.1.0 passe ;
+  - `declarations` déclare `fiscalite:declaration:*` et `declarations:*` ;
+  - l'ancien `fiscalite` garde ses `fiscalite:*` ;
+  - `comptabilite:periode:cloturer` et `fiscalites:…` restent refusés pour `declarations` ;
+  - `bilan`, `balance`, `comptabilite` et `stock` restent refusés pour `fiscalite:*`.
+- **Mutations de `droitDuModule`** : **5/5 rouges sur assertion**, aucune par compilation :
+
+  | Mutant | Tests rouges |
+  |---|---|
+  | C7 d'avant (préfixe seul) | 3 |
+  | tout préfixe de la table, quel que soit le module | 1 |
+  | tout préfixe étranger accepté | 4 |
+  | propre préfixe oublié | 15 |
+  | défaut `[code]` au lieu de `[]` | 3 |
+
+- **Suite complète** : 108/111 suites, **1 857/1 858**. Les 3 suites rouges (`app-cablage.invariant`, `kafka-producer`,
+  `outbox-relay`, client Kafka sous Node 25) sont celles de la huitième suite, déjà rouges sur `origin/dev`.
+- **Lint et build** : lint 0 sur les fichiers touchés, sur leur contenu LF (le checkout est en `autocrlf=true`) ;
+  `nest build` 0. Les avertissements de Prettier sur `copies.json` et le schéma existent déjà sur `origin/dev`.
+
+### Pour la suite (01/12, neuvième suite)
+
+- **D-979-47 est réglé** des deux côtés du catalogue :
+  - `droitsEffectifs` (STORY-1131) ;
+  - la publication et la copie (ici).
+- Un catalogue déjà semé reçoit `declarations` 1.1.0 à son prochain démarrage (D-979-13).
+- Si `MODULES_DU_PREFIXE` gagne une ligne, auth et le catalogue changent ensemble : le test de `droits-effectifs` les
+  compare. C7 suit alors sans autre code.
