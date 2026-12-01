@@ -307,6 +307,15 @@ reserved_ranges:
       comptabilité régénéré ; packs SYSCOHADA à @2.4. Node 25 : bilan 12 689 verts (suites du poste rejouées avec une
       doublure Kafka), balance 5 950 + e2e 212, comptabilité 1 067, catalogue 259 + e2e 17 ; mutations 12/12 et 11/11 ;
       sans Docker. D-1142-1 → 14. Lot 8 de B, n° 1. Suivante : STORY-1147. NON SLOTTÉE.
+  - range: "STORY-1147"
+    status: "in-progress"
+    owner: "Groupe B, lot 8, n° 2 — le mois se clôt et se verrouille (EPIC-272, 5 points) : prospera-comptabilite-service, platform-catalog-service (manifeste comptabilite 0.7.0)"
+    source_doc: "prospera-stories/stories/STORY-1147.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      Fiche et contrat annoncés le 2026-12-01 avant le code (journal de B, « ⚠ Contrats ») : périodes mensuelles,
+      clôture dans l'ordre, réouverture motivée, 422 PERIODE_CLOSE, report d'un geste (dateDOrigine, reporter),
+      faits comptabilite.periode.cloturee et rouverte v1, droit comptabilite:periode:cloturer demandé à D. NON SLOTTÉE.
   - range: "STORY-1030"
     status: "RÉSERVÉ"
     owner: "Le squelette de reseau-service sur la pile du moteur — module reseau, gate RESEAU_NOT_ENTITLED, profil, manifeste copié à l'octet, démarrage dégradé sans Kafka, port 3419 (reseau-service)"

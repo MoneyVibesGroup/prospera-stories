@@ -1667,6 +1667,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ D (01/12, STORY-1147) : `auth-service` (prêté à D) — attribuer `comptabilite:periode:cloturer`** — **ouverte, non
+  bloquante** : le droit est déclaré au manifeste `comptabilite` 0.7.0 (source `manifestes/comptabilite.manifest.ts`,
+  recopiée au catalogue par B) ; l'attribuer au rôle **`CAB_ASSOCIE` seul**, comme `comptabilite:exercice:cloturer`
+  (D-971-2 : `CAB_COLLABORATEUR` ne l'a pas). Il garde la clôture ET la réouverture d'un mois (FE-160, question 2 : même
+  droit). Sans lui, les deux routes rendent 403 `DROIT_INSUFFISANT` ; rien d'autre n'attend.
+
 - **→ D (01/12, STORY-1142) : `dossier-service` (prêté à D) — le miroir des paquets** — **ouverte, non bloquante** :
   ajouter `syscohada-revise@2.4` et `smt-togo@1.1` à `src/modules/pays/paquets-packages.miroir.ts` (patron de 701 et 671 :
   zone `OHADA`, pays de leur `meta`, `packageDans: ['balance-service', 'bilan-service']`). `registre-pays.coherence.spec`
@@ -1681,7 +1687,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   (`referentiels-servis.ts`, miroir manuel) ; `CompteReferentielDto` de bilan : `sensNormal`, `categorie`, `page`,
   `horsTexte` facultatifs.
 
-- **→ D (01/12, ouverture du lot 8 de B) : les demandes de A sur `document-service`, qui est à vous au lot 8** — **ouverte**
+- **→ D (01/12, ouverture du lot 8 de B) : les demandes de A sur `document-service`, qui est à vous au lot 8** — **point (1)
+  ✅ servi par D** (les deux fuites de FE-151 : prospera-ocr-service **#44**, `dev` `e6ce40a` ; stories **#1097**, `main`
+  `9c828ff`) ; **points (2) à (5) ouverts chez D**
   (journal de A, 29/11 et 30/11 ; détail dans `frontend-stories/FE-143.md`, `FE-151.md`, `FE-166.md` → `FE-172.md`,
   `AP-51`) : (1) ⚠️ **deux fuites** (FE-151, points 2 et 3) : une suggestion `MEMOIRE_CABINET` et la liste du cabinet
   rendent `boiteId` et `cote` de la boîte d'un autre client ; un bulletin de paie fait retenir le tiers, rendu à tout
@@ -2778,6 +2786,33 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les droits `reprise:*` n'entrent au catalogue de tenant qu'à ce moment (D-949-1).
 
 ## ⚠ Contrats
+
+- **2026-12-01, STORY-1147 (lot 8, n° 2) — le mois se clôt et se verrouille, annoncé AVANT le code** (fiche
+  `stories/STORY-1147.md`, D-1147-1 → 15). **Fichiers communs de la comptabilité (D-L8-1, « ⚠ Communs »)** :
+  `app.module.ts` (un module `PeriodesModule`), le manifeste (0.7.0, source ici), `contrat/schemas/` (deux schémas neufs),
+  le schéma `Ecriture` (champ facultatif `dateDOrigine`) et la tête de la chaîne de piste (champ facultatif
+  `periodesCloses`) ; aucune migration ; rien dans `import-ecritures` ni `automatisation`. **→ D** (1173, 1205, 1206) :
+  lisez ci-dessous ; **→ A** (FE-160) : la clôture, la réouverture et le refus ; les contrôles attendent 1148 ; **→ C** :
+  information (le fiscal peut consommer `comptabilite.periode.cloturee`).
+  - **Manifeste `comptabilite` 0.7.0** (ajouts) : droit **`comptabilite:periode:cloturer`** (clore ET rouvrir, au
+    `CAB_ASSOCIE` seul, attribué par `auth-service` : « Demandes », → D) ; route de lecture `GET …/periodes` ; faits publiés
+    `comptabilite.periode.cloturee` et `comptabilite.periode.rouverte` (v1, outbox, clé : l'organisation).
+  - **Routes** (sous `/api/v1/dossiers/{dossierId}/exercices/{exerciceId}`) : `GET /periodes` (consulter) ;
+    `POST /periodes/{AAAA-MM}/cloture` (201, 200 si déjà clos) ; `POST /periodes/{AAAA-MM}/reouverture` `{ motif }` (201) ;
+    toutes rendent `PeriodesDeLExerciceDto` (`closJusquAu`, `premierJourOuvert`, `prochaineACloturer`, `closes`, `total`,
+    `periodes[] { periode, du, au, statut OUVERTE | CLOTUREE, rouverte, clotures, derniereCloture, derniereReouverture }`).
+  - **Le refus stable : 422 `PERIODE_CLOSE`** (`details { periode, date, closJusquAu, premierJourOuvert }`) sur la saisie,
+    la correction, la validation, la contre-passation, l'écart de règlement, l'inscription d'une facture. **Le report d'un
+    geste** (règle de A du 30/11) : `dateDOrigine` (facultatif) sur la saisie et la correction, rendu dans la vue de
+    l'écriture ; `reporter: true` par pièce sur l'inscription d'une facture ; 422 `REPORT_SANS_OBJET`. Autres refus :
+    400 `PERIODE_MALFORMEE`, 404 `PERIODE_INCONNUE`, 409 `PERIODE_PRECEDENTE_OUVERTE`, `PERIODE_NON_ECHUE`,
+    `PERIODE_NON_CLOSE`, `BROUILLARDS_A_VALIDER`, `EXERCICE_CLOS`, et **`PERIODES_NON_CLOSES` sur la clôture de l'exercice**
+    (970 : elle exige désormais tous ses mois clos).
+  - **Faits** : `cloturee` v1 (`periode`, `du`, `au`, `numero`, `clotureId`, `referentiel`, `exercice`, `balance { au,
+    empreinte, comptes, devise }`, `clotureLe`, `cloturePar`) ; `rouverte` v1 (`periode`, `periodesRouvertes[]`,
+    `reouvertureId`, `closJusquAu`, `rouverteLe`, `rouvertePar` ; le motif reste à la piste).
+  - **Pour D, en processus** : `PeriodesService.etat(portee)` et `PisteAuditService.exigerPeriodeOuverte(portee, date)` ;
+    une proposition qui passe par `BrouillardService.saisir` reçoit `PERIODE_CLOSE` d'elle-même.
 
 - **2026-12-01, STORY-1142 (lot 8, n° 1) — LIVRÉ** (bilan #196 `e9d89db`, balance #181 `d4c4620`, comptabilité #23
   `56bc40d`, catalogue #93 `3af822f`) : conforme à l'annonce ci-dessous, sans écart ; une garde ajoutée (pont `SMT`).
