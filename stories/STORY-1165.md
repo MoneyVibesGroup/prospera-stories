@@ -1,7 +1,8 @@
 # STORY-1165 : L'alerte d'échéance fiscale arrive au cabinet — cloche et e-mail sur `fiscal.obligation.alerte-echeance@1`
 
-Status: in-progress — écrite le 2026-12-01 par la sous-session du groupe C juste avant de la coder (lot 8, n° 1 de C,
-`PLAN-LOT-8-2026-11-27.md` §3.1) ; contrat annoncé avant le code (« ⚠ Contrats » du journal de C).
+Status: done — **livrée le 2026-12-01** : prospera-notification-service **#93** (`7ae59eb`, `2e85382`, `45fb9e9` sur
+`dev`) ; voir « Livraison ». Écrite le 2026-12-01 par la sous-session du groupe C juste avant de la coder (lot 8, n° 1 de
+C, `PLAN-LOT-8-2026-11-27.md` §3.1) ; contrat annoncé avant le code (#1096, « ⚠ Contrats » du journal de C).
 
 **Epic :** EPIC-030 · **Points :** 3 · **FR :** FR-F19 (être alerté avant l'échéance) · **Architecture :** AD-2 (un
 secret ne passe jamais par le bus ; ici aucun), AD-3 (idempotence de l'`Envoi`), AD-12 amendé par STORY-651 (un message
@@ -69,7 +70,7 @@ route, aucun topic produit, aucun schéma JSON de `contracts/` ne bouge.
   - **`echeance-fiscale-depassee`** — variables `obligation`, `periode`, `dateEcheance`, `joursDeRetard`.
   Les deux entrent à `CLES_ADRESSEES_A_UN_MEMBRE` : seule la porte interne les fait partir (la route d'un utilisateur
   rend `422 CHEMIN_D_ENTREE_INADAPTE`, aucun appelant de service ne les a dans son périmètre).
-- **Ce que voit le cabinet** : les `Envoi` de module appelant `notification` (porte interne), clé d'idempotence
+- **Ce que voit le cabinet** : les `Envoi` de module appelant `notification-service` (porte interne), clé d'idempotence
   `echeance-fiscale:<eventId>`, dans la cloche (`GET /api/v1/cloche`) et au journal des envois comme les autres.
 
 ## Décisions (contestables)
@@ -102,7 +103,7 @@ route, aucun topic produit, aucun schéma JSON de `contracts/` ne bouge.
 - **D-1165-8 — Un fait périmé ne part pas** : lu plus de **72 heures** après son `occurredAt`, il est ignoré et
   journalisé (`ALERTE_PERIMEE`). Raison : le groupe naît en `fromBeginning` (socle) et un rejeu complet du topic ferait
   partir des alertes d'obligations déposées depuis ; le balayage du fiscal est quotidien, 72 h couvrent un arrêt de
-  notification sur une fin de semaine. L'horloge est `HorlogeDesPeriodes` (celle des relances de l'assurance).
+  notification sur une fin de semaine. L'horloge est celle **du système** (voir « Écarts » : pas celle des périodes).
 - **D-1165-9 — Le client n'est pas nommé** : le fait ne porte que des identifiants (`dossierId`, `redevableId`) et
   notification ne tient aucun read-model des dossiers. Le message nomme l'obligation, la période et l'échéance, et renvoie
   au calendrier des obligations. **Nommé pour plus tard** : un libellé du dossier au fait (ajout facultatif au v1, C tient
@@ -127,3 +128,49 @@ Aucune collection neuve, aucune migration. Fichiers touchés (notification, prê
 `src/domain/echeances-fiscales/`, les modèles du socle (`modeles-systeme.ts`, `catalogue-socle.ts`), la porte interne
 (`appelants-de-service.ts`, `CLES_ADRESSEES_A_UN_MEMBRE`), la configuration (`configuration.ts`, `env.validation.ts`,
 `.env.example`), `app.module.ts`, et les gardes qui inventorient consommateurs, contrats lus et modèles.
+
+## Livraison (2026-12-01)
+
+prospera-notification-service **#93**, fusionnée en « Rebase and merge » : `7ae59eb` (le consommateur, le domaine, les
+modèles, la pile de preuve), `2e85382` (la date du calendrier contrôlée par le mois seul), `45fb9e9` (le pilote) sur
+`dev` ; arbre identique au head poussé `c298402`. Départ `749b3cd` ; `origin/dev` n'a pas bougé pendant la story.
+
+| AC | Preuve |
+|---|---|
+| AC-1 | `prevenir-echeance.service.spec.ts` (le responsable seul, cloche puis e-mail, variables exactes, appartenances `ACTIVE` du cabinet du fait) ; pile : un e-mail à Kossi (collaborateur responsable), objet et corps exacts, 6,6 s après la publication ; sa cloche en base ; aucune cloche aux associés |
+| AC-2 | service et domaine (`destinatairesDeLAlerte` : associés triés, jamais un `TENANT_USER`, responsable parti ⇒ associés, doublon écarté) ; pile : alerte sans responsable ⇒ Awa et Yao ; responsable inconnu du cabinet ⇒ Awa et Yao |
+| AC-3 | `echeance-fiscale.spec.ts` (rendu mot pour mot, cloche fr « dépassée ») ; pile : objet « Échéance fiscale dépassée depuis le … », « il y a 4 jour(s), et rien n'est encore déposé » |
+| AC-4 | service (même clé rejouée) ; pile : le même fait republié ⇒ toujours un e-mail, deux envois, une cloche |
+| AC-5 | `alerte-echeance.spec.ts` (28 formes écartées, motif nommé ; péremption à la milliseconde) ; consommateur (JSON illisible, corps vide, `schemaVersion` 2, état hors contrat : ignorés, erreur du service propagée) ; service (refus métier compté, les autres partent ; panne technique propagée) ; pile : un fait v2 et un fait périmé ne font rien partir, le témoin publié après eux arrive (l'offset avance), le journal nomme `schemaVersion non lue (2)` et `ALERTE_PERIMEE` |
+| AC-6 | `porteur-de-secret-contrat.spec.ts` (les deux clés ferment l'inventaire, adressées à un membre, hors de tout périmètre d'appelant, sans secret ni lien ni montant) ; `echeance-fiscale.spec.ts` (aucun lien, montant ni accolade dans les huit textes) ; `envois.service` refuse déjà toute clé de `CLES_ADRESSEES_A_UN_MEMBRE` sur la route d'un utilisateur |
+| AC-7 | pile `grp-c`, **pilote 30/30** (`scripts/recette/1165/pilote-1165.mjs`) : six e-mails en tout, chacun au bon destinataire ; `/health` 200 avec le groupe neuf rejoint |
+
+**Chiffres.** Node 25 (sans Docker) : 92 suites ciblées, 2 003 tests. **Node 24** (image `verification` de la branche) :
+unitaires **292/292 suites, 4 355 tests** (1 ignoré, déjà là) ; e2e **16/20 suites, 229/297** — les quatre suites rouges
+(`rail-notification`, `envois`, `appel-de-service`, `health` : 68 tests) le sont **à l'identique sur `749b3cd`** (image
+`verification` de la base, même commande) : `UtilisateurModel` absent des modules de test depuis STORY-651, et un faux
+client Kafka sans `admin.listTopics` dans `health` ; défaut de D, hors de cette story (ticket
+`TICKET-BACKEND-notification-e2e-rouges.md`). **Mutations 18/18 tuées** sur la logique neuve (domaine et service :
+responsable non vérifié, filtre des associés, bornes de la péremption, cohérence état/jours, signe du retard,
+`schemaVersion`, priorité de l'en-tête, date lisible, mois du calendrier, forme du responsable, refus métier relancé,
+erreur technique avalée, filtre `ACTIVE`, péremption ignorée, garde « sans destinataire », clé tronquée, rognage,
+`occurredAt` illisible) ; une treizième forme (le contrôle du jour du calendrier) était **équivalente** au contrôle du
+mois : retirée du code (`2e85382`). Lint des fichiers touchés, `tsc` verts. **Pile `grp-c`** saine (notification,
+Kafka, MongoDB en jeu de répliques, Redis, mailhog ; images construites depuis `git archive` de la branche) ; verrou
+pris deux fois (00:49 → 00:59, 00:59 → 01:05), rendu ; pile descendue avec ses volumes.
+
+### Écarts au contrat, décidés au code
+
+- **Le module appelant des envois est `notification-service`** (la constante `MODULE_APPELANT_INTERNE` de la porte
+  interne, STORY-651), et non `notification` comme l'annonce l'écrivait.
+- **L'horloge de la péremption est celle du système** (`HORLOGE_DES_ALERTES`, `() => new Date()`), pas
+  `HorlogeDesPeriodes` : celle-ci se décale en recette (`RECETTE_HORLOGE_AVANCE_JOURS`) et ferait périmer toutes les
+  alertes, alors que `occurredAt` est un instant réel du fiscal.
+- **La date du calendrier se contrôle par l'année et le mois** : un jour hors du mois déborde toujours sur un autre mois
+  (`Date.UTC`), le contrôle du jour était une mutation équivalente.
+
+### Nommé, non fait
+
+- Le **nom du client** dans le message (D-1165-9) : un libellé du dossier au fait v1 (ajout facultatif au fiscal, C).
+- Un **lien** vers le calendrier (D-1165-10), le jour où notification connaîtra l'adresse du front.
+

@@ -195,12 +195,17 @@ reserved_ranges:
       Sous-plage de STORY-900 → STORY-1199 (Dev B), réservée par le plan du lot 8 parce que B, C et D partagent le poste
       et le tracker. Aucune fiche : écrites juste avant de coder. NON SLOTTÉES.
   - range: "STORY-1165"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 1 — l'alerte d'échéance fiscale arrive au cabinet : cloche et e-mail sur fiscal.obligation.alerte-echeance@1 (prospera-notification-service, prêté par D ; EPIC-030, 3 points)"
     source_doc: "prospera-stories/stories/STORY-1165.md"
     reserved_on: "2026-11-27"
     note: >-
-      EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1165-1 → 13) ; contrat annoncé (« ⚠ Contrats » du
+      🏁 DONE le 2026-12-01 — prospera-notification-service#93 (dev 7ae59eb, 2e85382, 45fb9e9 ; prêté par D, départ
+      749b3cd) ; annonce « ⚠ Contrats » avant le code (docs #1096). Consommateur de fiscal.obligation.alerte-echeance@1
+      (schemaVersion 1, périmé après 72 h) ; cloche et e-mail au responsable actif, sinon aux associés (TENANT_ADMIN),
+      porte interne, clé echeance-fiscale:<eventId>. Node 24 : unitaires 292/292 suites (4 355), e2e 16/20 (4 rouges
+      identiques sur 749b3cd, ticket à D) ; mutations 18/18 ; pile grp-c 30/30 (mailhog, cloche, rejeu muet). Lot 8 de
+      C, n° 1. Suivante : STORY-1166. AVANT : EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1165-1 → 13) ; contrat annoncé (« ⚠ Contrats » du
       journal de C) : consommateur neuf (groupe notification-echeances-fiscales), deux modèles système
       echeance-fiscale-a-preparer et echeance-fiscale-depassee (in-app et email), destinataires le responsable ou les
       associés (TENANT_ADMIN). Sert la demande « → D (26/11, STORY-318) ». Détachée de la plage 1165 → 1170 (entrée propre).

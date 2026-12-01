@@ -29,9 +29,16 @@
   juste avant la fusion), **avec l'accord de B par message avant de pousser**, puis nouvelle empreinte à B (recopie dans
   `dossier-service`) et à D. Préférer lire le paquet tel quel (D-L8-4 : la paie lit le bloc `cnss` ; manquant ⇒
   `422 REFERENTIEL_SOCIAL_INCOMPLET`).
-1. 🚧 **STORY-1165 EN COURS (01/12)** : l'alerte d'échéance fiscale arrive au cabinet — cloche et e-mail sur
-   `fiscal.obligation.alerte-echeance@1` (notification, prêté par D, départ `749b3cd`). Fiche `stories/STORY-1165.md`
-   (D-1165-1 → 13) ; contrat annoncé ci-dessous (« ⚠ Contrats ») avant le code.
+1. ✅ **STORY-1165 DONE (01/12)** : notification **#93** (`7ae59eb`, `2e85382`, `45fb9e9` sur `dev` ; prêté par D,
+   départ `749b3cd`), annonce #1096 avant le code. L'alerte d'échéance fiscale arrive au cabinet : consommateur neuf de
+   `fiscal.obligation.alerte-echeance@1` (groupe `notification-echeances-fiscales`, `schemaVersion` 1, périmé après
+   72 h) ; **cloche et e-mail** au `responsable` s'il est membre actif, sinon aux associés actifs (`TENANT_ADMIN`), par la
+   porte interne (module appelant `notification-service`), clé `echeance-fiscale:<eventId>` ; deux modèles système
+   `echeance-fiscale-a-preparer` et `echeance-fiscale-depassee` (sans lien ni montant). Node 24 : unitaires 292/292
+   suites, 4 355 ; e2e 16/20 (les 4 rouges le sont à l'identique sur `749b3cd` : ticket à D) ; mutations 18/18 ; pile
+   `grp-c` **30/30** (mailhog et cloche, rejeu muet, hors contrat et périmé écartés) ; verrou pris deux fois (00:49 →
+   00:59, 00:59 → 01:05), rendu. D-1165-1 → 13 dans la fiche. **Sert la demande « → D (26/11, STORY-318) »** (servie par
+   C dans le dépôt prêté). **D prévenu.** Suivante : **STORY-1166** (les cinq faits `ged.*`, même dépôt prêté).
 
 ### Lot 7 (ouvert le 2026-11-25) — `PLAN-LOT-7-2026-11-24.md` §3
 
@@ -688,6 +695,11 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ D (2026-12-01, STORY-1165) : quatre suites e2e de `prospera-notification-service` rouges sur `dev`** — **ouverte**,
+  non bloquante. `envois`, `appel-de-service`, `rail-notification` (`UtilisateurModel` absent des modules de test depuis
+  STORY-651) et `health` (faux client Kafka sans `admin().listTopics`) : 68 tests, identiques sur `749b3cd` et après
+  1165. Ticket `tickets/TICKET-BACKEND-notification-e2e-rouges.md`. C ne les corrige pas (dépôt de D).
+
 - **→ B (2026-11-27, STORY-566) : recopier au catalogue le manifeste `declarations` 1.1.0** — **ouverte**, non bloquante
   (le fiscal ne lit pas le catalogue pour ses droits). Source `manifestes/declarations.manifest.ts` (`main` `3359e91`, blob
   LF sha256 `5adf76d6…d56d`) : droits `fiscalite:declaration:preparer | valider | deposer | regler` (les huit
@@ -759,7 +771,8 @@ seulement.
   jamais le contenu ; manifeste `ged` 1.10.0). À lire par 336 (D) au jeton du membre.
 
 - **→ D (2026-11-26, STORY-318) : prévenir par e-mail ou dans la cloche à l'approche d'une échéance fiscale
-  (`prospera-notification-service`)** — **ouverte**, sans urgence. **Publié depuis fiscal #70 (`dev` `cefbe20`).** Le fiscal produit l'alerte (une par obligation, état
+  (`prospera-notification-service`)** — ✅ **servie par C lui-même au lot 8** (STORY-1165, dans le dépôt prêté par D :
+  notification #93, `dev` `45fb9e9`, 01/12). Texte d'origine : **Publié depuis fiscal #70 (`dev` `cefbe20`).** Le fiscal produit l'alerte (une par obligation, état
   et échéance applicable) et la publie : **`fiscal.obligation.alerte-echeance`** v1 (forme au « ⚠ Contrats » ;
   `etat` `EN_RETARD_DE_PREPARATION` | `ECHEANCE_DEPASSEE`, `responsable` = identifiant d'utilisateur ou `null`).
   Demandé : la consommer et prévenir le `responsable` (sans responsable : les associés du cabinet). **Choix par défaut de
@@ -1383,6 +1396,9 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1165), PUBLIÉ** (notification #93, `dev` `45fb9e9`) — conforme à l'annonce, une précision : le
+  module appelant inscrit sur les envois est **`notification-service`** (celui de la porte interne, STORY-651), pas
+  `notification`. Annonce :
 - **2026-12-01 (STORY-1165), ANNONCÉ avant le code** — **l'alerte d'échéance fiscale arrive au cabinet**
   (`prospera-notification-service`, prêté par D ; Kafka consommé). Fiche : `stories/STORY-1165.md` (D-1165-1 → 13).
   **Aucun contrat existant ne change** : `fiscal.obligation.alerte-echeance` v1 est lu tel que le fiscal le publie
@@ -1395,7 +1411,7 @@ seulement.
     `joursDeRetard`), dans `CLES_ADRESSEES_A_UN_MEMBRE` : seule la porte interne les fait partir (route d'un utilisateur :
     `422 CHEMIN_D_ENTREE_INADAPTE`).
   - **Destinataires** : le `responsable` s'il est membre actif, sinon les `TENANT_ADMIN` actifs (les associés) ; cloche et
-    e-mail à chacun ; clé d'idempotence `echeance-fiscale:<eventId>`, module appelant `notification`.
+    e-mail à chacun ; clé d'idempotence `echeance-fiscale:<eventId>`, module appelant `notification-service`.
   - **→ D** (titulaire) : information ; la cloche (`GET /api/v1/cloche`) montre ces messages sans rien changer à sa forme.
 
 - **2026-11-27 (STORY-566), PUBLIÉ** (fiscal #99, `31dd81f` ; balance #180, `1bc539d`) — conforme à l'annonce (#1074), une
