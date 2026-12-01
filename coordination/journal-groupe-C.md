@@ -93,6 +93,18 @@
    (`9a7a9519…`). e2e neufs 22/22 ; Node 24 : unitaires 383 suites (13 101 réussis, 9 sautés), e2e 47 suites (3 726), sur l'archive LF de `6c798cf` (le second commit n'ajoute qu'un cas de test) ; mutations 29/29 tuées (une survivante, `every` → `some` du nom de la banque, tuée par un cas ajouté) ; `compose up` grp-c : sain, migration au premier démarrage, second démarrage identique, routes neuves 401 sans jeton et dans l'OpenAPI ;
    verrou pris une fois (08:29 → 08:55), rendu. D-1105-9 → 20 dans la fiche. **B et D prévenus.** Suivante : **STORY-1106** (les garanties,
    bilan).
+7. ✅ **STORY-1106 DONE (01/12)** : bilan **#200** (`90491ad` sur `dev` ; départ `5969124`), annonces #1149, #1153, #1155
+   avant le code et avant la fusion. Les garanties saisies par le cabinet (20 au plus) : décote par type (table de repli) ou
+   selon le patrimoine d'une caution, surchargeable, retour au défaut ; valeur retenue et couvertures déclarée et retenue au
+   franc (référence : 275 % / 197 %), repère du profil sur les sommes exactes ; la suggestion du gage n'écrit jamais rien ;
+   la pièce de chaque garantie (cible `GARANTIE` résolue, ou pièce du pro forma) ; `garanties` (texte) lu
+   (`garantiesTexteHerite`), refusé à l'écriture ; code neuf `VALEUR_HORS_TYPE` ; manifeste 0.5.0 (`e33ddb02…`). À la
+   demande de la session de groupe : **l'adaptateur HTTP réel des mois mouvementés des comptes 52** (STORY-1144 de B,
+   D-1106-23) et la raison **`MOUVEMENTS_NON_AUTORISES`** sur un 403 (repli gardé, warn ; D-1106-24) — **AC-2 de
+   STORY-1105 (« déduit sur la vraie comptabilité ») est couvert**. e2e neufs 29/29 ; Node 24 : unitaires 386 suites
+   (13 161 réussis, 9 sautés), e2e 48 suites (3 781) ; mutations 45/45 ; `compose up` grp-c sain, routes neuves 401 sans
+   jeton et dans l'OpenAPI ; verrou 10:33 → 10:43, rendu. D-1106-10 → 24 dans la fiche. **B prévenu** (SHA et 0.5.0 pour
+   la recopie), **D informé** (cible `GARANTIE`, pour sa 1213). Suivante : **STORY-1110** (bilan).
 
 ### Lots 6 et 7
 
@@ -501,7 +513,10 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
-- **ANNONCÉ (2026-12-01, STORY-1106), avant le code** — branche `MNV-1106` de `prospera-bilan-service` (départ
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#200, `dev` `90491ad`, sur `origin/dev` `5969124`, qui n'a pas bougé
+  pendant les preuves ; head `40d41aa`, arbre identique)**, conforme aux annonces (communs : gardes de compte 34/29 et 29/17,
+  copie du manifeste 0.5.0 et `ORIGINE.json`, `config/configuration.ts`). Aucune migration. B prévenu avec le SHA ;
+  **ANNONCÉ (2026-12-01, STORY-1106), avant le code** — branche `MNV-1106` de `prospera-bilan-service` (départ
   `origin/dev` `5969124`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration** (le texte `garanties` reste
   en place, lu ; les garanties structurées sont un champ neuf, absent ⇒ liste vide), aucune dépendance, aucun module Nest
   neuf. Communs touchés : les **gardes de compte** des contrôleurs nichés (`read-models/guards/dossier-scope.invariant.spec.ts`
@@ -559,6 +574,8 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1106), PUBLIÉ** (bilan #200, `dev` `90491ad`) — conforme aux annonces ; manifeste 0.5.0 sha256
+  `e33ddb027250a3cdc38d3a9770b5071d1598da66e029ce785bbf615682d767b7`. **B** prévenu avec le SHA (recopie au catalogue). Annonce :
 - **2026-12-01 (STORY-1106), ANNONCÉ avant le code** — **les garanties saisies par le cabinet, leur décote et la
   couverture retenue** (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1106.md`
   (D-1106-1 → 9 de A, D-1106-10 → 22 du 01/12). Manifeste M49 **0.5.0** : trois lectures de plus dans

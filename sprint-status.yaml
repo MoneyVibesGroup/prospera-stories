@@ -1819,12 +1819,18 @@ reserved_ranges:
       (A, 21/11) — décisions de l'utilisateur 20-21/11 : pas de consentement BIC ; pièces selon le profil et la relation
       avec chaque banque. 5 pts.
   - range: "STORY-1106"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 7 — les garanties saisies par le cabinet, leur décote, la couverture déclarée et retenue (remplace le champ texte garanties de 1083) ; bilan-service. Écran : FE-154."
     source_doc: "prospera-stories/stories/STORY-1106.md"
     reserved_on: "2026-11-21"
     note: >
-      EN COURS le 2026-12-01 — fiche mise à jour avant le code (D-1106-10 → 22) ; contrat annoncé (« ⚠ Contrats » du
+      🏁 DONE le 2026-12-01 — prospera-bilan-service#200 (dev 90491ad ; départ 5969124) ; annonces « ⚠ Contrats » et
+      « ⚠ Communs » avant le code (docs #1149, #1153, #1155). Garanties saisies (…/garanties, /types, /suggestions), décote
+      par type ou selon le patrimoine (surchargeable), couvertures déclarée et retenue au franc (275 % / 197 % de la
+      référence), repère du profil, cible GARANTIE des documents, texte hérité lu et refusé à l'écriture, manifeste 0.5.0 ;
+      adaptateur réel des mois mouvementés des comptes 52 (STORY-1144 de B, D-1106-23), raison MOUVEMENTS_NON_AUTORISES
+      (D-1106-24). unitaires Node 24 386 suites (13 161 réussis, 9 sautés), e2e Node 24 48 suites (3 781/3 781), e2e neufs 29/29, mutations 45/45 tuées (4 survivantes tuées par des cas ajoutés), compose up grp-c sain. Ouvert : → B recopie 0.5.0 au catalogue. Lot 8 de C, n° 7. Suivante : STORY-1110.
+      AVANT : EN COURS le 2026-12-01 — fiche mise à jour avant le code (D-1106-10 → 22) ; contrat annoncé (« ⚠ Contrats » du
       journal de C) : routes …/garanties (+ /types, /suggestions), garantiesSaisies[] dans le contenu de la version,
       garanties (texte) lu en garantiesTexteHerite et refusé à l'écriture (400 CHAMP_REMPLACE), code neuf VALEUR_HORS_TYPE,
       cible GARANTIE des documents résolue, manifeste M49 0.5.0 ; fichiers communs annoncés (« ⚠ Communs », D-L8-1), aucune
