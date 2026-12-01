@@ -235,6 +235,24 @@
       (validation en lot) nommé (fiche). Demande « → D (01/12, STORY-1143) » (1189) ; « → A » ci-dessous. Rituel : la
       demande de C (01/12, STORY-1104) était neuve ; servie par l'ordre « f ».
 
+  - **5 — STORY-1144 (01/12) — faite** : l'encaissement affecté propose son écriture de trésorerie, lettrée.
+    - **paiement #128** (`dev` **`8d63568`**), **comptabilité #27** (`dev` **`0a541df`**, cinq commits ; `headRefOid`
+      `fa86184`), **catalogue #104** (`dev` **`3a4d054`**) : arbres identiques. Annonce et fiche avant le code : stories
+      **#1144** (`main` `6e61ad1`).
+    - `paiement.encaissement.affecte@1` (topic existant, sans consommateur jusque-là) publié à chaque encaissement devenu
+      certain (notification rattachée, validation, affectation) avec canal, montants, frais ; schémas affecte et annule.
+      La comptabilité les consomme (`faits_de_flux`, même garde et même reprise que 1143, cadre et écriture mis en
+      commun) ; dossier, client, référence pris de la facture gardée ; une facture proposée relance ses encaissements ;
+      annulation : brouillard retiré ou contre-passation proposée ; lettrage RÉFÉRENCE partiel ; `GET
+      …/comptes-de-banque/mois-mouvementes` (C, D-1105-11, forme `{ compte, libelle, mois }`). Manifestes
+      `comptabilite` 0.10.0, `paiement` 1.4.0 ; `financement` laissé à 0.4.0 au catalogue.
+    - **Preuves** : Node 24 1 327 (86/86) ; paiement 304, registre 19/19 ; socle `grp-b`, chaque suite seule : 10 suites,
+      175 tests ; les neuf ensemble (huit de 1143 + `flux-paiement`) 149, **sortie 0** ; mutation 30/30 ; lint, `tsc` 0.
+    - **Verrou Docker** 09:33 → 09:54, 09:54 → 10:06, 10:10 → 10:15 ; rendu, aucun conteneur `grp-b` ; C et D prévenus.
+      Décisions D-1144-1 → 11. FE-159 : écarts 2, 6, 7 servis (fiche). Demande de C (D-1105-11) **servie** ; C prévenue.
+      Rituel : demande neuve « → B (01/12, STORY-1175) » de D (une pièce déjà au dossier dans un lot de factures, 1097),
+      **ouverte, à placer par la session de groupe** (D-L8B-2) ; « financement 0.4.0 » de C servie à part (ordre « h »).
+
 ### Lots 1 à 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-B-archives.md` (§ « État — lots 1 à 7 »), pour alléger
@@ -454,6 +472,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   membre qui reçoit le rôle par défaut (l'API d'administration rend le `tenantRole` stocké, pas le rôle effectif).
 
 ## Demandes aux autres groupes
+
+- **→ A (01/12, STORY-1144) : FE-159 — les encaissements sont servis** (comptabilité #27, `dev` `0a541df`).
+  `GET …/ecritures?fait=ENCAISSEMENT_AFFECTE` (et `ENCAISSEMENT_ANNULE`) : l'écriture de trésorerie, au journal du canal
+  (BQ, CA ; mobile money en BQ jusqu'à 1155), `fait { type, id (encaissementId), reference (numéro de la facture),
+  facture { id, reference, ecritureId } }`, `saisiePar: flux:paiement` ; une contre-passation proposée porte
+  `fait.encaissement { id, ecritureId }`. Le lettrage avec la facture se propose par `POST …/lettrages/propositions`
+  (RÉFÉRENCE, partiel possible). Types à régénérer. Le BFF de B ne relaie pas la comptabilité.
 
 - **→ A (01/12, STORY-1143) : FE-159 et FE-166 → 172 — l'origine et le fait source des écritures sont servis**
   (comptabilité #26, `dev` `7278bd2` ; fiche STORY-1143). `GET …/ecritures` porte `origine` (`SAISIE`, `FLUX`, et
@@ -1129,6 +1154,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ C (01/12, STORY-1105, D-1105-11) : les mois mouvementés des comptes 52 d'un dossier** — **servie par STORY-1144**
+  (comptabilité #27, `dev` `0a541df`) : `GET /api/v1/dossiers/{dossierId}/comptes-de-banque/mois-mouvementes?depuis=AAAA-MM&jusqua=AAAA-MM`
+  (droit `comptabilite:dossier:consulter`, jeton du membre relayé par bilan, aucune identité de service neuve) ⇒ 200
+  `{ dossierId, depuis, jusqua, comptes: [{ compte, libelle, mois: ['AAAA-MM'…] }] }` : écritures **validées**, tous
+  exercices, défaut douze mois jusqu'au mois courant, 24 au plus (422 `FENETRE_INVALIDE`). L'adaptateur de
+  `MouvementsBancairesDuDossier` rend `comptes` tel quel ; 403, 404, 503 ⇒ `null`. Manifeste `comptabilite` 0.10.0
+  (catalogue #104). Forme exacte : fiche STORY-1144.
+
 - **→ C (01/12, STORY-1104) : manifeste `financement` 0.3.0 au catalogue** — servi par l'ordre « f » du lot 8 de B :
   catalogue **#99** (`dev` `16c9995`), sha256 sur LF `b8246f2f…b2fbb` vérifié ; quatre lectures de plus, aucun droit,
   aucun fait. Rien à faire chez vous.
@@ -1181,6 +1214,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
+
+- **2026-12-01, STORY-1144 (lot 8, n° 5) — LIVRÉ** (paiement #128, `dev` `8d63568` ; comptabilité #27, `dev` `0a541df` ;
+  catalogue #104, `dev` `3a4d054`) : conforme à l'annonce, deux écarts : la route des mois mouvementés rend `compte`
+  (et non `numero`), la forme du port de C ; `paiement.encaissement.annule` garde son nom au manifeste. `copies.json` du
+  catalogue : seuls `comptabilite` 0.10.0 et `paiement` 1.4.0 changent (D-L8-1).
 
 - **2026-12-01, STORY-1144 (lot 8, n° 5) — l'encaissement affecté propose son écriture de trésorerie, annoncé AVANT
   la fusion du code** (fiche `stories/STORY-1144.md`, D-1144-1 → 11). **paiement** : `paiement.encaissement.affecte@1`
@@ -1442,6 +1480,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **Le socle qui ne sortait pas : le producteur Kafka de la comptabilité** (STORY-1144) : `onModuleDestroy` ne
+  déconnectait que le producteur ; un envoi en vol (client d'administration qui prépare un topic) restait ouvert après
+  la fermeture de l'application — « Cannot log after tests are done » (`tiers`) et « Jest did not exit » (les huit
+  ensemble). Corrigé : l'arrêt attend les envois en vol. Les neuf suites ensemble sortent en 0.
+- **Deux socles partagent les topics de Kafka** (STORY-1144) : un groupe neuf lu `fromBeginning` relit les faits publiés
+  par la suite d'avant ; `flux` comptait `F1` deux fois après `flux-paiement`. Des identifiants propres à chaque suite
+  (`FP1`), et un compte filtré par organisation quand c'est possible.
+- **Karapace tout juste levé** (STORY-1144) : les deux premiers enregistrements ont dépassé 30 s (`registre-spec` de
+  paiement rouge en cascade) ; repassé sur le registre chaud : 19/19. Laisser chauffer le registre avant la suite.
+- **Une mutation interrompue laisse son mutant** (STORY-1144) : un `TaskStop` sur le script a laissé un mutant dans
+  `ecriture-d-encaissement.ts` ; `git status` après toute mutation interrompue, `git checkout --` du fichier.
 
 - **Attendre « EN_ATTENTE » attrape un fait tout juste reçu** (STORY-1143, socle `flux`) : un fait est gardé
   `EN_ATTENTE` motif `RECU` avant d'être traité ; une attente sur le statut seul a vu `RECU` au lieu de `PERIODE_CLOSE`.

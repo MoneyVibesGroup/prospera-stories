@@ -456,13 +456,18 @@ reserved_ranges:
       mutation 18/18 ; compose up sain. Verrou 05:09 → 05:17. D-1148-1 → 14. Lot 8 de B, n° 3. Suivante : STORY-1143.
       NON SLOTTÉE.
   - range: "STORY-1144"
-    status: "in-progress"
-    owner: "Groupe B, lot 8, n° 5 — l'encaissement affecté propose son écriture de trésorerie, lettrée avec la facture (EPIC-271, 8 points) : prospera-paiement-service, prospera-comptabilite-service, platform-catalog-service"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 5 — l'encaissement affecté propose son écriture de trésorerie, lettrée avec la facture (EPIC-271, 8 points) : prospera-paiement-service, prospera-comptabilite-service, platform-catalog-service (manifestes comptabilite 0.10.0, paiement 1.4.0)"
     source_doc: "prospera-stories/stories/STORY-1144.md"
     reserved_on: "2026-11-26"
     note: >-
-      En cours le 2026-12-01 — fiche et contrat annoncés avant le code (paiement.encaissement.affecte@1 publié par
-      paiement, consommé avec annule@1 par la comptabilité ; demande de C D-1105-11 servie ici). Lot 8 de B, n° 5.
+      🏁 DONE le 2026-12-01 — paiement #128 (dev 8d63568), comptabilité #27 (dev 0a541df), catalogue #104 (dev 3a4d054) ;
+      annonce et fiche avant le code (stories #1144). paiement.encaissement.affecte@1 publié à chaque encaissement certain
+      (canal, montants, frais), consommé avec l'annulation ; dossier, client et référence pris de la facture gardée ;
+      canal → trésorerie, journal, frais ; lettrage RÉFÉRENCE partiel ; brouillard annulé retiré ou contre-passation
+      proposée ; GET …/comptes-de-banque/mois-mouvementes (demande de C, D-1105-11). Node 24 : 1 327 ; paiement 304,
+      registre 19/19 ; socle grp-b : 10 suites 175, les neuf ensemble 149 sortie 0 ; mutation 30/30. Verrou 09:33 →
+      10:15 (trois fenêtres). D-1144-1 → 11. Lot 8 de B, n° 5. Suivante : STORY-1146. NON SLOTTÉE.
   - range: "STORY-1143"
     status: "done"
     owner: "Groupe B, lot 8, n° 4 — la facture émise et l'avoir proposent leur écriture de vente (EPIC-271, 8 points) : prospera-comptabilite-service, platform-catalog-service (manifeste comptabilite 0.9.0)"
