@@ -179,12 +179,24 @@
   - **Suivante : STORY-1175** (la PME téléverse ses factures elle-même ; `document-service` : ouvrir l'audience
     `espace-client` à la route de dépôt, patron de `dossier-service`).
 
-- **STORY-1175** ⏳ 📎 — la PME téléverse ses factures elle-même (`document-service`, titulaire D ; worktree
-  `_wt-d-document`, branche `story/1175-pme-televerse-factures`, départ `cc5ad5a`). **EN COURS** — fiche
-  `stories/STORY-1175.md` (D-1175-1 → 11, Q-D-42) et contrat annoncés avant le code (« ⚠ Contrats », « ⚠ Communs »).
+- **STORY-1175** ✅ 📎 — la PME téléverse ses factures elle-même (`document-service`, titulaire D ; worktree
+  `_wt-d-document`, départ `cc5ad5a`) : prospera-ocr-service **#46**, `dev` **`6c25e1a`** ; annonce avant le code
+  **#1145** (`main` `226a622` : fiche `stories/STORY-1175.md`, D-1175-1 → 11, Q-D-42 ; « ⚠ Contrats », « ⚠ Communs »).
   **Rituel (01/12)** : aucune demande neuve à D chez A, B, C dans ce dépôt (la « → D (01/12, STORY-1104) » de C est
   connue ; placée le 01/12 par l'utilisateur : STORY-1213, après 1176) ; aucune PR ouverte. Sert le point (4) de la demande de A (« Réponses ») pour l'empreinte SHA-256
   et le HEIC ; le lien pièce ↔ ligne de demande reste à 1176.
+  - **Livré** : audience `espace-client` acceptée et gardée (toute route non ouverte : `403 ESPACE_CLIENT_HORS_PORTEE`) ;
+    `POST` et `GET /espace-client/pieces` (photo, PDF, HEIC ; 10 Mo `413`, type réel `415`, doublon par empreinte
+    SHA-256 jugé par dossier `409`, dossier hors du jeton `404`) ; la pièce entre au circuit existant (`origine:
+    CLIENT`, `pieceId` = empreinte, lecture en file) ; `origine` et `empreinteSha256` dans `GET /dossiers/{d}/pieces`.
+    **Trouvé en route** : réserver la ligne puis la retirer si l'objet échoue enfreignait la garde de conservation
+    (aucune suppression de pièce) — l'objet d'abord, la ligne ensuite (D-1175-6 révisée).
+  - **Communs** : voir « ⚠ Communs » (fusionné) ; aucun manifeste, `package.json`, Dockerfile, migration ni variable.
+  - **Preuves** : Node 24 (étage `verification`, archive `d47fa8a`) : unitaires 124/125 suites (1 529 tests), e2e 17/18 (248) — les deux rouges étaient des régressions de 1175, corrigées dans `3ac09ba` (une suppression dans le dépôt des pièces, refusée par la garde de conservation ; deux routes neuves à classer au recensement de la portée par collaborateur) et revérifiées ; `tsc` du build. Node 25 : unitaires espace-client 48, specs touchées 239, e2e espace-client et portée 81/81 ; mutations 18/18 rouges (4 réécrites pour compiler) ; lint. Pile `grp-d` (auth `3e80e3b`, document `3ac09ba`) : auth et document healthy (§1.5), Kafka healthy après une surcouche plus patiente ; preuve HTTP **26/26** sur MongoDB réel — jetons réels du dirigeant (double authentification), d'une salariée et d'un second dirigeant, dépôt au circuit existant (ligne, objet, lecture tournée), vue du cabinet (origine CLIENT, `?pieceId=` = empreinte), doublon, doublon d'un lot du cabinet, 413, 415, HEIC, **deux envois simultanés : une seule ligne**, **lecture croisée** (D2, dossier du cabinet, autre cabinet, dossier archivé hors jeton : 404, rien d'écrit), listes du dirigeant et de la salariée, routes du cabinet et de la GED fermées au client (403), routes du client fermées à l'associé, index ; **0 secret sur 33** dans les journaux des deux conteneurs.
+  - **→ A** : prévenu ici — FE-168 lit `origine` (« déposée par le client »), les refus 413, 415, 409 nommés ; le HEIC
+    est accepté sans lecture automatique ; types à régénérer depuis l'OpenAPI vivant. **→ B** : « Demandes » (lot de
+    factures, non bloquante), prévenu par message.
+  - **Suivante : STORY-1176** (le cabinet demande des pièces au client ; `document-service`), puis **STORY-1213**.
 
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
@@ -1466,8 +1478,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   - **(3) `dossierId` ou `fondsNumero` facultatif à `POST /lots` et `GET …/lots?fonds=` (FE-143, avant son code) —
     servie** (2026-12-01 ; #45, `0dcb053`, `cc5ad5a` ; `stories/STORY-1087.md`, « Suite D (01/12) ») : `fondsNumero`
     seul (D-FE143-1). A peut coder FE-143.
-  - **(4) empreinte SHA-256 du contenu, HEIC des iPhone, lien pièce ↔ ligne de demande (FE-166 → 172) — reçu, à
-    suivre.**
+  - **(4) empreinte SHA-256 du contenu, HEIC des iPhone, lien pièce ↔ ligne de demande (FE-166 → 172) — servie en
+    partie par STORY-1175** (2026-12-01 ; prospera-ocr-service #46, `dev` `6c25e1a`) : l'empreinte SHA-256 du contenu (sur
+    toute pièce comptable neuve, doublon jugé par dossier) et le HEIC (accepté, gardé tel quel, sans conversion ni lecture
+    automatique, D-1175-7). **Reste à 1176** : le lien pièce ↔ ligne de demande.
   - **(5) compteur « archives scellées » et nom du cabinet (AP-51) — servie côté `document-service`** (2026-12-01 ;
     #45, `14b2e19` ; `stories/STORY-1125.md`, « Suite D (01/12) ») ; la console ne les verra qu'après la recopie du BFF
     (→ B, ouverte).
@@ -1490,7 +1504,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-01, STORY-1175, avant le code)** — `document-service` (titulaire D, D-L8-1) :
+- **FUSIONNÉ (2026-12-01, prospera-ocr-service#46, `dev` `6c25e1a`), conforme à l'annonce, sauf : aucun retrait de
+  ligne (garde de conservation) ; `test/dossier-portee-collaborateur.e2e-spec.ts` (recensement) ; ANNONCÉ (2026-12-01,
+  STORY-1175, avant le code)** — `document-service` (titulaire D, D-L8-1) :
   **`app.module.ts`** (module neuf `EspaceClientModule`), `modules/auth/strategies/jwt.strategy.ts` et
   `types/jwt-payload.interface.ts` (audience `espace-client`, client reconnu), `common/guards/jwt-auth.guard.ts` (le
   client hors des routes ouvertes), `common/decorators/current-user.decorator.ts`, `common/erreurs/codes-refus-garde.ts`,
@@ -1738,7 +1754,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-01, STORY-1175, avant le code) — la PME téléverse ses factures elle-même** (`document-service`).
+- **PUBLIÉ (2026-12-01, prospera-ocr-service#46, `dev` `6c25e1a`) conforme à l'annonce ; ANNONCÉ (2026-12-01,
+  STORY-1175, avant le code) — la PME téléverse ses factures elle-même** (`document-service`).
   Fiche `stories/STORY-1175.md`, D-1175-1 → 11. **Rien ne change pour un membre du cabinet** (ses routes, ses refus
   422, le fait `document.piece.extrait`), sinon des champs ajoutés.
   - **Audience `espace-client` acceptée et gardée** : jeton client illisible `401 JETON_CLIENT_INVALIDE` ; toute route
@@ -2180,6 +2197,17 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **STORY-1175 (`document-service`)** :
+  - **Aucune suppression dans `piece-extraction.repository.ts`** (`piece-conservation.spec`, rouge seulement sous Node 24 :
+    sous Node 25 la suite a déjà deux rouges connues, CRLF et chemins) : pour un dépôt « tout ou rien », écrire l'objet
+    d'abord, la ligne ensuite.
+  - **Toute route neuve se classe au recensement** de `test/dossier-portee-collaborateur.e2e-spec.ts` (batterie, hors
+    portée justifiée, ou portée du cabinet), sinon l'e2e rougit.
+  - **Le script de mutations met sa sortie en tampon** : `python -u`, et ne rien committer pendant qu'il tourne (il
+    modifie l'arbre de travail). Une mutation qui casse la compilation sort « 0 total » : la réécrire.
+  - **Kafka `unhealthy` sous la charge du poste** (mutations et constructions d'images en même temps) : surcouche
+    `healthcheck` plus patiente (`start_period` 60 s, 40 essais) et attente explicite de Kafka avant les services.
 
 - **STORY-1174 (`auth-service`, `dossier-service`)** :
   - **Une recherche qui pose `filtre.$and = …` après `...filtrePortee(p)` écrase la portée** si la portée elle-même
