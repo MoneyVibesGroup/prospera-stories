@@ -1687,13 +1687,17 @@ reserved_ranges:
       Docker : non ; verrou non pris. AC-5 (l'e-mail vu dans mailhog) ouvert avec la demande à D (D-1103-1 : l'e-mail
       passe par prospera-expert-comptable et notification). Lot 6 de B, n° 5. NON SLOTTÉE.
   - range: "STORY-1104"
-    status: "RÉSERVÉ"
-    owner: "À placer au prochain plan — le projet financé : pro forma (TTC, validité, pièce), frais annexes, apport, montant demandé calculé, prêt demandé proposé d'office, et le contrat des documents du dossier (dépôt réel, aperçu, historique) ; bilan-service, document-service pour le stockage (demande à C). Écran : FE-152."
+    status: "in-progress"
+    owner: "Groupe C, lot 8 n° 5 — le projet financé : pro forma (TTC, validité, pièce), frais annexes, apport, montant demandé calculé, prêt demandé proposé d'office, et le contrat des documents du dossier (dépôt réel, aperçu, historique) ; prospera-bilan-service, dossier de C modules/financement (EPIC-266, 5 points)"
     source_doc: "prospera-stories/stories/STORY-1104.md"
     reserved_on: "2026-11-21"
-    note: >
-      Décisions de l'utilisateur 20-21/11 : pro forma obligatoire et bloquant pour un matériel, montant TTC ; partout où c'est
-      déposer, un vrai téléversement ; tout fichier déposé ou généré se voit avant téléchargement. 5 pts. NON SLOTTÉE.
+    note: >-
+      EN COURS le 2026-12-01 — fiche mise à jour avant le code (D-1104-12 → 22) ; contrat annoncé (« ⚠ Contrats » du
+      journal de C) : routes du projet et des documents, champs ajoutés, PRET refusé PROJET_INCOMPLET, manifeste M49
+      0.3.0 ; fichiers communs annoncés (« ⚠ Communs », D-L8-1). document-service (à D) ne range pas encore ce contrat :
+      rangement provisoire dans bilan, → D (D-1104-14). AVANT : RÉSERVÉ (A, 21/11) — décisions de l'utilisateur 20-21/11 :
+      pro forma obligatoire et bloquant pour un matériel, montant TTC ; partout où c'est déposer, un vrai téléversement ;
+      tout fichier déposé ou généré se voit avant téléchargement. 5 pts.
   - range: "STORY-1105"
     status: "RÉSERVÉ"
     owner: "À placer au prochain plan — de 1 à 3 banques par demande, la relation avec chacune, le profil de l'entreprise (remplace la banque cible unique de 1083, avec migration) ; bilan-service. Écran : FE-152."
