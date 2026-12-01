@@ -1,7 +1,7 @@
 # STORY-1175 : la PME téléverse ses factures elle-même
 
-Status: in-progress — fiche écrite juste avant le code, contrat annoncé (« ⚠ Contrats » et « ⚠ Communs » du journal de
-D, 2026-12-01) — lot 8 de D, n° 4
+Status: done — livré le 2026-12-01 (prospera-ocr-service #46, `dev` `6c25e1a`) ; fiche et contrat annoncés avant le
+code (prospera-stories #1145, `main` `226a622`) — lot 8 de D, n° 4
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 4 (« Fini quand : photo ou PDF, sous le jeton du
 membre client, versés au circuit existant (`dossier-pieces` → extraction → écriture proposée au brouillard) ; taille,
@@ -101,10 +101,12 @@ aucune PR ouverte, checkout du poste propre sur `dev` à `cc5ad5a`.
   dans le lot de factures de la comptabilité (1097), qui ne lit que les fichiers téléversés dans son propre lot ;
   y faire entrer une pièce déjà au dossier est un changement du lot (B) — « → B », ouverte, non bloquante (journal de D,
   « Demandes ») ; le geste « Ranger cette pièce » de FE-167 vient avec 1176.
-- **D-1175-6 — Un doublon n'entre jamais deux fois, même en concurrence** : le dépôt du client **réserve d'abord** sa
-  ligne (`piece_extractions`, unique sur organisation, `correlationId`, `pieceId` = empreinte), puis écrit l'objet, puis
-  met la lecture en file ; deux envois simultanés du même fichier : l'un 202, l'autre 409, **un seul objet** écrit. Si
-  l'écriture de l'objet échoue, la ligne réservée est retirée (rien à moitié déposé). Index neuf
+- **D-1175-6 — Un doublon n'entre jamais deux fois, même en concurrence** (révisée au code) : l'objet d'abord, la ligne
+  ensuite (`piece_extractions`, unique sur organisation, `correlationId`, `pieceId` = empreinte), puis la lecture en
+  file — comme au dépôt du cabinet : une ligne ne désigne jamais un objet absent, et **une pièce ne se supprime jamais**
+  (garde de conservation : la première idée, réserver la ligne puis la retirer si l'objet échoue, y faisait rougir
+  `piece-conservation.spec`). Deux envois simultanés du même fichier : l'un 202, l'autre 409, **une seule ligne** ; le
+  perdant laisse un objet orphelin qu'aucune ligne ne cite (rare : nommé). Index neuf
   `(orgId, dossierId, empreinteSha256)` partiel pour la recherche du doublon ; aucune migration de données.
 - **D-1175-7 — HEIC des iPhone : accepté et gardé tel quel, jamais converti** (`format` `image/heic` ou `image/heif`,
   reconnu par sa boîte `ftyp`). Convertir exige une bibliothèque native lourde (libheif et un décodeur HEVC ; les
@@ -131,6 +133,23 @@ aucune PR ouverte, checkout du poste propre sur `dev` à `cc5ad5a`.
 Voir « ⚠ Contrats » du journal de D (2026-12-01, STORY-1175) : audience `espace-client` acceptée et gardée, deux routes
 du client, refus, champs ajoutés à la liste des pièces d'un dossier. Fichiers communs : « ⚠ Communs » (D-L8-1).
 
+## Livré
+
+- **`document-service`** (#46, `dev` `6c25e1a`) : `JwtStrategy` (audience `espace-client`, client reconnu, `401
+  JETON_CLIENT_INVALIDE`) ; `JwtAuthGuard` borne le client aux routes `@OuvertAuClient()` (`403
+  ESPACE_CLIENT_HORS_PORTEE`) ; module neuf `EspaceClientModule` (`POST` et `GET /api/v1/espace-client/pieces`,
+  `403 ESPACE_CLIENT_RESERVE` pour un membre du cabinet) ; `filtrePorteeDossier` borne le client d'abord ; schéma
+  `piece_extractions` (`origine`, `empreinteSha256`, `format`, `taille`, index `doublon_par_dossier`) ; dépôt du cabinet
+  avec empreinte ; `GET /dossiers/{d}/pieces` : `origine`, `empreinteSha256`, `format`, `taille`. Invariant des routes
+  ouvertes au client (deux) ; recensement de la portée par collaborateur : les deux routes classées hors portée.
+
+## Preuves
+
+- Node 24 (étage `verification`, archive `d47fa8a`) : unitaires 124/125 suites (1 529 tests), e2e 17/18 (248) — les deux rouges étaient des régressions de 1175, corrigées dans `3ac09ba` (une suppression dans le dépôt des pièces, refusée par la garde de conservation ; deux routes neuves à classer au recensement de la portée par collaborateur) et revérifiées ; `tsc` du build. Node 25 : unitaires espace-client 48, specs touchées 239, e2e espace-client et portée 81/81 ; mutations 18/18 rouges (4 réécrites pour compiler) ; lint. Pile `grp-d` (auth `3e80e3b`, document `3ac09ba`) : auth et document healthy (§1.5), Kafka healthy après une surcouche plus patiente ; preuve HTTP **26/26** sur MongoDB réel — jetons réels du dirigeant (double authentification), d'une salariée et d'un second dirigeant, dépôt au circuit existant (ligne, objet, lecture tournée), vue du cabinet (origine CLIENT, `?pieceId=` = empreinte), doublon, doublon d'un lot du cabinet, 413, 415, HEIC, **deux envois simultanés : une seule ligne**, **lecture croisée** (D2, dossier du cabinet, autre cabinet, dossier archivé hors jeton : 404, rien d'écrit), listes du dirigeant et de la salariée, routes du cabinet et de la GED fermées au client (403), routes du client fermées à l'associé, index ; **0 secret sur 33** dans les journaux des deux conteneurs.
+- Verrou Docker : Node 24 tenu 08:57 → 09:14 (attendu, C) ; premier essai de pile 09:14 → 09:21 (Kafka `unhealthy` sous
+  la charge du poste : healthcheck plus patient dans la surcouche) ; seconde pile ensuite ; rendu à chaque fois, B et C
+  prévenus ; aucun conteneur `grp-d`.
+
 ## Ce qui reste (nommé)
 
 - **→ B** : la proposition automatique d'écriture pour une pièce déjà au dossier (le lot de factures de 1097 ne lit que
@@ -139,7 +158,8 @@ du client, refus, champs ajoutés à la liste des pièces d'un dossier. Fichiers
   (FE-167), la pièce que personne n'a demandée.
 - **La conversion du HEIC** (bibliothèque native) et sa lecture automatique ; **la reprise des empreintes** des pièces
   d'avant 1175 (lire chaque objet, calculer, écrire) ; un doublon entre un dépôt du cabinet et un dépôt du client
-  **simultanés** (la route du cabinet ne refuse pas de doublon) ; l'URL de consultation d'une pièce pour le client.
+  **simultanés** (la route du cabinet ne refuse pas de doublon) ; l'objet orphelin du perdant d'un envoi simultané ;
+  l'URL de consultation d'une pièce pour le client.
 
 ## Questions au PO
 
@@ -148,4 +168,5 @@ du client, refus, champs ajoutés à la liste des pièces d'un dossier. Fichiers
 
 ## Suivante
 
-STORY-1176 (le cabinet demande des pièces au client, et suit la demande ; `document-service`).
+STORY-1176 (le cabinet demande des pièces au client, et suit la demande ; `document-service`), puis STORY-1213 (placée
+par l'utilisateur le 01/12, #1146 : le rangement des documents du dossier de financement).

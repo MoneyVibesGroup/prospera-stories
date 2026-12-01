@@ -338,11 +338,12 @@ reserved_ranges:
       au dossier de son entreprise), modèle invitation-espace-client (e-mail, SMS). Départ auth fc2d8df, dossier ba10363,
       notification 2d5bd6a. Détachée de la plage 1171 → 1189 (entrée propre).
   - range: "STORY-1175"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe D, lot 8 n° 4 — la PME téléverse ses factures elle-même (document-service, titulaire D ; EPIC-278, 5 points)"
     source_doc: "prospera-stories/stories/STORY-1175.md"
     reserved_on: "2026-11-27"
     note: >-
+      🏁 DONE le 2026-12-01 — prospera-ocr-service#46 (dev 6c25e1a) ; annonce avant le code (docs #1145, main 226a622). Audience espace-client gardée dans document-service, POST et GET /espace-client/pieces (photo, PDF, HEIC ; 413, 415, doublon 409 par empreinte SHA-256 jugé par dossier ; origine CLIENT, circuit existant), origine et empreinteSha256 dans GET /dossiers/{d}/pieces. Node 24, mutations 18/18, pile grp-d (fiche). Q-D-42. Lot 8 de D, n° 4. Suivante : STORY-1176. AVANT :
       EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1175-1 → 11, Q-D-42) ; contrat annoncé (« ⚠ Contrats »
       du journal de D) : audience espace-client acceptée et gardée dans document-service, POST et GET
       /espace-client/pieces (photo, PDF ou HEIC ; 10 Mo, type réel, doublon par empreinte SHA-256 jugé par dossier ;
