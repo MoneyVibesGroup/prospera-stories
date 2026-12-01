@@ -1,8 +1,9 @@
 # STORY-979 : les droits de la facture et des archives du cabinet au catalogue de tenant d'auth
 
-Status: done (rouverte et refermée huit fois pour ses suites, en fin de fiche : « Suite du 2026-11-24 », « Suite du
-2026-11-24 (soir) », « Suite du 2026-11-25 », « Quatrième suite (2026-11-25) », « Cinquième suite (2026-11-26) »,
-« Sixième suite (2026-11-27) », « Septième suite (2026-11-27) » et « Huitième suite (2026-12-01) »)
+Status: in-progress (neuvième suite, « Neuvième suite (2026-12-01) » en fin de fiche ; rouverte et refermée huit fois
+avant pour ses suites : « Suite du 2026-11-24 », « Suite du 2026-11-24 (soir) », « Suite du 2026-11-25 », « Quatrième
+suite (2026-11-25) », « Cinquième suite (2026-11-26) », « Sixième suite (2026-11-27) », « Septième suite (2026-11-27) »
+et « Huitième suite (2026-12-01) »)
 
 **Complexité :** faible (huit droits neufs au catalogue de tenant, hors du jeton ; un rôle du socle neuf ; une ligne
 d'ajout à l'annexe B ; la copie des manifestes du catalogue ; aucun champ, aucune route, aucun topic)
@@ -810,3 +811,52 @@ le checkout partagé `prospera-stories` (en retard : la garde y rougit sur `paie
 `src/modules/catalog/manifeste` 3/3 suites, **74** tests (semis et refus de publication de chaque copie) ; suite
 complète 108/111 suites, 1 853/1 854 — les 3 rouges (`app-cablage.invariant`, `kafka-producer`, `outbox-relay`) le
 sont aussi sur `origin/dev` (client Kafka sous Node 25, poste).
+
+## Neuvième suite (2026-12-01) : C7 accepte le préfixe rattaché au module, puis `declarations` 1.1.0 (lot 8 de B, ordre « c »)
+
+**Demande** : C, par message à la session de groupe de B (01/12), en réponse à « → C (01/12, STORY-1147) » du journal de
+B. C choisit la **voie b** : C7 accepte un droit dont le préfixe est rattaché au module par la table fermée
+`MODULES_DU_PREFIXE`, puis B recopie `declarations` 1.1.0 (STORY-566 de C). Aucun identifiant neuf (D-L8B-1). Branches :
+`MNV-979-c7-declarations` (catalogue), `docs-979-c` (docs).
+
+**Relu avant le code** :
+- catalogue `origin/dev` `6d2c585` : C7 s'applique dans `verifierPublication` (`regles-de-publication.ts`), une seule
+  fois. Cette fonction sert à trois endroits : la publication d'une `ModuleVersion` (`module-versions.service.ts`), le
+  semis des copies (`manifestes-seed.service.ts`) et le test qui fait passer chaque copie (`manifestes-seed.service.spec.ts`).
+  La garde source/copie (`manifestes:garde`) compare sans appliquer C7.
+- `MODULES_DU_PREFIXE` : déjà au catalogue (`src/etat-publie/droits-effectifs.ts`, STORY-1131), à l'identique de celle
+  d'auth (test qui lit le checkout voisin).
+- **Aucune autre copie de la règle** : recherche sur tous les dépôts du poste (`hors du module`, `commence par le code du
+  module`, filtres de préfixe des `droits`) ; `prospera-plateforme` n'écrit pas C7. Le texte de C7 est dans
+  `CONTRAT-DE-MODULE-2026-11-09.md`, amendé ici, et dans la description du champ `droits` du schéma du manifeste.
+- `prospera-stories` `manifestes/` : identique de `9dff3fe` (la copie de « b ») à `8515feb` (`main`). La copie entière
+  ne change donc que `declarations`.
+
+### Contrat annoncé avant la fusion
+
+- **C7 (contrat de module, amendé le 01/12)** : un droit est accepté si son préfixe est le code du module, ou si
+  `MODULES_DU_PREFIXE` rattache ce préfixe au module (`fiscalite` → `declarations`, `fiscalite`). Tout autre préfixe
+  étranger reste refusé : `MANIFESTE_INVALIDE`, même code, même texte (« droit « … » hors du module (C7) »), même
+  ordre des refus. Rien d'autre ne change dans C7.
+- **`contrat/manifeste-module.schema.json`** du catalogue (et sa copie embarquée) : seule la description de `droits`
+  change. Forme, motif et `$id` (`manifeste-module@1`) restent les mêmes.
+- **Copie de référentiel** (D-L8-1, « ⚠ Communs ») : `copies.json` passe `declarations` en **1.1.0** (droits
+  `fiscalite:declaration:preparer | valider | deposer | regler` ; `publie` gagne `fiscal.obligation.alerte-echeance` et
+  `fiscal.depot.piece-archivee`), et `divergences.json` revient à `{}`. Au prochain démarrage, le catalogue publie
+  `catalogue.manifeste.publie` pour `declarations@1.1.0` (lu par paiement-service, STORY-939). L'état publié rend à
+  un administrateur les droits `fiscalite:*` sous `declarations`.
+
+### Décisions (prises par défaut, contestables)
+
+- **D-979-51 — Une seule table, celle de `droitsEffectifs`.** C7 lit `MODULES_DU_PREFIXE` de
+  `src/etat-publie/droits-effectifs.ts`. Une seconde copie dans le dossier des manifestes pourrait diverger, alors que
+  celle-ci est déjà comparée à celle d'auth. Ce qui ouvre un droit (`droitsEffectifs`) et ce qui permet de le déclarer
+  (C7) suivent la même table.
+- **D-979-52 — Le rattachement, au plus près.** Un droit appartient au module si `droit` commence par `<code>:`, ou si
+  `MODULES_DU_PREFIXE[préfixe]` contient `<code>`. Pour un préfixe absent de la table, la liste vaut `[]` : on ne
+  reprend pas le défaut `[préfixe]` de `modulesDuDroit`, pour que seule la table élargisse C7. Le code, le message et
+  l'ordre des refus ne changent pas.
+- **D-979-53 — Le contrat écrit suit le code.** On amende `CONTRAT-DE-MODULE-2026-11-09.md` (C7) et la description du
+  champ `droits` du schéma du manifeste dans cette story. La forme du schéma ne change pas, donc aucune majeure.
+- **D-979-54 — Sans Docker.** Aucun module Nest, aucune dépendance, aucun Dockerfile ne change. `verifierPublication`
+  est pure, et les tests des copies la jouent sur les 48 manifestes, graphe entier.

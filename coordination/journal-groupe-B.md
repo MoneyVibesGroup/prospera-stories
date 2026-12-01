@@ -64,6 +64,7 @@
   |:--:|---|---|
   | a | STORY-1130 (suite, D-L7B-16) | recopie permanente du paquet fiscal Togo 2026 dans `dossier-service` (balance `ab2ad72` et après : empreinte `72d2d6ed…` ou la dernière de `origin/dev`) |
   | b | STORY-1125 (suite B) et STORY-979 (8ᵉ suite) | deux demandes de D du 01/12 : le BFF relaie `bordereauxScelles`, `nom`, `pays` (AP-51) ; `notification` 1.1.0 recopié au catalogue |
+  | c | STORY-979 (9ᵉ suite) | demande de C du 01/12 (voie b) : C7 accepte un préfixe de droit rattaché au module par `MODULES_DU_PREFIXE` ; `declarations` 1.1.0 recopié au catalogue |
   | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
   | 2 | STORY-1147 | le mois se clôt et se verrouille |
   | 3 | STORY-1148 | les contrôles avant de clore un mois |
@@ -2858,6 +2859,22 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les droits `reprise:*` n'entrent au catalogue de tenant qu'à ce moment (D-949-1).
 
 ## ⚠ Contrats
+
+- **2026-12-01, ordre « c » du lot 8 (neuvième suite de STORY-979) — annoncé AVANT la fusion** (demande de C du 01/12,
+  voie b ; fiche `stories/STORY-979.md`, « Neuvième suite », D-979-51 → 54) :
+  - **C7 du contrat de module, amendé** (`CONTRAT-DE-MODULE-2026-11-09.md`) : le catalogue accepte à la publication un
+    droit dont le préfixe est rattaché au module par la table fermée `MODULES_DU_PREFIXE`, la même que celle de
+    `droitsEffectifs`, à l'identique d'auth : `fiscalite` → `declarations`, `fiscalite`. **Tout autre préfixe étranger
+    reste refusé** (`MANIFESTE_INVALIDE`, « droit « … » hors du module (C7) », même code, même texte, même ordre).
+    Catalogue PR **#96** (branche `MNV-979-c7-declarations`).
+  - **Contrat du manifeste** (`contrat/manifeste-module.schema.json` du catalogue et sa copie embarquée) : seule la
+    description de `droits` change ; forme et `$id` (`manifeste-module@1`) inchangés.
+  - **Copie de référentiel du catalogue (D-L8-1, « ⚠ Communs »)** : `copies.json` passe **`declarations` en 1.1.0**
+    (droits `fiscalite:declaration:preparer | valider | deposer | regler` ; `publie` + `fiscal.obligation.alerte-echeance`,
+    `fiscal.depot.piece-archivee`) depuis `prospera-stories@8515feb` ; seule `declarations` change ; `divergences.json`
+    revient à `{}`. Au prochain démarrage, le catalogue publie `catalogue.manifeste.publie` pour `declarations@1.1.0`.
+    L'état publié rend à un administrateur les `fiscalite:*` sous `declarations`. **→ C** : rien à changer chez vous.
+    **→ A** : information, aucun type ne change. **→ D** : information.
 
 - **2026-12-01, ordre « b » du lot 8 — LIVRÉ** (BFF #48, `dev` `6ef27c6` ; catalogue #95, `dev` `6d2c585`) : conforme à
   l'annonce ci-dessous, sans écart. **→ A (AP-51)** : types à régénérer depuis l'OpenAPI vivant du BFF.
