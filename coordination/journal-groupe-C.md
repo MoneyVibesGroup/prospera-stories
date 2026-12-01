@@ -49,6 +49,17 @@
    dans la fiche. **Sert** « → D (26/11, STORY-1123) » de B, « → D (29/11, FE-143) » et le quota de « → D (30/11,
    AP-50 → AP-53) » de A (« Money Vibes prévenu » nommé, D-1166-11). **`prospera-notification-service` rendu à D** à
    `ee1a931` (Passations) ; B et D prévenus. Suivante : **STORY-1167** (`VALIDATION_CLIENT` avec `pieceGed`, fiscal).
+3. ✅ **STORY-1167 DONE (01/12)** : fiscal **#100** (`9ab5245` sur `dev` ; départ `31dd81f`), annonce #1107 avant le code.
+   La validation du client devient une pièce de la GED : `fiscal.depot.piece-archivee` v1 émet **`VALIDATION_CLIENT`**
+   (`pieceGed { pieceId, version, sha256 }`, sans `piece`) **au dépôt** `A_DEPOSER → DEPOSEE`, dans la transaction de
+   l'état et de la version scellée (D-1167-1 : une pièce par `(obligation, numero)`, la clé de la GED ; à la
+   consignation, ni `depotId` ni « la dernière fait foi ») ; `depotId` = le dépôt engagé de la version (port de D, lu) ;
+   rien sans engagement (le schéma exige `depotId`, D-1167-2), ni pour une référence libre, une mention, une pièce
+   périmée. Schéma inchangé ; aucune route ; `RegistreValidationsClient` inchangé. Node 24 : unitaires 300/301 suites,
+   4 629 ; e2e 18/18, 438 ; conformité 37/37, 245 ; mutations 21/21 ; pile `grp-c` saine, pilote : ligne `SENT` en 1 s,
+   lue sur Kafka. Verrou pris quatre fois (02:41 → 02:59, 03:00, 03:14 → 03:16, 03:18 → 03:19), rendu. D-1167-1 → 8
+   dans la fiche. **D prévenu** (forme exacte ; `ObligationsModule` instancie en lecture `MongoRegistreEngagementsDepot`
+   de D). Suivante : **STORY-1168** (`zone-franche-togo@1.1`, bilan).
 
 ### Lot 7 (ouvert le 2026-11-25) — `PLAN-LOT-7-2026-11-24.md` §3
 
@@ -1428,6 +1439,11 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1167), PUBLIÉ** (fiscal #100, `dev` `9ab5245`) — conforme à l'annonce, sans écart de contrat.
+  Précisions : le fait est écrit à l'outbox sous la session de la transition **avant** ses actes (une panne du journal
+  l'efface aussi) ; un registre sans outbox qui reçoit un fait refuse la transition dans la transaction ;
+  `gedPieceId` part en minuscules. **D prévenu** (SendMessage, forme exacte ; rien à étendre dans `ged.fiscal`).
+  Annonce :
 - **2026-12-01 (STORY-1167), ANNONCÉ avant le code** — **la validation du client devient une pièce de la GED**
   (`prospera-fiscal-service`, dossier `obligations` ; Kafka produit). Fiche : `stories/STORY-1167.md` (D-1167-1 → 8).
   **Aucun contrat existant ne change** : aucune route, aucun champ, aucun code de refus, aucun schéma (l'octet
@@ -2719,6 +2735,17 @@ coup ») ; détail dans `stories/STORY-980.md`, « Décisions retenues par défa
   le KYC de la compagnie à chaque requête, comme dans `assurance-service`, il le dit.
 
 ## Pièges rencontrés
+
+- **(STORY-1167, 01/12) Git Bash réécrit `/provisionnement/…` et `/app/src` dans un `docker run`** : `bash:
+  C:/Program Files/Git/provisionnement/…: No such file`, le MongoDB de conformité ne démarre pas et la suite tombe en
+  « cannot join network namespace ». `MSYS_NO_PATHCONV=1` **devant chaque `docker run`**, jamais en `export` : exporté, il
+  casse aussi les chemins passés à `python` et à `docker compose -f` (`C:\c\Users\…`).
+- **(STORY-1167)** une méthode non `async` qui lève **avant** de rendre sa promesse (`if (…) throw` puis `return
+  executerEnTransaction(…)`) lève de façon synchrone : `expect(f()).rejects` ne l'attrape pas. Lever dans le rappel.
+- **(STORY-1167)** le push forcé d'une branche de travail (réunir ses commits WIP) est refusé par le classifieur : ouvrir
+  la PR depuis une branche neuve, `git merge --squash` de la branche de travail, arbre vérifié identique.
+- **(STORY-1167)** `python -I` ignore `PYTHONIOENCODING` : un script qui imprime `⛔` meurt en `cp1252` ; `python -I -X
+  utf8`. Et une jonction `node_modules` dans un worktree se retire par `cmd /c rmdir` **avant** `git worktree remove`.
 
 - **(STORY-1166, 01/12) une mutation qui rend un import ou une variable inutile ne compile pas** (`noUnusedLocals`,
   `noUnusedParameters` de notification) : 8 sur 32 au premier tour, comptées « COMPILATION » par le script. Écrire la

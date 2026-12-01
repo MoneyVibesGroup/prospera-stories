@@ -1,7 +1,8 @@
 # STORY-1167 : La validation du client devient une pièce de la GED — `VALIDATION_CLIENT` publié avec `pieceGed`
 
-Status: in-progress — écrite le 2026-12-01 par la sous-session du groupe C juste avant de la coder (lot 8, n° 3 de C,
-`PLAN-LOT-8-2026-11-27.md` §3.1) ; contrat annoncé avant le code (« ⚠ Contrats » du journal de C).
+Status: done — **livrée le 2026-12-01** : prospera-fiscal-service **#100** (`9ab5245` sur `dev`) ; voir « Livraison ».
+Écrite le 2026-12-01 par la sous-session du groupe C juste avant de la coder (lot 8, n° 3 de C,
+`PLAN-LOT-8-2026-11-27.md` §3.1) ; contrat annoncé avant le code (#1107, `main` 3e1cb19, « ⚠ Contrats » du journal de C).
 
 **Epic :** EPIC-031 · **Points :** 3 · **FR :** FR-F35 (la validation du client, opposable), FR-F45 (retrouver toute
 pièce depuis l'obligation) · **Salle des cabinets :** V9 (« la liasse figée, son accusé et la validation du client sont
@@ -137,6 +138,62 @@ engagement : rien) ; `test:conformite` sur MongoDB réel (transition, version, a
 panne de l'outbox n'écrit rien) ; mutations rouges sur une assertion ; Node 24 (unitaires, e2e, conformité) ; §1.5 :
 `ObligationsModule` change ⇒ `docker compose -p grp-c` du fiscal (Redis compris) sain ; le fait écrit à l'outbox,
 `SENT`, lu sur Kafka.
+
+## Livraison (2026-12-01)
+
+- **Code** : prospera-fiscal-service **#100**, fusionnée en rebase sur `dev` (**`9ab5245`** ; head `16b2f8a`, arbre
+  identique ; partie d'`origin/dev` `31dd81f`, à jour à la fusion). Un commit. La branche de travail `MNV-1167` (deux
+  commits WIP, poussée tôt) n'a pas pu être réécrite (push forcé refusé par le classifieur) : la livraison est partie de
+  `MNV-1167-livraison`, le même arbre en un commit ; les deux branches restent sur GitHub, sans PR.
+- **Conforme à l'annonce** : aucune route, aucun champ, aucun code de refus, aucun schéma, aucune migration. Deux
+  précisions, sans effet sur le contrat :
+  - le fait est écrit à l'outbox **avant** les actes de la transition, sous la même session : une panne du journal
+    efface aussi le fait (la conformité le prouve, une mutation « hors session » rougit) ;
+  - un registre sans outbox qui reçoit un fait refuse la transition **dans** la transaction (promesse rejetée, rien
+    d'écrit) ; il dépose comme avant sans fait ;
+  - deux raisons de plus nommées par la règle pure : `PIECE_ILLISIBLE` (la pièce du pointeur n'est pas relue) et
+    `EMPREINTE_ILLISIBLE` (l'empreinte gardée n'est pas `sha256:<64 hexa>`) ; un identifiant de la GED écrit en
+    majuscules part en minuscules (la forme de la GED).
+- **Fichiers** (dossier `obligations` de C, et les communs annoncés) : `domain/obligations/validation-client.ts`
+  (`validationArchivableAuDepot`, `depotEngageDeLaVersion`) et son test ; `kafka/events/piece-archivee-events.ts`
+  (`construireValidationClientArchivee`) et son test ; `application/obligations/cycle-obligations.service.ts` et son test
+  (et `rectificatives-obligations.service.spec.ts`, le constructeur) ; `ports/registre-obligations.ts` (`faits`) ;
+  `adapters/mongo/mongo-registre-obligations.ts` (`OutboxService`) ; `modules/obligations/obligations.module.ts` ;
+  `test/utils/registre-obligations-memoire.ts` (`faits`) ; `test/obligations.e2e-spec.ts` (un cas) ;
+  `test/validation-client-fonds.conformite-spec.ts` (neuf). Aucun fichier du dossier `depots`.
+- **Preuves** :
+  - Node 24 (image `verification` de l'archive LF de la branche) : unitaires **300/301 suites, 4 629 tests** (1 suite et
+    4 tests ignorés : BullMQ sans Redis) ; e2e **18/18 suites, 438 tests** (celles de D comprises : dépôts, dossier de
+    contrôle, connecteur) ; **`test:conformite` 37/37 suites, 245 tests** sur un MongoDB `rs-fiscal` jetable (dont la spec
+    neuve : l'état, la version, les actes et la ligne d'outbox `PENDING` ensemble ; une panne de l'outbox, puis du
+    journal, n'écrit rien ; une comparaison-échange perdue n'émet rien ; un registre sans outbox refuse).
+  - Node 25 (local) : obligations, domaine, faits et adaptateurs Mongo **55/55 suites, 912 tests** ; l'e2e des
+    obligations (validation du client et 1167) vert.
+  - **Mutations 21/21**, rouges sur une assertion : 18 unitaires (la pièce d'un autre pointeur, la périmée admise, une
+    référence libre mal nommée, l'identifiant non ancré, gardé en majuscules, l'empreinte avec son préfixe, le dépôt
+    d'une autre version, un relayé préféré à l'engagé, le plus ancien retenu ; la nature, la version de la GED ; la pièce
+    hors de la garde, le fait non passé au registre, la version 1 en dur, le jour de la consignation, un autre instant,
+    le dépôt de la version suivante, l'implantation perdue) et 3 sur MongoDB réel (le fait écrit hors de la session ;
+    l'outbox absente admise ; un fait perdu). Huit premières écritures ne compilaient pas (un symbole devenu inutile, un
+    `null` que le typage refuse) : réécrites en gardant l'intention, puis rejouées. « Sans dépôt engagé, un fait quand
+    même » est **gardée par le typage** (un `depotId` `null` n'entre pas dans le fait) : équivalente, non jouée.
+  - lint des fichiers touchés et `tsc` : 0 (les erreurs `no-unsafe-*` de `test/obligations.e2e-spec.ts`, lignes 3036 →
+    3405, sont antérieures et hors du cas ajouté).
+  - §1.5 — pile `grp-c` (MongoDB `rs-fiscal`, Redis, Kafka, MinIO ; image runtime de l'archive LF) : santé `ok`
+    (mongodb, audit, kafka, redis) ; `ObligationsModule` initialisé, **0 `UnknownDependencies`** sur 582 lignes ; la
+    transition en `401` sans jeton. Les 27 lignes d'erreur du journal sont les consommateurs qui retentent sur des topics
+    absents d'un Kafka neuf (`Unknown topic or partition`), sans lien avec 1167.
+  - **Pilote** (un fichier de test monté dans l'image, jamais commité) : deux obligations `A_DEPOSER` validées d'un geste
+    par un courriel rangé dans la GED (vrais registres de 324 et 330), un dépôt engagé pour l'une seulement ; le vrai
+    `CycleObligationsService` les dépose ⇒ **une** ligne d'outbox (aucune pour l'obligation sans engagement), valide
+    contre le schéma ; **`SENT` en 1 s** par le relais BullMQ du service ; **lue sur Kafka** par un consommateur neuf : clé
+    `orgId`, en-têtes `eventId` et `schemaVersion: 1`, payload identique à l'outbox.
+  - L'aller-retour avec la GED (D) n'est pas joué : sa part (`rattacher`) est prouvée par 1124 « h » et « j » ; la forme
+    du fait est la sienne, à l'octet.
+  - **Verrou Docker** : quatre prises par des scripts autonomes, chacune rendue par son `trap` : 02:41 → 02:59
+    (unitaires, e2e ; la conformité n'a pas démarré : chemin réécrit par Git Bash), 03:00 → 03:00 (arrêt immédiat, script
+    corrigé), 03:14 → 03:16 (conformité et mutations MongoDB ; attente de B de 03:11 à 03:14), 03:18 → 03:19 (pile et
+    pilote). Aucun conteneur `grp-c` restant.
 
 ## Nommé, non fait
 

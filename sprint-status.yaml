@@ -226,12 +226,17 @@ reserved_ranges:
       Sert les demandes « → D (26/11, STORY-1123) » de B, « → D (29/11, FE-143) » et « → D (30/11, AP-50 → AP-53) » de A
       (quota : les associés du cabinet ; Money Vibes non prévenu, nommé). Détachée de la plage 1165 → 1170 (entrée propre).
   - range: "STORY-1167"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 3 — la validation du client devient une pièce de la GED : VALIDATION_CLIENT publié avec pieceGed { pieceId, version, sha256 } (prospera-fiscal-service, obligations ; EPIC-031, 3 points ; D-335-14)"
     source_doc: "prospera-stories/stories/STORY-1167.md"
     reserved_on: "2026-11-27"
     note: >-
-      EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1167-1 → 8) ; contrat annoncé (« ⚠ Contrats » du
+      🏁 DONE le 2026-12-01 — prospera-fiscal-service#100 (dev 9ab5245) ; annonce « ⚠ Contrats » avant le code (docs
+      #1107). fiscal.depot.piece-archivee v1 émet VALIDATION_CLIENT (pieceGed) au dépôt A_DEPOSER → DEPOSEE, dans la
+      transaction de la version scellée (un fait par obligation déposée validée par une pièce de la GED, avec un dépôt
+      engagé pour la version) ; schéma inchangé ; aucune route. Node 24 : unitaires 300/301 suites (4 629), e2e 18/18
+      (438), conformité 37/37 (245) ; mutations 21/21 ; pile grp-c saine, pilote : outbox SENT puis lu sur Kafka. Lot 8
+      de C, n° 3. Suivante : STORY-1168. AVANT : EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1167-1 → 8) ; contrat annoncé (« ⚠ Contrats » du
       journal de C) : fiscal.depot.piece-archivee v1 émet aussi VALIDATION_CLIENT (pieceGed), au dépôt (A_DEPOSER →
       DEPOSEE), dans la transaction de la version scellée ; schéma inchangé ; aucune route. Détachée de la plage
       1165 → 1170 (entrée propre).
