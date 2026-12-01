@@ -199,6 +199,18 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ D (2026-12-01, STORY-1104, D-1104-14 et 15) : `document-service` — ranger les documents du dossier de financement**
+  — **ouverte**, non bloquante (1104 range provisoirement dans bilan). Reprend la « → C (21/11) » de A, adressée à D qui
+  tient le dépôt au lot 8. (1) Un **rangement interne** (service à service) rattaché au dossier client, **hors du module
+  `ged`** : PDF, JPEG, PNG, DOCX, XLSX, 20 Mio, reçu en flux, rien à moitié rangé si l'envoi est coupé ; rend une référence
+  stable, les octets à l'identique et l'empreinte. (2) Un **aperçu** : DOCX et XLSX convertis en PDF (le fichier d'origine
+  reste celui du téléchargement). (3) Une **URL signée de courte durée** pour l'aperçu. (4) Plus tard (STORY-1109) : le rendu
+  DOCX et PDF d'un contenu structuré. Forme côté bilan : port `EntrepotDeFichiers` (`ranger`, `lire`, `retirer`), la
+  reprise des octets déjà rangés dans bilan se fera avec l'adaptateur. Id de story à prendre par D dans sa plage.
+- **→ B (2026-12-01, STORY-1104) : catalogue — recopier le manifeste `financement` 0.3.0** — **ouverte**, non bloquante :
+  quatre lectures de plus dans `routesLectureSeule` (aucun droit, aucun fait) ; source `prospera-stories`
+  `manifestes/financement.manifest.ts` (sha256 LF `b8246f2f…`).
+
 - **→ D (2026-12-01, STORY-1168) : `dossier-service` (prêté à D) — le miroir des paquets** — **acceptée, placée après
   1171** (D la fait juste après sa STORY-1171, avant 1172, groupée avec la demande de B pour 1142 ; D prévient C à la
   fusion), non bloquante : ajouter `zone-franche-togo@1.1` à `src/modules/pays/paquets-packages.miroir.ts`, patron de l'entrée
@@ -453,6 +465,13 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **ANNONCÉ (2026-12-01, STORY-1104), avant le code** — branche `MNV-1104` de `prospera-bilan-service` (départ
+  `origin/dev` `a64223b`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration**, aucune dépendance, aucun
+  module Nest neuf (le module `financement` déclare ses deux collections). Communs touchés :
+  **`src/modules/instance-c13/plan-d-effacement.ts`** (deux étapes `tenantId` : `documents_financement`,
+  `fichiers_financement`) et **`plan-d-export.ts`** (les deux, écartées avec la raison du module : export par sa route) ;
+  **`src/vendor/manifestes/financement.manifest.ts`** et **`ORIGINE.json`** (copie à l'octet de 0.3.0). B prévenu.
+
 - **FUSIONNÉ (2026-12-01, prospera-bilan-service#197, `dev` `cdb0f08`, `a64223b`, sur `origin/dev` `e9d89db`, qui n'a
   pas bougé pendant les preuves ; head `201c84b`)**, conforme à l'annonce, **plus un commun** :
   `gardes-nomenclature.spec.ts` passe ses cas au processus fils par l'entrée standard (D-1168-7 : `E2BIG` sous Linux avec
@@ -472,6 +491,31 @@ seulement.
 > (§ « ⚠ Communs »).
 
 ## ⚠ Contrats
+
+- **2026-12-01 (STORY-1104), ANNONCÉ avant le code** — **le projet financé et le contrat des documents du dossier**
+  (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1104.md` (D-1104-1 → 11 de A,
+  D-1104-12 → 22 du 01/12). Manifeste M49 **0.3.0** (`manifestes/financement.manifest.ts`, sha256 LF `b8246f2f…`) :
+  quatre lectures de plus dans `routesLectureSeule`, **aucun droit neuf, aucun fait, aucune migration**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /projet` (consulter) ; `PUT /projet`, `POST /projet/proformas`, `PUT` et `DELETE /projet/proformas/{id}`, `POST
+    /projet/frais-annexes`, `PUT` et `DELETE /projet/frais-annexes/{id}`, `POST /emprunts/depuis-projet` (préparer,
+    brouillon seul) ; `POST /documents` (multipart `fichier`, `cible`, `cibleId` ; préparer), `GET /documents?cible=&cibleId=`,
+    `GET /documents/{documentId}/apercu`, `GET /documents/{documentId}/fichier` (consulter).
+  - **Champs ajoutés** (ajout seul) : sur le dossier et dans le contenu de chaque version, `projet` (pro forma avec HT, TVA,
+    statut `VALIDE`/`EXPIRE` calculé, `documentId` ; frais annexes ; `dateAcquisition`, `dateAcquisitionParDefaut` ; apport ;
+    `besoinTresorerie` ; `cout`, `montantCalcule`) et `montantSource` (`CALCULE`/`SAISI`) ; sur l'emprunt, `lieAuProjet`.
+    `montant` devient **facultatif** au `POST` du dossier (absent ⇒ calculé, D-1104-12).
+  - **Comportement qui change** : `BROUILLON → PRET` refusé `409 PROJET_INCOMPLET` (`details.manques`) quand le projet
+    manque (D-1104-6, D-1104-13) — un dossier d'investissement sans pro forma valide avec sa pièce ne passe plus `PRET`.
+  - **Refus neufs** : `PROJET_INCOMPLET`, `PROFORMA_INTROUVABLE`, `FRAIS_ANNEXE_INTROUVABLE`, `PROFORMAS_TROP_NOMBREUX`,
+    `PROFORMA_MONTANTS_INCOHERENTS`, `PROFORMA_SANS_OBJET`, `APPORT_SUPERIEUR_AU_COUT`, `MONTANT_DEMANDE_NUL`,
+    `FORMAT_NON_ACCEPTE` (415), `FICHIER_TROP_VOLUMINEUX` (413), `FICHIER_ILLISIBLE`, `FICHIER_ABSENT`, `CIBLE_INTROUVABLE`,
+    `DOCUMENT_INTROUVABLE`, `APERCU_INDISPONIBLE`.
+  - **Rangement provisoire dans bilan** (D-1104-14) : `document-service` (à D) ne range pas encore ce contrat ; les octets
+    vont dans `fichiers_financement` derrière un port, jusqu'à la demande **→ D** ci-dessous. Aperçu : PDF et images
+    servis ; DOCX/XLSX `422 APERCU_INDISPONIBLE` jusqu'à la conversion de D (D-1104-15).
+  - **→ B** : recopier `financement` 0.3.0 au catalogue. **→ A** (information) : FE-152 peut coder sur ce contrat ; seule
+    la cible `PROFORMA` est servie (D-1104-16).
 
 - **2026-12-01 (STORY-1168), PUBLIÉ** (bilan #197, `dev` `cdb0f08`, `a64223b`) — conforme à l'annonce : sha256
   `83413c4a77bfd3928ffb5956c0882772ca279496889ef8401a37f932820d4e50` confirmé ; dix-sept paquets au catalogue ; aucune

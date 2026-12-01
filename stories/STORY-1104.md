@@ -1,10 +1,11 @@
 # STORY-1104 : Le projet financé — pro forma, frais annexes, apport, montant demandé calculé, et le contrat des documents du dossier
 
-Status: ready-for-dev — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
-(PR #741). Non slottée : à placer au prochain plan.
+Status: in-progress — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
+(PR #741). **Placée au lot 8, groupe C, n° 5** (`PLAN-LOT-8-2026-11-27.md` §3.1) ; mise à jour le 2026-12-01 avant le code
+(D-1104-12 → 22, plus bas).
 
-**Service :** `prospera-bilan-service`, module `financement` (`document-service` pour le stockage des fichiers, demande à C)
-· **Points :** 5
+**Service :** `prospera-bilan-service`, module `financement` (dossier `src/modules/financement`, à C au lot 8) ·
+`document-service` est **à D** au lot 8 : ce que 1104 lui demande s'écrit « → D » (D-1104-14) · **Points :** 5
 **Dépend de :** STORY-1083 et STORY-1084 (livrées).
 **Débloque :** STORY-1105, 1106, 1110, 1111 (le coût, l'apport et la date d'acquisition), STORY-1085 (la pièce « pro forma »,
 le contrat des documents), FE-152.
@@ -162,6 +163,82 @@ autres stories du parcours réutilisent : il n'existe qu'un seul chemin de dép�
   658 339 / 6 600 601), idempotent (deux appels, un seul emprunt) ; modifié à la main, il n'est plus touché par le projet.
 - **AC-7** : droits et portée comme 1083 (un collaborateur prépare et consulte) ; contrat publié, typé dans l'OpenAPI, annoncé
   dans « ⚠ Contrats » du journal du groupe qui tient le service, **avant** le code.
+
+## Mise à jour du 2026-12-01 (groupe C, lot 8) — ce que le code fait, décidé avant le code
+
+Lu avant d'écrire : la « → C (21/11) `document-service` pour le dossier de financement » et les cinq « Questions » du 21/11
+(journal de A) ; FE-140 (portée amendée), FE-152 ; la « → C (30/11, AP-50 → AP-53) » point 1 (exigences bancaires :
+STORY-1085 et 1105, rien pour 1104). Les choix par défaut des questions 1 et 4 sont repris (types, 20 Mo, taux indicatif
+12 %, repères d'apport) ; 2, 3 et 5 ne touchent pas 1104.
+
+**Constat** : `document-service` (à D au lot 8) ne range pas encore ce contrat. Sa GED du cabinet (`POST
+/ged/cabinet/pieces`, STORY-1087) exige le module `ged` ouvert et un fonds d'archives, n'accepte que PDF, JPEG, PNG et WEBP
+jusqu'à 8 Mio, et ne convertit rien ; `GET /dossiers/{dossierId}/pieces` (STORY-358) ne fait que lister. Le dossier de
+financement ne peut pas dépendre du module `ged` (C4 : `enrichiPar` vide). D'où D-1104-14 et 15.
+
+- **D-1104-12 — Le montant à la création.** `montant` devient **facultatif** au `POST` (ajout seul) : absent ⇒
+  `montantSource = CALCULE` et `montant` = `montantCalcule` ; présent ⇒ `SAISI` (comportement de 1083 inchangé). Un `PATCH`
+  qui porte `montant` ⇒ `SAISI`. `PUT /projet` accepte `montantSource: 'CALCULE'` pour revenir au calcul (l'écran « reprendre
+  le montant calculé »). Le projet d'un dossier neuf naît vide, apport 20 % (`POURCENTAGE`), date d'acquisition par défaut.
+  Un dossier écrit avant 1104 se lit `SAISI`, projet vide, **sans** date d'acquisition (`null`).
+- **D-1104-13 — Un seul refus au passage `PRET`** : `409 PROJET_INCOMPLET`, `details.manques` (dans cet ordre) parmi
+  `PROFORMA_ABSENT`, `PROFORMA_EXPIRE`, `PROFORMA_SANS_PIECE`, `DATE_ACQUISITION_ABSENTE` (investissement, crédit-bail),
+  `BESOIN_TRESORERIE_ABSENT` (trésorerie), et `details.proformasExpires` / `details.proformasSansPiece` (les numéros).
+  « Refus `PROFORMA_EXPIRE` » de D-1104-3 se lit donc comme un manque de ce refus. Le contrôle vient après la table de FR-1
+  et `TRANSITION_INCOMPLETE` (ordre de D-1083-7). `GET /projet` publie les mêmes `manques` avant le geste. Un dossier
+  d'investissement écrit avant 1104 n'a pas de pro forma : il ne passe plus `PRET` sans en recevoir un (voulu, décision
+  du 20/11). Un dossier de trésorerie qui porte un pro forma (type changé après coup) : manque `PROFORMA_SANS_OBJET`.
+- **D-1104-14 — Le rangement des fichiers.** Le contrat D-1104-9 est servi **par bilan** (routes, objets, refus, historique),
+  derrière un port `EntrepotDeFichiers` (`ranger`, `lire`, `retirer`). L'adaptateur de 1104 range les octets **dans la
+  base de bilan** (collection `fichiers_financement`, morceaux de 1 Mio, `tenantId`, `dossierId`), provisoirement ; la
+  référence du document garde `stockage { fournisseur: 'bilan', ref }`. **→ D** (« Demandes aux autres groupes » du
+  journal de C) : un rangement interne de `document-service` rattaché au dossier client **hors du module `ged`** (types et
+  taille de D-1104-9, flux, aucun fichier à moitié rangé), la conversion DOCX/XLSX → PDF pour l'aperçu, une URL signée de
+  courte durée. Quand D l'a servi, un adaptateur `document-service` remplace celui-ci sans toucher au contrat ; la reprise
+  des octets déjà rangés est une étape nommée de ce changement. AC-4 « rangé par `document-service` » reste **ouvert** sur
+  cette demande ; tout le reste d'AC-4 est prouvé par 1104.
+- **D-1104-15 — L'aperçu servi par 1104.** PDF ⇒ `{ mode: 'PDF', url, pages: null }` ; JPEG, PNG ⇒ `{ mode: 'IMAGE', url,
+  pages: null }` ; `url` = le chemin de `…/documents/{documentId}/fichier` (même garde ; le BFF le relaie avec la session :
+  aucune URL non authentifiée dans bilan). DOCX et XLSX ⇒ `422 APERCU_INDISPONIBLE` (`details.raison: CONVERSION_NON_SERVIE`)
+  jusqu'à la conversion de D ; l'écran propose le téléchargement (déjà prévu par D-1104-9). AC-5 « DOCX et XLSX par
+  conversion » reste **ouvert** sur la demande à D.
+- **D-1104-16 — Les cibles servies.** Les sept valeurs de `cible` sont au contrat ; 1104 n'en résout qu'une : `PROFORMA`
+  (`cibleId` = l'`id` d'un pro forma du projet courant). Les six autres rendent `404 CIBLE_INTROUVABLE` jusqu'à la story
+  qui crée leur objet (1106 garanties, 1085 exigences, 1107 et 1108 suivi, 1109 et 1086 documents générés). Un dépôt sur un
+  pro forma pose `proformas[].documentId` (le document courant) ; retirer un pro forma garde ses documents (historique).
+  Le pro forma naît donc sans pièce (`documentId: null`) : « pièce obligatoire » de D-1104-2 se contrôle au passage `PRET`
+  (`PROFORMA_SANS_PIECE`).
+- **D-1104-17 — Les contrôles du fichier, sur les octets.** Formats acceptés : PDF, JPEG, PNG, DOCX, XLSX (Question 1,
+  défaut). L'extension du nom hors de ces formats ⇒ `415 FORMAT_NON_ACCEPTE` (`details.acceptes`) ; plus de 20 Mio
+  (20 971 520 octets) ⇒ `413 FICHIER_TROP_VOLUMINEUX` (`details.maxOctets`) ; vide, octets qui ne disent pas le format de
+  l'extension, ou fichier tronqué (PDF sans `%%EOF`, ZIP Office sans répertoire central ou sans `word/` / `xl/`, PNG sans
+  `IEND`, JPEG sans fin d'image) ⇒ `422 FICHIER_ILLISIBLE`. Le `mime` publié est celui que disent les octets, jamais celui
+  déclaré. Un champ `fichier` absent ⇒ `400 FICHIER_ABSENT`. Le fichier est lu en entier avant tout rangement : un envoi
+  coupé n'atteint jamais le service (rien n'est rangé) ; une panne entre les octets et la référence retire les octets.
+- **D-1104-18 — L'apport.** `pourcentage` de 0 à 99,9 (une décimale), `montant` entier ≥ 0. **Toute écriture** qui laisse
+  `apport.montant ≥ cout` quand `apport.montant > 0` est refusée `422 APPORT_SUPERIEUR_AU_COUT` (retirer un pro forma
+  compris) ; un coût nul avec un apport nul est accepté (`montantCalcule` 0). Repère : `APPORT_SOUS_REPERE` sous 20 %
+  (société établie, défaut tant que le profil de STORY-1105 n'existe pas), avertissement seul.
+- **D-1104-19 — Le prêt demandé.** `POST /emprunts/depuis-projet` prend **le premier emprunt `DEMANDE`** du dossier (lié ou
+  non), le réécrit depuis le projet et le relie (`lieAuProjet: true`) ; sans emprunt `DEMANDE`, il le crée (21ᵉ :
+  `EMPRUNTS_TROP_NOMBREUX`). Libellé : « Prêt demandé — {objet} » (200 caractères au plus). Montant demandé nul ⇒
+  `422 MONTANT_DEMANDE_NUL` ; sans date d'acquisition ⇒ `409 PROJET_INCOMPLET` (`DATE_ACQUISITION_ABSENTE`). Tant qu'il est
+  lié, toute écriture du projet et tout `PATCH` du dossier (montant, durée, différé) le réécrivent dans la même écriture ;
+  `PUT …/emprunts/{id}` le délie. Un emprunt de 1084 n'a pas le champ : il se lit `false`.
+- **D-1104-20 — Le projet est dans la version.** `projet` et `montantSource` entrent dans `ContenuFinancement` : archivés
+  avec la version (D-1083-10), publiés dans `GET …/versions/{n}` et sur le dossier. Les documents ne sont pas versionnés
+  avec lui : ils appartiennent au dossier de financement, leur historique est leur statut (`COURANT`, `REMPLACE`).
+- **D-1104-21 — Le manifeste M49 passe en 0.3.0** : quatre lectures de plus dans `routesLectureSeule` (`GET …/projet`,
+  `GET …/documents`, `GET …/documents/{documentId}/apercu`, `GET …/documents/{documentId}/fichier`) ; aucun droit, aucun fait.
+  Source dans `prospera-stories/manifestes/`, copie à l'octet dans bilan (fichier commun, D-L8-1), recopie au catalogue
+  **→ B**.
+- **D-1104-22 — La date du jour** est celle de l'horloge du service, en UTC (Lomé est en UTC) ; le statut d'un pro forma se
+  calcule à chaque lecture et à chaque contrôle, jamais rangé (D-1104-3).
+
+Fichiers communs (D-L8-1) touchés : `src/modules/instance-c13/plan-d-effacement.ts` et `plan-d-export.ts` (les deux
+collections neuves : effacées par l'organisation, exportées par la route du module), `src/vendor/manifestes/
+financement.manifest.ts` et `ORIGINE.json`. Aucune migration (champs ajoutés, lus avec leur défaut), aucune dépendance (le
+`multer` d'Express est déjà là), aucun module Nest neuf.
 
 ## Hors périmètre
 
