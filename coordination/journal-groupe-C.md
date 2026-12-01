@@ -539,6 +539,11 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **2026-12-01 (STORY-1104 bis), ANNONCÉ avant la fusion** — bilan : une **migration au démarrage** dans
+  `modules/financement` (`RepriseDesFichiersFinancement`, D-1104-28 : reprise des octets de `fichiers_financement` vers
+  `document-service`, rejouable ; écrit `documents_financement.stockage`, retire les morceaux repris) — **B consulté le
+  01/12 : aucune autre migration en vol** ; l'OpenAPI (paramètre `forme`, deux réponses `503`) ; les quatre e2e du
+  financement dont l'entrepôt en mémoire publie son `fournisseur`. PR rebasée sur `origin/dev` juste avant la fusion.
 - **FUSIONNÉ (2026-12-01, prospera-bilan-service#202, `dev` `afcc941`, sur `origin/dev` `88bad83`, qui n'a pas bougé
   pendant les preuves ; head `8a08ed8`, arbre identique)**, conforme aux annonces (communs : `bilan.module.ts`, gardes de
   compte 36/31 et 31/19, `openapi-schemas-uniques.invariant.spec.ts`, copie du manifeste 0.7.0 et `ORIGINE.json`). Aucune
@@ -627,6 +632,18 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1104 bis), ANNONCÉ avant le code** — **le rangement des documents du dossier de financement passe
+  à `document-service`** (`prospera-bilan-service`, dossier de C `modules/financement` ; suite de 1104, D-L8C-2, sur la
+  STORY-1213 de D). Fiche : `stories/STORY-1104.md`, « Suite 1104 bis », D-1104-23 → 29. **Manifeste inchangé (0.7.0)**,
+  aucune route, aucun droit, aucun fait.
+  - **Ajouts** : paramètre facultatif `?forme=apercu` sur `GET …/documents/{documentId}/fichier` (le PDF converti,
+    relayé) ; l'aperçu d'un DOCX ou d'un XLSX déposé rend `200 { mode: 'PDF', url: '…/fichier?forme=apercu', pages: null }`
+    au lieu de `422` quand il est rangé chez D ; refus neufs `503 CONVERSION_OCCUPEE` (`details.reessayerDansSecondes`,
+    `Retry-After`) et `503 STOCKAGE_INDISPONIBLE` ; raison neuve `CONVERSION_ECHOUEE` de `422 APERCU_INDISPONIBLE`.
+  - **Configuration** : `DOCUMENT_SERVICE_URL` + `DOCUMENT_SERVICE_JETON` (32 caractères au moins), sinon l'entrepôt
+    provisoire ; une adresse sans jeton valable refuse le démarrage.
+  - **À A** (FE-140, FE-152) : l'aperçu des DOCX et XLSX déposés est servi ; `503 CONVERSION_OCCUPEE` se réessaie après
+    `reessayerDansSecondes`. **À D** : branchement sur `95a9466`, clé de reprise `bilan-fichier:<fichierId>`.
 - **2026-12-01 (STORY-1111), PUBLIÉ** (bilan #202, `dev` `afcc941`) — conforme à l'annonce ; manifeste 0.7.0 sha256
   `ac02bb8ecd81616e11e7ea4070288205f5b60e8e3bc5f2849bcbe7603a6173f2`. Précision : la simulation du différé est marquée
   `SansEcritureFinancement` (la garde la traite en lecture). **B** prévenu avec le SHA (recopie au catalogue). Annonce :
