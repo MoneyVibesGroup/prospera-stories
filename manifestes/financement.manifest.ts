@@ -38,13 +38,20 @@
 //   comptes 52 quand la comptabilité la montre, sinon « nouveau client »), le profil `ETABLIE` ou `JEUNE` (déduit,
 //   surchargeable avec un motif, figé au passage `PRET` ; `…/profil`). `banques[]` remplace `banque` (lu encore,
 //   déprécié, pendant cette version). Aucun droit neuf, aucun fait.
+// - Les garanties, leur décote et la couverture retenue (STORY-1106, amendement 0.5.0) : 20 garanties au plus, saisies
+//   par le cabinet dans un brouillon (`…/garanties`, droit `preparer` pour écrire) ; la décote proposée selon le type
+//   (table de repli tant que le référentiel `exigences-bancaires-uemoa` ne la porte pas), surchargeable ; la couverture
+//   déclarée et la couverture retenue en pourcentage du montant demandé ; les types (`…/garanties/types`) et la
+//   suggestion du matériel financé comme gage (`…/garanties/suggestions`), jamais ajoutée sans geste du cabinet. Le
+//   champ texte `garanties` de 1083 se lit encore (`garantiesTexteHerite`) et ne s'écrit plus. Aucun droit neuf, aucun
+//   fait.
 // - Montants entiers en FCFA (NFR-3) ; aucune transmission à la banque (D-SC-2) : le cabinet remet le document figé.
 // - Le catalogue ne connaît pas encore ce module (copie des manifestes en retard, STORY-977) : tant qu'il ne publie
 //   aucun état pour `financement`, la garde refuse tout (fermé, voulu).
 
 export const MANIFESTE_FINANCEMENT = {
   code: 'financement',
-  version: '0.4.0',
+  version: '0.5.0',
 
   // C1 : bilan est une dépendance DURE. Le dossier de financement lit les états validés (historique), le prévisionnel
   // (scénario retenu, STORY-1084) et l'analyse (indicateurs) du module Bilan, dans le même service.
@@ -105,6 +112,9 @@ export const MANIFESTE_FINANCEMENT = {
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/documents/{documentId}/fichier', // STORY-1104
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/banques', // STORY-1105
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/profil', // STORY-1105
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/garanties', // STORY-1106
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/garanties/types', // STORY-1106
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/garanties/suggestions', // STORY-1106
   ],
 
   // C13, point 7 (chemins vus par le service). À créer : l'effacement de l'organisation passe aujourd'hui par celui de
