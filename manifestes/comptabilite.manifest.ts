@@ -134,6 +134,12 @@
 //   (facultatifs), contrôlés à la clôture du mois. Le solde d'un compte de trésorerie à une date. Saisir, signer,
 //   ranger : `comptabilite:ecriture:saisir` ; décider : `comptabilite:ecriture:valider` ; plafonds :
 //   `comptabilite:periode:cloturer`. Collections `arretes_de_caisse`, `parametres_de_caisse` (ajout seul).
+// - Les portefeuilles de monnaie électronique (STORY-1155, EPIC-273) : un portefeuille déclaré (Mixx by Yas, Moov Money
+//   ou un autre opérateur nommé ; numéro marchand ; titulaire : l'entreprise) ouvre un compte du dossier sous 552
+//   (`5520<rang>`) et un journal du dossier de type `MONNAIE_ELECTRONIQUE` (`MM<rang>`) ; le numéro ne se modifie pas :
+//   le portefeuille se ferme à solde nul et un autre s'ouvre, à la piste. `plans-de-journaux@1` SN version 2 (journal
+//   `MM`) ; l'encaissement par mobile money va au portefeuille. Ouvrir : `comptabilite:ecriture:saisir` ; fermer :
+//   `comptabilite:periode:cloturer`. Collection `portefeuilles`.
 
 export const MANIFESTE_COMPTABILITE = {
   code: 'comptabilite',
@@ -162,7 +168,10 @@ export const MANIFESTE_COMPTABILITE = {
   // 0.12.0 (2026-12-01, STORY-1154) : l'arrêté de caisse (comptage, billetage, deux signatures, procès-verbal figé et
   // rangé à la GED, écriture d'écart et décision), le solde d'un compte de trésorerie à une date, les plafonds de caisse
   // du dossier ; trois contrôles de clôture neufs (controles-de-cloture 1.1.0). Aucun droit neuf, aucun fait.
-  version: '0.12.0',
+  // 0.13.0 (2026-12-01, STORY-1155) : les portefeuilles de monnaie électronique (ouvrir, fermer, lire), la nature de
+  // journal MONNAIE_ELECTRONIQUE (plans-de-journaux SN version 2), imputation-des-flux SN version 4. Aucun droit neuf,
+  // aucun fait.
+  version: '0.13.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -291,6 +300,7 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/arretes', // STORY-1154 : les arrêtés de caisse
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/arretes/{arreteId}', // STORY-1154 : un arrêté
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/arretes/{arreteId}/proces-verbal', // STORY-1154 : le PDF figé
+    'GET /api/v1/dossiers/{dossierId}/portefeuilles', // STORY-1155 : les portefeuilles de monnaie électronique
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
