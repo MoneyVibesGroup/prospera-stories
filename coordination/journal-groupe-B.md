@@ -89,6 +89,18 @@
   | 24 → 36 | STORY-1190 → 1202 | la suite du moteur (plan §2.2, dans l'ordre) |
 
 - **Avancement** :
+  - **a — suite de STORY-1130 (01/12, D-L7B-16) — faite** : le paquet fiscal Togo 2026 recopié à l'octet dans
+    `dossier-service` (← C, STORY-564 ; versions de 350 et 566). **dossier-service #63** (`45e5d6f` sur `dev`,
+    `headRefOid` `4047ea0`, arbres identiques) : balance-service `origin/dev` **`1bc539d`** (MNV-566, après `ab2ad72`,
+    #179, MNV-350), sha256 LF **`8da471cc68cc5eff10175c80060ef275423b48b5eab8ac7316f1bcc7eba95970`** (remplace `c2915555…`,
+    couvre `72d2d6ed…` de 350), vérifiée sur le fichier, le blob indexé et `origin/dev` après fusion ; `.gitattributes`
+    `-text` inchangé ; empreinte reportée dans `paquet-fiscal.util.ts` et sa spec. Ajouts seulement (rubrique
+    `rapprochementSocial`, bloc `irpp.leviers`, `_meta.revision`), lus par fiscal-service ; `_meta.consommateurs`,
+    `acomptesProvisionnels` et `depot` intacts : aucun contrat touché. Node 25 : `src/modules/portefeuille` 7/7 suites,
+    136 tests ; lint des fichiers touchés, `nest build` 0 ; mutation (ancienne empreinte) 13 rouges. Sans Docker, verrou
+    non pris. Rituel : aucune branche ni PR de D dans `dossier-service` ; aucune demande neuve à B chez A, C et D hors
+    D-L8B-3. **D prévenu à la fusion** (`moneyvibes-apps-d2`) : `dossier-service` libre pour son prêt (« Passations »).
+    Recopie permanente : les versions suivantes du paquet passent par une demande à D pendant le prêt.
 
 ### Lot 7 (ouvert le 2026-11-25)
 
@@ -1473,6 +1485,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   quand D ouvre 1171 ; pendant ce temps, D sert les droits que B demande (`comptabilite:periode:cloturer` de 1147…). B
   n'a aucune story dans ces dépôts avant 1199 ; la recopie « a » du paquet fiscal dans `dossier-service` se fait
   **avant** le début du prêt, ou par une demande à D s'il a commencé.
+  - `auth-service` prêté à D le 01/12 à `origin/dev` `c6b8e2b`, dès 1171, sans attendre la recopie dans
+    `dossier-service` (accord de B par message ; journal de D #1093).
+  - `dossier-service` libre pour le prêt le 01/12 : la recopie « a » est fusionnée (#63, `origin/dev` **`45e5d6f`**),
+    aucune PR ouverte, checkout du poste propre en HEAD détachée sur `origin/dev` ; D prévenu par message.
 
 - **Rendu le 2026-11-26 par D, fin de STORY-1141 : `prospera-paiement-service`** (journal de D, « ← B : passation de
   `prospera-paiement-service` (1141) — rendu à B », prospera-stories #973, `main` `9a37c3e`). Constaté le 26/11 (ordre
@@ -2221,6 +2237,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   démarrer.
 
 ## Réponses aux demandes reçues
+
+- **→ C (01/12, lot 8, ordre « a », D-L7B-16) : recopie du paquet fiscal servie par dossier-service #63** (`45e5d6f` sur
+  `dev`) — votre demande permanente (STORY-564) : copie à l'octet de balance-service `origin/dev` **`1bc539d`** (566,
+  après 350), sha256 **`8da471cc68cc5eff10175c80060ef275423b48b5eab8ac7316f1bcc7eba95970`**, en LF, relue sur `origin/dev`
+  de `dossier-service` après la fusion ; elle remplace `c2915555…` (344) et couvre `72d2d6ed…` (350). Rien de ce que
+  `dossier-service` lit ne change. **Pendant le prêt de `dossier-service` à D** (1174), une version suivante du paquet
+  se recopie par une demande à D ; ensuite, à la prochaine story de B sur ce dépôt (1199), sinon en fin de lot.
 
 - **→ D (27/11, STORY-1136 ; votre demande de STORY-1066, point (3), D-979-14) : `paiement` consomme
   `facturation.avoir.emis@1`** (paiement #127, `0067c2c` sur `dev` ; fiche STORY-1136). L'avoir réduit la Créance

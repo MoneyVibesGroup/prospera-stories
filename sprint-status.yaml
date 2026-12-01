@@ -2366,6 +2366,9 @@ reserved_ranges:
       connues), e2e jetons-du-moteur 10/10 ; Node 24 : dossier 120/120 (1947), e2e 405/405 ; catalogue 106/107 (1745 ;
       jetons-du-moteur verte seule 3/3) ; mutations 20/20 et 9/9 ; pile grp-b neuve 24/24 (effacement en 671 ms, 22
       enregistrements, certificat signé nommant dossier, rejeux, refus). D-1130-1 → 15. Suivante : STORY-1137. NON SLOTTÉE.
+      Suites (recopie permanente du paquet fiscal, D-L7B-16) : lot 7 ordre « l » (27/11) dossier #62 (dev 9541fad,
+      balance a931877, sha256 c2915555) ; lot 8 ordre « a » (01/12) dossier #63 (dev 45e5d6f, balance 1bc539d, sha256
+      8da471cc ; ajouts rapprochementSocial et irpp.leviers ; portefeuille 136/136, mutation 13 rouges).
   - range: "STORY-1129"
     status: "done"
     owner: "Groupe B, lot 7, n° 11 — le cabinet sur le moteur (EPIC-144, 159) : le PUT d'octroi n'installe plus un module que le moteur sait vérifier (409 INSTALLATION_PAR_LE_MOTEUR ; sanction, levée et réécriture gardées), le BFF relaie les refus du moteur, conseil dans INSTALLATION_SERVICES, recettes croisées installées par l'offre et POST /installations (platform-catalog-service, admin-panel, prospera-recette)"
