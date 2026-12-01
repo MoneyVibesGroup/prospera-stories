@@ -1,6 +1,7 @@
 # STORY-1106 : Les garanties saisies par le cabinet, leur décote et la couverture retenue
 
-Status: ready-for-dev — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
+Status: in-progress — **groupe C, lot 8, n° 7 (2026-12-01)** : contrat annoncé avant le code (« ⚠ Contrats » du journal de
+C), décisions D-1106-10 → 22 ci-dessous. AVANT : ready-for-dev — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
 (PR #741). Non slottée : à placer au prochain plan.
 
 **Service :** `prospera-bilan-service`, module `financement` · **Points :** 5
@@ -113,6 +114,70 @@ gage (le matériel financé) n'est **jamais ajoutée d'office**.
 - **AC-5** : l'écriture est refusée hors `BROUILLON` ; 21 garanties refusées ; chaque refus nommé de D-1106-7 est éprouvé.
 - **AC-6** : le texte hérité d'un dossier existant se lit, et ne s'écrit plus ; droits et portée comme 1083 ; contrat publié, typé
   dans l'OpenAPI, annoncé dans « ⚠ Contrats » avant le code.
+
+## Mise à jour du 2026-12-01 (groupe C, lot 8) — ce que le code fait, décidé avant le code
+
+État hérité : 1104 et 1105 livrées (bilan `dev` `5969124`, manifeste 0.4.0). Le manifeste passe donc en **0.5.0** (et non
+0.3.0 comme l'écrivait D-1106-9), avec **trois** lectures neuves.
+
+- **D-1106-10 — Le rangement.** Sur le dossier, `garantiesSaisies[]` (20 au plus) et un compteur `revisionGaranties` (une
+  saisie ne s'applique que sur le compteur lu : deux saisies simultanées, la seconde est refusée `409 CONFLIT_CONCURRENT`).
+  Les garanties font partie du **contenu de la version** : archivées avec elle, gardées par la correction n+1, figées avec
+  le dossier hors `BROUILLON`. Une garantie rangée : `id`, `type`, `garant`, `description`, `valeurDeclaree` (`null` pour un
+  fonds de garantie), `pourcentageCouverture` (fonds seul), `patrimoineDeclare` (caution seule), `decotePct`,
+  `decoteSurchargee`, `proformaId` (une suggestion retenue, sinon `null`). La valeur retenue, la valeur du fonds de garantie
+  et les couvertures se **calculent à la lecture** (le montant demandé change : elles suivent). **Aucune migration** : le
+  texte `garanties` de 1083 reste où il est.
+- **D-1106-11 — La décote.** `decotePct` envoyé ⇒ surchargée (`decoteSurchargee = true`) ; absent ou `null` ⇒ la décote par
+  défaut (D-1106-3), recalculée à chaque écriture : un `PUT` sans `decotePct` est le **retour au défaut**. 0 à 100, une
+  décimale au plus, sinon `422 DECOTE_INVALIDE`. Source des défauts : la **table de repli** du code (`source: REPLI`) ; le
+  référentiel AP-50 la remplacera.
+- **D-1106-12 — La valeur selon le type.** `FONDS_GARANTIE` : `pourcentageCouverture` exigé, `valeurDeclaree` calculée
+  (envoyée : `422 VALEUR_HORS_TYPE`, **code neuf**). `ASSURANCE_DELEGATION` : `valeurDeclaree` absente ou 0 (sinon
+  `422 VALEUR_HORS_TYPE`), décote 0. Les autres : `valeurDeclaree` exigée (`422 VALEUR_OU_POURCENTAGE_REQUIS`). Un
+  pourcentage hors fonds : `422 POURCENTAGE_HORS_TYPE` ; un patrimoine hors caution : `422 PATRIMOINE_HORS_TYPE` ; un type
+  inconnu : `422 GARANTIE_TYPE_INCONNU` (`details.types`). Ordre des contrôles : type, champs hors type (pourcentage,
+  patrimoine, valeur), champ exigé, décote. Bornes de forme (400) : `garant` 2 à 200, `description` 3 à 500, valeur et
+  patrimoine entiers de 0 à 10¹², pourcentage de 0 à 100 à une décimale.
+- **D-1106-13 — L'arithmétique.** Entiers (BigInt), pourcentages en dixièmes de point, demi vers le haut. Décote d'une
+  caution : (`valeurDeclaree` − `patrimoineDeclare`) × 100 ÷ `valeurDeclaree`, bornée à [0, 100] ; sans patrimoine ou à
+  valeur nulle : 30 %. Montant demandé nul : couvertures `null`, aucun avertissement de couverture, fonds de garantie à 0.
+  Chaque garantie publie aussi sa part de couverture retenue (`couvertureRetenuePct`).
+- **D-1106-14 — Le repère de couverture.** Profil de `GET …/profil` (figé à `PRET`) : `ETABLIE`, couverture retenue
+  **strictement** au-dessus de 100 % ; `JEUNE`, **150 % ou davantage**. La comparaison se fait sur les sommes exactes
+  (Σ retenue × 100 face à repère × montant), jamais sur le pourcentage arrondi. Avertissements :
+  `COUVERTURE_SOUS_REPERE` (`couvertureRetenuePct`, `repereMinPct`, `strict`, `profil`) et `GARANTIE_SANS_PIECE`
+  (`garanties` : les identifiants ; un type sans pièce attendue, `AUTRE`, n'y entre pas).
+- **D-1106-15 — La pièce d'une garantie.** Son `document` : le document **courant** de la cible `GARANTIE` (id de la
+  garantie) s'il y en a un, sinon la pièce du pro forma d'une suggestion retenue, sinon `null` — résolu à la lecture : un
+  dépôt n'écrit rien dans le dossier et ne heurte jamais une saisie. `POST …/documents` accepte désormais la cible
+  `GARANTIE` quand la garantie existe dans ce dossier (sinon `404 CIBLE_INTROUVABLE`), dans un brouillon. Une garantie
+  retirée laisse ses documents dans l'historique (D-1104-9 : jamais effacés).
+- **D-1106-16 — La suggestion.** Pour `INVESTISSEMENT` et `CREDIT_BAIL`, dans un brouillon : une par pro forma,
+  `{ proformaId, type: GAGE_MATERIEL, garant: <raison sociale du dossier client, null si inconnue>, description: <matériel>,
+  valeurDeclaree: <TTC>, decotePct: 40, document, dejaRetenue }` (`dejaRetenue` : une garantie porte ce `proformaId`).
+  `TRESORERIE`, ou hors brouillon : liste vide. La lecture n'écrit **jamais** rien (AC-3) ; retenir = `POST …/garanties`
+  avec `proformaId` (inconnu : `404 PROFORMA_INTROUVABLE`).
+- **D-1106-17 — Le texte hérité.** La réponse du dossier garde `garanties` (déprécié, même valeur) et ajoute
+  `garantiesTexteHerite` ; `GET …/garanties` le rend aussi (`texteHerite`). Toute écriture qui porte `garanties`
+  (`POST`, `PATCH`, `POST …/versions`) : `400 CHAMP_REMPLACE` (`details.champ = garanties`, `details.parGaranties`).
+- **D-1106-18 — Les réponses.** `GET`, `POST` (201), `PUT` rendent la même lecture : `garanties[]` (rangée, plus
+  `valeurDeclaree` calculée, `valeurRetenue`, `couvertureRetenuePct`, `compteDansLaCouverture`, `pieceAttendue`,
+  `document`), `totaux` (`valeurDeclaree`, `valeurRetenue`), `montantDemande`, `couvertureDeclareePct`,
+  `couvertureRetenuePct`, `repere` (`profil`, `repereMinPct`, `strict`), `avertissements`, `max` (20), `texteHerite`.
+  `DELETE` : 204.
+- **D-1106-19 — La piste d'audit.** `FINANCEMENT_MODIFIE` avec `version`, `garantie` (l'id) et `geste` (`AJOUT`,
+  `REMPLACEMENT`, `RETRAIT`).
+- **D-1106-20 — `GET …/garanties/types`.** Les huit types : `type`, `libelle`, `saisie` (`VALEUR`, `POURCENTAGE`, `AUCUNE`),
+  `decotePctDefaut`, `regleDecote` (`FIXE`, ou `PATRIMOINE` pour la caution), `pieceAttendue` (D-1106-4, `null` pour
+  `AUTRE`), `compteDansLaCouverture`, `source` (`REPLI`).
+- **D-1106-21 — Le manifeste M49 0.5.0** : `GET …/garanties`, `…/garanties/types`, `…/garanties/suggestions` dans
+  `routesLectureSeule` ; aucun droit neuf, aucun fait. Effacement et export C13 : rien de neuf (les garanties vivent dans
+  `dossiers_financement`, leurs pièces dans `documents_financement`, déjà couverts).
+- **D-1106-22 — Les fichiers communs (D-L8-1).** Un contrôleur niché de plus (`FinancementGarantiesController`) ⇒ les deux
+  gardes de compte (`read-models/guards/dossier-scope.invariant.spec.ts`, `test/bilan-dossier-portee-collaborateur.e2e-spec.ts`) ;
+  la copie du manifeste et `ORIGINE.json`. Aucune migration, aucune dépendance, aucun module Nest neuf ; le module
+  `financement` lit la raison sociale dans le read-model `dossiers_dossier` (modèle déjà enregistré en lecture par 1105).
 
 ## Hors périmètre
 

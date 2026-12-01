@@ -501,6 +501,15 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **ANNONCÉ (2026-12-01, STORY-1106), avant le code** — branche `MNV-1106` de `prospera-bilan-service` (départ
+  `origin/dev` `5969124`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration** (le texte `garanties` reste
+  en place, lu ; les garanties structurées sont un champ neuf, absent ⇒ liste vide), aucune dépendance, aucun module Nest
+  neuf. Communs touchés : les **gardes de compte** des contrôleurs nichés (`read-models/guards/dossier-scope.invariant.spec.ts`
+  34 et nichés 29 ; `test/bilan-dossier-portee-collaborateur.e2e-spec.ts` 29, hors consolidation 17 :
+  `FinancementGarantiesController`) ; **`src/vendor/manifestes/financement.manifest.ts`** et **`ORIGINE.json`** (copie à
+  l'octet de 0.5.0). Le module `financement` lit la raison sociale dans le read-model `dossiers_dossier` (déjà enregistré
+  en lecture par 1105), sans toucher à `read-models/`. B prévenu.
+
 - **FUSIONNÉ (2026-12-01, prospera-bilan-service#199, `dev` `5969124`)**, conforme à l'annonce. Migration éprouvée
   sur un vrai Mongo (deux démarrages, même résultat). B prévenu avec le SHA ;
   **ANNONCÉ (2026-12-01, STORY-1105), avant le code** — branche `MNV-1105` de `prospera-bilan-service` (départ
@@ -547,6 +556,24 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1106), ANNONCÉ avant le code** — **les garanties saisies par le cabinet, leur décote et la
+  couverture retenue** (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1106.md`
+  (D-1106-1 → 9 de A, D-1106-10 → 22 du 01/12). Manifeste M49 **0.5.0** : trois lectures de plus dans
+  `routesLectureSeule`, **aucun droit neuf, aucun fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /garanties`, `GET /garanties/types`, `GET /garanties/suggestions` (consulter) ; `POST /garanties` (201),
+    `PUT /garanties/{garantieId}`, `DELETE /garanties/{garantieId}` (204) (préparer, brouillon seul, 20 au plus).
+  - **Champs** : dans le contenu de chaque version, `garantiesSaisies[]` ; sur le dossier, `garantiesTexteHerite`
+    (le texte de 1083, lu) ; `garanties` (texte) reste lu, **déprécié**, et toute écriture qui le porte est refusée
+    `400 CHAMP_REMPLACE` (`details.parGaranties`).
+  - **Refus** : `404 GARANTIE_INTROUVABLE`, `422 GARANTIES_TROP_NOMBREUSES`, `GARANTIE_TYPE_INCONNU`,
+    `VALEUR_OU_POURCENTAGE_REQUIS`, `POURCENTAGE_HORS_TYPE`, `PATRIMOINE_HORS_TYPE`, **`VALEUR_HORS_TYPE` (neuf,
+    D-1106-12)**, `DECOTE_INVALIDE` ; `404 PROFORMA_INTROUVABLE` (suggestion retenue) ; `409` comme 1083.
+    Avertissements non bloquants : `COUVERTURE_SOUS_REPERE`, `GARANTIE_SANS_PIECE`.
+  - **Documents** : la cible `GARANTIE` de `POST …/documents` (contrat D-1104-9) se résout désormais (la garantie doit
+    exister dans le dossier).
+  - **À B** : recopie de 0.5.0 au catalogue, à l'annonce de la fusion (SHA de bilan). **À A** (FE-154) : la forme de
+    D-1106-18.
 - **2026-12-01 (STORY-1105), PUBLIÉ** (bilan #199, `dev` `5969124`) — conforme à l'annonce ; manifeste 0.4.0 sha256
   `9a7a951963252453c60db0eeb3e90841cdeab1dc835fbeaa42534b3a1ed8c5af`. **B** et **D** prévenus avec le SHA. Annonce :
 - **2026-12-01 (STORY-1105), ANNONCÉ avant le code** — **plusieurs banques par demande, la relation du client avec
