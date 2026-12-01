@@ -310,6 +310,18 @@ reserved_ranges:
       refusé quand il est imposé, réinitialisation par un associé (POST /users/{id}/second-facteur/reinitialisation, motif,
       sessions fermées, e-mail), piste de l'organisation (GET /organizations/me/second-facteur/piste) ; aucun droit,
       aucun manifeste. Départ auth bcd9a68. Détachée de la plage 1171 → 1189 (entrée propre).
+  - range: "STORY-1174"
+    status: "in-progress"
+    owner: "Groupe D, lot 8 n° 3 — l'entreprise cliente a ses comptes : le cabinet invite le dirigeant et ses salariés (auth-service et dossier-service module acces, prêtés par B ; modèle de l'invitation dans notification-service ; EPIC-278, 8 points)"
+    source_doc: "prospera-stories/stories/STORY-1174.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1174-1 → 13, Q-D-41) ; contrat annoncé (« ⚠ Contrats »
+      du journal de D) : rôles métier CLIENT_DIRIGEANT et CLIENT_MEMBRE (aucun droit, attribués par l'invitation seule),
+      routes /organizations/me/acces-client (inviter, lister, renvoyer, retirer ; associé), jeton du client à audience
+      espace-client et claim dossiersClient, garde du client dans dossier-service (GET /dossiers et /dossiers/{id} bornés
+      au dossier de son entreprise), modèle invitation-espace-client (e-mail, SMS). Départ auth fc2d8df, dossier ba10363,
+      notification 2d5bd6a. Détachée de la plage 1171 → 1189 (entrée propre).
   - range: "EPIC-281"
     status: "RÉSERVÉ"
     owner: "Groupe D, lot 8 — CH-P3 l'automatisation de la saisie : règles d'affectation du cabinet, application aux écritures proposées, actions en masse dans le brouillard, écritures récurrentes, lecture des pièces par le modèle de langage"
