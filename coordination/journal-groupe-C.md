@@ -1428,6 +1428,27 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1167), ANNONCÉ avant le code** — **la validation du client devient une pièce de la GED**
+  (`prospera-fiscal-service`, dossier `obligations` ; Kafka produit). Fiche : `stories/STORY-1167.md` (D-1167-1 → 8).
+  **Aucun contrat existant ne change** : aucune route, aucun champ, aucun code de refus, aucun schéma (l'octet
+  `51838a86…3493` de `fiscal.depot.piece-archivee` v1 reste celui de la GED), aucune collection ni migration, aucun droit.
+  - **Une nature de plus émise : `VALIDATION_CLIENT`**, avec `pieceGed { pieceId: gedPieceId, version: gedVersion,
+    sha256: l'empreinte de la pièce sans préfixe }`, sans `piece`. **Au dépôt** (`A_DEPOSER → DEPOSEE`, `POST
+    /api/v1/obligations/{id}/transition`), dans la transaction de l'état et de la version scellée, pas à la consignation
+    (D-1167-1) : un fait par obligation déposée dont la pièce courante désigne une pièce de la GED (`^[0-9a-f]{24}$`) et
+    valide le déclaré déposé ; `numero` = la version scellée, `depotId` = son dépôt engagé, `date` = `recueLe` (le jour de
+    l'accord), `occurredAt` = l'instant du dépôt. Rien ne part sans pièce, sur une pièce périmée, une référence libre, une
+    mention, ou **sans dépôt engagé** pour la version (le schéma exige `depotId` : nommé au journal du service, D-1167-2).
+  - **Précision** : quand le fait part, la pièce lue entre dans la comparaison-échange du dépôt même si le dossier
+    n'exige pas l'accord (`TRANSITION_CONCURRENTE` si elle a bougé) ; les refus de 324 et 325 ne changent pas.
+  - **Classes partagées** : `RegistreObligations.transitionner` gagne `faits` (facultatif) ; `MongoRegistreObligations`
+    reçoit `OutboxService` en dernier paramètre facultatif ; `CycleObligationsService` reçoit `RegistreEngagementsDepot`
+    (port de D, lu) ; `ObligationsModule` fournit **en lecture** l'adaptateur de D `MongoRegistreEngagementsDepot` et le
+    modèle `DepotDeclarationEnBase` (**D annonce à C tout changement de leur constructeur**). `RegistreValidationsClient`
+    et `MongoRegistreValidationsClient`, instanciés par `DepotsModule` : **inchangés**. Aucun fichier de `depots`.
+  - **→ D** (`document-service`, groupe `ged.fiscal`) : **information, rien à étendre** — `rattacher` lit déjà
+    `VALIDATION_CLIENT` ; elle arrive au dépôt (une par `(obligation, numero)`, la clé de la GED).
+
 - **2026-12-01 (STORY-1166), PUBLIÉ** (notification #94, `dev` `ee1a931`) — conforme à l'annonce, une précision : la garde
   « aucun secret sur le bus » ne nomme plus `numero` seul (il trouvait `fondsNumero`), `numeroMobile` est nommé (D-1166-14).
   Annonce :

@@ -225,6 +225,16 @@ reserved_ranges:
       archives-* (in-app et email), destinataires ceux du fait encore membres actifs, sinon les associés (TENANT_ADMIN).
       Sert les demandes « → D (26/11, STORY-1123) » de B, « → D (29/11, FE-143) » et « → D (30/11, AP-50 → AP-53) » de A
       (quota : les associés du cabinet ; Money Vibes non prévenu, nommé). Détachée de la plage 1165 → 1170 (entrée propre).
+  - range: "STORY-1167"
+    status: "in-progress"
+    owner: "Groupe C, lot 8 n° 3 — la validation du client devient une pièce de la GED : VALIDATION_CLIENT publié avec pieceGed { pieceId, version, sha256 } (prospera-fiscal-service, obligations ; EPIC-031, 3 points ; D-335-14)"
+    source_doc: "prospera-stories/stories/STORY-1167.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1167-1 → 8) ; contrat annoncé (« ⚠ Contrats » du
+      journal de C) : fiscal.depot.piece-archivee v1 émet aussi VALIDATION_CLIENT (pieceGed), au dépôt (A_DEPOSER →
+      DEPOSEE), dans la transaction de la version scellée ; schéma inchangé ; aucune route. Détachée de la plage
+      1165 → 1170 (entrée propre).
   - range: "STORY-1171 → STORY-1189"
     status: "RÉSERVÉ"
     owner: "Groupe D, lot 8 — 1171, 1172 double authentification ; 1173 import d'écritures ; 1174 → 1180 espace de la PME cliente (comptes clients, téléversement, demandes de pièces, relances, commentaires, API mobile, recette) ; 1181 → 1184 temps, facture au temps, rentabilité, prospects ; 1185 → 1189 facturation de la PME (offre, devis, récurrentes, relances, ventes vers la comptabilité du dossier)"
