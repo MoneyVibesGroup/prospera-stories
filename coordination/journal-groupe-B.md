@@ -76,6 +76,10 @@
   | k | STORY-979 (suite) | demande de C (STORY-1111, bilan #202, `dev` `afcc941`) : manifeste `financement` 0.7.0 au catalogue — **faite (#108, `dev` `5918e13`)** |
   | l | STORY-979 (suite) | demande de D (STORY-1177, notification #98, `dev` `6ed0c01`) : manifeste `notification` 1.2.0 au catalogue — **faite (#109, `dev` `d88b5a7`)** |
   | m | STORY-979 (suite) | demande de C (STORY-1109, bilan #204, `dev` `487d70c`) : manifeste `financement` 0.8.0 au catalogue — **faite (#111, `dev` `f04a352`)** |
+  | n1 | STORY-1143 → 1155 (suite) | relais par le BFF des routes de comptabilité servies à A (FE-159 → FE-162) — **rien à relayer** : A appelle `comptabilite-service` en direct |
+  | n2 | STORY-1129 (suite) | réponse à A (FE-040, piège 1) : octroyer un module par le moteur dans `e2e/gate/pile.ts` — **répondue** |
+  | n3 | STORY-1142 (suite) | socle `plan-du-client` remis au plan officiel — **faite (comptabilité #35, `dev` `e1f68a4`)** |
+  | n4 | STORY-979 (suite) | manifeste `financement` 0.9.0 (STORY-1085 de C) au catalogue — **non faite** : STORY-1085 de C n'est pas fusionnée dans bilan à la fin de l'ordre (bilan #205 ouverte ; dernière fusion #204, 1109) ; le catalogue n'est pas touché |
   | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
   | 2 | STORY-1147 | le mois se clôt et se verrouille |
   | 3 | STORY-1148 | les contrôles avant de clore un mois |
@@ -337,6 +341,21 @@
       « → A » ci-dessous. Relevés réels de Mixx et Moov : toujours le geste de l'utilisateur (1156 coupée, D-L8-12).
       Rituel : aucune demande neuve à B (A, FE-040 : « → B/C adapter `e2e/gate/pile.ts` » vise le dépôt de A, à placer
       par la session de groupe).
+  - **n — quatre demandes groupées (01/12, §1.10 point 2)** :
+    - **n1 — rien à relayer** : `admin-panel` est le BFF de la console (AP-*) ; les écrans FE-159 → FE-162 sont dans
+      `prospera-frontend-expert-comptable`, qui appelle `comptabilite-service` en direct (`NEXT_PUBLIC_COMPTABILITE_URL`,
+      :3420, comme FE-149). Les routes de 1143, 1144, 1146, 1148, 1153, 1154, 1155 sont donc débloquées par leur
+      seule fusion ; la ligne « → A » de 1155 est corrigée. Aucun code.
+    - **n2 — répondue à A** (« Réponses aux demandes reçues ») : `balance`, `bilan`, `comptabilite`, `conseil`
+      s'installent par l'offre et `POST /api/v1/installations` dès que le catalogue de la pile les nomme dans
+      `INSTALLATION_SERVICES` ; aide de référence : `prospera-recette`, `paquets/recette-croisee/src/moteur.ts`.
+      `pile.ts` est à A : B n'y écrit pas.
+    - **n3 — faite** : comptabilité #35 (`dev` `e1f68a4`) ; `plan-du-client.socle-spec` attend le plan officiel de
+      1142 : racine `521` de 521200, comptes 52 → 5267 du référentiel avant le cabinet et le dossier, 5211 sous le
+      préfixe 5211, et `801100` (le compte 80 n'est au plan ni en SN ni en SMT) pour `COMPTE_SANS_RACINE`. Rien n'est
+      affaibli : les listes restent exactes, le refus nomme le numéro. Code du service inchangé.
+      Preuve : socle `plan-du-client` 16/16 sur pile `grp-b` neuve (image `verification` depuis la branche poussée, 88 s) ; prettier, eslint, `tsc` 0 ; verrou Docker 22:27 → 22:30, rendu ; C et D prévenus.
+    - **n4** — **non faite** : STORY-1085 de C n'est pas fusionnée dans bilan à la fin de l'ordre (bilan #205 ouverte ; dernière fusion #204, 1109) ; le catalogue n'est pas touché.
 
 ### Lots 1 à 7
 
@@ -558,12 +577,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
-- **→ A (01/12, STORY-1155) : FE-162 (portefeuilles, AC-3) — servie par la comptabilité, pas encore débloquée** (comptabilité #34, `dev` `bc1214b`) :
+- **→ A (01/12, STORY-1155) : FE-162 (portefeuilles, AC-3) — servie par la comptabilité, débloquée** (comptabilité #34, `dev` `bc1214b`) :
   `GET /api/v1/dossiers/{d}/portefeuilles` (`dossier:consulter`), `POST …/exercices/{e}/portefeuilles` `{ operateur,
   operateurDeclare?, numeroMarchand, titulaire: ENTREPRISE, nomDuTitulaire }` (`ecriture:saisir`), `POST
   …/exercices/{e}/portefeuilles/{id}/fermeture` `{ motif }` (`periode:cloturer`) ; vue `{ rang, compte, journal,
   statut, imputation { frais, commissions, virementsInternes } … }` ; le journal du portefeuille se saisit par les
-  routes d'écriture (`MM01`…), le journal général `MM` est au plan SN version 2. Pas encore relayé par le BFF (à placer par la session de groupe). Les
+  routes d'écriture (`MM01`…), le journal général `MM` est au plan SN version 2. Le BFF de B ne relaie pas la comptabilité :
+  vos écrans l'appellent en direct (ordre « n1 ») ; **débloquée**. Les
   relevés et suspens d'un portefeuille : 1156.
 
 - ✅ **→ D (01/12, STORY-1154) : `document-service` — ouvrir la route de service du rangement (STORY-1213) à la
@@ -1281,6 +1301,35 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ A (01/12, FE-040, piège 1 : « l'image catalogue de la tête de dev refuse le `PUT` d'octroi de `octroyer` »)** —
+  **répondue par l'ordre « n2 » de B** (`pile.ts` est à vous : B n'y écrit pas). Depuis STORY-1129, le
+  `PUT /api/v1/catalog/entitlements/{org}/{module}` rend **409 `INSTALLATION_PAR_LE_MOTEUR`** pour un module que le
+  moteur sait vérifier, c'est-à-dire un module dont le catalogue nomme le service dans `INSTALLATION_SERVICES` :
+  `balance`, `bilan`, `comptabilite`, `conseil` dans la pile de recette. Il garde la sanction, sa levée et un module
+  déjà installé. Les autres (`declarations`, `ged`…) passent encore par ce `PUT`. Les étapes de `octroyer`, toutes
+  sous le jeton plateforme (`entitlement:grant` pour écrire, `org:read` pour lire) :
+  (1) `GET /api/v1/offres/{org}` (404 `OFFRE_ABSENTE` si aucune), puis `PUT /api/v1/offres/{org}`
+  `{ "modules": ["balance", "bilan"] }` : l'offre complétée, jamais réduite ;
+  (2) `POST /api/v1/installations` `{ "organisationId": "<24 hex>", "modules": ["balance", "bilan"],
+  "referentiels": { "balance": [{ "code": "syscohada-revise", "version": "2.3" }] } }`, en-tête `Idempotency-Key`
+  facultatif ⇒ 201 `{ planId, statut }`. Donnez les dépendances dures vous-mêmes (`bilan` exige `balance`), sinon
+  422 `MODULE_DEPENDANCE_MANQUANTE` ;
+  (3) `GET /api/v1/installations/{planId}` toutes les 2 s, jusqu'à un statut autre que `EN_COURS`, puis exiger
+  `TERMINE` (sinon, l'étape `ECHEC` dit la vérification en cause).
+  Plus besoin de `POST /admin/modules` ni `…/versions` `1.0` : les modules et leur version (`balance` 1.3.0) naissent
+  des manifestes au démarrage. Les vérifications appellent les services sous un jeton de l'identité MOTEUR : le
+  catalogue de la pile porte `NAISSANCE_AUTH_URL`, `MOTEUR_JETON_SERVICE` (le même secret qu'`auth-service`) et
+  `INSTALLATION_SERVICES=balance=http://balance-service:3007,bilan=http://bilan-service:3004,…`, comme
+  `prospera-recette/docker-compose.recette.yml`. L'aide de référence, à recopier :
+  `prospera-recette/paquets/recette-croisee/src/moteur.ts` (`installerParLeMoteur`, voie `catalogue`). Sans
+  `INSTALLATION_SERVICES`, le `PUT` d'avant marche encore, mais la pile ne vérifie alors rien.
+
+- **→ A (01/12, FE-159 → FE-162) : le relais par le BFF des routes de comptabilité de 1143 → 1155** — **rien à relayer
+  (ordre « n1 » de B)** : `admin-panel` ne sert que la console. Vos écrans appellent `comptabilite-service` en direct
+  (`NEXT_PUBLIC_COMPTABILITE_URL`, :3420), avec le jeton du membre, comme FE-149. Les routes des lignes « → A » de 1143,
+  1144, 1146, 1148, 1153, 1154 et 1155 sont débloquées dès leur fusion, avec les droits qu'elles nomment. Le côté
+  entreprise (écarts 8 et 10) passera par l'espace client, qui est à D.
+
 - **→ D (01/12, STORY-1175) : une pièce déjà au dossier entre dans un lot de factures (1097)** — **servie par l'ordre
   « g » du lot 8 de B** (comptabilité #28, `dev` `a59e0ba`) : `POST /api/v1/dossiers/{d}/exercices/{e}/factures/lots/pieces-du-dossier`
   `{ sens, avoir?, devise?, pieceIds[1..50] }` ⇒ 201, la pièce relue par `?pieceId=` sans redépôt, `provenance:
@@ -1727,7 +1776,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
-- **`plan-du-client.socle-spec` est rouge depuis 1142** (vu par STORY-1155, aussi sur `origin/dev` `f1df6dd`) : la suite
+- ✅ **Résolu par l'ordre « n3 »** (comptabilité #35, `dev` `e1f68a4`). **`plan-du-client.socle-spec` est rouge depuis 1142** (vu par STORY-1155, aussi sur `origin/dev` `f1df6dd`) : la suite
   de 1095 attend le plan publié d'avant le texte officiel — `521200` n'a plus la racine `52` mais `521`, et `911100`
   (refusé `COMPTE_SANS_RACINE`) est désormais accepté, ce qui décale les tests suivants (9 rouges sur 16). À remettre au
   plan officiel (suite de 1142) : non fait, hors du périmètre de 1155.
