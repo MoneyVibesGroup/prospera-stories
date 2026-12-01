@@ -1,6 +1,6 @@
 # STORY-1111 : Les aides à la décision — hypothèses tirées de l'historique, crédibilité, montant soutenable, différé, scénario prudent
 
-Status: ready-for-dev — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
+Status: in-progress (groupe C, lot 8, n° 9, 01/12 : D-1111-10 → 23 décidées avant le code) — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
 (PR #741). Non slottée : à placer au prochain plan.
 
 **Service :** `prospera-bilan-service`, module `financement` et moteur du prévisionnel · **Points :** 13
@@ -180,6 +180,97 @@ cabinet ne le demande pas.
   l'avertissement `TRESORERIE_NEGATIVE_PRUDENT` est publié ; « Prudent 2026 » se rattache sans copie.
 - **AC-6** : sans exercice validé, aucune valeur n'est inventée (`HISTORIQUE_INSUFFISANT`, `INCALCULABLE`) ; droits et portée comme
   1083 ; contrat publié, typé dans l'OpenAPI, annoncé dans « ⚠ Contrats » avant le code.
+
+## Mise à jour du 2026-12-01 (groupe C, lot 8) — ce que le code fait, décidé avant le code
+
+État hérité : 1104, 1105, 1106 et 1110 livrées (bilan `dev` `88bad83`, manifeste 0.6.0, recopié au catalogue par B :
+catalogue #106). Le jeu d'hypothèses du prévisionnel n'a que des agrégats (croissance des produits, taux de marge, charges
+fixes, par exercice) : rien n'y sépare l'activité actuelle du projet. La trésorerie mensuelle sert
+`ventilationExploitation: EXERCICE_ENTIER` en attendant cette story (D-1110-12).
+
+- **D-1111-10 — Le découpage** : une seule PR de code, relisible par dossier : `modules/financement/aides/` (unités pures :
+  `historique`, `construction`, `credibilite`, `soutenable`, `verdicts` ; le service ; deux ports), un contrôleur niché neuf
+  `FinancementAidesController` (les huit routes de D-1111-8), et dans le moteur du prévisionnel (`modules/bilan/projection/`,
+  dossier de C) un **simulateur** : `ProjectionService.simulateurAvecEmprunts` charge le jeu, sa base et la fiscalité **une
+  fois** et rejoue la projection avec les emprunts du dossier **en mémoire**, autant de fois qu'il faut, avec un ajustement
+  des hypothèses (un apport plus grand) ; `projeterAvecEmprunts` (1084, 1110) en est le cas sans ajustement, au franc près.
+- **D-1111-11 — L'historique** : les jeux d'états `VALIDE` ou `DEPOSE` du dossier client, un par exercice (le dernier
+  modifié l'emporte), lus dans leur dernier snapshot (ce que la banque voit dans la liasse) ; les produits annualisés comme
+  le moteur les ancre (durée tirée des bornes du jeu d'états). Un exercice importé est un jeu d'états comme un autre : le
+  jeu d'états ne porte pas son origine, la source dit « exercice 2025 » sans « importé » (écart nommé, à servir quand la
+  reprise de données marquera l'origine).
+- **D-1111-12 — Les grandeurs suggérées** (D-1111-1 précisée) : croissance = moyenne annuelle composée du chiffre
+  d'affaires du premier au dernier exercice validé ; marge = marge brute ÷ CA du dernier ; **charges fixes = marge brute −
+  excédent brut d'exploitation** (solde `XD`) du dernier, leur croissance entre les deux derniers ; BFR = BFR constaté
+  (`bfrReel`) ÷ CA, et en jours (× 360) ; pourcentages à une décimale. Impôt : le taux d'IS du **paquet fiscal** de la
+  base (`PAR_DEFAUT`), `INCALCULABLE` `IMPOT_NON_PUBLIE` sans paquet. **Investissements de maintenance : `A_COMPLETER`**,
+  sans valeur — la fiche proposait 1 500 000 / 2 000 000 / 2 000 000 `PAR_DEFAUT`, mais rien dans les états ne les dit
+  (D-1111-1 : le serveur n'invente aucun chiffre) ; ce sont des valeurs de démonstration de la maquette. Motifs fermés :
+  `HISTORIQUE_INSUFFISANT`, `EXERCICE_MANQUANT`, `CHIFFRE_AFFAIRES_ABSENT`, `MARGE_ABSENTE`, `EXCEDENT_BRUT_ABSENT`,
+  `BFR_ABSENT`, `IMPOT_NON_PUBLIE`.
+- **D-1111-13 — La construction et sa compilation** : le dossier range les **deux activités séparées** (`aides.construction`) ;
+  le jeu créé dans le prévisionnel en est la **compilation** : croissance et marge **par exercice** telles que le moteur
+  (`P(n) = round(P(n−1) × (1+g))`, `marge = round(P × taux)`) retombe **au franc** sur la somme des deux activités ;
+  charges variables 0 ; charges fixes = celles de l'activité actuelle (croissance composée) + les charges de l'activité
+  nouvelle ; délai clients = les jours de BFR (fournisseurs et stocks 0) ; investissements = maintenance + le coût du
+  projet l'exercice d'acquisition ; financement = l'apport du projet ce même exercice, sans emprunt (les emprunts du dossier
+  s'injectent à la projection, D-1084-9) ; amortissement sur 5 ans ; taux de repli du découvert = celui du prêt lié (12 %
+  sinon). Le chiffre d'affaires du camion de la 1re année est **saisi tel quel** (déjà au prorata du mois d'acquisition).
+- **D-1111-14 — La projection créée** (`POST …/projection/depuis-historique`, 201) : corps `{ nom?, activiteActuelle?
+  (surcharges des suggestions), activiteNouvelle: { chiffreAffaires[3], tauxMargePct, charges[3] }, investissementsMaintenance? }`
+  ; nom par défaut « Avec le projet — <objet> » (64 caractères ; un nom pris : 409 `HYPOTHESES_EXISTE` du prévisionnel) ;
+  le jeu est **retenu d'office** et la construction rangée. Refus : 409 `PROJECTION_DEJA_RETENUE` (un jeu déjà retenu :
+  le retirer par `PATCH scenarioRetenu: null`), 422 `HISTORIQUE_INSUFFISANT` (`details.manques` : ce que l'historique ne
+  dit pas et que le cabinet n'a pas saisi), `DATE_ACQUISITION_ABSENTE`, `ACQUISITION_HORS_HORIZON`. Réponse : le jeu, la
+  construction, les deux activités par exercice, la synthèse avec les emprunts du dossier (produits, résultat net, CAF,
+  couverture, capacité d'endettement, trésorerie au 31/12), l'avertissement `MAINTENANCE_NON_SAISIE`. Une **jeune
+  société** (origine `QUESTIONNAIRE`, huit réponses) arrive avec **STORY-1109** ; d'ici là, sans exercice validé, 422. Le
+  jeu est créé avant l'écriture du dossier : un conflit concurrent laisse un jeu non retenu dans le prévisionnel (visible,
+  supprimable) — nommé.
+- **D-1111-15 — La crédibilité** : calculée sur la construction rangée quand elle est celle du jeu retenu ; un jeu retenu
+  à la main n'a pas d'activités séparées : ses cinq lignes d'hypothèses sont publiées sans repère, motif
+  `PROJECTION_NON_CONSTRUITE` (l'apport garde la sienne). Chaque borne est **incluse dans la couleur favorable** (écart de
+  2,0 points ⇒ vert), comparée en dixièmes de point ; le CA nouveau rapporté au CA du dernier exercice (une décimale) ; le
+  repère d'apport est celui du profil (20 % ou 30 %) ; `aJustifier` pour les deux hypothèses de chiffre d'affaires.
+- **D-1111-16 — Le montant soutenable** : le prêt varié est le **prêt lié au projet** (`lieAuProjet`) ; les autres emprunts
+  restent ; l'apport grandit de la différence l'exercice d'acquisition. Une couverture **incalculable faute de service de la
+  dette** ne contraint pas l'exercice ; incalculable pour une autre raison, elle ne tient pas. La demande qui tient est
+  soutenable telle quelle. Dichotomie sur les multiples de 1 000 ; la réponse publie aussi `suivant` (+1 000, qui ne tient
+  pas : le test de monotonie). `INCALCULABLE` : `SCENARIO_NON_RETENU`, `PRET_DU_PROJET_ABSENT`, `ACQUISITION_HORS_HORIZON`,
+  les motifs du prévisionnel ; `AUCUN_MONTANT_SOUTENABLE` avec `soutenable: null`. La mensualité est l'échéance après le
+  différé.
+- **D-1111-17 — Ajuster, revenir** : `POST …/montant-soutenable/appliquer` (**200** : rien ne se crée) pose le montant
+  (`SAISI`), l'apport en montant (coût − soutenable) et le prêt lié par la synchronisation de 1104, garde l'état d'avant
+  (`aides.ajustement.avant` ; ajuster deux fois garde le premier avant) ; `DELETE` rétablit montant, source et apport ;
+  409 `AUCUN_AJUSTEMENT` sans ajustement. Piste : `MONTANT_AJUSTE`, `MONTANT_RETABLI` (geste neuf, même type d'audit).
+- **D-1111-18 — Le différé simulé** (`POST …/simulations/differe`, **200**, rien ne s'écrit) : sur le prêt lié (sinon le
+  premier prêt `DEMANDE`) ; 400 `DIFFERE_INVALIDE` hors multiple de la période ou à la durée ; réponse `sansDiffere` et
+  `avecDiffere` : `mensualitePendantDiffere` (intérêts seuls), `mensualiteApres`, `totalInterets`,
+  `couverturePremiereAnnee` (1er exercice projeté), `tresorerieMinimalePrudente` (l'exercice le plus bas du prudent, `null`
+  sans prudent).
+- **D-1111-19 — Le prudent** : créé depuis la construction (`POST …/projection/prudent`, 201) — activité actuelle à
+  croissance `−baisse`, chiffre d'affaires nouveau × part, charges, investissement et apport inchangés ; paramètres rangés
+  avec lui (`aides.prudent`) ; 422 `PROJECTION_NON_CONSTRUITE` sans construction (un jeu existant se rattache par `PATCH
+  scenarioPrudent`, 422 `SCENARIO_INTROUVABLE` comme 1084) ; nom par défaut « Prudent — <jeu retenu> ». **La comparaison
+  projette les deux jeux avec les emprunts du dossier** (le central égale `…/indicateurs`) au lieu de la comparaison de
+  STORY-071, qui ne les injecte pas (écart nommé avec D-1111-7) ; motif `SCENARIO_PRUDENT_ABSENT` sans prudent.
+- **D-1111-20 — La trésorerie mensuelle** (1110) : quand le jeu retenu est celui de la construction, l'exploitation de
+  l'activité nouvelle (ventes, achats = ventes − marge, charges) se répartit **du mois d'acquisition à décembre**, puis
+  sur douze mois, bornée à ce que la projection porte ; l'impôt et le BFR restent à l'activité ;
+  `ventilationExploitation: PROJET_DES_L_ACQUISITION`. Chaque décembre reste égal au plan annuel ; les invariants de 1110
+  (765 910, 2 772 076, 2 006 166) tiennent sur leur propre jeu (sans construction).
+- **D-1111-21 — Les verdicts** (D-1111-4) : chaque valeur de `…/indicateurs` porte `verdict: { mot, seuil }` (`null` si
+  incalculable) — champ ajouté, rien ne change par ailleurs.
+- **D-1111-22 — Contrat, communs** : manifeste M49 **0.7.0** — quatre lectures et la simulation (`POST`, qui n'écrit rien)
+  dans `routesLectureSeule` ; aucun droit neuf, aucun fait ; `scenarioPrudent` au `PATCH`, à la création et à la correction
+  d'un `REMIS` (D-1111-7). **Aucune migration** (champs neufs absents ⇒ `null`), aucune dépendance. Communs (D-L8-1) :
+  `bilan.module.ts` exporte `JeuHypothesesService` (créer un jeu du prévisionnel) ; les gardes de compte des contrôleurs
+  nichés ; la copie du manifeste et `ORIGINE.json`.
+- **D-1111-23 — La référence** : les valeurs de la fiche viennent de la maquette, pas du moteur. Le test rejoue le **vrai
+  moteur** (impôt du paquet togolais) sur Ets Kossi (exercices 2023 → 2025, camion 31 250 000 acquis le 01/04/2026, prêt
+  25 000 000 à 12 % sur 48 mois, dette existante) : chiffres d'affaires **40 048 000 / 48 096 144 / 50 144 432**, différé de
+  6 mois **250 000 / 731 891 / 7 239 405** — identiques à la fiche, au franc ; les autres valeurs (couvertures, trésorerie,
+  soutenable, prudent) sont recalculées par le moteur et publiées à la livraison (la maquette se corrige, comme en 1110).
 
 ## Hors périmètre
 

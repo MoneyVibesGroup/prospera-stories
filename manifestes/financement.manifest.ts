@@ -50,13 +50,22 @@
 //   chaque décembre égal au franc à la trésorerie du plan de financement annuel (sinon 422, jamais servi) ; le plan en
 //   Excel, document généré du dossier (`…/tresorerie-mensuelle/export`, droit `preparer`, brouillon seul), avec son
 //   aperçu en tableau. Aucun droit neuf, aucun fait.
+// - Les aides à la décision (STORY-1111, amendement 0.7.0) : les hypothèses suggérées depuis l'historique validé, chacune
+//   avec sa source (`…/hypotheses/suggestions`) ; la projection créée depuis l'historique, un jeu du prévisionnel retenu
+//   d'office (`…/projection/depuis-historique`, droit `preparer`) ; la crédibilité de chaque hypothèse face à
+//   l'historique, des avertissements (`…/hypotheses/credibilite`) ; le montant soutenable (`…/montant-soutenable`) et
+//   l'ajustement de la demande, réversible (`…/montant-soutenable/appliquer`, droit `preparer`) ; la simulation d'un
+//   différé, qui n'écrit rien (`POST …/simulations/differe`, droit `consulter`) ; le scénario prudent, créé
+//   (`…/projection/prudent`, droit `preparer`) ou désigné (`scenarioPrudent`), comparé au retenu
+//   (`…/scenarios/comparaison`) ; le mot du repère de chaque indicateur de dette (`…/indicateurs`). Aucun droit neuf,
+//   aucun fait.
 // - Montants entiers en FCFA (NFR-3) ; aucune transmission à la banque (D-SC-2) : le cabinet remet le document figé.
 // - Le catalogue ne connaît pas encore ce module (copie des manifestes en retard, STORY-977) : tant qu'il ne publie
 //   aucun état pour `financement`, la garde refuse tout (fermé, voulu).
 
 export const MANIFESTE_FINANCEMENT = {
   code: 'financement',
-  version: '0.6.0',
+  version: '0.7.0',
 
   // C1 : bilan est une dépendance DURE. Le dossier de financement lit les états validés (historique), le prévisionnel
   // (scénario retenu, STORY-1084) et l'analyse (indicateurs) du module Bilan, dans le même service.
@@ -121,6 +130,11 @@ export const MANIFESTE_FINANCEMENT = {
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/garanties/types', // STORY-1106
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/garanties/suggestions', // STORY-1106
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/tresorerie-mensuelle', // STORY-1110
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/hypotheses/suggestions', // STORY-1111
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/hypotheses/credibilite', // STORY-1111
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/montant-soutenable', // STORY-1111
+    'POST /api/v1/dossiers/{dossierId}/financements/{financementId}/simulations/differe', // STORY-1111 (n'écrit rien)
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/scenarios/comparaison', // STORY-1111
   ],
 
   // C13, point 7 (chemins vus par le service). À créer : l'effacement de l'organisation passe aujourd'hui par celui de
