@@ -178,6 +178,13 @@
   - **Suivante : STORY-1175** (la PME téléverse ses factures elle-même ; `document-service` : ouvrir l'audience
     `espace-client` à la route de dépôt, patron de `dossier-service`).
 
+- **STORY-1175** ⏳ 📎 — la PME téléverse ses factures elle-même (`document-service`, titulaire D ; worktree
+  `_wt-d-document`, branche `story/1175-pme-televerse-factures`, départ `cc5ad5a`). **EN COURS** — fiche
+  `stories/STORY-1175.md` (D-1175-1 → 11, Q-D-42) et contrat annoncés avant le code (« ⚠ Contrats », « ⚠ Communs »).
+  **Rituel (01/12)** : aucune demande neuve à D chez A, B, C dans ce dépôt (la « → D (01/12, STORY-1104) » de C est
+  connue, hors plan) ; aucune PR ouverte. Sert le point (4) de la demande de A (« Réponses ») pour l'empreinte SHA-256
+  et le HEIC ; le lien pièce ↔ ligne de demande reste à 1176.
+
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
   STORY-1166) » ; fiche `stories/STORY-1166.md` (« Nommé, non fait », D-1166-11). Aucun identifiant neuf. Sous-session à
@@ -804,6 +811,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     - **Recettes** : `scripts/recette/1068` → `1071` (piles `grp-d`, pilotes Python, mutations).
 
 ## Demandes aux autres groupes
+
+- **→ B (2026-12-01, STORY-1175) : `prospera-comptabilite-service` (lot de factures, 1097) — une pièce déjà au dossier
+  entre dans un lot — ouverte, non bloquante.** La pièce téléversée par la PME (`origine: CLIENT`) est une pièce
+  comptable de `document-service` : lue par l'OCR, listée par `GET /dossiers/{d}/pieces` (`pieceId` = SHA-256 du
+  contenu, la clé de vos lots ; `correlationId` = `espace-client-<dossierId>`), citable à la saisie (962). Mais la
+  **proposition automatique** d'écriture (1097) ne lit que les fichiers téléversés dans le lot lui-même : il manque un
+  geste « prendre dans le lot des pièces déjà au dossier » (par `pieceId`, lecture `?pieceId=` existante), à placer
+  par B. Sans lui, le cabinet saisit l'écriture à la main en citant la pièce, ou téléverse le fichier dans un lot.
+  B prévenu par message.
 
 - **→ B (2026-12-01, STORY-1174) : les clients du cabinet — information, non bloquante.** Rôles métier
   `CLIENT_DIRIGEANT`, `CLIENT_MEMBRE` au socle (aucun droit : **rien à recopier au catalogue**) ; leur jeton a
@@ -1473,6 +1489,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-01, STORY-1175, avant le code)** — `document-service` (titulaire D, D-L8-1) :
+  **`app.module.ts`** (module neuf `EspaceClientModule`), `modules/auth/strategies/jwt.strategy.ts` et
+  `types/jwt-payload.interface.ts` (audience `espace-client`, client reconnu), `common/guards/jwt-auth.guard.ts` (le
+  client hors des routes ouvertes), `common/decorators/current-user.decorator.ts`, `common/erreurs/codes-refus-garde.ts`,
+  **`modules/read-models/portee-collaborateur.util.ts`** (portée du client, en tête), le schéma `piece_extractions`
+  (champs `empreinteSha256`, `origine`, `format`, `taille` ; **index neuf** partiel `(orgId, dossierId,
+  empreinteSha256)`, aucune migration de données), le dépôt du cabinet (empreinte calculée, aucun refus neuf), la vue
+  de `GET /dossiers/{d}/pieces` (champs ajoutés) ; aucun manifeste, aucun `package.json`, Dockerfile ni variable.
+
 - **FUSIONNÉ (2026-12-01, prospera-auth-service#57, `dev` `3e80e3b` ; prospera-dossier-service#66, `dev` `bd23670`),
   conforme à l'annonce ; bases à jour (`fc2d8df`, `ba10363` : aucun rebase), arbres de `dev` identiques aux arbres
   éprouvés ; ANNONCÉ (2026-12-01, STORY-1174, avant le code)** — dépôts **prêtés par B** (D-L8-1 ; dit aussi dans « Passations »).
@@ -1712,6 +1737,28 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-01, STORY-1175, avant le code) — la PME téléverse ses factures elle-même** (`document-service`).
+  Fiche `stories/STORY-1175.md`, D-1175-1 → 11. **Rien ne change pour un membre du cabinet** (ses routes, ses refus
+  422, le fait `document.piece.extrait`), sinon des champs ajoutés.
+  - **Audience `espace-client` acceptée et gardée** : jeton client illisible `401 JETON_CLIENT_INVALIDE` ; toute route
+    non ouverte au client `403 ESPACE_CLIENT_HORS_PORTEE` (toute la GED, `piece-extractions`, `dossiers/{d}/pieces`,
+    profil, KYC) ; les routes du client refusent un membre du cabinet `403 ESPACE_CLIENT_RESERVE`.
+  - **`POST /api/v1/espace-client/pieces`** (multipart : `fichier` ; `dossierId?` ; `type?` `FACTURE` par défaut |
+    `CAPTURE_TRANSACTION`) → **202** `{ id, pieceId, dossierId, type, origine: CLIENT, nomOrigine?, format, taille,
+    empreinteSha256, statut, deposeeLe }`. Refus : `400 FICHIER_MANQUANT`, `400 DOSSIER_A_PRECISER` (plusieurs
+    dossiers au jeton), `404 DOSSIER_INTROUVABLE` (hors `dossiersClient`, autre organisation, dossier du cabinet),
+    `409 DOSSIER_ARCHIVE`, `409 PIECE_DEJA_ENVOYEE` (`details.empreinteSha256` : même contenu dans le dossier),
+    `413 PIECE_TROP_VOLUMINEUSE` (10 Mo), `415 FORMAT_NON_PRIS_EN_CHARGE` (PDF, JPEG, PNG, HEIC/HEIF par leurs octets).
+    `pieceId` = l'empreinte SHA-256 (citable à la saisie d'une écriture, 962) ; `correlationId` =
+    `espace-client-<dossierId>`. HEIC gardé tel quel, lecture non tentée (`statut` `ECHEC`).
+  - **`GET /api/v1/espace-client/pieces?dossierId=`** → les pièces déposées par le client (dirigeant : toute son
+    entreprise ; membre : les siennes), `{ id, pieceId, dossierId, type, nomOrigine?, format?, taille?,
+    empreinteSha256?, statut, deposeeLe, deposeeParMoi }` ; jamais une pièce du cabinet, une URL ni un champ lu.
+  - **`GET /api/v1/dossiers/{d}/pieces`** (cabinet) : champs ajoutés `origine` (`CABINET` | `CLIENT`, toujours),
+    `empreinteSha256?`, `format?`, `taille?`. **→ A** (information, ici) : FE-167 et FE-168 lisent `origine` pour
+    « déposée par le client » ; types à régénérer depuis l'OpenAPI vivant. **→ B** (information) : rien à recopier au
+    catalogue (aucun manifeste, aucun droit).
+
 - **PUBLIÉ (2026-12-01, prospera-auth-service#57, `dev` `3e80e3b` ; prospera-dossier-service#66, `dev` `bd23670` ;
   prospera-notification-service#97, `dev` `db5f1f5`) conforme à l'annonce, un ajout : la recherche du portefeuille
   s'ajoute à la portée (correctif, aucune forme ne change) ; ANNONCÉ (2026-12-01, STORY-1174, avant le code) —
@@ -1844,6 +1891,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Questions à l'utilisateur ou au PO
 
+- **Q-D-42 (2026-12-01, STORY-1175, choix par défaut appliqué) — une photo que le cabinet a déjà (même contenu, même
+  dossier), renvoyée par le client : refusée ?** **Choix par défaut** : oui, `409 PIECE_DEJA_ENVOYEE` (FE-168, AC-3).
+  Autre choix : l'accepter et la marquer « doublon probable ».
 - **Q-D-41 (2026-12-01, STORY-1174, choix par défaut appliqué) — une invitation par SMS : l'adresse e-mail donnée par le
   cabinet est-elle tenue pour vérifiée à l'activation ?** **Choix par défaut** : oui (le lien prouve le téléphone ; le
   cabinet connaît son client et répond de l'adresse). Autre choix : un e-mail de vérification à l'activation d'un compte
