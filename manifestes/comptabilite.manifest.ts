@@ -96,6 +96,15 @@
 //   `comptabilite:ecriture:saisir` ; les lectures, `comptabilite:dossier:consulter` (aucun droit neuf). La justification
 //   par compte et période ne lit que les validées ; un exercice qui n'est pas tenu au journal rend la granularité
 //   « compte × période » (le rapprochement du fiscal retombe dessus sans échouer).
+// - Clôture du MOIS (STORY-1147) : chaque exercice tenu au journal a ses périodes mensuelles (mois civils, bornés à
+//   l'exercice), `OUVERTE` puis `CLOTUREE`, closes DANS L'ORDRE ; l'état « clos jusqu'au » vit sur la tête de la chaîne
+//   de piste (comme le sceau de 970) et se relit dans la transaction de chaque acte qui date une écriture. Clore et
+//   rouvrir exigent `comptabilite:periode:cloturer` (à `CAB_ASSOCIE` seul) ; rouvrir exige un motif et rouvre les mois
+//   suivants ; tout s'écrit à la piste (`PERIODE_CLOTUREE`, `PERIODE_ROUVERTE`). Une écriture datée d'un mois clos est
+//   refusée 422 `PERIODE_CLOSE` (saisie, correction, validation, contre-passation, écart de règlement, inscription d'une
+//   facture) ; elle se reporte au premier jour ouvert d'un geste explicite (`dateDOrigine`, `reporter`), jamais en
+//   silence. La clôture de l'exercice exige tous ses mois clos (`PERIODES_NON_CLOSES`). Collections
+//   `clotures_de_periode` et `reouvertures_de_periode`, en ajout seul.
 
 export const MANIFESTE_COMPTABILITE = {
   code: 'comptabilite',
@@ -108,7 +117,9 @@ export const MANIFESTE_COMPTABILITE = {
   // 0.6.0 (2026-11-26, STORY-338) : la liaison écriture ↔ pièce justificative — trois routes de lecture (l'écriture → ses
   // pièces, la pièce → ses écritures, la justification par compte et période pour le rapprochement du fiscal) ; le fait
   // publié `comptabilite.facture.desinscrite` (le brouillard né d'une facture est abandonné, STORY-1124 de B).
-  version: '0.6.0',
+  // 0.7.0 (2026-12-01, STORY-1147) : la clôture du mois — le droit `comptabilite:periode:cloturer`, la route de lecture
+  // des périodes de l'exercice, les faits publiés `comptabilite.periode.cloturee` et `comptabilite.periode.rouverte`.
+  version: '0.7.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -137,6 +148,7 @@ export const MANIFESTE_COMPTABILITE = {
     'comptabilite:lettrage:realiser', // lettrage et délettrage (STORY-969)
     'comptabilite:exercice:cloturer', // clôture, à-nouveaux, réouverture tracée (STORY-970, CAB_ASSOCIE seul)
     'comptabilite:piste:consulter', // piste d'audit et fichier des écritures (EPIC-120)
+    'comptabilite:periode:cloturer', // clore et rouvrir un mois (STORY-1147, CAB_ASSOCIE seul)
   ],
 
   // C5 : faits publiés et consommés.
@@ -144,6 +156,8 @@ export const MANIFESTE_COMPTABILITE = {
     'balance.submitted', // STORY-967 : la balance dérivée du grand livre, origine `comptabilite`, `checksum` (outbox)
     'comptabilite.facture.inscrite', // STORY-1100 : une facture inscrite au brouillard, v1 (outbox), lue par la GED
     'comptabilite.facture.desinscrite', // STORY-338 (demande de B, 1124) : son brouillard abandonné, v1 (outbox), lu par la GED
+    'comptabilite.periode.cloturee', // STORY-1147 : un mois clos, l'empreinte de sa balance au dernier jour, v1 (outbox)
+    'comptabilite.periode.rouverte', // STORY-1147 : un mois rouvert, avec les mois suivants, v1 (outbox)
   ],
   consomme: [
     'etat-publie.changed.essai@1', // la garde (AD-24), dans l'espace d'essai
@@ -219,6 +233,7 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/ecritures/{ecritureId}/pieces', // STORY-338 : ses pièces
     'GET /api/v1/dossiers/{dossierId}/pieces/{pieceId}/ecritures', // STORY-338 : les écritures qu'une pièce justifie
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/pieces/justification', // STORY-338 : par compte et période
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/periodes', // STORY-1147 : les mois de l'exercice, clos ou ouverts
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
