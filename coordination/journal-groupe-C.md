@@ -117,6 +117,20 @@
    suites (3 800) ; mutations 26/26 ; `compose up` grp-c sain, routes neuves 401 sans jeton et dans l'OpenAPI ; verrou
    11:33 → 11:50, rendu. D-1110-10 → 21 dans la fiche. **B prévenu** (SHA et 0.6.0 pour la recopie), **D informé** (mode
    `TABLEAU`, pour sa 1213). Suivante : **STORY-1111** (bilan).
+9. ✅ **STORY-1111 DONE (01/12)** : bilan **#202** (`98b0e8f`, `d32899b`, `afcc941` sur `dev` ; départ `88bad83`), annonces
+   #1167 et #1171 avant le code et avant la fusion. Les aides à la décision : hypothèses suggérées depuis l'historique validé
+   (sources, statuts ; charges fixes = marge brute − EBE ; maintenance `A_COMPLETER`, rien d'inventé) ; projection construite
+   depuis l'historique (les deux activités rangées au dossier, compilées au franc en un jeu du prévisionnel retenu d'office) ;
+   crédibilité (bornes incluses du côté favorable) ; montant soutenable (dichotomie au millier, `suivant` publié) et
+   ajustement réversible ; différé simulé sans écriture (traité en lecture par la garde, `LECTURE_SEULE` comprise) ;
+   prudent créé ou désigné, comparé avec les emprunts du dossier ; `verdict` des indicateurs ; la trésorerie mensuelle sert
+   `PROJET_DES_L_ACQUISITION` ; le simulateur du prévisionnel (une lecture, des projections en mémoire) ; manifeste 0.7.0
+   (`ac02bb8e…`). Référence recalculée sur le vrai moteur (D-1111-23) : CA et différé au franc de la fiche, soutenable
+   22 284 000, prudent −2 006 976 en 2027. e2e neufs 9/9 ; Node 24 : unitaires 391 suites (13 246 réussis, 9 sautés ; un
+   invariant OpenAPI rouge corrigé au 2e commit, rejoué vert), e2e 50 suites (3 846) ; mutations 37/38 (1 équivalente) ;
+   `compose up` grp-c sain, huit routes 401 sans jeton et dans l'OpenAPI ; verrou 13:08 → 13:23, 13:39 → 13:41,
+   13:47 → 13:52, rendu. D-1111-10 → 23 dans la fiche. **B prévenu** (SHA `afcc941` et 0.7.0 pour la recopie ; B avait
+   recopié 0.6.0 : catalogue #106). Suivante : **STORY-1109** (bilan).
 
 ### Lots 6 et 7
 
@@ -525,6 +539,10 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#202, `dev` `afcc941`, sur `origin/dev` `88bad83`, qui n'a pas bougé
+  pendant les preuves ; head `8a08ed8`, arbre identique)**, conforme aux annonces (communs : `bilan.module.ts`, gardes de
+  compte 36/31 et 31/19, `openapi-schemas-uniques.invariant.spec.ts`, copie du manifeste 0.7.0 et `ORIGINE.json`). Aucune
+  migration. B prévenu avec le SHA ;
 - **COMPLÉTÉ (2026-12-01, STORY-1111), avant la fusion** — un commun de plus : `src/openapi-schemas-uniques.invariant.spec.ts`
   (la forme de `ValeurIndicateurDetteDto` gagne `verdict`, D-1111-21). PR de code : bilan #202, sur `origin/dev` `88bad83`. B prévenu ;
   **ANNONCÉ (2026-12-01, STORY-1111), avant le code** — branche `MNV-1111` de `prospera-bilan-service` (départ
@@ -609,6 +627,9 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1111), PUBLIÉ** (bilan #202, `dev` `afcc941`) — conforme à l'annonce ; manifeste 0.7.0 sha256
+  `ac02bb8ecd81616e11e7ea4070288205f5b60e8e3bc5f2849bcbe7603a6173f2`. Précision : la simulation du différé est marquée
+  `SansEcritureFinancement` (la garde la traite en lecture). **B** prévenu avec le SHA (recopie au catalogue). Annonce :
 - **2026-12-01 (STORY-1111), ANNONCÉ avant le code** — **les aides à la décision du dossier de financement**
   (`prospera-bilan-service`, dossiers de C `modules/financement` et `modules/bilan/projection/`). Fiche :
   `stories/STORY-1111.md` (D-1111-1 → 9 de A, D-1111-10 → 23 du 01/12). Manifeste M49 **0.7.0** : quatre lectures et la
