@@ -131,6 +131,34 @@
    `compose up` grp-c sain, huit routes 401 sans jeton et dans l'OpenAPI ; verrou 13:08 → 13:23, 13:39 → 13:41,
    13:47 → 13:52, rendu. D-1111-10 → 23 dans la fiche. **B prévenu** (SHA `afcc941` et 0.7.0 pour la recopie ; B avait
    recopié 0.6.0 : catalogue #106). Suivante : **STORY-1109** (bilan).
+10. ✅ **STORY-1104 bis DONE (01/12)** : la suite de 1104 (D-L8C-2), sans nouvel identifiant et sans toucher au tracker.
+    Bilan **#203** (`4ae9150` sur `dev` ; départ `afcc941`) ; annonce #1175 avant le code. Ce qui change :
+    - les documents du financement sont rangés par `document-service` (STORY-1213 de D, `95a9466`), derrière le port
+      `EntrepotDeFichiers` ;
+    - le fournisseur se choisit par configuration (`DOCUMENT_SERVICE_URL` et un jeton de 32 caractères au moins ; sans
+      configuration, l'entrepôt provisoire) ;
+    - la lecture suit le fournisseur ;
+    - l'aperçu DOCX et XLSX est converti et relayé par `…/fichier?forme=apercu` (`503 CONVERSION_OCCUPEE` avec
+      `Retry-After`, `422 CONVERSION_ECHOUEE`) ;
+    - la reprise des octets de bilan se fait au démarrage, rejouable (`bilan-fichier:<fichierId>`, empreinte vérifiée,
+      morceaux retirés après l'écriture) ;
+    - le nom d'un fichier se lit en UTF-8.
+
+    Manifeste inchangé (0.7.0). Preuves :
+    - e2e de la suite 13 (projet 50/50) ;
+    - Node 24 : unitaires 393 suites (13 332 réussis, 9 sautés), e2e 50 suites (3 858) ;
+    - mutations 58/58 ;
+    - **pile grp-c avec bilan et document-service réels : 25/25** (reprise de 2 fichiers dont un `REMPLACE`, lecture à
+      l'identique, vrais PDF convertis par LibreOffice, redémarrage sans doublon, 0 jeton dans les journaux).
+
+    Verrou :
+    - 14:40 → 15:17 pour la pile : la première construction de l'image de D, avec LibreOffice, a porté la prise au-delà
+      des 30 min ;
+    - 18:44 → 18:48 et 19:06 → 19:11 pour Node 24 ;
+    - rendu par `trap` ; aucun conteneur `grp-c` ne reste.
+
+    D-1104-23 → 30 dans la fiche. **D prévenu** (SHA) ; **B** consulté sur la migration (feu vert).
+    Suivante : **STORY-1109** (bilan).
 
 ### Lots 6 et 7
 
@@ -539,6 +567,9 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#203, `dev` `4ae9150`, sur `origin/dev` `afcc941`, qui n'a pas bougé)**,
+  conforme à l'annonce (migration au démarrage `RepriseDesFichiersFinancement`, OpenAPI, quatre e2e du financement,
+  `test/utils/faux-document-service.ts`). B prévenu.
 - **2026-12-01 (STORY-1104 bis), ANNONCÉ avant la fusion** — bilan : une **migration au démarrage** dans
   `modules/financement` (`RepriseDesFichiersFinancement`, D-1104-28 : reprise des octets de `fichiers_financement` vers
   `document-service`, rejouable ; écrit `documents_financement.stockage`, retire les morceaux repris) — **B consulté le
@@ -632,6 +663,8 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1104 bis), PUBLIÉ** (bilan #203, `dev` `4ae9150`) — conforme à l'annonce ; manifeste inchangé
+  (0.7.0, aucune recopie au catalogue). Précision : le nom d'un fichier déposé se lit désormais en UTF-8 (D-1104-30).
 - **2026-12-01 (STORY-1104 bis), ANNONCÉ avant le code** — **le rangement des documents du dossier de financement passe
   à `document-service`** (`prospera-bilan-service`, dossier de C `modules/financement` ; suite de 1104, D-L8C-2, sur la
   STORY-1213 de D). Fiche : `stories/STORY-1104.md`, « Suite 1104 bis », D-1104-23 → 29. **Manifeste inchangé (0.7.0)**,

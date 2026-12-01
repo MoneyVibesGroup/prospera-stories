@@ -372,6 +372,62 @@ un refus et une raison (D-1104-26, D-1104-27).
   vide au fil de la reprise. Les fichiers rangés chez D suivent le plan d'effacement de `document-service` (D-1104-11).
   AC-4 « rangé par `document-service` » et AC-5 « DOCX et XLSX par conversion » se ferment par cette suite.
 
+- **D-1104-30 — Le nom d'un fichier se lit en UTF-8** (constaté par l'e2e de la suite) : `multer` décodait le nom du
+  formulaire en latin1 (« Lettre dâ€™offre.docx ») ; `defParamCharset: 'utf8'` sur le dépôt. Le nom publié et celui
+  passé à `document-service` (`X-Nom-Fichier`) sont ceux du poste.
+
+### Livraison de la suite (2026-12-01) — groupe C, lot 8, n° 10
+
+- **Code** : `prospera-bilan-service` **#203** (`dev` **4ae9150**, départ `afcc941` ; commits `de3a02a`, `4ae9150`), dossier de
+  C `src/modules/financement/documents`.
+  - Fichiers neufs : `entrepot-document-service.ts`, `reprise-des-fichiers.ts` et leurs specs ;
+  - modifiés : le port, le service, le contrôleur (`?forme=apercu`, `Retry-After`), le module, deux refus neufs ;
+  - fichiers communs annoncés (« ⚠ Communs ») : la migration au démarrage, l'OpenAPI, les quatre e2e du financement,
+    `test/utils/faux-document-service.ts`.
+
+  Manifeste **inchangé (0.7.0)**, aucune route, aucun droit, aucun fait. Annonce avant le code : prospera-stories #1175
+  (`main` `2be1103`).
+- **Preuves** :
+  - unitaires, Node 25 par chemin :
+    - `entrepot-document-service.spec.ts` (52) : configuration, POST, rejeu de la clé, traductions, empreintes, lire,
+      retirer, aperçu, délais ;
+    - `reprise-des-fichiers.spec.ts` (20) : reprise, rejeu, refus et attentes, orphelins, boucle bornée, arrêt ;
+    - `documents-financement.service.spec.ts` (+12) : aiguillage par fournisseur, aperçu converti, `forme=apercu`.
+  - e2e : `financement-projet.e2e-spec.ts` **50/50**, dont 13 de la suite. Ils passent par le **vrai adaptateur HTTP**,
+    face à un faux `document-service` sur une vraie socket : jeton, octets, nom, étiquettes, clé ; relecture à
+    l'identique ; aperçu PDF relayé ; `503` avec `Retry-After` ; `422 CONVERSION_ECHOUEE` ; forme inconnue `400` ; clé
+    rejouée pour un dossier pas encore projeté ; `413`, panne et empreinte fausse traduites ; service injoignable `503`
+    sans jeton ; bascule. Les quatre e2e du financement : 224/224.
+  - Node 24, image `verification` de HEAD : unitaires 393 suites (13 332 réussis, 9 sautés) ; e2e 50 suites (3 858).
+  - Mutations : **58/58** tuées. Trois survivantes à la première passe (clé rejouée sans fin, retrait déjà fait
+    journalisé, référence mal formée à l'empreinte juste), tuées par des tests ajoutés (`7c73fe6`).
+  - **Pile `compose -p grp-c`, bilan et `document-service` réels** : image de prospera-ocr-service `95a9466`, avec
+    LibreOffice, 1,63 Go ; MongoDB, MinIO, Kafka et Redis réels ; un faux auth-service pour le JWKS et les droits, donc
+    les vraies gardes de bilan. Surcouche de C : jeton de service des deux côtés. Résultat **25/25** :
+    - **A**, sans configuration : dépôt d'un PDF puis d'un DOCX sur le même pro forma (le PDF passe `REMPLACE`), rangés
+      dans bilan (2 morceaux) ; aperçu du DOCX `422 CONVERSION_NON_SERVIE`.
+    - **B**, document-service branché, bilan recréé : la reprise au démarrage journalise « 2 repris, 0 en attente » ;
+      0 document `bilan` et 0 morceau restants. Chez D, 2 références `bilan-fichier:<fichierId>`, `cible` et `origine`
+      gardées. Les deux fichiers repris se relisent **à l'identique** (SHA-256) et le DOCX repris a un aperçu **PDF
+      converti par LibreOffice** (11 339 octets, `offre-0142.pdf`). Un DOCX neuf au nom accentué et un XLSX neuf sont
+      rangés chez D, relus à l'identique, avec aperçu PDF converti (2 à 3 s) ; un PDF neuf a son aperçu sur le fichier
+      lui-même ; l'historique du pro forma repris donne `COURANT`, `REMPLACE`.
+    - **C**, bilan redémarré : la reprise rejouée n'ajoute rien (5 références chez D, aucun doublon), relectures
+      identiques, `401` sans jeton.
+    - Aucun jeton de service dans les journaux des deux conteneurs ; aucune erreur dans bilan.
+  - Lint des fichiers touchés et `tsc` verts.
+- **Verrou** :
+  - 14:40 → 15:17 pour la pile : la première construction de l'image de D, avec LibreOffice, a porté la prise au-delà des
+    30 min ;
+  - 18:44 → 18:48 et 19:06 → 19:11 pour Node 24 ;
+  - rendu par `trap` ; aucun conteneur `grp-c` ne reste.
+- **Fermés** :
+  - AC-4 « rangé par `document-service` » et AC-5 « DOCX et XLSX par conversion » ;
+  - la demande « → D » de D-1104-14 et 15, servie par STORY-1213.
+
+  **Restent nommés** pour la mise en service : l'isolation de la conversion (Gotenberg ou bac à sable, D-1213-10) et une
+  passe de reprise sur la base réelle (le journal de la reprise en donne les comptes).
+
 ## Hors périmètre
 
 - La lecture automatique (OCR) du pro forma : nommée, sans fiche (journal de A).
