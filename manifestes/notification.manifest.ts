@@ -3,6 +3,9 @@
 // Source : prospera-stories (décision du PO du 2026-11-11, réponse 7 au §9 de l'amendement du plan v3).
 // Rétro-saisie : le module est CODÉ (Module 1 + rails B, D, F livrés). Ce manifeste décrit ce que
 // `prospera-notification-service` fait sur origin/dev (f9b179d, MNV-607) ; le PRD dit ce qu'il doit faire.
+// 1.1.0 (2026-12-01, D, demande de C à la fin de STORY-1166 ; origin/dev ee1a931) : `consomme` rattrapé sur le
+// code — l'alerte d'échéance fiscale (STORY-1165), les cinq alertes de l'archiviste (STORY-1166), le fait d'état
+// du dossier sinistre (STORY-1051) ; l'état publié est branché (STORY-950). Rien d'autre ne change.
 // Le propriétaire du dépôt le copie dans `src/module.manifest.ts` la semaine où il y travaille ; une garde de
 // test compare ensuite le fichier du dépôt à la copie du catalogue (C1).
 // Références : PRD prds/prd-notification-service-2026-08-02 (FR-N01 → …, NFR-1 → NFR-7, §9 conservation) ;
@@ -42,7 +45,7 @@
 
 export const MANIFESTE_NOTIFICATION = {
   code: 'notification',
-  version: '1.0.0',
+  version: '1.1.0',
 
   depends: [],
 
@@ -75,7 +78,7 @@ export const MANIFESTE_NOTIFICATION = {
     'instance.journal@1', // à ajouter (le journal des actes de configuration existe depuis STORY-651)
   ],
   consomme: [
-    'etat-publie.changed.essai@1', // à brancher (C2, AD-24 du moteur) ; remplace `entitlement.changed`
+    'etat-publie.changed.essai@1', // branché (STORY-950, AD-24 du moteur) : le service ne lit que le topic de SON espace
     'etat-publie.changed.reel@1',
     'entitlement.changed', // read-model ET déclencheur
     'kyc.status.changed',
@@ -85,6 +88,15 @@ export const MANIFESTE_NOTIFICATION = {
     'identity.user.updated',
     'identity.user.suspended',
     'identity.membership.changed',
+    // Alertes du système, par la porte interne (modèles système, cloche et e-mail aux membres ; aucune règle
+    // d'organisation à écrire, D-1166-1) :
+    'fiscal.obligation.alerte-echeance', // STORY-1165 : le responsable de l'obligation, sinon les associés
+    'ged.original.retour-en-retard@1', // STORY-1166 : les cinq alertes de l'archiviste (destinataires nommés par la GED)
+    'ged.conservation.echeance-proche@1',
+    'ged.quota.depasse@1', // le cabinet seulement ; Money Vibes n'en est pas prévenu par message (D-1166-11)
+    'ged.integrite.ecart@1',
+    'ged.destruction.changed@1',
+    'sinistres.dossier.changed@1', // STORY-1051 : l'état absolu du dossier sinistre, prévenir l'assuré
   ],
 
   profilCompose: 'notification',

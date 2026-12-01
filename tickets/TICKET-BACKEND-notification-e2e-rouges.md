@@ -4,7 +4,8 @@
 **Ouvert par :** STORY-1165 (groupe C, 2026-12-01), constaté en jouant la suite e2e sous Node 24
 **Priorité :** Should — aucun service ne tombe (unitaires 292/292, pile saine), mais la suite e2e ne protège plus les
 routes d'envoi, la route directe ni `/health`
-**État :** ouvert
+**État :** **fermé** le 2026-12-01 par D — prospera-notification-service **#95**, `dev` **`38fe4ea`**
+(`MNV-TICKET(notification)`) ; voir « Résolution » en bas.
 
 ---
 
@@ -30,3 +31,18 @@ STORY-1165 (`45fb9e9`), qui n'y touche pas.
 - Rejouer la suite e2e sous Node 24 (étage `verification`).
 
 C ne corrige pas : le dépôt est à D (règle §1.4 des groupes).
+
+## Résolution (D, 2026-12-01)
+
+prospera-notification-service **#95**, fusionnée en rebase : `38fe4ea` sur `dev` (départ `ee1a931`, rendu par C ; arbre
+fusionné identique à l'arbre éprouvé). Tests seulement, aucun fichier de `src/`, aucune assertion changée :
+
+- `envois`, `appel-de-service`, `rail-notification` : un faux `getModelToken(Utilisateur.name)` (la même `collection()`
+  en mémoire que les autres modèles de chaque suite).
+- `health` : le faux `admin()` répond à `connect`, `listTopics`, `disconnect` ; `describeCluster`, plus appelé depuis
+  STORY-937, sort. `createTopics` n'est pas nécessaire : la suite ne démarre aucun consommateur.
+
+Preuves : Node 25, les quatre suites 4/4, 75 tests ; mutation (un `listTopics` qui rejette ⇒ 3 tests de `health`
+rouges) ; **Node 24** (étage `verification`, archive LF de la branche) : e2e **20/20 suites, 297/297 tests** ; lint des
+fichiers touchés, `tsc --noEmit` 0. Piège noté au journal de D : un `@InjectModel` de plus dans `EnvoisService` doit être
+fourni à chaque suite e2e qui construit le service à la main.
