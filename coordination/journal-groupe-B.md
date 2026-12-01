@@ -1300,6 +1300,23 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, STORY-1154 (lot 8, n° 8) — l'arrêté de caisse, avec billetage et procès-verbal, annoncé AVANT le
+  code** (fiche `stories/STORY-1154.md`, D-1154-1 → 13). **comptabilité**, routes neuves sous `/api/v1/dossiers/{d}` :
+  `GET …/exercices/{e}/tresorerie/comptes/{compte}/solde?date=` (la route de solde de FE-162, D-1153-10) ;
+  `GET …/caisse/coupures` ; `GET|PUT …/parametres/caisse` (plafonds, `periode:cloturer`) ; `POST
+  …/exercices/{e}/caisses/{compte}/arretes` `{ date, total?, billetage? }` ; `GET …/exercices/{e}/arretes[/{id}]` ;
+  `POST …/arretes/{id}/signatures` `{ role: CAISSIER | CONTROLEUR }` ; `GET …/arretes/{id}/proces-verbal` (PDF figé,
+  `X-Empreinte-Sha256`) ; `POST …/arretes/{id}/decision` `{ compte, motif }` ; `POST …/arretes/{id}/rangement`. Refus
+  neufs : 422 `PV_MEME_SIGNATAIRE`, `COMPTE_HORS_CAISSE`, `COMPTE_HORS_TRESORERIE`, `BILLETAGE_INCOHERENT`,
+  `COUPURE_INCONNUE`, `COMPTAGE_ABSENT`, `CONTREPARTIE_INTERDITE`, `ARRETE_SANS_ECART` ; 409 `ARRETE_FIGE`,
+  `SIGNATURE_DEJA_DONNEE`, `SIGNATURE_DU_CAISSIER_D_ABORD`, `PROCES_VERBAL_NON_FIGE`, `ECART_DEJA_DECIDE`,
+  `SOLDE_THEORIQUE_CHANGE`, `ARRETE_NON_DECLARE` ; 404 `ARRETE_INTROUVABLE`. `controles-de-cloture@1` en **1.1.0** :
+  trois contrôles à expliquer neufs (`ECART_DE_CAISSE_NON_DECIDE`, `PLAFOND_D_ENCAISSE_DEPASSE`,
+  `DEPENSE_EN_ESPECES_AU_DELA_DU_PLAFOND`). Aucun droit neuf, aucun fait. **A** : types à régénérer (FE-162, FE-160).
+  **Fichiers communs de la comptabilité (D-L8-1, « ⚠ Communs »)** : `app.module.ts` (module `caisse`), le manifeste
+  **0.12.0** (routes de lecture ; recopie au catalogue et aux sources), `docker-compose.yml` (variable facultative
+  `DOCUMENT_SERVICE_JETON_DE_SERVICE`) ; aucune migration, `package.json` inchangé. Rebasée sur `origin/dev` juste
+  avant la fusion.
 - **2026-12-01, STORY-1153 (lot 8, n° 7) — LIVRÉ** (comptabilité #30, `dev` `14707af`) : conforme à l'annonce ; 422
   `TRESORERIE_CREDITRICE` sur la validation et la contre-passation, `details { compte, date, solde, manque,
   aNouveauxPasses }` ; manifeste inchangé (0.11.0).
