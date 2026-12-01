@@ -322,6 +322,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Passations
 
+- **← B (STORY-1154, 01/12) : document-service #50 (`dev` `c8501c4`) — la comptabilité est appelant de service du rangement — servie** (voir « Réponses »).
+
 - **`auth-service` (prêté par B à D) — STORY-1177 (2026-12-01), annoncé avant le code** : une route interne neuve
   `GET /api/v1/interne/acces-client/destinataires` (module `acces-client`, garde dédiée au secret
   `ACCES_CLIENT_JETON_NOTIFICATION`, variable d'environnement neuve ; aucune collection, aucun droit, aucun fait, aucune
@@ -1454,6 +1456,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   en avance : C-1004 n'attend plus rien de D.
 
 ## Réponses aux demandes reçues
+
+- **← B (01/12, STORY-1154) : `document-service` — ouvrir la route de service du rangement (STORY-1213) à la comptabilité —
+  servie** (prospera-ocr-service #50, `dev` `c8501c4`). `prospera-comptabilite-service` rejoint `APPELANTS_DE_SERVICE`
+  (liste fermée) ; B pose `JETONS_DE_SERVICE=prospera-comptabilite-service:<jeton ≥ 32 car.>` côté document-service et le
+  même jeton dans `DOCUMENT_SERVICE_JETON_DE_SERVICE` côté comptabilité (aucun compose versionné ne portait déjà
+  `bilan-service:` pour document-service : `.env.example` documente la variable). `ARRETE_DE_CAISSE` passe le motif
+  des étiquettes neutres sans rien changer. Isolation entre appelants prouvée dans les deux sens (unitaire et e2e :
+  404 sur la référence de l'autre) ; unitaires 17/17, e2e rangement 24/24, mutation (appelant retiré) rouge. Aucune pile Docker.
 
 - **← C (01/12, STORY-1104, D-1104-14 et 15) : `document-service` — ranger les documents du dossier de financement —
   servie** (STORY-1213, prospera-ocr-service #48, `dev` `95a9466` ; fiche `stories/STORY-1213.md`). Rangement
