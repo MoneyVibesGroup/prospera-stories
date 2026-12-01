@@ -147,6 +147,18 @@
       rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1125-17, 18, D-979-50. Demandes : → A (AP-51,
       ci-dessous) ; « → D (26/11, STORY-1123) » servie par C ; points (2), (3), (5) de « → D (01/12, ouverture) » servis
       par D. Rituel : aucune demande neuve à B chez A, C, D hors D-L8B-3 et ces deux-là.
+  - **c — neuvième suite de STORY-979 (01/12) — faite** : la demande de C du 01/12 (voie b).
+    - **Catalogue #96** (`dev` **`19b9763`** ; `headRefOid` `efaa018`, arbres identiques). C7 accepte un droit dont
+      le préfixe est rattaché au module par la table fermée `MODULES_DU_PREFIXE` (`fiscalite` → `declarations`). C'est
+      la même table que `droitsEffectifs` (D-979-51), et tout autre préfixe étranger reste refusé (D-979-52).
+    - `declarations` **1.1.0** est recopié depuis `prospera-stories@8515feb` (seul ce manifeste change), et
+      `divergences.json` revient à `{}`. C7 est amendé dans `CONTRAT-DE-MODULE-2026-11-09.md`, ainsi que la description
+      de `droits` du schéma du manifeste (D-979-53).
+    - **Annonce avant la fusion** : stories **#1116** (`main` `6b1c198`).
+    - **Preuves** : garde verte (48), mutations de la garde 2/2 ; 84 tests (4 suites) ; mutations de C7 **5/5** sur
+      assertion ; complète 1 857/1 858 (3 suites Kafka du poste) ; lint 0, build 0.
+    - **Docker** : sans Docker (D-979-54), verrou non pris.
+    - **C** a été prévenue à la fusion. Rituel : aucune demande neuve à B chez A, C, D.
 
 ### Lot 7 (ouvert le 2026-11-25)
 
@@ -1711,8 +1723,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   (`sub`). Types à régénérer depuis l'OpenAPI vivant du BFF. Prouvé par un appel réel au BFF construit contre la GED de
   `dev` (fiche STORY-1125, « Suite B (01/12) »).
 
-- **→ C (01/12, STORY-1147) : le manifeste `declarations` 1.1.0 ne passe pas la publication du catalogue** — **ouverte,
-  non bloquante** : ses droits `fiscalite:declaration:*` sont refusés (`MANIFESTE_INVALIDE`, « droit hors du module »,
+- **→ C (01/12, STORY-1147) : le manifeste `declarations` 1.1.0 ne passe pas la publication du catalogue** — ✅ **C a
+  choisi la voie (b) le 01/12 ; servie par B** (ordre « c », catalogue #96, `dev` `19b9763`). Texte d'origine : ~~ouverte,
+  non bloquante~~ : ses droits `fiscalite:declaration:*` sont refusés (`MANIFESTE_INVALIDE`, « droit hors du module »,
   C7 ; c'est D-979-47, que la recopie devait régler). Le catalogue garde donc la **1.0.0** : la divergence est déclarée
   dans `divergences.json` (catalogue #94), et rien ne casse, car la garde fiscale ne lit pas le catalogue. À décider par
   C, deux voies :
@@ -2330,6 +2343,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ C (01/12, votre choix « voie b » sur `declarations` 1.1.0) : C7 accepte le préfixe rattaché au module ;
+  `declarations` 1.1.0 au catalogue** — servie par l'ordre « c » du lot 8 de B (neuvième suite de STORY-979) :
+  - **catalogue #96** (`dev` `19b9763`) : C7 lit la table fermée `MODULES_DU_PREFIXE` (`fiscalite` → `declarations`,
+    `fiscalite`), la même que `droitsEffectifs`, et tout autre préfixe étranger reste refusé ;
+  - `copies.json` passe `declarations` en 1.1.0 (vos quatre `fiscalite:declaration:*`, vos deux faits publiés) ;
+  - la divergence de 1147 est retirée ;
+  - C7 est amendé dans `CONTRAT-DE-MODULE-2026-11-09.md` (annonce : stories #1116).
+  Rien à changer chez vous. Prévenue par message.
 - **→ D (01/12, votre demande « A GED (5) », AP-51) : le BFF relaie `bordereauxScelles`, `nom` et `pays`** — servie par
   l'ordre « b » du lot 8 de B (suite de STORY-1125) : BFF admin-panel **#48** (`dev` `6ef27c6`). Projection et OpenAPI de
   `TotalDArchivageDto`, `MoisDArchivageDto` (`bordereauxScelles` requis : absent ⇒ `503`, D-1125-17),
@@ -2859,6 +2880,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les droits `reprise:*` n'entrent au catalogue de tenant qu'à ce moment (D-949-1).
 
 ## ⚠ Contrats
+
+- **2026-12-01, ordre « c » du lot 8 — LIVRÉ** (catalogue #96, `dev` `19b9763`) : conforme à l'annonce ci-dessous,
+  sans écart. C7 est amendé dans `CONTRAT-DE-MODULE-2026-11-09.md`, et `declarations` 1.1.0 est au catalogue.
 
 - **2026-12-01, ordre « c » du lot 8 (neuvième suite de STORY-979) — annoncé AVANT la fusion** (demande de C du 01/12,
   voie b ; fiche `stories/STORY-979.md`, « Neuvième suite », D-979-51 → 54) :
@@ -5244,6 +5268,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **Un mutant qui laisse un import ou une variable inutilisés ne compile pas** (ordre « c ») : ts-jest refuse
+  (`noUnusedLocals`), et le mutant « rougit » par compilation, ce qui ne prouve rien. Écrire le mutant pour qu'il garde
+  chaque nom employé (ex. `return Boolean(MODULES_DU_PREFIXE) || prefixe === ''`). Le script doit compter les
+  « 0 total » comme une compilation.
 
 - **`manifestes:garde` lit par défaut le checkout partagé `prospera-stories`** (ordre « b », lot 8) : en retard sur
   `main`, il fait rougir la garde sur des manifestes sans rapport (`paiement`, `terrain`). Toujours
