@@ -1795,7 +1795,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   (`document-service`, hors de `ged` ; demande de C, D-1104-14 et 15). Fiche `stories/STORY-1213.md`, D-1213-1 → 12.
   Routes de **service** (jeton de service seulement : tout jeton d'utilisateur, du cabinet ou d'un client, `401
   JETON_DE_SERVICE_REQUIS`), sous `/api/v1/service/organisations/{o}/dossiers/{d}/fichiers` :
-  - `POST` (octets bruts en flux, `application/octet-stream` ; `?cible=&cibleId=` neutres ; `X-Nom-Fichier`,
+  - `POST` (octets bruts en flux, `application/octet-stream` ; `?cible=&cibleId=&origine=` neutres, dont `GENERE` du plan de trésorerie de 1110 ; `X-Nom-Fichier`,
     `Idempotency-Key` facultatifs) → `201 FichierRange` (`200` : même clé, mêmes octets) ; PDF, JPEG, PNG, DOCX, XLSX
     (type réel) ; 20 Mio au plus (`413 FICHIER_TROP_VOLUMINEUX`) ; envoi coupé : `400 ENVOI_INTERROMPU`, rien d'écrit ;
     `409 CLE_DEJA_EMPLOYEE`, `415 FORMAT_NON_PRIS_EN_CHARGE`, `404 DOSSIER_INTROUVABLE`.
@@ -1804,7 +1804,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     DOCX et XLSX convertis en PDF ; `422 APERCU_INDISPONIBLE`, `details.raison` `CONVERSION_NON_SERVIE` |
     `CONVERSION_ECHOUEE`), `DELETE …/{ref}` (`204`, idempotent : octets effacés, trace `RETIRE` gardée).
   - `FichierRange` = `{ ref, organisationId, dossierId, appelant, cible, cibleId, nom, mime, taille, empreinteSha256,
-    rangeLe, statut (RANGE | RETIRE), retireLe }`. Hors portée (autre organisation, autre dossier, autre appelant) : `404
+    rangeLe, statut (RANGE | RETIRE), retireLe }` (et `origine`). L'aperçu `TABLEAU` d'un tableur généré reste à bilan (D-1213-13). Hors portée (autre organisation, autre dossier, autre appelant) : `404
     FICHIER_INTROUVABLE`, corps identique à l'inconnue.
   - **Pour C** : l'adaptateur derrière `EntrepotDeFichiers` (`ranger` → `POST`, `lire` → `GET …/contenu`, `404`/`410`
     → `null`, `retirer` → `DELETE`) et la reprise des octets déjà rangés (D-1213-12 : `Idempotency-Key:
