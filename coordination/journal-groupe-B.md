@@ -2755,6 +2755,29 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## ⚠ Contrats
 
+- **2026-12-01, STORY-1142 (lot 8, n° 1) — le plan SYSCOHADA révisé complet, relevé dans le texte officiel, annoncé
+  AVANT la fusion** (fiche `stories/STORY-1142.md`, D-1142-1 → 14 ; branches `MNV-1142` poussées : bilan `15bd861`,
+  balance `555dd81`, comptabilité `f917a48`, catalogue `290bed6`). **Fichiers communs (D-L8-1, « ⚠ Communs »)** : dans
+  `bilan-service` (dossier de B : la copie du plan), `scripts/referentiels/build.mjs`, les sources
+  `plan-comptable-syscohada-2.4.json` (copie à l'octet de balance), `table-de-passage-syscohada-2.4.json`,
+  `table-de-passage-smt-1.1.json`, les assets `syscohada-revise-2.4.json` et `smt-togo-1.1.json`, le registre, le pont de
+  consolidation, `CompteReferentielDto` ; dans `balance-service`, les deux assets et le registre ; dans la comptabilité,
+  `plans-publies.json`. Aucune migration, aucun topic, aucun manifeste, aucune route neuve. **→ C** : information
+  (`bilan-service` partagé ; rien de ton dossier ne change ; les paquets `@2.1` → `@2.3`, zone franche et SMT 1.0 restent à
+  l'octet) et une décision à prendre (2393 / 2394 / 2395, D-1142-8, « Demandes ») ; **→ D** : le miroir de `dossier-service`
+  (« Demandes ») ; **→ A** : information (types de bilan).
+  - **`syscohada-revise@2.4`** (`e7a3d1a3…`) et **`smt-togo@1.1`** (`e92560dd…`), bumps : plan de 1 410 comptes (classes
+    1 à 9), libellé du texte, et par compte `sensNormal` (`DEBIT` | `CREDIT` | `MIXTE`), `categorie` (`BILAN` |
+    `GESTION` | `HAO` | `HORS_BILAN` | `ANALYTIQUE`), `page` ou `horsTexte` — facultatifs, absents des autres paquets.
+    Tables : celles de `@2.3` / `@1.0` plus 404, 413, 415 (aucun préfixe ne change de poste). `@2.1` → `@2.3`,
+    `smt-togo@1.0` inchangés à l'octet.
+  - **OpenAPI de `bilan-service`** : `CompteReferentielDto` + `sensNormal`, `categorie`, `page`, `horsTexte` (facultatifs).
+  - **`balance-service`** : pont `SN` `['2.4', '2.3', '2.2', '2.1']`, `SMT` `['1.1', '1.0']` ; la cible d'un refus
+    `REFERENTIEL_NON_HABILITE` devient `syscohada-revise@2.4` / `smt-togo@1.1` ; 413, 415, 404 réévaluables en devises.
+  - **Comptabilité** : `plan-publie@1` inchangé dans sa forme ; SN ← `@2.4`, SMT ← `@1.1`.
+  - **Catalogue** : seize couples packagés ; packs `distributeur` et `cabinet` → `syscohada-revise@2.4` (base déjà semée :
+    `@2.3` reste, `$setOnInsert`).
+
 - **2026-11-27, STORY-1135 (n° 17) — LIVRÉ** (plateforme #46, `fe278b6`, étiquette `contrats-agent-v1.2` ; centrale #6,
   `010bdca` ; agent #5, `b40d965`) : conforme à l'annonce ci-dessous, un écart — **`@prospera/signature` garde la version
   0.1.0** (épinglée à l'octet par `point-de-decision` ; le type du manifeste est un ajout). Aucun lecteur hors de B.
