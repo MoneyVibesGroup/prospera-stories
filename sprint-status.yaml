@@ -349,6 +349,16 @@ reserved_ranges:
       /espace-client/pieces (photo, PDF ou HEIC ; 10 Mo, type réel, doublon par empreinte SHA-256 jugé par dossier ;
       origine CLIENT ; lecture mise en file), champs origine et empreinteSha256 ajoutés à GET /dossiers/{d}/pieces.
       Départ document cc5ad5a. Détachée de la plage 1171 → 1189 (entrée propre).
+  - range: "STORY-1176"
+    status: "in-progress"
+    owner: "Groupe D, lot 8 n° 5 — le cabinet demande des pièces au client, et suit la demande (document-service, titulaire D ; EPIC-278, 8 points)"
+    source_doc: "prospera-stories/stories/STORY-1176.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1176-1 → 12, Q-D-43) ; contrat annoncé (« ⚠ Contrats »
+      du journal de D) : demandes de pièces (motif, échéance, lignes ; OUVERTE → PARTIELLE → SATISFAITE ou CLOSE),
+      routes du cabinet par dossier et par portefeuille, routes du client (GET /espace-client/demandes, ligne au dépôt,
+      PUT et DELETE /espace-client/pieces/{id}/ligne). Départ document 6c25e1a. Détachée de la plage 1171 → 1189.
   - range: "EPIC-281"
     status: "RÉSERVÉ"
     owner: "Groupe D, lot 8 — CH-P3 l'automatisation de la saisie : règles d'affectation du cabinet, application aux écritures proposées, actions en masse dans le brouillard, écritures récurrentes, lecture des pièces par le modèle de langage"

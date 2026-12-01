@@ -198,6 +198,13 @@
     factures, non bloquante), prévenu par message.
   - **Suivante : STORY-1176** (le cabinet demande des pièces au client ; `document-service`), puis **STORY-1213**.
 
+- **STORY-1176** ⏳ 📎 — le cabinet demande des pièces au client, et suit la demande (`document-service`, titulaire D ;
+  worktree `_wt-d-document`, branche `story/1176-demandes-de-pieces`, départ `6c25e1a`). **EN COURS** — fiche
+  `stories/STORY-1176.md` (D-1176-1 → 12, Q-D-43) et contrat annoncés avant le code (« ⚠ Contrats », « ⚠ Communs »).
+  **Rituel (01/12)** : aucune demande neuve à D chez A, B, C dans ce dépôt (celle de C, STORY-1104, est STORY-1213,
+  placée juste après) ; aucune PR ouverte. Sert le reste du point (4) de la demande de A (« Réponses ») : le lien
+  pièce ↔ ligne de demande. Notifications d'une demande : aucune ici, nommées pour 1177 (D-1176-9).
+
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
   STORY-1166) » ; fiche `stories/STORY-1166.md` (« Nommé, non fait », D-1166-11). Aucun identifiant neuf. Sous-session à
@@ -1504,6 +1511,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-01, STORY-1176, avant le code)** — `document-service` (titulaire D, D-L8-1) :
+  **`app.module.ts`** (module neuf `DemandesDePiecesModule`), **`modules/read-models/portee-collaborateur.util.ts`**
+  (fonction neuve `filtrePortefeuille`, `filtrePorteeDossier` inchangée) et `read-models/dossier.gate.ts` (lecture
+  neuve `dossiersDuPortefeuille`), `piece-extraction.repository.ts` (deux lectures neuves, aucune écriture ni
+  suppression), `EspaceClientModule` (trois routes du client, deux champs facultatifs au dépôt) ; **collection neuve**
+  `demandes_de_pieces` (index, dont l'unique partiel sur `piecesRattachees` ; aucune migration de données) ; le
+  recensement de la portée (`test/dossier-portee-collaborateur.e2e-spec.ts`) et l'invariant des routes ouvertes au
+  client ; aucun manifeste, aucun `package.json`, Dockerfile ni variable.
+
 - **FUSIONNÉ (2026-12-01, prospera-ocr-service#46, `dev` `6c25e1a`), conforme à l'annonce, sauf : aucun retrait de
   ligne (garde de conservation) ; `test/dossier-portee-collaborateur.e2e-spec.ts` (recensement) ; ANNONCÉ (2026-12-01,
   STORY-1175, avant le code)** — `document-service` (titulaire D, D-L8-1) :
@@ -1754,6 +1770,27 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-01, STORY-1176, avant le code) — le cabinet demande des pièces au client, et suit la demande**
+  (`document-service`). Fiche `stories/STORY-1176.md`, D-1176-1 → 12. **Rien ne change** pour les routes existantes,
+  sinon des champs facultatifs ajoutés aux pièces du client.
+  - **Cabinet** (`TENANT_ADMIN`, `TENANT_USER` dans son portefeuille ; hors portée : 404 `DOSSIER_INTROUVABLE`) :
+    `POST /api/v1/dossiers/{d}/demandes-de-pieces` `{ motif, echeance, lignes: [{ libelle }] }` → 201 ; `GET
+    …/demandes-de-pieces?etat=` → `{ demandes, aRanger }` ; `GET …/{id}` ; `PUT` et `DELETE
+    …/{id}/lignes/{l}/piece` (`{ pieceId }` = l'`id` de la pièce) ; `POST …/{id}/cloture` `{ motif }` ; portefeuille
+    `GET /api/v1/demandes-de-pieces?etat=&enRetard=`.
+  - **Demande** : `{ id, dossierId, motif, echeance, etat (OUVERTE | PARTIELLE | SATISFAITE | CLOSE), enRetard, lignes:
+    [{ ligneId, libelle, recue, piece? }], recues, attendues, creeeLe, creeePar, satisfaiteLe?, closeeLe?, closeePar?,
+    motifCloture? }` ; l'état se calcule sur les lignes servies ; satisfaite et close sont terminales.
+  - **Client** (`@OuvertAuClient`) : `GET /api/v1/espace-client/demandes?dossierId=` (sans les closes, sans créateur ni
+    motif de clôture) ; `POST /api/v1/espace-client/pieces` + `demandeId`, `ligneId` facultatifs (réponse `ligne?`) ;
+    `PUT` et `DELETE /api/v1/espace-client/pieces/{id}/ligne` ; `GET /espace-client/pieces` : `ligne?` par pièce.
+  - **Refus** : `404 DEMANDE_INTROUVABLE`, `LIGNE_INTROUVABLE`, `PIECE_INTROUVABLE` ; `409 DEMANDE_FERMEE`,
+    `LIGNE_DEJA_SERVIE`, `PIECE_DEJA_RATTACHEE`, `PIECE_RANGEE_PAR_LE_CABINET`, `PIECE_DEJA_DEMANDEE`,
+    `DEMANDE_MODIFIEE`, `DOSSIER_ARCHIVE` ; `400 LIGNES_EN_DOUBLE`, `LIGNE_A_PRECISER` ; `422 ECHEANCE_PASSEE`,
+    `DOSSIER_DU_CABINET`.
+  - **→ A** (information, ici) : FE-167 et FE-168 lisent ces routes au travers du BFF (1179) ; types à régénérer depuis
+    l'OpenAPI vivant. **→ 1177** : aucun fait publié encore (D-1176-9).
+
 - **PUBLIÉ (2026-12-01, prospera-ocr-service#46, `dev` `6c25e1a`) conforme à l'annonce ; ANNONCÉ (2026-12-01,
   STORY-1175, avant le code) — la PME téléverse ses factures elle-même** (`document-service`).
   Fiche `stories/STORY-1175.md`, D-1175-1 → 11. **Rien ne change pour un membre du cabinet** (ses routes, ses refus
@@ -1908,6 +1945,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Questions à l'utilisateur ou au PO
+
+- **Q-D-43 (2026-12-01, STORY-1176, choix par défaut appliqué) — une demande satisfaite est-elle définitive (une
+  pièce mal rangée se corrige par une demande neuve), et une demande close disparaît-elle de l'espace du client ?**
+  Choix retenu : oui et oui (D-1176-5, D-1176-7).
 
 - **Q-D-42 (2026-12-01, STORY-1175, choix par défaut appliqué) — une photo que le cabinet a déjà (même contenu, même
   dossier), renvoyée par le client : refusée ?** **Choix par défaut** : oui, `409 PIECE_DEJA_ENVOYEE` (FE-168, AC-3).
