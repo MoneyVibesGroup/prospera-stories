@@ -571,6 +571,9 @@ seulement.
   (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`). Aucune
   dépendance neuve (`package.json` et lockfile inchangés : Word écrit par le module, PDF par `pdfkit`), aucune migration
   (champ `redaction` du dossier, lu vide s'il manque), aucune collection neuve. B prévenu.
+  **Complément (01/12, avant la fusion)** : les deux comptes de contrôleurs gardés passent à 32 et 37
+  (`test/bilan-dossier-portee-collaborateur.e2e-spec.ts`, `src/modules/read-models/guards/dossier-scope.invariant.spec.ts`),
+  pour le contrôleur neuf `FinancementRedactionController` — les deux nombres seulement.
 - **FUSIONNÉ (2026-12-01, prospera-bilan-service#203, `dev` `4ae9150`, sur `origin/dev` `afcc941`, qui n'a pas bougé)**,
   conforme à l'annonce (migration au démarrage `RepriseDesFichiersFinancement`, OpenAPI, quatre e2e du financement,
   `test/utils/faux-document-service.ts`). B prévenu.
