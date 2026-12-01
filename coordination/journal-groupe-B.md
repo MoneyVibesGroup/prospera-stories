@@ -1333,6 +1333,26 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, STORY-1155 (lot 8, n° 9) — le mobile money a son journal et ses comptes, par portefeuille, annoncé
+  AVANT le code** (fiche `stories/STORY-1155.md`, D-1155-1 → 12). **comptabilité**, routes neuves : `GET
+  /api/v1/dossiers/{d}/portefeuilles` (`dossier:consulter`) ; `POST …/dossiers/{d}/exercices/{e}/portefeuilles`
+  `{ operateur: MIXX_BY_YAS | MOOV_MONEY | AUTRE, operateurDeclare?, numeroMarchand, titulaire: ENTREPRISE,
+  nomDuTitulaire }` (`ecriture:saisir`, 201 : compte du dossier `5520<rang>`, journal du dossier `MM<rang>` de type
+  `MONNAIE_ELECTRONIQUE`) ; `POST …/exercices/{e}/portefeuilles/{id}/fermeture` `{ motif }` (`periode:cloturer`, solde
+  nul exigé). Refus neufs : 422 `TITULAIRE_NON_ENTREPRISE`, `NUMERO_MARCHAND_INVALIDE`, `OPERATEUR_A_DECLARER` ; 409
+  `MONNAIE_ELECTRONIQUE_NON_DECLAREE`, `PORTEFEUILLE_DEJA_OUVERT`, `PORTEFEUILLES_EPUISES`, `PORTEFEUILLE_FERME`,
+  `PORTEFEUILLE_NON_SOLDE`, `ELEMENT_D_UN_PORTEFEUILLE` (routes du plan propre sur le compte ou le journal d'un
+  portefeuille) ; 404 `PORTEFEUILLE_INTROUVABLE`. **`plans-de-journaux@1`** : nature `MONNAIE_ELECTRONIQUE` ajoutée
+  (facultative en partie double, interdite en trésorerie), **SN version 2** = version 1 + journal `MM` ; les exercices
+  ouverts gardent leur version 1. **Plan du dossier** : un journal du dossier peut être de type `MONNAIE_ELECTRONIQUE`
+  (créé par un portefeuille seulement). **`imputation-des-flux@1` SN version 4** : `MOBILE_MONEY` au journal
+  `MONNAIE_ELECTRONIQUE` (banque dans un exercice en version 1) et au portefeuille quand le dossier en a un seul ouvert
+  (plusieurs : ligne à choisir `PORTEFEUILLE_A_CHOISIR`) ; section `monnaieElectronique { racine 552, frais 6317,
+  commissions 7072, virementsInternes 585 }`. Aucun droit neuf, aucun fait. **A** : types à régénérer (FE-162 ; la vue
+  du plan du dossier montre le type `MONNAIE_ELECTRONIQUE` et le journal `MM`). **Fichiers communs de la comptabilité
+  (D-L8-1, « ⚠ Communs »)** : `app.module.ts` (module `portefeuilles`), le manifeste **0.13.0** (route de lecture ;
+  recopie au catalogue et aux sources) ; aucune migration, `package.json` inchangé. Rebasée sur `origin/dev` juste avant
+  la fusion. À part, même dépôt : **#33** stabilise le socle `cloture` (bornes des doublures à 3 s, test seul).
 - **2026-12-01, STORY-1154 (lot 8, n° 8) — LIVRÉ** (comptabilité #31, `dev` `f1df6dd` ; catalogue #110) : conforme à
   l'annonce ; pièce justificative de l'écriture d'écart `ARRETE-<arrêté>` (D-1154-8) ; manifeste 0.12.0 recopié au catalogue.
 - **2026-12-01, STORY-1154 (lot 8, n° 8) — l'arrêté de caisse, avec billetage et procès-verbal, annoncé AVANT le
