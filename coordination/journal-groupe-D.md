@@ -102,6 +102,33 @@
   A « → D (30/11, bloc FE-166 → FE-172) », point (1) (vrai TOTP, 5 essais puis 15 min, jeton de défi) : servie par
   cette story ; l'e-mail au membre réinitialisé est de 1172.
 
+- **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
+  (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
+  STORY-1166) » ; fiche `stories/STORY-1166.md` (« Nommé, non fait », D-1166-11). Aucun identifiant neuf. Sous-session à
+  part, en parallèle de STORY-1171 (worktree de docs `_wt-d-stories-notif`).
+  - **(1) Le ticket des quatre e2e rouges — servi** : prospera-notification-service **#95**, `dev` **`38fe4ea`**
+    (`MNV-TICKET(notification)`). `envois`, `appel-de-service`, `rail-notification` : le module de test fournit le
+    read-model `Utilisateur` qu'`EnvoisService` injecte depuis STORY-651 ; `health` : le faux client Kafka répond à
+    `admin().listTopics` (ce que lit `/health` depuis 937 et 957) au lieu de `describeCluster`. Aucune assertion ne
+    change, aucun fichier de `src/`. Ticket `tickets/TICKET-BACKEND-notification-e2e-rouges.md` : **fermé**.
+  - **(2) Le manifeste `notification` 1.1.0 — servi** (cette PR de docs) : `consomme` rattrapé sur le code —
+    `fiscal.obligation.alerte-echeance` (1165), les cinq `ged.*@1` (1166), et, trouvé en plus, `sinistres.dossier.changed@1`
+    (STORY-1051) ; l'état publié est noté branché (950). `publie` inchangé (`notification.envoi_de_masse.termine` est
+    déclaré dans le code mais publié nulle part : il reste hors du manifeste). **→ B** : recopie au catalogue
+    (« Demandes aux autres groupes »).
+  - **(3) « Money Vibes en est prévenu » du quota dépassé (AP-51, D-1166-11) — évalué, non codé : à placer par
+    l'utilisateur** (recommandation et estimation dans « Réponses aux demandes reçues »).
+  - **Communs** : le manifeste `notification` (« ⚠ Communs ») ; la PR de code n'en touche aucun.
+  - **Preuves** : Node 25 — les quatre suites **4/4, 75 tests** ; mutation du faux Kafka (un `listTopics` qui rejette)
+    ⇒ 3 tests de `health` rouges ; Node 24 (étage `verification`, archive LF) — e2e **20/20 suites, 297/297 tests** (avant :
+    16/20, 229/297) ; lint des fichiers touchés, `tsc --noEmit` 0. §1.5 : sans objet (tests seulement). Arbre fusionné
+    = arbre éprouvé (`dev` n'avait pas bougé). **Verrou Docker** : 02:21 → 02:24 (script autonome, rendu par son
+    `trap`) ; B et C prévenus ; image jetable supprimée, aucun conteneur `grp-d`.
+  - **Servies au passage** (par 1165 et 1166 de C, dans le dépôt prêté) : « ← A (29/11, FE-143) » (le rappel d'un
+    original rendu en retard), le quota de « ← A (30/11, AP-50 → AP-53) » pour le cabinet, « ← B (26/11, STORY-1123) »
+    et « ← C (26/11, STORY-318) » (« Réponses » et « Demandes » ci-dessous).
+  - **Suivante** : celle de la session de groupe (STORY-1171 est en cours dans une autre sous-session).
+
 ### Lot 7 (ouvert le 2026-11-25) — `PLAN-LOT-7-2026-11-24.md` §4
 
 - **Plan** : le dépôt, le social et le premier dépôt réel, **18 stories, 95 points**, dans l'ordre du tableau §4 :
@@ -1808,6 +1835,14 @@
 
 ## Passations
 
+- **← C : `prospera-notification-service` RENDU (2026-12-01, fin de STORY-1166) — constaté par D le 01/12**
+  (sous-session des demandes de C) : `origin/dev` = **`ee1a931`**, exactement le SHA écrit par C (« Passations » de son
+  journal) ; `gh pr list --state open` : aucune PR ; checkout du poste sur `dev`, propre, en retard de 5 (749b3cd) puis
+  avancé par `git pull --ff-only` ; `_wt-c-notification` supprimé par C ; les worktrees « prunable » venus de l'autre
+  poste sont laissés. Retouches de C dans les fichiers de D (dites par C) : `ConsommateurReadModel.lire` reçoit le topic
+  en 3e paramètre facultatif (D-1166-2), la garde `aucun-secret-sur-le-bus.spec.ts` ne nomme plus `numero` seul
+  (D-1166-14). D en est seul titulaire ; prochaine story de D dans ce dépôt : 1177.
+
 - **→ C : `prospera-fiscal-service` RENDU EN ENTIER (2026-12-01, ouverture du lot 8, plan §1.1).** `origin/dev` =
   **`31dd81f`** (MNV-566 de C). Derniers commits de D sur `dev` : 565 (`eff2afe`, #97). **Aucune PR de D ouverte.**
   Le worktree `_wt-d-fiscal` reste en HEAD détachée sur `31dd81f`, propre ; D n'y écrit plus. Seule exception : le
@@ -1823,7 +1858,8 @@
   compris (1163). Ce que D y a laissé : 1138 (rapprochement liasse ↔ balance par `soldesChecksum`), 1139 (repères
   des seize indicateurs, sourcés), 1140 (export C13 en CSV, copies du contrat de B gardées par sha256) ; lot 6 amendé
   1074 → 1078. Les pièges de D dans bilan sont dans « Pièges rencontrés ».
-- **→ C : `prospera-notification-service` PRÊTÉ pour STORY-1165 et 1166 (2026-12-01, plan §1.3).** SHA de départ
+- **→ C : `prospera-notification-service` PRÊTÉ pour STORY-1165 et 1166 (2026-12-01, plan §1.3) — rendu le 01/12 à
+  `ee1a931` (ci-dessus).** SHA de départ
   `origin/dev` = **`749b3cd`** (MNV-1072). **Aucune PR de D ouverte.** C travaille dans un worktree à lui
   (`_wt-c-notification`), jamais dans le checkout de D. C le rend à la fusion de 1166 par une ligne de son journal ;
   D n'en a besoin qu'à 1177.
@@ -2318,6 +2354,14 @@
 
 ## Demandes aux autres groupes
 
+- **→ B (2026-12-01, demandes de C sur notification) : recopier le manifeste `notification` 1.1.0 au catalogue —
+  ouverte, non bloquante.** Source `manifestes/notification.manifest.ts` (`main`, PR de docs des demandes de C) : seul
+  `consomme` change — `fiscal.obligation.alerte-echeance`, `ged.original.retour-en-retard@1`,
+  `ged.conservation.echeance-proche@1`, `ged.quota.depasse@1`, `ged.integrite.ecart@1`, `ged.destruction.changed@1`,
+  `sinistres.dossier.changed@1` (toutes au motif du schéma du catalogue) ; ni droit, ni fait publié, ni dépendance.
+  `copies.json` à regénérer (`manifestes:garde`) à la prochaine passe ; sans la recopie, le catalogue garde la 1.0.0.
+  Prévenu par message.
+
 - **→ B (2026-12-01, demande A GED (5), AP-51) : relayer à la console les ajouts de l'archivage — ouverte, non
   bloquante.** `document-service` rend désormais (annonce « ⚠ Contrats » du 01/12 ; `stories/STORY-1125.md`, « Suite D
   (01/12) ») `bordereauxScelles` (entier ≥ 0) dans `total` et dans chaque `mois`, et `nom`, `pays` (textes facultatifs)
@@ -2436,7 +2480,8 @@
     ce canal, D ajoute `TG × RETENUE-IRPP` par donnée seule (D-331-9). Prévenu par SendMessage.
 
 - **← B : cloche et e-mail des cinq faits `ged.*` de la GED du cabinet (document-service #37 ; demande au journal de B,
-  `main` f760f37) — reçue, hors lot 7, à placer par l'utilisateur.** Rien n'est codé par D.
+  `main` f760f37) — ✅ servie par C au lot 8 (STORY-1166, notification #94, `dev` `ee1a931`, dans le dépôt prêté par
+  D).** Consommateur dédié et porte interne, pas la liste `EVENEMENTS_DECLENCHEURS` (D-1166-1).
 
 - **→ B (2026-11-26, STORY-1140) : publier le contrat de l'export C13 en CSV de `prospera-bilan-service` dans
   `prospera-plateforme/contrats/instance/` — servie (plateforme #41, d68a468)** ; placée par B en demande « e »
@@ -2468,8 +2513,8 @@
     bloque d'ici là.
 
 - **← C : notification sur `fiscal.obligation.alerte-echeance@1` (prévenir le responsable de l'obligation, ou à défaut
-  les associés du cabinet) — reçue, hors lot 7, à placer par l'utilisateur** (2026-11-26, après STORY-318 de C : fiscal
-  #70, `dev` `cefbe20` ; docs #949). Rien n'est codé par D : aucune story du lot 7 ne la porte.
+  les associés du cabinet) — ✅ servie par C au lot 8** (STORY-1165, notification #93, `dev` `45fb9e9`, dans le dépôt
+  prêté par D) (2026-11-26, après STORY-318 de C : fiscal #70, `dev` `cefbe20` ; docs #949).
 
 - **→ C (2026-11-26, pour STORY-349) : STORY-319** (plan §5 : 349 attend 319) — **ouverte**. État constaté au journal de
   C (`origin/main`, 26/11 à 00:40) : 319 **pas commencée**. C est sur STORY-1023 (`balance-service`, annonce `main`
@@ -2863,6 +2908,32 @@
 - **← A (30/11, bloc FE-166 → FE-172), point (1) double authentification** : vrai TOTP, cinq essais puis quinze
   minutes, jeton de défi entre le mot de passe et les jetons — **pris par STORY-1171** (annoncé le 01/12 ; « ⚠ Contrats ») ;
   l'e-mail au membre réinitialisé : STORY-1172. A n'a pas de session sur ce poste : prévenu par ce journal.
+- **← C (01/12, fin de STORY-1165 et 1166), `prospera-notification-service`** (journal de C, « Demandes ») :
+  - **Les quatre suites e2e rouges (ticket) — servie** (2026-12-01 ; notification **#95**, `dev` `38fe4ea` ; ticket
+    fermé). C prévenu par message.
+  - **Le manifeste `notification` (`consomme`) — servie** (manifeste 1.1.0, PR de docs des demandes de C). → B : la recopie
+    au catalogue.
+  - **« Money Vibes en est prévenu » du quota dépassé (D-1166-11) — évaluée, non codée : à placer par l'utilisateur.**
+    Pas un ajout court et sûr : (a) notification n'a pas de destinataire de plateforme — la porte interne n'adresse un
+    message qu'aux membres de l'organisation du fait, et c'est le producteur qui nomme les destinataires (AD-19) ;
+    prévenir Money Vibes, c'est écrire un `Envoi` dans l'organisation de la plateforme à partir du fait d'un cabinet, un
+    passage entre organisations que ce service ne fait nulle part ; (b) qui prévenir chez Money Vibes est un choix du PO ;
+    (c) le message doit nommer le cabinet (une donnée d'un client au journal des envois de la plateforme) ; (d) un modèle
+    système de plus ferme l'inventaire de plusieurs gardes (modèles, porteur de secret, porte interne) et demande sa
+    preuve sur pile. Rien n'est perdu d'ici là : la console lit déjà `depasse` (`GET /api/v1/admin/archivage`) et les
+    associés du cabinet sont prévenus (1166). **Recommandation** : les membres actifs `TENANT_ADMIN` de l'organisation
+    `ORGANISATION_PLATEFORME_ID` (déjà lue par la porte de la plateforme ; aucune liste d'adresses en configuration : un
+    départ se gère par l'IdP) ; un modèle système `archives-quota-depasse-plateforme`, cloche et e-mail, qui dit le nom
+    et le pays du cabinet (read-model d'identité), le volume et le quota, sans identifiant interne ; clé
+    `archives:<eventId>:plateforme` ; dans le consommateur `alertes-archives` de 1166 ; rien à changer dans la GED.
+    **Estimation : 2 points** (une demi-journée : domaine, modèle, gardes, mutations, pile `grp-d`). À placer dans un lot
+    (ou à côté de 1177, même dépôt).
+- **← A (29/11, FE-143) → D : les rappels d'un original sorti et rendu en retard — ✅ servie par STORY-1166 de C**
+  (notification #94, `ee1a931` : `ged.original.retour-en-retard`, cloche et e-mail à chaque palier 1, 7, 30). A n'a pas de
+  session sur ce poste : prévenu par ce journal ; l'écran peut dire que le rappel part.
+- **← A (30/11, bloc console AP-50 → AP-53) → D : `ged.quota.depasse` non consommé — ✅ servie pour le cabinet par
+  STORY-1166 de C** (ses associés reçoivent cloche et e-mail) ; « Money Vibes en est prévenu » (AP-51) : à placer par
+  l'utilisateur (ci-dessus). Les deux autres points (référentiel publié, droits `…:publier`) restent hors de ce dépôt.
 
 - **← B (01/12, ouverture du lot 8 de B), les demandes de A sur `document-service` (journal de A, 29/11 et 30/11)** :
   - **(1) les deux fuites de FE-151 — servie (fuites)** (2026-12-01 ; prospera-ocr-service **#44**, `dev` `e6ce40a` ;
@@ -3014,6 +3085,12 @@
 > OpenAPI, `package.json`, migrations, `read-models/`, copies du paquet, et tout fichier d'un dossier de C) ne change
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
+
+- **ANNONCÉ (2026-12-01, demandes de C sur notification), dans la même PR de docs** — le **manifeste `notification`
+  1.1.0** (`manifestes/notification.manifest.ts`) : seul `consomme` change (sept topics ajoutés, déjà consommés par le
+  code : 1165, 1166, 1051) ; ni droit, ni fait publié, ni dépendance, ni route. Le service n'en a pas de copie
+  (`src/module.manifest.ts` n'existe pas encore) ; **→ B** : la copie du catalogue (`copies.json`). La PR de code
+  (#95) ne touche aucun fichier commun.
 
 - **FUSIONNÉ (2026-12-01, prospera-ocr-service#45, `dev` `cc5ad5a`), conforme à l'annonce ; base à jour (`e6ce40a`),
   arbre de `dev` identique à l'arbre éprouvé ; empreinte notée mise à jour (`sources-des-manifestes.ts`) ;
@@ -5017,6 +5094,14 @@
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **Demandes de C sur notification** :
+  - (1) **Un `@InjectModel` de plus dans `EnvoisService` fait tomber trois suites e2e en entier** (`envois`,
+    `appel-de-service`, `rail-notification` construisent le service à la main, modèle par modèle) : STORY-651 l'avait
+    oublié, et le rouge est resté invisible jusqu'à 1165. Après tout ajout au constructeur, `grep -l getModelToken test/`
+    et fournir le modèle partout (faux `collection()`).
+  - (2) **Les quatre suites se jouent aussi sous Node 25** (aucune ne charge le binding Kafka natif) : un rouge e2e de
+    notification se diagnostique sans Docker ; la preuve de la suite complète reste à l'étage `verification`.
 
 - **Demande A GED (2, 3, 5)** (`document-service`) :
   - (1) **Changer le manifeste `ged` exige de changer son empreinte notée** (`src/socle/manifestes/sources-des-manifestes.ts` :
