@@ -157,6 +157,26 @@ jamais de mémoire de nature sensible sans `ged:sensible:consulter`. Manifeste `
 **Hors de ce correctif** (même demande, « reçus, à suivre » au journal de D) : (2) `indexation.source` et `memoireId`,
 (3) `dossierId`/`fondsNumero` à `POST /lots`, (4) FE-166 → 172, (5) AP-51.
 
+**Livré le 2026-12-01** : prospera-ocr-service **#44**, `dev` **`e6ce40a`** (commit `MNV-FE151(ged)`), conforme à
+l'annonce, sans écart. Fichiers : `src/modules/ged/cabinet/memoire.ts` (apprentissage, `$unset` du dépôt Mongo),
+`memoire.service.ts` (sortie : `boiteDe`, `lisiblePar`), `memoire.controller.ts` (descriptions OpenAPI),
+`cabinet.service.ts` (le plan passé à l'apprentissage), `memoire.service.spec.ts`, `test/ged-cabinet.e2e-spec.ts`.
+
+- **Preuves** (Node 25, aucune n'exige Docker) : `memoire.service.spec` **22/22** — lecture croisée entre deux
+  clients du même cabinet (la suggestion `MEMOIRE_CABINET` du client B ne contient ni l'identifiant ni la cote de la
+  boîte du client A ; le client A retrouve la sienne ; la liste du cabinet), mémoires retenues avant le correctif (boîte
+  à l'étage `CABINET`, bulletin de paie aux deux étages, oubli d'un bulletin) lues par le collaborateur du dossier,
+  l'archiviste sans le droit sensible et l'administrateur, nature hors du plan servi, `$unset` du dépôt Mongo ; e2e
+  **17/17 suites, 225 tests**, dont un test neuf par HTTP avec la vraie chaîne de gardes ; unitaires 118/121 suites
+  (les 3 rouges connues du poste sous Node 25, sans rapport) ; **13 mutations rouges sur leur assertion** (boîte rendue
+  à tous les étages, boîte retenue à l'étage `CABINET`, nature sensible apprise, apprentissage sans garde, nature
+  inconnue lisible, droit sensible ignoré, suggestion du fonds puis du cabinet non filtrées, listes du fonds et du
+  cabinet non filtrées, oublis non filtrés, oubli sans garde, Mongo sans effacement) ; lint des fichiers touchés,
+  `tsc` du build.
+- **Nommé pour plus tard** : les mémoires de nature sensible retenues avant le correctif restent en base (rien n'est
+  effacé) ; le titulaire de `ged:sensible:consulter` peut les oublier. Pas rejoué sur la pile (aucun module, dépendance
+  ni Dockerfile touché).
+
 ## Pourquoi
 
 L'archiviste d'un cabinet indexe chaque pièce versée au fonds d'un client : nature, exercice, tiers, date, montant,
