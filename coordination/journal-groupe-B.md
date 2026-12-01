@@ -79,7 +79,8 @@
   | n1 | STORY-1143 → 1155 (suite) | relais par le BFF des routes de comptabilité servies à A (FE-159 → FE-162) — **rien à relayer** : A appelle `comptabilite-service` en direct |
   | n2 | STORY-1129 (suite) | réponse à A (FE-040, piège 1) : octroyer un module par le moteur dans `e2e/gate/pile.ts` — **répondue** |
   | n3 | STORY-1142 (suite) | socle `plan-du-client` remis au plan officiel — **faite (comptabilité #35, `dev` `e1f68a4`)** |
-  | n4 | STORY-979 (suite) | manifeste `financement` 0.9.0 (STORY-1085 de C) au catalogue — **non faite** : STORY-1085 de C n'est pas fusionnée dans bilan à la fin de l'ordre (bilan #205 ouverte ; dernière fusion #204, 1109) ; le catalogue n'est pas touché |
+  | n4 | STORY-979 (suite) | demande de C (STORY-1085, bilan #205, `dev` `174d6bb`) : manifeste `financement` 0.9.0 au catalogue — **faite (#113, `dev` `b9b087f`)** |
+  | o | STORY-979 (suite) | demande de D (STORY-1178, notification #100, fusionnée) : manifeste `notification` 1.3.0 au catalogue — **faite (#113, `dev` `b9b087f`)** |
   | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
   | 2 | STORY-1147 | le mois se clôt et se verrouille |
   | 3 | STORY-1148 | les contrôles avant de clore un mois |
@@ -355,7 +356,8 @@
       préfixe 5211, et `801100` (le compte 80 n'est au plan ni en SN ni en SMT) pour `COMPTE_SANS_RACINE`. Rien n'est
       affaibli : les listes restent exactes, le refus nomme le numéro. Code du service inchangé.
       Preuve : socle `plan-du-client` 16/16 sur pile `grp-b` neuve (image `verification` depuis la branche poussée, 88 s) ; prettier, eslint, `tsc` 0 ; verrou Docker 22:27 → 22:30, rendu ; C et D prévenus.
-    - **n4** — **non faite** : STORY-1085 de C n'est pas fusionnée dans bilan à la fin de l'ordre (bilan #205 ouverte ; dernière fusion #204, 1109) ; le catalogue n'est pas touché.
+    - **n4** — **faite le 01/12** (reprise de l'ordre : STORY-1085 fusionnée depuis dans bilan, #205, `dev` `174d6bb`) : catalogue **#113** (`dev` `b9b087f`), `financement` 0.9.0, sha256 sur LF `1eb2b441…bf911` vérifié sur `prospera-stories@72f2191` ; deux lectures de plus (exigences, demandes-pieces/message), aucun droit, aucun fait.
+    - **o — faite le 01/12** : même PR catalogue **#113** (`dev` `b9b087f`), `notification` 1.3.0, sha256 sur LF `d5f4aff1…43966` vérifié sur `prospera-stories@118aa67` (identique sur `origin/main`) ; seul `consomme` change (+ `document.commentaire.mentionne@1`). Seuls financement et notification recopiés (garde verte contre `origin/main`, 48 manifestes ; jest manifeste 93/93).
 
 ### Lots 1 à 7
 
@@ -1367,6 +1369,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   catalogue **#111** (`dev` `f04a352`), sha256 sur LF `64813613…907144` vérifié sur `prospera-stories@46a4908` ; cinq lectures
   de plus (documents-generes, documents-generes/{docId}, …/historique, questionnaire, identite-entreprise), aucun droit,
   aucun fait ; seul `financement` recopié (garde verte contre `origin/main`, 48 manifestes). Rien à faire chez vous.
+- **→ C (01/12, STORY-1085) : manifeste `financement` 0.9.0 au catalogue** — servi par l'ordre « n4 » du lot 8 de B :
+  catalogue **#113** (`dev` `b9b087f`), sha256 sur LF `1eb2b441…bf911` vérifié sur `prospera-stories@72f2191` ; deux lectures de
+  plus (exigences, demandes-pieces/message), aucun droit, aucun fait ; seuls `financement` et `notification` recopiés (garde verte
+  contre `origin/main`, 48 manifestes). Rien à faire chez vous.
+- **→ D (01/12, STORY-1178) : manifeste `notification` 1.3.0 au catalogue** — servi par l'ordre « o » du lot 8 de B :
+  catalogue **#113** (`dev` `b9b087f`), sha256 sur LF `d5f4aff1…43966` vérifié sur `prospera-stories@118aa67` (identique sur
+  `origin/main`) ; seul `consomme` change (+ `document.commentaire.mentionne@1`), aucun droit, aucun fait. Rien à faire chez vous.
 - **→ D (01/12, STORY-1171) : la double authentification aux BFF et à la recette** — servie par l'ordre « e » du lot 8
   de B (suite de STORY-917) : (2) `prospera-recette` **#39** (`dev` `3dd6b39`) : `SECOND_FACTEUR_CLE` à `auth-service`
   et `auth-essai`, tirée par le paquet (`npm run pile` / `recette`) dans `.recette/` ; un compose lancé à la main la
