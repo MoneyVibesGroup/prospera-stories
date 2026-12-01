@@ -125,6 +125,31 @@ bilan #200, `dev` `90491ad`) : la cible `GARANTIE` s'ajoute à `PROFORMA` — d'
   **déposé** passe par la conversion (D-1213-10). Raison : un aperçu métier (des lignes lues) n'est pas un rangement
   neutre ; le servir ici obligerait le rangement à connaître les classeurs de bilan.
 
+- **Relecture de C (01/12, sur `88bad83` de bilan) : d'accord, quatre remarques, intégrées ci-dessous (D-1213-14 → 17).**
+  C étend son port en `ranger(octets, { cible, cibleId, origine, nom })` ; `organisationId` = la claim `org` du
+  membre ; clé de reprise `bilan-fichier:<fichierId>` ; le mode `TABLEAU` reste chez bilan (D-1213-13).
+- **D-1213-14 — Les octets de l'aperçu, par une route de service : `GET …/fichiers/{ref}/apercu/contenu`.** Elle rend
+  le PDF à afficher : le PDF converti pour un DOCX ou un XLSX, l'original pour un PDF, un JPEG ou un PNG (`Content-Type`
+  de ce qui est servi, `Content-Length`, `X-Empreinte-Sha256` des octets servis, `Content-Disposition: inline`) ;
+  mêmes refus que `…/apercu` (`404`, `410`, `422`, `503`). Raison : bilan sert l'aperçu sous la session de son membre
+  (D-1104-15 : aucune URL non authentifiée), et l'endpoint `MINIO_PUBLIC_*` n'est pas joignable depuis le conteneur de
+  bilan. L'URL signée de `…/apercu` reste pour les autres appelants.
+- **D-1213-15 — Deux conversions en même temps.** Une conversion à la fois. Une demande du **même** fichier pendant
+  qu'il se convertit attend la même conversion (aucune seconde conversion). Une demande d'**un autre** fichier attend
+  son tour **60 s au plus** (puis sa conversion, 60 s au plus : 120 s au pire) ; au-delà, ou si quatre demandes
+  attendent déjà, `503 CONVERSION_OCCUPEE` avec `Retry-After: 30`. Bilan règle son délai d'attente à 125 s au moins et
+  traduit le `503`. Un aperçu déjà converti se sert sans attendre (il est gardé).
+- **D-1213-16 — Le dossier n'est vérifié qu'au rangement.** Le read-model `dossiers_dossier` garde un dossier archivé
+  (seul son `statut` change) : ranger dans un dossier archivé est accepté (bilan en décide). **Lire, l'aperçu et le
+  retrait ne consultent pas le read-model** : ils se servent de la référence seule, sous (organisation, dossier,
+  appelant) ; un dossier archivé, ou même absent du read-model, ne les empêche pas (la reprise passe). Un dossier tout
+  juste créé et pas encore projeté (quelques secondes) : `404 DOSSIER_INTROUVABLE` au rangement ; l'appelant rejoue
+  avec la même `Idempotency-Key` après une courte attente (aucun doublon possible).
+- **D-1213-17 — Une clé rejouée sur une référence retirée : `409`.** `Idempotency-Key` déjà employée par une
+  référence `RETIRE` : `409 CLE_DEJA_EMPLOYEE` avec `details: { ref, statut: 'RETIRE' }`, même avec les mêmes octets
+  (une référence retirée ne se rend plus ; ses octets sont effacés). Même clé et mêmes octets sur une référence
+  `RANGE` : `200` et la même référence ; autres octets ou autre dossier : `409 CLE_DEJA_EMPLOYEE`.
+
 ## Contrat annoncé avant le code
 
 `document-service`, préfixe `/api/v1/service/organisations/{organisationId}/dossiers/{dossierId}/fichiers`, en-tête
@@ -135,7 +160,8 @@ bilan #200, `dev` `90491ad`) : la cible `GARANTIE` s'ajoute à `PROFORMA` — d'
 | `POST …/fichiers` (corps : octets bruts ; `?cible=&cibleId=&origine=` ; en-têtes facultatifs `X-Nom-Fichier` (UTF-8 encodé en pourcentage, 200 caractères), `Idempotency-Key`) | range | `201` (`200` : même clé, mêmes octets) `FichierRange` ; `400 FICHIER_VIDE`, `PARAMETRE_INVALIDE`, `ENVOI_INTERROMPU` ; `404 DOSSIER_INTROUVABLE` ; `409 CLE_DEJA_EMPLOYEE` ; `413 FICHIER_TROP_VOLUMINEUX` (`details.maxOctets` 20 971 520) ; `415 FORMAT_NON_PRIS_EN_CHARGE`, `CORPS_OCTETS_ATTENDU` |
 | `GET …/fichiers/{ref}` | la référence | `200 FichierRange` (retirée comprise) ; `404 FICHIER_INTROUVABLE` |
 | `GET …/fichiers/{ref}/contenu` | les octets à l'identique | `200` (`Content-Type` réel, `Content-Length`, `X-Empreinte-Sha256`, `Content-Disposition: attachment`) ; `404` ; `410 FICHIER_RETIRE` ; `500 EMPREINTE_DIVERGENTE` |
-| `GET …/fichiers/{ref}/apercu` | de quoi afficher | `200 { mode, url, expireLe, pages: null }` ; `404` ; `410` ; `422 APERCU_INDISPONIBLE` (`details.raison` `CONVERSION_NON_SERVIE` ou `CONVERSION_ECHOUEE`) |
+| `GET …/fichiers/{ref}/apercu` | de quoi afficher | `200 { mode, url, expireLe, pages: null }` ; `404` ; `410` ; `422 APERCU_INDISPONIBLE` (`details.raison` `CONVERSION_NON_SERVIE` ou `CONVERSION_ECHOUEE`) ; `503 CONVERSION_OCCUPEE` (`Retry-After: 30`, D-1213-15) |
+| `GET …/fichiers/{ref}/apercu/contenu` | les octets à afficher (D-1213-14) | `200` (PDF converti, ou l'original d'un PDF ou d'une image ; `X-Empreinte-Sha256` de ce qui est servi) ; `404` ; `410` ; `422` ; `503 CONVERSION_OCCUPEE` (`Retry-After: 30`) |
 | `DELETE …/fichiers/{ref}` | retire | `204` (idempotent) ; `404` |
 
 `FichierRange` = `{ ref, organisationId, dossierId, appelant, cible, cibleId, origine, nom, mime, taille, empreinteSha256,

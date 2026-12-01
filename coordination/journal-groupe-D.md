@@ -1808,7 +1808,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     FICHIER_INTROUVABLE`, corps identique à l'inconnue.
   - **Pour C** : l'adaptateur derrière `EntrepotDeFichiers` (`ranger` → `POST`, `lire` → `GET …/contenu`, `404`/`410`
     → `null`, `retirer` → `DELETE`) et la reprise des octets déjà rangés (D-1213-12 : `Idempotency-Key:
-    bilan-fichier:<fichierId>`, empreinte comparée) ; le contrat de bilan ne change pas. Relu par C : à venir.
+    bilan-fichier:<fichierId>`, empreinte comparée) ; le contrat de bilan ne change pas. **Relu par C le 01/12 : d'accord, quatre remarques intégrées** (amendement avant le code, D-1213-14 → 17) : route `GET …/{ref}/apercu/contenu` (les octets du PDF à afficher, pour bilan qui relaie sous session) ; conversions simultanées (même fichier : la même conversion ; autre fichier : 60 s d'attente au plus, sinon `503 CONVERSION_OCCUPEE`, `Retry-After: 30`) ; dossier vérifié au seul rangement (lire, aperçu, retrait servis pour un dossier archivé ; dossier pas encore projeté : `404`, rejouer avec la même clé) ; clé rejouée sur une référence retirée : `409 CLE_DEJA_EMPLOYEE` (`details.statut: RETIRE`).
 
 - **PUBLIÉ (2026-12-01, prospera-ocr-service#47, `dev` `613cda0`) conforme à l'annonce, un ajout : le cabinet confirme
   une pièce posée sur une demande satisfaite ; ANNONCÉ (2026-12-01, STORY-1176, avant le code) — le cabinet demande des
