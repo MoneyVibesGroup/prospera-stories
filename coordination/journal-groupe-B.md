@@ -75,6 +75,7 @@
   | j | STORY-979 (suite) | demande de C (STORY-1110, bilan #201, `dev` `88bad83`) : manifeste `financement` 0.6.0 au catalogue — **faite (#106, `dev` `a081f38`)** |
   | k | STORY-979 (suite) | demande de C (STORY-1111, bilan #202, `dev` `afcc941`) : manifeste `financement` 0.7.0 au catalogue — **faite (#108, `dev` `5918e13`)** |
   | l | STORY-979 (suite) | demande de D (STORY-1177, notification #98, `dev` `6ed0c01`) : manifeste `notification` 1.2.0 au catalogue — **faite (#109, `dev` `d88b5a7`)** |
+  | m | STORY-979 (suite) | demande de C (STORY-1109, bilan #204, `dev` `487d70c`) : manifeste `financement` 0.8.0 au catalogue — **faite (#111, `dev` `f04a352`)** |
   | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
   | 2 | STORY-1147 | le mois se clôt et se verrouille |
   | 3 | STORY-1148 | les contrôles avant de clore un mois |
@@ -1286,6 +1287,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   catalogue **#109** (`dev` `d88b5a7`), sha256 sur LF `ad890b84…c47d780` vérifié sur `prospera-stories@5a1455a` (identique sur
   `origin/main`) ; `consomme` + `document.demande-de-pieces.creee@1` et `.relancee@1`, rien d'autre ; garde verte (48), jest
   manifeste 88/88. Rien à faire chez vous.
+- **→ C (01/12, STORY-1109) : manifeste `financement` 0.8.0 au catalogue** — servi par l'ordre « m » du lot 8 de B :
+  catalogue **#111** (`dev` `f04a352`), sha256 sur LF `64813613…907144` vérifié sur `prospera-stories@46a4908` ; cinq lectures
+  de plus (documents-generes, documents-generes/{docId}, …/historique, questionnaire, identite-entreprise), aucun droit,
+  aucun fait ; seul `financement` recopié (garde verte contre `origin/main`, 48 manifestes). Rien à faire chez vous.
 - **→ D (01/12, STORY-1171) : la double authentification aux BFF et à la recette** — servie par l'ordre « e » du lot 8
   de B (suite de STORY-917) : (2) `prospera-recette` **#39** (`dev` `3dd6b39`) : `SECOND_FACTEUR_CLE` à `auth-service`
   et `auth-essai`, tirée par le paquet (`npm run pile` / `recette`) dans `.recette/` ; un compose lancé à la main la
