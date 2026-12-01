@@ -5,6 +5,91 @@
 
 ## État
 
+### Lot 8 (ouvert le 2026-12-01)
+
+- **Plan** : `PLAN-LOT-8-2026-11-27.md` §2 (validé par l'utilisateur le 27/11) — **la comptabilité tenue, complète**
+  (STORY-1142 → 1164, 23 stories, §2.1), **puis la suite du moteur** (STORY-1190 → 1202, 13 stories, §2.2) : 36 stories,
+  231 points, fin visée la semaine du 14/12. **Lancé par l'utilisateur le 01/12** (« lot 8 group B tu peux débuter »).
+  Une sous-session neuve par story (`REGLES-DES-GROUPES.md` §1.2).
+- **Poste** : inchangé (plan §1.4) — B, C et D sur ce poste et le verrou `MoneyVibes_Apps\.verrou-docker` ; piles
+  `grp-b` seulement ; tout travail Docker dans un script autonome qui rend le verrou à sa fin.
+- **Dépôts de B au lot 8** (plan §1.1) : **`prospera-comptabilite-service`** (reçu de C ; dossiers `import-ecritures`
+  et `automatisation` à D), **`balance-service`** (reçu de C), **`bilan-service` par dossier** (B : la copie du plan de
+  comptes, 1142 ; le jeu d'états et sa part « résultat fiscal », 1163 — le reste à C), le BFF (dossier `espace-client`
+  à D), `prospera-recette` (parcours `espace-client` à D), `platform-catalog-service`, `prospera-plateforme` (part
+  « moteur »), `prospera-paiement-service` (dossier `parrainage` à C), `kyc-service`, `agent-instance`,
+  `centrale-service`, `auth-service` et `dossier-service` (**prêtés à D** pour 1171, 1172, 1174 : §1.3),
+  `apprentissage-service` (à créer par l'utilisateur). **Plus à B** : `document-service` (passé à D, « Passations »).
+  Règle des fichiers communs (D-L8-1) sur les six dépôts partagés.
+- **D-L8B-1 — identifiants** : aucun neuf. STORY-1142 → 1164 (réservées le 26/11) et 1190 → 1202 (réservées par le
+  plan) ; les demandes reçues passent sous la story qu'elles complètent, lettrées comme au lot 7 (D-L7B-2).
+- **D-L8B-2 — une demande adressée à B passe avant la story suivante**, lettrée (« a », « b »…) dans le tableau
+  ci-dessous ; une demande qui demande un chantier neuf (pas une suite d'une story faite) s'écrit « à placer par
+  l'utilisateur » et n'entre pas au lot sans lui.
+- **D-L8B-3 — les demandes de A du 28/11 au 30/11, triées à l'ouverture** (journal de A, « → B » et « → C » du bloc de la
+  comptabilité, qui est à B au lot 8) :
+  1. **`document-service`** (FE-143 : liste des lots et rattachement au fonds ; FE-151 : origine du classement et
+     **deux fuites**, `boiteId`/`cote` d'un autre client dans une suggestion `MEMOIRE_CABINET`, tiers d'une nature
+     sensible ; FE-166 → 172 : empreinte SHA-256, HEIC, lien pièce ↔ ligne de demande ; AP-51 : compteur des archives
+     scellées) : **le dépôt est à D au lot 8** (plan §1.1) ⇒ transmises à D (« Demandes », ci-dessous), les deux fuites
+     en tête. B n'y écrit plus.
+  2. **`auth-service`** (FE-166 → 172 : état intermédiaire du login, rôles `CLIENT_DIRIGEANT` / salarié ; FE-173 → 178 :
+     rôles client des devis) : couverts par 1171 et 1174 de D, qui tient `auth-service` pendant le prêt (§1.3).
+  3. **`prospera-comptabilite-service`** : la demande « → C (30/11, FE-159 → FE-165) » est à B ; **chaque story de
+     §2.1 lit les « Écarts » de la fiche FE qui la porte** (FE-159 : 1143, 1144, 1146 ; FE-160 : 1147 → 1152 ; FE-161 :
+     1150, 1151 ; FE-162 : 1153 → 1156 ; FE-163 : 1158 ; FE-164 : 1159 → 1162 ; FE-165 : 1164) et y répond, ou nomme
+     l'écart pour plus tard. Le fait « encaissement affecté » (FE-159) entre dans **1144**. `GET …/ecritures` sans
+     origine ni fait source, filtre `origine` à étendre (FE-166 → 172) : **dans 1143**, la première story qui pose une
+     origine neuve (`FLUX`) ; l'énumération accepte aussi `IMPORT`, `REGLE`, `RECURRENTE`, `MODELE`, que D émettra.
+     La mémoire des choix qui sait qu'une règle la précède : avec 1204 de D (« → B » si le brouillard doit changer).
+  4. **`balance-service`** : les lignes de la balance N-1 (FE-164) entrent dans **1159** ; la lignée des versions d'une
+     balance (FE-084, non bloquante) attend l'écran FE-125 de A : non placée.
+  5. **`prospera-paiement-service`** (FE-144 : créance au créancier « cabinet », lien vers le compte du cabinet, paiement
+     partiel, PDF figés) : servie avec **1090 de C**, quand C la demande (plan §6).
+  6. **BFF** : le `User-Agent` reporté sur les routes du second code et de l'activation (FE-166 → 172) : servi quand 1171
+     de D publie ces routes (demande lettrée à ce moment).
+  7. **Catalogue** : `parrainage:gerer` (FE-173 → 178) quand 1209 de C le déclare ; « facturation » installable seule
+     chez la PME : avec 1185 de D (recopie du manifeste). SMS (codes, relances) : `notification-service`, à D.
+  8. **Console AP-50 → 53** : un **mécanisme de référentiel à contenu éditable** au catalogue (brouillon, date d'effet,
+     version programmée, version figée, comparaison, relecture tracée) et trois droits `…:publier` : **chantier neuf, à
+     placer par l'utilisateur** (le plan §3.5, D-L8-3, dit que 1085 n'attend pas la console). Question à l'utilisateur
+     ci-dessous (Q-B-L8-1).
+- **D-L8B-4 — `apprentissage-service` n'existe pas au 01/12** (`gh repo list` : absent) : 1201 et 1202 attendent le
+  geste de l'utilisateur (plan §7, 3) ; s'il manque quand B y arrive, elles passent après le lot 8 (« ⏸ dépôt à créer »).
+- **D-L8B-5 — STORY-1145 attend la 1092 de C** (plan §2.1, n° 23) ; si 1092 n'est pas sur `dev` à la fin de §2.1, elle
+  passe après le moteur.
+- **Ordre** :
+
+  | Ordre | Story | Ce que c'est |
+  |:--:|---|---|
+  | a | STORY-1130 (suite, D-L7B-16) | recopie permanente du paquet fiscal Togo 2026 dans `dossier-service` (balance `ab2ad72` et après : empreinte `72d2d6ed…` ou la dernière de `origin/dev`) |
+  | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
+  | 2 | STORY-1147 | le mois se clôt et se verrouille |
+  | 3 | STORY-1148 | les contrôles avant de clore un mois |
+  | 4 | STORY-1143 | la facture émise et l'avoir proposent leur écriture de vente |
+  | 5 | STORY-1144 | l'encaissement affecté propose son écriture de trésorerie, lettrée |
+  | 6 | STORY-1146 | dotations et cessions d'immobilisations |
+  | 7 | STORY-1153 | caisse et monnaie électronique jamais créditeurs |
+  | 8 | STORY-1154 | l'arrêté de caisse, billetage et procès-verbal |
+  | 9 | STORY-1155 | le mobile money a son journal et ses comptes |
+  | 10 | STORY-1156 | les relevés de mobile money, profil déclaré (D-L8-12) |
+  | 11 | STORY-1158 | le fichier des écritures et sa preuve d'intégrité |
+  | 12 | STORY-1149 | régularisations et contrepassation |
+  | 13 | STORY-1150 | dépréciation des créances par ancienneté |
+  | 14 | STORY-1151 | le registre des provisions |
+  | 15 | STORY-1152 | les travaux d'inventaire dans l'ordre |
+  | 16 | STORY-1157 | les anomalies du journal, par règles |
+  | 17 | STORY-1159 | la revue analytique contre N-1 |
+  | 18 | STORY-1160 | la justification des comptes |
+  | 19 | STORY-1161 | le programme de travail de la clôture |
+  | 20 | STORY-1162 | recommandations et contrôle interne |
+  | 21 | STORY-1163 | le résultat fiscal et la liquidation de l'IS (bilan) |
+  | 22 | STORY-1164 | le reporting du mois en une page |
+  | 23 | STORY-1145 | l'écriture de paie du mois (attend 1092 de C) |
+  | 24 → 36 | STORY-1190 → 1202 | la suite du moteur (plan §2.2, dans l'ordre) |
+
+- **Avancement** :
+
 ### Lot 7 (ouvert le 2026-11-25)
 
 - **Plan** : `PLAN-LOT-7-GROUPE-B-2026-11-25.md` (validé par l'utilisateur le 25/11) — première partie : les archives,
@@ -1347,6 +1432,10 @@
 
 ## Dépôts tenus
 
+**Lot 8** (plan du lot 8 §1.1) : **`prospera-comptabilite-service`** et **`balance-service`** (reçus de C),
+`bilan-service` par dossier, le BFF, la recette, le catalogue, la plateforme (part « moteur »), paiement, kyc,
+`agent-instance`, `centrale-service`, auth et dossier (prêtés à D) ; **`document-service` passe à D**.
+
 `prospera-platform-catalog-service`, `prospera-paiement-service`, `prospera-plateforme` (à créer, STORY-931),
 `prospera-notification-service` et `prospera-auth-service` (reçus de A, voir Passations).
 
@@ -1366,6 +1455,24 @@ comptabilité sont à C (D-L6-1). `prospera-dossier-service` et `prospera-paieme
 STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Passations
+
+- **Passé le 2026-12-01 à D, au lot 8 : `document-service`** (`prospera-ocr-service`, module `ged` ; plan du lot 8 §1.1 :
+  D tient 1175, 1176, 1178, 1207). La dernière suite du lot 7 de B (« j ») est fusionnée : `origin/dev` = **`f6c00d6`**
+  (MNV-1124, #43) ; **aucune PR ouverte** ; checkout du poste propre. À lire par D : les pièges de B sur ce service
+  (« Pièges rencontrés » : client de Confluent jamais attendu à l'amorçage, MinIO Chainguard `user: '0'`,
+  `GED_CLE_CABINET`, groupe `ged.fiscal` et sa pause 1 → 30 s, D-1124-34), les fiches STORY-1119 → 1126 et 1124 (suites)
+  pour leurs « nommé pour plus tard », et les demandes de A transmises (« Demandes », 01/12). B n'y écrit plus.
+- **Reçus le 2026-12-01 de C, au lot 8 : `balance-service` et `prospera-comptabilite-service`** (plan §1.1 ; C n'y a
+  aucune story au lot 8). Constaté : balance `origin/dev` = **`1bc539d`** (MNV-566), comptabilité `origin/dev` =
+  **`69ea8ab`** (MNV-FE158) ; **aucune PR ouverte** dans l'un ni l'autre ; checkouts du poste propres. Le paquet fiscal
+  reste à C (D-L7-3) : un changement du paquet est une demande à C. Dans la comptabilité, `import-ecritures` et
+  `automatisation` sont à D (D-L8-1 : D appelle le brouillard et sa validation par leur service).
+- **`bilan-service` par dossier, au lot 8** (plan §1.2) : B y tient la copie du plan de comptes (1142) et la part
+  « résultat fiscal » du jeu d'états (1163) ; C tient le reste. `origin/dev` = **`7f96163`** (MNV-1140, de D) au 01/12.
+- **Prêts à D au lot 8 : `auth-service` (1171, 1172, 1174) et `dossier-service` (1174)** (plan §1.3) : le prêt commence
+  quand D ouvre 1171 ; pendant ce temps, D sert les droits que B demande (`comptabilite:periode:cloturer` de 1147…). B
+  n'a aucune story dans ces dépôts avant 1199 ; la recopie « a » du paquet fiscal dans `dossier-service` se fait
+  **avant** le début du prêt, ou par une demande à D s'il a commencé.
 
 - **Rendu le 2026-11-26 par D, fin de STORY-1141 : `prospera-paiement-service`** (journal de D, « ← B : passation de
   `prospera-paiement-service` (1141) — rendu à B », prospera-stories #973, `main` `9a37c3e`). Constaté le 26/11 (ordre
@@ -1533,6 +1640,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   membre qui reçoit le rôle par défaut (l'API d'administration rend le `tenantRole` stocké, pas le rôle effectif).
 
 ## Demandes aux autres groupes
+
+- **→ D (01/12, ouverture du lot 8 de B) : les demandes de A sur `document-service`, qui est à vous au lot 8** — **ouverte**
+  (journal de A, 29/11 et 30/11 ; détail dans `frontend-stories/FE-143.md`, `FE-151.md`, `FE-166.md` → `FE-172.md`,
+  `AP-51`) : (1) ⚠️ **deux fuites** (FE-151, points 2 et 3) : une suggestion `MEMOIRE_CABINET` et la liste du cabinet
+  rendent `boiteId` et `cote` de la boîte d'un autre client ; un bulletin de paie fait retenir le tiers, rendu à tout
+  membre qui a `ged:piece:consulter` ; (2) `indexation.source` facultatif avec le `memoireId` (FE-151, point 1) ;
+  (3) un `dossierId` ou `fondsNumero` facultatif à `POST /lots` et `GET …/lots?fonds=` (FE-143, avant son code) ;
+  (4) empreinte SHA-256 du contenu, HEIC des iPhone, lien pièce ↔ ligne de demande (FE-166 → 172) ; (5) compteur
+  « archives scellées » et nom du cabinet (AP-51). B ne les sert pas : le dépôt est passé à D (« Passations », 01/12).
 
 - **→ D (27/11, STORY-1124 j) : la route de service du fiscal sous le limiteur par adresse — non bloquante.** — ✅ **servie
   par D** (STORY-562, prospera-fiscal-service **#96**, `dev` `81e7605` ; journal de D, #1065, `main` `02823a8`) :
@@ -4826,6 +4942,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   requis ajouté, un type changé ou une propriété retirée sont refusés (`npm run schemas:compatibilite`, code 1).
 
 ## Questions à l'utilisateur ou au PO
+
+- **Q-B-L8-1 (01/12) — le référentiel à contenu éditable de la console (AP-50 → 53)** : A demande au catalogue un
+  mécanisme de référentiel éditable (exigences bancaires, modèle de lettre de mission, référentiel social) et trois
+  droits `…:publier`. C'est un chantier neuf, hors du plan du lot 8. **Choix retenu par défaut** : non placé au lot 8 ;
+  C lit les versions publiées par paquet en attendant (D-L8-3, D-L8-4). À placer par l'utilisateur (après la comptabilité
+  de B, ou au lot 9).
 
 - **STORY-1131, D-1131-5 — qui exporte les données d'une organisation par défaut ?** (ouverte) **Choix retenu par défaut,
   appliqué** : l'associé du cabinet (donc l'administrateur d'un cabinet et le premier administrateur d'un essai de cabinet)
