@@ -291,12 +291,19 @@ reserved_ranges:
       par empreinte, cinq essais puis quinze minutes. Auth-service prêté par B (départ c6b8e2b ; 1147 servie en tête,
       #54, dev 3d382dd). Détachée de la plage 1171 → 1189 (entrée propre).
   - range: "STORY-1172"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe D, lot 8 n° 2 — le cabinet impose la double authentification, l'associé la réinitialise, la piste la trace (auth-service, prêté par B ; modèle e-mail dans notification-service ; EPIC-277, 5 points)"
     source_doc: "prospera-stories/stories/STORY-1172.md"
     reserved_on: "2026-11-27"
     note: >-
-      EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1172-1 → 12, Q-D-40) ; contrat annoncé (« ⚠ Contrats »
+      🏁 DONE le 2026-12-01 — prospera-auth-service#56 (dev fc2d8df ; prêté par B) et prospera-notification-service#96
+      (dev 2d5bd6a : modèle second-facteur-reinitialise) ; annonce avant le code (docs #1120, main 5fd645d). Règle par
+      organisation (FACULTATIVE, ASSOCIES, TOUS), conduite à l'enrôlement sans session (login, invitation), rafraîchissement
+      refusé au membre visé, retrait imposé refusé, réinitialisation motivée par un associé (sessions fermées, e-mail),
+      piste de l'organisation ; jetons de service non concernés. Node 24 : unitaires 107/107 (1 614), e2e 19/21 (2 rouges
+      connues) ; mutations 28/28 ; pile grp-d saine, preuve HTTP 37/37 sur MongoDB réel (lecture croisée, concurrence,
+      0 secret dans les logs). Q-D-40. Lot 8 de D, n° 2. Suivante : STORY-1174.
+      AVANT : EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1172-1 → 12, Q-D-40) ; contrat annoncé (« ⚠ Contrats »
       du journal de D) : règle par organisation (FACULTATIVE, ASSOCIES, TOUS ; GET et PUT /organizations/me/second-facteur),
       conduite à l'enrôlement sans session (troisième forme du login et de l'acceptation d'invitation, POST
       /auth/login/enrolement et …/confirmation), rafraîchissement refusé au membre visé sans second facteur, retrait
