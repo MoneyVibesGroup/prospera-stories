@@ -272,6 +272,106 @@ financement.manifest.ts` et `ORIGINE.json`. Aucune migration (champs ajoutés, l
   sa **STORY-1213** (id provisoire, juste après 1176, environ 8 points), **hors plan, à trancher par l'utilisateur** ; le
   contrat de bilan et le port `EntrepotDeFichiers` restent tels quels jusque-là ; recopie du manifeste 0.3.0 au catalogue → **B**.
 
+## Suite 1104 bis (01/12) — le rangement passe à `document-service` (groupe C, lot 8, décision D-L8C-2)
+
+Pas d'identifiant neuf : c'est la suite de 1104 que D-1104-14 nommait (« un adaptateur `document-service` remplace
+celui-ci sans toucher au contrat ; la reprise des octets déjà rangés est une étape nommée de ce changement »). Elle se
+fait entre 1111 et 1109, puisque 1109 range des documents générés. Source : STORY-1213 de D (prospera-ocr-service #48,
+`dev` `95a9466` ; contrat D-1213-1 → 17, mode d'emploi « Livré »). Annoncée avant le code ; le contrat de bilan
+(D-1104-9) garde ses routes, ses objets et son manifeste (**M49 reste en 0.7.0**). Il gagne un paramètre facultatif,
+un refus et une raison (D-1104-26, D-1104-27).
+
+- **D-1104-23 — Le port, étendu sans changer le contrat.** `EntrepotDeFichiers` publie son `fournisseur` (`bilan` ou
+  `document-service`) et range avec ce qu'il sait du document : `ranger(octets, { cible, cibleId, origine, nom })`.
+  `lire` et `retirer` ne changent pas. Le document garde `stockage { fournisseur, ref }`, où `fournisseur` est celui de
+  l'entrepôt qui a rangé les octets. Deux adaptateurs :
+  - `EntrepotDeFichiersMongo`, le provisoire de 1104, qui ignore les étiquettes ;
+  - `EntrepotDocumentService`, l'adaptateur HTTP de STORY-1213, qui appelle
+    `/api/v1/service/organisations/{org}/dossiers/{dossierId}/fichiers…`, avec `org` = l'organisation du contexte (la
+    claim `org` du membre) et `dossierId` = le dossier client gardé.
+- **D-1104-24 — Le fournisseur se choisit par configuration, lue dans le module `financement`** (aucun fichier commun de
+  configuration ne change) :
+  - `DOCUMENT_SERVICE_URL` et `DOCUMENT_SERVICE_JETON` posées ensemble ⇒ `document-service` range tout dépôt neuf ;
+  - aucune des deux ⇒ l'entrepôt provisoire, comme avant (rétrocompatibilité, tests) ;
+  - une adresse sans jeton, ou un jeton de moins de 32 caractères ⇒ **le service refuse de démarrer**, avec un message
+    qui nomme la variable. Raison : un repli muet rangerait dans bilan des fichiers qu'on croit chez D.
+
+  Côté `document-service` : `JETONS_DE_SERVICE=bilan-service:<le même jeton>`.
+- **D-1104-25 — Les appels et leurs refus.**
+  - **`ranger`** : `POST …/fichiers?cible=&cibleId=&origine=`, `application/octet-stream`, `X-Nom-Fichier` encodé, et
+    `Idempotency-Key: bilan-document:<identifiant neuf>` tirée une fois par dépôt, la même à chaque réessai.
+    - `404 DOSSIER_INTROUVABLE` (dossier pas encore projeté chez D, D-1213-16) : rejoué avec la même clé après 1 s,
+      2 s puis 4 s, sans doublon possible.
+    - L'empreinte et la taille rendues sont comparées aux octets envoyés ; un écart ⇒ la référence est retirée et le
+      dépôt échoue.
+    - Les refus sont traduits vers les codes de bilan : `413` ⇒ `413 FICHIER_TROP_VOLUMINEUX`, `415` ⇒
+      `415 FORMAT_NON_ACCEPTE`, `400 FICHIER_VIDE` ⇒ `422 FICHIER_ILLISIBLE`. Bilan contrôle d'abord les octets
+      (D-1104-17) : ces trois refus ne se voient qu'en cas de désaccord entre les deux contrôles.
+  - **`lire`** : `GET …/{ref}/contenu`. `404` et `410` ⇒ `null`, donc `404 DOCUMENT_INTROUVABLE`. `X-Empreinte-Sha256`
+    est relue sur les octets reçus.
+  - **`retirer`** : `DELETE …/{ref}`. `204` ou `404` ⇒ fait (idempotent). Le retrait ne sert qu'à défaire un rangement
+    dont la référence n'a pas pu être écrite.
+  - **Panne** : réseau, délai dépassé, `401` ou tout autre statut ⇒ **`503 STOCKAGE_INDISPONIBLE`** (refus neuf). Il ne
+    porte ni jeton ni contenu ; la cause est journalisée.
+  - **Délais** : 60 s par appel, **130 s** pour l'aperçu (D-1213-15 : 120 s au pire).
+- **D-1104-26 — L'aperçu des DOCX et XLSX déposés est servi, relayé par bilan.**
+  - `GET …/documents/{id}/apercu` d'un DOCX, ou d'un XLSX non généré, rangé chez `document-service` : bilan demande
+    `GET …/{ref}/apercu` à D. La conversion est faite et gardée chez D ; son URL signée n'est pas reprise (D-1213-14).
+    Bilan répond `{ mode: 'PDF', url: '…/documents/{id}/fichier?forme=apercu', pages: null }`.
+  - `GET …/fichier?forme=apercu` (paramètre neuf, facultatif, mêmes gardes) relaie `GET …/{ref}/apercu/contenu` :
+    `Content-Type: application/pdf`, `inline`, sous la session du membre. Il n'y a donc toujours aucune URL non
+    authentifiée (D-1104-15). Sans `forme`, ou pour un PDF ou une image, la route rend le fichier tel quel.
+  - Refus traduits :
+    - `422` de D ⇒ `422 APERCU_INDISPONIBLE` avec la `raison` de D (`CONVERSION_NON_SERVIE`, ou **`CONVERSION_ECHOUEE`**,
+      raison neuve) ;
+    - `503 CONVERSION_OCCUPEE` ⇒ **`503 CONVERSION_OCCUPEE`** (refus neuf), avec `details.reessayerDansSecondes` (le
+      `Retry-After` de D, 30) et l'en-tête `Retry-After` ;
+    - `404` ou `410` ⇒ `404 DOCUMENT_INTROUVABLE`.
+  - Inchangé :
+    - un DOCX ou un XLSX encore rangé dans bilan, ou un service sans `document-service`, rend
+      `422 APERCU_INDISPONIBLE` (`CONVERSION_NON_SERVIE`), comme en 1104 ;
+    - le mode `TABLEAU` d'un tableur **généré** reste chez bilan (D-1110-18, D-1213-13) : il relit les octets par
+      `lire`.
+- **D-1104-27 — Lire selon le fournisseur.** Chaque lecture (fichier, aperçu `TABLEAU`) passe par l'entrepôt du
+  `stockage.fournisseur` du document, et non par l'entrepôt configuré :
+  - un document `bilan` se lit dans les morceaux tant qu'ils existent ;
+  - un document `document-service` se lit par HTTP.
+
+  Un document `document-service` sur un service sans configuration rend `503 STOCKAGE_INDISPONIBLE` : il n'est jamais
+  cherché dans les morceaux.
+- **D-1104-28 — La reprise des octets déjà rangés : une migration au démarrage**, `RepriseDesFichiersFinancement`, dans
+  `modules/financement`. B a confirmé le 01/12 qu'aucune autre migration n'est en vol sur bilan.
+  - **Déclencheur et raisons** :
+    - patron de `MigrationBanquesMultiples` (1105) ;
+    - rejouable sans geste humain, donc impossible à oublier dans un environnement ;
+    - aucune route, aucun droit, aucun manifeste.
+
+    Écartés :
+    - une **commande**, à lancer à la main dans chaque environnement avec l'environnement de bilan ;
+    - une **route d'administration**, qui aurait demandé un contrat, un droit et le manifeste.
+  - **Quand** : seulement si `document-service` est configuré ; **sans bloquer** le démarrage (la santé n'attend pas).
+    Une passe démarre au lancement, puis une toutes les 60 s, 10 au plus, tant qu'il reste un échec passager (dossier
+    pas encore projeté, réseau).
+  - **Pour chaque document `stockage.fournisseur: 'bilan'`** (toutes organisations, `COURANT` et `REMPLACE`) :
+    1. relire ses morceaux et vérifier leur SHA-256 contre `sha256` du document (un écart ⇒ non repris, journalisé) ;
+    2. `POST` avec **`Idempotency-Key: bilan-fichier:<fichierId>`**, avec la cible, `cibleId`, l'origine et le nom du
+       document ;
+    3. vérifier l'**empreinte** et la taille rendues ;
+    4. écrire `stockage { fournisseur: 'document-service', ref }`, sous condition que `stockage` soit toujours
+       l'ancien ;
+    5. **alors seulement**, retirer les morceaux de ce fichier.
+
+    Une coupure entre deux étapes se rejoue : même clé ⇒ même référence (`200`), et aucun doublon.
+  - `409 CLE_DEJA_EMPLOYEE` (référence retirée chez D) : non repris, journalisé ; les octets restent dans bilan.
+  - **Les morceaux orphelins** (d'aucun document `bilan`, écrits il y a plus d'une heure : les restes d'un rangement
+    défait dont le retrait a échoué) sont purgés quand la passe ne laisse aucun échec. Aucun dépôt neuf n'en écrit tant
+    que `document-service` est configuré.
+  - La piste : un journal par passe (repris, déjà faits, en attente, refusés). Aucun nom de fichier ni contenu n'est
+    journalisé.
+- **D-1104-29 — C13 inchangé.** `fichiers_financement` reste dans les plans d'effacement et d'export : la collection se
+  vide au fil de la reprise. Les fichiers rangés chez D suivent le plan d'effacement de `document-service` (D-1104-11).
+  AC-4 « rangé par `document-service` » et AC-5 « DOCX et XLSX par conversion » se ferment par cette suite.
+
 ## Hors périmètre
 
 - La lecture automatique (OCR) du pro forma : nommée, sans fiche (journal de A).
