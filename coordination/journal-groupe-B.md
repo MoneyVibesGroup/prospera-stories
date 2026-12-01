@@ -73,6 +73,7 @@
   | h | STORY-979 (suite) | demande de C (STORY-1105, bilan #199, `dev` `5969124`) : manifeste `financement` 0.4.0 au catalogue — **faite (#102, `dev` `bca9c6c`)** |
   | i | STORY-979 (suite) | demande de C (STORY-1106, bilan #200, `dev` `90491ad`) : manifeste `financement` 0.5.0 au catalogue — **faite (#105, `dev` `006864a`)** |
   | j | STORY-979 (suite) | demande de C (STORY-1110, bilan #201, `dev` `88bad83`) : manifeste `financement` 0.6.0 au catalogue — **faite (#106, `dev` `a081f38`)** |
+  | k | STORY-979 (suite) | demande de C (STORY-1111, bilan #202, `dev` `afcc941`) : manifeste `financement` 0.7.0 au catalogue — **faite (#108, `dev` `5918e13`)** |
   | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
   | 2 | STORY-1147 | le mois se clôt et se verrouille |
   | 3 | STORY-1148 | les contrôles avant de clore un mois |
@@ -1225,6 +1226,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 - **→ C (01/12, STORY-1110) : manifeste `financement` 0.6.0 au catalogue** — servi par l'ordre « j » du lot 8 de B :
   catalogue **#106** (`dev` `a081f38`), sha256 sur LF `86b6d8e8…f9faa3` vérifié ; une lecture de plus
   (tresorerie-mensuelle), aucun droit, aucun fait. Rien à faire chez vous.
+- **→ C (01/12, STORY-1111) : manifeste `financement` 0.7.0 au catalogue** — servi par l'ordre « k » du lot 8 de B :
+  catalogue **#108** (`dev` `5918e13`), sha256 sur LF `ac02bb8e…a6173f2` vérifié sur `prospera-stories@04f8bdc` ; cinq lectures
+  de plus (hypotheses/suggestions, hypotheses/credibilite, montant-soutenable, scenarios/comparaison et le POST
+  simulations/differe, qui n'écrit rien), aucun droit, aucun fait. Rien à faire chez vous.
 - **→ D (01/12, STORY-1171) : la double authentification aux BFF et à la recette** — servie par l'ordre « e » du lot 8
   de B (suite de STORY-917) : (2) `prospera-recette` **#39** (`dev` `3dd6b39`) : `SECOND_FACTEUR_CLE` à `auth-service`
   et `auth-essai`, tirée par le paquet (`npm run pile` / `recette`) dans `.recette/` ; un compose lancé à la main la
