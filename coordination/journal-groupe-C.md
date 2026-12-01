@@ -1396,6 +1396,25 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1166), ANNONCÉ avant le code** — **les alertes de l'archiviste arrivent au cabinet**
+  (`prospera-notification-service`, prêté par D ; Kafka consommé). Fiche : `stories/STORY-1166.md` (D-1166-1 → 13).
+  **Aucun contrat existant ne change** : les cinq faits `ged.*` de STORY-1123 sont lus tels que la GED les publie
+  (`schemaVersion` 1 seulement) ; aucune route, aucun topic produit, aucun schéma de `contracts/`.
+  - **Consommateur neuf** : groupe `notification-alertes-archives` (variable facultative `KAFKA_ALERTES_ARCHIVES_GROUP_ID`),
+    un membre abonné à `ged.original.retour-en-retard`, `ged.conservation.echeance-proche`, `ged.quota.depasse`,
+    `ged.integrite.ecart`, `ged.destruction.changed` ; supervisé (`/health`) ; un fait lu plus de 72 h après son
+    `occurredAt` ne part pas.
+  - **Onze modèles système neufs** (`in-app` et `email`, `fr` et `en`), dans `CLES_ADRESSEES_A_UN_MEMBRE` :
+    `archives-original-en-retard`, `archives-echeance-conservation`, `archives-quota-depasse`, `archives-integrite-ecart`,
+    `archives-integrite-journal-rompu`, `archives-destruction-proposee`, `-visee`, `-refusee`, `-accordee`, `-abandonnee`,
+    `-executee` (variables dans la fiche ; ni lien, ni montant, ni identifiant interne).
+  - **Destinataires** : ceux du fait encore membres actifs ; sinon les associés actifs (`TENANT_ADMIN`) ; jamais `par`
+    d'une destruction. Clé d'idempotence `archives:<eventId>`, module appelant `notification-service`.
+  - **Socle** : `ConsommateurReadModel.lire` reçoit le topic en troisième paramètre facultatif (ajout ; les sept
+    consommateurs existants l'ignorent).
+  - **→ D** (titulaire) : information ; la cloche montre ces messages sans changer de forme. **→ B** : la demande « → D
+    (26/11, STORY-1123) » est servie par C dans le dépôt prêté (aucun changement de la GED demandé).
+
 - **2026-12-01 (STORY-1165), PUBLIÉ** (notification #93, `dev` `45fb9e9`) — conforme à l'annonce, une précision : le
   module appelant inscrit sur les envois est **`notification-service`** (celui de la porte interne, STORY-651), pas
   `notification`. Annonce :
