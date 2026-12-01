@@ -1272,6 +1272,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, STORY-1153 (lot 8, n° 7) — un compte de caisse ou de monnaie électronique ne devient jamais créditeur,
+  annoncé AVANT le code** (fiche `stories/STORY-1153.md`, D-1153-1 → 12). **comptabilité** : un refus neuf, 422
+  **`TRESORERIE_CREDITRICE`**, sur deux routes existantes, `POST …/ecritures/{id}/validation` et `POST
+  …/ecritures/{id}/contre-passation` ; `details { compte, date, solde, manque, aNouveauxPasses }` (`solde` négatif : le
+  solde qu'aurait le compte en fin de journée à `date`, la première date, à partir de celle de l'écriture, où il serait
+  créditeur). Comptes visés : la règle `JAMAIS_CREDITEUR` de `controles-de-cloture@1` (SN, SMT : 57, 55 ; CIMA,
+  SFD-BCEAO : aucun). Aucune route neuve, aucun droit, aucun fait ; manifeste inchangé (0.11.0). **A** : types
+  régénérés depuis l'OpenAPI vivant (FE-162, AC-4 : la phrase se construit des `details`, aucun code à l'écran).
+
 - **2026-12-01, STORY-1146 (lot 8, n° 6) — LIVRÉ** (balance #182, `dev` `5a91c89` ; comptabilité #29, `dev` `429136f` ;
   catalogue #107, `dev` `299e4ba`) : conforme à l'annonce ; ajouts : le résultat du contrôle porte `registre[]` (détail
   par compte) ; une classe sans 81x/82x à la table ⇒ ligne `IMPUTATION_A_CHOISIR` (`CLASSE_SANS_COMPTE`) ;
