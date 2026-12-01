@@ -210,12 +210,17 @@ reserved_ranges:
       echeance-fiscale-a-preparer et echeance-fiscale-depassee (in-app et email), destinataires le responsable ou les
       associés (TENANT_ADMIN). Sert la demande « → D (26/11, STORY-318) ». Détachée de la plage 1165 → 1170 (entrée propre).
   - range: "STORY-1166"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 2 — les alertes de l'archiviste arrivent au cabinet : cloche et e-mail sur les cinq faits ged.* de STORY-1123 (prospera-notification-service, prêté par D ; EPIC-267, 3 points)"
     source_doc: "prospera-stories/stories/STORY-1166.md"
     reserved_on: "2026-11-27"
     note: >-
-      EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1166-1 → 13) ; contrat annoncé (« ⚠ Contrats » du
+      🏁 DONE le 2026-12-01 — prospera-notification-service#94 (dev 63ebc71, ee1a931 ; prêté par D, départ 45fb9e9 ;
+      dépôt RENDU à D à ee1a931) ; annonce « ⚠ Contrats » avant le code (docs #1102). Consommateur des cinq faits ged.*
+      (groupe notification-alertes-archives, schemaVersion 1, périmé après 72 h) ; cloche et e-mail aux destinataires de
+      la GED encore membres actifs, sinon aux associés (TENANT_ADMIN), jamais à par ; clé archives:<eventId> ; onze
+      modèles archives-*. Node 24 : unitaires 296/296 suites (4 666), e2e 16/20 (identiques à 45fb9e9, ticket à D) ;
+      mutations 32/32 ; pile grp-c 36/36. Lot 8 de C, n° 2. Suivante : STORY-1167. AVANT : EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1166-1 → 13) ; contrat annoncé (« ⚠ Contrats » du
       journal de C) : consommateur neuf (groupe notification-alertes-archives, cinq topics ged.*), onze modèles système
       archives-* (in-app et email), destinataires ceux du fait encore membres actifs, sinon les associés (TENANT_ADMIN).
       Sert les demandes « → D (26/11, STORY-1123) » de B, « → D (29/11, FE-143) » et « → D (30/11, AP-50 → AP-53) » de A
