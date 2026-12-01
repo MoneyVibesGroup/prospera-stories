@@ -1,0 +1,193 @@
+# STORY-1085 : Ce que la banque exige, et ce qu'il manque
+
+Status: in-progress — **fiche écrite le 2026-12-01** (groupe C, lot 8, n° 11), juste avant le code ; contrat annoncé dans
+« ⚠ Contrats » du journal de C avant le code. La story n'avait pas de fiche : sa source est son bloc de
+`epics-services-cabinet-2026-11-18.md` (AC-1 → AC-5, amendement du 21/11 AC-6 → AC-14).
+
+**Service :** `prospera-bilan-service`, module `financement` (dossier de C) ; lit les pièces du dossier client dans
+`document-service` · **Points :** 8 · **Épic :** EPIC-266 (FR-2, FR-17)
+**Dépend de :** STORY-1104 (contrat des documents, pro forma), STORY-1105 (banques, relation, profil), STORY-1109 (documents
+générés), STORY-1110 (plan mensuel), STORY-1111 (crédibilité, « à justifier ») ; référentiel : **D-L8-3** (version 1 publiée par C).
+**Débloque :** STORY-1086 (le dossier assemblé, un par banque), FE-153 (l'écran des pièces), AP-50 (la console lira puis
+remplacera la version 1).
+**Écran :** FE-153 (étape 3 « Les pièces » de FE-140). **Suite :** STORY-1086.
+
+---
+
+## Pourquoi
+
+Le cabinet ne sait pas, avant d'aller à la banque, ce qu'elle va exiger ni ce qui manque au dossier. Les pièces varient
+selon le profil de l'entreprise (établie ou jeune) et selon la relation avec chaque banque (déjà client ou nouveau client).
+Une bonne part des pièces est **déjà dans Prospera** (statuts, carte fiscale, états validés, emprunts, projection, documents
+générés) : il ne faut pas les redemander.
+
+## Ce qui est attendu
+
+1. Pour chaque banque du dossier, la liste des exigences du référentiel (version gardée par la banque), avec un statut et,
+   pour une pièce fournie, de quoi la voir ; pour une pièce manquante, l'action proposée.
+2. `PRET` refusé tant qu'une exigence bloquante manque ou a expiré, avec la liste par banque.
+3. Le message prêt à envoyer au client (WhatsApp ou e-mail), banque par banque, les pièces communes une seule fois ; la
+   demande enregistrée.
+4. La **version 1 « banque générique UEMOA »** du référentiel des exigences bancaires, publiée comme donnée datée de bilan,
+   lue par un port que AP-50 alimentera (D-L8-3).
+
+## Critères d'acceptation (épic, AC-1 → AC-14)
+
+Repris tels quels de `epics-services-cabinet-2026-11-18.md` (bloc STORY-1085, amendement du 21/11). Le jeu d'essai d'AC-10
+est le tableau `attendu` de `#finPiecesData` du prototype du cabinet : sept cas, écrits en dur dans le test.
+
+| Cas | Total | Fournies | Manquantes | Expirées | Sans objet | Bloquantes | À fournir par banque (BOA / Orabank / Ecobank) |
+|---|--:|--:|--:|--:|--:|--:|---|
+| établie, relations mixtes, incomplet | 27 | 10 | 13 | 1 | 3 | 11 | 13 / 10 / 13 |
+| établie, relations mixtes, complet | 27 | 24 | 0 | 0 | 3 | 0 | 0 / 0 / 0 |
+| jeune, relations mixtes, incomplet | 23 | 7 | 14 | 1 | 1 | 13 | 14 / 11 / 14 |
+| établie, nouveau partout, incomplet | 27 | 10 | 13 | 1 | 3 | 11 | 13 / 14 / 13 |
+| établie, déjà client partout, incomplet | 27 | 6 | 9 | 1 | 11 | 8 | 9 / 10 / 9 |
+| établie, pro forma expiré, complet | 27 | 23 | 0 | 1 | 3 | 1 | 1 / 1 / 1 |
+| établie, crédit de trésorerie, incomplet | 27 | 9 | 13 | 1 | 4 | 11 | 13 / 10 / 13 |
+
+## Décisions retenues par défaut (contestables) — groupe C, 2026-12-01, avant le code
+
+- **D-1085-1 — La version 1 du référentiel (D-L8-3).** Famille `exigences-bancaires-uemoa`, version **`1.0`**, date d'effet
+  **2026-12-01**, publiée par C dans bilan (`src/modules/financement/exigences/referentiel-v1.ts`, une donnée, pas du code
+  de calcul), marquée **`[ASSUMPTION]` « à relire par une banque avant la première vente »** (`aRelire: true`, la mention
+  est rendue avec chaque lecture). Contenu : les **32 exigences** du prototype du cabinet (FE-140, maquette validée le 21/11),
+  en cinq groupes (`ENTREPRISE`, `COMPTES`, `DIRIGEANTS`, `PROJET`, `RELATION`), quatre banques : `UEMOA_GENERIQUE`
+  (les 32, repli de toute banque inconnue du référentiel), `BOA-TG` (31 : sans attestation CNSS), `ORABANK-TG` (32),
+  `ECOBANK-TG` (31 : sans déclaration de patrimoine) ; les décotes des garanties et les seuils de la console (AP-50 §4, §5)
+  y sont publiés comme données, **non lus par cette story** (1106 et 1111 gardent leurs constantes jusqu'à la story qui
+  les fera lire). Libellés génériques : « exercice N-1 » se rend avec l'année (exercice de référence du dossier, N-2 =
+  référence − 1, N-3 = référence − 2 ; AP-50 écart 4).
+- **D-1085-2 — Le port.** `SourceDesExigencesBancaires` : `enVigueur(jour)` (la version dont la date d'effet est la plus
+  récente au plus tard ce jour) et `lire(version)` (`null` si inconnue). Adaptateur livré : `ExigencesPublieesParBilan`
+  (les versions écrites dans bilan, la 1.0 seule). AP-50 fournira l'adaptateur qui lit la console (catalogue, B) sans
+  toucher au calcul.
+- **D-1085-3 — La version gardée par chaque banque (AC-5, D-1105-9).** Une banque **ajoutée** sans `versionReferentiel`
+  prend la version en vigueur à son ajout ; elle ne change plus ensuite (D-1105-9 tient). Une banque ajoutée **avant 1085**
+  (`versionReferentiel: null`) se lit avec la **1.0** (la seule publiée ; rien n'est réécrit, aucune migration). Une
+  version inconnue de la source ⇒ `422 REFERENTIEL_INTROUVABLE` (`details.banqueId`, `details.version`) à la lecture des
+  exigences ; un code de banque absent du référentiel ⇒ la banque générique.
+- **D-1085-4 — Une exigence du référentiel** : `code` (`[A-Z][A-Z0-9_]+`), `groupe`, `libelle`, `bloquante`, `profils`
+  (`TOUS`, `ETABLIE`, `JEUNE`), `regles` par relation (`NOUVEAU_CLIENT`, `CLIENT_MOUVEMENTE` → `REQUISE`,
+  `DEJA_A_LA_BANQUE`, `FOURNIE_PAR_LA_BANQUE`, `SANS_OBJET`), `condition` (`TOUJOURS`, `SI_MATERIEL`,
+  `SI_CA_A_JUSTIFIER`, `SI_DISPONIBLE`), `validiteMois` (3 : extrait RCCM, attestation de régularité fiscale, attestation
+  CNSS, justificatif de domicile ; `null` sinon), `sansObjetSaisissable`. **Réponse à A (30/11, point 1)** : `SI_MATERIEL`
+  (pro forma) et `SI_CA_A_JUSTIFIER` (contrats) sont confirmées ; `SI_JEUNE_SOCIETE` devient **`SI_DISPONIBLE`** (les
+  états des exercices clos d'une jeune société, le plan d'affaires d'une société établie : fournis si Prospera les a,
+  sans objet sinon — le profil, lui, est déjà porté par `profils`).
+- **D-1085-5 — Le calcul, par exigence et par banque** (pur, `exigences/exigences.ts`) : (1) profil différent ⇒ absente ;
+  (2) règle de la relation autre que `REQUISE` ⇒ `DEJA_A_LA_BANQUE`, `FOURNIE_PAR_LA_BANQUE` ou `SANS_OBJET` (motif de la
+  relation) ; (3) condition non remplie ⇒ `SANS_OBJET` (motif de la règle : crédit de trésorerie, aucune hypothèse « à
+  justifier », pièce que Prospera n'a pas) ; (4) reconnaissance ⇒ `FOURNIE` (source, `voir`), `EXPIREE` (date du document
+  + validité < jour, ou pro forma dont la validité est passée) ou `MANQUANTE` (action) ; (5) un **sans objet saisi** par le
+  cabinet l'emporte sur `MANQUANTE` et `EXPIREE`, jamais sur `FOURNIE`. **Vue « toutes les banques »** : une exigence
+  qu'aucune banque ne requiert est `SANS_OBJET` ; sinon le pire statut des banques qui la requièrent (`MANQUANTE` >
+  `EXPIREE` > `FOURNIE`). Compteurs : `fournies`, `manquantes`, `expirees`, `sansObjet` (dont « déjà à la banque » et
+  « fournie par la banque »), `bloquantes` (manquantes ou expirées bloquantes) ; par banque, `aFournir` (manquantes et
+  expirées) et `bloquantes`.
+- **D-1085-6 — La reconnaissance** (table de bilan, par code ; un code neuf de la console se reconnaît par dépôt) :
+  - **pièces du dossier client** (`document-service`, `GET /api/v1/dossiers/{id}/pieces`, jeton du membre relayé) : type
+    `STATUTS` ⇒ « Statuts à jour », `CARTE_CFE` ⇒ « Carte d'immatriculation fiscale (NIF) » — **par référence** (AC-2 :
+    aucun nouveau dépôt, `voir` = la pièce de document-service) ; document-service injoignable ⇒ ces deux pièces restent
+    reconnaissables par un dépôt, la réponse le dit (`piecesDuDossier: 'INDISPONIBLES'`), rien n'est supposé fourni ;
+  - **dépôt** sur la cible `PIECE_EXIGENCE` (contrat de 1104, `cibleId` = le code ; `CODE:banqueId` pour la lettre de
+    demande et l'engagement de domiciliation, une par banque) : toutes les autres pièces à déposer, dont les **versions
+    signées** de la décision des associés, des lettres et de l'engagement (D-1109-6 : la pièce signée est le dépôt) ;
+  - **exercices validés** (jeux d'états `VALIDE` ou `DEPOSE`, AC-3) : états N-1, N-2, N-3 ; absent ⇒ `MANQUANTE`,
+    `IMPORTER_EXERCICE` ; un dépôt ne remplace pas un exercice validé ;
+  - **emprunts** (1084) : le tableau des dettes est toujours fourni (repris des emprunts, `voir` = `EMPRUNTS`) ;
+  - **scénario retenu** (1111) : le prévisionnel ; absent ⇒ `OUVRIR_EDITEUR` ;
+  - **plan mensuel exporté** (1110, document `PIECE_EXIGENCE` / `PLAN_TRESORERIE_MENSUEL`) ; absent ⇒ `GENERER` ;
+  - **documents générés validés** (1109) : note de présentation, plan d'affaires ; généré non validé ⇒ `OUVRIR_EDITEUR`,
+    pas généré ⇒ `GENERER` ;
+  - **pro forma** (1104) : tous rangés avec leur pièce et valides ⇒ `FOURNIE` ; un expiré ⇒ `EXPIREE` ; aucun, ou sans
+    pièce ⇒ `MANQUANTE`, `DEPOSER` ;
+  - actions des pièces générées par 1109 et pas encore signées : `GENERER` tant que le document n'existe pas, `DEPOSER`
+    ensuite (la version signée). Les pièces que 1109 ne génère pas (patrimoine, CV, formulaires de la banque, bilan
+    d'ouverture) : `DEPOSER` (D-1109-1 : leur bouton « Générer » reste inerte).
+- **D-1085-7 — La date d'un document et sa validité (AC-8).** Le dépôt sur `PIECE_EXIGENCE` accepte un champ de
+  formulaire facultatif **`dateDocument`** (`AAAA-MM-JJ`, pas après aujourd'hui ; sinon `400`) : la date portée par la
+  pièce (l'attestation CNSS du 18/10/2025). Absent : la date du dépôt. Expiration = date + `validiteMois` mois (fin de mois
+  bornée) ; `EXPIREE` si elle est passée ; `validiteJusquau` est publié. La date se range sur le document ; la réponse du
+  dépôt ne change pas (elle se lit dans la source de l'exigence).
+- **D-1085-8 — Le sans objet saisi (AC-7, AC-14).** `PUT …/exigences/{code}/sans-objet` `{ motif }` (10 à 300 caractères,
+  sinon `422 MOTIF_REQUIS`) pose le motif pour **toutes les banques** du dossier ; `DELETE` le retire (204). Seule une
+  exigence `sansObjetSaisissable` l'accepte (v1 : les exigences non bloquantes et la déclaration de patrimoine de la
+  caution, qui n'existe pas sans caution) ; sinon `422 SANS_OBJET_INTERDIT`. Un code absent des versions du dossier :
+  `404 EXIGENCE_INTROUVABLE`. Brouillon seul (`409 DOSSIER_FINANCEMENT_NON_MODIFIABLE`).
+- **D-1085-9 — La demande au client (AC-11).** `GET …/demandes-pieces/message?canal=WHATSAPP|EMAIL` rend le texte prêt :
+  les pièces manquantes ou expirées dont l'action est `DEPOSER` (ce que le client doit remettre ; ce que le cabinet génère
+  ou importe n'y est pas), d'abord celles que **toutes** les banques attendent (une seule fois), puis banque par banque ;
+  l'e-mail porte un objet. `POST …/demandes-pieces` `{ canal }` l'enregistre (canal, date, auteur, pièces, texte ; 201) ;
+  rien à demander ⇒ `422 AUCUNE_PIECE_A_DEMANDER`. Les demandes se relisent dans `GET …/exigences` (`demandes`, la plus
+  récente d'abord, 50 gardées). **Aucun envoi par le serveur dans cette story**, ni WhatsApp ni e-mail : `notification-service`
+  (à D) n'a pas d'envoi pour un service ; l'écran ouvre le lien WhatsApp ou le client de messagerie (`envoi:
+  'PAR_LE_CABINET'`). → D (ouverte, après le lot 8) : l'e-mail de la demande par un fait de bilan.
+- **D-1085-10 — `PRET` (AC-4, AC-7).** `BROUILLON` → `PRET` refuse `409 EXIGENCES_BANCAIRES_INCOMPLETES` (après
+  `PROJET_INCOMPLET` et `AUCUNE_BANQUE`) ; `details.banques[]` = `{ banqueId, libelle, exigences: [{ code, libelle,
+  statut }] }`, les seules bloquantes manquantes ou expirées. La garde s'inscrit auprès du service du dossier par un
+  registre (aucune dépendance circulaire) ; un montage sans le module des exigences n'a pas la garde (tests de 1083 → 1109
+  inchangés).
+- **D-1085-11 — La lettre de demande (remplace D-1109-24).** Ses pièces jointes sont les exigences **de sa banque** qui
+  sont à fournir (`FOURNIE`, `MANQUANTE` ou `EXPIREE` pour elle), hors la lettre elle-même, dans l'ordre du référentiel.
+  Sans le module des exigences (montage de test), l'ancienne liste reste.
+- **D-1085-12 — Le stockage.** Le dossier de financement porte `exigences` (`sansObjet[]`, `demandes[]`) sous un
+  compteur `revisionExigences` (deux saisies en même temps : `409 CONFLIT_CONCURRENT`). Aucune collection neuve, **aucune
+  migration** (absent ⇒ vide).
+- **D-1085-13 — Le contrat.** Routes (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes,
+  portée et droits que 1083) : `GET /exigences?banqueId=` et `GET /demandes-pieces/message?canal=` (consulter, lecture
+  seule) ; `PUT` et `DELETE /exigences/{code}/sans-objet`, `POST /demandes-pieces` (préparer, brouillon). Changements :
+  `POST …/documents` sert la cible `PIECE_EXIGENCE` (et `dateDocument`) ; `cibleId` accepte un code (`CODE` ou
+  `CODE:<id>`) en plus d'un identifiant ; une banque ajoutée garde la version en vigueur ; le refus de `PRET`. Refus neufs :
+  404 `EXIGENCE_INTROUVABLE`, `BANQUE_INTROUVABLE` (`?banqueId=` d'une autre demande) ; 409
+  `EXIGENCES_BANCAIRES_INCOMPLETES` ; 422 `MOTIF_REQUIS`, `SANS_OBJET_INTERDIT`, `REFERENTIEL_INTROUVABLE`,
+  `AUCUNE_PIECE_A_DEMANDER`. Piste : `FINANCEMENT_MODIFIE`, `projet: 'EXIGENCES'`, gestes `SANS_OBJET`,
+  `SANS_OBJET_RETIRE`, `DEMANDE_PIECES`. Manifeste M49 **0.9.0** : deux lectures dans `routesLectureSeule`, **aucun droit
+  neuf, aucun fait**.
+
+## Le référentiel, version 1.0 (`[ASSUMPTION]`, à relire par une banque)
+
+| Code | Groupe | Bloq. | Profil | Nouveau client | Déjà client | Condition | Validité | Banques |
+|---|---|:-:|---|---|---|---|:-:|---|
+| `STATUTS` | entreprise | oui | tous | requise | déjà à la banque | — | — | toutes |
+| `EXTRAIT_RCCM` | entreprise | oui | tous | requise | déjà à la banque | — | 3 mois | toutes |
+| `CARTE_NIF` | entreprise | oui | tous | requise | déjà à la banque | — | — | toutes |
+| `DECISION_ASSOCIES` | entreprise | oui | tous | requise | requise | — | — | toutes |
+| `ATTESTATION_REGULARITE_FISCALE` | entreprise | oui | tous | requise | requise | — | 3 mois | toutes |
+| `ATTESTATION_CNSS` | entreprise | non | tous | requise | requise | — | 3 mois | Orabank, Ecobank, générique |
+| `ETATS_FINANCIERS_N1`, `_N2`, `_N3` | comptes | oui | établie | requise | requise | — | — | toutes |
+| `ACCUSE_DSF_N2` | comptes | oui | établie | requise | requise | — | — | toutes |
+| `ACCUSE_DSF_N1` | comptes | non | établie | requise | requise | — | — | toutes |
+| `RAPPORT_CAC` | comptes | non | établie | requise | requise | — | — | toutes |
+| `ETATS_FINANCIERS_CLOS` | comptes | non | jeune | requise | requise | si disponible | — | toutes |
+| `BILAN_OUVERTURE` | comptes | oui | jeune | requise | requise | — | — | toutes |
+| `RELEVES_BANCAIRES` | comptes | oui | tous | requise | fournie par la banque | — | — | toutes |
+| `TABLEAU_DETTES` | comptes | oui | tous | requise | requise | — | — | toutes |
+| `PIECE_IDENTITE_GERANT` | dirigeants | oui | tous | requise | déjà à la banque | — | — | toutes |
+| `JUSTIFICATIF_DOMICILE_GERANT` | dirigeants | oui | tous | requise | déjà à la banque | — | 3 mois | toutes |
+| `DECLARATION_PATRIMOINE_CAUTION` | dirigeants | oui | tous | requise | requise | — | — | BOA, Orabank, générique |
+| `CV_PROMOTEUR` | dirigeants | oui | jeune | requise | requise | — | — | toutes |
+| `LETTRE_DEMANDE` | projet | oui | tous | requise | requise | — | — | toutes |
+| `LETTRE_AFFIRMATION` | projet | oui | tous | requise | requise | — | — | toutes |
+| `CONTRATS_CLIENTS` | projet | oui | tous | requise | requise | si CA à justifier | — | toutes |
+| `PROFORMA_MATERIEL` | projet | oui | tous | requise | requise | si matériel | — | toutes |
+| `NOTE_PRESENTATION` | projet | oui | établie | requise | requise | — | — | toutes |
+| `PREVISIONNEL` | projet | oui | tous | requise | requise | — | — | toutes |
+| `PLAN_TRESORERIE_MENSUEL_ETABLIE` | projet | non | établie | requise | requise | — | — | toutes |
+| `PLAN_TRESORERIE_MENSUEL_JEUNE` | projet | oui | jeune | requise | requise | — | — | toutes |
+| `PLAN_AFFAIRES_ETABLIE` | projet | non | établie | requise | requise | si disponible | — | toutes |
+| `PLAN_AFFAIRES_JEUNE` | projet | oui | jeune | requise | requise | — | — | toutes |
+| `DOSSIER_OUVERTURE_COMPTE` | relation | oui | tous | requise | sans objet | — | — | toutes |
+| `ENGAGEMENT_DOMICILIATION` | relation | non | tous | requise | sans objet | — | — | toutes |
+
+27 exigences pour une société établie, 23 pour une jeune société. Décotes (hypothèque 30 %, gage 40 %, fonds de commerce
+50 %, dépôt à terme, fonds de garantie et assurance 0 %, autre 30 %, caution : formule du patrimoine) et seuils (couverture
+1,20, endettement 1, autonomie 33 %, 3 exercices, apport 20 à 30 % / 30 à 40 %, couverture des garanties 100 % / 150 %,
+taux indicatif 12 %, assurance 0,30 %, marge brute 25 %) : ceux d'AP-50.
+
+## Hors périmètre
+
+- L'écran (FE-153), la console (AP-50) et son adaptateur ; la lecture des décotes et des seuils par 1106 et 1111.
+- L'envoi de l'e-mail de la demande (→ D) ; le lien de dépôt envoyé au client ; les alertes avant expiration.
+- La génération du formulaire de patrimoine, du CV, des formulaires de la banque et du bilan d'ouverture (D-1109-1).
+- Le décompte des mois de relevés déposés (un dépôt couvre l'exigence).

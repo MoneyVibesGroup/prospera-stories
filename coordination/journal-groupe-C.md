@@ -584,6 +584,11 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **2026-12-01 (STORY-1085), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.9.0
+  (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`) ; les
+  deux **comptes de contrôleurs** gardés passent à 33 et 38 (contrôleur neuf `FinancementExigencesController`, les deux
+  nombres seulement). Aucune dépendance neuve, aucune migration (champs `exigences` et `revisionExigences` du dossier,
+  `dateDocument` d'un document : lus vides s'ils manquent), aucune collection neuve. B prévenu.
 - **FUSIONNÉ (2026-12-01, prospera-bilan-service#204, `dev` `487d70c`, rebasé sur `origin/dev` `4ae9150`)**, conforme à
   l'annonce et à son complément (copie du manifeste 0.8.0, deux comptes de contrôleurs). B prévenu.
 - **2026-12-01 (STORY-1109), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.8.0
@@ -689,6 +694,29 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1085), ANNONCÉ avant le code** — **ce que la banque exige, et ce qu'il manque**
+  (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1085.md` (D-1085-1 → 13).
+  Manifeste M49 **0.9.0** (sha256 `1eb2b44184352c5af7d64fa28687c634c8dfdc19c2af4bad62b78f97473bf911`) : deux lectures
+  dans `routesLectureSeule`, **aucun droit neuf, aucun fait**.
+  - **Référentiel (D-L8-3)** : version **1.0** « banque générique UEMOA » de `exigences-bancaires-uemoa`, publiée dans
+    bilan comme donnée datée (effet 2026-12-01, `[ASSUMPTION]` « à relire par une banque »), 32 exigences, banques
+    `UEMOA_GENERIQUE`, `BOA-TG`, `ORABANK-TG`, `ECOBANK-TG` ; lue par le port `SourceDesExigencesBancaires`, que la
+    console (AP-50) alimentera.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /exigences?banqueId=`, `GET /demandes-pieces/message?canal=WHATSAPP|EMAIL` (consulter) ; `PUT` et `DELETE
+    /exigences/{code}/sans-objet`, `POST /demandes-pieces` (préparer, brouillon seul).
+  - **Changements** : `POST …/documents` sert la cible `PIECE_EXIGENCE` (`cibleId` = le code, ou `CODE:<banqueId>` pour
+    la lettre de demande et l'engagement de domiciliation ; champ facultatif `dateDocument`) ; une banque ajoutée sans
+    `versionReferentiel` garde la version en vigueur (une banque d'avant 1085 se lit en 1.0) ; `BROUILLON` → `PRET`
+    refusé `409 EXIGENCES_BANCAIRES_INCOMPLETES` (`details.banques[]`) ; les pièces jointes de la lettre de demande sont
+    celles que sa banque exige (remplace D-1109-24).
+  - **Refus neufs** : 404 `EXIGENCE_INTROUVABLE`, `BANQUE_INTROUVABLE` (déjà connu) ; 409 `EXIGENCES_BANCAIRES_INCOMPLETES` ;
+    422 `MOTIF_REQUIS`, `SANS_OBJET_INTERDIT`, `REFERENTIEL_INTROUVABLE`, `AUCUNE_PIECE_A_DEMANDER`. Piste :
+    `FINANCEMENT_MODIFIE`, `projet: 'EXIGENCES'`, gestes `SANS_OBJET`, `SANS_OBJET_RETIRE`, `DEMANDE_PIECES`.
+  - **À B** : recopie de 0.9.0 au catalogue, à l'annonce de la fusion (SHA de bilan). **À A** (FE-153, AP-50) : les
+    formes de D-1085-4 → 13 ; conditions confirmées, `SI_JEUNE_SOCIETE` devient `SI_DISPONIBLE` (D-1085-4) ; aucun
+    envoi par le serveur (D-1085-9). **À D** : lecture de `GET /api/v1/dossiers/{id}/pieces` de document-service avec le
+    jeton du membre (types `STATUTS`, `CARTE_CFE`) ; aucune route neuve demandée.
 - **2026-12-01 (STORY-1109), PUBLIÉ** (bilan #204, `dev` `487d70c`) — conforme à l'annonce ; manifeste 0.8.0 sha256
   `64813613766fa66d00d1951d183cf1957cd9d05de5e2c6d6877a43cfdb907144`. Précision (D-1109-27) : l'historique publie
   `pdfDocumentId`, le PDF rendu avec chaque version `GENERE`. **B** prévenu avec le SHA (recopie au catalogue).

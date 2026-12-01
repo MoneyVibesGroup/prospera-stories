@@ -67,13 +67,22 @@
 //   (`…/documents-generes/{docId}/historique`), la version modifiée redéposée par `…/documents` ; le questionnaire de la
 //   jeune société (`…/questionnaire`) et l'identité de l'entreprise que bilan ne connaît pas (`…/identite-entreprise`).
 //   Aucun droit neuf, aucun fait.
+// - Ce que la banque exige, et ce qu'il manque (STORY-1085, amendement 0.9.0) : la version 1.0 « banque générique
+//   UEMOA » du référentiel `exigences-bancaires-uemoa` est publiée par bilan comme une donnée datée, marquée « à relire
+//   par une banque » (D-L8-3), lue par un port que la console (AP-50) alimentera ; chaque banque garde la version lue à
+//   son ajout. Pour chaque banque : les exigences de son profil et de sa relation, fournies (pièce déposée ou reprise
+//   du dossier client, document généré, exercice validé, emprunts, projection), manquantes (bloquantes ou non, avec
+//   l'action), expirées, sans objet, déjà à la banque, fournies par la banque (`…/exigences`, droit `consulter`) ; le
+//   sans objet saisi avec un motif (`…/exigences/{code}/sans-objet`, droit `preparer`) ; le message au client et la
+//   demande enregistrée (`…/demandes-pieces/message`, `…/demandes-pieces`). `BROUILLON` → `PRET` refusé tant qu'une
+//   exigence bloquante manque (409 `EXIGENCES_BANCAIRES_INCOMPLETES`). Aucun droit neuf, aucun fait.
 // - Montants entiers en FCFA (NFR-3) ; aucune transmission à la banque (D-SC-2) : le cabinet remet le document figé.
 // - Le catalogue ne connaît pas encore ce module (copie des manifestes en retard, STORY-977) : tant qu'il ne publie
 //   aucun état pour `financement`, la garde refuse tout (fermé, voulu).
 
 export const MANIFESTE_FINANCEMENT = {
   code: 'financement',
-  version: '0.8.0',
+  version: '0.9.0',
 
   // C1 : bilan est une dépendance DURE. Le dossier de financement lit les états validés (historique), le prévisionnel
   // (scénario retenu, STORY-1084) et l'analyse (indicateurs) du module Bilan, dans le même service.
@@ -148,6 +157,8 @@ export const MANIFESTE_FINANCEMENT = {
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/documents-generes/{docId}/historique', // STORY-1109
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/questionnaire', // STORY-1109
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/identite-entreprise', // STORY-1109
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/exigences', // STORY-1085
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/demandes-pieces/message', // STORY-1085
   ],
 
   // C13, point 7 (chemins vus par le service). À créer : l'effacement de l'organisation passe aujourd'hui par celui de
