@@ -1,6 +1,7 @@
 # STORY-1153 : Un compte de caisse ou de monnaie électronique ne devient jamais créditeur
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-01). Lot 8 de B, n° 7,
+Status: done — **livrée le 2026-12-01** : prospera-comptabilite-service **#30** (`dev` `14707af`) ; fiche et
+contrat annoncés avant le code (stories **#1168**, `main` `bc17998`) ; voir « Livraison ». Lot 8 de B, n° 7,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 7 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-273 · **Points :** 3 · **Dépôt :** `prospera-comptabilite-service` (hors `import-ecritures` et
@@ -120,3 +121,33 @@ passerait à −60 000 le 2026-11-28 : il manque une entrée de 60 000… ») ; 
 - Les écritures validées par un import (module `import-ecritures`, D) : s'il en naît validées, elles appellent le même
   contrôle (« → D », information).
 - Le guichet de la microfinance (EPIC-192).
+
+## Livraison (2026-12-01)
+
+- **prospera-comptabilite-service #30** (`dev` **`14707af`**, avec le commit d'avant ; `headRefOid` `f2a66bc`, arbres
+  identiques). Annonce et fiche avant le code : stories **#1168** (`main` `bc17998`). Conforme à l'annonce.
+- Fichiers : `src/ecritures/tresorerie-creditrice.ts` (règle pure : comptes visés, sorties, premier jour créditeur,
+  refus), `src/ecritures/soldes-de-tresorerie.service.ts` (lecture dans la transaction, à-nouveaux passés),
+  `ValidationService` (`valider`, `contrePasser`), `refus.ts`, OpenAPI (descriptions des 422).
+
+### Preuves
+
+- Node 25 : les trois suites touchées, 51 tests ; `tsc` 0, lint des fichiers touchés 0.
+- Node 24 (image `verification`, archive de `f2a66bc`) : **91/91 suites, 1 415 tests** (3 ignorés).
+- `compose up` sain (pile `grp-b` construite depuis l'archive, santé 200).
+- Socle sur pile `grp-b` neuve : `controles` **15/15** (dont six cas 1153 : F2 refusée, sortie le 3 / entrée le 5,
+  sortie antidatée, 52 libre, 552 refusé, contre-passation), `periodes` 15/15, `cloture` 30/30 (repasse seule), `flux-paiement` 8/8, `ecritures` 18/19 (course de temps du poste, rouge aussi sur `origin/dev` : voir « Écarts »).
+- Mutation : **21/21** mutants tués (règle 11, service 7, validation 3) ; `compte-filtre` tué par le refus attendu
+  (« attendu : un refus »), relu au journal du mutant.
+- Verrou Docker : 12:42 → 13:08, puis six fenêtres courtes de 13:23 à 14:02 (socle restant et enquête sur `ecritures`).
+
+### Écarts à l'annonce
+
+- Aucun. La première passe du socle `controles` est tombée sur un délai (MongoDB injoignable au démarrage, poste chargé
+  par la mutation en parallèle) : rejouée seule, 15/15. `cloture` : la course D-970-10 (dix lettrages) a rougi une fois
+  (409, piège connu), 30/30 seule.
+- **`ecritures` 18/19** : « 20 saisies concurrentes » reçoit un ou plusieurs 503 `DOCUMENTS_INDISPONIBLES` (doublure de
+  document-service bornée à 800 ms dans le processus de jest). Ce n'est pas 1153 : la saisie ne passe par aucun code
+  touché, et l'image neuve de `origin/dev` (`429136f`, sans 1153) rougit de même (1 passe sur 2), comme une image de
+  1153 dont la validation n'appelle pas le contrôle (2 sur 2). Une course de temps du poste chargé ; nommée aux pièges.
+

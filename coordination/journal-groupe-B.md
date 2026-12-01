@@ -293,6 +293,18 @@
       (48), `manifeste` 86/86 ; lint, `tsc` 0.
     - **Verrou Docker** 11:50 → 12:13 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1146-1 → 16.
       « → A (01/12, STORY-1146) » ci-dessous. Rituel : aucune demande neuve à B.
+  - **7 — STORY-1153 (01/12) — faite** : un compte de caisse ou de monnaie électronique ne devient jamais créditeur.
+    - **comptabilité #30** (`dev` **`14707af`**, `headRefOid` `f2a66bc`, arbres identiques). Annonce et fiche avant le
+      code : stories **#1168** (`main` `bc17998`). Aucun manifeste, aucune route, aucun droit, aucun fait.
+    - 422 `TRESORERIE_CREDITRICE` à la validation et à la contre-passation (`details { compte, date, solde, manque,
+      aNouveauxPasses }`) ; comptes de la règle `JAMAIS_CREDITEUR` de `controles-de-cloture@1` (57, 55) ; solde de fin
+      de journée des écritures validées de l'exercice, à la date de l'écriture et après ; seules les sorties jugées ; 52
+      libre ; lecture dans la transaction (la tête de piste sérialise). Socle `controles` : F2 posée validée en base.
+    - **Preuves** : Node 24 91/91, 1 415 ; `compose up` sain ; socle `grp-b` : `controles` 15/15, `periodes` 15/15,
+      `cloture` 30/30 (repasse seule), `flux-paiement` 8/8, `ecritures` 18/19 (course de temps du poste, rouge aussi sur `origin/dev` : voir « Écarts ») ; mutation 21/21 ; lint, `tsc` 0.
+    - **Verrou Docker** 12:42 → 13:08, puis six fenêtres courtes de 13:23 à 14:02 (socle restant et enquête sur `ecritures`) ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1153-1 → 12. FE-162 :
+      écarts 1 et 5 répondus, route de solde renvoyée à 1154 (D-1153-10). « → A » et « → D » (information) ci-dessous.
+      Rituel : aucune demande neuve à B.
 
 ### Lots 1 à 7
 
@@ -513,6 +525,17 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   membre qui reçoit le rôle par défaut (l'API d'administration rend le `tenantRole` stocké, pas le rôle effectif).
 
 ## Demandes aux autres groupes
+
+- **→ A (01/12, STORY-1153) : FE-162 (AC-4) — le refus de rendre une caisse créditrice est servi** (comptabilité
+  #30, `dev` `14707af`). `POST …/ecritures/{id}/validation` et `…/contre-passation` répondent 422
+  `TRESORERIE_CREDITRICE`, `details { compte, date (AAAA-MM-JJ), solde (négatif), manque, aNouveauxPasses }` : la phrase
+  « La caisse passerait à −60 000 le 28/11 : il manque une entrée de 60 000 » se construit des `details`. Pas de route
+  `…/tresorerie/comptes/{compte}/solde` (avec 1154). Types à régénérer. Le BFF de B ne relaie pas la comptabilité.
+
+- **→ D (01/12, STORY-1153) : information — une écriture née validée hors de `ValidationService`** (module
+  `import-ecritures`, automatisation) passe par `SoldesDeTresorerie.exigerNonCreditrice` (comptabilité,
+  `src/ecritures/soldes-de-tresorerie.service.ts`, dans la transaction de l'acte), sinon une caisse peut devenir
+  créditrice sans refus (le filet de 1148 la signale à la clôture). Non bloquante.
 
 - **→ A (01/12, STORY-1146) : FE-159 — les dotations et les cessions d'immobilisations sont servies** (comptabilité
   #29, `dev` `429136f`). `GET …/ecritures?fait=DOTATIONS_D_INVENTAIRE` (et `CESSION_DOTATION`, `CESSION_SORTIE`,
@@ -1277,6 +1300,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, STORY-1153 (lot 8, n° 7) — LIVRÉ** (comptabilité #30, `dev` `14707af`) : conforme à l'annonce ; 422
+  `TRESORERIE_CREDITRICE` sur la validation et la contre-passation, `details { compte, date, solde, manque,
+  aNouveauxPasses }` ; manifeste inchangé (0.11.0).
 - **2026-12-01, STORY-1153 (lot 8, n° 7) — un compte de caisse ou de monnaie électronique ne devient jamais créditeur,
   annoncé AVANT le code** (fiche `stories/STORY-1153.md`, D-1153-1 → 12). **comptabilité** : un refus neuf, 422
   **`TRESORERIE_CREDITRICE`**, sur deux routes existantes, `POST …/ecritures/{id}/validation` et `POST
@@ -1582,6 +1608,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **`ecritures.socle-spec`, « 20 saisies concurrentes », rougit au poste chargé** (STORY-1153) : un ou plusieurs 503
+  `DOCUMENTS_INDISPONIBLES` (doublure de document-service bornée à 800 ms, dans le processus de jest). Rouge aussi sur
+  une image neuve de `origin/dev` sans la story : une course de temps, pas une régression. Pour le prouver, rejouer la
+  suite sur une image de `origin/dev` (archive) dans la même fenêtre. Et un mutant qui fait échouer `refus()` d'un test
+  (« attendu : un refus ») est tué, même sans « Expected » dans la sortie : lire le journal du mutant.
 - **Un mutant « survivant » parce que le socle n'a pas démarré** (ordre « g ») : sous charge, le `beforeAll` du socle
   `factures` a dépassé 180 s ; toutes les assertions tombent et le script (qui exige « Expected ») le dit survivant. Lire
   le journal du mutant (`Exceeded timeout`) et le rejouer seul ; un délai n'est jamais un mutant tué.
