@@ -1869,13 +1869,16 @@ reserved_ranges:
       Décisions de l'utilisateur 20-21/11 : textes proposés = modèles remplis avec les données, sans IA (option IA à décider, PRD
       assistant IA FR-IA07 et FR-IA09) ; documents pré-remplis, téléchargeables en Word, redéposés. 13 pts. NON SLOTTÉE.
   - range: "STORY-1110"
-    status: "RÉSERVÉ"
-    owner: "À placer au prochain plan — la trésorerie mensuelle de la première année (12 mois depuis la date d'acquisition, égalité assertée avec le plan annuel) ; bilan-service, moteur du prévisionnel. Écran : FE-157."
+    status: "in-progress"
+    owner: "Groupe C, lot 8 n° 8 — la trésorerie mensuelle de la première année (12 mois depuis la date d'acquisition, égalité assertée avec le plan annuel) ; bilan-service, moteur du prévisionnel. Écran : FE-157."
     source_doc: "prospera-stories/stories/STORY-1110.md"
     reserved_on: "2026-11-21"
     note: >
-      Décision de l'utilisateur 21/11 : plan mensuel exigé pour une jeune société. Valeurs de référence : ouverture 765 910 au
-      01/04/2026, décembre 2 772 076. 5 pts. NON SLOTTÉE.
+      EN COURS le 2026-12-01 — fiche mise à jour avant le code (D-1110-10 → 21) ; contrat annoncé (« ⚠ Contrats » du
+      journal de C) : GET …/tresorerie-mensuelle, POST …/tresorerie-mensuelle/export (document GENERE, aperçu TABLEAU),
+      422 ECART_AVEC_LE_PLAN_ANNUEL, motif ACQUISITION_HORS_HORIZON, manifeste M49 0.6.0 ; communs annoncés (« ⚠ Communs »,
+      D-L8-1), aucune migration. AVANT : RÉSERVÉ (A, 21/11) — décision de l'utilisateur 21/11 : plan mensuel exigé pour une
+      jeune société. Valeurs de référence : ouverture 765 910 au 01/04/2026, décembre 2 772 076. 5 pts.
   - range: "STORY-1111"
     status: "RÉSERVÉ"
     owner: "À placer au prochain plan — les aides à la décision : hypothèses suggérées depuis l'historique, projection créée depuis l'historique, crédibilité, montant soutenable, simulation de différé, scénario prudent ; bilan-service, moteur du prévisionnel. Écran : FE-157."

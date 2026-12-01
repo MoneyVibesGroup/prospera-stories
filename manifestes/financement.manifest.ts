@@ -45,13 +45,18 @@
 //   suggestion du matériel financé comme gage (`…/garanties/suggestions`), jamais ajoutée sans geste du cabinet. Le
 //   champ texte `garanties` de 1083 se lit encore (`garantiesTexteHerite`) et ne s'écrit plus. Aucun droit neuf, aucun
 //   fait.
+// - La trésorerie mensuelle de la première année du projet (STORY-1110, amendement 0.6.0) : douze mois à partir du
+//   mois d'acquisition, tirés du scénario retenu (`…/tresorerie-mensuelle`, droit `consulter`), le solde cumulé de
+//   chaque décembre égal au franc à la trésorerie du plan de financement annuel (sinon 422, jamais servi) ; le plan en
+//   Excel, document généré du dossier (`…/tresorerie-mensuelle/export`, droit `preparer`, brouillon seul), avec son
+//   aperçu en tableau. Aucun droit neuf, aucun fait.
 // - Montants entiers en FCFA (NFR-3) ; aucune transmission à la banque (D-SC-2) : le cabinet remet le document figé.
 // - Le catalogue ne connaît pas encore ce module (copie des manifestes en retard, STORY-977) : tant qu'il ne publie
 //   aucun état pour `financement`, la garde refuse tout (fermé, voulu).
 
 export const MANIFESTE_FINANCEMENT = {
   code: 'financement',
-  version: '0.5.0',
+  version: '0.6.0',
 
   // C1 : bilan est une dépendance DURE. Le dossier de financement lit les états validés (historique), le prévisionnel
   // (scénario retenu, STORY-1084) et l'analyse (indicateurs) du module Bilan, dans le même service.
@@ -115,6 +120,7 @@ export const MANIFESTE_FINANCEMENT = {
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/garanties', // STORY-1106
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/garanties/types', // STORY-1106
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/garanties/suggestions', // STORY-1106
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/tresorerie-mensuelle', // STORY-1110
   ],
 
   // C13, point 7 (chemins vus par le service). À créer : l'effacement de l'organisation passe aujourd'hui par celui de

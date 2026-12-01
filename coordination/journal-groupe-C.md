@@ -513,6 +513,14 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **ANNONCÉ (2026-12-01, STORY-1110), avant le code** — branche `MNV-1110` de `prospera-bilan-service` (départ
+  `origin/dev` `90491ad`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration**, aucune dépendance (exceljs
+  est déjà au service). Communs touchés : `src/modules/financement/financement.module.ts` est à C, mais les **gardes de
+  compte** des contrôleurs nichés le sont (`read-models/guards/dossier-scope.invariant.spec.ts` 35 et nichés 30 ;
+  `test/bilan-dossier-portee-collaborateur.e2e-spec.ts` 30, hors consolidation 18 : `FinancementTresorerieController`) ;
+  **`src/vendor/manifestes/financement.manifest.ts`** et **`ORIGINE.json`** (copie à l'octet de 0.6.0). Le dossier
+  `modules/bilan/projection/` n'est que lu. B prévenu.
+
 - **FUSIONNÉ (2026-12-01, prospera-bilan-service#200, `dev` `90491ad`, sur `origin/dev` `5969124`, qui n'a pas bougé
   pendant les preuves ; head `40d41aa`, arbre identique)**, conforme aux annonces (communs : gardes de compte 34/29 et 29/17,
   copie du manifeste 0.5.0 et `ORIGINE.json`, `config/configuration.ts`). Aucune migration. B prévenu avec le SHA ;
@@ -574,6 +582,24 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1110), ANNONCÉ avant le code** — **la trésorerie mensuelle de la première année du projet**
+  (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1110.md` (D-1110-1 → 9 de A,
+  D-1110-10 → 21 du 01/12). Manifeste M49 **0.6.0** : une lecture de plus dans `routesLectureSeule`, **aucun droit neuf,
+  aucun fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /tresorerie-mensuelle` (consulter) ; `POST /tresorerie-mensuelle/export` (préparer, brouillon seul, 201 : le
+    document généré, forme de `POST …/documents`).
+  - **Forme** : D-1110-15 (`statut` `CALCULE` | `INCALCULABLE`, `motif`, `ouverture`, `mois[]`, `moisNegatifs[]`,
+    `controle.decembre` et `controle.exercices[]`, `ventilationExploitation`, `avertissements[]`). Motif neuf
+    **`ACQUISITION_HORS_HORIZON`** ; avertissements neufs `INVESTISSEMENT_DU_PROJET_HORS_PROJECTION`,
+    `APPORT_DU_PROJET_HORS_PROJECTION`.
+  - **Refus** : `422 ECART_AVEC_LE_PLAN_ANNUEL` (`details.exercices`, jamais servi) ; à l'export, `422` avec le motif
+    d'un plan incalculable pour code, `409` hors brouillon (comme 1083).
+  - **Documents** (contrat de 1104) : `origine: GENERE`, `cible: PIECE_EXIGENCE`, `cibleId: PLAN_TRESORERIE_MENSUEL` ;
+    l'aperçu d'un tableur généré sert `mode: 'TABLEAU'` et `tableau: { feuille, lignes }` (valeur neuve de `mode`) ; un
+    tableur déposé reste `422 APERCU_INDISPONIBLE`.
+  - **À B** : recopie de 0.6.0 au catalogue, à l'annonce de la fusion (SHA de bilan). **À A** (FE-157) : D-1110-15 et
+    D-1110-18 ; la part d'exploitation du projet arrive avec 1111 (D-1110-12). **À D** (1213) : le mode `TABLEAU`.
 - **2026-12-01 (STORY-1106), PUBLIÉ** (bilan #200, `dev` `90491ad`) — conforme aux annonces ; manifeste 0.5.0 sha256
   `e33ddb027250a3cdc38d3a9770b5071d1598da66e029ce785bbf615682d767b7`. **B** prévenu avec le SHA (recopie au catalogue). Annonce :
 - **2026-12-01 (STORY-1106), ANNONCÉ avant le code** — **les garanties saisies par le cabinet, leur décote et la
