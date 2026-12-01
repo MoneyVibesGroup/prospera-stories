@@ -525,7 +525,9 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
-- **ANNONCÉ (2026-12-01, STORY-1111), avant le code** — branche `MNV-1111` de `prospera-bilan-service` (départ
+- **COMPLÉTÉ (2026-12-01, STORY-1111), avant la fusion** — un commun de plus : `src/openapi-schemas-uniques.invariant.spec.ts`
+  (la forme de `ValeurIndicateurDetteDto` gagne `verdict`, D-1111-21). PR de code : bilan #202, sur `origin/dev` `88bad83`. B prévenu ;
+  **ANNONCÉ (2026-12-01, STORY-1111), avant le code** — branche `MNV-1111` de `prospera-bilan-service` (départ
   `origin/dev` `88bad83`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration** (champs neufs du dossier
   absents ⇒ `null`), aucune dépendance. Communs touchés : **`src/modules/bilan/bilan.module.ts`** (exporte
   `JeuHypothesesService` : la projection construite et le prudent créent un jeu du prévisionnel ; une ligne) ; les
