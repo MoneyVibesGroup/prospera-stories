@@ -1767,6 +1767,14 @@ reserved_ranges:
       e2e 21/21 (+ 82/82 de 1083), 71 unitaires neufs, mutations 28/28, câblage du module racine vert, suite complète
       15 suites rouges préexistantes. Sans Docker (D-L4-3). Lot 4 de B, n° 4 de la ligne du plan (EPIC-266,
       lot F1, FR-3, FR-4, FR-6). NON SLOTTÉE.
+  - range: "STORY-1085"
+    status: "in-progress"
+    owner: "Groupe C, lot 8 n° 11 — ce que la banque exige, et ce qu'il manque : version 1.0 du référentiel exigences-bancaires-uemoa publiée par bilan (D-L8-3, à relire par une banque), exigences par profil et par relation, six statuts, validités, sans objet saisi, demande au client, PRET refusé EXIGENCES_BANCAIRES_INCOMPLETES ; bilan-service"
+    source_doc: "prospera-stories/stories/STORY-1085.md"
+    reserved_on: "2026-11-18"
+    note: >
+      Fiche écrite le 2026-12-01 juste avant le code (D-1085-1 → 13) ; contrat annoncé dans « ⚠ Contrats » du journal de C ;
+      manifeste financement 0.9.0. Dépend de 1104, 1105, 1109 → 1111 (livrées). Suivante : STORY-1086.
   - range: "STORY-1093"
     status: "RÉSERVÉ"
     owner: "Lot 4, porté par B (backend du cabinet) — la comptabilité branchée : comptabilite-service dans INGESTION_SOURCE_SYSTEMS de balance-service, le service dans la pile de recette et dans l AUTH_AUDIENCE de l IdP (balance, recette)"
