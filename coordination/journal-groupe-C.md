@@ -567,6 +567,10 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **2026-12-01 (STORY-1109), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.8.0
+  (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`). Aucune
+  dépendance neuve (`package.json` et lockfile inchangés : Word écrit par le module, PDF par `pdfkit`), aucune migration
+  (champ `redaction` du dossier, lu vide s'il manque), aucune collection neuve. B prévenu.
 - **FUSIONNÉ (2026-12-01, prospera-bilan-service#203, `dev` `4ae9150`, sur `origin/dev` `afcc941`, qui n'a pas bougé)**,
   conforme à l'annonce (migration au démarrage `RepriseDesFichiersFinancement`, OpenAPI, quatre e2e du financement,
   `test/utils/faux-document-service.ts`). B prévenu.
@@ -663,6 +667,28 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1109), ANNONCÉ avant le code** — **les documents générés du dossier de financement**
+  (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1109.md` (D-1109-1 → 11 de A,
+  D-1109-12 → 26 du 01/12). Manifeste M49 **0.8.0** : cinq lectures dans `routesLectureSeule`, **aucun droit neuf, aucun
+  fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /documents-generes` (les documents et les types disponibles), `GET /documents-generes/{docId}`, `GET
+    /documents-generes/{docId}/historique`, `GET /questionnaire`, `GET /identite-entreprise` (consulter) ; `POST
+    /documents-generes/{type}` (201), `PUT /documents-generes/{docId}/blocs/{blocId}`, `POST /documents-generes/{docId}/valider`,
+    `POST /documents-generes/{docId}/rendus` (201, Word et PDF rangés), `PUT /questionnaire`, `PUT /identite-entreprise`
+    (préparer, brouillon seul).
+  - **Changements** : `POST …/documents` accepte la cible `DOCUMENT_GENERE` (origine `MODIFIE`, DOCX et PDF seulement) ;
+    l'aperçu d'un Word généré est son PDF compagnon (`mode: 'PDF'`, url du PDF) ; le dossier porte `redaction` (lu par
+    les routes neuves, pas publié dans `GET …/{financementId}`).
+  - **Refus neufs** : 404 `DOCUMENT_GENERE_INTROUVABLE`, `BLOC_INTROUVABLE` ; 409 `BLOCS_A_COMPLETER`,
+    `VERSION_MODIFIEE_EXISTE` ; 422 `TYPE_DOCUMENT_INCONNU`, `PROFIL_NON_CONCERNE`, `BANQUE_REQUISE`, `BANQUE_NON_CONCERNEE`,
+    `DONNEES_MANQUANTES`, `RENDU_INDISPONIBLE`, `QUESTIONNAIRE_INCOMPLET`, `BLOC_NON_MODIFIABLE` ; 400
+    `SAISIE_DU_BLOC_INVALIDE`. Piste : `FINANCEMENT_MODIFIE`, `projet: 'DOCUMENT_GENERE'`, gestes `GENERATION`,
+    `EDITION_BLOC`, `VALIDATION`, `RENDU`, `DEPOT_MODIFIE`, `IDENTITE`, `QUESTIONNAIRE`.
+  - **À B** : recopie de 0.8.0 au catalogue, à l'annonce de la fusion (SHA de bilan). **À A** (FE-156) : les formes de
+    D-1109-14 → 25 ; l'identité de l'entreprise à saisir (NIF, RCCM, régime, activité, ville, dirigeant) ; la projection
+    d'une jeune société depuis le questionnaire n'est pas créée (D-1109-23, question au PO). **À D** : aucun appel neuf à
+    document-service (le rendu est dans bilan, D-1109-13).
 - **2026-12-01 (STORY-1104 bis), PUBLIÉ** (bilan #203, `dev` `4ae9150`) — conforme à l'annonce ; manifeste inchangé
   (0.7.0, aucune recopie au catalogue). Précision : le nom d'un fichier déposé se lit désormais en UTF-8 (D-1104-30).
 - **2026-12-01 (STORY-1104 bis), ANNONCÉ avant le code** — **le rangement des documents du dossier de financement passe
@@ -882,6 +908,12 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-01 — STORY-1109 (D-1109-23) : la projection d'une jeune société depuis le questionnaire.** Le moteur du
+  prévisionnel projette par taux de croissance depuis les produits d'une base validée ; une jeune société sans exercice
+  complet n'en a pas (produits nuls). Le questionnaire alimente donc le plan d'affaires (CA visé, marge brute, charges
+  fixes, excédent estimé) mais ne crée pas de jeu du prévisionnel. **Faut-il ouvrir une story pour un levier « produits
+  par exercice » dans le moteur ?** Choix par défaut : plus tard, sans fiche ; le plan d'affaires montre les trois années
+  du questionnaire.
 - **❓ 2026-11-27 — STORY-566 (D-566-5) : le dirigeant SALARIÉ face au gérant majoritaire.** Une ligne de rémunération ne
   désigne un redevable que si elle est `DIRIGEANT` ou `ASSOCIE` (563), et le calcul social range ces types sous
   `REMUNERATION_GERANT` (CGI Art. 28 : 20 %, « sans abattement d'aucune sorte ») ; leurs cotisations attendent une

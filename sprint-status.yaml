@@ -1894,11 +1894,13 @@ reserved_ranges:
     note: >
       Valeur de référence : décaissement du 01/04/2026, 22 000 000, première échéance le 01/05/2026 de 573 958. 3 pts. NON SLOTTÉE.
   - range: "STORY-1109"
-    status: "RÉSERVÉ"
-    owner: "À placer au prochain plan — les documents générés du dossier : note de présentation, plan d'affaires, lettre de demande, lettre d'affirmation, décision des associés, engagement de domiciliation ; Word modifiable et PDF, dépôt de la version modifiée, SANS IA ; bilan-service et document-service (rendu, demande à C). Écran : FE-156."
+    status: "in-progress"
+    owner: "Groupe C, lot 8 n° 10 — les documents générés du dossier : note de présentation, plan d'affaires, lettres, décision des associés, engagement de domiciliation ; Word et PDF rendus par bilan, aperçu, version modifiée redéposée, questionnaire, SANS IA ; bilan-service"
     source_doc: "prospera-stories/stories/STORY-1109.md"
     reserved_on: "2026-11-21"
     note: >
+      EN COURS le 2026-12-01 — fiche mise à jour avant le code (D-1109-12 → 26) ; contrat annoncé (« ⚠ Contrats » du
+      journal de C, manifeste 0.8.0). AVANT :
       Décisions de l'utilisateur 20-21/11 : textes proposés = modèles remplis avec les données, sans IA (option IA à décider, PRD
       assistant IA FR-IA07 et FR-IA09) ; documents pré-remplis, téléchargeables en Word, redéposés. 13 pts. NON SLOTTÉE.
   - range: "STORY-1110"
