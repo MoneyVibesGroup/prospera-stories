@@ -149,14 +149,34 @@
   - **Suivante : STORY-1174** (l'entreprise cliente a ses comptes : le cabinet invite le dirigeant et ses salariés ;
     `auth-service` et `dossier-service`, prêtés par B).
 
-- **STORY-1174** ⏳ 👥 — l'entreprise cliente a ses comptes : le cabinet invite le dirigeant et ses salariés
+- **STORY-1174** ✅ 👥 — l'entreprise cliente a ses comptes : le cabinet invite le dirigeant et ses salariés
   (`auth-service` et `dossier-service` module `acces`, prêtés par B ; worktrees `_wt-d-auth`, `_wt-d-dossier` ; le modèle
-  de l'invitation dans `prospera-notification-service`). **EN COURS** — fiche `stories/STORY-1174.md` (D-1174-1 → 13,
-  Q-D-41) et contrat annoncés avant le code (« ⚠ Contrats », « ⚠ Communs »). **Rituel (01/12)** : aucune demande neuve
+  de l'invitation dans `prospera-notification-service`) : prospera-auth-service **#57**, `dev` **`3e80e3b`** ;
+  prospera-dossier-service **#66**, `dev` **`bd23670`** ; prospera-notification-service **#97**, `dev` **`db5f1f5`** ;
+  annonce avant le code **#1136** (`main` `0e52b2b` : fiche `stories/STORY-1174.md`, D-1174-1 → 13, Q-D-41 ;
+  « ⚠ Contrats », « ⚠ Communs »). **Rituel (01/12)** : aucune demande neuve
   à D chez A, B, C dans ces dépôts ; prêts toujours en cours ; aucune PR ouverte (auth `fc2d8df`, dossier `ba10363`,
   notification `2d5bd6a`). Sert la demande de A « → D (30/11, bloc FE-166 → FE-172) », point (2), pour le nom du rôle
   salarié (`CLIENT_MEMBRE`, le nom du plan) et le SMS de l'invitation, et la part « rôles `CLIENT_*` » de « → B » du
   même bloc (`auth-service` est prêté à D).
+  - **Livré** : accès client par dossier (`/organizations/me/acces-client` : inviter, lister, renvoyer, retirer ;
+    associé) ; lien de 7 jours, empreinte seule, e-mail ou SMS ; renvoi (lien neuf, trois au plus) ; retrait (compte
+    supprimé, sessions fermées) ; un dirigeant par dossier ; rôles `CLIENT_DIRIGEANT`, `CLIENT_MEMBRE` sans droit,
+    attribués par l'invitation seule ; jeton du client à audience `espace-client` + `dossiersClient` (tout service qui
+    ne l'a pas ouverte le refuse) ; dans `dossier-service`, `GET /dossiers` et `GET /dossiers/{id}` bornés au dossier
+    de son entreprise, toute autre route `403 ESPACE_CLIENT_HORS_PORTEE` ; double authentification exigée du dirigeant.
+    **Trouvé en route** : la recherche du portefeuille écrasait le `$and` de la portée (corrigé, mutation rouge).
+  - **Communs** (dépôts prêtés, dits dans les PR et dans « Passations ») : voir « ⚠ Communs » ; aucun `package.json`,
+    Dockerfile, migration ni variable d'environnement ; collection neuve `acces_client`.
+  - **Preuves** : Node 24 — auth unitaires **110/110, 1 659**, e2e 19/21 (deux rouges connues) ; dossier **121/121,
+    1 973**, e2e **12/12, 425** ; `tsc`. **Mutations 30/30**. Pile `grp-d` : auth et dossier healthy, preuve HTTP 44/44 (lecture croisée, concurrence, 0 secret dans les logs). Lecture croisée : e2e
+    `espace-client` (17) et pile (fiche, « Preuves »).
+  - **Verrou Docker** : Node 24 tenu 06:32 → 06:43 (attendu depuis 06:10, C), pile tenue 06:58 → 07:02 (attendu, B) ; rendu les deux fois, B et C prévenus ; aucun conteneur `grp-d`.
+  - **→ A** : prévenu ici (pas de session sur ce poste) — le salarié s'appelle `CLIENT_MEMBRE` ; FE-167 et FE-168
+    génèrent leurs types depuis l'OpenAPI vivant d'`auth-service` (`InviterClientDto`, `AccesClientVueDto`) ; les listes
+    des membres contiennent les clients (rôle métier lisible) : à séparer à l'écran. **→ B** : information (« Demandes »).
+  - **Suivante : STORY-1175** (la PME téléverse ses factures elle-même ; `document-service` : ouvrir l'audience
+    `espace-client` à la route de dépôt, patron de `dossier-service`).
 
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
@@ -296,6 +316,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   registre qui énumèrent les référentiels servis (`registre-pays.spec.ts`, `pays.controller.spec.ts`) — **#64**, `dev`
   **`f73ebaf`**. Après #64 : `_wt-d-dossier` en HEAD détachée sur `f73ebaf`, propre ; aucune PR de D ouverte. Reste à
   y faire pendant le prêt : la ligne `zone-franche-togo@1.1` (← C 1168, après la publication de C) et STORY-1174.
+  **STORY-1174 (01/12)** — `auth-service` **#57**, `dev` **`3e80e3b`** : module neuf `acces-client` (`app.module.ts`),
+  `auth.service.ts`, `token.service.ts`, `jwt.strategy.ts`, `jwt-payload.interface.ts`, `tenant-system-roles.ts` (deux
+  rôles), `regle-du-cabinet.ts`, `tenant-role-assignment.service.ts`, `organization-roles.service.ts`,
+  `invitations-au-reel.service.ts`, `user-management.service.ts`, file de notification ; collection neuve
+  `acces_client`. `dossier-service` **#66**, `dev` **`bd23670`** : `jwt.strategy.ts`, `current-user.decorator.ts`,
+  `codes-refus-garde.ts`, `portee.util.ts`, `dossiers.controller.ts`, `portefeuille.repository.ts`, module `acces`
+  (`espace-client.ts`, garde), `test/utils/rs256.ts`. Après : `_wt-d-auth` et `_wt-d-dossier` en HEAD détachée sur ces
+  SHA, propres ; aucune PR de D ouverte. **Le prêt de `auth-service` (1171, 1172, 1174) est achevé** : B le reprend
+  quand il veut ; celui de `dossier-service` aussi (reste la ligne `zone-franche-togo@1.1`, déjà servie par #65).
 - **← B : `document-service` (titulaire D au lot 8, plan §1.1) — passation écrite par B le 01/12** (« Passations » du
   journal de B, PR d'ouverture du lot 8 de B) : `origin/dev` **`f6c00d6`** (MNV-1124), aucune PR ouverte. B y transmet
   les demandes de A sur la GED, dont **deux fuites de FE-151, à traiter en premier** (une demande à D passe avant sa
@@ -775,6 +804,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     - **Recettes** : `scripts/recette/1068` → `1071` (piles `grp-d`, pilotes Python, mutations).
 
 ## Demandes aux autres groupes
+
+- **→ B (2026-12-01, STORY-1174) : les clients du cabinet — information, non bloquante.** Rôles métier
+  `CLIENT_DIRIGEANT`, `CLIENT_MEMBRE` au socle (aucun droit : **rien à recopier au catalogue**) ; leur jeton a
+  l'audience `espace-client` seule : **tous les services de B le refusent (401)** sans changement, et c'est voulu ; un
+  service qui ouvrira une route au client le fera par sa story (patron : `dossier-service`, `src/modules/acces/
+  espace-client.ts`). Les listes des membres (`GET /users`) et `org-members` de `dossier-service` contiennent les
+  clients (rôle socle `TENANT_USER`, rôle métier lisible). Le prêt d'`auth-service` à D est achevé. B prévenu par
+  message.
 
 - **→ B (2026-12-01, STORY-1172) : la règle du cabinet et l'enrôlement exigé — information, non bloquante.** Le login et
   l'acceptation d'invitation ont une troisième forme (`EnrolementRequisDto`, `enrolementRequis: true`, aucun jeton) ;
@@ -1339,6 +1376,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Réponses aux demandes reçues
 
+- **← A (30/11, bloc FE-166 → FE-172), point (2), en partie — servi** (STORY-1174) : le rôle salarié s'appelle
+  `CLIENT_MEMBRE` (le nom du plan, pas `CLIENT_SALARIE`) ; l'invitation part par e-mail **ou SMS** (modèle
+  `invitation-espace-client`). Restent du point (2) : relances (1177), mentions (1178), routes `/espace-client/…`
+  (1179), politique de mot de passe (inchangée : celle de tout membre). Et la part « rôles `CLIENT_DIRIGEANT` / salarié
+  limités à leur dossier » de « → B (30/11, bloc FE-166 → FE-172) » : **servie par D** (`auth-service` prêté). A
+  prévenu par ce journal.
+
 - **← A (30/11, bloc FE-166 → FE-172), point (1), l'e-mail au membre réinitialisé — servi** (STORY-1172 ;
   prospera-notification-service #96, `dev` `2d5bd6a` ; prospera-auth-service #56, `dev` `fc2d8df`). A n'a pas de
   session sur ce poste : prévenu par ce journal.
@@ -1429,7 +1473,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-01, STORY-1174, avant le code)** — dépôts **prêtés par B** (D-L8-1 ; dit aussi dans « Passations »).
+- **FUSIONNÉ (2026-12-01, prospera-auth-service#57, `dev` `3e80e3b` ; prospera-dossier-service#66, `dev` `bd23670`),
+  conforme à l'annonce ; bases à jour (`fc2d8df`, `ba10363` : aucun rebase), arbres de `dev` identiques aux arbres
+  éprouvés ; ANNONCÉ (2026-12-01, STORY-1174, avant le code)** — dépôts **prêtés par B** (D-L8-1 ; dit aussi dans « Passations »).
   `auth-service` (branche `MNV-1174`) : **`app.module.ts`** (module neuf `acces-client`), `auth.service.ts` (émission
   du jeton : audience et claim du client), `token.service.ts`, `strategies/jwt.strategy.ts` (audience `espace-client`
   acceptée), `rbac/tenant-system-roles.ts` (deux rôles du socle), `regle-du-cabinet.ts` (1172), l'attribution et la
@@ -1666,7 +1712,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-01, STORY-1174, avant le code) — l'entreprise cliente a ses comptes** (`auth-service` et
+- **PUBLIÉ (2026-12-01, prospera-auth-service#57, `dev` `3e80e3b` ; prospera-dossier-service#66, `dev` `bd23670` ;
+  prospera-notification-service#97, `dev` `db5f1f5`) conforme à l'annonce, un ajout : la recherche du portefeuille
+  s'ajoute à la portée (correctif, aucune forme ne change) ; ANNONCÉ (2026-12-01, STORY-1174, avant le code) —
+  l'entreprise cliente a ses comptes** (`auth-service` et
   `dossier-service`, prêtés par B ; `notification-service`). Fiche `stories/STORY-1174.md`, D-1174-1 → 13. **Rien ne
   change pour un membre du cabinet** (son jeton, ses routes, sa règle de double authentification).
   - **Rôles** : `CLIENT_DIRIGEANT`, `CLIENT_MEMBRE` — rôles métier du socle de tenant (vertical cabinet, **aucun
@@ -2080,6 +2129,19 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **STORY-1174 (`auth-service`, `dossier-service`)** :
+  - **Une recherche qui pose `filtre.$and = …` après `...filtrePortee(p)` écrase la portée** si la portée elle-même
+    passe par `$and` : toujours concaténer (`[...(filtre.$and ?? []), ...et]`). De même, un `_id` étalé après une
+    portée qui porterait `_id` la remplacerait : d'où le `$and` de la portée du client.
+  - Mutations qui ne compilent plus (« `Tests: 0 total` » ou une suite qui ne se lance pas, comptée « rouge » par le
+    script) : `&& false` sur une condition, un import devenu inutile (`INDEX_DIRIGEANT`, `VERTICAL_CABINET`), un
+    paramètre plus lu — les réécrire en gardant la lecture (`… + 'x'`, `organisationId.length < 0 ? … : {}`), et lire
+    la ligne `Tests:` avant de croire le rouge.
+  - Un paramètre par défaut d'une fonction d'essai (`roleMetier = 'CLIENT_DIRIGEANT'`) avale un `undefined` voulu :
+    prendre `null` comme « absent ».
+  - Un `python - <<'EOF'` dont le texte contient des apostrophes typographiques et des `$` a été refusé par le
+    shell : écrire le texte dans un fichier (outil d'écriture), puis le lire.
 
 - **STORY-1172 (`auth-service`)** :
   - Le poste mélange les fins de ligne : les fichiers de 1171 sont en LF dans le worktree, les autres en CRLF ; un script

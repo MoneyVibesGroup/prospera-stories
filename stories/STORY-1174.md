@@ -1,6 +1,8 @@
 # STORY-1174 : l'entreprise cliente a ses comptes — le cabinet invite le dirigeant et ses salariés
 
-Status: en cours — fiche et contrat annoncés avant le code (2026-12-01) — lot 8 de D, n° 3
+Status: done — livré le 2026-12-01 (prospera-auth-service #57, `dev` `3e80e3b` ; prospera-dossier-service #66, `dev`
+`bd23670` ; prospera-notification-service #97, `dev` `db5f1f5`) ; fiche et contrat annoncés avant le code
+(prospera-stories #1136, `main` `0e52b2b`) — lot 8 de D, n° 3
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 3 (« Fini quand : invitation par e-mail ou SMS
 (patron de l'invitation de STORY-569 : jeton par empreinte, expiration, rappels, révocation) ; rôles `CLIENT_DIRIGEANT`
@@ -128,6 +130,59 @@ demandes 1142 de B et 1168 de C sur le miroir des paquets sont servies, #64 et #
 Voir « ⚠ Contrats » du journal de D (2026-12-01, STORY-1174) : rôles, routes `acces-client`, audience `espace-client`
 et claim `dossiersClient`, garde du client dans `dossier-service`, refus `ROLE_CLIENT_PAR_INVITATION`, modèle
 `invitation-espace-client`. Fichiers communs : « ⚠ Communs » (dépôts prêtés, D-L8-1).
+
+## Livré
+
+- **`notification-service`** (#97, `dev` `db5f1f5`) : modèle système `invitation-espace-client` — e-mail et SMS, fr et
+  en ; `nom`, `cabinetNom`, `lien`, `dateLimite` ; porteur de secret ; appelant `auth-service` seul (le neuvième message
+  de compte).
+- **`auth-service`** (#57, `dev` `3e80e3b`) : module neuf `acces-client` (collection `acces_client`, index unique partiel
+  `un_dirigeant_par_dossier`) et ses quatre routes `/organizations/me/acces-client` (associé) ; deux rôles métier du
+  socle `CLIENT_DIRIGEANT`, `CLIENT_MEMBRE` (aucun droit, « en attente de module ») et leurs quatre refus
+  `ROLE_CLIENT_PAR_INVITATION` ; jeton du client (audience `espace-client`, claim `dossiersClient`, relus à chaque
+  émission) ; `auth-service` accepte l'audience ; règle de double authentification étendue (dirigeant toujours visé) ;
+  file de notification : travail `send-invitation-espace-client`, canal porté par le message.
+- **`dossier-service`** (#66, `dev` `bd23670`) : `JwtStrategy` (audience acceptée, client reconnu, `401
+  JETON_CLIENT_INVALIDE`) ; garde du client dans `DossierAccessGuard` (`403 ESPACE_CLIENT_HORS_PORTEE`, code de garde
+  publié) ; décorateur `@OuvertAuClient()` sur `GET /dossiers` et `GET /dossiers/{id}` ; portée du client
+  (`$and` : `_id ∈ dossiersClient`, organisation du jeton, jamais le dossier du cabinet). **Trouvé en route** : la
+  recherche du portefeuille (`filtreSelection`) **remplaçait** le `$and` de la portée ; elle s'y ajoute désormais (sans
+  ce correctif, un client qui cherchait aurait lu tout le portefeuille de son cabinet — la mutation le prouve).
+
+## Preuves
+
+- **Node 24** (étage `verification`, archives `42d889f` et `fe8bcf2`) — `auth-service` : unitaires **110/110 suites,
+  1 659 tests** ; e2e **19/21, 286/288** (les deux rouges connues sur `dev` : `health.e2e` exige une vraie pile,
+  `auth-register.e2e`) ; `tsc` du build. `dossier-service` : unitaires **121/121, 1 973** (le binding Kafka et la garde
+  du registre des pays verts dans l'image) ; e2e **12/12, 425** ; `tsc` du build.
+- **Node 25** : `auth-service` `src/modules` 68/68 suites, 1 225 tests (specs neuves `acces-client.service.spec` — 22,
+  dont deux invitations simultanées et la lecture croisée par organisation —, `acces-client.controller.spec`,
+  `roles-client.spec` ; `auth.service.spec` +3, `token.service.spec` +1, `messages-de-compte.spec`,
+  `notification.client.spec`) ; `dossier-service` : spec `espace-client` 18 tests, e2e `espace-client` **17 tests**
+  (lecture croisée : deux dossiers du cabinet, le dossier du cabinet, un dossier d'un autre cabinet ; recherche ;
+  identifiant forgé dans le jeton ; routes fermées ; jetons illisibles), e2e 12/12 suites 425 ; `notification-service`
+  `src/modules/modeles` + `src/domain` 94/94 suites, 2 317 tests ; lint des fichiers touchés, `tsc`.
+- **Mutations 30/30** rouges sur leur assertion (auth 21, dossier 7, notification 2 ; cinq réécrites pour compiler :
+  « Pièges »), dont la lecture croisée (organisation de l'accès, portée du client, recherche qui écrasait la portée,
+  garde, audience).
+- **Pile `grp-d`** (§1.5 : module Nest neuf) : `auth-service` et `dossier-service` **healthy** (images runtime des archives) ; preuve HTTP sur MongoDB réel **44/44** — invitation du dirigeant (201, 7 jours, empreinte seule en base, aucun jeton dans l'accès), refus (collaborateur 403, second dirigeant 409, adresse connue 409 générique, SMS sans téléphone 400), **deux invitations simultanées : une seule passe**, activation avec enrôlement exigé puis jetons, **jeton : audience `espace-client` seule, `dossiersClient` [D1], aucun droit**, témoin (une vérification d'audience `document-service` refuse le jeton, celle de `dossier-service` l'accepte), routes « moi » ouvertes et routes de l'associé 403, **lecture croisée dans `dossier-service`** (`GET /dossiers` : D1 seul ; recherche sans fuite ; D2, le dossier du cabinet et l'autre cabinet en 404 ; `PATCH` et `completude` 403 `ESPACE_CLIENT_HORS_PORTEE`, rien d'écrit), salarié par SMS (jetons sans enrôlement, D1 seul, second facteur disponible), renvois 1-2-3 puis 409 et ancien lien mort, **lecture croisée côté auth** (B ne lit ni ne touche les accès de A : 404), trois refus `ROLE_CLIENT_PAR_INVITATION`, retrait (sessions fermées, appartenance suspendue, rafraîchissement et connexion refusés, place de dirigeant libérée), index ; **0 secret sur 14** dans les journaux des deux conteneurs.
+- Verrou Docker : Node 24 tenu 06:32 → 06:43 (attendu depuis 06:10, C), pile tenue 06:58 → 07:02 (attendu, B) ; rendu les deux fois, B et C prévenus ; aucun conteneur `grp-d`.
+
+## Ce qui reste (nommé)
+
+- **Le rappel automatique** d'une invitation non ouverte (569 : un rappel d'un geste ; ici le renvoi, trois au plus) :
+  avec les relances de 1177 si le PO le veut.
+- **Un deuxième dossier pour la même personne** (dirigeant de deux entreprises clientes du même cabinet) et
+  **réinviter un client retiré** (son compte supprimé garde son adresse : `409` générique) — plus tard.
+- **Le lien de l'invitation** pointe vers `…/auth/accept-invitation` (`APP_PUBLIC_URL`), comme celui d'un membre ;
+  l'adresse de l'application de la PME est l'affaire de 1179 (BFF) et de A.
+- **Les listes des membres** (`GET /users`, vue du second facteur, `org-members` de `dossier-service` qui propose les
+  responsables) contiennent les clients, rôle métier lisible : à séparer à l'écran (A) ; un refus serveur de nommer un
+  client responsable d'un dossier viendra si le besoin se montre.
+- **Les destinataires « tous les membres »** des notifications d'une organisation : à vérifier à 1177 (un client n'a
+  aucun droit, les messages ciblés par droit ne l'atteignent pas).
+- **Ouvrir l'audience** `espace-client`, route par route, à `document-service` (1175, 1176, 1178), à
+  `notification-service` (1177), au BFF (1179) — patron de `dossier-service` (`espace-client.ts`, garde, invariant).
 
 ## Questions au PO
 
