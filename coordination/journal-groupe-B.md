@@ -359,6 +359,20 @@
     - **n4** — **faite le 01/12** (reprise de l'ordre : STORY-1085 fusionnée depuis dans bilan, #205, `dev` `174d6bb`) : catalogue **#113** (`dev` `b9b087f`), `financement` 0.9.0, sha256 sur LF `1eb2b441…bf911` vérifié sur `prospera-stories@72f2191` ; deux lectures de plus (exigences, demandes-pieces/message), aucun droit, aucun fait.
     - **o — faite le 01/12** : même PR catalogue **#113** (`dev` `b9b087f`), `notification` 1.3.0, sha256 sur LF `d5f4aff1…43966` vérifié sur `prospera-stories@118aa67` (identique sur `origin/main`) ; seul `consomme` change (+ `document.commentaire.mentionne@1`). Seuls financement et notification recopiés (garde verte contre `origin/main`, 48 manifestes ; jest manifeste 93/93).
 
+  - **10 — STORY-1156 (01/12) — faite** : les relevés de mobile money, moitié sans opérateur (D-L8-12).
+    - **balance #185** (`dev` **`95ce641`**, `headRefOid` `9ed59d5`, arbres identiques après rebase sur `878d7d5`).
+      Annonce et fiche avant le code : stories **#1200**. Aucune route, aucun droit, aucun fait, aucune migration ;
+      manifeste `balance` inchangé (pas de recopie au catalogue).
+    - Profil de relevé **déclaré** (profil d'import `RELEVE`) : `formatDate`, `separateurDecimal`, colonnes `frais` et
+      `commissions` (`FORMAT_HORS_CIBLE` hors relevé) ; **retenu par compte** (`profilReleveId`, `profilImportId`
+      facultatif, `PROFIL_RELEVE_A_DECLARER`) ; frais et commissions en lignes `FRAIS` / `COMMISSION` ; solde de clôture
+      contrôlé (`controleSolde`, non bloquant, écrit sur le lot) ; rapprochement par référence d'abord (`REFERENCE`).
+    - **Preuves** : Node 24 307/307 suites, 6 137 tests ; e2e 38 suites, 2 342 tests ; mutation 50/50 ; lint, `tsc`,
+      build 0. **Verrou Docker** 23:30 → 23:36 (image `verification` seule), rendu ; C et D prévenus.
+    - Décisions D-1156-1 → 10 (D-1156-7 précisé : sans solde déclaré, pas de second avertissement). Ce qui attend les
+      relevés réels (geste de l'utilisateur, plan §7 point 4) : les deux profils tout faits, le PDF, la grille des
+      frais et la TAF, le rattachement par numéro marchand. « → A » ci-dessous. Rituel : aucune demande neuve à B.
+
 ### Lots 1 à 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-B-archives.md` (§ « État — lots 1 à 7 »), pour alléger
@@ -578,6 +592,16 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   membre qui reçoit le rôle par défaut (l'API d'administration rend le `tenantRole` stocké, pas le rôle effectif).
 
 ## Demandes aux autres groupes
+
+- **→ A (01/12, STORY-1156) : FE-162 (relevé de l'opérateur, attendu 4) — servie par balance, débloquée** (balance #185,
+  `dev` `95ce641`) : profil déclaré par `POST|PATCH /api/v1/dossiers/{d}/imports/profils` (`formatDate`,
+  `separateurDecimal`, `mappingColonnes.frais`, `mappingColonnes.commissions`) ; import par `POST
+  …/tresorerie/{compteId}/releves` (`profilImportId` facultatif une fois retenu, `soldeOuverture`, `soldeCloture` en
+  unités mineures ; réponse `profilImportId`, `controleSolde`, `nature` de l'aperçu) ; vue du compte `profilReleveId` ;
+  lignes `nature` ; suspens = `GET …/rapprochement/ecarts?compteId=` (la route `…/portefeuilles/{id}/suspens` de la
+  maquette n'est pas créée, D-1156-9) ; `regle` `REFERENCE`. Routes existantes, enrichies : aucun relais neuf. Types à
+  régénérer. Les profils tout faits de Mixx by Yas et Moov Money et l'équation contre le journal `MM` de la
+  comptabilité ne sont pas servis (fiche, « Ce qui attend » et « Hors périmètre »).
 
 - **→ A (01/12, STORY-1155) : FE-162 (portefeuilles, AC-3) — servie par la comptabilité, débloquée** (comptabilité #34, `dev` `bc1214b`) :
   `GET /api/v1/dossiers/{d}/portefeuilles` (`dossier:consulter`), `POST …/exercices/{e}/portefeuilles` `{ operateur,
@@ -1423,6 +1447,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, STORY-1156 (lot 8, n° 10) — LIVRÉ** (balance #185, `dev` `95ce641`) : conforme à l'annonce ; sans
+  aucun solde déclaré, `controleSolde` est rendu sans second avertissement (D-1156-7) ; `lues` compte les lignes après
+  éclatement. **A** : types à régénérer (FE-162).
 - **2026-12-01, STORY-1156 (lot 8, n° 10) — les relevés de mobile money, profil déclaré par le cabinet (moitié sans
   opérateur, D-L8-12), annoncé AVANT le code** (fiche `stories/STORY-1156.md`, D-1156-1 → 10). **balance**, OpenAPI
   vivant, ajouts seulement, **aucune route neuve** : profils d'import (`POST|PATCH …/dossiers/{d}/imports/profils`)
@@ -1784,6 +1811,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **Heredoc long et apostrophes typographiques** (STORY-1156) : deux scripts Python passés par `python - <<'EOF'` dans
+  l'outil Bash ont échoué (« unexpected EOF while looking for matching `'` ») alors que le délimiteur était cité.
+  Écrire le script dans le scratchpad avec l'outil d'écriture, puis `python -I <fichier>`.
+- **`devise-paquet.exhaustivite` rouge sous Windows seulement** (vu par STORY-1156) : la suite compare des chemins
+  `modules/…` à des chemins `modules\…` ; verte sous Node 24 (image Linux). Ce n'est pas une régression.
 
 - ✅ **Résolu par l'ordre « n3 »** (comptabilité #35, `dev` `e1f68a4`). **`plan-du-client.socle-spec` est rouge depuis 1142** (vu par STORY-1155, aussi sur `origin/dev` `f1df6dd`) : la suite
   de 1095 attend le plan publié d'avant le texte officiel — `521200` n'a plus la racine `52` mais `521`, et `911100`
