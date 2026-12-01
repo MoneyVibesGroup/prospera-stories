@@ -6,6 +6,9 @@
 // 1.1.0 (2026-12-01, D, demande de C à la fin de STORY-1166 ; origin/dev ee1a931) : `consomme` rattrapé sur le
 // code — l'alerte d'échéance fiscale (STORY-1165), les cinq alertes de l'archiviste (STORY-1166), le fait d'état
 // du dossier sinistre (STORY-1051) ; l'état publié est branché (STORY-950). Rien d'autre ne change.
+// 1.2.0 (2026-12-01, D, STORY-1177) : `consomme` gagne les deux faits des demandes de pièces de document-service
+// (`document.demande-de-pieces.creee@1`, `.relancee@1` : le client du dossier est prévenu, cloche, e-mail et SMS).
+// Aucun droit, aucune route, aucune publication neuve.
 // Le propriétaire du dépôt le copie dans `src/module.manifest.ts` la semaine où il y travaille ; une garde de
 // test compare ensuite le fichier du dépôt à la copie du catalogue (C1).
 // Références : PRD prds/prd-notification-service-2026-08-02 (FR-N01 → …, NFR-1 → NFR-7, §9 conservation) ;
@@ -45,7 +48,7 @@
 
 export const MANIFESTE_NOTIFICATION = {
   code: 'notification',
-  version: '1.1.0',
+  version: '1.2.0',
 
   depends: [],
 
@@ -97,6 +100,9 @@ export const MANIFESTE_NOTIFICATION = {
     'ged.integrite.ecart@1',
     'ged.destruction.changed@1',
     'sinistres.dossier.changed@1', // STORY-1051 : l'état absolu du dossier sinistre, prévenir l'assuré
+    // STORY-1177 : les demandes de pièces du cabinet, prévenues au client du dossier (comptes lus à auth-service).
+    'document.demande-de-pieces.creee@1',
+    'document.demande-de-pieces.relancee@1',
   ],
 
   profilCompose: 'notification',

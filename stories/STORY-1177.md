@@ -1,6 +1,6 @@
 # STORY-1177 : les relances de la demande de pièces, et les notifications du client
 
-Status: in-progress — fiche et contrat annoncés avant le code (lot 8 de D, n° 6)
+Status: done — livré le 2026-12-01 (prospera-ocr-service #49, `dev` `844450c` ; prospera-notification-service #98, `dev` `6ed0c01` ; prospera-auth-service #58, `dev` `776b295`) ; fiche et contrat annoncés avant le code (prospera-stories #1170, `main` `bb69d4d`) — lot 8 de D, n° 6
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 6. « Fini quand » : relance planifiée avant et après
 l'échéance (paramètre du cabinet) ; cloche et e-mail, SMS par l'adaptateur existant ; arrêt dès que la demande est
@@ -152,6 +152,38 @@ D, `_wt-d-auth`, `origin/dev` `3e80e3b`). Aucun changement dans `prospera-platef
   `AUTH_BASE_URL`, `AUTH_JETON_ACCES_CLIENT`, `AUTH_DELAI_MS`, `KAFKA_DEMANDES_DE_PIECES_GROUP_ID` (notification).
 - Manifeste `notification` 1.2.0 (`prospera-stories`, `manifestes/`) : `consomme` gagne les deux faits ; → B : recopie
   au catalogue.
+
+## Livré
+
+- **`document-service`** (#49, `dev` `844450c`) : `relances.ts` (règle, calendrier, rang dû, prochaine, faits),
+  `relances.planificateur.ts` (file `demandes-relances`, planificateur `demandes-relances-passage`, passage par lots de
+  200 dans l'ordre des identifiants, 50 lots au plus), `regles-de-relance.ts` (collection `regles_de_relance`,
+  publication par l'outbox dans la transaction), `marquerRelance` et `ouvertesARelancer` au dépôt, routes
+  `GET|PUT /demandes-de-pieces/regle-de-relance` et `POST …/{id}/relance`, vue `relances`, deux schémas sources dans
+  `contrat/schemas/`. Conforme à l'annonce.
+- **`notification`** (#98, `dev` `6ed0c01`) : module `demandes-de-pieces` (consommateur, `ClientsDuDossierHttp`,
+  `PrevenirClientService`), domaine `demandes-de-pieces` (lecture stricte, péremption, comptes rendus par auth), porte
+  `demanderUnSmsInterneAuClient` dans `EnvoisService`, trois modèles système et leurs textes (SMS en ASCII, 160 signes au
+  plus). Conforme à l'annonce.
+- **`auth-service`** (#58, `dev` `776b295`, dépôt prêté) : `interne/destinataires.controller.ts` et
+  `interne/jeton-notification.guard.ts` (module `acces-client`), `ACCES_CLIENT_JETON_NOTIFICATION`. Conforme à
+  l'annonce.
+- **Manifeste `notification` 1.2.0** (`prospera-stories`, `manifestes/`) : `consomme` + les deux faits ; → B : recopie.
+
+## Preuves
+
+Node 24 (étage `verification`, archives des branches) : `document-service` unitaires 134/134 suites (1 728 tests), e2e 20/20 (291), `tsc` du build ; `notification` unitaires 303/303 suites (4 867), e2e 20/20 (297) — les quatre suites jadis rouges sont vertes —, `tsc` du build. `auth-service` : unitaires Node 25 107/111 suites (les quatre restantes chargent le client Kafka natif, sans rapport, et l'image runtime s'est construite et levée saine sur la pile) ; acces-client 20/20. **Mutations 66/66** rouges (document 29, notification 27, auth 10 ; celles qui cassaient la compilation, `noUnusedLocals` et `noUnusedParameters`, réécrites ; trois survivantes tuées par trois tests de plus : `043a2c7`, `4f42574`, `64eed89`). Lint des fichiers touchés. **Pile `grp-d`** (auth `64eed89`, document `043a2c7`, notification `4f42574`, images runtime ; auth, document et notification healthy, §1.5) : preuve **42/44** sur MongoDB, Kafka et mailhog réels — vrais jetons (associée, collaborateur, associé de B, clients activés dont une dirigeante à double authentification), route interne d'auth (Komlan et Afi, pas Kofi invité non activé ni Ama d'un autre dossier ; téléphone d'Afi seule ; organisation B : rien ; 401 sans jeton, au jeton de l'associée, au jeton du client, à un autre secret), **création → fait → cinq envois** (cloche et e-mail à Komlan et Afi, SMS au téléphone d'Afi, appelant `notification-service`), **lecture croisée** (ni Kofi, ni Ama, ni Ablavi de B, ni l'équipe du cabinet ; une demande à D2 : Ama seule), cloche « Votre cabinet vous demande 2 pièce(s) », e-mails sans identifiant, motif, libellé ni lien, témoin D-1177-14 (la cloche refuse le jeton client : 401), relance manuelle (200, puis 409 `RELANCE_DEJA_FAITE`, 404 autre cabinet, 403 client), règle (403 collaborateur, 400 `REGLE_INVALIDE`, 200 associée, défauts pour B), **relance automatique** du rang 1 par le passage planifié, **trois passages de plus : un seul fait**, reprise un autre jour : le rang 1 ne repart pas, rang 2 après l'échéance (modèle `en-retard`), **arrêt** (close : aucune relance, 409 `DEMANDE_FERMEE` ; satisfaite par le dépôt du client : aucune relance), **fait de création rejoué sur Kafka : aucun envoi de plus**. Deux KO sont du script de preuve, pas du produit : il décodait les sujets d'e-mail encodés (RFC 2047) sans joindre deux mots encodés adjacents (§6.2), d'où « le  08/12/2026 » et « 20 26 » ; les sujets émis sont ceux des modèles. **0 secret sur 51** dans les journaux des trois conteneurs ; ni le téléphone, ni le secret de service, ni un motif ou un libellé. Verrou Docker : 14:20 → 14:40 (Node 24) et 18:49 → 18:55 (pile, poste suspendu entre-temps), rendus par `trap`, B et C prévenus ; aucun conteneur `grp-d`. Arbres de `dev` identiques aux branches éprouvées.
+
+## Nommé pour plus tard
+
+- **STORY-1179** : ouvrir l'audience `espace-client` aux trois routes de la cloche de `notification` (D-1177-14 ; la pile
+  le montre : `401` aujourd'hui) ; la règle, la relance manuelle et la vue `relances` se relaient telles quelles ; le
+  lien de l'espace client dans les messages (A et 1179).
+- Des faits `satisfaite` et `close` si un besoin se montre (D-1177-3) ; un manifeste du module `demandes-de-pieces` de
+  `document-service` au catalogue, s'il y entre un jour (les faits n'ont aujourd'hui que le manifeste de leur
+  consommateur).
+- Le SMS part réellement quand l'organisation a une passerelle SMS (adaptateur existant) ; la pile prouve l'`Envoi`
+  routé, pas la remise.
 
 ## Suivante
 

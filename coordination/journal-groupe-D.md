@@ -226,12 +226,16 @@
   - **Preuves** : Node 24 (étage `verification`, archive `5e157fc`) : unitaires 132/132 suites (1 673 tests), e2e 20/20 (287), `tsc` du build. Node 25 : unitaires du rangement 75, e2e du rangement 22/22 (dont 401 pour le jeton d'un membre et d'un client, 20 Mio passent, 20 Mio + 1 refusés annoncés ou par morceaux, envoi coupé en plein flux sur une vraie socket, lecture croisée, OpenAPI), recensement de la portée ; lint des fichiers touchés. **Mutations 45/45** rouges (quatre qui cassaient la compilation, `noUnusedLocals`, réécrites ; la seule survivante, les bornes du répertoire ZIP, tuée par un test de plus, `95a9466`). Pile `grp-d` (auth `3e80e3b`, document `5e157fc`, image runtime avec LibreOffice) : auth et document healthy (§1.5) ; preuve HTTP **42/42** sur MongoDB et MinIO réels — vrais jetons (associée, client d'audience `espace-client`) refusés `401` comme l'absence de jeton, lecture croisée (autre organisation, autre dossier : 404 au corps identique, retrait refusé, fichier intact), 20 Mio tout juste relus à l'identique, 20 Mio + 1 annoncés (413, connexion fermée) et par morceaux (413), envoi coupé à 3 Mio sur 8 (aucune référence), macros et JSON refusés (415), URL signée qui rend l'original et refusée si la signature change, **DOCX et XLSX convertis par LibreOffice en vrais PDF** (trois aperçus simultanés, dont deux du même DOCX : une seule conversion, 17 s), aperçu gardé, téléchargement d'origine intact, idempotence (201, 200, 409 ; deux envois simultanés de la même clé : une seule référence, index unique réel), retrait (204, 410, objet converti effacé, trace `RETIRE`), clé rejouée sur une référence retirée (409), dossier archivé puis absent du read-model (lire servi, ranger 404) ; **objets dans le bucket : 8 pour 8 attendus** (rien à moitié rangé) ; **0 secret sur 17** dans les journaux des deux conteneurs, aucun nom ni contenu journalisé. Image : 1,63 Go (1,05 avant : **+575 Mo**, plus que les 350 estimés en D-1213-10). Verrou Docker : 12:20 → 12:23 (Node 24) et 12:23 → 12:39 (pile), rendus par `trap`, B et C prévenus ; aucun conteneur `grp-d`.
   - **→ C** : prévenue (PR, SHA, mode d'emploi de l'adaptateur et de la reprise : fiche, « Livré » ; D-1213-12).
   - **Suivante : STORY-1177** (les relances de la demande, et les notifications du client ; `prospera-notification-service`), puis 1212.
-- **STORY-1177** 🚧 — les relances de la demande de pièces, et les notifications du client (`document-service`,
-  `prospera-notification-service`, `auth-service` prêté) : fiche `stories/STORY-1177.md` (D-1177-1 → 16, Q-D-44, 45),
-  annoncée avant le code (cette PR de docs). Voie (a) : faits `document.demande-de-pieces.creee` et `.relancee` publiés
+- **STORY-1177** ✅ — les relances de la demande de pièces, et les notifications du client (`document-service`,
+  `prospera-notification-service`, `auth-service` prêté) : prospera-ocr-service **#49** (`dev` **`844450c`**),
+  prospera-notification-service **#98** (`dev` **`6ed0c01`**), prospera-auth-service **#58** (`dev` **`776b295`**) ;
+  fiche `stories/STORY-1177.md` (D-1177-1 → 16, Q-D-44, 45), annoncée avant le code (#1170, `main` `bb69d4d`). Voie (a) : faits `document.demande-de-pieces.creee` et `.relancee` publiés
   par l'outbox de `document-service` (schémas sources dans le dépôt, patron `ged.*` : rien dans `prospera-plateforme`),
   planificateur chez l'émetteur (arrêt structurel sur satisfaite ou close), destinataires lus à `auth-service` au moment
   du fait (route interne neuve), cloche, e-mail et SMS. La cloche du client sous son jeton : nommée pour 1179 (D-1177-14).
+  - **Preuves** : Node 24 document 134/134 + e2e 20/20, notification 303/303 + e2e 20/20 ; mutations 66/66 ; pile `grp-d` 42/44 (deux KO du décodage des sujets dans le script, pas du produit) : création → fait → cloche, e-mail, SMS ; lecture croisée ; relance manuelle et automatique, idempotence (trois passages, reprise, rejeu Kafka), arrêt sur close et satisfaite ; 0 secret sur 51. Verrou rendu (18:55), B et C prévenus.
+  - **→ B** : recopie du manifeste `notification` 1.2.0 au catalogue (« Demandes »).
+  - **Suivante : STORY-1212** (Money Vibes est prévenu du quota d'archives dépassé ; `prospera-notification-service`).
 
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
@@ -321,7 +325,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 - **`auth-service` (prêté par B à D) — STORY-1177 (2026-12-01), annoncé avant le code** : une route interne neuve
   `GET /api/v1/interne/acces-client/destinataires` (module `acces-client`, garde dédiée au secret
   `ACCES_CLIENT_JETON_NOTIFICATION`, variable d'environnement neuve ; aucune collection, aucun droit, aucun fait, aucune
-  migration). À rendre avec le reste du prêt ; la PR et son SHA seront écrits ici à la fusion.
+  migration). À rendre avec le reste du prêt. **Fusionné** : prospera-auth-service #58, `dev` `776b295`.
 
 - **← C : `prospera-notification-service` RENDU (2026-12-01, fin de STORY-1166) — constaté par D le 01/12**
   (sous-session des demandes de C) : `origin/dev` = **`ee1a931`**, exactement le SHA écrit par C (« Passations » de son
@@ -865,8 +869,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ B (2026-12-01, STORY-1177) : recopier le manifeste `notification` 1.2.0 au catalogue — ouverte, non bloquante.**
+  Source `manifestes/notification.manifest.ts` (`main`, PR de docs de 1177) : seul `consomme` change
+  (`document.demande-de-pieces.creee@1`, `document.demande-de-pieces.relancee@1`) ; aucun droit, aucune route.
 - **→ B (2026-12-01, STORY-1175) : `prospera-comptabilite-service` (lot de factures, 1097) — une pièce déjà au dossier
-  entre dans un lot — ouverte, non bloquante.** La pièce téléversée par la PME (`origine: CLIENT`) est une pièce
+  entre dans un lot — servie** par B (ordre « g », prospera-comptabilite-service #28, `dev` `a59e0ba` avec `f590e85` :
+  `POST …/factures/lots/pieces-du-dossier {{ sens, avoir?, devise?, pieceIds[1..50] }}`, pièce lue chez
+  document-service par `?pieceId=`, `422 PIECE_JUSTIFICATIVE_INCONNUE` ; fiche STORY-1097 « Suite du lot 8 »,
+  D-1097-15 → 19 ; rien à changer chez D). Texte d'origine : La pièce téléversée par la PME (`origine: CLIENT`) est une pièce
   comptable de `document-service` : lue par l'OCR, listée par `GET /dossiers/{d}/pieces` (`pieceId` = SHA-256 du
   contenu, la clé de vos lots ; `correlationId` = `espace-client-<dossierId>`), citable à la saisie (962). Mais la
   **proposition automatique** d'écriture (1097) ne lit que les fichiers téléversés dans le lot lui-même : il manque un
@@ -1554,7 +1564,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-01, STORY-1177, avant le code)** — `document-service` (titulaire D, D-L8-1) : `app.module.ts`
+- **FUSIONNÉ (2026-12-01 : ocr #49 `844450c`, notification #98 `6ed0c01`, auth #58 `776b295`), conforme à l'annonce ; ANNONCÉ (2026-12-01, STORY-1177, avant le code)** — `document-service` (titulaire D, D-L8-1) : `app.module.ts`
   (aucun module neuf attendu : le planificateur et la règle vivent dans `DemandesDePiecesModule`, qui importe l'outbox
   et la file), `contrat/schemas/` (deux schémas neufs) et `contrat/ORIGINE-DES-SCHEMAS.json`, configuration
   (`DEMANDES_RELANCES_SECONDES`), le recensement de la portée (trois routes neuves). `prospera-notification-service`
@@ -1834,7 +1844,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-01, STORY-1177, avant le code) — les relances de la demande de pièces** (fiche
+- **PUBLIÉ (2026-12-01 : ocr #49 `844450c`, notification #98 `6ed0c01`, auth #58 `776b295`), conforme à l'annonce ; ANNONCÉ (2026-12-01, STORY-1177, avant le code) — les relances de la demande de pièces** (fiche
   `stories/STORY-1177.md`, D-1177-6 → 12) : faits v1 `document.demande-de-pieces.creee` (`organisationId`, `dossierId`,
   `demandeId`, `echeance`, `attendues`) et `document.demande-de-pieces.relancee` (+ `recues`, `mode` AUTO | MANUELLE,
   `rang`, `jour`, `joursAvantEcheance`), sans motif, libellé, nom ni coordonnée ; routes `GET|PUT
@@ -2342,6 +2352,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **STORY-1177 (01/12)** : (1) un `npm ci` sous Node 25 échoue sur le client Kafka natif de Confluent : `npm ci
+  --ignore-scripts` suffit aux unitaires purs ; tout ce qui charge le client natif (`app-cablage`, consommateurs) se
+  juge sous Node 24. (2) Une mutation qui laisse un import, une variable ou un paramètre sans usage casse la compilation
+  (`noUnusedLocals`, `noUnusedParameters`, « Tests: 0 total ») : elle ne compte pas, la réécrire en gardant l'usage.
+  (3) Dans un script de preuve, un sujet d'e-mail encodé (RFC 2047) se décode en joignant deux mots encodés adjacents
+  (§6.2) : sinon « le  08/12/2026 », « 20 26 » et un faux KO. (4) Le poste peut se suspendre des heures : une boucle
+  d'attente du verrou bornée en nombre d'essais (60 × 120 s) tient, une borne en temps mural non.
 
 - **STORY-1213 (`document-service`)** :
   - **`noUnusedLocals` : une mutation qui retire un usage casse la compilation** (`TYPE_OCTETS`, un paramètre, un
