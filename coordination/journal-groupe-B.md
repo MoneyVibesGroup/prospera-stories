@@ -1077,6 +1077,24 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, STORY-1148 (lot 8, n° 3) — les contrôles avant de clore un mois, annoncé AVANT la fusion du code**
+  (fiche `stories/STORY-1148.md`, D-1148-1 → 14). **Fichiers communs de la comptabilité (D-L8-1, « ⚠ Communs »)** : le
+  manifeste (0.8.0, source ici), le plan d'effacement C13 (deux collections) ; aucune migration, aucun schéma de fait,
+  `app.module.ts` inchangé (tout est dans `PeriodesModule`) ; rien dans `import-ecritures` ni `automatisation`. **→ A**
+  (FE-160) : les contrôles, la levée et le réglage de la tolérance ; **→ D** : information (`ControlesService` exporté).
+  - **Manifeste `comptabilite` 0.8.0** (ajout) : `GET …/periodes/{periode}/controles` en lecture seule. Aucun droit neuf
+    (lever : `comptabilite:ecriture:valider` ; régler : `comptabilite:periode:cloturer`), aucun fait neuf.
+  - **Routes** : `GET /dossiers/{d}/exercices/{e}/periodes/{AAAA-MM}/controles` (200, rien d'écrit) ;
+    `POST …/periodes/{AAAA-MM}/controles/{code}/levee` `{ motif }` (201) ;
+    `PUT /dossiers/{d}/controles-de-cloture/reglages` `{ toleranceTvaPointsDeBase }` (200). Forme : la fiche.
+  - **Clôture d'un mois** (`POST …/cloture`, 1147) : après `BROUILLARDS_A_VALIDER`, **409 `CONTROLES_BLOQUANTS`** puis
+    **409 `POINTS_A_EXPLIQUER`** (`details { periode, codes }`). Refus de la levée : `CONTROLE_INCONNU` (404),
+    `CONTROLE_BLOQUANT`, `RIEN_A_EXPLIQUER`, `PERIODE_DEJA_CLOSE` (409).
+  - **Codes** (donnée `controles-de-cloture@1` 1.0.0) : `BROUILLARD_DU_MOIS`, `CAISSE_CREDITRICE`,
+    `VIREMENTS_INTERNES_NON_SOLDES` (bloquants) ; `COMPTE_D_ATTENTE_NON_SOLDE`, `DETTES_SOCIALES_NON_PAYEES`,
+    `CLIENT_CREDITEUR`, `FOURNISSEUR_DEBITEUR`, `BANQUE_NON_RAPPROCHEE`, `IMMOBILISATIONS_ECART_REGISTRE` (non évalué
+    avant 1146), `TVA_INCOHERENTE` (à expliquer).
+
 - **2026-12-01, ordre « e » du lot 8 — LIVRÉ** (`prospera-recette` #39, `dev` `3dd6b39`) : conforme à l'annonce
   ci-dessous, sans écart.
 
