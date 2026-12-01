@@ -1,8 +1,7 @@
 # STORY-1105 : Plusieurs banques par demande, la relation du client avec chacune, le profil de l'entreprise
 
-Status: in-progress — **lot 8 du groupe C, n° 6** (plan §3.1), commencée le 2026-12-01 ; fiche mise à jour avant le
-code (D-1105-9 → 20, « Mise à jour du 2026-12-01 »). Créée le 2026-11-21 à la demande de l'utilisateur, après
-validation de la maquette de FE-140 (PR #741).
+Status: done — **livrée le 2026-12-01** (groupe C, lot 8, n° 6) : `prospera-bilan-service` #199 (`dev` `5969124`).
+Créée le 2026-11-21 à la demande de l'utilisateur, après validation de la maquette de FE-140 (PR #741).
 
 **Service :** `prospera-bilan-service`, module `financement` · **Points :** 5
 **Dépend de :** STORY-1083 (livrée) ; STORY-1104 pour le repère d'apport selon le profil (lecture seule, sans blocage).
@@ -178,6 +177,37 @@ Fichiers communs (D-L8-1) touchés : le read-model du dossier (`read-models/sche
 `dossier-payload.util.ts`, `kafka/events/dossier-events.ts` : `dateCreation`, ajout seul), la copie à l'octet du manifeste
 0.4.0 et son `ORIGINE.json`, les gardes de compte des contrôleurs nichés (un contrôleur de plus), et **une migration de
 données** (dans le dossier de C, lancée au démarrage). Aucune dépendance, aucun droit, aucun fait.
+
+## Livraison (2026-12-01) — groupe C, lot 8, n° 6
+
+- **Code** : `prospera-bilan-service` **#199** (`dev` **5969124**, départ `7835d04`), dossier de C `src/modules/financement`
+  plus les communs annoncés (« ⚠ Communs ») : `read-models/` (`dateCreation` projetée : schéma, `dossier-payload.util.ts`, leurs
+  specs), `kafka/events/dossier-events.ts`, la copie à l'octet du manifeste 0.4.0 (`9a7a9519…`) et son `ORIGINE.json`, les deux
+  gardes de compte des contrôleurs nichés (33 contrôleurs, 28 nichés ; e2e de portée 28, hors consolidation 16), la migration
+  `MigrationBanquesMultiples`. Annonce avant le code : `prospera-stories` #1141 (`main` `d5c2caa`).
+- **Ce qui est livré** : `GET`/`PUT …/banques` (1 à 3, identifiants stables, générique `UEMOA_GENERIQUE`, doublons, suggestion de la
+  comptabilité et sa raison), `GET`/`PUT …/profil`, `DELETE …/profil/surcharge` ; `banques` et `profil` sur le dossier et dans le
+  contenu de chaque version ; profil figé au passage `PRET` (qui exige une banque), défigé au retour en brouillon ; repère
+  d'apport 20 % / 30 % selon le profil ; `banque` lu (déprécié), refusé à l'écriture (`400 CHAMP_REMPLACE`) ; migration au
+  démarrage. Ports : `MouvementsBancairesDuDossier` (aucune source : STORY-1144 de B), `SuiviDesBanques` (1107),
+  `SourceDesFaitsDuProfil` (read-model du dossier, jeux d'états de bilan).
+- **Preuves** :
+  - unitaires (Node 25, par chemin) : `banques.spec.ts` (AC-1, AC-2 dont le seuil 6/5 et la fenêtre de 12 mois, AC-5, conversion
+    d'un dossier de 1083), `profil.spec.ts` (AC-3, seuils 24 mois et 2 exercices, figement), `banques-financement.service.spec.ts`
+    (écritures conditionnelles sur les compteurs, `BANQUE_DEJA_SUIVIE`, `MOTIF_REQUIS`, piste d'audit), `ports.spec.ts` (faits du
+    profil, condition du compteur, migration), `financement.service.spec.ts` (création, `CHAMP_REMPLACE`, figement à `PRET`,
+    `AUCUNE_BANQUE`, correction), `dossier-payload.util.spec.ts` (`dateCreation`) ;
+  - e2e `test/financement-banques.e2e-spec.ts` **22/22** (vraies gardes, vrais services ; AC-1 → AC-6, dont le dossier écrit
+    sous 1083 lu par `banques[0]`, le repère d'apport à 30 %, le profil figé relu après un changement des faits) ; les trois e2e du
+    financement mis à jour (141/141) ;
+  - Node 24 (image `verification` depuis l'archive LF de HEAD) : unitaires 383 suites (13 101 réussis, 9 sautés), e2e 47 suites (3 726), sur l'archive LF de `6c798cf` (le second commit n'ajoute qu'un cas de test) ;
+  - mutations : 29/29 tuées (une survivante, `every` → `some` du nom de la banque, tuée par un cas ajouté) ;
+  - `docker compose -p grp-c up` de bilan depuis l'image de HEAD (§1.5 : le module Nest change), sur un Mongo semé de deux
+    dossiers et d'une version écrits sous 1083 : sain (healthy, /health mongodb et kafka up) ; migration écrite au premier démarrage (« 2 dossier(s) de financement, 1 version(s) archivée(s) », `id` = l'identifiant du dossier, `BANQUE-GENERIQUE-UEMOA` → `UEMOA_GENERIQUE`, l'ancien `banque` laissé), second démarrage : documents identiques à l'octet ; `…/banques` et `…/profil` 401 sans jeton, publiées dans l'OpenAPI ;
+  - lint des fichiers touchés, `tsc` vert.
+- **Ouvert** : « déduit sur la vraie comptabilité » (AC-2) attend la lecture des mois mouvementés des comptes 52 → **B**,
+  **placée en STORY-1144 de B** (juste après sa 1143, non bloquante) ; recopie de `financement` 0.4.0 au catalogue → **B** (à
+  l'annonce de la fusion, depuis 0.3.0 : #99, `16c9995`) ; le retrait d'une banque suivie se branchera sur STORY-1107.
 
 ## Hors périmètre
 
