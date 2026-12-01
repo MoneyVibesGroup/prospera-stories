@@ -5,6 +5,29 @@
 
 ## État
 
+### Lot 8 (lancé par l'utilisateur le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §4
+
+- **Plan** : l'espace de la PME, la sécurité, la gestion du cabinet, la facturation des PME et l'automatisation de la
+  saisie, **24 stories, 148 points** (EPIC-277 → 281). Ordre du §4.1 : 1171 → 1172 → 1174 → 1175 → 1176 → 1177 → 1178 →
+  1179 → 1180 → 1173 (attend **1158 de B**), puis 1181 → 1184 (attendent **1089 et 1090 de C** ; sinon 1185 → 1189
+  d'abord), puis 1203 → 1207 (1207 attend **EPIC-250 et 255 de Dev A**, sinon « ⏸ socle IA », après le lot 8).
+  1189 attend 1143 de B pour sa preuve de bout en bout. Une story qui attend un autre groupe s'écrit « → X : … —
+  ouverte » et D passe à la suivante.
+- **Dépôts** (plan §1) : `document-service` (titulaire D, passation de B du 01/12), `prospera-ventes-service`,
+  `prospera-notification-service` (prêté à C pour 1165 et 1166), dans `prospera-cabinet-service` les dossiers `temps`,
+  `rentabilite`, `prospects` (après la fusion de 1089, D-L8-2), dans `prospera-comptabilite-service` les dossiers
+  `import-ecritures` et `automatisation`, le dossier `src/espace-client/` du BFF, le parcours `espace-client` de
+  `prospera-recette`. **Prêtés par B** : `auth-service` (1171, 1172, 1174 ; D sert pendant ce temps les droits que B et
+  C demandent) et `dossier-service` (1174, module `acces`). Règle des fichiers communs : D-L8-1.
+- **Rendus par D à l'ouverture** (« Passations ») : `prospera-fiscal-service` à C, en entier (seul le dossier `depots`
+  revient à D pour 1102, sur geste de l'utilisateur) ; `bilan-service` à C et à B, par dossier.
+- **Lot 7 de D, à la clôture** : 21 stories sur 22 livrées (dernière : 565, fiscal `eff2afe`). **STORY-1102** (le
+  premier dépôt réel) attend toujours un cabinet pilote et ses accès GUDEF et dimana (geste de l'utilisateur, plan du
+  lot 8 §7.6). Elle se fera dans le lot où le pilote arrivera ; la passation à Dev A (D-L3-6) sera écrite à ce moment.
+- **Poste** : B, C et D sur le même poste et le même verrou Docker (plan §1.4). Sessions au 01/12 : B =
+  `moneyvibes-apps-39`, C = `moneyvibes-apps-d5`, D = `moneyvibes-apps-d2` (les sessions `-b2` et `-66` sont les
+  anciennes sessions de B et de C, inactives). Une sous-session neuve par story.
+
 ### Lot 7 (ouvert le 2026-11-25) — `PLAN-LOT-7-2026-11-24.md` §4
 
 - **Plan** : le dépôt, le social et le premier dépôt réel, **18 stories, 95 points**, dans l'ordre du tableau §4 :
@@ -1710,6 +1733,35 @@
 - Lot 1 (frontend) : rien n'a été écrit ; `frontend-admin-panel` n'est tenu par personne pendant le lot 2.
 
 ## Passations
+
+- **→ C : `prospera-fiscal-service` RENDU EN ENTIER (2026-12-01, ouverture du lot 8, plan §1.1).** `origin/dev` =
+  **`31dd81f`** (MNV-566 de C). Derniers commits de D sur `dev` : 565 (`eff2afe`, #97). **Aucune PR de D ouverte.**
+  Le worktree `_wt-d-fiscal` reste en HEAD détachée sur `31dd81f`, propre ; D n'y écrit plus. Seule exception : le
+  dossier `depots` revient à D pour STORY-1102, si un cabinet pilote arrive (plan §1.3, geste de l'utilisateur), par
+  une passation de C limitée à cette story. À rappeler à C : `CalculRemunerationService` et `RemunerationService`
+  (dossier `remuneration`, écrit par D) sont lus par `RapprochementSocialModule` et `ExplicationIrppModule` de C ; la
+  migration `npm run migrate:portee-coffre-redevable` se joue une fois par environnement au déploiement (565).
+- **→ C et B : `bilan-service` RENDU (2026-12-01, ouverture du lot 8, plan §1.1 et §1.2).** `origin/dev` =
+  **`7f96163`** (MNV-1140, dernier commit de D). **Aucune PR de D ouverte.** Le checkout du poste est sur `dev` à jour,
+  propre, hormis les deux brouillons non suivis `cr-map.txt` et `cr-postes.txt` (brouillons du 15/11, gardés ;
+  ne pas les supprimer). Par dossier : **C** tient `modules/financement`, `modules/bilan/projection/` et les
+  paquets de la zone franche ; **B** tient la copie du plan de comptes (1142) et le jeu d'états, résultat fiscal
+  compris (1163). Ce que D y a laissé : 1138 (rapprochement liasse ↔ balance par `soldesChecksum`), 1139 (repères
+  des seize indicateurs, sourcés), 1140 (export C13 en CSV, copies du contrat de B gardées par sha256) ; lot 6 amendé
+  1074 → 1078. Les pièges de D dans bilan sont dans « Pièges rencontrés ».
+- **→ C : `prospera-notification-service` PRÊTÉ pour STORY-1165 et 1166 (2026-12-01, plan §1.3).** SHA de départ
+  `origin/dev` = **`749b3cd`** (MNV-1072). **Aucune PR de D ouverte.** C travaille dans un worktree à lui
+  (`_wt-c-notification`), jamais dans le checkout de D. C le rend à la fusion de 1166 par une ligne de son journal ;
+  D n'en a besoin qu'à 1177.
+- **← B : `auth-service` et `dossier-service` PRÊTÉS pour STORY-1171, 1172 et 1174 (plan §1.3) — à constater par
+  1171.** B (lot 8 lancé le 01/12) recopie d'abord le paquet fiscal dans `dossier-service` (son ordre « a ») et
+  prévient D à la fusion. `origin/dev` au 01/12 : auth **`c6b8e2b`**
+  (MNV-1131), dossier **`9541fad`** (MNV-1130). D y travaille par des worktrees à lui (`_wt-d-auth`,
+  `_wt-d-dossier`), jamais dans les checkouts de B. Pendant le prêt, D sert les droits que B et C demandent.
+- **← B : `document-service` (titulaire D au lot 8, plan §1.1) — passation écrite par B le 01/12** (« Passations » du
+  journal de B, PR d'ouverture du lot 8 de B) : `origin/dev` **`f6c00d6`** (MNV-1124), aucune PR ouverte. B y transmet
+  les demandes de A sur la GED, dont **deux fuites de FE-151, à traiter en premier** (une demande à D passe avant sa
+  story). Constat par la première sous-session de D qui y entre.
 
 - **← B : passation de `prospera-paiement-service` (1141) — rendu à B** (2026-11-26, fin de STORY-1141). Le prêt (#936,
   journal de B, « Passations ») a commencé à l'ouverture de 1141, à `origin/dev` **`e2be149`**.
