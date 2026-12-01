@@ -236,6 +236,16 @@
   - **Preuves** : Node 24 document 134/134 + e2e 20/20, notification 303/303 + e2e 20/20 ; mutations 66/66 ; pile `grp-d` 42/44 (deux KO du décodage des sujets dans le script, pas du produit) : création → fait → cloche, e-mail, SMS ; lecture croisée ; relance manuelle et automatique, idempotence (trois passages, reprise, rejeu Kafka), arrêt sur close et satisfaite ; 0 secret sur 51. Verrou rendu (18:55), B et C prévenus.
   - **→ B** : recopie du manifeste `notification` 1.2.0 au catalogue (« Demandes »).
   - **Suivante : STORY-1212** (Money Vibes est prévenu du quota d'archives dépassé ; `prospera-notification-service`).
+- **STORY-1212** ✅ — Money Vibes est prévenu quand un cabinet dépasse son quota d'archives (`prospera-notification-service`) :
+  prospera-notification-service **#99** (`dev` **`0dccd0f`**, **`e6e68c4`**) ; fiche `stories/STORY-1212.md` (D-1212-1 → 7),
+  annoncée avant le code (#1180, `main` `4dad6ff`). Sur `ged.quota.depasse`, cloche et e-mail aux `TENANT_ADMIN` actifs de
+  `ORGANISATION_PLATEFORME_ID` (read-model `org_membres`, aucune adresse en configuration, aucun appel à auth-service),
+  modèle `archives-quota-depasse-plateforme` (nom et pays du cabinet, volume, quota), clé `archives:<eventId>:plateforme` ;
+  le nom vient d'`org_profils` (champ `nom` projeté d'`identity.org.*`) ; garde du passage entre organisations.
+  - **Preuves** : Node 24 unitaires 307/307 (4 937), e2e 20/20 (297), `tsc` ; mutations 25/25 ; pile `grp-d` 29/31 (deux
+    KO du pilote : `destinataireRef` d'un envoi e-mail = l'adresse résolue ; corrigé `e6e68c4`) ; 0 secret. Verrou
+    19:44 → 20:02, B et C prévenus ; aucun conteneur `grp-d`.
+  - **Suivante : STORY-1178** (les commentaires ; `document-service`).
 
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
@@ -871,7 +881,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
-- **→ B (2026-12-01, STORY-1177) : recopier le manifeste `notification` 1.2.0 au catalogue — ouverte, non bloquante.**
+- **→ B (2026-12-01, STORY-1177) : recopier le manifeste `notification` 1.2.0 au catalogue — servie** par B
+  (platform-catalog-service #109, `dev` `d88b5a7` ; journal de B, #1181, `main` `b687856`). STORY-1212 ne monte pas le
+  manifeste (D-1212-7) : rien de plus à recopier.
   Source `manifestes/notification.manifest.ts` (`main`, PR de docs de 1177) : seul `consomme` change
   (`document.demande-de-pieces.creee@1`, `document.demande-de-pieces.relancee@1`) ; aucun droit, aucune route.
 - **→ B (2026-12-01, STORY-1175) : `prospera-comptabilite-service` (lot de factures, 1097) — une pièce déjà au dossier
@@ -1511,7 +1523,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     fermé). C prévenu par message.
   - **Le manifeste `notification` (`consomme`) — servie** (manifeste 1.1.0, PR de docs des demandes de C). → B : la recopie
     au catalogue.
-  - **« Money Vibes en est prévenu » du quota dépassé (D-1166-11) — PLACÉE le 01/12 par l'utilisateur au lot 8 : STORY-1212,
+  - **« Money Vibes en est prévenu » du quota dépassé (D-1166-11) — ✅ SERVIE par STORY-1212 (notification #99, `dev`
+    `0dccd0f`, `e6e68c4`) ; PLACÉE le 01/12 par l'utilisateur au lot 8 : STORY-1212,
     à côté de 1177** (plan §4.1, n° 6 bis ; la recommandation ci-dessous devient son « Fini quand »). Évaluation d'origine :
     Pas un ajout court et sûr : (a) notification n'a pas de destinataire de plateforme — la porte interne n'adresse un
     message qu'aux membres de l'organisation du fait, et c'est le producteur qui nomme les destinataires (AD-19) ;
@@ -1574,7 +1587,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-01, STORY-1212, avant le code)** — `prospera-notification-service` (titulaire D, D-L8-1) :
+- **FUSIONNÉ (2026-12-01 : notification #99 `0dccd0f`, `e6e68c4`), conforme à l'annonce ; ANNONCÉ (2026-12-01, STORY-1212, avant le code)** — `prospera-notification-service` (titulaire D, D-L8-1) :
   `src/modules/read-models/` (`org_profils` gagne un champ facultatif `nom`, projeté du `name` d'`identity.org.*` ;
   aucune migration), l'inventaire des modèles système (49 → 50 : `archives-quota-depasse-plateforme`) et les gardes qui
   le ferment (porteur de secret, porte interne), une garde neuve du passage entre organisations (D-1212-4). Aucun fait,
@@ -2369,6 +2382,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **STORY-1212 (01/12)** : (1) dans `envois`, `destinataireRef` d'un envoi e-mail par la porte interne est l'ADRESSE
+  résolue, pas l'identifiant (la cloche garde l'identifiant) : un pilote qui compare aux identifiants rougit à tort.
+  (2) Une mutation qui rougit sur « Test suite failed to run » n'est pas forcément une compilation : l'invariant du
+  catalogue de socle (`Catalogue de socle incohérent`) jette au chargement — c'est un vrai rouge ; lire le message.
 
 - **STORY-1177 (01/12)** : (1) un `npm ci` sous Node 25 échoue sur le client Kafka natif de Confluent : `npm ci
   --ignore-scripts` suffit aux unitaires purs ; tout ce qui charge le client natif (`app-cablage`, consommateurs) se

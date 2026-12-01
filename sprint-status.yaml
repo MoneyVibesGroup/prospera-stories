@@ -284,13 +284,15 @@ reserved_ranges:
     note: >-
       🏁 DONE le 2026-12-01 — prospera-ocr-service#49 (dev 844450c), prospera-notification-service#98 (dev 6ed0c01), prospera-auth-service#58 (dev 776b295) ; annonce avant le code (docs #1170, main bb69d4d). Faits document.demande-de-pieces.creee et .relancee (outbox), passage planifié des relances selon la règle du cabinet, relance manuelle, destinataires lus à auth-service, cloche, e-mail et SMS ; Node 24, mutations 66/66, pile grp-d 42/44 (fiche). Q-D-44, 45. Suivante : STORY-1212.
   - range: "STORY-1212"
-    status: "RÉSERVÉ"
+    status: "done"
     owner: "Groupe D, lot 8 n° 6 bis (amendement du 01/12) — Money Vibes est prévenu quand un cabinet dépasse son quota d'archives (notification-service, consommateur alertes-archives de 1166 ; EPIC-267, 2 points ; D-1166-11)"
-    source_doc: "prospera-stories/coordination/PLAN-LOT-8-2026-11-27.md"
+    source_doc: "prospera-stories/stories/STORY-1212.md"
     reserved_on: "2026-12-01"
     note: >-
-      Placée par l'utilisateur le 01/12 (« ajoute l'alerte quota au lot 8 à côté de 1177 »). Fiche à écrire juste avant
-      de coder. NON SLOTTÉE.
+      🏁 DONE le 2026-12-01 — prospera-notification-service#99 (dev 0dccd0f, e6e68c4) ; annonce avant le code (docs #1180,
+      main 4dad6ff). Sur ged.quota.depasse, cloche et e-mail aux TENANT_ADMIN actifs de ORGANISATION_PLATEFORME_ID (modèle
+      archives-quota-depasse-plateforme : nom et pays du cabinet, volume, quota ; clé archives:<eventId>:plateforme) ;
+      garde du passage entre organisations. Node 24, mutations 25/25, pile grp-d 29/31 (fiche). Suivante : STORY-1178.
   - range: "STORY-1171"
     status: "done"
     owner: "Groupe D, lot 8 n° 1 — la double authentification : s'inscrire, se connecter, codes de secours (auth-service, prêté par B ; EPIC-277, 8 points ; D-L8-6)"
