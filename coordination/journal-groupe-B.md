@@ -420,6 +420,21 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ D (01/12, STORY-1143) : `prospera-ventes-service` — ce que vos faits de vente doivent porter pour devenir des
+  écritures (votre STORY-1189)** — **ouverte, non bloquante** (1143 est livrée sans ; fiche STORY-1143, « Comment une
+  facture trouve son dossier »). Ajouts **facultatifs** (BACKWARD), sur `facturation.facture.emise@1` et
+  `facturation.avoir.emis@1` (et sur le fait d'encaissement que 1144 lira) : (1) **`dossierId`** (24 hexadécimaux), posé
+  seulement pour une organisation rattachée par le cabinet de ce dossier — sans lui, la comptabilité garde le fait
+  `EN_ATTENTE` `DOSSIER_NON_RATTACHE` et le propose quand vous le republiez avec son dossier ; (2) `client { nom, nif }`
+  (`nif` tel qu'imprimé ou `null`) ; (3) sur la **facture** : `lignes[]` de la forme de l'avoir (`ligne`, `articleId`,
+  `quantite`, `prixUnitaireHtMineur`, `tauxTvaPourDixMille`, `montantHtMineur`) et `tva[]` par taux
+  (`tauxTvaPourDixMille`, `baseHtMineur`, `montantMineur`), comme `Facture.lignes` / `Facture.tva` ; (4) sur chaque ligne
+  des deux faits : `nature` ∈ `MARCHANDISES`, `PRODUITS_FINIS`, `PRODUITS_INTERMEDIAIRES`, `PRODUITS_RESIDUELS`,
+  `TRAVAUX`, `SERVICES`, `PRODUITS_ACCESSOIRES`, ou `null` (la nature de vente de l'article). Sans (3) et (4), l'écriture
+  est proposée incomplète (`IMPUTATION_A_CHOISIR`). Publiez le schéma amendé ; B recopie la copie à l'octet de la
+  comptabilité (`contrat/consommes/`) à votre fusion. La preuve de bout en bout de 1189 : un fait avec `dossierId` d'un
+  dossier tenu au journal ⇒ `GET …/ecritures?origine=FLUX` le montre au brouillard.
+
 - **→ A (01/12, STORY-1148) : FE-160 — les contrôles avant de clore un mois sont servis** (comptabilité #25, `dev`
   `8f37b1d` ; fiche STORY-1148). `GET …/periodes/{AAAA-MM}/controles` (bloquants, à expliquer, passés, chaque contrôle
   avec sa phrase, ses constats et ses écritures cliquables), `POST …/controles/{code}/levee { motif }` (le collaborateur
@@ -1115,6 +1130,29 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
+
+- **2026-12-01, STORY-1143 (lot 8, n° 4) — la facture émise et l'avoir proposent leur écriture de vente, annoncé AVANT
+  la fusion du code** (fiche `stories/STORY-1143.md`, D-1143-1 → 15). **Fichiers communs de la comptabilité (D-L8-1,
+  « ⚠ Communs »)** : `app.module.ts` (module `flux` neuf), le manifeste (0.9.0, source ici), le plan d'effacement C13
+  (collection `faits_de_flux`) ; un index neuf sur `ecritures` et `tiers` ; aucune migration ; rien dans
+  `import-ecritures` ni `automatisation`. **→ A** (FE-159, FE-166 → 172) : types à régénérer ; **→ D** (1189) : ce que
+  la facture doit porter (« Demandes »).
+  - **Faits consommés** (copies à l'octet dans `contrat/consommes/`, patron de 1136) : `facturation.facture.emise@1`,
+    `facturation.avoir.emis@1`, groupe `comptabilite-flux-de-ventes`. **Le dossier vient du fait** : `dossierId`
+    (facultatif, que D pose dans 1189 pour une organisation rattachée par le cabinet) ; un fait sans lui est gardé
+    `EN_ATTENTE` `DOSSIER_NON_RATTACHE`. Lus s'ils sont là : `client { nom, nif }`, `lignes[]` et `tva[]` sur la facture,
+    `nature` sur chaque ligne.
+  - **L'écriture** (ajouts) : `origine` (`SAISIE`, `FLUX`, et pour D `IMPORT`, `REGLE`, `RECURRENTE`, `MODELE`),
+    `fait { type: FACTURE_EMISE | AVOIR_EMIS, id, reference, organisationId, eventId, facture? }`, `complete` ; une
+    ligne à compléter porte `aChoisir { code: IMPUTATION_A_CHOISIR, motif, nature?, compteAttendu? }` **et n'a pas de
+    `compte`** (seul changement de forme d'un champ existant). Pièce interne `VENTES-FACTURE-<id>` / `VENTES-AVOIR-<id>`,
+    `saisiePar` `flux:facturation`.
+  - **`GET …/ecritures`** : filtres `origine` (liste), `fait`, `statut`. **Routes neuves** :
+    `POST …/ecritures/{id}/imputation { ligne, compte }` (`comptabilite:ecriture:saisir`) ; `GET /dossiers/{d}/flux`
+    (`comptabilite:dossier:consulter`, lecture seule) ; `POST …/exercices/{e}/flux/reprise { reporter? }`
+    (`comptabilite:ecriture:saisir`). La validation refuse **422 `IMPUTATION_A_CHOISIR`**. Aucun droit neuf, aucun
+    fait publié neuf.
+  - **Manifeste `comptabilite` 0.9.0** : `consomme` += les deux faits ; `routesLectureSeule` += `GET …/flux`.
 
 - **2026-12-01, STORY-1148 (lot 8, n° 3) — LIVRÉ** (comptabilité #25, `dev` `8f37b1d` ; catalogue #98, `dev` `cd84af9`) :
   conforme à l'annonce ci-dessous ; `copies.json` du catalogue : seul `comptabilite` 0.8.0 change (D-L8-1).
