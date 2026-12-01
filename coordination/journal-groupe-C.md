@@ -160,6 +160,23 @@
     D-1104-23 → 30 dans la fiche. **D prévenu** (SHA) ; **B** consulté sur la migration (feu vert).
     Suivante : **STORY-1109** (bilan).
 
+11. ✅ **STORY-1109 DONE (01/12)** : bilan **#204** (`487d70c` sur `dev` ; départ `4ae9150`) ; annonces #1184 et #1191
+    avant le code et avant la fusion. Les documents générés du dossier : six modèles remplis avec les données (blocs à
+    compléter, deux brouillons par bloc tirés d'une table, **sans IA**, invariant), questionnaire de la jeune société
+    (75 600 000 / 18 900 000 / 15 000 000 / 3 900 000), identité de l'entreprise saisie (NIF, RCCM, régime, activité,
+    ville, dirigeant), Word écrit par le module et PDF par `pdfkit` (aucune dépendance neuve), rangés `GENERE` chez
+    document-service, aperçu du Word par son PDF, version modifiée redéposée (`MODIFIE`), historique, `409
+    VERSION_MODIFIEE_EXISTE` ; manifeste 0.8.0 (`64813613…`). Preuves :
+    - Node 24 : e2e 51 suites (3 913 ; comptes de contrôleurs corrigés au 2e commit, rejoués 729/729 (2 suites)),
+      unitaires 1/2 199 suites, 2/2 199 suites (5 455 réussis, 3 sautés) ;
+    - mutations 39/39 tuées ;
+    - **pile grp-c avec document-service réel : 30 contrôles OK** (le Word généré converti par LibreOffice ; un 31e
+      contrôle mal écrit, nommé dans la fiche) ; 0 jeton dans les journaux.
+
+    Verrou : 20:22 → 20:43, 20:43 → 20:48, 21:06 → 21:09 (Node 24, après la fenêtre de B) ; B est passé entre deux passes (consigne d'équité). D-1109-12
+    → 28 dans la fiche. **B prévenu** (SHA et 0.8.0 pour la recopie). Question au PO D-1109-23 (projection d'une
+    jeune société). Suivante : **STORY-1085** (bilan).
+
 ### Lots 6 et 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-C-archives.md` (§ « État — lots 6 et 7 »), pour alléger
@@ -567,6 +584,8 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#204, `dev` `487d70c`, rebasé sur `origin/dev` `4ae9150`)**, conforme à
+  l'annonce et à son complément (copie du manifeste 0.8.0, deux comptes de contrôleurs). B prévenu.
 - **2026-12-01 (STORY-1109), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.8.0
   (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`). Aucune
   dépendance neuve (`package.json` et lockfile inchangés : Word écrit par le module, PDF par `pdfkit`), aucune migration
@@ -670,6 +689,9 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1109), PUBLIÉ** (bilan #204, `dev` `487d70c`) — conforme à l'annonce ; manifeste 0.8.0 sha256
+  `64813613766fa66d00d1951d183cf1957cd9d05de5e2c6d6877a43cfdb907144`. Précision (D-1109-27) : l'historique publie
+  `pdfDocumentId`, le PDF rendu avec chaque version `GENERE`. **B** prévenu avec le SHA (recopie au catalogue).
 - **2026-12-01 (STORY-1109), ANNONCÉ avant le code** — **les documents générés du dossier de financement**
   (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1109.md` (D-1109-1 → 11 de A,
   D-1109-12 → 26 du 01/12). Manifeste M49 **0.8.0** : cinq lectures dans `routesLectureSeule`, **aucun droit neuf, aucun
