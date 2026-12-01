@@ -1,6 +1,8 @@
 # STORY-1142 : Le plan SYSCOHADA révisé complet, chargé depuis le texte officiel
 
-Status: in-progress — fiche écrite le 2026-12-01 par une sous-session du groupe B (lot 8, n° 1 de B,
+Status: done — **livrée le 2026-12-01** : bilan-service **#196** (`e9d89db`), balance-service **#181** (`d4c4620`),
+prospera-comptabilite-service **#23** (`56bc40d`), platform-catalog-service **#93** (`3af822f`) ; voir « Livraison ».
+Fiche écrite le 2026-12-01 par une sous-session du groupe B (lot 8, n° 1 de B,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 1 et §2.3 ; identifiant réservé le 26/11, D-L8B-1).
 
 **Épic :** EPIC-270 · **Points :** 8 · **Dépôts :** `balance-service` (le référentiel du plan : extracteur, source,
@@ -258,6 +260,40 @@ Les postes de ces comptes ne bougent pas (AC-4), et ils sont justes au sens du t
 - Les paquets `@2.1` → `@2.3`, `zone-franche-togo@1.0`, `smt-togo@1.0` : inchangés à l'octet.
 - La correction de la table pour 2393 / 2394 / 2395 (D-1142-8).
 
-## Livraison
+## Livraison (2026-12-01)
 
-(à compléter à la fusion)
+Annonce et fiche fusionnées avant le code : stories **#1101** (`main` `572f823`). Code fusionné en rebase, arbres
+identiques à la branche poussée, sans PR de C ou D en vol dans ces dépôts :
+
+| Dépôt | PR | `dev` | Commits |
+|---|---|---|---|
+| `bilan-service` | #196 | `e9d89db` | build.mjs (deux bumps, normPlan, vocabulaires), copie du plan, tables `@2.4` et SMT `@1.1`, assets, registre, pont de consolidation, DTO, `syscohada-2.4.spec.ts` et six gardes d'énumération |
+| `balance-service` | #181 | `0ed626d`, `447e598`, `d4c4620` | extracteur, source et écarts ; assets, registre, pont `SN`/`SMT`, réévaluation 413/415/404, specs, e2e ; garde du pont SMT |
+| `prospera-comptabilite-service` | #23 | `56bc40d` | `generer.mjs`, `plans-publies.json`, specs |
+| `platform-catalog-service` | #93 | `3af822f` | relevé des paquets, packs, specs |
+
+### Preuves (Node 25 sur le poste, sans Docker : D-1142-14)
+
+- **Extraction** : `extraire.mjs` rejoué deux fois sur le PDF, mêmes octets ; empreinte de la source `067b0666…` vérifiée
+  dans balance (`plan-syscohada-officiel.spec.ts`, 7 tests) et sur la copie de bilan (`syscohada-2.4.spec.ts`, 51 tests).
+- **bilan-service** : `src/modules/bilan/referentiel` 46 suites vertes ; suite complète 12 689 verts, 14 suites rouges du
+  poste rejouées avec une doublure du client Kafka (config jest hors dépôt) : 292/293, la seule rouge est
+  `dossier-scope.invariant` (rouge connue de `dev`) ; e2e `referentiels-catalogue` 13/13 ; `nest build` 0.
+- **balance-service** : unitaires 5 950 verts (rouges du poste : binding Kafka, `devise-paquet.exhaustivite` aux chemins
+  Windows, `export-balance` vert seul) ; e2e `referentiel` (56, dont deux neufs : AC-5), `suggestion`, `tpu`, `balance`,
+  `inventaire` : 212/212 ; `nest build` 0.
+- **comptabilité** : unitaires 1 067 verts (4 suites rouges du poste, binding et copies voisines) ; `nest build` 0.
+- **catalogue** : `referentiels-cites`, `packs` 145/145 ; essai, installation, octroi, suspension 114/114 ; e2e
+  `essais-console` 17/17 ; `nest build` 0.
+- **Lint** des fichiers touchés : 0 partout (`--max-warnings 0`).
+- **Mutations** : extracteur **12/12** (sur une copie : corrections 412 et 907 retirées, plages, tête de classe sans
+  chiffre, suites de libellé ignorées, renvois gardés, coquille 130, doublon pris à la seconde occurrence, 687 non gardé,
+  sens de 445, catégorie de 88 — source différente ou levée ; empreinte du PDF ignorée — un autre PDF passe) ; services
+  **11/11** (413 ou 404 non réévaluables, `SN` encore `@2.3` en tête, `SMT` sans `@1.0` — **survivante d'abord, tuée par une
+  garde ajoutée**, `d4c4620` —, empreinte de `@2.4` fausse au registre, plan publié SN depuis `@2.3`, page ou sens normal
+  non portés par `build.mjs`, `@2.4` sur la table de `@2.3` ou 413 retiré — le générateur lève —, copie du plan altérée).
+- **Verrou Docker** : jamais pris (aucune pile).
+
+### Écarts à l'annonce
+
+Aucun. Une garde ajoutée après l'annonce (pont `SMT`), sans changement de contrat.
