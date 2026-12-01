@@ -49,7 +49,9 @@ export const MANIFESTE_BALANCE = {
   // 1.1.0 (2026-11-24, STORY-1117) : la balance de référence d'un exercice et la liste sans lignes (deux routes de
   // lecture).
   // 1.2.0 (2026-11-25, STORY-1020) : l'export de l'état de rapprochement (PDF / Excel), une route d'export.
-  version: '1.2.0',
+  // 1.3.0 (2026-12-01, STORY-1146) : publie immobilisations.inventaire.publie@1 (l'inventaire de l'exercice, lu par la
+  // comptabilité). Aucun droit neuf, aucune route neuve.
+  version: '1.3.0',
 
   // Le module est la source : il ne dépend d'aucun autre module. Le référentiel comptable et le paquet
   // fiscal sont des artefacts du catalogue (STORY-078), pas des modules.
@@ -92,6 +94,7 @@ export const MANIFESTE_BALANCE = {
     'cahier.piece.rattachee', // une pièce OCR rattachée à une ligne de cahier
     'profil.societe.consolide', // profil société validé par l'humain (FR-A02)
     'immobilisations.tableau.publie', // tableau des immobilisations et dotations, lu par bilan-service (M40 couvert par balance)
+    'immobilisations.inventaire.publie@1', // STORY-1146 : dotations par catégorie et sorties de l'exercice, lues par la comptabilité
     'instance.journal@1', // validations, rejets, changements de rattachement, export, effacement (à ajouter)
   ],
   consomme: [

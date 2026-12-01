@@ -120,6 +120,11 @@
 //   tenu au journal ; imputée par la table `imputation-des-flux@1` (nature → produit et TVA facturée), une ligne sans
 //   compte reste `IMPUTATION_A_CHOISIR` et bloque la validation. Un mois clos la met en attente ; la reprise
 //   (`comptabilite:ecriture:saisir`) la porte au premier jour ouvert d'un geste. Collection `faits_de_flux`.
+//   STORY-1146 : l'inventaire du registre des immobilisations de `balance-service`
+//   (`immobilisations.inventaire.publie@1`) propose ses écritures d'inventaire au journal des opérations diverses
+//   (dotations à la clôture, pour le seul écart avec celles déjà en place ; dotation complémentaire, sortie et prix de
+//   chaque cession, 81x et 82x par la table) ; le contrôle de clôture compare le registre au grand livre au mois de
+//   clôture de l'exercice.
 
 export const MANIFESTE_COMPTABILITE = {
   code: 'comptabilite',
@@ -144,7 +149,8 @@ export const MANIFESTE_COMPTABILITE = {
   // écriture de trésorerie proposée, lettrable avec la facture ; un encaissement annulé retire le brouillard ou propose
   // sa contre-passation) et la route de lecture des mois mouvementés des comptes 52 d'un dossier (demande de C,
   // D-1105-11). Aucun droit neuf, aucun fait publié neuf.
-  version: '0.10.0',
+  // 0.11.0 (2026-12-01, STORY-1146) : consomme immobilisations.inventaire.publie@1 (écritures d'inventaire proposées). Aucun droit neuf, aucun fait publié neuf.
+  version: '0.11.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -193,6 +199,7 @@ export const MANIFESTE_COMPTABILITE = {
     'facturation.avoir.emis@1', // STORY-1143 : un avoir ⇒ l'écriture inverse, liée à la facture
     'paiement.encaissement.affecte@1', // STORY-1144 : un encaissement certain ⇒ une écriture de trésorerie proposée
     'paiement.encaissement.annule', // STORY-1144 : retire le brouillard, ou propose la contre-passation
+    'immobilisations.inventaire.publie@1', // STORY-1146 : dotations et cessions du registre
   ],
 
   profilCompose: 'comptabilite',
