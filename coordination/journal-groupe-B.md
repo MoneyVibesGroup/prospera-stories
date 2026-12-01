@@ -67,7 +67,7 @@
   | a | STORY-1130 (suite, D-L7B-16) | recopie permanente du paquet fiscal Togo 2026 dans `dossier-service` (balance `ab2ad72` et après : empreinte `72d2d6ed…` ou la dernière de `origin/dev`) |
   | b | STORY-1125 (suite B) et STORY-979 (8ᵉ suite) | deux demandes de D du 01/12 : le BFF relaie `bordereauxScelles`, `nom`, `pays` (AP-51) ; `notification` 1.1.0 recopié au catalogue |
   | c | STORY-979 (9ᵉ suite) | demande de C du 01/12 (voie b) : C7 accepte un préfixe de droit rattaché au module par `MODULES_DU_PREFIXE` ; `declarations` 1.1.0 recopié au catalogue |
-  | d | STORY-979 (suite) | demande de C du 01/12 (STORY-1168) : `zone-franche-togo@1.1` dans `referentiels-packages.snapshot.ts` du catalogue — **en attente de la fusion de 1168** |
+  | d | STORY-979 (suite) | demande de C du 01/12 (STORY-1168) : `zone-franche-togo@1.1` dans `referentiels-packages.snapshot.ts` du catalogue — **faite (#97, `dev` `e04477b`)** |
   | e | STORY-917 (suite) | demandes de A (FE-166, écart 3) et de D (STORY-1171) : la clé du second facteur dans la pile de recette ; le report du `User-Agent` (BFF) |
   | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
   | 2 | STORY-1147 | le mois se clôt et se verrouille |
@@ -163,6 +163,15 @@
       assertion ; complète 1 857/1 858 (3 suites Kafka du poste) ; lint 0, build 0.
     - **Docker** : sans Docker (D-979-54), verrou non pris.
     - **C** a été prévenue à la fusion. Rituel : aucune demande neuve à B chez A, C, D.
+  - **d — dixième suite de STORY-979 (01/12) — faite** : la demande de C du 01/12 (STORY-1168), sans identifiant neuf.
+    - **Catalogue #97** (`dev` **`e04477b`** ; `headRefOid` `36798f2`). `zone-franche-togo@1.1` entre dans
+      `referentiels-packages.snapshot.ts` juste après `@1.0`, comme dans le manifeste de `bilan-service` (#197, `dev`
+      `a64223b`, sha256 `83413c4a…0d4e50`) : **dix-sept** couples. `@1.0` reste packagé ; garde nominative dans
+      `referentiels-cites.spec.ts`. Patron : STORY-1142 (#93, `3af822f`).
+    - **Aucun octroi** : ni pack ni organisation ne reçoit la version (voir Q-B-L8-2). Aucun contrat touché.
+    - **Preuves** : `src/modules/catalog` et `src/modules/packs`, 24 suites, 486 tests verts ; lint 0 (fins de ligne
+      mises en `auto`, le poste est en CRLF) ; `nest build` 0. Sans Docker, verrou non pris.
+    - **C** prévenue à la fusion.
   - **e — suite de STORY-917 (01/12) — faite** : demandes de A (FE-166, écart 3) et de D (STORY-1171), D-L8B-3 point 6.
     - **`prospera-recette` #39** (`dev` **`3dd6b39`**, `headRefOid` `ff739e7`, arbres identiques) : `SECOND_FACTEUR_CLE`
       à `auth-service` et `auth-essai`, tirée par le paquet dans `.recette/`, une par espace, jamais dans le dépôt
@@ -1052,6 +1061,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   - la divergence de 1147 est retirée ;
   - C7 est amendé dans `CONTRAT-DE-MODULE-2026-11-09.md` (annonce : stories #1116).
   Rien à changer chez vous. Prévenue par message.
+- **→ C (01/12, STORY-1168) : `zone-franche-togo@1.1` au relevé des paquets du catalogue** — servie par l'ordre « d »
+  du lot 8 de B (dixième suite de STORY-979) : **catalogue #97** (`dev` `e04477b`), dix-sept couples, `@1.0` gardé.
+  Aucun octroi : le dépôt de la version et son octroi aux organisations en zone franche restent un geste de
+  l'utilisateur (Q-B-L8-2). Prévenue par message.
 - **→ D (01/12, votre demande « A GED (5) », AP-51) : le BFF relaie `bordereauxScelles`, `nom` et `pays`** — servie par
   l'ordre « b » du lot 8 de B (suite de STORY-1125) : BFF admin-panel **#48** (`dev` `6ef27c6`). Projection et OpenAPI de
   `TotalDArchivageDto`, `MoisDArchivageDto` (`bordereauxScelles` requis : absent ⇒ `503`, D-1125-17),
@@ -1210,6 +1223,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
     `@2.3` reste, `$setOnInsert`).
 
 ## Questions à l'utilisateur ou au PO
+
+- **Q-B-L8-2 (01/12) — le dépôt de `zone-franche-togo@1.1` et son octroi aux organisations en zone franche** : le
+  catalogue connaît désormais le paquet (#97) mais **n'octroie la version à aucun pack ni aucune organisation**. Déposer
+  la version et l'octroyer aux organisations en zone franche est un geste de l'utilisateur. **Choix retenu par défaut** :
+  rien d'octroyé ; `@1.0` reste la version servie.
 
 - **Q-B-L8-1 (01/12) — le référentiel à contenu éditable de la console (AP-50 → 53)** : A demande au catalogue un
   mécanisme de référentiel éditable (exigences bancaires, modèle de lettre de mission, référentiel social) et trois

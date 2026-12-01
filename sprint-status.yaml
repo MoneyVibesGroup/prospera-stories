@@ -2332,6 +2332,10 @@ reserved_ranges:
     source_doc: "prospera-stories/stories/STORY-979.md"
     reserved_on: "2026-11-24"
     note: >
+      🏁 DIXIÈME SUITE DONE le 2026-12-01 (fiche, « Dixième suite (2026-12-01) », D-979-55 → 57 ; lot 8 de B, ordre « d » ;
+      demande de C, STORY-1168) — catalogue #97 (dev e04477b) : zone-franche-togo@1.1 au relevé des paquets, juste après
+      @1.0 (17 couples ; bilan-service #197, a64223b) ; aucun octroi (geste de l'utilisateur). 486 tests, lint, build. Sans
+      Docker. Avant :
       🏁 NEUVIÈME SUITE DONE le 2026-12-01 (fiche, « Neuvième suite (2026-12-01) », D-979-51 → 54 ; lot 8 de B, ordre « c » ;
       demande de C du 01/12, voie b) — catalogue #96 (dev 19b9763) : C7 accepte un droit dont le préfixe est rattaché au
       module par la table fermée MODULES_DU_PREFIXE (fiscalite → declarations), tout autre préfixe étranger refusé ;
