@@ -1,6 +1,6 @@
 # STORY-1213 : le rangement des documents du dossier de financement dans document-service
 
-Status: in-progress — fiche et contrat annoncés avant le code (lot 8 de D, n° 5 bis)
+Status: done — livré le 2026-12-01 (prospera-ocr-service #48, `dev` `95a9466`) ; fiche et contrat annoncés avant le code (prospera-stories #1161, `main` `6dbc542`), amendés après la relecture de C (#1164, `main` `aa5549a`) — lot 8 de D, n° 5 bis
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 5 bis (second amendement du 01/12, `main` `ddaa2f0`,
 #1146). « Fini quand » : rangement interne, de service à service, rattaché au dossier client et hors du module `ged` :
@@ -174,6 +174,27 @@ l'étage `runtime`), la garde `piece-conservation.spec.ts` (seconde exception no
 (`test/dossier-portee-collaborateur.e2e-spec.ts`), collection neuve `fichiers_ranges`, bucket neuf
 `rangement-fichiers`, variables neuves `JETONS_DE_SERVICE`, `RANGEMENT_BUCKET`, `RANGEMENT_CONVERSION`,
 `RANGEMENT_URL_DUREE_SECONDES`. Aucune dépendance npm, aucun manifeste, aucun fait.
+
+## Livré
+
+prospera-ocr-service **#48**, `dev` **`95a9466`** : module `src/modules/rangement` (hors de `ged`), six
+opérations sous `/api/v1/service/organisations/{o}/dossiers/{d}/fichiers` (contrat ci-dessus, D-1213-14 compris),
+collection `fichiers_ranges`, bucket `rangement-fichiers`, LibreOffice dans l'étage `runtime` du `Dockerfile`, seconde
+exception nommée de la garde de conservation, recensement de la portée. Conforme à l'annonce amendée ; un écart : le
+poids de LibreOffice est de **+575 Mo** (image de 1,05 à 1,63 Go), non +350 (D-1213-10 reste retenue : aucune pièce de
+plus à superviser ; Gotenberg reste nommé pour la mise en service).
+
+**Mode d'emploi pour C (adaptateur derrière `EntrepotDeFichiers`)** : `DOCUMENT_SERVICE_URL` (ex.
+`http://document-service:3006`) et un jeton de 32 caractères au moins, le même que `JETONS_DE_SERVICE=bilan-service:<jeton>`
+de `document-service` ; `ranger(octets, { cible, cibleId, origine, nom })` → `POST …/fichiers?cible=&cibleId=&origine=`,
+`Content-Type: application/octet-stream`, `X-Nom-Fichier: encodeURIComponent(nom)`, `Idempotency-Key` conseillée
+(réessai sans doublon), la référence = `ref` ; `lire(ref)` → `GET …/{ref}/contenu` (`404`, `410` → `null` ; comparer
+`X-Empreinte-Sha256` si voulu) ; `retirer(ref)` → `DELETE …/{ref}` ; l'aperçu d'un DOCX ou d'un XLSX déposé → `GET
+…/{ref}/apercu/contenu` (délai ≥ 125 s ; `503` + `Retry-After` ; `422` + `details.raison`). Reprise : D-1213-12.
+
+## Preuves
+
+Node 24 (étage `verification`, archive `5e157fc`) : unitaires 132/132 suites (1 673 tests), e2e 20/20 (287), `tsc` du build. Node 25 : unitaires du rangement 75, e2e du rangement 22/22 (dont 401 pour le jeton d'un membre et d'un client, 20 Mio passent, 20 Mio + 1 refusés annoncés ou par morceaux, envoi coupé en plein flux sur une vraie socket, lecture croisée, OpenAPI), recensement de la portée ; lint des fichiers touchés. **Mutations 45/45** rouges (quatre qui cassaient la compilation, `noUnusedLocals`, réécrites ; la seule survivante, les bornes du répertoire ZIP, tuée par un test de plus, `95a9466`). Pile `grp-d` (auth `3e80e3b`, document `5e157fc`, image runtime avec LibreOffice) : auth et document healthy (§1.5) ; preuve HTTP **42/42** sur MongoDB et MinIO réels — vrais jetons (associée, client d'audience `espace-client`) refusés `401` comme l'absence de jeton, lecture croisée (autre organisation, autre dossier : 404 au corps identique, retrait refusé, fichier intact), 20 Mio tout juste relus à l'identique, 20 Mio + 1 annoncés (413, connexion fermée) et par morceaux (413), envoi coupé à 3 Mio sur 8 (aucune référence), macros et JSON refusés (415), URL signée qui rend l'original et refusée si la signature change, **DOCX et XLSX convertis par LibreOffice en vrais PDF** (trois aperçus simultanés, dont deux du même DOCX : une seule conversion, 17 s), aperçu gardé, téléchargement d'origine intact, idempotence (201, 200, 409 ; deux envois simultanés de la même clé : une seule référence, index unique réel), retrait (204, 410, objet converti effacé, trace `RETIRE`), clé rejouée sur une référence retirée (409), dossier archivé puis absent du read-model (lire servi, ranger 404) ; **objets dans le bucket : 8 pour 8 attendus** (rien à moitié rangé) ; **0 secret sur 17** dans les journaux des deux conteneurs, aucun nom ni contenu journalisé. Image : 1,63 Go (1,05 avant : **+575 Mo**, plus que les 350 estimés en D-1213-10). Verrou Docker : 12:20 → 12:23 (Node 24) et 12:23 → 12:39 (pile), rendus par `trap`, B et C prévenus ; aucun conteneur `grp-d`.
 
 ## Nommé pour plus tard
 

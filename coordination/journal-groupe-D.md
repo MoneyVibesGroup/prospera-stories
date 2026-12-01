@@ -211,7 +211,21 @@
   - **Preuves** : Node 24 (étage `verification`, archive `900974d`) : unitaires 128/128 suites (1 598 tests), e2e 19/19 (265), `tsc` du build. Node 25 : unitaires demandes 62, e2e demandes, portée et espace-client 98/98 ; lint. **Mutations 31/31** rouges (une seconde passe de 27 sur une base verte : la première avait été faussée par une édition pendant le run, « Pièges »). Pile `grp-d` (auth `3e80e3b`, document `900974d`) : auth et document healthy (§1.5) ; preuve HTTP **38/38** sur MongoDB réel — vrais jetons (associée, collaborateur, associé d'un autre cabinet, dirigeant à double authentification, salariée, dirigeante d'un autre dossier), **lecture croisée** (hors portefeuille, dossier du cabinet, autre cabinet : 404 au corps identique, rien d'écrit ; client d'un autre dossier : 404), dépôt avec ligne vérifiée avant d'écrire, **deux pièces simultanées sur une ligne : 200 et 409**, **la même pièce sur deux demandes simultanées : jamais sur deux** (index unique réel), confirmation sur demande satisfaite, refus au client d'une pièce rangée, portefeuille par portée, clôture, 403 croisés ; **0 secret sur 36** dans les journaux des deux conteneurs, aucun motif journalisé. Verrou Docker : 11:18 → 11:33 (deux prises par le script, rendues par `trap`), B et C prévenus ; aucun conteneur `grp-d`. Arbre de `dev` identique à l'arbre éprouvé (`dev` n'avait pas bougé).
   - **→ A** : prévenu ici — FE-167 et FE-168 lisent ces routes au travers du BFF (1179) ; aucune ligne n'est devinée
     par le serveur (l'application envoie `ligneId`). **→ 1177** : faits ou lecture planifiée (D-1176-9).
-  - **Suivante : STORY-1213** (le rangement des documents du dossier de financement ; `document-service`, hors `ged`).
+  - **Suivante : STORY-1213** (le rangement des documents du dossier de financement ; `document-service`, hors `ged`) — ✅ livrée (ci-dessous).
+
+- **STORY-1213** ✅ 📎 — le rangement des documents du dossier de financement (`document-service`, hors de `ged`,
+  titulaire D ; worktree `_wt-d-document`, départ `613cda0` ; demande de C, D-1104-14 et 15) : prospera-ocr-service
+  **#48**, `dev` **`95a9466`** ; annonce avant le code **#1161** (`main` `6dbc542` : fiche `stories/STORY-1213.md`,
+  D-1213-1 → 13 ; « ⚠ Contrats », « ⚠ Communs ») et amendement après la relecture de C **#1164** (`main` `aa5549a`,
+  D-1213-14 → 17). **Rituel (01/12)** : aucune demande neuve à D chez A, B, C dans ce dépôt ; deux informations de C
+  intégrées (STORY-1106 : la cible `GARANTIE` ; STORY-1110, bilan #201, `dev` `88bad83` : origine `GENERE` et le mode
+  `TABLEAU`, qui reste à bilan, D-1213-13).
+  - **Livré** : six opérations de service (ranger en flux, la référence, les octets à l'identique, l'aperçu signé, les
+    octets de l'aperçu, le retrait) ; jeton de service seulement (`JETONS_DE_SERVICE=bilan-service:…`, patron de 589) ;
+    portée (organisation, dossier, appelant) ; DOCX et XLSX convertis par LibreOffice dans l'image (+575 Mo).
+  - **Preuves** : Node 24 (étage `verification`, archive `5e157fc`) : unitaires 132/132 suites (1 673 tests), e2e 20/20 (287), `tsc` du build. Node 25 : unitaires du rangement 75, e2e du rangement 22/22 (dont 401 pour le jeton d'un membre et d'un client, 20 Mio passent, 20 Mio + 1 refusés annoncés ou par morceaux, envoi coupé en plein flux sur une vraie socket, lecture croisée, OpenAPI), recensement de la portée ; lint des fichiers touchés. **Mutations 45/45** rouges (quatre qui cassaient la compilation, `noUnusedLocals`, réécrites ; la seule survivante, les bornes du répertoire ZIP, tuée par un test de plus, `95a9466`). Pile `grp-d` (auth `3e80e3b`, document `5e157fc`, image runtime avec LibreOffice) : auth et document healthy (§1.5) ; preuve HTTP **42/42** sur MongoDB et MinIO réels — vrais jetons (associée, client d'audience `espace-client`) refusés `401` comme l'absence de jeton, lecture croisée (autre organisation, autre dossier : 404 au corps identique, retrait refusé, fichier intact), 20 Mio tout juste relus à l'identique, 20 Mio + 1 annoncés (413, connexion fermée) et par morceaux (413), envoi coupé à 3 Mio sur 8 (aucune référence), macros et JSON refusés (415), URL signée qui rend l'original et refusée si la signature change, **DOCX et XLSX convertis par LibreOffice en vrais PDF** (trois aperçus simultanés, dont deux du même DOCX : une seule conversion, 17 s), aperçu gardé, téléchargement d'origine intact, idempotence (201, 200, 409 ; deux envois simultanés de la même clé : une seule référence, index unique réel), retrait (204, 410, objet converti effacé, trace `RETIRE`), clé rejouée sur une référence retirée (409), dossier archivé puis absent du read-model (lire servi, ranger 404) ; **objets dans le bucket : 8 pour 8 attendus** (rien à moitié rangé) ; **0 secret sur 17** dans les journaux des deux conteneurs, aucun nom ni contenu journalisé. Image : 1,63 Go (1,05 avant : **+575 Mo**, plus que les 350 estimés en D-1213-10). Verrou Docker : 12:20 → 12:23 (Node 24) et 12:23 → 12:39 (pile), rendus par `trap`, B et C prévenus ; aucun conteneur `grp-d`.
+  - **→ C** : prévenue (PR, SHA, mode d'emploi de l'adaptateur et de la reprise : fiche, « Livré » ; D-1213-12).
+  - **Suivante : STORY-1177** (les relances de la demande, et les notifications du client ; `prospera-notification-service`), puis 1212.
 
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
@@ -1420,6 +1434,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Réponses aux demandes reçues
 
+- **← C (01/12, STORY-1104, D-1104-14 et 15) : `document-service` — ranger les documents du dossier de financement —
+  servie** (STORY-1213, prospera-ocr-service #48, `dev` `95a9466` ; fiche `stories/STORY-1213.md`). Rangement
+  interne de service à service hors de `ged` (PDF, JPEG, PNG, DOCX, XLSX ; 20 Mio ; en flux ; rien à moitié rangé),
+  référence stable, octets à l'identique, SHA-256, retrait ; aperçu en PDF des DOCX et XLSX (LibreOffice) ; URL signée
+  de 300 s et octets de l'aperçu pour bilan (D-1213-14) ; jeton de service seulement, lecture croisée prouvée. C branche
+  son adaptateur derrière `EntrepotDeFichiers` sans changer le contrat de bilan ; reprise des octets : D-1213-12. Le
+  rendu DOCX/PDF d'un contenu structuré reste à **STORY-1109** (nommé). C prévenue par message.
+
 - **← A (30/11, bloc FE-166 → FE-172), point (2), en partie — servi** (STORY-1174) : le rôle salarié s'appelle
   `CLIENT_MEMBRE` (le nom du plan, pas `CLIENT_SALARIE`) ; l'invitation part par e-mail **ou SMS** (modèle
   `invitation-espace-client`). Restent du point (2) : relances (1177), mentions (1178), routes `/espace-client/…`
@@ -1521,7 +1543,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-01, STORY-1213, avant le code)** — `document-service` (titulaire D, D-L8-1) : **`app.module.ts`**
+- **FUSIONNÉ (2026-12-01, prospera-ocr-service#48, `dev` `95a9466`), conforme à l'annonce (LibreOffice : +575 Mo, non +350) ; ANNONCÉ (2026-12-01, STORY-1213, avant le code)** — `document-service` (titulaire D, D-L8-1) : **`app.module.ts`**
   (module neuf `RangementModule`, hors de `ged`), **`Dockerfile`** (étage `runtime` : LibreOffice sans interface,
   `libreoffice-writer-nogui`, `libreoffice-calc-nogui`, polices Liberation et DejaVu, environ +350 Mo, D-1213-10), la
   garde `src/modules/piece-extraction/piece-conservation.spec.ts` (**seconde exception nommée** à « aucun
@@ -1791,7 +1813,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-01, STORY-1213, avant le code) — le rangement des documents du dossier de financement**
+- **PUBLIÉ (2026-12-01, prospera-ocr-service#48, `dev` `95a9466`) conforme à l'annonce amendée (D-1213-14 → 17) ; ANNONCÉ (2026-12-01, STORY-1213, avant le code) — le rangement des documents du dossier de financement**
   (`document-service`, hors de `ged` ; demande de C, D-1104-14 et 15). Fiche `stories/STORY-1213.md`, D-1213-1 → 12.
   Routes de **service** (jeton de service seulement : tout jeton d'utilisateur, du cabinet ou d'un client, `401
   JETON_DE_SERVICE_REQUIS`), sous `/api/v1/service/organisations/{o}/dossiers/{d}/fichiers` :
@@ -2280,6 +2302,18 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **STORY-1213 (`document-service`)** :
+  - **`noUnusedLocals` : une mutation qui retire un usage casse la compilation** (`TYPE_OCTETS`, un paramètre, un
+    import devenus inutilisés) : `ts-jest` rend « Test suite failed to run », un faux rouge. Muter en gardant l'usage
+    (`… && false`, `… && Date.now() < 0`), et classer « COMPILE » toute sortie qui contient `error TS`.
+  - **`prettier --write test/utils`** réécrit en LF les utilitaires voisins (CRLF dans le worktree) : `git checkout`
+    de ceux qu'on n'a pas touchés avant le commit.
+  - **Un 413 avant la lecture du corps** : `supertest` qui envoie 20 Mio reçoit `EPIPE`, pas la réponse. Le prouver
+    par une requête `http` brute qui n'envoie qu'un premier morceau, puis lit la réponse (`Connection: close`).
+  - **`structuredClone` perd le prototype d'un `ObjectId`** (`toHexString` absent) : copier à la main dans les doubles.
+  - **LibreOffice dans l'image** : +575 Mo, et la construction de l'image runtime passe de 2 à environ 12 min sous le
+    verrou ; prévoir la pile dans le même script que la construction.
 
 - **STORY-1176 (`document-service`)** :
   - **N'éditer aucun fichier source pendant que le script de mutations tourne** : il restaure chaque fichier à la copie
