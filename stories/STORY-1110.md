@@ -1,7 +1,8 @@
 # STORY-1110 : La trésorerie mensuelle de la première année du projet
 
-Status: ready-for-dev — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
-(PR #741). Non slottée : à placer au prochain plan.
+Status: in-progress — **groupe C, lot 8, n° 8 (2026-12-01)** : fiche mise à jour et contrat annoncé avant le code
+(D-1110-10 → 21 ci-dessous). AVANT : ready-for-dev — **créée le 2026-11-21** à la demande de l'utilisateur, après
+validation de la maquette de FE-140 (PR #741). Non slottée : à placer au prochain plan.
 
 **Service :** `prospera-bilan-service`, module `financement` et moteur du prévisionnel (`src/modules/bilan/projection/`) · **Points :** 5
 **Dépend de :** STORY-1104 (la date d'acquisition), STORY-1084 (les échéanciers et le scénario retenu, livrées).
@@ -87,6 +88,73 @@ par mois, si l'argent suffit : quand le camion est payé, quand les échéances 
   d'arrondi se reporte sur décembre.
 - **AC-5 (voir)** : l'Excel exporté a un aperçu dans l'application avant téléchargement.
 - **AC-6** : droits et portée comme 1083 ; contrat publié, typé dans l'OpenAPI, annoncé dans « ⚠ Contrats » avant le code.
+
+## Mise à jour du 2026-12-01 (groupe C, lot 8) — ce que le code fait, décidé avant le code
+
+État hérité : 1104, 1105 et 1106 livrées (bilan `dev` `90491ad`, manifeste 0.5.0). La projection annuelle avec les
+emprunts du dossier (1084, `…/indicateurs`) et son plan de financement existent ; **STORY-1111 n'est pas faite** : le jeu
+« Avec le camion » n'existe pas encore, et rien dans un jeu d'hypothèses ne sépare l'activité actuelle du projet.
+
+- **D-1110-10 — La source des montants annuels** : la projection du scénario retenu **avec les emprunts du dossier
+  injectés** (la même lecture que `…/indicateurs`, D-1084-8), et son plan de financement (D-1084-11). Par exercice :
+  ventes encaissées = `produits` ; achats = `coutDesVentes` ; charges d'exploitation = `chargesExploitation` + la part
+  des charges financières qui ne vient pas des échéanciers (le coût du découvert) ; impôt et besoin en fonds de roulement
+  = `impot.du` (0 sans impôt calculable) + `variationBfr` ; investissements = −`fluxInvestissement` ; apports = les
+  apports du jeu (D-1084-9) ; les prêts et leurs échéances viennent des **échéanciers** (D-1110-11). Les dotations ne
+  décaissent rien. Ces lignes somment, sur l'exercice, **exactement** la variation de trésorerie du plan annuel.
+- **D-1110-11 — Prêts reçus et échéances, à leur date** : chaque emprunt est reçu le mois de sa `dateDebut` (le prêt
+  demandé tiré du projet commence à la date d'acquisition, D-1104-8) ; chaque échéance (capital + intérêts) tombe le
+  mois de sa date, jamais lissée. Nature `DEMANDE` ⇒ ligne « échéances du prêt demandé », `EXISTANT` ⇒ « échéances de
+  la dette existante ».
+- **D-1110-12 — La part du projet** : l'**investissement** du projet (son coût, D-1104-5) et l'**apport** du projet
+  (D-1104-5) tombent le mois d'acquisition, **bornés** par ce que la projection porte pour l'exercice (le reste est
+  l'activité actuelle, lissée) ; si la projection porte moins que le projet, un avertissement le dit
+  (`INVESTISSEMENT_DU_PROJET_HORS_PROJECTION`, `APPORT_DU_PROJET_HORS_PROJECTION`), jamais un chiffre inventé. La part
+  d'**exploitation** du projet (chiffre d'affaires, achats, charges, et l'impôt et le BFR qu'il entraîne) : le moteur la
+  sait répartir (du mois d'acquisition à décembre, puis sur douze mois), mais **aucune donnée ne la porte avant
+  STORY-1111** (le jeu « Avec le camion » portera les hypothèses du projet) ; d'ici là, toute l'exploitation est
+  l'activité actuelle, lissée sur l'exercice, et la réponse le dit : `ventilationExploitation: 'EXERCICE_ENTIER'`
+  (1111 servira `'PROJET_DES_L_ACQUISITION'`). L'égalité de décembre tient dans les deux cas.
+- **D-1110-13 — L'arrondi** : chaque part mensuelle est le quotient entier (tronqué vers zéro) ; **l'écart d'arrondi va
+  au mois de décembre de chaque exercice**. Le second exercice est calculé en entier (janvier → décembre) pour vérifier
+  sa propre égalité ; les douze mois servis s'arrêtent avant (mars dans la référence), sans report en mars (écart avec
+  le « puis mars » de D-1110-3 : ainsi les mois servis de l'exercice suivant restent égaux entre eux).
+- **D-1110-14 — L'horizon** : l'exercice d'acquisition doit être l'un des trois exercices projetés et les douze mois ne
+  pas en sortir ; sinon `INCALCULABLE`, motif **`ACQUISITION_HORS_HORIZON`** (neuf). Motifs fermés :
+  `SCENARIO_NON_RETENU`, `DATE_ACQUISITION_ABSENTE`, `SCENARIO_INTROUVABLE`, `EXERCICE_DE_BASE_SANS_MILLESIME`,
+  `VENTILATION_FINANCEMENT_INDETERMINEE` (repris de 1084), `ACQUISITION_HORS_HORIZON`.
+- **D-1110-15 — La forme servie** (D-1110-1 précisée) : `{ statut, motif, scenario, dateAcquisition,
+  ventilationExploitation, ouverture: { date, montant }, mois: [ { mois, tresorerieOuverture, encaissements: { ventes,
+  apports, pretsRecus, total }, decaissements: { achats, chargesExploitation, impotEtBfr, investissements,
+  echeancesPretDemande, echeancesDetteExistante, total }, soldeMois, soldeCumule } ], moisNegatifs[], controle: {
+  decembre: { mois, mensuel, annuel, egal }, exercices: [ { exercice, mensuel, annuel, egal } ] }, avertissements[] }`.
+  Encaissements positifs, décaissements **négatifs** (comme la maquette) ; un `INCALCULABLE` sert `mois: []`, `ouverture`
+  et `controle` à `null`.
+- **D-1110-16 — Le contrôle** (D-1110-5) : pour chaque exercice touché, le solde cumulé de décembre doit égaler au franc
+  la trésorerie de clôture du plan de financement ; sinon `422 ECART_AVEC_LE_PLAN_ANNUEL` (`details.exercices`) et une
+  **erreur journalisée** (logger du service). Le moteur est un fournisseur injecté : un moteur faussé d'un franc se
+  substitue dans le test (AC-4).
+- **D-1110-17 — L'export** : `POST …/tresorerie-mensuelle/export` (préparer, brouillon seul ⇒ sinon `409` comme les
+  écritures de 1083) ; plan `INCALCULABLE` ⇒ `422` avec le motif pour code ; un écart ⇒ `422 ECART_AVEC_LE_PLAN_ANNUEL`.
+  Il produit un `.xlsx` (exceljs, déjà au service) des **mêmes cellules** que la réponse, rangé comme document du dossier
+  (contrat de 1104) : `origine: GENERE`, `cible: PIECE_EXIGENCE`, `cibleId: PLAN_TRESORERIE_MENSUEL`, nom
+  `plan-de-tresorerie-mensuel.xlsx` ; un second export remplace le premier (`REMPLACE`, historique). Réponse `201` : le
+  document (forme de `POST …/documents`). Piste d'audit : `FINANCEMENT_MODIFIE`, geste du document (aucun type neuf).
+- **D-1110-18 — L'aperçu** (AC-5) : `GET …/documents/{id}/apercu` d'un tableur **généré par le service** sert
+  `mode: 'TABLEAU'` et `tableau: { feuille, lignes }`, **relu des octets du fichier** (ce qui se voit est ce qui se
+  télécharge). Un tableur **déposé** reste `422 APERCU_INDISPONIBLE` : lire un fichier reçu est l'affaire de la
+  conversion de D (STORY-1213).
+- **D-1110-19 — Droits, portée, manifeste** : aucun droit neuf (consulter pour lire, préparer pour exporter), même
+  portée que 1083 (contrôleur niché neuf `FinancementTresorerieController`, gardes de compte mises à jour). Manifeste
+  M49 **0.6.0** : `GET …/tresorerie-mensuelle` en lecture seule. Aucune migration, aucune dépendance neuve.
+- **D-1110-20 — `moisNegatifs`** : les mois (`AAAA-MM`) des douze dont le solde cumulé est strictement négatif.
+- **D-1110-21 — La référence du test** (D-1110-6) : les invariants sont écrits en dur (ouverture 765 910 au 01/04/2026,
+  décembre 2 772 076 = 850 000 + 1 922 076, somme d'avril à décembre 2 006 166) sur un jeu annuel cohérent : projet
+  24 000 000 de ventes, 10 800 000 d'achats, 3 000 000 de charges ; camion 31 250 000 + entretien 125 000 par mois
+  (31 375 000 en avril) ; apport 6 250 000 ; prêt 25 000 000 (0 puis −658 346) ; dette existante −39 988. **Les cellules de
+  la maquette ne sont pas cohérentes avec ses invariants** (l'activité de janvier à mars y perd 28 030 par mois, celle
+  d'avril 325 230) : elles sont recalculées par le moteur et la maquette se corrige (cellules publiées à la livraison).
+  Le second exercice prend la trésorerie de clôture 2027 de STORY-1111 (5 049 374).
 
 ## Hors périmètre
 
