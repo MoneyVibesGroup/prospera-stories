@@ -5,7 +5,7 @@
 
 ## État — lots 1 à 7
 
- — `PLAN-LOT-7-2026-11-24.md` §4
+### Lot 7 (ouvert le 2026-11-25) — `PLAN-LOT-7-2026-11-24.md` §4
 
 - **Plan** : le dépôt, le social et le premier dépôt réel, **18 stories, 95 points**, dans l'ordre du tableau §4 :
   **560** (le coffre des secrets de canal, amende AD-13) → 346 → 347 → 348 → 364 → 349 → 330 → 331 → 332 → 333 → 334 →
