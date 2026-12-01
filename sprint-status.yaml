@@ -479,12 +479,16 @@ reserved_ranges:
       mutation 18/18 ; compose up sain. Verrou 05:09 → 05:17. D-1148-1 → 14. Lot 8 de B, n° 3. Suivante : STORY-1143.
       NON SLOTTÉE.
   - range: "STORY-1154"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe B, lot 8, n° 8 — l'arrêté de caisse, avec billetage et procès-verbal (EPIC-273, 5 points) : prospera-comptabilite-service"
     source_doc: "prospera-stories/stories/STORY-1154.md"
     reserved_on: "2026-11-26"
     note: >-
-      En cours le 2026-12-01 — fiche et contrat annoncés avant le code (D-1154-1 → 13). Lot 8 de B, n° 8.
+      🏁 DONE le 2026-12-01 — comptabilité #31 (dev f1df6dd) et #32 (socle ecritures stabilisé, dev
+      54674ca), catalogue #110 (dev 090aea6) ; annonce et fiche avant le code (stories #1176).
+      Arrêté de caisse (total ou billetage, deux signatures distinctes, procès-verbal PDF figé, écriture d'écart 471,
+      décision), solde de trésorerie à une date, plafonds ; controles-de-cloture 1.1.0 ; manifeste 0.12.0. Node 24 :
+      96/96 suites, 1 471 tests (3 ignorés) ; socle caisse 17/17 ; mutation 30/30. D-1154-1 → 13. Lot 8 de B, n° 8. Suivante : STORY-1155.
   - range: "STORY-1153"
     status: "done"
     owner: "Groupe B, lot 8, n° 7 — un compte de caisse ou de monnaie électronique ne devient jamais créditeur (EPIC-273, 3 points) : prospera-comptabilite-service"

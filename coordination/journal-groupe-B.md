@@ -306,6 +306,19 @@
     - **Verrou Docker** 12:42 → 13:08, puis six fenêtres courtes de 13:23 à 14:02 (socle restant et enquête sur `ecritures`) ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1153-1 → 12. FE-162 :
       écarts 1 et 5 répondus, route de solde renvoyée à 1154 (D-1153-10). « → A » et « → D » (information) ci-dessous.
       Rituel : aucune demande neuve à B.
+  - **8 — STORY-1154 (01/12) — faite** : l'arrêté de caisse, avec billetage et procès-verbal.
+    - **comptabilité #31** (`dev` **`f1df6dd`**, `headRefOid` `6596b95`, arbres identiques) et **#32** (socle
+      `ecritures` stabilisé, `dev` `54674ca`) ; **catalogue #110** (`dev` `090aea6`, `comptabilite`
+      0.12.0 ; garde contre `main` : `comptabilite` conforme, seul `financement` 0.8.0 de C, pas encore fusionné,
+      diverge) ; source du manifeste stories #1185. Annonce et fiche avant le code : #1176.
+    - Routes : solde de trésorerie à une date (FE-162, D-1153-10), table des coupures, plafonds, compter / recompter,
+      signatures (caissier puis contrôleur, `PV_MEME_SIGNATAIRE`), procès-verbal figé (`X-Empreinte-Sha256`), décision,
+      rangement à la GED (route de service de 1213 : `A_RANGER` tant que D ne l'ouvre pas). `controles-de-cloture` 1.1.0 :
+      `ECART_DE_CAISSE_NON_DECIDE`, `PLAFOND_D_ENCAISSE_DEPASSE`, `DEPENSE_EN_ESPECES_AU_DELA_DU_PLAFOND` (à expliquer).
+    - **Preuves** : Node 24 96/96 suites, 1 471 tests (3 ignorés) ; `compose up` sain ; socle `grp-b` : `caisse` 17/17, `controles` 15/15,
+      `periodes` 15/15, `cloture` 29/30 : la course D-970-10 rougit sous la charge du poste, comme sur `origin/dev` (la clôture passe, des lettrages reçoivent 503 `DOSSIER_SERVICE_INDISPONIBLE` à la borne de 800 ms de la suite : voir les pièges) ; le cas isolé est vert sur 1154 ; mutation 30/30 ; `ecritures` stabilisé 5/5 (#32).
+    - **Verrou Docker** : 15:17 → 18:33 (poste en veille de 15:20 à 18:28, passe reprise au réveil), 18:33 → 18:44, 18:55 → 19:06 (après D), 19:12 → 19:23, 19:24 → 19:28, 19:29 → 19:44 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1154-1 → 13. FE-162 : écarts 1, 4, 6, 7, 8
+      répondus. « → D » et « → A » ci-dessous. Rituel : aucune demande neuve à B.
 
 ### Lots 1 à 7
 
@@ -526,6 +539,21 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   membre qui reçoit le rôle par défaut (l'API d'administration rend le `tenantRole` stocké, pas le rôle effectif).
 
 ## Demandes aux autres groupes
+
+- **→ D (01/12, STORY-1154) : `document-service` — ouvrir la route de service du rangement (STORY-1213) à la
+  comptabilité** : ajouter `prospera-comptabilite-service` à `APPELANTS_DE_SERVICE` (`rangement/jetons-de-service.ts`) et
+  son jeton à `JETONS_DE_SERVICE` des piles. La comptabilité range le procès-verbal d'un arrêté de caisse
+  (`POST …/service/organisations/{o}/dossiers/{d}/fichiers?cible=ARRETE_DE_CAISSE&cibleId=<arrêté>&origine=GENERE`,
+  PDF, `Idempotency-Key` = l'arrêté) avec `DOCUMENT_SERVICE_JETON_DE_SERVICE`. Non bloquante : sans elle, le procès-verbal
+  reste figé et servi par la comptabilité, `rangement.statut` `A_RANGER`, réessayable (`POST …/arretes/{id}/rangement`).
+
+- **→ A (01/12, STORY-1154) : FE-162 (AC-2) — l'arrêté de caisse est servi** (comptabilité #31, `dev` `f1df6dd`).
+  `GET …/exercices/{e}/tresorerie/comptes/{compte}/solde?date=` (solde, brouillards, aNouveauxPasses), `GET
+  …/caisse/coupures`, `GET|PUT …/parametres/caisse`, `POST …/exercices/{e}/caisses/{compte}/arretes` `{ date, total?,
+  billetage? }` (201, ou 200 au recomptage), `POST …/arretes/{id}/signatures` `{ role }`, `GET …/arretes/{id}/proces-verbal`,
+  `POST …/arretes/{id}/decision` `{ compte, motif, tiersId?, date? }`, `POST …/arretes/{id}/rangement` ; la vue porte
+  `phrase` (FE-162 : « Il manque 5 000 FCFA dans la caisse : … »). FE-160 : trois contrôles neufs dans
+  `GET …/periodes/{p}/controles`. Types à régénérer. Le BFF de B ne relaie pas la comptabilité.
 
 - **→ A (01/12, STORY-1153) : FE-162 (AC-4) — le refus de rendre une caisse créditrice est servi** (comptabilité
   #30, `dev` `14707af`). `POST …/ecritures/{id}/validation` et `…/contre-passation` répondent 422
@@ -1305,6 +1333,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, STORY-1154 (lot 8, n° 8) — LIVRÉ** (comptabilité #31, `dev` `f1df6dd` ; catalogue #110) : conforme à
+  l'annonce ; pièce justificative de l'écriture d'écart `ARRETE-<arrêté>` (D-1154-8) ; manifeste 0.12.0 recopié au catalogue.
 - **2026-12-01, STORY-1154 (lot 8, n° 8) — l'arrêté de caisse, avec billetage et procès-verbal, annoncé AVANT le
   code** (fiche `stories/STORY-1154.md`, D-1154-1 → 13). **comptabilité**, routes neuves sous `/api/v1/dossiers/{d}` :
   `GET …/exercices/{e}/tresorerie/comptes/{compte}/solde?date=` (la route de solde de FE-162, D-1153-10) ;
@@ -1630,6 +1660,19 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **Un `Buffer` relu par `lean()` est un `Binary` de MongoDB** (STORY-1154) : `Buffer.from(binaire)` rend **zéro octet**,
+  sans erreur. Le procès-verbal figé se servait vide ; seul le socle (vraie base) l'a vu, les unitaires construisaient des
+  `Buffer`. Lire `binaire.buffer` et revérifier l'empreinte avant de servir (`octetsDuProcesVerbal`).
+- **Le poste s'est mis en veille au milieu d'une passe Docker** (STORY-1154, 15:20 → 18:28) : `timeout` ne compte pas
+  le temps de veille, le verrou est resté pris trois heures. Pendant une passe, garder le poste éveillé ; au réveil, rendre
+  le verrou dès la fin de la passe.
+- **`ecritures.socle-spec` : stabilisé (#32)** — la borne de document-service de la suite est celle de production (3 s) ;
+  mesurée, l'attente d'une doublure instantanée sous 20 saisies concurrentes monte à 631 ms (piège ci-dessous, gardé pour
+  l'histoire).
+- **`cloture.socle-spec`, course D-970-10 (une clôture au milieu de dix lettrages), même cause** (STORY-1154) : sous la
+  charge du poste, des lettrages reçoivent 503 `DOSSIER_SERVICE_INDISPONIBLE` (borne de dossier-service de 800 ms dans
+  le processus de jest) ; sur `origin/dev` comme sur 1154 (copie qui imprime les corps : clôture 201, lettrages 503).
+  Remède à porter dans la suite, comme #32 : la borne de production (3 s). Non fait : hors du périmètre de 1154.
 - **`ecritures.socle-spec`, « 20 saisies concurrentes », rougit au poste chargé** (STORY-1153) : un ou plusieurs 503
   `DOCUMENTS_INDISPONIBLES` (doublure de document-service bornée à 800 ms, dans le processus de jest). Rouge aussi sur
   une image neuve de `origin/dev` sans la story : une course de temps, pas une régression. Pour le prouver, rejouer la
