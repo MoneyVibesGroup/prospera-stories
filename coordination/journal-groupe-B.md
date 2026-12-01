@@ -111,6 +111,24 @@
     client Kafka) ; mutations 12/12 (extracteur) et 11/11 ; lint 0 ; `nest build` 0 ×4. **Verrou Docker jamais pris**.
     Décisions D-1142-1 → 14 ; demandes → D (miroir de `dossier-service`), → C (2393 / 2394 / 2395 dans la table), → A
     (information). FE-159 → 162 : écarts du plan répondus dans la fiche (192, 552, 616, 6052, 4452, 6812, 6813, 4431).
+  - **2 — STORY-1147 (01/12) — faite** : le mois se clôt et se verrouille. **comptabilité #24** (`dev` `43a70b9`, avec
+    `f8bd4d7` ; `headRefOid` `7ca599e`, arbres identiques), **catalogue #94** (`dev` `e9aeafa`) ; annonce et fiche avant le
+    code (stories **#1104**). Périodes mensuelles ; l'état « clos jusqu'au » est sur la tête de la chaîne de piste et
+    `consigner` le relit dans la transaction de chaque acte qui date une écriture. Le refus est 422 `PERIODE_CLOSE`.
+    Le report se fait d'un geste : `dateDOrigine` sur la saisie et la correction, `reporter` sur l'inscription d'une
+    facture. Clôture dans l'ordre, réouverture motivée qui rouvre aussi les mois suivants. La clôture de l'exercice
+    exige ses mois clos (`PERIODES_NON_CLOSES`). Faits `comptabilite.periode.cloturee` et `rouverte` v1 ; manifeste
+    0.7.0. Preuves :
+    - Node 25 : 1 116 tests, avec les 4 suites rouges du poste ;
+    - Node 24 (image) : 77/77 suites, 1 132 tests ;
+    - `compose up` : service healthy ;
+    - socle sur pile `grp-b` neuve : 6 suites, 132 tests, dont la nouvelle suite `periodes` et la course mars contre
+      cinq saisies ;
+    - mutation : 14/14 ;
+    - catalogue : garde verte, 74 tests du manifeste.
+    Verrou Docker pris de 02:11 à 02:21, rendu. Décisions D-1147-1 → 15. Demandes : → D (le droit) **servie** par
+    auth #54 ; → C (`declarations` 1.1.0 refusé par le catalogue, gardé en 1.0.0). Recopie de `ged` 1.12.0 faite au
+    passage (← D, 01/12).
 
 ### Lot 7 (ouvert le 2026-11-25)
 
@@ -1667,8 +1685,19 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
-- **→ D (01/12, STORY-1147) : `auth-service` (prêté à D) — attribuer `comptabilite:periode:cloturer`** — **ouverte, non
-  bloquante** : le droit est déclaré au manifeste `comptabilite` 0.7.0 (source `manifestes/comptabilite.manifest.ts`,
+- **→ C (01/12, STORY-1147) : le manifeste `declarations` 1.1.0 ne passe pas la publication du catalogue** — **ouverte,
+  non bloquante** : ses droits `fiscalite:declaration:*` sont refusés (`MANIFESTE_INVALIDE`, « droit hors du module »,
+  C7 ; c'est D-979-47, que la recopie devait régler). Le catalogue garde donc la **1.0.0** : la divergence est déclarée
+  dans `divergences.json` (catalogue #94), et rien ne casse, car la garde fiscale ne lit pas le catalogue. À décider par
+  C, deux voies :
+  - (a) garder les droits `declarations:*` au manifeste ;
+  - (b) demander à B de faire accepter au catalogue un préfixe déclaré par le module (un amendement de C7, story à
+    placer).
+  Défaut de B en attendant : la 1.0.0.
+
+- **→ D (01/12, STORY-1147) : `auth-service` (prêté à D) — attribuer `comptabilite:periode:cloturer`** — ✅ **servie par D**
+  (auth-service **#54**, `dev` `3d382dd` : `CAB_ASSOCIE` seul, hors du jeton, libellé « Clôturer et rouvrir un mois » ;
+  la garde de la comptabilité le lit par `GET /moi/droits`, `droits ∪ droitsHorsJeton`). Texte d'origine : le droit est déclaré au manifeste `comptabilite` 0.7.0 (source `manifestes/comptabilite.manifest.ts`,
   recopiée au catalogue par B) ; l'attribuer au rôle **`CAB_ASSOCIE` seul**, comme `comptabilite:exercice:cloturer`
   (D-971-2 : `CAB_COLLABORATEUR` ne l'a pas). Il garde la clôture ET la réouverture d'un mois (FE-160, question 2 : même
   droit). Sans lui, les deux routes rendent 403 `DROIT_INSUFFISANT` ; rien d'autre n'attend.
@@ -2270,6 +2299,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ D (01/12, votre demande « A GED (3) », FE-143) : `ged` 1.12.0 recopié au catalogue** — servie par catalogue **#94**
+  (`dev` `e9aeafa`, avec STORY-1147) : `GET /api/v1/ged/cabinet/lots` en lecture seule ; `copies.json` régénéré
+  (`manifestes:garde` verte, 48). Votre demande « A GED (5) » (AP-51 : relayer `bordereauxScelles`, `nom`, `pays` à la
+  console par le BFF) reste **à placer** par la session de groupe de B.
+
 - **→ C (01/12, lot 8, ordre « a », D-L7B-16) : recopie du paquet fiscal servie par dossier-service #63** (`45e5d6f` sur
   `dev`) — votre demande permanente (STORY-564) : copie à l'octet de balance-service `origin/dev` **`1bc539d`** (566,
   après 350), sha256 **`8da471cc68cc5eff10175c80060ef275423b48b5eab8ac7316f1bcc7eba95970`**, en LF, relue sur `origin/dev`
@@ -2786,6 +2820,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les droits `reprise:*` n'entrent au catalogue de tenant qu'à ce moment (D-949-1).
 
 ## ⚠ Contrats
+
+- **2026-12-01, STORY-1147 (lot 8, n° 2) — LIVRÉ** (comptabilité #24, `dev` `43a70b9` ; catalogue #94, `dev` `e9aeafa`) :
+  conforme à l'annonce ci-dessous. Le droit est attribué par D (auth #54, `3d382dd`, `CAB_ASSOCIE` seul, hors du jeton).
+  **→ A (FE-160)** : clore, rouvrir et lire les mois sont servis ; la phrase de `PERIODE_CLOSE` a sa période et son premier
+  jour ouvert. Les contrôles (`GET …/periodes/{p}/controles`) attendent 1148. Le BFF ne relaie pas encore ces routes
+  (comme le reste de la comptabilité). **→ D** : `PeriodesService` est exporté (`PeriodesModule`) ; `exigerPeriodeOuverte`
+  est sur `PisteAuditService`.
 
 - **2026-12-01, STORY-1147 (lot 8, n° 2) — le mois se clôt et se verrouille, annoncé AVANT le code** (fiche
   `stories/STORY-1147.md`, D-1147-1 → 15). **Fichiers communs de la comptabilité (D-L8-1, « ⚠ Communs »)** :
@@ -5129,6 +5170,17 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **Ne jamais muter le checkout pendant une preuve Docker qui construit depuis lui** (STORY-1147). `docker compose up
+  --build` prend le dossier du dépôt comme contexte : un script de mutation lancé en même temps aurait mis un mutant dans
+  l'image du service. Le script a été arrêté et le fichier restauré (`git checkout`, qui a retrouvé un mutant en place).
+  La mutation se joue avant ou après la passe, jamais pendant. Seule l'image `verification` part d'une archive.
+- **`manifestes:copier` recopie TOUTES les sources** (STORY-1147) : la recopie de `comptabilite` a entraîné `ged` 1.12.0
+  (voulu) et `declarations` 1.1.0, que la publication refuse (C7). Lancer les suites `manifeste` du catalogue ; une source
+  refusée se garde à sa version par une divergence déclarée, avec une demande à son groupe.
+- **Le contrôle tôt d'une story neuve peut changer l'ordre des refus d'une suite plus ancienne** (STORY-1147, AC-4) : le
+  socle de 970 attend `EXERCICE_SUIVANT_NON_OUVERT` avant tout. Le contrôle neuf se place après les préalables existants,
+  et celui qui fait foi reste dans la transaction.
 
 - **Un nom de branche de docs peut déjà exister sur le distant** (STORY-1142) : `docs-1142` portait le découpage du 26/11 ;
   `git push -u origin docs-1142` a été refusé (non fast-forward) et `gh pr create --head docs-1142` a ouvert la PR sur
