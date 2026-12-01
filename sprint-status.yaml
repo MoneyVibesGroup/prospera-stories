@@ -311,11 +311,19 @@ reserved_ranges:
       sessions fermées, e-mail), piste de l'organisation (GET /organizations/me/second-facteur/piste) ; aucun droit,
       aucun manifeste. Départ auth bcd9a68. Détachée de la plage 1171 → 1189 (entrée propre).
   - range: "STORY-1174"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe D, lot 8 n° 3 — l'entreprise cliente a ses comptes : le cabinet invite le dirigeant et ses salariés (auth-service et dossier-service module acces, prêtés par B ; modèle de l'invitation dans notification-service ; EPIC-278, 8 points)"
     source_doc: "prospera-stories/stories/STORY-1174.md"
     reserved_on: "2026-11-27"
     note: >-
+      🏁 DONE le 2026-12-01 — prospera-auth-service#57 (dev 3e80e3b), prospera-dossier-service#66 (dev bd23670),
+      prospera-notification-service#97 (dev db5f1f5 : modèle invitation-espace-client) ; annonce avant le code (docs #1136,
+      main 0e52b2b). Accès client par dossier (inviter, lister, renvoyer, retirer ; associé), lien de 7 jours par e-mail ou
+      SMS (empreinte seule), rôles CLIENT_DIRIGEANT et CLIENT_MEMBRE sans droit et attribués par l'invitation seule, jeton
+      à audience espace-client et claim dossiersClient, garde du client dans dossier-service (GET /dossiers et /dossiers/{id}
+      bornés au dossier de son entreprise ; la recherche du portefeuille n'écrase plus la portée), double authentification
+      exigée du dirigeant. Node 24 : auth 110/110 (1 659), e2e 19/21 (2 connues) ; dossier 121/121 (1 973), e2e 12/12 ;
+      mutations 30/30 ; pile grp-d auth et dossier healthy, preuve HTTP 44/44 (lecture croisée, concurrence, 0 secret dans les logs). Q-D-41. Lot 8 de D, n° 3. Suivante : STORY-1175. AVANT :
       EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1174-1 → 13, Q-D-41) ; contrat annoncé (« ⚠ Contrats »
       du journal de D) : rôles métier CLIENT_DIRIGEANT et CLIENT_MEMBRE (aucun droit, attribués par l'invitation seule),
       routes /organizations/me/acces-client (inviter, lister, renvoyer, retirer ; associé), jeton du client à audience
