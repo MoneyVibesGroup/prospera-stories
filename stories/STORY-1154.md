@@ -1,6 +1,8 @@
 # STORY-1154 : L'arrêté de caisse, avec billetage et procès-verbal
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-01). Lot 8 de B, n° 8,
+Status: done — **livrée le 2026-12-01** : prospera-comptabilite-service **#31** (`dev` `f1df6dd`) et **#32**
+(socle `ecritures` stabilisé, `dev` `54674ca`) ; catalogue **#110** (`dev` `090aea6`) ; fiche et contrat
+annoncés avant le code (stories **#1176**). Lot 8 de B, n° 8,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 8 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-273 · **Points :** 5 · **Dépôt :** `prospera-comptabilite-service` (hors `import-ecritures` et
@@ -106,8 +108,9 @@ Routes neuves (préfixe `/api/v1/dossiers/{d}`) — OpenAPI vivant, A génère s
   de `document-service` n'a que `bilan-service` : **→ D** (ajouter `prospera-comptabilite-service`).
 - **D-1154-8 — L'écriture d'écart** : manquant ⇒ 471 au débit, caisse au crédit ; excédent ⇒ l'inverse ; journal de
   nature `CAISSE` du plan arrêté (à défaut `OPERATIONS_DIVERSES`) ; au brouillard, dans la transaction du figeage
-  (FE-162, question 4 : un clic pour la valider) ; pièce justificative = le procès-verbal (`pieceId` = son SHA-256,
-  `type` `ARRETE_DE_CAISSE`, `documentId` = l'arrêté).
+  (FE-162, question 4 : un clic pour la valider) ; pièce justificative = le procès-verbal (`pieceId` `ARRETE-<arrêté>`,
+  `type` `ARRETE_DE_CAISSE`, `documentId` = l'arrêté, comme la pièce `CLOTURE-<id>` des à-nouveaux de 970 ; son SHA-256
+  est dans le libellé et l'entrée de piste).
 - **D-1154-9 — La décision** (FE-162, écart 8) : un compte de contrepartie et un motif écrit ; manquant ⇒ classe 4 ou
   6 (ex. le caissier, une charge), excédent ⇒ classe 4 ou 7 ; ni caisse, ni compte d'attente
   (`CONTREPARTIE_INTERDITE`) ; elle propose l'apurement au brouillard (contrepartie ↔ 471).
@@ -131,3 +134,40 @@ Route de solde (D-1153-10) : servie. Les autres écarts (2, 3, 5, 9 → 11) ne r
 
 - La signature depuis l'appareil du contrôleur (FE-162, écart 7) ; l'écran (A) ; le guichet de la microfinance.
 - La dépense en espèces comme anomalie du journal (STORY-1157).
+
+## Livraison (2026-12-01)
+
+- **prospera-comptabilite-service #31** (`dev` **`f1df6dd`**, `headRefOid` `6596b95`, arbres identiques) ;
+  **#32** (socle `ecritures` stabilisé, `dev` `54674ca`, commit à part) ; **platform-catalog-service #110**
+  (`dev` `090aea6`, manifeste `comptabilite` 0.12.0) ; source du manifeste : stories #1185. Annonce et fiche
+  avant le code : stories **#1176** (`main` `53ee5cd`). Conforme à l'annonce, aux écarts près ci-dessous.
+- Fichiers : `src/caisse/` (données `arretes-de-caisse.json`, règles pures, procès-verbal PDF, adaptateur de rangement,
+  service, contrôleur, vues), `SoldesDeTresorerie` (solde de fin de journée, brouillards), `controles-de-cloture.json`
+  1.1.0 et trois évaluateurs, plan d'effacement C13 (deux collections), `refus.ts`, configuration (jeton de service),
+  `docker-compose.yml`, `app.module.ts`, manifeste 0.12.0.
+
+### Preuves
+
+- Node 25 : suites de `src/caisse` et `src/periodes`, `tsc` 0, lint des fichiers touchés 0.
+- Node 24 (image `verification`, archive de la branche) : **96/96 suites, 1 471 tests (3 ignorés)**.
+- `compose up` sain (pile `grp-b` construite depuis l'archive, santé 200).
+- Socle `grp-b` : `caisse` **17/17** (solde, comptage, recomptage, signatures, procès-verbal téléchargé à l'identique,
+  écart, `SOLDE_THEORIQUE_CHANGE`, décision, plafonds, 585), `controles` 15/15, `periodes` 15/15, `cloture`
+  29/30 : la course D-970-10 rougit sous la charge du poste, comme sur `origin/dev` (la clôture passe, des lettrages reçoivent 503 `DOSSIER_SERVICE_INDISPONIBLE` à la borne de 800 ms de la suite : voir les pièges) ; le cas isolé est vert sur 1154.
+- Mutation : **30/30** mutants tués (règles 13, procès-verbal 3, contrôles 7, signatures 4, rangement 3) ; quatre
+  survivants de la première passe (deux ancres invalides, deux bornes) tués par deux tests ajoutés.
+- Stabilisation du socle `ecritures` (#32) : **5 passes sur 5 vertes** (19/19) sur l'image de la branche, plus 19/19
+  sur l'image de 1154. Mesure des 20 saisies concurrentes (borne levée à 60 s) : attente de document-service de 524 à
+  631 ms au plus (médiane 263 à 364 ms) pour une doublure qui répond sans délai ; boucle d'événements prise jusqu'à
+  237 ms. La borne de 800 ms n'avait donc que 170 ms de marge sur un poste sans autre pile.
+- Verrou Docker : 15:17 → 18:33 (poste en veille de 15:20 à 18:28, passe reprise au réveil), 18:33 → 18:44, 18:55 → 19:06 (après D), 19:12 → 19:23, 19:24 → 19:28, 19:29 → 19:44 ; rendu, aucun conteneur `grp-b`.
+
+### Écarts à l'annonce
+
+- **D-1154-8** : la pièce justificative de l'écriture d'écart est `ARRETE-<arrêté>` (comme `CLOTURE-<id>` de 970), pas
+  le SHA-256 ; l'empreinte est dans le libellé et la piste.
+- **Défaut trouvé par le socle et corrigé** : relu de la base par `lean()`, le procès-verbal est un `Binary` de MongoDB ;
+  `Buffer.from` en rendait zéro octet (téléchargement et rangement vides). `octetsDuProcesVerbal` lit les octets et
+  revérifie l'empreinte avant de servir ou de ranger.
+- Le rangement à la GED reste `A_RANGER` (`STATUT_401` ou `JETON_DE_SERVICE_ABSENT`) tant que D n'a pas ouvert la route
+  de service à la comptabilité (« → D »).
