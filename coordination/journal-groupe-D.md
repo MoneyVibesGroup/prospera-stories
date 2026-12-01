@@ -155,7 +155,30 @@
     et « ← C (26/11, STORY-318) » (« Réponses » et « Demandes » ci-dessous).
   - **Suivante** : celle de la session de groupe (STORY-1171 est en cours dans une autre sous-session).
 
-### Lot 7 (ouvert le 2026-11-25) — `PLAN-LOT-7-2026-11-24.md` §4
+- **Demandes de B (STORY-1142) et de C (STORY-1168) sur `dossier-service` — le miroir des paquets** ✅ B · ⏳ C —
+  `src/modules/pays/paquets-packages.miroir.ts` (`dossier-service`, prêté par B ; worktree `_wt-d-dossier`). Sous-session
+  à part, en parallèle de STORY-1172 (worktree de docs `_wt-d-stories-dossier`). Aucun identifiant neuf.
+  - **Rituel (01/12)** : première unité de D dans ce dépôt au lot 8 ; **prêt constaté** (« Passations ») à `origin/dev`
+    `45e5d6f`, le SHA écrit par B dans ses « Passations », aucune PR ouverte.
+  - **← B 1142 — servie** : prospera-dossier-service **#64**, `dev` **`f73ebaf`** (branche `53c1896`, arbre identique ;
+    `dev` n'avait pas bougé) ; annonce dans « ⚠ Communs » avant la fusion (**#1118**, `main` `d80fd5b`).
+    `syscohada-revise@2.4` et `smt-togo@1.1`, `packageDans` balance + bilan, relevés sur bilan `e9d89db` et balance
+    `d4c4620` ; specs du registre alignées (le Togo à quatorze référentiels de bout en bout, `@2.4` pour les dix-sept
+    pays OHADA) ; aucun statut de pays ne change. **→ B** prévenu par message à la fusion (`moneyvibes-apps-f3`).
+  - **← C 1168 — reçue, non servie (en attente de C)** : `zone-franche-togo@1.1` n'est pas publié — `origin/dev` de
+    bilan reste `e9d89db` ; la branche `MNV-1168` (`1f11717`) est poussée, **sans PR** au 01/12 vers 04:05. Le miroir
+    ne nomme pas une version que la garde ne peut pas confronter à `dev` de bilan ; ni B ni C ne demandent de le
+    nommer avant la publication. À servir dès que C donne le SHA `dev` de bilan (une ligne, `packageDans:
+    ['bilan-service']`, après `@1.0` ; PR `MNV-1168(pays)`). **→ C** prévenu par message.
+  - **Communs** : la copie de référentiel (« ⚠ Communs ») et les deux specs du registre ; aucune migration, aucun module,
+    aucune dépendance, aucun Dockerfile (§1.5 : pas de `compose up` exigé).
+  - **Preuves** (Node 25, sans Docker) : `src/modules/pays` **115/116** (sur `origin/dev` : 113/116 — les deux
+    confrontations « ni plus, ni moins » à bilan et balance que #64 verdit, et une rouge du poste, « Pièges ») ;
+    unitaires 113/120 suites, 1 939 tests verts (6 suites du client Kafka natif, connues sous Node 25, et la même
+    rouge) ; **mutations 3/3** ; lint des fichiers touchés 0 ; `nest build` 0. **Verrou Docker : jamais pris** ; aucun
+    conteneur `grp-d`. `_wt-d-dossier` remis en HEAD détachée sur `f73ebaf` (gardé pour 1174).
+  - **Suivante** : STORY-1172 (en cours dans l'autre sous-session), puis 1174 (`dossier-service`, module `acces`).
+ — `PLAN-LOT-7-2026-11-24.md` §4
 
 - **Plan** : le dépôt, le social et le premier dépôt réel, **18 stories, 95 points**, dans l'ordre du tableau §4 :
   **560** (le coffre des secrets de canal, amende AD-13) → 346 → 347 → 348 → 364 → 349 → 330 → 331 → 332 → 333 → 334 →
@@ -1910,7 +1933,9 @@
   checkout de B en HEAD détachée sur `45e5d6f`, propre. Worktree **`_wt-d-dossier`** créé (`git -C dossier-service
   worktree add ../_wt-d-dossier --detach origin/dev`). **Ce que D y change pendant le prêt** : la copie de référentiel
   `src/modules/pays/paquets-packages.miroir.ts` (+ `syscohada-revise@2.4`, `smt-togo@1.1`) et les deux specs du
-  registre qui énumèrent les référentiels servis (`registre-pays.spec.ts`, `pays.controller.spec.ts`) — PR `MNV-1142(pays)`.
+  registre qui énumèrent les référentiels servis (`registre-pays.spec.ts`, `pays.controller.spec.ts`) — **#64**, `dev`
+  **`f73ebaf`**. Après #64 : `_wt-d-dossier` en HEAD détachée sur `f73ebaf`, propre ; aucune PR de D ouverte. Reste à
+  y faire pendant le prêt : la ligne `zone-franche-togo@1.1` (← C 1168, après la publication de C) et STORY-1174.
 - **← B : `document-service` (titulaire D au lot 8, plan §1.1) — passation écrite par B le 01/12** (« Passations » du
   journal de B, PR d'ouverture du lot 8 de B) : `origin/dev` **`f6c00d6`** (MNV-1124), aucune PR ouverte. B y transmet
   les demandes de A sur la GED, dont **deux fuites de FE-151, à traiter en premier** (une demande à D passe avant sa
@@ -2947,14 +2972,16 @@
 ## Réponses aux demandes reçues
 
 - **← B (01/12, STORY-1142) : `dossier-service` (prêté à D) — le miroir des paquets** (journal de B, « Demandes ») :
-  `syscohada-revise@2.4` et `smt-togo@1.1` dans `paquets-packages.miroir.ts` — **en cours** (PR `MNV-1142(pays)`,
-  annoncée dans « ⚠ Communs »).
+  `syscohada-revise@2.4` et `smt-togo@1.1` dans `paquets-packages.miroir.ts` — **servie** (2026-12-01 ;
+  prospera-dossier-service **#64**, `dev` `f73ebaf` ; « ⚠ Communs »). B prévenu par message à la fusion.
 - **← C (01/12, STORY-1168) : `dossier-service` (prêté à D) — le miroir des paquets** (journal de C, « Demandes » ;
   annonce prospera-stories #1114) : `zone-franche-togo@1.1`, `packageDans: ['bilan-service']` — **reçue, en attente de
   la publication de C** : au 01/12, `zone-franche-togo-1.1.json` n'est ni sur `origin/dev` de bilan (`e9d89db`) ni sur
   une branche poussée (aucune `MNV-1168` au distant, aucune PR ouverte) ; il n'existe que dans le worktree de C, non
   commité. Le nommer avant changerait le sens de la garde (`registre-pays.coherence.spec` rougirait contre `dev` de
   bilan) ; ni B ni C ne demandent de le nommer avant la publication. Servie à la fusion de 1168 par C (SHA de bilan).
+  Revu le 01/12 vers 04:05 : branche `MNV-1168` de bilan poussée (`1f11717`), **aucune PR**, `dev` toujours `e9d89db`
+  — **toujours en attente** ; C prévenu par message.
 - **← B (01/12, STORY-1147) : attribuer `comptabilite:periode:cloturer` (`auth-service`, prêté à D) — servie**
   (2026-12-01 ; prospera-auth-service **#54**, `dev` `3d382dd`) : au catalogue de tenant, hors du jeton, au seul
   `CAB_ASSOCIE` ; servi par `GET /moi/droits` dans `droitsHorsJeton`. B prévenu par message à la fusion.
@@ -3141,7 +3168,9 @@
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-01, demande de B STORY-1142 sur `dossier-service`, prêté à D), avant la fusion** — une **copie de
+- **FUSIONNÉ (2026-12-01, prospera-dossier-service#64, `dev` `f73ebaf`), conforme à l'annonce ; base à jour (`45e5d6f`),
+  arbre de `dev` identique à l'arbre éprouvé ; ANNONCÉ (2026-12-01, demande de B STORY-1142 sur `dossier-service`,
+  prêté à D), avant la fusion** — une **copie de
   référentiel** (D-L8-1) : `src/modules/pays/paquets-packages.miroir.ts` reçoit `syscohada-revise@2.4` (après `@2.3`) et
   `smt-togo@1.1` (après `@1.0`), zone `OHADA`, pays de leur `meta`, `packageDans: ['balance-service', 'bilan-service']`
   — relevé sur les artefacts de bilan `e9d89db` et balance `d4c4620` (`origin/dev`). Conséquence voulue : le Togo est
@@ -5196,6 +5225,15 @@
 
 ## Pièges rencontrés
 
+- **Demandes 1142 / 1168 (`dossier-service`, le miroir des paquets)** :
+  - `registre-pays.coherence.spec` cherche le manifeste de dépôt dans `<racine>/fiscal-service` ; sur ce poste le dépôt
+    s'appelle `prospera-fiscal-service` : le recalcul se fait sans paquet de dépôt et « le registre recalculé … MÊME
+    statut » rougit sur le Togo (`depot` DSF), sur `origin/dev` comme après. Rouge du poste, sans rapport avec le miroir ;
+    les confrontations à bilan et balance, elles, sont jouées (les deux dépôts sont côte à côte).
+  - La garde lit les **checkouts** voisins (`bilan-service`, `balance-service`), pas `origin/dev` : vérifier qu'ils sont
+    sur `origin/dev` avant de croire un vert ou un rouge (au 01/12 : bilan `e9d89db`, balance `d4c4620`, oui).
+  - `npm ci` sous Node 25 : `--ignore-scripts` (binding de Confluent) ; les 6 suites qui chargent le client Kafka natif
+    ne se lancent pas — Node 24 dans Docker les joue ; inutile ici (aucune ne porte sur le registre des pays).
 - **STORY-1171 (`auth-service`)** :
   - `npm ci` d'un worktree neuf sous Node 25 échoue sur le binding de Confluent (Visual Studio absent) : `npm ci
     --ignore-scripts`, puis **`npm rebuild bcrypt`** (sans lui, toute suite qui charge `PasswordService` ne se lance pas).
