@@ -3090,6 +3090,23 @@
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-01, demande A FE-151 (1), avant le code) — la mémoire de classement ne rend plus la boîte d'un
+  autre client ni le tiers d'une nature sensible** (`document-service`, module `ged`, routes de STORY-1100 ; branche
+  `MNV-FE151`, partie d'`origin/dev` `f6c00d6`). Fiche : `stories/STORY-1100.md`, « Correctif FE-151 (D, 01/12) »
+  (D-FE151-1 → 5). **Aucune forme ne change** (routes, champs, codes de refus identiques ; `boiteId` et `cote` étaient
+  facultatifs). Les valeurs rendues changent :
+  - `GET …/pieces/{pieceId}/suggestion` : une suggestion `source.origine: MEMOIRE_CABINET` ne porte jamais `boiteId`
+    ni `cote` ; une mémoire de nature sensible (ou hors du plan servi) n'est proposée qu'à qui a
+    `ged:sensible:consulter` ;
+  - `GET …/memoire-de-classement` : les lignes `etage: CABINET` sans `boiteId` ni `cote` ; les mémoires (et les oublis)
+    de nature sensible seulement avec `ged:sensible:consulter` ;
+  - `GET …/fonds/{numero}/memoire-de-classement` : les mémoires de nature sensible seulement avec
+    `ged:sensible:consulter` ;
+  - `DELETE …/memoire-de-classement/{memoireId}` : `404 MEMOIRE_INTROUVABLE` sur une mémoire de nature sensible sans
+    ce droit ;
+  - une nature sensible n'est plus apprise. **→ A** (FE-151) : rien à changer à l'écran ; ce qu'il masquait n'arrive
+    plus. Aucun autre consommateur.
+
 - **PUBLIÉ (2026-11-27, STORY-565 : prospera-fiscal-service#97, `dev` `eff2afe`) avec un ajout de forme (le détail `{ redevableId, canal }` sur toutes les raisons du coffre au repli, pas seulement `MANDAT_ABSENT`) ; ANNONCÉ (2026-11-27, STORY-565, avant le code) — le dépôt automatisé sert les deux redevables, et le règlement
   reste produit, jamais exécuté** (`prospera-fiscal-service`, modules `coffre-secrets`, `connecteur-depot` et `depots`).
   Fiche : `stories/STORY-565.md` (D-565-1 → 10). **Ajouts, sauf la portée du coffre** :

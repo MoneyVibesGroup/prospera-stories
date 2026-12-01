@@ -111,6 +111,52 @@ c'est important aussi d'avoir cela »), prise le 2026-11-24 par la session du gr
 - **D-1100-4** : le fait de la comptabilité vit dans son propre dépôt (`contrat/schemas/`), copié par la GED : le patron
   des deux dépôts aujourd'hui, sans passer par `prospera-plateforme` (tenu par B).
 
+## Correctif FE-151 (D, 01/12) — deux fuites de la mémoire de classement
+
+**Demande** : journal de A, « → B (29/11, FE-151, … STORY-1100) », points 2 et 3 ; transmise à D par B le 01/12
+(journal de B, « → D (01/12, ouverture du lot 8 de B) », point (1)) ; détail dans `frontend-stories/FE-151.md`,
+écarts 2 et 3. `document-service` est à D au lot 8 (passation de B, `origin/dev` `f6c00d6`). Aucun identifiant neuf :
+commits `MNV-FE151(ged): …`, décisions D-FE151-k.
+
+**Les deux fuites constatées sur `f6c00d6`** (l'écran de FE-151 les masque, mais la donnée part au navigateur) :
+
+1. **La boîte d'un autre client** : `apprendre` retient la boîte de l'original (`boiteId`, `cote`) **aux deux
+   étages**. L'étage `CABINET` sert de repli à tous les fonds du cabinet : une suggestion `MEMOIRE_CABINET` faite sur
+   une pièce du client B rend la boîte et la cote du papier du client A, et la liste du cabinet
+   (`GET …/memoire-de-classement`) les rend sur ses lignes `etage: CABINET`.
+2. **Le tiers d'une nature sensible** : un bulletin de paie contrôlé fait retenir son tiers (« Employé n° 1 »), qui
+   est aussi la clé de la mémoire (`emetteur: nom:employen1`). La liste du fonds (`ged:piece:consulter`) le rend à tout
+   membre dans la portée, même sans `ged:sensible:consulter` (la pièce elle-même lui répond 404).
+
+**Décisions** (contestables) :
+
+- **D-FE151-1** : l'étage `CABINET` ne retient plus la boîte : seul l'étage `FONDS` garde `boiteId` et `cote` (c'est la
+  boîte de **ce** client). À la sortie, une suggestion `MEMOIRE_CABINET` et toute ligne `etage: CABINET` de la liste du
+  cabinet ne portent **jamais** `boiteId` ni `cote`, même pour une mémoire retenue avant le correctif. Les lignes
+  `etage: FONDS` de la liste du cabinet gardent la boîte de leur fonds (elles nomment leur `fondsNumero`).
+- **D-FE151-2** : une nature **sensible** n'est plus apprise, à aucun étage. La clé de la mémoire est le tiers lui-même
+  (le NIF ou le nom de l'employé) : « ne pas retenir le tiers » revient à ne pas retenir la mémoire. Ce qui se perd est
+  mince : le texte d'une nature sensible n'est jamais lu (D-1100-2), la mémoire ne servait qu'à une pièce dont le tiers
+  est déjà saisi. FE-151 (question 5) n'affiche de toute façon jamais ces classements.
+- **D-FE151-3** : les mémoires de nature sensible retenues **avant** le correctif, et celles dont la nature a quitté le
+  plan servi (sensibilité inconnue, traitée comme sensible), ne sont rendues qu'à un membre qui a
+  `ged:sensible:consulter` : liste du fonds, liste du cabinet et son journal des oublis, suggestion, réponse de l'oubli.
+  Sans ce droit, elles n'existent pas (l'oubli répond `404 MEMOIRE_INTROUVABLE`, comme une pièce sensible répond
+  `404 PIECE_INCONNUE`). Rien n'est effacé ; le titulaire du droit peut les oublier.
+- **D-FE151-4** : sur Mongo, l'apprentissage efface désormais les champs facultatifs **absents** du dernier choix
+  (`nifTiers`, `conservationAns`, `boiteId`, `cote`) : « le dernier choix remplace l'ancien » (AC-2) vaut aussi pour
+  eux, comme le faisait déjà le double en mémoire. Une mémoire `CABINET` réapprise perd la boîte retenue avant le
+  correctif. **Aucune migration** : la donnée ancienne ne sort plus (D-FE151-1, 3) et s'efface à la réapprise.
+- **D-FE151-5** : `source.pieceRef` reste dans une suggestion `MEMOIRE_CABINET` : un identifiant opaque, requis par le
+  contrat ; le lire passe par la portée du membre (`404 PIECE_INCONNUE` hors portée).
+
+**Contrat** (annoncé avant le code, journal de D, « ⚠ Contrats ») : aucune route, aucun champ ne change de forme ;
+`boiteId` et `cote` étaient déjà facultatifs. Ce qui change est la valeur rendue : jamais de boîte à l'étage `CABINET`,
+jamais de mémoire de nature sensible sans `ged:sensible:consulter`. Manifeste `ged` inchangé (1.11.0).
+
+**Hors de ce correctif** (même demande, « reçus, à suivre » au journal de D) : (2) `indexation.source` et `memoireId`,
+(3) `dossierId`/`fondsNumero` à `POST /lots`, (4) FE-166 → 172, (5) AP-51.
+
 ## Pourquoi
 
 L'archiviste d'un cabinet indexe chaque pièce versée au fonds d'un client : nature, exercice, tiers, date, montant,
