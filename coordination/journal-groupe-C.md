@@ -612,6 +612,12 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **2026-12-01 (STORY-1086), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.10.0
+  (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`) ;
+  `modules/bilan/bilan.module.ts` **exporte `AnalyseService`** (une ligne, lu par le port `AnalyseDuDossier`, D-1086-12) ;
+  les **comptes de contrôleurs** gardés (contrôleur neuf `FinancementDossierBanqueController`, les nombres seulement).
+  Aucune dépendance neuve, aucune migration (champs `dossiersBanque` et `revisionDossiersBanque` du dossier, lus vides
+  s'ils manquent), aucune collection neuve. B prévenu.
 - **FUSIONNÉ (2026-12-01, prospera-bilan-service#205, `dev` `174d6bb`, rebasé sur `origin/dev` `487d70c`)**, conforme
   à l'annonce ; les comptes de contrôleurs sont quatre nombres d'un même fait (33 et 21 ; 38 et 33 nichés, D-1085-15). B prévenu.
 - **2026-12-01 (STORY-1085), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.9.0
@@ -724,6 +730,24 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1086), ANNONCÉ avant le code** — **le dossier pour la banque, assemblé et figé, un par banque**
+  (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1086.md` (D-1086-1 → 16).
+  Manifeste M49 **0.10.0** (sha256 `00a70ca222ae96ec905b814cbf90e17699fbaa611efa2da621804a734eab04f6`) : trois lectures
+  dans `routesLectureSeule`, **aucun droit neuf, aucun fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /banques/{banqueId}/dossier`, `GET /banques/{banqueId}/dossier/pdf?version=`, `GET
+    /banques/{banqueId}/dossier/xlsx?version=` (consulter) ; `POST /banques/{banqueId}/dossier/generer` (préparer,
+    `BROUILLON` ou `PRET`) ; `POST /banques/{banqueId}/dossier/figer` (**valider**). États `A_GENERER`, `GENERE`, `FIGE`,
+    `perimee` (empreinte des données, D-1086-7). Le PDF et l'Excel sont des documents du dossier (cible `DOSSIER_BANQUE`,
+    rangés chez document-service) : leur aperçu passe par `…/documents/{id}/apercu`.
+  - **Changement** : `PRET` → `REMIS` exige au moins une banque dont la dernière version figée est à jour (409
+    `VERSION_FIGEE_ABSENTE`, `VERSION_FIGEE_PERIMEE`, `details.banques[]`) ; STORY-1107 le passera banque par banque.
+  - **Refus neufs** : 404 `DOSSIER_BANQUE_INTROUVABLE` ; 409 `DOSSIER_BANQUE_A_GENERER`, `DOSSIER_BANQUE_PERIME`,
+    `PROFORMA_EXPIRE`, `VERSION_FIGEE_PERIMEE`. Piste : `FINANCEMENT_MODIFIE`, `projet: 'DOSSIER_BANQUE'`, gestes
+    `GENERATION`, `FIGEMENT`.
+  - **À B** : recopie de 0.10.0 au catalogue (groupée, SHA de bilan à la fusion). **À A** (FE-142) : les formes de
+    D-1086-3 → 16 ; « Remis » se montre quand une banque a une version figée à jour (D-140-4). **À D** : rien de neuf
+    (`ranger`, `lire` et l'aperçu de 1104 bis ; aucune fusion de PDF demandée, D-1086-2).
 - **2026-12-01 (STORY-1085), PUBLIÉ** (bilan #205, `dev` `174d6bb`) — conforme à l'annonce ; manifeste 0.9.0 sha256
   `1eb2b44184352c5af7d64fa28687c634c8dfdc19c2af4bad62b78f97473bf911`. Précisions : `MOTIF_REQUIS` existait déjà (1105) ;
   avant la date d'effet de la 1.0, la source rend la première version (D-1085-14). **B** prévenu avec le SHA (recopie).
