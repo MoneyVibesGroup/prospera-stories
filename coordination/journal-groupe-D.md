@@ -1894,6 +1894,13 @@
   `auth.module.ts`, `auth.service.ts`, `auth.controller.ts`, filtre d'erreurs, `logger.config.ts`, `env.validation.ts`,
   `.env.example` ; collections neuves `seconds_facteurs`, `defis_second_facteur`, `piste_second_facteur` ; variable neuve
   `SECOND_FACTEUR_CLE`). Après #55 : `_wt-d-auth` en HEAD détachée sur `bcd9a68`, propre ; aucune PR de D ouverte.
+  **`dossier-service` constaté le 01/12 (sous-session des demandes de B 1142 et de C 1168 sur le miroir des paquets,
+  première unité de D dans ce dépôt au lot 8)** : `origin/dev` = **`45e5d6f`** (MNV-1130, #63 : la recopie « a » du
+  paquet fiscal), exactement le SHA écrit par B (journal de B, « Passations ») ; `gh pr list --state open` : aucune PR ;
+  checkout de B en HEAD détachée sur `45e5d6f`, propre. Worktree **`_wt-d-dossier`** créé (`git -C dossier-service
+  worktree add ../_wt-d-dossier --detach origin/dev`). **Ce que D y change pendant le prêt** : la copie de référentiel
+  `src/modules/pays/paquets-packages.miroir.ts` (+ `syscohada-revise@2.4`, `smt-togo@1.1`) et les deux specs du
+  registre qui énumèrent les référentiels servis (`registre-pays.spec.ts`, `pays.controller.spec.ts`) — PR `MNV-1142(pays)`.
 - **← B : `document-service` (titulaire D au lot 8, plan §1.1) — passation écrite par B le 01/12** (« Passations » du
   journal de B, PR d'ouverture du lot 8 de B) : `origin/dev` **`f6c00d6`** (MNV-1124), aucune PR ouverte. B y transmet
   les demandes de A sur la GED, dont **deux fuites de FE-151, à traiter en premier** (une demande à D passe avant sa
@@ -2929,6 +2936,15 @@
 
 ## Réponses aux demandes reçues
 
+- **← B (01/12, STORY-1142) : `dossier-service` (prêté à D) — le miroir des paquets** (journal de B, « Demandes ») :
+  `syscohada-revise@2.4` et `smt-togo@1.1` dans `paquets-packages.miroir.ts` — **en cours** (PR `MNV-1142(pays)`,
+  annoncée dans « ⚠ Communs »).
+- **← C (01/12, STORY-1168) : `dossier-service` (prêté à D) — le miroir des paquets** (journal de C, « Demandes » ;
+  annonce prospera-stories #1114) : `zone-franche-togo@1.1`, `packageDans: ['bilan-service']` — **reçue, en attente de
+  la publication de C** : au 01/12, `zone-franche-togo-1.1.json` n'est ni sur `origin/dev` de bilan (`e9d89db`) ni sur
+  une branche poussée (aucune `MNV-1168` au distant, aucune PR ouverte) ; il n'existe que dans le worktree de C, non
+  commité. Le nommer avant changerait le sens de la garde (`registre-pays.coherence.spec` rougirait contre `dev` de
+  bilan) ; ni B ni C ne demandent de le nommer avant la publication. Servie à la fusion de 1168 par C (SHA de bilan).
 - **← B (01/12, STORY-1147) : attribuer `comptabilite:periode:cloturer` (`auth-service`, prêté à D) — servie**
   (2026-12-01 ; prospera-auth-service **#54**, `dev` `3d382dd`) : au catalogue de tenant, hors du jeton, au seul
   `CAB_ASSOCIE` ; servi par `GET /moi/droits` dans `droitsHorsJeton`. B prévenu par message à la fusion.
@@ -3113,6 +3129,15 @@
 > OpenAPI, `package.json`, migrations, `read-models/`, copies du paquet, et tout fichier d'un dossier de C) ne change
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
+
+- **ANNONCÉ (2026-12-01, demande de B STORY-1142 sur `dossier-service`, prêté à D), avant la fusion** — une **copie de
+  référentiel** (D-L8-1) : `src/modules/pays/paquets-packages.miroir.ts` reçoit `syscohada-revise@2.4` (après `@2.3`) et
+  `smt-togo@1.1` (après `@1.0`), zone `OHADA`, pays de leur `meta`, `packageDans: ['balance-service', 'bilan-service']`
+  — relevé sur les artefacts de bilan `e9d89db` et balance `d4c4620` (`origin/dev`). Conséquence voulue : le Togo est
+  servi de quatorze référentiels de bout en bout, les dix-sept pays OHADA reçoivent `@2.4` dans `GET /pays` ; aucun statut
+  de pays ne change. Specs alignées : `registre-pays.spec.ts`, `pays.controller.spec.ts`. Aucune migration, aucun
+  module, aucune dépendance, aucune route ni aucun champ. **`zone-franche-togo@1.1` (← C, 1168) n'y est PAS** : il
+  n'est pas encore publié sur `origin/dev` de bilan (« Réponses aux demandes reçues »).
 
 - **ANNONCÉ (2026-12-01, demandes de C sur notification), dans la même PR de docs** — le **manifeste `notification`
   1.1.0** (`manifestes/notification.manifest.ts`) : seul `consomme` change (sept topics ajoutés, déjà consommés par le
