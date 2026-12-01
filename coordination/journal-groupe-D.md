@@ -1607,6 +1607,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-01, STORY-1179, avant le code)** — BFF `admin-panel` (dossier de D `src/espace-client/`, D-L8-1) :
+  `app.module.ts` (module neuf `EspaceClientModule`), `main.ts` (le document OpenAPI dédié de l'espace client, servi à
+  `/api/docs/espace-client` ; celui de la console ne change pas) ; configuration lue dans le dossier de D
+  (`NOTIFICATION_SERVICE_URL`, `ESPACE_CLIENT_*`), `configuration.ts` et `env.validation.ts` inchangés ; ni dépendance
+  neuve, ni Dockerfile. `prospera-notification-service` (titulaire D) : contrat OpenAPI de la cloche (ouverte au
+  client), stratégie et garde d'authentification (audience `espace-client`, `@OuvertAuClient`), invariant des routes
+  ouvertes au client. Aucune migration, aucun fait ; manifeste `notification` inchangé (1.3.0). Fiche `stories/STORY-1179.md`.
+
 - **FUSIONNÉ (2026-12-01 : ocr #51 `16af99a`, notification #100 `78f9bef`), conforme à l'annonce ; ANNONCÉ (2026-12-01, STORY-1178, avant le code)** — `document-service` (titulaire D, D-L8-1) : `app.module.ts`
   (module neuf `EchangesModule`), `contrat/schemas/` (un schéma neuf `document.commentaire.mentionne`) et
   `contrat/ORIGINE-DES-SCHEMAS.json`, configuration (`COMPTABILITE_SERVICE_URL`, `COMPTABILITE_SERVICE_DELAI_MS`), le
@@ -1902,6 +1910,19 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+
+- **ANNONCÉ (2026-12-01, STORY-1179, avant le code) — l'API mobile de la PME** (fiche `stories/STORY-1179.md`, D-1179-1 → 11) :
+  BFF `/api/v1/espace-client/…`, jeton du membre client seul (audience `espace-client`) : `GET /dossiers`,
+  `GET /dossiers/{id}` (projetés : ni responsable, ni contributeurs, ni version, ni archivage), `GET /demandes`,
+  `GET|POST /pieces` (multipart en flux, 20 Mio de transport), `PUT|DELETE /pieces/{id}/ligne`, `GET /fils`,
+  `GET /fils/{f}`, `POST /commentaires`, `POST /fils/{f}/lecture`, `GET /notifications`, `GET /notifications/compteur`,
+  `POST /notifications/{id}/lu` ; réponses de `document-service` et de `notification` relayées telles quelles (codes
+  compris), 5xx ou coupure → `503 SERVICE_INDISPONIBLE` ; limite de débit 120 / min par membre, 20 téléversements / min,
+  600 / min par IP → `429 TROP_DE_REQUETES` (`Retry-After`, `details.limite`) ; contrat OpenAPI dédié
+  `/api/docs/espace-client-json` (D-L8-7). `notification` : `GET /cloche`, `GET /cloche/compteur`, `POST /cloche/{id}/lu`
+  ouverts à l'audience `espace-client` (destinataire du jeton) ; toute autre route `403 ESPACE_CLIENT_HORS_PORTEE`.
+  **→ A** (information) : FE-168 génère ses types depuis ce document ; la session (activation, connexion, second
+  facteur) reste aux routes d'`auth-service` (D-1179-9).
 
 - **PUBLIÉ (2026-12-01 : ocr #51 `16af99a`, notification #100 `78f9bef`), conforme à l'annonce (liste du fil : `liste` ; mention sans variable) ; ANNONCÉ (2026-12-01, STORY-1178, avant le code) — les commentaires** (fiche `stories/STORY-1178.md`, D-1178-1 → 15) :
   routes `document-service` `GET /api/v1/dossiers/{d}/fils`, `GET …/fils/{f}`, `POST /api/v1/dossiers/{d}/commentaires`
