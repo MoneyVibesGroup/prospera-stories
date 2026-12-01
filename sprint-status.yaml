@@ -243,6 +243,18 @@ reserved_ranges:
     note: >-
       Sous-plage de STORY-900 → STORY-1199 (Dev B), réservée par le plan du lot 8. Aucune fiche : écrites juste avant
       de coder. NON SLOTTÉES.
+  - range: "STORY-1171"
+    status: "in-progress"
+    owner: "Groupe D, lot 8 n° 1 — la double authentification : s'inscrire, se connecter, codes de secours (auth-service, prêté par B ; EPIC-277, 8 points ; D-L8-6)"
+    source_doc: "prospera-stories/stories/STORY-1171.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1171-1 → 12, Q-D-39) ; contrat annoncé (« ⚠ Contrats »
+      du journal de D) : POST /auth/login rend un défi quand le second facteur est actif (aucun jeton), POST
+      /auth/login/second-facteur ouvre la session ; cinq routes /users/me/second-facteur (état, enrôlement, confirmation,
+      codes de secours, retrait) ; TOTP RFC 6238, graine chiffrée au repos (SECOND_FACTEUR_CLE), dix codes de secours
+      par empreinte, cinq essais puis quinze minutes. Auth-service prêté par B (départ c6b8e2b ; 1147 servie en tête,
+      #54, dev 3d382dd). Détachée de la plage 1171 → 1189 (entrée propre).
   - range: "EPIC-281"
     status: "RÉSERVÉ"
     owner: "Groupe D, lot 8 — CH-P3 l'automatisation de la saisie : règles d'affectation du cabinet, application aux écritures proposées, actions en masse dans le brouillard, écritures récurrentes, lecture des pièces par le modèle de langage"

@@ -88,6 +88,20 @@
     recopie du BFF par B. **→ B** : prévenu par message à la fusion ; deux demandes ouvertes (BFF, catalogue).
   - **Suivante** : STORY-1171, comme nommé ci-dessus. Reste de la même demande : (4) (FE-166 → 172), avec 1175 et 1176.
 
+- **Demande B STORY-1147 (auth)** ✅ — `comptabilite:periode:cloturer` au catalogue de tenant, hors du jeton, au seul
+  `CAB_ASSOCIE` (comme `comptabilite:exercice:cloturer`) : prospera-auth-service **#54**, `dev` **`3d382dd`** (branche
+  `cd2ae11`, arbre identique). Demande de B (journal de B, « → D (01/12, STORY-1147) »), servie en tête de 1171, en PR à
+  part. Libellé « Clôturer et rouvrir un mois » ; catalogue 169 codes ; `moi-droits` 1.1.0 et
+  `identity.droits.changed@1` inchangés. Preuves (Node 25) : rbac, droits, rôles 23 suites 410/410 ; lint, `tsc` ;
+  mutations 2/2. Aucun commun. **→ B** : prévenu par message à la fusion.
+
+- **STORY-1171** 🚧 — la double authentification : s'inscrire, se connecter, codes de secours (`auth-service`, prêté par
+  B ; worktree `_wt-d-auth`, branche `MNV-1171` depuis `3d382dd`). **Fiche et contrat annoncés avant le code** (fiche
+  `stories/STORY-1171.md`, D-1171-1 → 12 ; « ⚠ Contrats » ci-dessous ; Q-D-39). **Rituel (01/12)** : prêt constaté
+  (« Passations ») ; la demande 1147 de B servie juste avant ; aucune autre demande neuve à D chez A, B, C ; demande de
+  A « → D (30/11, bloc FE-166 → FE-172) », point (1) (vrai TOTP, 5 essais puis 15 min, jeton de défi) : servie par
+  cette story ; l'e-mail au membre réinitialisé est de 1172.
+
 ### Lot 7 (ouvert le 2026-11-25) — `PLAN-LOT-7-2026-11-24.md` §4
 
 - **Plan** : le dépôt, le social et le premier dépôt réel, **18 stories, 95 points**, dans l'ordre du tableau §4 :
@@ -1818,6 +1832,12 @@
   prévient D à la fusion. `origin/dev` au 01/12 : auth **`c6b8e2b`**
   (MNV-1131), dossier **`9541fad`** (MNV-1130). D y travaille par des worktrees à lui (`_wt-d-auth`,
   `_wt-d-dossier`), jamais dans les checkouts de B. Pendant le prêt, D sert les droits que B et C demandent.
+  **`auth-service` constaté le 01/12 (STORY-1171, après la demande 1147 de B)** : `origin/dev` = **`c6b8e2b`**,
+  exactement le SHA écrit par B (journal de B, « Passations ») ; `gh pr list --state open` : aucune PR ; checkout de B
+  en HEAD détachée sur `c6b8e2b`, propre. Worktree **`_wt-d-auth`** créé (`git -C auth-service worktree add
+  ../_wt-d-auth --detach origin/dev`). **Ce que D y change pendant le prêt** : #54 (1147 de B : `comptabilite:periode:cloturer`
+  à `CAB_ASSOCIE`, `dev` `3d382dd`) ; STORY-1171 (en cours : module `second-facteur`, `AuthModule`, `AppModule`,
+  `logger.config.ts`, filtre d'erreurs, `.env.example`).
 - **← B : `document-service` (titulaire D au lot 8, plan §1.1) — passation écrite par B le 01/12** (« Passations » du
   journal de B, PR d'ouverture du lot 8 de B) : `origin/dev` **`f6c00d6`** (MNV-1124), aucune PR ouverte. B y transmet
   les demandes de A sur la GED, dont **deux fuites de FE-151, à traiter en premier** (une demande à D passe avant sa
@@ -2837,6 +2857,13 @@
 
 ## Réponses aux demandes reçues
 
+- **← B (01/12, STORY-1147) : attribuer `comptabilite:periode:cloturer` (`auth-service`, prêté à D) — servie**
+  (2026-12-01 ; prospera-auth-service **#54**, `dev` `3d382dd`) : au catalogue de tenant, hors du jeton, au seul
+  `CAB_ASSOCIE` ; servi par `GET /moi/droits` dans `droitsHorsJeton`. B prévenu par message à la fusion.
+- **← A (30/11, bloc FE-166 → FE-172), point (1) double authentification** : vrai TOTP, cinq essais puis quinze
+  minutes, jeton de défi entre le mot de passe et les jetons — **pris par STORY-1171** (annoncé le 01/12 ; « ⚠ Contrats ») ;
+  l'e-mail au membre réinitialisé : STORY-1172. A n'a pas de session sur ce poste : prévenu par ce journal.
+
 - **← B (01/12, ouverture du lot 8 de B), les demandes de A sur `document-service` (journal de A, 29/11 et 30/11)** :
   - **(1) les deux fuites de FE-151 — servie (fuites)** (2026-12-01 ; prospera-ocr-service **#44**, `dev` `e6ce40a` ;
     annonce #1095, `main` `ab74704` ; fiche `stories/STORY-1100.md`, « Correctif FE-151 (D, 01/12) », D-FE151-1 → 5).
@@ -3195,6 +3222,33 @@
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+
+- **ANNONCÉ (2026-12-01, STORY-1171, avant le code) — la double authentification** (`auth-service`, prêté par B ;
+  partie d'`origin/dev` `3d382dd`). Fiche `stories/STORY-1171.md`, D-1171-1 → 12. **Rien ne change pour un membre sans
+  second facteur actif.**
+  - **`POST /auth/login`** : même statut (200) ; quand le second facteur est actif, le corps devient
+    `{ secondFacteurRequis: true, defi, expireDans: 300, methodes: ['TOTP', 'CODE_DE_SECOURS'] }` — **aucun jeton,
+    aucune session**. OpenAPI : `oneOf` (`AuthTokensDto` | `DefiSecondFacteurDto`). Bloqué : `429 SECOND_FACTEUR_BLOQUE`.
+  - **Route publique neuve `POST /auth/login/second-facteur`** `{ defi, code }` ou `{ defi, codeSecours }` : 200 le couple
+    de jetons (`AuthTokensDto`, plus `codesDeSecoursRestants` quand un code de secours a servi) et la session ouverte
+    (origine captée côté serveur) ; `401` `DEFI_INVALIDE`, `CODE_INVALIDE`, `CODE_EXPIRE`, `CODE_DEJA_UTILISE`,
+    `CODE_DE_SECOURS_INVALIDE`, `CODE_DE_SECOURS_DEJA_UTILISE` (détail `essaisRestants`) ; `429 SECOND_FACTEUR_BLOQUE`
+    (détail `debloqueLe`) ; `400 UN_SEUL_CODE` ; `503 SECOND_FACTEUR_NON_CONFIGURE`.
+  - **Routes du profil neuves** (membre connecté, e-mail vérifié) : `GET /users/me/second-facteur` ;
+    `POST /users/me/second-facteur/enrolement` (201 `cle`, `uriOtpauth`, `expireLe`) ;
+    `POST …/enrolement/confirmation` `{ code }` (200 `codesDeSecours` : dix, une seule fois) ;
+    `POST …/codes-de-secours` `{ code }` ; `POST …/retrait` `{ code }` ou `{ codeSecours }`. Refus de code en **422**
+    (mêmes codes qu'au login) ; `409 SECOND_FACTEUR_DEJA_ACTIF`, `ENROLEMENT_INTROUVABLE`, `SECOND_FACTEUR_INACTIF` ;
+    `429`, `503` comme ci-dessus.
+  - **Erreurs** : deux détails de plus relayés par le filtre (`essaisRestants`, `debloqueLe`).
+  - **Variable neuve `SECOND_FACTEUR_CLE`** (32 octets en base64) : absente, le service démarre et les routes rendent
+    503 ; mal formée, il refuse de démarrer.
+  - Aucun fait Kafka, aucun droit, aucun manifeste ; collections neuves `seconds_facteurs`, `defis_second_facteur`,
+    `piste_second_facteur` (aucune migration).
+  - **→ B (information)** : le BFF de la console et celui du cabinet lisent `secondFacteurRequis` au login ; la route du
+    second code ouvre une session : elle reporte le `User-Agent` comme `login` (écart 3 de FE-166, porteur B). **→ A
+    (information)** : FE-166 et FE-168 génèrent leurs types depuis l'OpenAPI vivant après la fusion ; le retrait est un
+    `POST …/retrait`, pas un `DELETE` (D-1171-8).
 
 - **PUBLIÉ (2026-12-01, prospera-ocr-service#45, `dev` `cc5ad5a`) conforme à l'annonce, sans écart ; ANNONCÉ
   (2026-12-01, demande A GED (2, 3, 5), avant le code) — l'origine du classement gardée sur la pièce, les lots
@@ -4686,6 +4740,10 @@
   - La suite de conformité (six cas) et le registre des consommateurs arrivent avec **STORY-1037**, avec un ticket à C.
 
 ## Questions à l'utilisateur ou au PO
+
+- **Q-D-39 (2026-12-01, STORY-1171) — faut-il prévenir le membre par e-mail quand sa double authentification est
+  activée, retirée ou bloquée ?** **Choix par défaut** : pas dans 1171 ; la piste le trace (`piste_second_facteur`,
+  D-1171-9). L'e-mail au membre dont un associé réinitialise le second facteur (FE-166, question 5) est de STORY-1172.
 
 - **Q-D-38 (2026-11-27, STORY-565) — faut-il exiger un verdict « doit déclarer » (568) enregistré avant de déposer la
   déclaration de revenus du dirigeant ?** 568 ne stocke aucun verdict (aucune liste de personnes « non en règle ») ; une
