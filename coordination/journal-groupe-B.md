@@ -1215,6 +1215,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, ordre « g » du lot 8 (suite de STORY-1097 ; demande de D, STORY-1175) — annoncé AVANT la fusion**
+  (comptabilité #28 ; fiche `stories/STORY-1097.md`, « Suite du lot 8 », D-1097-15 → 19). **Route neuve**
+  `POST /api/v1/dossiers/{d}/exercices/{e}/factures/lots/pieces-du-dossier` (droit `comptabilite:ecriture:saisir`, JSON
+  `{ sens, avoir?, devise?, pieceIds[1..50] }`) ⇒ 201 la vue du lot : des pièces **déjà au dossier** chez
+  `document-service` (lues par `?pieceId=`, jeton du membre) entrent dans un lot sans être redéposées ; un inconnu ⇒ 422
+  `PIECE_JUSTIFICATIVE_INCONNUE` (`details.pieceIds`). La vue de la pièce gagne `provenance` (`LOT` | `DOSSIER`, ajout).
+  Aucun manifeste, aucun fait, aucune migration ; le BFF ne relaie pas ces routes. **A** : vos types se régénèrent de
+  l'OpenAPI (un champ et une route de plus, rien d'enlevé).
+
 - **2026-12-01, STORY-1144 (lot 8, n° 5) — LIVRÉ** (paiement #128, `dev` `8d63568` ; comptabilité #27, `dev` `0a541df` ;
   catalogue #104, `dev` `3a4d054`) : conforme à l'annonce, deux écarts : la route des mois mouvementés rend `compte`
   (et non `numero`), la forme du port de C ; `paiement.encaissement.annule` garde son nom au manifeste. `copies.json` du
