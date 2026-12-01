@@ -320,6 +320,23 @@
       `periodes` 15/15, `cloture` 29/30 : la course D-970-10 rougit sous la charge du poste, comme sur `origin/dev` (la clôture passe, des lettrages reçoivent 503 `DOSSIER_SERVICE_INDISPONIBLE` à la borne de 800 ms de la suite : voir les pièges) ; le cas isolé est vert sur 1154 ; mutation 30/30 ; `ecritures` stabilisé 5/5 (#32).
     - **Verrou Docker** : 15:17 → 18:33 (poste en veille de 15:20 à 18:28, passe reprise au réveil), 18:33 → 18:44, 18:55 → 19:06 (après D), 19:12 → 19:23, 19:24 → 19:28, 19:29 → 19:44 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1154-1 → 13. FE-162 : écarts 1, 4, 6, 7, 8
       répondus. « → D » et « → A » ci-dessous. Rituel : aucune demande neuve à B.
+  - **9 — STORY-1155 (01/12) — faite** : le mobile money a son journal et ses comptes, par portefeuille.
+    - **comptabilité #34** (`dev` **`bc1214b`**, `headRefOid` `986963a`, arbres identiques) ; **#33** (socle `cloture`
+      stabilisé, `dev` `8242f19`) ; **catalogue #112** (`dev` `9d880ae`, `comptabilite` 0.13.0 ; `financement` 0.9.0
+      de C non recopié) ; source du manifeste stories #1197. Annonce et fiche avant le code : #1187.
+    - Portefeuille déclaré (Mixx by Yas, Moov Money, autre nommé ; numéro marchand ; titulaire `ENTREPRISE`) : compte du
+      dossier `5520<rang>`, journal du dossier `MM<rang>` (type `MONNAIE_ELECTRONIQUE`), actes du dossier et piste
+      (numéro masqué) ; fermeture à solde nul, compte et journal désactivés ; le plan propre refuse
+      `ELEMENT_D_UN_PORTEFEUILLE`. SN version 2 (journal `MM`) ; encaissement par mobile money au seul portefeuille
+      ouvert (plusieurs : `PORTEFEUILLE_A_CHOISIR`) ; table : 552, 6317, 7072, 585.
+    - **Preuves** : Node 24 97/97 suites, 1 499 tests (3 ignorés) ; `compose up` sain ; socle `grp-b` : `portefeuilles`
+      14/14, `journaux` 14/14, `flux-paiement` 8/8 ; `plan-du-client` rouge avant 1155 (voir les pièges) ; mutation 30/30 ;
+      `cloture` (#33) 30/30 deux fois, le 503 n'est plus revenu (les autres rouges sous un poste saturé) ; lint, `tsc` 0.
+    - **Verrou Docker** : 20:02 → 20:10, 20:14 → 20:21 (Kafka jamais sain), 20:48 → 21:06, 21:09 → 21:35, 21:37 → 22:03 ;
+      rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1155-1 → 12. « → D » de 1154 servie par D (marquée).
+      « → A » ci-dessous. Relevés réels de Mixx et Moov : toujours le geste de l'utilisateur (1156 coupée, D-L8-12).
+      Rituel : aucune demande neuve à B (A, FE-040 : « → B/C adapter `e2e/gate/pile.ts` » vise le dépôt de A, à placer
+      par la session de groupe).
 
 ### Lots 1 à 7
 
@@ -541,8 +558,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
-- **→ D (01/12, STORY-1154) : `document-service` — ouvrir la route de service du rangement (STORY-1213) à la
-  comptabilité** : ajouter `prospera-comptabilite-service` à `APPELANTS_DE_SERVICE` (`rangement/jetons-de-service.ts`) et
+- **→ A (01/12, STORY-1155) : FE-162 (portefeuilles, AC-3) — servie par la comptabilité, pas encore débloquée** (comptabilité #34, `dev` `bc1214b`) :
+  `GET /api/v1/dossiers/{d}/portefeuilles` (`dossier:consulter`), `POST …/exercices/{e}/portefeuilles` `{ operateur,
+  operateurDeclare?, numeroMarchand, titulaire: ENTREPRISE, nomDuTitulaire }` (`ecriture:saisir`), `POST
+  …/exercices/{e}/portefeuilles/{id}/fermeture` `{ motif }` (`periode:cloturer`) ; vue `{ rang, compte, journal,
+  statut, imputation { frais, commissions, virementsInternes } … }` ; le journal du portefeuille se saisit par les
+  routes d'écriture (`MM01`…), le journal général `MM` est au plan SN version 2. Pas encore relayé par le BFF (à placer par la session de groupe). Les
+  relevés et suspens d'un portefeuille : 1156.
+
+- ✅ **→ D (01/12, STORY-1154) : `document-service` — ouvrir la route de service du rangement (STORY-1213) à la
+  comptabilité** — **servie par D le 01/12** (prospera-ocr-service #50, `dev` `c8501c4` ; journal de D #1189) : côté
+  `document-service`, `JETONS_DE_SERVICE=prospera-comptabilite-service:<jeton ≥ 32 car.>` ; côté comptabilité, le même jeton
+  dans `DOCUMENT_SERVICE_JETON_DE_SERVICE` (lu par `docker-compose.yml`, documenté dans `.env.example` par #34). Demande : ajouter `prospera-comptabilite-service` à `APPELANTS_DE_SERVICE` (`rangement/jetons-de-service.ts`) et
   son jeton à `JETONS_DE_SERVICE` des piles. La comptabilité range le procès-verbal d'un arrêté de caisse
   (`POST …/service/organisations/{o}/dossiers/{d}/fichiers?cible=ARRETE_DE_CAISSE&cibleId=<arrêté>&origine=GENERE`,
   PDF, `Idempotency-Key` = l'arrêté) avec `DOCUMENT_SERVICE_JETON_DE_SERVICE`. Non bloquante : sans elle, le procès-verbal
@@ -1338,6 +1365,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, STORY-1155 (lot 8, n° 9) — LIVRÉ** (comptabilité #34, `dev` `bc1214b` ; catalogue #112) : conforme à
+  l'annonce ; la section `monnaieElectronique` est dans la table SN seule, lue pour toute la famille SYSCOHADA
+  (D-1155-11) ; manifeste 0.13.0 recopié au catalogue. **A** : types à régénérer (FE-162).
 - **2026-12-01, STORY-1155 (lot 8, n° 9) — le mobile money a son journal et ses comptes, par portefeuille, annoncé
   AVANT le code** (fiche `stories/STORY-1155.md`, D-1155-1 → 12). **comptabilité**, routes neuves : `GET
   /api/v1/dossiers/{d}/portefeuilles` (`dossier:consulter`) ; `POST …/dossiers/{d}/exercices/{e}/portefeuilles`
@@ -1685,6 +1715,16 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **`plan-du-client.socle-spec` est rouge depuis 1142** (vu par STORY-1155, aussi sur `origin/dev` `f1df6dd`) : la suite
+  de 1095 attend le plan publié d'avant le texte officiel — `521200` n'a plus la racine `52` mais `521`, et `911100`
+  (refusé `COMPTE_SANS_RACINE`) est désormais accepté, ce qui décale les tests suivants (9 rouges sur 16). À remettre au
+  plan officiel (suite de 1142) : non fait, hors du périmètre de 1155.
+- **Poste saturé = socle Docker faux rouge** (STORY-1155, 21:40 → 22:03) : CPU à 100 % (jest de `_wt-d-notif` à 7
+  workers, `tsc` de `_wt-c-bilan`) ; `beforeAll` au-delà de 180 s, suites tuées à 420 s, même sur une pile neuve.
+  Règle : `jest --maxWorkers=2` et mutations une à une hors Docker pendant qu'une pile tourne ; lire la charge
+  (`Win32_Processor.LoadPercentage`) avant de conclure.
+- **Kafka de la pile `grp-b` jamais sain** (STORY-1155, 20:03 et 20:14) : `dependency kafka failed to start`, deux fois
+  de suite sur un poste sans autre pile ; sain à 20:52 sans rien changer. Le script dit désormais les journaux de Kafka.
 - **Un `Buffer` relu par `lean()` est un `Binary` de MongoDB** (STORY-1154) : `Buffer.from(binaire)` rend **zéro octet**,
   sans erreur. Le procès-verbal figé se servait vide ; seul le socle (vraie base) l'a vu, les unitaires construisaient des
   `Buffer`. Lire `binaire.buffer` et revérifier l'empreinte avant de servir (`octetsDuProcesVerbal`).
@@ -1697,7 +1737,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 - **`cloture.socle-spec`, course D-970-10 (une clôture au milieu de dix lettrages), même cause** (STORY-1154) : sous la
   charge du poste, des lettrages reçoivent 503 `DOSSIER_SERVICE_INDISPONIBLE` (borne de dossier-service de 800 ms dans
   le processus de jest) ; sur `origin/dev` comme sur 1154 (copie qui imprime les corps : clôture 201, lettrages 503).
-  Remède à porter dans la suite, comme #32 : la borne de production (3 s). Non fait : hors du périmètre de 1154.
+  Remède porté par **#33** (STORY-1155, `dev` `8242f19`) : bornes de production (3 s) ; le 503 n'est plus revenu.
 - **`ecritures.socle-spec`, « 20 saisies concurrentes », rougit au poste chargé** (STORY-1153) : un ou plusieurs 503
   `DOCUMENTS_INDISPONIBLES` (doublure de document-service bornée à 800 ms, dans le processus de jest). Rouge aussi sur
   une image neuve de `origin/dev` sans la story : une course de temps, pas une régression. Pour le prouver, rejouer la
