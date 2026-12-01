@@ -209,6 +209,17 @@ reserved_ranges:
       journal de C) : consommateur neuf (groupe notification-echeances-fiscales), deux modèles système
       echeance-fiscale-a-preparer et echeance-fiscale-depassee (in-app et email), destinataires le responsable ou les
       associés (TENANT_ADMIN). Sert la demande « → D (26/11, STORY-318) ». Détachée de la plage 1165 → 1170 (entrée propre).
+  - range: "STORY-1166"
+    status: "in-progress"
+    owner: "Groupe C, lot 8 n° 2 — les alertes de l'archiviste arrivent au cabinet : cloche et e-mail sur les cinq faits ged.* de STORY-1123 (prospera-notification-service, prêté par D ; EPIC-267, 3 points)"
+    source_doc: "prospera-stories/stories/STORY-1166.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1166-1 → 13) ; contrat annoncé (« ⚠ Contrats » du
+      journal de C) : consommateur neuf (groupe notification-alertes-archives, cinq topics ged.*), onze modèles système
+      archives-* (in-app et email), destinataires ceux du fait encore membres actifs, sinon les associés (TENANT_ADMIN).
+      Sert les demandes « → D (26/11, STORY-1123) » de B, « → D (29/11, FE-143) » et « → D (30/11, AP-50 → AP-53) » de A
+      (quota : les associés du cabinet ; Money Vibes non prévenu, nommé). Détachée de la plage 1165 → 1170 (entrée propre).
   - range: "STORY-1171 → STORY-1189"
     status: "RÉSERVÉ"
     owner: "Groupe D, lot 8 — 1171, 1172 double authentification ; 1173 import d'écritures ; 1174 → 1180 espace de la PME cliente (comptes clients, téléversement, demandes de pièces, relances, commentaires, API mobile, recette) ; 1181 → 1184 temps, facture au temps, rentabilité, prospects ; 1185 → 1189 facturation de la PME (offre, devis, récurrentes, relances, ventes vers la comptabilité du dossier)"
