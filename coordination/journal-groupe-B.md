@@ -183,6 +183,12 @@
       session sous l'agent de la seconde étape ; sans clé, 503 (**15/15**).
     - **Verrou Docker** 04:15 → 04:18, rendu ; C et D prévenus. D prévenu à la fusion. Rituel : demande neuve « → B
       (01/12, STORY-1168) » de C, placée en « d ».
+  - **f — onzième suite de STORY-979 (01/12) — faite** : la demande de C du 01/12 (STORY-1104), sans identifiant neuf.
+    - **catalogue #99** (`dev` **`16c9995`**, `headRefOid` `6e29b2a`, arbres identiques) : `financement` 0.3.0 recopié
+      depuis `prospera-stories@b533aa2` (sha256 sur LF `b8246f2f…b2fbb` vérifié par `git show origin/main:…` avant la
+      copie) : quatre lectures de plus (projet, documents, aperçu, fichier), aucun droit, aucun fait. Garde : seul
+      `financement` divergeait ; `manifestes:copier` n'a changé que lui (et `origine`). Preuves : jest `manifeste` 79
+      verts, lint et prettier 0. Sans Docker, verrou non pris. Dépôt de C : `bilan-service` #198 (`dev` `7835d04`).
   - **3 — STORY-1148 (01/12) — faite** : les contrôles avant de clore un mois.
     - **comptabilité #25** (`dev` **`8f37b1d`**, avec `6296d07` et `90a0d2a` ; `headRefOid` `85b0d25`, arbres
       identiques) ; **catalogue #98** (`dev` **`cd84af9`**, `headRefOid` `262d3a4`, arbres identiques) : `comptabilite`
@@ -1084,6 +1090,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ C (01/12, STORY-1104) : manifeste `financement` 0.3.0 au catalogue** — servi par l'ordre « f » du lot 8 de B :
+  catalogue **#99** (`dev` `16c9995`), sha256 sur LF `b8246f2f…b2fbb` vérifié ; quatre lectures de plus, aucun droit,
+  aucun fait. Rien à faire chez vous.
 - **→ D (01/12, STORY-1171) : la double authentification aux BFF et à la recette** — servie par l'ordre « e » du lot 8
   de B (suite de STORY-917) : (2) `prospera-recette` **#39** (`dev` `3dd6b39`) : `SECOND_FACTEUR_CLE` à `auth-service`
   et `auth-essai`, tirée par le paquet (`npm run pile` / `recette`) dans `.recette/` ; un compose lancé à la main la
