@@ -189,6 +189,36 @@ collaborateur, comme l'oubli : la mémoire du cabinet est apprise dans tous ses 
 écriture) en dirait trop hors de son portefeuille (même règle que les cahiers, D-1099-5). Les suggestions servies dans
 un dossier ne changent pas.
 
+### Suite du lot 8 (2026-12-01) — une pièce déjà au dossier entre dans un lot (groupe B, ordre « g » ; demande de D, STORY-1175)
+
+**La demande** (journal de D, « → B (2026-12-01, STORY-1175) ») : la pièce que la PME téléverse (`origine: CLIENT`,
+`pieceId` = SHA-256 du contenu, `correlationId` = `espace-client-<dossierId>`) est une pièce comptable du dossier chez
+`document-service`, mais la proposition automatique ne lisait que les fichiers déposés dans le lot.
+
+**Contrat, annoncé avant la fusion** — `POST /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/factures/lots/pieces-du-dossier`
+(droit `comptabilite:ecriture:saisir`, JSON) `{ sens: ACHAT | VENTE (exigé), avoir?: false, devise?: XOF | XAF,
+pieceIds: [1 à 50 empreintes SHA-256, sans doublon] }` ⇒ **201** la vue du lot (même forme que le dépôt). Chaque
+`pieceId` est lu chez `document-service` (`GET /dossiers/{d}/pieces?pieceId=a&pieceId=b`, jeton du membre) ; un seul
+inconnu refuse le tout : **422 `PIECE_JUSTIFICATIVE_INCONNUE`** (`details.pieceIds` séparés par des virgules,
+`details.nombre`), aucun lot. Mêmes préalables que le dépôt (système normal, exercice ouvert au journal, 400 corps
+invalide, 403, 404, 409, 503 `DOCUMENTS_INDISPONIBLES`). **Aucune écriture**, aucun dépôt. Le lot se lit, s'aperçoit et
+s'inscrit ensuite par les routes existantes ; la vue de chaque pièce porte un champ neuf **`provenance`** : `LOT`
+(déposée dans le lot) | `DOSSIER` (reprise). Aucun manifeste, aucun fait, aucune migration (`lots_de_factures` :
+`depot` admet `AU_DOSSIER`). Le BFF ne relaie pas les lots de factures : rien à y recopier.
+
+- **D-1097-15** : un lot **fait** de pièces du dossier (une route à part), pas un ajout à un lot existant : le lot porte
+  un seul sens, un seul « avoir », une seule devise, déclarés à sa création. L'ajout à un lot existant est nommé pour
+  plus tard s'il est demandé.
+- **D-1097-16** : un `pieceId` absent du dossier refuse **tout** le lot (rien de partiel), par le code de la saisie
+  (`PIECE_JUSTIFICATIVE_INCONNUE`, 962) : aucun code neuf.
+- **D-1097-17** : la pièce n'est **jamais redéposée** : le lot la retient `AU_DOSSIER` et la relit par son `pieceId` ;
+  un second appel à `document-service` n'a lieu que si le lot porte de telles pièces (un lot déposé se lit toujours en un
+  appel). `nomOrigine` et `taille` viennent de `document-service` (à défaut : le `pieceId`, 0).
+- **D-1097-18** : **201** (et non 202 comme le dépôt) : rien n'est déposé ; la lecture de l'OCR peut être encore en cours
+  (`EN_LECTURE`), comme pour une pièce déposée.
+- **D-1097-19** : une même pièce dans deux lots (déposée ici, reprise là) n'est pas refusée : à la seconde, le doublon
+  probable (même tiers, même numéro) **avertit**, comme pour une facture redéposée ; jamais écartée.
+
 ---
 
 ## Pourquoi
