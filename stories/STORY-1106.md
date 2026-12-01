@@ -179,6 +179,19 @@ gage (le matériel financé) n'est **jamais ajoutée d'office**.
   la copie du manifeste et `ORIGINE.json`. Aucune migration, aucune dépendance, aucun module Nest neuf ; le module
   `financement` lit la raison sociale dans le read-model `dossiers_dossier` (modèle déjà enregistré en lecture par 1105).
 
+- **D-1106-23 — L'adaptateur réel des mois mouvementés des comptes 52** (ajouté le 01/12 à la demande de la session de
+  groupe de C, après la livraison de STORY-1144 par B : comptabilité #27, `dev` `0a541df`). Le port
+  `MouvementsBancairesDuDossier` de 1105 (D-1105-11) n'est plus branché sur « aucune source » mais sur
+  `MouvementsBancairesDeLaComptabilite` : `GET {comptabilite}/dossiers/{dossierId}/comptes-de-banque/mois-mouvementes
+  ?depuis=AAAA-MM&jusqua=AAAA-MM` (droit `comptabilite:dossier:consulter`), **jeton du membre relayé tel quel**, dossier
+  posé par la garde de portée, fenêtre de 1105 (douze mois). **Jamais bloquant** : adresse vide, pas de jeton ni de
+  dossier, délai dépassé, panne, statut autre que 200 (401, 403, 404, 422, 503…) ou réponse hors contrat ⇒ `null`, la
+  relation reste `NOUVEAU_CLIENT`, `PAR_DEFAUT`. Adresse : `COMPTABILITE_SERVICE_URL`, sinon
+  `http://comptabilite-service:3420/api/v1` (port par défaut de la comptabilité, D-958-1) ; `-` coupe la source ; délai
+  `COMPTABILITE_SERVICE_DELAI_MS` (3 000 ms). Sans cache. **AC-2 de STORY-1105** (« déduit sur la vraie comptabilité »)
+  est ainsi couvert, au contrat de B. Commun touché de plus : `src/config/configuration.ts` (une clé
+  `comptabiliteService`, ajout seul).
+
 ## Hors périmètre
 
 - Les décotes réellement pratiquées par chaque banque (AP-50 les recevra, relues par une banque avant la première vente).

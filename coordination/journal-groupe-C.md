@@ -508,7 +508,10 @@ seulement.
   34 et nichés 29 ; `test/bilan-dossier-portee-collaborateur.e2e-spec.ts` 29, hors consolidation 17 :
   `FinancementGarantiesController`) ; **`src/vendor/manifestes/financement.manifest.ts`** et **`ORIGINE.json`** (copie à
   l'octet de 0.5.0). Le module `financement` lit la raison sociale dans le read-model `dossiers_dossier` (déjà enregistré
-  en lecture par 1105), sans toucher à `read-models/`. B prévenu.
+  en lecture par 1105), sans toucher à `read-models/`. B prévenu. **Complément (01/12, avant la fusion, D-1106-23)** :
+  **`src/config/configuration.ts`** (clé `comptabiliteService`, ajout seul : `COMPTABILITE_SERVICE_URL`, défaut
+  `http://comptabilite-service:3420/api/v1`, `COMPTABILITE_SERVICE_DELAI_MS`) — l'adaptateur HTTP réel des mois
+  mouvementés des comptes 52 (STORY-1144 de B) remplace « aucune source » derrière le port de 1105. B prévenu.
 
 - **FUSIONNÉ (2026-12-01, prospera-bilan-service#199, `dev` `5969124`)**, conforme à l'annonce. Migration éprouvée
   sur un vrai Mongo (deux démarrages, même résultat). B prévenu avec le SHA ;
