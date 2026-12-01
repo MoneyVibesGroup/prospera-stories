@@ -1564,6 +1564,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-01, STORY-1212, avant le code)** — `prospera-notification-service` (titulaire D, D-L8-1) :
+  `src/modules/read-models/` (`org_profils` gagne un champ facultatif `nom`, projeté du `name` d'`identity.org.*` ;
+  aucune migration), l'inventaire des modèles système (49 → 50 : `archives-quota-depasse-plateforme`) et les gardes qui
+  le ferment (porteur de secret, porte interne), une garde neuve du passage entre organisations (D-1212-4). Aucun fait,
+  aucune route, aucune dépendance, aucun Dockerfile ; manifeste `notification` inchangé (D-1212-7). Fiche
+  `stories/STORY-1212.md`.
+
 - **FUSIONNÉ (2026-12-01 : ocr #49 `844450c`, notification #98 `6ed0c01`, auth #58 `776b295`), conforme à l'annonce ; ANNONCÉ (2026-12-01, STORY-1177, avant le code)** — `document-service` (titulaire D, D-L8-1) : `app.module.ts`
   (aucun module neuf attendu : le planificateur et la règle vivent dans `DemandesDePiecesModule`, qui importe l'outbox
   et la file), `contrat/schemas/` (deux schémas neufs) et `contrat/ORIGINE-DES-SCHEMAS.json`, configuration
