@@ -172,7 +172,10 @@ authentification aux BFF et à la recette »). Triées par la session de groupe 
   (`prospera-recette` `7999caf`, BFF `6ef27c6`). Demande neuve à B : seulement « → B (01/12, STORY-1168) » de C
   (`zone-franche-togo@1.1` au catalogue), notée en ordre « d » par la session de groupe.
 - [x] Code relu avant d'écrire (D-917-9) ; fiche et annonce avant la fusion du code (cette PR de docs).
-- [ ] Code, preuves, PR de code fusionnée ; PR de docs finale.
+- [x] Code, preuves sous Node 25 ; annonce avant la fusion : stories **#1122** (`main` `148e946`).
+- [x] PR de code fusionnée en rebase : `prospera-recette` **#39** (`dev` **`3dd6b39`**, `headRefOid` `ff739e7`, arbres
+  identiques). Appel réel sur pile `grp-b` neuve, verrou rendu.
+- [x] PR de docs finale (fiche, tracker, journal de B) ; D prévenu à la fusion.
 
 ### Décisions retenues par défaut (contestables)
 
@@ -203,3 +206,28 @@ authentification aux BFF et à la recette »). Triées par la session de groupe 
 - **D-917-12 — Une clé par espace.** `auth-service` (réel) et `auth-essai` reçoivent chacun la leur
   (`RECETTE_SECOND_FACTEUR_CLE`, `…_ESSAI`) : une graine enrôlée dans un espace ne se déchiffre pas dans l'autre, comme
   le jeton du moteur a sa valeur d'essai.
+
+### Ce qui a été livré (suite du lot 8)
+
+- **`prospera-recette`** (#39, `dev` `3dd6b39`) :
+  - `docker-compose.recette.yml` : `SECOND_FACTEUR_CLE: ${RECETTE_SECOND_FACTEUR_CLE:-}` sur `auth-service`,
+    `${RECETTE_SECOND_FACTEUR_CLE_ESSAI:-}` sur `auth-essai` ;
+  - `paquets/recette-croisee/src/second-facteur.ts` (neuf) : `clesDuSecondFacteur` (l'environnement prime ; sinon le
+    fichier de `.recette/`, tiré et écrit la première fois ; forme refusée avant le compose), `estUneCleDuSecondFacteur`
+    (la règle de `lireCleMaitresse` d'auth) ; `compose.ts` : `environnementDeLaPile` les ajoute à chaque `docker compose` ;
+  - gardes : `profil-de-recette.spec.ts` (deux déclarations, interpolées, aucune clé de 32 octets écrite, liste des
+    variables d'auth), `second-facteur.spec.ts` (neuf, 9 tests), `archives.spec.ts` (l'environnement de la pile).
+- **BFF `admin-panel`** : rien (D-917-9). **→ A** : D-917-10 (journal de B, « Demandes »).
+
+### Preuves (suite du lot 8)
+
+| Où | Quoi | Résultat |
+|---|---|---|
+| Paquet de recette, Node 25 | suite complète (`npx jest`) | **20/20 suites, 205/205** |
+| Paquet de recette | `npm run verifier` (`tsc --noEmit`, prettier) | vert |
+| Mutations | clé retirée d'`auth-essai` ; clé écrite dans le profil ; forme toujours bonne ; l'essai lit la variable du réel ; la pile sans les clés ; l'environnement ignoré | **6/6 tuées** sur assertion (1, 1, 3, 4, 1, 3 tests rouges) |
+| Compose racine + profil (`docker compose … config`) | les clés tirées par le paquet de la branche | `auth-service` et `auth-essai` reçoivent chacun la sienne (32 octets, distinctes) |
+| Pile `grp-b` neuve : `auth-service` de l'archive d'`origin/dev` `bcd9a68` (checkout de D non touché), clé du paquet ; un second IdP sans clé | inscription, login sans second facteur (jetons, rien de neuf), enrôlement 201, confirmation (10 codes), login ⇒ `{ secondFacteurRequis, defi, expireDans: 300, methodes: [TOTP, CODE_DE_SECOURS] }` **sans jeton**, code faux 401 `CODE_INVALIDE` (`essaisRestants: 4`), code de secours 200 (`codesDeSecoursRestants: 9`), TOTP 200, défi rejoué 401 `DEFI_INVALIDE` ; **la session porte l'agent utilisateur de la seconde étape** (le login du défi n'en ouvre aucune) ; sans clé : enrôlement 503 `SECOND_FACTEUR_NON_CONFIGURE` | **15/15** ; journal : 3 erreurs attendues (MinIO absent de la pile ×2, le 503 voulu) |
+
+Verrou Docker pris de 04:15 à 04:18, rendu ; aucun conteneur `grp-b` ; C et D prévenus. **Non prouvé ici** : les
+relais des fronts de A (D-917-10), à leur gate réel.

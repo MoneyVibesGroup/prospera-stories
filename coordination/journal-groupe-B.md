@@ -47,7 +47,9 @@
   5. **`prospera-paiement-service`** (FE-144 : créance au créancier « cabinet », lien vers le compte du cabinet, paiement
      partiel, PDF figés) : servie avec **1090 de C**, quand C la demande (plan §6).
   6. **BFF** : le `User-Agent` reporté sur les routes du second code et de l'activation (FE-166 → 172) : servi quand 1171
-     de D publie ces routes (demande lettrée à ce moment).
+     de D publie ces routes (demande lettrée à ce moment). **Servi le 01/12 (ordre « e », suite de STORY-917)** : la
+     pile de recette a la clé du second facteur ; le BFF de B n'ouvre aucune session, le report revient aux Route
+     Handlers Next de A (D-917-9, « → A (01/12, ordre « e ») »).
   7. **Catalogue** : `parrainage:gerer` (FE-173 → 178) quand 1209 de C le déclare ; « facturation » installable seule
      chez la PME : avec 1185 de D (recopie du manifeste). SMS (codes, relances) : `notification-service`, à D.
   8. **Console AP-50 → 53** : un **mécanisme de référentiel à contenu éditable** au catalogue (brouillon, date d'effet,
@@ -65,6 +67,8 @@
   | a | STORY-1130 (suite, D-L7B-16) | recopie permanente du paquet fiscal Togo 2026 dans `dossier-service` (balance `ab2ad72` et après : empreinte `72d2d6ed…` ou la dernière de `origin/dev`) |
   | b | STORY-1125 (suite B) et STORY-979 (8ᵉ suite) | deux demandes de D du 01/12 : le BFF relaie `bordereauxScelles`, `nom`, `pays` (AP-51) ; `notification` 1.1.0 recopié au catalogue |
   | c | STORY-979 (9ᵉ suite) | demande de C du 01/12 (voie b) : C7 accepte un préfixe de droit rattaché au module par `MODULES_DU_PREFIXE` ; `declarations` 1.1.0 recopié au catalogue |
+  | d | STORY-979 (suite) | demande de C du 01/12 (STORY-1168) : `zone-franche-togo@1.1` dans `referentiels-packages.snapshot.ts` du catalogue — **en attente de la fusion de 1168** |
+  | e | STORY-917 (suite) | demandes de A (FE-166, écart 3) et de D (STORY-1171) : la clé du second facteur dans la pile de recette ; le report du `User-Agent` (BFF) |
   | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
   | 2 | STORY-1147 | le mois se clôt et se verrouille |
   | 3 | STORY-1148 | les contrôles avant de clore un mois |
@@ -159,6 +163,17 @@
       assertion ; complète 1 857/1 858 (3 suites Kafka du poste) ; lint 0, build 0.
     - **Docker** : sans Docker (D-979-54), verrou non pris.
     - **C** a été prévenue à la fusion. Rituel : aucune demande neuve à B chez A, C, D.
+  - **e — suite de STORY-917 (01/12) — faite** : demandes de A (FE-166, écart 3) et de D (STORY-1171), D-L8B-3 point 6.
+    - **`prospera-recette` #39** (`dev` **`3dd6b39`**, `headRefOid` `ff739e7`, arbres identiques) : `SECOND_FACTEUR_CLE`
+      à `auth-service` et `auth-essai`, tirée par le paquet dans `.recette/`, une par espace, jamais dans le dépôt
+      (D-917-11, 12). Annonce avant la fusion : stories **#1122** (`main` `148e946`).
+    - **BFF : rien à relayer** (D-917-9) : `admin-panel` n'a aucune route qui ouvre une session ; console et cabinet se
+      connectent par les Route Handlers Next de A ⇒ « → A (01/12, ordre « e ») » (D-917-10).
+    - **Preuves** : 205/205 (20 suites), `verifier` vert, mutations 6/6 ; pile `grp-b` neuve avec auth de l'archive
+      d'`origin/dev` `bcd9a68` et la clé du paquet : login → défi sans jeton → second code (secours, puis TOTP) →
+      session sous l'agent de la seconde étape ; sans clé, 503 (**15/15**).
+    - **Verrou Docker** 04:15 → 04:18, rendu ; C et D prévenus. D prévenu à la fusion. Rituel : demande neuve « → B
+      (01/12, STORY-1168) » de C, placée en « d ».
 
 ### Lots 1 à 7
 
@@ -379,6 +394,17 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   membre qui reçoit le rôle par défaut (l'API d'administration rend le `tenantRole` stocké, pas le rôle effectif).
 
 ## Demandes aux autres groupes
+
+- **→ A (01/12, ordre « e ») : FE-166 et FE-168 — la double authentification passe par VOS Route Handlers Next, pas par
+  le BFF de B** (fiche STORY-917, D-917-9, D-917-10 ; `auth-service` #55, `dev` `bcd9a68` ; 1172 annoncée). Rien
+  n'attend B : `admin-panel` n'a aucune route `/auth/*`. Dans `prospera-frontend-expert-comptable` (`src/app/api/auth/`,
+  `src/lib/auth/bff.ts`) et `frontend-admin-panel` (`src/app/api/auth/login/route.ts`) : (1) au login, lire
+  `secondFacteurRequis` (et `enrolementRequis` de 1172) **avant** les jetons : aucun jeton, aucun cookie, le défi part
+  au navigateur — aujourd'hui les deux routes lisent `refreshToken` sans regarder, et un membre qui active son second
+  facteur ne peut plus entrer ; (2) relayer `POST /auth/login/second-facteur` (et, avec 1172, `POST /auth/login/enrolement`
+  et `…/enrolement/confirmation`) **avec le `User-Agent` du navigateur** (`idpHeaders`) : prouvé sur pile, la session
+  porte l'agent de la seconde étape ; (3) la console ne reporte pas le `User-Agent` au login (pas d'`idpHeaders`). Les
+  routes `/users/me/second-facteur/*` s'appellent avec le jeton du membre. La pile de recette a la clé (#39).
 
 - **→ A (01/12, ordre « b ») : AP-51 — les bordereaux scellés, le nom et le pays du cabinet, débloqués par la suite B de
   STORY-1125** (BFF #48, `dev` `6ef27c6` ; GED : prospera-ocr-service #45, `cc5ad5a`) : `GET /api/v1/admin/archivage` et
@@ -1008,6 +1034,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ D (01/12, STORY-1171) : la double authentification aux BFF et à la recette** — servie par l'ordre « e » du lot 8
+  de B (suite de STORY-917) : (2) `prospera-recette` **#39** (`dev` `3dd6b39`) : `SECOND_FACTEUR_CLE` à `auth-service`
+  et `auth-essai`, tirée par le paquet (`npm run pile` / `recette`) dans `.recette/` ; un compose lancé à la main la
+  laisse vide (503). Prouvé contre auth de votre `origin/dev` `bcd9a68` (archive, checkout non touché) : 15/15. (1) Le
+  BFF `admin-panel` n'a aucune route qui ouvre une session : les deux BFF qui lisent le login sont les Route Handlers
+  Next des fronts de A (« → A (01/12, ordre « e ») »). Rien à changer chez vous ; 1180, lancée par le paquet, a sa clé.
+
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « Réponses aux demandes reçues »).
 
@@ -1043,6 +1076,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
+
+- **2026-12-01, ordre « e » du lot 8 — LIVRÉ** (`prospera-recette` #39, `dev` `3dd6b39`) : conforme à l'annonce
+  ci-dessous, sans écart.
 
 - **2026-12-01, ordre « e » du lot 8 (suite de STORY-917) — annoncé AVANT la fusion** (demandes de A, FE-166 écart 3, et
   de D, STORY-1171 ; fiche `stories/STORY-917.md`, « Suite du lot 8 », D-917-9 → 12) :
