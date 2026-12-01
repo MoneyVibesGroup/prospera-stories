@@ -198,12 +198,20 @@
     factures, non bloquante), prévenu par message.
   - **Suivante : STORY-1176** (le cabinet demande des pièces au client ; `document-service`), puis **STORY-1213**.
 
-- **STORY-1176** ⏳ 📎 — le cabinet demande des pièces au client, et suit la demande (`document-service`, titulaire D ;
-  worktree `_wt-d-document`, branche `story/1176-demandes-de-pieces`, départ `6c25e1a`). **EN COURS** — fiche
-  `stories/STORY-1176.md` (D-1176-1 → 12, Q-D-43) et contrat annoncés avant le code (« ⚠ Contrats », « ⚠ Communs »).
+- **STORY-1176** ✅ 📎 — le cabinet demande des pièces au client, et suit la demande (`document-service`, titulaire D ;
+  worktree `_wt-d-document`, départ `6c25e1a`) : prospera-ocr-service **#47**, `dev` **`613cda0`** ; annonce avant le code
+  **#1152** (`main` `e940b6e` : fiche `stories/STORY-1176.md`, D-1176-1 → 12, Q-D-43 ; « ⚠ Contrats », « ⚠ Communs »).
   **Rituel (01/12)** : aucune demande neuve à D chez A, B, C dans ce dépôt (celle de C, STORY-1104, est STORY-1213,
   placée juste après) ; aucune PR ouverte. Sert le reste du point (4) de la demande de A (« Réponses ») : le lien
   pièce ↔ ligne de demande. Notifications d'une demande : aucune ici, nommées pour 1177 (D-1176-9).
+  - **Livré** : demandes (motif, échéance, lignes ; états calculés, `CLOSE` avec motif), vue par dossier (avec les
+    pièces du client à ranger) et par portefeuille ; le client voit les demandes de son dossier et y pose ses pièces (à
+    l'envoi ou après), les déplace ou les retire tant que le cabinet ne les a pas rangées. **Trouvé en route** : le
+    cabinet doit pouvoir confirmer une pièce posée sur une demande déjà satisfaite (D-1176-5 révisée).
+  - **Preuves** : Node 24 (étage `verification`, archive `900974d`) : unitaires 128/128 suites (1 598 tests), e2e 19/19 (265), `tsc` du build. Node 25 : unitaires demandes 62, e2e demandes, portée et espace-client 98/98 ; lint. **Mutations 31/31** rouges (une seconde passe de 27 sur une base verte : la première avait été faussée par une édition pendant le run, « Pièges »). Pile `grp-d` (auth `3e80e3b`, document `900974d`) : auth et document healthy (§1.5) ; preuve HTTP **38/38** sur MongoDB réel — vrais jetons (associée, collaborateur, associé d'un autre cabinet, dirigeant à double authentification, salariée, dirigeante d'un autre dossier), **lecture croisée** (hors portefeuille, dossier du cabinet, autre cabinet : 404 au corps identique, rien d'écrit ; client d'un autre dossier : 404), dépôt avec ligne vérifiée avant d'écrire, **deux pièces simultanées sur une ligne : 200 et 409**, **la même pièce sur deux demandes simultanées : jamais sur deux** (index unique réel), confirmation sur demande satisfaite, refus au client d'une pièce rangée, portefeuille par portée, clôture, 403 croisés ; **0 secret sur 36** dans les journaux des deux conteneurs, aucun motif journalisé. Verrou Docker : 11:18 → 11:33 (deux prises par le script, rendues par `trap`), B et C prévenus ; aucun conteneur `grp-d`. Arbre de `dev` identique à l'arbre éprouvé (`dev` n'avait pas bougé).
+  - **→ A** : prévenu ici — FE-167 et FE-168 lisent ces routes au travers du BFF (1179) ; aucune ligne n'est devinée
+    par le serveur (l'application envoie `ligneId`). **→ 1177** : faits ou lecture planifiée (D-1176-9).
+  - **Suivante : STORY-1213** (le rangement des documents du dossier de financement ; `document-service`, hors `ged`).
 
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
@@ -1485,10 +1493,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   - **(3) `dossierId` ou `fondsNumero` facultatif à `POST /lots` et `GET …/lots?fonds=` (FE-143, avant son code) —
     servie** (2026-12-01 ; #45, `0dcb053`, `cc5ad5a` ; `stories/STORY-1087.md`, « Suite D (01/12) ») : `fondsNumero`
     seul (D-FE143-1). A peut coder FE-143.
-  - **(4) empreinte SHA-256 du contenu, HEIC des iPhone, lien pièce ↔ ligne de demande (FE-166 → 172) — servie en
-    partie par STORY-1175** (2026-12-01 ; prospera-ocr-service #46, `dev` `6c25e1a`) : l'empreinte SHA-256 du contenu (sur
+  - **(4) empreinte SHA-256 du contenu, HEIC des iPhone, lien pièce ↔ ligne de demande (FE-166 → 172) — servie**
+    (le lien pièce ↔ ligne par STORY-1176, 2026-12-01 ; prospera-ocr-service #47, `dev` `613cda0` : `demandeId` et
+    `ligneId` au dépôt, `PUT|DELETE /espace-client/pieces/{id}/ligne`, `…/lignes/{l}/piece` du cabinet) ; avant,
+    par STORY-1175 (2026-12-01 ; prospera-ocr-service #46, `dev` `6c25e1a`) : l'empreinte SHA-256 du contenu (sur
     toute pièce comptable neuve, doublon jugé par dossier) et le HEIC (accepté, gardé tel quel, sans conversion ni lecture
-    automatique, D-1175-7). **Reste à 1176** : le lien pièce ↔ ligne de demande.
+    automatique, D-1175-7).
   - **(5) compteur « archives scellées » et nom du cabinet (AP-51) — servie côté `document-service`** (2026-12-01 ;
     #45, `14b2e19` ; `stories/STORY-1125.md`, « Suite D (01/12) ») ; la console ne les verra qu'après la recopie du BFF
     (→ B, ouverte).
@@ -1511,7 +1521,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-01, STORY-1176, avant le code)** — `document-service` (titulaire D, D-L8-1) :
+- **FUSIONNÉ (2026-12-01, prospera-ocr-service#47, `dev` `613cda0`), conforme à l'annonce ; ANNONCÉ (2026-12-01,
+  STORY-1176, avant le code)** — `document-service` (titulaire D, D-L8-1) :
   **`app.module.ts`** (module neuf `DemandesDePiecesModule`), **`modules/read-models/portee-collaborateur.util.ts`**
   (fonction neuve `filtrePortefeuille`, `filtrePorteeDossier` inchangée) et `read-models/dossier.gate.ts` (lecture
   neuve `dossiersDuPortefeuille`), `piece-extraction.repository.ts` (deux lectures neuves, aucune écriture ni
@@ -1770,7 +1781,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-01, STORY-1176, avant le code) — le cabinet demande des pièces au client, et suit la demande**
+- **PUBLIÉ (2026-12-01, prospera-ocr-service#47, `dev` `613cda0`) conforme à l'annonce, un ajout : le cabinet confirme
+  une pièce posée sur une demande satisfaite ; ANNONCÉ (2026-12-01, STORY-1176, avant le code) — le cabinet demande des
+  pièces au client, et suit la demande**
   (`document-service`). Fiche `stories/STORY-1176.md`, D-1176-1 → 12. **Rien ne change** pour les routes existantes,
   sinon des champs facultatifs ajoutés aux pièces du client.
   - **Cabinet** (`TENANT_ADMIN`, `TENANT_USER` dans son portefeuille ; hors portée : 404 `DOSSIER_INTROUVABLE`) :
@@ -2238,6 +2251,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **STORY-1176 (`document-service`)** :
+  - **N'éditer aucun fichier source pendant que le script de mutations tourne** : il restaure chaque fichier à la copie
+    lue AVANT sa mutation ; une édition faite entre-temps est perdue en silence (un test neuf rougit alors partout, et
+    tous les « rouges » qui suivent sont faux) : refaire la passe.
+  - **Un index unique sur un tableau de sous-documents** compte une clé nulle par ligne vide : il bloquerait deux
+    demandes qui ont chacune une ligne sans pièce. Indexer un tableau de valeurs seules (`piecesRattachees`), partiel
+    (`$type: 'string'`), et ne jamais garder un tableau vide (`$unset`).
+  - **Une commande au premier plan passe en arrière-plan après 180 s** : attendre par boucles de 160 s au plus.
 
 - **STORY-1175 (`document-service`)** :
   - **Aucune suppression dans `piece-extraction.repository.ts`** (`piece-conservation.spec`, rouge seulement sous Node 24 :

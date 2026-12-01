@@ -1,6 +1,7 @@
 # STORY-1176 : le cabinet demande des pièces au client, et suit la demande
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-01) — lot 8 de D, n° 5
+Status: done — livré le 2026-12-01 (prospera-ocr-service #47, `dev` `613cda0`) ; fiche et contrat annoncés avant
+le code (prospera-stories #1152, `main` `e940b6e`) — lot 8 de D, n° 5
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 5 (« Fini quand : demande : liste de pièces
 attendues, motif, échéance ; états `OUVERTE` → `PARTIELLE` → `SATISFAITE` ou `CLOSE` (motif) ; une pièce téléversée par
@@ -82,7 +83,9 @@ STORY-1213, placée juste après) ; `document-service` : aucune PR ouverte, `ori
 - **D-1176-5 — Les états se calculent, jamais ne se posent** (sauf `CLOSE`) : après chaque rattachement ou retrait,
   l'état suit les lignes servies ; `SATISFAITE` et `CLOSE` sont terminales (`satisfaiteLe`, `closeeLe`) : une pièce mal
   rangée sur une demande satisfaite se corrige par une demande neuve. Le retrait du cabinet ramène `PARTIELLE` →
-  `OUVERTE` s'il ne reste rien.
+  `OUVERTE` s'il ne reste rien. **Révisée au code** : le cabinet **confirme** encore une pièce déjà posée sur une
+  demande satisfaite (l'état ne change pas) — sans cela, la pièce posée par le client sur la dernière ligne resterait
+  « à ranger » pour toujours.
 - **D-1176-6 — Une pièce n'est jamais sur deux lignes, même en concurrence** : chaque écriture d'une demande est
   conditionnée par sa `version` (concurrence optimiste, trois essais puis `409 DEMANDE_MODIFIEE`) ; entre deux
   demandes, un **index unique** sur le tableau `piecesRattachees` (index partiel : seules les demandes qui en ont ;
@@ -126,6 +129,28 @@ STORY-1213, placée juste après) ; `document-service` : aucune PR ouverte, `ori
 
 Voir « ⚠ Contrats » du journal de D (2026-12-01, STORY-1176) : routes du cabinet, routes du client, refus, champs
 ajoutés aux pièces du client. Fichiers communs : « ⚠ Communs » (D-L8-1).
+
+## Livré
+
+- **`document-service`** (#47, `dev` `613cda0`) : module neuf `DemandesDePiecesModule` (`demande.ts` domaine pur, dépôt à
+  version conditionnelle, index unique partiel `piece_sur_une_seule_demande`, collection `demandes_de_pieces`) ; six
+  routes du cabinet par dossier et le portefeuille `GET /demandes-de-pieces` ; `filtrePortefeuille` et
+  `DossierGate.dossiersDuPortefeuille` ; côté client `GET /espace-client/demandes`, `PUT` et `DELETE
+  /espace-client/pieces/{id}/ligne`, `demandeId` et `ligneId` au dépôt (vérifiés avant toute écriture), `ligne` dans la
+  liste des pièces du client ; invariant des routes ouvertes au client (cinq) ; recensement de la portée (six routes
+  du cabinet classées, prouvées par `test/demandes-de-pieces.e2e-spec.ts`). Aucun fait, aucun manifeste.
+
+## Preuves
+
+Node 24 (étage `verification`, archive `900974d`) : unitaires 128/128 suites (1 598 tests), e2e 19/19 (265), `tsc` du build. Node 25 : unitaires demandes 62, e2e demandes, portée et espace-client 98/98 ; lint. **Mutations 31/31** rouges (une seconde passe de 27 sur une base verte : la première avait été faussée par une édition pendant le run, « Pièges »). Pile `grp-d` (auth `3e80e3b`, document `900974d`) : auth et document healthy (§1.5) ; preuve HTTP **38/38** sur MongoDB réel — vrais jetons (associée, collaborateur, associé d'un autre cabinet, dirigeant à double authentification, salariée, dirigeante d'un autre dossier), **lecture croisée** (hors portefeuille, dossier du cabinet, autre cabinet : 404 au corps identique, rien d'écrit ; client d'un autre dossier : 404), dépôt avec ligne vérifiée avant d'écrire, **deux pièces simultanées sur une ligne : 200 et 409**, **la même pièce sur deux demandes simultanées : jamais sur deux** (index unique réel), confirmation sur demande satisfaite, refus au client d'une pièce rangée, portefeuille par portée, clôture, 403 croisés ; **0 secret sur 36** dans les journaux des deux conteneurs, aucun motif journalisé. Verrou Docker : 11:18 → 11:33 (deux prises par le script, rendues par `trap`), B et C prévenus ; aucun conteneur `grp-d`. Arbre de `dev` identique à l'arbre éprouvé (`dev` n'avait pas bougé).
+
+## Ce qui reste (nommé)
+
+- **STORY-1177** : la relance (`…/{id}/relance` de FE-167) et les notifications du client (création, relance, arrêt dès
+  satisfaite ou close) ; il lui faut les faits `document.demande-de-pieces.*` (schéma au contrat de la plateforme, → B)
+  ou une lecture planifiée par jeton de service (D-1176-9).
+- La ligne proposée par la lecture de la pièce (FE-168, écart 5) ; la liste « ce qui manque au dossier » qui
+  pré-remplit une demande (FE-167, écart 3, → C et B) ; le BFF (1179).
 
 ## Questions au PO
 
