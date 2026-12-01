@@ -1,7 +1,7 @@
 # STORY-1106 : Les garanties saisies par le cabinet, leur décote et la couverture retenue
 
-Status: in-progress — **groupe C, lot 8, n° 7 (2026-12-01)** : contrat annoncé avant le code (« ⚠ Contrats » du journal de
-C), décisions D-1106-10 → 22 ci-dessous. AVANT : ready-for-dev — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
+Status: done — **livrée le 2026-12-01** (groupe C, lot 8, n° 7) : `prospera-bilan-service` #200 (`dev` `90491ad`) ; contrat
+annoncé avant le code (#1149, #1153, #1155), décisions D-1106-10 → 24 ci-dessous. AVANT : ready-for-dev — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
 (PR #741). Non slottée : à placer au prochain plan.
 
 **Service :** `prospera-bilan-service`, module `financement` · **Points :** 5
@@ -198,6 +198,43 @@ gage (le matériel financé) n'est **jamais ajoutée d'office**.
   celle d'une source absente, en panne ou hors contrat), et bilan journalise un **warn** (dossier nommé, aucun jeton).
   Dans le modèle de 1105, la provenance d'une suggestion est sa `raison` ; `relationSource` dit seulement d'où vient la
   valeur retenue (ici : le défaut).
+
+## Livraison (2026-12-01) — groupe C, lot 8, n° 7
+
+- **Code** : `prospera-bilan-service` **#200** (`dev` **90491ad**, head `40d41aa`, départ `5969124` inchangé jusqu'à la fusion,
+  arbre identique), dossier de C `src/modules/financement` (`garanties/`, `financement-garanties.controller.ts`,
+  `dto/garanties*.ts`, `banques/mouvements-comptabilite.http.ts`) et les communs annoncés : les deux gardes de compte (34
+  contrôleurs, 29 nichés ; e2e de portée 29, hors consolidation 17), la copie à l'octet du manifeste 0.5.0 (`e33ddb02…`) et son
+  `ORIGINE.json` (`ea363be`), `config/configuration.ts` (clé `comptabiliteService`). Aucune migration, aucune dépendance.
+- **Ce qui est livré** : `GET`/`POST`/`PUT`/`DELETE …/garanties`, `GET …/garanties/types`, `GET …/garanties/suggestions` ;
+  `garantiesSaisies` dans le contenu de chaque version, `garantiesTexteHerite` sur le dossier ; la cible `GARANTIE` des
+  documents ; `garanties` (texte) refusé à l'écriture ; l'adaptateur réel des mois mouvementés des comptes 52 (D-1106-23) et
+  la raison `MOUVEMENTS_NON_AUTORISES` (D-1106-24).
+- **Preuves** :
+  - unitaires (Node 25, par chemin) : `garanties.spec.ts` (AC-1 au franc écrit en dur : 68 750 000, 49 250 000, 275 %, 197 %,
+    caution 28 % ; AC-2 ; refus et leur ordre ; repère strict et large sur les sommes exactes ; montant nul ; suggestion),
+    `ports.spec.ts` (raison sociale), `mouvements-comptabilite.http.spec.ts` (contrat de B, jeton relayé, 403 ⇒ NON_AUTORISE
+    et warn, autres statuts, panne, hors contrat ⇒ `null`, adresse), `financement.repositories.spec.ts` (écritures
+    conditionnelles, borne 20, compteur), `financement.service.spec.ts` (`CHAMP_REMPLACE`), `banques.spec.ts` (nouvelle raison) ;
+  - e2e `test/financement-garanties.e2e-spec.ts` **29/29** (vraies gardes, vrais services dossier, banques et profil, projet,
+    documents, garanties ; AC-1 → AC-6 : les cinq garanties de la référence saisies par l'API, la suggestion qui n'écrit rien,
+    le vrai téléversement sur la cible `GARANTIE`, l'aperçu PDF, le remplacement gardé dans l'historique, chaque refus nommé,
+    la 21e garantie, `CONFLIT_CONCURRENT`, le texte hérité, droits et portée) ; `financement-banques` 23/23 (raison
+    `MOUVEMENTS_NON_AUTORISES`) ;
+  - Node 24 (image `verification` depuis l'archive LF de `40d41aa`) : unitaires **386 suites (13 161 réussis, 9 sautés)**, e2e
+    **48 suites (3 781/3 781)** ;
+  - mutations : **45/45 tuées** — 38 sur les garanties (4 survivantes : assurance rangée avec une valeur, montant nul sans
+    garantie, cible `GARANTIE` parmi plusieurs, pièce propre à chaque garantie ; tuées par des cas ajoutés et rejouées), 7 sur
+    l'adaptateur et la raison (le `.trim()` du jeton, mutation équivalente à l'expression régulière, retiré du code) ; dont
+    **AC-3** : l'ajout automatique des suggestions dans `GET …/suggestions` rougit l'e2e ;
+  - `docker compose -p grp-c up` de bilan depuis l'image de HEAD (§1.5 : module Nest changé) : sain (healthy, /health mongodb et
+    kafka up) ; `…/garanties`, `/types`, `/suggestions`, `POST`, `DELETE` 401 sans jeton ; les routes publiées dans l'OpenAPI ;
+    verrou pris une fois (10:33 → 10:43), rendu ;
+  - lint des fichiers touchés, `tsc` vert.
+- **AC-2 de STORY-1105** (« déduit sur la vraie comptabilité ») : couvert par D-1106-23, au contrat de STORY-1144 de B.
+- **Ouvert** : recopie de `financement` 0.5.0 au catalogue → **B** (SHA de bilan envoyé à la fusion) ; à **A** (FE-152, FE-154) :
+  la forme de D-1106-18 et un texte d'écran pour `MOUVEMENTS_NON_AUTORISES` ; le référentiel AP-50 remplacera la table de repli
+  des décotes ; STORY-1213 de D rangera les pièces des garanties avec les autres documents du financement.
 
 ## Hors périmètre
 
