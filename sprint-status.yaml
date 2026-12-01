@@ -1785,12 +1785,18 @@ reserved_ranges:
       pro forma obligatoire et bloquant pour un matériel, montant TTC ; partout où c'est déposer, un vrai téléversement ;
       tout fichier déposé ou généré se voit avant téléchargement. 5 pts.
   - range: "STORY-1105"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 6 — de 1 à 3 banques par demande, la relation du client avec chacune, le profil de l'entreprise (remplace la banque cible unique de 1083, avec migration) ; bilan-service. Écran : FE-152."
     source_doc: "prospera-stories/stories/STORY-1105.md"
     reserved_on: "2026-11-21"
     note: >-
-      EN COURS le 2026-12-01 — fiche mise à jour avant le code (D-1105-9 → 20) ; contrat annoncé (« ⚠ Contrats » du
+      🏁 DONE le 2026-12-01 — prospera-bilan-service#199 (dev 5969124 ; départ 7835d04) ; annonce « ⚠ Contrats » et
+      « ⚠ Communs » avant le code (docs #1141). De 1 à 3 banques (…/banques), relation par banque (port des comptes 52,
+      NOUVEAU_CLIENT par défaut, saisie jamais écrasée), profil ETABLIE/JEUNE (…/profil, surcharge avec motif, figé à PRET),
+      repère d'apport 30 % pour une jeune société, banque → banques[] (400 CHAMP_REMPLACE, migration au démarrage),
+      manifeste 0.4.0. e2e 22/22 ; Node 24 : unitaires 383 suites (13 101 réussis, 9 sautés), e2e 47 suites (3 726), sur l'archive LF de `6c798cf` (le second commit n'ajoute qu'un cas de test) ; mutations 29/29 tuées (une survivante, `every` → `some` du nom de la banque, tuée par un cas ajouté) ; compose up : sain, migration au premier démarrage, second démarrage identique, routes neuves 401 sans jeton et dans l'OpenAPI.
+      Ouvert : → B STORY-1144 (mois mouvementés des comptes 52), recopie 0.4.0 au catalogue. Suivante : STORY-1106.
+      AVANT : EN COURS le 2026-12-01 — fiche mise à jour avant le code (D-1105-9 → 20) ; contrat annoncé (« ⚠ Contrats » du
       journal de C) : routes …/banques et …/profil, banques[] remplace banque (400 CHAMP_REMPLACE à l'écriture), profil
       figé à PRET, repère d'apport selon le profil, migration au démarrage, manifeste M49 0.4.0 ; fichiers communs annoncés
       (« ⚠ Communs », D-L8-1). → B : les mois mouvementés des comptes 52 (D-1105-11), recopie de 0.4.0. AVANT : RÉSERVÉ

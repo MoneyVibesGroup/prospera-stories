@@ -84,6 +84,15 @@
    (catalogue). Communs : plans C13 d'effacement et d'export. e2e neufs 45/45 ; Node 24 : unitaires 379 suites (13 027 réussis, 9 sautés ; première passe : les deux gardes de compte rouges, corrigées, rejouées vertes), e2e 46 suites (3 683 ; seconde passe des gardes : 726/726) ; mutations 27/27 tuées ;
    `compose up` grp-c : sain (healthy, /health mongodb et kafka up, routes neuves 401 sans jeton, publiées dans l'OpenAPI) ; verrou pris deux fois (06:04 → 06:28, 06:28 → 06:31), rendu. D-1104-12 → 22 dans la fiche. **B et D prévenus.** Suivante :
    **STORY-1105** (de 1 à 3 banques par demande, bilan).
+6. ✅ **STORY-1105 DONE (01/12)** : bilan **#199** (`5969124` sur `dev` ; départ `7835d04`), annonce #1141 avant le code.
+   De 1 à 3 banques par demande (`…/banques` : identifiants stables, `UEMOA_GENERIQUE` sans code, doublons, suggestion des
+   comptes 52 par le port `MouvementsBancairesDuDossier` — aucune source tant que B ne la sert pas, STORY-1144 —, relation
+   saisie jamais écrasée) ; le profil `ETABLIE`/`JEUNE` (`…/profil` : date de création projetée du dossier client, exercices
+   validés des jeux d'états, surcharge avec motif, figé à `PRET`) ; repère d'apport 30 % pour une jeune société ; `banque`
+   lu (déprécié), refusé à l'écriture `400 CHAMP_REMPLACE` ; migration au démarrage (éprouvée sur un vrai Mongo : deux démarrages, même résultat). Manifeste 0.4.0
+   (`9a7a9519…`). e2e neufs 22/22 ; Node 24 : unitaires 383 suites (13 101 réussis, 9 sautés), e2e 47 suites (3 726), sur l'archive LF de `6c798cf` (le second commit n'ajoute qu'un cas de test) ; mutations 29/29 tuées (une survivante, `every` → `some` du nom de la banque, tuée par un cas ajouté) ; `compose up` grp-c : sain, migration au premier démarrage, second démarrage identique, routes neuves 401 sans jeton et dans l'OpenAPI ;
+   verrou pris une fois (08:29 → 08:55), rendu. D-1105-9 → 20 dans la fiche. **B et D prévenus.** Suivante : **STORY-1106** (les garanties,
+   bilan).
 
 ### Lots 6 et 7
 
@@ -214,7 +223,8 @@ seulement.
 ## Demandes aux autres groupes
 
 - **→ D (2026-12-01, STORY-1104, D-1104-14 et 15) : `document-service` — ranger les documents du dossier de financement**
-  — **ouverte, en attente côté D** (01/12 : D la classe non bloquante et propose d'en faire sa **STORY-1213** — id
+  — **placée → STORY-1213 de D** (01/12, décision de l'utilisateur : n° 5 bis du lot 8 de D, juste après 1176 ; `main`
+  `ddaa2f0`, #1146 ; D prévient C quand c'est servi, rien ne change dans le code d'ici là). Avant : en attente côté D (01/12 : D la classe non bloquante et propose d'en faire sa **STORY-1213** — id
   provisoire —, juste après 1176, environ 8 points ; **hors plan : à trancher par l'utilisateur**), non bloquante (1104
   range provisoirement dans bilan ; contrat publié, bilan #198, `7835d04` ; contrat et port `EntrepotDeFichiers` gardés tels quels). Reprend la « → C (21/11) » de A, adressée à D qui
   tient le dépôt au lot 8. (1) Un **rangement interne** (service à service) rattaché au dossier client, **hors du module
@@ -224,12 +234,12 @@ seulement.
   DOCX et PDF d'un contenu structuré. Forme côté bilan : port `EntrepotDeFichiers` (`ranger`, `lire`, `retirer`), la
   reprise des octets déjà rangés dans bilan se fera avec l'adaptateur. Id de story à prendre par D dans sa plage.
 - **→ B (2026-12-01, STORY-1105, D-1105-11) : `prospera-comptabilite-service` — les mois mouvementés des comptes 52 d'un
-  dossier** — **ouverte**, non bloquante (sans elle, toute relation tombe en `NOUVEAU_CLIENT`, `PAR_DEFAUT`, la plus
+  dossier** — **acceptée par B, placée en STORY-1144** (juste après sa 1143 ; 01/12), non bloquante (sans elle, toute relation tombe en `NOUVEAU_CLIENT`, `PAR_DEFAUT`, la plus
   exigeante). Une lecture service à service : pour un dossier client, chaque compte de classe 52 (numéro, libellé) et la
   liste des mois (`AAAA-MM`) qui portent au moins une écriture sur les douze derniers mois. Forme côté bilan : port
   `MouvementsBancairesDuDossier` (`moisMouvementes(dossier, depuis, jusqua)`), un adaptateur HTTP remplacera
   `AucunReleveDesMouvements` sans toucher au contrat. Id de story à prendre par B dans sa plage.
-- **→ B (2026-12-01, STORY-1105) : catalogue — recopier le manifeste `financement` 0.4.0** — **ouverte**, non bloquante,
+- **→ B (2026-12-01, STORY-1105) : catalogue — recopier le manifeste `financement` 0.4.0** — **acceptée par B** (01/12 : il la recopie à l'annonce de la fusion ; SHA de bilan `5969124` envoyé), non bloquante,
   depuis la copie de 0.3.0 (#99, `16c9995`) : deux lectures de plus dans `routesLectureSeule` (`…/banques`, `…/profil`),
   aucun droit, aucun fait ; source `prospera-stories` `manifestes/financement.manifest.ts` (empreinte à la publication).
 - ✅ **→ B (2026-12-01, STORY-1104) : catalogue — recopier le manifeste `financement` 0.3.0** — **servie par B le 01/12**
@@ -491,7 +501,9 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
-- **ANNONCÉ (2026-12-01, STORY-1105), avant le code** — branche `MNV-1105` de `prospera-bilan-service` (départ
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#199, `dev` `5969124`)**, conforme à l'annonce. Migration éprouvée
+  sur un vrai Mongo (deux démarrages, même résultat). B prévenu avec le SHA ;
+  **ANNONCÉ (2026-12-01, STORY-1105), avant le code** — branche `MNV-1105` de `prospera-bilan-service` (départ
   `origin/dev` `7835d04`), rebasée sur `origin/dev` juste avant la fusion. **Une migration de données** (la seule en vol
   sur bilan : B n'en a pas annoncé) : `MigrationBanquesMultiples`, dans le dossier de C (`modules/financement`), lancée au
   démarrage, idempotente, `banque` → `banques[0]` sur `dossiers_financement` et `versions_dossier_financement` (D-1105-17).
@@ -535,6 +547,8 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1105), PUBLIÉ** (bilan #199, `dev` `5969124`) — conforme à l'annonce ; manifeste 0.4.0 sha256
+  `9a7a951963252453c60db0eeb3e90841cdeab1dc835fbeaa42534b3a1ed8c5af`. **B** et **D** prévenus avec le SHA. Annonce :
 - **2026-12-01 (STORY-1105), ANNONCÉ avant le code** — **plusieurs banques par demande, la relation du client avec
   chacune, le profil de l'entreprise** (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche :
   `stories/STORY-1105.md` (D-1105-1 → 8 de A, D-1105-9 → 20 du 01/12). Manifeste M49 **0.4.0**
