@@ -94,7 +94,9 @@ export const MANIFESTE_GED = {
   //   Même version (2026-11-27, demande « j », D-1124-30) : les deux faits proposés sont publiés par leurs producteurs
   //   (`comptabilite.facture.desinscrite`, comptabilite #21 ; `fiscal.depot.piece-archivee`, fiscal #89), à l'octet
   //   des copies de la GED ; seuls ces commentaires changent, aucune valeur.
-  version: '1.11.0',
+  // 1.12.0 (2026-12-01, demande de A, FE-143, servie par D) : un lot rattaché au fonds d'un client à sa création, et la
+  // liste des lots d'un fonds ; une route de lecture neuve.
+  version: '1.12.0',
 
   // C1 : aucune dépendance dure. La GED reçoit, lit, classe, conserve et retrouve des pièces sans autre module ; une pièce
   // enregistrée sans dossier va dans la file « à rattacher » (FR-159, FR-166).
@@ -290,6 +292,7 @@ export const MANIFESTE_GED = {
     'GET /api/v1/ged/cabinet/pieces/{pieceId}/versions/{version}/contenu', // STORY-1087
     'GET /api/v1/ged/cabinet/pieces/{pieceId}/versions/{version}/lecture', // STORY-1087
     'GET /api/v1/ged/cabinet/lots/{lotId}', // STORY-1087
+    'GET /api/v1/ged/cabinet/lots', // demande A FE-143 (D, 01/12) : les lots d'un fonds (`?fonds=`)
     'GET /api/v1/ged/cabinet/quota', // STORY-1087 : le volume stocké et le quota de l'offre
     'GET /api/v1/ged/cabinet/fonds/{numero}/receptions', // STORY-1088 : les réceptions d'archives
     'GET /api/v1/ged/cabinet/receptions/{numero}', // STORY-1088

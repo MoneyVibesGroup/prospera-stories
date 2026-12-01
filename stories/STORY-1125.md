@@ -165,6 +165,46 @@ jour : A en génère les types. **B ne code aucun écran.**
   permission), comme `kyc-service` (STORY-105), plutôt que le `404` de la surface de `paiement` : la GED n'a pas d'organisation
   Money Vibes à cacher, et le BFF refuse déjà au bord.
 
+## Suite D (01/12) — les bordereaux scellés et le nom du cabinet (AP-51, écarts 1, 3 et 6)
+
+**Demande** : journal de A, « → B (30/11, bloc console AP-50 → AP-53) », point (3) (« archivage (AP-51, routes de
+STORY-1125) : compteur « archives scellées » absent, nom du cabinet à joindre depuis l'annuaire, forme de `posePar` à
+confirmer ») ; `frontend-stories/AP-51.md`, écarts 1, 3 et 6 ; transmise à D par B le 01/12 (journal de B, « → D (01/12,
+ouverture du lot 8 de B) », point (5)). `document-service` est à D au lot 8 ; le BFF `src/admin/archivage/` reste à B.
+Aucun identifiant neuf : commit `MNV-AP51(ged): …`, décisions D-AP51-1 → 5.
+
+**Contrat** (annoncé avant le code, journal de D, « ⚠ Contrats ») — **ajouts seuls** sur la surface de la plateforme
+de `document-service` (aucune route neuve, aucun refus neuf, permissions inchangées) :
+
+- `total` et chaque `mois` (`GET …/ged/plateforme/archivage`, `GET …/ged/plateforme/cabinets/{org}/archivage`) gagnent
+  **`bordereauxScelles`** (entier ≥ 0) : au total, les bordereaux scellés du cabinet ; au mois, ceux scellés dans le
+  mois (date du scellé, UTC).
+- Chaque cabinet de la liste, et la fiche d'un cabinet, gagnent **`nom`** et **`pays`** (facultatifs) : la dénomination
+  et le pays de l'organisation du cabinet, lus dans le read-model d'identité local du service (`identity.org.created` /
+  `identity.org.updated` d'`auth-service`, l'annuaire de la console). Absents tant que l'organisation n'y est pas
+  projetée : l'écran garde alors sa jointure avec l'annuaire.
+- `quota.posePar` : **confirmé**, sans changement — l'identifiant de l'utilisateur Money Vibes qui a posé le quota (le
+  `sub` de son jeton, 24 caractères hexadécimaux), jamais une adresse ; la console le résout dans son annuaire des
+  opérateurs si elle veut un nom.
+- **Le BFF ne les relaie pas encore** : il recopie champ par champ (D-1125-11) ; un champ de plus côté GED ne casse rien
+  (ignoré, jamais `503`). **→ B** (BFF `src/admin/archivage/`) : recopier `bordereauxScelles` (compteur), `nom` et `pays`
+  (textes facultatifs) dans la projection et les DTO de la console.
+
+**Décisions** (contestables) :
+
+- **D-AP51-1** : « archives scellées » = les **bordereaux** scellés (le nom qu'A a proposé, `bordereauxScelles`), pas les
+  pièces : un scellé se pose par bordereau (STORY-1119), et les pièces versées sont déjà comptées (`piecesVersees`). Un
+  bordereau versé et pas encore scellé n'est pas compté ; un scellé ne se défait pas (le total est un cumul).
+- **D-AP51-2** : le nom du cabinet vient du read-model d'identité **déjà tenu** par `document-service` (STORY-043), sans
+  appel sortant ; c'est le nom de l'**organisation cliente de Money Vibes** (le cabinet), jamais celui d'un client du
+  cabinet : D-1125-9 (« ni raison sociale ») reste entier pour les dossiers et les fonds.
+- **D-AP51-3** : ouverture nommée de plus à l'invariant AD-3 du module `ged` : le schéma
+  `modules/read-models/schemas/org-identity.schema` (lecture seule, comme celui des dossiers), derrière un port
+  (`AnnuaireDesCabinets`) dont la doublure sert les tests.
+- **D-AP51-4** : `pays` vient avec `nom` (même lecture, même source) : la liste de la console les affiche côte à côte.
+- **D-AP51-5** : un compteur calculé à la lecture, comme les autres (D-1125-1) : une agrégation de plus sur
+  `ged_fonds_cabinet` pour les mois, le total dans l'agrégation existante.
+
 ## Critères d'acceptation
 
 - **AC-1** : par cabinet, fonds (ouverts, fermés), pièces et pages versées, volume stocké, boîtes cotées, au total et pour
