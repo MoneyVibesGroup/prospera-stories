@@ -1,6 +1,7 @@
 # STORY-1109 : Les documents générés du dossier — note de présentation, plan d'affaires, lettres, décision des associés
 
-Status: ready-for-dev — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
+Status: in-progress — **groupe C, lot 8, n° 10 (01/12)** : fiche mise à jour avant le code (D-1109-12 → 26),
+contrat annoncé (« ⚠ Contrats » du journal de C, manifeste 0.8.0) — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
 (PR #741). Non slottée : à placer au prochain plan.
 
 **Service :** `prospera-bilan-service`, module `financement` (modèles et remplissage) + `document-service` (rendu Word et PDF,
@@ -165,6 +166,95 @@ qui sont déjà dans Prospera.
 - **AC-6 (upload)** : la version modifiée se téléverse (vrai fichier, mêmes refus nommés que STORY-1104), devient la version courante,
   la générée reste dans l'historique avec date et auteur ; régénérer sans confirmation est refusé `VERSION_MODIFIEE_EXISTE`.
 - **AC-7** : droits et portée comme 1083 ; contrat publié, typé dans l'OpenAPI, annoncé dans « ⚠ Contrats » avant le code.
+
+## Mise à jour du 2026-12-01 (groupe C, lot 8) — ce que le code fait, décidé avant le code
+
+État hérité : 1104 → 1106, 1110, 1111 et 1104 bis livrées (bilan `dev` `4ae9150`, manifeste 0.7.0). Les documents du
+dossier se rangent chez `document-service` (STORY-1213 de D) derrière le port `EntrepotDeFichiers` ; document-service
+range, lit, retire et convertit un DOCX ou un XLSX en PDF pour l'aperçu, mais **ne rend pas** un contenu structuré.
+
+- **D-1109-12 — Le découpage** : une seule PR de code, dans le dossier de C `modules/financement/redaction/` : des unités
+  pures (`modeles` : les six documents et la table des brouillons ; `questionnaire` ; `redaction` : blocs, compteur,
+  validation ; `rendu-docx` et `archive-zip` ; `rendu-pdf-redaction`), l'assemblage des données du dossier, le service,
+  deux ports, et un contrôleur niché neuf `FinancementRedactionController` (les routes de D-1109-10, plus deux). Le
+  dépôt de la version modifiée passe par le chemin de dépôt de 1104 (`documents-financement.service`).
+- **D-1109-13 — Le rendu se fait dans bilan** (amende D-1109-7 : document-service range, il ne rend pas ; D-1213 laisse le
+  rendu « pour plus tard »). Le **Word** est écrit par le module (WordprocessingML minimal : titres, paragraphes,
+  tableaux ; l'archive est produite avec `node:zlib`), le **PDF** par `pdfkit`, déjà employé par les exports du bilan.
+  **Aucune dépendance neuve** : `package.json` et le lockfile ne bougent pas. Les blocs encore « à compléter » sont
+  **surlignés en jaune** dans les deux ; tant que le document n'est pas validé, l'en-tête porte « Projet — informations à
+  compléter ». Chaque document porte « Préparé par <cabinet> » et la date du rendu (le cabinet est le dossier client
+  `estLeCabinet` de l'organisation ; inconnu : « Préparé par le cabinet », rien d'inventé).
+- **D-1109-14 — Deux chaînes de versions par document généré**, dans les documents du dossier (cible `DOCUMENT_GENERE`) :
+  le **Word** sur `cibleId = <id du document>` (la chaîne modifiable : `GENERE`, puis `MODIFIE` au dépôt, `GENERE` à une
+  régénération confirmée) et le **PDF** rendu sur `cibleId = <id du PDF>`, un second identifiant tiré à la génération.
+  `POST …/rendus` range les deux, le Word d'abord ; une panne du second laisse le Word rendu et répond l'erreur (le
+  rendu se rejoue, la version suivante remplace). Le dépôt d'un fichier sur l'identifiant du PDF est refusé
+  (`404 CIBLE_INTROUVABLE`).
+- **D-1109-15 — L'aperçu avant téléchargement** (D-1109-8) : l'aperçu d'un **Word généré** est son **PDF compagnon** (même
+  contenu, même rendu) : `GET …/documents/{word}/apercu` rend `{ mode: 'PDF', url: '…/documents/{pdf}/fichier' }`, sans
+  conversion, même sans document-service. Le Word **modifié déposé** passe par la conversion de document-service
+  (1104 bis) ; sans elle, `422 APERCU_INDISPONIBLE` et l'écran propose le téléchargement. Un PDF déposé se voit tel quel.
+- **D-1109-16 — Le contenu se range dans le dossier de financement** (champ `redaction` : l'identité de l'entreprise, le
+  questionnaire, les documents générés et leurs blocs), écrit sous un compteur `revisionRedaction` (comme les banques et
+  les garanties, D-1105-16) : deux saisies en même temps, la seconde est refusée (`409 CONFLIT_CONCURRENT`). Aucune
+  collection neuve, **aucune migration** (un dossier sans `redaction` se lit vide), le plan d'effacement et d'export ne
+  change pas (le champ suit le dossier).
+- **D-1109-17 — L'identité de l'entreprise** : la raison sociale, la forme juridique et la date de création viennent du
+  dossier client (projection `dossiers_dossier`) ; le **NIF, le RCCM, le régime, l'activité, la ville, le dirigeant et sa
+  qualité** ne sont pas connus de bilan : le cabinet les saisit une fois pour le dossier de financement (`GET | PUT
+  …/identite-entreprise`, consulter | préparer, brouillon seul). Un champ requis absent ⇒ `422 DONNEES_MANQUANTES`
+  (`details.champs`, par exemple `identite.nif`), jamais inventé.
+- **D-1109-18 — Les données requises par document** (`422 DONNEES_MANQUANTES`, `details.champs`) : note → l'identité, un
+  pro forma, le prêt du projet, le scénario retenu ; plan d'affaires → l'identité, un pro forma, le prêt du projet, le
+  questionnaire complet (sinon `422 QUESTIONNAIRE_INCOMPLET`, `details.questions`) ; lettres → l'identité, le prêt du projet.
+  Les sections qui dépendent d'une aide incalculable (crédibilité, montant soutenable, prudent, différé) perdent leur
+  ligne, jamais un chiffre faux.
+- **D-1109-19 — Les chiffres viennent des aides de 1111, pas de la maquette** : historique (CA, marge brute, EBE,
+  résultat net par exercice validé, et trois ratios : taux de marge brute, EBE / CA, résultat net / CA), projet (pro
+  forma, HT, TVA, TTC, apport, prêt, mensualité après différé, intérêts totaux), couverture retenue (1106), prévisionnel
+  central et prudent (comparaison de 1111), risques (crédibilité, avertissements du prudent, différé simulé de 6 mois,
+  montant soutenable). La référence se recalcule sur le vrai moteur (comme D-1111-23) : les valeurs de la maquette qui
+  ne tiennent pas (CA 2024 16 780 000, résultat net 800 000 / 200 000, soutenable 20 492 000) sont des valeurs de
+  démonstration ; le test écrit en dur les montants que le moteur rend sur l'historique de référence de 1111. L'historique
+  lit en plus le **résultat net** de chaque exercice (`resultatNetN` du snapshot).
+- **D-1109-20 — Les blocs et les brouillons** : chaque bloc a un identifiant **stable par modèle** (`marche-appui-ca`,
+  `equipe`…) ; `PUT …/blocs/{blocId}` prend **soit** `texte` (1 à 4 000 caractères) **soit** `brouillon: 1 | 2`
+  (`400 SAISIE_DU_BLOC_INVALIDE` sinon) ; seul un bloc `A_COMPLETER` s'écrit (`422 BLOC_NON_MODIFIABLE`). Un brouillon
+  porte la liste de ses **trous** (ce que le dossier ne dit pas : les lieux, le pourcentage domicilié…) : l'accepter pose
+  le texte, le bloc reste `A_COMPLETER` tant qu'un trou demeure ; un texte saisi passe le bloc `COMPLETE`. Écrire un bloc
+  ou régénérer repasse un document validé `EN_REDACTION`.
+- **D-1109-21 — Régénérer** : `POST …/documents-generes/{type}` sur un type déjà généré (même banque) reconstruit le contenu
+  depuis les données du moment et **garde le texte des blocs déjà complétés** (même `blocId`) ; `POST …/rendus` crée une
+  version `GENERE` de plus. Les deux exigent `confirmer: true` quand la version courante du Word est `MODIFIE` (sinon
+  `409 VERSION_MODIFIEE_EXISTE`). Le rendu est permis **avant la validation** (le Word sert à retoucher le texte).
+- **D-1109-22 — Le questionnaire** (`GET | PUT …/questionnaire`) : neuf champs pour huit questions (`produits` et
+  `prixMoyen`, `volumeMensuel`, `clientsVises`, `chargesMensuelles`, `salairesMensuels`, `loyerMensuel`, `investissement`,
+  `apport`), entiers FCFA ; une saisie partielle se range (les manques sont publiés) ; la déduction (D-1109-5, taux de
+  marge brute 25 %, valeur de démonstration en attendant AP-50) n'est publiée que complète. Le plan d'affaires reprend
+  le questionnaire (sections 4 et 6 : trois années égales, source « questionnaire »).
+- **D-1109-23 — La projection d'origine `QUESTIONNAIRE` n'est pas créée par cette story** (amende D-1109-5 et D-1111-14) :
+  le moteur du prévisionnel projette par taux de croissance depuis les produits d'une base validée ; une jeune société
+  sans exercice n'a pas de base (produits nuls : la croissance ne produit rien). Le questionnaire alimente le plan
+  d'affaires ; le jeu du prévisionnel d'une jeune société attend un levier « produits par exercice » dans le moteur —
+  **question au PO** (journal de C), choix par défaut : plus tard, sans fiche.
+- **D-1109-24 — Les lettres** : la liste des pièces jointes de la lettre de demande reprend, tant que STORY-1085 n'est pas
+  livrée, les pièces **présentes au dossier** (pro forma, pièces des garanties, documents générés courants) ; 1085 la
+  remplacera par les pièces exigées de la banque. La décision des associés porte un bloc à compléter (les associés
+  présents et leurs parts) ; l'engagement de domiciliation, le pourcentage domicilié (un trou, jamais un chiffre).
+- **D-1109-25 — Le contrat** : routes de D-1109-10 plus `GET | PUT …/identite-entreprise` ; `GET …/documents-generes` rend
+  aussi les **types disponibles** (concerné ou non par le profil, par banque, banques éligibles). Refus neufs : 404
+  `DOCUMENT_GENERE_INTROUVABLE`, `BLOC_INTROUVABLE` ; 409 `BLOCS_A_COMPLETER`, `VERSION_MODIFIEE_EXISTE` ; 422
+  `TYPE_DOCUMENT_INCONNU`, `PROFIL_NON_CONCERNE`, `BANQUE_REQUISE`, `BANQUE_NON_CONCERNEE` (une banque pour un type qui
+  n'en prend pas, ou un engagement de domiciliation pour une banque qui n'est pas `NOUVEAU_CLIENT`),
+  `DONNEES_MANQUANTES`, `RENDU_INDISPONIBLE`, `QUESTIONNAIRE_INCOMPLET`, `BLOC_NON_MODIFIABLE` ; 400
+  `SAISIE_DU_BLOC_INVALIDE`. Dépôt sur `DOCUMENT_GENERE` : origine `MODIFIE`, **DOCX et PDF seulement**
+  (`415 FORMAT_NON_ACCEPTE`, `details.acceptes`). Piste : `FINANCEMENT_MODIFIE`, `projet: 'DOCUMENT_GENERE'`, gestes
+  `GENERATION`, `EDITION_BLOC`, `VALIDATION`, `RENDU`, `DEPOT_MODIFIE`, `IDENTITE`, `QUESTIONNAIRE`. Manifeste M49 **0.8.0** :
+  cinq lectures dans `routesLectureSeule`, **aucun droit neuf, aucun fait**.
+- **D-1109-26 — Aucune IA** (AC-4) : un test d'invariant lit les sources du dossier `redaction/` et échoue sur tout import
+  d'un client d'IA (`@anthropic-ai`, `openai`, `assistant`, `llm`…) ou d'un appel réseau ; les brouillons sortent de la
+  table `MODELES_BROUILLONS`.
 
 ## Hors périmètre
 
