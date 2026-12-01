@@ -350,11 +350,12 @@ reserved_ranges:
       origine CLIENT ; lecture mise en file), champs origine et empreinteSha256 ajoutés à GET /dossiers/{d}/pieces.
       Départ document cc5ad5a. Détachée de la plage 1171 → 1189 (entrée propre).
   - range: "STORY-1176"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe D, lot 8 n° 5 — le cabinet demande des pièces au client, et suit la demande (document-service, titulaire D ; EPIC-278, 8 points)"
     source_doc: "prospera-stories/stories/STORY-1176.md"
     reserved_on: "2026-11-27"
     note: >-
+      🏁 DONE le 2026-12-01 — prospera-ocr-service#47 (dev 613cda0) ; annonce avant le code (docs #1152, main e940b6e). Demandes de pièces (OUVERTE → PARTIELLE → SATISFAITE ou CLOSE), vue par dossier et par portefeuille, lien pièce ↔ ligne côté client et cabinet, une pièce sur une seule ligne même en concurrence. Preuves : fiche. Q-D-43. Lot 8 de D, n° 5. Suivante : STORY-1213. AVANT :
       EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1176-1 → 12, Q-D-43) ; contrat annoncé (« ⚠ Contrats »
       du journal de D) : demandes de pièces (motif, échéance, lignes ; OUVERTE → PARTIELLE → SATISFAITE ou CLOSE),
       routes du cabinet par dossier et par portefeuille, routes du client (GET /espace-client/demandes, ligne au dépôt,
