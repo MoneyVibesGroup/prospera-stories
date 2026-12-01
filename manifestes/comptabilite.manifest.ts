@@ -114,6 +114,12 @@
 //   `POINTS_A_EXPLIQUER`. Lire : `comptabilite:dossier:consulter` ; lever : `comptabilite:ecriture:valider` ; régler la
 //   tolérance : `comptabilite:periode:cloturer` (aucun droit neuf). Collections `levees_de_controle` et
 //   `reglages_des_controles`, en ajout seul.
+// - Écritures des flux (STORY-1143) : chaque facture émise et chaque avoir de `prospera-ventes-service`
+//   (`facturation.facture.emise@1`, `facturation.avoir.emis@1`) deviennent une écriture PROPOSÉE au brouillard du journal
+//   des ventes (origine `FLUX`, fait source, jamais validée sans un humain), pour le dossier que porte le fait, s'il est
+//   tenu au journal ; imputée par la table `imputation-des-flux@1` (nature → produit et TVA facturée), une ligne sans
+//   compte reste `IMPUTATION_A_CHOISIR` et bloque la validation. Un mois clos la met en attente ; la reprise
+//   (`comptabilite:ecriture:saisir`) la porte au premier jour ouvert d'un geste. Collection `faits_de_flux`.
 
 export const MANIFESTE_COMPTABILITE = {
   code: 'comptabilite',
@@ -130,7 +136,10 @@ export const MANIFESTE_COMPTABILITE = {
   // des périodes de l'exercice, les faits publiés `comptabilite.periode.cloturee` et `comptabilite.periode.rouverte`.
   // 0.8.0 (2026-12-01, STORY-1148) : la route de lecture des contrôles d'un mois avant de le clore. Aucun droit neuf,
   // aucun fait neuf.
-  version: '0.8.0',
+  // 0.9.0 (2026-12-01, STORY-1143) : les faits consommés `facturation.facture.emise@1` et `facturation.avoir.emis@1`
+  // (prospera-ventes-service : chaque facture émise et chaque avoir deviennent une écriture proposée au journal des
+  // ventes) et la route de lecture des faits reçus pour un dossier. Aucun droit neuf, aucun fait publié neuf.
+  version: '0.9.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -175,6 +184,8 @@ export const MANIFESTE_COMPTABILITE = {
     'etat-publie.changed.reel@1', // la garde (AD-24), dans le réel
     'balance.created', // STORY-967 : le hub a ingéré une balance publiée (apparié par checksum et version)
     'balance.rejected', // STORY-967 : le hub a refusé une balance publiée (apparié par submittedEventId)
+    'facturation.facture.emise@1', // STORY-1143 : une facture émise ⇒ une écriture proposée au journal des ventes
+    'facturation.avoir.emis@1', // STORY-1143 : un avoir ⇒ l'écriture inverse, liée à la facture
   ],
 
   profilCompose: 'comptabilite',
@@ -246,6 +257,7 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/pieces/justification', // STORY-338 : par compte et période
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/periodes', // STORY-1147 : les mois de l'exercice, clos ou ouverts
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/periodes/{periode}/controles', // STORY-1148 : les contrôles d'un mois
+    'GET /api/v1/dossiers/{dossierId}/flux', // STORY-1143 : les faits de vente reçus pour le dossier, et leur issue
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
