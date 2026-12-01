@@ -240,6 +240,16 @@ reserved_ranges:
       journal de C) : fiscal.depot.piece-archivee v1 émet aussi VALIDATION_CLIENT (pieceGed), au dépôt (A_DEPOSER →
       DEPOSEE), dans la transaction de la version scellée ; schéma inchangé ; aucune route. Détachée de la plage
       1165 → 1170 (entrée propre).
+  - range: "STORY-1168"
+    status: "in-progress"
+    owner: "Groupe C, lot 8 n° 4 — zone-franche-togo@1.1 reprend la correction de la cascade des sous-totaux de @2.2 : une entité en zone franche obtient une liasse valide: true (prospera-bilan-service, dossier de C : les paquets de la zone franche ; EPIC-010, 3 points)"
+    source_doc: "prospera-stories/stories/STORY-1168.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1168-1 → 5) ; contrat annoncé (« ⚠ Contrats » du
+      journal de C) : un référentiel packagé de plus, zone-franche-togo@1.1 (présentation de syscohada-revise@2.4, paquet
+      fiscal de @1.0) ; @1.0 servi à l'octet ; aucune route, aucun champ, aucun événement ; fichiers communs annoncés
+      (« ⚠ Communs », D-L8-1). Détachée de la plage 1165 → 1170 (entrée propre).
   - range: "STORY-1171 → STORY-1189"
     status: "RÉSERVÉ"
     owner: "Groupe D, lot 8 — 1171, 1172 double authentification ; 1173 import d'écritures ; 1174 → 1180 espace de la PME cliente (comptes clients, téléversement, demandes de pièces, relances, commentaires, API mobile, recette) ; 1181 → 1184 temps, facture au temps, rentabilité, prospects ; 1185 → 1189 facturation de la PME (offre, devis, récurrentes, relances, ventes vers la comptabilité du dossier)"

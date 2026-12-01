@@ -60,6 +60,9 @@
    lue sur Kafka. Verrou pris quatre fois (02:41 → 02:59, 03:00, 03:14 → 03:16, 03:18 → 03:19), rendu. D-1167-1 → 8
    dans la fiche. **D prévenu** (forme exacte ; `ObligationsModule` instancie en lecture `MongoRegistreEngagementsDepot`
    de D). Suivante : **STORY-1168** (`zone-franche-togo@1.1`, bilan).
+4. ⏳ **STORY-1168 EN COURS (01/12)** : `zone-franche-togo@1.1`, la présentation de `syscohada-revise@2.4` (cascade
+   corrigée) et le paquet fiscal de `@1.0` ; bilan, dossier de C (les paquets de la zone franche), départ `e9d89db`.
+   Contrat et communs annoncés avant le code (« ⚠ Contrats », « ⚠ Communs ») ; fiche D-1168-1 → 5.
 
 ### Lot 7 (ouvert le 2026-11-25) — `PLAN-LOT-7-2026-11-24.md` §3
 
@@ -640,7 +643,11 @@ seulement.
   (MNV-1140). C : `modules/financement`, `modules/bilan/projection/` (1110, 1111), les paquets de la zone franche (1168) ;
   B : la copie du plan de comptes (1142), la part « résultat fiscal » du jeu d'états (1163) ; le reste est commun (D-L8-1 :
   PR qui le dit, rebasée juste avant la fusion, « ⚠ Communs » avant la fusion, message à B ; une seule migration en vol).
-  Worktree `_wt-c-bilan`.
+  Worktree `_wt-c-bilan`. **Constatée par STORY-1168** (première story de C dans le dépôt au lot 8, 01/12) : `origin/dev`
+  à `e9d89db` (1142 de B entrée après `7f96163` : `syscohada-revise@2.4`, `smt-togo@1.1`, la copie du plan de comptes de
+  B) ; aucune PR ouverte ; checkout partagé en HEAD détachée, seuls les deux brouillons non suivis `cr-map.txt` et
+  `cr-postes.txt` (à personne, non touchés) ; les artefacts du checkout sortent en CRLF (`core.autocrlf=true`, aucun
+  `.gitattributes` sur `assets/`) : les réextraire avec `-c core.autocrlf=false` avant toute empreinte.
 - **← D (2026-12-01) : `prospera-fiscal-service` rendu à C, en entier** — `origin/dev` **`31dd81f`** (STORY-566, dernier
   commit ; D a fini son lot 7 sur 565, `eff2afe`). Seul le dossier `depots` revient à D pour STORY-1102, au geste de
   l'utilisateur. D garde `_wt-d-fiscal` ; `DepotsModule` instancie toujours des classes de C en lecture (STORY-336) : un
@@ -720,6 +727,18 @@ seulement.
   l'a fait) et demande à D toute modification, ici.
 
 ## Demandes aux autres groupes
+
+- **→ D (2026-12-01, STORY-1168) : `dossier-service` (prêté à D) — le miroir des paquets** — **ouverte, non
+  bloquante** : ajouter `zone-franche-togo@1.1` à `src/modules/pays/paquets-packages.miroir.ts`, patron de l'entrée
+  `@1.0` (zone `OHADA`, pays `['TG']`, `packageDans: ['bilan-service']` : la zone franche n'est pas packagée dans
+  `balance-service`). `registre-pays.coherence.spec` (garde locale qui lit les dépôts voisins) rougit sur le poste
+  jusque-là ; l'image ne la joue pas. Même forme que la demande de B pour 1142.
+- **→ B (2026-12-01, STORY-1168) : catalogue — `zone-franche-togo@1.1`** — **ouverte, non bloquante** : (1) la
+  transcription `src/modules/catalog/referentiels-packages.snapshot.ts` (dix-sept couples, `zone-franche-togo@1.1` après
+  `@1.0`, dans l'ordre du registre de `bilan-service`) ; (2) le **dépôt de la version** au catalogue
+  (`ReferentielVersion`, geste d'un `PLATFORM_ADMIN`) et, quand l'utilisateur le voudra, l'octroi aux organisations en
+  zone franche : sans lui, elles restent servies en `@1.0` et leurs liasses bloquées par `CASCADE_SOUS_TOTAUX`. Aucune
+  migration d'octrois n'est outillée (registre, doctrine de `@2.1`) ; C ne la fait pas.
 
 - **→ D (2026-12-01, STORY-1166) : le manifeste `notification` ne liste pas ce que le service consomme depuis 1165 et
   1166** (`manifestes/notification.manifest.ts`, `consomme` : `fiscal.obligation.alerte-echeance` et les cinq `ged.*`) —
@@ -928,6 +947,17 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← B (2026-12-01, STORY-1147, catalogue #94, journal de B « Demandes » #1110) : le manifeste `declarations` 1.1.0
+  refusé par C7** (`MANIFESTE_INVALIDE`, « droit hors du module » : ses droits `fiscalite:declaration:*`, D-979-47) —
+  **décision de la session de groupe de C : voie (b)**, amender C7 chez B. Le manifeste **garde**
+  `fiscalite:declaration:*` : ce sont les codes que la garde du fiscal vérifie et qu'auth attribue (auth #52) ; revenir à
+  `declarations:*` (voie a) casserait la garde ou demanderait un second jeu de droits. Forme proposée : C7 accepte un
+  droit dont le **préfixe est rattaché au module** par une table fermée `MODULES_DU_PREFIXE` (`fiscalite` →
+  `declarations`, `fiscalite`) ; tout autre préfixe étranger reste refusé. En attendant, la 1.0.0 reste au catalogue avec
+  la divergence déclarée (`divergences.json`). **B l'a acceptée et placée lui-même** (D-L8B-2 : suite de STORY-979, ordre
+  « c » de son lot 8, avant STORY-1148), puis recopie de `declarations` 1.1.0 au catalogue ; **B prévient C à la fusion**.
+  Rien à faire chez C d'ici là (le fiscal ne lit pas le catalogue pour ses droits).
+
 - **← B (2026-11-26, STORY-1123) → D : la cloche et l'e-mail des alertes de l'archiviste** (journal de B, « Demandes »,
   adressée à D) — ✅ **servie par C au lot 8** (STORY-1166, dans le dépôt prêté par D) : notification **#94** (`ee1a931`
   sur `dev`). Les cinq topics sont consommés tels que la GED les publie ; destinataires : ceux du fait encore membres
@@ -1132,6 +1162,23 @@ seulement.
 > OpenAPI, `package.json`, migrations, `read-models/`, copies du paquet, et tout fichier d'un dossier de D) ne change que
 > dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion. Une seule
 > migration en vol sur le service.
+>
+> Lot 8, D-L8-1 : même règle dans `prospera-bilan-service`, partagé par dossier avec B (C : `modules/financement`, le
+> moteur du prévisionnel `modules/bilan/projection/`, les paquets de la zone franche ; B : la copie du plan de comptes
+> de 1142, la part « résultat fiscal » du jeu d'états de 1163). Commun : le socle, `app.module.ts`, le manifeste,
+> l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
+> des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
+
+- **ANNONCÉ (2026-12-01, STORY-1168), avant le code** — branche `MNV-1168` de `prospera-bilan-service` (départ
+  `origin/dev` `e9d89db`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration**, aucune collection, aucun
+  module, aucune dépendance. Communs touchés : **`scripts/referentiels/build.mjs`** (une entrée `zone-franche-togo@1.1`,
+  aucune règle du générateur ne change ; les sources de `@2.4` de B — plan, table — et de `@2.2` — postes, notes — sont
+  **lues**, jamais écrites) ; **`referentiel-registry.ts`** (une entrée, empreinte épinglée `83413c4a…`) ;
+  **`regles-consolidation-registry.ts`** (le pont : `zone-franche-togo@1.1`) ; les specs qui énumèrent les paquets
+  (catalogue, méta, cohérence et empreintes, consolidation, marqueurs, gardes, prévisionnel) et
+  `test/referentiels-catalogue.e2e-spec.ts` (dix-sept paquets). Fichiers de C : l'artefact neuf et sa spec. Aucun fichier
+  de B ; aucun artefact existant ne change d'un octet (le générateur réécrit les seize autres à l'identique). Si B
+  ajoute un paquet entre-temps, le rebase recompte les paquets.
 
 - **FUSIONNÉ (2026-11-27, prospera-fiscal-service#99, `dev` `31dd81f`, sur `origin/dev` `eff2afe`, qui n'a pas bougé
   pendant les preuves ; head `aa22bc4`), conforme à l'annonce ; la suite complète (specs et e2e de D comprises) verte sur la
@@ -1438,6 +1485,20 @@ seulement.
   clés, plus celles de l'IRPP et de la CNSS (voir « ⚠ Contrats »).
 
 ## ⚠ Contrats
+
+- **2026-12-01 (STORY-1168), ANNONCÉ avant le code** — **`zone-franche-togo@1.1`, un référentiel packagé de plus**
+  (`prospera-bilan-service`, dossier de C : les paquets de la zone franche). Fiche : `stories/STORY-1168.md`
+  (D-1168-1 → 5). **Aucune route, aucun champ, aucun code de refus, aucun événement, aucune migration ne change.**
+  - **Le paquet** : la présentation de `syscohada-revise@2.4` (cascade corrigée en `@2.2` : `AD`/`AI`/`AQ` en
+    sous-totaux ; 185/188 de `@2.3` ; plan officiel complet et 404/413/415 de `@2.4`) et le paquet fiscal dérogatoire de
+    `@1.0`, inchangé ; sha256 annoncé `83413c4a77bfd3928ffb5956c0882772ca279496889ef8401a37f932820d4e50` (confirmé à la
+    publication). Une entité en zone franche obtient enfin une liasse `valide: true` (constat de 1118).
+  - **`zone-franche-togo@1.0` reste servi à l'octet** (`58e5bc99…`) ; aucun autre artefact ne bouge. `GET
+    /api/v1/referentiels` publie **dix-sept** paquets. Rien ne bascule seul : une organisation reçoit `@1.1` par son
+    octroi (entitlement), jamais « la dernière version ».
+  - **Pas de recopie dans `balance-service`** (la zone franche n'y est pas packagée, comme `@1.0`).
+  - **→ D** (`dossier-service`, prêté à D) : le miroir des paquets ; **→ B** (catalogue) : la transcription des couples
+    packagés et le dépôt de la version (« Demandes aux autres groupes »).
 
 - **2026-12-01 (STORY-1167), PUBLIÉ** (fiscal #100, `dev` `9ab5245`) — conforme à l'annonce, sans écart de contrat.
   Précisions : le fait est écrit à l'outbox sous la session de la transition **avant** ses actes (une panne du journal
