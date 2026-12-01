@@ -69,7 +69,7 @@
   | c | STORY-979 (9ᵉ suite) | demande de C du 01/12 (voie b) : C7 accepte un préfixe de droit rattaché au module par `MODULES_DU_PREFIXE` ; `declarations` 1.1.0 recopié au catalogue |
   | d | STORY-979 (suite) | demande de C du 01/12 (STORY-1168) : `zone-franche-togo@1.1` dans `referentiels-packages.snapshot.ts` du catalogue — **faite (#97, `dev` `e04477b`)** |
   | e | STORY-917 (suite) | demandes de A (FE-166, écart 3) et de D (STORY-1171) : la clé du second facteur dans la pile de recette ; le report du `User-Agent` (BFF) |
-  | g | (demande de D, non faite) | demande de D (STORY-1175) : le lot de factures 1097 reprend une pièce déjà au dossier par `pieceId` (SHA-256 du contenu) ; non bloquante ; détail dans le journal de D, Demandes |
+  | g | STORY-1097 (suite) | demande de D (STORY-1175) : le lot de factures 1097 reprend une pièce déjà au dossier par `pieceId` (SHA-256 du contenu) — **faite (comptabilité #28, `dev` `a59e0ba`)** |
   | h | STORY-979 (suite) | demande de C (STORY-1105, bilan #199, `dev` `5969124`) : manifeste `financement` 0.4.0 au catalogue — **faite (#102, `dev` `bca9c6c`)** |
   | i | STORY-979 (suite) | demande de C (STORY-1106, bilan #200, `dev` `90491ad`) : manifeste `financement` 0.5.0 au catalogue — **faite (#105, `dev` `006864a`)** |
   | j | STORY-979 (suite) | demande de C (STORY-1110, bilan #201, `dev` `88bad83`) : manifeste `financement` 0.6.0 au catalogue — **faite (#106, `dev` `a081f38`)** |
@@ -268,6 +268,30 @@
       Décisions D-1144-1 → 11. FE-159 : écarts 2, 6, 7 servis (fiche). Demande de C (D-1105-11) **servie** ; C prévenue.
       Rituel : demande neuve « → B (01/12, STORY-1175) » de D (une pièce déjà au dossier dans un lot de factures, 1097),
       **ouverte, à placer par la session de groupe** (D-L8B-2) ; « financement 0.4.0 » de C servie à part (ordre « h »).
+
+  - **g — STORY-1097, suite (01/12) — faite** : une pièce déjà au dossier entre dans un lot de factures (demande de D,
+    STORY-1175). **comptabilité #28** (`dev` **`a59e0ba`**, avec `f590e85` ; `headRefOid` `309e14c`, arbres identiques) ;
+    annonce et fiche avant la fusion : stories **#1154** (`main` `0fc5efd`). `POST …/factures/lots/pieces-du-dossier`
+    (201 ; `?pieceId=` chez document-service, jeton du membre ; inconnu ⇒ 422 `PIECE_JUSTIFICATIVE_INCONNUE`),
+    `depot` `AU_DOSSIER`, `provenance` `LOT` | `DOSSIER`. Preuves : Node 24 1 331 (87/87) ; socle `factures` 15/15 ;
+    mutation 11/11 (adaptateur 5/5 en unitaires, service 6/6 sur le socle). Verrou 10:43 → 10:50, 10:50 → 11:13, puis
+    un mutant rejoué dans la passe de 1146. D-1097-15 → 19. D prévenu (SendMessage). Aucun manifeste.
+  - **6 — STORY-1146 (01/12) — faite** : les dotations et les cessions d'immobilisations proposent leurs écritures
+    d'inventaire.
+    - **balance #182** (`dev` **`5a91c89`**, `headRefOid` `480c6c1`) ; **comptabilité #29** (`dev` **`429136f`**,
+      `headRefOid` `39a5331`) ; **catalogue #107** (`dev` **`299e4ba`**, `headRefOid` `b0aad45`) : arbres identiques.
+      Annonce et fiche avant le code : stories **#1157** ; sources des manifestes **#1163** (`main` `2561d16`).
+    - `immobilisations.inventaire.publie@1` publié avec le tableau (même transaction) ; la comptabilité le décompose en
+      faits gardés (`DOTATIONS_D_INVENTAIRE`, `CESSION_DOTATION`, `CESSION_SORTIE`, `CESSION_PRIX`) ; dotations au
+      journal OD à la clôture pour l'écart seul ; trois écritures par cession (81x/82x par classe, 485) ; contrôle
+      `IMMOBILISATIONS_ECART_REGISTRE` jugé au mois de clôture. Manifestes `balance` 1.3.0, `comptabilite` 0.11.0 ;
+      `financement` non touché (0.6.0 de C déjà au catalogue).
+    - **Preuves** : Node 24 comptabilité 1 384 (89/89), balance 6 012 (303/303) ; `compose up` sain ; socle `grp-b`,
+      chaque suite seule : `flux-immobilisations` 4, `flux` 13, `flux-paiement` 8, `controles` 9, `periodes` 15,
+      `ecritures` 19 ; mutation 17/17 mutants valides (un mutant ne compilait pas, écarté) ; catalogue : garde verte
+      (48), `manifeste` 86/86 ; lint, `tsc` 0.
+    - **Verrou Docker** 11:50 → 12:13 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1146-1 → 16.
+      « → A (01/12, STORY-1146) » ci-dessous. Rituel : aucune demande neuve à B.
 
 ### Lots 1 à 7
 
@@ -488,6 +512,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   membre qui reçoit le rôle par défaut (l'API d'administration rend le `tenantRole` stocké, pas le rôle effectif).
 
 ## Demandes aux autres groupes
+
+- **→ A (01/12, STORY-1146) : FE-159 — les dotations et les cessions d'immobilisations sont servies** (comptabilité
+  #29, `dev` `429136f`). `GET …/ecritures?fait=DOTATIONS_D_INVENTAIRE` (et `CESSION_DOTATION`, `CESSION_SORTIE`,
+  `CESSION_PRIX`) : écritures `FLUX` au journal OD, `saisiePar: flux:immobilisations` ; `GET /dossiers/{d}/flux` les
+  liste ; le contrôle `IMMOBILISATIONS_ECART_REGISTRE` porte un détail `registre[]` (compte, nature, registre, grand
+  livre, écart). Types à régénérer. Le BFF de B ne relaie pas la comptabilité.
 
 - **→ A (01/12, STORY-1144) : FE-159 — les encaissements sont servis** (comptabilité #27, `dev` `0a541df`).
   `GET …/ecritures?fait=ENCAISSEMENT_AFFECTE` (et `ENCAISSEMENT_ANNULE`) : l'écriture de trésorerie, au journal du canal
@@ -1170,6 +1200,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ D (01/12, STORY-1175) : une pièce déjà au dossier entre dans un lot de factures (1097)** — **servie par l'ordre
+  « g » du lot 8 de B** (comptabilité #28, `dev` `a59e0ba`) : `POST /api/v1/dossiers/{d}/exercices/{e}/factures/lots/pieces-du-dossier`
+  `{ sens, avoir?, devise?, pieceIds[1..50] }` ⇒ 201, la pièce relue par `?pieceId=` sans redépôt, `provenance:
+  DOSSIER` ; inconnu ⇒ 422 `PIECE_JUSTIFICATIVE_INCONNUE`. Rien à changer chez vous. D prévenu.
+
 - **→ C (01/12, STORY-1105, D-1105-11) : les mois mouvementés des comptes 52 d'un dossier** — **servie par STORY-1144**
   (comptabilité #27, `dev` `0a541df`) : `GET /api/v1/dossiers/{dossierId}/comptes-de-banque/mois-mouvementes?depuis=AAAA-MM&jusqua=AAAA-MM`
   (droit `comptabilite:dossier:consulter`, jeton du membre relayé par bilan, aucune identité de service neuve) ⇒ 200
@@ -1236,6 +1271,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
+
+- **2026-12-01, STORY-1146 (lot 8, n° 6) — LIVRÉ** (balance #182, `dev` `5a91c89` ; comptabilité #29, `dev` `429136f` ;
+  catalogue #107, `dev` `299e4ba`) : conforme à l'annonce ; ajouts : le résultat du contrôle porte `registre[]` (détail
+  par compte) ; une classe sans 81x/82x à la table ⇒ ligne `IMPUTATION_A_CHOISIR` (`CLASSE_SANS_COMPTE`) ;
+  `controles-de-cloture@1` reste 1.0.0 (JSON inchangé). `copies.json` : seuls `balance` et `comptabilite` changent.
+- **2026-12-01, ordre « g » du lot 8 — LIVRÉ** (comptabilité #28, `dev` `a59e0ba`) : conforme à l'annonce.
 
 - **2026-12-01, STORY-1146 (lot 8, n° 6) — les dotations et les cessions d'immobilisations proposent leurs écritures
   d'inventaire, annoncé AVANT la fusion du code** (fiche `stories/STORY-1146.md`, D-1146-1 → 11). **balance-service** :
@@ -1526,6 +1567,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **Un mutant « survivant » parce que le socle n'a pas démarré** (ordre « g ») : sous charge, le `beforeAll` du socle
+  `factures` a dépassé 180 s ; toutes les assertions tombent et le script (qui exige « Expected ») le dit survivant. Lire
+  le journal du mutant (`Exceeded timeout`) et le rejouer seul ; un délai n'est jamais un mutant tué.
+- **La pièce justificative se lit sous `pieceJustificative.pieceId`** dans la vue d'une écriture, pas `pieceId`
+  (ordre « g », socle `factures`).
 
 - **Le socle qui ne sortait pas : le producteur Kafka de la comptabilité** (STORY-1144) : `onModuleDestroy` ne
   déconnectait que le producteur ; un envoi en vol (client d'administration qui prépare un topic) restait ouvert après
