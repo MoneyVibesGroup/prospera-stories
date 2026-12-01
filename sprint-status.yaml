@@ -303,6 +303,17 @@ reserved_ranges:
       main 4dad6ff). Sur ged.quota.depasse, cloche et e-mail aux TENANT_ADMIN actifs de ORGANISATION_PLATEFORME_ID (modèle
       archives-quota-depasse-plateforme : nom et pays du cabinet, volume, quota ; clé archives:<eventId>:plateforme) ;
       garde du passage entre organisations. Node 24, mutations 25/25, pile grp-d 29/31 (fiche). Suivante : STORY-1178.
+  - range: "STORY-1178"
+    status: "done"
+    owner: "Groupe D, lot 8 n° 7 — les commentaires sur une pièce, une demande ou une écriture (document-service module echanges, notification ; EPIC-278, 5 points)"
+    source_doc: "prospera-stories/stories/STORY-1178.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-01 — prospera-ocr-service#51 (dev 16af99a), prospera-notification-service#100 (dev 78f9bef) ;
+      annonce avant le code (docs #1192, main ee1826e). Un fil par objet (pièce, demande, écriture lue chez la comptabilité
+      avec le jeton du membre), lu ou non lu par lecteur, mentions prévenues au seul membre qui a accès (notification),
+      client borné aux objets qu'il voit, jamais un fil d'écriture ; aucun effacement. Node 24 : document 139/139 suites (garde des contrats corrigée), e2e 21/21 (308), tsc ; notification 311/311 (5 009), e2e 20/20 (297), tsc. Mutations 54/54 (document 33, notification 21 ; 17 réécrites qui ne compilaient pas, une équivalente écartée). Pile grp-d 53/53 + rejeu 1/1 (relancée après correction d'un contrôle du script), 0 secret sur 37. Q-D-46, 47.
+      Suivante : STORY-1179.
   - range: "STORY-1171"
     status: "done"
     owner: "Groupe D, lot 8 n° 1 — la double authentification : s'inscrire, se connecter, codes de secours (auth-service, prêté par B ; EPIC-277, 8 points ; D-L8-6)"

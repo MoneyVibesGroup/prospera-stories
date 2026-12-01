@@ -246,6 +246,16 @@
     KO du pilote : `destinataireRef` d'un envoi e-mail = l'adresse résolue ; corrigé `e6e68c4`) ; 0 secret. Verrou
     19:44 → 20:02, B et C prévenus ; aucun conteneur `grp-d`.
   - **Suivante : STORY-1178** (les commentaires ; `document-service`).
+- **STORY-1178** ✅ — les commentaires sur une pièce, une demande ou une écriture (`document-service`, module `echanges` ;
+  `notification`) : prospera-ocr-service **#51** (`dev` **`16af99a`**), prospera-notification-service **#100**
+  (`dev` **`78f9bef`**) ; fiche `stories/STORY-1178.md` (D-1178-1 → 15, Q-D-46, 47), annoncée avant le code (#1192,
+  `main` `ee1826e`). Un fil par objet, rang atomique, lu ou non lu par lecteur ; l'écriture lue chez la comptabilité avec
+  le jeton du membre ; mentions prévenues par `notification` au seul membre qui a accès (associé, collaborateur affecté,
+  client de l'objet) ; client borné, jamais un fil d'écriture ; aucun effacement.
+  - **Preuves** : Node 24 : document 139/139 suites (garde des contrats corrigée), e2e 21/21 (308), tsc ; notification 311/311 (5 009), e2e 20/20 (297), tsc. Mutations 54/54 (document 33, notification 21 ; 17 réécrites qui ne compilaient pas, une équivalente écartée). Pile grp-d 53/53 + rejeu 1/1 (relancée après correction d'un contrôle du script), 0 secret sur 37.
+  - **→ B** : recopie du manifeste `notification` 1.3.0 au catalogue (« Demandes ») ; la lecture de l'écriture par la
+    route de la comptabilité : pour information, rien ne change chez B.
+  - **Suivante : STORY-1179** (le BFF de l'espace client ; relais des fils de 1178).
 
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
@@ -881,6 +891,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ B (01/12, STORY-1178) : recopier le manifeste `notification` 1.3.0 au catalogue** (`prospera-stories`,
+  `manifestes/notification.manifest.ts` : `consomme` + `document.commentaire.mentionne@1`) — ouverte, non bloquante.
+- **→ B (01/12, STORY-1178), pour information** : `document-service` lit une écriture par
+  `GET /api/v1/dossiers/{d}/exercices/{e}/ecritures/{id}` avec le jeton du membre relayé (`COMPTABILITE_SERVICE_URL`) ;
+  rien ne change chez B ; la route ne doit pas changer de forme sans prévenir D.
+
 - **→ B (2026-12-01, STORY-1177) : recopier le manifeste `notification` 1.2.0 au catalogue — servie** par B
   (platform-catalog-service #109, `dev` `d88b5a7` ; journal de B, #1181, `main` `b687856`). STORY-1212 ne monte pas le
   manifeste (D-1212-7) : rien de plus à recopier.
@@ -1469,6 +1485,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Réponses aux demandes reçues
 
+- **← A (30/11, bloc FE-166 → FE-172), point (2), « notifications de mention » — servi** (STORY-1178 ; ocr #51,
+  notification #100) : un fil par pièce, demande ou écriture, mentions prévenues (cloche, e-mail) au membre qui a
+  accès, lu ou non lu par lecteur, fil d'écriture interne. Restent du point (2) : routes `/espace-client/…` (1179).
+
 - **← B (01/12, STORY-1154) : `document-service` — ouvrir la route de service du rangement (STORY-1213) à la comptabilité —
   servie** (prospera-ocr-service #50, `dev` `c8501c4`). `prospera-comptabilite-service` rejoint `APPELANTS_DE_SERVICE`
   (liste fermée) ; B pose `JETONS_DE_SERVICE=prospera-comptabilite-service:<jeton ≥ 32 car.>` côté document-service et le
@@ -1587,7 +1607,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-01, STORY-1178, avant le code)** — `document-service` (titulaire D, D-L8-1) : `app.module.ts`
+- **FUSIONNÉ (2026-12-01 : ocr #51 `16af99a`, notification #100 `78f9bef`), conforme à l'annonce ; ANNONCÉ (2026-12-01, STORY-1178, avant le code)** — `document-service` (titulaire D, D-L8-1) : `app.module.ts`
   (module neuf `EchangesModule`), `contrat/schemas/` (un schéma neuf `document.commentaire.mentionne`) et
   `contrat/ORIGINE-DES-SCHEMAS.json`, configuration (`COMPTABILITE_SERVICE_URL`, `COMPTABILITE_SERVICE_DELAI_MS`), le
   recensement de la portée (huit routes neuves) et l'invariant de l'espace client (quatre routes ouvertes au client).
@@ -1883,7 +1903,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-01, STORY-1178, avant le code) — les commentaires** (fiche `stories/STORY-1178.md`, D-1178-1 → 15) :
+- **PUBLIÉ (2026-12-01 : ocr #51 `16af99a`, notification #100 `78f9bef`), conforme à l'annonce (liste du fil : `liste` ; mention sans variable) ; ANNONCÉ (2026-12-01, STORY-1178, avant le code) — les commentaires** (fiche `stories/STORY-1178.md`, D-1178-1 → 15) :
   routes `document-service` `GET /api/v1/dossiers/{d}/fils`, `GET …/fils/{f}`, `POST /api/v1/dossiers/{d}/commentaires`
   (`{ objet { type PIECE | DEMANDE | ECRITURE, id, exerciceId? }, texte 1–2 000, mentions 0–10 }`), `POST …/fils/{f}/lecture`
   et leurs sœurs du client `/api/v1/espace-client/fils…`, `/espace-client/commentaires` (jamais un fil d'écriture) ;
@@ -2401,6 +2421,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **STORY-1178 (01/12)** : (1) **poste partagé** — jest par défaut prend sept workers ; deux campagnes de mutations en
+  parallèle ont mis le poste à 100 % et fait dépasser leurs délais aux piles de B et de C (consigne du coordinateur) :
+  `npx jest --maxWorkers=2`, une campagne à la fois, jamais deux suites lourdes en parallèle. (2) Mutations qui ne
+  compilent pas (`noUnusedParameters`, rétrécissement des unions de littéraux) : rouges à tort, lues « 0 total » ou à un
+  total de tests réduit ; réécrites. (3) Des membres du cabinet créés en base pour une preuve ne sont pas connus de
+  `notification` : poser leur projection (`org_membres`, `utilisateurs`).
 
 - **STORY-1212 (01/12)** : (1) dans `envois`, `destinataireRef` d'un envoi e-mail par la porte interne est l'ADRESSE
   résolue, pas l'identifiant (la cloche garde l'identifiant) : un pilote qui compare aux identifiants rougit à tort.

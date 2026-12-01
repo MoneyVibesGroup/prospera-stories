@@ -1,6 +1,6 @@
 # STORY-1178 : les commentaires sur une pièce, une demande ou une écriture
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-01) — lot 8 de D, n° 7
+Status: done — livré le 2026-12-01 (prospera-ocr-service #51, `dev` `16af99a` ; prospera-notification-service #100, `dev` `78f9bef`) ; fiche et contrat annoncés avant le code (prospera-stories #1192, `main` `ee1826e`) — lot 8 de D, n° 7
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 7. « Fini quand » : un fil par objet ; auteur, date,
 mention d'un membre ; lu ou non lu ; un commentaire ne modifie jamais l'objet ; le client ne commente que les objets de
@@ -98,7 +98,7 @@ point (2) « notifications de mention ») est servie par cette story.
   nom, une coordonnée. Schéma source dans `contrat/schemas/`.
 - **D-1178-11 — `notification` prévient le mentionné** (groupe `notification-commentaires`, clé
   `commentaire-mention:<eventId>`) : cloche et e-mail par la porte interne ; modèle système `commentaire-mention`
-  (fr, en ; variable `objet` : « une pièce », « une demande de pièces », « une écriture » ; ni texte, ni nom, ni
+  (fr, en ; **aucune variable**, amendé au code : l'objet aurait exigé un texte par langue ; ni texte, ni nom, ni
   lien). Règle : compte client du dossier ⇒ prévenu si `porteeClient` le couvre (`TOUS` ; `DIRIGEANTS_ET_DEPOSANT` :
   dirigeant, ou salarié déposant) ; sinon associé (`TENANT_ADMIN`) ⇒ prévenu ; sinon collaborateur ⇒ prévenu s'il est
   dans `collaborateurs` ; sinon rien. Lecture d'auth non configurée ou en panne : les mentions de membres du cabinet
@@ -137,6 +137,78 @@ point (2) « notifications de mention ») est servie par cette story.
   `KAFKA_COMMENTAIRES_GROUP_ID` (notification, défaut `notification-commentaires`).
 - Manifeste `notification` 1.3.0 (`prospera-stories`, `manifestes/`) : `consomme` gagne
   `document.commentaire.mentionne@1` ; → B : recopie au catalogue.
+
+## Livré
+
+- **`document-service`** (#51, `dev` `16af99a`) : module `echanges` — `commentaire.ts` (domaine pur : objet,
+  texte, mentions, portée client, non-lus, fait), `echanges.repository.ts` (trois collections, index uniques, aucune
+  suppression), `objets-du-dossier.ts` (pièces et demandes LUES seulement ; publication par l'outbox),
+  `source-des-ecritures.ts` (adaptateur HTTP de la comptabilité, jeton du membre relayé), `commentaires.service.ts`,
+  `commentaires.controller.ts` (quatre routes du cabinet, quatre du client), schéma source
+  `contrat/schemas/document.commentaire.mentionne.json`, `DossierGate.collaborateursDuDossier`, gardes (aucune
+  suppression, lectures seules des objets), recensement de la portée et invariant de l'espace client. Conforme à
+  l'annonce, à deux noms près : la liste des commentaires d'un fil lu s'appelle `liste` (le nombre reste
+  `commentaires`), et `CommentaireEcritDto` rend `{ fil, commentaire }`.
+- **`notification`** (#100, `dev` `78f9bef`) : domaine `commentaires/mentions.ts` (lecture stricte du fait,
+  règle `deciderDesMentions`), module `commentaires` (consommateur, `PrevenirMentionnesService` ; l'adaptateur
+  `ClientsDuDossierHttp` de 1177 réutilisé), modèle système `commentaire-mention` (cloche, e-mail ; fr, en), gardes
+  d'inventaire (11 consommateurs, 51 modèles). Conforme à l'annonce (sans variable, D-1178-11 amendée).
+- **Manifeste `notification` 1.3.0** (`prospera-stories`, `manifestes/`) : `consomme` + `document.commentaire.mentionne@1` ;
+  → B : recopie au catalogue.
+
+## Preuves
+
+Node 24 (étage `verification`, archives des branches) : `document-service` unitaires 138/139 suites sur `dfc9418` (la
+garde des contrats de `ged` ne comptait pas le schéma neuf : corrigée `caa1216`, verte sur l'archive LF), e2e 21/21
+(308 tests), `tsc` du build ; `notification` unitaires 311/311 suites (5 009 tests), e2e 20/20 (297), `tsc` du build.
+Unitaires ciblés sous Node 25 (commentaires 15/15 e2e, recensement de la portée, invariant de l'espace client).
+**Mutations 54/54 rouges** (document 33 : domaine, service, adaptateur de la comptabilité, objets, porte ; notification
+21 : lecture du fait, règle d'accès, service) ; 17 mutations qui cassaient la compilation réécrites, une survivante tuée
+par un test (`dfc9418`), une équivalente écartée (le filtre `ECRITURE` du client en tête de `lister`). Lint des fichiers
+touchés. **Pile `grp-d`** (auth `origin/dev` 776b295, document `caa1216`, notification `784cf0a`, images runtime,
+comptabilité simulée au contrat de STORY-962 ; les trois services healthy, §1.5) : **53/53 + rejeu 1/1** sur MongoDB,
+Kafka et mailhog réels — vrais jetons (associée, collaborateur affecté, collaboratrice non affectée, associé de B,
+trois clients activés) ; commentaire → fait dans l'outbox (sans texte, collaborateurs, portée client, déposant) → cloche
+et e-mail à Komlan (dirigeant, déposant) et Awa (associée), **ni Efua (non affectée), ni Ama (autre dossier), ni Afi
+(salariée, pas sa pièce)** (journal `MENTION_HORS_DOSSIER` 7 : 4 hors du dossier, 3 client sans accès à l'objet) ;
+e-mails sans texte, identifiant ni lien ; lu ou non lu par lecteur (Komlan 1 → 0, réponse rang 2, non-lus du cabinet) ;
+**deux lecteurs simultanés** (200, 0 non-lu chacun ; une lecture par lecteur en base) ; **un même lecteur, cinq premiers
+marquages simultanés** (tous 200, une seule ligne) ; **deux premiers commentaires simultanés** sur la demande (un seul
+fil, rangs 1 et 2) ; l'écriture lue chez la comptabilité **avec le jeton du collaborateur** (sub vérifié), fil interne,
+mention d'Awa seule, Komlan n'y entre pas (404), écriture hors de la portée comptable 404, comptabilité en panne 503,
+rien d'écrit ; **lecture croisée** (associé de B, collaboratrice non affectée : 404 au corps identique ; client d'un autre
+dossier : 404 ; 403 croisés) ; dossier archivé 409 ; la demande commentée identique à l'octet, la pièce garde son
+identité (seule la lecture automatique écrit `statut`, `updatedAt`, `confianceGlobale`) ; aucune route ne modifie ni
+n'efface un fil ; **le fait rejoué sur Kafka : aucun envoi de plus**. **0 secret sur 37** dans les journaux des trois
+conteneurs ; aucun texte de commentaire. Première passe 51/52 : le contrôle « pièce identique à l'octet » du script
+ignorait que la lecture automatique écrit la pièce — script corrigé (différence par clé), preuve relancée verte. Verrou
+Docker : 22:41 → 22:52 (Node 24), 22:52 → 23:03 (pile), 23:06 → 23:11 (relance) ; rendu par `trap`, B et C prévenus ;
+aucun conteneur `grp-d`. Arbres de `dev` identiques aux branches éprouvées (document rebasée sur `ce528eb`, sans
+fichier commun touché par lui).
+
+## Pièges
+
+- **Poste partagé à 100 % de CPU (consigne du coordinateur, 01/12 22:05)** : jest lancé par défaut prend un worker par
+  cœur moins un (7 ici) ; deux suites ou deux campagnes de mutations en parallèle ont fait dépasser leurs délais aux piles
+  Docker de B et de C. Désormais : `npx jest --maxWorkers=2`, les mutations une campagne à la fois, jamais deux suites
+  lourdes en parallèle.
+- **Mutations qui ne compilent pas** : `noUnusedParameters`, `noUnusedLocals` et le rétrécissement des unions de
+  TypeScript (`'jamais'` comparé à une union de littéraux, un `!== 'TOUS'` après un `=== 'TOUS' ||`) font rougir une
+  suite par « failed to run » : 9 mutations de `document` et 8 de `notification` réécrites (rougeur lue comme « 0 total »
+  ou comme un total de tests plus petit que celui de la campagne). Une mutation équivalente (le filtre `ECRITURE` du client
+  en tête de `lister`, doublé par la visibilité) est écartée et nommée.
+- **Membres du cabinet créés en base pour une preuve** : ils n'émettent aucun fait `identity.*` ; `notification` ne les
+  connaît pas (`org_membres`, `utilisateurs`) tant que la preuve ne pose pas leur projection.
+
+## Nommé pour plus tard
+
+- **STORY-1179** : le BFF relaie `/espace-client/fils…` et `/espace-client/commentaires` ; le lien du fil dans la
+  cloche et l'e-mail de la mention (écrans de A).
+- Les noms des auteurs (l'écran les résout) ; la pagination au-delà de 500 commentaires ; un fil par ligne de demande
+  (aujourd'hui le fil de la demande) ; prévenir les participants d'un fil d'un commentaire neuf sans mention.
+- La vérification de la mention à l'écriture (`document` ne connaît ni les associés ni les comptes client d'un dossier :
+  la décision est prise chez `notification`, D-1178-9) ; la preuve contre la vraie route de la comptabilité (pile de B ;
+  la pile de D joue une comptabilité simulée au contrat de STORY-962).
 
 ## Suivante
 
