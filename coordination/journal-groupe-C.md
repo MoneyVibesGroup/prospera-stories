@@ -525,6 +525,16 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **ANNONCÉ (2026-12-01, STORY-1111), avant le code** — branche `MNV-1111` de `prospera-bilan-service` (départ
+  `origin/dev` `88bad83`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration** (champs neufs du dossier
+  absents ⇒ `null`), aucune dépendance. Communs touchés : **`src/modules/bilan/bilan.module.ts`** (exporte
+  `JeuHypothesesService` : la projection construite et le prudent créent un jeu du prévisionnel ; une ligne) ; les
+  **gardes de compte** des contrôleurs nichés (`read-models/guards/dossier-scope.invariant.spec.ts`,
+  `test/bilan-dossier-portee-collaborateur.e2e-spec.ts` : `FinancementAidesController`) ; **`src/vendor/manifestes/
+  financement.manifest.ts`** et **`ORIGINE.json`** (copie à l'octet de 0.7.0). Le moteur du prévisionnel
+  (`modules/bilan/projection/projection.service.ts`, dossier de C) gagne le simulateur, `projeterAvecEmprunts` inchangé au
+  franc. B prévenu.
+
 - **FUSIONNÉ (2026-12-01, prospera-bilan-service#201, `dev` `88bad83`, sur `origin/dev` `90491ad`, qui n'a pas bougé
   pendant les preuves ; head `9214287`, arbre identique)**, conforme à l'annonce (communs : gardes de compte 35/30 et 30/18,
   copie du manifeste 0.6.0 et `ORIGINE.json`). Aucune migration. B prévenu avec le SHA ;
@@ -597,6 +607,23 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1111), ANNONCÉ avant le code** — **les aides à la décision du dossier de financement**
+  (`prospera-bilan-service`, dossiers de C `modules/financement` et `modules/bilan/projection/`). Fiche :
+  `stories/STORY-1111.md` (D-1111-1 → 9 de A, D-1111-10 → 23 du 01/12). Manifeste M49 **0.7.0** : quatre lectures et la
+  simulation (qui n'écrit rien) dans `routesLectureSeule`, **aucun droit neuf, aucun fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /hypotheses/suggestions`, `GET /hypotheses/credibilite`, `GET /montant-soutenable`, `POST /simulations/differe`
+    (200), `GET /scenarios/comparaison` (consulter) ; `POST /projection/depuis-historique` (201), `POST
+    /montant-soutenable/appliquer` (200) et `DELETE` (200), `POST /projection/prudent` (201) (préparer, brouillon seul).
+  - **Champs** : `scenarioPrudent` (`{ hypothesesId }`, `PATCH`, création, correction d'un `REMIS`) ; `verdict: { mot,
+    seuil }` sur chaque valeur de `…/indicateurs` (ajouté) ; `ventilationExploitation: PROJET_DES_L_ACQUISITION` servi
+    par `…/tresorerie-mensuelle` quand le jeu retenu est celui de la projection construite (D-1111-20).
+  - **Refus neufs** : 409 `PROJECTION_DEJA_RETENUE`, `AUCUN_AJUSTEMENT` ; 422 `HISTORIQUE_INSUFFISANT`,
+    `AUCUN_MONTANT_SOUTENABLE`, `PRET_DU_PROJET_ABSENT`, `PROJECTION_NON_CONSTRUITE` ; 400 `DIFFERE_INVALIDE` (code de
+    1084). Piste : `FINANCEMENT_MODIFIE`, gestes `PROJECTION_CREEE`, `PRUDENT_CREE`, `MONTANT_AJUSTE`, `MONTANT_RETABLI`.
+  - **À B** : recopie de 0.7.0 au catalogue, à l'annonce de la fusion (SHA de bilan). **À A** (FE-157) : les formes de
+    D-1111-12 → 19, les valeurs de référence recalculées (D-1111-23), `MAINTENANCE_NON_SAISIE` (les investissements de
+    maintenance de la maquette sont des valeurs de démonstration).
 - **2026-12-01 (STORY-1110), PUBLIÉ** (bilan #201, `dev` `88bad83`) — conforme à l'annonce ; manifeste 0.6.0 sha256
   `86b6d8e8993fb21be1ebb17dd4dc405be718226bd50ec95b69c9b97b14f9faa3`. **B** prévenu avec le SHA (recopie au catalogue),
   **D** informé (mode `TABLEAU`). Annonce :

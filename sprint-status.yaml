@@ -1893,13 +1893,17 @@ reserved_ranges:
       D-L8-1), aucune migration. AVANT : RÉSERVÉ (A, 21/11) — décision de l'utilisateur 21/11 : plan mensuel exigé pour une
       jeune société. Valeurs de référence : ouverture 765 910 au 01/04/2026, décembre 2 772 076. 5 pts.
   - range: "STORY-1111"
-    status: "RÉSERVÉ"
-    owner: "À placer au prochain plan — les aides à la décision : hypothèses suggérées depuis l'historique, projection créée depuis l'historique, crédibilité, montant soutenable, simulation de différé, scénario prudent ; bilan-service, moteur du prévisionnel. Écran : FE-157."
+    status: "in-progress"
+    owner: "Groupe C, lot 8 n° 9 — les aides à la décision : hypothèses suggérées depuis l'historique, projection créée depuis l'historique, crédibilité, montant soutenable, simulation de différé, scénario prudent ; bilan-service, moteur du prévisionnel. Écran : FE-157."
     source_doc: "prospera-stories/stories/STORY-1111.md"
     reserved_on: "2026-11-21"
     note: >
-      Valeurs de référence : couverture 1,76 / 1,56 / 1,65 ; soutenable 20 492 000 ; prudent négatif en 2027 (-754 142), +687 296
-      avec 6 mois de différé. 13 pts. NON SLOTTÉE.
+      EN COURS le 2026-12-01 — fiche mise à jour avant le code (D-1111-10 → 23) ; contrat annoncé (« ⚠ Contrats » du
+      journal de C) : suggestions, projection depuis l'historique, crédibilité, montant soutenable (et ajustement
+      réversible), simulation du différé, prudent et comparaison, verdicts des indicateurs, manifeste M49 0.7.0 ; communs
+      annoncés (« ⚠ Communs », D-L8-1), aucune migration. AVANT : RÉSERVÉ (A, 21/11). Valeurs de référence de la maquette :
+      couverture 1,76 / 1,56 / 1,65 ; soutenable 20 492 000 ; prudent négatif en 2027 (-754 142), +687 296 avec 6 mois de
+      différé (recalculées par le moteur, D-1111-23). 13 pts.
   - range: "STORY-1101 → STORY-1102"
     status: "RÉSERVÉ"
     owner: "À placer au prochain plan — salle des cabinets du 19/11 : 1101 les douze mois déclarés sur dimana face à la liasse (fiscal-service) ; 1102 le premier dépôt réel, une liasse acceptée sur GUDEF et un mois sur dimana, chez un cabinet pilote (recette de terrain). Écran : FE-081."
