@@ -105,6 +105,15 @@
 //   facture) ; elle se reporte au premier jour ouvert d'un geste explicite (`dateDOrigine`, `reporter`), jamais en
 //   silence. La clôture de l'exercice exige tous ses mois clos (`PERIODES_NON_CLOSES`). Collections
 //   `clotures_de_periode` et `reouvertures_de_periode`, en ajout seul.
+// - Contrôles avant de clore un MOIS (STORY-1148) : codes, gravités, règles et comptes déclarés par référentiel
+//   (`controles-de-cloture@1`, une donnée versionnée). Bloquants : brouillard du mois, caisse ou monnaie électronique
+//   créditrice un jour du mois, virements internes (585) non soldés. À expliquer, levés par un motif écrit à la piste
+//   (`CONTROLE_LEVE`, lié à l'empreinte du constat) : compte d'attente, dettes sociales après la date de paiement, client
+//   créditeur, fournisseur débiteur, banque sans état de rapprochement du mois, écart registre des immobilisations,
+//   cohérence de la TVA (tolérance réglée par dossier). La clôture d'un mois refuse `CONTROLES_BLOQUANTS`, puis
+//   `POINTS_A_EXPLIQUER`. Lire : `comptabilite:dossier:consulter` ; lever : `comptabilite:ecriture:valider` ; régler la
+//   tolérance : `comptabilite:periode:cloturer` (aucun droit neuf). Collections `levees_de_controle` et
+//   `reglages_des_controles`, en ajout seul.
 
 export const MANIFESTE_COMPTABILITE = {
   code: 'comptabilite',
@@ -119,7 +128,9 @@ export const MANIFESTE_COMPTABILITE = {
   // publié `comptabilite.facture.desinscrite` (le brouillard né d'une facture est abandonné, STORY-1124 de B).
   // 0.7.0 (2026-12-01, STORY-1147) : la clôture du mois — le droit `comptabilite:periode:cloturer`, la route de lecture
   // des périodes de l'exercice, les faits publiés `comptabilite.periode.cloturee` et `comptabilite.periode.rouverte`.
-  version: '0.7.0',
+  // 0.8.0 (2026-12-01, STORY-1148) : la route de lecture des contrôles d'un mois avant de le clore. Aucun droit neuf,
+  // aucun fait neuf.
+  version: '0.8.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -234,6 +245,7 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/pieces/{pieceId}/ecritures', // STORY-338 : les écritures qu'une pièce justifie
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/pieces/justification', // STORY-338 : par compte et période
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/periodes', // STORY-1147 : les mois de l'exercice, clos ou ouverts
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/periodes/{periode}/controles', // STORY-1148 : les contrôles d'un mois
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
