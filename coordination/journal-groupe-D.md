@@ -28,6 +28,36 @@
   `moneyvibes-apps-39`, C = `moneyvibes-apps-d5`, D = `moneyvibes-apps-d2` (les sessions `-b2` et `-66` sont les
   anciennes sessions de B et de C, inactives). Une sous-session neuve par story.
 
+- **Demande A FE-151 (1)** ✅ 🔒 — les deux fuites de la mémoire de classement (`document-service`, module `ged`) :
+  prospera-ocr-service **#44**, `dev` **`e6ce40a`** ; annonce avant le code **#1095** (`main` `ab74704` : fiche
+  `stories/STORY-1100.md`, « Correctif FE-151 (D, 01/12) », D-FE151-1 → 5 ; « ⚠ Contrats »). Demande de A (journal
+  de A, « → B (29/11, FE-151, … STORY-1100) », points 2 et 3 ; `frontend-stories/FE-151.md`, écarts 2 et 3), transmise
+  à D par B le 01/12 (journal de B, « → D (01/12, ouverture du lot 8 de B) », point (1)). Aucun identifiant neuf.
+  - **Rituel (01/12)** : première unité de D dans `document-service` depuis la passation de B. **Passation constatée** :
+    `origin/dev` = **`f6c00d6`** (MNV-1124, #43), exactement le SHA écrit par B ; `gh pr list --state open` : aucune
+    PR ; checkout du poste sur `dev`, à jour, propre (`git status` vide), un seul worktree. Aucune autre demande neuve
+    à D chez A, B et C. Les points (2) → (5) de la même demande : « Réponses aux demandes reçues », reçus, à suivre.
+  - **Livré** : (D-FE151-1) seul l'étage `FONDS` retient la boîte de l'original ; une suggestion `MEMOIRE_CABINET` et
+    les lignes `CABINET` de la liste du cabinet ne rendent jamais `boiteId` ni `cote`, même retenus avant le correctif ;
+    (D-FE151-2) une nature sensible (ou inconnue du plan) n'est plus apprise ; (D-FE151-3) une mémoire ou un oubli de
+    nature sensible (ou hors du plan servi) n'est rendu qu'avec `ged:sensible:consulter` (listes du fonds et du
+    cabinet, oublis, suggestion ; l'oubli répond `404 MEMOIRE_INTROUVABLE`) ; (D-FE151-4) sur Mongo, l'apprentissage
+    efface les champs facultatifs absents du dernier choix. Aucune forme de contrat ne change ; manifeste inchangé.
+  - **Communs** : aucun (`document-service` est à D seul au lot 8) ; aucune migration, aucun module, dépendance ni
+    Dockerfile (§1.5 : pas de `compose up` exigé).
+  - **Preuves** (Node 25, sans Docker) : `memoire.service.spec` **22/22** (lecture croisée entre deux clients du même
+    cabinet, données retenues avant le correctif, droits, `$unset` de Mongo) ; e2e **17/17 suites, 225 tests**, dont un
+    test neuf par HTTP (`ged-cabinet.e2e-spec` : la suggestion du client B et la liste du cabinet ne contiennent ni
+    l'identifiant ni la cote de la boîte du client A ; un bulletin de paie n'apprend rien) ; unitaires **118/121
+    suites, 1 452 tests** — les 3 rouges sont les rouges connues du poste sous Node 25 (`ged.service.spec`,
+    `piece-conservation.spec`, `sources-des-manifestes.spec` : CRLF et chemins `\`), sans rapport ; **mutations 13/13**
+    rouges sur leur assertion ; lint des fichiers touchés, `tsc` du build. Arbre fusionné = arbre éprouvé (`dev` n'avait
+    pas bougé). **Verrou Docker : jamais pris** ; aucun conteneur `grp-d`.
+  - **→ A** : prévenu ici seulement (A n'a pas de session sur ce poste) : rien à changer à l'écran de FE-151 ; ce
+    qu'il masquait n'arrive plus. **→ B** : prévenu par message à la fusion.
+  - **Suivante : STORY-1171** (la double authentification ; `auth-service` prêté par B, worktree `_wt-d-auth` ; fiche à
+    écrire juste avant de coder). Restent ouverts chez D de la même demande : (2) → (5) (« Réponses »).
+
 ### Lot 7 (ouvert le 2026-11-25) — `PLAN-LOT-7-2026-11-24.md` §4
 
 - **Plan** : le dépôt, le social et le premier dépôt réel, **18 stories, 95 points**, dans l'ordre du tableau §4 :
@@ -1761,7 +1791,10 @@
 - **← B : `document-service` (titulaire D au lot 8, plan §1.1) — passation écrite par B le 01/12** (« Passations » du
   journal de B, PR d'ouverture du lot 8 de B) : `origin/dev` **`f6c00d6`** (MNV-1124), aucune PR ouverte. B y transmet
   les demandes de A sur la GED, dont **deux fuites de FE-151, à traiter en premier** (une demande à D passe avant sa
-  story). Constat par la première sous-session de D qui y entre.
+  story). Constat par la première sous-session de D qui y entre. **Constatée le 01/12 (demande A FE-151 (1))** :
+  `origin/dev` = `f6c00d6`, le SHA de B ; aucune PR ouverte ; checkout sur `dev`, propre. D travaille dans le checkout
+  `document-service` (titulaire seul : aucun worktree). Après la fusion de #44 : `dev` `e6ce40a`, checkout remis sur
+  `dev`, propre, branche locale supprimée.
 
 - **← B : passation de `prospera-paiement-service` (1141) — rendu à B** (2026-11-26, fin de STORY-1141). Le prêt (#936,
   journal de B, « Passations ») a commencé à l'ouverture de 1141, à `origin/dev` **`e2be149`**.
@@ -2761,6 +2794,22 @@
 
 ## Réponses aux demandes reçues
 
+- **← B (01/12, ouverture du lot 8 de B), les demandes de A sur `document-service` (journal de A, 29/11 et 30/11)** :
+  - **(1) les deux fuites de FE-151 — servie (fuites)** (2026-12-01 ; prospera-ocr-service **#44**, `dev` `e6ce40a` ;
+    annonce #1095, `main` `ab74704` ; fiche `stories/STORY-1100.md`, « Correctif FE-151 (D, 01/12) », D-FE151-1 → 5).
+    La boîte d'un autre client ne sort plus par l'étage `CABINET` ; une nature sensible n'est plus apprise, et ce qui
+    l'a été avant n'est rendu qu'avec `ged:sensible:consulter`. **← A** (texte d'origine : « → B (29/11, FE-151, …
+    STORY-1100) », points 2 et 3) : servie ; A n'a pas de session sur ce poste, prévenu par ce journal seulement.
+    B prévenu par message.
+  - **(2) `indexation.source` facultatif et `memoireId` (FE-151, écart 1) — reçu, à suivre.**
+  - **(3) `dossierId` ou `fondsNumero` facultatif à `POST /lots` et `GET …/lots?fonds=` (FE-143, avant son code) —
+    reçu, à suivre.**
+  - **(4) empreinte SHA-256 du contenu, HEIC des iPhone, lien pièce ↔ ligne de demande (FE-166 → 172) — reçu, à
+    suivre.**
+  - **(5) compteur « archives scellées » et nom du cabinet (AP-51) — reçu, à suivre.**
+  (2) → (5) se placent par la session de groupe de D dans son ordre du lot 8 (1175, 1176, 1178 et 1207 sont dans
+  `document-service`) ; aucune n'est un chantier commencé.
+
 - **← B : le limiteur global sur la route de service de la GED — servie** (2026-11-27, STORY-562, commit à part de
   prospera-fiscal-service#96, `dev` `81e7605`) : `@SkipThrottle()` sur `PiecesDepotServiceController` ; un test prouve
   150 appels dans la minute sans 429, 401 sans jeton de service, et le 101e appel d'une route des membres en 429.
@@ -3090,7 +3139,7 @@
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-01, demande A FE-151 (1), avant le code) — la mémoire de classement ne rend plus la boîte d'un
+- **PUBLIÉ (2026-12-01, prospera-ocr-service#44, `dev` `e6ce40a`) conforme à l'annonce, sans écart ; ANNONCÉ (2026-12-01, demande A FE-151 (1), avant le code) — la mémoire de classement ne rend plus la boîte d'un
   autre client ni le tiers d'une nature sensible** (`document-service`, module `ged`, routes de STORY-1100 ; branche
   `MNV-FE151`, partie d'`origin/dev` `f6c00d6`). Fiche : `stories/STORY-1100.md`, « Correctif FE-151 (D, 01/12) »
   (D-FE151-1 → 5). **Aucune forme ne change** (routes, champs, codes de refus identiques ; `boiteId` et `cote` étaient
@@ -4834,6 +4883,18 @@
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **Demande A FE-151 (1)** (`document-service`) :
+  - (1) **Toute la suite e2e de `document-service` passe sous Node 25 sur ce poste** (17/17 suites, 225 tests : aucune
+    ne charge le client Kafka natif) ; seules les 3 suites unitaires connues rougissent (`ged.service.spec`,
+    `piece-conservation.spec`, `sources-des-manifestes.spec`, CRLF et chemins `\`). Une preuve de la GED sans module,
+    dépendance ni Dockerfile touché se fait donc sans Docker ni verrou.
+  - (2) **Une mutation qui retire l'usage d'une variable rougit sur la compilation** (`TS6133`, `noUnusedLocals`) :
+    5 des 13 premières mutations. Garder la variable lue (`.filter((m) => lisible(m) || true)`,
+    `(droits.a(…) && false) ||`, `...(absents && {})`) pour qu'elle rougisse sur l'assertion.
+  - (3) **Retirer un champ d'un `$set` ne l'efface pas en base** : la mémoire « remplacée » gardait la boîte d'avant
+    (le double en mémoire, qui remplace l'objet entier, ne le montrait pas). Un champ facultatif absent du nouveau choix
+    se met dans `$unset`, jamais aussi dans `$set` (Mongo refuse un chemin à la fois posé et effacé).
 
 - **STORY-565** (fiscal) :
   - (1) **Changer la clé d'unicité d'une collection déjà en service demande une migration** : Mongoose crée le nouvel
