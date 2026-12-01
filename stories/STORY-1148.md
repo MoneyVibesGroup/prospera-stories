@@ -1,6 +1,7 @@
 # STORY-1148 : Les contrôles avant de clore un mois
 
-Status: in-progress — fiche et contrat annoncés avant la fusion du code (2026-12-01). Lot 8 de B, n° 3,
+Status: done — **livrée le 2026-12-01** : prospera-comptabilite-service **#25** (`dev` `8f37b1d`), platform-catalog-service
+**#98** (`dev` `cd84af9`) ; fiche et contrat annoncés avant la fusion du code (stories **#1126**) ; voir « Livraison ». Lot 8 de B, n° 3,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 3 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-272 · **Points :** 8 · **Dépôts :** `prospera-comptabilite-service` (tout sauf `import-ecritures` et
@@ -145,3 +146,40 @@ exporté par `PeriodesModule` (`evaluer`, sans jeton).
 
 Le registre des immobilisations (1146) ; un rapprochement bancaire du journal ; le taux de TVA par pays ; l'écran
 (FE-160, à A) ; le relais du BFF (la comptabilité n'y est pas relayée).
+
+## Livraison (2026-12-01)
+
+- **prospera-comptabilite-service #25** : `6296d07` (la story), `90a0d2a` (le socle), `8f37b1d` (deux cas pour deux
+  mutants survivants) sur `dev` ; `headRefOid` `85b0d25`, arbres identiques ; aucune PR de D en vol, `origin/dev`
+  inchangé depuis `43a70b9`. `src/periodes/controles/` (donnée, règles, évaluation pure, service, contrôleur, schémas,
+  vue) ; `exigerLesBloquants` de 1147 appelle l'évaluation dans la transaction ; plan d'effacement ; manifeste 0.8.0.
+- **platform-catalog-service #98** (`dev` `cd84af9`) : `comptabilite` 0.8.0 recopié depuis `prospera-stories@1ad981d`,
+  seul manifeste changé (`manifestes:garde` verte, 48 ; suites `manifeste` 79/79).
+
+### Preuves
+
+- **Node 25, sur le poste** : 79 suites, 75 vertes, 1 163 tests ; les 4 rouges sont celles du poste (`gardes`,
+  `etat-publie` : client Kafka natif ; `series-des-journaux` ; la copie du manifeste, vérifiée à l'octet contre la
+  source du worktree). Lint 0 sur les fichiers touchés ; `tsc` 0.
+- **Node 24, image `verification`** depuis l'archive du commit : **79/79 suites, 1 182 tests verts** (3 sautés).
+- **`docker compose -p grp-b --profile comptabilite up`** : service sain, `/api/v1/health` `ok`.
+- **Socle sur une pile neuve** (Mongo 8 rs0, vrai Kafka) : **6 suites, 99 tests verts** — `controles` (neuve : janvier,
+  la banque à expliquer, les refus de la levée, la levée du collaborateur à la piste avec l'empreinte, la clôture qui
+  porte `pointsLeves`, `PERIODE_DEJA_CLOSE` ; février, chaque contrôle en défaut avec ses constats et ses écritures,
+  l'ordre `BROUILLARDS_A_VALIDER` → `CONTROLES_BLOQUANTS` → `POINTS_A_EXPLIQUER`, la tolérance réglée par l'associé,
+  la levée caduque quand le 471 bouge, la clôture), `periodes` et `cloture` (les points levés avant de clore ;
+  janvier refusé `POINTS_A_EXPLIQUER` puis clos), `factures`, `ecritures`, `instance`. La première passe est sortie en 1,
+  toutes suites vertes (« Cannot log after tests are done » du relais à l'arrêt de `factures`) ; repasse
+  `factures` + `controles` : exit 0.
+- **Mutation** : **18/18** mutants rouges sur une assertion (`controles.ts` : sens, solde hérité, premier jour
+  créditeur, délais 0 et 1, sens des tiers, banque mouvementée, écart, borne et valeur absolue de la TVA, TVA sans CA,
+  solde, validité de la levée, gravité, `peutEtreClos`, ordre des refus, levée d'un point qui passe, limite des
+  écritures citées). Deux avaient d'abord survécu : deux cas ajoutés (`8f37b1d`).
+- **Verrou Docker** 05:09 → 05:15 et 05:16 → 05:17, rendu par la trappe du script ; C et D prévenus.
+
+### Écarts à l'annonce
+
+- Aucun sur le contrat.
+- Nommé pour plus tard : un rapprochement bancaire du journal (à brancher sur `SourceDesRapprochements`) ; le registre
+  des immobilisations (1146 branche `IMMOBILISATIONS_ECART_REGISTRE`) ; le taux de TVA par pays du dossier ; un contrôle
+  pour CIMA et SFD-BCEAO (validation d'un expert).

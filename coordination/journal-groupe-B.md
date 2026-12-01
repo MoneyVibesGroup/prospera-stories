@@ -183,6 +183,22 @@
       session sous l'agent de la seconde étape ; sans clé, 503 (**15/15**).
     - **Verrou Docker** 04:15 → 04:18, rendu ; C et D prévenus. D prévenu à la fusion. Rituel : demande neuve « → B
       (01/12, STORY-1168) » de C, placée en « d ».
+  - **3 — STORY-1148 (01/12) — faite** : les contrôles avant de clore un mois.
+    - **comptabilité #25** (`dev` **`8f37b1d`**, avec `6296d07` et `90a0d2a` ; `headRefOid` `85b0d25`, arbres
+      identiques) ; **catalogue #98** (`dev` **`cd84af9`**, `headRefOid` `262d3a4`, arbres identiques) : `comptabilite`
+      0.8.0, seul manifeste changé. Annonce et fiche avant la fusion : stories **#1126** (`main` `1ad981d`).
+    - Donnée versionnée `controles-de-cloture@1` 1.0.0 (SN, SMT = SN ; CIMA et SFD-BCEAO : le brouillard seul) ;
+      `GET …/periodes/{p}/controles` (rien d'écrit), `POST …/controles/{code}/levee` (motif, piste `CONTROLE_LEVE`, levée
+      liée à l'empreinte du constat), `PUT /dossiers/{d}/controles-de-cloture/reglages` (tolérance de la TVA) ; la clôture
+      refuse `CONTROLES_BLOQUANTS` puis `POINTS_A_EXPLIQUER` (D-1148-4) ; collections `levees_de_controle`,
+      `reglages_des_controles` au plan d'effacement. Aucun droit neuf, aucun fait neuf.
+    - **Preuves** : Node 25, 79 suites dont 75 vertes, 1 163 tests (les 4 rouges du poste) ; Node 24 (image
+      `verification`) 79/79 suites, 1 182 tests ; `compose up` sain ; socle sur pile `grp-b` neuve : 6 suites, 99 tests
+      (`controles` neuve, `periodes`, `cloture`, `factures`, `ecritures`, `instance`) ; mutation 18/18 (deux cas ajoutés
+      pour deux survivants) ; lint 0, `nest build` 0 ; catalogue : garde verte (48), suites `manifeste` 79/79.
+    - **Verrou Docker** 05:09 → 05:15, puis 05:16 → 05:17 (repasse de `factures` + `controles` : exit 0, voir
+      « Pièges ») ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1148-1 → 14. FE-160 : écarts 1, 3, 4, 5,
+      6 répondus (fiche). Demande « → D (01/12, STORY-1142) » marquée servie. Rituel : aucune demande neuve à B.
 
 ### Lots 1 à 7
 
@@ -404,6 +420,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ A (01/12, STORY-1148) : FE-160 — les contrôles avant de clore un mois sont servis** (comptabilité #25, `dev`
+  `8f37b1d` ; fiche STORY-1148). `GET …/periodes/{AAAA-MM}/controles` (bloquants, à expliquer, passés, chaque contrôle
+  avec sa phrase, ses constats et ses écritures cliquables), `POST …/controles/{code}/levee { motif }` (le collaborateur
+  lève, D-1148-3), `PUT /dossiers/{d}/controles-de-cloture/reglages` (tolérance de la TVA, associé). « Clore » refuse
+  `CONTROLES_BLOQUANTS` puis `POINTS_A_EXPLIQUER` (codes dans `details.codes`). La banque est à expliquer chaque mois
+  tant qu'aucun rapprochement du journal n'existe (D-1148-7) ; l'écart des immobilisations est `NON_EVALUE` avant 1146.
+  Information, non bloquante : le BFF ne relaie pas la comptabilité.
+
 - **→ A (01/12, ordre « e ») : FE-166 et FE-168 — la double authentification passe par VOS Route Handlers Next, pas par
   le BFF de B** (fiche STORY-917, D-917-9, D-917-10 ; `auth-service` #55, `dev` `bcd9a68` ; 1172 annoncée). Rien
   n'attend B : `admin-panel` n'a aucune route `/auth/*`. Dans `prospera-frontend-expert-comptable` (`src/app/api/auth/`,
@@ -441,7 +465,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   (D-971-2 : `CAB_COLLABORATEUR` ne l'a pas). Il garde la clôture ET la réouverture d'un mois (FE-160, question 2 : même
   droit). Sans lui, les deux routes rendent 403 `DROIT_INSUFFISANT` ; rien d'autre n'attend.
 
-- **→ D (01/12, STORY-1142) : `dossier-service` (prêté à D) — le miroir des paquets** — **ouverte, non bloquante** :
+- **→ D (01/12, STORY-1142) : `dossier-service` (prêté à D) — le miroir des paquets** — **servie par D** (01/12) :
+  prospera-dossier-service **#64**, `dev` **`f73ebaf`** (`syscohada-revise@2.4` et `smt-togo@1.1` au miroir ; la garde
+  `registre-pays.coherence` est verte pour bilan et balance). Texte d'origine :
   ajouter `syscohada-revise@2.4` et `smt-togo@1.1` à `src/modules/pays/paquets-packages.miroir.ts` (patron de 701 et 671 :
   zone `OHADA`, pays de leur `meta`, `packageDans: ['balance-service', 'bilan-service']`). `registre-pays.coherence.spec`
   (garde locale qui lit les dépôts voisins) rougit sur le poste jusque-là ; l'image ne la joue pas.
@@ -1090,6 +1116,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, STORY-1148 (lot 8, n° 3) — LIVRÉ** (comptabilité #25, `dev` `8f37b1d` ; catalogue #98, `dev` `cd84af9`) :
+  conforme à l'annonce ci-dessous ; `copies.json` du catalogue : seul `comptabilite` 0.8.0 change (D-L8-1).
+
 - **2026-12-01, STORY-1148 (lot 8, n° 3) — les contrôles avant de clore un mois, annoncé AVANT la fusion du code**
   (fiche `stories/STORY-1148.md`, D-1148-1 → 14). **Fichiers communs de la comptabilité (D-L8-1, « ⚠ Communs »)** : le
   manifeste (0.8.0, source ici), le plan d'effacement C13 (deux collections) ; aucune migration, aucun schéma de fait,
@@ -1305,6 +1334,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **Un mutant qui fait échouer une assertion sur des `bigint` « rougit » en « Test suite failed to run »** (STORY-1148) :
+  le travailleur de jest ne sait pas sérialiser un `BigInt` (`Do not know how to serialize a BigInt`) et la suite paraît
+  ne pas compiler. Jouer la mutation en `--runInBand` : l'échec d'assertion s'affiche normalement.
+- **Le socle peut sortir en 1 avec toutes ses suites vertes** (STORY-1148) : « Cannot log after tests are done » du
+  relais de l'outbox (client Kafka déconnecté à l'arrêt de l'application, suite `factures`). Lire le résumé ; la
+  repasse de la suite seule est sortie en 0.
 
 - **Un mutant qui laisse un import ou une variable inutilisés ne compile pas** (ordre « c ») : ts-jest refuse
   (`noUnusedLocals`), et le mutant « rougit » par compilation, ce qui ne prouve rien. Écrire le mutant pour qu'il garde
