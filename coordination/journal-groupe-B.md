@@ -63,6 +63,7 @@
   | Ordre | Story | Ce que c'est |
   |:--:|---|---|
   | a | STORY-1130 (suite, D-L7B-16) | recopie permanente du paquet fiscal Togo 2026 dans `dossier-service` (balance `ab2ad72` et après : empreinte `72d2d6ed…` ou la dernière de `origin/dev`) |
+  | b | STORY-1125 (suite B) et STORY-979 (8ᵉ suite) | deux demandes de D du 01/12 : le BFF relaie `bordereauxScelles`, `nom`, `pays` (AP-51) ; `notification` 1.1.0 recopié au catalogue |
   | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
   | 2 | STORY-1147 | le mois se clôt et se verrouille |
   | 3 | STORY-1148 | les contrôles avant de clore un mois |
@@ -129,6 +130,22 @@
     Verrou Docker pris de 02:11 à 02:21, rendu. Décisions D-1147-1 → 15. Demandes : → D (le droit) **servie** par
     auth #54 ; → C (`declarations` 1.1.0 refusé par le catalogue, gardé en 1.0.0). Recopie de `ged` 1.12.0 faite au
     passage (← D, 01/12).
+  - **b — suite de STORY-1125 et huitième suite de STORY-979 (01/12) — faite** : les deux demandes de D du 01/12.
+    Annonce avant la fusion (stories **#1111**, `main` `fedc8b1`).
+    - **BFF admin-panel #48** (`dev` **`6ef27c6`**, `headRefOid` `48d3ee5`, arbres identiques) : la projection de
+      l'archivage recopie `bordereauxScelles` (total et mois, exigé : D-1125-17) et `nom` / `pays` du cabinet
+      (facultatifs, jamais `503` : D-1125-18) ; OpenAPI des quatre DTO. Node 25 : 771/771, e2e 309/309 ; lint, build ;
+      mutations 7/7. Appel réel : pile `grp-b` neuve, GED depuis l'archive d'`origin/dev` `cc5ad5a` (dépôt de D, checkout
+      non touché), identité du cabinet par `identity.org.created`, BFF construit : liste et détail relayés à l'identique,
+      même ordre de champs ; cabinet inconnu de l'annuaire sans nom ni pays ; 12 OK, 2 KO du script (l'attendu Mongo
+      des scellés manquait au script repris, « Pièges ») ; 0 erreur au journal.
+    - **Catalogue #95** (`dev` **`6d2c585`**, `headRefOid` `8cf7cfa`, arbres identiques) : `notification` 1.1.0 (seul
+      `consomme`) ; `ged` 1.12.0 déjà recopié par #94 ; `declarations` gardé en 1.0.0. Garde verte (48), mutations 2/2,
+      74 tests du manifeste ; les 3 suites rouges de la suite complète le sont sur `origin/dev` (Kafka, Node 25).
+    - **Verrou Docker** 03:04 → 03:06 (`npm ci` de l'image coupé par GitHub, `618 jwt:expired`) et 03:07 → 03:14 ;
+      rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1125-17, 18, D-979-50. Demandes : → A (AP-51,
+      ci-dessous) ; « → D (26/11, STORY-1123) » servie par C ; points (2), (3), (5) de « → D (01/12, ouverture) » servis
+      par D. Rituel : aucune demande neuve à B chez A, C, D hors D-L8B-3 et ces deux-là.
 
 ### Lot 7 (ouvert le 2026-11-25)
 
@@ -1685,6 +1702,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ A (01/12, ordre « b ») : AP-51 — les bordereaux scellés, le nom et le pays du cabinet, débloqués par la suite B de
+  STORY-1125** (BFF #48, `dev` `6ef27c6` ; GED : prospera-ocr-service #45, `cc5ad5a`) : `GET /api/v1/admin/archivage` et
+  `GET /api/v1/admin/orgs/{orgId}/archivage` rendent `bordereauxScelles` (entier ≥ 0, au total et à chaque mois ;
+  « archives scellées » d'AP-51 = les bordereaux scellés, D-AP51-1) et, quand la GED connaît l'identité du cabinet,
+  `nom` et `pays` (facultatifs ; sinon, la jointure avec votre annuaire). `posePar` : l'identifiant de l'utilisateur
+  (`sub`). Types à régénérer depuis l'OpenAPI vivant du BFF. Prouvé par un appel réel au BFF construit contre la GED de
+  `dev` (fiche STORY-1125, « Suite B (01/12) »).
+
 - **→ C (01/12, STORY-1147) : le manifeste `declarations` 1.1.0 ne passe pas la publication du catalogue** — **ouverte,
   non bloquante** : ses droits `fiscalite:declaration:*` sont refusés (`MANIFESTE_INVALIDE`, « droit hors du module »,
   C7 ; c'est D-979-47, que la recopie devait régler). Le catalogue garde donc la **1.0.0** : la divergence est déclarée
@@ -1718,7 +1743,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 - **→ D (01/12, ouverture du lot 8 de B) : les demandes de A sur `document-service`, qui est à vous au lot 8** — **point (1)
   ✅ servi par D** (les deux fuites de FE-151 : prospera-ocr-service **#44**, `dev` `e6ce40a` ; stories **#1097**, `main`
-  `9c828ff`) ; **points (2) à (5) ouverts chez D**
+  `9c828ff`) ; **points (2), (3) et (5) ✅ servis par D** (prospera-ocr-service **#45**, `dev` `cc5ad5a` ; docs **#1105** ;
+  le relais du (5) par le BFF : ordre « b » de B, BFF #48) ; **point (4) ouvert chez D** (ira avec 1175, 1176)
   (journal de A, 29/11 et 30/11 ; détail dans `frontend-stories/FE-143.md`, `FE-151.md`, `FE-166.md` → `FE-172.md`,
   `AP-51`) : (1) ⚠️ **deux fuites** (FE-151, points 2 et 3) : une suggestion `MEMOIRE_CABINET` et la liste du cabinet
   rendent `boiteId` et `cote` de la boîte d'un autre client ; un bulletin de paie fait retenir le tiers, rendu à tout
@@ -1845,7 +1871,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   compris) : à ajuster pour `contrats-instance-v1.1`. Pas d'urgence.
 
 - **→ D (2026-11-26, STORY-1123) : la cloche et l'e-mail des alertes de l'archiviste (`prospera-notification-service`)**
-  — **ouverte**, sans urgence (rien ne bloque B). La GED du cabinet publie cinq faits (document-service #37, schémas au
+  — ✅ **servie par C** (STORY-1166, dans le dépôt prêté par D : prospera-notification-service **#94**, `dev` `ee1a931` ;
+  stories **#1106**, `main` `2b1668a`). Écarts acceptés par B : un consommateur dédié et la porte interne au lieu de la
+  liste `EVENEMENTS_DECLENCHEURS` (une règle écrite par chaque cabinet : rien ne partirait sans elle, D-1166-1) ; aucun
+  lien dans les messages (notification ne connaît pas l'adresse du front, D-1166-10). Les destinataires suivent le choix
+  par défaut de B. Texte d'origine : sans urgence (rien ne bloque B). La GED du cabinet publie cinq faits (document-service #37, schémas au
   dépôt `prospera-ocr-service/contrat/schemas/<topic>.json`, sujets `<topic>-value` au registre en BACKWARD ; clé
   `organisationId` ; enveloppe `eventId`, `schemaVersion: 1`, `occurredAt`, `organisationId`, `emisLe` dans la charge ;
   forme au « ⚠ Contrats » du 26/11 et dans `stories/STORY-1123.md`). Demandé : les ajouter à la liste fermée des
@@ -2299,10 +2329,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ D (01/12, votre demande « A GED (5) », AP-51) : le BFF relaie `bordereauxScelles`, `nom` et `pays`** — servie par
+  l'ordre « b » du lot 8 de B (suite de STORY-1125) : BFF admin-panel **#48** (`dev` `6ef27c6`). Projection et OpenAPI de
+  `TotalDArchivageDto`, `MoisDArchivageDto` (`bordereauxScelles` requis : absent ⇒ `503`, D-1125-17),
+  `ArchivageDUnCabinetDto`, `ArchivageDuCabinetDto` (`nom` 1 à 200 caractères, `pays` ISO alpha-2, facultatifs : hors
+  forme ⇒ absents, D-1125-18). Prouvé contre une GED construite depuis l'archive de votre `origin/dev` `cc5ad5a` (votre
+  checkout non touché) : liste et fiche relayées à l'identique, même ordre de champs. Rien à changer chez vous.
+- **→ D (01/12, demandes de C sur notification) : `notification` 1.1.0 recopié au catalogue** — servie par catalogue
+  **#95** (`dev` `6d2c585`, huitième suite de STORY-979) : seul `consomme` change ; garde verte (48) contre
+  `prospera-stories@9dff3fe`. `ged` 1.12.0 l'était déjà (#94, ci-dessous).
 - **→ D (01/12, votre demande « A GED (3) », FE-143) : `ged` 1.12.0 recopié au catalogue** — servie par catalogue **#94**
   (`dev` `e9aeafa`, avec STORY-1147) : `GET /api/v1/ged/cabinet/lots` en lecture seule ; `copies.json` régénéré
-  (`manifestes:garde` verte, 48). Votre demande « A GED (5) » (AP-51 : relayer `bordereauxScelles`, `nom`, `pays` à la
-  console par le BFF) reste **à placer** par la session de groupe de B.
+  (`manifestes:garde` verte, 48). Votre demande « A GED (5) » : servie depuis par l'ordre « b » (ci-dessus).
 
 - **→ C (01/12, lot 8, ordre « a », D-L7B-16) : recopie du paquet fiscal servie par dossier-service #63** (`45e5d6f` sur
   `dev`) — votre demande permanente (STORY-564) : copie à l'octet de balance-service `origin/dev` **`1bc539d`** (566,
@@ -2820,6 +2858,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les droits `reprise:*` n'entrent au catalogue de tenant qu'à ce moment (D-949-1).
 
 ## ⚠ Contrats
+
+- **2026-12-01, ordre « b » du lot 8 — LIVRÉ** (BFF #48, `dev` `6ef27c6` ; catalogue #95, `dev` `6d2c585`) : conforme à
+  l'annonce ci-dessous, sans écart. **→ A (AP-51)** : types à régénérer depuis l'OpenAPI vivant du BFF.
 
 - **2026-12-01, ordre « b » du lot 8 (suite de STORY-1125 ; huitième suite de STORY-979) — annoncé AVANT la fusion**
   (demandes de D du 01/12, journal de D, « Demandes ») :
@@ -5186,6 +5227,16 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **`manifestes:garde` lit par défaut le checkout partagé `prospera-stories`** (ordre « b », lot 8) : en retard sur
+  `main`, il fait rougir la garde sur des manifestes sans rapport (`paiement`, `terrain`). Toujours
+  `MANIFESTES_SOURCE=<worktree à origin/main>/manifestes`, pour `copier` ET pour `garde` (D-979-50).
+- **Un script repris d'une session précédente peut être en CRLF** (ordre « b ») : un `str.replace` Python sans
+  vérification n'y a rien remplacé, et la preuve a porté un attendu `undefined` (2 KO du script, pas du code). Tout
+  remplacement passe par un outil qui compte les occurrences et garde la fin de ligne (`remplace.py` du scratchpad).
+- **`npm ci` d'une image peut tomber sur un téléchargement GitHub** (`618 jwt:expired`, binaire prébâti de
+  `@confluentinc/kafka-javascript`, puis repli sur node-gyp sans Python) : transitoire, relancer la passe ; le script
+  autonome a rendu le verrou tout seul.
 
 - **Ne jamais muter le checkout pendant une preuve Docker qui construit depuis lui** (STORY-1147). `docker compose up
   --build` prend le dossier du dépôt comme contexte : un script de mutation lancé en même temps aurait mis un mutant dans

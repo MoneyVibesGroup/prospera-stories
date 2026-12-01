@@ -2278,6 +2278,11 @@ reserved_ranges:
     source_doc: "prospera-stories/stories/STORY-979.md"
     reserved_on: "2026-11-24"
     note: >
+      🏁 HUITIÈME SUITE DONE le 2026-12-01 (fiche, « Huitième suite (2026-12-01) », D-979-50 ; lot 8 de B, ordre « b » ;
+      demande de D du 01/12 servie) — catalogue #95 (dev 6d2c585) : notification 1.1.0 recopié depuis
+      prospera-stories@9dff3fe (seul consomme change) ; ged 1.12.0 déjà là (#94) ; declarations gardé en 1.0.0 (→ C) ;
+      annonce stories #1111 (main fedc8b1). manifestes:garde verte (48), mutations 2/2, 74 tests du manifeste. Sans
+      Docker. Avant :
       🏁 SEPTIÈME SUITE DONE le 2026-11-27 (fiche, « Septième suite (2026-11-27) », D-979-43 → 49 ; lot 7 de B, ordre « k »,
       D-L7B-15 ; demande de C, STORY-342, servie) — auth #52 (dev d037506) : fiscalite:declaration:regler au catalogue de
       tenant, DANS le jeton (la garde fiscale décide sur perms[] ; borne 42 ≤ 44), à CAB_ASSOCIE et CAB_COLLABORATEUR ;
@@ -2531,6 +2536,12 @@ reserved_ranges:
     source_doc: "prospera-stories/stories/STORY-1125.md"
     reserved_on: "2026-11-25"
     note: >
+      🏁 SUITE B DONE le 2026-12-01 (lot 8 de B, ordre « b » ; fiche, « Suite B (01/12) », D-1125-17 → 18 ; demande de D
+      du 01/12, AP-51, servie) — BFF admin-panel #48 (dev 6ef27c6) : bordereauxScelles (total, mois ; exigé), nom et pays
+      du cabinet (facultatifs) relayés, OpenAPI à jour ; annonce stories #1111 (main fedc8b1). Node 25 : 771/771, e2e
+      309/309 ; mutations 7/7 ; pile grp-b neuve, GED de origin/dev cc5ad5a et BFF construit : liste et détail relayés à
+      l'identique, même ordre de champs (12 OK, 2 KO du script de preuve, voir la fiche). → A : AP-51 régénère ses types.
+      Avant (suite D du 01/12 : la GED sert ces champs, prospera-ocr-service #45, dev cc5ad5a) :
       🏁 DONE le 2026-11-26 — document-service #39 (dev 5c50ca6), BFF admin-panel #45 (dev 959aeee, 81817fe) ; contrat
       annoncé avant le code (stories #969, main 33ef00e). Manifeste ged inchangé, aucune recopie au catalogue. Node 25 :
       document-service unitaires 1379 (3 rouges du poste, CRLF), e2e 220/220 ; BFF 740/740, e2e 307/307 ; Node 24 : 117/117

@@ -1,7 +1,8 @@
 # STORY-1125 : L'archivage se mesure et se vend — compteurs par cabinet, quota de l'offre, relais de la console
 
 Status: done — **livrée le 2026-11-26** : document-service **#39** (`5c50ca6` sur `dev`), BFF admin-panel **#45**
-(`959aeee`, `81817fe` sur `dev`) ; voir « Livraison ». Fiche écrite le 2026-11-26 par la session du groupe B juste avant de
+(`959aeee`, `81817fe` sur `dev`) ; voir « Livraison ». Suites du 01/12 : « Suite D » (la GED, prospera-ocr-service #45)
+et « Suite B » (le BFF, admin-panel **#48**, `6ef27c6` sur `dev`). Fiche écrite le 2026-11-26 par la session du groupe B juste avant de
 la coder (lot 7, n° 7 de B, `coordination/PLAN-LOT-7-GROUPE-B-2026-11-25.md` §1, ligne 7 ; identifiant réservé D-L7B-1).
 
 **Services :** `document-service` (GitHub `prospera-ocr-service`, module `ged`), `admin-panel` (le BFF,
@@ -219,6 +220,60 @@ fournisseur), `ged.invariant.spec.ts` (l'ouverture nommée).
   cabinet ; nom et pays, absents sinon, jamais le client ; annuaire Mongo ; pipelines Mongo) ; e2e par HTTP (liste,
   fiche, cabinet inconnu de l'annuaire, OpenAPI) ; 10 mutations tuées. **Le BFF ne relaie pas encore** : demande → B
   ouverte (journal de D).
+
+## Suite B (01/12) — le BFF relaie les bordereaux scellés, le nom et le pays du cabinet (lot 8 de B, ordre « b »)
+
+**Demande** : journal de D, « → B (2026-12-01, demande A GED (5), AP-51) : relayer à la console les ajouts de
+l'archivage ». Le BFF (`src/admin/archivage/`, à B) recopie champ par champ (D-1125-11) : sans recopie, les trois champs
+servis par la GED depuis `cc5ad5a` s'arrêtaient au BFF. Aucun identifiant neuf : suite de STORY-1125, commit
+`MNV-1125(admin-panel): …`. Relu dans le code avant d'écrire : la projection ne connaissait aucun des trois champs ; la
+forme amont lue dans `origin/dev` de `prospera-ocr-service` (`archivage.controller.ts`, `archivage.service.ts`), sans
+toucher au checkout de D. Contrat annoncé avant la fusion (journal de B, « ⚠ Contrats », stories #1111, `main`
+`fedc8b1`).
+
+**Livré** : BFF admin-panel **#48** (`dev` **`6ef27c6`** ; `headRefOid` `48d3ee5`, arbres identiques ; `dev` n'avait pas
+bougé). `archivage.ts` : `bordereauxScelles` au total et au mois, par `compteur` (après `pagesVersees`, l'ordre de la
+GED) ; `identite()` recopie `nom` et `pays` après `organisationId`, dans la liste et la fiche. `dto/archivage.dto.ts` :
+les quatre DTO de la console (`bordereauxScelles` requis ; `nom` `maxLength` 200, `pays` `pattern` `^[A-Z]{2}$`,
+facultatifs) ; `posePar` documenté (identifiant de l'utilisateur, `sub`). Tests : `archivage.spec.ts` (+13),
+`admin-archivage.e2e-spec.ts` (doublure de la GED à la forme de `cc5ad5a`), `openapi-contract.e2e-spec.ts` (champs requis
+et facultatifs des quatre schémas).
+
+**Décisions** (contestables) :
+
+- **D-1125-17 — `bordereauxScelles` est exigé comme tout compteur** : absent, négatif, décimal ou en texte ⇒ `503`
+  (D-1125-11 : une console qui facture ne montre jamais un cabinet à moitié compté). La GED de `dev` le sert depuis
+  `cc5ad5a` ; un BFF neuf devant une GED d'avant rendrait `503` : les piles et la recette se construisent depuis `dev`.
+- **D-1125-18 — `nom` et `pays` sont facultatifs et ne font jamais `503`** : recopiés s'ils ont leur forme (le nom : un
+  texte de 1 à 200 caractères, la borne d'`auth-service` ; le pays : ISO 3166-1 alpha-2, celle de l'inscription), sinon
+  absents. Le nom est celui du cabinet lui-même (l'organisation cliente de Money Vibes) ; le nom d'un client ne traverse
+  toujours pas (D-1125-9 ; `raisonSociale` reste refusé dans les e2e).
+
+**Preuves** :
+
+- Node 25 : unitaires **51/51 suites, 771** (archivage 30) ; e2e **18/18 suites, 309** ; lint des fichiers touchés 0 ;
+  `nest build` 0.
+- Mutations **7/7** tuées (`archivage.spec.ts`) : total sans le compteur ; compteur non exigé (`?? 0`) ; liste sans
+  identité ; fiche sans identité ; pays sans forme ; nom sans borne ; `pays` avant `nom`.
+- **Appel réel** (§1.5 non requis : ni module Nest, ni dépendance, ni Dockerfile ; fait quand même, la story l'avait
+  prouvé ainsi) : pile `grp-b` neuve (Mongo rs0, Kafka, Redis, MinIO, doublure d'auth), `document-service` construit
+  depuis `git -c core.autocrlf=false archive origin/dev` (**`cc5ad5a`**), l'identité du cabinet par un vrai
+  `identity.org.created` (projetée dans le read-model) ; le BFF de la branche (`dist/main.js`) démarré contre elle.
+  Archives : un fonds, quatre pièces versées, **un bordereau scellé**, boîtes, destruction (14/14). GED : nom « Cabinet
+  Diallo & Associés » et `TG` ; `bordereauxScelles` total 1, mois courant 1 (détail sur trois mois : 0, 0, 1) ; un second
+  cabinet au quota posé, inconnu de l'annuaire, sans nom ni pays. **BFF : la liste et le détail relayés à l'identique
+  de la GED (hors `calculeLe`), dans le même ordre de champs** (`organisationId, nom, pays, total, mois, quota` ;
+  `bordereauxScelles` après `pagesVersees`) ; le second cabinet sans nom ni pays ; `403` sans permission ; `400
+  MOIS_INVALIDE` relayé ; aucun numéro de fonds, dossier ni nom de client. 12 OK, **2 KO du script** (le compte à la
+  main des scellés dans Mongo n'a pas été ajouté au script repris du 26/11 — un remplacement silencieux sur un fichier
+  CRLF — : l'attendu valait `undefined` ; la passe a scellé exactement un bordereau, la GED en compte 1). 0 erreur au
+  journal du service et du BFF. Premier essai : `npm ci` de l'image coupé par un téléchargement GitHub (`618
+  jwt:expired`, binaire de `@confluentinc/kafka-javascript`), relancé tel quel. **Verrou** 03:04 → 03:06 (premier essai)
+  et 03:07 → 03:14 ; `down -v`, aucun conteneur `grp-b` ; C et D prévenus.
+
+**→ A (AP-51)** : régénérer les types depuis l'OpenAPI vivant du BFF ; « archives scellées » = `bordereauxScelles` (au
+total et au mois) ; le nom et le pays du cabinet sont servis quand la GED les connaît, sinon la jointure avec l'annuaire
+reste.
 
 ## Critères d'acceptation
 

@@ -1,8 +1,8 @@
 # STORY-979 : les droits de la facture et des archives du cabinet au catalogue de tenant d'auth
 
-Status: done (rouverte et refermée sept fois pour ses suites, en fin de fiche : « Suite du 2026-11-24 », « Suite du
+Status: done (rouverte et refermée huit fois pour ses suites, en fin de fiche : « Suite du 2026-11-24 », « Suite du
 2026-11-24 (soir) », « Suite du 2026-11-25 », « Quatrième suite (2026-11-25) », « Cinquième suite (2026-11-26) »,
-« Sixième suite (2026-11-27) » et « Septième suite (2026-11-27) »)
+« Sixième suite (2026-11-27) », « Septième suite (2026-11-27) » et « Huitième suite (2026-12-01) »)
 
 **Complexité :** faible (huit droits neufs au catalogue de tenant, hors du jeton ; un rôle du socle neuf ; une ligne
 d'ajout à l'annexe B ; la copie des manifestes du catalogue ; aucun champ, aucune route, aucun topic)
@@ -784,3 +784,29 @@ après rejeu :
 - **B**, le même jour : `filtrerDroitsEffectifs` du catalogue garde un droit par son préfixe ; avec `declarations` seul
   ouvert, les `fiscalite:*` restent hors de `droitsEffectifs` (D-979-47). À régler avec la recopie du manifeste aligné
   (la règle de `MODULES_DU_PREFIXE` d'auth), pas avant.
+
+## Huitième suite (2026-12-01) : le manifeste `notification` 1.1.0 (lot 8 de B, ordre « b »)
+
+**Demande** : journal de D, « → B (2026-12-01, demandes de C sur notification) : recopier le manifeste `notification`
+1.1.0 au catalogue » (source `prospera-stories` `main` `7e29acd` ; seul `consomme` change), et « → B (2026-12-01, demande
+A GED (3), FE-143) : recopier le manifeste `ged` 1.12.0 ». Aucun identifiant neuf (D-L8B-1).
+
+**Relu avant** : `copies.json` de `origin/dev` (`e9aeafa`, catalogue #94 de STORY-1147) venait de `prospera-stories@2b1668a`,
+qui porte déjà `ged` 1.12.0 (`dc85eb1`) mais pas `notification` 1.1.0 (`7e29acd`, plus récent). Le reste seulement :
+`notification`.
+
+**Livré** : catalogue **#95** (`dev` **`6d2c585`** ; `headRefOid` `8cf7cfa`, arbres identiques). `manifestes:copier`
+contre `prospera-stories@9dff3fe` (qui contient `7e29acd` ; `manifestes/` identique entre les deux) : seul
+`notification` passe de 1.0.0 à 1.1.0 (`consomme` + `fiscal.obligation.alerte-echeance`, les cinq `ged.*@1` de STORY-1166,
+`sinistres.dossier.changed@1`) ; `ged` 1.12.0 inchangé. La copie entière aurait repassé `declarations` en 1.1.0 : son
+entrée est remise à la 1.0.0 de `origin/dev` (divergence déjà déclarée par STORY-1147, question à C) ; `divergences.json`
+inchangé. Annonce avant la fusion : journal de B, « ⚠ Contrats » (stories #1111, `main` `fedc8b1`).
+
+**Décision** : **D-979-50** — la garde se joue avec `MANIFESTES_SOURCE` pointé sur un worktree à `origin/main`, jamais sur
+le checkout partagé `prospera-stories` (en retard : la garde y rougit sur `paiement` et `terrain`, sans rapport).
+
+**Preuves** (Node 25, sans Docker : aucun module, dépendance ni Dockerfile) : `manifestes:garde` **verte (48)** contre
+`9dff3fe` ; mutations de la garde **2/2** rouges (version de `notification` remise à 1.0.0 ; dernier `consomme` retiré) ;
+`src/modules/catalog/manifeste` 3/3 suites, **74** tests (semis et refus de publication de chaque copie) ; suite
+complète 108/111 suites, 1 853/1 854 — les 3 rouges (`app-cablage.invariant`, `kafka-producer`, `outbox-relay`) le
+sont aussi sur `origin/dev` (client Kafka sous Node 25, poste).
