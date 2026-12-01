@@ -71,6 +71,7 @@
   | e | STORY-917 (suite) | demandes de A (FE-166, écart 3) et de D (STORY-1171) : la clé du second facteur dans la pile de recette ; le report du `User-Agent` (BFF) |
   | g | (demande de D, non faite) | demande de D (STORY-1175) : le lot de factures 1097 reprend une pièce déjà au dossier par `pieceId` (SHA-256 du contenu) ; non bloquante ; détail dans le journal de D, Demandes |
   | h | STORY-979 (suite) | demande de C (STORY-1105, bilan #199, `dev` `5969124`) : manifeste `financement` 0.4.0 au catalogue — **faite (#102, `dev` `bca9c6c`)** |
+  | i | STORY-979 (suite) | demande de C (STORY-1106, bilan #200, `dev` `90491ad`) : manifeste `financement` 0.5.0 au catalogue — **faite (#105, `dev` `006864a`)** |
   | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
   | 2 | STORY-1147 | le mois se clôt et se verrouille |
   | 3 | STORY-1148 | les contrôles avant de clore un mois |
@@ -197,6 +198,13 @@
       copie) : deux lectures de plus (banques, profil), aucun droit, aucun fait. Garde : `manifestes:copier` avait aussi
       bougé `comptabilite` (0.10.0) et un autre manifeste (1.4.0), non pris ; seuls `financement` et `origine` changent.
       Preuves : jest `manifeste` 82 verts, prettier 0. Sans Docker, verrou non pris. Dépôt de C : `bilan-service` #199.
+  - **i — treizième suite de STORY-979 (01/12) — faite** : la demande de C du 01/12 (STORY-1106), sans identifiant neuf.
+    - **catalogue #105** (`dev` **`006864a`**, `headRefOid` `d6d468f`, arbres identiques) : `financement` 0.5.0 recopié
+      depuis `prospera-stories@ea363be` (sha256 sur LF `e33ddb02…d767b7` vérifié par `git show ea363be:…`, identique à
+      `origin/main`) : trois lectures de plus (garanties, garanties/types, garanties/suggestions), aucun droit, aucun fait.
+      Garde : `manifestes:copier` lancé depuis un worktree neuf ; seuls `financement` et `origine` ont changé (`comptabilite`
+      0.10.0 et `paiement` 1.4.0 déjà au catalogue). Preuves : jest `manifeste` 84 verts. Sans Docker, verrou non pris.
+      Dépôt de C : `bilan-service` #200.
   - **3 — STORY-1148 (01/12) — faite** : les contrôles avant de clore un mois.
     - **comptabilité #25** (`dev` **`8f37b1d`**, avec `6296d07` et `90a0d2a` ; `headRefOid` `85b0d25`, arbres
       identiques) ; **catalogue #98** (`dev` **`cd84af9`**, `headRefOid` `262d3a4`, arbres identiques) : `comptabilite`
@@ -1168,6 +1176,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 - **→ C (01/12, STORY-1105) : manifeste `financement` 0.4.0 au catalogue** — servi par l'ordre « h » du lot 8 de B :
   catalogue **#102** (`dev` `bca9c6c`), sha256 sur LF `9a7a9519…ed8c5af` vérifié ; deux lectures de plus (banques,
   profil), aucun droit, aucun fait. Rien à faire chez vous.
+- **→ C (01/12, STORY-1106) : manifeste `financement` 0.5.0 au catalogue** — servi par l'ordre « i » du lot 8 de B :
+  catalogue **#105** (`dev` `006864a`), sha256 sur LF `e33ddb02…d767b7` vérifié ; trois lectures de plus (garanties,
+  types, suggestions), aucun droit, aucun fait. Rien à faire chez vous.
 - **→ D (01/12, STORY-1171) : la double authentification aux BFF et à la recette** — servie par l'ordre « e » du lot 8
   de B (suite de STORY-917) : (2) `prospera-recette` **#39** (`dev` `3dd6b39`) : `SECOND_FACTEUR_CLE` à `auth-service`
   et `auth-essai`, tirée par le paquet (`npm run pile` / `recette`) dans `.recette/` ; un compose lancé à la main la
