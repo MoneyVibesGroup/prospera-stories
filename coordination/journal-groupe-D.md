@@ -1521,6 +1521,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-01, STORY-1213, avant le code)** — `document-service` (titulaire D, D-L8-1) : **`app.module.ts`**
+  (module neuf `RangementModule`, hors de `ged`), **`Dockerfile`** (étage `runtime` : LibreOffice sans interface,
+  `libreoffice-writer-nogui`, `libreoffice-calc-nogui`, polices Liberation et DejaVu, environ +350 Mo, D-1213-10), la
+  garde `src/modules/piece-extraction/piece-conservation.spec.ts` (**seconde exception nommée** à « aucun
+  `removeObject` » : l'adaptateur du rangement, sur son seul bucket, D-1213-9), le recensement de la portée
+  (`test/dossier-portee-collaborateur.e2e-spec.ts`, cinq routes de service classées) ; **collection neuve**
+  `fichiers_ranges`, **bucket neuf** `rangement-fichiers` ; **variables neuves** `JETONS_DE_SERVICE`
+  (`bilan-service:<jeton>`), `RANGEMENT_BUCKET`, `RANGEMENT_CONVERSION`, `RANGEMENT_URL_DUREE_SECONDES`. Aucune
+  dépendance npm, aucun manifeste (D-1213-1), aucune migration.
+
 - **FUSIONNÉ (2026-12-01, prospera-ocr-service#47, `dev` `613cda0`), conforme à l'annonce ; ANNONCÉ (2026-12-01,
   STORY-1176, avant le code)** — `document-service` (titulaire D, D-L8-1) :
   **`app.module.ts`** (module neuf `DemandesDePiecesModule`), **`modules/read-models/portee-collaborateur.util.ts`**
@@ -1780,6 +1790,25 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+
+- **ANNONCÉ (2026-12-01, STORY-1213, avant le code) — le rangement des documents du dossier de financement**
+  (`document-service`, hors de `ged` ; demande de C, D-1104-14 et 15). Fiche `stories/STORY-1213.md`, D-1213-1 → 12.
+  Routes de **service** (jeton de service seulement : tout jeton d'utilisateur, du cabinet ou d'un client, `401
+  JETON_DE_SERVICE_REQUIS`), sous `/api/v1/service/organisations/{o}/dossiers/{d}/fichiers` :
+  - `POST` (octets bruts en flux, `application/octet-stream` ; `?cible=&cibleId=` neutres ; `X-Nom-Fichier`,
+    `Idempotency-Key` facultatifs) → `201 FichierRange` (`200` : même clé, mêmes octets) ; PDF, JPEG, PNG, DOCX, XLSX
+    (type réel) ; 20 Mio au plus (`413 FICHIER_TROP_VOLUMINEUX`) ; envoi coupé : `400 ENVOI_INTERROMPU`, rien d'écrit ;
+    `409 CLE_DEJA_EMPLOYEE`, `415 FORMAT_NON_PRIS_EN_CHARGE`, `404 DOSSIER_INTROUVABLE`.
+  - `GET …/{ref}` (la référence), `GET …/{ref}/contenu` (octets à l'identique, `X-Empreinte-Sha256` ; `410
+    FICHIER_RETIRE`), `GET …/{ref}/apercu` (`{ mode: PDF | IMAGE, url, expireLe, pages: null }`, URL signée 300 s ;
+    DOCX et XLSX convertis en PDF ; `422 APERCU_INDISPONIBLE`, `details.raison` `CONVERSION_NON_SERVIE` |
+    `CONVERSION_ECHOUEE`), `DELETE …/{ref}` (`204`, idempotent : octets effacés, trace `RETIRE` gardée).
+  - `FichierRange` = `{ ref, organisationId, dossierId, appelant, cible, cibleId, nom, mime, taille, empreinteSha256,
+    rangeLe, statut (RANGE | RETIRE), retireLe }`. Hors portée (autre organisation, autre dossier, autre appelant) : `404
+    FICHIER_INTROUVABLE`, corps identique à l'inconnue.
+  - **Pour C** : l'adaptateur derrière `EntrepotDeFichiers` (`ranger` → `POST`, `lire` → `GET …/contenu`, `404`/`410`
+    → `null`, `retirer` → `DELETE`) et la reprise des octets déjà rangés (D-1213-12 : `Idempotency-Key:
+    bilan-fichier:<fichierId>`, empreinte comparée) ; le contrat de bilan ne change pas. Relu par C : à venir.
 
 - **PUBLIÉ (2026-12-01, prospera-ocr-service#47, `dev` `613cda0`) conforme à l'annonce, un ajout : le cabinet confirme
   une pièce posée sur une demande satisfaite ; ANNONCÉ (2026-12-01, STORY-1176, avant le code) — le cabinet demande des

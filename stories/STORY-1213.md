@@ -1,0 +1,152 @@
+# STORY-1213 : le rangement des documents du dossier de financement dans document-service
+
+Status: in-progress — fiche et contrat annoncés avant le code (lot 8 de D, n° 5 bis)
+
+**Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 5 bis (second amendement du 01/12, `main` `ddaa2f0`,
+#1146). « Fini quand » : rangement interne, de service à service, rattaché au dossier client et hors du module `ged` :
+PDF, JPEG, PNG, DOCX, XLSX, 20 Mio au plus, reçu en flux, rien à moitié rangé si l'envoi est coupé ; rend une référence
+stable, les octets à l'identique et l'empreinte SHA-256 ; retrait possible ; aperçu en PDF des DOCX et XLSX ; URL signée
+de courte durée ; jeton de service seulement, borné à l'organisation (lecture croisée) ; C branche ensuite un
+adaptateur `document-service` derrière son port `EntrepotDeFichiers` sans changer le contrat de bilan (reprise des
+octets déjà rangés comprise) ; le rendu DOCX/PDF d'un contenu structuré (STORY-1109) est nommé pour plus tard.
+**Épic :** EPIC-266 · **Points :** 8 · **Demande de :** C (journal de C, « → D (2026-12-01, STORY-1104, D-1104-14 et
+15) » ; fiches `STORY-1104.md` D-1104-9, 14, 15, 16 et `STORY-1106.md`, cible `GARANTIE`).
+**Dépôt :** `document-service` (`prospera-ocr-service`, titulaire D), worktree `_wt-d-document`, branche
+`story/1213-rangement-de-service`, `origin/dev` au départ **`613cda0`**. `bilan-service` : lecture seule (le port).
+
+**Rituel (01/12)** : aucune demande neuve à D chez A, B, C dans ce dépôt, sinon celle-ci ; l'info de C (STORY-1106,
+bilan #200, `dev` `90491ad`) : la cible `GARANTIE` s'ajoute à `PROFORMA` — d'où un rangement neutre de la cible.
+
+## Ce qui existait déjà
+
+- **Côté bilan (C)** : le contrat D-1104-9 (routes, objet `document`, refus, historique) est servi par bilan, derrière le
+  port `EntrepotDeFichiers` : `ranger(octets: Buffer): Promise<string>` (une référence), `lire(ref): Promise<Buffer |
+  null>` (les octets à l'identique), `retirer(ref): Promise<void>` (défait un rangement dont la référence n'a pas pu
+  être écrite). L'adaptateur provisoire `EntrepotDeFichiersMongo` range dans `fichiers_financement` (morceaux de 1 Mio,
+  `tenantId`, `dossierId` du contexte) ; la référence du document garde `stockage { fournisseur: 'bilan', ref }`.
+  L'aperçu DOCX et XLSX rend `422 APERCU_INDISPONIBLE` (`details.raison: CONVERSION_NON_SERVIE`, D-1104-15).
+- **Côté document-service** : aucune route de service entrante (la GED appelle le fiscal au jeton de service, patron de
+  STORY-589, mais n'en reçoit aucun) ; le seul manifeste du dépôt est celui du module `ged` ; la garde de conservation
+  (`piece-conservation.spec.ts`) interdit tout `removeObject` hors de l'adaptateur S3 de `ged`.
+
+## Ce qui doit être vrai à la fin
+
+- **AC-1 (ranger)** : bilan range un fichier de 20 Mio au plus (PDF, JPEG, PNG, DOCX, XLSX, type réel lu dans les
+  octets) dans un dossier client de son organisation, en flux, et reçoit `{ ref, empreinteSha256, taille, mime, … }`.
+  20 Mio + 1 octet : `413 FICHIER_TROP_VOLUMINEUX`, rien d'écrit. Un autre format : `415`. Un envoi coupé en plein
+  flux : rien d'écrit, ni objet ni référence.
+- **AC-2 (lire)** : les octets rendus sont ceux qui ont été rangés (même SHA-256, relu avant d'être servi).
+- **AC-3 (retirer)** : un fichier retiré n'est plus lisible (`410 FICHIER_RETIRE`) ; ses octets et son aperçu sont
+  effacés, sa trace reste (D-1213-9).
+- **AC-4 (aperçu)** : PDF, JPEG, PNG : une URL signée de courte durée sur l'original ; DOCX et XLSX : une URL signée
+  sur un PDF converti (le fichier d'origine reste celui du téléchargement).
+- **AC-5 (portée)** : seul un jeton de service connu passe (un jeton du cabinet ou d'un client : `401`) ; une
+  référence d'une autre organisation, d'un autre dossier ou d'un autre appelant est introuvable (`404`, corps
+  identique à l'inconnue).
+- **AC-6 (neutre de la cible)** : toute cible que bilan passe (`PROFORMA`, `GARANTIE`, les sept de D-1104-9, et les
+  suivantes) est acceptée telle quelle, sans être interprétée.
+- **AC-7 (reprise)** : C peut reprendre les octets déjà rangés dans bilan sans doublon ni perte (clé d'idempotence,
+  empreinte comparée), et brancher son adaptateur sans changer le contrat de bilan.
+
+## Décisions retenues par défaut (contestables)
+
+- **D-1213-1 — Hors de `ged`, dans le socle du service ; aucun manifeste.** Module `src/modules/rangement`, qui
+  n'importe rien de `ged` ni `ged` de lui. Le socle de `document-service` n'a pas de manifeste (le seul du dépôt est
+  celui de `ged`, recopie du catalogue) : y inscrire ces routes les rattacherait au module `ged`, ce que la demande
+  exclut, et un manifeste de socle n'existe dans aucun format du catalogue. Le contrat se publie donc dans **l'OpenAPI
+  du service** (Swagger, `@ApiTags('service-rangement')`, gardé par un test de contrat `test/openapi-rangement.e2e-spec.ts`),
+  dans cette fiche et dans « ⚠ Contrats » du journal de D. Aucune recopie au catalogue.
+- **D-1213-2 — Le jeton de service, patron de STORY-589 (celui du fiscal, D-335-15).** `JETONS_DE_SERVICE=<appelant>:<jeton>`
+  (32 caractères au moins), lu une fois au démarrage ; seule l'empreinte survit ; liste FERMÉE des appelants :
+  `bilan-service` (un appelant s'ajoute par revue de code). Routes `@Public()` (la chaîne des jetons d'utilisateur
+  s'efface) gardées par `JetonDeServiceGuard` : sans en-tête, autre forme, jeton inconnu, **jeton d'un membre du
+  cabinet ou d'un client (audience `espace-client`)** : un seul refus, `401 JETON_DE_SERVICE_REQUIS`. Aucune route
+  n'est `@OuvertAuClient`. Variable absente : les routes refusent tout, le service démarre. `@SkipThrottle()` : le
+  plafond par IP (100/min) frapperait tout bilan derrière une seule adresse ; un appel sans jeton connu est refusé
+  avant toute lecture du corps.
+- **D-1213-3 — La portée : organisation, dossier client, appelant.** Chemin `/api/v1/service/organisations/{organisationId}/dossiers/{dossierId}/fichiers…`.
+  Le dossier doit exister dans le read-model `dossiers_dossier` **de cette organisation** (sinon `404
+  DOSSIER_INTROUVABLE`) ; une référence se cherche sous (organisation, dossier, appelant) : d'une autre organisation,
+  d'un autre dossier, d'un autre appelant ou mal formée, `404 FICHIER_INTROUVABLE`, corps identique.
+- **D-1213-4 — La cible est une étiquette neutre.** `?cible=` (`^[A-Z][A-Z0-9_]{0,39}$`) et `?cibleId=`
+  (`^[A-Za-z0-9_-]{1,64}$`), facultatives, rangées et rendues telles quelles, jamais interprétées : la liste fermée des
+  cibles reste celle de bilan (D-1104-9, D-1104-16). Le port `ranger(octets)` ne les passe pas : l'adaptateur de C les
+  passe s'il les connaît, sinon rien ne manque.
+- **D-1213-5 — Reçu en flux, rangé d'un seul geste.** Corps = les octets bruts (`Content-Type: application/octet-stream`,
+  sinon `415 CORPS_OCTETS_ATTENDU`), lus en flux et comptés : un `Content-Length` au-delà de 20 Mio est refusé avant
+  toute lecture, un flux qui dépasse est coupé au premier octet de trop (`413`, `Connection: close`). Les octets reçus
+  (20 Mio au plus) sont tenus en mémoire jusqu'à la fin du flux, puis l'objet est écrit, puis la référence. Flux coupé
+  (`aborted`, corps plus court que `Content-Length`) : `400 ENVOI_INTERROMPU`, **rien n'est écrit**. La référence ne
+  s'écrit pas : l'objet est retiré. Un objet sans référence n'est jamais servi (toute lecture passe par la référence).
+- **D-1213-6 — Le type réel, lu dans les octets.** `%PDF-`, JPEG (`FF D8 FF`), PNG (signature de 8 octets) ; DOCX et
+  XLSX : une archive ZIP dont le répertoire central nomme `[Content_Types].xml` et `word/document.xml` (DOCX) ou
+  `xl/workbook.xml` (XLSX). Une archive qui porte des macros (`vbaProject.bin`) ou toute autre forme : `415
+  FORMAT_NON_PRIS_EN_CHARGE` (`details.formatsAcceptes`). Le type déclaré par l'appelant n'est pas cru.
+- **D-1213-7 — La référence.** 24 hexadécimaux (un `ObjectId`), stable, jamais réemployée ; même forme que celle de
+  l'entrepôt provisoire de bilan. Clé d'idempotence facultative (`Idempotency-Key`, `^[A-Za-z0-9._:-]{1,128}$`, unique
+  par organisation et appelant) : la même clé avec les mêmes octets rend la **même** référence (`200`) ; avec d'autres
+  octets, `409 CLE_DEJA_EMPLOYEE`. Sert aux reprises après coupure et à la reprise des octets de bilan (D-1213-12).
+- **D-1213-8 — Lire, c'est relire l'empreinte.** `GET …/contenu` relit l'objet, recalcule le SHA-256 et ne sert que
+  des octets identiques (en-têtes `Content-Type` réel, `Content-Length`, `X-Empreinte-Sha256`) ; un écart : `500
+  EMPREINTE_DIVERGENTE`, journalisé, jamais servi.
+- **D-1213-9 — Le retrait : physique pour les octets, logique pour la trace.** `DELETE …/fichiers/{ref}` efface l'objet
+  et son aperçu du bucket du rangement (`rangement-fichiers`, à part du dépôt des pièces), et la référence passe
+  `RETIRE` (`retireLe`, empreinte et taille gardées) dans sa collection à part (`fichiers_ranges`) ; idempotent (`204`
+  à nouveau). La garde de conservation des pièces reçoit **une seconde exception nommée** (l'adaptateur du rangement,
+  sur son seul bucket, appelé par le seul retrait) ; aucune suppression Mongo. Raison : le seul usage de bilan est de
+  défaire un rangement dont la référence n'a pas pu être écrite (D-1104-14) ; garder ces octets serait garder des
+  fichiers que personne ne référence.
+- **D-1213-10 — L'aperçu des DOCX et XLSX : LibreOffice sans interface, dans l'image du service.** Pesé : (a)
+  LibreOffice dans l'image (`libreoffice-writer-nogui`, `libreoffice-calc-nogui`, polices Liberation et DejaVu, sans
+  paquets recommandés) : environ **+350 Mo** sur une image de 1,05 Go, aucune pièce de plus à superviser ; risque : un
+  analyseur de documents non sûrs dans le conteneur du service ; (b) Gotenberg en conteneur voisin : meilleure
+  isolation, mais environ 1,5 Go d'image de plus, un service neuf dans le compose commun et sa supervision ; (c) rien :
+  l'AC-5 de 1104 reste ouvert. **Retenu (a)**, avec ses bornes : un processus `soffice --headless --convert-to pdf` par
+  conversion, profil jetable, **environnement vidé** (aucune variable du service, donc aucun secret), délai de 60 s,
+  une conversion à la fois, PDF de sortie borné à 50 Mio ; la conversion se fait à la première demande d'aperçu et
+  se garde (`<ref>.apercu.pdf`). `RANGEMENT_CONVERSION=aucune` (ou `soffice` absent) : `422 APERCU_INDISPONIBLE`,
+  `details.raison: CONVERSION_NON_SERVIE` — le code que bilan rend déjà ; échec ou délai : `raison: CONVERSION_ECHOUEE`.
+  L'isolation (Gotenberg ou bac à sable) est nommée pour la mise en service.
+- **D-1213-11 — L'URL signée.** `GET …/apercu` → `{ mode: 'PDF' | 'IMAGE', url, expireLe, pages: null }` (la forme de
+  D-1104-15) ; `url` = une URL S3 présignée (endpoint public `MINIO_PUBLIC_*`, comme les pièces), `inline`, type du
+  contenu fixé, durée `RANGEMENT_URL_DUREE_SECONDES` (300 s par défaut, 900 au plus).
+- **D-1213-12 — La reprise des octets de bilan (mode d'emploi pour C).** Pour chaque fichier de `fichiers_financement`
+  référencé par un document : lire les octets (entrepôt Mongo), `POST` au rangement avec `Idempotency-Key:
+  bilan-fichier:<fichierId>` (et `cible`, `cibleId` du document), vérifier que `empreinteSha256` rendue = SHA-256 des
+  octets lus, puis écrire `stockage { fournisseur: 'document-service', ref }` ; rejouable sans doublon. Pendant la
+  bascule, l'adaptateur lit par fournisseur (`bilan` : Mongo, `document-service` : HTTP) ; les morceaux de bilan ne se
+  retirent qu'après la reprise vérifiée. Choix de C dans son dépôt ; rien ne change dans le contrat de bilan.
+
+## Contrat annoncé avant le code
+
+`document-service`, préfixe `/api/v1/service/organisations/{organisationId}/dossiers/{dossierId}/fichiers`, en-tête
+`Authorization: Bearer <jeton de service>`.
+
+| Route | Effet | Réponses |
+|---|---|---|
+| `POST …/fichiers` (corps : octets bruts ; `?cible=&cibleId=` ; en-têtes facultatifs `X-Nom-Fichier` (UTF-8 encodé en pourcentage, 200 caractères), `Idempotency-Key`) | range | `201` (`200` : même clé, mêmes octets) `FichierRange` ; `400 FICHIER_VIDE`, `PARAMETRE_INVALIDE`, `ENVOI_INTERROMPU` ; `404 DOSSIER_INTROUVABLE` ; `409 CLE_DEJA_EMPLOYEE` ; `413 FICHIER_TROP_VOLUMINEUX` (`details.maxOctets` 20 971 520) ; `415 FORMAT_NON_PRIS_EN_CHARGE`, `CORPS_OCTETS_ATTENDU` |
+| `GET …/fichiers/{ref}` | la référence | `200 FichierRange` (retirée comprise) ; `404 FICHIER_INTROUVABLE` |
+| `GET …/fichiers/{ref}/contenu` | les octets à l'identique | `200` (`Content-Type` réel, `Content-Length`, `X-Empreinte-Sha256`, `Content-Disposition: attachment`) ; `404` ; `410 FICHIER_RETIRE` ; `500 EMPREINTE_DIVERGENTE` |
+| `GET …/fichiers/{ref}/apercu` | de quoi afficher | `200 { mode, url, expireLe, pages: null }` ; `404` ; `410` ; `422 APERCU_INDISPONIBLE` (`details.raison` `CONVERSION_NON_SERVIE` ou `CONVERSION_ECHOUEE`) |
+| `DELETE …/fichiers/{ref}` | retire | `204` (idempotent) ; `404` |
+
+`FichierRange` = `{ ref, organisationId, dossierId, appelant, cible, cibleId, nom, mime, taille, empreinteSha256,
+rangeLe, statut: 'RANGE' | 'RETIRE', retireLe }` (`cible`, `cibleId`, `nom`, `retireLe` : `null` s'ils manquent).
+Partout : `401 JETON_DE_SERVICE_REQUIS` (même corps pour tout jeton qui n'est pas un jeton de service connu).
+**Côté bilan (C)** : `DOCUMENT_SERVICE_URL`, un jeton de 32 caractères au moins, reconnu par `document-service` dans
+`JETONS_DE_SERVICE=bilan-service:<jeton>` ; `ranger` → `POST`, `lire` → `GET …/contenu` (`404`, `410` → `null`),
+`retirer` → `DELETE`. Fichiers communs (D-L8-1) : `app.module.ts` (module neuf), **`Dockerfile`** (LibreOffice dans
+l'étage `runtime`), la garde `piece-conservation.spec.ts` (seconde exception nommée), le recensement de la portée
+(`test/dossier-portee-collaborateur.e2e-spec.ts`), collection neuve `fichiers_ranges`, bucket neuf
+`rangement-fichiers`, variables neuves `JETONS_DE_SERVICE`, `RANGEMENT_BUCKET`, `RANGEMENT_CONVERSION`,
+`RANGEMENT_URL_DUREE_SECONDES`. Aucune dépendance npm, aucun manifeste, aucun fait.
+
+## Nommé pour plus tard
+
+- **STORY-1109** : le rendu DOCX et PDF d'un contenu structuré (documents générés du dossier de financement).
+- L'isolation de la conversion (Gotenberg ou bac à sable) avant la mise en service ; l'antivirus du rangement ; un
+  balayage des objets sans référence (une écriture de référence échouée dont le retrait a lui aussi échoué).
+
+## Suivante
+
+STORY-1177.

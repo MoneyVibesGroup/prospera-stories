@@ -265,12 +265,16 @@ reserved_ranges:
       Sous-plage de STORY-900 → STORY-1199 (Dev B), réservée par le plan du lot 8. Aucune fiche : écrites juste avant
       de coder. NON SLOTTÉES.
   - range: "STORY-1213"
-    status: "RÉSERVÉ"
+    status: "in-progress"
     owner: "Groupe D, lot 8 n° 5 bis (second amendement du 01/12) — le rangement des documents du dossier de financement (document-service, hors ged ; demande de C, STORY-1104, D-1104-14 et 15 ; EPIC-266, 8 points)"
-    source_doc: "prospera-stories/coordination/PLAN-LOT-8-2026-11-27.md"
+    source_doc: "prospera-stories/stories/STORY-1213.md"
     reserved_on: "2026-12-01"
     note: >-
-      Placée par l'utilisateur le 01/12 (réponse à la demande de C). Fiche à écrire juste avant de coder. NON SLOTTÉE.
+      EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1213-1 → 12) ; contrat annoncé (« ⚠ Contrats » du
+      journal de D) : routes de service /api/v1/service/organisations/{o}/dossiers/{d}/fichiers (ranger en flux, 20 Mio,
+      PDF JPEG PNG DOCX XLSX ; lire à l'identique ; aperçu signé, DOCX et XLSX convertis par LibreOffice ; retirer),
+      jeton de service seulement (JETONS_DE_SERVICE=bilan-service:…). Départ document 613cda0. Placée par l'utilisateur
+      le 01/12 (réponse à la demande de C).
   - range: "STORY-1212"
     status: "RÉSERVÉ"
     owner: "Groupe D, lot 8 n° 6 bis (amendement du 01/12) — Money Vibes est prévenu quand un cabinet dépasse son quota d'archives (notification-service, consommateur alertes-archives de 1166 ; EPIC-267, 2 points ; D-1166-11)"
