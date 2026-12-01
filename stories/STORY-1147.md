@@ -1,7 +1,8 @@
 # STORY-1147 : Le mois se clôt et se verrouille
 
-Status: in-progress — fiche et contrat annoncés le 2026-12-01, avant le code (lot 8 de B, n° 2,
-`coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 2 ; identifiant réservé le 26/11, D-L8B-1).
+Status: done — **livrée le 2026-12-01** : prospera-comptabilite-service **#24** (`dev` `43a70b9`), platform-catalog-service
+**#94** (`dev` `e9aeafa`) ; fiche et contrat annoncés avant le code (stories **#1104**) ; voir « Livraison ». Lot 8 de B, n° 2,
+`coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 2 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-272 · **Points :** 5 · **Dépôts :** `prospera-comptabilite-service` (tout sauf `import-ecritures` et
 `automatisation`, à D) ; `platform-catalog-service` (recopie du manifeste `comptabilite` 0.7.0) ;
@@ -145,3 +146,57 @@ on le rouvre d'abord), `PERIODES_NON_CLOSES` (clore l'exercice avant ses mois, A
 
 Les contrôles détaillés (1148) ; les régularisations (1149) ; l'écran (FE-160, à A) ; un consommateur des faits (fiscal,
 1164) ; le report d'une écriture vers l'exercice suivant.
+
+## Livraison (2026-12-01)
+
+- **prospera-comptabilite-service #24** : `f8bd4d7` (la story) et `43a70b9` (deux cas de test ajoutés pour les mutants
+  survivants) sur `dev` ; `headRefOid` `7ca599e`, arbres identiques ; aucune PR de D en vol, `origin/dev` inchangé depuis
+  `56bc40d`. Module `src/periodes/` (`periodes.ts` pur, service, contrôleur, schémas, faits), tête de chaîne
+  (`periodesCloses`), `consigner(…, effet)`, `Ecriture.dateDOrigine`, `reporter` des factures, AC-4 dans la clôture.
+- **platform-catalog-service #94** (`dev` `e9aeafa`) : `comptabilite` 0.7.0 et `ged` 1.12.0 recopiés depuis
+  `prospera-stories@2b1668a` (`manifestes:garde` verte, 48). La recopie de `ged` 1.12.0 sert la demande de D du 01/12
+  (FE-143). **`declarations` reste en 1.0.0** : sa source 1.1.0 (566 de C) déclare `fiscalite:declaration:*`, que la
+  publication du catalogue refuse (`MANIFESTE_INVALIDE`, « droit hors du module », C7 ; c'est D-979-47). La divergence
+  est déclarée dans `divergences.json`, avec une demande « → C ».
+- **Le droit** : servi par D le 01/12 (auth-service **#54**, `dev` `3d382dd`). Il est attribué à `CAB_ASSOCIE` seul, hors
+  du jeton (`droitsHorsJeton`, libellé « Clôturer et rouvrir un mois »). La garde de la comptabilité lit déjà
+  `droits ∪ droitsHorsJeton` par `GET /moi/droits` (STORY-961).
+
+### Preuves
+
+- **Node 25, sur le poste** : 77 suites, dont 73 vertes, 1 116 tests. Les 4 suites rouges sont celles du poste :
+  `gardes` et `etat-publie` (client Kafka natif), `series-des-journaux` et la copie du manifeste (checkouts voisins
+  anciens ; la copie a été vérifiée à l'octet contre `origin/main` de prospera-stories). Lint 0 sur les fichiers
+  touchés ; `nest build` 0.
+- **Node 24, image `verification`** depuis l'archive du commit : **77/77 suites, 1 132 tests verts** (3 sautés).
+- **`docker compose -p grp-b --profile comptabilite up`** : le service démarre `healthy` avec le module neuf, et
+  `/api/v1/health` répond `ok` (Mongo rs0 primaire, Kafka up).
+- **Le socle sur une pile neuve** (Mongo 8 rs0, vrai Kafka) : périodes, clôture, écritures, validation, factures,
+  lettrage, soit **6 suites et 132 tests verts**.
+  - `periodes` (neuve) : la lecture, le refus du collaborateur, 400, 404, l'ordre ; janvier clos, avec la même empreinte
+    qu'une balance publiée au 31/01 ; la piste, la tête de chaîne et le fait (validé contre le schéma) ; le rejeu en 200 ;
+    le refus `BROUILLARDS_A_VALIDER`, puis `PERIODE_NON_ECHUE` ; `PERIODE_CLOSE` (saisie et contre-passation) et le
+    report (`dateDOrigine`) ; `REPORT_SANS_OBJET` ; un brouillard hérité daté de mars, refusé par le contrôle fait dans
+    la transaction ; la réouverture en cascade (motif à la piste, absent du fait) ; la clôture n° 2. Concurrence :
+    mars clos pendant cinq saisies de mars, avec clôture 201 et 5 saisies refusées `PERIODE_CLOSE`. L'invariant est
+    vérifié : jamais un mois clos avec un brouillard dedans.
+  - `cloture` (970) amendée pour AC-4 : `PERIODES_NON_CLOSES` (12, puis 1 ouvert) ; décembre refusé tant qu'un
+    brouillard y reste ; le cycle complet clôture, réouverture, puis reclôture, où décembre se rouvre pour la facture
+    oubliée.
+  - `factures` : une facture de janvier clos est refusée `PERIODE_CLOSE` par pièce ; avec `reporter: true`, elle est
+    inscrite au 01/02 avec la date d'origine 01-20.
+- **Mutation** : **14/14 mutants rouges** sur une assertion (les cas `periodes.ts`, le contrôle de `consigner`, le retrait
+  de `periodesCloses`, la saisie, la validation, la vue). Deux ont d'abord survécu (le premier jour ouvert égal à la fin
+  de l'exercice, et une date d'origine le jour même) : deux cas ont été ajoutés (`43a70b9`).
+- **Catalogue** : `manifestes:garde` verte ; suites `manifeste` 74/74 ; unitaires complets : 111 suites, 1 853 tests verts sur 1 854 (3 suites rouges du poste : client Kafka natif, `app-cablage` ; aucune ne touche aux manifestes).
+- **Verrou Docker** pris de 02:11 à 02:21, puis rendu par la trappe du script (`down -v`, conteneurs retirés). C et D
+  ont été prévenus.
+
+### Écarts à l'annonce
+
+- Aucun sur le contrat. Le contrôle tôt de AC-4 se fait **après** les préalables de l'exercice suivant et de la piste,
+  pour que les refus nommés de 970 gardent leur ordre. Le contrôle qui fait foi reste dans la transaction.
+- Nommé pour plus tard :
+  - le signal « mois clos » dans la lecture d'un lot de factures (aujourd'hui le refus arrive à l'inscription) ;
+  - les bloquants de 1148, à placer dans `exigerLesBloquants` ;
+  - le consommateur des faits (1164, fiscal).
