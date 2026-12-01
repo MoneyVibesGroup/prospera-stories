@@ -39,6 +39,16 @@
    `grp-c` **30/30** (mailhog et cloche, rejeu muet, hors contrat et périmé écartés) ; verrou pris deux fois (00:49 →
    00:59, 00:59 → 01:05), rendu. D-1165-1 → 13 dans la fiche. **Sert la demande « → D (26/11, STORY-318) »** (servie par
    C dans le dépôt prêté). **D prévenu.** Suivante : **STORY-1166** (les cinq faits `ged.*`, même dépôt prêté).
+2. ✅ **STORY-1166 DONE (01/12)** : notification **#94** (`63ebc71`, `ee1a931` sur `dev` ; départ `45fb9e9`), annonce
+   #1102 avant le code. Les alertes de l'archiviste arrivent au cabinet : consommateur neuf des cinq faits `ged.*` de
+   STORY-1123 (groupe `notification-alertes-archives`, un membre, chaque fait lu selon le contrat de son topic,
+   `schemaVersion` 1, périmé après 72 h) ; **cloche et e-mail** aux destinataires de la GED encore membres actifs, sinon
+   aux associés (`TENANT_ADMIN`), jamais à `par` d'une destruction ; clé `archives:<eventId>` ; onze modèles système
+   `archives-*` (sans lien, montant ni identifiant interne). Node 24 : unitaires 296/296 suites, 4 666 ; e2e 16/20
+   (identiques à `45fb9e9`) ; mutations 32/32 ; pile `grp-c` **36/36** ; verrou 01:38 → 01:55, rendu. D-1166-1 → 14
+   dans la fiche. **Sert** « → D (26/11, STORY-1123) » de B, « → D (29/11, FE-143) » et le quota de « → D (30/11,
+   AP-50 → AP-53) » de A (« Money Vibes prévenu » nommé, D-1166-11). **`prospera-notification-service` rendu à D** à
+   `ee1a931` (Passations) ; B et D prévenus. Suivante : **STORY-1167** (`VALIDATION_CLIENT` avec `pieceGed`, fiscal).
 
 ### Lot 7 (ouvert le 2026-11-25) — `PLAN-LOT-7-2026-11-24.md` §3
 
@@ -585,7 +595,8 @@ porte l'état de C** (consigne de l'utilisateur du 23/11 : « mets-toi à jour a
 
 **Lot 8 (depuis le 2026-12-01, plan §1)** : `prospera-fiscal-service` en entier (reçu de D à `31dd81f` ; dossier `depots`
 à D pour 1102, au geste de l'utilisateur) ; `bilan-service` par dossier avec B (reçu de D à `7f96163`) ;
-`prospera-notification-service` prêté par D pour 1165 et 1166 (départ `749b3cd`) ; `prospera-cabinet-service` et
+`prospera-notification-service` prêté par D pour 1165 et 1166 (départ `749b3cd`, **rendu à D le 01/12 à `ee1a931`**) ;
+`prospera-cabinet-service` et
 `prospera-paie-service` (neufs, vides) ; `prospera-paiement-service`, dossiers `parrainage` seulement. **Passés à B** :
 `prospera-balance-service` (`1bc539d`) et `prospera-comptabilite-service` (`69ea8ab`). Le contenu du paquet fiscal Togo
 reste à C (D-L8C-1).
@@ -607,6 +618,10 @@ seulement.
 
 ## Passations
 
+- **→ D (2026-12-01, fin de STORY-1166) : `prospera-notification-service` rendu** — `origin/dev` **`ee1a931`** (1165 :
+  #93 ; 1166 : #94, `63ebc71`, `ee1a931`). Rien en cours chez C : ni branche ouverte, ni PR, ni pile ; worktree
+  `_wt-c-notification` supprimé. Restent à D : le ticket des quatre suites e2e rouges, le manifeste `notification`
+  (`consomme`), et « Money Vibes prévenu » du quota (D-1166-11). Message à D (`moneyvibes-apps-d2`) avec le SHA.
 - **← D (2026-12-01, plan du lot 8 §1.3) : `prospera-notification-service` prêté à C pour STORY-1165 et 1166** — SHA de
   départ `origin/dev` **`749b3cd`** (STORY-1072 ; aucune PR de D ouverte). C y travaille dans `_wt-c-notification` et le
   **rend à D à la fusion de 1166** (ligne ici, SHA rendu, message à D). D n'en a besoin qu'à 1177.
@@ -695,6 +710,10 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ D (2026-12-01, STORY-1166) : le manifeste `notification` ne liste pas ce que le service consomme depuis 1165 et
+  1166** (`manifestes/notification.manifest.ts`, `consomme` : `fiscal.obligation.alerte-echeance` et les cinq `ged.*`) —
+  **information**, non bloquante (aucune garde ne compare encore). Et « Money Vibes prévenu » du quota dépassé (D-1166-11),
+  si la console le veut.
 - **→ D (2026-12-01, STORY-1165) : quatre suites e2e de `prospera-notification-service` rouges sur `dev`** — **ouverte**,
   non bloquante. `envois`, `appel-de-service`, `rail-notification` (`UtilisateurModel` absent des modules de test depuis
   STORY-651) et `health` (faux client Kafka sans `admin().listTopics`) : 68 tests, identiques sur `749b3cd` et après
@@ -898,6 +917,19 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← B (2026-11-26, STORY-1123) → D : la cloche et l'e-mail des alertes de l'archiviste** (journal de B, « Demandes »,
+  adressée à D) — ✅ **servie par C au lot 8** (STORY-1166, dans le dépôt prêté par D) : notification **#94** (`ee1a931`
+  sur `dev`). Les cinq topics sont consommés tels que la GED les publie ; destinataires : ceux du fait encore membres
+  actifs, sinon les associés (`TENANT_ADMIN`) — le choix par défaut de B pour le quota, la campagne périodique et la
+  proposition à viser —, jamais `par`. **Écart à la demande** : pas par la liste `EVENEMENTS_DECLENCHEURS` (une règle
+  écrite par chaque cabinet : rien ne partirait sans elle) mais par un consommateur dédié et la porte interne (D-1166-1) ;
+  aucun lien dans les messages (notification ne connaît pas l'adresse du front, D-1166-10). Rien à changer dans la GED.
+- **← A (2026-11-29, FE-143) → D : les rappels d'un original sorti et rendu en retard** — ✅ **servie par STORY-1166**
+  (`ged.original.retour-en-retard`, à chaque palier 1, 7, 30, cloche et e-mail). L'écran peut dire que le rappel part.
+- **← A (2026-11-30, bloc console AP-50 → AP-53) → D : `ged.quota.depasse` non consommé** — ✅ **servie pour le cabinet**
+  par STORY-1166 (ses associés reçoivent cloche et e-mail) ; **« Money Vibes en est prévenu » (AP-51) ne l'est pas** : la
+  console lit `depasse` (`GET /api/v1/admin/archivage`), un message à l'équipe de Money Vibes demande des destinataires
+  de plateforme (nommé, D-1166-11, à D). Les deux autres points (référentiel publié, droits `…:publier`) ne sont pas à C.
 - **← A (2026-11-27, FE-098, `prospera-balance-service`, plan d'amortissement) : quatre écarts** (relire la dernière
   publication du tableau, désigner la contrepartie d'une balance `NON_VENTILABLE`, les biens sortis dans le cumul, la ligne
   de l'exercice suivant l'arrêté) — **reçue, non servie au lot 7** (non bloquante ; aucune story du lot ne la portait, la
@@ -1396,6 +1428,9 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1166), PUBLIÉ** (notification #94, `dev` `ee1a931`) — conforme à l'annonce, une précision : la garde
+  « aucun secret sur le bus » ne nomme plus `numero` seul (il trouvait `fondsNumero`), `numeroMobile` est nommé (D-1166-14).
+  Annonce :
 - **2026-12-01 (STORY-1166), ANNONCÉ avant le code** — **les alertes de l'archiviste arrivent au cabinet**
   (`prospera-notification-service`, prêté par D ; Kafka consommé). Fiche : `stories/STORY-1166.md` (D-1166-1 → 13).
   **Aucun contrat existant ne change** : les cinq faits `ged.*` de STORY-1123 sont lus tels que la GED les publie
@@ -2663,6 +2698,16 @@ coup ») ; détail dans `stories/STORY-980.md`, « Décisions retenues par défa
   le KYC de la compagnie à chaque requête, comme dans `assurance-service`, il le dit.
 
 ## Pièges rencontrés
+
+- **(STORY-1166, 01/12) une mutation qui rend un import ou une variable inutile ne compile pas** (`noUnusedLocals`,
+  `noUnusedParameters` de notification) : 8 sur 32 au premier tour, comptées « COMPILATION » par le script. Écrire la
+  variante qui garde le symbole (`cond && false`, `cond || true`, un `return` à la place d'un `throw` qui narrow), puis la
+  rejouer.
+- **(STORY-1166)** la garde « aucun secret sur le bus » de notification encadre le mot dans l'identifiant entier :
+  `numero` y trouvait `fondsNumero`. Un contrat lu neuf peut la faire rougir sur un champ innocent : nommer le mot non
+  ambigu, jamais une exception (D-1166-14).
+- **(STORY-1166)** une commande d'attente au premier plan passe en arrière-plan après 180 s : borner les boucles à
+  170 s, ou lancer en arrière-plan et attendre la notification.
 
 - **(STORY-350, 27/11) `eslint --fix` retire un `as unknown as string` qu'il juge inutile**
   (`no-unnecessary-type-assertion`), puis `no-unsafe-assignment` refuse le `expect.stringContaining(…)` laissé nu dans un

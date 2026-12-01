@@ -1,7 +1,9 @@
 # STORY-1166 : Les alertes de l'archiviste arrivent au cabinet — cloche et e-mail sur les cinq faits `ged.*`
 
-Status: in-progress — écrite le 2026-12-01 par la sous-session du groupe C juste avant de la coder (lot 8, n° 2 de C,
-`PLAN-LOT-8-2026-11-27.md` §3.1) ; contrat annoncé avant le code (« ⚠ Contrats » du journal de C).
+Status: done — **livrée le 2026-12-01** : prospera-notification-service **#94** (`63ebc71`, `ee1a931` sur `dev`) ; voir
+« Livraison ». Écrite le 2026-12-01 par la sous-session du groupe C juste avant de la coder (lot 8, n° 2 de C,
+`PLAN-LOT-8-2026-11-27.md` §3.1) ; contrat annoncé avant le code (#1102, « ⚠ Contrats » du journal de C). **Dépôt rendu à
+D** à `ee1a931`.
 
 **Epic :** EPIC-267 · **Points :** 3 · **FR :** PRD des services du cabinet §4.2 (« alerte au retard »), FR-11, FR-19
 (« le dépassement d'un quota alerte, il ne bloque pas ») · **Architecture :** AD-2 (aucun secret sur le bus ; ici
@@ -152,6 +154,48 @@ Aucune collection neuve, aucune migration. Fichiers (notification, prêté par D
 (`modeles-systeme.ts`, `catalogue-socle.ts`), la porte interne (`appelants-de-service.ts`), la configuration
 (`configuration.ts`, `env.validation.ts`, `.env.example`), `app.module.ts`, les gardes d'inventaire, et la pile de preuve
 `scripts/recette/1166/`.
+
+## Livraison (2026-12-01)
+
+prospera-notification-service **#94**, fusionnée en « Rebase and merge » : `63ebc71` (le consommateur, le domaine, les
+modèles, les gardes) et `ee1a931` (la pile de preuve et son pilote) sur `dev` ; arbre identique au head poussé `964f10b`
+(`git diff` vide). Départ `45fb9e9` ; `origin/dev` n'a pas bougé pendant la story.
+
+| AC | Preuve |
+|---|---|
+| AC-1 | domaine (`alertes-archives.spec.ts` : fonds, cote, date lisible, jours ; une pièce seule, une boîte non cotée, cote rognée ; paliers 1, 7, 30) ; service (cloche puis e-mail à chaque destinataire actif, variables exactes) ; pile : un e-mail à Kossi seul (un ancien membre nommé ne reçoit rien), objet et corps exacts, 3,9 s après la publication ; sa cloche ; le palier 30 de la même sortie repart (le rappel) |
+| AC-2 | domaine (comptes, dates, bornes cohérentes) ; pile : un e-mail à Awa (responsable nommé), « d'ici le …, dont 2 déjà échue(s). La première échéance est le … » |
+| AC-3 | domaine (`tailleLisible`, « plus de 20 Go » quand les deux tailles se disent pareil) ; pile : « Quota d'archivage dépassé : 20,4 Go pour 20 Go » à Awa et Yao, pas à l'archiviste ; « le dépôt … n'est pas bloqué » |
+| AC-4 | domaine (écart / journal rompu, date UTC) ; pile : campagne périodique au journal rompu ⇒ « Contrôle d'intégrité : journal rompu » aux deux associés, « 1 fonds sont en écart sur 12 » |
+| AC-5 | domaine (six états, six modèles, `EXECUTEE` exige procès-verbal et `detruites`) ; pile : `PROPOSEE` par Awa ⇒ « à viser » à Yao seul ; `EXECUTEE` par Kossi ⇒ Awa et Yao, pas Kossi ; la cloche de Yao porte les deux |
+| AC-6 | domaine (`destinatairesDeLAlerteArchives` : ordre du fait, partis écartés, repli trié aux associés, `par` jamais, aucun associé ⇒ personne) ; service (`SANS_DESTINATAIRE`) |
+| AC-7 | service (même clé rejouée) ; pile : le même fait republié ⇒ toujours un e-mail, deux envois, une cloche |
+| AC-8 | domaine (57 formes écartées, motif nommé ; péremption à la milliseconde) ; consommateur (JSON illisible, corps vide, `schemaVersion` 2, le fait d'un topic lu sous un autre : ignorés ; erreur du service propagée) ; service (refus métier compté, les autres partent ; panne technique propagée) ; pile : un fait v2, un fait périmé et un quota sous le seuil ne font rien partir, le témoin publié après eux arrive, le journal nomme `schemaVersion non lue (2)`, `volume qui ne dépasse pas le quota`, `ALERTE_PERIMEE` |
+| AC-9 | `alertes-archives.spec.ts` du socle (les 44 textes rendus sans lien, montant, accolade ni identifiant interne ; rendu mot pour mot) ; `porteur-de-secret-contrat.spec.ts` (les onze ferment l'inventaire, adressées à un membre, hors de tout périmètre d'appelant) |
+| AC-10 | pile `grp-c`, **pilote 36/36** (`scripts/recette/1166/pilote-1166.mjs`) : onze e-mails en tout, chacun au bon destinataire ; `/health` 200 ; le groupe `notification-alertes-archives` lit les cinq topics |
+
+**Chiffres.** Node 25 (sans Docker) : 109 suites ciblées, 2 501 tests (les 5 suites qui chargent le client Kafka natif
+se jouent sous Node 24). **Node 24** (image `verification` de la branche) : unitaires **296/296 suites, 4 666 tests**
+(1 ignoré, déjà là) ; e2e **16/20 suites, 229/297** — **identique à `origin/dev` `45fb9e9`** (image `verification` de la
+base, même commande : mêmes quatre suites rouges `rail-notification`, `envois`, `appel-de-service`, `health`, 68 tests ;
+ticket `TICKET-BACKEND-notification-e2e-rouges.md`, à D). **Mutations 32/32 tuées** sur la logique neuve (domaine et
+service : palier, cote rognée, boîte et pièce, bornes des comptes et des dates, quota égal, « plus de », seuils de
+`tailleLisible`, écart et journal rompu, campagne sans écart, procès-verbal, `par` oublié ou prévenu, priorité de
+l'en-tête, longueur de l'`eventId`, 21 destinataires, péremption à 72 h pile, repli à tous les membres, repli non trié,
+partis gardés, doublons, `termineeLe`, statut `ACTIVE`, péremption ignorée, erreur technique avalée, refus relancé,
+garde « sans destinataire », variables sans copie) ; 8 formes rendaient un import inutile (`noUnusedLocals`) et ne
+compilaient pas : rejouées en variantes qui gardent le symbole (`&& false`, `|| true`), toutes tuées. Lint des fichiers
+touchés, `tsc` verts. **Pile `grp-c`** saine (notification, Kafka, MongoDB en jeu de répliques, Redis, mailhog ; images
+depuis `git archive` de la branche) ; au démarrage, quelques « Unknown topic or partition » du binding pendant que les
+topics naissent (relances du client, sans suite). Verrou pris de 01:38 à 01:55, rendu ; pile descendue avec ses volumes.
+
+### Écarts au contrat, décidés au code
+
+- **D-1166-14 — La garde « aucun secret sur le bus » ne nomme plus `numero` seul** : elle trouvait `fondsNumero: string`
+  (le numéro d'un fonds, `ARC-…`) dans le contrat lu. Même leçon que `code` (retiré par STORY-588) : un mot ambigu
+  apprend à désactiver la garde. Les numéros de canal restent pris par `telephone`, `phone`, `msisdn`, `whatsapp` et
+  `numeroMobile` (nommé) ; contre-preuves ajoutées (`fondsNumero` passe, `numeroDeTelephone` et `numeroMobile` rougissent).
+- Aucun autre écart : le module appelant est `notification-service` (la porte interne), comme 1165 l'a établi.
 
 ## Nommé, non fait
 
