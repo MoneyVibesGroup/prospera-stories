@@ -593,6 +593,16 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ D (01/12, STORY-1158) : `auth-service` (prêté à D) — attribuer `comptabilite:ecritures:exporter`** — ouverte, non
+  bloquante pour le code. Droit déclaré au manifeste `comptabilite` 0.14.0 (source `manifestes/comptabilite.manifest.ts`,
+  recopiée au catalogue par B) ; à **`CAB_ASSOCIE` seul**, hors du jeton, comme `comptabilite:periode:cloturer` (FE-163,
+  question 1 : le fichier part chez le contrôleur ; D-1158-8), libellé proposé « Exporter le fichier des écritures ». Il
+  garde l'export et le retéléchargement du fichier ; sans lui, ces deux routes rendent 403 `DROIT_INSUFFISANT`.
+- **→ D (01/12, STORY-1158), pour STORY-1173 : la forme du fichier des écritures** — information. Format
+  `prospera-fichier-des-ecritures` 1.0.0 (fiche STORY-1158, « Contrat ») ; le module
+  `src/fichier-des-ecritures/format.ts` de la comptabilité porte les colonnes et le lecteur
+  (`lireLeFichierDesEcritures`), et `FichiersDesEcrituresService.parEmpreinte` retrouve un fichier exporté par son
+  SHA-256 (FE-169, point 5). Une forme neuve changerait la version, jamais le sens de la 1.0.0.
 - **→ A (01/12, STORY-1156) : FE-162 (relevé de l'opérateur, attendu 4) — servie par balance, débloquée** (balance #185,
   `dev` `95ce641`) : profil déclaré par `POST|PATCH /api/v1/dossiers/{d}/imports/profils` (`formatDate`,
   `separateurDecimal`, `mappingColonnes.frais`, `mappingColonnes.commissions`) ; import par `POST
@@ -1447,6 +1457,24 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, STORY-1158 (lot 8, n° 11) — le fichier des écritures, et la preuve qu'il est entier, annoncé AVANT le
+  code** (fiche `stories/STORY-1158.md`, D-1158-1 → 13). **comptabilité**, routes neuves sous `/api/v1/dossiers/{d}` :
+  `POST …/exercices/{e}/fichiers-des-ecritures` `{ format: CSV | XLSX, periode?: AAAA-MM }` (droit **neuf**
+  `comptabilite:ecritures:exporter`, 201) ; `GET …/exercices/{e}/fichiers-des-ecritures[/{id}]` et `…/{id}/preuve`
+  (`text/plain`) (`piste:consulter`) ; `GET …/{id}/contenu` (le fichier à l'octet, `ecritures:exporter`) ;
+  `GET …/fichiers-des-ecritures/format` (`dossier:consulter`). Vue : `format`, `formatDuFichier { nom, version }`,
+  `perimetre` (`EXERCICE` | `MOIS_CLOS` | `PERIODE`), `periode?`, `du`, `au`, `exerciceClos`, `ecritures`, `lignes`,
+  `totalDebit`, `totalCredit`, `devises`, `sha256`, `taille`, `nom`, `tete`, `entree`, `exportePar`, `exporteLe`.
+  Refus neufs : 409 `AUCUNE_PERIODE_CLOSE`, `PERIODE_NON_CLOSE` ; 422 `FICHIER_TROP_VOLUMINEUX` ; 404
+  `FICHIER_DES_ECRITURES_INTROUVABLE`. **`GET …/piste/verification`, ajouts seulement** : `ecritures`,
+  `rupture.derniereDateConnue?`, `rupture.ecriture?`, motifs `ECRITURE_ABSENTE`, `ECRITURE_ALTEREE`,
+  `ECRITURE_HORS_PISTE`. **Format `prospera-fichier-des-ecritures` 1.0.0** (CSV UTF-8 avec BOM, `;`, CRLF, RFC 4180,
+  17 colonnes `journal;numero;date;piece;ligne;compte;auxiliaire;tiers;libelle;libelle_ecriture;debit;credit;devise;lettrage;validee_le;validee_par;origine`),
+  lu par l'import de **D** (1173) avec le lecteur du module (`src/fichier-des-ecritures/format.ts`). Acte de piste
+  `FICHIER_DES_ECRITURES_EXPORTE`, admis aussi sur une chaîne scellée. Collection `fichiers_des_ecritures` (ajout
+  seul). Aucun fait. **A** : types à régénérer (FE-163). **Fichiers communs (D-L8-1)** : `app.module.ts` (module
+  `fichier-des-ecritures`), le manifeste **0.14.0** (le droit, cinq routes de lecture ; recopie au catalogue et aux
+  sources) ; `package.json` inchangé, aucune migration. Rebasée sur `origin/dev` juste avant la fusion.
 - **2026-12-01, STORY-1156 (lot 8, n° 10) — LIVRÉ** (balance #185, `dev` `95ce641`) : conforme à l'annonce ; sans
   aucun solde déclaré, `controleSolde` est rendu sans second avertissement (D-1156-7) ; `lues` compte les lignes après
   éclatement. **A** : types à régénérer (FE-162).
