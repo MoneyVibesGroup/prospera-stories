@@ -121,6 +121,13 @@
   - **Suivante : STORY-1172** (le cabinet impose la double authentification, l'associé la réinitialise, la piste la
     trace ; `auth-service`, toujours prêté par B).
 
+- **STORY-1172** 🚧 — le cabinet impose la double authentification, l'associé la réinitialise, la piste la trace
+  (`auth-service`, prêté par B ; worktree `_wt-d-auth`, branche `MNV-1172` depuis `bcd9a68` ; et le modèle d'e-mail
+  `second-facteur-reinitialise` dans `prospera-notification-service`). **Fiche et contrat annoncés avant le code** (fiche
+  `stories/STORY-1172.md`, D-1172-1 → 12 ; « ⚠ Contrats » ci-dessous ; Q-D-40). **Rituel (01/12)** : aucune demande
+  neuve à D chez A, B, C qui tombe dans `auth-service` ; prêt toujours en cours (« Passations ») ; aucune PR ouverte.
+  Demande de A « → D (30/11, bloc FE-166 → FE-172) », point (1), reste : l'e-mail au membre réinitialisé — pris ici.
+
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
   STORY-1166) » ; fiche `stories/STORY-1166.md` (« Nommé, non fait », D-1166-11). Aucun identifiant neuf. Sous-session à
@@ -1894,7 +1901,9 @@
   à `CAB_ASSOCIE`, `dev` `3d382dd`) ; **#55** (STORY-1171, `dev` `bcd9a68` : module neuf `second-facteur`,
   `auth.module.ts`, `auth.service.ts`, `auth.controller.ts`, filtre d'erreurs, `logger.config.ts`, `env.validation.ts`,
   `.env.example` ; collections neuves `seconds_facteurs`, `defis_second_facteur`, `piste_second_facteur` ; variable neuve
-  `SECOND_FACTEUR_CLE`). Après #55 : `_wt-d-auth` en HEAD détachée sur `bcd9a68`, propre ; aucune PR de D ouverte.
+  `SECOND_FACTEUR_CLE`). Après #55 : `_wt-d-auth` en HEAD détachée sur `bcd9a68`, propre ; aucune PR de D ouverte. **STORY-1172** (en cours, branche `MNV-1172` depuis `bcd9a68`) :
+  module `second-facteur` (règle, réinitialisation, piste de l'organisation), `auth.service.ts`, `auth.controller.ts`,
+  motifs de fermeture de session, file de notification (un travail de plus) ; collection neuve `regles_second_facteur`.
   **`dossier-service` constaté le 01/12 (sous-session des demandes de B 1142 et de C 1168 sur le miroir des paquets,
   première unité de D dans ce dépôt au lot 8)** : `origin/dev` = **`45e5d6f`** (MNV-1130, #63 : la recopie « a » du
   paquet fiscal), exactement le SHA écrit par B (journal de B, « Passations ») ; `gh pr list --state open` : aucune PR ;
@@ -2951,7 +2960,7 @@
   `CAB_ASSOCIE` ; servi par `GET /moi/droits` dans `droitsHorsJeton`. B prévenu par message à la fusion.
 - **← A (30/11, bloc FE-166 → FE-172), point (1) double authentification** : vrai TOTP, cinq essais puis quinze
   minutes, jeton de défi entre le mot de passe et les jetons — **servie par STORY-1171** (2026-12-01 ; auth **#55**,
-  `dev` `bcd9a68`) ; l'e-mail au membre réinitialisé : STORY-1172. A n'a pas de session sur ce poste : prévenu par ce
+  `dev` `bcd9a68`) ; l'e-mail au membre réinitialisé : STORY-1172, **pris par elle** (annoncé le 01/12 ; modèle `second-facteur-reinitialise`, D-1172-9). A n'a pas de session sur ce poste : prévenu par ce
   journal.
 - **← C (01/12, fin de STORY-1165 et 1166), `prospera-notification-service`** (journal de C, « Demandes ») :
   - **Les quatre suites e2e rouges (ticket) — servie** (2026-12-01 ; notification **#95**, `dev` `38fe4ea` ; ticket
@@ -3354,6 +3363,37 @@
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+
+- **ANNONCÉ (2026-12-01, STORY-1172, avant le code) — le cabinet impose la double authentification, l'associé la
+  réinitialise, la piste la trace** (`auth-service`, prêté par B ; partie d'`origin/dev` `bcd9a68`). Fiche
+  `stories/STORY-1172.md`, D-1172-1 → 12. **Rien ne change pour une organisation dont la règle reste « facultative »**
+  (le défaut).
+  - **`POST /auth/login`** et **`POST /auth/accept-invitation`** : une forme de plus, quand la règle vise le membre et
+    que son second facteur n'est pas actif — `{ enrolementRequis: true, defi, expireDans: 900 }`, **aucun jeton, aucune
+    session** (OpenAPI : `oneOf`).
+  - **Routes publiques neuves** : `POST /auth/login/enrolement` `{ defi }` (201 `cle`, `uriOtpauth`, `expireLe`) ;
+    `POST /auth/login/enrolement/confirmation` `{ defi, code }` (200 le couple de jetons, `etat`, `activeLe`,
+    `codesDeSecours` ; la session s'ouvre, origine captée côté serveur). Refus : `401` `DEFI_INVALIDE`, `CODE_INVALIDE`,
+    `CODE_EXPIRE`, `CODE_DEJA_UTILISE` (`essaisRestants`) ; `409` `ENROLEMENT_INTROUVABLE`, `SECOND_FACTEUR_DEJA_ACTIF` ;
+    `429 SECOND_FACTEUR_BLOQUE` ; `503 SECOND_FACTEUR_NON_CONFIGURE`.
+  - **`POST /auth/refresh`** : `401 SECOND_FACTEUR_A_ACTIVER` (session fermée) pour un membre visé sans second facteur
+    actif (D-1172-5, Q-D-40) ; un compte sans mot de passe (compte du jeu) n'est pas visé.
+  - **Routes de l'associé neuves** (`TENANT_ADMIN`, organisation du jeton) : `GET /organizations/me/second-facteur`
+    (`regle`, `modifieeLe`, `membres[]`) ; `PUT /organizations/me/second-facteur` `{ regle: FACULTATIVE | ASSOCIES |
+    TOUS }` (`409 SECOND_FACTEUR_DE_L_ASSOCIE_REQUIS`, `503`) ; `GET /organizations/me/second-facteur/piste?limite=` ;
+    `POST /users/{id}/second-facteur/reinitialisation` `{ motif, precision? }` (200 `etat`, `sessionsFermees`,
+    `aActiverALaProchaineConnexion` ; `404 MEMBRE_INTROUVABLE`, `422 REINITIALISATION_DE_SOI`, `409
+    SECOND_FACTEUR_INACTIF`, `400`).
+  - **Routes du profil (1171)** : `POST /users/me/second-facteur/retrait` rend `409 SECOND_FACTEUR_IMPOSE` quand la
+    règle vise le membre ; `GET /users/me/second-facteur` gagne `imposeParLeCabinet`.
+  - **`notification-service`** : modèle système neuf `second-facteur-reinitialise` (e-mail, fr et en ; variables `nom`,
+    `auteur`, `motif` ; appelant `auth-service` seul).
+  - Aucun fait Kafka, aucun droit, aucun manifeste, aucun catalogue ; collection neuve `regles_second_facteur` ; deux
+    motifs de fermeture de session (`SECOND_FACTEUR_A_ACTIVER`, `SECOND_FACTEUR_REINITIALISE`) ; aucune migration.
+  - **→ B (information)** : le BFF de la console et celui du cabinet lisent `enrolementRequis` au login et à
+    l'acceptation d'invitation ; les deux routes d'enrôlement reportent le `User-Agent` (la confirmation ouvre la
+    session : écart 3 de FE-166). **→ A (information)** : FE-166 et FE-168 génèrent leurs types depuis l'OpenAPI vivant ;
+    la règle s'écrit en capitales (`FACULTATIVE`, `ASSOCIES`, `TOUS`) ; « associé » = administrateur (écart 6).
 
 - **PUBLIÉ (2026-12-01, prospera-auth-service#55, `dev` `bcd9a68`) conforme à l'annonce, sans écart ; ANNONCÉ
   (2026-12-01, STORY-1171, avant le code) — la double authentification** (`auth-service`, prêté par B ;
@@ -4873,6 +4913,11 @@
   - La suite de conformité (six cas) et le registre des consommateurs arrivent avec **STORY-1037**, avec un ticket à C.
 
 ## Questions à l'utilisateur ou au PO
+
+- **Q-D-40 (2026-12-01, STORY-1172) — la règle imposée doit-elle couper une session déjà ouverte ?** **Choix par
+  défaut** : oui, au rafraîchissement suivant (15 minutes au plus, `401 SECOND_FACTEUR_A_ACTIVER`) ; le membre se
+  reconnecte et s'enrôle. Autre choix : attendre sa prochaine connexion au mot de passe (jusqu'à sept jours, et jamais
+  si le rafraîchissement glisse).
 
 - **Q-D-39 (2026-12-01, STORY-1171, livrée avec le choix par défaut) — faut-il prévenir le membre par e-mail quand sa double authentification est
   activée, retirée ou bloquée ?** **Choix par défaut** : pas dans 1171 ; la piste le trace (`piste_second_facteur`,
