@@ -157,3 +157,49 @@ réel d'AP-55 l'a trouvé, et la console a dû retirer l'en-tête (`installation
 
 Sans Docker (D-917-7) : aucun module Nest, aucune dépendance, aucun Dockerfile ne change. **Non prouvé ici** : le
 geste depuis la console elle-même. C'est le gate réel d'AP-55, à rejouer par A avec l'en-tête remis (D-917-8).
+
+## Suite du lot 8 (2026-12-01) — la double authentification de 1171 dans la pile de recette ; aucun BFF de B ne l'ouvre (groupe B, ordre « e »)
+
+**Demandes :** A (journal de A, « → B (30/11, bloc FE-166 → FE-172) » : « BFF : reporter le `User-Agent` sur les routes
+du second code et de l'activation » ; FE-166, écart 3) ; D (journal de D, « → B (2026-12-01, STORY-1171) : la double
+authentification aux BFF et à la recette »). Triées par la session de groupe en D-L8B-3 point 6, lettrées « e ».
+**Aucun identifiant neuf** (D-L8B-1). **Dépôt :** `prospera-recette` (branche `MNV-917-second-facteur`, commits
+`MNV-917(recette): …`). **Exécutée par :** groupe B. Ce que D a livré : `auth-service` #55 (`dev` `bcd9a68`).
+
+### Où en est-on
+
+- [x] Rituel : aucune PR ni branche de D dans `prospera-recette` ni dans le BFF ; checkouts propres en HEAD détachée
+  (`prospera-recette` `7999caf`, BFF `6ef27c6`). Demande neuve à B : seulement « → B (01/12, STORY-1168) » de C
+  (`zone-franche-togo@1.1` au catalogue), notée en ordre « d » par la session de groupe.
+- [x] Code relu avant d'écrire (D-917-9) ; fiche et annonce avant la fusion du code (cette PR de docs).
+- [ ] Code, preuves, PR de code fusionnée ; PR de docs finale.
+
+### Décisions retenues par défaut (contestables)
+
+- **D-917-9 — Le BFF de B n'a rien à relayer : aucune route qui ouvre une session ne passe par lui.** Relevé le 01/12
+  sur `origin/dev` : `prospera-admin-panel-service` (`6ef27c6`) n'a **aucune** route `/auth/*` ni `/users/me/*`, et ne
+  pose ni ne lit de cookie de session ; il vérifie seulement le jeton (`JwtStrategy`). Les deux connexions passent par
+  les **Route Handlers Next** des fronts de A, qui appellent l'IdP en direct : la console,
+  `frontend-admin-panel/src/app/api/auth/login/route.ts` (`25dc9cb`, il n'envoie **pas** le `User-Agent`) ; le cabinet,
+  `prospera-frontend-expert-comptable/src/app/api/auth/login/route.ts` et `src/lib/auth/bff.ts` (`bbf30f8`,
+  `idpHeaders` reporte le `User-Agent` depuis FE-021). C'est le « BFF de l'app cabinet » que FE-166 cite lui-même. Les
+  routes du profil (`/users/me/second-facteur/*`) s'appellent avec le jeton du membre, comme `/users/me/sessions`.
+  Ajouter au BFF de B un relais du login que personne n'appelle ouvrirait une porte publique de plus sans lecteur :
+  **non fait**. Le porteur de l'écart 3 de FE-166 est donc **A** (« → A », journal de B). Le dossier
+  `src/espace-client/` du BFF (l'API mobile, 1179) est à D : s'il ouvre une session, il fait le report lui-même.
+- **D-917-10 — Ce que les deux BFF Next doivent faire (écrit à A).** Au login, lire `secondFacteurRequis` (1171) et
+  `enrolementRequis` (1172, D-1172-4) **avant** de chercher les jetons : dans ces cas le corps n'a **aucun** jeton,
+  rien ne se pose en cookie, le défi part au navigateur. Aujourd'hui, les deux routes lisent `refreshToken` sans
+  regarder : un membre qui active son second facteur ne peut plus se connecter (cookie posé à vide, `accessToken`
+  absent). Trois routes neuves ouvrent une session et reportent le `User-Agent` comme `login` : `POST
+  /auth/login/second-facteur` (1171), `POST /auth/login/enrolement/confirmation` (1172) ; `POST
+  /auth/login/enrolement` (1172) la prépare et le reporte aussi. L'adresse n'est reportée par aucun des deux BFF (FE-072).
+- **D-917-11 — La clé du second facteur est tirée hors du dépôt, pas écrite dans le profil** (D-1126-2 : « ⛔ jamais une
+  clé dans le dépôt », comme la clé de la GED et la clé de signature commune). Le paquet de recette tire
+  `SECOND_FACTEUR_CLE` **une fois** dans `.recette/` (non versionné), la relit d'une pile à l'autre (la valeur est donc
+  fixe sur le poste) et la passe à chaque `docker compose` ; vide (compose lancé à la main), le second facteur rend
+  `503` : il ferme, il n'ouvre pas. Une clé mal formée est refusée par le paquet avant le compose (auth refuserait de
+  démarrer, D-1171-3).
+- **D-917-12 — Une clé par espace.** `auth-service` (réel) et `auth-essai` reçoivent chacun la leur
+  (`RECETTE_SECOND_FACTEUR_CLE`, `…_ESSAI`) : une graine enrôlée dans un espace ne se déchiffre pas dans l'autre, comme
+  le jeton du moteur a sa valeur d'essai.

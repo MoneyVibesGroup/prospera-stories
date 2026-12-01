@@ -1044,6 +1044,17 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, ordre « e » du lot 8 (suite de STORY-917) — annoncé AVANT la fusion** (demandes de A, FE-166 écart 3, et
+  de D, STORY-1171 ; fiche `stories/STORY-917.md`, « Suite du lot 8 », D-917-9 → 12) :
+  - **Fichier partagé de `prospera-recette` (D-L8-1, « ⚠ Communs » ; le parcours `espace-client` de 1180 est à D)** :
+    `docker-compose.recette.yml` donne `SECOND_FACTEUR_CLE` à `auth-service` (`${RECETTE_SECOND_FACTEUR_CLE:-}`) et à
+    `auth-essai` (`${RECETTE_SECOND_FACTEUR_CLE_ESSAI:-}`) ; le paquet (`src/second-facteur.ts`, `compose.ts`) tire
+    chaque clé une fois dans `.recette/` et la passe à chaque `docker compose`. Vide (compose à la main) : 503
+    `SECOND_FACTEUR_NON_CONFIGURE`. Aucune clé dans le dépôt (D-1126-2). PR `prospera-recette` (branche
+    `MNV-917-second-facteur`). **→ D** : la recette de 1180, lancée par le paquet, a ses clés ; rien à poser.
+  - **BFF `admin-panel` : aucun contrat ne change** (D-917-9) : il n'a aucune route qui ouvre une session ; les
+    connexions passent par les Route Handlers Next des fronts de A (« → A », ci-dessous).
+
 - **2026-12-01, ordre « c » du lot 8 — LIVRÉ** (catalogue #96, `dev` `19b9763`) : conforme à l'annonce ci-dessous,
   sans écart. C7 est amendé dans `CONTRAT-DE-MODULE-2026-11-09.md`, et `declarations` 1.1.0 est au catalogue.
 
