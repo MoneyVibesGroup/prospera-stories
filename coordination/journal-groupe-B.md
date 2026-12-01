@@ -1365,6 +1365,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, STORY-1156 (lot 8, n° 10) — les relevés de mobile money, profil déclaré par le cabinet (moitié sans
+  opérateur, D-L8-12), annoncé AVANT le code** (fiche `stories/STORY-1156.md`, D-1156-1 → 10). **balance**, OpenAPI
+  vivant, ajouts seulement, **aucune route neuve** : profils d'import (`POST|PATCH …/dossiers/{d}/imports/profils`)
+  `formatDate?` (`JJ/MM/AAAA` | `MM/JJ/AAAA` | `AAAA-MM-JJ`), `separateurDecimal?` (`VIRGULE` | `POINT` | `AUCUN`),
+  colonnes `frais?` et `commissions?` (cible `RELEVE` seulement : 400 `FORMAT_HORS_CIBLE`) ; import d'un relevé
+  (`POST …/tresorerie/{compteId}/releves`) : `profilImportId` **facultatif** (le profil retenu du compte ; aucun : 400
+  `PROFIL_RELEVE_A_DECLARER`), `soldeOuverture?`, `soldeCloture?` (unités mineures), réponse `profilImportId`,
+  `controleSolde` (objet ou `null`), `nature` des lignes de l'aperçu ; lignes du relevé `nature` (`OPERATION` |
+  `FRAIS` | `COMMISSION`) ; lots `controleSolde?` ; vue du compte de trésorerie `profilReleveId` ; rapprochement : `regle`
+  gagne `REFERENCE` (par référence d'abord). Aucun droit, aucun fait, aucune migration, aucune collection ; manifeste
+  `balance` inchangé. **A** : types à régénérer (FE-162 ; le suspens est `GET …/rapprochement/ecarts?compteId=`).
+  **Fichiers communs (D-L8-1)** : contrat OpenAPI seulement ; rebasée sur `origin/dev` juste avant la fusion.
 - **2026-12-01, STORY-1155 (lot 8, n° 9) — LIVRÉ** (comptabilité #34, `dev` `bc1214b` ; catalogue #112) : conforme à
   l'annonce ; la section `monnaieElectronique` est dans la table SN seule, lue pour toute la famille SYSCOHADA
   (D-1155-11) ; manifeste 0.13.0 recopié au catalogue. **A** : types à régénérer (FE-162).
