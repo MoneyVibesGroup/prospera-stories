@@ -2268,6 +2268,19 @@
 
 ## Demandes aux autres groupes
 
+- **→ B (2026-12-01, demande A GED (5), AP-51) : relayer à la console les ajouts de l'archivage — ouverte, non
+  bloquante.** `document-service` rend désormais (annonce « ⚠ Contrats » du 01/12 ; `stories/STORY-1125.md`, « Suite D
+  (01/12) ») `bordereauxScelles` (entier ≥ 0) dans `total` et dans chaque `mois`, et `nom`, `pays` (textes facultatifs)
+  sur chaque cabinet de `GET …/ged/plateforme/archivage` et sur la fiche `GET …/ged/plateforme/cabinets/{org}/archivage`.
+  Le BFF (`src/admin/archivage/`, à B) recopie champ par champ : sans recopie, ces champs s'arrêtent au BFF (rien ne
+  casse, aucun `503`). À faire : les recopier dans la projection et les DTO de la console (`TotalDArchivageDto`,
+  `MoisDArchivageDto`, `ArchivageDUnCabinetDto`, `ArchivageDuCabinetDto`). `posePar` : confirmé, identifiant
+  d'utilisateur (aucun changement).
+- **→ B (2026-12-01, demande A GED (3), FE-143) : recopier le manifeste `ged` 1.12.0 au catalogue — ouverte, non
+  bloquante.** Une route de lecture de plus dans `routesLectureSeule` (`GET /api/v1/ged/cabinet/lots`) ; `copies.json`
+  à regénérer (`manifestes:garde`) à la prochaine passe. Sans la recopie, le catalogue garde la 1.11.0 : seule la liste
+  des lots d'un fonds manque en lecture seule.
+
 - **→ C (2026-11-27, STORY-561) : déclarer la rubrique `automatisation` au schéma du paquet fiscal — servie (C 344,
   balance #177, `dev` a931877 ; fiscal #95, `dev` 535e190 ; concordance vérifiée par D en 562).** Le connecteur de dépôt (561) lit, dans le paquet de l'obligation, une rubrique racine **facultative**
   `automatisation` (forme : `stories/STORY-561.md`, « Le contrat du bloc ») : des connecteurs, chacun avec son `code`
@@ -2801,12 +2814,14 @@
     l'a été avant n'est rendu qu'avec `ged:sensible:consulter`. **← A** (texte d'origine : « → B (29/11, FE-151, …
     STORY-1100) », points 2 et 3) : servie ; A n'a pas de session sur ce poste, prévenu par ce journal seulement.
     B prévenu par message.
-  - **(2) `indexation.source` facultatif et `memoireId` (FE-151, écart 1) — reçu, à suivre.**
+  - **(2) `indexation.source` facultatif et `memoireId` (FE-151, écart 1) — annoncée le 01/12 avant le code
+    (« ⚠ Contrats » ; `stories/STORY-1100.md`, « Suite D (01/12) »).**
   - **(3) `dossierId` ou `fondsNumero` facultatif à `POST /lots` et `GET …/lots?fonds=` (FE-143, avant son code) —
-    reçu, à suivre.**
+    annoncée le 01/12 avant le code (« ⚠ Contrats » ; `stories/STORY-1087.md`, « Suite D (01/12) »).**
   - **(4) empreinte SHA-256 du contenu, HEIC des iPhone, lien pièce ↔ ligne de demande (FE-166 → 172) — reçu, à
     suivre.**
-  - **(5) compteur « archives scellées » et nom du cabinet (AP-51) — reçu, à suivre.**
+  - **(5) compteur « archives scellées » et nom du cabinet (AP-51) — annoncée le 01/12 avant le code (« ⚠ Contrats » ;
+    `stories/STORY-1125.md`, « Suite D (01/12) »).**
   (2) → (5) se placent par la session de groupe de D dans son ordre du lot 8 (1175, 1176, 1178 et 1207 sont dans
   `document-service`) ; aucune n'est un chantier commencé.
 
@@ -2940,6 +2955,14 @@
 > OpenAPI, `package.json`, migrations, `read-models/`, copies du paquet, et tout fichier d'un dossier de C) ne change
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
+
+- **ANNONCÉ (2026-12-01, demande A GED (2, 3, 5), avant le code)** — le **manifeste `ged` 1.12.0** : la route
+  `GET /api/v1/ged/cabinet/lots` (les lots d'un fonds, `?fonds=`) entre dans `routesLectureSeule` ; rien d'autre ne
+  change dans le manifeste (ni fait, ni droit, ni dépendance). Copie de `prospera-stories` (`manifestes/ged.manifest.ts`,
+  dans la PR d'annonce) puis de `document-service` (`src/modules/ged/module.manifest.ts`, à l'octet, PR de code).
+  `document-service` est à D seul au lot 8 (aucun co-titulaire) ; aucune migration (un index Mongoose de plus sur
+  `ged_lots`, `lots_du_fonds`). **→ B** : la copie du catalogue (`copies.json`, `manifestes:garde`) à refaire à la
+  prochaine passe (« Demandes aux autres groupes »).
 
 - **FUSIONNÉ (2026-11-27, prospera-fiscal-service#97, `dev` `eff2afe`, rebasée sur `origin/dev` `261217b` ; head `e37302a`), conforme à l'annonce, un écart de forme (le détail de la portée sur toutes les raisons du coffre) ; rebasée localement sur 261217b sans conflit, sans push forcé, arbre de `dev` identique à l'arbre éprouvé (32204c9) ; la migration n'est plus en vol ;
   ANNONCÉ (2026-11-27, STORY-565, avant le code)** — branche `MNV-565` de `prospera-fiscal-service`, partie
@@ -3138,6 +3161,24 @@
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+
+- **ANNONCÉ (2026-12-01, demande A GED (2, 3, 5), avant le code) — l'origine du classement gardée sur la pièce, les lots
+  rattachés au fonds d'un client et leur liste, les bordereaux scellés et le nom du cabinet à la console**
+  (`document-service`, module `ged` ; partie d'`origin/dev` `e6ce40a`). **Ajouts, rétrocompatibles** (tout champ neuf
+  est facultatif en entrée ; un client d'aujourd'hui ne voit rien changer). Fiches : `stories/STORY-1100.md`, `STORY-1087.md`,
+  `STORY-1125.md`, sections « Suite D (01/12) » (D-FE151-6 → 10, D-FE143-1 → 6, D-AP51-1 → 5).
+  - (2) `POST …/ged/cabinet/pieces/{id}/indexation` : `source` (`MEMOIRE_FONDS` | `MEMOIRE_CABINET` | `LECTURE` |
+    `SAISIE`) et `memoireId` facultatifs ; `indexation.source` et `indexation.memoireId` rendus ; `400
+    SOURCE_D_INDEXATION_INVALIDE`, `422 MEMOIRE_INTROUVABLE` ; une indexation sans `source` l'efface, une nature
+    corrigée au contrôle la passe à `SAISIE`.
+  - (3) `POST …/ged/cabinet/lots` : `fondsNumero` facultatif (`404 FONDS_INCONNU`, `409 FONDS_FERME`) ; suivi d'un lot :
+    `fondsNumero`, `dossierId` ; **route neuve** `GET …/ged/cabinet/lots?fonds=` (`ged:piece:consulter`) ; `409
+    LOT_D_UN_AUTRE_FONDS` au dépôt dans un autre fonds ; un lot rattaché hors portée : `404 LOT_INCONNU`.
+  - (5) `GET …/ged/plateforme/archivage` et `…/cabinets/{org}/archivage` : `bordereauxScelles` au total et au mois ;
+    `nom` et `pays` facultatifs du cabinet ; `posePar` confirmé (identifiant d'utilisateur). **→ B** : le BFF ne les
+    relaie qu'après recopie dans `src/admin/archivage/` (« Demandes aux autres groupes »).
+  - Aucun fait Kafka, aucun droit neuf. **Manifeste `ged` 1.12.0** : la route neuve des lots d'un fonds entre dans
+    `routesLectureSeule` (« ⚠ Communs »). **→ A** (FE-143, FE-151, AP-51) : types à régénérer depuis l'OpenAPI vivant.
 
 - **PUBLIÉ (2026-12-01, prospera-ocr-service#44, `dev` `e6ce40a`) conforme à l'annonce, sans écart ; ANNONCÉ (2026-12-01, demande A FE-151 (1), avant le code) — la mémoire de classement ne rend plus la boîte d'un
   autre client ni le tiers d'une nature sensible** (`document-service`, module `ged`, routes de STORY-1100 ; branche

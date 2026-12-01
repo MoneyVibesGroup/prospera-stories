@@ -193,6 +193,54 @@ Sources : [mémoire « Procédé d'organisation du dossier client »](https://ww
   cabinet, seul un `TENANT_ADMIN` a ces droits (comme tout droit du tenant d'aujourd'hui).
 - **D-1087-5** : quota par défaut de 20 Go par cabinet, en alerte seulement (Q-SC-5 reste à l'utilisateur).
 
+## Suite D (01/12) — un lot rattaché au fonds d'un client, et la liste des lots d'un fonds (FE-143, écart 1)
+
+**Demande** : journal de A, « → B (29/11, FE-143, `document-service`, circuit des lots) » (« aucune route ne liste les
+lots … et un lot n'est rattaché à aucun client à sa création. Demande : un `dossierId` ou `fondsNumero` facultatif à
+`POST /lots` et un `GET …/lots?fonds=` », à servir avant le code de FE-143) ; `frontend-stories/FE-143.md`, écart 1 et
+question 5 ; transmise à D par B le 01/12 (journal de B, « → D (01/12, ouverture du lot 8 de B) », point (3)).
+`document-service` est à D au lot 8. Aucun identifiant neuf : commit `MNV-FE143(ged): …`, décisions D-FE143-1 → 6.
+
+**Contrat** (annoncé avant le code, journal de D, « ⚠ Contrats ») — **ajouts**, rétrocompatibles :
+
+- `POST /api/v1/ged/cabinet/lots` accepte `fondsNumero` (facultatif) : le lot est rattaché à ce fonds dès sa création.
+  Le fonds doit être dans la portée de l'appelant (`404 FONDS_INCONNU` sinon, comme un numéro inconnu) et ouvert (`409
+  FONDS_FERME`, le refus existant d'un fonds fermé). Sans `fondsNumero`, le lot naît comme aujourd'hui.
+- Le suivi d'un lot (`POST …/lots`, `GET …/lots/{lotId}`, `POST …/lots/{lotId}/etat`) gagne `fondsNumero` et
+  `dossierId` (facultatifs : présents pour un lot rattaché).
+- **Route neuve** `GET /api/v1/ged/cabinet/lots?fonds={numero}` (`ged:piece:consulter`) → `{ fondsNumero, lots: [{
+  lotId, reference, origine, flux, etat, etatAvantAnomalie?, motifAnomalie?, documentsAnnonces, pagesAnnoncees,
+  operateurId, creeLe, rattache, piecesAuFonds }], tronque }` : les lots **rattachés** à ce fonds, et les lots non
+  rattachés dont au moins une pièce y est rangée ; du plus récent au plus ancien ; 500 au plus (`tronque: true`
+  au-delà). `fonds` absent : `400` (validation) ; fonds inconnu ou hors portée : `404 FONDS_INCONNU`.
+- Refus neuf au dépôt : `POST …/pieces` avec le `lotId` d'un lot rattaché à **un autre** fonds que `fondsNumero` :
+  `409 LOT_D_UN_AUTRE_FONDS` (rien n'est déposé). Un lot non rattaché reçoit comme aujourd'hui.
+- Un lot rattaché à un fonds **hors de la portée** de l'appelant répond `404 LOT_INCONNU` à `GET …/lots/{lotId}` et à
+  `POST …/lots/{lotId}/etat`, comme un lot inconnu. Aucun fait Kafka (aucun au cabinet, inchangé), aucun droit neuf.
+- **Manifeste `ged` 1.12.0** : `GET /api/v1/ged/cabinet/lots` entre dans `routesLectureSeule` (une consultation) ;
+  copie de `prospera-stories` puis de `document-service`, à l'octet ; la copie du catalogue est demandée à B.
+
+**Décisions** (contestables) :
+
+- **D-FE143-1** : le lot se rattache à un **fonds**, pas à un dossier : un dossier a plusieurs fonds (un par période),
+  le fonds nomme le client **et** la période, et c'est la clé de la liste demandée (`?fonds=`). `dossierId` est rendu
+  (déduit du fonds), jamais reçu : un `dossierId` envoyé est refusé par la validation (`400`).
+- **D-FE143-2** : la liste d'un fonds compte aussi les lots **non rattachés** dont une pièce y est rangée (tous les lots
+  d'avant la suite) : l'écran n'a plus à fusionner deux sources. `rattache` dit lequel est lequel ; un lot non rattaché
+  dont les pièces sont dans deux fonds paraît dans les deux.
+- **D-FE143-3** : `piecesAuFonds` = les pièces du lot rangées dans **ce** fonds, lisibles par l'appelant (une nature
+  sensible sans `ged:sensible:consulter` n'est pas comptée, comme elle n'est pas listée : D-1087-8), copies retirées
+  exclues. C'est le terme « lots » de l'AC-6 de FE-143 (le nombre de pièces du fonds = ses lots + ses pièces déposées).
+  Le détail d'un lot reste `GET …/lots/{lotId}`.
+- **D-FE143-4** : un lot rattaché est borné à la portée de son fonds (lecture du suivi, changement d'état, liste) ; un
+  lot non rattaché garde la règle d'aujourd'hui (le droit, sans portée : il n'a pas de client).
+- **D-FE143-5** : un lot rattaché ne reçoit que des pièces de son fonds (`409 LOT_D_UN_AUTRE_FONDS`) : sinon la liste du
+  fonds montrerait un lot dont les pièces sont ailleurs. Le rattachement ne change plus après la création (aucune route
+  ne le déplace).
+- **D-FE143-6** : 500 lots au plus par lecture, triés par `creeLe` décroissant ; index `lots_du_fonds`
+  (`organisationId`, `fondsNumero`) sur `ged_lots`, créé par Mongoose comme les autres (aucune migration de données :
+  les lots d'avant n'ont pas de `fondsNumero`).
+
 ## Critères d'acceptation
 
 - **AC-1** : le chemin de l'assurance ne change pas : ses tests passent tels quels ; une pièce sans `domaine` est une

@@ -177,6 +177,47 @@ l'annonce, sans écart. Fichiers : `src/modules/ged/cabinet/memoire.ts` (apprent
   effacé) ; le titulaire de `ged:sensible:consulter` peut les oublier. Pas rejoué sur la pile (aucun module, dépendance
   ni Dockerfile touché).
 
+## Suite D (01/12) — l'origine du classement est gardée sur la pièce (FE-151, écart 1)
+
+**Demande** : journal de A, « → B (29/11, FE-151, … STORY-1100) », point 1 (« l'indexation ne garde pas l'origine du
+classement : ajouter un `indexation.source` facultatif (`MEMOIRE_FONDS`, `MEMOIRE_CABINET`, `LECTURE`, `SAISIE`) avec
+le `memoireId` ») ; `frontend-stories/FE-151.md`, écart 1 et question 1 ; transmise à D par B le 01/12 (journal de B,
+« → D (01/12, ouverture du lot 8 de B) », point (2)). Aucun identifiant neuf : commit `MNV-FE151(ged): …`, décisions
+D-FE151-6 → 10. Les décisions D-FE151-1 → 5 du correctif ci-dessus restent entières.
+
+**Contrat** (annoncé avant le code, journal de D, « ⚠ Contrats ») — **ajouts seuls, facultatifs** :
+
+- `POST /api/v1/ged/cabinet/pieces/{pieceId}/indexation` accepte deux champs de plus :
+  - `source` : `MEMOIRE_FONDS` | `MEMOIRE_CABINET` | `LECTURE` | `SAISIE` (facultatif) ;
+  - `memoireId` : l'identifiant de la mémoire reprise (24 caractères hexadécimaux), **exigé** avec `MEMOIRE_FONDS` ou
+    `MEMOIRE_CABINET`, **refusé** avec `LECTURE`, `SAISIE` ou sans `source` : `400 SOURCE_D_INDEXATION_INVALIDE`.
+- L'indexation rendue (`indexation` de la pièce : réponse de l'indexation, du contrôle, `GET …/pieces/{id}`, pièces du
+  fonds `GET …/fonds/{numero}/pieces`) porte `source` et `memoireId` quand ils sont connus ; absents sinon (toutes les
+  pièces indexées avant la suite, et celles indexées sans `source`).
+- Refus neuf : `422 MEMOIRE_INTROUVABLE` quand `memoireId` ne désigne pas une mémoire de ce cabinet, lisible par
+  l'appelant, de l'étage dit (voir D-FE151-7). Aucun autre code ne change ; aucune route neuve ; aucun fait Kafka.
+
+**Décisions** (contestables) :
+
+- **D-FE151-6** : la forme est plate, comme A l'a écrite (`indexation.source` et `indexation.memoireId`), pas l'objet
+  `source { origine, … }` de la suggestion : la pièce garde d'où vient son classement, pas un double de la mémoire
+  (`choisiLe`, `choisiPar`, `pieceRef` se relisent par `GET …/memoire-de-classement`).
+- **D-FE151-7** : `memoireId` est vérifié : la mémoire existe dans **ce** cabinet ; elle est lisible par l'appelant
+  (D-FE151-3 : une mémoire de nature sensible n'existe pas sans `ged:sensible:consulter`) ; `MEMOIRE_FONDS` désigne une
+  mémoire de l'étage `FONDS` **du fonds de la pièce**, `MEMOIRE_CABINET` une mémoire de l'étage `CABINET`. Sinon `422
+  MEMOIRE_INTROUVABLE` (rien n'est écrit). Une mémoire **oubliée** entre la suggestion et l'indexation reste acceptée :
+  le classement en vient bel et bien (l'oubli ne réécrit pas le passé).
+- **D-FE151-8** : la source décrit **la dernière indexation** : une indexation sans `source` efface la `source` et le
+  `memoireId` précédents (le classement a été retouché : on ne sait plus d'où il vient) ; un écran qui ne connaît pas le
+  champ (tous ceux d'aujourd'hui) n'écrit donc jamais une marque fausse.
+- **D-FE151-9** : au contrôle, une **nature corrigée** (`POST …/controle`, `issue: VALIDEE` avec une autre `nature`)
+  fait passer la source à `SAISIE`, sans `memoireId` : l'archiviste a changé le classement repris. Un contrôle qui ne
+  corrige rien garde la source.
+- **D-FE151-10** : le dépôt (`POST …/pieces`) ne prend pas de `source` : la source se dit à l'indexation, seule route où
+  l'écran de FE-151 reprend une suggestion ou une lecture. Une copie rangée par le système (comptabilité, fiscal) n'en a
+  pas (son `origine` dit déjà d'où elle vient). La destruction visée garde `source` et `memoireId` (aucune donnée
+  personnelle).
+
 ## Pourquoi
 
 L'archiviste d'un cabinet indexe chaque pièce versée au fonds d'un client : nature, exercice, tiers, date, montant,
