@@ -193,6 +193,24 @@ effacée alors que ses dossiers restaient — dont tout dossier que le prospect 
   (Node 24 dossier), 03:04 → 03:08 (Node 24 catalogue), une minute pour rejouer la suite rouge ; aucun conteneur `grp-b`
   restant.
 
+## Suites — recopie permanente du paquet fiscal Togo 2026 (D-L7B-16)
+
+La demande de C (STORY-564) servie ici reste permanente : à chaque version du paquet, `dossier-service` en reçoit une
+copie à l'octet de balance-service (`src/modules/referentiel/assets/paquet-fiscal-togo-2026.json`, en LF, `.gitattributes`
+`-text`) et l'empreinte est reportée dans `paquet-fiscal.util.ts` et sa spec. Aucun identifiant neuf ; commit
+`MNV-1130(portefeuille): …`.
+
+| Quand | PR (`dev`) | Source balance-service | sha256 LF | Ajouts du paquet |
+|---|---|---|---|---|
+| lot 7, ordre « l » (27/11) | dossier #62 (`9541fad`) | `a931877` (#177, 344) | `c29155550f66…0937c` | `reglement` (versement, ordre, canaux, quittance), `penalites` |
+| lot 8, ordre « a » (01/12) | dossier #63 (`45e5d6f`) | `1bc539d` (566, après `ab2ad72` #179, 350) | `8da471cc68cc…95970` | `rapprochementSocial`, `irpp.leviers` |
+
+Chaque fois : ajouts seulement, lus par fiscal-service ; `_meta.consommateurs` nomme toujours `dossier-service`,
+`acomptesProvisionnels` et `depot` intacts ; empreinte vérifiée sur le fichier, le blob indexé et `origin/dev` après
+fusion. Preuves du lot 8 (Node 25) : `src/modules/portefeuille` 7/7 suites, 136 tests ; lint des fichiers touchés ;
+`nest build` 0 ; mutation (ancienne empreinte) 13 rouges ; sans Docker. Pendant le prêt de `dossier-service` à D (lot 8,
+1174), une version suivante se recopie par une demande à D.
+
 ## Hors de cette story
 
 - La recette de l'effacement d'un essai jusqu'au certificat (D-1130-15) ; l'export pendant `ESSAI_TERMINE` et les journaux
