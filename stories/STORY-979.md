@@ -1,6 +1,6 @@
 # STORY-979 : les droits de la facture et des archives du cabinet au catalogue de tenant d'auth
 
-Status: done (rouverte et refermée neuf fois pour ses suites, en fin de fiche, la dernière : « Neuvième suite
+Status: done (rouverte et refermée dix fois pour ses suites, en fin de fiche, la dernière : « Dixième suite
 (2026-12-01) » ; avant : « Suite du 2026-11-24 », « Suite du 2026-11-24 (soir) », « Suite du 2026-11-25 », « Quatrième
 suite (2026-11-25) », « Cinquième suite (2026-11-26) », « Sixième suite (2026-11-27) », « Septième suite (2026-11-27) »
 et « Huitième suite (2026-12-01) »)
@@ -912,3 +912,28 @@ Node 25, sans Docker (D-979-54), verrou non pris.
 - Un catalogue déjà semé reçoit `declarations` 1.1.0 à son prochain démarrage (D-979-13).
 - Si `MODULES_DU_PREFIXE` gagne une ligne, auth et le catalogue changent ensemble : le test de `droits-effectifs` les
   compare. C7 suit alors sans autre code.
+
+## Dixième suite (2026-12-01) : `zone-franche-togo@1.1` au relevé des paquets du catalogue (lot 8 de B, ordre « d »)
+
+**Demande** : C (STORY-1168), par message à la session de groupe de B. Aucun identifiant neuf (D-L8B-1). Branches :
+`MNV-979-zf11` (catalogue), `docs-979-d` (docs).
+
+**Relu avant le code** : `bilan-service` #197 (`dev` `a64223b`) : paquet au registre, sha256
+`83413c4a77bfd3928ffb5956c0882772ca279496889ef8401a37f932820d4e50`, 17 paquets, `zone-franche-togo@1.1` juste après
+`@1.0` dans le manifeste. Patron : STORY-1142 (#93, `3af822f`) : le snapshot, les tests qui énumèrent les paquets, la garde.
+Catalogue `origin/dev` `19b9763` : seize couples ; aucun test ne fixe leur nombre.
+
+### Décisions
+
+- **D-979-55 — Même ordre que le manifeste.** `@1.1` s'insère juste après `@1.0`, et le commentaire de tête passe à
+  « dix-sept ».
+- **D-979-56 — Aucun octroi.** Ni pack ni organisation ne reçoit la version : le dépôt de la version et l'octroi aux
+  organisations en zone franche sont un geste de l'utilisateur (Q-B-L8-2). `@1.0` reste packagé.
+- **D-979-57 — Sans Docker.** Aucun module Nest, aucune dépendance, aucun Dockerfile ne change.
+
+### Livraison et preuves
+
+- **Catalogue #97** : `dev` **`e04477b`** ; `headRefOid` `36798f2` ; fusionnée en rebase. Fichiers :
+  `referentiels-packages.snapshot.ts` et `referentiels-cites.spec.ts` (`@1.0` et `@1.1` packagés).
+- Tests `src/modules/catalog` et `src/modules/packs` : **24 suites, 486 tests verts** ; lint 0 ; `nest build` 0.
+- **C prévenue** à la fusion (`moneyvibes-apps-d5`).
