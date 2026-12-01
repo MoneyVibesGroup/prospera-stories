@@ -1,7 +1,7 @@
 # STORY-1109 : Les documents générés du dossier — note de présentation, plan d'affaires, lettres, décision des associés
 
-Status: in-progress — **groupe C, lot 8, n° 10 (01/12)** : fiche mise à jour avant le code (D-1109-12 → 26),
-contrat annoncé (« ⚠ Contrats » du journal de C, manifeste 0.8.0) — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
+Status: done — **livrée le 2026-12-01** (groupe C, lot 8, n° 10) : `prospera-bilan-service` #204 (`dev` `487d70c`) ;
+contrat annoncé avant le code (#1184, #1191), décisions D-1109-12 → 28 — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
 (PR #741). Non slottée : à placer au prochain plan.
 
 **Service :** `prospera-bilan-service`, module `financement` (modèles et remplissage) + `document-service` (rendu Word et PDF,
@@ -255,6 +255,56 @@ range, lit, retire et convertit un DOCX ou un XLSX en PDF pour l'aperçu, mais *
 - **D-1109-26 — Aucune IA** (AC-4) : un test d'invariant lit les sources du dossier `redaction/` et échoue sur tout import
   d'un client d'IA (`@anthropic-ai`, `openai`, `assistant`, `llm`…) ou d'un appel réseau ; les brouillons sortent de la
   table `MODELES_BROUILLONS`.
+
+## Livraison (2026-12-01) — groupe C, lot 8, n° 10
+
+- **Code** : `prospera-bilan-service` #204 (`dev` `487d70c` ; départ `4ae9150`), deux commits. L'annonce a précédé le code
+  (stories #1184, complétée par #1191 pour deux comptes de contrôleurs). Manifeste financement **0.8.0** (sha256
+  `64813613766fa66d00d1951d183cf1957cd9d05de5e2c6d6877a43cfdb907144`).
+- **Ce qui est livré** : D-1109-12 → 26 tels qu'annoncés. S'y ajoutent deux précisions :
+  - **D-1109-27** : chaque document garde la liste de ses rendus (`rendus[]` : Word, PDF, révision du contenu, date,
+    auteur). C'est ce qui relie une version `GENERE` du Word à son PDF, dans l'historique (`pdfDocumentId`) comme dans
+    l'aperçu (D-1109-15). Le lien s'inscrit après le rangement des deux fichiers, sur la rédaction relue (trois
+    essais). Sans lien, l'aperçu du Word passe par la conversion de document-service.
+  - **D-1109-28** : la référence de l'e2e est celle du vrai moteur sur l'historique de 1111 (D-1111-23) :
+    - couverture centrale 1,81 / 1,52 / 1,61 ;
+    - prudent 1,26 / 1,02 / 1,04 ;
+    - trésorerie 2 897 678 / 4 891 155 / 7 746 604 ;
+    - soutenable 22 284 000 ;
+    - différé de 6 mois : trésorerie prudente 2028 de −3 679 017 à −2 885 655.
+
+    La caution du gérant est retenue sur son patrimoine, soit 72 % du prêt. Les valeurs de la maquette (1,76, 197 %,
+    20 492 000) restent celles de démonstration. Le test pur des modèles les met en forme telles quelles.
+- **Preuves** :
+  - **Unitaires neufs** : 5 suites (modèles, questionnaire, rédaction, rendus Word/PDF/ZIP, invariant « aucune IA »).
+  - **e2e neuf** : `test/financement-redaction.e2e-spec.ts`, 12 cas, sur le harnais des aides (vrai moteur, vraies
+    aides).
+  - **Node 24** :
+    - e2e : 51 suites, 3 913 réussis. Les 2 échecs du premier passage venaient des comptes de contrôleurs, corrigés
+      au 2e commit et rejoués : 729/729 (2 suites) ;
+    - unitaires : 1/2 199 suites (7 933 réussis, 6 sautés), 2/2 199 suites (5 455 réussis, 3 sautés) ; invariant de portée 7/7.
+  - **Mutations** : 39/39 tuées.
+  - **Pile grp-c** avec bilan (image de la branche) et le **vrai document-service** (`95a9466`, LibreOffice), 30
+    contrôles OK :
+    - une jeune société : identité, questionnaire (75 600 000 / 18 900 000 / 15 000 000 / 3 900 000), plan
+      d'affaires (4 blocs), validation refusée puis accordée ;
+    - le Word et le PDF rangés chez D ; l'aperçu du Word par son PDF ;
+    - le Word généré redéposé comme version modifiée, puis **converti en PDF par LibreOffice** (35 662 octets) : le
+      Word écrit par le module est un vrai Word ;
+    - `409 VERSION_MODIFIEE_EXISTE`, puis le rendu confirmé (v3), et l'historique `3 GENERE / 2 MODIFIE / 1 GENERE` ;
+    - la lettre de demande, avec ses pièces jointes.
+
+    Sept références chez D. Le jeton n'apparaît dans aucun journal.
+
+    Un 31e contrôle était **mal écrit** : il attendait la conversion pour le Word généré, alors que D-1109-15 sert
+    son PDF compagnon. Le PDF servi était bon.
+  - **Verrou** : 20:22 → 20:43 (Node 24), 20:43 → 20:48 (pile), 21:06 → 21:09 (Node 24, après la fenêtre de B) ; rendu par `trap` ; aucun conteneur `grp-c`
+    ne reste. B a pris son tour entre deux passes.
+- **Ouvert** :
+  - → B : recopier le manifeste 0.8.0 au catalogue (SHA envoyé).
+  - Q au PO (D-1109-23) : la projection d'une jeune société depuis le questionnaire.
+  - STORY-1085 remplacera la liste des pièces jointes (D-1109-24).
+  - STORY-1086 figera les versions courantes (D-1109-11).
 
 ## Hors périmètre
 
