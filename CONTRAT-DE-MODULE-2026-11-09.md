@@ -5,6 +5,8 @@
 > « module avec IA »**, issue de la table ronde du PRD moteur d'installation.
 > **Amendé le 2026-11-11** par la spine du moteur d'installation : C1, C2, C5, C7, C10, C11 (point 5) et
 > C13 (voir leurs paragraphes « Amendement (2026-11-11) »).
+> **Amendé le 2026-12-01** (9ᵉ suite de STORY-979, demande de C) : C7, un préfixe de droit rattaché au module par
+> la table fermée `MODULES_DU_PREFIXE` (`fiscalite` → `declarations`).
 > **Spine de la Reprise de données (2026-11-11)** : C1 (`objetsDeReprise`), C2 (exception nommée élargie
 > aux routes de reprise, jeton de service limité à une organisation), C13 (noms des routes).
 > **Spine de Connecteurs (2026-11-12)** : C1 (`domainesEchange`, `avertissementDesinstallation`), C2 (route d'échange par
@@ -336,6 +338,16 @@ d'un manifeste, lus par le moteur, remplacent à terme l'`enum` fermé.
 **Amendement (2026-11-11, spine du moteur d'installation).** Le format de droit s'élargit aux **codes de
 module à tiret** (`<module>:<objet>:<action>` où le module peut contenir un tiret). La story `auth-service` qui l'élargit se livre **avant la semaine 5**, avec la route de
 naissance à identifiant imposé (PRD moteur, FR-42).
+
+**Amendement (2026-12-01, 9ᵉ suite de STORY-979, demande de C).** Un droit dont le préfixe **n'est pas** le code
+du module est accepté **seulement** si la table fermée `MODULES_DU_PREFIXE` rattache ce préfixe au module. C'est la
+table d'`auth-service` (STORY-902). Le catalogue en garde une copie, comparée à celle d'auth par un test : elle fait
+déjà `droitsEffectifs` (STORY-1131). Elle contient une seule ligne : **`fiscalite` → `declarations`, `fiscalite`**. Le
+module `declarations` (STORY-549) déclare donc les droits `fiscalite:declaration:*`, ceux que le fiscal vérifie. Tout
+autre préfixe étranger reste refusé à la publication (`MANIFESTE_INVALIDE`, « droit hors du module (C7) »). Ajouter
+une ligne à la table est un amendement de ce contrat, qui se fait dans `auth-service` et au catalogue dans la même
+story. La preuve de C7 se lit donc ainsi : chaque droit commence par `<code>:` ou par un préfixe que la table rattache
+à `<code>`.
 
 ### C8 : le module d'écran
 
