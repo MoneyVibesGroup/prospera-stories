@@ -121,12 +121,33 @@
   - **Suivante : STORY-1172** (le cabinet impose la double authentification, l'associé la réinitialise, la piste la
     trace ; `auth-service`, toujours prêté par B).
 
-- **STORY-1172** 🚧 — le cabinet impose la double authentification, l'associé la réinitialise, la piste la trace
-  (`auth-service`, prêté par B ; worktree `_wt-d-auth`, branche `MNV-1172` depuis `bcd9a68` ; et le modèle d'e-mail
-  `second-facteur-reinitialise` dans `prospera-notification-service`). **Fiche et contrat annoncés avant le code** (fiche
-  `stories/STORY-1172.md`, D-1172-1 → 12 ; « ⚠ Contrats » ci-dessous ; Q-D-40). **Rituel (01/12)** : aucune demande
-  neuve à D chez A, B, C qui tombe dans `auth-service` ; prêt toujours en cours (« Passations ») ; aucune PR ouverte.
-  Demande de A « → D (30/11, bloc FE-166 → FE-172) », point (1), reste : l'e-mail au membre réinitialisé — pris ici.
+- **STORY-1172** ✅ 🔐 — le cabinet impose la double authentification, l'associé la réinitialise, la piste la trace
+  (`auth-service`, prêté par B ; worktree `_wt-d-auth`) : prospera-auth-service **#56**, `dev` **`fc2d8df`** (branche
+  `590e2cf`, arbre identique) ; prospera-notification-service **#96**, `dev` **`2d5bd6a`** (le modèle d'e-mail) ; annonce
+  avant le code **#1120** (`main` `5fd645d` : fiche `stories/STORY-1172.md`, D-1172-1 → 12 ; « ⚠ Contrats » ; Q-D-40).
+  **Rituel (01/12)** : aucune demande neuve à D chez A, B, C dans `auth-service` ; prêt toujours en cours ; demande de A
+  « → D (30/11, bloc FE-166 → FE-172) », point (1), l'e-mail au membre réinitialisé : servi ici.
+  - **Livré** : règle par organisation (`FACULTATIVE`, `ASSOCIES`, `TOUS` ; `GET` et `PUT /organizations/me/second-facteur`,
+    une ligne par membre), conduite à l'enrôlement sans session (login et acceptation d'invitation :
+    `enrolementRequis` ; `POST /auth/login/enrolement` et `…/confirmation`), rafraîchissement refusé au membre visé,
+    retrait refusé quand il est imposé, réinitialisation motivée par un associé (`POST /users/{id}/second-facteur/
+    reinitialisation` : sessions fermées, e-mail), piste de l'organisation (`GET …/second-facteur/piste`). Gardé
+    `TENANT_ADMIN`, organisation du jeton ; aucun droit, aucun manifeste, aucun fait.
+  - **Communs** (dépôt prêté, dits dans la PR et dans « Passations ») : `auth.service.ts`, `auth.controller.ts`, motifs de
+    session, file de notification (`mail.constants.ts`, `messages-de-compte.ts`, `mail.processor.ts`) ; aucun
+    `package.json`, Dockerfile, migration ni `app.module.ts`. `notification-service` est à D seul.
+  - **Preuves** : Node 24 — unitaires **107/107, 1 614** (à la reprise : `password.service.spec` a rougi une fois sous la
+    charge) ; e2e **19/21** (deux rouges connues) ; `tsc`, lint. **Mutations 28/28**. Pile `grp-d` : `auth-service`
+    **healthy**, preuve HTTP **37/37** sur MongoDB réel : **lecture croisée** entre deux organisations, **deux
+    réinitialisations simultanées : une seule passe**, jeton de service sous une règle « tous » ; **0 secret sur 24** dans
+    les journaux. **Verrou Docker** : attendu 04:21 → 04:51 (C), tenu 04:51 → 05:07, rendu ; B et C prévenus ; aucun
+    conteneur `grp-d`.
+  - **→ B (information)** : « Demandes aux autres groupes ». **→ A** : prévenu ici (pas de session sur ce poste) : FE-166
+    et FE-168 génèrent leurs types depuis l'OpenAPI vivant (`EnrolementRequisDto`, `ActivationConnexionDto`,
+    `VueSecondFacteurOrganisationDto`, `PisteSecondFacteurDto`, `ReinitialisationDto`) ; les Route Handlers Next
+    reportent le `User-Agent` sur la confirmation de l'enrôlement (elle ouvre la session).
+  - **Suivante : STORY-1174** (l'entreprise cliente a ses comptes : le cabinet invite le dirigeant et ses salariés ;
+    `auth-service` et `dossier-service`, prêtés par B).
 
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
@@ -927,7 +948,7 @@
       lourd ici) : la GED a prouvé sa part sur `grp-b` avec une doublure de cette route.
     - Verrou : 03:10:20 → 03:24:43, rendu par le `trap` ; B et C prévenus ; aucun conteneur `grp-d` restant.
   - **Ce qui reste** :
-    - → C (plus tard, à placer par l'utilisateur) : `VALIDATION_CLIENT` avec `pieceGed { pieceId, version, sha256 }` —
+    - → C (plus tard, à placer par l'utilisateur) — **servie par C 1167 (fiscal #100, `dev` `9ab5245`)** : `VALIDATION_CLIENT` avec `pieceGed { pieceId, version, sha256 }` —
       la consignation est dans le dossier `obligations` de C, et la référence gardée n'a pas l'empreinte de la pièce de la
       GED (D-335-14) ;
     - Q-D-34 : le manifeste `declarations` (C5 `publie`) ne porte ni ce fait ni celui de 318.
@@ -1922,9 +1943,10 @@
   à `CAB_ASSOCIE`, `dev` `3d382dd`) ; **#55** (STORY-1171, `dev` `bcd9a68` : module neuf `second-facteur`,
   `auth.module.ts`, `auth.service.ts`, `auth.controller.ts`, filtre d'erreurs, `logger.config.ts`, `env.validation.ts`,
   `.env.example` ; collections neuves `seconds_facteurs`, `defis_second_facteur`, `piste_second_facteur` ; variable neuve
-  `SECOND_FACTEUR_CLE`). Après #55 : `_wt-d-auth` en HEAD détachée sur `bcd9a68`, propre ; aucune PR de D ouverte. **STORY-1172** (en cours, branche `MNV-1172` depuis `bcd9a68`) :
-  module `second-facteur` (règle, réinitialisation, piste de l'organisation), `auth.service.ts`, `auth.controller.ts`,
-  motifs de fermeture de session, file de notification (un travail de plus) ; collection neuve `regles_second_facteur`.
+  `SECOND_FACTEUR_CLE`). Après #55 : `_wt-d-auth` en HEAD détachée sur `bcd9a68`, propre ; aucune PR de D ouverte. **#56** (STORY-1172, `dev` `fc2d8df` :
+  module `second-facteur` — règle, réinitialisation, piste de l'organisation —, `auth.service.ts`, `auth.controller.ts`,
+  deux motifs de fermeture de session, file de notification (un travail de plus) ; collection neuve
+  `regles_second_facteur`). Après #56 : `_wt-d-auth` en HEAD détachée sur `fc2d8df`, propre ; aucune PR de D ouverte.
   **`dossier-service` constaté le 01/12 (sous-session des demandes de B 1142 et de C 1168 sur le miroir des paquets,
   première unité de D dans ce dépôt au lot 8)** : `origin/dev` = **`45e5d6f`** (MNV-1130, #63 : la recopie « a » du
   paquet fiscal), exactement le SHA écrit par B (journal de B, « Passations ») ; `gh pr list --state open` : aucune PR ;
@@ -2414,7 +2436,15 @@
 
 ## Demandes aux autres groupes
 
-- **→ B (2026-12-01, STORY-1171) : la double authentification aux BFF et à la recette — information, non bloquante.**
+- **→ B (2026-12-01, STORY-1172) : la règle du cabinet et l'enrôlement exigé — information, non bloquante.** Le login et
+  l'acceptation d'invitation ont une troisième forme (`EnrolementRequisDto`, `enrolementRequis: true`, aucun jeton) ;
+  `POST /auth/login/enrolement` puis `…/confirmation` (cette dernière ouvre la session). Le BFF de B n'ouvrant aucune
+  session (D-917-9 → 12), rien à recopier ; la console, si elle relaie un jour le login, lit cette forme. B prévenu par
+  message.
+
+- **→ B (2026-12-01, STORY-1171) : la double authentification aux BFF et à la recette — information, non bloquante ;
+  (2) servi par B (STORY-917, prospera-recette #39, `dev` `3dd6b39` : `SECOND_FACTEUR_CLE` à chaque IdP) ; (1) le BFF de B
+  n'ouvre aucune session : l'écart 3 de FE-166 est aux Route Handlers Next de A (journal de B, D-917-9 → 12).**
   (1) Le BFF de la console (`admin-panel`) et celui du cabinet lisent `secondFacteurRequis` dans la réponse de
   `POST /auth/login` (`DefiSecondFacteurDto` : aucun jeton) et relaient `POST /auth/login/second-facteur` en
   reportant le `User-Agent` comme `login` (écart 3 de FE-166, porteur B). (2) Avant STORY-1180 : la pile de recette
@@ -2422,23 +2452,23 @@
   `SECOND_FACTEUR_NON_CONFIGURE`. B prévenu par message.
 
 - **→ B (2026-12-01, demandes de C sur notification) : recopier le manifeste `notification` 1.1.0 au catalogue —
-  ouverte, non bloquante.** Source `manifestes/notification.manifest.ts` (`main`, PR de docs des demandes de C) : seul
+  servie (catalogue #95, `dev` `6d2c585`).** Source `manifestes/notification.manifest.ts` (`main`, PR de docs des demandes de C) : seul
   `consomme` change — `fiscal.obligation.alerte-echeance`, `ged.original.retour-en-retard@1`,
   `ged.conservation.echeance-proche@1`, `ged.quota.depasse@1`, `ged.integrite.ecart@1`, `ged.destruction.changed@1`,
   `sinistres.dossier.changed@1` (toutes au motif du schéma du catalogue) ; ni droit, ni fait publié, ni dépendance.
   `copies.json` à regénérer (`manifestes:garde`) à la prochaine passe ; sans la recopie, le catalogue garde la 1.0.0.
   Prévenu par message.
 
-- **→ B (2026-12-01, demande A GED (5), AP-51) : relayer à la console les ajouts de l'archivage — ouverte, non
-  bloquante.** `document-service` rend désormais (annonce « ⚠ Contrats » du 01/12 ; `stories/STORY-1125.md`, « Suite D
+- **→ B (2026-12-01, demande A GED (5), AP-51) : relayer à la console les ajouts de l'archivage — servie (BFF
+  `admin-panel` #48, `dev` `6ef27c6`, fusionnée le 01/12, prouvée contre la GED `cc5ad5a`).** `document-service` rend désormais (annonce « ⚠ Contrats » du 01/12 ; `stories/STORY-1125.md`, « Suite D
   (01/12) ») `bordereauxScelles` (entier ≥ 0) dans `total` et dans chaque `mois`, et `nom`, `pays` (textes facultatifs)
   sur chaque cabinet de `GET …/ged/plateforme/archivage` et sur la fiche `GET …/ged/plateforme/cabinets/{org}/archivage`.
   Le BFF (`src/admin/archivage/`, à B) recopie champ par champ : sans recopie, ces champs s'arrêtent au BFF (rien ne
   casse, aucun `503`). À faire : les recopier dans la projection et les DTO de la console (`TotalDArchivageDto`,
   `MoisDArchivageDto`, `ArchivageDUnCabinetDto`, `ArchivageDuCabinetDto`). `posePar` : confirmé, identifiant
   d'utilisateur (aucun changement).
-- **→ B (2026-12-01, demande A GED (3), FE-143) : recopier le manifeste `ged` 1.12.0 au catalogue — ouverte, non
-  bloquante.** Une route de lecture de plus dans `routesLectureSeule` (`GET /api/v1/ged/cabinet/lots`) ; `copies.json`
+- **→ B (2026-12-01, demande A GED (3), FE-143) : recopier le manifeste `ged` 1.12.0 au catalogue — servie
+  (catalogue #94, `dev` `e9aeafa`, avec `comptabilite` 0.7.0 ; journal de B).** Une route de lecture de plus dans `routesLectureSeule` (`GET /api/v1/ged/cabinet/lots`) ; `copies.json`
   à regénérer (`manifestes:garde`) à la prochaine passe. Sans la recopie, le catalogue garde la 1.11.0 : seule la liste
   des lots d'un fonds manque en lecture seule.
 
@@ -2969,6 +2999,16 @@
 
 ## Réponses aux demandes reçues
 
+- **← A (30/11, bloc FE-166 → FE-172), point (1), l'e-mail au membre réinitialisé — servi** (STORY-1172 ;
+  prospera-notification-service #96, `dev` `2d5bd6a` ; prospera-auth-service #56, `dev` `fc2d8df`). A n'a pas de
+  session sur ce poste : prévenu par ce journal.
+- **← C (01/12, STORY-1167) — information reçue** : fiscal #100 fusionnée (`dev` `9ab5245`) : `VALIDATION_CLIENT` est
+  publié au dépôt (`fiscal.depot.piece-archivee` v1) ; le consommateur `ged.fiscal` de `document-service` le lit déjà
+  (`rattacher()`), inchangé. La ligne → C de D-335-14 (STORY-335, « Ce qui reste ») passe à « servie ».
+- **← B (01/12, STORY-917) — information reçue** : `SECOND_FACTEUR_CLE` posée à chaque IdP de la pile de recette
+  (prospera-recette #39, `dev` `3dd6b39`) : le point (2) de « → B (2026-12-01, STORY-1171) » est servi ; le point (1)
+  (BFF) revient à A, aux Route Handlers Next (D-917-9 → 12).
+
 - **← B (01/12, STORY-1142) : `dossier-service` (prêté à D) — le miroir des paquets** (journal de B, « Demandes ») :
   `syscohada-revise@2.4` et `smt-togo@1.1` dans `paquets-packages.miroir.ts` — **servie** (2026-12-01 ;
   prospera-dossier-service **#64**, `dev` `f73ebaf` ; « ⚠ Communs »). B prévenu par message à la fusion.
@@ -3389,7 +3429,8 @@
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-01, STORY-1172, avant le code) — le cabinet impose la double authentification, l'associé la
+- **PUBLIÉ (2026-12-01, prospera-auth-service#56, `dev` `fc2d8df` ; prospera-notification-service#96, `dev`
+  `2d5bd6a`) conforme à l'annonce, sans écart ; ANNONCÉ (2026-12-01, STORY-1172, avant le code) — le cabinet impose la double authentification, l'associé la
   réinitialise, la piste la trace** (`auth-service`, prêté par B ; partie d'`origin/dev` `bcd9a68`). Fiche
   `stories/STORY-1172.md`, D-1172-1 → 12. **Rien ne change pour une organisation dont la règle reste « facultative »**
   (le défaut).
@@ -4939,7 +4980,7 @@
 
 ## Questions à l'utilisateur ou au PO
 
-- **Q-D-40 (2026-12-01, STORY-1172) — la règle imposée doit-elle couper une session déjà ouverte ?** **Choix par
+- **Q-D-40 (2026-12-01, STORY-1172, livrée avec le choix par défaut) — la règle imposée doit-elle couper une session déjà ouverte ?** **Choix par
   défaut** : oui, au rafraîchissement suivant (15 minutes au plus, `401 SECOND_FACTEUR_A_ACTIVER`) ; le membre se
   reconnecte et s'enrôle. Autre choix : attendre sa prochaine connexion au mot de passe (jusqu'à sept jours, et jamais
   si le rafraîchissement glisse).
@@ -5220,6 +5261,14 @@
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **STORY-1172 (`auth-service`)** :
+  - Le poste mélange les fins de ligne : les fichiers de 1171 sont en LF dans le worktree, les autres en CRLF ; un script
+    d'édition doit lire la fin de ligne de CHAQUE fichier (`chr(13)+chr(10) in t`) avant de chercher son ancre.
+  - `password.service.spec` (bcrypt coût 12) rougit sous Node 24 quand le poste est chargé (délai de 5 s de Jest) : le
+    rejouer seul, puis la suite en `-w 1`, avant de le croire rouge.
+  - Les identifiants d'organisation arrivent sous trois formes (chaîne, `ObjectId`, objet de test `{ toHexString }`) :
+    `new Types.ObjectId(typeof id === 'string' ? id : id.toHexString())` les prend toutes.
 
 - **Demandes 1142 / 1168 (`dossier-service`, le miroir des paquets)** :
   - `registre-pays.coherence.spec` cherche le manifeste de dépôt dans `<racine>/fiscal-service` ; sur ce poste le dépôt

@@ -1,6 +1,8 @@
 # STORY-1172 : le cabinet impose la double authentification, l'associé la réinitialise, la piste la trace
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-01) — lot 8 de D, n° 2
+Status: done — livré le 2026-12-01 (prospera-auth-service #56, `dev` `fc2d8df` ; prospera-notification-service
+#96, `dev` `2d5bd6a`) ; fiche et contrat annoncés avant le code (prospera-stories #1120, `main` `5fd645d`) — lot 8 de D,
+n° 2
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 2 (« Fini quand : réglage par organisation
 (« obligatoire pour tous », « pour les associés ») ; un membre sans second facteur est conduit à l'enrôlement ;
@@ -130,6 +132,54 @@ routes publiques, trois routes de l'associé, le refus du rafraîchissement, le 
 modèle système `second-facteur-reinitialise` de notification ; aucun fait, aucun droit, aucun manifeste. **→ B** (BFF de
 la console et du cabinet) et **→ A** (FE-166, FE-168) : information ; les deux routes d'enrôlement ouvrent ou préparent
 une session : le BFF y reporte le `User-Agent` (écart 3 de FE-166, porteur B).
+
+## Livré
+
+**prospera-auth-service #56**, fusionnée en rebase le 2026-12-01 : `head` `590e2cf`, rejoué sur `dev` en **`fc2d8df`** (arbre
+de `dev` identique au `head` éprouvé ; `dev` n'avait pas bougé depuis `bcd9a68`). **prospera-notification-service #96**,
+fusionnée avant elle : `dev` **`2d5bd6a`** (arbre identique). Conforme à l'annonce, sans écart.
+
+- `auth-service`, module `second-facteur` : `regle-du-cabinet.ts` (règle, associé, motifs), `regle-second-facteur.service.ts`
+  (collection `regles_second_facteur`), `cabinet-second-facteur.service.ts` et `cabinet-second-facteur.controller.ts`
+  (vue, règle, piste, réinitialisation), défi à deux natures, retrait imposé, `imposeParLeCabinet`, refus nommés ;
+  `AuthService` (login, acceptation d'invitation, rafraîchissement, deux routes d'enrôlement) ; deux motifs de fermeture de
+  session ; le travail `send-second-facteur-reinitialise` de la file de notification.
+- `notification-service` : le modèle système `second-facteur-reinitialise` (huitième message de compte ; e-mail, fr et en ;
+  `nom`, `auteur`, `motif` ; appelant `auth-service` seul).
+
+## Preuves
+
+- **Node 24** (étage `verification`, image de l'archive `590e2cf`) : unitaires **107/107 suites, 1 614 tests** (au premier
+  passage, `password.service.spec` — bcrypt coût 12, délai de Jest sur un poste chargé, fichier non touché — a rougi ; vert
+  seul, 3/3, puis la suite complète en `-w 1`) ; e2e **19/21 suites, 286/288** — les deux rouges sont connues sur `dev`
+  (`health.e2e` exige une vraie pile ; `auth-register.e2e`) ; `tsc` du build ; lint des fichiers touchés.
+- **Node 25** : unitaires 103/107 (les 4 rouges connues du binding de Confluent) ; spec neuve
+  `cabinet-second-facteur.service.spec` (règle, une ligne par membre, imposer sans la sienne, sans clé, ASSOCIES avec le
+  rôle métier, réinitialisation, **lecture croisée**, soi-même, inactif, **deux associés en même temps**, file
+  injoignable, journaux sans la précision, piste triée et bornée) ; `second-facteur.service.spec` (+7) ;
+  `auth.service.spec` (+11) ; `messages-de-compte.spec` (huit messages) ; e2e neuf `cabinet-second-facteur.e2e` (chaîne
+  de production, vrai `RolesGuard` : 403 du collaborateur ; lecture croisée par HTTP ; pino sans la précision) ;
+  `auth.e2e` (+5) ; `openapi-contract.e2e` (troisième forme du login, `oneOf` de l'invitation, six routes).
+- **Mutations 28/28** rouges sur leur assertion (une réécrite pour compiler), dont les deux de la lecture croisée.
+- **Pile `grp-d`** (§1.5) : `auth-service` **healthy** ; preuve HTTP sur MongoDB réel **37/37** : facultative inchangée,
+  403 du collaborateur, imposer sans la sienne 409, TOUS, rafraîchissement refusé et session fermée, défi d'enrôlement sans
+  jeton ni session, natures séparées, code faux 401, confirmation (jetons, dix codes, origine captée), défi rejoué,
+  retrait imposé 409, **lecture croisée dans les deux sens** (404 identique à un inconnu ; piste de B vide des actes de
+  A), soi-même 422, **deux réinitialisations simultanées : une seule passe**, sessions fermées, piste triée, index
+  unique, **jeton de service émis sous une règle « tous »**, reconduite à l'enrôlement ; **0 secret sur 24** (clés, codes,
+  défis, précision) dans les journaux du conteneur ; le travail d'e-mail mis en file (rejoué : notification absente).
+- `notification-service`, Node 25 : 289/297 suites, 4 631/4 632 (les 8 suites rouges sont celles du client Kafka natif,
+  rouges de même sur `dev`) ; spec neuve `second-facteur-reinitialise.spec` ; lint, `tsc`.
+- Verrou Docker : attendu 04:21 → 04:51 (C), tenu 04:51 → 05:04 puis 05:04 → 05:07 (reprise des unitaires), rendu ; B et
+  C prévenus ; aucun conteneur `grp-d`.
+
+## Ce qui reste (nommé)
+
+- **→ A** (FE-166, FE-168) : les Route Handlers Next reportent le `User-Agent` sur `POST /auth/login/enrolement/confirmation`
+  (elle ouvre la session) comme sur la seconde étape (journal de B, D-917-9 → 12).
+- Les jetons d'accès déjà émis vivent jusqu'à leur fin (15 min) après une réinitialisation ou une règle imposée : seules
+  les sessions (rafraîchissement) sont fermées.
+- Les e-mails d'activation, de retrait et de blocage (reste de Q-D-39) : toujours pas.
 
 ## Questions au PO
 
