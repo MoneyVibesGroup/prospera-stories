@@ -1,7 +1,8 @@
 # STORY-1105 : Plusieurs banques par demande, la relation du client avec chacune, le profil de l'entreprise
 
-Status: ready-for-dev — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
-(PR #741). Non slottée : à placer au prochain plan.
+Status: in-progress — **lot 8 du groupe C, n° 6** (plan §3.1), commencée le 2026-12-01 ; fiche mise à jour avant le
+code (D-1105-9 → 20, « Mise à jour du 2026-12-01 »). Créée le 2026-11-21 à la demande de l'utilisateur, après
+validation de la maquette de FE-140 (PR #741).
 
 **Service :** `prospera-bilan-service`, module `financement` · **Points :** 5
 **Dépend de :** STORY-1083 (livrée) ; STORY-1104 pour le repère d'apport selon le profil (lecture seule, sans blocage).
@@ -105,6 +106,78 @@ client).
 - **AC-5** : une banque dont le suivi a commencé ne se retire pas (`BANQUE_DEJA_SUIVIE`) ; la version référentielle d'une banque
   déjà ajoutée ne change pas quand le référentiel est republié ; mutation.
 - **AC-6** : droits et portée comme 1083 ; contrat publié, typé dans l'OpenAPI, annoncé dans « ⚠ Contrats » avant le code.
+
+## Mise à jour du 2026-12-01 (groupe C, lot 8) — ce que le code fait, décidé avant le code
+
+Lu avant d'écrire : FE-152 (étape 2), la « → C (30/11, AP-50 → AP-53) » point 1 du journal de A (bilan ne lit encore aucune
+exigence bancaire : la lecture du référentiel vient avec 1085), D-1104-18 (repère d'apport « en attendant le profil »), le
+code de 1083, 1084 et 1104. **Constats** : bilan n'a ni le grand livre ni les lignes de la balance (read-model de la
+balance « métadonnées seulement », voie A′) ; le read-model du dossier ne garde pas `dateCreation`, que `dossier-service`
+publie pourtant depuis STORY-529 ; les exercices validés se lisent dans les jeux d'états de bilan (`VALIDE`, `DEPOSE`).
+
+- **D-1105-9 — Le code d'une banque.** L'écran donne `code` (lu dans le référentiel quand AP-50 sera publié) et
+  `versionReferentiel` (facultative, `null` sinon, D-1083-12) ; bilan ne lit pas encore `exigences-bancaires-uemoa`
+  (1085). Une banque **sans `code`** prend `UEMOA_GENERIQUE` et garde son `libelle`. `id` : 24 hexadécimaux, posé par le
+  service à l'ajout. Pour une banque qui reste (`id` envoyé), `code` et `versionReferentiel` **ne changent plus** (les valeurs
+  envoyées sont ignorées : FR-17) ; `libelle`, `relation` et `note` se modifient.
+- **D-1105-10 — `PUT /banques`** : `{ banques: [{ id?, code?, libelle, versionReferentiel?, relation?, note? }] }`. `id`
+  absent ⇒ ajout ; `id` inconnu ⇒ `404 BANQUE_INTROUVABLE` ; une banque absente de la liste est retirée (`409
+  BANQUE_DEJA_SUIVIE` si son suivi a commencé). `relation` présente ⇒ `SAISIE` ; **absente** ⇒ une relation `SAISIE` est
+  gardée, sinon la relation est déduite ; **`null`** ⇒ retour à la déduction. Une valeur hors des deux ⇒ `422
+  RELATION_INVALIDE`. Liste vide ⇒ `422 AUCUNE_BANQUE` ; plus de 3 ⇒ `422 BANQUES_TROP_NOMBREUSES` (aussi au `POST` du
+  dossier) ; doublon (même `code` hors générique, ou même `libelle` sans casse ni accents) ⇒ `409 BANQUE_EN_DOUBLE`
+  (`details.libelle`). Réponse : la liste, comme `GET /banques`.
+- **D-1105-11 — La déduction de la relation passe par un port, `MouvementsBancairesDuDossier`** : « les mois mouvementés
+  de chaque compte de classe 52 du dossier client », ou `null` quand la source ne répond pas. La règle de D-1105-2 est codée
+  et prouvée : le libellé du compte **nomme la banque** quand tous les mots distinctifs du `libelle` de la banque (en
+  majuscules, sans accents, hors mots génériques : BANQUE, BANK, TOGO, SA, DE, DU, DES, LA, LE, ET…) y figurent ; au moins
+  **6 des 12 mois** civils qui finissent au mois du jour ⇒ `CLIENT_MOUVEMENTE`, `DEDUITE` ; sinon `NOUVEAU_CLIENT`,
+  `PAR_DEFAUT`. **Adaptateur livré : `AucunReleveDesMouvements`** (rend `null` : tout tombe en `NOUVEAU_CLIENT`,
+  `PAR_DEFAUT`, la valeur la plus exigeante) — bilan n'a pas les mouvements, qui sont chez `prospera-comptabilite-service`
+  (à B). **→ B** : une lecture des mois mouvementés des comptes 52 d'un dossier (comptabilité, grand livre), ouverte ;
+  l'adaptateur HTTP remplacera celui-ci sans toucher au contrat. AC-2 est prouvé par la règle et par l'e2e avec un
+  adaptateur de test ; « déduit sur la vraie comptabilité » reste ouvert sur cette demande.
+- **D-1105-12 — `GET /banques`** rend, pour chaque banque, sa `suggestion` : `{ relation, source (DEDUITE | PAR_DEFAUT),
+  raison (COMPTE_MOUVEMENTE | MOUVEMENTS_INSUFFISANTS | AUCUN_COMPTE_DE_LA_BANQUE | MOUVEMENTS_INDISPONIBLES), compte,
+  moisMouvementes }`, calculée à la lecture dans un brouillon, `null` ailleurs ; plus `max: 3`.
+- **D-1105-13 — Les faits du profil.** `dateCreation` : celle que publie `dossier-service` (`dossier.created` /
+  `dossier.updated`, STORY-529), désormais **projetée dans le read-model du dossier** de bilan (`dateCreationSource:
+  RCCM`) ; absente : la date où bilan a connu le dossier (`OUVERTURE_DOSSIER`, `createdAt` du read-model). `exercicesValides`
+  : le nombre d'exercices distincts du dossier client qui ont un jeu d'états `VALIDE` ou `DEPOSE`. Date de référence : la
+  création du dossier de financement. `ageMois` : mois révolus. `JEUNE` si `ageMois < 24` ou `exercicesValides < 2`.
+- **D-1105-14 — Le profil rendu** : `{ valeur, source (DEDUIT | SURCHARGE), valeurDeduite, dateCreation,
+  dateCreationSource, ageMois, exercicesValides, motif, fige, figeLe }`. La surcharge (`PUT /profil`, `valeur` ∈ `ETABLIE`,
+  `JEUNE`, `motif` 10 à 300 caractères, sinon `422 MOTIF_REQUIS`) est gardée sur le dossier ; `DELETE /profil/surcharge`
+  l'efface (sans surcharge : rend le profil quand même, idempotent). **Figé au passage `BROUILLON → PRET`** (`profil.fige`,
+  dans le contenu de la version, archivé avec elle) ; tout retour en `BROUILLON` (`PRET → BROUILLON`, version n+1) le
+  défige. Le passage `PRET` exige aussi au moins une banque (`422 AUCUNE_BANQUE`).
+- **D-1105-15 — Le repère d'apport suit le profil** (D-1104-4, D-1104-18) : `APPORT_SOUS_REPERE` sous **20 %** pour une
+  société établie, sous **30 %** pour une jeune société, dans `GET /projet` et sur le dossier. Avertissement seul.
+- **D-1105-16 — La concurrence** : `PUT /banques` est conditionnel sur `revisionBanques`, `PUT` et `DELETE /profil` sur
+  `revisionProfil` (compteurs du dossier, hors version), en plus de l'état et de la version : deux saisies en même temps, la
+  seconde est refusée `409 CONFLIT_CONCURRENT`.
+- **D-1105-17 — La migration** (D-1105-6) : un service du module, `MigrationBanquesMultiples`, lancé au démarrage
+  (`OnApplicationBootstrap`), écrit en une passe par collection (`updateMany` en pipeline) `banques` depuis `banque` sur
+  les dossiers et sur `contenu` des versions archivées qui ne l'ont pas encore ; `id` = l'identifiant du dossier de
+  financement (stable : deux passes donnent le même résultat), `libelle` = le code, `relation: NOUVEAU_CLIENT`,
+  `relationSource: PAR_DEFAUT`, `note: null` ; le code `BANQUE-GENERIQUE-UEMOA` (le seul générique écrit sous 1083) devient
+  `UEMOA_GENERIQUE`. L'ancien champ `banque` est **laissé** sur les documents (retour arrière possible) et n'est plus lu ;
+  un document que la migration n'a pas encore vu se lit pareil (conversion à la lecture).
+- **D-1105-18 — La compatibilité** : la lecture rend encore `banque` (`{ code, versionReferentiel }` de `banques[0]`,
+  `deprecated` dans l'OpenAPI) pendant le contrat 0.4.0 ; un `banque` envoyé au `POST`, au `PATCH` ou à la correction
+  (`POST …/versions`) ⇒ `400 CHAMP_REMPLACE` (`details.parBanques`). `POST /` exige `banques` (1 à 3). `PATCH` ne touche pas
+  aux banques (`PUT /banques`).
+- **D-1105-19 — Le suivi passe par un port**, `SuiviDesBanques` (« le suivi de cette banque a-t-il commencé ? ») ; adaptateur
+  livré : `AucunSuiviDeBanque` (STORY-1107 le remplace). `BANQUE_DEJA_SUIVIE` est prouvé avec un adaptateur de test.
+- **D-1105-20 — Le manifeste M49 passe en 0.4.0** (0.3.0 est pris par 1104 et recopié au catalogue par B, #99) : deux
+  lectures de plus dans `routesLectureSeule` (`GET …/banques`, `GET …/profil`) ; aucun droit, aucun fait. Piste d'audit :
+  `FINANCEMENT_MODIFIE` avec `banque` et `geste` (`AJOUT`, `RETRAIT`, `RELATION`), ou `profil` et `geste` (`SURCHARGE`,
+  `RETOUR_DEDUCTION`), une entrée par geste.
+
+Fichiers communs (D-L8-1) touchés : le read-model du dossier (`read-models/schemas/dossier-dossier.schema.ts`,
+`dossier-payload.util.ts`, `kafka/events/dossier-events.ts` : `dateCreation`, ajout seul), la copie à l'octet du manifeste
+0.4.0 et son `ORIGINE.json`, les gardes de compte des contrôleurs nichés (un contrôleur de plus), et **une migration de
+données** (dans le dossier de C, lancée au démarrage). Aucune dépendance, aucun droit, aucun fait.
 
 ## Hors périmètre
 

@@ -33,13 +33,18 @@
 //   frais annexes, apport, montant demandé calculé (`…/projet`, droit `preparer` pour écrire) ; le prêt demandé proposé
 //   d'office (`…/emprunts/depuis-projet`) ; un seul contrat de dépôt, d'aperçu et de téléchargement pour tout fichier du
 //   parcours (`…/documents`, droits `preparer` et `consulter`). Aucun droit neuf, aucun fait.
+// - Plusieurs banques par demande, la relation avec chacune, le profil de l'entreprise (STORY-1105, amendement 0.4.0) :
+//   de 1 à 3 banques (`…/banques`, droit `preparer` pour écrire), la relation du client avec chacune (déduite des
+//   comptes 52 quand la comptabilité la montre, sinon « nouveau client »), le profil `ETABLIE` ou `JEUNE` (déduit,
+//   surchargeable avec un motif, figé au passage `PRET` ; `…/profil`). `banques[]` remplace `banque` (lu encore,
+//   déprécié, pendant cette version). Aucun droit neuf, aucun fait.
 // - Montants entiers en FCFA (NFR-3) ; aucune transmission à la banque (D-SC-2) : le cabinet remet le document figé.
 // - Le catalogue ne connaît pas encore ce module (copie des manifestes en retard, STORY-977) : tant qu'il ne publie
 //   aucun état pour `financement`, la garde refuse tout (fermé, voulu).
 
 export const MANIFESTE_FINANCEMENT = {
   code: 'financement',
-  version: '0.3.0',
+  version: '0.4.0',
 
   // C1 : bilan est une dépendance DURE. Le dossier de financement lit les états validés (historique), le prévisionnel
   // (scénario retenu, STORY-1084) et l'analyse (indicateurs) du module Bilan, dans le même service.
@@ -98,6 +103,8 @@ export const MANIFESTE_FINANCEMENT = {
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/documents', // STORY-1104
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/documents/{documentId}/apercu', // STORY-1104
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/documents/{documentId}/fichier', // STORY-1104
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/banques', // STORY-1105
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/profil', // STORY-1105
   ],
 
   // C13, point 7 (chemins vus par le service). À créer : l'effacement de l'organisation passe aujourd'hui par celui de
