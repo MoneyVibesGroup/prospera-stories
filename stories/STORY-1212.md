@@ -1,6 +1,6 @@
 # STORY-1212 : Money Vibes est prévenu quand un cabinet dépasse son quota d'archives
 
-Status: in-progress — fiche annoncée avant le code — lot 8 de D, n° 6 bis (amendement du 01/12)
+Status: done — livré le 2026-12-01 (prospera-notification-service #99, `dev` `0dccd0f` et `e6e68c4`) ; fiche annoncée avant le code (prospera-stories #1180, `main` `4dad6ff`) — lot 8 de D, n° 6 bis (amendement du 01/12)
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 6 bis. « Fini quand » : les membres actifs
 `TENANT_ADMIN` de l'organisation `ORGANISATION_PLATEFORME_ID` reçoivent une cloche et un e-mail (modèle système
@@ -70,3 +70,45 @@ Aucun fait, aucune route, aucun schéma publié ne change. Fichiers communs de `
 `src/modules/read-models/` (`org_profils` gagne `nom`, projection), l'inventaire des modèles système (50) et les gardes
 qui le ferment (porteur de secret, porte interne). Aucune dépendance, aucun Dockerfile, aucune migration (le champ est
 facultatif).
+
+## Livré
+
+prospera-notification-service **#99**, fusionnée en « Rebase and merge » : `0dccd0f` (domaine `alerte-plateforme.ts`,
+`PrevenirLaPlateformeService`, modèle système et textes fr/en, `org_profils.nom`, gardes, pile de preuve
+`scripts/recette/1212/`) et `e6e68c4` (deux contrôles du pilote corrigés, voir Preuves) ; départ `6ed0c01`, `dev` n'a
+pas bougé : arbre fusionné identique à la branche éprouvée. Conforme à l'annonce (« ⚠ Communs ») : aucun fait, aucune
+route, aucune dépendance, aucun Dockerfile, aucune migration ; manifeste `notification` inchangé (1.2.0, D-1212-7) ; ni
+la GED ni `auth-service` touchés.
+
+## Preuves
+
+| AC | Preuve |
+|---|---|
+| AC-1 | service (cloche puis e-mail à chaque `TENANT_ADMIN` actif de la plateforme, `Envoi` dans l'organisation de la plateforme) ; consommateur (le cabinet, puis la plateforme) ; pile : Essi et Mawuli reçoivent l'e-mail et la cloche, Awa (associée du cabinet) garde le message de 1166 ; quatre envois dans l'organisation de la plateforme, deux dans le cabinet |
+| AC-2 | domaine (`variablesPlateforme`), rendu mot pour mot (`modeles/socle/alerte-plateforme.spec.ts`) ; pile : objet « Quota d'archivage dépassé : Cabinet Kodjo & Associés (TG) » (nom repris de la mise à jour `identity.org.updated`, pays gardé), corps « occupe 20,4 Go pour un quota de 20 Go », ni identifiant ni lien ; cabinet créé sans nom : « nom non connu (CI) » |
+| AC-3 | domaine (clé `archives:<eventId>:plateforme`, distincte de celle du cabinet) ; pile : le fait rejoué ne fait rien partir (trois e-mails, quatre envois, une cloche) |
+| AC-4 | service (faux read-model qui filtre par organisation et statut) ; pile : ni le support (`TENANT_USER`), ni l'ancien administrateur suspendu, ni les associés d'autres cabinets |
+| AC-5 | garde `passage-entre-organisations.invariant.spec.ts` (tous les appels des portes internes nomment l'organisation du fait, sauf l'unique appel de la plateforme, au seul modèle de la plateforme ; le réglage n'est lu que là où il l'était) ; pile : un écart d'intégrité ne prévient pas la plateforme ; le quota de la plateforme elle-même ne fait pas de second message |
+| AC-6 | aucune PR hors de `prospera-notification-service` |
+
+Node 24 (étage `verification`, archive `abf03ae`) : unitaires **307/307 suites** (4 937 tests), e2e **20/20** (297), `tsc`
+du build. Node 25 : suites ciblées 20/20 (1 114 tests ; le consommateur, qui charge le client Kafka natif, sous Node 24).
+Lint des fichiers touchés. **Mutations 25/25** rouges (cinq qui cassaient la compilation — comparaisons sans
+recouvrement, import sans usage, garde de type — réécrites ; celle des canaux est arrêtée par l'invariant du catalogue
+au chargement). **Pile `grp-d`** (`scripts/recette/1212/`, image runtime de la branche, Kafka, MongoDB en jeu de
+répliques, Redis, mailhog ; faux IdP par faits `identity.*`, `ged.quota.depasse` à la forme de la GED) : **29/31** ;
+les deux KO sont du pilote, pas du produit : il attendait l'identifiant de l'utilisateur dans `destinataireRef` d'un
+envoi e-mail, où la porte interne range l'adresse résolue (les envois relevés sont ceux attendus : organisation de la
+plateforme, modèle de la plateforme, Essi et Mawuli) ; corrigé dans `e6e68c4`. Objets d'e-mail décodés RFC 2047 octet par
+octet (mots adjacents joints, piège de 1177). **0 secret** dans les journaux ; aucun nom de cabinet, aucune adresse en
+clair. Verrou Docker : 19:44 → 20:02 (script autonome, rendu par `trap`), B et C prévenus ; aucun conteneur `grp-d`.
+
+## Nommé pour plus tard
+
+- Les organisations projetées avant cette story n'ont pas de nom dans `org_profils` tant qu'aucune mise à jour
+  `identity.org.updated` ne passe : le message dit « nom non connu » (D-1212-3). Un rejeu du topic `identity.org.created`
+  dans un nouveau groupe les remplirait ; non fait (geste d'exploitation, sans urgence).
+
+## Suivante
+
+STORY-1178 (les commentaires sur une pièce, une demande ou une écriture ; `document-service`).
