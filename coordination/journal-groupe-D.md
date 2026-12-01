@@ -8,7 +8,8 @@
 ### Lot 8 (lancé par l'utilisateur le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §4
 
 - **Plan** : l'espace de la PME, la sécurité, la gestion du cabinet, la facturation des PME et l'automatisation de la
-  saisie, **24 stories, 148 points** (EPIC-277 → 281). Ordre du §4.1 : 1171 → 1172 → 1174 → 1175 → 1176 → 1177 → 1178 →
+  saisie, **25 stories, 150 points** (EPIC-277 → 281, et STORY-1212 de l'amendement du 01/12 : l'alerte de quota
+  d'archives à Money Vibes, D-1166-11). Ordre du §4.1 : 1171 → 1172 → 1174 → 1175 → 1176 → 1177 → 1212 → 1178 →
   1179 → 1180 → 1173 (attend **1158 de B**), puis 1181 → 1184 (attendent **1089 et 1090 de C** ; sinon 1185 → 1189
   d'abord), puis 1203 → 1207 (1207 attend **EPIC-250 et 255 de Dev A**, sinon « ⏸ socle IA », après le lot 8).
   1189 attend 1143 de B pour sa preuve de bout en bout. Une story qui attend un autre groupe s'écrit « → X : … —
@@ -2957,7 +2958,8 @@
     fermé). C prévenu par message.
   - **Le manifeste `notification` (`consomme`) — servie** (manifeste 1.1.0, PR de docs des demandes de C). → B : la recopie
     au catalogue.
-  - **« Money Vibes en est prévenu » du quota dépassé (D-1166-11) — évaluée, non codée : à placer par l'utilisateur.**
+  - **« Money Vibes en est prévenu » du quota dépassé (D-1166-11) — PLACÉE le 01/12 par l'utilisateur au lot 8 : STORY-1212,
+    à côté de 1177** (plan §4.1, n° 6 bis ; la recommandation ci-dessous devient son « Fini quand »). Évaluation d'origine :
     Pas un ajout court et sûr : (a) notification n'a pas de destinataire de plateforme — la porte interne n'adresse un
     message qu'aux membres de l'organisation du fait, et c'est le producteur qui nomme les destinataires (AD-19) ;
     prévenir Money Vibes, c'est écrire un `Envoi` dans l'organisation de la plateforme à partir du fait d'un cabinet, un
