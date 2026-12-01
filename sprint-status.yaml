@@ -1870,12 +1870,18 @@ reserved_ranges:
       Décisions de l'utilisateur 20-21/11 : textes proposés = modèles remplis avec les données, sans IA (option IA à décider, PRD
       assistant IA FR-IA07 et FR-IA09) ; documents pré-remplis, téléchargeables en Word, redéposés. 13 pts. NON SLOTTÉE.
   - range: "STORY-1110"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 8 — la trésorerie mensuelle de la première année (12 mois depuis la date d'acquisition, égalité assertée avec le plan annuel) ; bilan-service, moteur du prévisionnel. Écran : FE-157."
     source_doc: "prospera-stories/stories/STORY-1110.md"
     reserved_on: "2026-11-21"
     note: >
-      EN COURS le 2026-12-01 — fiche mise à jour avant le code (D-1110-10 → 21) ; contrat annoncé (« ⚠ Contrats » du
+      🏁 DONE le 2026-12-01 — prospera-bilan-service#201 (dev 88bad83 ; départ 90491ad) ; annonces « ⚠ Contrats » et
+      « ⚠ Communs » avant le code (docs #1159). GET …/tresorerie-mensuelle (12 mois depuis le mois d'acquisition, scénario
+      retenu, échéances à leur date, arrondi sur décembre, égalité de chaque décembre avec le plan annuel, sinon 422
+      ECART_AVEC_LE_PLAN_ANNUEL), POST …/tresorerie-mensuelle/export (document GENERE, aperçu TABLEAU), motif
+      ACQUISITION_HORS_HORIZON, manifeste 0.6.0. Référence : ouverture 765 910, décembre 2 772 076. unitaires Node 24 389 suites (13 209 réussis, 9 sautés), e2e Node 24 49 suites (3 800/3 800), e2e neufs 10/10, mutations 26/26 tuées, compose up grp-c sain.
+      Ouvert : → B recopie 0.6.0 ; part d'exploitation du projet avec STORY-1111. Lot 8 de C, n° 8. Suivante : STORY-1111.
+      AVANT : EN COURS le 2026-12-01 — fiche mise à jour avant le code (D-1110-10 → 21) ; contrat annoncé (« ⚠ Contrats » du
       journal de C) : GET …/tresorerie-mensuelle, POST …/tresorerie-mensuelle/export (document GENERE, aperçu TABLEAU),
       422 ECART_AVEC_LE_PLAN_ANNUEL, motif ACQUISITION_HORS_HORIZON, manifeste M49 0.6.0 ; communs annoncés (« ⚠ Communs »,
       D-L8-1), aucune migration. AVANT : RÉSERVÉ (A, 21/11) — décision de l'utilisateur 21/11 : plan mensuel exigé pour une
