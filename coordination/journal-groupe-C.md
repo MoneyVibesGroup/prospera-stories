@@ -577,6 +577,10 @@ seulement.
     exister dans le dossier).
   - **À B** : recopie de 0.5.0 au catalogue, à l'annonce de la fusion (SHA de bilan). **À A** (FE-154) : la forme de
     D-1106-18.
+  - **Complément annoncé avant la fusion (01/12, D-1106-23, D-1106-24)** : les mois mouvementés des comptes 52 de 1105
+    se lisent désormais chez la comptabilité (STORY-1144 de B) ; la `raison` d'une suggestion de banque gagne la valeur
+    **`MOUVEMENTS_NON_AUTORISES`** (403 de la comptabilité : même repli `NOUVEAU_CLIENT`, `PAR_DEFAUT`). **À A** (FE-152) :
+    un texte d'écran pour cette raison (« la comptabilité de ce dossier ne vous est pas ouverte »).
 - **2026-12-01 (STORY-1105), PUBLIÉ** (bilan #199, `dev` `5969124`) — conforme à l'annonce ; manifeste 0.4.0 sha256
   `9a7a951963252453c60db0eeb3e90841cdeab1dc835fbeaa42534b3a1ed8c5af`. **B** et **D** prévenus avec le SHA. Annonce :
 - **2026-12-01 (STORY-1105), ANNONCÉ avant le code** — **plusieurs banques par demande, la relation du client avec

@@ -191,6 +191,13 @@ gage (le matériel financé) n'est **jamais ajoutée d'office**.
   `COMPTABILITE_SERVICE_DELAI_MS` (3 000 ms). Sans cache. **AC-2 de STORY-1105** (« déduit sur la vraie comptabilité »)
   est ainsi couvert, au contrat de B. Commun touché de plus : `src/config/configuration.ts` (une clé
   `comptabiliteService`, ajout seul).
+- **D-1106-24 — Le refus de la comptabilité se dit** (recommandation de la session de groupe de C, sur la remarque de B
+  le 01/12). Un membre sans `comptabilite:dossier:consulter` reçoit 403 de la comptabilité : le repli reste (jamais
+  bloquant, relation `NOUVEAU_CLIENT`, source `PAR_DEFAUT`), mais la **provenance** est distincte : la suggestion porte
+  la raison **`MOUVEMENTS_NON_AUTORISES`** (valeur ajoutée à `raison`, à côté de `MOUVEMENTS_INDISPONIBLES` qui reste
+  celle d'une source absente, en panne ou hors contrat), et bilan journalise un **warn** (dossier nommé, aucun jeton).
+  Dans le modèle de 1105, la provenance d'une suggestion est sa `raison` ; `relationSource` dit seulement d'où vient la
+  valeur retenue (ici : le défaut).
 
 ## Hors périmètre
 
