@@ -155,7 +155,7 @@
     et « ← C (26/11, STORY-318) » (« Réponses » et « Demandes » ci-dessous).
   - **Suivante** : celle de la session de groupe (STORY-1171 est en cours dans une autre sous-session).
 
-- **Demandes de B (STORY-1142) et de C (STORY-1168) sur `dossier-service` — le miroir des paquets** ✅ B · ⏳ C —
+- **Demandes de B (STORY-1142) et de C (STORY-1168) sur `dossier-service` — le miroir des paquets** ✅ B · ✅ C —
   `src/modules/pays/paquets-packages.miroir.ts` (`dossier-service`, prêté par B ; worktree `_wt-d-dossier`). Sous-session
   à part, en parallèle de STORY-1172 (worktree de docs `_wt-d-stories-dossier`). Aucun identifiant neuf.
   - **Rituel (01/12)** : première unité de D dans ce dépôt au lot 8 ; **prêt constaté** (« Passations ») à `origin/dev`
@@ -165,11 +165,9 @@
     `syscohada-revise@2.4` et `smt-togo@1.1`, `packageDans` balance + bilan, relevés sur bilan `e9d89db` et balance
     `d4c4620` ; specs du registre alignées (le Togo à quatorze référentiels de bout en bout, `@2.4` pour les dix-sept
     pays OHADA) ; aucun statut de pays ne change. **→ B** prévenu par message à la fusion (`moneyvibes-apps-f3`).
-  - **← C 1168 — reçue, non servie (en attente de C)** : `zone-franche-togo@1.1` n'est pas publié — `origin/dev` de
-    bilan reste `e9d89db` ; la branche `MNV-1168` (`1f11717`) est poussée, **sans PR** au 01/12 vers 04:05. Le miroir
-    ne nomme pas une version que la garde ne peut pas confronter à `dev` de bilan ; ni B ni C ne demandent de le
-    nommer avant la publication. À servir dès que C donne le SHA `dev` de bilan (une ligne, `packageDans:
-    ['bilan-service']`, après `@1.0` ; PR `MNV-1168(pays)`). **→ C** prévenu par message.
+  - **← C 1168 — servie** : prospera-dossier-service **#65**, `dev` **`ba10363`** (`zone-franche-togo@1.1`,
+    `packageDans: ['bilan-service']`, après `@1.0`, relevé sur bilan `a64223b`, PR #197 de C) ; aucune spec du registre
+    à réaligner (bilan seul). **→ C** prévenu par message (`moneyvibes-apps-d5`).
   - **Communs** : la copie de référentiel (« ⚠ Communs ») et les deux specs du registre ; aucune migration, aucun module,
     aucune dépendance, aucun Dockerfile (§1.5 : pas de `compose up` exigé).
   - **Preuves** (Node 25, sans Docker) : `src/modules/pays` **115/116** (sur `origin/dev` : 113/116 — les deux
@@ -2974,14 +2972,12 @@
 - **← B (01/12, STORY-1142) : `dossier-service` (prêté à D) — le miroir des paquets** (journal de B, « Demandes ») :
   `syscohada-revise@2.4` et `smt-togo@1.1` dans `paquets-packages.miroir.ts` — **servie** (2026-12-01 ;
   prospera-dossier-service **#64**, `dev` `f73ebaf` ; « ⚠ Communs »). B prévenu par message à la fusion.
-- **← C (01/12, STORY-1168) : `dossier-service` (prêté à D) — le miroir des paquets** (journal de C, « Demandes » ;
-  annonce prospera-stories #1114) : `zone-franche-togo@1.1`, `packageDans: ['bilan-service']` — **reçue, en attente de
-  la publication de C** : au 01/12, `zone-franche-togo-1.1.json` n'est ni sur `origin/dev` de bilan (`e9d89db`) ni sur
-  une branche poussée (aucune `MNV-1168` au distant, aucune PR ouverte) ; il n'existe que dans le worktree de C, non
-  commité. Le nommer avant changerait le sens de la garde (`registre-pays.coherence.spec` rougirait contre `dev` de
-  bilan) ; ni B ni C ne demandent de le nommer avant la publication. Servie à la fusion de 1168 par C (SHA de bilan).
-  Revu le 01/12 vers 04:05 : branche `MNV-1168` de bilan poussée (`1f11717`), **aucune PR**, `dev` toujours `e9d89db`
-  — **toujours en attente** ; C prévenu par message.
+- **← C (01/12, STORY-1168) : `dossier-service` (prêté à D) — le miroir des paquets — servie** (prospera-dossier-service
+  **#65**, `dev` **`ba10363`** ; annonce prospera-stories #1114) : `zone-franche-togo@1.1`, `packageDans:
+  ['bilan-service']`, après `@1.0`, relevé sur bilan `dev` `a64223b` (PR #197 de C). Aucun décompte de bout en bout ne
+  change (bilan seul) : aucune spec à réaligner. Rouge de poste : la garde AC-5 « EXACTEMENT les référentiels packagés
+  dans bilan » lit le checkout `bilan-service` du poste, détaché sur un SHA antérieur à `a64223b` — à remettre sur
+  `origin/dev` pour la voir verte. **→ C** prévenu par message.
 - **← B (01/12, STORY-1147) : attribuer `comptabilite:periode:cloturer` (`auth-service`, prêté à D) — servie**
   (2026-12-01 ; prospera-auth-service **#54**, `dev` `3d382dd`) : au catalogue de tenant, hors du jeton, au seul
   `CAB_ASSOCIE` ; servi par `GET /moi/droits` dans `droitsHorsJeton`. B prévenu par message à la fusion.
