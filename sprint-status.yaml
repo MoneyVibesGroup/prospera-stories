@@ -241,12 +241,18 @@ reserved_ranges:
       DEPOSEE), dans la transaction de la version scellée ; schéma inchangé ; aucune route. Détachée de la plage
       1165 → 1170 (entrée propre).
   - range: "STORY-1168"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 4 — zone-franche-togo@1.1 reprend la correction de la cascade des sous-totaux de @2.2 : une entité en zone franche obtient une liasse valide: true (prospera-bilan-service, dossier de C : les paquets de la zone franche ; EPIC-010, 3 points)"
     source_doc: "prospera-stories/stories/STORY-1168.md"
     reserved_on: "2026-11-27"
     note: >-
-      EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1168-1 → 5) ; contrat annoncé (« ⚠ Contrats » du
+      🏁 DONE le 2026-12-01 — prospera-bilan-service#197 (dev cdb0f08, a64223b ; départ e9d89db) ; annonce « ⚠ Contrats »
+      et « ⚠ Communs » avant le code (docs #1114). Bump zone-franche-togo@1.1 (83413c4a…) : présentation de
+      syscohada-revise@2.4 (cascade corrigée), paquet fiscal de @1.0 ; @1.0 et les autres artefacts à l'octet ; 17 paquets
+      au catalogue. Cas du ticket de 1118 et entité aux quatre rubriques valide: true. Node 24 : unitaires 376/376 suites
+      (12 978), e2e 45/45 (3 592) ; mutations 9/9. Geste de l'utilisateur : déposer @1.1 au catalogue et l'octroyer aux
+      organisations en zone franche. → B ordre « d » (catalogue), → D miroir de dossier-service. Lot 8 de C, n° 4.
+      Suivante : STORY-1104. AVANT : EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1168-1 → 5) ; contrat annoncé (« ⚠ Contrats » du
       journal de C) : un référentiel packagé de plus, zone-franche-togo@1.1 (présentation de syscohada-revise@2.4, paquet
       fiscal de @1.0) ; @1.0 servi à l'octet ; aucune route, aucun champ, aucun événement ; fichiers communs annoncés
       (« ⚠ Communs », D-L8-1). Détachée de la plage 1165 → 1170 (entrée propre).
