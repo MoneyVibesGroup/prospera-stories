@@ -2821,6 +2821,22 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## ⚠ Contrats
 
+- **2026-12-01, ordre « b » du lot 8 (suite de STORY-1125 ; huitième suite de STORY-979) — annoncé AVANT la fusion**
+  (demandes de D du 01/12, journal de D, « Demandes ») :
+  - **OpenAPI du BFF (`admin-panel`, PR #48, branche `MNV-1125-ap51-suite`), ajouts seuls** : `TotalDArchivageDto` et
+    `MoisDArchivageDto` gagnent **`bordereauxScelles`** (entier ≥ 0, **requis**, après `pagesVersees`, comme la GED) ;
+    `ArchivageDUnCabinetDto` (chaque cabinet de `GET /api/v1/admin/archivage`) et `ArchivageDuCabinetDto` (`GET
+    /api/v1/admin/orgs/{orgId}/archivage`) gagnent **`nom`** (1 à 200 caractères) et **`pays`** (`^[A-Z]{2}$`),
+    **facultatifs**, après `organisationId` : le nom et le pays du cabinet lui-même (l'organisation cliente de Money
+    Vibes), jamais ceux d'un client (D-1125-9). `posePar` : forme inchangée, description précisée (identifiant de
+    l'utilisateur). Routes, permissions et refus inchangés. Hors forme : `bordereauxScelles` ⇒ `503` comme tout compteur
+    (D-1125-17) ; `nom` / `pays` ⇒ absents, jamais `503` (D-1125-18). **→ A (AP-51)** : régénérez vos types depuis
+    l'OpenAPI vivant après la fusion ; tant que la GED ne connaît pas l'identité d'un cabinet, gardez la jointure avec
+    l'annuaire.
+  - **Copie de référentiel du catalogue (D-L8-1, « ⚠ Communs »)** : `copies.json` (PR #95, branche
+    `MNV-979-manifeste-notification`) — **`notification` 1.1.0** (seul `consomme` change) ; `ged` 1.12.0 déjà recopié par
+    #94 ; `declarations` gardé en 1.0.0 (divergence de 1147, question à C). Aucun fichier commun d'un autre groupe.
+
 - **2026-12-01, STORY-1147 (lot 8, n° 2) — LIVRÉ** (comptabilité #24, `dev` `43a70b9` ; catalogue #94, `dev` `e9aeafa`) :
   conforme à l'annonce ci-dessous. Le droit est attribué par D (auth #54, `3d382dd`, `CAB_ASSOCIE` seul, hors du jeton).
   **→ A (FE-160)** : clore, rouvrir et lire les mois sont servis ; la phrase de `PERIODE_CLOSE` a sa période et son premier
