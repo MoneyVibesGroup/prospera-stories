@@ -9,6 +9,8 @@
 // 1.2.0 (2026-12-01, D, STORY-1177) : `consomme` gagne les deux faits des demandes de pièces de document-service
 // (`document.demande-de-pieces.creee@1`, `.relancee@1` : le client du dossier est prévenu, cloche, e-mail et SMS).
 // Aucun droit, aucune route, aucune publication neuve.
+// 1.3.0 (2026-12-01, D, STORY-1178) : `consomme` gagne `document.commentaire.mentionne@1` (le membre mentionné dans un
+// commentaire, s'il a accès au dossier, est prévenu : cloche et e-mail). Aucun droit, aucune route, aucune publication.
 // Le propriétaire du dépôt le copie dans `src/module.manifest.ts` la semaine où il y travaille ; une garde de
 // test compare ensuite le fichier du dépôt à la copie du catalogue (C1).
 // Références : PRD prds/prd-notification-service-2026-08-02 (FR-N01 → …, NFR-1 → NFR-7, §9 conservation) ;
@@ -48,7 +50,7 @@
 
 export const MANIFESTE_NOTIFICATION = {
   code: 'notification',
-  version: '1.2.0',
+  version: '1.3.0',
 
   depends: [],
 
@@ -103,6 +105,8 @@ export const MANIFESTE_NOTIFICATION = {
     // STORY-1177 : les demandes de pièces du cabinet, prévenues au client du dossier (comptes lus à auth-service).
     'document.demande-de-pieces.creee@1',
     'document.demande-de-pieces.relancee@1',
+    // STORY-1178 : la mention dans un commentaire, prévenue au membre mentionné qui a accès au dossier.
+    'document.commentaire.mentionne@1',
   ],
 
   profilCompose: 'notification',
