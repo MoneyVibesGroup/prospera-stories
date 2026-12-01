@@ -70,6 +70,20 @@
    (03:49 → 04:51), rendu. D-1168-1 → 7 dans la fiche. **Geste de l'utilisateur** : déposer `@1.1` au catalogue et
    l'octroyer aux organisations en zone franche (D-1168-6). **B prévenu** (ordre « d » : transcription du catalogue) ;
    **D prévenu** (miroir de `dossier-service`, après 1171). Passation de bilan constatée. Suivante : **STORY-1104**.
+5. ✅ **STORY-1104 DONE (01/12)** : bilan **#198** (`7835d04` sur `dev` ; départ `a64223b`), annonce #1131 avant le code.
+   Le projet financé : pro forma (TTC lu, HT et TVA déduits au franc, `VALIDE`/`EXPIRE` calculé à la lecture), frais
+   annexes, apport (montant ou pourcentage, repère 20 %), montant demandé `CALCULE` ou `SAISI` (`montant` facultatif à la
+   création, D-1104-12) ; `BROUILLON → PRET` refusé `409 PROJET_INCOMPLET` (`details.manques`) ; prêt demandé proposé
+   d'office et lié au projet (`POST …/emprunts/depuis-projet`, 658 346 / 658 339 / 6 600 601) ; écritures du projet
+   conditionnelles sur sa révision. Le contrat des documents (D-1104-9) : dépôt multipart contrôlé sur les octets
+   (415/413/422, 20 Mio), historique `COURANT`/`REMPLACE`, aperçu PDF et images, téléchargement à l'octet ; octets rangés
+   **provisoirement dans bilan** (`fichiers_financement`, port `EntrepotDeFichiers`, D-1104-14) : `document-service` est
+   à D, qui ne range pas ce contrat (GED sous `ged`, 8 Mio, sans conversion) ⇒ **→ D** ouverte (D propose sa STORY-1213, id provisoire,
+   hors plan : à trancher par l'utilisateur) ; DOCX/XLSX en aperçu :
+   `422 APERCU_INDISPONIBLE` jusqu'à la conversion de D. Manifeste `financement` **0.3.0** (`b8246f2f…`) ⇒ **→ B**
+   (catalogue). Communs : plans C13 d'effacement et d'export. e2e neufs 45/45 ; Node 24 : unitaires 379 suites (13 027 réussis, 9 sautés ; première passe : les deux gardes de compte rouges, corrigées, rejouées vertes), e2e 46 suites (3 683 ; seconde passe des gardes : 726/726) ; mutations 27/27 tuées ;
+   `compose up` grp-c : sain (healthy, /health mongodb et kafka up, routes neuves 401 sans jeton, publiées dans l'OpenAPI) ; verrou pris deux fois (06:04 → 06:28, 06:28 → 06:31), rendu. D-1104-12 → 22 dans la fiche. **B et D prévenus.** Suivante :
+   **STORY-1105** (de 1 à 3 banques par demande, bilan).
 
 ### Lots 6 et 7
 
@@ -200,7 +214,9 @@ seulement.
 ## Demandes aux autres groupes
 
 - **→ D (2026-12-01, STORY-1104, D-1104-14 et 15) : `document-service` — ranger les documents du dossier de financement**
-  — **ouverte**, non bloquante (1104 range provisoirement dans bilan). Reprend la « → C (21/11) » de A, adressée à D qui
+  — **ouverte, en attente côté D** (01/12 : D la classe non bloquante et propose d'en faire sa **STORY-1213** — id
+  provisoire —, juste après 1176, environ 8 points ; **hors plan : à trancher par l'utilisateur**), non bloquante (1104
+  range provisoirement dans bilan ; contrat publié, bilan #198, `7835d04` ; contrat et port `EntrepotDeFichiers` gardés tels quels). Reprend la « → C (21/11) » de A, adressée à D qui
   tient le dépôt au lot 8. (1) Un **rangement interne** (service à service) rattaché au dossier client, **hors du module
   `ged`** : PDF, JPEG, PNG, DOCX, XLSX, 20 Mio, reçu en flux, rien à moitié rangé si l'envoi est coupé ; rend une référence
   stable, les octets à l'identique et l'empreinte. (2) Un **aperçu** : DOCX et XLSX convertis en PDF (le fichier d'origine
@@ -465,7 +481,12 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
-- **ANNONCÉ (2026-12-01, STORY-1104), avant le code** — branche `MNV-1104` de `prospera-bilan-service` (départ
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#198, `dev` `7835d04`, sur `origin/dev` `a64223b`, qui n'a pas bougé
+  pendant les preuves)**, conforme à l'annonce, **plus deux gardes de compte** (un contrôleur niché de plus,
+  `FinancementProjetController`) : `read-models/guards/dossier-scope.invariant.spec.ts` (32, nichés 27) et
+  `test/bilan-dossier-portee-collaborateur.e2e-spec.ts` (27, hors consolidation 15), rouges à la première passe Node 24,
+  corrigées avant la fusion. B prévenu avec le SHA ;
+  **ANNONCÉ (2026-12-01, STORY-1104), avant le code** — branche `MNV-1104` de `prospera-bilan-service` (départ
   `origin/dev` `a64223b`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration**, aucune dépendance, aucun
   module Nest neuf (le module `financement` déclare ses deux collections). Communs touchés :
   **`src/modules/instance-c13/plan-d-effacement.ts`** (deux étapes `tenantId` : `documents_financement`,
@@ -492,6 +513,10 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1104), PUBLIÉ** (bilan #198, `dev` `7835d04`) — conforme à l'annonce, plus deux refus de la même
+  famille : `PROFORMA_DATES_INCOHERENTES` (422, validité avant l'émission) et `FRAIS_ANNEXES_TROP_NOMBREUX` (422, 20 au
+  plus). `GET /projet` publie aussi `manques`, `proformasExpires`, `proformasSansPiece`, `avertissements` ; le fichier
+  est servi `inline` avec `X-Content-Type-Options: nosniff`. **B** et **D** prévenus avec le SHA. Annonce :
 - **2026-12-01 (STORY-1104), ANNONCÉ avant le code** — **le projet financé et le contrat des documents du dossier**
   (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1104.md` (D-1104-1 → 11 de A,
   D-1104-12 → 22 du 01/12). Manifeste M49 **0.3.0** (`manifestes/financement.manifest.ts`, sha256 LF `b8246f2f…`) :

@@ -1,6 +1,6 @@
 # STORY-1104 : Le projet financé — pro forma, frais annexes, apport, montant demandé calculé, et le contrat des documents du dossier
 
-Status: in-progress — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
+Status: done — **livrée le 2026-12-01** (bilan #198, `dev` `7835d04`). Créée le 2026-11-21 à la demande de l'utilisateur, après validation de la maquette de FE-140
 (PR #741). **Placée au lot 8, groupe C, n° 5** (`PLAN-LOT-8-2026-11-27.md` §3.1) ; mise à jour le 2026-12-01 avant le code
 (D-1104-12 → 22, plus bas).
 
@@ -239,6 +239,38 @@ Fichiers communs (D-L8-1) touchés : `src/modules/instance-c13/plan-d-effacement
 collections neuves : effacées par l'organisation, exportées par la route du module), `src/vendor/manifestes/
 financement.manifest.ts` et `ORIGINE.json`. Aucune migration (champs ajoutés, lus avec leur défaut), aucune dépendance (le
 `multer` d'Express est déjà là), aucun module Nest neuf.
+
+## Livraison (2026-12-01) — groupe C, lot 8, n° 5
+
+- **Code** : `prospera-bilan-service` **#198** (`dev` **7835d04**, départ `a64223b`), dossier de C `src/modules/financement`
+  plus les communs annoncés (« ⚠ Communs ») : `instance-c13/plan-d-effacement.ts`, `plan-d-export.ts`, la copie à l'octet
+  du manifeste 0.3.0 (`b8246f2f…`) et son `ORIGINE.json` ; **plus deux gardes de compte** (un contrôleur niché de
+  plus, `FinancementProjetController`) : `read-models/guards/dossier-scope.invariant.spec.ts` (32, nichés 27) et
+  `test/bilan-dossier-portee-collaborateur.e2e-spec.ts` (27, hors consolidation 15), vues rouges par la première passe
+  Node 24, corrigées avant la fusion (B prévenu). Annonce avant le code : `prospera-stories` #1131 (`main` `6a24415`).
+- **Ce qui est livré** : le projet (`GET`/`PUT …/projet`, pro forma et frais annexes, `POST …/emprunts/depuis-projet`), le
+  passage `PRET` gardé (`409 PROJET_INCOMPLET`), le montant demandé calculé ou saisi, le prêt lié, le contrat des documents
+  (`POST`/`GET …/documents`, `…/apercu`, `…/fichier`) avec un rangement provisoire des octets dans bilan (D-1104-14).
+  Champs ajoutés seulement ; aucune migration, aucun droit, aucun fait.
+- **Refus ajoutés après l'annonce** (même famille, annoncés à la publication) : `PROFORMA_DATES_INCOHERENTES` (validité avant
+  l'émission) et `FRAIS_ANNEXES_TROP_NOMBREUX` (20 au plus).
+- **Preuves** :
+  - unitaires (Node 25, par chemin) : `projet.spec.ts` (AC-1 au franc, AC-2, AC-3, AC-6), `controle-fichier.spec.ts` (cinq
+    formats sur leurs octets, 413/415/422), `documents-financement.service.spec.ts` (rien à moitié rangé : retrait des octets,
+    rétablissement de l'ancien courant), `financement.repositories.spec.ts` (révision du projet, `arrayFilters`, pièce d'un pro
+    forma), `financement.service.spec.ts` (fixture au projet complet) ;
+  - e2e `test/financement-projet.e2e-spec.ts` **45/45** (vraies gardes, vrais services, vrais fichiers en multipart : 413 à
+    20 Mio + 1, envoi coupé par une vraie socket, historique, aperçus, octets identiques, 404 hors dossier, prêt de référence
+    658 346 / 658 339 / 6 600 601, conflit de révision) ; `financement.e2e-spec.ts` mis à jour (un dossier semé porte un
+    projet complet) ;
+  - Node 24 (image `verification` depuis l'archive LF de HEAD) : unitaires 379 suites (13 027 réussis, 9 sautés ; première passe : les deux gardes de compte rouges, corrigées, rejouées vertes), e2e 46 suites (3 683 ; seconde passe des gardes : 726/726) ;
+  - mutations : 27/27 tuées ;
+  - `docker compose -p grp-c up` de bilan depuis l'image de HEAD (§1.5, le module Nest change) : sain (healthy, /health mongodb et kafka up, routes neuves 401 sans jeton, publiées dans l'OpenAPI) ;
+  - lint des fichiers touchés, `tsc` vert.
+- **Ouvert** : AC-4 « rangé par `document-service` » et AC-5 « DOCX et XLSX par conversion » → **D** (« Demandes aux autres
+  groupes » du journal de C, D-1104-14, D-1104-15) — **en attente côté D** : D la classe non bloquante et propose d'en faire
+  sa **STORY-1213** (id provisoire, juste après 1176, environ 8 points), **hors plan, à trancher par l'utilisateur** ; le
+  contrat de bilan et le port `EntrepotDeFichiers` restent tels quels jusque-là ; recopie du manifeste 0.3.0 au catalogue → **B**.
 
 ## Hors périmètre
 
