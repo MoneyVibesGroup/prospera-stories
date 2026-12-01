@@ -125,6 +125,15 @@
 //   (dotations à la clôture, pour le seul écart avec celles déjà en place ; dotation complémentaire, sortie et prix de
 //   chaque cession, 81x et 82x par la table) ; le contrôle de clôture compare le registre au grand livre au mois de
 //   clôture de l'exercice.
+// - L'arrêté de caisse (STORY-1154, EPIC-273) : un compte de caisse (57) à une date, solde théorique du grand livre
+//   (fin de journée, écritures validées), comptage par un total ou un billetage (table des coupures versionnée,
+//   `arretes-de-caisse@1`), écart dit en une phrase ; signé par le caissier puis par un contrôleur distinct
+//   (`PV_MEME_SIGNATAIRE`) ; à la seconde signature le procès-verbal est figé (PDF, SHA-256), un écart propose son
+//   écriture au compte d'attente (471) au brouillard, et le PDF est rangé à la GED du dossier par la route de service
+//   de `document-service` (sinon `A_RANGER`). Une décision motivée propose l'apurement. Plafonds de caisse du dossier
+//   (facultatifs), contrôlés à la clôture du mois. Le solde d'un compte de trésorerie à une date. Saisir, signer,
+//   ranger : `comptabilite:ecriture:saisir` ; décider : `comptabilite:ecriture:valider` ; plafonds :
+//   `comptabilite:periode:cloturer`. Collections `arretes_de_caisse`, `parametres_de_caisse` (ajout seul).
 
 export const MANIFESTE_COMPTABILITE = {
   code: 'comptabilite',
@@ -150,7 +159,10 @@ export const MANIFESTE_COMPTABILITE = {
   // sa contre-passation) et la route de lecture des mois mouvementés des comptes 52 d'un dossier (demande de C,
   // D-1105-11). Aucun droit neuf, aucun fait publié neuf.
   // 0.11.0 (2026-12-01, STORY-1146) : consomme immobilisations.inventaire.publie@1 (écritures d'inventaire proposées). Aucun droit neuf, aucun fait publié neuf.
-  version: '0.11.0',
+  // 0.12.0 (2026-12-01, STORY-1154) : l'arrêté de caisse (comptage, billetage, deux signatures, procès-verbal figé et
+  // rangé à la GED, écriture d'écart et décision), le solde d'un compte de trésorerie à une date, les plafonds de caisse
+  // du dossier ; trois contrôles de clôture neufs (controles-de-cloture 1.1.0). Aucun droit neuf, aucun fait.
+  version: '0.12.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -273,6 +285,12 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/periodes/{periode}/controles', // STORY-1148 : les contrôles d'un mois
     'GET /api/v1/dossiers/{dossierId}/flux', // STORY-1143 : les faits de vente reçus pour le dossier, et leur issue
     'GET /api/v1/dossiers/{dossierId}/comptes-de-banque/mois-mouvementes', // STORY-1144 (C, D-1105-11) : comptes 52 et leurs mois mouvementés
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/tresorerie/comptes/{compte}/solde', // STORY-1154 : solde de fin de journée
+    'GET /api/v1/dossiers/{dossierId}/caisse/coupures', // STORY-1154 : la table des coupures (arretes-de-caisse@1)
+    'GET /api/v1/dossiers/{dossierId}/parametres/caisse', // STORY-1154 : les plafonds de caisse du dossier
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/arretes', // STORY-1154 : les arrêtés de caisse
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/arretes/{arreteId}', // STORY-1154 : un arrêté
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/arretes/{arreteId}/proces-verbal', // STORY-1154 : le PDF figé
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
