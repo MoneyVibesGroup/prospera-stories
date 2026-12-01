@@ -205,6 +205,21 @@ de `document-service` (aucune route neuve, aucun refus neuf, permissions inchang
 - **D-AP51-5** : un compteur calculé à la lecture, comme les autres (D-1125-1) : une agrégation de plus sur
   `ged_fonds_cabinet` pour les mois, le total dans l'agrégation existante.
 
+**Livré le 2026-12-01** : prospera-ocr-service **#45**, commit `MNV-AP51(ged)` **`14b2e19`** (`dev` **`cc5ad5a`**),
+conforme à l'annonce, sans écart. Fichiers : `archivage/archivage.ts` (`bordereauxScelles`), `archivage/depot-archivage.ts`
+(mémoire ; Mongo : `$filter` des scellés au total, agrégation mensuelle par `bordereaux.scelle.le`),
+`archivage/annuaire-des-cabinets.ts` (neuf : le port, Mongo et sa doublure), `archivage/archivage.service.ts`,
+`archivage/archivage.controller.ts` (DTO, `posePar` documenté), `ged.module.ts` (schéma `OrgIdentity` en lecture, le
+fournisseur), `ged.invariant.spec.ts` (l'ouverture nommée).
+- **Preuves** (communes aux trois points, une PR) : Node 25 — unitaires 118/121 suites (1 471 passés ; les 3 rouges
+  connues du poste), e2e **17/17 suites, 228 tests** (+3 par HTTP) ; Node 24 (étage `verification`, archive de
+  `93411b9`) — unitaires **121/121 suites, 1 475 passés**, e2e **17/17, 228/228**, `tsc` du build ; **mutations 32/32**
+  rouges sur leur assertion ; pile `grp-d` (§1.5 : `ged.module` change) — `document-service` **healthy**, la route des
+  lots mappée, MongoDB réel (index `lots_du_fonds` créé ; bordereaux scellés : total 2, mois 2026-11 = 1, 2026-12 = 1). Pour ce point : `archivage.service.spec` +4 (scellés au total et au mois, borne de mois, autre
+  cabinet ; nom et pays, absents sinon, jamais le client ; annuaire Mongo ; pipelines Mongo) ; e2e par HTTP (liste,
+  fiche, cabinet inconnu de l'annuaire, OpenAPI) ; 10 mutations tuées. **Le BFF ne relaie pas encore** : demande → B
+  ouverte (journal de D).
+
 ## Critères d'acceptation
 
 - **AC-1** : par cabinet, fonds (ouverts, fermés), pièces et pages versées, volume stocké, boîtes cotées, au total et pour

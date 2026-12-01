@@ -218,6 +218,19 @@ D-FE151-6 → 10. Les décisions D-FE151-1 → 5 du correctif ci-dessus restent 
   pas (son `origine` dit déjà d'où elle vient). La destruction visée garde `source` et `memoireId` (aucune donnée
   personnelle).
 
+**Livré le 2026-12-01** : prospera-ocr-service **#45**, commit `MNV-FE151(ged)` **`23e381f`** (`dev` **`cc5ad5a`** avec
+les deux autres points de la demande), conforme à l'annonce, sans écart. Fichiers : `pieces/piece.ts` (`source`,
+`memoireId`, `SOURCES_D_INDEXATION`), `pieces/depot-ged.ts` (schéma Mongo), `cabinet/cabinet.service.ts`
+(`sourceValide`, indexation, contrôle, vue), `cabinet/cabinet.controller.ts` (DTO, OpenAPI), `cabinet/memoire.ts`
+(`parId`), `ged.refus.ts` (`SOURCE_D_INDEXATION_INVALIDE`).
+- **Preuves** (communes aux trois points, une PR) : Node 25 — unitaires 118/121 suites (1 471 passés ; les 3 rouges
+  connues du poste), e2e **17/17 suites, 228 tests** (+3 par HTTP) ; Node 24 (étage `verification`, archive de
+  `93411b9`) — unitaires **121/121 suites, 1 475 passés**, e2e **17/17, 228/228**, `tsc` du build ; **mutations 32/32**
+  rouges sur leur assertion ; pile `grp-d` (§1.5 : `ged.module` change) — `document-service` **healthy**, la route des
+  lots mappée, MongoDB réel (index `lots_du_fonds` créé ; bordereaux scellés : total 2, mois 2026-11 = 1, 2026-12 = 1). Pour ce point : `memoire.service.spec` +8 (forme, quatre refus 422 dont l'autre cabinet,
+  l'autre fonds et le mauvais étage, la mémoire sensible, la mémoire oubliée, la nature corrigée, le schéma Mongo) ;
+  e2e par HTTP (400 au bord et au service, 422, la marque relue au rechargement puis effacée) ; 9 mutations tuées.
+
 ## Pourquoi
 
 L'archiviste d'un cabinet indexe chaque pièce versée au fonds d'un client : nature, exercice, tiers, date, montant,

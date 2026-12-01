@@ -241,6 +241,22 @@ question 5 ; transmise à D par B le 01/12 (journal de B, « → D (01/12, ouver
   (`organisationId`, `fondsNumero`) sur `ged_lots`, créé par Mongoose comme les autres (aucune migration de données :
   les lots d'avant n'ont pas de `fondsNumero`).
 
+**Livré le 2026-12-01** : prospera-ocr-service **#45**, commits `MNV-FE143(ged)` **`0dcb053`** et **`cc5ad5a`**
+(l'empreinte notée du manifeste recopié, `src/socle/manifestes/sources-des-manifestes.ts` : `prospera-stories@dc85eb1`,
+sha256 `60833cfa…`), `dev` **`cc5ad5a`**, conforme à l'annonce, sans écart. Fichiers : `lots/lot.ts`,
+`lots/depot-lots.ts` (`lotsDuFonds` en mémoire et sur Mongo, schéma, index), `lots/lots.service.ts` (rattachement,
+`lotDe`), `cabinet/cabinet.service.ts` (`creerLot`, `lotsDuFonds`, `lotDansLaPortee`, refus au dépôt),
+`cabinet/cabinet.controller.ts` (DTO, route, OpenAPI), `ged.refus.ts` (`LOT_D_UN_AUTRE_FONDS`), `module.manifest.ts`
+(1.12.0, copie à l'octet), `test/dossier-portee-collaborateur.e2e-spec.ts` (la route inscrite à la liste fermée).
+- **Preuves** (communes aux trois points, une PR) : Node 25 — unitaires 118/121 suites (1 471 passés ; les 3 rouges
+  connues du poste), e2e **17/17 suites, 228 tests** (+3 par HTTP) ; Node 24 (étage `verification`, archive de
+  `93411b9`) — unitaires **121/121 suites, 1 475 passés**, e2e **17/17, 228/228**, `tsc` du build ; **mutations 32/32**
+  rouges sur leur assertion ; pile `grp-d` (§1.5 : `ged.module` change) — `document-service` **healthy**, la route des
+  lots mappée, MongoDB réel (index `lots_du_fonds` créé ; bordereaux scellés : total 2, mois 2026-11 = 1, 2026-12 = 1). Pour ce point : `cabinet.service.spec` +7 (rattachement, refus 404 et 409, liste avec lots
+  non rattachés et pièce sensible non comptée, lot d'un autre fonds, portée du lot, 500 et `tronque`, schéma et requête
+  Mongo) ; e2e par HTTP (création, `dossierId` refusé, hors portée, liste, `fonds` absent, 409, OpenAPI) ; 13 mutations
+  tuées. **→ B** : copie du catalogue (manifeste 1.12.0), demandée au journal de D.
+
 ## Critères d'acceptation
 
 - **AC-1** : le chemin de l'assurance ne change pas : ses tests passent tels quels ; une pièce sans `domaine` est une

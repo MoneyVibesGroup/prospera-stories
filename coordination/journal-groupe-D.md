@@ -58,6 +58,36 @@
   - **Suivante : STORY-1171** (la double authentification ; `auth-service` prêté par B, worktree `_wt-d-auth` ; fiche à
     écrire juste avant de coder). Restent ouverts chez D de la même demande : (2) → (5) (« Réponses »).
 
+- **Demande A GED (2, 3, 5)** ✅ 🔒 — l'origine du classement gardée sur la pièce, les lots d'un fonds, les bordereaux
+  scellés et le nom du cabinet (`document-service`, module `ged`) : prospera-ocr-service **#45**, `dev` **`cc5ad5a`**
+  (commits `MNV-FE151(ged)` `23e381f`, `MNV-FE143(ged)` `0dcb053` et `cc5ad5a`, `MNV-AP51(ged)` `14b2e19`) ; annonce
+  avant le code **#1098** (`main` `dc85eb1` : fiches `STORY-1100.md`, `STORY-1087.md`, `STORY-1125.md`, « Suite D
+  (01/12) », D-FE151-6 → 10, D-FE143-1 → 6, D-AP51-1 → 5 ; « ⚠ Contrats », « ⚠ Communs »). Demande de A (journal de A,
+  « → B (29/11, FE-151 …) » point 1, « → B (29/11, FE-143 …) », « → B (30/11, bloc console AP-50 → AP-53) » point (3)),
+  transmise à D par B le 01/12 (journal de B, « → D (01/12, …) », points (2), (3), (5)). Aucun identifiant neuf.
+  - **Rituel** : `origin/dev` = `e6ce40a` (la demande (1)), aucune PR ouverte, checkout propre ; aucune demande neuve à
+    D chez A, B, C depuis l'entrée précédente.
+  - **Livré** : (2) `source` (`MEMOIRE_FONDS` | `MEMOIRE_CABINET` | `LECTURE` | `SAISIE`) et `memoireId` à
+    l'indexation, rendus dans `indexation` ; `400 SOURCE_D_INDEXATION_INVALIDE`, `422 MEMOIRE_INTROUVABLE` ; sans source,
+    la précédente s'efface ; nature corrigée au contrôle ⇒ `SAISIE`. (3) `fondsNumero` à `POST …/lots`, `fondsNumero` et
+    `dossierId` au suivi, route `GET …/ged/cabinet/lots?fonds=` (rattachés + non rattachés dont une pièce est au fonds,
+    `rattache`, `piecesAuFonds`, 500 au plus) ; `409 LOT_D_UN_AUTRE_FONDS` ; lot rattaché hors portée ⇒ `404
+    LOT_INCONNU`. (5) `bordereauxScelles` (total, mois), `nom` et `pays` du cabinet depuis le read-model d'identité ;
+    `posePar` confirmé (identifiant d'utilisateur).
+  - **Communs** : manifeste `ged` **1.12.0** (stories `dc85eb1`, copie à l'octet, empreinte notée) ; `ged.module.ts` ;
+    schémas Mongo `ged_lots` et pièces (aucune migration) ; ouverture AD-3 nommée `org-identity.schema` ; liste fermée de
+    la portée du cabinet. `document-service` est à D seul : aucun co-titulaire.
+  - **Preuves** : Node 25 — unitaires 118/121 (les 3 rouges connues), e2e **17/17, 228** ; Node 24 (étage
+    `verification`) — **121/121, 1 475** ; e2e **228/228** ; `tsc` ; **mutations 32/32** ; pile `grp-d` : `document-service`
+    **healthy**, MongoDB réel (index et agrégations). Arbre fusionné = arbre éprouvé (`dev` n'avait pas bougé).
+    **Verrou Docker** : 01:28 → 01:38 (vérification Node 24, première pile), 01:57 → 01:58 (pile saine) ; B et C prévenus ;
+    aucun conteneur `grp-d`.
+  - **→ A** : prévenu ici seulement (pas de session sur ce poste) : FE-143, FE-151, AP-51 peuvent générer leurs types
+    depuis l'OpenAPI vivant (`LotsDuFondsDto`, `LotDuFondsDto`, `CreationLotCabinetDto.fondsNumero`,
+    `IndexationDto.source` / `memoireId`, `bordereauxScelles`, `nom`, `pays`). AP-51 n'aura les ajouts qu'après la
+    recopie du BFF par B. **→ B** : prévenu par message à la fusion ; deux demandes ouvertes (BFF, catalogue).
+  - **Suivante** : STORY-1171, comme nommé ci-dessus. Reste de la même demande : (4) (FE-166 → 172), avec 1175 et 1176.
+
 ### Lot 7 (ouvert le 2026-11-25) — `PLAN-LOT-7-2026-11-24.md` §4
 
 - **Plan** : le dépôt, le social et le premier dépôt réel, **18 stories, 95 points**, dans l'ordre du tableau §4 :
@@ -2814,14 +2844,16 @@
     l'a été avant n'est rendu qu'avec `ged:sensible:consulter`. **← A** (texte d'origine : « → B (29/11, FE-151, …
     STORY-1100) », points 2 et 3) : servie ; A n'a pas de session sur ce poste, prévenu par ce journal seulement.
     B prévenu par message.
-  - **(2) `indexation.source` facultatif et `memoireId` (FE-151, écart 1) — annoncée le 01/12 avant le code
-    (« ⚠ Contrats » ; `stories/STORY-1100.md`, « Suite D (01/12) »).**
+  - **(2) `indexation.source` facultatif et `memoireId` (FE-151, écart 1) — servie** (2026-12-01 ; prospera-ocr-service
+    **#45**, `23e381f`, `dev` `cc5ad5a` ; annonce #1098 ; `stories/STORY-1100.md`, « Suite D (01/12) »).
   - **(3) `dossierId` ou `fondsNumero` facultatif à `POST /lots` et `GET …/lots?fonds=` (FE-143, avant son code) —
-    annoncée le 01/12 avant le code (« ⚠ Contrats » ; `stories/STORY-1087.md`, « Suite D (01/12) »).**
+    servie** (2026-12-01 ; #45, `0dcb053`, `cc5ad5a` ; `stories/STORY-1087.md`, « Suite D (01/12) ») : `fondsNumero`
+    seul (D-FE143-1). A peut coder FE-143.
   - **(4) empreinte SHA-256 du contenu, HEIC des iPhone, lien pièce ↔ ligne de demande (FE-166 → 172) — reçu, à
     suivre.**
-  - **(5) compteur « archives scellées » et nom du cabinet (AP-51) — annoncée le 01/12 avant le code (« ⚠ Contrats » ;
-    `stories/STORY-1125.md`, « Suite D (01/12) »).**
+  - **(5) compteur « archives scellées » et nom du cabinet (AP-51) — servie côté `document-service`** (2026-12-01 ;
+    #45, `14b2e19` ; `stories/STORY-1125.md`, « Suite D (01/12) ») ; la console ne les verra qu'après la recopie du BFF
+    (→ B, ouverte).
   (2) → (5) se placent par la session de groupe de D dans son ordre du lot 8 (1175, 1176, 1178 et 1207 sont dans
   `document-service`) ; aucune n'est un chantier commencé.
 
@@ -2956,7 +2988,9 @@
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-01, demande A GED (2, 3, 5), avant le code)** — le **manifeste `ged` 1.12.0** : la route
+- **FUSIONNÉ (2026-12-01, prospera-ocr-service#45, `dev` `cc5ad5a`), conforme à l'annonce ; base à jour (`e6ce40a`),
+  arbre de `dev` identique à l'arbre éprouvé ; empreinte notée mise à jour (`sources-des-manifestes.ts`) ;
+  ANNONCÉ (2026-12-01, demande A GED (2, 3, 5), avant le code)** — le **manifeste `ged` 1.12.0** : la route
   `GET /api/v1/ged/cabinet/lots` (les lots d'un fonds, `?fonds=`) entre dans `routesLectureSeule` ; rien d'autre ne
   change dans le manifeste (ni fait, ni droit, ni dépendance). Copie de `prospera-stories` (`manifestes/ged.manifest.ts`,
   dans la PR d'annonce) puis de `document-service` (`src/modules/ged/module.manifest.ts`, à l'octet, PR de code).
@@ -3162,7 +3196,8 @@
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-01, demande A GED (2, 3, 5), avant le code) — l'origine du classement gardée sur la pièce, les lots
+- **PUBLIÉ (2026-12-01, prospera-ocr-service#45, `dev` `cc5ad5a`) conforme à l'annonce, sans écart ; ANNONCÉ
+  (2026-12-01, demande A GED (2, 3, 5), avant le code) — l'origine du classement gardée sur la pièce, les lots
   rattachés au fonds d'un client et leur liste, les bordereaux scellés et le nom du cabinet à la console**
   (`document-service`, module `ged` ; partie d'`origin/dev` `e6ce40a`). **Ajouts, rétrocompatibles** (tout champ neuf
   est facultatif en entrée ; un client d'aujourd'hui ne voit rien changer). Fiches : `stories/STORY-1100.md`, `STORY-1087.md`,
@@ -4924,6 +4959,19 @@
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **Demande A GED (2, 3, 5)** (`document-service`) :
+  - (1) **Changer le manifeste `ged` exige de changer son empreinte notée** (`src/socle/manifestes/sources-des-manifestes.ts` :
+    commit de stories et sha256 des octets LF) : la garde rougit toujours sous Node 25 (CRLF), on ne la voit qu'à l'étage
+    `verification`. Calculer `git show origin/main:manifestes/ged.manifest.ts | sha256sum`.
+  - (2) **Un `MinIO` neuf n'a pas `kyc-documents` : `document-service` reste `unhealthy`** (D-1087-14, piège de C) :
+    `docker run --rm --network grp-d_default --entrypoint sh cgr.dev/chainguard/minio-client:latest-dev -c 'mc alias set
+    m http://minio:9000 minioadmin minioadmin && mc mb -p m/kyc-documents'` avant de lever le service.
+  - (3) **`docker cp … conteneur:/tmp/x` depuis Git Bash** : le chemin est réécrit en chemin Windows (`ENOENT`) ;
+    `export MSYS_NO_PATHCONV=1` dans le script.
+  - (4) **Mutations qui rougissent au compilateur** (11 sur 32) : en plus de `noUnusedLocals` (piège FE-151 (1)), un
+    `if (false)` ou `false && x` rétrécit le type à `never` dans la branche (`lot.lotId` n'existe plus) ; muter par une
+    comparaison impossible mais typée (`f.numero === 'JAMAIS'`, `(domaine as string) === 'JAMAIS'`).
 
 - **Demande A FE-151 (1)** (`document-service`) :
   - (1) **Toute la suite e2e de `document-service` passe sous Node 25 sur ce poste** (17/17 suites, 225 tests : aucune
