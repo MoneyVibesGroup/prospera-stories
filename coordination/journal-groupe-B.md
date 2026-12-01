@@ -205,6 +205,27 @@
     - **Verrou Docker** 05:09 → 05:15, puis 05:16 → 05:17 (repasse de `factures` + `controles` : exit 0, voir
       « Pièges ») ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1148-1 → 14. FE-160 : écarts 1, 3, 4, 5,
       6 répondus (fiche). Demande « → D (01/12, STORY-1142) » marquée servie. Rituel : aucune demande neuve à B.
+  - **4 — STORY-1143 (01/12) — faite** : la facture émise et l'avoir proposent leur écriture de vente.
+    - **comptabilité #26** (`dev` **`7278bd2`**, avec `40e626a`, `ef4915e`, `4d0ba17` ; `headRefOid` `dc268de`, arbres
+      identiques) ; **catalogue #101** (`dev` **`f9de883`**, `headRefOid` `629ea0e`) : `comptabilite` 0.9.0 seul (#100
+      fermée, `financement` 0.3.0 déjà recopié par l'ordre « f »). Annonce et fiche avant le code : stories **#1137**
+      (`main` `b533aa2`), source du manifeste **#1140** (`main` `9fdd126`).
+    - `facturation.facture.emise@1` et `facturation.avoir.emis@1` consommés (copies à l'octet, `contrat/consommes/`) ;
+      chaque fait gardé une fois (`faits_de_flux` : `PROPOSE`, `EN_ATTENTE`, `IGNORE`, motif) ; **le dossier vient du
+      fait** (`dossierId`, que D pose dans 1189 ; sans lui : `EN_ATTENTE` `DOSSIER_NON_RATTACHE`) ; exercice de la tenue
+      locale (`finExercice` gardé à l'ouverture) ; table `imputation-des-flux@1` (SN, `a-valider-par-expert`) ; client
+      par référence de vente, puis NIF, sinon créé ; TVA par taux (prorata à l'unité) ; écriture `FLUX` au brouillard du
+      journal des ventes, piste `ECRITURE_PROPOSEE` ; ligne `IMPUTATION_A_CHOISIR` sans compte, refusée à la validation ;
+      `POST …/ecritures/{id}/imputation`, `GET /dossiers/{d}/flux`, `POST …/flux/reprise { reporter }` ; mois clos ⇒
+      en attente, report d'un geste (1147) ; brouillard bloquant (1148). `GET …/ecritures` : `origine`, `fait`,
+      `complete`, filtres `origine` (six valeurs, dont celles de D), `fait`, `statut` (D-L8B-3, point 3).
+    - **Preuves** : Node 25 (doublure Kafka) 84 suites, 82 vertes, 1 270 tests (2 rouges du poste) ; Node 24 (image)
+      84/84, 1 272 ; `compose up` sain ; socle `grp-b` neuve : 7 suites existantes 128 tests, `flux` (neuve) 13/13 en
+      repasse ; mutation 27/27 ; lint 0, `tsc` 0 ; catalogue : garde verte (48), `manifeste` 81/81.
+    - **Verrou Docker** 06:43 → 06:51, 06:52 → 06:54, 06:54 → 06:56 (deux repasses de `flux`, voir « Pièges ») ; rendu,
+      aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1143-1 → 15. FE-159 : écarts 1, 2, 4 → 7 répondus, écart 3
+      (validation en lot) nommé (fiche). Demande « → D (01/12, STORY-1143) » (1189) ; « → A » ci-dessous. Rituel : la
+      demande de C (01/12, STORY-1104) était neuve ; servie par l'ordre « f ».
 
 ### Lots 1 à 7
 
@@ -425,6 +446,16 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   membre qui reçoit le rôle par défaut (l'API d'administration rend le `tenantRole` stocké, pas le rôle effectif).
 
 ## Demandes aux autres groupes
+
+- **→ A (01/12, STORY-1143) : FE-159 et FE-166 → 172 — l'origine et le fait source des écritures sont servis**
+  (comptabilité #26, `dev` `7278bd2` ; fiche STORY-1143). `GET …/ecritures` porte `origine` (`SAISIE`, `FLUX`, et
+  `IMPORT`, `REGLE`, `RECURRENTE`, `MODELE` pour D), `fait` (`FACTURE_EMISE` / `AVOIR_EMIS`, id, référence, et pour un
+  avoir la facture et son écriture), `complete` ; une ligne à compléter a `aChoisir` et **pas de `compte`** ; filtres
+  `?origine=` (liste), `?fait=`, `?statut=`. « Il manque un compte » : `POST …/ecritures/{id}/imputation { ligne,
+  compte }` ; « Passer » refuse `IMPUTATION_A_CHOISIR` (422). Les faits reçus et leur issue : `GET /dossiers/{d}/flux` ;
+  « Reporter » un mois clos : `POST …/flux/reprise { reporter: true }`. Types à régénérer. Pas de route de lot (écart 3,
+  nommé). Le BFF de B ne relaie pas la comptabilité : rien à relayer. Les écritures n'arrivent qu'avec le `dossierId`
+  de 1189 (D).
 
 - **→ D (01/12, STORY-1143) : `prospera-ventes-service` — ce que vos faits de vente doivent porter pour devenir des
   écritures (votre STORY-1189)** — **ouverte, non bloquante** (1143 est livrée sans ; fiche STORY-1143, « Comment une
@@ -1140,6 +1171,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, STORY-1143 (lot 8, n° 4) — LIVRÉ** (comptabilité #26, `dev` `7278bd2` ; catalogue #101, `dev` `f9de883`) :
+  conforme à l'annonce ci-dessous ; seul écart : `details` de `IMPUTATION_A_CHOISIR` à plat (`nombre`, `lignes`,
+  `motifs`). `copies.json` du catalogue : seul `comptabilite` 0.9.0 change (D-L8-1).
+
 - **2026-12-01, STORY-1143 (lot 8, n° 4) — la facture émise et l'avoir proposent leur écriture de vente, annoncé AVANT
   la fusion du code** (fiche `stories/STORY-1143.md`, D-1143-1 → 15). **Fichiers communs de la comptabilité (D-L8-1,
   « ⚠ Communs »)** : `app.module.ts` (module `flux` neuf), le manifeste (0.9.0, source ici), le plan d'effacement C13
@@ -1381,6 +1416,19 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **Attendre « EN_ATTENTE » attrape un fait tout juste reçu** (STORY-1143, socle `flux`) : un fait est gardé
+  `EN_ATTENTE` motif `RECU` avant d'être traité ; une attente sur le statut seul a vu `RECU` au lieu de `PERIODE_CLOSE`.
+  Attendre un fait TRAITÉ (`motif !== 'RECU'`).
+- **Jest résout `x.json` avant `x.ts`** (`moduleFileExtensions` `js, json, ts`) : `imputation-des-flux.json` à côté de
+  `imputation-des-flux.ts` rendait le JSON à `import … from './imputation-des-flux'` (« is not a function »), alors que
+  `tsc` compilait. Une donnée a un nom distinct (`…-declaree.json`).
+- **Le socle à huit suites (`tiers`, `validation`, `tenue` en plus) n'est pas sorti** (« Jest did not exit ») : le
+  conteneur a tenu le verrou jusqu'à `docker rm -f`. `flux` seule sort en 0. Une passe longue se surveille et le
+  conteneur se tue dès le résumé écrit (STORY-1143).
+- **Une PR du catalogue dépassée par `dev` ne se rebase pas ici** (push forcé refusé) : une branche neuve depuis
+  `origin/dev`, recopie, PR neuve, l'ancienne fermée (#100 → #101). Et ne supprimer la branche locale qu'après avoir lu
+  `mergedAt`.
 
 - **Un mutant qui fait échouer une assertion sur des `bigint` « rougit » en « Test suite failed to run »** (STORY-1148) :
   le travailleur de jest ne sait pas sérialiser un `BigInt` (`Do not know how to serialize a BigInt`) et la suite paraît

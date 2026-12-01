@@ -1,6 +1,8 @@
 # STORY-1143 : La facture émise et l'avoir proposent leur écriture de vente
 
-Status: in-progress — fiche et contrat annoncés avant la fusion du code (2026-12-01). Lot 8 de B, n° 4,
+Status: done — **livrée le 2026-12-01** : prospera-comptabilite-service **#26** (`dev` `7278bd2`), platform-catalog-service
+**#101** (`dev` `f9de883`) ; fiche et contrat annoncés avant la fusion du code (stories **#1137**, manifeste **#1140**) ;
+voir « Livraison ». Lot 8 de B, n° 4,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 4 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-271 · **Points :** 8 · **Dépôts :** `prospera-comptabilite-service` (tout sauf `import-ecritures` et
@@ -197,6 +199,36 @@ migration ; rien dans `import-ecritures` ni `automatisation`.
 
 Pour FE-166 → 172 (demande de A) : `GET …/ecritures` porte `origine` et `fait`, et filtre par `origine` (six valeurs),
 `fait` et `statut`.
+
+## Livraison (2026-12-01)
+
+- **comptabilité #26** : `dev` **`7278bd2`** (avec `40e626a`, `ef4915e`, `4d0ba17`) ; `headRefOid` `dc268de`, arbres
+  identiques ; aucune PR de D en vol dans le dépôt. Module `src/flux/` ; `contrat/consommes/` (sha256 `347768e1…` facture,
+  `fe88f304…` avoir, celle de 1136) ; la table s'appelle `imputation-des-flux-declaree.json` (jest résout un `.json` avant
+  un `.ts` de même nom).
+- **catalogue #101** : `dev` **`f9de883`** (`headRefOid` `629ea0e`) : `comptabilite` 0.9.0, seul manifeste changé (la #100
+  est fermée : `financement` 0.3.0 était déjà sur `dev` par l'ordre « f »). Source : stories **#1140** (`main` `9fdd126`).
+
+### Preuves
+
+- Node 25 (doublure du client Kafka) : 84 suites, 82 vertes, 1 270 tests (les 2 rouges du poste : copies épinglées du
+  checkout partagé) ; Node 24 (image `verification`) : **84/84 suites, 1 272 tests** ;
+- `compose up` : service sain ; socle sur pile `grp-b` neuve : 7 suites existantes, 128 tests verts (`periodes`,
+  `controles`, `ecritures`, `validation`, `tiers`, `tenue`, `factures`) ; suite neuve **`flux` 13/13** (repasse seule) :
+  facture à deux taux, client créé avec son NIF, rejeu (3 réceptions, 1 écriture), même NIF ⇒ même client, facture sans
+  lignes incomplète ⇒ 422 puis imputation puis validation `VE-000001`, avoir partiel lié, filtres, sans dossier puis
+  republié, dossier inconnu, tenu aux cahiers, février bloqué par ses brouillards (1148), puis clos : `PERIODE_CLOSE`,
+  reprise sans geste, puis `reporter` au 1er mars (1147) ;
+- mutation **27/27** sur assertion (`ecriture-de-vente`, lecteur, filtres, `exigerComplete`, vue, `imputer`, table, NIF) ;
+  deux gardes équivalentes retirées ; lint 0, `tsc` 0 ; catalogue : garde verte (48), suites `manifeste` 81/81.
+- Verrou Docker : 06:43 → 06:51, 06:52 → 06:54, 06:54 → 06:56 ; rendu, aucun conteneur `grp-b` ; C et D prévenus.
+
+### Écarts à l'annonce
+
+- Aucun sur le contrat. La validation renvoie `details { nombre, lignes, motifs }` (chaînes : les détails d'un refus sont
+  plats) au lieu d'une liste.
+- Le consommateur ne lit pas l'état publié du cabinet (un fait est proposé même si le module n'est pas `EN_SERVICE` ;
+  les routes, elles, restent gardées) : nommé.
 
 ## Hors périmètre (nommé)
 
