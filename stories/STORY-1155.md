@@ -1,6 +1,8 @@
 # STORY-1155 : Le mobile money a son journal et ses comptes, par portefeuille
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-01). Lot 8 de B, n° 9,
+Status: done — **livrée le 2026-12-01** : prospera-comptabilite-service **#34** (`dev` `bc1214b`) et **#33**
+(socle `cloture` stabilisé, `dev` `8242f19`) ; catalogue **#112** (`dev` `9d880ae`) ; source du manifeste stories
+**#1197** ; fiche et contrat annoncés avant le code (stories **#1187**). Lot 8 de B, n° 9,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 9 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-273 · **Points :** 5 · **Dépôt :** `prospera-comptabilite-service` (hors `import-ecritures` et
@@ -153,3 +155,50 @@ Aucun de ces points ne bloque 1155 : les comptes sont déclarés, les montants v
 
 - L'écran (A, FE-162) ; les relevés (1156) ; l'anomalie « paiement vers un portefeuille ouvert dans le mois » (1157).
 - Le numéro de réception sur le fait de paiement (D-1155-10, nommé).
+
+## Livraison (2026-12-01)
+
+- **prospera-comptabilite-service #34** (`dev` **`bc1214b`**, `headRefOid` `986963a`, arbres identiques) ; **#33**
+  (socle `cloture` stabilisé, commit à part, `dev` **`8242f19`**, `headRefOid` `66b2da7`) ; **platform-catalog-service
+  #112** (`dev` `9d880ae`, manifeste `comptabilite` 0.13.0 ; garde contre `main` : `comptabilite` conforme, seul
+  `financement` 0.9.0 de C, à la source, diverge et n'est pas recopié) ; source du manifeste : stories #1197 (`main`
+  `6dbbcc1`). Annonce et fiche avant le code : stories **#1187** (`main` `9da0629`). Conforme à l'annonce, aux écarts près.
+- Fichiers : `src/portefeuilles/` (règles pures, schéma, service, contrôleur, vues), `plan-de-journaux` (nature
+  facultative), `plans-de-journaux.json` (SN version 2), `imputation-des-flux` (section `monnaieElectronique`, SN
+  version 4), l'encaissement par mobile money au portefeuille, `plan-dossier.schema` (type `MONNAIE_ELECTRONIQUE`,
+  `portefeuilleId`), garde `exigerHorsPortefeuille` du plan propre, `SoldesDeTresorerie.soldesParDevise`, refus, plan
+  d'effacement C13, `app.module.ts`, manifeste 0.13.0, `.env.example` (`DOCUMENT_SERVICE_JETON_DE_SERVICE`, demande du
+  coordinateur, une ligne).
+
+### Preuves
+
+- Node 25 : suites touchées vertes (`src/portefeuilles`, `src/journaux`, `src/flux` hors Kafka natif, `src/plan-propre`,
+  manifeste, effacement), `tsc` 0, lint des fichiers touchés 0.
+- Node 24 (image `verification`, archive de la branche) : **97/97 suites, 1 499 tests (3 ignorés)**.
+- `compose up` sain (pile `grp-b` construite depuis l'archive, santé 200).
+- Socle `grp-b` : `portefeuilles` **14/14** (neuf), `journaux` **14/14** (SN version 2), `flux-paiement` **8/8**.
+  `plan-du-client` : **rouge avant 1155** (`origin/dev` `f1df6dd` aussi) : la suite de 1095 attend le plan publié
+  d'avant 1142 (`521` et `911` y sont désormais) ; voir les pièges.
+- Mutation : **30/30** mutants tués (règles 20, plan de journaux 2, table 4, encaissement 3, plan propre 1) ; un mutant
+  qui ne compilait pas (`compte-pris`) remplacé et tué ; quatre que le script disait survivants rougissent sur une
+  assertion (lus dans leur journal) ou au chargement de la déclaration livrée (`facultative`).
+- Verrou Docker : 20:02 → 20:10 et 20:14 → 20:21 (Kafka jamais sain, rien joué), 20:48 → 21:06, 21:09 → 21:35, 21:37 →
+  22:03 (arrêtée avant la troisième passe pour tenir 30 min) ; rendu, aucun conteneur `grp-b` ; C et D prévenus.
+
+### Le socle `cloture` (#33, à part)
+
+- Les bornes de dossier-service, auth-service et document-service de la suite passent de 800 ms à celle de production
+  (3 s), comme `ecritures` (#32) ; aucune preuve de borne n'est dans cette suite. Un refus de la clôture au milieu des
+  dix lettrages se dit désormais avec son corps.
+- Passes : **30/30** deux fois (21:01, 21:24) ; le 503 `DOSSIER_SERVICE_INDISPONIBLE` n'est plus revenu. Autres rouges,
+  tous sous un poste saturé (CPU à 100 %, mutation ou jest d'autres groupes) : une fois 29/30 (la clôture elle-même
+  rend 409, corps inconnu avant le diagnostic), deux fois le `beforeAll` au-delà de 180 s, deux passes tuées à 420 s.
+
+### Écarts à l'annonce
+
+- **D-1155-11** : la section `monnaieElectronique` n'existe que dans la table SN (la table n'a pas de SMT : le système
+  minimal ne reçoit pas de flux) ; un dossier SYSCOHADA la lit chez SN pour ses deux référentiels (le plan SMT porte
+  les mêmes comptes).
+- Aucune route ne « change le numéro » : AC-5 est tenue par l'absence de route et par le refus du plan propre ; le
+  numéro complet reste dans le portefeuille (le relevé de 1156 l'appariera), la piste n'en garde que les quatre derniers
+  chiffres.
