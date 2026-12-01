@@ -105,6 +105,18 @@
    (13 161 réussis, 9 sautés), e2e 48 suites (3 781) ; mutations 45/45 ; `compose up` grp-c sain, routes neuves 401 sans
    jeton et dans l'OpenAPI ; verrou 10:33 → 10:43, rendu. D-1106-10 → 24 dans la fiche. **B prévenu** (SHA et 0.5.0 pour
    la recopie), **D informé** (cible `GARANTIE`, pour sa 1213). Suivante : **STORY-1110** (bilan).
+8. ✅ **STORY-1110 DONE (01/12)** : bilan **#201** (`88bad83` sur `dev` ; départ `90491ad`), annonce #1159 avant le code.
+   La trésorerie mensuelle de la première année : douze mois depuis le mois d'acquisition sur le scénario retenu projeté
+   avec les emprunts du dossier ; activité lissée, camion et apport au mois d'acquisition (bornés par la projection),
+   prêts et échéances à leur date, arrondi sur décembre ; chaque décembre égal au franc au plan de financement annuel,
+   sinon `422 ECART_AVEC_LE_PLAN_ANNUEL` et une erreur journalisée (moteur injecté) ; export `.xlsx` en document `GENERE`
+   (`PIECE_EXIGENCE`) et aperçu **`TABLEAU`** relu des octets ; motif neuf `ACQUISITION_HORS_HORIZON` ; manifeste 0.6.0
+   (`86b6d8e8…`). La part d'exploitation du projet attend **1111** (`ventilationExploitation: EXERCICE_ENTIER`). Les cellules
+   de la maquette ne tenaient pas ses invariants : recalculées (avril 808 104, mai → nov. 149 758), invariants tenus
+   (765 910, 2 772 076, 2 006 166). e2e neufs 10/10 ; Node 24 : unitaires 389 suites (13 209 réussis, 9 sautés), e2e 49
+   suites (3 800) ; mutations 26/26 ; `compose up` grp-c sain, routes neuves 401 sans jeton et dans l'OpenAPI ; verrou
+   11:33 → 11:50, rendu. D-1110-10 → 21 dans la fiche. **B prévenu** (SHA et 0.6.0 pour la recopie), **D informé** (mode
+   `TABLEAU`, pour sa 1213). Suivante : **STORY-1111** (bilan).
 
 ### Lots 6 et 7
 
@@ -513,7 +525,10 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
-- **ANNONCÉ (2026-12-01, STORY-1110), avant le code** — branche `MNV-1110` de `prospera-bilan-service` (départ
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#201, `dev` `88bad83`, sur `origin/dev` `90491ad`, qui n'a pas bougé
+  pendant les preuves ; head `9214287`, arbre identique)**, conforme à l'annonce (communs : gardes de compte 35/30 et 30/18,
+  copie du manifeste 0.6.0 et `ORIGINE.json`). Aucune migration. B prévenu avec le SHA ;
+  **ANNONCÉ (2026-12-01, STORY-1110), avant le code** — branche `MNV-1110` de `prospera-bilan-service` (départ
   `origin/dev` `90491ad`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration**, aucune dépendance (exceljs
   est déjà au service). Communs touchés : `src/modules/financement/financement.module.ts` est à C, mais les **gardes de
   compte** des contrôleurs nichés le sont (`read-models/guards/dossier-scope.invariant.spec.ts` 35 et nichés 30 ;
@@ -582,6 +597,9 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1110), PUBLIÉ** (bilan #201, `dev` `88bad83`) — conforme à l'annonce ; manifeste 0.6.0 sha256
+  `86b6d8e8993fb21be1ebb17dd4dc405be718226bd50ec95b69c9b97b14f9faa3`. **B** prévenu avec le SHA (recopie au catalogue),
+  **D** informé (mode `TABLEAU`). Annonce :
 - **2026-12-01 (STORY-1110), ANNONCÉ avant le code** — **la trésorerie mensuelle de la première année du projet**
   (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1110.md` (D-1110-1 → 9 de A,
   D-1110-10 → 21 du 01/12). Manifeste M49 **0.6.0** : une lecture de plus dans `routesLectureSeule`, **aucun droit neuf,

@@ -1,7 +1,7 @@
 # STORY-1110 : La trésorerie mensuelle de la première année du projet
 
-Status: in-progress — **groupe C, lot 8, n° 8 (2026-12-01)** : fiche mise à jour et contrat annoncé avant le code
-(D-1110-10 → 21 ci-dessous). AVANT : ready-for-dev — **créée le 2026-11-21** à la demande de l'utilisateur, après
+Status: done — **livrée le 2026-12-01** (groupe C, lot 8, n° 8) : `prospera-bilan-service` #201 (`dev` `88bad83`) ; contrat
+annoncé avant le code (#1159), décisions D-1110-10 → 21 ci-dessous. AVANT : ready-for-dev — **créée le 2026-11-21** à la demande de l'utilisateur, après
 validation de la maquette de FE-140 (PR #741). Non slottée : à placer au prochain plan.
 
 **Service :** `prospera-bilan-service`, module `financement` et moteur du prévisionnel (`src/modules/bilan/projection/`) · **Points :** 5
@@ -155,6 +155,44 @@ emprunts du dossier (1084, `…/indicateurs`) et son plan de financement existen
   la maquette ne sont pas cohérentes avec ses invariants** (l'activité de janvier à mars y perd 28 030 par mois, celle
   d'avril 325 230) : elles sont recalculées par le moteur et la maquette se corrige (cellules publiées à la livraison).
   Le second exercice prend la trésorerie de clôture 2027 de STORY-1111 (5 049 374).
+
+## Livraison (2026-12-01) — groupe C, lot 8, n° 8
+
+- **Code** : `prospera-bilan-service` **#201** (`dev` **88bad83**, head `9214287`, départ `90491ad` inchangé jusqu'à la fusion,
+  arbre identique), dossier de C `src/modules/financement` (`tresorerie/`, `financement-tresorerie.controller.ts`,
+  `dto/tresorerie-response.dto.ts`, l'aperçu `TABLEAU` et `inscrireGenere` de `documents/`, `ApercuDocumentDto`, les codes de
+  `financement.refus.ts`) et les communs annoncés : les deux gardes de compte (35 contrôleurs, 30 nichés ; e2e de portée 30,
+  hors consolidation 18), la copie à l'octet du manifeste 0.6.0 (`86b6d8e8…`) et son `ORIGINE.json` (`2a78fdc`). Le moteur du
+  prévisionnel (`modules/bilan/projection/`) n'est que lu. Aucune migration, aucune dépendance.
+- **Ce qui est livré** : `GET …/tresorerie-mensuelle` (D-1110-15) ; `POST …/tresorerie-mensuelle/export` (document `GENERE`,
+  historique) ; l'aperçu `TABLEAU` d'un tableur généré ; `422 ECART_AVEC_LE_PLAN_ANNUEL` et l'erreur journalisée ; le motif
+  `ACQUISITION_HORS_HORIZON` ; les avertissements `INVESTISSEMENT_DU_PROJET_HORS_PROJECTION`, `APPORT_DU_PROJET_HORS_PROJECTION`.
+- **Les cellules de la référence recalculées** (D-1110-21 ; la maquette se corrige) : ouverture **765 910** au 01/04/2026 ; solde
+  du mois avril **808 104** (maquette 808 103), mai → novembre **149 758** (149 757), décembre **149 756**, janvier → mars 2027
+  **189 776** (173 115 : la maquette ne tenait pas la trésorerie 2027 de 1111) ; cumulés 1 574 014, 1 723 772, 1 873 530, …,
+  décembre **2 772 076**, puis 2 961 852, 3 151 628, 3 341 404 ; somme d'avril à décembre **2 006 166** ; décembre 2027 =
+  5 049 374. Avril, ligne à ligne : ventes 4 003 999, apport 6 250 000, prêt 25 000 000, achats −2 110 940 (maquette
+  −2 248 046), charges −622 768, impôt et BFR −297 199 (−160 094), investissements −31 375 000, échéance du prêt 0, dette
+  existante −39 988.
+- **Preuves** :
+  - unitaires (Node 25, par chemin) : `tresorerie-mensuelle.spec.ts` 22 (AC-1 en dur : 765 910, 2 772 076 = 850 000 +
+    1 922 076, 2 006 166, 5 049 374 ; AC-2 ; arrondi sur décembre, mars sans report ; janvier, décembre ; horizon ; mois sous
+    zéro), `entree-du-dossier.spec.ts` 6 (D-1110-10 → 12), `tresorerie-mensuelle.service.spec.ts` 15 sur le **vrai moteur
+    annuel** (chaque décembre égal au plan de `…/indicateurs` ; AC-3 ; AC-4 : moteur faussé d'un franc ⇒ 422 et une erreur
+    journalisée, en 2026 comme sur le seul 2027 ; export et tableau relu), `documents-financement.service.spec.ts` +5 ;
+  - e2e `test/financement-tresorerie.e2e-spec.ts` **10/10** (vraies gardes, vrais services ; le dossier construit par l'API :
+    pro forma, prêt proposé d'office, dette existante, scénario retenu ; AC-1 → AC-6, l'OpenAPI) ;
+  - Node 24 (image `verification` depuis l'archive LF de `9214287`) : unitaires **389 suites (13 209 réussis, 9 sautés)**, e2e
+    **49 suites (3 800/3 800)** ;
+  - mutations : **26/26 tuées** (moteur 12, mise en forme 8, service 3, classeur 1, documents 2), dont AC-4 (contrôle
+    toujours vrai, écart ignoré, décembre seul vérifié) ;
+  - `docker compose -p grp-c up` de bilan depuis l'image de HEAD (§1.5 : module Nest changé) : sain (healthy, /health mongodb et
+    kafka up) ; `GET …/tresorerie-mensuelle` et `POST …/export` 401 sans jeton ; les deux routes dans l'OpenAPI ; verrou pris
+    une fois (11:33 → 11:50), rendu ;
+  - lint des fichiers touchés, `tsc` vert.
+- **Ouvert** : recopie de `financement` 0.6.0 au catalogue → **B** (SHA de bilan envoyé à la fusion) ; la part d'exploitation du
+  projet (`PROJET_DES_L_ACQUISITION`) → **STORY-1111** (le jeu « Avec le camion ») ; à **A** (FE-157) : D-1110-15, l'aperçu
+  `TABLEAU` (D-1110-18), les cellules corrigées de la maquette ; à **D** (1213) : le mode `TABLEAU` (informé).
 
 ## Hors périmètre
 
