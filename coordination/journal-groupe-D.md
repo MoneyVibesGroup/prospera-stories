@@ -1587,6 +1587,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-01, STORY-1178, avant le code)** — `document-service` (titulaire D, D-L8-1) : `app.module.ts`
+  (module neuf `EchangesModule`), `contrat/schemas/` (un schéma neuf `document.commentaire.mentionne`) et
+  `contrat/ORIGINE-DES-SCHEMAS.json`, configuration (`COMPTABILITE_SERVICE_URL`, `COMPTABILITE_SERVICE_DELAI_MS`), le
+  recensement de la portée (huit routes neuves) et l'invariant de l'espace client (quatre routes ouvertes au client).
+  `prospera-notification-service` (titulaire D) : `app.module.ts` (module `commentaires`), configuration
+  (`KAFKA_COMMENTAIRES_GROUP_ID`), l'inventaire des consommateurs et des modèles système (+ `commentaire-mention`) et
+  leurs gardes. Manifeste `notification` 1.3.0 (`prospera-stories`). Aucune migration, aucune dépendance, aucun
+  Dockerfile. Fiche `stories/STORY-1178.md`.
+
 - **FUSIONNÉ (2026-12-01 : notification #99 `0dccd0f`, `e6e68c4`), conforme à l'annonce ; ANNONCÉ (2026-12-01, STORY-1212, avant le code)** — `prospera-notification-service` (titulaire D, D-L8-1) :
   `src/modules/read-models/` (`org_profils` gagne un champ facultatif `nom`, projeté du `name` d'`identity.org.*` ;
   aucune migration), l'inventaire des modèles système (49 → 50 : `archives-quota-depasse-plateforme`) et les gardes qui
@@ -1873,6 +1882,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+
+- **ANNONCÉ (2026-12-01, STORY-1178, avant le code) — les commentaires** (fiche `stories/STORY-1178.md`, D-1178-1 → 15) :
+  routes `document-service` `GET /api/v1/dossiers/{d}/fils`, `GET …/fils/{f}`, `POST /api/v1/dossiers/{d}/commentaires`
+  (`{ objet { type PIECE | DEMANDE | ECRITURE, id, exerciceId? }, texte 1–2 000, mentions 0–10 }`), `POST …/fils/{f}/lecture`
+  et leurs sœurs du client `/api/v1/espace-client/fils…`, `/espace-client/commentaires` (jamais un fil d'écriture) ;
+  fait v1 `document.commentaire.mentionne` (`organisationId`, `dossierId`, `filId`, `commentaireId`, `objetType`,
+  `auteurId`, `mentionnes`, `collaborateurs`, `porteeClient`, `deposantId?` ; jamais le texte ni un nom) consommé par
+  `notification` (groupe `notification-commentaires`, modèle `commentaire-mention`) ; l'écriture se lit chez la
+  comptabilité par `GET /api/v1/dossiers/{d}/exercices/{e}/ecritures/{id}` avec le jeton du membre (**→ B, pour
+  information** : rien ne change chez B). Manifeste `notification` 1.3.0 : **→ B** recopie au catalogue à la fusion.
 
 - **PUBLIÉ (2026-12-01 : ocr #49 `844450c`, notification #98 `6ed0c01`, auth #58 `776b295`), conforme à l'annonce ; ANNONCÉ (2026-12-01, STORY-1177, avant le code) — les relances de la demande de pièces** (fiche
   `stories/STORY-1177.md`, D-1177-6 → 12) : faits v1 `document.demande-de-pieces.creee` (`organisationId`, `dossierId`,
