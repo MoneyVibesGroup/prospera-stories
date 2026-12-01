@@ -471,14 +471,16 @@ reserved_ranges:
       mutation 18/18 ; compose up sain. Verrou 05:09 → 05:17. D-1148-1 → 14. Lot 8 de B, n° 3. Suivante : STORY-1143.
       NON SLOTTÉE.
   - range: "STORY-1146"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe B, lot 8, n° 6 — les dotations et les cessions d'immobilisations proposent leurs écritures d'inventaire (EPIC-271, 5 points) : balance-service, prospera-comptabilite-service, platform-catalog-service"
     source_doc: "prospera-stories/stories/STORY-1146.md"
     reserved_on: "2026-11-26"
     note: >-
-      Fiche et contrat annoncés avant le code le 2026-12-01 : immobilisations.inventaire.publie@1 (balance-service),
-      consommé par la comptabilité (dotations à la clôture, trois écritures par cession, écart seulement) ; contrôle
-      IMMOBILISATIONS_ECART_REGISTRE jugé. D-1146-1 → 11.
+      🏁 DONE le 2026-12-01 — balance #182 (dev 5a91c89), comptabilité #29 (dev 429136f), catalogue #107 (dev 299e4ba) ;
+      annonce et fiche avant le code (stories #1157), sources des manifestes #1163. immobilisations.inventaire.publie@1
+      publié avec le tableau, consommé : dotations au journal OD à la clôture (écart seul), trois écritures par cession,
+      contrôle IMMOBILISATIONS_ECART_REGISTRE jugé. Node 24 : comptabilité 1 384, balance 6 012 ; socle grp-b 6 suites
+      68 tests ; mutation 17/17. Verrou 11:50 → 12:13. D-1146-1 → 16. Lot 8 de B, n° 6. Suivante : STORY-1153.
   - range: "STORY-1144"
     status: "done"
     owner: "Groupe B, lot 8, n° 5 — l'encaissement affecté propose son écriture de trésorerie, lettrée avec la facture (EPIC-271, 8 points) : prospera-paiement-service, prospera-comptabilite-service, platform-catalog-service (manifestes comptabilite 0.10.0, paiement 1.4.0)"

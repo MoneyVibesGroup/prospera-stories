@@ -219,6 +219,12 @@ s'inscrit ensuite par les routes existantes ; la vue de chaque pièce porte un c
 - **D-1097-19** : une même pièce dans deux lots (déposée ici, reprise là) n'est pas refusée : à la seconde, le doublon
   probable (même tiers, même numéro) **avertit**, comme pour une facture redéposée ; jamais écartée.
 
+
+### Livraison de la suite (2026-12-01)
+
+comptabilité **#28** (`dev` `a59e0ba`, avec `f590e85`) ; annonce stories #1154. Preuves : Node 24 1 331 tests (87/87) ;
+socle `factures` 15/15 (la reprise : corps refusés, 403, inconnu 422 sans lot, 201 sans dépôt, lecture par `?pieceId=`,
+inscription au brouillard) ; mutation 11/11. D prévenu.
 ---
 
 ## Pourquoi

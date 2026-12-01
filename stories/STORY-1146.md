@@ -1,6 +1,8 @@
 # STORY-1146 : Les dotations et les cessions d'immobilisations proposent leurs écritures d'inventaire
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-01). Lot 8 de B, n° 6,
+Status: done — **livrée le 2026-12-01** : balance-service **#182** (`dev` `5a91c89`), prospera-comptabilite-service **#29**
+(`dev` `429136f`), platform-catalog-service **#107** (`dev` `299e4ba`) ; fiche et contrat annoncés avant le code (stories
+**#1157**), sources des manifestes **#1163** (`main` `2561d16`) ; voir « Livraison ». Lot 8 de B, n° 6,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 6 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-271 · **Points :** 5 · **Dépend de :** 1142 (plan officiel), réutilise 1143 et 1144 (flux), respecte
@@ -105,3 +107,43 @@ Manifeste `balance` 1.3.0 : `publie` += `immobilisations.inventaire.publie`.
 
 - Le dérogatoire (D-1146-4) ; la TVA et le client de la cession (D-1146-5) ; l'annulation d'une sortie déjà proposée
   (une contre-passation à la main) ; une catégorie autre que le compte (D-1146-1).
+
+## Livraison (2026-12-01)
+
+- **balance-service #182** : `inventaire.regles.ts` (pur), le fait et son schéma, `inventairePublie` sous la session du
+  tableau (création comme NOP ou rien à écrire) ; un aperçu ne publie rien.
+- **comptabilité #29** : `faits-d-immobilisations.ts` (lecteur, décomposition), `ecritures-d-inventaire.ts` (pur),
+  `flux-d-immobilisations.consumer.ts`, cadre commun étendu (`recevoirLInventaire`, `proposerLInventaire`,
+  `dotationsDejaPortees`), table SN v3, contrôle jugé, manifeste 0.11.0, socle `flux-immobilisations`.
+- **catalogue #107** : `balance` 1.3.0, `comptabilite` 0.11.0 (garde verte, 48).
+
+### Preuves
+
+- Node 24 (images `verification`) : comptabilité 1 384 tests (89/89 suites), balance 6 012 (303/303) ; `compose up`
+  sain (santé 200).
+- Socle sur pile `grp-b` neuve, chaque suite seule : `flux-immobilisations` 4/4 (AC-2, AC-3 au cas du livre, AC-5,
+  mois clos et reprise, AC-4), `flux` 13, `flux-paiement` 8, `controles` 9, `periodes` 15, `ecritures` 19.
+- Cas du livre recalculé à la main : 15 000 000 sur 5 ans, sortie au 181e jour (30/06) ⇒ dotation complémentaire
+  1 500 000 (moteur du registre, puis écritures), valeur nette, prix 9 000 000 ⇒ 812/822/485.
+- Mutation sur la logique neuve : 17/17 mutants valides tués (balance 5, comptabilité 12 ; trois par l'équilibre de la
+  pièce levé dans le test) ; un mutant ne compilait pas (écarté).
+- Verrou Docker 11:50 → 12:13, rendu ; C et D prévenus.
+
+### Décisions prises au code (contestables)
+
+- **D-1146-12** : ce qui est déjà porté se compte en débit − crédit pour tout compte ; un compte porté que l'inventaire
+  ne vise plus revient à zéro ; des écritures en place déséquilibrées ⇒ `IGNORE` `FAIT_INCOHERENT`.
+- **D-1146-13** : le contrôle ne compare que les comptes nommés par l'inventaire, à l'égalité stricte (sans préfixe) ;
+  les catégories d'un même compte sont sommées ; un compte absent du grand livre vaut 0.
+- **D-1146-14** : `controles-de-cloture@1` inchangé (1.0.0) ; le résultat porte un détail `registre[]` (compte, nature,
+  registre, grand livre, écart) ; un dernier inventaire incohérent rend le contrôle non évalué, et le dit.
+- **D-1146-15** : un montant non entier à l'exposant est gardé avec son incohérence puis `IGNORE` `FAIT_INCOHERENT` ;
+  identifiants ObjectId mis en minuscules ; dossier absent ⇒ `DOSSIER_NON_RATTACHE`.
+- **D-1146-16** : une classe sans 81x/82x à la table ⇒ ligne `IMPUTATION_A_CHOISIR` (`CLASSE_SANS_COMPTE`) ; la copie
+  du schéma suit le nom du topic (`contrat/consommes/immobilisations.inventaire.publie.json`) ; la spec du manifeste lit
+  `PROSPERA_STORIES` (défaut inchangé).
+
+### Réponse aux « Écarts » de FE-159
+
+- Écart 1 (table d'imputation) : servi pour les immobilisations (SN v3) ; 6813/2844 viennent des contreparties
+  déclarées au registre. La paie (1145) reste à venir.
