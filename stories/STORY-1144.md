@@ -1,6 +1,8 @@
 # STORY-1144 : L'encaissement affecté propose son écriture de trésorerie, lettrée avec la facture
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-01). Lot 8 de B, n° 5,
+Status: done — **livrée le 2026-12-01** : prospera-paiement-service **#128** (`dev` `8d63568`),
+prospera-comptabilite-service **#27** (`dev` `0a541df`), platform-catalog-service **#104** (`dev` `3a4d054`) ; fiche et
+contrat annoncés avant le code (stories **#1144**, `main` `6e61ad1`) ; voir « Livraison ». Lot 8 de B, n° 5,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 5 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-271 · **Points :** 8 · **Dépôts :** `prospera-paiement-service` (le fait publié, son schéma) ;
@@ -93,7 +95,29 @@ Manifeste `paiement` **1.4.0** : `publie` nomme `paiement.encaissement.affecte@1
 
 | Route | Droit | Réponse |
 |---|---|---|
-| `GET /api/v1/dossiers/{dossierId}/comptes-de-banque/mois-mouvementes` (`?depuis=AAAA-MM&jusqua=AAAA-MM`) | `comptabilite:dossier:consulter` | 200 `{ dossierId, depuis, jusqua, comptes: [{ numero, libelle, mois: ['AAAA-MM'…] }] }` : chaque compte de classe 52 du dossier qui porte au moins une écriture **validée** dans la fenêtre, et ses mois mouvementés (croissants). Défaut : les douze mois jusqu'au mois courant. 422 `FENETRE_INVALIDE` (bornes mal formées, inversées, plus de 24 mois) |
+| `GET /api/v1/dossiers/{dossierId}/comptes-de-banque/mois-mouvementes` (`?depuis=AAAA-MM&jusqua=AAAA-MM`) | `comptabilite:dossier:consulter` | 200 `{ dossierId, depuis, jusqua, comptes: [{ compte, libelle, mois: ['AAAA-MM'…] }] }` : chaque compte de classe 52 du dossier qui porte au moins une écriture **validée** dans la fenêtre, et ses mois mouvementés (croissants). Défaut : les douze mois jusqu'au mois courant. 422 `FENETRE_INVALIDE` (bornes mal formées, inversées, plus de 24 mois) |
+
+**La forme exacte, pour le port de C** (`bilan-service`, `src/modules/financement/banques/ports.ts`,
+`MouvementsBancairesDuDossier.moisMouvementes(depuis, jusqua)` → `[{ compte, libelle, mois: ['AAAA-MM'] }] | null`,
+précision de C du 01/12 après bilan #199, `dev` `5969124`) :
+
+```
+GET /api/v1/dossiers/{dossierId}/comptes-de-banque/mois-mouvementes?depuis=2025-12&jusqua=2026-11
+Authorization: Bearer <jeton du membre, relayé par bilan>
+200 {
+  "dossierId": "<24 hex>",
+  "depuis": "2025-12",
+  "jusqua": "2026-11",
+  "comptes": [
+    { "compte": "5211", "libelle": "Banques en monnaie nationale", "mois": ["2026-03", "2026-04"] }
+  ]
+}
+```
+
+`comptes` est triée par numéro, `mois` croissants, sans doublon ; un compte sans écriture validée dans la fenêtre
+n'y paraît pas (liste vide : aucune relation connue). L'adaptateur de C rend `comptes` tel quel ; 404
+`DOSSIER_INTROUVABLE`, 403 (droit) ou 503 (dossier-service) ⇒ `null` côté port. Écart à l'annonce du matin : le champ
+s'appelle `compte` (et non `numero`), pour coller au port.
 
 **Manifeste `comptabilite` 0.10.0** (ajouts) : `consomme` += les deux faits ; `routesLectureSeule` += la route.
 **Table `imputation-des-flux@1` 1.1.0** (ajout `encaissements`, SN). **Fichiers communs (D-L8-1)** : `app.module.ts`
@@ -160,3 +184,55 @@ Manifeste `paiement` **1.4.0** : `publie` nomme `paiement.encaissement.affecte@1
 - Le journal et les comptes par portefeuille de mobile money (1155) ; SMT, CIMA, SFD (pas de table, comme 1143).
 - Les encaissements d'une créance qui n'est pas une facture de `ventes` (échéances de prêt, primes).
 - Délettrer automatiquement à l'annulation ; un rapprochement bancaire (la banque reste « à expliquer », D-1148-7).
+
+## Réponse aux « Écarts » de FE-159 (D-L8B-3)
+
+2. *Faits à publier* (B : encaissement affecté, trop-perçu) : **servi** — `paiement.encaissement.affecte@1` publié par
+   paiement (D-1144-1) ; le trop-perçu n'a pas besoin de son fait : l'écriture crédite le client de tout l'imputé, le
+   surplus reste au crédit et `CLIENT_CREDITEUR` (1148) le montre (D-1144-8).
+6. *Lettrage* : **proposé**, jamais accompli : la ligne du client porte la référence de la facture ; validée, la règle
+   RÉFÉRENCE propose le lettrage, partiel si l'encaissement l'est (D-1144-7).
+7. *Bientôt* : frais du prestataire (ligne distincte seulement s'ils sont publiés à la charge du bénéficiaire) et
+   contre-passation d'un encaissement annulé : **servis** (AC-2, AC-5). TVA sur cession, dotation recalculée : 1146.
+
+## Livraison (2026-12-01)
+
+- **paiement #128** : `dev` **`8d63568`** (`headRefOid` `b128d7b`, arbres identiques) : `faitDEncaissementAffecte` publié
+  à la notification rattachée, à la validation, à l'affectation ; schémas `paiement.encaissement.affecte.json` (sha256
+  LF `58aed9f5…736f`) et `paiement.encaissement.annule.json` (`ab55285a…8bf2`).
+- **comptabilité #27** : `dev` **`0a541df`** (`headRefOid` `fa86184`, arbres identiques ; cinq commits) : `src/flux/`
+  (`faits-de-paiement`, `ecriture-d-encaissement`, `flux-de-paiement.consumer`, `mois-mouvementes.service`), le service
+  des flux mis en commun (`cadre`, `ecrire`, relance de ce qui attend), lettrage partiel, copies à l'octet, manifeste
+  0.10.0, et l'arrêt du producteur Kafka (voir « Écarts »).
+- **catalogue #104** : `dev` **`3a4d054`** (`headRefOid` `f06afdb`) : `comptabilite` 0.10.0 et `paiement` 1.4.0 seuls
+  (`financement` reste à 0.4.0 : la 0.5.0 de C n'est pas servie).
+
+### Preuves
+
+- comptabilité, Node 25 : 86 suites, 81 vertes, 1 298 tests (les rouges du poste : client Kafka, copies épinglées des
+  checkouts partagés) ; **Node 24 (image `verification`) : 86/86 suites, 1 327 tests** ;
+- paiement, Node 24 : `encaissements` et `notifications`, 23 suites, **304 tests** ; registre Karapace (`jest-schemas`)
+  **19/19** : les deux schémas s'enregistrent en BACKWARD ;
+- `compose up` : service sain ; socle sur pile `grp-b` neuve, **chaque suite dans son conteneur** : `flux-paiement`
+  (neuve) 8/8, `flux` 13, `lettrage` 26, `periodes` 15, `controles` 9, `ecritures` 19, `validation` 28, `tiers` 27,
+  `tenue` 16, `factures` 14 — 175 tests ; puis **les neuf ensemble** (les huit de 1143 + `flux-paiement`) : 149 tests,
+  **sortie 0 en 208 s** (le piège « Jest did not exit » est levé, voir « Écarts ») ;
+- `flux-paiement` : encaissement par virement avec frais (5211 net, 6318 frais, client de la facture avec sa
+  référence), rejeu (3 réceptions, 1 écriture), lettrage RÉFÉRENCE partiel proposé puis accepté `PARTIEL`, encaissement
+  arrivé avant sa facture (`FACTURE_INCONNUE` puis proposé, espèces au journal CA, 5711), annulation au brouillard
+  (retiré, piste `ECRITURE_ABANDONNEE` par `flux:paiement`), annulation validée (contre-passation proposée, liée),
+  créance hors facture (`SOURCE_NON_TENUE`), mois mouvementés (5211 : `2026-03`) et 422 ;
+- mutation **30/30** sur assertion (canaux, frais, cohérence, contre-passation, lecture, lettrage partiel, fenêtre des
+  mois, préfixes de la table, arrêt du producteur) ; lint 0, `tsc` 0 ; catalogue : garde verte (48), `manifeste` 83/83.
+- Verrou Docker : 09:33 → 09:54, 09:54 → 10:06, 10:10 → 10:15 ; rendu, aucun conteneur `grp-b` ; C et D prévenus.
+
+### Écarts à l'annonce
+
+- La route des mois mouvementés rend `compte` (et non `numero`) : la forme du port de C (précision du 01/12).
+- `paiement.encaissement.annule` garde son nom au manifeste (le domaine d'échange le cite) ; consommé tel quel.
+- Hors contrat : **l'arrêt du producteur Kafka attend les envois en vol** (`producteur-kafka.service.ts`) : le client
+  d'administration d'un topic en préparation restait ouvert après la fermeture de l'application — c'était la suite qui
+  gardait le processus ouvert (socle `tiers` : « Cannot log after tests are done » ; les huit suites ensemble : « Jest
+  did not exit », piège de 1143).
+- Un mois clos sur un encaissement passe par l'écriture commune (`ecrire`), prouvée par le socle de 1143 ; pas de cas
+  neuf dans `flux-paiement`.
