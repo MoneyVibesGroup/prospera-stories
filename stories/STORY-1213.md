@@ -43,7 +43,7 @@ bilan #200, `dev` `90491ad`) : la cible `GARANTIE` s'ajoute à `PROFORMA` — d'
 - **AC-5 (portée)** : seul un jeton de service connu passe (un jeton du cabinet ou d'un client : `401`) ; une
   référence d'une autre organisation, d'un autre dossier ou d'un autre appelant est introuvable (`404`, corps
   identique à l'inconnue).
-- **AC-6 (neutre de la cible)** : toute cible que bilan passe (`PROFORMA`, `GARANTIE`, les sept de D-1104-9, et les
+- **AC-6 (neutre de la cible et de l'origine)** : toute cible et toute origine (`DEPOSE`, `GENERE`, `MODIFIE`) que bilan passe (`PROFORMA`, `GARANTIE`, les sept de D-1104-9, et les
   suivantes) est acceptée telle quelle, sans être interprétée.
 - **AC-7 (reprise)** : C peut reprendre les octets déjà rangés dans bilan sans doublon ni perte (clé d'idempotence,
   empreinte comparée), et brancher son adaptateur sans changer le contrat de bilan.
@@ -68,9 +68,10 @@ bilan #200, `dev` `90491ad`) : la cible `GARANTIE` s'ajoute à `PROFORMA` — d'
   Le dossier doit exister dans le read-model `dossiers_dossier` **de cette organisation** (sinon `404
   DOSSIER_INTROUVABLE`) ; une référence se cherche sous (organisation, dossier, appelant) : d'une autre organisation,
   d'un autre dossier, d'un autre appelant ou mal formée, `404 FICHIER_INTROUVABLE`, corps identique.
-- **D-1213-4 — La cible est une étiquette neutre.** `?cible=` (`^[A-Z][A-Z0-9_]{0,39}$`) et `?cibleId=`
-  (`^[A-Za-z0-9_-]{1,64}$`), facultatives, rangées et rendues telles quelles, jamais interprétées : la liste fermée des
-  cibles reste celle de bilan (D-1104-9, D-1104-16). Le port `ranger(octets)` ne les passe pas : l'adaptateur de C les
+- **D-1213-4 — La cible et l'origine sont des étiquettes neutres.** `?cible=` et `?origine=`
+  (`^[A-Z][A-Z0-9_]{0,39}$`) et `?cibleId=` (`^[A-Za-z0-9_-]{1,64}$`), facultatives (ex. le plan de trésorerie mensuel
+  que bilan génère depuis STORY-1110 : `origine=GENERE`, `cible=PIECE_EXIGENCE`, `cibleId=PLAN_TRESORERIE_MENSUEL`), rangées et rendues telles quelles, jamais interprétées : la liste fermée des
+  cibles et des origines reste celle de bilan (D-1104-9, D-1104-16). Le port `ranger(octets)` ne les passe pas : l'adaptateur de C les
   passe s'il les connaît, sinon rien ne manque.
 - **D-1213-5 — Reçu en flux, rangé d'un seul geste.** Corps = les octets bruts (`Content-Type: application/octet-stream`,
   sinon `415 CORPS_OCTETS_ATTENDU`), lus en flux et comptés : un `Content-Length` au-delà de 20 Mio est refusé avant
@@ -117,6 +118,13 @@ bilan #200, `dev` `90491ad`) : la cible `GARANTIE` s'ajoute à `PROFORMA` — d'
   bascule, l'adaptateur lit par fournisseur (`bilan` : Mongo, `document-service` : HTTP) ; les morceaux de bilan ne se
   retirent qu'après la reprise vérifiée. Choix de C dans son dépôt ; rien ne change dans le contrat de bilan.
 
+- **D-1213-13 — L'aperçu `TABLEAU` reste à bilan.** Depuis STORY-1110 (bilan #201, `dev` `88bad83`), bilan sert
+  l'aperçu d'un tableur **généré** en `mode: 'TABLEAU'` (`tableau: { feuille, lignes }`), relu des octets. Ce mode
+  reste **porté par bilan** : il relit les octets que `lire` rend à l'identique (D-1213-8), et c'est bilan qui sait
+  quel classeur il a généré et quelle feuille montrer. `document-service` ne sert que `PDF` et `IMAGE` ; un tableur
+  **déposé** passe par la conversion (D-1213-10). Raison : un aperçu métier (des lignes lues) n'est pas un rangement
+  neutre ; le servir ici obligerait le rangement à connaître les classeurs de bilan.
+
 ## Contrat annoncé avant le code
 
 `document-service`, préfixe `/api/v1/service/organisations/{organisationId}/dossiers/{dossierId}/fichiers`, en-tête
@@ -124,14 +132,14 @@ bilan #200, `dev` `90491ad`) : la cible `GARANTIE` s'ajoute à `PROFORMA` — d'
 
 | Route | Effet | Réponses |
 |---|---|---|
-| `POST …/fichiers` (corps : octets bruts ; `?cible=&cibleId=` ; en-têtes facultatifs `X-Nom-Fichier` (UTF-8 encodé en pourcentage, 200 caractères), `Idempotency-Key`) | range | `201` (`200` : même clé, mêmes octets) `FichierRange` ; `400 FICHIER_VIDE`, `PARAMETRE_INVALIDE`, `ENVOI_INTERROMPU` ; `404 DOSSIER_INTROUVABLE` ; `409 CLE_DEJA_EMPLOYEE` ; `413 FICHIER_TROP_VOLUMINEUX` (`details.maxOctets` 20 971 520) ; `415 FORMAT_NON_PRIS_EN_CHARGE`, `CORPS_OCTETS_ATTENDU` |
+| `POST …/fichiers` (corps : octets bruts ; `?cible=&cibleId=&origine=` ; en-têtes facultatifs `X-Nom-Fichier` (UTF-8 encodé en pourcentage, 200 caractères), `Idempotency-Key`) | range | `201` (`200` : même clé, mêmes octets) `FichierRange` ; `400 FICHIER_VIDE`, `PARAMETRE_INVALIDE`, `ENVOI_INTERROMPU` ; `404 DOSSIER_INTROUVABLE` ; `409 CLE_DEJA_EMPLOYEE` ; `413 FICHIER_TROP_VOLUMINEUX` (`details.maxOctets` 20 971 520) ; `415 FORMAT_NON_PRIS_EN_CHARGE`, `CORPS_OCTETS_ATTENDU` |
 | `GET …/fichiers/{ref}` | la référence | `200 FichierRange` (retirée comprise) ; `404 FICHIER_INTROUVABLE` |
 | `GET …/fichiers/{ref}/contenu` | les octets à l'identique | `200` (`Content-Type` réel, `Content-Length`, `X-Empreinte-Sha256`, `Content-Disposition: attachment`) ; `404` ; `410 FICHIER_RETIRE` ; `500 EMPREINTE_DIVERGENTE` |
 | `GET …/fichiers/{ref}/apercu` | de quoi afficher | `200 { mode, url, expireLe, pages: null }` ; `404` ; `410` ; `422 APERCU_INDISPONIBLE` (`details.raison` `CONVERSION_NON_SERVIE` ou `CONVERSION_ECHOUEE`) |
 | `DELETE …/fichiers/{ref}` | retire | `204` (idempotent) ; `404` |
 
-`FichierRange` = `{ ref, organisationId, dossierId, appelant, cible, cibleId, nom, mime, taille, empreinteSha256,
-rangeLe, statut: 'RANGE' | 'RETIRE', retireLe }` (`cible`, `cibleId`, `nom`, `retireLe` : `null` s'ils manquent).
+`FichierRange` = `{ ref, organisationId, dossierId, appelant, cible, cibleId, origine, nom, mime, taille, empreinteSha256,
+rangeLe, statut: 'RANGE' | 'RETIRE', retireLe }` (`cible`, `cibleId`, `origine`, `nom`, `retireLe` : `null` s'ils manquent).
 Partout : `401 JETON_DE_SERVICE_REQUIS` (même corps pour tout jeton qui n'est pas un jeton de service connu).
 **Côté bilan (C)** : `DOCUMENT_SERVICE_URL`, un jeton de 32 caractères au moins, reconnu par `document-service` dans
 `JETONS_DE_SERVICE=bilan-service:<jeton>` ; `ranger` → `POST`, `lire` → `GET …/contenu` (`404`, `410` → `null`),
