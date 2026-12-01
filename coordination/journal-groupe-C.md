@@ -4,6 +4,35 @@
 
 ## État
 
+### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
+
+- **Lancé par l'utilisateur le 01/12.** Session de groupe de C : **`moneyvibes-apps-d5`** (B = `moneyvibes-apps-39`, D =
+  `moneyvibes-apps-d2`) ; une sous-session neuve par story. Même poste que B et D (`C:\Users\USER\…`), **verrou Docker
+  partagé avec B et D** (`MoneyVibes_Apps\.verrou-docker`, `noclobber`, rendu par un `trap EXIT` dans un script
+  autonome) ; piles `grp-c` seulement, descendues avec leurs volumes.
+- **Ordre** (plan §3.1) : **1165 → 1166 → 1167 → 1168** (les demandes restées à placer ; 1165 et 1166 rendent vite
+  `prospera-notification-service` à D) → 1104 → 1105 → 1106 → 1110 → 1111 → 1109 → 1085 → 1086 → 1107 → 1108 (le
+  financement) → 1089 → 1090 (missions et honoraires) → 1091 → 1092 → 1170 (la paie) → 1208 → 1209 → 1210 → 1211 (le
+  parrainage). Une story qui attend un autre groupe s'écrit « → X : … — ouverte » et C passe à la suivante.
+- **Dépôts tenus au lot 8** (plan §1) : `prospera-fiscal-service` **en entier** (rendu par D le 01/12 ; seul le dossier
+  `depots` revient à D pour STORY-1102, au geste de l'utilisateur) ; `bilan-service` **par dossier avec B** (C :
+  `modules/financement`, le moteur du prévisionnel `modules/bilan/projection/`, les paquets de la zone franche ; B : la
+  copie du plan de comptes, la part « résultat fiscal » du jeu d'états ; le reste = fichiers communs, D-L8-1) ;
+  `prospera-notification-service` **prêté par D** pour 1165 et 1166 ; `prospera-cabinet-service` et
+  `prospera-paie-service` **neufs** (C pose le socle, `main` et `dev`) ; dans `prospera-paiement-service` (à B), les
+  dossiers `modules/parrainage` et `domain/parrainage`. Worktrees de C : `_wt-c-<court>` ; docs dans `_wt-c-stories`.
+- **Fichiers `.env`** : aucun sur ce poste pour C ; les tests et les piles posent leurs variables eux-mêmes ; un secret
+  manquant se dit dans le rapport de la story.
+- **D-L8C-1 — Le paquet fiscal Togo** (décision de la session de groupe de C, 01/12) : son **contenu reste à C** (D-L7-3
+  n'est pas révoqué), mais ses sources vivent dans `balance-service` (`scripts/referentiels/sources/`), **tenu par B au
+  lot 8**. Une révision du paquet se fait dans une PR de balance annoncée comme fichier commun (« ⚠ Communs », rebasée
+  juste avant la fusion), **avec l'accord de B par message avant de pousser**, puis nouvelle empreinte à B (recopie dans
+  `dossier-service`) et à D. Préférer lire le paquet tel quel (D-L8-4 : la paie lit le bloc `cnss` ; manquant ⇒
+  `422 REFERENTIEL_SOCIAL_INCOMPLET`).
+1. 🚧 **STORY-1165 EN COURS (01/12)** : l'alerte d'échéance fiscale arrive au cabinet — cloche et e-mail sur
+   `fiscal.obligation.alerte-echeance@1` (notification, prêté par D, départ `749b3cd`). Fiche `stories/STORY-1165.md`
+   (D-1165-1 → 13) ; contrat annoncé ci-dessous (« ⚠ Contrats ») avant le code.
+
 ### Lot 7 (ouvert le 2026-11-25) — `PLAN-LOT-7-2026-11-24.md` §3
 
 - **Poste** : C a quitté le poste principal (plan §2 bis) ; il travaille sur l'autre poste (`C:\Users\USER\…`, session de
@@ -547,6 +576,13 @@ porte l'état de C** (consigne de l'utilisateur du 23/11 : « mets-toi à jour a
 
 ## Dépôts tenus
 
+**Lot 8 (depuis le 2026-12-01, plan §1)** : `prospera-fiscal-service` en entier (reçu de D à `31dd81f` ; dossier `depots`
+à D pour 1102, au geste de l'utilisateur) ; `bilan-service` par dossier avec B (reçu de D à `7f96163`) ;
+`prospera-notification-service` prêté par D pour 1165 et 1166 (départ `749b3cd`) ; `prospera-cabinet-service` et
+`prospera-paie-service` (neufs, vides) ; `prospera-paiement-service`, dossiers `parrainage` seulement. **Passés à B** :
+`prospera-balance-service` (`1bc539d`) et `prospera-comptabilite-service` (`69ea8ab`). Le contenu du paquet fiscal Togo
+reste à C (D-L8C-1).
+
 **Lot 7 (fini le 2026-11-27)** : `prospera-balance-service` (`dev` `1bc539d`), `prospera-fiscal-service` (`dev`
 `31dd81f`, partagé par dossier avec D, D-L7-1), `prospera-comptabilite-service` (`dev` `69ea8ab`) ; le paquet fiscal Togo
 (D-L7-3). `document-service` passé à B (#848).
@@ -563,6 +599,23 @@ fusion), `prospera-ocr-service` (`document-service`), et les trois dépôts neuf
 seulement.
 
 ## Passations
+
+- **← D (2026-12-01, plan du lot 8 §1.3) : `prospera-notification-service` prêté à C pour STORY-1165 et 1166** — SHA de
+  départ `origin/dev` **`749b3cd`** (STORY-1072 ; aucune PR de D ouverte). C y travaille dans `_wt-c-notification` et le
+  **rend à D à la fusion de 1166** (ligne ici, SHA rendu, message à D). D n'en a besoin qu'à 1177.
+- **← D (2026-12-01) : `bilan-service` rendu, à C et à B par dossier** (plan §1.2) — `origin/dev` **`7f96163`**
+  (MNV-1140). C : `modules/financement`, `modules/bilan/projection/` (1110, 1111), les paquets de la zone franche (1168) ;
+  B : la copie du plan de comptes (1142), la part « résultat fiscal » du jeu d'états (1163) ; le reste est commun (D-L8-1 :
+  PR qui le dit, rebasée juste avant la fusion, « ⚠ Communs » avant la fusion, message à B ; une seule migration en vol).
+  Worktree `_wt-c-bilan`.
+- **← D (2026-12-01) : `prospera-fiscal-service` rendu à C, en entier** — `origin/dev` **`31dd81f`** (STORY-566, dernier
+  commit ; D a fini son lot 7 sur 565, `eff2afe`). Seul le dossier `depots` revient à D pour STORY-1102, au geste de
+  l'utilisateur. D garde `_wt-d-fiscal` ; `DepotsModule` instancie toujours des classes de C en lecture (STORY-336) : un
+  changement de leur constructeur ou de leur signature se dit à D.
+- **→ B (2026-12-01, plan du lot 8 §1.1) : `prospera-balance-service` (`dev` `1bc539d`) et
+  `prospera-comptabilite-service` (`dev` `69ea8ab`)** passent à B. C n'y a aucune story au lot 8 ; rien en cours chez C
+  (ni branche, ni PR, ni pile). Les demandes de A sur ces deux dépôts (FE-077, 084, 097, 098, 116, 117, 118, 151,
+  FE-159 → 165) sont à B. Les sources du paquet fiscal Togo y restent : D-L8C-1.
 
 - **→ D (2026-11-25, lot 7, D-L7-1) : `prospera-fiscal-service` s'ouvre à D, partagé par dossier** — SHA de départ :
   `origin/dev` **`f1296ae`** (STORY-316, fiscal #62). **Rien en cours chez C** dans ce dépôt : aucune branche ouverte, aucune
@@ -1329,6 +1382,21 @@ seulement.
   clés, plus celles de l'IRPP et de la CNSS (voir « ⚠ Contrats »).
 
 ## ⚠ Contrats
+
+- **2026-12-01 (STORY-1165), ANNONCÉ avant le code** — **l'alerte d'échéance fiscale arrive au cabinet**
+  (`prospera-notification-service`, prêté par D ; Kafka consommé). Fiche : `stories/STORY-1165.md` (D-1165-1 → 13).
+  **Aucun contrat existant ne change** : `fiscal.obligation.alerte-echeance` v1 est lu tel que le fiscal le publie
+  (`schemaVersion` 1 seulement) ; aucune route, aucun topic produit, aucun schéma de `contracts/`.
+  - **Consommateur neuf** : groupe `notification-echeances-fiscales` (variable facultative
+    `KAFKA_ECHEANCES_FISCALES_GROUP_ID`), supervisé (`/health`). Un fait lu plus de 72 h après son `occurredAt` ne part
+    pas (D-1165-8).
+  - **Deux modèles système neufs** (`in-app` et `email`, `fr` et `en`) : `echeance-fiscale-a-preparer` (`obligation`,
+    `periode`, `dateEcheance`, `joursRestants`) et `echeance-fiscale-depassee` (`obligation`, `periode`, `dateEcheance`,
+    `joursDeRetard`), dans `CLES_ADRESSEES_A_UN_MEMBRE` : seule la porte interne les fait partir (route d'un utilisateur :
+    `422 CHEMIN_D_ENTREE_INADAPTE`).
+  - **Destinataires** : le `responsable` s'il est membre actif, sinon les `TENANT_ADMIN` actifs (les associés) ; cloche et
+    e-mail à chacun ; clé d'idempotence `echeance-fiscale:<eventId>`, module appelant `notification`.
+  - **→ D** (titulaire) : information ; la cloche (`GET /api/v1/cloche`) montre ces messages sans rien changer à sa forme.
 
 - **2026-11-27 (STORY-566), PUBLIÉ** (fiscal #99, `31dd81f` ; balance #180, `1bc539d`) — conforme à l'annonce (#1074), une
   précision : `MANDAT_ABSENT` et `QUESTIONNAIRE_ABSENT_DU_PAQUET` rendent **422** (nature `REGLE_METIER`), pas 409. Paquet :
