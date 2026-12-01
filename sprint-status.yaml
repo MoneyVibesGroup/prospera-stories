@@ -249,11 +249,17 @@ reserved_ranges:
       Sous-plage de STORY-900 → STORY-1199 (Dev B), réservée par le plan du lot 8. Aucune fiche : écrites juste avant
       de coder. NON SLOTTÉES.
   - range: "STORY-1171"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe D, lot 8 n° 1 — la double authentification : s'inscrire, se connecter, codes de secours (auth-service, prêté par B ; EPIC-277, 8 points ; D-L8-6)"
     source_doc: "prospera-stories/stories/STORY-1171.md"
     reserved_on: "2026-11-27"
     note: >-
+      🏁 DONE le 2026-12-01 — prospera-auth-service#55 (dev bcd9a68 ; prêté par B, départ c6b8e2b) ; annonce « ⚠ Contrats »
+      avant le code (docs #1108, main dfcbcaa). TOTP RFC 6238 par QR code (graine chiffrée, SECOND_FACTEUR_CLE), dix codes
+      de secours par HMAC, login à deux étapes (défi, POST /auth/login/second-facteur), tolérance d'un pas, rejeu refusé,
+      cinq essais puis quinze minutes, piste sans secret ; jetons de service non concernés. Node 24 : unitaires 106/106
+      suites (1 576), e2e 18/20 (2 rouges connues sur dev) ; mutations 23/23 ; pile grp-d saine, preuve HTTP sur MongoDB
+      réel (concurrence, blocage, aucun secret dans les logs). Q-D-39. Lot 8 de D, n° 1. Suivante : STORY-1172. AVANT :
       EN COURS le 2026-12-01 — fiche écrite juste avant le code (D-1171-1 → 12, Q-D-39) ; contrat annoncé (« ⚠ Contrats »
       du journal de D) : POST /auth/login rend un défi quand le second facteur est actif (aucun jeton), POST
       /auth/login/second-facteur ouvre la session ; cinq routes /users/me/second-facteur (état, enrôlement, confirmation,

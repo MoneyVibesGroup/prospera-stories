@@ -95,12 +95,30 @@
   `identity.droits.changed@1` inchangés. Preuves (Node 25) : rbac, droits, rôles 23 suites 410/410 ; lint, `tsc` ;
   mutations 2/2. Aucun commun. **→ B** : prévenu par message à la fusion.
 
-- **STORY-1171** 🚧 — la double authentification : s'inscrire, se connecter, codes de secours (`auth-service`, prêté par
-  B ; worktree `_wt-d-auth`, branche `MNV-1171` depuis `3d382dd`). **Fiche et contrat annoncés avant le code** (fiche
-  `stories/STORY-1171.md`, D-1171-1 → 12 ; « ⚠ Contrats » ci-dessous ; Q-D-39). **Rituel (01/12)** : prêt constaté
-  (« Passations ») ; la demande 1147 de B servie juste avant ; aucune autre demande neuve à D chez A, B, C ; demande de
-  A « → D (30/11, bloc FE-166 → FE-172) », point (1) (vrai TOTP, 5 essais puis 15 min, jeton de défi) : servie par
-  cette story ; l'e-mail au membre réinitialisé est de 1172.
+- **STORY-1171** ✅ 🔐 — la double authentification : s'inscrire, se connecter, codes de secours (`auth-service`, prêté
+  par B ; worktree `_wt-d-auth`) : prospera-auth-service **#55**, `dev` **`bcd9a68`** (branche `b4a3e3f`, arbre
+  identique) ; annonce avant le code **#1108** (`main` `dfcbcaa` : fiche `stories/STORY-1171.md`, D-1171-1 → 12 ;
+  « ⚠ Contrats » ; Q-D-39). **Rituel (01/12)** : prêt constaté (« Passations ») ; la demande 1147 de B servie juste
+  avant ; aucune autre demande neuve à D chez A, B, C ; demande de A « → D (30/11, bloc FE-166 → FE-172) », point (1)
+  (vrai TOTP, 5 essais puis 15 min, jeton de défi) : servie ; l'e-mail au membre réinitialisé est de 1172.
+  - **Livré** : module `second-facteur` (TOTP/HOTP sur `node:crypto`, graine AES-256-GCM sous `SECOND_FACTEUR_CLE`, dix
+    codes de secours par HMAC, défi à usage unique de 5 min, cinq essais par compte puis 15 min, piste sans secret) ;
+    `POST /auth/login` rend le défi quand le second facteur est actif ; `POST /auth/login/second-facteur` ouvre la
+    session ; cinq routes `/users/me/second-facteur`. Aucun fait Kafka, aucun droit, aucun manifeste.
+  - **Communs** (dépôt prêté, dits dans la PR et dans « Passations ») : `auth.module.ts`, `auth.service.ts`,
+    `auth.controller.ts`, `all-exceptions.filter.ts`, `logger.config.ts`, `env.validation.ts`, `.env.example` ; aucun
+    `package.json`, Dockerfile ni migration.
+  - **Preuves** : Node 24 — unitaires **106/106 suites, 1 576** ; e2e **18/20, 278/280** (deux rouges connues sur `dev`) ;
+    `tsc`, lint. Node 25 — unitaires 102/106 (4 rouges connues). **Mutations 23/23**. Pile `grp-d` : `auth-service`
+    **healthy**, preuve HTTP sur MongoDB réel 29/31 (les deux écarts sont des attentes du script, fiche « Preuves ») :
+    concurrence (code de secours, code TOTP : une seule session), blocage, jeton de service ; **0 secret sur 27** dans
+    les journaux du conteneur. **Verrou Docker** : attendu 02:57 → 03:20 (C puis B), tenu 03:20 → 03:32, rendu ; B et C
+    prévenus ; aucun conteneur `grp-d`.
+  - **→ B (information)** : « Demandes aux autres groupes ». **→ A** : prévenu ici (pas de session sur ce poste) : FE-166
+    et FE-168 génèrent leurs types depuis l'OpenAPI vivant d'`auth-service` (`DefiSecondFacteurDto`,
+    `ConnexionSecondFacteurReponseDto`, `EtatSecondFacteurDto`, `EnrolementDto`, `ActivationDto`).
+  - **Suivante : STORY-1172** (le cabinet impose la double authentification, l'associé la réinitialise, la piste la
+    trace ; `auth-service`, toujours prêté par B).
 
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
@@ -1872,8 +1890,10 @@
   exactement le SHA écrit par B (journal de B, « Passations ») ; `gh pr list --state open` : aucune PR ; checkout de B
   en HEAD détachée sur `c6b8e2b`, propre. Worktree **`_wt-d-auth`** créé (`git -C auth-service worktree add
   ../_wt-d-auth --detach origin/dev`). **Ce que D y change pendant le prêt** : #54 (1147 de B : `comptabilite:periode:cloturer`
-  à `CAB_ASSOCIE`, `dev` `3d382dd`) ; STORY-1171 (en cours : module `second-facteur`, `AuthModule`, `AppModule`,
-  `logger.config.ts`, filtre d'erreurs, `.env.example`).
+  à `CAB_ASSOCIE`, `dev` `3d382dd`) ; **#55** (STORY-1171, `dev` `bcd9a68` : module neuf `second-facteur`,
+  `auth.module.ts`, `auth.service.ts`, `auth.controller.ts`, filtre d'erreurs, `logger.config.ts`, `env.validation.ts`,
+  `.env.example` ; collections neuves `seconds_facteurs`, `defis_second_facteur`, `piste_second_facteur` ; variable neuve
+  `SECOND_FACTEUR_CLE`). Après #55 : `_wt-d-auth` en HEAD détachée sur `bcd9a68`, propre ; aucune PR de D ouverte.
 - **← B : `document-service` (titulaire D au lot 8, plan §1.1) — passation écrite par B le 01/12** (« Passations » du
   journal de B, PR d'ouverture du lot 8 de B) : `origin/dev` **`f6c00d6`** (MNV-1124), aucune PR ouverte. B y transmet
   les demandes de A sur la GED, dont **deux fuites de FE-151, à traiter en premier** (une demande à D passe avant sa
@@ -2353,6 +2373,13 @@
     - **Recettes** : `scripts/recette/1068` → `1071` (piles `grp-d`, pilotes Python, mutations).
 
 ## Demandes aux autres groupes
+
+- **→ B (2026-12-01, STORY-1171) : la double authentification aux BFF et à la recette — information, non bloquante.**
+  (1) Le BFF de la console (`admin-panel`) et celui du cabinet lisent `secondFacteurRequis` dans la réponse de
+  `POST /auth/login` (`DefiSecondFacteurDto` : aucun jeton) et relaient `POST /auth/login/second-facteur` en
+  reportant le `User-Agent` comme `login` (écart 3 de FE-166, porteur B). (2) Avant STORY-1180 : la pile de recette
+  pose `SECOND_FACTEUR_CLE` (32 octets en base64) à `auth-service` ; absente, les routes rendent 503
+  `SECOND_FACTEUR_NON_CONFIGURE`. B prévenu par message.
 
 - **→ B (2026-12-01, demandes de C sur notification) : recopier le manifeste `notification` 1.1.0 au catalogue —
   ouverte, non bloquante.** Source `manifestes/notification.manifest.ts` (`main`, PR de docs des demandes de C) : seul
@@ -2906,8 +2933,9 @@
   (2026-12-01 ; prospera-auth-service **#54**, `dev` `3d382dd`) : au catalogue de tenant, hors du jeton, au seul
   `CAB_ASSOCIE` ; servi par `GET /moi/droits` dans `droitsHorsJeton`. B prévenu par message à la fusion.
 - **← A (30/11, bloc FE-166 → FE-172), point (1) double authentification** : vrai TOTP, cinq essais puis quinze
-  minutes, jeton de défi entre le mot de passe et les jetons — **pris par STORY-1171** (annoncé le 01/12 ; « ⚠ Contrats ») ;
-  l'e-mail au membre réinitialisé : STORY-1172. A n'a pas de session sur ce poste : prévenu par ce journal.
+  minutes, jeton de défi entre le mot de passe et les jetons — **servie par STORY-1171** (2026-12-01 ; auth **#55**,
+  `dev` `bcd9a68`) ; l'e-mail au membre réinitialisé : STORY-1172. A n'a pas de session sur ce poste : prévenu par ce
+  journal.
 - **← C (01/12, fin de STORY-1165 et 1166), `prospera-notification-service`** (journal de C, « Demandes ») :
   - **Les quatre suites e2e rouges (ticket) — servie** (2026-12-01 ; notification **#95**, `dev` `38fe4ea` ; ticket
     fermé). C prévenu par message.
@@ -3300,7 +3328,8 @@
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-01, STORY-1171, avant le code) — la double authentification** (`auth-service`, prêté par B ;
+- **PUBLIÉ (2026-12-01, prospera-auth-service#55, `dev` `bcd9a68`) conforme à l'annonce, sans écart ; ANNONCÉ
+  (2026-12-01, STORY-1171, avant le code) — la double authentification** (`auth-service`, prêté par B ;
   partie d'`origin/dev` `3d382dd`). Fiche `stories/STORY-1171.md`, D-1171-1 → 12. **Rien ne change pour un membre sans
   second facteur actif.**
   - **`POST /auth/login`** : même statut (200) ; quand le second facteur est actif, le corps devient
@@ -4818,7 +4847,7 @@
 
 ## Questions à l'utilisateur ou au PO
 
-- **Q-D-39 (2026-12-01, STORY-1171) — faut-il prévenir le membre par e-mail quand sa double authentification est
+- **Q-D-39 (2026-12-01, STORY-1171, livrée avec le choix par défaut) — faut-il prévenir le membre par e-mail quand sa double authentification est
   activée, retirée ou bloquée ?** **Choix par défaut** : pas dans 1171 ; la piste le trace (`piste_second_facteur`,
   D-1171-9). L'e-mail au membre dont un associé réinitialise le second facteur (FE-166, question 5) est de STORY-1172.
 
@@ -5094,6 +5123,19 @@
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **STORY-1171 (`auth-service`)** :
+  - `npm ci` d'un worktree neuf sous Node 25 échoue sur le binding de Confluent (Visual Studio absent) : `npm ci
+    --ignore-scripts`, puis **`npm rebuild bcrypt`** (sans lui, toute suite qui charge `PasswordService` ne se lance pas).
+    `app-cablage.invariant.spec` et les trois suites Kafka restent rouges sous Node 25 : Node 24 dans Docker les joue.
+  - Une preuve HTTP qui enchaîne les connexions bute sur `@Throttle` du login (**5 par minute et par IP**, l'adresse est
+    la même depuis le conteneur) : respirer 61 s entre les lots.
+  - Une mutation qui rend un paramètre inutilisé (`userId`, `origin`, une variable lue) ne compile plus (`Test suite
+    failed to run`) : la réécrire en gardant la lecture (`${userId.length}`, `origin ? undefined : undefined`).
+  - `eslint --fix` retire une assertion de type devenue inutile (`as unknown as X`) et laisse l'import orphelin.
+  - Un test « aucun secret » doit choisir des secrets qui ne peuvent pas apparaître par hasard (un code `000000` dans un
+    identifiant hexadécimal) ; un conteneur témoin d'`auth-service` refuse de démarrer sans
+    `PASSWORD_RESET_URL_TENANT` et `…_PLATFORM` avant même de lire la variable éprouvée.
 
 - **Demandes de C sur notification** :
   - (1) **Un `@InjectModel` de plus dans `EnvoisService` fait tomber trois suites e2e en entier** (`envois`,
