@@ -1215,6 +1215,21 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, STORY-1146 (lot 8, n° 6) — les dotations et les cessions d'immobilisations proposent leurs écritures
+  d'inventaire, annoncé AVANT la fusion du code** (fiche `stories/STORY-1146.md`, D-1146-1 → 11). **balance-service** :
+  fait neuf `immobilisations.inventaire.publie@1` (clé `dossierId`), émis à chaque publication des dotations dans la
+  transaction du tableau : par catégorie (compte, `compteAmortissement`, `compteDotation`) la dotation de l'exercice
+  (biens sortis exclus), les soldes de clôture au registre et le plan qui justifie (`immobilisationIds`, empreinte) ;
+  chaque sortie (dotation complémentaire, cumul, valeur nette, prix HT). Schéma
+  `docs/schemas/immobilisations.inventaire.publie.v1.schema.json` (modèle fermé) ; manifeste `balance` 1.3.0
+  (`publie` +1). `immobilisations.tableau.publie` inchangé (bilan : rien à faire). **comptabilité** : le fait consommé
+  (groupe `comptabilite-flux-d-immobilisations`) ; écritures `FLUX` au journal OD : dotations à la fin d'exercice
+  (l'écart seulement), trois écritures par cession à la date de sortie (81x/82x par la classe du bien, 485) ; filtre
+  `fait` += `DOTATIONS_D_INVENTAIRE`, `CESSION_DOTATION`, `CESSION_SORTIE`, `CESSION_PRIX` ; table
+  `imputation-des-flux@1` SN version 3 ; contrôle `IMMOBILISATIONS_ECART_REGISTRE` jugé au mois de clôture de
+  l'exercice ; manifeste `comptabilite` 0.11.0 (`consomme` +1). Aucun droit, aucune route neuve. **A** (FE-159) : les
+  quatre types de fait s'affichent comme les autres ; régénérez vos types.
+
 - **2026-12-01, ordre « g » du lot 8 (suite de STORY-1097 ; demande de D, STORY-1175) — annoncé AVANT la fusion**
   (comptabilité #28 ; fiche `stories/STORY-1097.md`, « Suite du lot 8 », D-1097-15 → 19). **Route neuve**
   `POST /api/v1/dossiers/{d}/exercices/{e}/factures/lots/pieces-du-dossier` (droit `comptabilite:ecriture:saisir`, JSON
