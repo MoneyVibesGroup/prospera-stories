@@ -158,6 +158,32 @@
 - BullMQ 6 refuse un identifiant de tâche qui contient `:` ; il n'a plus `queue.client` (santé par `getJobCounts`).
 - Karapace répond 500 quelques secondes après son démarrage, même `healthy` : relancer.
 
+
+### 1.10 Économiser les tokens (consigne de l'utilisateur, 2026-12-01)
+
+Décidé par l'utilisateur le 01/12 pour **les trois groupes du poste (B, C, D), et pour tous les lots suivants** : « faut
+appliquer cela sur les 3 sessions […] et le futur ». Une sous-session de story coûtait 200 000 à 550 000 tokens, dont
+une part fixe d'environ 100 000 pour la relecture du brief, des journaux et du tracker.
+
+1. **Lire peu, et ciblé.**
+   - Chaque groupe **archive son journal** dès qu'un lot est fini : les sections « État » des lots finis, et les entrées
+     d'avant le lot en cours de « ⚠ Contrats » et de « Réponses », partent telles quelles dans
+     `coordination/journal-groupe-<X>-archives.md`, avec un renvoi dans le journal vivant. Les demandes encore ouvertes,
+     les passations, les questions et les pièges restent dans le journal vivant. B l'a fait le 01/12 (6 189 → 2 143 lignes).
+   - Une sous-session **ne lit jamais en entier** le tracker (`sprint-status.yaml`, plus de 2 Mo), un plan de lot, un
+     document d'épics ni un journal : elle cherche (`grep -n`) et lit seulement la section de sa story, l'état du lot en
+     cours, les pièges, et les demandes qui la nomment. Les archives se lisent par recherche, au besoin.
+   - Les sorties de commandes sont filtrées (`| tail -30`, compteurs de tests) ; les tests se lancent d'abord par
+     chemin de fichier, la suite complète une seule fois, au contrôle final.
+2. **Regrouper les petites demandes.** Les demandes reçues qui sont mécaniques et voisines (recopie de manifeste ou de
+   paquet au catalogue, ligne d'un registre, champ relayé par le BFF) passent **ensemble dans une seule sous-session**,
+   au lieu d'une sous-session chacune. Chaque demande garde sa lettre et sa ligne dans le journal.
+3. **Le modèle selon la tâche.** Les sous-sessions de demandes mécaniques tournent sur **Sonnet** (outil Agent,
+   `model: "sonnet"`) ; les stories, qui demandent du raisonnement (règles métier, contrats, sécurité), gardent le
+   modèle de la session de groupe. En cas de doute, le modèle de la session de groupe.
+4. **Des rapports courts.** Le rapport final d'une sous-session tient en **dix lignes au plus** : PR et SHA, preuves
+   clés (compteurs), décisions principales (numéros D-…), demandes aux autres groupes, verrou rendu, ce qui bloque. Le
+   détail est dans la fiche et le journal, pas dans le rapport.
 ---
 
 ## 2. Groupe A : fiscalité, plateforme, front du cabinet, relecture
