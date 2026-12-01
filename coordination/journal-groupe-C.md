@@ -177,6 +177,20 @@
     → 28 dans la fiche. **B prévenu** (SHA et 0.8.0 pour la recopie). Question au PO D-1109-23 (projection d'une
     jeune société). Suivante : **STORY-1085** (bilan).
 
+12. ✅ **STORY-1085 DONE (01/12)** : bilan **#205** (`174d6bb` sur `dev` ; départ `487d70c`) ; annonce #1196 avant le code
+    et avant la fusion. Ce que la banque exige : **version 1.0 du référentiel `exigences-bancaires-uemoa`** publiée par
+    bilan (D-L8-3, `[ASSUMPTION]` à relire par une banque, 32 exigences, quatre banques) derrière le port
+    `SourceDesExigencesBancaires` (AP-50 l'alimentera) ; version gardée par chaque banque ; six statuts par banque,
+    validités (`dateDocument`), pièces du dossier client lues chez document-service (jeton du membre), sans objet saisi,
+    message et demande au client (rien d'envoyé par le serveur), `PRET` refusé `EXIGENCES_BANCAIRES_INCOMPLETES`, pièces
+    jointes de la lettre de demande par banque (remplace D-1109-24) ; manifeste 0.9.0 (`1eb2b441…`). Preuves :
+    - Node 24 : e2e 52 suites (3 951) sur `aeb380b`, puis 5 suites rejouées sur `a8fc958` (824) ; unitaires 1/2 200 suites (7 943 réussis, 6 sautés), 2/2 200 suites (5 485 réussis, 3 sautés) ; invariant de portée 7/7 ;
+    - mutations 53/53 tuées (51 de la passe, dont une survivante tuée par un test ajouté, plus l’étiquette de D-1085-17) ;
+    - **pile grp-c avec document-service réel : 26/26 contrôles OK (statuts lus chez D avec le jeton du membre, dépôts rangés chez D, CNSS expirée puis remplacée, octets relus à l’identique, lettre signée par banque, PRET refusé par banque ; 0 jeton dans les journaux) ; une première passe a relevé le « : » refusé par D (D-1085-17)**.
+
+    Verrou : 22:15 → 22:27 (Node 24, passe 1), 22:30 → 22:41 (passe 2 et pile), 23:03 → 23:06 (pile), 23:11 → 23:19 (passe finale) ; B et D sont passés entre les passes ; rendu par `trap`, aucun conteneur `grp-c`. D-1085-1 → 17 dans la fiche. **B prévenu** (SHA et 0.9.0 pour la recopie). **→ D** ouverte
+    (e-mail de la demande de pièces, après le lot 8). Suivante : **STORY-1086** (bilan).
+
 ### Lots 6 et 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-C-archives.md` (§ « État — lots 6 et 7 »), pour alléger
@@ -305,6 +319,14 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ D (2026-12-01, STORY-1085, D-1085-9) : `notification-service` — l'e-mail de la demande de pièces au client** —
+  **ouverte, non bloquante, après le lot 8**. Aujourd'hui `POST …/demandes-pieces` enregistre la demande et l'écran ouvre
+  WhatsApp ou la messagerie (`envoi: 'PAR_LE_CABINET'`). Forme proposée : bilan publie un fait
+  `financement.pieces.demandees@1` (dossier, destinataire, objet, texte, pièces) que notification consomme pour envoyer
+  l'e-mail ; la forme exacte se fixe avec D avant le code.
+- **→ B (2026-12-01, STORY-1085) : catalogue — recopier le manifeste `financement` 0.9.0** — à l'annonce de la fusion
+  (SHA de bilan envoyé) : deux lectures de plus dans `routesLectureSeule` (`…/exigences`, `…/demandes-pieces/message`),
+  aucun droit, aucun fait ; empreinte `1eb2b441…f911`.
 - **→ D (2026-12-01, STORY-1104, D-1104-14 et 15) : `document-service` — ranger les documents du dossier de financement**
   — **placée → STORY-1213 de D** (01/12, décision de l'utilisateur : n° 5 bis du lot 8 de D, juste après 1176 ; `main`
   `ddaa2f0`, #1146 ; D prévient C quand c'est servi, rien ne change dans le code d'ici là). Avant : en attente côté D (01/12 : D la classe non bloquante et propose d'en faire sa **STORY-1213** — id
@@ -554,6 +576,12 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← A (2026-11-30, bloc console AP-50 → AP-53, point 1) : publier la version 1 des exigences bancaires et la lire** —
+  ✅ **servie par STORY-1085** (bilan #205, `174d6bb`) : la 1.0 « banque générique UEMOA » est une donnée datée de bilan
+  (`exigences/referentiel-v1.ts`), lue par le port `SourceDesExigencesBancaires` ; un dossier garde la version lue à
+  l'ajout de la banque. Conditions confirmées : `SI_MATERIEL`, `SI_CA_A_JUSTIFIER` ; `SI_JEUNE_SOCIETE` devient
+  `SI_DISPONIBLE` (D-1085-4). Libellés « exercice N-1 » rendus avec l'année. Restent à la console (A, B) : le référentiel
+  éditable au catalogue et l'adaptateur qui remplacera `ExigencesPublieesParBilan`.
 - **← B (2026-12-01, STORY-1147, catalogue #94, journal de B « Demandes » #1110) : le manifeste `declarations` 1.1.0
   refusé par C7** (`MANIFESTE_INVALIDE`, « droit hors du module » : ses droits `fiscalite:declaration:*`, D-979-47) —
   ✅ **servie par B** (ordre « c » de son lot 8, suite de STORY-979 : catalogue **#96**, `dev` `19b9763` ; annonce
@@ -584,6 +612,8 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#205, `dev` `174d6bb`, rebasé sur `origin/dev` `487d70c`)**, conforme
+  à l'annonce ; les comptes de contrôleurs sont quatre nombres d'un même fait (33 et 21 ; 38 et 33 nichés, D-1085-15). B prévenu.
 - **2026-12-01 (STORY-1085), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.9.0
   (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`) ; les
   deux **comptes de contrôleurs** gardés passent à 33 et 38 (contrôleur neuf `FinancementExigencesController`, les deux
@@ -694,6 +724,9 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1085), PUBLIÉ** (bilan #205, `dev` `174d6bb`) — conforme à l'annonce ; manifeste 0.9.0 sha256
+  `1eb2b44184352c5af7d64fa28687c634c8dfdc19c2af4bad62b78f97473bf911`. Précisions : `MOTIF_REQUIS` existait déjà (1105) ;
+  avant la date d'effet de la 1.0, la source rend la première version (D-1085-14). **B** prévenu avec le SHA (recopie).
 - **2026-12-01 (STORY-1085), ANNONCÉ avant le code** — **ce que la banque exige, et ce qu'il manque**
   (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1085.md` (D-1085-1 → 13).
   Manifeste M49 **0.9.0** (sha256 `1eb2b44184352c5af7d64fa28687c634c8dfdc19c2af4bad62b78f97473bf911`) : deux lectures
