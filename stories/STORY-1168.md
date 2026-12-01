@@ -1,6 +1,6 @@
 # STORY-1168 : `zone-franche-togo@1.1` reprend la correction de la cascade des sous-totaux de `@2.2` — une entité en zone franche obtient une liasse `valide: true`
 
-Status: in-progress
+Status: done — **livrée le 2026-12-01** : prospera-bilan-service **#197** (`cdb0f08`, `a64223b` sur `dev`) ; voir « Livraison ».
 Écrite le 2026-12-01 par la sous-session du groupe C juste avant de la coder (lot 8, n° 4 de C,
 `PLAN-LOT-8-2026-11-27.md` §3.1) ; contrat et fichiers communs annoncés avant le code (« ⚠ Contrats » et « ⚠ Communs »
 du journal de C).
@@ -92,9 +92,18 @@ que `AP` (STORY-676). Le contrôle `CASCADE_SOUS_TOTAUX` (678) est **bloquant** 
   d'OpenAPI (fichier commun) sans lien avec la cascade. Nommé, non corrigé ici.
 - **D-1168-5 — Les demandes aux autres groupes**, non bloquantes : → D, le miroir des paquets de `dossier-service`
   (`zone-franche-togo@1.1`, `packageDans: ['bilan-service']`) — sa garde locale `registre-pays.coherence.spec` rougit sur
-  le poste jusque-là ; → B, la transcription `referentiels-packages.snapshot.ts` du catalogue (dix-sept couples) et le
-  **dépôt de la version** au catalogue pour qu'une organisation puisse être octroyée `@1.1` (geste d'exploitation d'un
-  `PLATFORM_ADMIN`, aucun semis ne le fait).
+  le poste jusque-là ; **acceptée**, placée par D juste après sa STORY-1171. → B, la transcription
+  `referentiels-packages.snapshot.ts` du catalogue (dix-sept couples) ; **acceptée**, ordre « d » du lot 8 de B, après la
+  fusion de 1168.
+- **D-1168-6 — Geste de l'utilisateur** : le **dépôt de la version** `zone-franche-togo@1.1` au catalogue
+  (`ReferentielVersion`, par un `PLATFORM_ADMIN` ; aucun semis ne le fait) et son **octroi aux organisations en zone
+  franche**. Tant qu'il n'est pas fait, elles restent servies en `@1.0` et leurs liasses bloquées par
+  `CASCADE_SOUS_TOTAUX`. Aucune migration d'octrois n'est outillée ; ni B ni C ne la font.
+- **D-1168-7 — La garde de nomenclature reçoit ses cas par l'entrée standard** (`gardes-nomenclature.spec.ts`, commun) :
+  la spec passait le plan et la table d'un paquet réel au processus fils par une variable d'environnement ; sous Linux
+  (image Node 24) une variable est bornée à 128 Kio (`E2BIG`), et le plan officiel complet de `@1.1` (1 410 comptes) la
+  dépasse — la suite tombait (« Converting circular structure to JSON »), verte sous Windows. Même script, même
+  verdict ; seul le canal change.
 
 ## Fichiers
 
@@ -110,3 +119,50 @@ sources sont lues, jamais écrites.
 Spec neuve (AC-2 → AC-5) ; specs d'énumération à jour ; suite unitaire complète et e2e du catalogue, de la liasse et des
 contrôles sous Node 24 ; mutations (sources du paquet, pont, registre) rouges sur une assertion ; lint des fichiers
 touchés, `tsc`. Pas de `docker compose up` : aucun module, dépendance ni Dockerfile ne change (§1.5).
+
+## Livraison (2026-12-01)
+
+- **Code** : prospera-bilan-service **#197**, fusionnée en rebase sur `dev` (**`cdb0f08`** le paquet, **`a64223b`** la garde
+  de nomenclature ; head `201c84b`, arbre identique). Partie d'`origin/dev` `e9d89db`, qui n'a pas bougé jusqu'à la fusion
+  (aucun rebase nécessaire ; B n'avait aucun paquet en vol).
+- **Conforme à l'annonce** : un référentiel packagé de plus, `zone-franche-togo@1.1`, sha256
+  `83413c4a77bfd3928ffb5956c0882772ca279496889ef8401a37f932820d4e50` ; `@1.0` (`58e5bc99…`) et les seize autres artefacts
+  identiques à l'octet (le générateur les réécrit à l'identique) ; dix-sept paquets au catalogue ; aucune route, aucun
+  champ, aucun événement, aucune migration. Un commun de plus que l'annonce : `gardes-nomenclature.spec.ts` (D-1168-7).
+- **Fichiers** : `scripts/referentiels/build.mjs` (une entrée) ; `src/modules/bilan/referentiel/assets/zone-franche-togo-1.1.json`
+  (neuf) ; `referentiel-registry.ts`, `regles-consolidation-registry.ts` (pont) ; `etats/zone-franche-togo-1.1.spec.ts`
+  (neuf, 23 tests) ; mis à jour : `meta-complete.spec.ts`, `referentiels-additionnels-coherence.spec.ts` (empreinte, CC1 →
+  CC3 en classe 9), `referentiel-catalogue.spec.ts` (17), `regles-consolidation-registry.spec.ts`,
+  `inventaire-marqueur.spec.ts`, `gardes-nomenclature.spec.ts` (le paquet passe la garde ; cas par l'entrée standard),
+  `projection/fiscalite-loader.spec.ts`, `projection/impot.spec.ts` (même résolution fiscale que `@1.0`),
+  `test/referentiels-catalogue.e2e-spec.ts` (17).
+- **Preuves** :
+  - Mesure (spec neuve, vrais paquets) : cas du ticket de 1118 sous `@1.1` : `AM`/`AI`/`AZ` 600 000, `BZ` = `DZ` = 800 000,
+    `CASCADE_SOUS_TOTAUX` `OK`, **`valide: true`** ; sous `@1.0` : `AZ` 0, seul `CASCADE_SOUS_TOTAUX` en échec. Entité aux
+    quatre rubriques : `AD` 500 000, `AI` 3 100 000, `AP` 300 000, `AQ` 900 000, `AZ` 4 800 000, `BZ` = `DZ` = 6 550 000,
+    **`valide: true`** ; sous `@1.0` : `AZ` 300 000, `BZ` 2 050 000. 185/188 en `BJ`/`DM` (au lieu de `DA`), 404 en `DJ`,
+    413 et 415 en `BI` (sans poste sous `@1.0`). Présentation égale à `@2.4` bloc par bloc ; paquet fiscal égal à `@1.0`.
+  - **Node 24** (étage `verification`, image de l'archive LF de `201c84b`, sous le verrou) : unitaires **376/376 suites,
+    12 978 tests verts (9 ignorés)** en deux moitiés `--shard` (188 suites, 7 696 tests, 877 s ; 188 suites, 5 282 tests,
+    899 s) ; e2e **45/45 suites, 3 592 tests**, 121 s, aucun rouge.
+  - Node 25 (local) : référentiel, états, prévisionnel, consolidation 125/128 suites, 8 228 tests (les 3 restantes
+    chargent le client Kafka natif : Node 24 seulement).
+  - **Mutations 9/9** (régénération de l'artefact et registre réépinglé à chaque fois, pour rougir sur l'assertion) :
+    présentation de `@1.0` entière (13 tests rouges : AC-2 → AC-5), présentation de `@2.2` (9 : AC-2, AC-5 sur
+    185/413…), plan de `@2.3` (AC-2), paquet fiscal du droit commun (AC-2 et `impot.spec`), norme qui cite `@2.1` (AC-2),
+    pont de consolidation sans `@1.1` (14) ; **refusées par les gardes du générateur** : table de `@2.1` ou de `@2.3` sur
+    le plan complet (garde de nomenclature de 1118 : 4041, 4042… sans poste), notes de `@2.1` (renvois sans note).
+  - Lint des fichiers touchés 0 ; `tsc` 0 ; `node --check` du générateur. Sans `docker compose up` : aucun module,
+    dépendance ni Dockerfile ne change (§1.5) ; le bout en bout du catalogue est prouvé en vrai HTTP (e2e).
+  - **Verrou Docker** : 03:49 → 04:15 (première suite complète : dépassement du `timeout` de 25 min sous la charge du
+    poste, et `gardes-nomenclature` tombée, D-1168-7), puis 04:18 → 04:33, 04:33 → 04:48, 04:48 → 04:51 (attente de B de
+    04:15 à 04:18). Rendu par le `trap` à chaque fois ; aucun conteneur `grp-c` restant, image de vérification supprimée.
+
+## Nommé, non fait
+
+- **Geste de l'utilisateur** (D-1168-6) : déposer `zone-franche-togo@1.1` au catalogue et l'octroyer aux organisations
+  en zone franche ; jusque-là elles restent en `@1.0`.
+- → B, ordre « d » : la transcription du catalogue (17 couples) ; → D, après 1171 : le miroir de `dossier-service`.
+- Le texte d'OpenAPI de `brutN` (D-1168-4).
+- La garde de nomenclature de la spec ne joue toujours pas `syscohada-revise@2.4` ni `smt-togo@1.1` (paquets de B) ;
+  le canal par l'entrée standard le permet désormais.

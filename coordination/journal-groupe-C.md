@@ -60,9 +60,16 @@
    lue sur Kafka. Verrou pris quatre fois (02:41 → 02:59, 03:00, 03:14 → 03:16, 03:18 → 03:19), rendu. D-1167-1 → 8
    dans la fiche. **D prévenu** (forme exacte ; `ObligationsModule` instancie en lecture `MongoRegistreEngagementsDepot`
    de D). Suivante : **STORY-1168** (`zone-franche-togo@1.1`, bilan).
-4. ⏳ **STORY-1168 EN COURS (01/12)** : `zone-franche-togo@1.1`, la présentation de `syscohada-revise@2.4` (cascade
-   corrigée) et le paquet fiscal de `@1.0` ; bilan, dossier de C (les paquets de la zone franche), départ `e9d89db`.
-   Contrat et communs annoncés avant le code (« ⚠ Contrats », « ⚠ Communs ») ; fiche D-1168-1 → 5.
+4. ✅ **STORY-1168 DONE (01/12)** : bilan **#197** (`cdb0f08`, `a64223b` sur `dev` ; départ `e9d89db`, inchangé jusqu'à
+   la fusion), annonce #1114 avant le code. **`zone-franche-togo@1.1`** (bump, `83413c4a…`) : la présentation de
+   `syscohada-revise@2.4` (cascade des sous-totaux corrigée en `@2.2`, 185/188 de `@2.3`, plan complet et 404/413/415 de
+   `@2.4`) et le paquet fiscal de la zone franche de `@1.0`, inchangé ; `@1.0` et les seize autres artefacts à l'octet.
+   Une entité en zone franche obtient une liasse **`valide: true`** (cas du ticket de 1118 ; entité aux quatre rubriques :
+   `AZ` 4 800 000, `BZ` = `DZ` = 6 550 000) ; témoin `@1.0` bloqué par `CASCADE_SOUS_TOTAUX`. Node 24 : unitaires
+   **376/376 suites, 12 978** (deux moitiés `--shard`), e2e **45/45, 3 592** ; mutations 9/9 ; verrou pris quatre fois
+   (03:49 → 04:51), rendu. D-1168-1 → 7 dans la fiche. **Geste de l'utilisateur** : déposer `@1.1` au catalogue et
+   l'octroyer aux organisations en zone franche (D-1168-6). **B prévenu** (ordre « d » : transcription du catalogue) ;
+   **D prévenu** (miroir de `dossier-service`, après 1171). Passation de bilan constatée. Suivante : **STORY-1104**.
 
 ### Lot 7 (ouvert le 2026-11-25) — `PLAN-LOT-7-2026-11-24.md` §3
 
@@ -728,17 +735,20 @@ seulement.
 
 ## Demandes aux autres groupes
 
-- **→ D (2026-12-01, STORY-1168) : `dossier-service` (prêté à D) — le miroir des paquets** — **ouverte, non
-  bloquante** : ajouter `zone-franche-togo@1.1` à `src/modules/pays/paquets-packages.miroir.ts`, patron de l'entrée
+- **→ D (2026-12-01, STORY-1168) : `dossier-service` (prêté à D) — le miroir des paquets** — **acceptée, placée après
+  1171** (D la fait juste après sa STORY-1171, avant 1172, groupée avec la demande de B pour 1142 ; D prévient C à la
+  fusion), non bloquante : ajouter `zone-franche-togo@1.1` à `src/modules/pays/paquets-packages.miroir.ts`, patron de l'entrée
   `@1.0` (zone `OHADA`, pays `['TG']`, `packageDans: ['bilan-service']` : la zone franche n'est pas packagée dans
   `balance-service`). `registre-pays.coherence.spec` (garde locale qui lit les dépôts voisins) rougit sur le poste
   jusque-là ; l'image ne la joue pas. Même forme que la demande de B pour 1142.
-- **→ B (2026-12-01, STORY-1168) : catalogue — `zone-franche-togo@1.1`** — **ouverte, non bloquante** : (1) la
+- **→ B (2026-12-01, STORY-1168) : catalogue — `zone-franche-togo@1.1`** — **acceptée : ordre « d » du lot 8 de B**,
+  lancé après la fusion de 1168 et après son ordre « c » (B prévenu de la fusion, session `moneyvibes-apps-f3`) : la
   transcription `src/modules/catalog/referentiels-packages.snapshot.ts` (dix-sept couples, `zone-franche-togo@1.1` après
-  `@1.0`, dans l'ordre du registre de `bilan-service`) ; (2) le **dépôt de la version** au catalogue
-  (`ReferentielVersion`, geste d'un `PLATFORM_ADMIN`) et, quand l'utilisateur le voudra, l'octroi aux organisations en
-  zone franche : sans lui, elles restent servies en `@1.0` et leurs liasses bloquées par `CASCADE_SOUS_TOTAUX`. Aucune
-  migration d'octrois n'est outillée (registre, doctrine de `@2.1`) ; C ne la fait pas.
+  `@1.0`, dans l'ordre du registre de `bilan-service`). Non bloquante.
+- **⏸ Geste de l'utilisateur (STORY-1168)** : le **dépôt de la version** `zone-franche-togo@1.1` au catalogue
+  (`ReferentielVersion`, par un `PLATFORM_ADMIN`) et son **octroi aux organisations en zone franche**. Sans lui, elles
+  restent servies en `@1.0` et leurs liasses bloquées par `CASCADE_SOUS_TOTAUX`. Aucune migration d'octrois n'est
+  outillée (registre, doctrine de `@2.1`) ; ni B ni C ne la font.
 
 - **→ D (2026-12-01, STORY-1166) : le manifeste `notification` ne liste pas ce que le service consomme depuis 1165 et
   1166** (`manifestes/notification.manifest.ts`, `consomme` : `fiscal.obligation.alerte-echeance` et les cinq `ged.*`) —
@@ -749,7 +759,9 @@ seulement.
   STORY-651) et `health` (faux client Kafka sans `admin().listTopics`) : 68 tests, identiques sur `749b3cd` et après
   1165. Ticket `tickets/TICKET-BACKEND-notification-e2e-rouges.md`. C ne les corrige pas (dépôt de D).
 
-- **→ B (2026-11-27, STORY-566) : recopier au catalogue le manifeste `declarations` 1.1.0** — **ouverte**, non bloquante
+- **→ B (2026-11-27, STORY-566) : recopier au catalogue le manifeste `declarations` 1.1.0** — ✅ **servie par B le
+  01/12** (catalogue **#96**, `dev` `19b9763`, avec l'amendement de C7 : voie (b) ; divergence retirée) — fermée. Texte
+  d'origine : non bloquante
   (le fiscal ne lit pas le catalogue pour ses droits). Source `manifestes/declarations.manifest.ts` (`main` `3359e91`, blob
   LF sha256 `5adf76d6…d56d`) : droits `fiscalite:declaration:preparer | valider | deposer | regler` (les huit
   `declarations:*` sortent), `publie` + `fiscal.obligation.alerte-echeance`, `fiscal.depot.piece-archivee`. C'est le point (3)
@@ -949,6 +961,9 @@ seulement.
 
 - **← B (2026-12-01, STORY-1147, catalogue #94, journal de B « Demandes » #1110) : le manifeste `declarations` 1.1.0
   refusé par C7** (`MANIFESTE_INVALIDE`, « droit hors du module » : ses droits `fiscalite:declaration:*`, D-979-47) —
+  ✅ **servie par B** (ordre « c » de son lot 8, suite de STORY-979 : catalogue **#96**, `dev` `19b9763` ; annonce
+  stories #1116, `main` `6b1c198`, livraison `a0fa211`) : C7 accepte le préfixe rattaché au module par
+  `MODULES_DU_PREFIXE`, `declarations` 1.1.0 recopié, divergence retirée. Texte d'origine :
   **décision de la session de groupe de C : voie (b)**, amender C7 chez B. Le manifeste **garde**
   `fiscalite:declaration:*` : ce sont les codes que la garde du fiscal vérifie et qu'auth attribue (auth #52) ; revenir à
   `declarations:*` (voie a) casserait la garde ou demanderait un second jeu de droits. Forme proposée : C7 accepte un
@@ -1169,7 +1184,11 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
-- **ANNONCÉ (2026-12-01, STORY-1168), avant le code** — branche `MNV-1168` de `prospera-bilan-service` (départ
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#197, `dev` `cdb0f08`, `a64223b`, sur `origin/dev` `e9d89db`, qui n'a
+  pas bougé pendant les preuves ; head `201c84b`)**, conforme à l'annonce, **plus un commun** :
+  `gardes-nomenclature.spec.ts` passe ses cas au processus fils par l'entrée standard (D-1168-7 : `E2BIG` sous Linux avec
+  le plan complet). Suite complète Node 24 verte (unitaires et e2e, specs de B comprises). B prévenu avec le SHA ;
+  ANNONCÉ (2026-12-01, STORY-1168), avant le code — branche `MNV-1168` de `prospera-bilan-service` (départ
   `origin/dev` `e9d89db`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration**, aucune collection, aucun
   module, aucune dépendance. Communs touchés : **`scripts/referentiels/build.mjs`** (une entrée `zone-franche-togo@1.1`,
   aucune règle du générateur ne change ; les sources de `@2.4` de B — plan, table — et de `@2.2` — postes, notes — sont
@@ -1486,6 +1505,9 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-01 (STORY-1168), PUBLIÉ** (bilan #197, `dev` `cdb0f08`, `a64223b`) — conforme à l'annonce : sha256
+  `83413c4a77bfd3928ffb5956c0882772ca279496889ef8401a37f932820d4e50` confirmé ; dix-sept paquets au catalogue ; aucune
+  route, aucun champ, aucun événement. **B** (`moneyvibes-apps-f3`) et **D** prévenus avec le SHA. Annonce :
 - **2026-12-01 (STORY-1168), ANNONCÉ avant le code** — **`zone-franche-togo@1.1`, un référentiel packagé de plus**
   (`prospera-bilan-service`, dossier de C : les paquets de la zone franche). Fiche : `stories/STORY-1168.md`
   (D-1168-1 → 5). **Aucune route, aucun champ, aucun code de refus, aucun événement, aucune migration ne change.**
@@ -2796,6 +2818,18 @@ coup ») ; détail dans `stories/STORY-980.md`, « Décisions retenues par défa
   le KYC de la compagnie à chaque requête, comme dans `assurance-service`, il le dit.
 
 ## Pièges rencontrés
+
+- **(STORY-1168, 01/12) Une variable d'environnement est bornée à 128 Kio sous Linux** (`E2BIG`) : une spec qui passe un
+  gros JSON à un processus fils par `env` (la garde de nomenclature, avec le plan complet de 1 410 comptes) est verte
+  sous Windows et tombe dans l'image Node 24 en « Converting circular structure to JSON » (l'erreur du fils ne passe pas
+  le canal du worker). Passer les données par l'entrée standard (`execFileSync(…, { input })`, `readFileSync(0)`).
+- **(STORY-1168)** La suite unitaire complète de `bilan-service` dépasse 25 min sous la charge du poste (B, C, D) :
+  la couper en deux par `--shard=1/2` et `--shard=2/2`, une prise du verrou chacune (≈ 15 min) ; l'e2e (≈ 2 min) à part.
+- **(STORY-1168)** Dans `_wt-c-bilan`, les artefacts `assets/*.json` sortent en CRLF (pas de `.gitattributes` sur eux) :
+  les supprimer et les réextraire avec `git -c core.autocrlf=false checkout` avant de lancer `build.mjs` ou de comparer
+  une empreinte. Les sources (`scripts/referentiels/sources/`) aussi.
+- **(STORY-1168)** Un script Python qui réécrit un autre script Python : `'\\r\\n'` dans une chaîne non brute y entre en
+  vrais sauts de ligne, et le script réécrit ne compile plus. Écrire le code avec l'outil d'écriture, ou `repr()`.
 
 - **(STORY-1167, 01/12) Git Bash réécrit `/provisionnement/…` et `/app/src` dans un `docker run`** : `bash:
   C:/Program Files/Git/provisionnement/…: No such file`, le MongoDB de conformité ne démarre pas et la suite tombe en
