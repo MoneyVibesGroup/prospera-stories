@@ -226,6 +226,12 @@
   - **Preuves** : Node 24 (étage `verification`, archive `5e157fc`) : unitaires 132/132 suites (1 673 tests), e2e 20/20 (287), `tsc` du build. Node 25 : unitaires du rangement 75, e2e du rangement 22/22 (dont 401 pour le jeton d'un membre et d'un client, 20 Mio passent, 20 Mio + 1 refusés annoncés ou par morceaux, envoi coupé en plein flux sur une vraie socket, lecture croisée, OpenAPI), recensement de la portée ; lint des fichiers touchés. **Mutations 45/45** rouges (quatre qui cassaient la compilation, `noUnusedLocals`, réécrites ; la seule survivante, les bornes du répertoire ZIP, tuée par un test de plus, `95a9466`). Pile `grp-d` (auth `3e80e3b`, document `5e157fc`, image runtime avec LibreOffice) : auth et document healthy (§1.5) ; preuve HTTP **42/42** sur MongoDB et MinIO réels — vrais jetons (associée, client d'audience `espace-client`) refusés `401` comme l'absence de jeton, lecture croisée (autre organisation, autre dossier : 404 au corps identique, retrait refusé, fichier intact), 20 Mio tout juste relus à l'identique, 20 Mio + 1 annoncés (413, connexion fermée) et par morceaux (413), envoi coupé à 3 Mio sur 8 (aucune référence), macros et JSON refusés (415), URL signée qui rend l'original et refusée si la signature change, **DOCX et XLSX convertis par LibreOffice en vrais PDF** (trois aperçus simultanés, dont deux du même DOCX : une seule conversion, 17 s), aperçu gardé, téléchargement d'origine intact, idempotence (201, 200, 409 ; deux envois simultanés de la même clé : une seule référence, index unique réel), retrait (204, 410, objet converti effacé, trace `RETIRE`), clé rejouée sur une référence retirée (409), dossier archivé puis absent du read-model (lire servi, ranger 404) ; **objets dans le bucket : 8 pour 8 attendus** (rien à moitié rangé) ; **0 secret sur 17** dans les journaux des deux conteneurs, aucun nom ni contenu journalisé. Image : 1,63 Go (1,05 avant : **+575 Mo**, plus que les 350 estimés en D-1213-10). Verrou Docker : 12:20 → 12:23 (Node 24) et 12:23 → 12:39 (pile), rendus par `trap`, B et C prévenus ; aucun conteneur `grp-d`.
   - **→ C** : prévenue (PR, SHA, mode d'emploi de l'adaptateur et de la reprise : fiche, « Livré » ; D-1213-12).
   - **Suivante : STORY-1177** (les relances de la demande, et les notifications du client ; `prospera-notification-service`), puis 1212.
+- **STORY-1177** 🚧 — les relances de la demande de pièces, et les notifications du client (`document-service`,
+  `prospera-notification-service`, `auth-service` prêté) : fiche `stories/STORY-1177.md` (D-1177-1 → 16, Q-D-44, 45),
+  annoncée avant le code (cette PR de docs). Voie (a) : faits `document.demande-de-pieces.creee` et `.relancee` publiés
+  par l'outbox de `document-service` (schémas sources dans le dépôt, patron `ged.*` : rien dans `prospera-plateforme`),
+  planificateur chez l'émetteur (arrêt structurel sur satisfaite ou close), destinataires lus à `auth-service` au moment
+  du fait (route interne neuve), cloche, e-mail et SMS. La cloche du client sous son jeton : nommée pour 1179 (D-1177-14).
 
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
@@ -311,6 +317,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 - Lot 1 (frontend) : rien n'a été écrit ; `frontend-admin-panel` n'est tenu par personne pendant le lot 2.
 
 ## Passations
+
+- **`auth-service` (prêté par B à D) — STORY-1177 (2026-12-01), annoncé avant le code** : une route interne neuve
+  `GET /api/v1/interne/acces-client/destinataires` (module `acces-client`, garde dédiée au secret
+  `ACCES_CLIENT_JETON_NOTIFICATION`, variable d'environnement neuve ; aucune collection, aucun droit, aucun fait, aucune
+  migration). À rendre avec le reste du prêt ; la PR et son SHA seront écrits ici à la fusion.
 
 - **← C : `prospera-notification-service` RENDU (2026-12-01, fin de STORY-1166) — constaté par D le 01/12**
   (sous-session des demandes de C) : `origin/dev` = **`ee1a931`**, exactement le SHA écrit par C (« Passations » de son
@@ -1543,6 +1554,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-01, STORY-1177, avant le code)** — `document-service` (titulaire D, D-L8-1) : `app.module.ts`
+  (aucun module neuf attendu : le planificateur et la règle vivent dans `DemandesDePiecesModule`, qui importe l'outbox
+  et la file), `contrat/schemas/` (deux schémas neufs) et `contrat/ORIGINE-DES-SCHEMAS.json`, configuration
+  (`DEMANDES_RELANCES_SECONDES`), le recensement de la portée (trois routes neuves). `prospera-notification-service`
+  (titulaire D) : `app.module.ts` (module `demandes-de-pieces`), configuration et `.env.example` (`AUTH_BASE_URL`,
+  `AUTH_JETON_ACCES_CLIENT`, `AUTH_DELAI_MS`, `KAFKA_DEMANDES_DE_PIECES_GROUP_ID`), gardes d'inventaire (consommateurs,
+  modèles système, porteur de secret, aucun secret sur le bus). `auth-service` (prêté, « Passations ») : configuration
+  (`ACCES_CLIENT_JETON_NOTIFICATION`), module `acces-client`. `prospera-stories` : manifeste `notification` 1.2.0
+  (`consomme` + les deux faits) → B : recopie au catalogue. Aucune dépendance npm, aucun Dockerfile, aucune migration.
+
 - **FUSIONNÉ (2026-12-01, prospera-ocr-service#48, `dev` `95a9466`), conforme à l'annonce (LibreOffice : +575 Mo, non +350) ; ANNONCÉ (2026-12-01, STORY-1213, avant le code)** — `document-service` (titulaire D, D-L8-1) : **`app.module.ts`**
   (module neuf `RangementModule`, hors de `ged`), **`Dockerfile`** (étage `runtime` : LibreOffice sans interface,
   `libreoffice-writer-nogui`, `libreoffice-calc-nogui`, polices Liberation et DejaVu, environ +350 Mo, D-1213-10), la
@@ -1813,6 +1834,19 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-01, STORY-1177, avant le code) — les relances de la demande de pièces** (fiche
+  `stories/STORY-1177.md`, D-1177-6 → 12) : faits v1 `document.demande-de-pieces.creee` (`organisationId`, `dossierId`,
+  `demandeId`, `echeance`, `attendues`) et `document.demande-de-pieces.relancee` (+ `recues`, `mode` AUTO | MANUELLE,
+  `rang`, `jour`, `joursAvantEcheance`), sans motif, libellé, nom ni coordonnée ; routes `GET|PUT
+  /api/v1/demandes-de-pieces/regle-de-relance` (PUT : associé ; `{ avantJours 0–30 | null, apresJours 0–30,
+  intervalleJours 1–30, relancesMax 0–10 }`, défauts 3, 2, 7, 3) et `POST /api/v1/dossiers/{d}/demandes-de-pieces/{id}/relance`
+  (`409 DEMANDE_FERMEE`, `409 RELANCE_DEJA_FAITE`) ; vue de la demande + `relances { faites, derniere?, prochaine? }`
+  (ajout) ; `auth-service` : `GET /api/v1/interne/acces-client/destinataires?organisationId=&dossierId=` →
+  `{ destinataires: [{ userId, role, telephone? }] }` (secret de `notification`) ; modèles système
+  `demande-de-pieces-a-deposer`, `demande-de-pieces-relance`, `demande-de-pieces-en-retard` (in-app, email, sms ; fr, en).
+  Pour 1179 (BFF) : la règle, la relance manuelle et la vue s'appellent telles quelles ; la cloche du client reste à
+  ouvrir à l'audience `espace-client` (D-1177-14).
+
 - **PUBLIÉ (2026-12-01, prospera-ocr-service#48, `dev` `95a9466`) conforme à l'annonce amendée (D-1213-14 → 17) ; ANNONCÉ (2026-12-01, STORY-1213, avant le code) — le rangement des documents du dossier de financement**
   (`document-service`, hors de `ged` ; demande de C, D-1104-14 et 15). Fiche `stories/STORY-1213.md`, D-1213-1 → 12.
   Routes de **service** (jeton de service seulement : tout jeton d'utilisateur, du cabinet ou d'un client, `401
@@ -2009,6 +2043,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Questions à l'utilisateur ou au PO
+
+- **Q-D-45 (2026-12-01, STORY-1177, choix par défaut appliqué) — un client invité par SMS reçoit-il le SMS en plus de
+  l'e-mail et de la cloche ?** Défaut : oui (le cabinet a choisi le SMS pour le joindre).
+- **Q-D-44 (2026-12-01, STORY-1177, choix par défaut appliqué) — un client invité qui n'a pas encore activé son compte
+  reçoit-il la demande et ses relances ?** Défaut : non (seuls les comptes activés ; l'invitation et ses renvois sont
+  son chemin d'entrée ; il voit les demandes ouvertes à son arrivée).
 
 - **Q-D-43 (2026-12-01, STORY-1176, choix par défaut appliqué) — une demande satisfaite est-elle définitive (une
   pièce mal rangée se corrige par une demande neuve), et une demande close disparaît-elle de l'espace du client ?**
