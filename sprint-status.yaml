@@ -1902,12 +1902,18 @@ reserved_ranges:
       D-L8-1), aucune migration. AVANT : RÉSERVÉ (A, 21/11) — décision de l'utilisateur 21/11 : plan mensuel exigé pour une
       jeune société. Valeurs de référence : ouverture 765 910 au 01/04/2026, décembre 2 772 076. 5 pts.
   - range: "STORY-1111"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 9 — les aides à la décision : hypothèses suggérées depuis l'historique, projection créée depuis l'historique, crédibilité, montant soutenable, simulation de différé, scénario prudent ; bilan-service, moteur du prévisionnel. Écran : FE-157."
     source_doc: "prospera-stories/stories/STORY-1111.md"
     reserved_on: "2026-11-21"
     note: >
-      EN COURS le 2026-12-01 — fiche mise à jour avant le code (D-1111-10 → 23) ; contrat annoncé (« ⚠ Contrats » du
+      🏁 DONE le 2026-12-01 — prospera-bilan-service#202 (dev afcc941 ; départ 88bad83) ; annonces « ⚠ Contrats » et
+      « ⚠ Communs » avant le code (docs #1167, #1171). Suggestions depuis l'historique, projection construite et retenue
+      d'office, crédibilité, montant soutenable (22 284 000) et ajustement réversible, différé simulé (250 000 / 731 891 /
+      7 239 405), prudent et comparaison (TRESORERIE_NEGATIVE_PRUDENT), verdicts, PROJET_DES_L_ACQUISITION, manifeste 0.7.0.
+      unitaires Node 24 391 suites (13 246 réussis, 9 sautés ; l'invariant OpenAPI rouge corrigé au 2e commit, rejoué vert), e2e Node 24 50 suites (3 846/3 846), e2e neufs 9/9, mutations 37/38 tuées (1 équivalente), compose up grp-c sain.
+      Ouvert : → B recopie 0.7.0 ; jeune société avec STORY-1109. Lot 8 de C, n° 9. Suivante : STORY-1109.
+      AVANT : EN COURS le 2026-12-01 — fiche mise à jour avant le code (D-1111-10 → 23) ; contrat annoncé (« ⚠ Contrats » du
       journal de C) : suggestions, projection depuis l'historique, crédibilité, montant soutenable (et ajustement
       réversible), simulation du différé, prudent et comparaison, verdicts des indicateurs, manifeste M49 0.7.0 ; communs
       annoncés (« ⚠ Communs », D-L8-1), aucune migration. AVANT : RÉSERVÉ (A, 21/11). Valeurs de référence de la maquette :

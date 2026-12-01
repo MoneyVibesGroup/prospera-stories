@@ -1,6 +1,7 @@
 # STORY-1111 : Les aides à la décision — hypothèses tirées de l'historique, crédibilité, montant soutenable, différé, scénario prudent
 
-Status: in-progress (groupe C, lot 8, n° 9, 01/12 : D-1111-10 → 23 décidées avant le code) — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
+Status: done — **livrée le 2026-12-01** (groupe C, lot 8, n° 9) : `prospera-bilan-service` #202 (`dev` `afcc941`) ; contrat
+annoncé avant le code (#1167, #1171), décisions D-1111-10 → 23 — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
 (PR #741). Non slottée : à placer au prochain plan.
 
 **Service :** `prospera-bilan-service`, module `financement` et moteur du prévisionnel · **Points :** 13
@@ -271,6 +272,58 @@ fixes, par exercice) : rien n'y sépare l'activité actuelle du projet. La trés
   25 000 000 à 12 % sur 48 mois, dette existante) : chiffres d'affaires **40 048 000 / 48 096 144 / 50 144 432**, différé de
   6 mois **250 000 / 731 891 / 7 239 405** — identiques à la fiche, au franc ; les autres valeurs (couvertures, trésorerie,
   soutenable, prudent) sont recalculées par le moteur et publiées à la livraison (la maquette se corrige, comme en 1110).
+
+## Livraison (2026-12-01) — groupe C, lot 8, n° 9
+
+- **Code** : `prospera-bilan-service` **#202** (`dev` **afcc941** : `98b0e8f`, `d32899b`, `afcc941` ; head `8a08ed8`, départ
+  `88bad83` inchangé jusqu'à la fusion, arbre identique). Dossiers de C : `src/modules/financement` (`aides/`,
+  `financement-aides.controller.ts`, `dto/aides*.dto.ts`, le `verdict` de `indicateurs-dette.ts`, `scenarioPrudent` et `aides`
+  du dossier, la part du projet dans `tresorerie/`, `SansEcritureFinancement` de la garde, les codes de `financement.refus.ts`)
+  et `modules/bilan/projection/projection.service.ts` (le simulateur). Communs annoncés (#1167, #1171) : `bilan.module.ts`
+  (export de `JeuHypothesesService`), les gardes de compte (36 contrôleurs, 31 nichés ; e2e de portée 31, hors consolidation
+  19), `src/openapi-schemas-uniques.invariant.spec.ts` (`verdict`), la copie à l'octet du manifeste 0.7.0 (`ac02bb8e…`) et son
+  `ORIGINE.json` (`04f8bdc`). Aucune migration, aucune dépendance.
+- **La référence recalculée** (D-1111-23 ; Ets Kossi sur le vrai moteur, impôt du paquet togolais) :
+
+  | | 2026 | 2027 | 2028 |
+  |---|---:|---:|---:|
+  | Chiffre d'affaires (= fiche) | 40 048 000 | 48 096 144 | 50 144 432 |
+  | Résultat net | 1 876 364 | 3 453 497 | 4 151 720 |
+  | Capacité d'autofinancement | 8 426 364 | 10 403 497 | 11 501 720 |
+  | Couverture du service de la dette | **1,8094** | **1,5206** | **1,608** |
+  | Trésorerie au 31/12 | 2 897 678 | 4 891 155 | 7 746 604 |
+  | Couverture prudente | 1,258 | **1,0227** | 1,0447 |
+  | Trésorerie prudente au 31/12 | 43 267 | **−2 006 976** | −3 679 017 |
+  | Résultat net prudent | −1 292 294 | −719 086 | −434 062 |
+
+  Montant soutenable **22 284 000** (apport 8 966 000, 28,7 % ; mensualité 586 823 ; couverture minimale 1,6852 ; capacité
+  2026 **150**), à 22 285 000 la capacité tombe à −1 764 : la seconde condition mord, comme dans la fiche (demande : capacité
+  −5 213 638). Différé de 6 mois : **250 000 / 731 891 / 7 239 405** (= fiche), couverture 2026 3,0282 (sans : 1,8094),
+  trésorerie prudente la plus basse −2 885 655 en 2028 (sans : −3 679 017). Crédibilité : les six repères de la maquette
+  (trois verts, marge du camion et CA du camion ambre, apport vert). Trésorerie mensuelle : `PROJET_DES_L_ACQUISITION`,
+  avril 2026 = 1 337 333 + 2 666 666 de ventes, décembre égal au plan (2 897 678).
+- **Preuves** :
+  - unitaires (Node 25, par chemin) : `aides/regles-aides.spec.ts` 20 (chaque repère à ses deux bornes et dans les deux sens,
+    motifs de l'historique, compilation, prudent, les deux conditions du soutenable, dichotomie, verdicts),
+    `aides/aides-decision.service.spec.ts` 18 sur le **vrai moteur** (AC-1 au franc, compilation exacte, AC-2, AC-3 et la
+    monotonie, aucune écriture pendant les essais, ajuster puis revenir, AC-4 octet pour octet, AC-5, la trésorerie
+    mensuelle) ; `indicateurs-dette.spec.ts` mis à jour (verdict) ;
+  - e2e `test/financement-aides.e2e-spec.ts` **9/9** (vraies gardes, vrais services, vrai `ProjectionService` ; le dossier par
+    l'API ; AC-1 → AC-6, `LECTURE_SEULE` : la simulation passe, la création est refusée 403 `ABONNEMENT_EXPIRE`, l'OpenAPI) ;
+  - Node 24 (image `verification`, archive LF de `c3da993`) : unitaires **391 suites (13 246 réussis, 9 sautés, 1 rouge :
+    l'invariant des schémas OpenAPI, qui ne connaissait pas `verdict` — corrigé au commit `d32899b`)**, e2e **50 suites
+    (3 846/3 846)** ; les suites touchées ensuite rejouées sous Node 24 sur `eb69479` puis `8a08ed8` : 3 suites, 46/46 ;
+  - mutations : **37/38 tuées** ; une **équivalente**, justifiée : retirer `if (haut × 1 000 ≥ demande) haut −= 1` ne change
+    rien, l'essai de la demande est mémorisé (il a échoué) et la dichotomie l'écarte de même ; deux survivantes de la première
+    passe tuées par des tests ajoutés (un CA ambre rend les pièces exigibles ; la construction ne vaut que pour son jeu) ;
+  - `docker compose -p grp-c up` de bilan depuis l'image de HEAD (§1.5 : module Nest changé) : sain (healthy, /health mongodb
+    et kafka up) ; les huit routes 401 sans jeton et dans l'OpenAPI ; verrou pris trois fois (13:08 → 13:23, 13:39 → 13:41,
+    13:47 → 13:52), rendu, aucun conteneur `grp-c` restant ;
+  - lint des fichiers touchés, `tsc` vert.
+- **Ouvert** : recopie de `financement` 0.7.0 au catalogue → **B** (SHA `afcc941` envoyé à la fusion) ; à **A** (FE-157) : les
+  formes de D-1111-12 → 19, la référence recalculée ci-dessus, les investissements de maintenance de la maquette sont des
+  valeurs de démonstration (`MAINTENANCE_NON_SAISIE`), « 150 % du CA 2025 » au lieu de « +150 % » ; la jeune société
+  (origine `QUESTIONNAIRE`) → **STORY-1109** ; les seuils par banque → STORY-1085.
 
 ## Hors périmètre
 
