@@ -1171,6 +1171,21 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-01, STORY-1144 (lot 8, n° 5) — l'encaissement affecté propose son écriture de trésorerie, annoncé AVANT
+  la fusion du code** (fiche `stories/STORY-1144.md`, D-1144-1 → 11). **paiement** : `paiement.encaissement.affecte@1`
+  (topic inchangé, aucun consommateur jusqu'ici) est publié une fois par encaissement devenu certain sur une créance
+  (`NOTIFICATION`, `VALIDATION`, `MANUELLE`) et porte le canal (`moyen`, `fournisseur`, `methode`), les quatre montants,
+  `supportesPar`, `sourceFrais`, `survenuLe`, `affecteLe` ; les cinq champs d'aujourd'hui restent ; schémas neufs
+  `paiement.encaissement.affecte.json` et `paiement.encaissement.annule.json` (ce dernier décrit le fait publié, aucun
+  code changé) ; manifeste `paiement` 1.4.0 (`publie` : `paiement.encaissement.affecte@1`). **comptabilité** : les deux faits
+  consommés (groupe `comptabilite-flux-de-paiement`), écriture `FLUX` au brouillard (trésorerie du canal, frais 63x,
+  client de la facture avec sa référence), contre-passation proposée d'un encaissement annulé validé ; filtre `fait` +=
+  `ENCAISSEMENT_AFFECTE`, `ENCAISSEMENT_ANNULE` ; table `imputation-des-flux@1` 1.1.0 ; le lettrage par référence
+  propose aussi un lettrage **partiel** ; route neuve `GET /api/v1/dossiers/{dossierId}/comptes-de-banque/mois-mouvementes`
+  (demande de C, D-1105-11) ; manifeste `comptabilite` 0.10.0. **Fichiers communs (D-L8-1)** : manifestes, contrat
+  OpenAPI ; aucune migration, aucune collection neuve, aucun droit neuf. A régénère ses types ; recopie au catalogue dans
+  la story.
+
 - **2026-12-01, STORY-1143 (lot 8, n° 4) — LIVRÉ** (comptabilité #26, `dev` `7278bd2` ; catalogue #101, `dev` `f9de883`) :
   conforme à l'annonce ci-dessous ; seul écart : `details` de `IMPUTATION_A_CHOISIR` à plat (`nombre`, `lignes`,
   `motifs`). `copies.json` du catalogue : seul `comptabilite` 0.9.0 change (D-L8-1).

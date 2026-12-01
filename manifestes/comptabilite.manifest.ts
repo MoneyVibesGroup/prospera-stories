@@ -139,7 +139,12 @@ export const MANIFESTE_COMPTABILITE = {
   // 0.9.0 (2026-12-01, STORY-1143) : les faits consommés `facturation.facture.emise@1` et `facturation.avoir.emis@1`
   // (prospera-ventes-service : chaque facture émise et chaque avoir deviennent une écriture proposée au journal des
   // ventes) et la route de lecture des faits reçus pour un dossier. Aucun droit neuf, aucun fait publié neuf.
-  version: '0.9.0',
+  // 0.10.0 (2026-12-01, STORY-1144) : les faits consommés `paiement.encaissement.affecte@1` et
+  // `paiement.encaissement.annule` (prospera-paiement-service : chaque encaissement certain d'une facture devient une
+  // écriture de trésorerie proposée, lettrable avec la facture ; un encaissement annulé retire le brouillard ou propose
+  // sa contre-passation) et la route de lecture des mois mouvementés des comptes 52 d'un dossier (demande de C,
+  // D-1105-11). Aucun droit neuf, aucun fait publié neuf.
+  version: '0.10.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -186,6 +191,8 @@ export const MANIFESTE_COMPTABILITE = {
     'balance.rejected', // STORY-967 : le hub a refusé une balance publiée (apparié par submittedEventId)
     'facturation.facture.emise@1', // STORY-1143 : une facture émise ⇒ une écriture proposée au journal des ventes
     'facturation.avoir.emis@1', // STORY-1143 : un avoir ⇒ l'écriture inverse, liée à la facture
+    'paiement.encaissement.affecte@1', // STORY-1144 : un encaissement certain ⇒ une écriture de trésorerie proposée
+    'paiement.encaissement.annule', // STORY-1144 : retire le brouillard, ou propose la contre-passation
   ],
 
   profilCompose: 'comptabilite',
@@ -258,6 +265,7 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/periodes', // STORY-1147 : les mois de l'exercice, clos ou ouverts
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/periodes/{periode}/controles', // STORY-1148 : les contrôles d'un mois
     'GET /api/v1/dossiers/{dossierId}/flux', // STORY-1143 : les faits de vente reçus pour le dossier, et leur issue
+    'GET /api/v1/dossiers/{dossierId}/comptes-de-banque/mois-mouvementes', // STORY-1144 (C, D-1105-11) : comptes 52 et leurs mois mouvementés
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`

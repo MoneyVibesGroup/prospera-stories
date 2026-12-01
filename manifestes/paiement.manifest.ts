@@ -1,3 +1,4 @@
+// Amendé le 2026-12-01 (STORY-1144, groupe B) : C5, `paiement.encaissement.affecte` devient `paiement.encaissement.affecte@1` (schéma neuf au dépôt, `contrat/schemas/paiement.encaissement.affecte.json`) : publié une fois par encaissement devenu certain sur une créance (notification rattachée, validation d'une déclaration, affectation d'un orphelin), il porte le canal (`moyen`, `fournisseur`, `methode`), les montants figés et les frais ; les cinq champs d'avant restent (aucun consommateur jusqu'ici) ; lu par `comptabilite` (écriture de trésorerie proposée). `paiement.encaissement.annule` reçoit son schéma (`contrat/schemas/paiement.encaissement.annule.json`), fait inchangé ; version 1.3.0 → 1.4.0 (un ajout, une mineure).
 // Amendé le 2026-11-27 (STORY-1136, groupe B) : C5, `facturation.avoir.emis@1` (déjà déclaré en `consomme`) est servi — l'avoir réduit la Créance `(FACTURE, factureId)` du TTC crédité (reste dû = origine − avoirs − encaissements, AD-7), et l'argent reçu au-delà devient le trop-perçu, crédit du tiers de cette version (D-965-6) ; `paiement.creance.changed@1` gagne `avoirsMineur`, propriété facultative (toujours publiée), et la cause `AVOIR` (Karapace BACKWARD) ; topic toujours `@1` ; version 1.2.0 → 1.3.0 (un ajout, une mineure).
 // Amendé le 2026-11-26 (STORY-1141, groupe D, dépôt prêté par B) : C5, `paiement.compte.changed@1` gagne `numeroImprimable`, propriété facultative (le numéro « à imprimer » déclaré par le DAF avec le compte, non secret, tracé, jamais tiré du coffre ; Q-D-15), et le fait part aussi au changement de ce numéro (route d'écriture neuve `PUT /api/v1/comptes-encaissement/{compteId}/numero-imprimable`, droit `paiement:compte:administrer`, hors lecture seule) ; topic toujours `@1` ; version 1.1.0 → 1.2.0 (un ajout, une mineure).
 // Amendé le 2026-11-24 (STORY-1073, groupe D, dépôt prêté par B) : C5, + `paiement.compte.changed@1` publié (l'état imprimable d'un compte d'encaissement, sans aucun secret du coffre ; lu par `facturation`, Q-D-12, D-Q12-1) ; version 1.0.0 → 1.1.0 (un ajout, une mineure).
@@ -81,7 +82,7 @@
 
 export const MANIFESTE_PAIEMENT = {
   code: 'paiement',
-  version: '1.3.0',
+  version: '1.4.0',
 
   depends: [],
 
@@ -127,7 +128,7 @@ export const MANIFESTE_PAIEMENT = {
     'paiement.encaissement.constate', // vu chez le fournisseur (notification ou relevé)
     'paiement.encaissement.declare',
     'paiement.encaissement.valide',
-    'paiement.encaissement.affecte',
+    'paiement.encaissement.affecte@1', // [STORY-1144] un encaissement devenu certain sur une créance (NOTIFICATION, VALIDATION, MANUELLE) : canal, montants figés, frais ; lu par comptabilite
     'paiement.encaissement.annule',
     'paiement.encaissement.ecart.constate',
     'paiement.promesse.enregistree',
