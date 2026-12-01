@@ -223,7 +223,17 @@ seulement.
   reste celui du téléchargement). (3) Une **URL signée de courte durée** pour l'aperçu. (4) Plus tard (STORY-1109) : le rendu
   DOCX et PDF d'un contenu structuré. Forme côté bilan : port `EntrepotDeFichiers` (`ranger`, `lire`, `retirer`), la
   reprise des octets déjà rangés dans bilan se fera avec l'adaptateur. Id de story à prendre par D dans sa plage.
-- **→ B (2026-12-01, STORY-1104) : catalogue — recopier le manifeste `financement` 0.3.0** — **ouverte**, non bloquante :
+- **→ B (2026-12-01, STORY-1105, D-1105-11) : `prospera-comptabilite-service` — les mois mouvementés des comptes 52 d'un
+  dossier** — **ouverte**, non bloquante (sans elle, toute relation tombe en `NOUVEAU_CLIENT`, `PAR_DEFAUT`, la plus
+  exigeante). Une lecture service à service : pour un dossier client, chaque compte de classe 52 (numéro, libellé) et la
+  liste des mois (`AAAA-MM`) qui portent au moins une écriture sur les douze derniers mois. Forme côté bilan : port
+  `MouvementsBancairesDuDossier` (`moisMouvementes(dossier, depuis, jusqua)`), un adaptateur HTTP remplacera
+  `AucunReleveDesMouvements` sans toucher au contrat. Id de story à prendre par B dans sa plage.
+- **→ B (2026-12-01, STORY-1105) : catalogue — recopier le manifeste `financement` 0.4.0** — **ouverte**, non bloquante,
+  depuis la copie de 0.3.0 (#99, `16c9995`) : deux lectures de plus dans `routesLectureSeule` (`…/banques`, `…/profil`),
+  aucun droit, aucun fait ; source `prospera-stories` `manifestes/financement.manifest.ts` (empreinte à la publication).
+- ✅ **→ B (2026-12-01, STORY-1104) : catalogue — recopier le manifeste `financement` 0.3.0** — **servie par B le 01/12**
+  (`platform-catalog-service` #99, `dev` `16c9995`, empreinte `b8246f2f…` vérifiée par B). Demande d'origine, non bloquante :
   quatre lectures de plus dans `routesLectureSeule` (aucun droit, aucun fait) ; source `prospera-stories`
   `manifestes/financement.manifest.ts` (sha256 LF `b8246f2f…`).
 
@@ -481,6 +491,18 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **ANNONCÉ (2026-12-01, STORY-1105), avant le code** — branche `MNV-1105` de `prospera-bilan-service` (départ
+  `origin/dev` `7835d04`), rebasée sur `origin/dev` juste avant la fusion. **Une migration de données** (la seule en vol
+  sur bilan : B n'en a pas annoncé) : `MigrationBanquesMultiples`, dans le dossier de C (`modules/financement`), lancée au
+  démarrage, idempotente, `banque` → `banques[0]` sur `dossiers_financement` et `versions_dossier_financement` (D-1105-17).
+  Communs touchés : **`read-models/`** (`schemas/dossier-dossier.schema.ts`, `dossier-payload.util.ts` et leurs specs :
+  `dateCreation` projetée, ajout seul, absente ⇒ `null`) et **`kafka/events/dossier-events.ts`** (le champ typé) ;
+  **`src/vendor/manifestes/financement.manifest.ts`** et **`ORIGINE.json`** (copie à l'octet de 0.4.0) ; les **gardes de
+  compte** des contrôleurs nichés (`read-models/guards/dossier-scope.invariant.spec.ts`,
+  `test/bilan-dossier-portee-collaborateur.e2e-spec.ts` : un contrôleur de plus, `FinancementBanquesController`). Le
+  module `financement` enregistre en lecture le modèle `JeuEtats` (compter les exercices validés), sans toucher au module
+  `bilan`. Aucune dépendance. B prévenu.
+
 - **FUSIONNÉ (2026-12-01, prospera-bilan-service#198, `dev` `7835d04`, sur `origin/dev` `a64223b`, qui n'a pas bougé
   pendant les preuves)**, conforme à l'annonce, **plus deux gardes de compte** (un contrôleur niché de plus,
   `FinancementProjetController`) : `read-models/guards/dossier-scope.invariant.spec.ts` (32, nichés 27) et
@@ -512,6 +534,27 @@ seulement.
 > (§ « ⚠ Communs »).
 
 ## ⚠ Contrats
+
+- **2026-12-01 (STORY-1105), ANNONCÉ avant le code** — **plusieurs banques par demande, la relation du client avec
+  chacune, le profil de l'entreprise** (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche :
+  `stories/STORY-1105.md` (D-1105-1 → 8 de A, D-1105-9 → 20 du 01/12). Manifeste M49 **0.4.0**
+  (`manifestes/financement.manifest.ts`) : deux lectures de plus dans `routesLectureSeule`, **aucun droit neuf, aucun
+  fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /banques`, `GET /profil` (consulter) ; `PUT /banques`, `PUT /profil`, `DELETE /profil/surcharge` (préparer,
+    brouillon seul).
+  - **Champs** : sur le dossier et dans le contenu de chaque version, `banques[]` (`id`, `code`, `libelle`,
+    `versionReferentiel`, `relation`, `relationSource`, `note`) et `profil` (`valeur`, `source`, `valeurDeduite`,
+    `dateCreation`, `dateCreationSource`, `ageMois`, `exercicesValides`, `motif`, `fige`, `figeLe`).
+  - **Comportement qui change (cassant, annoncé par D-1105-6)** : `POST /` exige `banques` (1 à 3) ; **`banque` envoyé au
+    `POST`, au `PATCH` ou à `POST …/versions` ⇒ `400 CHAMP_REMPLACE`** (`details.parBanques`) ; `banque` reste **lu**
+    (= `banques[0]`, déprécié) pendant 0.4.0. Le profil est figé au passage `PRET`, qui exige au moins une banque. Le repère
+    d'apport passe à 30 % pour une jeune société (D-1105-15). Migration des dossiers existants au démarrage (D-1105-17).
+  - **Refus neufs** : `BANQUES_TROP_NOMBREUSES`, `AUCUNE_BANQUE`, `RELATION_INVALIDE`, `MOTIF_REQUIS` (422),
+    `BANQUE_EN_DOUBLE`, `BANQUE_DEJA_SUIVIE` (409), `BANQUE_INTROUVABLE` (404), `CHAMP_REMPLACE` (400).
+  - **Ouvert** : la relation se déduit par le port `MouvementsBancairesDuDossier`, sans source réelle aujourd'hui
+    (`NOUVEAU_CLIENT` par défaut) → **B** (comptabilité : les mois mouvementés des comptes 52). **→ B** : recopier
+    `financement` 0.4.0 au catalogue (depuis 0.3.0, #99 `16c9995`). **→ A** (information) : FE-152 peut coder sur ce contrat.
 
 - **2026-12-01 (STORY-1104), PUBLIÉ** (bilan #198, `dev` `7835d04`) — conforme à l'annonce, plus deux refus de la même
   famille : `PROFORMA_DATES_INCOHERENTES` (422, validité avant l'émission) et `FRAIS_ANNEXES_TROP_NOMBREUX` (422, 20 au

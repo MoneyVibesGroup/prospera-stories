@@ -1738,13 +1738,17 @@ reserved_ranges:
       pro forma obligatoire et bloquant pour un matériel, montant TTC ; partout où c'est déposer, un vrai téléversement ;
       tout fichier déposé ou généré se voit avant téléchargement. 5 pts.
   - range: "STORY-1105"
-    status: "RÉSERVÉ"
-    owner: "À placer au prochain plan — de 1 à 3 banques par demande, la relation avec chacune, le profil de l'entreprise (remplace la banque cible unique de 1083, avec migration) ; bilan-service. Écran : FE-152."
+    status: "in-progress"
+    owner: "Groupe C, lot 8 n° 6 — de 1 à 3 banques par demande, la relation du client avec chacune, le profil de l'entreprise (remplace la banque cible unique de 1083, avec migration) ; bilan-service. Écran : FE-152."
     source_doc: "prospera-stories/stories/STORY-1105.md"
     reserved_on: "2026-11-21"
-    note: >
-      Décisions de l'utilisateur 20-21/11 : pas de consentement BIC ; pièces selon le profil et la relation avec chaque banque.
-      5 pts. NON SLOTTÉE.
+    note: >-
+      EN COURS le 2026-12-01 — fiche mise à jour avant le code (D-1105-9 → 20) ; contrat annoncé (« ⚠ Contrats » du
+      journal de C) : routes …/banques et …/profil, banques[] remplace banque (400 CHAMP_REMPLACE à l'écriture), profil
+      figé à PRET, repère d'apport selon le profil, migration au démarrage, manifeste M49 0.4.0 ; fichiers communs annoncés
+      (« ⚠ Communs », D-L8-1). → B : les mois mouvementés des comptes 52 (D-1105-11), recopie de 0.4.0. AVANT : RÉSERVÉ
+      (A, 21/11) — décisions de l'utilisateur 20-21/11 : pas de consentement BIC ; pièces selon le profil et la relation
+      avec chaque banque. 5 pts.
   - range: "STORY-1106"
     status: "RÉSERVÉ"
     owner: "À placer au prochain plan — les garanties saisies par le cabinet, leur décote, la couverture déclarée et retenue (remplace le champ texte garanties de 1083) ; bilan-service. Écran : FE-154."
