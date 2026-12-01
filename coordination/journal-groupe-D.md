@@ -8,8 +8,9 @@
 ### Lot 8 (lancé par l'utilisateur le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §4
 
 - **Plan** : l'espace de la PME, la sécurité, la gestion du cabinet, la facturation des PME et l'automatisation de la
-  saisie, **25 stories, 150 points** (EPIC-277 → 281, et STORY-1212 de l'amendement du 01/12 : l'alerte de quota
-  d'archives à Money Vibes, D-1166-11). Ordre du §4.1 : 1171 → 1172 → 1174 → 1175 → 1176 → 1177 → 1212 → 1178 →
+  saisie, **26 stories, 158 points** (EPIC-277 → 281, et STORY-1212 de l'amendement du 01/12 : l'alerte de quota
+  d'archives à Money Vibes, D-1166-11 ; STORY-1213 du second amendement du 01/12 : le rangement des documents du
+  dossier de financement, demande de C). Ordre du §4.1 : 1171 → 1172 → 1174 → 1175 → 1176 → 1213 → 1177 → 1212 → 1178 →
   1179 → 1180 → 1173 (attend **1158 de B**), puis 1181 → 1184 (attendent **1089 et 1090 de C** ; sinon 1185 → 1189
   d'abord), puis 1203 → 1207 (1207 attend **EPIC-250 et 255 de Dev A**, sinon « ⏸ socle IA », après le lot 8).
   1189 attend 1143 de B pour sa preuve de bout en bout. Une story qui attend un autre groupe s'écrit « → X : … —
@@ -182,7 +183,7 @@
   `_wt-d-document`, branche `story/1175-pme-televerse-factures`, départ `cc5ad5a`). **EN COURS** — fiche
   `stories/STORY-1175.md` (D-1175-1 → 11, Q-D-42) et contrat annoncés avant le code (« ⚠ Contrats », « ⚠ Communs »).
   **Rituel (01/12)** : aucune demande neuve à D chez A, B, C dans ce dépôt (la « → D (01/12, STORY-1104) » de C est
-  connue, hors plan) ; aucune PR ouverte. Sert le point (4) de la demande de A (« Réponses ») pour l'empreinte SHA-256
+  connue ; placée le 01/12 par l'utilisateur : STORY-1213, après 1176) ; aucune PR ouverte. Sert le point (4) de la demande de A (« Réponses ») pour l'empreinte SHA-256
   et le HEIC ; le lien pièce ↔ ligne de demande reste à 1176.
 
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
