@@ -1,6 +1,7 @@
 # STORY-1159 : La revue analytique d'une balance contre N-1
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-02). Lot 8 de B, n° 17,
+Status: done — **livrée le 2026-12-02** : balance **#186** (`dev` `6028cdd`) ; fiche et contrat annoncés avant le code
+(stories **#1244**). Lot 8 de B, n° 17,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 17 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-274 · **Points :** 5 · **Dépôt :** `balance-service` (dossier neuf `src/modules/revision`, module
@@ -119,6 +120,37 @@ Aucun droit, aucun fait, aucune migration ; **manifeste `balance` inchangé** (D
   d'une version restent à `GET …/balances/{id}`.
 - Question 1 (seuils) : proposés, modifiables par dossier par un associé (D-1159-6) ; question 3 : pas de réouverture,
   nouvelle version (D-1159-10).
+
+## Livraison (2026-12-02)
+
+- **balance #186** : `dev` **`6028cdd`** (avec `911ef67`, `e64a4c8`, `6e57560`), `headRefOid` `0e09bfd`, arbres
+  identiques ; `origin/dev` n'avait pas bougé depuis `95ce641`. Manifeste `balance` inchangé : pas de recopie au catalogue.
+- Dossier `src/modules/revision` : les règles pures (`revue-analytique.regles.ts` : double seuil, nature, pourcentage,
+  comparaison, dernière explication, empreinte canonique), le dépôt (gardes « couple de balances non figé » et nombre de
+  versions, en une écriture conditionnelle), le service, deux contrôleurs, les corps et réponses, les refus ;
+  `RevisionModule` dans `app.module.ts`. Plans d'effacement et d'export : 34 objets.
+
+### Preuves
+
+- Node 24 (image `verification`, archive de `6171c55`) : **308/309 suites, 6 184 tests** (21 ignorés) ; la suite rouge
+  (`portee-cabinet.invariant` : le contrôleur des seuils du cabinet, non niché, devait être justifié) corrigée dans
+  `0e09bfd` et rejouée verte (5/5) ; elle ne lit que des métadonnées.
+- `docker compose up` sain (pile `grp-b` : mongo, kafka, balance-service, module Nest neuf) : santé 200, les deux
+  routes neuves montées (401 sans jeton ; une route inconnue 404).
+- e2e Node 25 : **39 suites, 2 390 tests** (la portée par collaborateur rejouée après le passage à 36 contrôleurs : 877/877),
+  dont `revue-analytique` (neuve : 401, portée du dossier, lecture sans écriture, 400, 403, 404, 409, 422, parcours jusqu'à
+  la revue figée) et le contrat OpenAPI (le 422 de « terminer » vérifié à part de `BalanceDesequilibree`).
+- Unitaires : `revue-analytique.regles.spec` 12 (les 14 comptes signalés et les cas limites du générateur FE-164),
+  `revue-analytique.service.spec` 12 ; lint des fichiers touchés, `tsc`, `nest build` 0.
+- Mutation : **40/42** sur les règles et le service, une à la fois ; deux survivants **équivalents** : « nouveau ignoré »
+  (N-1 nul : le pourcentage est franchi d'office) et « cabinet avant dossier » (les seuils du cabinet ne sont pas lus quand
+  le dossier a les siens).
+- **Verrou Docker** 08:14 → 08:23, rendu, aucun conteneur `grp-b` ; C et D prévenus.
+
+### Écarts à l'annonce
+
+- Aucun sur le contrat. Le contrôleur des seuils du cabinet est déclaré « sans lecture de dossier » à l'invariant de
+  portée (STORY-694) : un collaborateur lit les deux nombres, seul l'associé les règle.
 
 ## Nommé pour plus tard
 

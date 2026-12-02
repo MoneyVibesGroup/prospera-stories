@@ -458,6 +458,18 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **17 — STORY-1159 (02/12) — faite** : la revue analytique d'une balance contre N-1 (ouvre EPIC-274).
+    - **balance #186** (`dev` **`6028cdd`**, `headRefOid` `0e09bfd`, arbres identiques). Annonce et fiche avant le code :
+      stories **#1244** (`main` `cd466b7`). Manifeste `balance` inchangé : pas de recopie au catalogue.
+    - Module `revision` : `GET …/exercices/{e}/revue-analytique` (N validée, N-1 de référence ; soldes signés, variation,
+      nature, double seuil du générateur FE-164 ; n'écrit rien), `PUT …/explications/{compte}`, `POST …/terminer` (422
+      `EXPLICATIONS_MANQUANTES`, puis figée avec les balances et l'empreinte ; 409 `REVUE_TERMINEE`), seuils du dossier
+      (`PUT`/`DELETE`, l'associé) et du cabinet (`GET`/`PUT /revue-analytique/seuils`) ; 15 % et 0,5 % du chiffre
+      d'affaires de la liquidation, à valider par un expert. Deux collections, au plan d'effacement et d'export (34).
+    - **Preuves** : Node 24 308/309 suites, 6 184 tests (invariant de portée corrigé dans `0e09bfd`, vert) ; e2e 39
+      suites, 2 390 tests ; `compose up` sain, routes montées ; mutation 40/42 (deux équivalents) ; lint, `tsc`, build 0.
+    - **Verrou Docker** 08:14 → 08:23 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1159-1 → 14.
+      FE-164 : écarts 1 et 2, questions 1 et 3 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B.
   - **13 — STORY-1150 (02/12) — faite** : la dépréciation des créances clients par ancienneté.
     - **comptabilité #38** (`dev` **`000cea5`**, `headRefOid` `c9f3d4a`, arbres identiques) ; **catalogue #117** (`dev`
       **`ced1bfe`**, `comptabilite` 0.16.0 seul ; `financement` 0.11.0 de C non recopié) ; source du manifeste stories
@@ -707,6 +719,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `src/fichier-des-ecritures/format.ts` de la comptabilité porte les colonnes et le lecteur
   (`lireLeFichierDesEcritures`), et `FichiersDesEcrituresService.parEmpreinte` retrouve un fichier exporté par son
   SHA-256 (FE-169, point 5). Une forme neuve changerait la version, jamais le sens de la 1.0.0.
+- **→ A (02/12, STORY-1159) : FE-164 (« Ce qui a bougé », attendu 1, AC-2) — servie par balance, débloquée**
+  (balance #186, `dev` `6028cdd`) : `GET …/dossiers/{d}/exercices/{e}/revue-analytique` (`e` = année civile ; soldes
+  signés débiteur positif en unités mineures, `variationPourcentage` null si N-1 nul, `nature`, `signale`,
+  `explication`, `aExpliquer`, `compteurs`, `seuils.aValiderParExpert`, `terminee`, `precedente`), `PUT
+  …/explications/{compte}` `{ texte }`, `POST …/terminer` (422 `EXPLICATIONS_MANQUANTES` avec `details.comptes`), `PUT`
+  / `DELETE …/seuils` et `GET` / `PUT /api/v1/revue-analytique/seuils` (`TENANT_ADMIN` pour régler). Les refus portent
+  une phrase (`message`). Aucune explication n'est proposée par le serveur (D-1159-11) : le champ reste vide. A appelle
+  balance en direct. Types à générer.
 - **→ A (02/12, STORY-1157) : FE-163 (les anomalies du journal, attendu 2, AC-2) — servie par la comptabilité,
   débloquée** : `GET …/anomalies/regles` (« Ce que la machine regarde »), `GET …/exercices/{e}/periodes/{periode}/
   anomalies` (`?gravite=EN_PREMIER|A_VERIFIER`, `?etat=OUVERTE|LEVEE` ; `phrase` à afficher telle quelle, les codes
@@ -1623,6 +1643,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1159 (lot 8, n° 17) — LIVRÉ** (balance #186, `dev` `6028cdd`) : conforme à l'annonce. Manifeste
+  `balance` inchangé. **A** : types à générer (FE-164). **C**, **D** : rien à faire.
 - **2026-12-02, STORY-1159 (lot 8, n° 17) — la revue analytique d'une balance contre N-1, annoncée AVANT le code**
   (fiche `stories/STORY-1159.md`, D-1159-1 → 14). **balance**, routes neuves (gate `balance`, portée du dossier) :
   `GET /api/v1/dossiers/{d}/exercices/{e}/revue-analytique` (`e` = année civile ; n'écrit rien ; `{ dossierId, exercice,
@@ -2149,6 +2171,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **Un contrôleur neuf de balance-service rougit trois comptes tenus à la main** (STORY-1159) : la portée par
+  collaborateur (e2e, nombre de contrôleurs nichés), l'invariant `portee-cabinet` (un contrôleur non niché doit porter
+  `@PorteeDuCabinet()` ou sa raison) et le contrat OpenAPI (un `422` y est réservé à la balance déséquilibrée). Les
+  ajuster dans la story ; l'invariant de portée n'est vu que par la suite complète.
+- **`python - <<EOF` et les accents** (STORY-1159) : une chaîne accentuée passée par l'entrée standard ne se retrouve
+  pas dans le fichier (décodage de la console) ; écrire le script dans un fichier.
 
 - **Une boucle d'attente du verrou plus longue que le délai de l'outil** (STORY-1157) : sous la charge (une mutation en
   fond), quatorze tours de dix secondes dépassent 150 s ; la boucle passe en arrière-plan et peut prendre le verrou

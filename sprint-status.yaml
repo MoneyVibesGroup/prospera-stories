@@ -561,6 +561,20 @@ reserved_ranges:
       🏁 DONE le 2026-12-02 — ses six stories backend sont faites : 1147 (le mois se clôt), 1148 (les contrôles),
       1149 (régularisations), 1150 (dépréciations), 1151 (provisions), 1152 (travaux d'inventaire, qui la clôt). Les
       écrans FE-160 et FE-161 sont à A (débloqués).
+  - range: "STORY-1159"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 17 — la revue analytique d'une balance contre N-1 (EPIC-274, 5 points) : balance-service (module revision)"
+    source_doc: "prospera-stories/stories/STORY-1159.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      🏁 DONE le 2026-12-02 — balance #186 (dev 6028cdd) ; fiche et contrat annoncés avant le code (stories #1244) ;
+      manifeste balance inchangé. N = balance de référence validée de l'exercice, N-1 = référence de l'année d'avant ;
+      soldes signés par compte, variation en valeur et en %, double seuil (15 % et 0,5 % du chiffre d'affaires de la
+      liquidation, proposés, à valider par un expert ; cabinet, puis dossier par l'associé) ; explications en ajout seul ;
+      « terminer » fige la revue (balances, seuils, comptes, empreinte SHA-256), une nouvelle balance ouvre une version.
+      Node 24 : 308/309 suites (invariant de portée corrigé puis vert), 6 184 tests ; e2e 2 390 ; compose up sain ;
+      mutation 40/42 (2 équivalents). Verrou 08:14 → 08:23. D-1159-1 → 14. Lot 8 de B, n° 17 ; ouvre EPIC-274.
+      Suivante : STORY-1160. NON SLOTTÉE.
   - range: "STORY-1157"
     status: "done"
     owner: "Groupe B, lot 8, n° 16 — les anomalies du journal, par règles (EPIC-118, 8 points) : prospera-comptabilite-service, platform-catalog-service (manifeste comptabilite 0.20.0)"
