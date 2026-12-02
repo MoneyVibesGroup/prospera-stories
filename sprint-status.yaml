@@ -2006,11 +2006,20 @@ reserved_ranges:
       EN COURS le 2026-12-02 — fiche écrite avant le code (D-1089-1 → 20) ; contrat annoncé (« ⚠ Contrats » du journal
       de C), manifeste M39 missions 0.1.0 neuf. Lot 8 de C, n° 15.
   - range: "STORY-1090"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 16 — les factures d'honoraires (numéro HON- à l'émission, sans trou ; avoirs AVO- ; PDF figé ; échéances d'abonnement) et leur encaissement (créance chez paiement par des faits, paiement saisi, lien sur le compte du cabinet, synthèse) ; prospera-cabinet-service, dossier honoraires. Écran : FE-144."
     source_doc: "prospera-stories/stories/STORY-1090.md"
     reserved_on: "2026-11-18"
     note: >
+      🏁 DONE le 2026-12-02 — prospera-cabinet-service#2 (dev 3730fcd) ; annonce « ⚠ Contrats » avant le code (docs #1249,
+      amendée par #1250). Dossier honoraires sous la garde de missions : brouillons, émission HON- sans trou (10 émissions
+      simultanées : 10 numéros consécutifs ; lot tout ou rien), PDF figés, avoirs AVO- et crédit du client, paiement saisi
+      réparti, paiements par lien (paiement.encaissement.affecte), compte du cabinet et lien (jeton relayé), échéances
+      d'abonnement, synthèse ; faits missions.facture.emise@1, avoir.emis@1, encaissement.saisi@1 ; manifeste 0.2.0.
+      Node 24 : unitaires 26 suites, 336 tests, e2e Mongo réel 18/18 (deux suites, dont 9 pour 1090), gate grp-c 19/19, mutations 26/26. D-1090-1 → 23.
+      Servi pendant la story : D auth #62 (1a22a7d), notification #102 (e451619) ; B annonce HONORAIRE (#1252).
+      Ouvert : → B fusion HONORAIRE et recopies ; → D droits paiement aux rôles du cabinet. Suivante : STORY-1091.
+      AVANT :
       EN COURS le 2026-12-02 — fiche écrite avant le code (D-1090-1 → 18) ; contrat annoncé (« ⚠ Contrats » du journal
       de C), manifeste missions 0.2.0 ; → B créance HONORAIRE et lien, → D trois droits. Lot 8 de C, n° 16.
   - range: "STORY-1093"
