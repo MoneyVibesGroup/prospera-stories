@@ -443,6 +443,21 @@
     - **Verrou Docker** 05:30 → 05:42, 05:48 → 05:58 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions
       D-1152-1 → 10. FE-161 : écarts 4, 5, 6, 8 répondus (fiche). « → A » ci-dessous. Demande (2) de D servie
       (« Réponses »). Rituel : aucune demande neuve à B. **EPIC-272 fini** au tracker (1147 → 1152).
+  - **16 — STORY-1157 (02/12) — faite** : les anomalies du journal, par règles (EPIC-118).
+    - **comptabilité #42** (`dev` **`e14ab0c`**, `headRefOid` `ed25cf1`, arbres identiques) ; **catalogue #121** (`dev`
+      **`859aa73`**, `comptabilite` **0.20.0** seul ; `missions` non recopié) ; source du manifeste stories **#1241**
+      (`main` `4f896d5`). Annonce et fiche avant le code : stories **#1237** (`main` `c35d16e`).
+    - Catalogue `anomalies-du-journal@1` 1.0.0 (dix règles SN, SMT renvoie à SN ; codes et gravités de la maquette
+      FE-163, sources : livre, tableaux 9.2, 9.3, 9.5, 14.3), publié par `GET …/anomalies/regles` ; `GET
+      …/periodes/{periode}/anomalies` (sans rien écrire, filtres `gravite`, `etat`) ; levée motivée et remise à
+      regarder (`ANOMALIE_LEVEE`, `ANOMALIE_REMISE`, `levees_d_anomalie`) ; la clôture du mois les évalue et scelle
+      `anomalies` et `anomaliesOuvertes` à `PERIODE_CLOTUREE`. Ni droit ni fait neuf.
+    - **Preuves** : Node 24 116/116 suites, 1 791 tests ; `compose up` sain ; socle `grp-b` : `anomalies` 7/7 (neuve),
+      `periodes` 15/15, `controles` 15/15, `instance` 12/12 ; mutation 45/45 (quatre survivants au premier tour, tués
+      par quatre cas de plus) ; catalogue `manifeste` 103/103 ; lint, `tsc` 0.
+    - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
+      FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
+      recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
   - **13 — STORY-1150 (02/12) — faite** : la dépréciation des créances clients par ancienneté.
     - **comptabilité #38** (`dev` **`000cea5`**, `headRefOid` `c9f3d4a`, arbres identiques) ; **catalogue #117** (`dev`
       **`ced1bfe`**, `comptabilite` 0.16.0 seul ; `financement` 0.11.0 de C non recopié) ; source du manifeste stories
@@ -692,6 +707,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `src/fichier-des-ecritures/format.ts` de la comptabilité porte les colonnes et le lecteur
   (`lireLeFichierDesEcritures`), et `FichiersDesEcrituresService.parEmpreinte` retrouve un fichier exporté par son
   SHA-256 (FE-169, point 5). Une forme neuve changerait la version, jamais le sens de la 1.0.0.
+- **→ A (02/12, STORY-1157) : FE-163 (les anomalies du journal, attendu 2, AC-2) — servie par la comptabilité,
+  débloquée** : `GET …/anomalies/regles` (« Ce que la machine regarde »), `GET …/exercices/{e}/periodes/{periode}/
+  anomalies` (`?gravite=EN_PREMIER|A_VERIFIER`, `?etat=OUVERTE|LEVEE` ; `phrase` à afficher telle quelle, les codes
+  ne s'affichent pas ; `regles[].trouvees`, `NON_EVALUEE` avec `PLAFOND_NON_FIXE`), `POST …/anomalies/{id}/levee`
+  `{ motif }` (« C'est normal ») et `…/remise` (« remettre à regarder »), droit `comptabilite:ecriture:valider`.
+  `SANS_PIECE` et `ESPECES_AU_DELA_DU_PLAFOND` regroupent les écritures du mois en un point (comme la maquette).
+  A appelle la comptabilité en direct. Types à générer.
 - **→ A (02/12, STORY-1152) : FE-161 (les travaux d'inventaire, attendus 1 et 2, AC-4) — servie par la comptabilité,
   débloquée** : `GET …/exercices/{e}/travaux-inventaire` (la liste ordonnée, `complet` et `manquantes` pour griser
   « Centraliser l'exercice » avec le nom de ce qui manque), `PUT …/travaux-inventaire/{etape}`, `POST
@@ -1601,6 +1623,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1157 (lot 8, n° 16) — LIVRÉ** (comptabilité #42, `dev` `e14ab0c` ; catalogue #121) : conforme à
+  l'annonce, sauf : `SANS_PIECE` et `ESPECES_AU_DELA_DU_PLAFOND` sont **un point par mois** qui cite toutes les
+  écritures en cause (comme la maquette FE-163). Manifeste 0.20.0 recopié au catalogue et aux sources. **A** : types à
+  générer (FE-163). **D** : rien à faire.
 - **2026-12-02, STORY-1157 (lot 8, n° 16) — les anomalies du journal, par règles, annoncées AVANT le code** (fiche
   `stories/STORY-1157.md`, D-1157-1 → 18). **comptabilité**, routes neuves sous `/api/v1/dossiers/{d}` :
   `GET …/anomalies/regles` (le catalogue `anomalies-du-journal@1` 1.0.0 par référentiel : `code`, `gravite`
@@ -2106,6 +2132,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **Une boucle d'attente du verrou plus longue que le délai de l'outil** (STORY-1157) : sous la charge (une mutation en
+  fond), quatorze tours de dix secondes dépassent 150 s ; la boucle passe en arrière-plan et peut prendre le verrou
+  sans qu'on le voie. Huit tours au plus, puis relire le fichier du verrou.
+- **Une référence de facture se compare sans casse ni espace, pas sans tiret** (STORY-1157) : `SG-5521` et `sg 5521`
+  diffèrent ; le cas de test doit garder le tiret.
 
 - **Une vérification d'identifiants doit lire ces identifiants** (STORY-1152) : la déclaration d'une étape vérifiait
   les écritures à rattacher contre un ensemble lu pour les déclarations déjà écrites ; une écriture neuve à rattacher
