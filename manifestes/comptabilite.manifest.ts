@@ -207,7 +207,10 @@ export const MANIFESTE_COMPTABILITE = {
   // barème du cabinet, le calcul par client). Aucun droit neuf, aucun fait.
   // 0.17.0 (2026-12-02, STORY-1151) : le registre des provisions pour risques et charges — deux routes de lecture (le
   // registre du dossier, le calcul et la revue d'un exercice). Aucun droit neuf, aucun fait.
-  version: '0.17.0',
+  // 0.18.0 (2026-12-02, STORY-1173, D) : l'import d'écritures depuis un fichier d'échange, au brouillard — le droit
+  // `comptabilite:ecritures:importer` (associé et collaborateur), quatre routes de lecture (le format, le modèle, les
+  // imports, un import). Aucun fait.
+  version: '0.18.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -238,6 +241,7 @@ export const MANIFESTE_COMPTABILITE = {
     'comptabilite:piste:consulter', // piste d'audit et fichier des écritures (EPIC-120)
     'comptabilite:periode:cloturer', // clore et rouvrir un mois (STORY-1147, CAB_ASSOCIE seul)
     'comptabilite:ecritures:exporter', // exporter et retélécharger le fichier des écritures (STORY-1158, CAB_ASSOCIE seul)
+    'comptabilite:ecritures:importer', // importer un fichier d'échange au brouillard (STORY-1173 de D, associé et collaborateur)
   ],
 
   // C5 : faits publiés et consommés.
@@ -348,6 +352,10 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/depreciations/creances', // STORY-1150 : le calcul par client
     'GET /api/v1/dossiers/{dossierId}/provisions', // STORY-1151 : le registre des risques et charges
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/provisions', // STORY-1151 : le calcul et la revue
+    'GET /api/v1/dossiers/{dossierId}/imports/ecritures/format', // STORY-1173 : les deux formats d'import
+    'GET /api/v1/dossiers/{dossierId}/imports/ecritures/modele', // STORY-1173 : le modèle du CSV documenté
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/imports/ecritures', // STORY-1173 : les imports
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/imports/ecritures/{importId}', // STORY-1173 : un import
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`

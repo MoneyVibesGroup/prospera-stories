@@ -282,11 +282,19 @@
     passerelle) ; la remise d'un SMS de demande ou de relance est nommée pour plus tard.
   - **Suivante : STORY-1173** (l'import d'écritures ; débloquée, 1158 de B fusionnée).
 
-- **STORY-1173** ⏳ — l'import d'écritures depuis un fichier d'échange (`prospera-comptabilite-service`, dossier de D
-  `src/import-ecritures` ; `auth-service` prêté pour le droit) : fiche `stories/STORY-1173.md` (D-1173-1 → 14), annoncée
-  avant le code (« ⚠ Contrats », « ⚠ Communs »). Tout ou rien, aperçu sans écriture, décisions `remplacer` et
-  `reporter`, empreinte par dossier sous index unique, fichier exporté par ce dossier refusé ; brouillard par le service
-  de B, origine `IMPORT` par contournement (→ B).
+- **STORY-1173** ✅ — l'import d'écritures depuis un fichier d'échange (`prospera-comptabilite-service`, dossier de D
+  `src/import-ecritures` ; `auth-service` prêté pour le droit) : comptabilité **#40** (`dev` **`f3db4eb`**), auth **#60**
+  (`dev` **`f47e33d`**) ; fiche `stories/STORY-1173.md` (D-1173-1 → 16), annoncée avant le code (#1225, `main` `5a525fa`).
+  Le fichier des écritures de 1158 et le CSV documenté `prospera-ecritures-a-importer` 1.0.0 ; aperçu sans écriture ;
+  tout ou rien au brouillard par `BrouillardService.saisir`, `origine: 'IMPORT'` (1151 de B) ; équilibre par pièce,
+  comptes au plan du dossier sans repli (décision `remplacer`), mois clos refusés ou reportés d'un geste ; empreinte
+  SHA-256 unique par dossier ; fichier exporté par ce dossier refusé (409) ; droit `comptabilite:ecritures:importer`.
+  - **Preuves** : Node 25 module 63/63, auth 422/422 ; mutations 38/38 (+ 2/2 auth) ; pile `grp-d` saine, HTTP (santé,
+    routes, OpenAPI) ; Node 24 unitaires 112/112 suites (1 720) ; socle `import-ecritures` 13/13, `fichier-des-ecritures`
+    12/12, `ecritures` 19/19, `periodes` 15/15, `instance` 12/12 ; 0 secret. Verrou rendu, B et C prévenus ; aucun
+    conteneur `grp-d`.
+  - **Manifeste `comptabilite` 0.18.0** (après 0.17.0 de 1151) : recopie au catalogue → B (ouverte, regroupée).
+  - **Suivante : STORY-1185** (1089 de C n'est pas fusionnée : 1181 → 1184 attendent).
 
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
@@ -372,6 +380,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 - Lot 1 (frontend) : rien n'a été écrit ; `frontend-admin-panel` n'est tenu par personne pendant le lot 2.
 
 ## Passations
+
+- **`prospera-comptabilite-service` (dossier de D `src/import-ecritures`) — STORY-1173 livrée (2026-12-02)** : #40,
+  `dev` `f3db4eb`. Fichiers de B touchés (D-L8-1, annoncés #1225) : `app.module.ts`, manifeste 0.18.0 et sa garde,
+  plan d'effacement (`imports_d_ecritures`). Worktree `_wt-d-compta` gardé pour 1203 → 1206, en HEAD détachée sur
+  `origin/dev`.
+- **`auth-service` (prêté par B à D) — STORY-1173 (2026-12-02)** : `comptabilite:ecritures:importer`, hors du jeton, à
+  `CAB_ASSOCIE` et `CAB_COLLABORATEUR` ; prospera-auth-service #60, `dev` `f47e33d`. Aucun commun (catalogue, table
+  d'accès et leurs gardes). À rendre avec le reste du prêt.
 
 - **`prospera-recette` (B ; parcours de D `espace-client`) — STORY-1180 livrée (2026-12-02)** : #40, `dev` `88f3794`.
   Fichiers de B touchés (D-L8-1, annoncés) : `docker-compose.recette.yml` (secret des destinataires sur auth et
@@ -931,7 +947,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
-- **→ B (02/12, STORY-1173)** — non bloquantes : (1) `origine` facultative dans `DemandeDeSaisie` (`IMPORT`, `REGLE`,
+- **→ B (02/12, STORY-1173)** — (1) **servie** par STORY-1151 (#39, `dev` `e366476`) ; (2) **ouverte**, version **0.18.0**. Texte d'origine : (1) `origine` facultative dans `DemandeDeSaisie` (`IMPORT`, `REGLE`,
   `RECURRENTE`, `MODELE`), posée dans la transaction de la saisie ; D pose aujourd'hui `origine: IMPORT` juste après
   `saisir`, par une mise à jour du seul champ du brouillard créé (D-1173-11), et la retirera ; utile aussi à 1203 → 1206.
   (2) Recopier le manifeste `comptabilite` au catalogue après la fusion de 1173 (droit et quatre lectures) — **ouverte**.
@@ -1664,7 +1680,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-02, STORY-1173, avant le code)** — `prospera-comptabilite-service` (fichiers de B, D-L8-1 ; le
+- **FUSIONNÉ (2026-12-02 : comptabilité #40 `f3db4eb`, auth #60 `f47e33d`), conforme à l'annonce (manifeste en 0.18.0, après 1151) ; ANNONCÉ (2026-12-02, STORY-1173, avant le code)** — `prospera-comptabilite-service` (fichiers de B, D-L8-1 ; le
   dossier `src/import-ecritures` est à D) : `src/app.module.ts` (un module, `ImportEcrituresModule`),
   `src/module.manifest.ts` et sa garde `module.manifest.spec.ts` (droit `comptabilite:ecritures:importer`, quatre routes
   de lecture, la mineure qui suit celle de 1150 de B), `src/instance/effacement/plan-d-effacement.ts` (collection
@@ -1982,7 +1998,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-02, STORY-1173, avant le code) — l'import d'écritures** (fiche `stories/STORY-1173.md`, « Contrat »,
+- **PUBLIÉ (2026-12-02 : comptabilité #40 `f3db4eb`), conforme à l'annonce (origine passée à la saisie de B, D-1173-11 révisée) ; ANNONCÉ (2026-12-02, STORY-1173, avant le code) — l'import d'écritures** (fiche `stories/STORY-1173.md`, « Contrat »,
   D-1173-1 → 14) : sous `/api/v1/dossiers/{d}` : `GET /imports/ecritures/format`, `GET /imports/ecritures/modele`
   (CSV documenté `prospera-ecritures-a-importer` 1.0.0) ; `POST /exercices/{e}/imports/ecritures/apercu` (multipart
   `fichier`, `pieceId?`, `decisions?` `{ remplacer?: [{ de, vers }], reporter? }`, rien d'écrit) ; `POST
@@ -2522,6 +2538,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **STORY-1173 (02/12)** : (1) **`forbidNonWhitelisted` et champs de classe ES2023** : une propriété de DTO sans décorateur
+  de validation (la partie `fichier` d'un multipart, gardée pour l'OpenAPI) existe sur l'instance et rend 400 ; un DTO de
+  documentation à part pour `@ApiBody`. Seul le socle l'a vu : écrire une spec du contrôleur en multipart. (2) **Suites
+  du socle de la comptabilité dans une même base** : elles comptent leurs collections (1158 attend zéro export) ; une base
+  par suite. (3) **Mutants `if (false)`** : `tsc` les refuse (code inaccessible, membre privé inutilisé) ; une condition
+  fausse à l'exécution. (4) **Heredoc vers `python` dans l'outil Bash** : les barres obliques inverses doublées y sont
+  réduites ; écrire les scripts par l'outil d'écriture.
 
 - **STORY-1180 (02/12)** : (1) **`TRUSTED_PROXIES` : un sous-réseau nommé (`uniquelocal`) est refusé au démarrage sous
   `NODE_ENV=production`** (dossier, document ; D-133-5) — déclarer un CIDR ou l'adresse du BFF ; (2) **l'appartenance du

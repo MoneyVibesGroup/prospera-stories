@@ -1,6 +1,6 @@
 # STORY-1173 : l'import d'écritures depuis un fichier d'échange
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-02) — lot 8 de D, n° 14
+Status: done — livré le 2026-12-02 (prospera-comptabilite-service #40, `dev` `f3db4eb` ; prospera-auth-service #60, `dev` `f47e33d`) ; fiche et contrat annoncés avant le code (prospera-stories #1225, `main` `5a525fa`) — lot 8 de D, n° 14
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 14. « Fini quand » : le fichier des écritures de 1158
 et un CSV documenté ; tout arrive au **brouillard**, jamais validé seul ; contrôle d'équilibre par pièce, comptes résolus
@@ -90,10 +90,10 @@ suivante du manifeste. Aucune migration en vol chez B (le service n'en a pas : i
 - **D-1173-10 — Mois clos** : `PERIODE_CLOSE` par écriture, avec les `details` de B (`periode`, `date`, `closJusquAu`,
   `premierJourOuvert`). Décision `reporter: true` : chaque écriture d'un mois clos est saisie au premier jour ouvert, sa
   date en `dateDOrigine` (report de 1147), d'un geste, jamais en silence.
-- **D-1173-11 — Écrire par le service de B.** Contrôle complet d'abord (format, écritures, journaux, comptes, tiers,
-  pièces, mois), puis `BrouillardService.saisir` écriture par écriture. L'origine `IMPORT` est posée aussitôt par une
-  mise à jour du seul champ `origine` du brouillard créé (filtre `statut: BROUILLARD`) : **contournement**, en attendant
-  `origine` dans `DemandeDeSaisie` (→ B, utile aussi à 1203 → 1206). Un échec en cours d'écriture (réseau, mois clos
+- **D-1173-11 — Écrire par le service de B** (révisée le 02/12). Contrôle complet d'abord (format, écritures, journaux,
+  comptes, tiers, pièces, mois), puis `BrouillardService.saisir` écriture par écriture, avec `origine: 'IMPORT'` :
+  STORY-1151 de B (#39, `dev` `e366476`) a servi la demande, la saisie l'écrit dans sa transaction et à la piste
+  (`ECRITURE_SAISIE`). Le contournement annoncé (mise à jour du brouillard après la saisie) n'a jamais été fusionné. Un échec en cours d'écriture (réseau, mois clos
   entre-temps) abandonne les brouillards déjà créés par `BrouillardService.abandonner` (la piste garde la saisie et
   l'abandon), efface l'import et rend le refus : tout ou rien tient aussi là.
 - **D-1173-12 — Droit `comptabilite:ecritures:importer`** (le douzième du manifeste, symétrique de l'export de 1158),
@@ -105,6 +105,12 @@ suivante du manifeste. Aucune migration en vol chez B (le service n'en a pas : i
 - **D-1173-14 — Refus du module** : même corps que ceux du service (`statusCode`, `error`, `code`, `message`,
   `details`), plus `problemes[]` pour `IMPORT_REFUSE` ; codes déclarés dans le module, sans toucher `common/refus.ts`
   (fichier de B, changé à chaque story). Au plus 200 problèmes rendus (`details.total` : le nombre réel).
+
+- **D-1173-15 — Le corps validé n'a pas de propriété `fichier`** : avec `forbidNonWhitelisted` et des champs de classe
+  ES2023, une propriété sans décorateur de validation existe sur l'instance et rend 400 ; le multipart garde sa partie
+  `fichier` à l'OpenAPI par un DTO de documentation (`DepotDImportDocumenteDto`), vu au socle (piège).
+- **D-1173-16 — Manifeste `comptabilite` 0.18.0** (la 0.17.0 est celle de 1151 de B) : le droit d'importer (le douzième),
+  quatre lectures ; la source `manifestes/comptabilite.manifest.ts` est recopiée à l'octet.
 
 ## Contrat (annoncé avant le code)
 
@@ -125,7 +131,7 @@ Sous `/api/v1/dossiers/{dossierId}` :
   /exercices/{e}/imports/ecritures/{importId}` (404 `IMPORT_INTROUVABLE`). Droit : consulter.
 - Écritures créées : brouillards ordinaires de B (`GET …/ecritures?origine=IMPORT` les liste) ; aucun fait publié.
 - **Manifeste `comptabilite`** : droit `comptabilite:ecritures:importer`, quatre routes de lecture (format, modèle,
-  liste, un import) ; la mineure qui suit celle de 1150 de B à la fusion.
+  liste, un import) ; **0.18.0** (après 0.17.0 de 1151 de B).
 
 ## Fichiers communs (D-L8-1)
 
@@ -136,9 +142,9 @@ les décorateurs du module. `auth-service` (prêté) : `droits-hors-jeton.ts`, `
 
 ## Demandes
 
-- **→ B** : (1) `origine` facultative dans `DemandeDeSaisie` (`IMPORT`, `REGLE`, `RECURRENTE`, `MODELE`), posée dans la
-  transaction de la saisie ; D retirera alors son contournement (D-1173-11). (2) Recopie du manifeste `comptabilite` au
-  catalogue après la fusion. Non bloquantes.
+- **→ B** : (1) `origine` facultative dans `DemandeDeSaisie` — **servie** par STORY-1151 (#39, `dev` `e366476`) ;
+  (2) recopie du manifeste `comptabilite` **0.18.0** au catalogue — **ouverte** (B la regroupe avec `financement` 0.11.0
+  de C).
 - **→ A** (FE-169, information) : routes ci-dessus ; tout ou rien (D-1173-4) ; « Créer ce compte » par le plan du
   dossier puis réimport du même fichier ; les écritures portent `origine: IMPORT` (filtre de FE-159 et FE-171).
 
@@ -149,3 +155,36 @@ permettrait ; « Retirer du brouillard » un import entier (aujourd'hui : abando
 le fait `comptabilite.import-ecritures.termine@1` (aucun lecteur) ; la reprise d'un import interrompu par un arrêt du
 service (il reste `EN_COURS`, ses écritures listées) ; un import asynchrone au-delà de 500 écritures ; les formats Sage,
 Ciel, Odoo ; le nom du fichier et son empreinte portés par l'écriture elle-même (→ B).
+
+## Livré (2026-12-02)
+
+- **Comptabilité** #40 (`dev` `f3db4eb`, rebasée sur `e366476`) : module `src/import-ecritures` (lecture, contrôle pur des
+  écritures, service, contrôleur, schéma `imports_d_ecritures`), communs annoncés (`app.module.ts`, manifeste 0.18.0 et sa
+  garde, plan d'effacement). **Auth** #60 (`dev` `f47e33d`) : `comptabilite:ecritures:importer`, hors du jeton, associé
+  et collaborateur ; catalogue 171 codes.
+
+## Preuves
+
+- **Node 25** (sans Docker) : module 5 suites, **63/63** (format, lecture, écritures, service, contrôleur multipart) ;
+  garde du manifeste 39/39 avec la source recopiée (`PROSPERA_STORIES`) ; plan d'effacement ; lint des fichiers touchés,
+  `tsc`. Auth : rbac, droits, rôles 24 suites **422/422**.
+- **Mutations** : comptabilité **38/38** tuées sur la logique finale (trois campagnes `python -u`, `--maxWorkers=2` ;
+  M17 « empreinte non relue » survivait, un cas ajouté ; douze mutants `if (false)` qui ne compilaient pas réécrits en
+  conditions fausses à l'exécution) ; auth **2/2**.
+- **Pile `grp-d`** (verrou 04:42 → 04:51, 05:04 → 05:19, puis passe courte) : comptabilité, Mongo rs0, Kafka, Karapace
+  **healthy** (§1.5) ; HTTP au service levé : `/health` 200, les cinq routes de l'import 401 sans jeton, OpenAPI avec les
+  cinq chemins. **Node 24** (étage `verification`, `git archive`) : unitaires **112/112 suites, 1 720 tests** (3 ignorés) ;
+  socle, une base par suite : `fichier-des-ecritures` 12/12, `ecritures` 19/19, `periodes` 15/15, `instance` 12/12,
+  **`import-ecritures` 13/13** (double import, deux imports simultanés, CSV BOM CRLF et LF, colonnes dans un autre ordre,
+  tout ou rien, mois clos refusé puis reporté, fichier de 1158 exporté puis réimporté — 409 dans ce dossier, 201 dans un
+  autre —, droit, lecture croisée d'un autre cabinet, lectures). **0 secret** dans les journaux.
+
+## Pièges
+
+- `forbidNonWhitelisted` + champs de classe ES2023 : une propriété de DTO sans décorateur rend 400 même absente du corps
+  (D-1173-15) ; seul le socle l'a vu, d'où la spec du contrôleur en multipart.
+- Suites du socle dans une même base : la suite de 1158 compte `fichiers_des_ecritures` à zéro ; une base par suite.
+- Mutants `if (false)` : refusés par `tsc` (code inaccessible, membre privé inutilisé) ; écrire une condition fausse à
+  l'exécution.
+- Outil Bash du poste : un heredoc vers `python` y perd les barres obliques inverses doublées (un « backslash n » devient
+  une fin de ligne) ; écrire les scripts par l'outil d'écriture.
