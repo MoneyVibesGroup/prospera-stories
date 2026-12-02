@@ -300,6 +300,23 @@
     rendu. **D** a servi les droits `paie:*` (auth #64, `46731c1`) ; **B prévenu** (SHA, recopie de `paie` 0.1.0, groupée).
     Aucun réglage GitHub touché (branche par défaut `main`, à confirmer par l'utilisateur). Suivante : **STORY-1092**.
 
+20. ✅ **STORY-1092 DONE (02/12)** : `prospera-paie-service` **#2** (`dev` `a4e8346`) et `prospera-fiscal-service` **#101**
+    (`dev` `98fe039`), annonce #1264 avant le code (`main` `cc45555`). Le bulletin du mois : brut composé par la paie,
+    cotisations et retenue par la **copie épinglée du calcul fiscal de 348** (un seul calcul, FE-145 écart 3), référentiel
+    de la période (cinq éléments de la retenue ; durée légale et majorations : forme proposée à AP-53, toujours à compléter),
+    mise en attente nommée et `422 REFERENTIEL_SOCIAL_INCOMPLET { element, salarieIds }` à la clôture ; clôture
+    transactionnelle : numéros `BUL-AAAA-MM-<code client>-NNNN`, PDF et livre PDF et Excel chiffrés au repos, **premier
+    fait de la paie `paie.periode.cloturee@1`** (manifeste 0.2.0), base de rémunération envoyée au fiscal par une route de
+    service (`IMPORT`, `constitueePar: paie-service`, ni nom, ni matricule, ni numéro CNSS, ni contrat), rejouable sans
+    doublon. Avantage en nature au brut, hors du net (écart à FE-145 AC-6, dit à A). D-1092-1 → 27 dans la fiche.
+
+    Preuves : Node 24, paie unitaires 27 suites, 292 tests, e2e Mongo réel 15/15, lint, tsc, build ; fiscal 1044 + e2e
+    41/41 ; `compose up --wait` paie et fiscal sains ; scénario `grp-c` **18/18** avec le fiscal réel (cas de référence
+    FE-145 sur le vrai service, base IMPORT relue, fait lu sur Kafka) ; journaux 0 donnée personnelle ; mutations 30/30,
+    9/9 (services) et 10/10 (fiscal). Verrou 13:05 → 13:15 et 13:21 → 13:24 (deux prises plus tôt rendues aussitôt : chemins
+    de Git Bash dans le script), rendu. **B prévenu** (forme du fait, SHA ; STORY-1145 peut partir ; recopie de `paie`
+    0.2.0, groupée). Aucun droit neuf. Suivante : **STORY-1170**.
+
 ### Lots 6 et 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-C-archives.md` (§ « État — lots 6 et 7 »), pour alléger
@@ -433,6 +450,10 @@ seulement.
   l'a fait) et demande à D toute modification, ici.
 
 ## Demandes aux autres groupes
+
+- **→ B (2026-12-02, STORY-1092) : STORY-1145 peut partir ; recopier le manifeste `paie` 0.2.0** (sha256 LF `8593d74e…`,
+  prospera-stories `cc45555`) — **envoyée** à la fusion (forme du fait `paie.periode.cloturee@1`, schéma
+  `contrat/schemas/paie.periode.cloturee.json`, paie `dev` `a4e8346`, cas de référence) ; recopie regroupée par B. — ouverte
 
 - **→ D (2026-12-02, STORY-1091) : auth-service — créer et attribuer les droits `paie:*`** — ✅ **servie** (auth #64, `dev`
   `46731c1`, docs #1258) : `paie:salarie:gerer`, `paie:periode:preparer`, `paie:periode:cloturer`, `paie:dossier:consulter`
@@ -742,7 +763,12 @@ seulement.
 
 ## Réponses aux demandes reçues
 
-- **← A (29/11, FE-145, STORY-1091 et 1092)** — **servie en partie par 1091 (02/12)**, réponse point par point en
+- **← A (29/11, FE-145, STORY-1091 et 1092)** — **servie par 1092 (02/12)** pour les points restants : (1) barème et
+  méthode mensuelle portés `A_CONFIRMER` au référentiel et au bulletin ; (2) un seul calcul : copie épinglée de
+  `calcul-social.ts` (D-1092-1) ; les retenues d'avantages en nature (Art. 26, 3°) restent hors calcul ; (3) plancher du
+  SMIG appliqué au mois partiel, règle de 348, à confirmer (D-1092-6) ; (4) la fiscalité reçoit le nombre de personnes à
+  charge seul (D-1092-14) ; (5) numéro à la clôture, PDF et livre PDF et Excel figés avec empreinte (D-1092-8, 9). Écart
+  à l'AC-6 de FE-145 : l'avantage en nature entre au brut et sort du net (D-1092-5). Servie d'abord en partie par 1091 (02/12), réponse point par point en
   D-1091-19 : (1) barème et méthode du mois avec 1092, statut porté ; (2) un seul calcul : 1092 (copie épinglée de
   `calcul-social.ts` recommandée) ; (3) mois partiel : prorata des jours calendaires, modifiable (D-1091-11), plancher du
   SMIG avec 1092 ; (4) `personnesACharge` gardé en nombre seul (D-1091-6) ; (5) numéro, PDF et livre : 1092. Contrat :
@@ -955,6 +981,12 @@ seulement.
 > (§ « ⚠ Communs »).
 
 ## ⚠ Contrats
+
+- **2026-12-02 (STORY-1092), PUBLIÉ** (paie-service #2, `dev` `a4e8346` ; fiscal-service #101, `dev` `98fe039`) — conforme à
+  l'annonce ; manifeste `paie` 0.2.0 inchangé (sha256 `8593d74ea69708911714042a185e2c7d5777b204816b993ab8c2301e18ea5c22`).
+  Précisions : `BULLETIN_INTROUVABLE`, `DOCUMENT_INTROUVABLE`, `DOCUMENT_ALTERE` (502), en-tête `X-Empreinte-Sha256` ; la
+  route de clôture est servie par `BulletinsController` (même chemin, même droit) ; côté fiscal, un champ en trop dans le
+  corps est refusé (400). **B** prévenu (forme du fait) ; **A** (FE-145) : formes dans la fiche.
 
 - **2026-12-02 (STORY-1092), ANNONCÉ avant le code** — **le bulletin du mois, et la fiscalité qui le reprend**
   (`prospera-paie-service`, module `paie` ; `prospera-fiscal-service`, module `remuneration`). Fiche :

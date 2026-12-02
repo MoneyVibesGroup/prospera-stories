@@ -2105,13 +2105,20 @@ reserved_ranges:
       Servi pendant la story : D auth #64 (46731c1, droits paie:*). Ouvert : → B recopie du manifeste paie 0.1.0.
       Suivante : STORY-1092.
   - range: "STORY-1092"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 18 — le bulletin du mois (calcul par copie épinglée du calcul fiscal de STORY-348, référentiel de la période, 422 REFERENTIEL_SOCIAL_INCOMPLET nommé), numéro BUL-, PDF et livre de paie PDF et Excel figés ; la clôture publie paie.periode.cloturee@1 (lu par STORY-1145 de B) et envoie la base de rémunération au fiscal (IMPORT). Écran : FE-145."
     source_doc: "prospera-stories/stories/STORY-1092.md"
     reserved_on: "2026-11-18"
     note: >
-      EN COURS le 2026-12-02 — fiche écrite avant le code (D-1092-1 → 22) ; contrat annoncé (« ⚠ Contrats » du journal
-      de C), manifeste paie 0.2.0 (premier fait publié). Lot 8 de C, n° 18.
+      🏁 DONE le 2026-12-02 — prospera-paie-service#2 (dev a4e8346) et prospera-fiscal-service#101 (dev 98fe039) ;
+      annonce « ⚠ Contrats » avant le code (docs #1264, manifeste paie 0.2.0). Bulletin par copie épinglée du calcul
+      fiscal de 348, référentiel de la période, 422 REFERENTIEL_SOCIAL_INCOMPLET nommé, numéros BUL-, PDF et livre PDF et
+      Excel chiffrés au repos ; fait paie.periode.cloturee@1 ; base de rémunération envoyée au fiscal (route de service,
+      IMPORT), rejouable. D-1092-1 → 27. Node 24 : paie unitaires 27 suites, 292 tests, e2e Mongo réel 15/15 ; fiscal
+      1044 + e2e 41/41 ; gate grp-c 18/18 (paie et fiscal réels) ; mutations 30/30 + 9/9 + 10/10.
+      Ouvert : → B STORY-1145 (prévenu) et recopie de paie 0.2.0 ; AP-53 (majorations, durée légale). Suivante : STORY-1170.
+      AVANT :
+      EN COURS le 2026-12-02 — fiche écrite avant le code (D-1092-1 → 22) ; contrat annoncé. Lot 8 de C, n° 18.
   - range: "STORY-1093"
     status: "RÉSERVÉ"
     owner: "Lot 4, porté par B (backend du cabinet) — la comptabilité branchée : comptabilite-service dans INGESTION_SOURCE_SYSTEMS de balance-service, le service dans la pile de recette et dans l AUTH_AUDIENCE de l IdP (balance, recette)"
