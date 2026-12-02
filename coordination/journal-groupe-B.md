@@ -1513,6 +1513,24 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1150 (lot 8, n° 13) — la dépréciation des créances clients par ancienneté, annoncé AVANT le
+  code** (fiche `stories/STORY-1150.md`, D-1150-1 → 13). **comptabilité**, routes neuves : `GET` et `PUT
+  /api/v1/cabinet/depreciations/bareme` (`PUT` : `periode:cloturer`, l'associé ; `{ tranches: [{ retardMax,
+  tauxPointsDeBase }] }`) ; `PUT /api/v1/dossiers/{d}/depreciations/procedures/{tiersId}` `{ tauxPointsDeBase | null,
+  motif, pieceId? }` (`ecriture:saisir`) ; sous `/api/v1/dossiers/{d}/exercices/{e}` : `GET …/depreciations/creances?au=`
+  (le calcul par client : tranches TTC et HT, besoin, existant, dotation, reprise, à reclasser, alertes,
+  `existantNonVentile`, `propositionsEnCours`), `POST …/depreciations/creances/proposition` `{ au? }` (201 `{ ecritures
+  }`, une à trois : dotation D 6594 / C 4912, reprise D 4912 / C 7594, reclassement D 4162 / C 411x par ligne),
+  `POST …/depreciations/creances/{tiersId}/irrecouvrable` `{ motif, pieceId, tvaRegularisee?, date? }` (D 6511, D 443x
+  si déclarée, C les lignes ouvertes, reprise de l'existant). **Vue de l'écriture, ajouts** : `origine` +=
+  **`DEPRECIATION`** (énumération et filtre `origine` de `GET …/ecritures`) ; bloc `depreciation { nature, au, bareme:
+  { version, statut }, clients: [{ tiersId, ht, besoin, existant, montant }], lignes?, motif?, tvaRegularisee? }`.
+  `PUT …/ecritures/{id}` : 409 `DEPRECIATION_NON_CORRIGEABLE`. Refus neufs : `REFERENTIEL_SANS_DEPRECIATIONS`,
+  `DEPRECIATION_SANS_OBJET`, `CREANCE_SOLDEE`, `BAREME_INVALIDE` (422) ; `DEPRECIATION_DEJA_PROPOSEE` (409). Donnée
+  `depreciations-des-creances@1` (SN) ; collections `baremes_de_depreciation`, `procedures_de_clients` (plan
+  d'effacement). Aucun droit neuf, aucun fait. Manifeste 0.16.0. **A** : types à régénérer (FE-161). **D** : `origine`
+  a la valeur `DEPRECIATION` ; la TVA d'une créance perdue reste une déclaration du comptable tant que le paquet fiscal
+  n'en écrit pas les conditions (écart 7 de FE-161).
 - **2026-12-02, STORY-1149 (lot 8, n° 12) — LIVRÉ** (comptabilité #37, `dev` `4c97605` ; catalogue #115) : conforme à
   l'annonce, sauf : les refus de l'exercice suivant gardent leur statut de 970 (**409**) ; `devise?` ajouté à la
   demande ; `FACTURES_RECUES_MULTIPLES` porte `details { nombre, ecritures, numeros }` (détails plats). Manifeste
