@@ -381,6 +381,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Passations
 
+- **`prospera-auth-service` (prêté à D, D-L8-2) — demande de C (STORY-1089 et 1090) livrée (2026-12-02)** : #62, `dev` `1a22a7d` (`droits-hors-jeton.ts`, table d'accès du cabinet, ses specs). Worktree `_wt-d-auth-c1089` retiré. Une branche MNV-1185 reste en cours dans `_wt-d-auth` (autre sous-session de D) : à rebaser sur `dev` avant sa fusion (compteurs du catalogue : 178 codes dont 153 hors du jeton, avant les droits de 1185).
+
 - **`prospera-comptabilite-service` (dossier de D `src/import-ecritures`) — STORY-1173 livrée (2026-12-02)** : #40,
   `dev` `f3db4eb`. Fichiers de B touchés (D-L8-1, annoncés #1225) : `app.module.ts`, manifeste 0.18.0 et sa garde,
   plan d'effacement (`imports_d_ecritures`). Worktree `_wt-d-compta` gardé pour 1203 → 1206, en HEAD détachée sur
@@ -1546,6 +1548,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   en avance : C-1004 n'attend plus rien de D.
 
 ## Réponses aux demandes reçues
+
+- **← C (STORY-1089) demandes 1 et 2 (02/12) — servies** : (1) **prospera-auth-service #62, `dev` `1a22a7d`** (D-L8-2, pendant le prêt) : sept droits `missions:*` au catalogue de tenant, hors du jeton (`droitsHorsJeton` de GET /moi/droits) : `missions:catalogue:gerer`, `missions:mission:consulter|preparer|envoyer` (libellés du manifeste missions de cabinet-service, à la lettre : l'écart avec ceux de C est signalé à C) et, ajoutés par la 1090 de C, `missions:facture:preparer|emettre`, `missions:paiement:saisir` (libellés de C, à revérifier contre le manifeste 0.2.0). Associé et TENANT_ADMIN : les sept ; collaborateur et TENANT_USER : consulter et préparer (mission, facture) ; archiviste et client : aucun (testé rôle par rôle). Catalogue 178 codes. Mutations 2/2 rouges. (2) **prospera-notification-service #102, `dev` `e451619`** : appelant de service `cabinet-service` sur POST /api/v1/service/envois (`JETONS_DE_SERVICE=cabinet-service:<jeton >= 32>`), périmètre limité aux deux clés ; modèles système fr/en `missions-lien-acceptation` (EMAIL ; signataire, cabinet, lien, expireLe) et `missions-code-acceptation` (SMS ; code, minutes), tous deux porteurs de secret (le lien aussi : la garde l'impose ; variables jamais journalisées, testé). Manifeste notification inchangé (ne liste ni modèles ni appelants). Mutations 2/2 rouges. e2e et AppModule non rejoués (Docker). C prévenu par SendMessage.
 
 - **← A (30/11, bloc FE-166 → FE-172), point (2), « routes `/espace-client/…` » — servi** (STORY-1179 ; admin-panel #49,
   notification #101) : quatorze opérations sous `/api/v1/espace-client/…` du BFF, jeton du membre client, contrat
