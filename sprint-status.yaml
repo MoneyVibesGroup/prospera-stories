@@ -561,6 +561,15 @@ reserved_ranges:
       🏁 DONE le 2026-12-02 — ses six stories backend sont faites : 1147 (le mois se clôt), 1148 (les contrôles),
       1149 (régularisations), 1150 (dépréciations), 1151 (provisions), 1152 (travaux d'inventaire, qui la clôt). Les
       écrans FE-160 et FE-161 sont à A (débloqués).
+  - range: "STORY-1157"
+    status: "in-progress"
+    owner: "Groupe B, lot 8, n° 16 — les anomalies du journal, par règles (EPIC-118, 8 points) : prospera-comptabilite-service, platform-catalog-service (manifeste comptabilite 0.20.0)"
+    source_doc: "prospera-stories/stories/STORY-1157.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      Fiche et contrat annoncés avant le code le 2026-12-02 (journal de B, « ⚠ Contrats »). Catalogue
+      anomalies-du-journal@1 (dix règles, SN ; SMT renvoie à SN), calculées à la lecture et à la clôture du mois,
+      levée motivée et remise à la piste. D-1157-1 → 18. Lot 8 de B, n° 16. NON SLOTTÉE.
   - range: "STORY-1152"
     status: "done"
     owner: "Groupe B, lot 8, n° 15 — les travaux d'inventaire, dans l'ordre, avant la centralisation (EPIC-272, 5 points) : prospera-comptabilite-service, platform-catalog-service (manifeste comptabilite 0.19.0)"

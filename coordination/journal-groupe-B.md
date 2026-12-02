@@ -1597,6 +1597,24 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1157 (lot 8, n° 16) — les anomalies du journal, par règles, annoncées AVANT le code** (fiche
+  `stories/STORY-1157.md`, D-1157-1 → 18). **comptabilité**, routes neuves sous `/api/v1/dossiers/{d}` :
+  `GET …/anomalies/regles` (le catalogue `anomalies-du-journal@1` 1.0.0 par référentiel : `code`, `gravite`
+  `EN_PREMIER` | `A_VERIFIER`, `libelle`, `detail`, `compteRevelateur`, `comptes`, `seuils`, `source`,
+  `aValiderParExpert` ; lu aussi par `assistant-service`) ; `GET …/exercices/{e}/periodes/{periode}/anomalies`
+  (`?gravite=`, `?etat=OUVERTE|LEVEE` ; `regles[]` avec `statut` `EVALUEE` | `NON_EVALUEE` et `trouvees`,
+  `anomalies[]` `{ id, code, gravite, compteRevelateur, compte?, tiersId?, montant?, phrase, ecritures[],
+  nombreDEcritures, empreinte, etat, levee? }`, `compteurs`) ; `POST …/anomalies/{anomalieId}/levee` `{ motif }` et
+  `POST …/anomalies/{anomalieId}/remise` `{ motif? }` (201 : la liste du mois ; piste `ANOMALIE_LEVEE`,
+  `ANOMALIE_REMISE`). Codes (ceux de la maquette FE-163) : `FACTURE_EN_DOUBLE`, `MEME_MONTANT_7J`,
+  `FOURNISSEUR_DEBITEUR`, `CLIENT_CREDITEUR`, `ATTENTE_ANCIEN`, `SANS_PIECE`, `ESPECES_AU_DELA_DU_PLAFOND`,
+  `PAIEMENT_PORTEFEUILLE_NEUF`, `COMPENSATION_SANS_CONVENTION`, `CONTREPASSATION_DOUBLE`. Lire :
+  `comptabilite:dossier:consulter` ; lever et remettre : `comptabilite:ecriture:valider`. Refus neufs : 404
+  `ANOMALIE_INCONNUE` ; 409 `ANOMALIE_DEJA_LEVEE`, `ANOMALIE_NON_LEVEE`. **Clôture du mois (1147)** : l'entrée
+  `PERIODE_CLOTUREE` porte `anomalies` (version) et `anomaliesOuvertes` ; rien ne bloque. Collection
+  `levees_d_anomalie` (ajout seul). Aucun droit neuf, aucun fait. Manifeste **0.20.0** (deux lectures de plus).
+  **A** : FE-163 (attendu 2), types à générer. **D** : lecture seule de `imports_d_ecritures` (l'écriture importée
+  dont la colonne pièce était vide, sans pièce rattachée depuis, est une anomalie `SANS_PIECE`, D-1157-10).
 - **2026-12-02, STORY-1152 (lot 8, n° 15) — LIVRÉ** (comptabilité #41, `dev` `dc8c6e9` ; catalogue #119) : conforme à
   l'annonce, sauf : manifeste **0.19.0** (1173 de D a pris 0.18.0) ; l'impôt sur un mois clos ou un compte absent du
   plan reprend les refus de la saisie (422 `PERIODE_CLOSE`, `COMPTE_INCONNU`…) ; `PROVISIONS` faite sans revue à jour :
