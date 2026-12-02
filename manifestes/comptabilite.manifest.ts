@@ -173,6 +173,12 @@
 //   d'impôt du montant liquidé par balance-service (891 ou 895 / 441), `origine` IMPOT ; la clôture de l'exercice
 //   refuse tant qu'une étape est à faire. Déclarer, proposer l'impôt : `comptabilite:ecriture:saisir` ; lire :
 //   `comptabilite:dossier:consulter`. Collection `travaux_d_inventaire`.
+// - Les anomalies du journal, par règles (STORY-1157, EPIC-118) : le catalogue versionné de dix règles
+//   (`anomalies-du-journal@1`, codes, gravités, compte révélateur, source), publié par une route de lecture pour
+//   l'écran et `assistant-service` ; les anomalies d'un mois, calculées sur les écritures validées sans rien écrire au
+//   journal, et à la clôture du mois (version et nombre d'ouvertes à son entrée de piste) ; la levée motivée et la
+//   remise à regarder, à la piste (`ANOMALIE_LEVEE`, `ANOMALIE_REMISE`). Lire : `comptabilite:dossier:consulter` ;
+//   lever, remettre : `comptabilite:ecriture:valider`. Collection `levees_d_anomalie`.
 
 export const MANIFESTE_COMPTABILITE = {
   code: 'comptabilite',
@@ -218,7 +224,9 @@ export const MANIFESTE_COMPTABILITE = {
   // imports, un import). Aucun fait.
   // 0.19.0 (2026-12-02, STORY-1152) : les travaux d'inventaire dans l'ordre — une route de lecture (l'état des huit
   // étapes d'un exercice). Aucun droit neuf, aucun fait.
-  version: '0.19.0',
+  // 0.20.0 (2026-12-02, STORY-1157) : les anomalies du journal — deux routes de lecture (le catalogue des règles, les
+  // anomalies d'un mois). Aucun droit neuf, aucun fait.
+  version: '0.20.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -365,6 +373,8 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/imports/ecritures', // STORY-1173 : les imports
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/imports/ecritures/{importId}', // STORY-1173 : un import
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/travaux-inventaire', // STORY-1152 : les travaux dans l'ordre
+    'GET /api/v1/dossiers/{dossierId}/anomalies/regles', // STORY-1157 : le catalogue des anomalies
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/periodes/{periode}/anomalies', // STORY-1157 : les anomalies d'un mois
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
