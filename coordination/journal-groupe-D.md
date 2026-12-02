@@ -282,6 +282,12 @@
     passerelle) ; la remise d'un SMS de demande ou de relance est nommée pour plus tard.
   - **Suivante : STORY-1173** (l'import d'écritures ; débloquée, 1158 de B fusionnée).
 
+- **STORY-1173** ⏳ — l'import d'écritures depuis un fichier d'échange (`prospera-comptabilite-service`, dossier de D
+  `src/import-ecritures` ; `auth-service` prêté pour le droit) : fiche `stories/STORY-1173.md` (D-1173-1 → 14), annoncée
+  avant le code (« ⚠ Contrats », « ⚠ Communs »). Tout ou rien, aperçu sans écriture, décisions `remplacer` et
+  `reporter`, empreinte par dossier sous index unique, fichier exporté par ce dossier refusé ; brouillard par le service
+  de B, origine `IMPORT` par contournement (→ B).
+
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
   STORY-1166) » ; fiche `stories/STORY-1166.md` (« Nommé, non fait », D-1166-11). Aucun identifiant neuf. Sous-session à
@@ -924,6 +930,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     - **Recettes** : `scripts/recette/1068` → `1071` (piles `grp-d`, pilotes Python, mutations).
 
 ## Demandes aux autres groupes
+
+- **→ B (02/12, STORY-1173)** — non bloquantes : (1) `origine` facultative dans `DemandeDeSaisie` (`IMPORT`, `REGLE`,
+  `RECURRENTE`, `MODELE`), posée dans la transaction de la saisie ; D pose aujourd'hui `origine: IMPORT` juste après
+  `saisir`, par une mise à jour du seul champ du brouillard créé (D-1173-11), et la retirera ; utile aussi à 1203 → 1206.
+  (2) Recopier le manifeste `comptabilite` au catalogue après la fusion de 1173 (droit et quatre lectures) — **ouverte**.
 
 - **→ B (01/12, STORY-1178) : recopier le manifeste `notification` 1.3.0 au catalogue** (`prospera-stories`,
   `manifestes/notification.manifest.ts` : `consomme` + `document.commentaire.mentionne@1`) — **servie** par B
@@ -1653,6 +1664,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-02, STORY-1173, avant le code)** — `prospera-comptabilite-service` (fichiers de B, D-L8-1 ; le
+  dossier `src/import-ecritures` est à D) : `src/app.module.ts` (un module, `ImportEcrituresModule`),
+  `src/module.manifest.ts` et sa garde `module.manifest.spec.ts` (droit `comptabilite:ecritures:importer`, quatre routes
+  de lecture, la mineure qui suit celle de 1150 de B), `src/instance/effacement/plan-d-effacement.ts` (collection
+  `imports_d_ecritures` effacée avec l'organisation). Aucune migration, dépendance ni Dockerfile. Rebasée après 1150.
+  `auth-service` (prêté) : `droits-hors-jeton.ts`, `table-d-acces-cabinet.ts` et leurs gardes. Fiche `stories/STORY-1173.md`.
+
 - **FUSIONNÉ (2026-12-02 : prospera-recette #40 `88f3794`), conforme à l'annonce (`TRUSTED_PROXIES` en CIDR, D-1180-6) ; ANNONCÉ (2026-12-02, STORY-1180, avant le code)** — `prospera-recette` (fichiers de B, D-L8-1 ; le parcours
   `espace-client` est à D) : `docker-compose.recette.yml` (réglages seulement : `ACCES_CLIENT_JETON_NOTIFICATION` sur
   `auth-service` et `AUTH_JETON_ACCES_CLIENT` + `AUTH_BASE_URL` sur `notification-service`, le secret interpolé et tiré
@@ -1963,6 +1981,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+
+- **ANNONCÉ (2026-12-02, STORY-1173, avant le code) — l'import d'écritures** (fiche `stories/STORY-1173.md`, « Contrat »,
+  D-1173-1 → 14) : sous `/api/v1/dossiers/{d}` : `GET /imports/ecritures/format`, `GET /imports/ecritures/modele`
+  (CSV documenté `prospera-ecritures-a-importer` 1.0.0) ; `POST /exercices/{e}/imports/ecritures/apercu` (multipart
+  `fichier`, `pieceId?`, `decisions?` `{ remplacer?: [{ de, vers }], reporter? }`, rien d'écrit) ; `POST
+  /exercices/{e}/imports/ecritures` (201 ; 200 `dejaImporte` ; 422 `IMPORT_REFUSE` avec `problemes[]` { enregistrement,
+  colonne, code, message } ; 409 `FICHIER_EXPORTE_PAR_CE_DOSSIER`, `IMPORT_EN_COURS`) ; `GET /exercices/{e}/imports/ecritures`
+  et `/{importId}`. Droit neuf `comptabilite:ecritures:importer` (associé et collaborateur). Écritures : brouillards
+  d'origine `IMPORT`. Aucun fait.
 
 - **PUBLIÉ (2026-12-02 : admin-panel #49 `6025df8`, notification #101 `f02de57`), conforme à l'annonce (de plus : `X-Forwarded-For` relayé aux services, D-1179-12) ; ANNONCÉ (2026-12-01, STORY-1179, avant le code) — l'API mobile de la PME** (fiche `stories/STORY-1179.md`, D-1179-1 → 11) :
   BFF `/api/v1/espace-client/…`, jeton du membre client seul (audience `espace-client`) : `GET /dossiers`,
