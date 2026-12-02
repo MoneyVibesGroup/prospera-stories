@@ -1,6 +1,7 @@
 # STORY-1163 : Le jeu d'états produit le résultat fiscal et la liquidation de l'IS
 
-Status: in-progress — fiche écrite le 2026-12-02, avant le code. Lot 8 de B, n° 21,
+Status: done — **livrée le 2026-12-02** : bilan **#212** (`dev` `cb4f08a`, avec `7e0ad35`) ; fiche et contrat annoncés
+avant la fusion (stories **#1280**, `main` `f33ebd1`). Lot 8 de B, n° 21,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 21 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-275 (la seule story) · **Points :** 5 · **Dépôt :** `bilan-service`, dossier de B seulement (plan §1.2 :
@@ -97,3 +98,44 @@ OpenAPI de bilan, ajouts seulement : `LiasseDto.etatsFiscaux` (facultatif) ; `Co
 (facultatif), `etats` porte `RESULTAT_FISCAL` et `LIQUIDATION_IS` ; deux refus de `POST …/{id}/valider` :
 `422 ETATS_FISCAUX_INCOHERENTS`, `503 ETATS_FISCAUX_INDISPONIBLES`. Aucun droit, aucun fait, manifeste `bilan`
 inchangé (il dépend déjà de `balance`).
+
+## Livraison (2026-12-02)
+
+- **bilan #212** rejouée sur `dev` : `7e0ad35` (le jeu d'états produit les deux états) et `cb4f08a` (l'adaptateur reçoit
+  le `ClsService` en facultatif : les specs de graphe de `BilanModule` le montent sans `ClsModule`) ; `headRefOid`
+  `cdebf5c`, arbres identiques ; aucune PR de C ou D en vol sur bilan, `dev` n'avait pas bougé depuis `04b2765`.
+- Code : `src/modules/bilan/jeu-etats/etats-fiscaux/` (types, assemblage pur, port, adaptateur HTTP, DTO publiés) ;
+  `JeuEtatsService.valider` (lecture avant la transaction, liasse scellée avec `etatsFiscaux`) ; contenu adressé
+  (`etats`, `controles`, bloc `etatsFiscaux`) ; `configuration.ts` (`balanceService`) ; `bilan.module.ts` (port).
+- **Preuves** :
+  - Node 24 (étage `verification`, sur `cdebf5c`) : unitaires 411/411 suites (206 + 205), 15 387 tests (9 sautés) ;
+    e2e 53/53 suites, 4 066 tests (sur `5e81aa8`), puis `bilan-jeu-etats` et `openapi-contract` rejouées sur
+    `cdebf5c` : 689/689 ;
+  - unitaires neufs : assemblage 27, adaptateur 30, service 12, contenu 6, configuration 4 ; e2e de la route 4 (vrai
+    adaptateur sur un `fetch` doublé : figée et servie par code sans relire balance, 422 nommé, 503, TPU) ;
+  - mutation : 27 mutants, 27 tués (assemblage 16, adaptateur 5, service 4, contenu 2) ;
+  - `compose up` sain sur l'image `runtime` (pile `grp-b` neuve, sans surcharge de développement) : routes montées
+    (`valider` et `contenu` 401 sans jeton, `health` 200), adresse par défaut `http://balance-service:3007/api/v1` ;
+  - lint des fichiers touchés, `tsc` 0. Le premier tour Node 24 a rougi sur `bilan.module.ecarts.spec` (23 tests) :
+    `ClsService` absent du graphe isolé de `BilanModule` — corrigé par `cdebf5c` (D-1163-11).
+- **Verrou Docker** 16:07 → 16:14 et 16:26 → 16:49 ; rendu, aucun conteneur `grp-b`.
+
+## Décision ajoutée au code
+
+- **D-1163-11 — `ClsService` facultatif à l'injection de l'adaptateur** : `BilanModule` est monté seul par ses specs de
+  graphe (sans `ClsModule`, global en production) ; le contexte se lit alors par `ClsServiceManager`. Hors requête, pas
+  de jeton : `ACCES_FISCAL_REFUSE`, jamais un appel anonyme.
+- Précision de D-1163-3 : `synthese.totalReintegrations` est la somme des cases du formulaire (impôt comptabilisé
+  compris en 15), pas le `totalReintegrations` de balance.
+
+## Nommé pour plus tard
+
+- **`fiscal-service` (C)** : remplir les feuilles « Résultat fiscal » et « Liquidation IS_IR_MP » du gabarit `tg-dsf-1.0`
+  depuis `etats.RESULTAT_FISCAL` / `etats.LIQUIDATION_IS` du contenu, et rattacher E18 à `RESULTAT_FISCAL_ARTICULE`, E21
+  à `RESULTAT_FISCAL_LIQUIDE` (« → C », journal de B).
+- La grille des cases de synthèse en données du paquet de référentiel (D-1163-3) ; 155 et 165 quand balance les
+  calculera ; les acomptes et crédits en cases du formulaire (« Gestion déficits-Crédit et A »).
+- Déductibilité des provisions : report du registre (comptabilité, 1151) vers les cases 20 / 90 de balance (D-1163-7),
+  à valider par un expert.
+- Un aperçu des états fiscaux sur le brouillon ; l'export PDF / Excel de la liasse (états fiscaux non imprimés).
+- Une preuve sur pile avec un vrai `balance-service` (balance validée et paquet fiscal semés) : à la recette.

@@ -648,6 +648,28 @@ reserved_ranges:
       POINTS_A_EXPLIQUER ; manifeste 0.8.0, aucun droit ni fait neuf. Node 24 : 1 182 ; socle grp-b : 6 suites, 99 tests ;
       mutation 18/18 ; compose up sain. Verrou 05:09 → 05:17. D-1148-1 → 14. Lot 8 de B, n° 3. Suivante : STORY-1143.
       NON SLOTTÉE.
+  - range: "EPIC-275"
+    status: "done"
+    owner: "Groupe B, lot 8 — la liasse porte le résultat fiscal et la liquidation de l'impôt (bilan-service, jeu d'états) : STORY-1163"
+    source_doc: "prospera-stories/epics-comptabilite-complements-2026-11-26.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      🏁 DONE le 2026-12-02 — sa seule story, 1163, est faite. Aucun écran propre ; fiscal-service (C) peut remplir
+      ses feuilles fiscales depuis le contenu de la liasse (demande au journal de B).
+  - range: "STORY-1163"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 21 — le jeu d'états produit le résultat fiscal et la liquidation de l'IS (EPIC-275, 5 points) : bilan-service (jeu d'états, dossier de B)"
+    source_doc: "prospera-stories/stories/STORY-1163.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      🏁 DONE le 2026-12-02 — bilan #212 (dev cb4f08a, avec 7e0ad35) ; fiche et contrat annoncés avant la fusion
+      (stories #1280). Au figement, la liasse lit balance-service au jeton du membre (resultat-fiscal, liquidation) et
+      scelle etatsFiscaux : postes RESULTAT_FISCAL (10 → 170) et LIQUIDATION_IS (A → L) du référentiel, synthèse,
+      source ; contrôles bloquants (même balance, case 10 = résultat net du compte de résultat, addition, résultat
+      liquidé) ⇒ 422 ETATS_FISCAUX_INCOHERENTS ; IMPOT_COMPTABILISE informatif ; refus nommé ⇒ NON_PRODUITS ; panne ⇒
+      503. Contenu adressé : etats, controles, bloc etatsFiscaux ; note de la DTO retirée. Node 24 : 411/411 suites,
+      15 387 tests ; e2e 53/53 (4 066) ; mutation 27/27 ; compose up sain (runtime). Verrou 16:07 → 16:14, 16:26 →
+      16:49. D-1163-1 → 11. Lot 8 de B, n° 21. Suivante : STORY-1164. NON SLOTTÉE.
   - range: "EPIC-272"
     status: "done"
     owner: "Groupe B, lot 8 — le mois se clôt, et les travaux d'inventaire se font dans l'ordre (prospera-comptabilite-service) : STORY-1147 → 1152"
