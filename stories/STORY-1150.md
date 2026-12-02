@@ -1,6 +1,7 @@
 # STORY-1150 : La dépréciation des créances clients par ancienneté
 
-Status: in-progress — fiche et contrat annoncés avant le code le 2026-12-02. Lot 8 de B, n° 13,
+Status: done — **livrée le 2026-12-02** : comptabilité **#38** (`dev` `000cea5`), catalogue **#117** (`dev` `ced1bfe`),
+source du manifeste stories **#1223** (`main` `91f87ce`) ; fiche et contrat annoncés avant le code (stories **#1220**). Lot 8 de B, n° 13,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 13 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-272 · **Points :** 8 · **Dépôt :** `prospera-comptabilite-service` (dossier neuf `src/depreciations`,
@@ -156,7 +157,40 @@ Piste : `ECRITURE_PROPOSEE` (dotation, reprise, reclassement), `ECRITURE_SAISIE`
 - Routes « à confirmer » : `GET …/depreciations/creances`, `POST …/proposition`, `POST …/{client}/irrecouvrable` telles
   quelles ; le barème est sous `/cabinet/depreciations/bareme` (pas sous le dossier).
 
-## Hors périmètre
+## Livraison (2026-12-02)
+
+- **comptabilité #38** : `dev` **`000cea5`** (avec `ab43d0f`, `c80e645`), `headRefOid` `c9f3d4a`, arbres identiques ;
+  `dev` n'avait pas bougé depuis `4c97605`. **catalogue #117** : `dev` `ced1bfe` (`comptabilite` 0.16.0 seul ;
+  `financement` 0.11.0 de C non recopié). **stories #1223** : source du manifeste 0.16.0 (`main` `91f87ce`).
+- Dossier `src/depreciations`, servi par le module des écritures (`app.module.ts` inchangé) : la table
+  `depreciations-des-creances@1` et le calcul pur (`depreciation.ts`), les deux collections (`depreciation.schema.ts`),
+  le service (lectures, proposition, créance perdue), trois contrôleurs (barème du cabinet, procédures, créances).
+
+### Preuves
+
+- Node 24 (image `verification`, depuis `origin/MNV-1150` `c9f3d4a`) : **105/105 suites, 1 612 tests** (3 ignorés).
+- `docker compose up` sain ; socle sur pile `grp-b` neuve : **`depreciations` 5/5** (neuve, au premier passage : barème
+  proposé puis réglé, calcul au 30/06, proposition, refus, validation, calcul au 31/12 avec la différence, procédure,
+  créance perdue), `ecritures` 19/19, `instance` 12/12 (plan d'effacement), `regularisations` 7/7.
+- Mutation : **59/59** sur la logique neuve (barème, base hors taxe, imputation, calcul, écritures, lignes lues) : 52/58
+  au premier passage, six survivants tués par six cas ajoutés (bornes égales, non échu sous un barème dont la première
+  tranche a un taux, TVA corrigée dans la pièce, TTC nul, procédure sur le hors taxe, référence de la ligne), un mutant
+  réécrit pour compiler ; un écarté (« ligne sans tiers admise » : la garde est aussi celle du typage).
+- Cas du livre (chap. 11.3) : base TTC 1 382 500, dotation 1 042 500, reprise 610 000 ; base HT (TVA à 18 % lue)
+  1 171 611, dotation 883 475, reprise 661 864.
+- Catalogue : `manifeste` 97/97 ; garde contre `origin/main` : rouge sur `financement` seul (attendu). Lint, `tsc` 0.
+- **Verrou Docker** 03:08 → 03:18 (une fenêtre), rendu, aucun conteneur `grp-b` ; C et D prévenus.
+
+### Écarts à l'annonce
+
+- Les deux lectures exigent `comptabilite:dossier:consulter` (comme 1149), le barème du cabinet compris.
+- Le barème et la procédure ne s'écrivent pas à la piste (elle est tenue par exercice) : leurs versions en ajout seul
+  portent l'auteur, la date et le motif (comme les réglages de 1148). Pas d'actes `BAREME_DE_DEPRECIATION_REGLE` ni
+  `PROCEDURE_DE_CLIENT_DECLAREE`.
+- `DEVISE_A_PRECISER` (409, de 966) peut répondre aux trois routes de l'exercice.
+- Un client soldé, sans existant ni crédit, n'est pas dans la liste.
+- Le bloc `lignes` porte les lignes 4162 du reclassement et les lignes créditées de la créance perdue.
+
 
 HAO (839/849) ; ventilation de l'existant non ventilé ; part HT d'un à-nouveau (970 ne la reporte pas) ; barème par
 dossier ; l'écran (FE-161, A) ; provisions (1151) ; travaux d'inventaire (1152).
