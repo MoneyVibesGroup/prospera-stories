@@ -632,6 +632,7 @@
     liste exacte du semis ; à jouer au déploiement). Q-B-L8-2 (octroi de `zone-franche-togo@1.1`, geste de
     l'utilisateur) reste ouverte mais ne concerne plus `facturation`. Preuves Node 25 : 51 suites, 997 tests ; après
     rebase 203/203 ; lint, `tsc` 0 ; mutation 5/6 (un mutant équivalent). Sans Docker. → D (recette 1185).
+  - **v — `parrainage:gerer` de D, pour STORY-1208 de C (02/12) — faite** : `permission.enum.ts` d'`auth-service` `dev` `5173e39` (auth #66 ; 18 codes, rôle système `PLATFORM_SALES`) recopié à l'octet, sha256 LF `021acdc4ba1d4ce04474163870d47fe8d69391ad02f5704c1134012c9866d2d9`, dans les trois copies, index en LF, arbres identiques après rebase : **kyc-service #30** (`dev` `eb22962`, `headRefOid` `c044ddf`), **platform-catalog-service #128** (`dev` `72282af`, `headRefOid` `90514e9`), **admin-panel #50** (`dev` `84f9d99`, `headRefOid` `56d517a`). Seule la liste figée du spec jumeau `permission.enum.spec.ts` (17 → 18 codes, un test sur `PARRAINAGE_GERER`) a été mise à jour ; aucun autre fichier ne code la liste en dur (rôles composés et DTO du BFF lisent `Permission` : la console accepte désormais le droit). Preuves Node 25 : spec 6/6, 6/6, 7/7 ; `admin/rbac` 33/33 ; lint propre, `nest build`/`tsc` 0. Pas de CI sur ces dépôts (aucun check), pas de Docker, verrou non pris. `auth-service` lu seulement. D prévenu.
 
 ### Lots 1 à 7
 
