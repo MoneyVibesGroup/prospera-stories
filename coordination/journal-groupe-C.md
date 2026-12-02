@@ -6,6 +6,8 @@
 
 ### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
 
+- **1110, `tresorerie-mensuelle.service.spec.ts` rouge une fois sous Node 24 (02/12) : classé « délai jest de 5 s dépassé sous charge », aucun changement.** Le test AC-5 (export Excel) ne se reproduit pas : 20 verts sous Node 25 sur `dev` (f342070), 1 passage vert du module `financement` entier sous Node 24 en Docker (40 suites sur 40). Mesuré : le test pèse 130 ms (export 82 ms, relecture 43 ms), 650 ms au premier usage d'exceljs ; le rouge est venu d'un passage où les 40 suites se disputaient le processeur (suite de 70 s). Pas de défaut du code ni d'ordre non déterministe ; test déjà léger, aucun délai augmenté. À rouvrir seulement si le rouge revient (relever alors le message exact). Verrou rendu.
+
 - **1104 bis, test instable `reprise-des-fichiers.spec.ts` stabilisé (02/12, bilan PR 210, SHA f342070 sur `dev`).** Cause : le modèle en mémoire du spec triait par `localeCompare(…, { numeric: true })`, qui range `…9f` après `…a0` sur deux ObjectId consécutifs (≈ 4 % des paires) ; le « premier » document changeait, d'où un rouge une fois sur trois. Test seul corrigé (tri hexadécimal, rangs en nombres), code livré inchangé. Preuves : 50 verts sous Node 25, 10 verts sous Node 24 (Docker), module `financement` 39 suites sur 40 en Node 24 ; seul rouge : `tresorerie-mensuelle.service.spec.ts` (export Excel, suite lente de 70 s sous charge), à regarder à part. Verrou rendu, aucun conteneur `grp-c`.
 
 - **Lancé par l'utilisateur le 01/12.** Session de groupe de C : **`moneyvibes-apps-d5`** (B = `moneyvibes-apps-39`, D =
