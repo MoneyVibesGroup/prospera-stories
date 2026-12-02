@@ -525,14 +525,18 @@ reserved_ranges:
       mutation 18/18 ; compose up sain. Verrou 05:09 → 05:17. D-1148-1 → 14. Lot 8 de B, n° 3. Suivante : STORY-1143.
       NON SLOTTÉE.
   - range: "STORY-1149"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe B, lot 8, n° 12 — les régularisations de fin de période, et leur contrepassation (EPIC-272, 8 points) : prospera-comptabilite-service, platform-catalog-service (manifeste comptabilite 0.15.0)"
     source_doc: "prospera-stories/stories/STORY-1149.md"
     reserved_on: "2026-11-26"
     note: >-
-      Fiche et contrat annoncés avant le code le 2026-12-02 (D-1149-1 → 16). Quatre natures (regularisations@1, SN et
-      SMT), prorata des jours, contrepassation créée au brouillard à la validation (exercice suivant compris),
-      rapprochement de la facture non parvenue, 471 refusé. Lot 8 de B, n° 12. NON SLOTTÉE.
+      🏁 DONE le 2026-12-02 — comptabilité #37 (dev 4c97605), catalogue #115 (dev b70534f, comptabilite 0.15.0) ;
+      fiche et contrat annoncés avant le code (stories #1213), source du manifeste #1214. Quatre natures
+      (regularisations@1, SN et SMT : 4081/4455, 4181/4435, 476, 477), prorata des jours (FE-160 : 1 144 110), 471
+      refusé (COMPTE_ATTENTE_INTERDIT) ; la validation crée la contrepassation au brouillard du lendemain (exercice
+      suivant compris) ; rapprochement de la facture non parvenue ; 13 cas du livre joués ou écartés. Node 24 : 103/103
+      suites, 1 579 tests ; socle regularisations 7/7, validation, ecritures, periodes, instance verts ; mutation 39/39.
+      Verrou 01:54 → 02:01. D-1149-1 → 17. Lot 8 de B, n° 12. Suivante : STORY-1150. NON SLOTTÉE.
   - range: "STORY-1158"
     status: "done"
     owner: "Groupe B, lot 8, n° 11 — le fichier des écritures, et la preuve qu'il est entier (EPIC-120, 5 points) : prospera-comptabilite-service"
