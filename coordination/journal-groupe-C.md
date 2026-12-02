@@ -632,6 +632,13 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **2026-12-02 (STORY-1107), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.11.0
+  (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`) ; les
+  **comptes de contrôleurs** gardés (contrôleur neuf `FinancementSuiviController`, les nombres seulement). L'unité des
+  montants (D-1107-13) **importe** `EXPOSANT_RENDU` de `modules/bilan/export/montant.ts` sans le modifier (seul diviseur
+  côté export). Aucune dépendance neuve, aucune migration (`suiviBanques` et `revisionSuivi` du dossier, lus vides s'ils
+  manquent), aucune collection neuve, `audit.enums.ts` inchangé (D-1107-17). B prévenu.
+
 - **FUSIONNÉ (2026-12-02, prospera-bilan-service#206, `dev` `599f723`, rebasé sur `origin/dev` `174d6bb`)**, conforme
   à l'annonce ; comptes de contrôleurs 34 et 22, 39 et 34 nichés. B prévenu.
 - **2026-12-01 (STORY-1086), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.10.0
@@ -751,6 +758,29 @@ seulement.
 > (§ « ⚠ Communs »).
 
 ## ⚠ Contrats
+
+- **2026-12-02 (STORY-1107), ANNONCÉ avant le code** — **le suivi banque par banque** (`prospera-bilan-service`, dossier
+  de C `modules/financement`). Fiche : `stories/STORY-1107.md` (D-1107-1 → 11, recalées par D-1107-12 → 24). Manifeste
+  M49 **0.11.0** (sha256 `e7835d417f1a1beb4dddfc1231ccf7038da5a2ab393e636010c4794c7902d128`) : deux lectures dans
+  `routesLectureSeule`, **aucun droit neuf, aucun fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que
+    1083) : `GET /suivi`, `GET /suivi/comparatif` (consulter) ; `POST /suivi/{banqueId}/remise`, `…/complements` (201),
+    `…/comite`, `…/reponse`, `…/contre-proposition/accepter`, `…/contre-proposition/decliner`, `POST /suivi/choix`,
+    `DELETE /suivi/choix` (valider) ; `POST /suivi/{banqueId}/complements/{complementId}/fourni` (préparer).
+  - **Changements** : `EtatFinancement` gagne `DECAISSE` ; `POST …/transitions` vers `REMIS`, `ACCORDE`, `REFUSE`,
+    `DECAISSE` : `409 TRANSITION_PAR_BANQUE` (ce sont des effets du suivi) ; la remise exige la version figée à jour **de
+    la banque** (D-1107-15) ; générer et figer restent permis en `REMIS` pour une banque `A_REMETTRE` ; la cible
+    `REPONSE_BANQUE` des documents est résolue (la banque, remise faite).
+  - **Unités (D-1107-13)** : les montants tirés des états du Bilan (historique, analyse `MONTANT`, prévisionnel, aides,
+    dossier pour la banque, documents générés, trésorerie mensuelle) sont désormais rendus en **francs** (ils sortaient
+    en unités mineures, × 100) ; les saisies du cabinet ne changent pas. Liste des routes à la livraison.
+  - **Refus neufs** : 404 `SUIVI_BANQUE_INTROUVABLE`, `COMPLEMENT_INTROUVABLE` ; 409 `ETAT_BANQUE_INTERDIT`,
+    `DOSSIER_NON_PRET`, `DOSSIER_NON_MODIFIABLE_SUIVI`, `AUCUNE_OFFRE_A_CHOISIR`, `CHOIX_DEJA_FAIT`, `CHOIX_VERROUILLE`,
+    `TRANSITION_PAR_BANQUE`, `AUCUN_CHOIX` ; 422 `OFFRE_INCOMPLETE`, `DATE_INCOHERENTE`. Piste : `FINANCEMENT_MODIFIE`,
+    `projet: 'SUIVI_BANQUE'` ; effets : `FINANCEMENT_ETAT_CHANGE` avec `effetDeBanque`.
+  - **À B** : recopie de 0.11.0 au catalogue (groupée, SHA de bilan à la fusion) ; réponse sur l'unité appliquée. **À
+    A** (FE-155, FE-142 et tous les écrans qui montrent des chiffres des états) : les formes de D-1107-22, les montants
+    désormais en francs. **À D** : rien de neuf (dépôts `REPONSE_BANQUE` par l'adaptateur de 1104 bis).
 
 - **2026-12-02 (STORY-1086), PUBLIÉ** (bilan #206, `dev` `599f723`) — conforme à l'annonce ; manifeste 0.10.0 sha256
   `00a70ca222ae96ec905b814cbf90e17699fbaa611efa2da621804a734eab04f6`. Précisions : nom de fichier tiré de l'objet saisi

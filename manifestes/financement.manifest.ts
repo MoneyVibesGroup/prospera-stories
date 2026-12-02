@@ -14,8 +14,10 @@
 //   portée du dossier (hors portée, et pour un collaborateur hors de son portefeuille : 404), piste d'audit du
 //   dossier (`GET /dossiers/{dossierId}/bilan/audit`). dossier-service est du socle : il n'entre pas dans `depends`.
 // - États (FR-1) : `BROUILLON` → `PRET` → `REMIS` → `ACCORDE` | `REFUSE` | `ABANDONNE` ; toute autre transition est
-//   refusée (409 `TRANSITION_INTERDITE`). `PRET` → `REMIS` exige une version figée (FR-5, STORY-1086) : au moins une
-//   banque dont la dernière version figée est à jour (`VERSION_FIGEE_ABSENTE`, `VERSION_FIGEE_PERIMEE`).
+//   refusée (409 `TRANSITION_INTERDITE`). Depuis STORY-1107 (amendement 0.11.0), `REMIS`, `ACCORDE`, `REFUSE` et
+//   `DECAISSE` (état neuf, STORY-1108) sont des EFFETS du suivi de chaque banque (409 `TRANSITION_PAR_BANQUE` à la main) ;
+//   la remise à une banque exige la dernière version figée de CETTE banque à jour (`VERSION_FIGEE_ABSENTE`,
+//   `VERSION_FIGEE_PERIMEE`).
 //   `BROUILLON` → `PRET` exigera que rien de bloquant ne manque (FR-2, STORY-1085).
 //   Un dossier `REMIS` ne se modifie plus : une correction ouvre la version n+1, la précédente reste lisible.
 // - Droits (C7) : déclarés ici, attribués dans `auth-service` (catalogue de tenant, HORS du jeton, STORY-1083) :
@@ -88,13 +90,20 @@
 //   synthèse et les fichiers se lisent (`…/dossier`, `…/dossier/pdf`, `…/dossier/xlsx`, droit `consulter`). `PRET` →
 //   `REMIS` exige une version figée à jour (409 `VERSION_FIGEE_ABSENTE`, `VERSION_FIGEE_PERIMEE`). Aucun droit neuf,
 //   aucun fait.
+// - Le suivi banque par banque (STORY-1107, amendement 0.11.0) : par banque, remise (date, interlocuteur), compléments
+//   demandés puis fournis, passage en comité, réponse (accord, refus motivé, contre-proposition) avec l'offre détaillée ;
+//   la comparaison des offres (coût total, coût pour 1 000 000 empruntés, la moins chère) ; le choix du client, qui range
+//   les autres banques « non retenues » et fait passer le dossier `ACCORDE` en une écriture ; l'annulation du choix. Le
+//   dossier passe `REMIS` à la première remise, `REFUSE` quand toutes les banques ont refusé. Écrire = `valider` (fournir
+//   un complément : `preparer`) ; lire (`…/suivi`, `…/suivi/comparatif`) = `consulter`. Les montants lus des états du
+//   Bilan (unités mineures) sont rendus en francs à la frontière du module. Aucun droit neuf, aucun fait.
 // - Montants entiers en FCFA (NFR-3) ; aucune transmission à la banque (D-SC-2) : le cabinet remet le document figé.
 // - Le catalogue ne connaît pas encore ce module (copie des manifestes en retard, STORY-977) : tant qu'il ne publie
 //   aucun état pour `financement`, la garde refuse tout (fermé, voulu).
 
 export const MANIFESTE_FINANCEMENT = {
   code: 'financement',
-  version: '0.10.0',
+  version: '0.11.0',
 
   // C1 : bilan est une dépendance DURE. Le dossier de financement lit les états validés (historique), le prévisionnel
   // (scénario retenu, STORY-1084) et l'analyse (indicateurs) du module Bilan, dans le même service.
@@ -174,6 +183,8 @@ export const MANIFESTE_FINANCEMENT = {
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/banques/{banqueId}/dossier', // STORY-1086
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/banques/{banqueId}/dossier/pdf', // STORY-1086
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/banques/{banqueId}/dossier/xlsx', // STORY-1086
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/suivi', // STORY-1107
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/suivi/comparatif', // STORY-1107
   ],
 
   // C13, point 7 (chemins vus par le service). À créer : l'effacement de l'organisation passe aujourd'hui par celui de

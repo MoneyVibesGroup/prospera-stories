@@ -1,7 +1,7 @@
 # STORY-1107 : Le suivi banque par banque — remise, compléments, comité, réponse, offres comparées, choix du client
 
-Status: ready-for-dev — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
-(PR #741). Non slottée : à placer au prochain plan.
+Status: in-progress — **groupe C, lot 8, n° 13** (2026-12-02), contrat annoncé avant le code (« ⚠ Contrats » du journal
+de C). Créée le 2026-11-21 à la demande de l'utilisateur, après validation de la maquette de FE-140 (PR #741).
 
 **Service :** `prospera-bilan-service`, module `financement` · **Points :** 8
 **Dépend de :** STORY-1105 (les banques et leur identifiant), STORY-1086 amendée (le dossier figé de chaque banque), STORY-1083
@@ -146,6 +146,70 @@ doit les **comparer sur le coût total** et le client **choisit**. Les autres ba
 - **D-1107-11 — Piste d'audit** : un type neuf d'`AuditType`, `FINANCEMENT_SUIVI_BANQUE` (`banque`, `geste`, `depuis`, `vers`,
   `motif`), lu par `GET /dossiers/{id}/bilan/audit` ; les changements d'état du dossier gardent `FINANCEMENT_ETAT_CHANGE` avec
   `effetDeBanque: true`. Le manifeste M49 passe en 0.3.0 (`GET /suivi`, `GET /suivi/comparatif` en lecture seule).
+
+## Décisions du groupe C avant le code (2026-12-02, lot 8) — D-1107-12 → 24
+
+Le module a avancé depuis la fiche (1104 → 1106, 1109 → 1111, 1085, 1086 livrées) : ces décisions la recalent, sans en
+changer l'esprit.
+
+- **D-1107-12 — Le stockage, sans migration** (amende D-1107-10). Le dossier courant porte `suiviBanques[]` (un suivi
+  par banque) et un compteur `revisionSuivi` (deux gestes en même temps : `409 CONFLIT_CONCURRENT`) ; la correction
+  d'un dossier `REMIS` archive `suiviBanques` avec la version n (D-1107-1) et ouvre n+1 avec un suivi vide. **Absent ⇒
+  chaque banque de la demande est `A_REMETTRE`** : la migration des dossiers `PRET` de D-1107-10 devient une lecture par
+  défaut (comme D-1086-15). Aucune collection neuve, aucune migration : rien à confirmer avec B.
+- **D-1107-13 — Les montants lus des états passent en francs** (réponse de B du 02/12 : la liasse, l'historique,
+  l'analyse et le prévisionnel du Bilan sont en **unités mineures**, × 10^`EXPOSANT_RENDU`, `bilan/export/montant.ts`,
+  D-490-5 ; `EXPOSANT_APPLIQUE` = 2 dans balance-service). Le module `financement` les lisait tels quels. Correction :
+  **une seule unité de conversion** (`modules/financement/unites-des-etats.ts`, qui importe `EXPOSANT_RENDU`, jamais
+  100 en dur), appelée par les quatre ports qui lisent le Bilan — l'historique validé, l'analyse (indicateurs `MONTANT`
+  seulement), le prévisionnel du dossier, l'atelier des aides (emprunts et hypothèses passés en unités mineures à
+  l'entrée du moteur, prévisionnel rendu en francs). Les montants saisis par le cabinet (pro forma, frais, apport,
+  garanties, montant demandé, emprunts, offres) ne changent pas d'unité. Les jeux de test qui sèment des états passent
+  en unités mineures ; les références en FCFA de 1084 → 1111 et 1086 restent. Routes dont les montants changent : listées
+  à la livraison.
+- **D-1107-14 — Les transitions manuelles** : `POST …/transitions` vers `REMIS`, `ACCORDE`, `REFUSE` ou `DECAISSE`
+  répond `409 TRANSITION_PAR_BANQUE` **quel que soit l'état de départ** (ces états ne s'atteignent que par le suivi) ;
+  restent manuels `BROUILLON` → `PRET`, `PRET` → `BROUILLON`, `BROUILLON`/`PRET`/`REMIS` → `ABANDONNE`. Les effets du
+  suivi : `PRET` → `REMIS`, `REMIS` → `ACCORDE`, `REMIS` → `REFUSE`, `ACCORDE` → `REMIS` (annulation du choix),
+  `ACCORDE` → `DECAISSE` (STORY-1108). La table 7 × 7 classe chaque couple : manuel, effet ou interdit.
+- **D-1107-15 — La version figée, banque par banque** (D-1086-8 passé par banque) : la remise à une banque exige que la
+  dernière version figée **de cette banque** soit à jour (`409 VERSION_FIGEE_ABSENTE`, `VERSION_FIGEE_PERIMEE`,
+  `details.banques[]` réduit à elle) ; le port `VersionsFigees` reçoit la banque et n'assemble qu'elle. Générer et figer
+  le dossier d'une banque restent permis dans un dossier `REMIS` **pour une banque encore `A_REMETTRE`** (sinon une
+  banque figée après la première remise ne s'atteindrait que par une correction, qui vide le suivi de toutes).
+- **D-1107-16 — Les compléments** : corps `{ demandeLe, objet }` (3 à 500) ; un second complément se note aussi dans
+  `COMPLEMENTS_DEMANDES` (la banque y reste) ; `…/fourni { fournisLe }` (droit `preparer`) note la date et l'auteur ; la
+  banque repasse `REMIS` quand **le dernier** est fourni ; fournir un complément déjà fourni ne change rien (200).
+- **D-1107-17 — La piste d'audit sans fichier commun** (amende D-1107-11) : les gestes du suivi s'écrivent
+  `FINANCEMENT_MODIFIE` avec `projet: 'SUIVI_BANQUE'` (`geste`, `banque`, `depuis`, `vers`, `motif`), comme les gestes du
+  dossier de banque (D-1086-16) ; `audit.enums.ts` (commun) ne change pas. Les effets sur le dossier gardent
+  `FINANCEMENT_ETAT_CHANGE`, avec `effetDeBanque` = l'identifiant de la banque, et une ligne dans `transitions[]`
+  (`banqueId`). Le manifeste M49 passe en **0.11.0** (et non 0.3.0 : il est à 0.10.0).
+- **D-1107-18 — L'offre calculée** : l'échéancier de 1084 (échéances constantes, mensuel), début = date d'acquisition
+  du projet, à défaut la date de la réponse ; `differeMois` 0 par défaut (strictement inférieur à la durée, sinon
+  `OFFRE_INCOMPLETE`) ; l'assurance estimée = montant × taux × durée en mois ÷ 1 200, arrondie au franc demi vers le
+  haut (taux par défaut 0,30 %, `estime: true`).
+- **D-1107-19 — Annuler le choix** d'un dossier qui n'est pas `ACCORDE` : `409 AUCUN_CHOIX` (code neuf) ;
+  `CHOIX_VERROUILLE` quand la banque choisie est `DECAISSE` (STORY-1108 y ajoutera les conditions levées).
+- **D-1107-20 — Les dates** sont des jours `AAAA-MM-JJ`, jamais dans le futur, jamais avant l'étape qui les précède
+  (complément demandé ≥ remise ; fourni ≥ demandé ; comité ≥ remise ; réponse ≥ comité, à défaut ≥ remise) : sinon
+  `422 DATE_INCOHERENTE` (`details.champ`, `details.auPlusTot`). `dateRemise` du dossier = la plus ancienne remise.
+- **D-1107-21 — Une banque inconnue** de la demande : `404 SUIVI_BANQUE_INTROUVABLE` ; un complément inconnu : `404
+  COMPLEMENT_INTROUVABLE`. Le port `SuiviDesBanques` de 1105 a son implémentation réelle : une banque est « suivie »
+  dès qu'elle a quitté `A_REMETTRE` dans la version courante.
+- **D-1107-22 — La lecture** (`GET /suivi`) rend l'état du dossier, la banque choisie, et par banque : état, remise,
+  compléments, comité, réponse, offre calculée (mensualité, intérêts, assurance, coût total, coût pour 1 000 000, reste à
+  financer), `etatAvantNonRetenue`, les gestes permis et la suite des pas (geste, depuis, vers, auteur, date, motif).
+- **D-1107-23 — La lettre de la banque et les pièces des compléments** se déposent avec la cible `REPONSE_BANQUE`,
+  `cibleId` = la banque (remise faite : sinon `404 CIBLE_INTROUVABLE`) ; elles restent ouvertes après le brouillon
+  (cibles de suivi, 1104). `PIECE_EXIGENCE` reste fermée après le brouillon : elle changerait le dossier figé.
+- **D-1107-24 — Le contrat** : les routes de D-1107-8 ; refus neufs : 404 `SUIVI_BANQUE_INTROUVABLE`,
+  `COMPLEMENT_INTROUVABLE` ; 409 `ETAT_BANQUE_INTERDIT`, `DOSSIER_NON_PRET`, `DOSSIER_NON_MODIFIABLE_SUIVI`,
+  `AUCUNE_OFFRE_A_CHOISIR`, `CHOIX_DEJA_FAIT`, `CHOIX_VERROUILLE`, `TRANSITION_PAR_BANQUE`, `AUCUN_CHOIX` ; 422
+  `OFFRE_INCOMPLETE`, `DATE_INCOHERENTE` ; repris : `VERSION_FIGEE_ABSENTE`, `VERSION_FIGEE_PERIMEE`, `PROFORMA_EXPIRE`,
+  `MOTIF_REQUIS`, `CONFLIT_CONCURRENT`. `EtatFinancement` gagne `DECAISSE` (OpenAPI). Manifeste 0.11.0 : `GET /suivi` et
+  `GET /suivi/comparatif` dans `routesLectureSeule` ; aucun droit neuf, aucun fait. Fichiers communs (D-L8-1) : la copie
+  du manifeste et `ORIGINE.json`, les comptes de contrôleurs gardés ; aucune dépendance, aucune migration.
 
 ## Critères d'acceptation
 
