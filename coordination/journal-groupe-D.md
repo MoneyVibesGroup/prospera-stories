@@ -1636,6 +1636,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-02, STORY-1180, avant le code)** — `prospera-recette` (fichiers de B, D-L8-1 ; le parcours
+  `espace-client` est à D) : `docker-compose.recette.yml` (réglages seulement : `ACCES_CLIENT_JETON_NOTIFICATION` sur
+  `auth-service` et `AUTH_JETON_ACCES_CLIENT` + `AUTH_BASE_URL` sur `notification-service`, le secret interpolé et tiré
+  par le paquet dans `.recette/` ; `TRUSTED_PROXIES` sur `dossier-service`, `document-service`, `notification-service`,
+  D-1179-12), `src/compose.ts` (le secret avec les autres clés de la pile), `src/profil-de-recette.spec.ts` (la garde),
+  `README.md`. Aucun service, contrat ni manifeste. Fiche `stories/STORY-1180.md` (D-1180-1 → 7).
+
 - **FUSIONNÉ (2026-12-02 : admin-panel #49 `6025df8`, notification #101 `f02de57`), conforme à l'annonce ; ANNONCÉ (2026-12-01, STORY-1179, avant le code)** — BFF `admin-panel` (dossier de D `src/espace-client/`, D-L8-1) :
   `app.module.ts` (module neuf `EspaceClientModule`), `main.ts` (le document OpenAPI dédié de l'espace client, servi à
   `/api/docs/espace-client` ; celui de la console ne change pas) ; configuration lue dans le dossier de D
