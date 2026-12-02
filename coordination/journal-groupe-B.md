@@ -425,6 +425,22 @@
     - **Verrou Docker** 04:14 → 04:25, 04:25 → 04:29 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions
       D-1151-1 → 13. FE-161 : écarts 1 et 4 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B hors
       celle de D, placée dans la story par la session de groupe.
+  - **15 — STORY-1152 (02/12) — faite** : les travaux d'inventaire, dans l'ordre, avant la centralisation (clôt EPIC-272).
+    - **comptabilité #41** (`dev` **`dc8c6e9`**, `headRefOid` `133b5e8`, arbres identiques ; rebasée sur `f3db4eb`, 1173
+      de D fusionnée avant) ; **catalogue #119** (`dev` **`4ac99ca`**, `comptabilite` **0.19.0** seul, qui porte aussi
+      0.18.0 de 1173 ; `financement` de C non recopié) ; source du manifeste stories **#1234** (`main` `2a5ed2c`).
+      Annonce et fiche avant le code : stories **#1231** (`main` `e04d871`).
+    - `GET …/exercices/{e}/travaux-inventaire` (huit étapes dans l'ordre, statut, raison, déclaration, écritures liées
+      par l'origine, les comptes ou à la main, deux résultats, `complet`, `manquantes`) ; `PUT …/travaux-inventaire/
+      {etape}` (déclarée en ajout seul, à la piste `TRAVAIL_D_INVENTAIRE_DECLARE`) ; `POST …/travaux-inventaire/impot`
+      (D 891 | 895 / C 441 du montant liquidé lu par l'écran sur `balance-service`, origine `IMPOT`, non corrigeable) ;
+      `travaux-d-inventaire@1` (SN) ; la clôture de l'exercice refuse `TRAVAUX_INVENTAIRE_INCOMPLETS`. Ni droit ni fait.
+    - **Preuves** : Node 24 114/114 suites, 1 744 tests ; `compose up` sain ; socle `grp-b` : `travaux-inventaire` 4/4,
+      `cloture` 31/31, `provisions` 6/6, `ecritures` 19/19, `instance` 12/12 ; mutation 49/49 ; catalogue `manifeste`
+      99/99 ; lint, `tsc` 0.
+    - **Verrou Docker** 05:30 → 05:42, 05:48 → 05:58 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions
+      D-1152-1 → 10. FE-161 : écarts 4, 5, 6, 8 répondus (fiche). « → A » ci-dessous. Demande (2) de D servie
+      (« Réponses »). Rituel : aucune demande neuve à B. **EPIC-272 fini** au tracker (1147 → 1152).
   - **13 — STORY-1150 (02/12) — faite** : la dépréciation des créances clients par ancienneté.
     - **comptabilité #38** (`dev` **`000cea5`**, `headRefOid` `c9f3d4a`, arbres identiques) ; **catalogue #117** (`dev`
       **`ced1bfe`**, `comptabilite` 0.16.0 seul ; `financement` 0.11.0 de C non recopié) ; source du manifeste stories
@@ -674,6 +690,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `src/fichier-des-ecritures/format.ts` de la comptabilité porte les colonnes et le lecteur
   (`lireLeFichierDesEcritures`), et `FichiersDesEcrituresService.parEmpreinte` retrouve un fichier exporté par son
   SHA-256 (FE-169, point 5). Une forme neuve changerait la version, jamais le sens de la 1.0.0.
+- **→ A (02/12, STORY-1152) : FE-161 (les travaux d'inventaire, attendus 1 et 2, AC-4) — servie par la comptabilité,
+  débloquée** : `GET …/exercices/{e}/travaux-inventaire` (la liste ordonnée, `complet` et `manquantes` pour griser
+  « Centraliser l'exercice » avec le nom de ce qui manque), `PUT …/travaux-inventaire/{etape}`, `POST
+  …/travaux-inventaire/impot` (le montant liquidé que l'écran lit sur `balance-service`) ; `POST …/cloture` refuse
+  `TRAVAUX_INVENTAIRE_INCOMPLETS`. A appelle la comptabilité en direct (rien à relayer par le BFF). Types à régénérer.
 - **→ A (02/12, STORY-1151) : FE-161 (les risques connus, attendu 4, AC-3) — servie par la comptabilité, débloquée**
   (comptabilité #39, `dev` `e366476` ; appel direct, rien à relayer) : registre `GET`/`POST
   /api/v1/dossiers/{d}/provisions` (nature, classement, description, `pieceId`, `montantEstime`, `probabilite`, `date`,
@@ -1442,6 +1463,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- ✅ **→ B (02/12, STORY-1173 de D) : (2) recopier le manifeste `comptabilite` au catalogue après 1173** — **servie
+  par STORY-1152** : catalogue #119 (`dev` `4ac99ca`), `comptabilite` 0.19.0, qui porte le droit
+  `comptabilite:ecritures:importer` et les quatre lectures `imports/ecritures` de 0.18.0.
 - ✅ **→ B (02/12, STORY-1173 de D) : `origine` facultative dans `DemandeDeSaisie`** — **servie par STORY-1151**
   (comptabilité #39, `dev` `e366476`) : `origine?: OrigineDeSaisie` (`SAISIE` par défaut, `IMPORT`, `REGLE`,
   `RECURRENTE`, `MODELE`), écrite par `BrouillardService.saisir` dans la transaction de la saisie et dans les données de
@@ -1573,6 +1597,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1152 (lot 8, n° 15) — LIVRÉ** (comptabilité #41, `dev` `dc8c6e9` ; catalogue #119) : conforme à
+  l'annonce, sauf : manifeste **0.19.0** (1173 de D a pris 0.18.0) ; l'impôt sur un mois clos ou un compte absent du
+  plan reprend les refus de la saisie (422 `PERIODE_CLOSE`, `COMPTE_INCONNU`…) ; `PROVISIONS` faite sans revue à jour :
+  409 `REVUE_DES_PROVISIONS_MANQUANTE`. **A** : types à régénérer (FE-161). **D** : `origine` a la valeur `IMPOT` ; une
+  clôture SN exige les travaux (le socle `cloture` les déclare sans objet).
 - **2026-12-02, STORY-1152 (lot 8, n° 15) — les travaux d'inventaire dans l'ordre, annoncés AVANT le code** (fiche
   `stories/STORY-1152.md`, D-1152-1 → 10). **comptabilité**, routes neuves sous `/api/v1/dossiers/{d}/exercices/{e}` :
   `GET …/travaux-inventaire` (les huit étapes dans l'ordre : `REGULARISATIONS`, `AMORTISSEMENTS`, `STOCKS`,
@@ -2056,6 +2085,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **Une vérification d'identifiants doit lire ces identifiants** (STORY-1152) : la déclaration d'une étape vérifiait
+  les écritures à rattacher contre un ensemble lu pour les déclarations déjà écrites ; une écriture neuve à rattacher
+  n'y était jamais, d'où `ECRITURE_NON_LIABLE` à tort. Les unitaires (règles pures) ne le voyaient pas ; le socle, si.
+  Remède : la lecture reçoit les identifiants demandés.
+- **Une branche déjà poussée qu'il faut rebaser** (STORY-1152, après la fusion de 1173) : sans push forcé, pousser la
+  branche rebasée sous un autre nom (`MNV-1152-b`) et ouvrir la PR depuis elle ; supprimer l'ancienne après la fusion.
 - **Une propriété redéfinie (`declare`) dans un DTO enfant garde les décorateurs du parent** (STORY-1151) :
   `ModifierRisqueDto extends InscrireRisqueDto` avec `declare motif: string` et `@IsNotEmpty()` laissait passer un `PUT`
   sans motif — class-validator cumule les métadonnées, et le `@IsOptional()` du parent l'emporte. Seul le socle l'a vu
