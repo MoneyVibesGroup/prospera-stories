@@ -376,12 +376,18 @@ reserved_ranges:
       PME sans perte, fiche légale lue chez dossier-service à l'émission (D-1185-11). Node 24 unit/e2e/int verts ;
       mutations 37/38 + 3/3 ; pile grp-d : recette verte 6/6, BILAN-1185 31/31 (installation seule par le moteur, garde, facture FAC-2026-000143 de la PME, 20 émissions concurrentes sans trou, lecture croisée, 0 secret sur 18). Suivante : STORY-1186.
   - range: "STORY-1186"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe D, lot 8 n° 16 — le devis et la proforma, acceptés en ligne, puis convertis en facture (prospera-ventes-service ; notification pour le SMS ; auth-service prêté pour le droit du dirigeant ; EPIC-280, 8 points)"
     source_doc: "prospera-stories/stories/STORY-1186.md"
     reserved_on: "2026-11-27"
     note: >-
-      En cours le 2026-12-02 — fiche et contrat annoncés avant le code (D-1186-1 → 11, Q-D-51).
+      🏁 DONE le 2026-12-02 — prospera-ventes-service#19 (dev bfec2c2), prospera-notification-service#103 (dev 9aa4b43),
+      prospera-auth-service#65 (dev ac39c83) ; annonce avant le code (docs #1261, main 234af75). Devis et proforma de la PME :
+      brouillon sans numéro, envoi DEV-/PRO- (série de la PME, émetteur lu à la source, mentions jugées, empreinte), lien
+      public au patron de 1089 (code SMS par notification, trois essais, cinq codes, usage unique), acceptation tracée (nom,
+      instant, canal, deux empreintes), conversion en facture sans ressaisie (un devis, une facture). Node 24 unit 72/72,
+      e2e 2/2, int 20/20 (devis 7/7, 10 conversions concurrentes ⇒ 1 facture) ; mutations 12/12 + 8/8 ; compose grp-d sain.
+      Suivante : STORY-1187.
   - range: "STORY-1179"
     status: "done"
     owner: "Groupe D, lot 8 n° 8 — l'API mobile de la PME (BFF admin-panel, dossier espace-client ; notification : la cloche du client ; EPIC-278, 8 points)"
