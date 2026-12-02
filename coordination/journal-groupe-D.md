@@ -361,6 +361,37 @@
     conteneur `grp-d`. `_wt-d-dossier` remis en HEAD détachée sur `f73ebaf` (gardé pour 1174).
   - **Suivante** : STORY-1172 (en cours dans l'autre sous-session), puis 1174 (`dossier-service`, module `acces`).
 
+- **Demande 3 de C (STORY-1089) sur `dossier-service` — la mission signée, une preuve de mandat de plus** ✅ C —
+  (AC-5 de 1089, FE-144 point 2 de A ; `dossier-service` prêté par B ; worktree `_wt-d-dossier`, branche
+  `MNV-1089-dossier` ; docs `_wt-d-stories-2`, en parallèle de STORY-1186). Aucun identifiant neuf, pas de fiche.
+  - **Servie** : prospera-dossier-service **#68**, `dev` **`b9156e3`** (branche `9e55f55`, arbre identique, `dev` n'avait
+    pas bougé) ; annonce « ⚠ Communs » et « ⚠ Contrats » avant la fusion **#1266** (`main` `ea7713d`).
+  - **Livré** : module `src/modules/mandats/`, consommateur supervisé de `missions.mission.signee@1` (groupe
+    `dossier-missions`, `fromBeginning`) ; entrée **`MISSION_SIGNEE`** (« Lettre de mission signée ») au journal du
+    dossier ; `MANDAT_ATTESTE` inchangé. Décisions (sans fiche, notées ici) : **(1)** un type d'entrée neuf plutôt qu'un
+    second `MANDAT_ATTESTE` (l'attestation de création reste seule de son type) ; **(2)** auteur `SYSTEME`, `le` = heure
+    d'enregistrement (règle du journal), date de signature dans `details.signeeLe` ; **(3)** une preuve par mission :
+    marque `missions_signees_recues`, `missionId` unique, **sans TTL** (le journal est append-only : un rejeu tardif ou
+    un fait réémis sous un autre `eventId` ne doit rien réécrire), dans la transaction de l'entrée ; **(4)** dossier
+    inconnu ou d'une autre organisation que celle du fait : rien d'écrit, message passé, trace sans le nom du
+    signataire ; dossier archivé : la preuve est écrite ; **(5)** lecture stricte des champs exigés, tolérante aux
+    champs en plus, signataire réduit à nom et fonction, `schemaVersion` ≠ 1 refusée.
+  - **Communs** (dépôt prêté, dits dans la PR et dans « Passations ») : voir « ⚠ Communs ». Aucune dépendance,
+    Dockerfile ni migration ; pas de manifeste de module pour `dossier-service` : **aucune recopie → B**.
+  - **Preuves** : Node 25, `src/modules/mandats` 40/40 ; lint des fichiers touchés 0 ; `tsc` 0 ; **mutations 12/12**
+    rouges sur leur assertion (trois réécrites pour compiler). **Node 24** (étage `verification`, archive `9e55f55`) :
+    unitaires **123/123 suites, 2 015 tests** ; e2e **12/12, 425** ; `tsc` du build. **Pile `grp-d`** (mongo, kafka,
+    `dossier-service` runtime, **healthy**, `/health` kafka up ; §1.5) — **consommateur réel sur Kafka**, neuf messages
+    clés par `dossierId` (topic à 3 partitions), groupe à lag 0 : D1 reçoit **2** `MISSION_SIGNEE` (lettre v1 SCAN,
+    avenant v2 LIEN), le dossier archivé D3 **1**, le dossier de l'autre cabinet D2 **0** (fait de l'organisation A qui
+    vise D2 : refusé) ; rejeu exact et même mission sous un autre `eventId` : rien de plus ; `schemaVersion` 2, corps
+    illisible, dossier inconnu : ignorés et tracés (4 lignes) sans bloquer la partition ; `MANDAT_ATTESTE` 1/1/1
+    inchangés ; 3 marques, index unique présent ; entrée relue (auteur `SYSTEME`, organisation A, détails complets) ;
+    **nom du signataire dans les journaux du conteneur : 0**. Relecture depuis le début non jouée (piège ci-dessous) :
+    l'idempotence est prouvée par les deux rejeux.
+  - **Verrou Docker** : tenu 12:10 → 12:18 (pris libre), rendu par le `trap` ; aucun conteneur `grp-d`.
+  - **→ C** prévenu par message à la fusion. **Suivante** : celle de la session de groupe (STORY-1186 en cours ailleurs).
+
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Dépôts tenus
@@ -397,6 +428,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Passations
 
+- **`dossier-service` (prêté par B à D) — demande 3 de C (STORY-1089) servie (2026-12-02)** : #68, `dev` `b9156e3`.
+  Communs (D-L8-1, annoncés #1266) : `app.module.ts` (`MandatsModule`), `configuration.ts` et `env.validation.ts`
+  (groupe `dossier-missions`, `KAFKA_MISSIONS_GROUP_ID` facultative), `TypeEvenementDossier` (`MISSION_SIGNEE`) et ses
+  libellés, plan d'effacement (`missions_signees_recues`), invariants (7 consommateurs, 15 types), `journal.e2e-spec`.
+  Un consommateur Kafka de plus à déclarer au déploiement (topic `missions.mission.signee`). À rendre avec le reste du
+  prêt. `_wt-d-dossier` en HEAD détachée sur `b9156e3`.
 - **← B (ordre s) et ← C (STORY-1091) : auth-service #64 (`dev` `46731c1`) — droits `paiement:*` à l'associé, `paie:*` — servies** (voir « Réponses »).
 - **`prospera-ventes-service` (D titulaire) — STORY-1185 livrée (2026-12-02)** : #18, `dev` `62e77ef`. Communs
   (D-L8-1, annoncés #1235) : manifeste `facturation` 1.3.0 et son empreinte, stratégie JWT (audience `espace-client`),
@@ -1582,6 +1619,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Réponses aux demandes reçues
 
+- **← C (STORY-1089) demande 3 (02/12) — servie** : prospera-dossier-service **#68**, `dev` **`b9156e3`** (annonce
+  #1266) : `dossier-service` consomme `missions.mission.signee@1` (groupe `dossier-missions`) et ajoute **une entrée
+  `MISSION_SIGNEE`** au journal du dossier, une par mission, auteur `SYSTEME`, détails `missionId`, `chaineId`,
+  `version`, `mode`, `signeeLe`, `empreinteLettre`, `empreinteLettreSignee`, `signataire` { `nom`, `fonction` },
+  `eventId` ; `MANDAT_ATTESTE` inchangé ; jamais écrite hors de l'organisation du fait. Lecture par les routes du
+  journal existantes (`?type=MISSION_SIGNEE`). AC-5 de 1089 couvert ; FE-144 point 2 de A : un type de plus dans
+  l'énumération du journal. C prévenu par message.
 - **← A (30/11, bloc FE-173 → FE-178), point (6), « installation de l'offre « facturation » chez la PME par le cabinet,
   sans accord préalable du client » — servi** (STORY-1185 ; ventes #18, `dev` `62e77ef` ; auth #61, `dev` `61a3437`) : le
   moteur installe `facturation` seule dans l'organisation du cabinet (« Bientôt » sinon : `403 FACTURATION_NOT_ENTITLED`),
@@ -1726,7 +1770,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-02, demande 3 de C — STORY-1089, avant la fusion)** — `dossier-service` (prêté par B à D ;
+- **FUSIONNÉ (2026-12-02 : dossier #68 `b9156e3`), conforme à l'annonce ; ANNONCÉ (2026-12-02, demande 3 de C — STORY-1089, avant la fusion)** — `dossier-service` (prêté par B à D ;
   worktree `_wt-d-dossier`, branche `MNV-1089-dossier`) : un **consommateur Kafka neuf** de `missions.mission.signee@1`
   (module `src/modules/mandats/`, groupe **`dossier-missions`**, variable facultative `KAFKA_MISSIONS_GROUP_ID`).
   Fichiers communs : `src/app.module.ts` (`MandatsModule`), `src/config/configuration.ts` et `env.validation.ts` (le
@@ -2072,7 +2116,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-02, demande 3 de C — STORY-1089, avant la fusion)** — `dossier-service` **consomme**
+- **PUBLIÉ (2026-12-02 : dossier #68 `b9156e3`), conforme à l'annonce ; ANNONCÉ (2026-12-02, demande 3 de C — STORY-1089, avant la fusion)** — `dossier-service` **consomme**
   `missions.mission.signee@1` (schéma `contrat/schemas/missions.mission.signee.json` de `prospera-cabinet-service`,
   inchangé) et écrit au journal du dossier **une entrée neuve `MISSION_SIGNEE`** (libellé « Lettre de mission
   signée »), une par mission (`missionId`), auteur `SYSTEME` (`systeme: true`), `le` = l'heure d'enregistrement ;
@@ -2654,6 +2698,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Pièges rencontrés
 
+- **Demande 3 de C (1089, 02/12)** : `kafka-consumer-groups.sh --reset-offsets` refuse tant que le groupe est
+  `Stable` — un `docker stop` du service ne suffit pas, il faut attendre l'expiration de la session du membre (ou
+  arrêter le service, attendre `Empty`, puis remettre les offsets). Créer le topic **avant** de lever le service :
+  un consommateur abonné à un topic absent attend le rafraîchissement des métadonnées.
 - **STORY-1185 (02/12)** : (1) **les faits `dossier.*` d'un dossier client ne portent pas la fiche légale** (liste
   blanche de 1073) : un banc d'intégration qui sème une projection plus riche que les faits ment ; seule la pile l'a
   vu. (2) **Le catalogue n'OUVRE un module qu'avec un référentiel de sa famille** : le plan reste `EN_ATTENTE`,
