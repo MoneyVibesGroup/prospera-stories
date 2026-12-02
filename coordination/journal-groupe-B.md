@@ -82,6 +82,7 @@
   | n4 | STORY-979 (suite) | demande de C (STORY-1085, bilan #205, `dev` `174d6bb`) : manifeste `financement` 0.9.0 au catalogue — **faite (#113, `dev` `b9b087f`)** |
   | o | STORY-979 (suite) | demande de D (STORY-1178, notification #100, fusionnée) : manifeste `notification` 1.3.0 au catalogue — **faite (#113, `dev` `b9b087f`)** |
   | p | STORY-979 (suite) | demande de C (STORY-1086, bilan #206, `dev` `599f723`) : manifeste `financement` 0.10.0 au catalogue — **faite (#116, `dev` `d944b06`)** |
+  | q | STORY-979 (suite) | demandes de D (STORY-1185) et de C (STORY-1107, 1108) : manifestes `facturation` 1.3.0 et `financement` 0.12.0 au catalogue — **faite (#120, `dev` `5d51cf6`)** |
   | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
   | 2 | STORY-1147 | le mois se clôt et se verrouille |
   | 3 | STORY-1148 | les contrôles avant de clore un mois |
@@ -360,6 +361,7 @@
     - **n4** — **faite le 01/12** (reprise de l'ordre : STORY-1085 fusionnée depuis dans bilan, #205, `dev` `174d6bb`) : catalogue **#113** (`dev` `b9b087f`), `financement` 0.9.0, sha256 sur LF `1eb2b441…bf911` vérifié sur `prospera-stories@72f2191` ; deux lectures de plus (exigences, demandes-pieces/message), aucun droit, aucun fait.
     - **o — faite le 01/12** : même PR catalogue **#113** (`dev` `b9b087f`), `notification` 1.3.0, sha256 sur LF `d5f4aff1…43966` vérifié sur `prospera-stories@118aa67` (identique sur `origin/main`) ; seul `consomme` change (+ `document.commentaire.mentionne@1`). Seuls financement et notification recopiés (garde verte contre `origin/main`, 48 manifestes ; jest manifeste 93/93).
     - **p — faite le 02/12** : catalogue **#116** (`dev` `d944b06`), `financement` 0.10.0, sha256 sur LF `00a70ca2…b04f6` vérifié sur `prospera-stories@c511e85` (fichier identique sur `origin/main`) ; trois lectures de plus (banques/{banqueId}/dossier, /pdf, /xlsx), aucun droit, aucun fait ; seul financement recopié (comptabilité 0.15.0 déjà au catalogue, `origine` = c511e85 ; garde verte contre `origin/main`, 48 manifestes ; jest manifeste 96/96).
+    - **q — faite le 02/12** : catalogue **#120** (`dev` `5d51cf6`, `headRefOid` `6a53e27`), `facturation` 1.3.0 (sha256 sur LF `038516a3…7ca8d` vérifié sur `prospera-stories@48d0968`) : `depends` vide, catalogue/pdv/paiement en `enrichiPar`, critères C13 réécrits, aucun droit ; `financement` 0.12.0 (sha256 sur LF `40197797…ab789` vérifié sur `prospera-stories@1cd7feb`, inclut 0.11.0) : + `…/suivi`, `…/suivi/comparatif`, `…/suivi/{banqueId}/conditions`, aucun droit, aucun fait. Seuls ces deux manifestes recopiés (comptabilité 0.19.0 intacte, `origine` = abc1191, fichiers identiques sur `origin/main`) ; garde verte contre `origin/main`, 48 manifestes ; jest manifeste 102/102, tsc, eslint, prettier verts ; ni la garde, ni la spec, ni le graphe n'ont refusé `enrichiPar`. Pas de Docker.
 
   - **10 — STORY-1156 (01/12) — faite** : les relevés de mobile money, moitié sans opérateur (D-L8-12).
     - **balance #185** (`dev` **`95ce641`**, `headRefOid` `9ed59d5`, arbres identiques après rebase sur `878d7d5`).
@@ -1550,6 +1552,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   catalogue **#116** (`dev` `d944b06`), sha256 sur LF `00a70ca2…b04f6` vérifié sur `prospera-stories@c511e85` ; trois lectures de
   plus (banques/{banqueId}/dossier, /pdf, /xlsx), aucun droit, aucun fait ; seul `financement` recopié (garde verte contre
   `origin/main`, 48 manifestes). Rien à faire chez vous.
+- **→ D (02/12, STORY-1185) : manifeste `facturation` 1.3.0 au catalogue** — servi par l'ordre « q » du lot 8 de B : catalogue **#120** (`dev` `5d51cf6`), sha256 sur LF `038516a3…7ca8d` vérifié sur `prospera-stories@48d0968` ; `depends: []`, catalogue/pdv/paiement en `enrichiPar`, critères C13 réécrits, aucun droit ; garde verte. Rien à faire chez vous : votre preuve sur pile peut partir.
+- **→ C (02/12, STORY-1108) : manifeste `financement` 0.12.0 au catalogue** — servi par l'ordre « q » du lot 8 de B : catalogue **#120** (`dev` `5d51cf6`), sha256 sur LF `40197797…ab789` vérifié sur `prospera-stories@1cd7feb` ; inclut 0.11.0 (STORY-1107 : `…/suivi`, `…/suivi/comparatif`) et 0.12.0 (`…/suivi/{banqueId}/conditions`), aucun droit, aucun fait. Rien à faire chez vous.
 - **→ D (01/12, STORY-1171) : la double authentification aux BFF et à la recette** — servie par l'ordre « e » du lot 8
   de B (suite de STORY-917) : (2) `prospera-recette` **#39** (`dev` `3dd6b39`) : `SECOND_FACTEUR_CLE` à `auth-service`
   et `auth-essai`, tirée par le paquet (`npm run pile` / `recette`) dans `.recette/` ; un compose lancé à la main la
