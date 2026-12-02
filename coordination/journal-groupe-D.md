@@ -1726,6 +1726,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-02, demande 3 de C — STORY-1089, avant la fusion)** — `dossier-service` (prêté par B à D ;
+  worktree `_wt-d-dossier`, branche `MNV-1089-dossier`) : un **consommateur Kafka neuf** de `missions.mission.signee@1`
+  (module `src/modules/mandats/`, groupe **`dossier-missions`**, variable facultative `KAFKA_MISSIONS_GROUP_ID`).
+  Fichiers communs : `src/app.module.ts` (`MandatsModule`), `src/config/configuration.ts` et `env.validation.ts` (le
+  groupe), l'énumération `TypeEvenementDossier` (`MISSION_SIGNEE`) et `libelles-evenement.ts`, le plan d'effacement
+  (`missions_signees_recues`, par `orgId`), les invariants des consommateurs (6 → 7) et des libellés (14 → 15),
+  `test/journal.e2e-spec.ts` (quinze types). Collection neuve `missions_signees_recues` (index unique `missionId`,
+  Mongoose, aucune migration). Aucune dépendance, aucun Dockerfile ; §1.5 : `compose up` sain dans la preuve.
+  `dossier-service` n'a pas de manifeste de module (ni dans le dépôt ni au catalogue) : **aucune recopie → B**.
 - **ANNONCÉ (2026-12-02, STORY-1186, avant le code)** — `prospera-ventes-service` (D titulaire) : `src/config/configuration.ts`
   et `.env.example` (`FACTURATION_DEVIS_LIENS_BASE_URL`, `NOTIFICATION_SERVICE_URL`, `NOTIFICATION_JETON_DE_SERVICE`,
   `NOTIFICATION_DELAI_MS`), l'invariant `src/acces.invariant.spec.ts` et `src/socle/acces/route-publique.decorator.ts`
@@ -2063,6 +2072,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-02, demande 3 de C — STORY-1089, avant la fusion)** — `dossier-service` **consomme**
+  `missions.mission.signee@1` (schéma `contrat/schemas/missions.mission.signee.json` de `prospera-cabinet-service`,
+  inchangé) et écrit au journal du dossier **une entrée neuve `MISSION_SIGNEE`** (libellé « Lettre de mission
+  signée »), une par mission (`missionId`), auteur `SYSTEME` (`systeme: true`), `le` = l'heure d'enregistrement ;
+  `details` : `missionId`, `chaineId`, `version`, `mode` (`SCAN` | `LIEN`), `signeeLe`, `empreinteLettre`,
+  `empreinteLettreSignee`, `signataire` { `nom`, `fonction` }, `eventId`. `MANDAT_ATTESTE` inchangé. Lecture :
+  routes du journal existantes (`GET …/dossiers/{id}/journal`, `?type=MISSION_SIGNEE`, fil d'activité), rien de neuf.
+  **Pour A** (FE-144 point 2) : un type de plus dans l'énumération du journal (OpenAPI vivant de `dossier-service`).
 - **ANNONCÉ (2026-12-02, STORY-1186, avant le code) — le devis et la proforma de la PME, acceptés en ligne, convertis
   en facture** (fiche `stories/STORY-1186.md`, « Contrat », D-1186-1 → 11) : sous `/api/v1/facturation/pme/{dossierId}`,
   ouvertes au client : `POST /devis` (brouillon sans numéro, `{ type: DEVIS | PROFORMA, client, lignes, validiteJours? }`),
