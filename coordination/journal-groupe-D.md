@@ -409,6 +409,30 @@
     `ventes` ; l'adresse du lien est `FACTURATION_DEVIS_LIENS_BASE_URL` + jeton (la page de A au déploiement).
   - **Suivante : STORY-1187** (les factures récurrentes ; `_wt-d-ventes`).
 
+- **Demande de C (STORY-1208, 02/12) sur `auth-service` — le droit de plateforme `parrainage:gerer`** ✅ C — (AP-63,
+  fiche `stories/STORY-1208.md` D-1208-9 de C ; `auth-service` prêté par B ; worktree `_wt-d-auth`, branche
+  `MNV-1208-auth` ; docs `_wt-d-stories-2`). Aucun identifiant neuf, pas de fiche de D.
+  - **Servie** : prospera-auth-service **#66**, `dev` **`5173e39`**.
+  - **Livré** : `parrainage:gerer` entre au **catalogue des permissions de la plateforme** (STORY-103 : 18 codes, avec
+    son libellé pour les cases à cocher de la console) ; **rôle système neuf `PLATFORM_SALES`** (« Équipe commerciale »,
+    `parrainage:gerer` seul, seedé et réaligné au démarrage, non supprimable) ; `PLATFORM_ADMIN` le porte par
+    construction (catalogue entier). Droit de plateforme ⇒ dans `perms[]` du jeton d'un membre de Money Vibes doté du
+    rôle (perms = droitsPlateforme ∪ droits), jamais hors du jeton.
+  - **Décisions** : **D-1208-auth-1** — le rôle « Équipe commerciale » n'existait pas : rôle **système** (code) plutôt
+    que rôle composé à la console (donnée), parce qu'AP-63 le place dans le sélecteur de profils de toute installation,
+    avec `parrainage:gerer` **seul** (« il ne voit que cette page ») ; nom anglais au patron des sept autres
+    (`PLATFORM_SALES`), libellé français dans sa description. Ni `org:read` ni `catalog:read` : la page n'en a pas
+    besoin. **D-1208-auth-2** — porteurs : l'équipe commerciale et l'administrateur plateforme (défaut de la question 1
+    d'AP-63) ; agent KYC, support, auditeur, comptable, marketing, direction : non. **D-1208-auth-3** — borne du jeton :
+    catalogue plateforme + droits du jeton = **43 sur 44** (`borne-du-jeton.spec`) : **une seule place reste** ; le
+    prochain droit dans le jeton devra passer hors du jeton ou relever la borne (mesurée).
+  - **Preuves** : Node 25, `src/common/rbac`, `src/modules/rbac`, `src/modules/droits`, `src/modules/admin`,
+    `src/modules/auth` : 38/38 suites, 612 tests (rôle par rôle : `PLATFORM_SALES` et `PLATFORM_ADMIN` l'ont dans
+    `droitsPlateforme` et `perms[]`, les six autres rôles plateforme et tous les rôles de tenant non) ; **mutations 4/4**
+    rouges ; lint des fichiers touchés 0 ; `nest build` 0. Deux e2e ne changent que leur compteur (17 → 18). **Verrou
+    Docker : jamais pris.**
+  - **→ B** (recopie à l'octet de `permission.enum.ts`, voir « Demandes ») ; **→ C** prévenu par message à la fusion.
+
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Dépôts tenus
@@ -445,6 +469,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Passations
 
+- **`auth-service` (prêté par B à D) — demande de C (STORY-1208) servie (2026-12-02)** : #66, `dev` `5173e39` —
+  `parrainage:gerer` au catalogue de la plateforme, rôle système neuf `PLATFORM_SALES` (seed). **Fichier commun** :
+  `src/common/rbac/permission.enum.ts` (copie à l'octet dans kyc, catalogue, admin-panel : recopie → B) ; et
+  `system-roles.ts`, `permission-catalog.ts`, leurs specs, `borne-du-jeton.spec.ts` (43/44), deux compteurs e2e. À rendre
+  avec le reste du prêt. `_wt-d-auth` en HEAD détachée sur `origin/dev`.
 - **`dossier-service` (prêté par B à D) — demande 3 de C (STORY-1089) servie (2026-12-02)** : #68, `dev` `b9156e3`.
   Communs (D-L8-1, annoncés #1266) : `app.module.ts` (`MandatsModule`), `configuration.ts` et `env.validation.ts`
   (groupe `dossier-missions`, `KAFKA_MISSIONS_GROUP_ID` facultative), `TypeEvenementDossier` (`MISSION_SIGNEE`) et ses
@@ -1040,6 +1069,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ B (02/12, STORY-1208 de C) — ouverte, non bloquante pour C** : recopier **à l'octet**
+  `src/common/rbac/permission.enum.ts` d'auth-service (`dev` `5173e39`, 18 codes, `parrainage:gerer` en dernier) dans
+  `kyc-service`, `platform-catalog-service` et `admin-panel` (K4, STORY-105/106). Sans la copie d'`admin-panel`, son
+  `CreatePlatformRoleDto` refuse en 400 un rôle **composé** qui coche `parrainage:gerer` ; attribuer le rôle système
+  `PLATFORM_SALES` à un membre de Money Vibes marche sans elle. Le relais du BFF de la console vers
+  `/api/v1/parrainage/programmes` reste à B (demande de A du 30/11).
 - **→ B (02/12, STORY-1185) : (1) recopier le manifeste `facturation` 1.3.0 au catalogue — servie** (catalogue #120,
   `dev` `5d51cf6`, sha256 `038516a3` vérifié ; garde du catalogue verte avec `depends: []`). **(2) — ouverte, non
   bloquante** : la famille de référentiels de `facturation` au catalogue (`zone-franche-togo` seule, « écart de
@@ -1646,6 +1681,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Réponses aux demandes reçues
 
+- **← C (STORY-1208, 02/12), le droit de plateforme `parrainage:gerer` — servie** : prospera-auth-service **#66**,
+  `dev` **`5173e39`**. Catalogue de la plateforme (18 codes) ; rôle système **`PLATFORM_SALES`** (« Équipe commerciale »,
+  ce droit seul) et `PLATFORM_ADMIN` ; dans `perms[]` du jeton (droit de plateforme). D-1208-auth-1 → 3 (« État »). C
+  prévenu par message.
 - **← C (STORY-1089) demande 3 (02/12) — servie** : prospera-dossier-service **#68**, `dev` **`b9156e3`** (annonce
   #1266) : `dossier-service` consomme `missions.mission.signee@1` (groupe `dossier-missions`) et ajoute **une entrée
   `MISSION_SIGNEE`** au journal du dossier, une par mission, auteur `SYSTEME`, détails `missionId`, `chaineId`,
@@ -1800,6 +1839,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > OpenAPI, `package.json`, migrations, `read-models/`, copies du paquet, et tout fichier d'un dossier de C) ne change
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
+
+- **FUSIONNÉ (2026-12-02 : auth #66 `5173e39`) ; ANNONCÉ dans la PR (demande de C, STORY-1208)** — `auth-service`
+  (prêté par B) : `src/common/rbac/permission.enum.ts`, **copie à l'octet** du catalogue de la plateforme (quatre
+  copies, K4) : `parrainage:gerer` en plus (18 codes). Recopie dans kyc, catalogue, admin-panel → B (« Demandes »).
+  Aussi `system-roles.ts` (rôle `PLATFORM_SALES`, seed) et la borne du jeton (43/44).
 
 - **ANNONCÉ (2026-12-02, STORY-1187, avant le code)** — `prospera-ventes-service` (D titulaire) : `src/config/configuration.ts`
   et `src/config/env.validation.ts` (`FACTURATION_RECURRENTES_INTERVALLE_MS`, le balayage du planificateur),
