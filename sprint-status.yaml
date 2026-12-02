@@ -270,6 +270,16 @@ reserved_ranges:
       AVANT : EN COURS le 2026-12-02 — fiche écrite juste avant le code (D-1170-1 → 12) ; contrat annoncé (« ⚠ Contrats » du
       journal de C) : manifeste paie 0.3.0, trois routes de lecture et une production ; aucun fait, aucun droit neuf.
       Détachée de la plage 1165 → 1170 (entrée propre). Lot 8 de C, n° 19.
+  - range: "STORY-1208"
+    status: "in-progress"
+    owner: "Groupe C, lot 8 n° 20 — le code de parrainage de chaque cabinet, et son lien : code unique et lisible (PRÉFIXE-NOM, suffixe en cas de collision), attribué aux cabinets existants et créés ; programme daté et versionné (prospera-paiement-service, dossier parrainage ; EPIC-282, 5 points)"
+    source_doc: "prospera-stories/stories/STORY-1208.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      EN COURS le 2026-12-02 — fiche écrite juste avant le code (D-1208-1 → 12) ; contrat annoncé (« ⚠ Contrats » du
+      journal de C) : trois routes /api/v1/parrainage (mon-code ; programmes en lecture et publication, droit
+      parrainage:gerer → D) ; aucun fait, aucun manifeste ; app.module.ts commun annoncé. Détachée de la plage
+      1208 → 1211 (entrée propre). Lot 8 de C, n° 20.
   - range: "STORY-1171 → STORY-1189"
     status: "RÉSERVÉ"
     owner: "Groupe D, lot 8 — 1171, 1172 double authentification ; 1173 import d'écritures ; 1174 → 1180 espace de la PME cliente (comptes clients, téléversement, demandes de pièces, relances, commentaires, API mobile, recette) ; 1181 → 1184 temps, facture au temps, rentabilité, prospects ; 1185 → 1189 facturation de la PME (offre, devis, récurrentes, relances, ventes vers la comptabilité du dossier)"

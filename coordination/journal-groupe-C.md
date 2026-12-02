@@ -844,6 +844,7 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **2026-12-02 (STORY-1208), ANNONCÉ avant la fusion** — `prospera-paiement-service` (à B ; C y tient `modules/parrainage` et `domain/parrainage`, D-L8-13) : seul fichier commun touché, **`src/app.module.ts`** (import de `ParrainageModule`, une ligne au tableau `imports`). PR rebasée sur `origin/dev` juste avant la fusion ; message à B (`moneyvibes-apps-62`).
 - **FUSIONNÉ (2026-12-02, prospera-cabinet-service#2, `dev` `3730fcd`)**, conforme à l'annonce, plus
   `DOSSIERS_SOUS_GARDE` (`modules-heberges.ts`) et l'invariant des dossiers (`invariants.spec.ts`). D prévenu avec le SHA.
 - **2026-12-02 (STORY-1090), ANNONCÉ avant la fusion** — `prospera-cabinet-service` (D-L8-2 : C tient le socle, D entre
@@ -1000,6 +1001,7 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-02 (STORY-1208), ANNONCÉ avant le code** — **le code de parrainage de chaque cabinet, et son lien** (`prospera-paiement-service`, dossiers `modules/parrainage` et `domain/parrainage` de C). Fiche : `stories/STORY-1208.md` (D-1208-1 → 12). Trois routes neuves sous `/api/v1/parrainage` : `GET mon-code` (gate d'AD-16, tout membre) `{ code, lien, attribueLe, programme }` ; `GET programmes` et `POST programmes` (surface plateforme, droit **`parrainage:gerer`**, → D) — publication d'une version datée (date d'effet à partir du lendemain, une seule programmée, motif ; 422 `PROGRAMME_INVALIDE`, 422 `DATE_D_EFFET_TROP_TOT`, 409 `PROGRAMME_DEJA_PROGRAMME`, 409 `PUBLICATION_CONCURRENTE`). Code `PRÉFIXE-SOUCHE[-n]` (`FONDATEUR-DIALLO`), stable une fois attribué ; lien = `PARRAINAGE_URL_INSCRIPTION` + `?parrainage=<code>` (`null` sans réglage). Deux collections neuves (`parrainage_codes`, `parrainage_programmes`, en ajout seul). Aucun fait, aucun schéma d'événement, aucun manifeste ; lecture seule du read-model `OrgIdentite` (B), aucun changement d'`auth`.
 - **2026-12-02 (STORY-1170), PUBLIÉ** (paie-service #3, `dev` `86f1c7d`) — conforme à l'annonce ; manifeste `paie` 0.3.0
   inchangé (sha256 `f8a2c0675f2ee6a95a1c9f6317c3aa257e4acdeed1cca59f5b33ae326af661fb`). Précisions : l'aperçu porte en plus
   `aCompleter` `{ nombre, total, lignes }` (D-1170-13) ; une version renomme tous ses fichiers `-v<N>` (D-1170-14) ; la
