@@ -844,7 +844,7 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
-- **2026-12-02 (STORY-1208), ANNONCÉ avant la fusion** — `prospera-paiement-service` (à B ; C y tient `modules/parrainage` et `domain/parrainage`, D-L8-13) : seul fichier commun touché, **`src/app.module.ts`** (import de `ParrainageModule`, une ligne au tableau `imports`). PR rebasée sur `origin/dev` juste avant la fusion ; message à B (`moneyvibes-apps-62`).
+- **2026-12-02 (STORY-1208), ANNONCÉ avant la fusion** — `prospera-paiement-service` (à B ; C y tient `modules/parrainage` et `domain/parrainage`, D-L8-13) : deux fichiers communs touchés : **`src/app.module.ts`** (import de `ParrainageModule`, une ligne au tableau `imports`) et **`src/modules/surfaces-plateforme.invariant.spec.ts`** (l'inventaire fermé des surfaces de la plateforme gagne `parrainage/programmes-de-parrainage.controller.ts`, complété le 02/12 avant la fusion). PR rebasée sur `origin/dev` juste avant la fusion ; message à B (`moneyvibes-apps-62`).
 - **FUSIONNÉ (2026-12-02, prospera-cabinet-service#2, `dev` `3730fcd`)**, conforme à l'annonce, plus
   `DOSSIERS_SOUS_GARDE` (`modules-heberges.ts`) et l'invariant des dossiers (`invariants.spec.ts`). D prévenu avec le SHA.
 - **2026-12-02 (STORY-1090), ANNONCÉ avant la fusion** — `prospera-cabinet-service` (D-L8-2 : C tient le socle, D entre
