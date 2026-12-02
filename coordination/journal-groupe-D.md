@@ -1680,6 +1680,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-02, STORY-1185, avant le code)** — `prospera-ventes-service` (D titulaire) : le manifeste
+  `facturation` **1.3.0** (source `manifestes/facturation.manifest.ts`, cette PR ; copie à l'octet et empreinte dans
+  `src/socle/manifestes/sources-des-manifestes.ts`) — `depends: []`, `catalogue`, `pdv`, `paiement` en `enrichiPar`,
+  critères C13 réécrits ; la stratégie JWT et la configuration (audience `espace-client` acceptée, client borné) ; les
+  invariants `acces.invariant.spec.ts` et `pile-du-moteur.invariant.spec.ts` ; la copie `verification-installation.schema.json`
+  du catalogue (`ORIGINE.json`). Collections neuves `facturation_pme`, `facturation_factures_pme`,
+  `facturation_dossiers_clients` (index Mongoose, aucune migration). Aucune dépendance, aucun Dockerfile. `auth-service`
+  (prêté) : `table-d-acces-cabinet.ts`, `tenant-system-roles.ts` et leurs gardes. **→ B** : recopie du manifeste 1.3.0
+  au catalogue. Fiche `stories/STORY-1185.md`.
 - **FUSIONNÉ (2026-12-02 : comptabilité #40 `f3db4eb`, auth #60 `f47e33d`), conforme à l'annonce (manifeste en 0.18.0, après 1151) ; ANNONCÉ (2026-12-02, STORY-1173, avant le code)** — `prospera-comptabilite-service` (fichiers de B, D-L8-1 ; le
   dossier `src/import-ecritures` est à D) : `src/app.module.ts` (un module, `ImportEcrituresModule`),
   `src/module.manifest.ts` et sa garde `module.manifest.spec.ts` (droit `comptabilite:ecritures:importer`, quatre routes
@@ -1998,6 +2007,17 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-02, STORY-1185, avant le code) — la facturation de la PME cliente, installée par le moteur**
+  (fiche `stories/STORY-1185.md`, « Contrat », D-1185-1 → 10) : manifeste `facturation` 1.3.0 sans dépendance dure ;
+  sous `/api/v1/facturation/pme/{dossierId}` : `PUT` (ouvrir pour une PME, associé, `facturation:numerotation:administrer` ;
+  `{ dernierNumero?, delaiDeReglementJours?, regimeFiscal? }`), `GET` (état, ouvert au client), `POST /factures`
+  (`Idempotency-Key`, lignes libres, ouvert au client, `facturation:facture:emettre`), `GET /factures`,
+  `GET /factures/{id}` ; refus `404 FACTURATION_PME_INCONNUE`, `DOSSIER_CLIENT_INCONNU`, `FACTURE_INCONNUE`, `409
+  FACTURATION_PME_NON_OUVERTE`, `MENTION_OBLIGATOIRE_MANQUANTE`, `SERIE_DEJA_ENTAMEE`, `CLE_REUTILISEE_AVEC_AUTRE_CHARGE`,
+  `422 TAUX_DE_TVA_HORS_BAREME`, `PAYS_SANS_BAREME_DE_TVA`, `NUMERO_HORS_FORMAT`. Vérifications C13 servies : `POST
+  /instance/facturation/{organisationId}/verifications/{code}` (`MOTEUR`). Droits (auth, prêté) : `CLIENT_DIRIGEANT` ←
+  `facturation:facture:emettre`, `facturation:facture:consulter` ; `CAB_ASSOCIE` ← `facturation:numerotation:administrer`,
+  `facturation:facture:consulter` ; `CAB_COLLABORATEUR` ← `facturation:facture:consulter`. Aucun fait neuf ni changé.
 - **PUBLIÉ (2026-12-02 : comptabilité #40 `f3db4eb`), conforme à l'annonce (origine passée à la saisie de B, D-1173-11 révisée) ; ANNONCÉ (2026-12-02, STORY-1173, avant le code) — l'import d'écritures** (fiche `stories/STORY-1173.md`, « Contrat »,
   D-1173-1 → 14) : sous `/api/v1/dossiers/{d}` : `GET /imports/ecritures/format`, `GET /imports/ecritures/modele`
   (CSV documenté `prospera-ecritures-a-importer` 1.0.0) ; `POST /exercices/{e}/imports/ecritures/apercu` (multipart
@@ -2240,6 +2260,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Questions à l'utilisateur ou au PO
 
+- **Q-D-50 (2026-12-02, STORY-1185, choix par défaut appliqué) — les trois dépendances dures de `facturation`
+  (`catalogue`, `pdv`, `paiement`, validées le 12/11) passent-elles en `enrichiPar` ?** Défaut : oui (manifeste 1.3.0) —
+  sinon l'offre « facturation » installe tout le distributeur chez une PME ; le distributeur les garde par `commande`.
+- **Q-D-49 (2026-12-02, STORY-1185, choix par défaut appliqué) — la PME cliente est-elle une organisation à part ?**
+  Défaut : non — un dossier client du cabinet (1174) ; le moteur installe `facturation` dans l'organisation du
+  cabinet, l'associé l'ouvre par PME, les ventes sont cloisonnées par dossier (D-1185-1).
 - **Q-D-45 (2026-12-01, STORY-1177, choix par défaut appliqué) — un client invité par SMS reçoit-il le SMS en plus de
   l'e-mail et de la cloche ?** Défaut : oui (le cabinet a choisi le SMS pour le joindre).
 - **Q-D-44 (2026-12-01, STORY-1177, choix par défaut appliqué) — un client invité qui n'a pas encore activé son compte

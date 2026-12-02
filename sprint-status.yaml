@@ -343,6 +343,14 @@ reserved_ranges:
     reserved_on: "2026-11-27"
     note: >-
       🏁 DONE le 2026-12-02 — prospera-comptabilite-service#40 (dev f3db4eb), prospera-auth-service#60 (dev f47e33d) ; annonce avant le code (docs #1225, main 5a525fa). Import d'écritures au brouillard (fichier de 1158 et CSV documenté), tout ou rien, origine IMPORT par la saisie de B (1151), comptes au plan du dossier sans repli, empreinte unique par dossier, fichier exporté par ce dossier refusé ; droit comptabilite:ecritures:importer ; manifeste 0.18.0. Node 25 63/63, mutations 38/38 (+2/2 auth), Node 24 112/112 suites (1 720), socle import 13/13 (+ 1158, écritures, périodes, instance verts), 0 secret. Suivante : STORY-1185.
+  - range: "STORY-1185"
+    status: "in-progress"
+    owner: "Groupe D, lot 8 n° 15 — l'offre « facturation » de la PME cliente s'installe par le moteur (prospera-ventes-service ; auth-service prêté pour les droits des rôles ; recopie du manifeste au catalogue → B ; EPIC-280, 5 points)"
+    source_doc: "prospera-stories/stories/STORY-1185.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      ⏳ EN COURS le 2026-12-02 — fiche et contrat annoncés avant le code ; manifeste facturation 1.3.0 à la source
+      (depends [] : catalogue, pdv, paiement en enrichiPar). La PME est un dossier client du cabinet (D-1185-1, Q-D-49).
   - range: "STORY-1179"
     status: "done"
     owner: "Groupe D, lot 8 n° 8 — l'API mobile de la PME (BFF admin-panel, dossier espace-client ; notification : la cloche du client ; EPIC-278, 8 points)"

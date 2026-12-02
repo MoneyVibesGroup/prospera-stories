@@ -1,3 +1,4 @@
+// Amendé le 2026-12-02 (STORY-1185) : C1, les trois dépendances dures (`catalogue`, `pdv`, `paiement`) passent en `enrichiPar` : l'offre « facturation » s'installe SEULE par le moteur, sans le reste du distributeur (la PME cliente d'un cabinet, CH-P5, EPIC-280 ; Q-D-50) ; C13, critères de `numerotation-continue` (séries des PME) et de `creances-concordantes` (ce qui se mesure sans `paiement`) ; version 1.2.0 → 1.3.0 (le graphe se desserre, aucun format stocké ne change, D-1185-2).
 // Amendé le 2026-11-24 (STORY-1073) : C5, + `dossier.created`, `dossier.updated` consommés (le dossier propre de l'organisation : l'identité légale imprimée, Q-D-12, D-Q12-1) et + `paiement.compte.changed@1` consommé (les comptes d'encaissement : les coordonnées de paiement imprimées) ; version 1.1.0 → 1.2.0 (des ajouts, une mineure).
 // Amendé le 2026-11-24 (STORY-1066) : C7, + `facturation:avoir:valider` (la validation du DAF d'un avoir au-delà du seuil, FR-48, AD-6 ; D-1066-9) ; version 1.0.0 → 1.1.0 (un ajout, une mineure ; elle porte aussi le droit de STORY-1065, D-1065-15).
 // Amendé le 2026-11-24 (STORY-1065) : C7, + `facturation:parametres:modifier` (les paramètres versionnés de la facture : fiche de l'émetteur, liste de travail des mentions légales, durée du lien public ; D-1065-2, D-1065-12).
@@ -57,8 +58,8 @@
 //   `paiement.creance@1`, sans solde propre (FR-50, FR-51).
 // - C11 : l'IA est déclarée (champ `ia` plus bas). Le scoring de crédit est une AIDE : il n'accorde ni ne
 //   refuse seul (garde-fou « plafond de crédit non négociable »).
-// - Graphe (A, préambule) : `reseau` ← `pdv` ← `facturation` ; `catalogue` ← `facturation` ;
-//   `paiement` ← `facturation`. Aucun module n'en dépend en retour : les retours passent par `enrichiPar`
+// - Graphe (A, préambule) : depuis STORY-1185, `facturation` ne dépend d'aucun module ; `catalogue`, `pdv` et
+//   `paiement` l'enrichissent (C4). Aucun module n'en dépend en retour : les retours passent par `enrichiPar`
 //   (`pdv`, `reprise`, `conquete-objectifs` et `controle-gestion` listent `facturation` en `enrichiPar`).
 // - Droits : le catalogue des droits est un `enum` fermé (C7) : chaque droit ci-dessous demande une PR
 //   `auth-service` à la livraison du module. Tous passent `^[a-z]+:[a-z-]+:[a-z]+$` ; aucun code de module
@@ -66,31 +67,13 @@
 
 export const MANIFESTE_FACTURATION = {
   code: 'facturation',
-  version: '1.2.0',
+  version: '1.3.0',
 
-  // C1 : trois dépendances DURES, validées par le PO le 2026-11-12.
-  // - catalogue : une ligne de facture porte un article, une taxe et un prix résolu ;
-  // - pdv : une facture est émise à un point de vente (le client) ; il fournit ses conditions de règlement et
-  //   son plafond. Il n'y a pas de vente anonyme : la vente au comptoir passe par le « client comptoir »
-  //   générique de chaque point de stock (FR-241) ;
-  // - paiement : la Créance ouverte par la facture, son reste dû et les balances sont tenus par `paiement`
-  //   (FR-247) ; sans lui, une facture n'a aucun reste dû lisible.
-  depends: [
-    {
-      code: 'catalogue',
-      raison: "Une ligne de facture porte un article, une taxe et un prix résolu par la grille.",
-    },
-    {
-      code: 'pdv',
-      raison:
-        "Une facture est émise à un point de vente ; elle lit ses conditions de règlement et son plafond de crédit.",
-    },
-    {
-      code: 'paiement',
-      raison:
-        "La Créance ouverte par la facture, son reste dû et les balances sont tenus par paiement (FR-247) ; facturation ne tient aucun solde.",
-    },
-  ],
+  // C1 : AUCUNE dépendance dure depuis STORY-1185 (D-1185-2, Q-D-50). Les trois dépendances validées par le PO le
+  // 2026-11-12 (`catalogue`, `pdv`, `paiement`) installaient tout le distributeur avec la facture ; une PME cliente
+  // d'un cabinet n'a ni point de vente ni grille. Elles passent en `enrichiPar` (C4, ci-dessous) : la facture du
+  // distributeur les garde par `commande` (qui dépend de `catalogue` et de `pdv`), la facture de la PME s'en passe.
+  depends: [],
 
   // C4 : sans ces modules, l'emplacement est déclaré vide (`NON_INSTALLE`), jamais 0 ni absent.
   // - commande : « Facture depuis commande » = `NON_INSTALLE` ; la facture se saisit directement, lignes
@@ -100,8 +83,24 @@ export const MANIFESTE_FACTURATION = {
   // - notification : « Envoyer au client » = `NON_INSTALLE`, le PDF reste téléchargeable ; envoi du PDF et
   //   du lien par WhatsApp, repli SMS (FR-249) ;
   // - freelance : facture émise par le freelance à son détaillant, dans son espace propre (FR-224) ;
-  // - connecteurs : export vers Sage, plus tard (FR-218, hors février).
-  enrichiPar: ['commande', 'stock', 'recouvrement', 'notification', 'freelance', 'connecteurs'],
+  // - connecteurs : export vers Sage, plus tard (FR-218, hors février) ;
+  // - catalogue (STORY-1185) : une ligne porte un article, une taxe et un prix résolu par la grille ; sans lui, la
+  //   ligne est libre (désignation, quantité, prix, taux du barème du pays), comme la facture de la PME ;
+  // - pdv (STORY-1185) : le client est un point de vente, avec ses conditions de règlement et son plafond ; sans lui,
+  //   le client est une fiche simple (nom, adresse, NIF facultatif) et l'échéance est le délai de l'émetteur ;
+  // - paiement (STORY-1185) : la Créance ouverte par la facture, son reste dû et les balances (FR-247) ; sans lui,
+  //   « reste dû » = `NON_INSTALLE` et aucune Créance n'est ouverte (facturation ne tient toujours aucun solde).
+  enrichiPar: [
+    'commande',
+    'stock',
+    'recouvrement',
+    'notification',
+    'freelance',
+    'connecteurs',
+    'catalogue',
+    'pdv',
+    'paiement',
+  ],
 
   // Aucun numéro de compte ici : l'écriture comptable des factures (journal VT) appartient à balance-service
   // et à `finance-transactions` (hors février). La démo n'a aucune écriture réelle (PRD, partie 4).
@@ -173,13 +172,13 @@ export const MANIFESTE_FACTURATION = {
       code: 'numerotation-continue',
       route: 'POST /api/v1/instance/facturation/{organisationId}/verifications/numerotation-continue',
       critere:
-        "Suite de chaque série (facture, avoir, proforma ; séries des freelances comprises) sans trou ni doublon sur les 100 derniers numéros : 🟢 ; sinon 🔴 avec la série et le numéro en cause (FR-43, FR-217). Une facture reprise n'avance pas la suite et n'entre pas dans le contrôle.",
+        "Suite de chaque série (facture, avoir, proforma ; séries des freelances et, depuis STORY-1185, série de chaque PME cliente ouverte comprises) sans trou ni doublon sur les 100 derniers numéros : 🟢 ; sinon 🔴 avec la série et le numéro en cause (FR-43, FR-217). Un trou déclaré après une restauration (AD-21) est nommé, jamais compté. Une facture reprise n'avance pas la suite et n'entre pas dans le contrôle.",
     },
     {
       code: 'creances-concordantes',
       route: 'POST /api/v1/instance/facturation/{organisationId}/verifications/creances-concordantes',
       critere:
-        "Pour chaque facture, le TTC moins les avoirs égale le reste dû de sa Créance chez `paiement` plus les encaissements imputés, écart 0 FCFA : 🟢 ; sinon 🔴 avec le nombre de factures en écart (FR-247). Lecture seule chez `paiement` ; traitement différé, progression visible.",
+        "Chaque facture dont la Créance doit être ouverte chez `paiement` l'est (ni refusée, ni à ouvrir depuis plus de 15 minutes), écart 0 facture : 🟢 ; sinon 🔴 avec le nombre de factures sans Créance (FR-247). Sans `paiement` (la PME cliente, STORY-1185), une facture n'a pas de Créance : elle n'est pas comptée, et le détail le dit. La comparaison des montants (TTC moins avoirs = reste dû plus encaissements) reste à servir avec `paiement` (nommée par STORY-1185).",
     },
     {
       // Proposition (annexe A.2 C13 « prérequis : référentiel fiscal du Togo publié » ; FR-45) : le prérequis
@@ -187,7 +186,7 @@ export const MANIFESTE_FACTURATION = {
       code: 'referentiel-fiscal-publie',
       route: 'POST /api/v1/instance/facturation/{organisationId}/verifications/referentiel-fiscal-publie',
       critere:
-        "Référentiel fiscal du pays de l'organisation publié avec un taux de TVA en vigueur (18 % au Togo) : 🟢 ; sinon 🔴 « aucune facture ne peut être émise, la TVA n'a pas de taux » (FR-45).",
+        "Référentiel fiscal du pays de l'organisation publié avec un taux de TVA en vigueur (18 % au Togo) : 🟢 ; sinon 🔴 « aucune facture ne peut être émise, la TVA n'a pas de taux » (FR-45). Depuis STORY-1185 : le pays de l'organisation (son dossier propre) et celui de chaque PME cliente ouverte.",
     },
   ],
 
