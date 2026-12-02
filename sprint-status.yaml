@@ -1849,6 +1849,20 @@ reserved_ranges:
       EXIGENCES_BANCAIRES_INCOMPLETES ; manifeste 0.9.0. Les sept cas du banc d'essai FE-140 écrits en dur.
       Node 24 : e2e 52 suites (3 951) sur `aeb380b`, puis 5 suites rejouées sur `a8fc958` (824) ; unitaires 1/2 200 suites (7 943 réussis, 6 sautés), 2/2 200 suites (5 485 réussis, 3 sautés) ; invariant de portée 7/7 ; mutations 53/53 tuées (51 de la passe, dont une survivante tuée par un test ajouté, plus l’étiquette de D-1085-17) ; pile grp-c avec document-service réel : 26/26 contrôles OK (statuts lus chez D avec le jeton du membre, dépôts rangés chez D, CNSS expirée puis remplacée, octets relus à l’identique, lettre signée par banque, PRET refusé par banque ; 0 jeton dans les journaux) ; une première passe a relevé le « : » refusé par D (D-1085-17).
       Ouvert : → B recopie 0.9.0 ; → D e-mail de la demande de pièces (après le lot 8). Lot 8 de C, n° 11. Suivante : STORY-1086.
+  - range: "STORY-1086"
+    status: "done"
+    owner: "Groupe C, lot 8 n° 12 — le dossier pour la banque, assemblé et figé, un par banque : PDF et Excel rendus par bilan (synthèse, points sans IA, annexe prudente, pièces de la banque), rangés chez document-service, figés, périmés, remise ; bilan-service"
+    source_doc: "prospera-stories/stories/STORY-1086.md"
+    reserved_on: "2026-11-18"
+    note: >
+      🏁 DONE le 2026-12-02 — prospera-bilan-service#206 (dev 599f723 ; départ 174d6bb) ; annonce « ⚠ Contrats » et
+      « ⚠ Communs » avant le code et la fusion (docs #1206). Un PDF et un Excel par banque, rendus par bilan (pdfkit,
+      exceljs, aucune dépendance neuve), rangés chez document-service ; figer la génération relue ; périmée par
+      l'empreinte des données ; PRET → REMIS exige une version figée à jour ; manifeste 0.10.0.
+      Node 24 : e2e 53 suites (3 981) ; unitaires 1/2 201 suites, 2/2 201 suites ; invariant 7/7 ; mutations 42/42 ;
+      pile grp-c avec document-service réel 22/22.
+      Ouvert : → B recopie 0.10.0 ; D-1086-14 (AC-3) à placer ; question au PO (unité des montants de la liasse).
+      Lot 8 de C, n° 12. Suivante : STORY-1107.
   - range: "STORY-1093"
     status: "RÉSERVÉ"
     owner: "Lot 4, porté par B (backend du cabinet) — la comptabilité branchée : comptabilite-service dans INGESTION_SOURCE_SYSTEMS de balance-service, le service dans la pile de recette et dans l AUTH_AUDIENCE de l IdP (balance, recette)"
