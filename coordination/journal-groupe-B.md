@@ -1838,6 +1838,22 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1163 (lot 8, n° 21) — le résultat fiscal et la liquidation de l'IS dans la liasse figée,
+  annoncés AVANT la fusion** (fiche `stories/STORY-1163.md`, D-1163-1 → 10 ; bilan **#212**). **bilan**, ajouts
+  seulement au contrat OpenAPI : `POST …/bilan/etats/{id}/valider` lit au **jeton du membre** `GET
+  {balance}/dossiers/{d}/fiscal/resultat-fiscal` et `…/liquidation` (appels sortants neufs, aucun droit neuf ; adresse
+  `BALANCE_SERVICE_URL`, défaut `http://balance-service:3007/api/v1`) et scelle `liasse.etatsFiscaux`
+  (`EtatsFiscauxLiasseDto` : `statut PRODUITS | NON_PRODUITS`, `motif?`, `postes[] { etat, poste, montantN }`,
+  `controles[]`, `synthese`, `source`) ; refus neufs de `valider` : **422 `ETATS_FISCAUX_INCOHERENTS`** (contrôles
+  `RESULTAT_FISCAL_BALANCE`, `RESULTAT_FISCAL_ARTICULE`, `RESULTAT_FISCAL_ADDITION`, `RESULTAT_FISCAL_LIQUIDE`) et
+  **503 `ETATS_FISCAUX_INDISPONIBLES`**. `GET …/versions/{v}/contenu` : `etats.RESULTAT_FISCAL` (cases 10 → 170) et
+  `etats.LIQUIDATION_IS` (A → L) en `montantN`, cinq codes de plus dans `controles` (catégorie `BLOQUANT` /
+  `INFORMATIF`, dont `IMPOT_COMPTABILISE`), bloc facultatif `etatsFiscaux { statut, motif, synthese, source }`. Aucun
+  fait, aucun droit, manifeste `bilan` inchangé (dépend déjà de `balance`), aucune migration. **C** (fiscal-service) :
+  les feuilles « Résultat fiscal » et « Liquidation IS_IR_MP » du gabarit `tg-dsf-1.0` et les contrôles E18 / E21
+  peuvent désormais se remplir depuis le contenu (« Demandes ») ; le dossier de C dans bilan n'est pas touché. **A** :
+  types à générer (écran de la liasse, non bloquant). **D** : rien à faire.
+
 - **2026-12-02, STORY-1162 (lot 8, n° 20) — LIVRÉ** (balance #191, `dev` `694091e` ; catalogue #127, `dev`
   `85db8a8`, `balance` 1.5.0) : conforme à l'annonce. **A** : types à générer (FE-164, « Pour le client »). **D** :
   information (dépôt à la GED au jeton du membre). **C** : rien à faire.
