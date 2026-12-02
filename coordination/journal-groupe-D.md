@@ -392,6 +392,23 @@
   - **Verrou Docker** : tenu 12:10 → 12:18 (pris libre), rendu par le `trap` ; aucun conteneur `grp-d`.
   - **→ C** prévenu par message à la fusion. **Suivante** : celle de la session de groupe (STORY-1186 en cours ailleurs).
 
+- **STORY-1186** ✅ — le devis et la proforma de la PME, acceptés en ligne, puis convertis en facture
+  (`prospera-ventes-service`, worktree `_wt-d-ventes` gardé pour 1187 → 1189 ; `notification` et `auth` (prêté) par un
+  sous-agent) : ventes **#19** (`dev` **`bfec2c2`**), notification **#103** (`dev` **`9aa4b43`**), auth **#65** (`dev`
+  **`ac39c83`**) ; fiche `stories/STORY-1186.md` (D-1186-1 → 12, Q-D-51), annoncée avant le code (#1261, `main`
+  `234af75`). Brouillon sans numéro ; envoi `DEV-`/`PRO-` dans la série de la PME (émetteur lu chez `dossier-service`,
+  mentions de la future facture jugées, empreinte SHA-256, lien de 7 jours, SMS par `notification`) ; page publique au
+  patron de 1089 (code SMS, trois essais, cinq codes, usage unique) ; acceptation tracée (nom, instant, canal,
+  téléphone masqué, deux empreintes) ; conversion sans ressaisie, un devis une facture, dans la transaction du numéro.
+  - **Preuves** : Node 24 unitaires 72/72 (826), e2e 2/2 (32), intégration 20/20 (219) dont `devis-pme-http` 7/7
+    (10 conversions concurrentes ⇒ une facture ; 20 envois ⇒ 20 numéros consécutifs) ; mutations 12/12 + 8/8 (+2/2
+    notification, 1/1 auth) ; compose `grp-d` sain (§1.5). Recette de bout en bout avec SMS réel : nommée, avec 1188.
+  - **Verrou Docker** : sept sessions de 12:41 à 13:27 (la plus longue 6 min), rendu par `trap EXIT`, 90 s avant toute
+    reprise ; aucun conteneur `grp-d`.
+  - **Demandes** : → A (information) : types de « Mes ventes » et de la page publique depuis l'OpenAPI vivant de
+    `ventes` ; l'adresse du lien est `FACTURATION_DEVIS_LIENS_BASE_URL` + jeton (la page de A au déploiement).
+  - **Suivante : STORY-1187** (les factures récurrentes ; `_wt-d-ventes`).
+
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Dépôts tenus
@@ -439,6 +456,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   (D-L8-1, annoncés #1235) : manifeste `facturation` 1.3.0 et son empreinte, stratégie JWT (audience `espace-client`),
   `JwtAuthGuard`, invariants d'accès, copie `verification-installation.schema.json`. Variable neuve
   `DOSSIER_SERVICE_URL` (la fiche légale de la PME). Worktree `_wt-d-ventes` gardé pour 1186 → 1189 (HEAD détachée).
+- **`prospera-ventes-service` (D titulaire) — STORY-1186 livrée (2026-12-02)** : #19, `dev` `bfec2c2`. Communs
+  (D-L8-1, annoncés #1261) : configuration et validation d'environnement, invariant des routes publiques. Variables
+  neuves `FACTURATION_DEVIS_LIENS_BASE_URL`, `NOTIFICATION_SERVICE_URL`, `NOTIFICATION_JETON_DE_SERVICE`,
+  `NOTIFICATION_DELAI_MS`. Worktree `_wt-d-ventes` gardé pour 1187 → 1189 (HEAD détachée sur `bfec2c2`).
+- **`prospera-notification-service` (D titulaire) — STORY-1186 (2026-12-02)** : #103, `dev` `9aa4b43` — appelant
+  `ventes-service` (`JETONS_DE_SERVICE=ventes-service:<jeton ≥ 32>`), modèles SMS `facturation-devis-lien` et
+  `facturation-devis-code`, porteurs de secret. Worktree `_wt-d-notif` en HEAD détachée sur `origin/dev`.
+- **`auth-service` (prêté par B à D) — STORY-1186 (2026-12-02)** : #65, `dev` `ac39c83` — `CLIENT_DIRIGEANT` ←
+  `facturation:proforma:gerer` (hors jeton) ; `tenant-system-roles.ts` et `roles-client.spec.ts`. À rendre avec le
+  reste du prêt.
 - **`auth-service` (prêté par B à D) — STORY-1185 (2026-12-02)** : #61, `dev` `61a3437` — `CLIENT_DIRIGEANT` ←
   `facturation:facture:emettre`, `facturation:facture:consulter` (couverture partielle) ; `CAB_ASSOCIE` ←
   `facturation:numerotation:administrer`, `facturation:parametres:modifier`, `facturation:facture:consulter` ;
@@ -1626,6 +1653,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `eventId` ; `MANDAT_ATTESTE` inchangé ; jamais écrite hors de l'organisation du fait. Lecture par les routes du
   journal existantes (`?type=MISSION_SIGNEE`). AC-5 de 1089 couvert ; FE-144 point 2 de A : un type de plus dans
   l'énumération du journal. C prévenu par message.
+- **← A (30/11, bloc FE-173 → FE-178), point (4), « devis et proforma de la PME : acceptation par code SMS sans
+  compte, patron du lien de 1089, transformation en facture sans trou de numérotation » — servi** (STORY-1186 ;
+  ventes #19, `dev` `bfec2c2` ; notification #103 ; auth #65). Les avoirs de la PME en série `AV-` (même point)
+  restent nommés (FE-176 écart 10 : avec le cabinet). Point (5) : STORY-1187, 1188.
 - **← A (30/11, bloc FE-173 → FE-178), point (6), « installation de l'offre « facturation » chez la PME par le cabinet,
   sans accord préalable du client » — servi** (STORY-1185 ; ventes #18, `dev` `62e77ef` ; auth #61, `dev` `61a3437`) : le
   moteur installe `facturation` seule dans l'organisation du cabinet (« Bientôt » sinon : `403 FACTURATION_NOT_ENTITLED`),
@@ -1779,7 +1810,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `test/journal.e2e-spec.ts` (quinze types). Collection neuve `missions_signees_recues` (index unique `missionId`,
   Mongoose, aucune migration). Aucune dépendance, aucun Dockerfile ; §1.5 : `compose up` sain dans la preuve.
   `dossier-service` n'a pas de manifeste de module (ni dans le dépôt ni au catalogue) : **aucune recopie → B**.
-- **ANNONCÉ (2026-12-02, STORY-1186, avant le code)** — `prospera-ventes-service` (D titulaire) : `src/config/configuration.ts`
+- **FUSIONNÉ (2026-12-02 : ventes #19 `bfec2c2`, notification #103 `9aa4b43`, auth #65 `ac39c83`), conforme à l'annonce (de plus : `src/config/env.validation.ts`) ; ANNONCÉ (2026-12-02, STORY-1186, avant le code)** — `prospera-ventes-service` (D titulaire) : `src/config/configuration.ts`
   et `.env.example` (`FACTURATION_DEVIS_LIENS_BASE_URL`, `NOTIFICATION_SERVICE_URL`, `NOTIFICATION_JETON_DE_SERVICE`,
   `NOTIFICATION_DELAI_MS`), l'invariant `src/acces.invariant.spec.ts` et `src/socle/acces/route-publique.decorator.ts`
   (la liste exacte des routes publiques admises : le lien de facture de 1065 et les quatre routes du lien de devis,
@@ -2124,7 +2155,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `empreinteLettreSignee`, `signataire` { `nom`, `fonction` }, `eventId`. `MANDAT_ATTESTE` inchangé. Lecture :
   routes du journal existantes (`GET …/dossiers/{id}/journal`, `?type=MISSION_SIGNEE`, fil d'activité), rien de neuf.
   **Pour A** (FE-144 point 2) : un type de plus dans l'énumération du journal (OpenAPI vivant de `dossier-service`).
-- **ANNONCÉ (2026-12-02, STORY-1186, avant le code) — le devis et la proforma de la PME, acceptés en ligne, convertis
+- **PUBLIÉ (2026-12-02 : ventes #19 `bfec2c2`, notification #103 `9aa4b43`, auth #65 `ac39c83`), conforme à l'annonce (de plus : `409 MENTION_OBLIGATOIRE_MANQUANTE` à l'envoi, D-1186-12 ; `ACCEPTATION_INVALIDE` en 422) ; ANNONCÉ (2026-12-02, STORY-1186, avant le code) — le devis et la proforma de la PME, acceptés en ligne, convertis
   en facture** (fiche `stories/STORY-1186.md`, « Contrat », D-1186-1 → 11) : sous `/api/v1/facturation/pme/{dossierId}`,
   ouvertes au client : `POST /devis` (brouillon sans numéro, `{ type: DEVIS | PROFORMA, client, lignes, validiteJours? }`),
   `PUT` et `DELETE /devis/{id}` (brouillon seul), `GET /devis`, `GET /devis/{id}`, `POST /devis/{id}/envoi` (numéro
@@ -2702,6 +2733,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `Stable` — un `docker stop` du service ne suffit pas, il faut attendre l'expiration de la session du membre (ou
   arrêter le service, attendre `Empty`, puis remettre les offsets). Créer le topic **avant** de lever le service :
   un consommateur abonné à un topic absent attend le rafraîchissement des métadonnées.
+- **STORY-1186 (02/12)** : (1) **les bancs d'intégration de `ventes` chargent `AppModule`** (client Kafka natif) :
+  intégration sous Node 24 seulement, Mongo sur un réseau Docker à part ; `--forceExit`, sinon `jest` garde le verrou
+  après un `beforeAll` en échec. (2) **Défense en profondeur** : une mutation isolée peut être équivalente ; muter le
+  point sans double et ajouter le test qui manque. (3) **`@Get()` porte le chemin `/`** (l'aide `routesDe` de
+  l'invariant d'accès écrivait une double barre). (4) **Git Windows et `MSYS_NO_PATHCONV=1`** : `git -C /c/…`
+  ne trouve plus le dépôt ; chemin `C:/…`.
 - **STORY-1185 (02/12)** : (1) **les faits `dossier.*` d'un dossier client ne portent pas la fiche légale** (liste
   blanche de 1073) : un banc d'intégration qui sème une projection plus riche que les faits ment ; seule la pile l'a
   vu. (2) **Le catalogue n'OUVRE un module qu'avec un référentiel de sa famille** : le plan reste `EN_ATTENTE`,

@@ -1,6 +1,8 @@
 # STORY-1186 : le devis et la proforma, acceptés en ligne, puis convertis en facture
 
-Status: en cours — fiche et contrat annoncés avant le code (2026-12-02) — lot 8 de D, n° 16
+Status: done — livré le 2026-12-02 (prospera-ventes-service #19, `dev` `bfec2c2` ; prospera-notification-service #103,
+`dev` `9aa4b43` ; prospera-auth-service #65, `dev` `ac39c83`) ; fiche et contrat annoncés avant le code
+(prospera-stories #1261, `main` `234af75`) — lot 8 de D, n° 16
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 16. « Fini quand » : devis numéroté, lien public
 d'acceptation (patron du lien de 1089 : usage unique, expiration, signataire déclaré) ; acceptation tracée (qui, quand,
@@ -115,6 +117,11 @@ cabinet). Aucune autre demande neuve à D chez A, B, C sur ces dépôts. La dema
 - **D-1186-11 — Aucun fait neuf** : `facturation.proforma.changed@1` (déclaré) et le `dossierId` des faits restent à
   1189 ; la facture convertie, comme celle de 1185, n'ouvre pas de Créance (1188).
 
+- **D-1186-12 (au code) — les mentions de la future facture se jugent à l’envoi** : un devis envoyé ne se corrige plus ;
+  si la facture qui en naîtrait manquait d’une mention (par exemple le NIF d’un client dont on ne sait s’il est
+  assujetti, règle de 1185), l’envoi est refusé `409 MENTION_OBLIGATOIRE_MANQUANTE` (`details.manquantes`, fiches de la
+  PME), sans numéro. La conversion rejuge tout de même (les paramètres du cabinet ont pu changer entre-temps).
+
 ## Contrat (annoncé avant le code)
 
 Sous `/api/v1/facturation/pme/{dossierId}`, garde du module `facturation`, ouvertes au client (jeton `espace-client`,
@@ -182,3 +189,59 @@ dit dans la ligne de passation.
 - La relance d'un devis sans réponse (le droit la promet) ; la reprise d'une suite de devis ; les avoirs de la PME
   (série `AV-` de la PME, avec le cabinet).
 - Le catalogue d'articles et le carnet de clients de la PME (FE-176 écart 5 : lignes libres et client saisi à la volée).
+
+## Livré (2026-12-02)
+
+- **prospera-ventes-service #19** (`dev` `bfec2c2`, arbre éprouvé = arbre fusionné, `8014d7e`) :
+  `src/modules/facturation/pme/devis/` (fonctions pures `devis.ts`, schéma `facturation_devis_pme`, service
+  `DevisDesPme`, contrôleur du dirigeant, contrôleur public `devis-publics`, port `EnvoiAuClientDeLaPme` et son
+  adaptateur vers `notification`) ; `FacturationsDesPme.convertir` (chemin commun avec l'émission de 1185) ; vue de la
+  PME (`devisEnAttente`, `devisATransformer`) ; facture (`devisId`, `devisNumero`, index unique partiel) ; vérification
+  `numerotation-continue` étendue aux séries de devis et de proformas ; communs : configuration et validation
+  d'environnement, invariant des routes publiques (liste exacte). Aucun manifeste, aucune migration, aucun fait.
+- **prospera-notification-service #103** (`dev` `9aa4b43`) : appelant de service `ventes-service`, périmètre limité à
+  `facturation-devis-lien` et `facturation-devis-code` (SMS, fr et en, porteurs de secret) ; la garde « un lien ne part
+  qu'en e-mail » admet `facturation-devis-lien` en SMS (exception nommée). Manifeste inchangé.
+- **prospera-auth-service #65** (`dev` `ac39c83`, prêté par B) : `CLIENT_DIRIGEANT` ← `facturation:proforma:gerer` (hors
+  jeton) ; aucun autre rôle.
+
+## Preuves
+
+- **Node 24** (archive git de l'arbre de la PR, MongoDB 7 en jeu de répliques sur un réseau `grp-d-1186`) : unitaires
+  **72/72 suites (826 tests)** ; e2e **2/2 (32)** ; intégration **20/20 suites (219 tests)**, dont `devis-pme-http`
+  **7/7** — parcours complet (brouillon sans numéro et modifié, envoi `DEV-2026-000001` figé, SMS du lien capturé,
+  jeton jamais gardé, empreinte du devis recalculée dans le test, page publique sans identifiant interne ni téléphone en
+  clair, `CODE_NON_DEMANDE`, `CODE_FAUX`, acceptation tracée et son empreinte recalculée, lien fermé, bandeau du cabinet,
+  conversion `FAC-2026-000143` ligne à ligne, rejeu, `DEVIS_DEJA_FACTURE`, piste) ; proforma `PRO-`, brouillon supprimé
+  sans numéro, refus sans code tracé, devis refusé non facturable ; lien bloqué au troisième code faux, lien remplacé
+  (`410 LIEN_REMPLACE`), cinq codes au plus, code expiré à 15 min, lien expiré à 7 jours, devis `EXPIRE` à sa validité ;
+  annulation (lien fermé, numéro gardé, suivant `DEV-…000002`) ; refus sans numéro (téléphone, fiche indisponible, PME
+  non ouverte, mention manquante, taux hors barème), SMS non configuré (devis envoyé, code `503`, aucun code gardé) ;
+  **concurrence** : 20 envois ⇒ `DEV-2026-000001 → 000020`, 5 envois d'un même brouillon ⇒ un numéro (`000021`), 2
+  acceptations du même code ⇒ une, **10 conversions d'un même devis ⇒ une facture, un numéro** ; vérification C13
+  `numerotation-continue` VERT puis ROUGE sur un devis supprimé (série `devis@<dossier>` nommée) ; lecture croisée (PME
+  voisine, autre cabinet, salarié, associé). `npm run build`.
+- **Mutations** : service **12/12** (intégration), fonctions pures **8/8** — toutes rouges sur leur assertion (deux
+  réécrites pour compiler). Notification 2/2, auth 1/1 (sous-agent, Node 25).
+- **§1.5** : `docker compose -p grp-d --profile facturation up --build` de `ventes` : **healthy**, `/health` 200, route
+  publique `404 LIEN_INCONNU` sans jeton, route du dirigeant `401`, aucune `UnknownDependenciesException`, puis `down -v`.
+- **Node 25** : `tsc`, lint des fichiers touchés ; notification 1 913 tests (modèles, envoi, config, common), auth 313.
+- **Non joué (nommé)** : la recette de bout en bout sur la pile `grp-d` (notification réelle et faux agrégateur SMS de
+  `prospera-recette`) — le contrat de la route directe est celui de 1089, chaque côté est éprouvé ; à jouer avec la
+  recette de 1188 (relances par SMS, même chemin).
+- **Verrou Docker** : 12:41 → 12:48 (intégration sous Node 25 impossible : `AppModule` charge le client Kafka natif),
+  12:48 → 12:51, 12:51 → 12:52, 12:54 → 12:55, 13:00 → 13:05 (mutations), 13:15 → 13:21 (complet), 13:25 → 13:27
+  (compose) ; rendu à chaque fois par `trap EXIT` ; 90 s au moins avant toute reprise (consigne du 02/12) ; aucun
+  conteneur `grp-d`.
+
+## Pièges
+
+- **Les bancs d'intégration de `ventes` chargent `AppModule`** (`gardesGlobalesDeclarees`) : le client Kafka natif ne se
+  charge pas sous Node 25 ; l'intégration se joue sous Node 24 (Docker), Mongo sur un réseau à part. `jest` reste
+  ouvert après un `beforeAll` en échec : toujours `--forceExit` dans un script sous le verrou.
+- **Défense en profondeur et mutations** : plusieurs gardes (pré-contrôle, filtre de la transaction, index unique)
+  rendent une mutation isolée équivalente ; on mute le point qui n'a pas de double, et l'on ajoute le test qui manque
+  (cinq envois concurrents d'un même brouillon).
+- **La mention du client** : un client dont on ne sait s'il est assujetti exige un NIF (règle de 1185) ; sans le
+  juger à l'envoi, un devis accepté ne pouvait plus devenir facture (D-1186-12).
+- **`@Get()` porte le chemin `/`** : l'aide `routesDe` de l'invariant d'accès écrivait `…/{jeton}//` ; normalisée.
