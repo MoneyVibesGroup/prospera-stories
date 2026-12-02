@@ -1759,6 +1759,17 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, ordre « t » (demande de D, STORY-1185) — `facturation` n'a plus de famille de référentiels au
+  catalogue, annoncé AVANT la fusion** (D-L8B-t-1). Le semis (`modules.seed-data.ts`) passe `facturation` de
+  `['zone-franche-togo']` à `[]`, comme le manifeste 1.3.0 de sa source ; l'écart `distributeur.facturation`
+  (STORY-366) est clos ; le backfill de STORY-148 ne le touche plus ; migration neuve **`npm run
+  migrate:famille-facturation`** (`src/migrations/famille-de-facturation.ts`, commun D-L8-1 avec `package.json`),
+  qui ne réécrit que la liste exacte du semis. **Effet** : `facturation` s'octroie et s'ouvre SANS référentiel (le
+  plan ne reste plus `EN_ATTENTE` à `OUVRIR`) ; **un octroi ou un plan qui en nomme un part en `422
+  REFERENTIEL_NOT_APPLICABLE`** (règle de STORY-148). Les droits déjà octroyés gardent le leur. **D** : la recette
+  `scripts/recette/1185` passe `zone-franche-togo@1.1` à `OUVRIR` (D-1185-12) : à retirer (« Demandes », → D).
+  Q-B-L8-2 ne concerne plus `facturation`. Rien chez A ni C.
+
 - **2026-12-02, STORY-1161 (lot 8, n° 19) — le programme de travail de la clôture du dossier, annoncé AVANT le code**
   (fiche `stories/STORY-1161.md`, D-1161-1 → 13). **balance**, routes neuves (gate `balance`, portée du dossier ; `e` =
   année civile) : `GET /api/v1/programme-de-travail/referentiel` (`programme-de-travail@1` : 35 travaux annuels, 20
