@@ -273,6 +273,19 @@
     07:49 → 07:55, 08:12 → 08:14, 08:23 → 08:26, rendu. **D prévenu** (SHA, mode d'emploi, trois demandes) ; **B
     prévenu** (recopie de `missions` 0.1.0, à la fin de sa 1160). Aucun réglage GitHub touché. Suivante : **STORY-1090**.
 
+18. ✅ **STORY-1090 DONE (02/12)** : `prospera-cabinet-service` **#2** (`dev` `3730fcd`), annonce #1249 avant le code
+    (`main` `1c3e24d`), amendée par #1250 (`main` `dd43ec0`). Les factures d'honoraires (dossier `honoraires`, sous la garde
+    et le manifeste `missions` 0.2.0) : brouillons depuis la mission signée, émission `HON-AAAA-NNNNNN` sans trou (lot tout
+    ou rien), PDF figés, avoirs `AVO-` et crédit du client, paiement saisi réparti, paiements par lien, compte du cabinet
+    et lien de paiement (jeton relayé, aucun compte de Money Vibes), échéances d'abonnement, synthèse. Trois faits publiés,
+    un consommé. D-1090-1 → 23 dans la fiche.
+
+    Preuves : Node 24, unitaires 26 suites, 336 tests, e2e sur vrai MongoDB 18/18 (deux suites, dont 9 pour 1090) (10 émissions simultanées : 10 numéros consécutifs),
+    lint, tsc, build ; `compose up` healthy ; scénario `grp-c` **19/19** (trois faits lus sur Kafka, paiement par lien
+    rejoué) ; mutations 26/26. Verrou 09:37 → 09:47 et 10:16 → 10:19 (deux passes ; la première a trouvé deux défauts de test e2e et une fin de ligne CRLF, corrigés), rendu. **D prévenu** (SHA ; 1181 → 1183 ; libellés des droits) ; **B
+    prévenu** (SHA ; recopie des trois schémas et de `missions` 0.2.0). Aucun réglage GitHub touché. Suivante :
+    **STORY-1091**.
+
 ### Lots 6 et 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-C-archives.md` (§ « État — lots 6 et 7 »), pour alléger
@@ -305,6 +318,9 @@ seulement.
 
 ## Passations
 
+- **→ D (2026-12-02, fin de STORY-1090) : `prospera-cabinet-service` à `dev` `3730fcd`** — les factures d'honoraires sont
+  fusionnées : 1181 → 1183 de D ne les attendent plus ; contrat de facture de 1182 au README (`FacturesService.preparerBrouillon`,
+  série unique) ; un dossier de D sans code de module s'inscrit dans `DOSSIERS_SOUS_GARDE`.
 - **→ D (2026-12-02, fin de STORY-1089, D-L8-2) : `prospera-cabinet-service` s'ouvre à D**, par dossier — `dev` **`2ddbaa0`**.
   C tient le socle (fichiers communs, D-L8-1) et `modules/missions` (puis `honoraires`, 1090) ; D prend `modules/temps`,
   `rentabilite`, `prospects` (1181 → 1184 ; 1181 → 1183 attendent aussi 1090). Mode d'emploi : `README.md` du dépôt.
@@ -404,7 +420,11 @@ seulement.
 
 ## Demandes aux autres groupes
 
-- **→ B (2026-12-02, STORY-1090) : paiement — la créance au créancier « cabinet »** (FE-144 écart 1, plan §6) — **ouverte**
+- **→ B (2026-12-02, STORY-1090) : paiement — la créance au créancier « cabinet »** (FE-144 écart 1, plan §6) — **acceptée
+  et annoncée par B** (stories #1252, D-1090B-1 → 11 ; code `MNV-1090-honoraire` `bab6ea9`, fusion après ses preuves) :
+  contrat confronté le 02/12, aucun écart ; route `{ compteEncaissementId, montantMineur, validiteJours?, payeur? }`, droits
+  `paiement:demande:emettre` et `paiement:compte:administrer` demandés par B à D ; recopie des trois schémas à l'octet
+  depuis cabinet-service `dev` `3730fcd`. Demande d'origine
   (message à `moneyvibes-apps-f3`, 02/12 ; patron de `facturation.facture.emise` / `facturation.avoir.emis`). (1) Source
   `HONORAIRE` (module `MISSIONS`) servie : consommer `missions.facture.emise@1`, ouvrir la créance `(HONORAIRE, factureId)`
   du `netAPayerMineur` (orgId = `organisationId` du fait : le cabinet est le créancier ; tiers = `dossierId` ; périmètre
@@ -417,14 +437,16 @@ seulement.
   droit et quel module exiger d'un associé de cabinet (par défaut, C relaie le jeton tel quel). Schémas : `contrat/schemas/`
   de cabinet-service à la fusion. En attendant : port `PaiementDuCabinet`, saisie manuelle seule (D-1090-12).
 - **→ D (2026-12-02, STORY-1090) : auth-service — trois droits de plus**, joints à la demande « droits `missions:*` » de 1089
-  — **ouverte** (message du 02/12) : `missions:facture:preparer` (associé, collaborateur, TENANT_ADMIN, TENANT_USER) ;
+  — ✅ **servie** (auth #62, `dev` `1a22a7d`, 02/12) (message du 02/12) : `missions:facture:preparer` (associé, collaborateur, TENANT_ADMIN, TENANT_USER) ;
   `missions:facture:emettre` et `missions:paiement:saisir` (associé et TENANT_ADMIN seulement) ; aucun au client.
-- **→ D (2026-12-02, STORY-1089) : auth-service — créer et attribuer les droits `missions:*`** — **ouverte** (id de D : en
+- **→ D (2026-12-02, STORY-1089) : auth-service — créer et attribuer les droits `missions:*`** — ✅ **servie** (auth #62,
+  `dev` `1a22a7d`, 02/12 : les sept droits, rôles du cabinet) (id de D : en
   attente). Au catalogue des codes de droits et aux rôles (patron de STORY-1158, auth #59 ; signalé par B) :
   `missions:catalogue:gerer` (catalogue, réglages, modèle de lettre) et `missions:mission:envoyer` (envoi, lien, scan
   signé, fin) à l'associé et à TENANT_ADMIN ; `missions:mission:consulter` et `missions:mission:preparer` aussi au
   collaborateur et à TENANT_USER ; aucun au client. Lus hors du jeton (`GET /moi/droits`). Sans eux, personne n'a accès.
-- **→ D (2026-12-02, STORY-1089) : notification — l'appelant `cabinet-service` et deux modèles** — **ouverte** : route
+- **→ D (2026-12-02, STORY-1089) : notification — l'appelant `cabinet-service` et deux modèles** — ✅ **servie**
+  (notification #102, `dev` `e451619`, 02/12 ; l'envoi réel du code est une configuration de cabinet-service) : route
   directe `POST /api/v1/service/envois` (jeton de service, 32 caractères au moins) ; `missions-lien-acceptation` (EMAIL ;
   signataire, cabinet, lien, expireLe) et `missions-code-acceptation` (SMS, porteur de secret ; code, minutes). Sans eux,
   le code répond 503 `ENVOI_DU_CODE_INDISPONIBLE` (le lien est rendu au cabinet, le scan reste possible).
@@ -750,6 +772,8 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **FUSIONNÉ (2026-12-02, prospera-cabinet-service#2, `dev` `3730fcd`)**, conforme à l'annonce, plus
+  `DOSSIERS_SOUS_GARDE` (`modules-heberges.ts`) et l'invariant des dossiers (`invariants.spec.ts`). D prévenu avec le SHA.
 - **2026-12-02 (STORY-1090), ANNONCÉ avant la fusion** — `prospera-cabinet-service` (D-L8-2 : C tient le socle, D entre
   par dossier) : le socle gagne `RegistreDesDossiers.portefeuille(membre, organisation)` (les dossiers du portefeuille,
   même règle que `dansLaPortee`) ; `app.module.ts` importe `HonorairesModule` ; configuration et validation de
@@ -904,6 +928,11 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-02 (STORY-1090), PUBLIÉ** (cabinet-service #2, `dev` `3730fcd`) — conforme à l'annonce et à son amendement ;
+  manifeste `missions` 0.2.0 (sha256 LF `e379f93f…`). Précisions : refus `FACTURE_DEJA_EMISE` (409, lot tout ou rien),
+  `FACTURE_NON_EMISE` (409), `FACTURE_SOLDEE` (409), `AVOIR_INVALIDE` (422), `FACTURE_SANS_LIGNE`,
+  `LIGNE_DE_MISSION_INCONNUE`, `LIGNE_INVALIDE` (422). **B** prévenu (recopie des trois schémas et du manifeste) ; **D**
+  prévenu (contrat de facture de 1182 au README) ; **A** (FE-144) : routes et refus dans la fiche.
 - **2026-12-02 (STORY-1090), ANNONCÉ avant le code** — **les factures d'honoraires et leur encaissement**
   (`prospera-cabinet-service`, dossier `src/modules/honoraires/`, sous la garde et le manifeste `missions`). Fiche :
   `stories/STORY-1090.md` (D-1090-1 → 18). Manifeste **`missions` 0.2.0** (sha256 LF

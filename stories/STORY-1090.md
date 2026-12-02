@@ -1,6 +1,6 @@
 # STORY-1090 : Les factures d'honoraires et leur encaissement
 
-Status: in-progress (2026-12-02, groupe C, lot 8, n° 16 du plan) — fiche écrite juste avant le code, d'après l'épic
+Status: done (2026-12-02, groupe C, lot 8, n° 16 du plan ; prospera-cabinet-service #2, `dev` `3730fcd`) — fiche écrite juste avant le code, d'après l'épic
 (`epics-services-cabinet-2026-11-18.md`, EPIC-268, lot M1), le PRD (FR-14, FR-15, SM-1, D-SC-8 ; revue : numérotation
 et flux de l'argent), les demandes de A lues avant d'écrire (« → C (29/11, FE-144) » points 1 et 3, « → B (29/11, FE-144) »
 écarts 1 et 2, `frontend-stories/FE-144.md`) et le contrat de `prospera-paiement-service` lu sur `origin/dev` `8d63568`.
@@ -137,6 +137,71 @@ sur **son** compte d'encaissement, ou saisie à la main.
 | `POST /dossiers/{d}/paiements` · `POST …/factures/{f}/lien-de-paiement` | paiement:saisir |
 | `GET /factures` · `GET /facturation/synthese` | consulter |
 | `GET /reglages-facturation` (+ `compteEncaissementId`, `abonnementEmission`) · `PUT /reglages-facturation/encaissement` · `GET /reglages-facturation/comptes` | consulter ; catalogue:gerer |
+
+## Livraison (2026-12-02) — groupe C, lot 8, n° 16 du plan
+
+**Code :** `prospera-cabinet-service` **#2** (`dev` `3730fcd`), fusionnée en rebase. Annonce « ⚠ Contrats » avant le code :
+docs #1249 (`main` `1c3e24d`), amendée avant le code par #1250 (`main` `dd43ec0` : la lecture des comptes au manifeste).
+Manifeste `missions` **0.2.0** copié à l'octet (`src/vendor/manifestes/`, `ORIGINE.json` : `dd43ec0`, sha256 LF
+`e379f93fbd1cba7149728bb676d80351ad5fd3a57d72e06e82b7bcffbf9d6279`).
+
+**Ce qui est livré** (conforme à l'annonce et à son amendement) : le dossier `honoraires` (D-1090-1 → 18) — brouillons depuis
+la mission signée (forfait, jalon, réel, libre, échéance ; contrat de D pour 1182), émission à l'unité et en lot (numéros
+`HON-` dans la transaction), PDF figés de la facture et de l'avoir, avoirs `AVO-` et crédit du client, paiement saisi
+réparti, paiements par lien (consommateur de `paiement.encaissement.affecte`), compte d'encaissement du cabinet et lien
+de paiement (port `PaiementDuCabinet`, adaptateur HTTP qui relaie le jeton du membre), échéances d'abonnement (route et
+veille), liste et synthèse du portefeuille ; trois faits (`missions.facture.emise@1`, `missions.avoir.emis@1`,
+`missions.encaissement.saisi@1`) et leurs schémas ; socle : `RegistreDesDossiers.portefeuille` et `lire`,
+`DOSSIERS_SOUS_GARDE` ; README (contrat de facture pour D) ; `.env.example`.
+
+**Décisions prises au code (D-1090-19 → 23)** :
+- **D-1090-19** — Le compteur d'une série et le solde de crédit d'un dossier sont créés **avant** la transaction (upsert
+  hors transaction) : deux créations concurrentes dans des transactions donneraient une clé en double, que `withTransaction`
+  ne rejoue pas ; le `$inc` dans la transaction, lui, se rejoue sur conflit d'écriture (dix émissions simultanées : dix
+  numéros consécutifs).
+- **D-1090-20** — Un paiement par lien au-delà du reste dû : l'excédent va au crédit du client ; « encaissé » compte tout ce
+  qui est reçu, ce qui garde l'identité **facturé − avoirs − encaissé = reste dû − crédit**.
+- **D-1090-21** — Le contrat de lien servi par B (stories #1252, D-1090B-1 → 11) : `COMPTE_ENCAISSEMENT_ABSENT` (409) et
+  `MONTANT_SUPERIEUR_AU_RESTE_DU` (rendu en 422 `PAIEMENT_SUPERIEUR_AU_RESTE_DU`) sont lus ; un 403 de paiement (module ou
+  droit absent chez le cabinet) est rendu en 503 `LIEN_DE_PAIEMENT_INDISPONIBLE` ; la saisie manuelle reste possible.
+- **D-1090-22** — La période d'échéance n'a qu'une borne, la boucle sur la durée (la garde « début ≥ fin » était redondante
+  et laissait survivre une mutation ; retirée, un test de la durée ajouté).
+- **D-1090-23** — Le texte des PDF se vérifie en hexadécimal WinAnsi, sur des morceaux hors des paires de crénage de
+  Helvetica (« FA », « AV », « TV » sont coupés par pdfkit).
+
+**Preuves** :
+- **Node 24** (image `verification`, pile `grp-c`) : unitaires **26 suites, 336 tests** ; **e2e sur vrai MongoDB en jeu de répliques
+  18/18 (deux suites, dont 9 pour 1090)** (dont, pour 1090 : brouillon et refus nommés, émission, immuabilité, **10 émissions simultanées : 10 numéros
+  consécutifs**, lot tout ou rien, avoir partiel puis total et crédit imputé sur la facture suivante, paiement partiel et
+  réparti, paiement par lien rejoué sans effet, compte de Money Vibes refusé 422 `COMPTE_NON_AUTORISE`, échéances
+  mensuelles et trimestrielles puis émission directe en 2027 (`HON-2027-000001`), synthèse et retard, faits validés
+  contre leurs schémas) ; lint, tsc, build verts.
+- **§1.5** : `docker compose -p grp-c up` du service (image de production), **healthy** ; consommateur neuf supervisé.
+- **Scénario de bout en bout 19/19** (`scripts/recette/1090/gate-1090.mjs`, vrai Kafka ; auth, notification et paiement
+  simulés par le banc) : droits lus chez « auth », émission, PDF figé, compte de Money Vibes refusé, lien demandé à
+  « paiement » **avec le jeton du membre**, paiement partiel saisi, **paiement par lien publié sur Kafka** (rejoué deux fois,
+  autre source ignorée) ⇒ PAYEE, avoir et crédit, synthèse, **trois faits lus sur Kafka, conformes, clé = dossierId**.
+- **Mutations 26/26** (`scripts/recette/1090/mutations-1090.mjs` : calculs, avoir, répartition, états, retard, numéros,
+  mois, échéances, lecteur du fait de paiement, adaptateur HTTP, lignes du brouillon, vue).
+- Verrou : 09:37 → 09:47 et 10:16 → 10:19 (deux passes ; la première a trouvé deux défauts de test e2e et une fin de ligne CRLF, corrigés), rendu ; aucun conteneur `grp-c` restant.
+
+**Servi par les autres groupes pendant la story** :
+- **D** — auth-service **#62** (`dev` `1a22a7d`) : les sept droits `missions:*` au catalogue de tenant (hors du jeton) ;
+  `CAB_ASSOCIE` et `TENANT_ADMIN` les sept, `CAB_COLLABORATEUR` et `TENANT_USER` consulter, mission:preparer,
+  facture:preparer ; codes identiques à ceux du manifeste 0.2.0 (libellés du manifeste envoyés à D à la fusion).
+  notification-service **#102** (`dev` `e451619`) : `cabinet-service` appelant de `POST /api/v1/service/envois`
+  (`JETONS_DE_SERVICE=cabinet-service:<jeton>`), modèles `missions-lien-acceptation` et `missions-code-acceptation` (fr,
+  en). L'envoi réel du code SMS de 1089 est une **configuration** (`NOTIFICATION_SERVICE_URL`,
+  `NOTIFICATION_JETON_DE_SERVICE` ; `.env.example`), sans code. Aucune facture n'est envoyée par e-mail (hors périmètre) :
+  aucun modèle demandé.
+- **B** — annonce de la créance `HONORAIRE` (stories #1252, D-1090B-1 → 11 ; code `MNV-1090-honoraire`, fusion après ses
+  preuves) : les trois faits consommés, la route de lien, les droits `paiement:demande:emettre` (lien) et
+  `paiement:compte:administrer` (comptes) que B demande à D d'attribuer aux rôles du cabinet. Contrat confronté : aucun
+  écart (préfixe `missions:` déjà dans l'identifiant, ObjectId et non UUID : précisés à B).
+
+**Ouvert** : → B fusion de la créance `HONORAIRE`, recopie à l'octet des trois schémas et du manifeste 0.2.0 ; → D les deux
+droits de paiement aux rôles du cabinet (demande de B) ; branchement réel de `PAIEMENT_SERVICE_URL` sur la pile de recette
+quand B aura fusionné.
 
 ## Hors périmètre
 
