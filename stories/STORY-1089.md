@@ -1,6 +1,6 @@
 # STORY-1089 : Le catalogue du cabinet et la lettre de mission
 
-Status: in-progress (2026-12-02, groupe C, lot 8, n° 15 du plan) — fiche écrite juste avant le code, d'après l'épic
+Status: done (2026-12-02, groupe C, lot 8, n° 15 du plan ; prospera-cabinet-service #1, `dev` `2ddbaa0`) — fiche écrite juste avant le code, d'après l'épic
 (`epics-services-cabinet-2026-11-18.md`, EPIC-268, lot M1), le PRD (FR-12, FR-13, FR-18), et les demandes de A lues
 avant d'écrire : « → C (29/11, FE-144) » et « → C (30/11, AP-50 → AP-53) » point 2 (journal du groupe A).
 
@@ -153,6 +153,68 @@ preuves du mandat du dossier.
 | `POST /dossiers/{d}/missions` · `PUT …/{m}` · `DELETE …/{m}` · `POST …/{m}/avenants` | preparer |
 | `POST …/{m}/envoi` · `POST …/{m}/lien` · `POST …/{m}/lien/annulation` · `POST …/{m}/signature` · `POST …/{m}/fin` | envoyer |
 | `GET /acceptation/{jeton}` · `GET /acceptation/{jeton}/lettre` · `POST /acceptation/{jeton}/code` · `POST /acceptation/{jeton}/acceptation` | **publique**, limitée en débit |
+
+## Livraison (2026-12-02) — groupe C, lot 8, n° 15 du plan
+
+**Code :** `prospera-cabinet-service` **#1** (`dev` `2ddbaa0`). Premier commit du dépôt : `f51400b` (README, `.gitignore`,
+`.gitattributes`) poussé sur `main`, `dev` tiré de `main` au même commit (D-1089-18), puis le socle et la story par PR vers
+`dev`, fusionnée en rebase. Annonce « ⚠ Contrats » avant le code : docs #1240 (`main` `2af14fa`).
+
+**Ce qui est livré** (conforme à l'annonce ; manifeste `missions` 0.1.0 inchangé, sha256 LF
+`f96979a443b82637322270ef5c44def4f88fb22d90f7e7092650768b7097cb59`) :
+- le socle (D-1089-1 → 5) : chaîne de gardes globale (débit, RS256/JWKS, e-mail, garde des modules, portée du dossier),
+  état publié projeté de `etat-publie.changed.<espace>` (garde partagée `garde-etat-publie-v1`, copie épinglée), droits
+  hors du jeton par `GET /moi/droits` (fermé : 503 `DROITS_INDISPONIBLES`), projection `dossier.created`/`dossier.updated`
+  (la version décide ; l'affectation absente efface l'accès), outbox transactionnelle et relais à bail, consommateurs
+  supervisés (topics créés s'ils manquent, recul exponentiel), santé Kafka bornée à 5 s, OpenAPI `/api/docs`, Dockerfile
+  Node 24 (`verification`, `runtime`, sonde de santé), port 3421 ;
+- le module `missions` : catalogue (D-1089-7), réglages de facturation (D-1089-8), modèle de lettre du cabinet copié de la
+  base 2026.1 et informations connues (D-1089-9), missions sous le dossier et avenants (D-1089-10), lettre PDF figée à
+  l'envoi puis signée (D-1089-11), lien d'acceptation et code SMS (D-1089-12, 13), scan signé (D-1089-14), fait
+  `missions.mission.signee@1` dans la transaction de la signature (D-1089-15, schéma `contrat/schemas/`), historique
+  (D-1089-16), manifeste copié à l'octet avec `ORIGINE.json` (D-1089-17) ;
+- le mode d'emploi du socle pour D : `README.md` (ajouter un module, gardes, portée, outbox, fichiers communs).
+
+**Décisions prises au code (D-1089-21 → 26)** :
+- **D-1089-21** — Une ligne au volume se lit « (prévision : 400 pages) » : la quantité prévue sans accord de genre
+  (« pages prévues » / « bulletin prévu »), le reste suit le composeur de FE-144.
+- **D-1089-22** — Le résumé des honoraires dit « et au réel pour les prestations au volume » (FE-144 nommait l'archivage
+  et les bulletins : le catalogue peut porter d'autres volumes).
+- **D-1089-23** — La lettre figée garde sa source (clauses et valeurs) : la lettre signée se rend depuis elle, à l'identique
+  de la lettre envoyée sauf la mention de signature et l'empreinte au pied. Un changement du catalogue, des réglages ou du
+  modèle après l'envoi ne touche jamais une lettre envoyée.
+- **D-1089-24** — Cinq codes SMS au plus par lien (429 `CODES_EPUISES`) ; un envoi du code impossible retire le code tiré
+  (503 `ENVOI_DU_CODE_INDISPONIBLE`, rien n'est décompté) ; deux demandes simultanées : 409 `CODE_DEJA_DEMANDE`.
+- **D-1089-25** — Une mission en préparation par dossier est garantie par un index unique partiel (`enPreparation`) ; une
+  mission signée en vigueur bloque aussi une composition neuve (409 `MISSION_EN_COURS`) ; une mission signée dont un
+  avenant est en préparation ne se termine pas (409 `AVENANT_EN_COURS`).
+- **D-1089-26** — Les fichiers figés se relisent par `octetsDe` : en `lean()`, le pilote rend un `Binary` BSON, et
+  `Buffer.from(Binary)` rend un tampon vide (défaut trouvé par le banc, corrigé et testé).
+
+**Preuves** :
+- **Node 24** (image `verification`, pile `grp-c`) : unitaires **24 suites, 310 tests** (dont les specs sur vrai MongoDB :
+  projection de l'état publié, aucune sautée) ; **e2e sur vrai MongoDB en jeu de répliques 9/9** (garde, portée, catalogue,
+  réglages, modèle, mission, envoi, page publique : code faux, blocage au troisième, expiré, annulé, déjà utilisé, envoi
+  du code indisponible ; scan : format, taille ; avenant ; fin ; fait de l'outbox validé contre son schéma) ; lint, tsc,
+  build verts.
+- **§1.5** : `docker compose -p grp-c up` du service (image de production), **healthy en 10 s** ; santé rendue en 169 ms.
+- **Scénario de bout en bout 20/20** (`scripts/recette/1089/gate-1089.mjs`, vrai Kafka, auth et notification simulés par le
+  banc) : 403 `MISSIONS_NOT_ENTITLED` avant l'état publié, état publié et dossiers projetés depuis Kafka, droits lus chez
+  « auth », lien par e-mail et code par SMS par la route directe de « notification », acceptation, **fait
+  `missions.mission.signee@1` lu sur Kafka, conforme au schéma, clé = dossierId, en-têtes `eventId` et `schemaVersion`**,
+  collaborateur retiré par `dossier.updated` ⇒ 404.
+- **Mutations 27/27** (`scripts/recette/1089/mutations-1089.mjs` : TVA, lien, code, états, modèle, composition, cohérence du
+  catalogue, format du scan, garde, droits, portée, projection, santé). Une mutation équivalente écartée et justifiée dans
+  le script (`marquerEnRelance` : une tentative ne se rejoue qu'après un échec, l'état est déjà « arrêté »).
+- Verrou : 07:49 → 07:55, 08:12 → 08:14, 08:23 → 08:26 (trois passes ; les deux premières ont trouvé deux défauts, corrigés :
+  les octets relus en `lean()` sont un `Binary` BSON, et la JWKS du banc), rendu ; aucun conteneur `grp-c` restant.
+
+**Ouvert** (journal de C, « Demandes aux autres groupes ») : → D droits `missions:*` — **création au catalogue des codes de droits ET attribution aux rôles dans auth-service** (patron de STORY-1158, auth #59 ; signalé par B le 02/12) : `missions:catalogue:gerer` et `missions:mission:envoyer` à l'associé et à TENANT_ADMIN, `missions:mission:consulter` et `missions:mission:preparer` aussi au collaborateur et à TENANT_USER, aucun au client ; id de D : en attente de sa réponse ; → D notification (appelant
+`cabinet-service`, modèles `missions-lien-acceptation` et `missions-code-acceptation`) ; → D dossier-service (consommer
+`missions.mission.signee@1` : preuve de mandat de plus, AC-5) ; → B recopie du manifeste `missions` 0.1.0 au catalogue.
+Gestes de l'utilisateur : aucun réglage GitHub n'a été touché ; la branche par défaut est `main` (posée par GitHub au
+premier push), « Rebase and merge » seul est déjà le réglage du dépôt (comme bilan), la protection de branche n'est pas
+offerte par le plan (comme les autres dépôts privés).
 
 ## Hors périmètre
 
