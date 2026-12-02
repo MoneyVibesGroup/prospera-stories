@@ -146,6 +146,13 @@
 //   exercice clôturé) et son entrée porte l'empreinte du fichier. La vérification de la piste rapproche chaque écriture
 //   validée de son entrée (une écriture retirée se voit). Exporter et retélécharger : `comptabilite:ecritures:exporter`
 //   (l'associé) ; lire les exports et la preuve : `comptabilite:piste:consulter`. Collection `fichiers_des_ecritures`.
+// - Les régularisations de fin de période (STORY-1149, EPIC-272) : facture non parvenue, facture à établir, charge et
+//   produit constatés d'avance (`regularisations@1`, SN et SMT), au brouillard du journal OD, `origine` REGULARISATION,
+//   le calcul au prorata des jours gardé sur l'écriture ; le compte d'attente refusé. Leur validation crée la
+//   contrepassation au brouillard du premier jour de la période suivante (l'exercice suivant au dernier mois). Une
+//   facture non parvenue se rapproche de la facture reçue. Saisir : `comptabilite:ecriture:saisir` ; rapprocher :
+//   `comptabilite:lettrage:realiser` ; lire : `comptabilite:dossier:consulter`. Collection
+//   `rapprochements_de_regularisation`.
 
 export const MANIFESTE_COMPTABILITE = {
   code: 'comptabilite',
@@ -180,7 +187,9 @@ export const MANIFESTE_COMPTABILITE = {
   // 0.14.0 (2026-12-02, STORY-1158) : le fichier des écritures et sa preuve — le droit
   // `comptabilite:ecritures:exporter` (l'associé), cinq routes de lecture (les exports, un export, sa preuve, son
   // fichier, le format). La vérification de la piste rapproche les écritures validées. Aucun fait.
-  version: '0.14.0',
+  // 0.15.0 (2026-12-02, STORY-1149) : les régularisations de fin de période et leur contrepassation — une route de
+  // lecture (les régularisations d'un exercice). Aucun droit neuf, aucun fait.
+  version: '0.15.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -316,6 +325,7 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/fichiers-des-ecritures/{fichierId}', // STORY-1158 : un export
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/fichiers-des-ecritures/{fichierId}/contenu', // STORY-1158 : le fichier
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/fichiers-des-ecritures/{fichierId}/preuve', // STORY-1158 : la preuve
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/regularisations', // STORY-1149 : les régularisations, leur contrepassation
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
