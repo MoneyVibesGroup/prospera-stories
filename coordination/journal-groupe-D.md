@@ -1863,6 +1863,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-02, STORY-1188, avant le code)** — `prospera-ventes-service` (D titulaire) : `src/config/configuration.ts`
+  et `src/config/env.validation.ts` (`FACTURATION_RELANCES_INTERVALLE_MS`, `FACTURATION_FACTURES_LIENS_BASE_URL`,
+  `FACTURATION_FACTURES_LIENS_SECRET`), `src/modules/facturation/facturation.module.ts` (contrôleurs et services des
+  relances, des paiements et de la page de la facture). Collections neuves `facturation_paiements_pme`,
+  `facturation_relances_pme`, `facturation_relances_pme_reglages`, `facturation_clients_sans_relance_pme` ; index unique
+  partiel `lienEmpreinte` sur `facturation_factures_pme` (index Mongoose, aucune migration). `prospera-notification-service`
+  (D titulaire) : `src/domain/envoi/appelants-de-service.ts` et `porteur-de-secret.ts`, catalogue et inventaire des
+  modèles système (deux modèles). Aucun manifeste, aucune dépendance, aucun Dockerfile. Fiche `stories/STORY-1188.md`.
 - **FUSIONNÉ (2026-12-02 : auth #66 `5173e39`) ; ANNONCÉ dans la PR (demande de C, STORY-1208)** — `auth-service`
   (prêté par B) : `src/common/rbac/permission.enum.ts`, **copie à l'octet** du catalogue de la plateforme (quatre
   copies, K4) : `parrainage:gerer` en plus (18 codes). Recopie dans kyc, catalogue, admin-panel → B (« Demandes »).
@@ -2220,6 +2228,17 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-02, STORY-1188, avant le code) — les relances des factures impayées de la PME** (fiche
+  `stories/STORY-1188.md`, « Contrat », D-1188-1 → 13, Q-D-53) : sous `/api/v1/facturation/pme/{dossierId}`, ouvertes
+  au client, toutes `facturation:facture:emettre` : `POST /factures/{id}/envoi` (SMS et e-mail avec le lien de la
+  facture) ; `GET|POST /factures/{id}/paiements` (`Idempotency-Key` ; sans montant : le reste) ; `GET|POST
+  /factures/{id}/relances` (une manuelle par jour) ; `GET|PUT /relances` (calendrier : AVANT, ECHEANCE, APRES_1 → 3,
+  canaux, modalités de paiement) ; `PUT /relances/clients/{clientCle}` ; `GET /impayes` (« Qui me doit de l'argent »).
+  Public : `GET /api/v1/facturation/factures-publiques/{jeton}` (un lien par facture, pour sa vie). Facture de la PME
+  `+ payeMineur`, `resteDuMineur`, `statutDeReglement`, `soldeeLe`, `envoyeeLe`, `clientCle`, `client.email`
+  facultatif. Planificateur horaire (`FACTURATION_RELANCES_INTERVALLE_MS`) ; une relance par facture et par étape (clé
+  unique). `notification` : modèles `facturation-facture-lien` et `facturation-facture-relance` (SMS et e-mail, porteurs
+  de secret, appelant `ventes-service`). Aucun fait, aucun droit neuf, manifeste inchangé.
 - **PUBLIÉ (2026-12-02 : ventes #21 `99beb36`), conforme à l'annonce ; ANNONCÉ (2026-12-02, STORY-1187, avant le code) — les factures récurrentes de la PME** (fiche `stories/STORY-1187.md`,
   « Contrat », D-1187-1 → 12) : sous `/api/v1/facturation/pme/{dossierId}`, ouvertes au client, toutes
   `facturation:facture:emettre` : `POST /modeles-recurrents` (`{ factureSourceId? | client, lignes, periodicite: MENSUELLE
@@ -2504,6 +2523,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Questions à l'utilisateur ou au PO
 
+- **Q-D-53 (2026-12-02, STORY-1188, choix par défaut appliqué) — quel est « le lien de paiement existant » de la
+  facture de la PME ?** La facture de la PME n'a pas de Créance (D-1185-2) et la PME n'a pas de compte d'encaissement
+  (FE-177 écart 6, B et D) : une demande de `paiement` ferait payer le client de la PME vers le compte du cabinet.
+  Défaut : le lien est celui de la facture, tenu par `ventes` (un pour sa vie, D-1188-2) ; la page dit le total, le
+  déjà payé, le reste et les modalités de paiement de la PME ; le dirigeant enregistre ce qu'il reçoit (D-1188-4).
+  L'autre choix : une demande de paiement Mobile Money vers le compte de la PME, quand elle en aura un — nommé.
 - **Q-D-52 (2026-12-02, STORY-1187, choix par défaut appliqué) — d'où vient la fiche légale de la PME sur une facture
   émise par le planificateur (mode « émise et envoyée ») ?** Le planificateur n'a pas le jeton du dirigeant, et
   `dossier-service` ne rend la fiche qu'à lui (D-1185-11). Défaut : la fiche est lue à la source à la programmation et à
