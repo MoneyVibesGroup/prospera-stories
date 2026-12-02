@@ -83,6 +83,7 @@
   | o | STORY-979 (suite) | demande de D (STORY-1178, notification #100, fusionnée) : manifeste `notification` 1.3.0 au catalogue — **faite (#113, `dev` `b9b087f`)** |
   | p | STORY-979 (suite) | demande de C (STORY-1086, bilan #206, `dev` `599f723`) : manifeste `financement` 0.10.0 au catalogue — **faite (#116, `dev` `d944b06`)** |
   | q | STORY-979 (suite) | demandes de D (STORY-1185) et de C (STORY-1107, 1108) : manifestes `facturation` 1.3.0 et `financement` 0.12.0 au catalogue — **faite (#120, `dev` `5d51cf6`)** |
+  | s | STORY-1090 de C (demande ferme) | paiement : la Créance au créancier « cabinet » (plan §6, l. 425 ; FE-144, écart 1 ; D-L8B-3 point 5) — **annoncée, en cours** |
   | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
   | 2 | STORY-1147 | le mois se clôt et se verrouille |
   | 3 | STORY-1148 | les contrôles avant de clore un mois |
@@ -487,6 +488,62 @@
       FE-161 : écarts 1 → 4 et 7 répondus (fiche). « → A » ci-dessous. Rituel : demande neuve de C (STORY-1107,
       « À B : recopie de `financement` 0.11.0 au catalogue ; réponse sur l'unité appliquée »), **ouverte, à placer par
       la session de groupe** (D-L8B-2).
+  - **s — demande de C pour STORY-1090 (02/12) — fiche, annoncée avant la fusion** : la Créance au créancier
+    « cabinet » dans `prospera-paiement-service` (plan §6, l. 425 ; FE-144 écart 1). Branche `MNV-1090-honoraire`.
+    Relu sur `origin/dev` `8d63568` : la source `FACTURE` (`SOURCES_SERVIES`, `OuvrirLaCreance`,
+    `ReduireLaCreanceParLAvoir`, `paiement.encaissement.affecte@1` de 1144). Décisions :
+    - **D-1090B-1** — `HONORAIRE` déclarée et servie, module `MISSIONS` (déduit, jamais reçu) ; clef
+      `<orgId>|MISSIONS|HONORAIRE:<factureId>`. `missions.facture.emise@1` l'ouvre par `OuvrirLaCreance` (même rejeu sans
+      effet, mêmes refus ignorés et journalisés) : `orgId` = `organisationId` (le cabinet), `tiersId` = `dossierId`,
+      `perimetre` du fait, montant = `netAPayerMineur`, `echeanceLe`, libellé = `numero` ; net 0 ⇒ aucune Créance
+      (`SANS_CREANCE`). Le `tiersId` du fait n'est pas lu (le tiers est le dossier, demande de C).
+    - **D-1090B-2** — `HONORAIRE` ne s'ouvre que par son fait : `PUT /creances/sources/HONORAIRE/{id}` rend
+      `422 SOURCE_OUVERTE_PAR_SON_FAIT` (`SOURCES_OUVERTES_PAR_LEUR_FAIT`).
+    - **D-1090B-3** — `missions.avoir.emis@1` passe par `ReduireLaCreanceParLAvoir`, généralisé par la source : le
+      registre des avoirs range `reductionCreanceMineur` (pas le TTC), rang 1, cumul = max(TTC, réduction) ;
+      réduction 0 ⇒ rien d'inscrit. `paiement` ne crée aucun crédit du tiers (C garde `creditGenereMineur`). Un avoir
+      avant sa facture est inscrit et compté à la naissance (D-1136-4). Reste nommé : si `paiement` a reçu par un lien
+      un paiement que C ne connaissait pas encore, l'excédent apparaît en trop-perçu dans `paiement`.
+    - **D-1090B-4** — `missions.encaissement.saisi@1` ⇒ encaissement **certain** : preuve neuve `SAISIE_DU_CREANCIER`
+      (le créancier atteste avoir reçu ; l'état `CONFIRME` se DÉRIVE de la preuve, `origine` `DECLARE`), sans
+      encaisseur, sans validation, sans délai ; clef `missions:<encaissementId>` (rangée aussi dans `cleDeclaration` :
+      l'index unique partiel de l'origine `DECLARE` l'exige) ; moyens `ESPECES` | `CHEQUE` | `VIREMENT` ; avant sa
+      Créance, inscrit sous la clef calculée et compté à la naissance ; la `reference` (texte libre) n'est lue nulle
+      part, `paiementId` va au journal d'audit seulement. Le dernier paiement publie `paiement.creance.soldee`.
+    - **D-1090B-5** — il est republié dans `paiement.encaissement.affecte@1` (avec `paiement.encaissement.constate`) :
+      `encaissementId` = `missions:<encaissementId de C>` (**C reconnaît le sien par ce préfixe et ne l'impute pas
+      deux fois**), `source` `HONORAIRE`, `sourceId` = `factureId`, `origine` `DECLARE`, `origineAffectation`
+      `MANUELLE` (la répartition a été décidée par l'associé), `moyen`. Aucune valeur d'énumération neuve hors `source`.
+    - **D-1090B-6 — réponse (a)** — la route du lien exige **`paiement:demande:emettre`** (droit existant : c'est une
+      demande de paiement) et **le module `paiement` installé chez le cabinet** (gate de la classe : droit d'usage
+      `ACTIVE` et KYC approuvé ; sinon `403 PAIEMENT_NOT_ENTITLED` ou `KYC_NOT_APPROVED`) : comptes d'encaissement,
+      vérification chez le fournisseur et KYC du bénéficiaire sont à `paiement`. **La liste
+      `GET /api/v1/comptes-encaissement` reste sous `paiement:compte:administrer`** (elle montre l'adresse de
+      notification et les termes des clefs). Aucun droit neuf ; **→ D** : attribuer ces deux droits existants aux
+      rôles du cabinet (associé : `demande:emettre` ; administrateur du cabinet : `compte:administrer`) s'ils ne les
+      ont pas. Les faits, eux, n'exigent rien (D-976-3) : la Créance d'honoraires existe même sans le module.
+    - **D-1090B-7** — sécurité du lien : organisation = celle du jeton ; Créance relue par `(orgId, HONORAIRE,
+      factureId)` (`404 CREANCE_INTROUVABLE` sinon, jamais `403`) ; compte relu par le **couple (compte, organisation)**
+      — un compte d'une autre organisation, Money Vibes comprise, et un compte inconnu rendent le même
+      `422 COMPTE_NON_AUTORISE` ; organisation sans compte : `409 COMPTE_ENCAISSEMENT_ABSENT` ; aucun champ bénéficiaire
+      (le `ValidationPipe` refuse tout champ inconnu, `400`) ; bénéficiaire = identité projetée de l'organisation du
+      jeton (`EmettreLaDemande`). `payeur` facultatif (`nom`, `telephone`, `courriel`) ; à défaut, le numéro de facture.
+    - **D-1090B-8 — réponse (b)** — oui : la Créance tient plusieurs encaissements (registre par Créance ; reste dû =
+      origine − avoirs − encaissements certains). Le lien demande au plus le reste dû certain relu juste avant
+      (`422 MONTANT_SUPERIEUR_AU_RESTE_DU` au-delà, `409 CREANCE_SOLDEE` à 0 ou close) ; plusieurs liens partiels
+      peuvent se suivre ; chaque paiement par lien publie son `affecte@1` (`NOTIFICATION`, source `HONORAIRE`). Reste
+      nommé : deux liens ouverts ensemble peuvent dépasser le reste dû ; l'excédent devient trop-perçu (comme `FACTURE`).
+    - **D-1090B-9** — le compte choisi est figé sur la demande (`compteDeDestinationId`, champ facultatif de
+      `demandes`) et `CompteDeLaDemande` le relit par le couple au lieu du défaut pays × devise. Un compte non vérifié
+      n'est pas refusé à l'émission (comme toute émission) ; la poussée le refuse (`COMPTE_NON_VERIFIE`).
+    - **D-1090B-10** — schémas de C pas encore sur `cabinet-service` `dev` : les lecteurs suivent la demande mot pour
+      mot ; **→ C** : à la fusion de 1090, B recopie les trois schémas à l'octet dans `contrat/consommes/` (reste nommé).
+    - **D-1090B-11** — Karapace : l'ajout d'une valeur d'énumération est BACKWARD (`test:schemas` contre les versions de
+      1144 et 1136). Consommateurs relus : comptabilité (1144) ignore toute source autre que `FACTURE`
+      (`SOURCE_NON_TENUE`, chemin existant ; sa copie épinglée du schéma est recopiée) ; `ventes`/facturation écarte
+      toute source autre que `FACTURE` ; `ventes`/commande (crédit) et le paquet `encours` lisent la source comme une
+      chaîne, par organisation (un cabinet n'a ni commande ni encours) ; recouvrement, croissance, pilotage : déclarés
+      au manifeste seulement.
 
 ### Lots 1 à 7
 
@@ -1507,6 +1564,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- ⏳ **← C (02/12, STORY-1090) : la Créance au créancier « cabinet » (paiement)** — **acceptée, ordre « s »** (fiche
+  « Avancement », s) ; réponses (a) D-1090B-6, (b) D-1090B-8.
 - ✅ **→ B (02/12, STORY-1173 de D) : (2) recopier le manifeste `comptabilite` au catalogue après 1173** — **servie
   par STORY-1152** : catalogue #119 (`dev` `4ac99ca`), `comptabilite` 0.19.0, qui porte le droit
   `comptabilite:ecritures:importer` et les quatre lectures `imports/ecritures` de 0.18.0.
@@ -1643,6 +1702,21 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, ordre « s » (demande de C pour STORY-1090) — la Créance au créancier « cabinet », annoncée AVANT la
+  fusion** (fiche : « Avancement », s, D-1090B-1 → 11). **paiement** : consomme `missions.facture.emise@1`,
+  `missions.avoir.emis@1`, `missions.encaissement.saisi@1` (groupes `paiement-honoraires-factures`, `-avoirs`,
+  `-encaissements`, depuis le début) ; **`paiement.encaissement.affecte@1` et `paiement.creance.changed@1` gagnent
+  `HONORAIRE` dans l'énumération `source`** (BACKWARD au registre) ; `affecte@1` publié pour le paiement saisi :
+  `encaissementId` `missions:<id>`, `MANUELLE` ; route neuve `POST /api/v1/creances/sources/HONORAIRE/{factureId}/lien`
+  `{ compteEncaissementId, montantMineur, validiteJours?, payeur? }` ⇒ `201 { demandeId, url, expireLe }` ; refus
+  `404 CREANCE_INTROUVABLE`, `409 COMPTE_ENCAISSEMENT_ABSENT`, `422 COMPTE_NON_AUTORISE`, `409 CREANCE_SOLDEE`,
+  `422 MONTANT_SUPERIEUR_AU_RESTE_DU`, `400` (champ inconnu) ; `PUT /creances/sources/HONORAIRE/…` ⇒
+  `422 SOURCE_OUVERTE_PAR_SON_FAIT`. Communs (D-L8-1) : `app.module.ts` (module `honoraires`), schéma Mongo `demandes`
+  (`compteDeDestinationId` facultatif) et `encaissements` (`moduleCreancier` facultatif), deux schémas de
+  `contrat/schemas/`, `.env.example` (trois groupes) ; aucune migration. **Manifeste `paiement` 1.5.0** (source dans
+  cette PR ; recopie au catalogue, paiement seul). **C** : lire `affecte@1` source `HONORAIRE` ; ignorer les
+  `encaissementId` préfixés `missions:` (les siens). **comptabilité (B)** : ignore `HONORAIRE` (`SOURCE_NON_TENUE`),
+  copie du schéma recopiée. **D** : demande d'attribution de deux droits existants (D-1090B-6). **A** : rien (C relaie).
 - **2026-12-02, STORY-1160 (lot 8, n° 18) — la justification des comptes, feuille par feuille, annoncée AVANT le code**
   (fiche `stories/STORY-1160.md`, D-1160-1 → 14). **balance**, routes neuves (gate `balance`, portée du dossier ; `e` =
   année civile ; montants signés débiteur positif, unités mineures) : `GET /api/v1/dossiers/{d}/exercices/{e}/feuilles`

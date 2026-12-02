@@ -1,3 +1,4 @@
+// Amendé le 2026-12-02 (ordre « s » du lot 8 de B, demande de C pour STORY-1090) : la Créance au créancier « cabinet » — la source `HONORAIRE` (module `MISSIONS`) est servie, ouverte par son seul fait : C5, + consommés `missions.facture.emise@1` (ouvre la Créance `(HONORAIRE, factureId)` du cabinet, tiers = dossier, montant = net à payer), `missions.avoir.emis@1` (la réduit de `reductionCreanceMineur` seulement) et `missions.encaissement.saisi@1` (le paiement manuel saisi chez le cabinet devient un encaissement certain, `missions:<encaissementId>`) ; `paiement.encaissement.affecte@1` et `paiement.creance.changed@1` gagnent la valeur `HONORAIRE` de leur énumération `source` (Karapace BACKWARD) ; route neuve `POST /api/v1/creances/sources/HONORAIRE/{factureId}/lien` (droit `paiement:demande:emettre`, aucun droit neuf) ; C4, `missions` en `enrichiPar` ; version 1.4.0 → 1.5.0 (des ajouts, une mineure).
 // Amendé le 2026-12-01 (STORY-1144, groupe B) : C5, `paiement.encaissement.affecte` devient `paiement.encaissement.affecte@1` (schéma neuf au dépôt, `contrat/schemas/paiement.encaissement.affecte.json`) : publié une fois par encaissement devenu certain sur une créance (notification rattachée, validation d'une déclaration, affectation d'un orphelin), il porte le canal (`moyen`, `fournisseur`, `methode`), les montants figés et les frais ; les cinq champs d'avant restent (aucun consommateur jusqu'ici) ; lu par `comptabilite` (écriture de trésorerie proposée). `paiement.encaissement.annule` reçoit son schéma (`contrat/schemas/paiement.encaissement.annule.json`), fait inchangé ; version 1.3.0 → 1.4.0 (un ajout, une mineure).
 // Amendé le 2026-11-27 (STORY-1136, groupe B) : C5, `facturation.avoir.emis@1` (déjà déclaré en `consomme`) est servi — l'avoir réduit la Créance `(FACTURE, factureId)` du TTC crédité (reste dû = origine − avoirs − encaissements, AD-7), et l'argent reçu au-delà devient le trop-perçu, crédit du tiers de cette version (D-965-6) ; `paiement.creance.changed@1` gagne `avoirsMineur`, propriété facultative (toujours publiée), et la cause `AVOIR` (Karapace BACKWARD) ; topic toujours `@1` ; version 1.2.0 → 1.3.0 (un ajout, une mineure).
 // Amendé le 2026-11-26 (STORY-1141, groupe D, dépôt prêté par B) : C5, `paiement.compte.changed@1` gagne `numeroImprimable`, propriété facultative (le numéro « à imprimer » déclaré par le DAF avec le compte, non secret, tracé, jamais tiré du coffre ; Q-D-15), et le fait part aussi au changement de ce numéro (route d'écriture neuve `PUT /api/v1/comptes-encaissement/{compteId}/numero-imprimable`, droit `paiement:compte:administrer`, hors lecture seule) ; topic toujours `@1` ; version 1.1.0 → 1.2.0 (un ajout, une mineure).
@@ -82,7 +83,7 @@
 
 export const MANIFESTE_PAIEMENT = {
   code: 'paiement',
-  version: '1.4.0',
+  version: '1.5.0',
 
   depends: [],
 
@@ -100,15 +101,18 @@ export const MANIFESTE_PAIEMENT = {
   // - freelance : créances du périmètre « freelance » (dû du freelance à la société, créances de son espace
   //   propre sur ses détaillants, FR-97) et compteur de l'add-on (D-24). Sans lui, aucun périmètre freelance ;
   // - credit, coeur-sfd (microfinance) : source `ECHEANCE_DE_PRET` (spine IMF AD-6) et ordres de décaissement
-  //   (AD-5). Sans eux, la source n'est pas proposée et aucun ordre de décaissement n'est reçu.
-  enrichiPar: ['notification', 'facturation', 'commande', 'freelance', 'credit', 'coeur-sfd'],
+  //   (AD-5). Sans eux, la source n'est pas proposée et aucun ordre de décaissement n'est reçu ;
+  // - missions (cabinet, STORY-1090 de C) : source `HONORAIRE` — la facture d'honoraires ouvre la Créance du cabinet
+  //   créancier, son avoir la réduit, le paiement saisi chez le cabinet l'encaisse ; le lien d'une facture
+  //   d'honoraires vers un compte d'encaissement du cabinet. Sans lui, aucune Créance d'honoraires.
+  enrichiPar: ['notification', 'facturation', 'commande', 'freelance', 'credit', 'coeur-sfd', 'missions'],
 
   referentielFamilies: [],
 
   // C7 : les sept droits de tenant DÉJÀ au catalogue (`TenantPermission`, auth-service) et lus par le
   // service (`@RequiertDroit`). L'export de l'organisation reste réservé à instance:donnees:exporter.
   droits: [
-    'paiement:demande:emettre', // demande et lien de paiement, QR ; préparer un ordre de paiement ; créances
+    'paiement:demande:emettre', // demande et lien de paiement, QR ; préparer un ordre de paiement ; créances ; [STORY-1090] le lien d'une facture d'honoraires, POST /api/v1/creances/sources/HONORAIRE/{factureId}/lien (cabinet-service relaie le jeton de l'associé)
     'paiement:lien:revoquer', // révoquer un lien émis
     'paiement:encaissement:declarer', // encaissement hors Prospera (espèces, virement), promesse (FR-P27 et suiv.)
     'paiement:encaissement:valider', // valider un encaissement déclaré, un ordre, les réglages ; affecter un encaissement en attente
@@ -128,7 +132,7 @@ export const MANIFESTE_PAIEMENT = {
     'paiement.encaissement.constate', // vu chez le fournisseur (notification ou relevé)
     'paiement.encaissement.declare',
     'paiement.encaissement.valide',
-    'paiement.encaissement.affecte@1', // [STORY-1144] un encaissement devenu certain sur une créance (NOTIFICATION, VALIDATION, MANUELLE) : canal, montants figés, frais ; lu par comptabilite
+    'paiement.encaissement.affecte@1', // [STORY-1144] un encaissement devenu certain sur une créance (NOTIFICATION, VALIDATION, MANUELLE) : canal, montants figés, frais ; lu par comptabilite ; [STORY-1090] + source HONORAIRE (lu par missions, ignoré par comptabilite)
     'paiement.encaissement.annule',
     'paiement.encaissement.ecart.constate',
     'paiement.promesse.enregistree',
@@ -140,7 +144,7 @@ export const MANIFESTE_PAIEMENT = {
     'paiement.creance.anomalie.constatee',
     // Nouveaux, 2026-11-13 (voir l'en-tête) :
     'paiement.compte.changed@1', // [STORY-1073] état imprimable d'un compte d'encaissement (nature, titulaire, fournisseur, empreinte visible, destination PI-SPI, vérifié ; révision = rang de l'acte du compte) ; jamais un secret ; consommé par facturation ; [STORY-1141] + numeroImprimable facultatif (le numéro « à imprimer » déclaré par le DAF, non secret, BANCAIRE et MOBILE_MONEY), publié aussi à son changement
-    'paiement.creance.changed@1', // état absolu : tiers, source, périmètre, composantes, reste dû, montantExigible, lueLe, échéance, ancienneté (FR-247 ; IMF AD-6) ; [STORY-1136] + avoirsMineur facultatif et la cause AVOIR (le reste dû compte les avoirs de la facture)
+    'paiement.creance.changed@1', // état absolu : tiers, source, périmètre, composantes, reste dû, montantExigible, lueLe, échéance, ancienneté (FR-247 ; IMF AD-6) ; [STORY-1136] + avoirsMineur facultatif et la cause AVOIR (le reste dû compte les avoirs de la facture) ; [STORY-1090] + source HONORAIRE
     'paiement.credit-tiers.changed@1', // solde, origine (avance, acompte, trop-perçu, avoir), imputations (FR-248)
     'paiement.encaissement.changed@1', // état absolu d'un encaissement ; consommé par la microfinance (spine IMF, AD-9)
     'paiement.ordre-decaissement.changed@1', // ordreId, numeroEssai, état EN_COURS, EXECUTE, REJETE ou INCONNU (spine IMF AD-5)
@@ -168,6 +172,10 @@ export const MANIFESTE_PAIEMENT = {
     'facturation.facture.emise@1', // ouvre la Créance `FACTURE` ; émetteur freelance ⇒ périmètre du freelance (FR-224)
     'facturation.avoir.emis@1', // réduit la Créance, ou crée un crédit du tiers sur une facture payée (FR-248) ; [STORY-1136] servi : groupe paiement-avoirs, clé avoirId
     'facturation.facture.reprise@1', // ouvre la Créance au reste dû repris de Sage (FR-216)
+    // Source de créance du cabinet (STORY-1090 de C ; producteur : cabinet-service, module missions, clé = dossierId) :
+    'missions.facture.emise@1', // [STORY-1090] ouvre la Créance `HONORAIRE` du cabinet (tiers = dossier, net à payer ; 0 ⇒ rien) ; groupe paiement-honoraires-factures
+    'missions.avoir.emis@1', // [STORY-1090] la réduit de reductionCreanceMineur seulement (C garde le crédit du client) ; groupe paiement-honoraires-avoirs
+    'missions.encaissement.saisi@1', // [STORY-1090] paiement manuel saisi chez le cabinet ⇒ encaissement certain `missions:<encaissementId>` ; groupe paiement-honoraires-encaissements
     // ⚠️ Le relevé de vente qui constate le dû du freelance (FR-97) n'a pas encore de fait nommé chez
     // `facturation` : à ajouter à son manifeste par la story du relevé [À CONFIRMER].
     // Freelance (D-24, FR-98) :
