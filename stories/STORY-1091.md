@@ -1,6 +1,6 @@
 # STORY-1091 : Le service de paie et les salariés
 
-Status: in-progress (2026-12-02, groupe C, lot 8, n° 17 du plan) — fiche écrite juste avant le code, d'après l'épic
+Status: done (2026-12-02, groupe C, lot 8, n° 17 du plan ; prospera-paie-service #1, `dev` `c3d1f3a`) — fiche écrite juste avant le code, d'après l'épic
 (`epics-services-cabinet-2026-11-18.md`, EPIC-269, lot P1), le PRD (FR-20 → FR-22, §2.3, §5), le plan du lot 8 (D-L8-4)
 et les demandes de A lues avant d'écrire : « → C (29/11, FE-145) » (cinq points), « → console (29/11, FE-145, AP-53) » et
 « → C (30/11, AP-50 → AP-53) » point 3 (journal du groupe A) ; FE-145 (maquette validée le 29/11).
@@ -161,6 +161,61 @@ Refus nommés (dans les notes de l'écran seulement, FE-145) : `PAIE_NOT_ENTITLE
 `PERIODE_OUVERTE_EXISTANTE`, `PERIODE_NON_CONSECUTIVE`, `PERIODE_INTROUVABLE`, `PERIODE_CLOTUREE`,
 `PERIODE_NON_CLOTUREE`, `AUCUNE_PERIODE_OUVERTE`, `ELEMENT_INTROUVABLE`, `SALARIE_ABSENT_DE_LA_PERIODE`,
 `IMPORT_TROP_VOLUMINEUX`, `REFERENTIEL_SOCIAL_INCOMPLET`.
+
+## Livraison (2026-12-02) — groupe C, lot 8, n° 17 du plan
+
+**Code :** `prospera-paie-service` **#1** (`dev` `c3d1f3a` ; deux commits `b92e14d` et `c3d1f3a` : leur réunion avant la fusion, par un push forcé, a été refusée par le classifieur ; arbre identique à la branche vérifiée). Premier commit du dépôt : `d2ff8ba` (README, `.gitignore`,
+`.gitattributes`) poussé sur `main`, `dev` tiré de `main` au même commit (D-1091-1), puis le socle et la story par PR vers
+`dev`, fusionnée en rebase. Annonce « ⚠ Contrats » avant le code : docs #1255 (`main` `566a792`).
+
+**Ce qui est livré** (conforme à l'annonce ; manifeste `paie` 0.1.0 inchangé, sha256 LF
+`e60d5505ff924e71ccdf3efa74c606d55e642a1b5e51b374503e1e9e850bc948`) : le socle (D-1091-2, 3), les quatre droits
+(D-1091-4), les salariés chiffrés au repos et masqués (D-1091-6 → 8), les périodes, le prorata, les éléments, l'import, la
+clôture et le rappel (D-1091-9 → 15), le référentiel social lu au paquet fiscal (D-1091-16), aucune donnée personnelle
+hors de l'enveloppe (D-1091-17), le manifeste copié à l'octet (D-1091-18) ; `README.md` (mode d'emploi du dépôt).
+
+**Décisions prises au code (D-1091-21 → 26)** :
+- **D-1091-21** — Aucun fait publié : `TopicPublie = never` et une liste vide (`topics.ts`) ; l'invariant « fait ⇔
+  manifeste ⇔ schéma » reste en place pour 1092.
+- **D-1091-22** — Le corps JSON est borné à 3 Mo (`LIMITE_CORPS_JSON`) : l'import (1 Mo de CSV au plus) y tient avec ses
+  échappements ; le refus nommé (413 `IMPORT_TROP_VOLUMINEUX`) vient du service. Pas d'analyseur d'octets (aucun fichier
+  binaire en 1091).
+- **D-1091-23** — Les chemins retirés des journaux s'étendent au salarié et à l'import (`CHEMINS_IDENTITE_MASQUES` :
+  `nom`, `prenoms`, `dateNaissance`, `numeroCnss`, `telephone`, `paiement`, `contenu`), testés.
+- **D-1091-24** — Les dates de la fiche sont des jours civils valides (le 30 février est refusé) et la fin d'un CDD suit
+  l'entrée : 422 `DATE_INVALIDE` `{ champs }` ; une entrée qui suivrait la sortie : 422 `DATE_D_ENTREE_INVALIDE`. Un
+  élément refusé par le domaine : 422 `ELEMENT_INVALIDE` `{ erreurs: [{ code, champ }] }` (jamais la valeur).
+- **D-1091-25** — Les lignes et la liste des salariés sont rangées par matricule ; l'ouverture d'une période ne reprend
+  pas un rappel (origine `RAPPEL`), même d'une prime.
+- **D-1091-26** — La course entre une écriture et la clôture est prouvée par un faux modèle qui applique le filtre de
+  `updateOne` (la période lue OUVERTE, stockée CLOTUREE : 409) ; la mutation `j >= n` → `j > n` du prorata est
+  équivalente (un mois entier donne la base exacte par la formule), écartée et justifiée dans le script.
+
+**Preuves** :
+- **Node 24** (image `verification`, pile `grp-c`) : unitaires **24 suites, 267 tests** ; **e2e sur vrai MongoDB en jeu de répliques
+  13/13** (garde, portée, archivé, salariés, matricule, refus sans valeur, numéro CNSS tracé, sortie, référentiel,
+  gabarit, ouverture et prorata, salaire du mois, éléments, import aperçu puis confirmé, 413, clôture par l'associé seul,
+  409 sur toute écriture, rappel et trop-perçu, reprise « chaque mois », base brute sans donnée personnelle) ; lint, tsc,
+  build verts.
+- **§1.5** : `docker compose -p grp-c up` du service (image de production), **healthy en 10 s**.
+- **Scénario de bout en bout 16/16** (`scripts/recette/1091/gate-1091.mjs`, vrai Kafka, auth simulé par le banc) : 403
+  `PAIE_NOT_ENTITLED` avant l'état publié, état publié et dossiers projetés depuis Kafka, « Mon cabinet » 404, salarié
+  masqué, numéro en clair tracé, référentiel (empreinte `8da471cc`, deux éléments à compléter), 422 de l'année sans
+  référentiel, prorata, import, clôture, rappel, **base brute relue : enveloppes `cs1`, aucune donnée personnelle en
+  clair**, collaborateur retiré par `dossier.updated` ⇒ 404. **Journaux du service : 0 ligne** portant une donnée du banc.
+- **Mutations** : domaine et socle **36/36** (unitaires) ; services **8/8** (e2e sur vrai MongoDB). Une mutation
+  équivalente écartée (D-1091-26).
+- Verrou : 11:12 → 11:17, 11:18 → 11:19 et 11:22 → 11:25 (trois passes ; la deuxième a trouvé deux mutations survivantes des services, tuées par un test de la course et un cas e2e), rendu ; aucun conteneur `grp-c` restant.
+
+**Demandes** : → D droits `paie:*` — ✅ **servie** (auth-service #64, `dev` `46731c1`, docs #1258 ; libellés repris des
+commentaires du manifeste, relus : conformes) ; → B recopie du manifeste `paie` 0.1.0 au catalogue (SHA envoyé à la fusion,
+B regroupe les recopies).
+**Ouvert** : `_meta.consommateurs` du paquet fiscal à compléter de `paie-service` à sa prochaine révision (C, PR de
+balance avec l'accord de B) ; trace de l'affichage du numéro CNSS au journal du dossier (FE-145 écart 7, avec D) ;
+majorations des heures supplémentaires et durée légale (AP-53, console) ; STORY-1092 (bulletin) suit dans ce dépôt.
+**Gestes de l'utilisateur** : aucun réglage GitHub n'a été touché ; la branche par défaut est `main` (posée par GitHub au
+premier push) — **à confirmer** par l'utilisateur ; « Rebase and merge » seul est déjà le réglage du dépôt ; la protection
+de branche n'est pas offerte par le plan (comme les autres dépôts privés).
 
 ## Hors périmètre
 

@@ -286,6 +286,20 @@
     prévenu** (SHA ; recopie des trois schémas et de `missions` 0.2.0). Aucun réglage GitHub touché. Suivante :
     **STORY-1091**.
 
+19. ✅ **STORY-1091 DONE (02/12)** : `prospera-paie-service` (neuf) **#1** (`dev` `c3d1f3a` ; premier commit `d2ff8ba`
+    poussé sur `main`, `dev` tiré de `main`), annonce #1255 avant le code (`main` `566a792`). Le socle de cabinet-service
+    repris (gardes, état publié, droits hors du jeton, portée, outbox, santé bornée, Node 24, port **3422**) ; le module
+    `paie` (M41, manifeste 0.1.0) : salariés chiffrés au repos (champs-sensibles v1, `PAIE_TROUSSEAU` obligatoire), numéro
+    CNSS masqué et affichage tracé, périodes `AAAA-MM` (reprise « chaque mois », prorata des jours calendaires, salaire du
+    mois), éléments, import CSV avec erreurs ligne par ligne, clôture par l'associé, rappel sur la période suivante ;
+    référentiel social lu au paquet fiscal du Togo (copie `8da471cc`, bloc `cnss`, D-L8-4 : majorations et durée légale
+    `A_COMPLETER`, 422 `REFERENTIEL_SOCIAL_INCOMPLET`). D-1091-1 → 26 dans la fiche.
+
+    Preuves : Node 24, unitaires 24 suites, 267 tests, e2e sur vrai MongoDB 13/13, lint, tsc, build ; `compose up` healthy ; scénario
+    `grp-c` **16/16** (base brute sans donnée personnelle, journaux propres) ; mutations 36/36 + 8/8. Verrou 11:12 → 11:17, 11:18 → 11:19 et 11:22 → 11:25 (trois passes ; la deuxième a trouvé deux mutations survivantes des services, tuées par un test de la course et un cas e2e),
+    rendu. **D** a servi les droits `paie:*` (auth #64, `46731c1`) ; **B prévenu** (SHA, recopie de `paie` 0.1.0, groupée).
+    Aucun réglage GitHub touché (branche par défaut `main`, à confirmer par l'utilisateur). Suivante : **STORY-1092**.
+
 ### Lots 6 et 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-C-archives.md` (§ « État — lots 6 et 7 »), pour alléger
@@ -297,7 +311,7 @@ ce journal. Le lot 7 de C est fini ; le lot 6 aussi.
 à D pour 1102, au geste de l'utilisateur) ; `bilan-service` par dossier avec B (reçu de D à `7f96163`) ;
 `prospera-notification-service` prêté par D pour 1165 et 1166 (départ `749b3cd`, **rendu à D le 01/12 à `ee1a931`**) ;
 `prospera-cabinet-service` et
-`prospera-paie-service` (neufs, vides) ; `prospera-paiement-service`, dossiers `parrainage` seulement. **Passés à B** :
+`prospera-paie-service` (neufs ; paie à C seul, socle posé par 1091, `dev` `c3d1f3a`) ; `prospera-paiement-service`, dossiers `parrainage` seulement. **Passés à B** :
 `prospera-balance-service` (`1bc539d`) et `prospera-comptabilite-service` (`69ea8ab`). Le contenu du paquet fiscal Togo
 reste à C (D-L8C-1).
 
@@ -420,6 +434,12 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ D (2026-12-02, STORY-1091) : auth-service — créer et attribuer les droits `paie:*`** — ✅ **servie** (auth #64, `dev`
+  `46731c1`, docs #1258) : `paie:salarie:gerer`, `paie:periode:preparer`, `paie:periode:cloturer`, `paie:dossier:consulter`
+  hors jeton ; `CAB_ASSOCIE` et `TENANT_ADMIN` les quatre, `CAB_COLLABORATEUR` et `TENANT_USER` tous sauf `cloturer`, ni le
+  client ni l'archiviste. Libellés repris des commentaires du manifeste 0.1.0 : relus, conformes.
+- **→ B (2026-12-02, STORY-1091) : catalogue — recopier le manifeste `paie` 0.1.0** (sha256 LF `e60d5505…`, prospera-stories
+  `566a792`) — **envoyée à la fusion** (SHA de paie-service) ; B regroupe les recopies.
 - **→ B (2026-12-02, STORY-1090) : paiement — la créance au créancier « cabinet »** (FE-144 écart 1, plan §6) — **acceptée
   et annoncée par B** (stories #1252, D-1090B-1 → 11 ; code `MNV-1090-honoraire` `bab6ea9`, fusion après ses preuves) :
   contrat confronté le 02/12, aucun écart ; route `{ compteEncaissementId, montantMineur, validiteJours?, payeur? }`, droits
@@ -722,6 +742,14 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← A (29/11, FE-145, STORY-1091 et 1092)** — **servie en partie par 1091 (02/12)**, réponse point par point en
+  D-1091-19 : (1) barème et méthode du mois avec 1092, statut porté ; (2) un seul calcul : 1092 (copie épinglée de
+  `calcul-social.ts` recommandée) ; (3) mois partiel : prorata des jours calendaires, modifiable (D-1091-11), plancher du
+  SMIG avec 1092 ; (4) `personnesACharge` gardé en nombre seul (D-1091-6) ; (5) numéro, PDF et livre : 1092. Contrat :
+  routes sous `/api/v1/paie`, celles d'un salarié ou d'une période sous le dossier (D-1091-5) ; refus nommés dans la fiche.
+- **← A (30/11, AP-50 → AP-53) point 3** — **servie en partie par 1091 (02/12)** : la paie lit le référentiel par un port
+  (`ReferentielSocial`), aujourd'hui le paquet fiscal (empreinte rendue avec chaque lecture, D-1091-16), aucun taux dans le
+  code ; `social-tg` et le nom gardé au bulletin clôturé : avec 1092 et AP-53.
 - **← A (29/11, FE-144, STORY-1089 et 1090)** — **servie en partie par 1089 (02/12)** : (1) règles publiées : TVA par ligne
   au franc, demi supérieur (`(HT × taux + 50) div 100`), résumé des honoraires par cadence (D-1089-7, 19) ; le reste
   (imputations, échéance d'abonnement, lot) avec 1090 ; (2) le fait `missions.mission.signee@1` (D-1089-15 ; consommation
@@ -928,6 +956,11 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-02 (STORY-1091), PUBLIÉ** (paie-service #1, `dev` `c3d1f3a`) — conforme à l'annonce ; manifeste `paie` 0.1.0
+  inchangé (sha256 `e60d5505ff924e71ccdf3efa74c606d55e642a1b5e51b374503e1e9e850bc948`). Précisions : 422 `DATE_INVALIDE`
+  `{ champs }`, `DATE_D_ENTREE_INVALIDE`, `ELEMENT_INVALIDE` `{ erreurs: [{ code, champ }] }` (D-1091-24) ; corps JSON
+  borné à 3 Mo (D-1091-22). **B** prévenu (recopie) ; **D** : droits servis (auth #64) ; **A** (FE-145, AP-53) : formes dans
+  la fiche.
 - **2026-12-02 (STORY-1091), ANNONCÉ avant le code** — **le socle de `prospera-paie-service` (neuf), les salariés d'un
   client et les éléments du mois** (module `paie`, M41). Fiche : `stories/STORY-1091.md` (D-1091-1 → 20). Manifeste
   **`paie` 0.1.0, neuf** (`manifestes/paie.manifest.ts`, sha256 sur les octets LF
