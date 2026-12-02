@@ -1,7 +1,8 @@
 # STORY-1107 : Le suivi banque par banque — remise, compléments, comité, réponse, offres comparées, choix du client
 
-Status: in-progress — **groupe C, lot 8, n° 13** (2026-12-02), contrat annoncé avant le code (« ⚠ Contrats » du journal
-de C). Créée le 2026-11-21 à la demande de l'utilisateur, après validation de la maquette de FE-140 (PR #741).
+Status: done — **livrée le 2026-12-02** (groupe C, lot 8, n° 13) : `prospera-bilan-service` #207 (`dev` `fdda198`) ;
+contrat annoncé avant le code (docs #1221). Créée le 2026-11-21 à la demande de l'utilisateur, après validation de la
+maquette de FE-140 (PR #741).
 
 **Service :** `prospera-bilan-service`, module `financement` · **Points :** 8
 **Dépend de :** STORY-1105 (les banques et leur identifiant), STORY-1086 amendée (le dossier figé de chaque banque), STORY-1083
@@ -227,6 +228,80 @@ changer l'esprit.
 - **AC-7** : la migration est rejouable ; les versions archivées se relisent telles qu'elles étaient ; droits (remettre, répondre,
   choisir = valider ; fournir un complément = préparer) et portée comme 1083 ; contrat publié, typé dans l'OpenAPI, annoncé dans
   « ⚠ Contrats » avant le code.
+
+## Livraison (2026-12-02) — groupe C, lot 8, n° 13
+
+`prospera-bilan-service` #207 (`dev` `fdda198`, départ `599f723`), quatre commits rejoués ; annonce « ⚠ Contrats » et
+« ⚠ Communs » avant le code et la fusion (docs #1221, `main` `7aa7602`).
+
+- **Conforme à D-1107-1 → 24.** Précisions :
+  - **D-1107-25** — le schéma OpenAPI de la comparaison s'appelle `ComparatifOffresDto` (`ComparatifDto` est déjà celui
+    des états consolidés : la garde d'unicité des schémas l'a relevé sous Node 24).
+  - **D-1107-26** — l'annulation du choix juge l'état du dossier avant la banque retenue : un dossier qui n'est pas
+    `ACCORDE` répond `AUCUN_CHOIX`, même si une banque y était retenue (données incohérentes).
+  - **D-1107-13, en chiffres** — deux trésoreries du prévisionnel gagnent le franc des arrondis, parce que le moteur
+    calcule désormais au centime et n'arrondit au franc qu'à la sortie : la trésorerie centrale de 2027 passe de
+    4 891 155 à **4 891 156**, et la prudente de 2028 de −3 679 017 à **−3 679 018**. Les autres références ne bougent
+    pas : 765 910, 2 772 076, 2 006 166, 250 000 / 731 891 / 7 239 405, soutenable 22 284 000. La devise du
+    prévisionnel servie par `GET …/indicateurs` porte l'exposant 0, puisque ses montants sont en francs. Les textes
+    d'avertissement du moteur gardent leurs montants en unités mineures : seuls les nombres sont convertis. Une
+    version figée avant le déploiement passera « périmée », parce que l'empreinte de ses données change.
+  - **Les routes du financement dont les montants changent** (sous `…/financements/{financementId}`, montants tirés
+    des états du Bilan, désormais en francs) :
+    - `GET hypotheses/suggestions` ;
+    - `POST projection/depuis-historique` (le jeu créé est rangé en unités mineures) ;
+    - `GET hypotheses/credibilite` ;
+    - `GET montant-soutenable`, `POST` et `DELETE montant-soutenable/appliquer` ;
+    - `POST simulations/differe` ;
+    - `POST projection/prudent`, `GET scenarios/comparaison` ;
+    - `GET indicateurs` (projection, dette, apports, `detteBase`, plan de financement) ;
+    - `GET tresorerie-mensuelle`, `POST tresorerie-mensuelle/export` ;
+    - `POST documents-generes/{type}`, `GET documents-generes/{docId}`, `POST documents-generes/{docId}/rendus` ;
+    - `GET banques/{banqueId}/dossier`, `POST …/generer` et `…/figer`, `GET …/pdf` et `…/xlsx` (historique, analyse
+      `MONTANT`, prévisionnel, aides).
+
+    Ne changent pas : les saisies du cabinet (projet, emprunts, garanties, banques, exigences, offres des banques).
+- **Preuves** :
+  - unitaires neufs :
+    - `suivi/suivi.spec.ts` (1 366) : la machine par banque, triplet par triplet ; le choix et son annulation ;
+      chaque effet sur le dossier, aux deux bords ; les valeurs de la maquette écrites en dur (573 958 et 664 286 ;
+      5 549 992 et 3 914 306 ; 6 033 992 et 4 394 306 ; 274 272 et 219 715) ; les arrondis demi vers le haut ; les
+      gestes permis ;
+    - `suivi/suivi-financement.service.spec.ts` (34) ;
+    - `financement.etats.spec.ts` : la table 7 × 7, chaque couple manuel, effet ou interdit ;
+    - `unites-des-etats.spec.ts` (17) : la liste des 20 chemins non convertis d'une vraie projection, figée ;
+  - e2e : le suivi sur le vrai assemblage du dossier pour la banque. Cinq tests : banque par banque, le parcours
+    entier avec le comparatif au franc, la lettre téléversée, vue et relue, le choix et son annulation ; toutes les
+    banques refusent ; la correction archive le suivi ; les droits. Plus le contrat OpenAPI. La table 7 × 7 est
+    éprouvée par HTTP dans `financement.e2e-spec.ts`. Les états sont semés en centimes et sortent en francs dans
+    l'historique, l'analyse, les aides et le dossier pour la banque ;
+  - Node 24 (image `verification`) :
+    - e2e : 53 suites (4 040) sur `eba9968` ;
+    - unitaires : 1/2 à 203 suites, avec la garde d'unicité des schémas en échec, corrigée par D-1107-25 et rejouée ;
+      2/2 à 202 suites (6 852 réussis, 3 sautés) ;
+    - e2e rejouées : 5 suites (888) ; invariant de portée 7/7 ;
+    - rejeu final sur `58b7340` : e2e 4 suites (922), unitaires 1/2 203 suites (8 043 réussis, 6 sautés) ;
+  - mutations 34/34 tuées : 33 de la passe, dont 5 réécrites parce qu'elles ne compilaient pas, plus les deux
+    survivantes M24 et M30b, tuées par des tests ajoutés. L'unité des montants compte 25/25 mutations tuées ;
+  - **pile grp-c** : bilan (image de la branche), le VRAI document-service (95a9466) et Mongo réel. **26/26**
+    contrôles OK :
+    - un suivi lu sans migration ;
+    - `DOSSIER_NON_PRET` ;
+    - les quatre `TRANSITION_PAR_BANQUE` ;
+    - `VERSION_FIGEE_ABSENTE` pour cette banque seule ;
+    - la lettre refusée avant la remise ;
+    - un dossier d'avant 1107, sans compteur : complément, fourni, comité, accord et contre-proposition ;
+    - le comparatif au franc ;
+    - la lettre rangée chez D, vue et relue à l'identique ;
+    - le choix, le dossier `ACCORDE` avec son accord, l'annulation ;
+    - deux choix simultanés : un seul passe (`CHOIX_DEJA_FAIT`) ;
+    - la piste d'audit en base ;
+    - aucun jeton de service dans les journaux.
+- **Verrou** : 03:28 → 03:39 (Node 24, passe 1), 03:41 → 03:55 (passe 2 et pile), 04:03 → 04:14 (rejeu final et
+  pile). Rendu par `trap`, aucun conteneur `grp-c`. Le verrou était libre à chaque prise.
+- **Ouvert** :
+  - → B : recopie de 0.11.0 au catalogue (groupée, SHA envoyé).
+  - → A : les montants des états sont désormais en francs dans les routes listées ci-dessus (FE-142, FE-152 → 157).
 
 ## Hors périmètre
 

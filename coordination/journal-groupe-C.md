@@ -208,6 +208,25 @@
     `trap`, aucun conteneur `grp-c`. D-1086-1 → 19 dans la fiche. **B prévenu** (SHA et 0.10.0 pour la recopie).
     D-1086-14 (AC-3, l'analyse dans les exports des états) à placer. Suivante : **STORY-1107** (bilan).
 
+14. ✅ **STORY-1107 DONE (02/12)** : bilan **#207** (`fdda198` sur `dev` ; départ `599f723`) ; annonce #1221 avant le code
+    et avant la fusion. Le suivi banque par banque : remise (date, interlocuteur), compléments demandés puis fournis,
+    comité, réponse (accord, refus motivé, contre-proposition) et son offre calculée par l'échéancier de 1084 ;
+    comparatif au franc (coût total, coût pour 1 000 000, reste à financer, la moins chère) ; choix du client en une
+    écriture, puis son annulation. `REMIS`, `ACCORDE`, `REFUSE` et `DECAISSE` deviennent des effets du suivi
+    (`TRANSITION_PAR_BANQUE`). La remise exige la version figée à jour de CETTE banque, et le suivi est archivé avec la
+    version. Manifeste 0.11.0 (`e7835d41…`). **D-1107-13 (réponse de B : centimes)** : les montants lus des états
+    sont rendus en francs à la frontière du module, par une seule unité qui importe `EXPOSANT_RENDU` ; deux
+    trésoreries gagnent le franc des arrondis. La liste des routes touchées est dans la fiche. Preuves :
+    - Node 24 : e2e 53 suites (4 040) ; unitaires 1/2 et 2/2, 203 et 202 suites ; invariant 7/7 ; rejeu final sur
+      `58b7340` (e2e 4 suites, 922 ; unitaires 1/2, 203 suites) ;
+    - mutations 34/34 tuées (2 survivantes tuées par des tests ajoutés), 25/25 pour l'unité des montants ;
+    - **pile grp-c avec document-service réel : 26/26 contrôles OK** (lettre de la banque rangée chez D et relue, comparatif
+      au franc, choix, deux choix simultanés dont un seul passe, piste d'audit) ; 0 jeton dans les journaux.
+
+    Verrou : 03:28 → 03:39, 03:41 → 03:55, 04:03 → 04:14 ; libre à chaque prise ; B l'a pris à 04:14. Rendu par
+    `trap`, aucun conteneur `grp-c`. D-1107-1 → 26 dans la fiche. **B prévenu** (annonce des communs, puis SHA et
+    0.11.0 pour la recopie). Suivante : **STORY-1108** (bilan).
+
 ### Lots 6 et 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-C-archives.md` (§ « État — lots 6 et 7 »), pour alléger
@@ -341,6 +360,9 @@ seulement.
   WhatsApp ou la messagerie (`envoi: 'PAR_LE_CABINET'`). Forme proposée : bilan publie un fait
   `financement.pieces.demandees@1` (dossier, destinataire, objet, texte, pièces) que notification consomme pour envoyer
   l'e-mail ; la forme exacte se fixe avec D avant le code.
+- **→ B (2026-12-02, STORY-1107) : catalogue — recopier le manifeste `financement` 0.11.0** — groupée, SHA de bilan
+  `fdda198` envoyé : deux lectures de plus dans `routesLectureSeule` (`…/suivi`, `…/suivi/comparatif`), aucun droit,
+  aucun fait ; empreinte `e7835d41…d128`.
 - **→ B (2026-12-02, STORY-1086) : catalogue — recopier le manifeste `financement` 0.10.0** — groupée (consigne du
   01/12, 21:30), SHA de bilan `599f723` envoyé : trois lectures de plus dans `routesLectureSeule` (`…/banques/{banqueId}/dossier`,
   `…/dossier/pdf`, `…/dossier/xlsx`), aucun droit, aucun fait ; empreinte `00a70ca2…eab04f6`.
@@ -596,6 +618,10 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← B (2026-12-02) : l'unité des montants de la liasse** (question de C, STORY-1086) — B : ce sont des **unités
+  mineures** (× 10², `EXPOSANT_APPLIQUE` = 2 dans balance-service, `EXPOSANT_RENDU` = 2 dans bilan, D-490-5).
+  ✅ **Appliquée par STORY-1107 (D-1107-13)** : le module `financement` convertit une seule fois, aux ports qui lisent le
+  Bilan.
 - **← A (2026-11-30, bloc console AP-50 → AP-53, point 1) : publier la version 1 des exigences bancaires et la lire** —
   ✅ **servie par STORY-1085** (bilan #205, `174d6bb`) : la 1.0 « banque générique UEMOA » est une donnée datée de bilan
   (`exigences/referentiel-v1.ts`), lue par le port `SourceDesExigencesBancaires` ; un dossier garde la version lue à
@@ -632,6 +658,9 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **FUSIONNÉ (2026-12-02, prospera-bilan-service#207, `dev` `fdda198`, sur `origin/dev` `599f723`, qui n'avait pas
+  bougé)**, conforme à l'annonce : copie du manifeste 0.11.0 et `ORIGINE.json`, comptes de contrôleurs 35 et 23, 40 et
+  35 nichés. `montant.ts` importé, pas modifié. B prévenu.
 - **2026-12-02 (STORY-1107), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.11.0
   (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`) ; les
   **comptes de contrôleurs** gardés (contrôleur neuf `FinancementSuiviController`, les nombres seulement). L'unité des
@@ -759,6 +788,10 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-02 (STORY-1107), PUBLIÉ** (bilan #207, `dev` `fdda198`) — conforme à l'annonce ; manifeste 0.11.0 sha256
+  `e7835d417f1a1beb4dddfc1231ccf7038da5a2ab393e636010c4794c7902d128`. Précisions : le schéma de la comparaison
+  s'appelle `ComparatifOffresDto` (D-1107-25) ; les routes dont les montants passent en francs sont listées dans la
+  fiche (D-1107-13). **B** prévenu avec le SHA (recopie) ; **A** : les montants des états sont désormais en francs.
 - **2026-12-02 (STORY-1107), ANNONCÉ avant le code** — **le suivi banque par banque** (`prospera-bilan-service`, dossier
   de C `modules/financement`). Fiche : `stories/STORY-1107.md` (D-1107-1 → 11, recalées par D-1107-12 → 24). Manifeste
   M49 **0.11.0** (sha256 `e7835d417f1a1beb4dddfc1231ccf7038da5a2ab393e636010c4794c7902d128`) : deux lectures dans
@@ -1074,7 +1107,7 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
-- **❓ 2026-12-02 — STORY-1086 : l'unité des montants de la liasse lus par le module `financement`.** Les exports des
+- ✅ **Répondue par B le 02/12 (unités mineures), appliquée par STORY-1107 (D-1107-13).** **❓ 2026-12-02 — STORY-1086 : l'unité des montants de la liasse lus par le module `financement`.** Les exports des
   états divisent les montants de la liasse par 10² (unités mineures, `montant.ts`) ; l'historique et l'analyse lus par
   `financement` (1109, 1111, 1086) les prennent tels quels, en FCFA. Les tests de référence sont cohérents (montants
   semés en FCFA) ; un vrai jeu d'états, s'il porte des centimes, sortirait cent fois trop grand dans le dossier pour la
