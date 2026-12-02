@@ -982,6 +982,22 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-02 (STORY-1170), ANNONCÉ avant le code** — **les ordres de virement des salaires, produits et jamais
+  exécutés** (`prospera-paie-service`, module `paie`). Fiche : `stories/STORY-1170.md` (D-1170-1 → 12). Manifeste **`paie`
+  0.3.0** (`manifestes/paie.manifest.ts`, sha256 sur les octets LF
+  `f8a2c0675f2ee6a95a1c9f6317c3aa257e4acdeed1cca59f5b33ae326af661fb`) : trois routes de lecture neuves, **aucun fait,
+  aucun droit neuf**.
+  - **Routes neuves** (sous `/api/v1/paie/dossiers/{dossierId}/periodes/{periode}`) : `GET /ordres-de-virement` (aperçu,
+    coordonnées masquées, `paie:dossier:consulter`), `POST /ordres-de-virement` (produire ou rendre la version courante,
+    `paie:periode:cloturer`), `GET /ordres-de-virement/banque` et `/mobile-money` (CSV figé, `X-Empreinte-Sha256`,
+    `paie:salarie:gerer`, tracé). Refus : `PERIODE_NON_CLOTUREE` (409), `COORDONNEES_DE_PAIEMENT_MANQUANTES` (422, `{ manques:
+    [{ salarieId, matricule, champs }] }`), `RIEN_A_VIRER` (422), `ORDRES_NON_PRODUITS` (404), `PRODUCTION_CONCURRENTE`
+    (409), `DOCUMENT_INTROUVABLE`, `DOCUMENT_ALTERE` (502).
+  - Formats (D-1170-7) : CSV `;`, UTF-8 avec BOM, CRLF ; banque `rang;matricule;nom;prenoms;banque;compte;montant;devise;
+    libelle;reference`, mobile money `rang;matricule;nom;prenoms;numero;montant;devise;libelle;reference` ; montant = net à
+    payer du bulletin figé ; référence = numéro du bulletin. **Jamais exécutés** : garde structurelle (doctrine de 341).
+  - **→ B** : recopie de `paie` 0.3.0 au catalogue (regroupée). **A** : formes pour l'écran à venir dans la fiche.
+
 - **2026-12-02 (STORY-1092), PUBLIÉ** (paie-service #2, `dev` `a4e8346` ; fiscal-service #101, `dev` `98fe039`) — conforme à
   l'annonce ; manifeste `paie` 0.2.0 inchangé (sha256 `8593d74ea69708911714042a185e2c7d5777b204816b993ab8c2301e18ea5c22`).
   Précisions : `BULLETIN_INTROUVABLE`, `DOCUMENT_INTROUVABLE`, `DOCUMENT_ALTERE` (502), en-tête `X-Empreinte-Sha256` ; la
