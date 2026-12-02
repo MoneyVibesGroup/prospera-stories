@@ -658,6 +658,11 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **2026-12-02 (STORY-1108), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.12.0
+  (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`). Aucun
+  contrôleur neuf (les routes rejoignent `FinancementSuiviController`), aucune dépendance, aucune migration (les
+  conditions vivent dans `suiviBanques`, lues depuis l'offre si elles manquent), aucune collection neuve,
+  `audit.enums.ts` inchangé (D-1108-15). B prévenu.
 - **FUSIONNÉ (2026-12-02, prospera-bilan-service#207, `dev` `fdda198`, sur `origin/dev` `599f723`, qui n'avait pas
   bougé)**, conforme à l'annonce : copie du manifeste 0.11.0 et `ORIGINE.json`, comptes de contrôleurs 35 et 23, 40 et
   35 nichés. `montant.ts` importé, pas modifié. B prévenu.
@@ -787,6 +792,26 @@ seulement.
 > (§ « ⚠ Communs »).
 
 ## ⚠ Contrats
+
+- **2026-12-02 (STORY-1108), ANNONCÉ avant le code** — **les conditions préalables et le décaissement**
+  (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1108.md` (D-1108-1 → 6, recalées
+  par D-1108-7 → 18). Manifeste M49 **0.12.0** (sha256
+  `401977879b4f092a0cfe35903707fb6bfe3df611e3b10e505588912bfb3ab789`) : une lecture dans `routesLectureSeule`, **aucun
+  droit neuf, aucun fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que
+    1083) : `GET /suivi/{banqueId}/conditions` (consulter) ; `POST /suivi/{banqueId}/conditions` (201),
+    `DELETE /suivi/{banqueId}/conditions/{conditionId}/lever` (motif), `POST /suivi/{banqueId}/decaissement` (valider) ;
+    `POST /suivi/{banqueId}/conditions/{conditionId}/lever` (préparer ; `{ leveeLe, documentId?, sansPieceMotif? }`).
+  - **Changements** : `GET /suivi` rend par banque `conditions` et `decaissement`, et quatre gestes permis de plus ; la
+    cible `CONDITION` des documents est résolue (condition d'une banque retenue) ; annuler le choix répond
+    `CHOIX_VERROUILLE` dès qu'une condition est levée ; le décaissement fait passer la banque et le dossier `DECAISSE`
+    (effet, `effetDeBanque`) et publie `premiereEcheance` (échéancier de 1084).
+  - **Refus neufs** : 404 `CONDITION_INTROUVABLE` ; 409 `CONDITIONS_OUVERTES` (`details.conditions`),
+    `DECAISSEMENT_FAIT` ; 422 `PIECE_OU_MOTIF_REQUIS`, `MONTANT_DECAISSE_SUPERIEUR` (`details.accorde`),
+    `CONDITIONS_TROP_NOMBREUSES`. Piste : `FINANCEMENT_MODIFIE`, `projet: 'SUIVI_BANQUE'`, gestes `CONDITION_AJOUTEE`,
+    `CONDITION_LEVEE`, `CONDITION_ROUVERTE`, `DECAISSEMENT`.
+  - **À B** : recopie de 0.12.0 au catalogue (groupée, SHA de bilan à la fusion). **À A** (FE-155) : les formes de
+    D-1108-9 et D-1108-16. **À D** : rien de neuf (pièces `CONDITION` par l'adaptateur de 1104 bis).
 
 - **2026-12-02 (STORY-1107), PUBLIÉ** (bilan #207, `dev` `fdda198`) — conforme à l'annonce ; manifeste 0.11.0 sha256
   `e7835d417f1a1beb4dddfc1231ccf7038da5a2ab393e636010c4794c7902d128`. Précisions : le schéma de la comparaison

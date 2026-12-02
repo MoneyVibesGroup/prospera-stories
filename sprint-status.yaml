@@ -2073,11 +2073,14 @@ reserved_ranges:
       Aucun dossier REMIS, ACCORDE ni REFUSE n'existe en production (D-1083-9) : migration sans perte. Valeurs de référence : Orabank
       22 000 000 à 11,5 %, 48 mois, coût 6 033 992 ; BOA 20 000 000 à 12 %, 36 mois, coût 4 394 306. 8 pts. NON SLOTTÉE.
   - range: "STORY-1108"
-    status: "RÉSERVÉ"
-    owner: "À placer au prochain plan — les conditions préalables levées une à une (avec pièce) et le décaissement ; bilan-service. Écran : FE-155."
+    status: "in-progress"
+    owner: "Groupe C, lot 8 n° 14 — les conditions préalables levées une à une (avec pièce) et le décaissement ; bilan-service. Écran : FE-155."
     source_doc: "prospera-stories/stories/STORY-1108.md"
     reserved_on: "2026-11-21"
     note: >
+      EN COURS le 2026-12-02 — fiche recalée avant le code (D-1108-7 → 18) ; contrat annoncé (« ⚠ Contrats » du journal
+      de C), manifeste M49 0.12.0 ; fichiers communs annoncés (« ⚠ Communs ») ; aucune migration.
+      AVANT :
       Valeur de référence : décaissement du 01/04/2026, 22 000 000, première échéance le 01/05/2026 de 573 958. 3 pts. NON SLOTTÉE.
   - range: "STORY-1109"
     status: "done"
