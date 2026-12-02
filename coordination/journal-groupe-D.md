@@ -269,6 +269,18 @@
   - **Au déploiement** : `TRUSTED_PROXIES` de `dossier-service`, `document-service`, `notification` = l'adresse du BFF.
   - **→ A** (information, « Réponses ») : FE-168 génère ses types depuis `/api/docs/espace-client-json`.
   - **Suivante : STORY-1180** (la recette de l'espace client ; `prospera-recette`).
+- **STORY-1180** ✅ — la recette de l'espace client de bout en bout (`prospera-recette`, parcours de D
+  `espace-client`) : prospera-recette **#40** (`dev` **`88f3794`**) ; fiche `stories/STORY-1180.md` (D-1180-1 → 7),
+  annoncée avant le code (#1217, `main` `d12a659`). Sur pile `grp-d` neuve, images à leur `origin/dev` : invitation
+  (dirigeant par e-mail, salarié par SMS), activation et double authentification (TOTP), demande de deux pièces,
+  téléversement par l'API mobile (BFF), écriture proposée par la comptabilité (lot `pieces-du-dossier`, OCR), commentaire,
+  relance (« Relancer maintenant », D-1180-3), demande satisfaite ; lecture croisée ; objets RFC 2047.
+  - **Preuves** : 9/9 tests, `BILAN-1180 58/58`, 0 secret sur 39 dans six journaux ; `npm test` 219/219. Premier passage
+    rouge (`TRUSTED_PROXIES=uniquelocal` refusé en production) ; corrigé en CIDR, second passage vert. Verrou rendu (03:07),
+    B et C prévenus ; aucun conteneur `grp-d`.
+  - **SMS** : prouvé jusqu'à l'envoi routé seulement (D-1180-4 révisée : l'associé n'administre pas les canaux, aucune
+    passerelle) ; la remise d'un SMS de demande ou de relance est nommée pour plus tard.
+  - **Suivante : STORY-1173** (l'import d'écritures ; débloquée, 1158 de B fusionnée).
 
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
@@ -354,6 +366,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 - Lot 1 (frontend) : rien n'a été écrit ; `frontend-admin-panel` n'est tenu par personne pendant le lot 2.
 
 ## Passations
+
+- **`prospera-recette` (B ; parcours de D `espace-client`) — STORY-1180 livrée (2026-12-02)** : #40, `dev` `88f3794`.
+  Fichiers de B touchés (D-L8-1, annoncés) : `docker-compose.recette.yml` (secret des destinataires sur auth et
+  notification, `AUTH_BASE_URL`, `TRUSTED_PROXIES` en CIDR sur dossier, document, notification), `src/compose.ts`, garde
+  du profil, `src/archives.spec.ts`, README. Worktree `_wt-d-recette` remis en HEAD détachée sur `origin/dev`.
 
 - **`auth-service` (prêté par B à D) — demande de B STORY-1158 servie (2026-12-02)** : `comptabilite:ecritures:exporter`,
   à `CAB_ASSOCIE` seul, hors du jeton ; prospera-auth-service #59, `dev` `8cb216a` (après #58 `776b295`). Aucun commun
@@ -1636,7 +1653,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-02, STORY-1180, avant le code)** — `prospera-recette` (fichiers de B, D-L8-1 ; le parcours
+- **FUSIONNÉ (2026-12-02 : prospera-recette #40 `88f3794`), conforme à l'annonce (`TRUSTED_PROXIES` en CIDR, D-1180-6) ; ANNONCÉ (2026-12-02, STORY-1180, avant le code)** — `prospera-recette` (fichiers de B, D-L8-1 ; le parcours
   `espace-client` est à D) : `docker-compose.recette.yml` (réglages seulement : `ACCES_CLIENT_JETON_NOTIFICATION` sur
   `auth-service` et `AUTH_JETON_ACCES_CLIENT` + `AUTH_BASE_URL` sur `notification-service`, le secret interpolé et tiré
   par le paquet dans `.recette/` ; `TRUSTED_PROXIES` sur `dossier-service`, `document-service`, `notification-service`,
@@ -2478,6 +2495,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **STORY-1180 (02/12)** : (1) **`TRUSTED_PROXIES` : un sous-réseau nommé (`uniquelocal`) est refusé au démarrage sous
+  `NODE_ENV=production`** (dossier, document ; D-133-5) — déclarer un CIDR ou l'adresse du BFF ; (2) **l'appartenance du
+  client arrive à `notification` par Kafka**, aucune route ne la montre : une demande créée juste après l'activation
+  peut ne prévenir personne ; (3) **le lecteur de factures prend la première occurrence** de chaque motif (numéro avant
+  tout autre « FACTURE », date en « EMISE LE ») ; (4) **heredoc Python par l'outil Bash** : un `\n` écrit dans le
+  script est arrivé en vrai saut de ligne — un script Python s'écrit par l'outil d'écriture.
 
 - **STORY-1179 (02/12)** : (1) **les limites par IP des services voient le BFF** — derrière un relais, tous les clients
   ont l'adresse du BFF (429 de `notification` sur la pile) : `X-Forwarded-For` relayé et `TRUSTED_PROXIES` au déploiement
