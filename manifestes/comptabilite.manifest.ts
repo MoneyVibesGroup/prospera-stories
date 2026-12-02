@@ -153,6 +153,13 @@
 //   facture non parvenue se rapproche de la facture reçue. Saisir : `comptabilite:ecriture:saisir` ; rapprocher :
 //   `comptabilite:lettrage:realiser` ; lire : `comptabilite:dossier:consulter`. Collection
 //   `rapprochements_de_regularisation`.
+// - La dépréciation des créances clients par ancienneté (STORY-1150, EPIC-272) : le barème du cabinet (versions en
+//   ajout seul, l'associé l'écrit ; sans version, le barème proposé de `depreciations-des-creances@1`, à valider par un
+//   expert), le taux cas par cas d'un client en procédure ; le calcul par client sur la base hors taxe (la TVA lue sur
+//   l'écriture de la facture), comparé à l'existant ; une à trois écritures proposées au brouillard OD (dotation,
+//   reprise, reclassement en douteux), `origine` DEPRECIATION ; la créance perdue, motif et pièce exigés. Barème :
+//   `comptabilite:periode:cloturer` ; proposer, procédure, perte : `comptabilite:ecriture:saisir` ; lire :
+//   `comptabilite:dossier:consulter`. Collections `baremes_de_depreciation`, `procedures_de_clients`.
 
 export const MANIFESTE_COMPTABILITE = {
   code: 'comptabilite',
@@ -189,7 +196,9 @@ export const MANIFESTE_COMPTABILITE = {
   // fichier, le format). La vérification de la piste rapproche les écritures validées. Aucun fait.
   // 0.15.0 (2026-12-02, STORY-1149) : les régularisations de fin de période et leur contrepassation — une route de
   // lecture (les régularisations d'un exercice). Aucun droit neuf, aucun fait.
-  version: '0.15.0',
+  // 0.16.0 (2026-12-02, STORY-1150) : la dépréciation des créances clients par ancienneté — deux routes de lecture (le
+  // barème du cabinet, le calcul par client). Aucun droit neuf, aucun fait.
+  version: '0.16.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -326,6 +335,8 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/fichiers-des-ecritures/{fichierId}/contenu', // STORY-1158 : le fichier
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/fichiers-des-ecritures/{fichierId}/preuve', // STORY-1158 : la preuve
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/regularisations', // STORY-1149 : les régularisations, leur contrepassation
+    'GET /api/v1/cabinet/depreciations/bareme', // STORY-1150 : le barème de dépréciation du cabinet
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/depreciations/creances', // STORY-1150 : le calcul par client
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
