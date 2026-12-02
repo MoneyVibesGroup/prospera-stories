@@ -1,6 +1,7 @@
 # STORY-1162 : Les recommandations au client et l'évaluation du contrôle interne
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-02). Lot 8 de B, n° 20,
+Status: done — **livrée le 2026-12-02** : balance **#191** (`dev` `694091e`), catalogue **#127** (`dev`
+`85db8a8`, `balance` 1.5.0) ; fiche, contrat et source du manifeste annoncés avant le code (stories **#1270**). Lot 8 de B, n° 20,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 20 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-274 (la clôt côté backend) · **Points :** 5 · **Dépôts :** `balance-service` (module `revision` de 1159,
@@ -148,3 +149,26 @@ variable neuve (`COMPTABILITE_SERVICE_URL`, `DOCUMENT_SERVICE_URL` existent).
 - **10** (lettre en PDF figé rangé à la GED) : servi (D-1162-8, D-1162-9).
 - **11** (matrice non reprise) : confirmé (D-1162-10).
 - Écart neuf : la maquette montre dix questions ; la grille en tient douze (le modèle 49 relu, D-1162-2).
+
+## Livraison (2026-12-02)
+
+- **balance #191** (`dev` **`694091e`**, `headRefOid` `704c17c`, arbres identiques) : conforme au contrat
+  annoncé. Module `revision` : `controle-interne.json` (grille `controle-interne@1` 1.0.0 : 12 questions, 10 anomalies,
+  un texte par défaut), `recommandations.regles.ts` (lecture vérifiée de la grille, conformité, taux, refus d'un statut,
+  choix du fonds, texte WinAnsi), `lettre-pdf.ts` (pdfkit), `source-anomalies.ts` (comptabilité), `depot-ged.ts` (fonds
+  et dépôt à la GED), `recommandations.service.ts`, deux contrôleurs, collections `controles_internes` et
+  `lettres_de_recommandations` (plan d'effacement et d'export : 38 objets). **catalogue #127** (`dev` `85db8a8`) :
+  `balance` 1.5.0 seul (`paie` 0.2.0 de C non recopié).
+- **Preuves** : Node 24 (étage `verification`, sur `704c17c`) 320/322 suites (2 sautées), 6 522 tests — les invariants de câblage et de portée compris ; e2e (Node 25) 42 suites, 2 569 tests ; unitaires de 1162 : grille et règles 28, service en mémoire 24, adaptateurs de la comptabilité et de la GED et PDF 43, e2e des routes 15 ; `compose up` sain (image `runtime`, sans la surcharge de développement dont la compilation en « watch » a dépassé 5 min sur le poste chargé), routes neuves montées (401) ; mutation : 51 mutants, 51 tués (4 survivants au premier tour : 3 tués par 3 cas, 1 mutant mal visé — un commentaire — revisé et tué) ; catalogue `manifeste` 108/108, garde contre main : aucune divergence sur `balance` (rouge sur `paie` seul, 0.2.0 de C non recopié) ; lint, `tsc`, `nest build` 0 ; CI GitHub verte.
+- **Verrou Docker** : 13:40 → 13:59, 14:16 → 14:21 ; rendu, aucun conteneur `grp-b`.
+- **Écart à la fiche annoncée** : aucun sur le contrat. Le PDF est servi en `application/pdf` (`@ApiProduces`) : la garde
+  OpenAPI « tout JSON 2xx déclare `dossierId` » ne s'applique pas au binaire.
+
+## Nommé pour plus tard
+
+- La matrice des risques de fraude (D-1162-10), avec la formule corrigée et son cas de test.
+- Une nature « lettre de recommandations » au plan de classement de la GED (→ D, non bloquant) ; d'ici là
+  `NOTE_DE_SYNTHESE`.
+- La lettre comme preuve automatique d'une tâche du programme de travail (aucune tâche de `programme-de-travail@1` ne
+  l'attend : une version 1.1.0 du référentiel la poserait).
+- L'app de l'entreprise (le dirigeant lit sa lettre et répond) : non maquettée.

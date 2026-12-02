@@ -614,17 +614,29 @@ reserved_ranges:
       🏁 DONE le 2026-12-02 — ses six stories backend sont faites : 1147 (le mois se clôt), 1148 (les contrôles),
       1149 (régularisations), 1150 (dépréciations), 1151 (provisions), 1152 (travaux d'inventaire, qui la clôt). Les
       écrans FE-160 et FE-161 sont à A (débloqués).
+  - range: "EPIC-274"
+    status: "done"
+    owner: "Groupe B, lot 8 — le dossier de révision du cabinet (balance-service, module revision) : STORY-1159 → 1162"
+    source_doc: "prospera-stories/epics-comptabilite-complements-2026-11-26.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      🏁 DONE le 2026-12-02 — ses quatre stories backend sont faites : 1159 (revue analytique), 1160 (feuilles de
+      justification), 1161 (programme de travail), 1162 (recommandations et contrôle interne, qui la clôt). L'écran
+      FE-164 est à A (débloqué).
   - range: "STORY-1162"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe B, lot 8, n° 20 — les recommandations au client et l'évaluation du contrôle interne (EPIC-274, 5 points) : balance-service (module revision), platform-catalog-service (manifeste balance 1.5.0)"
     source_doc: "prospera-stories/stories/STORY-1162.md"
     reserved_on: "2026-11-26"
     note: >-
-      Fiche, contrat et source du manifeste annoncés avant le code (02/12). Grille controle-interne@1 (les douze
-      questions du modèle 49 relues, réponse attendue par question : « la même personne saisit et paie ? » attend
-      Non) ; observations ouvertes par une réponse non conforme ou une anomalie de 1157 (lue à la comptabilité) ;
-      lettre de recommandations en PDF figé (SHA-256), rangée à la GED, avec le suivi de N-1 ; manifeste balance
-      1.5.0 (lectures de 1161 et 1162 en LECTURE_SEULE). Lot 8 de B, n° 20. NON SLOTTÉE.
+      🏁 DONE le 2026-12-02 — balance #191 (dev 694091e), catalogue #127 (dev 85db8a8, balance 1.5.0) ;
+      fiche, contrat et source du manifeste annoncés avant le code (stories #1270). Grille controle-interne@1 (les douze
+      questions du modèle 49, réponse attendue par question : « la même personne saisit et paie ? » attend Non, un Oui y
+      est non conforme) ; observations (réponse non conforme, anomalie de 1157 lue à la comptabilité au jeton du
+      membre, cabinet) : constat, risque, recommandation, responsable chez le client, échéance, statut, vérification ;
+      suivi de N-1 ; lettre en PDF figé (SHA-256 des octets, versions, périmée), rangée à la GED au jeton de l'associé ;
+      matrice de fraude non reprise. routesLectureSeule : lectures de 1161 et 1162. Node 24 : 320/322 suites (2 sautées), 6 522 tests ; e2e 2 569 ; compose up sain ; mutation 51/51.
+      Verrou 13:40 → 13:59, 14:16 → 14:21. D-1162-1 → 13. Lot 8 de B, n° 20. Suivante : STORY-1163. NON SLOTTÉE.
   - range: "STORY-1161"
     status: "done"
     owner: "Groupe B, lot 8, n° 19 — le programme de travail de la clôture du dossier (EPIC-274, 5 points) : balance-service (module revision)"

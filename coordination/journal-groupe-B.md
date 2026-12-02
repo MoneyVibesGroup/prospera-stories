@@ -461,6 +461,20 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **20 — STORY-1162 (02/12) — faite** : les recommandations au client et le contrôle interne (clôt EPIC-274).
+    - **balance #191** (`dev` **`694091e`**, `headRefOid` `704c17c`, arbres identiques) ; **catalogue #127**
+      (`dev` **`85db8a8`**, `balance` 1.5.0 seul ; `paie` 0.2.0 de C non recopié) ; annonce, fiche et source du manifeste
+      avant le code : stories **#1270** (`main` `793bd42`).
+    - Grille `controle-interne@1` 1.0.0 (`GET /controle-interne/grille`) : les douze questions du modèle 49, réponse
+      attendue par question (CI-01 « la même personne saisit et paie ? » attend Non : défaut du modèle non repris, cas
+      de test) ; `PUT …/controle-interne/{code}` (OUI | NON | PARTIEL ; non conforme ⇒ observation toute écrite, redevenue
+      conforme ⇒ RETIREE) ; observations (`GET`/`POST`/`PUT …/observations`, `POST …/observations/anomalies` : anomalies
+      ouvertes de 1157 lues à la comptabilité, mois 12, jeton du membre) ; suivi de N-1 ; lettre (`GET`/`POST …/lettre`,
+      `GET …/lettre/{v}/pdf`, `POST …/lettre/{v}/ranger`) : PDF figé, SHA-256 des octets, versions, périmée, rangée à la
+      GED (`NOTE_DE_SYNTHESE`, fonds qui couvre la clôture ; un échec se lit dans la version). Aucun droit, aucun fait.
+    - **Preuves** : Node 24 (étage `verification`, sur `704c17c`) 320/322 suites (2 sautées), 6 522 tests — les invariants de câblage et de portée compris ; e2e (Node 25) 42 suites, 2 569 tests ; unitaires de 1162 : grille et règles 28, service en mémoire 24, adaptateurs de la comptabilité et de la GED et PDF 43, e2e des routes 15 ; `compose up` sain (image `runtime`, sans la surcharge de développement dont la compilation en « watch » a dépassé 5 min sur le poste chargé), routes neuves montées (401) ; mutation : 51 mutants, 51 tués (4 survivants au premier tour : 3 tués par 3 cas, 1 mutant mal visé — un commentaire — revisé et tué) ; catalogue `manifeste` 108/108, garde contre main : aucune divergence sur `balance` (rouge sur `paie` seul, 0.2.0 de C non recopié) ; lint, `tsc`, `nest build` 0 ; CI GitHub verte.
+    - **Verrou Docker** 13:40 → 13:59, 14:16 → 14:21 ; rendu, aucun conteneur `grp-b`. Décisions D-1162-1 → 13. FE-164 : écarts 1, 8, 9,
+      10, 11 répondus (fiche). « → A » et « → D » ci-dessous. Rituel : aucune demande neuve à B (1173 de D servie).
   - **19 — STORY-1161 (02/12) — faite** : le programme de travail de la clôture du dossier (EPIC-274).
     - **balance #190** (`dev` **`e1b9ff7`**, `headRefOid` `1dfccfd`, arbres identiques). Annonce et fiche
       avant le code : stories **#1262** (`main` `8659836`). Manifeste `balance` inchangé (D-1161-12) : pas de recopie.
@@ -838,6 +852,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   membre qui reçoit le rôle par défaut (l'API d'administration rend le `tenantRole` stocké, pas le rôle effectif).
 
 ## Demandes aux autres groupes
+
+- **→ A (02/12, STORY-1162) : FE-164 « Pour le client » débloquée** par balance #191 (`dev` `694091e`) :
+  `GET /api/v1/controle-interne/grille`, `GET|PUT …/exercices/{e}/controle-interne[/{code}]`, `GET|POST
+  …/observations`, `PUT …/observations/{id}`, `POST …/observations/anomalies`, `GET|POST …/lettre`, `GET
+  …/lettre/{v}/pdf`, `POST …/lettre/{v}/ranger` (associé). La grille tient douze questions (la maquette en montre dix).
+  Types à régénérer depuis l'OpenAPI vivant. EPIC-274 est servie en entier côté B (FE-164 : les quatre parties).
+- **→ D (02/12, STORY-1162) : `document-service` — une nature « lettre de recommandations » au plan de classement**
+  (dossier annuel, travaux du cabinet) — **non bloquante, à placer par D** : d'ici là, balance range la lettre sous
+  `NOTE_DE_SYNTHESE` par `POST /api/v1/ged/cabinet/pieces` au jeton de l'associé (aucun accès neuf).
 
 - **→ D (02/12, ordre « t », STORY-1185) : la recette `scripts/recette/1185` (`prospera-recette`) passe
   `zone-franche-togo@1.1` à `OUVRIR` de `facturation` (D-1185-12)** : depuis le catalogue #126 (`dev` `5379cb9`),
@@ -1815,6 +1838,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1162 (lot 8, n° 20) — LIVRÉ** (balance #191, `dev` `694091e` ; catalogue #127, `dev`
+  `85db8a8`, `balance` 1.5.0) : conforme à l'annonce. **A** : types à générer (FE-164, « Pour le client »). **D** :
+  information (dépôt à la GED au jeton du membre). **C** : rien à faire.
 - **2026-12-02, STORY-1162 (lot 8, n° 20) — les recommandations au client et le contrôle interne, annoncés AVANT le
   code** (fiche `stories/STORY-1162.md`, D-1162-1 → 13). **balance**, routes neuves (gate `balance`, portée du
   dossier ; `e` = année civile) : `GET /api/v1/controle-interne/grille` (`controle-interne@1` : douze questions,
@@ -2437,6 +2463,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **`compose up` de balance avec la surcharge de développement : la compilation en « watch » a pris 4 min 30 s**
+  (STORY-1162, 13:53 → 13:58) et l'attente bornée à 5 min a rougi alors que l'application allait démarrer. La preuve de
+  santé se joue sans `docker-compose.override.yml` (cible `runtime` du Dockerfile, compilée à la construction) : saine
+  en 4 min, construction comprise.
+- **Une séquence `\u…` écrite par l'outil d'écriture ou dans un heredoc arrive comme le caractère lui-même**
+  (STORY-1162) : une expression régulière `/\u202f/` devient une espace fine littérale, que `no-irregular-whitespace`
+  refuse. Construire la séquence par `chr(92) + 'u202f'` dans un script Python, et relire l'octet (`od -c`).
 - **Une mutation manuelle par `npx jest` complet prend quatre à cinq minutes par mutant sur le poste chargé** (STORY-1161) :
   ts-jest vérifie les types du graphe à chaque passe. Une configuration de mutation à part (`isolatedModules: true`,
   `--maxWorkers=1`, `--config` vers un JSON du scratchpad) ramène un mutant à une minute environ ; elle laisse aussi
