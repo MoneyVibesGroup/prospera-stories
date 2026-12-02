@@ -1,6 +1,6 @@
 # STORY-1217 : Le profil de la société corrigé à la source — pays servis, création qui reprend le dossier, champ qu'on peut vider, PATCH qui porte la version
 
-Status: done — **livrée le 2026-12-02** : dossier-service **#67** (`185b1b5` sur `dev`), balance-service **#189** (`b5512c6` sur `dev`), prospera-frontend-expert-comptable **#74**. Ajout du 2026-12-02 au lot 7 du groupe A, règle de l'utilisateur : « il faut prouver ». Identifiant pris dans la plage STORY-1200 → 1499 (plafond lu : STORY-1216). Nom de travail : CORRECTIFS-2-bis. Amendement de FE-040.
+Status: done — **livrée le 2026-12-02** : dossier-service **#67** (`185b1b5` sur `dev`), balance-service **#189** (`b5512c6` sur `dev`), prospera-frontend-expert-comptable **#74** (`5b6de7e` sur `dev`). Ajout du 2026-12-02 au lot 7 du groupe A, règle de l'utilisateur : « il faut prouver ». Identifiant pris dans la plage STORY-1200 → 1499 (plafond lu : STORY-1216). Nom de travail : CORRECTIFS-2-bis. Amendement de FE-040.
 
 ## Pourquoi
 FE-040 avait livré l'onglet « Identité » avec quatre écarts qu'il contournait ou taisait (fiche FE-040, « Écarts backend ») et deux refus du serveur qu'aucun test ne pouvait jouer depuis l'écran (« modifié entre-temps », « pays non pris en charge »). Règle de l'utilisateur du 01/12 : un défaut se corrige à la source, et on le prouve. Le 02/12 : « il faut prouver ».
@@ -19,7 +19,7 @@ Le test e2e du service qui disait « PATCH version dans le corps ⇒ 400 (le com
 ## Preuves
 - **balance-service** (Node 24.22.3, Windows) : unitaires **311 suites / 6 231 tests** (18 ignorés) ; une seule suite rouge sur le poste, `referentiel-assets-coherence`, parce que le `../bilan-service` voisin est le checkout principal en CRLF — rejouée avec `BILAN_SERVICE_DIR` (worktree LF) : 54/54 ; e2e **39 suites / 2 401 tests** ; CI de la PR **verte** (lint, build, unitaires, e2e : 5 min 14).
 - **dossier-service** : suite complète 121 suites / 1 983 tests ; 3 tests rouges de `registre-pays.coherence.spec` **aussi rouges sur `dev` sans ce changement** (ils lisent les dépôts voisins du poste) ; le seul test rouge dû au changement (client qui ne publie que la forme) corrigé, `dossiers.service.spec` 186/186. Pas de CI dans ce dépôt.
-- **front** : tsc 0, vitest complet **188 fichiers / 2 394 tests**, e2e stubbé `dossier-fiche`, CI de la PR (voir la PR).
+- **front** : tsc 0, vitest complet **188 fichiers / 2 394 tests**, e2e stubbé `dossier-fiche` 11/11, CI de la PR **verte** (lint · typecheck · test · build 5 min 54 ; e2e Playwright 8 min 48).
 - **Gate réel** `e2e/gate/profil-societe.spec.ts` **2/2**, pile `grp-a`, aucune interception, images reconstruites depuis `dev` (balance `b5512c6`, dossier `185b1b5`), serveur relu par l'API à chaque étape :
   1. Scénario FE-040 rejoué : le dossier est créé par l'assistant **avec NIF et activité** ; le profil créé les reprend (NIF, objet social, code NAEMA, secteur lus au serveur), ils ne sont donc plus « à compléter ».
   2. **Pays** : `GET /referentiels/pays-supportes` = `["TG"]` et la liste de l'écran = la liste du serveur ; le serveur refuse `FR` à la création (400 `PAYS_NON_SUPPORTE`) et rien n'est créé.
