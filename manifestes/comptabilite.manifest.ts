@@ -140,6 +140,12 @@
 //   le portefeuille se ferme à solde nul et un autre s'ouvre, à la piste. `plans-de-journaux@1` SN version 2 (journal
 //   `MM`) ; l'encaissement par mobile money va au portefeuille. Ouvrir : `comptabilite:ecriture:saisir` ; fermer :
 //   `comptabilite:periode:cloturer`. Collection `portefeuilles`.
+// - Le fichier des écritures (STORY-1158, EPIC-120) : l'export du journal général d'un exercice clôturé, des mois clos
+//   ou d'un mois clos (CSV ou XLSX, format `prospera-fichier-des-ecritures` 1.0.0, le nôtre), gardé et retéléchargeable
+//   à l'octet, avec son SHA-256, ses totaux et la tête de la piste ; l'export s'écrit à la piste (y compris sur un
+//   exercice clôturé) et son entrée porte l'empreinte du fichier. La vérification de la piste rapproche chaque écriture
+//   validée de son entrée (une écriture retirée se voit). Exporter et retélécharger : `comptabilite:ecritures:exporter`
+//   (l'associé) ; lire les exports et la preuve : `comptabilite:piste:consulter`. Collection `fichiers_des_ecritures`.
 
 export const MANIFESTE_COMPTABILITE = {
   code: 'comptabilite',
@@ -171,7 +177,10 @@ export const MANIFESTE_COMPTABILITE = {
   // 0.13.0 (2026-12-01, STORY-1155) : les portefeuilles de monnaie électronique (ouvrir, fermer, lire), la nature de
   // journal MONNAIE_ELECTRONIQUE (plans-de-journaux SN version 2), imputation-des-flux SN version 4. Aucun droit neuf,
   // aucun fait.
-  version: '0.13.0',
+  // 0.14.0 (2026-12-02, STORY-1158) : le fichier des écritures et sa preuve — le droit
+  // `comptabilite:ecritures:exporter` (l'associé), cinq routes de lecture (les exports, un export, sa preuve, son
+  // fichier, le format). La vérification de la piste rapproche les écritures validées. Aucun fait.
+  version: '0.14.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -201,6 +210,7 @@ export const MANIFESTE_COMPTABILITE = {
     'comptabilite:exercice:cloturer', // clôture, à-nouveaux, réouverture tracée (STORY-970, CAB_ASSOCIE seul)
     'comptabilite:piste:consulter', // piste d'audit et fichier des écritures (EPIC-120)
     'comptabilite:periode:cloturer', // clore et rouvrir un mois (STORY-1147, CAB_ASSOCIE seul)
+    'comptabilite:ecritures:exporter', // exporter et retélécharger le fichier des écritures (STORY-1158, CAB_ASSOCIE seul)
   ],
 
   // C5 : faits publiés et consommés.
@@ -301,6 +311,11 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/arretes/{arreteId}', // STORY-1154 : un arrêté
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/arretes/{arreteId}/proces-verbal', // STORY-1154 : le PDF figé
     'GET /api/v1/dossiers/{dossierId}/portefeuilles', // STORY-1155 : les portefeuilles de monnaie électronique
+    'GET /api/v1/dossiers/{dossierId}/fichiers-des-ecritures/format', // STORY-1158 : le format du fichier des écritures
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/fichiers-des-ecritures', // STORY-1158 : les exports
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/fichiers-des-ecritures/{fichierId}', // STORY-1158 : un export
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/fichiers-des-ecritures/{fichierId}/contenu', // STORY-1158 : le fichier
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/fichiers-des-ecritures/{fichierId}/preuve', // STORY-1158 : la preuve
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
