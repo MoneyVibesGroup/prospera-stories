@@ -83,7 +83,7 @@
   | o | STORY-979 (suite) | demande de D (STORY-1178, notification #100, fusionnée) : manifeste `notification` 1.3.0 au catalogue — **faite (#113, `dev` `b9b087f`)** |
   | p | STORY-979 (suite) | demande de C (STORY-1086, bilan #206, `dev` `599f723`) : manifeste `financement` 0.10.0 au catalogue — **faite (#116, `dev` `d944b06`)** |
   | q | STORY-979 (suite) | demandes de D (STORY-1185) et de C (STORY-1107, 1108) : manifestes `facturation` 1.3.0 et `financement` 0.12.0 au catalogue — **faite (#120, `dev` `5d51cf6`)** |
-  | s | STORY-1090 de C (demande ferme) | paiement : la Créance au créancier « cabinet » (plan §6, l. 425 ; FE-144, écart 1 ; D-L8B-3 point 5) — **annoncée, en cours** |
+  | s | STORY-1090 de C (demande ferme) | paiement : la Créance au créancier « cabinet » (plan §6, l. 425 ; FE-144, écart 1 ; D-L8B-3 point 5) — **faite (paiement #129, `dev` `37b39dc`)** |
   | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
   | 2 | STORY-1147 | le mois se clôt et se verrouille |
   | 3 | STORY-1148 | les contrôles avant de clore un mois |
@@ -488,8 +488,22 @@
       FE-161 : écarts 1 → 4 et 7 répondus (fiche). « → A » ci-dessous. Rituel : demande neuve de C (STORY-1107,
       « À B : recopie de `financement` 0.11.0 au catalogue ; réponse sur l'unité appliquée »), **ouverte, à placer par
       la session de groupe** (D-L8B-2).
-  - **s — demande de C pour STORY-1090 (02/12) — fiche, annoncée avant la fusion** : la Créance au créancier
-    « cabinet » dans `prospera-paiement-service` (plan §6, l. 425 ; FE-144 écart 1). Branche `MNV-1090-honoraire`.
+  - **s — demande de C pour STORY-1090 (02/12) — faite** : la Créance au créancier « cabinet » dans
+    `prospera-paiement-service` (plan §6, l. 425 ; FE-144 écart 1).
+    - **paiement #129** (`dev` **`37b39dc`**, `headRefOid` `61f6897`, arbres identiques) ; **comptabilité #43** (`dev`
+      **`d52cb92`** : copie du schéma `affecte@1` recopiée, `HONORAIRE` lu et ignoré) ; **catalogue #122** (`dev`
+      **`290e65e`** : `paiement` 1.5.0 seul ; `balance` de 1160 et `missions`, l'ordre « r », ne sont pas recopiés) ;
+      annonce et fiche avant la fusion : stories **#1252** (`main` `7d5d9d9`).
+    - **Preuves** : Node 24, étage `verification` : 358/358 suites, 4 945 tests. Node 25 : `src/application/honoraires`
+      71 tests ; e2e du lien 17/17 (la preuve de sécurité : compte de Money Vibes ou d'un autre cabinet ⇒ 422, champ
+      bénéficiaire ⇒ 400, jeton d'un autre cabinet ⇒ 404, sans module ⇒ 403, aucune demande émise). Mutations
+      manuelles 20/20. Pile `grp-b` (976) : `compose up` sain ; recette `scripts/recette/1090/` 26/26 ; `test:schemas`
+      25/25 (au premier passage, un délai dépassé au réveil de Karapace, voir « Pièges ») ; conformité 9/9 suites,
+      51 tests. Lint des fichiers touchés et `nest build` : 0. Comptabilité `src/flux` : 182 tests.
+    - **Verrou Docker** 10:10 → 10:16 et 10:19 → 10:25 ; rendu, aucun conteneur `grp-b`.
+    - **Précisions de C (02/12), appliquées avant la fusion** : l'`encaissementId` porte déjà `missions:<uuid>` et est
+      repris tel quel ; `factureId`, `avoirId` et `dossierId` sont des ObjectId. Schémas copiés de cabinet-service
+      `3730fcd`. C a été prévenu (PR, SHA, (a), (b)) ; une demande va à D (« Demandes »).
     Relu sur `origin/dev` `8d63568` : la source `FACTURE` (`SOURCES_SERVIES`, `OuvrirLaCreance`,
     `ReduireLaCreanceParLAvoir`, `paiement.encaissement.affecte@1` de 1144). Décisions :
     - **D-1090B-1** — `HONORAIRE` déclarée et servie, module `MISSIONS` (déduit, jamais reçu) ; clef
@@ -506,13 +520,14 @@
       un paiement que C ne connaissait pas encore, l'excédent apparaît en trop-perçu dans `paiement`.
     - **D-1090B-4** — `missions.encaissement.saisi@1` ⇒ encaissement **certain** : preuve neuve `SAISIE_DU_CREANCIER`
       (le créancier atteste avoir reçu ; l'état `CONFIRME` se DÉRIVE de la preuve, `origine` `DECLARE`), sans
-      encaisseur, sans validation, sans délai ; clef `missions:<encaissementId>` (rangée aussi dans `cleDeclaration` :
+      encaisseur, sans validation, sans délai ; clef = l'`encaissementId` de C **tel quel** (il porte déjà
+      `missions:<uuid>`, précision de C du 02/12 ; rangée aussi dans `cleDeclaration` :
       l'index unique partiel de l'origine `DECLARE` l'exige) ; moyens `ESPECES` | `CHEQUE` | `VIREMENT` ; avant sa
       Créance, inscrit sous la clef calculée et compté à la naissance ; la `reference` (texte libre) n'est lue nulle
       part, `paiementId` va au journal d'audit seulement. Le dernier paiement publie `paiement.creance.soldee`.
     - **D-1090B-5** — il est republié dans `paiement.encaissement.affecte@1` (avec `paiement.encaissement.constate`) :
-      `encaissementId` = `missions:<encaissementId de C>` (**C reconnaît le sien par ce préfixe et ne l'impute pas
-      deux fois**), `source` `HONORAIRE`, `sourceId` = `factureId`, `origine` `DECLARE`, `origineAffectation`
+      `encaissementId` = celui de C, inchangé (`missions:<uuid>` ; **C reconnaît le sien et ne l'impute pas deux
+      fois**), `source` `HONORAIRE`, `sourceId` = `factureId`, `origine` `DECLARE`, `origineAffectation`
       `MANUELLE` (la répartition a été décidée par l'associé), `moyen`. Aucune valeur d'énumération neuve hors `source`.
     - **D-1090B-6 — réponse (a)** — la route du lien exige **`paiement:demande:emettre`** (droit existant : c'est une
       demande de paiement) et **le module `paiement` installé chez le cabinet** (gate de la classe : droit d'usage
@@ -536,8 +551,10 @@
     - **D-1090B-9** — le compte choisi est figé sur la demande (`compteDeDestinationId`, champ facultatif de
       `demandes`) et `CompteDeLaDemande` le relit par le couple au lieu du défaut pays × devise. Un compte non vérifié
       n'est pas refusé à l'émission (comme toute émission) ; la poussée le refuse (`COMPTE_NON_VERIFIE`).
-    - **D-1090B-10** — schémas de C pas encore sur `cabinet-service` `dev` : les lecteurs suivent la demande mot pour
-      mot ; **→ C** : à la fusion de 1090, B recopie les trois schémas à l'octet dans `contrat/consommes/` (reste nommé).
+    - **D-1090B-10** — les trois schémas de C copiés à l'octet dans `contrat/consommes/` : d'abord de la branche
+      `MNV-1090` `2563628`, puis vérifiés identiques à `prospera-cabinet-service@3730fcd` (1090 de C fusionnée, #2),
+      noté comme origine (ORIGINE épinglée, sha256) ; les faits des tests y sont conformes. `factureId`, `avoirId`, `dossierId` sont des ObjectId (précision de C) : un fait qui en dévie est
+      illisible ; `{factureId}` de la route : `400 CREANCE_INVALIDE`. `missions` au catalogue : ordre « r », à part.
     - **D-1090B-11** — Karapace : l'ajout d'une valeur d'énumération est BACKWARD (`test:schemas` contre les versions de
       1144 et 1136). Consommateurs relus : comptabilité (1144) ignore toute source autre que `FACTURE`
       (`SOURCE_NON_TENUE`, chemin existant ; sa copie épinglée du schéma est recopiée) ; `ventes`/facturation écarte
@@ -765,6 +782,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ D (02/12, ordre « s », demande de C pour STORY-1090) : `auth-service` (prêté à D) — vérifier, et attribuer au
+  besoin, deux droits EXISTANTS aux rôles du cabinet** (D-1090B-6, aucun droit neuf) : `paiement:demande:emettre` à
+  l'associé (`CAB_ASSOCIE`) — c'est le droit du lien d'une facture d'honoraires
+  (`POST /api/v1/creances/sources/HONORAIRE/{factureId}/lien`, relayé par `cabinet-service`) ; `paiement:compte:administrer`
+  au rôle qui administre le cabinet (liste et déclaration des comptes d'encaissement). Si ces rôles les portent déjà,
+  rien à faire. Le module `paiement` doit être installé chez le cabinet (gate de paiement), ce qui est hors d'auth.
 - **→ D (01/12, STORY-1158) : `auth-service` (prêté à D) — attribuer `comptabilite:ecritures:exporter`** — ✅ **servie
   par D le 02/12** (auth-service **#59**, `dev` `8cb216a` ; docs #1210, `main` `4798644` : `CAB_ASSOCIE` seul, hors du
   jeton, `droitsHorsJeton` de `GET /moi/droits`, libellé « Exporter le fichier des écritures »). Texte d'origine : Droit déclaré au manifeste `comptabilite` 0.14.0 (source `manifestes/comptabilite.manifest.ts`,
@@ -1564,7 +1587,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
-- ⏳ **← C (02/12, STORY-1090) : la Créance au créancier « cabinet » (paiement)** — **acceptée, ordre « s »** (fiche
+- ✅ **← C (02/12, STORY-1090) : la Créance au créancier « cabinet » (paiement)** — **servie, ordre « s »** (paiement
+  #129, `dev` `37b39dc`) (fiche
   « Avancement », s) ; réponses (a) D-1090B-6, (b) D-1090B-8.
 - ✅ **→ B (02/12, STORY-1173 de D) : (2) recopier le manifeste `comptabilite` au catalogue après 1173** — **servie
   par STORY-1152** : catalogue #119 (`dev` `4ac99ca`), `comptabilite` 0.19.0, qui porte le droit
@@ -1702,6 +1726,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, ordre « s » (STORY-1090 de C) — LIVRÉ** (paiement #129, `dev` `37b39dc`). Conforme à l'annonce, avec
+  les deux précisions de C : `encaissementId` `missions:<uuid>` repris tel quel ; identifiants en ObjectId
+  (`{factureId}` mal formé ⇒ `400 CREANCE_INVALIDE`). Comptabilité #43 (copie du schéma), catalogue #122 (`paiement`
+  1.5.0). **C** : `PAIEMENT_SERVICE_URL` branchable. **D** : la demande d'attribution (« Demandes »).
 - **2026-12-02, ordre « s » (demande de C pour STORY-1090) — la Créance au créancier « cabinet », annoncée AVANT la
   fusion** (fiche : « Avancement », s, D-1090B-1 → 11). **paiement** : consomme `missions.facture.emise@1`,
   `missions.avoir.emis@1`, `missions.encaissement.saisi@1` (groupes `paiement-honoraires-factures`, `-avoirs`,
@@ -2263,6 +2291,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **`test:schemas` sur une pile neuve : le premier test peut dépasser 30 s** (ordre « s », 02/12). Karapace répond
+  au `up --wait` mais n'est pas encore chaud ; le premier `it` (`paiement.compte.changed` s'enregistre) tombe en délai
+  et emporte son `describe`. Repassé vert sans rien changer : le rejouer avant de conclure à une incompatibilité.
+- **Une nouvelle nature de preuve d'encaissement (paiement)** : l'index unique partiel `(organizationId,
+  cleDeclaration)` couvre toute l'origine `DECLARE`. Un document `DECLARE` sans `cleDeclaration` y collisionne dès le
+  second ; ranger la clef dans `cleDeclaration`. Et `compteEncaissementId` est refusé comme champ de `demandes` :
+  l'invariant « aucun champ de solde » lit `encaisse` dans le nom (`compteDeDestinationId`).
+- **Worktree du catalogue sous `core.autocrlf=true`** : un script qui garde les CRLF d'une spec lui fait sortir des
+  centaines d'erreurs prettier ; normaliser en LF avant le lint (Git rétablit à l'extraction).
 - **Un contrôleur neuf de balance-service rougit trois comptes tenus à la main** (STORY-1159) : la portée par
   collaborateur (e2e, nombre de contrôleurs nichés), l'invariant `portee-cabinet` (un contrôleur non niché doit porter
   `@PorteeDuCabinet()` ou sa raison) et le contrat OpenAPI (un `422` y est réservé à la balance déséquilibrée). Les
