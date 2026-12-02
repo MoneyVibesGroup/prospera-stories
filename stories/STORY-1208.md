@@ -1,6 +1,6 @@
 # STORY-1208 : Le code de parrainage de chaque cabinet, et son lien
 
-Status: in-progress (2026-12-02, groupe C, lot 8, n° 20 du plan) — fiche écrite juste avant le code (story neuve du plan),
+Status: done (2026-12-02, groupe C, lot 8, n° 20 du plan ; prospera-paiement-service #130, `dev` `d20459e`) — fiche écrite juste avant le code (story neuve du plan),
 d'après le plan du lot 8 (§3, ligne 20 ; §3.3, règles de l'utilisateur du 27/11 et D-L8-13 → 15), la demande de A
 « → C (30/11, bloc FE-173 → FE-178 + AP-63) » (journal de A) et les écrans FE-178 (côté cabinet : « mon code et mon
 lien ») et AP-63 (console : « le programme daté et versionné »), qui nomment tous deux STORY-1208 pour le programme.
@@ -36,7 +36,8 @@ constantes du code.
 
 - **D-1208-1 — Où, et ce qui est commun.** Tout vit dans `src/domain/parrainage` (pur : normalisation du nom, forme du
   code, contrôle et choix du programme, lien) et `src/modules/parrainage` (schémas, services, veille, contrôleurs,
-  garde du droit). **Seul fichier commun touché : `src/app.module.ts`** (l'import de `ParrainageModule`), annoncé dans
+  garde du droit). **Fichiers communs touchés : `src/app.module.ts`** (l'import de `ParrainageModule`), et, à la livraison, deux
+  inventaires fermés des gardes de B (D-1208-14, 15), annoncés dans
   « ⚠ Communs » du journal de C, PR rebasée sur `origin/dev` juste avant la fusion, message à B. Aucun schéma
   d'événement, aucun fait publié, aucun manifeste (`paiement` n'en publie aucun au catalogue : rien à recopier), aucune
   migration (deux collections neuves, index posés par Mongoose au démarrage comme partout dans le service).
@@ -55,7 +56,7 @@ constantes du code.
   rétention de Kafka avant le premier démarrage de `paiement`) reçoit son code quand elle le demande. Deux index
   uniques (organisation ; code) tiennent l'unicité : la veille de plusieurs instances et la lecture concurrente ne
   produisent jamais deux codes ; un conflit sur l'organisation rend le code déjà attribué, un conflit sur le code passe
-  au rang suivant (25 essais au plus, puis 503 `ATTRIBUTION_CONCURRENTE`).
+  au rang suivant (25 essais au plus, puis 409 `ATTRIBUTION_CONCURRENTE`).
 - **D-1208-4 — La forme du code : `PRÉFIXE-SOUCHE`, puis `PRÉFIXE-SOUCHE-2`, `-3`…** La souche vient de la dénomination :
   accents retirés, majuscules, tout autre caractère que `A-Z0-9` sert de séparateur ; **les mots génériques sont
   retirés** (liste fermée : formes juridiques `SA`, `SARL`, `SARLU`, `SAS`, `SASU`, `SCP`, `SCS`, `SNC`, `GIE`, `SUARL`,
@@ -80,7 +81,7 @@ constantes du code.
   des écrans, D-L8-14).
 - **D-1208-8 — Le programme, donnée datée et versionnée** (AC-4). Collection `parrainage_programmes`, **en ajout seul**
   (aucune mise à jour ni suppression dans le code, garde sur les sources) : `version` (entier, unique, croissant),
-  `entreEnVigueurLe`, `prefixe`, `moisOffertsAuParrain`, `moisOffertsAuFilleul`, `delaiDeRemboursementJours`,
+  `entreEnVigueurLe`, `prefixe`, `moisOffertsAuParrain`, `moisOffertsAuFilleul`, `delaiAvantValidationJours` (D-1208-13),
   `plafondDeMoisParAn`, `origine` (`AMORCAGE` | `PUBLICATION`), `publiePar`, `publieLe`, `motif`. **En vigueur à un
   instant** : la version de plus grande date d'effet ≤ instant. **La version 1 est amorcée au démarrage** si la
   collection est vide (valeurs de l'utilisateur du 27/11 : `FONDATEUR`, 3, 1, 30, 12, en vigueur le 2026-11-27), par un
@@ -100,7 +101,7 @@ constantes du code.
   actif) s'applique comme à toute route métier du service (invariant de STORY-239, aucune exception ouverte) : voir la
   question ci-dessous.
 - **D-1208-11 — La réponse de `GET /v1/parrainage/mon-code`** : `{ code, lien, attribueLe, programme: { version,
-  entreEnVigueurLe, moisOffertsAuParrain, moisOffertsAuFilleul, delaiDeRemboursementJours, plafondDeMoisParAn } }` — le
+  entreEnVigueurLe, moisOffertsAuParrain, moisOffertsAuFilleul, delaiAvantValidationJours, plafondDeMoisParAn } }` — le
   programme **en vigueur** (ce qu'un parrainage rattaché aujourd'hui obtiendrait), sans le préfixe ni la trace.
 - **D-1208-12 — Hors de 1208** : résoudre un code à l'inscription (le bandeau « Vous venez de la part de… », route
   publique) et le rattacher, les refus `AUTO_PARRAINAGE`, `PARRAINAGE_TROP_TARD`… : **1209** ; la piste commune des
@@ -120,6 +121,58 @@ constantes du code.
 | `GET /parrainage/mon-code` | gate d'AD-16, tout membre | `{ code, lien, attribueLe, programme }` ; plateforme : 404 |
 | `GET /parrainage/programmes` | surface plateforme, `parrainage:gerer` | `{ enVigueur, programmee, versions[] }` |
 | `POST /parrainage/programmes` | surface plateforme, `parrainage:gerer` | 201, la version publiée ; 422 / 409 nommés |
+
+## Livraison (2026-12-02) — groupe C, lot 8, n° 20 du plan
+
+**Code :** `prospera-paiement-service` **#130**, fusionnée en rebase, `dev` **`d20459e`** (arbre identique au commit
+poussé `2b847ac`). Annonces avant le code et avant la fusion : docs #1277 (`main` `1a67a83`), #1279 (`d45df77`), #1282
+(`e4cccdb`). **Droit servi par D** : `parrainage:gerer`, droit de plateforme dans `perms[]` (auth-service #66, `dev`
+`5173e39` ; rôle système `PLATFORM_SALES`, « Équipe commerciale », qui n'a que ce droit, et `PLATFORM_ADMIN` ; docs
+#1278 ; recopie de `permission.enum.ts` par B).
+
+### Décisions prises à la livraison — D-1208-13 → 16
+
+- **D-1208-13 — Le délai du programme s'appelle `delaiAvantValidationJours`**, et non `delaiDeRemboursementJours` :
+  l'invariant AC-4 de `paiement` (`aucun-remboursement.invariant.spec.ts`) refuse tout identifiant `rembours` ou
+  `refund` dans le code de production, parce que le service ne rembourse jamais. Le sens est le même : les jours sans
+  remboursement avant la validation (D-L8-15). Annoncé au journal avant la fusion.
+- **D-1208-14 — L'organisation plateforme se lit par sa porte** (`PorteDeLaPlateforme.organisation()`, la question « qui
+  est la plateforme ? » sans jeton), jamais dans le réglage : invariant de STORY-289. La veille et la lecture l'écartent
+  toutes deux (casse ignorée ; réglage absent ou mal formé : personne n'est écarté, rien ne lève).
+- **D-1208-15 — La veille des codes est inscrite aux porteurs de minuterie** (`PORTEURS_DE_MINUTERIE`,
+  `ecriture-argent.invariant.spec.ts`, fichier commun annoncé) : elle choisit les organisations sans code et délègue ;
+  elle ne date aucun fait et n'écrit aucun fait d'argent ; une minuterie perdue retarde un code, que la première lecture
+  du cabinet attribue de toute façon. Elle est aussi à l'inventaire des surfaces plateforme pour le contrôleur du
+  programme (`surfaces-plateforme.invariant.spec.ts`).
+- **D-1208-16 — Le doublon d'index se lit au premier champ** (`keyPattern`, sinon le nom de l'index dans le message,
+  coupé au premier `_1`) ; un doublon illisible remonte tel quel, jamais pris pour un autre.
+
+### Preuves
+
+- **Node 24** (image `verification`, archive du commit) : suite unitaire complète **364 suites, 5 080 tests** (2 ignorés
+  d'origine) ; parrainage et invariants 272 tests ; `tsc`, lint des fichiers touchés, `npm run build` : 0.
+- **Conformité sur MongoDB 7 réel** (`test/parrainage.conformite-spec.ts`) **7/7** : index uniques posés ; cinq
+  instances qui amorcent : une seule version 1 ; vingt cabinets « Diallo » en même temps : vingt codes, rangs 1 → 20 ;
+  dix lectures concurrentes du même cabinet : un code ; deux veilles concurrentes sur 230 cabinets : un code chacun,
+  plateforme exclue, aucun doublon ; cabinet absent du read-model : `FONDATEUR-CABINET`, puis `-2` ; cinq
+  publications concurrentes : une seule version, les autres 409.
+- **Pile de STORY-976 + surcouche 1208** (`grp-c`, image runtime) saine ; **recette 30/30**
+  (`scripts/recette/1208/recette-1208.py`) : deux cabinets de même nom nés chez auth reçoivent `FONDATEUR-<NOM>` et
+  `-2` par la veille sans aucune action ; `mon-code` rend le code, le lien `…/inscription?parrainage=<code>` et le
+  programme 3 / 1 / 30 / 12 ; un cabinet absent du read-model reçoit son code à la demande, le même à la relecture ;
+  plateforme 404 ; cabinet sans module 403 ; console : 404 hors plateforme, 403 sans le droit, 422 nommés, 422 le jour
+  même, 400 champ inconnu, 201 version 2 (préfixe repris, trace en base), 409 déjà programmée, la version 1 reste en
+  vigueur ; deux index uniques ; aucune dénomination dans le journal ; `/health` 200. Journal du service : 0 erreur
+  (niveau 50), aucune réponse 500.
+- **Mutations 46/46 tuées** (domaine, services, veille, garde, doublon, vues ; `mutations-1208.mjs`).
+- Verrou Docker : 15:32 → 15:56 et 16:20 → 16:26, rendu par `trap` ; aucun conteneur `grp-c` restant.
+
+### Ce qui reste ouvert
+
+- La question au PO sur le gate d'AD-16 (défaut appliqué : le gate s'applique).
+- Le réglage `PARRAINAGE_URL_INSCRIPTION` de chaque instance (sans lui, `lien: null`) : à poser au gabarit de l'instance
+  quand A fixe l'adresse de l'inscription (FE-178, question 6).
+- Le relais du BFF de la console (B, demande de A du 30/11).
 
 ## Hors périmètre
 

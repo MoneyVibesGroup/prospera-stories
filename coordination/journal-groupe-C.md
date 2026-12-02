@@ -330,6 +330,22 @@
     donnée du banc ; mutations 22/22 (domaine, garde) et 11/11 (service). Verrou en trois passes (dernière jusqu'à
     14:38), rendu. **B prévenu** (recopie de `paie` 0.3.0, groupée). Suivante : **STORY-1208** (parrainage,
     `prospera-paiement-service`, worktree `_wt-c-paiement`).
+22. ✅ **STORY-1208 DONE (02/12)** : `prospera-paiement-service` **#130** (`dev` `d20459e`), annonces avant le code et
+    avant la fusion (#1277 `1a67a83`, #1279 `d45df77`, #1282 `e4cccdb`). Le code de parrainage de chaque cabinet,
+    `PRÉFIXE-SOUCHE[-n]` (`FONDATEUR-DIALLO`, mots génériques retirés, suffixe à la collision), unique (deux index
+    uniques), stable une fois attribué ; attribué par la **veille des codes** à toute organisation du read-model
+    `OrgIdentite` (cabinets existants au premier tour, créés dans la minute ; plateforme exclue) et à la demande
+    (`GET /v1/parrainage/mon-code` : code, lien `?parrainage=`, programme en vigueur) ; **programme daté et versionné**
+    en ajout seul (version 1 amorcée : `FONDATEUR`, 3, 1, 30, 12, au 27/11), publié par l'équipe commerciale
+    (`GET|POST /v1/parrainage/programmes`, surface plateforme, `parrainage:gerer`). Aucun fait, aucun manifeste.
+    Trois fichiers communs (app.module, inventaire des surfaces plateforme, porteurs de minuterie), annoncés. Les
+    gardes de B ont imposé `delaiAvantValidationJours` (AC-4 : aucun `rembours`) et la lecture de la plateforme par
+    sa porte. D-1208-1 → 16 dans la fiche.
+
+    Preuves : Node 24, 364 suites, 5 080 tests ; conformité MongoDB réel 7/7 (concurrence) ; lint, tsc, build ; pile
+    de 976 + 1208 saine, recette `grp-c` **30/30** ; journal 0 erreur ; mutations 46/46. Verrou 15:32 → 15:56 et
+    16:20 → 16:26, rendu. **D a servi `parrainage:gerer`** (auth #66, `5173e39`). **B prévenu** (communs, SHA ; rien
+    à recopier). Suivante : **STORY-1209** (même worktree `_wt-c-paiement`, laissé en HEAD détachée sur `origin/dev`).
 
 ### Lots 6 et 7
 
@@ -465,6 +481,10 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ D (2026-12-02, STORY-1208) : auth-service — le droit de plateforme `parrainage:gerer`** (équipe commerciale de
+  la console, dans `perms[]`) — ✅ **servie** (auth #66, `dev` `5173e39`, 02/12 ; docs #1278, `main` `b05f289`) : rôle
+  système `PLATFORM_SALES` (« Équipe commerciale ») qui n'a que ce droit, et `PLATFORM_ADMIN` ; recopie de
+  `permission.enum.ts` faite par B. Sert 1208 (programme) et, ensuite, 1209 et 1210.
 - **→ B (2026-12-02, STORY-1170) : recopier le manifeste `paie` 0.3.0 au catalogue** (sha256 LF `f8a2c067…`,
   prospera-stories `7b20079` ; trois routes de lecture neuves, aucun fait ni droit neuf) — **envoyée** à la fusion
   (paie `dev` `86f1c7d`) ; remplace la recopie de 0.2.0 si elle n'est pas encore faite ; regroupée par B. — ouverte
@@ -844,6 +864,8 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **FUSIONNÉ (2026-12-02, prospera-paiement-service#130, `dev` `d20459e`)**, conforme à l'annonce complétée (trois
+  fichiers communs). B prévenu avec le SHA.
 - **2026-12-02 (STORY-1208), ANNONCÉ avant la fusion** — `prospera-paiement-service` (à B ; C y tient `modules/parrainage` et `domain/parrainage`, D-L8-13) : deux fichiers communs touchés : **`src/app.module.ts`** (import de `ParrainageModule`, une ligne au tableau `imports`) et **`src/modules/surfaces-plateforme.invariant.spec.ts`** (l'inventaire fermé des surfaces de la plateforme gagne `parrainage/programmes-de-parrainage.controller.ts`, complété le 02/12 avant la fusion) ; puis, avant la fusion, un troisième : **`src/application/ecriture-argent/ecriture-argent.invariant.spec.ts`** (la liste fermée `PORTEURS_DE_MINUTERIE` gagne `modules/parrainage/veille-des-codes.service.ts`, avec sa justification : elle ne date aucun fait). PR rebasée sur `origin/dev` juste avant la fusion ; message à B (`moneyvibes-apps-62`).
 - **FUSIONNÉ (2026-12-02, prospera-cabinet-service#2, `dev` `3730fcd`)**, conforme à l'annonce, plus
   `DOSSIERS_SOUS_GARDE` (`modules-heberges.ts`) et l'invariant des dossiers (`invariants.spec.ts`). D prévenu avec le SHA.
@@ -1001,6 +1023,12 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-02 (STORY-1208), PUBLIÉ** (paiement #130, `dev` `d20459e`) — conforme à l'annonce, avec le champ
+  `delaiAvantValidationJours` (D-1208-13) ; `mon-code` rend `{ code, lien, attribueLe, programme }` ; la console
+  `{ enVigueur, programmee, versions[] }` et 201 la version publiée (trace : `origine`, `publiePar`, `publieLe`,
+  `motif`). Refus : 422 `PROGRAMME_INVALIDE` (`details.champs`), 422 `DATE_D_EFFET_TROP_TOT` (`details.auPlusTot`),
+  409 `PROGRAMME_DEJA_PROGRAMME`, 409 `PUBLICATION_CONCURRENTE`, 409 `ATTRIBUTION_CONCURRENTE`, 403 `PERMISSION_DENIED`
+  (`details.droit: parrainage:gerer`), 404 hors plateforme.
 - **2026-12-02 (STORY-1208), ANNONCÉ avant le code** — **le code de parrainage de chaque cabinet, et son lien** (`prospera-paiement-service`, dossiers `modules/parrainage` et `domain/parrainage` de C). Fiche : `stories/STORY-1208.md` (D-1208-1 → 12). Champ du programme renommé avant la fusion : le délai avant validation s'appelle **`delaiAvantValidationJours`** (invariant AC-4 de B : aucun identifiant `rembours`/`refund` dans le code de production). Trois routes neuves sous `/api/v1/parrainage` : `GET mon-code` (gate d'AD-16, tout membre) `{ code, lien, attribueLe, programme }` ; `GET programmes` et `POST programmes` (surface plateforme, droit **`parrainage:gerer`**, → D) — publication d'une version datée (date d'effet à partir du lendemain, une seule programmée, motif ; 422 `PROGRAMME_INVALIDE`, 422 `DATE_D_EFFET_TROP_TOT`, 409 `PROGRAMME_DEJA_PROGRAMME`, 409 `PUBLICATION_CONCURRENTE`). Code `PRÉFIXE-SOUCHE[-n]` (`FONDATEUR-DIALLO`), stable une fois attribué ; lien = `PARRAINAGE_URL_INSCRIPTION` + `?parrainage=<code>` (`null` sans réglage). Deux collections neuves (`parrainage_codes`, `parrainage_programmes`, en ajout seul). Aucun fait, aucun schéma d'événement, aucun manifeste ; lecture seule du read-model `OrgIdentite` (B), aucun changement d'`auth`.
 - **2026-12-02 (STORY-1170), PUBLIÉ** (paie-service #3, `dev` `86f1c7d`) — conforme à l'annonce ; manifeste `paie` 0.3.0
   inchangé (sha256 `f8a2c0675f2ee6a95a1c9f6317c3aa257e4acdeed1cca59f5b33ae326af661fb`). Précisions : l'aperçu porte en plus
@@ -1465,6 +1493,10 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-02 — STORY-1208 : un cabinet sans le module `paiement` actif (ou au KYC non approuvé) voit-il son
+  code de parrainage ?** Le gate d'AD-16 couvre toute route métier de `paiement` (invariant de STORY-239, tenu par B).
+  **Choix par défaut appliqué : le gate s'applique** ; l'équipe commerciale lit tout code par la console (1209).
+  L'autre choix : une exception nommée pour `modules/parrainage` (authentifié, sans KYC ni module), décidée avec B.
 - ✅ **Répondue par B le 02/12 (unités mineures), appliquée par STORY-1107 (D-1107-13).** **❓ 2026-12-02 — STORY-1086 : l'unité des montants de la liasse lus par le module `financement`.** Les exports des
   états divisent les montants de la liasse par 10² (unités mineures, `montant.ts`) ; l'historique et l'analyse lus par
   `financement` (1109, 1111, 1086) les prennent tels quels, en FCFA. Les tests de référence sont cohérents (montants
