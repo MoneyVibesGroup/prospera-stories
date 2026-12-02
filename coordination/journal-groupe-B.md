@@ -408,6 +408,23 @@
     - **Verrou Docker** 01:54 → 02:01 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1149-1 → 17.
       FE-160 : écart 1 et la route des régularisations servis ; « Prospera prépare d'après les factures » nommé pour plus
       tard (D-1149-15). « → A » ci-dessous. Rituel : aucune demande neuve à B.
+  - **14 — STORY-1151 (02/12) — faite** : le registre des provisions pour risques et charges.
+    - **comptabilité #39** (`dev` **`e366476`**, `headRefOid` `269c8d6`, arbres identiques) ; **catalogue #118** (`dev`
+      **`67219cb`**, `comptabilite` 0.17.0 seul ; `financement` 0.11.0 de C non recopié) ; source du manifeste stories
+      **#1229** (`main` `0443c4b`). Annonce et fiche avant le code : stories **#1226** (`main` `68f6400`).
+    - Registre par dossier (`GET`/`POST /dossiers/{d}/provisions`, `PUT …/{risqueId}` motif exigé, `POST …/fin` motif
+      et pièce), versions en ajout seul ; trois conditions, passif éventuel ; `provisions-pour-risques@1` (SN, à valider
+      par un expert : 191, 192, 197, 1981, 1988 ; exploitation 6911/7911, financier 6971/7971, HAO 854/864 ; 6971 « HAO »
+      du livre non repris) ; `GET …/exercices/{e}/provisions` (besoin, existant, dotation ou reprise, `aRevoir`) ;
+      `POST …/provisions/revue` (une décision par risque ouvert, piste `PROVISIONS_REVUES`, dotation et reprise au
+      brouillard OD, `origine: PROVISION`) ; la clôture de l'exercice refuse `REVUE_DES_PROVISIONS_MANQUANTE`. Ni droit
+      ni fait neuf. **Demande de D servie** (`DemandeDeSaisie.origine`, « Réponses »).
+    - **Preuves** : Node 24 107/107 suites, 1 655 tests ; `compose up` sain ; socle `grp-b` : `provisions` 6/6 (chiffres
+      de la maquette FE-161 : 950 000 / 400 000), `cloture` 30/30, `instance` 12/12, `depreciations` 5/5, `ecritures`
+      19/19 ; mutation 38/38 ; catalogue `manifeste` 98/98 ; lint, `tsc` 0.
+    - **Verrou Docker** 04:14 → 04:25, 04:25 → 04:29 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions
+      D-1151-1 → 13. FE-161 : écarts 1 et 4 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B hors
+      celle de D, placée dans la story par la session de groupe.
   - **13 — STORY-1150 (02/12) — faite** : la dépréciation des créances clients par ancienneté.
     - **comptabilité #38** (`dev` **`000cea5`**, `headRefOid` `c9f3d4a`, arbres identiques) ; **catalogue #117** (`dev`
       **`ced1bfe`**, `comptabilite` 0.16.0 seul ; `financement` 0.11.0 de C non recopié) ; source du manifeste stories
@@ -657,6 +674,16 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `src/fichier-des-ecritures/format.ts` de la comptabilité porte les colonnes et le lecteur
   (`lireLeFichierDesEcritures`), et `FichiersDesEcrituresService.parEmpreinte` retrouve un fichier exporté par son
   SHA-256 (FE-169, point 5). Une forme neuve changerait la version, jamais le sens de la 1.0.0.
+- **→ A (02/12, STORY-1151) : FE-161 (les risques connus, attendu 4, AC-3) — servie par la comptabilité, débloquée**
+  (comptabilité #39, `dev` `e366476` ; appel direct, rien à relayer) : registre `GET`/`POST
+  /api/v1/dossiers/{d}/provisions` (nature, classement, description, `pieceId`, `montantEstime`, `probabilite`, `date`,
+  `conditions { obligation, sortieProbable, estimationFiable }`), `PUT …/{risqueId}` (motif exigé), « Le risque a
+  disparu ou s'est réalisé » = `POST …/{risqueId}/fin` `{ cause: DISPARU | REALISE, date, motif, pieceId }` ; calcul
+  `GET …/exercices/{e}/provisions?au=` (par risque : `etat` PROVISION | PASSIF_EVENTUEL | CLOS, comptes, besoin,
+  existant, dotation, reprise ; `passifsEventuels` pour l'annexe ; `revue`, `aRevoir`) ; « Faire la revue et passer les
+  2 écritures » = `POST …/provisions/revue` `{ au?, decisions: [{ risqueId, decision: MAINTENUE | AJUSTEE | REPRISE,
+  montantEstime?, motif?, cause?, pieceId? }] }` puis `POST …/ecritures/{id}/validation` pour chacune. Filtre
+  `origine=PROVISION`. La garantie est en 192 (au plan officiel), pas en 1988. Types à régénérer.
 - **→ A (02/12, STORY-1150) : FE-161 (les clients qui ne paient pas, attendu 3, AC-2) — servie par la comptabilité,
   débloquée** (comptabilité #38, `dev` `000cea5` ; appel direct, rien à relayer) : `GET /cabinet/depreciations/bareme`
   (version 0 `PROPOSE` « à valider par un expert », puis `VALIDE`) et `PUT` (l'associé, `periode:cloturer`) ;
@@ -1415,6 +1442,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- ✅ **→ B (02/12, STORY-1173 de D) : `origine` facultative dans `DemandeDeSaisie`** — **servie par STORY-1151**
+  (comptabilité #39, `dev` `e366476`) : `origine?: OrigineDeSaisie` (`SAISIE` par défaut, `IMPORT`, `REGLE`,
+  `RECURRENTE`, `MODELE`), écrite par `BrouillardService.saisir` dans la transaction de la saisie et dans les données de
+  l'entrée `ECRITURE_SAISIE` ; `SAISIE` ou rien n'écrit pas le champ ; une valeur hors liste lève une `Error` ;
+  `DemandeDeCorrection` l'omet ; la route HTTP ne l'expose pas (D-1151-13). D prévenu (PR, SHA) : le `updateOne` de
+  D-1173-11 peut partir ; 1173 se rebase et prend le manifeste 0.18.0.
+
 - **→ A (01/12, FE-040, piège 1 : « l'image catalogue de la tête de dev refuse le `PUT` d'octroi de `octroyer` »)** —
   **répondue par l'ordre « n2 » de B** (`pile.ts` est à vous : B n'y écrit pas). Depuis STORY-1129, le
   `PUT /api/v1/catalog/entitlements/{org}/{module}` rend **409 `INSTALLATION_PAR_LE_MOTEUR`** pour un module que le
@@ -1539,6 +1573,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1151 (lot 8, n° 14) — LIVRÉ** (comptabilité #39, `dev` `e366476` ; catalogue #118) : conforme à
+  l'annonce, sauf : 422 `RISQUE_INVALIDE` (`details.raison`) de plus ; 409 `RISQUE_CLOS` aussi sur une version
+  concurrente ; `existantNonVentile` sur les comptes de provision de la table ; la revue rend `revueId`. Manifeste
+  0.17.0 recopié au catalogue et aux sources. **A** : types à régénérer (FE-161). **D** : `origine` a la valeur
+  `PROVISION` ; `DemandeDeSaisie.origine` servie ; 1173 prend 0.18.0.
 - **2026-12-02, STORY-1151 (lot 8, n° 14) — le registre des provisions pour risques et charges, annoncé AVANT le
   code** (fiche `stories/STORY-1151.md`, D-1151-1 → 13). **comptabilité**, routes neuves : sous `/api/v1/dossiers/{d}` :
   `GET` et `POST …/provisions`, `PUT …/provisions/{risqueId}` (`motif` exigé), `POST …/provisions/{risqueId}/fin`
@@ -1999,6 +2038,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **Une propriété redéfinie (`declare`) dans un DTO enfant garde les décorateurs du parent** (STORY-1151) :
+  `ModifierRisqueDto extends InscrireRisqueDto` avec `declare motif: string` et `@IsNotEmpty()` laissait passer un `PUT`
+  sans motif — class-validator cumule les métadonnées, et le `@IsOptional()` du parent l'emporte. Seul le socle l'a vu
+  (les unitaires appellent le service). Remède : une classe commune sans le champ, et deux classes sœurs ; un test de
+  corps par `validateSync`.
 
 - **`exercice.debut` de dossier-service est un instant ISO, pas un jour** (STORY-1149) : `${exercice.debut}T23:59:59.999Z`
   donne une date invalide (`Date { NaN }`) et une requête qui ne trouve rien, sans erreur. Passer par

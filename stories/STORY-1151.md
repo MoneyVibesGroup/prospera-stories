@@ -1,6 +1,7 @@
 # STORY-1151 : Les provisions pour risques et charges ont un registre
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-02). Lot 8 de B, n° 14,
+Status: done — **livrée le 2026-12-02** : comptabilité **#39** (`dev` `e366476`), catalogue **#118** (`dev` `67219cb`),
+source du manifeste stories **#1229** (`main` `0443c4b`) ; fiche et contrat annoncés avant le code (stories **#1226**). Lot 8 de B, n° 14,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 14 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-272 · **Points :** 5 · **Dépôt :** `prospera-comptabilite-service` (dossier neuf `src/provisions`,
@@ -164,3 +165,43 @@ HTTP de saisie ne l'expose pas (une saisie humaine reste `SAISIE`) ; la correcti
 - Écart 4 (droits) : aucun droit neuf (D-1151-10).
 - Routes « à confirmer » : `GET/POST …/provisions` sous le dossier (le registre est par dossier), le calcul et `POST
   …/provisions/revue` sous l'exercice.
+
+## Livraison (2026-12-02)
+
+- **comptabilité #39** : `dev` **`e366476`** (avec `a851daf`, `656a57e`), `headRefOid` `269c8d6`, arbres identiques ;
+  `dev` n'avait pas bougé depuis `000cea5`. **catalogue #118** : `dev` `67219cb` (`comptabilite` 0.17.0 seul ;
+  `financement` 0.11.0 de C non recopié). **stories #1229** : source du manifeste 0.17.0 (`main` `0443c4b`).
+- Dossier `src/provisions`, servi par le module des écritures (`app.module.ts` inchangé) : la table
+  `provisions-pour-risques@1` et les règles pures (`provision.ts`), les deux collections (`provision.schema.ts`), le
+  service (registre, calcul, revue), deux contrôleurs (registre du dossier ; calcul et revue de l'exercice), la garde de
+  la clôture (`garde-des-provisions.ts`, servie au module de la clôture). `src/ecritures/journal-des-od.ts` est commun à
+  1150 et 1151. La demande de D (`DemandeDeSaisie.origine`) est dans `brouillard.service.ts`.
+
+### Preuves
+
+- Node 24 (image `verification`, depuis `origin/MNV-1151` `269c8d6`) : **107/107 suites, 1 655 tests** (3 ignorés).
+- `docker compose up` sain ; socle sur pile `grp-b` neuve : **`provisions` 6/6** (neuve : registre, calcul au 30/06,
+  revue du 30/06 et ses refus, dotation 1 600 000, non corrigeable, fin d'un risque, garde de la clôture rouge puis
+  verte, revue du 31/12 : dotation 950 000 et reprise 400 000, les chiffres de la maquette FE-161 ; un risque changé
+  après la revue se revoit), `cloture` 30/30, `instance` 12/12 (plan d'effacement), `depreciations` 5/5, `ecritures`
+  19/19. Au premier passage, `provisions` 5/6 : un `PUT` sans motif passait (voir « Pièges ») ; corrigé, rejoué 6/6.
+- Mutation : **38/38** sur la logique neuve (trois conditions, ouverture, besoin, comptes, validité, calcul, revue,
+  non revus, écritures, existant, origine de la saisie), un à la fois.
+- Catalogue : `manifeste` 98/98 ; garde contre `origin/main` : rouge sur `financement` seul (attendu). Lint, `tsc` 0.
+- **Verrou Docker** 04:14 → 04:25 et 04:25 → 04:29, rendu, aucun conteneur `grp-b` ; C et D prévenus.
+
+### Écarts à l'annonce
+
+- Refus de plus : 422 `RISQUE_INVALIDE` (`details.raison` : montant hors francs entiers positifs, fin avant la date du
+  risque) ; 409 `RISQUE_CLOS` aussi quand une version concurrente du même risque est écrite pendant le geste.
+- L'état d'un risque dans le registre (`GET …/provisions`) est celui du jour (horloge du service) ; dans le calcul,
+  celui de la date d'arrêté.
+- `existantNonVentile` lit le solde des comptes de provision de la table (191, 192, 197, 1981, 1988), pas toute la
+  racine 19.
+- La garde de la clôture lit la dernière revue de l'exercice (pas l'union des revues) ; la revue rend aussi `revueId`.
+- Le motif d'un changement est exigé par le corps (`ModifierRisqueDto`, classe sœur de l'inscription).
+
+### Nommé pour plus tard
+
+Déductibilité fiscale des provisions (D-1151-11, avec 1163) ; un moteur commun aux tables de fin d'exercice (D-1151-12) ;
+l'étape « provisions » parmi les travaux d'inventaire (1152) ; l'écran (FE-161, A).
