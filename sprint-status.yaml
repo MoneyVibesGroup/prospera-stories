@@ -2008,11 +2008,14 @@ reserved_ranges:
       migration. AVANT : RÉSERVÉ (A, 21/11) — décision de l'utilisateur 20-21/11 : garanties saisies par le cabinet, jamais
       prédéfinies. Valeurs de référence : couverture déclarée 275 %, retenue 197 %. 5 pts.
   - range: "STORY-1107"
-    status: "RÉSERVÉ"
-    owner: "À placer au prochain plan — le suivi banque par banque : remise, compléments, comité, réponse, offres comparées, choix du client ; refonte des états de 1083 (REMIS, ACCORDE, REFUSE deviennent des effets du suivi, DECAISSE ajouté) ; bilan-service. Écran : FE-155."
+    status: "in-progress"
+    owner: "Groupe C, lot 8 n° 13 — le suivi banque par banque : remise, compléments, comité, réponse, offres comparées, choix du client ; REMIS, ACCORDE, REFUSE deviennent des effets du suivi, DECAISSE ajouté ; montants des états rendus en francs (D-1107-13) ; bilan-service. Écran : FE-155."
     source_doc: "prospera-stories/stories/STORY-1107.md"
     reserved_on: "2026-11-21"
     note: >
+      EN COURS le 2026-12-02 — fiche recalée avant le code (D-1107-12 → 24) ; contrat annoncé (« ⚠ Contrats » du journal
+      de C), manifeste M49 0.11.0 ; fichiers communs annoncés (« ⚠ Communs ») ; aucune migration.
+      AVANT :
       Aucun dossier REMIS, ACCORDE ni REFUSE n'existe en production (D-1083-9) : migration sans perte. Valeurs de référence : Orabank
       22 000 000 à 11,5 %, 48 mois, coût 6 033 992 ; BOA 20 000 000 à 12 %, 36 mois, coût 4 394 306. 8 pts. NON SLOTTÉE.
   - range: "STORY-1108"
