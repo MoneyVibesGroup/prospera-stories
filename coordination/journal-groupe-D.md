@@ -255,7 +255,20 @@
   - **Preuves** : Node 24 : document 139/139 suites (garde des contrats corrigée), e2e 21/21 (308), tsc ; notification 311/311 (5 009), e2e 20/20 (297), tsc. Mutations 54/54 (document 33, notification 21 ; 17 réécrites qui ne compilaient pas, une équivalente écartée). Pile grp-d 53/53 + rejeu 1/1 (relancée après correction d'un contrôle du script), 0 secret sur 37.
   - **→ B** : recopie du manifeste `notification` 1.3.0 au catalogue (« Demandes ») ; la lecture de l'écriture par la
     route de la comptabilité : pour information, rien ne change chez B.
-  - **Suivante : STORY-1179** (le BFF de l'espace client ; relais des fils de 1178).
+  - **Suivante : STORY-1179** (le BFF de l'espace client ; relais des fils de 1178) — ✅ livrée (ci-dessous).
+- **STORY-1179** ✅ — l'API mobile de la PME (BFF `admin-panel`, dossier `src/espace-client/` ; `notification`) :
+  admin-panel **#49** (`dev` **`6025df8`**), prospera-notification-service **#101** (`dev` **`f02de57`**) ; fiche `stories/STORY-1179.md` (D-1179-1 → 12, Q-D-48), annoncée avant le code (#1204, `main`
+  `b937153`). Quatorze opérations sous `/api/v1/espace-client/…` sous le seul jeton du membre client (stratégie propre,
+  audience `espace-client`) ; dossiers projetés ; relais du jeton, codes traversants, 503 ; téléversement en flux (20 Mio
+  de transport) ; limite 120 / min par membre, 20 téléversements / min, 600 / min par IP ; `X-Forwarded-For` relayé
+  (D-1179-12) ; contrat OpenAPI dédié (D-L8-7) ; cloche de `notification` ouverte au client (D-1177-14).
+  - **Preuves** : Node 24 BFF 52/52 (831), e2e 19/19 (346), tsc ; notification 312/312 (5 031), e2e 21/21 (308), tsc ;
+    `document-service` (vérification restée de 1178, `295f721`) 139/139 (1 809). Mutations 37/37. Pile `grp-d` à travers
+    le BFF 40/40 + 3/3 (seconde passe ; la première, 38/40, a fait trouver D-1179-12), 0 secret sur 50. Verrou rendu
+    (01:44), B et C prévenus ; aucun conteneur `grp-d`.
+  - **Au déploiement** : `TRUSTED_PROXIES` de `dossier-service`, `document-service`, `notification` = l'adresse du BFF.
+  - **→ A** (information, « Réponses ») : FE-168 génère ses types depuis `/api/docs/espace-client-json`.
+  - **Suivante : STORY-1180** (la recette de l'espace client ; `prospera-recette`).
 
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
@@ -896,7 +909,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 ## Demandes aux autres groupes
 
 - **→ B (01/12, STORY-1178) : recopier le manifeste `notification` 1.3.0 au catalogue** (`prospera-stories`,
-  `manifestes/notification.manifest.ts` : `consomme` + `document.commentaire.mentionne@1`) — ouverte, non bloquante.
+  `manifestes/notification.manifest.ts` : `consomme` + `document.commentaire.mentionne@1`) — **servie** par B
+  (platform-catalog-service #113, `dev` `b9b087f` ; journal de B #1205). STORY-1179 ne change pas le manifeste (1.3.0).
 - **→ B (01/12, STORY-1178), pour information** : `document-service` lit une écriture par
   `GET /api/v1/dossiers/{d}/exercices/{e}/ecritures/{id}` avec le jeton du membre relayé (`COMPTABILITE_SERVICE_URL`) ;
   rien ne change chez B ; la route ne doit pas changer de forme sans prévenir D.
@@ -1489,6 +1503,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Réponses aux demandes reçues
 
+- **← A (30/11, bloc FE-166 → FE-172), point (2), « routes `/espace-client/…` » — servi** (STORY-1179 ; admin-panel #49,
+  notification #101) : quatorze opérations sous `/api/v1/espace-client/…` du BFF, jeton du membre client, contrat
+  `/api/docs/espace-client-json` (types de FE-167 et FE-168). La session (invitation, activation, second facteur) reste
+  aux routes d'`auth-service` (D-1179-9) ; `POST …/notifications/lecture` de FE-168 devient
+  `POST /espace-client/notifications/{id}/lu` (un message à la fois, D-1179-1). Le point (2) est servi en entier.
+
 - **← A (30/11, bloc FE-166 → FE-172), point (2), « notifications de mention » — servi** (STORY-1178 ; ocr #51,
   notification #100) : un fil par pièce, demande ou écriture, mentions prévenues (cloche, e-mail) au membre qui a
   accès, lu ou non lu par lecteur, fil d'écriture interne. Restent du point (2) : routes `/espace-client/…` (1179).
@@ -1616,7 +1636,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-01, STORY-1179, avant le code)** — BFF `admin-panel` (dossier de D `src/espace-client/`, D-L8-1) :
+- **FUSIONNÉ (2026-12-02 : admin-panel #49 `6025df8`, notification #101 `f02de57`), conforme à l'annonce ; ANNONCÉ (2026-12-01, STORY-1179, avant le code)** — BFF `admin-panel` (dossier de D `src/espace-client/`, D-L8-1) :
   `app.module.ts` (module neuf `EspaceClientModule`), `main.ts` (le document OpenAPI dédié de l'espace client, servi à
   `/api/docs/espace-client` ; celui de la console ne change pas) ; configuration lue dans le dossier de D
   (`NOTIFICATION_SERVICE_URL`, `ESPACE_CLIENT_*`), `configuration.ts` et `env.validation.ts` inchangés ; ni dépendance
@@ -1920,7 +1940,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-01, STORY-1179, avant le code) — l'API mobile de la PME** (fiche `stories/STORY-1179.md`, D-1179-1 → 11) :
+- **PUBLIÉ (2026-12-02 : admin-panel #49 `6025df8`, notification #101 `f02de57`), conforme à l'annonce (de plus : `X-Forwarded-For` relayé aux services, D-1179-12) ; ANNONCÉ (2026-12-01, STORY-1179, avant le code) — l'API mobile de la PME** (fiche `stories/STORY-1179.md`, D-1179-1 → 11) :
   BFF `/api/v1/espace-client/…`, jeton du membre client seul (audience `espace-client`) : `GET /dossiers`,
   `GET /dossiers/{id}` (projetés : ni responsable, ni contributeurs, ni version, ni archivage), `GET /demandes`,
   `GET|POST /pieces` (multipart en flux, 20 Mio de transport), `PUT|DELETE /pieces/{id}/ligne`, `GET /fils`,
@@ -2451,6 +2471,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **STORY-1179 (02/12)** : (1) **les limites par IP des services voient le BFF** — derrière un relais, tous les clients
+  ont l'adresse du BFF (429 de `notification` sur la pile) : `X-Forwarded-For` relayé et `TRUSTED_PROXIES` au déploiement
+  (D-1179-12). (2) **Mutation qui fait attendre une réponse qui ne vient pas** : jest ne sort jamais, et le lanceur
+  (`subprocess.run` avec `capture_output`) reste bloqué au-delà de son délai ; `--forceExit` et un délai côté client
+  désormais (un processus jest de la première campagne est resté bloqué sur le poste). (3) Répondre avant la fin d'un
+  corps : le client lit `ECONNRESET` ; jeter le reste (borné), puis répondre. (4) La garde CORS du BFF lit
+  `headers['…']` : lire `Content-Length` et `Transfer-Encoding` par déstructuration.
 
 - **STORY-1178 (01/12)** : (1) **poste partagé** — jest par défaut prend sept workers ; deux campagnes de mutations en
   parallèle ont mis le poste à 100 % et fait dépasser leurs délais aux piles de B et de C (consigne du coordinateur) :

@@ -323,6 +323,20 @@ reserved_ranges:
       avec le jeton du membre), lu ou non lu par lecteur, mentions prévenues au seul membre qui a accès (notification),
       client borné aux objets qu'il voit, jamais un fil d'écriture ; aucun effacement. Node 24 : document 139/139 suites (garde des contrats corrigée), e2e 21/21 (308), tsc ; notification 311/311 (5 009), e2e 20/20 (297), tsc. Mutations 54/54 (document 33, notification 21 ; 17 réécrites qui ne compilaient pas, une équivalente écartée). Pile grp-d 53/53 + rejeu 1/1 (relancée après correction d'un contrôle du script), 0 secret sur 37. Q-D-46, 47.
       Suivante : STORY-1179.
+  - range: "STORY-1179"
+    status: "done"
+    owner: "Groupe D, lot 8 n° 8 — l'API mobile de la PME (BFF admin-panel, dossier espace-client ; notification : la cloche du client ; EPIC-278, 8 points)"
+    source_doc: "prospera-stories/stories/STORY-1179.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-02 — prospera-admin-panel-service#49 (dev 6025df8), prospera-notification-service#101 (dev f02de57) ;
+      annonce avant le code (docs #1204, main b937153). Quatorze opérations sous /api/v1/espace-client (dossiers projetés,
+      demandes, pièces en flux, lignes, fils, commentaires, notifications) sous le seul jeton du membre client ; relais du
+      jeton, codes traversants, 503 ; 20 Mio de transport ; limite 120/min par membre, 20 téléversements/min, 600/min par
+      IP (429, Retry-After) ; X-Forwarded-For relayé (D-1179-12) ; contrat OpenAPI dédié (D-L8-7) ; cloche de notification
+      ouverte au client (D-1177-14). Node 24 : BFF 52/52 (831), e2e 19/19 (346) ; notification 312/312 (5 031), e2e 21/21
+      (308) ; document-service 139/139 (vérification restée de 1178). Mutations 37/37. Pile grp-d à travers le BFF 40/40 +
+      3/3, 0 secret sur 50. Q-D-48. Suivante : STORY-1180.
   - range: "STORY-1171"
     status: "done"
     owner: "Groupe D, lot 8 n° 1 — la double authentification : s'inscrire, se connecter, codes de secours (auth-service, prêté par B ; EPIC-277, 8 points ; D-L8-6)"

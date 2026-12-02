@@ -1,6 +1,6 @@
 # STORY-1179 : l'API mobile de la PME
 
-Status: in-progress — fiche et contrat annoncés avant le code (lot 8 de D, n° 8)
+Status: done — livré le 2026-12-02 (prospera-admin-panel-service #49, `dev` `6025df8` ; prospera-notification-service #101, `dev` `f02de57`) ; fiche et contrat annoncés avant le code (prospera-stories #1204, `main` `b937153`) — lot 8 de D, n° 8
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 8. « Fini quand » : toutes les actions de 1174 → 1178
 sous un seul préfixe (`/espace-client/…`) : mes dossiers, mes demandes, téléverser, commenter, mes notifications ; jeton
@@ -113,6 +113,13 @@ depuis l'OpenAPI vivant) ; FE-167 (ce que le cabinet voit de ce que le client fa
   porte du module (droit d'usage du cabinet, KYC) s'applique telle quelle. Manifeste `notification` inchangé (1.3.0).
 - **D-1179-11 — Journaux** : méthode, chemin et paramètres (des identifiants), statut, durée ; jamais le jeton, le nom
   ni le contenu d'un fichier, le texte d'un commentaire, l'objet ni le corps d'un message.
+- **D-1179-12 — `X-Forwarded-For` relayé** (trouvé sur la pile) : tous les clients de l'API mobile arrivent aux services
+  par la seule adresse du BFF, et la limite par IP de `dossier-service`, `document-service` et `notification`
+  (100 / min par route) serait partagée par tous (la première passe de la pile a vu `notification` rendre 429 au compteur
+  d'un client à cause du déluge d'un autre). Le BFF ajoute à la chaîne `X-Forwarded-For` reçue l'adresse qui l'appelle ;
+  un service qui déclare le BFF dans `TRUSTED_PROXIES` lit l'adresse vue par le BFF (non forgeable par le client), un
+  service qui ne le déclare pas l'ignore. **Au déploiement** : `TRUSTED_PROXIES` de ces trois services = l'adresse du BFF
+  (nommé ci-dessous) ; d'ici là, leur limite par route est partagée par les clients de l'API mobile.
 
 ## Questions au PO
 
@@ -125,3 +132,82 @@ Voir « ⚠ Contrats » et « ⚠ Communs » du journal de D (2026-12-01, STORY-
 BFF `app.module.ts` (module `EspaceClientModule`), `main.ts` (le document OpenAPI dédié) ; aucune dépendance neuve.
 `notification` : contrat OpenAPI de la cloche (ouverte au client), stratégie et garde d'authentification ; aucune
 migration, aucun fait, manifeste inchangé.
+
+## Livré
+
+- **BFF** (`src/espace-client/`, PR #49) : quatorze opérations sous `/api/v1/espace-client/…` (D-1179-1) ; stratégie
+  propre `jwt-espace-client` (audience `espace-client` seule ; `401 JETON_CLIENT_INVALIDE`, `403 EMAIL_NOT_VERIFIED`) ;
+  relais du jeton tel quel vers `dossier-service` (« mes dossiers » projetés, D-1179-4), `document-service` et
+  `notification` (2xx et 4xx traversent, 5xx et coupures → `503 SERVICE_INDISPONIBLE`) ; téléversement en flux,
+  20 Mio de transport, le reste d'un corps trop gros jeté (borné) avant la réponse pour que le client lise son 413 ;
+  limite de débit 120 / min par membre, 20 téléversements / min, 600 / min par IP (429, `Retry-After`,
+  `details.limite`) ; `X-Forwarded-For` relayé (D-1179-12) ; contrat OpenAPI dédié `/api/docs/espace-client(-json)` ;
+  invariant : aucune route `@Public()` du BFF hors `/health` sans la garde du jeton client et ses limites. Communs :
+  `app.module.ts`, `main.ts`.
+- **`notification`** (PR #101) : audience `espace-client` acceptée, client reconnu, borné par `JwtAuthGuard` aux trois
+  routes de la cloche (`403 ESPACE_CLIENT_HORS_PORTEE`, code ajouté à l'inventaire des refus de garde) ; invariant des
+  routes ouvertes au client. Manifeste inchangé (1.3.0).
+
+## Preuves
+
+- **Node 24** (étage `verification`, archives des branches) : BFF `39272b9` unitaires 52/52 suites (831 tests), e2e
+  19/19 (346), `tsc` du build ; `notification` `144bd67` unitaires 312/312 (5 031), e2e 21/21 (308), `tsc`. Node 25 :
+  unitaires de l'espace client 64, e2e de l'espace client 37 (à travers `AppModule` entier, devant trois services simulés
+  par de vrais serveurs HTTP : jetons, projection, relais des codes, flux et plafonds, coupure du client, 503, 429 par
+  membre, téléversement et IP, contrat) ; e2e de la cloche du client 11 (vrai JWT RS256) ; lint des fichiers touchés.
+- **Mutations 37/37** rouges (BFF 27 : jeton, interprétation, plafonds, reste jeté, coupure amont, limites, ordre des
+  gardes, `SkipThrottle`, segments, projection, `X-Forwarded-For` ; notification 10 : audience, reconnaissance du
+  client, expressions des dossiers, borne de la garde, cloche fermée) ; trois qui ne compilaient pas (`noUnusedLocals`)
+  réécrites, une écartée (le tableau des dossiers de notification : ne compile pas autrement) ; deux survivantes tuées par deux tests de
+  plus (un segment « . », « .. » ; l'audience en chaîne seule) ; une équivalente écartée (la coupure amont à la
+  fermeture du client est aussi faite par l'erreur de la requête).
+- **Pile `grp-d`** (auth `8cb216a`, dossier `bd23670`, document `295f721`, notification `144bd67`, BFF `39272b9`, images
+  runtime ; les cinq healthy, §1.5) : preuve **à travers le BFF 40/40 + 3/3** sur MongoDB, Kafka et mailhog réels — vrais
+  jetons (associée de A, associé de B, Komlan dirigeant de D1, Ama dirigeante de D2, Kofi client du cabinet B), le jeton
+  de l'associée refusé à l'espace client (401) et celui du client au reste du BFF (401, 401) ; mes dossiers projetés (rien
+  d'interne) ; **lecture croisée** (D2 et D3 : 404 au corps de l'inexistant ; demandes, pièces, téléversement, ligne,
+  fil, commentaire, notification d'un autre : 404, rien d'écrit) ; téléversement sur une ligne (202, empreinte du
+  contenu), doublon 409, HEIC gardé, texte 415, 11 Mio 413 de `document-service`, 21 Mio 413 du BFF sans rien ranger ;
+  pièce déplacée de ligne ; commentaire du client, réponse de l'associée qui le mentionne, fil lu ; **la cloche du client
+  par son jeton** (la demande du cabinet et la mention ; pastille ; lue ; `notification` hors cloche : 403) ; contrat
+  quatorze opérations ; **429** : 20 téléversements par minute (tentatives comprises), 120 requêtes par minute et par
+  membre (un autre passe), 600 par IP avant le jeton ; `notification` arrêtée : 503 sans détail. **0 secret sur 50** dans
+  les journaux des cinq conteneurs ; aucun texte ni nom de fichier dans ceux du BFF. Première passe 38/40 : deux contrôles
+  du script (les tentatives de Kofi déjà comptées ; un 429 venu de la limite par IP de `notification`, qui voyait tous les
+  clients par l'adresse du BFF) — le second a fait trouver D-1179-12 (corrigé dans le produit, `39272b9`) ; la pile lève la
+  limite par IP des services (tous les clients simulés partagent l'adresse du conteneur de preuve) ; seconde passe verte.
+  Verrou Docker : 23:57 → 00:13 (vérification de `document-service`), 01:08 → 01:19 (Node 24), 01:19 → 01:28 (pile 1),
+  01:32 → 01:44 (Node 24 du BFF, pile 2) ; rendu par `trap`, B et C prévenus ; aucun conteneur `grp-d`. Arbres de `dev`
+  identiques aux branches éprouvées.
+
+## Vérification restée de 1178
+
+La suite unitaire complète de `document-service`, `origin/dev` `295f721` (plus récent que `16af99a`), sous **Node 24.23.0**
+dans l'étage `verification`, `jest --maxWorkers=2` : **139/139 suites, 1 809 tests (5 ignorés), verte**. Rien à corriger.
+
+## Pièges
+
+- **Les limites par IP des services voient le BFF** : derrière un relais, tous les clients ont la même adresse (D-1179-12).
+- **Une mutation qui fait attendre une réponse qui ne vient pas** bloque jest pour toujours (une connexion ouverte dans le
+  processus) ; le lanceur de mutations (`subprocess.run(..., capture_output=True, timeout=…)`) reste alors bloqué même
+  après son délai, les petits-enfants tenant les tuyaux. Désormais : `--forceExit` dans la commande des mutations, et un
+  délai côté client dans les tests d'envoi brut. Un processus jest de la première campagne est resté bloqué sur le poste.
+- **Répondre avant la fin du corps** fait lire au client un `ECONNRESET` (socket fermé sur des octets non lus) : jeter le
+  reste, borné, puis répondre.
+- **La garde CORS du BFF lit `headers['…']`** : `Content-Length` et `Transfer-Encoding` (posés par le navigateur) se lisent
+  par déstructuration pour ne pas être pris pour des en-têtes à annoncer au préflight.
+
+## Nommé pour plus tard
+
+- **Au déploiement** : `TRUSTED_PROXIES` de `dossier-service`, `document-service` et `notification` = l'adresse du BFF
+  (D-1179-12) ; sans cela, leur limite par IP est partagée par tous les clients de l'API mobile.
+- La session du client dans l'application (activation, connexion, second facteur, rafraîchissement) : routes
+  d'`auth-service` (D-1179-9), ou Route Handlers de A (FE-168).
+- Une limite de débit partagée entre plusieurs instances du BFF (stockage commun) : aujourd'hui en mémoire du processus,
+  comme celle du reste du BFF.
+- Les valeurs de la limite (Q-D-48) à revoir sur les mesures de la recette (1180) et du pilote.
+
+## Suivante
+
+STORY-1180 (la recette de l'espace client de bout en bout ; `prospera-recette`, parcours `espace-client` ; le worktree
+`_wt-d-bff` est gardé, en HEAD détachée sur `origin/dev` `6025df8`).
