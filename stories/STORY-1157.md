@@ -1,6 +1,7 @@
 # STORY-1157 : Les anomalies du journal, par règles
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-02). Lot 8 de B, n° 16,
+Status: done — **livrée le 2026-12-02** : comptabilité **#42** (`dev` `e14ab0c`), catalogue **#121** (`dev` `859aa73`),
+source du manifeste stories **#1241** (`main` `4f896d5`) ; fiche et contrat annoncés avant le code (stories **#1237**). Lot 8 de B, n° 16,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 16 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-118 · **Points :** 8 · **Dépôt :** `prospera-comptabilite-service` (dossier neuf `src/anomalies`, servi
@@ -155,6 +156,38 @@ d'attente (471, D-1157-9) ; une seule source. 6. Aucun droit neuf : lever et rem
 la règle vise l'import (D-1157-10). 11. Le score appris et les autres anomalies du livre restent nommés pour plus tard.
 Question 2 (un clic quand la raison est dans la liste) : le motif est un texte, la liste est à l'écran. Question 4 : les
 gravités proposées sont reprises (D-1157-2).
+
+## Livraison (2026-12-02)
+
+- **comptabilité #42** : `dev` **`e14ab0c`** (avec `22e3827`, `0cf1b69`), `headRefOid` `ed25cf1`, arbres identiques.
+  **catalogue #121** : `dev` `859aa73` (`comptabilite` 0.20.0 seul ; `missions`, source sans copie, non recopié).
+  **stories #1241** : source du manifeste 0.20.0 (`main` `4f896d5`).
+- Dossier `src/anomalies` : le catalogue (`anomalies-du-journal.json`, `catalogue.ts`), les évaluateurs purs
+  (`anomalies.ts`), les gestes (`anomalies.schema.ts`, au plan d'effacement), le service, le contrôleur, les corps, la
+  vue ; servi par `PeriodesModule` (`app.module.ts` inchangé). `PeriodesService.clore` évalue les anomalies dans sa
+  transaction. Refus `ANOMALIE_INCONNUE`, `ANOMALIE_DEJA_LEVEE`, `ANOMALIE_NON_LEVEE` dans `refus.ts`.
+
+### Preuves
+
+- Node 24 (image `verification`, depuis `origin/MNV-1157` `bc433f8`) : **116/116 suites, 1 791 tests** (3 ignorés).
+- `docker compose up` sain ; socle sur pile `grp-b` neuve : **`anomalies` 7/7** (neuve : le catalogue et le 404 hors
+  portée ; les cinq anomalies d'avril sans rien écrire — doublon SG-5521, deux paiements de 50 000 en quatre jours,
+  35 000 au 471 depuis vingt jours, client créditeur de 20 000, compensation ; le plafond non fixé ; le filtre ; la
+  levée à la piste avec son auteur et ses refus 400, 403, 404, 409 ; la remise ; la levée qui tombe quand le solde du
+  client change ; la contre-passation qui efface le doublon ; la clôture de janvier qui scelle `anomaliesOuvertes: 3`
+  et la levée d'un mois clos), **`periodes` 15/15**, **`controles` 15/15**, **`instance` 12/12** (plan d'effacement).
+- Mutation : **45/45** sur la logique neuve (évaluateurs, seuils de sept et huit jours, plafond, premier entré premier
+  sorti du compte d'attente, gestes, catalogue), un à la fois ; quatre survivants au premier tour (empreinte sans
+  l'écriture, paiement sans débit du fournisseur, compte neuf débité, une seule contre-passation), tués par quatre cas
+  de plus.
+- Unitaires Node 25 : `anomalies.spec` 30, `catalogue.spec` 16 ; lint des fichiers touchés, `tsc` 0. Catalogue :
+  `manifeste` 103/103 ; garde contre `origin/main` : rouge sur `missions` seul (hors story).
+- **Verrou Docker** 06:54 → 07:09, rendu, aucun conteneur `grp-b` ; C et D prévenus.
+
+### Écarts à l'annonce
+
+- `SANS_PIECE` et `ESPECES_AU_DELA_DU_PLAFOND` sont un point **par mois**, qui cite toutes les écritures en cause (la
+  maquette FE-163 les regroupe ainsi) ; les autres règles, un point par tiers, par écriture ou par paire.
 
 ## Nommé pour plus tard
 
