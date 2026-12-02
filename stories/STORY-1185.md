@@ -1,6 +1,6 @@
 # STORY-1185 : l'offre « facturation » de la PME cliente s'installe par le moteur
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-02) — lot 8 de D, n° 15
+Status: done — livré le 2026-12-02 (prospera-ventes-service #18, `dev` `62e77ef` ; prospera-auth-service #61, `dev` `61a3437`) ; fiche et contrat annoncés avant le code (prospera-stories #1235, `main` `48d0968`) — lot 8 de D, n° 15
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 15. « Fini quand » : une PME cliente d'un cabinet
 installe la facturation seule, sans le reste du distributeur : manifeste, garde, droits, vérifications C13 ; la facture
@@ -77,7 +77,8 @@ de B « → D (01/12, STORY-1143) » (`dossierId` et lignes sur les faits) reste
 - **D-1185-4 — Les droits** (`auth-service`, prêté) : `CLIENT_DIRIGEANT` reçoit `facturation:facture:emettre` et
   `facturation:facture:consulter` (sous son audience à part : ventes seul les lit, borné à son dossier) ;
   `CLIENT_MEMBRE` rien ; `CAB_ASSOCIE` reçoit `facturation:numerotation:administrer` (ouvrir pour une PME, reprendre son
-  numéro) et `facturation:facture:consulter` ; `CAB_COLLABORATEUR` `facturation:facture:consulter`. Aucun droit neuf :
+  numéro), `facturation:parametres:modifier` (la liste des mentions et les pénalités, ajouté au code : sans lui la
+  première facture manque `PENALITES_DE_RETARD`) et `facturation:facture:consulter` ; `CAB_COLLABORATEUR` `facturation:facture:consulter`. Aucun droit neuf :
   ils sont déclarés par le manifeste depuis 1059 ; rien à recopier au catalogue pour eux. `facturation:proforma:gerer`
   viendra au dirigeant avec 1186.
 - **D-1185-5 — La facture de la PME est à lignes libres** (FR-42, C4 « sans catalogue ») : `designation`, `quantite`
@@ -110,6 +111,20 @@ de B « → D (01/12, STORY-1143) » (`dossierId` et lignes sur les faits) reste
   Le cabinet (associé, collaborateur) voit toutes les PME de son organisation : `ventes` ne tient pas le portefeuille
   du collaborateur (nommé). La portée réseau ne s'applique pas à la PME (aucun nœud ; `reseau` n'est pas installé).
 
+- **D-1185-11 (au code, constaté par la recette) — la fiche légale de la PME se lit à la source, à l'émission** : les
+  faits `dossier.*` d'un dossier CLIENT ne portent ni NIF, ni RCCM, ni capital, ni coordonnées (liste blanche de
+  `dossier-service`, D-1073-2 : le bus n'est pas le lieu des identifiants d'un client). La facture de la PME lit donc
+  `GET /api/v1/dossiers/{id}` **avec le jeton de l'émetteur** (le dirigeant lit son dossier depuis 1174), avant de
+  tirer un numéro, et fige la fiche dans ses mentions ; la projection garde l'identité, le pays et la version. Source
+  injoignable : `503 FICHE_DU_DOSSIER_INDISPONIBLE`, aucun numéro consommé ; dossier inconnu de la source : `404`.
+  Variable neuve `DOSSIER_SERVICE_URL` (et `DOSSIER_DELAI_MS`, 3 s). Écarté : élargir la liste blanche des faits
+  (contrat de B, et le choix de confidentialité de 1073).
+- **D-1185-12 — le référentiel de l'installation** : le catalogue n'ouvre `facturation` qu'avec un référentiel de sa
+  famille, `zone-franche-togo` seule (seed du catalogue, « écart de famille » déjà nommé, à trancher par le PO) ; la
+  preuve en passe un. **→ B** (non bloquante) : la famille de `facturation` devrait admettre le droit commun
+  (`syscohada-revise`) — une PME de Lomé n'est pas en zone franche ; `ventes` ne lit aucun référentiel (son barème
+  est le sien, D-1185-8).
+
 ## Contrat (annoncé avant le code)
 
 Sous `/api/v1`, garde du module `facturation` ; refus de la garde inchangés (`FACTURATION_NOT_ENTITLED`,
@@ -132,6 +147,8 @@ Sous `/api/v1`, garde du module `facturation` ; refus de la garde inchangés (`F
   (`details.manquantes`, aucun numéro consommé) ; `409 CLE_REUTILISEE_AVEC_AUTRE_CHARGE` ; `422 TAUX_DE_TVA_HORS_BAREME`.
 - **`GET /facturation/pme/{dossierId}/factures`** (les plus récentes d'abord, 100 au plus) et
   **`GET /facturation/pme/{dossierId}/factures/{factureId}`** — `facturation:facture:consulter`, ouvertes au client ;
+  *(au code : `400 FACTURE_PME_INVALIDE` et `400 OUVERTURE_INVALIDE` nomment le corps refusé, `details.champs` ;
+  `503 FICHE_DU_DOSSIER_INDISPONIBLE`, D-1185-11)*
   `404 FACTURE_INCONNUE`.
 - Un dossier hors de `dossiersClient` (client) ou d'une autre organisation : **`404 FACTURATION_PME_INCONNUE`**.
 - **`POST /instance/facturation/{organisationId}/verifications/{code}`** — identité `MOTEUR` seule, limitée à
@@ -164,3 +181,46 @@ gardes ; dit dans la ligne de passation.
 - Le PDF et l'envoi de la facture de la PME (1186) ; la Créance et le lien de paiement (1188) ; le `dossierId` et les
   lignes sur les faits (1189) ; une reprise de suite d'un autre format que `FAC-AAAA-NNNNNN` (patron de 1061).
 - Le portefeuille du collaborateur (il voit toutes les PME du cabinet) ; le plan d'effacement C13 de `facturation`.
+
+## Livré (2026-12-02)
+
+- **prospera-ventes-service #18** (`dev` `62e77ef`) : manifeste `facturation` 1.3.0 (copie de `48d0968`) ;
+  `src/modules/facturation/pme/` (barème, facture à lignes libres, ouverture, émission dans la transaction du numéro,
+  série `factures@<dossier>`, fiche légale lue à la source, projection des dossiers clients) ;
+  `src/modules/facturation/instance/` (les trois vérifications C13, contrôleur `MOTEUR`) ;
+  `src/common/espace-client/` et `JwtAuthGuard` (le client du cabinet borné) ; `refus.nonTraitable` (422) ; copie
+  `verification-installation.schema.json` ; recette `scripts/recette/1185/`.
+- **prospera-auth-service #61** (`dev` `61a3437`, rebasée après #62 de C) : `CLIENT_DIRIGEANT` ←
+  `facturation:facture:emettre`, `facturation:facture:consulter` ; `CAB_ASSOCIE` ← `facturation:numerotation:administrer`,
+  `facturation:parametres:modifier`, `facturation:facture:consulter` ; `CAB_COLLABORATEUR` ← `facturation:facture:consulter`.
+- **Catalogue** (B) : recopie du manifeste 1.3.0, platform-catalog-service #120 (`dev` `5d51cf6`).
+
+## Preuves
+
+- **Node 25** : unitaires ventes 70 → 71 suites vertes hors client Kafka natif (`app-cablage`, `app.module` : Node 24) ;
+  auth : rbac, droits, rôles 24/24 suites, 435 tests (après rebase sur `1a22a7d`).
+- **Node 24** (étage `verification`, archive `git`) : unitaires 71/71 suites (789 tests) ; e2e 2/2 suites (32 tests ; l'offre seule : `commande`, `approvisionnement`, `entrepot` en 403 `<MODULE>_NOT_ENTITLED`, le jeton du client hors portée en 403 `ESPACE_CLIENT_HORS_PORTEE`, un jeton de client sans dossiers lisibles en 401) ; intégration
+  (MongoDB réel en jeu de répliques, ancre des séries) 19/19 suites (212 tests ; le banc de la PME rejoué vert après ses deux correctifs, 6/6) — dont `facturation-pme-http` : ouverture et
+  reprise, refus nommés, mention manquante et taux hors barème sans numéro, fiche indisponible (503) sans numéro,
+  **50 émissions concurrentes ⇒ `FAC-2026-000143 → 000192`** et 5 pour une autre PME en même temps (sa série),
+  lecture croisée (PME, cabinet, salarié, associé qui n'émet pas), vérifications sous `MOTEUR` (VERT, puis ROUGE sur
+  une pièce supprimée ou un pays sans barème).
+- **Mutations** : ventes **37/38** tuées (1 équivalente : les comptes imprimés du cabinet, alors qu'aucun compte n'est
+  connu de la PME) ; auth **3/3**.
+- **Pile `grp-d`** (prospera-recette + `ventes`, images des branches ; catalogue `5d51cf6`) : **passe 5 verte, 6/6, `BILAN-1185` 31/31** — cabinet neuf (inscription, adresse, KYC) ; `facturation` installée **seule** par le moteur (offre `["facturation"]`, plan `TERMINE`, les trois vérifications `VERT` rendues par `ventes`, aucun autre module) ; `facturation` 1.3.0 en service chez `ventes` ; `commande`, `approvisionnement`, `entrepot` en 403 `<MODULE>_NOT_ENTITLED` ; deux dossiers clients projetés ; mentions réglées et facturation de Kossi ouverte à `FAC-2026-000142` ; Komlan invité, activé avec son second facteur (jeton `espace-client`, son seul dossier) : `FAC-2026-000143` (70 000 HT, 12 600 TVA, 82 600 TTC ; NIF, RCCM, régime de Kossi), rejeu identique, **20 émissions concurrentes `000144 → 000163`**, bandeau « 21 émises, prochaine `000164` » ; lecture croisée (la Boulangerie en 404, quatre routes non ouvertes en 403 `ESPACE_CLIENT_HORS_PORTEE`, l'associée en 403 `DROIT_INSUFFISANT`) ; **0 secret sur 18** dans les journaux de `ventes`, du catalogue et d'auth. Passes 1 → 4 rouges, chacune corrigée : référentiel de famille exigé à `OUVRIR` (D-1185-12), Kafka `unhealthy` (attente ajoutée), fiche légale absente des faits d'un dossier client (D-1185-11), amorçage construit depuis un checkout en travail (archive `origin/dev` de paiement).
+- **Verrou Docker** : sessions 07:18 → 07:42 (Node 24), 07:55 → 08:12 (Node 24, images), 08:26 → 08:42, 08:42 → 08:56, 08:57 → 09:22 (**38 min : dépassement dû au démarrage à froid de la pile, B et C prévenus**), 09:47 → 10:10, 10:26 → 10:37 ; rendu à chaque fois par `trap EXIT` ; aucun conteneur `grp-d`.
+
+## Pièges
+
+- **Un paramètre par défaut avale `undefined`** (déjà vu à 1180) : `jetonClient(undefined)` signait les dossiers par
+  défaut ; le cas « sans dossiers » se signe `null`.
+- **Le cache des droits est par membre** (déjà vu à 1065) : un même `sub` avec deux jeux de droits dans un banc rend le
+  premier ; un membre par jeu de droits.
+- **Le catalogue exige un référentiel de famille** à `OUVRIR` (D-1185-12) : le plan reste `EN_ATTENTE` sans lui, ses
+  vérifications déjà `VERT`.
+- **Les faits d'un dossier client ne portent pas la fiche légale** (D-1185-11) : seule la pile l'a montré (le banc
+  d'intégration semait une projection trop riche) ; le banc sème désormais ce que les faits portent.
+- **Kafka `unhealthy` au lever d'un service** sur un poste chargé : la pile attend Kafka sain (boucles de 10 s, relance
+  une fois) avant la recette. **Démarrage à froid** de la pile de recette : 15 min pour les cinq services de base.
+- **Prettier réécrit les copies JSON « à l'octet »** (piège connu) : ne jamais le lancer sur `src/socle/instance/contrat/`.
+- **Éditer un script bash pendant qu'il tourne** le corrompt : arrêter, éditer, relancer.

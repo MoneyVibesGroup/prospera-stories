@@ -296,6 +296,22 @@
   - **Manifeste `comptabilite` 0.18.0** (après 0.17.0 de 1151) : recopie au catalogue → B (ouverte, regroupée).
   - **Suivante : STORY-1185** (1089 de C n'est pas fusionnée : 1181 → 1184 attendent).
 
+- **STORY-1185** ✅ — l'offre « facturation » de la PME cliente s'installe par le moteur (`prospera-ventes-service`,
+  worktree `_wt-d-ventes` gardé pour 1186 → 1189 ; `auth-service` prêté pour les droits) : ventes **#18** (`dev`
+  **`62e77ef`**), auth **#61** (`dev` **`61a3437`**, rebasée après #62 de C) ; fiche `stories/STORY-1185.md`
+  (D-1185-1 → 12), annoncée avant le code (#1235, `main` `48d0968`). Manifeste `facturation` 1.3.0 sans dépendance
+  dure (recopié par B, catalogue #120, `dev` `5d51cf6`) ; la PME est un dossier client du cabinet (Q-D-49) : le moteur
+  installe `facturation` seule dans l'organisation du cabinet, l'associé l'ouvre par PME (dernier numéro repris), le
+  dirigeant (jeton `espace-client`) émet des factures à lignes libres, une série par PME, TVA du barème du pays,
+  fiche légale lue chez `dossier-service` à l'émission (D-1185-11) ; trois vérifications C13 servies au moteur.
+  - **Preuves** : Node 24 unitaires 71/71 suites (789 tests), e2e 2/2 suites (32 tests ; l'offre seule : `commande`, `approvisionnement`, `entrepot` en 403 `<MODULE>_NOT_ENTITLED`, le jeton du client hors portée en 403 `ESPACE_CLIENT_HORS_PORTEE`, un jeton de client sans dossiers lisibles en 401), intégration 19/19 suites (212 tests ; le banc de la PME rejoué vert après ses deux correctifs, 6/6) (50 émissions
+    concurrentes consécutives, lecture croisée, vérifications) ; mutations 37/38 (1 équivalente) + auth 3/3 ;
+    pile `grp-d` (catalogue et moteur réels) : recette verte 6/6, BILAN-1185 31/31 (installation seule par le moteur, garde, facture FAC-2026-000143 de la PME, 20 émissions concurrentes sans trou, lecture croisée, 0 secret sur 18).
+  - **Verrou Docker** : sessions 07:18 → 07:42 (Node 24), 07:55 → 08:12 (Node 24, images), 08:26 → 08:42, 08:42 → 08:56, 08:57 → 09:22 (**38 min : dépassement dû au démarrage à froid de la pile, B et C prévenus**), 09:47 → 10:10, 10:26 → 10:37 ; rendu à chaque fois par `trap EXIT` ; aucun conteneur `grp-d`.
+  - **Demandes** : → B recopie 1.3.0 **servie** (#120) ; → B (neuve, non bloquante) la famille de référentiels de
+    `facturation` (D-1185-12). → A (information) : types de FE-176 depuis l'OpenAPI vivant de `ventes`.
+  - **Suivante : STORY-1186** (le devis et la proforma acceptés en ligne, convertis en facture ; `_wt-d-ventes`).
+
 - **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
   (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
   STORY-1166) » ; fiche `stories/STORY-1166.md` (« Nommé, non fait », D-1166-11). Aucun identifiant neuf. Sous-session à
@@ -380,6 +396,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 - Lot 1 (frontend) : rien n'a été écrit ; `frontend-admin-panel` n'est tenu par personne pendant le lot 2.
 
 ## Passations
+
+- **`prospera-ventes-service` (D titulaire) — STORY-1185 livrée (2026-12-02)** : #18, `dev` `62e77ef`. Communs
+  (D-L8-1, annoncés #1235) : manifeste `facturation` 1.3.0 et son empreinte, stratégie JWT (audience `espace-client`),
+  `JwtAuthGuard`, invariants d'accès, copie `verification-installation.schema.json`. Variable neuve
+  `DOSSIER_SERVICE_URL` (la fiche légale de la PME). Worktree `_wt-d-ventes` gardé pour 1186 → 1189 (HEAD détachée).
+- **`auth-service` (prêté par B à D) — STORY-1185 (2026-12-02)** : #61, `dev` `61a3437` — `CLIENT_DIRIGEANT` ←
+  `facturation:facture:emettre`, `facturation:facture:consulter` (couverture partielle) ; `CAB_ASSOCIE` ←
+  `facturation:numerotation:administrer`, `facturation:parametres:modifier`, `facturation:facture:consulter` ;
+  `CAB_COLLABORATEUR` ← `facturation:facture:consulter`. Communs : table d'accès du cabinet, rôles du socle et leurs
+  gardes. À rendre avec le reste du prêt.
 
 - **`prospera-auth-service` (prêté à D, D-L8-2) — demande de C (STORY-1089 et 1090) livrée (2026-12-02)** : #62, `dev` `1a22a7d` (`droits-hors-jeton.ts`, table d'accès du cabinet, ses specs). Worktree `_wt-d-auth-c1089` retiré. Une branche MNV-1185 reste en cours dans `_wt-d-auth` (autre sous-session de D) : à rebaser sur `dev` avant sa fusion (compteurs du catalogue : 178 codes dont 153 hors du jeton, avant les droits de 1185).
 
@@ -949,6 +975,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ B (02/12, STORY-1185) : (1) recopier le manifeste `facturation` 1.3.0 au catalogue — servie** (catalogue #120,
+  `dev` `5d51cf6`, sha256 `038516a3` vérifié ; garde du catalogue verte avec `depends: []`). **(2) — ouverte, non
+  bloquante** : la famille de référentiels de `facturation` au catalogue (`zone-franche-togo` seule, « écart de
+  famille » de votre seed) oblige une PME de droit commun à nommer un référentiel de zone franche pour OUVRIR le
+  module ; recommandation : y admettre `syscohada-revise` (ou aucune famille : `ventes` ne lit pas de référentiel,
+  son barème est le sien, D-1185-8). La preuve de 1185 passe `zone-franche-togo@1.1` (D-1185-12).
 - **→ B (02/12, STORY-1173)** — (1) **servie** par STORY-1151 (#39, `dev` `e366476`) ; (2) **ouverte**, version **0.18.0**. Texte d'origine : (1) `origine` facultative dans `DemandeDeSaisie` (`IMPORT`, `REGLE`,
   `RECURRENTE`, `MODELE`), posée dans la transaction de la saisie ; D pose aujourd'hui `origine: IMPORT` juste après
   `saisir`, par une mise à jour du seul champ du brouillard créé (D-1173-11), et la retirera ; utile aussi à 1203 → 1206.
@@ -1549,6 +1581,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Réponses aux demandes reçues
 
+- **← A (30/11, bloc FE-173 → FE-178), point (6), « installation de l'offre « facturation » chez la PME par le cabinet,
+  sans accord préalable du client » — servi** (STORY-1185 ; ventes #18, `dev` `62e77ef` ; auth #61, `dev` `61a3437`) : le
+  moteur installe `facturation` seule dans l'organisation du cabinet (« Bientôt » sinon : `403 FACTURATION_NOT_ENTITLED`),
+  l'associé l'ouvre par PME (`PUT /facturation/pme/{dossierId}`, « Pas installée » = `etat: NON_OUVERTE` avec
+  `prochainNumero`), sans geste du client. Les types de FE-176 se génèrent de l'OpenAPI vivant de `ventes`. Points (4)
+  et (5) : STORY-1186 → 1189.
+
 - **← C (STORY-1089) demandes 1 et 2 (02/12) — servies** : (1) **prospera-auth-service #62, `dev` `1a22a7d`** (D-L8-2, pendant le prêt) : sept droits `missions:*` au catalogue de tenant, hors du jeton (`droitsHorsJeton` de GET /moi/droits) : `missions:catalogue:gerer`, `missions:mission:consulter|preparer|envoyer` (libellés du manifeste missions de cabinet-service, à la lettre : l'écart avec ceux de C est signalé à C) et, ajoutés par la 1090 de C, `missions:facture:preparer|emettre`, `missions:paiement:saisir` (libellés de C, à revérifier contre le manifeste 0.2.0). Associé et TENANT_ADMIN : les sept ; collaborateur et TENANT_USER : consulter et préparer (mission, facture) ; archiviste et client : aucun (testé rôle par rôle). Catalogue 178 codes. Mutations 2/2 rouges. (2) **prospera-notification-service #102, `dev` `e451619`** : appelant de service `cabinet-service` sur POST /api/v1/service/envois (`JETONS_DE_SERVICE=cabinet-service:<jeton >= 32>`), périmètre limité aux deux clés ; modèles système fr/en `missions-lien-acceptation` (EMAIL ; signataire, cabinet, lien, expireLe) et `missions-code-acceptation` (SMS ; code, minutes), tous deux porteurs de secret (le lien aussi : la garde l'impose ; variables jamais journalisées, testé). Manifeste notification inchangé (ne liste ni modèles ni appelants). Mutations 2/2 rouges. e2e et AppModule non rejoués (Docker). C prévenu par SendMessage.
 
 - **← A (30/11, bloc FE-166 → FE-172), point (2), « routes `/espace-client/…` » — servi** (STORY-1179 ; admin-panel #49,
@@ -1684,7 +1723,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-02, STORY-1185, avant le code)** — `prospera-ventes-service` (D titulaire) : le manifeste
+- **FUSIONNÉ (2026-12-02 : ventes #18 `62e77ef`, auth #61 `61a3437`), conforme à l'annonce (de plus : `DOSSIER_SERVICE_URL`, `refus.nonTraitable`, `facturation:parametres:modifier` à l'associé) ; ANNONCÉ (2026-12-02, STORY-1185, avant le code)** — `prospera-ventes-service` (D titulaire) : le manifeste
   `facturation` **1.3.0** (source `manifestes/facturation.manifest.ts`, cette PR ; copie à l'octet et empreinte dans
   `src/socle/manifestes/sources-des-manifestes.ts`) — `depends: []`, `catalogue`, `pdv`, `paiement` en `enrichiPar`,
   critères C13 réécrits ; la stratégie JWT et la configuration (audience `espace-client` acceptée, client borné) ; les
@@ -2011,7 +2050,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-02, STORY-1185, avant le code) — la facturation de la PME cliente, installée par le moteur**
+- **PUBLIÉ (2026-12-02 : ventes #18 `62e77ef`, auth #61 `61a3437`), conforme à l'annonce (de plus : `400 FACTURE_PME_INVALIDE`, `OUVERTURE_INVALIDE`, `503 FICHE_DU_DOSSIER_INDISPONIBLE` — la fiche légale lue chez `dossier-service`, D-1185-11 ; `facturation:parametres:modifier` à l'associé) ; ANNONCÉ (2026-12-02, STORY-1185, avant le code) — la facturation de la PME cliente, installée par le moteur**
   (fiche `stories/STORY-1185.md`, « Contrat », D-1185-1 → 10) : manifeste `facturation` 1.3.0 sans dépendance dure ;
   sous `/api/v1/facturation/pme/{dossierId}` : `PUT` (ouvrir pour une PME, associé, `facturation:numerotation:administrer` ;
   `{ dernierNumero?, delaiDeReglementJours?, regimeFiscal? }`), `GET` (état, ouvert au client), `POST /factures`
@@ -2568,6 +2607,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **STORY-1185 (02/12)** : (1) **les faits `dossier.*` d'un dossier client ne portent pas la fiche légale** (liste
+  blanche de 1073) : un banc d'intégration qui sème une projection plus riche que les faits ment ; seule la pile l'a
+  vu. (2) **Le catalogue n'OUVRE un module qu'avec un référentiel de sa famille** : le plan reste `EN_ATTENTE`,
+  vérifications déjà `VERT`. (3) **Paramètre par défaut qui avale `undefined`** et **cache des droits par membre**
+  (déjà vus à 1180 et 1065) : revus dans les bancs. (4) **Kafka `unhealthy`** au lever d'un service sur un poste
+  chargé : attendre Kafka sain avant la recette ; **démarrage à froid** de la pile de recette : 15 min, d'où un
+  dépassement des 30 min sous le verrou (B et C prévenus). (5) **Une boucle d'attente sur un fichier de résultat
+  d'un passage précédent** sort aussitôt : vider le fichier ou attendre le « FIN » du bon script. (6) **Éditer un
+  script bash qui tourne** le corrompt : l'arrêter d'abord.
 
 - **STORY-1173 (02/12)** : (1) **`forbidNonWhitelisted` et champs de classe ES2023** : une propriété de DTO sans décorateur
   de validation (la partie `fichier` d'un multipart, gardée pour l'OpenAPI) existe sur l'instance et rend 400 ; un DTO de
