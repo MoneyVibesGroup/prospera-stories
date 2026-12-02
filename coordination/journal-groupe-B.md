@@ -1484,6 +1484,30 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1149 (lot 8, n° 12) — les régularisations de fin de période, et leur contrepassation, annoncé
+  AVANT le code** (fiche `stories/STORY-1149.md`, D-1149-1 → 16). **comptabilité**, routes neuves sous
+  `/api/v1/dossiers/{d}/exercices/{e}` : `POST …/regularisations` `{ nature, periode, compte, libelle, montantHt,
+  montantTva?, service?: { du, au }, tiersId?, pieceId? }` (`ecriture:saisir`, 201 la vue de l'écriture) ;
+  `GET …/regularisations?periode=` (`dossier:consulter`, `{ regularisations: [{ ecriture, contrepassation,
+  rapprochement? }] }`) ; `POST …/regularisations/{ecritureId}/rapprochement` `{ ecritureId? }` (`lettrage:realiser`).
+  Natures `FACTURE_NON_PARVENUE`, `FACTURE_A_ETABLIR`, `CHARGE_CONSTATEE_D_AVANCE`, `PRODUIT_CONSTATE_D_AVANCE`.
+  **Vue de l'écriture, ajouts** : `origine` += **`REGULARISATION`** (énumération `OrigineDEcriture` et filtre
+  `origine` de `GET …/ecritures`) ; bloc `regularisation { nature, periode, compte, montantHt, montantTva?, service?,
+  calcul?: { joursDeService, joursReportes, premierJourReporte, montant }, contrepassation: { date, exerciceId },
+  tiersId? }`. **`POST …/ecritures/{id}/validation`** d'une régularisation crée dans sa transaction la contrepassation
+  **au brouillard** du premier jour de la période suivante (`contrePasse`, `origine: REGULARISATION`, piste
+  `CONTREPASSATION_PROPOSEE`), dans l'exercice suivant au dernier mois (refus de 970 repris s'il n'est pas ouvert au
+  journal). `PUT …/ecritures/{id}` : 409 `REGULARISATION_NON_CORRIGEABLE`. Refus neufs : `COMPTE_ATTENTE_INTERDIT`,
+  `COMPTE_HORS_NATURE`, `PERIODE_DE_SERVICE_REQUISE`, `_INVALIDE`, `_SANS_OBJET`, `TVA_SANS_OBJET`,
+  `REGULARISATION_SANS_OBJET`, `REFERENTIEL_SANS_REGULARISATIONS`, `JOURNAL_DES_OPERATIONS_DIVERSES_ABSENT`,
+  `TIERS_D_UNE_AUTRE_CATEGORIE` ; rapprochement : `REGULARISATION_INTROUVABLE`, `RAPPROCHEMENT_SANS_OBJET`,
+  `FOURNISSEUR_REQUIS`, `FACTURE_RECUE_INTROUVABLE`, `FACTURE_RECUE_DISCORDANTE`, `REGULARISATION_NON_VALIDEE`,
+  `CONTREPASSATION_NON_VALIDEE`, `FACTURES_RECUES_MULTIPLES`, `REGULARISATION_DEJA_RAPPROCHEE`,
+  `FACTURE_DEJA_RAPPROCHEE`. Donnée `regularisations@1` ; collection `rapprochements_de_regularisation` (plan
+  d'effacement). Aucun droit neuf, aucun fait. **A** : types à régénérer (FE-160). **D** : `origine` a une valeur de
+  plus (l'import et les actions en masse la lisent). **Fichiers communs (D-L8-1)** : le manifeste **0.15.0** (une route
+  de lecture ; recopie au catalogue et aux sources) ; `app.module.ts`, `package.json`, migrations inchangés. Rebasée sur
+  `origin/dev` juste avant la fusion.
 - **2026-12-02, STORY-1158 (lot 8, n° 11) — LIVRÉ** (comptabilité #36, `dev` `4052d8c` ; catalogue #114) : conforme à
   l'annonce, sauf : `PERIODE_NON_CLOSE` (409) et `FICHIER_TROP_VOLUMINEUX` (422) existaient déjà (repris, pas neufs).
   Manifeste 0.14.0 recopié au catalogue. **A** : types à régénérer (FE-163). **D** : `src/fichier-des-ecritures/format.ts`

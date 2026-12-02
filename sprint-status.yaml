@@ -510,6 +510,15 @@ reserved_ranges:
       POINTS_A_EXPLIQUER ; manifeste 0.8.0, aucun droit ni fait neuf. Node 24 : 1 182 ; socle grp-b : 6 suites, 99 tests ;
       mutation 18/18 ; compose up sain. Verrou 05:09 → 05:17. D-1148-1 → 14. Lot 8 de B, n° 3. Suivante : STORY-1143.
       NON SLOTTÉE.
+  - range: "STORY-1149"
+    status: "in-progress"
+    owner: "Groupe B, lot 8, n° 12 — les régularisations de fin de période, et leur contrepassation (EPIC-272, 8 points) : prospera-comptabilite-service, platform-catalog-service (manifeste comptabilite 0.15.0)"
+    source_doc: "prospera-stories/stories/STORY-1149.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      Fiche et contrat annoncés avant le code le 2026-12-02 (D-1149-1 → 16). Quatre natures (regularisations@1, SN et
+      SMT), prorata des jours, contrepassation créée au brouillard à la validation (exercice suivant compris),
+      rapprochement de la facture non parvenue, 471 refusé. Lot 8 de B, n° 12. NON SLOTTÉE.
   - range: "STORY-1158"
     status: "done"
     owner: "Groupe B, lot 8, n° 11 — le fichier des écritures, et la preuve qu'il est entier (EPIC-120, 5 points) : prospera-comptabilite-service"
