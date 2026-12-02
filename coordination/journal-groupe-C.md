@@ -316,6 +316,20 @@
     9/9 (services) et 10/10 (fiscal). Verrou 13:05 → 13:15 et 13:21 → 13:24 (deux prises plus tôt rendues aussitôt : chemins
     de Git Bash dans le script), rendu. **B prévenu** (forme du fait, SHA ; STORY-1145 peut partir ; recopie de `paie`
     0.2.0, groupée). Aucun droit neuf. Suivante : **STORY-1170**.
+21. ✅ **STORY-1170 DONE (02/12)** : `prospera-paie-service` **#3** (`dev` `86f1c7d`), annonce #1273 avant le code (`main`
+    `7b20079`). Les ordres de virement des salaires, **produits et jamais exécutés** (doctrine de 341) : le fichier des
+    virements pour la banque et la liste Mobile Money d'une période clôturée (CSV `;`, BOM, CRLF), au net à payer des
+    bulletins figés, coordonnées du salarié bénéficiaire lues à la fiche au moment de la production ; figés (SHA-256),
+    chiffrés au repos, versionnés (mêmes octets ⇒ même version ; coordonnée corrigée ⇒ version suivante) ; jamais un ordre
+    faux (409 avant la clôture, 422 `COORDONNEES_DE_PAIEMENT_MANQUANTES` nommé sans valeur, 422 `RIEN_A_VIRER`, 409
+    `PRODUCTION_CONCURRENTE`) ; garde structurelle « aucune exécution » (routes, dépendances, client de paiement, accès
+    bancaire du payeur). Manifeste `paie` 0.3.0 (trois lectures), aucun fait, aucun droit neuf. D-1170-1 → 16 dans la fiche.
+
+    Preuves : Node 24, unitaires 29 suites, 309 tests, e2e Mongo réel 16/16, lint, tsc, build ; `compose up --wait` sain ;
+    scénario `grp-c` **15/15** (somme = net du livre, fichiers servis à l'octet, version 2 après correction) ; journal 0
+    donnée du banc ; mutations 22/22 (domaine, garde) et 11/11 (service). Verrou en trois passes (dernière jusqu'à
+    14:38), rendu. **B prévenu** (recopie de `paie` 0.3.0, groupée). Suivante : **STORY-1208** (parrainage,
+    `prospera-paiement-service`, worktree `_wt-c-paiement`).
 
 ### Lots 6 et 7
 
@@ -450,6 +464,10 @@ seulement.
   l'a fait) et demande à D toute modification, ici.
 
 ## Demandes aux autres groupes
+
+- **→ B (2026-12-02, STORY-1170) : recopier le manifeste `paie` 0.3.0 au catalogue** (sha256 LF `f8a2c067…`,
+  prospera-stories `7b20079` ; trois routes de lecture neuves, aucun fait ni droit neuf) — **envoyée** à la fusion
+  (paie `dev` `86f1c7d`) ; remplace la recopie de 0.2.0 si elle n'est pas encore faite ; regroupée par B. — ouverte
 
 - **→ B (2026-12-02, STORY-1092) : STORY-1145 peut partir ; recopier le manifeste `paie` 0.2.0** (sha256 LF `8593d74e…`,
   prospera-stories `cc45555`) — **envoyée** à la fusion (forme du fait `paie.periode.cloturee@1`, schéma
@@ -981,6 +999,11 @@ seulement.
 > (§ « ⚠ Communs »).
 
 ## ⚠ Contrats
+
+- **2026-12-02 (STORY-1170), PUBLIÉ** (paie-service #3, `dev` `86f1c7d`) — conforme à l'annonce ; manifeste `paie` 0.3.0
+  inchangé (sha256 `f8a2c0675f2ee6a95a1c9f6317c3aa257e4acdeed1cca59f5b33ae326af661fb`). Précisions : l'aperçu porte en plus
+  `aCompleter` `{ nombre, total, lignes }` (D-1170-13) ; une version renomme tous ses fichiers `-v<N>` (D-1170-14) ; la
+  production rend la vue de l'aperçu et `nouvelleVersion`. **B** prévenu (recopie) ; **A** : formes dans la fiche.
 
 - **2026-12-02 (STORY-1170), ANNONCÉ avant le code** — **les ordres de virement des salaires, produits et jamais
   exécutés** (`prospera-paie-service`, module `paie`). Fiche : `stories/STORY-1170.md` (D-1170-1 → 12). Manifeste **`paie`
