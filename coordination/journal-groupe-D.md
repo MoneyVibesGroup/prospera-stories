@@ -1726,6 +1726,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-02, STORY-1186, avant le code)** — `prospera-ventes-service` (D titulaire) : `src/config/configuration.ts`
+  et `.env.example` (`FACTURATION_DEVIS_LIENS_BASE_URL`, `NOTIFICATION_SERVICE_URL`, `NOTIFICATION_JETON_DE_SERVICE`,
+  `NOTIFICATION_DELAI_MS`), l'invariant `src/acces.invariant.spec.ts` et `src/socle/acces/route-publique.decorator.ts`
+  (la liste exacte des routes publiques admises : le lien de facture de 1065 et les quatre routes du lien de devis,
+  D-1186-10). Collection neuve `facturation_devis_pme`, index unique partiel `devisId` sur `facturation_factures_pme`
+  (index Mongoose, aucune migration). Aucun manifeste, aucune dépendance, aucun Dockerfile.
+  `prospera-notification-service` (D titulaire) : `appelants-de-service.ts` (appelant `ventes-service`),
+  `porteur-de-secret.ts`, le catalogue des modèles système (`facturation-devis-lien`, `facturation-devis-code`, SMS) ;
+  manifeste inchangé. `auth-service` (prêté) : la table des rôles du cabinet (`CLIENT_DIRIGEANT` ←
+  `facturation:proforma:gerer`) et ses gardes. Fiche `stories/STORY-1186.md`.
 - **FUSIONNÉ (2026-12-02 : ventes #18 `62e77ef`, auth #61 `61a3437`), conforme à l'annonce (de plus : `DOSSIER_SERVICE_URL`, `refus.nonTraitable`, `facturation:parametres:modifier` à l'associé) ; ANNONCÉ (2026-12-02, STORY-1185, avant le code)** — `prospera-ventes-service` (D titulaire) : le manifeste
   `facturation` **1.3.0** (source `manifestes/facturation.manifest.ts`, cette PR ; copie à l'octet et empreinte dans
   `src/socle/manifestes/sources-des-manifestes.ts`) — `depends: []`, `catalogue`, `pdv`, `paiement` en `enrichiPar`,
@@ -2053,6 +2063,19 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-02, STORY-1186, avant le code) — le devis et la proforma de la PME, acceptés en ligne, convertis
+  en facture** (fiche `stories/STORY-1186.md`, « Contrat », D-1186-1 → 11) : sous `/api/v1/facturation/pme/{dossierId}`,
+  ouvertes au client : `POST /devis` (brouillon sans numéro, `{ type: DEVIS | PROFORMA, client, lignes, validiteJours? }`),
+  `PUT` et `DELETE /devis/{id}` (brouillon seul), `GET /devis`, `GET /devis/{id}`, `POST /devis/{id}/envoi` (numéro
+  `DEV-` ou `PRO-` de la série de la PME, lien de 7 jours, SMS ; rend l'adresse du lien une fois), `POST /devis/{id}/liens`
+  (remplace le lien), `POST /devis/{id}/annulation`, tous `facturation:proforma:gerer` ; `POST /devis/{id}/facture`
+  (`facturation:facture:emettre`, `Idempotency-Key` ; un devis accepté, une seule fois). Routes publiques
+  `/api/v1/facturation/devis-publics/{jeton}` : `GET`, `POST /code`, `POST /acceptation` `{ code, nom }`, `POST /refus`
+  `{ motif? }`. Vue de la PME `+ devisEnAttente`, `devisATransformer` ; facture de la PME `+ devisId`, `devisNumero`.
+  Refus nommés dans la fiche (`DEVIS_*`, `LIEN_*`, `CODE_*`, `CODES_EPUISES`, `TELEPHONE_DU_CLIENT_MANQUANT`,
+  `ENVOI_DU_CODE_INDISPONIBLE`). Droit (auth, prêté) : `CLIENT_DIRIGEANT` ← `facturation:proforma:gerer` (hors jeton).
+  `notification` : appelant `ventes-service`, modèles SMS `facturation-devis-lien` et `facturation-devis-code`, porteurs
+  de secret. Aucun fait neuf ni changé.
 - **PUBLIÉ (2026-12-02 : ventes #18 `62e77ef`, auth #61 `61a3437`), conforme à l'annonce (de plus : `400 FACTURE_PME_INVALIDE`, `OUVERTURE_INVALIDE`, `503 FICHE_DU_DOSSIER_INDISPONIBLE` — la fiche légale lue chez `dossier-service`, D-1185-11 ; `facturation:parametres:modifier` à l'associé) ; ANNONCÉ (2026-12-02, STORY-1185, avant le code) — la facturation de la PME cliente, installée par le moteur**
   (fiche `stories/STORY-1185.md`, « Contrat », D-1185-1 → 10) : manifeste `facturation` 1.3.0 sans dépendance dure ;
   sous `/api/v1/facturation/pme/{dossierId}` : `PUT` (ouvrir pour une PME, associé, `facturation:numerotation:administrer` ;
@@ -2306,6 +2329,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Questions à l'utilisateur ou au PO
 
+- **Q-D-51 (2026-12-02, STORY-1186, choix par défaut appliqué) — le client de la PME qui refuse un devis saisit-il le
+  code SMS ?** Défaut : non — le lien est le secret porté à son téléphone, refuser n'engage rien et le dirigeant peut
+  refaire un devis ; l'acceptation, elle, exige le code (D-1186-5).
 - **Q-D-50 (2026-12-02, STORY-1185, choix par défaut appliqué) — les trois dépendances dures de `facturation`
   (`catalogue`, `pdv`, `paiement`, validées le 12/11) passent-elles en `enrichiPar` ?** Défaut : oui (manifeste 1.3.0) —
   sinon l'offre « facturation » installe tout le distributeur chez une PME ; le distributeur les garde par `commande`.
