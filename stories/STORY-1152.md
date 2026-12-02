@@ -1,6 +1,7 @@
 # STORY-1152 : Les travaux d'inventaire, dans l'ordre, avant la centralisation
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-02). Lot 8 de B, n° 15,
+Status: done — **livrée le 2026-12-02** : comptabilité **#41** (`dev` `dc8c6e9`), catalogue **#119** (`dev` `4ac99ca`),
+source du manifeste stories **#1234** (`main` `2a5ed2c`) ; fiche et contrat annoncés avant le code (stories **#1231**). Lot 8 de B, n° 15,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 15 ; identifiant réservé le 26/11, D-L8B-1. Clôt EPIC-272.
 
 **Épic :** EPIC-272 · **Points :** 5 · **Dépôt :** `prospera-comptabilite-service` (dossier neuf
@@ -151,6 +152,44 @@ recopie au catalogue et aux sources.
   clôture refuse avec les étapes nommées (D-1152-8).
 - Routes « à confirmer » : `GET …/travaux-inventaire` sous l'exercice ; `TRAVAUX_INVENTAIRE_INCOMPLETS` sur `POST
   …/cloture`.
+
+## Livraison (2026-12-02)
+
+- **comptabilité #41** : `dev` **`dc8c6e9`** (avec `7873f74`), `headRefOid` `133b5e8`, arbres identiques ; rebasée sur
+  `f3db4eb` (STORY-1173 de D, #40, fusionnée avant) : manifeste **0.19.0** (0.18.0 est celui de 1173 ; la branche
+  poussée d'abord, `MNV-1152`, a été remplacée par `MNV-1152-b`, sans push forcé). **catalogue #119** : `dev` `4ac99ca`
+  (`comptabilite` 0.19.0, qui porte aussi le droit et les quatre lectures de 1173 : demande (2) de D servie ;
+  `financement` de C non recopié). **stories #1234** : source du manifeste 0.19.0 (`main` `2a5ed2c`).
+- Dossier `src/travaux-inventaire` : la table et les règles pures (`travaux.ts`), la collection (`travaux.schema.ts`),
+  `GardeDesTravaux` (l'état relu, servi au module de la clôture et au service), le service, le contrôleur, les corps.
+  `GardeDesProvisions.nonRevus` (la règle de D-1151-8 en lecture ; `exigerLaRevue` inchangé). `origine` += `IMPOT`,
+  bloc `impot` sur l'écriture ; `IMPOT_NON_CORRIGEABLE` dans `BrouillardService.corriger`.
+
+### Preuves
+
+- Node 24 (image `verification`, depuis `origin/MNV-1152-b` `133b5e8`) : **114/114 suites, 1 744 tests** (3 ignorés).
+- `docker compose up` sain ; socle sur pile `grp-b` neuve : **`travaux-inventaire` 4/4** (neuve : les huit étapes et
+  leurs refus ; stock lié par ses comptes, avance rattachée à la main, sans objet, aucune opération, provisions par la
+  revue ; résultat avant impôt 4 300 000 ; impôt 1 290 000 en 891 / 441, une seule à la fois, non corrigeable ;
+  résultat net 3 010 000 ; la preuve qui tombe : autre résultat, impôt contre-passé puis reproposé en 895, revue à
+  refaire), **`cloture` 31/31** (les travaux déclarés avant de centraliser, et le refus `TRAVAUX_INVENTAIRE_INCOMPLETS`),
+  `provisions` 6/6, `ecritures` 19/19, `instance` 12/12 (plan d'effacement, première passe).
+- Première passe (`c50913b`) : `travaux-inventaire` 1/4 — une déclaration ne lisait pas les écritures qu'elle
+  rattachait (`ECRITURE_NON_LIABLE` à tort ; voir « Pièges » du journal) ; corrigé (`0abc6f3`), 4/4 ensuite. `cloture`
+  30/31 : la course D-970-10 (dix lettrages), rouge connue sous la charge (la mutation tournait) ; 31/31 seule.
+- Mutation : **49/49** sur la logique neuve (table, liens, résultats, statut, état, garde, déclaration, impôt, corps),
+  un à la fois ; quatre survivants au premier tour, tués par quatre cas de plus.
+- Unitaires Node 25 : `travaux.spec` 21, `travaux.dto.spec` 2 ; lint des fichiers touchés, `tsc` 0. Catalogue :
+  `manifeste` 99/99 ; garde contre `origin/main` : rouge sur `financement` seul (attendu).
+- **Verrou Docker** 05:30 → 05:42 et 05:48 → 05:58, rendu, aucun conteneur `grp-b` ; C et D prévenus.
+
+### Écarts à l'annonce
+
+- Manifeste **0.19.0** (1173 a fusionné avant, en 0.18.0).
+- Les refus de l'impôt sur un mois clos et sur un compte absent du plan sont ceux de la saisie : 422 `PERIODE_CLOSE`,
+  `COMPTE_INCONNU`, `COMPTE_SANS_RACINE`, `COMPTE_DESACTIVE` ; `JOURNAL_DES_OPERATIONS_DIVERSES_ABSENT` est un 409.
+- Un `PUT` qui déclare `PROVISIONS` faite sans revue à jour : 409 `REVUE_DES_PROVISIONS_MANQUANTE` (la garde de 1151).
+- `ECRITURE_NON_LIABLE` refuse aussi une écriture contre-passée ou une contre-passation.
 
 ## Nommé pour plus tard
 
