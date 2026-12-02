@@ -97,13 +97,19 @@
 //   dossier passe `REMIS` à la première remise, `REFUSE` quand toutes les banques ont refusé. Écrire = `valider` (fournir
 //   un complément : `preparer`) ; lire (`…/suivi`, `…/suivi/comparatif`) = `consulter`. Les montants lus des états du
 //   Bilan (unités mineures) sont rendus en francs à la frontière du module. Aucun droit neuf, aucun fait.
+// - Les conditions préalables et le décaissement (STORY-1108, amendement 0.12.0) : les conditions de l'offre retenue,
+//   levées une à une avec leur pièce (rangée chez document-service, cible `CONDITION`) ou un motif ; le décaissement
+//   (date, montant, première échéance calculée par l'échéancier de 1084) refusé tant qu'une condition reste ouverte
+//   (409 `CONDITIONS_OUVERTES`), qui fait passer la banque et le dossier `DECAISSE` en une écriture ; le choix du client
+//   ne s'annule plus dès qu'une condition est levée. Lever = `preparer` ; ajouter, rouvrir, décaisser = `valider` ; lire
+//   (`…/suivi/{banqueId}/conditions`) = `consulter`. Aucun droit neuf, aucun fait.
 // - Montants entiers en FCFA (NFR-3) ; aucune transmission à la banque (D-SC-2) : le cabinet remet le document figé.
 // - Le catalogue ne connaît pas encore ce module (copie des manifestes en retard, STORY-977) : tant qu'il ne publie
 //   aucun état pour `financement`, la garde refuse tout (fermé, voulu).
 
 export const MANIFESTE_FINANCEMENT = {
   code: 'financement',
-  version: '0.11.0',
+  version: '0.12.0',
 
   // C1 : bilan est une dépendance DURE. Le dossier de financement lit les états validés (historique), le prévisionnel
   // (scénario retenu, STORY-1084) et l'analyse (indicateurs) du module Bilan, dans le même service.
@@ -185,6 +191,7 @@ export const MANIFESTE_FINANCEMENT = {
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/banques/{banqueId}/dossier/xlsx', // STORY-1086
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/suivi', // STORY-1107
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/suivi/comparatif', // STORY-1107
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/suivi/{banqueId}/conditions', // STORY-1108
   ],
 
   // C13, point 7 (chemins vus par le service). À créer : l'effacement de l'organisation passe aujourd'hui par celui de

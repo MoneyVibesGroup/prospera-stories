@@ -1,6 +1,6 @@
 # STORY-1108 : Les conditions préalables à lever et le décaissement
 
-Status: ready-for-dev — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
+Status: in-progress (2026-12-02, groupe C, lot 8, n° 14) — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
 (PR #741). Non slottée : à placer au prochain plan.
 
 **Service :** `prospera-bilan-service`, module `financement` · **Points :** 3
@@ -63,6 +63,68 @@ son montant, et la première échéance du client.
   après décaissement), `CONFLIT_CONCURRENT`, 422 `PIECE_OU_MOTIF_REQUIS`, `MONTANT_DECAISSE_SUPERIEUR`, `DATE_INCOHERENTE`.
 - **D-1108-6 — Piste d'audit** : `FINANCEMENT_SUIVI_BANQUE` (STORY-1107) avec `geste` = `CONDITION_LEVEE`, `CONDITION_ROUVERTE`,
   `DECAISSEMENT`. Le manifeste M49 passe en 0.3.0 avec la lecture des conditions en lecture seule.
+
+## Décisions du groupe C avant le code (2026-12-02, lot 8) — D-1108-7 → 18
+
+STORY-1107 a posé le suivi par banque (D-1107-12 → 26) ; ces décisions recalent la fiche sur lui, sans en changer
+l'esprit.
+
+- **D-1108-7 — Le stockage, sans migration** (comme D-1107-12). Les conditions vivent dans le suivi de la banque
+  (`suiviBanques[].conditions`), sous le compteur `revisionSuivi` (deux gestes en même temps : `409 CONFLIT_CONCURRENT`).
+  **Absentes ⇒ lues depuis l'offre** (`offre.conditionsPrealables`, STORY-1107), identifiants `offre-1`, `offre-2`… dans
+  l'ordre de l'offre ; la première écriture les range telles quelles. Une condition ajoutée reçoit un identifiant neuf.
+  Le libellé est celui que le cabinet a saisi (les valeurs de la maquette vivent dans les tests) : rien n'est généré
+  depuis le projet. 20 conditions au plus par banque (`422 CONDITIONS_TROP_NOMBREUSES`, `details.max`).
+- **D-1108-8 — Les dates** (`AAAA-MM-JJ`, D-1107-20) : `leveeLe` et la date du décaissement ne sont jamais dans le futur
+  ni avant **la date de la réponse de la banque retenue** (le choix du client n'a pas de date saisie : c'est l'instant
+  de son écriture) ; le décaissement n'est pas non plus avant la dernière condition levée. Sinon `422 DATE_INCOHERENTE`
+  (`details.champ`, `details.auPlusTot`).
+- **D-1108-9 — La pièce** : elle se dépose par `POST …/documents` (contrat de 1104 et de l'adaptateur de 1104 bis :
+  rangée chez document-service), cible `CONDITION`, `cibleId` = la condition d'une banque retenue (`OFFRE_RETENUE` ou
+  `DECAISSE` ; sinon `404 CIBLE_INTROUVABLE`) ; un second dépôt fait passer le premier `REMPLACE` (historique). Lever :
+  corps `{ leveeLe, documentId?, sansPieceMotif? }` ; `documentId` doit être le document courant de cette condition
+  (`404 DOCUMENT_INTROUVABLE` sinon) ; sans pièce, un `sansPieceMotif` de 10 à 300 caractères ; ni l'un ni l'autre :
+  `422 PIECE_OU_MOTIF_REQUIS`. La pièce gagne quand les deux sont donnés (le motif n'est pas gardé). La lecture rend
+  `document` (la pièce retenue à la levée) et `piece` (le document courant de la cible, avec son nom, son type et sa
+  taille), pour voir la pièce remplacée sans perdre la preuve.
+- **D-1108-10 — Lever une condition déjà levée, rouvrir une condition ouverte** : rien ne change (200), comme un
+  complément déjà fourni (D-1107-16). Rouvrir : `DELETE …/lever { motif }` (10 à 500, `422 MOTIF_REQUIS`).
+- **D-1108-11 — Où l'on écrit** : ajouter, lever, rouvrir et décaisser exigent la banque `OFFRE_RETENUE` (`409
+  ETAT_BANQUE_INTERDIT`, `details.depuis`, `details.vers`), donc un dossier `ACCORDE` (D-1107-8 sinon :
+  `DOSSIER_NON_PRET`, `DOSSIER_NON_MODIFIABLE_SUIVI`). **Après le décaissement**, tout geste sur les conditions et tout
+  second décaissement répondent `409 DECAISSEMENT_FAIT` (jugé avant `DOSSIER_NON_MODIFIABLE_SUIVI`) ; la pièce reste
+  remplaçable (historique gardé, la levée ne bouge pas).
+- **D-1108-12 — Le choix verrouillé** (D-1107-7, D-1107-19) : annuler le choix répond `409 CHOIX_VERROUILLE` dès
+  qu'une condition de la banque retenue est levée (`details.conditionsLevees`), comme après le décaissement ; le geste
+  `ANNULER_CHOIX` n'est alors plus proposé.
+- **D-1108-13 — Le décaissement** (`POST /suivi/{banqueId}/decaissement { date, montant }`, valider), jugé dans cet
+  ordre : dossier, banque, conditions ouvertes (`409 CONDITIONS_OUVERTES`, `details.conditions` = les libellés
+  restants), montant (`422 MONTANT_DECAISSE_SUPERIEUR`, `details.accorde`), dates. Effets **en une écriture
+  conditionnelle** : la banque passe `DECAISSE` avec `decaissement: { date, montant, premiereEcheance }` ; le dossier
+  passe `ACCORDE` → `DECAISSE` (effet, `FINANCEMENT_ETAT_CHANGE` avec `effetDeBanque`, ligne dans `transitions[]`) ;
+  `accord` ne change pas.
+- **D-1108-14 — La première échéance** (D-1108-4) : l'échéancier de 1084 (échéances constantes, mensuel) sur le montant
+  décaissé, avec le taux, la durée et le différé de l'offre retenue, début = la date du décaissement ; sa première
+  ligne : `{ date, montant, interets, capital, differe }`. Référence : 01/04/2026, 22 000 000 à 11,5 %, 48 mois ⇒
+  01/05/2026, **573 958**.
+- **D-1108-15 — La piste d'audit sans fichier commun** (amende D-1108-6, comme D-1107-17) : chaque geste est un pas du
+  suivi de la banque (`CONDITION_AJOUTEE`, `CONDITION_LEVEE`, `CONDITION_ROUVERTE` : `depuis` = `vers` =
+  `OFFRE_RETENUE` ; `DECAISSEMENT`), écrit `FINANCEMENT_MODIFIE` avec `projet: 'SUIVI_BANQUE'`, `geste`, `banque`,
+  `conditionId` ; `audit.enums.ts` (commun) ne change pas.
+- **D-1108-16 — La lecture** : `GET /suivi/{banqueId}/conditions` rend `{ financementId, banqueId, etat, conditions[],
+  ouvertes, decaissement }`, chaque condition `{ id, libelle, origine (OFFRE ou AJOUTEE), levee, leveeLe, leveePar,
+  document, sansPieceMotif, piece }` ; une banque sans offre rend une liste vide. `GET /suivi` rend aussi, par banque,
+  `conditions` et `decaissement` ; les gestes permis gagnent `AJOUTER_CONDITION`, `LEVER_CONDITION`,
+  `ROUVRIR_CONDITION`, `DECAISSER`.
+- **D-1108-17 — Les droits** (D-1108-5) : lire = `consulter` ; lever = `preparer` ; ajouter, rouvrir, décaisser =
+  `valider`. Aucun droit neuf.
+- **D-1108-18 — Le contrat** : les routes de D-1108-5 ; refus neufs : 404 `CONDITION_INTROUVABLE` ; 409
+  `CONDITIONS_OUVERTES`, `DECAISSEMENT_FAIT` ; 422 `PIECE_OU_MOTIF_REQUIS`, `MONTANT_DECAISSE_SUPERIEUR`,
+  `CONDITIONS_TROP_NOMBREUSES` ; repris : `ETAT_BANQUE_INTERDIT`, `CHOIX_VERROUILLE`, `CONFLIT_CONCURRENT`,
+  `DATE_INCOHERENTE`, `MOTIF_REQUIS`, `DOCUMENT_INTROUVABLE`, `CIBLE_INTROUVABLE`. La cible `CONDITION` des documents
+  est résolue. Manifeste M49 **0.12.0** (et non 0.3.0) : `GET /suivi/{banqueId}/conditions` dans `routesLectureSeule` ;
+  aucun droit neuf, aucun fait. Fichiers communs (D-L8-1) : la copie du manifeste et `ORIGINE.json` ; aucune dépendance,
+  aucune migration, aucune collection neuve, aucun contrôleur neuf.
 
 ## Critères d'acceptation
 
