@@ -511,14 +511,19 @@ reserved_ranges:
       mutation 18/18 ; compose up sain. Verrou 05:09 → 05:17. D-1148-1 → 14. Lot 8 de B, n° 3. Suivante : STORY-1143.
       NON SLOTTÉE.
   - range: "STORY-1158"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe B, lot 8, n° 11 — le fichier des écritures, et la preuve qu'il est entier (EPIC-120, 5 points) : prospera-comptabilite-service"
     source_doc: "prospera-stories/stories/STORY-1158.md"
     reserved_on: "2026-11-26"
     note: >-
-      Fiche et contrat annoncés avant le code le 2026-12-01 : export CSV et XLSX gardé et retéléchargeable (format
-      prospera-fichier-des-ecritures 1.0.0, lu par l'import de D, 1173), SHA-256 ancré dans la piste, vérification qui
-      rapproche les écritures validées ; droit neuf comptabilite:ecritures:exporter (→ D). Lot 8 de B, n° 11, avancée.
+      🏁 DONE le 2026-12-02 — comptabilité #36 (dev 4052d8c), catalogue #114 (dev 44df58a, comptabilite 0.14.0) ;
+      fiche et contrat annoncés avant le code (stories #1209), source du manifeste #1211. Format
+      prospera-fichier-des-ecritures 1.0.0 et son lecteur (lu par l'import de D, 1173) ; export CSV ou XLSX gardé et
+      retéléchargeable à l'octet, SHA-256 ancré dans la piste (admis sur une chaîne scellée), preuve en texte ; la
+      vérification rapproche les écritures validées (ECRITURE_ABSENTE, ALTEREE, HORS_PISTE). Droit
+      comptabilite:ecritures:exporter (servi par D, auth #59). Node 24 : 100/100 suites, 1 535 tests ; socles
+      fichier-des-ecritures 12/12, validation, periodes, lettrage, balance verts ; mutation 26/26. Verrou 00:16 → 00:29.
+      D-1158-1 → 13. Lot 8 de B, n° 11. Suivante : STORY-1149.
   - range: "STORY-1156"
     status: "done"
     owner: "Groupe B, lot 8, n° 10 — les relevés de mobile money, profil déclaré par le cabinet (EPIC-273, 5 points, amendée D-L8-12) : balance-service"

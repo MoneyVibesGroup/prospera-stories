@@ -373,6 +373,25 @@
       relevés réels (geste de l'utilisateur, plan §7 point 4) : les deux profils tout faits, le PDF, la grille des
       frais et la TAF, le rattachement par numéro marchand. « → A » ci-dessous. Rituel : aucune demande neuve à B.
 
+
+  - **11 — STORY-1158 (02/12) — faite** : le fichier des écritures, et la preuve qu'il est entier (avancée pour 1173 de D).
+    - **comptabilité #36** (`dev` **`4052d8c`**, `headRefOid` `8aeafb4`, arbres identiques) ; **catalogue #114** (`dev`
+      **`44df58a`**, `comptabilite` 0.14.0 seul ; `financement` 0.10.0 de C non recopié) ; source du manifeste stories
+      **#1211** (`main` `61221c3`). Annonce et fiche avant le code : stories **#1209** (`main` `71800b0`).
+    - Format `prospera-fichier-des-ecritures` 1.0.0 (CSV UTF-8 avec BOM, `;`, CRLF, RFC 4180, 17 colonnes) et son
+      lecteur, réutilisé par l'import de D ; export CSV ou XLSX de l'exercice clôturé, des mois clos ou d'un mois clos,
+      gardé (gzip, ajout seul) et retéléchargeable à l'octet ; SHA-256, totaux, tête de la piste ; entrée
+      `FICHIER_DES_ECRITURES_EXPORTE` (qui porte l'empreinte), admise sur une chaîne scellée ; preuve en texte, format
+      joint. `…/piste/verification` rapproche chaque écriture validée de son entrée (`ECRITURE_ABSENTE`, `_ALTEREE`,
+      `_HORS_PISTE`, `derniereDateConnue`). Droit `comptabilite:ecritures:exporter` (servi par D, auth #59).
+    - **Preuves** : Node 24 (image `verification`) 100/100 suites, 1 535 tests ; `compose up` sain ; socle `grp-b` :
+      `fichier-des-ecritures` 12/12 (repasse après correction du test), `validation` 28/28, `periodes` 15/15, `lettrage`
+      26/26, `balance` 18/18 ; mutation 26/26 ; catalogue `manifeste` 94/94, garde rouge sur `financement` seul (attendu) ;
+      lint, `tsc` 0.
+    - **Verrou Docker** 00:16 → 00:26, 00:26 → 00:29 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. D prévenu de la
+      forme (annonce, fusion). Décisions D-1158-1 → 13. FE-163 : écarts 3, 4, 5, 6 répondus. « → A » ci-dessous.
+      Rituel : aucune demande neuve à B (la demande « → D » de 1158 servie par D le 02/12).
+
 ### Lots 1 à 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-B-archives.md` (§ « État — lots 1 à 7 »), pour alléger
@@ -593,8 +612,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
-- **→ D (01/12, STORY-1158) : `auth-service` (prêté à D) — attribuer `comptabilite:ecritures:exporter`** — ouverte, non
-  bloquante pour le code. Droit déclaré au manifeste `comptabilite` 0.14.0 (source `manifestes/comptabilite.manifest.ts`,
+- **→ D (01/12, STORY-1158) : `auth-service` (prêté à D) — attribuer `comptabilite:ecritures:exporter`** — ✅ **servie
+  par D le 02/12** (auth-service **#59**, `dev` `8cb216a` ; docs #1210, `main` `4798644` : `CAB_ASSOCIE` seul, hors du
+  jeton, `droitsHorsJeton` de `GET /moi/droits`, libellé « Exporter le fichier des écritures »). Texte d'origine : Droit déclaré au manifeste `comptabilite` 0.14.0 (source `manifestes/comptabilite.manifest.ts`,
   recopiée au catalogue par B) ; à **`CAB_ASSOCIE` seul**, hors du jeton, comme `comptabilite:periode:cloturer` (FE-163,
   question 1 : le fichier part chez le contrôleur ; D-1158-8), libellé proposé « Exporter le fichier des écritures ». Il
   garde l'export et le retéléchargement du fichier ; sans lui, ces deux routes rendent 403 `DROIT_INSUFFISANT`.
@@ -603,6 +623,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `src/fichier-des-ecritures/format.ts` de la comptabilité porte les colonnes et le lecteur
   (`lireLeFichierDesEcritures`), et `FichiersDesEcrituresService.parEmpreinte` retrouve un fichier exporté par son
   SHA-256 (FE-169, point 5). Une forme neuve changerait la version, jamais le sens de la 1.0.0.
+- **→ A (02/12, STORY-1158) : FE-163 (le fichier des écritures, la preuve, la vérification) — servie par la
+  comptabilité, débloquée** (comptabilité #36, `dev` `4052d8c` ; appel direct, rien à relayer) : `POST
+  …/exercices/{e}/fichiers-des-ecritures` `{ format: CSV | XLSX, periode? }` (l'associé : `comptabilite:ecritures:exporter`),
+  vue JSON (empreinte, nombres, totaux, `tete`, `entree`, `exerciceClos`, `au`) ; liste, un export, `/contenu` (le
+  fichier), `/preuve` (texte) ; `GET …/fichiers-des-ecritures/format` ; `…/piste/verification` : `ecritures`,
+  `rupture.derniereDateConnue`, `rupture.ecriture`, motifs `ECRITURE_*` (phrases à l'écran, jamais le code). Sans mois
+  clos : 409 `AUCUNE_PERIODE_CLOSE` (« rien à exporter »). Types à régénérer. Les anomalies (1157) restent à venir.
 - **→ A (01/12, STORY-1156) : FE-162 (relevé de l'opérateur, attendu 4) — servie par balance, débloquée** (balance #185,
   `dev` `95ce641`) : profil déclaré par `POST|PATCH /api/v1/dossiers/{d}/imports/profils` (`formatDate`,
   `separateurDecimal`, `mappingColonnes.frais`, `mappingColonnes.commissions`) ; import par `POST
@@ -1457,6 +1484,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1158 (lot 8, n° 11) — LIVRÉ** (comptabilité #36, `dev` `4052d8c` ; catalogue #114) : conforme à
+  l'annonce, sauf : `PERIODE_NON_CLOSE` (409) et `FICHIER_TROP_VOLUMINEUX` (422) existaient déjà (repris, pas neufs).
+  Manifeste 0.14.0 recopié au catalogue. **A** : types à régénérer (FE-163). **D** : `src/fichier-des-ecritures/format.ts`
+  et `FichiersDesEcrituresService.parEmpreinte` sur `dev`.
 - **2026-12-01, STORY-1158 (lot 8, n° 11) — le fichier des écritures, et la preuve qu'il est entier, annoncé AVANT le
   code** (fiche `stories/STORY-1158.md`, D-1158-1 → 13). **comptabilité**, routes neuves sous `/api/v1/dossiers/{d}` :
   `POST …/exercices/{e}/fichiers-des-ecritures` `{ format: CSV | XLSX, periode?: AAAA-MM }` (droit **neuf**
@@ -1840,6 +1871,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **Une écriture glissée en base par un test heurte les index uniques du journal** (STORY-1158, socle) : une copie
+  d'une écriture validée garde `rangProvisoire` et `rang` (index `un_numero_provisoire_par_journal_v2`,
+  `un_numero_definitif_par_journal`) : E11000. Lui donner des numéros libres (9999) avant `insertOne`.
 - **Heredoc long et apostrophes typographiques** (STORY-1156) : deux scripts Python passés par `python - <<'EOF'` dans
   l'outil Bash ont échoué (« unexpected EOF while looking for matching `'` ») alors que le délimiteur était cité.
   Écrire le script dans le scratchpad avec l'outil d'écriture, puis `python -I <fichier>`.

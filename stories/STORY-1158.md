@@ -1,6 +1,6 @@
 # STORY-1158 : Le fichier des écritures, et la preuve qu'il est entier
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-01). Lot 8 de B, n° 11,
+Status: done — **livrée le 2026-12-02** : comptabilité **#36** (`dev` `4052d8c`), catalogue **#114** (`dev` `44df58a`) ; fiche et contrat annoncés avant le code (stories **#1209**). Lot 8 de B, n° 11,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 11 (**avancée** : sa forme est celle que lit l'import de D,
 STORY-1173, plan §3 ligne 14 et §6) ; identifiant réservé le 26/11, D-L8B-1.
 
@@ -135,6 +135,39 @@ les cinq routes de lecture en lecture seule. **Fichiers communs (D-L8-1)** : `ap
 L'empreinte publiée avec le fichier et la tête de la piste : la vue de l'export. 5. XLSX : livré, empreinte stable par
 retéléchargement (D-1158-5). 6. Le droit d'export : `comptabilite:ecritures:exporter` (D-1158-8) ; le droit de lever une
 anomalie : 1157. Écarts 2, 7 → 11 : hors de 1158 (1157, A, C).
+
+## Livraison (2026-12-02)
+
+- **comptabilité #36** (`dev` **`4052d8c`**, `headRefOid` `8aeafb4`, arbres identiques) ; **catalogue #114** (`dev`
+  **`44df58a`**, `comptabilite` 0.14.0 seul ; `financement` 0.10.0 de C non recopié) ; source du manifeste : stories
+  **#1211** (`main` `61221c3`). Fiche et contrat annoncés avant le code : stories **#1209** (`main` `71800b0`).
+- **Droit** `comptabilite:ecritures:exporter` attribué par D à `CAB_ASSOCIE` seul, hors du jeton (auth #59, `dev`
+  `8cb216a` ; docs #1210).
+
+### Preuves
+
+- Node 24 (image `verification`, archive de la branche) : **100/100 suites, 1 535 tests** (3 ignorés). Node 25 local :
+  les 4 rouges connus du poste (Kafka, chemins) et la copie de la source, verte une fois la source fusionnée.
+- `docker compose up` sain (pile `grp-b` neuve, image du service reconstruite).
+- Socle `grp-b` : **`fichier-des-ecritures` 12/12** (neuve : refus, droits, export CSV et XLSX, retéléchargement à
+  l'octet, relecture par le lecteur de l'import, un mois clos, liste et preuve, ajout seul ; vérification : écriture
+  retirée au milieu → `ECRITURE_ABSENTE`, total changé → `ECRITURE_ALTEREE`, écriture glissée → `ECRITURE_HORS_PISTE`,
+  entrée de l'export retirée → `TETE_DISCORDANTE`, chaque fois remise → intacte) ; `validation` 28/28, `periodes` 15/15,
+  `lettrage` 26/26, `balance` 18/18 (les suites qui lisent `…/piste/verification`).
+- Mutation : **26/26** (22/24 au premier passage ; deux survivants tués par deux cas ajoutés, deux mutants réécrits pour compiler, puis 4/4) sur la logique neuve (rapprocheur, périmètre, ordre, lettrage, totaux, écriture et lecture du CSV,
+  geste `EXPORTER` sous le sceau).
+- Catalogue : suites `manifeste` 94/94 ; garde contre `main` : seul `financement` (0.10.0 de C, non servi) diverge.
+- Lint, prettier, `tsc` 0.
+- **Verrou Docker** 00:16 → 00:26 (image, unitaires Node 24, pile, cinq socles), 00:26 → 00:29 (repasse du socle neuf
+  après correction du test) ; rendu, aucun conteneur `grp-b` ; C et D prévenus.
+
+### Écarts à l'annonce
+
+- `PERIODE_NON_CLOSE` (409) et `FICHIER_TROP_VOLUMINEUX` (422) existaient déjà (1147, import) : repris tels quels, pas
+  neufs ; seuls `AUCUNE_PERIODE_CLOSE` et `FICHIER_DES_ECRITURES_INTROUVABLE` sont neufs.
+- La preuve se télécharge en `text/plain` (`<nom>.preuve.txt`) avec CRLF.
+- Non prouvé de bout en bout : l'export d'un exercice **clôturé** (970) — le geste `EXPORTER` sous le sceau est prouvé
+  par les unitaires (`sceau.spec`) et la mutation ; le socle ne clôture pas d'exercice.
 
 ## Hors périmètre
 
