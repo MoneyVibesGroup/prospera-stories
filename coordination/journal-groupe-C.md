@@ -907,7 +907,9 @@ seulement.
 - **2026-12-02 (STORY-1090), ANNONCÉ avant le code** — **les factures d'honoraires et leur encaissement**
   (`prospera-cabinet-service`, dossier `src/modules/honoraires/`, sous la garde et le manifeste `missions`). Fiche :
   `stories/STORY-1090.md` (D-1090-1 → 18). Manifeste **`missions` 0.2.0** (sha256 LF
-  `6e7cf8593e0d437d98017e1120f1c71bdf2b9bc66ed0ccad4b194221564aed27`) : **trois droits** `missions:facture:preparer`,
+  `6e7cf8593e0d437d98017e1120f1c71bdf2b9bc66ed0ccad4b194221564aed27` ; amendé avant le code le même jour, docs
+  #1249 bis : la lecture `GET /reglages-facturation/comptes` en lecture seule, sha256 LF
+  `e379f93fbd1cba7149728bb676d80351ad5fd3a57d72e06e82b7bcffbf9d6279`) : **trois droits** `missions:facture:preparer`,
   `missions:facture:emettre`, `missions:paiement:saisir` ; **trois faits publiés** `missions.facture.emise@1`,
   `missions.avoir.emis@1`, `missions.encaissement.saisi@1` (clé `dossierId`, schémas dans `contrat/schemas/`) ; **un fait
   consommé** `paiement.encaissement.affecte@1` (source `HONORAIRE` seulement) ; `enrichiPar: ['notification', 'paiement']` ;

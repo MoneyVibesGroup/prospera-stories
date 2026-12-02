@@ -117,6 +117,7 @@ export const MANIFESTE_MISSIONS = {
     'GET /api/v1/cabinet/dossiers/{dossierId}/avoirs/{avoirId}/pdf',
     'GET /api/v1/cabinet/factures',
     'GET /api/v1/cabinet/facturation/synthese',
+    'GET /api/v1/cabinet/reglages-facturation/comptes',
   ],
 
   // C13, point 7 (chemins vus par le service). À créer.
