@@ -336,6 +336,13 @@ reserved_ranges:
       (« Relancer maintenant »), demande satisfaite ; lecture croisée ; objets RFC 2047 ; SMS jusqu'à l'envoi routé.
       9/9 tests, BILAN-1180 58/58, 0 secret sur 39 dans six journaux. Profil : TRUSTED_PROXIES en CIDR (D-1179-12).
       Suivante : STORY-1173.
+  - range: "STORY-1173"
+    status: "in-progress"
+    owner: "Groupe D, lot 8 n° 14 — l'import d'écritures depuis un fichier d'échange (comptabilité, dossier import-ecritures ; auth-service prêté pour le droit ; EPIC-277, 8 points)"
+    source_doc: "prospera-stories/stories/STORY-1173.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      Annoncée avant le code le 2026-12-02 (fiche D-1173-1 → 14, journal de D « ⚠ Contrats », « ⚠ Communs »).
   - range: "STORY-1179"
     status: "done"
     owner: "Groupe D, lot 8 n° 8 — l'API mobile de la PME (BFF admin-panel, dossier espace-client ; notification : la cloche du client ; EPIC-278, 8 points)"
