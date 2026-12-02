@@ -397,6 +397,13 @@ reserved_ranges:
       instant, canal, deux empreintes), conversion en facture sans ressaisie (un devis, une facture). Node 24 unit 72/72,
       e2e 2/2, int 20/20 (devis 7/7, 10 conversions concurrentes ⇒ 1 facture) ; mutations 12/12 + 8/8 ; compose grp-d sain.
       Suivante : STORY-1187.
+  - range: "STORY-1187"
+    status: "in-progress"
+    owner: "Groupe D, lot 8 n° 17 — les factures récurrentes de la PME (prospera-ventes-service ; EPIC-280, 5 points)"
+    source_doc: "prospera-stories/stories/STORY-1187.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      En cours le 2026-12-02 — fiche et contrat annoncés avant le code (D-1187-1 → 12, Q-D-52).
   - range: "STORY-1179"
     status: "done"
     owner: "Groupe D, lot 8 n° 8 — l'API mobile de la PME (BFF admin-panel, dossier espace-client ; notification : la cloche du client ; EPIC-278, 8 points)"
