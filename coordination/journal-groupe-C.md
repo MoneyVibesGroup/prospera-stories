@@ -242,6 +242,19 @@
     **B prévenu** (annonce, puis SHA et 0.12.0 pour la recopie). Ensuite : l'**AC-3 de 1086** (PR séparée sur
     `modules/bilan/export`, annoncée dans « ⚠ Communs »), puis **STORY-1089** (fondation de cabinet-service).
 
+16. ✅ **STORY-1086, AC-3 livré (02/12)** (D-1086-14, amendement « AC-3 livré » de la fiche, D-1086-20 → 24) : bilan
+    **#209** (`6e58956` sur `dev` ; départ `d3ffbde`) ; fichiers communs `modules/bilan/export` avec l'accord de B,
+    annoncés avant la fusion (docs #1233). Ajout seul :
+    - l'analyse du même jeu se pose après les sections de la liasse, qui ne changent pas : ratios et délais en texte,
+      puis montants en colonne `MONTANT` ;
+    - `montant.ts` reste le seul diviseur ;
+    - une analyse en échec ne fait pas échouer l'export ;
+    - le prévisionnel, les routes et le contrat ne changent pas.
+
+    Preuves : Node 24, unitaires du module bilan 270 suites (11 559), e2e export, audit, portée et OpenAPI 4 suites
+    (693) ; mutations 21/21. Verrou 05:58 → 06:12. **B prévenu** (SHA ; rebase avant 1163). Le tracker ne change
+    pas (1086 est déjà `done`). Suivante : **STORY-1089** (fondation de cabinet-service).
+
 ### Lots 6 et 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-C-archives.md` (§ « État — lots 6 et 7 »), pour alléger
@@ -676,6 +689,9 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **FUSIONNÉ (2026-12-02, prospera-bilan-service#209, `dev` `6e58956`, rebasé sur `origin/dev` `d3ffbde`, qui
+  n'avait pas bougé)**, conforme à l'annonce : `export/modele-analyse.ts` (neuf), `export.service.ts`, et leurs specs ;
+  `montant.ts` inchangé. B prévenu avec le SHA.
 - **2026-12-02 (STORY-1086, AC-3), ANNONCÉ avant la fusion** — bilan : **`modules/bilan/export`** (commun, accord de
   B du 02/12), PR séparée, rebasée sur `origin/dev` juste avant la fusion. **Ajout seul** : un fichier neuf
   `export/modele-analyse.ts`, et dans `export.service.ts` l'analyse du même jeu (`AnalyseService.analyserJeu`, la

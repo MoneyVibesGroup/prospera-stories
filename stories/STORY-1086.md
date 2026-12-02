@@ -188,8 +188,53 @@ exactement ce que j'ai remis.* Depuis une liasse validée, le dossier de prêt s
   - D-1086-14 : l'analyse dans les exports existants des états (AC-3), hors du dossier de C — à placer.
   - Question au PO (journal de C) : l'unité des montants de la liasse lus par le module `financement`.
 
+## Amendement — AC-3 livré (02/12)
+
+`prospera-bilan-service` #209 (`dev` `6e58956`, départ `d3ffbde`), un commit rejoué, arbres identiques. Fichiers
+communs (`modules/bilan/export`, D-L8-1) avec l'accord de B du 02/12, annoncés dans « ⚠ Communs » du journal de C
+avant la fusion (docs #1233, `main` `0b225d3`). D-1086-14 est servie : l'AC-3 n'est plus ouverte.
+
+- **D-1086-20 — Où et quoi** : l'export des états (`GET …/bilan/export/etats/{jeuEtatsId}`, PDF et Excel) reçoit
+  l'analyse du **même jeu**, la version figée exportée ou le brouillon (`AnalyseService.analyserJeu`, `exercice` et
+  `version` de la source). Elle se pose en **ajout seul**, **après** les sections de `modeleLiasse`, qui ne changent ni
+  de contenu ni d'ordre. Elle tient en deux sections : « ratios et délais », puis « montants ». L'export du
+  prévisionnel ne change pas. Le code vit dans un fichier neuf, `export/modele-analyse.ts` (pur), appelé par
+  `export.service.ts`.
+- **D-1086-21 — Une seule division** : un indicateur `MONTANT` entre en unités mineures dans une colonne `MONTANT`,
+  et `montant.ts` le met à l'échelle au rendu. Il reste le seul diviseur de l'export. L'analyse lue par le module
+  `financement` (déjà en francs, D-1107-13) n'est pas employée ici.
+- **D-1086-22 — Les valeurs sans devise** :
+  - pourcentage : une décimale et « % » ;
+  - ratio : deux décimales ;
+  - années : une décimale et « ans » ;
+  - jours : arrondis, avec « j » ;
+  - la virgule est française, et un « -0 » s'écrit « 0 » ;
+  - une valeur indéterminée s'écrit « n.d. », jamais 0 ;
+  - une colonne N-1 absente reste vide ;
+  - famille et appréciation s'écrivent en libellés : Structure, Liquidité, Rentabilité, Exploitation ; Très bon, Bon,
+    Acceptable, Risqué.
+- **D-1086-23 — Jamais un export en échec** : une analyse qui lève une erreur, non applicable ou sans indicateurs rend
+  une seule section « Analyse financière » qui le dit, avec sa raison.
+- **D-1086-24 — Le montage** : `AnalyseService` est injecté en `@Optional` dans `ExportService`, et `BilanModule` le
+  fournit déjà. Un montage qui ne le fournit pas (les e2e et unitaires d'avant) exporte exactement le document
+  d'avant. Les sections ajoutées portent la mention d'unité des états. L'audit `EXPORT_EFFECTUE` garde ses clés,
+  sans aucun montant. L'empreinte d'un export change, puisque son contenu s'agrandit, mais deux exports de la même
+  version gardent la même empreinte (AC-11 de 073).
+- **Preuves** :
+  - les tests existants de l'export passent sans changement ;
+  - `modele-analyse.spec.ts` (15) : formats aux bords, ordre, colonnes, montant passé tel quel puis divisé une fois
+    (PDF 1 234 567,89 ; Excel 1 234 567,89), sections d'indisponibilité ;
+  - `export.service.spec.ts` (+7) : l'ajout seul vérifié section par section, en brouillon et en version figée ; la
+    même version que les états ; l'unité ; l'Excel relu (une seule division) ; l'échec ; le prévisionnel et l'audit
+    inchangés ;
+  - Node 24 (image `verification` de `a9a2bcb`) : unitaires du module bilan 270 suites (11 559 réussis, 7 sautés) ;
+    e2e export, audit, portée et OpenAPI, 4 suites (693) ;
+  - mutations 21/21 tuées ;
+  - aucune pile compose : aucune route ne change.
+- **Verrou** : 05:58 → 06:12, libre à la prise ; rendu par `trap`, aucun conteneur `grp-c`.
+
 ## Hors périmètre
 
-- AC-3 (D-1086-14) ; la remise banque par banque, les compléments et la réponse (STORY-1107, 1108) ; l'écran (FE-142).
+- AC-3 (D-1086-14), **livré le 02/12 (amendement ci-dessus)** ; la remise banque par banque, les compléments et la réponse (STORY-1107, 1108) ; l'écran (FE-142).
 - La fusion des pièces jointes dans un seul fichier ; l'envoi à la banque (D-SC-2).
 - La projection d'une jeune société depuis le questionnaire (D-1109-23, question au PO).
