@@ -408,6 +408,23 @@
     - **Verrou Docker** 01:54 → 02:01 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1149-1 → 17.
       FE-160 : écart 1 et la route des régularisations servis ; « Prospera prépare d'après les factures » nommé pour plus
       tard (D-1149-15). « → A » ci-dessous. Rituel : aucune demande neuve à B.
+  - **13 — STORY-1150 (02/12) — faite** : la dépréciation des créances clients par ancienneté.
+    - **comptabilité #38** (`dev` **`000cea5`**, `headRefOid` `c9f3d4a`, arbres identiques) ; **catalogue #117** (`dev`
+      **`ced1bfe`**, `comptabilite` 0.16.0 seul ; `financement` 0.11.0 de C non recopié) ; source du manifeste stories
+      **#1223** (`main` `91f87ce`). Annonce et fiche avant le code : stories **#1220** (`main` `32340b8`).
+    - Barème du cabinet (`GET`/`PUT /cabinet/depreciations/bareme`, `depreciations-des-creances@1` SN, à valider par un
+      expert ; l'associé le règle), procédure d'un client (cas par cas) ; `GET …/depreciations/creances` : calcul par
+      client sur la base HT (TVA lue sur l'écriture de la facture), crédits non lettrés imputés (même référence, puis la
+      plus ancienne), existant des écritures validées ; `POST …/proposition` : dotation D 6594 / C 4912, reprise D 4912 /
+      C 7594, reclassement D 4162 / C 411x, au brouillard OD, `origine: DEPRECIATION` ; `POST …/{tiersId}/irrecouvrable`
+      (6511, TVA déclarée, reprise ; motif et pièce). Aucun droit neuf, aucun fait.
+    - **Preuves** : Node 24 105/105 suites, 1 612 tests ; `compose up` sain ; socle `grp-b` : `depreciations` 5/5,
+      `ecritures` 19/19, `instance` 12/12, `regularisations` 7/7 ; mutation 59/59 ; cas du livre (1 382 500 TTC,
+      1 171 611 HT) ; catalogue `manifeste` 97/97 ; lint, `tsc` 0.
+    - **Verrou Docker** 03:08 → 03:18 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1150-1 → 13.
+      FE-161 : écarts 1 → 4 et 7 répondus (fiche). « → A » ci-dessous. Rituel : demande neuve de C (STORY-1107,
+      « À B : recopie de `financement` 0.11.0 au catalogue ; réponse sur l'unité appliquée »), **ouverte, à placer par
+      la session de groupe** (D-L8B-2).
 
 ### Lots 1 à 7
 
@@ -640,6 +657,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `src/fichier-des-ecritures/format.ts` de la comptabilité porte les colonnes et le lecteur
   (`lireLeFichierDesEcritures`), et `FichiersDesEcrituresService.parEmpreinte` retrouve un fichier exporté par son
   SHA-256 (FE-169, point 5). Une forme neuve changerait la version, jamais le sens de la 1.0.0.
+- **→ A (02/12, STORY-1150) : FE-161 (les clients qui ne paient pas, attendu 3, AC-2) — servie par la comptabilité,
+  débloquée** (comptabilité #38, `dev` `000cea5` ; appel direct, rien à relayer) : `GET /cabinet/depreciations/bareme`
+  (version 0 `PROPOSE` « à valider par un expert », puis `VALIDE`) et `PUT` (l'associé, `periode:cloturer`) ;
+  `PUT …/dossiers/{d}/depreciations/procedures/{tiersId}` (taux cas par cas, motif, pièce ; `null` lève) ;
+  `GET …/exercices/{e}/depreciations/creances?au=` (par client : tranches TTC et HT, besoin, existant, dotation,
+  reprise, à reclasser, alertes `TVA_NON_LUE` | `CLIENT_CREDITEUR` ; `existantNonVentile`, `propositionsEnCours`) ;
+  « Passer les 3 écritures » = `POST …/depreciations/creances/proposition` puis `POST …/ecritures/{id}/validation` pour
+  chacune ; créance perdue : `POST …/depreciations/creances/{tiersId}/irrecouvrable`. Filtre `origine=DEPRECIATION`.
+  Le hors taxe est lu sur la facture (plus de « ÷ 1,18 »). Taux en points de base. Types à régénérer.
 - **→ A (02/12, STORY-1149) : FE-160 (les régularisations du mois, AC-3) — servie par la comptabilité, débloquée**
   (comptabilité #37, `dev` `4c97605` ; appel direct, rien à relayer) : `POST …/exercices/{e}/regularisations` (quatre
   natures ; le calcul au prorata est dans `regularisation.calcul`, la contrepassation prévue dans
@@ -1513,6 +1539,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1150 (lot 8, n° 13) — LIVRÉ** (comptabilité #38, `dev` `000cea5` ; catalogue #117) : conforme à
+  l'annonce, sauf : les deux lectures exigent `comptabilite:dossier:consulter` ; le barème et la procédure sont tracés
+  par leurs versions en ajout seul, pas à la piste ; `DEVISE_A_PRECISER` (409) possible. Manifeste 0.16.0 recopié au
+  catalogue et aux sources. **A** : types à régénérer (FE-161). **D** : `origine` a la valeur `DEPRECIATION`.
 - **2026-12-02, STORY-1150 (lot 8, n° 13) — la dépréciation des créances clients par ancienneté, annoncé AVANT le
   code** (fiche `stories/STORY-1150.md`, D-1150-1 → 13). **comptabilité**, routes neuves : `GET` et `PUT
   /api/v1/cabinet/depreciations/bareme` (`PUT` : `periode:cloturer`, l'associé ; `{ tranches: [{ retardMax,
@@ -1951,6 +1981,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   donne une date invalide (`Date { NaN }`) et une requête qui ne trouve rien, sans erreur. Passer par
   `bornesDe(exercice)` (jours civils) avant de construire une borne ; 970 le fait déjà. Trouvé par un test unitaire
   qui vérifie le filtre envoyé à Mongo.
+- **Une session d'instantané ne porte pas d'opérations concurrentes** (STORY-1150) : un `Promise.all` de lectures
+  dans une même session `snapshot` risque des instantanés différents ou un refus du pilote ; les lectures se font une
+  après l'autre (comme 968). Et un mutant d'une valeur par défaut survit quand toutes les données de test la partagent
+  (le non échu « à 0 % » sous un barème dont la première tranche est à 0 %) : un cas avec un autre barème le tue.
 - **Mutants qui ne compilent pas** (STORY-1149) : `noUnusedLocals` / `noUnusedParameters` rendent « invalides » les
   mutants qui laissent une variable ou un import sans usage ; les réécrire pour qu'ils compilent (`&& false`,
   `=== 'X'`, double application).

@@ -537,6 +537,20 @@ reserved_ranges:
       POINTS_A_EXPLIQUER ; manifeste 0.8.0, aucun droit ni fait neuf. Node 24 : 1 182 ; socle grp-b : 6 suites, 99 tests ;
       mutation 18/18 ; compose up sain. Verrou 05:09 → 05:17. D-1148-1 → 14. Lot 8 de B, n° 3. Suivante : STORY-1143.
       NON SLOTTÉE.
+  - range: "STORY-1150"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 13 — la dépréciation des créances clients par ancienneté (EPIC-272, 8 points) : prospera-comptabilite-service, platform-catalog-service (manifeste comptabilite 0.16.0)"
+    source_doc: "prospera-stories/stories/STORY-1150.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      🏁 DONE le 2026-12-02 — comptabilité #38 (dev 000cea5), catalogue #117 (dev ced1bfe, comptabilite 0.16.0) ;
+      fiche et contrat annoncés avant le code (stories #1220), source du manifeste #1223. Barème du cabinet
+      (depreciations-des-creances@1 SN : 0/25/50/75/100 %, à valider par un expert ; l'associé le règle), client en
+      procédure (cas par cas) ; calcul par client sur la base HT (TVA lue sur la facture), crédits imputés ; dotation
+      6594 ou reprise 7594 de la seule différence avec l'existant (4912), reclassement 4162 ; créance perdue (6511, TVA
+      déclarée, reprise ; motif et pièce). Cas du livre : 1 382 500 TTC, 1 171 611 HT. Node 24 : 105/105 suites,
+      1 612 tests ; socles depreciations 5/5, ecritures, instance, regularisations verts ; mutation 59/59. Verrou
+      03:08 → 03:18. D-1150-1 → 13. Lot 8 de B, n° 13. Suivante : STORY-1151. NON SLOTTÉE.
   - range: "STORY-1149"
     status: "done"
     owner: "Groupe B, lot 8, n° 12 — les régularisations de fin de période, et leur contrepassation (EPIC-272, 8 points) : prospera-comptabilite-service, platform-catalog-service (manifeste comptabilite 0.15.0)"
