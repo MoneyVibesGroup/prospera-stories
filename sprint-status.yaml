@@ -424,6 +424,13 @@ reserved_ranges:
       traitée une fois (clé unique dans la transaction) ; pause sautée, panne rattrapée, arrêt définitif ; repli en
       brouillon nommé. Node 24 int 21/21 (224), unit 73/73 (838), e2e 2/2 ; mutations 13/13 + 10/10 ; pile grp-d.
       Suivante : STORY-1188.
+  - range: "STORY-1188"
+    status: "in-progress"
+    owner: "Groupe D, lot 8 n° 18 — les relances automatiques des factures impayées de la PME (prospera-ventes-service, prospera-notification-service ; EPIC-280, 5 points)"
+    source_doc: "prospera-stories/stories/STORY-1188.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      En cours le 2026-12-02 — fiche et contrat annoncés avant le code (D-1188-1 → 13, Q-D-53).
   - range: "STORY-1179"
     status: "done"
     owner: "Groupe D, lot 8 n° 8 — l'API mobile de la PME (BFF admin-panel, dossier espace-client ; notification : la cloche du client ; EPIC-278, 8 points)"

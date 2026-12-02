@@ -1,0 +1,189 @@
+# STORY-1188 : les relances automatiques des factures impayées de la PME
+
+Status: in-progress — fiche et contrat annoncés avant le code (2026-12-02) — lot 8 de D, n° 18
+
+**Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 18. « Fini quand » : calendrier de relance
+paramétrable (avant, à et après l'échéance) ; e-mail et SMS avec le lien de paiement existant ; arrêt au paiement
+complet.
+**Épic :** EPIC-280 (CH-P5, « la PME cliente facture ses propres clients ») · **Points :** 5 · **Dépend de :** 1186
+(ventes #19, `dev` `bfec2c2`), 1187 (ventes #21, `dev` `99beb36`).
+**Maquette :** FE-177 (validée le 30/11, bloc FE-173 → 178), blocs 1 → 4 et 8 : « Qui me doit de l'argent » (en retard
+d'abord, puis à venir ; par facture le reste dû, l'échéance, le déjà reçu, les relances parties ; un interrupteur par
+client) ; le calendrier proposé (3 jours avant, le jour même, 7, 15 et 30 jours après ; un interrupteur par étape, les
+jours qui se décalent, SMS et e-mail ; « avant » reste avant, « après » reste après) ; ce que reçoit le client (un SMS
+avec le lien, le même pour toute la vie de la facture, et un e-mail s'il en a un) ; arrêt au paiement complet, paiement
+partiel = relance du reste, facture pas encore envoyée jamais relancée, client coupé non relancé et étape manquée non
+rattrapée, « Relancer maintenant » une fois par jour, « Il a payé en espèces » solde le reste en un geste. Choix par
+défaut de FE-177 retenus : Q2 (calendrier −3, 0, +7, +15, +30 ; SMS et e-mail ; une relance manuelle par jour), Q3 (un
+paiement partiel relance le reste), Q4 (payer une partie : oui — voir Q-D-53). Écarts servis ici : 4 (le reste dû,
+pour la PME), 5 (SMS et e-mail au client sans compte), 7 (le planificateur des relances), 8 (les modèles de messages, en
+français et en anglais) ; l'écart 6 (le compte d'encaissement de la PME) reste ouvert (Q-D-53).
+**Dépôts :** `prospera-ventes-service` (D titulaire ; worktree `_wt-d-ventes`, branche `MNV-1188` depuis `origin/dev`
+`99beb36`) ; `prospera-notification-service` (D titulaire ; branche `MNV-1188-notification`) : deux modèles et le
+périmètre de l'appelant `ventes-service`. Aucun droit neuf (`auth-service` inchangé).
+
+**Rituel (02/12)** : demande de A « → D (30/11, bloc FE-173 → FE-178) », point (5) — « relances avant, à et après
+l'échéance, arrêt au paiement complet, paiements partiels » — servi ici (la première moitié, les récurrentes, l'a été
+par 1187) ; le rattachement des faits au dossier du cabinet reste à 1189. Dette de 1186 jouée ici : la recette de bout
+en bout sur la pile `grp-d` avec le SMS réel (`notification` et le faux agrégateur de `prospera-recette`), pour le
+devis (lien et code) et pour la facture (envoi et relance). Aucune autre demande neuve à D chez A, B, C sur ces dépôts.
+
+## Ce qui existait déjà
+
+- **1185** : la facture de la PME (série `factures@<dossierId>`, TTC figé, échéance = émission + délai de la PME), sans
+  Créance (D-1185-2 : `facturation` ne dépend plus de `paiement`) ni envoi.
+- **1186** : l'envoi au client de la PME par la route directe de `notification` (appelant `ventes-service`, jeton de
+  service, `cleIdempotence`), le patron du lien sans compte (jeton de 128 bits, empreinte seule gardée), la page
+  publique limitée en débit.
+- **1187** : le planificateur horaire (patron `setInterval`, un passage à la fois, la clé unique tranche entre
+  répliques), le mode « émise et envoyée » dont l'envoi était renvoyé ici.
+- **Rien** n'existait d'un reste dû de la facture de la PME, d'un paiement saisi, d'un envoi de la facture, d'une
+  relance de facture ni d'un réglage de relance (FE-177, « Routes », relevé du 30/11).
+
+## Ce qui doit être vrai à la fin (critères)
+
+- **AC-1 — L'envoi de la facture** : le dirigeant envoie une facture de sa PME à son client : un SMS au téléphone du
+  client et un e-mail s'il en a un, avec le montant, l'échéance et **le lien de la facture**. La facture est
+  « envoyée » dès qu'un canal est parti ; une facture planifiée en mode « émise et envoyée » (1187) part toute seule.
+- **AC-2 — Le lien, le même pour toute la vie de la facture** : il ouvre sans compte une page qui dit l'émetteur, le
+  numéro, l'échéance, le total, le déjà payé, le reste dû et les modalités de paiement de la PME ; soldée, elle le
+  dit et ne demande plus rien. Un jeton inconnu ou mal formé rend la même réponse.
+- **AC-3 — Le reste dû et les paiements** : reste dû = TTC − paiements reçus, jamais négatif, jamais saisi ; le
+  dirigeant enregistre un paiement, partiel ou du reste (« Il a payé en espèces », un geste) ; un paiement plus grand
+  que le reste est refusé avec le reste ; deux paiements concurrents ne dépassent jamais le TTC ; une même clé
+  d'idempotence n'enregistre rien deux fois.
+- **AC-4 — Le calendrier paramétrable** : par PME, cinq étapes (avant, le jour même, trois après), chacune active ou
+  non, les jours décalables (avant reste avant, après reste après, dans l'ordre), SMS et e-mail ; les défauts de
+  FE-177 ; un interrupteur général et un par client.
+- **AC-5 — La relance planifiée** : chaque étape active part **une fois par facture**, le jour de l'échéance plus
+  l'étape, avec le reste dû de ce moment et le même lien ; **jamais** pour une facture soldée, non envoyée, d'un client
+  coupé, d'une PME aux relances coupées ou d'une offre hors service (l'étape est retenue sautée et ne se rattrape
+  pas) ; un planificateur arrêté n'envoie à sa reprise que la plus récente des étapes échues ; rejoué, redémarré ou
+  sur deux répliques, il n'envoie rien de plus.
+- **AC-6 — Relancer maintenant** : une fois par jour et par facture, pour une facture envoyée et non soldée.
+- **AC-7 — Qui me doit de l'argent** : le total restant dû, les factures en retard d'abord puis à venir, par facture le
+  reste, le déjà reçu, l'échéance, l'envoi, les relances parties, l'interrupteur de son client.
+- **AC-8 — Lecture croisée et droits** : une PME ne voit ni ne touche les factures, paiements, relances et réglages
+  d'une autre (404) ; le salarié et l'associé n'agissent pas (403) ; rien ne bloque sans un code nommé.
+
+## Décisions retenues par défaut (contestables)
+
+- **D-1188-1 — L'envoi** : `POST …/factures/{factureId}/envoi`. Canaux : SMS si le client a un téléphone et que le SMS
+  est permis par les réglages, e-mail s'il a une adresse et que l'e-mail est permis ; aucun des deux ⇒
+  `409 CLIENT_INJOIGNABLE`. Chaque canal a son issue (`ENVOYE`, `NON_CONFIGURE`, `ECHEC`) ; `envoyeeLe` est posé au
+  premier envoi dont un canal est `ENVOYE`, sinon rien. Renvoyer est permis : la clé d'idempotence de `notification`
+  est `facture-envoi:<factureId>:<jour>`, deux envois le même jour ne font partir qu'un message par canal. Une facture
+  du mode « émise et envoyée » de 1187 est marquée `aEnvoyer` à son émission ; le planificateur des relances l'envoie
+  (clé `facture-envoi:<factureId>:auto`), et réessaie au passage suivant tant qu'aucun canal n'est parti.
+- **D-1188-2 — Le lien de la facture, un pour sa vie** : le jeton (128 bits, base64url, 22 caractères, la forme de
+  1065) est **dérivé** : HMAC-SHA256 de `FACTURATION_FACTURES_LIENS_SECRET` (32 caractères au moins) sur
+  `facture-pme|<organisationId>|<factureId>`. Il se recalcule à chaque message (rien de secret n'est gardé en base),
+  son empreinte SHA-256 est posée sur la facture au premier envoi (index unique partiel) et sert seule à la lecture.
+  Pas d'expiration. Sans secret ni adresse (`FACTURATION_FACTURES_LIENS_BASE_URL`) : l'envoi est refusé
+  `503 LIEN_DE_FACTURE_NON_CONFIGURE`, la relance retenue `NON_CONFIGUREE`. Changer le secret change tous les liens
+  (nommé : la rotation).
+- **D-1188-3 — La page publique** : `GET /api/v1/facturation/factures-publiques/{jeton}`, sans compte, 20 requêtes par
+  minute et par adresse, `no-store`, `noindex`, `no-referrer` (patron de 1186) : `{ emetteur, numero, emiseLe,
+  echeanceLe, client: { nom }, devise, montantTtcMineur, payeMineur, resteDuMineur, statutDeReglement, soldeeLe,
+  modalitesDePaiement }` ; ni lignes, ni adresse, ni téléphone. `404 LIEN_INCONNU` (inconnu ou mal formé).
+- **D-1188-4 — Le reste dû tenu par `ventes`** (Q-D-53) : la facture de la PME n'a pas de Créance (D-1185-2) ; elle
+  porte `payeMineur` et `soldeeLe`. `POST …/factures/{factureId}/paiements` (`Idempotency-Key`) `{ montantMineur?,
+  moyen: ESPECES | MOBILE_MONEY | VIREMENT | CHEQUE | AUTRE, recuLe?: AAAA-MM-JJ, reference? }` : sans montant, le reste
+  (« Il a payé en espèces ») ; dans une transaction, la ligne de paiement et une hausse **sous condition** de
+  `payeMineur` (`TTC − payé ≥ montant`), puis `soldeeLe` quand le reste tombe à 0. Refus : `422
+  PAIEMENT_SUPERIEUR_AU_RESTE_DU` (`details.resteDuMineur`), `409 FACTURE_SOLDEE`, `409
+  CLE_REUTILISEE_AVEC_AUTRE_CHARGE`. L'annulation d'un paiement saisi est nommée (avec les avoirs de la PME).
+- **D-1188-5 — Le calendrier** : réglages par PME (`facturation_relances_pme_reglages`, un par dossier, défauts tant
+  qu'aucun n'est écrit) : `{ actives, canaux: { sms, email }, etapes: { AVANT: { jours, actif }, ECHEANCE: { actif },
+  APRES_1, APRES_2, APRES_3: { jours, actif } }, modalitesDePaiement }` ; défauts `true`, SMS et e-mail, −3, 0, 7, 15, 30
+  tous actifs. Règles : `AVANT` ∈ [−30, −1] ; `ECHEANCE` à 0 (il ne se déplace pas) ; `APRES_1 < APRES_2 < APRES_3` dans
+  [1, 120] ; un canal au moins ; `modalitesDePaiement` ≤ 300 caractères ou `null`. Une étape s'identifie par son code,
+  pas par ses jours : décaler une étape ne la fait pas repartir.
+- **D-1188-6 — Le client coupé** : sans carnet de clients (FE-176 écart 5), un client est reconnu par `clientCle` :
+  16 caractères hexadécimaux de SHA-256 des chiffres de son téléphone, sinon de son nom réduit (minuscules, espaces
+  simples). `PUT …/relances/clients/{clientCle}` `{ actif }` ; la facture et « Qui me doit » portent `clientCle` et
+  `relancesClientActives`.
+- **D-1188-7 — Une relance, une ligne** : `facturation_relances_pme`, clé unique `(organisationId, factureId, cle)` —
+  `cle` = le code de l'étape, ou `MANUELLE:<jour>`. La ligne s'écrit **avant** l'envoi (`A_ENVOYER`) : seul celui qui
+  l'a écrite envoie ; puis son issue (`ENVOYEE`, `ECHEC`, `NON_CONFIGUREE`, avec l'issue par canal) ; ou `SAUTEE` avec
+  son motif (`RATTRAPAGE`, `RELANCES_COUPEES`, `CLIENT_COUPE`, `FACTURATION_INACTIVE`). Elle garde le reste relancé.
+  Une relance en échec ne se réessaie pas seule (nommé) : « Relancer maintenant » existe.
+- **D-1188-8 — Le planificateur des relances** : un balayage par heure (`FACTURATION_RELANCES_INTERVALLE_MS`,
+  3 600 000 par défaut ; 0 : arrêté), un passage à la fois par instance, sans verrou entre répliques (la clé unique
+  tranche) ; « aujourd'hui » est le jour UTC (Lomé). Il envoie d'abord les factures `aEnvoyer`, puis, pour chaque
+  facture envoyée, non soldée, d'échéance entre aujourd'hui − 120 et aujourd'hui + 30 jours : les étapes **dues** sont
+  les étapes actives dont la date (échéance + jours) est entre le jour de l'envoi et aujourd'hui et qui n'ont pas de
+  ligne ; la plus récente part si aucune étape plus tardive n'a déjà sa ligne, les autres sont retenues `SAUTEE`
+  (`RATTRAPAGE`). Relances coupées, client coupé, offre hors service (lue comme 1187, D-1187-10) : toutes les dues sont
+  retenues `SAUTEE` avec leur motif. Cinq cents factures par passage, les plus anciennes échéances d'abord.
+- **D-1188-9 — Relancer maintenant** : `POST …/factures/{factureId}/relances` : `409 FACTURE_NON_ENVOYEE`,
+  `409 FACTURE_SOLDEE`, `409 RELANCE_DEJA_FAITE_AUJOURD_HUI` ; permise pour un client coupé (le geste est explicite).
+- **D-1188-10 — Les messages** (`notification`, route directe, appelant `ventes-service`) : `facturation-facture-lien`
+  (`emetteur`, `numero`, `montant`, `echeance`, `lien`) et `facturation-facture-relance` (`emetteur`, `numero`,
+  `reste`, `echeance`, `lien`), en SMS (GSM 03.38) et en e-mail, français et anglais ; porteurs de secret (le lien).
+  Les montants sont écrits en texte (`207 400 XOF`), les dates en `JJ/MM/AAAA`.
+- **D-1188-11 — L'e-mail du client** : `client.email` facultatif (254 caractères, forme `x@y.z`) sur la facture de 1185
+  et le modèle de 1187 ; l'empreinte d'idempotence ne le compte que s'il est donné (les clés d'avant gardent la leur).
+  Le devis ne le porte pas encore (nommé).
+- **D-1188-12 — Droits et lecture croisée** : `facturation:facture:emettre` pour tout (envoyer, saisir un paiement,
+  régler les relances, couper un client, relancer, lire « Qui me doit ») — le droit du dirigeant de 1185 ; aucun droit
+  neuf. Une facture d'une autre PME ou d'un autre cabinet : `404 FACTURE_INCONNUE`.
+- **D-1188-13 — Aucun fait, aucune Créance** : comme 1185 → 1187 ; les faits de la facture et de ses paiements portant
+  le dossier sont à 1189.
+
+## Contrat (annoncé avant le code)
+
+Sous `/api/v1/facturation/pme/{dossierId}`, garde du module `facturation`, ouvertes au client (jeton `espace-client`,
+son dossier), toutes `facturation:facture:emettre` ; refus de la garde inchangés.
+
+- **`POST /factures/{factureId}/envoi`** — 200 `{ factureId, envoyeeLe, canaux: { sms: ENVOYE | NON_CONFIGURE | ECHEC |
+  null, email: … | null } }`.
+- **`GET /factures/{factureId}/paiements`** ; **`POST /factures/{factureId}/paiements`** — en-tête `Idempotency-Key` (8 à
+  128) ; 201 `{ paiementId, factureId, montantMineur, moyen, recuLe, reference, saisiPar, saisiLe, resteDuMineur,
+  statutDeReglement, rejeu }`.
+- **`GET /factures/{factureId}/relances`** (les lignes, les plus récentes d'abord) ; **`POST
+  /factures/{factureId}/relances`** — 201 la ligne `{ relanceId, factureId, cle, etape, jour, issue, motif, canaux,
+  resteDuMineur, le }`.
+- **`GET /relances`**, **`PUT /relances`** — les réglages (D-1188-5), 200 `+ revision`.
+- **`PUT /relances/clients/{clientCle}`** `{ actif }` — 200 `{ clientCle, actif }`.
+- **`GET /impayes`** — `{ devise, resteDuTotalMineur, factures, enRetard: [...], aVenir: [...] }`, chaque ligne
+  `{ factureId, numero, client: { nom }, clientCle, relancesClientActives, montantTtcMineur, payeMineur, resteDuMineur,
+  echeanceLe, joursDeRetard, envoyeeLe, relancesParties, derniereRelanceLe }` (200 au plus).
+- **Facture de la PME** (vue) : `+ payeMineur`, `resteDuMineur`, `statutDeReglement` (`NON_PAYEE`,
+  `PARTIELLEMENT_PAYEE`, `PAYEE`), `soldeeLe`, `envoyeeLe`, `clientCle` ; `client.email` (facultatif, D-1188-11).
+- **Public** : `GET /api/v1/facturation/factures-publiques/{jeton}` (D-1188-3).
+- Refus : `400 REGLAGES_DE_RELANCE_INVALIDES` (`details.champs`), `PAIEMENT_INVALIDE`, `CLE_D_IDEMPOTENCE_MANQUANTE` ;
+  `404 FACTURATION_PME_INCONNUE`, `FACTURE_INCONNUE`, `LIEN_INCONNU` ; `409 CLIENT_INJOIGNABLE`, `FACTURE_SOLDEE`,
+  `FACTURE_NON_ENVOYEE`, `RELANCE_DEJA_FAITE_AUJOURD_HUI`, `CLE_REUTILISEE_AVEC_AUTRE_CHARGE` ;
+  `422 PAIEMENT_SUPERIEUR_AU_RESTE_DU` ; `503 LIEN_DE_FACTURE_NON_CONFIGURE`.
+- Configuration : `FACTURATION_RELANCES_INTERVALLE_MS` (0 à 86 400 000 ; 3 600 000 par défaut),
+  `FACTURATION_FACTURES_LIENS_BASE_URL`, `FACTURATION_FACTURES_LIENS_SECRET` (≥ 32 caractères ; facultatifs : sans
+  eux, D-1188-2).
+- `notification` : deux modèles système (D-1188-10), dans le périmètre de l'appelant `ventes-service` et parmi les
+  porteurs de secret.
+- Aucun fait neuf ni changé ; aucun droit neuf ; manifeste inchangé. Collections neuves `facturation_paiements_pme`
+  (index unique `(organisationId, cle)`), `facturation_relances_pme` (index unique `(organisationId, factureId, cle)`),
+  `facturation_relances_pme_reglages` (unique `(organisationId, dossierId)`), `facturation_clients_sans_relance_pme`
+  (unique `(organisationId, dossierId, clientCle)`) ; sur `facturation_factures_pme`, index unique partiel
+  `lienEmpreinte` et index du balayage.
+
+## Fichiers communs (D-L8-1)
+
+`ventes` (D titulaire) : `src/config/configuration.ts`, `src/config/env.validation.ts` (trois variables),
+`src/modules/facturation/facturation.module.ts` (contrôleurs et services des relances). `notification` (D titulaire) :
+`src/domain/envoi/appelants-de-service.ts`, `src/domain/envoi/porteur-de-secret.ts`, le catalogue et l'inventaire des
+modèles système. Aucun manifeste, aucune migration (index Mongoose), aucune dépendance, aucun Dockerfile.
+
+## Demandes
+
+- **→ A** (information) : les types de « Qui me doit de l'argent », du réglage des relances et de la page de la facture
+  se génèrent de l'OpenAPI vivant de `ventes` ; l'adresse du lien est `FACTURATION_FACTURES_LIENS_BASE_URL` + jeton (la
+  page de A au déploiement) ; la page de paiement de FE-177 (TMoney, Moov Money) attend Q-D-53.
+
+## Nommé pour plus tard
+
+- Le paiement en ligne depuis le lien (une demande de `paiement` vers le compte d'encaissement de la PME : FE-177 écart
+  6, B et D ; Q-D-53).
+- L'annulation d'un paiement saisi, les avoirs de la PME (série `AV-`, avec le cabinet) et leur effet sur le reste dû.
+- Le réessai automatique d'une relance en échec ; la rotation du secret des liens ; l'e-mail du client sur le devis.
+- Les faits de la facture et de ses paiements, portant le dossier (1189).
