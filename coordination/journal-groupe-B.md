@@ -1539,6 +1539,29 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1151 (lot 8, n° 14) — le registre des provisions pour risques et charges, annoncé AVANT le
+  code** (fiche `stories/STORY-1151.md`, D-1151-1 → 13). **comptabilité**, routes neuves : sous `/api/v1/dossiers/{d}` :
+  `GET` et `POST …/provisions`, `PUT …/provisions/{risqueId}` (`motif` exigé), `POST …/provisions/{risqueId}/fin`
+  `{ cause: DISPARU | REALISE, date, motif, pieceId }` ; sous `…/exercices/{e}` : `GET …/provisions?au=` (le calcul par
+  risque : état `PROVISION` | `PASSIF_EVENTUEL` | `CLOS`, comptes, besoin, existant, dotation, reprise ;
+  `passifsEventuels`, `existantNonVentile`, `revue`, `aRevoir`, `propositionsEnCours`) et `POST …/provisions/revue`
+  `{ au?, decisions: [{ risqueId, decision: MAINTENUE | AJUSTEE | REPRISE, montantEstime?, motif?, cause?, pieceId? }] }`
+  (201 `{ revue, ecritures }` : zéro à deux écritures, dotation D 6911 | 6971 | 854 / C 19x, reprise D 19x / C 7911 |
+  7971 | 864). Lire : `comptabilite:dossier:consulter` ; le reste : `comptabilite:ecriture:saisir`. **Vue de l'écriture,
+  ajouts** : `origine` += **`PROVISION`** (énumération et filtre `origine` de `GET …/ecritures`) ; bloc `provision {
+  nature: DOTATION | REPRISE, au, revue, risques: [{ risqueId, version, besoin, existant, montant }] }`. `PUT
+  …/ecritures/{id}` : 409 `PROVISION_NON_CORRIGEABLE`. **Clôture de l'exercice (970)** : 409
+  `REVUE_DES_PROVISIONS_MANQUANTE` (`details.risques`) quand un risque ouvert à la fin de l'exercice n'est pas revu.
+  Refus neufs : `REFERENTIEL_SANS_PROVISIONS`, `REVUE_INCOMPLETE`, `RISQUE_HORS_REVUE`, `DECISION_INVALIDE` (422) ;
+  `RISQUE_INTROUVABLE` (404) ; `RISQUE_CLOS`, `PROVISION_DEJA_PROPOSEE` (409). Donnée `provisions-pour-risques@1` (SN) ;
+  collections `risques_et_charges`, `revues_des_provisions` (plan d'effacement) ; piste `PROVISIONS_REVUES`. Aucun droit
+  neuf, aucun fait. **Interne (demande de D, STORY-1173)** : `DemandeDeSaisie.origine?` (`SAISIE` par défaut, `IMPORT`,
+  `REGLE`, `RECURRENTE`, `MODELE`) écrite par `BrouillardService.saisir` dans sa transaction. **Fichiers communs
+  (D-L8-1)** : le manifeste **0.17.0** (deux routes de lecture ; la mineure suivante si 1173 de D fusionne avant ;
+  recopie au catalogue et aux sources), `instance/effacement/plan-d-effacement.ts` (deux collections) ;
+  `app.module.ts`, `package.json`, migrations inchangés. Rebasée sur `origin/dev` juste avant la fusion. **A** : types à
+  régénérer (FE-161). **D** : `origine` a la valeur `PROVISION` ; 1173 et 1151 touchent le manifeste et le plan
+  d'effacement en même temps (celui qui fusionne en second se rebase et prend la mineure suivante).
 - **2026-12-02, STORY-1150 (lot 8, n° 13) — LIVRÉ** (comptabilité #38, `dev` `000cea5` ; catalogue #117) : conforme à
   l'annonce, sauf : les deux lectures exigent `comptabilite:dossier:consulter` ; le barème et la procédure sont tracés
   par leurs versions en ajout seul, pas à la piste ; `DEVISE_A_PRECISER` (409) possible. Manifeste 0.16.0 recopié au
