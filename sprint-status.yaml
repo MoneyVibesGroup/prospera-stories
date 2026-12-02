@@ -593,15 +593,18 @@ reserved_ranges:
       1149 (régularisations), 1150 (dépréciations), 1151 (provisions), 1152 (travaux d'inventaire, qui la clôt). Les
       écrans FE-160 et FE-161 sont à A (débloqués).
   - range: "STORY-1161"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe B, lot 8, n° 19 — le programme de travail de la clôture du dossier (EPIC-274, 5 points) : balance-service (module revision)"
     source_doc: "prospera-stories/stories/STORY-1161.md"
     reserved_on: "2026-11-26"
     note: >-
-      Fiche et contrat annoncés avant le code (02/12). Référentiel programme-de-travail@1 (35 travaux annuels relus des
-      50 points du livre, 20 contrôles mensuels publiés) ; échéances calculées depuis la clôture et la date de dépôt du
-      paquet ; preuves liées (revue 1159 et feuilles 1160 automatiques, contrôles 1148, pièce de la GED, note) ;
-      avancement et charge au portefeuille. Lot 8 de B, n° 19. NON SLOTTÉE.
+      🏁 DONE le 2026-12-02 — balance #190 (dev e1b9ff7) ; fiche et contrat annoncés avant le code (stories
+      #1262) ; manifeste balance inchangé. Référentiel programme-de-travail@1 (35 travaux annuels relus des 50 points du
+      livre, 20 contrôles mensuels publiés) ; échéances calculées depuis la clôture et la date de dépôt du paquet
+      (EcheanceDepotService) ; responsable (associé), statut, preuve liée (revue 1159 et feuilles 1160 automatiques,
+      contrôles 1148 lus à la comptabilité au jeton du membre, pièce de la GED, note) ; terminer (figé, empreinte) ;
+      avancement et charge par responsable au portefeuille. Node 24 : 315/315 suites, 6 423 tests ; e2e 2 493 ; compose up sain ; mutation 42/44 (2 équivalents). Verrou 12:27 → 12:36, 12:37 → 12:41. D-1161-1 → 13. Lot 8 de B, n° 19.
+      Suivante : STORY-1162. NON SLOTTÉE.
   - range: "STORY-1160"
     status: "done"
     owner: "Groupe B, lot 8, n° 18 — la justification des comptes, feuille par feuille (EPIC-274, 8 points) : balance-service (module revision), platform-catalog-service (manifeste balance 1.4.0)"

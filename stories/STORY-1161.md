@@ -1,6 +1,7 @@
 # STORY-1161 : Le programme de travail de la clôture du dossier
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-02). Lot 8 de B, n° 19,
+Status: done — **livrée le 2026-12-02** : balance **#190** (`dev` `e1b9ff7`) ; manifeste `balance` inchangé ; fiche
+et contrat annoncés avant le code (stories **#1262**). Lot 8 de B, n° 19,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 19 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-274 · **Points :** 5 · **Dépôt :** `balance-service` (module `revision` de 1159, D-1159-1 ; aucun module
@@ -84,7 +85,7 @@ variable `COMPTABILITE_SERVICE_URL` (défaut `http://comptabilite-service:3420`)
   par une route. Le programme retient la version de son instanciation.
 - **D-1161-3 — relecture du livre** : les 50 points deviennent **35 travaux annuels** (regroupés quand ils se prouvent
   ensemble ; chaque travail cite ses points). Non repris : le point 1 (note de cadrage interne à l'entreprise) et le
-  point 4 (calendrier diffusé : c'est ce programme) ; le point 48 (dossier complet) est le geste « terminer ». Les
+  point 5 (calendrier diffusé : c'est ce programme) ; le point 48 (dossier complet) est le geste « terminer ». Les
   dates en dur du rétroplanning (« J+120 (30/04) », « J+180 (30/06) ») ne sont pas reprises : la date de dépôt vient
   du paquet (AC-3) ; l'approbation et le greffe, après le dépôt, sortent du programme. Deux travaux viennent du
   programme mensuel pour le dernier mois (paie et dettes sociales ; déclarations déposées), comme dans la maquette. Les
@@ -129,6 +130,24 @@ variable `COMPTABILITE_SERVICE_URL` (défaut `http://comptabilite-service:3420`)
 - **8** (droits) : aucun droit ; responsable et terminer à l'associé, cocher aux deux rôles.
 - **11** (charge par collaborateur, avancement au portefeuille) : servis par `GET …/programme-de-travail/portefeuille`.
 - Écart neuf : la maquette montre 13 travaux ; le référentiel en tient 35 (les 50 points relus, D-1161-3).
+
+## Livraison (2026-12-02)
+
+- **balance #190** (`dev` **`e1b9ff7`**, `headRefOid` `1dfccfd`, arbres identiques) : conforme au contrat
+  annoncé. Module `revision` : `programme-de-travail.json` (référentiel `programme-de-travail@1` 1.0.0, 35 + 20 tâches),
+  `programme.regles.ts` (lecture vérifiée du référentiel, échéances, avancement, charge, geste), `source-controles.ts`
+  (port et adaptateur HTTP des contrôles du mois de la comptabilité), `programme.service.ts`, deux contrôleurs,
+  collection `programmes_de_travail` (plan d'effacement et d'export : 36 objets) ; `EcheanceDepotService` exporté par
+  `BalanceModule` ; `COMPTABILITE_SERVICE_URL` (défaut `http://comptabilite-service:3420`).
+- **Preuves** : Node 24 (étage `verification`, sur `289c7fa`) 315/315 suites (2 sautées), 6 423 tests — les invariants de
+  câblage et de portée compris ; e2e (Node 25) 41 suites, 2 493 tests ; unitaires du programme 91 (référentiel,
+  échéances, avancement, geste ; service en mémoire) et de l'adaptateur de la comptabilité ; `compose up` sain (délai de
+  démarrage à 5 min par la surcharge de 1160), routes neuves montées (401) ; mutation : 44 mutants, 42 tués (4 survivants
+  tués par 4 cas), 2 équivalents (dont un retiré du code) ; lint, `tsc` 0 ; CI GitHub verte.
+- **Verrou Docker** : 12:27 → 12:36, 12:37 → 12:41 ; rendu, aucun conteneur `grp-b`.
+- **Écart à la fiche annoncée** : D-1161-3 disait « point 4 » non repris ; c'est le point 5 (le calendrier) — le
+  point 4 (les confirmations) est repris par CA-02 ; corrigé ci-dessus. Quatre tâches automatiques, pas trois (CA-15,
+  CA-24 : feuille du cycle ; CA-26 : revue ; CA-27 : toutes les feuilles).
 
 ## Nommé pour plus tard
 

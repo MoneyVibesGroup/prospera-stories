@@ -461,6 +461,25 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **19 — STORY-1161 (02/12) — faite** : le programme de travail de la clôture du dossier (EPIC-274).
+    - **balance #190** (`dev` **`e1b9ff7`**, `headRefOid` `1dfccfd`, arbres identiques). Annonce et fiche
+      avant le code : stories **#1262** (`main` `8659836`). Manifeste `balance` inchangé (D-1161-12) : pas de recopie.
+    - Référentiel `programme-de-travail@1` 1.0.0 (donnée versionnée vérifiée au chargement, `GET
+      /programme-de-travail/referentiel`) : 35 travaux annuels relus des 50 points du livre (non repris : 1, 5 ; le 48
+      est « terminer »), 20 contrôles mensuels publiés, non instanciés ; `GET …/exercices/{e}/programme` (n'écrit rien ;
+      échéances depuis la clôture ou la date de dépôt lue au paquet, ramenées au dépôt), `PUT …/programme/{code}`
+      (`NOTE` | `PIECE_GED` vérifiée | `CONTROLES_DU_MOIS` lus à la comptabilité, mois 12, jeton du membre ; revue et
+      feuilles automatiques), `PUT …/{code}/responsable` et `POST …/terminer` (associé ; figé, empreinte), `GET
+      /programme-de-travail/portefeuille` (avancement, charge par responsable). Collection `programmes_de_travail` (36
+      objets d'export). Aucun droit, aucun fait.
+    - **Preuves** : Node 24 (étage `verification`, sur `289c7fa`) 315/315 suites (2 sautées), 6 423 tests — les invariants de
+      câblage et de portée compris ; e2e (Node 25) 41 suites, 2 493 tests ; unitaires du programme 91 (référentiel,
+      échéances, avancement, geste ; service en mémoire) et de l'adaptateur de la comptabilité ; `compose up` sain (délai de
+      démarrage à 5 min par la surcharge de 1160), routes neuves montées (401) ; mutation : 44 mutants, 42 tués (4 survivants
+      tués par 4 cas), 2 équivalents (dont un retiré du code) ; lint, `tsc` 0 ; CI GitHub verte.
+    - **Verrou Docker** 12:27 → 12:36, 12:37 → 12:41 ; rendu, aucun conteneur `grp-b`. Décisions D-1161-1 → 13. FE-164 : écarts 1,
+      6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les ordres « r » et « t »,
+      tenus par une autre sous-session, sont servis).
   - **18 — STORY-1160 (02/12) — faite** : la justification des comptes, feuille par feuille (EPIC-274).
     - **balance #188** (`dev` **`14be042`**, `headRefOid` `b873592`, arbres identiques) ; **catalogue #124**
       (`dev` **`f0d2f67`**, `balance` 1.4.0 seul ; `missions` et `paie` non recopiés) ; annonce, fiche et source du manifeste avant
@@ -843,6 +862,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `src/fichier-des-ecritures/format.ts` de la comptabilité porte les colonnes et le lecteur
   (`lireLeFichierDesEcritures`), et `FichiersDesEcrituresService.parEmpreinte` retrouve un fichier exporté par son
   SHA-256 (FE-169, point 5). Une forme neuve changerait la version, jamais le sens de la 1.0.0.
+- **→ A (02/12, STORY-1161) : FE-164 (« Le travail », attendu 3, AC-2) — servie par balance, débloquée** (balance
+  #190, `dev` `e1b9ff7`) : `GET /api/v1/dossiers/{d}/exercices/{e}/programme` (35 tâches : `echeance`,
+  `enRetard`, `responsable`, `statut`, `motif`, `preuve`, `automatique` et `automatiqueMotif` ; `depot` lu au paquet ;
+  `avancement`), `PUT …/programme/{code}` `{ statut, motif?, preuve? }`, `PUT …/programme/{code}/responsable`
+  `{ userId | null }` et `POST …/programme/terminer` (l'associé ; griser pour le collaborateur), `GET
+  /api/v1/programme-de-travail/referentiel`, `GET /api/v1/programme-de-travail/portefeuille?exercice=` (avancement,
+  `charge` par responsable). Les tâches de la revue et des feuilles se cochent seules (409 `TACHE_AUTOMATIQUE` si on
+  les coche). Une preuve `CONTROLES_DU_MOIS` cite l'`exerciceId` de la comptabilité. La maquette montre 13 travaux, le
+  référentiel en tient 35. A appelle balance en direct. Types à générer.
 - **→ A (02/12, STORY-1160) : FE-164 (« Les soldes », attendu 2, AC-2) — servie par balance, débloquée** (balance
   #188, `dev` `14be042`) : `GET …/dossiers/{d}/exercices/{e}/feuilles` (dix feuilles et `taux`), `GET
   …/feuilles/{cycle}` (comptes avec `justifie`, éléments, `ecart`, `perimee`, `preparation`, `revue.empreinte`,
@@ -1800,6 +1828,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `scripts/recette/1185` passe `zone-franche-togo@1.1` à `OUVRIR` (D-1185-12) : à retirer (« Demandes », → D).
   Q-B-L8-2 ne concerne plus `facturation`. Rien chez A ni C.
 
+- **2026-12-02, STORY-1161 (lot 8, n° 19) — LIVRÉ** (balance #190, `dev` `e1b9ff7`) : conforme à l'annonce ;
+  manifeste `balance` inchangé. **A** : types à générer (FE-164, « Le travail »). **C**, **D** : rien à faire.
 - **2026-12-02, STORY-1161 (lot 8, n° 19) — le programme de travail de la clôture du dossier, annoncé AVANT le code**
   (fiche `stories/STORY-1161.md`, D-1161-1 → 13). **balance**, routes neuves (gate `balance`, portée du dossier ; `e` =
   année civile) : `GET /api/v1/programme-de-travail/referentiel` (`programme-de-travail@1` : 35 travaux annuels, 20
@@ -2386,6 +2416,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **Une mutation manuelle par `npx jest` complet prend quatre à cinq minutes par mutant sur le poste chargé** (STORY-1161) :
+  ts-jest vérifie les types du graphe à chaque passe. Une configuration de mutation à part (`isolatedModules: true`,
+  `--maxWorkers=1`, `--config` vers un JSON du scratchpad) ramène un mutant à une minute environ ; elle laisse aussi
+  « vivre » les mutants qui ne compilent pas (`noUnusedLocals`) au lieu de les compter tués à tort.
 - **`test:schemas` sur une pile neuve : le premier test peut dépasser 30 s** (ordre « s », 02/12). Karapace répond
   au `up --wait` mais n'est pas encore chaud ; le premier `it` (`paiement.compte.changed` s'enregistre) tombe en délai
   et emporte son `describe`. Repassé vert sans rien changer : le rejouer avant de conclure à une incompatibilité.
