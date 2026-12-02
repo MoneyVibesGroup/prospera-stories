@@ -1815,6 +1815,27 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1162 (lot 8, n° 20) — les recommandations au client et le contrôle interne, annoncés AVANT le
+  code** (fiche `stories/STORY-1162.md`, D-1162-1 → 13). **balance**, routes neuves (gate `balance`, portée du
+  dossier ; `e` = année civile) : `GET /api/v1/controle-interne/grille` (`controle-interne@1` : douze questions,
+  `reponseAttendue: OUI | NON`, observation toute écrite ; risque et recommandation des dix anomalies de 1157) ; `GET
+  /api/v1/dossiers/{d}/exercices/{e}/controle-interne` (n'écrit rien ; réponses, `conforme`, `conformite { taux }`) ;
+  `PUT …/controle-interne/{code}` `{ reponse: OUI | NON | PARTIEL, commentaire? }` (non conforme ⇒ observation
+  ouverte) ; `GET …/observations` (n'écrit rien ; `observations[]`, `precedentes[]` de e-1 avec leur statut) ; `POST
+  …/observations` (du cabinet) ; `PUT …/observations/{id}` (statut `OUVERTE | CORRIGEE | SANS_SUITE`, `RETIREE` par la
+  grille ; `CORRIGEE` exige `verification`, `SANS_SUITE` un motif) ; `POST …/observations/anomalies` `{ exerciceId }`
+  (anomalies ouvertes du mois `{e}-12` lues à la comptabilité) ; `GET …/lettre` (versions, `perimee`, rangement) ;
+  `POST …/lettre` `{ fondsNumero? }` (associé ; PDF figé, SHA-256, rangé à la GED) ; `GET …/lettre/{version}/pdf` ;
+  `POST …/lettre/{version}/ranger` (associé). Refus neufs : 404 `QUESTION_INCONNUE`, `OBSERVATION_INCONNUE`,
+  `LETTRE_INCONNUE` ; 409 `CONTROLE_INTERNE_MODIFIE`, `LETTRE_A_JOUR`, `LETTRE_DEJA_RANGEE`, `OBSERVATION_RETIREE` ;
+  422 `MOTIF_EXIGE`, `VERIFICATION_EXIGEE`, `ANOMALIES_INTROUVABLES`, `ANOMALIES_NON_CONSULTABLES`,
+  `ANOMALIES_NON_EVALUABLES` ; 503 `COMPTABILITE_INDISPONIBLE`. **Manifeste `balance` 1.5.0** (source dans cette PR) :
+  `routesLectureSeule` reçoit les trois lectures du programme de travail (1161, D-1161-12) et les cinq de 1162 ; aucun
+  droit, aucun fait ; recopie au catalogue (balance seul). **Appels sortants neufs**, **jeton du membre** réémis : `GET
+  …/periodes/{AAAA-MM}/anomalies` de la comptabilité (1157, B) ; `GET /api/v1/ged/cabinet/dossiers/{d}/fonds` et `POST
+  /api/v1/ged/cabinet/pieces` de `document-service` (nature `NOTE_DE_SYNTHESE`, droit `ged:lot:numeriser` du membre) —
+  **D** : information, aucun accès neuf ; une nature « lettre de recommandations » au plan de classement serait mieux
+  (non bloquant, « Demandes »). **A** : types à générer (FE-164, « Pour le client »). **C** : rien à faire.
 - **2026-12-02, ordre « t » (demande de D, STORY-1185) — LIVRÉ** (catalogue #126, `dev` `5379cb9`), conforme à
   l'annonce ci-dessous.
 - **2026-12-02, ordre « t » (demande de D, STORY-1185) — `facturation` n'a plus de famille de référentiels au
