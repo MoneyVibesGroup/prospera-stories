@@ -51,7 +51,9 @@ export const MANIFESTE_BALANCE = {
   // 1.2.0 (2026-11-25, STORY-1020) : l'export de l'état de rapprochement (PDF / Excel), une route d'export.
   // 1.3.0 (2026-12-01, STORY-1146) : publie immobilisations.inventaire.publie@1 (l'inventaire de l'exercice, lu par la
   // comptabilité). Aucun droit neuf, aucune route neuve.
-  version: '1.3.0',
+  // 1.4.0 (2026-12-02, STORY-1160) : les lectures du dossier de révision restent ouvertes en LECTURE_SEULE (la revue
+  // analytique de 1159, les feuilles de justification et le taux au portefeuille). Aucun droit neuf, aucun fait.
+  version: '1.4.0',
 
   // Le module est la source : il ne dépend d'aucun autre module. Le référentiel comptable et le paquet
   // fiscal sont des artefacts du catalogue (STORY-078), pas des modules.
@@ -165,6 +167,12 @@ export const MANIFESTE_BALANCE = {
     'GET /api/v1/dossiers/{dossierId}/rapprochement/etat', // état de rapprochement de fin d'exercice (FR-A17)
     'GET /api/v1/dossiers/{dossierId}/rapprochement/etat/export', // STORY-1020 : l'état exporté (PDF / Excel)
     'GET /api/v1/dossiers/{dossierId}/immobilisations',
+    // STORY-1160 (D-1160-14) : le dossier de révision est le dossier de travail du cabinet, qu'il doit pouvoir montrer
+    // après l'abonnement — la revue analytique (1159), les feuilles de justification, le taux au portefeuille.
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exercice}/revue-analytique',
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exercice}/feuilles',
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exercice}/feuilles/{cycle}',
+    'GET /api/v1/justification/portefeuille',
   ],
 
   // C13, point 7 (chemins vus par le service ; le chemin public est /api/balance/v1/… devant). À créer.

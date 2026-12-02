@@ -1643,6 +1643,23 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1160 (lot 8, n° 18) — la justification des comptes, feuille par feuille, annoncée AVANT le code**
+  (fiche `stories/STORY-1160.md`, D-1160-1 → 14). **balance**, routes neuves (gate `balance`, portée du dossier ; `e` =
+  année civile ; montants signés débiteur positif, unités mineures) : `GET /api/v1/dossiers/{d}/exercices/{e}/feuilles`
+  (n'écrit rien ; dix feuilles par cycle `{ cycle, libelle, solde, totalElements, ecart, statut: A_PREPARER | PREPAREE |
+  REVUE, perimee }` et `taux`) ; `GET …/feuilles/{cycle}` (comptes, éléments, écart, préparation, revue et empreinte,
+  renvois, versions, `structureReconduite`) ; `PUT …/feuilles/{cycle}/elements` `{ elements[], explicationEcart? }`
+  (`PIECE_GED` | `RAPPROCHEMENT` | `TABLEAU_IMPORTE`, `piece { pieceId, version }` vérifiée à la GED) ; `POST
+  …/feuilles/{cycle}/preparer` | `revoir` (un autre que le préparateur ; fige avec empreinte SHA-256) | `renvoyer`
+  `{ motif }` ; `GET /api/v1/justification/portefeuille?exercice=` (taux par dossier de la portée). Refus neufs : 400
+  `CYCLE_INCONNU` ; 404 `BALANCE_INTROUVABLE` ; 409 `BALANCE_NON_VALIDEE`, `FEUILLE_PREPAREE`, `FEUILLE_REVUE`,
+  `FEUILLE_NON_PREPAREE`, `REVUE_PAR_LE_PREPARATEUR`, `FEUILLE_MODIFIEE` ; 422 `ECART_NON_EXPLIQUE`, `ELEMENTS_MANQUANTS`,
+  `COMPTE_HORS_FEUILLE`, `PIECE_JUSTIFICATIVE_INCONNUE`, `PIECE_GED_NON_CONSERVEE`, `PIECE_GED_NON_CONSULTABLE` ; 503
+  `DOCUMENTS_INDISPONIBLES`. **Manifeste `balance` 1.4.0** (source dans cette PR) : `routesLectureSeule` reçoit la
+  revue analytique (1159), les deux lectures des feuilles et le portefeuille ; aucun droit, aucun fait ; recopie au
+  catalogue (balance seul). **Appel sortant neuf** : `GET /api/v1/ged/cabinet/pieces/{p}/versions/{v}` de
+  `document-service`, **jeton du membre** réémis (comme la comptabilité, 338) — **D** : information, aucun accès neuf.
+  **A** : types à générer (FE-164, « Les soldes »).
 - **2026-12-02, STORY-1159 (lot 8, n° 17) — LIVRÉ** (balance #186, `dev` `6028cdd`) : conforme à l'annonce. Manifeste
   `balance` inchangé. **A** : types à générer (FE-164). **C**, **D** : rien à faire.
 - **2026-12-02, STORY-1159 (lot 8, n° 17) — la revue analytique d'une balance contre N-1, annoncée AVANT le code**
