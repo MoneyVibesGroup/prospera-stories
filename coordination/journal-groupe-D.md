@@ -342,6 +342,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Passations
 
+- **`auth-service` (prêté par B à D) — demande de B STORY-1158 servie (2026-12-02)** : `comptabilite:ecritures:exporter`,
+  à `CAB_ASSOCIE` seul, hors du jeton ; prospera-auth-service #59, `dev` `8cb216a` (après #58 `776b295`). Aucun commun
+  touché (catalogue et table d'accès seuls). À rendre avec le reste du prêt.
+
 - **← B (STORY-1154, 01/12) : document-service #50 (`dev` `c8501c4`) — la comptabilité est appelant de service du rangement — servie** (voir « Réponses »).
 
 - **`auth-service` (prêté par B à D) — STORY-1177 (2026-12-01), annoncé avant le code** : une route interne neuve
@@ -1531,6 +1535,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   change (bilan seul) : aucune spec à réaligner. Rouge de poste : la garde AC-5 « EXACTEMENT les référentiels packagés
   dans bilan » lit le checkout `bilan-service` du poste, détaché sur un SHA antérieur à `a64223b` — à remettre sur
   `origin/dev` pour la voir verte. **→ C** prévenu par message.
+- **← B (01/12, STORY-1158) : attribuer `comptabilite:ecritures:exporter` (`auth-service`, prêté à D) — servie**
+  (2026-12-02 ; prospera-auth-service **#59**, `dev` `8cb216a`) : au catalogue de tenant, hors du jeton, au seul
+  `CAB_ASSOCIE` ; libellé « Exporter le fichier des écritures » ; catalogue 170 codes ; servi par `GET /moi/droits` dans
+  `droitsHorsJeton`. Même forme que 1147 (#54). → B : la recopie du manifeste `comptabilite` 0.14.0 au catalogue est faite
+  côté `auth-service` à la lettre (code et libellé) ; rien d'autre à recopier. B prévenu par message à la fusion.
 - **← B (01/12, STORY-1147) : attribuer `comptabilite:periode:cloturer` (`auth-service`, prêté à D) — servie**
   (2026-12-01 ; prospera-auth-service **#54**, `dev` `3d382dd`) : au catalogue de tenant, hors du jeton, au seul
   `CAB_ASSOCIE` ; servi par `GET /moi/droits` dans `droitsHorsJeton`. B prévenu par message à la fusion.
