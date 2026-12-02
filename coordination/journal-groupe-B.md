@@ -84,6 +84,8 @@
   | p | STORY-979 (suite) | demande de C (STORY-1086, bilan #206, `dev` `599f723`) : manifeste `financement` 0.10.0 au catalogue — **faite (#116, `dev` `d944b06`)** |
   | q | STORY-979 (suite) | demandes de D (STORY-1185) et de C (STORY-1107, 1108) : manifestes `facturation` 1.3.0 et `financement` 0.12.0 au catalogue — **faite (#120, `dev` `5d51cf6`)** |
   | s | STORY-1090 de C (demande ferme) | paiement : la Créance au créancier « cabinet » (plan §6, l. 425 ; FE-144, écart 1 ; D-L8B-3 point 5) — **faite (paiement #129, `dev` `37b39dc`)** |
+  | r | STORY-1089 → 1091 de C | manifestes `missions` 0.2.0 et `paie` 0.1.0 au catalogue — **faite (#125, `dev` `888b25a`)** |
+  | t | STORY-1185 de D | `facturation` sans famille de référentiels au catalogue (D-L8B-t-1) — **faite (#126, `dev` `5379cb9`)** |
   | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
   | 2 | STORY-1147 | le mois se clôt et se verrouille |
   | 3 | STORY-1148 | les contrôles avant de clore un mois |
@@ -582,6 +584,21 @@
       toute source autre que `FACTURE` ; `ventes`/commande (crédit) et le paquet `encours` lisent la source comme une
       chaîne, par organisation (un cabinet n'a ni commande ni encours) ; recouvrement, croissance, pilotage : déclarés
       au manifeste seulement.
+  - **r — STORY-1089 → 1091 de C (02/12) — faite** : catalogue **#125** (`dev` **`888b25a`**, `headRefOid` `238becf`,
+    arbres identiques) : `missions` **0.2.0** (source `dd43ec0`, sha256 LF `e379f93f…bf9d6279`) et `paie` **0.1.0**
+    (source `566a792`, sha256 LF `e60d5505…e850bc948`) vérifiés, recopiés depuis `prospera-stories@c870498` ; aucune
+    version plus récente sur `main`. Garde contre main à jour : rouge avant (missions, paie sans copie), **verte, 50
+    manifestes** après. Jest Node 25 : `manifeste` 107/107, specs lisant les copies 122/122. Sans Docker. C prévenu.
+  - **t — STORY-1185 de D (02/12) — faite** : catalogue **#126** (`dev` **`5379cb9`**, `headRefOid` `c4f285b`, rebasée
+    sur #125, arbres identiques) ; annonce avant la fusion (stories #1265). **D-L8B-t-1** — la règle vit au catalogue,
+    pas au manifeste : la source de D déclare déjà `referentielFamilies: []` (1.3.0), le semis de STORY-148 posait
+    `['zone-franche-togo']` (en `$setOnInsert`, il l'emportait sur une base neuve). Choix : **aucune famille**, comme
+    la source (`ventes` ne lit aucun référentiel, D-1185-8) plutôt que `syscohada-revise`, qui aurait gardé le module
+    normatif (référentiel exigé à chaque octroi, contraire au manifeste). Écart `distributeur.facturation` (STORY-366)
+    clos ; backfill de 148 sans `facturation` ; migration `npm run migrate:famille-facturation` (ne réécrit que la
+    liste exacte du semis ; à jouer au déploiement). Q-B-L8-2 (octroi de `zone-franche-togo@1.1`, geste de
+    l'utilisateur) reste ouverte mais ne concerne plus `facturation`. Preuves Node 25 : 51 suites, 997 tests ; après
+    rebase 203/203 ; lint, `tsc` 0 ; mutation 5/6 (un mutant équivalent). Sans Docker. → D (recette 1185).
 
 ### Lots 1 à 7
 
@@ -803,8 +820,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ D (02/12, ordre « t », STORY-1185) : la recette `scripts/recette/1185` (`prospera-recette`) passe
+  `zone-franche-togo@1.1` à `OUVRIR` de `facturation` (D-1185-12)** : depuis le catalogue #126 (`dev` `5379cb9`),
+  `facturation` n'a plus de famille et un référentiel nommé part en `422 REFERENTIEL_NOT_APPLICABLE` ; retirer le
+  référentiel (et le dépôt de `zone-franche-togo` au registre, devenu inutile) avant de la rejouer. — **ouverte**.
 - **→ D (02/12, ordre « s », demande de C pour STORY-1090) : `auth-service` (prêté à D) — vérifier, et attribuer au
-  besoin, deux droits EXISTANTS aux rôles du cabinet** (D-1090B-6, aucun droit neuf) : `paiement:demande:emettre` à
+  besoin, deux droits EXISTANTS aux rôles du cabinet** — ✅ **servie par D le 02/12** (auth-service **#64**, `dev`
+  `46731c1` ; docs #1258) : `paiement:demande:emettre` et `paiement:compte:administrer` à `CAB_ASSOCIE` seul.
+  Texte d'origine (D-1090B-6, aucun droit neuf) : `paiement:demande:emettre` à
   l'associé (`CAB_ASSOCIE`) — c'est le droit du lien d'une facture d'honoraires
   (`POST /api/v1/creances/sources/HONORAIRE/{factureId}/lien`, relayé par `cabinet-service`) ; `paiement:compte:administrer`
   au rôle qui administre le cabinet (liste et déclaration des comptes d'encaissement). Si ces rôles les portent déjà,
@@ -1620,6 +1643,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- ✅ **← C (02/12, STORY-1089 → 1091) : recopier `missions` 0.2.0 et `paie` 0.1.0 au catalogue** — **servie, ordre
+  « r »** (catalogue #125, `dev` `888b25a` ; sha256 LF vérifiés ; garde verte, 50 manifestes). C prévenu.
+- ✅ **← D (02/12, STORY-1185, point 2) : la famille de référentiels de `facturation`** — **servie, ordre « t »**
+  (catalogue #126, `dev` `5379cb9`) : aucune famille (D-L8B-t-1) ; → D pour la recette 1185. D prévenu.
+
 - ✅ **← C (02/12, STORY-1090) : la Créance au créancier « cabinet » (paiement)** — **servie, ordre « s »** (paiement
   #129, `dev` `37b39dc`) (fiche
   « Avancement », s) ; réponses (a) D-1090B-6, (b) D-1090B-8.
@@ -1759,6 +1787,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, ordre « t » (demande de D, STORY-1185) — LIVRÉ** (catalogue #126, `dev` `5379cb9`), conforme à
+  l'annonce ci-dessous.
 - **2026-12-02, ordre « t » (demande de D, STORY-1185) — `facturation` n'a plus de famille de référentiels au
   catalogue, annoncé AVANT la fusion** (D-L8B-t-1). Le semis (`modules.seed-data.ts`) passe `facturation` de
   `['zone-franche-togo']` à `[]`, comme le manifeste 1.3.0 de sa source ; l'écart `distributeur.facturation`
