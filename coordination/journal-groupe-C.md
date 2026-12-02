@@ -227,6 +227,21 @@
     `trap`, aucun conteneur `grp-c`. D-1107-1 → 26 dans la fiche. **B prévenu** (annonce des communs, puis SHA et
     0.11.0 pour la recopie). Suivante : **STORY-1108** (bilan).
 
+15. ✅ **STORY-1108 DONE (02/12)** : bilan **#208** (`d3ffbde` sur `dev` ; départ `fdda198`) ; annonce #1228 avant le code.
+    Les conditions de l'offre retenue sont lues depuis l'offre sans migration, puis ajoutées, levées une à une avec leur
+    pièce (cible `CONDITION`, rangée chez document-service) ou un motif, et rouvertes. Une levée verrouille le choix du
+    client. Le décaissement est refusé tant qu'une condition reste ouverte (`CONDITIONS_OUVERTES`) et borné au montant
+    accordé ; il fait passer la banque et le dossier `DECAISSE` en une écriture et publie la première échéance
+    (01/05/2026, 573 958). Manifeste 0.12.0 (`40197787…`). D-1108-1 → 22 dans la fiche. Preuves :
+    - Node 24 : e2e 53 suites (4 062) ; unitaires 1/2 et 2/2, 203 suites chacune ; invariant 7/7 ;
+    - mutations 35/35 (2 survivantes tuées par des tests ajoutés) ;
+    - **pile grp-c avec document-service réel : 23/23** (pièce rangée chez D, vue, relue, remplacée ; deux
+      décaissements simultanés dont un seul passe ; piste d'audit) ; 0 jeton dans les journaux.
+
+    Verrou : 04:52 → 05:03, 05:19 → 05:30 ; D est passé entre les deux. Rendu par `trap`, aucun conteneur `grp-c`.
+    **B prévenu** (annonce, puis SHA et 0.12.0 pour la recopie). Ensuite : l'**AC-3 de 1086** (PR séparée sur
+    `modules/bilan/export`, annoncée dans « ⚠ Communs »), puis **STORY-1089** (fondation de cabinet-service).
+
 ### Lots 6 et 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-C-archives.md` (§ « État — lots 6 et 7 »), pour alléger
@@ -360,6 +375,9 @@ seulement.
   WhatsApp ou la messagerie (`envoi: 'PAR_LE_CABINET'`). Forme proposée : bilan publie un fait
   `financement.pieces.demandees@1` (dossier, destinataire, objet, texte, pièces) que notification consomme pour envoyer
   l'e-mail ; la forme exacte se fixe avec D avant le code.
+- **→ B (2026-12-02, STORY-1108) : catalogue — recopier le manifeste `financement` 0.12.0** — groupée (D-L8 « recopie
+  groupée »), SHA de bilan `d3ffbde` envoyé ; sha256 `401977879b4f…` (stories `main` `1cd7feb`). Remplace la recopie
+  de 0.11.0 si elle n'est pas encore faite. — ouverte
 - **→ B (2026-12-02, STORY-1107) : catalogue — recopier le manifeste `financement` 0.11.0** — groupée, SHA de bilan
   `fdda198` envoyé : deux lectures de plus dans `routesLectureSeule` (`…/suivi`, `…/suivi/comparatif`), aucun droit,
   aucun fait ; empreinte `e7835d41…d128`.
@@ -658,6 +676,16 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **2026-12-02 (STORY-1086, AC-3), ANNONCÉ avant la fusion** — bilan : **`modules/bilan/export`** (commun, accord de
+  B du 02/12), PR séparée, rebasée sur `origin/dev` juste avant la fusion. **Ajout seul** : un fichier neuf
+  `export/modele-analyse.ts`, et dans `export.service.ts` l'analyse du même jeu (`AnalyseService.analyserJeu`, la
+  version exportée ou le brouillon) ajoutée **après** les sections de `modeleLiasse`, qui ne changent pas. Deux
+  sections : ratios et délais en texte, puis montants en colonne `MONTANT`. `montant.ts` reste le seul diviseur : les
+  montants de l'analyse y entrent en unités mineures, sans seconde division. Une analyse en échec ne fait pas échouer
+  l'export : sa section le dit. `AnalyseService` est injecté en `@Optional` (déjà fourni par `BilanModule`). Aucune
+  route, aucun contrat, aucune dépendance, aucune migration ; le prévisionnel ne change pas. B prévenu.
+- **FUSIONNÉ (2026-12-02, prospera-bilan-service#208, `dev` `d3ffbde`, sur `origin/dev` `fdda198`, qui n'avait pas
+  bougé)**, conforme à l'annonce : copie du manifeste 0.12.0 et `ORIGINE.json`. B prévenu.
 - **2026-12-02 (STORY-1108), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.12.0
   (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`). Aucun
   contrôleur neuf (les routes rejoignent `FinancementSuiviController`), aucune dépendance, aucune migration (les
@@ -793,6 +821,11 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-02 (STORY-1108), PUBLIÉ** (bilan #208, `dev` `d3ffbde`) — conforme à l'annonce ; manifeste 0.12.0 sha256
+  `401977879b4f092a0cfe35903707fb6bfe3df611e3b10e505588912bfb3ab789`. Précisions : les identifiants des conditions
+  nées avec l'offre ont 24 hexadécimaux (D-1108-19) ; ajouter, lever et rouvrir rendent les conditions de la banque, le
+  décaissement rend le suivi (D-1108-20) ; la première échéance porte aussi intérêts, capital et différé (D-1108-21).
+  **B** prévenu avec le SHA (recopie) ; **A** (FE-155) : formes dans la fiche.
 - **2026-12-02 (STORY-1108), ANNONCÉ avant le code** — **les conditions préalables et le décaissement**
   (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1108.md` (D-1108-1 → 6, recalées
   par D-1108-7 → 18). Manifeste M49 **0.12.0** (sha256
