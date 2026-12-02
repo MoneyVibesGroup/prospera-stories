@@ -1573,6 +1573,23 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1152 (lot 8, n° 15) — les travaux d'inventaire dans l'ordre, annoncés AVANT le code** (fiche
+  `stories/STORY-1152.md`, D-1152-1 → 10). **comptabilité**, routes neuves sous `/api/v1/dossiers/{d}/exercices/{e}` :
+  `GET …/travaux-inventaire` (les huit étapes dans l'ordre : `REGULARISATIONS`, `AMORTISSEMENTS`, `STOCKS`,
+  `DEPRECIATIONS`, `PROVISIONS`, `RESULTAT_AVANT_IMPOT`, `IMPOT`, `RESULTAT_NET` ; statut `A_FAIRE` | `FAIT` |
+  `SANS_OBJET`, `raison?`, `declaration?`, `ecritures` liées avec `lien: ORIGINE | COMPTE | DECLAREE`, `montant` des deux
+  résultats ; `complet`, `manquantes`, `propositionDImpot?`) ; `PUT …/travaux-inventaire/{etape}` `{ statut, motif?,
+  aucuneOperation?, ecritures? }` ; `POST …/travaux-inventaire/impot` `{ impotDu, base: IS | MFP, reference }` (201
+  `{ ecriture }` : D 891 | 895 / C 441 du montant liquidé lu par l'écran sur `balance-service`, au brouillard OD). Lire :
+  `comptabilite:dossier:consulter` ; le reste : `comptabilite:ecriture:saisir`. **Vue de l'écriture, ajouts** : `origine`
+  += **`IMPOT`** ; bloc `impot { base, montant, reference, resultatAvantImpot }`. `PUT …/ecritures/{id}` : 409
+  `IMPOT_NON_CORRIGEABLE`. **Clôture de l'exercice (970)** : 409 **`TRAVAUX_INVENTAIRE_INCOMPLETS`** (`details.etapes`)
+  après `PERIODES_NON_CLOSES` et `REVUE_DES_PROVISIONS_MANQUANTE` (SN seul). Refus neufs : `REFERENTIEL_SANS_TRAVAUX`,
+  `PREUVE_DE_L_ETAPE_ABSENTE`, `ECRITURE_NON_LIABLE` (422) ; `ETAPE_INCONNUE` (404) ; `ETAPE_CALCULEE`,
+  `RESULTAT_AVANT_IMPOT_NON_ARRETE`, `IMPOT_DEJA_PROPOSE`, `IMPOT_DEJA_PASSE` (409). Donnée `travaux-d-inventaire@1`
+  (SN) ; collection `travaux_d_inventaire` ; piste `TRAVAIL_D_INVENTAIRE_DECLARE`. Aucun droit neuf, aucun fait.
+  Manifeste **0.18.0** (0.19.0 si 1173 de D fusionne avant). **A** : FE-161 (attendu 1 et 2) ; types à régénérer.
+  **D** : `origine` a la valeur `IMPOT` ; une clôture SN exige désormais les travaux déclarés.
 - **2026-12-02, STORY-1151 (lot 8, n° 14) — LIVRÉ** (comptabilité #39, `dev` `e366476` ; catalogue #118) : conforme à
   l'annonce, sauf : 422 `RISQUE_INVALIDE` (`details.raison`) de plus ; 409 `RISQUE_CLOS` aussi sur une version
   concurrente ; `existantNonVentile` sur les comptes de provision de la table ; la revue rend `revueId`. Manifeste
