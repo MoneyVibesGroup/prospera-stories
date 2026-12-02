@@ -1623,6 +1623,23 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1159 (lot 8, n° 17) — la revue analytique d'une balance contre N-1, annoncée AVANT le code**
+  (fiche `stories/STORY-1159.md`, D-1159-1 → 14). **balance**, routes neuves (gate `balance`, portée du dossier) :
+  `GET /api/v1/dossiers/{d}/exercices/{e}/revue-analytique` (`e` = année civile ; n'écrit rien ; `{ dossierId, exercice,
+  statut: EN_COURS | TERMINEE, version, balanceN, balanceN1, seuils, comptes[], compteurs, aExpliquer[], terminee?,
+  precedente? }`, chaque compte `{ compte, libelle, soldeN, soldeN1, variation, variationPourcentage, nature: VARIATION |
+  NOUVEAU | DISPARU, signale, explication? }`, soldes signés débiteur positif en unités mineures ; `seuils` `{ pourcentage,
+  partDuChiffreDAffaires, montant, chiffreDAffaires, origine: PROPOSE | CABINET | DOSSIER, aValiderParExpert }`) ;
+  `PUT …/revue-analytique/explications/{compte}` `{ texte }` ; `POST …/revue-analytique/terminer` (fige : balances N et
+  N-1 avec version et `checksum`, seuils, comptes, explications, empreinte SHA-256) ; `PUT` / `DELETE
+  …/revue-analytique/seuils` et `GET` / `PUT /api/v1/revue-analytique/seuils` (le cabinet) — les `PUT`/`DELETE` de seuils
+  à `TENANT_ADMIN` seul. Seuils proposés 15 % et 0,5 % du chiffre d'affaires (celui de la liquidation), « à valider par un
+  expert ». Refus neufs : 404 `BALANCE_INTROUVABLE`, `COMPTE_HORS_REVUE` ; 409 `BALANCE_N_NON_VALIDEE`,
+  `BALANCE_N1_INTROUVABLE`, `SEUIL_DE_SIGNIFICATION_INDETERMINE`, `REVUE_TERMINEE` ; 422 `EXPLICATIONS_MANQUANTES`.
+  **Fichiers communs de balance (D-L8-1, « ⚠ Communs »)** : `app.module.ts` (module `RevisionModule`) ; deux collections
+  neuves (`revues_analytiques`, `seuils_revue_analytique`) au plan d'effacement et d'export (34 objets exportés au lieu
+  de 32). Aucun droit, aucun fait, aucune migration ; manifeste `balance` inchangé (pas de recopie au catalogue).
+  **A** : FE-164 (attendu 1), types à générer. **C** et **D** : rien à faire.
 - **2026-12-02, STORY-1157 (lot 8, n° 16) — LIVRÉ** (comptabilité #42, `dev` `e14ab0c` ; catalogue #121) : conforme à
   l'annonce, sauf : `SANS_PIECE` et `ESPECES_AU_DELA_DU_PLAFOND` sont **un point par mois** qui cite toutes les
   écritures en cause (comme la maquette FE-163). Manifeste 0.20.0 recopié au catalogue et aux sources. **A** : types à
