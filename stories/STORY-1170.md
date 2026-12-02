@@ -1,6 +1,6 @@
 # STORY-1170 : Les ordres de virement des salaires, produits et jamais exécutés
 
-Status: in-progress (2026-12-02, groupe C, lot 8, n° 19 du plan) — fiche écrite juste avant le code (story neuve du plan),
+Status: done (2026-12-02, groupe C, lot 8, n° 19 du plan ; prospera-paie-service #3, `dev` `86f1c7d`) — fiche écrite juste avant le code (story neuve du plan),
 d'après le plan du lot 8 (§3, ligne 19 : « les ordres de virement des salaires, produits et jamais exécutés (doctrine de
 STORY-341) : fichier pour la banque et liste Mobile Money du mois »), le PRD des services du cabinet (FR-25, lot P2 ; §6 :
 « aucune transmission électronique à une banque, aucun accès banque », « aucun virement des salaires » ; NFR-4, NFR-6),
@@ -114,6 +114,50 @@ salarié ; le compte à débiter, l'accès à la banque et l'envoi restent chez 
 Refus nommés ajoutés : `COORDONNEES_DE_PAIEMENT_MANQUANTES` (422, `{ manques }`), `RIEN_A_VIRER` (422),
 `ORDRES_NON_PRODUITS` (404), `PRODUCTION_CONCURRENTE` (409) ; repris : `PERIODE_NON_CLOTUREE`, `DOCUMENT_INTROUVABLE`,
 `DOCUMENT_ALTERE`.
+
+## Livraison (2026-12-02) — groupe C, lot 8, n° 19 du plan
+
+**Code :** `prospera-paie-service` **#3** (`dev` `86f1c7d`). Annonce « ⚠ Contrats » avant le code : docs #1273 (`main`
+`7b20079`), manifeste `paie` **0.3.0** (sha256 LF `f8a2c0675f2ee6a95a1c9f6317c3aa257e4acdeed1cca59f5b33ae326af661fb`),
+inchangé à la livraison.
+
+**Ce qui est livré** (conforme à l'annonce) : `OrdresDeVirementService` et son contrôleur (`modules/paie/ordres/`), le
+domaine pur (`domaine/ordres-de-virement.ts` : répartition, somme, CSV, nettoyage, noms), deux natures de document
+(`ORDRES_BANQUE`, `ORDRES_MOBILE_MONEY`, chiffrées comme les bulletins), le sous-document `ordres` de la période (versions,
+empreintes, aucune coordonnée), la garde structurelle `src/socle/garde-aucune-execution-de-paiement.spec.ts`. La clôture
+de 1092 n'est pas touchée ; aucune dépendance ajoutée.
+
+**Décisions prises au code (D-1170-13 → 16)** :
+- **D-1170-13** — L'aperçu porte un groupe **`aCompleter`** (`{ nombre, total, lignes }`) : les salariés dont une coordonnée
+  manque y restent visibles avec leur montant ; la somme de l'AC-6 les compte (virements + mobile money + hors ordres + à
+  compléter + nets nuls = net à payer du livre). `manques` garde sa forme annoncée.
+- **D-1170-14** — Une version renomme **tous** ses fichiers (`-v<N>`), même celui dont les octets n'ont pas changé (même
+  empreinte) : le nom désigne le jeu produit ensemble.
+- **D-1170-15** — Garde : le motif « compte à débiter » est couvert par `compte.?debit` (mutation équivalente relevée,
+  motif redondant retiré, la mutation rejouée sur celui qui reste) ; `.env.example` est lu quand il est là (le dépôt),
+  l'image de vérification ne le copie pas.
+- **D-1170-16** — `servir` (en-tête `X-Empreinte-Sha256`, pièce jointe) est exporté par le contrôleur des bulletins et repris
+  tel quel ; aucune route des bulletins ne change.
+
+**Preuves** :
+- **Node 24** (image `verification`, pile `grp-c`) : unitaires **29 suites, 309 tests** ; **e2e sur vrai MongoDB 16/16**
+  (409 sur la période ouverte ; manque nommé à l'aperçu et 422 sans valeur ; le collaborateur ne produit pas ; version 1,
+  fichiers servis à l'octet avec leur empreinte ; rejeu même version ; coordonnée corrigée ⇒ aperçu « pas à jour », deux
+  productions concurrentes ⇒ une seule version 2 ; historique des empreintes ; téléchargements tracés ; fichiers `cs1` en
+  base, aucune coordonnée ni nom en clair ; 502 sur une empreinte altérée ; `RIEN_A_VIRER`) ; lint, tsc, build verts.
+- **§1.5** : `docker compose -p grp-c up --wait` de paie-service (image de production) : sain.
+- **Scénario de bout en bout 15/15** (`scripts/recette/1170/gate-1170.mjs`, vrai service, vrai Kafka) : 409 avant la
+  clôture ; nets figés ; manque nommé, la somme tient (666 217 = net du livre) ; 422 sans valeur ; 403 au collaborateur ;
+  version 1 (virement 570 667, mobile money 47 775) ; fichier pour la banque et liste servis, empreintes vérifiées ; rejeu
+  même version ; correction ⇒ version 2, banque inchangée ; base sans coordonnée ni nom en clair ; trace. **Journal du
+  service : 0 ligne** portant une donnée ou une coordonnée du banc.
+- **Mutations** : domaine et garde **22/22** (dont une équivalente relevée, D-1170-15) ; service (e2e, MongoDB réel)
+  **11/11**.
+- Verrou : 13:59 → 14:16, 14:23 → 14:34, 14:34 → 14:38 (trois passes), rendu ; aucun conteneur `grp-c` restant.
+
+**Demandes** : **→ B** — recopie de `paie` 0.3.0 au catalogue (regroupée) ; aucun droit neuf (D : rien à servir).
+**Ouvert** : formats propres à une banque ou à un opérateur ; l'opérateur du numéro Mobile Money à la fiche ; l'écran (A,
+FE à venir) ; l'écriture du règlement des salaires (B, avec le relevé).
 
 ## Hors périmètre
 

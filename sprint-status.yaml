@@ -257,12 +257,17 @@ reserved_ranges:
       fiscal de @1.0) ; @1.0 servi à l'octet ; aucune route, aucun champ, aucun événement ; fichiers communs annoncés
       (« ⚠ Communs », D-L8-1). Détachée de la plage 1165 → 1170 (entrée propre).
   - range: "STORY-1170"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 19 — les ordres de virement des salaires, produits et jamais exécutés (doctrine de STORY-341) : fichier des virements pour la banque et liste Mobile Money du mois (prospera-paie-service, module paie ; EPIC-269, 5 points)"
     source_doc: "prospera-stories/stories/STORY-1170.md"
     reserved_on: "2026-11-27"
     note: >-
-      EN COURS le 2026-12-02 — fiche écrite juste avant le code (D-1170-1 → 12) ; contrat annoncé (« ⚠ Contrats » du
+      🏁 DONE le 2026-12-02 — prospera-paie-service#3 (dev 86f1c7d) ; annonce « ⚠ Contrats » avant le code (docs #1273,
+      manifeste paie 0.3.0). Fichier des virements pour la banque et liste Mobile Money d'une période clôturée, au net
+      figé, figés (SHA-256), chiffrés, versionnés ; jamais exécutés (garde structurelle, doctrine de 341) ; jamais un
+      ordre faux (422 nommés). D-1170-1 → 16. Node 24 : unitaires 29 suites, 309 tests, e2e Mongo réel 16/16 ; gate
+      grp-c 15/15 ; journal 0 ; mutations 22/22 + 11/11. → B recopie de paie 0.3.0. Suivante : STORY-1208.
+      AVANT : EN COURS le 2026-12-02 — fiche écrite juste avant le code (D-1170-1 → 12) ; contrat annoncé (« ⚠ Contrats » du
       journal de C) : manifeste paie 0.3.0, trois routes de lecture et une production ; aucun fait, aucun droit neuf.
       Détachée de la plage 1165 → 1170 (entrée propre). Lot 8 de C, n° 19.
   - range: "STORY-1171 → STORY-1189"
