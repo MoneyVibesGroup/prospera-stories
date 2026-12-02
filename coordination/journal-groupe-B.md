@@ -461,6 +461,20 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **21 — STORY-1163 (02/12) — faite** : le résultat fiscal et la liquidation de l'IS dans la liasse figée (clôt EPIC-275).
+    - **bilan #212** (`dev` **`cb4f08a`**, avec `7e0ad35` ; `headRefOid` `cdebf5c`, arbres identiques) ; annonce et
+      fiche avant la fusion : stories **#1280** (`main` `f33ebd1`). Dossier de B seulement ; C prévenu de la fusion (5b).
+    - AC-1 : `fiscal-service` ne remplissait pas ces feuilles (`NON_MODELISEE`) ; la liasse les porte désormais. Au
+      figement, lecture de `balance-service` au jeton du membre (`resultat-fiscal`, `liquidation`, bornes de
+      l'exercice) ; `liasse.etatsFiscaux` scellé (empreinte) : postes `RESULTAT_FISCAL` / `LIQUIDATION_IS` du
+      référentiel, synthèse, source ; contrôles bloquants ⇒ `422 ETATS_FISCAUX_INCOHERENTS` (AC-3 :
+      `RESULTAT_FISCAL_ARTICULE`), `IMPOT_COMPTABILISE` informatif (D-1152-7) ; refus nommé (TPU…) ⇒ `NON_PRODUITS` ;
+      panne ⇒ `503`. Contenu adressé : `etats`, `controles`, bloc `etatsFiscaux` ; note de la DTO retirée (AC-4).
+      Déductibilité des provisions (D-1151-11) : cases 20 / 90 de balance, report du registre nommé pour plus tard.
+    - **Preuves** : Node 24 411/411 suites, 15 387 tests ; e2e 53/53 (4 066) ; mutation 27/27 ; `compose up` sain
+      (image `runtime`) ; lint, `tsc` 0.
+    - **Verrou Docker** 16:07 → 16:14, 16:26 → 16:49 ; rendu, aucun conteneur `grp-b`. Décisions D-1163-1 → 11.
+      « → C » ci-dessous. Rituel : aucune demande neuve à B (les recopies `financement` de C sont à l'ordre « q »).
   - **20 — STORY-1162 (02/12) — faite** : les recommandations au client et le contrôle interne (clôt EPIC-274).
     - **balance #191** (`dev` **`694091e`**, `headRefOid` `704c17c`, arbres identiques) ; **catalogue #127**
       (`dev` **`85db8a8`**, `balance` 1.5.0 seul ; `paie` 0.2.0 de C non recopié) ; annonce, fiche et source du manifeste
@@ -853,6 +867,16 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   membre qui reçoit le rôle par défaut (l'API d'administration rend le `tenantRole` stocké, pas le rôle effectif).
 
 ## Demandes aux autres groupes
+
+- **→ C (02/12, STORY-1163) : `fiscal-service` — remplir les feuilles fiscales du dépôt depuis la liasse figée** —
+  **non bloquante, à placer par C**. Depuis bilan #212 (`dev` `cb4f08a`), `GET …/versions/{v}/contenu` porte
+  `etats.RESULTAT_FISCAL` (cases 10 → 170) et `etats.LIQUIDATION_IS` (A → L) en `montantN` (`null` = non produit),
+  les contrôles `RESULTAT_FISCAL_ARTICULE` (E18 du classeur) et `RESULTAT_FISCAL_LIQUIDE` (E21), et un bloc
+  `etatsFiscaux` (`statut`, `motif`, synthèse avec acomptes, crédits, solde). Les feuilles « Résultat fiscal » et
+  « Liquidation IS_IR_MP » du gabarit `tg-dsf-1.0` peuvent quitter `NON_MODELISEE`. — **ouverte**.
+- **→ A (02/12, STORY-1163) : information** — `liasse.etatsFiscaux` (`EtatsFiscauxLiasseDto`) sur `GET …/bilan/etats/{id}`
+  et `POST …/valider` d'une liasse figée ; `valider` peut rendre `422 ETATS_FISCAUX_INCOHERENTS` (message : contrôle et
+  écart) et `503 ETATS_FISCAUX_INDISPONIBLES` (réessayer). Types à régénérer ; aucun écran n'est exigé.
 
 - **→ A (02/12, STORY-1162) : FE-164 « Pour le client » débloquée** par balance #191 (`dev` `694091e`) :
   `GET /api/v1/controle-interne/grille`, `GET|PUT …/exercices/{e}/controle-interne[/{code}]`, `GET|POST
@@ -1839,6 +1863,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1163 (lot 8, n° 21) — LIVRÉ** (bilan #212, `dev` `cb4f08a`) : conforme à l'annonce. **C** : C
+  prévenu de la fusion ; demande « → C » ci-dessous. **A** : types à générer (non bloquant).
 - **2026-12-02, STORY-1163 (lot 8, n° 21) — le résultat fiscal et la liquidation de l'IS dans la liasse figée,
   annoncés AVANT la fusion** (fiche `stories/STORY-1163.md`, D-1163-1 → 10 ; bilan **#212**). **bilan**, ajouts
   seulement au contrat OpenAPI : `POST …/bilan/etats/{id}/valider` lit au **jeton du membre** `GET
@@ -2479,6 +2505,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **`BilanModule` est monté SEUL par ses specs de graphe** (`bilan.module.ecarts/solvabilite/depot-fiscal.spec.ts`, sans
+  `ClsModule`) : un provider neuf qui injecte `ClsService` y casse 23 tests — visibles seulement sous Node 24 (sous
+  Node 25, ces suites tombent avant, sur le binding de Kafka). Injecter `ClsService` en `@Optional()` et lire, à défaut,
+  `ClsServiceManager.getClsService()` (STORY-1163).
+- **Le checkout de bilan gardait `zone-franche-togo-1.1.json` en CRLF** (extrait avant `CORRECTIFS-2`, que `git
+  checkout` d'une branche ne réécrit pas) : `GET /referentiels` rendait 502 dans `openapi-contract.e2e`. `rm` du fichier
+  puis `git -c core.autocrlf=false checkout -- <fichier>` (STORY-1163).
 
 - **`compose up` de balance avec la surcharge de développement : la compilation en « watch » a pris 4 min 30 s**
   (STORY-1162, 13:53 → 13:58) et l'attente bornée à 5 min a rougi alors que l'application allait démarrer. La preuve de
