@@ -35,7 +35,9 @@ sur **son** compte d'encaissement, ou saisie à la main.
 
 - **D-1090-1 — Un dossier `honoraires`, pas un module neuf** : les factures vivent dans `src/modules/honoraires/`, sous la
   garde du module `missions` (`@ExigeModule('missions')`, refus `MISSIONS_NOT_ENTITLED`) et dans son manifeste, qui passe
-  en **0.2.0**. Collections préfixées `honoraires_`. Aucun code de module neuf (`MODULES_HEBERGES` inchangé).
+  en **0.2.0**. Collections préfixées `honoraires_`. Aucun code de module neuf (`MODULES_HEBERGES` inchangé) : le socle
+  gagne `DOSSIERS_SOUS_GARDE` (`honoraires` → `missions`), et l'invariant des dossiers de `src/modules/` en tient compte
+  (D peut y inscrire ses dossiers de la même façon).
 - **D-1090-2 — Trois droits de plus** (C7, FE-144 question 1) : `missions:facture:preparer` (brouillons, échéances),
   pour l'associé, le collaborateur, `TENANT_ADMIN` et `TENANT_USER` ; `missions:facture:emettre` (émettre, à l'unité ou en
   lot, avoir) et `missions:paiement:saisir` (paiement reçu, lien de paiement), pour l'associé et `TENANT_ADMIN` seulement.
@@ -87,7 +89,9 @@ sur **son** compte d'encaissement, ou saisie à la main.
   siens) ; rejeu inoffensif (clé `encaissementId`) ; un montant au-delà du reste dû va au crédit du client. **→ B** :
   `HONORAIRE` à ajouter à l'énumération `source` du schéma.
 - **D-1090-12 — Le compte d'encaissement et le lien de paiement** (AC-4) : les réglages de facturation gagnent
-  `compteEncaissementId` et `abonnementEmission` (`BROUILLON` par défaut, FE-144 question 2, ou `DIRECTE`). Port
+  `compteEncaissementId` et `abonnementEmission` (`BROUILLON` par défaut, FE-144 question 2, ou `DIRECTE`), écrits par
+  `PUT /reglages-facturation/encaissement` (droit `catalogue:gerer`), lus avec les autres réglages ; les comptes proposés
+  se lisent par `GET /reglages-facturation/comptes` (lecture seule, au manifeste). Port
   `PaiementDuCabinet` : `comptes(jeton)` lit les comptes **de l'organisation du jeton** chez paiement (`GET
   /api/v1/comptes-encaissement`, jeton du membre relayé) ; `lien(jeton, …)` demande le lien (`POST
   /api/v1/creances/sources/HONORAIRE/{factureId}/lien`, forme demandée à B). Un compte hors de cette liste — un compte de
@@ -132,7 +136,7 @@ sur **son** compte d'encaissement, ou saisie à la main.
 | `POST …/factures/{f}/emission` · `POST /factures/emissions` · `POST …/factures/{f}/avoirs` | facture:emettre |
 | `POST /dossiers/{d}/paiements` · `POST …/factures/{f}/lien-de-paiement` | paiement:saisir |
 | `GET /factures` · `GET /facturation/synthese` | consulter |
-| `GET|PUT /reglages-facturation` (+ `compteEncaissementId`, `abonnementEmission`) · `GET /reglages-facturation/comptes` | consulter ; catalogue:gerer |
+| `GET /reglages-facturation` (+ `compteEncaissementId`, `abonnementEmission`) · `PUT /reglages-facturation/encaissement` · `GET /reglages-facturation/comptes` | consulter ; catalogue:gerer |
 
 ## Hors périmètre
 
