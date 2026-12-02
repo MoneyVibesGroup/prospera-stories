@@ -1,0 +1,22 @@
+# STORY-1216 : Socle de preuve — le gate sur la tête du catalogue, les suites complètes jouables sur le poste, une CI GitHub
+
+Status: done — **livrée le 2026-12-02** : bilan-service **#211** (`.gitattributes`), balance-service **#187** (`5a98ef0` sur `dev`), document-service (`prospera-ocr-service`) **#54**, prospera-frontend-expert-comptable **#73**. Ajout du 2026-12-02 au lot 7 du groupe A, règle de l'utilisateur : « il faut prouver ». Identifiant pris dans la plage STORY-1200 → 1499 (plafond lu : STORY-1215). Nom de travail : CORRECTIFS-2.
+
+## Pourquoi
+Depuis FE-040 trois trous : (1) les gates tournaient sur une vieille image du catalogue (`grp-a-catalogue-essai`, 25/11) parce que le `PUT` d'octroi de `e2e/gate/pile.ts` est refusé par la tête de `dev` (409 `INSTALLATION_PAR_LE_MOTEUR`) ; (2) la suite complète de balance-service ne se jouait pas sur le poste ; (3) ni balance-service ni document-service n'avaient de CI. Aucun des services Nest du projet n'en avait ; seul le front en a une.
+
+## Ce qui a été fait
+- **Gate.** `octroyer` joue le `PUT` d'octroi ; sur `409 INSTALLATION_PAR_LE_MOTEUR` il passe par l'offre (`PUT /offres/{org}`, union des modules déjà choisis) puis `POST /installations`, et attend le plan `TERMINE` (un plan `EN_ATTENTE` fait échouer le gate avec son bilan). Les référentiels ne sont donnés qu'aux modules dont `referentielFamilies` les contient. Un module que le moteur ne sait pas vérifier (ex. `declarations` : fiscal-service ne sert pas ses vérifications) garde le passage transitoire du `PUT` (plan `CONSOLE_PUT`, vérifications différées) : c'est le contrat du catalogue. Pile : `INSTALLATION_SERVICES` (balance, bilan, comptabilite) + `MOTEUR_JETON_SERVICE` sur auth et catalogue (override de gate, pas de changement de code). Nouveau gate `e2e/gate/octroi-moteur.spec.ts` : balance puis bilan, plans `TERMINE`, origine `INSTALLATION`.
+- **balance-service.** Binaire natif : la cause n'était pas le code mais l'installation (Node 25, ou `npm ci` sans scripts). Recette : Node 24 (`engines`), `node_modules` propre, `npm ci` AVEC scripts (le binaire est téléchargé de github.com) ; README. `referentiel-assets-coherence` : la copie de bilan-service avait raison, c'est **bilan-service qui était mal extrait** (CRLF sous `core.autocrlf=true`) : `.gitattributes` `-text` sur ses artefacts (bilan #211), comme balance ; `BILAN_SERVICE_DIR` pour désigner le bilan comparé. Deux autres défauts trouvés : `devise-paquet.exhaustivite` (séparateurs Windows) et une assertion `any` de CORRECTIFS-1 qui rougissait le lint.
+- **document-service.** Même recette. Défauts trouvés : `contrat/**` sans `-text` (CRLF changeait les empreintes : `ged.service.spec`), `piece-conservation` (séparateurs Windows), `factures.service.spec` mal formaté (lint rouge).
+- **CI** `.github/workflows/ci.yml` dans les deux dépôts : lint, build, unitaires, e2e sur Node 24 (modèle : la CI du front).
+- **Gate trouvé et corrigé.** `profil-societe` : l'archivage, juste après le départ du collaborateur B, a rendu une fois sur deux « Quelqu'un a modifié ce dossier » (409) : le départ de B se propage au dossier par événement et fait avancer sa version. Le refus est juste ; le gate attend désormais la version stable (deux lectures identiques à 3 s) puis recharge.
+
+## Preuves
+- balance-service (Node 24.22.3, Windows) : lint 0, build OK, unitaires **307 suites / 6 165 tests** (18 ignorés), e2e **38 suites / 2 344 tests** ; CI verte (run 46848530989).
+- document-service : lint 0, build OK, unitaires **139 suites / 1 809 tests** (5 ignorés), e2e **21 suites / 308 tests** ; CI verte (run 46852385543).
+- Gate réel, images reconstruites depuis `origin/dev` (catalogue `859aa73`, auth `1a22a7d`, notification `e451619`, balance `5a98ef0` ; document `295f721`, kyc, dossier, bilan des 01/12 ou avant, plus récents que leur dernier commit de code) : `profil-societe` 1/1, `lecture-statuts` 3/3, `octroi-moteur` 1/1, sans interception.
+
+## Non prouvé
+- Les autres gates (analyse, depot, export, factures, financement, memoire, obligations, plan-comptable, rejet, tenue) n'ont pas été rejoués : ils passent par le même `octroyer`, mais `comptabilite` et `declarations` (fiscal) n'ont pas été installés par le moteur sur la pile de ce jour. Les rejouer est à faire en tête de la prochaine story qui les touche.
+- `referentiel-assets-coherence` n'est pas joué en CI (bilan-service n'est pas extrait à côté : point aveugle déclaré par le test).
