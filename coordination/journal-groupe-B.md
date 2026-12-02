@@ -391,6 +391,21 @@
     - **Verrou Docker** 00:16 → 00:26, 00:26 → 00:29 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. D prévenu de la
       forme (annonce, fusion). Décisions D-1158-1 → 13. FE-163 : écarts 3, 4, 5, 6 répondus. « → A » ci-dessous.
       Rituel : aucune demande neuve à B (la demande « → D » de 1158 servie par D le 02/12).
+  - **12 — STORY-1149 (02/12) — faite** : les régularisations de fin de période, et leur contrepassation.
+    - **comptabilité #37** (`dev` **`4c97605`**, `headRefOid` `e01932b`, arbres identiques) ; **catalogue #115** (`dev`
+      **`b70534f`**, `comptabilite` 0.15.0 seul ; `financement` 0.10.0 de C non recopié) ; source du manifeste stories
+      **#1214** (`main` `bfc4f4d`). Annonce et fiche avant le code : stories **#1213** (`main` `c9feff4`).
+    - `POST …/regularisations` (quatre natures, `regularisations@1` SN/SMT : 4081/4455, 4181/4435, 476, 477 ; prorata
+      des jours, arrondi au franc ; 471 refusé `COMPTE_ATTENTE_INTERDIT`) au brouillard OD, `origine: REGULARISATION`,
+      calcul sur l'écriture ; la validation crée la contrepassation au brouillard du lendemain, liée, proposée par la
+      machine (`CONTREPASSATION_PROPOSEE`), dans l'exercice suivant au dernier mois ; rapprochement de la facture non
+      parvenue (`rapprochements_de_regularisation`) ; `GET …/regularisations` ; ni droit ni fait neuf.
+    - **Preuves** : Node 24 103/103 suites, 1 579 tests ; `compose up` sain ; socle `grp-b` : `regularisations` 7/7,
+      `validation` 28/28, `ecritures` 19/19, `periodes` 15/15, `instance` 12/12 ; mutation 39/39 ; AC-6 : 13 cas du
+      livre joués ou écartés ; catalogue `manifeste` 95/95 ; lint, `tsc` 0.
+    - **Verrou Docker** 01:54 → 02:01 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1149-1 → 17.
+      FE-160 : écart 1 et la route des régularisations servis ; « Prospera prépare d'après les factures » nommé pour plus
+      tard (D-1149-15). « → A » ci-dessous. Rituel : aucune demande neuve à B.
 
 ### Lots 1 à 7
 
@@ -623,6 +638,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `src/fichier-des-ecritures/format.ts` de la comptabilité porte les colonnes et le lecteur
   (`lireLeFichierDesEcritures`), et `FichiersDesEcrituresService.parEmpreinte` retrouve un fichier exporté par son
   SHA-256 (FE-169, point 5). Une forme neuve changerait la version, jamais le sens de la 1.0.0.
+- **→ A (02/12, STORY-1149) : FE-160 (les régularisations du mois, AC-3) — servie par la comptabilité, débloquée**
+  (comptabilité #37, `dev` `4c97605` ; appel direct, rien à relayer) : `POST …/exercices/{e}/regularisations` (quatre
+  natures ; le calcul au prorata est dans `regularisation.calcul`, la contrepassation prévue dans
+  `regularisation.contrepassation`) ; `GET …/regularisations?periode=` (chaque régularisation, sa contrepassation
+  `PREVUE` | `PROPOSEE` | `VALIDEE` | `ABANDONNEE`, son rapprochement) ; « Passer les N régularisations » =
+  `POST …/ecritures/{id}/validation` pour chacune (la contrepassation naît au brouillard du mois suivant) ;
+  `POST …/regularisations/{id}/rapprochement`. Filtre `origine=REGULARISATION` de `GET …/ecritures`. Une régularisation
+  ne se corrige pas (409 `REGULARISATION_NON_CORRIGEABLE` : l'abandonner et la ressaisir). Types à régénérer.
 - **→ A (02/12, STORY-1158) : FE-163 (le fichier des écritures, la preuve, la vérification) — servie par la
   comptabilité, débloquée** (comptabilité #36, `dev` `4052d8c` ; appel direct, rien à relayer) : `POST
   …/exercices/{e}/fichiers-des-ecritures` `{ format: CSV | XLSX, periode? }` (l'associé : `comptabilite:ecritures:exporter`),
@@ -1484,6 +1507,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1149 (lot 8, n° 12) — LIVRÉ** (comptabilité #37, `dev` `4c97605` ; catalogue #115) : conforme à
+  l'annonce, sauf : les refus de l'exercice suivant gardent leur statut de 970 (**409**) ; `devise?` ajouté à la
+  demande ; `FACTURES_RECUES_MULTIPLES` porte `details { nombre, ecritures, numeros }` (détails plats). Manifeste
+  0.15.0 recopié au catalogue et aux sources. **A** : types à régénérer (FE-160). **D** : `origine` a la valeur
+  `REGULARISATION`.
 - **2026-12-02, STORY-1149 (lot 8, n° 12) — les régularisations de fin de période, et leur contrepassation, annoncé
   AVANT le code** (fiche `stories/STORY-1149.md`, D-1149-1 → 16). **comptabilité**, routes neuves sous
   `/api/v1/dossiers/{d}/exercices/{e}` : `POST …/regularisations` `{ nature, periode, compte, libelle, montantHt,
@@ -1894,6 +1922,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **`exercice.debut` de dossier-service est un instant ISO, pas un jour** (STORY-1149) : `${exercice.debut}T23:59:59.999Z`
+  donne une date invalide (`Date { NaN }`) et une requête qui ne trouve rien, sans erreur. Passer par
+  `bornesDe(exercice)` (jours civils) avant de construire une borne ; 970 le fait déjà. Trouvé par un test unitaire
+  qui vérifie le filtre envoyé à Mongo.
+- **Mutants qui ne compilent pas** (STORY-1149) : `noUnusedLocals` / `noUnusedParameters` rendent « invalides » les
+  mutants qui laissent une variable ou un import sans usage ; les réécrire pour qu'ils compilent (`&& false`,
+  `=== 'X'`, double application).
 
 - **Une écriture glissée en base par un test heurte les index uniques du journal** (STORY-1158, socle) : une copie
   d'une écriture validée garde `rangProvisoire` et `rang` (index `un_numero_provisoire_par_journal_v2`,

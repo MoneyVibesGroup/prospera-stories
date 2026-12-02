@@ -1,6 +1,7 @@
 # STORY-1149 : Les régularisations de fin de période, et leur contrepassation
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-02). Lot 8 de B, n° 12,
+Status: done — **livrée le 2026-12-02** : comptabilité **#37** (`dev` `4c97605`), catalogue **#115** (`dev` `b70534f`),
+source du manifeste stories **#1214** (`main` `bfc4f4d`) ; fiche et contrat annoncés avant le code (stories **#1213**). Lot 8 de B, n° 12,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 12 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-272 · **Points :** 8 · **Dépôt :** `prospera-comptabilite-service` (dossier neuf `src/regularisations`,
@@ -161,6 +162,44 @@ fait.** Manifeste **0.15.0** (la route de lecture en `routesLectureSeule`) : rec
   à la table (4081, 4455, 4181, 4435, 476, 477), le compte de charge est choisi (616 et 6052 existent au plan 2.4).
 - Route « `GET/POST …/regularisations?periode=` puis la validation existante » : servie telle quelle (contrat ci-dessus).
 - Question 3 (une régularisation proposée bloque la clôture, jamais passée seule) : vrai par 1148 et D-1149-7.
+
+## Livraison (2026-12-02)
+
+- **comptabilité #37** : `dev` **`4c97605`** (avec `74ce7e6`), `headRefOid` `e01932b`, arbres identiques ; `dev` n'avait
+  pas bougé depuis `4052d8c`. **catalogue #115** : `dev` `b70534f` (`comptabilite` 0.15.0 seul ; `financement` 0.10.0
+  de C non recopié). **stories #1214** : source du manifeste 0.15.0 (`main` `bfc4f4d`).
+- Dossier `src/regularisations`, servi par le module des écritures (`app.module.ts` inchangé) : la table
+  `regularisations@1`, le calcul pur (`regularisation.ts`), la contrepassation (`contrepassations.service.ts`, appelée
+  par `ValidationService.valider`), le rapprochement (`rapprochement.ts`, collection), la route et la liste.
+
+### Preuves
+
+- Node 24 (image `verification`, depuis `origin/MNV-1149` `e01932b`) : **103/103 suites, 1 579 tests** (3 ignorés).
+- `docker compose up` sain ; socle sur pile `grp-b` neuve : **`regularisations` 7/7** (neuve, au premier passage),
+  `validation` 28/28, `ecritures` 19/19, `periodes` 15/15, `instance` 12/12 (plan d'effacement).
+- Mutation : **39/39** sur la logique neuve (calcul, prorata, refus, rapprochement, contrepassation, validation, statut) :
+  30/31 au premier passage (un survivant : un service d'un seul jour, tué par un cas ajouté), huit mutants réécrits pour
+  compiler, puis 9/9.
+- AC-6 : `cas-du-livre.spec.ts` sur la copie à l'octet du référentiel (`test/fixtures/referentiels`, sha256
+  `47a10a4e…`) : 3 cas joués, 2 rejoués en jours (1 121 918 et 371 901 au lieu de 1 125 000 et 375 000, RDC-04), 8
+  écartés avec leur motif.
+- Catalogue : `manifeste` 95/95 ; garde contre `origin/main` : rouge sur `financement` seul (attendu). Lint, `tsc` 0.
+- **Verrou Docker** 01:54 → 02:01 (une fenêtre), rendu, aucun conteneur `grp-b` ; C et D prévenus.
+
+### Écarts à l'annonce
+
+- `EXERCICE_SUIVANT_NON_OUVERT`, `EXERCICE_SUIVANT_TENU_AUX_CAHIERS`, `EXERCICES_NON_CONTIGUS`,
+  `REFERENTIELS_DIFFERENTS` gardent leur statut de 970 : **409**, pas 422 (codes repris tels quels).
+- La demande prend aussi **`devise?`** (XOF | XAF) ; absente : celle des écritures validées de l'exercice, sinon XOF
+  (comme D-1154-1).
+- `FACTURES_RECUES_MULTIPLES` porte `details { nombre, ecritures, numeros }` (listes séparées par des virgules : les
+  détails d'un refus sont plats), pas `candidates`.
+- Un montant non entier dans le calcul pur rend `MONTANT_HORS_BORNE` (existant) ; la route le refuse avant (400).
+- `regularisation.contrepassation.exerciceId` est **nul** quand la contrepassation tombe dans l'exercice suivant
+  (connu à la validation) ; la liste le donne alors depuis l'écriture créée.
+- **D-1149-17 — l'exercice suivant se cherche après le jour de début** : `exercice.debut` est un instant ISO chez
+  dossier-service ; la recherche se fait sur `bornesDe(exercice).debut` (défaut trouvé par le test unitaire, voir les
+  pièges du journal).
 
 ## Hors périmètre
 
