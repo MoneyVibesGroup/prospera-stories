@@ -956,6 +956,28 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-02 (STORY-1092), ANNONCÉ avant le code** — **le bulletin du mois, et la fiscalité qui le reprend**
+  (`prospera-paie-service`, module `paie` ; `prospera-fiscal-service`, module `remuneration`). Fiche :
+  `stories/STORY-1092.md` (D-1092-1 → 22). Manifeste **`paie` 0.2.0** (`manifestes/paie.manifest.ts`, sha256 sur les
+  octets LF `8593d74ea69708911714042a185e2c7d5777b204816b993ab8c2301e18ea5c22`) : **premier fait publié**
+  `paie.periode.cloturee@1` (clé `dossierId` ; `{ dossierId, periode, clotureeLe, nombreDeBulletins, referentiel,
+  totaux }`, totaux par rubrique du livre : composantes du brut, cotisations par organisme et branche (CNSS, AMU), parts
+  salariale et patronale, retenue sur salaires, avances, retenues, net, coût employeur ; **aucun nom, aucun identifiant
+  de salarié** ; D-1092-12) — **lu par STORY-1145 de B** ; quatre routes de lecture neuves.
+  - **Routes neuves** (paie, sous `/api/v1/paie/dossiers/{dossierId}/periodes/{periode}`) : `GET /bulletins` (aperçu ou
+    figés, manques nommés, livre), `GET /bulletins/{salarieId}/pdf` (`paie:salarie:gerer`, tracé), `GET
+    /livre-de-paie/pdf` et `/xlsx`, `POST /envoi-fiscal` (`paie:periode:cloturer`) ; `POST /cloture` complétée (422
+    `REFERENTIEL_SOCIAL_INCOMPLET` `{ element, salarieIds }` si un bulletin attend ; numéros `BUL-AAAA-MM-<code
+    client>-NNNN` ; documents figés chiffrés ; fait ; envoi au fiscal).
+  - **Fiscal** (C titulaire) : `PUT /api/v1/service/organisations/{orgId}/dossiers/{dossierId}/remuneration/{periode}/paie`,
+    jeton de service `paie-service` (`PAIE_JETON_DE_SERVICE`), provenance `IMPORT`, même chemin d'écriture que la saisie
+    (AD-20), base complète de la période ; corps sans nom, matricule, numéro CNSS ni contrat. La liste des appelants de
+    `DepotsModule` (D) et le constructeur de `RemunerationService` ne changent pas.
+  - **Un seul calcul** : copie épinglée de `calcul-social.ts` du fiscal (STORY-348) et de sa fermeture (17 fichiers,
+    `dev` `9ab5245`) dans la paie (D-1092-1). Écart dit à **A** (FE-145 AC-6) : l'avantage en nature entre au brut et
+    sort du net à payer (D-1092-5).
+  - **→ B** : schéma du fait et recopie de `paie` 0.2.0 au catalogue (à la fusion).
+
 - **2026-12-02 (STORY-1091), PUBLIÉ** (paie-service #1, `dev` `c3d1f3a`) — conforme à l'annonce ; manifeste `paie` 0.1.0
   inchangé (sha256 `e60d5505ff924e71ccdf3efa74c606d55e642a1b5e51b374503e1e9e850bc948`). Précisions : 422 `DATE_INVALIDE`
   `{ champs }`, `DATE_D_ENTREE_INVALIDE`, `ELEMENT_INVALIDE` `{ erreurs: [{ code, champ }] }` (D-1091-24) ; corps JSON
