@@ -413,12 +413,17 @@ reserved_ranges:
       e2e 2/2, int 20/20 (devis 7/7, 10 conversions concurrentes ⇒ 1 facture) ; mutations 12/12 + 8/8 ; compose grp-d sain.
       Suivante : STORY-1187.
   - range: "STORY-1187"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe D, lot 8 n° 17 — les factures récurrentes de la PME (prospera-ventes-service ; EPIC-280, 5 points)"
     source_doc: "prospera-stories/stories/STORY-1187.md"
     reserved_on: "2026-11-27"
     note: >-
-      En cours le 2026-12-02 — fiche et contrat annoncés avant le code (D-1187-1 → 12, Q-D-52).
+      🏁 DONE le 2026-12-02 — prospera-ventes-service#21 (dev 99beb36) et #20 (dev 7261d5e, recette de 1185 sans
+      zone-franche-togo, D-1185-12) ; annonce avant le code (docs #1274, main 37ec96e). Factures récurrentes de la PME :
+      modèle, périodicité, date de fin ; planificateur : brouillon sans numéro ou facture émise à l'échéance, une échéance
+      traitée une fois (clé unique dans la transaction) ; pause sautée, panne rattrapée, arrêt définitif ; repli en
+      brouillon nommé. Node 24 int 21/21 (224), unit 73/73 (838), e2e 2/2 ; mutations 13/13 + 10/10 ; pile grp-d.
+      Suivante : STORY-1188.
   - range: "STORY-1179"
     status: "done"
     owner: "Groupe D, lot 8 n° 8 — l'API mobile de la PME (BFF admin-panel, dossier espace-client ; notification : la cloche du client ; EPIC-278, 8 points)"
