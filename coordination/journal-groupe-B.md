@@ -459,6 +459,27 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **18 — STORY-1160 (02/12) — faite** : la justification des comptes, feuille par feuille (EPIC-274).
+    - **balance #188** (`dev` **`14be042`**, `headRefOid` `b873592`, arbres identiques) ; **catalogue #124**
+      (`dev` **`f0d2f67`**, `balance` 1.4.0 seul ; `missions` et `paie` non recopiés) ; annonce, fiche et source du manifeste avant
+      le code : stories **#1248** (`main` `2178d97`).
+    - **Vérification laissée par 1159** : `portee-cabinet.invariant` sous Node 24 (image `verification`) sur `dev`
+      `6028cdd` : **vert** (5/5), aucun correctif.
+    - Dix feuilles par cycle (préfixes, le plus long l'emporte ; classes 6 à 9 sans feuille) sur la balance de référence
+      validée ; `PUT …/elements` (pièce de la GED vérifiée au **jeton du membre**, rapprochement, tableau importé),
+      `preparer` (écart nul ou expliqué), `revoir` (une autre personne ; figée, empreinte SHA-256), `renvoyer` ; une
+      autre balance de référence rend la feuille « périmée » ; structure de N-1 reconduite ; `GET
+      /justification/portefeuille` (portée). Collection `feuilles_justification` (35 objets d'export). Aucun droit.
+    - **Preuves** : Node 24 (étage `verification`) 311/312 suites, 6 286 tests — le seul rouge, `export-balance.cout` (rapport
+  de temps sous charge), rejoué vert ; l'invariant de câblage, rouge à la première passe (`ReadModelsModule` manquant),
+  corrigé et vert ; e2e 40 suites, 2 442 tests ; `compose up` sain (délai de démarrage porté à 5 min par un fichier
+  de surcharge de la preuve), routes neuves montées (401) ; mutation 51/51 (4 survivants tués par 4 cas) ; catalogue
+  `manifeste` 105/105 ; lint, `tsc` 0 ; CI GitHub verte.
+    - **Verrou Docker** 09:22 → 09:37, 10:37 → 10:48, 10:49 → 10:51 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1160-1 → 14
+      (D-1160-14 : la revue analytique de 1159 entre aussi en `routesLectureSeule`). FE-164 : écarts 1, 3, 4, 5, 8, 10
+      répondus (fiche). « → A » et « → D » ci-dessous. Rituel : demande de C (STORY-1089, recopie de `missions`,
+      « groupée avec 1160 ») **non servie ici** (consigne de la session de groupe : balance seul) ; garde des manifestes
+      rouge sur `missions` seul (source sans copie).
   - **17 — STORY-1159 (02/12) — faite** : la revue analytique d'une balance contre N-1 (ouvre EPIC-274).
     - **balance #186** (`dev` **`6028cdd`**, `headRefOid` `0e09bfd`, arbres identiques). Annonce et fiche avant le code :
       stories **#1244** (`main` `cd466b7`). Manifeste `balance` inchangé : pas de recopie au catalogue.
@@ -799,6 +820,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `src/fichier-des-ecritures/format.ts` de la comptabilité porte les colonnes et le lecteur
   (`lireLeFichierDesEcritures`), et `FichiersDesEcrituresService.parEmpreinte` retrouve un fichier exporté par son
   SHA-256 (FE-169, point 5). Une forme neuve changerait la version, jamais le sens de la 1.0.0.
+- **→ A (02/12, STORY-1160) : FE-164 (« Les soldes », attendu 2, AC-2) — servie par balance, débloquée** (balance
+  #188, `dev` `14be042`) : `GET …/dossiers/{d}/exercices/{e}/feuilles` (dix feuilles et `taux`), `GET
+  …/feuilles/{cycle}` (comptes avec `justifie`, éléments, `ecart`, `perimee`, `preparation`, `revue.empreinte`,
+  `renvois`, `versions`, `structureReconduite`), `PUT …/feuilles/{cycle}/elements` (liste entière ; montants signés
+  comme le solde), `POST …/preparer` | `revoir` | `renvoyer` `{ motif }`, `GET /api/v1/justification/portefeuille?exercice=`.
+  « Ranger au dossier de révision » (FE-077) : un élément `RAPPROCHEMENT` de la feuille `TRESORERIE`. Refus en phrases
+  (`message`) ; `REVUE_PAR_LE_PREPARATEUR` pour griser « Revoir » au préparateur. A appelle balance en direct ; la
+  pièce citée doit être versée à la GED du dossier (`pieceId`, `version`). Types à générer.
+- **→ D (02/12, STORY-1160) : `document-service` — information, aucun accès neuf.** balance lit `GET
+  /api/v1/ged/cabinet/pieces/{p}/versions/{v}` (route de 1119) avec le **jeton du membre** réémis, comme la
+  comptabilité (338) : dossier, nature, `etat`, empreinte ; jamais le contenu. Un 403 de la GED devient 422
+  `PIECE_GED_NON_CONSULTABLE` (le membre sans `ged:piece:consulter`). Si la route ou sa réponse change, prévenir B.
 - **→ A (02/12, STORY-1159) : FE-164 (« Ce qui a bougé », attendu 1, AC-2) — servie par balance, débloquée**
   (balance #186, `dev` `6028cdd`) : `GET …/dossiers/{d}/exercices/{e}/revue-analytique` (`e` = année civile ; soldes
   signés débiteur positif en unités mineures, `variationPourcentage` null si N-1 nul, `nature`, `signale`,
@@ -1745,6 +1778,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   cette PR ; recopie au catalogue, paiement seul). **C** : lire `affecte@1` source `HONORAIRE` ; ignorer les
   `encaissementId` préfixés `missions:` (les siens). **comptabilité (B)** : ignore `HONORAIRE` (`SOURCE_NON_TENUE`),
   copie du schéma recopiée. **D** : demande d'attribution de deux droits existants (D-1090B-6). **A** : rien (C relaie).
+- **2026-12-02, STORY-1160 (lot 8, n° 18) — LIVRÉ** (balance #188, `dev` `14be042` ; catalogue #124, `dev`
+  `f0d2f67`, `balance` 1.4.0) : conforme à l'annonce. **A** : types à générer (FE-164, « Les soldes »). **D** :
+  information (lecture de la GED au jeton du membre). **C** : rien à faire.
 - **2026-12-02, STORY-1160 (lot 8, n° 18) — la justification des comptes, feuille par feuille, annoncée AVANT le code**
   (fiche `stories/STORY-1160.md`, D-1160-1 → 14). **balance**, routes neuves (gate `balance`, portée du dossier ; `e` =
   année civile ; montants signés débiteur positif, unités mineures) : `GET /api/v1/dossiers/{d}/exercices/{e}/feuilles`
@@ -2300,6 +2336,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   l'invariant « aucun champ de solde » lit `encaisse` dans le nom (`compteDeDestinationId`).
 - **Worktree du catalogue sous `core.autocrlf=true`** : un script qui garde les CRLF d'une spec lui fait sortir des
   centaines d'erreurs prettier ; normaliser en LF avant le lint (Git rétablit à l'extraction).
+- **Un service neuf qui injecte `PorteeDossiersService` doit importer `ReadModelsModule`** (STORY-1160) : le module
+  n'est pas global ; les unitaires et l'e2e (fournisseurs en doublure) restent verts, seul `app-cablage.invariant` le
+  voit, et il ne tourne que sous Node 24 (liaison native de Kafka) : la pile `compose` sort « unhealthy ».
+- **Une date passée par `structuredClone` sous jest vient d'un autre « realm »** (STORY-1160) : `instanceof Date` y
+  est faux, et l'empreinte canonique de 1159 la sérialise `{}`. Dans un test, refaire `new Date(…)` avant de
+  recalculer une empreinte.
 - **Un contrôleur neuf de balance-service rougit trois comptes tenus à la main** (STORY-1159) : la portée par
   collaborateur (e2e, nombre de contrôleurs nichés), l'invariant `portee-cabinet` (un contrôleur non niché doit porter
   `@PorteeDuCabinet()` ou sa raison) et le contrat OpenAPI (un `422` y est réservé à la balance déséquilibrée). Les

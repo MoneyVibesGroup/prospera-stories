@@ -574,6 +574,19 @@ reserved_ranges:
       🏁 DONE le 2026-12-02 — ses six stories backend sont faites : 1147 (le mois se clôt), 1148 (les contrôles),
       1149 (régularisations), 1150 (dépréciations), 1151 (provisions), 1152 (travaux d'inventaire, qui la clôt). Les
       écrans FE-160 et FE-161 sont à A (débloqués).
+  - range: "STORY-1160"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 18 — la justification des comptes, feuille par feuille (EPIC-274, 8 points) : balance-service (module revision), platform-catalog-service (manifeste balance 1.4.0)"
+    source_doc: "prospera-stories/stories/STORY-1160.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      🏁 DONE le 2026-12-02 — balance #188 (dev 14be042), catalogue #124 (dev f0d2f67, balance 1.4.0) ;
+      fiche, contrat et source du manifeste annoncés avant le code (stories #1248). Dix feuilles par cycle sur la
+      balance de référence validée ; éléments (pièce de la GED vérifiée au jeton du membre, rapprochement, tableau
+      importé), écart nul ou expliqué ; préparée puis revue par une autre personne, figée avec son empreinte ;
+      structure de N-1 reconduite sans montants ; taux au portefeuille (portée). routesLectureSeule : revue
+      analytique, feuilles, portefeuille. Node 24 : 311/312 suites (export-balance.cout, minutage sous charge, rejoué vert), 6 286 tests ; e2e 2 442 ; compose up sain ; mutation 51/51. Verrou 09:22 → 09:37, 10:37 → 10:48, 10:49 → 10:51. D-1160-1 → 14. Vérification de
+      1159 : portee-cabinet Node 24 vert sur 6028cdd. Lot 8 de B, n° 18. Suivante : STORY-1161. NON SLOTTÉE.
   - range: "STORY-1159"
     status: "done"
     owner: "Groupe B, lot 8, n° 17 — la revue analytique d'une balance contre N-1 (EPIC-274, 5 points) : balance-service (module revision)"

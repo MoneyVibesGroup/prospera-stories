@@ -1,6 +1,7 @@
 # STORY-1160 : La justification des comptes, feuille par feuille
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-02). Lot 8 de B, n° 18,
+Status: done — **livrée le 2026-12-02** : balance **#188** (`dev` `14be042`), catalogue **#124** (`dev`
+`f0d2f67`, `balance` 1.4.0) ; fiche, contrat et source du manifeste annoncés avant le code (stories **#1248**). Lot 8 de B, n° 18,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 18 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-274 · **Points :** 8 · **Dépôt :** `balance-service` (module `revision` de 1159, D-1159-1 ; aucun module
@@ -125,6 +126,22 @@ révision (D-1160-14) : `GET …/exercices/{e}/revue-analytique` (1159), `GET �
 - **5** (détail non lettré) : nommé pour plus tard (D-1160-9).
 - **8** (droits) : aucun droit ; préparer, revoir, renvoyer ouverts aux deux rôles, revoir à un autre que le préparateur.
 - **10** (PDF figé) : sans objet pour 1160 (feuille figée par son empreinte).
+
+## Livraison (2026-12-02)
+
+- **balance #188** (`dev` **`14be042`**, `headRefOid` `b873592`, arbres identiques) : conforme au contrat
+  annoncé. Module `revision` : `justification.regles.ts` (cycles, comptes, écart, statut effectif, reconduction, taux),
+  `source-ged.ts` (port et adaptateur HTTP de la GED), `justification.service.ts`, deux contrôleurs, collection
+  `feuilles_justification` ; `ReadModelsModule` importé pour `PorteeDossiersService`.
+- **catalogue #124** (`dev` **`f0d2f67`**) : `balance` 1.4.0 recopié seul (`missions` et `paie` non recopiés).
+- **Vérification laissée par 1159** : `portee-cabinet.invariant` rejoué sous **Node 24** (image `verification`) sur
+  balance `dev` `6028cdd` : **vert** (5/5) ; aucun correctif.
+- **Preuves** : Node 24 (étage `verification`) 311/312 suites, 6 286 tests — le seul rouge, `export-balance.cout` (rapport
+  de temps sous charge), rejoué vert ; l'invariant de câblage, rouge à la première passe (`ReadModelsModule` manquant),
+  corrigé et vert ; e2e 40 suites, 2 442 tests ; `compose up` sain (délai de démarrage porté à 5 min par un fichier
+  de surcharge de la preuve), routes neuves montées (401) ; mutation 51/51 (4 survivants tués par 4 cas) ; catalogue
+  `manifeste` 105/105 ; lint, `tsc` 0 ; CI GitHub verte.
+- **Verrou Docker** : 09:22 → 09:37, 10:37 → 10:48, 10:49 → 10:51 ; rendu, aucun conteneur `grp-b`.
 
 ## Nommé pour plus tard
 
