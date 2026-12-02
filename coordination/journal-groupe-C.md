@@ -191,6 +191,23 @@
     Verrou : 22:15 → 22:27 (Node 24, passe 1), 22:30 → 22:41 (passe 2 et pile), 23:03 → 23:06 (pile), 23:11 → 23:19 (passe finale) ; B et D sont passés entre les passes ; rendu par `trap`, aucun conteneur `grp-c`. D-1085-1 → 17 dans la fiche. **B prévenu** (SHA et 0.9.0 pour la recopie). **→ D** ouverte
     (e-mail de la demande de pièces, après le lot 8). Suivante : **STORY-1086** (bilan).
 
+13. ✅ **STORY-1086 DONE (02/12)** : bilan **#206** (`599f723` sur `dev` ; départ `174d6bb`) ; annonce #1206 avant le code
+    et avant la fusion. Le dossier pour la banque, un par banque : PDF et Excel rendus par bilan (synthèse d'une page,
+    points forts et de vigilance tirés de règles, sans IA, historique et analyse, prévisionnel, trésorerie mensuelle si
+    exigée, plan de financement, échéancier, garanties, note ou plan, annexe prudente, pièces jointes de la banque,
+    mention de responsabilité en pied de chaque page), rangés chez document-service ; figer la génération relue
+    (droit `valider`) ; périmée par l'empreinte des données ; `PRET` → `REMIS` exige une version figée à jour ;
+    manifeste 0.10.0 (`00a70ca2…`). Preuves :
+    - Node 24 : e2e 53 suites (3 981) ; unitaires 1/2 201 suites (7 975 réussis, 6 sautés), 2/2 201 suites (5 484
+      réussis, 3 sautés) ; invariant 7/7 ; rejeu final sur `4017326` : e2e 4 suites (863), unitaires du module 37 suites ;
+    - mutations 42/42 tuées (3 survivantes de la passe tuées par des tests ajoutés) ;
+    - **pile grp-c avec document-service réel : 22/22 contrôles OK** (aperçu PDF et Excel relus chez D, octets
+      identiques, figer refusé par banque, périmée puis régénérée) ; 0 jeton dans les journaux.
+
+    Verrou : 00:29 → 00:44, 00:44 → 00:59, 01:00 → 01:02, 01:28 → 01:32 (rejeu final, après la fenêtre de D) ; B et D sont passés entre les passes ; rendu par
+    `trap`, aucun conteneur `grp-c`. D-1086-1 → 19 dans la fiche. **B prévenu** (SHA et 0.10.0 pour la recopie).
+    D-1086-14 (AC-3, l'analyse dans les exports des états) à placer. Suivante : **STORY-1107** (bilan).
+
 ### Lots 6 et 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-C-archives.md` (§ « État — lots 6 et 7 »), pour alléger
@@ -324,6 +341,9 @@ seulement.
   WhatsApp ou la messagerie (`envoi: 'PAR_LE_CABINET'`). Forme proposée : bilan publie un fait
   `financement.pieces.demandees@1` (dossier, destinataire, objet, texte, pièces) que notification consomme pour envoyer
   l'e-mail ; la forme exacte se fixe avec D avant le code.
+- **→ B (2026-12-02, STORY-1086) : catalogue — recopier le manifeste `financement` 0.10.0** — groupée (consigne du
+  01/12, 21:30), SHA de bilan `599f723` envoyé : trois lectures de plus dans `routesLectureSeule` (`…/banques/{banqueId}/dossier`,
+  `…/dossier/pdf`, `…/dossier/xlsx`), aucun droit, aucun fait ; empreinte `00a70ca2…eab04f6`.
 - **→ B (2026-12-01, STORY-1085) : catalogue — recopier le manifeste `financement` 0.9.0** — à l'annonce de la fusion
   (SHA de bilan envoyé) : deux lectures de plus dans `routesLectureSeule` (`…/exigences`, `…/demandes-pieces/message`),
   aucun droit, aucun fait ; empreinte `1eb2b441…f911`.
@@ -612,6 +632,8 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **FUSIONNÉ (2026-12-02, prospera-bilan-service#206, `dev` `599f723`, rebasé sur `origin/dev` `174d6bb`)**, conforme
+  à l'annonce ; comptes de contrôleurs 34 et 22, 39 et 34 nichés. B prévenu.
 - **2026-12-01 (STORY-1086), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.10.0
   (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`) ;
   `modules/bilan/bilan.module.ts` **exporte `AnalyseService`** (une ligne, lu par le port `AnalyseDuDossier`, D-1086-12) ;
@@ -730,6 +752,10 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-02 (STORY-1086), PUBLIÉ** (bilan #206, `dev` `599f723`) — conforme à l'annonce ; manifeste 0.10.0 sha256
+  `00a70ca222ae96ec905b814cbf90e17699fbaa611efa2da621804a734eab04f6`. Précisions : nom de fichier tiré de l'objet saisi
+  (D-1086-17) ; `details.banques[]` des refus de la remise : `banqueId`, `libelle`, `etat`, `perimee`. **B** prévenu
+  avec le SHA (recopie).
 - **2026-12-01 (STORY-1086), ANNONCÉ avant le code** — **le dossier pour la banque, assemblé et figé, un par banque**
   (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1086.md` (D-1086-1 → 16).
   Manifeste M49 **0.10.0** (sha256 `00a70ca222ae96ec905b814cbf90e17699fbaa611efa2da621804a734eab04f6`) : trois lectures
@@ -1018,6 +1044,14 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-02 — STORY-1086 : l'unité des montants de la liasse lus par le module `financement`.** Les exports des
+  états divisent les montants de la liasse par 10² (unités mineures, `montant.ts`) ; l'historique et l'analyse lus par
+  `financement` (1109, 1111, 1086) les prennent tels quels, en FCFA. Les tests de référence sont cohérents (montants
+  semés en FCFA) ; un vrai jeu d'états, s'il porte des centimes, sortirait cent fois trop grand dans le dossier pour la
+  banque. **Faut-il convertir à la lecture ?** Choix par défaut : rien ne change tant qu'une liasse réelle validée n'a
+  pas été vérifiée de bout en bout (à faire avec B, qui tient le jeu d'états).
+- **❓ 2026-12-02 — STORY-1086 (D-1086-14) : l'analyse dans les exports existants des états (AC-3)** — hors du dossier de
+  C ; choix par défaut : une story à placer au prochain plan, avec B.
 - **❓ 2026-12-01 — STORY-1109 (D-1109-23) : la projection d'une jeune société depuis le questionnaire.** Le moteur du
   prévisionnel projette par taux de croissance depuis les produits d'une base validée ; une jeune société sans exercice
   complet n'en a pas (produits nuls). Le questionnaire alimente donc le plan d'affaires (CA visé, marge brute, charges

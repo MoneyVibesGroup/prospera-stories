@@ -1,7 +1,7 @@
 # STORY-1086 : Le dossier pour la banque, assemblé et figé, un par banque
 
-Status: in-progress — **fiche écrite le 2026-12-01** juste avant le code (groupe C, lot 8, n° 12) ; contrat annoncé
-avant le code dans « ⚠ Contrats » du journal de C. La story n'avait pas de fiche : sa source est son bloc de
+Status: done — **livrée le 2026-12-02** (groupe C, lot 8, n° 12) : `prospera-bilan-service` #206 (`dev` `599f723`) ;
+contrat annoncé avant le code (#1206) — **fiche écrite le 2026-12-01** juste avant le code ; « ⚠ Contrats » du journal de C. La story n'avait pas de fiche : sa source est son bloc de
 `epics-services-cabinet-2026-11-18.md` (AC-1 → AC-5, amendement du 21/11 AC-6 → AC-13).
 
 **Service :** `prospera-bilan-service`, module `financement` (dossier de C) ; range les fichiers chez `document-service`
@@ -152,6 +152,41 @@ exactement ce que j'ai remis.* Depuis une liasse validée, le dossier de prêt s
   périmée après une modification du brouillon ; `PRET` → `REMIS` refusé puis accepté ; droits ; les chiffres de l'Excel
   et de la synthèse sont ceux des routes de 1104 → 1111 (test qui compare) ; OpenAPI.
 - Pile grp-c avec le vrai document-service : générer, aperçu, figer, retélécharger les mêmes octets, périmer, remettre.
+
+## Livraison (2026-12-02) — groupe C, lot 8, n° 12
+
+- **Code** : `prospera-bilan-service` #206, fusionnée en rebase (`dev` `599f723`, départ `174d6bb`), un commit. Dossier de C
+  `modules/financement/dossier-banque/` (contenu et empreinte, synthèse et points, mise en pages, rendus PDF et Excel,
+  assemblage, port de l'analyse, service), `FinancementDossierBanqueController` et son DTO ; `financement.service`
+  (la remise lit les versions figées), `versions-figees` (registre), historique (résumé des trois états). Fichiers
+  communs annoncés (D-L8-1) : copie du manifeste 0.10.0 et `ORIGINE.json`, `BilanModule` exporte `AnalyseService`,
+  comptes de contrôleurs gardés (34 et 22 ; 39 et 34 nichés). Aucune dépendance neuve, aucune migration.
+- **Conforme à D-1086-1 → 16.** Précisions :
+  - **D-1086-17** — le nom de fichier reprend l'objet du dossier tel qu'il est saisi, coupé à 24 caractères
+    (`Dossier-Kossi-Distribution-Achat-d-un-camion-de-liv-Orabank-Togo-v1.pdf`) ; l'exemple de la maquette suppose un
+    objet court (« camion »).
+  - **D-1086-18** — la remise (`PRET` → `REMIS`) et la lecture réassemblent le dossier de chaque banque qui a une
+    version figée : une lecture coûte un assemblage (aides, exigences, pièces chez document-service). Mesuré sur la
+    pile : une génération en 2 s.
+  - **D-1086-19** — sur la pile réelle, la jeune société (créée le 01/02/2025, sans exercice validé ni prévisionnel,
+    D-1109-23) ne peut pas être figée : `PREVISIONNEL` et le plan d'affaires sont bloquants. Le figement, la version
+    figée relue à l'identique, la péremption et la remise sont prouvés par l'e2e (vrai moteur, société établie).
+- **Preuves** :
+  - unitaires neufs : `dossier-banque.spec.ts` (31 : synthèse sur la référence Ets Kossi écrite en dur, chaque règle de
+    D-1086-10 aux deux bords, empreinte, noms, mentions, treize sections, texte du PDF non compressé — la mention sur
+    chaque page —, Excel relu) et `ports.spec.ts` (2) ;
+  - e2e neuf `test/financement-dossier-banque.e2e-spec.ts` : 9 tests (générer et comparer la synthèse et l'Excel aux
+    routes de 1104 → 1111, aperçu et octets identiques, refus, jeune société, droits, figer et ses quatre refus,
+    périmée puis remise, remise sans version figée, OpenAPI) ;
+  - Node 24 (image `verification`) : e2e 53 suites (3 981) ; unitaires 1/2 201 suites (7 975 réussis, 6 sautés), 2/2 201 suites (5 484 réussis, 3 sautés) ; invariant de portée 7/7 ; e2e rejouées 5 suites (844) ; après les tests ajoutés, rejeu final sur `4017326` (e2e 4 suites (863), unitaires du module 37 suites (620 réussis, 1 sauté)) ; mutations 42/42 tuées (3 survivantes de la passe — le préfixe juridique en tête seulement, le soutenable à égalité, les trois derniers exercices — tuées par des tests ajoutés et rejouées) ; pile grp-c avec bilan (image de la branche) et le VRAI document-service (95a9466) : 22/22 contrôles OK : génération, noms, synthèse sans prévisionnel, aperçu PDF et Excel relus chez D, téléchargements à
+    l'identique (PDF 21 419 octets, Excel 20 181), figer refusé (pièces bloquantes d'Orabank seule ; Ecobank à générer),
+    périmée après un dépôt, régénérée (v1 `REMPLACE`, v2 `COURANT` chez D), `PRET` refusé ; 0 jeton dans les journaux.
+- **Verrou** : 00:29 → 00:44 (Node 24, passe 1), 00:44 → 00:59 (passe 2 et pile), 01:00 → 01:02 (pile), 01:28 → 01:32 (rejeu final, après la fenêtre de D) ;
+  B et D sont passés entre les passes ; rendu par `trap`, aucun conteneur `grp-c`.
+- **Ouvert** :
+  - → B : recopie de 0.10.0 au catalogue (groupée, SHA envoyé).
+  - D-1086-14 : l'analyse dans les exports existants des états (AC-3), hors du dossier de C — à placer.
+  - Question au PO (journal de C) : l'unité des montants de la liasse lus par le module `financement`.
 
 ## Hors périmètre
 
