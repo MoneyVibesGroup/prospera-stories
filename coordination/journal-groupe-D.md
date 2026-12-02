@@ -1801,6 +1801,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-02, STORY-1187, avant le code)** — `prospera-ventes-service` (D titulaire) : `src/config/configuration.ts`
+  et `src/config/env.validation.ts` (`FACTURATION_RECURRENTES_INTERVALLE_MS`, le balayage du planificateur),
+  `src/modules/facturation/facturation.module.ts` (contrôleurs et services des factures récurrentes). Collections neuves
+  `facturation_modeles_recurrents_pme`, `facturation_echeances_recurrentes_pme` (index unique `(organisationId, modeleId,
+  echeance)`), `facturation_brouillons_pme` ; index unique partiel `brouillonId` sur `facturation_factures_pme` (index
+  Mongoose, aucune migration). Aucun manifeste, aucune dépendance, aucun Dockerfile. Fiche `stories/STORY-1187.md`.
 - **FUSIONNÉ (2026-12-02 : dossier #68 `b9156e3`), conforme à l'annonce ; ANNONCÉ (2026-12-02, demande 3 de C — STORY-1089, avant la fusion)** — `dossier-service` (prêté par B à D ;
   worktree `_wt-d-dossier`, branche `MNV-1089-dossier`) : un **consommateur Kafka neuf** de `missions.mission.signee@1`
   (module `src/modules/mandats/`, groupe **`dossier-missions`**, variable facultative `KAFKA_MISSIONS_GROUP_ID`).
@@ -2147,6 +2153,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-02, STORY-1187, avant le code) — les factures récurrentes de la PME** (fiche `stories/STORY-1187.md`,
+  « Contrat », D-1187-1 → 12) : sous `/api/v1/facturation/pme/{dossierId}`, ouvertes au client, toutes
+  `facturation:facture:emettre` : `POST /modeles-recurrents` (`{ factureSourceId? | client, lignes, periodicite: MENSUELLE
+  | TRIMESTRIELLE | ANNUELLE, premiereEcheance?, finLe?, mode?: BROUILLON | EMISE }`), `GET /modeles-recurrents`, `GET
+  /modeles-recurrents/{id}` (+ les 24 dernières échéances traitées), `POST …/{id}/suspension`, `…/reprise`, `…/arret` ;
+  `GET /brouillons`, `GET`, `PUT`, `DELETE /brouillons/{id}`, `POST /brouillons/{id}/emission` (`Idempotency-Key` ;
+  numéro `FAC-` de la série de la PME à l'émission). Planificateur horaire (`FACTURATION_RECURRENTES_INTERVALLE_MS`) ;
+  une échéance traitée une fois (clé unique `(modèle, échéance)`). Vue de la PME `+ recurrentesActives`,
+  `brouillonsARelire` ; facture de la PME `+ brouillonId`, `modeleId`, `echeanceDuModele`. Refus nommés dans la fiche
+  (`MODELE_*`, `BROUILLON_*`). Aucun fait, aucun droit neuf, manifeste inchangé.
 - **PUBLIÉ (2026-12-02 : dossier #68 `b9156e3`), conforme à l'annonce ; ANNONCÉ (2026-12-02, demande 3 de C — STORY-1089, avant la fusion)** — `dossier-service` **consomme**
   `missions.mission.signee@1` (schéma `contrat/schemas/missions.mission.signee.json` de `prospera-cabinet-service`,
   inchangé) et écrit au journal du dossier **une entrée neuve `MISSION_SIGNEE`** (libellé « Lettre de mission
@@ -2421,6 +2437,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Questions à l'utilisateur ou au PO
 
+- **Q-D-52 (2026-12-02, STORY-1187, choix par défaut appliqué) — d'où vient la fiche légale de la PME sur une facture
+  émise par le planificateur (mode « émise et envoyée ») ?** Le planificateur n'a pas le jeton du dirigeant, et
+  `dossier-service` ne rend la fiche qu'à lui (D-1185-11). Défaut : la fiche est lue à la source à la programmation et à
+  chaque reprise du modèle, gardée dans le modèle, et imprimée par les émissions planifiées (D-1187-7). L'autre choix :
+  un jeton de service de `ventes` admis par `dossier-service` (dépôt prêté par B), pour relire la fiche à chaque
+  émission — nommé pour plus tard.
 - **Q-D-51 (2026-12-02, STORY-1186, choix par défaut appliqué) — le client de la PME qui refuse un devis saisit-il le
   code SMS ?** Défaut : non — le lien est le secret porté à son téléphone, refuser n'engage rien et le dirigeant peut
   refaire un devis ; l'acceptation, elle, exige le code (D-1186-5).
