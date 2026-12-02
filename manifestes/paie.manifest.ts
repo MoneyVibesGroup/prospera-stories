@@ -1,0 +1,99 @@
+// Manifeste M41 — La paie du cabinet : les salariés d'un client et les éléments du mois (format du contrat de module,
+// clause C1, amendée le 2026-11-10, le 2026-11-11 et le 2026-11-12).
+// Source : prospera-stories, `manifestes/paie.manifest.ts` (STORY-1091, 2026-12-02). Le service porteur en garde une
+// copie à l'octet dans `src/vendor/manifestes/paie.manifest.ts`, gardée par son empreinte (`ORIGINE.json`).
+// Références : prds/prd-services-cabinet-2026-11-18/prd.md (FR-20 → FR-22, §2.3, §5) ; epics-services-cabinet-2026-11-18.md
+//              (EPIC-269, lot P1 : STORY-1091, 1092, FE-145, AP-53) ; plan du lot 8, D-L8-4 (le référentiel social lu
+//              au paquet fiscal du Togo) ; spine du moteur AD-17, AD-24 (état publié) ; stories/STORY-1091.md.
+//
+// Hors manifeste, pour mémoire :
+// - Module porté par le service NEUF `prospera-paie-service` (code `paie`), dossier `src/modules/paie/`, derrière SA
+//   garde (refus `PAIE_NOT_ENTITLED`). Verticale : cabinet.
+// - La paie appartient à un dossier CLIENT du cabinet (`/api/v1/paie/dossiers/{dossierId}/…`) : portée du dossier
+//   projetée de `dossier.created` et `dossier.updated` (hors portée, et pour un collaborateur hors de son portefeuille :
+//   404 `DOSSIER_INTROUVABLE` ; dossier archivé : lectures seules, 409 `DOSSIER_ARCHIVE`). « Mon cabinet » n'a pas de paie.
+// - Le salarié (FR-21) : identité, numéro CNSS, téléphone et coordonnées de paiement CHIFFRÉS AU REPOS (champs-sensibles
+//   v1, AES-256-GCM, liés à l'organisation et au champ) ; numéro CNSS et téléphone masqués à la lecture ; l'affichage du
+//   numéro CNSS est un geste à part, tracé.
+// - La période `AAAA-MM` (FR-22) : `OUVERTE` → `CLOTUREE` ; une période clôturée ne se modifie plus (409
+//   `PERIODE_CLOTUREE`) ; une correction passe par un rappel sur la période ouverte suivante.
+// - Le référentiel social (FR-20, D-L8-4) : lu au paquet fiscal du Togo (bloc `cnss`, copie à l'octet de l'artefact de
+//   balance-service) en attendant `social-tg` (AP-53) ; un élément manquant est nommé, `422 REFERENTIEL_SOCIAL_INCOMPLET`,
+//   jamais une approximation. Aucun taux dans le code.
+// - Aucune donnée personnelle dans les journaux, les faits ni les erreurs (AC-5). Aucun fait publié en 0.1.0 : la
+//   clôture de STORY-1092 en publiera un.
+// - Droits (C7) : déclarés ici, attribués dans `auth-service` (catalogue de tenant, HORS du jeton) : `CAB_ASSOCIE` (et
+//   `TENANT_ADMIN`) les quatre ; `CAB_COLLABORATEUR` (et `TENANT_USER`) tous sauf `paie:periode:cloturer` (FE-145 : le
+//   collaborateur prépare, l'associé clôture). Aucun au client. Le service les lit par `GET /moi/droits`.
+// - Montants entiers en FCFA (NFR-3).
+// - Le catalogue ne connaît pas encore ce module (recopie par B) : tant qu'il ne publie aucun état pour `paie`, la
+//   garde refuse tout (fermé, voulu).
+
+export const MANIFESTE_PAIE = {
+  code: 'paie',
+  version: '0.1.0',
+
+  // C1 : aucune dépendance dure. dossier-service est du socle : il n'entre pas dans `depends`.
+  depends: [],
+
+  enrichiPar: [],
+
+  // Le référentiel `social-tg` (AP-53) n'est pas encore publié au catalogue : la paie lit le bloc `cnss` du paquet
+  // fiscal du Togo, copié à l'octet (D-L8-4, D-1091-16), par un port que `social-tg` alimentera ensuite.
+  referentielFamilies: [],
+
+  // C7 : droits de tenant (format `<module>:<objet>:<action>`, 40 caractères au plus).
+  droits: [
+    'paie:salarie:gerer', // tenir les salariés d'un client (entrée, fiche, sortie) et afficher un numéro CNSS (tracé)
+    'paie:periode:preparer', // ouvrir le mois, saisir ou importer les éléments, ajuster un salaire, poser un rappel
+    'paie:periode:cloturer', // clôturer la période (l'associé seul)
+    'paie:dossier:consulter', // lire les salariés (masqués), les périodes, le gabarit et le référentiel social
+  ],
+
+  // C5 : faits publiés et consommés.
+  publie: [],
+  consomme: [
+    'etat-publie.changed.essai@1', // la garde (AD-24), dans l'espace d'essai
+    'etat-publie.changed.reel@1', // la garde (AD-24), dans le réel
+    'dossier.created', // la portée du dossier
+    'dossier.updated',
+  ],
+
+  profilCompose: 'cabinet',
+
+  prerequis: [],
+
+  // C13, points 2 et 8 : aucune vérification propre au jour 1 (les données du module se créent après l'installation).
+  verifications: [],
+
+  avertissementDesinstallation:
+    "Les salariés et les périodes restent enregistrés, chiffrés, et lisibles ; aucun salarié ne pourra plus être ajouté, aucune période ouverte ni clôturée.",
+
+  retourArriere: 'SANS_PERTE',
+  migrer: 'POST /api/v1/instance/paie/migrer', // à créer
+  interrupteurs: [],
+
+  // C2, C13 point 5 : routes autorisées en LECTURE_SEULE (sous /api/v1).
+  routesLectureSeule: [
+    'GET /api/v1/paie/referentiel-social',
+    'GET /api/v1/paie/gabarit-elements',
+    'GET /api/v1/paie/dossiers/{dossierId}/salaries',
+    'GET /api/v1/paie/dossiers/{dossierId}/salaries/{salarieId}',
+    'GET /api/v1/paie/dossiers/{dossierId}/salaries/{salarieId}/numero-cnss',
+    'GET /api/v1/paie/dossiers/{dossierId}/periodes',
+    'GET /api/v1/paie/dossiers/{dossierId}/periodes/{periode}',
+  ],
+
+  // C13, point 7 (chemins vus par le service). À créer.
+  routesInstance: {
+    export: 'GET /api/v1/instance/paie/{organisationId}/export',
+    import: 'POST /api/v1/instance/paie/{organisationId}/import',
+    effacement: 'POST /api/v1/instance/paie/{organisationId}/effacement',
+    sante: 'GET /api/v1/instance/paie/{organisationId}/sante',
+    etatPublie: 'GET /api/instance/v1/etat-publie/{organisationId}', // lue chez la partie A
+  },
+
+  objetsDeReprise: [],
+
+  domainesEchange: [],
+} as const;

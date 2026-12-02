@@ -2022,6 +2022,14 @@ reserved_ranges:
       AVANT :
       EN COURS le 2026-12-02 — fiche écrite avant le code (D-1090-1 → 18) ; contrat annoncé (« ⚠ Contrats » du journal
       de C), manifeste missions 0.2.0 ; → B créance HONORAIRE et lien, → D trois droits. Lot 8 de C, n° 16.
+  - range: "STORY-1091"
+    status: "in-progress"
+    owner: "Groupe C, lot 8 n° 17 — le socle de prospera-paie-service (neuf : premier commit, main et dev) ; les salariés d'un client (fiche chiffrée au repos, numéro CNSS masqué), la période AAAA-MM (éléments du mois, saisie et import avec erreurs ligne par ligne, clôture, rappel), le référentiel social lu au paquet fiscal du Togo (D-L8-4). Écran : FE-145."
+    source_doc: "prospera-stories/stories/STORY-1091.md"
+    reserved_on: "2026-11-18"
+    note: >
+      EN COURS le 2026-12-02 — fiche écrite avant le code (D-1091-1 → 20) ; contrat annoncé (« ⚠ Contrats » du journal
+      de C), manifeste M41 paie 0.1.0 neuf. Lot 8 de C, n° 17.
   - range: "STORY-1093"
     status: "RÉSERVÉ"
     owner: "Lot 4, porté par B (backend du cabinet) — la comptabilité branchée : comptabilite-service dans INGESTION_SOURCE_SYSTEMS de balance-service, le service dans la pile de recette et dans l AUTH_AUDIENCE de l IdP (balance, recette)"

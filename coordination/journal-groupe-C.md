@@ -928,6 +928,25 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-02 (STORY-1091), ANNONCÉ avant le code** — **le socle de `prospera-paie-service` (neuf), les salariés d'un
+  client et les éléments du mois** (module `paie`, M41). Fiche : `stories/STORY-1091.md` (D-1091-1 → 20). Manifeste
+  **`paie` 0.1.0, neuf** (`manifestes/paie.manifest.ts`, sha256 sur les octets LF
+  `e60d5505ff924e71ccdf3efa74c606d55e642a1b5e51b374503e1e9e850bc948`) : quatre droits `paie:salarie:gerer`,
+  `paie:periode:preparer`, `paie:periode:cloturer`, `paie:dossier:consulter` (trois segments, C7 : le `paie:consulter`
+  de l'épic ne passe pas le format d'auth) ; **aucun fait publié** en 0.1.0 (la clôture de 1092 en publiera un) ;
+  consomme l'état publié et `dossier.created`, `dossier.updated` ; profil compose `cabinet`.
+  - **Routes neuves** sous `/api/v1/paie` : référentiel social (`GET /referentiel-social?periode=`), gabarit d'import
+    (`GET /gabarit-elements`, CSV) ; sous le dossier (`/dossiers/{dossierId}/…`) : salariés (liste, fiche, entrée,
+    modification, sortie, numéro CNSS affiché et tracé), périodes `AAAA-MM` (liste, lecture, ouverture qui reprend la
+    précédente, éléments, salaire du mois, import avec erreurs ligne par ligne, clôture, rappel). Garde
+    `PAIE_NOT_ENTITLED`, droits par `GET /moi/droits`, portée du dossier (404). Refus nommés dans la fiche.
+  - **Référentiel (D-L8-4)** : copie à l'octet de l'artefact du paquet fiscal du Togo 2026 (balance `1bc539d`, sha256
+    `8da471cc…`), bloc `cnss` seul ; majorations des heures supplémentaires et durée légale : `A_COMPLETER`, nommées ;
+    un élément exigé et manquant : `422 REFERENTIEL_SOCIAL_INCOMPLET`.
+  - **Port 3422.** Premier commit `d2ff8ba` sur `main`, `dev` tiré de `main`, la story en PR vers `dev` ; aucun réglage
+    GitHub touché.
+  - **Pour A** (FE-145, AP-53) : contrat dans la fiche (routes, refus, réponse aux cinq points : D-1091-19) ; **B** :
+    recopie du manifeste à la fusion ; **D** : droits `paie:*` (auth).
 - **2026-12-02 (STORY-1090), PUBLIÉ** (cabinet-service #2, `dev` `3730fcd`) — conforme à l'annonce et à son amendement ;
   manifeste `missions` 0.2.0 (sha256 LF `e379f93f…`). Précisions : refus `FACTURE_DEJA_EMISE` (409, lot tout ou rien),
   `FACTURE_NON_EMISE` (409), `FACTURE_SOLDEE` (409), `AVOIR_INVALIDE` (422), `FACTURE_SANS_LIGNE`,
