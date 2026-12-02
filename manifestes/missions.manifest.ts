@@ -1,10 +1,11 @@
-// Manifeste M39 — Les missions du cabinet : catalogue des prestations et lettre de mission (format du contrat de module,
+// Manifeste M39 — Les missions du cabinet : catalogue, lettre de mission, factures d'honoraires et encaissement (format du contrat de module,
 // clause C1, amendée le 2026-11-10, le 2026-11-11 et le 2026-11-12).
-// Source : prospera-stories, `manifestes/missions.manifest.ts` (STORY-1089, 2026-12-02). Le service porteur en garde une
+// Source : prospera-stories, `manifestes/missions.manifest.ts` (STORY-1089, 2026-12-02 ; 0.2.0 : STORY-1090, 2026-12-02). Le service porteur en garde une
 // copie à l'octet dans `src/vendor/manifestes/missions.manifest.ts`, gardée par son empreinte (`ORIGINE.json`).
 // Références : prds/prd-services-cabinet-2026-11-18/prd.md (FR-12, FR-13, FR-18, §2.3, NFR-1 → NFR-5, D-SC-7, D-SC-8,
 //              D-SC-9) ; epics-services-cabinet-2026-11-18.md (EPIC-268, lot M1 : STORY-1089, 1090, FE-144, AP-52) ;
-//              spine du moteur AD-17, AD-24 (état publié) ; stories/STORY-1089.md (D-1089-1 → 20).
+//              spine du moteur AD-17, AD-24 (état publié) ; stories/STORY-1089.md (D-1089-1 → 26) ;
+//              stories/STORY-1090.md (D-1090-1 → 18 : FR-14, FR-15).
 //
 // Hors manifeste, pour mémoire :
 // - Module porté par le service NEUF `prospera-cabinet-service` (D-SC-7 : le code de M39 est `missions`), dossier
@@ -29,21 +30,32 @@
 // - Droits (C7) : déclarés ici, attribués dans `auth-service` (catalogue de tenant, HORS du jeton) : `CAB_ASSOCIE` (et
 //   `TENANT_ADMIN`) les quatre ; `CAB_COLLABORATEUR` (et `TENANT_USER`) consulter et préparer (FE-144 : le
 //   collaborateur prépare, l'associé envoie et dépose la signature). Le service les lit par `GET /moi/droits`
-//   (`droits ∪ droitsHorsJeton`), jamais dans le jeton. STORY-1090 ajoutera les droits des factures.
+//   (`droits ∪ droitsHorsJeton`), jamais dans le jeton. Factures (STORY-1090) : `CAB_COLLABORATEUR` (et `TENANT_USER`)
+//   prépare les brouillons ; seuls `CAB_ASSOCIE` (et `TENANT_ADMIN`) émettent, font l'avoir et saisissent le paiement.
+// - Factures (FR-14, STORY-1090) : numéro `HON-AAAA-NNNNNN` attribué à l'émission, série par cabinet et par année, sans
+//   trou ; avoirs `AVO-AAAA-NNNNNN` qui citent leur facture ; une facture émise ne se modifie ni ne se supprime (409
+//   `FACTURE_EMISE_IMMUABLE`) ; PDF figé à l'émission (SHA-256). Un avoir au-delà du reste dû laisse un crédit du client,
+//   gardé par ce service et imputé sur sa facture suivante.
+// - Encaissement (FR-15, SM-1) : chaque facture émise devient une créance de `paiement-service` par le fait
+//   `missions.facture.emise@1` (créancier : l'organisation du cabinet ; source `HONORAIRE`, moduleAppelant `MISSIONS`) ;
+//   le lien de paiement n'est proposé que sur un compte d'encaissement DU cabinet (lu chez paiement avec le jeton du
+//   membre : aucun compte de Money Vibes n'y figure) ; sinon, saisie manuelle seule.
 // - Montants entiers en FCFA (NFR-3), TVA par ligne arrondie au franc, demi supérieur (`(ht × taux + 50) div 100`).
 // - Le catalogue ne connaît pas encore ce module (recopie par B) : tant qu'il ne publie aucun état pour `missions`, la
 //   garde refuse tout (fermé, voulu).
 
 export const MANIFESTE_MISSIONS = {
   code: 'missions',
-  version: '0.1.0',
+  version: '0.2.0',
 
   // C1 : aucune dépendance dure. dossier-service est du socle : il n'entre pas dans `depends`.
   depends: [],
 
   // C4 : sans `notification`, le lien d'acceptation est rendu au cabinet seul (à transmettre lui-même) et la demande du
   // code par SMS répond 503 `ENVOI_DU_CODE_INDISPONIBLE` : la signature par scan reste possible. Jamais bloquant.
-  enrichiPar: ['notification'],
+  // Sans `paiement` (créance, comptes, lien) : les factures s'émettent et le paiement se saisit à la main ; la demande
+  // d'un lien répond 409 `COMPTE_ENCAISSEMENT_ABSENT` ou 503 `LIEN_DE_PAIEMENT_INDISPONIBLE`. Jamais bloquant.
+  enrichiPar: ['notification', 'paiement'],
 
   // Le modèle de lettre (`modele-lettre-mission`, AP-52) n'est pas encore un référentiel du catalogue : le service en
   // tient une copie datée et sourcée (2026.1), lue par un port que la console alimentera (D-1089-9).
@@ -55,17 +67,24 @@ export const MANIFESTE_MISSIONS = {
     'missions:mission:consulter', // lire le catalogue, les missions, les lettres et leurs versions
     'missions:mission:preparer', // composer une mission, modifier un brouillon, préparer un avenant
     'missions:mission:envoyer', // envoyer la lettre, gérer le lien, déposer la signature, terminer ou résilier
+    'missions:facture:preparer', // composer, modifier, supprimer un brouillon de facture ; préparer les échéances
+    'missions:facture:emettre', // émettre une facture (à l'unité ou en lot), faire un avoir
+    'missions:paiement:saisir', // saisir un paiement reçu, demander un lien de paiement
   ],
 
   // C5 : faits publiés et consommés.
   publie: [
     'missions.mission.signee@1', // la mission signée : une preuve de mandat DE PLUS au journal du dossier (FR-13)
+    'missions.facture.emise@1', // la facture émise : paiement en ouvre la créance (source HONORAIRE, FR-15)
+    'missions.avoir.emis@1', // l'avoir émis : paiement réduit la créance de la part imputée (le crédit reste ici)
+    'missions.encaissement.saisi@1', // le paiement reçu à la main, réparti par facture : paiement l'enregistre
   ],
   consomme: [
     'etat-publie.changed.essai@1', // la garde (AD-24), dans l'espace d'essai
     'etat-publie.changed.reel@1', // la garde (AD-24), dans le réel
     'dossier.created', // la portée du dossier
     'dossier.updated',
+    'paiement.encaissement.affecte@1', // les paiements par lien (source HONORAIRE) : imputés sur la facture
   ],
 
   profilCompose: 'cabinet',
@@ -76,7 +95,7 @@ export const MANIFESTE_MISSIONS = {
   verifications: [],
 
   avertissementDesinstallation:
-    "Le catalogue, les missions et leurs lettres restent enregistrés et lisibles ; aucune mission ne pourra plus être composée, envoyée ni signée, et les liens d'acceptation en cours ne s'ouvriront plus.",
+    "Le catalogue, les missions, leurs lettres, les factures et les avoirs restent enregistrés et lisibles ; aucune mission ne pourra plus être composée, envoyée ni signée, aucune facture émise, et les liens d'acceptation en cours ne s'ouvriront plus.",
 
   retourArriere: 'SANS_PERTE',
   migrer: 'POST /api/v1/instance/missions/migrer', // à créer
@@ -92,6 +111,12 @@ export const MANIFESTE_MISSIONS = {
     'GET /api/v1/cabinet/dossiers/{dossierId}/missions/{missionId}',
     'GET /api/v1/cabinet/dossiers/{dossierId}/missions/{missionId}/lettre',
     'GET /api/v1/cabinet/dossiers/{dossierId}/missions/{missionId}/scan',
+    'GET /api/v1/cabinet/dossiers/{dossierId}/factures',
+    'GET /api/v1/cabinet/dossiers/{dossierId}/factures/{factureId}',
+    'GET /api/v1/cabinet/dossiers/{dossierId}/factures/{factureId}/pdf',
+    'GET /api/v1/cabinet/dossiers/{dossierId}/avoirs/{avoirId}/pdf',
+    'GET /api/v1/cabinet/factures',
+    'GET /api/v1/cabinet/facturation/synthese',
   ],
 
   // C13, point 7 (chemins vus par le service). À créer.

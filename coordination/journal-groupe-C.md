@@ -404,6 +404,21 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ B (2026-12-02, STORY-1090) : paiement — la créance au créancier « cabinet »** (FE-144 écart 1, plan §6) — **ouverte**
+  (message à `moneyvibes-apps-f3`, 02/12 ; patron de `facturation.facture.emise` / `facturation.avoir.emis`). (1) Source
+  `HONORAIRE` (module `MISSIONS`) servie : consommer `missions.facture.emise@1`, ouvrir la créance `(HONORAIRE, factureId)`
+  du `netAPayerMineur` (orgId = `organisationId` du fait : le cabinet est le créancier ; tiers = `dossierId` ; périmètre
+  `SOCIETE` ; rien si 0) ; (2) consommer `missions.avoir.emis@1` : réduire de `reductionCreanceMineur` seulement (le crédit
+  du client reste chez C) ; (3) consommer `missions.encaissement.saisi@1` : encaissement certain, clé de rejeu
+  `encaissementId` (`missions:…`), à garder dans `paiement.encaissement.affecte@1` ; (4) `HONORAIRE` dans l'énumération
+  `source` de `paiement.encaissement.affecte` ; (5) `POST /api/v1/creances/sources/HONORAIRE/{factureId}/lien`, jeton du
+  membre relayé, `{ compteEncaissementId, montantMineur, validiteJours? }` → 201 `{ demandeId, url, expireLe }` ; refus 409
+  `COMPTE_ENCAISSEMENT_ABSENT`, 422 `COMPTE_NON_AUTORISE`, 404 `CREANCE_INTROUVABLE`, 409 `CREANCE_SOLDEE`. Question : quel
+  droit et quel module exiger d'un associé de cabinet (par défaut, C relaie le jeton tel quel). Schémas : `contrat/schemas/`
+  de cabinet-service à la fusion. En attendant : port `PaiementDuCabinet`, saisie manuelle seule (D-1090-12).
+- **→ D (2026-12-02, STORY-1090) : auth-service — trois droits de plus**, joints à la demande « droits `missions:*` » de 1089
+  — **ouverte** (message du 02/12) : `missions:facture:preparer` (associé, collaborateur, TENANT_ADMIN, TENANT_USER) ;
+  `missions:facture:emettre` et `missions:paiement:saisir` (associé et TENANT_ADMIN seulement) ; aucun au client.
 - **→ D (2026-12-02, STORY-1089) : auth-service — créer et attribuer les droits `missions:*`** — **ouverte** (id de D : en
   attente). Au catalogue des codes de droits et aux rôles (patron de STORY-1158, auth #59 ; signalé par B) :
   `missions:catalogue:gerer` (catalogue, réglages, modèle de lettre) et `missions:mission:envoyer` (envoi, lien, scan
@@ -735,6 +750,12 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **2026-12-02 (STORY-1090), ANNONCÉ avant la fusion** — `prospera-cabinet-service` (D-L8-2 : C tient le socle, D entre
+  par dossier) : le socle gagne `RegistreDesDossiers.portefeuille(membre, organisation)` (les dossiers du portefeuille,
+  même règle que `dansLaPortee`) ; `app.module.ts` importe `HonorairesModule` ; configuration et validation de
+  `PAIEMENT_SERVICE_URL` (facultative) et `HONORAIRES_VEILLE_MINUTES` ; `topics.ts` (trois faits) ; copie du manifeste
+  0.2.0 et `ORIGINE.json` ; README (le contrat de facture pour D). Aucune dépendance neuve. PR rebasée sur `origin/dev`
+  juste avant la fusion ; D prévenu avec le SHA.
 - **FUSIONNÉ (2026-12-02, prospera-bilan-service#209, `dev` `6e58956`, rebasé sur `origin/dev` `d3ffbde`, qui
   n'avait pas bougé)**, conforme à l'annonce : `export/modele-analyse.ts` (neuf), `export.service.ts`, et leurs specs ;
   `montant.ts` inchangé. B prévenu avec le SHA.
@@ -883,6 +904,25 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-02 (STORY-1090), ANNONCÉ avant le code** — **les factures d'honoraires et leur encaissement**
+  (`prospera-cabinet-service`, dossier `src/modules/honoraires/`, sous la garde et le manifeste `missions`). Fiche :
+  `stories/STORY-1090.md` (D-1090-1 → 18). Manifeste **`missions` 0.2.0** (sha256 LF
+  `6e7cf8593e0d437d98017e1120f1c71bdf2b9bc66ed0ccad4b194221564aed27`) : **trois droits** `missions:facture:preparer`,
+  `missions:facture:emettre`, `missions:paiement:saisir` ; **trois faits publiés** `missions.facture.emise@1`,
+  `missions.avoir.emis@1`, `missions.encaissement.saisi@1` (clé `dossierId`, schémas dans `contrat/schemas/`) ; **un fait
+  consommé** `paiement.encaissement.affecte@1` (source `HONORAIRE` seulement) ; `enrichiPar: ['notification', 'paiement']` ;
+  six routes de lecture seule de plus.
+  - **Routes neuves** sous `/api/v1/cabinet` : `/dossiers/{d}/factures` (liste, brouillon, lecture, modification,
+    suppression, émission, PDF, avoirs, lien de paiement), `/dossiers/{d}/avoirs/{a}/pdf`, `/dossiers/{d}/paiements`,
+    `/factures` (liste du portefeuille), `/factures/emissions` (lot atomique), `/factures/echeances`,
+    `/facturation/synthese`, `/reglages-facturation/comptes` ; les réglages gagnent `compteEncaissementId` et
+    `abonnementEmission`. Refus nommés : `MISSION_NON_SIGNEE`, `FACTURE_EMISE_IMMUABLE`, `AVOIR_SUPERIEUR_A_LA_FACTURE`,
+    `PAIEMENT_SUPERIEUR_AU_RESTE_DU`, `COMPTE_ENCAISSEMENT_ABSENT`, `COMPTE_NON_AUTORISE`,
+    `COMPTES_D_ENCAISSEMENT_INDISPONIBLES`, `LIEN_DE_PAIEMENT_INDISPONIBLE`, `PRESTATION_DEJA_FACTUREE`.
+  - **Pour B** : demande « → B (02/12, STORY-1090) » ci-dessus ; recopie de `missions` 0.2.0 au catalogue, groupée.
+    **Pour D** : les trois droits ; le contrat de facture de 1182 (`FacturesService.preparerBrouillon`, même série) ; le
+    socle gagne `RegistreDesDossiers.portefeuille` (« ⚠ Communs »). **Pour A** (FE-144) : routes et refus de la fiche ;
+    le lien de paiement est un `POST …/lien-de-paiement` ; le paiement se saisit **sur le dossier** (un seul montant).
 - **2026-12-02 (STORY-1089), PUBLIÉ** (cabinet-service #1, `dev` `2ddbaa0`) — conforme à l'annonce ; manifeste `missions`
   0.1.0 inchangé (sha256 `f96979a443b82637322270ef5c44def4f88fb22d90f7e7092650768b7097cb59`). Précisions : refus
   `CODES_EPUISES` (429, cinq codes par lien) et `CODE_DEJA_DEMANDE` (409) ; `AVENANT_EN_COURS` (409) ;
