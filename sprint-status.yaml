@@ -2090,6 +2090,14 @@ reserved_ranges:
       Node 24 : unitaires 24 suites, 267 tests, e2e Mongo réel 13/13, gate grp-c 16/16, mutations 36/36 + 8/8.
       Servi pendant la story : D auth #64 (46731c1, droits paie:*). Ouvert : → B recopie du manifeste paie 0.1.0.
       Suivante : STORY-1092.
+  - range: "STORY-1092"
+    status: "in-progress"
+    owner: "Groupe C, lot 8 n° 18 — le bulletin du mois (calcul par copie épinglée du calcul fiscal de STORY-348, référentiel de la période, 422 REFERENTIEL_SOCIAL_INCOMPLET nommé), numéro BUL-, PDF et livre de paie PDF et Excel figés ; la clôture publie paie.periode.cloturee@1 (lu par STORY-1145 de B) et envoie la base de rémunération au fiscal (IMPORT). Écran : FE-145."
+    source_doc: "prospera-stories/stories/STORY-1092.md"
+    reserved_on: "2026-11-18"
+    note: >
+      EN COURS le 2026-12-02 — fiche écrite avant le code (D-1092-1 → 22) ; contrat annoncé (« ⚠ Contrats » du journal
+      de C), manifeste paie 0.2.0 (premier fait publié). Lot 8 de C, n° 18.
   - range: "STORY-1093"
     status: "RÉSERVÉ"
     owner: "Lot 4, porté par B (backend du cabinet) — la comptabilité branchée : comptabilite-service dans INGESTION_SOURCE_SYSTEMS de balance-service, le service dans la pile de recette et dans l AUTH_AUDIENCE de l IdP (balance, recette)"
