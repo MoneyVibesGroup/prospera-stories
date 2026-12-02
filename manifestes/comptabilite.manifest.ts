@@ -160,6 +160,13 @@
 //   reprise, reclassement en douteux), `origine` DEPRECIATION ; la créance perdue, motif et pièce exigés. Barème :
 //   `comptabilite:periode:cloturer` ; proposer, procédure, perte : `comptabilite:ecriture:saisir` ; lire :
 //   `comptabilite:dossier:consulter`. Collections `baremes_de_depreciation`, `procedures_de_clients`.
+// - Les provisions pour risques et charges (STORY-1151, EPIC-272) : le registre des risques d'un dossier (versions en
+//   ajout seul : nature, classement, description, pièce, montant estimé, probabilité, date, les trois conditions, la
+//   fin), le calcul par risque (besoin, existant, dotation ou reprise de la seule différence ; passifs éventuels), la
+//   revue de clôture (maintenue, ajustée, reprise ; à la piste) qui propose au brouillard OD la dotation et la reprise
+//   (`provisions-pour-risques@1`), `origine` PROVISION ; la clôture de l'exercice exige la revue. Registre et revue :
+//   `comptabilite:ecriture:saisir` ; lire : `comptabilite:dossier:consulter`. Collections `risques_et_charges`,
+//   `revues_des_provisions`.
 
 export const MANIFESTE_COMPTABILITE = {
   code: 'comptabilite',
@@ -198,7 +205,9 @@ export const MANIFESTE_COMPTABILITE = {
   // lecture (les régularisations d'un exercice). Aucun droit neuf, aucun fait.
   // 0.16.0 (2026-12-02, STORY-1150) : la dépréciation des créances clients par ancienneté — deux routes de lecture (le
   // barème du cabinet, le calcul par client). Aucun droit neuf, aucun fait.
-  version: '0.16.0',
+  // 0.17.0 (2026-12-02, STORY-1151) : le registre des provisions pour risques et charges — deux routes de lecture (le
+  // registre du dossier, le calcul et la revue d'un exercice). Aucun droit neuf, aucun fait.
+  version: '0.17.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -337,6 +346,8 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/regularisations', // STORY-1149 : les régularisations, leur contrepassation
     'GET /api/v1/cabinet/depreciations/bareme', // STORY-1150 : le barème de dépréciation du cabinet
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/depreciations/creances', // STORY-1150 : le calcul par client
+    'GET /api/v1/dossiers/{dossierId}/provisions', // STORY-1151 : le registre des risques et charges
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/provisions', // STORY-1151 : le calcul et la revue
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
