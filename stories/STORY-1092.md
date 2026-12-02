@@ -1,6 +1,6 @@
 # STORY-1092 : Le bulletin du mois, et la fiscalité qui le reprend
 
-Status: in-progress (2026-12-02, groupe C, lot 8, n° 18 du plan) — fiche écrite juste avant le code, d'après l'épic
+Status: done (2026-12-02, groupe C, lot 8, n° 18 du plan ; prospera-paie-service #2, `dev` `a4e8346` ; prospera-fiscal-service #101, `dev` `98fe039`) — fiche écrite juste avant le code, d'après l'épic
 (`epics-services-cabinet-2026-11-18.md`, EPIC-269, lot P1), le PRD (FR-20, FR-23, FR-24, AD-21), le plan du lot 8
 (D-L8-4 ; §6 : 1092 → B, STORY-1145 l'attend), la fiche de STORY-1091 (D-1091-1 → 26), STORY-1145
 (`epics-comptabilite-complements-2026-11-26.md`, AC-1 : le fait de paie clôturée), et les demandes de A lues avant
@@ -186,6 +186,63 @@ Fiscal : `PUT /api/v1/service/organisations/{orgId}/dossiers/{dossierId}/remuner
 Refus nommés ajoutés : `REFERENTIEL_SOCIAL_INCOMPLET` `{ element, salarieIds }` (clôture), `PERIODE_NON_CLOTUREE`
 (documents, envoi), `BULLETIN_INTROUVABLE`, `DOCUMENT_ALTERE` (502 : des octets figés qui ne correspondent plus à leur
 empreinte ne sont pas servis) ; côté envoi : `FISCAL_NON_CONFIGURE`, `FISCAL_INJOIGNABLE`.
+
+## Livraison (2026-12-02) — groupe C, lot 8, n° 18 du plan
+
+**Code :** `prospera-paie-service` **#2** (`dev` `a4e8346`) ; `prospera-fiscal-service` **#101** (`dev` `98fe039`).
+Annonce « ⚠ Contrats » avant le code : docs #1264 (`main` `cc45555`), manifeste `paie` 0.2.0 (sha256 LF
+`8593d74ea69708911714042a185e2c7d5777b204816b993ab8c2301e18ea5c22`), inchangé à la livraison.
+
+**Ce qui est livré** (conforme à l'annonce) : le bulletin calculé par la copie épinglée du calcul de 348 (17 fichiers,
+`ORIGINE.json`, test à l'octet), le référentiel de la période (cinq éléments de la retenue, durée légale et majorations lues
+dès qu'une source les publie), la mise en attente nommée et le 422 à la clôture, l'aperçu et le livre, la clôture
+transactionnelle (numéros `BUL-`, PDF du bulletin et livre PDF et Excel chiffrés au repos, empreintes, identifiants de
+bénéficiaire, fait `paie.periode.cloturee@1` à l'outbox), l'envoi au fiscal et son rejeu, les documents servis re-hachés
+(502 `DOCUMENT_ALTERE`), le téléchargement d'un bulletin tracé ; côté fiscal, la route de service et la réception par le
+chemin unique d'écriture. Dépendance ajoutée : `exceljs` ^4.4.0 (celle de bilan-service).
+
+**Décisions prises au code (D-1092-23 → 27)** :
+- **D-1092-23** — Le calcul et la clôture vivent dans `BulletinsService` (`modules/paie/bulletins/`) ; la route de clôture y
+  passe (même chemin, même droit). `PeriodesService` garde la période et expose ses lectures (`trouver`, `ouverte`,
+  `lignesFigeables`) ; la course de deux clôtures est prouvée sur le nouveau service (faux modèle, 409).
+- **D-1092-24** — Le test « aucun taux dans le code » (AC-1) refuse tout littéral décimal dans `modules/paie` hors de la mise en
+  page des documents (marges, tailles de police) et d'une exception nommée (la demi-journée, borne de saisie d'une absence,
+  D-1091-12), et toute valeur du paquet (SMIG, tranches, abattement).
+- **D-1092-25** — L'envoi au fiscal est tenté juste après la transaction de clôture ; un échec ne la défait jamais (`A_ENVOYER`,
+  `dernierRefus`, `tentatives`) ; aucun relais automatique : le rejeu est le geste de l'associé (`POST …/envoi-fiscal`).
+  Un relais périodique reste ouvert (avec 1170 ou plus tard).
+- **D-1092-26** — Fiscal : la réception lit le dossier au read-model **dans l'organisation du chemin** (test du filtre) ; un
+  identifiant mal formé rend le même 404 ; un champ en trop dans le corps (un nom, un numéro) est refusé (400, liste blanche
+  de la validation), sans écho de la valeur.
+- **D-1092-27** — La pile de preuve (`scripts/recette/1092/pile-1092.yml`) lève la paie **et** le fiscal (Mongo du fiscal
+  provisionné par ses scripts, Redis, MinIO) ; le même `dossier.created` alimente les deux projections.
+
+**Preuves** :
+- **Node 24** (image `verification`, pile `grp-c`) : paie unitaires **27 suites, 292 tests** ; **e2e sur vrai MongoDB 15/15** (dont l'aperçu
+  et la mise en attente nommée, 422 à la clôture, clôture, numéros consécutifs, fait à l'outbox sans nom ni identifiant de
+  salarié, envoi sans donnée personnelle puis rejoué deux fois aux mêmes octets, PDF et Excel servis avec leur empreinte,
+  téléchargement tracé, 502 sur une empreinte altérée, documents chiffrés `cs1`) ; lint, tsc, build verts. Fiscal :
+  unitaires (remuneration, gardes, câblage) **1044/1044**, e2e `remuneration-import` **41/41**, lint, tsc, build verts.
+- **§1.5** : `docker compose -p grp-c up --wait` de paie-service **et** fiscal-service (images de production) : sains.
+- **Scénario de bout en bout 18/18** (`scripts/recette/1092/gate-1092.mjs`, vrais paie et fiscal, vrai Kafka) : le dossier
+  projeté par les deux services ; l'aperçu nomme `DUREE_LEGALE_DU_TRAVAIL` pour le cadre aux heures supplémentaires ; 422 à la
+  clôture ; les cas de référence sur le vrai service (SMIG : net 47 775, coût 64 313 ; cadre : retenue 24 108, net 612 892,
+  coût 857 500) ; clôture ⇒ base `IMPORT` écrite par `paie-service` au fiscal (identifiants `PAIE-…`, montants par rubrique,
+  ni nom, ni matricule, ni numéro CNSS, ni contrat) ; rejeu `INCHANGEE` ; la route du fiscal refuse un jeton d'utilisateur ;
+  le fait lu sur Kafka (clé dossier, brut 752 500, net 660 667, sans nom ni identifiant) ; PDF et livre servis, empreintes
+  vérifiées ; base de la paie sans donnée personnelle en clair. **Journaux des deux services : 0 ligne** portant une donnée
+  du banc.
+- **Mutations** : paie (domaine, référentiel, client du fiscal, course) **30/30** ; services paie (e2e, MongoDB réel)
+  **9/9** ; fiscal **10/10**.
+- Verrou : 13:05 → 13:15 et 13:21 → 13:24 (deux passes ; les deux premières prises ont échoué au démarrage du script — chemins de Git Bash —, rendues
+  aussitôt), rendu ; aucun conteneur `grp-c` restant.
+
+**Demandes** : **→ B** — fusion annoncée (forme du fait, SHA) : STORY-1145 peut partir ; recopie de `paie` 0.2.0 au catalogue
+(regroupée). Aucun droit neuf (D : rien à servir ; constructeur de `RemunerationService` inchangé).
+**Ouvert** : majorations des heures supplémentaires et durée légale (AP-53, console ; forme proposée en D-1092-4) ; barème et
+méthode mensuelle à confirmer par le fiscaliste ; code du client publié par dossier-service (D-1092-8, → D) ; rangement des
+bulletins à la GED ; relais automatique de l'envoi au fiscal (D-1092-25) ; retenues d'avantages en nature (Art. 26, 3°) ;
+`_meta.consommateurs` du paquet à compléter de `paie-service` (inchangé depuis 1091).
 
 ## Hors périmètre
 
