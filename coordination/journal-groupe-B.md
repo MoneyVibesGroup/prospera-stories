@@ -1759,6 +1759,24 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-02, STORY-1161 (lot 8, n° 19) — le programme de travail de la clôture du dossier, annoncé AVANT le code**
+  (fiche `stories/STORY-1161.md`, D-1161-1 → 13). **balance**, routes neuves (gate `balance`, portée du dossier ; `e` =
+  année civile) : `GET /api/v1/programme-de-travail/referentiel` (`programme-de-travail@1` : 35 travaux annuels, 20
+  contrôles mensuels ; `{ code, cycle, libelle, periodicite, preuveAttendue, automatique, echeance { depuis, jours },
+  points[] }`) ; `GET /api/v1/dossiers/{d}/exercices/{e}/programme` (n'écrit rien ; `cloture`, `depot { date | null,
+  motif? }` lu au paquet fiscal, `statut: EN_COURS | TERMINE`, `taches[]` avec échéance calculée, `enRetard`,
+  responsable, `statut: A_FAIRE | FAIT | SANS_OBJET`, motif, preuve ; `avancement`) ; `PUT …/programme/{code}` `{ statut,
+  motif?, preuve? }` (preuve `NOTE` | `PIECE_GED { pieceId, version }` vérifiée à la GED | `CONTROLES_DU_MOIS {
+  exerciceId }` vérifiés à la comptabilité ; revue analytique et feuilles : automatiques) ; `PUT
+  …/programme/{code}/responsable` `{ userId | null }` (associé) ; `POST …/programme/terminer` (associé ; figé, empreinte
+  SHA-256) ; `GET /api/v1/programme-de-travail/portefeuille?exercice=` (avancement par dossier de la portée, charge par
+  responsable). Refus neufs : 404 `TACHE_INCONNUE` ; 409 `TACHE_AUTOMATIQUE`, `PROGRAMME_TERMINE`, `PROGRAMME_MODIFIE` ;
+  422 `MOTIF_EXIGE`, `PREUVE_EXIGEE`, `PREUVE_NON_ATTENDUE`, `TACHES_A_FAIRE`, `CONTROLES_NON_PASSES`,
+  `CONTROLES_INTROUVABLES`, `CONTROLES_NON_CONSULTABLES` ; 503 `COMPTABILITE_INDISPONIBLE`. **Manifeste `balance`
+  inchangé** (D-1161-12 : aucun droit, aucun fait ; `routesLectureSeule` avec 1162). **Appel sortant neuf** : `GET
+  /api/v1/dossiers/{d}/exercices/{exerciceId}/periodes/{AAAA-MM}/controles` de la comptabilité (1148, B), **jeton du
+  membre** réémis ; variable `COMPTABILITE_SERVICE_URL`. **A** : types à générer (FE-164, « Le travail »). **C**, **D** :
+  rien à faire.
 - **2026-12-02, ordre « s » (STORY-1090 de C) — LIVRÉ** (paiement #129, `dev` `37b39dc`). Conforme à l'annonce, avec
   les deux précisions de C : `encaissementId` `missions:<uuid>` repris tel quel ; identifiants en ObjectId
   (`{factureId}` mal formé ⇒ `400 CREANCE_INVALIDE`). Comptabilité #43 (copie du schéma), catalogue #122 (`paiement`
