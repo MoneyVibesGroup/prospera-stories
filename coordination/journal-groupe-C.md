@@ -6,6 +6,8 @@
 
 ### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
 
+- **1104 bis, test instable `reprise-des-fichiers.spec.ts` stabilisé (02/12, bilan PR 210, SHA f342070 sur `dev`).** Cause : le modèle en mémoire du spec triait par `localeCompare(…, { numeric: true })`, qui range `…9f` après `…a0` sur deux ObjectId consécutifs (≈ 4 % des paires) ; le « premier » document changeait, d'où un rouge une fois sur trois. Test seul corrigé (tri hexadécimal, rangs en nombres), code livré inchangé. Preuves : 50 verts sous Node 25, 10 verts sous Node 24 (Docker), module `financement` 39 suites sur 40 en Node 24 ; seul rouge : `tresorerie-mensuelle.service.spec.ts` (export Excel, suite lente de 70 s sous charge), à regarder à part. Verrou rendu, aucun conteneur `grp-c`.
+
 - **Lancé par l'utilisateur le 01/12.** Session de groupe de C : **`moneyvibes-apps-d5`** (B = `moneyvibes-apps-39`, D =
   `moneyvibes-apps-d2`) ; une sous-session neuve par story. Même poste que B et D (`C:\Users\USER\…`), **verrou Docker
   partagé avec B et D** (`MoneyVibes_Apps\.verrou-docker`, `noclobber`, rendu par un `trap EXIT` dans un script
