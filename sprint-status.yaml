@@ -545,15 +545,20 @@ reserved_ranges:
       mutation 18/18 ; compose up sain. Verrou 05:09 → 05:17. D-1148-1 → 14. Lot 8 de B, n° 3. Suivante : STORY-1143.
       NON SLOTTÉE.
   - range: "STORY-1151"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe B, lot 8, n° 14 — les provisions pour risques et charges ont un registre (EPIC-272, 5 points) : prospera-comptabilite-service, platform-catalog-service (manifeste comptabilite 0.17.0)"
     source_doc: "prospera-stories/stories/STORY-1151.md"
     reserved_on: "2026-11-26"
     note: >-
-      ⏳ EN COURS le 2026-12-02 — fiche et contrat annoncés avant le code (D-1151-1 → 13). Registre par dossier
-      (versions en ajout seul), trois conditions, passif éventuel ; provisions-pour-risques@1 (SN) ; revue à la clôture
-      (dotation, reprise, piste PROVISIONS_REVUES), exigée par la clôture de l'exercice ; origine PROVISION. Demande de D
-      (origine de DemandeDeSaisie) dans la story. Lot 8 de B, n° 14. NON SLOTTÉE.
+      🏁 DONE le 2026-12-02 — comptabilité #39 (dev e366476), catalogue #118 (dev 67219cb, comptabilite 0.17.0) ;
+      fiche et contrat annoncés avant le code (stories #1226), source du manifeste #1229. Registre par dossier (versions
+      en ajout seul : nature, classement, pièce, montant, probabilité, date, trois conditions, fin), passif éventuel ;
+      provisions-pour-risques@1 (SN : 191, 192, 197, 1981, 1988 ; 6911/7911, 6971/7971, 854/864, à valider par un
+      expert) ; revue de clôture à la piste (PROVISIONS_REVUES) qui propose dotation et reprise, origine PROVISION ; la
+      clôture de l'exercice exige la revue (REVUE_DES_PROVISIONS_MANQUANTE). Demande de D servie (origine de
+      DemandeDeSaisie). Node 24 : 107/107 suites, 1 655 tests ; socles provisions 6/6, cloture, instance, depreciations,
+      ecritures verts ; mutation 38/38. Verrou 04:14 → 04:29. D-1151-1 → 13. Lot 8 de B, n° 14. Suivante : STORY-1152.
+      NON SLOTTÉE.
   - range: "STORY-1150"
     status: "done"
     owner: "Groupe B, lot 8, n° 13 — la dépréciation des créances clients par ancienneté (EPIC-272, 8 points) : prospera-comptabilite-service, platform-catalog-service (manifeste comptabilite 0.16.0)"
