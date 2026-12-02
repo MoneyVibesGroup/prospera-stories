@@ -1990,11 +1990,19 @@ reserved_ranges:
       Ouvert : → B recopie 0.10.0 ; D-1086-14 (AC-3) à placer ; question au PO (unité des montants de la liasse).
       Lot 8 de C, n° 12. Suivante : STORY-1107.
   - range: "STORY-1089"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 15 — le socle de prospera-cabinet-service (neuf : premier commit, main et dev) ; le catalogue du cabinet, les réglages de facturation, le modèle de lettre (copie de la base 2026.1), la mission par dossier client, la lettre PDF figée, la signature par scan ou par lien d'acceptation (code SMS) ; fait missions.mission.signee@1. Écran : FE-144."
     source_doc: "prospera-stories/stories/STORY-1089.md"
     reserved_on: "2026-11-18"
     note: >
+      🏁 DONE le 2026-12-02 — prospera-cabinet-service#1 (dev 2ddbaa0 ; premier commit f51400b sur main et dev) ; annonce
+      « ⚠ Contrats » avant le code (docs #1240). Socle (état publié, droits hors du jeton, portée du dossier, outbox, santé
+      bornée, Node 24, port 3421) et module missions : catalogue, réglages, modèle de lettre (base 2026.1), missions et
+      avenants, lettre PDF figée, signature par scan ou par lien (code SMS), fait missions.mission.signee@1. Node 24 :
+      unitaires 24 suites (310), e2e Mongo réel 9/9, gate grp-c 20/20, mutations 27/27. D-1089-1 → 26.
+      Ouvert : → D droits missions:* (création et attribution dans auth), appelant et modèles (notification),
+      consommer missions.mission.signee (dossier-service) ; → B recopie missions 0.1.0. Suivante : STORY-1090.
+      AVANT :
       EN COURS le 2026-12-02 — fiche écrite avant le code (D-1089-1 → 20) ; contrat annoncé (« ⚠ Contrats » du journal
       de C), manifeste M39 missions 0.1.0 neuf. Lot 8 de C, n° 15.
   - range: "STORY-1093"

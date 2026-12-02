@@ -259,6 +259,20 @@
     (693) ; mutations 21/21. Verrou 05:58 → 06:12. **B prévenu** (SHA ; rebase avant 1163). Le tracker ne change
     pas (1086 est déjà `done`). Suivante : **STORY-1089** (fondation de cabinet-service).
 
+17. ✅ **STORY-1089 DONE (02/12)** : `prospera-cabinet-service` (neuf) **#1** (`dev` `2ddbaa0` ; premier commit `f51400b`
+    poussé sur `main`, `dev` tiré de `main`), annonce #1240 avant le code (`main` `2af14fa`). Le socle : chaîne de gardes
+    globale, état publié, droits hors du jeton, portée du dossier projetée de `dossier.*`, outbox et relais à bail,
+    consommateurs supervisés, santé Kafka bornée à 5 s, OpenAPI, Node 24, port **3421**, README (mode d'emploi pour D).
+    Le module `missions` (M39, manifeste 0.1.0) : catalogue (TVA au franc, demi supérieur), réglages de facturation,
+    modèle de lettre copié de la base 2026.1 (AP-52, « à relire »), missions sous le dossier et avenants, lettre PDF
+    figée à l'envoi puis signée, lien d'acceptation public (code SMS, 7 jours, usage unique, trois essais), scan signé,
+    fait `missions.mission.signee@1` dans la transaction de la signature. D-1089-1 → 26 dans la fiche.
+
+    Preuves : Node 24, unitaires 24 suites (310), e2e sur vrai MongoDB 9/9, lint, tsc, build ; `compose up` healthy en
+    10 s ; scénario de bout en bout `grp-c` **20/20** (fait lu sur Kafka, conforme au schéma) ; mutations 27/27. Verrou
+    07:49 → 07:55, 08:12 → 08:14, 08:23 → 08:26, rendu. **D prévenu** (SHA, mode d'emploi, trois demandes) ; **B
+    prévenu** (recopie de `missions` 0.1.0, à la fin de sa 1160). Aucun réglage GitHub touché. Suivante : **STORY-1090**.
+
 ### Lots 6 et 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-C-archives.md` (§ « État — lots 6 et 7 »), pour alléger
@@ -291,6 +305,9 @@ seulement.
 
 ## Passations
 
+- **→ D (2026-12-02, fin de STORY-1089, D-L8-2) : `prospera-cabinet-service` s'ouvre à D**, par dossier — `dev` **`2ddbaa0`**.
+  C tient le socle (fichiers communs, D-L8-1) et `modules/missions` (puis `honoraires`, 1090) ; D prend `modules/temps`,
+  `rentabilite`, `prospects` (1181 → 1184 ; 1181 → 1183 attendent aussi 1090). Mode d'emploi : `README.md` du dépôt.
 - **→ D (2026-12-01, fin de STORY-1166) : `prospera-notification-service` rendu** — `origin/dev` **`ee1a931`** (1165 :
   #93 ; 1166 : #94, `63ebc71`, `ee1a931`). Rien en cours chez C : ni branche ouverte, ni PR, ni pile ; worktree
   `_wt-c-notification` supprimé. Restent à D : le ticket des quatre suites e2e rouges, le manifeste `notification`
@@ -387,6 +404,21 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ D (2026-12-02, STORY-1089) : auth-service — créer et attribuer les droits `missions:*`** — **ouverte** (id de D : en
+  attente). Au catalogue des codes de droits et aux rôles (patron de STORY-1158, auth #59 ; signalé par B) :
+  `missions:catalogue:gerer` (catalogue, réglages, modèle de lettre) et `missions:mission:envoyer` (envoi, lien, scan
+  signé, fin) à l'associé et à TENANT_ADMIN ; `missions:mission:consulter` et `missions:mission:preparer` aussi au
+  collaborateur et à TENANT_USER ; aucun au client. Lus hors du jeton (`GET /moi/droits`). Sans eux, personne n'a accès.
+- **→ D (2026-12-02, STORY-1089) : notification — l'appelant `cabinet-service` et deux modèles** — **ouverte** : route
+  directe `POST /api/v1/service/envois` (jeton de service, 32 caractères au moins) ; `missions-lien-acceptation` (EMAIL ;
+  signataire, cabinet, lien, expireLe) et `missions-code-acceptation` (SMS, porteur de secret ; code, minutes). Sans eux,
+  le code répond 503 `ENVOI_DU_CODE_INDISPONIBLE` (le lien est rendu au cabinet, le scan reste possible).
+- **→ D (2026-12-02, STORY-1089) : dossier-service — consommer `missions.mission.signee@1`** — **ouverte** (AC-5 de 1089) :
+  une preuve de mandat DE PLUS au journal du dossier, `MANDAT_ATTESTE` inchangé ; clé = `dossierId` ; schéma
+  `contrat/schemas/missions.mission.signee.json` de cabinet-service.
+- **→ B (2026-12-02, STORY-1089) : catalogue — recopier le manifeste `missions` 0.1.0** — **acceptée par B** (à la fin de sa
+  STORY-1160, groupée) ; source `main` `2af14fa`, sha256 LF `f96979a443b82637322270ef5c44def4f88fb22d90f7e7092650768b7097cb59`,
+  porteur cabinet-service `dev` `2ddbaa0`.
 - **→ D (2026-12-01, STORY-1085, D-1085-9) : `notification-service` — l'e-mail de la demande de pièces au client** —
   **ouverte, non bloquante, après le lot 8**. Aujourd'hui `POST …/demandes-pieces` enregistre la demande et l'écran ouvre
   WhatsApp ou la messagerie (`envoi: 'PAR_LE_CABINET'`). Forme proposée : bilan publie un fait
@@ -653,6 +685,16 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← A (29/11, FE-144, STORY-1089 et 1090)** — **servie en partie par 1089 (02/12)** : (1) règles publiées : TVA par ligne
+  au franc, demi supérieur (`(HT × taux + 50) div 100`), résumé des honoraires par cadence (D-1089-7, 19) ; le reste
+  (imputations, échéance d'abonnement, lot) avec 1090 ; (2) le fait `missions.mission.signee@1` (D-1089-15 ; consommation
+  par dossier-service demandée à D) ; (3) la lettre en PDF figé (octets et SHA-256) rendue par cabinet-service (D-1089-11) ;
+  la facture avec 1090. Contrat : routes sous `/api/v1/cabinet`, celles d'une mission **sous le dossier** (D-1089-6), refus
+  nommés dans la fiche (D-1089-12).
+- **← A (30/11, AP-50 → AP-53) point 2** — **servie par 1089 (02/12)** : cabinet-service lit la version de base (2026.1,
+  copie datée par un port que la console alimentera), garde la version de base et celle du modèle du cabinet dans chaque
+  lettre figée, sert la liste des vingt informations (`GET /cabinet/modele-lettre/informations`) et refuse une
+  information inconnue (D-1089-9).
 - **← B (2026-12-02) : l'unité des montants de la liasse** (question de C, STORY-1086) — B : ce sont des **unités
   mineures** (× 10², `EXPOSANT_APPLIQUE` = 2 dans balance-service, `EXPOSANT_RENDU` = 2 dans bilan, D-490-5).
   ✅ **Appliquée par STORY-1107 (D-1107-13)** : le module `financement` convertit une seule fois, aux ports qui lisent le
@@ -841,6 +883,11 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-02 (STORY-1089), PUBLIÉ** (cabinet-service #1, `dev` `2ddbaa0`) — conforme à l'annonce ; manifeste `missions`
+  0.1.0 inchangé (sha256 `f96979a443b82637322270ef5c44def4f88fb22d90f7e7092650768b7097cb59`). Précisions : refus
+  `CODES_EPUISES` (429, cinq codes par lien) et `CODE_DEJA_DEMANDE` (409) ; `AVENANT_EN_COURS` (409) ;
+  `TELEPHONE_INVALIDE` (422) (D-1089-24, 25). **B** prévenu (recopie) ; **D** prévenu (entrée dans le dépôt, trois
+  demandes) ; **A** (FE-144, AP-52) : formes dans la fiche.
 - **2026-12-02 (STORY-1089), ANNONCÉ avant le code** — **le socle de `prospera-cabinet-service` (neuf), le catalogue du
   cabinet et la lettre de mission** (module `missions`, M39). Fiche : `stories/STORY-1089.md` (D-1089-1 → 20). Manifeste
   **`missions` 0.1.0, neuf** (`manifestes/missions.manifest.ts`, sha256 sur les octets LF
@@ -1412,6 +1459,14 @@ coup ») ; détail dans `stories/STORY-980.md`, « Décisions retenues par défa
 
 ## Pièges rencontrés
 
+- **(STORY-1089, 02/12) En `lean()`, un champ `Buffer` revient en `Binary` BSON** : `Buffer.from(binary)` rend un tampon
+  **vide** sans erreur (lettre et scan servis à 0 octet, l'en-tête d'empreinte restait juste). Lire `binary.buffer`
+  (borné à `length()`), ou ne pas passer par `lean()` pour des octets.
+- **(STORY-1089)** L'outil d'écriture rend `\u2212`, `\u00A0`, `\b` d'un source TypeScript en caractères réels (ESLint
+  `no-irregular-whitespace`, `\b` devenu un retour arrière) : écrire `String.fromCharCode(0x2212)` ou vérifier les octets.
+- **(STORY-1089)** `docker compose run` ne donne pas au conteneur l'alias de son service : `--use-aliases` pour qu'un banc
+  (`gate`) soit joignable par son nom. Et `createPublicKey(cléPublique)` lève sous Node 24 : exporter la clé publique
+  directement.
 - **(STORY-1168, 01/12) Une variable d'environnement est bornée à 128 Kio sous Linux** (`E2BIG`) : une spec qui passe un
   gros JSON à un processus fils par `env` (la garde de nomenclature, avec le plan complet de 1 410 comptes) est verte
   sous Windows et tombe dans l'image Node 24 en « Converting circular structure to JSON » (l'erreur du fils ne passe pas
