@@ -2052,11 +2052,21 @@ reserved_ranges:
       migration. AVANT : RÉSERVÉ (A, 21/11) — décision de l'utilisateur 20-21/11 : garanties saisies par le cabinet, jamais
       prédéfinies. Valeurs de référence : couverture déclarée 275 %, retenue 197 %. 5 pts.
   - range: "STORY-1107"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 13 — le suivi banque par banque : remise, compléments, comité, réponse, offres comparées, choix du client ; REMIS, ACCORDE, REFUSE deviennent des effets du suivi, DECAISSE ajouté ; montants des états rendus en francs (D-1107-13) ; bilan-service. Écran : FE-155."
     source_doc: "prospera-stories/stories/STORY-1107.md"
     reserved_on: "2026-11-21"
     note: >
+      🏁 DONE le 2026-12-02 — prospera-bilan-service#207 (dev fdda198 ; départ 599f723) ; annonce « ⚠ Contrats » et
+      « ⚠ Communs » avant le code et la fusion (docs #1221). Suivi par banque (remise, compléments, comité, réponse,
+      offre calculée), comparatif au franc, choix du client en une écriture et son annulation ; REMIS, ACCORDE,
+      REFUSE, DECAISSE effets du suivi (TRANSITION_PAR_BANQUE) ; remise par banque ; manifeste 0.11.0. D-1107-13 :
+      les montants lus des états (unités mineures) rendus en francs à la frontière du module.
+      Node 24 : e2e 53 suites (4 040) ; unitaires 1/2 203 suites, 2/2 202 suites ; invariant 7/7 ; rejeu final
+      (e2e 4 suites, 922 ; unitaires 1/2 203 suites) ; mutations 34/34 (et 25/25 pour l'unité) ; pile grp-c avec
+      document-service réel 26/26.
+      Ouvert : → B recopie 0.11.0. Lot 8 de C, n° 13. Suivante : STORY-1108.
+      AVANT :
       EN COURS le 2026-12-02 — fiche recalée avant le code (D-1107-12 → 24) ; contrat annoncé (« ⚠ Contrats » du journal
       de C), manifeste M49 0.11.0 ; fichiers communs annoncés (« ⚠ Communs ») ; aucune migration.
       AVANT :
