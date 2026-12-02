@@ -837,6 +837,21 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-02 (STORY-1089), ANNONCÉ avant le code** — **le socle de `prospera-cabinet-service` (neuf), le catalogue du
+  cabinet et la lettre de mission** (module `missions`, M39). Fiche : `stories/STORY-1089.md` (D-1089-1 → 20). Manifeste
+  **`missions` 0.1.0, neuf** (`manifestes/missions.manifest.ts`, sha256 sur les octets LF
+  `f96979a443b82637322270ef5c44def4f88fb22d90f7e7092650768b7097cb59`) : quatre droits `missions:catalogue:gerer`,
+  `missions:mission:consulter`, `missions:mission:preparer`, `missions:mission:envoyer` ; **un fait publié
+  `missions.mission.signee@1`** ; consomme l'état publié et `dossier.created`, `dossier.updated` ; profil compose `cabinet`.
+  - **Routes neuves** sous `/api/v1/cabinet` : catalogue, réglages de facturation, modèle de lettre du cabinet et
+    informations connues ; missions sous le dossier (`/dossiers/{dossierId}/missions/…` : composer, modifier, supprimer
+    un brouillon, avenant, envoi, lien, annulation du lien, dépôt du scan, fin, lettre, scan) ; page d'acceptation
+    **publique** `/acceptation/{jeton}` (lecture, lettre, code, acceptation). Garde `MISSIONS_NOT_ENTITLED`, droits par
+    `GET /moi/droits`, portée du dossier (404).
+  - **Port 3421.** Premier commit sur `main`, `dev` tiré de `main`, la story en PR vers `dev` ; aucun réglage GitHub touché.
+  - **Pour A** (FE-144, AP-52) : contrat dans la fiche (routes sous le dossier, D-1089-6 ; refus nommés, D-1089-12) ;
+    **B** : recopie du manifeste à la fusion ; **D** : droits `missions:*` (auth), appelant de service et deux modèles
+    (notification), consommation de `missions.mission.signee@1` (dossier-service), entrée dans le dépôt après la fusion.
 - **2026-12-02 (STORY-1108), PUBLIÉ** (bilan #208, `dev` `d3ffbde`) — conforme à l'annonce ; manifeste 0.12.0 sha256
   `401977879b4f092a0cfe35903707fb6bfe3df611e3b10e505588912bfb3ab789`. Précisions : les identifiants des conditions
   nées avec l'offre ont 24 hexadécimaux (D-1108-19) ; ajouter, lever et rouvrir rendent les conditions de la banque, le
