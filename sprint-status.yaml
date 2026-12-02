@@ -2078,11 +2078,20 @@ reserved_ranges:
       Aucun dossier REMIS, ACCORDE ni REFUSE n'existe en production (D-1083-9) : migration sans perte. Valeurs de référence : Orabank
       22 000 000 à 11,5 %, 48 mois, coût 6 033 992 ; BOA 20 000 000 à 12 %, 36 mois, coût 4 394 306. 8 pts. NON SLOTTÉE.
   - range: "STORY-1108"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 14 — les conditions préalables levées une à une (avec pièce) et le décaissement ; bilan-service. Écran : FE-155."
     source_doc: "prospera-stories/stories/STORY-1108.md"
     reserved_on: "2026-11-21"
     note: >
+      🏁 DONE le 2026-12-02 — prospera-bilan-service#208 (dev d3ffbde ; départ fdda198) ; annonce « ⚠ Contrats » et
+      « ⚠ Communs » avant le code (docs #1228). Conditions de l'offre retenue lues sans migration, ajoutées, levées
+      avec leur pièce (cible CONDITION, chez document-service) ou un motif, rouvertes ; choix verrouillé dès une levée ;
+      décaissement refusé tant qu'une condition reste ouverte, banque et dossier DECAISSE en une écriture, première
+      échéance au franc (01/05/2026, 573 958) ; manifeste 0.12.0. D-1108-1 → 22.
+      Node 24 : e2e 53 suites (4 062) ; unitaires 1/2 et 2/2, 203 suites ; invariant 7/7 ; mutations 35/35 ; pile grp-c
+      avec document-service réel 23/23.
+      Ouvert : → B recopie 0.12.0. Lot 8 de C, n° 14. Suivante : STORY-1089 (après l'AC-3 de 1086).
+      AVANT :
       EN COURS le 2026-12-02 — fiche recalée avant le code (D-1108-7 → 18) ; contrat annoncé (« ⚠ Contrats » du journal
       de C), manifeste M49 0.12.0 ; fichiers communs annoncés (« ⚠ Communs ») ; aucune migration.
       AVANT :

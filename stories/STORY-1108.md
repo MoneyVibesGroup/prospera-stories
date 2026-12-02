@@ -1,6 +1,6 @@
 # STORY-1108 : Les conditions préalables à lever et le décaissement
 
-Status: in-progress (2026-12-02, groupe C, lot 8, n° 14) — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
+Status: done (2026-12-02, groupe C, lot 8, n° 14 ; bilan #208, `dev` `d3ffbde`) — **créée le 2026-11-21** à la demande de l'utilisateur, après validation de la maquette de FE-140
 (PR #741). Non slottée : à placer au prochain plan.
 
 **Service :** `prospera-bilan-service`, module `financement` · **Points :** 3
@@ -140,6 +140,61 @@ l'esprit.
 - **AC-5** : un décaissement supérieur au montant accordé est refusé ; rouvrir une condition après décaissement est refusé.
 - **AC-6** : droits (lever = préparer ; ajouter, rouvrir, décaisser = valider) et portée comme 1083 ; contrat publié, typé dans
   l'OpenAPI, annoncé dans « ⚠ Contrats » avant le code.
+
+## Livraison (2026-12-02) — groupe C, lot 8, n° 14
+
+`prospera-bilan-service` #208 (`dev` `d3ffbde`, départ `fdda198`), deux commits rejoués, arbres identiques ; annonce
+« ⚠ Contrats » et « ⚠ Communs » avant le code (docs #1228, `main` `1cd7feb`).
+
+- **Conforme à D-1108-1 → 18.** Précisions :
+  - **D-1108-19** (amende D-1108-7) — l'identifiant d'une condition née avec l'offre fait 24 caractères hexadécimaux,
+    tirés de la banque et du rang (empreinte SHA-256 de `<banqueId>:offre:<rang>`), et non `offre-1`. La règle des
+    `cibleId` des documents (24 hexadécimaux ou un code) l'accepte sans toucher le DTO, et elle est unique dans le
+    dossier : la pièce d'une condition ne peut pas glisser vers la banque choisie ensuite.
+  - **D-1108-20** — ajouter, lever et rouvrir rendent les conditions de la banque (`ConditionsBanqueDto`, la forme de
+    `GET …/conditions`) ; le décaissement rend le suivi entier (`SuiviDto`), avec `banques[].decaissement`.
+  - **D-1108-21** — la première échéance publie aussi ses intérêts, son capital et `differe` :
+    `{ date, montant, interets, capital, differe }` (référence : 210 833 d'intérêts et 363 125 de capital).
+  - **D-1108-22** — le décaissement juge la date contre la plus tardive de la réponse de la banque et de la dernière
+    levée. Une levée plus ancienne que la réponse, venue de données anciennes, ne fait pas reculer la borne.
+- **Preuves** :
+  - unitaires neufs :
+    - `suivi/conditions-decaissement.spec.ts` (28) : la première échéance de la maquette, en dur (01/05/2026,
+      573 958 ; différé ; capital décaissé) ; les conditions lues depuis l'offre ; les gestes permis ; la cible
+      `CONDITION` ; le décaissement en une écriture conditionnelle ; chaque refus à ses deux bords ; la levée avec sa
+      pièce courante ou avec un motif ; la réouverture ; l'ajout jusqu'au plafond ; le choix verrouillé ; la lecture
+      avec la pièce courante ;
+    - `suivi.spec.ts` : la machine par banque passe à dix-neuf lignes ;
+  - e2e (`financement-dossier-banque.e2e-spec.ts`), deux tests :
+    - les trois conditions de la maquette : pièce téléversée, format refusé, vue, remplacée avec son historique ;
+      motif ; choix verrouillé ; montant refusé ; décaissement au franc ; `DECAISSEMENT_FAIT` ; piste d'audit ;
+    - réouverture, condition ajoutée, droits ;
+    - plus le contrat OpenAPI (trois chemins, quatre schémas) ;
+  - Node 24 (image `verification` de `0cb9518`) :
+    - e2e : 53 suites (4 062) ;
+    - unitaires : 1/2, 203 suites (8 043 réussis, 6 sautés) ; 2/2, 203 suites (7 243 réussis, 3 sautés) ;
+    - invariant de portée 7/7 ;
+    - le second commit ne touche qu'une spec, rejouée sous Node 25 : 1 791 tests du dossier `suivi` ;
+  - mutations 35/35 tuées :
+    - deux survivantes de la passe (une seule condition ouverte ; la pièce effacée à la réouverture), tuées par des
+      tests ajoutés ;
+    - huit mutations qui ne compilaient pas, réécrites pour compiler puis tuées ;
+    - une équivalente écartée : deux documents `COURANT` pour une même cible n'existent pas ;
+  - **pile grp-c** : bilan (image de la branche), le VRAI document-service (95a9466) et Mongo réel ; **23/23**
+    contrôles OK :
+    - un suivi de 1107 lu sans migration, identifiants stables ;
+    - `CONDITIONS_OUVERTES` avec les trois libellés ;
+    - la pièce rangée chez D, vue, relue à l'identique, remplacée en gardant la preuve de la levée ;
+    - `CHOIX_VERROUILLE`, `PIECE_OU_MOTIF_REQUIS`, `MONTANT_DECAISSE_SUPERIEUR`, `DATE_INCOHERENTE` ;
+    - deux décaissements simultanés : un seul passe (l'autre `DECAISSEMENT_FAIT`) ;
+    - la première échéance au franc ; le dossier `DECAISSE` ; `DECAISSEMENT_FAIT` à la réouverture ;
+    - la piste d'audit en base ; aucun jeton de service dans les journaux.
+- **Verrou** : 04:52 → 05:03 (e2e et unitaires 1/2), 05:19 → 05:30 (unitaires 2/2, invariant et pile). D est passé
+  entre les deux passes. Rendu par `trap`, aucun conteneur `grp-c`.
+- **Fichiers communs** : la copie du manifeste 0.12.0 et `ORIGINE.json`, comme annoncé.
+- **Ouvert** :
+  - → B : recopie de 0.12.0 au catalogue (groupée, SHA envoyé) ;
+  - → A (FE-155) : les formes de D-1108-9, D-1108-16, D-1108-20 et D-1108-21.
 
 ## Hors périmètre
 
