@@ -53,7 +53,9 @@ export const MANIFESTE_BALANCE = {
   // comptabilité). Aucun droit neuf, aucune route neuve.
   // 1.4.0 (2026-12-02, STORY-1160) : les lectures du dossier de révision restent ouvertes en LECTURE_SEULE (la revue
   // analytique de 1159, les feuilles de justification et le taux au portefeuille). Aucun droit neuf, aucun fait.
-  version: '1.4.0',
+  // 1.5.0 (2026-12-02, STORY-1162) : les lectures du programme de travail (1161, D-1161-12), du contrôle interne, des
+  // observations et de la lettre de recommandations restent ouvertes en LECTURE_SEULE. Aucun droit neuf, aucun fait.
+  version: '1.5.0',
 
   // Le module est la source : il ne dépend d'aucun autre module. Le référentiel comptable et le paquet
   // fiscal sont des artefacts du catalogue (STORY-078), pas des modules.
@@ -173,6 +175,16 @@ export const MANIFESTE_BALANCE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exercice}/feuilles',
     'GET /api/v1/dossiers/{dossierId}/exercices/{exercice}/feuilles/{cycle}',
     'GET /api/v1/justification/portefeuille',
+    // STORY-1162 (D-1162-12, D-1161-12) : le programme de travail (1161), la grille du contrôle interne, les
+    // observations et la lettre de recommandations remise au client (son PDF figé compris).
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exercice}/programme',
+    'GET /api/v1/programme-de-travail/referentiel',
+    'GET /api/v1/programme-de-travail/portefeuille',
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exercice}/controle-interne',
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exercice}/observations',
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exercice}/lettre',
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exercice}/lettre/{version}/pdf',
+    'GET /api/v1/controle-interne/grille',
   ],
 
   // C13, point 7 (chemins vus par le service ; le chemin public est /api/balance/v1/… devant). À créer.

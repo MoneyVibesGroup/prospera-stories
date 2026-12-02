@@ -592,6 +592,17 @@ reserved_ranges:
       🏁 DONE le 2026-12-02 — ses six stories backend sont faites : 1147 (le mois se clôt), 1148 (les contrôles),
       1149 (régularisations), 1150 (dépréciations), 1151 (provisions), 1152 (travaux d'inventaire, qui la clôt). Les
       écrans FE-160 et FE-161 sont à A (débloqués).
+  - range: "STORY-1162"
+    status: "in-progress"
+    owner: "Groupe B, lot 8, n° 20 — les recommandations au client et l'évaluation du contrôle interne (EPIC-274, 5 points) : balance-service (module revision), platform-catalog-service (manifeste balance 1.5.0)"
+    source_doc: "prospera-stories/stories/STORY-1162.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      Fiche, contrat et source du manifeste annoncés avant le code (02/12). Grille controle-interne@1 (les douze
+      questions du modèle 49 relues, réponse attendue par question : « la même personne saisit et paie ? » attend
+      Non) ; observations ouvertes par une réponse non conforme ou une anomalie de 1157 (lue à la comptabilité) ;
+      lettre de recommandations en PDF figé (SHA-256), rangée à la GED, avec le suivi de N-1 ; manifeste balance
+      1.5.0 (lectures de 1161 et 1162 en LECTURE_SEULE). Lot 8 de B, n° 20. NON SLOTTÉE.
   - range: "STORY-1161"
     status: "done"
     owner: "Groupe B, lot 8, n° 19 — le programme de travail de la clôture du dossier (EPIC-274, 5 points) : balance-service (module revision)"
