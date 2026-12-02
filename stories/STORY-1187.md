@@ -1,6 +1,7 @@
 # STORY-1187 : les factures récurrentes de la PME
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-02) — lot 8 de D, n° 17
+Status: done — livré le 2026-12-02 (prospera-ventes-service #21, `dev` `99beb36`) ; fiche et contrat annoncés avant
+le code (prospera-stories #1274, `main` `37ec96e`) — lot 8 de D, n° 17
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 17. « Fini quand » : modèle, périodicité, date de
 fin ; génération planifiée en brouillon ou émise (réglage) ; jamais deux factures pour une même échéance, même après
@@ -174,3 +175,47 @@ services). Aucun manifeste changé, aucune migration (index Mongoose), aucune d�
 - Les faits de la facture et le `dossierId` (1189) ; un jeton de service vers `dossier-service` pour relire la fiche
   légale à chaque émission planifiée (Q-D-52).
 - Modifier un modèle (on l'arrête et on en programme un autre) ; un modèle porté par un dirigeant qui perd son droit.
+
+## Livré (2026-12-02)
+
+- **prospera-ventes-service #21** (`dev` `99beb36`) : `src/modules/facturation/pme/recurrentes/` (calendrier en
+  fonctions pures `recurrence.ts`, schémas des modèles, des échéances traitées et des brouillons, service des modèles
+  et des brouillons, `PlanificateurDesRecurrentes`, contrôleurs `modeles-recurrents` et `brouillons`) ;
+  `FacturationsDesPme.emettreLeBrouillon` et `emettreALEcheance` sur le chemin commun d'émission de 1185 et 1186 ; vue
+  de la PME `recurrentesActives`, `brouillonsARelire` ; facture `brouillonId`, `modeleId`, `echeanceDuModele`. Communs
+  (annoncés) : configuration, validation d'environnement (`FACTURATION_RECURRENTES_INTERVALLE_MS`), module
+  `facturation`. Aucun manifeste, aucune migration, aucun fait, aucune dépendance, aucun Dockerfile.
+- **prospera-ventes-service #20** (`dev` `7261d5e`, en tête de la story, demande de B, D-1185-12) : la recette de 1185
+  n'OUVRE plus `facturation` avec `zone-franche-togo@1.1` ni ne le dépose au registre (catalogue #126 : `facturation`
+  sans famille de référentiels, `422 REFERENTIEL_NOT_APPLICABLE`).
+
+## Preuves
+
+- **Node 24** (archive git de `a11181a`, MongoDB 7 en jeu de répliques sur un réseau `grp-d-1187`) : intégration
+  **21/21 suites (224 tests)**, dont `recurrentes-pme-http` **5/5** (mode `BROUILLON` : programmée depuis une facture,
+  brouillon sans numéro à l'échéance, rejoué sans doublon, corrigé, émis une fois ; pause sautée, panne rattrapée dans
+  l'ordre, arrêt définitif ; mode `EMISE` : facture à l'échéance, **quatre répliques concurrentes ⇒ une facture, un
+  numéro**, repli en brouillon nommé, fin du modèle ; offre coupée ⇒ `SAUTEE` `FACTURATION_INACTIVE` ; lecture croisée,
+  droits, corps invalides), `devis-pme-http` et `facturation-pme-http` verts ; unitaires **73/73 suites (838 tests)** ;
+  e2e **2/2 (32)** ; `npm run build`.
+- **Mutations** : service **13/13** rouges sur leur assertion (intégration Node 24) — S4 « la pause se rattrape »
+  survivait (le planificateur relisait les sautées sans rien créer, l'index unique tranchait) : tuée par une assertion
+  de plus (`dejaTraitees: 0` au passage qui suit la reprise) ; S5 « offre coupée ignorée » réécrite pour compiler
+  (`noUnusedLocals`) ; fonctions pures **10/10** (Node 25, trois réécrites pour compiler).
+- **Node 25** : `tsc`, lint des fichiers touchés, unitaires `pme` 92 verts.
+- **Pile `grp-d`** (ventes `a11181a`, auth, dossier, notification, kyc, catalogue, paiement de `origin/dev` ; §1.5) :
+  recette `facturation-pme` de 1185 rejouée sans référentiel à OUVRIR (D-1185-12) : **6/6**, **BILAN-1185 31/31** (installation seule par le moteur, garde, `FAC-2026-000143`, 20 émissions concurrentes sans trou, lecture croisée, aucun secret sur 18) ; `ventes` **healthy**, aucune `UnknownDependenciesException`, routes `modeles-recurrents` montées (7) et `brouillons` (6), `GET …/modeles-recurrents` sans jeton `401` ; `down -v`.
+- **Verrou Docker** : 14:38 → 14:44 (Node 24 et mutations), 14:49 → 15:02 (final), 15:04 → 15:32 (images de la pile,
+  **coupé à 28 min** par la consigne des 30 min, C en attente), 15:56 → 16:06 (images restantes), 16:15 → 16:20
+  (recette) ; rendu à chaque fois par `trap EXIT`, 90 s au moins avant toute reprise ; aucun conteneur `grp-d`.
+
+## Pièges
+
+- **Une construction de la pile sur un poste chargé** : `npm ci` du catalogue a pris plus de 9 min ; construire les
+  images en deux sessions plutôt que dépasser 30 min sous le verrou (`SERVICES=… pile.sh construire`).
+- **Une mutation survivante derrière une clé unique** : avec le curseur non avancé à la reprise, le planificateur
+  rejoue les échéances de la pause, la clé `(modèle, échéance)` les refuse et rien ne se crée — le comportement visible
+  est le même, seul le bilan du passage le trahit (`dejaTraitees`). L'assertion porte sur le bilan.
+- **`noUnusedLocals`** : un mutant qui court-circuite une expression (`true || …`) laisse un import sans usage et ne
+  compile pas ; garder l'expression d'origine derrière `Date.now() > 0 ||`.
+- **Le planificateur balaie toute la base** : dans les bancs, arrêter les modèles d'un scénario avant le suivant.

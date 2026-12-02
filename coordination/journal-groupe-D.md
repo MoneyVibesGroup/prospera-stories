@@ -433,6 +433,22 @@
     Docker : jamais pris.**
   - **→ B** (recopie à l'octet de `permission.enum.ts`, voir « Demandes ») ; **→ C** prévenu par message à la fusion.
 
+- **STORY-1187** ✅ — les factures récurrentes de la PME (`prospera-ventes-service`, worktree `_wt-d-ventes` gardé
+  pour 1188 → 1189) : ventes **#21** (`dev` **`99beb36`**), et en tête ventes **#20** (`dev` `7261d5e` : recette de 1185
+  sans `zone-franche-togo@1.1`, D-1185-12, demande de B) ; fiche `stories/STORY-1187.md` (D-1187-1 → 12, Q-D-52),
+  annoncée avant le code (#1274, `main` `37ec96e`). Modèle (depuis une facture ou des lignes), périodicité mensuelle,
+  trimestrielle, annuelle, date de fin ; planificateur horaire : brouillon sans numéro ou facture émise à l'échéance,
+  une échéance traitée une fois (clé unique dans la transaction) ; pause sautée, panne rattrapée, arrêt définitif ;
+  repli en brouillon nommé ; offre coupée ⇒ rien ne se crée.
+  - **Preuves** : Node 24 intégration 21/21 (224) dont `recurrentes-pme-http` 5/5 (4 répliques concurrentes ⇒ une
+    facture), unitaires 73/73 (838), e2e 2/2 (32), build ; mutations service 13/13 + pures 10/10 ; pile `grp-d` : recette de 1185
+    rejouée sans référentiel 6/6 (BILAN 31/31), `ventes` sain (§1.5).
+  - **Verrou Docker** : cinq sessions de 14:38 à 16:20 (la plus longue 28 min, images de la pile, coupée avant 30 min),
+    rendu par `trap EXIT`, 90 s avant toute reprise ; aucun conteneur `grp-d`.
+  - **Demandes** : → B D-1185-12 **servie** (ventes #20) ; → A (information) : types de « Factures qui reviennent » et
+    « Facture à relire » depuis l'OpenAPI vivant de `ventes`.
+  - **Suivante : STORY-1188** (le lien de paiement et les relances de la PME ; `_wt-d-ventes`).
+
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Dépôts tenus
@@ -1076,8 +1092,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `PLATFORM_SALES` à un membre de Money Vibes marche sans elle. Le relais du BFF de la console vers
   `/api/v1/parrainage/programmes` reste à B (demande de A du 30/11).
 - **→ B (02/12, STORY-1185) : (1) recopier le manifeste `facturation` 1.3.0 au catalogue — servie** (catalogue #120,
-  `dev` `5d51cf6`, sha256 `038516a3` vérifié ; garde du catalogue verte avec `depends: []`). **(2) — ouverte, non
-  bloquante** : la famille de référentiels de `facturation` au catalogue (`zone-franche-togo` seule, « écart de
+  `dev` `5d51cf6`, sha256 `038516a3` vérifié ; garde du catalogue verte avec `depends: []`). **(2) — servie** (B, ordre « t », catalogue #126,
+  `dev` `5379cb9` : `facturation` sans famille ; recette de 1185 alignée par ventes #20, `dev` `7261d5e`) : la famille de référentiels de `facturation` au catalogue (`zone-franche-togo` seule, « écart de
   famille » de votre seed) oblige une PME de droit commun à nommer un référentiel de zone franche pour OUVRIR le
   module ; recommandation : y admettre `syscohada-revise` (ou aucune famille : `ventes` ne lit pas de référentiel,
   son barème est le sien, D-1185-8). La preuve de 1185 passe `zone-franche-togo@1.1` (D-1185-12).
@@ -1681,6 +1697,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Réponses aux demandes reçues
 
+- **← B (02/12, ordre « t », D-1185-12) : retirer `zone-franche-togo@1.1` de la recette de 1185 — servie** :
+  prospera-ventes-service **#20**, `dev` **`7261d5e`** (plan OUVRIR sans référentiel, aucun dépôt au registre) ;
+  recette rejouée sur la pile `grp-d` avec STORY-1187. B prévenu par message.
 - **← C (STORY-1208, 02/12), le droit de plateforme `parrainage:gerer` — servie** : prospera-auth-service **#66**,
   `dev` **`5173e39`**. Catalogue de la plateforme (18 codes) ; rôle système **`PLATFORM_SALES`** (« Équipe commerciale »,
   ce droit seul) et `PLATFORM_ADMIN` ; dans `perms[]` du jeton (droit de plateforme). D-1208-auth-1 → 3 (« État »). C
@@ -1696,6 +1715,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   compte, patron du lien de 1089, transformation en facture sans trou de numérotation » — servi** (STORY-1186 ;
   ventes #19, `dev` `bfec2c2` ; notification #103 ; auth #65). Les avoirs de la PME en série `AV-` (même point)
   restent nommés (FE-176 écart 10 : avec le cabinet). Point (5) : STORY-1187, 1188.
+- **← A (30/11, bloc FE-173 → FE-178), point (5), les factures récurrentes — servi pour STORY-1187** (ventes #21,
+  `dev` `99beb36` ; FE-177 : modèle, périodicité, date de fin, brouillon ou facture émise à l'échéance, pause,
+  reprise, arrêt ; le jour séparé de la maquette se lit dans la première échéance, D-1187-1). Les relances et le
+  lien de paiement du même point : STORY-1188.
 - **← A (30/11, bloc FE-173 → FE-178), point (6), « installation de l'offre « facturation » chez la PME par le cabinet,
   sans accord préalable du client » — servi** (STORY-1185 ; ventes #18, `dev` `62e77ef` ; auth #61, `dev` `61a3437`) : le
   moteur installe `facturation` seule dans l'organisation du cabinet (« Bientôt » sinon : `403 FACTURATION_NOT_ENTITLED`),
@@ -1845,7 +1868,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   copies, K4) : `parrainage:gerer` en plus (18 codes). Recopie dans kyc, catalogue, admin-panel → B (« Demandes »).
   Aussi `system-roles.ts` (rôle `PLATFORM_SALES`, seed) et la borne du jeton (43/44).
 
-- **ANNONCÉ (2026-12-02, STORY-1187, avant le code)** — `prospera-ventes-service` (D titulaire) : `src/config/configuration.ts`
+- **FUSIONNÉ (2026-12-02 : ventes #21 `99beb36`), conforme à l'annonce ; ANNONCÉ (2026-12-02, STORY-1187, avant le code)** — `prospera-ventes-service` (D titulaire) : `src/config/configuration.ts`
   et `src/config/env.validation.ts` (`FACTURATION_RECURRENTES_INTERVALLE_MS`, le balayage du planificateur),
   `src/modules/facturation/facturation.module.ts` (contrôleurs et services des factures récurrentes). Collections neuves
   `facturation_modeles_recurrents_pme`, `facturation_echeances_recurrentes_pme` (index unique `(organisationId, modeleId,
@@ -2197,7 +2220,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-02, STORY-1187, avant le code) — les factures récurrentes de la PME** (fiche `stories/STORY-1187.md`,
+- **PUBLIÉ (2026-12-02 : ventes #21 `99beb36`), conforme à l'annonce ; ANNONCÉ (2026-12-02, STORY-1187, avant le code) — les factures récurrentes de la PME** (fiche `stories/STORY-1187.md`,
   « Contrat », D-1187-1 → 12) : sous `/api/v1/facturation/pme/{dossierId}`, ouvertes au client, toutes
   `facturation:facture:emettre` : `POST /modeles-recurrents` (`{ factureSourceId? | client, lignes, periodicite: MENSUELLE
   | TRIMESTRIELLE | ANNUELLE, premiereEcheance?, finLe?, mode?: BROUILLON | EMISE }`), `GET /modeles-recurrents`, `GET
@@ -2795,6 +2818,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Pièges rencontrés
 
+- **STORY-1187 (02/12)** : (1) **une mutation survivante derrière une clé unique** : le comportement visible ne
+  change pas (l'index refuse le doublon), seul le bilan du passage le trahit — l'asserter (`dejaTraitees`).
+  (2) **`noUnusedLocals`** : un mutant `true || …` laisse un import sans usage et ne compile pas. (3) **Le
+  planificateur balaie toute la base** : arrêter les modèles d'un scénario de banc avant le suivant.
 - **Demande 3 de C (1089, 02/12)** : `kafka-consumer-groups.sh --reset-offsets` refuse tant que le groupe est
   `Stable` — un `docker stop` du service ne suffit pas, il faut attendre l'expiration de la session du membre (ou
   arrêter le service, attendre `Empty`, puis remettre les offsets). Créer le topic **avant** de lever le service :
