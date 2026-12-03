@@ -1046,6 +1046,13 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - ✅ (fait le 29/11 : 4 crédits = 12 000 000, 3 débits = 4 500 000, « Reste à pointer » 7, « Restent en écart » et « au total » 13 ; équation et dates inchangées ; `window.__lot7corr.verifier()` vide) À A, avec l'alignement des impôts de FE-116 (lot séparé) : rendre cohérent l'écran de rapprochement de démo (FE-049) —
   l'équation donne 12 000 000 de crédits et 4 500 000 de débits non rapprochés, « Les écarts de mars » n'en chiffre que
   5 200 000 et 1 355 000, « Reste à pointer » dit 7 lignes — et noter que la démo du rapprochement est en 2026, la liasse en 2025.
+## 2026-12-03 — CORRECTIFS-2-ter (STORY-1218)
+
+- PR fusionnées : fiscal-service #102 (f501abc), dossier-service #69 (207e1a6), balance-service #192 (3f9c6ff) et #193 (84e30dc), frontend-expert-comptable #75, recette #41.
+- 14 gates rejoués sur pile neuve, images reconstruites depuis `origin/dev` : 13 verts, `financement` rouge (PRET exige un projet financé complet et des pièces, MNV-1104/1107 ; écrans à faire, FE-142 et suivantes).
+- Pièges : `.env.local` du front sans les URL comptabilité et fiscalité ; comptabilite-service sans CORS ; fenêtre de l'IdP (5 connexions par minute, pause de 65 s dans `plan-comptable`) ; course de projection Kafka (`lecture-statuts` attend le dossier chez balance) ; fins de ligne CRLF (jamais commitées, `git checkout -f`).
+- À poser par l'utilisateur : le secret `VOISINS_TOKEN` (lecture des dépôts voisins) dans dossier-service et balance-service pour que la comparaison tourne en CI.
+
 ## Questions à l'utilisateur ou au PO
 
 - **Parcours réel du dossier de financement (2026-11-21), avec le choix retenu par défaut** (aucune ne bloque l'écriture des fiches) :
