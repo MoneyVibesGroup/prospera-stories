@@ -20670,7 +20670,7 @@
                       <b>FE-081 · le dépôt et son accusé.</b> Chaîne de dépôts de <code>fiscal-service</code> (STORY-538, 681, 682, 689, 691) : <code>GET /api/v1/depots?dossierId=&amp;jeuEtatsId=&amp;version=&amp;pays=TG&amp;etat=DSF</code> rend <code>depots[]</code>, <code>obligation { statut: A_DEPOSER | TRANSMISE | REJETEE_A_RETRANSMETTRE | ACCEPTEE, ouverte }</code>, <code>echeance { date, joursRestants }</code> relayée de <code>bilan-service</code> (négatif = retard) et <code>divergence</code>. <code>POST /depots</code> (multipart : fichier réellement transmis, <code>version</code>, <code>transmisLe</code>, <code>precedentId</code> pour une retransmission ; droit <code>fiscalite:declaration:deposer</code>), <code>POST /depots/{id}/accuse</code> (<code>accepteLe</code>, <code>numeroAccuse</code>, <code>signataire { nom, numeroOrdre }</code> exigé ; droit <code>deposer</code>), <code>POST /depots/{id}/rejet</code> (<code>rejeteLe</code>, <code>motif</code>, <code>referenceRejet?</code> ; droit <code>preparer</code>), <code>GET /depots/{id}/audit</code> (chaîne vérifiée), <code>GET /depots/{id}/fichier</code> (URL présignée éphémère). Tous les boutons se gardent sur le <b>droit lu dans le jeton</b>, jamais sur le rôle. <b>Le visa</b> : <code>POST /obligations/{id}/transition { vers: 'VALIDEE' }</code> (droit <code>valider</code>, donc l’associé) pose <code>visa { par, nom, le }</code> ; sans lui, <code>VALIDEE → A_DEPOSER</code> répond <code>409 VISA_REQUIS</code> (STORY-323). « Poser mon visa » enchaîne donc deux appels : <code>VALIDEE</code> puis <code>A_DEPOSER</code>. <b>L’écart de rapprochement</b> : <code>POST /exercices/{id}/rapprochement-liasse</code> (STORY-1101) ; un écart pose l’anomalie bloquante <code>RAPPROCHEMENT_LIASSE_ECART</code>, et <code>A_DEPOSER</code> répond <code>409 ANOMALIE_BLOQUANTE</code> tant qu’elle est ouverte (STORY-328).
                       <br><b>⛔ Le produit ne dépose rien.</b> Il garde ce que le cabinet a transmis ; le canal est celui que déclare le paquet (<code>canal.mode: DECLARE</code>). <b>⛔ Un rejet ne clôt rien</b> : <code>obligation.ouverte</code> reste vraie, le retard continue (lire <code>obligation.ouverte</code>, jamais le déduire du dernier statut). <b>⛔ Le motif du rejet s’affiche tel que rendu</b>, sans troncature ni reformulation (<code>MOTIF_MAX</code> 4000, <code>motif</code> conservé à l’octet). Un rejet ne rend jamais la liasse modifiable : la correction produit une <b>nouvelle version</b> (rouvrir avec motif, corriger, figer), puis <code>POST /depots</code> avec <code>precedentId</code> : le dépôt rejeté n’est jamais écrasé. Refus lus : <code>DEPOT_EN_COURS</code>, <code>DEPOT_DEJA_ACCEPTE</code>, <code>RETRANSMISSION_NON_LIEE</code>, <code>VERSION_NON_SCELLEE</code>, <code>PAQUET_DEPOT_NON_PUBLIE</code>, <code>VERSION_FORMAT_ABSENTE</code>, <code>CLASSEUR_*</code>, <code>FICHIER_TROP_VOLUMINEUX</code> (15 Mo), <code>NUMERO_ACCUSE_EXIGE</code>, <code>MOTIF_INVALIDE</code>, <code>DROIT_FISCAL_REFUSE</code>.
                       <div class="dp-gap" style="margin-top:0.5rem"><span class="dp-pill">écart</span><span><b>La photo de l’accusé</b> : aucune route n’accepte de pièce jointe pour l’accusé (seulement <code>numeroAccuse</code>). Ligne grisée « pas encore disponible ». <b>Porteurs : C et D</b> (<code>fiscal-service</code>).</span></div>
-                      <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>La « correction proposée »</b> demandée par la salle du 19/11 (V11) n’existe pas : l’administration ne rend qu’un texte, et la fiche interdit de le reformuler (AC-3 de FE-095). L’écran garde le motif brut et le dit. <b>Question posée à l’utilisateur</b> (n° 4).</span></div>
+                      <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">ajout 04/12</span><span><b>La « correction proposée »</b> (salle du 19/11, V11) : <code>fiscal-service</code> la conserve et la sert (<code>correctionProposee</code>, 1 à 2 000 caractères, sauts de ligne admis, à l’octet). Le formulaire de rejet a donc un <b>champ facultatif</b> sous le motif, laissé vide si l’avis n’en donne pas (le texte de l’administration n’est lisible par aucune machine : rien à pré-remplir sans le reformuler, ce que l’AC-3 interdit). La carte « Rejetée » la rend sous le motif, telle quelle. Un champ vide n’envoie rien.</span></div>
                       <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Le cycle de l’obligation ne suit pas la chaîne de dépôts</b> : <code>CORRESPONDANCE_DEPOT</code> existe en domaine, mais STORY-333 et 334 (relier les deux) ne sont pas livrées. L’écran lit donc la chaîne (<code>/depots</code>) pour le dépôt, et l’obligation pour le visa. <b>Porteurs : C et D.</b></span></div>
                       <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Le fichier produit n’est pas gardé côté serveur</b> (<code>POST /livrables-depot</code> le renvoie sans le stocker) : le navigateur le garde le temps de la séance et le joint tout seul ; revenu plus tard, le cabinet le rejoint à la main. <b>Porteurs : C et D</b>, si on veut le joindre toujours.</span></div>
                       <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">arbitrage</span><span><b>Deux chemins mènent à « déposée »</b> : la chaîne de <code>fiscal-service</code> (dessinée ici) quand le cabinet détient le module <code>declarations</code> ou <code>fiscalite</code>, le constat <code>POST /dossiers/{id}/bilan/etats/{id}/deposer</code> de <code>bilan-service</code> sinon (réservé à l’administrateur, <code>LIASSE_DEJA_DEPOSEE</code> sur un second dépôt). Recommandation de A : question n° 3.</span></div>
@@ -29784,12 +29784,13 @@
         transmise: { auj: '24/07/2026', lib: 'Transmise' }, acceptee: { auj: '25/07/2026', lib: 'Acceptée' }, rejetee: { auj: '27/07/2026', lib: 'Rejetée' }, retransmise: { auj: '29/07/2026', lib: 'Redéposée' }
       };
       var ORDRE = ['visa', 'pret', 'fichier', 'transmise', 'acceptee', 'rejetee', 'retransmise'];
+      var CORRECTION_BRUTE = 'Reporter le total de la note 8 sur le poste « CREANCES ET EMPLOIS ASSIMILES » du bilan actif, puis relancer le contrôle de cohérence avant de redéposer.';
       var MOTIF_BRUT = 'REJET DSF 2025 — CONTROLE DE COHERENCE : LA NOTE 8 (CREANCES ET EMPLOIS ASSIMILES) NE CONCORDE PAS AVEC LE POSTE « CREANCES ET EMPLOIS ASSIMILES » DU BILAN ACTIF. MERCI DE CORRIGER LE CLASSEUR ET DE LE TRANSMETTRE A NOUVEAU.';
       var D;
       function dInit(m) {
         var i = ORDRE.indexOf(m);
         D = { m: m, role: (D && D.role) || 'associe', ecart: !!(D && D.ecart), visa: i >= 1 ? { nom: 'Awa Diallo', le: '23/07/2026' } : null, fichier: i >= 2 ? 'DSF-2025-v2.xlsx' : null,
-          reV: 3, rejMotif: MOTIF_BRUT, rejRef: 'REJ-2026-0042', pick: null, err: null, notice: null, sheet: null, redepot: false };
+          reV: 3, rejMotif: MOTIF_BRUT, rejRef: 'REJ-2026-0042', rejCorr: CORRECTION_BRUTE, pick: null, err: null, notice: null, sheet: null, redepot: false };
       }
       dInit('visa');
       function can(droit) { return D.role === 'associe' ? true : droit === 'preparer'; }
@@ -29865,6 +29866,7 @@
         h += '<div>' + pill + '</div><p class="dp-big">' + big + '</p>' + (sub ? '<p class="dp-sub">' + sub + '</p>' : '');
         if (m === 'rejetee') {
           h += '<div><p class="dp-motif-k">Motif, tel que l’administration l’a écrit</p><pre class="dp-motif">' + esc(D.rejMotif) + '</pre></div>'
+            + (D.rejCorr ? '<div data-dp-correction><p class="dp-motif-k">Correction proposée par l’administration</p><pre class="dp-motif">' + esc(D.rejCorr) + '</pre></div>' : '')
             + (D.rejRef ? '<p class="dp-sub">Référence du rejet : <b>' + esc(D.rejRef) + '</b></p>' : '')
             + '<div class="fin-notice ko" style="margin:0">' + IC.warn + '<span><b>Ce n’est pas terminé.</b> L’échéance reste ouverte : le retard court et la pénalité continue de croître.</span></div>'
             + '<p class="dp-sub">Prospera garde le motif tel quel. La version 2 reste figée : la correction fera une version 3.</p>';
@@ -29930,6 +29932,7 @@
         } else if (p === 'rejetee') {
           h += '<label>Date du rejet<input type="date" data-dp-f="date" value="' + iso('27/07/2026') + '"></label>'
             + '<label>Le motif, tel que l’administration l’écrit<small>Collez-le tel quel : Prospera ne le reformule pas.</small><textarea data-dp-f="motif" placeholder="Collez ici le texte du rejet">' + esc(D.motif || '') + '</textarea></label>'
+            + '<label>Ce que l’administration propose de corriger <small>(facultatif : recopiez-le si l’avis en donne un)</small><textarea data-dp-f="corr" maxlength="2000" placeholder="Collez ici la correction proposée, si l’avis en contient une">' + esc(D.corr || '') + '</textarea></label>'
             + '<label>Référence du rejet <small>(facultatif)</small><input type="text" data-dp-f="ref" placeholder="REJ-2026-0042" value="' + esc(D.ref || '') + '" autocomplete="off"></label>';
         } else h += '<p class="dp-sub" style="margin:0">Choisissez la réponse reçue.</p>';
         h += '<div data-dp-ap-err></div>';
@@ -29968,10 +29971,10 @@
             if (r) { apErr(DPREFUS[r] || REFUS_COMMUN[r] || r); selReset('data-dp-rig'); return; }
             apFermer(); D.err = null; D.m = 'acceptee'; D.notice = 'Accusé enregistré : la liasse est déposée.'; notify('success', 'Accusé enregistré', 'La liasse est déposée et acceptée.');
           } else {
-            D.motif = g('motif'); D.ref = g('ref');
+            D.motif = g('motif'); D.ref = g('ref'); D.corr = g('corr');
             if (!D.motif.trim()) { apErr('Le motif est vide : collez le texte de l’administration.'); return; }
             if (r) { apErr(DPREFUS[r] || REFUS_COMMUN[r] || r); selReset('data-dp-rig'); return; }
-            apFermer(); D.err = null; D.rejMotif = D.motif; D.rejRef = D.ref.trim(); D.m = 'rejetee'; D.notice = 'Rejet enregistré. L’obligation reste ouverte.'; notify('error', 'Rejet enregistré', 'L’échéance reste ouverte : corrigez, puis redéposez.');
+            apFermer(); D.err = null; D.rejMotif = D.motif; D.rejCorr = D.corr.trim() ? D.corr : ''; D.rejRef = D.ref.trim(); D.m = 'rejetee'; D.notice = 'Rejet enregistré. L’obligation reste ouverte.'; notify('error', 'Rejet enregistré', 'L’échéance reste ouverte : corrigez, puis redéposez.');
           }
           selReset('data-dp-rig'); dpRendre();
         }
