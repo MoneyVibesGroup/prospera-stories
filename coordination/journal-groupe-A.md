@@ -1053,6 +1053,14 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - Pièges : `.env.local` du front sans les URL comptabilité et fiscalité ; comptabilite-service sans CORS ; fenêtre de l'IdP (5 connexions par minute, pause de 65 s dans `plan-comptable`) ; course de projection Kafka (`lecture-statuts` attend le dossier chez balance) ; fins de ligne CRLF (jamais commitées, `git checkout -f`).
 - À poser par l'utilisateur : le secret `VOISINS_TOKEN` (lecture des dépôts voisins) dans dossier-service et balance-service pour que la comparaison tourne en CI.
 
+## 2026-12-04 — CORRECTIFS-3 (STORY-1219)
+
+- PR fusionnées : fiscal-service #103 (695e709), frontend-expert-comptable #76 (1f3d551), #77 (1791bb1), #78 (b756457).
+- Passe unique des 15 gates sur dev fusionné, pile neuve : 1re passe 12/15 (`depot`, `export`, `memoire` rouges), défauts corrigés et fusionnés, **passe complète rejouée : 15/15 verts** (tableau dans STORY-1219).
+- Défauts : le login rendait un 429 de l'IdP « Identifiants invalides » (corrigé à la source, 3 tests) ; gate `depot` périmé depuis FE-095 (le sens de la réponse se choisit d'abord) ; deux e2e (`import-sage`, `atelier-saisie`) perdaient une course contre `?dossier=` ; `correctionProposee` n'existait pas côté fiscal (conservée et servie à l'octet).
+- Pièges : **`GATE_CLASSEUR`** absent = le gate `depot` SAUTE l'étape du classeur (vert qui ne prouve rien) ; `TRANSITION_PAR_BANQUE` (la remise se fait banque par banque) ; les préconditions de PRET (projet financé, pro forma adossé à une pièce, pièces bancaires) sont **posées par les API** dans le gate, leur saisie à l'écran viendra avec FE-142 et suivantes ; **fiscal-service n'a pas de CI GitHub** ; le formulaire de rejet n'a **pas de champ pour la correction proposée** : il faut d'abord une maquette, le gate passe par l'API fiscale ; un `export` rouge à la 1re passe n'a pas été reproduit.
+- → À ouvrir : CI GitHub de fiscal-service ; maquette du champ « correction proposée » ; secret `VOISINS_TOKEN`.
+
 ## Questions à l'utilisateur ou au PO
 
 - **Parcours réel du dossier de financement (2026-11-21), avec le choix retenu par défaut** (aucune ne bloque l'écriture des fiches) :
