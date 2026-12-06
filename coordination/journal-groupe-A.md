@@ -1061,6 +1061,15 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - Pièges : **`GATE_CLASSEUR`** absent = le gate `depot` SAUTE l'étape du classeur (vert qui ne prouve rien) ; `TRANSITION_PAR_BANQUE` (la remise se fait banque par banque) ; les préconditions de PRET (projet financé, pro forma adossé à une pièce, pièces bancaires) sont **posées par les API** dans le gate, leur saisie à l'écran viendra avec FE-142 et suivantes ; **fiscal-service n'a pas de CI GitHub** ; le formulaire de rejet n'a **pas de champ pour la correction proposée** : il faut d'abord une maquette, le gate passe par l'API fiscale ; un `export` rouge à la 1re passe n'a pas été reproduit.
 - → À ouvrir : CI GitHub de fiscal-service ; maquette du champ « correction proposée » ; secret `VOISINS_TOKEN`.
 
+## 2026-12-06 — CORRECTIFS-4 (STORY-1220)
+
+- PR fusionnées : frontend-expert-comptable #79 (`824933d`), #80 (`f7d6ae1`), #81 (`3e8b3ae`) ; maquette prospera-stories #1290 (`9c52c35`).
+- Champ « correction proposée » au formulaire de rejet : maquette puis écran, gate `rejet` (saisie à l'écran, relue à l'octet). Route fiscale relue : aucun défaut.
+- **Rouge `export` élucidé** : Next 16 + `router.replace` sur une page préchargée remet l'URL sans `?balance=` ; corrigé par `history.replaceState` (sonde : 25/25 rouges avant, 3/3 verts préchargements coupés, 12/12 verts après). Le gate rejouait le clic toutes les 2 s, ce qui relançait la navigation.
+- Deux gates durcis (`seConnecter` : hydratation ; `lecture-statuts` 3e test : projection Kafka). **Passe unique : 15/15 verts, 3e passe, pile neuve** (tableau dans STORY-1220) ; deux gates joués en même temps sur la même pile se font rougir.
+- Pièges : coupure réseau et arrêt de Docker au milieu de la passe (rejouée en entier) ; `.env.local` à copier dans un worktree neuf ; autres `router.replace` de paramètres d'URL (dossier actif, filtres) non sondés.
+- → À ouvrir : sonder les autres écritures de paramètres d'URL par `router.replace` ; CI GitHub de fiscal-service ; `VOISINS_TOKEN` (dossier-service #70 a pris les clés de déploiement).
+
 ## Questions à l'utilisateur ou au PO
 
 - **Parcours réel du dossier de financement (2026-11-21), avec le choix retenu par défaut** (aucune ne bloque l'écriture des fiches) :
