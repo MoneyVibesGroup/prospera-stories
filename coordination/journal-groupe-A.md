@@ -1079,6 +1079,15 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - Pièges : un paramètre d'URL de la même page s'écrit par `history.replaceState`/`pushState` (`@/lib/navigation/ecrire-url`), jamais par `router.replace` ; l'URL se lit au geste ; `next dev` et vitest ne préchargent pas, seul `next start` voit le défaut ; une liasse ne passe à « Validée » qu'après levée de `BASE_PROVISOIRE` en motivant.
 - → Non prouvé : « Affecter » de l'écran des états (fixture manquante). À ouvrir : `VOISINS_TOKEN`, CI GitHub de fiscal-service.
 
+## 2026-12-06 — AUTEUR-PARTOUT (STORY-1222)
+
+- PR fusionnées : balance-service #194 (`e1b39ed`, 04/12 12:12Z), kyc-service #31 (`1d9e6d3`, 04/12 12:04Z), fiscal-service #104 (CI GitHub, `e10d72d`, 06/12 21:10Z), frontend-expert-comptable #83 (`858d387`, 06/12 21:50:24Z), docs stories (cette PR).
+- Toute date d'acte du cabinet dit « par Prénom Nom » (balance validée, liasse, dépôt, KYC, financement, obligations) ; KYC revu par la plateforme : « par l'équipe Prospera ».
+- Défaut corrigé : l'écartement d'une obligation affichait le userId brut. CI fiscal : 31 problèmes de lint préexistants corrigés.
+- Preuves : « Affecter » (États) et bouton de la carte « suite » (Obligations), mutations rouges sur la vraie pile ; **passe unique 18/18 verts**, pile neuve depuis dev fusionné.
+- Pièges : un compte « non affecté » réel ne peut être déposé que s'il est au plan sans ligne à la table de passage (ex. compte 25) — un compte inconnu est refusé au dépôt ET à la validation ; la garde de dossier rétablit `?dossier=` plus tard, donc prouver la PREMIÈRE adresse (`framenavigated`) ; `gen:api` génère 57 000 lignes de dérive (ne pas le lancer pour 2 champs) ; `.env.local` à copier dans un worktree neuf avant `npm run build`.
+- → À ouvrir : ancre `#compte-…` sans cible dans la table de passage.
+
 ## Questions à l'utilisateur ou au PO
 
 - **Parcours réel du dossier de financement (2026-11-21), avec le choix retenu par défaut** (aucune ne bloque l'écriture des fiches) :
