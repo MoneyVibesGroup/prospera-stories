@@ -1,7 +1,7 @@
 # STORY-1209 : Le code saisi à la création du compte, ou ajouté jusqu'au premier paiement
 
-Status: in-progress (2026-12-02, groupe C, lot 8, n° 21 du plan) — fiche écrite juste avant le code (story neuve du
-plan), d'après le plan du lot 8 (§3, ligne 21 ; §3.3, D-L8-13 → 15), la demande de A « → C (30/11, bloc FE-173 → FE-178
+Status: done (2026-12-06, groupe C, lot 8, n° 21 du plan ; prospera-paiement-service #131, `dev` `ca06a94`) — fiche écrite juste
+avant le code (story neuve du plan), d'après le plan du lot 8 (§3, ligne 21 ; §3.3, D-L8-13 → 15), la demande de A « → C (30/11, bloc FE-173 → FE-178
 + AP-63) » (journal de A, points 1 → 3) et les écrans FE-178 (côté cabinet : le code à l'inscription, « Mon propre
 parrain ») et AP-63 (console : « Rattacher un code », la piste des gestes).
 
@@ -67,22 +67,23 @@ cabinet a oublié, avec un motif qui reste (AP-63).
   la liste disparaît ou porte le gate. `GET mon-code` (1208) **reste sous le gate** : sa question au PO est inchangée.
 - **D-1209-4 — Le « premier paiement » : la première échéance d'abonnement intégralement réglée.** C'est la condition
   exacte de `paiement.abonnement.echeance.encaissee` (STORY-278 : `estSoldee` sur le restant certain), celle qui ouvre
-  les droits et celle que 1210 lira (« premier versement payé »). Lue dans `paiement`, **en lecture seule** : les
-  contrats d'abonnement de l'organisation (tous statuts, un contrat résilié a pu être payé), leurs créances d'échéance
-  (clé `<plateforme>|ABONNEMENT|<CONTRAT>-AAAA-MM-JJ`, lue par préfixe sur `_id`, formée par `cleDeCreance` et
-  `referenceDEcheance` de B, jamais recopiées), et le solde décomposé de chacune (`SoldesDeCreances.decomposer`), dans
-  l'ordre des échéances, jusqu'à la première soldée. Aucun contrat : aucun paiement. Un versement partiel ne ferme pas
-  la fenêtre.
+  les droits et celle que 1210 lira (« premier versement payé »). Lue dans `paiement`, **en lecture seule et par les
+  portes de B** : les contrats d'abonnement de l'organisation (tous statuts, un contrat résilié a pu être payé), leurs
+  créances d'échéance par la recherche de `CreancesProjetees` (chez la plateforme, module `ABONNEMENT`, référence
+  `<CONTRAT>-`, tête de `referenceDEcheance` ; par pages de 100), et le solde décomposé de chacune
+  (`SoldesDeCreances.decomposer`), jusqu'à la première soldée. Aucun contrat : aucun paiement. Un versement partiel ne
+  ferme pas la fenêtre. (Amendé à la livraison, D-1209-15.)
 - **D-1209-5 — La course entre le rattachement et le premier paiement est tranchée par 1210.** La lecture du premier
   paiement précède l'écriture du parrainage ; un paiement soldé dans la même seconde peut passer entre les deux. Le
   parrainage garde `rattacheLe` : **1210 annule (motif nommé) un parrainage rattaché après l'encaissement de la première
   échéance du filleul** (date du fait `echeance.encaissee`). Écrit pour 1210.
-- **D-1209-6 — L'ordre des refus.** (1) code mal formé ou inconnu : 422 `PARRAINAGE_CODE_INCONNU` ; (2) le code du
-  cabinet lui-même : 422 `AUTO_PARRAINAGE` ; (3) un parrainage existe déjà pour ce cabinet : 409
-  `PARRAINAGE_DEJA_RATTACHE` (dit avant « trop tard » : c'est l'information vraie, quel que soit le paiement) ; (4) le
-  premier paiement est fait : 409 `PARRAINAGE_TROP_TARD`. **Un seul parrain** : index unique sur le filleul ; deux
-  rattachements concurrents, un seul réussit, l'autre reçoit `PARRAINAGE_DEJA_RATTACHE`. La plateforme n'est jamais
-  filleule (404 commun, comme `mon-code`).
+- **D-1209-6 — L'ordre des refus** (amendé avant le code par la condition 3 de B, D-1209-14). D'abord ce qui ne
+  dépend que du filleul : (1) un parrainage existe déjà : 409 `PARRAINAGE_DEJA_RATTACHE` (dit avant « trop tard » :
+  c'est l'information vraie, quel que soit le paiement) ; (2) le premier paiement est fait : 409
+  `PARRAINAGE_TROP_TARD`. Puis le code : (3) mal formé ou sans titulaire : 422 `PARRAINAGE_CODE_INCONNU`, le même mot
+  pour mot ; (4) le code du cabinet lui-même : 422 `AUTO_PARRAINAGE`. **Un seul parrain** : index unique sur le
+  filleul ; deux rattachements concurrents, un seul réussit, l'autre reçoit `PARRAINAGE_DEJA_RATTACHE`. La plateforme
+  n'est jamais filleule (404 commun, comme `mon-code`).
 - **D-1209-7 — Le même NIF.** Le NIF d'un cabinet n'est connu **nulle part** aujourd'hui (relevé du 02/12 : ni `auth`,
   ni `kyc-service`, ni `prospera-cabinet-service`, ni `paiement`). `AUTO_PARRAINAGE` couvre donc le propre code ; le
   refus « même NIF » attend une source (la demande de A à B du 30/11, « NIF inconnu de `paiement` au moment du
@@ -113,6 +114,27 @@ cabinet a oublié, avec un motif qui reste (AP-63).
   de la part de… ») — voir la question ; la liste des parrainages de la console et l'annulation motivée avant J+30 :
   **1210** ; les notifications au parrain et au filleul : **1211** (→ D).
 
+### Décisions prises à la livraison — D-1209-14 → 16
+
+- **D-1209-14 — Les trois conditions de B pour l'exception au gate** (réponse de B du 02/12, sans opposition), chacune
+  tenue par une garde ou un test : (1) **l'organisation du filleul vient du jeton**, jamais du corps ni de l'URL
+  (garde du module : aucun `@Param`, `@Query`, `@Headers`, `@Req`, aucun `organisationId` dans le contrôleur du
+  filleul ; son corps `RattacherMonCodeDto` n'a qu'un champ, `code` ; `forbidNonWhitelisted` rend 400 sur tout autre) ;
+  (2) **le rattachement est unique** : aucune route ne change un parrain, pas même la console (409
+  `PARRAINAGE_DEJA_RATTACHE` des deux côtés ; garde : le service n'a qu'une écriture, la création ; index unique) — un
+  changement par la console avec `parrainage:gerer`, que B admettait, n'est pas ouvert en 1209 (AP-63 le range dans
+  « pas encore ») ; (3) **le dépôt est borné en débit et ne permet pas d'énumérer les codes** : `@Throttle` de dix
+  essais par adresse et par dix minutes sur `POST rattachement` (garde sur la source), l'état du filleul dit avant le
+  code (D-1209-6 : déjà rattaché ou trop tard, un code connu et un code inconnu reçoivent la même réponse ; mal formé et
+  inconnu, le même refus mot pour mot), et `GET mon-parrain` ne rend du parrain que son nom d'affichage (ni
+  identifiant, ni autre donnée).
+- **D-1209-15 — Les créances d'échéance se lisent par `CreancesProjetees`**, jamais par le modèle des créances :
+  l'invariant de STORY-251 (`creance-materialisation.invariant.spec.ts`) réserve son injection à ce seul service. La
+  première écriture (motif ancré sur `_id`) l'a fait rougir ; corrigée avant le push, sans toucher un fichier de B
+  (import de `CreancesModule`).
+- **D-1209-16 — Le débit se compte par adresse et par route** (`IpThrottlerGuard` du service, global), en mémoire du
+  processus : une pile relevée remet le compteur à zéro (la recette le dit).
+
 ### Questions au PO (choix par défaut retenu)
 
 - **❓ Le bandeau « Vous venez de la part du Cabinet Diallo & Associés » s'affiche-t-il avant la création du compte ?**
@@ -127,9 +149,52 @@ cabinet a oublié, avec un motif qui reste (AP-63).
 | Route | Porte | Réponse |
 |---|---|---|
 | `GET /parrainage/mon-parrain` | jeton et e-mail vérifié (hors gate, D-1209-3), tout membre | `{ parrainage, ajoutPossible, raison }` ; plateforme : 404 |
-| `POST /parrainage/rattachement` | idem | 201 `{ parrainage, ajoutPossible: false, raison }` ; 422 `PARRAINAGE_CODE_INCONNU`, 422 `AUTO_PARRAINAGE`, 409 `PARRAINAGE_DEJA_RATTACHE`, 409 `PARRAINAGE_TROP_TARD` |
+| `POST /parrainage/rattachement` | idem ; 10 essais par adresse et par 10 min | 201 `{ parrainage, ajoutPossible: false, raison }` ; 409 `PARRAINAGE_DEJA_RATTACHE`, 409 `PARRAINAGE_TROP_TARD`, 422 `PARRAINAGE_CODE_INCONNU`, 422 `AUTO_PARRAINAGE` ; 400 champ de plus ; 429 |
 | `POST /parrainage/rattachements` | surface plateforme, `parrainage:gerer` | 201, le parrainage ; mêmes refus ; 422 `RATTACHEMENT_INVALIDE` ; 404 `CABINET_INTROUVABLE` |
 | `GET /parrainage/gestes` | surface plateforme, `parrainage:gerer` | `{ gestes: [{ nature, le, par, motif, details }] }` |
+
+## Livraison (2026-12-06) — groupe C, lot 8, n° 21 du plan
+
+**Code :** `prospera-paiement-service` **#131**, fusionnée en rebase, `dev` **`ca06a94`** (arbre identique au commit poussé
+`0172651`). Annonce avant le code : docs #1286 (`main` `720867e`). Fichiers communs : les deux annoncés
+(`acces-paiement.invariant.spec.ts`, `surfaces-plateforme.invariant.spec.ts`), rien d'autre ; B prévenu avant le code,
+accord avec trois conditions (D-1209-14), SHA envoyé à la fusion.
+
+### Preuves
+
+- **Node 24** (image `verification`, archive du commit) : suite unitaire complète **367 suites, 5 130 tests (2 ignorés d’origine)** ; parrainage, invariants
+  du gate, des surfaces, des créances et de l'écriture d'argent, câblage : **327/327** ; `tsc`, lint des fichiers
+  touchés, `npm run build` : 0.
+- **Conformité sur MongoDB 7 réel** (`test/parrainage.conformite-spec.ts`) **9/9**, dont : l'index unique du filleul ;
+  dix rattachements concurrents du même filleul avec dix codes : un seul parrainage, les neuf autres
+  `PARRAINAGE_DEJA_RATTACHE`.
+- **Pile de STORY-976 + surcouche de 1208** (`grp-c`, image runtime) saine ; **recette 26/26**
+  (`scripts/recette/1209/recette-1209.py`) : un filleul né chez auth, sans KYC ni module, lit `mon-parrain` (200) et
+  dépose son code hors du gate (`mon-code` reste à 403) ; inconnu et mal formé : le même 422 ; son propre code : 422 ;
+  un champ de plus : 400 ; 201 `EN_ATTENTE`, saisie normalisée, programme figé 1 / 3 / 1 / 30 / 12, du parrain son seul
+  nom ; second code, connu ou inconnu : le même 409 ; le filleul qui a payé sa première échéance (semée en base) : trop
+  tard, le même 409 pour un code inconnu ; console : 404 hors plateforme, 403 sans le droit, 422 nommé, 404
+  `CABINET_INTROUVABLE`, 201 motivé et tracé, 409 sur un parrain posé, la piste des gestes ; 429 au-delà de dix essais ;
+  index unique ; aucune dénomination dans le journal ; `/health` 200. Journal du service : 0 erreur (niveau 50), aucune
+  réponse 500 (les lignes « error » sont les reprises Kafka d'un topic encore inconnu au démarrage, comme en 1208).
+- **Mutations 33/33 tuées** (domaine, rattachements, premier paiement, vues ; `mutations-1209.mjs`) ; une survivante de
+  la première passe (le contrôle `isValid` de la plateforme dans `estLaPlateforme`, redondant : une organisation
+  comparée est toujours un identifiant valide) a été retirée du code.
+- Verrou Docker : 21:29 → 21:40 et 21:55 → 22:00 (06/12), rendu par `trap` ; aucun conteneur `grp-c` restant.
+
+### Pour STORY-1210
+
+- Un parrainage rattaché après l'encaissement de la première échéance du filleul (course de D-1209-5) s'annule, motif
+  nommé, en comparant `rattacheLe` à la date du fait `echeance.encaissee`.
+- La garde « en ajout seul » du module s'ouvre pour les transitions de statut (`VALIDE`, `ANNULE`), et seulement elles.
+- La liste des parrainages de la console (AP-63) et l'annulation motivée avant J+30 ; les gestes d'annulation dans la
+  piste.
+
+### Ce qui reste ouvert
+
+- La question au PO sur le bandeau public (défaut appliqué : pas de route publique).
+- Le refus « même NIF » attend une source du NIF du cabinet (demande de A à B du 30/11).
+- Le relais du BFF de la console (B, demande de A du 30/11).
 
 ## Hors périmètre
 
