@@ -179,6 +179,13 @@
 //   journal, et à la clôture du mois (version et nombre d'ouvertes à son entrée de piste) ; la levée motivée et la
 //   remise à regarder, à la piste (`ANOMALIE_LEVEE`, `ANOMALIE_REMISE`). Lire : `comptabilite:dossier:consulter` ;
 //   lever, remettre : `comptabilite:ecriture:valider`. Collection `levees_d_anomalie`.
+// - Le reporting du mois en une page (STORY-1164, EPIC-276) : d'un mois CLOS, recalculé des écritures validées —
+//   chiffres du mois et du cumul (SIG de la table de passage de bilan-service, copie épinglée), face au même mois de
+//   N-1 s'il est clos ; trésorerie au dernier jour et à 30 et 60 jours ; délais clients et fournisseurs constatés ;
+//   échéances fiscales du mois suivant (fiscal-service, au jeton du membre) ; mot du cabinet. L'envoi fige le PDF
+//   (SHA-256), publie `comptabilite.reporting.envoye` et range le PDF à la GED. Lire : `comptabilite:dossier:consulter` ;
+//   le mot : `comptabilite:ecriture:saisir` ; envoyer : `comptabilite:periode:cloturer`. Collections
+//   `mots_du_reporting` (ajout seul) et `envois_de_reporting`.
 
 export const MANIFESTE_COMPTABILITE = {
   code: 'comptabilite',
@@ -226,7 +233,9 @@ export const MANIFESTE_COMPTABILITE = {
   // étapes d'un exercice). Aucun droit neuf, aucun fait.
   // 0.20.0 (2026-12-02, STORY-1157) : les anomalies du journal — deux routes de lecture (le catalogue des règles, les
   // anomalies d'un mois). Aucun droit neuf, aucun fait.
-  version: '0.20.0',
+  // 0.21.0 (2026-12-06, STORY-1164) : le reporting du mois — trois routes de lecture (le reporting d'un mois clos,
+  // l'historique des envois, le PDF figé), le fait publié `comptabilite.reporting.envoye` (v1). Aucun droit neuf.
+  version: '0.21.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -267,6 +276,7 @@ export const MANIFESTE_COMPTABILITE = {
     'comptabilite.facture.desinscrite', // STORY-338 (demande de B, 1124) : son brouillard abandonné, v1 (outbox), lu par la GED
     'comptabilite.periode.cloturee', // STORY-1147 : un mois clos, l'empreinte de sa balance au dernier jour, v1 (outbox)
     'comptabilite.periode.rouverte', // STORY-1147 : un mois rouvert, avec les mois suivants, v1 (outbox)
+    'comptabilite.reporting.envoye', // STORY-1164 : le reporting d'un mois figé (PDF, SHA-256), son envoi demandé, v1 (outbox)
   ],
   consomme: [
     'etat-publie.changed.essai@1', // la garde (AD-24), dans l'espace d'essai
@@ -375,6 +385,9 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/travaux-inventaire', // STORY-1152 : les travaux dans l'ordre
     'GET /api/v1/dossiers/{dossierId}/anomalies/regles', // STORY-1157 : le catalogue des anomalies
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/periodes/{periode}/anomalies', // STORY-1157 : les anomalies d'un mois
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/reporting/mois/{periode}', // STORY-1164 : le reporting d'un mois clos
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/reporting/envois', // STORY-1164 : l'historique des envois
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/reporting/mois/{periode}/pdf', // STORY-1164 : le PDF figé
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`

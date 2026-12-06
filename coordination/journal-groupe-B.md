@@ -1863,6 +1863,27 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-06, STORY-1164 (lot 8, n° 22) — le reporting du mois en une page, annoncé AVANT la fusion** (fiche
+  `stories/STORY-1164.md`, D-1164-1 → 13 ; comptabilité, branche `MNV-1164`). **comptabilite**, ajouts seulement :
+  manifeste **0.21.0** (trois routes de lecture, un fait publié, **aucun droit neuf**). Routes sous
+  `/api/v1/dossiers/{d}/exercices/{e}/reporting` : `GET /mois/{AAAA-MM}` (`comptabilite:dossier:consulter` ;
+  `ReportingDuMoisDto` : chiffres du mois et du cumul — `chiffreAffaires`, `margeCommerciale`, `valeurAjoutee`,
+  `excedentBrutExploitation`, `resultatNet`, face au même mois de N-1 s'il est clos —, `tresorerie` au dernier jour et
+  `prevision` à 30 et 60 jours, `delais` constatés, `obligations` du mois suivant, `mot`, trois `messages`, dernier
+  `envoi`) ; `PUT /mois/{AAAA-MM}/mot` `{ faitsMarquants, decisionsAttendues }` (`comptabilite:ecriture:saisir`) ; `POST
+  /mois/{AAAA-MM}/envoi` `{ canal: EMAIL }` (`comptabilite:periode:cloturer` ; 201, 200 au rejeu) ; `GET /envois`
+  (historique, `moisAEnvoyer`) ; `GET /mois/{AAAA-MM}/pdf?version=` (PDF figé, `X-Empreinte-Sha256`). Refus neufs : 409
+  `REPORTING_HORS_REFERENTIEL`, `REPORTING_DEJA_ENVOYE` ; 422 `CANAL_INDISPONIBLE` ; 404 `REPORTING_NON_ENVOYE` ; 400
+  `VERSION_MALFORMEE` ; un mois ouvert : 409 `PERIODE_NON_CLOSE` (existant). **Fait publié neuf**
+  `comptabilite.reporting.envoye` v1 (outbox ; `contrat/schemas/comptabilite.reporting.envoye.v1.json` : dossier, mois,
+  version, envoi, clôture, canal, `document { sha256, octets }`, `messages[]`, auteur, date ; ni nom ni adresse). Appel
+  sortant neuf : `GET {fiscal-service}/echeances?dossierId=` au jeton du membre (`FISCAL_SERVICE_URL`, facultative :
+  vide ⇒ bloc `INDISPONIBLE`). Rangement du PDF à la GED par la route de service de 1213 (`cible=REPORTING_MENSUEL`).
+  Montants en francs entiers (la comptabilité), pas en unités mineures × 100. **Fichiers communs de la comptabilité
+  (D-L8-1, « ⚠ Communs »)** : `app.module.ts` (module `reporting`), le manifeste (source ici, recopie au catalogue) ;
+  deux collections neuves (`mots_du_reporting`, `envois_de_reporting`) au plan d'effacement C13 ; aucune migration ;
+  rien dans `import-ecritures` ni `automatisation`. **A** : FE-165 (types à générer). **D** : `notification-service`
+  peut consommer le fait (demande « → D » à la livraison). **C** : rien à faire.
 - **2026-12-02, STORY-1163 (lot 8, n° 21) — LIVRÉ** (bilan #212, `dev` `cb4f08a`) : conforme à l'annonce. **C** : C
   prévenu de la fusion ; demande « → C » ci-dessous. **A** : types à générer (non bloquant).
 - **2026-12-02, STORY-1163 (lot 8, n° 21) — le résultat fiscal et la liquidation de l'IS dans la liasse figée,
