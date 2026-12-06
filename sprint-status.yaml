@@ -287,12 +287,18 @@ reserved_ranges:
       parrainage:gerer → D) ; aucun fait, aucun manifeste ; app.module.ts commun annoncé. Détachée de la plage
       1208 → 1211 (entrée propre). Lot 8 de C, n° 20.
   - range: "STORY-1209"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, lot 8 n° 21 — le code saisi à la création du compte, ou ajouté jusqu'au premier paiement : rattachement après l'inscription sans toucher auth, par le cabinet ou l'équipe commerciale (parrainage:gerer, motif), refus nommés, parrainage EN_ATTENTE au programme figé (prospera-paiement-service, dossier parrainage ; EPIC-282, 5 points)"
     source_doc: "prospera-stories/stories/STORY-1209.md"
     reserved_on: "2026-11-27"
     note: >-
-      EN COURS le 2026-12-02 — fiche écrite juste avant le code (D-1209-1 → 13) ; contrat annoncé (« ⚠ Contrats » du
+      🏁 DONE le 2026-12-06 — prospera-paiement-service#131 (dev ca06a94) ; annonce « ⚠ Contrats » et « ⚠ Communs »
+      avant le code (docs #1286). Code déposé à la première session du compte (POST /v1/parrainage/rattachement,
+      hors gate par exception énumérée, accord de B à trois conditions) ou par la console (parrainage:gerer, motif) ;
+      refus nommés, l'état du filleul avant le code ; premier paiement = première échéance d'abonnement soldée ;
+      parrainage EN_ATTENTE au programme figé ; piste des gestes. D-1209-1 → 16. Node 24 : 367 suites, 5 130 tests ; conformité
+      MongoDB 9/9 ; recette grp-c 26/26 ; journal 0 ; mutations 33/33. Suivante : STORY-1210.
+      AVANT : EN COURS le 2026-12-02 — fiche écrite juste avant le code (D-1209-1 → 13) ; contrat annoncé (« ⚠ Contrats » du
       journal de C) : quatre routes /api/v1/parrainage (mon-parrain et rattachement hors gate, rattachements et gestes
       à la console) ; deux fichiers communs annoncés (« ⚠ Communs »). Détachée de la plage 1208 → 1211 (entrée propre).
       Lot 8 de C, n° 21.

@@ -347,6 +347,21 @@
     16:20 → 16:26, rendu. **D a servi `parrainage:gerer`** (auth #66, `5173e39`). **B prévenu** (communs, SHA ; rien
     à recopier). Suivante : **STORY-1209** (même worktree `_wt-c-paiement`, laissé en HEAD détachée sur `origin/dev`).
 
+23. ✅ **STORY-1209 DONE (06/12)** : `prospera-paiement-service` **#131** (`dev` `ca06a94`), annonce avant le code
+    (#1286 `720867e`). Le code saisi à la création du compte, ou ajouté jusqu'au premier paiement : l'écran garde le
+    code (lien ou champ) et le dépose à la première session du compte, `POST /v1/parrainage/rattachement { code }`, sans
+    toucher `auth` (l'inscription ne rend aucun jeton, `identity.org.created` n'a aucun champ libre) ; le filleul est
+    **hors du gate d'AD-16** par une exception énumérée (accord de B, trois conditions tenues par des gardes :
+    organisation du jeton, un seul parrain, débit borné et refus sans énumération) ; `GET mon-parrain` ; la console
+    rattache, motivé (`POST rattachements`, `parrainage:gerer`) et lit la piste des gestes. Refus nommés, l'état du
+    filleul dit avant le code. « Premier paiement » = première échéance d'abonnement soldée, lue par les portes de B
+    (`CreancesProjetees`, `SoldesDeCreances`). Le parrainage naît `EN_ATTENTE`, programme figé. D-1209-1 → 16.
+
+    Preuves : Node 24, 367 suites, 5 130 tests ; conformité MongoDB réel 9/9 (dix rattachements concurrents : un parrain) ; lint, tsc,
+    build ; pile de 976 + 1208 saine, recette `grp-c` **26/26** ; journal 0 erreur ; mutations 33/33. Verrou 21:29 → 21:40 et 21:55 → 22:00,
+    rendu. **B prévenu** (communs avant le code, SHA à la fusion). Ouverts : bandeau public (question au PO), même NIF
+    (source à B). Suivante : **STORY-1210** (même worktree `_wt-c-paiement`, laissé en HEAD détachée sur `origin/dev`).
+
 ### Lots 6 et 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-C-archives.md` (§ « État — lots 6 et 7 »), pour alléger
@@ -864,6 +879,7 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **FUSIONNÉ (2026-12-06, prospera-paiement-service#131, `dev` `ca06a94`)**, conforme à l'annonce (deux fichiers communs). B prévenu avec le SHA.
 - **2026-12-02 (STORY-1209), ANNONCÉ avant le code et la fusion** — `prospera-paiement-service` (à B ; C y tient `modules/parrainage` et `domain/parrainage`, D-L8-13) : **deux fichiers communs**, tous deux des inventaires fermés des gardes de B : **`src/modules/read-models/guards/acces-paiement.invariant.spec.ts`** (l'invariant de STORY-239 « aucun contrôleur métier sans `@RequiresPaiementAccess()` » gagne une liste fermée d'exceptions, un seul fichier : `modules/parrainage/rattachement.controller.ts`, les routes du filleul, avec sa raison — un cabinet qui vient de naître n'a ni KYC approuvé ni module `paiement` ; jeton et e-mail vérifié restent exigés ; D-1209-3) et **`src/modules/surfaces-plateforme.invariant.spec.ts`** (l'inventaire des surfaces de la plateforme gagne `parrainage/console-de-parrainage.controller.ts`). `app.module.ts` ne bouge pas. Le module lit aussi, en lecture seule, les contrats d'abonnement, les créances d'échéance et leur solde (`SoldesDeCreances`, import d'`EncaissementsModule`) pour savoir si le premier paiement est fait (D-1209-4) : aucun fichier de B modifié pour cela. PR rebasée sur `origin/dev` juste avant la fusion ; message à B (`moneyvibes-apps-62`).
 - **FUSIONNÉ (2026-12-02, prospera-paiement-service#130, `dev` `d20459e`)**, conforme à l'annonce complétée (trois
   fichiers communs). B prévenu avec le SHA.
@@ -1024,6 +1040,7 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-06 (STORY-1209), PUBLIÉ** (paiement #131, `dev` `ca06a94`) — conforme à l'annonce, à un ordre près : l'état du filleul (déjà rattaché, trop tard) est dit avant le code (condition de B, D-1209-14) ; `POST rattachement` borné à dix essais par adresse et par dix minutes (429).
 - **2026-12-02 (STORY-1209), ANNONCÉ avant le code** — **le code saisi à la création du compte, ou ajouté jusqu'au premier paiement** (`prospera-paiement-service`, dossiers `parrainage` de C). Fiche : `stories/STORY-1209.md` (D-1209-1 → 13). Quatre routes neuves sous `/api/v1/parrainage` : `GET mon-parrain` et `POST rattachement { code }` (le filleul : jeton et e-mail vérifié, **hors du gate d'AD-16** par une exception énumérée, tout membre ; réponse `{ parrainage, ajoutPossible, raison }`) ; `POST rattachements { organisationId, code, motif }` et `GET gestes` (console : surface plateforme, `parrainage:gerer`). Refus : 422 `PARRAINAGE_CODE_INCONNU`, 422 `AUTO_PARRAINAGE`, 409 `PARRAINAGE_DEJA_RATTACHE`, 409 `PARRAINAGE_TROP_TARD`, 422 `RATTACHEMENT_INVALIDE`, 404 `CABINET_INTROUVABLE`. Le code ne passe pas par `POST /auth/register` (D-L8-14) : l'écran le garde et le dépose à la première session du compte (D-1209-2). Le parrainage naît `EN_ATTENTE`, programme figé ; « premier paiement » = première échéance d'abonnement soldée (D-1209-4). Une collection neuve (`parrainage_parrainages`) ; aucun fait, aucun schéma d'événement, aucun manifeste, aucun changement d'`auth`.
 - **2026-12-02 (STORY-1208), PUBLIÉ** (paiement #130, `dev` `d20459e`) — conforme à l'annonce, avec le champ
   `delaiAvantValidationJours` (D-1208-13) ; `mon-code` rend `{ code, lien, attribueLe, programme }` ; la console
