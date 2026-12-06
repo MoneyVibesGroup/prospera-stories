@@ -1070,6 +1070,15 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - Pièges : coupure réseau et arrêt de Docker au milieu de la passe (rejouée en entier) ; `.env.local` à copier dans un worktree neuf ; autres `router.replace` de paramètres d'URL (dossier actif, filtres) non sondés.
 - → À ouvrir : sonder les autres écritures de paramètres d'URL par `router.replace` ; CI GitHub de fiscal-service ; `VOISINS_TOKEN` (dossier-service #70 a pris les clés de déploiement).
 
+## 2026-12-06 — CORRECTIFS-4-bis (STORY-1221)
+
+- PR fusionnée : frontend-expert-comptable #82 (`8e9f142`, mergedAt 2026-12-06T19:25:44Z).
+- Refus `TEXTE_REJET_INVALIDE` joué dans le gate `rejet` versionné (serveur qui refuse, phrase sans code, texte corrigé déposé) ; mutation rouge sur la vraie pile.
+- Toutes les écritures de paramètres d'URL sondées avec préchargement actif : **2 rouges corrigés** (filtre « Mes dossiers » du portefeuille, `from` de la connexion), `changerDeDossier` (sans appelant) corrigé par précaution, 6 cas verts prouvés (nouveau gate `parametres-url`, pas « Ouvrir le dépôt » dans `obligations`). Table complète dans STORY-1221.
+- **Passe unique 16/16 verts**, pile neuve ; la 1re passe avait un rouge `profil-rattrapage` dû à l'expiration du lancement de Chromium (0,6 Go libres) : rejouée en entier.
+- Pièges : un paramètre d'URL de la même page s'écrit par `history.replaceState`/`pushState` (`@/lib/navigation/ecrire-url`), jamais par `router.replace` ; l'URL se lit au geste ; `next dev` et vitest ne préchargent pas, seul `next start` voit le défaut ; une liasse ne passe à « Validée » qu'après levée de `BASE_PROVISOIRE` en motivant.
+- → Non prouvé : « Affecter » de l'écran des états (fixture manquante). À ouvrir : `VOISINS_TOKEN`, CI GitHub de fiscal-service.
+
 ## Questions à l'utilisateur ou au PO
 
 - **Parcours réel du dossier de financement (2026-11-21), avec le choix retenu par défaut** (aucune ne bloque l'écriture des fiches) :
