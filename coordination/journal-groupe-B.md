@@ -1891,6 +1891,22 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-07, STORY-1145 (lot 8, n° 23) — l'écriture de paie du mois, annoncée AVANT la fusion** (fiche
+  `stories/STORY-1145.md`, D-1145-1 → 11 ; comptabilité **#50**, branche `MNV-1145`). **comptabilite**, ajouts seulement :
+  manifeste **0.22.0** (`consomme` += `paie.periode.cloturee@1` ; **aucun droit, aucune route, aucun fait publié**).
+  **Fait consommé** `paie.periode.cloturee@1` (C, 1092) : copie à l'octet `contrat/consommes/paie.periode.cloturee.json`
+  (sha256 `20496c9a…`, identique sur paie `dev` `a4e8346` et `86f1c7d`), groupe `comptabilite-flux-de-paie`
+  (`KAFKA_FLUX_DE_PAIE_GROUP_ID`). Un fait gardé par période (`PAIE_PERIODE_CLOTUREE`, `sourceId` = `dossierId:AAAA-MM`) ;
+  écriture `FLUX` au brouillard du journal OD au dernier jour de la période, pièce interne `PAIE-AAAA-MM`. Table
+  `imputation-des-flux@1` SN **version 5** (section `paie`). **OpenAPI, additif** (cliché régénéré) : `PAIE_PERIODE_CLOTUREE`
+  dans `TYPES_DE_FAIT_SOURCE` et les filtres `fait` (`GET …/ecritures`, `GET /dossiers/{d}/flux`) ; `FaitSourceDto.paie`
+  `{ periode, nombreDeBulletins, coutEmployeur, netAPayer }` (facultatif) ; refus neuf **422 `PAIE_ECART_LIVRE`**
+  `{ chargesDeLEcriture, coutEmployeur, ecart }` à `POST …/ecritures/{id}/validation`. **Fichiers communs de la
+  comptabilité (D-L8-1, « ⚠ Communs »)** : le manifeste (source ici, recopie au catalogue dans la story), le contrat
+  OpenAPI ; `app.module.ts` inchangé (le consommateur entre dans `FluxModule`) ; aucune collection neuve, aucune
+  migration ; rien dans `import-ecritures` ni `automatisation`. **A** : FE-159 (filtre « paie », lien vers la période,
+  refus `PAIE_ECART_LIVRE`) — types à générer. **C** : rien à faire (le fait est lu tel quel) ; demandes « u » (`paie`
+  0.3.0) et « w » (`paiement` 1.6.0, si la 1211 est fusionnée) recopiées au catalogue dans cette story. **D** : rien.
 - **2026-12-07, STORY-1164 (lot 8, n° 22) — LIVRÉ** (comptabilité #47, `dev` `6891c62`, et #48, `dev` `f12af96` ;
   catalogue #130, `dev` `37a821e`) : conforme à l'annonce ; `RangementDto` du reporting renommé
   `RangementDuReportingDto` (garde des homonymes) ; `openapi.json` régénéré. **A** : types à générer (FE-165).
