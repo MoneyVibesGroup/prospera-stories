@@ -528,6 +528,15 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-07, STORY-1226 (hors plan, unité U1 : demande de A du 30/11 point 4, FE-173/174) — `prospera-cabinet-service`,
+  annoncé AVANT le code.** Ajouts seuls (forme exacte : `stories/STORY-1226.md`). Mission : `budgetMinutes` (0 → 600 000,
+  facultatif) au brouillon, lu `number | null` ; `PUT …/missions/{missionId}/budget-heures` `{ minutes | null }`, droit
+  `missions:mission:envoyer`, brouillon, envoyée ou signée en vigueur, sinon 409 `BUDGET_NON_MODIFIABLE` ; l'avenant
+  reprend le budget. Facture : `encaisseHT` dans chaque vue (part HT des encaissements imputés, au plus le HT net des
+  avoirs). Port interne `EncaissementsHtService.parMissionEtParMois` exporté par `HonorairesModule` pour `rentabilite`
+  (D). Manifeste `missions` inchangé (0.2.0) : pas de recopie. → D (1181 → 1183) par message ; A : aucune session
+  active désignée par son journal, l'annonce reste ici.
+
 - **2026-12-07, STORY-1225 (hors plan, demande de B en 1163) — `prospera-fiscal-service`, annoncé AVANT le code.**
   Paquet de dépôt **`TG` × `DSF` 1.4 actif** (la 1.3 entière, plus les cases de « Résultat fiscal » et de « Liquidation
   IS_IR_MP » ; la 1.3 archivée, servie quand on la nomme) ; postes neufs `RESULTAT_FISCAL|<case>|montantN`,
