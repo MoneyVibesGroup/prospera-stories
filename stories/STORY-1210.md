@@ -1,9 +1,10 @@
 # STORY-1210 : Le parrainage validé — premier versement payé et 30 jours sans remboursement
 
-Status: in-progress (2026-12-06, groupe C, lot 8, n° 22 du plan) — fiche écrite juste avant le code (story neuve du
-plan), d'après le plan du lot 8 (§3, ligne 22 ; §3.3, D-L8-13 → 15), la demande de A « → C (30/11, bloc FE-173 → FE-178
-+ AP-63) » (journal de A, points 1 → 3), les écrans FE-178 (« Mes filleuls », « Mon propre parrain ») et AP-63 (la liste
-de tous les parrainages, « Annuler un parrainage »), et ce que STORY-1209 a laissé (« Pour STORY-1210 »).
+Status: done (2026-12-07, groupe C, lot 8, n° 22 du plan ; prospera-paiement-service #132, `dev` `a9b95fc`) — fiche
+écrite juste avant le code (story neuve du plan), d'après le plan du lot 8 (§3, ligne 22 ; §3.3, D-L8-13 → 15), la
+demande de A « → C (30/11, bloc FE-173 → FE-178 + AP-63) » (journal de A, points 1 → 3), les écrans FE-178 (« Mes
+filleuls », « Mon propre parrain ») et AP-63 (la liste de tous les parrainages, « Annuler un parrainage »), et ce que
+STORY-1209 a laissé (« Pour STORY-1210 »).
 
 **Service :** `prospera-paiement-service` (tenu par B ; C y tient `src/modules/parrainage` et `src/domain/parrainage`,
 D-L8-13, §1.2) · **Points :** 8 · **Epic :** EPIC-282 (le parrainage entre cabinets)
@@ -121,6 +122,25 @@ de Prospera devient une annulation motivée de l'équipe commerciale, avant la v
   les mois du parrain (1211) ; les notifications (1211, → D) ; la reprise d'un parrainage annulé (AP-63, question 3 :
   défaut non, aucune route) ; le relais du BFF de la console (B).
 
+### Décisions prises à la livraison — D-1210-14 → 16
+
+- **D-1210-14 — La condition de B : le consommateur est idempotent au rejeu complet du sujet** (réponse de B du 06/12,
+  sans objection aux deux fichiers communs). Le groupe `paiement-parrainage` lit depuis le début : rejouer tout
+  `paiement.abonnement.echeance.encaissee` ne change ni **la date du premier paiement** d'un cabinet (la plus ancienne
+  reste : la projection est créée une fois, index unique, et ne se remplace que par un fait **plus ancien**, écriture
+  conditionnée par `payeLe: { $gt: … }`), ni **un parrainage tranché** (le constat et les transitions sont conditionnés
+  par `statut: EN_ATTENTE`). Tenu par un test unitaire (le sujet rejoué deux fois après la validation : parrainages et
+  projection identiques à l'octet), par la conformité sur MongoDB réel (dix faits concurrents dans le désordre, rejoués :
+  une ligne, la date la plus ancienne ; un parrainage `VALIDE` inchangé après cinq rejeux) et par la recette (le même fait
+  et un fait plus récent produits sur le bus : rien ne bouge). Une garde du module vérifie que la seule mise à jour de la
+  projection porte ce filtre.
+- **D-1210-15 — La forme d'une ligne de la console** (précise D-1210-8) : la vue de la console du parrainage (1209 :
+  `code`, `parrain { denomination }`, `filleulOrganisationId`, `parrainOrganisationId`, `rattachePar`, `motif`, statut,
+  programme…) gagne `id`, l'annulation entière (`commentaire`, `par`) et `filleul { organisationId, denomination }` ; la
+  réponse de l'annulation est cette même ligne.
+- **D-1210-16 — Une veille sans progrès ne relit pas son lot** : un lot d'échus dont aucun n'a pu être jugé (preuves
+  absentes, D-1210-5) arrête l'étape du tour ; il est repris au tour suivant.
+
 ### Questions au PO (choix par défaut retenu)
 
 - **❓ Un avoir partiel sur la première échéance annule-t-il le parrainage ?** **Défaut : non** — seul un avoir qui
@@ -138,6 +158,59 @@ de Prospera devient une annulation motivée de l'équipe commerciale, avant la v
 
 Motifs d'annulation nommés : `RATTACHE_APRES_LE_PREMIER_PAIEMENT`, `CONTRAT_RESILIE`, `PREMIERE_FACTURE_ANNULEE_PAR_AVOIR`,
 `PREMIER_PAIEMENT_CONTRE_PASSE`, `ANNULE_PAR_L_EQUIPE`. Codes dans les seules notes de conception : A les traduit en phrases.
+
+## Livraison (2026-12-07) — groupe C, lot 8, n° 22 du plan
+
+**Code :** `prospera-paiement-service` **#132**, fusionnée en rebase, `dev` **`a9b95fc`** (arbre identique au commit poussé
+`e6960e5`, sur `ca06a94`). Annonce avant le code : docs #1294 (`main` `222e254`). Fichiers communs : les deux annoncés
+(`ecriture-argent.invariant.spec.ts`, `consommateurs-supervises.invariant.spec.ts`), rien d'autre ; B prévenu avant le
+code (pas d'objection, une condition : D-1210-14), SHA envoyé à la fusion. Aucun fait publié, aucun manifeste : rien à
+recopier.
+
+### Preuves
+
+- **Node 24** (image `verification`, archive du commit) : suite unitaire complète **371 suites, 5 221 tests (5 219 passés, 2
+  ignorés d'origine)** sur `3aedf10` ; parrainage, invariants (gate, surfaces, créances, écriture d'argent, consommateurs
+  supervisés, aucun remboursement) : **645/645** sur `3aedf10` et sur `15c37bc` (= l'arbre fusionné ; entre les deux, la
+  recette et un test) ; `tsc`, lint des fichiers touchés, `npm run build` : 0.
+- **Conformité sur MongoDB 7 réel** (`test/parrainage.conformite-spec.ts`) **15/15**, dont les six de 1210 : index unique
+  du premier paiement et index des échus ; dix faits concurrents dans le désordre, rejoués : une ligne, la date la plus
+  ancienne ; un parrainage `VALIDE` inchangé après cinq rejeux ; cinq veilles et l'équipe au même instant : une seule
+  transition ; un rattachement postérieur au fait trouvé par `$lookup` et annulé ; la liste (compteurs, filtre, nom, code).
+- **Pile de STORY-976 + surcouches de 1208 et 1210** (`grp-c`, image runtime) saine ; **recette 37/37**
+  (`scripts/recette/1210/recette-1210.py`) : quatre filleuls rattachés avant tout paiement restent `EN_ATTENTE` ; le fait
+  produit sur le bus date le premier paiement ; payé il y a 31 jours, échéance soldée, contrat actif : `VALIDE`, validation
+  prévue = paiement + 30 j, mois offert acquis ; contrat résilié : `ANNULE` `CONTRAT_RESILIE`, le mois perdu ; payé hier :
+  daté, « sera validé le … » ; un rattachement fait après le fait : `RATTACHE_APRES_LE_PREMIER_PAIEMENT` ; le même fait
+  rejoué et un fait plus récent : rien ne bouge (condition de B) ; l'annulation de l'équipe (404 hors plateforme, 403, 422,
+  400, 404 inconnu, 200 tracé, 409 déjà annulé, 409 déjà validé ; le filleul ne lit que le motif nommé ; la piste) ; la
+  liste (nom, code, filtre, compteurs, 422, 403) ; index unique ; validé une seule fois malgré des dizaines de tours ; aucune
+  dénomination dans le journal ; `/health` 200. Journal du service : 0 erreur (niveau 50), aucune réponse 500 (les lignes
+  « error » sont les reprises Kafka d'un topic encore inconnu au démarrage, comme en 1208 et 1209). Première passe : 29/37,
+  un défaut **de la recette** (rattachement daté d'aujourd'hui, paiement semé il y a 31 jours : annulé à raison, D-1210-4) ;
+  corrigé en antidatant le rattachement semé.
+- **Mutations 68/68 tuées** (domaine, validations, veille, liste, vues, piste ; `mutations-1210.mjs`) ; la seule
+  survivante de la première passe (le retour anticipé « attendre » avant l'échéance) est tuée par un test de plus : rien
+  n'est lu avant l'échéance.
+- Verrou Docker : 06/12 22:38 → 07/12 00:00 (la suite complète a tourné sous Node 24 une heure, poste chargé par les
+  mutations), puis 07/12 17:59 → 18:04, rendus par `trap` ; aucun conteneur `grp-c` restant.
+
+### Pour STORY-1211
+
+- Les parrainages `VALIDE` (avec `valideLe`) attendent leur crédit : 1211 marque le crédit appliqué (ou « plafond
+  atteint ») ; l'écriture reste celle d'un seul service, conditionnée par le statut ; la garde du module
+  (`parrainage.invariant.spec.ts`) nomme l'écrivain des transitions et se rouvre pour lui.
+- Le mois offert au filleul est acquis à son premier paiement (`moisOffertAuFilleul`, D-1210-10) ; sa pose sur le contrat
+  passe par le même cas d'usage de prolongation que celle du parrain (`application/abonnements`, fichier commun) ; un
+  parrainage annulé avant la pose la perd.
+- Le filtre « plafond atteint » et les mois crédités de la liste de la console ; « Mes filleuls » du parrain.
+
+### Ce qui reste ouvert
+
+- La question au PO sur l'avoir partiel (défaut appliqué : il n'annule pas).
+- Aucun cas d'usage ne résilie encore un contrat, aucun avoir ne vise encore une échéance d'abonnement : les deux règles
+  lisent l'état tel quel et sont prêtes pour ce jour-là.
+- Le relais du BFF de la console (B, demande de A du 30/11).
 
 ## Hors périmètre
 

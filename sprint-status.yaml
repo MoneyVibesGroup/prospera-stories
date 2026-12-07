@@ -302,6 +302,18 @@ reserved_ranges:
       journal de C) : quatre routes /api/v1/parrainage (mon-parrain et rattachement hors gate, rattachements et gestes
       à la console) ; deux fichiers communs annoncés (« ⚠ Communs »). Détachée de la plage 1208 → 1211 (entrée propre).
       Lot 8 de C, n° 21.
+  - range: "STORY-1210"
+    status: "done"
+    owner: "Groupe C, lot 8 n° 22 — le parrainage validé : premier versement payé et 30 jours sans remboursement ; premier paiement daté par le fait echeance.encaissee, VALIDE ou ANNULE (motif nommé) à J+30, une seule fois ; liste et annulation motivée de la console (prospera-paiement-service, dossier parrainage ; EPIC-282, 8 points)"
+    source_doc: "prospera-stories/stories/STORY-1210.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-07 — prospera-paiement-service#132 (dev a9b95fc) ; annonce « ⚠ Contrats » et « ⚠ Communs »
+      avant le code (docs #1294). Consommateur paiement-parrainage (premier paiement daté, idempotent au rejeu : condition
+      de B) ; à J+30 contrat résilié, avoir total ou versement contre-passé ⇒ ANNULE, sinon VALIDE ; rattaché après le
+      premier paiement ⇒ ANNULE ; veille des validations ; GET /v1/parrainage/parrainages et POST …/{id}/annulation ;
+      mois offert au filleul acquis au premier paiement (posé par 1211). D-1210-1 → 16. Node 24 : 371 suites, 5 219
+      tests ; conformité MongoDB 15/15 ; recette grp-c 37/37 ; journal 0 ; mutations 68/68. Suivante : STORY-1211.
   - range: "STORY-1171 → STORY-1189"
     status: "RÉSERVÉ"
     owner: "Groupe D, lot 8 — 1171, 1172 double authentification ; 1173 import d'écritures ; 1174 → 1180 espace de la PME cliente (comptes clients, téléversement, demandes de pièces, relances, commentaires, API mobile, recette) ; 1181 → 1184 temps, facture au temps, rentabilité, prospects ; 1185 → 1189 facturation de la PME (offre, devis, récurrentes, relances, ventes vers la comptabilité du dossier)"
