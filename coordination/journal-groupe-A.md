@@ -1097,6 +1097,16 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - Pièges : `gen:api` exige AUSSI `expert-comptable` (:3000), absent de la pile de recette — le construire depuis `origin/dev`, le lancer avec `NODE_ENV=production` (override), sinon `pino-pretty` manque et il redémarre en boucle ; `prettier --write` reformate des lignes sans rapport (dépôt non prettier-propre) : ne pas l'appliquer aux fichiers existants ; un `Record<string, never>` lisible comme dérive est en fait le ticket des objets imbriqués non typés.
 - → À ouvrir : campagne `TICKET-BACKEND-objets-imbriques-non-types-dans-l-openapi` (~150 propriétés, 7 services) ; un garde-fou « types périmés » en CI (la dérive de 57 000 lignes s'était accumulée sans alarme).
 
+## 2026-12-07 — CORRECTIFS-6 (STORY-1224)
+
+- PR fusionnées : frontend-expert-comptable #85 (`3c8dea1`, 2026-12-07T16:49:30Z) et #86 (`6822f99`, 2026-12-07T19:06:25Z) ; services : auth #67, bilan #213 + #214, catalog #129, dossier #71 + #72, kyc #32, balance #196 + #197 + #198, document #55 + #56, expert-comptable #12, comptabilité #44 + #45 + #46 (CI GitHub) + #49, fiscal #105 + #106.
+- OpenAPI typée à la source : 142 `Record<string, never>` réels → 0 (bilan 82, fiscal 19, dossier 14, catalog 10, auth 5, comptabilité 5, document 4, kyc 3) ; lecteurs dédiés du bilan et de l'atelier supprimés (≈ 975 lignes avec leurs tests).
+- Garde-fou CI : clichés copiés comparés à l'`openapi.json` de `dev` des dix services (clés de déploiement lecture seule `VOISIN_CLE_*`) ; preuve rouge (run 47865237775) puis verte (47869106229).
+- Défauts corrigés à la source : deux `FichierArchiveDto` en un schema (fiscal, le front perdait `url`) ; document servi dépendant de l'ordre de chargement (description d'une propriété recopiée sur une énumération partagée, 27 écarts dans 5 services) ; CI de comptabilité et huit tests du socle périmés par le plan officiel (STORY-1142).
+- **Passe unique 18/18 gates verts** sur pile neuve depuis `dev` fusionné, `gen:api --verifier-pile` 10/10.
+- Pièges : `git show origin/dev:chemin` sous Git Bash est réécrit en chemin Windows (poser `MSYS2_ARG_CONV_EXCL="*"`) ; le comparatif ignore `info` (une mutation de `info.version` ne rougit pas : muter `components.schemas`) ; un `docker build` peut ne rien charger (« No output specified ») : `--load`, et vérifier la date de l'image avant de croire une pile neuve ; `eslint` de bilan-service manque de mémoire sans `NODE_OPTIONS=--max-old-space-size=6144` ; les hooks de barils recréent des `index.ts` non suivis : les purger avant tsc/build.
+- → À ouvrir : bilan-service n'a aucune CI GitHub ; `prospera-stories` et `bilan-service` du poste sont en retard sur `origin` (tests voisins du poste rouges en local seulement).
+
 ## Questions à l'utilisateur ou au PO
 
 - **Parcours réel du dossier de financement (2026-11-21), avec le choix retenu par défaut** (aucune ne bloque l'écriture des fiches) :

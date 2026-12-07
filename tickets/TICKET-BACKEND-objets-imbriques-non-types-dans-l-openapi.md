@@ -1,3 +1,6 @@
+> ✅ **FERMÉ le 2026-12-07 par STORY-1224 (CORRECTIFS-6).** Le patron est appliqué aux dix services : 142 objets non typés → 0 (`Record<string, never>` réels ; il ne reste que les déclarations vides `webhooks` et `$defs` que le générateur écrit toujours). Le front a supprimé ses lecteurs dédiés et lit les champs typés ; une garde en CI (`gen:api:verifier`, `--verifier-services`) refuse un type périmé, prouvée rouge puis verte.
+> **Ce qui reste, et pourquoi** : (1) une centaine d'objets à clés libres (valeurs de configuration, champ retenu, contenu de fichier) sont déclarés comme tels (`additionalProperties: true`, `oneOf`) : leur forme n'existe pas, les typer serait l'inventer ; (2) 15 propriétés de `bilan-service` marquées `deprecated` (par exemple `banque` du financement, remplacée par `banques[]`) restent publiées pour les anciens clients, retirées avec leur dernière consommation.
+
 # TICKET backend — objets imbriqués **déclarés par l'exemple**, donc non typés dans l'OpenAPI (`Record<string, never>`)
 
 **Type :** dette de contrat (documentation d'API)
