@@ -1,6 +1,7 @@
 # STORY-1211 : L'abonnement du parrain se prolonge seul — mois gagnés, plafond annuel, mois du filleul posé
 
-Status: in-progress (2026-12-07, groupe C, lot 8, n° 23 du plan, dernière story du lot 8 de C) — fiche écrite juste
+Status: done (2026-12-07, groupe C, lot 8, n° 23 du plan, dernière story du lot 8 de C ; prospera-paiement-service #133, `dev`
+`010c0e5`) — fiche écrite juste
 avant le code (story neuve du plan), d'après le plan du lot 8 (§3, ligne 23 ; §3.3, D-L8-13 → 15 ; §6 : → B, → D), la
 demande de A « → C (30/11, bloc FE-173 → FE-178 + AP-63) », l'écran FE-178 (« Mes mois gagnés », « Mes filleuls »),
 AP-63 (le filtre « plafond atteint ») et ce que STORY-1210 a laissé (« Pour STORY-1211 », D-1210-10).
@@ -141,6 +142,74 @@ l'année ; et le mois offert au filleul, acquis à son premier paiement, doit se
 
 Fait publié : `paiement.abonnement.prolonge@1` (producteur `paiement`, outbox transactionnelle, clé de la plateforme).
 Codes dans les seules notes de conception : A les traduit en phrases.
+
+### Décisions prises à la livraison — D-1211-17 → 19
+
+- **D-1211-17 — Un défaut antérieur du schéma du contrat, toléré par la seule conformité.** Sur un vrai MongoDB, le
+  modèle du contrat (`modules/abonnements/schemas/abonnement.schema.ts`, à B) déclare deux index de même clé
+  `{ organizationId: 1 }` : l'index simple du champ (`index: true`) et l'index unique partiel « un seul contrat
+  `ACTIF` par organisation ». Ils reçoivent le même nom généré, `organizationId_1` ; MongoDB refuse le second
+  (« An existing index has the same name as the requested index »), donc **l'index unique partiel n'est jamais posé**.
+  Le fichier est à B et n'est pas dans les communs annoncés : C ne le corrige pas ; B reconnaît le défaut et le corrige
+  après la fusion (index unique nommé, migration qui cherche d'abord les doublons). La conformité de 1211 tolère ce seul
+  refus (`abonnements.init()`, message exact, toute autre panne remonte) ; la prolongation ne s'appuie pas sur cet
+  index (filtre `statut: ACTIF` + échéance lue). **Signalé à B** avec le SHA de la fusion.
+- **D-1211-18 — Une mutation équivalente.** Dans `moisACrediter`, retirer le `Math.max(0, …)` du reste
+  (`plafond - dejaGagnes`) ne change aucun résultat : la ligne suivante, `Math.max(0, Math.min(moisDuProgramme, reste))`,
+  rabat déjà un reste négatif à 0. Gardée pour la lecture (« ce qui reste sous le plafond » n'est jamais négatif).
+- **D-1211-19 — Un huitième fichier commun, avant la fusion.** La suite complète Node 24 a rougi sur la garde fermée de B
+  `src/audit/piste-opposable.invariant.spec.ts` : l'inventaire `ECRITURES_DARGENT` gagne une ligne commentée,
+  `prolonger-le-contrat.usecase.ts` (il passe par `EcritureDArgent.executer` avec `tracer`). Annoncé à B par message
+  avant la fusion ; pas d'opposition.
+
+## Livraison (2026-12-07) — groupe C, lot 8, n° 23 du plan
+
+**Code :** `prospera-paiement-service` **#133**, fusionnée en rebase, `dev` **`010c0e5`** (arbre identique au commit
+poussé `705cb54`, sur `a9b95fc`). Annonces avant le code : docs #1300 (`main` `83d925c` : fiche, « ⚠ Contrats »,
+« ⚠ Communs ») et #1301 (`main` `d9536f7` : conditions de B, D-1211-13 → 16 ; manifeste `paiement` 1.6.0). Fichiers
+communs : les sept annoncés et un huitième avant la fusion (D-1211-19), rien d'autre ; B prévenu avant le code (accord sous quatre conditions, toutes tenues),
+SHA envoyé à la fusion. Fait publié neuf : `paiement.abonnement.prolonge@1` ; manifeste `paiement` 1.6.0 (sha256 LF
+`f3beccdd…`) envoyé à B pour la recopie au catalogue ; D prévenu pour la notification au parrain et au filleul.
+
+### Preuves
+
+- **Node 24** (image `verification`, archive du commit) : suite unitaire complète **376 suites, 5 292 tests (5 290 passés, 2 ignorés d'origine)** sur `705cb54` ;
+  parrainage, abonnements, invariants (gate, surfaces, créances, écriture d'argent, consommateurs supervisés, pureté,
+  encaissement, Kafka) : **54 suites, 857/857** sur `4d8e067` ; `tsc`, lint des fichiers touchés, `npm run build` : 0.
+- **Conformité sur MongoDB 7 réel** (`test/parrainage.conformite-spec.ts`) **22/22**, dont les sept de 1211 : index
+  uniques (origine, référence) et (parrain, année) ; cinq instances créditent le même parrainage : une prolongation,
+  une trace, un fait, +3 mois une fois ; six validés du même parrain sous trois veilles concurrentes : jamais au-delà
+  du plafond (12) ; l'échéance avancée deux fois par la génération sous la prolongation : relue, jamais perdue
+  (condition 3) ; parrain suspendu : rien n'est compté, rétabli : crédité (AC-3) ; le mois du filleul posé une fois
+  (AC-4) ; le filtre « plafond atteint » de la console. Première passe : les sept rouges au démarrage, sur le défaut
+  d'index de D-1211-17 (aucun défaut du code de 1211).
+- **Pile de STORY-976 + surcouches de 1208 et 1210** (`grp-c`, image runtime, `70b6a09`) saine ; **recette 34/34**
+  (`scripts/recette/1211/recette-1211.py`) : six parrainages `VALIDE` d'un parrain crédités dans l'ordre des
+  validations, 3, 3, 2 (« plafond atteint »), 0, 0 — 12 au plus ; le contrat repoussé de 8 mois une fois ; le mois du
+  filleul posé (02/01 → 02/02/2027), les filleuls sans contrat attendent ; un parrain suspendu : rien compté, rétabli :
+  crédité ; cinq faits `paiement.abonnement.prolonge@1` lus sur le bus (clé de la plateforme, enveloppe v1, charge
+  du schéma seule) ; cinq traces `ABONNEMENT_PROLONGE` au journal d'audit ; `mes-filleuls` (nommés, sans identifiant
+  de filleul ni texte de l'équipe), `mes-mois` (12 sur 12, plafond atteint, 401 sans jeton), `mon-parrain` du filleul
+  (mois posé, nouvelle échéance) ; la console (filtre, crédit et pose par ligne, compteur `PLAFOND_ATTEINT`, 422) ;
+  cinq tours de veille de plus : rien ne bouge ; index uniques ; aucune dénomination dans le journal ; `/health` 200.
+  Journal du service : 0 erreur (niveau 50), aucune réponse 500 (les lignes « error » sont les reprises Kafka d'un
+  topic encore inconnu au démarrage, comme en 1208 → 1210).
+- **Mutations 64/65 tuées, une équivalente** (D-1211-18) (domaine de la prolongation, cas d'usage, traces, crédits,
+  veille, liste, vues, « mes parrainages » ; `mutations-1211.mjs`) : la passe complète en a laissé quatre ; trois sont
+  tuées par trois tests de plus (le plafond lu du programme figé, « plafond atteint » de la vue `mes-mois`, l'année de
+  la jauge prise au moment), rejouées ; une survivante d'une passe antérieure (la relecture finale après trois essais
+  de `ProlongerLeContrat`) était déjà tuée par un test.
+- Verrou Docker : 07/12 19:04 → 19:08, 19:23 → 19:30, 19:54 → 19:57, 20:22 → 20:24, rendus par `trap` ; aucun conteneur `grp-c` restant.
+
+### Ce qui reste ouvert
+
+- **→ B** : la recopie du manifeste `paiement` 1.6.0 au catalogue ; l'index unique partiel du contrat jamais posé
+  (D-1211-17), corrigé par B après la fusion. **← B : retirer D-1211-17 après le correctif d'index de B** (C retire la
+  tolérance de la conformité quand B annonce sa PR).
+- **→ D** : la notification au parrain et au filleul sur `paiement.abonnement.prolonge@1` (demande envoyée, ouverte).
+- **→ A** : les écrans FE-178 (« Mes mois gagnés », « Mes filleuls ») et AP-63 (filtre « plafond atteint ») ; le relais
+  du BFF de la console (B).
+- Les deux questions au PO (un reste sous le plafond est crédité ; l'année civile UTC) : défauts appliqués.
 
 ## Hors périmètre
 
