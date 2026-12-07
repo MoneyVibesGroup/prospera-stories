@@ -1891,6 +1891,16 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-07, demande « x » (lot 8, défaut de B trouvé par C en STORY-1211, D-1211-17) — l'unicité du contrat ACTIF,
+  annoncée AVANT la fusion** (paiement **#134**, branche `MNV-x-index-abonnement`). **Fichiers communs de `paiement`
+  (D-L8-1, « ⚠ Communs »)** : `package.json` (script `migrate:index-contrat-actif`) et **une migration**,
+  `src/migrations/index-du-contrat-actif.ts` — la seule en vol sur ce service (aucune PR ouverte au 07/12). Index de
+  `abonnements` renommés : unique partiel `abonnement_actif_unique_par_organisation` (`{ organizationId: 1 }`, `statut`
+  `ACTIF`) et `abonnement_par_organisation` (`{ organizationId: 1, statut: 1 }`) ; l'ancien `organizationId_1` disparaît.
+  **À jouer au déploiement** : `npm run migrate:index-contrat-actif` (`MONGODB_URI`) — s'arrête en erreur en listant les
+  organisations à plusieurs contrats ACTIF (à résoudre par l'exploitation, puis rejouer). Aucune route, aucun fait,
+  aucun manifeste. **C** : retirer la tolérance D-1211-17 de `test/parrainage.conformite-spec.ts` après la fusion.
+  **A**, **D** : rien.
 - **2026-12-07, STORY-1145 (lot 8, n° 23) — l'écriture de paie du mois, annoncée AVANT la fusion** (fiche
   `stories/STORY-1145.md`, D-1145-1 → 11 ; comptabilité **#50**, branche `MNV-1145`). **comptabilite**, ajouts seulement :
   manifeste **0.22.0** (`consomme` += `paie.periode.cloturee@1` ; **aucun droit, aucune route, aucun fait publié**).
