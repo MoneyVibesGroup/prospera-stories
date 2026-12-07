@@ -124,7 +124,10 @@
 //   (`immobilisations.inventaire.publie@1`) propose ses écritures d'inventaire au journal des opérations diverses
 //   (dotations à la clôture, pour le seul écart avec celles déjà en place ; dotation complémentaire, sortie et prix de
 //   chaque cession, 81x et 82x par la table) ; le contrôle de clôture compare le registre au grand livre au mois de
-//   clôture de l'exercice.
+//   clôture de l'exercice. STORY-1145 : la paie clôturée d'une période de `prospera-paie-service`
+//   (`paie.periode.cloturee@1`) propose l'écriture de paie du mois au journal des opérations diverses (charges de
+//   personnel par rubrique, cotisations par organisme, dettes ; comptes de la table) ; elle ne se valide que si ses
+//   charges de personnel valent le coût employeur du livre (`PAIE_ECART_LIVRE`).
 // - L'arrêté de caisse (STORY-1154, EPIC-273) : un compte de caisse (57) à une date, solde théorique du grand livre
 //   (fin de journée, écritures validées), comptage par un total ou un billetage (table des coupures versionnée,
 //   `arretes-de-caisse@1`), écart dit en une phrase ; signé par le caissier puis par un contrôleur distinct
@@ -235,7 +238,10 @@ export const MANIFESTE_COMPTABILITE = {
   // anomalies d'un mois). Aucun droit neuf, aucun fait.
   // 0.21.0 (2026-12-06, STORY-1164) : le reporting du mois — trois routes de lecture (le reporting d'un mois clos,
   // l'historique des envois, le PDF figé), le fait publié `comptabilite.reporting.envoye` (v1). Aucun droit neuf.
-  version: '0.21.0',
+  // 0.22.0 (2026-12-07, STORY-1145) : le fait consommé `paie.periode.cloturee@1` (prospera-paie-service : la paie
+  // clôturée d'une période propose l'écriture de paie du mois au journal des opérations diverses). Aucun droit neuf,
+  // aucune route neuve, aucun fait publié neuf.
+  version: '0.22.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -288,6 +294,7 @@ export const MANIFESTE_COMPTABILITE = {
     'paiement.encaissement.affecte@1', // STORY-1144 : un encaissement certain ⇒ une écriture de trésorerie proposée
     'paiement.encaissement.annule', // STORY-1144 : retire le brouillard, ou propose la contre-passation
     'immobilisations.inventaire.publie@1', // STORY-1146 : dotations et cessions du registre
+    'paie.periode.cloturee@1', // STORY-1145 : la paie clôturée d'une période ⇒ l'écriture de paie proposée au journal OD
   ],
 
   profilCompose: 'comptabilite',
