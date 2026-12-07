@@ -833,6 +833,9 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← D (07/12, MNV-1188 : canal de notification en minuscules dans cabinet-service)** — **servie (07/12)** :
+  cabinet #3, `dev` `e459ba2` ; l'appel à notification envoie `email` et `sms`, le domaine garde `EMAIL` et `SMS`
+  (D-1089-27, fiche 1089 « Correctif du canal »).
 - **← A (29/11, FE-145, STORY-1091 et 1092)** — **servie par 1092 (02/12)** pour les points restants : (1) barème et
   méthode mensuelle portés `A_CONFIRMER` au référentiel et au bulletin ; (2) un seul calcul : copie épinglée de
   `calcul-social.ts` (D-1092-1) ; les retenues d'avantages en nature (Art. 26, 3°) restent hors calcul ; (3) plancher du
