@@ -216,6 +216,21 @@ Gestes de l'utilisateur : aucun réglage GitHub n'a été touché ; la branche p
 premier push), « Rebase and merge » seul est déjà le réglage du dépôt (comme bilan), la protection de branche n'est pas
 offerte par le plan (comme les autres dépôts privés).
 
+## Correctif du canal (2026-12-07) — signalé par D (MNV-1188)
+
+prospera-cabinet-service #3, `dev` `e459ba2`. La route directe de notification (`POST /api/v1/service/envois`) valide
+`canal` par `@IsIn(NOMS_CANAUX)` (`email`, `sms`, `whatsapp`, `push`, `in-app`) ; l'adaptateur envoyait `EMAIL` et `SMS`
+: le lien et le code d'acceptation auraient reçu un 400 de la vraie notification (le banc ne vérifiait pas le canal).
+- **D-1089-27 (suite de D-1089-13) — Traduction à la frontière seulement** : `CANAL_NOTIFICATION` (`EMAIL → email`,
+  `SMS → sms`) dans `EnvoiAuSignataireNotification`, avec une copie de `NOMS_CANAUX` (notification `dev` `6a3be8b`). Le
+  domaine garde `EMAIL` et `SMS` : port `MessageAuSignataire`, Mongo, réponse de l'API (`signature.acceptation.canal`) ;
+  aucun contrat publié, aucun fait, aucun manifeste ne change.
+- Preuves (Node 25) : unitaires 27 suites, 337 tests (5 sautés : specs sur vrai MongoDB) ; `envoi-au-signataire.spec.ts`
+  vérifie le canal exact (`email`, `sms`) et la conformité du corps à `DemanderEnvoiDirectDto` (champs permis sous
+  `forbidNonWhitelisted`, obligatoires, canal dans `NOMS_CANAUX`, variables `{ nom, valeur }`) ; mutations ciblées 5/5
+  (`mutations-1089.mjs envoi`, compilables, tuées par assertion) ; tsc, lint, build. Le faux notification du banc 1089
+  refuse désormais un canal hors liste. Pas de pile Docker (§1.5 : ni module, ni dépendance, ni Dockerfile).
+
 ## Hors périmètre
 
 Factures, avoirs, encaissements, créance chez paiement (STORY-1090) ; routes d'instance C13 (export, import, effacement,
