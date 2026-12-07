@@ -1914,6 +1914,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-07, STORY-1190 (lot 8, n° 24) — monter une instance sur site, annoncée AVANT le code** (fiche
+  `stories/STORY-1190.md`, D-1190-1 → 12). **Interne au moteur (B)** : aucune route, aucun fait, aucun manifeste de A, C
+  ou D. **prospera-plateforme** (part « moteur », étiquette neuve `contrats-agent-v1.3`, ajouts seuls ; aucun fichier
+  commun, `package.json` inchangé) : `contrats/agent/enrolement-demande@1` et `enrolement-reponse@1` ;
+  `contact.openapi.json` 1.3.0 (`POST /api/centrale/v1/enrolements` ; le contact en `mutualTLS`, refus
+  `401 CERTIFICAT_REQUIS | CERTIFICAT_INCONNU`, `403 CERTIFICAT_AUTRE_INSTANCE`) ; `vecteurs/mtls/` (AC d'enrôlement et
+  certificat TLS de la centrale, de TEST) ; **`gabarits/instance/`** neuf (le gabarit Compose de l'instance : projets
+  `-agent`, `-essai`, `-reel`, configuration minimale, secrets déclarés, balayage ; test de conformité). **centrale** :
+  `CENTRALE_CONTACT=mtls`, enrôlement, routes d'opérateur de simulation (jetons, montage). **agent** (`agent-0.5.0`) :
+  `src/montage/`, contact mTLS. Dépendance neuve `@peculiar/x509` ~1.14.3 (agent, centrale). **A** : les écrans de
+  montage et d'enrôlement de la console viendront sur des routes authentifiées de la centrale (rien à générer ici).
+  **C**, **D** : rien.
 - **2026-12-07, STORY-1145 (lot 8, n° 23) — LIVRÉ** (comptabilité #51, `dev` `faa9adf` ; catalogue #131, `dev`
   `3c09576`) : conforme à l'annonce, plus **D-1145-12** : les lignes de 421 et 422 (collectifs `SALARIE`) portent un
   tiers collectif du dossier, « Personnel (paie) » (code `PAIE-PERSONNEL`, référence `paie:<dossierId>`) ;
@@ -2529,6 +2541,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
     `@2.3` reste, `$setOnInsert`).
 
 ## Questions à l'utilisateur ou au PO
+
+- **Q-B-L8-3 (07/12, STORY-1190, D-1190-2) — la configuration minimale d'une instance sur site** : le PRD (NFR-10, et
+  l'assurance FR-23 / FR-234) veut des chiffres issus d'un test au volume, qui n'est pas fait. **Choix retenu par
+  défaut** : 4 processeurs, 16 Gio de mémoire, 200 Gio libres sur le volume des données (`configuration-minimale.json`
+  du gabarit, `provisoire: true`) ; le montage refuse en dessous. À confirmer ou corriger par le PO avant S10 (29/01).
 
 - **Q-B-L8-2 (01/12) — le dépôt de `zone-franche-togo@1.1` et son octroi aux organisations en zone franche** : le
   catalogue connaît désormais le paquet (#97) mais **n'octroie la version à aucun pack ni aucune organisation**. Déposer
