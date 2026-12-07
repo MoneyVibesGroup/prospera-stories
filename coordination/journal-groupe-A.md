@@ -1088,6 +1088,15 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - Pièges : un compte « non affecté » réel ne peut être déposé que s'il est au plan sans ligne à la table de passage (ex. compte 25) — un compte inconnu est refusé au dépôt ET à la validation ; la garde de dossier rétablit `?dossier=` plus tard, donc prouver la PREMIÈRE adresse (`framenavigated`) ; `gen:api` génère 57 000 lignes de dérive (ne pas le lancer pour 2 champs) ; `.env.local` à copier dans un worktree neuf avant `npm run build`.
 - → À ouvrir : ancre `#compte-…` sans cible dans la table de passage.
 
+## 2026-12-06 — CORRECTIFS-5 (STORY-1223)
+
+- PR fusionnée : frontend-expert-comptable #84 (`7641acb`, mergedAt 2026-12-06T23:36:28Z), CI verte ; maquette stories (cette PR).
+- « Affecter » (États) : le compte voyage par `?compte=` (pas d'ancre), la table de passage le met en évidence et défile jusqu'à lui ; mutation rouge sur la vraie pile.
+- Types de l'API régénérés (10 services) : **bruit d'outil nul** (régénération idempotente), dérive = **évolution réelle du contrat** ; écarts corrigés côté front : `banques[]` (banque null plantait), `DECAISSE`, `REFERENCE`, `MISSION_SIGNEE`, `frais`/`commissions`, `ValeurIndicateurDetteDto` (cast retiré), fixtures.
+- **Passe unique 18/18 verts**, pile neuve depuis dev fusionné.
+- Pièges : `gen:api` exige AUSSI `expert-comptable` (:3000), absent de la pile de recette — le construire depuis `origin/dev`, le lancer avec `NODE_ENV=production` (override), sinon `pino-pretty` manque et il redémarre en boucle ; `prettier --write` reformate des lignes sans rapport (dépôt non prettier-propre) : ne pas l'appliquer aux fichiers existants ; un `Record<string, never>` lisible comme dérive est en fait le ticket des objets imbriqués non typés.
+- → À ouvrir : campagne `TICKET-BACKEND-objets-imbriques-non-types-dans-l-openapi` (~150 propriétés, 7 services) ; un garde-fou « types périmés » en CI (la dérive de 57 000 lignes s'était accumulée sans alarme).
+
 ## Questions à l'utilisateur ou au PO
 
 - **Parcours réel du dossier de financement (2026-11-21), avec le choix retenu par défaut** (aucune ne bloque l'écriture des fiches) :
