@@ -86,6 +86,8 @@
   | s | STORY-1090 de C (demande ferme) | paiement : la Créance au créancier « cabinet » (plan §6, l. 425 ; FE-144, écart 1 ; D-L8B-3 point 5) — **faite (paiement #129, `dev` `37b39dc`)** |
   | r | STORY-1089 → 1091 de C | manifestes `missions` 0.2.0 et `paie` 0.1.0 au catalogue — **faite (#125, `dev` `888b25a`)** |
   | t | STORY-1185 de D | `facturation` sans famille de référentiels au catalogue (D-L8B-t-1) — **faite (#126, `dev` `5379cb9`)** |
+  | u | STORY-1092 et 1170 de C | manifeste `paie` 0.3.0 au catalogue (remplace 0.2.0) — **faite avec STORY-1145 (#131, `dev` `3c09576`)** |
+  | w | STORY-1211 de C | manifeste `paiement` 1.6.0 au catalogue — **faite avec STORY-1145 (#131, `dev` `3c09576`)** |
   | 1 | STORY-1142 | le plan SYSCOHADA révisé complet, depuis le texte officiel |
   | 2 | STORY-1147 | le mois se clôt et se verrouille |
   | 3 | STORY-1148 | les contrôles avant de clore un mois |
@@ -461,6 +463,21 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **23 — STORY-1145 (07/12) — faite** : la paie clôturée propose l'écriture de paie du mois (clôt EPIC-271).
+    - **comptabilité #51** (`dev` **`faa9adf`**, `headRefOid` `97e923d`, arbres identiques ; #50 fermée, branche rebasée
+      sur `dev` `1dfda5b` et poussée sous `MNV-1145-b`) ; **catalogue #131** (`dev` **`3c09576`**, `comptabilite`
+      0.22.0, `paie` 0.3.0 — demande « u » —, `paiement` 1.6.0 — demande « w », 1211 fusionnée, paiement #133) ;
+      annonce, fiche et source du manifeste avant la fusion : stories **#1303** (`main` `b8e963c`).
+    - `paie.periode.cloturee@1` (C, 1092) consommé, copie à l'octet (sha256 `20496c9a…`) ; un fait gardé par période ;
+      écriture OD au dernier jour de la période (6611/6612/6617, 6641 ; 422 et 4211 au tiers collectif « Personnel
+      (paie) », 4311/4312/4313, AMU 4333, 4472, 781 ; retenues diverses à choisir) ; table `imputation-des-flux@1` SN v5 ;
+      validation refusée si charges 66 ≠ coût employeur (422 `PAIE_ECART_LIVRE`) ; cas de référence de 1092 au franc près.
+    - **Preuves** : Node 24 125/125 suites (1 921) ; socle `grp-b` : `flux-paie` 6/6, `flux` 13/13, `flux-paiement` 8/8,
+      `flux-immobilisations` 4/4, `tiers` 27/27, `validation` 28/28 ; `compose up` sain (image `runtime`) ; mutation
+      29/29 ; lint, `tsc`, cliché OpenAPI. CI GitHub : `startup_failure` sur #51 (hors de B), preuves rejouées sous Docker.
+    - **Verrou Docker** 19:08 → 19:23, 19:57 → 20:12, 22:12 → 22:19 (flux-paie 6/6 sur 97e923d) ; rendu, aucun conteneur `grp-b`. **Verrou orphelin** 20:25 → 21:56 (coupure réseau de la sous-session avant le lancement du script ; aucun conteneur ; rendu par la session de groupe). Décisions
+      D-1145-1 → 12. FE-159 : écarts 1, 2 et `PAIE_ECART_LIVRE` répondus (fiche). « → A » : types à générer (FE-159).
+      Rituel : aucune demande neuve à B ; C prévenu des recopies.
   - **22 — STORY-1164 (06/12 → 07/12) — faite** : le reporting du mois en une page (clôt EPIC-276).
     - **comptabilité #47** (`dev` **`6891c62`**, `headRefOid` `f4c837a`) et **#48** (`dev` **`f12af96`**, `headRefOid`
       `8b47d61`), arbres identiques ; **catalogue #130** (`dev` **`37a821e`**, `comptabilite` 0.21.0 seul ; `paie` non
@@ -1747,6 +1764,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- ✅ **← C (02/12, STORY-1092 puis 1170) : recopier `paie` 0.2.0, puis 0.3.0, au catalogue** — **servie, demande « u »**,
+  avec STORY-1145 (catalogue #131, `dev` `3c09576` ; `paie` 0.3.0, sha256 LF `f8a2c067…` vérifié sur `main`
+  `765ab65`). C prévenu.
+- ✅ **← C (07/12, STORY-1211) : recopier `paiement` 1.6.0 au catalogue** — **servie, demande « w »**, avec STORY-1145
+  (catalogue #131, `dev` `3c09576` ; sha256 LF `f3beccdd…` vérifié sur `main` `765ab65` ; 1211 fusionnée, paiement
+  #133, `dev` `010c0e5`). C prévenu.
 - ✅ **← C (02/12, STORY-1089 → 1091) : recopier `missions` 0.2.0 et `paie` 0.1.0 au catalogue** — **servie, ordre
   « r »** (catalogue #125, `dev` `888b25a` ; sha256 LF vérifiés ; garde verte, 50 manifestes). C prévenu.
 - ✅ **← D (02/12, STORY-1185, point 2) : la famille de référentiels de `facturation`** — **servie, ordre « t »**
@@ -1891,6 +1914,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-07, STORY-1145 (lot 8, n° 23) — LIVRÉ** (comptabilité #51, `dev` `faa9adf` ; catalogue #131, `dev`
+  `3c09576`) : conforme à l'annonce, plus **D-1145-12** : les lignes de 421 et 422 (collectifs `SALARIE`) portent un
+  tiers collectif du dossier, « Personnel (paie) » (code `PAIE-PERSONNEL`, référence `paie:<dossierId>`) ;
+  `clientDuFlux` reçoit une catégorie (interne). **A** : types à générer (FE-159).
 - **2026-12-07, demande « x » (lot 8, défaut de B trouvé par C en STORY-1211, D-1211-17) — l'unicité du contrat ACTIF,
   annoncée AVANT la fusion** (paiement **#134**, branche `MNV-x-index-abonnement`). **Fichiers communs de `paiement`
   (D-L8-1, « ⚠ Communs »)** : `package.json` (script `migrate:index-contrat-actif`) et **une migration**,
@@ -2584,6 +2611,16 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **421 et 422 sont des comptes collectifs** (`comptes-collectifs@1`, catégorie `SALARIE`) : une écriture proposée qui
+  les mouvemente sans tiers reste en attente (`TIERS_REQUIS`), sans erreur visible au consommateur (STORY-1145). Le socle
+  l'a vu ; un test qui corrige le brouillard doit aussi garder le tiers de la ligne. Un `attendre` de socle qui échoue
+  gagne à dire l'état où le fait est resté (statut, motif, détails).
+- **CI GitHub de la comptabilité : `startup_failure` sans job** (STORY-1145, #51, 07/12 ~19:30) : un push sur une PR
+  n'a d'abord lancé aucun run, puis un run mort-né (« workflow file issue », fichier inchangé). Pas un défaut de la
+  branche ; les preuves se rejouent sous Docker (étage `verification`, socle `grp-b`).
+- **Une PR dont la base bouge pendant la story** (STORY-1145) : `dev` a reçu CORRECTIFS-6 (OpenAPI) ; rebase local,
+  cliché OpenAPI revérifié, poussée sous `MNV-1145-b`, nouvelle PR (#51), l'ancienne fermée.
 
 - **Une PR ouverte depuis une branche renommée** (STORY-1164) : après un rebase, la branche locale `MNV-1164` poussée
   sous `MNV-1164-b` ; un `git push` suivant (sans destination) n'a rien poussé sur `MNV-1164-b`, et la PR a fusionné

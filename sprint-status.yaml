@@ -697,6 +697,26 @@ reserved_ranges:
       POINTS_A_EXPLIQUER ; manifeste 0.8.0, aucun droit ni fait neuf. Node 24 : 1 182 ; socle grp-b : 6 suites, 99 tests ;
       mutation 18/18 ; compose up sain. Verrou 05:09 → 05:17. D-1148-1 → 14. Lot 8 de B, n° 3. Suivante : STORY-1143.
       NON SLOTTÉE.
+  - range: "EPIC-271"
+    status: "done"
+    owner: "Groupe B, lot 8 — les écritures qui naissent des flux de l'entreprise (prospera-comptabilite-service) : STORY-1143 → 1146"
+    source_doc: "prospera-stories/epics-comptabilite-complements-2026-11-26.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      🏁 DONE le 2026-12-07 — 1143, 1144, 1146 (01/12) et 1145 (07/12, après la 1092 de C) sont faites. L'écran FE-159 est à A.
+  - range: "STORY-1145"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 23 — la paie clôturée propose l'écriture de paie du mois (EPIC-271, 5 points) : prospera-comptabilite-service, platform-catalog-service (manifestes comptabilite 0.22.0, paie 0.3.0, paiement 1.6.0)"
+    source_doc: "prospera-stories/stories/STORY-1145.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      🏁 DONE le 2026-12-07 — comptabilité #51 (dev faa9adf, remplace #50), catalogue #131 (dev 3c09576) ; fiche et
+      contrat annoncés avant la fusion (stories #1303). paie.periode.cloturee@1 consommé (copie à l'octet), un fait gardé
+      par période, écriture OD au dernier jour (rubriques 661x, charges 6641, 422 et 4211 au tiers collectif du personnel,
+      CNSS 431x, AMU 4333, 4472, 781 ; retenues à choisir), imputation-des-flux SN v5, 422 PAIE_ECART_LIVRE à la
+      validation. Node 24 : 125/125 (1 921) ; socle flux-paie 6/6, flux 13/13, flux-paiement 8/8, flux-immobilisations
+      4/4, tiers 27/27, validation 28/28 ; mutation 29/29 ; compose up sain. Demandes « u » (paie 0.3.0) et « w »
+      (paiement 1.6.0) servies. D-1145-1 → 12. Lot 8 de B, n° 23. Suivante : STORY-1190. NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"

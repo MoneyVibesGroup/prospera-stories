@@ -1,6 +1,8 @@
 # STORY-1145 : La paie clôturée propose l'écriture de paie du mois
 
-Status: en cours — fiche et contrat annoncés avant la fusion du code. Lot 8 de B, n° 23,
+Status: done — **livrée le 2026-12-07** : prospera-comptabilite-service **#51** (`dev` `faa9adf`, remplace #50 après le
+rebase sur `dev` `1dfda5b`), platform-catalog-service **#131** (`dev` `3c09576` : `comptabilite` 0.22.0, `paie`
+0.3.0 et `paiement` 1.6.0) ; fiche et contrat annoncés avant la fusion (stories **#1303**, `main` `b8e963c`) ; voir « Livraison ». Lot 8 de B, n° 23,
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 23 ; identifiant réservé le 26/11, D-L8B-1 ; débloquée par
 STORY-1092 de C (prospera-paie-service #2, `dev` `a4e8346`, D-L8B-5).
 
@@ -107,6 +109,12 @@ paie et jamais des virements.*
   cahiers ⇒ `IGNORE` ; journal OD absent ⇒ en attente ; mois clos ⇒ en attente `PERIODE_CLOSE` puis reprise
   `reporter` au premier jour ouvert, date d'origine gardée (1147).
 
+- **D-1145-12 — Un tiers collectif du personnel** (décidée au code, vue par le socle) : 421 et 422 sont des comptes
+  collectifs de la catégorie `SALARIE` (`comptes-collectifs@1`) ; leurs lignes portent un tiers. L'écriture est globale
+  (aucun salarié sur le fait) : un seul tiers par dossier, « Personnel (paie) », code `PAIE-PERSONNEL`, référence
+  externe `paie:<dossierId>`, créé par le flux (`clientDuFlux` reçoit sa catégorie). Code déjà pris par un autre tiers ⇒
+  en attente `TIERS_EN_CONFLIT`.
+
 ## Hors périmètre (nommé)
 
 - La paie (C) : le fait est publié tel quel ; une nature de retenue sur le fait, un organisme autre que la CNSS, des
@@ -114,3 +122,32 @@ paie et jamais des virements.*
 - Le règlement des salaires (les virements de 1170, jamais lus ici : « jamais des virements ») et le reversement des
   cotisations (1169) : écritures de trésorerie, plus tard.
 - Le personnel non national (6642) : à choisir à la ligne ; le fait ne le distingue pas.
+
+## Livraison (2026-12-07)
+
+- **prospera-comptabilite-service #51** (`dev` **`faa9adf`**, `headRefOid` `97e923d`, arbres identiques) : #50 fermée
+  (la branche a dû être rebasée sur `dev` `1dfda5b`, CORRECTIFS-6 de A ; poussée sous `MNV-1145-b`). Fait consommé,
+  table SN v5, écriture OD, tiers collectif du personnel, contrôle `PAIE_ECART_LIVRE`, OpenAPI régénéré, manifeste 0.22.0.
+- **platform-catalog-service #131** (`dev` **`3c09576`**) depuis prospera-stories `765ab65` : `comptabilite` 0.22.0
+  (sha256 LF `ed4d6c4d…`), `paie` 0.3.0 (demande « u » de C, `f8a2c067…`) et `paiement` 1.6.0 (demande « w », STORY-1211
+  fusionnée : paiement #133, `dev` `010c0e5` ; `f3beccdd…`). Garde verte, 50 manifestes.
+
+### Preuves
+
+- Node 24 (étage `verification`, image de `1cef575`) : **125/125 suites, 1 921 tests** (3 sautés).
+- Socle `grp-b` : `flux-paie` **6/6** (sur `97e923d` ; sur `1cef575`, 5/6 : la correction du test d'AC-4 ne gardait pas le
+  tiers de 422), `flux` 13/13, `flux-paiement` 8/8, `flux-immobilisations` 4/4, `tiers` 27/27, `validation` 28/28.
+- `compose up` sain (image `runtime`, `33c217f`) : santé 200 (Mongo, Kafka), groupe `comptabilite-flux-de-paie` présent
+  au broker, `PaieDuFaitDto` au document OpenAPI ; aucun secret dans les journaux.
+- Mutation manuelle (`ecriture-de-paie`, `faits-de-paie`, section `paie` de la table) : **29/29 tués** (deux mutants
+  équivalents du cumul retirés du code, deux cas ajoutés).
+- Lint, `tsc`, cliché `openapi.json` (8/8) ; catalogue : manifestes 111/111, garde verte (50).
+- **CI GitHub** : verte pour les unitaires (#50), puis `startup_failure` sans job sur #51 (réglage du dépôt ou quota, hors
+  de B) : preuves rejouées sous Docker.
+- **Verrou Docker** 19:08 → 19:23, 19:57 → 20:12, 22:12 → 22:19 (flux-paie 6/6 sur 97e923d) ; rendu, aucun conteneur `grp-b`. Verrou orphelin 20:25 → 21:56 (coupure réseau avant le script, rendu par la session de groupe).
+
+### Réponse aux « Écarts » de FE-159
+
+- Écart 1 (table d'imputation) : servi pour la paie (SN v5, section `paie`). Écart 2 (faits à publier) : la paie est
+  publiée par C (1092), consommée ici. Écart 7 : rien de promis de plus. `PAIE_ECART_LIVRE` (notes de FE-159) : servi.
+- Filtre « paie » de l'écran : `GET …/ecritures?fait=PAIE_PERIODE_CLOTUREE` ; lien vers la période : `fait.paie.periode`.
