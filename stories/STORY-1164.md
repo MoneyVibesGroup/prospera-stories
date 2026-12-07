@@ -1,8 +1,9 @@
 # STORY-1164 : Le reporting du mois en une page
 
-Status: in-progress — fiche et contrat annoncés avant la fusion (2026-12-06 ; brouillon du 02/12, repris après une
-coupure réseau). Lot 8 de B, n° 22,
-`coordination/PLAN-LOT-8-2026-11-27.md` §2.1 ligne 22 ; identifiant réservé le 26/11, D-L8B-1.
+Status: done — **livrée le 2026-12-07** : prospera-comptabilite-service **#47** (`dev` `6891c62`) et **#48**
+(`dev` `f12af96`), platform-catalog-service **#130** (`dev` `37a821e`) ; fiche et contrat annoncés avant la fusion
+(stories **#1295**, `main` `c6f9054`) ; voir « Livraison ». Lot 8 de B, n° 22, `coordination/PLAN-LOT-8-2026-11-27.md`
+§2.1 ligne 22 ; identifiant réservé le 26/11, D-L8B-1.
 
 **Épic :** EPIC-276 · **Points :** 5 · **Dépôts :** `prospera-comptabilite-service` (tout sauf `import-ecritures` et
 `automatisation`, à D) ; `platform-catalog-service` (recopie du manifeste `comptabilite` 0.21.0) ; `prospera-stories`
@@ -152,6 +153,52 @@ l'entreprise, à A.
 - **→ D** : `notification-service` consomme `comptabilite.reporting.envoye@1` et prévient le dirigeant (les comptes
   client du dossier, comme 1177), par e-mail ; non bloquante (l'envoi reste `DEMANDE`).
 - **→ A** : information à la livraison (FE-165 débloquée), types à régénérer.
+
+## Livraison (2026-12-07)
+
+- **comptabilité #47** (`dev` `b51b31a` → `6891c62`, cinq commits rebasés sur `c24c402` de A, CORRECTIFS-6 ;
+  `headRefOid` `f4c837a`, arbres identiques) et **#48** (`dev` `f12af96`, `headRefOid` `8b47d61`, arbres identiques : le
+  commit poussé après l'ouverture de #47, voir « Écarts »). Module `src/reporting/` (calcul pur `soldes.ts`,
+  `reporting.ts`, `rapport.ts` ; service, contrôleur, DTO, schémas, fait, porte vers `fiscal-service`), copie épinglée
+  `src/vendor/table-de-passage/` (sha256 `0caa1c0f…`, `-text`), fixture `test/fixtures/bilan-service/reporting-1164.golden.json`
+  (produite par le code de `bilan-service` `cb4f08a`, script hors dépôt), moteur PDF extrait dans `src/common/pdf.ts`,
+  `AuxiliairesService.lignesAAger` (balance âgée inchangée), plan d'effacement, `openapi.json` régénéré, manifeste 0.21.0.
+- **catalogue #130** (`dev` `37a821e`, arbres identiques) : `comptabilite` 0.21.0 recopié depuis `prospera-stories@c6f9054`
+  ; seul `comptabilite` change (`paie` non recopié : STORY-1145). `manifestes:garde` : rouge sur `paie` seul (attendu).
+
+### Preuves
+
+- **Node 24, image `verification`** de `dedd61b` (= `f12af96`) : **123/123 suites, 1 843 tests verts** (3 sautés).
+- **Socle sur une pile `grp-b` neuve** (Mongo rs0, vrai Kafka) : `reporting` **7/7** (mois ouvert 409, cinq blocs de
+  juillet recalculés face à juillet 2025, balance qui concorde avec la clôture, prévision, délais 210 j, échéances lues
+  au jeton du membre, premier exercice sans N-1, mot, envoi 403 / 422 / 400 / 201, PDF servi à l'octet et à l'empreinte,
+  fait valide au schéma, rejeu 200, mot 409, historique, version 2 après réouverture et reclôture) ; `tiers` 27/27 et
+  `caisse` 17/17 (les deux extractions) sur `3b36294`. **CI GitHub de #47 et #48** : unitaires et socle complets verts
+  (dont `cloture`, D-970-10).
+- **`compose up -p grp-b`** (image `runtime`, sans surcharge de développement) : `healthy` ; `/health` 200 ; les routes
+  du reporting répondent 401 sans jeton ; l'OpenAPI vivant porte les cinq chemins.
+- **AC-4** : sur deux balances, les neuf SIG, la trésorerie nette, les créances clients et les dettes fournisseurs de la
+  comptabilité égalent ceux de `CompteResultatProductionService`, `BilanProductionService` et `bfrReel` ; le délai
+  clients d'un exercice de douze mois sans TVA égale `delaisConstates` de 461.
+- **Mutation** : **21/21 mutants rouges** (soldes, délais, TVA, prévision, retard, messages, obligations, PDF, N-1).
+  Deux ont d'abord survécu (le plus long préfixe ; trois messages au plus) : deux cas ajoutés ; le second a révélé un
+  défaut (le message « clients en retard » se classait par une variation négative et ne sortait jamais), corrigé.
+- Lint 0 sur les fichiers touchés ; `tsc` 0 ; `nest build` 0 ; octets du procès-verbal de 1154 inchangés (deux
+  empreintes relevées avant et après l'extraction). **Verrou Docker** 06/12 22:27 → 22:38 et 07/12 18:06 → 18:17,
+  rendus par la trappe ; aucun conteneur `grp-b`.
+
+### Écarts à l'annonce
+
+- Aucun sur le contrat. Le dernier commit (score des messages, deux cas de test) a été poussé sur la branche initiale
+  après le renommage de la branche de la PR (`MNV-1164-b`, rebasée sur CORRECTIFS-6) : il est passé par **#48**.
+- `RangementDto` renommé `RangementDuReportingDto` (garde des classes homonymes de CORRECTIFS-6).
+
+## Nommé pour plus tard
+
+- L'accusé de `notification-service` (`notification.envoi.delivre`) : l'envoi reste `DEMANDE`.
+- Les surcharges de table d'une organisation (bilan, STORY-058) ; SFD-BCEAO et CIMA (409).
+- Les cotisations sociales du mois suivant (avec 1145, la paie) ; WhatsApp ; l'app de l'entreprise.
+- Un retour au mois précédent pour la comparaison du cumul ; `MOIS_N1_NON_CLOS` n'est prouvé qu'en unitaire.
 
 ## Hors périmètre
 

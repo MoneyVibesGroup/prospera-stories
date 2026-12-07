@@ -677,6 +677,27 @@ reserved_ranges:
       POINTS_A_EXPLIQUER ; manifeste 0.8.0, aucun droit ni fait neuf. Node 24 : 1 182 ; socle grp-b : 6 suites, 99 tests ;
       mutation 18/18 ; compose up sain. Verrou 05:09 → 05:17. D-1148-1 → 14. Lot 8 de B, n° 3. Suivante : STORY-1143.
       NON SLOTTÉE.
+  - range: "EPIC-276"
+    status: "done"
+    owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"
+    source_doc: "prospera-stories/epics-comptabilite-complements-2026-11-26.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      🏁 DONE le 2026-12-07 — sa seule story backend, 1164, est faite. L'écran FE-165 est à A.
+  - range: "STORY-1164"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 22 — le reporting du mois en une page (EPIC-276, 5 points) : prospera-comptabilite-service, platform-catalog-service (manifeste comptabilite 0.21.0)"
+    source_doc: "prospera-stories/stories/STORY-1164.md"
+    reserved_on: "2026-11-26"
+    note: >-
+      🏁 DONE le 2026-12-07 — comptabilité #47 (dev 6891c62) et #48 (dev f12af96), catalogue #130 (dev 37a821e) ; fiche
+      et contrat annoncés avant la fusion (stories #1295). Un mois clos, recalculé des écritures validées : SIG du mois
+      et du cumul par la table de passage syscohada-revise@2.4 de bilan-service (copie épinglée, comparée à son code sur
+      une même balance), N-1 s'il est clos, trésorerie et prévision à 30/60 jours, délais (formule de 461, assiettes TTC
+      mesurées), échéances de fiscal-service au jeton du membre, mot du cabinet, trois messages ; envoi : PDF figé
+      (SHA-256), fait comptabilite.reporting.envoye v1, rangement GED ; manifeste 0.21.0, aucun droit neuf. Node 24 :
+      123/123 ; socle reporting 7/7 ; CI verte ; mutation 21/21 ; compose up sain. Verrou 22:27 → 22:38 (06/12),
+      18:06 → 18:17 (07/12). D-1164-1 → 13. Lot 8 de B, n° 22. Suivante : STORY-1145 (attend 1092 de C). NON SLOTTÉE.
   - range: "EPIC-275"
     status: "done"
     owner: "Groupe B, lot 8 — la liasse porte le résultat fiscal et la liquidation de l'impôt (bilan-service, jeu d'états) : STORY-1163"
