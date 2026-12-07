@@ -1863,6 +1863,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-07, demande de C — STORY-1211, plan §6, avant la fusion)** — `prospera-notification-service`
+  (D titulaire), branche `MNV-1211-notification` : `src/app.module.ts` (`ParrainageModule`), `src/config/configuration.ts`,
+  `src/config/env.validation.ts` et `.env.example` (`KAFKA_PARRAINAGE_GROUP_ID`, groupe `notification-parrainage`),
+  `src/domain/envoi/appelants-de-service.ts` (porte interne), catalogue et inventaire des modèles système (trois
+  modèles), gardes d'inventaire (12 consommateurs, 60 modèles). Aucune collection, aucune migration, aucune
+  dépendance, aucun Dockerfile. Manifeste `notification` **1.4.0** (`consomme` + `paiement.abonnement.prolonge@1`)
+  dans la PR de docs de la fusion ⇒ recopie au catalogue → B.
 - **ANNONCÉ (2026-12-02, STORY-1188, avant le code)** — `prospera-ventes-service` (D titulaire) : `src/config/configuration.ts`
   et `src/config/env.validation.ts` (`FACTURATION_RELANCES_INTERVALLE_MS`, `FACTURATION_FACTURES_LIENS_BASE_URL`,
   `FACTURATION_FACTURES_LIENS_SECRET`), `src/modules/facturation/facturation.module.ts` (contrôleurs et services des
@@ -2228,6 +2235,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-07, demande de C — STORY-1211, plan §6) — `notification` consomme `paiement.abonnement.prolonge@1`**
+  (schéma fermé de paiement, `dev` `010c0e5`, paiement #133 ; D-1211-9 de C) : groupe `notification-parrainage` ; le
+  cabinet prévenu est `organisationAbonnee` (ses associés `TENANT_ADMIN` actifs ; l'`orgId` du fait, la plateforme,
+  n'est que la clé de partition) ; cloche et e-mail, `fr` ; trois modèles système `parrainage-parrain-prolonge`
+  (filleul, mois, echeance), `parrainage-parrain-plafond-atteint` (`mois < moisPrevus`), `parrainage-filleul-prolonge`
+  (echeance) ; le filleul nommé par l'annuaire local `org_profils` (« nom non connu » sinon) ; clé
+  `prolongation:<origine>:<reference>` ; péremption 72 h. Aucune route, aucun droit, aucune publication.
 - **ANNONCÉ (2026-12-02, STORY-1188, avant le code) — les relances des factures impayées de la PME** (fiche
   `stories/STORY-1188.md`, « Contrat », D-1188-1 → 13, Q-D-53) : sous `/api/v1/facturation/pme/{dossierId}`, ouvertes
   au client, toutes `facturation:facture:emettre` : `POST /factures/{id}/envoi` (SMS et e-mail avec le lien de la
