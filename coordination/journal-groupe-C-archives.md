@@ -2,6 +2,1068 @@
 
 > Archivé le 2026-12-01 depuis `journal-groupe-C.md` (lot 8, règle §1.10 point 1 des économies de tokens demandées par
 > l'utilisateur, `coordination/REGLES-DES-GROUPES.md`). Contenu repris tel quel, sans retouche. Les demandes ouvertes,
+> Complété le 2026-12-07 (fin du lot 8, même règle §1.10) : les sections « — lot 8 » ci-dessous reprennent telles quelles les
+> entrées closes du lot 8. Les ouverts sont restés dans le journal vivant.
+
+## État — lot 8
+
+1. ✅ **STORY-1165 DONE (01/12)** : notification **#93** (`7ae59eb`, `2e85382`, `45fb9e9` sur `dev` ; prêté par D,
+   départ `749b3cd`), annonce #1096 avant le code. L'alerte d'échéance fiscale arrive au cabinet : consommateur neuf de
+   `fiscal.obligation.alerte-echeance@1` (groupe `notification-echeances-fiscales`, `schemaVersion` 1, périmé après
+   72 h) ; **cloche et e-mail** au `responsable` s'il est membre actif, sinon aux associés actifs (`TENANT_ADMIN`), par la
+   porte interne (module appelant `notification-service`), clé `echeance-fiscale:<eventId>` ; deux modèles système
+   `echeance-fiscale-a-preparer` et `echeance-fiscale-depassee` (sans lien ni montant). Node 24 : unitaires 292/292
+   suites, 4 355 ; e2e 16/20 (les 4 rouges le sont à l'identique sur `749b3cd` : ticket à D) ; mutations 18/18 ; pile
+   `grp-c` **30/30** (mailhog et cloche, rejeu muet, hors contrat et périmé écartés) ; verrou pris deux fois (00:49 →
+   00:59, 00:59 → 01:05), rendu. D-1165-1 → 13 dans la fiche. **Sert la demande « → D (26/11, STORY-318) »** (servie par
+   C dans le dépôt prêté). **D prévenu.** Suivante : **STORY-1166** (les cinq faits `ged.*`, même dépôt prêté).
+2. ✅ **STORY-1166 DONE (01/12)** : notification **#94** (`63ebc71`, `ee1a931` sur `dev` ; départ `45fb9e9`), annonce
+   #1102 avant le code. Les alertes de l'archiviste arrivent au cabinet : consommateur neuf des cinq faits `ged.*` de
+   STORY-1123 (groupe `notification-alertes-archives`, un membre, chaque fait lu selon le contrat de son topic,
+   `schemaVersion` 1, périmé après 72 h) ; **cloche et e-mail** aux destinataires de la GED encore membres actifs, sinon
+   aux associés (`TENANT_ADMIN`), jamais à `par` d'une destruction ; clé `archives:<eventId>` ; onze modèles système
+   `archives-*` (sans lien, montant ni identifiant interne). Node 24 : unitaires 296/296 suites, 4 666 ; e2e 16/20
+   (identiques à `45fb9e9`) ; mutations 32/32 ; pile `grp-c` **36/36** ; verrou 01:38 → 01:55, rendu. D-1166-1 → 14
+   dans la fiche. **Sert** « → D (26/11, STORY-1123) » de B, « → D (29/11, FE-143) » et le quota de « → D (30/11,
+   AP-50 → AP-53) » de A (« Money Vibes prévenu » nommé, D-1166-11). **`prospera-notification-service` rendu à D** à
+   `ee1a931` (Passations) ; B et D prévenus. Suivante : **STORY-1167** (`VALIDATION_CLIENT` avec `pieceGed`, fiscal).
+3. ✅ **STORY-1167 DONE (01/12)** : fiscal **#100** (`9ab5245` sur `dev` ; départ `31dd81f`), annonce #1107 avant le code.
+   La validation du client devient une pièce de la GED : `fiscal.depot.piece-archivee` v1 émet **`VALIDATION_CLIENT`**
+   (`pieceGed { pieceId, version, sha256 }`, sans `piece`) **au dépôt** `A_DEPOSER → DEPOSEE`, dans la transaction de
+   l'état et de la version scellée (D-1167-1 : une pièce par `(obligation, numero)`, la clé de la GED ; à la
+   consignation, ni `depotId` ni « la dernière fait foi ») ; `depotId` = le dépôt engagé de la version (port de D, lu) ;
+   rien sans engagement (le schéma exige `depotId`, D-1167-2), ni pour une référence libre, une mention, une pièce
+   périmée. Schéma inchangé ; aucune route ; `RegistreValidationsClient` inchangé. Node 24 : unitaires 300/301 suites,
+   4 629 ; e2e 18/18, 438 ; conformité 37/37, 245 ; mutations 21/21 ; pile `grp-c` saine, pilote : ligne `SENT` en 1 s,
+   lue sur Kafka. Verrou pris quatre fois (02:41 → 02:59, 03:00, 03:14 → 03:16, 03:18 → 03:19), rendu. D-1167-1 → 8
+   dans la fiche. **D prévenu** (forme exacte ; `ObligationsModule` instancie en lecture `MongoRegistreEngagementsDepot`
+   de D). Suivante : **STORY-1168** (`zone-franche-togo@1.1`, bilan).
+4. ✅ **STORY-1168 DONE (01/12)** : bilan **#197** (`cdb0f08`, `a64223b` sur `dev` ; départ `e9d89db`, inchangé jusqu'à
+   la fusion), annonce #1114 avant le code. **`zone-franche-togo@1.1`** (bump, `83413c4a…`) : la présentation de
+   `syscohada-revise@2.4` (cascade des sous-totaux corrigée en `@2.2`, 185/188 de `@2.3`, plan complet et 404/413/415 de
+   `@2.4`) et le paquet fiscal de la zone franche de `@1.0`, inchangé ; `@1.0` et les seize autres artefacts à l'octet.
+   Une entité en zone franche obtient une liasse **`valide: true`** (cas du ticket de 1118 ; entité aux quatre rubriques :
+   `AZ` 4 800 000, `BZ` = `DZ` = 6 550 000) ; témoin `@1.0` bloqué par `CASCADE_SOUS_TOTAUX`. Node 24 : unitaires
+   **376/376 suites, 12 978** (deux moitiés `--shard`), e2e **45/45, 3 592** ; mutations 9/9 ; verrou pris quatre fois
+   (03:49 → 04:51), rendu. D-1168-1 → 7 dans la fiche. **Geste de l'utilisateur** : déposer `@1.1` au catalogue et
+   l'octroyer aux organisations en zone franche (D-1168-6). **B prévenu** (ordre « d » : transcription du catalogue) ;
+   **D prévenu** (miroir de `dossier-service`, après 1171). Passation de bilan constatée. Suivante : **STORY-1104**.
+5. ✅ **STORY-1104 DONE (01/12)** : bilan **#198** (`7835d04` sur `dev` ; départ `a64223b`), annonce #1131 avant le code.
+   Le projet financé : pro forma (TTC lu, HT et TVA déduits au franc, `VALIDE`/`EXPIRE` calculé à la lecture), frais
+   annexes, apport (montant ou pourcentage, repère 20 %), montant demandé `CALCULE` ou `SAISI` (`montant` facultatif à la
+   création, D-1104-12) ; `BROUILLON → PRET` refusé `409 PROJET_INCOMPLET` (`details.manques`) ; prêt demandé proposé
+   d'office et lié au projet (`POST …/emprunts/depuis-projet`, 658 346 / 658 339 / 6 600 601) ; écritures du projet
+   conditionnelles sur sa révision. Le contrat des documents (D-1104-9) : dépôt multipart contrôlé sur les octets
+   (415/413/422, 20 Mio), historique `COURANT`/`REMPLACE`, aperçu PDF et images, téléchargement à l'octet ; octets rangés
+   **provisoirement dans bilan** (`fichiers_financement`, port `EntrepotDeFichiers`, D-1104-14) : `document-service` est
+   à D, qui ne range pas ce contrat (GED sous `ged`, 8 Mio, sans conversion) ⇒ **→ D** ouverte (D propose sa STORY-1213, id provisoire,
+   hors plan : à trancher par l'utilisateur) ; DOCX/XLSX en aperçu :
+   `422 APERCU_INDISPONIBLE` jusqu'à la conversion de D. Manifeste `financement` **0.3.0** (`b8246f2f…`) ⇒ **→ B**
+   (catalogue). Communs : plans C13 d'effacement et d'export. e2e neufs 45/45 ; Node 24 : unitaires 379 suites (13 027 réussis, 9 sautés ; première passe : les deux gardes de compte rouges, corrigées, rejouées vertes), e2e 46 suites (3 683 ; seconde passe des gardes : 726/726) ; mutations 27/27 tuées ;
+   `compose up` grp-c : sain (healthy, /health mongodb et kafka up, routes neuves 401 sans jeton, publiées dans l'OpenAPI) ; verrou pris deux fois (06:04 → 06:28, 06:28 → 06:31), rendu. D-1104-12 → 22 dans la fiche. **B et D prévenus.** Suivante :
+   **STORY-1105** (de 1 à 3 banques par demande, bilan).
+6. ✅ **STORY-1105 DONE (01/12)** : bilan **#199** (`5969124` sur `dev` ; départ `7835d04`), annonce #1141 avant le code.
+   De 1 à 3 banques par demande (`…/banques` : identifiants stables, `UEMOA_GENERIQUE` sans code, doublons, suggestion des
+   comptes 52 par le port `MouvementsBancairesDuDossier` — aucune source tant que B ne la sert pas, STORY-1144 —, relation
+   saisie jamais écrasée) ; le profil `ETABLIE`/`JEUNE` (`…/profil` : date de création projetée du dossier client, exercices
+   validés des jeux d'états, surcharge avec motif, figé à `PRET`) ; repère d'apport 30 % pour une jeune société ; `banque`
+   lu (déprécié), refusé à l'écriture `400 CHAMP_REMPLACE` ; migration au démarrage (éprouvée sur un vrai Mongo : deux démarrages, même résultat). Manifeste 0.4.0
+   (`9a7a9519…`). e2e neufs 22/22 ; Node 24 : unitaires 383 suites (13 101 réussis, 9 sautés), e2e 47 suites (3 726), sur l'archive LF de `6c798cf` (le second commit n'ajoute qu'un cas de test) ; mutations 29/29 tuées (une survivante, `every` → `some` du nom de la banque, tuée par un cas ajouté) ; `compose up` grp-c : sain, migration au premier démarrage, second démarrage identique, routes neuves 401 sans jeton et dans l'OpenAPI ;
+   verrou pris une fois (08:29 → 08:55), rendu. D-1105-9 → 20 dans la fiche. **B et D prévenus.** Suivante : **STORY-1106** (les garanties,
+   bilan).
+7. ✅ **STORY-1106 DONE (01/12)** : bilan **#200** (`90491ad` sur `dev` ; départ `5969124`), annonces #1149, #1153, #1155
+   avant le code et avant la fusion. Les garanties saisies par le cabinet (20 au plus) : décote par type (table de repli) ou
+   selon le patrimoine d'une caution, surchargeable, retour au défaut ; valeur retenue et couvertures déclarée et retenue au
+   franc (référence : 275 % / 197 %), repère du profil sur les sommes exactes ; la suggestion du gage n'écrit jamais rien ;
+   la pièce de chaque garantie (cible `GARANTIE` résolue, ou pièce du pro forma) ; `garanties` (texte) lu
+   (`garantiesTexteHerite`), refusé à l'écriture ; code neuf `VALEUR_HORS_TYPE` ; manifeste 0.5.0 (`e33ddb02…`). À la
+   demande de la session de groupe : **l'adaptateur HTTP réel des mois mouvementés des comptes 52** (STORY-1144 de B,
+   D-1106-23) et la raison **`MOUVEMENTS_NON_AUTORISES`** sur un 403 (repli gardé, warn ; D-1106-24) — **AC-2 de
+   STORY-1105 (« déduit sur la vraie comptabilité ») est couvert**. e2e neufs 29/29 ; Node 24 : unitaires 386 suites
+   (13 161 réussis, 9 sautés), e2e 48 suites (3 781) ; mutations 45/45 ; `compose up` grp-c sain, routes neuves 401 sans
+   jeton et dans l'OpenAPI ; verrou 10:33 → 10:43, rendu. D-1106-10 → 24 dans la fiche. **B prévenu** (SHA et 0.5.0 pour
+   la recopie), **D informé** (cible `GARANTIE`, pour sa 1213). Suivante : **STORY-1110** (bilan).
+8. ✅ **STORY-1110 DONE (01/12)** : bilan **#201** (`88bad83` sur `dev` ; départ `90491ad`), annonce #1159 avant le code.
+   La trésorerie mensuelle de la première année : douze mois depuis le mois d'acquisition sur le scénario retenu projeté
+   avec les emprunts du dossier ; activité lissée, camion et apport au mois d'acquisition (bornés par la projection),
+   prêts et échéances à leur date, arrondi sur décembre ; chaque décembre égal au franc au plan de financement annuel,
+   sinon `422 ECART_AVEC_LE_PLAN_ANNUEL` et une erreur journalisée (moteur injecté) ; export `.xlsx` en document `GENERE`
+   (`PIECE_EXIGENCE`) et aperçu **`TABLEAU`** relu des octets ; motif neuf `ACQUISITION_HORS_HORIZON` ; manifeste 0.6.0
+   (`86b6d8e8…`). La part d'exploitation du projet attend **1111** (`ventilationExploitation: EXERCICE_ENTIER`). Les cellules
+   de la maquette ne tenaient pas ses invariants : recalculées (avril 808 104, mai → nov. 149 758), invariants tenus
+   (765 910, 2 772 076, 2 006 166). e2e neufs 10/10 ; Node 24 : unitaires 389 suites (13 209 réussis, 9 sautés), e2e 49
+   suites (3 800) ; mutations 26/26 ; `compose up` grp-c sain, routes neuves 401 sans jeton et dans l'OpenAPI ; verrou
+   11:33 → 11:50, rendu. D-1110-10 → 21 dans la fiche. **B prévenu** (SHA et 0.6.0 pour la recopie), **D informé** (mode
+   `TABLEAU`, pour sa 1213). Suivante : **STORY-1111** (bilan).
+9. ✅ **STORY-1111 DONE (01/12)** : bilan **#202** (`98b0e8f`, `d32899b`, `afcc941` sur `dev` ; départ `88bad83`), annonces
+   #1167 et #1171 avant le code et avant la fusion. Les aides à la décision : hypothèses suggérées depuis l'historique validé
+   (sources, statuts ; charges fixes = marge brute − EBE ; maintenance `A_COMPLETER`, rien d'inventé) ; projection construite
+   depuis l'historique (les deux activités rangées au dossier, compilées au franc en un jeu du prévisionnel retenu d'office) ;
+   crédibilité (bornes incluses du côté favorable) ; montant soutenable (dichotomie au millier, `suivant` publié) et
+   ajustement réversible ; différé simulé sans écriture (traité en lecture par la garde, `LECTURE_SEULE` comprise) ;
+   prudent créé ou désigné, comparé avec les emprunts du dossier ; `verdict` des indicateurs ; la trésorerie mensuelle sert
+   `PROJET_DES_L_ACQUISITION` ; le simulateur du prévisionnel (une lecture, des projections en mémoire) ; manifeste 0.7.0
+   (`ac02bb8e…`). Référence recalculée sur le vrai moteur (D-1111-23) : CA et différé au franc de la fiche, soutenable
+   22 284 000, prudent −2 006 976 en 2027. e2e neufs 9/9 ; Node 24 : unitaires 391 suites (13 246 réussis, 9 sautés ; un
+   invariant OpenAPI rouge corrigé au 2e commit, rejoué vert), e2e 50 suites (3 846) ; mutations 37/38 (1 équivalente) ;
+   `compose up` grp-c sain, huit routes 401 sans jeton et dans l'OpenAPI ; verrou 13:08 → 13:23, 13:39 → 13:41,
+   13:47 → 13:52, rendu. D-1111-10 → 23 dans la fiche. **B prévenu** (SHA `afcc941` et 0.7.0 pour la recopie ; B avait
+   recopié 0.6.0 : catalogue #106). Suivante : **STORY-1109** (bilan).
+10. ✅ **STORY-1104 bis DONE (01/12)** : la suite de 1104 (D-L8C-2), sans nouvel identifiant et sans toucher au tracker.
+    Bilan **#203** (`4ae9150` sur `dev` ; départ `afcc941`) ; annonce #1175 avant le code. Ce qui change :
+    - les documents du financement sont rangés par `document-service` (STORY-1213 de D, `95a9466`), derrière le port
+      `EntrepotDeFichiers` ;
+    - le fournisseur se choisit par configuration (`DOCUMENT_SERVICE_URL` et un jeton de 32 caractères au moins ; sans
+      configuration, l'entrepôt provisoire) ;
+    - la lecture suit le fournisseur ;
+    - l'aperçu DOCX et XLSX est converti et relayé par `…/fichier?forme=apercu` (`503 CONVERSION_OCCUPEE` avec
+      `Retry-After`, `422 CONVERSION_ECHOUEE`) ;
+    - la reprise des octets de bilan se fait au démarrage, rejouable (`bilan-fichier:<fichierId>`, empreinte vérifiée,
+      morceaux retirés après l'écriture) ;
+    - le nom d'un fichier se lit en UTF-8.
+
+    Manifeste inchangé (0.7.0). Preuves :
+    - e2e de la suite 13 (projet 50/50) ;
+    - Node 24 : unitaires 393 suites (13 332 réussis, 9 sautés), e2e 50 suites (3 858) ;
+    - mutations 58/58 ;
+    - **pile grp-c avec bilan et document-service réels : 25/25** (reprise de 2 fichiers dont un `REMPLACE`, lecture à
+      l'identique, vrais PDF convertis par LibreOffice, redémarrage sans doublon, 0 jeton dans les journaux).
+
+    Verrou :
+    - 14:40 → 15:17 pour la pile : la première construction de l'image de D, avec LibreOffice, a porté la prise au-delà
+      des 30 min ;
+    - 18:44 → 18:48 et 19:06 → 19:11 pour Node 24 ;
+    - rendu par `trap` ; aucun conteneur `grp-c` ne reste.
+
+    D-1104-23 → 30 dans la fiche. **D prévenu** (SHA) ; **B** consulté sur la migration (feu vert).
+    Suivante : **STORY-1109** (bilan).
+
+11. ✅ **STORY-1109 DONE (01/12)** : bilan **#204** (`487d70c` sur `dev` ; départ `4ae9150`) ; annonces #1184 et #1191
+    avant le code et avant la fusion. Les documents générés du dossier : six modèles remplis avec les données (blocs à
+    compléter, deux brouillons par bloc tirés d'une table, **sans IA**, invariant), questionnaire de la jeune société
+    (75 600 000 / 18 900 000 / 15 000 000 / 3 900 000), identité de l'entreprise saisie (NIF, RCCM, régime, activité,
+    ville, dirigeant), Word écrit par le module et PDF par `pdfkit` (aucune dépendance neuve), rangés `GENERE` chez
+    document-service, aperçu du Word par son PDF, version modifiée redéposée (`MODIFIE`), historique, `409
+    VERSION_MODIFIEE_EXISTE` ; manifeste 0.8.0 (`64813613…`). Preuves :
+    - Node 24 : e2e 51 suites (3 913 ; comptes de contrôleurs corrigés au 2e commit, rejoués 729/729 (2 suites)),
+      unitaires 1/2 199 suites, 2/2 199 suites (5 455 réussis, 3 sautés) ;
+    - mutations 39/39 tuées ;
+    - **pile grp-c avec document-service réel : 30 contrôles OK** (le Word généré converti par LibreOffice ; un 31e
+      contrôle mal écrit, nommé dans la fiche) ; 0 jeton dans les journaux.
+
+    Verrou : 20:22 → 20:43, 20:43 → 20:48, 21:06 → 21:09 (Node 24, après la fenêtre de B) ; B est passé entre deux passes (consigne d'équité). D-1109-12
+    → 28 dans la fiche. **B prévenu** (SHA et 0.8.0 pour la recopie). Question au PO D-1109-23 (projection d'une
+    jeune société). Suivante : **STORY-1085** (bilan).
+
+12. ✅ **STORY-1085 DONE (01/12)** : bilan **#205** (`174d6bb` sur `dev` ; départ `487d70c`) ; annonce #1196 avant le code
+    et avant la fusion. Ce que la banque exige : **version 1.0 du référentiel `exigences-bancaires-uemoa`** publiée par
+    bilan (D-L8-3, `[ASSUMPTION]` à relire par une banque, 32 exigences, quatre banques) derrière le port
+    `SourceDesExigencesBancaires` (AP-50 l'alimentera) ; version gardée par chaque banque ; six statuts par banque,
+    validités (`dateDocument`), pièces du dossier client lues chez document-service (jeton du membre), sans objet saisi,
+    message et demande au client (rien d'envoyé par le serveur), `PRET` refusé `EXIGENCES_BANCAIRES_INCOMPLETES`, pièces
+    jointes de la lettre de demande par banque (remplace D-1109-24) ; manifeste 0.9.0 (`1eb2b441…`). Preuves :
+    - Node 24 : e2e 52 suites (3 951) sur `aeb380b`, puis 5 suites rejouées sur `a8fc958` (824) ; unitaires 1/2 200 suites (7 943 réussis, 6 sautés), 2/2 200 suites (5 485 réussis, 3 sautés) ; invariant de portée 7/7 ;
+    - mutations 53/53 tuées (51 de la passe, dont une survivante tuée par un test ajouté, plus l’étiquette de D-1085-17) ;
+    - **pile grp-c avec document-service réel : 26/26 contrôles OK (statuts lus chez D avec le jeton du membre, dépôts rangés chez D, CNSS expirée puis remplacée, octets relus à l’identique, lettre signée par banque, PRET refusé par banque ; 0 jeton dans les journaux) ; une première passe a relevé le « : » refusé par D (D-1085-17)**.
+
+    Verrou : 22:15 → 22:27 (Node 24, passe 1), 22:30 → 22:41 (passe 2 et pile), 23:03 → 23:06 (pile), 23:11 → 23:19 (passe finale) ; B et D sont passés entre les passes ; rendu par `trap`, aucun conteneur `grp-c`. D-1085-1 → 17 dans la fiche. **B prévenu** (SHA et 0.9.0 pour la recopie). **→ D** ouverte
+    (e-mail de la demande de pièces, après le lot 8). Suivante : **STORY-1086** (bilan).
+
+13. ✅ **STORY-1086 DONE (02/12)** : bilan **#206** (`599f723` sur `dev` ; départ `174d6bb`) ; annonce #1206 avant le code
+    et avant la fusion. Le dossier pour la banque, un par banque : PDF et Excel rendus par bilan (synthèse d'une page,
+    points forts et de vigilance tirés de règles, sans IA, historique et analyse, prévisionnel, trésorerie mensuelle si
+    exigée, plan de financement, échéancier, garanties, note ou plan, annexe prudente, pièces jointes de la banque,
+    mention de responsabilité en pied de chaque page), rangés chez document-service ; figer la génération relue
+    (droit `valider`) ; périmée par l'empreinte des données ; `PRET` → `REMIS` exige une version figée à jour ;
+    manifeste 0.10.0 (`00a70ca2…`). Preuves :
+    - Node 24 : e2e 53 suites (3 981) ; unitaires 1/2 201 suites (7 975 réussis, 6 sautés), 2/2 201 suites (5 484
+      réussis, 3 sautés) ; invariant 7/7 ; rejeu final sur `4017326` : e2e 4 suites (863), unitaires du module 37 suites ;
+    - mutations 42/42 tuées (3 survivantes de la passe tuées par des tests ajoutés) ;
+    - **pile grp-c avec document-service réel : 22/22 contrôles OK** (aperçu PDF et Excel relus chez D, octets
+      identiques, figer refusé par banque, périmée puis régénérée) ; 0 jeton dans les journaux.
+
+    Verrou : 00:29 → 00:44, 00:44 → 00:59, 01:00 → 01:02, 01:28 → 01:32 (rejeu final, après la fenêtre de D) ; B et D sont passés entre les passes ; rendu par
+    `trap`, aucun conteneur `grp-c`. D-1086-1 → 19 dans la fiche. **B prévenu** (SHA et 0.10.0 pour la recopie).
+    D-1086-14 (AC-3, l'analyse dans les exports des états) à placer. Suivante : **STORY-1107** (bilan).
+
+14. ✅ **STORY-1107 DONE (02/12)** : bilan **#207** (`fdda198` sur `dev` ; départ `599f723`) ; annonce #1221 avant le code
+    et avant la fusion. Le suivi banque par banque : remise (date, interlocuteur), compléments demandés puis fournis,
+    comité, réponse (accord, refus motivé, contre-proposition) et son offre calculée par l'échéancier de 1084 ;
+    comparatif au franc (coût total, coût pour 1 000 000, reste à financer, la moins chère) ; choix du client en une
+    écriture, puis son annulation. `REMIS`, `ACCORDE`, `REFUSE` et `DECAISSE` deviennent des effets du suivi
+    (`TRANSITION_PAR_BANQUE`). La remise exige la version figée à jour de CETTE banque, et le suivi est archivé avec la
+    version. Manifeste 0.11.0 (`e7835d41…`). **D-1107-13 (réponse de B : centimes)** : les montants lus des états
+    sont rendus en francs à la frontière du module, par une seule unité qui importe `EXPOSANT_RENDU` ; deux
+    trésoreries gagnent le franc des arrondis. La liste des routes touchées est dans la fiche. Preuves :
+    - Node 24 : e2e 53 suites (4 040) ; unitaires 1/2 et 2/2, 203 et 202 suites ; invariant 7/7 ; rejeu final sur
+      `58b7340` (e2e 4 suites, 922 ; unitaires 1/2, 203 suites) ;
+    - mutations 34/34 tuées (2 survivantes tuées par des tests ajoutés), 25/25 pour l'unité des montants ;
+    - **pile grp-c avec document-service réel : 26/26 contrôles OK** (lettre de la banque rangée chez D et relue, comparatif
+      au franc, choix, deux choix simultanés dont un seul passe, piste d'audit) ; 0 jeton dans les journaux.
+
+    Verrou : 03:28 → 03:39, 03:41 → 03:55, 04:03 → 04:14 ; libre à chaque prise ; B l'a pris à 04:14. Rendu par
+    `trap`, aucun conteneur `grp-c`. D-1107-1 → 26 dans la fiche. **B prévenu** (annonce des communs, puis SHA et
+    0.11.0 pour la recopie). Suivante : **STORY-1108** (bilan).
+
+15. ✅ **STORY-1108 DONE (02/12)** : bilan **#208** (`d3ffbde` sur `dev` ; départ `fdda198`) ; annonce #1228 avant le code.
+    Les conditions de l'offre retenue sont lues depuis l'offre sans migration, puis ajoutées, levées une à une avec leur
+    pièce (cible `CONDITION`, rangée chez document-service) ou un motif, et rouvertes. Une levée verrouille le choix du
+    client. Le décaissement est refusé tant qu'une condition reste ouverte (`CONDITIONS_OUVERTES`) et borné au montant
+    accordé ; il fait passer la banque et le dossier `DECAISSE` en une écriture et publie la première échéance
+    (01/05/2026, 573 958). Manifeste 0.12.0 (`40197787…`). D-1108-1 → 22 dans la fiche. Preuves :
+    - Node 24 : e2e 53 suites (4 062) ; unitaires 1/2 et 2/2, 203 suites chacune ; invariant 7/7 ;
+    - mutations 35/35 (2 survivantes tuées par des tests ajoutés) ;
+    - **pile grp-c avec document-service réel : 23/23** (pièce rangée chez D, vue, relue, remplacée ; deux
+      décaissements simultanés dont un seul passe ; piste d'audit) ; 0 jeton dans les journaux.
+
+    Verrou : 04:52 → 05:03, 05:19 → 05:30 ; D est passé entre les deux. Rendu par `trap`, aucun conteneur `grp-c`.
+    **B prévenu** (annonce, puis SHA et 0.12.0 pour la recopie). Ensuite : l'**AC-3 de 1086** (PR séparée sur
+    `modules/bilan/export`, annoncée dans « ⚠ Communs »), puis **STORY-1089** (fondation de cabinet-service).
+
+16. ✅ **STORY-1086, AC-3 livré (02/12)** (D-1086-14, amendement « AC-3 livré » de la fiche, D-1086-20 → 24) : bilan
+    **#209** (`6e58956` sur `dev` ; départ `d3ffbde`) ; fichiers communs `modules/bilan/export` avec l'accord de B,
+    annoncés avant la fusion (docs #1233). Ajout seul :
+    - l'analyse du même jeu se pose après les sections de la liasse, qui ne changent pas : ratios et délais en texte,
+      puis montants en colonne `MONTANT` ;
+    - `montant.ts` reste le seul diviseur ;
+    - une analyse en échec ne fait pas échouer l'export ;
+    - le prévisionnel, les routes et le contrat ne changent pas.
+
+    Preuves : Node 24, unitaires du module bilan 270 suites (11 559), e2e export, audit, portée et OpenAPI 4 suites
+    (693) ; mutations 21/21. Verrou 05:58 → 06:12. **B prévenu** (SHA ; rebase avant 1163). Le tracker ne change
+    pas (1086 est déjà `done`). Suivante : **STORY-1089** (fondation de cabinet-service).
+
+17. ✅ **STORY-1089 DONE (02/12)** : `prospera-cabinet-service` (neuf) **#1** (`dev` `2ddbaa0` ; premier commit `f51400b`
+    poussé sur `main`, `dev` tiré de `main`), annonce #1240 avant le code (`main` `2af14fa`). Le socle : chaîne de gardes
+    globale, état publié, droits hors du jeton, portée du dossier projetée de `dossier.*`, outbox et relais à bail,
+    consommateurs supervisés, santé Kafka bornée à 5 s, OpenAPI, Node 24, port **3421**, README (mode d'emploi pour D).
+    Le module `missions` (M39, manifeste 0.1.0) : catalogue (TVA au franc, demi supérieur), réglages de facturation,
+    modèle de lettre copié de la base 2026.1 (AP-52, « à relire »), missions sous le dossier et avenants, lettre PDF
+    figée à l'envoi puis signée, lien d'acceptation public (code SMS, 7 jours, usage unique, trois essais), scan signé,
+    fait `missions.mission.signee@1` dans la transaction de la signature. D-1089-1 → 26 dans la fiche.
+
+    Preuves : Node 24, unitaires 24 suites (310), e2e sur vrai MongoDB 9/9, lint, tsc, build ; `compose up` healthy en
+    10 s ; scénario de bout en bout `grp-c` **20/20** (fait lu sur Kafka, conforme au schéma) ; mutations 27/27. Verrou
+    07:49 → 07:55, 08:12 → 08:14, 08:23 → 08:26, rendu. **D prévenu** (SHA, mode d'emploi, trois demandes) ; **B
+    prévenu** (recopie de `missions` 0.1.0, à la fin de sa 1160). Aucun réglage GitHub touché. Suivante : **STORY-1090**.
+
+18. ✅ **STORY-1090 DONE (02/12)** : `prospera-cabinet-service` **#2** (`dev` `3730fcd`), annonce #1249 avant le code
+    (`main` `1c3e24d`), amendée par #1250 (`main` `dd43ec0`). Les factures d'honoraires (dossier `honoraires`, sous la garde
+    et le manifeste `missions` 0.2.0) : brouillons depuis la mission signée, émission `HON-AAAA-NNNNNN` sans trou (lot tout
+    ou rien), PDF figés, avoirs `AVO-` et crédit du client, paiement saisi réparti, paiements par lien, compte du cabinet
+    et lien de paiement (jeton relayé, aucun compte de Money Vibes), échéances d'abonnement, synthèse. Trois faits publiés,
+    un consommé. D-1090-1 → 23 dans la fiche.
+
+    Preuves : Node 24, unitaires 26 suites, 336 tests, e2e sur vrai MongoDB 18/18 (deux suites, dont 9 pour 1090) (10 émissions simultanées : 10 numéros consécutifs),
+    lint, tsc, build ; `compose up` healthy ; scénario `grp-c` **19/19** (trois faits lus sur Kafka, paiement par lien
+    rejoué) ; mutations 26/26. Verrou 09:37 → 09:47 et 10:16 → 10:19 (deux passes ; la première a trouvé deux défauts de test e2e et une fin de ligne CRLF, corrigés), rendu. **D prévenu** (SHA ; 1181 → 1183 ; libellés des droits) ; **B
+    prévenu** (SHA ; recopie des trois schémas et de `missions` 0.2.0). Aucun réglage GitHub touché. Suivante :
+    **STORY-1091**.
+
+19. ✅ **STORY-1091 DONE (02/12)** : `prospera-paie-service` (neuf) **#1** (`dev` `c3d1f3a` ; premier commit `d2ff8ba`
+    poussé sur `main`, `dev` tiré de `main`), annonce #1255 avant le code (`main` `566a792`). Le socle de cabinet-service
+    repris (gardes, état publié, droits hors du jeton, portée, outbox, santé bornée, Node 24, port **3422**) ; le module
+    `paie` (M41, manifeste 0.1.0) : salariés chiffrés au repos (champs-sensibles v1, `PAIE_TROUSSEAU` obligatoire), numéro
+    CNSS masqué et affichage tracé, périodes `AAAA-MM` (reprise « chaque mois », prorata des jours calendaires, salaire du
+    mois), éléments, import CSV avec erreurs ligne par ligne, clôture par l'associé, rappel sur la période suivante ;
+    référentiel social lu au paquet fiscal du Togo (copie `8da471cc`, bloc `cnss`, D-L8-4 : majorations et durée légale
+    `A_COMPLETER`, 422 `REFERENTIEL_SOCIAL_INCOMPLET`). D-1091-1 → 26 dans la fiche.
+
+    Preuves : Node 24, unitaires 24 suites, 267 tests, e2e sur vrai MongoDB 13/13, lint, tsc, build ; `compose up` healthy ; scénario
+    `grp-c` **16/16** (base brute sans donnée personnelle, journaux propres) ; mutations 36/36 + 8/8. Verrou 11:12 → 11:17, 11:18 → 11:19 et 11:22 → 11:25 (trois passes ; la deuxième a trouvé deux mutations survivantes des services, tuées par un test de la course et un cas e2e),
+    rendu. **D** a servi les droits `paie:*` (auth #64, `46731c1`) ; **B prévenu** (SHA, recopie de `paie` 0.1.0, groupée).
+    Aucun réglage GitHub touché (branche par défaut `main`, à confirmer par l'utilisateur). Suivante : **STORY-1092**.
+
+20. ✅ **STORY-1092 DONE (02/12)** : `prospera-paie-service` **#2** (`dev` `a4e8346`) et `prospera-fiscal-service` **#101**
+    (`dev` `98fe039`), annonce #1264 avant le code (`main` `cc45555`). Le bulletin du mois : brut composé par la paie,
+    cotisations et retenue par la **copie épinglée du calcul fiscal de 348** (un seul calcul, FE-145 écart 3), référentiel
+    de la période (cinq éléments de la retenue ; durée légale et majorations : forme proposée à AP-53, toujours à compléter),
+    mise en attente nommée et `422 REFERENTIEL_SOCIAL_INCOMPLET { element, salarieIds }` à la clôture ; clôture
+    transactionnelle : numéros `BUL-AAAA-MM-<code client>-NNNN`, PDF et livre PDF et Excel chiffrés au repos, **premier
+    fait de la paie `paie.periode.cloturee@1`** (manifeste 0.2.0), base de rémunération envoyée au fiscal par une route de
+    service (`IMPORT`, `constitueePar: paie-service`, ni nom, ni matricule, ni numéro CNSS, ni contrat), rejouable sans
+    doublon. Avantage en nature au brut, hors du net (écart à FE-145 AC-6, dit à A). D-1092-1 → 27 dans la fiche.
+
+    Preuves : Node 24, paie unitaires 27 suites, 292 tests, e2e Mongo réel 15/15, lint, tsc, build ; fiscal 1044 + e2e
+    41/41 ; `compose up --wait` paie et fiscal sains ; scénario `grp-c` **18/18** avec le fiscal réel (cas de référence
+    FE-145 sur le vrai service, base IMPORT relue, fait lu sur Kafka) ; journaux 0 donnée personnelle ; mutations 30/30,
+    9/9 (services) et 10/10 (fiscal). Verrou 13:05 → 13:15 et 13:21 → 13:24 (deux prises plus tôt rendues aussitôt : chemins
+    de Git Bash dans le script), rendu. **B prévenu** (forme du fait, SHA ; STORY-1145 peut partir ; recopie de `paie`
+    0.2.0, groupée). Aucun droit neuf. Suivante : **STORY-1170**.
+21. ✅ **STORY-1170 DONE (02/12)** : `prospera-paie-service` **#3** (`dev` `86f1c7d`), annonce #1273 avant le code (`main`
+    `7b20079`). Les ordres de virement des salaires, **produits et jamais exécutés** (doctrine de 341) : le fichier des
+    virements pour la banque et la liste Mobile Money d'une période clôturée (CSV `;`, BOM, CRLF), au net à payer des
+    bulletins figés, coordonnées du salarié bénéficiaire lues à la fiche au moment de la production ; figés (SHA-256),
+    chiffrés au repos, versionnés (mêmes octets ⇒ même version ; coordonnée corrigée ⇒ version suivante) ; jamais un ordre
+    faux (409 avant la clôture, 422 `COORDONNEES_DE_PAIEMENT_MANQUANTES` nommé sans valeur, 422 `RIEN_A_VIRER`, 409
+    `PRODUCTION_CONCURRENTE`) ; garde structurelle « aucune exécution » (routes, dépendances, client de paiement, accès
+    bancaire du payeur). Manifeste `paie` 0.3.0 (trois lectures), aucun fait, aucun droit neuf. D-1170-1 → 16 dans la fiche.
+
+    Preuves : Node 24, unitaires 29 suites, 309 tests, e2e Mongo réel 16/16, lint, tsc, build ; `compose up --wait` sain ;
+    scénario `grp-c` **15/15** (somme = net du livre, fichiers servis à l'octet, version 2 après correction) ; journal 0
+    donnée du banc ; mutations 22/22 (domaine, garde) et 11/11 (service). Verrou en trois passes (dernière jusqu'à
+    14:38), rendu. **B prévenu** (recopie de `paie` 0.3.0, groupée). Suivante : **STORY-1208** (parrainage,
+    `prospera-paiement-service`, worktree `_wt-c-paiement`).
+22. ✅ **STORY-1208 DONE (02/12)** : `prospera-paiement-service` **#130** (`dev` `d20459e`), annonces avant le code et
+    avant la fusion (#1277 `1a67a83`, #1279 `d45df77`, #1282 `e4cccdb`). Le code de parrainage de chaque cabinet,
+    `PRÉFIXE-SOUCHE[-n]` (`FONDATEUR-DIALLO`, mots génériques retirés, suffixe à la collision), unique (deux index
+    uniques), stable une fois attribué ; attribué par la **veille des codes** à toute organisation du read-model
+    `OrgIdentite` (cabinets existants au premier tour, créés dans la minute ; plateforme exclue) et à la demande
+    (`GET /v1/parrainage/mon-code` : code, lien `?parrainage=`, programme en vigueur) ; **programme daté et versionné**
+    en ajout seul (version 1 amorcée : `FONDATEUR`, 3, 1, 30, 12, au 27/11), publié par l'équipe commerciale
+    (`GET|POST /v1/parrainage/programmes`, surface plateforme, `parrainage:gerer`). Aucun fait, aucun manifeste.
+    Trois fichiers communs (app.module, inventaire des surfaces plateforme, porteurs de minuterie), annoncés. Les
+    gardes de B ont imposé `delaiAvantValidationJours` (AC-4 : aucun `rembours`) et la lecture de la plateforme par
+    sa porte. D-1208-1 → 16 dans la fiche.
+
+    Preuves : Node 24, 364 suites, 5 080 tests ; conformité MongoDB réel 7/7 (concurrence) ; lint, tsc, build ; pile
+    de 976 + 1208 saine, recette `grp-c` **30/30** ; journal 0 erreur ; mutations 46/46. Verrou 15:32 → 15:56 et
+    16:20 → 16:26, rendu. **D a servi `parrainage:gerer`** (auth #66, `5173e39`). **B prévenu** (communs, SHA ; rien
+    à recopier). Suivante : **STORY-1209** (même worktree `_wt-c-paiement`, laissé en HEAD détachée sur `origin/dev`).
+
+23. ✅ **STORY-1209 DONE (06/12)** : `prospera-paiement-service` **#131** (`dev` `ca06a94`), annonce avant le code
+    (#1286 `720867e`). Le code saisi à la création du compte, ou ajouté jusqu'au premier paiement : l'écran garde le
+    code (lien ou champ) et le dépose à la première session du compte, `POST /v1/parrainage/rattachement { code }`, sans
+    toucher `auth` (l'inscription ne rend aucun jeton, `identity.org.created` n'a aucun champ libre) ; le filleul est
+    **hors du gate d'AD-16** par une exception énumérée (accord de B, trois conditions tenues par des gardes :
+    organisation du jeton, un seul parrain, débit borné et refus sans énumération) ; `GET mon-parrain` ; la console
+    rattache, motivé (`POST rattachements`, `parrainage:gerer`) et lit la piste des gestes. Refus nommés, l'état du
+    filleul dit avant le code. « Premier paiement » = première échéance d'abonnement soldée, lue par les portes de B
+    (`CreancesProjetees`, `SoldesDeCreances`). Le parrainage naît `EN_ATTENTE`, programme figé. D-1209-1 → 16.
+
+    Preuves : Node 24, 367 suites, 5 130 tests ; conformité MongoDB réel 9/9 (dix rattachements concurrents : un parrain) ; lint, tsc,
+    build ; pile de 976 + 1208 saine, recette `grp-c` **26/26** ; journal 0 erreur ; mutations 33/33. Verrou 21:29 → 21:40 et 21:55 → 22:00,
+    rendu. **B prévenu** (communs avant le code, SHA à la fusion). Ouverts : bandeau public (question au PO), même NIF
+    (source à B). Suivante : **STORY-1210** (même worktree `_wt-c-paiement`, laissé en HEAD détachée sur `origin/dev`).
+
+24. ✅ **STORY-1210 DONE (07/12)** : `prospera-paiement-service` **#132** (`dev` `a9b95fc`), annonce avant le code
+    (#1294 `222e254`). Le parrainage validé : le premier paiement d'un cabinet est daté par le fait
+    `paiement.abonnement.echeance.encaissee` (consommateur `paiement-parrainage`, projection d'une ligne par cabinet, la
+    date la plus ancienne gardée) ; à J+30 (délai du programme figé), lus par les portes de B, un contrat résilié, un
+    avoir qui annule toute la première échéance ou un versement contre-passé l'annulent (motif nommé), sinon `VALIDE` ;
+    un rattachement postérieur au premier paiement s'annule ; transitions une seule fois (écritures conditionnelles),
+    veille des validations inscrite aux minuteries ; la console lit tous les parrainages et annule, motivé, un parrainage
+    en attente ; la vue du filleul dit sa validation prévue et son mois offert, acquis au premier paiement (posé par
+    1211). D-1210-1 → 16 ; question au PO : l'avoir partiel (défaut : n'annule pas).
+
+    Preuves : Node 24, 371 suites, 5 219 tests ; conformité MongoDB réel 15/15 (rejeu dans le désordre, cinq veilles et
+    l'équipe : une transition) ; lint, tsc, build ; pile de 976 + 1208 + 1210 saine, recette `grp-c` **37/37** ; journal
+    0 erreur ; mutations 68/68. Verrou 06/12 22:38 → 07/12 00:00 et 07/12 17:59 → 18:04, rendu. **B** : communs acceptés
+    sous une condition (le rejeu ne change rien, D-1210-14, tenue et prouvée), SHA envoyé. Coupure par la limite d'usage
+    le 06/12 au soir, reprise le 07/12 sur la branche poussée. Suivante : **STORY-1211** (même worktree
+    `_wt-c-paiement`, laissé en HEAD détachée sur `origin/dev`).
+
+25. ✅ **STORY-1211 DONE (07/12)** : `prospera-paiement-service` **#133** (`dev` `010c0e5`), annonces avant le code
+    (#1300 `83d925c`, #1301 `d9536f7`). L'abonnement du parrain se prolonge seul : un parrainage `VALIDE` ajoute les
+    mois du programme figé à la prochaine échéance du parrain, une fois, par le cas d'usage commun
+    `ProlongerLeContrat` (mise à jour conditionnelle dans une `EcritureDArgent`, une prolongation par origine et
+    référence, course avec la génération relue trois fois au plus) ; plafond de l'année civile UTC sous un compteur
+    (un reste est crédité, « plafond atteint ») ; un parrain suspendu garde son crédit ; le mois du filleul se pose
+    sur son contrat ; fait `paiement.abonnement.prolonge@1` (outbox, → B licence, → D notification) ; `mes-filleuls`,
+    `mes-mois`, filtre « plafond atteint » de la console. D-1211-1 → 19 ; deux questions au PO (défauts appliqués).
+
+    Preuves : Node 24, 376 suites, 5 292 tests (5 290 passés, 2 ignorés d'origine) ; parrainage et invariants 54 suites 857/857 ; conformité MongoDB réel 22/22 (cinq
+    instances : une prolongation ; trois veilles : jamais au-delà du plafond) ; lint, tsc, build ; pile de 976 + 1208 +
+    1210 saine, recette `grp-c` **34/34** ; journal 0 erreur ; mutations 64/65 + 1 équivalente (D-1211-18). Verrou
+    rendu par `trap`, aucun conteneur `grp-c`. « ⚠ Communs » **fusionné**, « ⚠ Contrats » **publié**. **B** : communs
+    acceptés sous quatre conditions (D-1211-13 → 16), tenues ; un huitième avant la fusion (la garde fermée
+    `piste-opposable`, D-1211-19), sans opposition ; SHA envoyé ; signalé : l'index unique partiel du contrat jamais
+    posé (nom `organizationId_1` en double), B le corrige après la fusion — **ouvert : ← B : retirer D-1211-17 après le
+    correctif d'index de B** ; recopie du manifeste `paiement` 1.6.0 au catalogue,
+    ouverte. **D** : SHA envoyé pour la notification, ouverte. Trois sous-sessions (deux arrêts imposés, reprise sur la
+    branche poussée).
+
+## Réponses aux demandes reçues — lot 8
+
+- **← D (07/12, MNV-1188 : canal de notification en minuscules dans cabinet-service)** — **servie (07/12)** :
+  cabinet #3, `dev` `e459ba2` ; l'appel à notification envoie `email` et `sms`, le domaine garde `EMAIL` et `SMS`
+  (D-1089-27, fiche 1089 « Correctif du canal »).
+- **← A (29/11, FE-145, STORY-1091 et 1092)** — **servie par 1092 (02/12)** pour les points restants : (1) barème et
+  méthode mensuelle portés `A_CONFIRMER` au référentiel et au bulletin ; (2) un seul calcul : copie épinglée de
+  `calcul-social.ts` (D-1092-1) ; les retenues d'avantages en nature (Art. 26, 3°) restent hors calcul ; (3) plancher du
+  SMIG appliqué au mois partiel, règle de 348, à confirmer (D-1092-6) ; (4) la fiscalité reçoit le nombre de personnes à
+  charge seul (D-1092-14) ; (5) numéro à la clôture, PDF et livre PDF et Excel figés avec empreinte (D-1092-8, 9). Écart
+  à l'AC-6 de FE-145 : l'avantage en nature entre au brut et sort du net (D-1092-5). Servie d'abord en partie par 1091 (02/12), réponse point par point en
+  D-1091-19 : (1) barème et méthode du mois avec 1092, statut porté ; (2) un seul calcul : 1092 (copie épinglée de
+  `calcul-social.ts` recommandée) ; (3) mois partiel : prorata des jours calendaires, modifiable (D-1091-11), plancher du
+  SMIG avec 1092 ; (4) `personnesACharge` gardé en nombre seul (D-1091-6) ; (5) numéro, PDF et livre : 1092. Contrat :
+  routes sous `/api/v1/paie`, celles d'un salarié ou d'une période sous le dossier (D-1091-5) ; refus nommés dans la fiche.
+- **← A (30/11, AP-50 → AP-53) point 3** — **servie en partie par 1091 (02/12)** : la paie lit le référentiel par un port
+  (`ReferentielSocial`), aujourd'hui le paquet fiscal (empreinte rendue avec chaque lecture, D-1091-16), aucun taux dans le
+  code ; `social-tg` et le nom gardé au bulletin clôturé : avec 1092 et AP-53.
+- **← A (29/11, FE-144, STORY-1089 et 1090)** — **servie en partie par 1089 (02/12)** : (1) règles publiées : TVA par ligne
+  au franc, demi supérieur (`(HT × taux + 50) div 100`), résumé des honoraires par cadence (D-1089-7, 19) ; le reste
+  (imputations, échéance d'abonnement, lot) avec 1090 ; (2) le fait `missions.mission.signee@1` (D-1089-15 ; consommation
+  par dossier-service demandée à D) ; (3) la lettre en PDF figé (octets et SHA-256) rendue par cabinet-service (D-1089-11) ;
+  la facture avec 1090. Contrat : routes sous `/api/v1/cabinet`, celles d'une mission **sous le dossier** (D-1089-6), refus
+  nommés dans la fiche (D-1089-12).
+- **← A (30/11, AP-50 → AP-53) point 2** — **servie par 1089 (02/12)** : cabinet-service lit la version de base (2026.1,
+  copie datée par un port que la console alimentera), garde la version de base et celle du modèle du cabinet dans chaque
+  lettre figée, sert la liste des vingt informations (`GET /cabinet/modele-lettre/informations`) et refuse une
+  information inconnue (D-1089-9).
+- **← B (2026-12-02) : l'unité des montants de la liasse** (question de C, STORY-1086) — B : ce sont des **unités
+  mineures** (× 10², `EXPOSANT_APPLIQUE` = 2 dans balance-service, `EXPOSANT_RENDU` = 2 dans bilan, D-490-5).
+  ✅ **Appliquée par STORY-1107 (D-1107-13)** : le module `financement` convertit une seule fois, aux ports qui lisent le
+  Bilan.
+- **← A (2026-11-30, bloc console AP-50 → AP-53, point 1) : publier la version 1 des exigences bancaires et la lire** —
+  ✅ **servie par STORY-1085** (bilan #205, `174d6bb`) : la 1.0 « banque générique UEMOA » est une donnée datée de bilan
+  (`exigences/referentiel-v1.ts`), lue par le port `SourceDesExigencesBancaires` ; un dossier garde la version lue à
+  l'ajout de la banque. Conditions confirmées : `SI_MATERIEL`, `SI_CA_A_JUSTIFIER` ; `SI_JEUNE_SOCIETE` devient
+  `SI_DISPONIBLE` (D-1085-4). Libellés « exercice N-1 » rendus avec l'année. Restent à la console (A, B) : le référentiel
+  éditable au catalogue et l'adaptateur qui remplacera `ExigencesPublieesParBilan`.
+- **← B (2026-12-01, STORY-1147, catalogue #94, journal de B « Demandes » #1110) : le manifeste `declarations` 1.1.0
+  refusé par C7** (`MANIFESTE_INVALIDE`, « droit hors du module » : ses droits `fiscalite:declaration:*`, D-979-47) —
+  ✅ **servie par B** (ordre « c » de son lot 8, suite de STORY-979 : catalogue **#96**, `dev` `19b9763` ; annonce
+  stories #1116, `main` `6b1c198`, livraison `a0fa211`) : C7 accepte le préfixe rattaché au module par
+  `MODULES_DU_PREFIXE`, `declarations` 1.1.0 recopié, divergence retirée. Texte d'origine :
+  **décision de la session de groupe de C : voie (b)**, amender C7 chez B. Le manifeste **garde**
+  `fiscalite:declaration:*` : ce sont les codes que la garde du fiscal vérifie et qu'auth attribue (auth #52) ; revenir à
+  `declarations:*` (voie a) casserait la garde ou demanderait un second jeu de droits. Forme proposée : C7 accepte un
+  droit dont le **préfixe est rattaché au module** par une table fermée `MODULES_DU_PREFIXE` (`fiscalite` →
+  `declarations`, `fiscalite`) ; tout autre préfixe étranger reste refusé. En attendant, la 1.0.0 reste au catalogue avec
+  la divergence déclarée (`divergences.json`). **B l'a acceptée et placée lui-même** (D-L8B-2 : suite de STORY-979, ordre
+  « c » de son lot 8, avant STORY-1148), puis recopie de `declarations` 1.1.0 au catalogue ; **B prévient C à la fusion**.
+  Rien à faire chez C d'ici là (le fiscal ne lit pas le catalogue pour ses droits).
+
+## ⚠ Communs — lot 8
+
+- **2026-12-07 (STORY-1211), ANNONCÉ avant le code et la fusion** — `prospera-paiement-service` (à B ; C y tient `modules/parrainage` et `domain/parrainage`, D-L8-13) : **sept fichiers communs** (le septième, `src/modules/abonnements/schemas/prolongation.schema.ts`, ajouté le 07/12 pour la condition 2 de B, D-1211-14), la prolongation d'un contrat (D-L8-13, D-1211-1, D-1211-2) : **`src/domain/abonnement/prolongation.ts`** (neuf, pur : n mois ajoutés à une échéance, quantième rabattu, bornes 1 → 24, origines fermées `PARRAINAGE_PARRAIN`, `PARRAINAGE_FILLEUL`) ; **`src/application/abonnements/prolonger-le-contrat.usecase.ts`** (neuf, et sa spec : lit le contrat actif, prolonge par une mise à jour conditionnelle dans une `EcritureDArgent`, avec l'écriture de l'appelant dans la même transaction) ; **`src/application/abonnements/contrats-d-abonnement.service.ts`** (méthode `prolonger`, filtre `statut: ACTIF` + échéance lue, patron d'`avancerLEcheance`) ; **`src/application/abonnements/traces-d-abonnement.ts`** (acte `ABONNEMENT_PROLONGE` sur la chaîne `ABONNEMENT`, topic `paiement.abonnement.prolonge`, `faitsDeProlongation`) ; **`src/modules/abonnements/abonnements.module.ts`** (le cas d'usage fourni et exporté ; `ParrainageModule` importe `AbonnementsModule`) ; **`contrat/schemas/paiement.abonnement.prolonge.json`** (neuf : schéma fermé du fait @1, registre de STORY-965). B accepte (07/12) sous quatre conditions, D-1211-13 → 16 : manifeste `paiement` 1.6.0 (`publie` + `paiement.abonnement.prolonge@1`) ; une prolongation par (origine, référence), index unique dans la transaction ; course avec `avancerLEcheance` relue et réessayée, trois essais au plus, jamais perdue en silence ; créances déjà émises inchangées. `app.module.ts`, la configuration et les listes des gardes (minuteries, consommateurs supervisés, surfaces, gate) ne bougent pas : l'application des crédits est une étape de plus de la veille des validations de 1210. PR rebasée sur `origin/dev` juste avant la fusion ; message à B (`moneyvibes-apps-62`) avant le code, SHA à la fusion.
+- **FUSIONNÉ (2026-12-07, prospera-paiement-service#133, `dev` `010c0e5`)**, conforme à l'annonce (sept fichiers communs), plus un huitième annoncé à B par message avant la fusion, sans opposition : `src/audit/piste-opposable.invariant.spec.ts` (l'inventaire fermé `ECRITURES_DARGENT` gagne `prolonger-le-contrat.usecase.ts`, D-1211-19). B prévenu avec le SHA ; ses quatre conditions tenues (D-1211-13 → 16) ; signalé : l'index unique partiel « un contrat ACTIF » de `abonnement.schema.ts` n'est jamais posé (même nom généré que l'index simple du champ, D-1211-17) ; B le corrige après la fusion, puis C retire la tolérance.
+- **FUSIONNÉ (2026-12-07, prospera-paiement-service#132, `dev` `a9b95fc`)**, conforme à l'annonce (deux fichiers communs). B prévenu avec le SHA ; sa condition (consommateur idempotent au rejeu complet) est tenue par D-1210-14.
+- **2026-12-06 (STORY-1210), ANNONCÉ avant le code et la fusion** — `prospera-paiement-service` (à B ; C y tient `modules/parrainage` et `domain/parrainage`, D-L8-13) : **deux fichiers communs**, tous deux des inventaires fermés des gardes de B : **`src/application/ecriture-argent/ecriture-argent.invariant.spec.ts`** (la liste `PORTEURS_DE_MINUTERIE` gagne `modules/parrainage/veille-des-validations.service.ts` — la minuterie qui choisit les parrainages échus à J+30 et délègue la décision ; l'échéance vit en base, rien en mémoire, aucun fait d'argent ; D-1210-11) et **`src/kafka/consommateurs-supervises.invariant.spec.ts`** (la liste des consommateurs gagne `modules/parrainage/premiers-paiements-consumer.bootstrap.ts` — groupe `paiement-parrainage`, qui lit le fait `paiement.abonnement.echeance.encaissee` du service lui-même pour dater le premier paiement d'un cabinet, D-1210-2 ; il hérite de `ConsommateurReadModel`). `app.module.ts`, `configuration.ts` et `env.validation.ts` ne bougent pas. Créances et soldes lus par `CreancesProjetees` et `SoldesDeCreances` (aucun fichier de B modifié pour cela). Aucun fait, aucun manifeste : rien à recopier. PR rebasée sur `origin/dev` juste avant la fusion ; message à B (`moneyvibes-apps-62`).
+- **FUSIONNÉ (2026-12-06, prospera-paiement-service#131, `dev` `ca06a94`)**, conforme à l'annonce (deux fichiers communs). B prévenu avec le SHA.
+- **2026-12-02 (STORY-1209), ANNONCÉ avant le code et la fusion** — `prospera-paiement-service` (à B ; C y tient `modules/parrainage` et `domain/parrainage`, D-L8-13) : **deux fichiers communs**, tous deux des inventaires fermés des gardes de B : **`src/modules/read-models/guards/acces-paiement.invariant.spec.ts`** (l'invariant de STORY-239 « aucun contrôleur métier sans `@RequiresPaiementAccess()` » gagne une liste fermée d'exceptions, un seul fichier : `modules/parrainage/rattachement.controller.ts`, les routes du filleul, avec sa raison — un cabinet qui vient de naître n'a ni KYC approuvé ni module `paiement` ; jeton et e-mail vérifié restent exigés ; D-1209-3) et **`src/modules/surfaces-plateforme.invariant.spec.ts`** (l'inventaire des surfaces de la plateforme gagne `parrainage/console-de-parrainage.controller.ts`). `app.module.ts` ne bouge pas. Le module lit aussi, en lecture seule, les contrats d'abonnement, les créances d'échéance et leur solde (`SoldesDeCreances`, import d'`EncaissementsModule`) pour savoir si le premier paiement est fait (D-1209-4) : aucun fichier de B modifié pour cela. PR rebasée sur `origin/dev` juste avant la fusion ; message à B (`moneyvibes-apps-62`).
+- **FUSIONNÉ (2026-12-02, prospera-paiement-service#130, `dev` `d20459e`)**, conforme à l'annonce complétée (trois
+  fichiers communs). B prévenu avec le SHA.
+- **2026-12-02 (STORY-1208), ANNONCÉ avant la fusion** — `prospera-paiement-service` (à B ; C y tient `modules/parrainage` et `domain/parrainage`, D-L8-13) : deux fichiers communs touchés : **`src/app.module.ts`** (import de `ParrainageModule`, une ligne au tableau `imports`) et **`src/modules/surfaces-plateforme.invariant.spec.ts`** (l'inventaire fermé des surfaces de la plateforme gagne `parrainage/programmes-de-parrainage.controller.ts`, complété le 02/12 avant la fusion) ; puis, avant la fusion, un troisième : **`src/application/ecriture-argent/ecriture-argent.invariant.spec.ts`** (la liste fermée `PORTEURS_DE_MINUTERIE` gagne `modules/parrainage/veille-des-codes.service.ts`, avec sa justification : elle ne date aucun fait). PR rebasée sur `origin/dev` juste avant la fusion ; message à B (`moneyvibes-apps-62`).
+- **FUSIONNÉ (2026-12-02, prospera-cabinet-service#2, `dev` `3730fcd`)**, conforme à l'annonce, plus
+  `DOSSIERS_SOUS_GARDE` (`modules-heberges.ts`) et l'invariant des dossiers (`invariants.spec.ts`). D prévenu avec le SHA.
+- **2026-12-02 (STORY-1090), ANNONCÉ avant la fusion** — `prospera-cabinet-service` (D-L8-2 : C tient le socle, D entre
+  par dossier) : le socle gagne `RegistreDesDossiers.portefeuille(membre, organisation)` (les dossiers du portefeuille,
+  même règle que `dansLaPortee`) ; `app.module.ts` importe `HonorairesModule` ; configuration et validation de
+  `PAIEMENT_SERVICE_URL` (facultative) et `HONORAIRES_VEILLE_MINUTES` ; `topics.ts` (trois faits) ; copie du manifeste
+  0.2.0 et `ORIGINE.json` ; README (le contrat de facture pour D). Aucune dépendance neuve. PR rebasée sur `origin/dev`
+  juste avant la fusion ; D prévenu avec le SHA.
+- **FUSIONNÉ (2026-12-02, prospera-bilan-service#209, `dev` `6e58956`, rebasé sur `origin/dev` `d3ffbde`, qui
+  n'avait pas bougé)**, conforme à l'annonce : `export/modele-analyse.ts` (neuf), `export.service.ts`, et leurs specs ;
+  `montant.ts` inchangé. B prévenu avec le SHA.
+- **2026-12-02 (STORY-1086, AC-3), ANNONCÉ avant la fusion** — bilan : **`modules/bilan/export`** (commun, accord de
+  B du 02/12), PR séparée, rebasée sur `origin/dev` juste avant la fusion. **Ajout seul** : un fichier neuf
+  `export/modele-analyse.ts`, et dans `export.service.ts` l'analyse du même jeu (`AnalyseService.analyserJeu`, la
+  version exportée ou le brouillon) ajoutée **après** les sections de `modeleLiasse`, qui ne changent pas. Deux
+  sections : ratios et délais en texte, puis montants en colonne `MONTANT`. `montant.ts` reste le seul diviseur : les
+  montants de l'analyse y entrent en unités mineures, sans seconde division. Une analyse en échec ne fait pas échouer
+  l'export : sa section le dit. `AnalyseService` est injecté en `@Optional` (déjà fourni par `BilanModule`). Aucune
+  route, aucun contrat, aucune dépendance, aucune migration ; le prévisionnel ne change pas. B prévenu.
+- **FUSIONNÉ (2026-12-02, prospera-bilan-service#208, `dev` `d3ffbde`, sur `origin/dev` `fdda198`, qui n'avait pas
+  bougé)**, conforme à l'annonce : copie du manifeste 0.12.0 et `ORIGINE.json`. B prévenu.
+- **2026-12-02 (STORY-1108), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.12.0
+  (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`). Aucun
+  contrôleur neuf (les routes rejoignent `FinancementSuiviController`), aucune dépendance, aucune migration (les
+  conditions vivent dans `suiviBanques`, lues depuis l'offre si elles manquent), aucune collection neuve,
+  `audit.enums.ts` inchangé (D-1108-15). B prévenu.
+- **FUSIONNÉ (2026-12-02, prospera-bilan-service#207, `dev` `fdda198`, sur `origin/dev` `599f723`, qui n'avait pas
+  bougé)**, conforme à l'annonce : copie du manifeste 0.11.0 et `ORIGINE.json`, comptes de contrôleurs 35 et 23, 40 et
+  35 nichés. `montant.ts` importé, pas modifié. B prévenu.
+- **2026-12-02 (STORY-1107), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.11.0
+  (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`) ; les
+  **comptes de contrôleurs** gardés (contrôleur neuf `FinancementSuiviController`, les nombres seulement). L'unité des
+  montants (D-1107-13) **importe** `EXPOSANT_RENDU` de `modules/bilan/export/montant.ts` sans le modifier (seul diviseur
+  côté export). Aucune dépendance neuve, aucune migration (`suiviBanques` et `revisionSuivi` du dossier, lus vides s'ils
+  manquent), aucune collection neuve, `audit.enums.ts` inchangé (D-1107-17). B prévenu.
+
+- **FUSIONNÉ (2026-12-02, prospera-bilan-service#206, `dev` `599f723`, rebasé sur `origin/dev` `174d6bb`)**, conforme
+  à l'annonce ; comptes de contrôleurs 34 et 22, 39 et 34 nichés. B prévenu.
+- **2026-12-01 (STORY-1086), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.10.0
+  (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`) ;
+  `modules/bilan/bilan.module.ts` **exporte `AnalyseService`** (une ligne, lu par le port `AnalyseDuDossier`, D-1086-12) ;
+  les **comptes de contrôleurs** gardés (contrôleur neuf `FinancementDossierBanqueController`, les nombres seulement).
+  Aucune dépendance neuve, aucune migration (champs `dossiersBanque` et `revisionDossiersBanque` du dossier, lus vides
+  s'ils manquent), aucune collection neuve. B prévenu.
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#205, `dev` `174d6bb`, rebasé sur `origin/dev` `487d70c`)**, conforme
+  à l'annonce ; les comptes de contrôleurs sont quatre nombres d'un même fait (33 et 21 ; 38 et 33 nichés, D-1085-15). B prévenu.
+- **2026-12-01 (STORY-1085), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.9.0
+  (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`) ; les
+  deux **comptes de contrôleurs** gardés passent à 33 et 38 (contrôleur neuf `FinancementExigencesController`, les deux
+  nombres seulement). Aucune dépendance neuve, aucune migration (champs `exigences` et `revisionExigences` du dossier,
+  `dateDocument` d'un document : lus vides s'ils manquent), aucune collection neuve. B prévenu.
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#204, `dev` `487d70c`, rebasé sur `origin/dev` `4ae9150`)**, conforme à
+  l'annonce et à son complément (copie du manifeste 0.8.0, deux comptes de contrôleurs). B prévenu.
+- **2026-12-01 (STORY-1109), ANNONCÉ avant la fusion** — bilan : la **copie du manifeste** `financement` 0.8.0
+  (`src/vendor/manifestes/financement.manifest.ts` et `ORIGINE.json`, recopiés à l'octet de `prospera-stories`). Aucune
+  dépendance neuve (`package.json` et lockfile inchangés : Word écrit par le module, PDF par `pdfkit`), aucune migration
+  (champ `redaction` du dossier, lu vide s'il manque), aucune collection neuve. B prévenu.
+  **Complément (01/12, avant la fusion)** : les deux comptes de contrôleurs gardés passent à 32 et 37
+  (`test/bilan-dossier-portee-collaborateur.e2e-spec.ts`, `src/modules/read-models/guards/dossier-scope.invariant.spec.ts`),
+  pour le contrôleur neuf `FinancementRedactionController` — les deux nombres seulement.
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#203, `dev` `4ae9150`, sur `origin/dev` `afcc941`, qui n'a pas bougé)**,
+  conforme à l'annonce (migration au démarrage `RepriseDesFichiersFinancement`, OpenAPI, quatre e2e du financement,
+  `test/utils/faux-document-service.ts`). B prévenu.
+- **2026-12-01 (STORY-1104 bis), ANNONCÉ avant la fusion** — bilan : une **migration au démarrage** dans
+  `modules/financement` (`RepriseDesFichiersFinancement`, D-1104-28 : reprise des octets de `fichiers_financement` vers
+  `document-service`, rejouable ; écrit `documents_financement.stockage`, retire les morceaux repris) — **B consulté le
+  01/12 : aucune autre migration en vol** ; l'OpenAPI (paramètre `forme`, deux réponses `503`) ; les quatre e2e du
+  financement dont l'entrepôt en mémoire publie son `fournisseur`. PR rebasée sur `origin/dev` juste avant la fusion.
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#202, `dev` `afcc941`, sur `origin/dev` `88bad83`, qui n'a pas bougé
+  pendant les preuves ; head `8a08ed8`, arbre identique)**, conforme aux annonces (communs : `bilan.module.ts`, gardes de
+  compte 36/31 et 31/19, `openapi-schemas-uniques.invariant.spec.ts`, copie du manifeste 0.7.0 et `ORIGINE.json`). Aucune
+  migration. B prévenu avec le SHA ;
+- **COMPLÉTÉ (2026-12-01, STORY-1111), avant la fusion** — un commun de plus : `src/openapi-schemas-uniques.invariant.spec.ts`
+  (la forme de `ValeurIndicateurDetteDto` gagne `verdict`, D-1111-21). PR de code : bilan #202, sur `origin/dev` `88bad83`. B prévenu ;
+  **ANNONCÉ (2026-12-01, STORY-1111), avant le code** — branche `MNV-1111` de `prospera-bilan-service` (départ
+  `origin/dev` `88bad83`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration** (champs neufs du dossier
+  absents ⇒ `null`), aucune dépendance. Communs touchés : **`src/modules/bilan/bilan.module.ts`** (exporte
+  `JeuHypothesesService` : la projection construite et le prudent créent un jeu du prévisionnel ; une ligne) ; les
+  **gardes de compte** des contrôleurs nichés (`read-models/guards/dossier-scope.invariant.spec.ts`,
+  `test/bilan-dossier-portee-collaborateur.e2e-spec.ts` : `FinancementAidesController`) ; **`src/vendor/manifestes/
+  financement.manifest.ts`** et **`ORIGINE.json`** (copie à l'octet de 0.7.0). Le moteur du prévisionnel
+  (`modules/bilan/projection/projection.service.ts`, dossier de C) gagne le simulateur, `projeterAvecEmprunts` inchangé au
+  franc. B prévenu.
+
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#201, `dev` `88bad83`, sur `origin/dev` `90491ad`, qui n'a pas bougé
+  pendant les preuves ; head `9214287`, arbre identique)**, conforme à l'annonce (communs : gardes de compte 35/30 et 30/18,
+  copie du manifeste 0.6.0 et `ORIGINE.json`). Aucune migration. B prévenu avec le SHA ;
+  **ANNONCÉ (2026-12-01, STORY-1110), avant le code** — branche `MNV-1110` de `prospera-bilan-service` (départ
+  `origin/dev` `90491ad`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration**, aucune dépendance (exceljs
+  est déjà au service). Communs touchés : `src/modules/financement/financement.module.ts` est à C, mais les **gardes de
+  compte** des contrôleurs nichés le sont (`read-models/guards/dossier-scope.invariant.spec.ts` 35 et nichés 30 ;
+  `test/bilan-dossier-portee-collaborateur.e2e-spec.ts` 30, hors consolidation 18 : `FinancementTresorerieController`) ;
+  **`src/vendor/manifestes/financement.manifest.ts`** et **`ORIGINE.json`** (copie à l'octet de 0.6.0). Le dossier
+  `modules/bilan/projection/` n'est que lu. B prévenu.
+
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#200, `dev` `90491ad`, sur `origin/dev` `5969124`, qui n'a pas bougé
+  pendant les preuves ; head `40d41aa`, arbre identique)**, conforme aux annonces (communs : gardes de compte 34/29 et 29/17,
+  copie du manifeste 0.5.0 et `ORIGINE.json`, `config/configuration.ts`). Aucune migration. B prévenu avec le SHA ;
+  **ANNONCÉ (2026-12-01, STORY-1106), avant le code** — branche `MNV-1106` de `prospera-bilan-service` (départ
+  `origin/dev` `5969124`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration** (le texte `garanties` reste
+  en place, lu ; les garanties structurées sont un champ neuf, absent ⇒ liste vide), aucune dépendance, aucun module Nest
+  neuf. Communs touchés : les **gardes de compte** des contrôleurs nichés (`read-models/guards/dossier-scope.invariant.spec.ts`
+  34 et nichés 29 ; `test/bilan-dossier-portee-collaborateur.e2e-spec.ts` 29, hors consolidation 17 :
+  `FinancementGarantiesController`) ; **`src/vendor/manifestes/financement.manifest.ts`** et **`ORIGINE.json`** (copie à
+  l'octet de 0.5.0). Le module `financement` lit la raison sociale dans le read-model `dossiers_dossier` (déjà enregistré
+  en lecture par 1105), sans toucher à `read-models/`. B prévenu. **Complément (01/12, avant la fusion, D-1106-23)** :
+  **`src/config/configuration.ts`** (clé `comptabiliteService`, ajout seul : `COMPTABILITE_SERVICE_URL`, défaut
+  `http://comptabilite-service:3420/api/v1`, `COMPTABILITE_SERVICE_DELAI_MS`) — l'adaptateur HTTP réel des mois
+  mouvementés des comptes 52 (STORY-1144 de B) remplace « aucune source » derrière le port de 1105. B prévenu.
+
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#199, `dev` `5969124`)**, conforme à l'annonce. Migration éprouvée
+  sur un vrai Mongo (deux démarrages, même résultat). B prévenu avec le SHA ;
+  **ANNONCÉ (2026-12-01, STORY-1105), avant le code** — branche `MNV-1105` de `prospera-bilan-service` (départ
+  `origin/dev` `7835d04`), rebasée sur `origin/dev` juste avant la fusion. **Une migration de données** (la seule en vol
+  sur bilan : B n'en a pas annoncé) : `MigrationBanquesMultiples`, dans le dossier de C (`modules/financement`), lancée au
+  démarrage, idempotente, `banque` → `banques[0]` sur `dossiers_financement` et `versions_dossier_financement` (D-1105-17).
+  Communs touchés : **`read-models/`** (`schemas/dossier-dossier.schema.ts`, `dossier-payload.util.ts` et leurs specs :
+  `dateCreation` projetée, ajout seul, absente ⇒ `null`) et **`kafka/events/dossier-events.ts`** (le champ typé) ;
+  **`src/vendor/manifestes/financement.manifest.ts`** et **`ORIGINE.json`** (copie à l'octet de 0.4.0) ; les **gardes de
+  compte** des contrôleurs nichés (`read-models/guards/dossier-scope.invariant.spec.ts`,
+  `test/bilan-dossier-portee-collaborateur.e2e-spec.ts` : un contrôleur de plus, `FinancementBanquesController`). Le
+  module `financement` enregistre en lecture le modèle `JeuEtats` (compter les exercices validés), sans toucher au module
+  `bilan`. Aucune dépendance. B prévenu.
+
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#198, `dev` `7835d04`, sur `origin/dev` `a64223b`, qui n'a pas bougé
+  pendant les preuves)**, conforme à l'annonce, **plus deux gardes de compte** (un contrôleur niché de plus,
+  `FinancementProjetController`) : `read-models/guards/dossier-scope.invariant.spec.ts` (32, nichés 27) et
+  `test/bilan-dossier-portee-collaborateur.e2e-spec.ts` (27, hors consolidation 15), rouges à la première passe Node 24,
+  corrigées avant la fusion. B prévenu avec le SHA ;
+  **ANNONCÉ (2026-12-01, STORY-1104), avant le code** — branche `MNV-1104` de `prospera-bilan-service` (départ
+  `origin/dev` `a64223b`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration**, aucune dépendance, aucun
+  module Nest neuf (le module `financement` déclare ses deux collections). Communs touchés :
+  **`src/modules/instance-c13/plan-d-effacement.ts`** (deux étapes `tenantId` : `documents_financement`,
+  `fichiers_financement`) et **`plan-d-export.ts`** (les deux, écartées avec la raison du module : export par sa route) ;
+  **`src/vendor/manifestes/financement.manifest.ts`** et **`ORIGINE.json`** (copie à l'octet de 0.3.0). B prévenu.
+
+- **FUSIONNÉ (2026-12-01, prospera-bilan-service#197, `dev` `cdb0f08`, `a64223b`, sur `origin/dev` `e9d89db`, qui n'a
+  pas bougé pendant les preuves ; head `201c84b`)**, conforme à l'annonce, **plus un commun** :
+  `gardes-nomenclature.spec.ts` passe ses cas au processus fils par l'entrée standard (D-1168-7 : `E2BIG` sous Linux avec
+  le plan complet). Suite complète Node 24 verte (unitaires et e2e, specs de B comprises). B prévenu avec le SHA ;
+  ANNONCÉ (2026-12-01, STORY-1168), avant le code — branche `MNV-1168` de `prospera-bilan-service` (départ
+  `origin/dev` `e9d89db`), rebasée sur `origin/dev` juste avant la fusion. **Aucune migration**, aucune collection, aucun
+  module, aucune dépendance. Communs touchés : **`scripts/referentiels/build.mjs`** (une entrée `zone-franche-togo@1.1`,
+  aucune règle du générateur ne change ; les sources de `@2.4` de B — plan, table — et de `@2.2` — postes, notes — sont
+  **lues**, jamais écrites) ; **`referentiel-registry.ts`** (une entrée, empreinte épinglée `83413c4a…`) ;
+  **`regles-consolidation-registry.ts`** (le pont : `zone-franche-togo@1.1`) ; les specs qui énumèrent les paquets
+  (catalogue, méta, cohérence et empreintes, consolidation, marqueurs, gardes, prévisionnel) et
+  `test/referentiels-catalogue.e2e-spec.ts` (dix-sept paquets). Fichiers de C : l'artefact neuf et sa spec. Aucun fichier
+  de B ; aucun artefact existant ne change d'un octet (le générateur réécrit les seize autres à l'identique). Si B
+  ajoute un paquet entre-temps, le rebase recompte les paquets.
+
+> Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-C-archives.md`
+> (§ « ⚠ Communs »).
+
+## ⚠ Contrats — lot 8
+
+- **2026-12-07 (STORY-1211), PUBLIÉ** (paiement #133, `dev` `010c0e5`) — conforme à l'annonce et aux conditions de B (D-1211-13 → 16) : manifeste `paiement` 1.6.0 (`publie` + `paiement.abonnement.prolonge@1`), recopie au catalogue par B ; D prévenu pour la notification.
+- **2026-12-07 (STORY-1211), ANNONCÉ avant le code** — **l'abonnement du parrain se prolonge seul** (`prospera-paiement-service`, dossiers `parrainage` de C, prolongation dans `application/abonnements`, commun). Fiche : `stories/STORY-1211.md` (D-1211-1 → 12). **Fait publié neuf : `paiement.abonnement.prolonge@1`** (outbox, clé de la plateforme) `{ abonnementId, organisationAbonnee, mois, echeanceAvant, echeanceApres, statut, origine (PARRAINAGE_PARRAIN | PARRAINAGE_FILLEUL), reference (le parrainage), autreOrganisationId, moisPrevus }`, schéma `contrat/schemas/paiement.abonnement.prolonge.json` — **→ B** (licence d'une instance sur site, EPIC-150) et **→ D** (notification au parrain et au filleul). Deux routes neuves du cabinet (gate d'AD-16, tout membre) : `GET /api/v1/parrainage/mes-filleuls` (`{ filleuls }` : nom du filleul, statut, dates, annulation, crédit) et `GET /api/v1/parrainage/mes-mois` (`{ annee, moisGagnes, plafond, plafondAtteint, enAttente { parrainages, mois }, prochaineEcheanceLe }`). Additif : la liste de la console accepte `plafondAtteint=true`, ses lignes gagnent `creditDuParrain` et `poseDuFilleul`, ses compteurs `PLAFOND_ATTEINT` ; la vue du filleul gagne `moisOffertAuFilleul.poseLe` et `.echeanceApres`. Une collection neuve (`parrainage_mois_gagnes`) ; aucune route retirée, aucun manifeste, aucun changement d'`auth`.
+- **2026-12-07 (STORY-1210), PUBLIÉ** (paiement #132, `dev` `a9b95fc`) — conforme à l'annonce ; une ligne de la liste est la vue de la console du parrainage, plus `id`, l'annulation entière et `filleul { organisationId, denomination }` (D-1210-15) ; la réponse de l'annulation est cette ligne.
+- **2026-12-06 (STORY-1210), ANNONCÉ avant le code** — **le parrainage validé : premier versement payé et 30 jours sans remboursement** (`prospera-paiement-service`, dossiers `parrainage` de C). Fiche : `stories/STORY-1210.md` (D-1210-1 → 13). Deux routes neuves de la console (surface plateforme, `parrainage:gerer`) : `GET /api/v1/parrainage/parrainages?statut=&q=&limite=&depuis=` (`{ parrainages, nombreTotal, compteurs }`, 422 `FILTRE_INVALIDE`) et `POST /api/v1/parrainage/parrainages/{id}/annulation { motif }` (200 ; 409 `PARRAINAGE_DEJA_VALIDE`, 409 `PARRAINAGE_DEJA_ANNULE`, 404 `PARRAINAGE_INTROUVABLE`, 422 `ANNULATION_INVALIDE`). Additif : la vue du parrainage de `GET mon-parrain` gagne `premierPaiementLe`, `validationPrevueLe`, `valideLe`, `annulation { le, motif }`, `moisOffertAuFilleul` ; la piste des gestes gagne `PARRAINAGE_ANNULE`. Statuts `VALIDE` et `ANNULE` ouverts, motifs nommés `RATTACHE_APRES_LE_PREMIER_PAIEMENT`, `CONTRAT_RESILIE`, `PREMIERE_FACTURE_ANNULEE_PAR_AVOIR`, `PREMIER_PAIEMENT_CONTRE_PASSE`, `ANNULE_PAR_L_EQUIPE`. Consommé : `paiement.abonnement.echeance.encaissee` (producteur `paiement`, STORY-278, schéma inchangé) ; `facturation.avoir.emis@1` n'est **pas** consommé par le parrainage (il ne vise que les Créances `FACTURE`, lues par le solde décomposé). Une collection neuve (`parrainage_premiers_paiements`) ; aucun fait publié, aucun schéma d'événement, aucun manifeste.
+- **2026-12-06 (STORY-1209), PUBLIÉ** (paiement #131, `dev` `ca06a94`) — conforme à l'annonce, à un ordre près : l'état du filleul (déjà rattaché, trop tard) est dit avant le code (condition de B, D-1209-14) ; `POST rattachement` borné à dix essais par adresse et par dix minutes (429).
+- **2026-12-02 (STORY-1209), ANNONCÉ avant le code** — **le code saisi à la création du compte, ou ajouté jusqu'au premier paiement** (`prospera-paiement-service`, dossiers `parrainage` de C). Fiche : `stories/STORY-1209.md` (D-1209-1 → 13). Quatre routes neuves sous `/api/v1/parrainage` : `GET mon-parrain` et `POST rattachement { code }` (le filleul : jeton et e-mail vérifié, **hors du gate d'AD-16** par une exception énumérée, tout membre ; réponse `{ parrainage, ajoutPossible, raison }`) ; `POST rattachements { organisationId, code, motif }` et `GET gestes` (console : surface plateforme, `parrainage:gerer`). Refus : 422 `PARRAINAGE_CODE_INCONNU`, 422 `AUTO_PARRAINAGE`, 409 `PARRAINAGE_DEJA_RATTACHE`, 409 `PARRAINAGE_TROP_TARD`, 422 `RATTACHEMENT_INVALIDE`, 404 `CABINET_INTROUVABLE`. Le code ne passe pas par `POST /auth/register` (D-L8-14) : l'écran le garde et le dépose à la première session du compte (D-1209-2). Le parrainage naît `EN_ATTENTE`, programme figé ; « premier paiement » = première échéance d'abonnement soldée (D-1209-4). Une collection neuve (`parrainage_parrainages`) ; aucun fait, aucun schéma d'événement, aucun manifeste, aucun changement d'`auth`.
+- **2026-12-02 (STORY-1208), PUBLIÉ** (paiement #130, `dev` `d20459e`) — conforme à l'annonce, avec le champ
+  `delaiAvantValidationJours` (D-1208-13) ; `mon-code` rend `{ code, lien, attribueLe, programme }` ; la console
+  `{ enVigueur, programmee, versions[] }` et 201 la version publiée (trace : `origine`, `publiePar`, `publieLe`,
+  `motif`). Refus : 422 `PROGRAMME_INVALIDE` (`details.champs`), 422 `DATE_D_EFFET_TROP_TOT` (`details.auPlusTot`),
+  409 `PROGRAMME_DEJA_PROGRAMME`, 409 `PUBLICATION_CONCURRENTE`, 409 `ATTRIBUTION_CONCURRENTE`, 403 `PERMISSION_DENIED`
+  (`details.droit: parrainage:gerer`), 404 hors plateforme.
+- **2026-12-02 (STORY-1208), ANNONCÉ avant le code** — **le code de parrainage de chaque cabinet, et son lien** (`prospera-paiement-service`, dossiers `modules/parrainage` et `domain/parrainage` de C). Fiche : `stories/STORY-1208.md` (D-1208-1 → 12). Champ du programme renommé avant la fusion : le délai avant validation s'appelle **`delaiAvantValidationJours`** (invariant AC-4 de B : aucun identifiant `rembours`/`refund` dans le code de production). Trois routes neuves sous `/api/v1/parrainage` : `GET mon-code` (gate d'AD-16, tout membre) `{ code, lien, attribueLe, programme }` ; `GET programmes` et `POST programmes` (surface plateforme, droit **`parrainage:gerer`**, → D) — publication d'une version datée (date d'effet à partir du lendemain, une seule programmée, motif ; 422 `PROGRAMME_INVALIDE`, 422 `DATE_D_EFFET_TROP_TOT`, 409 `PROGRAMME_DEJA_PROGRAMME`, 409 `PUBLICATION_CONCURRENTE`). Code `PRÉFIXE-SOUCHE[-n]` (`FONDATEUR-DIALLO`), stable une fois attribué ; lien = `PARRAINAGE_URL_INSCRIPTION` + `?parrainage=<code>` (`null` sans réglage). Deux collections neuves (`parrainage_codes`, `parrainage_programmes`, en ajout seul). Aucun fait, aucun schéma d'événement, aucun manifeste ; lecture seule du read-model `OrgIdentite` (B), aucun changement d'`auth`.
+- **2026-12-02 (STORY-1170), PUBLIÉ** (paie-service #3, `dev` `86f1c7d`) — conforme à l'annonce ; manifeste `paie` 0.3.0
+  inchangé (sha256 `f8a2c0675f2ee6a95a1c9f6317c3aa257e4acdeed1cca59f5b33ae326af661fb`). Précisions : l'aperçu porte en plus
+  `aCompleter` `{ nombre, total, lignes }` (D-1170-13) ; une version renomme tous ses fichiers `-v<N>` (D-1170-14) ; la
+  production rend la vue de l'aperçu et `nouvelleVersion`. **B** prévenu (recopie) ; **A** : formes dans la fiche.
+
+- **2026-12-02 (STORY-1170), ANNONCÉ avant le code** — **les ordres de virement des salaires, produits et jamais
+  exécutés** (`prospera-paie-service`, module `paie`). Fiche : `stories/STORY-1170.md` (D-1170-1 → 12). Manifeste **`paie`
+  0.3.0** (`manifestes/paie.manifest.ts`, sha256 sur les octets LF
+  `f8a2c0675f2ee6a95a1c9f6317c3aa257e4acdeed1cca59f5b33ae326af661fb`) : trois routes de lecture neuves, **aucun fait,
+  aucun droit neuf**.
+  - **Routes neuves** (sous `/api/v1/paie/dossiers/{dossierId}/periodes/{periode}`) : `GET /ordres-de-virement` (aperçu,
+    coordonnées masquées, `paie:dossier:consulter`), `POST /ordres-de-virement` (produire ou rendre la version courante,
+    `paie:periode:cloturer`), `GET /ordres-de-virement/banque` et `/mobile-money` (CSV figé, `X-Empreinte-Sha256`,
+    `paie:salarie:gerer`, tracé). Refus : `PERIODE_NON_CLOTUREE` (409), `COORDONNEES_DE_PAIEMENT_MANQUANTES` (422, `{ manques:
+    [{ salarieId, matricule, champs }] }`), `RIEN_A_VIRER` (422), `ORDRES_NON_PRODUITS` (404), `PRODUCTION_CONCURRENTE`
+    (409), `DOCUMENT_INTROUVABLE`, `DOCUMENT_ALTERE` (502).
+  - Formats (D-1170-7) : CSV `;`, UTF-8 avec BOM, CRLF ; banque `rang;matricule;nom;prenoms;banque;compte;montant;devise;
+    libelle;reference`, mobile money `rang;matricule;nom;prenoms;numero;montant;devise;libelle;reference` ; montant = net à
+    payer du bulletin figé ; référence = numéro du bulletin. **Jamais exécutés** : garde structurelle (doctrine de 341).
+  - **→ B** : recopie de `paie` 0.3.0 au catalogue (regroupée). **A** : formes pour l'écran à venir dans la fiche.
+
+- **2026-12-02 (STORY-1092), PUBLIÉ** (paie-service #2, `dev` `a4e8346` ; fiscal-service #101, `dev` `98fe039`) — conforme à
+  l'annonce ; manifeste `paie` 0.2.0 inchangé (sha256 `8593d74ea69708911714042a185e2c7d5777b204816b993ab8c2301e18ea5c22`).
+  Précisions : `BULLETIN_INTROUVABLE`, `DOCUMENT_INTROUVABLE`, `DOCUMENT_ALTERE` (502), en-tête `X-Empreinte-Sha256` ; la
+  route de clôture est servie par `BulletinsController` (même chemin, même droit) ; côté fiscal, un champ en trop dans le
+  corps est refusé (400). **B** prévenu (forme du fait) ; **A** (FE-145) : formes dans la fiche.
+
+- **2026-12-02 (STORY-1092), ANNONCÉ avant le code** — **le bulletin du mois, et la fiscalité qui le reprend**
+  (`prospera-paie-service`, module `paie` ; `prospera-fiscal-service`, module `remuneration`). Fiche :
+  `stories/STORY-1092.md` (D-1092-1 → 22). Manifeste **`paie` 0.2.0** (`manifestes/paie.manifest.ts`, sha256 sur les
+  octets LF `8593d74ea69708911714042a185e2c7d5777b204816b993ab8c2301e18ea5c22`) : **premier fait publié**
+  `paie.periode.cloturee@1` (clé `dossierId` ; `{ dossierId, periode, clotureeLe, nombreDeBulletins, referentiel,
+  totaux }`, totaux par rubrique du livre : composantes du brut, cotisations par organisme et branche (CNSS, AMU), parts
+  salariale et patronale, retenue sur salaires, avances, retenues, net, coût employeur ; **aucun nom, aucun identifiant
+  de salarié** ; D-1092-12) — **lu par STORY-1145 de B** ; quatre routes de lecture neuves.
+  - **Routes neuves** (paie, sous `/api/v1/paie/dossiers/{dossierId}/periodes/{periode}`) : `GET /bulletins` (aperçu ou
+    figés, manques nommés, livre), `GET /bulletins/{salarieId}/pdf` (`paie:salarie:gerer`, tracé), `GET
+    /livre-de-paie/pdf` et `/xlsx`, `POST /envoi-fiscal` (`paie:periode:cloturer`) ; `POST /cloture` complétée (422
+    `REFERENTIEL_SOCIAL_INCOMPLET` `{ element, salarieIds }` si un bulletin attend ; numéros `BUL-AAAA-MM-<code
+    client>-NNNN` ; documents figés chiffrés ; fait ; envoi au fiscal).
+  - **Fiscal** (C titulaire) : `PUT /api/v1/service/organisations/{orgId}/dossiers/{dossierId}/remuneration/{periode}/paie`,
+    jeton de service `paie-service` (`PAIE_JETON_DE_SERVICE`), provenance `IMPORT`, même chemin d'écriture que la saisie
+    (AD-20), base complète de la période ; corps sans nom, matricule, numéro CNSS ni contrat. La liste des appelants de
+    `DepotsModule` (D) et le constructeur de `RemunerationService` ne changent pas.
+  - **Un seul calcul** : copie épinglée de `calcul-social.ts` du fiscal (STORY-348) et de sa fermeture (17 fichiers,
+    `dev` `9ab5245`) dans la paie (D-1092-1). Écart dit à **A** (FE-145 AC-6) : l'avantage en nature entre au brut et
+    sort du net à payer (D-1092-5).
+  - **→ B** : schéma du fait et recopie de `paie` 0.2.0 au catalogue (à la fusion).
+
+- **2026-12-02 (STORY-1091), PUBLIÉ** (paie-service #1, `dev` `c3d1f3a`) — conforme à l'annonce ; manifeste `paie` 0.1.0
+  inchangé (sha256 `e60d5505ff924e71ccdf3efa74c606d55e642a1b5e51b374503e1e9e850bc948`). Précisions : 422 `DATE_INVALIDE`
+  `{ champs }`, `DATE_D_ENTREE_INVALIDE`, `ELEMENT_INVALIDE` `{ erreurs: [{ code, champ }] }` (D-1091-24) ; corps JSON
+  borné à 3 Mo (D-1091-22). **B** prévenu (recopie) ; **D** : droits servis (auth #64) ; **A** (FE-145, AP-53) : formes dans
+  la fiche.
+- **2026-12-02 (STORY-1091), ANNONCÉ avant le code** — **le socle de `prospera-paie-service` (neuf), les salariés d'un
+  client et les éléments du mois** (module `paie`, M41). Fiche : `stories/STORY-1091.md` (D-1091-1 → 20). Manifeste
+  **`paie` 0.1.0, neuf** (`manifestes/paie.manifest.ts`, sha256 sur les octets LF
+  `e60d5505ff924e71ccdf3efa74c606d55e642a1b5e51b374503e1e9e850bc948`) : quatre droits `paie:salarie:gerer`,
+  `paie:periode:preparer`, `paie:periode:cloturer`, `paie:dossier:consulter` (trois segments, C7 : le `paie:consulter`
+  de l'épic ne passe pas le format d'auth) ; **aucun fait publié** en 0.1.0 (la clôture de 1092 en publiera un) ;
+  consomme l'état publié et `dossier.created`, `dossier.updated` ; profil compose `cabinet`.
+  - **Routes neuves** sous `/api/v1/paie` : référentiel social (`GET /referentiel-social?periode=`), gabarit d'import
+    (`GET /gabarit-elements`, CSV) ; sous le dossier (`/dossiers/{dossierId}/…`) : salariés (liste, fiche, entrée,
+    modification, sortie, numéro CNSS affiché et tracé), périodes `AAAA-MM` (liste, lecture, ouverture qui reprend la
+    précédente, éléments, salaire du mois, import avec erreurs ligne par ligne, clôture, rappel). Garde
+    `PAIE_NOT_ENTITLED`, droits par `GET /moi/droits`, portée du dossier (404). Refus nommés dans la fiche.
+  - **Référentiel (D-L8-4)** : copie à l'octet de l'artefact du paquet fiscal du Togo 2026 (balance `1bc539d`, sha256
+    `8da471cc…`), bloc `cnss` seul ; majorations des heures supplémentaires et durée légale : `A_COMPLETER`, nommées ;
+    un élément exigé et manquant : `422 REFERENTIEL_SOCIAL_INCOMPLET`.
+  - **Port 3422.** Premier commit `d2ff8ba` sur `main`, `dev` tiré de `main`, la story en PR vers `dev` ; aucun réglage
+    GitHub touché.
+  - **Pour A** (FE-145, AP-53) : contrat dans la fiche (routes, refus, réponse aux cinq points : D-1091-19) ; **B** :
+    recopie du manifeste à la fusion ; **D** : droits `paie:*` (auth).
+- **2026-12-02 (STORY-1090), PUBLIÉ** (cabinet-service #2, `dev` `3730fcd`) — conforme à l'annonce et à son amendement ;
+  manifeste `missions` 0.2.0 (sha256 LF `e379f93f…`). Précisions : refus `FACTURE_DEJA_EMISE` (409, lot tout ou rien),
+  `FACTURE_NON_EMISE` (409), `FACTURE_SOLDEE` (409), `AVOIR_INVALIDE` (422), `FACTURE_SANS_LIGNE`,
+  `LIGNE_DE_MISSION_INCONNUE`, `LIGNE_INVALIDE` (422). **B** prévenu (recopie des trois schémas et du manifeste) ; **D**
+  prévenu (contrat de facture de 1182 au README) ; **A** (FE-144) : routes et refus dans la fiche.
+- **2026-12-02 (STORY-1090), ANNONCÉ avant le code** — **les factures d'honoraires et leur encaissement**
+  (`prospera-cabinet-service`, dossier `src/modules/honoraires/`, sous la garde et le manifeste `missions`). Fiche :
+  `stories/STORY-1090.md` (D-1090-1 → 18). Manifeste **`missions` 0.2.0** (sha256 LF
+  `6e7cf8593e0d437d98017e1120f1c71bdf2b9bc66ed0ccad4b194221564aed27` ; amendé avant le code le même jour, docs
+  #1249 bis : la lecture `GET /reglages-facturation/comptes` en lecture seule, sha256 LF
+  `e379f93fbd1cba7149728bb676d80351ad5fd3a57d72e06e82b7bcffbf9d6279`) : **trois droits** `missions:facture:preparer`,
+  `missions:facture:emettre`, `missions:paiement:saisir` ; **trois faits publiés** `missions.facture.emise@1`,
+  `missions.avoir.emis@1`, `missions.encaissement.saisi@1` (clé `dossierId`, schémas dans `contrat/schemas/`) ; **un fait
+  consommé** `paiement.encaissement.affecte@1` (source `HONORAIRE` seulement) ; `enrichiPar: ['notification', 'paiement']` ;
+  six routes de lecture seule de plus.
+  - **Routes neuves** sous `/api/v1/cabinet` : `/dossiers/{d}/factures` (liste, brouillon, lecture, modification,
+    suppression, émission, PDF, avoirs, lien de paiement), `/dossiers/{d}/avoirs/{a}/pdf`, `/dossiers/{d}/paiements`,
+    `/factures` (liste du portefeuille), `/factures/emissions` (lot atomique), `/factures/echeances`,
+    `/facturation/synthese`, `/reglages-facturation/comptes` ; les réglages gagnent `compteEncaissementId` et
+    `abonnementEmission`. Refus nommés : `MISSION_NON_SIGNEE`, `FACTURE_EMISE_IMMUABLE`, `AVOIR_SUPERIEUR_A_LA_FACTURE`,
+    `PAIEMENT_SUPERIEUR_AU_RESTE_DU`, `COMPTE_ENCAISSEMENT_ABSENT`, `COMPTE_NON_AUTORISE`,
+    `COMPTES_D_ENCAISSEMENT_INDISPONIBLES`, `LIEN_DE_PAIEMENT_INDISPONIBLE`, `PRESTATION_DEJA_FACTUREE`.
+  - **Pour B** : demande « → B (02/12, STORY-1090) » ci-dessus ; recopie de `missions` 0.2.0 au catalogue, groupée.
+    **Pour D** : les trois droits ; le contrat de facture de 1182 (`FacturesService.preparerBrouillon`, même série) ; le
+    socle gagne `RegistreDesDossiers.portefeuille` (« ⚠ Communs »). **Pour A** (FE-144) : routes et refus de la fiche ;
+    le lien de paiement est un `POST …/lien-de-paiement` ; le paiement se saisit **sur le dossier** (un seul montant).
+- **2026-12-02 (STORY-1089), PUBLIÉ** (cabinet-service #1, `dev` `2ddbaa0`) — conforme à l'annonce ; manifeste `missions`
+  0.1.0 inchangé (sha256 `f96979a443b82637322270ef5c44def4f88fb22d90f7e7092650768b7097cb59`). Précisions : refus
+  `CODES_EPUISES` (429, cinq codes par lien) et `CODE_DEJA_DEMANDE` (409) ; `AVENANT_EN_COURS` (409) ;
+  `TELEPHONE_INVALIDE` (422) (D-1089-24, 25). **B** prévenu (recopie) ; **D** prévenu (entrée dans le dépôt, trois
+  demandes) ; **A** (FE-144, AP-52) : formes dans la fiche.
+- **2026-12-02 (STORY-1089), ANNONCÉ avant le code** — **le socle de `prospera-cabinet-service` (neuf), le catalogue du
+  cabinet et la lettre de mission** (module `missions`, M39). Fiche : `stories/STORY-1089.md` (D-1089-1 → 20). Manifeste
+  **`missions` 0.1.0, neuf** (`manifestes/missions.manifest.ts`, sha256 sur les octets LF
+  `f96979a443b82637322270ef5c44def4f88fb22d90f7e7092650768b7097cb59`) : quatre droits `missions:catalogue:gerer`,
+  `missions:mission:consulter`, `missions:mission:preparer`, `missions:mission:envoyer` ; **un fait publié
+  `missions.mission.signee@1`** ; consomme l'état publié et `dossier.created`, `dossier.updated` ; profil compose `cabinet`.
+  - **Routes neuves** sous `/api/v1/cabinet` : catalogue, réglages de facturation, modèle de lettre du cabinet et
+    informations connues ; missions sous le dossier (`/dossiers/{dossierId}/missions/…` : composer, modifier, supprimer
+    un brouillon, avenant, envoi, lien, annulation du lien, dépôt du scan, fin, lettre, scan) ; page d'acceptation
+    **publique** `/acceptation/{jeton}` (lecture, lettre, code, acceptation). Garde `MISSIONS_NOT_ENTITLED`, droits par
+    `GET /moi/droits`, portée du dossier (404).
+  - **Port 3421.** Premier commit sur `main`, `dev` tiré de `main`, la story en PR vers `dev` ; aucun réglage GitHub touché.
+  - **Pour A** (FE-144, AP-52) : contrat dans la fiche (routes sous le dossier, D-1089-6 ; refus nommés, D-1089-12) ;
+    **B** : recopie du manifeste à la fusion ; **D** : droits `missions:*` (auth), appelant de service et deux modèles
+    (notification), consommation de `missions.mission.signee@1` (dossier-service), entrée dans le dépôt après la fusion.
+- **2026-12-02 (STORY-1108), PUBLIÉ** (bilan #208, `dev` `d3ffbde`) — conforme à l'annonce ; manifeste 0.12.0 sha256
+  `401977879b4f092a0cfe35903707fb6bfe3df611e3b10e505588912bfb3ab789`. Précisions : les identifiants des conditions
+  nées avec l'offre ont 24 hexadécimaux (D-1108-19) ; ajouter, lever et rouvrir rendent les conditions de la banque, le
+  décaissement rend le suivi (D-1108-20) ; la première échéance porte aussi intérêts, capital et différé (D-1108-21).
+  **B** prévenu avec le SHA (recopie) ; **A** (FE-155) : formes dans la fiche.
+- **2026-12-02 (STORY-1108), ANNONCÉ avant le code** — **les conditions préalables et le décaissement**
+  (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1108.md` (D-1108-1 → 6, recalées
+  par D-1108-7 → 18). Manifeste M49 **0.12.0** (sha256
+  `401977879b4f092a0cfe35903707fb6bfe3df611e3b10e505588912bfb3ab789`) : une lecture dans `routesLectureSeule`, **aucun
+  droit neuf, aucun fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que
+    1083) : `GET /suivi/{banqueId}/conditions` (consulter) ; `POST /suivi/{banqueId}/conditions` (201),
+    `DELETE /suivi/{banqueId}/conditions/{conditionId}/lever` (motif), `POST /suivi/{banqueId}/decaissement` (valider) ;
+    `POST /suivi/{banqueId}/conditions/{conditionId}/lever` (préparer ; `{ leveeLe, documentId?, sansPieceMotif? }`).
+  - **Changements** : `GET /suivi` rend par banque `conditions` et `decaissement`, et quatre gestes permis de plus ; la
+    cible `CONDITION` des documents est résolue (condition d'une banque retenue) ; annuler le choix répond
+    `CHOIX_VERROUILLE` dès qu'une condition est levée ; le décaissement fait passer la banque et le dossier `DECAISSE`
+    (effet, `effetDeBanque`) et publie `premiereEcheance` (échéancier de 1084).
+  - **Refus neufs** : 404 `CONDITION_INTROUVABLE` ; 409 `CONDITIONS_OUVERTES` (`details.conditions`),
+    `DECAISSEMENT_FAIT` ; 422 `PIECE_OU_MOTIF_REQUIS`, `MONTANT_DECAISSE_SUPERIEUR` (`details.accorde`),
+    `CONDITIONS_TROP_NOMBREUSES`. Piste : `FINANCEMENT_MODIFIE`, `projet: 'SUIVI_BANQUE'`, gestes `CONDITION_AJOUTEE`,
+    `CONDITION_LEVEE`, `CONDITION_ROUVERTE`, `DECAISSEMENT`.
+  - **À B** : recopie de 0.12.0 au catalogue (groupée, SHA de bilan à la fusion). **À A** (FE-155) : les formes de
+    D-1108-9 et D-1108-16. **À D** : rien de neuf (pièces `CONDITION` par l'adaptateur de 1104 bis).
+
+- **2026-12-02 (STORY-1107), PUBLIÉ** (bilan #207, `dev` `fdda198`) — conforme à l'annonce ; manifeste 0.11.0 sha256
+  `e7835d417f1a1beb4dddfc1231ccf7038da5a2ab393e636010c4794c7902d128`. Précisions : le schéma de la comparaison
+  s'appelle `ComparatifOffresDto` (D-1107-25) ; les routes dont les montants passent en francs sont listées dans la
+  fiche (D-1107-13). **B** prévenu avec le SHA (recopie) ; **A** : les montants des états sont désormais en francs.
+- **2026-12-02 (STORY-1107), ANNONCÉ avant le code** — **le suivi banque par banque** (`prospera-bilan-service`, dossier
+  de C `modules/financement`). Fiche : `stories/STORY-1107.md` (D-1107-1 → 11, recalées par D-1107-12 → 24). Manifeste
+  M49 **0.11.0** (sha256 `e7835d417f1a1beb4dddfc1231ccf7038da5a2ab393e636010c4794c7902d128`) : deux lectures dans
+  `routesLectureSeule`, **aucun droit neuf, aucun fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que
+    1083) : `GET /suivi`, `GET /suivi/comparatif` (consulter) ; `POST /suivi/{banqueId}/remise`, `…/complements` (201),
+    `…/comite`, `…/reponse`, `…/contre-proposition/accepter`, `…/contre-proposition/decliner`, `POST /suivi/choix`,
+    `DELETE /suivi/choix` (valider) ; `POST /suivi/{banqueId}/complements/{complementId}/fourni` (préparer).
+  - **Changements** : `EtatFinancement` gagne `DECAISSE` ; `POST …/transitions` vers `REMIS`, `ACCORDE`, `REFUSE`,
+    `DECAISSE` : `409 TRANSITION_PAR_BANQUE` (ce sont des effets du suivi) ; la remise exige la version figée à jour **de
+    la banque** (D-1107-15) ; générer et figer restent permis en `REMIS` pour une banque `A_REMETTRE` ; la cible
+    `REPONSE_BANQUE` des documents est résolue (la banque, remise faite).
+  - **Unités (D-1107-13)** : les montants tirés des états du Bilan (historique, analyse `MONTANT`, prévisionnel, aides,
+    dossier pour la banque, documents générés, trésorerie mensuelle) sont désormais rendus en **francs** (ils sortaient
+    en unités mineures, × 100) ; les saisies du cabinet ne changent pas. Liste des routes à la livraison.
+  - **Refus neufs** : 404 `SUIVI_BANQUE_INTROUVABLE`, `COMPLEMENT_INTROUVABLE` ; 409 `ETAT_BANQUE_INTERDIT`,
+    `DOSSIER_NON_PRET`, `DOSSIER_NON_MODIFIABLE_SUIVI`, `AUCUNE_OFFRE_A_CHOISIR`, `CHOIX_DEJA_FAIT`, `CHOIX_VERROUILLE`,
+    `TRANSITION_PAR_BANQUE`, `AUCUN_CHOIX` ; 422 `OFFRE_INCOMPLETE`, `DATE_INCOHERENTE`. Piste : `FINANCEMENT_MODIFIE`,
+    `projet: 'SUIVI_BANQUE'` ; effets : `FINANCEMENT_ETAT_CHANGE` avec `effetDeBanque`.
+  - **À B** : recopie de 0.11.0 au catalogue (groupée, SHA de bilan à la fusion) ; réponse sur l'unité appliquée. **À
+    A** (FE-155, FE-142 et tous les écrans qui montrent des chiffres des états) : les formes de D-1107-22, les montants
+    désormais en francs. **À D** : rien de neuf (dépôts `REPONSE_BANQUE` par l'adaptateur de 1104 bis).
+
+- **2026-12-02 (STORY-1086), PUBLIÉ** (bilan #206, `dev` `599f723`) — conforme à l'annonce ; manifeste 0.10.0 sha256
+  `00a70ca222ae96ec905b814cbf90e17699fbaa611efa2da621804a734eab04f6`. Précisions : nom de fichier tiré de l'objet saisi
+  (D-1086-17) ; `details.banques[]` des refus de la remise : `banqueId`, `libelle`, `etat`, `perimee`. **B** prévenu
+  avec le SHA (recopie).
+- **2026-12-01 (STORY-1086), ANNONCÉ avant le code** — **le dossier pour la banque, assemblé et figé, un par banque**
+  (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1086.md` (D-1086-1 → 16).
+  Manifeste M49 **0.10.0** (sha256 `00a70ca222ae96ec905b814cbf90e17699fbaa611efa2da621804a734eab04f6`) : trois lectures
+  dans `routesLectureSeule`, **aucun droit neuf, aucun fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /banques/{banqueId}/dossier`, `GET /banques/{banqueId}/dossier/pdf?version=`, `GET
+    /banques/{banqueId}/dossier/xlsx?version=` (consulter) ; `POST /banques/{banqueId}/dossier/generer` (préparer,
+    `BROUILLON` ou `PRET`) ; `POST /banques/{banqueId}/dossier/figer` (**valider**). États `A_GENERER`, `GENERE`, `FIGE`,
+    `perimee` (empreinte des données, D-1086-7). Le PDF et l'Excel sont des documents du dossier (cible `DOSSIER_BANQUE`,
+    rangés chez document-service) : leur aperçu passe par `…/documents/{id}/apercu`.
+  - **Changement** : `PRET` → `REMIS` exige au moins une banque dont la dernière version figée est à jour (409
+    `VERSION_FIGEE_ABSENTE`, `VERSION_FIGEE_PERIMEE`, `details.banques[]`) ; STORY-1107 le passera banque par banque.
+  - **Refus neufs** : 404 `DOSSIER_BANQUE_INTROUVABLE` ; 409 `DOSSIER_BANQUE_A_GENERER`, `DOSSIER_BANQUE_PERIME`,
+    `PROFORMA_EXPIRE`, `VERSION_FIGEE_PERIMEE`. Piste : `FINANCEMENT_MODIFIE`, `projet: 'DOSSIER_BANQUE'`, gestes
+    `GENERATION`, `FIGEMENT`.
+  - **À B** : recopie de 0.10.0 au catalogue (groupée, SHA de bilan à la fusion). **À A** (FE-142) : les formes de
+    D-1086-3 → 16 ; « Remis » se montre quand une banque a une version figée à jour (D-140-4). **À D** : rien de neuf
+    (`ranger`, `lire` et l'aperçu de 1104 bis ; aucune fusion de PDF demandée, D-1086-2).
+- **2026-12-01 (STORY-1085), PUBLIÉ** (bilan #205, `dev` `174d6bb`) — conforme à l'annonce ; manifeste 0.9.0 sha256
+  `1eb2b44184352c5af7d64fa28687c634c8dfdc19c2af4bad62b78f97473bf911`. Précisions : `MOTIF_REQUIS` existait déjà (1105) ;
+  avant la date d'effet de la 1.0, la source rend la première version (D-1085-14). **B** prévenu avec le SHA (recopie).
+- **2026-12-01 (STORY-1085), ANNONCÉ avant le code** — **ce que la banque exige, et ce qu'il manque**
+  (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1085.md` (D-1085-1 → 13).
+  Manifeste M49 **0.9.0** (sha256 `1eb2b44184352c5af7d64fa28687c634c8dfdc19c2af4bad62b78f97473bf911`) : deux lectures
+  dans `routesLectureSeule`, **aucun droit neuf, aucun fait**.
+  - **Référentiel (D-L8-3)** : version **1.0** « banque générique UEMOA » de `exigences-bancaires-uemoa`, publiée dans
+    bilan comme donnée datée (effet 2026-12-01, `[ASSUMPTION]` « à relire par une banque »), 32 exigences, banques
+    `UEMOA_GENERIQUE`, `BOA-TG`, `ORABANK-TG`, `ECOBANK-TG` ; lue par le port `SourceDesExigencesBancaires`, que la
+    console (AP-50) alimentera.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /exigences?banqueId=`, `GET /demandes-pieces/message?canal=WHATSAPP|EMAIL` (consulter) ; `PUT` et `DELETE
+    /exigences/{code}/sans-objet`, `POST /demandes-pieces` (préparer, brouillon seul).
+  - **Changements** : `POST …/documents` sert la cible `PIECE_EXIGENCE` (`cibleId` = le code, ou `CODE:<banqueId>` pour
+    la lettre de demande et l'engagement de domiciliation ; champ facultatif `dateDocument`) ; une banque ajoutée sans
+    `versionReferentiel` garde la version en vigueur (une banque d'avant 1085 se lit en 1.0) ; `BROUILLON` → `PRET`
+    refusé `409 EXIGENCES_BANCAIRES_INCOMPLETES` (`details.banques[]`) ; les pièces jointes de la lettre de demande sont
+    celles que sa banque exige (remplace D-1109-24).
+  - **Refus neufs** : 404 `EXIGENCE_INTROUVABLE`, `BANQUE_INTROUVABLE` (déjà connu) ; 409 `EXIGENCES_BANCAIRES_INCOMPLETES` ;
+    422 `MOTIF_REQUIS`, `SANS_OBJET_INTERDIT`, `REFERENTIEL_INTROUVABLE`, `AUCUNE_PIECE_A_DEMANDER`. Piste :
+    `FINANCEMENT_MODIFIE`, `projet: 'EXIGENCES'`, gestes `SANS_OBJET`, `SANS_OBJET_RETIRE`, `DEMANDE_PIECES`.
+  - **À B** : recopie de 0.9.0 au catalogue, à l'annonce de la fusion (SHA de bilan). **À A** (FE-153, AP-50) : les
+    formes de D-1085-4 → 13 ; conditions confirmées, `SI_JEUNE_SOCIETE` devient `SI_DISPONIBLE` (D-1085-4) ; aucun
+    envoi par le serveur (D-1085-9). **À D** : lecture de `GET /api/v1/dossiers/{id}/pieces` de document-service avec le
+    jeton du membre (types `STATUTS`, `CARTE_CFE`) ; aucune route neuve demandée.
+- **2026-12-01 (STORY-1109), PUBLIÉ** (bilan #204, `dev` `487d70c`) — conforme à l'annonce ; manifeste 0.8.0 sha256
+  `64813613766fa66d00d1951d183cf1957cd9d05de5e2c6d6877a43cfdb907144`. Précision (D-1109-27) : l'historique publie
+  `pdfDocumentId`, le PDF rendu avec chaque version `GENERE`. **B** prévenu avec le SHA (recopie au catalogue).
+- **2026-12-01 (STORY-1109), ANNONCÉ avant le code** — **les documents générés du dossier de financement**
+  (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1109.md` (D-1109-1 → 11 de A,
+  D-1109-12 → 26 du 01/12). Manifeste M49 **0.8.0** : cinq lectures dans `routesLectureSeule`, **aucun droit neuf, aucun
+  fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /documents-generes` (les documents et les types disponibles), `GET /documents-generes/{docId}`, `GET
+    /documents-generes/{docId}/historique`, `GET /questionnaire`, `GET /identite-entreprise` (consulter) ; `POST
+    /documents-generes/{type}` (201), `PUT /documents-generes/{docId}/blocs/{blocId}`, `POST /documents-generes/{docId}/valider`,
+    `POST /documents-generes/{docId}/rendus` (201, Word et PDF rangés), `PUT /questionnaire`, `PUT /identite-entreprise`
+    (préparer, brouillon seul).
+  - **Changements** : `POST …/documents` accepte la cible `DOCUMENT_GENERE` (origine `MODIFIE`, DOCX et PDF seulement) ;
+    l'aperçu d'un Word généré est son PDF compagnon (`mode: 'PDF'`, url du PDF) ; le dossier porte `redaction` (lu par
+    les routes neuves, pas publié dans `GET …/{financementId}`).
+  - **Refus neufs** : 404 `DOCUMENT_GENERE_INTROUVABLE`, `BLOC_INTROUVABLE` ; 409 `BLOCS_A_COMPLETER`,
+    `VERSION_MODIFIEE_EXISTE` ; 422 `TYPE_DOCUMENT_INCONNU`, `PROFIL_NON_CONCERNE`, `BANQUE_REQUISE`, `BANQUE_NON_CONCERNEE`,
+    `DONNEES_MANQUANTES`, `RENDU_INDISPONIBLE`, `QUESTIONNAIRE_INCOMPLET`, `BLOC_NON_MODIFIABLE` ; 400
+    `SAISIE_DU_BLOC_INVALIDE`. Piste : `FINANCEMENT_MODIFIE`, `projet: 'DOCUMENT_GENERE'`, gestes `GENERATION`,
+    `EDITION_BLOC`, `VALIDATION`, `RENDU`, `DEPOT_MODIFIE`, `IDENTITE`, `QUESTIONNAIRE`.
+  - **À B** : recopie de 0.8.0 au catalogue, à l'annonce de la fusion (SHA de bilan). **À A** (FE-156) : les formes de
+    D-1109-14 → 25 ; l'identité de l'entreprise à saisir (NIF, RCCM, régime, activité, ville, dirigeant) ; la projection
+    d'une jeune société depuis le questionnaire n'est pas créée (D-1109-23, question au PO). **À D** : aucun appel neuf à
+    document-service (le rendu est dans bilan, D-1109-13).
+- **2026-12-01 (STORY-1104 bis), PUBLIÉ** (bilan #203, `dev` `4ae9150`) — conforme à l'annonce ; manifeste inchangé
+  (0.7.0, aucune recopie au catalogue). Précision : le nom d'un fichier déposé se lit désormais en UTF-8 (D-1104-30).
+- **2026-12-01 (STORY-1104 bis), ANNONCÉ avant le code** — **le rangement des documents du dossier de financement passe
+  à `document-service`** (`prospera-bilan-service`, dossier de C `modules/financement` ; suite de 1104, D-L8C-2, sur la
+  STORY-1213 de D). Fiche : `stories/STORY-1104.md`, « Suite 1104 bis », D-1104-23 → 29. **Manifeste inchangé (0.7.0)**,
+  aucune route, aucun droit, aucun fait.
+  - **Ajouts** : paramètre facultatif `?forme=apercu` sur `GET …/documents/{documentId}/fichier` (le PDF converti,
+    relayé) ; l'aperçu d'un DOCX ou d'un XLSX déposé rend `200 { mode: 'PDF', url: '…/fichier?forme=apercu', pages: null }`
+    au lieu de `422` quand il est rangé chez D ; refus neufs `503 CONVERSION_OCCUPEE` (`details.reessayerDansSecondes`,
+    `Retry-After`) et `503 STOCKAGE_INDISPONIBLE` ; raison neuve `CONVERSION_ECHOUEE` de `422 APERCU_INDISPONIBLE`.
+  - **Configuration** : `DOCUMENT_SERVICE_URL` + `DOCUMENT_SERVICE_JETON` (32 caractères au moins), sinon l'entrepôt
+    provisoire ; une adresse sans jeton valable refuse le démarrage.
+  - **À A** (FE-140, FE-152) : l'aperçu des DOCX et XLSX déposés est servi ; `503 CONVERSION_OCCUPEE` se réessaie après
+    `reessayerDansSecondes`. **À D** : branchement sur `95a9466`, clé de reprise `bilan-fichier:<fichierId>`.
+- **2026-12-01 (STORY-1111), PUBLIÉ** (bilan #202, `dev` `afcc941`) — conforme à l'annonce ; manifeste 0.7.0 sha256
+  `ac02bb8ecd81616e11e7ea4070288205f5b60e8e3bc5f2849bcbe7603a6173f2`. Précision : la simulation du différé est marquée
+  `SansEcritureFinancement` (la garde la traite en lecture). **B** prévenu avec le SHA (recopie au catalogue). Annonce :
+- **2026-12-01 (STORY-1111), ANNONCÉ avant le code** — **les aides à la décision du dossier de financement**
+  (`prospera-bilan-service`, dossiers de C `modules/financement` et `modules/bilan/projection/`). Fiche :
+  `stories/STORY-1111.md` (D-1111-1 → 9 de A, D-1111-10 → 23 du 01/12). Manifeste M49 **0.7.0** : quatre lectures et la
+  simulation (qui n'écrit rien) dans `routesLectureSeule`, **aucun droit neuf, aucun fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /hypotheses/suggestions`, `GET /hypotheses/credibilite`, `GET /montant-soutenable`, `POST /simulations/differe`
+    (200), `GET /scenarios/comparaison` (consulter) ; `POST /projection/depuis-historique` (201), `POST
+    /montant-soutenable/appliquer` (200) et `DELETE` (200), `POST /projection/prudent` (201) (préparer, brouillon seul).
+  - **Champs** : `scenarioPrudent` (`{ hypothesesId }`, `PATCH`, création, correction d'un `REMIS`) ; `verdict: { mot,
+    seuil }` sur chaque valeur de `…/indicateurs` (ajouté) ; `ventilationExploitation: PROJET_DES_L_ACQUISITION` servi
+    par `…/tresorerie-mensuelle` quand le jeu retenu est celui de la projection construite (D-1111-20).
+  - **Refus neufs** : 409 `PROJECTION_DEJA_RETENUE`, `AUCUN_AJUSTEMENT` ; 422 `HISTORIQUE_INSUFFISANT`,
+    `AUCUN_MONTANT_SOUTENABLE`, `PRET_DU_PROJET_ABSENT`, `PROJECTION_NON_CONSTRUITE` ; 400 `DIFFERE_INVALIDE` (code de
+    1084). Piste : `FINANCEMENT_MODIFIE`, gestes `PROJECTION_CREEE`, `PRUDENT_CREE`, `MONTANT_AJUSTE`, `MONTANT_RETABLI`.
+  - **À B** : recopie de 0.7.0 au catalogue, à l'annonce de la fusion (SHA de bilan). **À A** (FE-157) : les formes de
+    D-1111-12 → 19, les valeurs de référence recalculées (D-1111-23), `MAINTENANCE_NON_SAISIE` (les investissements de
+    maintenance de la maquette sont des valeurs de démonstration).
+- **2026-12-01 (STORY-1110), PUBLIÉ** (bilan #201, `dev` `88bad83`) — conforme à l'annonce ; manifeste 0.6.0 sha256
+  `86b6d8e8993fb21be1ebb17dd4dc405be718226bd50ec95b69c9b97b14f9faa3`. **B** prévenu avec le SHA (recopie au catalogue),
+  **D** informé (mode `TABLEAU`). Annonce :
+- **2026-12-01 (STORY-1110), ANNONCÉ avant le code** — **la trésorerie mensuelle de la première année du projet**
+  (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1110.md` (D-1110-1 → 9 de A,
+  D-1110-10 → 21 du 01/12). Manifeste M49 **0.6.0** : une lecture de plus dans `routesLectureSeule`, **aucun droit neuf,
+  aucun fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /tresorerie-mensuelle` (consulter) ; `POST /tresorerie-mensuelle/export` (préparer, brouillon seul, 201 : le
+    document généré, forme de `POST …/documents`).
+  - **Forme** : D-1110-15 (`statut` `CALCULE` | `INCALCULABLE`, `motif`, `ouverture`, `mois[]`, `moisNegatifs[]`,
+    `controle.decembre` et `controle.exercices[]`, `ventilationExploitation`, `avertissements[]`). Motif neuf
+    **`ACQUISITION_HORS_HORIZON`** ; avertissements neufs `INVESTISSEMENT_DU_PROJET_HORS_PROJECTION`,
+    `APPORT_DU_PROJET_HORS_PROJECTION`.
+  - **Refus** : `422 ECART_AVEC_LE_PLAN_ANNUEL` (`details.exercices`, jamais servi) ; à l'export, `422` avec le motif
+    d'un plan incalculable pour code, `409` hors brouillon (comme 1083).
+  - **Documents** (contrat de 1104) : `origine: GENERE`, `cible: PIECE_EXIGENCE`, `cibleId: PLAN_TRESORERIE_MENSUEL` ;
+    l'aperçu d'un tableur généré sert `mode: 'TABLEAU'` et `tableau: { feuille, lignes }` (valeur neuve de `mode`) ; un
+    tableur déposé reste `422 APERCU_INDISPONIBLE`.
+  - **À B** : recopie de 0.6.0 au catalogue, à l'annonce de la fusion (SHA de bilan). **À A** (FE-157) : D-1110-15 et
+    D-1110-18 ; la part d'exploitation du projet arrive avec 1111 (D-1110-12). **À D** (1213) : le mode `TABLEAU`.
+- **2026-12-01 (STORY-1106), PUBLIÉ** (bilan #200, `dev` `90491ad`) — conforme aux annonces ; manifeste 0.5.0 sha256
+  `e33ddb027250a3cdc38d3a9770b5071d1598da66e029ce785bbf615682d767b7`. **B** prévenu avec le SHA (recopie au catalogue). Annonce :
+- **2026-12-01 (STORY-1106), ANNONCÉ avant le code** — **les garanties saisies par le cabinet, leur décote et la
+  couverture retenue** (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1106.md`
+  (D-1106-1 → 9 de A, D-1106-10 → 22 du 01/12). Manifeste M49 **0.5.0** : trois lectures de plus dans
+  `routesLectureSeule`, **aucun droit neuf, aucun fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /garanties`, `GET /garanties/types`, `GET /garanties/suggestions` (consulter) ; `POST /garanties` (201),
+    `PUT /garanties/{garantieId}`, `DELETE /garanties/{garantieId}` (204) (préparer, brouillon seul, 20 au plus).
+  - **Champs** : dans le contenu de chaque version, `garantiesSaisies[]` ; sur le dossier, `garantiesTexteHerite`
+    (le texte de 1083, lu) ; `garanties` (texte) reste lu, **déprécié**, et toute écriture qui le porte est refusée
+    `400 CHAMP_REMPLACE` (`details.parGaranties`).
+  - **Refus** : `404 GARANTIE_INTROUVABLE`, `422 GARANTIES_TROP_NOMBREUSES`, `GARANTIE_TYPE_INCONNU`,
+    `VALEUR_OU_POURCENTAGE_REQUIS`, `POURCENTAGE_HORS_TYPE`, `PATRIMOINE_HORS_TYPE`, **`VALEUR_HORS_TYPE` (neuf,
+    D-1106-12)**, `DECOTE_INVALIDE` ; `404 PROFORMA_INTROUVABLE` (suggestion retenue) ; `409` comme 1083.
+    Avertissements non bloquants : `COUVERTURE_SOUS_REPERE`, `GARANTIE_SANS_PIECE`.
+  - **Documents** : la cible `GARANTIE` de `POST …/documents` (contrat D-1104-9) se résout désormais (la garantie doit
+    exister dans le dossier).
+  - **À B** : recopie de 0.5.0 au catalogue, à l'annonce de la fusion (SHA de bilan). **À A** (FE-154) : la forme de
+    D-1106-18.
+  - **Complément annoncé avant la fusion (01/12, D-1106-23, D-1106-24)** : les mois mouvementés des comptes 52 de 1105
+    se lisent désormais chez la comptabilité (STORY-1144 de B) ; la `raison` d'une suggestion de banque gagne la valeur
+    **`MOUVEMENTS_NON_AUTORISES`** (403 de la comptabilité : même repli `NOUVEAU_CLIENT`, `PAR_DEFAUT`). **À A** (FE-152) :
+    un texte d'écran pour cette raison (« la comptabilité de ce dossier ne vous est pas ouverte »).
+- **2026-12-01 (STORY-1105), PUBLIÉ** (bilan #199, `dev` `5969124`) — conforme à l'annonce ; manifeste 0.4.0 sha256
+  `9a7a951963252453c60db0eeb3e90841cdeab1dc835fbeaa42534b3a1ed8c5af`. **B** et **D** prévenus avec le SHA. Annonce :
+- **2026-12-01 (STORY-1105), ANNONCÉ avant le code** — **plusieurs banques par demande, la relation du client avec
+  chacune, le profil de l'entreprise** (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche :
+  `stories/STORY-1105.md` (D-1105-1 → 8 de A, D-1105-9 → 20 du 01/12). Manifeste M49 **0.4.0**
+  (`manifestes/financement.manifest.ts`) : deux lectures de plus dans `routesLectureSeule`, **aucun droit neuf, aucun
+  fait**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /banques`, `GET /profil` (consulter) ; `PUT /banques`, `PUT /profil`, `DELETE /profil/surcharge` (préparer,
+    brouillon seul).
+  - **Champs** : sur le dossier et dans le contenu de chaque version, `banques[]` (`id`, `code`, `libelle`,
+    `versionReferentiel`, `relation`, `relationSource`, `note`) et `profil` (`valeur`, `source`, `valeurDeduite`,
+    `dateCreation`, `dateCreationSource`, `ageMois`, `exercicesValides`, `motif`, `fige`, `figeLe`).
+  - **Comportement qui change (cassant, annoncé par D-1105-6)** : `POST /` exige `banques` (1 à 3) ; **`banque` envoyé au
+    `POST`, au `PATCH` ou à `POST …/versions` ⇒ `400 CHAMP_REMPLACE`** (`details.parBanques`) ; `banque` reste **lu**
+    (= `banques[0]`, déprécié) pendant 0.4.0. Le profil est figé au passage `PRET`, qui exige au moins une banque. Le repère
+    d'apport passe à 30 % pour une jeune société (D-1105-15). Migration des dossiers existants au démarrage (D-1105-17).
+  - **Refus neufs** : `BANQUES_TROP_NOMBREUSES`, `AUCUNE_BANQUE`, `RELATION_INVALIDE`, `MOTIF_REQUIS` (422),
+    `BANQUE_EN_DOUBLE`, `BANQUE_DEJA_SUIVIE` (409), `BANQUE_INTROUVABLE` (404), `CHAMP_REMPLACE` (400).
+  - **Ouvert** : la relation se déduit par le port `MouvementsBancairesDuDossier`, sans source réelle aujourd'hui
+    (`NOUVEAU_CLIENT` par défaut) → **B** (comptabilité : les mois mouvementés des comptes 52). **→ B** : recopier
+    `financement` 0.4.0 au catalogue (depuis 0.3.0, #99 `16c9995`). **→ A** (information) : FE-152 peut coder sur ce contrat.
+
+- **2026-12-01 (STORY-1104), PUBLIÉ** (bilan #198, `dev` `7835d04`) — conforme à l'annonce, plus deux refus de la même
+  famille : `PROFORMA_DATES_INCOHERENTES` (422, validité avant l'émission) et `FRAIS_ANNEXES_TROP_NOMBREUX` (422, 20 au
+  plus). `GET /projet` publie aussi `manques`, `proformasExpires`, `proformasSansPiece`, `avertissements` ; le fichier
+  est servi `inline` avec `X-Content-Type-Options: nosniff`. **B** et **D** prévenus avec le SHA. Annonce :
+- **2026-12-01 (STORY-1104), ANNONCÉ avant le code** — **le projet financé et le contrat des documents du dossier**
+  (`prospera-bilan-service`, dossier de C `modules/financement`). Fiche : `stories/STORY-1104.md` (D-1104-1 → 11 de A,
+  D-1104-12 → 22 du 01/12). Manifeste M49 **0.3.0** (`manifestes/financement.manifest.ts`, sha256 LF `b8246f2f…`) :
+  quatre lectures de plus dans `routesLectureSeule`, **aucun droit neuf, aucun fait, aucune migration**.
+  - **Routes neuves** (sous `/api/v1/dossiers/{dossierId}/financements/{financementId}`, mêmes gardes et portée que 1083) :
+    `GET /projet` (consulter) ; `PUT /projet`, `POST /projet/proformas`, `PUT` et `DELETE /projet/proformas/{id}`, `POST
+    /projet/frais-annexes`, `PUT` et `DELETE /projet/frais-annexes/{id}`, `POST /emprunts/depuis-projet` (préparer,
+    brouillon seul) ; `POST /documents` (multipart `fichier`, `cible`, `cibleId` ; préparer), `GET /documents?cible=&cibleId=`,
+    `GET /documents/{documentId}/apercu`, `GET /documents/{documentId}/fichier` (consulter).
+  - **Champs ajoutés** (ajout seul) : sur le dossier et dans le contenu de chaque version, `projet` (pro forma avec HT, TVA,
+    statut `VALIDE`/`EXPIRE` calculé, `documentId` ; frais annexes ; `dateAcquisition`, `dateAcquisitionParDefaut` ; apport ;
+    `besoinTresorerie` ; `cout`, `montantCalcule`) et `montantSource` (`CALCULE`/`SAISI`) ; sur l'emprunt, `lieAuProjet`.
+    `montant` devient **facultatif** au `POST` du dossier (absent ⇒ calculé, D-1104-12).
+  - **Comportement qui change** : `BROUILLON → PRET` refusé `409 PROJET_INCOMPLET` (`details.manques`) quand le projet
+    manque (D-1104-6, D-1104-13) — un dossier d'investissement sans pro forma valide avec sa pièce ne passe plus `PRET`.
+  - **Refus neufs** : `PROJET_INCOMPLET`, `PROFORMA_INTROUVABLE`, `FRAIS_ANNEXE_INTROUVABLE`, `PROFORMAS_TROP_NOMBREUX`,
+    `PROFORMA_MONTANTS_INCOHERENTS`, `PROFORMA_SANS_OBJET`, `APPORT_SUPERIEUR_AU_COUT`, `MONTANT_DEMANDE_NUL`,
+    `FORMAT_NON_ACCEPTE` (415), `FICHIER_TROP_VOLUMINEUX` (413), `FICHIER_ILLISIBLE`, `FICHIER_ABSENT`, `CIBLE_INTROUVABLE`,
+    `DOCUMENT_INTROUVABLE`, `APERCU_INDISPONIBLE`.
+  - **Rangement provisoire dans bilan** (D-1104-14) : `document-service` (à D) ne range pas encore ce contrat ; les octets
+    vont dans `fichiers_financement` derrière un port, jusqu'à la demande **→ D** ci-dessous. Aperçu : PDF et images
+    servis ; DOCX/XLSX `422 APERCU_INDISPONIBLE` jusqu'à la conversion de D (D-1104-15).
+  - **→ B** : recopier `financement` 0.3.0 au catalogue. **→ A** (information) : FE-152 peut coder sur ce contrat ; seule
+    la cible `PROFORMA` est servie (D-1104-16).
+
+- **2026-12-01 (STORY-1168), PUBLIÉ** (bilan #197, `dev` `cdb0f08`, `a64223b`) — conforme à l'annonce : sha256
+  `83413c4a77bfd3928ffb5956c0882772ca279496889ef8401a37f932820d4e50` confirmé ; dix-sept paquets au catalogue ; aucune
+  route, aucun champ, aucun événement. **B** (`moneyvibes-apps-f3`) et **D** prévenus avec le SHA. Annonce :
+- **2026-12-01 (STORY-1168), ANNONCÉ avant le code** — **`zone-franche-togo@1.1`, un référentiel packagé de plus**
+  (`prospera-bilan-service`, dossier de C : les paquets de la zone franche). Fiche : `stories/STORY-1168.md`
+  (D-1168-1 → 5). **Aucune route, aucun champ, aucun code de refus, aucun événement, aucune migration ne change.**
+  - **Le paquet** : la présentation de `syscohada-revise@2.4` (cascade corrigée en `@2.2` : `AD`/`AI`/`AQ` en
+    sous-totaux ; 185/188 de `@2.3` ; plan officiel complet et 404/413/415 de `@2.4`) et le paquet fiscal dérogatoire de
+    `@1.0`, inchangé ; sha256 annoncé `83413c4a77bfd3928ffb5956c0882772ca279496889ef8401a37f932820d4e50` (confirmé à la
+    publication). Une entité en zone franche obtient enfin une liasse `valide: true` (constat de 1118).
+  - **`zone-franche-togo@1.0` reste servi à l'octet** (`58e5bc99…`) ; aucun autre artefact ne bouge. `GET
+    /api/v1/referentiels` publie **dix-sept** paquets. Rien ne bascule seul : une organisation reçoit `@1.1` par son
+    octroi (entitlement), jamais « la dernière version ».
+  - **Pas de recopie dans `balance-service`** (la zone franche n'y est pas packagée, comme `@1.0`).
+  - **→ D** (`dossier-service`, prêté à D) : le miroir des paquets ; **→ B** (catalogue) : la transcription des couples
+    packagés et le dépôt de la version (« Demandes aux autres groupes »).
+
+- **2026-12-01 (STORY-1167), PUBLIÉ** (fiscal #100, `dev` `9ab5245`) — conforme à l'annonce, sans écart de contrat.
+  Précisions : le fait est écrit à l'outbox sous la session de la transition **avant** ses actes (une panne du journal
+  l'efface aussi) ; un registre sans outbox qui reçoit un fait refuse la transition dans la transaction ;
+  `gedPieceId` part en minuscules. **D prévenu** (SendMessage, forme exacte ; rien à étendre dans `ged.fiscal`).
+  Annonce :
+- **2026-12-01 (STORY-1167), ANNONCÉ avant le code** — **la validation du client devient une pièce de la GED**
+  (`prospera-fiscal-service`, dossier `obligations` ; Kafka produit). Fiche : `stories/STORY-1167.md` (D-1167-1 → 8).
+  **Aucun contrat existant ne change** : aucune route, aucun champ, aucun code de refus, aucun schéma (l'octet
+  `51838a86…3493` de `fiscal.depot.piece-archivee` v1 reste celui de la GED), aucune collection ni migration, aucun droit.
+  - **Une nature de plus émise : `VALIDATION_CLIENT`**, avec `pieceGed { pieceId: gedPieceId, version: gedVersion,
+    sha256: l'empreinte de la pièce sans préfixe }`, sans `piece`. **Au dépôt** (`A_DEPOSER → DEPOSEE`, `POST
+    /api/v1/obligations/{id}/transition`), dans la transaction de l'état et de la version scellée, pas à la consignation
+    (D-1167-1) : un fait par obligation déposée dont la pièce courante désigne une pièce de la GED (`^[0-9a-f]{24}$`) et
+    valide le déclaré déposé ; `numero` = la version scellée, `depotId` = son dépôt engagé, `date` = `recueLe` (le jour de
+    l'accord), `occurredAt` = l'instant du dépôt. Rien ne part sans pièce, sur une pièce périmée, une référence libre, une
+    mention, ou **sans dépôt engagé** pour la version (le schéma exige `depotId` : nommé au journal du service, D-1167-2).
+  - **Précision** : quand le fait part, la pièce lue entre dans la comparaison-échange du dépôt même si le dossier
+    n'exige pas l'accord (`TRANSITION_CONCURRENTE` si elle a bougé) ; les refus de 324 et 325 ne changent pas.
+  - **Classes partagées** : `RegistreObligations.transitionner` gagne `faits` (facultatif) ; `MongoRegistreObligations`
+    reçoit `OutboxService` en dernier paramètre facultatif ; `CycleObligationsService` reçoit `RegistreEngagementsDepot`
+    (port de D, lu) ; `ObligationsModule` fournit **en lecture** l'adaptateur de D `MongoRegistreEngagementsDepot` et le
+    modèle `DepotDeclarationEnBase` (**D annonce à C tout changement de leur constructeur**). `RegistreValidationsClient`
+    et `MongoRegistreValidationsClient`, instanciés par `DepotsModule` : **inchangés**. Aucun fichier de `depots`.
+  - **→ D** (`document-service`, groupe `ged.fiscal`) : **information, rien à étendre** — `rattacher` lit déjà
+    `VALIDATION_CLIENT` ; elle arrive au dépôt (une par `(obligation, numero)`, la clé de la GED).
+
+- **2026-12-01 (STORY-1166), PUBLIÉ** (notification #94, `dev` `ee1a931`) — conforme à l'annonce, une précision : la garde
+  « aucun secret sur le bus » ne nomme plus `numero` seul (il trouvait `fondsNumero`), `numeroMobile` est nommé (D-1166-14).
+  Annonce :
+- **2026-12-01 (STORY-1166), ANNONCÉ avant le code** — **les alertes de l'archiviste arrivent au cabinet**
+  (`prospera-notification-service`, prêté par D ; Kafka consommé). Fiche : `stories/STORY-1166.md` (D-1166-1 → 13).
+  **Aucun contrat existant ne change** : les cinq faits `ged.*` de STORY-1123 sont lus tels que la GED les publie
+  (`schemaVersion` 1 seulement) ; aucune route, aucun topic produit, aucun schéma de `contracts/`.
+  - **Consommateur neuf** : groupe `notification-alertes-archives` (variable facultative `KAFKA_ALERTES_ARCHIVES_GROUP_ID`),
+    un membre abonné à `ged.original.retour-en-retard`, `ged.conservation.echeance-proche`, `ged.quota.depasse`,
+    `ged.integrite.ecart`, `ged.destruction.changed` ; supervisé (`/health`) ; un fait lu plus de 72 h après son
+    `occurredAt` ne part pas.
+  - **Onze modèles système neufs** (`in-app` et `email`, `fr` et `en`), dans `CLES_ADRESSEES_A_UN_MEMBRE` :
+    `archives-original-en-retard`, `archives-echeance-conservation`, `archives-quota-depasse`, `archives-integrite-ecart`,
+    `archives-integrite-journal-rompu`, `archives-destruction-proposee`, `-visee`, `-refusee`, `-accordee`, `-abandonnee`,
+    `-executee` (variables dans la fiche ; ni lien, ni montant, ni identifiant interne).
+  - **Destinataires** : ceux du fait encore membres actifs ; sinon les associés actifs (`TENANT_ADMIN`) ; jamais `par`
+    d'une destruction. Clé d'idempotence `archives:<eventId>`, module appelant `notification-service`.
+  - **Socle** : `ConsommateurReadModel.lire` reçoit le topic en troisième paramètre facultatif (ajout ; les sept
+    consommateurs existants l'ignorent).
+  - **→ D** (titulaire) : information ; la cloche montre ces messages sans changer de forme. **→ B** : la demande « → D
+    (26/11, STORY-1123) » est servie par C dans le dépôt prêté (aucun changement de la GED demandé).
+
+- **2026-12-01 (STORY-1165), PUBLIÉ** (notification #93, `dev` `45fb9e9`) — conforme à l'annonce, une précision : le
+  module appelant inscrit sur les envois est **`notification-service`** (celui de la porte interne, STORY-651), pas
+  `notification`. Annonce :
+- **2026-12-01 (STORY-1165), ANNONCÉ avant le code** — **l'alerte d'échéance fiscale arrive au cabinet**
+  (`prospera-notification-service`, prêté par D ; Kafka consommé). Fiche : `stories/STORY-1165.md` (D-1165-1 → 13).
+  **Aucun contrat existant ne change** : `fiscal.obligation.alerte-echeance` v1 est lu tel que le fiscal le publie
+  (`schemaVersion` 1 seulement) ; aucune route, aucun topic produit, aucun schéma de `contracts/`.
+  - **Consommateur neuf** : groupe `notification-echeances-fiscales` (variable facultative
+    `KAFKA_ECHEANCES_FISCALES_GROUP_ID`), supervisé (`/health`). Un fait lu plus de 72 h après son `occurredAt` ne part
+    pas (D-1165-8).
+  - **Deux modèles système neufs** (`in-app` et `email`, `fr` et `en`) : `echeance-fiscale-a-preparer` (`obligation`,
+    `periode`, `dateEcheance`, `joursRestants`) et `echeance-fiscale-depassee` (`obligation`, `periode`, `dateEcheance`,
+    `joursDeRetard`), dans `CLES_ADRESSEES_A_UN_MEMBRE` : seule la porte interne les fait partir (route d'un utilisateur :
+    `422 CHEMIN_D_ENTREE_INADAPTE`).
+  - **Destinataires** : le `responsable` s'il est membre actif, sinon les `TENANT_ADMIN` actifs (les associés) ; cloche et
+    e-mail à chacun ; clé d'idempotence `echeance-fiscale:<eventId>`, module appelant `notification-service`.
+  - **→ D** (titulaire) : information ; la cloche (`GET /api/v1/cloche`) montre ces messages sans rien changer à sa forme.
+
+
 > passations, questions et pièges restent dans le journal vivant.
 
 ## État — lots 6 et 7
