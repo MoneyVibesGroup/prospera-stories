@@ -45,7 +45,8 @@ l'année ; et le mois offert au filleul, acquis à son premier paiement, doit se
   `src/application/abonnements/contrats-d-abonnement.service.ts` (méthode `prolonger`, conditionnelle) ; (4)
   `src/application/abonnements/traces-d-abonnement.ts` (acte `ABONNEMENT_PROLONGE`, topic, fait) ; (5)
   `src/modules/abonnements/abonnements.module.ts` (le cas d'usage fourni et exporté) ; (6)
-  `contrat/schemas/paiement.abonnement.prolonge.json` (neuf : le schéma du fait @1, registre de STORY-965).
+  `contrat/schemas/paiement.abonnement.prolonge.json` (neuf : le schéma du fait @1, registre de STORY-965) ; (7)
+  `src/modules/abonnements/schemas/prolongation.schema.ts` (neuf, D-1211-14).
   `app.module.ts`, la configuration, les listes des gardes (minuteries, consommateurs, surfaces, gate) ne bougent pas.
 - **D-1211-2 — La seule écriture sur un contrat : `ProlongerLeContrat`** (D-L8-13). Il lit le contrat **actif** de
   l'organisation, calcule la nouvelle échéance (`prochaineEcheanceLe` + n mois, quantième rabattu sur le dernier jour du
@@ -101,6 +102,26 @@ l'année ; et le mois offert au filleul, acquis à son premier paiement, doit se
 - **D-1211-12 — Hors de 1211** : les notifications elles-mêmes (D, sur le fait), la licence d'une instance sur site
   (B, EPIC-150, sur le fait), le relais du BFF (B), les écrans (A), un geste de la console qui créditerait à la main
   (aucun).
+
+### Conditions de B (07/12, réponse à l'annonce) — D-1211-13 → 16
+
+- **D-1211-13 — Le manifeste (condition 1).** `manifestes/paiement.manifest.ts` (prospera-stories) : `publie` gagne
+  `paiement.abonnement.prolonge@1`, une ligne « Amendé le 2026-12-07 (STORY-1211, groupe C) » en tête, version
+  1.5.0 → 1.6.0 ; empreinte sha256 (octets LF) envoyée à B, qui fait la recopie au catalogue.
+- **D-1211-14 — Une prolongation par parrainage et par origine (condition 2).** `ProlongerLeContrat` garde chaque
+  prolongation dans la collection `abonnements_prolongations` (`{ origine, reference, abonnementId, organisationAbonnee,
+  mois, echeanceAvant, echeanceApres, le }`), **index unique `(origine, reference)`**, écrite **en premier** dans la
+  transaction du contrat : un rejeu ou un double appel retombe sur l'index (la transaction est défaite) ou sur la
+  lecture préalable, et rend la prolongation déjà acquise, **sans second `ABONNEMENT_PROLONGE` ni second fait**.
+  Fichier commun de plus : `src/modules/abonnements/schemas/prolongation.schema.ts` (neuf), enregistré dans
+  `abonnements.module.ts`.
+- **D-1211-15 — La course avec `avancerLEcheance` (condition 3).** Si la mise à jour conditionnelle du contrat ne
+  trouve plus l'échéance lue (une génération au même instant), le cas d'usage **relit le contrat et réessaie, trois
+  essais au plus** ; au-delà, il rend `CONTRAT_DEPLACE`, journalisé en avertissement, et rien n'est marqué : le crédit
+  reste dû et la veille le reprend au tour suivant. Jamais perdu en silence ; prouvé par un test (deux échéances
+  générées entre la lecture et l'écriture : la troisième lecture prolonge).
+- **D-1211-16 — Les créances d'abonnement déjà émises ne changent pas (condition 4).** La prolongation ne déplace
+  que `prochaineEcheanceLe` du contrat ; aucune créance, aucun montant, aucune échéance générée ne se réécrit.
 
 ### Questions au PO (choix par défaut retenu)
 
