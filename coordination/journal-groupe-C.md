@@ -528,6 +528,17 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-07, STORY-1225 (hors plan, demande de B en 1163) — `prospera-fiscal-service`, annoncé AVANT le code.**
+  Paquet de dépôt **`TG` × `DSF` 1.4 actif** (la 1.3 entière, plus les cases de « Résultat fiscal » et de « Liquidation
+  IS_IR_MP » ; la 1.3 archivée, servie quand on la nomme) ; postes neufs `RESULTAT_FISCAL|<case>|montantN`,
+  `LIQUIDATION_IS|<lettre>|montantN` et `PAIEMENT_IS|<champ>`, lus dans `liasse.etatsFiscaux` de `GET …/versions/:version`
+  (aucun appel neuf). **Guidage DSF 1.1** actif (le 1.0, qui guide aussi la 1.4). **Complétude** : les deux feuilles en
+  `produites` (états fiscaux `PRODUITS`) ou en `nonModelisees` avec le motif de `bilan` ; contrôles 3 (E18) et 4 (E21)
+  couverts par `RESULTAT_FISCAL_ARTICULE` et `RESULTAT_FISCAL_LIQUIDE`. **Livrable** : une case fiscale à `null` reste
+  `NON_PRODUIT` avec son motif ; un contrôle fiscal bloquant non satisfait ⇒ `LIASSE_EN_ANOMALIE`. OpenAPI : descriptions
+  seulement. Aucun fait, aucun droit, manifeste `declarations` inchangé, aucune migration ; classes instanciées par
+  `DepotsModule` de D : signatures inchangées.
+
 > Entrées du lot 8 : archivées le 2026-12-07 dans `coordination/journal-groupe-C-archives.md`
 > (§ « ⚠ Contrats — lot 8 »).
 
