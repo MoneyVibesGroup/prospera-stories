@@ -461,6 +461,21 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **22 — STORY-1164 (06/12 → 07/12) — faite** : le reporting du mois en une page (clôt EPIC-276).
+    - **comptabilité #47** (`dev` **`6891c62`**, `headRefOid` `f4c837a`) et **#48** (`dev` **`f12af96`**, `headRefOid`
+      `8b47d61`), arbres identiques ; **catalogue #130** (`dev` **`37a821e`**, `comptabilite` 0.21.0 seul ; `paie` non
+      recopié) ; annonce, fiche et source du manifeste avant la fusion : stories **#1295** (`main` `c6f9054`). Reprise
+      après une coupure réseau (06/12) et la limite hebdomadaire (07/12).
+    - Un mois **clos** seulement (409 `PERIODE_NON_CLOSE`), tout recalculé : SIG (`XB`, `XA`, `XC`, `XD`, `XI`) du mois et
+      du cumul par la copie épinglée de la table de passage de `bilan-service` (AC-4 : fixture produite par son code,
+      mêmes sorties sur deux balances), N-1 s'il est clos, trésorerie nette et prévision 30/60 j (restes non lettrés
+      clients et fournisseurs), délais (`enJours` de 461, assiettes TTC mesurées), échéances de `fiscal-service` au jeton
+      du membre (`INDISPONIBLE` sans tomber), mot du cabinet (collaborateur), trois messages ; envoi (associé) : PDF figé,
+      fait `comptabilite.reporting.envoye` v1, rangement GED (`A_RANGER` sans jeton de service).
+    - **Preuves** : Node 24 123/123 suites (1 843) ; socle `reporting` 7/7, `tiers` 27/27, `caisse` 17/17 ; CI GitHub
+      verte (#47, #48) ; mutation 21/21 ; `compose up` sain (image `runtime`) ; lint, `tsc` 0.
+    - **Verrou Docker** 06/12 22:27 → 22:38, 07/12 18:06 → 18:17 ; rendu, aucun conteneur `grp-b`. Décisions
+      D-1164-1 → 13. « → D » et « → A » ci-dessous ; D-1185-12 marquée servie. Rituel : aucune demande neuve à B.
   - **21 — STORY-1163 (02/12) — faite** : le résultat fiscal et la liquidation de l'IS dans la liasse figée (clôt EPIC-275).
     - **bilan #212** (`dev` **`cb4f08a`**, avec `7e0ad35` ; `headRefOid` `cdebf5c`, arbres identiques) ; annonce et
       fiche avant la fusion : stories **#1280** (`main` `f33ebd1`). Dossier de B seulement ; C prévenu de la fusion (5b).
@@ -868,6 +883,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ D (07/12, STORY-1164) : `notification-service` — consommer `comptabilite.reporting.envoye@1` et prévenir le
+  dirigeant** (les comptes client du dossier, comme 1177 ; e-mail, cloche) — **non bloquante, à placer par D** : depuis
+  comptabilité #47 (`dev` `6891c62`), l'envoi du reporting d'un mois clos publie ce fait (schéma
+  `contrat/schemas/comptabilite.reporting.envoye.v1.json` : dossier, mois, version, envoi, `document { sha256, octets }`,
+  trois `messages`, auteur ; ni nom ni adresse). Le PDF est rangé à la GED du dossier (`cible=REPORTING_MENSUEL`,
+  `cibleId` = l'envoi). D'ici là, l'envoi reste `DEMANDE`. — **ouverte**.
+- **→ A (07/12, STORY-1164) : FE-165 débloquée** par comptabilité #47 et #48 (`dev` `f12af96`) : `GET
+  …/exercices/{e}/reporting/mois/{AAAA-MM}`, `PUT …/mot`, `POST …/envoi` (`EMAIL` ; `WHATSAPP` ⇒ 422
+  `CANAL_INDISPONIBLE`), `GET …/reporting/envois` (`moisAEnvoyer`), `GET …/mois/{AAAA-MM}/pdf?version=`. Appel direct à
+  la comptabilité (pas de relais BFF). Types à régénérer depuis `openapi.json`. Écarts de FE-165 : réponses dans la
+  fiche STORY-1164.
+
 - **→ C (02/12, STORY-1163) : `fiscal-service` — remplir les feuilles fiscales du dépôt depuis la liasse figée** —
   **non bloquante, à placer par C**. Depuis bilan #212 (`dev` `cb4f08a`), `GET …/versions/{v}/contenu` porte
   `etats.RESULTAT_FISCAL` (cases 10 → 170) et `etats.LIQUIDATION_IS` (A → L) en `montantN` (`null` = non produit),
@@ -890,7 +917,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 - **→ D (02/12, ordre « t », STORY-1185) : la recette `scripts/recette/1185` (`prospera-recette`) passe
   `zone-franche-togo@1.1` à `OUVRIR` de `facturation` (D-1185-12)** : depuis le catalogue #126 (`dev` `5379cb9`),
   `facturation` n'a plus de famille et un référentiel nommé part en `422 REFERENTIEL_NOT_APPLICABLE` ; retirer le
-  référentiel (et le dépôt de `zone-franche-togo` au registre, devenu inutile) avant de la rejouer. — **ouverte**.
+  référentiel (et le dépôt de `zone-franche-togo` au registre, devenu inutile) avant de la rejouer. — ✅ **servie par D le 02/12** (prospera-ventes-service **#20**, `dev`
+  `7261d5e` ; recette 1185 rejouée sans zone-franche, 6/6 ; stories #1283).
 - **→ D (02/12, ordre « s », demande de C pour STORY-1090) : `auth-service` (prêté à D) — vérifier, et attribuer au
   besoin, deux droits EXISTANTS aux rôles du cabinet** — ✅ **servie par D le 02/12** (auth-service **#64**, `dev`
   `46731c1` ; docs #1258) : `paiement:demande:emettre` et `paiement:compte:administrer` à `CAB_ASSOCIE` seul.
@@ -1863,6 +1891,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-07, STORY-1164 (lot 8, n° 22) — LIVRÉ** (comptabilité #47, `dev` `6891c62`, et #48, `dev` `f12af96` ;
+  catalogue #130, `dev` `37a821e`) : conforme à l'annonce ; `RangementDto` du reporting renommé
+  `RangementDuReportingDto` (garde des homonymes) ; `openapi.json` régénéré. **A** : types à générer (FE-165).
+  **D** : demande « → D » ci-dessous.
 - **2026-12-06, STORY-1164 (lot 8, n° 22) — le reporting du mois en une page, annoncé AVANT la fusion** (fiche
   `stories/STORY-1164.md`, D-1164-1 → 13 ; comptabilité, branche `MNV-1164`). **comptabilite**, ajouts seulement :
   manifeste **0.21.0** (trois routes de lecture, un fait publié, **aucun droit neuf**). Routes sous
@@ -2526,6 +2558,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **Une PR ouverte depuis une branche renommée** (STORY-1164) : après un rebase, la branche locale `MNV-1164` poussée
+  sous `MNV-1164-b` ; un `git push` suivant (sans destination) n'a rien poussé sur `MNV-1164-b`, et la PR a fusionné
+  sans le dernier commit. Toujours `git push origin HEAD:<branche-de-la-PR>` et comparer `headRefOid` au SHA local
+  **avant** `gh pr merge`.
+- **CORRECTIFS-6 de A dans la comptabilité** (07/12) : un cliché `openapi.json` gardé par `src/openapi.spec.ts`
+  (régénérer par `npm run openapi:snapshot` à tout changement de contrat) et une garde des classes `…Dto` homonymes ;
+  et une CI GitHub (unitaires et socle complets) sur chaque PR. Une collection neuve entre aussi au plan d'effacement
+  (`plan-d-effacement.invariant.spec.ts`).
 
 - **`BilanModule` est monté SEUL par ses specs de graphe** (`bilan.module.ecarts/solvabilite/depot-fiscal.spec.ts`, sans
   `ClsModule`) : un provider neuf qui injecte `ClsService` y casse 23 tests — visibles seulement sous Node 24 (sous
