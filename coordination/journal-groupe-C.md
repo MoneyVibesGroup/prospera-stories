@@ -577,6 +577,14 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **2026-12-08, STORY-1227 (unité U2, demande de B du 01/12) — `bilan-service`, annoncé AVANT le code et la fusion
+  (branche `MNV-1227`).** Fichiers communs : `scripts/referentiels/build.mjs` (définition de `syscohada-revise@2.5`,
+  retrait gardé du compte hors texte 687), `scripts/referentiels/sources/table-de-passage-syscohada-2.5.json` (neuve),
+  l'asset `syscohada-revise-2.5.json` (neuf), `referentiel-registry.ts`, `regles-consolidation-registry.ts`, et les
+  gardes d'énumération du référentiel. La copie du plan reste à l'octet ; tous les autres paquets aussi. Aucune
+  migration. Accord de B par message, sous cinq conditions (fiche, D-1227-7) ; PR rebasée sur `origin/dev` juste avant la
+  fusion.
+
 - **2026-12-07, STORY-1225 — `prospera-fiscal-service`, annoncé AVANT la fusion (branche `MNV-1225`).** Fichiers communs :
   le cliché `openapi.json` (deux descriptions : `nonModelisees` de la complétude, `motif` de la trace du livrable) ;
   deux fichiers de test du dépôt (dossier de D) dont seules les attentes suivent le format actif —
@@ -588,6 +596,13 @@ seulement.
 > (§ « ⚠ Communs — lot 8 »).
 
 ## ⚠ Contrats
+
+- **2026-12-08, STORY-1227 (hors plan, unité U2 : demande de B du 01/12, D-1142-8) — `bilan-service`, annoncé AVANT le
+  code.** Un paquet neuf, `syscohada-revise@2.5`, de même forme que `@2.4`, pour les nouveaux octrois seulement. Sa table
+  range 2394, 2395 et 2398 en `AL` (avant : `AK`). 2393 y reste, car le texte l'y range (p. 1049, tableau de
+  correspondance). `RN` = 697 seul, et 687 sort du plan (p. 265, p. 1050) : le plan compte 1 409 comptes. Aucune route,
+  aucun DTO ni topic ne change. **→ B** après la fusion : recopie dans balance (registre, tête du pont `SN`), au catalogue
+  (packs) et dans le plan publié `SN` de la comptabilité.
 
 - **2026-12-07, STORY-1226 (hors plan, unité U1 : demande de A du 30/11 point 4, FE-173/174) — `prospera-cabinet-service`,
   annoncé AVANT le code.** Ajouts seuls (forme exacte : `stories/STORY-1226.md`). Mission : `budgetMinutes` (0 → 600 000,
