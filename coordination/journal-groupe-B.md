@@ -731,6 +731,47 @@
     `facturation.facture.emise.json` et `facturation.avoir.emis.json` dans `contrat/consommes/` de la comptabilité (et
     de l'avoir dans `paiement`, empreinte d'`ORIGINE-DES-SCHEMAS.json`), après le SHA de `ventes` donné par D.
   - **aa — missions 0.3.0 et droits du temps de D, pour STORY-1181 (08/12) — faite** : **platform-catalog-service #132** (`dev` `86de842`, `headRefOid` `b1c7ab3`, arbres identiques) recopie le manifeste `missions` **0.3.0** (`prospera-stories` main `9795c3f`, le manifeste inchangé depuis `05cfa7f`, sha256 LF `b0ca093bab376615056b2c9f8473c5175c8a7f52cb76477c4704f9405350ae80` vérifié en entier) : `missions:temps:saisir` et `missions:temps:valider`, quatre lectures du temps ; seul `missions` change dans `copies.json` (50 manifestes), spec des copies mise à jour (version, 9 droits, un test sur les deux droits), garde verte contre main à jour. **Écart à l'ordre** : `permission.enum.ts` d'`auth-service` `96c37f5` est **déjà identique** (sha256 LF `021acdc4…`) aux copies de kyc-service, catalogue et admin-panel : auth #68 n'a touché que `droits-hors-jeton.ts`, `table-d-acces-cabinet.ts` et leurs specs (catalogue de TENANT, hors du jeton), dont ces trois dépôts n'ont aucune copie ; **aucune PR kyc ni admin-panel**. Preuves Node 25 : manifeste + rbac 118/118, eslint propre, tsc 0, aucun check CI, pas de Docker. D prévenu.
+  - **y — `syscohada-revise@2.5` recopié (suite de STORY-1227 de C, demande B:1152 / D-1142-8), 08/12 — faite.**
+    Annonce avant la fusion : stories **#1332** (`main` `445905d`). Arbres identiques après rebase, `mergedAt` vérifiés.
+    - **balance #202** (`dev` **`f7d0c59`**, `headRefOid` `0667a74`, sur `1ae2929` de C 1228) : l'asset à l'octet
+      (sha256 `316b386f…0a36a57`, vérifié sur le fichier, le blob et `dev`), registre, `ARTEFACTS_PARTAGES` ; pont `SN`
+      `['2.5', '2.4', '2.3', '2.2', '2.1']`. **D-y-1** — `@2.5` cible des nouveaux octrois ; un octroi `@2.4` seul reste
+      servi `@2.4` (aucune montée de soi-même ; la montée `@2.4` → `@2.5` d'un dossier reste nommée pour plus tard,
+      D-1227-7) ; l'exercice garde sa version épinglée (STORY-727).
+    - **catalogue #133** (`dev` **`fbb7fc3`**, `headRefOid` `206cf88`) : relevé des paquets (18 couples), packs
+      `distributeur` et `cabinet` à `@2.5`. **D-y-2** — semis `$setOnInsert` : une base déjà semée garde `@2.4` jusqu'à un
+      `PATCH` du pack ; après un `PATCH`, une prolongation suit l'offre (octroi-par-abonnement) et un exercice NEUF s'ouvre
+      sur `@2.5` : c'est la montée nommée, pas un défaut.
+    - **comptabilité #53** (`dev` **`8d0e769`**, `headRefOid` `491314c`) : `plans-publies.json` SN ← `@2.5` (1 409
+      comptes ; régénération `@2.4` vérifiée identique avant le bump) ; table vendue `@2.4` → `@2.5` (sha256
+      `f8610e21…`, ORIGINE e6a01d5) ; reporting `syscohada-revise@2.5`, fixture golden reproduite par le code de bilan
+      e6a01d5 (mêmes montants). **D-y-3** — rien dans la comptabilité ne propose 687 sous SN : provisions (6971/7971 en
+      financier), dépréciations, flux, régularisations relus et prouvés contre le plan `@2.5` ; un numéro 687… saisi reste
+      accepté comme subdivision de 68 (règle de préfixe) et sort parmi les non rattachés du reporting, comme dans la
+      liasse `@2.5`. **Restent en `@2.4`** : le plan publié SMT (`smt-togo@1.1`, 687 compris, D-1227-6), l'exemple
+      `syscohada-revise@2.4` du DTO du reporting (OpenAPI non touché). La comptabilité ne connaît que le tag : un dossier
+      `@2.4` qui porte un solde 687 voit 687 non rattaché au reporting (nommé, comme D-1142-10).
+    - **Preuves** : Node 24 (CI des PR) balance 325 suites / 6 620 tests + e2e 42 / 2 575, comptabilité unitaires et
+      socle verts (le socle `reporting` attendait `@2.4` : corrigé, `491314c`) ; Node 25 ciblés balance 1 356 + e2e
+      `referentiel` 61, comptabilité 666, catalogue 1 908 (3 suites Kafka du poste) ; lint, `nest build` ×3 ; mutations
+      6/6 (pont, empreinte, plan avec 687, RN avec 687, garde ×2). **Sans Docker** (verrou jamais pris : Node 24 prouvé
+      par la CI, D-y-4).
+  - **ab — `SyntheseFiscaleLiasseDto.solde` (défaut de doc de B relevé par C en STORY-1225), 08/12 — faite** : **bilan
+    #217** (`dev` **`769e00f`**, `headRefOid` `3b5444b`) : `solde` décrit en valeur absolue, `sens` `A_PAYER | CREDIT`
+    (DTO, type interne, OpenAPI régénéré : descriptions seules). Le code de la liasse recopie `solde` et `sens` sans les
+    signer (relu) : pas de défaut de calcul ; garde ajoutée (excédent d'acomptes → `solde` positif, `CREDIT`). Preuves :
+    CI Node 24 413 suites / 15 440 tests, e2e et MongoDB verts ; `jeu-etats` 592 ; lint, build. C prévenue.
+  - **ac — manifeste `notification` 1.4.0 au catalogue (demande de D, pour C 1211), 08/12 — faite** avec « y » : catalogue
+    #133 (`dev` `fbb7fc3`), recopié depuis `prospera-stories@e7c41a7` (`manifestes:copier`, seul `notification` change :
+    consomme `paiement.abonnement.prolonge@1`), garde verte (50), spec des copies. D prévenu.
+  - **y (suite) — `dossier-service` (accord de D), 08/12 — faite** : **dossier #73** (`dev` **`020a8c8`**, `headRefOid` `dfc22f4`, arbres identiques) : paquet fiscal Togo
+    2026 recopié à l'octet de balance `1ae2929` (C 1228, sha256 LF `00ea67a7…96d16ad`, empreinte épinglée à jour ;
+    `catalogueObligations.entrees` et `_meta.revision` seulement, `acomptesProvisionnels` et `depot` intacts) et
+    `syscohada-revise@2.5` au miroir `paquets-packages.miroir.ts` (la ligne de C 1227 restée chez D ; 15 référentiels au
+    Togo) ; et le miroir des paquets de dépôt suit fiscal-service : `TG` × `DSF` **v1.4** (C 1225, fiscal `dev`
+    `786e0d4` ; `registre-pays.coherence` rougissait sur la CI depuis : rattrapé, vert contre `origin/dev` des voisins).
+    Preuves : CI Node 24 124 suites / 2 032 tests, e2e 425 ; `pays` et `portefeuille` 243 ; lint, build ; mutation 13 rouges. D prévenu : **`dossier-service`
+    revient à B**.
 
 ### Lots 1 à 7
 
@@ -978,7 +1019,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `etats.RESULTAT_FISCAL` (cases 10 → 170) et `etats.LIQUIDATION_IS` (A → L) en `montantN` (`null` = non produit),
   les contrôles `RESULTAT_FISCAL_ARTICULE` (E18 du classeur) et `RESULTAT_FISCAL_LIQUIDE` (E21), et un bloc
   `etatsFiscaux` (`statut`, `motif`, synthèse avec acomptes, crédits, solde). Les feuilles « Résultat fiscal » et
-  « Liquidation IS_IR_MP » du gabarit `tg-dsf-1.0` peuvent quitter `NON_MODELISEE`. — **ouverte**.
+  « Liquidation IS_IR_MP » du gabarit `tg-dsf-1.0` peuvent quitter `NON_MODELISEE`. — **servie** par C (STORY-1225,
+  fiscal #107, `dev` `786e0d4` ; docs #1322).
 - **→ A (02/12, STORY-1163) : information** — `liasse.etatsFiscaux` (`EtatsFiscauxLiasseDto`) sur `GET …/bilan/etats/{id}`
   et `POST …/valider` d'une liasse figée ; `valider` peut rendre `422 ETATS_FISCAUX_INCOHERENTS` (message : contrôle et
   écart) et `503 ETATS_FISCAUX_INDISPONIBLES` (réessayer). Types à régénérer ; aucun écran n'est exigé.
@@ -1805,7 +1847,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   d'import de `pdv` doit prouver ? la distribution CommonJS se copie-t-elle sans heurt dans un service NestJS ? Verdict
   dans le journal de A ; un défaut devient une **1.0.1**, corrigée par B dans le kit, jamais dans le dépôt de la cible.
 
-- **→ C (2026-11-16) : les codes des domaines de `liaison-assureur`** — **question, ouverte**. Le manifeste publié de
+- **→ C (2026-11-16) : les codes des domaines de `liaison-assureur`** — **question, répondue** par C (stories #1314,
+  `main` `b00b7b1`, D-984-9 : codes gardés, AD-2 amendé). Le manifeste publié de
   `liaison-assureur` déclare `assurance.contrats`, `sinistres.dossiers` et `ged.documents-sinistres` : le préfixe du
   **code** n'est pas le module, alors que la spine de Connecteurs (AD-2) écrit `<module>.<domaine>`. Le catalogue ne le
   refuse pas (STORY-954, D-954-3 : seuls les objets doivent être du module) pour ne pas casser ce manifeste. À trancher
@@ -1978,6 +2021,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-08, demandes « y » et « ab » — LIVRÉ** (balance #202 `dev` `f7d0c59`, catalogue #133 `dev` `fbb7fc3`,
+  comptabilité #53 `dev` `8d0e769`, bilan #217 `dev` `769e00f`, dossier #73 `dev` `020a8c8`) : conforme à l'annonce ;
+  « ac » (`notification` 1.4.0) recopié dans catalogue #133. C et D prévenus.
 - **2026-12-08, demandes « y » et « ab » (lot 8) — annoncées AVANT la fusion (D-L8-1, « ⚠ Communs »)**.
   **« y »** (suite de STORY-1227 de C, bilan #215, `dev` `e6a01d5`) : `syscohada-revise@2.5` recopié à l'octet
   (sha256 `316b386f…0a36a57`). **balance #202** : l'asset et le registre (copie de référentiel), pont `SN`
