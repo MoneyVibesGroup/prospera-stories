@@ -338,11 +338,17 @@ reserved_ranges:
       correspondance 1.4 (deux ETAT, E18 et E21 couverts), guidage DSF 1.1 ; contrat de bilan recopié (1e3c7f4, ORIGINE.json).
       D-1225-1 → 9. E18 et E21 VRAI sur le classeur évalué ; Node 24 : 4 744 tests + e2e 172 ; mutations 39/39 ; tsc, lint, build.
   - range: "STORY-1228"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, hors plan (unité U4 du relevé des demandes, demande de D du 27/11, STORY-337, Q-D-35) — comptes: { ref } sur les entrées de catalogueObligations du paquet fiscal Togo 2026, vers les comptes déjà publiés (balance-service, sources du paquet, fichiers communs D-L8C-1 ; copie et lecture du catalogue dans prospera-fiscal-service)"
     source_doc: "prospera-stories/stories/STORY-1228.md"
     reserved_on: "2026-12-08"
     note: >-
+      🏁 DONE le 2026-12-08 — prospera-balance-service#201 (dev 1ae2929), prospera-fiscal-service#108 (dev 7195615) ;
+      annonce avant le code (docs #1323). comptes: { ref, filtre?, champ? } sur TVA, IS_ACOMPTE, TAF, TCA, TPU, TPU_ACOMPTE ;
+      DSF ×4, IRPP_DECLARATION, RSH sans compte publié. Empreinte 00ea67a7. R9 étendue ; EntreeCatalogue.comptes et
+      estComptesPublies au fiscal. D-1228-1 → 10. Référentiel 19/19 (698) ; mutations 11/11 + 7/7 ; Node 24 : fiscal 4 752 tests, build.
+      Sert D (Q-D-35, 337) ; recopie dossier-service : B.
+      AVANT :
       Réservée par sa fiche (plafond vu : STORY-1227). Annonce « ⚠ Communs » et « ⚠ Contrats » avant le code ; accord
       de B par message avant de pousser dans balance-service.
   - range: "STORY-1227"

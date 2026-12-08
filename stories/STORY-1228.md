@@ -1,7 +1,7 @@
 # STORY-1228 : Les comptes de chaque obligation du catalogue, par référence — paquet fiscal Togo 2026 (Q-D-35)
 
-Status: in-progress — fiche écrite le 2026-12-08 par une sous-session du groupe C (unité U4 du relevé des demandes),
-**avant le code** ; annoncée dans « ⚠ Communs » et « ⚠ Contrats » du journal de C.
+Status: done — 2026-12-08. Fiche écrite avant le code par une sous-session du groupe C (unité U4 du relevé des
+demandes), annoncée dans « ⚠ Communs » et « ⚠ Contrats » du journal de C (docs #1323, `main` aac4d4a).
 
 **Services :** `balance-service` (sources, schéma, validateur et artefact du paquet fiscal Togo : fichiers communs,
 D-L8C-1 ; le dépôt est à B au lot 8, accord de B par message avant de pousser) ; `prospera-fiscal-service` (à C : la
@@ -57,6 +57,15 @@ les autres obligations rendent `COMPTES_NON_PUBLIES` (D-337-2). Q-D-35 demande s
 - **D-1228-7 — Rien d'autre ne bouge** : aucune autre rubrique, aucun taux, aucune route, aucun DTO, aucun topic, aucun
   manifeste. `_meta.revision`, artefact régénéré, empreinte nouvelle. La surcouche de la zone franche n'hérite que par
   fusion : son artefact reste à l'octet.
+- **Conditions de B à son accord (08/12, par message de la session de groupe de C)** :
+  - **D-1228-8 — La clé `comptes` est facultative** : un paquet sans elle reste valide, et R9 ne s'applique qu'aux
+    entrées qui la portent (test « sans aucune référence de comptes, le paquet reste valide »).
+  - **D-1228-9 — Les autres paquets et actifs de `balance-service` restent à l'octet** : seuls l'actif
+    `paquet-fiscal-togo-2026.json` et son empreinte changent (vérifié par `build.mjs` rejoué, empreintes comparées à
+    `origin/dev` : la zone franche reste `da92a432…`).
+  - **D-1228-10 — À la fusion, SHA de `dev` et nouvelle empreinte à B** (`moneyvibes-apps-62`), qui recopie le paquet
+    dans `dossier-service` (sa demande permanente ; le prêt à D ne s'y oppose pas, B le prend). `referentiel-registry.spec.ts`
+    est touché (la ligne de l'empreinte) : B prévenu, sa recopie « y » de `@2.5` se rebasera dessus.
 
 ## Critères d'acceptation
 
@@ -84,3 +93,32 @@ refus de R9), suites du référentiel de `balance-service`, `build.mjs` rejoué 
 lint des fichiers touchés, mutations sur la logique neuve de R9 et de `lireCatalogue` ; dans le fiscal, `catalogue.spec.ts`
 et les suites qui lisent la copie du paquet, sous Node 24 (Docker, LF) pour l'empreinte. Sans pile `compose up` : aucun
 module, dépendance ni Dockerfile ne change (§1.5).
+
+## Livraison (2026-12-08)
+
+- **`prospera-balance-service` #201, `dev` `1ae2929`** (rebasée sur `06bf32a`) : sources, schéma, R9, artefact,
+  registre ; empreinte du paquet Togo 2026 **`00ea67a759366134f5b4e32158aa062938cd6f80af5c862bfd448b83a96d16ad`**
+  (avant : `8da471cc…`). Autres artefacts à l'octet (zone franche `da92a432…`).
+- **`prospera-fiscal-service` #108, `dev` `7195615`** (arbre identique à la branche) : copie à l'octet (sha256 vérifié
+  dans le commit et dans Docker), `EntreeCatalogue.comptes`, `estComptesPublies`.
+
+## Preuves
+
+- Balance, Node 25 : suites du référentiel 19/19 (698 tests, dont 22 neufs de STORY-1228) ; après rebase,
+  `referentiel-assets-coherence`, `statut-paquet`, `referentiel-registry` 112/112 ; `build.mjs` rejoué ; `nest build`.
+  Mutations sur R9 : **11/11 tuées** (garde jamais appliquée, `ref` non exigée, filtre vide, filtre ignoré, champ ignoré,
+  objet vide, `every` → `some`, ancres `^` et `$`, objet lu comme valeur, filtre sur une non-liste). Mutation
+  équivalente non jouée : `texteRenseigne(comptes.champ)` (un champ vide ne mène à rien de toute façon).
+- Fiscal : `catalogue.spec.ts` 31 ; les 38 suites qui lisent la copie du paquet, 843 tests (Node 25) ; mutations
+  **7/7 tuées** ; **Node 24** (Docker `node:24-slim`, octets LF de `git archive`) : `nest build`, 311 suites, 4 752 tests
+  verts (4 ignorés). Verrou 11:46 → 12:00, rendu par `trap` ; aucun conteneur `grp-c`. Une première passe (10:15 →
+  11:01) a été perdue au redémarrage du poste de 11:13 : verrou orphelin rendu par la session de groupe.
+- Pas de `compose up` (§1.5 : aucun module, dépendance ni Dockerfile ne change) ; pas d'e2e (l'e2e du référentiel de
+  balance ne change que la ligne de l'empreinte).
+
+## Suites
+
+- **→ B** (`moneyvibes-apps-6a`) : SHA et empreinte envoyés ; recopie du paquet dans `dossier-service` (B la prend,
+  D-1228-10).
+- **→ D** (`moneyvibes-apps-d3`) : la référence est disponible pour STORY-337 (`resoudre(contenu, entree.comptes,
+  estComptesPublies)`).
