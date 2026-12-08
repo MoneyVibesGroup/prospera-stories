@@ -6958,6 +6958,12 @@
     #appRoot[data-essai="1"] #pageTitle::before { content: "Mode démo · "; color: var(--orange-700); }
     :root[data-theme="dark"] #appRoot[data-essai="1"] #pageTitle::before { color: var(--orange-400); }
   }
+  /* Téléphone (≤ 30rem) : la barre du haut comme celle de la planche de PRA-07 (titre sur une ligne,
+     sans sous-titre), telle que la coque la rend. */
+  @media (max-width: 30rem) {
+    #appRoot .topbar .title p { display: none; }
+    #appRoot .topbar .title h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
 </style>
 
 <div class="ribbon">
