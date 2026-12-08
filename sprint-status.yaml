@@ -593,6 +593,17 @@ reserved_ranges:
       avant le code (docs #1343). Règles d'affectation données (tiers, mots du libellé, fourchette HT → compte, TVA, axe),
       portée cabinet ou dossier, rang unique, versions en ajout seul, compte au plan ; moteur pur pour 1204 ; manifeste
       0.23.0 (recopie → B ouverte). Node 25 61 tests, mutations 37/37 ; Node 24 unit 1986, socle 8/8. Suivante : STORY-1204.
+  - range: "STORY-1204"
+    status: "done"
+    owner: "Groupe D, lot 8 n° 21 — les règles s'appliquent aux écritures proposées (prospera-comptabilite-service, dossiers src/automatisation et src/import-ecritures ; EPIC-281, 5 points)"
+    source_doc: "prospera-stories/stories/STORY-1204.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-08 — prospera-comptabilite-service#56 (dev 7112f0a) ; annonce avant le code (docs #1353).
+      AffectationParLesReglesService.proposer (règle active du dossier puis du cabinet, au plan du dossier ; source
+      REGLE_DOSSIER / REGLE_CABINET) ; essai sur six mois (POST …/essai, dernierEssai) ; ESSAI_REQUIS à l'activation ;
+      import : comptesAbsents[].regles. Lot de factures → B (ouverte). Node 25 82 + 68 tests, mutations 40 (3 équivalentes).
+      Suivante : STORY-1205.
   - range: "STORY-1182"
     status: "done"
     owner: "Groupe D, lot 8 n° 11 — la facture au temps passé (prospera-cabinet-service, sous-dossier temps/facturation sous la garde de missions ; EPIC-279, 5 points)"

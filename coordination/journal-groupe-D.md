@@ -541,6 +541,15 @@
   - **Demandes** : → B recopie du manifeste `comptabilite` 0.23.0 (ouverte, SHA `1750ad6`).
   - **Suivante : STORY-1204** (l'application des règles aux écritures proposées, `_wt-d-compta`).
 
+- **STORY-1204** ✅ — les règles s'appliquent aux écritures proposées (`prospera-comptabilite-service`, dossiers de D
+  `src/automatisation` et `src/import-ecritures`, worktree `_wt-d-compta`) : comptabilité **#56** (`dev` **`7112f0a`**) ;
+  fiche `stories/STORY-1204.md` (D-1204-1 → 11), annoncée avant le code (#1353). `AffectationParLesReglesService.proposer`
+  (la règle active qui l'emporte, au plan du dossier ; source `REGLE_DOSSIER` / `REGLE_CABINET`), essai sur six mois
+  (`POST …/{numero}/essai`, trace `dernierEssai`), `ESSAI_REQUIS` à l'activation, `comptesAbsents[].regles` (aperçu).
+  - **Preuves** : Node 25 82 + 68 tests, mutations 40 (37 rouges sur assertion, 3 équivalentes) ; Docker : fiche.
+  - **Demandes** : → B lot de factures avant la mémoire (ouverte, non bloquante, SHA donné) ; → B recopie 0.23.0 servie.
+  - **Suivante : STORY-1205** (les actions en masse dans le brouillard, `_wt-d-compta`).
+
 - **STORY-1182** ✅ — la facture au temps passé (`prospera-cabinet-service`, sous-dossier `src/modules/temps/facturation/`
   sous la garde de `missions` ; worktree `_wt-d-cabinet` gardé pour 1183 → 1184) : cabinet **#6** (`dev` **`a95f129`**) ;
   fiche `stories/STORY-1182.md` (D-1182-1 → 11), annoncée avant le code (#1339, manifeste `missions` 0.4.0). Le temps
@@ -1220,11 +1229,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   retenu, sinon lus ; `libelle` de la pièce ; `montantHt` corrigé, sinon lu). Une règle qui répond tient la place du
   choix mémorisé pour `compte` et `tva` (`RECUPERABLE` / `NON_RECUPERABLE` à l'achat), avec sa `source` (`REGLE_DOSSIER` /
   `REGLE_CABINET`, `regle`, `version`) ; la mémoire garde `journal` et `tiersId` ; une `CORRECTION` l'emporte toujours
-  (FE-170 points 2 et 7, Q5). Fiche `stories/STORY-1204.md`, D-1204-4 et 5 ; le service est sur `dev` à la fusion de
-  1204 (SHA donné alors).
+  (FE-170 points 2 et 7, Q5). Fiche `stories/STORY-1204.md`, D-1204-4 et 5 ; le service est sur `dev` depuis
+  `7112f0a` (#56), SHA donné à B le 08/12.
 - **→ B (08/12, STORY-1203) : recopie du manifeste `comptabilite` 0.23.0 au catalogue** (deux droits :
   `comptabilite:regle:gerer`, `comptabilite:regle-cabinet:gerer` ; quatre lectures `GET …/regles-d-affectation` du
-  cabinet et du dossier) — ouverte, SHA `dev` `1750ad6` donné à B (`moneyvibes-apps-6a`). `module.manifest.spec` de la
+  cabinet et du dossier) — **servie** par B (ordre « ae », catalogue #136, `dev` `03f327d`) ; SHA `dev` `1750ad6`. `module.manifest.spec` de la
   comptabilité rouge jusque-là.
 - **→ B (08/12, STORY-1182) : recopie du manifeste `missions` 0.4.0 au catalogue — servie** (ordre « ad » de B :
   platform-catalog-service #134, `dev` `1061cd8`) (deux lectures neuves :
@@ -2056,7 +2065,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   une lecture, droits inchangés) dans cette annonce ⇒ C prévenu ; recopie au catalogue → B. Rien dans `honoraires/` ni
   `missions/` (lus par leurs services exportés) ; aucune dépendance, aucun Dockerfile, aucune migration, aucune
   collection neuve.
-- **ANNONCÉ (2026-12-08, STORY-1204, avant le code)** — `prospera-comptabilite-service` (fichier de B, D-L8-1 ; les
+- **FUSIONNÉ (2026-12-08 : comptabilité #56 `7112f0a`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1204, avant le code)** — `prospera-comptabilite-service` (fichier de B, D-L8-1 ; les
   dossiers `src/automatisation` et `src/import-ecritures` sont à D) : `openapi.json` seul (cliché régénéré, additif :
   la route de l'essai, `dernierEssai`, `comptesAbsents[].regles`). Ni `app.module.ts`, ni manifeste (0.23.0 inchangé),
   ni plan d'effacement, ni migration, dépendance ou Dockerfile. Fiche `stories/STORY-1204.md`.
@@ -2467,7 +2476,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   marge après) ; `manquants` (coûts, taux facturés). Facturé = HT émis − avoirs (C) ; encaissé = `EncaissementsHtService`
   (C, D-1226-4) ; valorisé au coût de l'heure du jour (1182). Aucun droit neuf, aucun fait publié ; manifeste
   `missions` 0.5.0 (lectures + 1).
-- **ANNONCÉ (2026-12-08, STORY-1204, avant le code) — les règles s'appliquent aux écritures proposées** (fiche
+- **PUBLIÉ (2026-12-08 : comptabilité #56 `7112f0a`), conforme à l'annonce sauf `comptesAbsents[].regles` dans l'aperçu seulement ; ANNONCÉ (2026-12-08, STORY-1204, avant le code) — les règles s'appliquent aux écritures proposées** (fiche
   `stories/STORY-1204.md`, « Contrat », D-1204-1 → 11) : neuf `POST /api/v1/dossiers/{d}/regles-d-affectation/{numero}/essai`
   (règle du dossier ou du cabinet de son référentiel ; droit `comptabilite:dossier:consulter`) → 200 `{ regle, du, au,
   ecrituresLues, lignesLues, tronque, auPlanDuDossier, refus?, concernees, gagnees, changees, depassees, nonAppliquees,
@@ -3144,6 +3153,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Pièges rencontrés
 
+- **STORY-1204 (08/12)** : (1) **une mutation qui rougit par la compilation** (`noUnusedLocals`, narrowing perdu) : 5 sur
+  31, réécrites. (2) **Le script Docker lancé tôt** attendait le verrou depuis 2 h (B puis C) : relancé avec une nouvelle
+  attente (aucun verrou pris par l'ancien : son `trap` ne s'arme qu'après la prise).
 - **STORY-1203 (08/12)** : (1) **`DOCUMENT_SERVICE_URL`** est exigée par la configuration du socle de la comptabilité
   (8 tests tombés avant toute assertion). (2) **Mutations rouges par la compilation** (`noUnusedLocals`, `unknown` d'un
   `catch`) : 6 sur 36, réécrites en conditions fausses à l'exécution. (3) **Python en mode texte écrit des CRLF** :

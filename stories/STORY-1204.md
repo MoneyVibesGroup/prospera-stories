@@ -1,6 +1,7 @@
 # STORY-1204 : les règles s'appliquent aux écritures proposées
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-08) — lot 8 de D, n° 21
+Status: done — livré le 2026-12-08 (prospera-comptabilite-service #56, `dev` `7112f0a`) ; fiche et contrat
+annoncés avant le code (prospera-stories #1353) — lot 8 de D, n° 21
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 21. « Fini quand » : appliquées aux écritures
 proposées par le lot de factures (1097, 1100), l'import (1173) et les relevés ; ordre : règle du dossier, règle du
@@ -105,7 +106,8 @@ dossier restent à B et ne changent pas dans cette story.
 - **Changé** : `POST …/{numero}/activer` (cabinet et dossier) → 409 `ESSAI_REQUIS` sans essai de la version courante.
   `VueDeRegle` gagne `dernierEssai?` (additif).
 - **Additif (1173)** : `comptesAbsents[].regles[]` `{ numero, version, portee, compte, lignes }` dans l'aperçu
-  (`POST …/imports/ecritures/apercu`) et dans le refus d'un import.
+  (`POST …/imports/ecritures/apercu`). **Écart à l'annonce** : pas dans le refus d'un import (`IMPORT_REFUSE` ne
+  porte que `problemes[]`, sans `comptesAbsents`) ; l'aperçu est l'écran où le comptable décide (FE-169).
 - **Service exporté** (pour B) : `AffectationParLesReglesService.proposer({ organisationId, dossierId }, referentiel,
   lignes: Map<cle, LigneAAffecter>)` → `Map<cle, PropositionDeRegle>` (D-1204-3) ; `LigneAAffecter` de `moteur.ts`.
 - Aucun fait ; aucun droit ; manifeste inchangé.
@@ -131,3 +133,45 @@ Les relevés bancaires (aucun module : le service `proposer` les servira) ; l'es
 dossiers ; « Prospera a remarqué 2 choix répétés » et « Faire une règle de ce choix » côté serveur ; une alerte quand
 un compte d'une règle sort du plan après coup ; l'axe analytique porté sur la ligne du brouillard (pas de registre des
 axes) ; les écritures des flux (1143 → 1146) qui ont leur propre table d'imputation.
+
+## Livré (2026-12-08)
+
+- **prospera-comptabilite-service #56** (`dev` `7112f0a`) : dossier de D `src/automatisation` — `application.ts` (pur :
+  `propositionDe`, `reglesQuiRepondent`, `sensDeLaLigne`, `essayerSurLHistorique`, `debutDeLHistorique`),
+  `AffectationParLesReglesService` (`proposer`, `essayer` ; exporté par `AutomatisationModule`, qui lit `ecritures` et
+  `tiers` sans les écrire), la route `POST …/dossiers/{d}/regles-d-affectation/{numero}/essai`, la trace
+  `dernierEssai` sur la règle (schéma de D), `ESSAI_REQUIS` (409) à l'activation ; `src/import-ecritures` :
+  `comptesAbsents[].regles` (aperçu). Commun : `openapi.json` seul (additif, annoncé #1353). Aucun fichier de B.
+- **Contrat** : conforme à l'annonce, sauf `comptesAbsents[].regles` rendu par l'aperçu seulement (voir « Contrat »).
+- **Le lot de factures** (1097, 1100) applique les règles quand B aura servi la demande (D-1204-4) ; les relevés
+  n'existent pas encore (nommés pour plus tard).
+
+## Preuves
+
+- **Node 25** : `src/automatisation` 5 suites, 82 tests ; `src/import-ecritures` 68 tests (deux cas neufs dans le service,
+  trois purs) ; `tsc` 0 ; lint des fichiers touchés 0 ; cliché `openapi.json` régénéré (garde verte).
+- **Mutations** (40) : premier passage 31 — 21 rouges sur assertion, 5 rouges par la compilation seule (A6, A11, A14,
+  S9, I2 : réécrits pour compiler, rouges), 4 survivants tués par des tests ajoutés (A3 charge sans montant, A4 ligne à
+  deux sens, S8 exactement 2 000 écritures, S10 vente au crédit), 3 équivalents (S3, S5, S6 : filtres d'optimisation que
+  le moteur refait — sans effet observable).
+- **Node 24** (Docker, image de vérification de B, MongoDB 8 en jeu de répliques, Kafka KRaft, arbre `4cf3d10` = `dev`
+  `7112f0a`) : unitaires 130/130 suites (2 012 tests, 3 ignorés) ; socle `regles-d-affectation` **10/10** (ESSAI_REQUIS,
+  essai sur de vraies écritures — six mois, dossier seul, trace lue, pas une version —, essai d'une règle du cabinet
+  dépassée par celle du dossier, proposition dossier → cabinet → rien, autre dossier et autre cabinet), `import-ecritures`
+  13/13, `import-sage` 19/19 ; secrets 0.
+- **§1.5** : `docker compose -p grp-d --profile comptabilite up --build` sain (4 services) ; `/health` 200, routes des
+  règles 401 sans jeton.
+- **Verrou Docker** : un passage par script autonome (16:47 → 17:07), sous 30 min ; rendu par le `trap` à zéro
+  conteneur `grp-d`.
+
+## Pièges
+
+- **Le poste chargé** (B, C et D) : une mutation de la suite du service d'import prend ~3 min ; viser le seul fichier
+  de spec par mutant.
+- **L'attente du verrou d'un script lancé tôt expire** (2 h) : le relancer avec une nouvelle attente plutôt que de le
+  laisser rendre « VERROU NON OBTENU ».
+
+## Suivante
+
+STORY-1205 (les actions en masse dans le brouillard, `_wt-d-compta` ; brouillard appelé par son service, → B
+information).
