@@ -2,14 +2,15 @@
 // clause C1, amendée le 2026-11-10, le 2026-11-11 et le 2026-11-12).
 // Source : prospera-stories, `manifestes/missions.manifest.ts` (STORY-1089, 2026-12-02 ; 0.2.0 : STORY-1090, 2026-12-02 ; 0.3.0 : STORY-1181
 // de D, 2026-12-08, le temps passé ; 0.4.0 : STORY-1182 de D, 2026-12-08, la facture au temps passé ;
-// 0.5.0 : STORY-1183 de D, 2026-12-08, la rentabilité). Le service porteur en garde une
+// 0.5.0 : STORY-1183 de D, 2026-12-08, la rentabilité ; 0.6.0 : STORY-1184 de D, 2026-12-08, les prospects). Le service porteur en garde une
 // copie à l'octet dans `src/vendor/manifestes/missions.manifest.ts`, gardée par son empreinte (`ORIGINE.json`).
 // Références : prds/prd-services-cabinet-2026-11-18/prd.md (FR-12, FR-13, FR-18, §2.3, NFR-1 → NFR-5, D-SC-7, D-SC-8,
 //              D-SC-9) ; epics-services-cabinet-2026-11-18.md (EPIC-268, lot M1 : STORY-1089, 1090, FE-144, AP-52) ;
 //              spine du moteur AD-17, AD-24 (état publié) ; stories/STORY-1089.md (D-1089-1 → 26) ;
 //              stories/STORY-1090.md (D-1090-1 → 18 : FR-14, FR-15) ; stories/STORY-1181.md (D-1181-1 → 13, EPIC-279, FE-173) ;
 //              stories/STORY-1182.md (D-1182-1 → 10, EPIC-279, FE-174) ;
-//              stories/STORY-1183.md (D-1183-1 → 12, EPIC-279, FE-174).
+//              stories/STORY-1183.md (D-1183-1 → 12, EPIC-279, FE-174) ;
+//              stories/STORY-1184.md (D-1184-1 → 13, EPIC-279, FE-175).
 //
 // Hors manifeste, pour mémoire :
 // - Module porté par le service NEUF `prospera-cabinet-service` (D-SC-7 : le code de M39 est `missions`), dossier
@@ -53,6 +54,12 @@
 //   mission, par collaborateur (part des honoraires au prorata de la valeur des heures au taux facturé) et par mois.
 //   Lecture seule, réservée à `missions:catalogue:gerer` (le coût d'un collaborateur). Aucun droit neuf, aucun fait
 //   publié (D-1183-2).
+// - Prospects (STORY-1184 de D, dossier `prospects` sous la garde de `missions`) : le prospect, son origine, son étape
+//   (à contacter, rendez-vous, proposition, gagné, perdu), sa prochaine action datée ; « gagné » = lettre de mission
+//   signée et dossier client ouvert chez dossier-service (`POST /api/v1/dossiers`, jeton de l'associé). Tout membre
+//   (`CAB_ASSOCIE`, `CAB_COLLABORATEUR`, `TENANT_ADMIN`, `TENANT_USER`) gère SES prospects (`missions:prospect:gerer`) ;
+//   `CAB_ASSOCIE` (et `TENANT_ADMIN`) voit et gère tous ceux du cabinet et ouvre le dossier
+//   (`missions:prospect:superviser`). Aucun fait publié (D-1184-11).
 // - Factures (FR-14, STORY-1090) : numéro `HON-AAAA-NNNNNN` attribué à l'émission, série par cabinet et par année, sans
 //   trou ; avoirs `AVO-AAAA-NNNNNN` qui citent leur facture ; une facture émise ne se modifie ni ne se supprime (409
 //   `FACTURE_EMISE_IMMUABLE`) ; PDF figé à l'émission (SHA-256). Un avoir au-delà du reste dû laisse un crédit du client,
@@ -67,7 +74,7 @@
 
 export const MANIFESTE_MISSIONS = {
   code: 'missions',
-  version: '0.5.0',
+  version: '0.6.0',
 
   // C1 : aucune dépendance dure. dossier-service est du socle : il n'entre pas dans `depends`.
   depends: [],
@@ -93,6 +100,8 @@ export const MANIFESTE_MISSIONS = {
     'missions:paiement:saisir', // saisir un paiement reçu, demander un lien de paiement
     'missions:temps:saisir', // noter son temps, tenir son chrono et ses habitudes, envoyer ou rouvrir sa semaine
     'missions:temps:valider', // voir le temps de l'équipe, valider les semaines (verrou)
+    'missions:prospect:gerer', // ajouter un prospect, lire et avancer les siens (rendez-vous, relance, perdu, reprise)
+    'missions:prospect:superviser', // lire et avancer tous les prospects du cabinet, ouvrir le dossier d'un prospect
   ],
 
   // C5 : faits publiés et consommés.
@@ -118,7 +127,7 @@ export const MANIFESTE_MISSIONS = {
   verifications: [],
 
   avertissementDesinstallation:
-    "Le catalogue, les missions, leurs lettres, les factures, les avoirs et les temps notés restent enregistrés et lisibles ; aucune mission ne pourra plus être composée, envoyée ni signée, aucune facture émise, aucun temps noté, et les liens d'acceptation en cours ne s'ouvriront plus.",
+    "Le catalogue, les missions, leurs lettres, les factures, les avoirs, les temps notés et les prospects restent enregistrés et lisibles ; aucune mission ne pourra plus être composée, envoyée ni signée, aucune facture émise, aucun temps noté, aucun prospect ajouté ni avancé, et les liens d'acceptation en cours ne s'ouvriront plus.",
 
   retourArriere: 'SANS_PERTE',
   migrer: 'POST /api/v1/instance/missions/migrer', // à créer
@@ -148,6 +157,8 @@ export const MANIFESTE_MISSIONS = {
     'GET /api/v1/cabinet/temps/a-facturer',
     'GET /api/v1/cabinet/temps/taux',
     'GET /api/v1/cabinet/rentabilite',
+    'GET /api/v1/cabinet/prospects',
+    'GET /api/v1/cabinet/prospects/{prospectId}',
   ],
 
   // C13, point 7 (chemins vus par le service). À créer.

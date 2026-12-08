@@ -576,7 +576,10 @@
   - **Demandes** : → B recopie du manifeste `missions` 0.5.0 (ouverte, SHA `685ec41`) ; C prévenu de la fusion (communs du socle).
   - **Suivante : STORY-1184** (les prospects du cabinet ; `_wt-d-cabinet`).
 
-- **STORY-1184** ⏸ — les prospects du cabinet, jusqu'au dossier ouvert (`prospera-cabinet-service`, `prospects`, FE-175) :
+- **STORY-1184** 🔧 partie 1 (sans C, décision de la session de groupe du 08/12) : fiche `stories/STORY-1184.md`
+  (D-1184-1 → 13 ; AC-1 → 7 ; AC-8 → 12 ⏸ attendent la suite de 1089 de C, annoncée #1370), contrat et communs annoncés
+  avant le code ; worktree `_wt-d-cabinet`, branche `MNV-1184`.
+- **STORY-1184** ⏸ (avant) — les prospects du cabinet, jusqu'au dossier ouvert (`prospera-cabinet-service`, `prospects`, FE-175) :
   **attend C** (« → C (08/12, STORY-1184) », « Demandes ») — une proposition devient une mission de 1089, et une mission
   n'existe aujourd'hui que sous un dossier (`dev` `685ec41`). Rien de codé, aucune fiche, aucune branche de code ;
   verrou Docker jamais pris. La session de groupe décide de la suite (voir la demande : ce qui peut avancer sans C).
@@ -2103,6 +2106,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > OpenAPI, `package.json`, migrations, `read-models/`, copies du paquet, et tout fichier d'un dossier de C) ne change
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
+- **ANNONCÉ (2026-12-08, STORY-1184 partie 1, avant le code)** — `prospera-cabinet-service` (C titulaire du socle ; dossier
+  `src/modules/prospects/` de D), branche `MNV-1184` : `src/app.module.ts` (`ProspectsModule`),
+  `src/socle/etat-des-modules/modules-heberges.ts` (`DOSSIERS_SOUS_GARDE` : `prospects: 'missions'`),
+  `src/socle/invariants.spec.ts` (son contrôleur), `src/vendor/manifestes/missions.manifest.ts` et `ORIGINE.json` (copie
+  de 0.6.0), `src/config/configuration.ts` et `src/config/env.validation.ts` (`DOSSIER_SERVICE_URL`, `DOSSIER_DELAI_MS`),
+  `README.md` (les prospects). Manifeste `missions` **0.6.0** de `prospera-stories` (fichier de C : deux droits
+  `missions:prospect:gerer|superviser`, deux lectures) dans cette annonce ⇒ C prévenu ; recopie au catalogue → B.
+  `auth-service` (prêté) : `droits-hors-jeton.ts`, `table-d-acces-cabinet.ts` et leurs gardes, en PR à part. Rien dans
+  `missions/` ni `honoraires/` (C y code la suite de 1089 en parallèle : rebase avant la fusion) ; collection neuve
+  `prospects_fiches` ; aucune dépendance, aucun Dockerfile, aucune migration. Fiche `stories/STORY-1184.md`.
 
 - **ANNONCÉ (2026-12-08, STORY-1205, avant le code)** — `prospera-comptabilite-service` (fichier de B, D-L8-1 ; le
   dossier `src/automatisation` est à D) : `openapi.json` seul (cliché régénéré, additif : les trois routes des actions
@@ -2519,6 +2532,18 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+
+- **ANNONCÉ (2026-12-08, STORY-1184 partie 1, avant le code) — les prospects du cabinet** (fiche `stories/STORY-1184.md`,
+  « Contrat », D-1184-1 → 13) : sous `/api/v1/cabinet`, garde de `missions` ; `GET /prospects?etape&responsable`
+  (compteurs des cinq étapes, `aFaire`, liste), `GET /prospects/{id}`, `POST /prospects { nom, telephone }`, `PATCH
+  /prospects/{id}` (fiche, origine), `POST /prospects/{id}/rendez-vous|relance|prochaine-action|perdu|reprise`
+  (`missions:prospect:gerer` : les siens ; `superviser` : tous) ; `POST /prospects/{id}/dossier { formeJuridique,
+  typeEntite, pays?, qualiteSignataire? }` (`missions:prospect:superviser`) : exige la lettre signée (partie 2 ; d'ici là
+  409 `LETTRE_NON_SIGNEE`), appelle `POST /api/v1/dossiers` de dossier-service avec le jeton de l'associé puis
+  l'affectation au responsable ; prospect `GAGNE` + `dossierId`, idempotent. Refus 409 `PROSPECT_EN_DOUBLE`,
+  `DEJA_CLIENT`, `TRANSITION_INTERDITE`, `PROSPECT_GAGNE`, `OUVERTURE_EN_COURS`, 503 `DOSSIER_SERVICE_INDISPONIBLE`,
+  refus de dossier-service relayés. Aucun fait. Manifeste `missions` 0.6.0 → B (recopie). → A (FE-175) : information.
+  Partie 2 (proposition = mission de 1089 par `ProspectEnPortee`, D-1089-29 → 34) après le SHA de C.
 
 - **ANNONCÉ (2026-12-08, STORY-1205, avant le code) — les actions en masse dans le brouillard** (fiche
   `stories/STORY-1205.md`, « Contrat », D-1205-1 → 12) : neuf `POST /api/v1/dossiers/{d}/exercices/{e}/actions-en-masse/
