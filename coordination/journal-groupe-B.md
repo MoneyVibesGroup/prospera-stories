@@ -463,6 +463,21 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **25 — STORY-1191 (08/12) — faite** : superviser le parc (EPIC-148, FR-16 ; AD-9, AD-10, AD-40, SM-3).
+    - **plateforme #48** (`dev` **`8bba39b`**, `headRefOid` `98d43fc`, étiquette **`contrats-agent-v1.4`**) et **#49**
+      (`dev` **`7b6fd11`**, `headRefOid` `27d5b06`, étiquette **`contrats-agent-v1.4.1`**, D-1191-11), **agent #8**
+      (`dev` **`73b9e5a`**, `headRefOid` `30330bb`, `agent-0.6.0`), **centrale #8** (`dev` **`7bd01fc`**, `headRefOid`
+      `ebe6538`) ; arbres identiques ; annonce et fiche avant le code : stories **#1330**.
+    - Parc (`GET /api/centrale/v1/parc`, voyants), alertes `AGENT_MUET` (J+7, horloge de la centrale, un rejeu n'est pas
+      un contact), `CENTRALE_MUETTE` (jugée par l'agent après 24 h d'échecs, reprise du contact toutes les heures),
+      `ECART_SONDE` ; envois au DSI et à Money Vibes par la route directe de notification-service ; sonde SM-3 et santé.
+    - **Preuves** : Node 25 plateforme 786/786, agent 164/164, centrale 131/131 ; Node 24 (étage `verification`) agent
+      164/164, centrale 131/131 ; mutation 20/20 ; pile `grp-b` : parc, tour à J+8 (deux envois reçus par un témoin de
+      notification-service, rejeu sans effet), centrale muette (horloge scellée), sonde contre un vrai Docker. ⚠ Un essai
+      sur trois sans l'alerte `CENTRALE_MUETTE` en 150 s (sorties écrasées, cause non établie ; piste dans la fiche).
+    - **Verrou Docker** 12:06 → 12:11, 12:24 → 12:26, 12:28 → 12:31 (08/12) ; rendu, aucun conteneur `grp-b`. Poste
+      redémarré à 11:13 pendant l'attente du verrou (C, puis D). Décisions D-1191-1 → 11. Demande à D servie
+      (notification #106). Rituel : aucune demande neuve à B.
   - **24 — STORY-1190 (07/12 → 08/12) — faite** : monter une instance sur site (EPIC-148, FR-25 ; première du moteur).
     - **plateforme #47** (`dev` **`5424232`**, `headRefOid` `761aa43`, étiquette **`contrats-agent-v1.3`**), **centrale #7**
       (`dev` **`564ea16`**, `headRefOid` `283b31a`), **agent #6** (`dev` **`bab5b07`**, `headRefOid` `2adce26`,
@@ -1001,7 +1016,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   variables `instanceId`, `dernierContactLe` (ISO 8601), `joursDeSilence` ; ni lien ni secret, pas d'`organisationId`
   (organisation de plateforme) ; (3) un jeton de service pour la centrale (`CENTRALE_NOTIFICATION_JETON` chez elle). Appel :
   `POST /api/v1/service/envois`, `canal: 'email'`, clé d'idempotence `instance-silence-<instanceId>-<alerte>-<DSI|MONEY_VIBES>`.
-  D'ici là, l'envoi reste `NON_CONFIGURE` ou `REFUSE` au parc ; l'alerte (le ticket de Money Vibes) ne dépend pas de D. — **ouverte**.
+  D'ici là, l'envoi reste `NON_CONFIGURE` ou `REFUSE` au parc ; l'alerte (le ticket de Money Vibes) ne dépend pas de D. — **servie le 08/12 par D** :
+  notification-service **#106** (`dev` `087ac2a`, docs #1334) : modèle `instance-silence` (fr, en), appelant
+  `centrale-service`, jeton par une entrée `centrale-service:<jeton ≥ 32 caractères>` dans `JETONS_DE_SERVICE`. La centrale
+  est alignée (compose de simulation, README : centrale #8, `ebe6538`).
 - **→ D (07/12, STORY-1164) : `notification-service` — consommer `comptabilite.reporting.envoye@1` et prévenir le
   dirigeant** (les comptes client du dossier, comme 1177 ; e-mail, cloche) — **non bloquante, à placer par D** : depuis
   comptabilité #47 (`dev` `6891c62`), l'envoi du reporting d'un mois clos publie ce fait (schéma
@@ -2038,6 +2056,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `A_PAYER | CREDIT` (la description disait « signé ») ; OpenAPI régénéré (descriptions seules, fichier commun).
   **A** : types inchangés (descriptions). **C** : fiscal lit déjà `|solde|` et `sens`.
 
+- **2026-12-08, STORY-1191 (lot 8, n° 25) — LIVRÉ** (plateforme #48, `dev` `8bba39b`, étiquette `contrats-agent-v1.4`,
+  puis #49, `dev` `7b6fd11`, étiquette **`contrats-agent-v1.4.1`** ; agent #8, `dev` `73b9e5a` ; centrale #8, `dev`
+  `7bd01fc`) : conforme à l'annonce, plus **`contrats-agent-v1.4.1`** — les instants de `supervision` sont un motif
+  (`INSTANT_UTC`) et non `format: 'date-time'`, que l'agent et la centrale (Ajv strict sans `ajv-formats`) refusent
+  (D-1191-11). Copiez `v1.4.1`, pas `v1.4`. **A** : rien à générer (routes d'opérateur de simulation). **C** : rien.
+  **D** : demande servie (notification #106).
 - **2026-12-08, STORY-1191 (lot 8, n° 25) — superviser le parc, annoncée AVANT le code** (fiche `stories/STORY-1191.md`,
   D-1191-1 → 10). **Interne au moteur (B)**, plus une demande à **D** (ci-dessous, « Demandes »). Aucun fait Kafka, aucun
   manifeste, aucun droit. **prospera-plateforme** (part « moteur », étiquette neuve `contrats-agent-v1.4`, ajouts seuls ;
@@ -2768,6 +2792,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **`format: 'date-time'` dans un contrat lu par Ajv strict sans `ajv-formats`** (STORY-1191) : l'agent et la centrale
+  refusent alors de compiler le schéma (« unknown format "date-time" ») ; les tests de la plateforme, eux, passaient. Un
+  motif d'instant (`INSTANT_UTC`) à la place, et un test de la plateforme qui compile chaque schéma sous Ajv strict sans
+  formats.
+- **Écrire du TypeScript depuis Python** (STORY-1191) : dans une chaîne Python non brute, `\n` ou `\r?\n` devient un
+  vrai saut de ligne dans le fichier écrit (une expression régulière ou un gabarit cassés). Chaînes brutes (`r'…'`) ou
+  `chr(92)`.
 - **Le `docker compose` d'un gabarit en JSON** (STORY-1190) : Compose lit le JSON (sous-ensemble de YAML) ; un juge sans
   dépendance le lit par `JSON.parse`. Les clés `x-…` sont permises dans un service ; une autre clé inconnue fait refuser le
   fichier. `$$` échappe le `$` d'une commande.

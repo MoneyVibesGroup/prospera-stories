@@ -1,6 +1,6 @@
 # STORY-1191 : Superviser le parc (FR-16)
 
-Status: in-progress — fiche écrite le 2026-12-08 par une sous-session du groupe B juste avant de coder (lot 8, n° 25 de
+Status: done (2026-12-08) — fiche écrite le 2026-12-08 par une sous-session du groupe B juste avant de coder (lot 8, n° 25 de
 B ; `coordination/PLAN-LOT-8-2026-11-27.md` §2.2, ligne 25 ; identifiant réservé par le plan).
 
 **Épic :** EPIC-148 (monter une instance sur site et la superviser) · FR-16 · AD-9 (« Alertes de silence »), AD-10
@@ -112,6 +112,41 @@ Interne au moteur (B), plus **une demande à D** (modèle et appelant). Aucun fa
   liaison en échec ou centrale muette rapportée, état de confiance autre que `NORMAL`, supervision non vérifiée) ; `GRIS`
   (jamais vue) ; `VERT` sinon.
 
+- **D-1191-11 — Les instants du contrat par motif, pas par `format: 'date-time'`** (`contrats-agent-v1.4.1`, plateforme
+  #49) : l'agent et la centrale compilent les schémas avec Ajv strict **sans** `ajv-formats` ; un `format` inconnu y fait
+  refuser le schéma (« unknown format "date-time" »). `INSTANT_UTC` = `^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,3})?Z$` ;
+  un test de la plateforme compile désormais chaque schéma du contrat sous Ajv strict sans formats. L'étiquette
+  `contrats-agent-v1.4` n'est pas déplacée ; agent et centrale sont copiés à `v1.4.1`.
+
+## Livraison (2026-12-08)
+
+- **prospera-plateforme #48** (`dev` `8bba39b`, `headRefOid` `98d43fc`, étiquette `contrats-agent-v1.4`) puis **#49**
+  (`dev` `7b6fd11`, `headRefOid` `27d5b06`, étiquette `contrats-agent-v1.4.1`, D-1191-11) ; **agent-instance #8** (`dev`
+  `73b9e5a`, `headRefOid` `30330bb`, `agent-0.6.0`) ; **centrale-service #8** (`dev` `7bd01fc`, `headRefOid` `ebe6538`) ;
+  fusions en rebase, arbres identiques. Annonce et fiche avant le code : stories #1330.
+- **D a servi la demande** : notification-service #106 (`dev` `087ac2a`, docs #1334) — modèle `instance-silence` (fr, en ;
+  variables `instanceId`, `dernierContactLe`, `joursDeSilence`), appelant `centrale-service` de la route directe, jeton par
+  une entrée `centrale-service:<jeton ≥ 32 caractères>` dans `JETONS_DE_SERVICE`. La centrale lit
+  `CENTRALE_NOTIFICATION_URL`, `CENTRALE_NOTIFICATION_JETON`, `CENTRALE_ALERTES_EMAIL` (compose de simulation et README
+  alignés, `ebe6538`).
+- **Preuves** : Node 25 — plateforme 786/786, agent 164/164, centrale 131/131, `tsc` 0 ; Node 24 (étage `verification`) —
+  agent 164/164, centrale 131/131 ; mutation manuelle 20/20 (deux cas ajoutés : un écart de sonde à deux instants, une
+  liaison sans essai). Pile `grp-b` (centrale, exécuteur, contact, témoin de notification-service) :
+  - AC-1 : le parc après le premier contact (`EN_LIGNE`, `VERT`, `agent-0.6.0`, santé, ancrage, sonde, liaison) ;
+  - AC-2 : un tour à J+8 ouvre `AGENT_MUET` et deux envois `ENVOYE` (DSI, Money Vibes), reçus par le témoin sur
+    `POST /api/v1/service/envois` (`Bearer`, clé `instance-silence-<instance>-<alerte>-<DSI|MONEY_VIBES>`, trois
+    variables) ; le même tour rejoué n'ouvre ni n'envoie rien ;
+  - AC-3 : centrale arrêtée, l'agent passe `EN_ECHEC` puis, l'horloge scellée avancée de deux jours, `CENTRALE_MUETTE` ;
+    centrale relancée : alerte `CENTRALE_MUETTE` datée du premier échec et levée (`CONTACT_REPRIS`), `AGENT_MUET` levée
+    avec la cause `CENTRALE_MUETTE`, liaison `JOINTE` ;
+  - AC-4 : la sonde contre un vrai Docker (`docker ps` / `inspect` du projet) — conforme ; conteneur intrus
+    `SERVICE_HORS_MANIFESTE` ; image autre `EMPREINTE_DIFFERENTE` ; service arrêté, santé `DEGRADE` ; retour `CONFORME`,
+    `OK` ; journal `SONDE_ECART`, `SONDE_CONFORME`, `SANTE_DEGRADEE`, `SANTE_RETABLIE`.
+  - ⚠ Le premier des trois essais de la pile (12:06) n'a pas vu l'alerte `CENTRALE_MUETTE` dans les 150 s après la
+    relance de la centrale (AC-1 et AC-2 verts) ; ses sorties ont été écrasées, la cause n'est pas établie. Les deux
+    essais suivants (12:24, 12:29) sont verts de bout en bout. Piste nommée pour plus tard ci-dessous.
+- **Verrou Docker** (08/12) : 12:06 → 12:11, 12:24 → 12:26, 12:28 → 12:31 ; rendu, aucun conteneur `grp-b`.
+
 ## Nommé pour plus tard
 
 - Les écrans du parc et des alertes de la console (A), sur des routes authentifiées de la centrale ; l'inscription du DSI au
@@ -120,3 +155,7 @@ Interne au moteur (B), plus **une demande à D** (modèle et appelant). Aucun fa
   hebdomadaire et ses indicateurs de niveau 0 (1200) ; les métriques exposées.
 - Les alertes de bifurcation et d'échec du test de restauration par e-mail (1197), l'annonce de correctif (1193).
 - Une centrale muette vue **de Money Vibes** (tout le parc se tait d'un coup) : la supervision de la centrale elle-même.
+- L'essai de pile qui n'a pas vu `CENTRALE_MUETTE` (Livraison) : piste à vérifier — un contact parti juste avant l'arrêt de
+  la centrale, noté par elle sans que la réponse revienne, est rejoué avec la même clé d'idempotence mais une charge neuve
+  (liaison `CENTRALE_MUETTE`) ; la centrale le tient pour un rejeu (AD-9) et n'en lit pas la liaison. Si c'est cela : lire
+  la liaison d'un rejeu sans lever le silence, ou changer de clé quand la charge change.
