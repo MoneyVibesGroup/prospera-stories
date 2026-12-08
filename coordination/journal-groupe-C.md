@@ -13,6 +13,16 @@
   Accord de B sous cinq conditions (D-1227-7). → B : recopie (SHA, empreinte et chemin envoyés) ; → D : miroir de
   `dossier-service`. Verrou jamais pris.
 
+- **STORY-1228 (hors plan, unité U4 du relevé, Q-D-35) — DONE le 08/12 : prospera-balance-service #201, `dev` 1ae2929 ;
+  prospera-fiscal-service #108, `dev` 7195615.** Les entrées de `catalogueObligations` du paquet fiscal Togo 2026
+  référencent leurs comptes déjà publiés (`comptes: { ref, filtre?, champ? }`) : TVA, IS_ACOMPTE, TAF, TCA, TPU,
+  TPU_ACOMPTE. Sans clé (`COMPTES_NON_PUBLIES` chez D) : les quatre DSF, IRPP_DECLARATION, RSH (641 est la retenue
+  subie, pas la dette du débiteur). Aucun compte inventé. R9 étendue ; empreinte `00ea67a7…96d16ad` (autres artefacts à
+  l'octet). Fiscal : copie à l'octet, `EntreeCatalogue.comptes`, garde `estComptesPublies`. Preuves : référentiel de
+  balance 19/19 (698) ; mutations 11/11 (R9) et 7/7 (fiscal) ; 38 suites du fiscal sur la copie (843) ; Node 24 :
+  fiscal 311 suites, 4 752 tests, build ; copie à l'empreinte. D-1228-1 → 10 (dont les trois conditions de B). → B : SHA et empreinte, recopie dans `dossier-service` (B la
+  prend) ; → D : référence disponible pour 337. Verrou rendu.
+
 - **STORY-1225 (hors plan, demande de B en 1163) — DONE le 08/12 : prospera-fiscal-service #107, `dev` 786e0d4.** Le
   livrable de la DSF remplit « Résultat fiscal » (23 cases, 10 → 170) et « Liquidation IS_IR_MP » (A → L, plus total des
   acomptes, solde à verser ou crédit) depuis `liasse.etatsFiscaux` de la version figée : paquet `TG` × `DSF` **1.4** (la
@@ -560,6 +570,11 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← D (27/11, STORY-337, journal de D l. 1189 ; Q-D-35) : servie** (08/12, STORY-1228 : balance #201 `1ae2929`,
+  fiscal #108 `7195615`). Q-D-35 : oui, par référence seulement, vers les comptes que le paquet publie déjà
+  (D-1228-1 → 4) ; six entrées reliées, six sans compte publié (`COMPTES_NON_PUBLIES`). 337 lit
+  `EntreeCatalogue.comptes` par `resoudre(contenu, entree.comptes, estComptesPublies)`.
+
 - **← B : recopies `paie` 0.3.0 et `paiement` 1.6.0 faites** (catalogue #131, `dev` 3c09576).
 
 - **← B (01/12, STORY-1142) : la table de passage de la liasse, 2393 / 2394 / 2395 et 687 (D-1142-8) : servie** (08/12,
@@ -607,7 +622,7 @@ seulement.
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
 - **2026-12-08, STORY-1228 (unité U4, demande de D du 27/11, Q-D-35) — `balance-service` (sources du paquet fiscal, à B :
-  D-L8C-1) et `prospera-fiscal-service`, annoncé AVANT le code et la fusion (branches `MNV-1228`).** Balance :
+  D-L8C-1) et `prospera-fiscal-service`, annoncé AVANT le code et la fusion (branches `MNV-1228`) — fusionné : balance #201 `1ae2929`, fiscal #108 `7195615`.** Balance :
   `scripts/referentiels/sources/paquet-fiscal-togo-2026.json` (six références `comptes`, `_meta.revision`, note du
   catalogue), `scripts/referentiels/paquet-fiscal.schema.json` (la clé), `scripts/referentiels/valider-paquet-fiscal.mjs`
   (R9), l'artefact `src/modules/referentiel/assets/paquet-fiscal-togo-2026.json`, `paquet-fiscal-registry.ts`
