@@ -801,6 +801,31 @@
     socle vert à la relance (première passe : le seul « clôture au milieu de dix lettrages », D-970-10, flaky connu, 521/522).
     Sans Docker, verrou non pris. **D prévenu du SHA** (`moneyvibes-apps-d3`) dès la fusion. Servie avant « af », à sa demande.
 
+  - **af — le lot de factures applique les règles d'affectation avant la mémoire (← D, STORY-1204, D-1204-4 et 5), 08/12
+    — faite** : **comptabilité #58** (`dev` **`b88ed6d`**, `headRefOid` `5a9b8a6`, rejoué sur « ag » `82fbbb2` ; arbre
+    identique au rebase local testé, fusion 18:12). Annonce avant la fusion : stories #1366 (`main` `27079f6`).
+    `FacturesModule` importe `AutomatisationModule` (pas de cycle) ; `FacturesService.evaluer` appelle
+    `AffectationParLesReglesService.proposer` avant `ajouterLaMemoire` pour les pièces non inscrites
+    (`src/factures/regles-d-affectation-des-factures.ts`) ; dans `proposer` des factures : correction, puis règle, puis
+    mémoire, puis compte par défaut du tiers ; la mémoire garde `journal` et `tiersId` ; `SourceDto` décrit
+    `REGLE_DOSSIER` / `REGLE_CABINET` (cliché `openapi.json`). Décisions :
+    **D-af-1** — la ligne lue par les règles vient de la proposition SANS règle ni mémoire : tiers retenu par correction,
+    NIF ou nom (nom et NIF de sa fiche), sinon nom et NIF lus à l'achat ; à la vente rien n'est lu du tiers (l'émetteur est
+    le client du cabinet, D-1097-3) ; libellé corrigé, sinon proposé ; HT corrigé, sinon lu (absent si illisible ou décimal).
+    **D-af-2** — de la règle, le lot retient `compte` et, à l'achat seulement, `tva` `RECUPERABLE` / `NON_RECUPERABLE` ;
+    une règle qui répond sans TVA retenue (`SANS_TVA`, rien) écarte aussi la TVA mémorisée : le référentiel décide par le
+    compte de la règle. `compteDeTva` et `axe` de la règle ne sont pas appliqués par le lot (nommé pour plus tard).
+    **D-af-3** — un compte venu d'une règle, inscrit, n'apprend rien à la mémoire (ni au dossier, ni au cabinet à la
+    validation) : le choix mémorisé reprend la main quand la règle est désactivée (FE-170 Q5) ; un compte corrigé
+    apprend comme avant. **D-af-4** — panne de `proposer` : le lot ne tombe pas, la mémoire prend la suite, un
+    avertissement (`Logger.warn`, lot et dossier) est journalisé ; rien à la piste (nommé). **D-af-5** — le câblage Nest
+    est prouvé par le socle de la CI (`AppModule` complet, MongoDB, Kafka), pas par un `compose up` local : sans Docker,
+    verrou non pris ; le socle pose ses règles en base (leur cycle de vie est éprouvé par la suite de D).
+    Preuves : Node 25 `src/factures`, `src/memoire`, `src/automatisation` 12 suites / 184 tests (27 neufs) ; tsc, lint ;
+    mutations 9/9 ; CI unitaires 132 suites / 2 058 tests, socle 35 suites / 527 tests dont cinq cas neufs dans
+    `memoire.socle-spec` (règle du dossier, inscription sans apprentissage, correction prioritaire, règle du cabinet, sans
+    règle → mémoire). **→ A** : types à régénérer (« ⚠ Contrats »). D prévenu.
+
 ### Lots 1 à 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-B-archives.md` (§ « État — lots 1 à 7 »), pour alléger
@@ -1907,6 +1932,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   « champs du schéma » étendue à `client` et `dossierId`). Arbres identiques aux branches. CI #54 : socle vert (relance d'un
   flaky de clôture), unitaires rouges sur UN test, étranger à la PR : `module.manifest.spec` compare la copie `comptabilite` 0.22.0 à la
   source de `prospera-stories` main, qui annonce déjà 0.23.0 (STORY-1203, code non fusionné). D prévenu.
+- ✅ **← D (08/12, STORY-1204) : le lot de factures applique les règles d'affectation avant la mémoire** — **servie,
+  demande « af »** (comptabilité #58, `dev` `b88ed6d` ; D-af-1 → 5 dans « Avancement »). D prévenu.
 - ✅ **← D (08/12, STORY-1205) : exporter `ValidationService` ; `contexte?: { actionEnMasse }` sur valider, imputer,
   abandonner** — **servie, demande « ag »** (comptabilité #57, `dev` `82fbbb2`). D prévenu du SHA.
 - ✅ **← D (08/12, STORY-1182) : recopier `missions` 0.4.0 au catalogue** — **servie, demande « ad »** (catalogue #134, `dev`
@@ -2064,6 +2091,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-08, demande « af » — LIVRÉ** (comptabilité #58, `dev` `b88ed6d`) : conforme à l'annonce ci-dessous. **→ A** :
+  régénérer les types (`npm run gen:api`) ; seule la description de `SourceDto.origine` change.
 - **2026-12-08, demande « af » (← D, STORY-1204) — les règles d'affectation avant la mémoire dans le lot de factures,
   annoncée AVANT la fusion** (fichier commun : `openapi.json` de la comptabilité, D-L8-1). **`SourceDto.origine`** (lot de
   factures : `POST`, `GET` et `GET {lotId}`, `…/apercu` de `…/exercices/{exerciceId}/factures/lots`) nomme deux origines de plus : **`REGLE_DOSSIER`**,
