@@ -1145,6 +1145,12 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   B**, dans `prospera-platform-catalog-service` (dépôt de B) : corriger le seed, puis retirer le contournement de la
   recette.
 
+## CORRECTIFS-7 (2026-12-08, STORY-1229)
+- bilan-service a enfin une CI (#216) ; le lint type-checké exige `--max-old-space-size=6144` ; le test e2e `openapi-contract` n'avait pas été rejoué depuis CORRECTIFS-6 (37 opaques attendus, 0 servis).
+- Les tests qui lisent un voisin : `test/voisins.ts`, variables `PROSPERA_STORIES` / `PROSPERA_PLATEFORME` / `BILAN_SERVICE_DIR`, `VOISINS_REQUIS` (liste). Les copies de `prospera-plateforme` sont épinglées à une ÉTIQUETTE (`garde-etat-publie-v1`, `series-v1`) : la CI archive l'étiquette. `prospera-stories` est public.
+- Un manifeste annoncé dans stories avant la fusion du service (STORY-1145 le 07/12) rend `module.manifest.spec` rouge contre un voisin à jour : c'est le comportement voulu, la fusion du service le remet au vert.
+- → coordinateur : poser `VOISIN_CLE_PLATEFORME` (lecture seule sur prospera-plateforme) dans bilan-service, balance-service et comptabilite-service.
+
 ## Dette relevée
 
 - **Lot 2 (918, 2026-11-16)** :
