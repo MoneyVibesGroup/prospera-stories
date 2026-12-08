@@ -593,6 +593,16 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **2026-12-08, STORY-1228 (unité U4, demande de D du 27/11, Q-D-35) — `balance-service` (sources du paquet fiscal, à B :
+  D-L8C-1) et `prospera-fiscal-service`, annoncé AVANT le code et la fusion (branches `MNV-1228`).** Balance :
+  `scripts/referentiels/sources/paquet-fiscal-togo-2026.json` (six références `comptes`, `_meta.revision`, note du
+  catalogue), `scripts/referentiels/paquet-fiscal.schema.json` (la clé), `scripts/referentiels/valider-paquet-fiscal.mjs`
+  (R9), l'artefact `src/modules/referentiel/assets/paquet-fiscal-togo-2026.json`, `paquet-fiscal-registry.ts`
+  (empreinte), `paquet-fiscal-schema.spec.ts` et les tests qui épinglent l'empreinte. Fiscal : la copie du paquet
+  (`test/fixtures/paquet-fiscal/paquet-fiscal-togo-2026.json`) et `src/domain/obligations/catalogue.ts` (C) ; aucun
+  fichier de D, aucune signature de classe instanciée par `DepotsModule` ne change. Aucune migration. Accord de B par
+  message avant de pousser dans balance ; PR rebasées sur `origin/dev` juste avant la fusion.
+
 - **2026-12-08, STORY-1227 (unité U2, demande de B du 01/12) — `bilan-service`, annoncé AVANT le code et la fusion
   (branche `MNV-1227`).** Fichiers communs : `scripts/referentiels/build.mjs` (définition de `syscohada-revise@2.5`,
   retrait gardé du compte hors texte 687), `scripts/referentiels/sources/table-de-passage-syscohada-2.5.json` (neuve),
@@ -612,6 +622,15 @@ seulement.
 > (§ « ⚠ Communs — lot 8 »).
 
 ## ⚠ Contrats
+
+- **2026-12-08, STORY-1228 (hors plan, unité U4 : demande de D du 27/11, Q-D-35) — paquet fiscal Togo 2026, annoncé
+  AVANT le code.** Les entrées de `catalogueObligations` gagnent une clé facultative `comptes`, une référence
+  `{ ref, filtre?, champ? }` vers des comptes que le paquet publie déjà : `TVA` → `tva.declaration.comptes`,
+  `IS_ACOMPTE` → `provisions.comptes`, `TAF` et `TCA` → `taxes.types[code].compteComptable`, `TPU` et `TPU_ACOMPTE` →
+  `regimesImposition.synthetique_entreprenant_tpu.comptes`. Sans clé (donc `COMPTES_NON_PUBLIES`) : les quatre `DSF`,
+  `IRPP_DECLARATION`, `RSH` (D-1228-4). Fiscal : `EntreeCatalogue.comptes: Reference | null` et le garde
+  `estComptesPublies`. Additif : aucune route, aucun DTO, aucun topic. **→ D** (337) : à lire ; **→ D ou B** : recopie
+  dans `dossier-service`.
 
 - **2026-12-08, STORY-1227 (hors plan, unité U2 : demande de B du 01/12, D-1142-8) — `bilan-service`, annoncé AVANT le
   code.** Un paquet neuf, `syscohada-revise@2.5`, de même forme que `@2.4`, pour les nouveaux octrois seulement. Sa table
