@@ -614,6 +614,18 @@ reserved_ranges:
       REGLE_DOSSIER / REGLE_CABINET) ; essai sur six mois (POST …/essai, dernierEssai) ; ESSAI_REQUIS à l'activation ;
       import : comptesAbsents[].regles. Lot de factures → B (ouverte). Node 25 82 + 68 tests, mutations 40 (3 équivalentes).
       Suivante : STORY-1205.
+  - range: "STORY-1183"
+    status: "done"
+    owner: "Groupe D, lot 8 n° 12 — la rentabilité par dossier et par collaborateur (prospera-cabinet-service, dossier rentabilite sous la garde de missions ; EPIC-279, 5 points)"
+    source_doc: "prospera-stories/stories/STORY-1183.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-08 — prospera-cabinet-service#8 (dev 685ec41) ; annonce avant le code (docs #1356, manifeste
+      missions 0.5.0 : une lecture). GET /cabinet/rentabilite?du&au (missions:catalogue:gerer) : facturé HT (émis −
+      avoirs), encaissé HT (EncaissementsHtService de C), temps valorisé au coût de l'heure, marge ; par dossier et
+      mission, par collaborateur (part au prorata de la valeur des heures au taux facturé, plus fort reste), par mois
+      (pas encore facturé) ; constats de FE-174. Lecture seule, aucun droit neuf. Preuves : Node 25 : unitaires 24/24, tsc/lint 0, mutations pures 55/55 ; Node 24 (Docker) : e2e rentabilite 8/8, toutes les e2e 5 suites 44/44, unitaires 31 suites 406/406, `cabinet-service` sain (§1.5) ; mutations du service 21/21 ; arbre fusionné = arbre prouvé (`3341028`).
+      Suivante : STORY-1184.
   - range: "STORY-1182"
     status: "done"
     owner: "Groupe D, lot 8 n° 11 — la facture au temps passé (prospera-cabinet-service, sous-dossier temps/facturation sous la garde de missions ; EPIC-279, 5 points)"

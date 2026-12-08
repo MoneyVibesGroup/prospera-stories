@@ -1,6 +1,7 @@
 # STORY-1183 : la rentabilité par dossier et par collaborateur
 
-Status: in-progress — fiche et contrat annoncés avant le code — lot 8 de D, n° 12
+Status: done — livré le 2026-12-08 (prospera-cabinet-service #8, `dev` `685ec41`) ; fiche et contrat annoncés avant
+le code (prospera-stories #1356) — lot 8 de D, n° 12
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 12. « Fini quand » : honoraires facturés et encaissés
 contre le temps valorisé au taux du collaborateur (paramètre du cabinet) ; marge par dossier, par mission, par
@@ -142,10 +143,52 @@ migration. Rien dans `src/modules/honoraires/` ni `src/modules/missions/`.
 - → C (information) : manifeste `missions` 0.5.0 (une lecture), `RentabiliteModule` importe `HonorairesModule` et
   `MissionsModule` ; il lit `FacturesService.listerOrganisation` et `lister` (avoirs), `MissionsService.lister`,
   `EncaissementsHtService.parMissionEtParMois` : prévenir D si leur forme change.
-- → B : recopie du manifeste `missions` 0.5.0 au catalogue (une lecture neuve ; droits inchangés).
+- → B : recopie du manifeste `missions` 0.5.0 au catalogue (une lecture neuve ; droits inchangés) — ouverte, SHA
+  `685ec41` envoyé à B.
 
 ## Nommé pour plus tard
 
 - Un historique des taux (le coût d'un mois passé lu au taux du jour) ; le coût chargé (cotisations, FE-145) ; le
   temps interne réparti sur les dossiers ; l'export de la rentabilité (FE-174 écart 6) ; une vue de la rentabilité dans
   la fiche dossier ; les prospects (1184) : leurs missions ne sont pas des dossiers de rentabilité.
+
+## Livré (2026-12-08)
+
+- **prospera-cabinet-service #8** (`dev` `685ec41`) : dossier `src/modules/rentabilite/` — `domaine/rentabilite.ts`
+  (période, valoriser, répartir au plus fort reste en entiers exacts, marge en %, calcul des trois regards et des
+  constats), `RentabiliteService` (lectures : portefeuille, temps et semaines, taux et missions marquées de D ;
+  `FacturesService.listerOrganisation` et `lister`, `MissionsService.lister`, `EncaissementsHtService` de C),
+  `RentabiliteController` (une route). Communs (annoncés, #1356) : `app.module.ts`, `modules-heberges.ts`
+  (`rentabilite: 'missions'`), `invariants.spec.ts`, manifeste `missions` 0.5.0 vendu à l'octet (`ORIGINE.json`),
+  `README.md` (« La rentabilité »). Aucune collection, écriture, dépendance, Dockerfile, migration, droit ni fait.
+  e2e `test/rentabilite.e2e-spec.ts` ; mutations `scripts/recette/1183/mutations-1183.mjs`.
+- **Amendé au code** (conforme à l'annonce sinon) : `manquants` est `{ taux: [membreId] }` (un membre au temps compté sans taux), au lieu de `couts` et `tauxFactures` : les deux taux d'un membre se fixent ensemble (1182), les deux listes seraient toujours égales.
+- **→ B** : recopie du manifeste `missions` 0.5.0 au catalogue (ouverte, SHA envoyé).
+
+## Preuves
+
+- **Node 25 (local)** : unitaires des règles pures 24/24 ; socle 8 suites (dont `invariants.spec.ts`) vertes ; `tsc --noEmit`
+  0 ; lint des fichiers touchés 0 ; mutations des règles pures (`mutations-1183.mjs`) **55/55 tuées**.
+- **Node 24 (Docker, verrou de D)** : images `verification` et `runtime` construites, `cabinet-service` levé sain (`grp-d`,
+  §1.5) ; e2e `rentabilite` **8/8** (factures 1090 réelles : facture au temps émise, facture manuelle, brouillon, avoir,
+  paiement saisi ; deux organisations ; module fermé ; collaborateur 403) ; toutes les e2e **5 suites, 44/44** ;
+  unitaires **31 suites, 406/406**.
+- **Mutations du service** (`mutations-1183.mjs --e2e`, Node 24, Mongo en jeu de répliques) : **21/21 tuées** (11 à la
+  première preuve avant la borne du verrou, 10 à la reprise `--depuis=11` ; e2e rejoué 8/8 sur l'arbre de la reprise).
+- **Fusion** : `gh pr merge 8 --rebase` ; arbre de `dev` `685ec41` = arbre prouvé (`3341028`), à l'octet.
+- Verrou Docker rendu à zéro conteneur `grp-d` (17:33 et 22:27).
+
+## Pièges
+
+- **Deux conditions qui se doublent** (une facture émise a toujours `emiseLe`, un brouillon jamais ; la règle pure
+  refiltre période et portée) : leurs mutations isolées sont équivalentes ; la liste de mutations ne garde que celles
+  qu'un test peut voir, et les filtres doublés sont nommés comme tels dans le script.
+- **Le poids d'un collaborateur au taux facturé** : la somme des arrondis par cellule peut être positive quand ses
+  minutes sont nulles (corrections) ; c'est le total des minutes qui décide s'il pèse (D-1183-8).
+- **Un poste mis en pause pendant une preuve** (08/12, ~18:10 → 22:12 à l'horloge du conteneur) : le `timeout` de la
+  borne ne compte pas le temps suspendu, le verrou est resté pris de fait 18:01 → 22:27 ; la preuve a repris seule et
+  rendu le verrou à zéro conteneur. Une borne de mutations trop courte (11/21) se reprend par `--depuis=N`.
+
+## Suivante
+
+STORY-1184 (les prospects du cabinet, jusqu'au dossier ouvert : module `prospects`, FE-175 ; `_wt-d-cabinet`).

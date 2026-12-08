@@ -564,6 +564,18 @@
     (cabinet #7 `137bbbd`) ; C prévenu de la fusion (communs du socle).
   - **Suivante : STORY-1183** (la rentabilité par dossier et par collaborateur ; `_wt-d-cabinet`).
 
+- **STORY-1183** ✅ — la rentabilité par dossier et par collaborateur (`prospera-cabinet-service`, dossier
+  `src/modules/rentabilite/` sous la garde de `missions` ; worktree `_wt-d-cabinet` gardé pour 1184) : cabinet **#8**
+  (`dev` **`685ec41`**) ; fiche `stories/STORY-1183.md` (D-1183-1 → 12), annoncée avant le code (#1356, manifeste
+  `missions` 0.5.0). `GET /cabinet/rentabilite?du&au` (`missions:catalogue:gerer`, lecture seule) : facturé HT (émis −
+  avoirs, `FacturesService`), encaissé HT (`EncaissementsHtService`, D-1226-4), temps valorisé au coût de l'heure
+  (1182), marge ; par dossier et mission, par collaborateur (part au taux facturé, plus fort reste), par mois (« pas
+  encore facturé ») ; constats de FE-174 ; mêmes totaux sur les trois regards. Aucun droit neuf, aucun fait publié.
+  - **Preuves** : Node 25 : unitaires 24/24, tsc/lint 0, mutations pures 55/55 ; Node 24 (Docker) : e2e rentabilite 8/8, toutes les e2e 5 suites 44/44, unitaires 31 suites 406/406, `cabinet-service` sain (§1.5) ; mutations du service 21/21 ; arbre fusionné = arbre prouvé (`3341028`).
+  - **Verrou Docker** : pris par script autonome (trap : rendu à zéro conteneur `grp-d`) ; aucun message de verrou.
+  - **Demandes** : → B recopie du manifeste `missions` 0.5.0 (ouverte, SHA `685ec41`) ; C prévenu de la fusion (communs du socle).
+  - **Suivante : STORY-1184** (les prospects du cabinet ; `_wt-d-cabinet`).
+
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Dépôts tenus
@@ -1226,7 +1238,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   (`ECRITURE_VALIDEE`, `IMPUTATION_CHOISIE`, `ECRITURE_ABANDONNEE`) porte `donnees.actionEnMasse` ; absent, rien ne change.
   Fiche `stories/STORY-1205.md`, D-1205-10. B donne le SHA `dev` à la fusion.
 - **→ B (08/12, STORY-1183) : recopie du manifeste `missions` 0.5.0 au catalogue** (une lecture neuve :
-  `GET /api/v1/cabinet/rentabilite` ; droits inchangés, `permission.enum.ts` inchangé) — ouverte, non bloquante (le
+  `GET /api/v1/cabinet/rentabilite` ; droits inchangés, `permission.enum.ts` inchangé) — ouverte (SHA `dev` `685ec41` envoyé à B), non bloquante (le
   service vit sur sa copie à l'octet).
 - **→ B (2026-12-08, STORY-1204) : le lot de factures applique les règles d'affectation avant la mémoire — ouverte, non
   bloquante.** Dans `FacturesModule`, importer `AutomatisationModule` (dossier de D) ; dans `FacturesService.evaluer`,
@@ -2068,7 +2080,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   en masse). Ni `app.module.ts`, ni manifeste (0.23.0 inchangé), ni plan d'effacement (aucune collection), ni migration,
   dépendance ou Dockerfile. Les deux retouches de `src/ecritures` sont faites par B (demande « ag »). Fiche
   `stories/STORY-1205.md`.
-- **ANNONCÉ (2026-12-08, STORY-1183, avant le code)** — `prospera-cabinet-service` (C titulaire du socle ; dossier
+- **FUSIONNÉ (2026-12-08 : cabinet-service #8 `685ec41`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1183, avant le code)** — `prospera-cabinet-service` (C titulaire du socle ; dossier
   `src/modules/rentabilite/` de D), branche `MNV-1183` : `src/app.module.ts` (`RentabiliteModule`),
   `src/socle/etat-des-modules/modules-heberges.ts` (`DOSSIERS_SOUS_GARDE` : `rentabilite: 'missions'`),
   `src/socle/invariants.spec.ts` (son contrôleur), `src/vendor/manifestes/missions.manifest.ts` et `ORIGINE.json`
@@ -2489,7 +2501,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   neufs de D : `ECRITURE_CALCULEE`, `LIGNE_A_REIMPUTER_INTROUVABLE`, `LIGNE_A_REIMPUTER_AMBIGUE`. Piste : la ligne du
   geste unitaire porte `donnees.actionEnMasse` (→ B). Aucun fait, aucun droit, manifeste inchangé. → A (FE-171) :
   information ; le report au mois ouvert reste la correction unitaire (D-1205-11).
-- **ANNONCÉ (2026-12-08, STORY-1183, avant le code) — la rentabilité** (fiche `stories/STORY-1183.md`, « Contrat »,
+- **PUBLIÉ (2026-12-08 : cabinet-service #8 `685ec41`), conforme à l'annonce, sauf `manquants` = `{ taux }` (une liste au lieu de deux) ; ANNONCÉ (2026-12-08, STORY-1183, avant le code) — la rentabilité** (fiche `stories/STORY-1183.md`, « Contrat »,
   D-1183-1 → 12) : sous `/api/v1/cabinet`, garde de `missions` ; `GET /rentabilite?du=AAAA-MM&au=AAAA-MM`
   (`missions:catalogue:gerer`, lecture seule) → `totaux`, `parDossier[]` (et `missions[]` par chaîne, `budgetMinutes`),
   `parCollaborateur[]`, `parMois[]` (`FACTURE` | `PAS_ENCORE_FACTURE`), chacun `{ facture, encaisse, minutes,
@@ -3174,6 +3186,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Pièges rencontrés
 
+- **STORY-1183 (08/12)** : (1) **le poste mis en pause pendant une preuve** (~18:10 → 22:12 à l'horloge du conteneur) :
+  le `timeout` ne compte pas le temps suspendu ; le verrou est resté pris de fait 18:01 → 22:27, la preuve a repris seule
+  et l'a rendu à zéro conteneur. (2) **Une borne de mutations trop courte** (11/21 avant la fin du créneau) : reprise par
+  `mutations-1183.mjs --e2e --depuis=11` dans un second créneau. (3) Deux filtres qui se doublent (service et règle pure)
+  font des mutations équivalentes : ne lister que celles qu'un test peut voir.
 - **STORY-1204 (08/12)** : (1) **une mutation qui rougit par la compilation** (`noUnusedLocals`, narrowing perdu) : 5 sur
   31, réécrites. (2) **Le script Docker lancé tôt** attendait le verrou depuis 2 h (B puis C) : relancé avec une nouvelle
   attente (aucun verrou pris par l'ancien : son `trap` ne s'arme qu'après la prise).
