@@ -768,6 +768,21 @@ reserved_ranges:
       validation. Node 24 : 125/125 (1 921) ; socle flux-paie 6/6, flux 13/13, flux-paiement 8/8, flux-immobilisations
       4/4, tiers 27/27, validation 28/28 ; mutation 29/29 ; compose up sain. Demandes « u » (paie 0.3.0) et « w »
       (paiement 1.6.0) servies. D-1145-1 → 12. Lot 8 de B, n° 23. Suivante : STORY-1190. NON SLOTTÉE.
+  - range: "STORY-1190"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 24 — monter une instance sur site (EPIC-148, FR-25, 8 points) : prospera-plateforme (gabarit Compose de l'instance, contrats-agent-v1.3, vecteurs mTLS de test), centrale-service (AC d'enrôlement, jeton, contact mTLS), agent-instance (montage, bilan, contact mTLS)"
+    source_doc: "prospera-stories/stories/STORY-1190.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-08 — plateforme #47 (dev 5424232, étiquette contrats-agent-v1.3), centrale #7 (dev 564ea16),
+      agent #6 (dev bab5b07, agent-0.5.0) ; annonce et fiche avant le code (stories #1313). Refus sous la configuration
+      minimale (provisoire, Q-B-L8-3) ou sans disque chiffré (dm-crypt lu dans mountinfo et /sys), rien d'écrit ; secrets
+      et clé mTLS (ECDSA P-256) générés sur place ; certificat de 30 jours par le jeton d'enrôlement à usage unique (AC
+      distincte de la racine) ; état de confiance initialisé (journal MONTAGE, miroir) ; bilan PREPARE puis MONTEE ;
+      contact en mTLS ; gabarit : privileged, modes host, cap_add, montages de l'hôte (hors socket de l'exécuteur), ports
+      publiés (hors 443 de Traefik sur l'adresse locale) refusés par test, 19 gabarits fautifs. Node 25 : 777, 110, 154 ;
+      mutation 26/26 (25 au premier tour ; le survivant — un magasin sans montage — tué par un test ajouté : agent **#7**, `dev` `9d308f5`) ; pile grp-b : refus réel, montage, mTLS, bilan MONTEE, balayage AUCUN_PORT_ENTRANT (témoin vu).
+      D-1190-1 → 12. Lot 8 de B, n° 24. Suivante : STORY-1191. NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"

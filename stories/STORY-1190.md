@@ -1,6 +1,7 @@
 # STORY-1190 : Monter une instance sur site (FR-25)
 
-Status: in-progress — fiche écrite le 2026-12-07 par une sous-session du groupe B juste avant de coder (lot 8, n° 24 de
+Status: done — **livrée le 2026-12-08** : prospera-plateforme **#47** (`dev` `5424232`, étiquette `contrats-agent-v1.3`),
+centrale-service **#7** (`564ea16`), agent-instance **#6** (`bab5b07`, `agent-0.5.0`) ; voir « Livraison ». Fiche écrite le 2026-12-07 par une sous-session du groupe B juste avant de coder (lot 8, n° 24 de
 B, première story du moteur ; `coordination/PLAN-LOT-8-2026-11-27.md` §2.2, ligne 24 ; identifiant réservé par le plan).
 **Date du plan : montage sur site en S10 (29/01).**
 
@@ -68,7 +69,7 @@ Tout est interne au moteur (B) : aucune route, aucun fait, aucun manifeste de A,
 | AC | Énoncé | Preuve |
 |---|---|---|
 | AC-1 | **Refus** sous la configuration minimale (processeurs, mémoire, disque libre) ou **sans disque chiffré** (chaque volume de données sur un périphérique `dm-crypt`, cherché dans `/proc/self/mountinfo` et `/sys/dev/block`) ; chiffrement invérifiable ⇒ refus ; tous les motifs nommés ; **rien d'écrit** (ni secret, ni clé, ni magasin, ni miroir) ; bilan `REFUSE`, sortie ≠ 0 | unitaires (doubles de `/proc` et `/sys`) ; Docker : refus réel sur la VM de ce poste |
-| AC-2 | **Secrets générés sur place** : chaque secret déclaré par le gabarit, pour chaque espace, aléa de 256 bits, fichier `0600` sur le volume de secrets de l'espace ; essai et réel ont des valeurs distinctes ; jamais dans l'environnement ni dans le bilan (les noms seulement) | unitaires ; Docker |
+| AC-2 | **Secrets générés sur place** : chaque secret déclaré par le gabarit, pour chaque espace, aléa de 256 bits (hexadécimal), fichier `0444` sur le volume de secrets de l'espace, que seuls ses services montent, en lecture (D-1190-5) ; essai et réel ont des valeurs distinctes ; jamais dans l'environnement ni dans le bilan (les noms seulement) | unitaires ; Docker |
 | AC-3 | **Clé mTLS générée sur place** (ECDSA P-256, `0600`, volume de l'identité, monté par le contact et le montage seuls) ; **certificat par le jeton d'enrôlement à usage unique** : demande PKCS#10 signée par la clé (preuve de possession), sujet = l'instance ; jeton lié à l'instance, expirant (72 h), gardé par son empreinte, le dernier émis remplace les autres, consommé une fois (un rejeu : `401 JETON_REFUSE DEJA_UTILISE`) ; certificat de 30 jours signé par l'**AC d'enrôlement, distincte de la racine de signature** (AD-29) | unitaires centrale et agent ; Docker |
 | AC-4 | **Contact en mTLS** (`CENTRALE_CONTACT=mtls`) : sans certificat `401 CERTIFICAT_REQUIS` ; certificat inconnu de la centrale ou expiré `401 CERTIFICAT_INCONNU` ; certificat d'une autre instance `403 CERTIFICAT_AUTRE_INSTANCE` ; le premier contact authentifié est noté (le premier signal) | unitaires (vrai serveur HTTPS) ; Docker |
 | AC-5 | **État de confiance initialisé** : magasin neuf lié à l'instance, horloge scellée initialisée, journal `MONTAGE`, miroir écrit sur le second support ; un second montage sur un magasin ou un miroir existant est refusé (`DEJA_MONTEE` : c'est un ré-ancrage, AD-35) ; l'exécuteur du gabarit refuse de démarrer sans montage | unitaires ; Docker |
@@ -94,7 +95,9 @@ Tout est interne au moteur (B) : aucune route, aucun fait, aucun manifeste de A,
   un jeton neuf, la clé reste la même (jamais régénérée si elle existe). Le magasin n'est créé qu'après le certificat.
 - **D-1190-5 — Les secrets sont des fichiers sur un volume nommé par espace** (`<instance>-essai-secrets`,
   `<instance>-reel-secrets`), montés en lecture seule par les seuls services de leur espace, jamais une variable
-  d'environnement du Compose (AD-36). Liste fermée dans `secrets.json` du gabarit ; le montage n'en invente aucun.
+  d'environnement du Compose (AD-36). Fichiers `0444` : le montage n'a ni `CAP_CHOWN` ni racine, et les services lisent
+  sous des comptes différents (mongo 999, MinIO non root, node 1000) ; la frontière est le volume, pas le mode du fichier.
+  Hexadécimal : la clé du jeu de Mongo n'admet que l'alphabet base64. Liste fermée dans `secrets.json` du gabarit ; le montage n'en invente aucun.
 - **D-1190-6 — Identité : ECDSA P-256** (accepté par toute pile TLS ; Ed25519 réservé aux signatures JWS). Certificat
   client 30 jours, série aléatoire de 128 bits, usage `clientAuth`, sujet `CN=<instanceId>`. La clé ne quitte jamais le
   volume de l'identité.
@@ -131,6 +134,39 @@ Tout est interne au moteur (B) : aucune route, aucun fait, aucun manifeste de A,
 - Les **gabarits signés** et les images par empreinte dans le gabarit (CI de publication, 1193) ; le certificat TLS du nom
   d'hôte interne de Traefik.
 
-## Livraison
+## Livraison (2026-12-08)
 
-(à remplir)
+- **prospera-plateforme #47** (`dev` **`5424232`**, `headRefOid` `761aa43`, arbres identiques ; étiquette
+  **`contrats-agent-v1.3`**) : `gabarits/instance/` (agent, espace, configuration minimale, secrets, README),
+  `scripts/gabarits-instance.ts` (le juge) et `test/gabarits-instance.test.ts` (30 tests : le gabarit livré sans faute, 19
+  gabarits fautifs vus), `scripts/balayage-instance.ts`, `contrats/agent/` (enrôlement, `contact.openapi.json` 1.3.0),
+  `vecteurs/mtls/` (AC et certificat TLS de TEST, `scripts/generer-vecteurs-mtls.ts`, `test/vecteurs-mtls.test.ts`).
+  Aucun fichier commun (`package.json`, `tsconfig` inchangés) ; aucun fichier de D.
+- **centrale-service #7** (`dev` **`564ea16`**, `headRefOid` `283b31a`) : `src/enrolement.ts`, `src/http.ts` (HTTPS, mTLS,
+  enrôlement, routes d'opérateur), `src/main.ts`, sonde de santé de l'image en HTTPS en mTLS ; `@peculiar/x509` ~1.14.3.
+- **agent-instance #6** (`dev` **`bab5b07`**, `headRefOid` `2adce26`) : `src/montage/` (`main`, `montage`, `sonde`),
+  `src/contact/transport.ts`, contact en mTLS, `AGENT_MONTAGE=exige`, Dockerfile (volumes à `node`) ; `@peculiar/x509`.
+- **Preuves** : Node 25 — plateforme 777/777, centrale 110/110, agent 154/154 ; `tsc` 0 (trois dépôts, deux tsconfig de la
+  plateforme). Node 24 (étage `verification`, avant l'étiquette) : agent 153/154, centrale 109/110, le seul rouge étant
+  « copiée à une étiquette » (copie de la branche), vert après la copie à `contrats-agent-v1.3`. Mutation manuelle 26/26 (25 au premier tour ; le survivant — un magasin sans montage — tué par un test ajouté : agent **#7**, `dev` `9d308f5`)
+  (jeton, demande, certificat, mTLS, refus du montage, sonde, juge du gabarit).
+- **Pile Docker** (images `runtime`, centrale en `CENTRALE_CONTACT=mtls`, gabarit de la plateforme, projets `grp-b-inst-agent`
+  et `grp-b-inst-reel`) :
+  - AC-1 : sonde réelle sur la VM de Docker Desktop ⇒ `REFUSE` : `MEMOIRE_INSUFFISANTE (7.5 Gio < 16 Gio)`,
+    `DISQUE_NON_CHIFFRE` ×5 (`8:48 sans dm-crypt`), `JETON_ABSENT` ; **0 fichier** écrit (identité, secrets, magasin, miroir) ;
+  - AC-2, AC-3, AC-5 : sonde de simulation, jeton de 43 caractères ⇒ `PREPARE` ; `cle.pem` `-rw-------`, 7 secrets
+    `-r--r--r--` par espace, essai ≠ réel, clé du jeu de 768 caractères ; rejeu du jeton ⇒ `401 JETON_REFUSE DEJA_UTILISE` ;
+    second montage ⇒ `DEJA_MONTEE` ;
+  - AC-4, AC-6 : `up` de l'agent (Traefik `healthy`, l'exécuteur qui exige le montage `healthy`) ; le contact en mTLS
+    (`"mtls": true`, la centrale journalise la série du certificat) ; `bilan` ⇒ `MONTEE`, premier signal `CONFIRME` ; la
+    vue de la centrale : jeton `CONSOMME`, certificat de 30 jours, `premierContactLe` ;
+  - socle d'espace du réel : Mongo en jeu de réplicas authentifié (`rs0`), `mongo-init` 0, le compte `auth` s'authentifie
+    avec son secret ; Redis, Kafka sains ;
+  - AC-8 : balayage — publications de trop : aucune (seul `127.0.0.1:443->8443` de Traefik) ; TCP 1 → 65535 sur 11
+    adresses depuis un réseau extérieur : **aucun port** hors de l'entrée locale (le 8443 de Traefik sur `entree`, cible de
+    la publication) ; témoin vu ⇒ **`AUCUN_PORT_ENTRANT`**.
+  - Trois passes (00:35 → 00:46, 01:11 → 01:38, 09:56 → 10:07) : la première a vu `mongo-init` « not primary » et un
+    balayage aveugle, la deuxième Kafka lent à sa santé et le témoin encore manqué — corrigés dans la plateforme (attente du
+    primaire, santé de Kafka à 30 s, balayage par tranches de 400 ports à 1,5 s). Verrou rendu, aucun conteneur `grp-b`.
+- **Recette sur un vrai serveur** (nommée) : un disque LUKS réel (le succès n'est prouvé ici que par la sonde de
+  simulation et les doubles de `/sys`), le balayage depuis internet, la configuration minimale définitive (Q-B-L8-3).

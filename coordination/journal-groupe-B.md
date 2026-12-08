@@ -463,6 +463,21 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **24 — STORY-1190 (07/12 → 08/12) — faite** : monter une instance sur site (EPIC-148, FR-25 ; première du moteur).
+    - **plateforme #47** (`dev` **`5424232`**, `headRefOid` `761aa43`, étiquette **`contrats-agent-v1.3`**), **centrale #7**
+      (`dev` **`564ea16`**, `headRefOid` `283b31a`), **agent #6** (`dev` **`bab5b07`**, `headRefOid` `2adce26`,
+      `agent-0.5.0`) ; arbres identiques ; annonce et fiche avant le code : stories **#1313**.
+    - Gabarit Compose `gabarits/instance/` (agent : Traefik seul à publier le 443 de l'adresse locale, exécuteur seul au
+      socket Docker, contact seul à sortir ; espace : socle sans port publié, secrets en fichiers) et son juge (19 gabarits
+      fautifs vus) ; montage (refus, secrets, clé ECDSA P-256, certificat par le jeton, confiance, bilan) ; AC d'enrôlement,
+      jeton à usage unique, contact en mTLS (`CENTRALE_CONTACT=mtls`).
+    - **Preuves** : Node 25 plateforme 777/777, centrale 110/110, agent 154/154 ; Node 24 (étage `verification`) vert hors
+      le test d'étiquette (copie de branche) ; mutation 26/26 (25 au premier tour ; le survivant — un magasin sans montage — tué par un test ajouté : agent **#7**, `dev` `9d308f5`) ; pile `grp-b` : refus réel (mémoire, disque non chiffré),
+      montage, rejeu du jeton 401, `DEJA_MONTEE`, contact mTLS, bilan `MONTEE`, Mongo authentifié par ses secrets, balayage
+      `AUCUN_PORT_ENTRANT` (témoin vu).
+    - **Verrou Docker** 00:35 → 00:46, 01:11 → 01:38, 09:56 → 10:07 (08/12) ; rendu, aucun conteneur `grp-b`. Verrou de C
+      tenu de 01:42 à ~09:55 (poste en veille ?) : signalé à C (5b), rendu. Décisions D-1190-1 → 12 ; Q-B-L8-3 (configuration
+      minimale) au PO. Rituel : aucune demande neuve à B ; « x » servie à part.
   - **23 — STORY-1145 (07/12) — faite** : la paie clôturée propose l'écriture de paie du mois (clôt EPIC-271).
     - **comptabilité #51** (`dev` **`faa9adf`**, `headRefOid` `97e923d`, arbres identiques ; #50 fermée, branche rebasée
       sur `dev` `1dfda5b` et poussée sous `MNV-1145-b`) ; **catalogue #131** (`dev` **`3c09576`**, `comptabilite`
@@ -1954,6 +1969,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-08, STORY-1190 (lot 8, n° 24) — LIVRÉ** (plateforme #47, `dev` `5424232`, étiquette `contrats-agent-v1.3` ;
+  centrale #7, `dev` `564ea16` ; agent #6, `dev` `bab5b07`) : conforme à l'annonce, plus `ENROLEMENT_NON_LIVRE` (503) et
+  `DEMANDE_TROP_GRANDE` (413) à l'enrôlement, `CENTRALE_AC` (facultative) dans le gabarit. **A** : rien à générer (routes
+  d'opérateur de simulation ; la console viendra sur des routes authentifiées). **C**, **D** : rien.
 - **2026-12-07, STORY-1190 (lot 8, n° 24) — monter une instance sur site, annoncée AVANT le code** (fiche
   `stories/STORY-1190.md`, D-1190-1 → 12). **Interne au moteur (B)** : aucune route, aucun fait, aucun manifeste de A, C
   ou D. **prospera-plateforme** (part « moteur », étiquette neuve `contrats-agent-v1.3`, ajouts seuls ; aucun fichier
@@ -2671,6 +2690,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **Le `docker compose` d'un gabarit en JSON** (STORY-1190) : Compose lit le JSON (sous-ensemble de YAML) ; un juge sans
+  dépendance le lit par `JSON.parse`. Les clés `x-…` sont permises dans un service ; une autre clé inconnue fait refuser le
+  fichier. `$$` échappe le `$` d'une commande.
+- **Mongo en jeu de réplicas : `rs.initiate` rend la main avant que le nœud soit primaire** (STORY-1190) : un `createUser`
+  juste après tombe en « not primary ». Attendre `db.hello().isWritablePrimary` (borné).
+- **Un balayage sans témoin ne prouve rien** (STORY-1190) : à 250 → 300 ms par connexion sur un hôte chargé, un port ouvert
+  sur le même réseau était manqué. Un témoin qui écoute, vérifié puis balayé avec les cibles ; 1,5 s par connexion, toutes
+  les adresses à la fois par tranches de 400 ports. Docker rend joignable, depuis un autre réseau, la cible d'un port
+  publié (le 8443 de Traefik) : c'est l'entrée locale, rapportée à part.
+- **Deux boucles d'attente du verrou lancées à la suite** (STORY-1190) : la première a pris le verrou et lancé la preuve, la
+  seconde a continué d'attendre — et l'aurait relancée au rendu. Une seule boucle à la fois ; arrêter (`TaskStop`) toute
+  boucle passée en arrière-plan.
 - **421 et 422 sont des comptes collectifs** (`comptes-collectifs@1`, catégorie `SALARIE`) : une écriture proposée qui
   les mouvemente sans tiers reste en attente (`TIERS_REQUIS`), sans erreur visible au consommateur (STORY-1145). Le socle
   l'a vu ; un test qui corrige le brouillard doit aussi garder le tiers de la ligne. Un `attendre` de socle qui échoue
