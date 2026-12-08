@@ -576,6 +576,11 @@
   - **Demandes** : → B recopie du manifeste `missions` 0.5.0 (ouverte, SHA `685ec41`) ; C prévenu de la fusion (communs du socle).
   - **Suivante : STORY-1184** (les prospects du cabinet ; `_wt-d-cabinet`).
 
+- **STORY-1184** ⏸ — les prospects du cabinet, jusqu'au dossier ouvert (`prospera-cabinet-service`, `prospects`, FE-175) :
+  **attend C** (« → C (08/12, STORY-1184) », « Demandes ») — une proposition devient une mission de 1089, et une mission
+  n'existe aujourd'hui que sous un dossier (`dev` `685ec41`). Rien de codé, aucune fiche, aucune branche de code ;
+  verrou Docker jamais pris. La session de groupe décide de la suite (voir la demande : ce qui peut avancer sans C).
+
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Dépôts tenus
@@ -1231,6 +1236,30 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ C (2026-12-08, STORY-1184, FE-175 écart 1 et question 4) : une mission de 1089 qui naît d'un prospect, sans
+  dossier, puis se rattache au dossier ouvert au « gagné » — ouverte, BLOQUANTE pour 1184.** Constat sur `dev` `685ec41` :
+  `Mission.dossierId` est requis, chaque méthode de `MissionsService` prend un `DossierEnPortee`, et
+  `missions.mission.signee@1` exige `dossierId` (sa clé). Un prospect n'a pas de dossier, et le dossier brouillon créé
+  dès la proposition est écarté (FE-175, écart 1, validé le 30/11 : il remplirait le portefeuille). `dossier-service`
+  (rendu à B) n'accepte pas d'identifiant fourni : réserver l'identifiant du futur dossier n'est pas une issue. Contrat
+  proposé (défaut de FE-175 ; C choisit la forme, D s'y range) :
+  (1) `MissionsModule` exporte de quoi **composer, modifier, envoyer (lien, nouveau lien, annuler le lien), déposer un
+  scan, lire la mission et sa lettre pour un prospect** : une portée `{ organisationId, prospectId, raisonSociale }` à la
+  place du dossier (la mission porte `prospectId`, pas de `dossierId`) ; « une seule mission vivante » se compte par
+  prospect ; aucune route neuve chez C (D expose `/cabinet/prospects/{id}/proposition…` et appelle le service) ;
+  (2) la signature (lien public ou scan) d'une mission de prospect la passe à `SIGNEE` **sans publier**
+  `missions.mission.signee@1` (aucun dossier à qui le dire) ;
+  (3) `rattacherAuDossier(organisationId, missionId, dossierId, par)` : une mission `SIGNEE` de prospect reçoit son
+  `dossierId` dans une transaction qui publie alors `missions.mission.signee@1` (charge inchangée, `signeeLe` d'origine) ;
+  idempotent (même dossier : rien ; autre dossier : 409) ; ensuite c'est une mission du dossier comme une autre (« Mission
+  et factures », budget, temps, facture) ;
+  (4) les lectures par dossier, `FacturesService`, l'encaissé et la rentabilité ignorent une mission de prospect (déjà vrai :
+  filtre par `dossierId`) ; `vueMission` sert aussi une mission de prospect (D en déduit la prochaine action : état, lien
+  actif et `expireLe`, envoi, signature, prix HT et TTC des lignes).
+  Côté D, sans C : `missions:prospect:consulter|gerer` au manifeste `missions` (0.6.0, communs annoncés), le cycle du
+  prospect (ajout nom et téléphone, fiche, origine, rendez-vous, relance, perdu avec motif, reprise, prochaine action
+  datée) et l'ouverture du dossier par `POST /api/v1/dossiers` de `dossier-service` avec le jeton de l'associé (route
+  existante). C donne le SHA `dev` à la fusion ; D écrit alors la fiche et code 1184.
 - **→ B (2026-12-08, STORY-1205, demande « ag ») : la piste des gestes unitaires cite l'action en masse — ACCEPTÉE par
   B, bloquante pour la fusion du code de D.** (1) `src/ecritures/ecritures.module.ts` exporte `ValidationService` ;
   (2) un dernier paramètre facultatif `contexte?: { actionEnMasse: string }` à `ValidationService.valider`,
