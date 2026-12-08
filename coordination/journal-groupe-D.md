@@ -472,6 +472,32 @@
   - **Suivante : STORY-1189** (les faits de la facture et de ses paiements portant le dossier) ; sa preuve attendait
     1143 de B : **fusionnée** (comptabilité #26, `dev` `7278bd2`).
 
+- **Demande de C (STORY-1211, plan §6, 07/12) sur `prospera-notification-service` — l'abonnement prolongé par un
+  parrainage, prévenu au parrain et au filleul** ✅ C — (fiche `stories/STORY-1211.md` D-1211-9 de C ; producteur
+  paiement #133, `dev` `010c0e5` ; worktree `_wt-d-notif`, branche `MNV-1211-notification` ; docs `_wt-d-stories-2`).
+  Aucun identifiant neuf, pas de fiche de D.
+  - **Servie** : prospera-notification-service **#105**, `dev` **`f983527`** ; annonce #1311 (`main` `2d52d3c`).
+  - **Livré** : consommateur de `paiement.abonnement.prolonge@1` (module `parrainage`, groupe `notification-parrainage`,
+    `KAFKA_PARRAINAGE_GROUP_ID`) ; cloche et e-mail, `fr`, par la porte interne, aux associés (`TENANT_ADMIN`) actifs
+    du cabinet abonné ; trois modèles système (`fr`, `en`) : `parrainage-parrain-prolonge` (filleul, mois, echeance),
+    `parrainage-parrain-plafond-atteint` (« plafond annuel atteint » quand `mois < moisPrevus`),
+    `parrainage-filleul-prolonge` (echeance) ; pile de preuve `scripts/recette/1211`.
+  - **Décisions** : **D-1211-notif-1** — trois modèles plutôt qu'une variable de texte (aucune conditionnelle, AD-8 ;
+    le texte du plafond reste traduit) ; cloche et e-mail comme les autres alertes d'un cabinet ; le plafond ne vaut que
+    pour le parrain (D-1211-7). **D-1211-notif-2** — le cabinet prévenu est `organisationAbonnee` : l'`Envoi` s'écrit
+    dans ce cabinet, l'`orgId` du fait (la plateforme) n'est que la clé de partition ; aucun passage entre
+    organisations (la garde de 1212 nomme ce service) ; aucun contrôle de l'`orgId` contre `ORGANISATION_PLATEFORME_ID`
+    (topic à producteur unique, schéma fermé ; la garde de 1212 réserve ce réglage). Hors contrat (statut autre
+    qu'`ACTIF`, origine inconnue, échéance non repoussée…) : ignoré, l'offset avance. **D-1211-notif-3** — l'autre
+    cabinet nommé par l'annuaire local `org_profils` (projeté d'`identity.org.*` depuis 1212), seulement dans le message
+    au parrain ; inconnu ou sans nom : « nom non connu » (patron de D-1212-3), jamais un identifiant ; le message au
+    filleul ne nomme pas le parrain (texte de C). **D-1211-notif-4** — clé `prolongation:<origine>:<reference>` (la clé
+    de rejeu du producteur, pas l'`eventId`) ; une référence hors des caractères d'une clé passe par son empreinte
+    SHA-256. **D-1211-notif-5** — péremption 72 h (D-1165-8 : groupe neuf en `fromBeginning`). **D-1211-notif-6** —
+    destinataires : les `TENANT_ADMIN` actifs (D-1165-2) ; aucun : rien ne part, journalisé.
+  - **Preuves** : Node 25 : 51 + 8 tests neufs, gardes vertes, tsc et lint 0 ; mutations 27/27 rouges sur assertion. Node 24 (archive de `aa63656`) : unitaires 5295 verts, 2 gardes rouges (`purete-du-domaine` : le domaine importait `kafka/` ; `aucun-appel-au-paiement` : un chemin d’import nommant le paiement) corrigées par `058b44c` (le domaine porte `OrigineProlongation`, le contrat entrant devient `kafka/evenements-entrants/abonnement-events.ts` ; aucune logique changée, tsc 0) ; e2e 21/21 (308 tests) ; build ok. Image `runtime`, pile `grp-d` saine (health/live 200, UnknownDependencies 0) ; pilote `scripts/recette/1211` 28/28 (parrain, filleul, rejeu, hors contrat, plafond, nom non connu, aucune adresse au journal).
+  - **→ B** : recopie du manifeste `notification` 1.4.0 au catalogue (« Demandes ») ; **→ C** prévenu par message.
+
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Dépôts tenus
@@ -1108,6 +1134,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ B (07/12, demande de C STORY-1211) : recopier le manifeste `notification` 1.4.0 au catalogue**
+  (`manifestes/notification.manifest.ts` : `consomme` + `paiement.abonnement.prolonge@1`) — **ouverte**.
+
 - **→ B (08/12, STORY-1189) : `prospera-paiement-service` — n'ouvrir aucune Créance pour une vente d'une PME
   cliente** — **ouverte** (fiche STORY-1189, D-1189-2). La facture de la PME publie désormais
   `facturation.facture.emise@1` avec `dossierId` (votre contrat de 1143) ; son reste dû est tenu par `ventes`
@@ -1728,6 +1757,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Réponses aux demandes reçues
 
+- **← C (07/12, STORY-1211, plan §6) : `notification` consomme `paiement.abonnement.prolonge@1` et prévient le
+  parrain et le filleul — servie** : prospera-notification-service **#105**, `dev` **`f983527`** (D-1211-notif-1 → 6,
+  « État »). Manifeste `notification` 1.4.0. C prévenu par message.
 - **← B (02/12, ordre « t », D-1185-12) : retirer `zone-franche-togo@1.1` de la recette de 1185 — servie** :
   prospera-ventes-service **#20**, `dev` **`7261d5e`** (plan OUVRIR sans référentiel, aucun dépôt au registre) ;
   recette rejouée sur la pile `grp-d` avec STORY-1187. B prévenu par message.
@@ -1909,7 +1941,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `ORIGINE.json` (copie de 0.3.0), `README.md` (le temps, pour 1182 et 1183). Manifeste `missions` **0.3.0** de
   `prospera-stories` (fichier de C : deux droits, quatre lectures) dans cette annonce ⇒ C prévenu ; recopie au
   catalogue → B. Aucune dépendance, aucun Dockerfile, aucune migration (quatre collections neuves `temps_*`).
-- **ANNONCÉ (2026-12-07, demande de C — STORY-1211, plan §6, avant la fusion)** — `prospera-notification-service`
+- **FUSIONNÉ (2026-12-07 : notification #105 `f983527`), conforme à l'annonce ; ANNONCÉ (2026-12-07, demande de C — STORY-1211, plan §6, avant la fusion)** — `prospera-notification-service`
   (D titulaire), branche `MNV-1211-notification` : `src/app.module.ts` (`ParrainageModule`), `src/config/configuration.ts`,
   `src/config/env.validation.ts` et `.env.example` (`KAFKA_PARRAINAGE_GROUP_ID`, groupe `notification-parrainage`),
   `src/domain/envoi/appelants-de-service.ts` (porte interne), catalogue et inventaire des modèles système (trois
@@ -2300,7 +2332,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   Droits neufs `missions:temps:saisir` (associé, collaborateur, TENANT_ADMIN, TENANT_USER) et `missions:temps:valider`
   (associé, TENANT_ADMIN), hors du jeton : auth (prêt de B), PR à part. Aucun fait publié ; `TempsModule` exporte
   `TempsService` pour 1182 et 1183.
-- **ANNONCÉ (2026-12-07, demande de C — STORY-1211, plan §6) — `notification` consomme `paiement.abonnement.prolonge@1`**
+- **PUBLIÉ (2026-12-07 : notification #105 `f983527`), conforme à l'annonce ; ANNONCÉ (2026-12-07, demande de C — STORY-1211, plan §6) — `notification` consomme `paiement.abonnement.prolonge@1`**
   (schéma fermé de paiement, `dev` `010c0e5`, paiement #133 ; D-1211-9 de C) : groupe `notification-parrainage` ; le
   cabinet prévenu est `organisationAbonnee` (ses associés `TENANT_ADMIN` actifs ; l'`orgId` du fait, la plateforme,
   n'est que la clé de partition) ; cloche et e-mail, `fr` ; trois modèles système `parrainage-parrain-prolonge`
