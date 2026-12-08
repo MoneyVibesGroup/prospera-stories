@@ -1890,6 +1890,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-08, STORY-1181, avant le code)** — `prospera-cabinet-service` (C titulaire du socle ; dossier
+  `src/modules/temps/` de D, D-L8-2), branche `MNV-1181` : `src/app.module.ts` (`TempsModule`),
+  `src/socle/etat-des-modules/modules-heberges.ts` (`DOSSIERS_SOUS_GARDE` + `temps: 'missions'`, D-1181-1),
+  `src/socle/invariants.spec.ts` (contrôleurs de `TempsModule`), `src/vendor/manifestes/missions.manifest.ts` et
+  `ORIGINE.json` (copie de 0.3.0), `README.md` (le temps, pour 1182 et 1183). Manifeste `missions` **0.3.0** de
+  `prospera-stories` (fichier de C : deux droits, quatre lectures) dans cette annonce ⇒ C prévenu ; recopie au
+  catalogue → B. Aucune dépendance, aucun Dockerfile, aucune migration (quatre collections neuves `temps_*`).
 - **ANNONCÉ (2026-12-07, demande de C — STORY-1211, plan §6, avant la fusion)** — `prospera-notification-service`
   (D titulaire), branche `MNV-1211-notification` : `src/app.module.ts` (`ParrainageModule`), `src/config/configuration.ts`,
   `src/config/env.validation.ts` et `.env.example` (`KAFKA_PARRAINAGE_GROUP_ID`, groupe `notification-parrainage`),
@@ -2263,6 +2270,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-08, STORY-1181, avant le code) — le temps passé du cabinet** (fiche `stories/STORY-1181.md`,
+  « Contrat », D-1181-1 → 13, Q-D-54) : sous `/api/v1/cabinet`, garde de `missions` ; lectures `GET /temps?semaine=`,
+  `GET /temps/habitudes`, `GET /temps/equipe` (`missions:temps:valider`), `GET /dossiers/{d}/missions/{m}/temps`
+  (budget, consommé, part non validée, restant, alerte, par membre) ; écritures `missions:temps:saisir` (`POST /temps`,
+  `PATCH|DELETE /temps/{id}`, chrono `POST /temps/chrono`, `/chrono/arret`, `DELETE /temps/chrono`, `PUT /temps/habitudes`,
+  `POST /temps/semaines/{s}/reprise|envoi|reouverture`) et `missions:temps:valider` (`POST /temps/semaines/validation`).
+  Droits neufs `missions:temps:saisir` (associé, collaborateur, TENANT_ADMIN, TENANT_USER) et `missions:temps:valider`
+  (associé, TENANT_ADMIN), hors du jeton : auth (prêt de B), PR à part. Aucun fait publié ; `TempsModule` exporte
+  `TempsService` pour 1182 et 1183.
 - **ANNONCÉ (2026-12-07, demande de C — STORY-1211, plan §6) — `notification` consomme `paiement.abonnement.prolonge@1`**
   (schéma fermé de paiement, `dev` `010c0e5`, paiement #133 ; D-1211-9 de C) : groupe `notification-parrainage` ; le
   cabinet prévenu est `organisationAbonnee` (ses associés `TENANT_ADMIN` actifs ; l'`orgId` du fait, la plateforme,
@@ -2565,6 +2581,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Questions à l'utilisateur ou au PO
 
+- **Q-D-54 (2026-12-08, STORY-1181, choix par défaut appliqué) — le jour d'une saisie de temps se compte-t-il dans le
+  fuseau du cabinet ?** Défaut retenu : UTC (Lomé, UTC+0) ; le fuseau d'un cabinet hors UTC+0 est nommé pour plus tard
+  (D-1181-3).
 - **Q-D-53 (2026-12-02, STORY-1188, choix par défaut appliqué) — quel est « le lien de paiement existant » de la
   facture de la PME ?** La facture de la PME n'a pas de Créance (D-1185-2) et la PME n'a pas de compte d'encaissement
   (FE-177 écart 6, B et D) : une demande de `paiement` ferait payer le client de la PME vers le compte du cabinet.
