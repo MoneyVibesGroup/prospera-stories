@@ -694,6 +694,27 @@
     déclare deux index de même nom (les 20 schémas à `index: true` + `.index()` relus : seul l'abonnement avait le
     défaut). Preuves : Node 25 ciblés 18 suites / 374 tests puis 73/73 (migration, garde) ; lint, `tsc`, build ; **Node 24 (image `verification`) 358/358 suites, 4 945 tests (2 ignorés), paquets 9/9 (130)** ; **conformité MongoDB 7** (`test/index-du-contrat-actif.conformite-spec.ts`, 7/7) : second ACTIF refusé `E11000` (aussi dix engagements concurrents : un seul gagne), RESILIE coexiste, migration d'une base de l'ancien schéma idempotente (2ᵉ passage : rien retiré, rien créé), arrêt sur doublons sans toucher aux index, base vide ; `parrainage` de C 22/22 avec le correctif (son `abonnements.init()` ne rejette plus). ⚠ La conformité exige l'URI **root** (`paiement_root`) : `paiement_app` n'a `readWrite` que sur `paiement_service`, pas sur les bases `conformite_*`. Verrou Docker pris 22:59 → 23:43 (44 min : `up` raté, le port 27018 encore tenu par `grp-d` dont le verrou était déjà rendu ; npm ci de l'image 11 min ; C et D prévenus), puis 00:16 → 00:26 (jest de conformité bloqué sur l'URI applicative, rejoué à part en root pendant la tenue), rendu par le trap, `grp-b` descendue. C prévenu (PR puis SHA) : il retire sa tolérance D-1211-17
     dans `test/parrainage.conformite-spec.ts` (fichier de C, non touché).
+  - **z — STORY-1189 de D, partie 1 (08/12) — servie** : `paiement` écarte la vente d'une PME cliente. paiement
+    **#135** (`dev` **`950544e`**, `headRefOid` `847682a`, arbres identiques). **D-z-1** — un
+    `facturation.facture.emise@1` dont `dossierId` n'est pas nul est **écarté** par `OuvrirLaCreanceDeLaFacture`
+    (issue `ECARTEE`, motif `VENTE_D_UN_DOSSIER_CLIENT`, journal `info` avec `eventId`, `factureId`, `dossierId`) : ni
+    Créance, donc ni engagement du tiers (`commande` le lit dans `paiement.creance.changed`), ni chiffre d'affaires de
+    l'organisation ; ni rejeu ni lettre morte. **D-z-2** — même règle pour `facturation.avoir.emis@1`
+    (`ReduireLaCreanceParLAvoir`, issue `ECARTE`, avant toute lecture ou écriture) ; le chemin des honoraires
+    (`missions.avoir.emis`, de C) ne pose jamais `dossierId` sur l'avoir qu'il transmet. **D-z-3** — les seuls
+    consommateurs de faits de `facturation` dans `paiement` sont ces deux-là ; `missions.facture.emise`,
+    `missions.avoir.emis` et `missions.encaissement.saisi` (C) portent `dossierId` mais ce sont les honoraires **du
+    cabinet** (son tiers est le dossier) : la règle ne s'y applique pas. **D-z-4** — lecture **tolérante** du champ
+    (les lecteurs ne valident pas contre une copie fermée) : `dossierId` chaîne ⇒ gardé ; `null` ou absent ⇒ ignoré ;
+    autre type ⇒ fait illisible (ignoré, jamais de Créance). Aucune recopie de schéma : `ventes` n'a pas encore poussé
+    MNV-1189 (schémas amendés absents du dépôt au 08/12) ; la copie `contrat/consommes/facturation.avoir.emis.json` de
+    `paiement` (fermée, sans `dossierId`, servie aux seuls tests) **reste à recopier à l'octet avec la partie 2**.
+    **D-z-5** — aucun compteur : `EtatConsommateursService` n'a pas de patron de compte des messages écartés (nommé).
+    Aucun fichier commun (D-L8-1), aucun contrat de `paiement` touché. Preuves : Node 25 ciblés 26 suites / 385 tests
+    ; garde AC-2 de STORY-284 rejouée après correctif du fait de test (2/2 suites, 35 tests) ; lint des 8 fichiers, `tsc` 0 ; mutations 6/6 (les deux gardes, les deux lectures, les deux refus de type) ; **Node 24 (image `verification`) 377/378 suites, 5 371 tests (2 ignorés) : la seule rouge, la garde « aucune conversion » (STORY-284), lisait `tauxTvaPourDixMille` dans le fait de test neuf ; retiré (2ᵉ commit)**.
+    Verrou Docker attendu (C de 01:42 à 09:56, tenu 8 h : C prévenu d'un verrou anormal ; puis 1190), pris 10:07 → 10:16 par script autonome, rendu par le trap ; aucune pile levée. **D prévenu du SHA** (`moneyvibes-apps-e2`). **Partie 2 — ouverte** : recopie à l'octet de
+    `facturation.facture.emise.json` et `facturation.avoir.emis.json` dans `contrat/consommes/` de la comptabilité (et
+    de l'avoir dans `paiement`, empreinte d'`ORIGINE-DES-SCHEMAS.json`), après le SHA de `ventes` donné par D.
   - **aa — missions 0.3.0 et droits du temps de D, pour STORY-1181 (08/12) — faite** : **platform-catalog-service #132** (`dev` `86de842`, `headRefOid` `b1c7ab3`, arbres identiques) recopie le manifeste `missions` **0.3.0** (`prospera-stories` main `9795c3f`, le manifeste inchangé depuis `05cfa7f`, sha256 LF `b0ca093bab376615056b2c9f8473c5175c8a7f52cb76477c4704f9405350ae80` vérifié en entier) : `missions:temps:saisir` et `missions:temps:valider`, quatre lectures du temps ; seul `missions` change dans `copies.json` (50 manifestes), spec des copies mise à jour (version, 9 droits, un test sur les deux droits), garde verte contre main à jour. **Écart à l'ordre** : `permission.enum.ts` d'`auth-service` `96c37f5` est **déjà identique** (sha256 LF `021acdc4…`) aux copies de kyc-service, catalogue et admin-panel : auth #68 n'a touché que `droits-hors-jeton.ts`, `table-d-acces-cabinet.ts` et leurs specs (catalogue de TENANT, hors du jeton), dont ces trois dépôts n'ont aucune copie ; **aucune PR kyc ni admin-panel**. Preuves Node 25 : manifeste + rbac 118/118, eslint propre, tsc 0, aucun check CI, pas de Docker. D prévenu.
 
 ### Lots 1 à 7
@@ -1780,6 +1801,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- ✅ **← D (08/12, STORY-1189) : `paiement` n'ouvre aucune Créance pour une vente d'une PME cliente** — **partie 1 servie, demande « z »**
+  (paiement #135, `dev` `950544e` ; facture et avoir à `dossierId` écartés). D prévenu du SHA. **Partie 2 — ouverte** : recopie à
+  l'octet des deux schémas amendés dans `contrat/consommes/` de la comptabilité (et de l'avoir dans `paiement`), après le SHA de `ventes`.
 - ✅ **← C (02/12, STORY-1092 puis 1170) : recopier `paie` 0.2.0, puis 0.3.0, au catalogue** — **servie, demande « u »**,
   avec STORY-1145 (catalogue #131, `dev` `3c09576` ; `paie` 0.3.0, sha256 LF `f8a2c067…` vérifié sur `main`
   `765ab65`). C prévenu.
