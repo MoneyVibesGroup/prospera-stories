@@ -1998,6 +1998,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-08, STORY-1203, avant le code)** — `prospera-comptabilite-service` (fichiers de B, D-L8-1 ; le
+  dossier `src/automatisation` est à D) : `src/app.module.ts` (un module, `AutomatisationModule`), `src/module.manifest.ts`
+  et sa garde `module.manifest.spec.ts` (deux droits, quatre routes de lecture, **0.23.0** après 0.22.0 de 1145),
+  `src/instance/effacement/plan-d-effacement.ts` (trois collections effacées avec l'organisation), `openapi.json`
+  (cliché régénéré). Aucune migration, dépendance ni Dockerfile. Source du manifeste `manifestes/comptabilite.manifest.ts`
+  0.23.0 (cette PR). `auth-service` (prêté) : `droits-hors-jeton.ts`, `table-d-acces-cabinet.ts` et leurs gardes, en PR
+  à part. Fiche `stories/STORY-1203.md`.
 - **ANNONCÉ (2026-12-08, STORY-1182, avant le code)** — `prospera-cabinet-service` (C titulaire du socle ; sous-dossier
   `src/modules/temps/facturation/` de D), branche `MNV-1182` : `src/app.module.ts` (`FacturationDuTempsModule`),
   `src/socle/invariants.spec.ts` (ses contrôleurs), `src/vendor/manifestes/missions.manifest.ts` et `ORIGINE.json`
@@ -2390,6 +2397,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-08, STORY-1203, avant le code) — les règles d'affectation du cabinet** (fiche `stories/STORY-1203.md`,
+  « Contrat », D-1203-1 → 13) : sous `/api/v1/cabinet/regles-d-affectation` (droit `comptabilite:regle-cabinet:gerer`,
+  associé) et `/api/v1/dossiers/{d}/regles-d-affectation` (droit `comptabilite:regle:gerer`, associé et collaborateur) :
+  `GET` (liste ; celle du dossier rend aussi les règles du cabinet de son référentiel, `auPlanDuDossier` et le refus),
+  `GET /{numero}` (la règle et ses versions), `POST` `{ si, alors, priorite?, referentiel (cabinet) }` → 201
+  `A_ESSAYER`, `PUT /{numero}` (version suivante, remise à `A_ESSAYER`), `POST /{numero}/activer|desactiver|priorite`.
+  `si` : `sens`, `tiers[]`, `libelle[]`, `montantMin`, `montantMax` ; `alors` : `compte`, `tva?`, `compteDeTva?`, `axe?`.
+  Ordre total : dossier puis cabinet, rang unique par portée. Refus 422 `REGLE_SANS_CONDITION`, `FOURCHETTE_INVERSEE`,
+  `TVA_INCOHERENTE`, `MOTIF_VIDE`, `PRIORITE_HORS_BORNES`, `REGLES_TROP_NOMBREUSES` et ceux du plan de B ; 404
+  `REGLE_INTROUVABLE`. Aucun fait. Manifeste `comptabilite` 0.23.0 → B (recopie au catalogue). → A (FE-170) : information.
 - **ANNONCÉ (2026-12-08, STORY-1182, avant le code) — la facture au temps passé** (fiche `stories/STORY-1182.md`,
   « Contrat », D-1182-1 → 10) : sous `/api/v1/cabinet`, garde de `missions` ; `GET /temps/a-facturer?mois=AAAA-MM`
   et `POST /dossiers/{d}/missions/{m}/factures-temps { mois }` (`missions:facture:emettre`) : le temps validé du mois
