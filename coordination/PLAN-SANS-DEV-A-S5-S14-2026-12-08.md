@@ -1,5 +1,11 @@
 # Programme sans Dev A, de S5 à S14 : le cabinet d'abord, l'assurance ensuite, le reste après
 
+> **Amendé le 08/12 par [`PLAN-LOT-9-2026-12-08.md`](PLAN-LOT-9-2026-12-08.md)** (consignes de l'utilisateur du 08/12) :
+> le lot 9 des quatre groupes sert d'abord **l'expert-comptable 1.0**, fini le 19/12 (SYCEBNL, écarts Pennylane,
+> propositions P1 → P8 et remparts compris). A ne fait ni le distributeur ni les écrans `sinistres` au lot 9 ; l'assurance
+> de C commence au lot 10 (04/01) ; 099 et 100 remontent au lot 9 de B ; D sert d'abord les demandes de la 1.0. Pour le
+> lot 9, c'est ce plan qui fait foi ; le reste de ce programme est inchangé.
+
 > **Date :** 2026-12-08 (S5) · **Statut :** proposition de C (sous-session de planification), **à valider par
 > l'utilisateur**. Ce document propose ; il ne lance rien. **C'est l'utilisateur qui lance chaque lot.**
 > **Demande de l'utilisateur (08/12) :** « Tout ce qui revient à Dev A, il sera là en février : refais le programme pour
