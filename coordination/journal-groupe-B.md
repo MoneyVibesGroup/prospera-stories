@@ -2049,6 +2049,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-08, demande « af » (← D, STORY-1204) — les règles d'affectation avant la mémoire dans le lot de factures,
+  annoncée AVANT la fusion** (fichier commun : `openapi.json` de la comptabilité, D-L8-1). **`SourceDto.origine`** (lot de
+  factures : `POST`, `GET` et `GET {lotId}`, `…/apercu` de `…/exercices/{exerciceId}/factures/lots`) nomme deux origines de plus : **`REGLE_DOSSIER`**,
+  **`REGLE_CABINET`**, avec les précisions `regle` (numéro), `version`, `regleId` (chaînes) ; elles sortent sur
+  `proposition.compte.source` et `proposition.tva.source`. Ordre : correction, puis règle, puis mémoire, puis compte par
+  défaut du tiers ; la mémoire garde `journal` et `tiers`. Le changement d'OpenAPI est une **description** (le champ reste
+  une chaîne libre) : aucun schéma ni route neuf, aucun fait Kafka, aucun manifeste. **→ A** : types à régénérer
+  (`npm run gen:api`) ; l'écran du lot peut dire « proposé par la règle n° … (version …) » (FE-170).
 - **2026-12-08, STORY-1192 (lot 8, n° 26) — désinstaller et réinstaller un module, annoncée AVANT la fusion** (fiche
   `stories/STORY-1192.md`, D-1192-1 → 13 ; fichier commun : `openapi.json` du catalogue). **Catalogue** : route neuve
   `POST /api/v1/desinstallations` (`entitlement:revoke`, `{ organisationId, module }` → `201` / `200` rejeu ; `409`
