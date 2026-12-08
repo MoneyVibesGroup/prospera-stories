@@ -6,6 +6,12 @@
 
 ### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
 
+- **STORY-1090, suite (hors plan, demande de D en 1182, FE-174) — DONE le 08/12 : prospera-cabinet-service #7, `dev`
+  137bbbd.** Sans nouvel id (D-1090-24). `PUT` d'un brouillon d'origine `TEMPS` avec `lignes` → 409
+  `LIGNES_AU_TEMPS_NON_MODIFIABLES` ; échéance et adresse modifiables ; suppression libre (D-1090-25, 26). Annonce docs
+  #1342. Node 24 : unitaires 29 suites / 375 tests, e2e Mongo réel 11/11 ; mutations 31/31. Verrou 12:48 → 12:52, rendu.
+  → D : SHA envoyé.
+
 - **STORY-1227 (hors plan, unité U2 du relevé) — DONE le 08/12 : bilan-service #215, `dev` e6a01d5.** `syscohada-revise@2.5`,
   pour les nouveaux octrois seulement : 2394, 2395, 2398 en AL ; 2393 reste en AL, car le tableau de correspondance du
   texte l'y range (p. 1049, D-1227-1) ; RN = 697 ; 687 sort du plan (p. 265), qui compte 1 409 comptes. `@2.4` et
@@ -570,6 +576,17 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← D (08/12, STORY-1182, FE-174) : une ligne au temps ne se change pas à la main — servie** (suite de STORY-1090,
+  `prospera-cabinet-service` #7, `dev` `137bbbd` ; annonce docs #1342) : `PUT` d'un brouillon d'origine `TEMPS` avec
+  `lignes` → 409 `LIGNES_AU_TEMPS_NON_MODIFIABLES` ; échéance et adresse restent modifiables ; la suppression reste libre
+  (D-1090-24 → 26). SHA envoyé à D.
+
+- **← D (1211) notification parrain/filleul : servie** (notification #105, `f983527`).
+
+- **← B (1227) recopies `@2.5`** : balance #202, catalogue #133, comptabilité #53 ; dossier-service #73 en cours.
+
+- **← B (« ab ») : description de `solde` corrigée** (bilan #217) ; rien à changer dans le fiscal.
+
 - **← D (27/11, STORY-337, journal de D l. 1189 ; Q-D-35) : servie** (08/12, STORY-1228 : balance #201 `1ae2929`,
   fiscal #108 `7195615`). Q-D-35 : oui, par référence seulement, vers les comptes que le paquet publie déjà
   (D-1228-1 → 4) ; six entrées reliées, six sans compte publié (`COMPTES_NON_PUBLIES`). 337 lit
@@ -651,7 +668,7 @@ seulement.
 
 ## ⚠ Contrats
 
-- **2026-12-08, suite de STORY-1090 (demande de D en STORY-1182, FE-174) — `prospera-cabinet-service`, annoncé AVANT le
+- **PUBLIÉ (2026-12-08 : cabinet #7 `137bbbd`), conforme à l'annonce ;** **2026-12-08, suite de STORY-1090 (demande de D en STORY-1182, FE-174) — `prospera-cabinet-service`, annoncé AVANT le
   code.** `PUT /api/v1/cabinet/dossiers/{d}/factures/{f}` sur un brouillon d'origine `TEMPS` avec `lignes` : **409
   `LIGNES_AU_TEMPS_NON_MODIFIABLES`** (`details.origine = 'TEMPS'`). Sans `lignes`, l'échéance et l'adresse restent
   modifiables ; la suppression du brouillon reste libre (204, elle libère les temps, D-1182-8). Aucune route, aucun droit,
