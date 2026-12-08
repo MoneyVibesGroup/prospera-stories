@@ -4,6 +4,7 @@
 
 ## État
 
+- **Plan du lot 9 (08/12) : `coordination/PLAN-LOT-9-2026-12-08.md`** — l'expert-comptable 1.0, fini le 19/12 (recette le 18/12, verdict le 19/12). C : FE-179, PRA-07 → 09, PRA-11 (PRA-10 repoussée), FE-188, SYCEBNL (1230 → 1238), remparts (1239 → 1243, 1169), écrans (FE-032, 033, 091, 180, 144, 145, 152 → 156), recette 1244. Règle de l'Espace applicatif (§2.4). Arrêt de l'utilisateur le 11/12 (maquettes). Lancement par l'utilisateur.
 - **Programme sans Dev A, S5 → S14 (08/12, à valider par l'utilisateur)** : `coordination/PLAN-SANS-DEV-A-S5-S14-2026-12-08.md`. Ordre : cabinet, puis assurance, puis le reste. Lot 9 de C proposé : `prospera-sinistres-service` (rendu par D), 205 → 213, 216, recette de la démo de l'assurance (≈ 245 pts), dès la fusion de l'écran 159 et de PRA-10.
 
 ### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
