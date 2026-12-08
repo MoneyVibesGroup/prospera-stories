@@ -8,6 +8,11 @@
 
 ### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
 
+- **FE-179 (hors plan, écran d'EPIC-159, décision de l'utilisateur du 08/12) — fiche écrite avant le code le 08/12.**
+  `prospera-frontend-expert-comptable` (dépôt de A), branche `fe-179` : l'app lit l'état publié par la vraie route au lieu
+  des entitlements, types générés depuis la copie de `contrat-etat-publie-v1.1`, matrice partagée, menu, garde, bandeaux
+  de préavis et de lecture seule. 13 pts. Jalon : 18/12.
+
 - **STORY-1090, suite (hors plan, demande de D en 1182, FE-174) — DONE le 08/12 : prospera-cabinet-service #7, `dev`
   137bbbd.** Sans nouvel id (D-1090-24). `PUT` d'un brouillon d'origine `TEMPS` avec `lignes` → 409
   `LIGNES_AU_TEMPS_NON_MODIFIABLES` ; échéance et adresse modifiables ; suppression libre (D-1090-25, 26). Annonce docs
@@ -131,6 +136,10 @@ fusion), `prospera-ocr-service` (`document-service`), et les trois dépôts neuf
 seulement.
 
 ## Passations
+
+- **→ A (2026-12-08) : PRA-10, PRA-11 et l'écran d'EPIC-159 pris par C sur décision de l'utilisateur (08/12) ;
+  passation limitée à ces fiches.** L'écran d'EPIC-159 est FE-179 (`prospera-frontend-expert-comptable`, branche
+  `fe-179`, PR vers `dev`, rebase juste avant la fusion) ; le dépôt reste à A.
 
 - **→ D (2026-12-08, unité U3, D-984-10) : `prospera-liaison-assureur-service` et le dossier `contrats/assurance/` de
   `prospera-plateforme`.** Le domaine assurance est à D depuis le lot 6 (D-L6-3) ; ce dépôt restait à C « jusqu'à
@@ -670,6 +679,12 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-08, FE-179 — annoncé AVANT le code : aucun contrat changé, un consommateur de plus.** L'app du cabinet
+  lit `GET /api/v1/etat-publie/{organisationId}` du catalogue et ne lit plus `GET /api/v1/catalog/entitlements/{org}`.
+  Elle garde une **copie épinglée** de `contrat/etat-publie.openapi.json` et de `contrat/matrice-etats.json`
+  (`contrat-etat-publie-v1.1`, `efedd3e`, empreintes dans `src/features/modules/contrat/ORIGINE.json`), comparée au
+  catalogue `dev` en CI. **→ A et B** (catalogue) : à lire ; un changement de ces fichiers rougit la CI du front.
+
 - **PUBLIÉ (2026-12-08 : cabinet #7 `137bbbd`), conforme à l'annonce ;** **2026-12-08, suite de STORY-1090 (demande de D en STORY-1182, FE-174) — `prospera-cabinet-service`, annoncé AVANT le
   code.** `PUT /api/v1/cabinet/dossiers/{d}/factures/{f}` sur un brouillon d'origine `TEMPS` avec `lignes` : **409
   `LIGNES_AU_TEMPS_NON_MODIFIABLES`** (`details.origine = 'TEMPS'`). Sans `lignes`, l'échéance et l'adresse restent
@@ -720,6 +735,10 @@ seulement.
 > (§ « ⚠ Contrats »).
 
 ## Questions à l'utilisateur ou au PO
+
+- **❓ 2026-12-08 — FE-179 : une maquette avant le code ?** **Choix par défaut appliqué : non** (Q-PO-179-1) : aucun
+  écran neuf, écrans d'état et bandeaux repris de la coque. Le menu pendant la lecture de l'état : l'entrée reste
+  (Q-PO-179-2). La lecture seule bouton par bouton et l'Administration du cabinet : fiche suivante d'EPIC-159 (Q-PO-179-3).
 
 - **❓ 2026-12-06 — STORY-1210 : un avoir partiel sur la première échéance du filleul annule-t-il le parrainage ?** **Choix par défaut appliqué : non** — seul un avoir qui annule toute la première échéance l'annule (D-L8-15, « un avoir qui annule la première facture ») ; un avoir partiel est un geste commercial. L'autre choix : tout avoir annule. (Aujourd'hui aucun avoir ne vise une échéance d'abonnement : la règle est prête pour le jour où il y en aura.)
 - **❓ 2026-12-02 — STORY-1209 : le bandeau « Vous venez de la part du Cabinet Diallo & Associés » s'affiche-t-il avant la création du compte ?** Il demande une route publique qui résout un code en nom de cabinet (surface non authentifiée de plus, liste énumérée de STORY-253 tenue par B ; elle dit à qui devine un code qu'un cabinet est client). **Choix par défaut appliqué : pas de route publique** ; l'écran montre le code reçu par le lien, et la confirmation après la première connexion dit le nom du parrain et si le code est retenu. L'autre choix : une route publique en lecture, bornée, décidée avec B.
