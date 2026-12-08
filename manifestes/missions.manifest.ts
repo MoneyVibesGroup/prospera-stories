@@ -1,12 +1,13 @@
 // Manifeste M39 — Les missions du cabinet : catalogue, lettre de mission, factures d'honoraires et encaissement (format du contrat de module,
 // clause C1, amendée le 2026-11-10, le 2026-11-11 et le 2026-11-12).
 // Source : prospera-stories, `manifestes/missions.manifest.ts` (STORY-1089, 2026-12-02 ; 0.2.0 : STORY-1090, 2026-12-02 ; 0.3.0 : STORY-1181
-// de D, 2026-12-08, le temps passé). Le service porteur en garde une
+// de D, 2026-12-08, le temps passé ; 0.4.0 : STORY-1182 de D, 2026-12-08, la facture au temps passé). Le service porteur en garde une
 // copie à l'octet dans `src/vendor/manifestes/missions.manifest.ts`, gardée par son empreinte (`ORIGINE.json`).
 // Références : prds/prd-services-cabinet-2026-11-18/prd.md (FR-12, FR-13, FR-18, §2.3, NFR-1 → NFR-5, D-SC-7, D-SC-8,
 //              D-SC-9) ; epics-services-cabinet-2026-11-18.md (EPIC-268, lot M1 : STORY-1089, 1090, FE-144, AP-52) ;
 //              spine du moteur AD-17, AD-24 (état publié) ; stories/STORY-1089.md (D-1089-1 → 26) ;
-//              stories/STORY-1090.md (D-1090-1 → 18 : FR-14, FR-15) ; stories/STORY-1181.md (D-1181-1 → 13, EPIC-279, FE-173).
+//              stories/STORY-1090.md (D-1090-1 → 18 : FR-14, FR-15) ; stories/STORY-1181.md (D-1181-1 → 13, EPIC-279, FE-173) ;
+//              stories/STORY-1182.md (D-1182-1 → 10, EPIC-279, FE-174).
 //
 // Hors manifeste, pour mémoire :
 // - Module porté par le service NEUF `prospera-cabinet-service` (D-SC-7 : le code de M39 est `missions`), dossier
@@ -39,6 +40,12 @@
 //   SIGNEE d'un dossier du portefeuille, ou « interne » (la vie du cabinet) ; chrono tenu par le serveur ; semaine
 //   envoyée par le membre à partir du vendredi, validée par l'associé puis verrouillée ; budget d'heures de la mission
 //   (STORY-1226) consommé et restant. Aucun fait publié (D-1181-11).
+// - Facture au temps passé (STORY-1182 de D, sous-dossier `temps/facturation`) : le temps VALIDÉ d'un mois, d'une mission
+//   dont le temps se facture (indicateur de l'associé, non par défaut), devient un BROUILLON de facture d'honoraires de
+//   la série unique `HON-` (une ligne par collaborateur : heures × taux facturé = HT) ; un temps n'entre que dans une
+//   facture (un brouillon supprimé le libère, une facture émise jamais). Taux horaires (facturé, coût) et missions
+//   facturables : `missions:catalogue:gerer` ; à facturer et facturer : `missions:facture:emettre`. Aucun droit neuf,
+//   aucun fait publié (D-1182-2, D-1182-10).
 // - Factures (FR-14, STORY-1090) : numéro `HON-AAAA-NNNNNN` attribué à l'émission, série par cabinet et par année, sans
 //   trou ; avoirs `AVO-AAAA-NNNNNN` qui citent leur facture ; une facture émise ne se modifie ni ne se supprime (409
 //   `FACTURE_EMISE_IMMUABLE`) ; PDF figé à l'émission (SHA-256). Un avoir au-delà du reste dû laisse un crédit du client,
@@ -53,7 +60,7 @@
 
 export const MANIFESTE_MISSIONS = {
   code: 'missions',
-  version: '0.3.0',
+  version: '0.4.0',
 
   // C1 : aucune dépendance dure. dossier-service est du socle : il n'entre pas dans `depends`.
   depends: [],
@@ -131,6 +138,8 @@ export const MANIFESTE_MISSIONS = {
     'GET /api/v1/cabinet/temps/habitudes',
     'GET /api/v1/cabinet/temps/equipe',
     'GET /api/v1/cabinet/dossiers/{dossierId}/missions/{missionId}/temps',
+    'GET /api/v1/cabinet/temps/a-facturer',
+    'GET /api/v1/cabinet/temps/taux',
   ],
 
   // C13, point 7 (chemins vus par le service). À créer.
