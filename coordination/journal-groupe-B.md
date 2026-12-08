@@ -788,6 +788,19 @@
     Preuves : CI Node 24 124 suites / 2 032 tests, e2e 425 ; `pays` et `portefeuille` 243 ; lint, build ; mutation 13 rouges. D prévenu : **`dossier-service`
     revient à B**.
 
+  - **ag — `ValidationService` exporté et contexte d'action en masse (← D, STORY-1205, bloquante pour D), 08/12 — faite** :
+    **comptabilité #57** (`dev` **`82fbbb2`**, `headRefOid` `b0e6b2e`, arbres identiques, fusion 17:57) :
+    `EcrituresModule` exporte `ValidationService` ; dernier paramètre facultatif `contexte?: { actionEnMasse }` (UUID) sur
+    `ValidationService.valider`, `BrouillardService.imputer` et `.abandonner` : présent, la ligne de piste du geste
+    (`ECRITURE_VALIDEE`, `IMPUTATION_CHOISIE`, `ECRITURE_ABANDONNEE`) porte `donnees.actionEnMasse` ; absent, rien ne
+    change (aucun contrôleur ne le passe). **D-ag-1** — un identifiant qui n'est pas un UUID est une faute de l'appelant :
+    une `Error`, pas un refus (comme une origine de saisie hors liste, STORY-1151), levée avant toute lecture ni écriture.
+    Aucune route, aucun droit, aucun fait, aucun manifeste, aucun fichier commun (un export de module n'est pas un commun
+    au sens de D-L8-1 : pas d'annonce). Preuves : Node 25 `src/ecritures` + `src/piste` 17 suites / 290 tests (avec et
+    sans contexte pour les trois gestes, une seule ligne de piste) ; lint, tsc ; mutations 6/6 ; CI unitaires vertes,
+    socle vert à la relance (première passe : le seul « clôture au milieu de dix lettrages », D-970-10, flaky connu, 521/522).
+    Sans Docker, verrou non pris. **D prévenu du SHA** (`moneyvibes-apps-d3`) dès la fusion. Servie avant « af », à sa demande.
+
 ### Lots 1 à 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-B-archives.md` (§ « État — lots 1 à 7 »), pour alléger
@@ -1894,6 +1907,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   « champs du schéma » étendue à `client` et `dossierId`). Arbres identiques aux branches. CI #54 : socle vert (relance d'un
   flaky de clôture), unitaires rouges sur UN test, étranger à la PR : `module.manifest.spec` compare la copie `comptabilite` 0.22.0 à la
   source de `prospera-stories` main, qui annonce déjà 0.23.0 (STORY-1203, code non fusionné). D prévenu.
+- ✅ **← D (08/12, STORY-1205) : exporter `ValidationService` ; `contexte?: { actionEnMasse }` sur valider, imputer,
+  abandonner** — **servie, demande « ag »** (comptabilité #57, `dev` `82fbbb2`). D prévenu du SHA.
 - ✅ **← D (08/12, STORY-1182) : recopier `missions` 0.4.0 au catalogue** — **servie, demande « ad »** (catalogue #134, `dev`
   `1061cd8` ; sha256 LF `141e6fd7…` vérifié sur `main` `fe13e44` ; deux lectures neuves, droits inchangés, 50 manifestes). Seul
   `missions` change : `comptabilite` 0.23.0 (annoncée, code non fusionné) n'est pas recopiée, donc la garde contre `main` est
