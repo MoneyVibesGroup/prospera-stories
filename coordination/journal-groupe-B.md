@@ -952,6 +952,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ D (08/12, STORY-1191) : `notification-service` — `centrale-service` appelant de la route directe, et le modèle
+  `instance-silence`** — **non bloquante, à placer par D**. La centrale prévient le DSI d'une instance et Money Vibes quand
+  elle n'a rien reçu d'une instance depuis 7 jours (spine du moteur AD-9, AD-40 ; la seule flèche de la centrale vers la
+  plateforme est la demande d'envoi). Demandé : (1) `'centrale-service': ['instance-silence']` dans
+  `PERIMETRE_DES_APPELANTS` (et la clé dans les messages de service) ; (2) le modèle système `instance-silence` (e-mail, `fr`),
+  variables `instanceId`, `dernierContactLe` (ISO 8601), `joursDeSilence` ; ni lien ni secret, pas d'`organisationId`
+  (organisation de plateforme) ; (3) un jeton de service pour la centrale (`CENTRALE_NOTIFICATION_JETON` chez elle). Appel :
+  `POST /api/v1/service/envois`, `canal: 'email'`, clé d'idempotence `instance-silence-<instanceId>-<alerte>-<DSI|MONEY_VIBES>`.
+  D'ici là, l'envoi reste `NON_CONFIGURE` ou `REFUSE` au parc ; l'alerte (le ticket de Money Vibes) ne dépend pas de D. — **ouverte**.
 - **→ D (07/12, STORY-1164) : `notification-service` — consommer `comptabilite.reporting.envoye@1` et prévenir le
   dirigeant** (les comptes client du dossier, comme 1177 ; e-mail, cloche) — **non bloquante, à placer par D** : depuis
   comptabilité #47 (`dev` `6891c62`), l'envoi du reporting d'un mois clos publie ce fait (schéma
@@ -1969,6 +1978,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-08, STORY-1191 (lot 8, n° 25) — superviser le parc, annoncée AVANT le code** (fiche `stories/STORY-1191.md`,
+  D-1191-1 → 10). **Interne au moteur (B)**, plus une demande à **D** (ci-dessous, « Demandes »). Aucun fait Kafka, aucun
+  manifeste, aucun droit. **prospera-plateforme** (part « moteur », étiquette neuve `contrats-agent-v1.4`, ajouts seuls ;
+  aucun fichier commun) : `contact-requete@1` gagne l'objet facultatif fermé `supervision` (`sante`, `sonde`, `liaison` :
+  des codes, des noms de services, des dates) ; `contact.openapi.json` 1.4.0 ; `agent-executeur.openapi.json` 1.3.0
+  (`GET /supervision`). **centrale** : parc, alertes (`AGENT_MUET` à J+7, `CENTRALE_MUETTE`, `ECART_SONDE`), envoi par la
+  route directe de `notification-service` ; routes d'opérateur de simulation `GET /api/centrale/v1/parc`,
+  `GET /api/centrale/v1/alertes`, `POST /api/centrale/v1/supervision/tours`. **agent** (`agent-0.6.0`) : sonde, santé,
+  liaison. **A** : rien à générer (la console viendra sur des routes authentifiées). **C** : rien.
 - **2026-12-08, STORY-1190 (lot 8, n° 24) — LIVRÉ** (plateforme #47, `dev` `5424232`, étiquette `contrats-agent-v1.3` ;
   centrale #7, `dev` `564ea16` ; agent #6, `dev` `bab5b07`) : conforme à l'annonce, plus `ENROLEMENT_NON_LIVRE` (503) et
   `DEMANDE_TROP_GRANDE` (413) à l'enrôlement, `CENTRALE_AC` (facultative) dans le gabarit. **A** : rien à générer (routes
