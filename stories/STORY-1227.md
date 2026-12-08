@@ -1,7 +1,8 @@
 # STORY-1227 : La table de passage de la liasse selon le texte — `syscohada-revise@2.5` (2394, 2395, 2398 en AL ; 687 hors du plan)
 
-Status: in-progress — fiche écrite le 2026-12-08 par une sous-session du groupe C (unité U2 du relevé des demandes),
-**avant le code** ; annoncée dans « ⚠ Communs » et « ⚠ Contrats » du journal de C.
+Status: done — **livrée le 2026-12-08** : bilan-service **#215** (`e6a01d5` sur `dev`) ; voir « Livraison ». Fiche écrite le
+2026-12-08 par une sous-session du groupe C (unité U2 du relevé des demandes), **avant le code** ; annoncée dans
+« ⚠ Communs » et « ⚠ Contrats » du journal de C (docs #1318).
 
 **Service :** `bilan-service` (générateur et sources des paquets, registre, pont de consolidation : fichiers communs,
 D-L8-1 ; rien dans `balance-service`, qui recopie l'asset, ni dans le catalogue, qui octroie : B).
@@ -98,3 +99,42 @@ registre, tête du pont `SN`), packs du catalogue, plan publié `SN` de la compt
 Spec `syscohada-2.5.spec.ts` (plan, table, empreinte, liasse sous `@2.4` et `@2.5`), suites du référentiel et du
 moteur, `build.mjs` rejoué (autres assets à l'octet), `nest build`, lint des fichiers touchés, mutations sur le retrait
 du plan et sur la table. Sans pile Docker : aucun module, dépendance ni Dockerfile ne change (§1.5).
+
+## Livraison (2026-12-08)
+
+bilan-service **#215**, fusionnée en rebase sur `dev` (`e6a01d5`), après rebase sur `origin/dev` (`6e367f1`, CORRECTIFS-7 :
+aucun fichier commun touché). Fichiers : `scripts/referentiels/build.mjs` (définition de `@2.5`, `lirePlan`),
+`scripts/referentiels/gardes-plan-texte.mjs` (neuf, `retirerHorsTexte`),
+`scripts/referentiels/sources/table-de-passage-syscohada-2.5.json` (neuve),
+`src/modules/bilan/referentiel/assets/syscohada-revise-2.5.json` (neuf), `referentiel-registry.ts`,
+`regles-consolidation-registry.ts`, `syscohada-2.5.spec.ts` (neuf) et six gardes d'énumération.
+
+**Empreinte de `syscohada-revise@2.5`** : `316b386f62bc382dc408bc35b0e360539e7f868492a753985e58fba5d0a36a57` (plan 1 409, postes 169, table 126 lignes).
+
+### Preuves (Node 25 sur le poste, sans Docker : aucun module, dépendance ni Dockerfile ne change, §1.5)
+
+- `build.mjs` rejoué : seul `syscohada-revise-2.5.json` apparaît ; les 27 autres assets gardent leur sha256 (comparés
+  dans `syscohada-2.5.spec.ts`, condition 1 de B). Le générateur imprime « retirés du plan (hors texte) : 687 ».
+- `syscohada-2.5.spec.ts` **17/17** : octets ; plan (1 409, chacun avec sa page, sans 687, le reste égal à `@2.4`) ;
+  table (AK, AL, RN exacts ; rien d'autre ne bouge ; seuls 2394, 2395, 2398 et 687 changent de poste) ; **liasse** sur
+  une même balance : `@2.4` donne AK = 2 800 000, AL = 550 000, RN = 100 000, aucun compte non mappé ; `@2.5` donne
+  AK = 1 100 000, AL = 2 250 000, RN = 30 000, et `687000` non mappé au compte de résultat ; garde du retrait (absent,
+  compte du texte, hors texte restant, liste vide, doublon).
+- Référentiel, états et table de passage : 80 suites vertes (2 865 tests), plus `referentiel-catalogue.spec` (30/30) et l'e2e
+  `referentiels-catalogue` (13/13) avec une doublure du client Kafka (binding natif absent sous Node 25, config jest
+  hors dépôt). Suite complète avec la doublure : 15 438 verts ; seul rouge, `dossier-scope.invariant` (connu de `dev`).
+- `nest build` 0 ; lint des fichiers touchés 0 (`--max-warnings 0`). CI de la PR verte.
+- **Mutations 12/12 tuées** : garde (absent accepté, compte du texte retirable, hors texte restant, doublon, liste
+  vide) ; générateur (retrait ignoré, `@2.5` sur la table de `@2.4`) ; table (2394 ou 2398 hors de AL, 687 gardé en
+  RN, 2393 en AK) ; registre (empreinte fausse).
+- Verrou Docker : jamais pris.
+
+### Suites (→ B, → D)
+
+- **→ B** (message envoyé avec SHA, empreinte et chemin) : recopie à l'octet de l'asset `@2.5` dans `balance-service`
+  (registre, tête du pont `SN`), packs du catalogue, plan publié `SN` de la comptabilité (sans 687 ; sa table `@2.4`
+  le cite). Chemin de la table : `bilan-service/scripts/referentiels/sources/table-de-passage-syscohada-2.5.json`.
+- **→ D** : ajouter `syscohada-revise@2.5` au miroir `src/modules/pays/paquets-packages.miroir.ts` de `dossier-service`
+  (patron de 1142) ; `registre-pays.coherence.spec` rougit sur le poste jusque-là.
+- **Plus tard** (D-1227-7, condition 2) : la montée d'un dossier `@2.4` → `@2.5`, qui refusera un solde non reclassé sur
+  687, 2394, 2395 ou 2398. Et, si on le veut, le même bump pour `smt-togo` et `zone-franche-togo` (D-1227-6).

@@ -346,11 +346,16 @@ reserved_ranges:
       Réservée par sa fiche (plafond vu : STORY-1227). Annonce « ⚠ Communs » et « ⚠ Contrats » avant le code ; accord
       de B par message avant de pousser dans balance-service.
   - range: "STORY-1227"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, hors plan (unité U2 du relevé des demandes, demande de B du 01/12, STORY-1142 D-1142-5 et D-1142-8) — bump syscohada-revise@2.5 de bilan-service : 2394, 2395, 2398 en AL (2393 y reste, texte p. 1049) ; 687 hors de RN et du plan (p. 265, p. 1050) ; nouveaux octrois seulement"
     source_doc: "prospera-stories/stories/STORY-1227.md"
     reserved_on: "2026-12-08"
     note: >-
+      🏁 DONE le 2026-12-08 — bilan-service#215 (dev e6a01d5) ; annonce « ⚠ Communs » et « ⚠ Contrats » avant le code (docs
+      #1318). syscohada-revise@2.5 (sha256 316b386f62bc382d…) : 2394, 2395, 2398 en AL, 2393 y reste (texte p. 1049), RN = 697,
+      plan de 1 409 comptes sans 687 (p. 265, p. 1050). Autres assets à l'octet. D-1227-1 → 7. Spec 17/17, suites du
+      référentiel 2 865 + 30 verts, mutations 12/12. → B recopie (balance, catalogue, comptabilité) ; → D miroir de dossier-service.
+      AVANT :
       Réservée par sa fiche (plafond vu : STORY-1226). Annonce « ⚠ Communs » et « ⚠ Contrats » avant le code ; accord
       de B par message sous cinq conditions (D-1227-7).
   - range: "STORY-1226"
