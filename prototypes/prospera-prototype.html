@@ -6903,15 +6903,9 @@
   .acq-frame .app { height: 100%; }
   .acq-frame .sidebar { position: relative; top: auto; transform: none; width: auto; }
   .acq-frame .scrim { position: absolute; }
-  .acq-frame { --sb-active-bg: color-mix(in srgb, var(--primary) 16%, transparent); }
-  .acq-frame .nav-item[aria-current="page"] { border-left-color: var(--primary); }
-  .acq-frame .nav-item[aria-current="page"] svg { color: var(--primary); }
-  .acq-frame .sb-cabinet { margin-top: 0; }
   .acq-frame .sb-cabinet .badge { background: var(--primary); color: var(--primary-fg); }
-  .acq-frame .sb-cabinet .acq-logo { width: 2rem; height: 2rem; flex: none; border-radius: 0.5rem; background: #fff; display: grid; place-items: center; }
-  .acq-frame .welcome-band { background:
-      radial-gradient(65% 170% at 10% 0%, color-mix(in srgb, var(--primary) 30%, transparent), transparent 70%),
-      radial-gradient(55% 150% at 90% 100%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%), var(--sb-bg); }
+  .acq-frame .sb-cabinet .acq-logo { background: #fff; }
+  .acq-frame .sb-cabinet .badge svg { width: 1.1rem; height: 1.1rem; }
   .acq-frame .avatar { background: var(--secondary, var(--neutral-950)); color: var(--secondary-fg, #fff); }
   .acq-slot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: start; }
   .acq-slot > [data-taille="S"] { grid-column: span 1; }
@@ -22168,11 +22162,15 @@
             <div class="sb-head">
               <div class="wordmark" id="acqWordmark">
                 <svg class="logo-mark" viewBox="0 0 64 64" role="img" aria-label="Prospera">
-                  <g transform="rotate(9 32 32)"><rect x="14" y="15" width="14" height="37" rx="7" fill="url(#mkA)"/><rect x="32" y="9" width="14" height="27" rx="7" fill="url(#mkB)"/></g>
+                  <defs>
+                    <linearGradient id="acqMkA" x1="0" y1="1" x2="0.15" y2="0"><stop offset="0" stop-color="#ffd9c4"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+                    <linearGradient id="acqMkB" x1="0" y1="1" x2="0.15" y2="0"><stop offset="0" stop-color="#fff4ec"/><stop offset="1" stop-color="#ff9264"/></linearGradient>
+                  </defs>
+                  <g transform="rotate(9 32 32)"><rect x="14" y="15" width="14" height="37" rx="7" fill="url(#acqMkA)"/><rect x="32" y="9" width="14" height="27" rx="7" fill="url(#acqMkB)"/></g>
                 </svg>
                 <span class="wordmark-text">PROSPERA</span>
               </div>
-              <div class="sb-cabinet" id="acqOrg" hidden>
+              <div class="sb-cabinet" id="acqOrg">
                 <span id="acqLogo"></span>
                 <span class="meta"><b id="acqMarque"></b><span>Espace de l'organisation</span></span>
               </div>
@@ -22233,7 +22231,7 @@
       <div class="acq-notes">
         <div class="dc-note" data-note><b>PRA-08 · l'accueil est un emplacement (AD-16).</b> La coque n'y met que le bonjour : chaque module ouvert dépose ses tuiles (<code>taille</code> S, M ou L), triées par <code>ordre</code>, filtrées par le droit de l'utilisateur et l'ouverture du module, chacune dans sa frontière d'erreur et son <code>Suspense</code>. Grille : 4 colonnes au bureau (S = 1, M = 2, L = la ligne), 2 colonnes sous 960 px, une seule sous 480 px ; à 360 px, aucun défilement horizontal, le menu passe derrière le bouton à trois traits.</div>
         <div class="dc-note" data-note><b>Vide n'est pas zéro.</b> Sans contribution ouverte, la coque rend <code>&lt;EmplacementVide raison&gt;</code> (cadre en pointillés, raison <code>aucun-module</code> ou <code>aucun-droit</code>). Une tuile qui affiche « 0 » est une tuile pleine, au trait plein : c'est le module qui le dit, pas la coque. Une tuile en erreur garde sa case et propose « Réessayer » ; les autres ne bougent pas.</div>
-        <div class="dc-note" data-note><b>Habillage (AD-13).</b> <code>couleurs.primaire</code> va sur <code>--primary</code>, <code>--ring</code> et <code>--sidebar-primary</code> ; <code>secondaire</code> sur <code>--secondary</code> ; le texte posé dessus est noir ou blanc selon le contraste. Une couleur hors <code>#RRGGBB</code> est ignorée (Prospera reste) ; un <code>logoUrl</code> d'une autre origine n'est pas chargé (initiales à la place). Sans <code>accueil</code> (et sur l'écran de connexion) : marque Prospera. La barre latérale reste sombre.
+        <div class="dc-note" data-note><b>Habillage (AD-13).</b> <code>couleurs.primaire</code> va sur <code>--primary</code> et <code>--ring</code> (boutons, focus, pastille de l'organisation quand il n'y a pas de logo) ; la barre latérale, son entrée active et le bandeau de bienvenue gardent l'orange Prospera, comme l'espace cabinet ; <code>secondaire</code> sur <code>--secondary</code> ; le texte posé dessus est noir ou blanc selon le contraste. Une couleur hors <code>#RRGGBB</code> est ignorée (Prospera reste) ; un <code>logoUrl</code> d'une autre origine n'est pas chargé (initiales à la place). Sans <code>accueil</code> (et sur l'écran de connexion) : marque Prospera. La barre latérale reste sombre.
           <pre id="acqJson"></pre></div>
       </div>
     </div>
@@ -47923,17 +47921,20 @@
       var p = a && a.couleurs && a.couleurs.primaire, s = a && a.couleurs && a.couleurs.secondaire;
       if (p && HEX.test(p)) { garde.p = p; st.setProperty("--primary", p); st.setProperty("--primary-fg", surTexte(p)); st.setProperty("--ring", p); }
       if (s && HEX.test(s)) { garde.s = s; st.setProperty("--secondary", s); st.setProperty("--secondary-fg", surTexte(s)); }
-      document.getElementById("acqWordmark").hidden = !!a;
-      document.getElementById("acqOrg").hidden = !a;
       document.getElementById("acqFoot").textContent = a ? "avec Prospera" : "Prospera";
       document.getElementById("acqDate").textContent = dfLong.format(AUJ);
       document.getElementById("acqSub").innerHTML = a ? "Bienvenue dans l'espace de <b>" + esc(a.marque) + "</b>. Les modules ouverts pour vous déposent ici leurs tuiles."
         : "Bienvenue dans votre espace. Les modules ouverts pour vous déposent ici leurs tuiles.";
+      if (!a) {
+        document.getElementById("acqMarque").textContent = "Votre organisation";
+        var l0 = document.getElementById("acqLogo"); l0.className = "badge";
+        l0.innerHTML = ico('<path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/>');
+      }
       if (a) {
         document.getElementById("acqMarque").textContent = a.marque;
         var logo = document.getElementById("acqLogo");
         if (memeOrigine(a.logoUrl)) {
-          logo.className = "acq-logo";
+          logo.className = "badge acq-logo";
           logo.innerHTML = '<svg viewBox="0 0 34 34" width="26" height="26" role="img" aria-label="' + esc(a.marque) + '"><path d="M3 27 12 12l6 8 5-6 8 13Z" fill="' + (garde.p || "#0F5E9C") + '"/><circle cx="24" cy="8" r="3.2" fill="' + (garde.p || "#0F5E9C") + '" opacity=".55"/></svg>';
         } else {
           logo.className = "badge";
@@ -47959,9 +47960,10 @@
         var v = VIDES[S.acc];
         slot.innerHTML = '<div class="state empty acq-vide" role="status" data-raison="' + S.acc + '"><span class="glyph">' + ico(v.g) + "</span><h3>" + v.t + "</h3><p>" + v.p + "</p></div>";
       } else slot.innerHTML = tuileS() + tuileM();
-      var mods = S.acc === "aucun-module" ? [] : [[I.inbox, "Demandes"], [I.coins, "Encaissements"]];
+      var nb = S.s === "zero" ? 0 : DEMANDES.length;
+      var mods = S.acc === "aucun-module" ? [] : [[I.inbox, "Demandes", nb], [I.coins, "Encaissements", 0]];
       document.getElementById("acqNav").innerHTML = '<span class="sb-label">Organisation</span><button class="nav-item" type="button" aria-current="page">' + ico(I.home) + "Accueil</button>" +
-        (mods.length ? '<span class="sb-label">Modules</span>' + mods.map(function (m) { return '<button class="nav-item" type="button">' + ico(m[0]) + m[1] + "</button>"; }).join("") : "") +
+        (mods.length ? '<span class="sb-label">Modules</span>' + mods.map(function (m) { return '<button class="nav-item" type="button">' + ico(m[0]) + m[1] + (m[2] ? ' <span class="count">' + nf.format(m[2]) + "</span>" : "") + "</button>"; }).join("") : "") +
         '<span class="sb-label">Réglages</span><button class="nav-item" type="button">' + ico(I.gear) + "Administration</button>";
       document.getElementById("acqFrame").dataset.w = S.w;
       document.getElementById("acqCap").textContent = S.w === "full" ? "Bureau : 4 colonnes, S prend 1 colonne et M en prend 2. Données fictives."
