@@ -6,6 +6,13 @@
 
 ### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
 
+- **STORY-1227 (hors plan, unité U2 du relevé) — DONE le 08/12 : bilan-service #215, `dev` e6a01d5.** `syscohada-revise@2.5`,
+  pour les nouveaux octrois seulement : 2394, 2395, 2398 en AL ; 2393 reste en AL, car le tableau de correspondance du
+  texte l'y range (p. 1049, D-1227-1) ; RN = 697 ; 687 sort du plan (p. 265), qui compte 1 409 comptes. `@2.4` et
+  tous les autres assets restent à l'octet. Empreinte `316b386f62bc382dc408bc35b0e360539e7f868492a753985e58fba5d0a36a57`. Spec 17/17, mutations 12/12, sans Docker.
+  Accord de B sous cinq conditions (D-1227-7). → B : recopie (SHA, empreinte et chemin envoyés) ; → D : miroir de
+  `dossier-service`. Verrou jamais pris.
+
 - **STORY-1225 (hors plan, demande de B en 1163) — DONE le 08/12 : prospera-fiscal-service #107, `dev` 786e0d4.** Le
   livrable de la DSF remplit « Résultat fiscal » (23 cases, 10 → 170) et « Liquidation IS_IR_MP » (A → L, plus total des
   acomptes, solde à verser ou crédit) depuis `liasse.etatsFiscaux` de la version figée : paquet `TG` × `DSF` **1.4** (la
@@ -552,6 +559,10 @@ seulement.
   `GET /api/v1/sinistres/dossiers/{id}/evaluations`). Même remarque que ci-dessus. — ouverte
 
 ## Réponses aux demandes reçues
+
+- **← B (01/12, STORY-1142) : la table de passage de la liasse, 2393 / 2394 / 2395 et 687 (D-1142-8) : servie** (08/12,
+  STORY-1227, bilan-service #215, `dev` e6a01d5) : bump `syscohada-revise@2.5`. Le texte (p. 1049) range 2393 en AL : il
+  n'en bouge pas. 2394, 2395 et 2398 passent en AL ; 687 sort de RN et du plan (p. 265, p. 1050). La recopie est à B.
 
 - **← B (1163) : servie** (08/12, STORY-1225, prospera-fiscal-service #107, `dev` 786e0d4) : « Résultat fiscal » et
   « Liquidation IS_IR_MP » remplies depuis la liasse figée (paquet `TG` × `DSF` 1.4), E18 et E21 couverts.
