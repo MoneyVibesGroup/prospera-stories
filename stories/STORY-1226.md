@@ -1,7 +1,8 @@
 # STORY-1226 : Le budget d'heures de la mission et l'encaissé hors taxe des honoraires — ce que le temps et la rentabilité de D lisent
 
-Status: in-progress — fiche écrite le 2026-12-07 par une sous-session du groupe C (unité U1 du relevé des demandes),
-**avant le code** ; contrat annoncé dans « ⚠ Contrats » du journal de C.
+Status: done — **livrée le 2026-12-08** : prospera-cabinet-service **#4** (`35e5032` sur `dev`) ; voir « Livraison ». Fiche
+écrite le 2026-12-07 par une sous-session du groupe C (unité U1 du relevé des demandes), **avant le code** ; contrat
+annoncé dans « ⚠ Contrats » du journal de C (docs #1312).
 
 **Service :** `prospera-cabinet-service` (dossiers `modules/missions` et `modules/honoraires`, à C ; D tient `temps`,
 `rentabilite`, `prospects`, D-L8-2).
@@ -67,3 +68,29 @@ sait ce qui est encaissé TTC, pas sa part hors taxe. La ligne de facture `TEMPS
   source par fait (FE-174), et la règle d'arrondi reste à côté des encaissements. Si D préfère le calculer lui-même, le
   port reste et n'oblige à rien.
 - **D-1226-5** — Borne de 600 000 minutes (10 000 h) : une faute de frappe ne passe pas, un vrai budget annuel tient.
+- **D-1226-6** — Le validateur du service convertit implicitement les nombres (`enableImplicitConversion`) : `"60"`
+  vaut 60 au brouillon, comme `dureeMois` ; une chaîne non numérique est refusée (400). Sur `budget-heures`, le type
+  `number | null` n'est pas converti.
+- **D-1226-7** — Limite connue, voulue par la règle de FE-174 : un avoir émis après le paiement complet réduit le HT net,
+  donc l'encaissé HT de la facture ; l'argent passé au crédit du client et imputé plus tard sur une autre facture est un
+  crédit imputé, pas un encaissement. La rentabilité ne le compte pas deux fois.
+
+## Livraison (2026-12-08)
+
+- **missions** : `budgetMinutes` au schéma, au DTO (`MAX_BUDGET_MINUTES`), à la vue ; `BudgetHeuresDto` ;
+  `MissionsService.fixerBudget` (mise à jour conditionnelle sur l'état, geste `BUDGET_FIXE`) ; `modifier` retire le budget
+  absent ; `avenant` le reprend ; route `PUT :missionId/budget-heures` (`missions:mission:envoyer`).
+- **honoraires** : `encaisseHtDe` et `imputeDe` (domaine, entiers longs) ; `encaisseHT` dans `vueFacture` ;
+  `encaissements/encaissements-ht.service.ts` (règle pure `encaisseHtParMissionEtParMois` et port exporté).
+- README du dépôt : mode d'emploi pour D (« Le budget d'heures et l'encaissé HT »).
+
+**Preuves** :
+- tsc et lint des fichiers touchés verts ; build de l'image de production vert.
+- **Node 24** (image `verification`) : unitaires **28 suites, 350 tests** ; **e2e sur vrai MongoDB en jeu de répliques
+  20/20** (deux suites : budget au brouillon, bornes, 403 du collaborateur, envoyée puis signée sans changer la lettre,
+  avenant qui reprend le budget, 409 sur la version remplacée et la terminée ; `encaisseHT` de chaque facture recalculé
+  depuis la base, port par mois qui retrouve les mêmes totaux, filtres de mois et de dossiers, mois mal formé refusé).
+- **Mutations** : unitaires **16/16** (Node 25) ; e2e du budget **6/6** (Node 24).
+- **§1.5** : `docker compose -p grp-c up` du service, **healthy** (un fournisseur neuf dans `HonorairesModule`) ; gate 1090
+  rejoué en régression **19/19**.
+- Verrou : 23:43 → 23:57 (07/12) et 00:26 → 00:29 (08/12), rendu ; aucun conteneur `grp-c` restant. B tenait le verrou depuis 22:59 (« B demande x »), au-delà de 30 min.

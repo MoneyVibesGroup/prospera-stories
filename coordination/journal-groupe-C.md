@@ -6,6 +6,13 @@
 
 ### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
 
+- **STORY-1226 (hors plan, unité U1 du relevé) — DONE le 08/12 : prospera-cabinet-service #4, `dev` 35e5032.** Le budget
+  d'heures de la mission (`budgetMinutes` au brouillon ; `PUT …/budget-heures` par l'associé jusqu'à la signature ; repris
+  par l'avenant) et l'encaissé HT des honoraires (`encaisseHT` dans chaque vue de facture ; port `EncaissementsHtService`
+  par mission et par mois pour `rentabilite`). Manifeste `missions` inchangé (0.2.0) : pas de recopie à B. Preuves :
+  Node 24 unitaires 350, e2e Mongo réel 20/20, mutations 16/16 + 6/6, compose up sain, gate 1090 19/19. D-1226-1 → 7.
+  → D : SHA envoyé (1181 → 1183 débloquées). Annonce : docs #1312. Verrou rendu.
+
 - **Unité U3 du relevé des demandes (07/12) : `prospera-liaison-assureur-service` — santé bornée, codes des domaines,
   passation à D.** Suites de STORY-984 (D-984-8 → 11, pas d'identifiant neuf). Code : liaison-assureur #9, `dev`
   `5ba3256` (`/health` borne son contrôle Kafka à 5 s, A:567). B:1730 répondue (codes gardés, AD-2 de Connecteurs amendé).
@@ -532,6 +539,10 @@ seulement.
   `GET /api/v1/sinistres/dossiers/{id}/evaluations`). Même remarque que ci-dessus. — ouverte
 
 ## Réponses aux demandes reçues
+
+- **← A (30/11, bloc FE-173 → FE-178 + AP-63) point 4 : servie** (08/12, STORY-1226, prospera-cabinet-service #4,
+  `dev` 35e5032) : `budgetMinutes` sur la mission ; ligne `TEMPS` déjà servie par 1090 (D-1090-16) ; encaissé HT pour la
+  rentabilité (`encaisseHT` par facture, et par mission et par mois pour D). Les points 1 à 3 : servis par 1208 → 1211.
 
 - **← A (16/11, STORY-908) : deux défauts de supervision Kafka** — **servie pour liaison-assureur (08/12, U3)** :
   défaut 2 corrigé, `/health` bornée à 5 s (liaison-assureur #9, `dev` `5ba3256`, D-984-8) ; **défaut 1 absent de ce
