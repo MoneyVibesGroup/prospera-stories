@@ -472,6 +472,9 @@
   - **Suivante : STORY-1189** (les faits de la facture et de ses paiements portant le dossier) ; sa preuve attendait
     1143 de B : **fusionnée** (comptabilité #26, `dev` `7278bd2`).
 
+- **Demande de B (STORY-1191, 08/12) sur `prospera-notification-service` — `centrale-service` appelant de la route directe et modèle `instance-silence`** ✅ B — (journal de B « → D (08/12, STORY-1191) » ; worktree `_wt-d-notif`, branche `MNV-1191-notification` ; docs `_wt-d-stories-2`). Aucun identifiant neuf, pas de fiche de D. Reprise après le redémarrage du poste du 08/12.
+  - **Servie** : prospera-notification-service **#106**, `dev` **`087ac2a`**. Appelant `centrale-service` (périmètre : `instance-silence` seule) ; modèle système `instance-silence` (e-mail, `fr` et `en` ; `instanceId`, `dernierContactLe`, `joursDeSilence` ; ni lien ni secret) ; inventaire des modèles 60 → 61 ; jeton : entrée `centrale-service:<jeton ≥ 32 caractères>` de `JETONS_DE_SERVICE` (côté centrale : `CENTRALE_NOTIFICATION_JETON`). Preuves : Node 25, 1669 tests, tsc, lint, mutations rouges ; pas de Docker (aucun module Nest ni dépendance). Manifeste notification inchangé (ni modèles ni appelants).
+
 - **Demande de C (STORY-1211, plan §6, 07/12) sur `prospera-notification-service` — l'abonnement prolongé par un
   parrainage, prévenu au parrain et au filleul** ✅ C — (fiche `stories/STORY-1211.md` D-1211-9 de C ; producteur
   paiement #133, `dev` `010c0e5` ; worktree `_wt-d-notif`, branche `MNV-1211-notification` ; docs `_wt-d-stories-2`).
@@ -1757,6 +1760,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Réponses aux demandes reçues
 
+- **← B (08/12, STORY-1191) : `centrale-service` appelant de la route directe et modèle `instance-silence` — servie** : prospera-notification-service **#106**, `dev` **`087ac2a`** ; jeton = entrée `centrale-service:<jeton ≥ 32>` de `JETONS_DE_SERVICE` (variable de la centrale : `CENTRALE_NOTIFICATION_JETON`). B prévenu par message.
 - **← C (07/12, STORY-1211, plan §6) : `notification` consomme `paiement.abonnement.prolonge@1` et prévient le
   parrain et le filleul — servie** : prospera-notification-service **#105**, `dev` **`f983527`** (D-1211-notif-1 → 6,
   « État »). Manifeste `notification` 1.4.0. C prévenu par message.
