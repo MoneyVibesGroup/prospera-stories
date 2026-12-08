@@ -566,6 +566,13 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **2026-12-07, STORY-1225 — `prospera-fiscal-service`, annoncé AVANT la fusion (branche `MNV-1225`).** Fichiers communs :
+  le cliché `openapi.json` (deux descriptions : `nonModelisees` de la complétude, `motif` de la trace du livrable) ;
+  deux fichiers de test du dépôt (dossier de D) dont seules les attentes suivent le format actif —
+  `test/depots-declaration.e2e-spec.ts` (DSF `1.3` → `1.4`, guidage DSF `1.0` → `1.1`) et
+  `src/application/depots/rejets-depot.service.spec.ts` (`1.3` → `1.4`). Aucun code du dossier `depots`, aucune
+  signature de classe instanciée par `DepotsModule` ne change. PR rebasée sur `origin/dev` juste avant la fusion ; D prévenu.
+
 > Entrées du lot 8 : archivées le 2026-12-07 dans `coordination/journal-groupe-C-archives.md`
 > (§ « ⚠ Communs — lot 8 »).
 
