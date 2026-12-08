@@ -1108,6 +1108,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ B (08/12, STORY-1189) : `prospera-paiement-service` — n'ouvrir aucune Créance pour une vente d'une PME
+  cliente** — **ouverte** (fiche STORY-1189, D-1189-2). La facture de la PME publie désormais
+  `facturation.facture.emise@1` avec `dossierId` (votre contrat de 1143) ; son reste dû est tenu par `ventes`
+  (D-1188-4, Q-D-53). `OuvrirLaCreanceDeLaFacture` ouvre une Créance pour tout fait lisible : prière d'écarter (journaliser,
+  ne pas rejouer) un fait qui porte `dossierId` non nul. Et recopie à l'octet des deux schémas amendés
+  (`facturation.facture.emise.json`, `facturation.avoir.emis.json`) dans `contrat/consommes/` de la comptabilité à la
+  fusion de ventes (SHA donné alors).
 - **→ B (02/12, STORY-1208 de C) — servie** (B, ordre « v » : kyc #30 `eb22962`, catalogue #128 `72282af`,
   admin-panel #50 `84f9d99` ; journal de B #1281) : recopier **à l'octet**
   `src/common/rbac/permission.enum.ts` d'auth-service (`dev` `5173e39`, 18 codes, `parrainage:gerer` en dernier) dans
@@ -1890,6 +1897,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-08, STORY-1189, avant le code)** — `prospera-ventes-service` (D titulaire) : contrat
+  `contrat/schemas/facturation.facture.emise.json` et `facturation.avoir.emis.json` (ajouts facultatifs : `dossierId`,
+  `client`, `lignes[]`, `tva[]`, `nature`) ; `facturation_pme` + `natureDesVentes` (champ Mongoose, aucune migration) ;
+  lecteur `commande/credit/faits-lus.ts`. Aucun manifeste (facturation reste 1.3.0), aucune dépendance, aucun
+  Dockerfile, aucun droit. Fiche `stories/STORY-1189.md`.
 - **ANNONCÉ (2026-12-08, STORY-1181, avant le code)** — `prospera-cabinet-service` (C titulaire du socle ; dossier
   `src/modules/temps/` de D, D-L8-2), branche `MNV-1181` : `src/app.module.ts` (`TempsModule`),
   `src/socle/etat-des-modules/modules-heberges.ts` (`DOSSIERS_SOUS_GARDE` + `temps: 'missions'`, D-1181-1),
@@ -2270,6 +2282,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-08, STORY-1189, avant le code) — les ventes de la PME portent son dossier** (fiche
+  `stories/STORY-1189.md`, « Contrat », D-1189-1 → 7, Q-D-55 ; contrat de 1143 de B) : chaque facture émise de la PME
+  publie `facturation.facture.emise@1` dans la transaction de son numéro, avec les ajouts **facultatifs** `dossierId`,
+  `client { nom, nif }`, `lignes[]` (`articleId: null`, `nature`) et `tva[]` ; `tiersId` `pme:<clientCle>`,
+  `commandeId` et `livraisonId` `null`. `facturation.avoir.emis@1` : mêmes ajouts au schéma (la PME n'a pas encore
+  d'avoir). **Règle** : un fait qui porte `dossierId` est la vente d'une PME cliente du cabinet — ni Créance, ni
+  engagement, ni chiffre d'affaires de l'organisation. `PUT /api/v1/facturation/pme/{dossierId}` + `natureDesVentes`
+  (une des sept natures du compte 70, ou `null`). **→ B** : `paiement` écarte ces faits ; recopie à l'octet des deux
+  schémas (`contrat/consommes/` de la comptabilité).
 - **ANNONCÉ (2026-12-08, STORY-1181, avant le code) — le temps passé du cabinet** (fiche `stories/STORY-1181.md`,
   « Contrat », D-1181-1 → 13, Q-D-54) : sous `/api/v1/cabinet`, garde de `missions` ; lectures `GET /temps?semaine=`,
   `GET /temps/habitudes`, `GET /temps/equipe` (`missions:temps:valider`), `GET /dossiers/{d}/missions/{m}/temps`
@@ -2581,6 +2602,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Questions à l'utilisateur ou au PO
 
+- **Q-D-55 (2026-12-08, STORY-1189, choix par défaut appliqué) — les paiements saisis par le dirigeant deviennent-ils
+  une écriture de trésorerie ?** 1144 de B propose l'écriture de l'encaissement affecté de `paiement` ; la PME n'emploie
+  pas `paiement` (Q-D-53 : son reste dû est tenu par `ventes`). Un fait de paiement de `ventes` serait un topic neuf
+  (catalogue des faits `contrats-distributeur`) et un consommateur neuf chez B. Défaut : pas de fait dans 1189 ; le
+  cabinet saisit l'encaissement (521, 571) au vu du reste dû. L'autre choix : `facturation.paiement-pme.enregistre@1`
+  (dossier, facture, montant, moyen, date) et sa lecture par la comptabilité — une story de D et une de B, nommées.
 - **Q-D-54 (2026-12-08, STORY-1181, choix par défaut appliqué) — le jour d'une saisie de temps se compte-t-il dans le
   fuseau du cabinet ?** Défaut retenu : UTC (Lomé, UTC+0) ; le fuseau d'un cabinet hors UTC+0 est nommé pour plus tard
   (D-1181-3).
