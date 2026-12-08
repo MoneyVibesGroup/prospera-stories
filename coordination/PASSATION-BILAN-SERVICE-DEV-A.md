@@ -90,8 +90,8 @@ mutations (les survivantes tuées par des tests), recette `grp-c` sur pile saine
 
 ## 6. Ouverts à la fin du lot 8 (détail dans « Demandes aux autres groupes » de `journal-groupe-C.md`)
 
-- **→ B : recopie au catalogue des manifestes `financement` 0.9.0 → 0.12.0** (groupée, non bloquante) : à vérifier au
-  catalogue ; SHA de bilan ci-dessus.
+- **→ B : recopie au catalogue des manifestes `financement` 0.9.0 → 0.12.0** (groupée, non bloquante) : **faite** par B
+  — 0.9.0 au catalogue #113, 0.10.0 au #116, 0.12.0 au #120 (qui englobe 0.11.0).
 - **Geste de l'utilisateur** : dépôt de `zone-franche-togo@1.1` au catalogue (B, ordre « d » de son lot 8) ; **→ D** : le
   miroir des paquets dans `dossier-service`.
 - **Exigences bancaires v1.0** : référentiel publié par bilan (D-L8-3), à faire relire par une banque.

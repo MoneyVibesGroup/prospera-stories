@@ -335,11 +335,17 @@ reserved_ranges:
     note: >-
       Réservée par sa fiche (plafond vu : STORY-1224). Annonce « ⚠ Contrats » avant le code.
   - range: "STORY-1226"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, hors plan (unité U1 du relevé des demandes, demande de A du 30/11 point 4, FE-173 écart 1, FE-174 écart 4) — budgetMinutes de la mission (brouillon et PUT budget-heures) ; encaisseHT de chaque facture ; port EncaissementsHtService par mission et par mois pour la rentabilité de D (prospera-cabinet-service, dossiers missions et honoraires). Débloque 1181 → 1183 de D."
     source_doc: "prospera-stories/stories/STORY-1226.md"
     reserved_on: "2026-12-07"
     note: >-
+      🏁 DONE le 2026-12-08 — prospera-cabinet-service#4 (dev 35e5032) ; annonce « ⚠ Contrats » avant le code (docs #1312).
+      budgetMinutes de la mission (brouillon, PUT budget-heures par l'associé, repris par l'avenant) ; encaisseHT dans
+      chaque vue de facture ; port EncaissementsHtService par mission et par mois pour rentabilite (D). Manifeste
+      missions inchangé (0.2.0), pas de recopie. D-1226-1 → 7. Node 24 : unitaires 28 suites (350), e2e Mongo réel 20/20 ;
+      mutations 16/16 + 6/6 ; compose up sain ; gate 1090 19/19. Sert A (30/11, point 4) ; débloque 1181 → 1183 de D.
+      AVANT :
       Réservée par sa fiche (plafond vu : STORY-1225, toutes branches). Annonce « ⚠ Contrats » avant le code ;
       manifeste missions inchangé (0.2.0).
   - range: "STORY-1171 → STORY-1189"
