@@ -1210,6 +1210,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ B (08/12, STORY-1183) : recopie du manifeste `missions` 0.5.0 au catalogue** (une lecture neuve :
+  `GET /api/v1/cabinet/rentabilite` ; droits inchangés, `permission.enum.ts` inchangé) — ouverte, non bloquante (le
+  service vit sur sa copie à l'octet).
 - **→ B (2026-12-08, STORY-1204) : le lot de factures applique les règles d'affectation avant la mémoire — ouverte, non
   bloquante.** Dans `FacturesModule`, importer `AutomatisationModule` (dossier de D) ; dans `FacturesService.evaluer`,
   avant `ajouterLaMemoire`, appeler `AffectationParLesReglesService.proposer({ organisationId, dossierId },
@@ -2045,6 +2048,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-08, STORY-1183, avant le code)** — `prospera-cabinet-service` (C titulaire du socle ; dossier
+  `src/modules/rentabilite/` de D), branche `MNV-1183` : `src/app.module.ts` (`RentabiliteModule`),
+  `src/socle/etat-des-modules/modules-heberges.ts` (`DOSSIERS_SOUS_GARDE` : `rentabilite: 'missions'`),
+  `src/socle/invariants.spec.ts` (son contrôleur), `src/vendor/manifestes/missions.manifest.ts` et `ORIGINE.json`
+  (copie de 0.5.0), `README.md` (la rentabilité). Manifeste `missions` **0.5.0** de `prospera-stories` (fichier de C :
+  une lecture, droits inchangés) dans cette annonce ⇒ C prévenu ; recopie au catalogue → B. Rien dans `honoraires/` ni
+  `missions/` (lus par leurs services exportés) ; aucune dépendance, aucun Dockerfile, aucune migration, aucune
+  collection neuve.
 - **ANNONCÉ (2026-12-08, STORY-1204, avant le code)** — `prospera-comptabilite-service` (fichier de B, D-L8-1 ; les
   dossiers `src/automatisation` et `src/import-ecritures` sont à D) : `openapi.json` seul (cliché régénéré, additif :
   la route de l'essai, `dernierEssai`, `comptesAbsents[].regles`). Ni `app.module.ts`, ni manifeste (0.23.0 inchangé),
@@ -2448,6 +2459,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-08, STORY-1183, avant le code) — la rentabilité** (fiche `stories/STORY-1183.md`, « Contrat »,
+  D-1183-1 → 12) : sous `/api/v1/cabinet`, garde de `missions` ; `GET /rentabilite?du=AAAA-MM&au=AAAA-MM`
+  (`missions:catalogue:gerer`, lecture seule) → `totaux`, `parDossier[]` (et `missions[]` par chaîne, `budgetMinutes`),
+  `parCollaborateur[]`, `parMois[]` (`FACTURE` | `PAS_ENCORE_FACTURE`), chacun `{ facture, encaisse, minutes,
+  nonValideMinutes, valorise, marge, margePct }` ; `constats` (déficitaires, plus rentable, temps validé à facturer et
+  marge après) ; `manquants` (coûts, taux facturés). Facturé = HT émis − avoirs (C) ; encaissé = `EncaissementsHtService`
+  (C, D-1226-4) ; valorisé au coût de l'heure du jour (1182). Aucun droit neuf, aucun fait publié ; manifeste
+  `missions` 0.5.0 (lectures + 1).
 - **ANNONCÉ (2026-12-08, STORY-1204, avant le code) — les règles s'appliquent aux écritures proposées** (fiche
   `stories/STORY-1204.md`, « Contrat », D-1204-1 → 11) : neuf `POST /api/v1/dossiers/{d}/regles-d-affectation/{numero}/essai`
   (règle du dossier ou du cabinet de son référentiel ; droit `comptabilite:dossier:consulter`) → 200 `{ regle, du, au,
