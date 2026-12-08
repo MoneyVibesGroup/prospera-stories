@@ -241,7 +241,11 @@ export const MANIFESTE_COMPTABILITE = {
   // 0.22.0 (2026-12-07, STORY-1145) : le fait consommé `paie.periode.cloturee@1` (prospera-paie-service : la paie
   // clôturée d'une période propose l'écriture de paie du mois au journal des opérations diverses). Aucun droit neuf,
   // aucune route neuve, aucun fait publié neuf.
-  version: '0.22.0',
+  // 0.23.0 (2026-12-08, STORY-1203, D) : les règles d'affectation du cabinet et des dossiers — deux droits
+  // (`comptabilite:regle:gerer` : les règles d'un dossier, associé et collaborateur ; `comptabilite:regle-cabinet:gerer` :
+  // celles du cabinet, associé seul), quatre routes de lecture (les règles du cabinet, une règle du cabinet, les règles
+  // d'un dossier, une règle d'un dossier). Aucun fait.
+  version: '0.23.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -273,6 +277,8 @@ export const MANIFESTE_COMPTABILITE = {
     'comptabilite:periode:cloturer', // clore et rouvrir un mois (STORY-1147, CAB_ASSOCIE seul)
     'comptabilite:ecritures:exporter', // exporter et retélécharger le fichier des écritures (STORY-1158, CAB_ASSOCIE seul)
     'comptabilite:ecritures:importer', // importer un fichier d'échange au brouillard (STORY-1173 de D, associé et collaborateur)
+    'comptabilite:regle:gerer', // les règles d'affectation d'un dossier (STORY-1203 de D, associé et collaborateur)
+    'comptabilite:regle-cabinet:gerer', // les règles d'affectation du cabinet (STORY-1203 de D, associé seul)
   ],
 
   // C5 : faits publiés et consommés.
@@ -395,6 +401,10 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/reporting/mois/{periode}', // STORY-1164 : le reporting d'un mois clos
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/reporting/envois', // STORY-1164 : l'historique des envois
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/reporting/mois/{periode}/pdf', // STORY-1164 : le PDF figé
+    'GET /api/v1/cabinet/regles-d-affectation', // STORY-1203 : les règles d'affectation du cabinet
+    'GET /api/v1/cabinet/regles-d-affectation/{numero}', // STORY-1203 : une règle du cabinet et ses versions
+    'GET /api/v1/dossiers/{dossierId}/regles-d-affectation', // STORY-1203 : les règles du dossier, et celles du cabinet
+    'GET /api/v1/dossiers/{dossierId}/regles-d-affectation/{numero}', // STORY-1203 : une règle du dossier et ses versions
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
