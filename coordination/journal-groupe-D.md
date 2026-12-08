@@ -541,6 +541,20 @@
   - **Demandes** : → B recopie du manifeste `comptabilite` 0.23.0 (ouverte, SHA `1750ad6`).
   - **Suivante : STORY-1204** (l'application des règles aux écritures proposées, `_wt-d-compta`).
 
+- **STORY-1182** ✅ — la facture au temps passé (`prospera-cabinet-service`, sous-dossier `src/modules/temps/facturation/`
+  sous la garde de `missions` ; worktree `_wt-d-cabinet` gardé pour 1183 → 1184) : cabinet **#6** (`dev` **`a95f129`**) ;
+  fiche `stories/STORY-1182.md` (D-1182-1 → 11), annoncée avant le code (#1339, manifeste `missions` 0.4.0). Le temps
+  validé du mois d'une mission marquée devient un brouillon de facture d'honoraires de 1090 (`preparerBrouillon`,
+  origine `TEMPS`, série `HON-` unique ; une ligne par collaborateur, heures × taux = HT au franc) ; un temps n'entre que
+  dans une facture (lot + marque `factureLot` en transaction, 409 `TEMPS_DEJA_FACTURE`) ; le lot suit sa facture
+  (brouillon supprimé : libéré ; émise : jamais) ; taux par membre (facturé, coût) et missions facturables. Aucun droit
+  neuf, aucun fait publié.
+  - **Preuves** : Node 25 : unitaires 14/14, tsc/lint 0, mutations pures 23/23 ; Node 24 (Docker) : e2e 4 suites 36/36, unitaires 30 suites 382/382, `cabinet-service` sain (§1.5) ; mutations du service 16/16 (11/16 puis cinq cas e2e de plus, D-1182-11 ; e2e facture-temps 6/6) ; arbre fusionné = arbre prouvé (`ae3eeda`).
+  - **Verrou Docker** : pris par scripts autonomes (trap : rendu à zéro conteneur `grp-d`), rendu à 14:29 et 15:15 ; aucun message de verrou.
+  - **Demandes** : → B (recopie 0.4.0) **servie** (catalogue #134) ; → C (lignes au temps non modifiables) **servie**
+    (cabinet #7 `137bbbd`) ; C prévenu de la fusion (communs du socle).
+  - **Suivante : STORY-1183** (la rentabilité par dossier et par collaborateur ; `_wt-d-cabinet`).
+
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Dépôts tenus
@@ -1209,13 +1223,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `comptabilite:regle:gerer`, `comptabilite:regle-cabinet:gerer` ; quatre lectures `GET …/regles-d-affectation` du
   cabinet et du dossier) — ouverte, SHA `dev` `1750ad6` donné à B (`moneyvibes-apps-6a`). `module.manifest.spec` de la
   comptabilité rouge jusque-là.
-- **→ B (08/12, STORY-1182) : recopie du manifeste `missions` 0.4.0 au catalogue** (deux lectures neuves :
+- **→ B (08/12, STORY-1182) : recopie du manifeste `missions` 0.4.0 au catalogue — servie** (ordre « ad » de B :
+  platform-catalog-service #134, `dev` `1061cd8`) (deux lectures neuves :
   `GET /api/v1/cabinet/temps/a-facturer`, `GET /api/v1/cabinet/temps/taux` ; droits inchangés, `permission.enum.ts`
-  inchangé) — ouverte, non bloquante (le service vit sur sa copie à l'octet).
-- **→ C (08/12, STORY-1182) : une ligne au temps ne se change pas à la main (FE-174)** — `FacturesService.modifier`
+  inchangé).
+- **→ C (08/12, STORY-1182) : une ligne au temps ne se change pas à la main (FE-174) — servie** par C
+  (cabinet-service #7, `dev` `137bbbd` : 409 `LIGNES_AU_TEMPS_NON_MODIFIABLES`, suppression libre ; stories #1346) — `FacturesService.modifier`
   accepte de nouvelles lignes sur un brouillon d'origine `TEMPS` ; le lot de D garderait l'ancien calcul. Proposition :
   409 sur la modification des lignes d'un brouillon d'origine `TEMPS` (sa suppression reste libre et libère les temps,
-  D-1182-8). Ouverte, non bloquante.
+  D-1182-8).
 - **→ B (08/12, STORY-1181, ordre « aa ») : recopie du manifeste `missions` 0.3.0 au catalogue et de
   `permission.enum.ts` (auth `96c37f5`) — servie** : platform-catalog-service #132 (`dev` `86de842`) ; `permission.enum.ts`
   déjà identique (auth #68 n'a touché que `droits-hors-jeton.ts`), aucune PR kyc ni admin-panel.
@@ -2040,7 +2056,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   (cliché régénéré). Aucune migration, dépendance ni Dockerfile. Source du manifeste `manifestes/comptabilite.manifest.ts`
   0.23.0 (cette PR). `auth-service` (prêté) : `droits-hors-jeton.ts`, `table-d-acces-cabinet.ts` et leurs gardes, en PR
   à part. Fiche `stories/STORY-1203.md`.
-- **ANNONCÉ (2026-12-08, STORY-1182, avant le code)** — `prospera-cabinet-service` (C titulaire du socle ; sous-dossier
+- **FUSIONNÉ (2026-12-08 : cabinet-service #6 `a95f129`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1182, avant le code)** — `prospera-cabinet-service` (C titulaire du socle ; sous-dossier
   `src/modules/temps/facturation/` de D), branche `MNV-1182` : `src/app.module.ts` (`FacturationDuTempsModule`),
   `src/socle/invariants.spec.ts` (ses contrôleurs), `src/vendor/manifestes/missions.manifest.ts` et `ORIGINE.json`
   (copie de 0.4.0), `README.md` (la facture au temps, pour 1183). Manifeste `missions` **0.4.0** de `prospera-stories`
@@ -2451,7 +2467,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   Ordre total : dossier puis cabinet, rang unique par portée. Refus 422 `REGLE_SANS_CONDITION`, `FOURCHETTE_INVERSEE`,
   `TVA_INCOHERENTE`, `MOTIF_VIDE`, `PRIORITE_HORS_BORNES`, `REGLES_TROP_NOMBREUSES` et ceux du plan de B ; 404
   `REGLE_INTROUVABLE`. Aucun fait. Manifeste `comptabilite` 0.23.0 → B (recopie au catalogue). → A (FE-170) : information.
-- **ANNONCÉ (2026-12-08, STORY-1182, avant le code) — la facture au temps passé** (fiche `stories/STORY-1182.md`,
+- **PUBLIÉ (2026-12-08 : cabinet-service #6 `a95f129`), conforme à l'annonce, sauf : totaux des seules missions marquées, refus de plus 503 `FACTURE_AU_TEMPS_INTERROMPUE` ; ANNONCÉ (2026-12-08, STORY-1182, avant le code) — la facture au temps passé** (fiche `stories/STORY-1182.md`,
   « Contrat », D-1182-1 → 10) : sous `/api/v1/cabinet`, garde de `missions` ; `GET /temps/a-facturer?mois=AAAA-MM`
   et `POST /dossiers/{d}/missions/{m}/factures-temps { mois }` (`missions:facture:emettre`) : le temps validé du mois
   d'une mission marquée devient un brouillon de facture d'honoraires de 1090 (`preparerBrouillon`, origine `TEMPS`,

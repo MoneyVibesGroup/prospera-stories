@@ -1,6 +1,7 @@
 # STORY-1182 : la facture au temps passé
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-08) — lot 8 de D, n° 11
+Status: done — livré le 2026-12-08 (prospera-cabinet-service #6, `dev` `a95f129`) ; fiche et contrat annoncés avant
+le code (prospera-stories #1339) — lot 8 de D, n° 11
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 11. « Fini quand » : les temps validés d'une période
 deviennent les lignes d'une facture d'honoraires (série et règles de 1090, jamais une seconde numérotation) ; un temps
@@ -83,6 +84,13 @@ Choix par défaut de FE-174 retenus (Q1 deux taux, Q2 missions marquées, Q3 bro
   route de lot (chaque facture garde ses refus propres).
 - **D-1182-10** — **Aucun fait publié** : l'émission publie déjà `missions.facture.emise@1` (1090) ; 1183 lit les lots
   et les taux dans le même service.
+- **D-1182-11** — **Les cinq mutations du service restées vivantes à la première preuve (11/16) sont tuées par des
+  cas e2e**, aucune n'est déclarée équivalente : mission non signée (409 `MISSION_NON_SIGNEE` avant toute autre
+  règle) ; mission marquée puis démarquée (seule la marque `actif` compte : 409 `TEMPS_NON_FACTURABLE`) ; ligne
+  `interne` qui porterait un dossier (1181 la refuse en 400) jamais facturée ; la mission d'une chaîne est sa plus
+  haute version signée, quel que soit l'ordre de la liste de 1090 (dates de création inversées au jeu d'essai) ; la
+  marque d'une autre organisation sur la même chaîne (écrite en base : aucune route ne le peut) reste sans effet.
+  Les trois derniers cas décrivent des états qu'aucune route n'atteint aujourd'hui : gardés en défense en profondeur.
 
 ## Contrat (annoncé avant le code)
 
@@ -113,12 +121,58 @@ aucune migration. Rien dans `src/modules/honoraires/` ni `src/modules/missions/`
 
 - → C (information) : manifeste `missions` 0.4.0 (deux lectures), `FacturationDuTempsModule` importe `HonorairesModule`
   et `MissionsModule` ; communs ci-dessus.
-- → C (non bloquante) : FE-174 veut qu'une ligne au temps ne se change pas à la main ; `modifier` de 1090 accepte de
+- → C (non bloquante) — **servie** par C (cabinet-service #7, `dev` `137bbbd` : 409 `LIGNES_AU_TEMPS_NON_MODIFIABLES`
+  sur `PUT …/factures/{f}` avec `lignes` d'un brouillon d'origine `TEMPS`, suppression libre) : FE-174 veut qu'une ligne
+  au temps ne se change pas à la main ; `modifier` de 1090 accepte de
   nouvelles lignes sur un brouillon d'origine `TEMPS` (le lot garderait l'ancien calcul). Proposition : refuser la
   modification des lignes d'un brouillon d'origine `TEMPS` (409), sa suppression restant libre.
-- → B : recopie du manifeste `missions` 0.4.0 au catalogue.
+- → B : recopie du manifeste `missions` 0.4.0 au catalogue — **servie** (ordre « ad » de B : platform-catalog-service
+  #134, `dev` `1061cd8`).
 
 ## Nommé pour plus tard
 
 - Le temps repris d'avant Prospera, jamais facturable (FE-174 écart 3, EPIC-161) ; un historique des taux (1183 lit le
   taux du jour) ; une facture au temps sur plusieurs mois en une fois.
+
+## Livré (2026-12-08)
+
+- **prospera-cabinet-service #6** (`dev` `a95f129`) : sous-dossier `src/modules/temps/facturation/` —
+  `domaine/facture-temps.ts` (mois, montant HT au franc demi supérieur, libellé, composition par collaborateur, taux
+  manquants, écartés, issue du lot), schémas `temps_taux`, `temps_missions_facturables`, `temps_factures` (+ champ
+  `factureLot` de `temps_lignes`), `FacturationDuTempsService` (exporté pour 1183), deux contrôleurs (5 routes).
+  Communs (annoncés, #1339) : `app.module.ts`, `invariants.spec.ts`, manifeste `missions` 0.4.0 vendu à l'octet
+  (`ORIGINE.json`), `README.md` (« La facture au temps passé »). Aucune dépendance, aucun Dockerfile, aucune migration,
+  aucun droit neuf, aucun fait publié. e2e `test/facture-temps.e2e-spec.ts` ; mutations
+  `scripts/recette/1182/mutations-1182.mjs`.
+- **Amendé au code** (conforme à l'annonce sinon) : les `totaux` de `GET /temps/a-facturer` ne comptent que les missions
+  dont le temps se facture (une mission au forfait montre son temps, sans le compter) ; refus de plus
+  `503 FACTURE_AU_TEMPS_INTERROMPUE` (le lot a été libéré pendant une préparation de plus de 2 minutes : le brouillon
+  est supprimé, recommencer).
+- **← C** : cabinet-service #7 (`dev` `137bbbd`) — une ligne au temps ne se change plus à la main (demande servie).
+- **→ B** : manifeste `missions` 0.4.0 recopié au catalogue (platform-catalog-service #134, `dev` `1061cd8`).
+
+## Preuves
+
+- **Node 25 (local)** : unitaires du sous-dossier 14/14 ; `invariants.spec.ts` vert ; `tsc --noEmit` 0 ; lint des fichiers
+  touchés 0 ; mutations des règles pures (`mutations-1182.mjs`) **23/23 tuées**.
+- **Node 24 (Docker, verrou de D, arbre rebasé sur `dev` `137bbbd`)** : image `verification` et `runtime` construites,
+  `cabinet-service` levé sain (`grp-d`, §1.5) ; e2e **4 suites, 36/36** (missions, honoraires, temps, facture-temps) ;
+  unitaires **30 suites, 382/382**.
+- **Mutations du service** (`mutations-1182.mjs --e2e`, Node 24, Mongo en jeu de répliques) : 11/16 à la première preuve,
+  puis **16/16 tuées** après cinq cas e2e de plus (D-1182-11) ; e2e `facture-temps` rejoué **6/6**.
+- **Fusion** : `gh pr merge 6 --rebase` ; arbre de `dev` `a95f129` = arbre prouvé (`ae3eeda`), à l'octet.
+- Verrou Docker rendu à zéro conteneur `grp-d` (14:29, 15:15).
+
+## Pièges
+
+- **Un fichier `dev` qui bouge pendant la preuve** (la PR de C #7 fusionnée pendant les builds) : arrêter le script
+  (le `trap` rend le verrou après zéro conteneur), rebaser en local, archiver l'arbre rebasé, attendre 90 s, relancer ;
+  le push forcé étant refusé, `gh pr merge --rebase` rejoue et l'arbre fusionné se compare à l'arbre prouvé.
+- **Une préparation de brouillon hors transaction** (`preparerBrouillon` n'accepte pas de session) : marquer les temps
+  d'abord, dans une transaction, sous condition d'absence de marque ; compenser en cas d'échec ; retrouver le brouillon
+  par sa référence si le service s'arrête entre les deux (D-1182-7, 8).
+
+## Suivante
+
+STORY-1183 (la rentabilité par dossier et par collaborateur : `FacturationDuTempsService` (taux, lots), `TempsService`,
+`EncaissementsHtService` de C ; `_wt-d-cabinet`, docs `_wt-d-stories-3`).

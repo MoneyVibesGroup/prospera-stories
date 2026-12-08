@@ -566,6 +566,19 @@ reserved_ranges:
       avant le code (docs #1343). Règles d'affectation données (tiers, mots du libellé, fourchette HT → compte, TVA, axe),
       portée cabinet ou dossier, rang unique, versions en ajout seul, compte au plan ; moteur pur pour 1204 ; manifeste
       0.23.0 (recopie → B ouverte). Node 25 61 tests, mutations 37/37 ; Node 24 unit 1986, socle 8/8. Suivante : STORY-1204.
+  - range: "STORY-1182"
+    status: "done"
+    owner: "Groupe D, lot 8 n° 11 — la facture au temps passé (prospera-cabinet-service, sous-dossier temps/facturation sous la garde de missions ; EPIC-279, 5 points)"
+    source_doc: "prospera-stories/stories/STORY-1182.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-08 — prospera-cabinet-service#6 (dev a95f129) ; annonce avant le code (docs #1339, manifeste
+      missions 0.4.0 : deux lectures). Le temps validé d'un mois, d'une mission marquée « le temps se facture », devient un
+      brouillon de facture d'honoraires de 1090 (preparerBrouillon, origine TEMPS, série HON- unique), une ligne par
+      collaborateur (heures × taux facturé = HT) ; un temps n'entre que dans une facture (lot et marque dans une
+      transaction) ; brouillon supprimé : temps libérés ; émise : jamais. Taux (facturé, coût) et missions facturables :
+      missions:catalogue:gerer ; à facturer et facturer : missions:facture:emettre. Preuves : unitaires 14/14 et mutations pures 23/23 (Node 25) ; e2e 36/36, unitaires 382/382, mutations du service 16/16 (Node 24, Docker) ; arbre fusionné = arbre prouvé.
+      Suivante : STORY-1183.
   - range: "STORY-1181"
     status: "done"
     owner: "Groupe D, lot 8 n° 10 — le temps passé, par collaborateur, par dossier et par mission, et le budget d'heures (prospera-cabinet-service, dossier temps sous la garde de missions ; auth-service prêté pour deux droits ; EPIC-279, 8 points)"
