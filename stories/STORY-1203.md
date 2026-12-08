@@ -1,6 +1,7 @@
 # STORY-1203 : les règles d'affectation du cabinet
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-08) — lot 8 de D, n° 20
+Status: done — livré le 2026-12-08 (prospera-comptabilite-service #55, `dev` `1750ad6` ; auth-service #69, `dev`
+`3dd7995`) ; fiche et contrat annoncés avant le code (prospera-stories #1343) — lot 8 de D, n° 20
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 20. « Fini quand » : un tiers, un motif de libellé ou
 un montant donne un compte, une TVA, un axe analytique ; portée cabinet ou dossier, priorité explicite, règles
@@ -150,8 +151,8 @@ gardes.
 
 ## Demandes
 
-- **→ B** : recopie du manifeste `comptabilite` **0.23.0** au catalogue (deux droits, quatre lectures) — ouverte à la
-  fusion.
+- **→ B** : recopie du manifeste `comptabilite` **0.23.0** au catalogue (deux droits, quatre lectures) — **demandée**
+  le 08/12 à la fusion, SHA `dev` `1750ad6` (ouverte).
 - **→ A** (FE-170, information) : routes ci-dessus ; rang unique par portée (pas d'égalité) ; une modification remet la
   règle « À essayer » ; activer sans essai jusqu'à 1204.
 
@@ -161,3 +162,48 @@ Le registre des axes analytiques (et le contrôle de l'axe d'une règle) ; le fa
 alerte quand un compte d'une règle disparaît du plan après coup (FE-170 écart 3) ; « Prospera a remarqué 2 choix
 répétés » (propositions depuis la mémoire) et « Faire une règle de ce choix » côté serveur (1204 ou après) ; une règle
 qui propose une écriture entière ; l'export des règles d'un cabinet vers un autre.
+
+## Livré (2026-12-08)
+
+- **prospera-comptabilite-service #55** (`dev` `1750ad6`, rebasée sur `c912e69`) : dossier de D `src/automatisation` —
+  `regle.ts` (la règle, une donnée : conditions et résultat typés, bornes, `regleBienFormee`, `placer`), `moteur.ts`
+  (pur et déterministe : ordre total dossier → cabinet, rang, numéro ; seule une règle `ACTIVE` répond ; branché par
+  1204), trois collections (`regles_d_affectation`, `versions_des_regles_d_affectation` en ajout seul,
+  `ordres_des_regles_d_affectation`), `ReglesDAffectationService` (créer, modifier, activer, désactiver, déplacer,
+  lire ; un compteur par portée exclut les gestes concurrents ; compte au plan à l'enregistrement, à la modification et à
+  l'activation : plan du dossier de B, ou plan publié et modèle du cabinet), deux contrôleurs (cabinet, dossier).
+  Communs (annoncés #1343) : `app.module.ts`, manifeste **0.23.0** et sa garde, plan d'effacement (trois collections),
+  `openapi.json` (additif : 10 chemins, 14 schémas). Aucune migration, aucune dépendance, aucun Dockerfile.
+- **auth-service #69** (`dev` `3dd7995`) : `comptabilite:regle:gerer` (associé et collaborateur),
+  `comptabilite:regle-cabinet:gerer` (associé seul), hors du jeton.
+- **Rouge transitoire** : `src/module.manifest.spec.ts` de la comptabilité compare au catalogue ; il reste rouge tant que
+  B n'a pas recopié le manifeste 0.23.0 (annoncé sur `main` avant le code). Demande → B envoyée avec `dev` `1750ad6`.
+
+## Preuves
+
+- **Node 25** : 3 suites de `src/automatisation`, 61 tests ; garde du manifeste 46/46 ; `tsc` et lint 0.
+- **Mutations** (37) : toutes rouges sur assertion. Premier passage 36 : 27 rouges, 2 survivants (R2 tiers vide, M3 nom
+  vide : tests ajoutés), 6 rouges par la compilation seule (M4, M8, S2, S3, S5, S7) et 1 introuvable (S9) ; réécrits pour
+  compiler (M4 « NIF jamais », M4b « NIF vide », M8 « montant absent = 0 », S2 « panne avalée », S3b « champ inversé »,
+  S5 « classe 9 jamais », S7 « le compte principal pour chacun », S9 « modèle sans les comptes désactivés ») : rouges.
+- **Node 24** (Docker, image de vérification de B, MongoDB 8 en jeu de répliques, Kafka KRaft) : unitaires 128/128
+  suites (1986 tests, avant le rebase sur `c912e69`, recopie de contrats seule) ; socle `regles-d-affectation` **8/8**
+  sur l'arbre fusionné (`f37bc92` = `7f8556a`, le dernier commit n'ajoute que 11 lignes de spec), `instance` 12/12,
+  `plan-propre` 29/29, `memoire` 13/13 ; secrets 0.
+- **§1.5** : `docker compose -p grp-d --profile comptabilite up --build` sain (4 services) ; `/health` 200, routes des
+  règles 401 sans jeton.
+- **Verrou Docker** : deux passages par script autonome (13:23 → 13:49, 14:12 → 14:14), sous 30 min ; rendus par le
+  `trap` à zéro conteneur `grp-d`.
+
+## Pièges
+
+- **`DOCUMENT_SERVICE_URL`** est exigée par la configuration au démarrage du socle : sans elle, les 8 tests tombent
+  avant toute assertion.
+- **Une mutation qui rougit par la compilation** (`noUnusedLocals`, `unknown` d'un `catch`) ne prouve rien : la réécrire
+  pour qu'elle compile (condition fausse à l'exécution plutôt que code retiré).
+- **Python en mode texte écrit des CRLF** dans la copie de travail : écrire avec `newline=''`, comparer avec
+  `--ignore-cr-at-eol`, `prettier` avant le commit.
+
+## Suivante
+
+STORY-1204 (l'application des règles aux écritures proposées, `_wt-d-compta`).
