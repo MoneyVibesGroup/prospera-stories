@@ -2048,6 +2048,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-08, STORY-1192 (lot 8, n° 26) — désinstaller et réinstaller un module, annoncée AVANT la fusion** (fiche
+  `stories/STORY-1192.md`, D-1192-1 → 13 ; fichier commun : `openapi.json` du catalogue). **Catalogue** : route neuve
+  `POST /api/v1/desinstallations` (`entitlement:revoke`, `{ organisationId, module }` → `201` / `200` rejeu ; `409`
+  `MODULE_REQUIS_PAR` avec `modules`, `MODULE_NON_INSTALLE`, `INSTALLATION_EN_COURS`, `MODULE_NON_DESINSTALLABLE`) ; le
+  `DELETE …/catalog/entitlements/{org}/{module}` désinstalle un module installé par le moteur (mêmes refus, même réponse ;
+  `operationId` `ConsoleEntitlementsController_revoke_v1`) ; le `PUT` rend `409 MODULE_DESINSTALLE` à une sanction sur un
+  module désinstallé ; une réinstallation (`POST /installations`) retrouve configuration et référentiels du droit.
+  **BFF** : `POST /api/v1/admin/orgs/{orgId}/desinstallations` (`{ module }`) ; quatre codes de plus relayés avec
+  `details.modules`. **Aucun fait Kafka, aucun manifeste** : `entitlement.changed` `REVOKED` et `etat-publie.changed`
+  `DESINSTALLE` existent ; les gardes refusent déjà `DESINSTALLE`. **A** : types du BFF à générer (une route ; écrans en
+  S9). **C, D** : rien.
+
 - **2026-12-08, demandes « y » et « ab » — LIVRÉ** (balance #202 `dev` `f7d0c59`, catalogue #133 `dev` `fbb7fc3`,
   comptabilité #53 `dev` `8d0e769`, bilan #217 `dev` `769e00f`, dossier #73 `dev` `020a8c8`) : conforme à l'annonce ;
   « ac » (`notification` 1.4.0) recopié dans catalogue #133. C et D prévenus.
@@ -2713,6 +2725,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
     `@2.3` reste, `$setOnInsert`).
 
 ## Questions à l'utilisateur ou au PO
+
+- **Q-B-L8-4 (08/12, STORY-1192) — l'échéance d'un module désinstallé** : une échéance soldée ne prolonge pas un droit
+  `REVOKED` (« ne rien rouvrir de ce qu'une décision a fermé », STORY-279). Réinstallé après son échéance, le module revient
+  donc avec son ancien terme (`PREAVIS`, puis `LECTURE_SEULE`) si aucun acquis du contrat ne porte la période payée.
+  **Choix retenu par défaut** : rien ne change (le paiement d'un module désinstallé n'est pas prolongé en silence) ; si le
+  PO veut que la période payée suive, l'échéance soldée noterait le module « acquis » (à la manière d'un module jamais
+  installé), sans le rouvrir.
 
 - **Q-B-L8-3 (07/12, STORY-1190, D-1190-2) — la configuration minimale d'une instance sur site** : le PRD (NFR-10, et
   l'assurance FR-23 / FR-234) veut des chiffres issus d'un test au volume, qui n'est pas fait. **Choix retenu par
