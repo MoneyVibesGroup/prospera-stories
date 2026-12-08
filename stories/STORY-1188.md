@@ -1,6 +1,7 @@
 # STORY-1188 : les relances automatiques des factures impayées de la PME
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-02) — lot 8 de D, n° 18
+Status: done — livré le 2026-12-08 (prospera-ventes-service #22, `dev` `0432d8c` ; prospera-notification-service
+#104, `dev` `6a3be8b`) ; fiche et contrat annoncés avant le code (prospera-stories #1285) — lot 8 de D, n° 18
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 18. « Fini quand » : calendrier de relance
 paramétrable (avant, à et après l'échéance) ; e-mail et SMS avec le lien de paiement existant ; arrêt au paiement
@@ -187,3 +188,48 @@ modèles système. Aucun manifeste, aucune migration (index Mongoose), aucune d�
 - L'annulation d'un paiement saisi, les avoirs de la PME (série `AV-`, avec le cabinet) et leur effet sur le reste dû.
 - Le réessai automatique d'une relance en échec ; la rotation du secret des liens ; l'e-mail du client sur le devis.
 - Les faits de la facture et de ses paiements, portant le dossier (1189).
+
+## Livré (2026-12-08)
+
+- **prospera-ventes-service #22** (`dev` `0432d8c`) : `src/modules/facturation/pme/relances/` (fonctions pures
+  `relances.ts` : calendrier, décision du planificateur, jeton dérivé, clé du client, reste dû, lecture des réglages et
+  d'un paiement ; schémas des paiements, relances, réglages, clients coupés ; `RelancesDesFacturesPme` ;
+  `PlanificateurDesRelances` ; contrôleurs `RelancesPmeController` et `FacturesPubliquesController`) ; facture de la PME
+  `payeMineur`, `soldeeLe`, `envoyeeLe`, `aEnvoyer`, `lienEmpreinte`, `clientCle`, `client.email` (D-1188-11) ; la
+  facture du mode « émise et envoyée » de 1187 marquée `aEnvoyer`. Communs (annoncés) : configuration, validation
+  d'environnement (trois variables), module `facturation`. Aucun manifeste, aucune migration, aucun fait, aucune
+  dépendance, aucun Dockerfile.
+- **Correctif de 1186 trouvé par la recette** : le corps de la route directe de `notification` portait le canal en
+  majuscules (`SMS`) ; `notification` n'admet que `sms`, `email`… (`NOMS_CANAUX`) et rendait **400** — le banc
+  doublait `notification`, la recette de bout en bout de 1186 n'avait pas été jouée. Le canal part en minuscules
+  (`corpsDeLEnvoi`, spec). Même défaut constaté dans `prospera-cabinet-service` (1089 de C) : C prévenu, **servi** par C
+  (prospera-cabinet-service #3, `dev` `e459ba2`, D-1089-27).
+- **prospera-notification-service #104** (`dev` `6a3be8b`) : modèles système `facturation-facture-lien` et
+  `facturation-facture-relance` (SMS GSM 03.38 et e-mail, fr et en), porteurs de secret, dans le périmètre de
+  l'appelant `ventes-service`. Manifeste inchangé : aucune recopie au catalogue.
+
+## Preuves
+
+- **Node 24** (archive git, MongoDB 7 en jeu de répliques) : intégration **22/22 suites (230 tests)** sur `1755cc6`, dont `relances-pme-http` **6/6** (envoi SMS et e-mail avec le lien, renvoi le lendemain sans changer `envoyeeLe` ; page sans compte, `no-store`, `noindex`, `no-referrer`, jeton inconnu ou mal formé : même 404, 21e requête 429 ; paiements : clé manquante, corps invalide, plus que le reste avec le reste, partiel, rejeu, clé réutilisée, « Il a payé en espèces », soldée ; calendrier réglé, refus nommés ; **quatre répliques ⇒ une relance** ; reste du moment ; décalage sans redépart ; **rattrapage : la plus récente seule** ; client coupé, relances coupées, offre hors service sautés sans rattrapage ; relance manuelle une fois par jour, permise au client coupé ; échec non réessayé ; « émise et envoyée » de 1187 ; lien non configuré 503 et `NON_CONFIGUREE` ; injoignable ; **dix « Il a payé » concurrents ⇒ un, payé = TTC ; une même clé cinq fois ⇒ un paiement ; dix « Relancer maintenant » ⇒ une** ; lecture croisée 404, salarié et associé 403), e2e **2/2 (32)**, `npm run build` ; sur `f9df954` (après le correctif de l'invariant) : unitaires **74/74 suites (867 tests)**, `relances-pme-http` 6/6.
+- **Mutations** : service **18/18** rouges (intégration Node 24 ; six réécrites pour compiler, `noUnusedLocals`) ; fonctions pures **12/12** rouges (Node 25 ; trois réécrites ; deux assertions ajoutées d'abord : l'ordre du premier « après », deux clients sans téléphone).
+- **Node 25** : `relances.spec.ts` 28/28, `devis.spec.ts` 35/35, `acces.invariant.spec.ts` 14/14 ; `tsc` ; lint des fichiers touchés.
+- **Correctif du contrôle final** : `acces.invariant.spec.ts` rougissait — la page de la facture admise parmi les routes publiques nommées (`src/socle/acces/route-publique.decorator.ts`, AD-33, D-1188-3).
+- **Pile `grp-d`** (ventes `0432d8c`, auth, dossier, notification `6a3be8b`, kyc, catalogue, paiement à leur `origin/dev` ;
+  images runtime ; §1.5) : la recette de bout en bout avec le SMS réel (`scripts/recette/1188/relances-pme.recette.ts` : passerelle SMS du cabinet armée par le support de Money Vibes vers le faux agrégateur, devis de 1186 par SMS et code, facture par SMS et e-mail, relance planifiée, paiements, lecture croisée, secrets) a tourné une fois jusqu'aux envois (07/12 19:30) et **a trouvé un défaut de 1186** : `notification` rendait 400 au canal `SMS` en majuscules (corrigé, voir « Livré »). **Non jouée jusqu'au bout, cause environnement** : poste surchargé le soir du 07/12 (cache de construction perdu, coupure DNS, Kafka unhealthy, amorçage en deux passes : plus de 25 min de mise en place sous le verrou), alors que la règle des 30 min tient ; la session de groupe a demandé de conclure sans elle. Compose `grp-d` : ventes et notification **healthy** à chaque levée (§1.5), `UnknownDependencies` 0, routes `relances` et `factures-publiques` mappées, 401 sans jeton. Nommée : la rejouer sur un poste calme (`s1188/pile.sh recette`).
+- **Verrou Docker** : 07/12 18:17 → 18:20 et 18:20 → 18:23 (Node 24, deux copies d'un même script), 18:25 → 18:35 (Node 24 et mutations), 18:37 → 18:50 et 18:52 → 19:04 (images de la pile, en deux), 19:30 → 19:54 (recette, coupée à la main), 20:12 → 20:22 (recette, image périmée, coupée), 21:51 → 22:12 (recette, Kafka), **22:19 → 22:59 (recette : 40 min, au-delà de la règle des 30 min — amorçage lent et `down -v` expiré ; douze conteneurs laissés, retirés par la session de groupe à 23:05)** ; 08/12 00:29 → 00:35 (final), 00:46 → 00:50 (unitaires) ; rendu par `trap EXIT` ; le trap de la pile vérifie désormais zéro conteneur `grp-d` avant de rendre (règle du 07/12) ; aucun conteneur `grp-d`.
+
+## Pièges
+
+- **Un banc qui double le service appelé ne prouve pas le contrat** : le canal `SMS` passait le banc de 1186 et de
+  1188 et rendait 400 sur la vraie `notification`. La recette de bout en bout (nommée par 1186) l'a trouvé.
+- **Une facture sans adresse du client** est refusée à l'émission (`409 MENTION_OBLIGATOIRE_MANQUANTE`) : les clients
+  de passage d'un banc portent une adresse.
+- **Le cache de construction peut disparaître entre deux sessions** (poste partagé) : `up --build` de la recette a
+  reconstruit toutes les images (12 min) ; garder de la marge sous les 30 min du verrou.
+- **`noUnusedLocals`** : les mutants qui retirent le seul usage d'une variable (`jour`, `jeton`, `parti`, `dossierId`,
+  `joursEntre`) se réécrivent pour garder l'usage.
+
+## Suivante
+
+STORY-1189 (les faits de la facture et de ses paiements portant le dossier ; `_wt-d-ventes`). Sa preuve attendait 1143
+de B : **fusionnée** (comptabilité #26, `dev` `7278bd2`).
