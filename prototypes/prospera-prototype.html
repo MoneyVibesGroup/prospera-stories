@@ -6867,6 +6867,7 @@
     <button role="tab" aria-selected="true" data-view="app">Espace applicatif</button>
     <button role="tab" aria-selected="false" data-view="login">Connexion</button>
     <button role="tab" aria-selected="false" data-view="public">Enveloppe publique (auth)</button>
+    <button role="tab" aria-selected="false" data-view="cabinet-etat">Cabinet · état publié</button>
     <button role="tab" aria-selected="false" data-view="coque">Coque · bandeaux et essai</button>
   </div>
   <div class="seg" role="tablist" aria-label="Rôle de l'utilisateur connecté" id="roleSeg">
@@ -22245,6 +22246,174 @@
        Maquette des bandeaux de la coque (AD-7), de la marque d'essai (AD-12), de <Ecriture>, des
        actions hors garde et de <ProtectionObjet> (AD-25). Données : les jeux de lecture de PRA-05
        (heure de référence 15/01/2027 10 h, fin d'essai et préavis +7 jours, effacement +30 jours). -->
+  <!-- ══════════ FE-179 · Cabinet · état publié (EPIC-159) ══════════
+       Ce que le cabinet affiche quand il lit l'état publié du moteur : le menu suit les modules, la carte du module
+       porte son état, les bandeaux (lecture seule, préavis, suspension, essai) sont des cartes de l'app en tête du
+       contenu, et une adresse d'un module fermé reçoit son écran d'état. Couleurs et composants de l'app : orange
+       Prospera, cartes, badges. Aucune marque d'essai dans le cabinet. Classes préfixées `cep-`. -->
+  <section class="view" id="view-cabinet-etat">
+    <style>
+      #view-cabinet-etat .cep { height: 100%; overflow-y: auto; padding: 1.2rem 1.2rem 3rem; }
+      #view-cabinet-etat .cep-wrap { max-width: 72rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+      #view-cabinet-etat .cep-ctl { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; padding: 0.9rem 1.1rem; font-size: 0.84rem; }
+      #view-cabinet-etat .cep-ctl label { display: flex; flex-direction: column; gap: 0.3rem; color: var(--muted-fg); }
+      #view-cabinet-etat .cep-ctl select { font: inherit; color: var(--fg, inherit); background: var(--card); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.35rem 0.5rem; }
+      #view-cabinet-etat .cep-app { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 30rem; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--background); box-shadow: var(--shadow-sm); }
+      #view-cabinet-etat .cep-side { background: var(--card); border-right: 1px solid var(--border); padding: 1rem 0.75rem; display: flex; flex-direction: column; gap: 0.3rem; }
+      #view-cabinet-etat .cep-logo { font-weight: 800; letter-spacing: 0.18em; font-size: 0.95rem; padding: 0 0.5rem 0.6rem; display: flex; align-items: center; gap: 0.5rem; }
+      #view-cabinet-etat .cep-logo i { width: 0.9rem; height: 0.9rem; border-radius: 0.2rem; background: var(--primary); display: inline-block; transform: skewX(-12deg); }
+      #view-cabinet-etat .cep-org { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem; border: 1px solid var(--border); border-radius: 0.6rem; margin-bottom: 0.6rem; font-size: 0.82rem; }
+      #view-cabinet-etat .cep-org b { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.45rem; background: var(--primary); color: #fff; font-size: 0.75rem; }
+      #view-cabinet-etat .cep-org small { display: block; color: var(--muted-fg); }
+      #view-cabinet-etat .cep-sec { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-fg); padding: 0.7rem 0.5rem 0.2rem; }
+      #view-cabinet-etat .cep-nav { display: flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.6rem; border-radius: 0.5rem; font-size: 0.86rem; color: inherit; text-decoration: none; }
+      #view-cabinet-etat .cep-nav[aria-current="page"] { background: color-mix(in srgb, var(--primary) 12%, transparent); box-shadow: inset 2px 0 0 var(--primary); font-weight: 600; }
+      #view-cabinet-etat .cep-main { padding: 1.2rem; display: flex; flex-direction: column; gap: 0.9rem; background: color-mix(in srgb, var(--hover-surface) 40%, var(--background)); }
+      #view-cabinet-etat .cep-bandeaux { display: flex; flex-direction: column; gap: 0.5rem; }
+      #view-cabinet-etat .cep-bandeau { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1rem; }
+      #view-cabinet-etat .cep-bandeau .ico { width: 2.25rem; height: 2.25rem; flex: none; border-radius: 0.45rem; display: grid; place-items: center; }
+      #view-cabinet-etat .cep-bandeau .ico svg { width: 1.2rem; height: 1.2rem; }
+      #view-cabinet-etat .cep-bandeau b { font-size: 0.88rem; }
+      #view-cabinet-etat .cep-bandeau p { margin: 0.1rem 0 0; font-size: 0.86rem; color: var(--muted-fg); }
+      #view-cabinet-etat .cep-bandeau.alerte { border-color: color-mix(in srgb, var(--danger) 30%, var(--border)); }
+      #view-cabinet-etat .cep-bandeau.alerte .ico { background: var(--danger-soft); color: var(--danger); }
+      #view-cabinet-etat .cep-bandeau.attention { border-color: color-mix(in srgb, var(--primary) 30%, var(--border)); }
+      #view-cabinet-etat .cep-bandeau.attention .ico { background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
+      #view-cabinet-etat .cep-bandeau.information .ico { background: var(--hover-surface); color: var(--muted-fg); }
+      #view-cabinet-etat .cep-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.8rem; }
+      #view-cabinet-etat .cep-carte { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+      #view-cabinet-etat .cep-carte h4 { margin: 0; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+      #view-cabinet-etat .cep-carte p { margin: 0; font-size: 0.82rem; color: var(--muted-fg); }
+      #view-cabinet-etat .cep-carte .btn { align-self: flex-start; }
+      #view-cabinet-etat .cep-carte.ferme { opacity: 0.85; }
+      @media (max-width: 48rem) { #view-cabinet-etat .cep-app { grid-template-columns: minmax(0, 1fr); } #view-cabinet-etat .cep-side { display: none; } }
+    </style>
+    <div class="cep">
+      <div class="cep-wrap">
+        <div class="card-surface cep-ctl" role="group" aria-label="Réglages de la maquette">
+          <label>État publié de l'Atelier (balance)
+            <select id="cepEtat">
+              <option value="EN_SERVICE">EN_SERVICE</option>
+              <option value="ESSAI_PROSPECT">ESSAI_PROSPECT</option>
+              <option value="ESSAI_TERMINE">ESSAI_TERMINE</option>
+              <option value="PREAVIS">PREAVIS</option>
+              <option value="LECTURE_SEULE" selected>LECTURE_SEULE</option>
+              <option value="SUSPENDU">SUSPENDU</option>
+              <option value="EN_INSTALLATION">EN_INSTALLATION</option>
+              <option value="NON_INSTALLE">NON_INSTALLE</option>
+              <option value="DESINSTALLE">DESINSTALLE</option>
+              <option value="MATRICE">versionMatrice inconnue</option>
+            </select>
+          </label>
+          <label>Qui regarde
+            <select id="cepQui">
+              <option value="membre">Collaborateur (ni administrateur, ni DG)</option>
+              <option value="admin" selected>Administrateur du cabinet</option>
+              <option value="dg">DG</option>
+            </select>
+          </label>
+          <label>Page
+            <select id="cepPage">
+              <option value="accueil" selected>Accueil</option>
+              <option value="atelier">/atelier (adresse saisie à la main)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="cep-app">
+          <nav class="cep-side" aria-label="Navigation du cabinet (maquette)">
+            <div class="cep-logo"><i aria-hidden="true"></i>PROSPERA</div>
+            <div class="cep-org"><b>CD</b><span>Cabinet Diallo &amp; Associés<small>Espace cabinet</small></span></div>
+            <div class="cep-sec">Cabinet</div>
+            <a class="cep-nav" href="#" onclick="return false" data-cep-nav="accueil">Accueil</a>
+            <a class="cep-nav" href="#" onclick="return false">Dossiers</a>
+            <div class="cep-sec">Modules</div>
+            <a class="cep-nav" href="#" onclick="return false" data-cep-nav="atelier" id="cepNavAtelier">Atelier</a>
+            <a class="cep-nav" href="#" onclick="return false">Bilan</a>
+          </nav>
+          <div class="cep-main">
+            <section class="cep-bandeaux" id="cepBandeaux" aria-label="Avis sur vos modules"></section>
+            <div id="cepCorps"></div>
+          </div>
+        </div>
+
+        <div class="dc-note" data-note><b>FE-179 · le cabinet lit l'état publié (EPIC-159).</b> Lecture : <code>GET /api/v1/etat-publie/{organisationId}</code> (contrat-etat-publie-v1.1), relue toutes les 30 s. La matrice partagée (<code>matrice-etats.json</code>, versionMatrice 1) décide : menu visible ou non, écriture permise ou non, écran d'une adresse saisie, bandeau et destinataires. Titres, textes et ordre des bandeaux repris de la vue « Coque · bandeaux et essai » (PRA-07), du plus grave au moins grave ; rendus en <b>cartes de l'app</b> en tête du contenu (comme le bandeau de vérification d'e-mail), orange Prospera pour l'attention, rouge pour l'alerte. Écarts propres au cabinet : « votre cabinet » au lieu de « votre organisation » ; un bouton « Retour à l'accueil » sous l'écran d'état ; un écran « mettre à jour » quand la matrice est inconnue ; pas de lien « Voir le bilan d'installation » (pas d'écran d'installation dans le cabinet). Pas de marque d'essai dans le cabinet. Hors FE-179 : la lecture seule appliquée bouton par bouton (&lt;Ecriture&gt;, fiche suivante d'EPIC-159 ; ici le serveur refuse et le bandeau prévient), les bandeaux transverses, l'Administration du cabinet.</div>
+      </div>
+    </div>
+    <script>
+    /* FE-179 : la maquette du cabinet sur l'état publié. */
+    (function () {
+      var racine = document.getElementById("view-cabinet-etat");
+      if (!racine) return;
+      var $ = function (id) { return document.getElementById(id); };
+      var ICO = {
+        alerte: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+        attention: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+        information: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+        ferme: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+      };
+      var M = "Atelier de balance";
+      /* La matrice (menu) : ouvert, écriture, bandeau [clé, destinataires, ton, titre, texte], écran, badge de la carte. */
+      var TABLE = {
+        NON_INSTALLE:    { ouvert: false, b: null, ecran: ["Ce module n'est pas installé", "Il n'est pas disponible pour votre cabinet. Voir votre administrateur."], badge: ["badge-user", "Non activé"] },
+        DESINSTALLE:     { ouvert: false, b: null, ecran: ["Ce module n'est pas installé", "Il n'est pas disponible pour votre cabinet. Voir votre administrateur."], badge: ["badge-user", "Non activé"] },
+        EN_INSTALLATION: { ouvert: false, b: ["LIEN_BILAN_INSTALLATION", "ADMIN", "information", "Installation en cours.", M + "."], ecran: ["Ce module est en cours d'installation", "Il sera disponible dès la fin de l'installation. Revenez dans quelques instants."], badge: ["badge-invited", "Installation en cours"] },
+        EN_SERVICE:      { ouvert: true, ecrit: true, b: null },
+        ESSAI_PROSPECT:  { ouvert: true, ecrit: true, b: ["COMPTE_A_REBOURS_ESSAI", "TOUS", "information", "Essai.", M + " : encore 7 jours, jusqu'au 22 janvier 2027."] },
+        ESSAI_TERMINE:   { ouvert: false, b: ["ESSAI_TERMINE", "TOUS", "alerte", "Essai terminé.", M + " : les données seront effacées le 14 février 2027. L'export reste possible jusque-là."], ecran: ["Votre essai est terminé", "Vos données seront effacées le 14 février 2027."], badge: ["badge-suspended", "Essai terminé"] },
+        PREAVIS:         { ouvert: true, ecrit: true, b: ["PREAVIS_LECTURE_SEULE", "ADMIN_DG", "attention", "Préavis.", M + " : passage en lecture seule le 22 janvier 2027."] },
+        LECTURE_SEULE:   { ouvert: true, ecrit: false, b: ["LECTURE_SEULE", "TOUS", "attention", "Lecture seule.", M + " : la consultation et l'export restent possibles, la saisie ne l'est plus."] },
+        SUSPENDU:        { ouvert: false, b: ["MODULE_SUSPENDU", "ADMIN_DG", "alerte", "Module suspendu.", M + ". Facture impayée. Régler la facture."], ecran: ["Ce module est suspendu", "Voir votre administrateur."], badge: ["badge-suspended", "Suspendu"] },
+        MATRICE:         { ouvert: false, b: null, ecran: ["L'application doit être mise à jour", "Elle ne sait pas lire l'état publié de votre cabinet. Rechargez la page ; si cela persiste, contactez le support."], badge: ["badge-user", "Mise à jour requise"] }
+      };
+      var RANG = { alerte: 0, attention: 1, information: 2 };
+      function voit(dest, qui) {
+        if (dest === "TOUS") return true;
+        if (dest === "ADMIN") return qui === "admin";
+        return qui === "admin" || qui === "dg";
+      }
+      function bandeau(b) {
+        return '<div class="card-surface cep-bandeau ' + b[2] + '" role="status" data-bandeau="' + b[0] + '"><span class="ico" aria-hidden="true">' + ICO[b[2]] + '</span>' +
+          '<div><b>' + b[3] + '</b><p>' + b[4] + '</p></div></div>';
+      }
+      function rendre() {
+        var etat = $("cepEtat").value, qui = $("cepQui").value, page = $("cepPage").value;
+        var ligne = TABLE[etat];
+        var liste = ligne.b && voit(ligne.b[1], qui) ? [ligne.b] : [];
+        liste.sort(function (a, b) { return RANG[a[2]] - RANG[b[2]]; });
+        $("cepBandeaux").innerHTML = liste.map(bandeau).join("");
+        $("cepBandeaux").hidden = liste.length === 0;
+        /* Le menu suit le module : fermé → l'entrée quitte le menu. */
+        $("cepNavAtelier").hidden = !ligne.ouvert;
+        racine.querySelectorAll("[data-cep-nav]").forEach(function (a) {
+          if (a.dataset.cepNav === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+        });
+        var corps;
+        if (page === "atelier" && !ligne.ouvert) {
+          corps = '<div class="card-surface"><div class="state empty" data-ecran-etat><span class="glyph" aria-hidden="true">' + ICO.ferme + '</span>' +
+            '<h3>' + ligne.ecran[0] + '</h3><p>' + ligne.ecran[1] + '</p>' +
+            '<a class="btn btn-ghost btn-sm" href="#" onclick="return false" style="border:1px solid var(--border)">Retour à l\'accueil</a></div></div>';
+        } else if (page === "atelier") {
+          corps = '<div class="card-surface cep-carte"><h4>Atelier · dossier Boutique Kossi' + (ligne.ecrit ? '' : ' <span class="badge badge-user">Lecture seule</span>') + '</h4>' +
+            '<p>Le module est ouvert : ses écrans sont servis comme aujourd\'hui. ' + (ligne.ecrit ? '' : 'En lecture seule, une écriture est refusée par le serveur (403) ; le bandeau prévient.') + '</p></div>';
+        } else {
+          var badge = ligne.ouvert
+            ? (ligne.ecrit ? '<span class="badge badge-active">Ouvert</span>' : '<span class="badge badge-user">Lecture seule</span>')
+            : '<span class="badge ' + ligne.badge[0] + '">' + ligne.badge[1] + '</span>';
+          corps = '<div class="cep-cartes">' +
+            '<div class="card-surface cep-carte' + (ligne.ouvert ? '' : ' ferme') + '"><h4>Atelier ' + badge + '</h4><p>Balances, saisie, rapprochement et imports du dossier.</p>' +
+            (ligne.ouvert ? '<a class="btn btn-primary btn-sm" href="#" onclick="return false">Ouvrir le module</a>' : '') + '</div>' +
+            '<div class="card-surface cep-carte"><h4>Bilan <span class="badge badge-active">Ouvert</span></h4><p>États financiers, table de passage et dépôt.</p><a class="btn btn-primary btn-sm" href="#" onclick="return false">Ouvrir le module</a></div>' +
+            '</div>';
+        }
+        $("cepCorps").innerHTML = corps;
+      }
+      racine.querySelectorAll("select").forEach(function (c) { c.addEventListener("change", rendre); });
+      rendre();
+    })();
+    </script>
+  </section>
+
   <section class="view" id="view-coque">
     <div class="cq">
       <div class="cq-wrap">
