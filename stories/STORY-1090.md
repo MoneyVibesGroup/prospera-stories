@@ -203,6 +203,28 @@ veille), liste et synthèse du portefeuille ; trois faits (`missions.facture.emi
 droits de paiement aux rôles du cabinet (demande de B) ; branchement réel de `PAIEMENT_SERVICE_URL` sur la pile de recette
 quand B aura fusionné.
 
+## Suite (2026-12-08) — les lignes d'un brouillon au temps ne se modifient pas (demande de D, STORY-1182 ; FE-174)
+
+**Demande** (journal de D, « → C (08/12, STORY-1182) », annonce stories #1339, `main` `ac38c12`) : `FacturesService.modifier`
+acceptait de nouvelles lignes sur un brouillon d'origine `TEMPS` ; le lot de temps de D aurait gardé l'ancien calcul.
+Code : branche `MNV-1090-temps` de `prospera-cabinet-service`, dossier `src/modules/honoraires` seulement.
+
+**Décisions (D-1090-24 → 26)** :
+- **D-1090-24** — Une **suite de STORY-1090**, sans nouvel identifiant (comme « 1104 bis », D-L8C-2, et `MNV-1089-canal`) :
+  une seule règle de plus sur une route que 1090 a posée, aucune route neuve, aucun droit, aucun fait, aucun schéma.
+  La marque haute du tracker ne bouge pas.
+- **D-1090-25** — `PUT /dossiers/{d}/factures/{f}` sur un brouillon d'origine `TEMPS` **avec** `lignes` (même vide) :
+  **409 `LIGNES_AU_TEMPS_NON_MODIFIABLES`** (« Les lignes d'une facture au temps passé ne se changent pas à la main :
+  supprimez le brouillon et refacturez le temps. »), `details: { origine: 'TEMPS' }`. Sans `lignes`, l'échéance et
+  l'adresse du client restent modifiables : elles ne changent pas le montant du lot de D. Les autres origines ne changent
+  pas.
+- **D-1090-26** — La **suppression** du brouillon `TEMPS` reste libre (`DELETE`, 204) : c'est elle qui libère les temps
+  (D-1182-8) ; l'émission ne change pas.
+
+**Contrat** : un refus nommé de plus sur une route existante (résumé OpenAPI de la route mis à jour). Le manifeste
+`missions` ne change pas : il ne liste pas les codes de refus de cette route, et D le porte à 0.4.0 dans 1182, sans
+croisement.
+
 ## Hors périmètre
 
 Relances automatiques, envoi de la facture par e-mail, rapprochement bancaire (FE-144 écart 8) ; facture au temps passé
