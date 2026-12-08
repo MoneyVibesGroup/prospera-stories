@@ -6882,6 +6882,73 @@
   .cq-etat h2 { margin: 0; font-size: 1.05rem; }
   .cq-etat p { margin: 0; color: var(--muted-fg); font-size: 0.86rem; }
   @container cq (max-width: 30rem) { .cq-bandeau { padding: 0.7rem 0.85rem; } .cq-objet .acts { margin-left: 0; } .cq-corps { padding: 1rem 0.85rem; } }
+  /* ══════════ PRA-08 · Coque prospera-app : l'accueil, l'emplacement `accueil` et l'habillage ══════════
+     Vue « Coque d'organisation » (ruban). Elle REPREND la coquille du cabinet (.app, .sidebar, .topbar,
+     .welcome, .mod-intro), les tuiles d'indicateurs (.tdp-tile), les cartes (.card-surface, .panel-head,
+     .tbl), les états (.state empty/error, .sk) et les bascules (.states-demo). Seuls ajouts : le cadre à
+     largeur choisie (container query, pour montrer 360 / 768 / bureau dans une même fenêtre), la grille
+     de l'emplacement (S = 1 colonne, M = 2, L = la ligne) et le report des couleurs de marque sur les
+     jetons sémantiques (--primary, --primary-fg, --ring, --secondary). Classes préfixées `acq-`. */
+  .acq-stage { height: 100%; overflow-y: auto; padding: 1.2rem 1.2rem 3rem; }
+  .acq-demo { max-width: 76rem; margin: 0 auto 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; align-items: center; }
+  .acq-demo .acq-g { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .acq-demo .acq-g > span { font-size: 0.74rem; font-weight: 600; color: var(--muted-fg); }
+  .acq-demo .states-demo { flex-wrap: wrap; }
+  .acq-demo .states-demo button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .acq-frame { container: acq / inline-size; position: relative; overflow: hidden; margin: 0 auto; width: 100%; max-width: 76rem; height: 46rem;
+    border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); background: var(--content-bg); transition: max-width .25s ease; }
+  .acq-frame[data-w="360"] { max-width: 360px; }
+  .acq-frame[data-w="768"] { max-width: 768px; }
+  @media (prefers-reduced-motion: reduce) { .acq-frame { transition: none; } }
+  .acq-frame .app { height: 100%; }
+  .acq-frame .sidebar { position: relative; top: auto; transform: none; width: auto; }
+  .acq-frame .scrim { position: absolute; }
+  .acq-frame { --sb-active-bg: color-mix(in srgb, var(--primary) 16%, transparent); }
+  .acq-frame .nav-item[aria-current="page"] { border-left-color: var(--primary); }
+  .acq-frame .nav-item[aria-current="page"] svg { color: var(--primary); }
+  .acq-frame .sb-cabinet { margin-top: 0; }
+  .acq-frame .sb-cabinet .badge { background: var(--primary); color: var(--primary-fg); }
+  .acq-frame .sb-cabinet .acq-logo { width: 2rem; height: 2rem; flex: none; border-radius: 0.5rem; background: #fff; display: grid; place-items: center; }
+  .acq-frame .welcome-band { background:
+      radial-gradient(65% 170% at 10% 0%, color-mix(in srgb, var(--primary) 30%, transparent), transparent 70%),
+      radial-gradient(55% 150% at 90% 100%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%), var(--sb-bg); }
+  .acq-frame .avatar { background: var(--secondary, var(--neutral-950)); color: var(--secondary-fg, #fff); }
+  .acq-slot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+  .acq-slot > [data-taille="S"] { grid-column: span 1; }
+  .acq-slot > [data-taille="M"] { grid-column: span 2; }
+  .acq-slot > [data-taille="L"], .acq-slot > .acq-vide { grid-column: 1 / -1; }
+  .acq-slot .tdp-tile { display: flex; flex-direction: column; gap: 0.2rem; min-height: 100%; }
+  .acq-slot .tdp-tile .v { font-size: 1.75rem; }
+  .acq-slot .tdp-tile .btn { margin-top: 0.6rem; align-self: flex-start; }
+  .acq-slot .card-surface .tdp-sum { padding: 1rem 1.15rem 0.4rem; }
+  .acq-slot .card-surface .tdp-tile .v { font-size: 1.25rem; }
+  .acq-slot .tbl td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .acq-slot .tbl th.num { text-align: right; }
+  .acq-slot .state.acq-compact { padding: 1.4rem 0.8rem; gap: 0.6rem; }
+  .acq-slot .state.acq-compact .glyph { width: 2.6rem; height: 2.6rem; }
+  .acq-zero { margin: 0; padding: 0.4rem 1.15rem 1.15rem; font-size: 0.82rem; color: var(--muted-fg); }
+  .acq-vide { border: 1px dashed var(--border-strong); border-radius: var(--radius); background: var(--card); }
+  .acq-cap { margin: 0.6rem 0 0; }
+  .acq-notes { max-width: 76rem; margin: 0 auto; }
+  .acq-notes pre { margin: 0.5rem 0 0; font-family: var(--font-mono); font-size: 0.74rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .acq-notes .ok { color: var(--success); } .acq-notes .ko { color: var(--danger); }
+  @container acq (max-width: 60rem) {
+    .acq-frame .app { grid-template-columns: 1fr; }
+    .acq-frame .sidebar { position: absolute; top: 0; bottom: 0; left: 0; width: 16rem; transform: translateX(-100%); transition: transform .22s ease; }
+    .acq-frame .app.nav-open .sidebar { transform: none; }
+    .acq-frame .app.nav-open .scrim { display: block; }
+    .acq-frame .hamburger { display: grid; }
+    .acq-slot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @container acq (max-width: 30rem) {
+    .acq-frame .usermenu .trigger .who { display: none; }
+    .acq-frame .content { padding: 1rem 0.85rem 2rem; }
+    .acq-frame .welcome-body h2 { font-size: 1.4rem; }
+    .acq-frame .topbar .title p { display: none; }
+    .acq-slot { grid-template-columns: minmax(0, 1fr); }
+    .acq-slot > [data-taille] { grid-column: 1 / -1; }
+    .acq-slot .tbl th, .acq-slot .tbl td { padding-left: 0.7rem; padding-right: 0.7rem; }
+  }
 </style>
 
 <div class="ribbon">
@@ -6892,6 +6959,7 @@
     <button role="tab" aria-selected="false" data-view="public">Enveloppe publique (auth)</button>
     <button role="tab" aria-selected="false" data-view="cabinet-etat">Cabinet · état publié</button>
     <button role="tab" aria-selected="false" data-view="coque">Coque · bandeaux et essai</button>
+    <button role="tab" aria-selected="false" data-view="accueil">Coque · accueil et habillage</button>
   </div>
   <div class="seg" role="tablist" aria-label="Rôle de l'utilisateur connecté" id="roleSeg">
     <button role="tab" aria-selected="true" data-role="admin">Administrateur</button>
@@ -22048,6 +22116,125 @@
           <div data-tf-host="login"></div>
           <div class="dc-note" data-note><b>FE-166 · connexion.</b> « Se connecter » marche sans rien saisir (Awa en associée, Kofi en collaborateur selon le rôle choisi en haut). <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="login-awa">Awa</button> <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="login-kofi">Kofi (impose à tous)</button> <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="perdu">Téléphone perdu</button> <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="ancien">Code expiré</button> <button class="btn btn-ghost btn-sm" type="button" data-tf-bench="bloque">Compte bloqué</button></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ VUE : COQUE D'ORGANISATION (PRA-08 · prospera-app) ═══════════
+       L'accueil de la coque des organisations clientes : l'emplacement `accueil` où chaque
+       module ouvert dépose ses tuiles (AD-16), et l'habillage lu dans `accueil` (AD-13).
+       Mêmes composants que l'espace cabinet ; organisation, personnes et montants fictifs. -->
+  <section class="view" id="view-accueil">
+    <div class="acq-stage">
+      <div class="acq-demo" id="acqDemo">
+        <div class="acq-g"><span>Accueil</span>
+          <div class="states-demo" role="tablist" aria-label="Accueil (démo)" data-acq="acc">
+            <button role="tab" data-v="aucun-module" aria-selected="false">Vide : aucun module</button>
+            <button role="tab" data-v="aucun-droit" aria-selected="false">Vide : aucun droit</button>
+            <button role="tab" data-v="tuiles" aria-selected="true">Deux tuiles, S et M</button>
+          </div></div>
+        <div class="acq-g"><span>Tuile S</span>
+          <div class="states-demo" role="tablist" aria-label="Tuile S (démo)" data-acq="s">
+            <button role="tab" data-v="data" aria-selected="true">Données</button>
+            <button role="tab" data-v="zero" aria-selected="false">0</button>
+            <button role="tab" data-v="loading" aria-selected="false">Chargement</button>
+            <button role="tab" data-v="error" aria-selected="false">Erreur</button>
+          </div></div>
+        <div class="acq-g"><span>Tuile M</span>
+          <div class="states-demo" role="tablist" aria-label="Tuile M (démo)" data-acq="m">
+            <button role="tab" data-v="data" aria-selected="true">Données</button>
+            <button role="tab" data-v="zero" aria-selected="false">0</button>
+            <button role="tab" data-v="loading" aria-selected="false">Chargement</button>
+            <button role="tab" data-v="error" aria-selected="false">Erreur</button>
+          </div></div>
+        <div class="acq-g"><span>Habillage</span>
+          <div class="states-demo" role="tablist" aria-label="Habillage (démo)" data-acq="hab">
+            <button role="tab" data-v="prospera" aria-selected="false">Prospera</button>
+            <button role="tab" data-v="client" aria-selected="true">Marque du client</button>
+            <button role="tab" data-v="refus" aria-selected="false">Couleurs refusées</button>
+          </div></div>
+        <div class="acq-g"><span>Largeur</span>
+          <div class="states-demo" role="tablist" aria-label="Largeur (démo)" data-acq="w">
+            <button role="tab" data-v="360" aria-selected="false">360 px</button>
+            <button role="tab" data-v="768" aria-selected="false">768 px</button>
+            <button role="tab" data-v="full" aria-selected="true">Bureau</button>
+          </div></div>
+      </div>
+
+      <div class="acq-frame" id="acqFrame" data-w="full">
+        <div class="app" id="acqApp">
+          <div class="scrim" id="acqScrim"></div>
+          <aside class="sidebar" aria-label="Navigation principale">
+            <div class="sb-head">
+              <div class="wordmark" id="acqWordmark">
+                <svg class="logo-mark" viewBox="0 0 64 64" role="img" aria-label="Prospera">
+                  <g transform="rotate(9 32 32)"><rect x="14" y="15" width="14" height="37" rx="7" fill="url(#mkA)"/><rect x="32" y="9" width="14" height="27" rx="7" fill="url(#mkB)"/></g>
+                </svg>
+                <span class="wordmark-text">PROSPERA</span>
+              </div>
+              <div class="sb-cabinet" id="acqOrg" hidden>
+                <span id="acqLogo"></span>
+                <span class="meta"><b id="acqMarque"></b><span>Espace de l'organisation</span></span>
+              </div>
+            </div>
+            <nav class="sb-nav" id="acqNav"></nav>
+            <div class="sb-foot">
+              <span class="env"><span class="d"></span> <span id="acqFoot">Prospera</span></span>
+              <span>v1.4.0</span>
+            </div>
+          </aside>
+
+          <div class="main">
+            <header class="topbar">
+              <button class="hamburger" id="acqHam" type="button" aria-label="Ouvrir la navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+              </button>
+              <div class="title">
+                <h1>Accueil</h1>
+                <p>Le tableau de bord de votre organisation</p>
+              </div>
+              <div class="actions">
+                <div class="usermenu">
+                  <button class="trigger" type="button" aria-haspopup="menu" aria-expanded="false">
+                    <span class="avatar">AM</span>
+                    <span class="who"><b>Afi Mensah</b><span>Responsable</span></span>
+                    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            <main class="content">
+              <div class="content-inner">
+                <div class="welcome" style="margin-bottom:0">
+                  <div class="welcome-band" aria-hidden="true"></div>
+                  <div class="welcome-body">
+                    <p class="welcome-date" id="acqDate"></p>
+                    <h2>Bonjour Afi</h2>
+                    <p class="welcome-sub" id="acqSub"></p>
+                  </div>
+                </div>
+                <div>
+                  <div class="mod-intro">
+                    <div>
+                      <h2>Tableau de bord</h2>
+                      <p>Les tuiles des modules ouverts pour vous, dans l'ordre que chacun déclare</p>
+                    </div>
+                  </div>
+                  <section class="acq-slot" id="acqSlot" aria-label="Tableau de bord" data-emplacement="accueil"></section>
+                </div>
+              </div>
+            </main>
+          </div>
+        </div>
+      </div>
+      <p class="helper acq-cap" id="acqCap"></p>
+
+      <div class="acq-notes">
+        <div class="dc-note" data-note><b>PRA-08 · l'accueil est un emplacement (AD-16).</b> La coque n'y met que le bonjour : chaque module ouvert dépose ses tuiles (<code>taille</code> S, M ou L), triées par <code>ordre</code>, filtrées par le droit de l'utilisateur et l'ouverture du module, chacune dans sa frontière d'erreur et son <code>Suspense</code>. Grille : 4 colonnes au bureau (S = 1, M = 2, L = la ligne), 2 colonnes sous 960 px, une seule sous 480 px ; à 360 px, aucun défilement horizontal, le menu passe derrière le bouton à trois traits.</div>
+        <div class="dc-note" data-note><b>Vide n'est pas zéro.</b> Sans contribution ouverte, la coque rend <code>&lt;EmplacementVide raison&gt;</code> (cadre en pointillés, raison <code>aucun-module</code> ou <code>aucun-droit</code>). Une tuile qui affiche « 0 » est une tuile pleine, au trait plein : c'est le module qui le dit, pas la coque. Une tuile en erreur garde sa case et propose « Réessayer » ; les autres ne bougent pas.</div>
+        <div class="dc-note" data-note><b>Habillage (AD-13).</b> <code>couleurs.primaire</code> va sur <code>--primary</code>, <code>--ring</code> et <code>--sidebar-primary</code> ; <code>secondaire</code> sur <code>--secondary</code> ; le texte posé dessus est noir ou blanc selon le contraste. Une couleur hors <code>#RRGGBB</code> est ignorée (Prospera reste) ; un <code>logoUrl</code> d'une autre origine n'est pas chargé (initiales à la place). Sans <code>accueil</code> (et sur l'écran de connexion) : marque Prospera. La barre latérale reste sombre.
+          <pre id="acqJson"></pre></div>
       </div>
     </div>
   </section>
@@ -47643,5 +47830,157 @@
     };
     render();
   })();
+  })();
+</script>
+<script>
+  /* ═══════════ PRA-08 · Vue « Coque d'organisation » : démonstration de l'accueil ═══════════
+     Les chiffres des tuiles sont CALCULÉS ici depuis les listes fictives ci-dessous (total,
+     maximum, demandes de plus de 7 jours) : rien n'est écrit en dur dans le HTML. */
+  (function () {
+    var root = document.getElementById("view-accueil"); if (!root) return;
+    var S = { acc: "tuiles", s: "data", m: "data", hab: "client", w: "full" };
+    var AUJ = new Date(Date.UTC(2026, 11, 8, 9, 0, 0));
+    var JOUR = 86400000;
+    var DEMANDES = ["2026-11-26", "2026-11-28", "2026-11-30", "2026-12-02", "2026-12-03", "2026-12-04",
+                    "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-07", "2026-12-08", "2026-12-08"];
+    var ENCAISSEMENTS = [
+      { d: "2026-11-30", p: "Kossi Agbéko", m: 312000 }, { d: "2026-12-01", p: "Ama Lawson", m: 198500 },
+      { d: "2026-12-02", p: "Coopérative Avenir", m: 264000 }, { d: "2026-12-03", p: "Yao Mensah", m: 121000 },
+      { d: "2026-12-04", p: "Ets Dzigbodi", m: 356000 }, { d: "2026-12-05", p: "Esi Amegah", m: 88000 },
+      { d: "2026-12-06", p: "Komi Atsu", m: 143000 }];
+    var SEMAINE = ["2026-11-30", "2026-12-06"];
+    var LECTURES = {
+      prospera: null,
+      client: { marque: "Mutuelle des Collines", logoUrl: "/medias/logo-collines.svg", couleurs: { primaire: "#0F5E9C", secondaire: "#E3EEF7" }, langue: "fr" },
+      refus: { marque: "Mutuelle des Collines", logoUrl: "https://cdn.exemple.net/logo.svg", couleurs: { primaire: "red", secondaire: "url(x)" }, langue: "fr" }
+    };
+    var nf = new Intl.NumberFormat("fr-FR");
+    var dfJour = new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", timeZone: "Africa/Lome" });
+    var dfLong = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Lome" });
+    function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function jour(iso) { return new Date(iso + "T12:00:00Z"); }
+    var HEX = /^#[0-9a-fA-F]{6}$/;
+    function lum(h) { return [1, 3, 5].map(function (i) { var v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); })
+      .reduce(function (a, v, i) { return a + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+    function contraste(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+    function surTexte(h) { return contraste(h, "#ffffff") >= contraste(h, "#070707") ? "#ffffff" : "#070707"; }
+    function memeOrigine(u) { return typeof u === "string" && u.charAt(0) === "/" && u.charAt(1) !== "/"; }
+    function ico(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>"; }
+    var I = {
+      home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/>',
+      inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z"/>',
+      coins: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
+      gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+      lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      grid: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+      warn: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/>',
+      retry: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'
+    };
+    function erreur(titre, k) {
+      return '<div class="state error acq-compact" role="alert"><span class="glyph">' + ico(I.warn) + "</span><h3>" + titre + "</h3>" +
+        "<p>Les autres tuiles ne sont pas touchées.</p>" +
+        '<button class="btn btn-ghost btn-sm" type="button" data-acq-retry="' + k + '">' + ico(I.retry) + " Réessayer</button></div>";
+    }
+    function tuileS() {
+      var head = '<div class="k">Demandes à traiter</div>';
+      if (S.s === "loading") return '<div class="tdp-tile" data-taille="S" aria-busy="true">' + head +
+        '<span class="sk sk-line" style="display:block;height:1.6rem;width:40%;margin-top:0.4rem"></span><span class="sk sk-line" style="display:block;width:85%;margin-top:0.5rem"></span><span role="status" class="s">Chargement…</span></div>';
+      if (S.s === "error") return '<div class="tdp-tile" data-taille="S">' + head + erreur("Tuile indisponible", "s") + "</div>";
+      var liste = S.s === "zero" ? [] : DEMANDES;
+      var vieilles = liste.filter(function (d) { return (AUJ - jour(d)) / JOUR > 7; }).length;
+      return '<div class="tdp-tile" data-taille="S">' + head + '<div class="v">' + nf.format(liste.length) + "</div>" +
+        '<p class="s">' + (liste.length ? "dont <b>" + nf.format(vieilles) + "</b> en attente depuis plus de 7 jours" : "Rien en attente.") + "</p>" +
+        '<button class="btn btn-ghost btn-sm" type="button">Voir les demandes</button></div>';
+    }
+    function periode() { var f = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Lome" });
+      return "Du " + f.format(jour(SEMAINE[0])) + " au " + dfLong.format(jour(SEMAINE[1])); }
+    function tuileM() {
+      var head = '<div class="panel-head"><div><h2>Encaissements de la semaine</h2><p>' + periode() + '</p></div><span class="grow"></span><button class="btn btn-ghost btn-sm" type="button">Tout voir</button></div>';
+      if (S.m === "loading") return '<div class="card-surface" data-taille="M" aria-busy="true">' + head +
+        '<div class="sk-row"><span class="sk sk-line" style="width:30%"></span><span class="sk sk-line" style="width:18%;margin-left:auto"></span></div>' +
+        '<div class="sk-row"><span class="sk sk-line" style="width:40%"></span><span class="sk sk-line" style="width:14%;margin-left:auto"></span></div>' +
+        '<div class="sk-row"><span class="sk sk-line" style="width:34%"></span><span class="sk sk-line" style="width:16%;margin-left:auto"></span></div></div>';
+      if (S.m === "error") return '<div class="card-surface" data-taille="M">' + head + erreur("Cette tuile n'a pas pu s'afficher", "m") + "</div>";
+      var liste = S.m === "zero" ? [] : ENCAISSEMENTS;
+      var total = liste.reduce(function (a, e) { return a + e.m; }, 0);
+      var max = liste.reduce(function (a, e) { return e.m > (a ? a.m : -1) ? e : a; }, null);
+      var html = '<div class="card-surface" data-taille="M">' + head + '<div class="tdp-sum">' +
+        '<div class="tdp-tile"><div class="k">Total encaissé</div><div class="v">' + nf.format(total) + '</div><p class="s">F CFA · ' + nf.format(liste.length) + " paiement" + (liste.length > 1 ? "s" : "") + "</p></div>" +
+        '<div class="tdp-tile"><div class="k">Plus gros paiement</div><div class="v">' + (max ? nf.format(max.m) : "—") + '</div><p class="s">' + (max ? esc(max.p) : "aucun cette semaine") + "</p></div></div>";
+      if (!liste.length) return html + '<p class="acq-zero">Aucun encaissement cette semaine.</p></div>';
+      var derniers = liste.slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; }).slice(0, 4);
+      return html + '<table class="tbl"><thead><tr><th>Jour</th><th>Payeur</th><th class="num">Montant</th></tr></thead><tbody>' +
+        derniers.map(function (e) { return "<tr><td>" + dfJour.format(jour(e.d)) + "</td><td>" + esc(e.p) + '</td><td class="num">' + nf.format(e.m) + "</td></tr>"; }).join("") +
+        "</tbody></table></div>";
+    }
+    var VIDES = {
+      "aucun-module": { g: I.grid, t: "Votre tableau de bord est encore vide", p: "Aucun module ouvert pour votre organisation ne dépose de tuile ici. Elles apparaîtront dès qu'un module sera ouvert." },
+      "aucun-droit": { g: I.lock, t: "Aucune tuile pour vous ici", p: "Des modules déposent des tuiles sur l'accueil, mais vos droits ne permettent pas de les voir. Votre administrateur peut vous les accorder." }
+    };
+    function habiller() {
+      var a = LECTURES[S.hab], f = document.getElementById("acqFrame"), st = f.style, garde = {};
+      ["--primary", "--primary-fg", "--ring", "--secondary", "--secondary-fg"].forEach(function (p) { st.removeProperty(p); });
+      var p = a && a.couleurs && a.couleurs.primaire, s = a && a.couleurs && a.couleurs.secondaire;
+      if (p && HEX.test(p)) { garde.p = p; st.setProperty("--primary", p); st.setProperty("--primary-fg", surTexte(p)); st.setProperty("--ring", p); }
+      if (s && HEX.test(s)) { garde.s = s; st.setProperty("--secondary", s); st.setProperty("--secondary-fg", surTexte(s)); }
+      document.getElementById("acqWordmark").hidden = !!a;
+      document.getElementById("acqOrg").hidden = !a;
+      document.getElementById("acqFoot").textContent = a ? "avec Prospera" : "Prospera";
+      document.getElementById("acqDate").textContent = dfLong.format(AUJ);
+      document.getElementById("acqSub").innerHTML = a ? "Bienvenue dans l'espace de <b>" + esc(a.marque) + "</b>. Les modules ouverts pour vous déposent ici leurs tuiles."
+        : "Bienvenue dans votre espace. Les modules ouverts pour vous déposent ici leurs tuiles.";
+      if (a) {
+        document.getElementById("acqMarque").textContent = a.marque;
+        var logo = document.getElementById("acqLogo");
+        if (memeOrigine(a.logoUrl)) {
+          logo.className = "acq-logo";
+          logo.innerHTML = '<svg viewBox="0 0 34 34" width="26" height="26" role="img" aria-label="' + esc(a.marque) + '"><path d="M3 27 12 12l6 8 5-6 8 13Z" fill="' + (garde.p || "#0F5E9C") + '"/><circle cx="24" cy="8" r="3.2" fill="' + (garde.p || "#0F5E9C") + '" opacity=".55"/></svg>';
+        } else {
+          logo.className = "badge";
+          logo.textContent = a.marque.split(/\s+/).filter(function (w) { return w.length > 3; }).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
+        }
+      }
+      var json = document.getElementById("acqJson");
+      if (!a) { json.innerHTML = 'accueil : absent  <span class="ok">→ marque Prospera, jetons du design system</span>'; return; }
+      function l(k, v, ok, why) { return "  " + k + ": " + esc(JSON.stringify(v)) + '  <span class="' + (ok ? "ok" : "ko") + '">' + (ok ? "✓ gardé" : "✗ " + why) + "</span>"; }
+      json.innerHTML = ["accueil {", l("marque", a.marque, true), l("logoUrl", a.logoUrl, memeOrigine(a.logoUrl), "autre origine : non chargé"), "  couleurs {",
+        l("  primaire", p, !!garde.p, "pas #RRGGBB : Prospera reste") + (garde.p ? "  (texte " + (surTexte(p) === "#ffffff" ? "blanc" : "noir") + ", " + contraste(p, surTexte(p)).toFixed(1).replace(".", ",") + ":1)" : ""),
+        l("  secondaire", s, !!garde.s, "pas #RRGGBB : Prospera reste"), "  }", l("langue", a.langue, true), "}"].join("\n");
+    }
+    function rendre() {
+      root.querySelectorAll("[data-acq]").forEach(function (g) {
+        g.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", String(S[g.dataset.acq] === b.dataset.v)); });
+      });
+      var vide = S.acc !== "tuiles";
+      root.querySelectorAll('[data-acq="s"] button, [data-acq="m"] button').forEach(function (b) { b.disabled = vide; });
+      habiller();
+      var slot = document.getElementById("acqSlot");
+      if (vide) {
+        var v = VIDES[S.acc];
+        slot.innerHTML = '<div class="state empty acq-vide" role="status" data-raison="' + S.acc + '"><span class="glyph">' + ico(v.g) + "</span><h3>" + v.t + "</h3><p>" + v.p + "</p></div>";
+      } else slot.innerHTML = tuileS() + tuileM();
+      var mods = S.acc === "aucun-module" ? [] : [[I.inbox, "Demandes"], [I.coins, "Encaissements"]];
+      document.getElementById("acqNav").innerHTML = '<span class="sb-label">Organisation</span><button class="nav-item" type="button" aria-current="page">' + ico(I.home) + "Accueil</button>" +
+        (mods.length ? '<span class="sb-label">Modules</span>' + mods.map(function (m) { return '<button class="nav-item" type="button">' + ico(m[0]) + m[1] + "</button>"; }).join("") : "") +
+        '<span class="sb-label">Réglages</span><button class="nav-item" type="button">' + ico(I.gear) + "Administration</button>";
+      document.getElementById("acqFrame").dataset.w = S.w;
+      document.getElementById("acqCap").textContent = S.w === "full" ? "Bureau : 4 colonnes, S prend 1 colonne et M en prend 2. Données fictives."
+        : S.w === "768" ? "768 px : 2 colonnes ; le menu passe derrière le bouton à trois traits." : "360 px : une colonne, chaque tuile sur toute la largeur, aucun défilement horizontal.";
+      fermer();
+    }
+    var app = document.getElementById("acqApp"), ham = document.getElementById("acqHam");
+    function fermer() { app.classList.remove("nav-open"); ham.setAttribute("aria-expanded", "false"); }
+    ham.addEventListener("click", function () { var o = app.classList.toggle("nav-open"); ham.setAttribute("aria-expanded", String(o)); });
+    document.getElementById("acqScrim").addEventListener("click", fermer);
+    root.addEventListener("keydown", function (e) { if (e.key === "Escape") fermer(); });
+    root.querySelectorAll("[data-acq]").forEach(function (g) {
+      g.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || b.disabled) return; S[g.dataset.acq] = b.dataset.v; rendre(); });
+    });
+    document.getElementById("acqSlot").addEventListener("click", function (e) {
+      var r = e.target.closest("[data-acq-retry]"); if (!r) return;
+      var k = r.getAttribute("data-acq-retry"); S[k] = "loading"; rendre();
+      setTimeout(function () { S[k] = "data"; rendre(); }, 1200);
+    });
+    rendre();
   })();
 </script>
