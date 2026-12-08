@@ -553,6 +553,18 @@ reserved_ranges:
     reserved_on: "2026-11-27"
     note: >-
       En cours le 2026-12-08 — fiche et contrat annoncés avant le code (D-1189-1 → 7, Q-D-55).
+  - range: "STORY-1181"
+    status: "done"
+    owner: "Groupe D, lot 8 n° 10 — le temps passé, par collaborateur, par dossier et par mission, et le budget d'heures (prospera-cabinet-service, dossier temps sous la garde de missions ; auth-service prêté pour deux droits ; EPIC-279, 8 points)"
+    source_doc: "prospera-stories/stories/STORY-1181.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-08 — prospera-cabinet-service#5 (dev b55f5ed), prospera-auth-service#68 (dev 96c37f5) ; annonce
+      avant le code (docs #1320, manifeste missions 0.3.0). Saisie par pas de 15 min sur mission signée ou en interne,
+      chrono tenu par le serveur (un par membre, plafonné), habitudes et reprise de semaine, envoi dès le vendredi,
+      réouverture, validation de l'associé en lot (verrou), corrections avec motif, vue de la semaine et de l'équipe, budget
+      d'heures (consommé, non validé, restant, dépassement, pourcentage au plus proche, alerte à 80 %). Preuves : Node 24 e2e 29/29 (dont temps 9/9 : 24 h par jour sous saisies concurrentes, lecture croisée), unitaires 29/29 suites (371) ; mutations 14/14 (service) + 28/28 (pures) + 2/2 (auth) ; Node 25 domaine 21/21, invariants 7/7, tsc et lint 0 ; cabinet-service healthy (grp-d, §1.5).
+      Suivante : STORY-1182.
   - range: "STORY-1179"
     status: "done"
     owner: "Groupe D, lot 8 n° 8 — l'API mobile de la PME (BFF admin-panel, dossier espace-client ; notification : la cloche du client ; EPIC-278, 8 points)"

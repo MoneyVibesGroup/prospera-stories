@@ -1,6 +1,7 @@
 # STORY-1181 : le temps passé, par collaborateur, par dossier et par mission, et le budget d'heures
 
-Status: in-progress — fiche et contrat annoncés avant le code (08/12) — lot 8 de D, n° 10
+Status: done — livré le 2026-12-08 (prospera-cabinet-service #5, `dev` `b55f5ed` ; prospera-auth-service #68,
+`dev` `96c37f5`) ; fiche et contrat annoncés avant le code (prospera-stories #1320) — lot 8 de D, n° 10
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 10. « Fini quand » : saisie et chrono ; validation
 hebdomadaire par le collaborateur, verrou après validation par l'associé ; budget d'heures par mission, consommé et
@@ -93,7 +94,8 @@ atteint » dès 80 %, « dépassé de … » ; une mission non signée ne porte 
   validée : rien ne change (`dejaValidee`). La semaine retient qui l'a validée et quand.
 - **D-1181-10** — **Le budget** : `consommeMinutes` = somme des lignes de la chaîne (validées ou non, corrections
   comprises) ; `nonValideMinutes` = celles des semaines non validées ; `restantMinutes`, `depassementMinutes`,
-  `pourcentage` (entier, arrondi au-dessous ; `null` sans budget ou à budget 0) ; `alerte` : `SANS_BUDGET`,
+  `pourcentage` (entier, **arrondi au plus proche** — amendé au code : l'annonce disait « au-dessous » ; 79,6 %
+  se lit 80 % comme à l'écran, l'alerte se juge sur la valeur exacte ; `null` sans budget ou à budget 0) ; `alerte` : `SANS_BUDGET`,
   `DANS_LE_BUDGET`, `BIENTOT_ATTEINT` (≥ 80 %), `DEPASSE` (> budget). La répartition par membre est rendue à qui lit la
   mission (même équipe de dossier) ; l'écran la montre à l'associé.
 - **D-1181-11** — **Aucun fait publié** par 1181 : 1182 et 1183 vivent dans le même service et lisent `TempsService`
@@ -144,7 +146,8 @@ part (prêt de B).
 
 - → C : le manifeste `missions` passe à 0.3.0 (deux droits, quatre lectures), dossier `temps` sous la garde de
   `missions` ; fichiers communs ci-dessus.
-- → B : recopie du manifeste `missions` 0.3.0 au catalogue (si le catalogue le tient déjà).
+- → B : recopie du manifeste `missions` 0.3.0 au catalogue — **servie** (ordre « aa » de B : platform-catalog-service
+  #132, `dev` `86de842` ; `permission.enum.ts` déjà identique à auth `96c37f5`, aucune PR kyc ni admin-panel).
 
 ## Questions
 
@@ -155,3 +158,49 @@ part (prêt de B).
 
 - Le fait `temps.budget.depasse` (aucun consommateur) ; le rappel à qui n'a pas envoyé sa semaine (notification) ; la
   reprise des temps d'avant Prospera (FE-173 écart 4, EPIC-161) ; le fuseau du cabinet (Q-D-54).
+
+## Livré (2026-12-08)
+
+- **prospera-cabinet-service #5** (`dev` `b55f5ed`, avec `dbb25b2`) : dossier `src/modules/temps/` sous la garde de
+  `missions` — fonctions pures `domaine/temps.ts` (semaine ISO, pas de 15 min, 24 h par jour, chrono plafonné à minuit,
+  envoi dès le vendredi, refus de la semaine, budget : consommé, non validé, restant, dépassement, pourcentage au plus
+  proche, alerte à 80 %), schémas `temps_lignes`, `temps_semaines`, `temps_chronos`, `temps_habitudes`, `TempsService`
+  (exporté pour 1182 et 1183), `TempsController` (15 routes, droits `missions:temps:saisir` et `missions:temps:valider`).
+  Communs (annoncés, #1320) : `app.module.ts`, `modules-heberges.ts` (`DOSSIERS_SOUS_GARDE` + `temps`), `invariants.spec.ts`,
+  manifeste `missions` 0.3.0 vendu à l'octet (`ORIGINE.json`), `README.md` (« Le temps passé »). Aucune dépendance,
+  aucun Dockerfile, aucune migration, aucun fait publié (D-1181-11). Mutations : `scripts/recette/1181/mutations-1181.mjs`.
+- **prospera-auth-service #68** (`dev` `96c37f5`, prêt de B) : `missions:temps:saisir` (associé, collaborateur,
+  TENANT_ADMIN, TENANT_USER) et `missions:temps:valider` (associé, TENANT_ADMIN), hors jeton (`droits-hors-jeton.ts`).
+- **→ B** : manifeste `missions` 0.3.0 recopié au catalogue (ordre « aa », platform-catalog-service #132, `dev` `86de842`).
+
+## Preuves
+
+- **Node 24** (étage `verification` de l'archive `2a03814`, arbre identique à `b55f5ed` ; pile `grp-d` de 1089, MongoDB
+  en jeu de répliques et Kafka) : e2e **3/3 suites, 29 tests**, dont `test/temps.e2e-spec.ts` **9/9** (saisie sur mission
+  signée ou interne et refus nommés ; total de la semaine = somme par jour = somme par mission ; **saisies concurrentes :
+  jamais plus de 24 h par jour** ; chrono un par membre, horloge du serveur, plafonné ; habitudes reprises une fois ;
+  envoi dès le vendredi, réouverture, validation de l'équipe en lot tout ou rien ; semaine validée verrouillée,
+  correction avec motif dans la semaine ouverte ; budget de la chaîne et répartition par membre ; **lecture croisée :
+  une autre organisation ne voit ni ne touche rien**) ; unitaires **29/29 suites, 371 tests**.
+- **Mutations** : service **14/14** rouges (e2e Node 24) ; fonctions pures **28/28** rouges (Node 25) ; auth **2/2**.
+- **Node 25** : domaine `temps.spec.ts` 21/21, `invariants.spec.ts` 7/7 ; `tsc` 0 ; lint des fichiers touchés 0 ;
+  auth 452/452.
+- **§1.5** : images `verification` et `runtime` construites ; `docker compose -p grp-d` : `cabinet-service` **healthy**
+  (module neuf).
+- **Verrou Docker** : une session, 08/12 12:16 → 12:24 (8 min), rendu par `trap EXIT` après zéro conteneur `grp-d`.
+  Deux lancements antérieurs n'avaient jamais pris le verrou (arrêt imposé à 10:05 ; poste saturé, « fork: Resource
+  temporarily unavailable », puis redémarrage du poste à 11:13).
+
+## Pièges
+
+- **Un script nohup ne survit pas au redémarrage du poste** : relancer la preuve depuis le fichier d'état ; l'archive
+  `git archive` du commit poussé se compare à l'octet (`cmp`) avant de la réutiliser.
+- **Poste saturé (« fork: Resource temporarily unavailable »)** : la boucle d'attente du verrou meurt sans rien écrire
+  d'utile ; le fichier de résultat sans « FIN » ni « VERROU PRIS » signale une preuve jamais jouée.
+- **Attente du verrou à 30 s** : les boucles des autres sessions (10 s) le prennent avant ; sans gravité (C est
+  prioritaire), mais compter jusqu'à 30 min d'attente.
+
+## Suivante
+
+STORY-1182 (la facture au temps passé : `TempsService` et `FacturesService.preparerBrouillon` de C ; `_wt-d-cabinet`,
+docs `_wt-d-stories-3`).

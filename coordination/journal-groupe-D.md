@@ -501,6 +501,23 @@
   - **Preuves** : Node 25 : 51 + 8 tests neufs, gardes vertes, tsc et lint 0 ; mutations 27/27 rouges sur assertion. Node 24 (archive de `aa63656`) : unitaires 5295 verts, 2 gardes rouges (`purete-du-domaine` : le domaine importait `kafka/` ; `aucun-appel-au-paiement` : un chemin d’import nommant le paiement) corrigées par `058b44c` (le domaine porte `OrigineProlongation`, le contrat entrant devient `kafka/evenements-entrants/abonnement-events.ts` ; aucune logique changée, tsc 0) ; e2e 21/21 (308 tests) ; build ok. Image `runtime`, pile `grp-d` saine (health/live 200, UnknownDependencies 0) ; pilote `scripts/recette/1211` 28/28 (parrain, filleul, rejeu, hors contrat, plafond, nom non connu, aucune adresse au journal).
   - **→ B** : recopie du manifeste `notification` 1.4.0 au catalogue (« Demandes ») ; **→ C** prévenu par message.
 
+- **STORY-1181** ✅ — le temps passé, par collaborateur, par dossier et par mission, et le budget d'heures
+  (`prospera-cabinet-service`, dossier `src/modules/temps/` sous la garde de `missions` ; worktree `_wt-d-cabinet` gardé
+  pour 1182 → 1184 ; `auth-service` prêté) : cabinet **#5** (`dev` **`b55f5ed`**), auth **#68** (`dev` **`96c37f5`**) ;
+  fiche `stories/STORY-1181.md` (D-1181-1 → 13, Q-D-54), annoncée avant le code (#1320, manifeste `missions` 0.3.0).
+  Saisie par pas de 15 min sur mission signée ou en interne ; chrono tenu par le serveur (un par membre, plafonné) ;
+  habitudes et reprise de semaine ; envoi dès le vendredi, réouverture ; validation de l'associé en lot (verrou) ;
+  corrections avec motif ; vues de la semaine, de l'équipe et du budget (consommé, non validé, restant, dépassement,
+  pourcentage au plus proche — D-1181-10 amendé —, alerte à 80 %). Aucun fait publié : 1182 et 1183 lisent `TempsService`.
+  - **Preuves** : Node 24 e2e 3/3 suites (29) dont `temps` 9/9 (saisies concurrentes : jamais plus de 24 h par jour ;
+    lecture croisée entre organisations), unitaires 29/29 (371) ; mutations 14/14 (service) + 28/28 (pures) + 2/2
+    (auth) ; Node 25 domaine 21/21, invariants 7/7, `tsc` et lint 0 ; `cabinet-service` healthy dans `grp-d` (§1.5).
+  - **Verrou Docker** : une session, 08/12 12:16 → 12:24, rendu par `trap EXIT` après zéro conteneur `grp-d`. Deux
+    lancements antérieurs n'ont jamais pris le verrou (poste saturé, puis redémarrage de 11:13) : relancés.
+  - **Demandes** : → B (ordre « aa ») **servie** (catalogue #132) ; → C prévenu de la fusion (communs du socle) ;
+    → A (information) : types de FE-173 depuis l'OpenAPI vivant de `cabinet-service`.
+  - **Suivante : STORY-1182** (la facture au temps passé ; `_wt-d-cabinet`).
+
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Dépôts tenus
@@ -1137,6 +1154,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ B (08/12, STORY-1181, ordre « aa ») : recopie du manifeste `missions` 0.3.0 au catalogue et de
+  `permission.enum.ts` (auth `96c37f5`) — servie** : platform-catalog-service #132 (`dev` `86de842`) ; `permission.enum.ts`
+  déjà identique (auth #68 n'a touché que `droits-hors-jeton.ts`), aucune PR kyc ni admin-panel.
 - **→ B (07/12, demande de C STORY-1211) : recopier le manifeste `notification` 1.4.0 au catalogue**
   (`manifestes/notification.manifest.ts` : `consomme` + `paiement.abonnement.prolonge@1`) — **ouverte**.
 
@@ -1778,6 +1798,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `eventId` ; `MANDAT_ATTESTE` inchangé ; jamais écrite hors de l'organisation du fait. Lecture par les routes du
   journal existantes (`?type=MISSION_SIGNEE`). AC-5 de 1089 couvert ; FE-144 point 2 de A : un type de plus dans
   l'énumération du journal. C prévenu par message.
+- **← A (30/11, bloc FE-173 → FE-178), point (1), temps passé : saisie et chrono, validation hebdomadaire puis verrou
+  de l'associé, budget d'heures par mission, droits `temps:saisir` et `temps:valider` (FE-173) — servi** (STORY-1181 ;
+  prospera-cabinet-service #5, `dev` `b55f5ed` ; auth #68, `dev` `96c37f5`) : droits nommés `missions:temps:saisir` et
+  `missions:temps:valider` (hors jeton, D-1181-2) ; les types de FE-173 se génèrent de l'OpenAPI vivant de cabinet-service.
 - **← A (30/11, bloc FE-173 → FE-178), point (4), « devis et proforma de la PME : acceptation par code SMS sans
   compte, patron du lien de 1089, transformation en facture sans trou de numérotation » — servi** (STORY-1186 ;
   ventes #19, `dev` `bfec2c2` ; notification #103 ; auth #65). Les avoirs de la PME en série `AV-` (même point)
@@ -1938,7 +1962,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `client`, `lignes[]`, `tva[]`, `nature`) ; `facturation_pme` + `natureDesVentes` (champ Mongoose, aucune migration) ;
   lecteur `commande/credit/faits-lus.ts`. Aucun manifeste (facturation reste 1.3.0), aucune dépendance, aucun
   Dockerfile, aucun droit. Fiche `stories/STORY-1189.md`.
-- **ANNONCÉ (2026-12-08, STORY-1181, avant le code)** — `prospera-cabinet-service` (C titulaire du socle ; dossier
+- **FUSIONNÉ (2026-12-08 : cabinet-service #5 `b55f5ed`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1181, avant le code)** — `prospera-cabinet-service` (C titulaire du socle ; dossier
   `src/modules/temps/` de D, D-L8-2), branche `MNV-1181` : `src/app.module.ts` (`TempsModule`),
   `src/socle/etat-des-modules/modules-heberges.ts` (`DOSSIERS_SOUS_GARDE` + `temps: 'missions'`, D-1181-1),
   `src/socle/invariants.spec.ts` (contrôleurs de `TempsModule`), `src/vendor/manifestes/missions.manifest.ts` et
@@ -2327,7 +2351,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   engagement, ni chiffre d'affaires de l'organisation. `PUT /api/v1/facturation/pme/{dossierId}` + `natureDesVentes`
   (une des sept natures du compte 70, ou `null`). **→ B** : `paiement` écarte ces faits ; recopie à l'octet des deux
   schémas (`contrat/consommes/` de la comptabilité).
-- **ANNONCÉ (2026-12-08, STORY-1181, avant le code) — le temps passé du cabinet** (fiche `stories/STORY-1181.md`,
+- **PUBLIÉ (2026-12-08 : cabinet-service #5 `b55f5ed`, auth #68 `96c37f5`), conforme à l'annonce sauf `pourcentage` arrondi au plus proche (D-1181-10 amendé) ; ANNONCÉ (2026-12-08, STORY-1181, avant le code) — le temps passé du cabinet** (fiche `stories/STORY-1181.md`,
   « Contrat », D-1181-1 → 13, Q-D-54) : sous `/api/v1/cabinet`, garde de `missions` ; lectures `GET /temps?semaine=`,
   `GET /temps/habitudes`, `GET /temps/equipe` (`missions:temps:valider`), `GET /dossiers/{d}/missions/{m}/temps`
   (budget, consommé, part non validée, restant, alerte, par membre) ; écritures `missions:temps:saisir` (`POST /temps`,
