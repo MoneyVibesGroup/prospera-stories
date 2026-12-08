@@ -547,12 +547,15 @@ reserved_ranges:
       Node 24 int 22/22 (230), unit 74/74 (867), e2e 2/2 ; mutations 18/18 + 12/12 ; pile grp-d saine, recette SMS réel non
       jouée jusqu'au bout (environnement). Suivante : STORY-1189.
   - range: "STORY-1189"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe D, lot 8 n° 19 — les ventes de la PME arrivent dans la comptabilité de son dossier (prospera-ventes-service ; EPIC-280, 5 points)"
     source_doc: "prospera-stories/stories/STORY-1189.md"
     reserved_on: "2026-11-27"
     note: >-
-      En cours le 2026-12-08 — fiche et contrat annoncés avant le code (D-1189-1 → 7, Q-D-55).
+      🏁 DONE le 2026-12-08 — prospera-ventes-service#23 (dev 41351fa) ; annonce avant le code (docs #1321).
+      La facture de la PME publie facturation.facture.emise@1 portant son dossier, son client, ses lignes (nature) et sa
+      TVA ; natureDesVentes à l'ouverture ; commande écarte une vente de dossier client ; paiement l'écarte (B, #135).
+      Node 25 unit 97/97, mutations pures 11/11 ; Node 24 et bout en bout : fiche. Suivante : STORY-1203.
   - range: "STORY-1181"
     status: "done"
     owner: "Groupe D, lot 8 n° 10 — le temps passé, par collaborateur, par dossier et par mission, et le budget d'heures (prospera-cabinet-service, dossier temps sous la garde de missions ; auth-service prêté pour deux droits ; EPIC-279, 8 points)"
