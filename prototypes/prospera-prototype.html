@@ -6810,6 +6810,55 @@
   .pme-notifs li small { color: var(--muted-fg); font-size: 0.72rem; }
   .pme-demo { margin: 0.5rem 0 0; font-size: 0.72rem; color: var(--muted-fg); text-align: center; }
   @media (max-width: 40rem) { .pme-phone { border-radius: 1.2rem; } }
+
+  /* ================= COQUE prospera-app · bandeaux, <Ecriture>, essai (PRA-07) ================= */
+  .cq { height: 100%; overflow: auto; background: var(--content-bg); }
+  .cq-wrap { max-width: 68rem; margin: 0 auto; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+  .cq-ctl { display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; padding: 0.9rem 1.1rem; align-items: flex-end; }
+  .cq-ctl label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.74rem; font-weight: 600; color: var(--muted-fg); }
+  .cq-ctl select { height: 2.1rem; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); background: var(--card); color: var(--foreground); padding: 0 0.5rem; font-size: 0.84rem; }
+  .cq-ctl fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; }
+  .cq-ctl legend { font-size: 0.74rem; font-weight: 600; color: var(--muted-fg); margin-bottom: 0.3rem; }
+  .cq-ctl fieldset label { flex-direction: row; align-items: center; gap: 0.35rem; font-weight: 500; color: var(--foreground); font-size: 0.82rem; }
+  .cq-onglet { display: inline-flex; align-items: center; gap: 0.5rem; align-self: flex-start; padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-bottom: 0; border-radius: 0.6rem 0.6rem 0 0; background: var(--card); font-size: 0.8rem; max-width: 100%; }
+  .cq-onglet .f { width: 0.9rem; height: 0.9rem; border-radius: 0.2rem; background: var(--primary); flex: none; }
+  .cq-ecran { position: relative; background: var(--background); border: 1px solid var(--border); border-radius: 0 var(--radius) var(--radius) var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+  /* La marque d'essai : des VALEURS, jamais des variables du thème (un habillage ne la touche pas). */
+  .cq-ecran.essai::after { content: ""; position: absolute; inset: 0; border: 4px solid #6d28d9; border-radius: inherit; pointer-events: none; }
+  .cq-marque { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem; padding: 0.4rem 1rem; background: #6d28d9; color: #fff; font-size: 0.84rem; font-weight: 600; text-align: center; }
+  .cq-marque a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+  .cq-top { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 1.1rem; border-bottom: 1px solid var(--border); background: var(--card); font-size: 0.86rem; }
+  .cq-top .org { font-weight: 700; }
+  .cq-top .qui { margin-left: auto; color: var(--muted-fg); font-size: 0.78rem; }
+  .cq-zone { display: flex; flex-direction: column; }
+  .cq-bandeau { display: flex; align-items: center; gap: 0.85rem; padding: 0.7rem 1.15rem; border-bottom: 1px solid var(--border); }
+  .cq-bandeau .ico { width: 2rem; height: 2rem; flex: none; border-radius: 0.55rem; display: grid; place-items: center; }
+  .cq-bandeau .ico svg { width: 1.05rem; height: 1.05rem; }
+  .cq-bandeau b { font-size: 0.88rem; }
+  .cq-bandeau p { margin: 0.1rem 0 0; font-size: 0.8rem; color: var(--muted-fg); }
+  .cq-bandeau p.perte { color: var(--danger); font-weight: 600; }
+  .cq-bandeau .act { margin-left: auto; }
+  .cq-bandeau.alerte { background: color-mix(in srgb, var(--danger) 7%, var(--card)); }
+  .cq-bandeau.alerte .ico { background: var(--danger-soft); color: var(--danger); }
+  .cq-bandeau.attention { background: color-mix(in srgb, var(--warning) 8%, var(--card)); }
+  .cq-bandeau.attention .ico { background: var(--warning-soft); color: #b45309; }
+  :root[data-theme="dark"] .cq-bandeau.attention .ico { color: var(--warning); }
+  .cq-bandeau.information { background: var(--card); }
+  .cq-bandeau.information .ico { background: var(--hover-surface); color: var(--muted-fg); }
+  .cq-corps { padding: 1.1rem; display: flex; flex-direction: column; gap: 0.9rem; min-height: 14rem; }
+  .cq-entete { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+  .cq-entete h3 { margin: 0; font-size: 1.1rem; margin-right: auto; }
+  .cq-entete .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+  .cq-objets { display: flex; flex-direction: column; gap: 0.55rem; }
+  .cq-objet { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; padding: 0.7rem 0.9rem; }
+  .cq-objet .nom { font-weight: 600; font-size: 0.88rem; }
+  .cq-objet .mt { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted-fg); }
+  .cq-objet .acts { margin-left: auto; display: flex; gap: 0.4rem; }
+  .cq-objet a { font-size: 0.8rem; color: var(--link); }
+  .cq-etat { margin: 1.5rem auto; max-width: 26rem; text-align: center; display: flex; flex-direction: column; gap: 0.4rem; }
+  .cq-etat h3 { margin: 0; font-size: 1.05rem; }
+  .cq-etat p { margin: 0; color: var(--muted-fg); font-size: 0.86rem; }
+  @media (max-width: 40rem) { .cq-bandeau { flex-wrap: wrap; } .cq-objet .acts { margin-left: 0; } }
 </style>
 
 <div class="ribbon">
@@ -6818,6 +6867,7 @@
     <button role="tab" aria-selected="true" data-view="app">Espace applicatif</button>
     <button role="tab" aria-selected="false" data-view="login">Connexion</button>
     <button role="tab" aria-selected="false" data-view="public">Enveloppe publique (auth)</button>
+    <button role="tab" aria-selected="false" data-view="coque">Coque · bandeaux et essai</button>
   </div>
   <div class="seg" role="tablist" aria-label="Rôle de l'utilisateur connecté" id="roleSeg">
     <button role="tab" aria-selected="true" data-role="admin">Administrateur</button>
@@ -22190,6 +22240,161 @@
       </div>
     </div>
   </section>
+
+  <!-- ============== VUE : COQUE prospera-app · bandeaux, <Ecriture>, essai (PRA-07) ==============
+       Maquette des bandeaux de la coque (AD-7), de la marque d'essai (AD-12), de <Ecriture>, des
+       actions hors garde et de <ProtectionObjet> (AD-25). Données : les jeux de lecture de PRA-05
+       (heure de référence 15/01/2027 10 h, fin d'essai et préavis +7 jours, effacement +30 jours). -->
+  <section class="view" id="view-coque">
+    <div class="cq">
+      <div class="cq-wrap">
+        <div class="card-surface cq-ctl" role="group" aria-label="Réglages de la maquette">
+          <label>État du module Stock
+            <select id="cqEtat">
+              <option value="EN_SERVICE">EN_SERVICE</option>
+              <option value="ESSAI_PROSPECT" selected>ESSAI_PROSPECT</option>
+              <option value="ESSAI_TERMINE">ESSAI_TERMINE</option>
+              <option value="PREAVIS">PREAVIS</option>
+              <option value="LECTURE_SEULE">LECTURE_SEULE</option>
+              <option value="SUSPENDU">SUSPENDU</option>
+              <option value="EN_INSTALLATION">EN_INSTALLATION</option>
+              <option value="NON_INSTALLE">NON_INSTALLE</option>
+              <option value="DESINSTALLE">DESINSTALLE</option>
+            </select>
+          </label>
+          <label>Qui regarde
+            <select id="cqQui">
+              <option value="membre">Membre (ni administrateur, ni DG)</option>
+              <option value="admin" selected>Administrateur</option>
+              <option value="dg">DG</option>
+            </select>
+          </label>
+          <label>Espace du déploiement
+            <select id="cqEspace">
+              <option value="ESSAI" selected>ESSAI</option>
+              <option value="REEL">REEL</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Bandeaux transverses</legend>
+            <label><input type="checkbox" data-cq-t="gel" /> Instance gelée</label>
+            <label><input type="checkbox" data-cq-t="figee" /> Version figée</label>
+            <label><input type="checkbox" data-cq-t="maj" /> Mise à jour AVEC_PERTE</label>
+            <label><input type="checkbox" data-cq-t="retour" /> Retour arrière</label>
+            <label><input type="checkbox" data-cq-t="sante" /> Santé dégradée</label>
+            <label><input type="checkbox" data-cq-t="changement" /> Changement à venir</label>
+          </fieldset>
+        </div>
+
+        <div>
+          <div class="cq-onglet"><span class="f" aria-hidden="true"></span><span id="cqTitre">[ESSAI] Articles · Stock · Prospera</span></div>
+          <div class="cq-ecran" id="cqEcran">
+            <div class="cq-marque" id="cqMarque" role="note" aria-label="Espace d'essai">
+              <span>Espace d'essai : les données saisies ici ne sont pas réelles.</span>
+              <a href="#" onclick="return false">Aller à l'espace réel</a>
+            </div>
+            <div class="cq-top"><span class="org">Boutique Kossi</span><span>Stock › Articles</span><span class="qui" id="cqQuiTxt"></span></div>
+            <section class="cq-zone" id="cqZone" aria-label="Avertissements"></section>
+            <div class="cq-corps" id="cqCorps"></div>
+          </div>
+        </div>
+
+        <div class="dc-note" data-note><b>PRA-07 · la coque décide, le module obéit.</b> Les bandeaux sont rendus par la coque seule, sous l'en-tête, du plus grave au moins grave ; un module n'en rend jamais. Destinataires : « administrateurs » = détenteurs de <code>instance:bilan:consulter</code>, « DG » = <code>estDG</code>. Dans un module : ses bandeaux et ceux de l'instance ; sur l'accueil : ceux de tous les modules (deux modules en essai jusqu'à la même date = un seul bandeau qui les nomme). La marque d'essai (bandeau, bordure, titre <code>[ESSAI]</code>) est rendue par le serveur, sur chaque écran, connexion comprise ; ses couleurs sont des valeurs (violet <code>#6d28d9</code>, ni l'orange de la marque, ni l'ambre des avertissements), aucun habillage ne la change. « Exporter » est une action hors garde : jamais sous <code>&lt;Ecriture&gt;</code>, toujours là quand le module est ouvert.</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  /* PRA-07 : la maquette de la coque (bandeaux, <Ecriture>, actions hors garde, <ProtectionObjet>, essai). */
+  (function () {
+    var racine = document.getElementById("view-coque");
+    if (!racine) return;
+    var $ = function (id) { return document.getElementById(id); };
+    var ICO = {
+      alerte: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+      attention: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+      information: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>'
+    };
+    /* La table d'AD-7 (matrice-etats.json, versionMatrice 1) : bandeau, destinataires, ouvert, écriture. */
+    var TABLE = {
+      NON_INSTALLE:    { ouvert: false, ecrit: false, b: null, ecran: ["Ce module n'est pas installé", "Il n'est pas disponible pour votre organisation. Voir votre administrateur."] },
+      DESINSTALLE:     { ouvert: false, ecrit: false, b: null, ecran: ["Ce module n'est pas installé", "Il n'est pas disponible pour votre organisation. Voir votre administrateur."] },
+      EN_INSTALLATION: { ouvert: false, ecrit: false, b: ["LIEN_BILAN_INSTALLATION", "ADMIN", "information", "Installation en cours.", "Stock.", "Voir le bilan d'installation"], ecran: ["Ce module est en cours d'installation", "Il sera disponible dès la fin de l'installation. Revenez dans quelques instants."] },
+      EN_SERVICE:      { ouvert: true,  ecrit: true,  b: null },
+      ESSAI_PROSPECT:  { ouvert: true,  ecrit: true,  b: ["COMPTE_A_REBOURS_ESSAI", "TOUS", "information", "Essai.", "Stock : encore 7 jours, jusqu'au 22 janvier 2027."] },
+      ESSAI_TERMINE:   { ouvert: false, ecrit: false, b: ["ESSAI_TERMINE", "TOUS", "alerte", "Essai terminé.", "Stock : les données seront effacées le 14 février 2027. L'export reste possible jusque-là."], ecran: ["Votre essai est terminé", "Vos données seront effacées le 14 février 2027."] },
+      PREAVIS:         { ouvert: true,  ecrit: true,  b: ["PREAVIS_LECTURE_SEULE", "ADMIN_DG", "attention", "Préavis.", "Stock : passage en lecture seule le 22 janvier 2027."] },
+      LECTURE_SEULE:   { ouvert: true,  ecrit: false, b: ["LECTURE_SEULE", "TOUS", "attention", "Lecture seule.", "Stock : la consultation et l'export restent possibles, la saisie ne l'est plus."] },
+      SUSPENDU:        { ouvert: false, ecrit: false, b: ["MODULE_SUSPENDU", "ADMIN_DG", "alerte", "Module suspendu.", "Stock. Facture impayée. Régler la facture."], ecran: ["Ce module est suspendu", "Voir votre administrateur."] }
+    };
+    var TRANSVERSES = {
+      sante:      ["SANTE_DEGRADEE", "ADMIN", "attention", "Santé dégradée.", "Stock. Base de données lente. Patientez, le support est prévenu."],
+      gel:        ["INSTANCE_GELEE", "ADMIN", "alerte", "Instance gelée.", "Plus de 30 jours sans contact avec la plateforme."],
+      figee:      ["VERSION_FIGEE", "ADMIN_DG", "attention", "Version figée.", "La version 1.0.0 n'est plus maintenue."],
+      changement: ["CHANGEMENT_A_VENIR", "ADMIN", "information", "Changement à venir.", "Stock, « alertes » : date limite le 1 mars 2027."],
+      maj:        ["MISE_A_JOUR_ANNONCEE", "ADMIN", "alerte", "Mise à jour annoncée.", "Version 2.0.0, le 1 février 2027.", null, "Attention : un retour arrière après cette mise à jour fera perdre les données saisies depuis."],
+      retour:     ["RETOUR_ARRIERE_EN_COURS", "ADMIN", "attention", "Retour arrière en cours.", "Restauration : 40 %."]
+    };
+    var RANG = { alerte: 0, attention: 1, information: 2 };
+    var QUI = { membre: "Kossi A. · membre", admin: "Afi M. · administratrice", dg: "Yao D. · DG" };
+
+    function voit(dest, qui) {
+      if (dest === "TOUS") return true;
+      if (dest === "ADMIN") return qui === "admin";
+      return qui === "admin" || qui === "dg";
+    }
+    function bandeau(b) {
+      return '<div class="cq-bandeau ' + b[2] + '" data-bandeau="' + b[0] + '"><span class="ico" aria-hidden="true">' + ICO[b[2]] + '</span>' +
+        '<div><b>' + b[3] + '</b><p>' + b[4] + '</p>' + (b[6] ? '<p class="perte">' + b[6] + '</p>' : '') + '</div>' +
+        (b[5] ? '<a class="act btn btn-ghost btn-sm" href="#" onclick="return false">' + b[5] + '</a>' : '') + '</div>';
+    }
+    function objet(nom, montant, badges, ecritures, lien) {
+      return '<div class="card-surface cq-objet"><span class="nom">' + nom + '</span><span class="mt">' + montant + '</span>' + badges +
+        (lien ? '<a href="#" onclick="return false">' + lien + '</a>' : '') +
+        '<span class="acts">' + ecritures + '</span></div>';
+    }
+
+    function rendre() {
+      var etat = $("cqEtat").value, qui = $("cqQui").value, essai = $("cqEspace").value === "ESSAI";
+      var ligne = TABLE[etat], liste = [];
+      if (ligne.b && voit(ligne.b[1], qui)) liste.push(ligne.b);
+      racine.querySelectorAll("[data-cq-t]").forEach(function (c) {
+        var t = TRANSVERSES[c.dataset.cqT];
+        if (c.checked && voit(t[1], qui)) liste.push(t);
+      });
+      liste.sort(function (a, b) { return RANG[a[2]] - RANG[b[2]]; });
+      $("cqZone").innerHTML = liste.map(bandeau).join("");
+      $("cqZone").hidden = liste.length === 0;
+
+      $("cqMarque").hidden = !essai;
+      $("cqEcran").classList.toggle("essai", essai);
+      $("cqTitre").textContent = (essai ? "[ESSAI] " : "") + "Articles · Stock · Prospera";
+      $("cqQuiTxt").textContent = QUI[qui];
+
+      var corps;
+      if (!ligne.ouvert) {
+        corps = '<div class="cq-etat"><h3>' + ligne.ecran[0] + '</h3><p>' + ligne.ecran[1] + '</p></div>';
+      } else {
+        /* <Ecriture> : désactivée (avec sa raison au survol) ou masquée quand peutEcrire est faux. */
+        var refus = ligne.ecrit ? '' : ' disabled title="Action indisponible : votre accès à ce module est en lecture seule, ou votre rôle ne la permet pas."';
+        var modifier = function (permis) { return permis && ligne.ecrit ? '<button class="btn btn-ghost btn-sm" type="button">Modifier</button>' : ''; };
+        var mouvement = function (permis) { return permis && ligne.ecrit ? '<button class="btn btn-ghost btn-sm" type="button">Mouvement</button>' : ''; };
+        corps =
+          '<div class="cq-entete"><h3>Articles</h3>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-hors-garde>Exporter le stock</button>' +
+          '<button class="btn btn-primary btn-sm" type="button"' + refus + '>Nouvel article</button></div>' +
+          '<div class="cq-objets">' +
+          objet("Ciment CPJ 45 · sac 50 kg", "4 250 F CFA", "", modifier(true) + mouvement(true)) +
+          objet("Fer à béton HA 10", "— F CFA", '<span class="badge badge-user">Historique repris : lecture seule</span><span class="badge badge-suspended"><span class="d"></span>Montant à saisir : Prix d\'achat</span>', modifier(false) + mouvement(false), "Voir la ligne 12 de la source") +
+          objet("Tôle ondulée 0,35 mm", "6 900 F CFA", '<span class="badge badge-invited"><span class="d"></span>En attente</span>', modifier(false) + mouvement(true)) +
+          '</div>';
+      }
+      $("cqCorps").innerHTML = corps;
+    }
+    racine.querySelectorAll("select, input").forEach(function (c) { c.addEventListener("change", rendre); });
+    rendre();
+  })();
+  </script>
 </div>
 
 <!-- ==================== FE-008 · Menu d'actions par ligne ==================== -->
