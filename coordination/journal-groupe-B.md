@@ -679,6 +679,21 @@
     l'utilisateur) reste ouverte mais ne concerne plus `facturation`. Preuves Node 25 : 51 suites, 997 tests ; après
     rebase 203/203 ; lint, `tsc` 0 ; mutation 5/6 (un mutant équivalent). Sans Docker. → D (recette 1185).
   - **v — `parrainage:gerer` de D, pour STORY-1208 de C (02/12) — faite** : `permission.enum.ts` d'`auth-service` `dev` `5173e39` (auth #66 ; 18 codes, rôle système `PLATFORM_SALES`) recopié à l'octet, sha256 LF `021acdc4ba1d4ce04474163870d47fe8d69391ad02f5704c1134012c9866d2d9`, dans les trois copies, index en LF, arbres identiques après rebase : **kyc-service #30** (`dev` `eb22962`, `headRefOid` `c044ddf`), **platform-catalog-service #128** (`dev` `72282af`, `headRefOid` `90514e9`), **admin-panel #50** (`dev` `84f9d99`, `headRefOid` `56d517a`). Seule la liste figée du spec jumeau `permission.enum.spec.ts` (17 → 18 codes, un test sur `PARRAINAGE_GERER`) a été mise à jour ; aucun autre fichier ne code la liste en dur (rôles composés et DTO du BFF lisent `Permission` : la console accepte désormais le droit). Preuves Node 25 : spec 6/6, 6/6, 7/7 ; `admin/rbac` 33/33 ; lint propre, `nest build`/`tsc` 0. Pas de CI sur ces dépôts (aucun check), pas de Docker, verrou non pris. `auth-service` lu seulement. D prévenu.
+  - **x — défaut de B trouvé par C en STORY-1211 (D-1211-17), 07/12 — faite** : paiement **#134** (`dev` **`76ab2f4`**,
+    `headRefOid` `347bb99`, arbres identiques). `abonnement.schema.ts` : `organizationId` portait `index: true` ET l'index
+    unique partiel « un seul contrat ACTIF par organisation », tous deux nommés `organizationId_1` ⇒ MongoDB refusait le
+    second, l'unicité n'a jamais été posée. **D-x-1** — plus d'`index: true` ; l'unique partiel s'appelle
+    `abonnement_actif_unique_par_organisation`. **D-x-2** — la lecture de tous les contrats d'une organisation
+    (`premier-paiement.service.ts` de C) garde un index nommé `abonnement_par_organisation` = `{ organizationId: 1,
+    statut: 1 }` (motif distinct de l'unique partiel, sert aussi la lecture de l'actif). **D-x-3** — migration
+    **`npm run migrate:index-contrat-actif`** (`node dist/migrations/index-du-contrat-actif.js`, `MONGODB_URI`), **à jouer
+    au déploiement** : cherche d'abord les doublons ACTIF par organisation et s'arrête en erreur en les listant, sans
+    toucher aux index (aucune résolution automatique de l'argent : l'exploitation résilie, puis rejoue) ; sinon retire
+    l'ancien `organizationId_1` s'il est l'index simple (refus si c'est autre chose) et pose les deux index nommés du
+    schéma ; idempotente. **D-x-4** — garde unitaire `src/database/noms-d-index.spec.ts` : aucun schéma du service ne
+    déclare deux index de même nom (les 20 schémas à `index: true` + `.index()` relus : seul l'abonnement avait le
+    défaut). Preuves : Node 25 ciblés 18 suites / 374 tests puis 73/73 (migration, garde) ; lint, `tsc`, build ; **Node 24 (image `verification`) 358/358 suites, 4 945 tests (2 ignorés), paquets 9/9 (130)** ; **conformité MongoDB 7** (`test/index-du-contrat-actif.conformite-spec.ts`, 7/7) : second ACTIF refusé `E11000` (aussi dix engagements concurrents : un seul gagne), RESILIE coexiste, migration d'une base de l'ancien schéma idempotente (2ᵉ passage : rien retiré, rien créé), arrêt sur doublons sans toucher aux index, base vide ; `parrainage` de C 22/22 avec le correctif (son `abonnements.init()` ne rejette plus). ⚠ La conformité exige l'URI **root** (`paiement_root`) : `paiement_app` n'a `readWrite` que sur `paiement_service`, pas sur les bases `conformite_*`. Verrou Docker pris 22:59 → 23:43 (44 min : `up` raté, le port 27018 encore tenu par `grp-d` dont le verrou était déjà rendu ; npm ci de l'image 11 min ; C et D prévenus), puis 00:16 → 00:26 (jest de conformité bloqué sur l'URI applicative, rejoué à part en root pendant la tenue), rendu par le trap, `grp-b` descendue. C prévenu (PR puis SHA) : il retire sa tolérance D-1211-17
+    dans `test/parrainage.conformite-spec.ts` (fichier de C, non touché).
 
 ### Lots 1 à 7
 
@@ -1930,6 +1945,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `3c09576`) : conforme à l'annonce, plus **D-1145-12** : les lignes de 421 et 422 (collectifs `SALARIE`) portent un
   tiers collectif du dossier, « Personnel (paie) » (code `PAIE-PERSONNEL`, référence `paie:<dossierId>`) ;
   `clientDuFlux` reçoit une catégorie (interne). **A** : types à générer (FE-159).
+- **2026-12-08, demande « x » — LIVRÉ** (paiement #134, `dev` `76ab2f4`) : conforme à l'annonce ci-dessous. **À jouer au
+  déploiement de `paiement`** : `npm run migrate:index-contrat-actif`. **C** : tolérance D-1211-17 à retirer (prévenu).
 - **2026-12-07, demande « x » (lot 8, défaut de B trouvé par C en STORY-1211, D-1211-17) — l'unicité du contrat ACTIF,
   annoncée AVANT la fusion** (paiement **#134**, branche `MNV-x-index-abonnement`). **Fichiers communs de `paiement`
   (D-L8-1, « ⚠ Communs »)** : `package.json` (script `migrate:index-contrat-actif`) et **une migration**,
