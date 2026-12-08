@@ -82,7 +82,7 @@
 
 **Ouverts à la fin du lot 8** (rien n'est parti aux archives qui soit encore ouvert) :
 - **← B : retirer D-1211-17 : servi** (B `prospera-paiement-service` #134, `dev` 76ab2f4 ; C : #136, `dev` f1a68dd, 08/12) ;
-  recopie du manifeste `paiement` 1.6.0 au catalogue : faite (B, catalogue #131) ; **→ D** : notification de 1211.
+  recopie du manifeste `paiement` 1.6.0 au catalogue : faite (B, catalogue #131) ; **→ D** : notification parrain/filleul de 1211 : **servie** par D (notification-service #105, `dev` f983527 ; docs #1333, 08/12).
 - **→ D** : rangement des octets du dossier de financement par `document-service` (STORY-1213, id provisoire, hors plan,
   à trancher par l'utilisateur ; en attendant, octets dans bilan `fichiers_financement`, DOCX/XLSX en `APERCU_INDISPONIBLE`).
 - Questions au PO (bandeau public du parrainage, avoir partiel, deux défauts de 1211), même NIF (source à B) : voir « Questions »
@@ -256,7 +256,7 @@ seulement.
   `permission.enum.ts` faite par B. Sert 1208 (programme) et, ensuite, 1209 et 1210.
 - **→ B (2026-12-02, STORY-1170) : recopier le manifeste `paie` 0.3.0 au catalogue** (sha256 LF `f8a2c067…`,
   prospera-stories `7b20079` ; trois routes de lecture neuves, aucun fait ni droit neuf) — **envoyée** à la fusion
-  (paie `dev` `86f1c7d`) ; remplace la recopie de 0.2.0 si elle n'est pas encore faite ; regroupée par B. — ouverte
+  (paie `dev` `86f1c7d`) ; remplace la recopie de 0.2.0 si elle n'est pas encore faite ; regroupée par B. — ✅ **servie** par B (catalogue #131, `dev` 3c09576, 07/12) ; la comptabilité consomme `paie.periode.cloturee@1` (comptabilite #51).
 
 - **→ B (2026-12-02, STORY-1092) : STORY-1145 peut partir ; recopier le manifeste `paie` 0.2.0** (sha256 LF `8593d74e…`,
   prospera-stories `cc45555`) — **envoyée** à la fusion (forme du fait `paie.periode.cloturee@1`, schéma
@@ -575,11 +575,11 @@ seulement.
   (D-1228-1 → 4) ; six entrées reliées, six sans compte publié (`COMPTES_NON_PUBLIES`). 337 lit
   `EntreeCatalogue.comptes` par `resoudre(contenu, entree.comptes, estComptesPublies)`.
 
-- **← B : recopies `paie` 0.3.0 et `paiement` 1.6.0 faites** (catalogue #131, `dev` 3c09576).
+- **← B : recopies `paie` 0.3.0 et `paiement` 1.6.0 faites : servies** (catalogue #131, `dev` 3c09576, 07/12) ; la comptabilité consomme `paie.periode.cloturee@1` (comptabilite #51).
 
 - **← B (01/12, STORY-1142) : la table de passage de la liasse, 2393 / 2394 / 2395 et 687 (D-1142-8) : servie** (08/12,
   STORY-1227, bilan-service #215, `dev` e6a01d5) : bump `syscohada-revise@2.5`. Le texte (p. 1049) range 2393 en AL : il
-  n'en bouge pas. 2394, 2395 et 2398 passent en AL ; 687 sort de RN et du plan (p. 265, p. 1050). La recopie est à B.
+  n'en bouge pas. 2394, 2395 et 2398 passent en AL ; 687 sort de RN et du plan (p. 265, p. 1050). La recopie de la table @2.5 : **servie** (08/12) par B, ordre « y » : balance #202, catalogue #133, comptabilité #53 ; prospera-dossier-service #73 fusionnée (`main` 020a8c8).
 
 - **← B (1163) : servie** (08/12, STORY-1225, prospera-fiscal-service #107, `dev` 786e0d4) : « Résultat fiscal » et
   « Liquidation IS_IR_MP » remplies depuis la liasse figée (paquet `TG` × `DSF` 1.4), E18 et E21 couverts.
