@@ -1886,9 +1886,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
-- ✅ **← D (08/12, STORY-1189) : `paiement` n'ouvre aucune Créance pour une vente d'une PME cliente** — **partie 1 servie, demande « z »**
-  (paiement #135, `dev` `950544e` ; facture et avoir à `dossierId` écartés). D prévenu du SHA. **Partie 2 — ouverte** : recopie à
-  l'octet des deux schémas amendés dans `contrat/consommes/` de la comptabilité (et de l'avoir dans `paiement`), après le SHA de `ventes`.
+- ✅ **← D (08/12, STORY-1189) : `paiement` n'ouvre aucune Créance pour une vente d'une PME cliente** — **servie, demande « z »**
+  (partie 1 : paiement #135, `dev` `950544e`). **Partie 2 servie (08/12)** : ventes #23 (`dev` `41351fa`), schémas recopiés à
+  l'octet (sha256 LF `1c032ace…` facture, `6f05ff24…` avoir) : **comptabilité #54** (`dev` `c912e69`, les deux, empreintes d'ORIGINE
+  mises à jour, garde de copie de `faits-de-vente.spec.ts` ajustée) et **paiement #137** (`dev` `9781827`, l'avoir seul — paiement ne
+  garde pas la facture ; la garde de lecture de `dossierId` reste juste : `null` ou absent disparaît, non chaîne illisible ; garde
+  « champs du schéma » étendue à `client` et `dossierId`). Arbres identiques aux branches. CI #54 : socle vert (relance d'un
+  flaky de clôture), unitaires rouges sur UN test, étranger à la PR : `module.manifest.spec` compare la copie `comptabilite` 0.22.0 à la
+  source de `prospera-stories` main, qui annonce déjà 0.23.0 (STORY-1203, code non fusionné). D prévenu.
+- ✅ **← D (08/12, STORY-1182) : recopier `missions` 0.4.0 au catalogue** — **servie, demande « ad »** (catalogue #134, `dev`
+  `1061cd8` ; sha256 LF `141e6fd7…` vérifié sur `main` `fe13e44` ; deux lectures neuves, droits inchangés, 50 manifestes). Seul
+  `missions` change : `comptabilite` 0.23.0 (annoncée, code non fusionné) n'est pas recopiée, donc la garde contre `main` est
+  rouge sur elle seule, verte contre la source `comptabilite` 0.22.0 ; à recopier avec la fusion de STORY-1203. D prévenu.
 - ✅ **← C (02/12, STORY-1092 puis 1170) : recopier `paie` 0.2.0, puis 0.3.0, au catalogue** — **servie, demande « u »**,
   avec STORY-1145 (catalogue #131, `dev` `3c09576` ; `paie` 0.3.0, sha256 LF `f8a2c067…` vérifié sur `main`
   `765ab65`). C prévenu.
