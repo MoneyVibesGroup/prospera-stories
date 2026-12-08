@@ -744,8 +744,10 @@ seulement.
   `<ProtectionObjet>` (historique, montant à saisir, en attente, ligne de la source). Code prêt sur `prospera-app`
   `pra-07` (`b3529c6`), sans PR : la suite reprend après la validation.
 
-- **❓ 2026-12-08 — FE-179 : une maquette avant le code ?** **Choix par défaut appliqué : non** (Q-PO-179-1) : aucun
-  écran neuf, écrans d'état et bandeaux repris de la coque. Le menu pendant la lecture de l'état : l'entrée reste
+- **❓ 2026-12-08 — FE-179 : une maquette avant le code ?** ~~Choix par défaut appliqué : non~~ **Corrigé le 08/12 :
+  oui** (Q-PO-179-1) : « Maquette d'abord » vaut aussi pour les bandeaux et les écrans d'état. Onglet « Cabinet · état
+  publié » du prototype cumulatif (`FEn4wbM4pYPJYJ3uqLoBgp`), aligné sur la maquette des bandeaux de PRA-07 ; la PR
+  de code attend sa validation avant la fusion. Le menu pendant la lecture de l'état : l'entrée reste
   (Q-PO-179-2). La lecture seule bouton par bouton et l'Administration du cabinet : fiche suivante d'EPIC-159 (Q-PO-179-3).
 
 - **❓ 2026-12-06 — STORY-1210 : un avoir partiel sur la première échéance du filleul annule-t-il le parrainage ?** **Choix par défaut appliqué : non** — seul un avoir qui annule toute la première échéance l'annule (D-L8-15, « un avoir qui annule la première facture ») ; un avoir partiel est un geste commercial. L'autre choix : tout avoir annule. (Aujourd'hui aucun avoir ne vise une échéance d'abonnement : la règle est prête pour le jour où il y en aura.)
