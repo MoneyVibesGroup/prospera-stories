@@ -1196,6 +1196,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ B (2026-12-08, STORY-1204) : le lot de factures applique les règles d'affectation avant la mémoire — ouverte, non
+  bloquante.** Dans `FacturesModule`, importer `AutomatisationModule` (dossier de D) ; dans `FacturesService.evaluer`,
+  avant `ajouterLaMemoire`, appeler `AffectationParLesReglesService.proposer({ organisationId, dossierId },
+  ctx.referentiel.referentiel, lignes)` pour les pièces non inscrites (ligne : `sens` du lot ; `tiers` nom et NIF du tiers
+  retenu, sinon lus ; `libelle` de la pièce ; `montantHt` corrigé, sinon lu). Une règle qui répond tient la place du
+  choix mémorisé pour `compte` et `tva` (`RECUPERABLE` / `NON_RECUPERABLE` à l'achat), avec sa `source` (`REGLE_DOSSIER` /
+  `REGLE_CABINET`, `regle`, `version`) ; la mémoire garde `journal` et `tiersId` ; une `CORRECTION` l'emporte toujours
+  (FE-170 points 2 et 7, Q5). Fiche `stories/STORY-1204.md`, D-1204-4 et 5 ; le service est sur `dev` à la fusion de
+  1204 (SHA donné alors).
 - **→ B (08/12, STORY-1203) : recopie du manifeste `comptabilite` 0.23.0 au catalogue** (deux droits :
   `comptabilite:regle:gerer`, `comptabilite:regle-cabinet:gerer` ; quatre lectures `GET …/regles-d-affectation` du
   cabinet et du dossier) — ouverte, SHA `dev` `1750ad6` donné à B (`moneyvibes-apps-6a`). `module.manifest.spec` de la
@@ -2020,6 +2029,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-08, STORY-1204, avant le code)** — `prospera-comptabilite-service` (fichier de B, D-L8-1 ; les
+  dossiers `src/automatisation` et `src/import-ecritures` sont à D) : `openapi.json` seul (cliché régénéré, additif :
+  la route de l'essai, `dernierEssai`, `comptesAbsents[].regles`). Ni `app.module.ts`, ni manifeste (0.23.0 inchangé),
+  ni plan d'effacement, ni migration, dépendance ou Dockerfile. Fiche `stories/STORY-1204.md`.
 - **FUSIONNÉ (2026-12-08 : comptabilité #55 `1750ad6`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1203, avant le code)** — `prospera-comptabilite-service` (fichiers de B, D-L8-1 ; le
   dossier `src/automatisation` est à D) : `src/app.module.ts` (un module, `AutomatisationModule`), `src/module.manifest.ts`
   et sa garde `module.manifest.spec.ts` (deux droits, quatre routes de lecture, **0.23.0** après 0.22.0 de 1145),
@@ -2419,6 +2432,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-08, STORY-1204, avant le code) — les règles s'appliquent aux écritures proposées** (fiche
+  `stories/STORY-1204.md`, « Contrat », D-1204-1 → 11) : neuf `POST /api/v1/dossiers/{d}/regles-d-affectation/{numero}/essai`
+  (règle du dossier ou du cabinet de son référentiel ; droit `comptabilite:dossier:consulter`) → 200 `{ regle, du, au,
+  ecrituresLues, lignesLues, tronque, auPlanDuDossier, refus?, concernees, gagnees, changees, depassees, nonAppliquees,
+  exemples[] }` sur six mois d'écritures (2 000 au plus) ; `POST …/{numero}/activer` → **409 `ESSAI_REQUIS`** sans essai
+  de la version courante ; `VueDeRegle.dernierEssai?` ; import (1173) : `comptesAbsents[].regles[]` `{ numero, version,
+  portee, compte, lignes }`. Service exporté `AffectationParLesReglesService.proposer` → `{ compte, tva?, compteDeTva?, axe?,
+  regle, source: { origine: REGLE_DOSSIER | REGLE_CABINET, regle, version } }`. Aucun fait, aucun droit, manifeste
+  inchangé. **→ B** : le lot de factures l'appelle avant la mémoire (« Demandes »). → A (FE-169, FE-170) : information.
 - **PUBLIÉ (2026-12-08 : comptabilité #55 `1750ad6`, auth #69 `3dd7995`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1203, avant le code) — les règles d'affectation du cabinet** (fiche `stories/STORY-1203.md`,
   « Contrat », D-1203-1 → 13) : sous `/api/v1/cabinet/regles-d-affectation` (droit `comptabilite:regle-cabinet:gerer`,
   associé) et `/api/v1/dossiers/{d}/regles-d-affectation` (droit `comptabilite:regle:gerer`, associé et collaborateur) :
