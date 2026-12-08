@@ -530,6 +530,17 @@
     schémas dans `contrat/consommes/` de la comptabilité) **ouverte**, SHA de ventes `41351fa` donné à B.
   - **Suivante : STORY-1203** (l'automatisation de la saisie, `_wt-d-compta`).
 
+- **STORY-1203** ✅ — les règles d'affectation du cabinet (`prospera-comptabilite-service`, dossier de D
+  `src/automatisation`, worktree `_wt-d-compta`) : comptabilité **#55** (`dev` **`1750ad6`**) et auth **#69** (`dev`
+  `3dd7995`) ; fiche `stories/STORY-1203.md` (D-1203-1 → 13), annoncée avant le code (#1343). Une règle est une donnée
+  (tiers, mots du libellé, fourchette HT → compte, TVA, compte de TVA, axe), portée cabinet ou dossier, rang unique et
+  contigu, versions en ajout seul, compte au plan à l'enregistrement et à l'activation ; moteur pur pour 1204.
+  - **Preuves** : Node 25 61 tests, mutations 37/37 rouges sur assertion (7 réécrites pour compiler) ; **Node 24** unitaires
+    1986, socle des règles 8/8, `instance`, `plan-propre`, `memoire` verts ; compose `grp-d` sain, routes 401.
+  - **Rouge transitoire** : `module.manifest.spec` de la comptabilité, tant que B n'a pas recopié le manifeste 0.23.0.
+  - **Demandes** : → B recopie du manifeste `comptabilite` 0.23.0 (ouverte, SHA `1750ad6`).
+  - **Suivante : STORY-1204** (l'application des règles aux écritures proposées, `_wt-d-compta`).
+
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Dépôts tenus
@@ -613,6 +624,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 - **`prospera-auth-service` (prêté à D, D-L8-2) — demande de C (STORY-1089 et 1090) livrée (2026-12-02)** : #62, `dev` `1a22a7d` (`droits-hors-jeton.ts`, table d'accès du cabinet, ses specs). Worktree `_wt-d-auth-c1089` retiré. Une branche MNV-1185 reste en cours dans `_wt-d-auth` (autre sous-session de D) : à rebaser sur `dev` avant sa fusion (compteurs du catalogue : 178 codes dont 153 hors du jeton, avant les droits de 1185).
 
+- **`prospera-comptabilite-service` (dossier de D `src/automatisation`) — STORY-1203 livrée (2026-12-08)** : #55, `dev`
+  `1750ad6`. Fichiers de B touchés (D-L8-1, annoncés #1343) : `app.module.ts`, manifeste 0.23.0 et sa garde, plan
+  d'effacement (trois collections), `openapi.json`. Worktree `_wt-d-compta` en HEAD détachée sur `origin/dev`, gardé
+  pour 1204 → 1206.
+- **`auth-service` (prêté par B à D) — STORY-1203 (2026-12-08)** : `comptabilite:regle:gerer` (associé, collaborateur),
+  `comptabilite:regle-cabinet:gerer` (associé), hors du jeton ; #69, `dev` `3dd7995`. À rendre avec le reste du prêt.
 - **`prospera-comptabilite-service` (dossier de D `src/import-ecritures`) — STORY-1173 livrée (2026-12-02)** : #40,
   `dev` `f3db4eb`. Fichiers de B touchés (D-L8-1, annoncés #1225) : `app.module.ts`, manifeste 0.18.0 et sa garde,
   plan d'effacement (`imports_d_ecritures`). Worktree `_wt-d-compta` gardé pour 1203 → 1206, en HEAD détachée sur
@@ -1179,6 +1196,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ B (08/12, STORY-1203) : recopie du manifeste `comptabilite` 0.23.0 au catalogue** (deux droits :
+  `comptabilite:regle:gerer`, `comptabilite:regle-cabinet:gerer` ; quatre lectures `GET …/regles-d-affectation` du
+  cabinet et du dossier) — ouverte, SHA `dev` `1750ad6` donné à B (`moneyvibes-apps-6a`). `module.manifest.spec` de la
+  comptabilité rouge jusque-là.
 - **→ B (08/12, STORY-1182) : recopie du manifeste `missions` 0.4.0 au catalogue** (deux lectures neuves :
   `GET /api/v1/cabinet/temps/a-facturer`, `GET /api/v1/cabinet/temps/taux` ; droits inchangés, `permission.enum.ts`
   inchangé) — ouverte, non bloquante (le service vit sur sa copie à l'octet).
@@ -1194,7 +1215,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   platform-catalog-service #133 (`dev` `fbb7fc3`).
 
 - **→ B (08/12, STORY-1189, ordre « z ») : `prospera-paiement-service` — n'ouvrir aucune Créance pour une vente d'une PME
-  cliente** — partie 1 **servie** (paiement #135, `dev` `950544e`) ; partie 2 (recopie) **ouverte**, SHA de ventes
+  cliente** — partie 1 **servie** (paiement #135, `dev` `950544e`) ; partie 2 (recopie) **servie** (comptabilité #54,
+  `dev` `c912e69`), SHA de ventes
   `41351fa` (ventes #23) donné à B (fiche STORY-1189, D-1189-2). La facture de la PME publie désormais
   `facturation.facture.emise@1` avec `dossierId` (votre contrat de 1143) ; son reste dû est tenu par `ventes`
   (D-1188-4, Q-D-53). `OuvrirLaCreanceDeLaFacture` ouvre une Créance pour tout fait lisible : prière d'écarter (journaliser,
@@ -1998,7 +2020,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-08, STORY-1203, avant le code)** — `prospera-comptabilite-service` (fichiers de B, D-L8-1 ; le
+- **FUSIONNÉ (2026-12-08 : comptabilité #55 `1750ad6`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1203, avant le code)** — `prospera-comptabilite-service` (fichiers de B, D-L8-1 ; le
   dossier `src/automatisation` est à D) : `src/app.module.ts` (un module, `AutomatisationModule`), `src/module.manifest.ts`
   et sa garde `module.manifest.spec.ts` (deux droits, quatre routes de lecture, **0.23.0** après 0.22.0 de 1145),
   `src/instance/effacement/plan-d-effacement.ts` (trois collections effacées avec l'organisation), `openapi.json`
@@ -2397,7 +2419,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-08, STORY-1203, avant le code) — les règles d'affectation du cabinet** (fiche `stories/STORY-1203.md`,
+- **PUBLIÉ (2026-12-08 : comptabilité #55 `1750ad6`, auth #69 `3dd7995`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1203, avant le code) — les règles d'affectation du cabinet** (fiche `stories/STORY-1203.md`,
   « Contrat », D-1203-1 → 13) : sous `/api/v1/cabinet/regles-d-affectation` (droit `comptabilite:regle-cabinet:gerer`,
   associé) et `/api/v1/dossiers/{d}/regles-d-affectation` (droit `comptabilite:regle:gerer`, associé et collaborateur) :
   `GET` (liste ; celle du dossier rend aussi les règles du cabinet de son référentiel, `auPlanDuDossier` et le refus),
@@ -3065,6 +3087,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Pièges rencontrés
 
+- **STORY-1203 (08/12)** : (1) **`DOCUMENT_SERVICE_URL`** est exigée par la configuration du socle de la comptabilité
+  (8 tests tombés avant toute assertion). (2) **Mutations rouges par la compilation** (`noUnusedLocals`, `unknown` d'un
+  `catch`) : 6 sur 36, réécrites en conditions fausses à l'exécution. (3) **Python en mode texte écrit des CRLF** :
+  `newline=''`, `--ignore-cr-at-eol`, `prettier`.
 - **STORY-1189 (08/12)** : (1) **une mutation qui rougit par la compilation** ne prouve pas l'assertion (P3 → P3b).
   (2) **Le redémarrage du poste (11:13) a tué les scripts `nohup`** : fichier de résultat vide, verrou pris avant le
   redémarrage orphelin ; repartir du fichier d'état du scratchpad. (3) `noUnusedLocals` : retirer une ligne laisse

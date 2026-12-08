@@ -556,6 +556,16 @@ reserved_ranges:
       La facture de la PME publie facturation.facture.emise@1 portant son dossier, son client, ses lignes (nature) et sa
       TVA ; natureDesVentes à l'ouverture ; commande écarte une vente de dossier client ; paiement l'écarte (B, #135).
       Node 25 unit 97/97, mutations pures 11/11 ; Node 24 et bout en bout : fiche. Suivante : STORY-1203.
+  - range: "STORY-1203"
+    status: "done"
+    owner: "Groupe D, lot 8 n° 20 — les règles d'affectation du cabinet (prospera-comptabilite-service, dossier src/automatisation ; auth-service prêté pour deux droits ; EPIC-281, 8 points)"
+    source_doc: "prospera-stories/stories/STORY-1203.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-08 — prospera-comptabilite-service#55 (dev 1750ad6), auth-service#69 (dev 3dd7995) ; annonce
+      avant le code (docs #1343). Règles d'affectation données (tiers, mots du libellé, fourchette HT → compte, TVA, axe),
+      portée cabinet ou dossier, rang unique, versions en ajout seul, compte au plan ; moteur pur pour 1204 ; manifeste
+      0.23.0 (recopie → B ouverte). Node 25 61 tests, mutations 37/37 ; Node 24 unit 1986, socle 8/8. Suivante : STORY-1204.
   - range: "STORY-1181"
     status: "done"
     owner: "Groupe D, lot 8 n° 10 — le temps passé, par collaborateur, par dossier et par mission, et le budget d'heures (prospera-cabinet-service, dossier temps sous la garde de missions ; auth-service prêté pour deux droits ; EPIC-279, 8 points)"
