@@ -4,6 +4,8 @@
 
 ## État
 
+- **Programme sans Dev A, S5 → S14 (08/12, à valider par l'utilisateur)** : `coordination/PLAN-SANS-DEV-A-S5-S14-2026-12-08.md`. Ordre : cabinet, puis assurance, puis le reste. Lot 9 de C proposé : `prospera-sinistres-service` (rendu par D), 205 → 213, 216, recette de la démo de l'assurance (≈ 245 pts), dès la fusion de l'écran 159 et de PRA-10.
+
 ### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
 
 - **STORY-1090, suite (hors plan, demande de D en 1182, FE-174) — DONE le 08/12 : prospera-cabinet-service #7, `dev`
