@@ -736,6 +736,14 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-08 — PRA-07 : la maquette des bandeaux de la coque est à valider** (règle « Maquette d'abord »). Vue
+  « Coque · bandeaux et essai » du prototype cumulatif, Artifact https://claude.ai/artifact/FEn4wbM4pYPJYJ3uqLoBgp
+  (version `1796738176-23ca`) : les douze bandeaux d'AD-7 au style du prototype (icône, titre, texte ; alerte, attention,
+  information), leurs destinataires (membre, administrateur, DG), la marque d'essai (bandeau, bordure et titre `[ESSAI]`,
+  violet `#6d28d9` à valider), `<Ecriture>` (« Nouvel article » désactivé en lecture seule), l'export hors garde,
+  `<ProtectionObjet>` (historique, montant à saisir, en attente, ligne de la source). Code prêt sur `prospera-app`
+  `pra-07` (`b3529c6`), sans PR : la suite reprend après la validation.
+
 - **❓ 2026-12-08 — FE-179 : une maquette avant le code ?** **Choix par défaut appliqué : non** (Q-PO-179-1) : aucun
   écran neuf, écrans d'état et bandeaux repris de la coque. Le menu pendant la lecture de l'état : l'entrée reste
   (Q-PO-179-2). La lecture seule bouton par bouton et l'Administration du cabinet : fiche suivante d'EPIC-159 (Q-PO-179-3).
