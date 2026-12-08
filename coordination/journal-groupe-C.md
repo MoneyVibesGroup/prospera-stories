@@ -6,6 +6,19 @@
 
 ### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
 
+- **STORY-1225 (hors plan, demande de B en 1163) — DONE le 08/12 : prospera-fiscal-service #107, `dev` 786e0d4.** Le
+  livrable de la DSF remplit « Résultat fiscal » (23 cases, 10 → 170) et « Liquidation IS_IR_MP » (A → L, plus total des
+  acomptes, solde à verser ou crédit) depuis `liasse.etatsFiscaux` de la version figée : paquet `TG` × `DSF` **1.4** (la
+  1.3 + 38 cases, construit par le script ; 1.3 archivée), correspondance 1.4 (deux `ETAT`, contrôles E18 et E21 couverts
+  par `RESULTAT_FISCAL_ARTICULE` / `RESULTAT_FISCAL_LIQUIDE`, verdicts relayés), guidage DSF **1.1**. `montantN` à `null`
+  ⇒ case vierge motivée ; états `NON_PRODUITS` ou absents ⇒ cases vierges, motif de bilan relayé, feuilles en
+  `nonModelisees` au décompte. Contrat de bilan recopié de `1e3c7f4` (`contrat-bilan/`, `ORIGINE.json`). Aucun taux,
+  aucun fait, aucun droit, manifeste `declarations` inchangé (pas de recopie au catalogue). Preuves : E18 et E21 `VRAI`
+  sur le classeur évalué ; Node 24 : 4 744 tests, e2e 172 ; mutations 39/39 ; tsc, lint, build. D-1225-1 → 9. Verrou :
+  00:08 → 00:16, 00:50 → 00:54, 01:04 → 01:12 ; rendu, aucun conteneur `grp-c`. Écart de description `solde` (« signé »)
+  signalé à B (D-1225-9). Pièges : sur ce poste, les assets JSON en CRLF font rougir localement les empreintes des
+  paquets archivés et des formulaires (Node 24 en Docker, sur octets LF, est la référence).
+
 - **STORY-1226 (hors plan, unité U1 du relevé) — DONE le 08/12 : prospera-cabinet-service #4, `dev` 35e5032.** Le budget
   d'heures de la mission (`budgetMinutes` au brouillon ; `PUT …/budget-heures` par l'associé jusqu'à la signature ; repris
   par l'avenant) et l'encaissé HT des honoraires (`encaisseHT` dans chaque vue de facture ; port `EncaissementsHtService`
@@ -539,6 +552,9 @@ seulement.
   `GET /api/v1/sinistres/dossiers/{id}/evaluations`). Même remarque que ci-dessus. — ouverte
 
 ## Réponses aux demandes reçues
+
+- **← B (1163) : servie** (08/12, STORY-1225, prospera-fiscal-service #107, `dev` 786e0d4) : « Résultat fiscal » et
+  « Liquidation IS_IR_MP » remplies depuis la liasse figée (paquet `TG` × `DSF` 1.4), E18 et E21 couverts.
 
 - **← A (30/11, bloc FE-173 → FE-178 + AP-63) point 4 : servie** (08/12, STORY-1226, prospera-cabinet-service #4,
   `dev` 35e5032) : `budgetMinutes` sur la mission ; ligne `TEMPS` déjà servie par 1090 (D-1090-16) ; encaissé HT pour la

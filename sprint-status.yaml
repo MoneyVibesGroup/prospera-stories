@@ -328,12 +328,15 @@ reserved_ranges:
       D-1211-1 → 19. Node 24 : 376 suites, 5 292 tests (5 290 passés, 2 ignorés d'origine) ; conformité MongoDB 22/22 ; recette grp-c 34/34 ; journal 0 ; mutations
       64/65 + 1 équivalente. Lot 8 de C fini : 23/23.
   - range: "STORY-1225"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe C, hors plan (demande de B en STORY-1163, confiée par l'utilisateur le 2026-12-07) — le livrable de la DSF remplit « Résultat fiscal » et « Liquidation IS_IR_MP » depuis la liasse figée : paquet TG × DSF v1.4, contrôles E18 et E21 repris de bilan-service (prospera-fiscal-service ; 5 points)"
     source_doc: "prospera-stories/stories/STORY-1225.md"
     reserved_on: "2026-12-07"
     note: >-
-      Réservée par sa fiche (plafond vu : STORY-1224). Annonce « ⚠ Contrats » avant le code.
+      🏁 DONE le 2026-12-08 — prospera-fiscal-service#107 (dev 786e0d4) ; annonces « ⚠ Contrats » (#1308) et « ⚠ Communs » (#1315)
+      avant le code et la fusion. Demande de B en 1163 servie : paquet TG × DSF 1.4 (la 1.3 + 38 cases fiscales, 1.3 archivée),
+      correspondance 1.4 (deux ETAT, E18 et E21 couverts), guidage DSF 1.1 ; contrat de bilan recopié (1e3c7f4, ORIGINE.json).
+      D-1225-1 → 9. E18 et E21 VRAI sur le classeur évalué ; Node 24 : 4 744 tests + e2e 172 ; mutations 39/39 ; tsc, lint, build.
   - range: "STORY-1227"
     status: "in-progress"
     owner: "Groupe C, hors plan (unité U2 du relevé des demandes, demande de B du 01/12, STORY-1142 D-1142-5 et D-1142-8) — bump syscohada-revise@2.5 de bilan-service : 2394, 2395, 2398 en AL (2393 y reste, texte p. 1049) ; 687 hors de RN et du plan (p. 265, p. 1050) ; nouveaux octrois seulement"

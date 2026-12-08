@@ -1,7 +1,8 @@
 # STORY-1225 : Le livrable de la DSF remplit « Résultat fiscal » et « Liquidation IS_IR_MP » depuis la liasse figée
 
-Status: in-progress (2026-12-07, groupe C, hors plan : demande de B « → C (02/12, STORY-1163) », confiée par
-l'utilisateur après la fin du lot 8 de C). Fiche écrite juste avant le code.
+Status: done (2026-12-08, groupe C, hors plan : demande de B « → C (02/12, STORY-1163) », confiée par
+l'utilisateur après la fin du lot 8 de C ; `prospera-fiscal-service` #107, `dev` `786e0d4`). Fiche écrite juste avant le
+code (annonce « ⚠ Contrats » : stories #1308 ; « ⚠ Communs » : #1315).
 
 **Service :** `prospera-fiscal-service` (à C en entier ; dossier `depots` à D, non touché) · **Points :** 5
 **Dépend de :** STORY-1163 de B (bilan #212, `dev` `cb4f08a` : `liasse.etatsFiscaux` scellé au figement,
@@ -50,6 +51,12 @@ de résultat = case 10) et E21 (case 170 = case E) sans couverture. Le cabinet r
   les totaux que `balance-service` produit.
 - **D-1225-6 — La transcription des postes fiscaux** (« aucun montant perdu sans bruit », revue C1 de 537) ne se juge
   que sous un paquet qui modélise les états fiscaux : sous la v1.0 → 1.3, ces feuilles restent au cabinet.
+- **D-1225-8 — Preuve de bout en bout par les e2e, sans gate `grp-c`.** Aucun appel, aucun module, aucune dépendance,
+  aucun Dockerfile neufs : le comportement neuf est pur (lecture d'un document déjà lu, plan du livrable, décompte). Les
+  e2e Node 24 du livrable, de la complétude, des échéances et du dépôt (le format actif y est observé) en tiennent lieu.
+- **D-1225-9 — Écart de description signalé à B, pas contourné.** `SyntheseFiscaleLiasseDto.solde` est décrit « signé »
+  par `bilan-service`, alors que `balance-service` le publie en valeur absolue avec `sens` : la lecture prend `|solde|`
+  et `sens`, juste dans les deux cas ; B est prévenu.
 - **D-1225-7 — Le guidage DSF 1.1** = le 1.0 qui guide aussi la v1.4 (un seul guidage actif par couple) ; le 1.0 archivé.
 
 ## Contrats
@@ -60,4 +67,45 @@ livrable (cases fiscales). Aucun fait, aucun droit, manifeste `declarations` inc
 
 ## Livraison
 
-(à compléter)
+**Code** (`prospera-fiscal-service` **#107**, un commit `39866f5`, rejoué sur `dev` en **`786e0d4`**, arbre identique) :
+- `contrat-bilan/` — **copie du contrat consommé** : extrait de `openapi.json` de `bilan-service@1e3c7f4` (dev, après
+  CORRECTIFS-6 ; contrat de 1163, bilan #212 `cb4f08a`) — `EtatsFiscauxLiasseDto`, `PosteFiscalLiasseDto`,
+  `ControleFiscalLiasseDto`, `SyntheseFiscaleLiasseDto`, `SourceFiscaleLiasseDto`, `PaquetFiscalLiasseDto`,
+  `ContenuEtatsFiscauxDto` et les propriétés `etats` / `etatsFiscaux` / `controles` qui les portent, objets recopiés
+  tels quels ; `ORIGINE.json` épingle le commit, le sha256 de la source (`a942396c…`) et celui de la copie (octets LF,
+  `.gitattributes` `-text`). Un test garde l'empreinte et confronte le vocabulaire lu à celui de la copie.
+- **Lecture stricte** de `liasse.etatsFiscaux` (`GET …/versions/:version`) et de `etatsFiscaux` + `etats.RESULTAT_FISCAL` /
+  `LIQUIDATION_IS` (`…/contenu`) : statut, état, catégorie, verdict hors vocabulaire, case mal formée ou en double,
+  montant non entier, écart non fini ⇒ `502 LIASSE_AMONT_INVALIDE`. Absent ⇒ `null` (version figée avant 1163).
+- **Grammaire des postes** : `RESULTAT_FISCAL|<case>|montantN` (case `10` → `170`), `LIQUIDATION_IS|<lettre>|montantN`,
+  `PAIEMENT_IS|totalAcomptes|soldeAVerser|creditImpot`.
+- **Livrable** (`etats-fiscaux-livrable.ts`, pur) : valeur lue telle quelle, ou `NON_PRODUIT` avec motif (`null`, case
+  absente, états `NON_PRODUITS` avec le motif de bilan, états absents, synthèse absente, sens hors vocabulaire) ;
+  contrôle fiscal bloquant non satisfait ⇒ `LIASSE_EN_ANOMALIE` ; poste fiscal non nul sans case ⇒
+  `LIASSE_NON_TRANSCRIPTIBLE` — les deux seulement sous un paquet qui modélise les états fiscaux (D-1225-6).
+- **Paquet `TG` × `DSF` 1.4** (`sha256:dc4bf5b1…`), construit par le script : la 1.3 à l'octet, plus 38 cases
+  (23 « Résultat fiscal » D6 → D56, 12 « Liquidation IS_IR_MP » H9 → H20, 3 de paiement H28 → H30), ancres de code et de
+  libellé ; le script échoue si une case codée n'est pas de saisie ou si le compte n'est pas 23 / 12. La 1.3 archivée.
+  Correspondance de complétude 1.4 : deux feuilles `ETAT`, contrôles 3 (`RESULTAT_FISCAL_ARTICULE`) et 4
+  (`RESULTAT_FISCAL_LIQUIDE`), motifs 5 et 6 réécrits. **Guidage DSF 1.1** (`sha256:e36ce44a…`, guide 1.3 et 1.4), 1.0
+  archivé.
+- **Complétude** : feuille fiscale `produites` si `PRODUITS` (cases `null` nommées au motif), sinon `nonModelisees` avec
+  le motif de `bilan-service`. OpenAPI : deux descriptions (cliché régénéré).
+- Attentes des specs et e2e qui observent le format actif passées à 1.4 / guidage 1.1, dont trois fichiers de test du
+  dépôt (`depots-declaration.e2e-spec.ts`, `rejets-depot.service.spec.ts` ; annoncé à D).
+
+**Preuves** :
+- Le classeur réel rempli depuis une liasse à états fiscaux, **formules évaluées** : `'Contôle de Cohérence'!E18` et `E21`
+  rendent `VRAI` ; cases `null` vierges ; lignes libres et acomptes par échéance non touchés ; `NON_PRODUITS` ⇒ 38 cases
+  vierges, motif relayé, le reste du classeur identique ; contrôle bloquant en anomalie ⇒ refus.
+- Paquet 1.4 régénéré à l'octet (spec), correspondance vérifiée contre lui ; AC-7 ré-épinglé (`e43c304e…` : liasse sans
+  états fiscaux, seules les propriétés de format changent ; chaque case non produite relue vierge).
+- **Node 24 (Docker, verrou 00:08 → 00:16)** : 311 suites, 4 744 tests passés, 4 attentes à mettre à jour (manifeste à
+  cinq DSF, cases fiscales motivées dans les cas de revue), corrigées puis rejouées seules ; **e2e Node 24** (verrou 00:50 → 00:54 et 01:04 → 01:12) : échéances, complétude,
+  dépôt, livrable — 4 suites, 172 tests, une attente d'en-tête (`TG/DSF@1.4`) corrigée entre les deux passes.
+- **Mutations 39/39 tuées** (lecteur, livrable, décompte, grammaire, branchement du planificateur ;
+  `mutations-1225.mjs`) : deux survivantes au premier passage (paquet mixte, écart infini), tests ajoutés, rejouées.
+- tsc, lint des fichiers touchés et build : verts.
+
+**Hors périmètre, dit** : acomptes par échéance (H24 → H27) ; lignes libres des autres réintégrations et déductions ;
+la sévérité des contrôles fiscaux n'est pas relue (catégorie et verdict suffisent).
