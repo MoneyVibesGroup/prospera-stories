@@ -651,6 +651,13 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-08, suite de STORY-1090 (demande de D en STORY-1182, FE-174) — `prospera-cabinet-service`, annoncé AVANT le
+  code.** `PUT /api/v1/cabinet/dossiers/{d}/factures/{f}` sur un brouillon d'origine `TEMPS` avec `lignes` : **409
+  `LIGNES_AU_TEMPS_NON_MODIFIABLES`** (`details.origine = 'TEMPS'`). Sans `lignes`, l'échéance et l'adresse restent
+  modifiables ; la suppression du brouillon reste libre (204, elle libère les temps, D-1182-8). Aucune route, aucun droit,
+  aucun fait ; manifeste `missions` inchangé (D le porte à 0.4.0 dans 1182). Fiche : `STORY-1090.md`, « Suite (2026-12-08) »,
+  D-1090-24 → 26. **→ D** : à lire.
+
 - **2026-12-08, STORY-1228 (hors plan, unité U4 : demande de D du 27/11, Q-D-35) — paquet fiscal Togo 2026, annoncé
   AVANT le code.** Les entrées de `catalogueObligations` gagnent une clé facultative `comptes`, une référence
   `{ ref, filtre?, champ? }` vers des comptes que le paquet publie déjà : `TVA` → `tva.declaration.comptes`,
