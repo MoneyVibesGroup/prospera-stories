@@ -9,6 +9,11 @@
 
 ### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
 
+- **PRA-07 (coque, décision de l'utilisateur du 08/12) — DONE le 08/12 : prospera-app #7, `dev` `fb6525e`.** Bandeaux
+  d'AD-7, `<Ecriture>`, actions hors garde, `<ProtectionObjet>`, fraîcheur ; ruban « Mode démo » (maquette validée le 08/12).
+  → C (PRA-08) : monter `<RubanDemo />` et `<PrefixeModeDemo />`, puis passer `COQUILLE_MONTEE` à `true`. PRA-09 et
+  PRA-10 (à C depuis le 08/12) peuvent employer `<Ecriture>`.
+
 - **FE-179 (hors plan, écran d'EPIC-159, décision de l'utilisateur du 08/12) — fiche écrite avant le code le 08/12.**
   `prospera-frontend-expert-comptable` (dépôt de A), branche `fe-179` : l'app lit l'état publié par la vraie route au lieu
   des entitlements, types générés depuis la copie de `contrat-etat-publie-v1.1`, matrice partagée, menu, garde, bandeaux
@@ -737,7 +742,7 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
-- **❓ 2026-12-08 — PRA-07 : la maquette des bandeaux de la coque est à valider** (règle « Maquette d'abord »). Vue
+- **✅ 2026-12-08 — PRA-07 : maquette validée par l'utilisateur le 08/12** (ruban « Mode démo » sous PROSPERA, préfixe du titre sur téléphone, bandeaux rouge, ambre et orange ; version `1796747456-0e80`). ~~À valider~~ : (règle « Maquette d'abord »). Vue
   « Coque · bandeaux et essai » du prototype cumulatif, Artifact https://claude.ai/artifact/FEn4wbM4pYPJYJ3uqLoBgp
   (version `1796738176-23ca`) : les douze bandeaux d'AD-7 au style du prototype (icône, titre, texte ; alerte, attention,
   information), leurs destinataires (membre, administrateur, DG), la marque d'essai (bandeau, bordure et titre `[ESSAI]`,
