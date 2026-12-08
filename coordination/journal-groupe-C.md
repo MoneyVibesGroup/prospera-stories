@@ -9,6 +9,12 @@
 
 ### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
 
+- **PRA-08 (coque) — DONE le 08/12 : prospera-app #8, `dev` `7ca78d8`.** La coque reprend l'« Espace applicatif »
+  du prototype (barre latérale et barre du haut de l'app du cabinet ; captures côte à côte `frontend-stories/captures/PRA-08/`),
+  ruban « Mode démo » de PRA-07 monté (ses 4 e2e verts), habillage AD-13, contrat d'emplacement AD-16, accueil.
+  Q-PO, défauts appliqués : navigation à l'orange Prospera, `instance` = « Administration » sous « Réglages », « Bonjour »
+  sans nom, icône générique de module. **Budget de `/accueil` rebasé à 214 655 octets gzip (mesure 195 140), à confirmer.**
+  Fichiers de A dits dans la PR (`menu.tsx`, `matrice.test.tsx`, `icones.ts`, `fr.json`, `layout.tsx`). Débloque PRA-10 (tuiles).
 - **PRA-07 (coque, décision de l'utilisateur du 08/12) — DONE le 08/12 : prospera-app #7, `dev` `fb6525e`.** Bandeaux
   d'AD-7, `<Ecriture>`, actions hors garde, `<ProtectionObjet>`, fraîcheur ; ruban « Mode démo » (maquette validée le 08/12).
   → C (PRA-08) : monter `<RubanDemo />` et `<PrefixeModeDemo />`, puis passer `COQUILLE_MONTEE` à `true`. PRA-09 et
