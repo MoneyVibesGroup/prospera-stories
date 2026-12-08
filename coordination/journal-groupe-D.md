@@ -518,10 +518,26 @@
     → A (information) : types de FE-173 depuis l'OpenAPI vivant de `cabinet-service`.
   - **Suivante : STORY-1182** (la facture au temps passé ; `_wt-d-cabinet`).
 
+- **STORY-1189** ✅ — les ventes de la PME arrivent dans la comptabilité de son dossier (`prospera-ventes-service`,
+  worktree `_wt-d-ventes`) : ventes **#23** (`dev` **`41351fa`**) ; fiche `stories/STORY-1189.md` (D-1189-1 → 7, Q-D-55),
+  annoncée avant le code (#1321). Chaque facture émise de la PME publie `facturation.facture.emise@1` dans la
+  transaction de son numéro (dossier, client, lignes et nature, TVA par taux, `tiersId` `pme:<clientCle>`) ;
+  `natureDesVentes` réglée par l'associé à l'ouverture ; `commande` écarte un fait qui porte `dossierId`.
+  - **Preuves** : Node 25 unitaires 97/97, mutations pures 11/11 ; **Node 24** (Docker, image `base`, MongoDB 7 en jeu de répliques) : unitaires 887/887, e2e 32/32, build ok (6cfde2a) ; intégration 230/231, le rouge (`devis-pme-http`, attente pas à jour : nature `null` sur les lignes d'un devis sans `natureDesVentes`) corrigé par 058084d, puis les 4 suites PME 25/25 ; mutations du service 5/5 rouges sur assertion (S1 aucun fait, réécrite pour compiler ; S3 nature non figée ; S4 nature non réglée ; S5 changement de nature jugé inchangé ; S6 vue sans nature).
+    Bout en bout : le vrai consommateur de 1143 de la comptabilité (`dev` `8d0e769`, image de vérification de B, Kafka KRaft et MongoDB 8 réels) lit les faits produits par `ventes` : **4/4** — AC-6 écriture FLUX proposée, complète, au brouillard VE (411 = TTC 997 100, 7011 845 000, **4431** 152 100) et client au tiers ; AC-3 sans nature : incomplète (`IMPUTATION_A_CHOISIR`) ; rejeu : aucune seconde écriture ; AC-5 autre dossier : rien ici. (Premier passage 3/4 : la spec attendait 4432, erreur de la spec corrigée ; B ne change rien.)
+  - **Verrou Docker** : trois passages par script autonome (12:05 final, 12:11 int, 12:26 mut), chacun sous 30 min ; rendu par le `trap` à zéro conteneur `grp-d` (dernier rendu 12:28).
+  - **Demandes** : → B ordre « z » partie 1 **servie** (paiement #135, `dev` `950544e`) ; partie 2 (recopie des deux
+    schémas dans `contrat/consommes/` de la comptabilité) **ouverte**, SHA de ventes `41351fa` donné à B.
+  - **Suivante : STORY-1203** (l'automatisation de la saisie, `_wt-d-compta`).
+
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Dépôts tenus
 
+- **`prospera-liaison-assureur-service` (reçu de C le 2026-12-08, unité U3, D-984-10)** : `dev` `5ba3256` (#9), `main`
+  `e039a7a` ; port 3410 ; manifeste `liaison-assureur` 1.0.0 ; « Rebase and merge » seul. Dans `prospera-plateforme`,
+  le dossier `contrats/assurance/` passe aussi à D (`dev` `2c96703`) ; **C garde `champs-sensibles/` et
+  `classification-sante/`**. Checkout du poste ancien (`dev` local `3a2a6f0`) : `git fetch` avant tout.
 - **Lot 7 (D-L7-1, ouvert par C le 2026-11-25, constaté au rituel de 560)** : `prospera-fiscal-service` (3012),
   **partagé par dossier avec C**. Dossiers de D : `src/modules/` (et `application/`, `domain/`, `adapters/` du même
   nom) `depots`, `livrables-depot`, `paquets-depot`, `completude-depot`, `remuneration`, `coffre-secrets` (560). Le
@@ -554,6 +570,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Passations
 
+- **← C (2026-12-08, unité U3, D-984-10) : `prospera-liaison-assureur-service` et `contrats/assurance/` de la plateforme
+  — REÇUE** (journal de C, « Passations », main b00b7b1). Aucune PR ouverte, aucune pile, `_wt-c-liaison` supprimé.
+  Ouverts emportés : **D:1450** (C-14 depuis `sinistres.evaluation.arretee@1`), **D:1550** (annexe E, générateur
+  `contrats/assurance/demo/`), la copie de la garde (B:1249) — hors lot 8, aucune story placée. Pièges : Kafka natif
+  sous Node 24 (`--ignore-scripts` pour les unitaires purs sous Node 25), export LF avant image, schémas copiés à
+  l'octet depuis la plateforme (D-984-7), `LIAISON_TROUSSEAU` requis.
+- **→ B (2026-12-08) : `dossier-service` RENDU À B** à `origin/dev` **`020a8c8`** (dossier #73 de B : ligne
+  `syscohada-revise@2.5` du miroir, demande 1227 de C, avec le paquet fiscal Togo de C 1228 et TG × DSF v1.4).
+  `_wt-d-dossier` retiré. Les communs que D y a touchés pendant le prêt sont dits plus bas (#66, #68).
 - **`auth-service` (prêté par B à D) — demande de C (STORY-1208) servie (2026-12-02)** : #66, `dev` `5173e39` —
   `parrainage:gerer` au catalogue de la plateforme, rôle système neuf `PLATFORM_SALES` (seed). **Fichier commun** :
   `src/common/rbac/permission.enum.ts` (copie à l'octet dans kyc, catalogue, admin-panel : recopie → B) ; et
@@ -1158,10 +1183,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `permission.enum.ts` (auth `96c37f5`) — servie** : platform-catalog-service #132 (`dev` `86de842`) ; `permission.enum.ts`
   déjà identique (auth #68 n'a touché que `droits-hors-jeton.ts`), aucune PR kyc ni admin-panel.
 - **→ B (07/12, demande de C STORY-1211) : recopier le manifeste `notification` 1.4.0 au catalogue**
-  (`manifestes/notification.manifest.ts` : `consomme` + `paiement.abonnement.prolonge@1`) — **ouverte**.
+  (`manifestes/notification.manifest.ts` : `consomme` + `paiement.abonnement.prolonge@1`) — **servie** par B :
+  platform-catalog-service #133 (`dev` `fbb7fc3`).
 
-- **→ B (08/12, STORY-1189) : `prospera-paiement-service` — n'ouvrir aucune Créance pour une vente d'une PME
-  cliente** — **ouverte** (fiche STORY-1189, D-1189-2). La facture de la PME publie désormais
+- **→ B (08/12, STORY-1189, ordre « z ») : `prospera-paiement-service` — n'ouvrir aucune Créance pour une vente d'une PME
+  cliente** — partie 1 **servie** (paiement #135, `dev` `950544e`) ; partie 2 (recopie) **ouverte**, SHA de ventes
+  `41351fa` (ventes #23) donné à B (fiche STORY-1189, D-1189-2). La facture de la PME publie désormais
   `facturation.facture.emise@1` avec `dossierId` (votre contrat de 1143) ; son reste dû est tenu par `ventes`
   (D-1188-4, Q-D-53). `OuvrirLaCreanceDeLaFacture` ouvre une Créance pour tout fait lisible : prière d'écarter (journaliser,
   ne pas rejouer) un fait qui porte `dossierId` non nul. Et recopie à l'octet des deux schémas amendés
@@ -1270,7 +1297,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     aucune instance au paquet Togo. 562 se livre sur un double du paquet ; rien ne l'attend.
 
 - **→ C (2026-11-27, STORY-337) : information, non bloquante — relier chaque obligation du catalogue du paquet à ses
-  comptes, si le PO le veut (Q-D-35).** Le rapprochement des pièces lit les comptes que le chemin nomme (le moteur, depuis
+  comptes, si le PO le veut (Q-D-35).** — **répondue par C (08/12, STORY-1228) : oui** (voir Q-D-35). Le rapprochement des pièces lit les comptes que le chemin nomme (le moteur, depuis
   `tva.declaration.comptes`) : seule la TVA en a. Le paquet publie d'autres comptes (`provisions.comptes`, les comptes
   de la TPU, `taxes.types[].compteComptable`), mais aucune entrée de `catalogueObligations` ne désigne les siens ; D ne
   les relie pas dans le code (D-337-2). Si le PO répond oui à Q-D-35, une référence par entrée (par exemple `comptes: {
@@ -1780,6 +1807,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Réponses aux demandes reçues
 
+- **← C (08/12, STORY-1227) : miroir des paquets de `dossier-service`, `syscohada-revise@2.5` — servie par B** :
+  prospera-dossier-service **#73**, `dev` **`020a8c8`** (B l'a faite dans sa PR, après sa recopie @2.5 dans balance ;
+  fiche STORY-1227, main 393f1b8). Rien à faire chez D ; `dossier-service` rendu à B (« Passations »).
+- **← C (08/12, STORY-1228 ; fiscal #108 `dev` 7195615, balance #201 `dev` 1ae2929) : Q-D-35 répondue « oui »** —
+  `catalogueObligations.entrees[].comptes` `{ ref, filtre?, champ? }` publié pour TVA, IS_ACOMPTE, TAF/TCA,
+  TPU/TPU_ACOMPTE ; DSF, IRPP_DECLARATION, RSH restent `COMPTES_NON_PUBLIES` ; lecture
+  `resoudre(contenu, entree.comptes, estComptesPublies)`. Fiscal est à C : rien à coder chez D.
 - **← B (08/12, STORY-1191) : `centrale-service` appelant de la route directe et modèle `instance-silence` — servie** : prospera-notification-service **#106**, `dev` **`087ac2a`** ; jeton = entrée `centrale-service:<jeton ≥ 32>` de `JETONS_DE_SERVICE` (variable de la centrale : `CENTRALE_NOTIFICATION_JETON`). B prévenu par message.
 - **← C (07/12, STORY-1211, plan §6) : `notification` consomme `paiement.abonnement.prolonge@1` et prévient le
   parrain et le filleul — servie** : prospera-notification-service **#105**, `dev` **`f983527`** (D-1211-notif-1 → 6,
@@ -1957,7 +1991,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
-- **ANNONCÉ (2026-12-08, STORY-1189, avant le code)** — `prospera-ventes-service` (D titulaire) : contrat
+- **FUSIONNÉ (2026-12-08 : ventes #23 `41351fa`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1189, avant le code)** — `prospera-ventes-service` (D titulaire) : contrat
   `contrat/schemas/facturation.facture.emise.json` et `facturation.avoir.emis.json` (ajouts facultatifs : `dossierId`,
   `client`, `lignes[]`, `tva[]`, `nature`) ; `facturation_pme` + `natureDesVentes` (champ Mongoose, aucune migration) ;
   lecteur `commande/credit/faits-lus.ts`. Aucun manifeste (facturation reste 1.3.0), aucune dépendance, aucun
@@ -2342,7 +2376,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-08, STORY-1189, avant le code) — les ventes de la PME portent son dossier** (fiche
+- **PUBLIÉ (2026-12-08 : ventes #23 `41351fa`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1189, avant le code) — les ventes de la PME portent son dossier** (fiche
   `stories/STORY-1189.md`, « Contrat », D-1189-1 → 7, Q-D-55 ; contrat de 1143 de B) : chaque facture émise de la PME
   publie `facturation.facture.emise@1` dans la transaction de son numéro, avec les ajouts **facultatifs** `dossierId`,
   `client { nom, nif }`, `lignes[]` (`articleId: null`, `nature`) et `tva[]` ; `tiersId` `pme:<clientCle>`,
@@ -2737,7 +2771,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 - **Q-D-35 (2026-11-27, STORY-337) — Quels comptes rapprocher pour une obligation dont le moteur ne nomme pas les
   comptes ?** Seule la TVA a ses comptes nommés aujourd'hui (`443`, `445`, par le moteur). **Choix par défaut**
   (D-337-2) : rien n'est inventé ; ces obligations rendent `COMPTE_PERIODE` / `COMPTES_NON_PUBLIES`. Si oui : C relie
-  chaque entrée du catalogue du paquet à ses comptes, et 337 les lit (→ C, « Demandes »).
+  chaque entrée du catalogue du paquet à ses comptes, et 337 les lit (→ C, « Demandes »). **Répondue « oui » (08/12,
+  C, STORY-1228)** : voir « Réponses aux demandes reçues ».
 
 - **Q-D-34 (2026-11-27, suite de STORY-335) — Le manifeste `declarations` doit-il publier ses faits ?** Son `publie`
   (C5) ne porte ni `fiscal.depot.piece-archivee` (suite de 335) ni `fiscal.obligation.alerte-echeance` (318) ; il n'a pas
@@ -2991,6 +3026,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Pièges rencontrés
 
+- **STORY-1189 (08/12)** : (1) **une mutation qui rougit par la compilation** ne prouve pas l'assertion (P3 → P3b).
+  (2) **Le redémarrage du poste (11:13) a tué les scripts `nohup`** : fichier de résultat vide, verrou pris avant le
+  redémarrage orphelin ; repartir du fichier d'état du scratchpad. (3) `noUnusedLocals` : retirer une ligne laisse
+  un import inutilisé, la mutation ne compile pas (S1) : la neutraliser par `void …`. (4) TVA facturée : la
+  comptabilité crédite 4431 pour des MARCHANDISES, 4432 pour des prestations ; une attente de preuve se lit dans le
+  code du consommateur (spec du socle corrigée).
 - **STORY-1188 (07/12)** : (1) **un banc qui double le service appelé ne prouve pas son contrat** : le canal `SMS`
   passait les bancs de 1186 et 1188 et rendait 400 sur la vraie `notification` (`sms` attendu) — la recette de bout
   en bout l'a trouvé. (2) **Une facture de banc sans adresse du client** : `409 MENTION_OBLIGATOIRE_MANQUANTE`.

@@ -1,6 +1,7 @@
 # STORY-1189 : les ventes de la PME arrivent dans la comptabilité de son dossier
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-08) — lot 8 de D, n° 19
+Status: done — livré le 2026-12-08 (prospera-ventes-service #23, `dev` `41351fa`) ; fiche et contrat annoncés avant
+le code (prospera-stories #1321) — lot 8 de D, n° 19
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 19. « Fini quand » : la PME est rattachée au dossier
 de son cabinet ; ses faits de facture, d'avoir et d'encaissement portent ce dossier ; 1143 et 1144 de B en font des
@@ -101,3 +102,43 @@ neuve à D sur ce dépôt chez A, B, C.
 - Le fait des paiements saisis de la PME et son écriture de trésorerie (D-1189-6, Q-D-55) ; les avoirs de la PME.
 - Une nature par ligne choisie par le dirigeant ; le contrôle de numérotation de la série de la PME (D-1189-7).
 - La facture du distributeur avec `lignes`, `tva`, `client` (sans dossier, la comptabilité ne la propose pas).
+
+## Livré (2026-12-08)
+
+- **prospera-ventes-service #23** (`dev` `41351fa`) : `src/modules/facturation/pme/fait-de-la-facture-pme.ts` (le fait
+  `facturation.facture.emise@1` de la facture de la PME : `dossierId`, `client { nom, nif }`, `lignes[]` avec `nature`,
+  `tva[]` par taux, `tiersId` `pme:<clientCle>`) écrit par `PmeService` dans la transaction du numéro (les quatre
+  chemins d'émission) ; `natureDesVentes` à l'ouverture de la PME (`PUT …/pme/{dossierId}`, `400 OUVERTURE_INVALIDE`
+  hors des sept natures de `nature-de-vente.ts`), figée sur les lignes ; types du fait amendé dans
+  `factures/faits.ts` ; `commande/credit/faits-lus.ts` écarte un fait qui porte `dossierId`
+  (AC-4). Schémas `contrat/schemas/facturation.facture.emise.json` et `facturation.avoir.emis.json` : ajouts
+  facultatifs (BACKWARD). Communs (annoncés) : les deux schémas. Aucun manifeste (facturation 1.3.0), aucune migration,
+  aucune dépendance, aucun Dockerfile, aucun droit.
+- **→ B, ordre « z »** : partie 1 **servie** (paiement #135, `dev` `950544e` : facture et avoir émis à `dossierId` non nul
+  écartés, aucune Créance) ; partie 2 (recopie à l'octet des deux schémas dans `contrat/consommes/` de la comptabilité)
+  **ouverte**, SHA de ventes `41351fa` donné à B.
+
+## Preuves
+
+- **Node 25** : unitaires 97/97 des suites touchées (5 suites), lint et `tsc` 0 ; mutations pures 11/11 rouges sur
+  assertion (P3 de compilation remplacée par P3b « tva vide ») ; contrat : `lireFaitDeVente` de la comptabilité (`dev`)
+  lit les deux faits produits par `ventes` (dossier, lignes et nature, TVA par taux, client).
+- **Node 24** (Docker, image `base`, MongoDB 7 en jeu de répliques) : unitaires 887/887, e2e 32/32, build ok (6cfde2a) ; intégration 230/231, le rouge (`devis-pme-http`, attente pas à jour : nature `null` sur les lignes d'un devis sans `natureDesVentes`) corrigé par 058084d, puis les 4 suites PME 25/25 ; mutations du service 5/5 rouges sur assertion (S1 aucun fait, réécrite pour compiler ; S3 nature non figée ; S4 nature non réglée ; S5 changement de nature jugé inchangé ; S6 vue sans nature).
+- **Bout en bout (AC-6)** : le vrai consommateur de 1143 de la comptabilité (`dev` `8d0e769`, image de vérification de B, Kafka KRaft et MongoDB 8 réels) lit les faits produits par `ventes` : **4/4** — AC-6 écriture FLUX proposée, complète, au brouillard VE (411 = TTC 997 100, 7011 845 000, **4431** 152 100) et client au tiers ; AC-3 sans nature : incomplète (`IMPUTATION_A_CHOISIR`) ; rejeu : aucune seconde écriture ; AC-5 autre dossier : rien ici. (Premier passage 3/4 : la spec attendait 4432, erreur de la spec corrigée ; B ne change rien.)
+- **Verrou Docker** : trois passages par script autonome (12:05 final, 12:11 int, 12:26 mut), chacun sous 30 min ; rendu par le `trap` à zéro conteneur `grp-d` (dernier rendu 12:28).
+
+## Pièges
+
+- **Une mutation qui rougit par la compilation** ne prouve pas l'assertion : P3 (retirer `tva`) cassait `tsc` ; P3b
+  (une `tva` vide) rougit sur l'assertion.
+- **Un redémarrage du poste tue les scripts `nohup`** sans laisser de trace : le fichier de résultat reste vide ; le
+  relancer depuis l'état du scratchpad (le verrou pris avant le redémarrage peut rester orphelin).
+- **`noUnusedLocals`** : retirer la ligne qui écrit le fait laisse l'import et `outbox` inutilisés, la mutation S1 ne
+  compilait pas (0 test) ; réécrite `void this.outbox; void faitDeLaFacturePme;`, elle rougit sur l'assertion.
+- **Le compte de TVA se lit chez le consommateur** : la comptabilité de B crédite **4431** (TVA facturée sur ventes) pour
+  des MARCHANDISES et **4432** pour des prestations ; la première version de la preuve du socle attendait 4432 (erreur de
+  la spec, pas de `ventes` ni de B).
+
+## Suivante
+
+STORY-1203 (l'automatisation de la saisie, `prospera-comptabilite-service`, `modules/automatisation`).
