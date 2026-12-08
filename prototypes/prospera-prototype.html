@@ -6943,6 +6943,21 @@
     .acq-slot > [data-taille] { grid-column: 1 / -1; }
     .acq-slot .tbl th, .acq-slot .tbl td { padding-left: 0.7rem; padding-right: 0.7rem; }
   }
+  /* PRA-08 · l'accueil de la coque DANS « Espace applicatif » (vue `app`) : le tableau de bord
+     (emplacement `accueil`, mêmes tuiles que la planche) sous le bonjour, et le ruban « Mode démo »
+     de PRA-07 sous le logo PROSPERA de la barre latérale. Grille : celle du code (4 colonnes dès
+     56rem de contenu, 2 dès 28rem, sinon 1). */
+  .app-tdb { container: apptdb / inline-size; margin-bottom: 1.4rem; }
+  @container apptdb (max-width: 56rem) { .app-tdb .acq-slot { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container apptdb (max-width: 28rem) {
+    .app-tdb .acq-slot { grid-template-columns: minmax(0, 1fr); }
+    .app-tdb .acq-slot > [data-taille] { grid-column: 1 / -1; }
+  }
+  /* Tiroir fermé (petit écran), le ruban ne se voit pas : le titre commence par « Mode démo · ». */
+  @media (max-width: 60rem) {
+    #appRoot[data-essai="1"] #pageTitle::before { content: "Mode démo · "; color: var(--orange-700); }
+    :root[data-theme="dark"] #appRoot[data-essai="1"] #pageTitle::before { color: var(--orange-400); }
+  }
 </style>
 
 <div class="ribbon">
@@ -7002,6 +7017,9 @@
             </svg>
             <span class="wordmark-text">PROSPERA</span>
           </div>
+          <!-- PRA-07 · le ruban « Mode démo » (AD-12), seulement dans un déploiement d'essai :
+               bascule « Mode démo » du tableau de bord de l'accueil. -->
+          <div class="cq-ruban" id="appRuban" hidden><a class="cq-demo" href="#" onclick="return false" title="Espace de démonstration : les données saisies ici ne sont pas réelles. Aller à l'espace réel">Mode démo</a></div>
           <div class="sb-cabinet">
             <span class="badge">CD</span>
             <span class="meta"><b>Cabinet Diallo &amp; Associés</b><span>Espace cabinet</span></span>
@@ -7238,6 +7256,28 @@
                   <h2 id="welcomeTitleCollab">Bonjour Kossi</h2>
                   <p class="welcome-sub">Bienvenue dans l'espace du <b>Cabinet Diallo &amp; Associés</b>. Votre accueil s'enrichira à mesure que des outils vous seront ouverts.</p>
                 </div>
+              </div>
+
+              <!-- ═══ PRA-08 · le tableau de bord de l'accueil = l'emplacement `accueil` (AD-16) ═══
+                   Chaque module ouvert y dépose ses tuiles (S, M ou L), triées par `ordre`. Sans
+                   tuile ouverte : `<EmplacementVide raison>`, jamais un « 0 ». Données fictives,
+                   calculées par le script de la planche « Coque · accueil et habillage ». -->
+              <div class="app-tdb" id="appTdb">
+                <div class="mod-intro">
+                  <div>
+                    <h2>Tableau de bord</h2>
+                    <p>Les tuiles des modules ouverts pour vous, dans l'ordre que chacun déclare</p>
+                  </div>
+                  <div class="states-demo" role="tablist" aria-label="Tableau de bord (démo)" data-app-tdb="acc" data-note>
+                    <button role="tab" data-v="tuiles" aria-selected="true">Tuiles S et M</button>
+                    <button role="tab" data-v="aucun-module" aria-selected="false">Vide</button>
+                  </div>
+                  <div class="states-demo" role="tablist" aria-label="Espace d'essai (démo)" data-app-tdb="demo" data-note>
+                    <button role="tab" data-v="0" aria-selected="true">Réel</button>
+                    <button role="tab" data-v="1" aria-selected="false">Mode démo</button>
+                  </div>
+                </div>
+                <section class="acq-slot" id="appSlot" aria-label="Tableau de bord" data-emplacement="accueil"></section>
               </div>
 
               <!-- ═══ FE-D00 · Point d'entrée du portefeuille ═══
@@ -47968,6 +48008,7 @@
       document.getElementById("acqFrame").dataset.w = S.w;
       document.getElementById("acqCap").textContent = S.w === "full" ? "Bureau : 4 colonnes, S prend 1 colonne et M en prend 2. Données fictives."
         : S.w === "768" ? "768 px : 2 colonnes ; le menu passe derrière le bouton à trois traits." : "360 px : une colonne, chaque tuile sur toute la largeur, aucun défilement horizontal.";
+      rendreApp();
       fermer();
     }
     var app = document.getElementById("acqApp"), ham = document.getElementById("acqHam");
@@ -47978,6 +48019,31 @@
     root.querySelectorAll("[data-acq]").forEach(function (g) {
       g.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || b.disabled) return; S[g.dataset.acq] = b.dataset.v; rendre(); });
     });
+    /* La même chose dans « Espace applicatif » (vue `app`) : la référence de la coque. */
+    var APP = { acc: "tuiles", demo: "0" };
+    function rendreApp() {
+      var tdb = document.getElementById("appTdb"); if (!tdb) return;
+      tdb.querySelectorAll("[data-app-tdb]").forEach(function (g) {
+        g.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", String(APP[g.dataset.appTdb] === b.dataset.v)); });
+      });
+      var v = VIDES[APP.acc];
+      document.getElementById("appSlot").innerHTML = v
+        ? '<div class="state empty acq-vide" role="status" data-raison="' + APP.acc + '"><span class="glyph">' + ico(v.g) + "</span><h3>" + v.t + "</h3><p>" + v.p + "</p></div>"
+        : tuileS() + tuileM();
+      document.getElementById("appRuban").hidden = APP.demo !== "1";
+      document.getElementById("appRoot").dataset.essai = APP.demo;
+    }
+    var tdbApp = document.getElementById("appTdb");
+    if (tdbApp) {
+      tdbApp.querySelectorAll("[data-app-tdb]").forEach(function (g) {
+        g.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; APP[g.dataset.appTdb] = b.dataset.v; rendreApp(); });
+      });
+      document.getElementById("appSlot").addEventListener("click", function (e) {
+        var r = e.target.closest("[data-acq-retry]"); if (!r) return;
+        var k = r.getAttribute("data-acq-retry"); S[k] = "loading"; rendre();
+        setTimeout(function () { S[k] = "data"; rendre(); }, 1200);
+      });
+    }
     document.getElementById("acqSlot").addEventListener("click", function (e) {
       var r = e.target.closest("[data-acq-retry]"); if (!r) return;
       var k = r.getAttribute("data-acq-retry"); S[k] = "loading"; rendre();
