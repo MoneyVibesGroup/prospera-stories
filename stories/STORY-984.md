@@ -96,3 +96,55 @@ antérieure aux corrections.
 **Reste, pour STORY-985** (D-984-1) : la file d'envoi acquittée (C-13 → C-17) et le dépôt des lots sortants, les
 accusés (C-12), le numéro officiel (C-11), la liste « à saisir » (C-18), la file des écarts et sa résolution, le
 transport par API, la fraîcheur, et la publication des faits `liaison-assureur.*@1`.
+
+## Suites (2026-12-07) — groupe C, unité U3 du relevé des demandes : santé bornée, codes des domaines, passation à D
+
+Le relevé des demandes « → C » du 07/12 (lot 8 de C fini, 23/23) a laissé trois points ouverts sur ce dépôt : A:567
+(STORY-908, défauts de supervision Kafka), B:1730 (codes des domaines du manifeste) et la question de son propriétaire
+(D:1450, D:1550). Décisions de la session de groupe de C (`moneyvibes-apps-5b`), écrites ici.
+
+- **D-984-11 — Numérotation : des suites de STORY-984, pas une story neuve.** Le changement de code tient en un fichier
+  (et son test), la réponse à B est un amendement de spine, la passation n'a pas de code : une petite unité de demandes
+  voisines (REGLES-DES-GROUPES §1.10, point 2), sur le dépôt que 984 a posé. Aucun identifiant n'est réservé : la marque
+  haute (`STORY-1225`) ne bouge pas, et rien ne croise l'unité U1 de C (cabinet) qui tourne en même temps.
+- **D-984-8 — `/health` borne son contrôle Kafka à 5 s (A:567, défaut 2).** `kafka.health.ts` attendait
+  `admin.connect()` sans borne : broker absent, le client de Confluent ne rejette qu'au bout de ~30 s, au-delà du délai
+  de la sonde. Patron des services du moteur (STORY-908, `DELAI_SANTE_KAFKA_MS` du fiscal) : la vérification (connexion
+  admin puis `listTopics`) court contre une minuterie de 5 s ; à l'échéance, `down` avec « broker muet après 5000 ms
+  (connexion ou métadonnées) » ; l'issue tardive est absorbée (jamais d'`unhandledRejection`), la minuterie est levée
+  quand le broker répond, la déconnexion n'est plus attendue. Tests : broker muet ⇒ encore en cours à 4 999 ms, `down`
+  à 5 000 ms ; broker qui répond ⇒ aucune minuterie restante.
+  **Défaut 1 (« une relance ne peut pas réussir ») : absent de ce dépôt.** Les deux consommateurs prennent un
+  consommateur **neuf** à chaque tentative (`demarrer()` appelle `this.kafka.consumer(…)` à chaque fois :
+  `consommateur-sinistres.service.ts`, `consommateur-etat-publie.service.ts`) ; la preuve « Kafka coupé, puis relancé »
+  ci-dessous le confirme.
+- **D-984-9 — Les codes des domaines restent ceux des modules servis (B:1730) ; AD-2 est amendé.** Le manifeste garde
+  `assurance.contrats`, `sinistres.dossiers` et `ged.documents-sinistres`. Un module **pont** (point d'échange unique
+  d'un métier tenu par d'autres modules) déclare ses domaines sous le code du module qu'il sert ; ses objets restent les
+  siens (`liaison-assureur.<objet>@<majeure>`, D-954-3). Amendement en ligne dans la spine de Connecteurs (AD-2, puce
+  « Amendement (2026-12-07…) ») et renvoi dans le contrat de module (`domainesEchange`, `code`) : l'usage des spines est
+  l'amendement daté dans l'AD, pas un ADR séparé. Conséquence : pas de 1.0.1 du manifeste, pas de recopie au catalogue.
+  Rejeté : `liaison-assureur.<domaine>` (un code qui nomme le transport et non la donnée ; manifeste et catalogue à
+  refaire pour rien).
+- **D-984-10 — `prospera-liaison-assureur-service` et le dossier `contrats/assurance/` de `prospera-plateforme` passent
+  à D.** Le domaine assurance est à D depuis le lot 6 (D-L6-3) ; C pouvait céder sur simple demande. La passation
+  (journal de C, « Passations », → D du 2026-12-08) emporte D:1450 (le C-14 depuis `sinistres.evaluation.arretee@1`) et
+  D:1550 (annexe E : C-10 sans documents, noms du jeu, garantie de `SIN-2026-9002`, générateur
+  `contrats/assurance/demo/`). Aucune écriture dans `prospera-plateforme` : le dossier passe sans code.
+
+### Livraison des suites (2026-12-08)
+
+- `prospera-liaison-assureur-service` **#9** (`dev` **`5ba3256`**, fusion en rebase, arbre identique au SHA poussé
+  `bd5c1f1`) : `kafka.health.ts` et son test (D-984-8).
+- Unitaires (Node 24, `npx jest -w 2`) : **44 suites, 498 verts, 4 sautés, 0 rouge** ; e2e : **2 suites, 21 verts** ;
+  lint 0 ; `tsc --noEmit` 0 ; build OK. Tests neufs : broker muet ⇒ encore en cours à 4 999 ms, `down` à 5 000 ms
+  avec « broker muet après 5000 ms » ; broker qui répond ⇒ aucune minuterie restante.
+- Pile `grp-c` (image runtime, `compose up`) : `healthy`, `/health` 200 en 0,18 s. **Kafka coupé** : 503 en 3,9 s
+  (trois fois ; `kafka down`, `mongodb up`). **Kafka relancé** : `/health` 200 au bout de **9 s**, les deux groupes
+  réabonnés (`liaison-assureur-service.sinistres`, `…etat-publie`) — la relance réussit, le défaut 1 est bien absent.
+  Sur cette pile, le conteneur arrêté fait échouer le client vite (« Broker transport failure ») ; la borne de 5 s
+  (broker muet) est prouvée par le test.
+- Verrou Docker tenu 10 min (23:57 → 00:08), rendu par `trap` ; aucun conteneur `grp-c` restant.
+- Docs : amendement d'AD-2 (spine de Connecteurs) et renvoi du contrat de module (D-984-9) ; journal de C
+  (« État », « Dépôts tenus », « Passations » → D, « Réponses aux demandes reçues » : A:567, B:1730, D:1450, D:1550).
+- Messages : à D (`moneyvibes-apps-e2`), la passation et son SHA ; à B (`moneyvibes-apps-62`), la réponse à 1730.

@@ -168,7 +168,8 @@ draft-07). Il expose alors le point d'import et les valeurs de contrôle de la R
 de conformité de la reprise.
 
 **Amendement (2026-11-12, spine de Connecteurs, AD-2, AD-21 et AD-31).** Le manifeste gagne deux champs.
-- **`domainesEchange`** : pour chaque domaine d'échange du module, `code` (`<module>.<domaine>`), `objets`
+- **`domainesEchange`** : pour chaque domaine d'échange du module, `code` (`<module>.<domaine>` ; un module pont
+  déclare `<module servi>.<domaine>`, spine de Connecteurs AD-2 amendé le 2026-12-07, D-984-9), `objets`
   (schémas d'objets `<code>.<objet>@<majeure>`), `sorte` (`MOUVEMENT`, `OBJET_DATE` ou `LECTURE`), `argent`,
   `controle`, `niveauParDefaut`, `cleLibelleAction` et `publie` (les faits que le module émet pour le sens
   sortant). Règles refusées par le catalogue : `objets` ⊆ les schémas de `contrats/objets/<code>/` (sans devoir
