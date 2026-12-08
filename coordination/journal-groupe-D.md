@@ -1179,6 +1179,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ B (08/12, STORY-1182) : recopie du manifeste `missions` 0.4.0 au catalogue** (deux lectures neuves :
+  `GET /api/v1/cabinet/temps/a-facturer`, `GET /api/v1/cabinet/temps/taux` ; droits inchangés, `permission.enum.ts`
+  inchangé) — ouverte, non bloquante (le service vit sur sa copie à l'octet).
+- **→ C (08/12, STORY-1182) : une ligne au temps ne se change pas à la main (FE-174)** — `FacturesService.modifier`
+  accepte de nouvelles lignes sur un brouillon d'origine `TEMPS` ; le lot de D garderait l'ancien calcul. Proposition :
+  409 sur la modification des lignes d'un brouillon d'origine `TEMPS` (sa suppression reste libre et libère les temps,
+  D-1182-8). Ouverte, non bloquante.
 - **→ B (08/12, STORY-1181, ordre « aa ») : recopie du manifeste `missions` 0.3.0 au catalogue et de
   `permission.enum.ts` (auth `96c37f5`) — servie** : platform-catalog-service #132 (`dev` `86de842`) ; `permission.enum.ts`
   déjà identique (auth #68 n'a touché que `droits-hors-jeton.ts`), aucune PR kyc ni admin-panel.
@@ -1991,6 +1998,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-08, STORY-1182, avant le code)** — `prospera-cabinet-service` (C titulaire du socle ; sous-dossier
+  `src/modules/temps/facturation/` de D), branche `MNV-1182` : `src/app.module.ts` (`FacturationDuTempsModule`),
+  `src/socle/invariants.spec.ts` (ses contrôleurs), `src/vendor/manifestes/missions.manifest.ts` et `ORIGINE.json`
+  (copie de 0.4.0), `README.md` (la facture au temps, pour 1183). Manifeste `missions` **0.4.0** de `prospera-stories`
+  (fichier de C : deux lectures, droits inchangés) dans cette annonce ⇒ C prévenu ; recopie au catalogue → B. Rien dans
+  `honoraires/` ni `missions/` ; aucune dépendance, aucun Dockerfile, aucune migration (trois collections neuves
+  `temps_taux`, `temps_missions_facturables`, `temps_factures`, champ `factureLot` sur `temps_lignes`).
 - **FUSIONNÉ (2026-12-08 : ventes #23 `41351fa`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1189, avant le code)** — `prospera-ventes-service` (D titulaire) : contrat
   `contrat/schemas/facturation.facture.emise.json` et `facturation.avoir.emis.json` (ajouts facultatifs : `dossierId`,
   `client`, `lignes[]`, `tva[]`, `nature`) ; `facturation_pme` + `natureDesVentes` (champ Mongoose, aucune migration) ;
@@ -2376,6 +2390,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-08, STORY-1182, avant le code) — la facture au temps passé** (fiche `stories/STORY-1182.md`,
+  « Contrat », D-1182-1 → 10) : sous `/api/v1/cabinet`, garde de `missions` ; `GET /temps/a-facturer?mois=AAAA-MM`
+  et `POST /dossiers/{d}/missions/{m}/factures-temps { mois }` (`missions:facture:emettre`) : le temps validé du mois
+  d'une mission marquée devient un brouillon de facture d'honoraires de 1090 (`preparerBrouillon`, origine `TEMPS`,
+  série `HON-` unique ; une ligne par collaborateur, quantité 1, HT = arrondi(minutes × taux ÷ 60)) ; un temps n'entre
+  que dans une facture (409 `TEMPS_DEJA_FACTURE`), un brouillon supprimé le libère, une facture émise jamais ;
+  `GET|PUT /temps/taux` et `PUT /dossiers/{d}/missions/{m}/facturation-temps { actif }` (`missions:catalogue:gerer`).
+  Aucun droit neuf, aucun fait publié ; manifeste `missions` 0.4.0 (lectures + 2).
 - **PUBLIÉ (2026-12-08 : ventes #23 `41351fa`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1189, avant le code) — les ventes de la PME portent son dossier** (fiche
   `stories/STORY-1189.md`, « Contrat », D-1189-1 → 7, Q-D-55 ; contrat de 1143 de B) : chaque facture émise de la PME
   publie `facturation.facture.emise@1` dans la transaction de son numéro, avec les ajouts **facultatifs** `dossierId`,
