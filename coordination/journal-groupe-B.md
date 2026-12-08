@@ -1978,6 +1978,20 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-08, demandes « y » et « ab » (lot 8) — annoncées AVANT la fusion (D-L8-1, « ⚠ Communs »)**.
+  **« y »** (suite de STORY-1227 de C, bilan #215, `dev` `e6a01d5`) : `syscohada-revise@2.5` recopié à l'octet
+  (sha256 `316b386f…0a36a57`). **balance #202** : l'asset et le registre (copie de référentiel), pont `SN`
+  `['2.5', '2.4', '2.3', '2.2', '2.1']` — `@2.5` cible des nouveaux octrois, un octroi `@2.4` reste servi `@2.4` ;
+  `REFERENTIEL_NON_HABILITE` réclame désormais `syscohada-revise@2.5`. **catalogue #133** : relevé des paquets (18
+  couples), packs `distributeur` et `cabinet` à `@2.5`. **comptabilité #53** : `plans-publies.json` SN ←
+  `@2.5` (1 409 comptes, 687 n'est plus proposé), table de passage vendue `@2.4` → `@2.5` (le reporting range
+  697 seul en RN ; 687 sort parmi les non rattachés) ; `table` du reporting rend `syscohada-revise@2.5`. Aucune
+  route, aucun DTO, aucun fait, aucun manifeste ne change. **A** : rien à générer. **C** : rien (fiscal non
+  touché). **D** : la ligne `@2.5` du miroir de `dossier-service` est faite par B dans la même suite (accord de D).
+  **« ab »** : **bilan #217** — `SyntheseFiscaleLiasseDto.solde` est une **valeur absolue**, `sens` porte
+  `A_PAYER | CREDIT` (la description disait « signé ») ; OpenAPI régénéré (descriptions seules, fichier commun).
+  **A** : types inchangés (descriptions). **C** : fiscal lit déjà `|solde|` et `sens`.
+
 - **2026-12-08, STORY-1191 (lot 8, n° 25) — superviser le parc, annoncée AVANT le code** (fiche `stories/STORY-1191.md`,
   D-1191-1 → 10). **Interne au moteur (B)**, plus une demande à **D** (ci-dessous, « Demandes »). Aucun fait Kafka, aucun
   manifeste, aucun droit. **prospera-plateforme** (part « moteur », étiquette neuve `contrats-agent-v1.4`, ajouts seuls ;
