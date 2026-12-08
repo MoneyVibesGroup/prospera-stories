@@ -11,6 +11,9 @@
 // Aucun droit, aucune route, aucune publication neuve.
 // 1.3.0 (2026-12-01, D, STORY-1178) : `consomme` gagne `document.commentaire.mentionne@1` (le membre mentionné dans un
 // commentaire, s'il a accès au dossier, est prévenu : cloche et e-mail). Aucun droit, aucune route, aucune publication.
+// 1.4.0 (2026-12-07, D, demande de C — STORY-1211 ; origin/dev f983527) : `consomme` gagne
+// `paiement.abonnement.prolonge@1` (le parrain et le filleul d'un parrainage validé sont prévenus, cloche et e-mail).
+// Aucun droit, aucune route, aucune publication.
 // Le propriétaire du dépôt le copie dans `src/module.manifest.ts` la semaine où il y travaille ; une garde de
 // test compare ensuite le fichier du dépôt à la copie du catalogue (C1).
 // Références : PRD prds/prd-notification-service-2026-08-02 (FR-N01 → …, NFR-1 → NFR-7, §9 conservation) ;
@@ -50,7 +53,7 @@
 
 export const MANIFESTE_NOTIFICATION = {
   code: 'notification',
-  version: '1.3.0',
+  version: '1.4.0',
 
   depends: [],
 
@@ -107,6 +110,8 @@ export const MANIFESTE_NOTIFICATION = {
     'document.demande-de-pieces.relancee@1',
     // STORY-1178 : la mention dans un commentaire, prévenue au membre mentionné qui a accès au dossier.
     'document.commentaire.mentionne@1',
+    // Demande de C (STORY-1211) : l'abonnement prolongé par un parrainage, prévenu au parrain et au filleul.
+    'paiement.abonnement.prolonge@1',
   ],
 
   profilCompose: 'notification',
