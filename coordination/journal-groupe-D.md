@@ -449,6 +449,29 @@
     « Facture à relire » depuis l'OpenAPI vivant de `ventes`.
   - **Suivante : STORY-1188** (le lien de paiement et les relances de la PME ; `_wt-d-ventes`).
 
+- **STORY-1188** ✅ — les relances automatiques des factures impayées de la PME (`prospera-ventes-service`, worktree
+  `_wt-d-ventes` gardé pour 1189 ; `notification`) : ventes **#22** (`dev` **`0432d8c`**), notification **#104** (`dev`
+  **`6a3be8b`**) ; fiche `stories/STORY-1188.md` (D-1188-1 → 13, Q-D-53), annoncée avant le code (#1285). Envoi de la
+  facture par SMS et e-mail avec le lien de la facture (dérivé, un pour sa vie) ; page sans compte (reste dû,
+  modalités) ; paiements saisis et reste dû (hausse conditionnelle, jamais plus que le TTC) ; calendrier par PME
+  (−3, 0, +7, +15, +30), client coupé ; planificateur (une ligne par facture et par étape, la plus récente seule après
+  une panne, coupures sans rattrapage) ; « Relancer maintenant » une fois par jour ; « Qui me doit de l'argent ».
+  Correctif de 1186 trouvé par la recette : canal de la route directe en minuscules (400 sinon).
+  - **Preuves** : Node 24 intégration 22/22 (230) dont `relances-pme-http` 6/6 (quatre répliques ⇒ une relance ;
+    dix « Il a payé » concurrents ⇒ un ; rattrapage : la plus récente seule), unitaires 74/74 (867), e2e 2/2 (32),
+    build ; mutations service 18/18 + pures 12/12. Pile `grp-d` : ventes et notification healthy (§1.5) ; la recette
+    de bout en bout avec SMS réel (`scripts/recette/1188/`) a trouvé le défaut du canal de 1186 (400), puis **non
+    jouée jusqu'au bout, cause environnement** (poste surchargé le 07/12 au soir ; nommée : la rejouer).
+  - **Verrou Docker** : dix sessions du 07/12 18:17 au 08/12 00:50 ; **une de 40 min** (recette, 22:19 → 22:59 :
+    amorçage lent, `down -v` expiré, douze conteneurs retirés par la session de groupe) — au-delà des 30 min ; le
+    trap vérifie désormais zéro conteneur `grp-d` avant de rendre ; aucun conteneur `grp-d`.
+  - **Demandes** : → C (07/12) : `cabinet-service` envoyait le canal en majuscules à `notification` (400) — **servie**
+    (prospera-cabinet-service #3, `dev` `e459ba2` : `email` pour le lien, `sms` pour le code ; D-1089-27 ; docs `d25c57f`) ;
+    → A (information) : types de « Qui me doit de l'argent », du calendrier et de la page de la facture depuis
+    l'OpenAPI vivant de `ventes` ; adresse du lien = `FACTURATION_FACTURES_LIENS_BASE_URL` + jeton.
+  - **Suivante : STORY-1189** (les faits de la facture et de ses paiements portant le dossier) ; sa preuve attendait
+    1143 de B : **fusionnée** (comptabilité #26, `dev` `7278bd2`).
+
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Dépôts tenus
@@ -1085,7 +1108,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
-- **→ B (02/12, STORY-1208 de C) — ouverte, non bloquante pour C** : recopier **à l'octet**
+- **→ B (02/12, STORY-1208 de C) — servie** (B, ordre « v » : kyc #30 `eb22962`, catalogue #128 `72282af`,
+  admin-panel #50 `84f9d99` ; journal de B #1281) : recopier **à l'octet**
   `src/common/rbac/permission.enum.ts` d'auth-service (`dev` `5173e39`, 18 codes, `parrainage:gerer` en dernier) dans
   `kyc-service`, `platform-catalog-service` et `admin-panel` (K4, STORY-105/106). Sans la copie d'`admin-panel`, son
   `CreatePlatformRoleDto` refuse en 400 un rôle **composé** qui coche `parrainage:gerer` ; attribuer le rôle système
@@ -1719,6 +1743,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `dev` `99beb36` ; FE-177 : modèle, périodicité, date de fin, brouillon ou facture émise à l'échéance, pause,
   reprise, arrêt ; le jour séparé de la maquette se lit dans la première échéance, D-1187-1). Les relances et le
   lien de paiement du même point : STORY-1188.
+- **← A (30/11, bloc FE-173 → FE-178), point (5), relances avant, à et après l'échéance, arrêt au paiement
+  complet, paiements partiels — servi pour STORY-1188** (ventes #22, `dev` `0432d8c` ; notification #104). FE-177
+  écarts 4, 5, 7, 8 servis ; écart 6 (compte d'encaissement de la PME) ouvert (Q-D-53).
 - **← A (30/11, bloc FE-173 → FE-178), point (6), « installation de l'offre « facturation » chez la PME par le cabinet,
   sans accord préalable du client » — servi** (STORY-1185 ; ventes #18, `dev` `62e77ef` ; auth #61, `dev` `61a3437`) : le
   moteur installe `facturation` seule dans l'organisation du cabinet (« Bientôt » sinon : `403 FACTURATION_NOT_ENTITLED`),
@@ -1870,10 +1897,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   modèles), gardes d'inventaire (12 consommateurs, 60 modèles). Aucune collection, aucune migration, aucune
   dépendance, aucun Dockerfile. Manifeste `notification` **1.4.0** (`consomme` + `paiement.abonnement.prolonge@1`)
   dans la PR de docs de la fusion ⇒ recopie au catalogue → B.
-- **ANNONCÉ (2026-12-02, STORY-1188, avant le code)** — `prospera-ventes-service` (D titulaire) : `src/config/configuration.ts`
+- **FUSIONNÉ (2026-12-07 : ventes #22 `0432d8c`, notification #104 `6a3be8b`), conforme à l'annonce ; ANNONCÉ (2026-12-02, STORY-1188, avant le code)** — `prospera-ventes-service` (D titulaire) : `src/config/configuration.ts`
   et `src/config/env.validation.ts` (`FACTURATION_RELANCES_INTERVALLE_MS`, `FACTURATION_FACTURES_LIENS_BASE_URL`,
   `FACTURATION_FACTURES_LIENS_SECRET`), `src/modules/facturation/facturation.module.ts` (contrôleurs et services des
-  relances, des paiements et de la page de la facture). Collections neuves `facturation_paiements_pme`,
+  relances, des paiements et de la page de la facture). **Ajouté à la fusion** : `src/socle/acces/route-publique.decorator.ts` (la page de la
+  facture parmi les routes publiques nommées, AD-33 ; l'invariant rougissait au contrôle final). Collections neuves `facturation_paiements_pme`,
   `facturation_relances_pme`, `facturation_relances_pme_reglages`, `facturation_clients_sans_relance_pme` ; index unique
   partiel `lienEmpreinte` sur `facturation_factures_pme` (index Mongoose, aucune migration). `prospera-notification-service`
   (D titulaire) : `src/domain/envoi/appelants-de-service.ts` et `porteur-de-secret.ts`, catalogue et inventaire des
@@ -2242,7 +2270,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   (filleul, mois, echeance), `parrainage-parrain-plafond-atteint` (`mois < moisPrevus`), `parrainage-filleul-prolonge`
   (echeance) ; le filleul nommé par l'annuaire local `org_profils` (« nom non connu » sinon) ; clé
   `prolongation:<origine>:<reference>` ; péremption 72 h. Aucune route, aucun droit, aucune publication.
-- **ANNONCÉ (2026-12-02, STORY-1188, avant le code) — les relances des factures impayées de la PME** (fiche
+- **PUBLIÉ (2026-12-07 : ventes #22 `0432d8c`), conforme à l'annonce ; ANNONCÉ (2026-12-02, STORY-1188, avant le code) — les relances des factures impayées de la PME** (fiche
   `stories/STORY-1188.md`, « Contrat », D-1188-1 → 13, Q-D-53) : sous `/api/v1/facturation/pme/{dossierId}`, ouvertes
   au client, toutes `facturation:facture:emettre` : `POST /factures/{id}/envoi` (SMS et e-mail avec le lien de la
   facture) ; `GET|POST /factures/{id}/paiements` (`Idempotency-Key` ; sans montant : le reste) ; `GET|POST
@@ -2857,6 +2885,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Pièges rencontrés
 
+- **STORY-1188 (07/12)** : (1) **un banc qui double le service appelé ne prouve pas son contrat** : le canal `SMS`
+  passait les bancs de 1186 et 1188 et rendait 400 sur la vraie `notification` (`sms` attendu) — la recette de bout
+  en bout l'a trouvé. (2) **Une facture de banc sans adresse du client** : `409 MENTION_OBLIGATOIRE_MANQUANTE`.
+  (3) **Le cache de construction peut avoir disparu** : `up --build` de la recette a tout reconstruit (12 min).
+  (4) **`nohup … &` lancé par un appel d'outil peut survivre en silence** : deux copies d'un même script de preuve
+  ont écrit dans le même fichier ; lancer un script autonome une seule fois, en tâche de fond suivie.
 - **STORY-1187 (02/12)** : (1) **une mutation survivante derrière une clé unique** : le comportement visible ne
   change pas (l'index refuse le doublon), seul le bilan du passage le trahit — l'asserter (`dejaTraitees`).
   (2) **`noUnusedLocals`** : un mutant `true || …` laisse un import sans usage et ne compile pas. (3) **Le
