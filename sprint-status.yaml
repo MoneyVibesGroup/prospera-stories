@@ -2377,6 +2377,10 @@ reserved_ranges:
       Node 24 : unitaires 26 suites, 336 tests, e2e Mongo réel 18/18 (deux suites, dont 9 pour 1090), gate grp-c 19/19, mutations 26/26. D-1090-1 → 23.
       Servi pendant la story : D auth #62 (1a22a7d), notification #102 (e451619) ; B annonce HONORAIRE (#1252).
       Ouvert : → B fusion HONORAIRE et recopies ; → D droits paiement aux rôles du cabinet. Suivante : STORY-1091.
+      SUITE (2026-12-08, demande de D en STORY-1182, FE-174 ; sans nouvel id, D-1090-24) — prospera-cabinet-service#7
+      (dev 137bbbd ; annonce docs #1342) : PUT d'un brouillon d'origine TEMPS avec lignes → 409
+      LIGNES_AU_TEMPS_NON_MODIFIABLES ; suppression libre. Node 24 unitaires 29 suites / 375 tests, e2e Mongo réel 11/11,
+      mutations 31/31. D-1090-24 → 26.
       AVANT :
       EN COURS le 2026-12-02 — fiche écrite avant le code (D-1090-1 → 18) ; contrat annoncé (« ⚠ Contrats » du journal
       de C), manifeste missions 0.2.0 ; → B créance HONORAIRE et lien, → D trois droits. Lot 8 de C, n° 16.

@@ -225,6 +225,17 @@ Code : branche `MNV-1090-temps` de `prospera-cabinet-service`, dossier `src/modu
 `missions` ne change pas : il ne liste pas les codes de refus de cette route, et D le porte à 0.4.0 dans 1182, sans
 croisement.
 
+**Livraison de la suite (2026-12-08)** — `prospera-cabinet-service` **#7** (`dev` `137bbbd`), fusionnée en rebase ;
+annonce : docs #1342 (`main` `3aea9f9`). Conforme à l'annonce. Fichiers : `factures.service.ts` (garde et refus nommé),
+`factures.controller.ts` (résumé OpenAPI), `honoraires.spec.ts`, `test/honoraires.e2e-spec.ts`,
+`scripts/recette/1090/mutations-1090.mjs` ; aucun fichier commun.
+**Preuves** : Node 24 (image `verification`) unitaires **29 suites, 375 tests** (dont 4 neufs : refus 409 avec et sans
+lignes vides, rien d'écrit ; échéance et adresse modifiables, lignes du temps gardées ; autre origine libre ; suppression
+libre) ; **e2e honoraires sur vrai MongoDB en jeu de répliques 11/11** (le neuf : brouillon `TEMPS` préparé par
+`preparerBrouillon`, `PUT` avec lignes 409, `PUT` adresse 200 au même total, `DELETE` 204, relu 404) ; **mutations 31/31**
+(5 neuves) ; lint des fichiers touchés, tsc, build verts. §1.5 sans objet (aucun module Nest, dépendance ni Dockerfile
+changé) ; Docker pour Mongo et Node 24 seulement, verrou 12:48 → 12:52, rendu ; aucun conteneur `grp-c` restant.
+
 ## Hors périmètre
 
 Relances automatiques, envoi de la facture par e-mail, rapprochement bancaire (FE-144 écart 8) ; facture au temps passé
