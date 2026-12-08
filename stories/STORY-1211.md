@@ -201,6 +201,8 @@ SHA envoyé à la fusion. Fait publié neuf : `paiement.abonnement.prolonge@1` ;
   de `ProlongerLeContrat`) était déjà tuée par un test.
 - Verrou Docker : 07/12 19:04 → 19:08, 19:23 → 19:30, 19:54 → 19:57, 20:22 → 20:24, rendus par `trap` ; aucun conteneur `grp-c` restant.
 
+**Suite (08/12) :** D-1211-17 retirée (`prospera-paiement-service` #136, `dev` f1a68dd ; correctif d'index de B : #134, `dev` 76ab2f4) ; conformité parrainage verte sur MongoDB 7, tsc et lint verts.
+
 ### Ce qui reste ouvert
 
 - **→ B** : la recopie du manifeste `paiement` 1.6.0 au catalogue ; l'index unique partiel du contrat jamais posé

@@ -71,8 +71,8 @@
 1209, 1210, 1211 (`prospera-paiement-service` #133, `dev` `010c0e5`, dernier PR du lot ; docs #1306, `main` `765ab65`).
 
 **Ouverts à la fin du lot 8** (rien n'est parti aux archives qui soit encore ouvert) :
-- **← B : retirer D-1211-17** après le correctif d'index de B (index unique partiel du contrat parrainage, nom
-  `organizationId_1` en double) ; recopie du manifeste `paiement` 1.6.0 au catalogue (B) ; **→ D** : notification de 1211.
+- **← B : retirer D-1211-17 : servi** (B `prospera-paiement-service` #134, `dev` 76ab2f4 ; C : #136, `dev` f1a68dd, 08/12) ;
+  recopie du manifeste `paiement` 1.6.0 au catalogue : faite (B, catalogue #131) ; **→ D** : notification de 1211.
 - **→ D** : rangement des octets du dossier de financement par `document-service` (STORY-1213, id provisoire, hors plan,
   à trancher par l'utilisateur ; en attendant, octets dans bilan `fichiers_financement`, DOCX/XLSX en `APERCU_INDISPONIBLE`).
 - Questions au PO (bandeau public du parrainage, avoir partiel, deux défauts de 1211), même NIF (source à B) : voir « Questions »
@@ -559,6 +559,8 @@ seulement.
   `GET /api/v1/sinistres/dossiers/{id}/evaluations`). Même remarque que ci-dessus. — ouverte
 
 ## Réponses aux demandes reçues
+
+- **← B : recopies `paie` 0.3.0 et `paiement` 1.6.0 faites** (catalogue #131, `dev` 3c09576).
 
 - **← B (01/12, STORY-1142) : la table de passage de la liasse, 2393 / 2394 / 2395 et 687 (D-1142-8) : servie** (08/12,
   STORY-1227, bilan-service #215, `dev` e6a01d5) : bump `syscohada-revise@2.5`. Le texte (p. 1049) range 2393 en AL : il
