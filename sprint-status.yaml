@@ -3709,6 +3709,9 @@ reserved_ranges:
       main et dev posées). Node 24 : 367 unitaires + 17 e2e, lint 0 ; contrat 79/79. Pile réelle : ordre de
       dépendance, Excel, lot partiel, version inconnue, rejeu sans doublon, DOUBLON sans écrasement. Envois, API,
       écarts, numéros et faits : STORY-985 (D-984-1). Lot C, n° 5 (EPIC-203). NON SLOTTÉE.
+      🔁 SUITES le 2026-12-08 (unité U3 du relevé des demandes, groupe C) — liaison-assureur#9 (dev 5ba3256) : /health
+      bornée à 5 s (A:567, D-984-8) ; codes des domaines gardés, AD-2 de Connecteurs amendé (B:1730, D-984-9) ; dépôt et
+      contrats/assurance/ passés à D (D-984-10). Pas d'identifiant neuf (D-984-11).
   - range: "STORY-985"
     status: "RÉSERVÉ"
     owner: "L'échange par API, la file d'envoi acquittée, les accusés, le numéro officiel et la file des écarts (prospera-liaison-assureur-service)"

@@ -6,6 +6,11 @@
 
 ### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
 
+- **Unité U3 du relevé des demandes (07/12) : `prospera-liaison-assureur-service` — santé bornée, codes des domaines,
+  passation à D.** Suites de STORY-984 (D-984-8 → 11, pas d'identifiant neuf). Code : liaison-assureur #9, `dev`
+  `5ba3256` (`/health` borne son contrôle Kafka à 5 s, A:567). B:1730 répondue (codes gardés, AD-2 de Connecteurs amendé).
+  Dépôt et dossier `contrats/assurance/` de la plateforme passés à D (« Passations »), avec D:1450 et D:1550.
+
 - **1110, `tresorerie-mensuelle.service.spec.ts` rouge une fois sous Node 24 (02/12) : classé « délai jest de 5 s dépassé sous charge », aucun changement.** Le test AC-5 (export Excel) ne se reproduit pas : 20 verts sous Node 25 sur `dev` (f342070), 1 passage vert du module `financement` entier sous Node 24 en Docker (40 suites sur 40). Mesuré : le test pèse 130 ms (export 82 ms, relecture 43 ms), 650 ms au premier usage d'exceljs ; le rouge est venu d'un passage où les 40 suites se disputaient le processeur (suite de 70 s). Pas de défaut du code ni d'ordre non déterministe ; test déjà léger, aucun délai augmenté. À rouvrir seulement si le rouge revient (relever alors le message exact). Verrou rendu.
 
 - **1104 bis, test instable `reprise-des-fichiers.spec.ts` stabilisé (02/12, bilan PR 210, SHA f342070 sur `dev`).** Cause : le modèle en mémoire du spec triait par `localeCompare(…, { numeric: true })`, qui range `…9f` après `…a0` sur deux ObjectId consécutifs (≈ 4 % des paires) ; le « premier » document changeait, d'où un rouge une fois sur trois. Test seul corrigé (tri hexadécimal, rangs en nombres), code livré inchangé. Preuves : 50 verts sous Node 25, 10 verts sous Node 24 (Docker), module `financement` 39 suites sur 40 en Node 24 ; seul rouge : `tresorerie-mensuelle.service.spec.ts` (export Excel, suite lente de 70 s sous charge), à regarder à part. Verrou rendu, aucun conteneur `grp-c`.
@@ -59,7 +64,9 @@ ce journal. Le lot 7 de C est fini ; le lot 6 aussi.
 à D pour 1102, au geste de l'utilisateur) ; `bilan-service` par dossier avec B (reçu de D à `7f96163`) ;
 `prospera-notification-service` prêté par D pour 1165 et 1166 (départ `749b3cd`, **rendu à D le 01/12 à `ee1a931`**) ;
 `prospera-cabinet-service` et
-`prospera-paie-service` (neufs ; paie à C seul, socle posé par 1091, `dev` `c3d1f3a`) ; `prospera-paiement-service`, dossiers `parrainage` seulement. **Passés à B** :
+`prospera-paie-service` (neufs ; paie à C seul, socle posé par 1091, `dev` `c3d1f3a`) ; `prospera-paiement-service`, dossiers `parrainage` seulement. **Passés à D le 2026-12-08 (U3, D-984-10)** :
+`prospera-liaison-assureur-service` (`dev` `5ba3256`) et le dossier `contrats/assurance/` de `prospera-plateforme` (`dev`
+`2c96703`) ; restent à C dans la plateforme : `champs-sensibles/` et `classification-sante/`. **Passés à B** :
 `prospera-balance-service` (`1bc539d`) et `prospera-comptabilite-service` (`69ea8ab`). Le contenu du paquet fiscal Togo
 reste à C (D-L8C-1).
 
@@ -79,6 +86,28 @@ fusion), `prospera-ocr-service` (`document-service`), et les trois dépôts neuf
 seulement.
 
 ## Passations
+
+- **→ D (2026-12-08, unité U3, D-984-10) : `prospera-liaison-assureur-service` et le dossier `contrats/assurance/` de
+  `prospera-plateforme`.** Le domaine assurance est à D depuis le lot 6 (D-L6-3) ; ce dépôt restait à C « jusqu'à
+  demande ».
+  - **SHA rendus** : liaison-assureur `origin/dev` **`5ba3256`** (#9, D-984-8 : `/health` bornée à 5 s ; avant : `a0713f4`,
+    STORY-1015), `main` `e039a7a` ; plateforme : aucune écriture de C (le dossier passe sans code), dernier commit du
+    dossier sur `dev` **`2c96703`** (MNV-1071, de D). C ne garde dans la plateforme que `champs-sensibles/` et
+    `classification-sante/`.
+  - **État** : stories 984, 985, 991, 992, 993, 1000, 1005, 1015 livrées ; manifeste `liaison-assureur` **1.0.0** (codes
+    des domaines gardés, D-984-9 ; `domainesEchange` encore [À CONFIRMER] avec le kit de Connecteurs) ; port **3410** ;
+    aucune PR ouverte, aucune branche en cours, aucune pile ; worktree `_wt-c-liaison` supprimé. Le checkout
+    `prospera-liaison-assureur-service` du poste est en `dev` local à `3a2a6f0` (ancien) : `git fetch` avant tout.
+  - **Ouverts emportés** : **D:1450** (le C-14 à former depuis `sinistres.evaluation.arretee@1`, aucune story placée) ;
+    **D:1550** (annexe E, générateur `contrats/assurance/demo/` : C-10 sans documents, noms du jeu, garantie de
+    `SIN-2026-9002`) ; la copie de la garde que B adresse déjà à D (B:1249).
+  - **Pièges** : tests qui chargent le client Kafka de Confluent sous **Node 24** (étage `verification` ; sous Node 25,
+    `npm ci` échoue au binaire natif : `--ignore-scripts` pour les unitaires purs) ; export LF
+    (`git -c core.autocrlf=false archive`) avant toute image ; les schémas de l'échange et des faits sont **copiés à
+    l'octet** depuis la plateforme (`contrat/`, D-984-7) : un changement dans `contrats/assurance/` se recopie dans le
+    service ; `admin.createTopics` avant `subscribe`, `metadataMaxAge: 10_000` ; `LIAISON_TROUSSEAU` absent ⇒ la
+    déclaration de sinistres n'est pas lue ; après un effacement C13 du LC, rejouer un parcours demande des lots neufs.
+    Lire aussi « ⚠ Contrats » et « Pièges rencontrés » de ce journal.
 
 - **→ Dev A (2026-12-07, fin du lot 8) : passation de bilan-service réécrite (D-L8-5)** : `coordination/PASSATION-BILAN-SERVICE-DEV-A.md` (elle vit dans prospera-stories, pas dans le dépôt bilan-service).
 
@@ -503,6 +532,20 @@ seulement.
   `GET /api/v1/sinistres/dossiers/{id}/evaluations`). Même remarque que ci-dessus. — ouverte
 
 ## Réponses aux demandes reçues
+
+- **← A (16/11, STORY-908) : deux défauts de supervision Kafka** — **servie pour liaison-assureur (08/12, U3)** :
+  défaut 2 corrigé, `/health` bornée à 5 s (liaison-assureur #9, `dev` `5ba3256`, D-984-8) ; **défaut 1 absent de ce
+  dépôt** (un consommateur neuf à chaque relance, dans les deux consommateurs). Sinistres, assurance, assureur-fictif et
+  document-service sont à D : rien à faire chez C.
+- **← B (16/11) : les codes des domaines de `liaison-assureur`** — **répondue (08/12, U3, D-984-9)** : les codes
+  restent `assurance.contrats`, `sinistres.dossiers` et `ged.documents-sinistres` ; un module pont déclare les domaines
+  des modules qu'il sert. AD-2 de la spine de Connecteurs est amendé et le contrat de module renvoie à l'amendement ;
+  pas de 1.0.1 du manifeste, rien à recopier au catalogue. D-954-3 (seuls les objets contrôlés) devient la règle.
+- **← D (24/11, STORY-1069) : `sinistres.evaluation.arretee@1` publié, pour le C-14** — **passée à D avec le dépôt (08/12,
+  U3, D-984-10)** : aucune story C-14 n'était placée ; le C-14 est désormais à D.
+- **← D (17/11, STORY-1057) : annexe E, trois écarts du générateur `contrats/assurance/demo/`** — **passée à D avec le
+  dossier (08/12, U3, D-984-10)** : (1) C-10 sans documents, (2) noms du jeu, (3) garantie de `SIN-2026-9002` se
+  tranchent et se font chez D.
 
 > Entrées du lot 8 : archivées le 2026-12-07 dans `coordination/journal-groupe-C-archives.md`
 > (§ « Réponses aux demandes reçues — lot 8 »).
