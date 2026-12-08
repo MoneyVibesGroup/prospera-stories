@@ -1898,6 +1898,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `1061cd8` ; sha256 LF `141e6fd7…` vérifié sur `main` `fe13e44` ; deux lectures neuves, droits inchangés, 50 manifestes). Seul
   `missions` change : `comptabilite` 0.23.0 (annoncée, code non fusionné) n'est pas recopiée, donc la garde contre `main` est
   rouge sur elle seule, verte contre la source `comptabilite` 0.22.0 ; à recopier avec la fusion de STORY-1203. D prévenu.
+- ✅ **← D (08/12, STORY-1203) : recopier `comptabilite` 0.23.0 au catalogue** — **servie, demande « ae »** (catalogue #136, `dev` `03f327d` ; sha256 LF `9a9976d8…` vérifié sur `main` `7c8a051`, identique à `src/module.manifest.ts` de comptabilité `dev` `1750ad6` ; deux droits (`comptabilite:regle:gerer`, `comptabilite:regle-cabinet:gerer`), quatre lectures, 50 manifestes, seul `comptabilite` change ; gardes de copie ajustées (14 droits, 0.23.0, un test neuf) ; dossier `manifeste` 115 verts ; garde des manifestes verte contre `main` à jour ; arbre identique, `mergedAt` non nul). Aucune recopie de droits (`permission.enum.ts` d'auth inchangé). CI comptabilité : job relancé sur `dev` `1750ad6`, vert, `module.manifest.spec` repasse. D prévenu.
 - ✅ **← C (02/12, STORY-1092 puis 1170) : recopier `paie` 0.2.0, puis 0.3.0, au catalogue** — **servie, demande « u »**,
   avec STORY-1145 (catalogue #131, `dev` `3c09576` ; `paie` 0.3.0, sha256 LF `f8a2c067…` vérifié sur `main`
   `765ab65`). C prévenu.
