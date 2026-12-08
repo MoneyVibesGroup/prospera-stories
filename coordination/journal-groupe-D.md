@@ -1219,6 +1219,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ B (2026-12-08, STORY-1205, demande « ag ») : la piste des gestes unitaires cite l'action en masse — ACCEPTÉE par
+  B, bloquante pour la fusion du code de D.** (1) `src/ecritures/ecritures.module.ts` exporte `ValidationService` ;
+  (2) un dernier paramètre facultatif `contexte?: { actionEnMasse: string }` à `ValidationService.valider`,
+  `BrouillardService.imputer` et `BrouillardService.abandonner` : présent, la ligne de piste du geste
+  (`ECRITURE_VALIDEE`, `IMPUTATION_CHOISIE`, `ECRITURE_ABANDONNEE`) porte `donnees.actionEnMasse` ; absent, rien ne change.
+  Fiche `stories/STORY-1205.md`, D-1205-10. B donne le SHA `dev` à la fusion.
 - **→ B (08/12, STORY-1183) : recopie du manifeste `missions` 0.5.0 au catalogue** (une lecture neuve :
   `GET /api/v1/cabinet/rentabilite` ; droits inchangés, `permission.enum.ts` inchangé) — ouverte, non bloquante (le
   service vit sur sa copie à l'octet).
@@ -2057,6 +2063,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
 
+- **ANNONCÉ (2026-12-08, STORY-1205, avant le code)** — `prospera-comptabilite-service` (fichier de B, D-L8-1 ; le
+  dossier `src/automatisation` est à D) : `openapi.json` seul (cliché régénéré, additif : les trois routes des actions
+  en masse). Ni `app.module.ts`, ni manifeste (0.23.0 inchangé), ni plan d'effacement (aucune collection), ni migration,
+  dépendance ou Dockerfile. Les deux retouches de `src/ecritures` sont faites par B (demande « ag »). Fiche
+  `stories/STORY-1205.md`.
 - **ANNONCÉ (2026-12-08, STORY-1183, avant le code)** — `prospera-cabinet-service` (C titulaire du socle ; dossier
   `src/modules/rentabilite/` de D), branche `MNV-1183` : `src/app.module.ts` (`RentabiliteModule`),
   `src/socle/etat-des-modules/modules-heberges.ts` (`DOSSIERS_SOUS_GARDE` : `rentabilite: 'missions'`),
@@ -2468,6 +2479,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-08, STORY-1205, avant le code) — les actions en masse dans le brouillard** (fiche
+  `stories/STORY-1205.md`, « Contrat », D-1205-1 → 12) : neuf `POST /api/v1/dossiers/{d}/exercices/{e}/actions-en-masse/
+  validation` (`comptabilite:ecriture:valider`), `…/reimputation` et `…/suppression` (`comptabilite:ecriture:saisir`) ;
+  corps `{ ecritureIds[1..200] }` (+ `compte` pour la réimputation) → 200 `{ actionEnMasse, geste, compte?, demandees,
+  appliquees, sansEffet, refusees, nonTraitees, complete, interrompue?, resultats[{ ecritureId, numeroProvisoire?,
+  dateEcriture?, issue: APPLIQUEE | SANS_EFFET | REFUSEE | INTERROMPUE | NON_TRAITEE, numero?, ligne?, ancien?, refus? }] }`.
+  Chaque écriture passe par le service unitaire de B (ses refus, dont `PERIODE_CLOSE` et `premierJourOuvert`) ; codes
+  neufs de D : `ECRITURE_CALCULEE`, `LIGNE_A_REIMPUTER_INTROUVABLE`, `LIGNE_A_REIMPUTER_AMBIGUE`. Piste : la ligne du
+  geste unitaire porte `donnees.actionEnMasse` (→ B). Aucun fait, aucun droit, manifeste inchangé. → A (FE-171) :
+  information ; le report au mois ouvert reste la correction unitaire (D-1205-11).
 - **ANNONCÉ (2026-12-08, STORY-1183, avant le code) — la rentabilité** (fiche `stories/STORY-1183.md`, « Contrat »,
   D-1183-1 → 12) : sous `/api/v1/cabinet`, garde de `missions` ; `GET /rentabilite?du=AAAA-MM&au=AAAA-MM`
   (`missions:catalogue:gerer`, lecture seule) → `totaux`, `parDossier[]` (et `missions[]` par chaîne, `budgetMinutes`),
