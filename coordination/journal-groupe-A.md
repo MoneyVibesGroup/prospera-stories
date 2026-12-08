@@ -1171,6 +1171,13 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - **Audit fiscal (299)** : la suppression de la **dernière** entrée d'une chaîne est indétectable. Seul le rôle
   find+insert du compte l'empêche. L'ancre externe (empreinte de tête publiée) sera à décider avec la spine fiscale.
 
+## FE-097 — registre des immobilisations (2026-12-08)
+- 19/19 gates verts en une passe sur pile neuve, mais seulement à la 4e : une pile neuve propage par Kafka ; une analyse de balance lancée juste après la création du dossier reçoit « Réessayez dans un instant » et les gates l'ignoraient (`analyse`, `etats-affecter`, `immobilisations`). Helpers `analyserAvecPatience` / `attendreLAtelierDuDossier` dans `e2e/gate/ecran.ts`.
+- `factures` : la ligne de tiers copiée avant que le tiers existe n'avait pas de `tiersId` → `TIERS_REQUIS` ; le tiers du champ prime (`lignesAvecLeTiers`).
+- Le CI du front compare les clichés copiés à `origin/dev` des services : ils étaient périmés (bilan, comptabilité, fiscal) ; `npm run gen:api -- --copier <dossier>` avec les `openapi.json` de `git show origin/dev:openapi.json`.
+- `.env.local` du front n'est pas versionné : à copier d'un autre worktree pour `npm run build`.
+- Les 5 champs d'amortissement ne sont plus requis par l'OpenAPI : le test e2e `openapi-contract` en tenait la liste.
+
 ## Procédures
 
 ### Publier le paquet fiscal Togo 2026 au catalogue, à la mise en service (geste d'administration)
