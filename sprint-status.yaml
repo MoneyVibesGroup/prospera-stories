@@ -524,6 +524,13 @@ reserved_ranges:
       relance manuelle une fois par jour, « Qui me doit ». Correctif de 1186 : canal de notification en minuscules.
       Node 24 int 22/22 (230), unit 74/74 (867), e2e 2/2 ; mutations 18/18 + 12/12 ; pile grp-d saine, recette SMS réel non
       jouée jusqu'au bout (environnement). Suivante : STORY-1189.
+  - range: "STORY-1189"
+    status: "in-progress"
+    owner: "Groupe D, lot 8 n° 19 — les ventes de la PME arrivent dans la comptabilité de son dossier (prospera-ventes-service ; EPIC-280, 5 points)"
+    source_doc: "prospera-stories/stories/STORY-1189.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      En cours le 2026-12-08 — fiche et contrat annoncés avant le code (D-1189-1 → 7, Q-D-55).
   - range: "STORY-1179"
     status: "done"
     owner: "Groupe D, lot 8 n° 8 — l'API mobile de la PME (BFF admin-panel, dossier espace-client ; notification : la cloche du client ; EPIC-278, 8 points)"
