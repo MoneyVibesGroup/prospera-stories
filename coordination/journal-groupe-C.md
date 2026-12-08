@@ -655,6 +655,18 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **2026-12-08, suite de STORY-1089 (demande de D en STORY-1184, FE-175 écart 1) — `prospera-cabinet-service`, annoncé
+  AVANT le code (branche `MNV-1089-prospect`, dossier `modules/missions`, une ligne de `modules/honoraires`).** La mission
+  d'un prospect : portée `{ organisationId, prospectId, raisonSociale }` acceptée par `MissionsService` (lister, lire,
+  lettre, scan, creer, modifier, supprimer, envoyer, nouveauLien, annulerLien, deposerScan, trouver), une seule mission
+  vivante par prospect (409 `MISSION_EN_COURS`), signature sans fait, puis `rattacherAuDossier(organisationId, missionId,
+  dossierId, par)` qui publie `missions.mission.signee@1` (charge inchangée ; 409 `MISSION_DEJA_RATTACHEE`). Schéma Mongo
+  `missions_missions` : `dossierId` facultatif (exigé sans `prospectId`), `prospectId`, `rattacheeLe` ; l'index unique
+  partiel `dossierId_1` est remplacé au démarrage (migration idempotente). Les lectures de D (`MissionsService.lister`,
+  `FacturesService.lister`/`listerOrganisation`, `EncaissementsHtService.parMissionEtParMois`) gardent leur forme et leur
+  comportement. Manifeste `missions` inchangé (0.5.0), aucun fait ni route neufs. Fiche : `STORY-1089.md`, « Suite
+  (2026-12-08) », D-1089-28 → 34. **→ D** : à lire ; rebasée sur `origin/dev` juste avant la fusion.
+
 - **2026-12-08, STORY-1228 (unité U4, demande de D du 27/11, Q-D-35) — `balance-service` (sources du paquet fiscal, à B :
   D-L8C-1) et `prospera-fiscal-service`, annoncé AVANT le code et la fusion (branches `MNV-1228`) — fusionné : balance #201 `1ae2929`, fiscal #108 `7195615`.** Balance :
   `scripts/referentiels/sources/paquet-fiscal-togo-2026.json` (six références `comptes`, `_meta.revision`, note du

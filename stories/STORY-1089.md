@@ -231,6 +231,47 @@ prospera-cabinet-service #3, `dev` `e459ba2`. La route directe de notification (
   (`mutations-1089.mjs envoi`, compilables, tuées par assertion) ; tsc, lint, build. Le faux notification du banc 1089
   refuse désormais un canal hors liste. Pas de pile Docker (§1.5 : ni module, ni dépendance, ni Dockerfile).
 
+## Suite (2026-12-08) — la mission d'un prospect, rattachée au dossier ouvert (demande de D, STORY-1184 ; FE-175 écart 1)
+
+**Demande** (journal de D, « → C (2026-12-08, STORY-1184) », stories `main` `029cb7a`, #1369) : une proposition naît
+d'un prospect, sans dossier (le dossier brouillon dès la proposition est écarté, FE-175 écart 1) ; le dossier s'ouvre au
+« gagné », puis la mission signée s'y rattache. Code : branche `MNV-1089-prospect` de `prospera-cabinet-service`, dossier
+`src/modules/missions` (et une ligne de `honoraires`, la veille des échéances). Aucune route neuve : D expose
+`/cabinet/prospects/{id}/proposition…` et appelle le service.
+
+**Décisions (D-1089-28 → 34)** :
+- **D-1089-28** — Une **suite de STORY-1089**, sans nouvel identifiant (comme D-1090-24) ; la marque haute ne bouge pas.
+- **D-1089-29 — La portée prospect** : `ProspectEnPortee = { organisationId, prospectId, raisonSociale }` et
+  `PorteeMission = DossierEnPortee | ProspectEnPortee` (exportés par `missions/portee.ts`). `MissionsService` accepte une
+  `PorteeMission` pour `lister`, `lire`, `lettre`, `scan`, `creer`, `modifier`, `supprimer`, `envoyer`, `nouveauLien`,
+  `annulerLien`, `deposerScan` et `trouver` ; `avenant`, `fixerBudget` et `finir` restent au dossier. La mission d'un
+  prospect porte `prospectId`, sans `dossierId` ; la portée prospect la retrouve par `prospectId`, même après le
+  rattachement. Le nom du client sur la lettre est la `raisonSociale` de la portée, comme pour un dossier.
+- **D-1089-30 — Une seule mission vivante par prospect** (en préparation, ou signée et non remplacée) : 409
+  `MISSION_EN_COURS`, le code du dossier. Index uniques partiels : `{ dossierId, enPreparation }` filtré sur
+  `enPreparation: true, dossierId: { $exists: true }`, et `{ prospectId, enPreparation }` filtré de même sur `prospectId`.
+  L'ancien index `dossierId_1` (filtré sur `enPreparation` seul : deux brouillons de prospects, sans dossier, s'y
+  heurteraient) est supprimé au démarrage par une migration idempotente (`MigrationIndexDesMissions`).
+- **D-1089-31 — La signature d'une mission de prospect** (scan ou lien) la passe à `SIGNEE` comme une autre (lettre
+  signée figée, lien annulé, historique), **sans publier** `missions.mission.signee@1` : aucun dossier à qui le dire.
+- **D-1089-32 — `rattacherAuDossier(organisationId, missionId, dossierId, par)`** : une mission `SIGNEE` de prospect reçoit
+  `dossierId` et `rattacheeLe`, l'historique `RATTACHEE_AU_DOSSIER`, et le fait `missions.mission.signee@1` part dans la
+  même transaction, **charge inchangée** (même fabrique que la signature ; `signeeLe` et `survenuLe` d'origine). Même
+  dossier : rien de plus (ni écriture, ni fait), la vue est rendue. Refus : 404 `MISSION_INTROUVABLE` (inconnue dans
+  l'organisation) ; 409 `MISSION_DEJA_RATTACHEE` (`details.dossierId` : l'autre dossier) ; 409 `TRANSITION_INTERDITE`
+  (`details: { etat, geste: 'RATTACHER' }`) si elle n'est pas signée ; 409 `MISSION_EN_COURS` si le dossier a déjà une
+  mission vivante. Le dossier n'est pas lu dans la projection (il vient d'être créé par D chez `dossier-service`, la
+  projection peut être en retard). Ensuite c'est une mission du dossier comme une autre.
+- **D-1089-33 — `vueMission`** sert aussi une mission de prospect : `dossierId` n'y figure que si elle est rattachée ;
+  `prospectId` et `rattacheeLe` s'y ajoutent quand ils existent. Une mission de dossier garde exactement sa forme.
+- **D-1089-34 — Les lectures par dossier ignorent une mission de prospect non rattachée** (filtre `dossierId`, déjà vrai) ;
+  `MissionsService.lister(dossier)` garde son comportement ; la veille des échéances d'abonnement (`FacturesService.veille`)
+  ne compte que les missions qui ont un dossier.
+
+**Contrat** : aucun fait, aucune route, aucun droit, aucun schéma publié ne change ; manifeste `missions` inchangé (0.5.0 ;
+D le porte à 0.6.0 avec `missions:prospect:consulter|gerer`). Schéma Mongo : `dossierId` facultatif (exigé sans
+`prospectId`), `prospectId` et `rattacheeLe` ajoutés ; aucune donnée existante à migrer, seul l'index change.
+
 ## Hors périmètre
 
 Factures, avoirs, encaissements, créance chez paiement (STORY-1090) ; routes d'instance C13 (export, import, effacement,
