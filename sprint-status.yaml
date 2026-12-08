@@ -805,13 +805,19 @@ reserved_ranges:
       mutation 26/26 (25 au premier tour ; le survivant — un magasin sans montage — tué par un test ajouté : agent **#7**, `dev` `9d308f5`) ; pile grp-b : refus réel, montage, mTLS, bilan MONTEE, balayage AUCUN_PORT_ENTRANT (témoin vu).
       D-1190-1 → 12. Lot 8 de B, n° 24. Suivante : STORY-1191. NON SLOTTÉE.
   - range: "STORY-1191"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe B, lot 8, n° 25 — superviser le parc (EPIC-148, FR-16, 5 points) : centrale-service (parc, alertes de silence à J+7, envoi par notification-service), agent-instance (sonde SM-3, santé, liaison), prospera-plateforme (contrats-agent-v1.4)"
     source_doc: "prospera-stories/stories/STORY-1191.md"
     reserved_on: "2026-11-27"
     note: >-
-      Fiche et annonce le 2026-12-08, avant le code. D-1191-1 → 10. Demande à D : modèle instance-silence et appelant
-      centrale-service (route directe). Lot 8 de B, n° 25. NON SLOTTÉE.
+      🏁 DONE le 2026-12-08 — plateforme #48 (dev 8bba39b, contrats-agent-v1.4) et #49 (dev 7b6fd11,
+      contrats-agent-v1.4.1 : instants par motif, D-1191-11), agent #8 (dev 73b9e5a, agent-0.6.0), centrale #8
+      (dev 7bd01fc) ; annonce et fiche avant le code (stories #1330). Parc, AGENT_MUET à J+7 envoyé au DSI et à Money
+      Vibes par la route directe de notification-service (demande servie par D : notification #106), CENTRALE_MUETTE
+      jugée par l'agent après 24 h d'échecs, sonde SM-3 et santé. Node 25 : 786, 164, 131 ; Node 24 : 164, 131 ;
+      mutation 20/20 ; pile grp-b : parc, J+8 et envois reçus par un témoin, centrale muette, sonde contre un vrai
+      Docker (un essai sur trois sans l'alerte CENTRALE_MUETTE, cause non établie : fiche). D-1191-1 → 11.
+      Lot 8 de B, n° 25. Suivante : STORY-1192. NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"
