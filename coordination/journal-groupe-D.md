@@ -550,6 +550,15 @@
   - **Demandes** : → B lot de factures avant la mémoire (ouverte, non bloquante, SHA donné) ; → B recopie 0.23.0 servie.
   - **Suivante : STORY-1205** (les actions en masse dans le brouillard, `_wt-d-compta`).
 
+- **STORY-1205** ✅ — les actions en masse dans le brouillard (`prospera-comptabilite-service`, dossier de D
+  `src/automatisation`, worktree `_wt-d-compta`) : comptabilité **#59** (`dev` **`6eb2eb3`**) ; fiche
+  `stories/STORY-1205.md` (D-1205-1 → 12), annoncée avant le code (#1363). `POST …/exercices/{e}/actions-en-masse/
+  validation | reimputation | suppression` : chaque écriture par le service unitaire de B, une issue par écriture, un
+  bilan qui dit `complete` ; la ligne de piste du geste cite l'action (`donnees.actionEnMasse`, demande « ag » de B).
+  - **Preuves** : voir la fiche (Node 25, mutations, Node 24 et socle, compose).
+  - **Demandes** : → B « ag » servie (#57, `82fbbb2`) ; → B « af » (1204, lot de factures) servie (#58, `b88ed6d`).
+  - **Suivante : STORY-1206** (les écritures récurrentes du dossier, `_wt-d-compta`).
+
 - **STORY-1182** ✅ — la facture au temps passé (`prospera-cabinet-service`, sous-dossier `src/modules/temps/facturation/`
   sous la garde de `missions` ; worktree `_wt-d-cabinet` gardé pour 1183 → 1184) : cabinet **#6** (`dev` **`a95f129`**) ;
   fiche `stories/STORY-1182.md` (D-1182-1 → 11), annoncée avant le code (#1339, manifeste `missions` 0.4.0). Le temps
@@ -1263,8 +1272,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   prospect (ajout nom et téléphone, fiche, origine, rendez-vous, relance, perdu avec motif, reprise, prochaine action
   datée) et l'ouverture du dossier par `POST /api/v1/dossiers` de `dossier-service` avec le jeton de l'associé (route
   existante). C donne le SHA `dev` à la fusion ; D écrit alors la fiche et code 1184.
-- **→ B (2026-12-08, STORY-1205, demande « ag ») : la piste des gestes unitaires cite l'action en masse — ACCEPTÉE par
-  B, bloquante pour la fusion du code de D.** (1) `src/ecritures/ecritures.module.ts` exporte `ValidationService` ;
+- **→ B (2026-12-08, STORY-1205, demande « ag ») : la piste des gestes unitaires cite l'action en masse — SERVIE par B
+  (comptabilité #57, `dev` `82fbbb2`).** (1) `src/ecritures/ecritures.module.ts` exporte `ValidationService` ;
   (2) un dernier paramètre facultatif `contexte?: { actionEnMasse: string }` à `ValidationService.valider`,
   `BrouillardService.imputer` et `BrouillardService.abandonner` : présent, la ligne de piste du geste
   (`ECRITURE_VALIDEE`, `IMPUTATION_CHOISIE`, `ECRITURE_ABANDONNEE`) porte `donnees.actionEnMasse` ; absent, rien ne change.
@@ -1272,8 +1281,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 - **→ B (08/12, STORY-1183) : recopie du manifeste `missions` 0.5.0 au catalogue** (une lecture neuve :
   `GET /api/v1/cabinet/rentabilite` ; droits inchangés, `permission.enum.ts` inchangé) — ouverte (SHA `dev` `685ec41` envoyé à B), non bloquante (le
   service vit sur sa copie à l'octet).
-- **→ B (2026-12-08, STORY-1204) : le lot de factures applique les règles d'affectation avant la mémoire — ouverte, non
-  bloquante.** Dans `FacturesModule`, importer `AutomatisationModule` (dossier de D) ; dans `FacturesService.evaluer`,
+- **→ B (2026-12-08, STORY-1204) : le lot de factures applique les règles d'affectation avant la mémoire — SERVIE par B
+  (demande « af », comptabilité #58, `dev` `b88ed6d` ; D-af-1 → 5 au journal de B).** Dans `FacturesModule`, importer `AutomatisationModule` (dossier de D) ; dans `FacturesService.evaluer`,
   avant `ajouterLaMemoire`, appeler `AffectationParLesReglesService.proposer({ organisationId, dossierId },
   ctx.referentiel.referentiel, lignes)` pour les pièces non inscrites (ligne : `sens` du lot ; `tiers` nom et NIF du tiers
   retenu, sinon lus ; `libelle` de la pièce ; `montantHt` corrigé, sinon lu). Une règle qui répond tient la place du
@@ -2117,7 +2126,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `missions/` ni `honoraires/` (C y code la suite de 1089 en parallèle : rebase avant la fusion) ; collection neuve
   `prospects_fiches` ; aucune dépendance, aucun Dockerfile, aucune migration. Fiche `stories/STORY-1184.md`.
 
-- **ANNONCÉ (2026-12-08, STORY-1205, avant le code)** — `prospera-comptabilite-service` (fichier de B, D-L8-1 ; le
+- **FUSIONNÉ (2026-12-08 : comptabilité #59 `6eb2eb3`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1205, avant le code)** — `prospera-comptabilite-service` (fichier de B, D-L8-1 ; le
   dossier `src/automatisation` est à D) : `openapi.json` seul (cliché régénéré, additif : les trois routes des actions
   en masse). Ni `app.module.ts`, ni manifeste (0.23.0 inchangé), ni plan d'effacement (aucune collection), ni migration,
   dépendance ou Dockerfile. Les deux retouches de `src/ecritures` sont faites par B (demande « ag »). Fiche
@@ -2545,7 +2554,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   refus de dossier-service relayés. Aucun fait. Manifeste `missions` 0.6.0 → B (recopie). → A (FE-175) : information.
   Partie 2 (proposition = mission de 1089 par `ProspectEnPortee`, D-1089-29 → 34) après le SHA de C.
 
-- **ANNONCÉ (2026-12-08, STORY-1205, avant le code) — les actions en masse dans le brouillard** (fiche
+- **PUBLIÉ (2026-12-08 : comptabilité #59 `6eb2eb3`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1205, avant le code) — les actions en masse dans le brouillard** (fiche
   `stories/STORY-1205.md`, « Contrat », D-1205-1 → 12) : neuf `POST /api/v1/dossiers/{d}/exercices/{e}/actions-en-masse/
   validation` (`comptabilite:ecriture:valider`), `…/reimputation` et `…/suppression` (`comptabilite:ecriture:saisir`) ;
   corps `{ ecritureIds[1..200] }` (+ `compte` pour la réimputation) → 200 `{ actionEnMasse, geste, compte?, demandees,
@@ -3240,6 +3249,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Pièges rencontrés
 
+- **STORY-1205 (08/12)** : (1) **coder contre une signature demandée à B** : copie locale non committée de la signature,
+  commit des seuls fichiers de D, puis rebase sur le SHA de B avant les preuves finales. (2) **Un nom de DTO déjà pris**
+  dans un autre module : la garde OpenAPI des homonymes rougit ; renommer.
 - **STORY-1183 (08/12)** : (1) **le poste mis en pause pendant une preuve** (~18:10 → 22:12 à l'horloge du conteneur) :
   le `timeout` ne compte pas le temps suspendu ; le verrou est resté pris de fait 18:01 → 22:27, la preuve a repris seule
   et l'a rendu à zéro conteneur. (2) **Une borne de mutations trop courte** (11/21 avant la fin du créneau) : reprise par
