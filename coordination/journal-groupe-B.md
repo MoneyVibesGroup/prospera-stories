@@ -2227,6 +2227,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-09, STORY-1197 (lot 8, n° 31) — restaurer sans jamais reculer la confiance, et le test mensuel, annoncée AVANT
+  le code** (fiche `stories/STORY-1197.md`, D-1197-1 → 13). **Interne au moteur (B)** : aucun fait Kafka, aucun manifeste de
+  module, aucun droit, rien au catalogue, aucun fichier commun. **prospera-plateforme** (part « moteur », étiquette neuve
+  **`contrats-agent-v1.8`**, ajouts seuls) : `gabarits/instance/` gagne `restauration.compose.json` (une partie déchiffrée
+  sur l'entrée standard ; `minio-donnees` en écriture, secrets en lecture) et `test-restauration.compose.json` (projet
+  jetable : son Mongo, son volume, son réseau, rien d'externe) ; `sauvegardes.json` : bloc `restauration` ; juge : fautes
+  `TEST_NON_JETABLE`, `RESTAURATION_DIVERGENTE` ; `agent-executeur.openapi.json` 1.6.0 : `epoque` dans `GET /heure` et `GET
+  /sauvegardes`, plus `pointDeRestauration`, `test`, `derniereRestauration` ; attente `SAUVEGARDE_AVANT_MIGRER` de `GET
+  /promotion` ; `contact-requete.schema.json` : `supervision.sauvegardes` (facultatif). **agent 0.10.0** :
+  `src/sauvegardes/restauration.ts`, `agent-montage restaurer`, journal `RESTAURATION*`, `TEST_DE_RESTAURATION`. **centrale** :
+  voyant `ORANGE` sur un test échoué, `sauvegardes` dans la ligne de `GET /parc`, `npm run restaurer`. **A** : rien à générer
+  (l'écran de la console d'EPIC-153 lira `GET /parc`). **C**, **D** : rien.
 - **2026-12-09, STORY-1196 — LIVRÉ** (plateforme #52 `dev` `ad3b89a`, étiquette **`contrats-agent-v1.7`** ; agent #11 `dev`
   `69c7679`, `agent-0.9.0` ; centrale #12 `dev` `cbdcd3c`) : conforme à l'annonce ci-dessous, sauf le nom des variables du
   trousseau (`AGENT_SAUVEGARDES_TROUSSEAU`, `CENTRALE_SAUVEGARDES_TROUSSEAU`) ; `GET /sauvegardes` rend `echeance`. **A**,

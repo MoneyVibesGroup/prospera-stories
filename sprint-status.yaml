@@ -1037,6 +1037,13 @@ reserved_ranges:
       AC vers l'hôte de la plateforme. Node 25 : 846, 223, 183 ; mutation 31/31 et 18/18 ; pile grp-b réelle (verrou 15:25
       → 15:28) : 94 = 94, 91 dans la tranche, 0 hors tranche. D-1196-1 → 12. Lot 8 de B, n° 30. Suivante : STORY-1197.
       NON SLOTTÉE.
+  - range: "STORY-1197"
+    status: "in-progress"
+    owner: "Groupe B, lot 8, n° 31 — restaurer sans jamais reculer la confiance, et le test mensuel (EPIC-153, NFR-7, AD-16, AD-35, 8 points) : prospera-plateforme (contrats-agent-v1.8 : gabarits de restauration et du test jetable), agent-instance (0.10.0 : restauration, époque, test mensuel), centrale-service (voyant, sa restauration)"
+    source_doc: "prospera-stories/stories/STORY-1197.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      Fiche et annonce avant le code (2026-12-09). D-1197-1 → 13. Lot 8 de B, n° 31. NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"
