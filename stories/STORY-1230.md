@@ -1,6 +1,6 @@
 # STORY-1230 : Le paquet `sycebnl@1.0`, famille « associations et ordres professionnels » — plan, postes, table de passage, contrôles
 
-Status: ready-for-dev — fiche écrite le 2026-12-09 par une sous-session du groupe C, **avant le code**.
+Status: done — 🏁 **2026-12-09** : bilan-service #218 (`dev` `f0b21da`) et balance-service #203 (`dev` `bd52413`) ; fiche écrite le 2026-12-09 **avant le code** (docs #1374, `main` `24f8308`).
 
 **Épic :** EPIC-283 (`epics-sycebnl-2026-12-09.md`). **Points :** 8. **Rempart :** R2. **Lot :** 9 (plan §5.3, n° 5).
 **Dépôts :** `bilan-service` (générateur, sources, asset, registre, famille du référentiel) ; `balance-service` (recopie à
@@ -127,3 +127,15 @@ Spec `sycebnl-1.0.spec.ts` (octets, méta, plan par classe, postes, table, six c
 tables de test), suites du référentiel de `bilan-service`, suites du référentiel de `balance-service`, `build.mjs`
 rejoué (autres assets à l'octet), `nest build`, lint des fichiers touchés, mutations sur la table et les gardes. Sans
 pile Docker : aucun module, dépendance ni Dockerfile ne change (§1.5).
+
+## Livraison (2026-12-09)
+
+**Code :** bilan-service #218 (`dev` `f0b21da`) et balance-service #203 (`dev` `bd52413`), fusionnées en Rebase and merge, **sans CI GitHub** (décision de l'utilisateur du 09/12 : facturation GitHub Actions) ; preuves locales commentées dans chaque PR. Empreinte de `sycebnl-1.0.json` : `f254e03778abe492aa155bb13559a2314b1b55aee956d3f95b9ab51e2e6107ac` (sha256 du fichier).
+
+### Preuves (SHA testés : bilan `9a9fb70`, balance `c054d6b`, tous deux fondés sur `origin/dev`)
+
+- `bilan-service` : référentiel + table de passage + états, 83 suites / 2 930 tests verts (3 suites en délai dépassé sous charge, vertes rejouées seules) ; `sycebnl-1.0.spec` 16/16, `gardes-sycebnl` 3/3 ; e2e catalogue 13/13 ; `nest build` 0 ; lint 0 ; `build.mjs` rejoué (seul `sycebnl-1.0` est neuf, les autres assets à l'octet).
+- `balance-service` : référentiel 705 tests ; le seul rouge compare au clone racine de `bilan-service` périmé, préexistant (même échec avec 2.5) ; `cmp` des 16 assets entre les deux dépôts : égaux ; `tsc` 0 ; lint 0.
+- Mutations : 8/8 tuées par les tests métier, 3 de plus par l'empreinte.
+- Non joué : job « vrai MongoDB » (aucun accès base touché) ; aucune pile Docker (§1.5).
+- Défauts appliqués : Q-PO-1230-1 (`46`, `702`, `58`, classe 9 hors table, nommés) ; Q-PO-1230-2 (`XA` = `RA` → `RH`).

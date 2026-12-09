@@ -188,13 +188,13 @@ reserved_ranges:
     source_doc: "prospera-stories/coordination/PLAN-LOT-9-2026-12-08.md"
     reserved_on: "2026-12-08"
   - range: "STORY-1230"
-    status: "ready-for-dev"
+    status: "done"
     owner: "Groupe C, lot 9 n° 5 (EPIC-283, 8 pts, R2) — paquet sycebnl@1.0, famille « associations et ordres professionnels » : plan de 1 130 comptes, postes du bilan et du compte de résultat (JO p. 346-347), table de passage officielle (p. 395-396), gardes par classe, équilibre ; bilan-service (générateur, asset, registre, famille SYCEBNL) et balance-service (recopie à l'octet, registre sans tag) ; demande « a » à B (le plan dans prospera-comptabilite-service)"
     source_doc: "prospera-stories/stories/STORY-1230.md"
     reserved_on: "2026-12-08"
     note: >-
       Fiche écrite avant le code le 2026-12-09 (épic : epics-sycebnl-2026-12-09.md). D-1230-1 → 13 ; Q-PO-1230-1 (46, 702, 58,
-      classe 9 hors table, nommés) et Q-PO-1230-2 (XA = RA → RH), défauts appliqués. Débloque 1231 et 1232.
+      classe 9 hors table, nommés) et Q-PO-1230-2 (XA = RA → RH), défauts appliqués. Débloque 1231 et 1232. DONE le 2026-12-09 : bilan-service #218 (dev f0b21da) et balance-service #203 (dev bd52413), fusionnées sans CI GitHub sur preuves locales ; asset sycebnl-1.0.json sha f254e037…
   - range: "STORY-1231"
     status: "ready-for-dev"
     owner: "Groupe C, lot 9 n° 6 (EPIC-283, 5 pts) — type d'entité EBNL et sa famille (ASSOCIATION | PROJET, figée), cinq formes juridiques des EBNL et leur cohérence avec le type, résolution EBNL → SYCEBNL, sycebnl@1.0 au miroir des paquets, familleEbnl publiée ; balance-service : tag SYCEBNL → sycebnl@1.0 ; dossier-service prêté par B pour cette seule story ; demande « b » à B (catalogue)"
