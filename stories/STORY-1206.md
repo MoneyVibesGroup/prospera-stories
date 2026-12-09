@@ -1,6 +1,7 @@
 # STORY-1206 : les écritures récurrentes du dossier
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-09) — lot 8 de D, n° 23
+Status: done — livré le 2026-12-09 (prospera-comptabilite-service #60, `dev` `ec80295`) ; fiche et contrat
+annoncés avant le code (prospera-stories #1379) — lot 8 de D, n° 23
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 23. « Fini quand » : modèle d'écriture (loyer,
 abonnement, échéance d'emprunt), périodicité, date de fin ; proposée au brouillard à chaque période, jamais validée
@@ -155,3 +156,54 @@ Le passage de nuit sans membre (identité de service admise par dossier-service 
 l'échéancier lu sur l'emprunt contracté du dossier (STORY-1084, FE-172 écart 4) ; « Faire revenir cette écriture » côté
 serveur depuis une écriture validée (le front pré-remplit le modèle, FE-172 écart 6) ; la lecture de l'assistant
 (STORY-1207).
+
+## Livré (2026-12-09)
+
+- **prospera-comptabilite-service #60** (`dev` `ec80295`) : dossier de D `src/automatisation` — `ecritures-recurrentes.ts`
+  (pur : occurrences, échéancier de l'emprunt, plan du passage), `refus-des-recurrentes.ts`, `ecriture-recurrente.schema.ts`
+  (modèles et propositions, index unique modèle + mois), `EcrituresRecurrentesService`, `PlanificateurDesRecurrentesService`,
+  DTO, deux contrôleurs ; `AutomatisationModule`. Socle `test/socle/ecritures-recurrentes.socle-spec.ts`. Communs
+  (annoncés #1379) : manifeste **0.24.0** et sa spec, plan d'effacement (deux collections), `openapi.json` (additif).
+  Recopie du manifeste dans prospera-stories : #1381 (fusionnée juste avant le code).
+- **Contrat** : conforme à l'annonce.
+
+## Preuves
+
+- **Node 25** (poste, `bc96366` puis `5101a7c` = `bc96366` + deux specs) : `npm run lint` 0 ; `npm run typecheck` 0
+  (rejoué sur `5101a7c`) ; `npm run build` 0 ; `npm test -- --ci` : 131/137 suites, 2 157/2 163 tests ; les 6 suites
+  rouges sont de l'environnement, établi contre `origin/dev` `6eb2eb3` : `auth/gardes`, `acces/etat-publie`,
+  `flux/flux-de-ventes` chargent le client Kafka natif, sans binaire sous Node 25 (`gardes` rouge aussi sur
+  `origin/dev` ; vertes sous Node 24) ; `journaux/series-des-journaux` « la copie EST la source » compare au checkout
+  local de prospera-plateforme (`f7957f0`, au-delà de `series-v1`) — la copie est celle de l'étiquette `series-v1`
+  (sha256 `ef5105b7…`, comme au CI) ; `fichier-des-ecritures/fichier` (XLSX) et `import-ecritures.controller` :
+  délais de 5 s dépassés sous la charge du poste (XLSX rouge aussi sur `origin/dev`, 11/11 vert avec
+  `--testTimeout=60000` ; le contrôleur vert rejoué seul). Specs de 1206 : pur + planificateur 50/50 sur `5101a7c`.
+- **Mutations** (88, `src/automatisation` : pur, planificateur, service) : 84 rouges sur assertion au premier passage ;
+  4 survivants tués par des tests ajoutés (`5101a7c`) : P18 (mensualité arrondie au franc supérieur), L13 (passage
+  interrompu sur sa seule occurrence dit complet), L19 (premier jour ouvert sous un autre refus que `PERIODE_CLOSE`),
+  L24 (mois malformé lu en base) ; aucun équivalent.
+- **Node 24** (Docker, image de vérification de B, MongoDB 8 en jeu de répliques, Kafka KRaft, Karapace ; `bc96366`) :
+  unitaires 136/137 suites (2 184 tests, 2 ignorés), seul rouge le délai de 5 s du XLSX (ci-dessus).
+- **Docker** (verrou pris 19:11, rendu 19:13, zéro conteneur ; `2e749c1`) : `docker compose -p grp-d --profile comptabilite
+  up -d --build --wait` sain (comptabilité, MongoDB, Kafka, Karapace) ; `/health` 200 ; les six routes des écritures
+  récurrentes en 401 sans jeton ; socle `ecritures-recurrentes` (Node 24, image de vérification de B) **18/18** ;
+  `npm run schemas:compatibilite` 0 ; secrets dans les journaux : 0. Premier passage (`5101a7c`, 17:00) : socle rouge
+  11/30 — le compte « sans racine » du test, `999999`, a la racine `99` au plan SN : le modèle était créé (201) et
+  proposé à chaque passage, d'où dix échecs en cascade ; corrigé en `801100` (`2e749c1`, test seul).
+
+## Pièges
+
+- **Une passe de mutations tuée par son `timeout`** laisse le mutant en cours appliqué dans le worktree : comparer au
+  commit et restaurer (`git checkout -- <fichier>`) avant tout commit ; rejouer la suite à partir du mutant coupé.
+- **Un `docker run -i` tué par `timeout`** ne tue pas son conteneur : le script a retiré la pile (MongoDB) pendant que le
+  conteneur jouait encore le socle, d'où un socle faux rouge et un conteneur qui retenait le verrou. Nommer chaque
+  conteneur et le `docker rm -f` après son timeout.
+- **Une jonction `node_modules` dans un worktree temporaire** : `git worktree remove --force` la suit et efface le
+  `node_modules` cible. Retirer la jonction (`rmdir`) avant ; `npm ci` pour réparer.
+- **Un « compte sans racine » de socle doit être absent du plan publié du dossier** : `999999` a la racine `99` au plan
+  SN ; le modèle refusé attendu était créé (201) et proposé à chaque passage, faisant tomber dix autres tests en
+  cascade. Prendre `801100` (comme 6eb2eb3 pour 1205).
+
+## Suivante
+
+STORY-1207 (la lecture d'une pièce par le modèle de langage quand l'OCR échoue, `document-service`).
