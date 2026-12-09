@@ -595,6 +595,8 @@
   - **Demandes** : → B recopie du manifeste `missions` 0.6.0 **servie** (catalogue #139, `dev` `38ebe58`) ; C prévenu (manifeste, droits).
   - **Partie 2 attend une session neuve** : la suite de 1089 de C est fusionnée (cabinet #10, `dev` `a66b7a9`) ; la
     proposition devient une mission de prospect, « gagné » appelle `rattacherAuDossier` (AC-8 → 12).
+  - **Partie 2 en cours (2026-12-09)** : contrat et décisions D-1184-14 → 21 annoncés (« ⚠ Contrats », « ⚠ Communs »),
+    manifeste `missions` 0.7.0 ; code sur la branche `MNV-1184-p2` (`_wt-d-cabinet`).
 - **STORY-1184** ⏸ (avant) — les prospects du cabinet, jusqu'au dossier ouvert (`prospera-cabinet-service`, `prospects`, FE-175) :
   **attend C** (« → C (08/12, STORY-1184) », « Demandes ») — une proposition devient une mission de 1089, et une mission
   n'existe aujourd'hui que sous un dossier (`dev` `685ec41`). Rien de codé, aucune fiche, aucune branche de code ;
@@ -1255,6 +1257,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ C (2026-12-09, STORY-1184 partie 2) : `vueMission` expose l'état du dernier lien d'acceptation — ouverte, non
+  bloquante.** `lien: { statut: ACTIF | UTILISE | ANNULE | BLOQUE, expireLe } | null` dans la vue de la mission (prospect
+  et dossier). D garde en attendant sa copie du lien rendu à l'envoi et au nouveau lien (D-1184-17) : un lien bloqué
+  (trois codes faux) s'y lit encore actif. C donne le SHA `dev` ; D lira alors l'état réel.
+- **→ B (2026-12-09, STORY-1184 partie 2) : recopie du manifeste `missions` 0.7.0 au catalogue** (une lecture neuve :
+  `GET /api/v1/cabinet/prospects/{prospectId}/proposition/lettre` ; droits inchangés) — à ouvrir à la fusion (SHA de
+  `main` et de `dev` donnés), non bloquante (le service vit sur sa copie à l'octet).
 - **→ C (2026-12-08, STORY-1184, FE-175 écart 1 et question 4) : une mission de 1089 qui naît d'un prospect, sans
   dossier, puis se rattache au dossier ouvert au « gagné » — ouverte, BLOQUANTE pour 1184.** Constat sur `dev` `685ec41` :
   `Mission.dossierId` est requis, chaque méthode de `MissionsService` prend un `DossierEnPortee`, et
@@ -2127,6 +2136,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > OpenAPI, `package.json`, migrations, `read-models/`, copies du paquet, et tout fichier d'un dossier de C) ne change
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
+- **ANNONCÉ (2026-12-09, STORY-1184 partie 2, avant la fusion)** — `prospera-cabinet-service` (C titulaire du socle ;
+  dossier `src/modules/prospects/` de D), branche `MNV-1184-p2` : `src/vendor/manifestes/missions.manifest.ts` et
+  `ORIGINE.json` (copie de **0.7.0**), `README.md` (la proposition), `test/prospects.e2e-spec.ts` (outbox au socle de
+  test). Manifeste `missions` 0.7.0 de `prospera-stories` (fichier de C : une lecture de plus, aucun droit) dans cette
+  annonce ⇒ C prévenu ; recopie au catalogue → B après la fusion. `ProspectsModule` importe `MissionsModule` et appelle
+  `MissionsService` exporté : **rien dans `src/modules/missions/`**. Aucune dépendance, Dockerfile, migration. Fiche
+  `stories/STORY-1184.md`.
 - **ANNONCÉ (2026-12-09, STORY-1206, avant le code)** — `prospera-comptabilite-service` (fichiers de B, D-L8-1 ; le
   dossier `src/automatisation` est à D), branche `MNV-1206` : `src/module.manifest.ts` et `src/module.manifest.spec.ts`
   (**0.24.0** : deux lectures `GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes[/{modeleId}]` ; aucun droit,
@@ -2563,6 +2579,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-09, STORY-1184 partie 2, avant la fusion) — la proposition d'un prospect** (fiche
+  `stories/STORY-1184.md`, « Contrat — partie 2 », D-1184-14 → 21) : sous `/api/v1/cabinet/prospects/{id}`,
+  `POST|PUT /proposition` (`missions:mission:preparer` ; `signataire` facultatif : la personne à contacter, sinon 400
+  `SIGNATAIRE_A_DEMANDER`), `POST /proposition/envoi|lien|lien/annulation|signature` (`missions:mission:envoyer`),
+  `GET /proposition/lettre` (`missions:mission:consulter`), dans la portée du prospect. `Prospect.proposition` (mission,
+  prix HT et TTC par période, lettre, lien `ACTIF|EXPIRE|ANNULE`, dossier) et prochaine action **déduite** de la mission
+  (FE-175 écart 5) ; perdu : 409 `LETTRE_SIGNEE` si signée, sinon lien annulé ; reprise d'une mission vivante →
+  `PROPOSITION`. L'ouverture du dossier rattache la mission signée (`rattacherAuDossier`, `missions.mission.signee@1`
+  chez C) et rend `rattachement: FAIT | A_REFAIRE` (refait par l'appel suivant). Manifeste 0.7.0 → B (recopie). → A
+  (FE-175) : information.
 - **ANNONCÉ (2026-12-09, STORY-1206, avant le code) — les écritures récurrentes du dossier** (fiche
   `stories/STORY-1206.md`, « Contrat », D-1206-1 → 12) : modèles sous `/api/v1/dossiers/{d}/ecritures-recurrentes`
   (`GET`, `GET /{modeleId}` sous `comptabilite:dossier:consulter` ; `POST`, `PATCH /{modeleId}`, `POST /{modeleId}/

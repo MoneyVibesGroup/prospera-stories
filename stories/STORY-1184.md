@@ -2,8 +2,9 @@
 
 Status: in-progress — **partie 1** (le cycle du prospect et l'ouverture du dossier) **fusionnée le 2026-12-09**
 (cabinet #12, `dev` `c11a004`) ;
-**partie 2** (la proposition devient une mission de 1089, « gagné » rattache la mission) **en attente de C** (suite de
-STORY-1089, D-1089-28 → 34, **fusionnée** : cabinet #10, `dev` `a66b7a9`) — lot 8 de D, n° 13
+**partie 2** (la proposition devient une mission de 1089, « gagné » rattache la mission) **en cours** sur la suite de
+STORY-1089 de C (D-1089-28 → 34, cabinet #10, `dev` `a66b7a9`) : contrat et décisions D-1184-14 → 21 annoncés le
+2026-12-09 avant la fusion du code — lot 8 de D, n° 13
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 13. « Fini quand » : prospect, origine, étape, prochaine
 action et sa date ; une proposition devient une mission de 1089 ; « gagné » ouvre le dossier client par la route
@@ -67,22 +68,22 @@ Partie 1 (sans C) :
   simulée par le port de la partie 2), **mutations du service visées à 100 %**, invariants du socle, build, lint des
   fichiers touchés, `cabinet-service` levé sain (§1.5 : module Nest neuf).
 
-Partie 2 — **⏸ en attente de la demande → C** (suite de 1089, SHA `dev` relayé par la session de groupe) :
+Partie 2 — sur la suite de 1089 de C (cabinet #10, `dev` `a66b7a9`) ; D-1184-14 → 21 :
 
-- **AC-8** ⏸ — **« Faire une proposition »** compose une mission de 1089 pour le prospect (`ProspectEnPortee`,
+- **AC-8** — **« Faire une proposition »** compose une mission de 1089 pour le prospect (`ProspectEnPortee`,
   D-1089-29) par `MissionsService` : le prospect passe « proposition » tout seul ; le prix de la carte est celui de la
   mission (HT, TTC par périodicité), jamais ressaisi ; une seule mission vivante par prospect (409 `MISSION_EN_COURS`).
   Sans personne à contacter, « Qui signera la lettre ? » est demandé d'abord.
-- **AC-9** ⏸ — **La prochaine action d'une proposition se déduit de la mission** (FE-175 écart 5) : lettre prête →
+- **AC-9** — **La prochaine action d'une proposition se déduit de la mission** (FE-175 écart 5) : lettre prête →
   « Envoyer la lettre à … » ; envoyée → « Relancer … : le lien est valable jusqu'au … » trois jours après l'envoi ; lien
   expiré, annulé ou bloqué → « Envoyer un nouveau lien » ; signée → « … a signé la lettre : ouvrir son dossier client ».
   Seule la date de la dernière relance se stocke. L'envoi de la lettre reste à l'associé (`missions:mission:envoyer`).
-- **AC-10** ⏸ — **Perdu** annule le lien actif ; une lettre signée ne se « perd » plus (409).
-- **AC-11** ⏸ — **« Gagné »** : la lettre signée lue chez `MissionsService` remplace le port de la partie 1 ; après la
+- **AC-10** — **Perdu** annule le lien actif ; une lettre signée ne se « perd » plus (409).
+- **AC-11** — **« Gagné »** : la lettre signée lue chez `MissionsService` remplace le port de la partie 1 ; après la
   création du dossier, `rattacherAuDossier(organisationId, missionId, dossierId, par)` (D-1089-32) publie
   `missions.mission.signee@1` ; la mission signée apparaît dans « Mission et factures » du dossier. Une mission de
   prospect n'entre ni dans la facturation ni dans la rentabilité (D-1089-34, déjà vrai).
-- **AC-12** ⏸ — e2e du chemin complet sur vrai backend : prospect ajouté, rendez-vous, proposition, lettre signée par le
+- **AC-12** — e2e du chemin complet sur vrai backend : prospect ajouté, rendez-vous, proposition, lettre signée par le
   lien, dossier créé, mission rattachée ; mutations du service à 100 %.
 
 ## Décisions retenues par défaut (contestables)
@@ -163,6 +164,50 @@ Partie 2 — **⏸ en attente de la demande → C** (suite de 1089, SHA `dev` re
 - **D-1184-13** — **Configuration** (communs) : `DOSSIER_SERVICE_URL` (origine du service, sans `/api/v1` ; vide :
   ouverture indisponible, 503) et `DOSSIER_DELAI_MS` (5 000).
 
+- **D-1184-14** — **La proposition est la mission de 1089 du prospect** (`ProspectEnPortee` = `{ organisationId,
+  prospectId: _id, raisonSociale: nom }`, D-1089-29), appelée par `MissionsService` exporté (rien n'est changé dans
+  `src/modules/missions/`). Routes sous `/prospects/{prospectId}/proposition…` (« Contrat — partie 2 »), sous les droits
+  de 1089 (`missions:mission:preparer`, `envoyer`, `consulter`) **dans la portée du prospect** (les siens ; tous avec
+  `missions:prospect:superviser`). Table des gestes : `PROPOSITION` part de `A_CONTACTER` ou `RENDEZ_VOUS` et mène à
+  `PROPOSITION` ; les gestes de la lettre (`MODIFICATION`, `ENVOI`, `LIEN`, `ANNULATION_DU_LIEN`, `SIGNATURE`) partent
+  de `PROPOSITION` seule (ailleurs : 409 `TRANSITION_INTERDITE`) ; `RELANCE` et `PERDU` partent aussi de `PROPOSITION`.
+  Une seule mission vivante par prospect : 409 `MISSION_EN_COURS` de C, relayé. Chaque geste de la lettre s'écrit au
+  journal du prospect.
+- **D-1184-15** — **Le signataire** : celui du corps ; absent, la personne à contacter (`fonction` = sa qualité, sinon
+  « Dirigeant » ; le téléphone du prospect s'il compte 8 à 15 chiffres, `+` gardé ; son e-mail) ; sans elle : 400
+  `SIGNATAIRE_A_DEMANDER` (« Qui signera la lettre ? »), rien n'est créé. Un prospect sans personne à contacter la reçoit
+  du signataire (nom, fonction pour qualité) ; une personne à contacter existante n'est jamais remplacée.
+- **D-1184-16** — **Le prix de la carte** se lit des lignes de la mission, jamais ressaisi ni stocké :
+  `prix = { uneFois, parMois, parTrimestre, parAn : { ht, ttc } | null, auVolume }` (forfaits une fois ; abonnements par
+  leur périodicité, sans elle par mois comme la lettre ; le volume se facture au réel) ; `honoraires` = la phrase de C.
+- **D-1184-17** — **La prochaine action d'une proposition se déduit de sa mission** (FE-175 écart 5) et n'est pas
+  stockée : brouillon → « Envoyer la lettre à <signataire> » (jour de la composition) ; envoyée, lien actif → « Relancer
+  <signataire> : le lien est valable jusqu'au JJ/MM/AAAA » ; envoyée sans lien → « Relancer <signataire> pour la lettre
+  signée » (les deux : trois jours après le plus tardif de l'envoi, du dernier lien et de la dernière relance) ; lien
+  expiré ou annulé → « Envoyer un nouveau lien à <signataire> » (jour de l'échéance ou de l'annulation) ; signée →
+  « <signataire> a signé la lettre : ouvrir son dossier client » (jour de la signature). Elle entre aux actions du jour
+  comme les autres. La relance d'une proposition ne garde que sa date (`derniereRelanceLe`, `relances` + 1). **Le lien**
+  : la vue de la mission de C ne dit pas l'état du lien ; D garde ce que `MissionsService` lui rend à l'envoi et au
+  nouveau lien (`lien { depuis, jusquau }`) et la date de son annulation par D (`annuleLe`) ; expiré dès l'échéance.
+  Reste nommé : un lien **bloqué** (trois codes faux) se lit encore « actif » ici → C (exposer l'état du dernier lien
+  dans `vueMission`), non bloquante.
+- **D-1184-18** — **Perdu, reprise** : une proposition signée ne se perd plus (409 `LETTRE_SIGNEE`) ; sinon le
+  prospect est perdu, son lien gardé noté annulé, puis le lien actif annulé chez C (rien à annuler : journalisé, sans
+  refus). La mission ne se supprime pas (une lettre envoyée ne s'efface pas chez C) : **la reprise d'un prospect dont la
+  mission vit le remet en `PROPOSITION`** (la mission fait foi ; une mission de prospect vit toujours, seule une mission
+  de dossier se termine) ; sans mission, à contacter comme en partie 1.
+- **D-1184-19** — **« Gagné »** : le port `LettresDesProspects` est servi par `MissionsService` (la plus récente des
+  missions `SIGNEE` du prospect ; empreinte du mandat = celle de la lettre signée figée ; signataire de la lettre, sa
+  fonction pour qualité). Après la création et l'affectation chez dossier-service, `rattacherAuDossier` (D-1089-32) ;
+  un échec ne défait pas le dossier : la réponse porte `rattachement: 'A_REFAIRE'` (journalisé) et l'appel suivant de
+  l'ouverture, idempotent, refait le rattachement d'une mission signée sans dossier ; sinon `'FAIT'`.
+- **D-1184-20** — **Lecture de la mission** : la fiche (`GET /prospects/{id}` et chaque geste) la lit à toute étape
+  (`proposition`, `null` sans mission) ; la liste ne la lit que pour les prospects en proposition (par lots de 20 ;
+  ailleurs `proposition: null`, la fiche la donne).
+- **D-1184-21** — **Composer pendant qu'un autre geste passe** : la mission est composée chez C puis le prospect écrit
+  sur l'état lu ; s'il a changé entre-temps, la mission composée est retirée (brouillon supprimé) et 409
+  `PROSPECT_MODIFIE` remonte.
+
 ## Contrat (annoncé avant le code)
 
 Sous `/api/v1/cabinet`, `@ExigeModule('missions')`.
@@ -202,12 +247,42 @@ Refus nommés : 400 `NOM_INVALIDE`, `TELEPHONE_INVALIDE`, `EMAIL_INVALIDE`, `DAT
 `DROITS_INDISPONIBLES`. Aucun fait. Manifeste `missions` **0.6.0** : droits + 2 (`missions:prospect:gerer`,
 `missions:prospect:superviser`), lectures + 2 (`GET /api/v1/cabinet/prospects`, `GET
 /api/v1/cabinet/prospects/{prospectId}`) ⇒ recopie au catalogue → B ; droits attribués dans `auth-service`.
-Partie 2 (annoncée ici, codée après le SHA de C) : `POST /prospects/{prospectId}/proposition` et les gestes de la lettre
-(envoi, nouveau lien, annulation, dépôt du scan, lecture de la lettre) sous `/prospects/{prospectId}/proposition…`, avec
-les droits de 1089 (`missions:mission:preparer`, `missions:mission:envoyer`, `missions:mission:consulter`) ;
-`Prospect.proposition` (vue de la mission, prix HT et TTC) ; manifeste 0.7.0.
+### Contrat — partie 2 (annoncé le 2026-12-09, avant la fusion du code)
+
+| Route | Droit | Rend |
+|---|---|---|
+| `POST /prospects/{prospectId}/proposition` `PropositionDto` (= `MissionDto` de 1089, `signataire` facultatif) | `missions:mission:preparer` | 201 `Prospect` |
+| `PUT /prospects/{prospectId}/proposition` `PropositionDto` (brouillon seul ; tout est remplacé) | `missions:mission:preparer` | `Prospect` |
+| `POST /prospects/{prospectId}/proposition/envoi` `{ lienAcceptation? }` | `missions:mission:envoyer` | `{ prospect, lien?: { url, expireLe, envoiParEmail } }` |
+| `POST /prospects/{prospectId}/proposition/lien` | `missions:mission:envoyer` | `{ prospect, lien }` |
+| `POST /prospects/{prospectId}/proposition/lien/annulation` | `missions:mission:envoyer` | `Prospect` |
+| `POST /prospects/{prospectId}/proposition/signature` (octets PDF, JPEG ou PNG) | `missions:mission:envoyer` | `Prospect` |
+| `GET /prospects/{prospectId}/proposition/lettre` (lecture) | `missions:mission:consulter` | PDF (`X-Empreinte-Sha256`, `X-Lettre-Etat`) |
+
+Toujours dans la portée du prospect (un prospect d'un autre membre : 404 `PROSPECT_INTROUVABLE`). `Prospect` gagne
+`proposition` ; l'ouverture du dossier gagne `rattachement` :
+
+```text
+Prospect.proposition = { missionId, etat: BROUILLON | ENVOYEE | SIGNEE, signataire: { nom, fonction }, honoraires,
+  prix: { uneFois, parMois, parTrimestre, parAn: { ht, ttc } | null, auVolume }, lettre: { sha256, figeeLe } | null,
+  signeeLe | null, lien: { jusquau, etat: ACTIF | EXPIRE | ANNULE } | null (envoyée seule), dossierId | null } | null
+POST /prospects/{id}/dossier → { prospect, dossierId, deja, affectation: FAITE | A_REFAIRE, rattachement: FAIT | A_REFAIRE }
+```
+
+Refus neufs : 400 `SIGNATAIRE_A_DEMANDER` ; 404 `PROPOSITION_INTROUVABLE` ; 409 `LETTRE_SIGNEE` ; relayés de C
+(`MISSION_EN_COURS`, `TRANSITION_INTERDITE`, `MISSION_NON_MODIFIABLE`, `AUCUN_LIEN_ACTIF`,
+`TELEPHONE_DU_SIGNATAIRE_ABSENT`, `IDENTITE_DU_CABINET_INCOMPLETE`, refus de composition et du scan). Aucun fait neuf :
+`missions.mission.signee@1` part au rattachement (C). Manifeste `missions` **0.7.0** : une lecture de plus
+(`GET /api/v1/cabinet/prospects/{prospectId}/proposition/lettre`), aucun droit neuf ⇒ recopie au catalogue → B.
 
 ## Fichiers communs (D-L8-1)
+
+Partie 2 (annoncés le 2026-12-09) : `src/vendor/manifestes/missions.manifest.ts` et `ORIGINE.json` (copie de 0.7.0),
+`README.md` (la proposition), `test/prospects.e2e-spec.ts` (l'outbox au socle de test : `ProspectsModule` importe
+`MissionsModule`). Rien dans `src/modules/missions/` (appel de `MissionsService` exporté) ; aucune dépendance,
+Dockerfile ni migration (un champ `lien` de plus aux fiches, sans migration).
+
+Partie 1 :
 
 `src/app.module.ts` (import de `ProspectsModule`), `src/socle/etat-des-modules/modules-heberges.ts`
 (`DOSSIERS_SOUS_GARDE` : `prospects`), `src/socle/invariants.spec.ts` (son contrôleur),
@@ -218,6 +293,11 @@ neuve, index déclarés au schéma). Rien dans `src/modules/missions/` ni `honor
 rebase sur `origin/dev` avant la fusion).
 
 ## Demandes
+
+- → C (2026-12-09, partie 2, **non bloquante**) : `vueMission` expose l'état du dernier lien d'acceptation
+  (`lien: { statut: ACTIF | UTILISE | ANNULE | BLOQUE, expireLe } | null`) ; D lira alors l'état réel (bloqué compris)
+  au lieu de sa copie (D-1184-17).
+- → B (partie 2, après la fusion) : recopie du manifeste `missions` 0.7.0 au catalogue (une lecture de plus).
 
 - → C (information) : manifeste `missions` 0.6.0 (deux droits, deux lectures) ; les droits proposés dans la demande
   (`consulter|gerer`) deviennent `gerer|superviser` (D-1184-2). La partie 2 attend le SHA de la suite de 1089.
