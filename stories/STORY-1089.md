@@ -272,6 +272,23 @@ d'un prospect, sans dossier (le dossier brouillon dès la proposition est écart
 D le porte à 0.6.0 avec `missions:prospect:consulter|gerer`). Schéma Mongo : `dossierId` facultatif (exigé sans
 `prospectId`), `prospectId` et `rattacheeLe` ajoutés ; aucune donnée existante à migrer, seul l'index change.
 
+**Livraison de la suite (2026-12-09)** — `prospera-cabinet-service` **#10** (`dev` `a66b7a9`), fusionnée en rebase sur
+`3d840cb` (STORY-1266), arbre identique à la branche rebasée en local. Fichiers : `missions/portee.ts` (neuf),
+`missions.service.ts`, `schemas/schemas.ts`, `schemas/migration-index.ts` (neuf), `missions.module.ts`, une ligne de
+`honoraires/factures/factures.service.ts` (veille), README « La mission d'un prospect ».
+- Preuves (Node 24, Docker, MongoDB réel en jeu de répliques) : e2e `missions` **13/13** sur le HEAD final (trois neufs :
+  prospect, rattachement, migration) ; unitaires 33 suites / 414 sur `dbc132b`, plus `schemas.spec.ts` 2/2 (Node 25) ;
+  e2e de toutes les suites sur `dbc132b` : `honoraires`, `rentabilite`, `facture-temps`, `missions` verts, `temps` instable
+  sous charge (vert seul, 9/9, sur `b75403e`, et 9/9 sur `origin/dev`) ; le code de `src` n'a plus changé depuis `b75403e`.
+  Poste très chargé le 09/12 : les passes complètes suivantes ont dépassé leurs délais (relevé, pas d'échec de logique).
+- Mutations `scripts/recette/1089/mutations-1089-prospect.mjs` : **23/23 tuées** (15 sur l'e2e Mongo réel, 8 unitaires).
+  Une mutation équivalente remplacée (`m.dossierId ?? …` sous la garde `if (m.dossierId)`) ; un cas ajouté (mission
+  résiliée : 409 `TRANSITION_INTERDITE`). Non mutés, justifiés dans le script : le filtre de course
+  `dossierId: { $exists: false }` du rattachement, et `dossierId: { $exists: true }` de la veille (défense).
+- Manifeste `missions` inchangé (0.5.0) ; aucun fait, aucune route, aucun droit neufs. `MissionsService.lister` :
+  comportement inchangé pour un dossier, accepte aussi une portée prospect.
+- → D : SHA et forme envoyés (09/12). Verrou rendu ; aucun conteneur `grp-c` restant.
+
 ## Hors périmètre
 
 Factures, avoirs, encaissements, créance chez paiement (STORY-1090) ; routes d'instance C13 (export, import, effacement,
