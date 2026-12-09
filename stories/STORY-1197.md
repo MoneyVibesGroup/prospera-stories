@@ -1,6 +1,6 @@
 # STORY-1197 : Restaurer sans jamais reculer la confiance, et le test mensuel (NFR-7)
 
-Status: in-progress — fiche écrite le 2026-12-09 par une sous-session du groupe B juste avant de coder (lot 8, n° 31 de B ;
+Status: done — livrée le 2026-12-09 (plateforme #53 (dev df47cdf, contrats-agent-v1.8), agent #12 (dev 359fb4a, agent-0.10.0), centrale #13 (dev 4428b25)) ; fiche écrite juste avant de coder (lot 8, n° 31 de B ;
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.2, ligne 31 ; identifiant réservé par le plan).
 
 **Épic :** EPIC-153 (sauvegarder et restaurer sans jamais reculer la confiance) · NFR-7 · AD-16 (la restauration : le point
@@ -155,3 +155,58 @@ mois dans un projet qui ne touche à rien.
 - **La partie A lit l'époque** (`GET /heure`) dans ses `eventId` et ses clefs d'échéance : à la story de la partie A qui
   consomme le port.
 - L'écran `AP-` de la console (EPIC-153) : état des sauvegardes et du dernier test, par instance.
+
+---
+
+## Livraison (2026-12-09)
+
+- **prospera-plateforme #53** — `dev` **`df47cdf`** (`headRefOid` `39ee658`), étiquette **`contrats-agent-v1.8`** :
+  `restauration.compose.json`, `test-restauration.compose.json` (projet jetable : `mongo` sain, `preparer-volume` qui rend le
+  volume à 65532, puis `restauration`), juge `TEST_NON_JETABLE` et `RESTAURATION_DIVERGENTE`, bloc `restauration` de
+  `sauvegardes.json`, exécuteur et contact 1.6.0, README des gabarits.
+- **agent-instance #12** — `dev` **`359fb4a`** (`headRefOid` `c0234f7`), **`agent-0.10.0`** :
+  `src/sauvegardes/restauration.ts`, `src/executeur/epoque.ts`, crochet de promotion, phase `restaurer` du montage,
+  `sauvegardeTestee` du bilan.
+- **centrale-service #13** — `dev` **`4428b25`** (`headRefOid` `98a5074`) : voyant, `sauvegardes` dans le parc,
+  `src/restaurer.ts` et `npm run restaurer`.
+
+### Preuves
+
+- Node 25 : plateforme **864/864**, agent **244/244**, centrale **191/191** ; `typecheck` verts ; fusion sur preuves locales
+  (commentaire « Preuves locales (sans CI GitHub) » sur chaque PR).
+- Mutation : agent **30/30** (`restauration.ts`, `epoque.ts`, miroir, crochet de promotion, `/heure` ; trois survivants
+  tués par des cas ajoutés : époque locale plus haute que le miroir, `MIGRER_REEL` rejouée sans recapture, première mise en
+  place sans capture) ; centrale **15/15** (un survivant tué : base SQLite intègre mais sans registre).
+- **Pile réelle `grp-b-1197`** (verrou Docker : 19:57 → 19:59, 20:11 → 20:13, 20:39 → 20:41 ; rendu à chaque fois, aucun
+  conteneur ni volume restant) — Mongo 8.0 en jeu de réplicas et MinIO du gabarit `espace.compose.json`, un écrivain qui
+  insère sans arrêt, complète puis incrément par l'agent :
+  - **test mensuel** `REUSSI` en ~28 s dans le projet jetable : inventaire **157** documents = les insertions de l'oplog
+    jusqu'au point ; projet et volumes jetables détruits (0 restant) ; le réel n'a pas bougé (écrivain en marche) ;
+  - **restauration du réel** `RESTAUREE` en ~18 s, après 494 documents et une `piece-3` écrits depuis le point : les
+    documents d'avant le geste sont **157** (exactement le point), `pieces/` = `piece-1`, `piece-2` (la `piece-3` ôtée),
+    `.prospera-liste` retirée, fichiers à 65532 ; minio et l'écrivain redémarrés, l'écrivain écrit de nouveau ;
+  - **époque 1**, l'état de confiance du magasin **inchangé** hors époque et clés des sauvegardes, journal chaîné intact.
+  - Deux essais d'abord, gardés comme preuves du chemin d'échec : `MINIO_VIDER_EN_ECHEC` (pièces écrites en `root` par le
+    banc), puis `MINIO_COMPLETE_EN_ECHEC` (la racine du volume réel est `0:0 777`, `tar` voulait lui rendre son heure) —
+    chaque fois Mongo restauré (154, 158 = le point), minio et l'écrivain **redémarrés**, époque ouverte, alerte au journal.
+    Corrigé dans le gabarit (`--no-overwrite-dir`, plateforme `39ee658`).
+
+### Écarts à la fiche
+
+- **D-1197-2** : après un plan **conclu** (`PROMUE` ou `REVENUE`), la règle `DEPUIS_LE_PLAN` : le jeu le plus récent depuis
+  sa fin ; `PROMUE` sans jeu depuis : aucun point (les données d'avant la migration ne vont plus avec la version en
+  service) ; `REVENUE` sans jeu depuis : `AVANT_MIGRER`.
+- **D-1197-8** : pas de `up -d --wait` : `compose run` de `restauration` attend `mongo` sain et `preparer-volume` terminé.
+- **D-1197-10** : une première mise en place (`INSTALLATION`) ne capture pas (rien à sauvegarder).
+- **D-1197-11** : un tour qui a traité une demande ne lance pas aussi le test mensuel (un geste lourd par tour) ;
+  `ouvrirEpoque` ne journalise pas lui-même (l'appelant, dans sa transaction).
+- **D-1197-12** : pour le jeu choisi, la copie de la machine d'abord, celle de l'hôte de la plateforme si la première ne se
+  vérifie pas ; la base déchiffrée est ouverte par SQLite (`integrity_check`, registre présent) avant de toucher ; la clé
+  n'est jamais créée par la restauration ; le WAL de la base courante est gardé avec elle.
+- **D-1197-6** : la racine du volume MinIO est gardée telle quelle (`--no-overwrite-dir`) ; un fichier qui n'appartient pas
+  à 65532 fait échouer la restauration (alerte), jamais en silence.
+
+### Nommé pour plus tard (ajouts)
+
+- La partie A lit `epoque` (`GET /heure`) dans ses `eventId` : rien ne la consomme encore.
+
