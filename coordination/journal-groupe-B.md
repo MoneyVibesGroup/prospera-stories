@@ -463,6 +463,27 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **33 — STORY-1199 (09/12) — faite** : le registre des consentements (EPIC-157, FR-27 ; AD-13, AD-4, AD-22, AD-37).
+    - **plateforme #55** (`dev` **`02fa2a0`**, `headRefOid` `f6758e2`, étiquette **`contrats-agent-v1.10`** reposée sur le
+      SHA fusionné), **agent #14** (`dev` **`fdd23f3`**, `headRefOid` `235c782`, **`agent-0.12.0`**), **centrale #15**
+      (`dev` **`47b5ebd`**, `headRefOid` `28550d6`), **paiement #138** (`dev` **`6954331`**, `headRefOid` `ab90b7d`),
+      **auth #71** (`dev` **`7d4d3c1`**, `headRefOid` `3a19c10`) ; fiche et annonce avant le code : stories **#1411**.
+    - Seul le DG enregistré (l'état voulu) consent ou désigne (`CONSENTEMENT_RESERVE_AU_DG`) ; aucun consentement sans la
+      clause du contrat client signé (`CLAUSE_ABSENTE`) ; commande `commande-consentement@1` revérifiée (jeton RS256,
+      organisation du jeton), une fois, inerte sans JWKS ; **un retrait vide la file d'export `<echange>/exports/<org>/
+      <finalite>` avant d'être écrit** (`FILE_EXPORT_VIDEE` puis `CONSENTEMENT_RETIRE`, sinon `RETRAIT_EN_ATTENTE`) ; la
+      tête du registre dans l'état de confiance ; la copie complète signée par l'identité mTLS part au contact suivant ; la
+      centrale la vérifie par le certificat du contact et la garde (recul, divergence à part ; jamais un refus de contact) ;
+      `PUT …/contrat-client` pose le DG et les clauses dans l'état voulu ; sur la plateforme, `paiement.abonnement.contrat.
+      signe@1` alimente le registre (signataire = DG). Auth : `PUT /api/v1/interne/organisations/{id}/dirigeant`.
+    - **Preuves** : Node 25 plateforme 906/906, agent 294/294, centrale 200/200, paiement 5 312 passés, auth 1 697 passés et
+      e2e `dirigeant` 4/4 ; lint, `tsc`, `nest build` verts ; les seuls échecs (paiement, auth) viennent du binaire
+      Confluent absent sous Node 25, et l'invariant de câblage, rejoué avec un double du client, est vert ; mutations 20/20
+      (agent), 16/17 (centrale, une équivalente), 14/14 (paiement), 7/7 (auth) ; **copie réelle en mTLS sans Docker**.
+      Fusion sur preuves locales.
+    - **Verrou Docker** : jamais pris (tenu par A en fin de story). Décisions D-1199-1 → 13. Manifeste `paiement` 1.7.0
+      (docs), recopié au catalogue. Demandes neuves : aucune. Rituel : aucune demande neuve à B (PRA-09 × 2 et « a » de C
+      restent à placer).
   - **32 — STORY-1198 (09/12) — faite** : le support à distance à la demande (EPIC-154, FR-23 ; AD-20, AD-37, AD-36).
     - **plateforme #54** (`dev` **`de06d16`**, `headRefOid` `ed1cb46`, étiquette **`contrats-agent-v1.9`**), **agent #13**
       (`dev` **`c6f8fff`**, `headRefOid` `6052eb5`, **`agent-0.11.0`**), **centrale #14** (`dev` **`883ae42`**,
@@ -2272,6 +2293,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-09, STORY-1199 — LIVRÉ** (plateforme #55 `dev` `02fa2a0`, étiquette **`contrats-agent-v1.10`** ; agent #14
+  `dev` `fdd23f3`, `agent-0.12.0` ; centrale #15 `dev` `47b5ebd` ; paiement #138 `dev` `6954331` ; auth #71 `dev`
+  `7d4d3c1`) : conforme à l'annonce ci-dessous. **⚠ Communs** : `paiement.abonnement.contrat.signe@1` (schéma au dépôt de
+  paiement), manifeste `paiement` **1.7.0**, cliché `openapi.json` d'auth (ajout de la route `dirigeant`). **A** :
+  `GET /consentements` de l'exécuteur, `GET /api/centrale/v1/instances/{instanceId}/consentements`, et l'appel de la route
+  `dirigeant` d'auth par la partie A (nommé pour plus tard). **C**, **D** : rien.
 - **2026-12-09, STORY-1199 (lot 8, n° 33) — le registre des consentements, annoncée AVANT le code** (fiche
   `stories/STORY-1199.md`, D-1199-1 → 13). **prospera-plateforme** (part « moteur », étiquette neuve
   **`contrats-agent-v1.10`**, ajouts seuls) : `contrats/agent/consentements.json` (neuf : vocabulaire fermé des finalités
@@ -3182,6 +3209,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **`npm ci --ignore-scripts` laisse les binaires natifs absents** (STORY-1199) : `bcrypt` (copier
+  `lib/binding/napi-v3/bcrypt_lib.node` d'un checkout de même version) et le client Confluent (aucun binaire Node 25 :
+  l'invariant de câblage se rejoue avec un `moduleNameMapper` vers un double du client).
+- **Prettier réécrit en LF** un fichier CRLF d'un worktree en `autocrlf=true` : le lint du dépôt entier y échoue sur `␍` ;
+  le juger en `endOfLine: auto`. Un fichier reformaté sans changement est à restaurer (`git checkout`).
+- **Le rebase-merge de GitHub réécrit le SHA** : une étiquette posée avant la fusion est à reposer sur le SHA de `dev`.
 - **Un socket d'upgrade d'un serveur HTTP Node est en demi-ouverture** (STORY-1198) : quand le client coupe, le socket du
   serveur reçoit `end` mais `destroyed` reste faux ; attendre `end`/`close`, pas `destroyed`.
 - **`erasableSyntaxOnly`** (agent, centrale) : pas de propriété de paramètre (`constructor(private readonly o …)`) ; déclarer

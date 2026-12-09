@@ -1,6 +1,6 @@
 # STORY-1199 : Le registre des consentements (FR-27)
 
-Status: in-progress — fiche écrite juste avant de coder (lot 8, n° 33 de B ; `coordination/PLAN-LOT-8-2026-11-27.md` §2.2,
+Status: done — livrée le 2026-12-09 (plateforme #55 (dev 02fa2a0, contrats-agent-v1.10), agent #14 (dev fdd23f3, agent-0.12.0), centrale #15 (dev 47b5ebd), paiement #138 (dev 6954331), auth #71 (dev 7d4d3c1)) ; fiche écrite juste avant de coder (lot 8, n° 33 de B ; `coordination/PLAN-LOT-8-2026-11-27.md` §2.2,
 ligne 33 ; identifiant réservé par le plan).
 
 **Épic :** EPIC-157 (consentements et indicateurs de niveau 0) · FR-27 · FR-35 · AD-13 (les consentements vivent sur
@@ -145,3 +145,48 @@ Money Vibes n'en garde qu'une copie signée.
 - La garde de lecture du compte de service IA (`CONSENTEMENT_ABSENT`, EPIC-158) et l'envoi de la file d'export.
 - Une clause retirée par un avenant du contrat : le retrait automatique de la ligne.
 - Les écrans : coque (consentement du DG et registre), console (lecture du registre).
+
+## Livraison (2026-12-09)
+
+- **plateforme #55** (`dev` **`02fa2a0`**, `headRefOid` `f6758e2`, étiquette **`contrats-agent-v1.10`** posée sur le SHA
+  fusionné) : `consentements.json` (vocabulaire v1, refus, journal, file d'export, copie, plateforme, 12 cas),
+  `commande-consentement@1`, `registre-consentements@1`, contact 1.8.0 (`registreConsentements`, `PUT …/contrat-client`,
+  `GET …/consentements`), exécuteur 1.8.0 (`GET /consentements`), `contratClient` facultatif à l'état voulu.
+- **agent #14** (`dev` **`fdd23f3`**, `headRefOid` `235c782`, **`agent-0.12.0`**) : copie `v1.10` ; `src/consentements/`
+  (`registre.ts` pur, `consentements.ts`) ; la copie signée par le contact (identité mTLS) ; tête dans l'état de confiance ;
+  le relais de la plateforme lit `paiement.abonnement.contrat.signe`.
+- **centrale #15** (`dev` **`47b5ebd`**, `headRefOid` `28550d6`) : copie `v1.10` ; `src/consentements.ts` (copies vérifiées
+  par la clé du certificat du contact, gardées) ; `PUT …/contrat-client`, `GET …/consentements` ; l'émetteur ne pose
+  `dgEnregistre` et `contratClient` que s'ils existent (vecteurs croisés à l'octet).
+- **paiement #138** (`dev` **`6954331`**, `headRefOid` `ab90b7d`) : `consentements` facultatif à l'engagement ;
+  `paiement.abonnement.contrat.signe@1` (schéma fermé neuf) dans la transaction de l'engagement, keyé sur Money Vibes.
+- **auth #71** (`dev` **`7d4d3c1`**, `headRefOid` `3a19c10`) : `PUT /api/v1/interne/organisations/{organisationId}/dirigeant`
+  (jeton du moteur ; 404, 422, idempotente) ; cliché `openapi.json`.
+- **Docs** : manifeste `paiement` 1.6.0 → 1.7.0 (cette PR), recopié au catalogue.
+
+### Preuves
+
+- Node 25 : plateforme **906/906** ; agent **294/294** ; centrale **200/200** ; paiement 5 312 tests passés (paquets
+  130/130) ; auth 1 697 passés, e2e `dirigeant` 4/4 ; `typecheck`, lint et `nest build` verts.
+- Les seuls échecs de paiement et d'auth viennent du binaire natif du client Confluent, absent sous Node 25 (aucun
+  fichier Kafka touché) ; l'invariant du câblage du module racine des deux dépôts, rejoué avec un double du client : vert.
+- **Mutations une à une** : agent 20/20 ; centrale 16/17 (la survivante est équivalente : le filtre `GARDEE` du plus haut
+  rang) ; paiement 14/14 ; auth 7/7. Les survivantes du premier tour ont été tuées par des cas de plus, ou par une garde simplifiée (contact).
+- **Copie réelle, sans Docker** (D-1199-13) : l'agent signe la copie par la clé d'une identité émise par une AC jetable
+  et la porte en mTLS ; la centrale (vrai serveur HTTPS, instance enrôlée par la vraie AC de test) la vérifie par le
+  certificat du contact et la garde ; rejeu, recul, divergence, mauvaise clé, mauvais `typ`, autre instance, empreinte
+  et forme fausses ; sans mTLS `REGISTRE_INVERIFIABLE`, le contact passe.
+- Fusion sur preuves locales (commentaire sur chaque PR). **Verrou Docker : jamais pris.**
+
+### Écarts à la fiche
+
+- D-1199-13 : `NaissanceModule` d'auth importe `MembershipsModule` (un module existant, aucun module neuf) ; prouvé par
+  l'invariant de câblage, sans pile. Karapace (`test:schemas` de paiement) non rejoué : schéma fermé, ajout pur ; sa liste
+  gagne aussi `paiement.abonnement.prolonge.json` (oubli de 1211).
+- Le contact ne lit plus aucune copie sans identité (une seule garde : une copie non signée ne quitte jamais l'instance).
+
+### Nommé pour plus tard (ajouts)
+
+- La passe Confluent sous Node 24 (étage `verification`) de paiement et d'auth, à la prochaine pile `grp-b`.
+- L'écart préexistant de `auth.e2e-spec.ts` (STORY-342 : l'associé porte aussi `paiement:demande:emettre` et
+  `paiement:compte:administrer`), sans lien avec 1199.
