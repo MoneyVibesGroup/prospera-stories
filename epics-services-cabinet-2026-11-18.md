@@ -109,6 +109,8 @@ Dépôts : `frontend-admin-panel`, BFF `admin-panel`, catalogue (référentiel `
 > | AC-9 | **Les seuils et paramètres** : couverture du service de la dette (1,20), autonomie financière (33 %), repères d'apport (20 à 30 % établie, 30 à 40 % jeune), repères de couverture des garanties (100 % établie, 150 % jeune), `tauxIndicatifPct` (12 %), `assurance.tauxAnnuelPct` (0,30 %), marge brute par défaut du questionnaire (25 %), règles de crédibilité des hypothèses (STORY-1111). Surchargeables par banque ; une banque sans seuil propre prend ceux de la banque générique. |
 > | AC-10 | Chaque modification publie une version datée ; un dossier garde la version lue à l'ajout de la banque (STORY-1105). |
 
+> **Lot 9 (09/12) — STORY-1265** (C, 3 pts, R4) : `bilan-service` sert la route de cette page (brouillon, publication datée et sourcée, différences, relecture), sous `/api/v1/admin/referentiels/exigences-bancaires-uemoa` ; le dossier lit la version en vigueur par le port de STORY-1085, sans changer d'appel. Le catalogue n'est pas touché (plan du lot 9, §5.3).
+
 #### STORY-1083 : Le dossier de financement existe (5 pts)
 
 *En tant qu'associé, je crée un dossier de financement pour un client, pour suivre sa demande de prêt du brouillon à
@@ -353,6 +355,8 @@ Dépôts : `frontend-admin-panel`, BFF `admin-panel`, référentiel `modele-lett
 | AC-1 | Éditeur du modèle (sections, champs à remplacer : cabinet, client, prestations, honoraires, durée, responsabilités). |
 | AC-2 | Publication versionnée et datée ; une version publiée ne se réécrit jamais. |
 | AC-3 | Le modèle dit qu'aucun modèle de l'ordre n'a été trouvé (Q-SC-2), tant que ce n'est pas réglé. |
+
+> **Lot 9 (09/12) — STORY-1266** (C, 3 pts, P5) : `prospera-cabinet-service` sert la route de cette page (brouillon, publication datée et sourcée, différences, relecture Q-SC-2), sous `/api/v1/admin/referentiels/modele-lettre-mission` ; un cabinet sans copie adaptée écrit ses lettres sur la version en vigueur. Le catalogue n'est pas touché (plan du lot 9, §5.3).
 
 #### STORY-1089 : Le catalogue du cabinet et la lettre de mission (8 pts)
 
