@@ -1,6 +1,7 @@
 # STORY-1265 : Les exigences des banques publiées par la console — la route que `bilan-service` sert à AP-50
 
-Status: ready-for-dev — fiche écrite le 2026-12-09 par une sous-session du groupe C, **avant le code**.
+Status: done — fiche écrite le 2026-12-09 par une sous-session du groupe C, **avant le code** ; livrée le 2026-12-09
+(`bilan-service` PR #219, fusionnée en rebase sur `dev` → `c7d6d1d`).
 
 **Épic :** EPIC-266 (`epics-services-cabinet-2026-11-18.md`, lot F1, AP-50). **Points :** 3. **Rempart :** R4. **Lot :** 9
 (plan §5.3, n° 7).
@@ -106,3 +107,23 @@ service (brouillon, publication, relecture, en vigueur) et du port ; e2e de la r
 doublés) : droits, refus, parcours « modifier, publier, relire » ; snapshot OpenAPI régénéré ; lint, typecheck, build,
 suites unitaires et e2e entières ; mutations à la main sur les règles. Sans pile Docker : aucune dépendance, aucun
 module de démarrage ni Dockerfile ne change (§1.5).
+
+## Preuves (2026-12-09, sans CI GitHub)
+
+`bilan-service` PR #219, rebasée sur `dev` après STORY-1230 (`f0b21da`), SHA testé `37f37c3`, fusionnée → `c7d6d1d`.
+Étapes du workflow `ci.yml` jouées sur le poste (Node 25, `npm ci --ignore-scripts`, Kafka doublé dans Jest), voisins
+`PROSPERA_STORIES` et `PROSPERA_PLATEFORME` (étiquette `garde-etat-publie-v1`) fournis ; commentaire « Preuves locales
+(sans CI GitHub) » sur la PR.
+- `npm run openapi:snapshot` : `openapi.json` régénéré. Lint (`--max-warnings 0`, tas de 6 Go) : 0 problème. `tsc` : 0
+  erreur. `nest build` : OK.
+- Unitaires : 418 suites, 15 519 réussis, 6 sautés. Au premier passage, 415 suites étaient vertes. Les 3 autres
+  (bornes de temps, chargement) étaient rouges à cause de la charge du poste ; elles sont vertes au rejeu (165/165).
+- E2e : 54 suites. 46 étaient vertes au premier passage ; les 8 autres sont vertes au rejeu (1 757/1 757). La
+  suite `exigences-console` est verte (5/5).
+- Job « vrai MongoDB » (`test/mongo/*.mongo-spec.ts`) non joué : pas de MongoDB local, Docker non pris. La PR ne touche
+  pas `test/mongo`.
+- Un premier essai a été fait sur un arbre en CRLF (autocrlf du poste). Il a cassé des comparaisons de texte. L'arbre a
+  été normalisé en LF, comme sur le runner.
+- Écarts à la fiche : invariant dossier-scope porté à 41 contrôleurs (le nouveau, hors `modules/bilan`, n'est pas
+  niché) ; `seuils` propres facultatifs par banque ; `perms` projeté dans l'utilisateur courant s'il est porté. Docker
+  non utilisé.

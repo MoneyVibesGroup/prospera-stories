@@ -783,6 +783,10 @@ seulement.
   `LETTRE_RIEN_A_PUBLIER`, `LETTRE_VERSION_DEJA_PROGRAMMEE`, `LETTRE_DEJA_RELUE`, `LETTRE_VERSION_INTROUVABLE`).
   `GET /api/v1/cabinet/modele-lettre` garde sa forme ; `base` y suit la version en vigueur. Manifeste `missions`
   inchangé ; aucun topic. Fiche : `stories/STORY-1266.md`.
+- **2026-12-09, STORY-1265 et 1266 — livrées, sans CI GitHub (preuves locales en commentaire des PR).**
+  `bilan-service` #219 → `dev` `c7d6d1d` ; `prospera-cabinet-service` #11 → `dev` `3d840cb`. Écarts aux annonces :
+  refus `LETTRE_VALEUR_HORS_LIMITES` (422) ajouté au cabinet ; `perms` projeté dans l'utilisateur courant des deux
+  services s'il est porté. Les demandes → D (droits dans auth) et → B (relais du BFF admin-panel) restent ouvertes.
 
 - **2026-12-09, STORY-1230 (lot 9 n° 5, EPIC-283) — `bilan-service` et `balance-service`, annoncé AVANT le code, PUBLIÉ le 09/12 (#218 `dev` `f0b21da`, #203 `dev` `bd52413`).** Un
   paquet neuf, `sycebnl@1.0` (famille « associations et ordres professionnels »), de la forme de `ReferentielPackage`
