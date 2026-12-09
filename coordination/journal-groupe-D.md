@@ -30,6 +30,27 @@
   `moneyvibes-apps-39`, C = `moneyvibes-apps-d5`, D = `moneyvibes-apps-d2` (les sessions `-b2` et `-66` sont les
   anciennes sessions de B et de C, inactives). Une sous-session neuve par story.
 
+- **🏁 Le lot 8 de D est fini (2026-12-09, 20:45).** 25 stories sur 26 sont fusionnées et marquées done au tracker :
+  1171 → 1189, 1203 → 1206, 1212 et 1213. La dernière est STORY-1184 partie 2 (cabinet #13, `dev` `442cfa8` ; docs
+  #1403, `main` `e7e73a1`). **STORY-1207 n'est pas faite au lot 8.** Le plan du lot 9 (`PLAN-LOT-9-2026-12-08.md`,
+  ligne CH-P3) la place au **lot 10**, après 1271 de B (EPIC-250). EPIC-255 devient 1268 de B.
+  - **Demandes servies pendant le lot, hors plan** :
+    - de B : 1191, puis 1193 et 1195 (notification #106, puis #107 `a24249e` / `f25bee2`) ;
+    - de C : 1089 demande 3, 1208 et 1211.
+  - **Encore ouvertes à la clôture** :
+    - → B : recopie missions 0.7.0 (demandée au SHA `442cfa8`) ;
+    - → C : `vueMission` expose l'état du dernier lien (non bloquante) ;
+    - → A : information FE-172.
+  - **Reste du lot 7** : STORY-1102 attend toujours le cabinet pilote (geste de l'utilisateur).
+  - **Non joué au lot 8** : la recette SMS réelle de 1188, empêchée par l'environnement (DNS, Kafka).
+  - **Règle en vigueur depuis le 09/12, décision de l'utilisateur** : sans CI GitHub (facturation), une PR se fusionne
+    sur preuves locales. Les étapes du workflow passent au vert sur le poste, puis on poste le commentaire « Preuves
+    locales (sans CI GitHub) » et on fusionne avec `gh pr merge --rebase --delete-branch`.
+  - **Passation** : les worktrees de D sont en HEAD détachée, aucune branche locale ne reste, le verrou Docker est
+    libre et aucun conteneur `grp-d` ne tourne. Le brief de reprise est
+    `.reprise-groupe-D/brief-commun-groupe-D-lot8.md`, hors dépôt, sur le poste. D attend que l'utilisateur lance le
+    lot 9 (D : 1279 → 1282 et les écrans de ses services, `PLAN-LOT-9-2026-12-08.md`).
+
 - **Demande A FE-151 (1)** ✅ 🔒 — les deux fuites de la mémoire de classement (`document-service`, module `ged`) :
   prospera-ocr-service **#44**, `dev` **`e6ce40a`** ; annonce avant le code **#1095** (`main` `ab74704` : fiche
   `stories/STORY-1100.md`, « Correctif FE-151 (D, 01/12) », D-FE151-1 → 5 ; « ⚠ Contrats »). Demande de A (journal
