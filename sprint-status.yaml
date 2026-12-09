@@ -677,6 +677,8 @@ reserved_ranges:
       2026-12-08 — partie 1 annoncée avant le code (fiche D-1184-1 → 13, manifeste missions 0.6.0 : droits
       missions:prospect:gerer|superviser, deux lectures) : cycle du prospect et ouverture du dossier par dossier-service.
       Partie 2 (proposition = mission de 1089, « gagné » rattache la mission) attend la suite de 1089 de C (#1370).
+      2026-12-09 — partie 1 FUSIONNÉE : prospera-cabinet-service#12 (dev c11a004), auth #70 (dev 2a026ab). Node 25 : unitaires prospects + invariants 40/40, lint 0, tsc 0, mutations pures 55/55 ; Node 24 (Docker) : unitaires 39 suites 478/478, e2e prospects 12/12, toutes les e2e 7 suites 63/63, tsc 0, build 0, `cabinet-service` sain (§1.5 : runtime + compose grp-d, /health 200, 401 sans jeton, 0 secret aux journaux) ; mutations du service 45/45 (43/46, deux cas e2e de plus, une équivalente nommée).
+      Suite de 1089 de C fusionnée (cabinet #10, dev a66b7a9) : partie 2 à coder (session neuve).
   - range: "STORY-1183"
     status: "done"
     owner: "Groupe D, lot 8 n° 12 — la rentabilité par dossier et par collaborateur (prospera-cabinet-service, dossier rentabilite sous la garde de missions ; EPIC-279, 5 points)"

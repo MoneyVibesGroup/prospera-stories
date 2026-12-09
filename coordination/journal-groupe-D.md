@@ -585,9 +585,16 @@
   - **Demandes** : → B recopie du manifeste `missions` 0.5.0 (ouverte, SHA `685ec41`) ; C prévenu de la fusion (communs du socle).
   - **Suivante : STORY-1184** (les prospects du cabinet ; `_wt-d-cabinet`).
 
-- **STORY-1184** 🔧 partie 1 (sans C, décision de la session de groupe du 08/12) : fiche `stories/STORY-1184.md`
-  (D-1184-1 → 13 ; AC-1 → 7 ; AC-8 → 12 ⏸ attendent la suite de 1089 de C, annoncée #1370), contrat et communs annoncés
-  avant le code ; worktree `_wt-d-cabinet`, branche `MNV-1184`.
+- **STORY-1184** 🔧 **partie 1 fusionnée** (2026-12-09 ; sans C, décision de la session de groupe du 08/12) — les
+  prospects du cabinet : cabinet **#12** (`dev` **`c11a004`** ; remplace #9, conflit sur `invariants.spec.ts` après 1266),
+  auth **#70** (`dev` `2a026ab`) ; fiche `stories/STORY-1184.md` (D-1184-1 → 13 ; AC-1 → 7 livrés). Cycle du prospect
+  (ajout, fiche, rendez-vous, relance, prochaine action, perdu, reprise, page et actions du jour) et ouverture du dossier
+  par `POST /api/v1/dossiers` de `dossier-service` ; manifeste `missions` 0.6.0 (`missions:prospect:gerer|superviser`).
+  - **Preuves** : Node 25 : unitaires prospects + invariants 40/40, lint 0, tsc 0, mutations pures 55/55 ; Node 24 (Docker) : unitaires 39 suites 478/478, e2e prospects 12/12, toutes les e2e 7 suites 63/63, tsc 0, build 0, `cabinet-service` sain (§1.5 : runtime + compose grp-d, /health 200, 401 sans jeton, 0 secret aux journaux) ; mutations du service 45/45 (43/46, deux cas e2e de plus, une équivalente nommée) ; arbre fusionné = arbre prouvé (`d76904d`).
+  - **Verrou Docker** : pris par scripts autonomes (trap : rendu à zéro conteneur `grp-d`) ; aucun message de verrou.
+  - **Demandes** : → B recopie du manifeste `missions` 0.6.0 **servie** (catalogue #139, `dev` `38ebe58`) ; C prévenu (manifeste, droits).
+  - **Partie 2 attend une session neuve** : la suite de 1089 de C est fusionnée (cabinet #10, `dev` `a66b7a9`) ; la
+    proposition devient une mission de prospect, « gagné » appelle `rattacherAuDossier` (AC-8 → 12).
 - **STORY-1184** ⏸ (avant) — les prospects du cabinet, jusqu'au dossier ouvert (`prospera-cabinet-service`, `prospects`, FE-175) :
   **attend C** (« → C (08/12, STORY-1184) », « Demandes ») — une proposition devient une mission de 1089, et une mission
   n'existe aujourd'hui que sous un dossier (`dev` `685ec41`). Rien de codé, aucune fiche, aucune branche de code ;
@@ -1272,6 +1279,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   prospect (ajout nom et téléphone, fiche, origine, rendez-vous, relance, perdu avec motif, reprise, prochaine action
   datée) et l'ouverture du dossier par `POST /api/v1/dossiers` de `dossier-service` avec le jeton de l'associé (route
   existante). C donne le SHA `dev` à la fusion ; D écrit alors la fiche et code 1184.
+  **SERVIE par C (2026-12-09)** : cabinet #10, `dev` `a66b7a9` (D-1089-28 → 34 ; README « La mission d'un prospect ») ;
+  la partie 2 de 1184 s'y range.
 - **→ B (2026-12-08, STORY-1205, demande « ag ») : la piste des gestes unitaires cite l'action en masse — SERVIE par B
   (comptabilité #57, `dev` `82fbbb2`).** (1) `src/ecritures/ecritures.module.ts` exporte `ValidationService` ;
   (2) un dernier paramètre facultatif `contexte?: { actionEnMasse: string }` à `ValidationService.valider`,
@@ -1280,7 +1289,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   Fiche `stories/STORY-1205.md`, D-1205-10. B donne le SHA `dev` à la fusion.
 - **→ B (08/12, STORY-1183) : recopie du manifeste `missions` 0.5.0 au catalogue** (une lecture neuve :
   `GET /api/v1/cabinet/rentabilite` ; droits inchangés, `permission.enum.ts` inchangé) — ouverte (SHA `dev` `685ec41` envoyé à B), non bloquante (le
-  service vit sur sa copie à l'octet).
+  service vit sur sa copie à l'octet). **SERVIE par B (ordre « ah ») : catalogue #137, `dev` `58bffc9`.**
+- **→ B (2026-12-09, STORY-1184 partie 1) : recopie du manifeste `missions` 0.6.0 au catalogue** (deux droits de tenant
+  hors jeton `missions:prospect:gerer|superviser`, deux lectures) — **SERVIE par B** : platform-catalog-service #139
+  (`dev` `38ebe58`, depuis stories `main` `1095098`), journal de B docs #1391 (`main` `ab05583`).
 - **→ B (2026-12-08, STORY-1204) : le lot de factures applique les règles d'affectation avant la mémoire — SERVIE par B
   (demande « af », comptabilité #58, `dev` `b88ed6d` ; D-af-1 → 5 au journal de B).** Dans `FacturesModule`, importer `AutomatisationModule` (dossier de D) ; dans `FacturesService.evaluer`,
   avant `ajouterLaMemoire`, appeler `AffectationParLesReglesService.proposer({ organisationId, dossierId },
@@ -2132,6 +2144,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `auth-service` (prêté) : `droits-hors-jeton.ts`, `table-d-acces-cabinet.ts` et leurs gardes, en PR à part. Rien dans
   `missions/` ni `honoraires/` (C y code la suite de 1089 en parallèle : rebase avant la fusion) ; collection neuve
   `prospects_fiches` ; aucune dépendance, aucun Dockerfile, aucune migration. Fiche `stories/STORY-1184.md`.
+  **FUSIONNÉ (2026-12-09, prospera-cabinet-service#12, `dev` `c11a004`)**, conforme à l'annonce ; rebasée sur `a66b7a9`
+  (suite de 1089 de C) ; `.env.example` en plus (les deux variables).
 
 - **FUSIONNÉ (2026-12-08 : comptabilité #59 `6eb2eb3`), conforme à l'annonce ; ANNONCÉ (2026-12-08, STORY-1205, avant le code)** — `prospera-comptabilite-service` (fichier de B, D-L8-1 ; le
   dossier `src/automatisation` est à D) : `openapi.json` seul (cliché régénéré, additif : les trois routes des actions
