@@ -2115,6 +2115,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > OpenAPI, `package.json`, migrations, `read-models/`, copies du paquet, et tout fichier d'un dossier de C) ne change
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
+- **ANNONCÉ (2026-12-09, STORY-1206, avant le code)** — `prospera-comptabilite-service` (fichiers de B, D-L8-1 ; le
+  dossier `src/automatisation` est à D), branche `MNV-1206` : `src/module.manifest.ts` et `src/module.manifest.spec.ts`
+  (**0.24.0** : deux lectures `GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes[/{modeleId}]` ; aucun droit,
+  aucun fait), `src/instance/effacement/plan-d-effacement.ts` (deux collections neuves effacées avec l'organisation),
+  `openapi.json` (cliché régénéré, additif). Ni `app.module.ts`, ni migration, dépendance ou Dockerfile ; rien dans
+  `src/ecritures` (la saisie de B est appelée par son service). Recopie du manifeste au catalogue → B après la fusion.
+  Fiche `stories/STORY-1206.md`.
 - **ANNONCÉ (2026-12-08, STORY-1184 partie 1, avant le code)** — `prospera-cabinet-service` (C titulaire du socle ; dossier
   `src/modules/prospects/` de D), branche `MNV-1184` : `src/app.module.ts` (`ProspectsModule`),
   `src/socle/etat-des-modules/modules-heberges.ts` (`DOSSIERS_SOUS_GARDE` : `prospects: 'missions'`),
@@ -2542,6 +2549,20 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-09, STORY-1206, avant le code) — les écritures récurrentes du dossier** (fiche
+  `stories/STORY-1206.md`, « Contrat », D-1206-1 → 12) : modèles sous `/api/v1/dossiers/{d}/ecritures-recurrentes`
+  (`GET`, `GET /{modeleId}` sous `comptabilite:dossier:consulter` ; `POST`, `PATCH /{modeleId}`, `POST /{modeleId}/
+  suspension|reprise|arret` sous `comptabilite:ecriture:saisir`) ; nature `FIXE` (lignes équilibrées) ou `EMPRUNT`
+  (capital, taux en points de base, durée, mensualité facultative : échéancier calculé, capital et intérêts séparés) ;
+  `periodicite` MENSUELLE|TRIMESTRIELLE|ANNUELLE, `jour`, `debut`, `fin?` (`AAAA-MM`), `pieceId` vérifiée.
+  Passage du planificateur `POST /api/v1/dossiers/{d}/exercices/{e}/ecritures-recurrentes/propositions` (jeton du
+  membre, au plus 100) → `{ proposees, refusees, dejaFaites, reprises, restantes, complete, interrompu?, propositions }` ;
+  une proposition par modèle et par mois (index unique, réservée avant la saisie de B, reprise sans doublon) ;
+  `PERIODE_CLOSE` de B gardée sur la proposition `REFUSEE`, jamais rejouée seule ; `POST …/{modeleId}/propositions/
+  {periode}` `{ reporter? }` : nouvel essai, ou report au `premierJourOuvert` avec `dateDOrigine`. Refus neufs de D :
+  404 `MODELE_INTROUVABLE`, `PROPOSITION_INTROUVABLE` ; 409 `MODELE_ARRETE`, `PROPOSITION_EN_COURS` ; 422
+  `FIN_AVANT_DEBUT`, `EMPRUNT_INCOHERENT`, `MODELES_TROP_NOMBREUX`, `REPORT_SANS_OBJET`. Origine `RECURRENTE` (1151).
+  Manifeste 0.24.0 → B (recopie). → A (FE-172) : information.
 - **ANNONCÉ (2026-12-08, STORY-1184 partie 1, avant le code) — les prospects du cabinet** (fiche `stories/STORY-1184.md`,
   « Contrat », D-1184-1 → 13) : sous `/api/v1/cabinet`, garde de `missions` ; `GET /prospects?etape&responsable`
   (compteurs des cinq étapes, `aFaire`, liste), `GET /prospects/{id}`, `POST /prospects { nom, telephone }`, `PATCH
