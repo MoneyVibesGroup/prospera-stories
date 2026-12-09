@@ -1044,12 +1044,18 @@ reserved_ranges:
       → 15:28) : 94 = 94, 91 dans la tranche, 0 hors tranche. D-1196-1 → 12. Lot 8 de B, n° 30. Suivante : STORY-1197.
       NON SLOTTÉE.
   - range: "STORY-1197"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe B, lot 8, n° 31 — restaurer sans jamais reculer la confiance, et le test mensuel (EPIC-153, NFR-7, AD-16, AD-35, 8 points) : prospera-plateforme (contrats-agent-v1.8 : gabarits de restauration et du test jetable), agent-instance (0.10.0 : restauration, époque, test mensuel), centrale-service (voyant, sa restauration)"
     source_doc: "prospera-stories/stories/STORY-1197.md"
     reserved_on: "2026-11-27"
     note: >-
-      Fiche et annonce avant le code (2026-12-09). D-1197-1 → 13. Lot 8 de B, n° 31. NON SLOTTÉE.
+      🏁 DONE le 2026-12-09 — plateforme #53 (dev df47cdf, contrats-agent-v1.8), agent #12 (dev 359fb4a, agent-0.10.0), centrale #13 (dev 4428b25) ; fiche et annonce avant le code (stories #1397).
+      Point de restauration antérieur à MIGRER_REEL (ou depuis un plan conclu), jamais un autre sans décision écrite du DSI
+      (demande authentifiée) ; époque + 1 au miroir qui n'avance que ; licence, horloge, registre jamais reculés ; parties A
+      et minio toujours redémarrés ; test mensuel dans un projet jetable, son échec passe le voyant à l'orange ; sauvegarde
+      forcée avant MIGRER_REEL ; la centrale se restaure (lacune ensuite journalisée, jamais sanctionnée). Node 25 :
+      864/864, 244/244, 191/191 ; mutation 30/30 et 15/15 ; pile grp-b réelle : test 157 = 157, restauration 157 = 157,
+      piece-3 ôtée, époque 1, confiance inchangée. D-1197-1 → 13. Lot 8 de B, n° 31. NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"

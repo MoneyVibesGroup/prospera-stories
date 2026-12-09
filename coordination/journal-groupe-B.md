@@ -463,6 +463,19 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **31 — STORY-1197 (09/12) — faite** : restaurer sans jamais reculer la confiance, et le test mensuel (EPIC-153, NFR-7 ;
+    AD-16, AD-35).
+    - **plateforme #53** (`dev` **`df47cdf`**, `headRefOid` `39ee658`, étiquette **`contrats-agent-v1.8`**), **agent #12**
+      (`dev` **`359fb4a`**, `headRefOid` `c0234f7`, **`agent-0.10.0`**), **centrale #13** (`dev` **`4428b25`**,
+      `headRefOid` `98a5074`) ; fiche et annonce avant le code : stories **#1397**.
+    - **Preuves** : Node 25 plateforme 864/864, agent 244/244, centrale 191/191 ; `typecheck` verts ; mutations 30/30 et 15/15
+      (quatre survivants tués par des cas ajoutés) ; **pile `grp-b-1197` réelle** : test mensuel `REUSSI` (157 = 157, projet
+      jetable détruit) ; restauration `RESTAUREE` (157 = 157 après 494, `piece-3` ôtée, minio et écrivain redémarrés, époque
+      1, confiance inchangée). Deux essais d'abord en échec (MinIO : pièces du banc en `root`, puis racine du volume
+      `0:0 777`) : corrigé par `--no-overwrite-dir` (plateforme `39ee658`). Fusion sur preuves locales.
+    - **Verrou Docker** 19:57 → 19:59, 20:11 → 20:13, 20:39 → 20:41 ; rendu, aucun conteneur ni volume `grp-b-1197`.
+      Décisions D-1197-1 → 13 (écarts : `DEPUIS_LE_PLAN`, un geste lourd par tour, première mise en place sans capture,
+      copie de l'hôte en secours à la centrale). Demandes : aucune.
   - **30 — STORY-1196 (09/12) — faite** : sauvegarder en 3-2-1 (EPIC-153, NFR-7 ; AD-16, AD-35, AD-36).
     - **plateforme #52** (`dev` **`ad3b89a`**, `headRefOid` `d28a578`, étiquette **`contrats-agent-v1.7`**), **agent #11**
       (`dev` **`69c7679`**, `headRefOid` `21cf079`, **`agent-0.9.0`**), **centrale #12** (`dev` **`cbdcd3c`**, `headRefOid`
@@ -2230,6 +2243,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-09, STORY-1197 — LIVRÉ** (plateforme #53 `dev` `df47cdf`, étiquette **`contrats-agent-v1.8`** ; agent #12 `dev`
+  `359fb4a`, `agent-0.10.0` ; centrale #13 `dev` `4428b25`) : conforme à l'annonce ci-dessous ; en plus, la règle
+  `DEPUIS_LE_PLAN` de `pointDeRestauration` (après un plan conclu). **A** : `GET /parc` rend `sauvegardes` (l'écran de la
+  console d'EPIC-153). **C**, **D** : rien.
 - **2026-12-09, STORY-1197 (lot 8, n° 31) — restaurer sans jamais reculer la confiance, et le test mensuel, annoncée AVANT
   le code** (fiche `stories/STORY-1197.md`, D-1197-1 → 13). **Interne au moteur (B)** : aucun fait Kafka, aucun manifeste de
   module, aucun droit, rien au catalogue, aucun fichier commun. **prospera-plateforme** (part « moteur », étiquette neuve
@@ -3093,6 +3110,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **La racine d'un volume Docker n'est pas à l'utilisateur de l'image** (STORY-1197) : `minio-donnees` est `0:0 777` ; un
+  `tar -x` sous 65532 y écrit, mais sort en 2 en voulant rendre son heure à `.` ; `--no-overwrite-dir`. Un banc qui écrit
+  des fichiers en `root` dans un volume MinIO ne ressemble pas au réel (`--user 65532:65532`).
+- **`grep -q FIN` attrape `PREUVE_NODE_FINIE`** (STORY-1197) : attendre la fin d'un script autonome sur ` FIN$`.
+- **Un `deepEqual(x, [])` resserre le type à `never[]`** (STORY-1197, `tsc`) : la suite du test ne compile plus ;
+  `assert.equal(x.length, 0)`.
 
 - **`tar` de Git Bash et un chemin `C:/…`** (STORY-1196) : GNU tar lit `C:` comme un hôte distant et ne liste rien (la
   vérification a compté 0 pièce) ; `tar --force-local -tzf C:/…`.
