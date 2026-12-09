@@ -289,6 +289,41 @@ D le porte à 0.6.0 avec `missions:prospect:consulter|gerer`). Schéma Mongo : `
   comportement inchangé pour un dossier, accepte aussi une portée prospect.
 - → D : SHA et forme envoyés (09/12). Verrou rendu ; aucun conteneur `grp-c` restant.
 
+## Suite (2026-12-09) — l'état du dernier lien d'acceptation dans la vue de la mission (demande de D, STORY-1184 partie 2)
+
+**Demande** (journal de D, « → C (2026-12-09, STORY-1184 partie 2) », non bloquante) : la vue de la mission, de prospect
+comme de dossier, dit l'état du dernier lien d'acceptation. D gardait sa copie du lien rendu à l'envoi (D-1184-17), où un
+lien bloqué par trois codes faux se lisait encore actif. Code : branche `MNV-1089-vue-lien` de `prospera-cabinet-service`,
+dossier `src/modules/missions` seul.
+
+**Décision D-1089-35** — `vueMission(m, lien)` porte **`lien: { statut: 'ACTIF' | 'UTILISE' | 'ANNULE' | 'BLOQUE',
+expireLe } | null`** sur toutes les vues que `MissionsService` rend : `lire`, `lister`, les retours des gestes et
+`rattacherAuDossier`. `null` : la mission n'a jamais eu de lien (brouillon, envoi sans lien, scan). Le **dernier** lien est
+le plus récemment créé (`createdAt`), puis, à égalité, le plus grand identifiant (`derniersLiens`, pur, dans
+`domaine/lien.ts`). Une seule lecture de `missions_liens` par liste (`missionId: { $in }`, organisation de la portée),
+projetée sur `missionId`, `statut`, `expireLe` et `createdAt` : le jeton n'est jamais gardé, son empreinte n'est pas lue.
+`statut` est l'état gardé : un lien échu reste `ACTIF`, et l'échéance se lit dans `expireLe` (D la compare à son
+horloge, comme la page d'acceptation). Chaque avenant a ses propres liens : la vue d'une version ne montre que les siens.
+Sans nouvel identifiant (comme D-1089-28).
+
+**Contrat** : le manifeste `missions` (0.7.0, tenu par D) décrit les routes, les droits et les faits, pas la forme de la
+vue : il ne change pas, et aucune version n'est à prendre. Le champ est additif sur les réponses
+`GET …/dossiers/{dossierId}/missions[/{missionId}]` et les retours des gestes ; aucun fait, aucune route, aucun droit,
+aucun schéma Mongo ne change.
+
+**Livraison de la suite (2026-12-09)** — `prospera-cabinet-service` **#14** (`dev` `d8776e8`), fusionnée en rebase,
+arbre identique à la branche rebasée en local. Fichiers : `domaine/lien.ts` (`derniersLiens`, `LienDeLaVue`),
+`missions/missions.service.ts` (`vue`, `derniersLiens`, `vueMission(m, lien)`), `domaine/lien.spec.ts`,
+`test/missions.e2e-spec.ts`, README « La mission d'un prospect ».
+- Preuves (Node 24, Docker, MongoDB réel en jeu de répliques, `--runInBand`) : unitaires 40 suites / 496, e2e missions 13/13, prospects-propositions 7/7, prospects 13/13, honoraires 11, temps 9, rentabilite 8, facture-temps 6, modele-de-base-console 4. L'e2e `missions` suit le lien
+  d'un avenant (`null` au brouillon, `ACTIF` à l'envoi, `BLOQUE` après trois codes faux, `ACTIF` au nouveau lien, encore
+  `ACTIF` une fois échu, `ANNULE`), à l'unité et en liste, sans jeton dans la réponse ; et celui d'un prospect (`ACTIF`,
+  `ANNULE`, `UTILISE` à l'acceptation, `null` pour le scan), conservé au rattachement.
+- Mutations : 8/8 tuées sur l'e2e (service) et 11/13 pures, deux équivalentes nommées (`>=` sous la garde `ta !== tb` ; `>=` entre identifiants uniques). Non mutés, justifiés : le filtre `organisationId` de la lecture des liens (défense : les
+  `missionId` sont déjà ceux de la portée) et `createdAt` de la projection (sans lui, l'identifiant départage dans le même
+  ordre).
+- → D : SHA et forme envoyés (09/12). Verrou rendu ; aucun conteneur `grp-c` restant.
+
 ## Hors périmètre
 
 Factures, avoirs, encaissements, créance chez paiement (STORY-1090) ; routes d'instance C13 (export, import, effacement,

@@ -34,6 +34,12 @@
   des entitlements, types générés depuis la copie de `contrat-etat-publie-v1.1`, matrice partagée, menu, garde, bandeaux
   de préavis et de lecture seule. 13 pts. Jalon : 18/12.
 
+- **STORY-1089, suite (hors plan, demande de D en 1184 partie 2) — DONE le 09/12 : prospera-cabinet-service #14,
+  `dev` d8776e8.** Sans nouvel id. La vue de la mission (dossier et prospect) porte `lien: { statut: ACTIF | UTILISE |
+  ANNULE | BLOQUE, expireLe } | null`, le dernier lien créé, jamais le jeton (D-1089-35). Manifeste `missions` inchangé
+  (la vue n'y est pas décrite), champ additif. Node 24 : unitaires 496, e2e missions 13/13 et les sept autres suites
+  vertes ; mutations 8/8 (service) et 11/13 pures, deux équivalentes nommées. Verrou rendu. → D : SHA et forme envoyés.
+
 - **STORY-1089, suite (hors plan, demande de D en 1184, FE-175 écart 1) — DONE le 09/12 : prospera-cabinet-service #10,
   `dev` a66b7a9.** Sans nouvel id (D-1089-28). La mission d'un prospect : portée `{ organisationId, prospectId,
   raisonSociale }`, une vivante par prospect, signée sans fait, puis `rattacherAuDossier` qui publie
@@ -645,6 +651,11 @@ seulement.
   `GET /api/v1/sinistres/dossiers/{id}/evaluations`). Même remarque que ci-dessus. — ouverte
 
 ## Réponses aux demandes reçues
+
+- **← D 1184 partie 2 (09/12) : l'état du dernier lien d'acceptation dans `vueMission` — servie** (suite de
+  STORY-1089, `prospera-cabinet-service` #14, `dev` `d8776e8`) : `lien: { statut, expireLe } | null` sur toutes les vues
+  de `MissionsService`, de dossier comme de prospect ; un lien échu reste `ACTIF` (l'échéance se lit dans `expireLe`) ;
+  ni jeton ni empreinte (D-1089-35). Manifeste inchangé. SHA et forme envoyés à D.
 
 - **← D (08/12, STORY-1184, FE-175 écart 1) : la mission d'un prospect, rattachée au dossier ouvert — servie** (suite de
   STORY-1089, `prospera-cabinet-service` #10, `dev` `a66b7a9` ; annonce docs #1370) : portée `ProspectEnPortee`,
