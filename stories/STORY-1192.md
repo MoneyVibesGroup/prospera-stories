@@ -1,6 +1,6 @@
 # STORY-1192 : Désinstaller et réinstaller un module (FR-39)
 
-Status: in-progress — fiche écrite le 2026-12-08 par une sous-session du groupe B juste avant de coder (lot 8, n° 26 de B ;
+Status: done (2026-12-09) — fiche écrite le 2026-12-08 par une sous-session du groupe B juste avant de coder (lot 8, n° 26 de B ;
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.2, ligne 26 ; identifiant réservé par le plan).
 
 **Épic :** EPIC-144 (installer une offre en une action, par un seul point de décision) · FR-39, FR-3 · contrat de module C9
@@ -113,6 +113,32 @@ le `PUT` de la console peut rouvrir ce `REVOKED` sans plan, contre C9.
   désinstaller par la console, voir la garde refuser, réinstaller par un plan sans référentiel demandé, retrouver le droit
   et l'écriture.
 
+## Livraison (2026-12-09)
+
+- **platform-catalog-service #135** (`dev` **`f8ce638`**, `headRefOid` `4e4ae8a`) ; **prospera-admin-panel-service #51**
+  (`dev` **`9267c55`**, `headRefOid` `9cd6bdf`) ; **prospera-recette #42** (`dev` **`0964abc`**, `headRefOid` `faf2ff0`) ;
+  fusions en rebase, arbres identiques (le catalogue contre la branche rebasée sur `dev` `58bffc9` et éprouvée). Annonce et
+  fiche avant la fusion : stories #1347 (`main` `13c59ff`).
+- **Preuves** : Node 25 — catalogue 1 932/1 933 (rouges : les trois suites Kafka du poste, binding Confluent —
+  `app-cablage`, `kafka-producer`, `outbox-relay`) ; `installation`, `entitlements`, `manifeste`, `openapi` 415/415 sur
+  l'arbre rebasé final ; BFF 839/839 (52 suites), e2e 186/186, `tsc` 0 ; mutation manuelle 17/17 (16 au premier tour ; le
+  survivant — la clef dérivée toujours étendue — tué par un test qui prouve la clef d'avant 1192 inchangée sans
+  réinstallation). Node 24 (étage `verification`) : 1 943/1 944 (1 ignoré), 113/114 suites — `src/openapi.spec.ts` rouge
+  **sur `dev` aussi** (il importe `test/`, que `.dockerignore` écarte de l'étage) ; le lint Node 24 a trouvé deux
+  assertions inutiles dans le spec neuf (masquées en local par le bruit `␍`), corrigées (`it.each` typé) ; le build Node 24
+  passe dans l'image de la pile. Socle `grp-b` (vrai MongoDB en jeu de réplicas) : intégration `installation` 10/10.
+- **Recette croisée** `comptabilite` sur pile `grp-b-recette` neuve (catalogue et BFF des branches, le reste de `dev`) :
+  **7/7** — les cinq d'avant, plus AC-1 → 4 (désinstallée par la console via le BFF : `201`, rejeu `200`, état publié
+  `DESINSTALLE`, la garde de la comptabilité refuse `COMPTABILITE_NOT_ENTITLED`, droit `REVOKED` gardé avec ses
+  référentiels ; `instance` → `409`) et AC-5 → 6 (réinstallée par un plan sans référentiel demandé : droit `ACTIVE`,
+  `SYSCOHADA` retrouvé, source `moteur:<plan>`, `EN_SERVICE`, l'écriture validée d'avant est là).
+- **Garde des manifestes contre `main` à jour** : rouge sur `missions` seul — 0.6.0 annoncée par la STORY-1184 de C, pas
+  encore recopiée ; 1192 ne touche aucun manifeste.
+- **Verrou Docker** (08/12 → 09/12) : 13:49 → 14:12 (socle, Node 24) ; 15:15 → 16:15 (pile coupée par la limite pendant
+  la construction, rien d'éprouvé) ; constructions par lots 17:33 → 18:01, 22:52 → 23:13, 23:16 → 23:19, 23:50 → 23:51,
+  23:58 → 00:08 ; recette 00:43 → 00:54 et 00:58 → 01:08 (la seconde passe, relancée par erreur, a repris le verrou sans
+  les 3 min et avant le tour de D). Rendu, aucun conteneur `grp-b`.
+
 ## Nommé pour plus tard
 
 - **Rejouer les migrations manquées** après une ou plusieurs versions majeures, et le refus nommé si l'une ne le permet pas
@@ -123,5 +149,7 @@ le `PUT` de la console peut rouvrir ce `REVOKED` sans plan, contre C9.
 - **Réinstaller dans un essai effacé** (FR-33) : l'essai lit le droit `REVOKED`, l'état reste `DESINSTALLE` ; aucun refus
   nommé encore.
 - **Écrans S9** (A) : désinstaller et réinstaller dans la console, par la route du BFF (débloquée).
+- L'étage `verification` du catalogue n'a pas `test/` : `src/openapi.spec.ts` y est rouge (compilation et lint) depuis
+  CORRECTIFS-6. À corriger dans le `Dockerfile` ou en déplaçant l'aide.
 - `test/entitlements.e2e-spec.ts` du catalogue est rouge sur `dev` avant 1192 (l'injection de `PublicationDesManifestes`
   manque au module de test) : non touché.
