@@ -1,6 +1,7 @@
 # STORY-1195 : Fin de maintenance et version figée (AD-30, FR-32)
 
-Status: in-progress — fiche écrite le 2026-12-09 par une sous-session du groupe B juste avant de coder (lot 8, n° 29 de B ;
+Status: done — **livrée le 2026-12-09** : prospera-plateforme **#51** (`c6e3217`, `contrats-agent-v1.6`), agent-instance **#10**
+(`166d73d`, `agent-0.8.0`), centrale-service **#11** (`e19cd76`) ; voir « Livraison ». Fiche écrite le 2026-12-09 par une sous-session du groupe B juste avant de coder (lot 8, n° 29 de B ;
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.2, ligne 29 ; identifiant réservé par le plan).
 
 **Épic :** EPIC-152 (correctifs de sécurité et fin de maintenance) · FR-19, FR-21, FR-32 · AD-30 (maintenance, version
@@ -131,3 +132,39 @@ aucun fichier commun.
 - La règle des 3 ans dans la CI de publication (D-1195-1) ; la console : versions figées, alertes au DG (**A**) ; le bandeau
   de version figée de la coque (dossier `moteur`).
 - La fenêtre N/N-1 et l'alerte « hors fenêtre » (EPIC-156).
+
+## Livraison (2026-12-09)
+
+Contrat annoncé avant le code (prospera-stories **#1392**, `main` `9c4764d`), livré conforme à l'annonce.
+
+| PR | Poussé → sur `dev` | Ce qu'elle porte |
+|---|---|---|
+| prospera-plateforme **#51** | `35f0add` → **`c6e3217`** (étiquette **`contrats-agent-v1.6`**) | `scripts/contrats-agent.ts` (attente `VERSION_FIGEE`, `versionFigee` de `/confiance`, exécuteur 1.4.0) ; `contrats/agent/agent-executeur.openapi.json` régénéré ; un test ; README |
+| agent-instance **#10** | `aecac07` → **`166d73d`** | copie `contrats-agent-v1.6` ; `agent-0.8.0` ; `src/executeur/version-figee.ts` (neuf) ; `promotion.ts` (figée : critiques seuls, `VERSION_FIGEE`) ; `http.ts` (`versionFigee`) ; `main.ts` (journal) ; `test/version-figee.test.ts` ; README |
+| centrale-service **#11** | `db56105` → **`e19cd76`** | `src/maintenance.ts` (neuf : 3 ans, figée, alerte au DG, vue) ; `correctifs.ts` (figée : critiques seuls) ; `registre.ts` (`dg`, `FIN_DE_MAINTENANCE`, `DG`, envois par nature, `HORS_PERIMETRE` rejoué) ; `supervision.ts` ; `http.ts` (422, 409, routes) ; `main.ts` ; `test/maintenance.test.ts` ; README |
+
+Chaque PR : à jour sur `origin/dev` avant la fusion, `mergedAt` non nul, `headRefOid` = SHA poussé, arbres identiques entre la
+branche et `dev` après le rejeu. Aucun des trois dépôts n'a de workflow CI : fusion sur preuves locales, commentées sur chaque
+PR (« Preuves locales (sans CI GitHub) »).
+
+### Preuves
+
+- **Plateforme** (Node 25) : `typecheck` vert ; `npm test` **833/833** ; contrats de l'agent 96/96, régénération sans écart ;
+  mutation de la source **3/3**.
+- **Agent** (Node 25) : `typecheck` vert ; `npm test` **190/190** (177 avant) ; mutations **16/16** (14 au premier tour ;
+  survivants — une licence sans `miseAJour` lisible, la garde des étapes en avant — tués par deux cas ajoutés).
+- **Centrale** (Node 25) : `typecheck` vert ; `npm test` **162/162** (150 avant) ; mutations **24/24**, plus deux survivants
+  équivalents (gardes redondantes) retirés du code.
+- **Sans Docker** : ni module Nest, ni dépendance, ni Dockerfile ne changent. Verrou Docker non pris.
+
+### Écarts à la fiche
+
+- Aucun écart de contrat.
+- **D-1195-3** : un plan dont la cible change pendant l'attente de sa date est **abandonné même figé** (l'abandon ramène
+  l'essai au réel : un retour) ; l'attente `VERSION_FIGEE` vient après.
+- **D-1195-8** : `dg` n'est **pas** semé dans `semis/simulation.json` (le jeu croisé lit ce fichier) ; facultatif, écrit par
+  la console plus tard ; sans lui, l'envoi au DG est `SANS_ADRESSE` et le ticket reste.
+- Les manifestes de test de 1193/1194 portaient une fin de maintenance hors de la règle des 3 ans : dates ramenées au
+  2029-12-01 (publication de test le 2026-12-09).
+- **D n'a pas encore livré** `correctif-securite` ni `fin-de-maintenance` (notification-service `dev` `087ac2a` au 09/12,
+  14:30) : sur une vraie pile, l'envoi au DG reste `HORS_PERIMETRE`, rejoué à chaque tour (D-1195-7).

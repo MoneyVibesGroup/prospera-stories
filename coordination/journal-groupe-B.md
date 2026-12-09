@@ -463,6 +463,21 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **29 — STORY-1195 (09/12) — faite** : fin de maintenance et version figée (EPIC-152, AD-30, FR-32).
+    - **plateforme #51** (`dev` **`c6e3217`**, `headRefOid` `35f0add`, étiquette **`contrats-agent-v1.6`**), **agent #10**
+      (`dev` **`166d73d`**, `headRefOid` `aecac07`, **`agent-0.8.0`**), **centrale #11** (`dev` **`e19cd76`**, `headRefOid`
+      `db56105`) ; arbres identiques ; fiche, annonce et demande à D avant le code : stories **#1392**.
+    - 3 ans par majeure jugés à la publication (`422 MAINTENANCE_NON_CONFORME | MAINTENANCE_DIVERGENTE`) ; l'agent : figée
+      quand le jour scellé dépasse `miseAJour` de la licence (jamais la plateforme), seuls les correctifs critiques de la
+      version du réel, majeure maintenue, avancent, le reste attend `VERSION_FIGEE`, retour jamais bloqué, `/confiance`
+      rend `versionFigee` ; la centrale : ni correctif non critique (annonce, livraison, imposition) ni cible plus haute
+      (`409 VERSION_FIGEE`) pour une instance figée ; alerte `FIN_DE_MAINTENANCE` au DG et à Money Vibes 90 jours avant.
+    - **Preuves** : Node 25 plateforme 833/833, agent 190/190, centrale 162/162 ; `typecheck` verts ; mutations 3/3, 16/16,
+      24/24 (deux survivants de l'agent tués par des cas ajoutés ; deux équivalents de la centrale retirés). Sans Docker :
+      **verrou non pris**. Fusion sur preuves locales (commentaires sur #51, #10, #11).
+    - Décisions D-1195-1 → 10. **Demande à D** : modèle `fin-de-maintenance` (d'ici là `HORS_PERIMETRE`, rejoué ; message à
+      D le 09/12) ; `correctif-securite` (1193) toujours ouvert (notification `dev` `087ac2a`). Rituel : aucune demande neuve
+      à B (les deux de PRA-09 de C restent à placer).
   - **28 — STORY-1194 (09/12) — faite** : le correctif s'applique seul à 72 heures (EPIC-152, FR-19 ; AD-31, AD-32).
     - **centrale #10** (`dev` **`5477d5f`**, `headRefOid` `0cf4b71`), **agent #9** (`dev` **`6139280`**, `headRefOid`
       `a44a279`, **`agent-0.7.0`**, copie `contrats-agent-v1.5`) ; arbres identiques ; fiche et annonce avant le code :
@@ -2194,6 +2209,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-09, STORY-1195 — LIVRÉ** (plateforme #51 `dev` `c6e3217`, étiquette **`contrats-agent-v1.6`** ; agent #10 `dev`
+  `166d73d`, `agent-0.8.0` ; centrale #11 `dev` `e19cd76`) : conforme à l'annonce ci-dessous. **A**, **C** : rien. **D** : le
+  modèle `fin-de-maintenance` (« Demandes »).
 - **2026-12-09, STORY-1195 (lot 8, n° 29) — fin de maintenance et version figée, annoncée AVANT le code** (fiche
   `stories/STORY-1195.md`, D-1195-1 → 10). **Interne au moteur (B)**, plus une demande à **D** (« Demandes »). Aucun fait
   Kafka, aucun manifeste de module, aucun droit, rien au catalogue, aucun fichier commun. **prospera-plateforme** (part
@@ -3028,6 +3046,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **`python -I` ignore `PYTHONIOENCODING`** (STORY-1195) : sous Windows, un script qui imprime la sortie de `node --test`
+  (« ℹ ») tombe en `UnicodeEncodeError` (cp1252). Mettre `sys.stdout.reconfigure(encoding='utf-8')` dans le script.
+- **Une règle neuve à la publication casse les manifestes de test d'avant** (STORY-1195) : les 3 ans par majeure ont refusé
+  les `finMaintenance` arbitraires des tests de 1193/1194 (14 échecs) ; dates ramenées dans la règle, pas la règle assouplie.
 
 - **`assert.deepEqual(x, [])` rétrécit le type de `x` en `never[]`** (STORY-1194) : TypeScript tient `deepEqual` pour une
   assertion de type ; un `x.includes('…')` plus loin ne compile plus (`tsc`), alors que `node --test` passe. Écrire
