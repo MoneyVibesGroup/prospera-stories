@@ -1070,6 +1070,16 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ D (09/12, STORY-1193) : `notification-service` — le modèle `correctif-securite` au périmètre de `centrale-service`**
+  — **non bloquante pour le code, à placer par D**. Money Vibes prévient le DSI d'une instance (et elle-même, qui l'appelle)
+  qu'un correctif de sécurité lui est annoncé (spine du moteur AD-31 ; FR-19 ; plan §6, l. 434). Demandé : (1)
+  `'centrale-service': ['instance-silence', 'correctif-securite']` dans `PERIMETRE_DES_APPELANTS` ; (2) le modèle système
+  `correctif-securite` (e-mail, `fr` et `en`), variables (chaînes) `instanceId`, `version` (x.y.z), `niveauCorrectif`,
+  `avis`, `critique` (`OUI` | `NON`), `cvss` (ex. `9.8`), `exploitee` (`OUI` | `NON`), `annonceLe` (ISO 8601 UTC) ; ni
+  lien, ni secret, ni `organisationId`. Appel inchangé (route directe `POST /api/v1/service/envois`, jeton de service de la
+  centrale, `canal: 'email'`), clé d'idempotence `correctif-securite-<instanceId>-<version>-<niveauCorrectif>-<DSI|MONEY_VIBES>`.
+  D'ici là, l'envoi reste `REFUSE` (vu à `GET /api/centrale/v1/correctifs`) et `prevenuLe` vide : l'horloge de 72 heures
+  de 1194 ne part pas. Demandée à D par message (`moneyvibes-apps-d3`). — **ouverte**.
 - **→ A (09/12, STORY-1192) : désinstaller et réinstaller un module (écrans S9 de la console) débloqué** par BFF #51
   (`dev` `9267c55`) et catalogue #135 (`dev` `f8ce638`) : `POST /api/v1/admin/orgs/{orgId}/desinstallations`
   (`{ module }` → `201`, `200` au rejeu ; `409` `MODULE_REQUIS_PAR` avec `details.modules`, `MODULE_NON_INSTALLE`,
@@ -2120,6 +2130,22 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
+
+- **2026-12-09, STORY-1193 (lot 8, n° 27) — l'artefact de correctif, sans migration, annoncée AVANT le code** (fiche
+  `stories/STORY-1193.md`, D-1193-1 → 9). **Interne au moteur (B)**, plus une demande à **D** (« Demandes »). Aucun fait
+  Kafka, aucun manifeste de module, aucun droit, rien au catalogue ; aucun fichier commun. **prospera-plateforme** (part
+  « moteur », étiquette neuve **`contrats-agent-v1.5`**, ajouts facultatifs seuls) : `manifeste-version@1` gagne `nature`
+  (`VERSION` | `CORRECTIF`), `correctif` (`avis`, `cvss`, `exploitee`, `critique` lié par le schéma à `cvss ≥ 9 ∨
+  exploitee`, `references`) et `services[].migrations` ; un `CORRECTIF` : niveau ≥ 1, `SANS_PERTE`, `migrer: false` et
+  `migrations` partout. `contact-reponse@1` gagne `correctifs` (≤ 4 JWS) ; `contact.openapi.json` 1.5.0. La CI de
+  publication (`scripts/publication.ts`, `scripts/publier-version.ts`) refuse avant signature un correctif qui porte une
+  migration (`CORRECTIF_AVEC_MIGRATION`), une perte, une majeure hors maintenance, deux correctifs d'une majeure.
+  **centrale** : publication d'un `CORRECTIF` (`422 BASE_NON_PUBLIEE | MAJEURE_HORS_MAINTENANCE | CORRECTIF_AVEC_MIGRATION`),
+  annonces par instance, ticket d'appel, e-mail au DSI et à Money Vibes (`correctif-securite`), `prevenuLe` ; `correctifs`
+  dans la réponse du contact **pour un agent ≥ 0.7.0 seulement** (l'agent 0.6.0 reçoit la réponse de 1192 à l'octet) ;
+  routes d'opérateur de simulation `GET /api/centrale/v1/correctifs`, `POST /api/centrale/v1/correctifs/tours`. **A** :
+  rien à générer (la console et le bandeau viendront sur des routes authentifiées). **C** : rien. **D** : la demande
+  ci-dessous.
 
 - **2026-12-09, STORY-1192 — LIVRÉ** (catalogue #135 `dev` `f8ce638`, BFF #51 `dev` `9267c55`, recette #42 `dev`
   `0964abc`) : conforme à l'annonce du 08/12 ci-dessous (route, `DELETE`, `409 MODULE_DESINSTALLE`, relais BFF, quatre
