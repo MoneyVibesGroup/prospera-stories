@@ -205,21 +205,23 @@ reserved_ranges:
       Q-PO-1231-2 (cinq formes + AUTRE), défauts appliqués. DONE le 2026-12-09 : dossier-service #74 (dev 08cac23, rendu à B) et balance-service #204 (dev 02599af), fusionnées sans CI GitHub sur preuves locales. Reste le geste de l'utilisateur : déposer sycebnl@1.0 au catalogue et l'octroyer (sinon 409 REFERENTIEL_NON_HABILITE).
       Débloque 1232, 1234, 1235.
   - range: "STORY-1265"
-    status: "ready-for-dev"
+    status: "done"
     owner: "Groupe C, lot 9 n° 7 (EPIC-266, 3 pts, R4) — les exigences des banques publiées par la console : bilan-service sert la route de AP-50 (brouillon, publication datée et sourcée, différences, relecture) sous /api/v1/admin/referentiels/exigences-bancaires-uemoa ; le dossier lit la version en vigueur par le port de STORY-1085"
     source_doc: "prospera-stories/stories/STORY-1265.md"
     reserved_on: "2026-12-08"
     note: >-
       Fiche écrite avant le code le 2026-12-09. D-1265-1 → 12. Droits de plateforme dans perms[] (catalog:read,
       exigences-bancaires:publier) ; → D le droit dans auth, → B le relais du BFF admin-panel. Débloque AP-50 (A).
+      Livrée le 2026-12-09 : bilan PR #219 → dev c7d6d1d (preuves locales, sans CI GitHub ; job Mongo non joué).
   - range: "STORY-1266"
-    status: "ready-for-dev"
+    status: "done"
     owner: "Groupe C, lot 9 n° 8 (EPIC-268, 3 pts, P5) — le modèle de lettre de mission publié par la console : prospera-cabinet-service sert la route de AP-52 (brouillon, publication datée et sourcée, différences, relecture Q-SC-2) sous /api/v1/admin/referentiels/modele-lettre-mission ; un cabinet sans copie adaptée écrit sur la version en vigueur"
     source_doc: "prospera-stories/stories/STORY-1266.md"
     reserved_on: "2026-12-08"
     note: >-
       Fiche écrite avant le code le 2026-12-09. D-1266-1 → 11. Droits de plateforme dans perms[] (catalog:read,
       modele-lettre:publier) ; → D le droit dans auth, → B le relais du BFF admin-panel. Débloque AP-52 (A), 1240.
+      Livrée le 2026-12-09 : cabinet PR #11 → dev 3d840cb (preuves locales, sans CI GitHub).
   - range: "STORY-1245 → STORY-1256"
     status: "RÉSERVÉ"
     owner: "Groupe B, lot 9 (après la fin du moteur) — l'IA du cabinet, commune avec l'assurance, en N0 : 1245 socle prospera-ia-service, 1246 contrat de proposition et registre, 1247 garde-fous, 1248 catalogue et pack cabinet, 1249 ancrage légal (099), 1250 rattachement de comptes (100), 1251 contrôle de balance, 1252 trésorerie à 13 semaines, 1253 impact d'une mesure, 1254 bilan en langage clair, 1255 finalité repères sectoriels et recette, 1256 Copilot (si la marge le permet)"

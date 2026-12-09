@@ -1,6 +1,7 @@
 # STORY-1266 : Le modèle de lettre de mission publié par la console — la route que `prospera-cabinet-service` sert à AP-52
 
-Status: ready-for-dev — fiche écrite le 2026-12-09 par une sous-session du groupe C, **avant le code**.
+Status: done — fiche écrite le 2026-12-09 par une sous-session du groupe C, **avant le code** ; livrée le 2026-12-09
+(`prospera-cabinet-service` PR #11, fusionnée en rebase sur `dev` → `3d840cb`).
 
 **Épic :** EPIC-268 (`epics-services-cabinet-2026-11-18.md`, lot M1, AP-52). **Points :** 3. **Rempart :** P5. **Lot :** 9
 (plan §5.3, n° 8).
@@ -101,3 +102,16 @@ Specs du domaine (vérification, différences, numéro, dates), du magasin (sch�
 contrôleur (vrais gardes, magasin doublé) et de la lecture par le cabinet (`ReglagesService` sur la base en vigueur) ;
 invariants du socle étendus ; lint, `tsc`, build, suites unitaires entières. L'e2e sur MongoDB réel (Docker) n'est pas
 rejoué : aucune dépendance, aucun Dockerfile ne change (§1.5).
+
+## Preuves (2026-12-09, sans CI GitHub)
+
+`prospera-cabinet-service` PR #11, SHA testé `6c6c979`, fusionné sur `dev` → `3d840cb`. Le dépôt n'a pas de workflow :
+scripts de `package.json` joués sur le poste (Node 25, `npm ci --ignore-scripts`, Kafka doublé dans Jest), commentaire
+« Preuves locales (sans CI GitHub) » sur la PR.
+- `tsc --noEmit` 0 erreur ; `eslint --max-warnings 0` 0 ; `prettier --check` conforme ; `nest build` OK.
+- Unitaires : 34 suites, 433 réussis, 5 sautés. E2e : `modele-de-base-console` 4/4 ; suites Mongo sautées sans
+  `MONGODB_URI_TEST` (comme sur `dev`). Mutations à la main (date d'effet, version en vigueur) : rougissent.
+- Écarts à la fiche : refus ajouté `LETTRE_VALEUR_HORS_LIMITES` (422, tailles des intitulés, titres et morceaux) ;
+  `perms` projeté dans l'utilisateur courant du cabinet s'il est porté par le jeton ; module Nest à part
+  (`ModeleDeBaseModule`), le manifeste du module missions ne change pas ; `SourceDuModeleDeBase.enVigueur()` devient
+  asynchrone. Docker non utilisé.
