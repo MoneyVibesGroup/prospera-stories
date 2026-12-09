@@ -2209,6 +2209,16 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-09, STORY-1196 (lot 8, n° 30) — sauvegarder en 3-2-1, annoncée AVANT le code** (fiche `stories/STORY-1196.md`,
+  D-1196-1 → 12). **Interne au moteur (B)** : aucun fait Kafka, aucun manifeste de module, aucun droit, rien au catalogue,
+  aucun fichier commun. **prospera-plateforme** (part « moteur », étiquette neuve **`contrats-agent-v1.7`**, ajouts seuls) :
+  `gabarits/instance/` gagne `sauvegardes.json` (politique : complète quotidienne, incrément horaire, rétention 7/4/3, volumes
+  exclus), `sauvegardes.cas.json` (cas rejoués par l'agent et la centrale), `sauvegarde.compose.json` (la capture, sur sa
+  sortie standard, `minio-donnees` et secrets en lecture seule) ; `agent.compose.json` gagne les volumes `sauvegardes`,
+  `sauvegardes-hors-machine` (second support), `cle-sauvegardes` ; `espace.compose.json` : `--oplogMinRetentionHours 2` ;
+  juge : faute `VOLUME_EXCLU` ; `agent-executeur.openapi.json` 1.5.0 : `GET /sauvegardes`. **agent 0.9.0** : `src/sauvegardes/`,
+  journal `SAUVEGARDE_*`, `agent-montage cle-de-secours`. **centrale** : sa propre sauvegarde (variables
+  `CENTRALE_SAUVEGARDES*`), aucune route publique changée. **A** : rien à générer. **C**, **D** : rien.
 - **2026-12-09, STORY-1195 — LIVRÉ** (plateforme #51 `dev` `c6e3217`, étiquette **`contrats-agent-v1.6`** ; agent #10 `dev`
   `166d73d`, `agent-0.8.0` ; centrale #11 `dev` `e19cd76`) : conforme à l'annonce ci-dessous. **A**, **C** : rien. **D** : le
   modèle `fin-de-maintenance` (« Demandes »).
