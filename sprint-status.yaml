@@ -1069,6 +1069,20 @@ reserved_ranges:
       (prospera-support/1), une seule cible, aucune écoute ; chaque geste et chaque session au journal chaîné. Node 25 :
       880/880, 270/270, 197/197 ; mutation 27/27 et 11/11 ; tunnel réel sans Docker (mTLS, opérateur, échéance). D-1198-1 → 10.
       Lot 8 de B, n° 32. NON SLOTTÉE.
+  - range: "STORY-1199"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 33 — le registre des consentements (EPIC-157, FR-27, AD-13, AD-4, AD-22) : prospera-plateforme (contrats-agent-v1.10 : consentements.json, commande-consentement@1, registre-consentements@1, contact et exécuteur 1.8.0, contratClient), agent-instance (0.12.0 : src/consentements/), centrale-service (copies signées gardées, contrat client), prospera-paiement-service (paiement.abonnement.contrat.signe@1), auth-service (le DG enregistré)"
+    source_doc: "prospera-stories/stories/STORY-1199.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-09 — plateforme #55 (dev 02fa2a0, contrats-agent-v1.10), agent #14 (dev fdd23f3, agent-0.12.0),
+      centrale #15 (dev 47b5ebd), paiement #138 (dev 6954331), auth #71 (dev 7d4d3c1) ; fiche et annonce avant le code
+      (stories #1411) ; manifeste paiement 1.7.0. Seul le DG enregistré modifie le registre (CONSENTEMENT_RESERVE_AU_DG) ;
+      aucun consentement sans la clause du contrat signé (CLAUSE_ABSENTE) ; un retrait vide la file d'export avant d'être
+      écrit ; la copie signée par l'identité de l'instance part au contact suivant, la centrale la vérifie et la garde ; la
+      plateforme est alimentée par paiement.abonnement.contrat.signe. Node 25 : 906/906, 294/294, 200/200 ; paiement et
+      auth verts hors binaire Confluent (câblage rejoué) ; mutation 20/20, 16/17 (1 équivalente), 14/14, 7/7 ; copie réelle
+      en mTLS sans Docker. D-1199-1 → 13. Lot 8 de B, n° 33. NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"
