@@ -2148,6 +2148,19 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-09, STORY-1194 (lot 8, n° 28) — le correctif s'applique seul à 72 heures, annoncée AVANT le code** (fiche
+  `stories/STORY-1194.md`, D-1194-1 → 12). **Interne au moteur (B)** : aucun fait Kafka, aucun manifeste de module, aucun
+  droit, rien au catalogue, **aucun contrat de `prospera-plateforme`** (l'agent recopie `contrats-agent-v1.5`).
+  **centrale** : l'horloge (`echeanceLe` = `prevenuLe` + 72 h), le report unique (route d'opérateur de simulation `POST
+  /api/centrale/v1/correctifs/annonces/{id}/report` `{ jusquau }` : `404 ANNONCE_INCONNUE`, `409 HORLOGE_NON_PARTIE |
+  REPORT_DEJA_FAIT | ECHEANCE_PASSEE | CORRECTIF_APPLIQUE`, `422 REPORT_INVALIDE | REPORT_TROP_LONG`), l'imposition à
+  l'échéance (cible = le correctif, fenêtre `[échéance, + 30 j[`, portées par l'état voulu ; reposée à chaque tour) ; la
+  vue `GET …/correctifs` gagne `echeanceLe`, `report`, `imposeLe`, `appliqueLe`, `revenuLe`, `horloge` ; un `403
+  APPELANT_HORS_PERIMETRE` de notification-service devient `HORS_PERIMETRE`, rejoué à chaque tour (l'horloge part seule
+  après la fusion du modèle `correctif-securite` de D). **agent 0.7.0** : copie `v1.5`, `correctifs` déposés et lus ; le
+  retour arrière relance la version d'avant au niveau de correctif courant ; en gel, un correctif déposé passe par
+  `CORRECTIF_PAR_FICHIER` ; `/promotion` et `miseAJour` inchangés. **A**, **C**, **D** : rien de neuf.
+
 - **2026-12-09, STORY-1193 (lot 8, n° 27) — l'artefact de correctif, sans migration, annoncée AVANT le code** (fiche
   `stories/STORY-1193.md`, D-1193-1 → 9). **Interne au moteur (B)**, plus une demande à **D** (« Demandes »). Aucun fait
   Kafka, aucun manifeste de module, aucun droit, rien au catalogue ; aucun fichier commun. **prospera-plateforme** (part
