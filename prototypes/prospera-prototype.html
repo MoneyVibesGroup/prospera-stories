@@ -6964,6 +6964,72 @@
     #appRoot .topbar .title p { display: none; }
     #appRoot .topbar .title h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   }
+
+  /* PRA-09 · l'Administration (module d'écran `instance`, AD-14) dans « Espace applicatif » : une entrée
+     « Administration » sous « Réglages », des onglets comme le profil du cabinet (fin-tabs), et les
+     composants de l'app (card-surface, panel-head, tbl, badges, wstat, state, dialog, toasts). Seules
+     les variantes ci-dessous sont neuves. */
+  .ins-tabs { overflow-x: auto; scrollbar-width: none; margin-top: 0; }
+  .ins-tabs::-webkit-scrollbar { display: none; }
+  .ins-tabs button { white-space: nowrap; display: inline-flex; align-items: center; gap: 0.35rem; }
+  .ins-tabs button svg { width: 0.85rem; height: 0.85rem; }
+  .ins-demo { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .ins-demo .states-demo { flex-wrap: wrap; }
+  .ins-demo .ins-demo-lb { font-size: 0.74rem; font-weight: 600; color: var(--muted-fg); }
+  .ins-stats { display: flex; flex-wrap: wrap; gap: 0.7rem; padding: 1rem 1.15rem; border-bottom: 1px solid var(--border); }
+  .ins-stats .wstat { background: var(--card); }
+  .ins-mod b { font-size: 0.86rem; font-weight: 600; }
+  .ins-mod code { display: block; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted-fg); }
+  .ins-sub { display: block; font-size: 0.76rem; color: var(--muted-fg); margin-top: 0.2rem; line-height: 1.4; }
+  .ins-sante { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; font-weight: 500; white-space: nowrap; }
+  .ins-sante svg { width: 0.95rem; height: 0.95rem; }
+  .ins-sante.ok { color: var(--success); }
+  .ins-sante.degrade { color: #b45309; }
+  :root[data-theme="dark"] .ins-sante.degrade { color: var(--warning); }
+  .ins-sante.na { color: var(--muted-fg); font-weight: 400; }
+  .ins-ver { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted-fg); }
+  .ins-pied { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.75rem 1.15rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted-fg); }
+  .ins-pied .grow { flex: 1; }
+  table.tbl td.ins-act { text-align: right; }
+  .ins-acts { display: inline-flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
+  .ins-droits { display: flex; flex-direction: column; gap: 0.35rem; }
+  .ins-droits > div { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+  .ins-grp { font-size: 0.74rem; font-weight: 600; color: var(--muted-fg); margin-right: 0.1rem; }
+  .ins-droit { font-size: 0.74rem; padding: 0.12rem 0.5rem; border-radius: 999px; background: var(--hover-surface); color: var(--foreground); white-space: nowrap; }
+  .ins-dg { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; padding: 0.1rem 0.4rem; border-radius: 0.3rem; background: var(--sb-bg); color: var(--neutral-100); margin-left: 0.35rem; vertical-align: 0.1em; }
+  .ins-essai { padding: 1.2rem 1.15rem 1.3rem; display: grid; gap: 0.9rem; }
+  .ins-rebours { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+  .ins-rebours b { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .ins-rebours span { font-size: 0.92rem; color: var(--muted-fg); }
+  .ins-jauge { height: 0.5rem; border-radius: 999px; background: var(--hover-surface); overflow: hidden; }
+  .ins-jauge i { display: block; height: 100%; background: var(--orange-500); border-radius: inherit; }
+  .ins-essai p { margin: 0; font-size: 0.88rem; color: var(--muted-fg); line-height: 1.55; max-width: 46rem; }
+  .ins-essai p b { color: var(--foreground); font-weight: 600; }
+  .ins-refus { display: flex; gap: 0.55rem; align-items: flex-start; padding: 0.7rem 0.85rem; border-radius: calc(var(--radius) - 2px); background: var(--danger-soft); color: var(--danger); font-size: 0.84rem; line-height: 1.45; }
+  .ins-refus svg { width: 1.05rem; height: 1.05rem; flex: none; margin-top: 0.1rem; }
+  .ins-aide { font-size: 0.8rem; color: var(--muted-fg); margin: 0; line-height: 1.45; }
+  .u-cell .un .ins-dg { display: inline-block; font-family: inherit; font-size: 0.68rem; color: var(--neutral-100); }
+  .page[data-page="instance"] .badge-admin .d { background: var(--orange-500); }
+  .page[data-page="instance"] .badge-user .d { background: var(--muted-fg); }
+  .ins-mob { display: none; }
+  #insDlg .field select { padding-left: 0.85rem; }
+  #insDlg .dialog { max-width: 30rem; }
+  @media (max-width: 40rem) {
+    .ins-col-opt { display: none; }
+    .ins-mob { display: block; margin-top: 0.35rem; }
+    .ins-mob-role { margin-left: 2.8rem; }
+    .page[data-page="instance"] .panel-head { flex-wrap: wrap; }
+    .ins-acts .btn { white-space: nowrap; }
+    table.tbl.ins-pile thead { display: none; }
+    table.tbl.ins-pile tr { display: block; border-bottom: 1px solid var(--border); padding: 0.4rem 0; }
+    table.tbl.ins-pile tr:last-child { border-bottom: 0; }
+    table.tbl.ins-pile td { display: block; border: 0; padding-top: 0.35rem; padding-bottom: 0.35rem; }
+    table.tbl.ins-pile td.ins-col-opt { display: none; }
+    table.tbl.ins-pile td.ins-act { text-align: left; }
+    .ins-pile .ins-acts { justify-content: flex-start; }
+    .ins-stats .wstat { flex-basis: 8rem; }
+    table.tbl.ins-tbl th, table.tbl.ins-tbl td { padding-left: 0.8rem; padding-right: 0.8rem; }
+  }
 </style>
 
 <div class="ribbon">
@@ -7128,6 +7194,14 @@
           <button class="nav-item" data-page="bilan">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect width="4" height="7" x="7" y="10" rx="1"/><rect width="4" height="12" x="15" y="5" rx="1"/></svg>
             Bilan <span class="count">Liasse</span>
+          </button>
+
+          <!-- PRA-09 · l'Administration (module d'écran `instance`, AD-14) : réservée à qui détient un droit
+               `instance:*` ; absente du menu pour un collaborateur (AC-1). -->
+          <span class="sb-label" data-admin-only>Réglages</span>
+          <button class="nav-item" data-page="instance" data-admin-only>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            Administration
           </button>
         </nav>
 
@@ -7369,6 +7443,67 @@
 
 
             <!-- ===== PAGE : UTILISATEURS ===== -->
+            <!-- ═════ PRA-09 · L'ADMINISTRATION, PREMIÈRE PARTIE (module d'écran `instance`, AD-14) ═════
+                 Quatre écrans, un geste principal chacun : le bilan d'installation (lire l'état de chaque
+                 module), les rôles et droits (« Donner un droit »), les données (« Exporter »), l'essai du
+                 prospect (le compte à rebours, puis « Exporter »). Plus le renvoi vers la Reprise. Rendu par
+                 le script « PRA-09 » en fin de fichier ; données fictives au lundi 30/11/2026. -->
+            <section class="page" data-page="instance" hidden>
+              <div class="ins-demo" data-note>
+                <span class="ins-demo-lb">Démo :</span>
+                <div class="states-demo" role="tablist" aria-label="Espace de l'organisation (démo)" data-ins-ctl="espace">
+                  <button role="tab" data-v="reel" aria-selected="true">Réel</button>
+                  <button role="tab" data-v="essai" aria-selected="false">Essai en cours</button>
+                  <button role="tab" data-v="termine" aria-selected="false">Essai terminé</button>
+                </div>
+                <div class="states-demo" role="tablist" aria-label="État de l'écran (démo)" data-ins-ctl="etat">
+                  <button role="tab" data-v="data" aria-selected="true">Données</button>
+                  <button role="tab" data-v="loading" aria-selected="false">Chargement</button>
+                  <button role="tab" data-v="error" aria-selected="false">Erreur</button>
+                </div>
+                <div class="states-demo" role="tablist" aria-label="Personne connectée (démo)" data-ins-ctl="qui">
+                  <button role="tab" data-v="dg" aria-selected="true">Awa (dirigeante)</button>
+                  <button role="tab" data-v="admin" aria-selected="false">Emmanuel (administrateur)</button>
+                </div>
+              </div>
+              <div class="fin-tabs ins-tabs" role="tablist" aria-label="Sections de l'Administration" id="insTabs"></div>
+              <div id="insBody"></div>
+
+              <div class="dc-note" data-note><b>PRA-09 · l'Administration, première partie (module <code>instance</code>, AD-14).</b> Une entrée « Administration » sous « Réglages », comme dans la barre de la coque (PRA-08) ; des onglets comme le profil du cabinet. Chaque onglet est une entrée du module, chacune avec son droit <code>instance:*</code> lu dans <code>utilisateur.droitsEffectifs</code> (hors intersection) : <b>Bilan d'installation</b> et <b>Rôles et droits</b> <code>instance:bilan:consulter</code> (l'administrateur, FR-35), <b>Données</b> et <b>Essai</b> <code>instance:donnees:exporter</code>. Sans aucun droit <code>instance:*</code> (bascule « Collaborateur » du ruban) : l'entrée disparaît du menu, et l'adresse <code>/m/instance</code> rend « Accès non accordé » (AC-1).
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Bilan d'installation</b> (AC-2) : chaque module tel que la lecture de l'état publié le rend (<code>GET /api/instance/v1/etat-publie/{organisationId}</code>, relue toutes les 30 s) : état, santé (rendue aux administrateurs), version, et la date que porte l'état (<code>finLe</code>, <code>preavisJusquau</code>, <code>effacementLe</code>, raison de <code>suspension</code>). « Mis en service le … » vient de <code>GET /mises-en-service/{organisationId}</code> (<code>faiteLe</code>). Les modules <code>NON_INSTALLE</code> se replient sous « Afficher ». Geste : ouvrir un module ouvert (son nom est un lien).</li>
+  <li><b>Rôles et droits</b> (AC-3) : les membres (<code>GET /api/auth/v1/users</code>) et les rôles de l'organisation (<code>GET /api/auth/v1/organizations/me/tenant-roles</code>). Un droit n'est montré et proposé <b>que</b> s'il est déclaré par la lecture : <code>modules[].droits</code> d'un module ouvert, et <code>instance:*</code>. Paiement (suspendu) et Paie (en installation) n'apportent aucun droit. Geste : « Donner un droit » = l'ajouter à un rôle (<code>PUT …/tenant-roles/{roleName}/surcharge</code> pour un rôle Prospera, <code>PATCH …/tenant-roles/{roleId}</code> pour un rôle composé) ; « Changer de rôle » d'un membre (<code>PUT …/members/{userId}/tenant-role</code>). Le droit de consentir et celui de valider un lot de reprise ne se donnent que par le dirigeant : pour Emmanuel, le refus <code>CONSENTEMENT_RESERVE_AU_DG</code> (ou <code>VALIDATION_DE_REPRISE_RESERVEE_AU_DG</code>) s'affiche par son message traduit.</li>
+  <li><b>Données</b> (AC-4) : l'export de chaque module (<code>GET /api/instance/v1/administration/{organisationId}/exports/{module}</code>, relayé par le moteur) et ses états réglementaires (<code>actionsHorsGarde</code> de son descripteur), dans tous les états sauf <code>NON_INSTALLE</code> : Paiement <b>suspendu</b>, Paie en installation et Stock <b>désinstallé</b> compris. Jamais sous <code>&lt;Ecriture&gt;</code>.</li>
+  <li><b>Essai</b> (AC-5, prospect seulement) : le compte à rebours lit <code>finLe</code> (<code>ESSAI_PROSPECT</code>) ; en <code>ESSAI_TERMINE</code>, la date d'effacement (<code>effacementLe</code>) et l'export de chaque module. Le ruban « Mode démo » suit (PRA-07).</li>
+  <li><b>Reprise des données</b> : un lien vers le module <code>reprise</code> (<code>lienVers("reprise", …)</code>), absent tant que <code>reprise</code> n'est pas ouvert (voir « Essai terminé »).</li>
+  <li><b>Sur la plateforme</b> (<code>instance.hebergement = PLATEFORME</code>, le cas de cette maquette) : ni « Planifier », ni « Revenir », ni « Fichier », ni « Support » (AC-6). Mises à jour, dépôt de fichier, tunnel de support, consentement et interrupteurs viennent avec la deuxième partie (PRA-15).</li>
+  </ul></div>
+              <div class="dc-note dc-gap" data-note><b>PRA-09 · écarts, avec leur porteur.</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>1 · Lecture de la mise en service</b> (<b>B</b>, <code>platform-catalog-service</code>) : <code>GET /mises-en-service/{organisationId}</code> et <code>GET /essais/{organisationId}</code> exigent la permission de plateforme <code>org:read</code> ; un membre de l'organisation ne peut pas les lire. Demande : les ouvrir au membre qui détient <code>instance:bilan:consulter</code>, comme l'export. La maquette montre la cible ; d'ici là, le code n'affiche pas « Mis en service le … » et lit l'essai dans l'état publié (<code>finLe</code>, <code>effacementLe</code>), sans rien simuler.</li>
+  <li><b>2 · La date de passage de chaque état</b> (<b>B</b>) : l'état publié ne la porte pas (seulement les échéances). Demande : un champ facultatif <code>depuisLe</code> par module.</li>
+  <li><b>3 · Pas de droit <code>instance:roles:*</code></b> au catalogue de tenant : « Rôles et droits » s'ouvre avec <code>instance:bilan:consulter</code>, et <code>auth-service</code> exige en plus le rôle <code>TENANT_ADMIN</code> (Q-PO, défaut).</li>
+  </ul></div>
+
+              <!-- Fenêtre « Donner un droit » / « Changer de rôle » -->
+              <div class="overlay" id="insDlg" data-open="false">
+                <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="insDlgTitre">
+                  <div class="dialog-head">
+                    <span class="dh-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
+                    <div>
+                      <h3 id="insDlgTitre"></h3>
+                      <p id="insDlgSous"></p>
+                    </div>
+                  </div>
+                  <form class="dialog-body" onsubmit="return false" id="insDlgCorps"></form>
+                  <div class="dialog-foot">
+                    <button class="btn btn-ghost" type="button" data-ins-fermer>Annuler</button>
+                    <button class="btn btn-primary" type="button" id="insDlgOk"></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
             <section class="page" data-page="users" hidden>
               <div class="card-surface">
                 <div class="panel-head">
@@ -23446,7 +23581,7 @@
     /* Pages où l'activation du cabinet (stepper + bandeau KYC) n'a rien à faire :
        ce bloc pilote l'ONBOARDING, pas la consultation d'une fiche. Le répéter
        au-dessus du profil parasitait l'écran (retour PO, 2026-07-22). */
-    var ACTIVATION_HIDDEN_ON = ["home", "profile", "plan", "memoire", "regles", "catalogue", "honoraires", "temps", "rentabilite", "prospects", "me", "dossiers", "activite"];
+    var ACTIVATION_HIDDEN_ON = ["home", "profile", "plan", "memoire", "regles", "catalogue", "honoraires", "temps", "rentabilite", "prospects", "me", "dossiers", "activite", "instance"];
 
     var titles = {
       home:    ["Accueil", "Les modules ouverts pour votre cabinet"],
@@ -23466,7 +23601,8 @@
       billing: ["Abonnement", "Formule et paiement"],
       activite: ["Fil d'activité", "Ce que vos collaborateurs ont modifié, et sur quel dossier"],
       atelier: ["Atelier", "Produire une balance exploitable, quelle que soit sa source"],
-      bilan:   ["Bilan", "Établir la liasse du dossier, sur une balance validée"]
+      bilan:   ["Bilan", "Établir la liasse du dossier, sur une balance validée"],
+      instance: ["Administration", "Ce qui est installé, qui a accès à quoi, et vos données"]
     };
     var appRoot = document.getElementById("appRoot");
     document.querySelectorAll('.nav-item[data-page]').forEach(function (item) {
@@ -48056,5 +48192,431 @@
       setTimeout(function () { S[k] = "data"; rendre(); }, 1200);
     });
     rendre();
+  })();
+</script>
+<script>
+  /* ═════ PRA-09 · L'Administration, première partie (module d'écran `instance`, AD-14) ═════
+     Vue « Espace applicatif », entrée « Administration ». Données fictives au lundi 30/11/2026.
+     Une lecture d'état publié par espace (Réel, Essai en cours, Essai terminé) ; tout le reste en
+     découle : onglets, états, droits proposés, exports. `window.__pra09.verifier()` rend [] quand
+     tout tient. */
+  (function () {
+    var page = document.querySelector('.page[data-page="instance"]');
+    if (!page) return;
+    var tabs = document.getElementById("insTabs"), body = document.getElementById("insBody");
+    var dlg = document.getElementById("insDlg");
+
+    function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
+    var I = {
+      ok: '<path d="M20 6 9 17l-5-5"/>',
+      alerte: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>',
+      dl: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+      doc: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 13h4M10 17h4"/>',
+      ext: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+      plus: '<path d="M5 12h14M12 5v14"/>',
+      cadenas: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      retry: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+      boite: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+      pouls: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+      pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+      sablier: '<path d="M5 22h14M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
+      menu: '<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>'
+    };
+
+    /* Les droits que les manifestes déclarent (libellés du catalogue de tenant d'auth-service). */
+    var LIB = {
+      "instance:bilan:consulter": "Consulter le bilan d'installation", "instance:donnees:exporter": "Exporter les données",
+      "instance:consentement:donner": "Donner le consentement",
+      "comptabilite:dossier:consulter": "Consulter un dossier", "comptabilite:ecriture:saisir": "Saisir une écriture",
+      "comptabilite:ecriture:valider": "Valider une écriture", "comptabilite:ecritures:exporter": "Exporter les écritures",
+      "missions:mission:preparer": "Préparer une mission", "missions:facture:emettre": "Émettre une facture",
+      "fiscalite:declaration:preparer": "Préparer une déclaration", "fiscalite:declaration:valider": "Valider une déclaration",
+      "paiement:encaissement:declarer": "Déclarer un encaissement", "paiement:encaissement:valider": "Valider un encaissement",
+      "paie:periode:preparer": "Préparer une période de paie",
+      "reprise:lot:importer": "Importer un lot", "reprise:lot:valider": "Valider un lot"
+    };
+    var RESERVES = { "instance:consentement:donner": "CONSENTEMENT_RESERVE_AU_DG", "reprise:lot:valider": "VALIDATION_DE_REPRISE_RESERVEE_AU_DG" };
+    var REFUS = {
+      CONSENTEMENT_RESERVE_AU_DG: "Seul le dirigeant de l'organisation peut donner le droit de consentir.",
+      VALIDATION_DE_REPRISE_RESERVEE_AU_DG: "Seul le dirigeant de l'organisation peut donner le droit de valider un lot de reprise."
+    };
+
+    /* Les modules du catalogue de l'organisation (les 41 autres sont NON_INSTALLE). */
+    var CATALOGUE = [
+      { code: "instance", lib: "Administration", ver: "1.4.0", droits: ["instance:bilan:consulter", "instance:donnees:exporter", "instance:consentement:donner"] },
+      { code: "comptabilite", lib: "Comptabilité", ver: "0.23.0", droits: ["comptabilite:dossier:consulter", "comptabilite:ecriture:saisir", "comptabilite:ecriture:valider", "comptabilite:ecritures:exporter"], regl: ["Grand livre", "Balance générale"] },
+      { code: "missions", lib: "Missions et honoraires", ver: "0.8.1", droits: ["missions:mission:preparer", "missions:facture:emettre"] },
+      { code: "fiscalite", lib: "Fiscalité", ver: "0.9.2", droits: ["fiscalite:declaration:preparer", "fiscalite:declaration:valider"], regl: ["Déclarations déposées"] },
+      { code: "paiement", lib: "Paiement", ver: "2.1.0", droits: ["paiement:encaissement:declarer", "paiement:encaissement:valider"] },
+      { code: "reprise", lib: "Reprise des données", ver: "0.6.0", droits: ["reprise:lot:importer", "reprise:lot:valider"] },
+      { code: "paie", lib: "Paie", ver: "0.4.0", droits: ["paie:periode:preparer"] },
+      { code: "stock", lib: "Stock", ver: null, droits: [] }
+    ];
+    var NON_INSTALLES = ["Assurance", "Caisse", "Catalogue", "Commande", "Connecteurs", "Conseil", "Consolidation", "GED", "Financement", "Point de vente", "Réseau"];
+    var AUTRES_NON_INSTALLES = 41;
+
+    /* Une lecture par espace : l'état publié de chaque module (et ce qu'il porte). */
+    var ESPACES = {
+      reel: {
+        instance: { etat: "EN_SERVICE", sante: "OK", mes: "02/11/2026" },
+        comptabilite: { etat: "EN_SERVICE", sante: "OK", mes: "02/11/2026" },
+        missions: { etat: "EN_SERVICE", sante: "DEGRADE", raison: "L'envoi des factures par e-mail est retardé.", mes: "02/11/2026" },
+        fiscalite: { etat: "PREAVIS", sante: "OK", preavis: "22/01/2027", mes: "02/11/2026" },
+        paiement: { etat: "SUSPENDU", suspension: "Abonnement impayé depuis le 15/11/2026." },
+        reprise: { etat: "EN_SERVICE", sante: "OK", mes: "02/11/2026" },
+        paie: { etat: "EN_INSTALLATION" },
+        stock: { etat: "DESINSTALLE" }
+      },
+      essai: {
+        instance: { etat: "EN_SERVICE", sante: "OK" },
+        comptabilite: { etat: "ESSAI_PROSPECT", sante: "OK", fin: "10/12/2026" },
+        missions: { etat: "ESSAI_PROSPECT", sante: "OK", fin: "10/12/2026" },
+        reprise: { etat: "ESSAI_PROSPECT", sante: "OK", fin: "10/12/2026" }
+      },
+      termine: {
+        instance: { etat: "EN_SERVICE", sante: "OK" },
+        comptabilite: { etat: "ESSAI_TERMINE", effacement: "28/12/2026" },
+        missions: { etat: "ESSAI_TERMINE", effacement: "28/12/2026" },
+        reprise: { etat: "ESSAI_TERMINE", effacement: "28/12/2026" }
+      }
+    };
+    var ESSAI = {
+      essai: { debut: "10/11/2026", fin: "jeudi 10 décembre 2026", jours: 10, ecoules: 20, effacement: "samedi 9 janvier 2027" },
+      termine: { fin: "samedi 28 novembre 2026", effacement: "lundi 28 décembre 2026", jours: 28 }
+    };
+
+    /* La table des neuf états (matrice-etats.json) : ouvert, et ce que le badge dit. */
+    var ETATS = {
+      EN_SERVICE: { ouvert: true, b: "badge-active", t: "En service" },
+      ESSAI_PROSPECT: { ouvert: true, b: "badge-admin", t: "Essai" },
+      PREAVIS: { ouvert: true, b: "badge-invited", t: "Préavis" },
+      LECTURE_SEULE: { ouvert: true, b: "badge-invited", t: "Lecture seule" },
+      SUSPENDU: { ouvert: false, b: "badge-suspended", t: "Suspendu" },
+      ESSAI_TERMINE: { ouvert: false, b: "badge-suspended", t: "Essai terminé" },
+      EN_INSTALLATION: { ouvert: false, b: "badge-user", t: "Installation en cours" },
+      DESINSTALLE: { ouvert: false, b: "badge-user", t: "Désinstallé" },
+      NON_INSTALLE: { ouvert: false, b: "badge-user", t: "Non installé" }
+    };
+
+    var MEMBRES = [
+      { id: "awa", nom: "Awa Diallo", mail: "awa.diallo@cabinet-diallo.tg", ini: "AD", c: "", role: "TENANT_ADMIN", dg: true, statut: "active" },
+      { id: "emmanuel", nom: "Emmanuel Koffi", mail: "e.koffi@cabinet-diallo.tg", ini: "EK", c: "#155e75", role: "TENANT_ADMIN", statut: "active" },
+      { id: "kofi", nom: "Kofi Santos", mail: "kofi.santos@cabinet-diallo.tg", ini: "KS", c: "#3f6212", role: "TENANT_USER", statut: "active" },
+      { id: "mariam", nom: "Mariam Bello", mail: "mariam.bello@cabinet-diallo.tg", ini: "MB", c: "#7c2d12", role: "TENANT_USER", statut: "invited" },
+      { id: "fatou", nom: "Fatou Adjovi", mail: "fatou.adjovi@cabinet-diallo.tg", ini: "FA", c: "#6b21a8", role: "PERSO_CHEF", statut: "suspended" }
+    ];
+    var ROLES0 = [
+      { name: "TENANT_ADMIN", lib: "Administrateur", origine: "systeme", droits: ["instance:bilan:consulter", "instance:donnees:exporter", "comptabilite:dossier:consulter", "comptabilite:ecriture:saisir", "comptabilite:ecriture:valider", "comptabilite:ecritures:exporter", "missions:mission:preparer", "missions:facture:emettre", "fiscalite:declaration:preparer", "fiscalite:declaration:valider", "paiement:encaissement:declarer", "paiement:encaissement:valider", "reprise:lot:importer"] },
+      { name: "TENANT_USER", lib: "Collaborateur", origine: "systeme", droits: ["comptabilite:dossier:consulter", "comptabilite:ecriture:saisir", "missions:mission:preparer", "paiement:encaissement:declarer"] },
+      { name: "PERSO_CHEF", lib: "Chef de mission", origine: "personnalise", droits: ["comptabilite:dossier:consulter", "comptabilite:ecriture:saisir", "comptabilite:ecriture:valider", "missions:mission:preparer", "missions:facture:emettre"] }
+    ];
+    var STATUT = { active: ["badge-active", "Actif"], invited: ["badge-invited", "Invité"], suspended: ["badge-suspended", "Suspendu"] };
+
+    var ROLES = JSON.parse(JSON.stringify(ROLES0));
+    var V = { espace: "reel", etat: "data", qui: "dg", onglet: "bilan", voirNonInstalles: false };
+
+    function lecture() {
+      var L = ESPACES[V.espace];
+      return CATALOGUE.map(function (m) {
+        var e = L[m.code] || { etat: "NON_INSTALLE" };
+        return Object.assign({}, m, e, { ver: e.etat === "NON_INSTALLE" || e.etat === "DESINSTALLE" ? null : m.ver });
+      });
+    }
+    function ouvert(m) { return ETATS[m.etat].ouvert; }
+    /* Les droits que la lecture déclare : `modules[].droits` des modules OUVERTS, et `instance:*` (AC-3). */
+    function droitsDeclares(mods) {
+      var d = [];
+      mods.forEach(function (m) { if (m.code === "instance" || ouvert(m)) d = d.concat(m.droits); });
+      return d;
+    }
+    function moduleDuDroit(droit) { return droit.split(":")[0]; }
+    function libModule(code) { var m = CATALOGUE.filter(function (x) { return x.code === code; })[0]; return m ? m.lib : code; }
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function roleSegRole() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return b ? b.dataset.role : "admin"; }
+
+    /* Les entrées du module, chacune avec son droit (AD-14) ; l'essai pour le prospect seulement. */
+    function entrees(mods) {
+      var e = [];
+      if (V.espace !== "reel") e.push({ id: "essai", t: "Essai" });
+      e.push({ id: "bilan", t: "Bilan d'installation" }, { id: "roles", t: "Rôles et droits" }, { id: "donnees", t: "Données" });
+      var reprise = mods.filter(function (m) { return m.code === "reprise"; })[0];
+      if (reprise && ouvert(reprise)) e.push({ id: "reprise", t: "Reprise des données", lien: true });
+      return e;
+    }
+
+    function badgeEtat(m) { var s = ETATS[m.etat]; return '<span class="badge ' + s.b + '"><span class="d"></span>' + s.t + "</span>"; }
+    function detailEtat(m) {
+      if (m.etat === "PREAVIS") return "Passe en lecture seule le " + m.preavis;
+      if (m.etat === "SUSPENDU") return m.suspension;
+      if (m.etat === "EN_INSTALLATION") return "Disponible dès la fin de l'installation";
+      if (m.etat === "DESINSTALLE") return "Ses données restent exportables (onglet Données)";
+      if (m.etat === "ESSAI_PROSPECT") return "Essai jusqu'au " + m.fin;
+      if (m.etat === "ESSAI_TERMINE") return "Données effacées le " + m.effacement;
+      if (m.etat === "EN_SERVICE" && m.mes) return "Mis en service le " + m.mes;
+      return "";
+    }
+    function sante(m) {
+      if (!m.sante) return '<span class="ins-sante na">—</span>';
+      if (m.sante === "OK") return '<span class="ins-sante ok">' + ico(I.ok) + "Bonne</span>";
+      return '<span class="ins-sante degrade">' + ico(I.alerte) + "Dégradée</span>" + (m.raison ? '<span class="ins-sub">' + esc(m.raison) + "</span>" : "");
+    }
+    function nomModule(m) {
+      var inner = "<b>" + esc(m.lib) + "</b><code>" + m.code + "</code>";
+      return '<span class="ins-mod">' + (ouvert(m) && m.code !== "instance" ? '<a href="#" data-ins-ouvrir="' + m.code + '" style="color:inherit;text-decoration:none">' + inner + "</a>" : inner) + "</span>";
+    }
+
+    function etatsCommuns(titre, ligne) {
+      if (V.etat === "loading") {
+        var r = ""; for (var i = 0; i < 4; i++) r += '<div class="sk-row"><span class="sk sk-line" style="width:' + [34, 28, 40, 30][i] + '%"></span><span class="sk sk-line" style="width:14%;margin-left:auto"></span></div>';
+        return '<div role="status" aria-label="Chargement en cours">' + r + "</div>";
+      }
+      if (V.etat === "error") {
+        return '<div class="state error" role="alert"><span class="glyph">' + ico(I.alerte, 24) + "</span><h3>" + titre + "</h3><p>" + ligne + '</p><button class="btn btn-ghost btn-sm" type="button" data-ins-retry>' + ico(I.retry) + " Réessayer</button></div>";
+      }
+      return null;
+    }
+
+    /* ── Bilan d'installation (AC-2) ── */
+    function ecranBilan(mods) {
+      var installes = mods.filter(function (m) { return m.etat !== "NON_INSTALLE"; });
+      var nOuverts = installes.filter(ouvert).length;
+      var nSurv = installes.filter(function (m) { return m.sante === "DEGRADE" || m.etat === "PREAVIS" || m.etat === "LECTURE_SEULE"; }).length;
+      var nFermes = installes.length - nOuverts;
+      var nNon = mods.length - installes.length + AUTRES_NON_INSTALLES;
+      var h = '<div class="card-surface"><div class="panel-head"><div><h2>Bilan d\'installation</h2><p>' + installes.length + " modules installés · version de la plateforme 2026.12.1 · hébergée par Money Vibes</p></div></div>";
+      var st = etatsCommuns("Impossible de lire le bilan d'installation", "L'état de vos modules n'a pas pu être lu. Réessayez dans un instant.");
+      if (st) return h + st + "</div>";
+      h += '<div class="ins-stats">'
+        + '<div class="wstat"><span class="ws-ico">' + ico(I.boite) + '</span><span class="ws-txt"><b>' + nOuverts + "</b><small>ouverts</small></span></div>"
+        + '<div class="wstat"><span class="ws-ico warn">' + ico(I.pouls) + '</span><span class="ws-txt"><b>' + nSurv + "</b><small>à surveiller</small></span></div>"
+        + '<div class="wstat"><span class="ws-ico">' + ico(I.pause) + '</span><span class="ws-txt"><b>' + nFermes + "</b><small>fermés</small></span></div></div>";
+      h += '<div class="tbl-wrap"><table class="tbl ins-tbl"><thead><tr><th>Module</th><th>État</th><th class="ins-col-opt">Santé</th><th class="ins-col-opt">Version</th></tr></thead><tbody>';
+      var lignes = V.voirNonInstalles ? mods : installes;
+      lignes.forEach(function (m) {
+        var d = detailEtat(m);
+        h += "<tr><td>" + nomModule(m) + "</td><td>" + badgeEtat(m) + (d ? '<span class="ins-sub">' + esc(d) + "</span>" : "") + (m.sante ? '<span class="ins-mob">' + sante(m) + "</span>" : "") + '</td><td class="ins-col-opt">' + sante(m) + '</td><td class="ins-col-opt"><span class="ins-ver">' + (m.ver || "—") + "</span></td></tr>";
+      });
+      if (V.voirNonInstalles) NON_INSTALLES.forEach(function (n) { h += '<tr><td><span class="ins-mod"><b>' + n + '</b></span></td><td><span class="badge badge-user"><span class="d"></span>Non installé</span></td><td class="ins-col-opt"><span class="ins-sante na">—</span></td><td class="ins-col-opt"><span class="ins-ver">—</span></td></tr>'; });
+      h += "</tbody></table></div>";
+      h += '<div class="ins-pied"><span>' + (V.voirNonInstalles ? "Et " + (nNon - NON_INSTALLES.length - (mods.length - installes.length)) + " autres modules du catalogue, non installés." : nNon + " modules du catalogue ne sont pas installés.") + '</span><span class="grow"></span><button class="btn btn-ghost btn-sm" type="button" data-ins-non-installes>' + (V.voirNonInstalles ? "Masquer" : "Afficher") + "</button></div></div>";
+      return h;
+    }
+
+    /* ── Rôles et droits (AC-3) ── */
+    function droitsVisibles(role, declares) { return role.droits.filter(function (d) { return declares.indexOf(d) !== -1; }); }
+    function puces(droits) {
+      var par = {}, ordre = [];
+      droits.forEach(function (d) { var c = moduleDuDroit(d); if (!par[c]) { par[c] = []; ordre.push(c); } par[c].push(d); });
+      return '<div class="ins-droits">' + ordre.map(function (c) {
+        return "<div><span class=\"ins-grp\">" + esc(libModule(c)) + " :</span>" + par[c].map(function (d) { return '<span class="ins-droit" title="' + d + '">' + esc(LIB[d] || d) + "</span>"; }).join("") + "</div>";
+      }).join("") + "</div>";
+    }
+    function badgeRole(u, r) { return '<span class="badge ' + (u.role === "TENANT_ADMIN" ? "badge-admin" : "badge-user") + '">' + esc(r.lib) + "</span>"; }
+    function ecranRoles(mods) {
+      var declares = droitsDeclares(mods);
+      var h = '<div class="card-surface"><div class="panel-head"><div><h2>Membres de l\'organisation</h2><p>' + MEMBRES.length + ' membres · le rôle de chacun donne ses droits</p></div><span class="grow"></span>'
+        + '<button class="btn btn-primary btn-sm" type="button" data-ins-donner>' + ico(I.plus) + " Donner un droit</button></div>";
+      var st = etatsCommuns("Impossible de charger les membres", "Une erreur est survenue côté serveur. Vérifiez votre connexion et réessayez.");
+      if (st) return h + st + "</div>";
+      h += '<div class="tbl-wrap"><table class="tbl ins-tbl"><thead><tr><th>Membre</th><th class="ins-col-opt">Rôle</th><th class="ins-col-opt">Droits</th><th class="ins-col-opt">Statut</th><th style="text-align:right">Actions</th></tr></thead><tbody>';
+      MEMBRES.forEach(function (u) {
+        var r = ROLES.filter(function (x) { return x.name === u.role; })[0];
+        var n = droitsVisibles(r, declares).length;
+        h += '<tr><td><div class="u-cell"><span class="avatar"' + (u.c ? ' style="background:' + u.c + '"' : "") + ">" + u.ini + '</span><span class="un"><b>' + esc(u.nom) + (u.dg ? '<span class="ins-dg" title="Dirigeante enregistrée">DG</span>' : "") + "</b><span>" + u.mail + "</span></span></div><div class=\"ins-mob ins-mob-role\">" + badgeRole(u, r) + "</div></td>"
+          + '<td class="ins-col-opt">' + badgeRole(u, r) + "</td>"
+          + '<td class="ins-col-opt"><span class="ins-ver">' + n + " droits</span></td>"
+          + '<td class="ins-col-opt"><span class="badge ' + STATUT[u.statut][0] + '"><span class="d"></span>' + STATUT[u.statut][1] + "</span></td>"
+          + '<td><div class="row-actions"><button type="button" data-ins-changer="' + u.id + '" aria-label="Changer le rôle de ' + esc(u.nom) + '" title="Changer de rôle">' + ico(I.menu) + "</button></div></td></tr>";
+      });
+      h += "</tbody></table></div></div>";
+      var fermes = mods.filter(function (m) { return m.etat !== "NON_INSTALLE" && m.code !== "instance" && !ouvert(m) && m.droits.length; });
+      h += '<div class="card-surface"><div class="panel-head"><div><h2>Rôles de l\'organisation</h2><p>Les droits de chaque rôle, par module ouvert</p></div></div>'
+        + '<div class="tbl-wrap"><table class="tbl ins-tbl ins-pile"><thead><tr><th>Rôle</th><th>Droits</th><th class="ins-col-opt">Porteurs</th></tr></thead><tbody>';
+      ROLES.forEach(function (r) {
+        var porteurs = MEMBRES.filter(function (u) { return u.role === r.name; }).length;
+        h += "<tr><td><b style=\"font-weight:600\">" + esc(r.lib) + '</b><span class="ins-sub">' + (r.origine === "systeme" ? "Publié par Prospera" : "Composé par l'organisation") + "</span></td><td>" + puces(droitsVisibles(r, declares)) + '</td><td class="ins-col-opt">' + porteurs + "</td></tr>";
+      });
+      h += "</tbody></table></div>";
+      if (fermes.length) h += '<div class="ins-pied">' + ico(I.cadenas) + "<span>Les droits de " + fermes.map(function (m) { return esc(m.lib) + " (" + ETATS[m.etat].t.toLowerCase() + ")"; }).join(" et ") + " ne sont ni montrés ni proposés tant que le module est fermé.</span></div>";
+      return h + "</div>";
+    }
+
+    /* ── Données (AC-4) ── */
+    function tableExports(mods) {
+      var h = '<div class="tbl-wrap"><table class="tbl ins-tbl ins-pile"><thead><tr><th>Module</th><th class="ins-col-opt">État</th><th style="text-align:right">Télécharger</th></tr></thead><tbody>';
+      mods.filter(function (m) { return m.etat !== "NON_INSTALLE"; }).forEach(function (m) {
+        var b = '<button class="btn btn-ghost btn-sm" type="button" data-ins-export="' + m.code + '">' + ico(I.dl) + " Exporter</button>";
+        (m.regl || []).forEach(function (r) { b += '<button class="btn btn-ghost btn-sm" type="button" data-ins-export="' + m.code + '" data-ins-regl="' + esc(r) + '">' + ico(I.doc) + " " + esc(r) + "</button>"; });
+        h += "<tr><td>" + nomModule(m) + '<span class="ins-mob">' + badgeEtat(m) + '</span></td><td class="ins-col-opt">' + badgeEtat(m) + '</td><td class="ins-act"><span class="ins-acts">' + b + "</span></td></tr>";
+      });
+      return h + "</tbody></table></div>";
+    }
+    function ecranDonnees(mods) {
+      var h = '<div class="card-surface"><div class="panel-head"><div><h2>Données de vos modules</h2><p>L\'export reste possible quand un module est suspendu ou désinstallé</p></div></div>';
+      var st = etatsCommuns("Impossible de lister vos modules", "L'état de vos modules n'a pas pu être lu. Réessayez dans un instant.");
+      if (st) return h + st + "</div>";
+      return h + tableExports(mods) + '<div class="ins-pied"><span>Un module jamais installé n\'a pas de données à exporter.</span></div></div>';
+    }
+
+    /* ── Essai du prospect (AC-5) ── */
+    function ecranEssai(mods) {
+      var e = ESSAI[V.espace], h;
+      if (V.espace === "essai") {
+        h = '<div class="card-surface"><div class="panel-head"><div><h2>Votre essai</h2><p>Commencé le ' + e.debut + " · 30 jours</p></div></div>"
+          + '<div class="ins-essai"><div class="ins-rebours"><b>' + e.jours + " jours</b><span>avant la fin de l'essai, le " + e.fin + "</span></div>"
+          + '<div class="ins-jauge" role="progressbar" aria-label="Jours écoulés" aria-valuemin="0" aria-valuemax="30" aria-valuenow="' + e.ecoules + '"><i style="width:' + Math.round(e.ecoules / 30 * 100) + '%"></i></div>'
+          + "<p>Ensuite, vos données restent <b>30 jours</b>, le temps de les exporter ou de signer : elles seront effacées le <b>" + e.effacement + "</b>. Vous pouvez les exporter à tout moment.</p></div></div>";
+      } else {
+        h = '<div class="card-surface"><div class="panel-head"><div><h2>Votre essai est terminé</h2><p>Terminé le ' + e.fin + "</p></div></div>"
+          + '<div class="ins-essai"><div class="ins-rebours"><b>' + e.jours + " jours</b><span>pour exporter vos données</span></div>"
+          + "<p>Vos données seront effacées le <b>" + e.effacement + "</b>. Exportez-les d'ici là, module par module.</p></div></div>";
+      }
+      var st = etatsCommuns("Impossible de lister vos modules", "L'état de vos modules n'a pas pu être lu. Réessayez dans un instant.");
+      h += '<div class="card-surface"><div class="panel-head"><div><h2>Exporter mes données</h2><p>Un fichier par module</p></div></div>' + (st || tableExports(mods)) + "</div>";
+      return h;
+    }
+
+    function accesNonAccorde() {
+      return '<div class="card-surface"><div class="state empty"><span class="glyph">' + ico(I.cadenas, 24) + "</span><h3>Accès non accordé</h3><p>Votre rôle ne donne pas accès à cet écran. Voir votre administrateur.</p></div></div>";
+    }
+
+    function rendre() {
+      var mods = lecture();
+      if (roleSegRole() !== "admin") { tabs.hidden = true; body.innerHTML = accesNonAccorde(); return; }
+      tabs.hidden = false;
+      var es = entrees(mods);
+      if (!es.some(function (e) { return e.id === V.onglet && !e.lien; })) V.onglet = es[0].id;
+      tabs.innerHTML = es.map(function (e) {
+        return e.lien
+          ? '<button type="button" role="tab" aria-selected="false" data-ins-reprise>' + e.t + " " + ico(I.ext, 14) + "</button>"
+          : '<button type="button" role="tab" aria-selected="' + (V.onglet === e.id) + '" data-ins-onglet="' + e.id + '">' + e.t + "</button>";
+      }).join("");
+      var f = { bilan: ecranBilan, roles: ecranRoles, donnees: ecranDonnees, essai: ecranEssai }[V.onglet];
+      body.innerHTML = '<div style="display:flex;flex-direction:column;gap:1.25rem;margin-top:1rem">' + f(mods) + "</div>";
+      page.querySelectorAll("[data-ins-ctl]").forEach(function (g) {
+        g.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", String(V[g.dataset.insCtl] === b.dataset.v)); });
+      });
+    }
+
+    function toast(titre, texte, erreur) {
+      var t = document.createElement("div"), box = document.getElementById("toasts");
+      t.className = "toast " + (erreur ? "error" : "success");
+      t.innerHTML = '<span class="ti">' + ico(erreur ? '<path d="M18 6 6 18M6 6l12 12"/>' : I.ok) + '</span><div class="tb"><b>' + titre + "</b><p>" + texte + "</p></div>";
+      while (box.firstChild) box.removeChild(box.firstChild);
+      box.appendChild(t);
+      setTimeout(function () { t.remove(); }, 4200);
+    }
+
+    /* ── Fenêtres ── */
+    var dlgOk = null;
+    function ouvrirDlg(titre, sous, corps, ok, action) {
+      document.getElementById("insDlgTitre").textContent = titre;
+      document.getElementById("insDlgSous").textContent = sous;
+      document.getElementById("insDlgCorps").innerHTML = corps;
+      document.getElementById("insDlgOk").textContent = ok;
+      dlgOk = action;
+      dlg.setAttribute("data-open", "true");
+      setTimeout(function () { var s = dlg.querySelector("select"); if (s) s.focus(); }, 60);
+    }
+    function fermerDlg() { dlg.setAttribute("data-open", "false"); }
+    function optionsDroits(role) {
+      var declares = droitsDeclares(lecture()), par = {}, ordre = [];
+      declares.filter(function (d) { return role.droits.indexOf(d) === -1; }).forEach(function (d) {
+        var c = moduleDuDroit(d); if (!par[c]) { par[c] = []; ordre.push(c); } par[c].push(d);
+      });
+      return ordre.map(function (c) {
+        return '<optgroup label="' + esc(libModule(c)) + '">' + par[c].map(function (d) { return '<option value="' + d + '">' + esc(LIB[d] || d) + (RESERVES[d] ? " (dirigeant seul)" : "") + "</option>"; }).join("") + "</optgroup>";
+      }).join("");
+    }
+    function corpsDonner(nomRole) {
+      var role = ROLES.filter(function (r) { return r.name === nomRole; })[0];
+      return '<div class="field"><label for="insRole">À quel rôle ?</label><div class="control"><select id="insRole">'
+        + ROLES.map(function (r) { return '<option value="' + r.name + '"' + (r.name === nomRole ? " selected" : "") + ">" + esc(r.lib) + "</option>"; }).join("")
+        + '</select><svg class="sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div></div>'
+        + '<div class="field"><label for="insDroit">Quel droit ?</label><div class="control"><select id="insDroit">' + optionsDroits(role)
+        + '</select><svg class="sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div></div>'
+        + '<p class="ins-aide">Seuls les droits des modules ouverts sont proposés. Les membres qui portent ce rôle le recevront dans quelques minutes.</p><div id="insRefus"></div>';
+    }
+    function donner() {
+      ouvrirDlg("Donner un droit", "Le droit s'ajoute à un rôle : tous ceux qui le portent le reçoivent.", corpsDonner("TENANT_USER"), "Donner ce droit", function () {
+        var nomRole = document.getElementById("insRole").value, droit = document.getElementById("insDroit").value;
+        if (!droit) return;
+        if (RESERVES[droit] && V.qui !== "dg") {
+          document.getElementById("insRefus").innerHTML = '<div class="ins-refus" role="alert">' + ico(I.alerte) + "<span>" + REFUS[RESERVES[droit]] + "</span></div>";
+          return;
+        }
+        var role = ROLES.filter(function (r) { return r.name === nomRole; })[0];
+        role.droits.push(droit);
+        fermerDlg(); rendre();
+        toast("Droit donné", "« " + (LIB[droit] || droit) + " » ajouté au rôle " + role.lib + ".");
+      });
+      dlg.querySelector("#insRole").addEventListener("change", function (e) {
+        var r = ROLES.filter(function (x) { return x.name === e.target.value; })[0];
+        document.getElementById("insDroit").innerHTML = optionsDroits(r);
+        document.getElementById("insRefus").innerHTML = "";
+      });
+      dlg.querySelector("#insDroit").addEventListener("change", function () { document.getElementById("insRefus").innerHTML = ""; });
+    }
+    function changer(id) {
+      var u = MEMBRES.filter(function (x) { return x.id === id; })[0];
+      ouvrirDlg("Changer de rôle", u.nom + " recevra les droits du nouveau rôle dans quelques minutes.",
+        '<div class="field"><label for="insRoleM">Rôle</label><div class="control"><select id="insRoleM">'
+        + ROLES.map(function (r) { return '<option value="' + r.name + '"' + (r.name === u.role ? " selected" : "") + ">" + esc(r.lib) + "</option>"; }).join("")
+        + '</select><svg class="sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div></div>',
+        "Enregistrer", function () {
+          u.role = document.getElementById("insRoleM").value; fermerDlg(); rendre();
+          toast("Rôle changé", u.nom + " : " + ROLES.filter(function (r) { return r.name === u.role; })[0].lib + ".");
+        });
+    }
+
+    page.addEventListener("click", function (ev) {
+      var t = ev.target.closest("button, a"); if (!t) return;
+      var g = t.closest("[data-ins-ctl]");
+      if (g) { V[g.dataset.insCtl] = t.dataset.v; if (g.dataset.insCtl === "espace") { V.onglet = V.espace === "reel" ? "bilan" : "essai"; ROLES = JSON.parse(JSON.stringify(ROLES0));
+        /* L'espace d'essai porte le ruban « Mode démo » (PRA-07) : la bascule du tableau de bord suit. */
+        var ruban = document.querySelector('[data-app-tdb="demo"] [data-v="' + (V.espace === "reel" ? "0" : "1") + '"]');
+        if (ruban && ruban.getAttribute("aria-selected") !== "true") ruban.click(); } rendre(); return; }
+      if (t.dataset.insOnglet) { V.onglet = t.dataset.insOnglet; rendre(); return; }
+      if (t.hasAttribute("data-ins-reprise")) { toast("Reprise des données", "Ouvre le module Reprise (/m/reprise/lots), par lienVers(\"reprise\", \"lots\")."); return; }
+      if (t.hasAttribute("data-ins-non-installes")) { V.voirNonInstalles = !V.voirNonInstalles; rendre(); return; }
+      if (t.hasAttribute("data-ins-retry")) { V.etat = "loading"; rendre(); setTimeout(function () { V.etat = "data"; rendre(); }, 1200); return; }
+      if (t.dataset.insOuvrir) { ev.preventDefault(); toast("Ouvrir le module", "Mène à /m/" + t.dataset.insOuvrir + "."); return; }
+      if (t.dataset.insExport) {
+        var r = t.dataset.insRegl;
+        toast(r ? r + " téléchargé" : "Export téléchargé", libModule(t.dataset.insExport) + " : " + (r ? r.toLowerCase().replace(/ /g, "-") + ".pdf" : t.dataset.insExport + "-export.json") + "."); return;
+      }
+      if (t.hasAttribute("data-ins-donner")) { donner(); return; }
+      if (t.dataset.insChanger) { changer(t.dataset.insChanger); return; }
+      if (t.hasAttribute("data-ins-fermer")) { fermerDlg(); return; }
+      if (t.id === "insDlgOk" && dlgOk) { dlgOk(); return; }
+    });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) fermerDlg(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && dlg.getAttribute("data-open") === "true") fermerDlg(); });
+    document.querySelectorAll("#roleSeg [data-role]").forEach(function (b) { b.addEventListener("click", function () { setTimeout(rendre, 0); }); });
+    rendre();
+
+    /* Contrôle : chaque règle de la fiche, rejouée sur les trois lectures. */
+    window.__pra09 = {
+      verifier: function () {
+        var err = [], sauve = JSON.stringify(V);
+        ["reel", "essai", "termine"].forEach(function (esp) {
+          V.espace = esp;
+          var mods = lecture(), declares = droitsDeclares(mods);
+          mods.forEach(function (m) {
+            if (!ouvert(m) && m.code !== "instance" && m.droits.some(function (d) { return declares.indexOf(d) !== -1; })) err.push(esp + " : droit proposé d'un module fermé, " + m.code);
+          });
+          var exp = mods.filter(function (m) { return m.etat !== "NON_INSTALLE"; }).map(function (m) { return m.code; });
+          if (esp === "reel" && (exp.indexOf("paiement") === -1 || exp.indexOf("stock") === -1)) err.push("export d'un module suspendu ou désinstallé absent");
+          if (mods.some(function (m) { return m.etat === "NON_INSTALLE" && exp.indexOf(m.code) !== -1; })) err.push(esp + " : export d'un module non installé");
+          var ids = entrees(mods).map(function (e) { return e.id; });
+          if ((esp === "reel") === (ids.indexOf("essai") !== -1)) err.push(esp + " : onglet Essai mal placé");
+          var rep = mods.filter(function (m) { return m.code === "reprise"; })[0];
+          if (ouvert(rep) !== (ids.indexOf("reprise") !== -1)) err.push(esp + " : renvoi vers la Reprise");
+          if (mods.filter(function (m) { return m.code === "instance"; })[0].etat !== "EN_SERVICE") err.push(esp + " : instance pas EN_SERVICE");
+        });
+        V = JSON.parse(sauve);
+        return err;
+      }
+    };
   })();
 </script>
