@@ -38,7 +38,7 @@
     - de B : 1191, puis 1193 et 1195 (notification #106, puis #107 `a24249e` / `f25bee2`) ;
     - de C : 1089 demande 3, 1208 et 1211.
   - **Encore ouvertes à la clôture** :
-    - → B : recopie missions 0.7.0 (demandée au SHA `442cfa8`) ;
+    - → B : recopie missions 0.7.0 (demandée au SHA `442cfa8`) — **servie** (catalogue #141, `dev` `c8c9c91`, 09/12) ;
     - → C : `vueMission` expose l'état du dernier lien (non bloquante) ;
     - → A : information FE-172.
   - **Reste du lot 7** : STORY-1102 attend toujours le cabinet pilote (geste de l'utilisateur).
@@ -624,7 +624,7 @@
   AC-8 → 12) ; annonce #1398 (manifeste `missions` 0.7.0). Rien dans `src/modules/missions/`.
   - **Preuves** : Node 25 : lint 0, tsc 0, unitaires 40 suites 488/488 (5 ignorés), build 0, mutations pures 58/58 (50 au premier passage ; 7 qui ne compilaient pas réécrites, une survivante tuée par un test) ; Node 24 (Docker) : unitaires 40 suites 493/493, e2e prospects 20/20 (la neuve `prospects-propositions` 7/7, la partie 1 13/13), toutes les e2e 8 suites 71/71, tsc 0, build 0, `cabinet-service` sain (§1.5 : runtime + compose grp-d, /health 200, 401 sans jeton, 0 secret aux journaux) ; mutations du service 46/46 (base verte ; 7 réécrites pour compiler avant la passe) ; arbre fusionné = arbre prouvé (`e0c12be`).
   - **Verrou Docker** : pris par scripts autonomes (trap : rendu à zéro conteneur `grp-d`) ; aucun message de verrou.
-  - **Demandes** : → B recopie missions 0.7.0 — ouverte ; → C état du dernier lien dans `vueMission` — ouverte, non
+  - **Demandes** : → B recopie missions 0.7.0 — **servie** (catalogue #141, `dev` `c8c9c91`) ; → C état du dernier lien dans `vueMission` — ouverte, non
     bloquante.
   - **Suivante** : aucune au lot 8 (1207 placée au lot 10 par le plan du lot 9) ; le lot 8 de D est fini.
 - **STORY-1184** 🔧 **partie 1 fusionnée** (2026-12-09 ; sans C, décision de la session de groupe du 08/12) — les
