@@ -1006,12 +1006,20 @@ reserved_ranges:
       part pas (D-1194-11). Node 25 : 150, 177 ; mutation 26/26 et 22/22 ; sans Docker. D-1194-1 → 12. Lot 8 de B, n° 28.
       Suivante : STORY-1195. NON SLOTTÉE.
   - range: "STORY-1195"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe B, lot 8, n° 29 — fin de maintenance et version figée (EPIC-152, AD-30, FR-32, 5 points) : prospera-plateforme (contrats-agent-v1.6), agent-instance (0.8.0 : VERSION_FIGEE contre l'horloge scellée), centrale-service (3 ans au manifeste, figée, alerte au DG à 90 jours)"
     source_doc: "prospera-stories/stories/STORY-1195.md"
     reserved_on: "2026-11-27"
     note: >-
-      Fiche et annonce avant le code (09/12) ; demande à D : modèle fin-de-maintenance. Lot 8 de B, n° 29. NON SLOTTÉE.
+      🏁 DONE le 2026-12-09 — plateforme #51 (dev c6e3217, contrats-agent-v1.6), agent #10 (dev 166d73d, agent-0.8.0),
+      centrale #11 (dev e19cd76) ; fiche et annonce avant le code (stories #1392). La première version publiée d'une
+      majeure promet 3 ans (à 31 jours près en deçà), toute la majeure porte la date (422 MAINTENANCE_NON_CONFORME |
+      MAINTENANCE_DIVERGENTE) ; l'agent dit figée l'instance dont le jour scellé dépasse miseAJour de la licence (jamais la
+      plateforme) et n'y promeut que les correctifs critiques de sa version, majeure maintenue (attente VERSION_FIGEE) ; la
+      centrale ne pousse à une instance figée ni correctif non critique ni cible plus haute (409 VERSION_FIGEE) et prévient
+      le DG et Money Vibes 90 jours avant la fin de maintenance (alerte FIN_DE_MAINTENANCE, modèle fin-de-maintenance
+      demandé à D, HORS_PERIMETRE rejoué). Node 25 : 833, 190, 162 ; mutation 3/3, 16/16, 24/24 ; sans Docker.
+      D-1195-1 → 10. Lot 8 de B, n° 29. Suivante : STORY-1196. NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"
