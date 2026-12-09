@@ -463,6 +463,21 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **28 — STORY-1194 (09/12) — faite** : le correctif s'applique seul à 72 heures (EPIC-152, FR-19 ; AD-31, AD-32).
+    - **centrale #10** (`dev` **`5477d5f`**, `headRefOid` `0cf4b71`), **agent #9** (`dev` **`6139280`**, `headRefOid`
+      `a44a279`, **`agent-0.7.0`**, copie `contrats-agent-v1.5`) ; arbres identiques ; fiche et annonce avant le code :
+      stories **#1387**.
+    - Centrale : échéance = `prevenuLe` + 72 h ; un seul report (≤ 7 j, avant l'échéance ; route d'opérateur `POST
+      …/correctifs/annonces/{id}/report`) ; à l'échéance, le tour impose cible et fenêtre `[échéance, + 30 j[` (reposées
+      tant que le correctif n'est pas en service ; jamais à un agent < 0.7.0 ; aucune vague) ; appliqué / revenu lus au
+      rapport ; `403 APPELANT_HORS_PERIMETRE` ⇒ `HORS_PERIMETRE`, rejoué. Agent : `correctifs` déposés ; retour au niveau
+      de correctif courant ; un correctif ne déplace pas la version d'avant ; en gel, correctif déposé par
+      `CORRECTIF_PAR_FICHIER` sans fenêtre ; abandon `CIBLE_CHANGEE` d'un plan qui attend sa date.
+    - **Preuves** : Node 25 centrale 150/150, agent 177/177 ; `typecheck` verts ; mutations 26/26 et 22/22 (quatre survivants
+      tués par des cas ajoutés). Sans Docker : **verrou non pris**. Fusion sur preuves locales (commentaires sur #10 et #9).
+    - Décisions D-1194-1 → 12 ; **D-1194-11** : l'horloge ne part que de `prevenuLe` ; sans le modèle de D, rien ne
+      s'applique seul (risque nommé). Demande à D (`correctif-securite`, 1193) toujours ouverte : notification `dev`
+      `087ac2a`. Rituel : aucune demande neuve à B.
   - **27 — STORY-1193 (09/12) — faite** : l'artefact de correctif, sans migration (EPIC-152, FR-19 ; AD-30, AD-31).
     - **plateforme #50** (`dev` **`f7957f0`**, `headRefOid` `74eb945`, étiquette **`contrats-agent-v1.5`**), **centrale #9**
       (`dev` **`a7c01ef`**, `headRefOid` `26ef7d1`) ; arbres identiques ; annonce, fiche et demande à D avant le code :
@@ -2167,6 +2182,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-09, STORY-1194 — LIVRÉ** (centrale #10 `dev` `5477d5f` ; agent #9 `dev` `6139280`, `agent-0.7.0`) : conforme à
+  l'annonce ci-dessous ; le tour des correctifs rend aussi `horloges`. **A**, **C**, **D** : rien de neuf.
 - **2026-12-09, STORY-1194 (lot 8, n° 28) — le correctif s'applique seul à 72 heures, annoncée AVANT le code** (fiche
   `stories/STORY-1194.md`, D-1194-1 → 12). **Interne au moteur (B)** : aucun fait Kafka, aucun manifeste de module, aucun
   droit, rien au catalogue, **aucun contrat de `prospera-plateforme`** (l'agent recopie `contrats-agent-v1.5`).
@@ -2984,6 +3001,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **`assert.deepEqual(x, [])` rétrécit le type de `x` en `never[]`** (STORY-1194) : TypeScript tient `deepEqual` pour une
+  assertion de type ; un `x.includes('…')` plus loin ne compile plus (`tsc`), alors que `node --test` passe. Écrire
+  `assert.equal(x.length, 0)`.
+- **Une suite de mutation sur un poste partagé** (STORY-1194) : 3 à 4 minutes par mutant de l'agent (22 mutants, plus d'une
+  heure) ; ne pas toucher au fichier de tests pendant la passe, ajouter les cas après, puis rejouer les seuls survivants.
 
 - **Ajv strict et les sous-schémas conditionnels** (STORY-1193) : `strictRequired` veut chaque propriété de `required`
   définie dans le même sous-schéma (`then: { required: ['x'], properties: { x: true } }`), `strictTypes` veut `type` dans un

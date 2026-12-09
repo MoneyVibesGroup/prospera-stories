@@ -991,6 +991,20 @@ reserved_ranges:
       par instance (ticket d'appel), envoie l'e-mail au DSI et à Money Vibes (correctif-securite, demandé à D), date
       prevenuLe et le rend dans la réponse du contact à un agent ≥ 0.7.0. Node 25 : 831, 139 ; mutation 18/18 et 19/19 ;
       sans Docker. D-1193-1 → 9. Lot 8 de B, n° 27. Suivante : STORY-1194. NON SLOTTÉE.
+  - range: "STORY-1194"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 28 — le correctif s'applique seul à 72 heures (EPIC-152, FR-19, 8 points) : centrale-service (horloge, report, imposition), agent-instance (0.7.0 : correctifs, retour au niveau courant, gel par fichier)"
+    source_doc: "prospera-stories/stories/STORY-1194.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-09 — centrale #10 (dev 5477d5f), agent #9 (dev 6139280, agent-0.7.0, copie contrats-agent-v1.5) ;
+      fiche et annonce avant le code (stories #1387). Échéance = prevenuLe + 72 h ; un seul report de 7 jours au plus,
+      avant l'échéance ; à l'échéance la centrale impose la cible et la fenêtre (reposées tant que le correctif n'est pas en
+      service, hors vagues, agent ≥ 0.7.0) ; essai, promotion, retour automatique par le plan de l'agent ; un retour arrière
+      relance la version d'avant au niveau de correctif courant ; en gel, un correctif déposé passe par
+      CORRECTIF_PAR_FICHIER. Sans le modèle correctif-securite de D, l'envoi est HORS_PERIMETRE, rejoué, et l'horloge ne
+      part pas (D-1194-11). Node 25 : 150, 177 ; mutation 26/26 et 22/22 ; sans Docker. D-1194-1 → 12. Lot 8 de B, n° 28.
+      Suivante : STORY-1195. NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"
