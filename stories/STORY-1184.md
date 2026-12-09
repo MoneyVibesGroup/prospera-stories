@@ -1,8 +1,9 @@
 # STORY-1184 : les prospects du cabinet, jusqu'au dossier ouvert
 
-Status: in-progress — **partie 1** (le cycle du prospect et l'ouverture du dossier) annoncée avant le code le 2026-12-08 ;
+Status: in-progress — **partie 1** (le cycle du prospect et l'ouverture du dossier) **fusionnée le 2026-12-09**
+(cabinet #12, `dev` `c11a004`) ;
 **partie 2** (la proposition devient une mission de 1089, « gagné » rattache la mission) **en attente de C** (suite de
-STORY-1089, D-1089-28 → 34, branche `MNV-1089-prospect` ; SHA `dev` à la fusion) — lot 8 de D, n° 13
+STORY-1089, D-1089-28 → 34, **fusionnée** : cabinet #10, `dev` `a66b7a9`) — lot 8 de D, n° 13
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 13. « Fini quand » : prospect, origine, étape, prochaine
 action et sa date ; une proposition devient une mission de 1089 ; « gagné » ouvre le dossier client par la route
@@ -230,3 +231,38 @@ rebase sur `origin/dev` avant la fusion).
 - Faits `prospect.*` (D-1184-11) ; rappel des actions du jour par notification (FE-175 écart 7) ; changement de
   responsable ; import d'une liste de contacts ; honoraires attendus par étape ; calendrier des jours fériés pour le
   prochain jour ouvré ; effacement des prospects avec l'organisation (routes d'instance « à créer » du manifeste).
+
+## Livré — partie 1 (2026-12-09)
+
+- **prospera-cabinet-service #12** (`dev` `c11a004`), qui remplace #9 (sa branche ne se rebasait plus sans conflit sur
+  `src/socle/invariants.spec.ts` après STORY-1266 ; push forcé exclu) : dossier `src/modules/prospects/` (domaine pur,
+  `ProspectsService`, `ProspectsController` : 10 routes sous `/api/v1/cabinet/prospects`, adaptateur HTTP de
+  `dossier-service` : `POST /api/v1/dossiers` puis l'affectation, avec le jeton de l'associé ; port des lettres : partie 1,
+  409 `LETTRE_NON_SIGNEE`). Communs annoncés (#1372) : `app.module.ts`, `modules-heberges.ts` (`prospects: 'missions'`),
+  `invariants.spec.ts`, manifeste `missions` 0.6.0 vendu à l'octet (`ORIGINE.json`), `configuration.ts`,
+  `env.validation.ts` (`DOSSIER_SERVICE_URL`, `DOSSIER_DELAI_MS`), `.env.example`, `README.md`. Collection
+  `prospects_fiches` ; aucune dépendance, Dockerfile, migration ni fait.
+- **auth-service #70** (`dev` `2a026ab`) : `missions:prospect:gerer` (tous les rôles du cabinet), `missions:prospect:superviser`
+  (associé), hors du jeton.
+- **→ B** : recopie du manifeste `missions` 0.6.0 au catalogue — **servie** par B : platform-catalog-service #139 (`dev`
+  `38ebe58`, depuis stories `main` `1095098`), journal de B #1391. **→ C** : prévenu (manifeste, droits).
+- **Partie 2** (proposition = mission de prospect, « gagné » rattache la mission par `rattacherAuDossier`) : le contrat de C
+  est fusionné (cabinet #10, `a66b7a9`) ; elle se code dans une session neuve (AC-8 → 12).
+
+## Preuves — partie 1
+
+- Node 25 : unitaires prospects + invariants 40/40, lint 0, tsc 0, mutations pures 55/55 ; Node 24 (Docker) : unitaires 39 suites 478/478, e2e prospects 12/12, toutes les e2e 7 suites 63/63, tsc 0, build 0, `cabinet-service` sain (§1.5 : runtime + compose grp-d, /health 200, 401 sans jeton, 0 secret aux journaux) ; mutations du service 45/45 (43/46, deux cas e2e de plus, une équivalente nommée).
+- CI GitHub absente du dépôt ; règle du 09/12 : étapes du workflow jouées sur le poste, commentaire « Preuves locales (sans
+  CI GitHub) » sur la PR. Fusion `gh pr merge 12 --rebase --delete-branch` ; arbre de `dev` = arbre prouvé (`d76904d`).
+- Verrou Docker pris par scripts autonomes (trap : rendu à zéro conteneur `grp-d`), rendu à 14:05, 14:35 et à la fin de la
+  reprise ; aucun message de verrou.
+
+## Pièges — partie 1
+
+- **Une PR dont la base bouge deux fois** (1266 puis la suite de 1089) : sans push forcé, la branche d'origine ne se
+  rebase plus côté GitHub au premier conflit ; une branche neuve (`MNV-1184-p1`) et une PR neuve, l'ancienne fermée en
+  la nommant.
+- **Quatre groupes sur un verrou** : deux attentes de plus de 2 h perdues (boucle de 240 × 30 s) ; la boucle se borne
+  par `TENTATIVES`/`ATTENTE` (1440 × 10 s).
+- **Une passe de mutations interrompue** laisse la mutation en cours écrite dans le fichier : `git status` avant toute
+  reprise, `git checkout --` du fichier, puis `--depuis=N`.
