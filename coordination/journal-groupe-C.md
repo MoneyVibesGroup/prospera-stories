@@ -703,6 +703,14 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-09, STORY-1230 (lot 9 n° 5, EPIC-283) — `bilan-service` et `balance-service`, annoncé AVANT le code.** Un
+  paquet neuf, `sycebnl@1.0` (famille « associations et ordres professionnels »), de la forme de `ReferentielPackage`
+  (aucun champ neuf) : plan de 1 130 comptes, postes du bilan et du compte de résultat du JO, table de passage officielle
+  (p. 395-396), statut `amorce`. Servi par `GET /api/v1/referentiels` (une entrée de plus) ; `FamilleReferentiel` gagne
+  `SYCEBNL`. Recopie à l'octet dans `balance-service` (registre seul : ni tag ni pont, c'est STORY-1231). Aucune route,
+  aucun DTO, aucun topic. Fiche : `stories/STORY-1230.md`. **→ B** : demande « a » à la fusion (le plan dans la
+  comptabilité).
+
 - **2026-12-08, FE-179 — annoncé AVANT le code : aucun contrat changé, un consommateur de plus.** L'app du cabinet
   lit `GET /api/v1/etat-publie/{organisationId}` du catalogue et ne lit plus `GET /api/v1/catalog/entitlements/{org}`.
   Elle garde une **copie épinglée** de `contrat/etat-publie.openapi.json` et de `contrat/matrice-etats.json`
@@ -759,6 +767,14 @@ seulement.
 > (§ « ⚠ Contrats »).
 
 ## Questions à l'utilisateur ou au PO
+
+- **❓ 2026-12-09 — STORY-1230 : les comptes des projets (`46`, `702`), les virements internes (`58`) et la classe 9 dans le
+  paquet des associations ?** Absents du tableau de correspondance des associations (JO p. 395-396). **Choix par défaut
+  appliqué (Q-PO-1230-1) : hors table, nommés** parmi les comptes non mappés s'ils portent un solde ; le cabinet peut les
+  ranger par une surcharge. Les projets ont leur table à STORY-1234, la classe 9 sa note à STORY-1264.
+- **❓ 2026-12-09 — STORY-1230 : le total `XA` du compte de résultat des associations.** Le JO imprime « Somme RA à RG »,
+  qui oublie `RH` (reprises, compte 79) ; recopié tel quel, le résultat `XE` serait faux dès qu'une reprise de fonds
+  existe. **Choix par défaut appliqué (Q-PO-1230-2) : `XA` = `RA` → `RH`**, dit dans la mise en garde du paquet.
 
 - **✅ 2026-12-08 — PRA-07 : maquette validée par l'utilisateur le 08/12** (ruban « Mode démo » sous PROSPERA, préfixe du titre sur téléphone, bandeaux rouge, ambre et orange ; version `1796747456-0e80`). ~~À valider~~ : (règle « Maquette d'abord »). Vue
   « Coque · bandeaux et essai » du prototype cumulatif, Artifact https://claude.ai/artifact/FEn4wbM4pYPJYJ3uqLoBgp
