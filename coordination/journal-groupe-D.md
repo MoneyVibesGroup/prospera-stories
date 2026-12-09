@@ -559,6 +559,16 @@
   - **Demandes** : → B « ag » servie (#57, `82fbbb2`) ; → B « af » (1204, lot de factures) servie (#58, `b88ed6d`).
   - **Suivante : STORY-1206** (les écritures récurrentes du dossier, `_wt-d-compta`).
 
+- **STORY-1206** ✅ — les écritures récurrentes du dossier (`prospera-comptabilite-service`, dossier de D
+  `src/automatisation`, worktree `_wt-d-compta`) : comptabilité **#60** (`dev` **`ec80295`**) ; fiche
+  `stories/STORY-1206.md` (D-1206-1 → 12), annoncée avant le code (#1379) ; manifeste 0.24.0 recopié dans
+  prospera-stories (#1381). Modèles `FIXE` ou `EMPRUNT` au dossier ; passage du planificateur à l'exercice (une
+  proposition par modèle et par mois, réservée avant la saisie de B, reprise sans doublon) ; `PERIODE_CLOSE` refusée
+  puis reportée d'un geste.
+  - **Preuves** : voir la fiche (Node 25, mutations 88/88, Node 24 et socle, compose) ; sans CI GitHub (facturation).
+  - **Demandes** : → B recopie du manifeste `comptabilite` 0.24.0 — ouverte ; → A information FE-172 — ouverte.
+  - **Suivante : STORY-1207** (la lecture d'une pièce par le modèle de langage, `document-service`).
+
 - **STORY-1182** ✅ — la facture au temps passé (`prospera-cabinet-service`, sous-dossier `src/modules/temps/facturation/`
   sous la garde de `missions` ; worktree `_wt-d-cabinet` gardé pour 1183 → 1184) : cabinet **#6** (`dev` **`a95f129`**) ;
   fiche `stories/STORY-1182.md` (D-1182-1 → 11), annoncée avant le code (#1339, manifeste `missions` 0.4.0). Le temps
@@ -1257,6 +1267,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ B (2026-12-09, STORY-1206) : recopie du manifeste `comptabilite` 0.24.0 au catalogue (deux lectures
+  `GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes[/{modeleId}]` ; droits inchangés ; `dev` `ec80295`) — ouverte.**
+- **→ A (2026-12-09, STORY-1206, information FE-172) : les routes des écritures récurrentes, le passage à appeler à
+  l'ouverture de l'Atelier et du Brouillard (`POST …/exercices/{e}/ecritures-recurrentes/propositions`), la proposition
+  `REFUSEE` `PERIODE_CLOSE` et son report d'un geste (`reporter: true`) ; types depuis l'OpenAPI vivant — ouverte.**
 - **→ C (2026-12-09, STORY-1184 partie 2) : `vueMission` expose l'état du dernier lien d'acceptation — ouverte, non
   bloquante.** `lien: { statut: ACTIF | UTILISE | ANNULE | BLOQUE, expireLe } | null` dans la vue de la mission (prospect
   et dossier). D garde en attendant sa copie du lien rendu à l'envoi et au nouveau lien (D-1184-17) : un lien bloqué
@@ -2143,7 +2158,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   annonce ⇒ C prévenu ; recopie au catalogue → B après la fusion. `ProspectsModule` importe `MissionsModule` et appelle
   `MissionsService` exporté : **rien dans `src/modules/missions/`**. Aucune dépendance, Dockerfile, migration. Fiche
   `stories/STORY-1184.md`.
-- **ANNONCÉ (2026-12-09, STORY-1206, avant le code)** — `prospera-comptabilite-service` (fichiers de B, D-L8-1 ; le
+- **FUSIONNÉ (2026-12-09 : comptabilité #60 `ec80295`), conforme à l'annonce ; ANNONCÉ (2026-12-09, STORY-1206, avant le code)** — `prospera-comptabilite-service` (fichiers de B, D-L8-1 ; le
   dossier `src/automatisation` est à D), branche `MNV-1206` : `src/module.manifest.ts` et `src/module.manifest.spec.ts`
   (**0.24.0** : deux lectures `GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes[/{modeleId}]` ; aucun droit,
   aucun fait), `src/instance/effacement/plan-d-effacement.ts` (deux collections neuves effacées avec l'organisation),
@@ -2589,7 +2604,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `PROPOSITION`. L'ouverture du dossier rattache la mission signée (`rattacherAuDossier`, `missions.mission.signee@1`
   chez C) et rend `rattachement: FAIT | A_REFAIRE` (refait par l'appel suivant). Manifeste 0.7.0 → B (recopie). → A
   (FE-175) : information.
-- **ANNONCÉ (2026-12-09, STORY-1206, avant le code) — les écritures récurrentes du dossier** (fiche
+- **PUBLIÉ (2026-12-09 : comptabilité #60 `ec80295`), conforme à l'annonce ; ANNONCÉ (2026-12-09, STORY-1206, avant le code) — les écritures récurrentes du dossier** (fiche
   `stories/STORY-1206.md`, « Contrat », D-1206-1 → 12) : modèles sous `/api/v1/dossiers/{d}/ecritures-recurrentes`
   (`GET`, `GET /{modeleId}` sous `comptabilite:dossier:consulter` ; `POST`, `PATCH /{modeleId}`, `POST /{modeleId}/
   suspension|reprise|arret` sous `comptabilite:ecriture:saisir`) ; nature `FIXE` (lignes équilibrées) ou `EMPRUNT`
@@ -3310,6 +3325,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Pièges rencontrés
 
+- **STORY-1206 (09/12)** : (1) **mutations tuées par leur `timeout`** : le mutant en cours reste appliqué ; restaurer
+  au commit, rejouer à partir du mutant coupé. (2) **`docker run -i` sous `timeout`** : le conteneur survit au client ;
+  le nommer et le `rm -f`. (3) **jonction `node_modules` dans un worktree temporaire** : `git worktree remove` la suit
+  et efface la cible ; `rmdir` de la jonction d'abord. (4) **compte « sans racine » de socle** : `999999` a la
+  racine `99` au plan SN (modèle créé, dix tests en cascade) ; prendre `801100`.
 - **STORY-1205 (08/12)** : (1) **coder contre une signature demandée à B** : copie locale non committée de la signature,
   commit des seuls fichiers de D, puis rebase sur le SHA de B avant les preuves finales. (2) **Un nom de DTO déjà pris**
   dans un autre module : la garde OpenAPI des homonymes rougit ; renommer.
