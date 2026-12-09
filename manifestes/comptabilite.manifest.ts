@@ -245,7 +245,9 @@ export const MANIFESTE_COMPTABILITE = {
   // (`comptabilite:regle:gerer` : les règles d'un dossier, associé et collaborateur ; `comptabilite:regle-cabinet:gerer` :
   // celles du cabinet, associé seul), quatre routes de lecture (les règles du cabinet, une règle du cabinet, les règles
   // d'un dossier, une règle d'un dossier). Aucun fait.
-  version: '0.23.0',
+  // 0.24.0 (2026-12-09, STORY-1206, D) : les écritures récurrentes du dossier — deux routes de lecture (les modèles du
+  // dossier, un modèle et ses propositions). Aucun droit neuf (gestes sous `comptabilite:ecriture:saisir`), aucun fait.
+  version: '0.24.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -405,6 +407,8 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/cabinet/regles-d-affectation/{numero}', // STORY-1203 : une règle du cabinet et ses versions
     'GET /api/v1/dossiers/{dossierId}/regles-d-affectation', // STORY-1203 : les règles du dossier, et celles du cabinet
     'GET /api/v1/dossiers/{dossierId}/regles-d-affectation/{numero}', // STORY-1203 : une règle du dossier et ses versions
+    'GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes', // STORY-1206 : les modèles d'écritures récurrentes du dossier
+    'GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes/{modeleId}', // STORY-1206 : un modèle et ses propositions
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
