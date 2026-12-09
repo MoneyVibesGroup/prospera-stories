@@ -1,0 +1,108 @@
+# STORY-1265 : Les exigences des banques publiées par la console — la route que `bilan-service` sert à AP-50
+
+Status: ready-for-dev — fiche écrite le 2026-12-09 par une sous-session du groupe C, **avant le code**.
+
+**Épic :** EPIC-266 (`epics-services-cabinet-2026-11-18.md`, lot F1, AP-50). **Points :** 3. **Rempart :** R4. **Lot :** 9
+(plan §5.3, n° 7).
+**Dépôt :** `bilan-service` (module `financement`, dossier `exigences`).
+**Débloque :** AP-50 (A : l'écran de la console, « après 1265 » au plan §3.2), par le relais du BFF `admin-panel` (B).
+
+**Sources :** `frontend-stories/AP-50.md` (maquette validée le 30/11, routes proposées, refus nommés, écarts 1 → 9) ;
+EPIC-266, AP-50 AC-1 → AC-10 (amendement du 21/11) ; STORY-1085 (le port `SourceDesExigencesBancaires`, D-1085-1 → 4,
+la version 1.0 publiée par bilan, D-L8-3) ; STORY-1105 (un dossier garde la version lue à l'ajout de la banque).
+
+## Pourquoi
+
+Le cabinet lit ce que chaque banque exige dans la version 1.0 que `bilan-service` porte dans son code depuis STORY-1085.
+Money Vibes ne peut rien y changer sans une livraison : une validité, une décote, une banque de plus. AP-50 donne à la
+console l'écran qui modifie et publie ces exigences ; il lui faut une route. Le plan (§5.3) la met là où la donnée est
+lue : `bilan-service` sert le brouillon, la publication datée et sourcée, les différences et la relecture, et le dossier
+de financement lit la version en vigueur sans changer d'appel.
+
+## Décisions retenues par défaut (contestables)
+
+- **D-1265-1 — `bilan-service` sert la route, pas le catalogue.** AP-50 (écart 1) demandait au catalogue (B) un type de
+  référentiel « données » ; le plan §5.3 confie la route à C, dans le service qui lit la donnée. Le catalogue n'est pas
+  touché ; le BFF `admin-panel` relaie (**→ B**).
+- **D-1265-2 — Les routes**, sous `/api/v1/admin/referentiels/exigences-bancaires-uemoa` :
+  `GET` (en vigueur, programmée, brouillon et son nombre de changements, liste des versions) ; `GET /versions/{version}`
+  (le contenu d'une version) ; `PUT /brouillon` (le contenu entier : exigences, banques, garanties, seuils, avec la
+  `revision` lue) ; `DELETE /brouillon` ; `POST /versions` (`source`, `dateEffet` : publie le brouillon) ;
+  `GET /versions/{version}/differences` (avec la précédente) ; `POST /versions/{version}/relecture` (`banque`, `date`).
+- **D-1265-3 — Les droits de la plateforme, lus dans `perms[]` du jeton** (patron de `parrainage:gerer`, STORY-1208) :
+  lire = `catalog:read` ou `exigences-bancaires:publier` ; écrire = `exigences-bancaires:publier`. Sans le droit : 403
+  `DROIT_INSUFFISANT` (le droit nommé dans `details`). Ces droits ne sont donnés qu'aux rôles de la plateforme : pas de
+  porte d'organisation en plus. **→ D** : ajouter `exigences-bancaires:publier` aux droits de la plateforme d'auth
+  (administrateur plateforme et opérateur catalogue). **→ B** : recopie de `permission.enum.ts`, relais du BFF.
+- **D-1265-4 — La 1.0 reste dans le code** (publiée le 01/12, D-L8-3) ; les versions suivantes vont en base
+  (`exigences_bancaires_versions`), **figées** : aucune route ne réécrit une version publiée.
+- **D-1265-5 — Le numéro** : la dernière version publiée, mineur + 1 (1.0 → 1.1 → 1.2). Index unique sur le numéro :
+  deux publications simultanées ⇒ une seule passe, l'autre 409 `CONFLIT_CONCURRENT`.
+- **D-1265-6 — Publier** : date d'effet **au plus tôt demain** (horloge de référence), une seule version programmée à la
+  fois, une source de 3 à 500 caractères pour toute la publication (AP-50, questions 3 et 5). Refus :
+  `EXIGENCES_RIEN_A_PUBLIER` (aucun brouillon, ou identique à la version en vigueur ou programmée),
+  `EXIGENCES_SANS_SOURCE`, `EXIGENCES_DATE_PASSEE`, `EXIGENCES_VERSION_DEJA_PROGRAMMEE`. La publication efface le
+  brouillon.
+- **D-1265-7 — Un seul brouillon**, partagé par les opérateurs ; il part de la version la plus récente (programmée,
+  sinon en vigueur) que l'écran envoie modifiée. `revision` : 0 pour le créer, puis celle lue ; une autre ⇒ 409
+  `CONFLIT_CONCURRENT` (deux opérateurs n'écrasent pas l'un l'autre).
+- **D-1265-8 — Le contenu se vérifie entier** (au `PUT` et à la publication) : codes uniques, groupes, profils, règles
+  par relation et conditions de STORY-1085 ; libellé de 3 à 300 caractères ; `validiteMois` nul ou de 1 à 60 ; banques
+  aux codes uniques, chacune avec des exigences connues ; garanties aux types uniques, décote de 0 à 100 ou formule
+  `PATRIMOINE` ; seuils : les 13 de la 1.0, nombres de 0 à 1 000. La banque générique `UEMOA_GENERIQUE` reste,
+  générique, seule de son espèce : sinon `EXIGENCES_BANQUE_GENERIQUE`. Toute autre faute : `EXIGENCES_VALEUR_HORS_LIMITES`
+  avec le chemin de la valeur. **Seuils propres à une banque** (AP-50 §5, « Fixer pour cette banque ») : un champ
+  facultatif `seuils` par banque, des clés de la générique ; absent, la banque reprend la générique.
+- **D-1265-9 — Les différences, en phrases** (AP-50 §1) : banque ajoutée ou retirée, pièce ajoutée ou retirée d'une
+  banque, exigence ajoutée, retirée ou changée (libellé, bloquante, profils, règle d'une relation, condition, validité),
+  décote d'une garantie, seuil de la générique ou d'une banque. Chaque ligne : `chemin`, `phrase`, `avant`, `apres`.
+- **D-1265-10 — La relecture** (AP-50 §6, question 4) : une banque (2 à 120 caractères) et une date (pas dans le futur),
+  une seule fois par version (`EXIGENCES_DEJA_RELUE`), qui la note et quand. La 1.0 se relit aussi. Une version relue
+  perd la mention « à relire par une banque » ; une nouvelle version naît « à relire ».
+- **D-1265-11 — La lecture par le dossier ne change pas d'appel** : le port `SourceDesExigencesBancaires` (`enVigueur`,
+  `lire`) lit la 1.0 du code et les versions en base ; la version programmée n'est jamais en vigueur avant sa date ; un
+  dossier garde la version lue à l'ajout de la banque (STORY-1105, inchangé).
+- **D-1265-12 — La trace** : la version porte qui l'a publiée et quand, sa source ; le brouillon, qui l'a modifié et
+  quand ; la relecture, qui l'a saisie et quand.
+
+## Critères d'acceptation
+
+1. **Étant donné** un porteur de `catalog:read` **quand** il lit la route **alors** il voit la 1.0 en vigueur (« à relire
+   par une banque »), aucune programmée, aucun brouillon ; sans aucun des deux droits : 403 `DROIT_INSUFFISANT`.
+2. **Étant donné** un porteur de `catalog:read` seul **quand** il écrit le brouillon, publie ou relit **alors** 403.
+3. **Brouillon** : `PUT` avec `revision` 0 le crée (revision 1) ; une seconde écriture avec la revision 0 ⇒ 409 ; la
+   lecture donne son nombre de changements avec la version de départ.
+4. **Contenu** : retirer la banque générique, lui ôter `generique`, ou en déclarer une seconde ⇒
+   `EXIGENCES_BANQUE_GENERIQUE` ; une validité de 0 ou 61 mois, une décote de 101 %, une exigence de banque inconnue, un
+   code en double, un seuil manquant ou négatif ⇒ `EXIGENCES_VALEUR_HORS_LIMITES` avec le chemin.
+5. **Publier** : la validité de l'attestation CNSS passée de 3 à 6 mois, source donnée, effet demain ⇒ la version 1.1,
+   programmée, « à relire » ; le brouillon a disparu ; une seconde publication avant son effet ⇒
+   `EXIGENCES_VERSION_DEJA_PROGRAMMEE` ; sans source, date du jour, brouillon absent ou identique ⇒ les refus nommés.
+6. **En vigueur** : la veille de sa date d'effet, le dossier lit la 1.0 ; le jour même, la 1.1 (`enVigueur`) ; `lire('1.0')`
+   et `lire('1.1')` rendent chacune la sienne ; une version inconnue ⇒ `null` (rien ne change pour STORY-1085).
+7. **Différences** : celles de la 1.1 avec la 1.0 = une ligne, « La validité de « Attestation CNSS » passe de 3 mois à
+   6 mois. » ; une banque ajoutée, une décote et un seuil changés en donnent chacun une.
+8. **Relecture** : « BOA Togo », hier ⇒ la version n'est plus « à relire » ; une seconde ⇒ `EXIGENCES_DEJA_RELUE` ; une
+   date future ⇒ `EXIGENCES_VALEUR_HORS_LIMITES` ; une version inconnue ⇒ 404 `VERSION_INTROUVABLE`.
+9. **Figée** : aucune route ne réécrit le contenu d'une version publiée (balayage des routes du contrôleur).
+
+## Contrat (annoncé avant le code, journal de C « ⚠ Contrats »)
+
+Sept routes neuves sous `/api/v1/admin/referentiels/exigences-bancaires-uemoa` (D-1265-2), leurs DTO et leurs refus,
+au snapshot OpenAPI de `bilan-service`. Le port de lecture et les routes du dossier ne changent pas. Aucun topic.
+**→ D** : le droit `exigences-bancaires:publier` dans auth (D-1265-3). **→ B** : relais du BFF `admin-panel` et recopie
+du droit dans `permission.enum.ts` du catalogue.
+
+## Hors périmètre
+
+L'écran (AP-50, A), le relais du BFF (B), le droit dans auth (D) ; la notification des cabinets quand une exigence
+change ; l'import d'un fichier ; l'historique des relectures par banque (une seule par version) ; les règles de
+crédibilité des hypothèses (STORY-1111, non éditables).
+
+## Preuves attendues
+
+Specs du domaine (vérification du contenu, différences, numéro, dates), du magasin (schéma réel, index unique), du
+service (brouillon, publication, relecture, en vigueur) et du port ; e2e de la route (Supertest, vrais gardes, modèles
+doublés) : droits, refus, parcours « modifier, publier, relire » ; snapshot OpenAPI régénéré ; lint, typecheck, build,
+suites unitaires et e2e entières ; mutations à la main sur les règles. Sans pile Docker : aucune dépendance, aucun
+module de démarrage ni Dockerfile ne change (§1.5).

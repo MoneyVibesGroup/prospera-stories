@@ -288,6 +288,13 @@ seulement.
   `balance-service` refuse un dossier EBNL en `409 REFERENTIEL_NON_HABILITE`. Non bloquante pour le code.
 - **⏸ Geste de l'utilisateur (STORY-1231)** : le dépôt de la version `sycebnl@1.0` au catalogue et son **octroi** aux
   cabinets qui tiennent des EBNL.
+- **→ D (2026-12-09, STORY-1265 et 1266) : auth-service — deux droits de plateforme, `exigences-bancaires:publier` et
+  `modele-lettre:publier`** (dans `perms[]`, comme `parrainage:gerer` en 1208), donnés à l'administrateur plateforme et
+  à l'opérateur catalogue (AP-50 et AP-52, question 2). Sans eux, la console lit (`catalog:read`) mais ne publie rien.
+- **→ B (2026-12-09, STORY-1265 et 1266) : le BFF `admin-panel` relaie les sept routes de chaque famille**
+  (`/api/v1/admin/referentiels/exigences-bancaires-uemoa` de `bilan-service`, `/api/v1/admin/referentiels/modele-lettre-mission`
+  de `prospera-cabinet-service`) avec le jeton de l'opérateur, et recopie les deux droits dans `permission.enum.ts` du
+  catalogue. Sert AP-50 et AP-52 (A).
 
 - **→ D (2026-12-02, STORY-1208) : auth-service — le droit de plateforme `parrainage:gerer`** (équipe commerciale de
   la console, dans `perms[]`) — ✅ **servie** (auth #66, `dev` `5173e39`, 02/12 ; docs #1278, `main` `b05f289`) : rôle
@@ -725,6 +732,22 @@ seulement.
   **→ A** : le front consomme `TypeEntite` (et `FormeJuridique`, `ReferentielComptable`) par les types générés depuis
   `openapi.json` de `dossier-service` : des valeurs de plus, un `switch` exhaustif ne compilera plus sans elles.
   **→ B** : demande « b » ; `dossier-service` rendu à la fusion.
+
+- **2026-12-09, STORY-1265 (lot 9 n° 7, EPIC-266) — `bilan-service`, annoncé AVANT le code.** Sept routes neuves pour la
+  console (AP-50), sous `/api/v1/admin/referentiels/exigences-bancaires-uemoa` : `GET` (en vigueur, programmée,
+  brouillon, versions), `GET /versions/{version}`, `PUT` et `DELETE /brouillon`, `POST /versions` (`source`,
+  `dateEffet`), `GET /versions/{version}/differences`, `POST /versions/{version}/relecture` (`banque`, `date`). Droits de
+  plateforme lus dans `perms[]` : `catalog:read` (lire), `exigences-bancaires:publier` (écrire). Refus nommés
+  `EXIGENCES_*`, `CONFLIT_CONCURRENT`, `DROIT_INSUFFISANT`. Le port lu par le dossier (STORY-1085) et les routes du
+  dossier ne changent pas. Aucun topic. Fiche : `stories/STORY-1265.md`.
+
+- **2026-12-09, STORY-1266 (lot 9 n° 8, EPIC-268) — `prospera-cabinet-service`, annoncé AVANT le code.** Sept routes
+  neuves pour la console (AP-52), sous `/api/v1/admin/referentiels/modele-lettre-mission`, de la même forme que 1265
+  (relecture : `par`, `date`) ; droits `catalog:read` et `modele-lettre:publier` dans `perms[]` (la stratégie JWT
+  projette désormais `perms`). Refus `LETTRE_*` (ceux de STORY-1089 et `LETTRE_SANS_SOURCE`, `LETTRE_DATE_PASSEE`,
+  `LETTRE_RIEN_A_PUBLIER`, `LETTRE_VERSION_DEJA_PROGRAMMEE`, `LETTRE_DEJA_RELUE`, `LETTRE_VERSION_INTROUVABLE`).
+  `GET /api/v1/cabinet/modele-lettre` garde sa forme ; `base` y suit la version en vigueur. Manifeste `missions`
+  inchangé ; aucun topic. Fiche : `stories/STORY-1266.md`.
 
 - **2026-12-09, STORY-1230 (lot 9 n° 5, EPIC-283) — `bilan-service` et `balance-service`, annoncé AVANT le code.** Un
   paquet neuf, `sycebnl@1.0` (famille « associations et ordres professionnels »), de la forme de `ReferentielPackage`
