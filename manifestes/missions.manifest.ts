@@ -2,7 +2,7 @@
 // clause C1, amendée le 2026-11-10, le 2026-11-11 et le 2026-11-12).
 // Source : prospera-stories, `manifestes/missions.manifest.ts` (STORY-1089, 2026-12-02 ; 0.2.0 : STORY-1090, 2026-12-02 ; 0.3.0 : STORY-1181
 // de D, 2026-12-08, le temps passé ; 0.4.0 : STORY-1182 de D, 2026-12-08, la facture au temps passé ;
-// 0.5.0 : STORY-1183 de D, 2026-12-08, la rentabilité ; 0.6.0 : STORY-1184 de D, 2026-12-08, les prospects). Le service porteur en garde une
+// 0.5.0 : STORY-1183 de D, 2026-12-08, la rentabilité ; 0.6.0 : STORY-1184 de D, 2026-12-08, les prospects ; 0.7.0 : STORY-1184 de D, partie 2, 2026-12-09, la proposition). Le service porteur en garde une
 // copie à l'octet dans `src/vendor/manifestes/missions.manifest.ts`, gardée par son empreinte (`ORIGINE.json`).
 // Références : prds/prd-services-cabinet-2026-11-18/prd.md (FR-12, FR-13, FR-18, §2.3, NFR-1 → NFR-5, D-SC-7, D-SC-8,
 //              D-SC-9) ; epics-services-cabinet-2026-11-18.md (EPIC-268, lot M1 : STORY-1089, 1090, FE-144, AP-52) ;
@@ -10,7 +10,7 @@
 //              stories/STORY-1090.md (D-1090-1 → 18 : FR-14, FR-15) ; stories/STORY-1181.md (D-1181-1 → 13, EPIC-279, FE-173) ;
 //              stories/STORY-1182.md (D-1182-1 → 10, EPIC-279, FE-174) ;
 //              stories/STORY-1183.md (D-1183-1 → 12, EPIC-279, FE-174) ;
-//              stories/STORY-1184.md (D-1184-1 → 13, EPIC-279, FE-175).
+//              stories/STORY-1184.md (D-1184-1 → 21, EPIC-279, FE-175).
 //
 // Hors manifeste, pour mémoire :
 // - Module porté par le service NEUF `prospera-cabinet-service` (D-SC-7 : le code de M39 est `missions`), dossier
@@ -59,7 +59,11 @@
 //   signée et dossier client ouvert chez dossier-service (`POST /api/v1/dossiers`, jeton de l'associé). Tout membre
 //   (`CAB_ASSOCIE`, `CAB_COLLABORATEUR`, `TENANT_ADMIN`, `TENANT_USER`) gère SES prospects (`missions:prospect:gerer`) ;
 //   `CAB_ASSOCIE` (et `TENANT_ADMIN`) voit et gère tous ceux du cabinet et ouvre le dossier
-//   (`missions:prospect:superviser`). Aucun fait publié (D-1184-11).
+//   (`missions:prospect:superviser`). Aucun fait `prospect.*` (D-1184-11). Partie 2 (0.7.0) : la proposition EST la
+//   mission de 1089 du prospect (portée prospect, D-1089-29 → 34), composée, envoyée et signée sous
+//   `/api/v1/cabinet/prospects/{prospectId}/proposition…` avec les droits de la mission (`preparer`, `envoyer`,
+//   `consulter`) dans la portée du prospect ; « gagné » rattache la mission signée au dossier ouvert
+//   (`missions.mission.signee@1` part alors, déjà publié par le module) ; une lecture de plus (la lettre). Aucun droit neuf.
 // - Factures (FR-14, STORY-1090) : numéro `HON-AAAA-NNNNNN` attribué à l'émission, série par cabinet et par année, sans
 //   trou ; avoirs `AVO-AAAA-NNNNNN` qui citent leur facture ; une facture émise ne se modifie ni ne se supprime (409
 //   `FACTURE_EMISE_IMMUABLE`) ; PDF figé à l'émission (SHA-256). Un avoir au-delà du reste dû laisse un crédit du client,
@@ -74,7 +78,7 @@
 
 export const MANIFESTE_MISSIONS = {
   code: 'missions',
-  version: '0.6.0',
+  version: '0.7.0',
 
   // C1 : aucune dépendance dure. dossier-service est du socle : il n'entre pas dans `depends`.
   depends: [],
@@ -159,6 +163,7 @@ export const MANIFESTE_MISSIONS = {
     'GET /api/v1/cabinet/rentabilite',
     'GET /api/v1/cabinet/prospects',
     'GET /api/v1/cabinet/prospects/{prospectId}',
+    'GET /api/v1/cabinet/prospects/{prospectId}/proposition/lettre',
   ],
 
   // C13, point 7 (chemins vus par le service). À créer.
