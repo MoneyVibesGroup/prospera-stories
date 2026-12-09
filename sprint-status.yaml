@@ -943,6 +943,19 @@ reserved_ranges:
       mutation 20/20 ; pile grp-b : parc, J+8 et envois reçus par un témoin, centrale muette, sonde contre un vrai
       Docker (un essai sur trois sans l'alerte CENTRALE_MUETTE, cause non établie : fiche). D-1191-1 → 11.
       Lot 8 de B, n° 25. Suivante : STORY-1192. NON SLOTTÉE.
+  - range: "STORY-1192"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 26 — désinstaller et réinstaller un module (EPIC-144, FR-39, 5 points) : platform-catalog-service (moteur : désinstallation, réinstallation), admin-panel (relais BFF), prospera-recette (recette comptabilite)"
+    source_doc: "prospera-stories/stories/STORY-1192.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-09 — catalogue #135 (dev f8ce638), BFF #51 (dev 9267c55), recette #42 (dev 0964abc) ; annonce
+      et fiche avant la fusion (stories #1347). POST /api/v1/desinstallations et DELETE de la console : MODULE_REQUIS_PAR
+      nomme les dépendants, la désinstallation garde le droit (REVOKED, configuration et référentiels) et l'état publié
+      passe DESINSTALLE (les gardes refusent) ; une réinstallation par un plan retrouve configuration et référentiels ;
+      PUT sur un module désinstallé : 409 MODULE_DESINSTALLE. Node 25 : catalogue 1932/1933 (3 suites Kafka du poste),
+      BFF 839 ; Node 24 : 1943/1944 ; mutation 17/17 ; socle 10/10 ; recette comptabilite 7/7 sur pile grp-b-recette.
+      D-1192-1 → 13 ; Q-B-L8-4 au PO. Lot 8 de B, n° 26. Suivante : STORY-1193. NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"

@@ -463,6 +463,23 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **26 — STORY-1192 (08/12 → 09/12) — faite** : désinstaller et réinstaller un module (EPIC-144, FR-39, FR-3 ; C9).
+    - **catalogue #135** (`dev` **`f8ce638`**, `headRefOid` `4e4ae8a`), **BFF #51** (`dev` **`9267c55`**, `headRefOid`
+      `9cd6bdf`), **recette #42** (`dev` **`0964abc`**, `headRefOid` `faf2ff0`) ; arbres identiques ; annonce et fiche
+      avant la fusion : stories **#1347**.
+    - `POST /api/v1/desinstallations` (et le `DELETE` de la console pour un module du moteur) : `MODULE_REQUIS_PAR` nomme
+      les dépendants ; le droit reste, `REVOKED`, avec configuration et référentiels ; état publié `DESINSTALLE`, les
+      gardes refusent ; réinstaller par un plan les retrouve (clef dérivée distincte, D-1192-8) ; `PUT` → `409
+      MODULE_DESINSTALLE`. BFF : `POST /api/v1/admin/orgs/{orgId}/desinstallations`, quatre codes relayés.
+    - **Preuves** : Node 25 catalogue 1 932/1 933 (3 suites Kafka du poste), BFF 839/839 et e2e 186/186 ; Node 24
+      1 943/1 944 (`src/openapi.spec.ts` rouge sur `dev` aussi : `test/` absent de l'étage) ; mutation 17/17 ; socle 10/10 ;
+      recette `comptabilite` **7/7** sur pile `grp-b-recette` (désinstaller par le BFF, garde 403, réinstaller, écriture
+      retrouvée). Garde des manifestes contre `main` : `missions` 0.6.0 seul rouge (1184 de C, recopie à venir).
+    - **Verrou Docker** 13:49 → 14:12, 15:15 → 16:15 (pile coupée pendant la construction), constructions par lots
+      17:33 → 18:01, 22:52 → 23:13, 23:16 → 23:19, 23:50 → 23:51, 23:58 → 00:08, recette 00:43 → 00:54 et 00:58 → 01:08
+      (09/12) ; rendu, aucun conteneur `grp-b`. ⚠ Deux reprises de trop (23:19, 00:58 : passe relancée par erreur, sans les
+      3 min ; la seconde avant le tour promis à D). Décisions D-1192-1 → 13 ; Q-B-L8-4 au PO. Aucune demande aux autres
+      groupes.
   - **25 — STORY-1191 (08/12) — faite** : superviser le parc (EPIC-148, FR-16 ; AD-9, AD-10, AD-40, SM-3).
     - **plateforme #48** (`dev` **`8bba39b`**, `headRefOid` `98d43fc`, étiquette **`contrats-agent-v1.4`**) et **#49**
       (`dev` **`7b6fd11`**, `headRefOid` `27d5b06`, étiquette **`contrats-agent-v1.4.1`**, D-1191-11), **agent #8**
@@ -1053,6 +1070,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ A (09/12, STORY-1192) : désinstaller et réinstaller un module (écrans S9 de la console) débloqué** par BFF #51
+  (`dev` `9267c55`) et catalogue #135 (`dev` `f8ce638`) : `POST /api/v1/admin/orgs/{orgId}/desinstallations`
+  (`{ module }` → `201`, `200` au rejeu ; `409` `MODULE_REQUIS_PAR` avec `details.modules`, `MODULE_NON_INSTALLE`,
+  `INSTALLATION_EN_COURS`, `MODULE_NON_DESINSTALLABLE`) ; réinstaller = la route d'installation existante. Types à
+  régénérer.
 - **→ D (08/12, STORY-1191) : `notification-service` — `centrale-service` appelant de la route directe, et le modèle
   `instance-silence`** — **non bloquante, à placer par D**. La centrale prévient le DSI d'une instance et Money Vibes quand
   elle n'a rien reçu d'une instance depuis 7 jours (spine du moteur AD-9, AD-40 ; la seule flèche de la centrale vers la
@@ -2099,6 +2121,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-09, STORY-1192 — LIVRÉ** (catalogue #135 `dev` `f8ce638`, BFF #51 `dev` `9267c55`, recette #42 `dev`
+  `0964abc`) : conforme à l'annonce du 08/12 ci-dessous (route, `DELETE`, `409 MODULE_DESINSTALLE`, relais BFF, quatre
+  codes). Aucun fait, aucun manifeste. **A** : types du BFF à régénérer.
 - **2026-12-08, demande « af » — LIVRÉ** (comptabilité #58, `dev` `b88ed6d`) : conforme à l'annonce ci-dessous. **→ A** :
   régénérer les types (`npm run gen:api`) ; seule la description de `SourceDto.origine` change.
 - **2026-12-08, demande « af » (← D, STORY-1204) — les règles d'affectation avant la mémoire dans le lot de factures,
@@ -2881,6 +2906,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **Le lint en local sur un checkout CRLF cache les vraies erreurs** (STORY-1192) : des milliers de `Delete ␍` noient deux
+  `no-unnecessary-type-assertion` qu'a trouvées le lint Node 24. Filtrer : `npx eslint … | grep -v "␍"`.
+- **Pile de recette sur un poste chargé** (STORY-1192) : `up --build` de onze images ne tient pas dans 28 min (les
+  `npm ci`). Construire d'abord par lots de deux ou trois services (`docker compose build <svc…>`, verrou rendu entre
+  deux), puis `up` + recette sur un cache chaud (~10 min). Un script d'essai de prise du verrou ne se relance pas après
+  « PRIS ».
+- **Une réinstallation n'est pas un rejeu** (STORY-1192) : même demande, même clef dérivée ⇒ le plan d'avant. La clef
+  porte la désinstallation (inchangée sans réinstallation, prouvé par un test).
 - **`format: 'date-time'` dans un contrat lu par Ajv strict sans `ajv-formats`** (STORY-1191) : l'agent et la centrale
   refusent alors de compiler le schéma (« unknown format "date-time" ») ; les tests de la plateforme, eux, passaient. Un
   motif d'instant (`INSTANT_UTC`) à la place, et un test de la plateforme qui compile chaque schéma sous Ajv strict sans
