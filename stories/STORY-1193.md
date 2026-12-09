@@ -1,6 +1,7 @@
 # STORY-1193 : L'artefact de correctif, sans migration (FR-19)
 
-Status: in-progress — fiche écrite le 2026-12-09 par une sous-session du groupe B juste avant de coder (lot 8, n° 27 de B ;
+Status: done — **livrée le 2026-12-09** : prospera-plateforme **#50** (`f7957f0`, étiquette `contrats-agent-v1.5`),
+centrale-service **#9** (`a7c01ef`) ; voir « Livraison ». Fiche écrite le 2026-12-09 par une sous-session du groupe B juste avant de coder (lot 8, n° 27 de B ;
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.2, ligne 27 ; identifiant réservé par le plan).
 
 **Épic :** EPIC-152 (correctifs de sécurité et fin de maintenance) · FR-19 · AD-31 (le chemin rapide hors vagues), AD-30
@@ -136,6 +137,39 @@ droit, rien au catalogue.
   A) sur des routes authentifiées de la centrale.
 - Le marquage « appel passé » du ticket d'appel par un opérateur (la console).
 
-## Livraison
+## Livraison (2026-12-09)
 
-(à remplir à la fin)
+Contrat annoncé avant le code (prospera-stories **#1380**, `main` `259ae0f`), livré avec les écarts ci-dessous.
+
+| PR | Poussé → sur `dev` | Ce qu'elle porte |
+|---|---|---|
+| prospera-plateforme **#50** | `74eb945` → **`f7957f0`** (étiquette **`contrats-agent-v1.5`**) | `manifeste-version@1` (`nature`, `correctif`, `services[].migrations`, règles conditionnelles), `contact-reponse@1` + `correctifs`, `contact.openapi.json` 1.5.0, cas du contact ; `scripts/publication.ts`, `scripts/publier-version.ts` ; tests `publication.test.ts`, `contrats-agent.test.ts` ; README |
+| centrale-service **#9** | `26ef7d1` → **`a7c01ef`** | copie à `contrats-agent-v1.5` ; `src/correctifs.ts` ; tables `annonces_de_correctif`, `envois_de_correctif` ; publication rejugée ; `correctifs` dans la réponse ; routes d'opérateur ; le tour de supervision annonce aussi ; `test/correctifs.test.ts` ; README |
+
+Chaque PR : à jour sur `origin/dev` avant la fusion, `mergedAt` non nul, `headRefOid` = SHA poussé, diff vide entre la branche
+et `dev` après le rejeu. L'étiquette est posée sur `f7957f0` ; la centrale est recopiée à elle avant sa fusion. Aucun des deux
+dépôts n'a de workflow CI : fusion sur preuves locales (pratique de 1135 → 1191, confirmée par la session de groupe le 09/12).
+
+### Preuves
+
+- **Plateforme** (Node 25) : `npm test` **831/831**, `typecheck` vert ; mutations **18/18** (17 au premier tour ; le survivant —
+  la migration neuve acceptée, rattrapée par la comparaison des listes sous un autre libellé — tué par un test du libellé du
+  refus) : critique au-dessus de 9 seulement, exploitée ignorée, `migrer: true` accepté, migrations retirées ou réordonnées,
+  non dites, niveau égal, perte, dernier jour de maintenance, services changés, base sans migrations, deux correctifs d'une
+  majeure, version sans migrations, signature malgré un refus de schéma ; et sur la source du schéma, régénérée puis jugée
+  (un cas nommé doit rougir) : criticité non liée, correctif qui migre, version qui porte un avis, correctif avec perte.
+- **Centrale** (Node 25) : **139/139** (131 avant), `tsc` vert ; mutations **19/19** (16 au premier tour ; trois survivants —
+  annoncer une instance déjà au niveau, réécrire `prevenuLe`, réécrire `livreeLe` — tués par un test et une assertion ajoutés).
+- **Sans Docker** : ni module Nest, ni dépendance, ni Dockerfile ne changent ; la centrale tourne sous `node:sqlite`. Verrou
+  Docker non pris.
+
+### Écarts à la fiche
+
+- **Les interrupteurs d'un correctif sont recopiés de sa base** (comme `version` et `finMaintenance`), jamais décrits : « un
+  interrupteur de plus ou de moins » ne peut donc pas arriver, et n'a pas de code de refus.
+- La centrale a un code de plus que l'annonce : **`422 BASE_SANS_MIGRATIONS`** (une base publiée avant 1193, sans listes de
+  migrations, ne peut pas recevoir de correctif ; la CI le refuse aussi).
+- Une instance dont la version n'a pas de correctif publié pour un avis, dans une majeure maintenue, est listée
+  (`instancesNonCouvertes`), sans rien lui annoncer.
+- **notification-service** : le modèle `correctif-securite` est pris par D le 09/12 (demande « → D ») ; d'ici sa fusion,
+  l'envoi au DSI reste `REFUSE` et `prevenuLe` vide sur une vraie pile.

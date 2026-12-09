@@ -975,6 +975,20 @@ reserved_ranges:
       PUT sur un module désinstallé : 409 MODULE_DESINSTALLE. Node 25 : catalogue 1932/1933 (3 suites Kafka du poste),
       BFF 839 ; Node 24 : 1943/1944 ; mutation 17/17 ; socle 10/10 ; recette comptabilite 7/7 sur pile grp-b-recette.
       D-1192-1 → 13 ; Q-B-L8-4 au PO. Lot 8 de B, n° 26. Suivante : STORY-1193. NON SLOTTÉE.
+  - range: "STORY-1193"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 27 — l'artefact de correctif, sans migration (EPIC-152, FR-19, 5 points) : prospera-plateforme (contrats-agent-v1.5, CI de publication), centrale-service (rejuger, annoncer, prévenir le DSI)"
+    source_doc: "prospera-stories/stories/STORY-1193.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-09 — plateforme #50 (dev f7957f0, contrats-agent-v1.5), centrale #9 (dev a7c01ef) ; annonce,
+      fiche et demande à D avant le code (stories #1380). Le correctif est un manifeste nature CORRECTIF (avis, CVSS,
+      faille exploitée, critique liée par le schéma à CVSS ≥ 9 ou exploitée, migrations de la base exactement) ; la CI de
+      publication (scripts/publication.ts) refuse avant signature un correctif qui porte une migration ; la centrale le
+      rejuge (422 BASE_NON_PUBLIEE, MAJEURE_HORS_MAINTENANCE, BASE_SANS_MIGRATIONS, CORRECTIF_AVEC_MIGRATION), l'annonce
+      par instance (ticket d'appel), envoie l'e-mail au DSI et à Money Vibes (correctif-securite, demandé à D), date
+      prevenuLe et le rend dans la réponse du contact à un agent ≥ 0.7.0. Node 25 : 831, 139 ; mutation 18/18 et 19/19 ;
+      sans Docker. D-1193-1 → 9. Lot 8 de B, n° 27. Suivante : STORY-1194. NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"
