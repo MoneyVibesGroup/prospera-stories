@@ -298,6 +298,10 @@ seulement.
 - **→ B (2026-12-09, PRA-09) : état publié — un champ `depuisLe` par module** (date ISO du passage dans l'état courant),
   pour dater chaque état du bilan sans seconde lecture ; à défaut de la demande précédente. — ouverte
 
+- **→ B (2026-12-09, STORY-1230) : demande « a » — copier le plan SYCEBNL dans `prospera-comptabilite-service`** : le
+  plan de 1 130 comptes de `sycebnl@1.0` (asset `sycebnl-1.0.json` de `bilan-service`, `dev` `f0b21da`, empreinte
+  `f254e03778abe492aa155bb13559a2314b1b55aee956d3f95b9ab51e2e6107ac` ; même octets dans `balance-service`, `dev` `bd52413`), pour que la comptabilité tenue d'une association
+  dispose du plan. Non bloquante pour le code. — ouverte
 - **→ B (2026-12-09, STORY-1231) : demande « b » — catalogue, `sycebnl@1.0` au cliché des référentiels packagés**
   (`referentiels-packages.snapshot.ts`, après les autres, ordre du registre de `bilan-service`), à la fusion de 1230 et
   1231 (SHA et empreinte `f254e037…` envoyés alors). Sans elle, aucune organisation ne peut être habilitée au paquet :
@@ -765,7 +769,7 @@ seulement.
   `GET /api/v1/cabinet/modele-lettre` garde sa forme ; `base` y suit la version en vigueur. Manifeste `missions`
   inchangé ; aucun topic. Fiche : `stories/STORY-1266.md`.
 
-- **2026-12-09, STORY-1230 (lot 9 n° 5, EPIC-283) — `bilan-service` et `balance-service`, annoncé AVANT le code.** Un
+- **2026-12-09, STORY-1230 (lot 9 n° 5, EPIC-283) — `bilan-service` et `balance-service`, annoncé AVANT le code, PUBLIÉ le 09/12 (#218 `dev` `f0b21da`, #203 `dev` `bd52413`).** Un
   paquet neuf, `sycebnl@1.0` (famille « associations et ordres professionnels »), de la forme de `ReferentielPackage`
   (aucun champ neuf) : plan de 1 130 comptes, postes du bilan et du compte de résultat du JO, table de passage officielle
   (p. 395-396), statut `amorce`. Servi par `GET /api/v1/referentiels` (une entrée de plus) ; `FamilleReferentiel` gagne
