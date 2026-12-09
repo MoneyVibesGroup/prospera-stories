@@ -122,6 +122,9 @@ ce journal. Le lot 7 de C est fini ; le lot 6 aussi.
 
 ## Dépôts tenus
 
+**Lot 9** : `prospera-dossier-service` **prêté par B à C pour STORY-1231 seule** (plan §5.1 : type `EBNL`, famille,
+formes juridiques, résolution, miroir des paquets ; départ `origin/dev` `020a8c8`), **rendu à B à sa fusion** (SHA donné ici).
+
 **Lot 8 (depuis le 2026-12-01, plan §1)** : `prospera-fiscal-service` en entier (reçu de D à `31dd81f` ; dossier `depots`
 à D pour 1102, au geste de l'utilisateur) ; `bilan-service` par dossier avec B (reçu de D à `7f96163`) ;
 `prospera-notification-service` prêté par D pour 1165 et 1166 (départ `749b3cd`, **rendu à D le 01/12 à `ee1a931`**) ;
@@ -278,6 +281,13 @@ seulement.
   l'a fait) et demande à D toute modification, ici.
 
 ## Demandes aux autres groupes
+
+- **→ B (2026-12-09, STORY-1231) : demande « b » — catalogue, `sycebnl@1.0` au cliché des référentiels packagés**
+  (`referentiels-packages.snapshot.ts`, après les autres, ordre du registre de `bilan-service`), à la fusion de 1230 et
+  1231 (SHA et empreinte `f254e037…` envoyés alors). Sans elle, aucune organisation ne peut être habilitée au paquet :
+  `balance-service` refuse un dossier EBNL en `409 REFERENTIEL_NON_HABILITE`. Non bloquante pour le code.
+- **⏸ Geste de l'utilisateur (STORY-1231)** : le dépôt de la version `sycebnl@1.0` au catalogue et son **octroi** aux
+  cabinets qui tiennent des EBNL.
 
 - **→ D (2026-12-02, STORY-1208) : auth-service — le droit de plateforme `parrainage:gerer`** (équipe commerciale de
   la console, dans `perms[]`) — ✅ **servie** (auth #66, `dev` `5173e39`, 02/12 ; docs #1278, `main` `b05f289`) : rôle
@@ -703,6 +713,19 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-09, STORY-1231 (lot 9 n° 6, EPIC-283) — `dossier-service` (prêté par B) et `balance-service`, annoncé AVANT
+  le code.** **OpenAPI de `dossier-service`** : `TypeEntite` gagne `EBNL` ; `FormeJuridique` gagne `ASSOCIATION`,
+  `FONDATION`, `ORGANISATION_RELIGIEUSE`, `ORDRE_PROFESSIONNEL`, `PROJET` ; `ReferentielComptable` gagne `SYCEBNL`
+  (`EBNL` → `SYCEBNL`) ; `familleEbnl` (`ASSOCIATION` | `PROJET`) facultatif à la création, requis pour `EBNL`, figé,
+  lu sur le dossier ; trois `400` (`FAMILLE_EBNL_REQUISE`, `FAMILLE_EBNL_HORS_EBNL`, `FORME_JURIDIQUE_INCOMPATIBLE`).
+  **Événements** : `familleEbnl` additif sur `dossier.created` / `dossier.updated` (absent hors EBNL, `schemaVersion`
+  inchangé). Miroir des paquets : `sycebnl@1.0` (une entrée de plus dans `referentielsDisponibles` des pays OHADA).
+  **OpenAPI de `balance-service`** : l'énumération des tags de balance gagne `SYCEBNL` (pont → `sycebnl@1.0`),
+  `FamilleReferentielComptable` gagne `SYCEBNL`. Aucune route, aucun topic. Fiche : `stories/STORY-1231.md`.
+  **→ A** : le front consomme `TypeEntite` (et `FormeJuridique`, `ReferentielComptable`) par les types générés depuis
+  `openapi.json` de `dossier-service` : des valeurs de plus, un `switch` exhaustif ne compilera plus sans elles.
+  **→ B** : demande « b » ; `dossier-service` rendu à la fusion.
+
 - **2026-12-09, STORY-1230 (lot 9 n° 5, EPIC-283) — `bilan-service` et `balance-service`, annoncé AVANT le code.** Un
   paquet neuf, `sycebnl@1.0` (famille « associations et ordres professionnels »), de la forme de `ReferentielPackage`
   (aucun champ neuf) : plan de 1 130 comptes, postes du bilan et du compte de résultat du JO, table de passage officielle
@@ -768,6 +791,12 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-09 — STORY-1231 : un dossier EBNL dont la décision d'axes dit `SMT`.** Le SMT des EBNL (art. 6) n'a pas de
+  paquet avant STORY-1233. **Choix par défaut appliqué (Q-PO-1231-1) : refus nommé** (`SYSTEME_COMPTABLE_INDETERMINE`,
+  valeur `SYCEBNL-SMT`) plutôt que le plan SYSCOHADA ; `SN` ou aucune décision → `sycebnl@1.0` (D-1231-7).
+- **❓ 2026-12-09 — STORY-1231 : formes juridiques des EBNL.** **Choix par défaut appliqué (Q-PO-1231-2) : les cinq formes
+  du cadrage** (association, fondation, organisation religieuse, ordre professionnel, projet) et `AUTRE` pour les autres
+  (partis, syndicats) ; une forme de société est refusée pour un EBNL, une forme d'EBNL pour un autre type (D-1231-2).
 - **❓ 2026-12-09 — STORY-1230 : les comptes des projets (`46`, `702`), les virements internes (`58`) et la classe 9 dans le
   paquet des associations ?** Absents du tableau de correspondance des associations (JO p. 395-396). **Choix par défaut
   appliqué (Q-PO-1230-1) : hors table, nommés** parmi les comptes non mappés s'ils portent un solde ; le cabinet peut les

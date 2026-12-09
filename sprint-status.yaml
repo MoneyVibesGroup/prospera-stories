@@ -195,6 +195,15 @@ reserved_ranges:
     note: >-
       Fiche écrite avant le code le 2026-12-09 (épic : epics-sycebnl-2026-12-09.md). D-1230-1 → 13 ; Q-PO-1230-1 (46, 702, 58,
       classe 9 hors table, nommés) et Q-PO-1230-2 (XA = RA → RH), défauts appliqués. Débloque 1231 et 1232.
+  - range: "STORY-1231"
+    status: "ready-for-dev"
+    owner: "Groupe C, lot 9 n° 6 (EPIC-283, 5 pts) — type d'entité EBNL et sa famille (ASSOCIATION | PROJET, figée), cinq formes juridiques des EBNL et leur cohérence avec le type, résolution EBNL → SYCEBNL, sycebnl@1.0 au miroir des paquets, familleEbnl publiée ; balance-service : tag SYCEBNL → sycebnl@1.0 ; dossier-service prêté par B pour cette seule story ; demande « b » à B (catalogue)"
+    source_doc: "prospera-stories/stories/STORY-1231.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      Fiche écrite avant le code le 2026-12-09. D-1231-1 → 10 ; Q-PO-1231-1 (EBNL + SMT : refus nommé jusqu'à 1233) et
+      Q-PO-1231-2 (cinq formes + AUTRE), défauts appliqués. balance-service empilée sur c/1230-sycebnl (CI GitHub bloquée).
+      Débloque 1232, 1234, 1235.
   - range: "STORY-1245 → STORY-1256"
     status: "RÉSERVÉ"
     owner: "Groupe B, lot 9 (après la fin du moteur) — l'IA du cabinet, commune avec l'assurance, en N0 : 1245 socle prospera-ia-service, 1246 contrat de proposition et registre, 1247 garde-fous, 1248 catalogue et pack cabinet, 1249 ancrage légal (099), 1250 rattachement de comptes (100), 1251 contrôle de balance, 1252 trésorerie à 13 semaines, 1253 impact d'une mesure, 1254 bilan en langage clair, 1255 finalité repères sectoriels et recette, 1256 Copilot (si la marge le permet)"
