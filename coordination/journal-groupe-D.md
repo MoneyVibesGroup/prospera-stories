@@ -598,6 +598,14 @@
   - **Demandes** : → B recopie du manifeste `missions` 0.5.0 (ouverte, SHA `685ec41`) ; C prévenu de la fusion (communs du socle).
   - **Suivante : STORY-1184** (les prospects du cabinet ; `_wt-d-cabinet`).
 
+- **STORY-1184** ✅ **partie 2 fusionnée** (2026-12-09) — la proposition est la mission de 1089 du prospect, « gagné »
+  rattache la mission signée : cabinet **#13** (`dev` **`442cfa8`**) ; fiche « Livré — partie 2 » (D-1184-14 → 21,
+  AC-8 → 12) ; annonce #1398 (manifeste `missions` 0.7.0). Rien dans `src/modules/missions/`.
+  - **Preuves** : Node 25 : lint 0, tsc 0, unitaires 40 suites 488/488 (5 ignorés), build 0, mutations pures 58/58 (50 au premier passage ; 7 qui ne compilaient pas réécrites, une survivante tuée par un test) ; Node 24 (Docker) : unitaires 40 suites 493/493, e2e prospects 20/20 (la neuve `prospects-propositions` 7/7, la partie 1 13/13), toutes les e2e 8 suites 71/71, tsc 0, build 0, `cabinet-service` sain (§1.5 : runtime + compose grp-d, /health 200, 401 sans jeton, 0 secret aux journaux) ; mutations du service 46/46 (base verte ; 7 réécrites pour compiler avant la passe) ; arbre fusionné = arbre prouvé (`e0c12be`).
+  - **Verrou Docker** : pris par scripts autonomes (trap : rendu à zéro conteneur `grp-d`) ; aucun message de verrou.
+  - **Demandes** : → B recopie missions 0.7.0 — ouverte ; → C état du dernier lien dans `vueMission` — ouverte, non
+    bloquante.
+  - **Suivante** : aucune au lot 8 (1207 placée au lot 10 par le plan du lot 9) ; le lot 8 de D est fini.
 - **STORY-1184** 🔧 **partie 1 fusionnée** (2026-12-09 ; sans C, décision de la session de groupe du 08/12) — les
   prospects du cabinet : cabinet **#12** (`dev` **`c11a004`** ; remplace #9, conflit sur `invariants.spec.ts` après 1266),
   auth **#70** (`dev` `2a026ab`) ; fiche `stories/STORY-1184.md` (D-1184-1 → 13 ; AC-1 → 7 livrés). Cycle du prospect
@@ -1280,8 +1288,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   et dossier). D garde en attendant sa copie du lien rendu à l'envoi et au nouveau lien (D-1184-17) : un lien bloqué
   (trois codes faux) s'y lit encore actif. C donne le SHA `dev` ; D lira alors l'état réel.
 - **→ B (2026-12-09, STORY-1184 partie 2) : recopie du manifeste `missions` 0.7.0 au catalogue** (une lecture neuve :
-  `GET /api/v1/cabinet/prospects/{prospectId}/proposition/lettre` ; droits inchangés) — à ouvrir à la fusion (SHA de
-  `main` et de `dev` donnés), non bloquante (le service vit sur sa copie à l'octet).
+  `GET /api/v1/cabinet/prospects/{prospectId}/proposition/lettre` ; droits inchangés) — ouverte (2026-12-09 : stories
+  `main` `6ae24f4`, cabinet `dev` `442cfa8`, PR #13), non bloquante (le service vit sur sa copie à l'octet).
 - **→ C (2026-12-08, STORY-1184, FE-175 écart 1 et question 4) : une mission de 1089 qui naît d'un prospect, sans
   dossier, puis se rattache au dossier ouvert au « gagné » — ouverte, BLOQUANTE pour 1184.** Constat sur `dev` `685ec41` :
   `Mission.dossierId` est requis, chaque méthode de `MissionsService` prend un `DossierEnPortee`, et
@@ -2156,7 +2164,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > OpenAPI, `package.json`, migrations, `read-models/`, copies du paquet, et tout fichier d'un dossier de C) ne change
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
-- **ANNONCÉ (2026-12-09, STORY-1184 partie 2, avant la fusion)** — `prospera-cabinet-service` (C titulaire du socle ;
+- **FUSIONNÉ (2026-12-09 : cabinet #13 `442cfa8`), conforme à l'annonce ; ANNONCÉ (2026-12-09, STORY-1184 partie 2, avant la fusion)** — `prospera-cabinet-service` (C titulaire du socle ;
   dossier `src/modules/prospects/` de D), branche `MNV-1184-p2` : `src/vendor/manifestes/missions.manifest.ts` et
   `ORIGINE.json` (copie de **0.7.0**), `README.md` (la proposition), `test/prospects.e2e-spec.ts` (outbox au socle de
   test). Manifeste `missions` 0.7.0 de `prospera-stories` (fichier de C : une lecture de plus, aucun droit) dans cette
@@ -2599,7 +2607,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
-- **ANNONCÉ (2026-12-09, STORY-1184 partie 2, avant la fusion) — la proposition d'un prospect** (fiche
+- **PUBLIÉ (2026-12-09 : cabinet #13 `442cfa8`), conforme à l'annonce ; ANNONCÉ (2026-12-09, STORY-1184 partie 2, avant la fusion) — la proposition d'un prospect** (fiche
   `stories/STORY-1184.md`, « Contrat — partie 2 », D-1184-14 → 21) : sous `/api/v1/cabinet/prospects/{id}`,
   `POST|PUT /proposition` (`missions:mission:preparer` ; `signataire` facultatif : la personne à contacter, sinon 400
   `SIGNATAIRE_A_DEMANDER`), `POST /proposition/envoi|lien|lien/annulation|signature` (`missions:mission:envoyer`),
