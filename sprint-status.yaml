@@ -657,6 +657,15 @@ reserved_ranges:
       demande « ag » servie par B (#57, dev 82fbbb2). Valider, réimputer, supprimer une sélection (1 → 200) par les
       services unitaires de B ; une issue par écriture, bilan complete ; piste du geste citant l'action (actionEnMasse).
       Suivante : STORY-1206.
+  - range: "STORY-1206"
+    status: "in-progress"
+    owner: "Groupe D, lot 8 n° 23 — les écritures récurrentes du dossier (prospera-comptabilite-service, dossier src/automatisation ; EPIC-281, 5 points)"
+    source_doc: "prospera-stories/stories/STORY-1206.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      2026-12-09 — annoncée avant le code (fiche D-1206-1 → 12, manifeste comptabilite 0.24.0 : deux lectures) :
+      modèles FIXE ou EMPRUNT au dossier, passage du planificateur à l'exercice (clé modèle + mois réservée avant la
+      saisie de B, reprise sans doublon), PERIODE_CLOSE refusée puis reportée d'un geste.
   - range: "STORY-1184"
     status: "in-progress"
     owner: "Groupe D, lot 8 n° 13 — les prospects du cabinet, jusqu'au dossier ouvert (prospera-cabinet-service, dossier prospects sous la garde de missions ; EPIC-279, 5 points)"
