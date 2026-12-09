@@ -196,13 +196,13 @@ reserved_ranges:
       Fiche écrite avant le code le 2026-12-09 (épic : epics-sycebnl-2026-12-09.md). D-1230-1 → 13 ; Q-PO-1230-1 (46, 702, 58,
       classe 9 hors table, nommés) et Q-PO-1230-2 (XA = RA → RH), défauts appliqués. Débloque 1231 et 1232. DONE le 2026-12-09 : bilan-service #218 (dev f0b21da) et balance-service #203 (dev bd52413), fusionnées sans CI GitHub sur preuves locales ; asset sycebnl-1.0.json sha f254e037…
   - range: "STORY-1231"
-    status: "ready-for-dev"
+    status: "done"
     owner: "Groupe C, lot 9 n° 6 (EPIC-283, 5 pts) — type d'entité EBNL et sa famille (ASSOCIATION | PROJET, figée), cinq formes juridiques des EBNL et leur cohérence avec le type, résolution EBNL → SYCEBNL, sycebnl@1.0 au miroir des paquets, familleEbnl publiée ; balance-service : tag SYCEBNL → sycebnl@1.0 ; dossier-service prêté par B pour cette seule story ; demande « b » à B (catalogue)"
     source_doc: "prospera-stories/stories/STORY-1231.md"
     reserved_on: "2026-12-08"
     note: >-
       Fiche écrite avant le code le 2026-12-09. D-1231-1 → 10 ; Q-PO-1231-1 (EBNL + SMT : refus nommé jusqu'à 1233) et
-      Q-PO-1231-2 (cinq formes + AUTRE), défauts appliqués. balance-service empilée sur c/1230-sycebnl (CI GitHub bloquée).
+      Q-PO-1231-2 (cinq formes + AUTRE), défauts appliqués. DONE le 2026-12-09 : dossier-service #74 (dev 08cac23, rendu à B) et balance-service #204 (dev 02599af), fusionnées sans CI GitHub sur preuves locales. Reste le geste de l'utilisateur : déposer sycebnl@1.0 au catalogue et l'octroyer (sinon 409 REFERENTIEL_NON_HABILITE).
       Débloque 1232, 1234, 1235.
   - range: "STORY-1265"
     status: "ready-for-dev"

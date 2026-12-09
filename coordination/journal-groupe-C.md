@@ -140,7 +140,7 @@ ce journal. Le lot 7 de C est fini ; le lot 6 aussi.
 ## Dépôts tenus
 
 **Lot 9** : `prospera-dossier-service` **prêté par B à C pour STORY-1231 seule** (plan §5.1 : type `EBNL`, famille,
-formes juridiques, résolution, miroir des paquets ; départ `origin/dev` `020a8c8`), **rendu à B à sa fusion** (SHA donné ici).
+formes juridiques, résolution, miroir des paquets ; départ `origin/dev` `020a8c8`), **rendu à B le 09/12 à sa fusion : `dev` `08cac23`** (#74).
 
 **Lot 8 (depuis le 2026-12-01, plan §1)** : `prospera-fiscal-service` en entier (reçu de D à `31dd81f` ; dossier `depots`
 à D pour 1102, au geste de l'utilisateur) ; `bilan-service` par dossier avec B (reçu de D à `7f96163`) ;
@@ -311,11 +311,13 @@ seulement.
   `f254e03778abe492aa155bb13559a2314b1b55aee956d3f95b9ab51e2e6107ac` ; même octets dans `balance-service`, `dev` `bd52413`), pour que la comptabilité tenue d'une association
   dispose du plan. Non bloquante pour le code. — ouverte
 - **→ B (2026-12-09, STORY-1231) : demande « b » — catalogue, `sycebnl@1.0` au cliché des référentiels packagés**
-  (`referentiels-packages.snapshot.ts`, après les autres, ordre du registre de `bilan-service`), à la fusion de 1230 et
-  1231 (SHA et empreinte `f254e037…` envoyés alors). Sans elle, aucune organisation ne peut être habilitée au paquet :
-  `balance-service` refuse un dossier EBNL en `409 REFERENTIEL_NON_HABILITE`. Non bloquante pour le code.
+  (`referentiels-packages.snapshot.ts`, après les autres, ordre du registre de `bilan-service`), 1230 et 1231 sont
+  fusionnées : `bilan-service` `dev` `f0b21da`, `balance-service` `dev` `02599af`, `dossier-service` `dev` `08cac23` ;
+  empreinte de `sycebnl-1.0.json` : `f254e03778abe492aa155bb13559a2314b1b55aee956d3f95b9ab51e2e6107ac`. Sans elle, aucune organisation ne peut être habilitée au paquet :
+  `balance-service` refuse un dossier EBNL en `409 REFERENTIEL_NON_HABILITE`. Non bloquante pour le code. — ouverte
 - **⏸ Geste de l'utilisateur (STORY-1231)** : le dépôt de la version `sycebnl@1.0` au catalogue et son **octroi** aux
-  cabinets qui tiennent des EBNL.
+  cabinets qui tiennent des EBNL, faute de quoi la balance d'un dossier EBNL est refusée en `409
+  REFERENTIEL_NON_HABILITE`.
 - **→ D (2026-12-09, STORY-1265 et 1266) : auth-service — deux droits de plateforme, `exigences-bancaires:publier` et
   `modele-lettre:publier`** (dans `perms[]`, comme `parrainage:gerer` en 1208), donnés à l'administrateur plateforme et
   à l'opérateur catalogue (AP-50 et AP-52, question 2). Sans eux, la console lit (`catalog:read`) mais ne publie rien.
@@ -754,7 +756,7 @@ seulement.
 ## ⚠ Contrats
 
 - **2026-12-09, STORY-1231 (lot 9 n° 6, EPIC-283) — `dossier-service` (prêté par B) et `balance-service`, annoncé AVANT
-  le code.** **OpenAPI de `dossier-service`** : `TypeEntite` gagne `EBNL` ; `FormeJuridique` gagne `ASSOCIATION`,
+  le code, PUBLIÉ le 09/12 (#74 `dev` `08cac23`, #204 `dev` `02599af`).** **OpenAPI de `dossier-service`** : `TypeEntite` gagne `EBNL` ; `FormeJuridique` gagne `ASSOCIATION`,
   `FONDATION`, `ORGANISATION_RELIGIEUSE`, `ORDRE_PROFESSIONNEL`, `PROJET` ; `ReferentielComptable` gagne `SYCEBNL`
   (`EBNL` → `SYCEBNL`) ; `familleEbnl` (`ASSOCIATION` | `PROJET`) facultatif à la création, requis pour `EBNL`, figé,
   lu sur le dossier ; trois `400` (`FAMILLE_EBNL_REQUISE`, `FAMILLE_EBNL_HORS_EBNL`, `FORME_JURIDIQUE_INCOMPATIBLE`).

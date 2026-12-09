@@ -1,6 +1,6 @@
 # STORY-1231 : Le type d'entité `EBNL` et sa famille, les formes juridiques, la résolution de référentiel, le tag de balance `SYCEBNL`
 
-Status: ready-for-dev — fiche écrite le 2026-12-09 par une sous-session du groupe C, **avant le code**.
+Status: done — 🏁 **2026-12-09** : dossier-service #74 (`dev` `08cac23`) et balance-service #204 (`dev` `02599af`) ; fiche écrite le 2026-12-09 **avant le code** (docs #1375, `main` `5f87dfa`).
 
 **Épic :** EPIC-283 (`epics-sycebnl-2026-12-09.md`). **Points :** 5. **Lot :** 9 (plan §5.3, n° 6).
 **Dépôts :** `dossier-service` (**passation limitée de B à C pour cette seule story, rendue à sa fusion**, plan §5.1) ;
@@ -113,3 +113,18 @@ e2e (création, refus, identité, démonstration ; modèles simulés, sans Docke
 branches de 1230, `openapi.json` régénéré, lint, build. `balance-service` : suites du référentiel (registre, pont,
 type d'entité, résolveur), validateur de balance, reprise et inventaire, `tsc`, lint, `openapi.json`. Sans pile
 Docker : aucun module, dépendance ni Dockerfile ne change (§1.5).
+
+## Livraison (2026-12-09)
+
+**Code :** dossier-service #74 (`dev` `08cac23`) et balance-service #204 (`dev` `02599af`), fusionnées en Rebase and merge, **sans CI GitHub** (décision de l'utilisateur du 09/12) ; preuves locales commentées dans chaque PR. `dossier-service` (prêté par B) est rendu à B à `dev` `08cac23`. #204 était empilée sur 1230 (#203, `dev` `bd52413`) : base passée à `dev`, rebasée (SHA testé `7f59c061`), poussée `--force-with-lease`.
+
+### Preuves
+
+- `dossier-service` (SHA `8b2bf08c`, sur `dev` `020a8c8`) : unitaires 125 suites / 2 058 tests ; e2e 12 suites / 432 tests ; `nest build` 0 ; eslint 0 ; `openapi.json` régénéré ; `registre-pays.coherence` contre les voisins à jour sur `dev` (bilan `f0b21da`, balance `02599af`, fiscal `7195615`, `VOISINS_REQUIS=1`) : 15/15.
+- `balance-service` (SHA `7f59c061`) : unitaires 6 625 verts, 5 suites en délai dépassé sous charge rejouées seules 5/5 (167 tests) ; `nest build` 0 ; avant rebase (même code) : eslint 0, openapi 8/8, e2e 42 suites / 2 575 tests (5 suites rejouées seules 5/5, 175 tests).
+- Défauts appliqués : Q-PO-1231-1 (EBNL + SMT : refus nommé `SYCEBNL-SMT` jusqu'à 1233) ; Q-PO-1231-2 (cinq formes + `AUTRE`).
+- Sans pile Docker (§1.5).
+
+### Geste attendu de l'utilisateur
+
+Déposer la version `sycebnl@1.0` au catalogue (après la demande « b » à B) et l'**octroyer** aux cabinets qui tiennent des EBNL ; faute de quoi la balance d'un dossier EBNL est refusée en `409 REFERENTIEL_NON_HABILITE`.
