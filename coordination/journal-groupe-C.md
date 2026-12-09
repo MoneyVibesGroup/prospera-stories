@@ -34,6 +34,14 @@
   des entitlements, types générés depuis la copie de `contrat-etat-publie-v1.1`, matrice partagée, menu, garde, bandeaux
   de préavis et de lecture seule. 13 pts. Jalon : 18/12.
 
+- **STORY-1089, suite (hors plan, demande de D en 1184, FE-175 écart 1) — DONE le 09/12 : prospera-cabinet-service #10,
+  `dev` a66b7a9.** Sans nouvel id (D-1089-28). La mission d'un prospect : portée `{ organisationId, prospectId,
+  raisonSociale }`, une vivante par prospect, signée sans fait, puis `rattacherAuDossier` qui publie
+  `missions.mission.signee@1` (charge inchangée ; 409 `MISSION_DEJA_RATTACHEE`) ; `dossierId` facultatif, index par
+  dossier et par prospect, ancien `dossierId_1` supprimé au démarrage (D-1089-29 → 34). Annonce docs #1370. Node 24 :
+  e2e missions 13/13, unitaires 414 ; mutations 23/23. Manifeste inchangé ; `lister` inchangé pour un dossier.
+  Verrou rendu. → D : SHA et forme envoyés.
+
 - **STORY-1090, suite (hors plan, demande de D en 1182, FE-174) — DONE le 08/12 : prospera-cabinet-service #7, `dev`
   137bbbd.** Sans nouvel id (D-1090-24). `PUT` d'un brouillon d'origine `TEMPS` avec `lignes` → 409
   `LIGNES_AU_TEMPS_NON_MODIFIABLES` ; échéance et adresse modifiables ; suppression libre (D-1090-25, 26). Annonce docs
@@ -636,6 +644,11 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← D (08/12, STORY-1184, FE-175 écart 1) : la mission d'un prospect, rattachée au dossier ouvert — servie** (suite de
+  STORY-1089, `prospera-cabinet-service` #10, `dev` `a66b7a9` ; annonce docs #1370) : portée `ProspectEnPortee`,
+  une mission vivante par prospect, signée sans fait, `rattacherAuDossier(organisationId, missionId, dossierId, par)`
+  publie `missions.mission.signee@1` ; `vueMission` sert la mission de prospect (D-1089-28 → 34). SHA et forme envoyés à D.
+
 - **← D (08/12, STORY-1182, FE-174) : une ligne au temps ne se change pas à la main — servie** (suite de STORY-1090,
   `prospera-cabinet-service` #7, `dev` `137bbbd` ; annonce docs #1342) : `PUT` d'un brouillon d'origine `TEMPS` avec
   `lignes` → 409 `LIGNES_AU_TEMPS_NON_MODIFIABLES` ; échéance et adresse restent modifiables ; la suppression reste libre
@@ -698,7 +711,7 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
-- **2026-12-08, suite de STORY-1089 (demande de D en STORY-1184, FE-175 écart 1) — `prospera-cabinet-service`, annoncé
+- **PUBLIÉ (2026-12-09 : cabinet #10 `a66b7a9`), conforme à l'annonce ;** **2026-12-08, suite de STORY-1089 (demande de D en STORY-1184, FE-175 écart 1) — `prospera-cabinet-service`, annoncé
   AVANT le code (branche `MNV-1089-prospect`, dossier `modules/missions`, une ligne de `modules/honoraires`).** La mission
   d'un prospect : portée `{ organisationId, prospectId, raisonSociale }` acceptée par `MissionsService` (lister, lire,
   lettre, scan, creer, modifier, supprimer, envoyer, nouveauLien, annulerLien, deposerScan, trouver), une seule mission
