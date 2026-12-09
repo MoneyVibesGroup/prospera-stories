@@ -1005,6 +1005,13 @@ reserved_ranges:
       CORRECTIF_PAR_FICHIER. Sans le modèle correctif-securite de D, l'envoi est HORS_PERIMETRE, rejoué, et l'horloge ne
       part pas (D-1194-11). Node 25 : 150, 177 ; mutation 26/26 et 22/22 ; sans Docker. D-1194-1 → 12. Lot 8 de B, n° 28.
       Suivante : STORY-1195. NON SLOTTÉE.
+  - range: "STORY-1195"
+    status: "in-progress"
+    owner: "Groupe B, lot 8, n° 29 — fin de maintenance et version figée (EPIC-152, AD-30, FR-32, 5 points) : prospera-plateforme (contrats-agent-v1.6), agent-instance (0.8.0 : VERSION_FIGEE contre l'horloge scellée), centrale-service (3 ans au manifeste, figée, alerte au DG à 90 jours)"
+    source_doc: "prospera-stories/stories/STORY-1195.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      Fiche et annonce avant le code (09/12) ; demande à D : modèle fin-de-maintenance. Lot 8 de B, n° 29. NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"

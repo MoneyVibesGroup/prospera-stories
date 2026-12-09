@@ -1101,6 +1101,17 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ D (09/12, STORY-1195) : `notification-service` — le modèle `fin-de-maintenance` au périmètre de `centrale-service`**
+  — **non bloquante pour le code, à placer par D**. La centrale prévient le DG d'une instance figée (et Money Vibes) 90 jours
+  avant la fin de maintenance de sa majeure (spine du moteur AD-30 ; EPIC-152 ; plan §6, l. 434). Demandé : (1)
+  `'centrale-service': ['instance-silence', 'correctif-securite', 'fin-de-maintenance']` dans `PERIMETRE_DES_APPELANTS` ;
+  (2) le modèle système `fin-de-maintenance` (e-mail, `fr` et `en`), variables (chaînes) `instanceId`, `version` (x.y.z
+  en service), `majeure`, `finMaintenance` (AAAA-MM-JJ), `joursRestants` (entier ≥ 0), `miseAJour` (AAAA-MM-JJ : la fin de
+  la couverture des mises à jour de la licence) ; ni lien, ni secret, ni `organisationId`. Appel inchangé (route directe
+  `POST /api/v1/service/envois`, jeton de service de la centrale, `canal: 'email'`), clé d'idempotence
+  `fin-de-maintenance-<instanceId>-<finMaintenance>-<DG|MONEY_VIBES>`. D'ici là, l'envoi reste `HORS_PERIMETRE`, rejoué à
+  chaque tour (D-1195-7, patron de D-1194-11) : l'alerte est au ticket de Money Vibes, l'e-mail part au premier tour qui
+  suit la fusion de D. Peut se servir avec `correctif-securite` (1193), dans la même PR.
 - **→ D (09/12, STORY-1193) : `notification-service` — le modèle `correctif-securite` au périmètre de `centrale-service`**
   — **non bloquante pour le code, à placer par D**. Money Vibes prévient le DSI d'une instance (et elle-même, qui l'appelle)
   qu'un correctif de sécurité lui est annoncé (spine du moteur AD-31 ; FR-19 ; plan §6, l. 434). Demandé : (1)
@@ -2183,6 +2194,21 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-09, STORY-1195 (lot 8, n° 29) — fin de maintenance et version figée, annoncée AVANT le code** (fiche
+  `stories/STORY-1195.md`, D-1195-1 → 10). **Interne au moteur (B)**, plus une demande à **D** (« Demandes »). Aucun fait
+  Kafka, aucun manifeste de module, aucun droit, rien au catalogue, aucun fichier commun. **prospera-plateforme** (part
+  « moteur », étiquette neuve **`contrats-agent-v1.6`**, ajouts seuls) : `agent-executeur.openapi.json` 1.4.0 — l'attente
+  de promotion gagne `VERSION_FIGEE`, `GET /confiance` gagne `versionFigee` (facultatif : `{ figee, miseAJour, jour }`) ;
+  contact, manifeste, licence inchangés. **agent 0.8.0** : copie `v1.6` ; figée quand le jour de l'horloge scellée dépasse
+  `miseAJour` de la licence acceptée (jamais la plateforme) ; figée, seul un correctif critique de la version du réel, sa
+  majeure maintenue, avance ; le reste attend `VERSION_FIGEE` ; le retour jamais bloqué. **centrale** : publication `422
+  MAINTENANCE_NON_CONFORME` (la première version d'une majeure promet 3 ans, à 31 jours près en deçà) `|
+  MAINTENANCE_DIVERGENTE` (une autre version ou un correctif ne porte pas la date de la majeure) ; `PUT …/version-cible` `409
+  VERSION_FIGEE` ; ni annonce, ni livraison, ni imposition d'un correctif non critique à une instance figée (état d'horloge
+  `VERSION_FIGEE`) ; alerte `FIN_DE_MAINTENANCE` 90 jours avant la fin de maintenance de la majeure d'une instance figée,
+  e-mails au **DG** (`contrat.dg`, facultatif) et à Money Vibes (modèle `fin-de-maintenance`, demandé à D ; `HORS_PERIMETRE`
+  rejoué d'ici là) ; routes d'opérateur de simulation `GET /api/centrale/v1/maintenance`, `POST
+  /api/centrale/v1/maintenance/tours`. **A** : rien à générer. **C** : rien. **D** : la demande ci-dessous.
 - **2026-12-09, STORY-1194 — LIVRÉ** (centrale #10 `dev` `5477d5f` ; agent #9 `dev` `6139280`, `agent-0.7.0`) : conforme à
   l'annonce ci-dessous ; le tour des correctifs rend aussi `horloges`. **A**, **C**, **D** : rien de neuf.
 - **2026-12-09, STORY-1194 (lot 8, n° 28) — le correctif s'applique seul à 72 heures, annoncée AVANT le code** (fiche
