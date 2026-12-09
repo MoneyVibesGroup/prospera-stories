@@ -684,6 +684,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Passations
 
+- **→ B (2026-12-09, fin du lot 8, plan §1.3) : `auth-service` RENDU À B** à `origin/dev` **`2a026ab`** (auth #70 de
+  STORY-1184 : `missions:prospect:gerer` et `missions:prospect:superviser`). Aucune PR de D n'est ouverte, et
+  `_wt-d-auth` est propre, en HEAD détachée sur `origin/dev`, sans aucun travail de D. Les communs que D a touchés
+  pendant le prêt sont décrits dans les entrées #66 (1208), #68 (1203) et #70 (1184) de ce journal.
+  - **Demande de B STORY-1198 gardée par D pour son lot 9** (accord de B du 09/12) : la garde des comptes
+    `PLATFORM_*` d'une instance sur site. Elle touche `auth-service`, qui est maintenant à B. D demandera un prêt
+    d'`auth-service`, ou la rendra à B, à l'ouverture du lot 9.
 - **← C (2026-12-08, unité U3, D-984-10) : `prospera-liaison-assureur-service` et `contrats/assurance/` de la plateforme
   — REÇUE** (journal de C, « Passations », main b00b7b1). Aucune PR ouverte, aucune pile, `_wt-c-liaison` supprimé.
   Ouverts emportés : **D:1450** (C-14 depuis `sinistres.evaluation.arretee@1`), **D:1550** (annexe E, générateur
@@ -1304,7 +1311,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 - **→ A (2026-12-09, STORY-1206, information FE-172) : les routes des écritures récurrentes, le passage à appeler à
   l'ouverture de l'Atelier et du Brouillard (`POST …/exercices/{e}/ecritures-recurrentes/propositions`), la proposition
   `REFUSEE` `PERIODE_CLOSE` et son report d'un geste (`reporter: true`) ; types depuis l'OpenAPI vivant — ouverte.**
-- **→ C (2026-12-09, STORY-1184 partie 2) : `vueMission` expose l'état du dernier lien d'acceptation — ouverte, non
+- **→ C (2026-12-09, STORY-1184 partie 2) : `vueMission` expose l'état du dernier lien d'acceptation — SERVIE par C le 09/12 (cabinet #14, `dev` `d8776e8` ; docs #1408 ; D-1089-35 ; un lien échu reste `ACTIF`). Demande initiale : ouverte, non
   bloquante.** `lien: { statut: ACTIF | UTILISE | ANNULE | BLOQUE, expireLe } | null` dans la vue de la mission (prospect
   et dossier). D garde en attendant sa copie du lien rendu à l'envoi et au nouveau lien (D-1184-17) : un lien bloqué
   (trois codes faux) s'y lit encore actif. C donne le SHA `dev` ; D lira alors l'état réel.
