@@ -463,6 +463,24 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **30 — STORY-1196 (09/12) — faite** : sauvegarder en 3-2-1 (EPIC-153, NFR-7 ; AD-16, AD-35, AD-36).
+    - **plateforme #52** (`dev` **`ad3b89a`**, `headRefOid` `d28a578`, étiquette **`contrats-agent-v1.7`**), **agent #11**
+      (`dev` **`69c7679`**, `headRefOid` `21cf079`, **`agent-0.9.0`**), **centrale #12** (`dev` **`cbdcd3c`**, `headRefOid`
+      `dfb3c9c`) ; arbres identiques ; fiche et annonce avant le code : stories **#1394**.
+    - Gabarit : politique `sauvegardes.json` (complète quotidienne, incrément horaire, 7/4/3, réel, volumes de l'état de
+      confiance exclus), ses cas `sauvegardes.cas.json`, la capture `sauvegarde.compose.json` (sortie standard ;
+      `minio-donnees` et secrets en lecture ; juge `VOLUME_EXCLU`, `CAPTURE_EN_ECRITURE`), volumes `sauvegardes`,
+      `sauvegardes-hors-machine`, `cle-sauvegardes`, oplog de 2 h ; `GET /sauvegardes`. Agent `src/sauvegardes/` : écrivains
+      suspendus pendant point, Mongo, MinIO ; `PSV1` en flux ; jeu authentifié ; copie hors machine par le contact ; purge
+      des deux côtés ; `agent-montage cle-de-secours`. Centrale : base (`VACUUM INTO`) et AC, copie sur l'hôte de la plateforme.
+    - **Preuves** : Node 25 plateforme 846/846, agent 223/223, centrale 183/183 ; `typecheck` verts ; mutations 31/31 et
+      18/18 (quatre survivants tués par des cas ajoutés) ; **pile `grp-b-1196` réelle** : écrivain `paused` pendant la
+      capture ; complète restaurée 94 = insertions de l'oplog jusqu'au point ; incrément 91 dans `]p1, p2]`, 0 hors tranche ;
+      MinIO `piece-1` puis `piece-2` seule ; copie hors machine ×2. Fusion sur preuves locales (commentaires sur #52, #11, #12).
+    - **Verrou Docker** 15:25 → 15:28 ; rendu, aucun conteneur ni volume `grp-b-1196`. Décisions D-1196-1 → 12 (écarts :
+      `*_TROUSSEAU` au lieu de `*_CLE`, nommé par le juge). Nommé : une seule exécution de capture (suspension ~24 s
+      aujourd'hui) ; pour 1197 : `lireJeu`, `dechiffrerFichier`, `chaineRestaurable`, la sauvegarde forcée avant `MIGRER_REEL`.
+      Rituel : aucune demande neuve à B (celles de PRA-09 et « a » de C restent à placer).
   - **29 — STORY-1195 (09/12) — faite** : fin de maintenance et version figée (EPIC-152, AD-30, FR-32).
     - **plateforme #51** (`dev` **`c6e3217`**, `headRefOid` `35f0add`, étiquette **`contrats-agent-v1.6`**), **agent #10**
       (`dev` **`166d73d`**, `headRefOid` `aecac07`, **`agent-0.8.0`**), **centrale #11** (`dev` **`e19cd76`**, `headRefOid`
@@ -2209,6 +2227,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-09, STORY-1196 — LIVRÉ** (plateforme #52 `dev` `ad3b89a`, étiquette **`contrats-agent-v1.7`** ; agent #11 `dev`
+  `69c7679`, `agent-0.9.0` ; centrale #12 `dev` `cbdcd3c`) : conforme à l'annonce ci-dessous, sauf le nom des variables du
+  trousseau (`AGENT_SAUVEGARDES_TROUSSEAU`, `CENTRALE_SAUVEGARDES_TROUSSEAU`) ; `GET /sauvegardes` rend `echeance`. **A**,
+  **C**, **D** : rien.
 - **2026-12-09, STORY-1196 (lot 8, n° 30) — sauvegarder en 3-2-1, annoncée AVANT le code** (fiche `stories/STORY-1196.md`,
   D-1196-1 → 12). **Interne au moteur (B)** : aucun fait Kafka, aucun manifeste de module, aucun droit, rien au catalogue,
   aucun fichier commun. **prospera-plateforme** (part « moteur », étiquette neuve **`contrats-agent-v1.7`**, ajouts seuls) :
@@ -3056,6 +3078,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **`tar` de Git Bash et un chemin `C:/…`** (STORY-1196) : GNU tar lit `C:` comme un hôte distant et ne liste rien (la
+  vérification a compté 0 pièce) ; `tar --force-local -tzf C:/…`.
+- **Node 25 en « strip-only » refuse les propriétés de paramètre** (STORY-1196) : `constructor(private readonly a: …)` lève
+  `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX` au chargement ; déclarer les champs et les affecter.
+- **Un nom de variable en `_CLE` dans un gabarit** (STORY-1196) : le juge de 1190 le tient pour un secret dans
+  l'environnement ; un chemin de dossier se nomme `*_TROUSSEAU`.
+- **Une capture sous `docker pause` dure ce que durent les `compose run`** (STORY-1196) : ~8 s par lancement sur ce poste,
+  ~24 s de suspension pour trois actions ; regrouper avant le test au volume.
 
 - **`python -I` ignore `PYTHONIOENCODING`** (STORY-1195) : sous Windows, un script qui imprime la sortie de `node --test`
   (« ℹ ») tombe en `UnicodeEncodeError` (cp1252). Mettre `sys.stdout.reconfigure(encoding='utf-8')` dans le script.

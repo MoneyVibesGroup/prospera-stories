@@ -1,7 +1,9 @@
 # STORY-1196 : Sauvegarder en 3-2-1 (NFR-7)
 
-Status: in-progress — fiche écrite le 2026-12-09 par une sous-session du groupe B juste avant de coder (lot 8, n° 30 de B ;
-`coordination/PLAN-LOT-8-2026-11-27.md` §2.2, ligne 30 ; identifiant réservé par le plan).
+Status: done — **livrée le 2026-12-09** : prospera-plateforme **#52** (`ad3b89a`, `contrats-agent-v1.7`), agent-instance **#11**
+(`69c7679`, `agent-0.9.0`), centrale-service **#12** (`cbdcd3c`) ; voir « Livraison ». Fiche écrite le 2026-12-09 par une
+sous-session du groupe B juste avant de coder (lot 8, n° 30 de B ; `coordination/PLAN-LOT-8-2026-11-27.md` §2.2, ligne 30 ;
+identifiant réservé par le plan).
 
 **Épic :** EPIC-153 (sauvegarder et restaurer sans jamais reculer la confiance) · NFR-7 · AD-16 (les sauvegardes, orchestrées
 par l'agent, sans jamais l'état de confiance), AD-35 (continuité de la centrale), AD-36 (exécuteur et contact ; la copie hors
@@ -139,3 +141,46 @@ confiance (licence, horloge scellée, compteur) ferait reculer la confiance : AD
 
 - L'état des sauvegardes dans la charge du contact et la console (écran `AP-` d'EPIC-153).
 - La capture en deux passes (D-1196-2) si le test au volume le demande.
+
+## Livraison (2026-12-09)
+
+- **prospera-plateforme #52** (`dev` **`ad3b89a`**, `headRefOid` `d28a578`, arbres identiques), étiquette **`contrats-agent-v1.7`**.
+- **agent-instance #11** (`dev` **`69c7679`**, `headRefOid` `21cf079`), `agent-0.9.0`, copie `v1.7`.
+- **centrale-service #12** (`dev` **`cbdcd3c`**, `headRefOid` `dfb3c9c`), copie `v1.7`.
+- Fiche et annonce avant le code : stories **#1394**.
+
+### Preuves
+
+- Node 25 : plateforme **846/846** (`0d6a6e8`) puis `gabarits-instance` + `contrats-agent` **139/139** (`d28a578`) ; agent
+  **223/223** ; centrale **183/183** ; `typecheck` verts partout. Les trois dépôts n'ont pas de workflow : commentaires
+  « Preuves locales (sans CI GitHub) » sur #52, #11, #12.
+- Mutation : agent **31/31** (`src/sauvegardes/`, deux survivants tués par deux cas ajoutés : `premier.i` illisible, ordre
+  de purge `..`) ; centrale **18/18** (deux survivants tués : partie manquante, source retouchée ; un équivalent retiré).
+- **Pile réelle `grp-b-1196`** (verrou Docker **15:25 → 15:28**, rendu, aucun conteneur ni volume restant) : le tour de
+  l'agent (`Sauvegardes` + `CapteurCompose`, depuis le poste) contre le gabarit `espace.compose.json` (Mongo 8.0 en jeu de
+  réplicas, MinIO) et un écrivain qui insère sans arrêt :
+  - l'écrivain est `paused` pendant `point`, Mongo et MinIO, `running` après (deux captures) ;
+  - **même instant** : la complète restaurée dans un Mongo jetable porte **94** documents, exactement les insertions de
+    l'oplog jusqu'au point ; l'incrément porte **91** insertions, exactement celles de `]point 1, point 2]`, **0** hors tranche ;
+  - MinIO : la complète a `pieces/piece-1.pdf` ; l'incrément a `piece-2.pdf` seule (et les fichiers internes modifiés de
+    MinIO), et la liste `.prospera-liste` nomme les deux ;
+  - copie hors machine `COPIEE` ×2 ; journal `CLE_DE_SAUVEGARDE_CREEE`, `SAUVEGARDE_FAITE` ×2 ;
+  - suspension ~**24 s** par capture (trois `docker compose run`, ~8 s chacun).
+
+### Écarts à la fiche
+
+- **D-1196-4** : la variable du trousseau est `AGENT_SAUVEGARDES_TROUSSEAU` (un dossier, la clé y est `cle`), pas
+  `AGENT_SAUVEGARDES_CLE` : le juge du gabarit tient tout nom en `_CLE` pour un secret dans l'environnement. Même chose à la
+  centrale (`CENTRALE_SAUVEGARDES_TROUSSEAU`). La clé de secours est imprimée **à chaque demande** ; chaque remise est notée
+  dans `remise.json` (empreinte et date du poste, jamais la clé).
+- **D-1196-8** : un fait `ECHEC` met le jeu `EN_ECHEC` ; l'exécuteur réordonne la copie à son tour suivant (pas de
+  nouvel essai dans le contact).
+- **D-1196-12** : la centrale ne sauvegarde pas sa clé d'exécution (garde des clés, AD-28) ; la base passe en clair par un
+  dossier temporaire (`tmpdir()`, un tmpfs sur l'hôte) le temps d'être chiffrée.
+- `GET /sauvegardes` : `echeance` (ce qui est dû au prochain tour) plutôt que « prochaine » ; `suspensionMs` par jeu.
+
+### Nommé pour plus tard (ajouts)
+
+- **Une seule exécution de la capture** (point, Mongo, MinIO dans un même `compose run`) : la suspension passerait de ~24 s
+  à quelques secondes ; à faire avant le test au volume (D-1196-2).
+- **1197** : la sauvegarde forcée juste avant `MIGRER_REEL` ; la restauration (les points d'entrée ci-dessus) ; le voyant.
