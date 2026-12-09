@@ -1147,6 +1147,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ D (09/12, STORY-1198) : `auth-service` — la garde des comptes Money Vibes d'une instance sur site** — **non
+  bloquante pour le code, à placer par D** (spine du moteur AD-20 ; PRD FR-23, décision du PO du 10/11 : les comptes Money
+  Vibes de la console qui tourne sur l'instance sont **fermés par défaut**, le client les ouvre pour une durée bornée).
+  L'agent tient cette ouverture (STORY-1198 : `GET /support` de l'exécuteur, `comptesMoneyVibes` : `{ etat: OUVERT | FERME,
+  jusqua }`, commandes `COMPTES_MONEY_VIBES_*` revérifiées par `instance:support:ouvrir`). Demandé : sur une instance **sur
+  site**, `auth-service` refuse la connexion et le rafraîchissement d'un compte de plateforme (rôles `PLATFORM_*`) quand
+  l'ouverture est `FERME` ou échue ; code de refus au choix de D. Le chemin réseau de `auth-service` vers l'exécuteur
+  n'existe pas encore (il viendra avec les commandes d'AD-37) : D peut prévoir la lecture derrière un port, fermé par défaut.
 - **→ D (09/12, STORY-1195) : `notification-service` — le modèle `fin-de-maintenance` au périmètre de `centrale-service`**
   — **non bloquante pour le code, à placer par D**. La centrale prévient le DG d'une instance figée (et Money Vibes) 90 jours
   avant la fin de maintenance de sa majeure (spine du moteur AD-30 ; EPIC-152 ; plan §6, l. 434). Demandé : (1)
@@ -2245,6 +2253,20 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-09, STORY-1198 (lot 8, n° 32) — le support à distance à la demande, annoncée AVANT le code** (fiche
+  `stories/STORY-1198.md`, D-1198-1 → 10). **Interne au moteur (B)** : aucun fait Kafka, aucun manifeste de module, aucun
+  droit neuf (`instance:support:ouvrir` existe et voyage dans le jeton), rien au catalogue, aucun fichier commun.
+  **prospera-plateforme** (part « moteur », étiquette neuve **`contrats-agent-v1.9`**, ajouts seuls) :
+  `contrats/agent/commande-support.schema.json` (neuf, `commande-support@1` : `id`, `type` ∈ `SUPPORT_OUVRIR |
+  SUPPORT_PROLONGER | SUPPORT_FERMER | COMPTES_MONEY_VIBES_OUVRIR | COMPTES_MONEY_VIBES_PROLONGER | COMPTES_MONEY_VIBES_FERMER`,
+  `jeton`, `dureeMinutes` 15 → 480, défaut 120, `deposeeLe`) ; `contrats/agent/support.json` (neuf : droit, durées, refus,
+  événements du journal, protocole `prospera-support/1`, cas rejoués) ; `contact.openapi.json` 1.7.0 : `GET
+  /api/centrale/v1/support/tunnel` (mTLS, upgrade, `101`), routes d'opérateur de simulation `POST
+  …/instances/{instanceId}/support/acces` et `GET /api/centrale/v1/support` ; `agent-executeur.openapi.json` 1.7.0 : `GET
+  /support` ; `gabarits/instance/agent.compose.json` : service `agent-support` (réseaux `sortie` et `entree`, aucun port).
+  **agent 0.11.0** : `src/support/`, journal `SUPPORT_*` et `COMPTES_MONEY_VIBES_*`. **centrale** : le bout Money Vibes du
+  tunnel. **A** : rien à générer (les écrans d'EPIC-154 liront `GET /support` et `GET /api/centrale/v1/support`). **C** :
+  rien. **D** : une demande non bloquante (« Demandes » : la garde des comptes Money Vibes dans `auth-service`).
 - **2026-12-09, STORY-1197 — LIVRÉ** (plateforme #53 `dev` `df47cdf`, étiquette **`contrats-agent-v1.8`** ; agent #12 `dev`
   `359fb4a`, `agent-0.10.0` ; centrale #13 `dev` `4428b25`) : conforme à l'annonce ci-dessous ; en plus, la règle
   `DEPUIS_LE_PLAN` de `pointDeRestauration` (après un plan conclu). **A** : `GET /parc` rend `sauvegardes` (l'écran de la
