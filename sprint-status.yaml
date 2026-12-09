@@ -1056,6 +1056,19 @@ reserved_ranges:
       forcée avant MIGRER_REEL ; la centrale se restaure (lacune ensuite journalisée, jamais sanctionnée). Node 25 :
       864/864, 244/244, 191/191 ; mutation 30/30 et 15/15 ; pile grp-b réelle : test 157 = 157, restauration 157 = 157,
       piece-3 ôtée, époque 1, confiance inchangée. D-1197-1 → 13. Lot 8 de B, n° 31. NON SLOTTÉE.
+  - range: "STORY-1198"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 32 — le support à distance à la demande (EPIC-154, FR-23, AD-20, AD-37, 8 points) : prospera-plateforme (contrats-agent-v1.9 : commande-support@1, support.json, tunnel au contact, GET /support, service agent-support), agent-instance (0.11.0 : src/support/), centrale-service (le bout Money Vibes du tunnel)"
+    source_doc: "prospera-stories/stories/STORY-1198.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-09 — plateforme #54 (dev de06d16, contrats-agent-v1.9), agent #13 (dev c6f8fff, agent-0.11.0),
+      centrale #14 (dev 883ae42) ; fiche et annonce avant le code (stories #1407). Commande revérifiée par l'agent
+      (jeton RS256, instance:support:ouvrir ; inerte sans JWKS), jouée une fois ; tunnel et comptes Money Vibes : 2 h par
+      défaut, prolongeables, fermés à l'échéance ou au clic, comptes fermés par défaut ; tunnel sortant en mTLS
+      (prospera-support/1), une seule cible, aucune écoute ; chaque geste et chaque session au journal chaîné. Node 25 :
+      880/880, 270/270, 197/197 ; mutation 27/27 et 11/11 ; tunnel réel sans Docker (mTLS, opérateur, échéance). D-1198-1 → 10.
+      Lot 8 de B, n° 32. NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"
