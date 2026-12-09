@@ -1022,6 +1022,21 @@ reserved_ranges:
       le DG et Money Vibes 90 jours avant la fin de maintenance (alerte FIN_DE_MAINTENANCE, modèle fin-de-maintenance
       demandé à D, HORS_PERIMETRE rejoué). Node 25 : 833, 190, 162 ; mutation 3/3, 16/16, 24/24 ; sans Docker.
       D-1195-1 → 10. Lot 8 de B, n° 29. Suivante : STORY-1196. NON SLOTTÉE.
+  - range: "STORY-1196"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 30 — sauvegarder en 3-2-1 (EPIC-153, NFR-7, AD-16, AD-35, 8 points) : prospera-plateforme (contrats-agent-v1.7 : gabarit des sauvegardes, GET /sauvegardes), agent-instance (0.9.0 : src/sauvegardes/), centrale-service (sa sauvegarde)"
+    source_doc: "prospera-stories/stories/STORY-1196.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-09 — plateforme #52 (dev ad3b89a, contrats-agent-v1.7), agent #11 (dev 69c7679, agent-0.9.0),
+      centrale #12 (dev cbdcd3c) ; fiche et annonce avant le code (stories #1394). Complète chaque jour, incrément chaque
+      heure sur l'horloge scellée ; Mongo et MinIO au même instant (écrivains suspendus pendant la capture du gabarit
+      sauvegarde.compose.json, sur sa sortie standard) ; chiffrement PSV1 en flux, jeu authentifié ; copie hors machine par
+      le contact sur le second support ; rétention 7/4/3 des deux côtés (cas de la plateforme rejoués par l'agent et la
+      centrale) ; ⛔ l'état de confiance n'entre dans aucun jeu (juge VOLUME_EXCLU) ; la centrale sauvegarde sa base et son
+      AC vers l'hôte de la plateforme. Node 25 : 846, 223, 183 ; mutation 31/31 et 18/18 ; pile grp-b réelle (verrou 15:25
+      → 15:28) : 94 = 94, 91 dans la tranche, 0 hors tranche. D-1196-1 → 12. Lot 8 de B, n° 30. Suivante : STORY-1197.
+      NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"
