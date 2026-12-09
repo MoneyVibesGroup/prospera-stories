@@ -9,6 +9,15 @@
 
 ### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
 
+- **PRA-09 (Administration, première partie) — DONE le 09/12 : prospera-app #9, `dev` `9f9b9a5`.** Bilan d'installation,
+  rôles et droits, données, essai, rendus comme la vue « Espace applicatif » du prototype (captures côte à côte
+  `frontend-stories/captures/PRA-09/`) ; maquette validée le 08/12 (`1796753280-d9f9`). Écritures sous `<Ecriture>`,
+  exports hors garde. AC-2 sur la vraie pile et Integration Gate d'AC-7 reportés à PRA-11. Deux demandes à B (ci-dessous).
+  Q-PO `instance:roles:*` (défaut : `instance:bilan:consulter`). Fichiers de A dits dans la PR (`fr.json`, `generer.mjs`,
+  `contrat/README.md`, types d'auth générés, `sonner.tsx`).
+- **Sans CI GitHub (décision de l'utilisateur, 09/12)** : GitHub Actions refuse les jobs depuis le 08/12 à 23:55 (facturation),
+  et l'utilisateur ne veut pas payer pour le moment. Les PR de C se fusionnent sur les preuves des mêmes étapes jouées sur
+  le poste (lint, tsc, tests, build, budget, e2e), dites dans la PR. PRA-09 est la première fusionnée ainsi.
 - **PRA-08 (coque) — DONE le 08/12 : prospera-app #8, `dev` `7ca78d8`.** La coque reprend l'« Espace applicatif »
   du prototype (barre latérale et barre du haut de l'app du cabinet ; captures côte à côte `frontend-stories/captures/PRA-08/`),
   ruban « Mode démo » de PRA-07 monté (ses 4 e2e verts), habillage AD-13, contrat d'emplacement AD-16, accueil.
@@ -281,6 +290,13 @@ seulement.
   l'a fait) et demande à D toute modification, ici.
 
 ## Demandes aux autres groupes
+
+- **→ B (2026-12-09, PRA-09) : catalogue — ouvrir `GET /api/instance/v1/mises-en-service/{org}` et
+  `GET /api/instance/v1/essais/{org}` au membre qui détient `instance:bilan:consulter` de son organisation** (aujourd'hui
+  `org:read` de plateforme seulement). Sert le « Mis en service le … » du bilan et la date de début et la jauge de
+  l'essai de la maquette validée ; l'Administration s'en passe en attendant (écarts 1 et 2 de PRA-09). — ouverte
+- **→ B (2026-12-09, PRA-09) : état publié — un champ `depuisLe` par module** (date ISO du passage dans l'état courant),
+  pour dater chaque état du bilan sans seconde lecture ; à défaut de la demande précédente. — ouverte
 
 - **→ B (2026-12-09, STORY-1231) : demande « b » — catalogue, `sycebnl@1.0` au cliché des référentiels packagés**
   (`referentiels-packages.snapshot.ts`, après les autres, ordre du registre de `bilan-service`), à la fusion de 1230 et
@@ -813,6 +829,13 @@ seulement.
 > (§ « ⚠ Contrats »).
 
 ## Questions à l'utilisateur ou au PO
+
+- **✅ 2026-12-08 — PRA-09 : maquette validée par l'utilisateur le 08/12/2026** (l'Administration dans « Espace
+  applicatif » : bilan, rôles et droits, données, essai ; Artifact https://claude.ai/artifact/FEn4wbM4pYPJYJ3uqLoBgp, version `1796753280-d9f9`).
+  Code livré le 09/12 (prospera-app #9).
+- **Q-PO 2026-12-09 — PRA-09 : un droit `instance:roles:*` pour « Rôles et droits » ?** (défaut : `instance:bilan:consulter`)
+  Aucun droit `instance:roles:*` n'existe ; l'onglet et ses deux écritures exigent `instance:bilan:consulter`. Un droit
+  propre demanderait D (auth-service) et le manifeste `instance`.
 
 - **❓ 2026-12-09 — STORY-1231 : un dossier EBNL dont la décision d'axes dit `SMT`.** Le SMT des EBNL (art. 6) n'a pas de
   paquet avant STORY-1233. **Choix par défaut appliqué (Q-PO-1231-1) : refus nommé** (`SYSTEME_COMPTABLE_INDETERMINE`,
