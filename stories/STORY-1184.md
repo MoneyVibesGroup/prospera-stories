@@ -1,10 +1,10 @@
 # STORY-1184 : les prospects du cabinet, jusqu'au dossier ouvert
 
-Status: in-progress — **partie 1** (le cycle du prospect et l'ouverture du dossier) **fusionnée le 2026-12-09**
-(cabinet #12, `dev` `c11a004`) ;
-**partie 2** (la proposition devient une mission de 1089, « gagné » rattache la mission) **en cours** sur la suite de
-STORY-1089 de C (D-1089-28 → 34, cabinet #10, `dev` `a66b7a9`) : contrat et décisions D-1184-14 → 21 annoncés le
-2026-12-09 avant la fusion du code — lot 8 de D, n° 13
+Status: done — **partie 1** (le cycle du prospect et l'ouverture du dossier) **fusionnée le 2026-12-09**
+(cabinet #12, `dev` `c11a004`) ; **partie 2** (la proposition devient une mission de 1089, « gagné » rattache la
+mission) **fusionnée le 2026-12-09** (cabinet #13, `dev` `442cfa8`), sur la suite de STORY-1089 de C (D-1089-28 → 34,
+cabinet #10, `dev` `a66b7a9`) ; contrat et décisions D-1184-14 → 21 annoncés avant la fusion (#1398) — lot 8 de D,
+n° 13
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 13. « Fini quand » : prospect, origine, étape, prochaine
 action et sa date ; une proposition devient une mission de 1089 ; « gagné » ouvre le dossier client par la route
@@ -297,7 +297,8 @@ rebase sur `origin/dev` avant la fusion).
 - → C (2026-12-09, partie 2, **non bloquante**) : `vueMission` expose l'état du dernier lien d'acceptation
   (`lien: { statut: ACTIF | UTILISE | ANNULE | BLOQUE, expireLe } | null`) ; D lira alors l'état réel (bloqué compris)
   au lieu de sa copie (D-1184-17).
-- → B (partie 2, après la fusion) : recopie du manifeste `missions` 0.7.0 au catalogue (une lecture de plus).
+- → B (partie 2, après la fusion) : recopie du manifeste `missions` 0.7.0 au catalogue (une lecture de plus) —
+  **ouverte** (stories `main` `6ae24f4`, cabinet `dev` `442cfa8`).
 
 - → C (information) : manifeste `missions` 0.6.0 (deux droits, deux lectures) ; les droits proposés dans la demande
   (`consulter|gerer`) deviennent `gerer|superviser` (D-1184-2). La partie 2 attend le SHA de la suite de 1089.
@@ -311,6 +312,50 @@ rebase sur `origin/dev` avant la fusion).
 - Faits `prospect.*` (D-1184-11) ; rappel des actions du jour par notification (FE-175 écart 7) ; changement de
   responsable ; import d'une liste de contacts ; honoraires attendus par étape ; calendrier des jours fériés pour le
   prochain jour ouvré ; effacement des prospects avec l'organisation (routes d'instance « à créer » du manifeste).
+
+## Livré — partie 2 (2026-12-09)
+
+- **prospera-cabinet-service #13** (`dev` `442cfa8`) : dans `src/modules/prospects/`, les règles pures (table des gestes
+  étendue, signataire par défaut, prix de la carte, prochaine action déduite de la mission, état du lien gardé),
+  `ProspectsService` (proposition, modification, envoi, nouveau lien, annulation du lien, scan, lettre ; relance, perdu
+  et reprise d'une proposition ; rattachement au « gagné », `A_REFAIRE` refait par l'ouverture suivante), 7 routes sous
+  `/api/v1/cabinet/prospects/{prospectId}/proposition…`, le port `LettresDesProspects` servi par `MissionsService`
+  (`LettresDesMissions`) ; `ProspectsModule` importe `MissionsModule`. **Rien dans `src/modules/missions/`.** Communs
+  annoncés (#1398) : manifeste `missions` 0.7.0 vendu à l'octet (`ORIGINE.json`, sha256 `10dd750f…`), `README.md`,
+  `test/prospects.e2e-spec.ts` (outbox au socle de test). Aucune dépendance, Dockerfile, migration ni fait neuf.
+- Tests : `test/prospects-propositions.e2e-spec.ts` (missions de C réelles, chemin complet : prospect, rendez-vous,
+  proposition, lettre signée, dossier ouvert, mission rattachée), unitaires du domaine et du port ;
+  `scripts/recette/1184/mutations-1184-p2.mjs` (58 mutations pures, 46 du service).
+- **→ B** : recopie du manifeste `missions` 0.7.0 au catalogue — ouverte. **→ C** : état du dernier lien dans
+  `vueMission` — toujours ouverte, non bloquante (D-1184-17 : un lien bloqué se lit encore actif).
+
+## Preuves — partie 2
+
+- Node 25 : lint 0, tsc 0, unitaires 40 suites 488/488 (5 ignorés), build 0, mutations pures 58/58 (50 au premier passage ; 7 qui ne compilaient pas réécrites, une survivante tuée par un test) ; Node 24 (Docker) : unitaires 40 suites 493/493, e2e prospects 20/20 (la neuve `prospects-propositions` 7/7, la partie 1 13/13), toutes les e2e 8 suites 71/71, tsc 0, build 0, `cabinet-service` sain (§1.5 : runtime + compose grp-d, /health 200, 401 sans jeton, 0 secret aux journaux) ; mutations du service 46/46 (base verte ; 7 réécrites pour compiler avant la passe).
+- **Mutations équivalentes** (nommées dans l'en-tête du script, non comptées) : `depuis: maintenant` du lien gardé à
+  l'envoi (l'envoi fige la lettre au même instant, la relance part du plus tardif des deux ; au nouveau lien la même
+  mutation est tuée) ; l'écriture des gestes de la lettre sans `rev` (seule une course entre deux gestes du même
+  prospect la distingue) ; la taille des lots de lecture de la liste (le nombre d'appels, pas le résultat) ; « perdu »
+  qui lit la mission hors proposition (une lecture de plus, sans effet) ; `dossierId` rendu par le port réel (rattacher
+  deux fois au même dossier ne fait rien chez C, D-1089-32 ; tuée au port simulé de la partie 1) ; le chemin « gagné
+  entre-temps » du verrou d'ouverture (seule une course entre deux ouvertures l'atteint).
+- Sans CI GitHub (règle du 09/12) : étapes du workflow jouées sur le poste, commentaire « Preuves locales (sans CI
+  GitHub) » sur la PR ; fusion `gh pr merge 13 --rebase --delete-branch` ; arbre de `dev` = arbre prouvé (`e0c12be`).
+- Verrou Docker pris par scripts autonomes (trap : `down -v --remove-orphans`, `rm -f`, rendu à zéro conteneur
+  `grp-d`) ; aucun message de verrou.
+
+## Pièges — partie 2
+
+- **Une mutation qui ne compile pas ne prouve rien** : sous `noUnusedLocals`/`noUnusedParameters`, retirer un usage rend
+  une variable inutilisée (TS6133) et `if (false)` réduit le type à `never`. 7 mutations pures et 7 du service étaient
+  dans ce cas ; avant toute passe, chaque mutation est vérifiée par le service de langage TypeScript (diagnostics du
+  fichier muté), puis réécrite pour compiler (`void x`, comparaison à une chaîne voisine).
+- **Une e2e Mongo écrite sans Mongo ne prouve rien** : sous Node 25 la suite est sautée ; sa première course sous Docker
+  a montré 6 échecs du test lui-même (un paramètre par défaut reprenait le signataire quand le test passait `undefined` ;
+  l'identité du cabinet sans `nom` ⇒ 422 à l'envoi ; le `createdAt` de la mission chez C suit l'horloge réelle, pas
+  l'horloge pilotée). Aucun défaut du code ; corrigés dans deux commits, puis la base verte avant les mutations.
+- **Panne réseau en pleine passe** : le script de mutations restaure chaque fichier dans un `finally` ; à la reprise,
+  `--ancres` (chaque texte d'origine trouvé une fois) prouve qu'aucun mutant n'est resté écrit.
 
 ## Livré — partie 1 (2026-12-09)
 
