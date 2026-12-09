@@ -1268,7 +1268,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 ## Demandes aux autres groupes
 
 - **→ B (2026-12-09, STORY-1206) : recopie du manifeste `comptabilite` 0.24.0 au catalogue (deux lectures
-  `GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes[/{modeleId}]` ; droits inchangés ; `dev` `ec80295`) — ouverte.**
+  `GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes[/{modeleId}]` ; droits inchangés ; `dev` `ec80295`) — servie (09/12, catalogue #140, `dev` `f21ce4b`).**
 - **→ A (2026-12-09, STORY-1206, information FE-172) : les routes des écritures récurrentes, le passage à appeler à
   l'ouverture de l'Atelier et du Brouillard (`POST …/exercices/{e}/ecritures-recurrentes/propositions`), la proposition
   `REFUSEE` `PERIODE_CLOSE` et son report d'un geste (`reporter: true`) ; types depuis l'OpenAPI vivant — ouverte.**
