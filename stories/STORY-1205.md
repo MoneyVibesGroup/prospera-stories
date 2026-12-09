@@ -1,6 +1,7 @@
 # STORY-1205 : les actions en masse dans le brouillard
 
-Status: in-progress — fiche et contrat annoncés avant le code (2026-12-08) — lot 8 de D, n° 22
+Status: done — livré le 2026-12-08 (prospera-comptabilite-service #59, `dev` `6eb2eb3`) ; fiche et contrat
+annoncés avant le code (prospera-stories #1363) — lot 8 de D, n° 22
 
 **Plan :** `coordination/PLAN-LOT-8-2026-11-27.md` §4.1, ligne n° 22. « Fini quand » : sur une sélection choisie par un
 humain : valider, réimputer, supprimer ; chaque écriture passe les contrôles de la validation unitaire ; refus nommé par
@@ -111,7 +112,8 @@ faites par B (« Demandes »).
 
 ## Demandes
 
-- **→ B (demande « ag », acceptée par B le 08/12 ; bloquante pour la fusion du code de D)** : (1) `ecritures.module.ts` exporte `ValidationService` ; (2) un
+- **→ B (demande « ag ») — SERVIE** par B (comptabilité #57, `dev` `82fbbb2` ; un identifiant qui n'est pas un
+  UUID est une erreur de l'appelant, D-ag-1) : (1) `ecritures.module.ts` exporte `ValidationService` ; (2) un
   dernier paramètre facultatif `contexte?: { actionEnMasse: string }` à `ValidationService.valider`,
   `BrouillardService.imputer` et `BrouillardService.abandonner` : présent, la ligne de piste du geste porte
   `donnees.actionEnMasse` ; absent, rien ne change (routes unitaires intactes).
@@ -123,3 +125,49 @@ faites par B (« Demandes »).
 Le report en masse au mois ouvert (D-1205-11) ; la lecture d'une action passée ; la liste commune du brouillard avec
 sa provenance côté serveur (`GET …/ecritures` filtré par origine, B, FE-171 écart 2) ; la suppression d'une écriture
 importée qui laisse le même fichier se réimporter (FE-171 écart 6).
+
+## Livré (2026-12-08)
+
+- **prospera-comptabilite-service #59** (`dev` `6eb2eb3`) : dossier de D `src/automatisation` — `actions-en-masse.ts`
+  (pur : `ordonner`, `natureCalculee`, `natureQuiRefuse`, `ligneAReimputer`, `bilan`, `lireLErreur`, refus de D),
+  `ActionsEnMasseService.agir`, `ActionsEnMasseController` (trois routes), DTO ; `AutomatisationModule` importe
+  `EcrituresModule`. Socle `test/socle/actions-en-masse.socle-spec.ts`. Commun : `openapi.json` seul (additif, annoncé
+  #1363). Aucun fichier de B : les deux retouches de `src/ecritures` sont celles de B (#57, `82fbbb2`).
+- **Contrat** : conforme à l'annonce.
+
+## Preuves
+
+- **Node 25** : `src/automatisation/actions-en-masse*` 2 suites, 62 tests (39 purs, 23 du service) ; `src/automatisation` et
+  `src/import-ecritures` 12 suites, 210 tests ; `tsc` 0 après le rebase sur `82fbbb2` ; lint des fichiers touchés 0 ;
+  cliché `openapi.json` régénéré (garde verte ; `RefusNommeDto` déjà pris, renommé `RefusDUneEcritureDto`).
+- **Mutations** (49) : 47 rouges sur assertion au premier passage (`ts-jest` en transpilation seule à partir de P4 :
+  aucun mutant ne peut rougir par la seule compilation) ; 2 survivants tués par des tests ajoutés (P28 : des détails
+  qui ne sont pas un objet ; S4 : un doublon d'une écriture absente) ; aucun équivalent.
+- **Node 24** (Docker, image de vérification de B, MongoDB 8 en jeu de répliques, Kafka KRaft ; arbre `73167a1` =
+  `dev` `6eb2eb3`, même arbre vérifié) : unitaires 134/134 suites (2 117 tests, 3 ignorés) ; socle `actions-en-masse`
+  **13/13** : validation de 5 écritures (3 validées dans l'ordre des dates AC-000001 → 3, une refusée
+  `TRESORERIE_CREDITRICE`, une d'un autre exercice `ECRITURE_INTROUVABLE` jamais touchée), une ligne de piste
+  `ECRITURE_VALIDEE` par écriture qui cite l'action et aucune pour la refusée, rejeu sans effet ni ligne neuve, 403 sans
+  le droit de valider ; réimputation (ligne de charges changée, `IMPUTATION_CHOISIE` citée, sans effet si déjà à ce
+  compte, 422 `COMPTE_SANS_RACINE` et `TIERS_REQUIS` avant tout, validée et ligne ambiguë refusées) ; suppression (deux
+  abandons cités, validée refusée) ; piste de l'exercice intacte ; 400 sur le corps ; autre cabinet 404 ; autre dossier
+  `ECRITURE_INTROUVABLE`. Premier passage (arbre `f54bf42`) : socle `validation` 28/28, `ecritures` 19/19,
+  `regles-d-affectation` 10/10 ; secrets 0.
+- **§1.5** : `docker compose -p grp-d --profile comptabilite up --build` sain (4 services) ; `/health` 200, les trois
+  routes 401 sans jeton.
+- **CI GitHub** : la dernière exécution n'a pas démarré (facturation du compte GitHub, réservée à l'utilisateur) ; la
+  précédente ne rougissait que sur la donnée de test 3999, corrigée (801100).
+- **Verrou Docker** : deux passages par script autonome (00:36 → 00:43, 01:08 → 01:24), chacun sous 30 min, rendus par
+  le `trap` à zéro conteneur `grp-d`, après 2 h d'attente du verrou (A, B, C).
+
+## Pièges
+
+- **Une demande à B qui change la signature d'un service de B** : coder contre une copie locale non committée de la
+  signature demandée (`git diff src/ecritures` gardé à part), commit des seuls fichiers de D, puis retirer la copie et
+  rebaser sur le SHA de B avant tout `tsc`, mutation finale ou preuve Docker.
+- **Un nom de DTO déjà pris** (`RefusNommeDto` existe dans `exercices/tenue.dto.ts`) : la garde OpenAPI des homonymes
+  le dit ; renommé `RefusDUneEcritureDto`.
+
+## Suivante
+
+STORY-1206 (les écritures récurrentes du dossier, `_wt-d-compta`, docs `_wt-d-stories`).

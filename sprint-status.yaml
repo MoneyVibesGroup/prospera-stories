@@ -647,6 +647,16 @@ reserved_ranges:
       REGLE_DOSSIER / REGLE_CABINET) ; essai sur six mois (POST …/essai, dernierEssai) ; ESSAI_REQUIS à l'activation ;
       import : comptesAbsents[].regles. Lot de factures → B (ouverte). Node 25 82 + 68 tests, mutations 40 (3 équivalentes).
       Suivante : STORY-1205.
+  - range: "STORY-1205"
+    status: "done"
+    owner: "Groupe D, lot 8 n° 22 — les actions en masse dans le brouillard (prospera-comptabilite-service, dossier src/automatisation ; EPIC-281, 8 points)"
+    source_doc: "prospera-stories/stories/STORY-1205.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-08 — prospera-comptabilite-service#59 (dev 6eb2eb3) ; annonce avant le code (docs #1363) ;
+      demande « ag » servie par B (#57, dev 82fbbb2). Valider, réimputer, supprimer une sélection (1 → 200) par les
+      services unitaires de B ; une issue par écriture, bilan complete ; piste du geste citant l'action (actionEnMasse).
+      Suivante : STORY-1206.
   - range: "STORY-1184"
     status: "in-progress"
     owner: "Groupe D, lot 8 n° 13 — les prospects du cabinet, jusqu'au dossier ouvert (prospera-cabinet-service, dossier prospects sous la garde de missions ; EPIC-279, 5 points)"
