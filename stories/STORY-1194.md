@@ -1,6 +1,7 @@
 # STORY-1194 : Le correctif s'applique seul à 72 heures (FR-19)
 
-Status: in-progress — fiche écrite le 2026-12-09 par une sous-session du groupe B juste avant de coder (lot 8, n° 28 de B ;
+Status: done — **livrée le 2026-12-09** : centrale-service **#10** (`5477d5f`), agent-instance **#9** (`6139280`, `agent-0.7.0`) ;
+voir « Livraison ». Fiche écrite le 2026-12-09 par une sous-session du groupe B juste avant de coder (lot 8, n° 28 de B ;
 `coordination/PLAN-LOT-8-2026-11-27.md` §2.2, ligne 28 ; identifiant réservé par le plan).
 
 **Épic :** EPIC-152 (correctifs de sécurité et fin de maintenance) · FR-19 · AD-31 (le chemin rapide hors vagues), AD-32
@@ -140,3 +141,36 @@ Interne au moteur (B). Aucun fait Kafka, aucun manifeste de module, aucun droit,
 - Le **retour arrière choisi par le DSI** (1135, « Nommé pour plus tard ») : il suivra D-1194-7 (niveau de correctif
   courant).
 - Les **vagues** (EPIC-156) qui ignorent `nature: CORRECTIF`.
+
+## Livraison (2026-12-09)
+
+Contrat annoncé avant le code (prospera-stories **#1387**, `main` `d36bfe6`), livré conforme à l'annonce.
+
+| PR | Poussé → sur `dev` | Ce qu'elle porte |
+|---|---|---|
+| centrale-service **#10** | `0cf4b71` → **`5477d5f`** | `src/correctifs.ts` (échéance, report, `suivre` : appliqué, revenu, imposition ; vue de l'horloge ; `HORS_PERIMETRE`) ; `registre.ts` (cinq colonnes de l'annonce, `version_agent` du rapport, `ALTER TABLE` au démarrage) ; `http.ts` (route du report ; le rapport garde la version de l'agent) ; `test/horloge-correctifs.test.ts` ; README |
+| agent-instance **#9** | `a44a279` → **`6139280`** | copie `contrats-agent-v1.5` (`f7957f0`) ; `agent-0.7.0` ; le contact dépose `correctifs` ; `versions.ts` (nature, avis) ; `promotion.ts` (niveau de correctif courant, correctif sans déplacer la version d'avant, gel par fichier, abandon `CIBLE_CHANGEE`) ; `test/correctifs.test.ts` ; README |
+
+Chaque PR : à jour sur `origin/dev` avant la fusion, `mergedAt` non nul, `headRefOid` = SHA poussé, arbres identiques entre la
+branche et `dev` après le rejeu. Ni l'un ni l'autre dépôt n'a de workflow CI : fusion sur preuves locales, commentées sur
+chaque PR (« Preuves locales (sans CI GitHub) »).
+
+### Preuves
+
+- **Centrale** (Node 25.2.1) : `typecheck` vert ; `npm test` **150/150** (139 avant) ; mutations **26/26** (24 au premier
+  tour ; survivants — un plan du correctif encore en cours tenu pour revenu, la fin de la fenêtre du DSI tenue pour ouverte —
+  tués par deux cas ajoutés).
+- **Agent** (Node 25.2.1) : `typecheck` vert ; `npm test` **177/177** (164 avant) ; mutations **22/22** (20 au premier tour ;
+  survivants — l'ordre des correctifs déposés en gel, l'essai d'un plan abandonné remis au correctif — tués par deux
+  assertions ajoutées).
+- **Sans Docker** : ni module Nest, ni dépendance, ni Dockerfile ne changent. Verrou Docker non pris.
+
+### Écarts à la fiche
+
+- Aucun écart de contrat. Le tour des correctifs (`POST …/correctifs/tours`) rend aussi `horloges` (ce que le tour a noté :
+  `APPLIQUE`, `REVENU`, `IMPOSE`), ajout à la route d'opérateur.
+- Un plan revenu est noté (`revenuLe`, journal d'alerte) mais **n'arrête pas** l'imposition : la reposer ne change rien
+  (l'agent tient la version en échec), et un abandon (`CIBLE_CHANGEE`, que le rapport ne distingue pas d'un échec) ne
+  bloque ainsi jamais le correctif.
+- **D n'a pas encore livré** `correctif-securite` (notification-service `dev` `087ac2a` au 09/12, 13:45) : sur une vraie pile,
+  l'envoi au DSI reste `HORS_PERIMETRE`, rejoué à chaque tour, et l'horloge ne part pas (D-1194-11).
