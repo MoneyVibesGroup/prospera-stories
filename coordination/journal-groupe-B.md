@@ -2272,6 +2272,24 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-09, STORY-1199 (lot 8, n° 33) — le registre des consentements, annoncée AVANT le code** (fiche
+  `stories/STORY-1199.md`, D-1199-1 → 13). **prospera-plateforme** (part « moteur », étiquette neuve
+  **`contrats-agent-v1.10`**, ajouts seuls) : `contrats/agent/consentements.json` (neuf : vocabulaire fermé des finalités
+  v1 `correction-des-erreurs` 1-2, `apprentissage-commun` 3, `agregats-de-mesure` 3 ; refus, journal, file d'export, cas) ;
+  `contrats/agent/commande-consentement.schema.json` (neuf, `commande-consentement@1` : `CONSENTEMENT_DONNER |
+  CONSENTEMENT_RETIRER | DESIGNATION_AJOUTER | DESIGNATION_RETIRER`) ; `contrats/agent/registre-consentements.schema.json`
+  (neuf, la copie, JWS ES256 `prospera-registre-consentements+jws` par l'identité de l'instance) ;
+  `contrats/etat-voulu.schema.json` : `contratClient` facultatif ; `contact-requete.schema.json` : `registreConsentements`
+  facultatif ; `contact.openapi.json` 1.8.0 (`PUT …/instances/{instanceId}/contrat-client`, `GET
+  …/instances/{instanceId}/consentements`, opérateur de simulation) ; `agent-executeur.openapi.json` 1.8.0 (`GET
+  /consentements`). **agent 0.12.0** (`src/consentements/`) ; **centrale** (la copie gardée, le contrat client à l'état
+  voulu). **⚠ Communs — prospera-paiement-service** : fait neuf **`paiement.abonnement.contrat.signe@1`** (schéma
+  `contrat/schemas/paiement.abonnement.contrat.signe.json` ; publié dans la transaction de l'engagement quand le corps porte
+  `consentements` ; keyé sur Money Vibes) ; manifeste **`paiement` 1.6.0 → 1.7.0** (C5, un ajout ; lu par l'agent de la
+  plateforme), recopié au catalogue dans la story. **auth-service** (rendu par D, `2a026ab`) : route interne **`PUT
+  /api/v1/interne/organisations/{organisationId}/dirigeant`** (jeton du moteur seul) ; aucun droit, aucun module neuf.
+  **A** : rien à générer (la coque lira `GET /consentements`, la console `GET …/consentements`). **C**, **D** : rien.
+
 - **2026-12-09, STORY-1198 — LIVRÉ** (plateforme #54 `dev` `de06d16`, étiquette **`contrats-agent-v1.9`** ; agent #13 `dev`
   `c6f8fff`, `agent-0.11.0` ; centrale #14 `dev` `883ae42`) : conforme à l'annonce ci-dessous. **A** : `GET /support`
   de l'exécuteur et `GET /api/centrale/v1/support` (écrans d'EPIC-154). **C** : rien. **D** : la demande des comptes Money
@@ -3063,6 +3081,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
     `@2.3` reste, `$setOnInsert`).
 
 ## Questions à l'utilisateur ou au PO
+
+- **Q-B-L8-5 (09/12, STORY-1199) — le vocabulaire des finalités** : aucun document ne fixe la liste fermée des finalités
+  (AD-13 la demande, l'IA commune en nomme deux). **Choix retenu par défaut** (D-1199-2, version `1` de
+  `contrats/agent/consentements.json`) : `correction-des-erreurs` (niveaux 1 et 2), `apprentissage-commun` (niveau 3),
+  `agregats-de-mesure` (niveau 3). Une finalité de plus, ou d'autres niveaux, font une version `2` du contrat ; la
+  validation juridique des clauses (PRD §8.2) reste ouverte.
 
 - **Q-B-L8-4 (08/12, STORY-1192) — l'échéance d'un module désinstallé** : une échéance soldée ne prolonge pas un droit
   `REVOKED` (« ne rien rouvrir de ce qu'une décision a fermé », STORY-279). Réinstallé après son échéance, le module revient
