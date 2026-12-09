@@ -463,6 +463,22 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **27 — STORY-1193 (09/12) — faite** : l'artefact de correctif, sans migration (EPIC-152, FR-19 ; AD-30, AD-31).
+    - **plateforme #50** (`dev` **`f7957f0`**, `headRefOid` `74eb945`, étiquette **`contrats-agent-v1.5`**), **centrale #9**
+      (`dev` **`a7c01ef`**, `headRefOid` `26ef7d1`) ; arbres identiques ; annonce, fiche et demande à D avant le code :
+      stories **#1380**.
+    - Le correctif est un manifeste `nature: CORRECTIF` (avis, CVSS, faille exploitée, `critique` liée par le schéma à CVSS ≥ 9
+      ou exploitée ; `migrer: false` et les migrations de sa base, service par service) ; la CI de publication
+      (`scripts/publication.ts`) le refuse avant signature s'il porte une migration, une perte, une majeure hors maintenance,
+      deux correctifs d'une majeure… ; la centrale le rejuge (`422 BASE_NON_PUBLIEE | MAJEURE_HORS_MAINTENANCE |
+      BASE_SANS_MIGRATIONS | CORRECTIF_AVEC_MIGRATION`), l'annonce par instance (ticket d'appel), envoie l'e-mail au DSI et à
+      Money Vibes (`correctif-securite`), date `prevenuLe`, et le rend dans la réponse du contact à un agent ≥ 0.7.0 (1194).
+    - **Preuves** : Node 25 plateforme 831/831, centrale 139/139 ; `typecheck`/`tsc` verts ; mutations 18/18 et 19/19 (quatre
+      survivants tués par des tests ajoutés). Sans Docker (aucun Nest, dépendance ni Dockerfile) : **verrou non pris**.
+    - Décisions D-1193-1 → 9. Demande à D : modèle `correctif-securite` (prise par D le 09/12). Rituel : deux demandes neuves
+      de C à B du 09/12 (« b » : `sycebnl@1.0` au cliché du catalogue, 1231 ; le BFF relaie les routes des familles
+      `exigences-bancaires-uemoa` et `modele-lettre-mission`, 1265 et 1266) — **à placer par la session de groupe**, non
+      servies ici. Poste en veille de ~03:00 à ~10:00 pendant les mutations (horloge sautée : `timeout` négatifs, réseau coupé).
   - **26 — STORY-1192 (08/12 → 09/12) — faite** : désinstaller et réinstaller un module (EPIC-144, FR-39, FR-3 ; C9).
     - **catalogue #135** (`dev` **`f8ce638`**, `headRefOid` `4e4ae8a`), **BFF #51** (`dev` **`9267c55`**, `headRefOid`
       `9cd6bdf`), **recette #42** (`dev` **`0964abc`**, `headRefOid` `faf2ff0`) ; arbres identiques ; annonce et fiche
@@ -1079,7 +1095,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   lien, ni secret, ni `organisationId`. Appel inchangé (route directe `POST /api/v1/service/envois`, jeton de service de la
   centrale, `canal: 'email'`), clé d'idempotence `correctif-securite-<instanceId>-<version>-<niveauCorrectif>-<DSI|MONEY_VIBES>`.
   D'ici là, l'envoi reste `REFUSE` (vu à `GET /api/centrale/v1/correctifs`) et `prevenuLe` vide : l'horloge de 72 heures
-  de 1194 ne part pas. Demandée à D par message (`moneyvibes-apps-d3`). — **ouverte**.
+  de 1194 ne part pas. Demandée à D par message (`moneyvibes-apps-d3`). — **prise par D le 09/12** (sous-session de D,
+  sur le modèle de 1191 ; SHA de fusion à relayer). Centrale livrée (#9, `dev` `a7c01ef`) : l'envoi part dès le modèle servi.
 - **→ A (09/12, STORY-1192) : désinstaller et réinstaller un module (écrans S9 de la console) débloqué** par BFF #51
   (`dev` `9267c55`) et catalogue #135 (`dev` `f8ce638`) : `POST /api/v1/admin/orgs/{orgId}/desinstallations`
   (`{ module }` → `201`, `200` au rejeu ; `409` `MODULE_REQUIS_PAR` avec `details.modules`, `MODULE_NON_INSTALLE`,
@@ -2147,6 +2164,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   rien à générer (la console et le bandeau viendront sur des routes authentifiées). **C** : rien. **D** : la demande
   ci-dessous.
 
+- **2026-12-09, STORY-1193 — LIVRÉ** (plateforme #50 `dev` `f7957f0`, étiquette **`contrats-agent-v1.5`** ; centrale #9
+  `dev` `a7c01ef`) : conforme à l'annonce, plus `422 BASE_SANS_MIGRATIONS` à la publication ; les interrupteurs d'un
+  correctif sont recopiés de sa base. L'agent reste à `v1.4.1` (il recopiera `v1.5` en 1194). **A**, **C** : rien. **D** :
+  le modèle `correctif-securite` (demande prise).
 - **2026-12-09, STORY-1192 — LIVRÉ** (catalogue #135 `dev` `f8ce638`, BFF #51 `dev` `9267c55`, recette #42 `dev`
   `0964abc`) : conforme à l'annonce du 08/12 ci-dessous (route, `DELETE`, `409 MODULE_DESINSTALLE`, relais BFF, quatre
   codes). Aucun fait, aucun manifeste. **A** : types du BFF à régénérer.
@@ -2931,6 +2952,16 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **Ajv strict et les sous-schémas conditionnels** (STORY-1193) : `strictRequired` veut chaque propriété de `required`
+  définie dans le même sous-schéma (`then: { required: ['x'], properties: { x: true } }`), `strictTypes` veut `type` dans un
+  `items` conditionnel ; et la garde « objets fermés » de `contrats-agent.test.ts` refuse un `type: 'object'` ouvert. Issue :
+  pas de `type: 'object'` dans `if`/`then`/`else`, et un `items` conditionnel FERMÉ (copie du service avec la règle en plus).
+- **Le poste s'est mis en veille pendant une suite** (STORY-1193, ~03:00 → ~10:00) : `subprocess` a levé un `timeout`
+  négatif, git et `gh` ont échoué en « TLS handshake timeout ». Le script de mutation restaure le fichier dans un `finally` :
+  vérifier `git status` puis relancer seulement les mutants restants.
+- **Python `open(p, 'w')` sans `newline=''` écrit des CRLF sous Windows** (STORY-1193) : `.gitattributes` (`eol=lf`) les
+  normalise au commit, mais la copie de travail reste CRLF jusqu'au prochain `checkout`.
 
 - **Le lint en local sur un checkout CRLF cache les vraies erreurs** (STORY-1192) : des milliers de `Delete ␍` noient deux
   `no-unnecessary-type-assertion` qu'a trouvées le lint Node 24. Filtrer : `npx eslint … | grep -v "␍"`.
