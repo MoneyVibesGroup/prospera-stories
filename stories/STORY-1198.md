@@ -1,6 +1,6 @@
 # STORY-1198 : Le support à distance à la demande (FR-23)
 
-Status: en cours — fiche écrite juste avant de coder (lot 8, n° 32 de B ; `coordination/PLAN-LOT-8-2026-11-27.md` §2.2,
+Status: done — livrée le 2026-12-09 (plateforme #54 (dev de06d16, contrats-agent-v1.9), agent #13 (dev c6f8fff, agent-0.11.0), centrale #14 (dev 883ae42)) ; fiche écrite juste avant de coder (lot 8, n° 32 de B ; `coordination/PLAN-LOT-8-2026-11-27.md` §2.2,
 ligne 32 ; identifiant réservé par le plan).
 
 **Épic :** EPIC-154 (support à distance à la demande) · FR-23 · NFR-2 · AD-20 (le tunnel ouvert par l'agent, borné,
@@ -126,3 +126,39 @@ commun.
   réel (le gabarit laisse `AGENT_AUTH_JWKS` vide : inerte).
 - La garde des comptes Money Vibes dans `auth-service` (demande à D).
 - Les écrans : coque, dossier `instance` (ouvrir, prolonger, fermer ; journal) ; console `AP-` (sessions ouvertes).
+
+## Livraison (2026-12-09)
+
+- **plateforme #54** (`dev` **`de06d16`**, `headRefOid` `ed1cb46`, arbres identiques, étiquette **`contrats-agent-v1.9`**) :
+  `commande-support@1`, `support.json` (droit, durées, refus, événements, protocole, 10 cas), contact 1.7.0 (tunnel en
+  upgrade, accès et vue d'opérateur), exécuteur 1.7.0 (`GET /support`), service `agent-support` au gabarit, `AGENT_AUTH_JWKS`
+  vide par défaut.
+- **agent #13** (`dev` **`c6f8fff`**, `headRefOid` `6052eb5`, **`agent-0.11.0`**) : copie `v1.9` ; `src/support/`
+  (`support.ts`, `jeton.ts`, `trames.ts`, `tunnel.ts`, `pilote.ts`, `main.ts`) ; `GET /support` ; tour du support dans le
+  tour du dépôt de l'exécuteur.
+- **centrale #14** (`dev` **`883ae42`**, `headRefOid` `81f72fb`) : copie `v1.9` ; `src/support.ts` (bout
+  Money Vibes du tunnel), routes d'opérateur `…/support/acces`, `GET /api/centrale/v1/support`.
+
+### Preuves
+
+- Node 25 : plateforme **880/880**, agent **270/270**, centrale **197/197** ; `typecheck` verts (trois dépôts).
+- **Mutation** : mutations 27/27 (agent) et 11/11 (centrale), une à une (une à une, sur les fichiers de tests du support).
+- **Tunnel réel, sans Docker** (D-1198-10) : vrai serveur HTTPS de la centrale en mTLS, instance enrôlée par la vraie AC de
+  test, vrai exécuteur (`Support`) et vrai processus `agent-support` (`Pilote`, `Tunnel`), cible TCP : sans le droit
+  `DROIT_ABSENT`, aucun tunnel ; avec, tunnel relié jusqu'à +2 h ; l'opérateur `rachid` passe par l'écoute locale de la
+  centrale, 25 octets vers la cible, 33 en retour ; `SUPPORT_SESSION` au journal chaîné de l'instance ; comptes Money Vibes
+  `FERME` ; à +2 h sur l'horloge scellée, `SUPPORT_FERME:ECHEANCE`, tunnel coupé des deux côtés ; chaîne intacte, aucun
+  jeton au journal.
+- Fusion sur preuves locales (commentaires sur les trois PR). **Verrou Docker : jamais pris.**
+
+### Écarts à la fiche
+
+- Aucun sur le fond. D-1198-6 : le processus `agent-support` relit l'identité à chaque liaison (le certificat se renouvelle
+  sans redémarrage). D-1198-8 : la centrale coupe elle aussi le tunnel une minute après l'échéance annoncée ; une rupture
+  ou une trame invalide ferme le tunnel et ses écoutes.
+
+### Nommé pour plus tard (ajouts)
+
+- Une pile `grp-b` avec `agent-support` monté (balayage des ports de la pile) : avec la story du chemin d'AD-37, quand le
+  JWKS sera joignable depuis l'exécuteur.
+- La contre-pression côté centrale (un opérateur lent) : un `pause` par canal si le besoin se montre.

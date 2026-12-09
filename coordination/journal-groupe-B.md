@@ -463,6 +463,25 @@
     - **Verrou Docker** 06:54 → 07:09 ; rendu, aucun conteneur `grp-b` ; C et D prévenus. Décisions D-1157-1 → 18.
       FE-163 : écarts 1, 2, 6, 8, 11 répondus (fiche). « → A » ci-dessous. Rituel : aucune demande neuve à B (les
       recopies `financement` 0.11.0 / 0.12.0 de C sont à l'ordre « q »).
+  - **32 — STORY-1198 (09/12) — faite** : le support à distance à la demande (EPIC-154, FR-23 ; AD-20, AD-37, AD-36).
+    - **plateforme #54** (`dev` **`de06d16`**, `headRefOid` `ed1cb46`, étiquette **`contrats-agent-v1.9`**), **agent #13**
+      (`dev` **`c6f8fff`**, `headRefOid` `6052eb5`, **`agent-0.11.0`**), **centrale #14** (`dev` **`883ae42`**,
+      `headRefOid` `81f72fb`) ; arbres identiques ; fiche et annonce avant le code : stories **#1407**.
+    - Commande `commande-support@1` (le corps d'AD-37, par l'échange tant que la route de la partie A manque), **jeton
+      revérifié par l'agent** (RS256 du JWKS de l'auth du réel, `exp`, `instance:support:ouvrir`) ; sans `AGENT_AUTH_JWKS`,
+      **inerte** (`DROIT_INVERIFIABLE`) ; une seule fois par `id`. Tunnel et comptes Money Vibes : deux ouvertures, 2 h par
+      défaut, prolongeables (8 h devant soi au plus), fermées à l'échéance (horloge scellée) ou au clic ; comptes fermés par
+      défaut. Tunnel : processus `agent-support` (sortant en mTLS, upgrade `prospera-support/1`, trames, une seule cible,
+      aucune écoute) ; centrale : certificat jugé avant tout, écoute d'opérateur sur sa boucle locale. Journal : `SUPPORT_*`,
+      `COMPTES_MONEY_VIBES_*`, `SUPPORT_SESSION` (opérateur, durée, octets) ; `GET /support`.
+    - **Preuves** : Node 25 plateforme 880/880, agent 270/270, centrale 197/197 ; `typecheck` verts ; mutations 27/27 (agent) et 11/11 (centrale), une à une ;
+      **tunnel réel sans Docker** (vrai serveur mTLS de la centrale, vraie AC de test, vrais exécuteur et `agent-support`) :
+      `DROIT_ABSENT` sans le droit ; relié jusqu'à +2 h ; opérateur `rachid` 25 → 33 octets jusqu'à la cible ;
+      `SUPPORT_SESSION` au journal ; fermé à l'échéance des deux côtés ; chaîne intacte, aucun jeton au journal. Fusion sur
+      preuves locales.
+    - **Verrou Docker** : jamais pris (D-1198-10). Décisions D-1198-1 → 10. Demande « → D » (garde des comptes Money Vibes
+      dans `auth-service`, non bloquante ; message à `moneyvibes-apps-d3`). Rituel : aucune demande neuve à B (PRA-09 et
+      « a » de C restent à placer).
   - **31 — STORY-1197 (09/12) — faite** : restaurer sans jamais reculer la confiance, et le test mensuel (EPIC-153, NFR-7 ;
     AD-16, AD-35).
     - **plateforme #53** (`dev` **`df47cdf`**, `headRefOid` `39ee658`, étiquette **`contrats-agent-v1.8`**), **agent #12**
@@ -2253,6 +2272,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-09, STORY-1198 — LIVRÉ** (plateforme #54 `dev` `de06d16`, étiquette **`contrats-agent-v1.9`** ; agent #13 `dev`
+  `c6f8fff`, `agent-0.11.0` ; centrale #14 `dev` `883ae42`) : conforme à l'annonce ci-dessous. **A** : `GET /support`
+  de l'exécuteur et `GET /api/centrale/v1/support` (écrans d'EPIC-154). **C** : rien. **D** : la demande des comptes Money
+  Vibes (« Demandes »).
 - **2026-12-09, STORY-1198 (lot 8, n° 32) — le support à distance à la demande, annoncée AVANT le code** (fiche
   `stories/STORY-1198.md`, D-1198-1 → 10). **Interne au moteur (B)** : aucun fait Kafka, aucun manifeste de module, aucun
   droit neuf (`instance:support:ouvrir` existe et voyage dans le jeton), rien au catalogue, aucun fichier commun.
@@ -3135,6 +3158,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **Un socket d'upgrade d'un serveur HTTP Node est en demi-ouverture** (STORY-1198) : quand le client coupe, le socket du
+  serveur reçoit `end` mais `destroyed` reste faux ; attendre `end`/`close`, pas `destroyed`.
+- **`erasableSyntaxOnly`** (agent, centrale) : pas de propriété de paramètre (`constructor(private readonly o …)`) ; déclarer
+  le champ puis l'affecter.
 - **La racine d'un volume Docker n'est pas à l'utilisateur de l'image** (STORY-1197) : `minio-donnees` est `0:0 777` ; un
   `tar -x` sous 65532 y écrit, mais sort en 2 en voulant rendre son heure à `.` ; `--no-overwrite-dir`. Un banc qui écrit
   des fichiers en `root` dans un volume MinIO ne ressemble pas au réel (`--user 65532:65532`).
