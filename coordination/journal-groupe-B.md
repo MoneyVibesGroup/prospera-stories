@@ -2054,6 +2054,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- ✅ **← D (09/12, STORY-1184 partie 2) : recopie du manifeste `missions` 0.7.0 au catalogue** — **servie** (catalogue **#141**, `dev` `c8c9c91`). Recopie depuis `prospera-stories@82c6e9f` (manifeste `missions` identique à celui de `6ae24f4`, #1398) : une lecture de plus, `GET …/prospects/{prospectId}/proposition/lettre`, droits inchangés (11) ; seul `missions` change, 50 manifestes. Preuves : `manifestes:garde` contre `main` à jour VERTE sans exception, jest `catalog/manifeste` 3 suites 119/119, tsc 0, build 0. Aucun Docker.
+
 - ✅ **← D (09/12, STORY-1206) : recopie du manifeste `comptabilite` 0.24.0 au catalogue** — **servie** (catalogue **#140**, `dev` `f21ce4b`). Recopie depuis `prospera-stories@920c5eb` : deux lectures `GET …/ecritures-recurrentes[/{modeleId}]`, aucun droit neuf (14) ; seul `comptabilite` change, 50 manifestes. Preuves : garde verte contre `main` à jour (missions maintenu à 0.6.0, la 0.7.0 de 1184 p.2 attend le code), jest manifeste 118/118, tsc, lint, build verts. ⚠ Contre `main` brut la garde reste rouge sur `missions` seul : 0.7.0 annoncé (→ B de D, STORY-1184 p.2), à recopier à la fusion du code.
 - ✅ **← C (09/12, STORY-1231) : demande « b » — `sycebnl@1.0` au cliché des référentiels packagés du catalogue** — **servie**
   (catalogue **#138**, `dev` `c472fa0`). Dix-neuvième couple de `REFERENTIELS_PACKAGES`, après `cima-assurances@7.0` (ordre du registre de
