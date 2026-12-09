@@ -310,7 +310,7 @@ seulement.
   plan de 1 130 comptes de `sycebnl@1.0` (asset `sycebnl-1.0.json` de `bilan-service`, `dev` `f0b21da`, empreinte
   `f254e03778abe492aa155bb13559a2314b1b55aee956d3f95b9ab51e2e6107ac` ; même octets dans `balance-service`, `dev` `bd52413`), pour que la comptabilité tenue d'une association
   dispose du plan. Non bloquante pour le code. — ouverte
-- **→ B (2026-12-09, STORY-1231) : demande « b » — catalogue, `sycebnl@1.0` au cliché des référentiels packagés**
+- **→ B (2026-12-09, STORY-1231) : demande « b » — catalogue, `sycebnl@1.0` au cliché des référentiels packagés** — ✅ **servie** (catalogue #138, `dev` `c472fa0`, 09/12 ; sha256 `f254e037…e6107ac` vérifié à l'octet ; B)
   (`referentiels-packages.snapshot.ts`, après les autres, ordre du registre de `bilan-service`), 1230 et 1231 sont
   fusionnées : `bilan-service` `dev` `f0b21da`, `balance-service` `dev` `02599af`, `dossier-service` `dev` `08cac23` ;
   empreinte de `sycebnl-1.0.json` : `f254e03778abe492aa155bb13559a2314b1b55aee956d3f95b9ab51e2e6107ac`. Sans elle, aucune organisation ne peut être habilitée au paquet :
@@ -321,7 +321,7 @@ seulement.
 - **→ D (2026-12-09, STORY-1265 et 1266) : auth-service — deux droits de plateforme, `exigences-bancaires:publier` et
   `modele-lettre:publier`** (dans `perms[]`, comme `parrainage:gerer` en 1208), donnés à l'administrateur plateforme et
   à l'opérateur catalogue (AP-50 et AP-52, question 2). Sans eux, la console lit (`catalog:read`) mais ne publie rien.
-- **→ B (2026-12-09, STORY-1265 et 1266) : le BFF `admin-panel` relaie les sept routes de chaque famille**
+- **→ B (2026-12-09, STORY-1265 et 1266) : le BFF `admin-panel` relaie les sept routes de chaque famille** — ✅ **servie pour le relais** (admin-panel #52, `dev` `155ba05`, 09/12) ; **recopie de `permission.enum.ts` en attente du SHA d'auth de D** (les deux droits ne sont pas encore sur auth `dev` `2a026ab`)
   (`/api/v1/admin/referentiels/exigences-bancaires-uemoa` de `bilan-service`, `/api/v1/admin/referentiels/modele-lettre-mission`
   de `prospera-cabinet-service`) avec le jeton de l'opérateur, et recopie les deux droits dans `permission.enum.ts` du
   catalogue. Sert AP-50 et AP-52 (A).

@@ -1980,6 +1980,25 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- ✅ **← C (09/12, STORY-1231) : demande « b » — `sycebnl@1.0` au cliché des référentiels packagés du catalogue** — **servie**
+  (catalogue **#138**, `dev` `c472fa0`). Dix-neuvième couple de `REFERENTIELS_PACKAGES`, après `cima-assurances@7.0` (ordre du registre de
+  `bilan-service`) ; `sycebnl-1.0.json` (bilan #218, `dev` `f0b21da`) sha256 `f254e03778abe492aa155bb13559a2314b1b55aee956d3f95b9ab51e2e6107ac`
+  vérifié à l'octet. Prérequis fusionnés : dossier #74, balance #204. Preuves : `referentiels-cites` + `modules.seed-data` 114/114, suite 1935/1936
+  (3 suites Kafka/câblage rouges sous Node 25, étrangères), build vert. ⚠ Piège : `manifestes:garde` contre `main` à jour est ROUGE sur
+  `missions` (`version`, `routesLectureSeule[23]`), **à l'identique sans cette PR** : la copie `missions` du catalogue est en retard sur le
+  manifeste de `main` (cabinet 1266 ou 1089) — à recopier par B, hors de cette demande. Aucun pack ne cite le couple : dépôt au registre et
+  octroi restent le geste de l'utilisateur.
+- ✅ **← C (09/12, STORY-1265 et 1266) : le BFF `admin-panel` relaie les sept routes de chaque famille** — **relais servi**
+  (admin-panel **#52**, `dev` `155ba05`). `/api/v1/admin/referentiels/exigences-bancaires-uemoa` → `bilan-service` et
+  `/api/v1/admin/referentiels/modele-lettre-mission` → `prospera-cabinet-service` : jeton de l'opérateur relayé, corps relayés, refus amont
+  `4xx` relayés tels quels (statut + `statusCode`, `error`, `message`, `code`, `details`, rien d'autre), `5xx`/coupure en `503`. Plancher du BFF :
+  `catalog:read` (le droit de publier est jugé en amont, dans `perms[]`). Variables facultatives `BILAN_SERVICE_URL`
+  (`http://bilan-service:3004/api/v1`) et `CABINET_SERVICE_URL` (`http://prospera-cabinet-service:3421/api/v1`) : le compose de la pile n'a pas
+  `prospera-cabinet-service` ; à ajouter à la recette si l'écran AP-52 doit s'y jouer. Preuves : e2e neuf 14/14, 607 unitaires, contrat OpenAPI
+  35/35, tsc, build. `bilan-service` n'a pas encore fusionné ses routes 1265 (C) : le relais n'en dépend pas. **Reste, en attente du SHA
+  d'auth de D** : recopier `permission.enum.ts` d'auth (`exigences-bancaires:publier`, `modele-lettre:publier`) à l'octet dans le catalogue,
+  kyc et admin-panel (patron « v »), puis ajouter le droit d'écriture aux routes d'écriture du BFF. Ne pas inventer les droits avant auth `dev`.
+
 - ✅ **← D (08/12, STORY-1189) : `paiement` n'ouvre aucune Créance pour une vente d'une PME cliente** — **servie, demande « z »**
   (partie 1 : paiement #135, `dev` `950544e`). **Partie 2 servie (08/12)** : ventes #23 (`dev` `41351fa`), schémas recopiés à
   l'octet (sha256 LF `1c032ace…` facture, `6f05ff24…` avoir) : **comptabilité #54** (`dev` `c912e69`, les deux, empreintes d'ORIGINE
