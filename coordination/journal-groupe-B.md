@@ -2133,9 +2133,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `catalog:read` (le droit de publier est jugé en amont, dans `perms[]`). Variables facultatives `BILAN_SERVICE_URL`
   (`http://bilan-service:3004/api/v1`) et `CABINET_SERVICE_URL` (`http://prospera-cabinet-service:3421/api/v1`) : le compose de la pile n'a pas
   `prospera-cabinet-service` ; à ajouter à la recette si l'écran AP-52 doit s'y jouer. Preuves : e2e neuf 14/14, 607 unitaires, contrat OpenAPI
-  35/35, tsc, build. `bilan-service` n'a pas encore fusionné ses routes 1265 (C) : le relais n'en dépend pas. **Reste, en attente du SHA
-  d'auth de D** : recopier `permission.enum.ts` d'auth (`exigences-bancaires:publier`, `modele-lettre:publier`) à l'octet dans le catalogue,
-  kyc et admin-panel (patron « v »), puis ajouter le droit d'écriture aux routes d'écriture du BFF. Ne pas inventer les droits avant auth `dev`.
+  35/35, tsc, build. `bilan-service` n'a pas encore fusionné ses routes 1265 (C) : le relais n'en dépend pas. **Suite servie par B (10/12, demande « ai »)** : servie par B : auth **#72** `dev` `415908d` (`exigences-bancaires:publier` et `modele-lettre:publier`, PLATFORM_ADMIN seul, borne du jeton 44 → 45) ; `permission.enum.ts` recopié à l'octet : kyc **#33** `bae1159`, catalogue **#143** `a83b8e4`, admin-panel **#53** `923419a` ; les quatre routes d'écriture des deux consoles du BFF exigent désormais le droit de leur famille (admin-panel #53). Noms alignés sur ce qu'exigent bilan #219 et cabinet #11. Fusion sur preuves locales (sans CI GitHub)..
 
 - ✅ **← D (08/12, STORY-1189) : `paiement` n'ouvre aucune Créance pour une vente d'une PME cliente** — **servie, demande « z »**
   (partie 1 : paiement #135, `dev` `950544e`). **Partie 2 servie (08/12)** : ventes #23 (`dev` `41351fa`), schémas recopiés à
@@ -3152,6 +3150,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
     `@2.3` reste, `$setOnInsert`).
 
 ## Questions à l'utilisateur ou au PO
+
+- **Q-B-L8-6 (10/12, STORY-1265 et 1266) — l'« opérateur catalogue » est-il un rôle système à créer ?** La demande de C parlait d'un « opérateur catalogue » : aucun rôle de ce nom n'existe dans auth-service. **Choix retenu par défaut** (décision de B, confirmée par C : c'est une fonction, pas un rôle ; précédent `referentiel:publish`, STORY-149, porté par PLATFORM_ADMIN seul) : `exigences-bancaires:publier` et `modele-lettre:publier` vont à PLATFORM_ADMIN seul, aucun rôle neuf. Si le PO veut un rôle dédié, il reçoit ces deux droits (une ligne dans `system-roles.ts`, un cran de la borne du jeton : elle est pleine à 45).
 
 - **Q-B-L8-5 (09/12, STORY-1199) — le vocabulaire des finalités** : aucun document ne fixe la liste fermée des finalités
   (AD-13 la demande, l'IA commune en nomme deux). **Choix retenu par défaut** (D-1199-2, version `1` de
