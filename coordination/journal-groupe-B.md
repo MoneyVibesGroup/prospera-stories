@@ -2339,6 +2339,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-10, PRA-09 de C (demande « → B » du 09/12, écarts 1 et 2) — accès élargi de deux lectures du catalogue,
+  annoncé AVANT la fusion** (catalogue, branche `MNV-PRA09`). `GET /api/instance/v1/mises-en-service/{organisationId}`
+  (`contrat/mise-en-service.openapi.json` **1.3.0**) et `GET /api/instance/v1/essais/{organisationId}`
+  (`contrat/essai-prospect.openapi.json` **1.4.0**) deviennent des routes contextuelles : la console (`org:read` de
+  plateforme) lit toujours, pour toute organisation ; **le membre de l'organisation qui détient
+  `instance:bilan:consulter` lit la sienne**, avec le même corps ; sinon 403 `ORGANISATION_HORS_JETON` (autre
+  organisation) ou `DROIT_BILAN_REQUIS` (`details.droit`). Aucun champ ne change ; cliché `openapi.json` régénéré
+  (descriptions et 403). Le BFF `admin-panel` n'est pas touché : ses relais `admin/mises-en-service` et `admin/essais`
+  sont ceux de la console ; `prospera-app` lit le catalogue par la passerelle (`/api/instance/v1`). **Pour C** : le
+  « Mis en service le … » du bilan et le début et la jauge de l'essai peuvent se brancher. Aucun ⚠ Commun hors du
+  contrat OpenAPI.
+
 - **2026-12-10, STORY-1202 (lot 8, n° 36) — LIVRÉ** : plateforme #58 (`dev` `42bc813`, **`contrats-agent-v1.13`**
   posée), service #2 (`dev` `56ac5d8`, **0.2.0**, `apprentissage.openapi.json` 1.1.0), centrale #18 (`dev` `3e1c7fb`),
   agent #17 (`dev` `ef6c09d`, **agent-0.15.0**, `agent-executeur.openapi.json` 1.11.0 : `GET /exports` porte `modeles`).
