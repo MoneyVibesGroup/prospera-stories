@@ -4506,3 +4506,26 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   qu'un décodeur ignore. Un vecteur de signature altérée change un caractère du milieu (STORY-931).
 - **Lint sur ce poste** : les fichiers suivis sortent en CRLF (`autocrlf`) ; ne linter que les fichiers touchés, avec
   `--rule '{"prettier/prettier":["error",{"endOfLine":"auto"}]}'`.
+
+### Passe « suite complète sous Node 24 sur origin/dev » (10/12)
+Node 24.24.0 par préfixe de PATH, worktrees `_wt-b-n24-*` créés en `core.autocrlf=false` (sinon eslint/prettier sort 68 000 erreurs CRLF), supprimés après. `npm ci`, puis `build`, `lint`, `test`, et `test:e2e` (sans Docker en propre : les e2e tournent sur les services mémoire ou ceux déjà levés). Seul balance a un workflow CI (mêmes étapes, plus le chargement du client Kafka, rouge ici) ; l'étage `verification` des Dockerfile = les mêmes commandes. Catalogue et comptabilité : traités par d'autres sous-sessions.
+
+| Dépôt (SHA dev) | Avant | Après | Correction |
+|---|---|---|---|
+| auth-service (415908d) | unit 1699 v / 1 r (+3 suites muettes) ; e2e 289 v / 3 r ; schemas 1 v / 15 r | e2e 290 v / 2 r | PR 73 : e2e login, attente de CAB_ASSOCIE complétée de `paiement:demande:emettre` et `paiement:compte:administrer` (46731c1) |
+| kyc-service (bae1159) | unit 530 v / 1 r (+3 suites muettes) ; e2e 126 v | idem | — |
+| admin-panel (923419a) | unit 840 v ; e2e 362 v ; chain 0 v / 8 r | idem | — (`test:chain` = pile Docker complète, non jouée) |
+| paiement (6954331) | unit 5312 v / 1 r (+11 suites muettes) ; e2e 402 v / 1 r ; schemas 1 v / 26 r ; conformité 0 v / 80 r | e2e 403 v | PR 139 : recette UJ-1, journal attendu complété de `paiement.encaissement.affecte` (MNV-1144, 8d63568) |
+| balance (02599af) | unit 6594 v / 2 r (+13 suites muettes) ; e2e 2575 v | idem | — |
+| bilan (c7d6d1d) | unit 15284 v / 1 r (+12 suites muettes) ; e2e 4071 v / 1 r | e2e 4072 v | — (l'e2e rouge, « AC-3 SNAPSHOT_ALTERE », est un délai de 5 s dépassé sous charge ; vert isolé) |
+| dossier (08cac23) | unit 2034 v / 1 r (+5 suites muettes) ; e2e 432 v | idem | — |
+| plateforme (42bc813) | typecheck OK, 963 v / 0 r | idem | — |
+| agent-instance (ef6c09d) | typecheck OK, 346 v / 0 r | idem | — |
+| centrale (3e1c7fb) | typecheck OK, 219 v / 0 r | idem | — |
+| apprentissage (56ac5d8) | typecheck OK, 16 v / 0 r | idem | — |
+
+Les « r » restants des unitaires sont tous un seul test, `app-cablage.invariant.spec.ts`, plus les suites « muettes » (échec au chargement), et les `schemas` / `conformité` / health e2e / register e2e d'auth : tous pour la même raison, hors dépôt.
+
+**Cause racine du rouge Kafka sur ce poste, ce n'est pas Node 25** : Windows **Smart App Control** (mode appliqué) bloque `confluent-kafka-javascript.node` (binaire non signé), y compris sous Node 24 et après `npm rebuild` : « An Application Control policy has blocked this file » (journal CodeIntegrity, événement 3077). Seul l'utilisateur peut y toucher (réglage de Windows, irréversible) ; sinon les suites Kafka se jouent dans le stage `verification` en Docker. Les suites `schemas` (Karapace sur 8081) et `conformité` demandent aussi Docker.
+
+Piège : `balance` compare ses artefacts à `../bilan-service/src/modules/bilan/referentiel/assets/` ; le checkout `MoneyVibes_Apps/bilan-service` est en HEAD détachée sur un vieux commit sans `syscohada-revise-2.5.json` → 1 test rouge à tort (les 16 artefacts sont identiques à ceux de `origin/dev` de bilan-service, vérifié par `git show`). À ramener sur `origin/dev` par son propriétaire. Pas de contrat touché, pas de verrou Docker pris.
