@@ -1083,6 +1083,19 @@ reserved_ranges:
       plateforme est alimentée par paiement.abonnement.contrat.signe. Node 25 : 906/906, 294/294, 200/200 ; paiement et
       auth verts hors binaire Confluent (câblage rejoué) ; mutation 20/20, 16/17 (1 équivalente), 14/14, 7/7 ; copie réelle
       en mTLS sans Docker. D-1199-1 → 13. Lot 8 de B, n° 33. NON SLOTTÉE.
+  - range: "STORY-1200"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 34 — les indicateurs de niveau 0 (EPIC-157, FR-26, AD-9, AD-14, 5 points) : prospera-plateforme (contrats-agent-v1.11 : instance-indicateurs@1, indicateurs.json, indicateurs au contact, contact et exécuteur 1.9.0), agent-instance (0.13.0 : src/indicateurs/, AGENT_BUS_KAFKA), centrale-service (le signal gardé, GET …/indicateurs)"
+    source_doc: "prospera-stories/stories/STORY-1200.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-10 — plateforme #56 (dev d15b4d7, contrats-agent-v1.11), agent #15 (dev 87ba902, agent-0.13.0),
+      centrale #16 (dev 79eec47) ; fiche et annonce avant le code (stories #1413). Message instance.indicateurs au schéma
+      fermé (codes en minuscules sans chiffre, comptes plafonnés, taux dans [0,1], famille de la source, unicité) : un champ
+      non déclaré, un numéro, un montant ou un nom est écarté, compté et journalisé sans contenu ; le dernier instantané
+      par source ; le signal revalidé part à chaque contact, la centrale garde chaque signal distinct ; le niveau 0 hors du
+      registre des consentements. Node 25 : 939/939, 327/327, 211/211 ; mutation 19/19 et 11/11 ; bout à bout réel en mTLS
+      sans Docker. D-1200-1 → 9. Lot 8 de B, n° 34. Suivante : STORY-1201. NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"

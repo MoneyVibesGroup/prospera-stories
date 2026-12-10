@@ -1,6 +1,6 @@
 # STORY-1200 : Les indicateurs de niveau 0 (FR-26)
 
-Status: in-progress — fiche écrite juste avant de coder (lot 8, n° 34 de B ; `coordination/PLAN-LOT-8-2026-11-27.md` §2.2,
+Status: done — livrée le 2026-12-10 (plateforme #56 (dev d15b4d7, contrats-agent-v1.11), agent #15 (dev 87ba902, agent-0.13.0), centrale #16 (dev 79eec47)) ; fiche écrite juste avant de coder (lot 8, n° 34 de B ; `coordination/PLAN-LOT-8-2026-11-27.md` §2.2,
 ligne 34 ; identifiant réservé par le plan).
 
 **Épic :** EPIC-157 (consentements et indicateurs de niveau 0) · FR-26 · AD-9 (un seul protocole sortant ; le signal au schéma
@@ -128,3 +128,39 @@ un nom en sort.
   `instance.indicateurs` à leur manifeste ; le Kafka du réel branché à l'agent dans le gabarit (nom non ambigu).
 - La liste fermée des domaines et des capacités lue aux manifestes des modules.
 - Les écrans : console (le niveau 0 par instance), coque (ce qui sort).
+
+## Livraison (2026-12-10)
+
+- **plateforme #56** (`dev` **`d15b4d7`**, `headRefOid` `03c81c4`, étiquette **`contrats-agent-v1.11`** posée sur le SHA
+  fusionné) : `instance-indicateurs@1` (message fermé : `eventId`, `schemaVersion`, `source`, `mesureLe`, `domaines` ou
+  `modeles`), `indicateurs.json` (motif des codes, plafonds, motifs d'écart, 22 cas avec témoins), `indicateurs` au contact,
+  contact et exécuteur 1.9.0 (`GET …/instances/{instanceId}/indicateurs`, `GET /indicateurs`), 7 cas « niveau 0 » au contact.
+- **agent #15** (`dev` **`87ba902`**, `headRefOid` `3c0d35e`, **`agent-0.13.0`**) : copie `v1.11` ; `src/indicateurs/`
+  (garde du message : schéma fermé, famille de la source, unicité des codes ; le dernier instantané par source ; écarts
+  comptés et journalisés sans contenu, 50 derniers motifs) ; le signal revalidé porté par chaque contact ; `GET /indicateurs` ;
+  `AGENT_BUS_KAFKA` (le consommateur lit `instance.indicateurs`, avec ou sans relais).
+- **centrale #16** (`dev` **`79eec47`**, `headRefOid` `18f5dd7`) : copie `v1.11` ; `src/indicateurs.ts` (chaque signal
+  distinct gardé par son empreinte JCS, le dernier reçu fait foi, un rejeu n'est pas noté) ;
+  `GET …/instances/{instanceId}/indicateurs` (le dernier et l'historique, 52 au plus ; 503 sans le module).
+
+### Preuves
+
+- Node 25 : plateforme **939/939** ; agent **327/327** ; centrale **211/211** ; `tsc --noEmit` vert dans les trois dépôts
+  (la CI de ces dépôts est l'étage `verification` du Dockerfile : typecheck et tests).
+- **Mutations une à une** : agent **19/19** ; centrale **11/11**.
+- **Aucune fuite** : chaque cas témoin du contrat (champ non déclaré, numéro, montant, nom, nombre hors plafond) est écarté ;
+  le témoin n'apparaît ni dans le signal, ni dans la charge du contact, ni au journal, ni à la centrale.
+- **Bout à bout réel, sans Docker** (D-1200-9) : les 22 cas arrivent à l'agent, le vrai contact porte le signal en mTLS
+  (instance enrôlée par la vraie AC de test), la centrale le garde à l'identique : `BOUT_A_BOUT_OK`. Trois processus réels
+  (centrale, exécuteur, contact) : la charge porte `agent-0.13.0` et `{niveau:0,ecartes:0}`, gardé par la centrale.
+- Fusion sur preuves locales (commentaire sur chaque PR). **Verrou Docker : jamais pris.**
+
+### Écarts à la fiche
+
+- Aucun écart de fond. La réécriture de la charge du contact ne dépend plus du relais : un agent sans relais mais avec
+  `AGENT_BUS_KAFKA` la réécrit aussi quand le signal change.
+
+### Nommé pour plus tard (ajouts)
+
+- La passe Confluent sous Node 24 (étage `verification`) de paiement et d'auth, et Karapace : toujours à la prochaine pile
+  `grp-b` (aucune pile levée pour 1200).
