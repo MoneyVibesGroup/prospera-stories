@@ -324,7 +324,7 @@ seulement.
 - **⏸ Geste de l'utilisateur (STORY-1231)** : le dépôt de la version `sycebnl@1.0` au catalogue et son **octroi** aux
   cabinets qui tiennent des EBNL, faute de quoi la balance d'un dossier EBNL est refusée en `409
   REFERENTIEL_NON_HABILITE`.
-- **→ D (2026-12-09, STORY-1265 et 1266) : auth-service — deux droits de plateforme, `exigences-bancaires:publier` et
+- **→ D (2026-12-09, STORY-1265 et 1266) — reprise par B (10/12, auth-service rendu à B ; modèle de 1208, recopie de permission.enum.ts dans kyc, catalogue et admin-panel, droits d'écriture du BFF AP-50/AP-52 ; SHA à venir de B) : auth-service — deux droits de plateforme, `exigences-bancaires:publier` et
   `modele-lettre:publier`** (dans `perms[]`, comme `parrainage:gerer` en 1208), donnés à l'administrateur plateforme et
   à l'opérateur catalogue (AP-50 et AP-52, question 2). Sans eux, la console lit (`catalog:read`) mais ne publie rien.
 - **→ B (2026-12-09, STORY-1265 et 1266) : le BFF `admin-panel` relaie les sept routes de chaque famille** — ✅ **servie pour le relais** (admin-panel #52, `dev` `155ba05`, 09/12) ; **recopie de `permission.enum.ts` en attente du SHA d'auth de D** (les deux droits ne sont pas encore sur auth `dev` `2a026ab`)
@@ -380,7 +380,7 @@ seulement.
   directe `POST /api/v1/service/envois` (jeton de service, 32 caractères au moins) ; `missions-lien-acceptation` (EMAIL ;
   signataire, cabinet, lien, expireLe) et `missions-code-acceptation` (SMS, porteur de secret ; code, minutes). Sans eux,
   le code répond 503 `ENVOI_DU_CODE_INDISPONIBLE` (le lien est rendu au cabinet, le scan reste possible).
-- **→ D (2026-12-02, STORY-1089) : dossier-service — consommer `missions.mission.signee@1`** — **ouverte** (AC-5 de 1089) :
+- **→ D (2026-12-02, STORY-1089) : dossier-service — consommer `missions.mission.signee@1`** — ✅ **servie** par D (dossier-service #68, b9156e3 ; annonce #1266 ; noté le 10/12) (AC-5 de 1089) :
   une preuve de mandat DE PLUS au journal du dossier, `MANDAT_ATTESTE` inchangé ; clé = `dossierId` ; schéma
   `contrat/schemas/missions.mission.signee.json` de cabinet-service.
 - **→ B (2026-12-02, STORY-1089) : catalogue — recopier le manifeste `missions` 0.1.0** — **acceptée par B** (à la fin de sa
@@ -447,7 +447,7 @@ seulement.
   1166** (`manifestes/notification.manifest.ts`, `consomme` : `fiscal.obligation.alerte-echeance` et les cinq `ged.*`) —
   **information**, non bloquante (aucune garde ne compare encore). Et « Money Vibes prévenu » du quota dépassé (D-1166-11),
   si la console le veut.
-- **→ D (2026-12-01, STORY-1165) : quatre suites e2e de `prospera-notification-service` rouges sur `dev`** — **ouverte**,
+- **→ D (2026-12-01, STORY-1165) : quatre suites e2e de `prospera-notification-service` rouges sur `dev`** — ✅ **servie** par D (notification #95, dev 38fe4ea ; noté le 10/12),
   non bloquante. `envois`, `appel-de-service`, `rail-notification` (`UtilisateurModel` absent des modules de test depuis
   STORY-651) et `health` (faux client Kafka sans `admin().listTopics`) : 68 tests, identiques sur `749b3cd` et après
   1165. Ticket `tickets/TICKET-BACKEND-notification-e2e-rouges.md`. C ne les corrige pas (dépôt de D).
