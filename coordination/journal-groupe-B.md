@@ -1018,7 +1018,7 @@ Archivés le 2026-12-01 dans `coordination/journal-groupe-B-archives.md` (§ « 
 ce journal. Le lot 7 de B est fini le 27/11 (n° 1 → 18 et demandes « a » → « l »).
 
 **Le lot 8 de B est fini le 10/12 (36/36)** : n° 1 → 36 livrées (« Avancement » ci-dessus) ; restent hors du lot,
-à placer par l'utilisateur : « a » de C (plan SYCEBNL, 1230) et les deux demandes PRA-09.
+à placer par l'utilisateur : « a » de C (plan SYCEBNL, 1230) et les deux demandes PRA-09 (servies le 10/12 : catalogue #144 ; `depuisLe` sans objet).
 
 ## Dépôts tenus
 
@@ -2150,6 +2150,19 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- ✅ **← C (09/12, PRA-09) : catalogue — `GET /mises-en-service/{org}` et `GET /essais/{org}` ouverts au membre qui
+  détient `instance:bilan:consulter`** — **servie** (catalogue **#144** (`dev` `122485a`), 10/12). Routes contextuelles (D-PRA09-B-1) : la console
+  (`org:read`) lit toujours, pour toute organisation ; le membre lit **son** organisation avec le droit, même corps
+  (D-PRA09-B-2 : aucun champ retiré, ce sont les données de son organisation) ; sinon 403 `ORGANISATION_HORS_JETON` ou
+  `DROIT_BILAN_REQUIS` (`details.droit`). BFF `admin-panel` inchangé (D-PRA09-B-3 : ses relais sont ceux de la console ;
+  `prospera-app` lit le catalogue par la passerelle). Preuves locales (sans CI GitHub) : tsc 0, build vert, lint des
+  fichiers touchés 0, e2e neuf `lecture-par-l-administrateur` 11/11 (autre organisation 403, sans le droit 403, avec le
+  droit 200, console 200, sur les deux routes), `src/essai` 190/190, `openapi.spec` 8/8, mutations 4/4 tuées ; rouges
+  étrangers : 3 suites Kafka/câblage sous Node 25, 5 suites e2e (172 tests) **à l'identique sur `dev` `a83b8e4`**.
+  Annoncée avant la fusion (prospera-stories #1422). Sans Docker.
+- ✅ **← C (09/12, PRA-09) : état publié — `depuisLe` par module** — **sans objet, 1 servie** (C l'avait écrite « à
+  défaut de la précédente ») : non faite, aucun contrat de l'état publié ne change.
+
 - ✅ **← D (09/12, STORY-1184 partie 2) : recopie du manifeste `missions` 0.7.0 au catalogue** — **servie** (catalogue **#141**, `dev` `c8c9c91`). Recopie depuis `prospera-stories@82c6e9f` (manifeste `missions` identique à celui de `6ae24f4`, #1398) : une lecture de plus, `GET …/prospects/{prospectId}/proposition/lettre`, droits inchangés (11) ; seul `missions` change, 50 manifestes. Preuves : `manifestes:garde` contre `main` à jour VERTE sans exception, jest `catalog/manifeste` 3 suites 119/119, tsc 0, build 0. Aucun Docker.
 
 - ✅ **← D (09/12, STORY-1206) : recopie du manifeste `comptabilite` 0.24.0 au catalogue** — **servie** (catalogue **#140**, `dev` `f21ce4b`). Recopie depuis `prospera-stories@920c5eb` : deux lectures `GET …/ecritures-recurrentes[/{modeleId}]`, aucun droit neuf (14) ; seul `comptabilite` change, 50 manifestes. Preuves : garde verte contre `main` à jour (missions maintenu à 0.6.0, la 0.7.0 de 1184 p.2 attend le code), jest manifeste 118/118, tsc, lint, build verts. ⚠ Contre `main` brut la garde reste rouge sur `missions` seul : 0.7.0 annoncé (→ B de D, STORY-1184 p.2), à recopier à la fusion du code.
@@ -2340,6 +2353,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
+
+- **2026-12-10, PRA-09 de C — LIVRÉ** : catalogue **#144** (`dev` `122485a`), `headRefOid` `50130d6`, arbre identique à `dev`).
+  Le contrat est celui annoncé ci-dessous, sans écart : `mise-en-service.openapi.json` **1.3.0**,
+  `essai-prospect.openapi.json` **1.4.0**, cliché `openapi.json` régénéré. **Pour A et C** : aucun type ne change
+  (seuls l'accès et les 403) ; C branche le « Mis en service le … » et le début et la jauge de l'essai.
 
 - **2026-12-10, PRA-09 de C (demande « → B » du 09/12, écarts 1 et 2) — accès élargi de deux lectures du catalogue,
   annoncé AVANT la fusion** (catalogue, branche `MNV-PRA09`). `GET /api/instance/v1/mises-en-service/{organisationId}`
