@@ -484,6 +484,19 @@
     - **Verrou Docker** : jamais pris (tenu par A en fin de story). Décisions D-1199-1 → 13. Manifeste `paiement` 1.7.0
       (docs), recopié au catalogue. Demandes neuves : aucune. Rituel : aucune demande neuve à B (PRA-09 × 2 et « a » de C
       restent à placer).
+  - **34 — STORY-1200 (10/12) — faite** : les indicateurs de niveau 0 (EPIC-157, FR-26 ; AD-9, AD-14, AD-13).
+    - **plateforme #56** (`dev` **`d15b4d7`**, `headRefOid` `03c81c4`, étiquette **`contrats-agent-v1.11`** posée sur le
+      SHA fusionné), **agent #15** (`dev` **`87ba902`**, `headRefOid` `3c0d35e`, **`agent-0.13.0`**), **centrale #16**
+      (`dev` **`79eec47`**, `headRefOid` `18f5dd7`) ; fiche et annonce avant le code : stories **#1413**.
+    - `instance.indicateurs` jugé par le schéma fermé `instance-indicateurs@1`, la famille de la source et l'unicité des
+      codes : un champ non déclaré, un numéro, un montant ou un nom est écarté, compté et journalisé sans contenu ; le
+      dernier instantané par source ; le signal revalidé part à chaque contact ; la centrale garde chaque signal distinct
+      (`GET …/instances/{instanceId}/indicateurs`) ; l'exécuteur sert `GET /indicateurs`. Le niveau 0 reste hors du
+      registre des consentements et ne porte rien de ce que le registre réserve.
+    - **Preuves** : Node 25 plateforme 939/939, agent 327/327, centrale 211/211 ; `tsc` vert ; mutations 19/19 (agent),
+      11/11 (centrale) ; **bout à bout réel en mTLS sans Docker** et trois processus réels. Fusion sur preuves locales.
+    - **Verrou Docker** : jamais pris. Décisions D-1200-1 → 9. Karapace et la passe Confluent sous Node 24 restent à la
+      prochaine pile `grp-b`. Demandes neuves : aucune.
   - **32 — STORY-1198 (09/12) — faite** : le support à distance à la demande (EPIC-154, FR-23 ; AD-20, AD-37, AD-36).
     - **plateforme #54** (`dev` **`de06d16`**, `headRefOid` `ed1cb46`, étiquette **`contrats-agent-v1.9`**), **agent #13**
       (`dev` **`c6f8fff`**, `headRefOid` `6052eb5`, **`agent-0.11.0`**), **centrale #14** (`dev` **`883ae42`**,
@@ -2293,6 +2306,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-10, STORY-1200 — LIVRÉ** (plateforme #56 `dev` `d15b4d7`, étiquette **`contrats-agent-v1.11`** ; agent #15
+  `dev` `87ba902`, `agent-0.13.0` ; centrale #16 `dev` `79eec47`) : conforme à l'annonce ci-dessous. **⚠ Communs** : aucun
+  (aucun fait Kafka publié par B, aucun manifeste). **A** : `GET /indicateurs` de l'exécuteur et
+  `GET /api/centrale/v1/instances/{instanceId}/indicateurs` (nommés pour plus tard). **C**, **D** : rien.
 - **2026-12-10, STORY-1200 (lot 8, n° 34) — les indicateurs de niveau 0, annoncée AVANT le code** (fiche
   `stories/STORY-1200.md`, D-1200-1 → 9). **prospera-plateforme** (part « moteur », étiquette neuve
   **`contrats-agent-v1.11`**, ajouts seuls) : `contrats/agent/instance-indicateurs.schema.json` (neuf,
