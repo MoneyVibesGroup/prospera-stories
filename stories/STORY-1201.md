@@ -1,7 +1,7 @@
 # STORY-1201 : L'apprentissage, niveau 1 — l'échantillon préparé sur l'instance et l'export approuvé (FR-28)
 
-Status: in-progress — fiche écrite juste avant de coder (lot 8, n° 35 de B ; `coordination/PLAN-LOT-8-2026-11-27.md` §2.2,
-ligne 35 ; identifiant réservé par le plan).
+Status: done — livrée le 2026-12-10 (lot 8, n° 35 de B ; `coordination/PLAN-LOT-8-2026-11-27.md` §2.2, ligne 35 ;
+identifiant réservé par le plan). Voir « Livraison ».
 
 **Épic :** EPIC-158 (apprentissage : échantillons, contributions, modèle commun) · FR-28 · AD-14 (la partie C : un service à
 part, des données qui ne sortent que préparées ; jeton d'export ; envoi par morceaux repris), AD-13 (le registre des
@@ -146,6 +146,33 @@ Money Vibes ; l'envoi porte un jeton d'export court, que la centrale refuse d'é
 - **D-1201-14 — L'agent 0.14.0** : `manifestesExport` au contact (le contact signe, comme la copie du registre ; sans
   identité, rien ne part), le jeton reçu rangé dans l'échange, `AGENT_APPRENTISSAGE` (l'URL du service) au contact ; sans
   elle, rien n'est envoyé.
+
+## Livraison (2026-12-10)
+
+- **prospera-plateforme #57** (`dev` **`9b373b3`**, `headRefOid` `cdec6df`) : étiquette **`contrats-agent-v1.12`** posée
+  sur le SHA fusionné.
+- **agent-instance #16** (`dev` **`091eb1f`**, `headRefOid` `71744d3`) : **agent-0.14.0**.
+- **centrale-service #17** (`dev` **`f29df3e`**, `headRefOid` `7bd2682`).
+- **prospera-apprentissage-service #1** (`dev` **`9cb6231`**, `headRefOid` `26c1a1b`) : le socle et la réception du
+  niveau 1.
+- **Preuves locales** (sans CI GitHub, Node 25.2.1, sans Docker ; commentaire « Preuves locales » sur chaque PR) :
+  - `tsc` vert ;
+  - tests : plateforme 958/958, agent 340/340 (dont `apprentissage.test.ts` 12/12), centrale 218/218, apprentissage 10/10
+    (serveur HTTPS réel, certificats clients de l'AC des vecteurs) ;
+  - mutations : 7/7 (agent), 4/4 (centrale), 7/7 (service).
+- **Verrou Docker** : jamais pris.
+- **Écarts à la fiche** :
+  - Les variables d'environnement s'appellent `CONTACT_APPRENTISSAGE` (contact : l'adresse https du service, absente :
+    rien ne part) et `CONTACT_AC_APPRENTISSAGE` (l'AC du certificat TLS du service), pas `AGENT_APPRENTISSAGE`.
+    L'exécuteur range les tables dans `AGENT_APPRENTISSAGE_PRIVE` (défaut : `<dossier du magasin>/apprentissage`, mode
+    0600).
+  - Les cas du contact (`contact.cas.json`) portent un JWS compact littéral pour `manifestesExport` : la marque
+    `<vecteurs/etat-voulu-valide.jws>` n'est pas remplacée dans les requêtes rejouées par la centrale.
+  - Le service garde les morceaux dans SQLite (BLOB, table `morceaux`), avec `exports` et `journal`.
+  - Aucune étiquette git `agent-0.14.0` : le dépôt de l'agent n'en pose pas ; la version est `VERSION_AGENT`.
+- **Réglages GitHub du dépôt neuf** : c'est à l'utilisateur de les faire. Fusion par rebase seule : déjà en place. La
+  protection de branche n'est pas disponible sur ce plan (HTTP 403 « Upgrade to GitHub Pro »), comme pour les autres
+  dépôts privés. Pas d'Actions.
 
 ## Nommé pour plus tard
 

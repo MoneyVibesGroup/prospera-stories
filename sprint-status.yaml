@@ -1096,6 +1096,20 @@ reserved_ranges:
       par source ; le signal revalidé part à chaque contact, la centrale garde chaque signal distinct ; le niveau 0 hors du
       registre des consentements. Node 25 : 939/939, 327/327, 211/211 ; mutation 19/19 et 11/11 ; bout à bout réel en mTLS
       sans Docker. D-1200-1 → 9. Lot 8 de B, n° 34. Suivante : STORY-1201. NON SLOTTÉE.
+  - range: "STORY-1201"
+    status: "done"
+    owner: "Groupe B, lot 8, n° 35 — l'apprentissage, niveau 1 : l'échantillon préparé sur l'instance et l'export approuvé (EPIC-158, FR-28, AD-14, AD-13, AD-37, 13 points) : prospera-plateforme (contrats-agent-v1.12), agent-instance (0.14.0 : src/apprentissage/), centrale-service (manifestes, approbation du responsable des données, jeton d'export), prospera-apprentissage-service (dépôt neuf, port 3402)"
+    source_doc: "prospera-stories/stories/STORY-1201.md"
+    reserved_on: "2026-11-27"
+    note: >-
+      🏁 DONE le 2026-12-10 — plateforme #57 (dev 9b373b3, contrats-agent-v1.12), agent #16 (dev 091eb1f, agent-0.14.0),
+      centrale #17 (dev f29df3e), prospera-apprentissage-service #1 (dev 9cb6231) ; fiche et annonce avant le code
+      (stories #1416). Lots de la file d'export préparés seulement pour une finalité de niveau 1 consentie : pseudonyme
+      HMAC-SHA256 au sel tiré par export, k = 5, table et sel hors de l'échange ; deux approbations (DG par commande
+      revérifiée, responsable des données à la centrale, liée au condensat du manifeste) ; jeton d'export signé par la
+      clé centrale, rendu à un contact sain ; envoi mTLS par morceaux repris, vérifié hors ligne par le service. Node 25 :
+      958/958, 340/340, 218/218, 10/10 ; mutation 7/7, 4/4, 7/7 ; sans Docker. D-1201-1 → 14. Lot 8 de B, n° 35.
+      Suivante : STORY-1202. NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"
