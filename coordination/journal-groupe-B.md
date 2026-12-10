@@ -2306,6 +2306,21 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-10, STORY-1201 (lot 8, n° 35) — l'apprentissage, niveau 1, annoncée AVANT le code** (fiche
+  `stories/STORY-1201.md`, D-1201-1 → 14). **prospera-plateforme** (part « moteur », étiquette neuve
+  **`contrats-agent-v1.12`**, ajouts seuls) : `contrats/agent/apprentissage.json` (neuf : k = 5, pseudonyme HMAC-SHA256 au
+  sel tiré par export, morceaux JSONL ≤ 256 Kio, refus, journal, cas) ; `lot-export@1`, `manifeste-export@1` (ES256 par
+  l'identité, `prospera-manifeste-export+jws`), `approbation-export@1` (le DG, ES256), `commande-export@1`
+  (`EXPORT_APPROUVER | EXPORT_REFUSER`), `jeton-export@1` (Ed25519 par la clé `centrale`, `prospera-jeton-export+jws`,
+  audience `apprentissage`, 24 h) ; `apprentissage.openapi.json` 1.0.0 (neuf) ; `contact-requete` : `manifestesExport`
+  facultatif ; `contact-reponse` : `jetonExport` facultatif ; `contact.openapi.json` 1.10.0 (routes d'opérateur `GET
+  …/instances/{instanceId}/exports`, `POST …/exports/{exportId}/approbation`) ; `agent-executeur.openapi.json` 1.10.0
+  (`GET /exports`) ; `etat-voulu.schema.json` : `approbationsExport[]` gagne `condensatManifeste`, `approuvePar`,
+  `approuveLe` (facultatifs) ; `paquets/signature` : `prospera-jeton-export+jws` → `centrale`. **agent 0.14.0**
+  (`src/apprentissage/`), **centrale** (manifestes reçus, approbation du responsable des données, jeton), **dépôt neuf
+  `prospera-apprentissage-service`** (0.1.0, port 3402 ; `main` = `dev` = `e634ba7`, commit initial). **⚠ Communs** :
+  aucun (aucun fait Kafka, aucun manifeste de module, aucun droit neuf : l'approbation du DG garde
+  `instance:consentement:donner`). **A** : `GET /exports` et `commande-export@1` (nommés pour plus tard). **C**, **D** : rien.
 - **2026-12-10, STORY-1200 — LIVRÉ** (plateforme #56 `dev` `d15b4d7`, étiquette **`contrats-agent-v1.11`** ; agent #15
   `dev` `87ba902`, `agent-0.13.0` ; centrale #16 `dev` `79eec47`) : conforme à l'annonce ci-dessous. **⚠ Communs** : aucun
   (aucun fait Kafka publié par B, aucun manifeste). **A** : `GET /indicateurs` de l'exécuteur et
