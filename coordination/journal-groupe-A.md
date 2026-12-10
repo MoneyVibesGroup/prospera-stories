@@ -875,6 +875,8 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   désigner la contrepartie (décision de produit prise : rien d'écrit d'office, l'écart montré) ; (3) `confrontation[].registre`
   ne dit pas si les biens sortis entrent dans le cumul à la clôture ; (4) l'exercice ouvert après celui de l'arrêté a-t-il sa
   ligne dans le plan ? À confirmer. Détail dans `frontend-stories/FE-098.md`, « Écarts backend ».
+  **Mise à jour 08/12 (livraison de FE-098)** : (1) en partie servi (l'aperçu rend `idempotent` et `version` ; reste « tableau envoyé
+  sans écriture » à relire) ; (2) reste ouvert (désigner la contrepartie) ; (3) et (4) levés par la lecture du code de balance-service.
 - → D (27/11, FE-098, `prospera-bilan-service`, FE-125) — **ouverte, non bloquante** : la note 3 du Bilan ne cite pas sa source ;
   aucune route ne la rend avec le registre, l'empreinte et la version de la balance, ni n'accuse réception de
   `evenementTableau`. À prendre avec FE-125 ; à la livraison, confirmer avec A que le registre remplace la saisie de secours de
@@ -1177,6 +1179,17 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - Le CI du front compare les clichés copiés à `origin/dev` des services : ils étaient périmés (bilan, comptabilité, fiscal) ; `npm run gen:api -- --copier <dossier>` avec les `openapi.json` de `git show origin/dev:openapi.json`.
 - `.env.local` du front n'est pas versionné : à copier d'un autre worktree pour `npm run build`.
 - Les 5 champs d'amortissement ne sont plus requis par l'OpenAPI : le test e2e `openapi-contract` en tenait la liste.
+
+## FE-098 — plan d'amortissement et dotations publiées (2026-12-10)
+- 20/20 gates verts (24 tests) en une passe sur pile neuve (10/12, 13:35 → 15:10) ; PR #91 (`6a1b567 → ef5bd10`), qui remplace #89 (conflit du cliché comptabilité avec FE-179 ; rebase dans une nouvelle branche, sans push forcé) ; aucun défaut de backend (contrat de balance-service #200 suffisant).
+- Le `:3100` était tenu par le front de C pour sa propre chaîne de gates : front du gate servi en `:3101` (config Playwright locale non versionnée) ; deux gates avaient `:3100` écrit en dur (`obligations`, `parcours-cabinet-dossier`), ils lisent désormais `baseURL`.
+- **Première passe sur le nouveau poste rouge (09/12), pile du gate incomplète, pas le code** : (1) le `.env` de la racine du poste fixe `CORS_ALLOWED_ORIGINS` à 3100 et 3110 et prime sur la plage 3100-3120 du compose racine : un front en `:3101` est refusé par auth, dossier et catalogue (« Nouveau dossier client » jamais affiché) ; exporter `CORS_ALLOWED_ORIGINS` dans le shell qui lance `docker compose`. (2) Le catalogue de la recette n'a pas `declarations=http://fiscal-service:3012` dans `INSTALLATION_SERVICES` : le plan de `declarations` reste `EN_ATTENTE` (`paquet-fiscal-publie` NON_EXECUTEE, `SERVICE_NON_CONFIGURE`) ; l'ancien poste le posait par `c2-override.yml`. (3) `GATE_PIECES_DIR`, `GATE_PIECES_C1_DIR`, `GATE_CLASSEUR_SANS_NIF` et le classeur au NIF `7100123456` : tout est dans `prospera-recette`, branche `passation-groupe-a`, `passation/groupe-A/outillage` (pièces C1 régénérées par `gen_c1.py`, qui demande numpy, pillow, reportlab).
+- **Poste chargé (≈ 450 Mo libres)** : des ECONNRESET vers les ports publiés (le refresh du BFF tombe et renvoie à `/login`) et une lecture OCR de plus de 60 s (l'écran cesse d'interroger). Réponses : `lecture-statuts` fait « Vérifier à nouveau », `pile.appel` rejoue après une pause (commit de #91) ; sur le poste, front du gate et Playwright sans keep-alive (`NODE_OPTIONS=--require sans-keepalive.cjs`, `undici` `pipelining: 0`) et chauffe des ports avant les gates. Sous `MSYS_NO_PATHCONV=1`, `curl -o /dev/null` échoue (code 23) : rediriger la sortie.
+- **Démarrage de la pile sur poste chargé** : `up` de 13 min et kafka « unhealthy » (sa sonde lance une JVM qui dépasse 10 s) ; un `up` qui abandonne laisse les services en « Created », qu'un contrôle sur `ps` sans `-a` ne voit pas. Réponses : l'infrastructure d'abord (mongo ×3, kafka, redis, minio, mailhog) puis les services, `up` rejoué jusqu'à 3 fois, sonde de kafka patiente dans la surcouche (timeout 60 s, `start_period` 180 s), « Created »/« Exited » comptés non sains. Ne jamais modifier un script bash pendant qu'il tourne (bash le lit au fil de l'eau).
+- **Gate `plan-comptable`** : son second contexte visait `http://localhost:3100` en dur ; vert seulement si un autre front tenait :3100. Il prend `test.info().project.use.baseURL` (commit de #91).
+- Cliché comptabilité du front périmé : CI rouge jusqu'à `gen:api -- --copier` depuis `git show origin/dev:openapi.json`.
+- Une chaîne de gates lancée deux fois (nohup + tâche de fond) : deux builds simultanés sous le même verrou ; tuer l'une par `kill -9` (pas de trap, sinon son `nettoyer` vide le verrou et la pile de l'autre).
+- Archives LF : `git -c core.autocrlf=false -c core.eol=lf archive`, dans un script (un retour chariot écrit en ligne casse bash).
 
 ## Procédures
 
