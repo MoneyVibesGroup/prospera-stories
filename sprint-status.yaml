@@ -1111,12 +1111,18 @@ reserved_ranges:
       958/958, 340/340, 218/218, 10/10 ; mutation 7/7, 4/4, 7/7 ; sans Docker. D-1201-1 → 14. Lot 8 de B, n° 35.
       Suivante : STORY-1202. NON SLOTTÉE.
   - range: "STORY-1202"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe B, lot 8, n° 36 — l'apprentissage garde le consentement ; contributions et modèle commun (EPIC-158, FR-28 → FR-31, AD-13, AD-14, AD-39, 8 points) : prospera-plateforme (contrats-agent-v1.13), agent-instance (0.15.0), prospera-apprentissage-service (0.2.0), centrale-service (copie v1.13)"
     source_doc: "prospera-stories/stories/STORY-1202.md"
     reserved_on: "2026-11-27"
     note: >-
-      En cours le 2026-12-10 : fiche et annonce avant le code. Lot 8 de B, n° 36 (dernière). NON SLOTTÉE.
+      🏁 DONE le 2026-12-10 — plateforme #58 (dev 42bc813, contrats-agent-v1.13), prospera-apprentissage-service #2
+      (dev 56ac5d8, 0.2.0), centrale #18 (dev 3e1c7fb), agent #17 (dev ef6c09d, agent-0.15.0) ; fiche et annonce avant le
+      code (stories #1420). Le service refuse ce que la copie la plus récente du registre ne couvre pas, met en
+      quarantaine ce qu'une copie ultérieure retire, ne se fie pas à une copie de plus de 14 jours ; niveau 2 fermé ;
+      contributions de niveau 3 purgées à 30 jours ; le modèle commun redescend en artefact signé (usage modele),
+      installé en sœur. Node 25 : 963/963, 16/16, 219/219, 346/346 ; mutation 12/12 et 18/22 (4 équivalentes) ; sans
+      Docker. D-1202-1 → 10. Lot 8 de B, n° 36 : lot 8 de B fini (36/36). NON SLOTTÉE.
   - range: "EPIC-276"
     status: "done"
     owner: "Groupe B, lot 8 — le reporting mensuel du dirigeant (prospera-comptabilite-service) : STORY-1164"

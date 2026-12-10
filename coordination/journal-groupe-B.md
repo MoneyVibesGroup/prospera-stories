@@ -484,6 +484,22 @@
     - **Verrou Docker** : jamais pris (tenu par A en fin de story). Décisions D-1199-1 → 13. Manifeste `paiement` 1.7.0
       (docs), recopié au catalogue. Demandes neuves : aucune. Rituel : aucune demande neuve à B (PRA-09 × 2 et « a » de C
       restent à placer).
+  - **36 — STORY-1202 (10/12) — faite** : l'apprentissage garde le consentement ; contributions et modèle commun
+    (EPIC-158, FR-28 → FR-31 ; AD-13, AD-14, AD-39). **Lot 8 de B fini (36/36).**
+    - **plateforme #58** (`dev` **`42bc813`**, `headRefOid` `4910db4`, étiquette **`contrats-agent-v1.13`** posée sur le
+      SHA fusionné), **prospera-apprentissage-service #2** (`dev` **`56ac5d8`**, `headRefOid` `4d89d7a`, **0.2.0**),
+      **centrale #18** (`dev` **`3e1c7fb`**, `headRefOid` `93befa4`), **agent #17** (`dev` **`ef6c09d`**, `headRefOid`
+      `08b3cda`, **agent-0.15.0**) ; fiche et annonce avant le code : stories **#1420**.
+    - Le contact pousse la copie du registre, signée par l'instance (`PUT …/registre`, une fois par copie et toutes les
+      24 h). Le service garde la plus récente par rang : il refuse ce qu'elle ne couvre pas, met en quarantaine ce
+      qu'une copie ultérieure retire, et ne se fie pas à une copie vue il y a plus de 14 jours. Niveau 2 fermé ;
+      `apprentissage-commun` au niveau 3 ; tout export non envoyé et toute table purgés à 30 jours. Le modèle commun
+      redescend en artefact signé (usage `modele`), installé en sœur, la précédente intacte.
+    - **Preuves** : Node 25 plateforme 963/963, service 16/16, centrale 219/219, agent 346/346 ; `tsc` vert ; mutations
+      12/12 (service), 18/22 (agent, 4 équivalentes) ; sans Docker. Fusion sur preuves locales.
+    - **Verrou Docker** : jamais pris. Décisions D-1202-1 → 10. Écarts : `contact.openapi.json` 1.11.0, vecteurs du
+      modèle dans `vecteurs/modeles/`, `AGENT_MODELES` à l'exécuteur. Demandes neuves : aucune. Rituel : aucune demande
+      neuve à B (PRA-09 × 2 et « a » de C, plan SYCEBNL 1230, restent à placer).
   - **35 — STORY-1201 (10/12) — faite** : l'apprentissage, niveau 1 (EPIC-158, FR-28 ; AD-14, AD-13, AD-37, AD-22).
     - **plateforme #57** (`dev` **`9b373b3`**, `headRefOid` `cdec6df`, étiquette **`contrats-agent-v1.12`** posée sur le
       SHA fusionné), **agent #16** (`dev` **`091eb1f`**, `headRefOid` `71744d3`, **agent-0.14.0**), **centrale #17**
@@ -1000,6 +1016,9 @@
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-B-archives.md` (§ « État — lots 1 à 7 »), pour alléger
 ce journal. Le lot 7 de B est fini le 27/11 (n° 1 → 18 et demandes « a » → « l »).
+
+**Le lot 8 de B est fini le 10/12 (36/36)** : n° 1 → 36 livrées (« Avancement » ci-dessus) ; restent hors du lot,
+à placer par l'utilisateur : « a » de C (plan SYCEBNL, 1230) et les deux demandes PRA-09.
 
 ## Dépôts tenus
 
@@ -2320,6 +2339,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-10, STORY-1202 (lot 8, n° 36) — LIVRÉ** : plateforme #58 (`dev` `42bc813`, **`contrats-agent-v1.13`**
+  posée), service #2 (`dev` `56ac5d8`, **0.2.0**, `apprentissage.openapi.json` 1.1.0), centrale #18 (`dev` `3e1c7fb`),
+  agent #17 (`dev` `ef6c09d`, **agent-0.15.0**, `agent-executeur.openapi.json` 1.11.0 : `GET /exports` porte `modeles`).
+  Le contrat est celui annoncé ci-dessous, avec un ajout : `contact.openapi.json` **1.11.0** (la finalité des manifestes
+  portés s'élargit à `apprentissage-commun`). **Pour les consommateurs** : le modèle commun se dépose en paquet
+  `<echange>/modeles/<paquet>/`, `modele.jws` en dernier ; l'exécuteur l'installe dans `<AGENT_MODELES>/<capacite>/<version>/`
+  et tient `courant.json` (le chemin réseau, le retour arrière et la recalibration restent à C11). Aucun ⚠ Commun.
 - **2026-12-10, STORY-1202 (lot 8, n° 36) — l'apprentissage garde le consentement ; contributions et modèle commun,
   annoncée AVANT le code** (fiche `stories/STORY-1202.md`, D-1202-1 → 10). **prospera-plateforme** (part « moteur »,
   étiquette neuve **`contrats-agent-v1.13`**, ajouts seuls) : `apprentissage.json` gagne `niveaux` (1 :
