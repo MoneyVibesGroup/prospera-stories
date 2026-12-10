@@ -1020,6 +1020,19 @@ ce journal. Le lot 7 de B est fini le 27/11 (n° 1 → 18 et demandes « a » �
 **Le lot 8 de B est fini le 10/12 (36/36)** : n° 1 → 36 livrées (« Avancement » ci-dessus) ; restent hors du lot,
 à placer par l'utilisateur : « a » de C (plan SYCEBNL, 1230) et les deux demandes PRA-09 (servies le 10/12 : catalogue #144 ; `depuisLe` sans objet).
 
+**Hors lot — suite du catalogue au vert (10/12, demande de l'utilisateur)** : catalogue **#145** (`dev` `02285da`).
+Avant, sur `dev` `122485a` : 5 suites e2e rouges (171 tests sur 261) et 3 suites Kafka rouges sur le poste.
+**Causes** : (1) les modules de test des e2e `health`, `catalog`, `packs`, `projects` et `entitlements` avaient
+été laissés en arrière du câblage (Redis de 933, `listTopics` de 930, `PublicationDesManifestes` de 935, PUT/DELETE
+de l'octroi servis par le moteur depuis 945/1192, source `moteur:<plan>`). Correction : le câblage en vigueur, avec
+le contrôleur et `PassageParLeMoteur` réels, et les doublures du moteur dans `test/doublures/moteur-de-la-console.ts`.
+Le code n'avait aucun défaut. (2) L'étage `verification` du Dockerfile ne copiait ni `openapi.json` ni
+`test/openapi/construire-document.ts` (exclu par `.dockerignore`) : `openapi.spec` y était rouge ; les deux y entrent. (3) Les 3 suites Kafka sont rouges sous Node 24 Windows, parce que la stratégie
+Application Control du poste bloque le binaire natif de Confluent (environnement, voir les pièges).
+**Après** (Node 24) : en local, e2e 14/14 et 261/261 ; dans l'image `verification`, unitaires 114/114 (1 958 verts,
+1 sauté, antérieur), lint, `tsc` et build verts, e2e 261/261, `test:socle` 21/21 et `test:schemas` 9/9 sur une pile privée
+(mongo, redis, kafka, karapace). Aucun test retiré, aucun skip. Fusion sur preuves locales (sans CI GitHub).
+
 ## Dépôts tenus
 
 **Lot 8** (plan du lot 8 §1.1) : **`prospera-comptabilite-service`** et **`balance-service`** (reçus de C),
@@ -3354,6 +3367,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **Node 24 sur le poste : « An Application Control policy has blocked this file »** (10/12, catalogue). La
+  stratégie de contrôle des applications de Windows bloque `confluent-kafka-javascript.node` dans un worktree neuf.
+  Les octets sont pourtant identiques à ceux d'un autre worktree où il se charge (son verdict est en cache dans
+  l'attribut étendu `$KERNEL.PURGE.ESBCACHE`). Ne pas toucher au réglage de sécurité. Les suites Kafka se jouent
+  dans l'image `verification` (`docker build --target verification`, conteneur nommé, `npx jest`).
+- **L'étage `verification` ne copie que ce qu'il nomme** (10/12, catalogue) : `openapi.json` y manquait, et
+  `test/openapi`, que `.dockerignore` excluait, aussi : `openapi.spec` y était rouge alors qu'il passait sur le poste.
+  Tout fichier lu ou importé par un spec doit y entrer.
 - **`npm ci --ignore-scripts` laisse les binaires natifs absents** (STORY-1199) : `bcrypt` (copier
   `lib/binding/napi-v3/bcrypt_lib.node` d'un checkout de même version) et le client Confluent (aucun binaire Node 25 :
   l'invariant de câblage se rejoue avec un `moduleNameMapper` vers un double du client).
