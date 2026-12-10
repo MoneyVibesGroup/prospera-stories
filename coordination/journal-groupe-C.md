@@ -319,7 +319,7 @@ seulement.
 - **→ B (2026-12-09, STORY-1230) : demande « a » — copier le plan SYCEBNL dans `prospera-comptabilite-service`** : le
   plan de 1 130 comptes de `sycebnl@1.0` (asset `sycebnl-1.0.json` de `bilan-service`, `dev` `f0b21da`, empreinte
   `f254e03778abe492aa155bb13559a2314b1b55aee956d3f95b9ab51e2e6107ac` ; même octets dans `balance-service`, `dev` `bd52413`), pour que la comptabilité tenue d'une association
-  dispose du plan. Non bloquante pour le code. — ouverte
+  dispose du plan. Non bloquante pour le code. ~~ouverte~~ — ✅ **servie par B : comptabilité #61 `dev` `2964d5d` (10/12)** : plan de `sycebnl@1.0` (1 130 comptes, sha256 `f254e037…e6107ac` vérifié) ajouté à `plans-publies.json` par le générateur (`SYCEBNL: sycebnl-1.0.json`), plans SN, SMT, SFD-BCEAO, CIMA inchangés ; `plan-publie.ts` connaît `SYCEBNL`, mais `Referentiel` de la tenue, l'OpenAPI et le manifeste ne changent pas (le service ne tient pas encore de comptabilité EBNL : famille et tables de tenue à une story à part). Fusion sur preuves locales (sans CI GitHub). — fermée
 - **→ B (2026-12-09, STORY-1231) : demande « b » — catalogue, `sycebnl@1.0` au cliché des référentiels packagés** — ✅ **servie** (catalogue #138, `dev` `c472fa0`, 09/12 ; sha256 `f254e037…e6107ac` vérifié à l'octet ; B)
   (`referentiels-packages.snapshot.ts`, après les autres, ordre du registre de `bilan-service`), 1230 et 1231 sont
   fusionnées : `bilan-service` `dev` `f0b21da`, `balance-service` `dev` `02599af`, `dossier-service` `dev` `08cac23` ;
