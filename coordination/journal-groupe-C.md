@@ -312,9 +312,9 @@ seulement.
 - **→ B (2026-12-09, PRA-09) : catalogue — ouvrir `GET /api/instance/v1/mises-en-service/{org}` et
   `GET /api/instance/v1/essais/{org}` au membre qui détient `instance:bilan:consulter` de son organisation** (aujourd'hui
   `org:read` de plateforme seulement). Sert le « Mis en service le … » du bilan et la date de début et la jauge de
-  l'essai de la maquette validée ; l'Administration s'en passe en attendant (écarts 1 et 2 de PRA-09). — ouverte
+  l'essai de la maquette validée ; l'Administration s'en passe en attendant (écarts 1 et 2 de PRA-09). — ✅ **servie par B : `122485a`** (catalogue **#144** (`dev` `122485a`), 10/12) : la console (`org:read`) ou le membre de l'organisation qui détient `instance:bilan:consulter`, même corps ; sinon 403 `ORGANISATION_HORS_JETON` ou `DROIT_BILAN_REQUIS`. Contrats `mise-en-service` 1.3.0, `essai-prospect` 1.4.0 (aucun champ changé).
 - **→ B (2026-12-09, PRA-09) : état publié — un champ `depuisLe` par module** (date ISO du passage dans l'état courant),
-  pour dater chaque état du bilan sans seconde lecture ; à défaut de la demande précédente. — ouverte
+  pour dater chaque état du bilan sans seconde lecture ; à défaut de la demande précédente. — **sans objet, 1 servie** (B, 10/12 : la précédente est servie, `122485a`)
 
 - **→ B (2026-12-09, STORY-1230) : demande « a » — copier le plan SYCEBNL dans `prospera-comptabilite-service`** : le
   plan de 1 130 comptes de `sycebnl@1.0` (asset `sycebnl-1.0.json` de `bilan-service`, `dev` `f0b21da`, empreinte

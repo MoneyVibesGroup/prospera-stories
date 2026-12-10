@@ -98,8 +98,8 @@ AC-0 → AC-7 prouvés, PR fusionnée, fiche à `done`, journal de C à jour (ti
 
 ### Écarts (dits dans la PR, aucun autre visible)
 
-1. « Mis en service le … » absent du bilan : `mises-en-service/{org}` n'est lisible qu'avec `org:read` de plateforme → demande à B.
-2. Essai : ni date de début ni jauge (« Jusqu'au {date} ») : `essais/{org}` n'est pas lisible par le membre → demande à B. Un essai prolongé dure jusqu'à 60 jours : le début ne se déduit pas.
+1. « Mis en service le … » absent du bilan : `mises-en-service/{org}` n'est lisible qu'avec `org:read` de plateforme → demande à B. **Servie le 10/12** (catalogue #144, `dev` `122485a`) : lisible par le membre qui détient `instance:bilan:consulter` ; à brancher.
+2. Essai : ni date de début ni jauge (« Jusqu'au {date} ») : `essais/{org}` n'est pas lisible par le membre → demande à B. **Servie le 10/12** (catalogue #144, `dev` `122485a`) : lisible par le membre qui détient `instance:bilan:consulter` ; à brancher. Un essai prolongé dure jusqu'à 60 jours : le début ne se déduit pas.
 3. Onglet « Reprise des données ↗ » absent tant que `reprise` n'est pas au registre (`lienVers` ne le résout pas).
 4. Pas de « Grand livre », « Balance générale » ni « Déclarations déposées » : aucun descripteur ne déclare encore d'état réglementaire.
 5. Texte des badges un cran plus sombre (contraste AA exigé par axe).
