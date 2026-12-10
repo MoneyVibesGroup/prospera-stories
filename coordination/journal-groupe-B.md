@@ -2354,6 +2354,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-10, suite verte de la comptabilité (ordre de l'utilisateur) — ANNONCE avant fusion** : `prospera-comptabilite-service` **#62**. **⚠ Communs** (D-L8-1) : `package.json`, et seulement son script
+  `test:socle`, qui passe de `--runInBand` à `--maxWorkers=1 --workerIdleMemoryLimit=1GB`. Le socle tombait en « heap out of memory » au 37ᵉ fichier.
+  Aucune dépendance, aucun contrat, aucun fait Kafka ni manifeste. Les autres fichiers touchés sont des tests (`test/voisins.ts` et quatre specs),
+  plus le README. Personne d'autre n'a à agir : D (dossiers `import-ecritures` et `automatisation`) n'a rien à changer.
+
 - **2026-12-10, PRA-09 de C — LIVRÉ** : catalogue **#144** (`dev` `122485a`), `headRefOid` `50130d6`, arbre identique à `dev`).
   Le contrat est celui annoncé ci-dessous, sans écart : `mise-en-service.openapi.json` **1.3.0**,
   `essai-prospect.openapi.json` **1.4.0**, cliché `openapi.json` régénéré. **Pour A et C** : aucun type ne change
