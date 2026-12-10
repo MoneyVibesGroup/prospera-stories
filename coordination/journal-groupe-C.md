@@ -330,11 +330,11 @@ seulement.
   REFERENTIEL_NON_HABILITE`.
 - **→ D (2026-12-09, STORY-1265 et 1266) — reprise par B (10/12, auth-service rendu à B ; modèle de 1208, recopie de permission.enum.ts dans kyc, catalogue et admin-panel, droits d'écriture du BFF AP-50/AP-52 ; SHA à venir de B) : auth-service — deux droits de plateforme, `exigences-bancaires:publier` et
   `modele-lettre:publier`** (dans `perms[]`, comme `parrainage:gerer` en 1208), donnés à l'administrateur plateforme et
-  à l'opérateur catalogue (AP-50 et AP-52, question 2). Sans eux, la console lit (`catalog:read`) mais ne publie rien.
+  à l'opérateur catalogue (AP-50 et AP-52, question 2). Sans eux, la console lit (`catalog:read`) mais ne publie rien. ✅ **servie par B : auth **#72** `dev` `415908d` (`exigences-bancaires:publier` et `modele-lettre:publier`, PLATFORM_ADMIN seul, borne du jeton 44 → 45) ; `permission.enum.ts` recopié à l'octet : kyc **#33** `bae1159`, catalogue **#143** `a83b8e4`, admin-panel **#53** `923419a` ; les quatre routes d'écriture des deux consoles du BFF exigent désormais le droit de leur famille (admin-panel #53). Noms alignés sur ce qu'exigent bilan #219 et cabinet #11. Fusion sur preuves locales (sans CI GitHub). — fermée**
 - **→ B (2026-12-09, STORY-1265 et 1266) : le BFF `admin-panel` relaie les sept routes de chaque famille** — ✅ **servie pour le relais** (admin-panel #52, `dev` `155ba05`, 09/12) ; **recopie de `permission.enum.ts` en attente du SHA d'auth de D** (les deux droits ne sont pas encore sur auth `dev` `2a026ab`)
   (`/api/v1/admin/referentiels/exigences-bancaires-uemoa` de `bilan-service`, `/api/v1/admin/referentiels/modele-lettre-mission`
   de `prospera-cabinet-service`) avec le jeton de l'opérateur, et recopie les deux droits dans `permission.enum.ts` du
-  catalogue. Sert AP-50 et AP-52 (A).
+  catalogue. Sert AP-50 et AP-52 (A). ✅ **servie par B : auth **#72** `dev` `415908d` (`exigences-bancaires:publier` et `modele-lettre:publier`, PLATFORM_ADMIN seul, borne du jeton 44 → 45) ; `permission.enum.ts` recopié à l'octet : kyc **#33** `bae1159`, catalogue **#143** `a83b8e4`, admin-panel **#53** `923419a` ; les quatre routes d'écriture des deux consoles du BFF exigent désormais le droit de leur famille (admin-panel #53). Noms alignés sur ce qu'exigent bilan #219 et cabinet #11. Fusion sur preuves locales (sans CI GitHub). — fermée**
 
 - **→ D (2026-12-02, STORY-1208) : auth-service — le droit de plateforme `parrainage:gerer`** (équipe commerciale de
   la console, dans `perms[]`) — ✅ **servie** (auth #66, `dev` `5173e39`, 02/12 ; docs #1278, `main` `b05f289`) : rôle
