@@ -1012,6 +1012,24 @@
     (version 0.5.0 dans deux tests, un test neuf). Preuves : dossier `manifeste` 3 suites / 116 tests ; garde des manifestes verte
     contre `main` à jour (50). Sans Docker, verrou non pris. D prévenu.
 
+  - **Suite de la comptabilité verte sous Node 24 (ordre de l'utilisateur, 10/12) — faite** : **comptabilité #62**
+    (`dev` **`303e580`**, `headRefOid` `268212b`, arbres identiques, `mergedAt` non nul). Annonce des communs : stories
+    #1427. **Avant** (`dev` `2964d5d`, Node 24) : unitaires rouges (manifeste et séries), XLSX à la limite du délai
+    (4,3 à 5,3 s sur 5 s) ; socle 36/37 puis « heap out of memory ». **Causes** : (1) `test/voisins.ts` comparait les
+    copies épinglées (manifeste, `garde-etat-publie-v1`, `series-v1`) à l'**arbre de travail** du dépôt frère. Or
+    `prospera-stories` y est figé (858 commits de retard) et `prospera-plateforme` est sur `contrats-agent-v1.13` : les
+    copies étaient pourtant justes, aucune recopie n'a été faite. (2) Le test du XLSX chargeait exceljs à froid dans son
+    délai de 5 s (`import()` paresseux de `xlsx.ts`, environ 2,7 s en Node pur). (3) En `--runInBand`, le socle retient
+    de 30 à 55 Mo par fichier (`AppModule` complet), au-dessus des 800 Mo de ts-jest ; au 37ᵉ fichier, il atteignait
+    les 2 Go. **Corrections** : la source se lit à la référence épinglée (`git show origin/main:` ou l'étiquette de
+    `ORIGINE.json`), et la CI garde ses extraits `PROSPERA_*` ; la spec du XLSX importe exceljs à la collecte (0,8 s,
+    aucun délai allongé) ; `test:socle` passe à `--maxWorkers=1 --workerIdleMemoryLimit=1GB`. Aucun code de production
+    n'est touché, aucun skip n'est ajouté. **Preuves** : poste Node 24, lint, tsc, build, 137/137 suites et 2 193 tests ;
+    étage `verification` (verrou 18:09 → 18:24, `grp-b` descendue), unitaires avec les extraits de la CI 137/137 et
+    2 193, socle 37/37 et 558 en 8 min 30, schémas exit 0. **Reste** : on n'a pas trouvé ce qui retient chaque registre
+    du socle (une capture du tas dirait si c'est le client natif de Kafka ou ts-jest) ; le recyclage borne la mémoire
+    quel que soit le nombre de suites.
+
 ### Lots 1 à 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-B-archives.md` (§ « État — lots 1 à 7 »), pour alléger
@@ -3367,6 +3385,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **Un test qui lit un dépôt voisin le lit à sa référence, jamais dans le checkout du poste** (10/12, comptabilité #62).
+  Les checkouts partagés (`prospera-stories`, `prospera-plateforme`, `bilan-service`) sont figés ou posés sur une
+  autre branche : `git show <étiquette ou origin/main>:<chemin>` (voir `test/voisins.ts` de la comptabilité). Et un
+  socle jest qui lève l'`AppModule` à chaque fichier ne se joue plus en `--runInBand` : `--maxWorkers=1
+  --workerIdleMemoryLimit=1GB` (le tas retient de 30 à 55 Mo par fichier ; « heap out of memory » à 2 Go, puis
+  processus pendu).
 - **Node 24 sur le poste : « An Application Control policy has blocked this file »** (10/12, catalogue). La
   stratégie de contrôle des applications de Windows bloque `confluent-kafka-javascript.node` dans un worktree neuf.
   Les octets sont pourtant identiques à ceux d'un autre worktree où il se charge (son verdict est en cache dans
