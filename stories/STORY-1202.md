@@ -1,6 +1,6 @@
 # STORY-1202 : L'apprentissage garde le consentement ; contributions et modèle commun (FR-28 → FR-31)
 
-Status: in-progress — lot 8, n° 36 et dernière de B (`coordination/PLAN-LOT-8-2026-11-27.md` §2.2, ligne 36 ;
+Status: done (2026-12-10) — lot 8, n° 36 et dernière de B (`coordination/PLAN-LOT-8-2026-11-27.md` §2.2, ligne 36 ;
 identifiant réservé par le plan).
 
 **Épic :** EPIC-158 (apprentissage : échantillons, contributions, modèle commun) · FR-28, FR-29, FR-30, FR-31 · AD-13 (la
@@ -132,3 +132,29 @@ côté du précédent) et la preuve que le **niveau 2 reste fermé**.
   le compte de service de l'IA qui lira par la garde.
 - Le chemin réseau du modèle commun, la commande de retour arrière `modele.revenir`, la recalibration de l'organisation.
 - `agregats-de-mesure` (AD-48 de l'IA) ; le poste d'accès enregistré (niveau 2) ; les écrans (console `AP-`, coque).
+
+## Livraison (2026-12-10)
+
+- **prospera-plateforme #58** (`dev` **`42bc813`**, `headRefOid` `4910db4`) : étiquette **`contrats-agent-v1.13`** posée
+  sur le SHA fusionné.
+- **prospera-apprentissage-service #2** (`dev` **`56ac5d8`**, `headRefOid` `4d89d7a`) : **0.2.0**, la garde du registre,
+  la quarantaine, la lecture gardée.
+- **centrale-service #18** (`dev` **`3e1c7fb`**, `headRefOid` `93befa4`) : copie `v1.13`, un test de niveau 3.
+- **agent-instance #17** (`dev` **`ef6c09d`**, `headRefOid` `08b3cda`) : **agent-0.15.0**.
+- **Preuves locales** (sans CI GitHub, Node 25.2.1, sans Docker ; commentaire « Preuves locales » sur chaque PR) :
+  - `tsc` vert ;
+  - tests : plateforme 963/963, service 16/16 (serveur HTTPS réel), centrale 219/219, agent 346/346 ;
+  - mutations : service 12/12 ; agent 18/22, les 4 survivants équivalents (contrôle du `typ` après `verifierArtefact`,
+    saut de `refuses/`, saut d'un export en cours dans la purge, `niveau >=` alors que `apprentissage-commun` ne s'ouvre
+    qu'au niveau 3).
+- **Verrou Docker** : jamais pris.
+- **Écarts à la fiche** :
+  - `contact.openapi.json` passe aussi en **1.11.0** : l'élargissement de la finalité des manifestes portés change son
+    corps.
+  - Les vecteurs du modèle sont rangés dans `vecteurs/modeles/` (leur propre `index.json`) : l'index principal et les
+    16 vecteurs existants restent identiques à l'octet.
+  - Le dossier des modèles de l'exécuteur se règle par `AGENT_MODELES` (défaut : `<dossier du magasin>/modeles`).
+  - La purge des 30 jours remplace l'ancienne attente de 30 jours sans approbation (`attenteMaxJours`) : elle s'applique
+    aussi à un export `PRET` jamais envoyé.
+- **Demandes** : aucune neuve. Hors de la story, toujours ouvertes : « a » de C (plan SYCEBNL, 1230) et les deux demandes
+  PRA-09.
