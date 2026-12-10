@@ -2320,6 +2320,21 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-10, STORY-1202 (lot 8, n° 36) — l'apprentissage garde le consentement ; contributions et modèle commun,
+  annoncée AVANT le code** (fiche `stories/STORY-1202.md`, D-1202-1 → 10). **prospera-plateforme** (part « moteur »,
+  étiquette neuve **`contrats-agent-v1.13`**, ajouts seuls) : `apprentissage.json` gagne `niveaux` (1 :
+  `correction-des-erreurs` ; **2 : `FERME`**, `POSTE_D_ACCES_ABSENT` ; 3 : `apprentissage-commun`), `contributions` et
+  `tables` (purge à 30 jours), `registre` (garde du service : 14 jours, rafraîchi toutes les 24 h), `modeleCommun`, refus
+  et événements neufs ; `lot-export@1` et `manifeste-export@1` : finalité `apprentissage-commun`, `niveau` ∈ {1, 3} ;
+  `modele-commun.schema.json` (neuf, `modele-commun@1`, diffusé, EdDSA par une clé d'usage `modele`,
+  `prospera-modele-commun+jws`) ; `paquets/signature` : ce `typ` → `modele` ; vecteurs : clé et certificat de test
+  `modele-test-2026-2036`, `modele-commun-valide`, `modele-commun-par-ci` (les autres inchangés à l'octet) ;
+  `apprentissage.openapi.json` **1.1.0** (`PUT /api/apprentissage/v1/registre`, état `QUARANTAINE`, refus
+  `REGISTRE_ABSENT`, `REGISTRE_PERIME`, `CONSENTEMENT_ABSENT`, `REGISTRE_RECULE`, `REGISTRE_DIVERGENT`,
+  `REGISTRE_INVALIDE`) ; `agent-executeur.openapi.json` **1.11.0** (`GET /exports` : `modeles`, facultatif). **agent
+  0.15.0** (niveau 3, purge, le contact pousse la copie du registre au service, `src/modeles/`), **service 0.2.0** (garde
+  du registre, quarantaine, lecture gardée), **centrale** (copie `v1.13`). **⚠ Communs** : aucun (aucun fait Kafka, aucun
+  manifeste, aucun droit neuf). **A** : `GET /exports` (champ `modeles`), nommé pour la coque. **C**, **D** : rien.
 - **2026-12-10, STORY-1201 (lot 8, n° 35) — LIVRÉ** : plateforme #57 (`dev` `9b373b3`, **`contrats-agent-v1.12`**
   posée), agent #16 (`dev` `091eb1f`, **agent-0.14.0**), centrale #17 (`dev` `f29df3e`), **prospera-apprentissage-service
   #1** (`dev` `9cb6231`, port 3402, `apprentissage.openapi.json` 1.0.0). Le contrat est celui annoncé ci-dessous, avec un
