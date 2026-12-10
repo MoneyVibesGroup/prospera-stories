@@ -29,10 +29,14 @@
   → C (PRA-08) : monter `<RubanDemo />` et `<PrefixeModeDemo />`, puis passer `COQUILLE_MONTEE` à `true`. PRA-09 et
   PRA-10 (à C depuis le 08/12) peuvent employer `<Ecriture>`.
 
-- **FE-179 (hors plan, écran d'EPIC-159, décision de l'utilisateur du 08/12) — fiche écrite avant le code le 08/12.**
+- **FE-179 (hors plan, écran d'EPIC-159, décision de l'utilisateur du 08/12) — DONE le 10/12 : prospera-frontend-expert-comptable #88, `dev` bb54ac6** (preuves locales sans CI GitHub ; fiche écrite avant le code le 08/12).
   `prospera-frontend-expert-comptable` (dépôt de A), branche `fe-179` : l'app lit l'état publié par la vraie route au lieu
   des entitlements, types générés depuis la copie de `contrat-etat-publie-v1.1`, matrice partagée, menu, garde, bandeaux
   de préavis et de lecture seule. 13 pts. Jalon : 18/12.
+  **Ouvert (C, fiscal-service, vu au gate de FE-179 le 09/12)** : sur `dev`, l'installation de `declarations` par le moteur
+  reste `EN_ATTENTE`, car la vérification `paquet-fiscal-publie` est en échec à l'étape 2. Trois gates sont rouges
+  (`octroi-moteur`, `obligations`, `rejet`), aussi avec le front de `dev`. À traiter quand l'utilisateur lancera le lot 9.
+  Le gate du front doit aussi lever `notification-service` (et `mongo-notification`), sans quoi aucun « verify-email » n'arrive.
 
 - **STORY-1089, suite (hors plan, demande de D en 1184 partie 2) — DONE le 09/12 : prospera-cabinet-service #14,
   `dev` d8776e8.** Sans nouvel id. La vue de la mission (dossier et prospect) porte `lien: { statut: ACTIF | UTILISE |
