@@ -2293,6 +2293,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-10, STORY-1200 (lot 8, n° 34) — les indicateurs de niveau 0, annoncée AVANT le code** (fiche
+  `stories/STORY-1200.md`, D-1200-1 → 9). **prospera-plateforme** (part « moteur », étiquette neuve
+  **`contrats-agent-v1.11`**, ajouts seuls) : `contrats/agent/instance-indicateurs.schema.json` (neuf,
+  `instance-indicateurs@1` : le message d'un producteur sur `instance.indicateurs`, fermé ; `source` ∈ `connecteurs`, `ia` ;
+  `domaines[]` ou `modeles[]` ; codes en lettres minuscules sans chiffre, comptes entiers ≤ 99 999 999, taux dans [0, 1]) ;
+  `contrats/agent/indicateurs.json` (neuf : niveau 0, sources, plafonds, motifs d'écart, règle du registre, cas dont un
+  numéro, un montant, un nom, un champ non déclaré, un sous-groupe) ; `contact-requete.schema.json` : **`indicateurs`**
+  facultatif et fermé (le signal de niveau 0) ; `contact.openapi.json` **1.9.0** (`GET …/instances/{instanceId}/indicateurs`,
+  opérateur de simulation) ; `agent-executeur.openapi.json` **1.9.0** (`GET /indicateurs`). **agent 0.13.0**
+  (`src/indicateurs/` ; abonné à `instance.indicateurs` par `AGENT_RELAIS_KAFKA` ou `AGENT_BUS_KAFKA`) ; **centrale** (le
+  signal gardé). Aucun fait Kafka publié par B, aucun manifeste : le producteur (Connecteurs, IA) déclarera le flux. **A** :
+  rien à générer (la console lira `GET …/indicateurs`, la coque `GET /indicateurs`). **C**, **D** : rien.
 - **2026-12-09, STORY-1199 — LIVRÉ** (plateforme #55 `dev` `02fa2a0`, étiquette **`contrats-agent-v1.10`** ; agent #14
   `dev` `fdd23f3`, `agent-0.12.0` ; centrale #15 `dev` `47b5ebd` ; paiement #138 `dev` `6954331` ; auth #71 `dev`
   `7d4d3c1`) : conforme à l'annonce ci-dessous. **⚠ Communs** : `paiement.abonnement.contrat.signe@1` (schéma au dépôt de
