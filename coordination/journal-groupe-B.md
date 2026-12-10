@@ -484,6 +484,22 @@
     - **Verrou Docker** : jamais pris (tenu par A en fin de story). Décisions D-1199-1 → 13. Manifeste `paiement` 1.7.0
       (docs), recopié au catalogue. Demandes neuves : aucune. Rituel : aucune demande neuve à B (PRA-09 × 2 et « a » de C
       restent à placer).
+  - **35 — STORY-1201 (10/12) — faite** : l'apprentissage, niveau 1 (EPIC-158, FR-28 ; AD-14, AD-13, AD-37, AD-22).
+    - **plateforme #57** (`dev` **`9b373b3`**, `headRefOid` `cdec6df`, étiquette **`contrats-agent-v1.12`** posée sur le
+      SHA fusionné), **agent #16** (`dev` **`091eb1f`**, `headRefOid` `71744d3`, **agent-0.14.0**), **centrale #17**
+      (`dev` **`f29df3e`**, `headRefOid` `7bd2682`), **prospera-apprentissage-service #1** (dépôt neuf, `dev`
+      **`9cb6231`**, `headRefOid` `26c1a1b`) ; fiche et annonce avant le code : stories **#1416**.
+    - L'exécuteur prépare les lots de la file d'export d'une finalité de niveau 1 consentie : pseudonyme HMAC-SHA256 au sel
+      tiré par export, k = 5, morceaux JSONL et manifeste ; table et sel hors de l'échange. Il revérifie la décision du
+      DG et lit l'approbation du responsable des données dans l'état voulu (liée au condensat) ; l'état de confiance
+      ferme l'envoi. Le contact porte les manifestes signés, range le jeton et envoie en mTLS par morceaux repris ; le
+      service vérifie tout hors ligne.
+    - **Preuves** : Node 25 plateforme 958/958, agent 340/340, centrale 218/218, service 10/10 ; `tsc` vert ; mutations
+      7/7, 4/4, 7/7 ; sans Docker. Fusion sur preuves locales.
+    - **Verrou Docker** : jamais pris. Décisions D-1201-1 → 14. Écart : `CONTACT_APPRENTISSAGE` et
+      `CONTACT_AC_APPRENTISSAGE` (pas `AGENT_APPRENTISSAGE`), `AGENT_APPRENTISSAGE_PRIVE` à l'exécuteur. Réglages du dépôt
+      neuf : la protection de branche n'est pas offerte sur ce plan, le reste est en place. Demandes neuves : aucune.
+      Rituel : aucune demande neuve à B (PRA-09 × 2 et « a » de C restent à placer).
   - **34 — STORY-1200 (10/12) — faite** : les indicateurs de niveau 0 (EPIC-157, FR-26 ; AD-9, AD-14, AD-13).
     - **plateforme #56** (`dev` **`d15b4d7`**, `headRefOid` `03c81c4`, étiquette **`contrats-agent-v1.11`** posée sur le
       SHA fusionné), **agent #15** (`dev` **`87ba902`**, `headRefOid` `3c0d35e`, **`agent-0.13.0`**), **centrale #16**
@@ -2304,6 +2320,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-10, STORY-1201 (lot 8, n° 35) — LIVRÉ** : plateforme #57 (`dev` `9b373b3`, **`contrats-agent-v1.12`**
+  posée), agent #16 (`dev` `091eb1f`, **agent-0.14.0**), centrale #17 (`dev` `f29df3e`), **prospera-apprentissage-service
+  #1** (`dev` `9cb6231`, port 3402, `apprentissage.openapi.json` 1.0.0). Le contrat est celui annoncé ci-dessous, avec un
+  seul ajout : les cas du contact portent un JWS compact littéral pour `manifestesExport`. **Pour les consommateurs** :
+  un module (le service de l'IA, C11) dépose des lots `lot-export@1` dans `<echange>/exports/<organisationId>/<finalite>/`
+  ; la finalité `correction-des-erreurs` seule a le niveau 1. Le chemin de ce dépôt et la lecture des échantillons reçus
+  restent à faire (1202, C11). Aucun ⚠ Commun.
 - **2026-12-10, STORY-1201 (lot 8, n° 35) — l'apprentissage, niveau 1, annoncée AVANT le code** (fiche
   `stories/STORY-1201.md`, D-1201-1 → 14). **prospera-plateforme** (part « moteur », étiquette neuve
   **`contrats-agent-v1.12`**, ajouts seuls) : `contrats/agent/apprentissage.json` (neuf : k = 5, pseudonyme HMAC-SHA256 au
