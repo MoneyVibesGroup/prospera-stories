@@ -32904,7 +32904,7 @@
       if (BAD0.length && window.console) console.error('FE-098 · assertions du jeu de démonstration :', BAD0);
 
       /* ── L’état de l’écran ── */
-      var A = { ouvert: false, mode: 'plan', err: 'aucun', cas: 'tout', fix: null, version: 3, det: 'i11', notice: null, erreur: null, pub: null };
+      var A = { ouvert: false, mode: 'plan', err: 'aucun', cas: 'tout', fix: null, version: 3, det: 'i11', notice: null, erreur: null, pub: null, recu: 'oui' };
       function bal() { return A.fix || balDe(A.cas); }
       function signe(Y) { return Y.dot + '|' + Y.cum; }
       window.__lot7p3d = { etat: function () { return A; }, synthese: synthese, verifier: verifier, ouvrir: function (id) { ouvrir(id); } };
@@ -32931,12 +32931,18 @@
       }
 
       /* ── La carte d’action : un seul geste, selon ce que la balance porte déjà ── */
+      /* Écarts du lot 7 (FE-098 é1/é5) — l’accusé de réception, lu chez le destinataire : GET /dossiers/{id}/bilan/registre-immobilisations/recu (eventId, publieLe, publieParUserId, empreinte). */
+      function accuse() {
+        if (A.recu === 'attente') return '<p class="dp-sub am-recu"><b>La note 3 du Bilan ne l’a pas encore reçu.</b> Il lui parvient d’ordinaire en quelques secondes ; rouvrez cet écran pour le vérifier.<span data-note> · <code>recu: false</code></span></p>';
+        if (A.recu === 'ancien') return '<p class="dp-sub am-recu"><b>La note 3 lit encore le tableau envoyé le 20/11/2026 à 16:05 par Kofi Santos.</b> Le vôtre ne lui est pas encore parvenu ; rouvrez cet écran pour le vérifier.<span data-note> · empreinte reçue ≠ empreinte envoyée</span></p>';
+        return '<p class="dp-sub am-recu"><b>Reçu par la note 3 du Bilan le ' + fr(TODAY) + ' à 10:42, envoyé par Awa Diallo.</b><span data-note> · <code>recu: true</code>, même empreinte que l’envoi</span></p>';
+      }
       function carte(Y, C) {
         var lect = lecture(), j = C.issue, dis = lect ? ' disabled' : '';
         var sig = A.pub && A.pub.sig === signe(Y) + '|' + j + '|' + C.bal;
         if (sig) {
           return '<div class="dp-card ok"><p class="dp-big">' + IC.ok + ' ' + (A.pub.ecrit ? 'Les dotations sont passées : version ' + A.pub.version + ' de la balance (brouillon, origine « Amortissements »).' : 'Le tableau est envoyé à la note 3.') + '</p>' +
-            '<p class="dp-sub">' + (A.pub.ecrit ? 'Votre balance porte maintenant ' + nb(Y.dot) + ' F de dotations, et le tableau part vers la note 3 du Bilan. ' : 'Aucune écriture n’a été ajoutée à votre balance. ') + 'Si vous recliquez, rien ne change : l’envoi est identique.</p></div>';
+            '<p class="dp-sub">' + (A.pub.ecrit ? 'Votre balance porte maintenant ' + nb(Y.dot) + ' F de dotations, et le tableau part vers la note 3 du Bilan. ' : 'Aucune écriture n’a été ajoutée à votre balance. ') + 'Si vous recliquez, rien ne change : l’envoi est identique.</p>' + accuse() + '</div>';
         }
         var big, sub, btn, det = '';
         if (!Y.dot && !Y.cum) { big = 'Aucun bien n’est amorti à ce jour.'; sub = 'Mettez d’abord en service les biens du registre : le plan s’en déduit.'; btn = ''; }
@@ -33046,7 +33052,8 @@
         var o = function (v, l, cur) { return '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + l + '</option>'; };
         return '<div class="dp-rig" data-note><b>Banc d’essai (FE-098).</b> <label>État <select data-am-rig="mode">' + o('plan', 'Plan rempli', A.mode) + o('chargement', 'Chargement', A.mode) + o('indispo', 'Service indisponible', A.mode) + o('acces', 'Accès refusé', A.mode) + o('clos', 'Exercice clos', A.mode) + o('valide', 'Balance validée', A.mode) + o('archive', 'Dossier archivé', A.mode) + '</select></label>' +
           '<label>Ce que votre balance porte déjà <select data-am-rig="cas">' + o('tout', 'Toutes les dotations (cas du Bilan)', A.cas) + o('rien', 'Aucune dotation', A.cas) + o('partie', 'Une partie seulement', A.cas) + o('trop', 'Plus que le registre', A.cas) + '</select></label>' +
-          '<label>Prochain envoi <select data-am-rig="err">' + o('aucun', 'Accepté', A.err) + o('VERSION_BALANCE_CONCURRENTE', 'Refusé : balance modifiée entre-temps', A.err) + o('AMORTISSEMENTS_SUPERIEURS_AU_BRUT', 'Refusé : amortissements > brut', A.err) + o('reseau', 'Service indisponible', A.err) + '</select></label></div>';
+          '<label>Prochain envoi <select data-am-rig="err">' + o('aucun', 'Accepté', A.err) + o('VERSION_BALANCE_CONCURRENTE', 'Refusé : balance modifiée entre-temps', A.err) + o('AMORTISSEMENTS_SUPERIEURS_AU_BRUT', 'Refusé : amortissements > brut', A.err) + o('reseau', 'Service indisponible', A.err) + '</select></label>' +
+          '<label>Accusé de la note 3 <select data-am-rig="recu">' + o('oui', 'Reçu', A.recu) + o('attente', 'Pas encore reçu', A.recu) + o('ancien', 'Un envoi plus ancien', A.recu) + '</select></label></div>';
       }
 
       function vue() {
@@ -33093,6 +33100,7 @@
         var k = ev.target.dataset && ev.target.dataset.amRig; if (!k) return;
         if (k === 'cas') { A.cas = ev.target.value; A.fix = null; A.pub = null; A.notice = null; A.erreur = null; }
         else if (k === 'mode') { A.mode = ev.target.value; A.erreur = null; A.notice = null; }
+        else if (k === 'recu') A.recu = ev.target.value;
         else A.err = ev.target.value;
         rendre();
       });
@@ -33710,7 +33718,14 @@
             get impotN1() { var x = window.__lot7p4c; return x ? x.impotN1(k) : 0; }, cree: d.cree };
         });
       } catch (e) { BAD0.push('bloc lot7p4cData illisible'); }
-      var S = { cas: 'kossi', mode: 'normal', rig: { depot: 'ok', nature: 'ok' }, vers: { kossi: [], zf: [], nouv: [], echu: [] }, notice: null, erreur: null, bad: [], natureCh: 'PRODUCTION_COMMERCE' };
+      var S = { cas: 'kossi', mode: 'normal', rig: { depot: 'ok', nature: 'ok' }, vers: { kossi: [], zf: [], nouv: [], echu: [] }, notice: null, erreur: null, bad: [], natureCh: 'PRODUCTION_COMMERCE', actes: {} };
+      /* Écarts du lot 7 (FE-116 é3/é8) — les actes gardés par balance-service, avec leur auteur et leur date : GET|POST /dossiers/{id}/fiscal/actes (EXONERATIONS_MFP_VERIFIEES, LIQUIDATION_RELUE). */
+      function actes() { return S.actes[S.cas] || (S.actes[S.cas] = { exo: null, relu: null }); }
+      function trace(a) { return 'par Awa Diallo, le 28/11/2026 à ' + a.h; }
+      function relecture() {
+        var a = actes().relu;
+        return a ? '<span class="hint">Relu ' + trace(a) + '.<span data-note> · <code>liquidationRelue</code></span></span>' : '<span class="hint">Votre relecture est gardée, avec votre nom et la date ; rien n’est envoyé.</span>';
+      }
       function C0() { return CASES[S.cas]; }
       function iso(jj) { var p = jj.split('-'); return EUR + '-' + p[1] + '-' + p[0]; }
       function echeanceIso(c) { return iso(c.kind === 'TPU' ? REF.depot.tpu.jj : REF.depot[c.depot].jj); }
@@ -33855,13 +33870,14 @@
         return '<details class="lq-fold"><summary>Trois cas d’exonération que Prospera ne peut pas vérifier</summary><div class="lq-in"><ul class="lq-ul">' +
           REF.mfp.exo.filter(function (e) { return e.mode === 'NON_CONSTATABLE'; }).map(function (e) { return '<li>' + esc(e.lib.charAt(0).toUpperCase() + e.lib.slice(1)) + '. <code data-note>' + e.code + '</code></li>'; }).join('') +
           '</ul><p class="dp-sub">Aucune de ces situations ne figure dans le dossier : le minimum est donc calculé. Si l’une vous concerne, il est trop élevé.</p>' +
+          (function () { var x = actes().exo; return '<div class="lq-opt"><label><input type="checkbox" data-lq-exo' + (x && x.v ? ' checked' : '') + '><span>J’ai vérifié : aucune de ces situations ne concerne ce dossier.' + (x ? '<small>' + (x.v ? 'Vérifié ' : 'Coche retirée ') + trace(x) + '.<span data-note> · <code>exonerationsMfpVerifiees</code></span></small>' : '<small>Votre vérification est gardée, avec votre nom et la date.</small>') + '</span></label></div>'; })() +
           '<p class="dp-sub">Un minimum de ' + pct(REF.mfp.majore.valeur) + ' existe aussi pour l’importation de véhicules d’occasion destinés à la revente (<code data-note>' + REF.mfp.majore.code + '</code>) : Prospera ne l’applique jamais, c’est à vous de le dire.</p></div></details>';
       }
       function vueReel(R) {
         var c = R.c, ech = S.rig.depot === 'ok' ? echeanceIso(c) : null, nonConf = c.depot === 'societe';
         var h = entete('Votre impôt de ' + EXO, 'Tout est calculé à partir de votre balance : il n’y a rien à saisir.', c, ech) + bandeau();
         h += '<div class="dp-card' + (R.du === 0 ? ' ok' : '') + '"><p class="dp-big">' + titreReel(R) + '</p><p class="dp-sub" style="color:var(--foreground)">' + pourquoiReel(R) + '</p>' + tuilesReel(R) +
-          '<div class="lq-act"><button class="btn btn-primary dp-lg" type="button" data-lq-act="suite">Tout est juste : continuer vers la déclaration ' + IC.arrow + '</button><span class="hint">Cet écran se lit seulement : rien n’est écrit ni envoyé.</span></div></div>';
+          '<div class="lq-act"><button class="btn btn-primary dp-lg" type="button" data-lq-act="suite">Tout est juste : continuer vers la déclaration ' + IC.arrow + '</button>' + relecture() + '</div></div>';
         h += echeanceCarte(c, ech, nonConf && S.rig.depot === 'ok');
         h += '<div class="dp-card">' + tampon(c) + '</div>';
         h += '<details class="lq-fold"><summary>Voir le calcul, ligne par ligne</summary><div class="lq-in">' + tableReel(R) + '</div></details>';
@@ -33903,7 +33919,7 @@
           ' Elle remplace l’impôt sur les bénéfices, le minimum forfaitaire, la patente et la TVA.</p>' +
           '<div class="lq-stat trois">' + tuile('Chiffre d’affaires', F(c.ca), esc(c.cahiers) + ' · balance ' + EXO) + tuile('Taxe ' + EXO, F(R.due), R.forf ? 'tarif de la tranche ' + R.tr.numero + ' · ' + esc(REF.tpu.baremeArt) : pct(R.taux) + ' du chiffre d’affaires · ' + esc(REF.tpu.decl.art)) +
           tuile(sc, F(R.solde), R.versem ? 'taxe − ' + F(R.versem) + ' déjà versés' : 'aucun versement enregistré', 'net') + '</div>' +
-          '<div class="lq-act"><button class="btn btn-primary dp-lg" type="button" data-lq-act="suite">Tout est juste : continuer vers la déclaration ' + IC.arrow + '</button><span class="hint">Cet écran se lit seulement : rien n’est écrit ni envoyé.</span></div></div>';
+          '<div class="lq-act"><button class="btn btn-primary dp-lg" type="button" data-lq-act="suite">Tout est juste : continuer vers la déclaration ' + IC.arrow + '</button>' + relecture() + '</div></div>';
         h += echeanceCarte(c, ech, false);
         h += '<div class="dp-card">' + tampon(c) + '</div>';
         h += '<details class="lq-fold"><summary>Voir le calcul' + (R.forf ? ' et le barème' : '') + '</summary><div class="lq-in">' + (R.forf ? tableBareme(R) + '<p class="dp-sub">Le tarif est annuel. Le minimum de ' + F(REF.tpu.decl.min) + ' ne concerne que la taxe au-delà de 30 millions.</p>' : tableDecl(R)) + '</div></details>';
@@ -33957,9 +33973,9 @@
       root.addEventListener('click', function (ev) {
         var t = ev.target.closest ? ev.target.closest('button') : null; if (!t || !root.contains(t)) return;
         switch (t.dataset.lqAct) {
-          case 'suite': return fis('obligations');
+          case 'suite': if (!actes().relu) actes().relu = { h: '10:42' }; rendre(); return fis('obligations');
           case 'retry': S.mode = 'normal'; return rendre();
-          case 'reset': S.cas = 'kossi'; S.mode = 'normal'; S.rig = { depot: 'ok', nature: 'ok' }; S.vers = { kossi: [], zf: [], nouv: [], echu: [] }; S.notice = null; S.erreur = null; return rendre();
+          case 'reset': S.actes = {}; S.cas = 'kossi'; S.mode = 'normal'; S.rig = { depot: 'ok', nature: 'ok' }; S.vers = { kossi: [], zf: [], nouv: [], echu: [] }; S.notice = null; S.erreur = null; return rendre();
           case 'aller-balances': return aller('balances');
           case 'nature':
             CASES[S.cas].nature = S.natureCh; S.mode = 'normal';
@@ -33975,6 +33991,7 @@
       root.addEventListener('change', function (ev) {
         var t = ev.target, k = t.dataset && t.dataset.lqRig;
         if (t.dataset && t.dataset.lqNat) { S.natureCh = t.dataset.lqNat; return; }
+        if (t.dataset && 'lqExo' in t.dataset) { actes().exo = { v: t.checked, h: t.checked ? '10:38' : '10:40' }; return rendre(); }
         if (!k) return;
         S.notice = null; S.erreur = null;
         if (k === 'cas') { S.cas = t.value; S.natureCh = CASES[S.cas].nature || 'PRODUCTION_COMMERCE'; if (S.mode === 'nature' && CASES[S.cas].kind !== 'TPU') S.mode = 'normal'; return rendre(); }
