@@ -4579,3 +4579,17 @@ Les « r » restants des unitaires sont tous un seul test, `app-cablage.invarian
 **Cause racine du rouge Kafka sur ce poste, ce n'est pas Node 25** : Windows **Smart App Control** (mode appliqué) bloque `confluent-kafka-javascript.node` (binaire non signé), y compris sous Node 24 et après `npm rebuild` : « An Application Control policy has blocked this file » (journal CodeIntegrity, événement 3077). Seul l'utilisateur peut y toucher (réglage de Windows, irréversible) ; sinon les suites Kafka se jouent dans le stage `verification` en Docker. Les suites `schemas` (Karapace sur 8081) et `conformité` demandent aussi Docker.
 
 Piège : `balance` compare ses artefacts à `../bilan-service/src/modules/bilan/referentiel/assets/` ; le checkout `MoneyVibes_Apps/bilan-service` est en HEAD détachée sur un vieux commit sans `syscohada-revise-2.5.json` → 1 test rouge à tort (les 16 artefacts sont identiques à ceux de `origin/dev` de bilan-service, vérifié par `git show`). À ramener sur `origin/dev` par son propriétaire. Pas de contrat touché, pas de verrou Docker pris.
+
+### Passe « tout vert en Docker » (10 → 11/12, étage `verification` = la CI)
+Images `docker build --target verification` depuis `git archive origin/dev`, voisins de la CI montés (bilan, balance, fiscal sur `dev`, stories `main`, plateforme `garde-etat-publie-v1`) ; piles privées `grp-b` descendues par `down -v`.
+
+| Dépôt | Avant (Docker) | Après | Cause → correction (PR, SHA `dev`) |
+|---|---|---|---|
+| auth | unit 1723/1724 ; e2e 290/292 ; schemas non joué | unit 1724, e2e 292, **schemas 16/16** | `openapi.json` absent de l'étage `verification` ; doublure Kafka sans `listTopics` (942) ; doublures du register sans `droitsChanged` ni `ObjectId` (949 : 500 masqué) — #74, `6f969c9` |
+| paiement | e2e 402/403 (AC-4 `ECONNRESET`) ; conformité 71/80 | unit 5396 (0 sauté), e2e 403, **schemas 27/27, conformité 80/80** | harnais sans socket d'écoute (`ecouterPourSupertest` existait) ; `index-du-contrat-actif` et `parrainage` (fichier de C) créent leurs bases : `MONGODB_CONFORMITE_URI_JETABLE` — #140, `2de87a2` |
+| admin-panel | chain 0/8 | unit 840, e2e 362, **chain 8/8** | test resté avant 171 (`vertical`), 590/610 (objet « Confirmez votre adresse »), 182 (`If-Match`) — #54, `16db4cb` |
+| kyc, dossier, balance | verts | — | kyc 558 + 126 ; dossier 2067 + 432 (voisins requis) ; balance 6638 + 2575, ses 18 tests Mongo joués sur un mongo jetable |
+| bilan (C, constat) | vert | — | 15 522 unit (6 sautés par conception), e2e 4072, job Mongo 4/4 |
+
+Aucun code de production touché, aucun skip, aucune assertion relâchée. → C (info) : `test/parrainage.conformite-spec.ts` lit `MONGODB_CONFORMITE_URI_JETABLE` (paiement #140).
+Pièges : Karapace neuf, la **première écriture** dépasse 60 s (un `GET /subjects` ne suffit pas à le chauffer : écrire puis supprimer un sujet d'essai) ; une pile de chaîne en images `runtime` exige `NODE_ENV=production` (le `.env` d'expert-comptable vise la cible `base` : `pino-pretty` absent).
