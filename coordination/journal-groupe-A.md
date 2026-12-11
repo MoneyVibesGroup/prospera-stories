@@ -887,11 +887,19 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   aucune route ne rejoue amortissements et provisions après l'inventaire, l'écran renvoie vers l'écran concerné (à confirmer) ;
   (3) si C le préfère à D : `margeCommerciale` dans l'aperçu `POST …/inventaire/appliquer` (`dryRun`). Détail dans
   `frontend-stories/FE-084.md`.
+  **Mise à jour 11/12 (livraison de FE-084 ; balance-service est désormais à B)** : (1) reste ouvert → B : la version et la
+  date d'un inventaire enregistré se retrouvent par la liste des balances, le stock saisi non ; (2) reste ouvert, l'écran renvoie
+  aux écrans des immobilisations et du fiscal ; (3) sans objet : la marge est lue sur le compte de résultat de bilan-service.
 - → D (28/11, FE-084, `prospera-bilan-service`) — **ouverte, non bloquante** : (1) le contrat ne rend aucune marge, seulement
   `effetResultat` : l'écran la déduit (ou C l'ajoute à l'aperçu, voir ci-dessus) ; (2) le contrôle `COHERENCE_STOCKS` de la
   liasse ne porte pas l'adresse de l'écran d'inventaire (`/atelier/inventaire`).
+  **Mise à jour 11/12 (livraison de FE-084)** : (1) levé sans backend : `margeBruteN` du compte de résultat `dry-run`, lu
+  sur la base puis sur la base + les écritures de l'aperçu ; (2) levé côté front (le lien est posé par l'écran sur `COHERENCE_STOCKS`).
 - → B (28/11, FE-084) — **ouverte, non bloquante** : la lignée des versions d'une balance (« nouvelle version, d'origine
   Inventaire ») n'a ni route de lecture ni écran ; à ranger avec FE-125.
+- → B (11/12, FE-084, `prospera-balance-service`) — **ouverte, non bloquante** : aucune route ne rend l'auteur d'une
+  version de balance (`createdBy`) : à la réouverture, l'inventaire enregistré est dit avec sa version et sa date, sans « par
+  Prénom Nom ». Avec le point (1) ci-dessus (`derniereSaisie`).
 - → C (28/11, FE-116, `prospera-balance-service` routes `fiscal/*`, et paquet fiscal Togo) — **ouverte, non bloquante**
   (maquette validée le 28/11) : (1) la nature d'activité de la TPU n'est jamais proposée : sans elle `GET /fiscal/tpu` rend
   409 sans aucun chiffre ; (2) base du minimum forfaitaire : le paquet dit « dernier exercice clos », le moteur lit l'exercice
@@ -1190,6 +1198,26 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - Cliché comptabilité du front périmé : CI rouge jusqu'à `gen:api -- --copier` depuis `git show origin/dev:openapi.json`.
 - Une chaîne de gates lancée deux fois (nohup + tâche de fond) : deux builds simultanés sous le même verrou ; tuer l'une par `kill -9` (pas de trap, sinon son `nettoyer` vide le verrou et la pile de l'autre).
 - Archives LF : `git -c core.autocrlf=false -c core.eol=lf archive`, dans un script (un retour chariot écrit en ligne casse bash).
+
+## FE-084 — inventaire de clôture (2026-12-11)
+- 21/21 (25 tests) gates verts en une passe sur pile neuve (le 2026-12-11 à 02:08) ; PR #92 (`dev ef5bd10 → 672bfe8`), qui remplace #90 (rebasée sur dev après
+  la fusion de FE-098 #91, nouvelle branche `fe-084-r`, sans push forcé) ; aucun défaut de backend.
+- Décisions prises par défaut (à confirmer par le PO, détail dans la fiche) : la marge vient de bilan-service et non de
+  « TA + RA + effet » ; l'onglet Inventaire est visible pour tous les dossiers et s'explique quand rien n'est à saisir ;
+  l'inventaire déjà enregistré se retrouve dans la liste des balances (origine `INVENTAIRE`, `balanceSourceId`).
+- Le cliché balance de MNV-1231 ajoute `SYCEBNL` : `ORDRE_REFERENTIELS` (Record) et l'e2e `atelier-saisie` (5 tags) suivent.
+- Gate posé par l'API (dossier, exercice, axes, cahiers, import Sage) : il ne dépend ni du lien « Nouveau dossier client » ni de
+  l'installation de `declarations` ; le cabinet du gate n'a que balance et bilan.
+- Outillage de FE-098 repris tel quel (front sur `:3102`, CORS exporté, démarrage en deux temps, prise de 45 min, sans keep-alive).
+- Cinq passes : les quatre premières rouges sur des gates seulement, tous corrigés dans #92 — `parcours-cabinet-dossier`
+  (`waitForResponse` de 60 s armé avant `seConnecter`, qui attend 65 s sur un 429 : 5 connexions/min par le même BFF),
+  `depot` (lecture du classeur sans NIF en `CLASSEUR_TROP_COUTEUX` non rejouée), `factures` (le bouton « en un clic » et celui du
+  formulaire portent le même nom), `inventaire` (le cahier d'un dossier au réel ventile la TVA : données TTC/HT/TVA).
+- **Piège : `timeout` ne borne pas Playwright sous Git Bash** (l'enfant Windows survit) : un lot figé a tenu le verrou 90 min.
+  Borne réelle : la commande en tâche de fond, puis `taskkill //T //F //PID $(cat /proc/$!/winpid)` à l'échéance ; le trap
+  tue l'arbre avant `down -v` et le rendu du verrou (`scratchpad/gate084/borne.sh`).
+- **Piège : `rejet` et la lecture du classeur** : fiscal-service borne la lecture à 30 s (`LIMITES_FIL`) ; sur le poste saturé
+  (CPU 82 % hors pile), le gabarit sans NIF (92 feuilles) dépasse 7 fois de suite. `rejet` en tête d'un lot, sur pile neuve.
 
 ## Procédures
 
