@@ -900,6 +900,9 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - → B (11/12, FE-084, `prospera-balance-service`) — **ouverte, non bloquante** : aucune route ne rend l'auteur d'une
   version de balance (`createdBy`) : à la réouverture, l'inventaire enregistré est dit avec sa version et sa date, sans « par
   Prénom Nom ». Avec le point (1) ci-dessus (`derniereSaisie`).
+- → B (11/12, FE-116, `prospera-balance-service`) — **ouverte, non bloquante** : la date limite de dépôt d'une société au
+  réel n'est jamais servie (`DATE_LIMITE_INDETERMINABLE`) : l'échéance `FORME_JURIDIQUE` du paquet n'est pas constatable dans
+  le read-model de balance-service, alors que fiscal-service l'applique (STORY-316). L'écran dit « à confirmer » et le motif.
 - → C (28/11, FE-116, `prospera-balance-service` routes `fiscal/*`, et paquet fiscal Togo) — **ouverte, non bloquante**
   (maquette validée le 28/11) : (1) la nature d'activité de la TPU n'est jamais proposée : sans elle `GET /fiscal/tpu` rend
   409 sans aucun chiffre ; (2) base du minimum forfaitaire : le paquet dit « dernier exercice clos », le moteur lit l'exercice
@@ -910,6 +913,9 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   finances 2023 seule ; (6) palier de la zone franche en hypothèse (10 ans retenu, source secondaire) ; (7) case H de la liasse
   vide en zone franche ; (8) aucune trace d'une relecture (le bouton n'écrit rien), si une trace est voulue. Détail dans
   `frontend-stories/FE-116.md`.
+  **Mise à jour 11/12 (livraison de FE-116 ; balance-service est désormais à B)** : (1) l'écran pose la question au 409
+  NATURE, rien n'est pré-coché, la demande reste ouverte ; (2) l'écran suit le moteur ; (5) aucune date n'est servie à une
+  société au réel → B (ci-dessus) ; (3), (4), (6), (7), (8) inchangés.
 - ✅ À A, lot séparé (décision de l'utilisateur, 28/11, FE-116 question 2) : aligner dans le prototype les acomptes de FE-112
   (612 500 F) et l'ancien onglet FE-051 (1 402 650 F) sur l'impôt du Bilan (160 000 F). FAIT le 29/11 : les acomptes de FE-112 sont calculés
   (quart de l'impôt 2025 du Bilan, 160 000 F, arrondi au millier = 40 000 F ; 4 échéances du paquet) au lieu de 612 500 F ; FE-116 garde ses
@@ -1218,6 +1224,23 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   tue l'arbre avant `down -v` et le rendu du verrou (`scratchpad/gate084/borne.sh`).
 - **Piège : `rejet` et la lecture du classeur** : fiscal-service borne la lecture à 30 s (`LIMITES_FIL`) ; sur le poste saturé
   (CPU 82 % hors pile), le gabarit sans NIF (92 feuilles) dépasse 7 fois de suite. `rejet` en tête d'un lot, sur pile neuve.
+
+## FE-116 — liquidation et TPU relues (2026-12-11)
+- 22/22 (28 tests) gates verts en une passe sur pile neuve (le 2026-12-11 à 15:19) ; PR #93 (`dev 672bfe8 → c3ab29c`) ; aucun défaut de
+  backend ; images grp-a de FE-084 réutilisées (sources origin/dev identiques, aucun build).
+- **Défaut du front corrigé (FE-051)** : aucune lecture fiscale (moteur, liquidation, TPU, TVA, taxes, résultat fiscal,
+  déficits) ni les provisions n'envoyaient `exerciceDebut`/`exerciceFin` ⇒ `400 EXERCICE_INDETERMINE` (D-082-2). Le gate
+  `obligations` ne lisait pas ces routes : il ne l'a jamais vu. Bornes de l'exercice ouvert dans chaque appel et dans la clé.
+- Le 409 `NATURE_ACTIVITE_TPU_INDETERMINEE` du moteur n'est plus une impasse : l'onglet « Impôt à payer » pose la question.
+- Décisions prises par défaut (à confirmer par le PO, détail dans la fiche) : nature non pré-cochée ; au synthétique l'écran
+  ouvre sur « Impôt à payer » ; tranche de la TPU seule (barème non servi) ; date du versement saisie ; pas de « base arrondie ».
+- Outillage de FE-084 repris tel quel (front sur `:3103`, `scratchpad/gate116/`), `impot-a-payer` au lot 3.
+- Cinq passes. (1) « Paquet fiscal togo 2026 » : balance-service sert `paquet.pays` sous la clé du paquet, pas un code
+  ISO ; les fixtures disaient « TG » ⇒ corrigé dans l'écran. (2-3) **Piège : un dossier SMT exige un cabinet habilité à
+  `smt-togo`** : avant l'arrivée des axes, balance-service se replie sur le profil du cabinet (SN) et accepte ; après,
+  409 `REFERENTIEL_NON_HABILITE`. `accueillirLeCabinet(suffixe, modules, referentiels)` déclare et octroie la liste.
+  (4) `inventaire` importait le dossier export avant ses axes (404 `BALANCE_INTROUVABLE` ne prouve pas les axes) ;
+  `lecture-statuts` : `POST /api/auth/refresh` en 500 après 30 s juste après la connexion, poste saturé (constat).
 
 ## Procédures
 
