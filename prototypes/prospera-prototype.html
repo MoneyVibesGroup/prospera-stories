@@ -33720,6 +33720,8 @@
       } catch (e) { BAD0.push('bloc lot7p4cData illisible'); }
       var S = { cas: 'kossi', mode: 'normal', rig: { depot: 'ok', nature: 'ok' }, vers: { kossi: [], zf: [], nouv: [], echu: [] }, notice: null, erreur: null, bad: [], natureCh: 'PRODUCTION_COMMERCE', actes: {} };
       /* Écarts du lot 7 (FE-116 é3/é8) — les actes gardés par balance-service, avec leur auteur et leur date : GET|POST /dossiers/{id}/fiscal/actes (EXONERATIONS_MFP_VERIFIEES, LIQUIDATION_RELUE). */
+      /* Les libellés des cas d’exonération sont ceux du FRONT (messages fr, par code) : le paquet les publie sans accents (« societes cooperatives… »), demande à C portée à STORY-1284. Un code inconnu du front affiche le libellé du paquet tel quel. */
+      var LIB_EXO = { COOPERATIVES_GROUPEMENTS: 'Sociétés coopératives, groupements, unions, fédérations et confédérations, quelle que soit leur activité.', EXONERE_IS: 'Sociétés et personnes morales exonérées d’impôt sur les sociétés.', ENTREPRISE_NOUVELLE: 'Entreprises nouvelles, pendant leurs premiers mois d’exploitation.', AGREMENT_CODE_INVESTISSEMENTS: 'Entreprises agréées au code des investissements ou à un régime dérogatoire.' };
       function actes() { return S.actes[S.cas] || (S.actes[S.cas] = { exo: null, relu: null }); }
       function trace(a) { return 'par Awa Diallo, le 28/11/2026 à ' + a.h; }
       function relecture() {
@@ -33868,10 +33870,10 @@
             '<p class="dp-sub">Pour déclarer ou changer le régime d’un dossier : écran FE-118 (maquette à venir). Cet écran-ci ne fait que le lire.</p></div></details>';
         }
         return '<details class="lq-fold"><summary>Trois cas d’exonération que Prospera ne peut pas vérifier</summary><div class="lq-in"><ul class="lq-ul">' +
-          REF.mfp.exo.filter(function (e) { return e.mode === 'NON_CONSTATABLE'; }).map(function (e) { return '<li>' + esc(e.lib.charAt(0).toUpperCase() + e.lib.slice(1)) + '. <code data-note>' + e.code + '</code></li>'; }).join('') +
+          REF.mfp.exo.filter(function (e) { return e.mode === 'NON_CONSTATABLE'; }).map(function (e) { return '<li>' + (LIB_EXO[e.code] || 'Une autre exonération publiée par le paquet fiscal : ' + esc(e.lib) + '.') + ' <code data-note>' + e.code + '</code></li>'; }).join('') +
           '</ul><p class="dp-sub">Aucune de ces situations ne figure dans le dossier : le minimum est donc calculé. Si l’une vous concerne, il est trop élevé.</p>' +
           (function () { var x = actes().exo; return '<div class="lq-opt"><label><input type="checkbox" data-lq-exo' + (x && x.v ? ' checked' : '') + '><span>J’ai vérifié : aucune de ces situations ne concerne ce dossier.' + (x ? '<small>' + (x.v ? 'Vérifié ' : 'Coche retirée ') + trace(x) + '.<span data-note> · <code>exonerationsMfpVerifiees</code></span></small>' : '<small>Votre vérification est gardée, avec votre nom et la date.</small>') + '</span></label></div>'; })() +
-          '<p class="dp-sub">Un minimum de ' + pct(REF.mfp.majore.valeur) + ' existe aussi pour l’importation de véhicules d’occasion destinés à la revente (<code data-note>' + REF.mfp.majore.code + '</code>) : Prospera ne l’applique jamais, c’est à vous de le dire.</p></div></details>';
+          '<p class="dp-sub">Un minimum de ' + pct(REF.mfp.majore.valeur) + ' existe aussi pour l’importation de véhicules d’occasion destinés à la revente<span data-note> (<code>' + REF.mfp.majore.code + '</code>)</span> : Prospera ne l’applique jamais, c’est à vous de le dire.</p></div></details>';
       }
       function vueReel(R) {
         var c = R.c, ech = S.rig.depot === 'ok' ? echeanceIso(c) : null, nonConf = c.depot === 'societe';
