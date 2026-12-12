@@ -665,6 +665,19 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## ⚠ Contrats
 
+- **2026-12-12 (FE-117, session A), AVANT la fusion** : `balance-service` (PR #205, titulaire B) **enregistre le bornage volontaire de l'imputation des déficits**. Ajouts, plus un changement de lecture par défaut ; aucun droit neuf ; aucun événement Kafka. `openapi.json` est régénéré et `openapi.spec` est vert.
+  - **Routes neuves** :
+    - `PUT /api/v1/dossiers/{dossierId}/fiscal/deficits/bornage` : corps `{ exerciceDebut, exerciceFin, plafondImputation, motifBornage }`, réponse 200 `{ plafondImputation, motifBornage, parUserId, le }`. Upsert : le choix réécrit le montant, le motif, l'auteur et la date.
+    - `DELETE …/fiscal/deficits/bornage?exerciceDebut&exerciceFin` : 204, idempotent.
+    - Refus : 400 validation | `EXERCICE_INDETERMINE` ; 409 `EXERCICE_CLOS` | `BALANCE_VALIDEE_IMMUABLE` (même gel que les retraitements), `IMPUTATION_OBLIGATOIRE` et les refus du paquet (`PAQUET_FISCAL_NON_PUBLIE`…).
+  - **Champ neuf, nullable** : `GET …/fiscal/deficits` → `bornage` (`BornageImputationResponseDto` | `null`).
+  - **Comportement changé** : sans paramètre de bornage explicite, `calculerPour` applique le bornage enregistré de l'exercice. Cela touche `GET …/resultat-fiscal`, `GET …/liquidation`, le constat de clôture (`ConstatImputationDeficitsService.preparer`), l'export, les scénarios, les provisions et l'acompte théorique de N+1.
+    - Un paramètre explicite (`plafondImputation` | `plafondImputationPourcentage` + `motifBornage`) garde la priorité.
+    - **Paramètre neuf** `sansBornageEnregistre=true` (resultat-fiscal et liquidation seulement ; 400 à l'export) : il rend le maximum.
+  - **Calcul corrigé** (`liquidation.regles.ts`) : `rendementImputation.imputationUtile` / `plafondQuiAuraitEvite` visent le dernier résultat dont l'IS reste ≤ MFP (arrondi d'assiette compris), arrondi au franc supérieur. `seuilResultatUtile` est inchangé.
+  - **Collection neuve** `bornages_imputation_deficits`, ajoutée au plan d'effacement et au plan d'export de l'instance.
+  - **Lecteurs à revoir** : tout écran qui lit `resultat-fiscal` ou `liquidation` voit désormais le calcul retenu (borné si un choix est noté) ; le front de FE-117 est à jour.
+
 - **2026-11-24 (STORY-328, session A), AVANT le code** : `prospera-fiscal-service` ajoute **les anomalies d'une obligation** (gravité, ce qui bloque, levée motivée). **Ajouts seuls** ; aucun droit neuf (`valider` lève une bloquante, `preparer` accuse un avertissement) ; aucun événement Kafka ; manifeste `declarations` et catalogue d'auth inchangés. Détail : `stories/STORY-328.md`, « Contrat annoncé avant le code » et D-328-1 à 12.
   - **Champ neuf, jamais `null`**, sur la réponse de l'obligation : `anomalies` (liste de `{ code, gravite: BLOQUANTE | AVERTISSEMENT, etat: OUVERTE | LEVEE, origine: CALCULEE | SIGNALEE, explication, action, bloque: EtatCycle[], bloqueLaProchaine, levable, droitLevee, details, levee: { motif, par, le } | null }`). **→ D (FE-081)** : types à régénérer ; griser l'étape quand `bloqueLaProchaine`, `explication` et `action` tels quels, `levee.motif` au dossier de contrôle.
   - **Routes neuves** : `POST /api/v1/obligations/{id}/anomalies/{code}/levee` (corps `{ motif }`, 200 : l'obligation) ; `GET /api/v1/exercices/{exerciceId}/obligations/anomalies` (`?redevableId=`, `?etat=OUVERTE|LEVEE`).
