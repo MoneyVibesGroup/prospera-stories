@@ -665,6 +665,17 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## ⚠ Contrats
 
+- **2026-12-12 (écarts du lot 7, FE-098 é1/é5, session A), AVANT la fusion** : `prospera-bilan-service` #220 ajoute **l'accusé de réception du tableau des immobilisations**. **Ajouts seuls** ; lecture seule ; aucun droit neuf ; aucun événement Kafka ; aucune collection neuve.
+  - **Route neuve** : `GET /api/v1/dossiers/{dossierId}/bilan/registre-immobilisations/recu?debut=AAAA-MM-JJ&fin=AAAA-MM-JJ` (`@RequiresDossierScope`, organisation du JWT ; bornes lues à minuit UTC ; `400` hors `AAAA-MM-JJ`). Réponse `{ recu, publication: { eventId, publieLe, publieParUserId, balance: { id, version } | null, empreinte, devise, exposant, lignes } | null }`.
+  - **Lecture interne** : `eventId` ajouté à `TableauImmobilisationsLu` (déjà en base, dans la projection `tableaux_immobilisations`).
+  - `openapi.json` régénéré ; `src/openapi.spec.ts` et `test/openapi-contract.e2e-spec.ts` verts ; invariants de portée 42 contrôleurs (36 nichés), batterie par collaborateur 36.
+  - **→ C** (bilan-service relève aussi de C) : PR #220 et la route ci-dessus ; rien à faire, sauf objection avant la fusion.
+- **2026-12-12 (écarts du lot 7, FE-084 et FE-116, session A), annoncé APRÈS la fusion, à la demande de B** : `prospera-balance-service` #206 (fusionnée le 12/12, `f3f4545`). **Ajouts seuls** ; aucun droit neuf ; aucun événement Kafka.
+  - **Champs neufs** : `creeParUserId` sur la balance (`GET …/balances/{id}`) et sur son résumé (liste) ; `derniereSaisie` (`DerniereSaisieInventaireDto { balanceId, version, enregistreLe, enregistreParUserId, lignes | null, perime }` ou `null`) sur le canevas d'inventaire ; `acomptes` (`EcheanceAcompteResponseDto[]` : `rang, echeance, date, theorique, motifTheorique, verse, versements, enRetard`) et `motifAcomptes` (`COMPOSANTE_FORFAITAIRE | CALENDRIER_NON_PACKAGE`, absent quand `acomptes` n’est pas vide) sur `TpuResponseDto`.
+  - **Mode neuf** de l'échéance de dépôt : `FORME_JURIDIQUE` (ENTREPRISE au réel seulement ; `formeJuridique` projetée depuis `dossier-service` dans `dossiers_dossier`, profil d'abord, puis déclaration).
+  - **Routes neuves** : `GET /api/v1/dossiers/{id}/fiscal/tpu/nature-proposee` (répartition 70[1-4] / 706, nature proposée si majoritaire au sens strict) ; `GET|POST /api/v1/dossiers/{id}/fiscal/actes` (corps : bornes de l’exercice + `{ acte: EXONERATIONS_MFP_VERIFIEES | LIQUIDATION_RELUE, valeur }` ; réponse `{ acte, valeur, parUserId, le }`, et en lecture `{ exonerationsMfpVerifiees, liquidationRelue }` ; auteur du JWT, date du serveur ; `400 ACTE_IRREVERSIBLE` pour retirer `LIQUIDATION_RELUE`).
+  - **Collection neuve** `fiscal_actes` (ajout seul), inscrite au plan d'effacement et au plan d'export C13 (39 objets).
+  - `openapi.json` régénéré ; `src/openapi.spec.ts` vert (poste et Docker), contrat OpenAPI e2e vert ; étage `verification` joué en Docker avant la fusion (Node 24).
 - **2026-12-12 (FE-117, session A), AVANT la fusion** : `balance-service` (PR #205, titulaire B) **enregistre le bornage volontaire de l'imputation des déficits**. Ajouts, plus un changement de lecture par défaut ; aucun droit neuf ; aucun événement Kafka. `openapi.json` est régénéré et `openapi.spec` est vert.
   - **Routes neuves** :
     - `PUT /api/v1/dossiers/{dossierId}/fiscal/deficits/bornage` : corps `{ exerciceDebut, exerciceFin, plafondImputation, motifBornage }`, réponse 200 `{ plafondImputation, motifBornage, parUserId, le }`. Upsert : le choix réécrit le montant, le motif, l'auteur et la date.
@@ -1254,6 +1265,45 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   409 `REFERENTIEL_NON_HABILITE`. `accueillirLeCabinet(suffixe, modules, referentiels)` déclare et octroie la liste.
   (4) `inventaire` importait le dossier export avant ses axes (404 `BALANCE_INTROUVABLE` ne prouve pas les axes) ;
   `lecture-statuts` : `POST /api/auth/refresh` en 500 après 30 s juste après la connexion, poste saturé (constat).
+
+## Écarts du lot 7 : FE-098, FE-084, FE-116 (2026-12-11)
+
+Rattrapage des écarts relevés à la livraison, traités à la source chez leurs titulaires, en une seule annonce groupée à B (relayée par bc à la session moneyvibes-apps-92, le 12/12 : pas d’objection de fond ; ses trois conditions sont remplies : contrats au « ⚠ Contrats » de ce journal, suite complète sous Node 24 sur le poste, étage `verification` joué en Docker).
+- **balance-service** (B), PR #206 (SHA f3f4545) :
+  - FE-084 : `creeParUserId`, `derniereSaisie` ;
+  - FE-116 é5 : `FORME_JURIDIQUE`, avec `formeJuridique` projeté ;
+  - FE-116 é1 : `tpu/nature-proposee` ;
+  - FE-116 é4 : `acomptes` de la TPU ;
+  - FE-116 é3 et é8 : le journal `fiscal/actes` (`fiscal_actes` en ajout seul ; ajouté aux plans d'effacement et d'export C13).
+- **bilan-service** (B, plan), PR #220 (SHA a313ab3) : FE-098 é1 et é5, `bilan/registre-immobilisations/recu` (accusé de réception de la note 3).
+- **Front**, PR #95 (fusionnée le 12/12, tête cc3057e) : FE-084 (reprise de la saisie, auteur), FE-116 (nature pré-cochée, acomptes TPU, coche « vérifié par », « Relu par »), FE-098 (accusé, trois états ; un cabinet sans module Bilan : l'écran le dit en phrase et cesse d'interroger, 4a4a094 et 42efe48).
+- **⚠ Correctif de FE-002 (auth, commun à tous les écrans), à part des écarts**, PR #95 (06a3f1a, cc3057e). Trouvé par la passe 10 des gates : un `POST /api/auth/refresh` en 500 (ECONNRESET vers l'IdP, poste chargé) faisait perdre la session alors que le BFF garde le cookie. Le refresh est rejoué à 1 s puis à 2 s sur un 5xx ou une erreur réseau ; un 401 n'est jamais rejoué ; un 5xx persistant perd la session comme avant ; un seul refresh en vol, rejeux compris. 6 tests, mutations 5/5.
+- **Gates (outillage)**, 63c6a52 : dans la garde « aucun échec réseau » des 16 gates, un GET coupé (`net::ERR_CONNECTION_RESET`, proxy de Docker Desktop) n'est pas un refus, car TanStack Query le rejoue.
+- **Maquettes** : FE-098 (accusé) et FE-116 (é3, é8), validées par Claude (groupe A) par délégation de l'utilisateur, le 11/12/2026 ; FE-098 (cabinet sans Bilan) validée de même le 12/12/2026.
+- **→ C (12/12, bilan-service relève aussi de C ; C ne tourne pas)** — information : PR #220 de `prospera-bilan-service`, route `GET /dossiers/{dossierId}/bilan/registre-immobilisations/recu?debut&fin` (lecture seule ; contrat au « ⚠ Contrats »).
+- **→ C (12/12, STORY-1284)** — ouverte, non bloquante : le paquet `togo@2026` publie sans accents `exonerations[].libelle` et `tauxMajore.cas`, et ne cite aucun article pour le taux majoré. L’écran affiche ses propres libellés par code ; le repli (code inconnu) et `tauxMajore.cas` viennent du paquet tels quels.
+- **Preuves** :
+  - jest, e2e et mutations : verts ;
+  - suites Kafka : rejouées en Docker, étage `verification` ;
+  - passe des gates : **verte en une seule passe, 28/28 tests, 22 gates, 7 lots** (passe 12, 12/12 de 19:30 à 20:53, pile grp-a neuve à chaque lot, front `:3105`). Les passes 10 (21/25) et 11 (30/31) sont tombées sur le poste chargé ; la passe 10 a trouvé le défaut de FE-002 corrigé ci-dessus.
+- **Restent ouverts** :
+  - FE-098 é2 : arbitrage du PO (règle de ventilation et maquette) ;
+  - FE-084 é3 : écran de lignée, renvoyé à FE-125 ;
+  - FE-116 é2, é6, é7 : la règle relève du paquet (C), comparaison seulement ; voir ci-dessous.
+
+### FE-116 é2, é6, é7 : le paquet Togo face aux règles données par l'utilisateur (lecture seule)
+
+| Règle de l'utilisateur (texte à vérifier, pas une source primaire) | Paquet `togo@2026` (copie de balance-service) | Écart |
+|---|---|---|
+| MFP = 1 % du CA HT de l'exercice clos | `minimumForfaitairePerception.taux 0.01`, base « chiffre d'affaires hors TVA du dernier exercice clos », Art. 120 CGI | aucun |
+| Plancher de 20 000 FCFA (Art. 120) | `minimum.montant 20000`, texte de l'Art. 120 cité mot pour mot, **au régime réel seulement** | le paquet restreint le plancher au réel, et le cite |
+| Comparaison avec l'IS à 27 % ; le plus élevé est dû | `is.taux 0.27` (Art. 113) ; `regleLiquidation` = max(MFP, IS ou IRPP-affaires) ; dû même en déficit | aucun |
+| (non dit) | taux majoré de 2 % (véhicules d'occasion, Art. 120) ; 4 exonérations de l'Art. 121 | le paquet va plus loin |
+| Zone franche, loi n° 2011-018 : exonération totale les premières années, puis des paliers à taux réduit | surcouche `togo-zonefranche` : source **secondaire** (Africarrières, 06/08/2026) ; loi n° 2012-016 selon cette source, n° 2011-018 selon la CNUCED (non tranché) ; IS exonéré 10 ans (paramétrable, 10 à 15), puis **un seul palier à 15 %** ; MFP exonéré (Art. 121) | le nombre de paliers et la loi de référence diffèrent ; les taux de l'utilisateur ne sont que des exemples ; aucun texte de loi cité mot pour mot |
+| Case H = minimum liquidé après plancher ou régime dérogatoire : 0 en exonération totale de zone franche, sinon le taux réduit | `liquidation.postes` H → `IMPOT_REGIME_DEROGATOIRE` ; le moteur le sort à 0 marqué `nonCalcule` (`GRANDEURS_HORS_PERIMETRE_092`) ; l'écran dit « case H vide » | la règle de calcul de H n'est pas transcrite |
+| Le texte appelle « FE-116 » une ligne de la liasse | — | erreur du texte, sans effet |
+
+Aucune modification du paquet : il faut l'article du CGI ou de la loi cité mot pour mot (consigne de l'utilisateur du 11/12). C'est à C, avec STORY-1284, d'ajouter les accents aux libellés publiés (`exonerations[].libelle`, `tauxMajore.cas`) et l'article du taux majoré.
 
 ## Procédures
 
