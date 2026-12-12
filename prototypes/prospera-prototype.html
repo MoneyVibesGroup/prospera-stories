@@ -32933,6 +32933,8 @@
       /* ── La carte d’action : un seul geste, selon ce que la balance porte déjà ── */
       /* Écarts du lot 7 (FE-098 é1/é5) — l’accusé de réception, lu chez le destinataire : GET /dossiers/{id}/bilan/registre-immobilisations/recu (eventId, publieLe, publieParUserId, empreinte). */
       function accuse() {
+        /* Écart du lot 7 (FE-098, 12/12) — cabinet sans module Bilan : la lecture répond 403 BILAN_NOT_ENTITLED ; l’écran le dit en phrase, jamais avec le code. */
+        if (A.recu === 'sansBilan') return '<p class="dp-sub am-recu">Votre cabinet n’a pas le module Bilan : la note 3 ne peut pas accuser réception.<span data-note> · <code>403 BILAN_NOT_ENTITLED</code>, l’écran cesse d’interroger</span></p>';
         if (A.recu === 'attente') return '<p class="dp-sub am-recu"><b>La note 3 du Bilan ne l’a pas encore reçu.</b> Il lui parvient d’ordinaire en quelques secondes ; rouvrez cet écran pour le vérifier.<span data-note> · <code>recu: false</code></span></p>';
         if (A.recu === 'ancien') return '<p class="dp-sub am-recu"><b>La note 3 lit encore le tableau envoyé le 20/11/2026 à 16:05 par Kofi Santos.</b> Le vôtre ne lui est pas encore parvenu ; rouvrez cet écran pour le vérifier.<span data-note> · empreinte reçue ≠ empreinte envoyée</span></p>';
         return '<p class="dp-sub am-recu"><b>Reçu par la note 3 du Bilan le ' + fr(TODAY) + ' à 10:42, envoyé par Awa Diallo.</b><span data-note> · <code>recu: true</code>, même empreinte que l’envoi</span></p>';
@@ -33053,7 +33055,7 @@
         return '<div class="dp-rig" data-note><b>Banc d’essai (FE-098).</b> <label>État <select data-am-rig="mode">' + o('plan', 'Plan rempli', A.mode) + o('chargement', 'Chargement', A.mode) + o('indispo', 'Service indisponible', A.mode) + o('acces', 'Accès refusé', A.mode) + o('clos', 'Exercice clos', A.mode) + o('valide', 'Balance validée', A.mode) + o('archive', 'Dossier archivé', A.mode) + '</select></label>' +
           '<label>Ce que votre balance porte déjà <select data-am-rig="cas">' + o('tout', 'Toutes les dotations (cas du Bilan)', A.cas) + o('rien', 'Aucune dotation', A.cas) + o('partie', 'Une partie seulement', A.cas) + o('trop', 'Plus que le registre', A.cas) + '</select></label>' +
           '<label>Prochain envoi <select data-am-rig="err">' + o('aucun', 'Accepté', A.err) + o('VERSION_BALANCE_CONCURRENTE', 'Refusé : balance modifiée entre-temps', A.err) + o('AMORTISSEMENTS_SUPERIEURS_AU_BRUT', 'Refusé : amortissements > brut', A.err) + o('reseau', 'Service indisponible', A.err) + '</select></label>' +
-          '<label>Accusé de la note 3 <select data-am-rig="recu">' + o('oui', 'Reçu', A.recu) + o('attente', 'Pas encore reçu', A.recu) + o('ancien', 'Un envoi plus ancien', A.recu) + '</select></label></div>';
+          '<label>Accusé de la note 3 <select data-am-rig="recu">' + o('oui', 'Reçu', A.recu) + o('attente', 'Pas encore reçu', A.recu) + o('ancien', 'Un envoi plus ancien', A.recu) + o('sansBilan', 'Cabinet sans module Bilan', A.recu) + '</select></label></div>';
       }
 
       function vue() {
