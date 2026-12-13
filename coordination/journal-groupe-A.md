@@ -955,6 +955,10 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   (4) amortissements réputés différés (art. 100) non suivis : ni durée, ni plafond, ni stock dans le paquet ; (5) « perdue »
   n'est pas un champ (c'est le `restant` d'une perte `perime`), sans effet au Togo (report illimité) ; (6) `exercicesImputation`
   donne les années consommées, pas les montants. Détail dans `frontend-stories/FE-117.md`.
+  **Mise à jour 11/12 (livraison de FE-117)** : (1) RÉGLÉ dans la story (balance-service #207 : bornage enregistré,
+  retenu à la clôture) ; (2) mention « règle à confirmer par le fiscaliste » à l'écran, avis attendu au mois de tests ;
+  (3) balance-service ne packe que `togo@2026`, la proposition depuis une balance passée ne joue pas avant 2027 ;
+  (4), (5), (6) inchangés.
 - → C (29/11, FE-118, régime dérogatoire : `prospera-dossier-service` axes (STORY-492, 496 ; porteur exact du dépôt à confirmer)
   et `prospera-balance-service` moteur (STORY-901), paquet fiscal Togo) — **ouverte, non bloquante** (maquette validée le 29/11 ;
   les points de FE-116 et FE-117 ne sont pas répétés ; complète le point 6 de FE-116) : (1) `GET /pays/{code}` ne dit pas quels
@@ -1304,6 +1308,22 @@ Rattrapage des écarts relevés à la livraison, traités à la source chez leur
 | Le texte appelle « FE-116 » une ligne de la liasse | — | erreur du texte, sans effet |
 
 Aucune modification du paquet : il faut l'article du CGI ou de la loi cité mot pour mot (consigne de l'utilisateur du 11/12). C'est à C, avec STORY-1284, d'ajouter les accents aux libellés publiés (`exonerations[].libelle`, `tauxMajore.cas`) et l'article du taux majoré.
+
+## FE-117 — déficits (2026-12-13)
+- 23 gates verts (29/29 tests) en une passe sur pile neuve (le 2026-12-13 à 13:49 ; lot 54 rejoué seul sur pile neuve après une mise en veille du poste) ; balance-service #207
+  (`dev f3f4545 → 6e31d3a`) puis front #96 (`dev cc3057e → 7c58f83`).
+- Défaut de backend trouvé par le gate et corrigé à la source : la part utile visait le premier résultat dont l'IS
+  ATTEINT la MFP ; avec l'arrondi d'assiette (Art. 113) il la dépasse d'un pas (400 140 F pour 400 000 F). Cible : le
+  dernier résultat dont l'IS reste au plancher, seuil(M+1) − 1, plafond arrondi au franc supérieur.
+- Écart 1 réglé dans la story (consigne du 11/12) : bornage enregistré (auteur, date), lu par défaut au calcul et à la
+  clôture ; la maquette révisée validée par l'utilisateur le 11/12, avec la mention « règle à confirmer par le fiscaliste ».
+- Conditions de B (session 92) : contrat au « ⚠ Contrats » (stories #1434), preuves sous Node 24 + étage `verification`
+  en Docker, SHA soumis avant fusion ; #205 remplacée par #207 (rebasée sur #206 sans push forcé).
+- Front #96 remplace #94 (rebasée sur dev après les écarts de A #95, sans push forcé). Dev cassait 4 tests mockés de
+  `atelier-fiscal.spec` depuis #95 (TPU simulée sans `acomptes`, requis au contrat) : corrigé dans #96.
+- Piège : une passe de gates exige les images de dev de TOUS les services touchés (bilan #220 pour l'accusé de FE-098).
+- Piège : balance-service ne s'installe pas en local sous Node 25 (binding Kafka natif) : `npm ci --ignore-scripts`, et
+  la suite qui charge Kafka se joue dans l'image `verification` (Node 24), sous verrou.
 
 ## Procédures
 
