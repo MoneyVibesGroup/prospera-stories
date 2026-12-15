@@ -244,6 +244,17 @@ reserved_ranges:
     owner: "Groupe B, lot 9 (après la fin du moteur) — l'IA du cabinet, commune avec l'assurance, en N0 : 1245 socle prospera-ia-service, 1246 contrat de proposition et registre, 1247 garde-fous, 1248 catalogue et pack cabinet, 1249 ancrage légal (099), 1250 rattachement de comptes (100), 1251 contrôle de balance, 1252 trésorerie à 13 semaines, 1253 impact d'une mesure, 1254 bilan en langage clair, 1255 finalité repères sectoriels et recette, 1256 Copilot (si la marge le permet)"
     source_doc: "prospera-stories/coordination/PLAN-LOT-9-2026-12-08.md"
     reserved_on: "2026-12-08"
+  - range: "STORY-1245"
+    status: "done"
+    owner: "Groupe B, lot 9, n° 1 (EPIC-245, 8 pts) — le socle de prospera-ia-service : dépôt neuf, modules ia, assistant et automatisations (coquilles), deux profils d'une même image (EN_LIGNE, LOCAL), table unique des codes (AD-51), balayage de CI ; prospera-plateforme (contrats-ia-v1), prospera-ia-service (0.1.0)"
+    source_doc: "prospera-stories/stories/STORY-1245.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      DONE le 2026-12-15 — plateforme #59 (dev efb2a3f, tag contrats-ia-v1 : codes-ia.json, 18 codes ; profils-ia.json,
+      10 différences d'AD-3), prospera-ia-service #1 (dev 0b6ca30, dépôt créé par l'utilisateur) ; fiche et annonce avant
+      le code (stories #1445). Fusion sans CI GitHub, sur preuves locales en Node 24 : lint, typecheck et build OK ;
+      119/119 et 971/971 ; mutation 15/15 et 4/4. Job profils (Docker) non joué : kafka-ia unhealthy sur un poste saturé,
+      à rejouer avec 1246. Manifestes inchangés. D-1245-1 → 8. Suivante : STORY-1246.
   - range: "STORY-1257 → STORY-1261"
     status: "RÉSERVÉ"
     owner: "APRÈS LA 1.0 (décision du 08/12, retirées du lot 9 ; réservation conservée, sans date) — groupe D — 1257 API publique (clés, droits, quotas), 1258 documentation et recette de l'API, 1259 collecte par e-mail dédié, 1260 collecte par WhatsApp, 1261 facture certifiée OTR"

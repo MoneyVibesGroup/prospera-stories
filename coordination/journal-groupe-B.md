@@ -7,7 +7,19 @@
 
 ### Lot 9 (ouvert le 2026-12-15)
 
-- **Avancement** : _(vide — une ligne par story livrée : « n — STORY-<n> (date) — faite » : PR, SHA, preuves, verrou, décisions, demandes.)_
+- **Avancement** (une ligne par story livrée : « n — STORY-<n> (date) — faite » : PR, SHA, preuves, verrou, décisions, demandes) :
+  - **1 — STORY-1245 (15/12) — faite** :
+    - PR : plateforme **#59** (dev `efb2a3f`, `contrats-ia-v1`) ; ia-service **#1** (dev `0b6ca30`) ; fiche et annonce :
+      stories #1445.
+    - Preuves locales en Node 24 :
+      - lint, typecheck et build OK ;
+      - 119/119 et 971/971 ;
+      - mutation 15/15 et 4/4.
+    - Verrou : pris de 20:11 à 20:47 et rendu. Le job `profils` (Docker) n'a **pas été joué** : `kafka-ia` est resté
+      unhealthy sur un poste saturé (voir « Pièges »). **À rejouer avec 1246.**
+    - Décisions : D-1245-1 → 8.
+    - Demande reçue, non servie pendant la story : C (1267) demande à B le droit `referentiel-social:publier` dans
+      auth et le relais du BFF admin-panel.
 - **D-L9B-1 — lancement et ordre** : lancé par l'utilisateur le 15/12 ; session de groupe `moneyvibes-apps-ef`. Ordre = plan
   `PLAN-LOT-9-2026-12-08.md` §4.2 n° 1 → 11 : **1245, 1246, 1268, 1247, 1248, 1249, 1250, 1251, 1252, 1253, 1254** (≈ 100 pts).
   La demande « a » de C (SYCEBNL dans la comptabilité) est déjà servie (comptabilité #61, 10/12). Lot 10 : n° 12 → 22.
@@ -656,6 +668,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   (cliché `openapi.json`). Aucun fait Kafka, aucun manifeste changé (les trois sont déjà au catalogue). **Pour A, C, D** :
   rien à faire ; **D** (1281, 1282) trouvera `src/modules/automatisations/` en coque, qui n'importe de `ia` que
   `src/modules/ia/public.ts` (balayage de CI).
+  **Livré le 15/12** : plateforme #59 fusionnée (dev `efb2a3f`), étiquette annotée `contrats-ia-v1` poussée ;
+  `prospera-ia-service` #1 fusionnée (dev `0b6ca30`), copie vendue épinglée par sha256 (`src/vendor/.../ORIGINE.json`).
 
 
 
@@ -763,6 +777,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **Un poste saturé peut empêcher un Kafka KRaft à nœud unique de devenir healthy** (15/12, STORY-1245).
+  - Symptôme : en boucle, « Unable to send a heartbeat because the RPC got timed out » et « Recorded new KRaft
+    controller ». Le broker perd ses heartbeats vers son propre contrôleur.
+  - Pendant ce temps, d'autres groupes buildent et jouent jest. `up --wait` échoue après 5 min alors que la config
+    est celle des piles déjà prouvées.
+  - Conduite : ne pas prolonger au-delà des 30 min du verrou. Faire `down -v`, rendre le verrou et noter le job
+    comme non joué.
+  - Rejouer à une heure creuse. Le build des deux images prend à lui seul environ 18 min des 30 min.
 - **Un test qui lit un dépôt voisin le lit à sa référence, jamais dans le checkout du poste** (10/12, comptabilité #62).
   Les checkouts partagés (`prospera-stories`, `prospera-plateforme`, `bilan-service`) sont figés ou posés sur une
   autre branche : `git show <étiquette ou origin/main>:<chemin>` (voir `test/voisins.ts` de la comptabilité). Et un
