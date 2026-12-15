@@ -285,6 +285,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ A (2026-12-15) : AP-53 débloquée par `auth-service` #75 (`155e95f`) et `admin-panel` #55 (`4dc40f3`)** — le BFF sert les six
+  routes `GET|PUT|DELETE|POST /api/v1/admin/referentiels/social-tg[…]` (corps opaques, refus `SOCIAL_*`, `CONFLIT_CONCURRENT`,
+  `DROIT_INSUFFISANT` relayés tels quels ; 503 si l'amont tombe) ; le droit `referentiel-social:publier` entre dans `perms[]` du
+  jeton de `PLATFORM_ADMIN` (écritures) ; sans lui la console lit (`catalog:read`) et ne publie rien. Les types viennent du contrat
+  de `prospera-paie-service` (STORY-1267), le BFF n'a pas de cliché pour ces corps.
+
 - **→ C (15/12, relais de A) : `balance-service` — trois demandes de A, désormais à C** (`balance-service` est à C depuis le 09/12, voir
   « Passations ») — **ouvertes, non bloquantes**. Texte d'origine dans le journal de A : (1) « → B (28/11, FE-084) » : la lignée des
   versions d'une balance (« nouvelle version, d'origine Inventaire ») n'a ni route de lecture ni écran, à ranger avec FE-125 ;
@@ -645,6 +651,16 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ C (2026-12-15, STORY-1267) : demande « aj », le référentiel social publié par la console (AP-53)** — ✅ **servie par B**
+  (15/12) : `auth-service` **#75** (dev `155e95f`) — `referentiel-social:publier` dans `perms[]`, `PLATFORM_ADMIN` seul, 21 codes,
+  borne du jeton 45 → 46 (aucune place ne reste), cliché `openapi.json` à jour ; recopie de `permission.enum.ts` (blob identique
+  dans les quatre dépôts) : `kyc-service` **#34** (dev `6c5cf5c`), `platform-catalog-service` **#146** (dev `76ee565`),
+  `admin-panel` **#55** (dev `4dc40f3`) ; BFF : les six routes de `/api/v1/admin/referentiels/social-tg` relayées vers
+  `prospera-paie-service` (`PAIE_SERVICE_URL`, défaut `http://prospera-paie-service:3422/api/v1`), jeton de l'opérateur relayé,
+  lectures sous `catalog:read`, écritures sous `referentiel-social:publier`, pas de route de relecture. Preuves locales en
+  commentaire de chaque PR (admin-panel : 841/841 unitaires, 372/372 e2e dont 6 cas neufs de la console ; auth : 449/449 +
+  roles-client 12/12 + cliché OpenAPI 6/6). Annonce : stories #1453. Non joué : e2e d'auth sur base réelle (étage `verification`,
+  changements de comptage 20 → 21 seulement), `docker compose up` (aucun module Nest neuf ; l'invariant de câblage du BFF est vert).
 
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « Réponses aux demandes reçues »).
