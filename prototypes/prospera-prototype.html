@@ -32898,23 +32898,27 @@
         else { issue = 'VENTILEE'; compl = ecart; }
         /* FE-098 é2 (option (b) de l’utilisateur, 13/12) — le reste se répartit d’après le plan, sans saisie (balance-service, RegleVentilation) :
            CUMULS_DU_PLAN quand ce qui manque à chaque 28 pour porter le cumul du plan fait exactement le reste ; sinon PRORATA_DES_DOTATIONS (entiers, plus forts restes). */
-        var vent = null, part = {};
+        /* Servi par le serveur (dotations[]) : ventilation, motifProrata, manques ; par contrepartie : manque, arrondi. */
+        var vent = null, part = {}, arr = {}, motif = null, manques = null, negatif = null;
         if (issue === 'VENTILEE') {
           var ks = comptes().filter(function (k) { return Y.dotC[k] > 0; });
           var man = ks.map(function (k) { return Y.cumC[k] - bal.c[k]; });
-          if (man.every(function (m) { return m >= 0; }) && man.reduce(function (t, m) { return t + m; }, 0) === ecart) { vent = 'CUMULS_DU_PLAN'; ks.forEach(function (k, i) { part[k] = man[i]; }); }
+          manques = man.reduce(function (t, m) { return t + m; }, 0);
+          ks.forEach(function (k, i) { if (man[i] < 0 && !negatif) negatif = { cpt: k, m: man[i] }; });
+          motif = negatif ? 'MANQUE_NEGATIF' : (manques !== ecart ? 'MANQUES_AUTRES_QUE_LE_RESTE' : null);
+          if (!motif) { vent = 'CUMULS_DU_PLAN'; ks.forEach(function (k, i) { part[k] = man[i]; }); }
           else {
             vent = 'PRORATA_DES_DOTATIONS';
             var ex = ks.map(function (k, i) { var q = ecart * Y.dotC[k]; return { k: k, i: i, e: Math.floor(q / reg), r: q % reg }; }), dist = ex.reduce(function (t, x) { return t + x.e; }, 0);
-            ex.forEach(function (x) { part[x.k] = x.e; });
-            ex.slice().sort(function (a, b) { return a.r === b.r ? a.i - b.i : b.r - a.r; }).forEach(function (x) { if (dist < ecart) { part[x.k] += 1; dist += 1; } });
+            ex.forEach(function (x) { part[x.k] = x.e; arr[x.k] = 0; });
+            ex.slice().sort(function (a, b) { return a.r === b.r ? a.i - b.i : b.r - a.r; }).forEach(function (x) { if (dist < ecart) { part[x.k] += 1; arr[x.k] += 1; dist += 1; } });
           }
         }
         var lignes = comptes().map(function (k) {
           var c = issue === 'ECRITE' ? Y.dotC[k] : issue === 'COMPLETEE' ? (Y.dotC[k] > 0 ? compl : 0) : issue === 'VENTILEE' ? (part[k] || 0) : 0;
-          return { cpt: k, reg: Y.cumC[k], bal: bal.c[k], compl: c, ecart: Y.cumC[k] - (bal.c[k] + c), dot: Y.dotC[k] };
+          return { cpt: k, reg: Y.cumC[k], bal: bal.c[k], compl: c, ecart: Y.cumC[k] - (bal.c[k] + c), dot: Y.dotC[k], arr: arr[k] || 0 };
         });
-        return { issue: issue, vent: vent, reg: reg, bal: bal.d, compl: compl, ecart: ecart, lignes: lignes, ecartsRestants: lignes.some(function (l) { return l.ecart !== 0; }) };
+        return { issue: issue, vent: vent, motif: motif, manques: manques, negatif: negatif, reg: reg, bal: bal.d, compl: compl, ecart: ecart, lignes: lignes, ecartsRestants: lignes.some(function (l) { return l.ecart !== 0; }) };
       }
       /* Assertions métier : somme des annuités = base amortissable, cumul jamais décroissant, 0 ≤ cumul ≤ brut ; et le départ = le registre de FE-097. */
       function verifier() {
@@ -32997,14 +33001,17 @@
           big = 'Il manque ' + nb(C.compl) + ' F dans votre balance.';
           sub = 'Prospera passe seulement ce complément, jamais le total : la balance en porte déjà ' + nb(C.bal) + ' F sur ' + nb(Y.dot) + '. ' +
             (C.vent === 'CUMULS_DU_PLAN' ? 'Il le répartit entre vos comptes d’amortissement d’après le plan : chaque compte reçoit ce qui lui manque pour porter le cumul du plan à la clôture. Vous n’avez rien à choisir.'
-              : 'Vos comptes d’amortissement ne disent pas ce qui est déjà passé : Prospera répartit le complément au prorata des dotations que le plan donne à chaque compte. Vous n’avez rien à choisir ; l’écart qui reste est montré plus bas.');
+              : (C.motif === 'MANQUE_NEGATIF' ? 'Le compte ' + C.negatif.cpt + ' porte déjà ' + nb(-C.negatif.m) + ' F de plus que le cumul du plan'
+                : C.motif === 'COMPTE_PARTAGE' ? 'Un de vos comptes d’amortissement reçoit aussi les dotations d’un autre compte de charge : il ne dit pas ce qui manque ici'
+                : 'D’après le plan, il manque ' + nb(C.manques) + ' F à vos comptes d’amortissement, pas ' + nb(C.compl) + ' F') +
+                ' : ils ne disent pas lequel compléter. Prospera répartit donc le complément au prorata des dotations que le plan donne à chaque compte. Vous n’avez rien à choisir ; l’écart qui reste est montré plus bas.');
           btn = 'Passer ces ' + nb(C.compl) + ' F manquants';
           det = '<details class="am-d"><summary>Voir les écritures qui seront passées</summary><ul class="am-ec"><li><div><b>Débit 681</b> · ' + LIB['681'] + '</div><span>' + nb(C.compl) + '</span><small>= dotations du registre ' + nb(C.reg) + ' − déjà en balance ' + nb(C.bal) + '</small></li>' +
             C.lignes.filter(function (l) { return l.compl > 0; }).map(function (l) {
               var f = C.vent === 'CUMULS_DU_PLAN' ? '= ce qui manque à ce compte pour porter le cumul du plan : ' + nb(l.reg) + ' − ' + nb(l.bal)
-                : '= au prorata des dotations du plan : ' + nb(l.dot) + ' sur ' + nb(C.reg) + ', à l’unité près';
+                : '= ' + nb(C.compl) + ' × ' + nb(l.dot) + ' / ' + nb(C.reg) + ' (dotations du plan)' + (l.arr ? ', dont ' + nb(l.arr) + ' F d’arrondi' : '');
               return '<li><div><b>Crédit ' + l.cpt + '</b> · ' + esc(LIB[l.cpt]) + '</div><span>' + nb(l.compl) + '</span><small>' + f + '</small></li>';
-            }).join('') + '</ul></details>';
+            }).join('') + '</ul>' + (C.vent === 'PRORATA_DES_DOTATIONS' ? '<p class="dp-sub">Les arrondis vont aux plus forts restes : la somme fait exactement ' + nb(C.compl) + ' F.</p>' : '') + '</details>';
         }
         else if (j === 'EXCEDENT_EN_BALANCE') { big = IC.warn + ' Votre balance porte ' + nb(-C.ecart) + ' F de plus que le registre.'; sub = 'Prospera ne reprend rien : une reprise serait une écriture que personne n’a demandée. L’écart est montré plus bas. Le tableau peut quand même partir vers la note 3.'; btn = 'Envoyer le tableau à la note 3'; }
         else { big = IC.warn + ' Le compte de dotation de votre balance est créditeur.'; sub = 'Le corriger est à vous : Prospera n’écrit rien.'; btn = 'Envoyer le tableau à la note 3'; }
