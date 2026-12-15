@@ -7109,6 +7109,11 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>
             Accueil
           </button>
+          <!-- LOT 9 · FE-181 (P4) : la file « à valider aujourd'hui », servie par STORY-1246 ; le nombre est celui de la file. -->
+          <button class="nav-item" data-page="avalider">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            À valider aujourd'hui <span class="count">8</span>
+          </button>
           <button class="nav-item" data-page="profile" data-admin-only>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
             Profil du cabinet
@@ -7170,6 +7175,12 @@
           <button class="nav-item" data-page="dossiers">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
             Dossiers clients <span class="count">6</span>
+          </button>
+
+          <!-- LOT 9 · FE-182 (P6, P3) : le mode crise du portefeuille et le bilan en langage clair. -->
+          <button class="nav-item" data-page="veille">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg>
+            Veille du portefeuille
           </button>
 
           <button class="nav-item" data-page="honoraires">
@@ -7304,6 +7315,18 @@
                  Ce que le cabinet peut ouvrir, et ce qui lui manque pour le reste.
                  L'affichage REFLÈTE l'état (entitlement + KYC) — il ne décide jamais :
                  le backend reste l'autorité (403). -->
+            <!-- ═════ LOT 9 · FE-181 · À valider aujourd'hui (P4) ═════ -->
+            <section class="page" data-page="avalider" hidden>
+              <div class="a9" data-a9="avalider"></div>
+              <div class="dc-note" data-note><b>FE-181 · « À valider aujourd'hui » (P4).</b> Lit <code>GET /api/v1/ia/{organisationId}/propositions/a-valider?limite=&amp;apres=</code> (STORY-1246, D-1246-15 : <code>PROPOSEE</code> non échues que l'utilisateur a le droit de voir, triées par <code>expireLe</code> puis <code>id</code>, <code>total</code> servi). Provenance de chaque carte : <code>origine</code> (<code>REGLE</code> → « Règle » et le code de <code>explication.regleAppliquee</code> ; <code>MODELE</code> → « IA » et <code>confiance</code> ; <code>LANGAGE</code> → « IA · modèle de langage » et <code>sourcesCitees</code>), <code>provenance.versionRegleOuModele</code>, <code>dateCalcul</code>, <code>donneesUtilisees</code>. Le geste (accepter, modifier, rejeter avec un motif de la liste fermée) passe par la route du <b>module consommateur</b> (<code>vocabulaire</code>, <code>capacite</code>, <code>objetRef</code>), qui publie <code>ia.proposition.decidee@1</code> : <code>ia</code> n'a aucune route de décision (AD-41). Refus en phrase : <code>DECISION_TARDIVE</code> (« a expiré le … »), <code>TRANSITION_REFUSEE</code> (« X l'a déjà acceptée »), <code>DECIDEUR_NON_PERMIS</code>, <code>ROLE_NON_AUTORISE</code> (rendu 404 : la carte n'apparaît pas) ; <code>{ etat: INDISPONIBLE }</code> → « L'assistant ne répond pas ». Écarts : (1) la file ne filtre ni par dossier ni par capacité (filtre local sur la page lue, ≤ 100) → <b>B</b> ; (2) « décidé pendant cette visite » est local : aucune route ne rend les décisions du jour → <b>B</b> ; (3) le libellé du dossier et le module cible ne sont pas dans la proposition (<code>objetRef</code> seul) → <b>B</b>.</div>
+            </section>
+
+            <!-- ═════ LOT 9 · FE-182 · Veille du portefeuille (P6, P3) ═════ -->
+            <section class="page" data-page="veille" hidden>
+              <div class="a9" data-a9="veille"></div>
+              <div class="dc-note" data-note><b>FE-182 · veille du portefeuille (P6, P3).</b> Trésorerie à 13 semaines et dossiers fragiles : STORY-1252 (règles T-01 → T-03, C-05, S-01 ; chaque raison porte sa règle) ; impact d'une mesure et courriers prêts : STORY-1253 ; bilan en langage clair, sourcé : STORY-1254. Tout vient du serveur sous la forme d'une proposition (STORY-1246) : soldes, plus bas, semaine sous zéro, verdict, montants concernés, phrases et sources. L'écran ne calcule rien (la longueur des barres est la seule règle de trois, pour le dessin). Le courrier et le bilan en clair sont des brouillons : « Marquer relu », « Relire et viser », « Remettre au dirigeant » sont des gestes humains, datés et signés ; l'IA n'envoie rien. Repli « Rédigé sans modèle de langage » (STORY-1268). Score de santé : paquet 2 (STORY-1273). Routes : contrat à confirmer par B (aucune route servie au 15/12).</div>
+            </section>
+
             <section class="page" data-page="home">
 
               <!-- ═══ Accueil ADMINISTRATEUR : on souhaite la bienvenue, puis on
@@ -7915,7 +7938,9 @@
                   </label>
                 </div>
 
-                <p class="brand-usage">Appliquée à votre logo par défaut, à l'en-tête de vos exports PDF et à la signature de vos bilans. La navigation de Prospera garde sa charte.</p>
+                <p class="brand-usage">Appliquée à votre logo par défaut, à l'en-tête de vos exports PDF, à la signature de vos bilans et à l'espace de vos clients. La navigation de Prospera garde sa charte.</p>
+                <!-- LOT 9 · FE-168 amendée P1 : l'espace de la PME, au nom et aux couleurs du cabinet. -->
+                <div data-a9="marque"></div>
 
                 <p class="gap-note" data-note>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
@@ -9227,6 +9252,9 @@
                   </div>
                 </div>
 
+                <!-- LOT 9 · FE-183 (P8, R6) : repères de secteur, facultatifs. -->
+                <div class="a9" data-a9="reperes" style="margin:1rem 0"></div>
+                <div class="dc-note" data-note><b>FE-183 · NAEMA facultatif et consentement aux repères (P8, R6).</b> Le code se lit et s'écrit sur le dossier (STORY-1239, amendée : gardé s'il est saisi, jamais exigé) ; les indicateurs sont calculés et gardés à chaque balance validée, <b>sans affichage</b>. L'accord de l'entreprise est la finalité « repères sectoriels » du registre des consentements (STORY-1255 : donné, retiré, par qui, quand, texte versionné), distincte de « agrégats de mesure ». Le cabinet contribue par une clause de son contrat. Rien ne quitte l'instance sans l'accord (anonymat, seuils : note du 07/12, §5.5, à faire valider par un juriste). Routes : contrat à confirmer par C (1239) et B (1255).</div>
                 <div class="dc-sect">2 · Exercices <span class="norm">— l'historique complet du dossier</span></div>
                 <div class="dc-exos">
                   <div class="dc-exo-tools">
@@ -10234,7 +10262,9 @@
                           <option value="ei">Entreprenant / Entreprise individuelle</option>
                         </select>
                       </div>
-                      <div class="dc-field col2"><label>Objet / activité (NAEMA) <span class="dc-tag low">À confirmer</span></label><input value="Commerce de distribution de produits alimentaires"></div>
+                      <div class="dc-field col2"><label>Objet / activité <span class="dc-tag low">À confirmer</span></label><input value="Commerce de distribution de produits alimentaires"></div>
+                      <!-- LOT 9 · FE-183 (P8) : le code NAEMA, facultatif ; rien ne bloque sans lui. -->
+                      <div class="dc-field col2" data-a9="naema-wiz"></div>
                       <div class="dc-field"><label>Capital social <span class="dc-tag ocr">Extrait</span></label><input value="5 000 000 XOF"></div>
                       <div class="dc-field"><label>Date de création <span class="dc-tag ocr">Extrait</span></label><input value="14/03/2019"></div>
                     </div>
@@ -13341,6 +13371,9 @@
                         <button class="btn btn-ghost btn-sm" role="tab" data-fis-regime="SYNTHETIQUE" aria-selected="false">Synthétique — TPU</button>
                       </div>
                     </div>
+                    <!-- LOT 9 · FE-102 amendée P7 : le statut du paquet fiscal et la garantie. -->
+                    <div data-a9="paquet"></div>
+                    <div class="dc-note" data-note><b>FE-102 amendée P7 · statut du paquet et garantie (R2).</b> Statut par section : <code>GET /paquets-fiscaux/{type}/{pays}/{annee}/validation?chemins=</code> (<code>VALIDE</code> avec valideur et date, <code>A_VALIDER</code>, <code>ABSENT</code>, fail-closed) ; texte et version de la garantie, plafond : STORY-1243 (C, contrat à confirmer). Discret par défaut, exact quand on l'ouvre ; la validation vaut pour une version. Dans l'app, le même marqueur suit chaque montant issu du paquet (garde : aucun montant du paquet sans statut atteignable). Le plafond et le texte définitif sont des décisions de l'utilisateur (« à définir ») ; le nom du fiscaliste est un exemple.</div>
 
                     <!-- L'AIGUILLAGE, dit a l'ecran : c'est la premiere chose qu'un
                          comptable verifie sur un dossier qu'il reprend. -->
@@ -23601,10 +23634,12 @@
     /* Pages où l'activation du cabinet (stepper + bandeau KYC) n'a rien à faire :
        ce bloc pilote l'ONBOARDING, pas la consultation d'une fiche. Le répéter
        au-dessus du profil parasitait l'écran (retour PO, 2026-07-22). */
-    var ACTIVATION_HIDDEN_ON = ["home", "profile", "plan", "memoire", "regles", "catalogue", "honoraires", "temps", "rentabilite", "prospects", "me", "dossiers", "activite", "instance"];
+    var ACTIVATION_HIDDEN_ON = ["home", "avalider", "veille", "profile", "plan", "memoire", "regles", "catalogue", "honoraires", "temps", "rentabilite", "prospects", "me", "dossiers", "activite", "instance"];
 
     var titles = {
       home:    ["Accueil", "Les modules ouverts pour votre cabinet"],
+      avalider: ["À valider aujourd'hui", "Ce que Prospera propose, que le cabinet signe"],
+      veille: ["Veille du portefeuille", "Mode crise : trésorerie, dossiers fragiles, mesures ; le bilan en clair"],
       dossiers: ["Dossiers clients", "Le portefeuille du cabinet — et le dossier actif"],
       profile: ["Profil du cabinet", "Identité et coordonnées de votre cabinet"],
       plan:    ["Plan comptable", "Profil du cabinet › les comptes et les journaux propres à votre cabinet"],
@@ -42357,7 +42392,7 @@
       function btn(act, txt, cls, extra) { return '<button type="button" class="pme-btn ' + (cls || '') + '" data-pme-act="' + act + '"' + (extra || '') + '>' + txt + '</button>'; }
       function note(p) { return p.msg ? '<p class="pme-' + (p.msgKo ? 'bad' : 'ok') + '" role="' + (p.msgKo ? 'alert' : 'status') + '" data-pme-msg>' + (p.msgKo ? IC.warn : IC.ok) + '<span>' + esc(p.msg) + '</span></p>' : ''; }
       function cadre(ecran, corps, tabs, st) {
-        return '<div class="pme-wrap" data-pme-root data-pme-ecran="' + ecran + '"><div class="pme-phone"><div class="pme-bar"><b>Prospera</b><span>' + esc(D.dossier) + '</span></div><div class="pme-body">' + corps + '</div>' + (tabs || '') + '</div>' +
+        return '<div class="pme-wrap" data-pme-root data-pme-ecran="' + ecran + '"><div class="pme-phone"' + (window.__lot9a ? window.__lot9a.stylePme() : '') + '>' + (window.__lot9a ? '<div class="pme-bar a9-marque" style="background:' + window.__lot9a.couleurPme() + '">' + window.__lot9a.barrePme() : '<div class="pme-bar"><b>Prospera</b>') + '<span>' + esc(D.dossier) + '</span></div><div class="pme-body">' + corps + '</div>' + (tabs || '') + '</div>' +
           '<p class="pme-demo">Démonstration : « Prendre en photo » simule l’appareil photo ; « Choisir un fichier » envoie un vrai fichier de cet ordinateur. Rien ne quitte la page.</p></div>';
       }
       function qrSvg() {
@@ -49287,5 +49322,492 @@
     var g = ev.target.closest('[data-f188] [data-goto-page]');
     if (g) { var n = $('.nav-item[data-page="' + g.dataset.gotoPage + '"]'); if (n) n.click(); }
   });
+})();
+</script>
+<!-- ═════════ LOT 9 · A · paquet 1 des maquettes, dans « Espace applicatif » ═════════
+     FE-181 « À valider aujourd'hui » (P4), FE-182 « Veille du portefeuille » : mode crise et bilan en langage clair (P6, P3),
+     FE-183 code NAEMA facultatif et consentement aux repères (P8, R6), FE-102 amendée P7 (statut du paquet et garantie),
+     FE-168 amendée P1 (l'espace de la PME au nom et aux couleurs du cabinet). Chiffres : #lot9aData, produit par
+     prototypes/exemples/generer-lot9-a.py (organisations, personnes, montants et mesures fictifs). Préfixe a9-. -->
+<style>
+  .a9 { display: flex; flex-direction: column; gap: 0.9rem; }
+  .a9-prop { padding: 1rem 1.15rem; display: flex; flex-direction: column; gap: 0.55rem; }
+  .a9-prop-h { display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; align-items: center; font-size: 0.8rem; color: var(--muted-fg); }
+  .a9-prop-h b { color: var(--fg); font-weight: 650; }
+  .a9-prop-h .grow { flex: 1; }
+  .a9-prop h4 { margin: 0; font-size: 0.92rem; font-weight: 650; }
+  .a9-exp { font-size: 0.76rem; white-space: nowrap; }
+  .a9-prov { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 650; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--fg); white-space: nowrap; }
+  .a9-prov::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--muted-fg); }
+  .a9-prov.regle::before { background: var(--success); }
+  .a9-prov.ia::before { background: var(--orange-500); }
+  .a9-prov.art::before { background: var(--link); }
+  .a9-eng { font-size: 0.72rem; font-weight: 650; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--warning-soft); color: #7c5300; white-space: nowrap; }
+  .a9-why { font-size: 0.82rem; border-left: 3px solid var(--border); padding: 0.1rem 0 0.1rem 0.7rem; }
+  .a9-why b { font-weight: 650; }
+  .a9-why ul { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+  .a9-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .a9-chips span { font-size: 0.72rem; color: var(--muted-fg); border: 1px dashed var(--border); border-radius: 0.4rem; padding: 0.1rem 0.45rem; }
+  .a9-eff { font-size: 0.8rem; color: var(--muted-fg); margin: 0; }
+  .a9-act { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+  .a9-act .grow { flex: 1; }
+  .a9-act .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+  .a9-done { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.6rem 0.9rem; font-size: 0.83rem; }
+  .a9-done .dc-badge { flex: none; }
+  .a9-edit { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.7rem 0.8rem; border: 1px dashed var(--border); border-radius: var(--radius); font-size: 0.83rem; }
+  .a9-edit label { display: flex; gap: 0.45rem; align-items: flex-start; }
+  .a9-edit select, .a9-edit textarea, .a9-edit input[type=text] { font: inherit; font-size: 1rem; padding: 0.4rem 0.55rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card); color: var(--fg); max-width: 100%; }
+  .a9-edit textarea { min-height: 5.5rem; width: 100%; }
+  .a9-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.82rem; }
+  .a9-tools select { font: inherit; font-size: 0.9rem; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card); color: var(--fg); }
+  .a9-x { overflow-x: auto; }
+  table.tbl.a9-t { font-size: 0.83rem; }
+  table.tbl.a9-t th, table.tbl.a9-t td { padding: 0.45rem 0.75rem; }
+  table.tbl.a9-t td.num, table.tbl.a9-t th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.tbl.a9-t td.neg { color: var(--danger); }
+  table.tbl.a9-t tr.tot td { font-weight: 650; background: var(--hover-surface); }
+  table.tbl.a9-t tr:hover td { background: inherit; }
+  .a9-bar { position: relative; height: 0.7rem; min-width: 5rem; border-radius: 0.3rem; background: var(--hover-surface); overflow: hidden; }
+  .a9-bar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 0.3rem; background: color-mix(in srgb, var(--success) 70%, transparent); }
+  .a9-bar.neg i { background: color-mix(in srgb, var(--danger) 75%, transparent); }
+  .a9-niv { font-size: 0.72rem; font-weight: 650; padding: 0.15rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+  .a9-niv.fragile { background: var(--danger-soft); color: var(--danger); }
+  .a9-niv.surveiller { background: var(--warning-soft); color: #7c5300; }
+  .a9-niv.sain { background: var(--success-soft); color: var(--success); }
+  .a9-niv.aucun { background: var(--hover-surface); color: var(--muted-fg); }
+  .a9-clair p { margin: 0 0 0.65rem; font-size: 0.95rem; line-height: 1.55; }
+  .a9-clair .src { display: inline-block; margin-left: 0.3rem; font-size: 0.7rem; color: var(--link); border: 1px solid color-mix(in srgb, var(--link) 35%, transparent); border-radius: 0.4rem; padding: 0 0.35rem; vertical-align: 0.1em; }
+  .a9-clair .ia { display: inline-block; margin-left: 0.25rem; font-size: 0.68rem; font-weight: 650; color: var(--orange-700); }
+  .a9-courrier { font-size: 0.88rem; line-height: 1.55; padding: 0.9rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+  .a9-courrier p { margin: 0 0 0.5rem; }
+  .a9-row { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0.3rem 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+  .a9-row:last-child { border-bottom: 0; }
+  .a9-row > b { font-weight: 650; }
+  .a9-row p { margin: 0; }
+  .a9-row .a9-act { margin-top: 0.4rem; }
+  .a9-mini { max-width: 20rem; border: 1px solid var(--border); border-radius: 1.2rem; overflow: hidden; background: var(--card); font-size: 0.8rem; }
+  .a9-mini .bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.8rem; color: #fff; }
+  .a9-mini .bar b { font-size: 0.82rem; }
+  .a9-mini .body { padding: 0.8rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .a9-mini .body .pme-like { border: 0; border-radius: 0.8rem; color: #fff; padding: 0.6rem; font-weight: 650; text-align: center; }
+  .a9-logo { width: 1.55rem; height: 1.55rem; border-radius: 0.45rem; display: inline-grid; place-items: center; font-size: 0.66rem; font-weight: 700; flex: none; background: rgba(255,255,255,0.22); color: #fff; }
+  .pme-bar.a9-marque { color: rgba(255,255,255,0.86); }
+  .pme-bar.a9-marque b { color: #fff; display: inline-flex; align-items: center; gap: 0.45rem; min-width: 0; }
+  .a9-paq { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; padding: 0.55rem 0.8rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); font-size: 0.82rem; margin: 0.8rem 0; }
+  .a9-st { font-size: 0.74rem; font-weight: 650; padding: 0.15rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+  .a9-st.VALIDE { background: var(--success-soft); color: var(--success); }
+  .a9-st.PARTIEL { background: var(--warning-soft); color: #7c5300; }
+  .a9-st.A_VALIDER, .a9-st.NON_VALIDE { background: var(--hover-surface); color: var(--muted-fg); }
+  .a9-st.INCONNU { background: var(--danger-soft); color: var(--danger); }
+  .a9-garantie { padding: 0.9rem 1rem; font-size: 0.84rem; }
+  .a9-garantie h4 { margin: 0 0 0.4rem; font-size: 0.9rem; }
+  .a9-garantie p { margin: 0 0 0.4rem; }
+  .a9-garantie ul { margin: 0.2rem 0 0; padding-left: 1.1rem; color: var(--muted-fg); }
+  [data-a9="marque"] { padding: 0 1.15rem 1.1rem; border-top: 1px solid var(--border); }
+  .a9-tools label { min-width: 0; max-width: 100%; display: inline-flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+  .a9-tools select { max-width: 100%; min-width: 0; }
+  .a9-tools .a9-prov { white-space: normal; }
+  .f188-kpis .wstat b { white-space: nowrap; }
+  [data-a9="naema-wiz"] .dc-hint { margin: 0.3rem 0 0; font-size: 0.76rem; color: var(--muted-fg); line-height: 1.4; }
+  @media (max-width: 40rem) {
+    .a9-prop { padding: 0.85rem 0.8rem; }
+    .a9-row { grid-template-columns: minmax(0, 1fr); }
+    table.tbl.a9-t th, table.tbl.a9-t td { padding: 0.4rem 0.5rem; }
+    table.tbl.a9-t.ins-pile tr { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem 0.75rem; margin-bottom: 0.55rem; }
+    table.tbl.a9-t.ins-pile td { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; border: 0; padding: 0.16rem 0; text-align: right; }
+    table.tbl.a9-t.ins-pile td::before { content: attr(data-th); color: var(--muted-fg); font-family: var(--font-sans); font-size: 0.76rem; text-align: left; flex: none; }
+    table.tbl.a9-t.ins-pile td.tete { order: -1; display: block; text-align: left; font-weight: 650; font-size: 0.9rem; padding-bottom: 0.3rem; }
+    table.tbl.a9-t.ins-pile td.tete::before, table.tbl.a9-t.ins-pile td.nolab::before { content: none; }
+    table.tbl.a9-t.ins-pile td:empty { display: none; }
+    table.tbl.a9-t.ins-pile td .a9-bar { flex: 1; }
+    table.tbl.a9-t.ins-pile tr.tot { background: var(--hover-surface); }
+  }
+</style>
+<script type="application/json" id="lot9aData">{"auj":"2026-12-15","cabinet":"Cabinet Diallo & Associés","avalider":{"total":8,"items":[{"id":"p-7f3a","dossier":"Ets Kossi Distribution","dossierId":"kossi","charge":"kofi","module":"Atelier › Écritures proposées","type":"Écriture proposée","capacite":"comptabilite/ecriture-depuis-piece@1","origine":"REGLE","effet":"JURIDIQUE_OU_FINANCIER","titre":"Facture SOTOCO n° 2219 du 08/12/2026 : achats de marchandises","contenu":{"lignes":[{"compte":"601","libelle":"Achats de marchandises","debit":1250000,"credit":0},{"compte":"4452","libelle":"TVA récupérable sur achats","debit":225000,"credit":0},{"compte":"401","libelle":"Fournisseur SOTOCO","debit":0,"credit":1475000}],"total":1475000},"regle":{"code":"R-07","libelle":"fournisseur SOTOCO → 601 (règle d'affectation du dossier, posée le 02/11/2026 par Kofi Santos)"},"sources":["pièce lue : IMG_0612.jpg (déposée par le client le 12/12/2026)"],"version":"regles-affectation@3","calculeLe":"2026-12-15T07:12","expireLe":"2026-12-18","effetTexte":"Accepter inscrit l'écriture au brouillard du dossier. Elle n'est validée qu'à la clôture du mois, par un humain."},{"id":"p-7f66","dossier":"Ets Kossi Distribution","dossierId":"kossi","charge":"kofi","module":"Atelier › Rapprochement","type":"Imputation proposée","capacite":"comptabilite/imputation@1","origine":"MODELE","effet":"JURIDIQUE_OU_FINANCIER","confiance":0.91,"titre":"Orabank, virement reçu le 12/12/2026 « VIR PHARMA GOLFE » : 850 000 F","contenu":{"lignes":[{"compte":"521","libelle":"Orabank","debit":850000,"credit":0},{"compte":"411","libelle":"Client Pharmacie du Golfe","debit":0,"credit":850000}],"total":850000},"facteurs":["libellé du virement : nom du client","une facture ouverte de 850 000 F (FV-2026-298)","ce client paie par virement Orabank depuis 2024"],"sources":["relevé Orabank du 14/12/2026"],"version":"imputation@1.0","calculeLe":"2026-12-15T07:12","expireLe":"2026-12-18","effetTexte":"Accepter inscrit l'écriture au brouillard du dossier."},{"id":"p-7f52","dossier":"Pharmacie du Golfe","dossierId":"golfe","charge":"fatou","module":"Atelier › Rattachement","type":"Rattachement d'un compte","capacite":"balance/rattachement-compte@1","origine":"MODELE","effet":"JURIDIQUE_OU_FINANCIER","confiance":0.86,"titre":"Compte 6058 « Achats divers officine », inconnu de la table de passage","contenu":{"compte":"6058","poste":"RA · Achats de marchandises","autres":["RC · Achats de matières premières","RE · Autres achats"]},"facteurs":["libellé proche des comptes 601 du dossier","contrepartie : fournisseurs de médicaments (401)","montants comparables à ceux du 601 en 2024"],"sources":["balance 2025 importée le 11/12/2026","balance 2024 validée"],"version":"rattachement@1.2","calculeLe":"2026-12-14T22:40","expireLe":"2026-12-19","effetTexte":"Accepter range le compte sur ce poste de la liasse, pour ce dossier."},{"id":"p-7f7c","dossier":"Pharmacie du Golfe","dossierId":"golfe","charge":"fatou","module":"Mission et factures","type":"Courrier à relire","capacite":"cabinet/redaction-relance@1","origine":"LANGAGE","effet":"NON_ENGAGEANT","titre":"Relance d'honoraires : facture HON-2026-118 de 450 000 F, échue le 30/11/2026","contenu":{"phrases":[["Madame, nous n'avons pas encore reçu le règlement de notre facture HON-2026-118 du 31/10/2026, de 450 000 F, échue le 30/11/2026.","facture HON-2026-118"],["Conformément à l'article 4 de notre lettre de mission, nos honoraires sont payables à 30 jours.","lettre de mission du 02/01/2026, art. 4"],["Nous vous remercions de procéder au règlement, ou de nous dire si un point de la facture vous pose question.",null]]},"sources":["facture HON-2026-118","lettre de mission du 02/01/2026"],"version":"redaction@1 · modèle qwen2.5:3b","calculeLe":"2026-12-15T07:20","expireLe":"2026-12-20","effetTexte":"Accepter range le brouillon dans « Mission et factures ». Rien ne part sans votre envoi."},{"id":"p-7f41","dossier":"Ets Kossi Distribution","dossierId":"kossi","charge":"kofi","module":"Atelier › Rapprochement","type":"Lettrage proposé","capacite":"comptabilite/lettrage@1","origine":"REGLE","effet":"NON_ENGAGEANT","titre":"Facture FV-2026-311 (Supérette Bè) et encaissement Flooz du 10/12/2026","contenu":{"paires":[["411 Supérette Bè · FV-2026-311 du 28/11/2026",2360000],["Flooz · encaissement du 10/12/2026, réf. FV311",2360000]]},"regle":{"code":"L-01","libelle":"même montant et référence de la facture dans le libellé du paiement"},"sources":["relevé Flooz du 14/12/2026","facture FV-2026-311"],"version":"lettrage@1","calculeLe":"2026-12-15T07:12","expireLe":"2026-12-22","effetTexte":"Accepter lettre la facture : elle sort des impayés du client."},{"id":"p-7f88","dossier":"Boutique Adjo","dossierId":"adjo","charge":"fatou","module":"Veille du portefeuille","type":"Dossier fragile","capacite":"cabinet/tresorerie-13-semaines@1","origine":"REGLE","effet":"NON_ENGAGEANT","titre":"La trésorerie prévue passe sous zéro la semaine du 28/12/2026","contenu":{"pistes":["prévenir la dirigeante et proposer un plan de trésorerie","relancer les deux clients en retard (310 000 F)"]},"regle":{"code":"T-02","libelle":"solde prévu négatif dans les 13 semaines"},"sources":["relevés Moov Money des 12 dernières semaines","échéances connues du dossier"],"version":"tresorerie@1","calculeLe":"2026-12-15T06:30","expireLe":"2026-12-22","effetTexte":"Accepter prépare un courrier à la dirigeante, à relire. Rien ne part sans votre envoi."},{"id":"p-7f60","dossier":"Menuiserie Togblé","dossierId":"togble","charge":"kofi","module":"Atelier › Contrôle de la balance","type":"Contrôle de balance","capacite":"balance/controle-explique@1","origine":"REGLE","effet":"NON_ENGAGEANT","titre":"Le compte 6226 « Honoraires » a doublé : 1 840 000 F contre 910 000 F en 2024","contenu":{"pistes":["deux écritures du 30/09/2026 de 465 000 F portent la même pièce (HON-0412) : doublon possible","honoraires d'un avocat pour un litige client (pièce HON-0398)","une facture de 2024 reçue en 2025 (pièce HON-0377)"]},"regle":{"code":"C-14","libelle":"un compte de charges qui varie de plus de 50 % et de plus de 500 000 F est expliqué"},"sources":["balance 2025 au 30/11/2026","grand livre du 6226"],"version":"controles@2","calculeLe":"2026-12-15T07:13","expireLe":"2026-12-29","effetTexte":"Accepter garde le contrôle dans le dossier de révision, avec vos pistes."},{"id":"p-7f70","dossier":"Boulangerie Tokoin","dossierId":"tokoin","charge":"kofi","module":"Atelier › Écritures récurrentes","type":"Écriture récurrente","capacite":"comptabilite/recurrente@1","origine":"REGLE","effet":"JURIDIQUE_OU_FINANCIER","titre":"Loyer du fournil, décembre 2026","contenu":{"lignes":[{"compte":"6222","libelle":"Locations de bâtiments","debit":350000,"credit":0},{"compte":"401","libelle":"Bailleur M. Agbeko","debit":0,"credit":350000}],"total":350000},"regle":{"code":"REC-03","libelle":"écriture récurrente « Loyer du fournil », chaque 1er du mois, posée le 04/09/2026 par Kofi Santos"},"sources":["bail du 01/03/2024 (archives du client)"],"version":"recurrentes@1","calculeLe":"2026-12-01T06:00","expireLe":"2026-12-31","effetTexte":"Accepter inscrit l'écriture au brouillard du dossier."}],"motifs":["Mauvais compte ou mauvais poste","Pièce mal lue","Doublon","Déjà traité autrement","Autre raison (dite au fil du dossier)"]},"treso":[{"dossier":"Ets Kossi Distribution","dossierId":"kossi","charge":"kofi","aujourdhui":8450000,"semaines":[{"lundi":"2026-12-14","enc":4200000,"dec":3100000,"solde":9550000},{"lundi":"2026-12-21","enc":3900000,"dec":5800000,"solde":7650000},{"lundi":"2026-12-28","enc":2100000,"dec":2400000,"solde":7350000},{"lundi":"2027-01-04","enc":3600000,"dec":4900000,"solde":6050000},{"lundi":"2027-01-11","enc":4000000,"dec":3300000,"solde":6750000},{"lundi":"2027-01-18","enc":4400000,"dec":3600000,"solde":7550000},{"lundi":"2027-01-25","enc":3800000,"dec":5200000,"solde":6150000},{"lundi":"2027-02-01","enc":4100000,"dec":3400000,"solde":6850000},{"lundi":"2027-02-08","enc":4300000,"dec":4600000,"solde":6550000},{"lundi":"2027-02-15","enc":3900000,"dec":3200000,"solde":7250000},{"lundi":"2027-02-22","enc":4000000,"dec":3500000,"solde":7750000},{"lundi":"2027-03-01","enc":4200000,"dec":5100000,"solde":6850000},{"lundi":"2027-03-08","enc":4500000,"dec":3300000,"solde":8050000}],"plusBas":{"lundi":"2027-01-04","solde":6050000},"sousZero":null,"niveau":"sain","raisons":[],"provenance":{"regle":"T-01","libelle":"encaissements et décaissements des 12 dernières semaines, plus les échéances connues (factures ouvertes, paie, CNSS, TVA, loyers, emprunts)","version":"tresorerie@1","calculeLe":"2026-12-15T06:30","donnees":["relevés Orabank et Flooz au 14/12/2026","14 factures clients ouvertes","paie, CNSS, TVA, loyer"]}},{"dossier":"Pharmacie du Golfe","dossierId":"golfe","charge":"fatou","aujourdhui":3120000,"semaines":[{"lundi":"2026-12-14","enc":2500000,"dec":2300000,"solde":3320000},{"lundi":"2026-12-21","enc":2600000,"dec":2900000,"solde":3020000},{"lundi":"2026-12-28","enc":2100000,"dec":2000000,"solde":3120000},{"lundi":"2027-01-04","enc":2400000,"dec":2500000,"solde":3020000},{"lundi":"2027-01-11","enc":2500000,"dec":3900000,"solde":1620000},{"lundi":"2027-01-18","enc":2600000,"dec":2300000,"solde":1920000},{"lundi":"2027-01-25","enc":2500000,"dec":2600000,"solde":1820000},{"lundi":"2027-02-01","enc":2400000,"dec":2400000,"solde":1820000},{"lundi":"2027-02-08","enc":2600000,"dec":2500000,"solde":1920000},{"lundi":"2027-02-15","enc":2500000,"dec":2300000,"solde":2120000},{"lundi":"2027-02-22","enc":2500000,"dec":2600000,"solde":2020000},{"lundi":"2027-03-01","enc":2600000,"dec":2700000,"solde":1920000},{"lundi":"2027-03-08","enc":2500000,"dec":2400000,"solde":2020000}],"plusBas":{"lundi":"2027-01-11","solde":1620000},"sousZero":null,"niveau":"surveiller","raisons":[["T-03","le plus bas niveau prévu (semaine du 11/01/2027) couvre moins d'un mois de charges fixes"]],"provenance":{"regle":"T-01","libelle":"encaissements et décaissements des 12 dernières semaines, plus les échéances connues (factures ouvertes, paie, CNSS, TVA, loyers, emprunts)","version":"tresorerie@1","calculeLe":"2026-12-15T06:30","donnees":["relevés Ecobank au 14/12/2026","commandes grossiste","paie, CNSS, loyer"]}},{"dossier":"Menuiserie Togblé","dossierId":"togble","charge":"kofi","aujourdhui":1260000,"semaines":[{"lundi":"2026-12-14","enc":600000,"dec":500000,"solde":1360000},{"lundi":"2026-12-21","enc":400000,"dec":900000,"solde":860000},{"lundi":"2026-12-28","enc":200000,"dec":300000,"solde":760000},{"lundi":"2027-01-04","enc":500000,"dec":600000,"solde":660000},{"lundi":"2027-01-11","enc":600000,"dec":500000,"solde":760000},{"lundi":"2027-01-18","enc":300000,"dec":1400000,"solde":-340000},{"lundi":"2027-01-25","enc":500000,"dec":500000,"solde":-340000},{"lundi":"2027-02-01","enc":600000,"dec":600000,"solde":-340000},{"lundi":"2027-02-08","enc":400000,"dec":900000,"solde":-840000},{"lundi":"2027-02-15","enc":700000,"dec":500000,"solde":-640000},{"lundi":"2027-02-22","enc":500000,"dec":600000,"solde":-740000},{"lundi":"2027-03-01","enc":600000,"dec":1000000,"solde":-1140000},{"lundi":"2027-03-08","enc":600000,"dec":500000,"solde":-1040000}],"plusBas":{"lundi":"2027-03-01","solde":-1140000},"sousZero":{"semaine":6,"lundi":"2027-01-18"},"niveau":"fragile","raisons":[["T-02","la trésorerie prévue passe sous zéro la semaine du 18/01/2027 (paie, TVA et bois de janvier la même semaine)"],["C-05","créances clients de plus de 90 jours : 2 140 000 F, sur trois clients"]],"provenance":{"regle":"T-01","libelle":"encaissements et décaissements des 12 dernières semaines, plus les échéances connues (factures ouvertes, paie, CNSS, TVA, loyers, emprunts)","version":"tresorerie@1","calculeLe":"2026-12-15T06:30","donnees":["relevés UTB au 14/12/2026","6 factures clients ouvertes","paie, CNSS, TVA, fournisseur de bois"]}},{"dossier":"Boutique Adjo","dossierId":"adjo","charge":"fatou","aujourdhui":410000,"semaines":[{"lundi":"2026-12-14","enc":350000,"dec":300000,"solde":460000},{"lundi":"2026-12-21","enc":300000,"dec":450000,"solde":310000},{"lundi":"2026-12-28","enc":200000,"dec":600000,"solde":-90000},{"lundi":"2027-01-04","enc":300000,"dec":300000,"solde":-90000},{"lundi":"2027-01-11","enc":350000,"dec":300000,"solde":-40000},{"lundi":"2027-01-18","enc":300000,"dec":350000,"solde":-90000},{"lundi":"2027-01-25","enc":300000,"dec":300000,"solde":-90000},{"lundi":"2027-02-01","enc":350000,"dec":300000,"solde":-40000},{"lundi":"2027-02-08","enc":300000,"dec":400000,"solde":-140000},{"lundi":"2027-02-15","enc":300000,"dec":300000,"solde":-140000},{"lundi":"2027-02-22","enc":350000,"dec":300000,"solde":-90000},{"lundi":"2027-03-01","enc":300000,"dec":300000,"solde":-90000},{"lundi":"2027-03-08","enc":350000,"dec":300000,"solde":-40000}],"plusBas":{"lundi":"2027-02-08","solde":-140000},"sousZero":{"semaine":3,"lundi":"2026-12-28"},"niveau":"fragile","raisons":[["T-02","la trésorerie prévue passe sous zéro la semaine du 28/12/2026 (réassort des fêtes)"],["S-01","ventes de novembre en baisse de 31 % sur novembre 2025 (balances mensuelles)"]],"provenance":{"regle":"T-01","libelle":"encaissements et décaissements des 12 dernières semaines, plus les échéances connues (factures ouvertes, paie, CNSS, TVA, loyers, emprunts)","version":"tresorerie@1","calculeLe":"2026-12-15T06:30","donnees":["relevés Moov Money au 14/12/2026","loyer, réassort"]}}],"sansPrevision":[["Boulangerie Tokoin","4 semaines de relevés seulement : la prévision en demande 8 au moins. Importez les relevés d'octobre et de novembre."],["Mutuelle d'Épargne Bè","Système financier décentralisé : la trésorerie à 13 semaines ne s'applique pas à ce référentiel."]],"mesure":{"id":"m-2027-01","titre":"Report de l'acompte d'impôt sur les sociétés de mars 2027 au 15/06/2027","exemple":true,"texte":"mesure d'exemple, pour la démonstration (à remplacer par le texte publié)","regle":"MES-01 : dossiers au réel, acompte d'IS dû le 15/03/2027","concernes":[{"dossier":"Ets Kossi Distribution","dossierId":"kossi","montant":1140000,"avant":"2027-03-15","apres":"2027-06-15"},{"dossier":"Menuiserie Togblé","dossierId":"togble","montant":260000,"avant":"2027-03-15","apres":"2027-06-15"},{"dossier":"Boulangerie Tokoin","dossierId":"tokoin","montant":380000,"avant":"2027-03-15","apres":"2027-06-15"}],"nonConcernes":[["Pharmacie du Golfe","TPU : pas d'acompte d'IS"],["Boutique Adjo","TPU : pas d'acompte d'IS"],["Mutuelle d'Épargne Bè","SFD : hors du champ de la mesure"]],"total":1780000,"calculeLe":"2026-12-15T06:45","version":"fiscal tg-2026.4"},"courrier":[["Madame, Monsieur,",null],["Une mesure publiée le 14/12/2026 permet de reporter le paiement de l'acompte d'impôt sur les sociétés dû le 15/03/2027.","mesure m-2027-01 (exemple)"],["Pour votre entreprise, cet acompte est de {montant} F : vous pouvez le payer le 15/06/2027 au lieu du 15/03/2027.","liquidation de l'IS 2025 du dossier"],["Nous vous proposons de garder cette somme pour vos échéances du premier trimestre ; nous en parlerons à notre prochain point.",null]],"clair":{"dossier":"Ets Kossi Distribution","dossierId":"kossi","exercice":2024,"liasse":"liasse 2024 validée le 03/12/2026 par Kofi Santos (version 2)","gabarit":"bilan-clair@1","calculeLe":"2026-12-15T07:30","phrases":[["L'activité a progressé : vous avez vendu pour 184,2 millions de francs en 2024, 12 % de plus qu'en 2023 (164,5 millions).","Compte de résultat 2024 et 2023, chiffre d'affaires (XB)","REGLE"],["Votre entreprise a gagné 9,9 millions de francs, un tiers de plus que l'année d'avant (7,4 millions).","Compte de résultat, résultat net (XI)","REGLE"],["Vos clients vous paient en 31 jours en moyenne : c'est raisonnable pour un distributeur.","Bilan 2024, clients ; chiffre d'affaires (XB)","LANGAGE","Délai moyen de paiement des clients : 31 jours."],["Vous aviez 7,0 millions de francs en banque et en caisse au 31 décembre.","Bilan 2024, trésorerie-actif","REGLE"],["Vos emprunts représentent 29 % de ce qui vous appartient en propre : votre entreprise peut encore emprunter si un projet le justifie.","Bilan 2024, dettes financières et capitaux propres","LANGAGE","Dettes financières : 29 % des capitaux propres."]],"chiffres":{"ca24":184200000,"ca23":164500000,"rn24":9870000,"rn23":7420000,"clients":15650000,"treso":6950000,"df":12000000,"cp":41300000}},"reperes":{"dossier":"Ets Kossi Distribution","naema":{"code":"4711","libelle":"Commerce de détail en magasin non spécialisé, à prédominance alimentaire","nomenclature":"NAEMA rév. 1 (publiée par la console)","saisiPar":"Kofi Santos","saisiLe":"2026-11-12"},"consentement":{"etat":"DONNE","par":"Komlan Kossi","le":"2026-12-12","ou":"depuis son espace, sur son téléphone","version":"finalité « repères sectoriels », texte v1"},"retire":{"par":"Komlan Kossi","le":"2026-12-14"},"cabinet":{"clause":"contrat d'abonnement, clause « repères sectoriels » acceptée le 01/12/2026 par Awa Diallo"},"indicateurs":[{"exercice":2024,"balance":"balance 2024 validée le 03/12/2026 par Kofi Santos","gardes":14}],"seuil":"≈ 300 dossiers consentants"},"paquet":{"nom":"Paquet fiscal Togo 2026","version":"tg-2026.4","condensat":"9c41e2d07a1b","valideur":"Me Afi Mensah, fiscaliste (exemple)","sections":[["Impôt sur les sociétés : taux, minimum forfaitaire","VALIDE","2026-12-10"],["TVA : taux, prorata, crédit","VALIDE","2026-12-10"],["Calendrier des échéances","VALIDE","2026-12-10"],["Taxe professionnelle unique : barème","A_VALIDER",null],["Retenues à la source","A_VALIDER",null]],"garantie":{"version":"garantie v1 (texte à arrêter par l'utilisateur)","plafond":null,"texte":"Si une pénalité de l'OTR vient d'une erreur d'un élément validé de ce paquet (taux, barème, date), Prospera la rembourse, jusqu'au plafond de votre contrat.","exclus":["les erreurs de saisie et les choix du cabinet","les éléments du paquet encore « à valider par un fiscaliste »","les paquets d'une version antérieure à celle validée"]}}}</script>
+<script>
+/* Lot 9 de A, paquet 1 : rendu des écrans ajoutés dans la vue « Espace applicatif ». */
+(function () {
+  var D = JSON.parse(document.getElementById("lot9aData").textContent);
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var NB = " ";
+  function f(n) { if (n === null || n === undefined) return "—"; var s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NB); return (n < 0 ? "−" : "") + s; }
+  function d(iso) { var p = iso.slice(0, 10).split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function dh(iso) { return d(iso) + " à " + iso.slice(11, 16).replace(":", " h "); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function admin() { var b = $('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === "admin"; }
+  function moi() { var n = $("[data-hdr-name]"); return n ? n.textContent.trim() : "Awa Diallo"; }
+  var heure = 41;
+  function maintenant() { heure += 1; return D.auj + "T10:" + (heure < 10 ? "0" : "") + heure; }
+  var ICO = {
+    alerte: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    erreur: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>',
+    vide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    ferme: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+  };
+  function demo(nom, items, sel) {
+    return '<div class="states-demo" role="tablist" aria-label="' + nom + ' (démo)" data-note>' + items.map(function (it) {
+      return '<button role="tab" type="button" data-a9-v="' + it[0] + '" aria-selected="' + (it[0] === sel) + '">' + it[1] + '</button>';
+    }).join("") + '</div>';
+  }
+  function notice(cls, ico, titre, texte, bouton) {
+    return '<div class="f188-notice ' + cls + '" role="status"><span class="ico" aria-hidden="true">' + ICO[ico] + '</span><div><b>' + titre + '</b><p>' + texte + '</p></div>' + (bouton || "") + '</div>';
+  }
+  function etat(cls, ico, titre, texte, bouton) {
+    return '<div class="card-surface"><div class="state ' + cls + '"><span class="glyph" aria-hidden="true">' + ICO[ico] + '</span><h3>' + titre + '</h3><p>' + texte + '</p>' + (bouton || "") + '</div></div>';
+  }
+  function chargement(n) {
+    var h = '<div class="card-surface f188-sk" aria-busy="true" aria-label="Chargement">';
+    for (var i = 0; i < (n || 5); i++) h += '<div class="sk" style="width:' + (92 - i * 9) + '%"></div>';
+    return h + '</div>';
+  }
+  function erreur(quoi) {
+    return etat("error", "erreur", quoi + " n'a pas pu être lu", "Le service n'a pas répondu. Vos dossiers ne sont pas bloqués et rien n'est perdu.", '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)">Réessayer</button>');
+  }
+  function onglets(liste, sel) {
+    return '<div class="liasse-nav" role="tablist" aria-label="Vues">' + liste.map(function (o) {
+      return '<button class="liasse-t" type="button" role="tab" data-a9-o="' + o[0] + '" aria-selected="' + (o[0] === sel) + '">' + o[1] + '</button>';
+    }).join("") + '</div>';
+  }
+  function tete(titre, sous, outils) {
+    return '<div class="f188-head"><div>' + (titre ? '<h3>' + titre + '</h3>' : '') + (sous ? '<p' + (titre ? '' : ' style="margin:0;font-size:0.88rem"') + '>' + sous + '</p>' : '') + '</div>' + (outils || '') + '</div>';
+  }
+  /* Tableau large : à 360 px, une carte par ligne, chaque valeur sous son libellé (motif table.tbl.ins-pile). */
+  function table(cols, lignes, tete) {
+    var lab = function (c) { return String(c.t).replace(/<[^>]+>/g, ""); };
+    var h = '<div class="a9-x"><table class="tbl a9-t ins-pile"><thead><tr>' + cols.map(function (c) { return '<th' + (c.n ? ' class="num"' : '') + '>' + c.t + '</th>'; }).join("") + '</tr></thead><tbody>';
+    lignes.forEach(function (l) {
+      h += '<tr' + (l.cls ? ' class="' + l.cls + '"' : '') + '>' + l.c.map(function (v, i) {
+        var cl = (cols[i].n ? "num" : "") + (tete === i ? " tete" : "") + (l.neg && l.neg.indexOf(i) >= 0 ? " neg" : "") + (cols[i].nolab ? " nolab" : "");
+        return '<td' + (cl.trim() ? ' class="' + cl.trim() + '"' : '') + ' data-th="' + lab(cols[i]) + '">' + (v === "" || v === null ? "" : v) + '</td>';
+      }).join("") + '</tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+  function prov(p) {
+    if (p.origine === "REGLE") return '<span class="a9-prov regle" title="' + esc(p.regle.libelle) + '">Règle ' + p.regle.code + '</span>';
+    if (p.origine === "MODELE") return '<span class="a9-prov ia">IA · confiance ' + String(p.confiance).replace(".", ",") + '</span>';
+    return '<span class="a9-prov ia">IA · rédigé par le modèle de langage</span>';
+  }
+  /* Un bloc = des racines [data-a9="nom"], un état, un rendu, des gestes. */
+  var BLOCS = {};
+  function bloc(nom, rendu, init, geste) {
+    BLOCS[nom] = { rendu: rendu, s: init, geste: geste };
+    $$('[data-a9="' + nom + '"]').forEach(function (r) {
+      r.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-a9-v]");
+        if (b && r.contains(b)) { BLOCS[nom].s.v = b.dataset.a9V; BLOCS[nom].s.msg = null; dessine(nom); return; }
+        var o = ev.target.closest("[data-a9-o]");
+        if (o && r.contains(o)) { BLOCS[nom].s.o = o.dataset.a9O; BLOCS[nom].s.msg = null; dessine(nom); return; }
+        var a = ev.target.closest("[data-a9-a]");
+        if (a && r.contains(a) && !a.disabled && geste) { geste(BLOCS[nom].s, a.dataset.a9A, a.dataset.a9Id, a, r); dessine(nom); }
+      });
+      r.addEventListener("change", function (ev) {
+        var c = ev.target.closest("[data-a9-c]");
+        if (c && geste) { geste(BLOCS[nom].s, c.dataset.a9C, c.value, c, r); dessine(nom); }
+      });
+    });
+    dessine(nom);
+  }
+  function dessine(nom) { $$('[data-a9="' + nom + '"]').forEach(function (r) { r.innerHTML = BLOCS[nom].rendu(BLOCS[nom].s); }); }
+
+  /* ─────────── FE-181 · « À valider aujourd'hui » (P4) ─────────── */
+  var A = D.avalider;
+  function contenu181(p, s) {
+    var c = p.contenu, h = "";
+    if (c.lignes) {
+      var alt = s.mod[p.id];
+      h = table([{ t: "Compte" }, { t: "Libellé" }, { t: "Débit", n: 1 }, { t: "Crédit", n: 1 }], c.lignes.map(function (l, i) {
+        return { c: [(i === 0 && alt ? '<s>' + l.compte + '</s> <b>' + alt + '</b>' : l.compte), esc(l.libelle), l.debit ? f(l.debit) : "", l.credit ? f(l.credit) : ""] };
+      }), 1);
+    } else if (c.paires) {
+      h = '<ul class="f188-list">' + c.paires.map(function (x) { return '<li><span class="dc-badge">' + f(x[1]) + ' F</span><span>' + esc(x[0]) + '</span></li>'; }).join("") + '</ul>';
+    } else if (c.poste) {
+      h = '<p class="f188-ph">Compte <b>' + c.compte + '</b> → poste <b>' + esc(s.mod[p.id] || c.poste) + '</b>' + (s.mod[p.id] ? ' <span class="f188-mute">(au lieu de ' + esc(c.poste) + ')</span>' : '') + '</p>';
+    } else if (c.pistes) {
+      h = '<ul class="f188-list">' + c.pistes.map(function (x) { return '<li><span class="dc-badge">piste</span><span>' + esc(x) + '</span></li>'; }).join("") + '</ul>';
+    } else if (c.phrases) {
+      h = '<div class="a9-courrier a9-clair">' + (s.mod[p.id] ? '<p>' + esc(s.mod[p.id]) + ' <span class="src">modifié par vous</span></p>' : '') + c.phrases.map(function (x) { return '<p>' + esc(x[0]) + (x[1] ? '<span class="src">' + esc(x[1]) + '</span>' : '<span class="src" style="color:var(--muted-fg)">sans source : formule de politesse</span>') + '</p>'; }).join("") + '</div>';
+    }
+    return h;
+  }
+  function pourquoi(p) {
+    if (p.regle) return '<div class="a9-why"><b>Pourquoi :</b> règle ' + p.regle.code + ', ' + esc(p.regle.libelle) + '.</div>';
+    if (p.facteurs) return '<div class="a9-why"><b>Pourquoi :</b><ul>' + p.facteurs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+    return '<div class="a9-why"><b>Sources citées :</b> ' + p.sources.map(esc).join(" ; ") + '. Chaque phrase porte la sienne ; une phrase sans source est marquée.</div>';
+  }
+  function edition(p, s) {
+    var c = p.contenu;
+    if (s.edit !== p.id) return "";
+    if (s.mode === "rejet") {
+      return '<div class="a9-edit" role="group" aria-label="Motif du rejet"><b>Pourquoi rejeter ?</b>' + A.motifs.map(function (m, i) {
+        return '<label><input type="radio" name="a9m-' + p.id + '" value="' + i + '" data-a9-c="motif"' + (s.motif === String(i) ? ' checked' : '') + '> ' + m + '</label>';
+      }).join("") + '<div class="a9-act"><button class="btn btn-primary btn-sm" type="button" data-a9-a="rejeter-ok" data-a9-id="' + p.id + '"' + (s.motif === null ? ' disabled' : '') + '>Rejeter</button><button class="btn btn-ghost btn-sm" type="button" data-a9-a="annuler">Annuler</button></div></div>';
+    }
+    var champ = "";
+    if (c.lignes) champ = '<label>Compte de la première ligne <select data-a9-c="valeur"><option value="">' + c.lignes[0].compte + ' (proposé)</option><option>6011</option><option>604</option><option>605</option></select></label>';
+    else if (c.poste) champ = '<label>Poste de la liasse <select data-a9-c="valeur"><option value="">' + esc(c.poste) + ' (proposé)</option>' + c.autres.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join("") + '</select></label>';
+    else if (c.phrases) champ = '<label style="flex-direction:column">Phrase ajoutée en tête <textarea data-a9-c="valeur" placeholder="Ex. Madame Amouzou, suite à notre appel de ce matin,"></textarea></label>';
+    return '<div class="a9-edit" role="group" aria-label="Modifier la proposition">' + champ + '<div class="a9-act"><button class="btn btn-primary btn-sm" type="button" data-a9-a="modifier-ok" data-a9-id="' + p.id + '">Accepter ainsi modifiée</button><button class="btn btn-ghost btn-sm" type="button" data-a9-a="annuler">Annuler</button></div></div>';
+  }
+  function rendu181(s) {
+    var h = tete("", "Ce que Prospera propose sur " + (admin() ? "les dossiers du cabinet" : "vos dossiers") + ". Rien n'est inscrit, lettré ni envoyé sans votre geste.",
+      demo("État de la file", [["servie", "Servie"], ["vide", "Vide"], ["chargement", "Chargement"], ["indisponible", "Assistant indisponible"], ["deja", "Déjà décidée ailleurs"], ["tardive", "Expirée"], ["sansdroit", "Sans le droit de signer"]], s.v));
+    if (s.v === "chargement") return h + chargement(6);
+    if (s.v === "vide") return h + etat("empty", "vide", "Rien à valider aujourd'hui", "Les propositions arrivent ici quand une pièce est lue, un relevé importé ou une balance contrôlée.");
+    if (s.v === "indisponible") return h + notice("warn", "alerte", "L'assistant ne répond pas pour l'instant.", "Vos dossiers ne sont pas bloqués : la saisie, l'import et la clôture restent possibles. Les propositions reviendront ici dès qu'il répondra.");
+    var items = A.items.filter(function (p) { return admin() || p.charge === "kofi"; });
+    var ouverts = items.filter(function (p) { return !s.dec[p.id]; });
+    var dossiers = []; items.forEach(function (p) { if (dossiers.indexOf(p.dossier) < 0) dossiers.push(p.dossier); });
+    h += '<div class="a9-tools"><div class="f188-kpis"><div class="wstat"><b>' + (admin() ? A.total : items.length) + '</b><span>propositions servies ce matin</span></div></div><span class="grow" style="flex:1"></span>' +
+      '<label>Dossier <select data-a9-c="filtre"><option value="">Tous' + (admin() ? '' : ' les vôtres') + '</option>' + dossiers.map(function (x) { return '<option' + (s.filtre === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join("") + '</select></label></div>';
+    if (s.v === "sansdroit") h += notice("warn", "ferme", "Votre rôle ne permet pas de signer ce qui engage un dossier.", "Vous voyez les propositions et pouvez accepter celles qui n'engagent rien (lettrages, contrôles, alertes). Pour les écritures et les rattachements, demandez à Awa Diallo, administratrice.");
+    var vis = ouverts.filter(function (p) { return !s.filtre || p.dossier === s.filtre; });
+    if (!vis.length) h += etat("empty", "vide", "Tout est décidé", "Il ne reste rien à valider" + (s.filtre ? " sur ce dossier" : "") + ". Les décisions sont gardées au registre, avec leur auteur.");
+    vis.forEach(function (p) {
+      var bloque = s.v === "sansdroit" && p.effet === "JURIDIQUE_OU_FINANCIER";
+      var modifiable = !!(p.contenu.lignes || p.contenu.poste || p.contenu.phrases);
+      h += '<article class="card-surface a9-prop" data-a9-prop="' + p.id + '"><div class="a9-prop-h"><span class="dc-badge">' + p.type + '</span><b>' + esc(p.dossier) + '</b><span>' + esc(p.module) + '</span><span class="grow"></span>' + prov(p) +
+        (p.effet === "JURIDIQUE_OU_FINANCIER" ? '<span class="a9-eng">engage le dossier</span>' : '') + '<span class="a9-exp">à décider avant le ' + d(p.expireLe) + '</span></div>' +
+        '<h4>' + esc(p.titre) + '</h4>' + contenu181(p, s) + pourquoi(p) +
+        '<div class="a9-chips"><span>' + esc(p.version) + '</span><span>calculé le ' + dh(p.calculeLe) + '</span>' + p.sources.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join("") + '</div>' +
+        '<p class="a9-eff">' + esc(p.effetTexte) + '</p>' +
+        (s.msg && s.msg[0] === p.id ? notice("ko", "erreur", s.msg[1], s.msg[2]) : "") + edition(p, s) +
+        (s.edit === p.id ? '' : '<div class="a9-act"><button class="btn btn-primary btn-sm" type="button" data-a9-a="accepter" data-a9-id="' + p.id + '"' + (bloque ? ' disabled title="Votre rôle ne permet pas de signer ce qui engage le dossier."' : '') + '>Accepter</button>' +
+          (modifiable ? '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)" data-a9-a="modifier" data-a9-id="' + p.id + '"' + (bloque ? ' disabled' : '') + '>Modifier</button>' : '') +
+          '<button class="btn btn-ghost btn-sm" type="button" data-a9-a="rejeter" data-a9-id="' + p.id + '">Rejeter</button></div>') + '</article>';
+    });
+    var faites = items.filter(function (p) { return s.dec[p.id]; });
+    if (faites.length) {
+      h += '<div class="f188-card card-surface"><h4 style="margin:0 0 0.4rem;font-size:0.9rem">Décidé pendant cette visite</h4>' + faites.map(function (p) {
+        var x = s.dec[p.id], lib = { ACCEPTEE: ["ok", "Acceptée"], MODIFIEE: ["warn", "Modifiée puis acceptée"], REJETEE: ["", "Rejetée"] }[x.statut];
+        return '<div class="a9-done"><span class="dc-badge ' + lib[0] + '">' + lib[1] + '</span><span><b>' + esc(p.titre) + '</b> · ' + esc(p.dossier) + '<br><span class="f188-mute">par ' + esc(x.par) + ', le ' + dh(x.le) + (x.motif ? ' · motif : ' + esc(x.motif) : '') + (x.valeur ? ' · retenu : ' + esc(x.valeur) : '') + ' · ' + (p.origine === "REGLE" ? "règle " + p.regle.code : "proposition de l'IA") + ' · à retrouver dans ' + esc(p.module) + '</span></span></div>';
+      }).join("") + '</div>';
+    }
+    return h;
+  }
+  function geste181(s, a, id, el) {
+    if (a === "filtre") { s.filtre = id; return; }
+    if (a === "motif") { s.motif = id; return; }
+    if (a === "valeur") { s.valeur = id; return; }
+    if (a === "annuler") { s.edit = null; s.mode = null; s.motif = null; s.valeur = ""; return; }
+    if (a === "modifier") { s.edit = id; s.mode = "mod"; s.valeur = ""; s.msg = null; return; }
+    if (a === "rejeter") { s.edit = id; s.mode = "rejet"; s.motif = null; s.msg = null; return; }
+    if (a === "accepter" || a === "modifier-ok" || a === "rejeter-ok") {
+      if (s.v === "tardive") { s.msg = [id, "Cette proposition a expiré le 14/12/2026 à 18 h 00 : rien n'a été inscrit.", "Prospera la refera au prochain import du relevé ou de la pièce."]; s.edit = null; return; }
+      if (s.v === "deja") { s.msg = [id, "Kofi Santos l'a déjà acceptée, le 15/12/2026 à 10 h 40.", "Rien n'a été inscrit deux fois. Rechargez la file pour la voir à jour."]; s.edit = null; return; }
+      var p = A.items.filter(function (x) { return x.id === id; })[0];
+      if (a === "modifier-ok" && s.valeur) s.mod[id] = s.valeur;
+      s.dec[id] = { statut: a === "rejeter-ok" ? "REJETEE" : (a === "modifier-ok" && s.valeur ? "MODIFIEE" : "ACCEPTEE"), par: moi(), le: maintenant(), motif: a === "rejeter-ok" ? A.motifs[+s.motif] : null, valeur: a === "modifier-ok" ? s.valeur : null };
+      s.edit = null; s.mode = null; s.motif = null; s.valeur = ""; s.msg = null;
+      compte181();
+    }
+  }
+  function compte181() {
+    var n = $('.nav-item[data-page="avalider"] .count'); if (!n) return;
+    var s = BLOCS.avalider ? BLOCS.avalider.s : { dec: {} };
+    n.textContent = A.items.filter(function (p) { return (admin() || p.charge === "kofi") && !s.dec[p.id]; }).length;
+  }
+
+  /* ─────────── FE-182 · Veille du portefeuille : mode crise (P6), bilan en langage clair (P3) ─────────── */
+  var NIV = { fragile: "Fragile", surveiller: "À surveiller", sain: "Sain" };
+  function treso(s) {
+    var L = D.treso.filter(function (t) { return admin() || t.charge === "kofi"; });
+    var h = '<p class="f188-mute" style="margin:0">Prévision par dossier sur 13 semaines, du lundi ' + d(D.treso[0].semaines[0].lundi) + ' au dimanche 14/03/2027. Calculée chaque nuit par le serveur (règle T-01) ; rien n\'est recalculé ici.</p>';
+    h += table([{ t: "Dossier" }, { t: "Aujourd'hui", n: 1 }, { t: "Plus bas prévu", n: 1 }, { t: "Semaine du plus bas" }, { t: "Sous zéro" }, { t: "Verdict" }, { t: "", nolab: 1 }], L.map(function (t) {
+      return { c: [esc(t.dossier), f(t.aujourdhui) + " F", f(t.plusBas.solde) + " F", d(t.plusBas.lundi), t.sousZero ? "semaine " + t.sousZero.semaine + " (" + d(t.sousZero.lundi) + ")" : "non", '<span class="a9-niv ' + t.niveau + '">' + NIV[t.niveau] + '</span>',
+        '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)" data-a9-a="voir" data-a9-id="' + t.dossierId + '">Voir les 13 semaines</button>'], neg: t.plusBas.solde < 0 ? [2] : [] };
+    }).concat(D.sansPrevision.filter(function () { return admin(); }).map(function (x) { return { c: [esc(x[0]), "", "", "", "", '<span class="a9-niv aucun">Pas de prévision</span>', '<span class="f188-mute">' + esc(x[1]) + '</span>'] }; })), 0);
+    var t = L.filter(function (x) { return x.dossierId === s.sel; })[0];
+    if (t) {
+      var max = 0; t.semaines.forEach(function (w) { max = Math.max(max, Math.abs(w.solde)); });
+      h += '<div class="f188-card card-surface"><h4>' + esc(t.dossier) + ' · 13 semaines <span class="a9-niv ' + t.niveau + '">' + NIV[t.niveau] + '</span></h4>' +
+        table([{ t: "Semaine du" }, { t: "Encaissements", n: 1 }, { t: "Décaissements", n: 1 }, { t: "Solde prévu", n: 1 }, { t: "", nolab: 1 }], t.semaines.map(function (w) {
+          return { c: [d(w.lundi), f(w.enc), f(w.dec), f(w.solde), '<div class="a9-bar' + (w.solde < 0 ? ' neg' : '') + '" aria-hidden="true"><i style="width:' + Math.round(Math.abs(w.solde) * 100 / max) + '%"></i></div>'], neg: w.solde < 0 ? [3] : [] };
+        }), 0) +
+        (t.raisons.length ? '<ul class="f188-list" style="margin-top:0.6rem">' + t.raisons.map(function (r) { return '<li><span class="a9-prov regle">Règle ' + r[0] + '</span><span>' + esc(r[1]) + '</span></li>'; }).join("") + '</ul>' : '') +
+        '<div class="a9-chips" style="margin-top:0.6rem"><span>Règle ' + t.provenance.regle + ' : ' + esc(t.provenance.libelle) + '</span><span>' + t.provenance.version + '</span><span>calculé le ' + dh(t.provenance.calculeLe) + '</span>' + t.provenance.donnees.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join("") + '</div>' +
+        actionsCrise(s, t) + '</div>';
+    }
+    return h;
+  }
+  function actionsCrise(s, t) {
+    if (s.prep[t.dossierId]) return notice("ok", "ok", "Brouillon prêt, à relire.", "Courrier à " + esc(t.dossier) + " préparé le " + dh(s.prep[t.dossierId].le) + " à la demande de " + esc(s.prep[t.dossierId].par) + ". Il attend dans « Mission et factures » ; rien ne part sans votre envoi.");
+    return '<div class="a9-act" style="margin-top:0.7rem"><button class="btn btn-primary btn-sm" type="button" data-a9-a="preparer" data-a9-id="' + t.dossierId + '">Préparer un courrier au dirigeant</button>' +
+      '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)" data-a9-goto="catalogue">Proposer la mission « Plan de trésorerie et alerte »</button></div>';
+  }
+  function fragiles(s) {
+    var L = D.treso.filter(function (t) { return (admin() || t.charge === "kofi") && t.niveau !== "sain"; });
+    var h = '<p class="f188-mute" style="margin:0">Les dossiers que les règles du serveur jugent fragiles ou à surveiller, avec leurs raisons. Les dossiers sains ne sont pas listés.</p>';
+    if (!L.length) return h + etat("empty", "vide", "Aucun dossier fragile", "Aucune règle ne signale de dossier aujourd'hui.");
+    L.forEach(function (t) {
+      h += '<div class="f188-card card-surface"><h4>' + esc(t.dossier) + ' <span class="a9-niv ' + t.niveau + '">' + NIV[t.niveau] + '</span></h4><ul class="f188-list">' + t.raisons.map(function (r) { return '<li><span class="a9-prov regle">Règle ' + r[0] + '</span><span>' + esc(r[1]) + '</span></li>'; }).join("") + '</ul>' +
+        '<div class="a9-chips" style="margin-top:0.5rem"><span>calculé le ' + dh(t.provenance.calculeLe) + '</span><span>' + t.provenance.version + '</span></div>' + actionsCrise(s, t) + '</div>';
+    });
+    return h;
+  }
+  function mesure(s) {
+    var m = D.mesure, conc = m.concernes.filter(function (c) { return admin() || ["kossi", "togble", "tokoin"].indexOf(c.dossierId) >= 0; });
+    var h = '<div class="a9-tools"><label>Mesure <select><option>' + esc(m.titre) + '</option></select></label><span class="a9-prov art">' + esc(m.texte) + '</span></div>';
+    h += '<div class="f188-kpis"><div class="wstat"><b>' + m.concernes.length + '</b><span>dossiers concernés, courriers prêts</span></div><div class="wstat"><b>' + f(m.total) + ' F</b><span>d\'acomptes reportés au 15/06/2027</span></div></div>';
+    h += table([{ t: "Dossier" }, { t: "Acompte", n: 1 }, { t: "Dû le" }, { t: "Reporté au" }, { t: "Courrier", nolab: 1 }], conc.map(function (c) {
+      var r = s.relu[c.dossierId];
+      return { c: [esc(c.dossier), f(c.montant) + " F", d(c.avant), d(c.apres), r ? '<span class="dc-badge ok">relu par ' + esc(r.par) + ', le ' + d(r.le) + '</span>' : '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)" data-a9-a="courrier" data-a9-id="' + c.dossierId + '">Relire le courrier</button>'] };
+    }), 0);
+    h += '<p class="f188-mute" style="margin:0">Non concernés : ' + m.nonConcernes.map(function (x) { return esc(x[0]) + " (" + esc(x[1]) + ")"; }).join(" ; ") + '. Règle ' + esc(m.regle) + ' · ' + esc(m.version) + ' · calculé le ' + dh(m.calculeLe) + '.</p>';
+    var c = conc.filter(function (x) { return x.dossierId === s.courrier; })[0];
+    if (c) {
+      h += '<div class="f188-card card-surface"><h4>Courrier à ' + esc(c.dossier) + ' <span class="a9-prov ia">IA · rédigé par le modèle de langage</span></h4><div class="a9-courrier a9-clair">' + D.courrier.map(function (x) {
+        return '<p>' + esc(x[0].replace("{montant}", f(c.montant))) + (x[1] ? '<span class="src">' + esc(x[1]) + '</span>' : '') + '</p>';
+      }).join("") + '<p>' + esc(moi()) + ', ' + esc(D.cabinet) + '</p></div><div class="a9-act" style="margin-top:0.7rem"><button class="btn btn-primary btn-sm" type="button" data-a9-a="relu" data-a9-id="' + c.dossierId + '">Marquer relu</button><span class="f188-mute">L\'envoi se fait depuis « Avec le client », par vous. L\'assistant n\'envoie rien.</span></div></div>';
+    }
+    return h;
+  }
+  function clair(s) {
+    var C = D.clair, h = '<div class="a9-tools"><label>Dossier <select data-a9-c="dossierClair"><option value="kossi"' + (s.dc !== "togble" ? " selected" : "") + '>Ets Kossi Distribution</option><option value="togble"' + (s.dc === "togble" ? " selected" : "") + '>Menuiserie Togblé</option></select></label>' +
+      '<div class="states-demo" role="tablist" aria-label="Rédaction (démo)" data-note>' + [["modele", "Avec le modèle de langage"], ["sans", "Sans modèle de langage"]].map(function (it) {
+        return '<button role="tab" type="button" data-a9-a="redac" data-a9-id="' + it[0] + '" aria-selected="' + (it[0] === s.redac) + '">' + it[1] + '</button>'; }).join("") + '</div></div>';
+    if (s.dc === "togble") return h + etat("empty", "info", "Le bilan en clair s'écrit sur une liasse validée", "Celle de 2025 de Menuiserie Togblé est en brouillon. Validez-la dans Bilan › Validation, puis revenez ici.", '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)" data-a9-goto="bilan">Ouvrir le Bilan</button>');
+    h += '<div class="f188-card card-surface a9-clair"><h4>Votre année 2024, en clair · ' + esc(C.dossier) + '</h4><p class="f188-mute" style="font-size:0.8rem">Écrit pour Komlan Kossi, dirigeant. Sur la ' + esc(C.liasse) + ' ; gabarit ' + C.gabarit + ', calculé le ' + dh(C.calculeLe) + '. Chaque chiffre renvoie à sa ligne de la liasse.</p>';
+    if (s.redac === "sans") h += notice("", "info", "Rédigé sans modèle de langage.", "Les phrases suivent un gabarit : elles sont plus sèches, les chiffres sont les mêmes.");
+    C.phrases.forEach(function (p) {
+      var txt = s.redac === "sans" && p[3] ? p[3] : p[0];
+      h += '<p>' + esc(txt) + '<span class="src">' + esc(p[1]) + '</span>' + (p[2] === "LANGAGE" && s.redac !== "sans" ? '<span class="ia">· IA</span>' : '') + '</p>';
+    });
+    if (s.vise) h += notice("ok", "ok", "Visé par " + esc(s.vise.par) + ", le " + dh(s.vise.le) + ".", s.remis ? "Remis dans l'espace de Komlan Kossi, le " + dh(s.remis.le) + " par " + esc(s.remis.par) + "." : "Prêt à remettre au dirigeant, ou à joindre au dossier pour la banque.");
+    h += '<div class="a9-act" style="margin-top:0.7rem">' + (!s.vise ? '<button class="btn btn-primary btn-sm" type="button" data-a9-a="viser">Relire et viser</button>' :
+      (!s.remis ? '<button class="btn btn-primary btn-sm" type="button" data-a9-a="remettre">Remettre au dirigeant</button>' : '') + '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)" data-a9-goto="dossiers">Joindre au dossier pour la banque</button>') +
+      '<span class="f188-mute">L\'assistant rédige ; le cabinet vise et remet.</span></div></div>';
+    return h;
+  }
+  function rendu182(s) {
+    var h = tete("", "Le mode crise : la trésorerie des 13 prochaines semaines, les dossiers fragiles, l'impact d'une mesure ; et le bilan expliqué au dirigeant.",
+      demo("État de la vue", [["servie", "Servie"], ["vide", "Vide"], ["chargement", "Chargement"], ["erreur", "Erreur"]], s.v));
+    h += onglets([["treso", "Trésorerie à 13 semaines"], ["fragiles", "Dossiers fragiles"], ["mesure", "Impact d'une mesure"], ["clair", "Bilan en langage clair"]], s.o);
+    if (s.v === "chargement") return h + chargement(7);
+    if (s.v === "erreur") return h + erreur({ treso: "La prévision de trésorerie", fragiles: "La liste des dossiers fragiles", mesure: "L'impact de la mesure", clair: "Le bilan en clair" }[s.o]);
+    if (s.v === "vide") return h + etat("empty", "vide", { treso: "Aucune prévision pour l'instant", fragiles: "Aucun dossier fragile", mesure: "Aucune mesure publiée", clair: "Aucune liasse validée" }[s.o],
+      { treso: "La prévision demande au moins 8 semaines de relevés bancaires ou mobile money importés dans un dossier.", fragiles: "Aucune règle ne signale de dossier aujourd'hui.", mesure: "Quand une mesure nouvelle est publiée au paquet fiscal, ses dossiers concernés et leurs courriers apparaissent ici.", clair: "Le bilan en clair s'écrit sur une liasse validée." }[s.o]);
+    return h + { treso: treso, fragiles: fragiles, mesure: mesure, clair: clair }[s.o](s);
+  }
+  function geste182(s, a, id) {
+    if (a === "voir") { s.sel = s.sel === id ? null : id; return; }
+    if (a === "preparer") { s.prep[id] = { par: moi(), le: maintenant() }; return; }
+    if (a === "courrier") { s.courrier = id; return; }
+    if (a === "relu") { s.relu[id] = { par: moi(), le: maintenant() }; s.courrier = null; return; }
+    if (a === "dossierClair") { s.dc = id; return; }
+    if (a === "viser") { s.vise = { par: moi(), le: maintenant() }; return; }
+    if (a === "remettre") { s.remis = { par: moi(), le: maintenant() }; return; }
+    if (a === "redac") { s.redac = id; return; }
+  }
+
+  /* ─────────── FE-183 · code NAEMA facultatif, consentement aux repères (P8, R6) ─────────── */
+  function rendu183(s) {
+    var R = D.reperes, sansNaema = s.v === "sansnaema", droit = s.v !== "sansdroit";
+    var h = tete('Repères de secteur <span class="dc-badge">facultatif</span>', "Rien ne bloque sans eux : la balance, la liasse et le dépôt se font.",
+      demo("Repères", [["donne", "Consentement donné"], ["nondemande", "Pas encore demandé"], ["retire", "Retiré"], ["sansnaema", "Sans code NAEMA"], ["sansdroit", "Sans le droit de modifier"], ["chargement", "Chargement"], ["erreur", "Erreur"]], s.v));
+    if (s.v === "chargement") return h + chargement(4);
+    if (s.v === "erreur") return h + erreur("L'état des repères");
+    var dis = droit ? "" : ' disabled title="Seuls l\'administrateur et le collaborateur en charge du dossier modifient sa configuration."';
+    h += '<div class="card-surface f188-card">';
+    h += '<div class="a9-row"><b>Code d\'activité (NAEMA)</b><div>' + (sansNaema ? '<p>Non renseigné. Sans lui, le dossier ne se range dans aucun secteur ; rien d\'autre ne change.</p><div class="a9-act"><button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)"' + dis + '>Ajouter le code</button></div>' :
+      '<p><b>' + R.naema.code + '</b> · ' + esc(R.naema.libelle) + '</p><p class="f188-mute">' + esc(R.naema.nomenclature) + ' · saisi le ' + d(R.naema.saisiLe) + ' par ' + esc(R.naema.saisiPar) + '</p><div class="a9-act"><button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)"' + dis + '>Modifier</button></div>') + '</div></div>';
+    var c = R.consentement, ce;
+    if (s.v === "nondemande") ce = '<p>Pas encore demandé. La case « repères sectoriels » s\'ajoute à la prochaine lettre de mission et dans l\'espace du dirigeant.</p><div class="a9-act"><button class="btn btn-primary btn-sm" type="button"' + dis + '>Le demander à Komlan Kossi</button></div>';
+    else if (s.v === "retire") ce = '<p><span class="dc-badge">Retiré</span> le ' + d(R.retire.le) + ' par ' + esc(R.retire.par) + '. Le dossier sort des repères au calcul suivant ; ce qui a déjà été publié n\'est pas recalculé.</p>';
+    else ce = '<p><span class="dc-badge ok">Donné</span> le ' + d(c.le) + ' par ' + esc(c.par) + ', ' + esc(c.ou) + '.</p><p class="f188-mute">' + esc(c.version) + ' · il peut le retirer à tout moment, depuis son espace.</p>';
+    h += '<div class="a9-row"><b>Accord de l\'entreprise</b><div>' + ce + '</div></div>';
+    h += '<div class="a9-row"><b>Votre cabinet</b><div><p>Contribue aux repères : ' + esc(R.cabinet.clause) + '.</p></div></div>';
+    var ind = R.indicateurs[0];
+    h += '<div class="a9-row"><b>Indicateurs du dossier</b><div><p>' + (sansNaema ? "Aucun indicateur gardé tant que le code d'activité n'est pas saisi." :
+      ind.gardes + " indicateurs gardés pour " + ind.exercice + " (" + esc(ind.balance) + "), calculés à chaque balance validée. Rien n'est affiché ici" + (s.v === "donne" || s.v === "sansdroit" ? "" : " et rien ne quitte votre instance sans l'accord de l'entreprise") + ".") +
+      '</p><p class="f188-mute">L\'écran « par rapport au secteur » viendra quand ' + esc(R.seuil) + ' le permettront.</p></div></div>';
+    h += '<div class="a9-row"><b>Ce que voit le dirigeant</b><div><div class="a9-mini" aria-label="Aperçu de l\'espace du dirigeant">' + barreMini() + '<div class="body"><b>Vos chiffres, sans votre nom</b><span>Ils servent à calculer des repères de secteur : où se situe votre entreprise par rapport aux entreprises de même activité. Vous pouvez retirer votre accord à tout moment.</span>' +
+      '<button type="button" class="pme-like" style="background:' + couleur() + '" disabled>' + (s.v === "retire" ? "Redonner mon accord" : s.v === "nondemande" ? "J'accepte" : "Retirer mon accord") + '</button></div></div></div></div>';
+    if (!droit) h += notice("warn", "ferme", "Vous ne pouvez pas modifier ce réglage.", "Seuls l'administrateur et le collaborateur en charge du dossier modifient sa configuration. Kofi Santos est en charge d'Ets Kossi Distribution.");
+    return h + '</div>';
+  }
+  function naemaWizard() {
+    return '<label>Code d\'activité NAEMA <span class="dc-tag low">Facultatif</span></label><input inputmode="numeric" placeholder="Ex. 4711" style="font-family:var(--font-mono)">' +
+      '<p class="dc-hint">Sans code, rien ne bloque. S\'il est saisi, Prospera garde les indicateurs du dossier à chaque balance validée, pour les repères de secteur : rien n\'est affiché, rien ne sort sans l\'accord de l\'entreprise.</p>';
+  }
+
+  /* ─────────── FE-102 amendée P7 · statut du paquet fiscal et garantie (R2) ─────────── */
+  function rendu102(s) {
+    var P = D.paquet;
+    var secs = P.sections.map(function (x) { var st = s.v === "valide" ? "VALIDE" : s.v === "nonvalide" ? "A_VALIDER" : x[1]; return [x[0], st, st === "VALIDE" ? (x[2] || "2026-12-10") : null]; });
+    var lib = { VALIDE: "Validé par un fiscaliste", PARTIEL: "Validé en partie par un fiscaliste", NON_VALIDE: "À valider par un fiscaliste", INCONNU: "Statut non lu" };
+    var g = s.v === "valide" ? "VALIDE" : s.v === "nonvalide" ? "NON_VALIDE" : s.v === "erreur" ? "INCONNU" : "PARTIEL";
+    var h = '<div class="a9-paq" role="group" aria-label="Statut du barème">';
+    if (s.v === "chargement") h += '<span class="f188-mute">Barème : lecture du statut du paquet…</span>';
+    else {
+      h += '<span>Barème : <b>' + esc(P.nom) + '</b> · <span style="font-family:var(--font-mono)">' + P.version + '</span></span><span class="a9-st ' + g + '">' + lib[g] + '</span>' +
+        (g === "VALIDE" ? '<span class="f188-mute">le 10/12/2026, par ' + esc(P.valideur) + '</span>' : '') +
+        (s.v !== "erreur" ? '<button class="btn btn-ghost btn-sm" type="button" data-a9-a="ouvrir" aria-expanded="' + !!s.ouvert + '">' + (s.ouvert ? "Masquer le détail" : "Voir le détail et la garantie") + '</button>' : '');
+    }
+    h += '<span class="grow" style="flex:1"></span>' + demo("Statut du paquet", [["partiel", "En partie"], ["valide", "Validé"], ["nonvalide", "À valider"], ["chargement", "Chargement"], ["erreur", "Erreur"]], s.v) + '</div>';
+    if (s.v === "erreur") return h + notice("ko", "erreur", "Le statut du paquet n'a pas pu être lu.", "Les montants restent affichés, sans garantie annoncée : rien ne dit qu'ils sont validés tant que le statut n'est pas lu.");
+    if (!s.ouvert || s.v === "chargement") return h;
+    h += '<div class="f188-grid2"><div class="card-surface f188-card"><h4>Les sections du paquet <span class="f188-mute" style="font-weight:400">version ' + P.version + ' · empreinte ' + P.condensat + '</span></h4>' +
+      (g !== "NON_VALIDE" ? '<p class="f188-mute" style="margin:0 0 0.4rem">Validées par ' + esc(P.valideur) + '.</p>' : '') +
+      table([{ t: "Section" }, { t: "Statut" }, { t: "Validée le" }], secs.map(function (x) {
+        return { c: [esc(x[0]), '<span class="a9-st ' + (x[1] === "VALIDE" ? "VALIDE" : "A_VALIDER") + '">' + (x[1] === "VALIDE" ? "validée" : "à valider") + '</span>', x[2] ? d(x[2]) : ""] };
+      }), 0) + '<p class="f188-mute" style="margin:0.5rem 0 0">Une validation vaut pour cette version : une mise à jour de la loi de finances repasse la section « à valider ».</p></div>';
+    h += '<div class="card-surface a9-garantie"><h4>La garantie Prospera <span class="f188-mute" style="font-weight:400">' + esc(P.garantie.version) + '</span></h4>' +
+      (g === "NON_VALIDE" ? '<p><b>Elle ne couvre pas encore ce paquet :</b> aucune section n\'est validée par un fiscaliste.</p>' : '<p>' + esc(P.garantie.texte) + '</p><p>Plafond : <b>' + (P.garantie.plafond ? esc(P.garantie.plafond) : "à définir au contrat") + '</b>.</p>') +
+      '<p style="margin-bottom:0">Ne sont pas couverts :</p><ul>' + P.garantie.exclus.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div></div>';
+    return h;
+  }
+
+  /* ─────────── FE-168 amendée P1 · l'espace de la PME au nom et aux couleurs du cabinet ─────────── */
+  function couleur() { var c = $("#brandCustom"); return c && c.value ? c.value : "#ff6633"; }
+  function initiales() { var l = $("#orgLogoImg"); return l && l.textContent.trim() ? l.textContent.trim() : "CD"; }
+  function logoHtml() {
+    var l = $("#orgLogoImg"), img = l && l.getAttribute("data-empty") === "false" ? l.style.backgroundImage : "";
+    return img && img !== "none" ? '<span class="a9-logo" style="background-image:' + img.replace(/"/g, "'") + ';background-size:cover"></span>' : '<span class="a9-logo">' + esc(initiales()) + '</span>';
+  }
+  function nomCabinet() { var n = $("#orgHeroName"); return n ? n.textContent.trim() : D.cabinet; }
+  function barreMini() { return '<div class="bar" style="background:' + couleur() + '">' + logoHtml() + '<b>' + esc(nomCabinet()) + '</b></div>'; }
+  function rendu168(s) {
+    var claire = s.v === "claire";
+    var h = '<div class="f188-head" style="margin-top:1rem"><div><h3>L\'espace de vos clients</h3><p>Vos clients voient votre nom, votre logo et votre couleur dans leur espace, sur leur téléphone. Prospera n\'y figure pas.</p></div>' +
+      demo("Habillage", [["normal", "Votre couleur"], ["claire", "Couleur trop claire"]], s.v) + '</div>';
+    h += '<div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start;margin-top:0.6rem"><div class="a9-mini" aria-label="Aperçu de l\'espace du dirigeant">' +
+      (claire ? '<div class="bar" style="background:#fde68a;color:#fff">' + logoHtml() + '<b>' + esc(nomCabinet()) + '</b></div>' : barreMini()) +
+      '<div class="body"><span>Bonjour Komlan. Le cabinet vous demande 2 pièces, avant le 18/12.</span><button type="button" class="pme-like" style="background:' + (claire ? "#fde68a" : couleur()) + '" disabled>Prendre en photo</button></div></div>' +
+      '<div style="flex:1 1 16rem;min-width:0;font-size:0.82rem;color:var(--muted-fg)">' +
+      (claire ? notice("ko", "erreur", "Cette couleur est trop claire pour un texte blanc.", "Le contraste serait de 1,4 pour 1 ; il en faut 4,5 pour 1. Choisissez une couleur plus foncée : l'ancienne est gardée.") :
+        '<p style="margin:0 0 0.4rem">La barre, les gros boutons et les liens de l\'espace prennent votre couleur. Sans logo, vos initiales sont utilisées.</p><p style="margin:0">Les messages, les rappels et les e-mails envoyés au dirigeant portent le nom du cabinet.</p>') + '</div></div>';
+    return h;
+  }
+
+  bloc("avalider", rendu181, { v: "servie", dec: {}, mod: {}, edit: null, mode: null, motif: null, valeur: "", msg: null, filtre: "" }, geste181);
+  bloc("veille", rendu182, { v: "servie", o: "treso", sel: "togble", prep: {}, relu: {}, courrier: null, dc: "kossi", redac: "modele", vise: null, remis: null }, function (s, a, id) {
+    if (a === "dossierClair") { s.dc = id; s.vise = null; s.remis = null; return; } geste182(s, a, id);
+  });
+  bloc("reperes", rendu183, { v: "donne" });
+  bloc("paquet", rendu102, { v: "partiel", ouvert: false }, function (s, a) { if (a === "ouvrir") s.ouvert = !s.ouvert; });
+  bloc("marque", rendu168, { v: "normal" });
+  $$('[data-a9="naema-wiz"]').forEach(function (r) { r.innerHTML = naemaWizard(); });
+  compte181();
+
+  document.addEventListener("click", function (ev) {
+    var g = ev.target.closest("[data-a9-goto]");
+    if (g) { var n = $('.nav-item[data-page="' + g.dataset.a9Goto + '"]'); if (n) n.click(); return; }
+    if (ev.target.closest("#roleSeg [data-role]")) setTimeout(function () { Object.keys(BLOCS).forEach(dessine); compte181(); }, 0);
+    if (ev.target.closest("[data-brand], [data-logo-trigger], #orgLogoBtn")) setTimeout(function () { dessine("marque"); dessine("reperes"); }, 0);
+  });
+  var cc = $("#brandCustom"); if (cc) cc.addEventListener("input", function () { dessine("marque"); dessine("reperes"); });
+
+  /* FE-168 (P1) : la barre du téléphone du dirigeant prend le nom, le logo et la couleur du cabinet. */
+  window.__lot9a = {
+    D: D,
+    etat: function (nom, v, o) { var b = BLOCS[nom]; if (!b) return; if (v) b.s.v = v; if (o) b.s.o = o; dessine(nom); },
+    stylePme: function () { return ' style="--primary:' + couleur() + '"'; },
+    barrePme: function () { return '<b>' + logoHtml() + '<span>' + esc(nomCabinet()) + '</span></b>'; },
+    couleurPme: couleur
+  };
 })();
 </script>
