@@ -197,6 +197,9 @@ def drc(paie):
     calc = paie['ref']['calc']
     taux = {b['code']: (b['emp'] + b['sal']) for b in calc['branches']}
     taux['amu'] = calc['amu']['emp'] + calc['amu']['sal']
+    # Mêmes taux que le paquet de paie-service (paquet-fiscal-togo-2026.json, cnss.branches et cnss.amu) : décret
+    # n° 2012-038/PR pour RP, PF et PV ; décret n° 2023-096/PR, art. 14 pour l'AMU (texte intégral non relu :
+    # « taux à confirmer (STORY-1267) » à l'écran).
     # Taux en dixièmes de pour cent : 20 = 2 %, 165 = 16,5 %.
     assert taux == {'prestationsFamilialesMaternite': 30, 'risquesProfessionnels': 20, 'pensions': 165, 'amu': 100}
     kossi = [c for c in paie['clients'] if c['id'] == 'kossi'][0]
