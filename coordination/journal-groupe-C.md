@@ -309,6 +309,11 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ A (2026-12-15, FE-118, front) : deux e2e rouges sur `dev`** — `e2e/dossier-axes-dates.spec.ts:267` et `:294`
+  échouent sur `origin/dev` `9f7b05e` (et à l'identique sur la PR #98) : `getByLabel('Régime fiscal')` résout deux
+  éléments, la section « Régime fiscal particulier » de FE-118 et le `<select>` des axes. Prouvé le 15/12 au poste (PR #98,
+  commentaire « Preuves locales »). Rien de C dans ces specs.
+
 - **→ B (2026-12-15, STORY-1267) : le référentiel social publié par la console (AP-53)** — (1) auth-service : le droit
   de plateforme `referentiel-social:publier` dans `perms[]`, donné comme les deux de auth #72 (`PLATFORM_ADMIN`) ; recopie
   de `permission.enum.ts` (kyc, catalogue, admin-panel) ; (2) le BFF `admin-panel` relaie les six routes de
@@ -662,6 +667,13 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← A (15/12, STORY-1231, cliché dossier du front) — servie** (`prospera-frontend-expert-comptable` #98, `dev`
+  `e2da40e`) : cliché `dossier` recopié depuis dossier-service `dev` `f90100f` (EBNL, `familleEbnl`, cinq formes,
+  `SYCEBNL`, refus `FAMILLE_EBNL_*`, `FORME_JURIDIQUE_INCOMPATIBLE`) ; `auth` et `catalog`, rouges eux aussi, recopiés ;
+  `gen:api -- --verifier-services` 11/11. Front : EBNL et ses formes libellés (`LIBELLE_FAMILLE_EBNL`, EBNL → SYCEBNL),
+  **non proposés** par l'assistant de création avant FE-180 ; l'OCR ne lit plus une forme d'EBNL comme `SA`. Annonce
+  « ⚠ Communs » #1446.
+
 - **← D 1184 partie 2 (09/12) : l'état du dernier lien d'acceptation dans `vueMission` — servie** (suite de
   STORY-1089, `prospera-cabinet-service` #14, `dev` `d8776e8`) : `lien: { statut, expireLe } | null` sur toutes les vues
   de `MissionsService`, de dossier comme de prospect ; un lien échu reste `ACTIF` (l'échéance se lit dans `expireLe`) ;
@@ -735,7 +747,7 @@ seulement.
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
 - **2026-12-15, demande de A (STORY-1231 au front) — `prospera-frontend-expert-comptable`, annoncé AVANT la fusion
-  (PR #98, branche `c-ebnl-cliche-dossier`).** Fichiers communs : les clichés `src/types/api/openapi/{dossier,auth,catalog}.json`
+  (PR #98, branche `c-ebnl-cliche-dossier`) — fusionné : #98 `e2da40e`, conforme à l'annonce.** Fichiers communs : les clichés `src/types/api/openapi/{dossier,auth,catalog}.json`
   recopiés à l'octet depuis `openapi.json` des services en `dev` (dossier-service `f90100f`, FE-118 compris) et leurs types
   générés `src/types/api/{dossier,auth,catalog}.ts`. `auth` et `catalog` étaient aussi rouges sur `origin/dev` (ajouts seuls,
   aucun code du front touché) ; les huit autres clichés ne bougent pas ; `package.json` inchangé. Code : `features/dossiers`
