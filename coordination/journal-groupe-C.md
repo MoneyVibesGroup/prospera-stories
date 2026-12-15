@@ -6,7 +6,7 @@
 
 - **Plan des lots 9 et 10 (08/12, décisions de l'utilisateur) : `coordination/PLAN-LOT-9-2026-12-08.md`** — l'expert-comptable 1.0 complète vers le 15/01 : lot 9 jusqu'au 21/12 (recette intermédiaire 1244 et revue de la date le 18-19/12), lot 10 du 04/01 (recette finale 1283 les 13-14/01, verdict le 15/01). C : FE-179, PRA-07 → 09, PRA-11, FE-188, SYCEBNL (1230 → 1238, 1262 → 1264, FE-189), console (1265 → 1267), remparts (1239 amendée, 1240, 1241, 1243, 1169), écrans (FE-032, 033, 091, 180, 144, 145, 152 → 156). 1242 (P2) hors 1.0. Arrêts : 11/12 et 16/12 (maquettes), modèle de langage avant le 14/12. Lancement par l'utilisateur.
 - **STORY-1232 (lot 9 n° 10, EPIC-284, 8 pts) — DONE le 15/12 : bilan-service #221, `dev` `70c1893`** (docs #1442 et
-  #__DOCS__). Ce sont les états des associations sous SYCEBNL : un TFT direct reconstitué des balances, 45 notes et les
+  #1457). Ce sont les états des associations sous SYCEBNL : un TFT direct reconstitué des balances, 45 notes et les
   contrôles existants. Le paquet d'états `etats-sycebnl-associations@1.0` est composé sur `sycebnl@1.0`, inchangé. Le refus
   `409 ETATS_EBNL_NON_SERVIS` est publié (« ⚠ Contrats »). Q-PO-1232-1 et 1232-2 sont appliquées par défaut. Rien n'est
   demandé à B ni à D ; → A : FE-180 (porté par C). Débloque 1233, 1234, 1237, FE-180.
