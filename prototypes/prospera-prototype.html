@@ -7254,6 +7254,8 @@
             </div>
           </div>
         </header>
+        <!-- FE-188 · FE-179 et PRA-07 : les bandeaux des modules, rendus par la coque seule, sous la barre haute. -->
+        <section class="cq-zone" id="appZone" aria-label="Avertissements" hidden></section>
 
         <main class="content">
           <div class="content-inner">
@@ -7384,6 +7386,7 @@
                     <button role="tab" data-mods="none" aria-selected="false">Rien d'activé</button>
                     <button role="tab" data-mods="all" aria-selected="false">Tout ouvert</button>
                   </div>
+                  <div data-f188-etat data-note></div>
                 </div>
 
                 <div class="mod-grid" id="modGrid">
@@ -8104,6 +8107,7 @@
                 <button type="button" role="tab" aria-selected="false" data-plan-goto="regles">Règles d’affectation</button>
                 <button type="button" role="tab" aria-selected="true">Catalogue</button>
               </div>
+              <div class="f188" data-f188="missions" style="margin-top:1rem"></div>
               <div data-mis-root data-mis-cat style="margin-top:1rem"></div>
               <div data-tps-root data-tft-root data-tft-taux style="margin-top:1rem"></div>
               <div class="dc-note" data-note><b>FE-144 · catalogue.</b> Créer, modifier, retirer une prestation (AC-2) ; une prestation déjà facturée ne se supprime pas (pas de bouton « Supprimer », seulement « Retirer », qui la cache des nouvelles missions et la garde sur les factures émises). Un forfait se facture une fois, un abonnement à chaque période, un volume à l’unité. Le prix et la TVA d’une mission sont une <b>copie</b> prise à la composition : changer le catalogue ne touche pas une lettre signée. Réglages : abonnement en brouillon ou émis directement (AC-3), compte d’encaissement choisi <b>parmi les comptes du cabinet seulement</b> (aucun compte de Money Vibes n’est proposé). Droit <code>missions:catalogue:gerer</code> (associé) ; le collaborateur ne voit pas cette page (comme le profil du cabinet) mais compose ses missions depuis ce catalogue. Contrat à confirmer (voir l’onglet « Mission et factures » d’un dossier, notes de conception).</div>
@@ -8111,6 +8115,7 @@
 
             <!-- ================== LOT 8 · FE-144 · Facturation des clients ================== -->
             <section class="page" data-page="honoraires" hidden>
+              <div class="f188" data-f188="compteur" style="margin-bottom:1rem"></div>
               <div data-mis-root data-mis-fac></div>
               <div class="dc-note" data-note><b>FE-144 · facturation des clients.</b> Vue par client et totale : facturé, encaissé, reste dû, en retard, crédit (AC-4). Distincte de <code>/billing</code> (« Abonnement » : ce que le cabinet paie à Prospera). Un seul bouton par situation : « Tout émettre » (lot en un clic, numéros attribués à la suite), « Saisir un paiement » (<b>un seul montant</b> : l’écran répartit sur les factures, la plus ancienne d’abord), « Faire un avoir » (toute la facture, ou une partie par un seul montant HT). Le banc d’essai est dans les notes de conception de l’onglet « Mission et factures » d’un dossier.
                   <div class="dp-rig" style="margin-top:0.5rem"><b>Pour la démonstration.</b> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="neuf">Remettre à neuf</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="retard">Voir les retards</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="dix">Émettre dix factures d’un coup</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="ferme">Module non ouvert (bascule)</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="collab">Rôle collaborateur</button> <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="associe">Rôle associé</button></div></div>
@@ -9459,6 +9464,7 @@
               <!-- ═════ LOT 8 · FE-145 · PAIE DU MOIS (fiche dossier) ═════ -->
               <div class="plan-wrap" data-dc-tabpanel="paie" hidden>
                 <div data-pai-root data-pai-dos></div>
+                <div class="f188" data-f188="drc" style="margin-top:1rem"></div>
                 <script type="application/json" id="paieData">{"auj":"2026-11-29","cabinet":"Cabinet Diallo & Associés","ref":{"version":"social-tg@2026.1","provisoire":true,"statutPaquet":"a-valider-par-expert","paquetSha":"8da471cc68cc","paquetCommit":"31dd81f","empreinte":"935224cc35eee8b7","calc":{"smig":52500,"plafond":null,"branches":[{"code":"prestationsFamilialesMaternite","emp":30,"sal":0},{"code":"risquesProfessionnels","emp":20,"sal":0},{"code":"pensions","emp":125,"sal":40}],"amu":{"emp":50,"sal":50},"retraiteLimite":60,"forfait":{"taux":280,"max":10000000},"famille":{"montant":10000,"max":6},"bareme":[{"de":0,"a":900000,"taux":0},{"de":900001,"a":3000000,"taux":30},{"de":3000001,"a":6000000,"taux":100},{"de":6000001,"a":9000000,"taux":150},{"de":9000001,"a":12000000,"taux":200},{"de":12000001,"a":15000000,"taux":250},{"de":15000001,"a":20000000,"taux":300},{"de":20000001,"a":null,"taux":350}],"jourLimite":15},"items":[{"code":"cnss-pf","nom":"le taux des prestations familiales et de maternité","genre":"m","lib":"CNSS — prestations familiales et maternité","valeur":"3 % employeur · 0 % salarié","source":"décret n° 2012-038/PR (taux et ventilation par branche)","date":"taux communiqués le 19/07/2026, textes le 24/11/2026 ; à relire sur les textes","etat":"PUBLIE"},{"code":"cnss-rp","nom":"le taux des risques professionnels","genre":"m","lib":"CNSS — risques professionnels","valeur":"2 % employeur · 0 % salarié","source":"décret n° 2012-038/PR (taux et ventilation par branche)","date":"taux communiqués le 19/07/2026, textes le 24/11/2026 ; à relire sur les textes","etat":"PUBLIE"},{"code":"cnss-pensions","nom":"le taux des pensions (retraite)","genre":"m","lib":"CNSS — pensions (retraite)","valeur":"12,5 % employeur · 4 % salarié","source":"décret n° 2012-038/PR (taux et ventilation par branche)","date":"taux communiqués le 19/07/2026, textes le 24/11/2026 ; à relire sur les textes","etat":"PUBLIE"},{"code":"plafond","nom":"le plafond des cotisations","genre":"m","lib":"CNSS — plafond","valeur":"aucun plafond : les cotisations portent sur toute la rémunération","source":"aucun plafond : les cotisations s'appliquent a l'integralite des remunerations (communique par l'utilisateur le 2026-11-24)","date":"communiqué le 24/11/2026 ; aucun texte cité","etat":"PUBLIE"},{"code":"amu","nom":"le taux de l’assurance maladie universelle (AMU)","genre":"m","lib":"AMU — assurance maladie universelle","valeur":"5 % employeur · 5 % salarié, sur le brut","source":"decret n° 2023-096/PR","date":"en vigueur depuis le 01/01/2024","etat":"PUBLIE"},{"code":"smig","nom":"le SMIG","genre":"m","lib":"SMIG","valeur":"52 500 FCFA par mois (302,89 FCFA l’heure)","source":"arrete n° 3790/MFPTDS/DGT du 31 decembre 2022 (abroge l'arrete n° 009/2012, 35 000 FCFA) ; vaut aussi pour le SMAG","date":"en vigueur depuis le 01/01/2023","etat":"PUBLIE"},{"code":"bareme","nom":"le barème de la retenue d’impôt sur les salaires","genre":"m","lib":"Barème de l’impôt sur les salaires","valeur":"8 tranches par an : 0 % jusqu’à 900 000, puis 3 %, 10 %, 15 %, 20 %, 25 %, 30 % et 35 % au-delà de 20 000 000","source":"CGI Art. 74 (CGI OTR 2025, loi de finances 2023)","date":"relu dans le texte le 24/11/2026","etat":"PUBLIE"},{"code":"forfait","nom":"l’abattement de 28 %","genre":"m","lib":"Abattement forfaitaire","valeur":"28 % du revenu, sur 10 000 000 par an au plus","source":"CGI Art. 26, dernier alinéa (CGI OTR 2025, loi de finances 2023)","date":"relu dans le texte le 24/11/2026","etat":"PUBLIE"},{"code":"retraite","nom":"la déduction de la retraite obligatoire","genre":"f","lib":"Déduction de la retraite obligatoire","valeur":"la part salariale des pensions se déduit, dans la limite de 6 % du brut","source":"CGI Art. 26, 1° (CGI OTR 2025, loi de finances 2023)","date":"relu dans le texte le 24/11/2026","etat":"PUBLIE"},{"code":"amu-deduction","nom":"la déduction des cotisations sociales et maladie","genre":"f","lib":"Déduction des cotisations sociales et maladie","valeur":"la part salariale de l’AMU se déduit du brut avant l’impôt","source":"CGI Art. 26, 2° (CGI OTR 2025, loi de finances 2023)","date":"relu dans le texte le 24/11/2026","etat":"PUBLIE"},{"code":"famille","nom":"la déduction des charges de famille","genre":"f","lib":"Charges de famille","valeur":"10 000 FCFA par personne à charge et par mois, 6 personnes au plus","source":"CGI Art. 72 et 73 (CGI OTR 2025, loi de finances 2023)","date":"relu dans le texte le 24/11/2026","etat":"PUBLIE"},{"code":"retenue-mois","nom":"la méthode de la retenue du mois","genre":"f","lib":"Retenue d’impôt du mois (méthode)","valeur":"l’impôt de l’année sur douze mois de ce salaire, divisé par 12, arrondi au franc inférieur","source":"décision D-348-7 de prospera-fiscal-service ; LPF Art. 26 (retenue à chaque paiement)","date":"méthode du service fiscal, à confirmer par le fiscaliste","etat":"PUBLIE"},{"code":"echeance","nom":"la date de versement","genre":"f","lib":"Date de versement","valeur":"avant le 15 du mois suivant, pour les cotisations comme pour la retenue d’impôt","source":"décret n° 2023-097/PR (AMU) ; LPF Art. 27 (retenue d’impôt) ; même date retenue pour les trois branches","date":"à confirmer pour les trois branches","etat":"PUBLIE"},{"code":"hs","nom":"le taux de majoration des heures supplémentaires","genre":"m","lib":"Majorations des heures supplémentaires","valeur":"à compléter","source":null,"date":null,"etat":"A_COMPLETER"},{"code":"duree","nom":"la durée légale du travail","genre":"f","lib":"Durée légale du travail","valeur":"à compléter","source":null,"date":null,"etat":"A_COMPLETER"}],"besoinsParDefaut":["cnss-pf","cnss-rp","cnss-pensions","plafond","amu","smig","bareme","forfait","retraite","amu-deduction","famille","retenue-mois"],"besoinsHs":["hs","duree"]},"clients":[{"id":"kossi","nom":"Ets Kossi Distribution","code":"KOSSI","salaries":[{"id":"K1","matricule":"K-001","nom":"Yao Dossou","poste":"Vendeur","categorie":"Employé","contrat":"CDI","entree":"2023-02-01","sortie":null,"base":85000,"charges":1,"mode":"VIREMENT","tel":"+228 90 •• •• 12","cnss":"1180234791"},{"id":"K2","matricule":"K-002","nom":"Mawuli Agbéko","poste":"Responsable des ventes","categorie":"Cadre","contrat":"CDI","entree":"2021-09-01","sortie":null,"base":650000,"charges":2,"mode":"VIREMENT","tel":"+228 91 •• •• 38","cnss":"1170965402"},{"id":"K3","matricule":"K-003","nom":"Ablavi Tchalla","poste":"Comptable","categorie":"Employé","contrat":"CDI","entree":"2022-06-15","sortie":null,"base":180000,"charges":1,"mode":"VIREMENT","tel":"+228 92 •• •• 74","cnss":"1180551936"},{"id":"K4","matricule":"K-004","nom":"Kodjo Amegah","poste":"Chauffeur-livreur","categorie":"Employé","contrat":"CDI","entree":"2020-01-06","sortie":"2026-11-20","base":95000,"charges":3,"mode":"MOBILE_MONEY","tel":"+228 93 •• •• 05","cnss":"1160310288"},{"id":"K5","matricule":"K-005","nom":"Essi Kpodar","poste":"Caissière","categorie":"Employé","contrat":"CDD","entree":"2026-03-02","sortie":null,"base":70000,"charges":0,"mode":"MOBILE_MONEY","tel":"+228 98 •• •• 51","cnss":"1190742655"},{"id":"K6","matricule":"K-006","nom":"Afi Lawson","poste":"Aide-magasinier","categorie":"Employé","contrat":"CDI","entree":"2024-03-01","sortie":null,"base":52500,"charges":0,"mode":"ESPECES","tel":"+228 99 •• •• 26","cnss":"1190128843"},{"id":"K7","matricule":"K-007","nom":"Dovi Mensah","poste":"Vendeur","categorie":"Employé","contrat":"CDI","entree":"2026-11-16","sortie":null,"base":120000,"charges":1,"mode":"VIREMENT","tel":"+228 90 •• •• 69","cnss":"1190877320"}],"periodes":{"2026-09":{"etat":"CLOTUREE","cloturePar":"Awa Diallo","clotureLe":"2026-10-02T16:40","elements":[{"id":"E001","sal":"K1","type":"prime","libelle":"Prime de transport","montant":15000,"heures":0,"chaqueMois":true,"origine":"SAISI"},{"id":"E002","sal":"K2","type":"prime","libelle":"Prime de responsabilité","montant":50000,"heures":0,"chaqueMois":true,"origine":"SAISI"}],"bulletins":[{"base":85000,"absence":0,"primes":15000,"rappels":0,"avantage":0,"brut":100000,"cotisable":100000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":3000,"sal":0},{"code":"risquesProfessionnels","emp":2000,"sal":0},{"code":"pensions","emp":12500,"sal":4000}],"amu":{"emp":5000,"sal":5000},"totSal":9000,"totEmp":22500,"irpp":{"brutAnnualise":1200000,"revenuNetImposable":666000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":91000,"cout":122500,"sal":"K1","matricule":"K-001","nom":"Yao Dossou","jours":30,"sur":30,"personnes":1,"num":"BUL-2026-09-KOSSI-0001","empreinte":"b858237c8d4573bd"},{"base":650000,"absence":0,"primes":50000,"rappels":0,"avantage":0,"brut":700000,"cotisable":700000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":21000,"sal":0},{"code":"risquesProfessionnels","emp":14000,"sal":0},{"code":"pensions","emp":87500,"sal":28000}],"amu":{"emp":35000,"sal":35000},"totSal":63000,"totEmp":157500,"irpp":{"brutAnnualise":8400000,"revenuNetImposable":5263000,"impotAnnuel":289300,"retenue":24108},"avance":0,"retenue":0,"net":612892,"cout":857500,"sal":"K2","matricule":"K-002","nom":"Mawuli Agbéko","jours":30,"sur":30,"personnes":2,"num":"BUL-2026-09-KOSSI-0002","empreinte":"b3a30c186f023999"},{"base":180000,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":180000,"cotisable":180000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":5400,"sal":0},{"code":"risquesProfessionnels","emp":3600,"sal":0},{"code":"pensions","emp":22500,"sal":7200}],"amu":{"emp":9000,"sal":9000},"totSal":16200,"totEmp":40500,"irpp":{"brutAnnualise":2160000,"revenuNetImposable":1295000,"impotAnnuel":11850,"retenue":987},"avance":0,"retenue":0,"net":162813,"cout":220500,"sal":"K3","matricule":"K-003","nom":"Ablavi Tchalla","jours":30,"sur":30,"personnes":1,"num":"BUL-2026-09-KOSSI-0003","empreinte":"acffcea6e3a85606"},{"base":95000,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":95000,"cotisable":95000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":2850,"sal":0},{"code":"risquesProfessionnels","emp":1900,"sal":0},{"code":"pensions","emp":11875,"sal":3800}],"amu":{"emp":4750,"sal":4750},"totSal":8550,"totEmp":21375,"irpp":{"brutAnnualise":1140000,"revenuNetImposable":386000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":86450,"cout":116375,"sal":"K4","matricule":"K-004","nom":"Kodjo Amegah","jours":30,"sur":30,"personnes":3,"num":"BUL-2026-09-KOSSI-0004","empreinte":"e4a3f072e6dea2ae"},{"base":70000,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":70000,"cotisable":70000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":2100,"sal":0},{"code":"risquesProfessionnels","emp":1400,"sal":0},{"code":"pensions","emp":8750,"sal":2800}],"amu":{"emp":3500,"sal":3500},"totSal":6300,"totEmp":15750,"irpp":{"brutAnnualise":840000,"revenuNetImposable":550000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":63700,"cout":85750,"sal":"K5","matricule":"K-005","nom":"Essi Kpodar","jours":30,"sur":30,"personnes":0,"num":"BUL-2026-09-KOSSI-0005","empreinte":"95114d551c04d9ef"},{"base":52500,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":52500,"cotisable":52500,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":1575,"sal":0},{"code":"risquesProfessionnels","emp":1050,"sal":0},{"code":"pensions","emp":6563,"sal":2100}],"amu":{"emp":2625,"sal":2625},"totSal":4725,"totEmp":11813,"irpp":{"brutAnnualise":630000,"revenuNetImposable":412000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":47775,"cout":64313,"sal":"K6","matricule":"K-006","nom":"Afi Lawson","jours":30,"sur":30,"personnes":0,"num":"BUL-2026-09-KOSSI-0006","empreinte":"68653f82477d71af"}],"livre":{"brut":1197500,"cotSal":107775,"impot":25095,"retenues":0,"net":1064630,"cotEmp":269438,"cout":1466938,"nb":6},"fiscal":[{"beneficiaireId":"BEN-a32cdeb53de1","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-09","montants":{"salaireDeBase":85000,"primes":15000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":1},{"beneficiaireId":"BEN-158e3a0d9485","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-09","montants":{"salaireDeBase":650000,"primes":50000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":2},{"beneficiaireId":"BEN-432561f7033c","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-09","montants":{"salaireDeBase":180000,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":1},{"beneficiaireId":"BEN-330fe050164f","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-09","montants":{"salaireDeBase":95000,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":3},{"beneficiaireId":"BEN-2adb371ce2f2","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-09","montants":{"salaireDeBase":70000,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":0},{"beneficiaireId":"BEN-a42b709dbeb6","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-09","montants":{"salaireDeBase":52500,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":0}],"ref":"social-tg@2026.1","echeance":"2026-10-15"},"2026-10":{"etat":"CLOTUREE","cloturePar":"Awa Diallo","clotureLe":"2026-11-03T11:15","elements":[{"id":"E003","sal":"K1","type":"prime","libelle":"Prime de transport","montant":15000,"heures":0,"chaqueMois":true,"origine":"SAISI"},{"id":"E004","sal":"K2","type":"prime","libelle":"Prime de responsabilité","montant":50000,"heures":0,"chaqueMois":true,"origine":"SAISI"},{"id":"E005","sal":"K5","type":"prime","libelle":"Prime de rendement","montant":20000,"heures":0,"chaqueMois":false,"origine":"SAISI"},{"id":"E006","sal":"K6","type":"avance","libelle":"Avance à retenir","montant":10000,"heures":0,"chaqueMois":false,"origine":"SAISI"}],"bulletins":[{"base":85000,"absence":0,"primes":15000,"rappels":0,"avantage":0,"brut":100000,"cotisable":100000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":3000,"sal":0},{"code":"risquesProfessionnels","emp":2000,"sal":0},{"code":"pensions","emp":12500,"sal":4000}],"amu":{"emp":5000,"sal":5000},"totSal":9000,"totEmp":22500,"irpp":{"brutAnnualise":1200000,"revenuNetImposable":666000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":91000,"cout":122500,"sal":"K1","matricule":"K-001","nom":"Yao Dossou","jours":31,"sur":31,"personnes":1,"num":"BUL-2026-10-KOSSI-0001","empreinte":"c02a4c07b6d8d218"},{"base":650000,"absence":0,"primes":50000,"rappels":0,"avantage":0,"brut":700000,"cotisable":700000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":21000,"sal":0},{"code":"risquesProfessionnels","emp":14000,"sal":0},{"code":"pensions","emp":87500,"sal":28000}],"amu":{"emp":35000,"sal":35000},"totSal":63000,"totEmp":157500,"irpp":{"brutAnnualise":8400000,"revenuNetImposable":5263000,"impotAnnuel":289300,"retenue":24108},"avance":0,"retenue":0,"net":612892,"cout":857500,"sal":"K2","matricule":"K-002","nom":"Mawuli Agbéko","jours":31,"sur":31,"personnes":2,"num":"BUL-2026-10-KOSSI-0002","empreinte":"b69d29723f8551af"},{"base":180000,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":180000,"cotisable":180000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":5400,"sal":0},{"code":"risquesProfessionnels","emp":3600,"sal":0},{"code":"pensions","emp":22500,"sal":7200}],"amu":{"emp":9000,"sal":9000},"totSal":16200,"totEmp":40500,"irpp":{"brutAnnualise":2160000,"revenuNetImposable":1295000,"impotAnnuel":11850,"retenue":987},"avance":0,"retenue":0,"net":162813,"cout":220500,"sal":"K3","matricule":"K-003","nom":"Ablavi Tchalla","jours":31,"sur":31,"personnes":1,"num":"BUL-2026-10-KOSSI-0003","empreinte":"e2c543d49d2afb52"},{"base":95000,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":95000,"cotisable":95000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":2850,"sal":0},{"code":"risquesProfessionnels","emp":1900,"sal":0},{"code":"pensions","emp":11875,"sal":3800}],"amu":{"emp":4750,"sal":4750},"totSal":8550,"totEmp":21375,"irpp":{"brutAnnualise":1140000,"revenuNetImposable":386000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":86450,"cout":116375,"sal":"K4","matricule":"K-004","nom":"Kodjo Amegah","jours":31,"sur":31,"personnes":3,"num":"BUL-2026-10-KOSSI-0004","empreinte":"8bb1147d242bfbfc"},{"base":70000,"absence":0,"primes":20000,"rappels":0,"avantage":0,"brut":90000,"cotisable":90000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":2700,"sal":0},{"code":"risquesProfessionnels","emp":1800,"sal":0},{"code":"pensions","emp":11250,"sal":3600}],"amu":{"emp":4500,"sal":4500},"totSal":8100,"totEmp":20250,"irpp":{"brutAnnualise":1080000,"revenuNetImposable":707000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":81900,"cout":110250,"sal":"K5","matricule":"K-005","nom":"Essi Kpodar","jours":31,"sur":31,"personnes":0,"num":"BUL-2026-10-KOSSI-0005","empreinte":"9657daf09754e69b"},{"base":52500,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":52500,"cotisable":52500,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":1575,"sal":0},{"code":"risquesProfessionnels","emp":1050,"sal":0},{"code":"pensions","emp":6563,"sal":2100}],"amu":{"emp":2625,"sal":2625},"totSal":4725,"totEmp":11813,"irpp":{"brutAnnualise":630000,"revenuNetImposable":412000,"impotAnnuel":0,"retenue":0},"avance":10000,"retenue":0,"net":37775,"cout":64313,"sal":"K6","matricule":"K-006","nom":"Afi Lawson","jours":31,"sur":31,"personnes":0,"num":"BUL-2026-10-KOSSI-0006","empreinte":"cf9f81acaf320310"}],"livre":{"brut":1217500,"cotSal":109575,"impot":25095,"retenues":10000,"net":1072830,"cotEmp":273938,"cout":1491438,"nb":6},"fiscal":[{"beneficiaireId":"BEN-a32cdeb53de1","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-10","montants":{"salaireDeBase":85000,"primes":15000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":1},{"beneficiaireId":"BEN-158e3a0d9485","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-10","montants":{"salaireDeBase":650000,"primes":50000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":2},{"beneficiaireId":"BEN-432561f7033c","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-10","montants":{"salaireDeBase":180000,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":1},{"beneficiaireId":"BEN-330fe050164f","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-10","montants":{"salaireDeBase":95000,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":3},{"beneficiaireId":"BEN-2adb371ce2f2","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-10","montants":{"salaireDeBase":70000,"primes":20000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":0},{"beneficiaireId":"BEN-a42b709dbeb6","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-KOSSI-2026-10","montants":{"salaireDeBase":52500,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":0}],"ref":"social-tg@2026.1","echeance":"2026-11-15"}}},{"id":"golfe","nom":"Pharmacie du Golfe","code":"GOLFE","salaries":[{"id":"G1","matricule":"G-001","nom":"Séna Dagadzi","poste":"Pharmacien adjoint","categorie":"Cadre","contrat":"CDI","entree":"2024-08-01","sortie":null,"base":450000,"charges":1,"mode":"VIREMENT","tel":"+228 91 •• •• 17","cnss":"1190456128"},{"id":"G2","matricule":"G-002","nom":"Efua Ayivi","poste":"Préparatrice en pharmacie","categorie":"Employé","contrat":"CDI","entree":"2025-02-03","sortie":null,"base":120000,"charges":2,"mode":"VIREMENT","tel":"+228 92 •• •• 83","cnss":"1190662374"},{"id":"G3","matricule":"G-003","nom":"Yawo Adzaho","poste":"Agent d’entretien","categorie":"Employé","contrat":"CDI","entree":"2025-09-01","sortie":null,"base":52500,"charges":0,"mode":"ESPECES","tel":"+228 99 •• •• 40","cnss":"1190921057"}],"periodes":{"2026-09":{"etat":"CLOTUREE","cloturePar":"Awa Diallo","clotureLe":"2026-10-03T10:05","elements":[{"id":"E007","sal":"G1","type":"prime","libelle":"Prime de garde","montant":30000,"heures":0,"chaqueMois":true,"origine":"SAISI"}],"bulletins":[{"base":450000,"absence":0,"primes":30000,"rappels":0,"avantage":0,"brut":480000,"cotisable":480000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":14400,"sal":0},{"code":"risquesProfessionnels","emp":9600,"sal":0},{"code":"pensions","emp":60000,"sal":19200}],"amu":{"emp":24000,"sal":24000},"totSal":43200,"totEmp":108000,"irpp":{"brutAnnualise":5760000,"revenuNetImposable":3653000,"impotAnnuel":128300,"retenue":10691},"avance":0,"retenue":0,"net":426109,"cout":588000,"sal":"G1","matricule":"G-001","nom":"Séna Dagadzi","jours":30,"sur":30,"personnes":1,"num":"BUL-2026-09-GOLFE-0001","empreinte":"cb51510bd052e832"},{"base":120000,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":120000,"cotisable":120000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":3600,"sal":0},{"code":"risquesProfessionnels","emp":2400,"sal":0},{"code":"pensions","emp":15000,"sal":4800}],"amu":{"emp":6000,"sal":6000},"totSal":10800,"totEmp":27000,"irpp":{"brutAnnualise":1440000,"revenuNetImposable":703000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":109200,"cout":147000,"sal":"G2","matricule":"G-002","nom":"Efua Ayivi","jours":30,"sur":30,"personnes":2,"num":"BUL-2026-09-GOLFE-0002","empreinte":"343f17968346659f"},{"base":52500,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":52500,"cotisable":52500,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":1575,"sal":0},{"code":"risquesProfessionnels","emp":1050,"sal":0},{"code":"pensions","emp":6563,"sal":2100}],"amu":{"emp":2625,"sal":2625},"totSal":4725,"totEmp":11813,"irpp":{"brutAnnualise":630000,"revenuNetImposable":412000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":47775,"cout":64313,"sal":"G3","matricule":"G-003","nom":"Yawo Adzaho","jours":30,"sur":30,"personnes":0,"num":"BUL-2026-09-GOLFE-0003","empreinte":"64df76ab25f12b09"}],"livre":{"brut":652500,"cotSal":58725,"impot":10691,"retenues":0,"net":583084,"cotEmp":146813,"cout":799313,"nb":3},"fiscal":[{"beneficiaireId":"BEN-38d997e610fd","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-GOLFE-2026-09","montants":{"salaireDeBase":450000,"primes":30000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":1},{"beneficiaireId":"BEN-5908cd24e514","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-GOLFE-2026-09","montants":{"salaireDeBase":120000,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":2},{"beneficiaireId":"BEN-9707961bfca2","type":"SALARIE","periode":"2026-09","source":"IMPORT","referencePaie":"PAIE-GOLFE-2026-09","montants":{"salaireDeBase":52500,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":0}],"ref":"social-tg@2026.1","echeance":"2026-10-15"},"2026-10":{"etat":"CLOTUREE","cloturePar":"Awa Diallo","clotureLe":"2026-11-04T09:30","elements":[{"id":"E008","sal":"G1","type":"prime","libelle":"Prime de garde","montant":30000,"heures":0,"chaqueMois":true,"origine":"SAISI"},{"id":"E009","sal":"G2","type":"prime","libelle":"Prime de caisse","montant":10000,"heures":0,"chaqueMois":false,"origine":"SAISI"}],"bulletins":[{"base":450000,"absence":0,"primes":30000,"rappels":0,"avantage":0,"brut":480000,"cotisable":480000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":14400,"sal":0},{"code":"risquesProfessionnels","emp":9600,"sal":0},{"code":"pensions","emp":60000,"sal":19200}],"amu":{"emp":24000,"sal":24000},"totSal":43200,"totEmp":108000,"irpp":{"brutAnnualise":5760000,"revenuNetImposable":3653000,"impotAnnuel":128300,"retenue":10691},"avance":0,"retenue":0,"net":426109,"cout":588000,"sal":"G1","matricule":"G-001","nom":"Séna Dagadzi","jours":31,"sur":31,"personnes":1,"num":"BUL-2026-10-GOLFE-0001","empreinte":"84fcce2a6422e9e1"},{"base":120000,"absence":0,"primes":10000,"rappels":0,"avantage":0,"brut":130000,"cotisable":130000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":3900,"sal":0},{"code":"risquesProfessionnels","emp":2600,"sal":0},{"code":"pensions","emp":16250,"sal":5200}],"amu":{"emp":6500,"sal":6500},"totSal":11700,"totEmp":29250,"irpp":{"brutAnnualise":1560000,"revenuNetImposable":782000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":118300,"cout":159250,"sal":"G2","matricule":"G-002","nom":"Efua Ayivi","jours":31,"sur":31,"personnes":2,"num":"BUL-2026-10-GOLFE-0002","empreinte":"59de393d341724a6"},{"base":52500,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":52500,"cotisable":52500,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":1575,"sal":0},{"code":"risquesProfessionnels","emp":1050,"sal":0},{"code":"pensions","emp":6563,"sal":2100}],"amu":{"emp":2625,"sal":2625},"totSal":4725,"totEmp":11813,"irpp":{"brutAnnualise":630000,"revenuNetImposable":412000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":47775,"cout":64313,"sal":"G3","matricule":"G-003","nom":"Yawo Adzaho","jours":31,"sur":31,"personnes":0,"num":"BUL-2026-10-GOLFE-0003","empreinte":"7fb1e2bca1efaea8"}],"livre":{"brut":662500,"cotSal":59625,"impot":10691,"retenues":0,"net":592184,"cotEmp":149063,"cout":811563,"nb":3},"fiscal":[{"beneficiaireId":"BEN-38d997e610fd","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-GOLFE-2026-10","montants":{"salaireDeBase":450000,"primes":30000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":1},{"beneficiaireId":"BEN-5908cd24e514","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-GOLFE-2026-10","montants":{"salaireDeBase":120000,"primes":10000,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":2},{"beneficiaireId":"BEN-9707961bfca2","type":"SALARIE","periode":"2026-10","source":"IMPORT","referencePaie":"PAIE-GOLFE-2026-10","montants":{"salaireDeBase":52500,"primes":0,"gratifications":0,"commissions":0,"avantagesEnNature":0,"remboursementsDeFrais":0},"personnesACharge":0}],"ref":"social-tg@2026.1","echeance":"2026-11-15"}}}],"cas":{"smig":{"base":52500,"absence":0,"primes":0,"rappels":0,"avantage":0,"brut":52500,"cotisable":52500,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":1575,"sal":0},{"code":"risquesProfessionnels","emp":1050,"sal":0},{"code":"pensions","emp":6563,"sal":2100}],"amu":{"emp":2625,"sal":2625},"totSal":4725,"totEmp":11813,"irpp":{"brutAnnualise":630000,"revenuNetImposable":412000,"impotAnnuel":0,"retenue":0},"avance":0,"retenue":0,"net":47775,"cout":64313},"cadre":{"base":650000,"absence":0,"primes":50000,"rappels":0,"avantage":0,"brut":700000,"cotisable":700000,"plancher":false,"cot":[{"code":"prestationsFamilialesMaternite","emp":21000,"sal":0},{"code":"risquesProfessionnels","emp":14000,"sal":0},{"code":"pensions","emp":87500,"sal":28000}],"amu":{"emp":35000,"sal":35000},"totSal":63000,"totEmp":157500,"irpp":{"brutAnnualise":8400000,"revenuNetImposable":5263000,"impotAnnuel":289300,"retenue":24108},"avance":0,"retenue":0,"net":612892,"cout":857500},"hsRefuse":{"refus":["hs","duree"]}},"proposition":{"K1":{"montant":85000,"jours":30,"sur":30},"K2":{"montant":650000,"jours":30,"sur":30},"K3":{"montant":180000,"jours":30,"sur":30},"K4":{"montant":63333,"jours":20,"sur":30},"K5":{"montant":70000,"jours":30,"sur":30},"K6":{"montant":52500,"jours":30,"sur":30},"K7":{"montant":60000,"jours":15,"sur":30}},"gabarit":{"colonnes":["Matricule","Nom","Prime","Avantage en nature","Heures supplémentaires","Absence (montant retenu)","Avance à rembourser","Autre retenue"],"exemple":"Matricule;Nom;Prime;Avantage en nature;Heures supplémentaires;Absence (montant retenu);Avance à rembourser;Autre retenue\nK-001;Yao Dossou;20000;;;;;\nK-003;Ablavi Tchalla;;;;;25000;\nK-009;Nadia Test;10000;;;;;\nK-005;Essi Kpodar;15000,5;;;;;\nK-006;Afi Lawson;;;;;;-5000\nK-001;Yao Dossou;5000;;;;;\nK-007;Dovi Mensah;30000;;;;;\nK-002;Mawuli Agbéko;abc;;;;;","attendu":{"valides":3,"erreurs":[4,5,6,7,9]}},"moisEnPrep":"2026-11"}</script>
                 <div class="dc-note" data-note><b>FE-145 · la paie du mois d’un client.</b> Onglet « Paie » de la fiche dossier, pour <code>prospera-paie-service</code> (dépôt neuf, lot 8 de C, <b>non commencé</b> : aucune route à lire, tout ce qui suit est <b>« contrat à confirmer »</b>), manifeste <code>paie</code> (M41). FR-20 à FR-24, STORY-1091 et STORY-1092 (fiches à écrire par C), AP-53 pour le référentiel (console). Routes supposées, sous <code>/api/v1/paie</code> :
   <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
@@ -10077,6 +10083,7 @@
 </div>
                   
 <div data-fin-if="vue=detail step=suivi" style="display:flex;flex-direction:column;gap:1rem">
+  <div class="f188" data-f188="visa"></div>
   <div class="fin-card">
     <h3>7 · Le suivi, banque par banque</h3>
     <p class="fin-sub">Chaque banque a son rythme : remise, compléments demandés, comité, puis réponse. Le client choisit une offre, les autres passent « non retenues ».</p>
@@ -10268,6 +10275,7 @@
                         <option value="dist">Distributeur</option>
                         <option value="imf">Microfinance (SFD)</option>
                         <option value="assu">Assurance</option>
+                        <option value="ebnl">Entité à but non lucratif (association, fondation, ONG, projet)</option>
                         <option value="autre">Autre</option>
                       </select>
                       <p id="dcTypeNote">Détermine le <b>référentiel comptable complet</b> (plan de comptes + table de passage + gabarit de liasse), pas seulement le fiscal.</p>
@@ -10287,6 +10295,7 @@
                       <p id="dcPaysAide">Seuls les pays servis par le produit sont proposés.</p>
                       <p>Zone UEMOA → monnaie XOF · le <b>régime fiscal</b> et les taux dépendent du pays. <b>Seuls les pays <code>servi</code> et <code>partiel</code> du registre sont proposés</b> (<code data-note>GET /pays</code>, servis par <code>dossier-service</code>)&nbsp;: un pays <code>non-servi</code> rendrait <code>409 PAYS_NON_SERVI</code>, et l'assistant ne propose jamais de le forcer. Les autres pays de l'OHADA (zone CEMAC, Guinée, Comores, RDC) restent hors liste faute de devise tenue.</p>
                     </div>
+                    <div class="f188-ebnl" id="f188Ebnl" hidden></div>
                     <div class="dc-axes">
                       <div class="dc-axis">
                         <h4 id="dcRefTitle">Système comptable OHADA</h4>
@@ -10383,6 +10392,7 @@
 
             <!-- ===== PAGE : ATELIER (FE-024) — shell, gate & choix de source ===== -->
             <section class="page" data-page="atelier" hidden>
+              <div class="f188-garde"></div>
 
               <!-- ═══ FE-D00 · Bandeau de contexte ═══
                    L'Atelier ne travaille jamais « pour le cabinet » : il travaille
@@ -18366,6 +18376,11 @@
 
                   <!-- ═════════ PANNEAU : BILAN (États) (FE-031) ═════════ -->
                   <div class="atl-panel atl-body" data-bil-panel="etats" hidden>
+                    <!-- FE-188 · le référentiel du dossier pilote la liasse : SYSCOHADA normal (ci-dessous, FE-031 → FE-033), SMT (FE-091), SYCEBNL (FE-180). -->
+                    <div class="f188-ref" data-f188-refsel data-f188-keep data-note style="margin-bottom:0.9rem"></div>
+                    <div class="f188" data-f188="smt" data-f188-alt="SMT" data-f188-keep hidden></div>
+                    <div class="f188" data-f188="asso" data-f188-alt="ASSO" data-f188-keep hidden></div>
+                    <div class="f188" data-f188="projet" data-f188-alt="PROJET" data-f188-keep hidden></div>
                     <!-- ═══════ FE-032 · SÉLECTEUR D'ÉTAT DE LA LIASSE ═══════
                          La liasse OHADA n'est pas UN état : c'est une SUITE d'états qui
                          s'articulent (le résultat du CR se retrouve au passif du Bilan, la
@@ -24044,6 +24059,7 @@
       dist:  { ref: "SYSCOHADA révisé", ohada: true,  note: "plan SYSCOHADA (activité commerciale) + table de passage + gabarit DSF." },
       imf:   { ref: "SFD-BCEAO",        ohada: false, note: "référentiel des systèmes financiers décentralisés (BCEAO) — plan et états dédiés, pas SN/SMT." },
       assu:  { ref: "CIMA",             ohada: false, note: "référentiel assurances CIMA (art. 431) — Bilan/CR technique &amp; net, pas SN/SMT." },
+      ebnl:  { ref: "SYCEBNL",          ohada: true,  note: "plan SYCEBNL, table de passage et gabarit de la famille (FE-180) ; système normal ou SMT selon l'art. 6." },
       autre: { ref: "SYSCOHADA révisé", ohada: true,  note: "référentiel par défaut, à confirmer avec le client." }
     };
     var DC_PAYS = { tg: "Togo", bj: "Bénin", ci: "Côte d'Ivoire", sn: "Sénégal", bf: "Burkina Faso", ml: "Mali", ne: "Niger", gw: "Guinée-Bissau" };
@@ -48643,4 +48659,561 @@
       }
     };
   })();
+</script>
+<!-- ═════════ FE-188 · les maquettes du 08/12 et le paquet 1 de C, dans « Espace applicatif » ═════════
+     FE-179 et PRA-07 (bandeaux sous la barre haute, menu et garde du module Atelier, lecture seule), FE-091 (liasse SMT),
+     FE-180 (SYCEBNL : dossier EBNL, états, projets, registre des donateurs, liasse), FE-144 amendée P5 (missions clés en
+     main, compteur), FE-145 amendée R1 (DRC CNSS), FE-155 amendée P3 (visa du cabinet). Chiffres : #fe188Data, produit
+     par prototypes/exemples/generer-paquet1-fe188.py (organisations, personnes et montants fictifs). -->
+<style>
+  .f188 { display: flex; flex-direction: column; gap: 0.9rem; }
+  .f188-head { display: flex; align-items: flex-start; gap: 0.6rem 1rem; flex-wrap: wrap; }
+  .f188-head > div:first-child { flex: 1 1 18rem; min-width: 0; }
+  .f188-head h3 { margin: 0; font-size: 0.98rem; font-weight: 650; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .f188-head p { margin: 0.2rem 0 0; font-size: 0.82rem; color: var(--muted-fg); }
+  .f188-head .states-demo { flex-wrap: wrap; border-radius: 1rem; }
+  .f188-card { padding: 1rem 1.15rem; }
+  .f188-card > h4 { margin: 0 0 0.6rem; font-size: 0.9rem; font-weight: 650; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .f188-x { overflow-x: auto; }
+  table.tbl.f188-t { font-size: 0.83rem; }
+  table.tbl.f188-t th, table.tbl.f188-t td { padding: 0.5rem 0.8rem; }
+  table.tbl.f188-t td.num, table.tbl.f188-t th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.tbl.f188-t tr.tot td { font-weight: 650; background: var(--hover-surface); }
+  table.tbl.f188-t tr.sec td { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-fg); font-weight: 600; background: transparent; }
+  table.tbl.f188-t tr:hover td { background: inherit; }
+  table.tbl.f188-t tr.tot:hover td { background: var(--hover-surface); }
+  .f188-c { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted-fg); white-space: nowrap; }
+  .f188-kpis { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .f188-kpis .wstat { background: var(--card); }
+  .f188-act { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-top: 0.8rem; }
+  .f188-act .grow { flex: 1; }
+  .f188-ph { margin: 0; font-size: 0.84rem; }
+  .f188-ph + .f188-ph { margin-top: 0.4rem; }
+  .f188-mute { color: var(--muted-fg); font-size: 0.8rem; }
+  .f188-notice { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.8rem 1rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--card); font-size: 0.84rem; }
+  .f188-notice b { display: block; margin-bottom: 0.15rem; }
+  .f188-notice p { margin: 0; color: var(--muted-fg); }
+  .f188-notice .ico { width: 2rem; height: 2rem; flex: none; border-radius: 0.55rem; display: grid; place-items: center; background: var(--hover-surface); color: var(--muted-fg); }
+  .f188-notice .ico svg { width: 1.05rem; height: 1.05rem; }
+  .f188-notice.warn { background: color-mix(in srgb, var(--warning) 8%, var(--card)); }
+  .f188-notice.warn .ico { background: var(--warning-soft); color: #b45309; }
+  .f188-notice.ok .ico { background: var(--success-soft); color: var(--success); }
+  .f188-notice.ko { background: color-mix(in srgb, var(--danger) 6%, var(--card)); }
+  .f188-notice.ko .ico { background: var(--danger-soft); color: var(--danger); }
+  .f188-notice .btn { margin-left: auto; flex: none; }
+  .f188-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.9rem; }
+  .f188-mis { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 0.75rem; }
+  .f188-mis article { padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+  .f188-mis article h4 { margin: 0; font-size: 0.88rem; font-weight: 650; }
+  .f188-mis article p { margin: 0; font-size: 0.8rem; color: var(--muted-fg); }
+  .f188-mis article .pied { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-top: auto; padding-top: 0.4rem; }
+  .f188-mis article .pied .btn { margin-left: auto; }
+  .f188-preuve { display: flex; gap: 0.35rem; flex-wrap: wrap; margin: 0.3rem 0 0.6rem; }
+  .f188-preuve span { font-size: 0.74rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted-fg); }
+  .f188-preuve span.now { background: var(--success-soft); color: var(--success); border-color: transparent; }
+  .f188-preuve span.low { background: var(--warning-soft); color: #7c5300; border-color: transparent; }
+  .f188-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.84rem; }
+  .f188-list li { display: flex; gap: 0.5rem; align-items: flex-start; }
+  .f188-list li .dc-badge { flex: none; }
+  .f188-ref { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; padding: 0.55rem 0.8rem; border: 1px dashed var(--border); border-radius: var(--radius); font-size: 0.8rem; color: var(--muted-fg); }
+  .f188-ref .states-demo { border-radius: 1rem; flex-wrap: wrap; }
+  .f188-sk { display: flex; flex-direction: column; gap: 0.6rem; padding: 1rem 1.15rem; }
+  .f188-sk .sk { height: 0.8rem; border-radius: 0.3rem; }
+  .f188-garde { display: none; }
+  .page.f188-ferme > .f188-garde { display: block; }
+  .page.f188-ferme > :not(.f188-garde) { display: none !important; }
+  .nav-item.f188-hors-menu { display: none !important; }
+  [data-bil-panel="etats"][data-f188-ref] > :not([data-f188-keep]) { display: none !important; }
+  [data-bil-panel="etats"]:not([data-f188-ref]) > [data-f188-alt] { display: none !important; }
+  .f188-ebnl { margin: 1rem 0; }
+  .f188-ebnl .dc-axis { background: var(--card); }
+  #appZone[hidden] { display: none; }
+  @media (max-width: 40rem) {
+    .f188-card { padding: 0.85rem 0.8rem; }
+    table.tbl.f188-t th, table.tbl.f188-t td { padding: 0.45rem 0.5rem; }
+    .f188-notice { flex-wrap: wrap; }
+    .f188-notice .btn { margin-left: 0; }
+  }
+</style>
+<script type="application/json" id="fe188Data">{"smt":{"entite":"Boutique Adjo (exemple)","exercice":"2025","gabarit":"smt-togo@1.0","statut":"à valider par un expert","recettes":[["Recettes sur ventes",18400000],["Recettes sur prestations de services",1250000],["Autres recettes sur activités",300000]],"A":19950000,"depenses":[["Dépenses sur achats",12600000],["Dépenses sur loyers",1200000],["Dépenses sur salaires",2160000],["Dépenses sur impôts et taxes",240000],["Charges d'intérêts",180000],["Autres dépenses sur activités",950000]],"B":17330000,"C":2620000,"variations":{"D":300000,"E":-70000,"F":-130000,"G":350000,"stocks":[1900000,1600000],"creances":[450000,520000],"dettes":[780000,650000]},"H":2370000,"actif":[["Immobilisations","1",1400000],["Stocks","2",1900000],["Clients et débiteurs divers","3",450000],["Caisse",null,380000],["Banque (+/-)",null,2870000]],"totalActif":7000000,"passif":[["Compte de l'exploitant","1",2950000],["Résultat de l'exercice",null,2370000],["Emprunts",null,900000],["Fournisseurs et créditeurs divers","3",780000]],"totalPassif":7000000,"seuil":{"recettes":19950000,"plafond":60000000,"texte":"AUDCIF art. 13","recettesSiFranchi":64200000}},"association":{"entite":"Association Lumière du Zio (exemple)","exercice":"2025","paquet":"sycebnl@1.0","famille":"associations","v":{"RA":4200000,"RB":0,"RC":18600000,"RD":0,"RE":2400000,"RF":12000000,"RG":800000,"RH":0,"TA":9800000,"TB":0,"TC":0,"TD":1900000,"TE":0,"TF":1200000,"TG":4300000,"TH":350000,"TI":1150000,"TJ":14400000,"TK":0,"TL":2300000,"TM":300000,"TN":100000,"AL":9500000,"AM":7000000,"BD":600000,"BE":900000,"CA":20000000,"CF":3000000,"CG":1500000,"CI":6000000,"DH":2100000,"DI":1400000,"FA":4100000,"FB":12000000,"FC":18600000,"FD":0,"FE":3100000,"FF":-16900000,"FG":-13700000,"FH":-500000,"FI":-2500000,"FJ":0,"FK":0,"FL":0,"FM":0,"FN":0,"FO":0,"FP":0,"FQ":0,"XA":38000000,"XB":35400000,"XC":2600000,"XD":200000,"XE":2800000,"CH":2800000,"AH":16500000,"AZ":16500000,"BT":1500000,"CK":33300000,"CY":0,"CZ":33300000,"DD":0,"DE":33300000,"DV":3500000,"DX":0,"BW":18800000,"BX":18800000,"BZ":36800000,"DZ":36800000,"ZA":14600000,"ZB":6700000,"ZC":-2500000,"ZD":0,"ZE":0,"ZF":4200000,"ZG":18800000},"notes":45,"controles":[["CR-1","XA = Somme RA a RG","OK"],["CR-3","XC = XA - XB","OK"],["CR-5","XE = XC + XD","OK"],["TFT-1","Trésorerie nette de fin = trésorerie de début + variation de la période","OK"],["TFT-2","Trésorerie nette de fin = trésorerie-actif N − trésorerie-passif N","OK"],["TFT-3","Variation = flux opérationnels + investissement + financement","OK"],["BIL-1","Ressources propres = actif − passif externe","OK"],["REG-1","Dons en numéraire du registre = revenus liés à la générosité (RC)","OK"],["N35-1","Note 35 : réalisation = décaissement + engagement (tableau d'exécution budgétaire)","NON_APPLICABLE"]],"registre":[["2025-01-15","Ama Kudjo","personne physique",1200000,"Virement",true],["2025-03-03","Entreprise Lumen SARL (exemple)","personne morale",8000000,"Virement",true],["2025-05-22","Kodjo Mensah","personne physique",400000,"Espèces",true],["2025-08-10","Fondation Akwaba (exemple)","personne morale",6500000,"Chèque",true],["2025-11-30","Afi Lawson","personne physique",2500000,"Virement",false],["2025-12-14","Imprimerie du Golfe (exemple)","personne morale",450000,"Nature",true]],"numeraire":18600000,"regle":{"seuil":30000000,"ressources":[["Cotisations et autres revenus",7400000],["Subventions",12000000],["Dons et legs",18600000]],"total":38000000,"totalN1":33400000,"uneRessourceAuDessus":false,"deuxExercicesAuDessus":true,"systeme":"SN"}},"projet":{"entite":"Projet Eau potable de Kloto (exemple)","bailleur":"Bailleur A (exemple)","exercice":"2025","recu":150000000,"immo":[["FH","Aménagements, agencements et installations",112000000]],"fonct":[["FM","Achats de biens et services",6000000],["FO","Services extérieurs",13075000],["FP","Impôts et taxes",170000],["FR","Charges de personnel",8755000]],"GS":112000000,"GT":28000000,"GU":140000000,"GV":10000000,"GW":0,"GX":10000000,"FX":10000000,"notes":26,"exploitation":{"charges":28000000,"produits":28000000,"resultat":0},"bilan":{"actif":[["Immobilisations du projet (non amorties)",112000000],["Banque, compte du projet",10000000]],"passif":[["Fonds du bailleur affectés aux investissements",112000000],["Fonds du bailleur disponibles",10000000]]}},"drc":{"periode":"2026-11","mois":"novembre 2026","echeance":"2026-12-15","jourLimite":15,"dossier":"Ets Kossi Distribution","version":"social-tg@2026.1","lignes":[{"mle":"K-001","cnss":"11•••••791","nom":"Yao Dossou","type":1,"jours":30,"rem":85000,"nature":1,"emb":"2023-02-01","sortie":null,"motif":null,"RP":1700,"PF":2550,"PV":14025,"AMU":8500},{"mle":"K-002","cnss":"11•••••402","nom":"Mawuli Agbéko","type":1,"jours":30,"rem":650000,"nature":1,"emb":"2021-09-01","sortie":null,"motif":null,"RP":13000,"PF":19500,"PV":107250,"AMU":65000},{"mle":"K-003","cnss":"11•••••936","nom":"Ablavi Tchalla","type":1,"jours":30,"rem":180000,"nature":1,"emb":"2022-06-15","sortie":null,"motif":null,"RP":3600,"PF":5400,"PV":29700,"AMU":18000},{"mle":"K-004","cnss":"11•••••288","nom":"Kodjo Amegah","type":1,"jours":20,"rem":63333,"nature":1,"emb":"2020-01-06","sortie":"2026-11-20","motif":null,"RP":1267,"PF":1900,"PV":10450,"AMU":6333},{"mle":"K-005","cnss":"11•••••655","nom":"Essi Kpodar","type":5,"jours":30,"rem":70000,"nature":1,"emb":"2026-03-02","sortie":null,"motif":null,"RP":1400,"PF":2100,"PV":11550,"AMU":7000},{"mle":"K-006","cnss":"11•••••843","nom":"Afi Lawson","type":1,"jours":30,"rem":52500,"nature":1,"emb":"2024-03-01","sortie":null,"motif":null,"RP":1050,"PF":1575,"PV":8663,"AMU":5250},{"mle":"K-007","cnss":"11•••••320","nom":"Dovi Mensah","type":1,"jours":15,"rem":60000,"nature":1,"emb":"2026-11-16","sortie":null,"motif":null,"RP":1200,"PF":1800,"PV":9900,"AMU":6000}],"tot":{"rem":1160833,"RP":23217,"PF":34825,"PV":191538,"AMU":116083,"cotisations":365663}},"missions":{"catalogue":[["Dossier de financement","dossier bancaire complet, visé par le cabinet","Ponctuel"],["Archivage numérique probant","archives classées, horodatées, consultables 10 ans","Ponctuel et abonnement"],["Préparation d'un contrôle fiscal","dossier de justification avec les articles du CGI","Ponctuel"],["Optimisation fiscale légale","comparatif « déposé / optimisé » et sa justification","Annuel"],["Plan de trésorerie et alerte","trésorerie sur 13 semaines, mise à jour chaque mois","Abonnement"],["Paie et déclarations sociales","bulletins, DRC CNSS et AMU, virements","Abonnement"],["Aides et mesures publiques","« vous êtes concerné », dossier prérempli","Ponctuel"]],"ajoutees":["Dossier de financement","Archivage numérique probant","Plan de trésorerie et alerte","Paie et déclarations sociales"],"factures":[["HON-2026-000141","Ets Kossi Distribution","Dossier de financement",350000],["HON-2026-000142","Ets Kossi Distribution","Paie et déclarations sociales",105000],["HON-2026-000146","Pharmacie du Golfe","Paie et déclarations sociales",45000],["HON-2026-000149","Boutique Adjo","Archivage numérique probant",120000],["HON-2026-000150","Ets Kossi Distribution","Archivage numérique probant",15000],["HON-2026-000153","Pharmacie du Golfe","Plan de trésorerie et alerte",60000],["AVO-2026-000012","Pharmacie du Golfe","Paie et déclarations sociales",-15000]],"total":680000,"parMission":{"Dossier de financement":350000,"Paie et déclarations sociales":135000,"Archivage numérique probant":135000,"Plan de trésorerie et alerte":60000},"mois":"novembre 2026","abonnement":25000,"fois":27.2},"preuve":{"niveaux":["Déclaré par le client","Établi par le cabinet","Établi et déposé, accusés joints"],"pieces":[["Balance 2025 validée et figée","empreinte 07c4…e19a",true],["Liasse 2025 déposée à l'OTR","accusé joint",true],["DRC CNSS de novembre 2025 à janvier 2026","3 accusés joints",true]]}}</script>
+<script>
+/* FE-188 : rendu des écrans ajoutés dans la vue « Espace applicatif ». */
+(function () {
+  var D = JSON.parse(document.getElementById("fe188Data").textContent);
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var NB = " ";
+  function f(n) { if (n === null || n === undefined) return "—"; var s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NB); return (n < 0 ? "−" : "") + s; }
+  function fz(n) { return n ? f(n) : "—"; }
+  function d(iso) { var p = iso.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function admin() { var b = $('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === "admin"; }
+  var ICO = {
+    alerte: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    attention: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+    information: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+    ferme: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+    sceau: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 8.5C8 19.5 5 16.5 5 12V6Z"/><path d="m9 12 2 2 4-4"/></svg>',
+    erreur: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>',
+    vide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>'
+  };
+  function demo(nom, items, sel) {
+    return '<div class="states-demo" role="tablist" aria-label="' + nom + ' (démo)" data-note>' + items.map(function (it) {
+      return '<button role="tab" type="button" data-f188-v="' + it[0] + '" aria-selected="' + (it[0] === sel) + '">' + it[1] + '</button>';
+    }).join("") + '</div>';
+  }
+  function notice(cls, ico, titre, texte, bouton) {
+    return '<div class="f188-notice ' + cls + '" role="status"><span class="ico" aria-hidden="true">' + ICO[ico] + '</span><div><b>' + titre + '</b><p>' + texte + '</p></div>' + (bouton || "") + '</div>';
+  }
+  function etat(cls, ico, titre, texte, bouton) {
+    return '<div class="card-surface"><div class="state ' + cls + '"><span class="glyph" aria-hidden="true">' + ICO[ico] + '</span><h3>' + titre + '</h3><p>' + texte + '</p>' + (bouton || "") + '</div></div>';
+  }
+  function chargement(n) {
+    var h = '<div class="card-surface f188-sk" aria-busy="true" aria-label="Chargement">';
+    for (var i = 0; i < (n || 5); i++) h += '<div class="sk" style="width:' + (92 - i * 9) + '%"></div>';
+    return h + '</div>';
+  }
+  function erreur(quoi) {
+    return etat("error", "erreur", quoi + " n'a pas pu être lu", "Le service n'a pas répondu. Vos données ne sont pas perdues.", '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)">Réessayer</button>');
+  }
+  function onglets(liste, sel) {
+    return '<div class="liasse-nav" role="tablist" aria-label="États">' + liste.map(function (o) {
+      return '<button class="liasse-t" type="button" role="tab" data-f188-o="' + o[0] + '" aria-selected="' + (o[0] === sel) + '"' + (o[2] ? ' disabled title="' + o[2] + '"' : '') + '>' + o[1] + (o[3] ? ' <span class="soon">' + o[3] + '</span>' : '') + '</button>';
+    }).join("") + '</div>';
+  }
+  function table(cols, lignes) {
+    var h = '<div class="f188-x"><table class="tbl f188-t"><thead><tr>' + cols.map(function (c) { return '<th' + (c.n ? ' class="num"' : '') + '>' + c.t + '</th>'; }).join("") + '</tr></thead><tbody>';
+    lignes.forEach(function (l) {
+      if (l.sec) { h += '<tr class="sec"><td colspan="' + cols.length + '">' + l.sec + '</td></tr>'; return; }
+      h += '<tr' + (l.tot ? ' class="tot"' : '') + '>' + l.c.map(function (v, i) { return '<td' + (cols[i].n ? ' class="num"' : '') + '>' + v + '</td>'; }).join("") + '</tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+  /* Un bloc = une racine [data-f188="nom"], un état de démo, un rendu. */
+  var BLOCS = {};
+  function bloc(nom, rendu, init) {
+    BLOCS[nom] = { rendu: rendu, s: init };
+    $$('[data-f188="' + nom + '"]').forEach(function (r) {
+      r.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-f188-v]");
+        if (b && r.contains(b)) { BLOCS[nom].s.v = b.dataset.f188V; dessine(nom); return; }
+        var o = ev.target.closest("[data-f188-o]");
+        if (o && !o.disabled) { BLOCS[nom].s.o = o.dataset.f188O; dessine(nom); return; }
+        var a = ev.target.closest("[data-f188-a]");
+        if (a) { BLOCS[nom].s.a = a.dataset.f188A; dessine(nom); }
+      });
+    });
+    dessine(nom);
+  }
+  function dessine(nom) {
+    $$('[data-f188="' + nom + '"]').forEach(function (r) { r.innerHTML = BLOCS[nom].rendu(BLOCS[nom].s); });
+  }
+  window.__fe188 = { etat: function (nom, v, o) { var b = BLOCS[nom]; if (!b) return; if (v) b.s.v = v; if (o) b.s.o = o; b.s.a = null; dessine(nom); }, D: D };
+
+  /* ─────────── FE-179 · PRA-07 : l'état publié du module Atelier, dans l'espace applicatif ─────────── */
+  (function () {
+    var M = "Atelier de balance";
+    var T = {
+      EN_SERVICE:      { ouvert: true, ecrit: true, b: null },
+      ESSAI_PROSPECT:  { ouvert: true, ecrit: true, b: ["COMPTE_A_REBOURS_ESSAI", "TOUS", "information", "Essai.", M + " : encore 7 jours, jusqu'au 22 janvier 2027."] },
+      PREAVIS:         { ouvert: true, ecrit: true, b: ["PREAVIS_LECTURE_SEULE", "ADMIN_DG", "attention", "Préavis.", M + " : passage en lecture seule le 22 janvier 2027."] },
+      LECTURE_SEULE:   { ouvert: true, ecrit: false, b: ["LECTURE_SEULE", "TOUS", "attention", "Lecture seule.", M + " : la consultation et l'export restent possibles, la saisie ne l'est plus."] },
+      SUSPENDU:        { ouvert: false, b: ["MODULE_SUSPENDU", "ADMIN_DG", "alerte", "Module suspendu.", M + ". Facture impayée.", "Régler la facture"], ecran: ["Ce module est suspendu", "Voir votre administrateur."], badge: ["badge-suspended", "Suspendu"] },
+      ESSAI_TERMINE:   { ouvert: false, b: ["ESSAI_TERMINE", "TOUS", "alerte", "Essai terminé.", M + " : les données seront effacées le 14 février 2027. L'export reste possible jusque-là.", "Exporter mes données"], ecran: ["Votre essai est terminé", "Vos données seront effacées le 14 février 2027."], badge: ["badge-suspended", "Essai terminé"] },
+      EN_INSTALLATION: { ouvert: false, b: ["LIEN_BILAN_INSTALLATION", "ADMIN", "information", "Installation en cours.", M + ".", "Voir le bilan d'installation"], ecran: ["Ce module est en cours d'installation", "Il sera disponible dès la fin de l'installation. Revenez dans quelques instants."], badge: ["badge-invited", "Installation en cours"] },
+      NON_INSTALLE:    { ouvert: false, b: null, ecran: ["Ce module n'est pas installé", "Il n'est pas disponible pour votre cabinet. Voir votre administrateur."], badge: ["badge-user", "Non activé"] },
+      MATRICE:         { ouvert: false, b: null, ecran: ["L'application doit être mise à jour", "Elle ne sait pas lire l'état publié de votre cabinet. Rechargez la page ; si cela persiste, contactez le support."], badge: ["badge-user", "Mise à jour requise"] }
+    };
+    var courant = "EN_SERVICE", carteOrig = null, navTxt = null, bloques = [];
+    function voit(dest) { return dest === "TOUS" || admin(); }
+    function applique() {
+      var l = T[courant], zone = $("#appZone");
+      if (zone) {
+        var b = l.b && voit(l.b[1]) ? l.b : null;
+        zone.innerHTML = b ? '<div class="cq-bandeau ' + b[2] + '" role="status" data-bandeau="' + b[0] + '"><span class="ico" aria-hidden="true">' + ICO[b[2]] + '</span><div><b>' + b[3] + '</b><p>' + b[4] + '</p></div>' +
+          (b[5] ? '<a class="act btn btn-ghost btn-sm" href="#" onclick="return false">' + b[5] + '</a>' : '') + '</div>' : "";
+        zone.hidden = !b;
+      }
+      var nav = $('.nav-item[data-page="atelier"]');
+      if (nav) {
+        nav.classList.toggle("f188-hors-menu", !l.ouvert);
+        var c = $(".count", nav);
+        if (c) { if (navTxt === null) navTxt = c.textContent; c.textContent = l.ouvert && !l.ecrit ? "Lecture seule" : navTxt; }
+      }
+      var page = $('.page[data-page="atelier"]');
+      if (page) {
+        page.classList.toggle("f188-ferme", !l.ouvert);
+        var g = $(".f188-garde", page);
+        if (g && !l.ouvert) g.innerHTML = etat("empty", "ferme", l.ecran[0], l.ecran[1], '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)" data-goto-page="home">Retour à l\'accueil</button>');
+        bloques.forEach(function (x) { x.disabled = false; x.removeAttribute("title"); });
+        bloques = [];
+        if (l.ouvert && !l.ecrit) {
+          $$(".btn-primary", page).forEach(function (x) { if (!x.disabled) { x.disabled = true; x.title = "Lecture seule : la saisie n'est plus possible."; bloques.push(x); } });
+        }
+      }
+      var carte = $('#modGrid article.mod-card[data-mod="atelier"]');
+      if (carte) {
+        if (carteOrig === null) carteOrig = { h: carte.innerHTML, c: carte.className };
+        if (courant === "EN_SERVICE") { carte.innerHTML = carteOrig.h; carte.className = carteOrig.c; }
+        else {
+          var badge = l.ouvert ? (l.ecrit ? '<span class="badge badge-active"><span class="d"></span> Ouvert</span>' : '<span class="badge badge-user">Lecture seule</span>') : '<span class="badge ' + l.badge[0] + '"><span class="d"></span> ' + l.badge[1] + '</span>';
+          var ico = carte.querySelector(".mod-ico");
+          carte.className = "mod-card " + (l.ouvert ? "open" : "locked");
+          carte.innerHTML = '<div class="mod-head">' + (ico ? ico.outerHTML : "") + badge + '</div><h3>Atelier de balance</h3><p>Importez votre balance Sage ou saisissez-la, puis contrôlez son équilibre.</p>' +
+            (l.ouvert ? '<button class="btn btn-primary btn-sm" type="button">Ouvrir le module</button>' : '<p class="mod-why">' + l.ecran[1] + '</p>');
+        }
+      }
+      $$("[data-f188-etat] [data-f188-v]").forEach(function (x) { x.setAttribute("aria-selected", String(x.dataset.f188V === courant)); });
+    }
+    var hote = $("[data-f188-etat]");
+    if (hote) {
+      hote.innerHTML = demo("État publié de l'Atelier", [["EN_SERVICE", "En service"], ["ESSAI_PROSPECT", "Essai"], ["PREAVIS", "Préavis"], ["LECTURE_SEULE", "Lecture seule"], ["SUSPENDU", "Suspendu"], ["ESSAI_TERMINE", "Essai terminé"], ["EN_INSTALLATION", "Installation"], ["NON_INSTALLE", "Non installé"], ["MATRICE", "Matrice inconnue"]], courant).replace('data-note>', 'data-note style="flex-wrap:wrap;border-radius:1rem">');
+      hote.addEventListener("click", function (ev) { var b = ev.target.closest("[data-f188-v]"); if (b) { courant = b.dataset.f188V; applique(); } });
+    }
+    $$("#roleSeg [data-role]").forEach(function (b) { b.addEventListener("click", function () { setTimeout(applique, 0); }); });
+    document.addEventListener("click", function (ev) { var g = ev.target.closest(".f188-garde [data-goto-page]"); if (g) { var n = $('.nav-item[data-page="home"]'); if (n) n.click(); } });
+    window.__fe188.module = function (v) { courant = v; applique(); };
+    applique();
+  })();
+
+  /* ─────────── Bilan › États : le référentiel du dossier pilote la liasse (FE-091, FE-180) ─────────── */
+  (function () {
+    var panneau = $('[data-bil-panel="etats"]');
+    var choix = $("[data-f188-refsel]");
+    if (!panneau || !choix) return;
+    var REFS = [["SN", "SYSCOHADA, système normal"], ["SMT", "SYSCOHADA, SMT"], ["ASSO", "SYCEBNL, association"], ["PROJET", "SYCEBNL, projet"]];
+    /* Le bandeau de contexte du dossier et le « Dossier actif » suivent le dossier de la démo. */
+    var page = $('.page[data-page="bilan"]'), ctx = null, orig = null;
+    $$(".onboarding .otxt", page).forEach(function (o) { if (!ctx && /^Dossier : /.test(o.textContent.trim())) ctx = o; });
+    var CTX = {
+      SMT: [D.smt.entite, "Système minimal de trésorerie · SYSCOHADA révisé (" + D.smt.gabarit + ")"],
+      ASSO: [D.association.entite, "Entité à but non lucratif · association · système normal · SYCEBNL"],
+      PROJET: [D.projet.entite, "Entité à but non lucratif · projet de développement · SYCEBNL"]
+    };
+    function contexte(v) {
+      var nom = $("#dossierActifNom");
+      if (!orig) orig = { b: ctx ? $("b", ctx).innerHTML : "", p: ctx ? $("p", ctx).innerHTML : "", n: nom ? nom.textContent : "" };
+      if (ctx) {
+        $("b", ctx).innerHTML = v === "SN" ? orig.b : "Dossier : " + CTX[v][0] + " · exercice 2025";
+        $("p", ctx).innerHTML = v === "SN" ? orig.p : CTX[v][1] + " — la liasse produite ici appartient à ce dossier, et à aucun autre.";
+      }
+      if (nom) nom.textContent = v === "SN" ? orig.n : CTX[v][0];
+    }
+    function pose(v) {
+      contexte(v);
+      if (v === "SN") panneau.removeAttribute("data-f188-ref"); else panneau.setAttribute("data-f188-ref", v);
+      $$("[data-f188-alt]", panneau).forEach(function (x) { x.hidden = x.dataset.f188Alt !== v; });
+      $$("[data-f188-v]", choix).forEach(function (x) { x.setAttribute("aria-selected", String(x.dataset.f188V === v)); });
+    }
+    choix.innerHTML = '<span>Référentiel du dossier (démo) :</span>' + demo("Référentiel du dossier", REFS, "SN");
+    choix.addEventListener("click", function (ev) { var b = ev.target.closest("[data-f188-v]"); if (b) pose(b.dataset.f188V); });
+    window.__fe188.ref = pose;
+    $$(".nav-item[data-page]").forEach(function (n) { n.addEventListener("click", function () { if (n.dataset.page !== "bilan" && panneau.hasAttribute("data-f188-ref")) pose("SN"); }); });
+    pose("SN");
+  })();
+
+  /* FE-091 · la liasse SMT */
+  bloc("smt", function (s) {
+    var S = D.smt;
+    var tete = '<div class="f188-head"><div><h3>Liasse SMT · ' + S.entite + ' · exercice ' + S.exercice + ' <span class="dc-badge soon">' + S.gabarit + '</span> <span class="dc-badge warn">À valider par un expert</span></h3>' +
+      '<p>Le gabarit du dossier déclare trois états et leurs contrôles. Le SMT ne prévoit pas de tableau des flux : il n\'a pas d\'onglet ici.</p></div>' +
+      demo("Liasse SMT", [["servi", "Servi"], ["seuil", "Seuil franchi"], ["loading", "Chargement"], ["error", "Erreur"], ["non-package", "Référentiel non publié"]], s.v) + '</div>';
+    if (s.v === "loading") return tete + chargement(7);
+    if (s.v === "error") return tete + erreur("La liasse");
+    if (s.v === "non-package") return tete + etat("empty", "vide", "Le référentiel SMT du Togo n'est pas encore publié", "La liasse de ce dossier ne peut pas être produite. Rien n'est inventé à sa place ; elle apparaîtra dès sa publication.");
+    var h = tete;
+    if (s.v === "seuil") h += notice("warn", "attention", "Exercice " + (+S.exercice + 1) + " en cours : " + f(S.seuil.recettesSiFranchi) + " F de recettes à ce jour, au-dessus du seuil du SMT (" + f(S.seuil.plafond) + " F, " + S.seuil.texte + ").", "Cette liasse " + S.exercice + " n'en change pas. Pour " + (+S.exercice + 1) + ", changer de système comptable est une décision du cabinet, prise sur la fiche du dossier : rien ne bascule tout seul.", '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)">Ouvrir les axes du dossier</button>');
+    var o = s.o || "bilan";
+    h += onglets([["bilan", "Bilan"], ["resultat", "Compte de résultat"], ["notes", "Notes annexes"], ["controles", "Contrôles"]], o);
+    var c = '<div class="card-surface f188-card">';
+    if (o === "bilan") {
+      var lignes = [{ sec: "Actif" }].concat(S.actif.map(function (a) { return { c: [a[0], a[1] || "", f(a[2])] }; }), [{ tot: 1, c: ["Total actif", "", f(S.totalActif)] }, { sec: "Passif" }],
+        S.passif.map(function (a) { return { c: [a[0], a[1] || "", f(a[2])] }; }), [{ tot: 1, c: ["Total passif", "", f(S.totalPassif)] }]);
+      c += '<h4>Bilan au 31/12/' + S.exercice + ' <span class="f188-mute">en francs CFA</span></h4>' + table([{ t: "Poste" }, { t: "Note" }, { t: S.exercice, n: 1 }], lignes);
+    } else if (o === "resultat") {
+      var V = S.variations;
+      var l2 = [{ sec: "Recettes encaissées" }].concat(S.recettes.map(function (r) { return { c: ["", r[0], f(r[1])] }; }), [{ tot: 1, c: ["A", "Total des recettes", f(S.A)] }, { sec: "Dépenses décaissées" }],
+        S.depenses.map(function (r) { return { c: ["", r[0], f(r[1])] }; }), [{ tot: 1, c: ["B", "Total des dépenses", f(S.B)] }, { tot: 1, c: ["C", "Solde : excédent (+) ou insuffisance (−) de recettes (A − B)", f(S.C)] },
+        { c: ["D", "Variation des stocks (" + f(V.stocks[0]) + " − " + f(V.stocks[1]) + ")", f(V.D)] }, { c: ["E", "Variation des créances (" + f(V.creances[0]) + " − " + f(V.creances[1]) + ")", f(V.E)] },
+        { c: ["F", "Variation des dettes d'exploitation (" + f(V.dettes[0]) + " − " + f(V.dettes[1]) + "), portée en moins", f(V.F)] }, { c: ["G", "Dotations aux amortissements", f(V.G)] },
+        { tot: 1, c: ["H", "Résultat de l'exercice (C + D + E + F − G)", f(S.H)] }]);
+      c += '<h4>Compte de résultat ' + S.exercice + ' <span class="f188-mute">comptabilité de trésorerie</span></h4>' + table([{ t: "Réf." }, { t: "Poste" }, { t: S.exercice, n: 1 }], l2) +
+        '<p class="f188-mute" style="margin:0.6rem 0 0">Une hausse des dettes d\'exploitation diminue le résultat : le formulaire écrit « F (N − N-1) » dans H = C + D + E + F − G ; le signe retenu est à confirmer par l\'expert qui valide le gabarit.</p>';
+    } else if (o === "notes") {
+      c += '<h4>Notes annexes du SMT <span class="f188-mute">quatre notes, bien plus légères que celles du système normal</span></h4><ul class="f188-list">' +
+        '<li><span class="dc-badge ok">Servie</span><span><b>Note 1 · Immobilisations</b> : 1 400 000 F nets, dotation de l\'exercice ' + f(S.variations.G) + ' F.</span></li>' +
+        '<li><span class="dc-badge ok">Servie</span><span><b>Note 2 · Stocks</b> : ' + f(S.variations.stocks[0]) + ' F au 31/12, ' + f(S.variations.stocks[1]) + ' F un an plus tôt.</span></li>' +
+        '<li><span class="dc-badge ok">Servie</span><span><b>Note 3 · Créances et dettes</b> : clients ' + f(S.variations.creances[0]) + ' F, fournisseurs ' + f(S.variations.dettes[0]) + ' F.</span></li>' +
+        '<li><span class="dc-badge warn">À compléter</span><span><b>Note 4 · Détail des recettes et des dépenses</b> : repris des cahiers ; la ventilation des « autres dépenses » (' + f(S.depenses[5][1]) + ' F) est à confirmer avec le client.</span></li></ul>';
+    } else {
+      c += '<h4>Contrôles de la liasse SMT</h4><ul class="f188-list">' +
+        '<li><span class="dc-badge ok">OK</span><span>Total actif = total passif (' + f(S.totalActif) + ' F).</span></li>' +
+        '<li><span class="dc-badge ok">OK</span><span>H = C + D + E + F − G (' + f(S.H) + ' F).</span></li>' +
+        '<li><span class="dc-badge ok">OK</span><span>Le résultat du bilan est celui du compte de résultat.</span></li>' +
+        '<li><span class="dc-badge soon">Sans objet</span><span>Tableau des flux de trésorerie : le SMT n\'en prévoit pas. Sans objet n\'est ni vide ni faux : la liasse reste validable.</span></li></ul>';
+    }
+    c += '</div>';
+    return h + c;
+  }, { v: "servi", o: "bilan" });
+
+  /* FE-180 · SYCEBNL, association */
+  var LIB = {
+    AL: "Matériel, mobilier et actifs biologiques", AM: "Matériel de transport", AH: "Immobilisations corporelles", AZ: "Total actif immobilisé",
+    BD: "Adhérents, clients-usagers", BE: "Autres créances", BT: "Total actif circulant", BW: "Banques, établissements financiers, caisses", BX: "Total trésorerie-actif", BZ: "Total général",
+    CA: "Dotation non consomptible sans droit de reprise", CF: "Réserves", CG: "Report à nouveau", CH: "Résultat net de l'exercice (excédent + ou déficit −)", CI: "Subventions d'investissement", CK: "Total fonds propres et assimilés",
+    CY: "Total fonds affectés et reportés", CZ: "Total ressources propres et assimilées", DD: "Total dettes financières", DE: "Total ressources stables", DH: "Fournisseurs", DI: "Autres dettes", DV: "Total passif circulant", DZ: "Total général",
+    RA: "Cotisations", RB: "Dotations consomptibles transférées au compte de résultat", RC: "Revenus liés à la générosité", RD: "Ventes de marchandises", RE: "Ventes de services et produits finis", RF: "Subventions d'exploitation", RG: "Autres produits et transferts de charges",
+    XA: "Revenus des activités ordinaires (RA à RG)", TA: "Achats de biens et services liés à l'activité", TB: "Variation de stocks des achats liés à l'activité", TC: "Achats de marchandises et matières premières", TD: "Autres achats", TE: "Variation de stocks de marchandises et matières",
+    TF: "Transports", TG: "Services extérieurs", TH: "Impôts et taxes", TI: "Autres charges", TJ: "Charges de personnel", TK: "Frais financiers et charges assimilées", TL: "Dotations aux amortissements, provisions et dépréciations",
+    XB: "Charges des activités ordinaires (TA à TL)", XC: "Résultat des activités ordinaires (XA − XB)", TM: "Produits HAO", TN: "Charges HAO", XD: "Résultat HAO (TM − TN)", XE: "Résultat net de l'exercice (XC + XD)",
+    ZA: "Trésorerie nette au 1er janvier", FA: "Encaissement des cotisations", FB: "Encaissement des subventions d'exploitation et d'équilibre", FC: "Encaissement des revenus liés à la générosité", FE: "Encaissement des autres revenus",
+    FF: "Décaissements aux fournisseurs", FG: "Décaissements au personnel", FH: "Autres décaissements", ZB: "Flux des activités opérationnelles", FI: "Acquisitions d'immobilisations corporelles et incorporelles", ZC: "Flux des activités d'investissement",
+    ZD: "Flux provenant des fonds propres", ZE: "Flux provenant des fonds étrangers", ZF: "Variation de la trésorerie nette de la période", ZG: "Trésorerie nette au 31 décembre"
+  };
+  var TOTAUX = { AH: 1, AZ: 1, BT: 1, BX: 1, BZ: 1, CK: 1, CY: 1, CZ: 1, DD: 1, DE: 1, DV: 1, DZ: 1, XA: 1, XB: 1, XC: 1, XD: 1, XE: 1, ZB: 1, ZC: 1, ZD: 1, ZE: 1, ZF: 1, ZG: 1 };
+  function lignesCodes(codes, v) { return codes.map(function (k) { return typeof k === "string" && k.indexOf(":") === 0 ? { sec: k.slice(1) } : { tot: TOTAUX[k], c: ['<span class="f188-c">' + k + '</span>', LIB[k], fz(v[k])] }; }); }
+  bloc("asso", function (s) {
+    var A = D.association, v = A.v, adm = admin();
+    var tete = '<div class="f188-head"><div><h3>' + A.entite + ' · exercice ' + A.exercice + ' <span class="dc-badge soon">' + A.paquet + '</span> <span class="dc-badge info">EBNL · associations · système normal</span> <span class="dc-badge warn">À valider par un expert</span></h3>' +
+      '<p>Le gabarit SYCEBNL des associations : bilan, compte de résultat, flux de trésorerie et notes, avec leurs contrôles ; le registre des donateurs (art. 17) et la liasse figée.</p></div>' +
+      demo("États SYCEBNL", [["servi", "Servi"], ["loading", "Chargement"], ["error", "Erreur"], ["vide", "Aucune balance validée"]], s.v) + '</div>';
+    if (s.v === "loading") return tete + chargement(8);
+    if (s.v === "error") return tete + erreur("Les états SYCEBNL");
+    if (s.v === "vide") return tete + etat("empty", "vide", "Aucune balance validée pour l'exercice " + A.exercice, "Les états d'une association se calculent sur une balance validée et étiquetée SYCEBNL. Validez la balance dans l'Atelier.", '<button class="btn btn-primary btn-sm" type="button">Aller à l\'Atelier</button>');
+    var o = s.o || "bilan";
+    var h = tete + onglets([["bilan", "Bilan"], ["resultat", "Compte de résultat"], ["tft", "Flux de trésorerie"], ["notes", "Notes annexes"], ["controles", "Contrôles"], ["registre", "Registre des donateurs"], ["liasse", "Liasse"],
+      ["budget", "Budget et exécution", "Au lot 10 (FE-189)", "lot 10"], ["bailleurs", "États par bailleur", "Au lot 10 (FE-189)", "lot 10"]], o);
+    var c = '<div class="card-surface f188-card">';
+    var cols = [{ t: "Réf." }, { t: "Poste" }, { t: A.exercice, n: 1 }];
+    if (o === "bilan") {
+      c += '<h4>Bilan au 31/12/' + A.exercice + ' <span class="f188-mute">en francs CFA, montants nets</span></h4><div class="f188-grid2"><div>' +
+        table(cols, lignesCodes([":Actif", "AL", "AM", "AH", "AZ", "BD", "BE", "BT", "BW", "BX", "BZ"], v)) + '</div><div>' +
+        table(cols, lignesCodes([":Passif", "CA", "CF", "CG", "CH", "CI", "CK", "CY", "CZ", "DD", "DE", "DH", "DI", "DV", "DZ"], v)) + '</div></div>';
+    } else if (o === "resultat") {
+      c += '<h4>Compte de résultat ' + A.exercice + '</h4>' + table(cols, lignesCodes([":Revenus", "RA", "RB", "RC", "RD", "RE", "RF", "RG", "XA", ":Charges", "TA", "TB", "TC", "TD", "TE", "TF", "TG", "TH", "TI", "TJ", "TK", "TL", "XB", "XC", ":Hors activités ordinaires", "TM", "TN", "XD", "XE"], v));
+    } else if (o === "tft") {
+      c += '<h4>Tableau des flux de trésorerie ' + A.exercice + '</h4>' + table(cols, lignesCodes(["ZA", ":Activités opérationnelles", "FA", "FB", "FC", "FE", "FF", "FG", "FH", "ZB", ":Investissement", "FI", "ZC", ":Financement", "ZD", "ZE", "ZF", "ZG"], v));
+    } else if (o === "notes") {
+      c += '<h4>Notes annexes <span class="f188-mute">' + A.notes + ' notes du gabarit (1 à 35, avec leurs subdivisions)</span></h4><ul class="f188-list">' +
+        '<li><span class="dc-badge ok">Servie</span><span><b>Note 5B · Immobilisations brutes</b> : tirée de la balance.</span></li>' +
+        '<li><span class="dc-badge ok">Servie</span><span><b>Note 13 · Disponibilités</b> : ' + f(v.BW) + ' F.</span></li>' +
+        '<li><span class="dc-badge ok">Servie</span><span><b>Note 15 · Dotation</b> : ' + f(v.CA) + ' F, sans droit de reprise.</span></li>' +
+        '<li><span class="dc-badge ok">Servie</span><span><b>Note 23 · Revenus et autres produits</b> : dont ' + f(v.RC) + ' F liés à la générosité, rapprochés du registre des donateurs.</span></li>' +
+        '<li><span class="dc-badge warn">À compléter</span><span><b>Note 1 · Dettes garanties et engagements</b> : à saisir par le cabinet ; les contributions en nature y viendront au lot 10.</span></li>' +
+        '<li><span class="dc-badge warn">À compléter</span><span><b>Note 29B · Effectif et personnel extérieur</b> : à saisir par le cabinet.</span></li>' +
+        '<li><span class="dc-badge soon">Sans objet</span><span><b>Note 17B · Fonds affectés et reportés</b> : aucun fonds affecté cette année.</span></li>' +
+        '<li><span class="dc-badge soon">Lot 10</span><span><b>Note 35 · Tableau d\'exécution budgétaire</b> : avec le budget (FE-189).</span></li></ul>' +
+        '<p class="f188-mute" style="margin:0.6rem 0 0">Et ' + (A.notes - 8) + ' autres notes, chacune servie, à compléter ou sans objet.</p>';
+    } else if (o === "controles") {
+      c += '<h4>Contrôles de cohérence</h4><ul class="f188-list">' + A.controles.map(function (k) {
+        return '<li><span class="dc-badge ' + (k[2] === "OK" ? 'ok">OK' : 'soon">Sans objet') + '</span><span><span class="f188-c">' + k[0] + '</span> ' + k[1] + (k[2] === "OK" ? "" : " : pas de budget saisi ; la liasse reste validable.") + '</span></li>';
+      }).join("") + '</ul>';
+    } else if (o === "registre") {
+      var aSigner = A.registre.filter(function (r) { return !r[5]; }).length;
+      var lr = A.registre.map(function (r) {
+        return { c: [d(r[0]), '<b>' + r[1] + '</b><br><span class="f188-mute">' + r[2] + '</span>', f(r[3]), r[4], r[5] ? '<span class="dc-badge ok">Signée</span>' : '<span class="dc-badge warn">À signer</span>'] };
+      });
+      lr.push({ tot: 1, c: ["", "Dons en numéraire (= poste RC)", f(A.numeraire), "", ""] });
+      c += '<h4>Registre des donateurs ' + A.exercice + ' <span class="f188-mute">dons, donations et legs (art. 17)</span></h4>' +
+        table([{ t: "Date" }, { t: "Donateur" }, { t: "Montant", n: 1 }, { t: "Libération" }, { t: "Signature" }], lr) +
+        '<p class="f188-mute" style="margin:0.6rem 0 0">Chaque écriture est signée par le représentant légal de l\'association. Identité complète (domicile, adresse électronique, NIF d\'une personne morale) dans la fiche de chaque don. Le don en nature n\'entre pas au compte de résultat : il ira en classe 9 (note 1) au lot 10.</p>';
+      if (s.a === "envoye") c += notice("ok", "ok", "Envoyé à la présidente pour signature.", "Elle signe depuis son espace ; le registre se met à jour à sa signature.");
+      c += '<div class="f188-act"><button class="btn btn-ghost" type="button" style="border:1px solid var(--border)">Ajouter un don</button>' +
+        (aSigner && s.a !== "envoye" ? '<button class="btn btn-primary" type="button" data-f188-a="envoye">Envoyer à la présidente pour signature (' + aSigner + ')</button>' : '') +
+        '<span class="grow"></span><button class="btn btn-ghost" type="button" style="border:1px solid var(--border)">Exporter le registre (PDF, Excel)</button></div>';
+    } else if (o === "liasse") {
+      var fige = s.a === "fige";
+      c += '<h4>Liasse SYCEBNL ' + A.exercice + ' <span class="f188-mute">export figé et versionné</span></h4>' +
+        (fige ? notice("ok", "ok", "Version 1 figée le 15/12/2026 par Awa Diallo.", "Empreinte 3f9a…c21e. Une correction donnera une version 2 ; la version 1 reste lisible.") :
+          '<p class="f188-ph">Tous les contrôles bloquants sont levés. Le contrôle de la note 35 est sans objet (pas de budget) et ne bloque pas.</p>') +
+        '<div class="f188-act">' + (fige ? '<button class="btn btn-primary" type="button">' + ICO.doc + ' Télécharger le PDF</button><button class="btn btn-ghost" type="button" style="border:1px solid var(--border)">Télécharger l\'Excel</button>' :
+          (adm ? '<button class="btn btn-primary" type="button" data-f188-a="fige">Figer la liasse ' + A.exercice + '</button>' : '<span class="f188-mute">Un associé fige la liasse ; vous pouvez la préparer et la relire.</span>')) + '</div>';
+    } else {
+      c += etat("empty", "vide", "Au lot 10", "Le budget et les états par bailleur arrivent avec FE-189.");
+    }
+    return h + c + '</div>';
+  }, { v: "servi", o: "bilan" });
+
+  /* FE-180 · SYCEBNL, projet de développement */
+  bloc("projet", function (s) {
+    var P = D.projet;
+    var tete = '<div class="f188-head"><div><h3>' + P.entite + ' · exercice ' + P.exercice + ' <span class="dc-badge soon">sycebnl@1.0</span> <span class="dc-badge info">EBNL · projet de développement</span> <span class="dc-badge warn">À valider par un expert</span></h3>' +
+      '<p>Bailleur : ' + P.bailleur + '. Dans un projet, chaque charge est couverte par les fonds du bailleur : le résultat est nul et les immobilisations ne s\'amortissent pas.</p></div>' +
+      demo("États du projet", [["servi", "Servi"], ["ecart", "Écart de trésorerie"], ["loading", "Chargement"], ["error", "Erreur"]], s.v) + '</div>';
+    if (s.v === "loading") return tete + chargement(8);
+    if (s.v === "error") return tete + erreur("Les états du projet");
+    var o = s.o || "er";
+    var h = tete + onglets([["er", "Emplois et ressources"], ["reco", "Réconciliation de trésorerie"], ["bilan", "Bilan"], ["cexp", "Compte d'exploitation"], ["notes", "Notes annexes"], ["budget", "Exécution budgétaire", "Au lot 10 (FE-189)", "lot 10"]], o);
+    var c = '<div class="card-surface f188-card">', cols = [{ t: "Réf." }, { t: "Poste" }, { t: P.exercice, n: 1 }];
+    var releve = s.v === "ecart" ? P.FX - 250000 : P.FX;
+    if (o === "er") {
+      var L = [{ sec: "Ressources" }, { c: ['<span class="f188-c">FA</span>', "Fonds reçus du bailleur", f(P.recu)] }, { tot: 1, c: ['<span class="f188-c">GR</span>', "I. Ressources", f(P.recu)] }, { sec: "Emplois" }]
+        .concat(P.immo.map(function (x) { return { c: ['<span class="f188-c">' + x[0] + '</span>', x[1], f(x[2])] }; }), [{ tot: 1, c: ['<span class="f188-c">GS</span>', "A. Total des immobilisations", f(P.GS)] }],
+          P.fonct.map(function (x) { return { c: ['<span class="f188-c">' + x[0] + '</span>', x[1], f(x[2])] }; }),
+          [{ tot: 1, c: ['<span class="f188-c">GT</span>', "B. Total des charges de fonctionnement", f(P.GT)] }, { tot: 1, c: ['<span class="f188-c">GU</span>', "II. Emplois (A + B)", f(P.GU)] },
+          { tot: 1, c: ['<span class="f188-c">GV</span>', "III. Excédent des fonds reçus sur les emplois", f(P.GV)] }, { c: ['<span class="f188-c">GW</span>', "IV. Fonds disponibles en début d'exercice", fz(P.GW)] },
+          { tot: 1, c: ['<span class="f188-c">GX</span>', "V. Montant net de l'encaisse disponible", f(P.GX)] }, { c: ['<span class="f188-c">FX</span>', "Fonds du bailleur en fin d'exercice", f(P.FX)] },
+          { tot: 1, c: ['<span class="f188-c">GZ</span>', "VII. Contrôle : V = VI", '<span class="dc-badge ok">OK</span>'] }]);
+      c += '<h4>Tableau emplois-ressources ' + P.exercice + '</h4>' + table(cols, L);
+    } else if (o === "reco") {
+      c += '<h4>Réconciliation de trésorerie au 31/12/' + P.exercice + '</h4>' + table([{ t: "" }, { t: "Montant", n: 1 }], [
+        { c: ["Fonds disponibles au 1er janvier", fz(P.GW)] }, { c: ["+ fonds reçus du bailleur", f(P.recu)] }, { c: ["− emplois de l'exercice", f(-P.GU)] },
+        { tot: 1, c: ["= solde attendu", f(P.GX)] }, { c: ["Solde du relevé du compte du projet", f(releve)] }, { tot: 1, c: ["Écart", releve === P.GX ? '<span class="dc-badge ok">Aucun</span>' : '<span class="dc-badge fin-ko">' + f(releve - P.GX) + '</span>'] }]) +
+        (releve === P.GX ? "" : notice("warn", "attention", "Le relevé ne retrouve pas le solde attendu : " + f(P.GX - releve) + " F manquent.", "Cherchez une dépense payée et non saisie, ou des frais bancaires du mois de décembre. Le tableau emplois-ressources n'est pas faux : il attend la pièce.", '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)">Ouvrir le rapprochement</button>'));
+    } else if (o === "bilan") {
+      c += '<h4>Bilan du projet au 31/12/' + P.exercice + '</h4><div class="f188-grid2"><div>' + table([{ t: "Actif" }, { t: "Montant", n: 1 }], P.bilan.actif.map(function (x) { return { c: [x[0], f(x[1])] }; }).concat([{ tot: 1, c: ["Total", f(P.GS + P.FX)] }])) + '</div><div>' +
+        table([{ t: "Passif" }, { t: "Montant", n: 1 }], P.bilan.passif.map(function (x) { return { c: [x[0], f(x[1])] }; }).concat([{ tot: 1, c: ["Total", f(P.GS + P.FX)] }])) + '</div></div>';
+    } else if (o === "cexp") {
+      c += '<h4>Compte d\'exploitation ' + P.exercice + '</h4>' + table([{ t: "" }, { t: "Montant", n: 1 }], [{ c: ["Charges de fonctionnement engagées", f(P.exploitation.charges)] }, { c: ["Quote-part des fonds du bailleur rapportée aux charges", f(P.exploitation.produits)] }, { tot: 1, c: ["Résultat du projet", "0"] }]) +
+        '<p class="f188-mute" style="margin:0.6rem 0 0">Le résultat est nul par construction : il n\'est pas un « 0 » de saisie, il est la règle des projets.</p>';
+    } else if (o === "notes") {
+      c += '<h4>Notes annexes du projet <span class="f188-mute">' + P.notes + ' notes du gabarit des projets</span></h4><ul class="f188-list"><li><span class="dc-badge ok">Servie</span><span><b>Immobilisations du projet</b> : ' + f(P.GS) + ' F, non amorties.</span></li><li><span class="dc-badge ok">Servie</span><span><b>Fonds reçus par bailleur</b> : ' + P.bailleur + ', ' + f(P.recu) + ' F.</span></li><li><span class="dc-badge warn">À compléter</span><span><b>Clé de répartition investissement / fonctionnement</b> : la clé définitive du bailleur est attendue.</span></li></ul>';
+    } else {
+      c += etat("empty", "vide", "Au lot 10", "Le tableau d'exécution budgétaire arrive avec FE-189.");
+    }
+    return h + c + '</div>';
+  }, { v: "servi", o: "er" });
+
+  /* FE-180 · le dossier EBNL dans l'assistant « Nouveau dossier client » */
+  (function () {
+    var type = $("#dcType"), boite = $("#f188Ebnl");
+    if (!type || !boite) return;
+    var R = D.association.regle, sauve = null;
+    function rend() {
+      var ebnl = type.value === "ebnl";
+      boite.hidden = !ebnl;
+      var reg = $$('#dcRegPays');
+      var axeFiscal = reg.length ? reg[0].closest(".dc-axis") : null;
+      if (axeFiscal) $$(".dc-opt, .dc-why", axeFiscal).forEach(function (x) { x.style.display = ebnl ? "none" : ""; });
+      var note = $("#f188EbnlFisc");
+      if (!ebnl) return;
+      $("#dcTypeNote").innerHTML = "Référentiel appliqué : <b>SYCEBNL</b> (acte uniforme adopté le 22/12/2022, applicable depuis le 01/01/2024) — plan de 1 130 comptes, table de passage et gabarit de la famille choisie.";
+      $("#dcRefTitle").textContent = "Système comptable — SYCEBNL";
+      $("#dcRefHint").innerHTML = "Selon l'art. 6 de l'acte : la taille se mesure par type de ressource, pas au chiffre d'affaires.";
+      var sn = R.systeme === "SN";
+      $("#dcSystemeBody").innerHTML = '<label class="dc-opt' + (sn ? ' pick' : '') + '"><span class="rad"></span><span><b>Système normal</b><small>Bilan, compte de résultat, flux de trésorerie, notes.</small></span></label>' +
+        '<label class="dc-opt' + (sn ? '' : ' pick') + '"><span class="rad"></span><span><b>Système minimal de trésorerie</b><small>Pour les petites entités, sauf option.</small></span></label>' +
+        '<div class="dc-why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Proposé <b>' + (sn ? "système normal" : "SMT") + '</b> : aucune ressource ne dépasse ' + f(R.seuil) + ' F, mais leur total dépasse ce seuil deux exercices de suite (' + f(R.totalN1) + ' F puis ' + f(R.total) + ' F). Règle appliquée, contestable. Modifiable.</span></div>';
+      if (axeFiscal && !note) axeFiscal.insertAdjacentHTML("beforeend", '<p class="hint" id="f188EbnlFisc">Les obligations fiscales des entités à but non lucratif se lisent au paquet fiscal du Togo. Rien n\'est supposé ici : pas d\'impôt sur les sociétés par défaut.</p>');
+      var ax = $("#dcRecapAxes"), rf = $("#dcRecapRef");
+      if (ax) ax.textContent = "Entité à but non lucratif · " + ($('input[name="f188Fam"]:checked') ? $('input[name="f188Fam"]:checked').value : "association") + " · Togo · " + (sn ? "système normal" : "SMT");
+      if (rf) rf.innerHTML = "Type EBNL → <b>SYCEBNL</b> (plan + table de passage + gabarit de la famille) ; balance étiquetée <b>SYCEBNL</b> — appliqués automatiquement.";
+    }
+    var fam = '<div class="f188-grid2"><div class="dc-axis"><h4>Famille de l\'entité</h4><p class="hint">Elle choisit le gabarit de la liasse.</p>' +
+      '<label class="dc-opt pick"><input type="radio" name="f188Fam" value="association" checked hidden><span class="rad"></span><span><b>Association, fondation ou ONG</b><small>Bilan, compte de résultat, flux de trésorerie, notes ; registre des donateurs.</small></span></label>' +
+      '<label class="dc-opt"><input type="radio" name="f188Fam" value="projet de développement" hidden><span class="rad"></span><span><b>Projet de développement</b><small>Emplois-ressources, exécution budgétaire, réconciliation de trésorerie, bilan, compte d\'exploitation.</small></span></label></div>' +
+      '<div class="dc-axis"><h4>Forme juridique et ressources</h4><div class="dc-field"><label for="f188Forme">Forme juridique</label><select id="f188Forme"><option>Association déclarée</option><option>Fondation</option><option>Organisation non gouvernementale</option><option>Projet de développement</option></select></div>' +
+      '<p class="hint" style="margin-top:0.6rem">Ressources de l\'exercice (pour la règle de l\'art. 6) :</p><ul class="f188-list">' + R.ressources.map(function (r) {
+        return '<li><span class="dc-badge ' + (r[1] > R.seuil ? 'warn' : 'ok') + '">' + (r[1] > R.seuil ? 'au-dessus' : '≤ 30 M') + '</span><span>' + r[0] + ' : ' + f(r[1]) + ' F</span></li>';
+      }).join("") + '<li><span class="dc-badge warn">total</span><span>' + f(R.total) + ' F (' + f(R.totalN1) + ' F l\'exercice précédent)</span></li></ul></div></div>';
+    boite.innerHTML = fam;
+    boite.addEventListener("click", function (ev) {
+      var l = ev.target.closest(".dc-opt"); if (!l) return;
+      $$(".dc-opt", l.parentNode).forEach(function (x) { x.classList.toggle("pick", x === l); var i = x.querySelector("input"); if (i) i.checked = x === l; });
+      rend();
+    });
+    var origSys = $("#dcSystemeBody") ? $("#dcSystemeBody").innerHTML : "";
+    type.addEventListener("change", function () { if (type.value !== "ebnl") { var sb = $("#dcSystemeBody"); if (sb) sb.innerHTML = origSys; var n = $("#f188EbnlFisc"); if (n) n.remove(); } setTimeout(rend, 0); });
+    window.__fe188.ebnl = function () { type.value = "ebnl"; type.dispatchEvent(new Event("change")); };
+    rend();
+  })();
+
+  /* FE-144 amendée P5 · les missions clés en main (Profil du cabinet › Catalogue) */
+  bloc("missions", function (s) {
+    var M = D.missions;
+    var tete = '<div class="f188-head"><div><h3>Missions clés en main <span class="dc-badge info">Prospera</span></h3><p>Sept missions prêtes à vendre : chacune a son livrable produit par Prospera et sa lettre de mission. Ajoutez-la à votre catalogue, fixez votre prix.</p></div>' +
+      demo("Missions clés en main", [["servi", "Servi"], ["loading", "Chargement"], ["error", "Erreur"], ["vide", "Non publiées"]], s.v) + '</div>';
+    if (s.v === "loading") return tete + chargement(4);
+    if (s.v === "error") return tete + erreur("Les missions clés en main");
+    if (s.v === "vide") return tete + etat("empty", "vide", "Les missions clés en main ne sont pas encore publiées", "Money Vibes les publie avec leur modèle de lettre de mission. Votre catalogue reste utilisable.");
+    var ajoutees = M.ajoutees.slice();
+    if (s.a && ajoutees.indexOf(s.a) < 0) ajoutees.push(s.a);
+    return tete + '<div class="f188-mis">' + M.catalogue.map(function (m) {
+      var dans = ajoutees.indexOf(m[0]) >= 0;
+      return '<article class="card-surface"><h4>' + m[0] + '</h4><p>' + m[1] + '</p><div class="pied"><span class="dc-badge soon">' + m[2] + '</span><span class="f188-mute">Prix conseillé : à venir</span>' +
+        (dans ? '<span class="dc-badge ok">Dans votre catalogue</span>' : '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)" data-f188-a="' + m[0] + '">Ajouter</button>') + '</div></article>';
+    }).join("") + '</div>';
+  }, { v: "servi" });
+
+  /* FE-144 amendée P5 · le compteur « honoraires facturés grâce à Prospera » (Facturation des clients) */
+  bloc("compteur", function (s) {
+    var M = D.missions, adm = admin();
+    var tete = '<div class="f188-head"><div><h3>Honoraires facturés grâce à Prospera</h3><p>Ce que vos missions clés en main vous ont rapporté en ' + M.mois + ' : factures émises, avoirs déduits, hors taxes.</p></div>' +
+      demo("Compteur", [["servi", "Servi"], ["zero", "Rien ce mois-ci"], ["loading", "Chargement"], ["error", "Erreur"]], s.v) + '</div>';
+    if (!adm) return tete + notice("", "ferme", "Réservé aux associés.", "Le compteur montre les honoraires du cabinet ; un associé le consulte.");
+    if (s.v === "loading") return tete + chargement(3);
+    if (s.v === "error") return tete + erreur("Le compteur");
+    if (s.v === "zero") return tete + notice("", "information", "Pas encore de facture d'une mission clés en main en " + M.mois + ".", "Ajoutez une mission à votre catalogue, puis proposez-la à un client.", '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)" data-goto-page="catalogue">Voir les missions clés en main</button>');
+    var par = Object.keys(M.parMission).map(function (k) { return { c: [k, f(M.parMission[k])] }; });
+    par.push({ tot: 1, c: ["Total", f(M.total)] });
+    return tete + '<div class="f188-kpis"><div class="wstat"><span class="ws-ico">' + ICO.ok + '</span><span class="ws-txt"><b>' + f(M.total) + ' F</b><small>facturés en ' + M.mois + '</small></span></div>' +
+      '<div class="wstat"><span class="ws-ico">' + ICO.doc + '</span><span class="ws-txt"><b>' + f(M.abonnement) + ' F</b><small>votre abonnement du mois</small></span></div></div>' +
+      '<div class="card-surface f188-card"><h4>Par mission</h4>' + table([{ t: "Mission" }, { t: "Honoraires HT", n: 1 }], par) +
+      '<p class="f188-mute" style="margin:0.6rem 0 0">' + M.factures.length + ' pièces comptées (' + M.factures.filter(function (x) { return x[3] < 0; }).length + ' avoir). Un brouillon ne compte pas ; une facture compte le jour de son émission.</p></div>';
+  }, { v: "servi" });
+
+  /* FE-145 amendée R1 · la DRC CNSS du mois (onglet « Paie » de la fiche dossier) */
+  bloc("drc", function (s) {
+    var R = D.drc, adm = admin();
+    var tete = '<div class="f188-head"><div><h3>Déclaration CNSS de ' + R.mois + ' (DRC)</h3><p>Rémunérations et cotisations de chaque salarié, au format du guide de la CNSS. À déposer et payer au plus tard le ' + d(R.echeance) + '.</p></div>' +
+      demo("DRC", [["prete", "Prête"], ["avant", "Paie non clôturée"], ["motif", "Motif de sortie manquant"], ["deposee", "Déposée"], ["loading", "Chargement"], ["error", "Erreur"]], s.v) + '</div>';
+    if (s.v === "loading") return tete + chargement(6);
+    if (s.v === "error") return tete + erreur("La déclaration");
+    if (s.v === "avant") return tete + notice("", "information", "La DRC se prépare à la clôture de la paie de " + R.mois + ".", "Elle reprend les bulletins clôturés : rien à saisir de plus.");
+    var lignes = R.lignes.map(function (l) {
+      var motif = l.sortie ? (s.v === "motif" ? '<span class="dc-badge warn">à choisir</span>' : '102<br><span class="f188-mute">démission</span>') : "";
+      return { c: [l.cnss + '<br><span class="f188-mute">' + l.mle + '</span>', l.nom + (l.sortie ? '<br><span class="f188-mute">sortie le ' + d(l.sortie) + '</span>' : ''), String(l.type), String(l.jours), f(l.rem), motif, f(l.RP), f(l.PF), f(l.PV), f(l.AMU)] };
+    });
+    lignes.push({ tot: 1, c: ["", R.lignes.length + " salariés", "", "", f(R.tot.rem), "", f(R.tot.RP), f(R.tot.PF), f(R.tot.PV), f(R.tot.AMU)] });
+    var h = tete;
+    if (s.v === "motif") h += notice("warn", "attention", "Choisissez le motif de sortie de Kodjo Amegah.", "Il a quitté l'entreprise le 20/11/2026 : la CNSS exige un motif (colonne K) pour une sortie. Le fichier se télécharge ensuite.", '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)">Choisir le motif</button>');
+    if (s.v === "deposee") h += notice("ok", "ok", "Déposée sur le portail de la CNSS le 04/12/2026 par Awa Diallo.", "Référence 65354/112026/1, accusé joint au dossier. Le paiement de " + f(R.tot.cotisations) + " F reste à faire avant le " + d(R.echeance) + ".");
+    h += '<div class="f188-kpis"><div class="wstat"><span class="ws-ico">' + ICO.doc + '</span><span class="ws-txt"><b>' + f(R.tot.rem) + ' F</b><small>masse salariale déclarée</small></span></div>' +
+      '<div class="wstat"><span class="ws-ico">' + ICO.ok + '</span><span class="ws-txt"><b>' + f(R.tot.cotisations) + ' F</b><small>cotisations dues (RP, PF, PV, AMU)</small></span></div>' +
+      '<div class="wstat"><span class="ws-ico warn">' + ICO.attention + '</span><span class="ws-txt"><b>' + d(R.echeance) + '</b><small>échéance (le ' + R.jourLimite + ' du mois suivant)</small></span></div></div>';
+    h += '<div class="card-surface f188-card"><h4>État nominatif <span class="f188-mute">taux du référentiel ' + R.version + ' : RP 2 %, PF 3 %, PV 16,5 %, AMU 10 %</span></h4>' +
+      table([{ t: "N° assuré" }, { t: "Salarié" }, { t: "Type" }, { t: "Jours" }, { t: "Rémunération", n: 1 }, { t: "Motif" }, { t: "RP", n: 1 }, { t: "PF", n: 1 }, { t: "PV", n: 1 }, { t: "AMU", n: 1 }], lignes) +
+      '<p class="f188-mute" style="margin:0.6rem 0 0">Numéros CNSS masqués à l\'écran, complets dans le fichier. Type 1 : CDI ; 5 : CDD. Nature de rémunération : 1, ordinaire. Montants arrondis au franc (règle d\'arrondi à confirmer avec la CNSS).</p>' +
+      '<div class="f188-act">' + (s.v === "motif" ? '<button class="btn btn-primary" type="button" disabled>Télécharger le fichier DRC (Excel)</button>' : '<button class="btn btn-primary" type="button">' + ICO.doc + ' Télécharger le fichier DRC (Excel)</button>') +
+      (s.v === "prete" ? (adm ? '<button class="btn btn-ghost" type="button" style="border:1px solid var(--border)" data-f188-v="deposee">J\'ai déposé la DRC</button>' : '<span class="f188-mute">Un associé note le dépôt et joint l\'accusé.</span>') : '') +
+      '<span class="grow"></span><span class="f188-mute">Le dépôt se fait sur le portail de la CNSS.</span></div></div>';
+    return h;
+  }, { v: "avant" });
+
+  /* FE-155 amendée P3 · le visa du cabinet (Financement, étape 7) */
+  bloc("visa", function (s) {
+    var Pr = D.preuve, adm = admin();
+    var tete = '<div class="f188-head"><div><h3>' + ICO.sceau.replace('<svg ', '<svg width="18" height="18" ') + ' Le visa du cabinet</h3><p>Le cabinet vise le dossier figé avant de le remettre : la banque sait qui l\'a établi et sur quelles preuves.</p></div>' +
+      demo("Visa", [["aviser", "À viser"], ["vise", "Visé"], ["accuse", "Accusé manquant"], ["loading", "Chargement"], ["error", "Erreur"]], s.v) + '</div>';
+    /* Le visa porte sur une version figée : tant que le dossier ne l'est pas, l'étape 7 le dit déjà et le visa n'apparaît pas. */
+    var nf = $('[data-fin-if="vue=detail step=suivi fige=0|1"]');
+    if (nf && !nf.classList.contains("fin-off")) return "";
+    if (s.v === "loading") return tete + chargement(4);
+    if (s.v === "error") return tete + erreur("Le visa");
+    var manque = s.v === "accuse";
+    var niveau = manque ? 1 : 2;
+    var pieces = Pr.pieces.map(function (p, i) {
+      var ok = !(manque && i === 2);
+      return '<li><span class="dc-badge ' + (ok ? 'ok">Joint' : 'warn">Manque') + '</span><span><b>' + p[0] + '</b> : ' + (ok ? p[1] : 'l\'accusé de janvier 2026 manque') + '</span></li>';
+    }).join("");
+    var h = tete + '<div class="card-surface f188-card"><h4>Niveau de preuve</h4><div class="f188-preuve">' + Pr.niveaux.map(function (n, i) { return '<span class="' + (i === niveau ? (manque ? 'low' : 'now') : '') + '">' + n + '</span>'; }).join("") + '</div>' +
+      '<ul class="f188-list">' + pieces + '</ul>';
+    if (manque) h += '<div style="margin-top:0.7rem">' + notice("warn", "attention", "Sans l'accusé de janvier, le dossier est « établi par le cabinet », pas « déposé ».", "Joignez l'accusé, ou visez avec ce niveau : la banque le lira tel quel.", '<button class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)">Joindre l\'accusé</button>') + '</div>';
+    if (s.v === "vise") {
+      h += '<div style="margin-top:0.7rem">' + notice("ok", "sceau", "Visé le 13/02/2026 à 16 h 05 par Awa Diallo, associée, expert-comptable.", "Pour les trois banques, sur la version 1 de chaque dossier. Le visa figure en première page et dans le fichier Excel ; il n'est pas une certification des comptes.") + '</div>';
+    } else {
+      h += '<p class="f188-ph" style="margin-top:0.7rem">Votre visa engage le cabinet : il atteste que le dossier est établi à partir des comptes que vous tenez et des pièces jointes. Il n\'est pas une certification des comptes.</p>' +
+        '<div class="f188-act">' + (adm ? '<button class="btn btn-primary" type="button" data-f188-v="vise">' + ICO.sceau + ' Viser les 3 dossiers</button>' : '<span class="f188-mute">Un associé vise le dossier.</span>') + '</div>';
+    }
+    return h + '</div>';
+  }, { v: "aviser" });
+
+  $$("#roleSeg [data-role]").forEach(function (b) { b.addEventListener("click", function () { setTimeout(function () { Object.keys(BLOCS).forEach(dessine); }, 0); }); });
+  document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("[data-fin-root], [data-dc-tab]")) setTimeout(function () { dessine("visa"); }, 0); });
+  document.addEventListener("click", function (ev) {
+    var g = ev.target.closest('[data-f188] [data-goto-page]');
+    if (g) { var n = $('.nav-item[data-page="' + g.dataset.gotoPage + '"]'); if (n) n.click(); }
+  });
+})();
 </script>
