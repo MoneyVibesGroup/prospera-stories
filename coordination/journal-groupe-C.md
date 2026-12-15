@@ -776,6 +776,15 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-15, STORY-1232 (lot 9 n° 10, EPIC-284) — `bilan-service`, annoncé AVANT le code.** Un refus neuf,
+  `409 ETATS_EBNL_NON_SERVIS` (dossier `EBNL` de famille `PROJET` jusqu'à STORY-1234, ou de famille inconnue). Les
+  états d'un dossier `EBNL` / `ASSOCIATION` portent désormais un TFT (JO p. 348) et 45 notes, par les mêmes DTO et
+  routes. `bilan-service` lit en plus `familleEbnl` sur `dossier.created` / `dossier.updated` (publiée par 1231,
+  producteur inchangé) ; `EBNL` → `SYCEBNL` et le tag de balance `SYCEBNL` y sont reconnus. Le paquet d'états
+  `etats-sycebnl-associations@1.0` est un artefact `_meta` interne (ni catalogue, ni miroir) ; `sycebnl@1.0` ne change
+  pas d'un octet. Aucune route, aucun topic. Fiche : `stories/STORY-1232.md`. **→ A (FE-180, porté par C)** : le TFT et
+  les notes SYCEBNL arrivent par les routes existantes de la liasse.
+
 - **2026-12-15, STORY-1267 (lot 9 n° 9, EPIC-269) — `prospera-paie-service`, annoncé AVANT le code.** Six routes neuves
   pour la console (AP-53), sous `/api/v1/admin/referentiels/social-tg` : `GET`, `GET /versions/{version}`, `PUT` et
   `DELETE /brouillon`, `POST /versions` (`dateEffet`, `motif`), `GET /versions/{version}/differences` ; pas de relecture
@@ -784,6 +793,7 @@ seulement.
   `source.nature` `SOCIAL_TG` et `source.version`, `article`, `date`, `lien` sur la source d'un élément, `manque`
   `NON_PUBLIE`. Fait `paie.periode.cloturee@1` : schéma inchangé, `referentiel.nature` peut valoir `SOCIAL_TG`.
   Manifeste `paie` inchangé ; aucun topic. Fiche : `stories/STORY-1267.md`.
+
 - **2026-12-09, STORY-1231 (lot 9 n° 6, EPIC-283) — `dossier-service` (prêté par B) et `balance-service`, annoncé AVANT
   le code, PUBLIÉ le 09/12 (#74 `dev` `08cac23`, #204 `dev` `02599af`).** **OpenAPI de `dossier-service`** : `TypeEntite` gagne `EBNL` ; `FormeJuridique` gagne `ASSOCIATION`,
   `FONDATION`, `ORGANISATION_RELIGIEUSE`, `ORDRE_PROFESSIONNEL`, `PROJET` ; `ReferentielComptable` gagne `SYCEBNL`
@@ -882,6 +892,14 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-15 — STORY-1232 : le TFT des associations depuis une balance.** Le JO (p. 348) impose la méthode directe ;
+  une balance N et N-1 ne porte pas les mouvements. **Choix par défaut appliqué (Q-PO-1232-1)** : chaque ligne lit des
+  postes (table de D-1232-4, lignes « estimé »), `FD` (manifestations, `706` rangé en `RG` par le JO), `FL`, `FO`, `FQ`
+  à compléter ; la variation reconstituée égale celle du bilan quand le résultat N-1 est en réserves ; le contrôle de
+  trésorerie reste informatif, comme au SYSCOHADA.
+- **❓ 2026-12-15 — STORY-1232 : un dossier EBNL de famille PROJET avant STORY-1234.** **Choix par défaut appliqué
+  (Q-PO-1232-2) : refus nommé** `409 ETATS_EBNL_NON_SERVIS`, jamais les états des associations (les comptes `46` et
+  `702` des projets n'y ont pas de poste).
 - **✅ 2026-12-08 — PRA-09 : maquette validée par l'utilisateur le 08/12/2026** (l'Administration dans « Espace
   applicatif » : bilan, rôles et droits, données, essai ; Artifact https://claude.ai/artifact/FEn4wbM4pYPJYJ3uqLoBgp, version `1796753280-d9f9`).
   Code livré le 09/12 (prospera-app #9).

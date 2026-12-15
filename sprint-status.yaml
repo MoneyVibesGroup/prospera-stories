@@ -204,6 +204,14 @@ reserved_ranges:
       Fiche écrite avant le code le 2026-12-09. D-1231-1 → 10 ; Q-PO-1231-1 (EBNL + SMT : refus nommé jusqu'à 1233) et
       Q-PO-1231-2 (cinq formes + AUTRE), défauts appliqués. DONE le 2026-12-09 : dossier-service #74 (dev 08cac23, rendu à B) et balance-service #204 (dev 02599af), fusionnées sans CI GitHub sur preuves locales. Reste le geste de l'utilisateur : déposer sycebnl@1.0 au catalogue et l'octroyer (sinon 409 REFERENTIEL_NON_HABILITE).
       Débloque 1232, 1234, 1235.
+  - range: "STORY-1232"
+    status: "ready-for-dev"
+    owner: "Groupe C, lot 9 n° 10 (EPIC-284, 8 pts) — états des associations sous SYCEBNL : TFT du JO (p. 348, méthode directe reconstituée des balances N et N-1), 45 notes (p. 350-394), contrôles sur la batterie existante ; paquet d'états etats-sycebnl-associations@1.0 posé sur sycebnl@1.0 inchangé, composé par le moteur pour un dossier EBNL / ASSOCIATION ; EBNL → SYCEBNL et tag SYCEBNL dans bilan-service ; familleEbnl au read-model ; PROJET → 409 ETATS_EBNL_NON_SERVIS (STORY-1234)"
+    source_doc: "prospera-stories/stories/STORY-1232.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      Fiche écrite avant le code le 2026-12-15. D-1232-1 → 8 ; Q-PO-1232-1 (table du TFT direct, contrôle de trésorerie
+      informatif) et Q-PO-1232-2 (PROJET refusé jusqu'à 1234), défauts appliqués. Débloque 1233, 1234, 1237, FE-180.
   - range: "STORY-1265"
     status: "done"
     owner: "Groupe C, lot 9 n° 7 (EPIC-266, 3 pts, R4) — les exigences des banques publiées par la console : bilan-service sert la route de AP-50 (brouillon, publication datée et sourcée, différences, relecture) sous /api/v1/admin/referentiels/exigences-bancaires-uemoa ; le dossier lit la version en vigueur par le port de STORY-1085"
