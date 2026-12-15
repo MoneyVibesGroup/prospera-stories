@@ -734,6 +734,13 @@ seulement.
 > l'OpenAPI, `package.json`, les migrations, `read-models/`, les copies de référentiels, le générateur et le registre
 > des paquets ; message à B (`moneyvibes-apps-39`) à chaque annonce.
 
+- **2026-12-15, demande de A (STORY-1231 au front) — `prospera-frontend-expert-comptable`, annoncé AVANT la fusion
+  (PR #98, branche `c-ebnl-cliche-dossier`).** Fichiers communs : les clichés `src/types/api/openapi/{dossier,auth,catalog}.json`
+  recopiés à l'octet depuis `openapi.json` des services en `dev` (dossier-service `f90100f`, FE-118 compris) et leurs types
+  générés `src/types/api/{dossier,auth,catalog}.ts`. `auth` et `catalog` étaient aussi rouges sur `origin/dev` (ajouts seuls,
+  aucun code du front touché) ; les huit autres clichés ne bougent pas ; `package.json` inchangé. Code : `features/dossiers`
+  (EBNL libellé, non proposé à la création avant FE-180). PR rebasée sur `origin/dev` juste avant la fusion.
+
 - **PUBLIÉ (2026-12-09 : cabinet #10 `a66b7a9`), conforme à l'annonce ;** **2026-12-08, suite de STORY-1089 (demande de D en STORY-1184, FE-175 écart 1) — `prospera-cabinet-service`, annoncé
   AVANT le code (branche `MNV-1089-prospect`, dossier `modules/missions`, une ligne de `modules/honoraires`).** La mission
   d'un prospect : portée `{ organisationId, prospectId, raisonSociale }` acceptée par `MissionsService` (lister, lire,
