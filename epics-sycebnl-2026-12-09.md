@@ -5,8 +5,8 @@ demande: "l'utilisateur (08/12) : la 1.0 de l'expert-comptable comprend SYCEBNL 
 sources:
   - cadrage-ong-sycebnl-2026-11-23.md (décisions Q1 → Q4)
   - referentiels/ : acte-sycebnl-articles.json, etats-sycebnl-associations.json, etats-sycebnl-projets-smt.json, plan-comptable-sycebnl.json, sycebnl-amorce.json
-epics: EPIC-283, EPIC-284 (écrits ici) ; EPIC-285, EPIC-286 (réservés, écrits avec leur première fiche)
-stories: STORY-1230, STORY-1231, STORY-1232
+epics: EPIC-283, EPIC-284, EPIC-285 (écrits ici ; EPIC-285 avec STORY-1235) ; EPIC-286 (réservé, écrit avec sa première fiche)
+stories: STORY-1230, STORY-1231, STORY-1232, STORY-1235
 ---
 
 # SYCEBNL — les associations et les projets
@@ -48,3 +48,19 @@ son système.*
 Règle de l'épic (STORY-1232, D-1232-1 et D-1232-8) : les états vivent dans des **paquets d'états** à part, posés sur le
 paquet comptable `sycebnl@1.0` qui ne change pas ; un pont `référentiel@version|famille` (puis système) choisit le
 paquet d'états d'un dossier ; sans pont, refus nommé `409 ETATS_EBNL_NON_SERVIS`.
+
+## EPIC-285 — SYCEBNL : le registre des donateurs, le fiscal, la liasse, la recette
+
+*En tant qu'expert-comptable qui tient une association ou un projet financé, je tiens son registre des donateurs signé,
+je connais ses obligations fiscales au Togo et je remets une liasse SYCEBNL figée, versionnée et exportable.*
+
+| Story | Objet | Pts | Dépôts | Dépend de |
+|---|---|:--:|---|---|
+| **STORY-1235** | registre des donateurs (art. 17) : écritures numérotées sans trou, signées par le représentant légal sous un droit, chaîne d'empreintes, rapprochement informatif avec le poste `RC`, export PDF et XLSX ; module `ebnl` (D-L9-4) | 5 | `bilan-service` | 1231 |
+| STORY-1236 | obligations fiscales des EBNL au Togo | 5 | `prospera-fiscal-service` | 1235 |
+| STORY-1237 | liasse SYCEBNL : export PDF et XLSX, figée et versionnée | 5 | `bilan-service` | 1232 → 1234 |
+| STORY-1264 (lot 10) | contributions volontaires en nature (classe 9, note 1), bénévolat au SMIG du paquet | 3 | `bilan-service` | 1232 |
+| STORY-1238 (lot 10) | recette SYCEBNL : association (normal), petite association (SMT), projet avec budget et deux bailleurs | 3 | `prospera-recette` | 1237, 1262 → 1264, FE-180, FE-189 |
+
+Règle de l'épic (STORY-1235, D-1235-1) : ce qui est propre aux EBNL et n'est pas un état financier (registre, budget)
+vit dans le module `ebnl` de `bilan-service`, refusé à tout dossier qui n'est pas `EBNL` (`409 …_HORS_EBNL`).
