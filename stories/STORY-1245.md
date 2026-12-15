@@ -1,6 +1,6 @@
 # STORY-1245 : Le socle de `prospera-ia-service` : dépôt neuf, module `ia`, deux profils
 
-Status: in-progress (2026-12-15) — lot 9 de B, n° 1 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 1 ;
+Status: done (2026-12-15) — lot 9 de B, n° 1 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 1 ;
 identifiant réservé par le plan).
 
 **Épic :** EPIC-245 (le socle : `prospera-ia-service`, les deux façons de tourner ★) · FR-1 → FR-3, FR-8, FR-11, FR-25,
@@ -108,3 +108,26 @@ Routes servies par `prospera-ia-service` (cliché `openapi.json`) : `GET /api/v1
   suppression de base ou de collection ; le test aller-retour vient avec le registre (1246).
 - `auth-service` : ajouter `prospera-ia-service` à `AUTH_AUDIENCE` quand une route de client sera servie (1246).
 - `src/modules/automatisations/` : à D (1281, 1282).
+
+## Livraison (2026-12-15)
+
+- **prospera-plateforme #59** → dev `efb2a3f`, tag annoté `contrats-ia-v1` : `contrats/ia/` contient `codes-ia.json`
+  (18 codes, ETAT 200 / REFUS 4xx / ERREUR 500) et `profils-ia.json` (EN_LIGNE et LOCAL, les 10 différences d'AD-3),
+  avec leurs schémas draft-07 fermés. Tests 971/971, mutation 4/4.
+- **prospera-ia-service #1** → dev `0b6ca30` (rejeu de `ffa891a`, arbre identique). Dépôt créé par l'utilisateur.
+  Livré : NestJS 11 sur :3417 en Node 24 ; MongoDB 8.0 en jeu de répliques ; client Kafka de Confluent chargé à la
+  demande ; modules `ia`, `assistant` et `automatisations` (ces deux derniers en coquilles).
+  Le profil est lu de façon fermée, avec un adaptateur par différence (isolation). La table unique des codes est servie
+  par un filtre. `MODULE_DEPENDANCE_MANQUANTE` est levé au démarrage. Le balayage de CI couvre six règles.
+  Les copies vendues sont épinglées par sha256 et l'instantané OpenAPI est figé.
+  Preuves locales, sans CI GitHub :
+  - lint 0, typecheck 0, build OK ;
+  - jest 119/119 (contrat en processus sur les deux profils) ;
+  - mutation 15/15.
+- **Job `profils` (Docker) non joué.** Les deux images se construisent. `kafka-ia` est pourtant resté unhealthy en
+  5 min : le broker perdait ses propres heartbeats KRaft sur un poste saturé, avec une config identique aux piles déjà
+  prouvées. La pile a été abandonnée à 30 min, `down -v` fait et le verrou rendu. `/health`, le contrat en HTTP et
+  « ia-local sans port publié » restent à rejouer en Docker. Ils le seront avec la première story qui touche la pile
+  (1246).
+- Manifestes inchangés : rien à faire au catalogue (D-1245-2).
+- Fiche et annonce « ⚠ Contrats » avant le code : stories #1445.
