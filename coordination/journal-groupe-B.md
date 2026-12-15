@@ -643,6 +643,21 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-15, STORY-1245 (lot 9, n° 1) — contrat NEUF `prospera-plateforme/contrats/ia/`, annoncé AVANT la fusion**
+  (plateforme **#59**, branche `MNV-1245`, étiquette `contrats-ia-v1` posée après la fusion). `codes-ia.json` (+ schéma
+  draft-07 `@1`) : la **table unique des codes** de `prospera-ia-service` (AD-51) — `ETAT` en 200 (`INDISPONIBLE`,
+  `NON_INSTALLE`, `DEGRADE`, `CAPACITE_BIENTOT`), `REFUS` en 4xx (`NON_AUTHENTIFIE` 401, trois gates `*_NOT_ENTITLED`
+  403, `INTROUVABLE` 404, `PROMOTION_REFUSEE` 409, `FORMAT_NON_SUPPORTE` 415, `MODULE_DEPENDANCE_MANQUANTE` 422,
+  `SANTE_HORS_INSTANCE` 422, `QUOTA_INFERENCE_DEPASSE` 429), `ERREUR_INTERNE` 500 ; codes **internes**
+  (`ORGANISATION_HORS_JETON`, `ORGANISATION_HORS_INSTANCE`, `ROLE_NON_AUTORISE`) rendus `INTROUVABLE`. Un code
+  s'ajoute, ne change jamais de statut : **1246 y ajoute les siens et le contrat de proposition**. `profils-ia.json`
+  (+ schéma `@1`) : `EN_LIGNE`, `LOCAL` et la liste fermée des dix différences d'AD-3. Service neuf
+  `prospera-ia-service` (`:3417`) : routes `GET /api/v1/instance/{ia|assistant|automatisations}/{organisationId}/sante`
+  (cliché `openapi.json`). Aucun fait Kafka, aucun manifeste changé (les trois sont déjà au catalogue). **Pour A, C, D** :
+  rien à faire ; **D** (1281, 1282) trouvera `src/modules/automatisations/` en coque, qui n'importe de `ia` que
+  `src/modules/ia/public.ts` (balayage de CI).
+
+
 
 ## Questions à l'utilisateur ou au PO
 
