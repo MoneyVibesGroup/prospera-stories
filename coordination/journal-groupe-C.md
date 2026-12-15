@@ -320,6 +320,12 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ B (2026-12-15, STORY-1235) : le droit d'organisation `registre-donateurs:signer` dans auth-service** — porté dans
+  `perms[]`, donné par l'administrateur de l'organisation au compte du représentant légal d'un dossier EBNL (la
+  présidente signe le registre des donateurs depuis son compte, D-188-3) ; recopie dans `permission.enum.ts` des voisins
+  qui la tiennent. `bilan-service` le lit sur `POST …/ebnl/registre-donateurs/{numero}/signature` (sinon
+  `403 DROIT_INSUFFISANT`). Sans lui, le registre se prépare et s'exporte en brouillon. — ouverte
+
 - **→ A (2026-12-15, FE-118, front) : deux e2e rouges sur `dev`** — `e2e/dossier-axes-dates.spec.ts:267` et `:294`
   échouent sur `origin/dev` `9f7b05e` (et à l'identique sur la PR #98) : `getByLabel('Régime fiscal')` résout deux
   éléments, la section « Régime fiscal particulier » de FE-118 et le `<select>` des axes. Prouvé le 15/12 au poste (PR #98,
@@ -814,6 +820,15 @@ seulement.
   producteur inchangé) ; un dossier `EBNL` / `ASSOCIATION` au SMT reçoit les états SMT du JO (p. 434-438) par les mêmes
   DTO. Paquet d'états `etats-sycebnl-smt@1.0`, interne. Fiche : `stories/STORY-1233.md`. **→ A (FE-180, porté par C)** :
   `systemeEbnl` et la liasse SMT. **→ B (pour information)** : un consommateur de plus sur `dossier.axes.decides`.
+- **2026-12-15, STORY-1235 (lot 9 n° 13, EPIC-285) — `bilan-service`, annoncé AVANT le code.** Module neuf `ebnl`, six
+  routes sous `/api/v1/dossiers/{dossierId}/ebnl/registre-donateurs` : `GET` (registre par période, totaux, état de la
+  chaîne), `POST` (écriture), `PATCH /{numero}`, `POST /{numero}/signature` (droit `registre-donateurs:signer`),
+  `GET /rapprochement?jeuEtatsId=` (dons en numéraire face au poste `RC`, informatif), `GET /export?format=pdf|xlsx`.
+  Refus neufs : `409 REGISTRE_DONATEURS_HORS_EBNL`, `422 ECRITURE_DONATEUR_INVALIDE`, `404 ECRITURE_DONATEUR_INTROUVABLE`,
+  `422 ECRITURE_INCOMPLETE`, `409 ECRITURE_SIGNEE`, `409 REGISTRE_CONCURRENT`, `409 RAPPROCHEMENT_HORS_SYCEBNL` ;
+  `403 DROIT_INSUFFISANT`. Collection neuve `ebnl_registre_donateurs` (plans C13). Aucun topic, aucun DTO existant ne
+  change. Fiche : `stories/STORY-1235.md`. **→ B** : le droit (« Demandes »). **→ A (FE-180, porté par C)** : l'onglet
+  « Registre des donateurs » lit ces routes.
 
 - **2026-12-15, STORY-1232 (lot 9 n° 10, EPIC-284) — `bilan-service`, annoncé AVANT le code, PUBLIÉ le 15/12 (#221 `dev` `70c1893`).** Un refus neuf,
   `409 ETATS_EBNL_NON_SERVIS` (dossier `EBNL` de famille `PROJET` jusqu'à STORY-1234, ou de famille inconnue). Les
@@ -941,6 +956,12 @@ seulement.
   (Q-PO-1233-2)** : la liasse bascule au système normal et le dit (`systemeEbnl.applique: SN`, critère et chiffre),
   au lieu de refuser.
 
+- **❓ 2026-12-15 — STORY-1235 : le registre des donateurs.** **Choix par défaut appliqués** : **Q-PO-1235-1** — signer =
+  le droit `registre-donateurs:signer` du représentant légal et une chaîne d'empreintes sha256 (rang, empreinte
+  précédente) ; ni signature électronique qualifiée, ni lien de signature par courriel. **Q-PO-1235-2** — tous les
+  champs de l'art. 17 sont exigés pour signer, adresse électronique comprise. **Q-PO-1235-3** — le rapprochement des
+  dons en numéraire avec le poste `RC` est informatif, jamais bloquant (le `704` porte aussi des quêtes sans donateur
+  nommé ; un don affecté à un investissement va en `16x`).
 - **Q-PO-1267-1 (15/12, STORY-1267)** — durée légale et majorations des heures supplémentaires : rien d'inventé, elles restent
   à compléter jusqu'à la saisie sourcée par la console (défaut : aucune valeur d'essai en production). **Q-PO-1267-2** — une
   version qui prend effet en cours de mois vaut pour tout le mois (défaut : le dernier jour du mois fait foi, comme
