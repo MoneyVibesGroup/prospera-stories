@@ -800,6 +800,9 @@ seulement.
   `source.nature` `SOCIAL_TG` et `source.version`, `article`, `date`, `lien` sur la source d'un élément, `manque`
   `NON_PUBLIE`. Fait `paie.periode.cloturee@1` : schéma inchangé, `referentiel.nature` peut valoir `SOCIAL_TG`.
   Manifeste `paie` inchangé ; aucun topic. Fiche : `stories/STORY-1267.md`.
+- **2026-12-15, STORY-1267 — livrée, sans CI GitHub** (preuves locales en commentaire de la PR) : `prospera-paie-service`
+  #4 → `dev` `5f66f52`. Contrat publié tel qu'annoncé. La demande → B (droit `referentiel-social:publier`, relais du BFF)
+  reste ouverte ; sans elle, AP-53 lit mais ne publie pas.
 
 - **2026-12-09, STORY-1231 (lot 9 n° 6, EPIC-283) — `dossier-service` (prêté par B) et `balance-service`, annoncé AVANT
   le code, PUBLIÉ le 09/12 (#74 `dev` `08cac23`, #204 `dev` `02599af`).** **OpenAPI de `dossier-service`** : `TypeEntite` gagne `EBNL` ; `FormeJuridique` gagne `ASSOCIATION`,
@@ -899,6 +902,10 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **Q-PO-1267-1 (15/12, STORY-1267)** — durée légale et majorations des heures supplémentaires : rien d'inventé, elles restent
+  à compléter jusqu'à la saisie sourcée par la console (défaut : aucune valeur d'essai en production). **Q-PO-1267-2** — une
+  version qui prend effet en cours de mois vaut pour tout le mois (défaut : le dernier jour du mois fait foi, comme
+  `enVigueurDepuis`). Textes à fournir par l'utilisateur ou son fiscaliste.
 - **❓ 2026-12-15 — STORY-1232 : le TFT des associations depuis une balance.** Le JO (p. 348) impose la méthode directe ;
   une balance N et N-1 ne porte pas les mouvements. **Choix par défaut appliqué (Q-PO-1232-1)** : chaque ligne lit des
   postes (table de D-1232-4, lignes « estimé »), `FD` (manifestations, `706` rangé en `RG` par le JO), `FL`, `FO`, `FQ`

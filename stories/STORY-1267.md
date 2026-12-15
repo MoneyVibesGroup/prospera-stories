@@ -1,6 +1,7 @@
 # STORY-1267 : Le référentiel social du Togo publié par la console, chaque valeur sourcée — la route que `prospera-paie-service` sert à AP-53
 
-Status: ready-for-dev — fiche écrite le 2026-12-15 par une sous-session du groupe C, **avant le code**.
+Status: done — fiche écrite le 2026-12-15 par une sous-session du groupe C, **avant le code** (prospera-stories #1441) ;
+livrée le 2026-12-15 (`prospera-paie-service` PR #4, fusionnée en rebase sur `dev` → `5f66f52`).
 
 **Épic :** EPIC-269 (`epics-services-cabinet-2026-11-18.md`, lot P1, AP-53). **Points :** 5. **Rempart :** R1. **Lot :** 9
 (plan §5.3, n° 9).
@@ -139,3 +140,20 @@ Specs du domaine (formes, sources, différences, numéro, écriture dans le paqu
 service (brouillon, publication, lecture par mois), du port (2026.1 inchangée, 2026.2 à sa date) ; e2e HTTP de la
 console (vrais jetons, vraies gardes, magasin en mémoire) ; invariants du socle étendus ; lint, `tsc`, build, suites
 unitaires et e2e entières ; e2e MongoDB réel de la paie (Docker, verrou) puisque le port lu par la clôture change.
+
+## Preuves (2026-12-15, sans CI GitHub)
+
+`prospera-paie-service` PR #4, SHA testé `2b8d288`, fusionné sur `dev` → `5f66f52`. Le dépôt n'a pas de workflow :
+scripts de `package.json` joués sur le poste (Node 25, `npm ci --ignore-scripts`), commentaire « Preuves locales (sans
+CI GitHub) » sur la PR.
+- `prettier --check` conforme ; `eslint --max-warnings 0` 0 ; `tsc --noEmit` 0 erreur ; `nest build` OK.
+- Unitaires : 31 suites, 342 réussis, 5 sautés. Au premier passage (poste chargé), 3 rouges : la garde « aucun taux dans
+  le code » (D-1092-20) a trouvé la borne `1.5` de l'AC-9, réécrite `3 / 2` (`2b8d288`) ; deux bornes de temps de 5 s
+  (livre XLSX, clôtures simultanées) vertes au rejeu.
+- E2e : `social-tg-console` 5/5 (HTTP, vrais jetons et gardes, magasin en mémoire) ; `paie.e2e-spec` sur vrai MongoDB en
+  jeu de répliques (Docker, verrou, pile `grp-c-1267`) : 16/16 (mongo:7 replSet, --testTimeout=30000).
+- Mutations à la main, toutes tuées : source inchangée, totaux CNSS non recalculés, borne du SMIG (AC-9), mois lu au
+  premier jour au lieu du dernier.
+- Écarts à la fiche : aucun refus `SOCIAL_VERSION_PUBLIEE` (aucune route n'écrit une version) ; la 2026.1 montre le
+  barème sans l'article par tranche (la source de l'élément le porte) ; la forme des limites des déductions du brut :
+  `tauxDuBrut` ou `montantAnnuel`.
