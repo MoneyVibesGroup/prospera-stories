@@ -976,6 +976,10 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   « de 10 à 15 ans selon le secteur » : le dossier ne porte ni secteur ni choix de durée, 10 ans retenus (contenu à fixer avec le
   fiscaliste de l'utilisateur) ; (5) conditions de maintien (80 % de la production exportée, retrait, reprise rétroactive) non
   suivies ; retirer = nouvelle décision `AUCUN` avec motif. Détail dans `frontend-stories/FE-118.md`.
+  **Mise à jour 13/12 (livraison de FE-118)** : (1) RÉGLÉ dans la story (dossier-service #75 : `regimesDerogatoires`
+  sur `GET /pays`) ; (3) RÉGLÉ (balance-service #208 : `GET …/fiscal/regime-derogatoire`, avantage daté) ; (2), (4), (5)
+  restent à l'arbitrage du PO (décisions par défaut : comportement de l'API gardé et dit ; 10 ans retenus, « à
+  confirmer » à l'écran ; conditions de maintien non suivies).
 - → C (29/11, FE-077, `prospera-balance-service`, export de l'état de rapprochement, STORY-1020) — **ouverte, non bloquante**
   (maquette validée le 29/11) : (1) ranger la pièce exportée au dossier de révision : aucune route ni écran ne la reçoit
   (classement d'archives FE-151 bloqué) — l'écran le dit « pas encore disponible » ; (2) le moteur d'export ne lit ni le logo
@@ -1331,6 +1335,21 @@ Aucune modification du paquet : il faut l'article du CGI ou de la loi cité mot 
 - Piège : une passe de gates exige les images de dev de TOUS les services touchés (bilan #220 pour l'accusé de FE-098).
 - Piège : balance-service ne s'installe pas en local sous Node 25 (binding Kafka natif) : `npm ci --ignore-scripts`, et
   la suite qui charge Kafka se joue dans l'image `verification` (Node 24), sous verrou.
+
+## FE-118 — régime dérogatoire (2026-12-13)
+- 24 fichiers, 31/31 gates verts en une passe sur pile neuve (le 2026-12-13 à 22:14) ; dossier-service #75 (`dev 08cac23 → f90100f`),
+  balance-service #208 (`dev 6e31d3a → 3bf0759`), puis front #97 (`dev 7c58f83 → 9f7b05e`).
+- Consigne de l'utilisateur (13/12) : A fusionne lui-même dossier et balance, sans attendre B ; le coordinateur prévient B
+  après chaque fusion (dépôt, PR, SHA). Preuves dues tenues : « ⚠ Contrats » (stories #1438), toute la suite sous Node 24,
+  étage `verification` en Docker (`--memory 5g --maxWorkers=3`).
+- Écarts 1 et 3 réglés dans la story ; 2, 4, 5 à l'arbitrage du PO ; 6 limite du produit, dite à l'écran.
+- → C (15/12, front, STORY-1231) — **ouverte** : le cliché `src/types/api/openapi/dossier.json` du front n'a pas les ajouts
+  EBNL de dossier-service (formes juridiques ASSOCIATION…PROJET, type EBNL, `familleEbnl`, refus FAMILLE_EBNL_*,
+  FORME_JURIDIQUE_INCOMPATIBLE) ; `gen:api -- --verifier-services` est rouge sur `dossier` depuis la fusion de 1231. Le
+  recopier impose de gérer EBNL au front (`dossier-formulaire.ts`, `dossier-presentation.ts` : Records incomplets).
+- Piège : `useSearchParams()` rend `null` hors du routeur de Next (tests vitest sans mock) : `useSearchParams()?.get(…)`.
+- Piège : le cliché `dossier` du front n'a pas STORY-1231 (EBNL) ; `gen:api -- --copier` l'emporterait et casserait `tsc`.
+  Copier seulement ce que la story ajoute ; l'adoption de 1231 au front revient à C.
 
 ## Procédures
 
