@@ -5,6 +5,15 @@
 ## État
 
 - **Plan des lots 9 et 10 (08/12, décisions de l'utilisateur) : `coordination/PLAN-LOT-9-2026-12-08.md`** — l'expert-comptable 1.0 complète vers le 15/01 : lot 9 jusqu'au 21/12 (recette intermédiaire 1244 et revue de la date le 18-19/12), lot 10 du 04/01 (recette finale 1283 les 13-14/01, verdict le 15/01). C : FE-179, PRA-07 → 09, PRA-11, FE-188, SYCEBNL (1230 → 1238, 1262 → 1264, FE-189), console (1265 → 1267), remparts (1239 amendée, 1240, 1241, 1243, 1169), écrans (FE-032, 033, 091, 180, 144, 145, 152 → 156). 1242 (P2) hors 1.0. Arrêts : 11/12 et 16/12 (maquettes), modèle de langage avant le 14/12. Lancement par l'utilisateur.
+- **STORY-1232 (lot 9 n° 10, EPIC-284, 8 pts) — DONE le 15/12 : bilan-service #221, `dev` `70c1893`** (docs #1442 et
+  #__DOCS__). Ce sont les états des associations sous SYCEBNL : un TFT direct reconstitué des balances, 45 notes et les
+  contrôles existants. Le paquet d'états `etats-sycebnl-associations@1.0` est composé sur `sycebnl@1.0`, inchangé. Le refus
+  `409 ETATS_EBNL_NON_SERVIS` est publié (« ⚠ Contrats »). Q-PO-1232-1 et 1232-2 sont appliquées par défaut. Rien n'est
+  demandé à B ni à D ; → A : FE-180 (porté par C). Débloque 1233, 1234, 1237, FE-180.
+  **Ouvert (C, bilan-service, vu en 1232)** : `BilanProductionService` (`emettreActif` / `emettrePassif`) n'émet que les
+  postes présents dans la balance N. Un poste porté en N-1 et absent de la balance N (emprunt remboursé, fonds affecté
+  repris, si l'import écarte les comptes soldés) perd son comparatif et sa variation au TFT. Cela vaut pour tous les
+  référentiels, et 1232 ne le corrige pas. Une story est à placer.
 - **Programme sans Dev A, S5 → S14 (08/12, à valider par l'utilisateur)** : `coordination/PLAN-SANS-DEV-A-S5-S14-2026-12-08.md`. Ordre : cabinet, puis assurance, puis le reste. Lot 9 de C proposé : `prospera-sinistres-service` (rendu par D), 205 → 213, 216, recette de la démo de l'assurance (≈ 245 pts), dès la fusion de l'écran 159 et de PRA-10.
 
 ### Lot 8 (lancé le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §3
@@ -795,7 +804,7 @@ seulement.
 
 ## ⚠ Contrats
 
-- **2026-12-15, STORY-1232 (lot 9 n° 10, EPIC-284) — `bilan-service`, annoncé AVANT le code.** Un refus neuf,
+- **2026-12-15, STORY-1232 (lot 9 n° 10, EPIC-284) — `bilan-service`, annoncé AVANT le code, PUBLIÉ le 15/12 (#221 `dev` `70c1893`).** Un refus neuf,
   `409 ETATS_EBNL_NON_SERVIS` (dossier `EBNL` de famille `PROJET` jusqu'à STORY-1234, ou de famille inconnue). Les
   états d'un dossier `EBNL` / `ASSOCIATION` portent désormais un TFT (JO p. 348) et 45 notes, par les mêmes DTO et
   routes. `bilan-service` lit en plus `familleEbnl` sur `dossier.created` / `dossier.updated` (publiée par 1231,
