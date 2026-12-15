@@ -309,6 +309,12 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ B (2026-12-15, STORY-1267) : le référentiel social publié par la console (AP-53)** — (1) auth-service : le droit
+  de plateforme `referentiel-social:publier` dans `perms[]`, donné comme les deux de auth #72 (`PLATFORM_ADMIN`) ; recopie
+  de `permission.enum.ts` (kyc, catalogue, admin-panel) ; (2) le BFF `admin-panel` relaie les six routes de
+  `/api/v1/admin/referentiels/social-tg` de `prospera-paie-service` avec le jeton de l'opérateur, les écritures sous le
+  droit de la famille (comme admin-panel #52, #53). Sans le droit, la console lit (`catalog:read`) et ne publie rien.
+  Sert AP-53 (A). — ouverte
 - **→ B (2026-12-09, PRA-09) : catalogue — ouvrir `GET /api/instance/v1/mises-en-service/{org}` et
   `GET /api/instance/v1/essais/{org}` au membre qui détient `instance:bilan:consulter` de son organisation** (aujourd'hui
   `org:read` de plateforme seulement). Sert le « Mis en service le … » du bilan et la date de début et la jauge de
@@ -770,6 +776,14 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-15, STORY-1267 (lot 9 n° 9, EPIC-269) — `prospera-paie-service`, annoncé AVANT le code.** Six routes neuves
+  pour la console (AP-53), sous `/api/v1/admin/referentiels/social-tg` : `GET`, `GET /versions/{version}`, `PUT` et
+  `DELETE /brouillon`, `POST /versions` (`dateEffet`, `motif`), `GET /versions/{version}/differences` ; pas de relecture
+  (« à confirmer » se lève dans une nouvelle version). Droits `catalog:read` et `referentiel-social:publier` dans `perms[]`.
+  Refus `SOCIAL_*`, `CONFLIT_CONCURRENT`, `DROIT_INSUFFISANT`. Additif sur `GET /api/v1/paie/referentiel-social` :
+  `source.nature` `SOCIAL_TG` et `source.version`, `article`, `date`, `lien` sur la source d'un élément, `manque`
+  `NON_PUBLIE`. Fait `paie.periode.cloturee@1` : schéma inchangé, `referentiel.nature` peut valoir `SOCIAL_TG`.
+  Manifeste `paie` inchangé ; aucun topic. Fiche : `stories/STORY-1267.md`.
 - **2026-12-09, STORY-1231 (lot 9 n° 6, EPIC-283) — `dossier-service` (prêté par B) et `balance-service`, annoncé AVANT
   le code, PUBLIÉ le 09/12 (#74 `dev` `08cac23`, #204 `dev` `02599af`).** **OpenAPI de `dossier-service`** : `TypeEntite` gagne `EBNL` ; `FormeJuridique` gagne `ASSOCIATION`,
   `FONDATION`, `ORGANISATION_RELIGIEUSE`, `ORDRE_PROFESSIONNEL`, `PROJET` ; `ReferentielComptable` gagne `SYCEBNL`
