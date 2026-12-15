@@ -4132,6 +4132,11 @@
     [data-am-root] .am-tbl tr.am-fam, [data-am-root] .am-tbl tr.am-det { display: block; padding: 0; }
     [data-am-root] .am-tbl tr.am-fam td, [data-am-root] .am-tbl tr.am-det td { padding: 0.45rem 0.6rem; }
     [data-am-root] .am-tbl .am-hide { display: none !important; }
+    /* FE-098 é2 — la confrontation suit le motif carte de table.tbl.ins-pile : une carte par compte, chaque valeur sous son libellé. */
+    [data-am-root] .am-tbl.am-pile tr.am-row, [data-am-root] .am-tbl.am-pile tr.am-tot { display: flex; flex-direction: column; gap: 0; }
+    [data-am-root] .am-tbl.am-pile td.am-n { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; text-align: right; padding: 0.18rem 0; }
+    [data-am-root] .am-tbl.am-pile td.am-n::before { display: inline; font-size: 0.76rem; text-transform: none; letter-spacing: 0; font-weight: 400; text-align: left; flex: none; }
+    [data-am-root] .am-tbl.am-pile tr.am-tot td.am-b { padding-bottom: 0.3rem; }
     [data-am-root] .am-tri b { font-size: 0.98rem; }
   }
   [data-am-root] .am-note.ok { border-color: var(--success); background: color-mix(in srgb, var(--success-soft) 45%, var(--card)); }
@@ -11175,13 +11180,13 @@
                       <code>POST /dotations/publier</code> (<b>aperçu par défaut</b> : <code>dryRun=true</code> ; <code>dryRun=false</code> écrit). Chaque <code>ligne</code> porte l’exercice (<code>debut</code>, <code>fin</code>, <code>jours360</code>), la <code>fenetre</code> amortie, <code>cumulDebut</code>, <code>dotation</code>, <code>cumulFin</code>, <code>valeurNetteFin</code>, le <code>calcul</code> (<code>regle</code> <code>LINEAIRE | DEGRESSIF | BASCULE_LINEAIRE | SOLDE_FIN_DE_VIE</code>, <code>base</code>, <code>taux</code> et <code>prorata</code> en fractions exactes, <code>montantExact</code>, <code>montantArrondi</code>, <code>plafond</code>) et la <code>formule</code> en clair : l’écran écrit celle-ci sous chaque dotation, sans survol.
                       États du plan : <code>NON_MIS_EN_SERVICE | EN_COURS | AMORTI | SORTI | INTERROMPU</code> (<code>REEVALUATION_NON_MODELISEE</code>, <code>EXERCICES_NON_CONTIGUS</code>). « Non amortissable » (le terrain) n’est pas un état du contrat : voir FE-097, écart 2.
                       <br><b>La publication</b> rend : <code>ecritures[]</code> (compte, sens, montant, <code>formule</code>), <code>dotations[]</code> par compte de dotation (<code>registre</code>, <code>balance</code>, <code>complement</code>, <code>issue</code> : <code>ECRITE | COMPLETEE | DEJA_PORTEE | EXCEDENT_EN_BALANCE | SOLDE_CREDITEUR_EN_BALANCE | NON_VENTILABLE</code>, <code>contreparties[]</code>), <code>confrontation[]</code> par compte d’amortissement (<code>registre</code>, <code>balance</code>, <code>complement</code>, <code>ecart</code> = <code>registre − (balance + complement)</code>, montré, jamais corrigé), <code>tableau</code> (brut et amortissements, ouverture / entrées / sorties / clôture, <code>empreinte</code>), <code>avertissements[]</code> (<code>PROVISIONS_FISCALES_A_REAPPLIQUER</code>, <code>ECARTS_NON_CORRIGES</code>, <code>AUCUNE_ECRITURE</code>) ; en écriture : <code>balanceId</code>, <code>version</code>, <code>etat</code> (<code>BROUILLON</code>), <code>idempotent</code>, <code>evenementTableau</code>. 201 pour une version créée ; 200 pour un aperçu, un envoi identique (<code>idempotent: true</code>) ou rien à écrire (<code>balanceId: null</code>) — <b>dans les trois cas le tableau part vers la note 3</b>, et l’écran le dit ainsi : « Envoyer le tableau », pas « Écrire ».
-                      <br><b>Le complément, jamais le brut</b> (AC-2 de 528) : la balance est amenée au registre, seule la différence s’écrit. Six issues, que l’écran dit en une phrase : <b>ECRITE</b> (la balance ne porte rien : tout s’écrit) ; <b>COMPLETEE</b> (une part est portée, le reste va à la <b>seule</b> contrepartie) ; <b>DEJA_PORTEE</b> ; <b>EXCEDENT_EN_BALANCE</b> (jamais de reprise) ; <b>SOLDE_CREDITEUR_EN_BALANCE</b> ; <b>NON_VENTILABLE</b> (une part est portée et plusieurs contreparties se partagent le reste : rien n’est écrit). Seules les deux premières écrivent. La confrontation montre <b>trois colonnes</b> (calculé, déjà en balance, à passer) et l’écart, jamais le seul complément.
+                      <br><b>Le complément, jamais le brut</b> (AC-2 de 528) : la balance est amenée au registre, seule la différence s’écrit. Six issues, que l’écran dit en une phrase : <b>ECRITE</b> (la balance ne porte rien : tout s’écrit) ; <b>COMPLETEE</b> (une part est portée, le reste va à la <b>seule</b> contrepartie) ; <b>DEJA_PORTEE</b> ; <b>EXCEDENT_EN_BALANCE</b> (jamais de reprise) ; <b>SOLDE_CREDITEUR_EN_BALANCE</b> ; <b>VENTILEE</b> (FE-098 é2 : une part est portée et plusieurs contreparties se partagent le reste, réparti d’après le plan, sans saisie : <code>ventilation</code> = <code>CUMULS_DU_PLAN</code> ou <code>PRORATA_DES_DOTATIONS</code>). <b>ECRITE</b>, <b>COMPLETEE</b> et <b>VENTILEE</b> écrivent. La confrontation montre <b>trois colonnes</b> (calculé, déjà en balance, à passer) et l’écart, jamais le seul complément.
                       <br><b>Refus lus à l’écran, en une phrase, jamais le code</b> : 400 <code>EXERCICE_INDETERMINE</code>, <code>COMPTE_HORS_PLAN_DU_DOSSIER</code> ; 404 <code>DOSSIER_INTROUVABLE</code>, <code>BALANCE_INTROUVABLE</code> ; 409 <code>DOSSIER_ARCHIVE</code>, <code>EXERCICE_CLOS</code>, <code>BALANCE_VALIDEE_IMMUABLE</code>, <code>EXERCICE_INCONNU_DU_DOSSIER</code>, <code>PLAN_INCALCULABLE</code>, <code>REGISTRE_TROP_VOLUMINEUX</code>, <code>DOTATIONS_INCALCULABLES</code> (réévaluation, exercices non contigus : toutes les immobilisations nommées), <code>CONTREPARTIES_NON_DECLAREES</code>, <code>DEVISE_IMMOBILISATION_INCOHERENTE</code>, <code>COMPTES_CHEVAUCHANTS</code>, <code>AMORTISSEMENTS_SUPERIEURS_AU_BRUT</code>, <code>MONTANTS_HORS_BORNES</code>, <code>VERSION_BALANCE_CONCURRENTE</code>, <code>REFERENTIEL_UNRESOLVED</code>, <code>REFERENTIEL_NON_HABILITE</code> ; 422 <code>BALANCE_DESEQUILIBREE</code> (donnée corrompue). Le banc d’essai en déclenche trois et les états lecture seule.
                       <br><b>Ce qui vient du référentiel, rien n’est saisi à la main</b> : le coefficient dégressif (le serveur le lit dans le paquet fiscal du Togo 2026, <code>resultatFiscal.amortissementDegressif</code>, Art. 100 CGI : 3 à 4 ans ×1,5 · 5 à 6 ans ×2 · 7 ans et plus ×2,5, et le <b>fige à l’acquisition</b> : groupe froid ×2 sur 5 ans) ; les libellés des comptes (plan SYSCOHADA révisé 2.3) ; la convention <code>30E/360</code>.
                       <br><b>Chiffres : les mêmes que FE-097, pas un de plus.</b> Le moteur de l’écran reprend le registre vivant (<code>window.__lot7p3c()</code>) : dotation 2025 <b>775 000</b>, amortissements cumulés à fin 2025 <b>3 725 000</b>, net <b>3 500 000</b> (note 3A du Bilan), bien par bien (<code>window.__lot7p3d.bad</code> est vide). Contrôles à chaque rendu : pour chaque bien, la somme des dotations égale la base amortissable (ou, plan en cours, dotations + reste = base), le cumul ne baisse jamais, <code>0 ≤ cumul ≤ brut</code>. Groupe froid dégressif (200 000 sur 5 ans, ×2) : 80 000 · 48 000 · 28 800 · 21 600 (bascule au linéaire) · 21 600 (solde). Camionnette cédée le 30/06/2025 : dotation de 90 000 jusqu’à la sortie (180 jours), valeur nette 45 000, plus-value 255 000 (un produit de cession, jamais une reprise). La balance reprise porte déjà tout (cas du Bilan : <code>RL</code> 860 000 contient les 775 000 du registre) : rien à passer. Les trois autres cas du banc d’essai (aucune dotation, une partie, plus que le registre) sont des balances d’essai, pas celle du Bilan.
                       <br><b>Exclus, et dits à l’écran</b> : les dépréciations (autres que l’amortissement) et les réévaluations. <b>Un dossier sans registre</b> n’a pas cet écran : rien ne change pour lui.
                       <div class="dp-gap" style="margin-top:0.6rem"><span class="dp-pill">écart</span><span><b>Aucune route ne relit la dernière publication.</b> L’aperçu est un <code>POST</code> (<code>dryRun=true</code>) et rien ne dit si le tableau a déjà été envoyé : à la réouverture, l’écran ne sait pas écrire « Le tableau est envoyé ». <b>Porteur : C</b> (<code>balance-service</code>) : un <code>GET</code> de la dernière publication (<code>version</code>, <code>empreinte</code>, <code>evenementTableau</code>).</span></div>
-                      <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Une balance qui porte une partie des dotations ne se complète pas.</b> Avec plusieurs contreparties, <code>NON_VENTILABLE</code> : rien n’est écrit et le comptable corrige à la main un écart que l’écran ne fait que montrer. C’est le cas le plus fréquent d’une balance importée. Il faudrait un moyen de désigner la contrepartie (<code>affectation</code> par compte) ou de la déduire de la balance. <b>Porteur : C</b> ; décision de produit : Question 3.</span></div>
+                      <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill done">levé</span><span><b>FE-098 é2 — une balance qui porte une partie des dotations se complète.</b> Arbitrage de l’utilisateur (13/12, option (b)) : le reste se répartit <b>automatiquement d’après le plan d’amortissement</b>, sans saisie. balance-service rend <code>VENTILEE</code> et <code>ventilation</code> : <code>CUMULS_DU_PLAN</code> (chaque 28 reçoit ce qui lui manque pour porter le cumul du plan, quand ces manques font exactement le reste) ou <code>PRORATA_DES_DOTATIONS</code> (sinon, au prorata des dotations du plan, en entiers). Chaque crédit porte sa formule ; l’écart qui reste est montré. Banc d’essai : « Une partie seulement » et « Une partie, sans que les comptes 28 disent laquelle ».</span></div>
                       <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Les biens sortis dans la confrontation ne sont pas dits.</b> <code>confrontation[].registre</code> est « le cumul à la clôture » : un bien cédé en cours d’exercice en fait-il partie ? L’écran suppose que non (il est en <code>sorties</code>) tout en créditant sa dotation jusqu’à la sortie. Le contrat doit l’écrire. <b>Porteur : C.</b></span></div>
                       <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>Un exercice ouvert après celui de l’arrêté a-t-il sa ligne ?</b> Le contrat dit « les exercices du dossier » : l’écran montre 2026 (ouvert) en discret, à la suite de 2025. À confirmer, sinon la ligne sort. <b>Porteur : C.</b></span></div>
                       <div class="dp-gap" style="margin-top:0.4rem"><span class="dp-pill">écart</span><span><b>La note 3 ne sait pas encore citer sa source.</b> Le tableau part par l’évènement <code>evenementTableau</code>, mais aucune route de <code>bilan-service</code> ne rend la note 3 avec « venant du registre, empreinte, version de la balance », ni un accusé de réception. Le bouton « Voir la note 3 du Bilan » est la maquette de FE-125. <b>Porteur : D</b> (<code>bilan-service</code>, FE-125). Question 7 : la saisie de secours de FE-080 et le registre ne doivent pas écrire la même note.</span></div>
@@ -32807,7 +32812,7 @@
       var REGLE = { LINEAIRE: 'Linéaire', DEGRESSIF: 'Dégressif', BASCULE_LINEAIRE: 'Bascule au linéaire', SOLDE_FIN_DE_VIE: 'Solde de fin de vie' };
       var ISSUE = {
         ECRITE: ['todo', 'À passer en entier'], COMPLETEE: ['todo', 'À compléter'], DEJA_PORTEE: ['done', 'Déjà portée'],
-        EXCEDENT_EN_BALANCE: ['todo', 'La balance en porte plus'], SOLDE_CREDITEUR_EN_BALANCE: ['ko', 'Compte créditeur'], NON_VENTILABLE: ['todo', 'Partie déjà portée, non répartissable']
+        EXCEDENT_EN_BALANCE: ['todo', 'La balance en porte plus'], SOLDE_CREDITEUR_EN_BALANCE: ['ko', 'Compte créditeur'], VENTILEE: ['todo', 'À compléter, réparti d’après le plan']
       };
 
       /* ── Le serveur simulé : 30/360, part de la mise en service ; dégressif = coefficient figé, bascule au linéaire, solde sur la dernière fenêtre ── */
@@ -32877,6 +32882,8 @@
         if (cas === 'rien') { comptes().forEach(function (k) { b.c[k] = BASE.cumC[k] - BASE.dotC[k]; }); b.d = 0; }
         if (cas === 'partie') { b.c['2831'] = BASE.cumC['2831'] - BASE.dotC['2831']; b.d = BASE.dot - BASE.dotC['2831']; }
         if (cas === 'trop') { b.c['2835'] += 30000; b.d = BASE.dot + 30000; }
+        /* FE-098 é2 : une partie portée, mais les comptes 28 ne disent pas laquelle (2844 porte 10 000 de moins que le plan) : répartition au prorata des dotations du plan. */
+        if (cas === 'partieProrata') { b.c['2831'] = BASE.cumC['2831'] - BASE.dotC['2831']; b.c['2844'] = BASE.cumC['2844'] - 10000; b.d = BASE.dot - BASE.dotC['2831']; }
         return b;
       }
       /* La règle du complément (D-528-4) : on amène la charge au registre, jamais au brut ; seul le complément s’écrit. */
@@ -32888,12 +32895,26 @@
         else if (bal.d < 0) issue = 'SOLDE_CREDITEUR_EN_BALANCE';
         else if (bal.d === 0) { issue = 'ECRITE'; compl = reg; }
         else if (nbContre === 1) { issue = 'COMPLETEE'; compl = ecart; }
-        else issue = 'NON_VENTILABLE';
+        else { issue = 'VENTILEE'; compl = ecart; }
+        /* FE-098 é2 (option (b) de l’utilisateur, 13/12) — le reste se répartit d’après le plan, sans saisie (balance-service, RegleVentilation) :
+           CUMULS_DU_PLAN quand ce qui manque à chaque 28 pour porter le cumul du plan fait exactement le reste ; sinon PRORATA_DES_DOTATIONS (entiers, plus forts restes). */
+        var vent = null, part = {};
+        if (issue === 'VENTILEE') {
+          var ks = comptes().filter(function (k) { return Y.dotC[k] > 0; });
+          var man = ks.map(function (k) { return Y.cumC[k] - bal.c[k]; });
+          if (man.every(function (m) { return m >= 0; }) && man.reduce(function (t, m) { return t + m; }, 0) === ecart) { vent = 'CUMULS_DU_PLAN'; ks.forEach(function (k, i) { part[k] = man[i]; }); }
+          else {
+            vent = 'PRORATA_DES_DOTATIONS';
+            var ex = ks.map(function (k, i) { var q = ecart * Y.dotC[k]; return { k: k, i: i, e: Math.floor(q / reg), r: q % reg }; }), dist = ex.reduce(function (t, x) { return t + x.e; }, 0);
+            ex.forEach(function (x) { part[x.k] = x.e; });
+            ex.slice().sort(function (a, b) { return a.r === b.r ? a.i - b.i : b.r - a.r; }).forEach(function (x) { if (dist < ecart) { part[x.k] += 1; dist += 1; } });
+          }
+        }
         var lignes = comptes().map(function (k) {
-          var c = issue === 'ECRITE' ? Y.dotC[k] : issue === 'COMPLETEE' ? (Y.dotC[k] > 0 ? compl : 0) : 0;
-          return { cpt: k, reg: Y.cumC[k], bal: bal.c[k], compl: c, ecart: Y.cumC[k] - (bal.c[k] + c) };
+          var c = issue === 'ECRITE' ? Y.dotC[k] : issue === 'COMPLETEE' ? (Y.dotC[k] > 0 ? compl : 0) : issue === 'VENTILEE' ? (part[k] || 0) : 0;
+          return { cpt: k, reg: Y.cumC[k], bal: bal.c[k], compl: c, ecart: Y.cumC[k] - (bal.c[k] + c), dot: Y.dotC[k] };
         });
-        return { issue: issue, reg: reg, bal: bal.d, compl: compl, ecart: ecart, lignes: lignes, ecartsRestants: lignes.some(function (l) { return l.ecart !== 0; }) };
+        return { issue: issue, vent: vent, reg: reg, bal: bal.d, compl: compl, ecart: ecart, lignes: lignes, ecartsRestants: lignes.some(function (l) { return l.ecart !== 0; }) };
       }
       /* Assertions métier : somme des annuités = base amortissable, cumul jamais décroissant, 0 ≤ cumul ≤ brut ; et le départ = le registre de FE-097. */
       function verifier() {
@@ -32967,11 +32988,24 @@
         else if (j === 'DEJA_PORTEE') { big = IC.ok + ' Votre balance porte déjà les ' + nb(Y.dot) + ' F de dotations de ' + ANNEE + '. Rien à passer.'; sub = 'Envoyez le tableau des immobilisations : la note 3 du Bilan s’en servira. Aucune écriture n’est ajoutée.'; btn = 'Envoyer le tableau à la note 3'; }
         else if (j === 'ECRITE') {
           big = 'Votre balance ne porte encore aucune des ' + nb(Y.dot) + ' F de dotations de ' + ANNEE + '.'; sub = 'Un clic les passe. Cela crée une nouvelle version de la balance (brouillon) : la précédente reste consultable, vous pourrez relire avant de valider.'; btn = 'Passer ces ' + nb(C.compl) + ' F dans la balance';
-          det = '<details class="am-d"><summary>Voir les écritures qui seront passées</summary><ul class="am-ec"><li><b>Débit 681</b> · ' + LIB['681'] + ' <span>' + nb(C.compl) + '</span><small>= somme des dotations ' + ANNEE + ' du registre, sur ' + comptes().filter(function (k) { return Y.dotC[k] > 0; }).length + ' comptes</small></li>' +
-            C.lignes.filter(function (l) { return l.compl > 0; }).map(function (l) { return '<li><b>Crédit ' + l.cpt + '</b> · ' + esc(LIB[l.cpt]) + ' <span>' + nb(l.compl) + '</span><small>= dotations ' + ANNEE + ' des biens de ce compte</small></li>'; }).join('') + '</ul></details>';
+          det = '<details class="am-d"><summary>Voir les écritures qui seront passées</summary><ul class="am-ec"><li><div><b>Débit 681</b> · ' + LIB['681'] + '</div><span>' + nb(C.compl) + '</span><small>= somme des dotations ' + ANNEE + ' du registre, sur ' + comptes().filter(function (k) { return Y.dotC[k] > 0; }).length + ' comptes</small></li>' +
+            C.lignes.filter(function (l) { return l.compl > 0; }).map(function (l) { return '<li><div><b>Crédit ' + l.cpt + '</b> · ' + esc(LIB[l.cpt]) + '</div><span>' + nb(l.compl) + '</span><small>= dotations ' + ANNEE + ' des biens de ce compte</small></li>'; }).join('') + '</ul></details>';
         }
         else if (j === 'COMPLETEE') { big = 'Il manque ' + nb(C.compl) + ' F dans votre balance.'; sub = 'Prospera passe seulement ce complément, jamais le total : la balance en porte déjà ' + nb(C.bal) + ' F sur ' + nb(Y.dot) + '.'; btn = 'Passer ces ' + nb(C.compl) + ' F manquants'; }
-        else if (j === 'NON_VENTILABLE') { big = IC.warn + ' Votre balance porte une partie des dotations (' + nb(C.bal) + ' F sur ' + nb(Y.dot) + '), et rien ne dit lesquelles.'; sub = 'Prospera n’écrit rien : il ne peut pas deviner à quel compte appartient ce qui est déjà passé. L’écart de ' + nb(C.ecart) + ' F est montré plus bas, à vous de le régler dans la balance. Le tableau peut quand même partir vers la note 3.'; btn = 'Envoyer le tableau à la note 3'; }
+        else if (j === 'VENTILEE') {
+          /* FE-098 é2 : une partie est portée et plusieurs comptes d’amortissement se partagent le reste. Le serveur le répartit d’après le plan (dotations[].ventilation) ; l’écran dit la règle et montre les écritures avec la formule du serveur. */
+          big = 'Il manque ' + nb(C.compl) + ' F dans votre balance.';
+          sub = 'Prospera passe seulement ce complément, jamais le total : la balance en porte déjà ' + nb(C.bal) + ' F sur ' + nb(Y.dot) + '. ' +
+            (C.vent === 'CUMULS_DU_PLAN' ? 'Il le répartit entre vos comptes d’amortissement d’après le plan : chaque compte reçoit ce qui lui manque pour porter le cumul du plan à la clôture. Vous n’avez rien à choisir.'
+              : 'Vos comptes d’amortissement ne disent pas ce qui est déjà passé : Prospera répartit le complément au prorata des dotations que le plan donne à chaque compte. Vous n’avez rien à choisir ; l’écart qui reste est montré plus bas.');
+          btn = 'Passer ces ' + nb(C.compl) + ' F manquants';
+          det = '<details class="am-d"><summary>Voir les écritures qui seront passées</summary><ul class="am-ec"><li><div><b>Débit 681</b> · ' + LIB['681'] + '</div><span>' + nb(C.compl) + '</span><small>= dotations du registre ' + nb(C.reg) + ' − déjà en balance ' + nb(C.bal) + '</small></li>' +
+            C.lignes.filter(function (l) { return l.compl > 0; }).map(function (l) {
+              var f = C.vent === 'CUMULS_DU_PLAN' ? '= ce qui manque à ce compte pour porter le cumul du plan : ' + nb(l.reg) + ' − ' + nb(l.bal)
+                : '= au prorata des dotations du plan : ' + nb(l.dot) + ' sur ' + nb(C.reg) + ', à l’unité près';
+              return '<li><div><b>Crédit ' + l.cpt + '</b> · ' + esc(LIB[l.cpt]) + '</div><span>' + nb(l.compl) + '</span><small>' + f + '</small></li>';
+            }).join('') + '</ul></details>';
+        }
         else if (j === 'EXCEDENT_EN_BALANCE') { big = IC.warn + ' Votre balance porte ' + nb(-C.ecart) + ' F de plus que le registre.'; sub = 'Prospera ne reprend rien : une reprise serait une écriture que personne n’a demandée. L’écart est montré plus bas. Le tableau peut quand même partir vers la note 3.'; btn = 'Envoyer le tableau à la note 3'; }
         else { big = IC.warn + ' Le compte de dotation de votre balance est créditeur.'; sub = 'Le corriger est à vous : Prospera n’écrit rien.'; btn = 'Envoyer le tableau à la note 3'; }
         var cl = j === 'DEJA_PORTEE' ? 'ok' : (j === 'ECRITE' || j === 'COMPLETEE') ? 'warn' : 'warn';
@@ -32991,17 +33025,17 @@
       function confrontation(Y, C) {
         var pil = ISSUE[C.issue];
         var h = '<div class="dp-card"><div><p class="dp-big">Votre balance et le registre, compte par compte</p><p class="dp-sub">Le registre calcule, la balance porte déjà une part : seule la différence est à passer.</p></div>' +
-          '<div class="am-tblwrap"><table class="am-tbl"><thead><tr><th class="am-b">Compte</th><th class="am-n">Calculé</th><th class="am-n">En balance</th><th class="am-n">À passer</th><th class="am-n">Écart</th></tr></thead><tbody>';
+          '<div class="am-tblwrap"><table class="am-tbl am-pile"><thead><tr><th class="am-b">Compte</th><th class="am-n">Calculé</th><th class="am-n">En balance</th><th class="am-n">À passer</th><th class="am-n">Écart</th></tr></thead><tbody>';
         var e681 = C.reg - (C.bal + C.compl);
         h += '<tr class="am-fam"><td colspan="5">Dotation de l’exercice ' + ANNEE + ' (charge)</td></tr>' +
-          '<tr class="am-row"><td class="am-b"><b>681</b> · ' + esc(LIB['681']) + '<small><span class="dp-pill ' + pil[0] + '">' + pil[1] + '</span></small></td><td class="am-n" data-l="Registre">' + nb(C.reg) + '</td><td class="am-n" data-l="Balance">' + nb(C.bal) + '</td><td class="am-n" data-l="À passer">' + nb(C.compl) + '</td><td class="am-n' + (e681 ? ' am-ko' : '') + '" data-l="Écart">' + nb(e681) + '</td></tr>' +
+          '<tr class="am-row"><td class="am-b"><b>681</b> · ' + esc(LIB['681']) + '<small><span class="dp-pill ' + pil[0] + '">' + pil[1] + '</span></small></td><td class="am-n" data-l="Calculé">' + nb(C.reg) + '</td><td class="am-n" data-l="En balance">' + nb(C.bal) + '</td><td class="am-n" data-l="À passer">' + nb(C.compl) + '</td><td class="am-n' + (e681 ? ' am-ko' : '') + '" data-l="Écart">' + nb(e681) + '</td></tr>' +
           '<tr class="am-fam"><td colspan="5">Amortissements cumulés à la clôture (bilan)</td></tr>';
         var t = { r: 0, b: 0, c: 0, e: 0 };
         C.lignes.forEach(function (l) {
           t.r += l.reg; t.b += l.bal; t.c += l.compl; t.e += l.ecart;
-          h += '<tr class="am-row"><td class="am-b"><b>' + l.cpt + '</b> · ' + esc(LIB[l.cpt]) + '</td><td class="am-n" data-l="Registre">' + nb(l.reg) + '</td><td class="am-n" data-l="Balance">' + nb(l.bal) + '</td><td class="am-n" data-l="À passer">' + nb(l.compl) + '</td><td class="am-n' + (l.ecart ? ' am-ko' : '') + '" data-l="Écart">' + nb(l.ecart) + '</td></tr>';
+          h += '<tr class="am-row"><td class="am-b"><b>' + l.cpt + '</b> · ' + esc(LIB[l.cpt]) + '</td><td class="am-n" data-l="Calculé">' + nb(l.reg) + '</td><td class="am-n" data-l="En balance">' + nb(l.bal) + '</td><td class="am-n" data-l="À passer">' + nb(l.compl) + '</td><td class="am-n' + (l.ecart ? ' am-ko' : '') + '" data-l="Écart">' + nb(l.ecart) + '</td></tr>';
         });
-        h += '<tr class="am-tot"><td class="am-b">Total des amortissements</td><td class="am-n" data-l="Registre">' + nb(t.r) + '</td><td class="am-n" data-l="Balance">' + nb(t.b) + '</td><td class="am-n" data-l="À passer">' + nb(t.c) + '</td><td class="am-n' + (t.e ? ' am-ko' : '') + '" data-l="Écart">' + nb(t.e) + '</td></tr></tbody></table></div>' +
+        h += '<tr class="am-tot"><td class="am-b">Total des amortissements</td><td class="am-n" data-l="Calculé">' + nb(t.r) + '</td><td class="am-n" data-l="En balance">' + nb(t.b) + '</td><td class="am-n" data-l="À passer">' + nb(t.c) + '</td><td class="am-n' + (t.e ? ' am-ko' : '') + '" data-l="Écart">' + nb(t.e) + '</td></tr></tbody></table></div>' +
           '<p class="dp-sub">Écart = calculé − (déjà en balance + à passer). Un écart n’est jamais corrigé en silence : il est montré' + (C.ecartsRestants ? ', et il reste à expliquer.' : '. Ici, il n’y en a aucun.') + '</p></div>';
         return h;
       }
@@ -33069,7 +33103,7 @@
       function banc() {
         var o = function (v, l, cur) { return '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + l + '</option>'; };
         return '<div class="dp-rig" data-note><b>Banc d’essai (FE-098).</b> <label>État <select data-am-rig="mode">' + o('plan', 'Plan rempli', A.mode) + o('chargement', 'Chargement', A.mode) + o('indispo', 'Service indisponible', A.mode) + o('acces', 'Accès refusé', A.mode) + o('clos', 'Exercice clos', A.mode) + o('valide', 'Balance validée', A.mode) + o('archive', 'Dossier archivé', A.mode) + '</select></label>' +
-          '<label>Ce que votre balance porte déjà <select data-am-rig="cas">' + o('tout', 'Toutes les dotations (cas du Bilan)', A.cas) + o('rien', 'Aucune dotation', A.cas) + o('partie', 'Une partie seulement', A.cas) + o('trop', 'Plus que le registre', A.cas) + '</select></label>' +
+          '<label>Ce que votre balance porte déjà <select data-am-rig="cas">' + o('tout', 'Toutes les dotations (cas du Bilan)', A.cas) + o('rien', 'Aucune dotation', A.cas) + o('partie', 'Une partie seulement', A.cas) + o('partieProrata', 'Une partie, sans que les comptes 28 disent laquelle', A.cas) + o('trop', 'Plus que le registre', A.cas) + '</select></label>' +
           '<label>Prochain envoi <select data-am-rig="err">' + o('aucun', 'Accepté', A.err) + o('VERSION_BALANCE_CONCURRENTE', 'Refusé : balance modifiée entre-temps', A.err) + o('AMORTISSEMENTS_SUPERIEURS_AU_BRUT', 'Refusé : amortissements > brut', A.err) + o('reseau', 'Service indisponible', A.err) + '</select></label>' +
           '<label>Accusé de la note 3 <select data-am-rig="recu">' + o('oui', 'Reçu', A.recu) + o('attente', 'Pas encore reçu', A.recu) + o('ancien', 'Un envoi plus ancien', A.recu) + o('sansBilan', 'Cabinet sans module Bilan', A.recu) + '</select></label></div>';
       }
