@@ -256,6 +256,13 @@ reserved_ranges:
       le code (stories #1445). Fusion sans CI GitHub, sur preuves locales en Node 24 : lint, typecheck et build OK ;
       119/119 et 971/971 ; mutation 15/15 et 4/4. Job profils (Docker) non joué : kafka-ia unhealthy sur un poste saturé,
       à rejouer avec 1246. Manifestes inchangés. D-1245-1 → 8. Suivante : STORY-1246.
+  - range: "STORY-1246"
+    status: "in-progress"
+    owner: "Groupe B, lot 9, n° 2 (EPIC-246, 13 pts, rempart P4) — le contrat de proposition (annexe B), le port unique, le registre de l'IA, la décision humaine par fait d'intention (un seul écrivain du statut), la file « à valider » servie ; prospera-plateforme (contrats-ia-v2), prospera-ia-service"
+    source_doc: "prospera-stories/stories/STORY-1246.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      Fiche et annonce « ⚠ Contrats » avant le code (15/12). D-1246-1 → 15.
   - range: "STORY-1257 → STORY-1261"
     status: "RÉSERVÉ"
     owner: "APRÈS LA 1.0 (décision du 08/12, retirées du lot 9 ; réservation conservée, sans date) — groupe D — 1257 API publique (clés, droits, quotas), 1258 documentation et recette de l'API, 1259 collecte par e-mail dédié, 1260 collecte par WhatsApp, 1261 facture certifiée OTR"
