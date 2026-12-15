@@ -1,6 +1,6 @@
 # STORY-1232 : SYCEBNL, états des associations — bilan, compte de résultat, TFT, notes, contrôles
 
-Status: ready-for-dev — fiche écrite le 2026-12-15 **avant le code**.
+Status: done — fiche écrite le 2026-12-15 **avant le code** (docs #1442) ; livrée le 2026-12-15 : bilan-service #221, `dev` `70c1893`.
 
 **Épic :** EPIC-284 (`epics-sycebnl-2026-12-09.md`). **Points :** 8. **Lot :** 9 (plan §5.3, n° 10).
 **Dépôt :** `bilan-service` seul. **Dépend de :** STORY-1230 (`sycebnl@1.0`, bilan-service #218) et STORY-1231 (type
@@ -149,3 +149,37 @@ spec des gardes (`node` fils sur des sources de test) ; specs du moteur (choix p
 autres familles), du read-model (`familleEbnl`) et de `famille-referentiel` ; `meta-complete` (manifestes découverts) ;
 suite unitaire complète, e2e, `nest build`, lint, `tsc` ; mutations sur les opérandes et les gardes. Sans pile Docker :
 aucun module, dépendance ni Dockerfile ne change.
+
+## Livraison (2026-12-15)
+
+**bilan-service #221, `dev` `70c1893`** (sans CI GitHub, sur preuves locales, Node 24 : commentaire « Preuves locales » de la PR).
+
+- Paquet d'états `etats-sycebnl-associations@1.0` (sha256 `54cf7038…16c766`), manifeste disjoint `EtatsSycebnlRegistry`,
+  chargeur à empreinte `EtatsSycebnlLoader`, composition `composerPaquetEtats` au moteur. `sycebnl@1.0` est inchangé à
+  l'octet (`f254e037…`), et tous les autres assets aussi.
+- Source `scripts/referentiels/sources/etats-sycebnl-associations.json`, générateur `build-etats-sycebnl.mjs`, gardes
+  `gardes-etats-sycebnl.mjs` (squelette et ancres, opérandes résolues, flux exhaustifs, notes et renvois).
+- Read-model : `familleEbnl` (`ASSOCIATION` | `PROJET`, sinon `null`, message projeté quand même). `EBNL` et le tag
+  `SYCEBNL` mènent à la famille `SYCEBNL`. Le refus `409 ETATS_EBNL_NON_SERVIS` est inscrit dans `CodeRefusJeuEtats` et
+  dans `openapi.json`.
+- Les deux Q-PO sont appliquées par défaut : Q-PO-1232-1 (table du TFT direct, contrôle de trésorerie informatif) et
+  Q-PO-1232-2 (`PROJET` refusé jusqu'à 1234).
+
+**Écart à l'AC-4.** Sans aucune balance N-1, le moteur ne chiffre aucun flux : la colonne vaut `null`, jamais un 0 de
+complaisance (invariant existant). Une spec le prouve. Les cas de création de l'amorce sont donc joués avec une balance
+N-1 d'ouverture **à zéro** (un compte de banque, rien dessus). La balance de test garde les comptes mouvementés soldés à 0,
+comme le fait un import.
+
+**Constat hors périmètre, ouvert (→ C, au journal).** `BilanProductionService` n'émet que les postes présents dans la
+balance N. Un poste porté en N-1 et absent de la balance N perd donc son comparatif et sa variation au TFT. Cela vaut
+pour tous les référentiels, et rien n'est corrigé ici.
+
+**Preuves** : spec `etats-sycebnl-associations.spec.ts` (AC-1 → AC-5, 18 tests), spec des gardes (`node` fils, source
+réelle et 12 mutations, chacune refusée en nommant), spec du read-model (`familleEbnl`), puis la suite unitaire
+complète, les e2e, `nest build`, lint et `tsc`, plus l'étape « vrai MongoDB » de la CI (4/4, sous verrou) ; le détail est
+dans le commentaire « Preuves locales » de la PR. La suite complète a tourné sur un poste saturé : 5 fichiers unitaires
+et 14 e2e sont tombés sur des délais de 5 s, et chacun passe quand on le rejoue seul. Le seul vrai défaut était
+`syscohada-2.5.spec`, qui ne connaissait pas le nouvel asset ; il est corrigé dans la PR.
+
+**Points d'extension** : SMT (1233) = une entrée de pont `sycebnl@1.0|…` ; projets (1234) = un paquet
+`etats-sycebnl-projets` et le pont `sycebnl@1.0|PROJET` ; liasse figée (1237) : rien de posé.
