@@ -670,6 +670,24 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `src/modules/ia/public.ts` (balayage de CI).
   **Livré le 15/12** : plateforme #59 fusionnée (dev `efb2a3f`), étiquette annotée `contrats-ia-v1` poussée ;
   `prospera-ia-service` #1 fusionnée (dev `0b6ca30`), copie vendue épinglée par sha256 (`src/vendor/.../ORIGINE.json`).
+- **2026-12-15, STORY-1246 (lot 9, n° 2) — `prospera-plateforme/contrats/ia/` étendu (étiquette `contrats-ia-v2`),
+  annoncé AVANT le code** (plateforme branche `MNV-1246`, `24a5b22`). Neuf, draft-07, objets fermés :
+  `proposition.schema.json` `@1` (annexe B : capacité `{secteur, code, majeure, famille}`, `origine`, `niveau`,
+  `maturite`, `categorieEffet`, `statut`, `decideur` et `decision` si et seulement si le statut est décidé,
+  `provenance`, `confiance`, `explication` avec `regleAppliquee.article`, `contenu`, `expireLe`, `condensat` chaîné),
+  `demande-proposition.schema.json` et `reponse-proposition.schema.json` `@1` (une proposition OU un état, en `200`),
+  `faits/ia.proposition.{rendue,decidee,statut.change}.v1.schema.json`, `exemples/`. `codes-ia.json` **v2 par ajout**
+  (les 18 codes v1 inchangés) : `DEMANDE_INVALIDE` 400, `CAPACITE_NON_DECLAREE` 403, `DECISION_TARDIVE` et
+  `TRANSITION_REFUSEE` 409, `VERSION_CAPACITE_INCONNUE`, `FORME_APPEL_INTERDITE`, `ENTREE_NON_DECLAREE`,
+  `TYPE_NON_AUTONOMISABLE`, `DECIDEUR_NON_PERMIS`, `MOTIF_HORS_LISTE` 422. Routes neuves de `prospera-ia-service` :
+  `POST /api/v1/ia/{organisationId}/propositions` (le port, synchrone), `GET …/propositions/a-valider` (la file),
+  `GET …/propositions/{propositionId}`, `GET /api/v1/ia/{organisationId}/registre/verification`. Faits neufs sur le bus
+  (déjà au manifeste `ia`, rien au catalogue) : `ia.proposition.rendue@1` et `ia.proposition.statut.change@1`
+  (producteur `ia`) ; `ia.proposition.decidee@1` (**producteur : le module consommateur**, seule voie d'une décision ;
+  aucune route REST n'écrit un statut). **Pour D** (1279 → 1281) : votre module publie `ia.proposition.decidee@1` et
+  lit `statut.change` ; la capacité (fiche et règle N0) s'ajoute dans `src/modules/ia/capacites/`. **Pour A** (FE-181) :
+  la file est une route du service ; types à générer de son `openapi.json` après la fusion du code. Fiche :
+  `stories/STORY-1246.md`.
 
 - **2026-12-15, demande « aj » de C (STORY-1267, AP-53) — droit de plateforme `referentiel-social:publier`, annoncé AVANT les
   fusions.** (1) `auth-service` : un code de plus dans `Permission` et dans le catalogue de plateforme (21 codes), lu dans `perms[]`,
