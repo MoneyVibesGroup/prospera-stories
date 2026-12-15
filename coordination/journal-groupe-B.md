@@ -671,6 +671,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   **Livré le 15/12** : plateforme #59 fusionnée (dev `efb2a3f`), étiquette annotée `contrats-ia-v1` poussée ;
   `prospera-ia-service` #1 fusionnée (dev `0b6ca30`), copie vendue épinglée par sha256 (`src/vendor/.../ORIGINE.json`).
 
+- **2026-12-15, demande « aj » de C (STORY-1267, AP-53) — droit de plateforme `referentiel-social:publier`, annoncé AVANT les
+  fusions.** (1) `auth-service` : un code de plus dans `Permission` et dans le catalogue de plateforme (21 codes), lu dans `perms[]`,
+  porté par `PLATFORM_ADMIN` seul (catalogue entier, aucun rôle neuf : même décision que `exigences-bancaires:publier`, auth #72) ;
+  `MAX_PERMS_PAR_JETON` relevée de 45 à 46 (mesure rejouée par `borne-du-jeton.spec.ts`, aucune place ne reste) ; cliché
+  `openapi.json` mis à jour (enum des permissions). (2) Fichier commun `permission.enum.ts` : recopie à l'octet dans `kyc-service`,
+  `platform-catalog-service` et `admin-panel`. (3) BFF `admin-panel` : relais des six routes de
+  `/api/v1/admin/referentiels/social-tg` de `prospera-paie-service` (`GET`, `GET /versions/{v}`, `GET /versions/{v}/differences`,
+  `PUT` et `DELETE /brouillon`, `POST /versions`), même chemin côté BFF, jeton de l'opérateur relayé, corps opaques, refus amont
+  4xx relayés tels quels, 5xx en 503 ; lectures sous `catalog:read`, écritures sous `referentiel-social:publier` ; pas de route de
+  relecture. Variable facultative `PAIE_SERVICE_URL` (défaut `http://prospera-paie-service:3422/api/v1`). Aucun fait Kafka, aucun
+  manifeste. **Pour A** : types du BFF à régénérer (AP-53).
+
 
 
 ## Questions à l'utilisateur ou au PO
