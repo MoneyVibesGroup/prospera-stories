@@ -4,6 +4,8 @@
 
 ## État
 
+- **STORY-1233 (lot 9 n° 11, EPIC-284, 5 pts) — en cours depuis le 15/12** : le SMT des EBNL. Fiche
+  `stories/STORY-1233.md` (ready-for-dev) ; `bilan-service` et `balance-service`, branches `c/story-1233`.
 - **Plan des lots 9 et 10 (08/12, décisions de l'utilisateur) : `coordination/PLAN-LOT-9-2026-12-08.md`** — l'expert-comptable 1.0 complète vers le 15/01 : lot 9 jusqu'au 21/12 (recette intermédiaire 1244 et revue de la date le 18-19/12), lot 10 du 04/01 (recette finale 1283 les 13-14/01, verdict le 15/01). C : FE-179, PRA-07 → 09, PRA-11, FE-188, SYCEBNL (1230 → 1238, 1262 → 1264, FE-189), console (1265 → 1267), remparts (1239 amendée, 1240, 1241, 1243, 1169), écrans (FE-032, 033, 091, 180, 144, 145, 152 → 156). 1242 (P2) hors 1.0. Arrêts : 11/12 et 16/12 (maquettes), modèle de langage avant le 14/12. Lancement par l'utilisateur.
 - **STORY-1232 (lot 9 n° 10, EPIC-284, 8 pts) — DONE le 15/12 : bilan-service #221, `dev` `70c1893`** (docs #1442 et
   #1457). Ce sont les états des associations sous SYCEBNL : un TFT direct reconstitué des balances, 45 notes et les
@@ -804,6 +806,15 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-15, STORY-1233 (lot 9 n° 11, EPIC-284) — `balance-service` et `bilan-service`, annoncé AVANT le code.**
+  `balance-service` : un dossier `EBNL` décidé `SMT` n'est plus refusé (`SYSTEME_COMPTABLE_INDETERMINE` / `SYCEBNL-SMT`
+  ne sort plus) ; ses balances, saisies ou agrégées des cahiers, portent le tag `SYCEBNL`. Ni route, ni champ, ni topic.
+  `bilan-service` : additif facultatif `LiasseDto.systemeEbnl` (`SystemeEbnlDto` : système déclaré, appliqué, verdict et
+  critère de l'art. 6, ressources, motif) ; nouveau consommateur de `dossier.axes.decides` (groupe `bilan-axes`,
+  producteur inchangé) ; un dossier `EBNL` / `ASSOCIATION` au SMT reçoit les états SMT du JO (p. 434-438) par les mêmes
+  DTO. Paquet d'états `etats-sycebnl-smt@1.0`, interne. Fiche : `stories/STORY-1233.md`. **→ A (FE-180, porté par C)** :
+  `systemeEbnl` et la liasse SMT. **→ B (pour information)** : un consommateur de plus sur `dossier.axes.decides`.
+
 - **2026-12-15, STORY-1232 (lot 9 n° 10, EPIC-284) — `bilan-service`, annoncé AVANT le code, PUBLIÉ le 15/12 (#221 `dev` `70c1893`).** Un refus neuf,
   `409 ETATS_EBNL_NON_SERVIS` (dossier `EBNL` de famille `PROJET` jusqu'à STORY-1234, ou de famille inconnue). Les
   états d'un dossier `EBNL` / `ASSOCIATION` portent désormais un TFT (JO p. 348) et 45 notes, par les mêmes DTO et
@@ -922,6 +933,13 @@ seulement.
 > (§ « ⚠ Contrats »).
 
 ## Questions à l'utilisateur ou au PO
+
+- **❓ 2026-12-15 — STORY-1233 : quelles ressources pour la règle de l'art. 6 ?** L'acte nomme cinq ressources sans
+  comptes. **Choix par défaut appliqué (Q-PO-1233-1)** : la table de D-1233-4 (produits de classe 7 et 8, hausse des
+  fonds `10x`, `14`, `16x`), à valider par un expert ; total N-1 lu sur les produits seuls (minorant) ; hors franc CFA,
+  règle non évaluable. **❓ STORY-1233 : un EBNL décidé `SMT` qui franchit un seuil.** **Choix par défaut appliqué
+  (Q-PO-1233-2)** : la liasse bascule au système normal et le dit (`systemeEbnl.applique: SN`, critère et chiffre),
+  au lieu de refuser.
 
 - **Q-PO-1267-1 (15/12, STORY-1267)** — durée légale et majorations des heures supplémentaires : rien d'inventé, elles restent
   à compléter jusqu'à la saisie sourcée par la console (défaut : aucune valeur d'essai en production). **Q-PO-1267-2** — une
