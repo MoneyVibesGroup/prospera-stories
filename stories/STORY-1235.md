@@ -1,6 +1,6 @@
 # STORY-1235 : SYCEBNL, le registre des donateurs — signé et exportable
 
-Status: ready-for-dev — fiche écrite le 2026-12-15 **avant le code**.
+Status: done — fiche écrite le 2026-12-15 **avant le code** (docs #1459) ; livrée le 2026-12-16 : bilan-service #222, `dev` `5e28873`.
 
 **Épic :** EPIC-285 (`epics-sycebnl-2026-12-09.md`). **Points :** 5. **Lot :** 9 (plan §5.3, n° 13). **Rempart :** R3.
 **Dépôt :** `bilan-service` seul, module neuf `ebnl` (D-L9-4). **Dépend de :** STORY-1231 (type `EBNL` au read-model des
@@ -49,17 +49,25 @@ dons en numéraire avec le poste `RC` des états de 1232.
   signature précédente** : une écriture modifiée en base, ou une signature retirée, rompt la chaîne, et la lecture le dit
   (`chaine.integre`, `chaine.rompueAuRang`). Une écriture signée ne se modifie plus (`409 ECRITURE_SIGNEE`).
   **Q-PO-1235-1** (défaut : ce droit et cette chaîne ; pas de signature électronique qualifiée, pas de lien de signature
-  envoyé par courriel). **→ B** : le droit dans auth-service (ci-dessous).
-- **D-1235-4 — Tous les champs de l'art. 17 sont exigés pour signer**, adresse électronique comprise. **Q-PO-1235-2**
-  (défaut : exigés ; un donateur sans adresse électronique bloque la signature de son écriture, ce qui se verra et se
-  décidera avec le premier cabinet).
+  envoyé par courriel) — **confirmée à titre provisoire** par l'arbitrage du 16/12, à une condition : ni l'export ni
+  l'interface n'écrivent « coté et paraphé » ni « opposable » (vérifié dans le module `ebnl` et l'export) ; la valeur
+  opposable du registre (cotation et paraphe, art. 17) reste à l'utilisateur. **→ B** : le droit dans auth-service (ci-dessous).
+- **D-1235-4 — Tous les champs de l'art. 17 sont exigés pour signer, sauf l'adresse électronique déclarée absente.**
+  **Q-PO-1235-2 — changée par l'arbitrage du PO (Fable, 16/12)** : l'entité peut déclarer que le donateur n'a pas
+  d'adresse électronique (`donateur.adresseElectroniqueAbsente: true`, personne physique ou morale) ; elle n'est alors
+  plus exigée pour signer. Une adresse et cette déclaration ensemble → `422 ECRITURE_DONATEUR_INVALIDE`. Le drapeau
+  entre dans l'empreinte canonique (le changer après les premières signatures romprait les chaînes) ; l'export écrit
+  « néant (déclaré par l'entité) ». *Défaut d'origine (exigée dans tous les cas) abandonné.*
+  **Suite de maquette pour C** : la case « Le donateur n'a pas d'adresse électronique » du prototype (vue `app`, fiche
+  d'un don) n'est pas dessinée maintenant (A tient le prototype pour son paquet 2) ; à faire avec FE-180.
 - **D-1235-5 — Le rapprochement avec les états (`GET …/rapprochement?jeuEtatsId=`) est informatif.** Il lit la liasse du
   jeu d'états (calculée pour un brouillon, figée sinon), son poste `RC` en N, et la somme des dons **en numéraire**
   (`ESPECES`, `CHEQUE`, `VIREMENT`) datés dans l'exercice du jeu ; statut `CONCORDANT` ou `ECART` (avec l'écart), et le
   nombre d'écritures encore à signer. Un don en nature n'entre pas au compte de résultat (classe 9, STORY-1264, lot 10) :
   il est totalisé à part, jamais comparé à `RC`. Un jeu qui n'est pas sous `sycebnl` → `409 RAPPROCHEMENT_HORS_SYCEBNL`.
   **Q-PO-1235-3** (défaut : informatif, jamais bloquant : le compte `704` porte aussi des quêtes et deniers du culte
-  sans donateur nommé, et un don affecté à un investissement va en `16x`, pas en `RC`).
+  sans donateur nommé, et un don affecté à un investissement va en `16x`, pas en `RC`) — **confirmée** (arbitrage du
+  16/12).
 - **D-1235-6 — Lecture et export par période.** `GET …?debut=&fin=` (bornes facultatives, incluses) rend les écritures
   par numéro, les totaux (numéraire, nature, écritures, signées, à signer) et l'état de la chaîne. `GET …/export?format=pdf|xlsx`
   (mêmes bornes) rend le registre avec, en tête, l'entité, la période, les totaux et l'empreinte de la dernière
@@ -107,3 +115,27 @@ Specs pures (manquants de l'art. 17, empreinte et chaîne, totaux, rapprochement
 sur un vrai MongoDB (index, courses de numérotation et de signature, isolement du dossier et de l'organisation,
 chaîne rompue en base) ; invariants (plans C13, liste blanche des exports, câblage, OpenAPI) ; suite unitaire complète,
 e2e, `nest build`, lint, `tsc`. Sans pile Docker hors l'étape Mongo : aucune dépendance ni Dockerfile ne change.
+
+## Livraison (2026-12-16)
+
+**bilan-service #222, `dev` `5e28873`** (sans CI GitHub, sur preuves locales, Node 24 : commentaire « Preuves locales » de la PR).
+
+- Module `ebnl` (`src/modules/ebnl/`), `EbnlModule` importé par `AppModule` ; `BilanModule` exporte `JeuEtatsService`
+  (lu pour le rapprochement). Collection `ebnl_registre_donateurs` : index uniques `registre_donateurs_par_numero` et
+  `registre_donateurs_par_rang_de_signature` (partiel aux écritures signées). Plans C13 (effacement, export) et liste
+  blanche des exports à jour ; l'export C13 de bilan sert un objet de plus, `ebnl-registre-donateurs` (neuf objets) ;
+  le contrôleur est le 43ᵉ de l'invariant de portée (37ᵉ niché) ; `openapi.json` régénéré.
+- Règles pures `registre-donateurs.regles.ts` (manquants de l'art. 17, cohérence, empreinte, chaîne, totaux, période,
+  rapprochement) ; modèle d'export `registre-donateurs.export.ts`, rendu par `genererPdf` / `genererExcel` de la liasse
+  (deux sections : le registre, puis le détail de l'art. 17 de chaque écriture, une ligne par champ).
+- Q-PO-1235-1 (provisoire) et 1235-3 confirmées ; Q-PO-1235-2 changée et livrée (adresse électronique déclarable
+  absente).
+
+**Écart au contrat annoncé** : un refus de plus, `409 RAPPROCHEMENT_SANS_PERIODE`, quand les bornes de l'exercice du
+jeu d'états sont inconnues (jamais deviner l'exercice). Dit au journal de C (« ⚠ Contrats »). Le `PATCH` redonne
+toujours `donateur.type` quand il touche au donateur. Le nom du fichier exporté ne porte que le statut et la période.
+
+**Preuves** : specs `registre-donateurs.regles.spec.ts`, `.service.spec.ts`, `.controller.spec.ts` ; spec
+`test/mongo/registre-donateurs.mongo-spec.ts` sur un vrai MongoDB (index, dix créations et trois signatures
+simultanées, chaîne rompue en base, isolement) ; invariants (plans C13, liste blanche, câblage, OpenAPI) ; suite unitaire 411/424 puis les 13 suites tombées rejouées seules, vertes (deux vraies corrigées : liste de l'export C13 et compteur de l'invariant de portée) ; e2e 48/54 puis les 6 rejouées seules, vertes (liste C13 et compteurs de la portée par collaborateur corrigés) ; vrai MongoDB 5/5 (registre) et 4/4 (repères) sous le verrou ; lint, `tsc`, `nest build` à 0 ; SHA testé 604d51c.
+
