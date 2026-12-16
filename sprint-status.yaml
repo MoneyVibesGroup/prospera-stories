@@ -225,13 +225,15 @@ reserved_ranges:
       balance-service #212 (dev b3fd9e3) et bilan-service #223 (dev 1f39842), fusionnées sans CI GitHub sur preuves
       locales. Débloque FE-180 (SMT à l'écran), 1237, 1238.
   - range: "STORY-1234"
-    status: "ready-for-dev"
+    status: "done"
     owner: "Groupe C, lot 9 n° 12 (EPIC-284, 8 pts) — projets de développement sous SYCEBNL (art. 4) : tableau emplois-ressources et réconciliation de trésorerie reconstitués des balances N et N-1, bilan et compte d'exploitation du JO (tables p. 430-431), 26 notes ; paquet d'états etats-sycebnl-projets@1.0 qui remplace les postes de sycebnl@1.0 ; LiasseDto.projetEbnl ; pont PROJET|SMT vers les états SMT"
     source_doc: "prospera-stories/stories/STORY-1234.md"
     reserved_on: "2026-12-08"
     note: >-
       Fiche écrite avant le code le 2026-12-16. D-1234-1 → 10 ; Q-PO-1234-1 → 6, défauts appliqués. Hors 1234 : tableau
       d'exécution budgétaire (1262), états par bailleur (1263), contributions en nature (1264), liasse figée (1237).
+      DONE le 2026-12-16 : bilan-service #225 (dev bfe0ef8), fusionnée sans CI GitHub sur preuves locales. Débloque
+      1237, 1238, 1262, 1263, 1264, FE-180 et FE-189.
   - range: "STORY-1235"
     status: "done"
     owner: "Groupe C, lot 9 n° 13 (EPIC-285, 5 pts, R3) — registre des donateurs SYCEBNL (art. 17) : module ebnl de bilan-service (D-L9-4), écritures numérotées sans trou, signature du représentant légal sous le droit registre-donateurs:signer et chaîne d'empreintes, rapprochement informatif avec le poste RC (1232), export PDF et XLSX ; → B le droit dans auth-service"

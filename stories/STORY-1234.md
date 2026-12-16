@@ -1,6 +1,7 @@
 # STORY-1234 : SYCEBNL, projets de développement — tableau emplois-ressources, réconciliation de trésorerie, bilan, compte d'exploitation, notes
 
-Status: ready-for-dev — fiche écrite le 2026-12-16 **avant le code**.
+Status: done — fiche écrite le 2026-12-16 **avant le code** ; livrée le 2026-12-16 : bilan-service #225 (`dev`
+`bfe0ef8`), sans CI GitHub, sur preuves locales.
 
 **Épic :** EPIC-284 (`epics-sycebnl-2026-12-09.md`). **Points :** 8. **Lot :** 9 (plan §5.3, n° 12).
 **Dépôt :** `bilan-service` seul. **Dépend de :** STORY-1232 (paquet d'états, pont `référentiel@version|famille`,
@@ -168,3 +169,31 @@ liasse complète APP08), DTO ; `syscohada-2.5.spec`, `meta-complete`, `notes-met
 l'asset ; mutations sur les gardes et les opérandes. Suite unitaire complète (`--maxWorkers=3`), e2e, repères MongoDB
 sous verrou, `nest build`, lint, `tsc`, `openapi:snapshot`. Sans CI GitHub : commentaire « Preuves locales (sans CI
 GitHub) » sur la PR.
+
+## Livraison (2026-12-16)
+
+- **bilan-service #225, `dev` `bfe0ef8`** :
+  - Le paquet `etats-sycebnl-projets@1.0` a le sha `8d8ec5f7…`. Il est produit par le générateur depuis
+    `scripts/referentiels/sources/etats-sycebnl-projets.json`, avec 59 postes, 59 lignes de table et 26 notes.
+  - Les paquets des associations (`54cf7038…`) et du SMT (`3d6ed34f…`) sont inchangés à l'octet.
+  - Les ponts `sycebnl@1.0|PROJET` et `sycebnl@1.0|PROJET|SMT` sont posés.
+  - Le chargeur refuse un paquet de projets qui n'a ni TER ni réconciliation.
+  - Le TER et la réconciliation de trésorerie sont calculés dans `etats-projet-sycebnl.ts`, par des fonctions pures.
+    Le moteur les sert dans `LiasseDto.projetEbnl`, qui figure dans `openapi.json` (9 DTO ajoutés, sans retrait).
+  - Gardes du générateur :
+    - postes du JO dans leur ordre, préfixes connus du plan, un seul usage par nature ;
+    - formules du TER, couverture exhaustive des classes 1 à 8, motif sur les lignes nulles ou posées par Prospera ;
+    - réconciliation.
+    Chaque garde a sa mutation dans `gardes-etats-sycebnl-projets.spec.ts`.
+  - Le contrôle `etatSource` du générateur suit maintenant la convention de `sycebnl@1.0` : un total qui renvoie à un
+    autre total se passe d'`etatSource`. Les sha SN et SMT sont inchangés.
+- **Recette** (`etats-sycebnl-projets.spec.ts`) :
+  - l'exemple APP08 du JO, soit FA 150 M, FLN −112 M, GT 28 M et FX 122 M ;
+  - le fournisseur payé (GX = GY) ;
+  - l'exercice N+1 ;
+  - les comptes hors tableau, les comptes non rangés et la gestion N-1 ;
+  - la liasse complète par le vrai moteur : bilan, compte d'exploitation, 26 notes, TFT `NON_APPLICABLE` ;
+  - la bascule SMT, et l'absence de `projetEbnl` pour une association.
+- **Preuves** : voir le commentaire « Preuves locales (sans CI GitHub) » de #225. Elles couvrent :
+  - le lint, `tsc`, le build, les suites unitaires et e2e ;
+  - les repères MongoDB (`mongo:7`, sous verrou), 15/15.
