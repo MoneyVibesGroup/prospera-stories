@@ -770,6 +770,17 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-16, demande « al » de C (STORY-1236) — droit de PLATEFORME `jours-feries:publier`, annoncé AVANT les fusions.**
+  (1) `auth-service` : un code de plus dans `Permission` (catalogue plateforme, 22 codes), lu dans `perms[]`, porté par
+  `PLATFORM_ADMIN` seul (catalogue entier, aucun rôle neuf : même décision que `referentiel-social:publier`) ; `MAX_PERMS_PAR_JETON`
+  52 → 53 (union 22 + 27 = 49, plus 4) ; cliché `openapi.json` mis à jour (enum des permissions). (2) Fichier commun
+  `permission.enum.ts` : recopie à l'octet dans `kyc-service`, `platform-catalog-service` et `admin-panel`. (3) BFF `admin-panel` :
+  relais de `GET` et `POST …/versions` de `/api/v1/admin/referentiels/jours-feries/{pays}/{annee}` vers `prospera-fiscal-service`
+  (variable facultative `FISCAL_SERVICE_URL`, défaut `http://prospera-fiscal-service:3012/api/v1`), jeton de l'opérateur relayé, corps
+  opaques, refus amont 4xx relayés, 5xx en 503 ; lecture sous `catalog:read` OU `jours-feries:publier`, publication sous
+  `jours-feries:publier`. Routes lues dans le cliché OpenAPI de la branche `story/1236-ebnl-echeances` de fiscal-service (pas encore
+  sur `dev`). Aucun fait Kafka, aucun manifeste. **Pour A** : types du BFF et copie OpenAPI d'auth du front à régénérer.
+
 - **2026-12-16, STORY-1278 (poste 2, lot 10 n° 12) — `auth-service`, le rôle métier effectif, annoncé AVANT le code.** Par ajout, rien de renommé. `GET /users` et `GET /admin/organizations/{id}` rendent déjà `roleMetier` (STORY-942, inchangés). Neuf : `PATCH /users/{id}` rend aussi `roleMetier` (`{ code, libelle, origine: ATTRIBUE | PAR_DEFAUT, droits[] }` ou `null`), parce que changer `role` change le rôle par défaut ; le `libelle` d'un rôle du socle n'est plus `null` quand la ligne manque en base (repli sur `TENANT_SYSTEM_ROLES`). Pas de `GET /users/{id}`, `POST /users` inchangé (D-1278-3, 4). Cliché `openapi.json` d'auth mis à jour. **Pour A** : FE-115 lit `roleMetier` (code, libellé, origine, droits) et ne déduit rien de `role` ; types à régénérer. Fiche : `stories/STORY-1278.md`.
 
 - **2026-12-16, demande « ak » de C (STORY-1235) et arbitrage du PO du 16/12 (point 4) — `auth-service`, annoncé AVANT les fusions.**
