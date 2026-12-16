@@ -72,6 +72,10 @@ passe par son service (`BrouillardService.imputer`), jamais par une écriture di
 - **AC-8 — La capacité.** `comptabilite/imputation@1` est déclarée au manifeste (C11) et, dans `prospera-ia-service`,
   par sa fiche et sa règle N0 (`src/modules/ia/capacites/`), **fermée** jusqu'à 1248 ; la comptabilité fonctionne sans
   elle (AC-2).
+- **AC-9 — Accepter n'écrit que le compte** (D-1279-4, confirmé par Fable le 16/12). Accepter ou modifier n'écrit que
+  le compte sur la ligne du brouillard ; la TVA et l'axe retenus se lisent dans la décision : `decision.valeurRetenue`
+  (la valeur proposée quand on accepte, la valeur corrigée quand on modifie) et, pour une proposition « IA » modifiée,
+  `decision.valeurRetenue` du fait `ia.proposition.decidee@1` (le contrat de B ne la porte qu'à `MODIFIEE`).
 
 ## Décisions retenues par défaut (contestables)
 
@@ -83,7 +87,8 @@ passe par son service (`BrouillardService.imputer`), jamais par une écriture di
 - **D-1279-2** — **Une proposition par ligne, la plus forte** : règle du dossier, puis règle du cabinet (l'ordre de
   1204), puis mémoire du dossier, puis mémoire du cabinet (l'ordre de 1098), puis l'IA. L'IA n'est demandée **que pour
   une ligne qu'aucune règle ni mémoire ne connaît** (sobriété ; le cabinet garde la main sur ce qu'il a déjà décidé).
-  Les alternatives (plusieurs sources sur une même ligne) sont nommées pour plus tard. *Au PO.*
+  Les alternatives (plusieurs sources sur une même ligne) sont nommées pour plus tard. **Confirmé par Fable (PO,
+  16/12)** : l'IA vient en dernier.
 - **D-1279-3** — Les lignes à imputer d'une écriture : une ligne **à compléter** (`aChoisir`, 1143) et une ligne **sans
   tiers de charges (6) ou de produits (7)** (le périmètre de 1204 et de la réimputation de 1205). Le sens : charge au
   débit = achat, produit au crédit = vente ; une ligne à compléter au débit = achat, au crédit = vente. Le tiers est
@@ -92,7 +97,8 @@ passe par son service (`BrouillardService.imputer`), jamais par une écriture di
 - **D-1279-4** — **TVA et axe sont proposés et gardés avec la décision, pas écrits sur l'écriture** : une ligne du
   brouillard ne porte ni régime de TVA ni axe analytique (la ligne de TVA est une ligne à part, l'analytique n'existe
   pas encore au journal). Accepter ou modifier n'écrit que le **compte** ; la TVA et l'axe retenus vont à la décision
-  (et à `valeurRetenue` du fait). *Au PO* : l'axe écrit sur la ligne viendra avec l'analytique.
+  (et à `valeurRetenue` du fait). L'axe écrit sur la ligne viendra avec l'analytique. **Confirmé par Fable (PO, 16/12)**
+  : critère AC-9.
 - **D-1279-5** — La décision applique d'abord le compte (`BrouillardService.imputer`, sa transaction et ses refus), puis
   écrit la décision et le fait dans une seconde transaction, conditionnée au statut `PROPOSEE`. Deux décisions
   concurrentes : la seconde reçoit 409 `PROPOSITION_DEJA_DECIDEE` (le compte imputé est le même geste, rejoué). Un refus
@@ -117,15 +123,50 @@ passe par son service (`BrouillardService.imputer`), jamais par une écriture di
   `ia:capacite:consulter` (le droit des capacités du manifeste `ia`).
 - **D-1279-10** — La capacité `comptabilite/imputation@1` (secteur `comptabilite`, code `imputation`, famille
   `recommandation`, niveau `RECOMMANDATION`, maturité `N0`, origine `REGLE`, **`JURIDIQUE_OU_FINANCIER`**, appel
-  `SYNC`) : une règle N0 pure, un lexique de libellés vers les comptes SYSCOHADA (loyer → 6222, électricité → 6052,
-  carburant → 6042…), la TVA selon le sens, l'article cité (le compte du plan SYSCOHADA révisé et, pour la TVA, la règle
-  de déduction). Servie **seulement** avec la capacité d'essai (`IA_CAPACITE_ESSAI=ACTIVE`, développement et recette)
-  jusqu'à la garde de 1248, qui l'ouvrira : « déclarée mais fermée » (réponse de B, 16/12). *Au PO* : le contenu du
-  lexique N0.
+  `SYNC`) : une règle N0 pure, un lexique de libellés vers les comptes SYSCOHADA, la TVA selon le sens, l'article cité
+  (le compte du plan SYSCOHADA révisé et, pour la TVA, la règle de déduction). Servie **seulement** avec la capacité
+  d'essai (`IA_CAPACITE_ESSAI=ACTIVE`, développement et recette) jusqu'à la garde de 1248, qui l'ouvrira : « déclarée
+  mais fermée » (réponse de B, 16/12). La règle remplit toujours `regleAppliquee` (1247 : sinon `NON_SOURCEE`).
+
+  **Modifié par Fable (PO, 16/12) : le contenu du lexique est fixé.** Correspondance sur le **mot entier** (accents,
+  casse et ponctuation ignorés), sur le libellé de la ligne, à défaut sur celui de l'écriture, parmi les entrées du sens
+  de la ligne. **Deux entrées ou aucune : pas de proposition N0** (contenu vide, confiance 0 ; la comptabilité ne rend
+  rien). Un compte absent du plan du dossier n'est jamais proposé (D-1279-3, côté comptabilité). TVA à 18 % selon le
+  sens : déductible (445) à l'achat, facturée (443) à la vente ; aucune TVA sur les salaires, la CNSS, l'assurance et
+  les frais bancaires ; carburant : TVA proposée mais **non déductible** (CGI Togo, art. 197, 7°).
+
+  Chaque numéro contrôlé contre le plan publié du dépôt (`src/plan-propre/plans-publies.json`, référentiel `SN`,
+  `syscohada-revise@2.5`) ; le compte retenu est le compte de détail que le référentiel donne :
+
+  | Entrée (mots) | Sens | Compte (Fable → retenu) | TVA |
+  |---|---|---|---|
+  | loyer, loyers, bail | achat | 6222 Locations de bâtiments | récupérable, 4454 |
+  | eau | achat | 6051 Fournitures non stockables – eau | récupérable, 4452 |
+  | électricité | achat | 6052 Fournitures non stockables – électricité | récupérable, 4452 |
+  | carburant(s), gasoil, gazole, essence | achat | 6042 → **6053** Fournitures non stockables – autres énergies (6042 : matières combustibles *stockées*) | non récupérable (art. 197, 7°) |
+  | fournitures de bureau | achat | 6047 → **6055** Fournitures de bureau non stockables (6047 : *stockées*) | récupérable, 4452 |
+  | téléphone | achat | 628 → **6281** Frais de téléphone | récupérable, 4454 |
+  | internet | achat | 628 → **6288** Autres frais de télécommunications | récupérable, 4454 |
+  | assurance(s) | achat | 625 → **6251** Assurances multirisques | sans TVA |
+  | entretien, réparation(s) | achat | 624 → **6242** Entretien et réparations des biens mobiliers | récupérable, 4454 |
+  | publicité | achat | 627 → **6271** Annonces, insertions | récupérable, 4454 |
+  | honoraires | achat | 6324 Honoraires des professions réglementées | récupérable, 4454 |
+  | frais bancaires, agios | achat | 631 → **6318** Autres frais bancaires | sans TVA |
+  | salaire(s) | achat | 661 → **6611** Appointements, salaires et commissions | sans TVA |
+  | CNSS | achat | 664 → **6641** Charges sociales sur rémunération du personnel national | sans TVA |
+  | achat(s) de marchandises | achat | 601 → **6011** Achats de marchandises dans la Région | récupérable, 4452 |
+  | vente(s) de marchandises | vente | 701 → **7011** Ventes de marchandises dans la Région | facturée, 4431 |
+  | prestation(s) | vente | 706 → **7061** Services vendus dans la Région | facturée, **4432** (sur prestations) |
+
+  Corrections : 6053 et 6055 (les deux doutes de Fable, tranchés par le référentiel : non stockables) ; les comptes à
+  trois chiffres de Fable sont des rubriques, le compte de détail du référentiel est retenu ; « téléphone et internet »
+  devient deux entrées (6281, 6288), un libellé qui dit les deux est ambigu ; TVA de détail : 4452 (achats de biens),
+  4454 (services extérieurs), 4431 (ventes), 4432 (prestations). Retirées : les synonymes de fournisseurs (CEET, TdE,
+  opérateurs), les déplacements (6181) et les mots trop larges (« service », « mission », « conseil », « vente »).
 - **D-1279-11** — `ia.proposition.statut.change@1` n'est **pas consommé** par 1279 : la décision locale fait foi pour
   le brouillard, l'échéance est lue de `expireLe`. Une décision que `ia` refuserait (journalisée chez `ia`, sans fait)
   ne change rien au brouillard. Le consommateur vient avec 1280 ou FE-191 s'il faut montrer le statut du registre.
-  *Au PO.*
+  **Confirmé par Fable (PO, 16/12)** : le consommateur reste nommé pour 1280 ou FE-191.
 - **D-1279-12** — Les propositions sont effacées avec l'organisation (plan d'effacement) ; elles ne sont pas exportées
   (calculées, et redemandables).
 
