@@ -196,6 +196,12 @@
 //   au brouillard ; la décision humaine d'une proposition de l'IA publie `ia.proposition.decidee@1`. Demander et
 //   décider : `comptabilite:ecriture:saisir` ; lire : `comptabilite:dossier:consulter`. Collection
 //   `propositions_au_brouillard`.
+// - Le lettrage proposé (STORY-1280, D, EPIC-117) : des rapprochements de lignes de tiers validées, proposés par les
+//   règles du lettrage automatique (référence, montant et date) puis, là où elles n'ont rien trouvé, par l'IA
+//   (`comptabilite/lettrage@1`, jamais bloquante) ; « prêt » ou « à relire » (écart à solder, lettrage partiel).
+//   Jamais lettré seul : accepter lettre par le geste du lettrage (`PROPOSE_PAR_LA_MACHINE`), rejeter ne lettre rien ;
+//   en lot, 25 prêts au plus. Demander et décider : `comptabilite:lettrage:realiser` ; lire :
+//   `comptabilite:dossier:consulter`. Collection `lettrages_proposes`.
 
 export const MANIFESTE_COMPTABILITE = {
   code: 'comptabilite',
@@ -258,7 +264,10 @@ export const MANIFESTE_COMPTABILITE = {
   // d'un exercice), le fait publié `ia.proposition.decidee` (v1, contrat de prospera-ia-service : la décision humaine
   // d'une proposition de l'IA), la capacité `comptabilite/imputation@1` déclarée (C11). Aucun droit neuf (demander et
   // décider : `comptabilite:ecriture:saisir`).
-  version: '0.25.0',
+  // 0.26.0 (2026-12-16, STORY-1280, D) : le lettrage proposé — une route de lecture (les propositions de lettrage d'un
+  // exercice), la capacité `comptabilite/lettrage@1` déclarée (C11). Aucun droit neuf (demander et décider :
+  // `comptabilite:lettrage:realiser`), aucun fait neuf (`ia.proposition.decidee` publié depuis 0.25.0).
+  version: '0.26.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -422,6 +431,7 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes', // STORY-1206 : les modèles d'écritures récurrentes du dossier
     'GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes/{modeleId}', // STORY-1206 : un modèle et ses propositions
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/imputations-proposees', // STORY-1279 : les propositions d'imputation
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/lettrages-proposes', // STORY-1280 : les propositions de lettrage
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
@@ -444,7 +454,10 @@ export const MANIFESTE_COMPTABILITE = {
 
   // C11 (STORY-1279) : les capacités d'IA que la comptabilité demande à `prospera-ia-service` (secteur du module, AD-47).
   ia: {
-    capacites: ['comptabilite/imputation@1'], // STORY-1279 : compte, TVA et axe proposés à une ligne du brouillard
-    finalites: ['imputation'],
+    capacites: [
+      'comptabilite/imputation@1', // STORY-1279 : compte, TVA et axe proposés à une ligne du brouillard
+      'comptabilite/lettrage@1', // STORY-1280 : un rapprochement de lignes de tiers que les règles du lettrage n'ont pas fait
+    ],
+    finalites: ['imputation', 'lettrage'],
   },
 } as const;

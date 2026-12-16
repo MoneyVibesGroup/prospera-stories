@@ -27,6 +27,10 @@
 - **STORY-1279** (imputation proposée, voie IA n° 1) 🚧 — fiche et contrat annoncés avant le code le 16/12
   (`stories/STORY-1279.md`, D-1279-1 → 15 ; manifeste `comptabilite` 0.25.0). Comptabilité `MNV-1279` (`_wt-d-compta`),
   capacité `comptabilite/imputation@1` dans `prospera-ia-service` (prêt de B, fermée jusqu'à 1248, fusion après 1268).
+- **STORY-1280** (lettrage proposé, voie IA n° 2) 🚧 — fiche et contrat annoncés avant le code le 16/12
+  (`stories/STORY-1280.md`, D-1280-1 → 12 ; manifeste `comptabilite` 0.26.0). Comptabilité `MNV-1280` empilée sur
+  `MNV-1279` (`_wt-d-compta`), capacité `comptabilite/lettrage@1` empilée sur `MNV-1279-capacite` (prêt de B, fermée
+  jusqu'à 1248). Codée pendant la pause Docker : preuves Docker après « Docker rendu ».
 - **Lettre de mission (demande de l'utilisateur du 16/12)** : recherche faite, note `coordination/recherche-lettre-de-mission-2026-12-16.md`. Q-SC-2 : aucun modèle de l'ONECCA-Togo ; modèle réel retenu,
   l'exemple de lettre de présentation de comptes du Guide pratique OHADA Tome 2 (règlement n° 01/CM/2017) ; proposition
   2027.1 [R] à faire relire par un expert-comptable inscrit ; personnalisation par client proposée à C (story à numéroter,
@@ -1624,6 +1628,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > OpenAPI, `package.json`, migrations, `read-models/`, copies du paquet, et tout fichier d'un dossier de C) ne change
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
+- **ANNONCÉ (2026-12-16, STORY-1280, avant le code)** — `prospera-comptabilite-service` (passation limitée de B pour
+  1279 et 1280), branche `MNV-1280` empilée sur `MNV-1279` : **`src/lettrage/lettrage.service.ts` (fichier de B)** —
+  `DemandeDeLettrage.reprise` (interne, jamais lue du corps HTTP : la proposition de 1280 reprise, origine `REGLE` ou
+  `MODELE`), `choixDuLettrage` en tire l'origine (figée à `REGLE` jusqu'ici), lecture publique `lignesOuvertes` (la
+  lecture en instantané de `proposer`) ; routes de 969 inchangées (D-1280-5). `src/module.manifest.ts` et sa garde
+  (**0.26.0**), `src/instance/effacement/plan-d-effacement.ts` (`lettrages_proposes`), `openapi.json` (cliché). Source
+  `manifestes/comptabilite.manifest.ts` 0.26.0 (cette PR) ; recopie au catalogue → B. Aucune migration, dépendance ni
+  Dockerfile. `prospera-ia-service` (prêt de B) : `src/modules/ia/capacites/index.ts` (une ligne). Fiche
+  `stories/STORY-1280.md`.
 - **ANNONCÉ (2026-12-16, STORY-1279, avant le code)** — `prospera-comptabilite-service` (passation limitée de B ;
   dossier neuf de D `src/propositions/`), branche `MNV-1279` : `src/app.module.ts` (`PropositionsModule`),
   `src/module.manifest.ts` et sa garde (**0.25.0** après 0.24.0 de 1206), `src/config/configuration.ts` et
@@ -2076,6 +2089,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-16, STORY-1280, avant le code) — le lettrage proposé** (fiche `stories/STORY-1280.md`, « Contrat »,
+  D-1280-1 → 12) : sous `/api/v1/dossiers/{d}/exercices/{e}/lettrages-proposes`, `POST` (`{ tiersId?, fenetreJours? }` ;
+  `comptabilite:lettrage:realiser`) → des rapprochements de lignes de tiers validées (provenance `REGLE` — le lettrage
+  automatique de B, critère cité — ou `IA`, `comptabilite/lettrage@1`), `prete` et `reserves` (`ECART_A_SOLDER`,
+  `LETTRAGE_PARTIEL`), l'état de l'IA (jamais bloquante) ; `GET` (`comptabilite:dossier:consulter`, lecture seule) ;
+  `POST /{id}/decision` (`ACCEPTEE | REJETEE` seulement ; accepter lettre par `LettrageService.lettrer`, Q3
+  `PROPOSE_PAR_LA_MACHINE` ; 409 `PROPOSITION_DEJA_DECIDEE | _CADUQUE | _EXPIREE`) ; `POST /acceptation-en-lot` (25
+  prêtes au plus, tracées une à une, 409 `PROPOSITION_NON_PRETE`). Fait `ia.proposition.decidee@1` (déjà publié par
+  1279) pour une proposition de l'IA. Manifeste 0.26.0 : une lecture, C11 `comptabilite/lettrage@1` ; aucun droit, fait
+  ni réglage neuf. **→ FE-191** : quatre routes. **→ B** : recopie du manifeste au catalogue.
 - **ANNONCÉ (2026-12-16, STORY-1279, avant le code) — l'imputation proposée** (fiche `stories/STORY-1279.md`,
   « Contrat », D-1279-1 → 12) : sous `/api/v1/dossiers/{d}/exercices/{e}/imputations-proposees`, `POST` (1 à 50
   écritures du brouillard ; `comptabilite:ecriture:saisir`) → au plus une proposition par ligne à imputer (compte, TVA,
