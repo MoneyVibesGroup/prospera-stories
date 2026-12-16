@@ -710,6 +710,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 - **→ B (2026-12-16, 1279 → 1281) : capacités dans `prospera-ia-service` `src/modules/ia/capacites/` — prêt de ce dossier demandé (ou capacités écrites par B) — ouverte.**
 - **→ B (2026-12-16) : passation limitée de `prospera-comptabilite-service` pour 1279 et 1280, prise par D, rendue à leur fusion — information.**
+- **→ A (2026-12-16, FE-191, information) : FE-181 cite « Règle R-07 · SOTOCO → 601 » et « L-01 »**, absentes des
+  règles numérotées de FE-170 (n° 1 → 9) ; FE-191 affiche « Règle n° k · … » de FE-170 : harmoniser l'étiquette dans
+  FE-181 (ouverte, non bloquante).
+- **→ B (2026-12-16, FE-191, FE-192, `contrats-ia-v2`) : à prévoir en v3** — liste publiée des motifs de rejet
+  (`MOTIF_HORS_LISTE`) ; codes `AUTORITE_INSUFFISANTE`, `MODE_NON_PERMIS_CABINET`, `GRAMMAIRE_FERMEE` (PRD FR-127, 135,
+  137) ; référentiel des types d'action et faits `action.executee` / `action.annulee` (EPIC-254). Ouverte, non bloquante
+  pour les maquettes.
 - **→ B (2026-12-09, STORY-1206) : recopie du manifeste `comptabilite` 0.24.0 au catalogue (deux lectures
   `GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes[/{modeleId}]` ; droits inchangés ; `dev` `ec80295`) — servie (09/12, catalogue #140, `dev` `f21ce4b`).**
 - **→ A (2026-12-09, STORY-1206, information FE-172) : les routes des écritures récurrentes, le passage à appeler à
@@ -2466,6 +2473,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Questions à l'utilisateur ou au PO
 
+- **Q-D-56 (2026-12-16, FE-191, choix par défaut appliqué) — accepter en lot les propositions « prêtes » du brouillard ?**
+  FE-181 a retenu « pas d'acceptation groupée en 1.0 » (D-181-2) ; le plan (§6.2, 1280 « acceptés en masse ») et FE-191
+  la demandent. Défaut : le lot reste dans FE-191, borné aux « prêtes » servies, avec confirmation ; l'écriture reste au
+  brouillard. `frontend-stories/FE-191.md`.
+- **Q-D-57 (2026-12-16, FE-192, choix par défaut appliqué) — d'où vient l'autorité de délégation d'un associé ?**
+  Défaut : un paramètre par associé dans le profil du cabinet (5 000 000 F par mois pour Awa Diallo dans la maquette).
+  `frontend-stories/FE-192.md`.
 - **Q-D-55 (2026-12-08, STORY-1189, choix par défaut appliqué) — les paiements saisis par le dirigeant deviennent-ils
   une écriture de trésorerie ?** 1144 de B propose l'écriture de l'encaissement affecté de `paiement` ; la PME n'emploie
   pas `paiement` (Q-D-53 : son reste dû est tenu par `ventes`). Un fait de paiement de `ventes` serait un topic neuf
