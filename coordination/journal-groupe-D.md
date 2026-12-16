@@ -2526,6 +2526,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Questions à l'utilisateur ou au PO
 
+- **Q-D-58 (2026-12-16, FE-170) — TRANCHÉE par Fable le 16/12 (PO délégué)** : les écarts de l'écran livré à la
+  maquette sont acceptés et le prototype s'aligne (PR de docs `docs-fe170-2`) ; D-170-1 retouchée (« Enregistrer et
+  essayer »), D-170-4 corrigée pour la fenêtre d'essai (libellé du compte lu au plan du dossier choisi), les autres
+  décisions confirmées. Détail : `frontend-stories/FE-170.md`, « Choix du PO ». **Trois stories à créer, à numéroter** :
+  1. comptabilité, à la suite de STORY-1203 : « suggestions de règles et rejeu de l'ordre » (« choix répétés », « Voir
+     l'ordre sur un exemple de ligne »), avec sa greffe au front — **porteur : D** ;
+  2. comptabilité : « servir le plan publié d'un référentiel » (libellé du compte sur les cartes du profil du
+     cabinet) — **porteur : D** ;
+  3. « registre et écran des axes analytiques » (liste fermée à la place du texte libre) — **porteurs : C et D**.
+  « Fichier importé » passera « En service » avec l'écran d'import de FE-169 (**A**).
 - **Q-D-56 (2026-12-16, FE-191) — TRANCHÉE par Fable le 16/12 (arbitrage du PO délégué par l'utilisateur)** : le lot
   reste dans FE-191 (homogène, non engageant, défaisable, servi par le serveur ; 25 au plus par geste ; aucun seuil de
   confiance ; ouverture réelle après la garde de STORY-1248) ; FE-181 reste à l'unité (D-181-2 « hors champ »).

@@ -8114,16 +8114,16 @@
               <script type="application/json" id="rgData">{"auj":"2026-11-30","par":"Awa Diallo","debut":"2026-05-01","fin":"2026-10-31","dossier":{"id":"kossi","nom":"Ets Kossi Distribution"},"modele":{"6052":"Fournitures non stockables (eau, énergie)","6053":"Fournitures non stockables (gaz)","631":"Frais bancaires","625":"Primes d’assurance","628":"Frais de télécommunications","6041":"Achats stockés de fournitures consommables","6055":"Autres achats","611":"Transports sur achats","622300":"Loyer boutique Bè"},"axes":["Boutique de Bè","Dépôt de Kara"],"regles":[{"n":1,"portee":"cabinet","prio":1,"si":{"tiers":["CEET"],"libelle":[],"min":null,"max":null},"alors":{"compte":"6052","tva":"RECUPERABLE","axe":null},"statut":"active","essaiLe":"2026-09-14","versions":[{"v":1,"le":"2026-02-20","par":"Fatou Adjovi","resume":"Création : le tiers CEET va au compte 6052."},{"v":2,"le":"2026-09-14","par":"Awa Diallo","resume":"La TVA passe de « non précisée » à « récupérable »."}]},{"n":2,"portee":"cabinet","prio":2,"si":{"tiers":[],"libelle":["gaz"],"min":null,"max":null},"alors":{"compte":"6053","tva":"RECUPERABLE","axe":null},"statut":"active","essaiLe":"2026-03-02","versions":[{"v":1,"le":"2026-03-02","par":"Awa Diallo","resume":"Création : un libellé qui parle de gaz va au compte 6053."}]},{"n":3,"portee":"cabinet","prio":3,"si":{"tiers":[],"libelle":["agios","frais bancaires"],"min":null,"max":null},"alors":{"compte":"631","tva":"AUCUNE","axe":null},"statut":"active","essaiLe":"2026-05-18","versions":[{"v":1,"le":"2026-05-18","par":"Fatou Adjovi","resume":"Création : agios et frais bancaires vont au compte 631, sans TVA."}]},{"n":4,"portee":"cabinet","prio":4,"si":{"tiers":[],"libelle":["assurance"],"min":null,"max":null},"alors":{"compte":"625","tva":"AUCUNE","axe":null},"statut":"active","essaiLe":"2026-06-03","versions":[{"v":1,"le":"2026-06-03","par":"Awa Diallo","resume":"Création : un libellé d'assurance va au compte 625, sans TVA."}]},{"n":5,"portee":"dossier","dossier":"kossi","prio":1,"si":{"tiers":["SODIGAZ"],"libelle":[],"min":null,"max":null},"alors":{"compte":"6053","tva":"RECUPERABLE","axe":"Dépôt de Kara"},"statut":"active","essaiLe":"2026-10-08","versions":[{"v":1,"le":"2026-10-08","par":"Kofi Santos","resume":"Création : le tiers SODIGAZ va au compte 6053, axe « Dépôt de Kara »."}]},{"n":6,"portee":"dossier","dossier":"kossi","prio":2,"si":{"tiers":["M. AMEGAN"],"libelle":[],"min":50000,"max":100000},"alors":{"compte":"622300","tva":"AUCUNE","axe":"Boutique de Bè"},"statut":"active","essaiLe":"2026-10-08","versions":[{"v":1,"le":"2026-10-08","par":"Kofi Santos","resume":"Création : le loyer de M. AMEGAN (50 000 à 100 000 FCFA) va au compte 622300."},{"v":2,"le":"2026-10-20","par":"Awa Diallo","resume":"Le loyer est replacé sur l'axe « Boutique de Bè »."}]},{"n":7,"portee":"dossier","dossier":"kossi","prio":3,"si":{"tiers":[],"libelle":["transit","transport"],"min":null,"max":null},"alors":{"compte":"611","tva":"RECUPERABLE","axe":null},"statut":"active","essaiLe":"2026-10-08","versions":[{"v":1,"le":"2026-10-08","par":"Kofi Santos","resume":"Création : transit et transport vont au compte 611."}]},{"n":8,"portee":"dossier","dossier":"kossi","prio":4,"si":{"tiers":[],"libelle":["timbre","enveloppe"],"min":null,"max":10000},"alors":{"compte":"6055","tva":"AUCUNE","axe":null},"statut":"active","essaiLe":"2026-10-21","versions":[{"v":1,"le":"2026-10-21","par":"Awa Diallo","resume":"Création : timbres et enveloppes (10 000 FCFA au plus) vont au compte 6055."}]},{"n":9,"portee":"dossier","dossier":"kossi","prio":5,"si":{"tiers":["TOTAL TOGO"],"libelle":[],"min":null,"max":null},"alors":{"compte":"6041","tva":"RECUPERABLE","axe":null},"statut":"essai","essaiLe":null,"versions":[{"v":1,"le":"2026-11-27","par":"Kofi Santos","resume":"Création : le tiers TOTAL TOGO va au compte 6041. Pas encore activée."}]}],"historique":[{"id":"H-01","date":"2026-05-12","tiers":"CEET","libelle":"CEET : facture 05/2026","ht":80000,"compte":"6052","tva":"RECUPERABLE"},{"id":"H-02","date":"2026-06-11","tiers":"CEET","libelle":"CEET : facture 06/2026","ht":82000,"compte":"6052","tva":"RECUPERABLE"},{"id":"H-03","date":"2026-07-13","tiers":"CEET","libelle":"CEET : facture 07/2026","ht":85000,"compte":"6053","tva":"RECUPERABLE"},{"id":"H-04","date":"2026-08-11","tiers":"CEET","libelle":"CEET : facture 08/2026","ht":92000,"compte":"6052","tva":"RECUPERABLE"},{"id":"H-05","date":"2026-09-10","tiers":"CEET","libelle":"CEET : facture 09/2026","ht":85000,"compte":"6052","tva":"RECUPERABLE"},{"id":"H-06","date":"2026-10-09","tiers":"CEET","libelle":"CEET : facture 10/2026","ht":90000,"compte":"6052","tva":"RECUPERABLE"},{"id":"H-07","date":"2026-05-19","tiers":"SODIGAZ","libelle":"SODIGAZ : gaz du mois 05","ht":78000,"compte":"6053","tva":"RECUPERABLE"},{"id":"H-08","date":"2026-07-17","tiers":"SODIGAZ","libelle":"SODIGAZ : gaz du mois 07","ht":80000,"compte":"6053","tva":"RECUPERABLE"},{"id":"H-09","date":"2026-08-19","tiers":"SODIGAZ","libelle":"SODIGAZ : gaz du mois 08","ht":80000,"compte":"6053","tva":"RECUPERABLE"},{"id":"H-10","date":"2026-09-16","tiers":"SODIGAZ","libelle":"SODIGAZ : gaz du mois 09","ht":80000,"compte":"6052","tva":"RECUPERABLE"},{"id":"H-11","date":"2026-10-20","tiers":"SODIGAZ","libelle":"SODIGAZ : gaz du mois 10","ht":80000,"compte":"6053","tva":"RECUPERABLE"},{"id":"H-12","date":"2026-05-02","tiers":"M. AMEGAN","libelle":"Loyer boutique, mois 05","ht":75000,"compte":"622300","tva":"AUCUNE"},{"id":"H-13","date":"2026-06-02","tiers":"M. AMEGAN","libelle":"Loyer boutique, mois 06","ht":75000,"compte":"622300","tva":"AUCUNE"},{"id":"H-14","date":"2026-07-02","tiers":"M. AMEGAN","libelle":"Loyer boutique, mois 07","ht":75000,"compte":"622300","tva":"AUCUNE"},{"id":"H-15","date":"2026-08-02","tiers":"M. AMEGAN","libelle":"Loyer boutique, mois 08","ht":75000,"compte":"622300","tva":"AUCUNE"},{"id":"H-16","date":"2026-09-02","tiers":"M. AMEGAN","libelle":"Loyer boutique, mois 09","ht":75000,"compte":"622300","tva":"AUCUNE"},{"id":"H-17","date":"2026-10-02","tiers":"M. AMEGAN","libelle":"Loyer boutique, mois 10","ht":75000,"compte":"622300","tva":"AUCUNE"},{"id":"H-18","date":"2026-07-23","tiers":"TRANSIT EXPRESS","libelle":"Transit Express : transport de marchandises","ht":50000,"compte":"611","tva":"RECUPERABLE"},{"id":"H-19","date":"2026-09-23","tiers":"TRANSPORTS AGBODJAN","libelle":"Transport de marchandises","ht":100000,"compte":"601","tva":"RECUPERABLE"},{"id":"H-20","date":"2026-07-31","tiers":"","libelle":"Frais bancaires, mois 07","ht":6500,"compte":"631","tva":"AUCUNE"},{"id":"H-21","date":"2026-08-31","tiers":"","libelle":"Frais bancaires, mois 08","ht":6500,"compte":"631","tva":"AUCUNE"},{"id":"H-22","date":"2026-09-30","tiers":"","libelle":"Frais bancaires, mois 09","ht":6500,"compte":"631","tva":"AUCUNE"},{"id":"H-23","date":"2026-08-12","tiers":"","libelle":"Timbres et enveloppes","ht":4000,"compte":"6055","tva":"AUCUNE"},{"id":"H-24","date":"2026-10-12","tiers":"","libelle":"Timbres et enveloppes","ht":5000,"compte":"6055","tva":"AUCUNE"},{"id":"H-25","date":"2026-05-05","tiers":"TOGOCOM","libelle":"Togocom : abonnement 05","ht":25000,"compte":"628","tva":"RECUPERABLE"},{"id":"H-26","date":"2026-06-05","tiers":"TOGOCOM","libelle":"Togocom : abonnement 06","ht":25000,"compte":"628","tva":"RECUPERABLE"},{"id":"H-27","date":"2026-07-05","tiers":"TOGOCOM","libelle":"Togocom : abonnement 07","ht":25000,"compte":"628","tva":"RECUPERABLE"},{"id":"H-28","date":"2026-08-05","tiers":"TOGOCOM","libelle":"Togocom : abonnement 08","ht":25000,"compte":"628","tva":"RECUPERABLE"},{"id":"H-29","date":"2026-09-05","tiers":"TOGOCOM","libelle":"Togocom : abonnement 09","ht":25000,"compte":"628","tva":"RECUPERABLE"},{"id":"H-30","date":"2026-06-14","tiers":"TOTAL TOGO","libelle":"Total Togo : carburant 06","ht":60000,"compte":"6041","tva":"RECUPERABLE"},{"id":"H-31","date":"2026-07-15","tiers":"TOTAL TOGO","libelle":"Total Togo : carburant 07","ht":55000,"compte":"6041","tva":"RECUPERABLE"},{"id":"H-32","date":"2026-08-17","tiers":"TOTAL TOGO","libelle":"Total Togo : carburant 08","ht":62000,"compte":"6041","tva":"RECUPERABLE"},{"id":"H-33","date":"2026-10-16","tiers":"TOTAL TOGO","libelle":"Total Togo : carburant 10","ht":58000,"compte":"6041","tva":"RECUPERABLE"},{"id":"H-34","date":"2026-06-20","tiers":"IMPRIMERIE DU GOLFE","libelle":"Imprimerie du Golfe : impression 06","ht":30000,"compte":"6055","tva":"NON_RECUPERABLE"},{"id":"H-35","date":"2026-08-22","tiers":"IMPRIMERIE DU GOLFE","libelle":"Imprimerie du Golfe : impression 08","ht":28000,"compte":"6055","tva":"NON_RECUPERABLE"},{"id":"H-36","date":"2026-10-25","tiers":"IMPRIMERIE DU GOLFE","libelle":"Imprimerie du Golfe : impression 10","ht":32000,"compte":"6055","tva":"NON_RECUPERABLE"}],"suggestions":{"CEET":"6052","SODIGAZ":"6053","TOGOCOM":"628","TOTAL TOGO":"6041","IMPRIMERIE DU GOLFE":"6055"},"echantillons":[{"id":"e1","titre":"SODIGAZ, gaz de novembre","tiers":"SODIGAZ","libelle":"SODIGAZ : gaz de novembre","ht":80000,"attendu":"regle_dossier:5"},{"id":"e2","titre":"CEET, facture de novembre","tiers":"CEET","libelle":"CEET : facture de novembre","ht":90000,"attendu":"regle_cabinet:1"},{"id":"e3","titre":"TOGOCOM, abonnement de novembre","tiers":"TOGOCOM","libelle":"Togocom : abonnement de novembre","ht":25000,"attendu":"memoire"},{"id":"e4","titre":"TOTAL TOGO, carburant de novembre","tiers":"TOTAL TOGO","libelle":"Total Togo : carburant de novembre","ht":60000,"attendu":"suggestion"},{"id":"e5","titre":"Assurance du véhicule, novembre","tiers":"","libelle":"Assurance du véhicule de livraison","ht":48000,"attendu":null}],"memoire":{"dossier":[{"id":"m1","cle":"NIF 1000234567","nom":"CEET","sens":"ACHAT","compte":"6052","tva":"RECUPERABLE","journal":"ACH","tiers":"CEET","ref":"FA-0142","le":"2026-03-12","par":"Kofi Santos"},{"id":"m2","cle":"NOM · M. AMEGAN","nom":"M. AMEGAN","sens":"ACHAT","compte":"622300","tva":"RECUPERABLE","journal":"ACH","tiers":"M. AMEGAN","ref":"LOY-03","le":"2026-03-02","par":"Kofi Santos"},{"id":"m3","cle":"NIF 1000456789","nom":"SODIGAZ","sens":"ACHAT","compte":"6053","tva":"RECUPERABLE","journal":"ACH","tiers":"SODIGAZ","ref":"SG-5498","le":"2026-03-03","par":"Kofi Santos"},{"id":"m4","cle":"NOM · ETS KOSSI DISTRIBUTION","nom":"Vos ventes","sens":"VENTE","compte":"701100","tva":"FACTUREE","journal":"VTE","tiers":null,"ref":"FV-0098","le":"2026-03-05","par":"Fatou Adjovi"}],"cabinet":[{"id":"c1","cle":"NIF 1000234567","nom":"CEET","sens":"ACHAT","compte":"6052","tva":"RECUPERABLE","journal":"ACH","ref":"FA-0127","le":"2026-02-20","par":"Fatou Adjovi"},{"id":"c2","cle":"NIF 1000876543","nom":"TOGOCOM","sens":"ACHAT","compte":"628","tva":"RECUPERABLE","journal":"ACH","ref":"T-0391","le":"2026-02-20","par":"Fatou Adjovi"},{"id":"c3","cle":"NIF 1000612345","nom":"SOCIÉTÉ TOGOLAISE DES EAUX","sens":"ACHAT","compte":"6051","tva":"RECUPERABLE","journal":"ACH","ref":"E-2601","le":"2026-01-30","par":"Awa Diallo"},{"id":"c4","cle":"NOM · IMPRIMERIE DU GOLFE","nom":"IMPRIMERIE DU GOLFE","sens":"ACHAT","compte":"6055","tva":"NON_RECUPERABLE","journal":"ACH","ref":"IG-310","le":"2026-01-16","par":"Awa Diallo"}]},"attendu":{"regles":9,"cabinet":4,"dossier":5,"historique":36,"essais":{"1":{"concernees":6,"gagnees":6,"changees":1,"depassees":0,"nonAppliquees":0},"2":{"concernees":5,"gagnees":0,"changees":0,"depassees":5,"nonAppliquees":0},"3":{"concernees":3,"gagnees":3,"changees":0,"depassees":0,"nonAppliquees":0},"4":{"concernees":0,"gagnees":0,"changees":0,"depassees":0,"nonAppliquees":0},"5":{"concernees":5,"gagnees":5,"changees":1,"depassees":0,"nonAppliquees":0},"6":{"concernees":6,"gagnees":6,"changees":0,"depassees":0,"nonAppliquees":0},"7":{"concernees":2,"gagnees":2,"changees":1,"depassees":0,"nonAppliquees":0},"8":{"concernees":2,"gagnees":2,"changees":0,"depassees":0,"nonAppliquees":0},"9":{"concernees":4,"gagnees":4,"changees":0,"depassees":0,"nonAppliquees":0}},"echantillons":{"e1":"regle_dossier:5","e2":"regle_cabinet:1","e3":"memoire","e4":"suggestion","e5":null},"pieces":{"p1":{"retenue":"regle_cabinet:1","regle":1},"p2":{"retenue":"memoire","regle":null},"p3":{"retenue":"suggestion","regle":null},"p4":{"retenue":"regle_dossier:6","regle":6},"p5":{"retenue":"regle_dossier:5","regle":5},"p6":{"retenue":"regle_dossier:7","regle":7},"p7":{"retenue":null,"regle":null}},"propositions":["IMPRIMERIE DU GOLFE","TOGOCOM"]}}</script>
               <div class="dc-note" data-note><b>FE-170 · les règles d’affectation du cabinet.</b> Deux endroits pour un seul écran : <b>les règles de tout le cabinet</b> dans le profil du cabinet, juste à côté des « Choix mémorisés » (c’est le même geste de fond, en plus fort : la mémoire apprend toute seule, la règle est décidée) ; <b>les règles d’un client</b> dans l’onglet « Règles d’affectation » de sa fiche dossier, juste à côté de ses choix mémorisés, parce que c’est là que le collaborateur corrige un compte et pense « à chaque fois ». Les mêmes cartes servent aux deux.
   <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
-  <li><b>L’ordre est montré, pas expliqué</b> : quatre cases numérotées en tête (règle du dossier, règle du cabinet, choix mémorisés, suggestion de Prospera) et une phrase : « le premier qui connaît la ligne l’emporte ». En dessous, « Voir l’ordre sur un exemple de ligne » rejoue les quatre étapes sur cinq lignes types (SODIGAZ, CEET, TOGOCOM, TOTAL TOGO, une assurance) : on lit ce que chaque étape a répondu, laquelle a gagné, et pourquoi une règle n’a pas servi (« la règle n° 2 irait aussi, mais une règle plus forte a déjà répondu » ; « son compte n’est pas au plan de ce dossier »).</li>
+  <li><b>L’ordre est montré, pas expliqué</b> : quatre cases numérotées en tête (règle du dossier, règle du cabinet, choix mémorisés, suggestion de Prospera) et une phrase : « le premier qui connaît la ligne l’emporte ». « Voir l’ordre sur un exemple de ligne » est <b>retiré de la 1.0</b> (tranché par Fable, PO délégué, le 16/12) : le serveur ne le sert pas ; il reviendra avec la story de comptabilité « suggestions de règles et rejeu de l’ordre », à numéroter, à la suite de STORY-1203.</li>
   <li><b>D’où vient le compte, sur chaque ligne proposée</b> : « Règle n° 5 · SODIGAZ → 6053 (règle du dossier) » à la place de « Repris de votre saisie du 03/03 » dans le lot de factures (FE-149/150) ; même mention, en phrase, sous une ligne sans compte d’un fichier importé (FE-169). La provenance « règle » cite toujours la règle ; un clic sur l’écran des règles la retrouve.</li>
   <li><b>Une règle est une phrase, jamais du code</b> : « Quand le tiers est M. AMEGAN et que le montant hors taxes est entre 50 000 et 100 000 FCFA : compte 622300 · sans TVA · axe « Boutique de Bè » ». Trois conditions au plus (un ou plusieurs tiers, un ou plusieurs mots du libellé, une fourchette de montant), toutes à la fois ; au moins une est exigée. Même ligne, même règle, même résultat : le moteur ne lit ni expression ni script.</li>
   <li><b>Portée, priorité, versions</b> : une règle est « Ce dossier » ou « Cabinet ». La règle du dossier passe avant celle du cabinet ; à portée égale, la priorité la plus basse passe d’abord, et se change d’un clic (▲ ▼) ou à la création (« avant toutes les autres », « juste avant la règle n° 3 »). Chaque modification fait une <b>nouvelle version</b> (« Avant : … Après : … ») ; les anciennes restent lisibles sous la carte.</li>
   <li><b>Un compte absent du plan est refusé à l’enregistrement</b> (règle d’un dossier) : « Le compte 625 n’est pas dans le plan d’Ets Kossi Distribution : choisissez un compte du plan, ou créez-le d’abord dans le plan comptable du dossier. » Pour une règle du cabinet, le compte doit être connu du plan du cabinet ; si un dossier ne l’a pas (la règle n° 4, assurance, chez Ets Kossi), la règle <b>n’est pas appliquée dans ce dossier</b> et la carte le dit, avec un lien vers le plan du dossier. Un compte désactivé est refusé de la même façon.</li>
-  <li><b>Les trois gestes qui évitent d’écrire une règle</b> : (1) <b>« Faire une règle de ce choix »</b>, sous une ligne de facture dont le compte vient d’être corrigé : tiers, compte et TVA sont déjà remplis, l’essai sur l’historique est déjà fait, il ne reste que « Activer la règle ». (2) <b>« Prospera a remarqué 2 choix répétés »</b> : les tiers que le cabinet range toujours au même compte et qui n’ont pas de règle (TOGOCOM, IMPRIMERIE DU GOLFE) ; « Faire les 2 règles » les active d’un clic. (3) <b>« Essayer sur l’historique »</b> : une phrase dit ce qui aurait changé (« 5 écritures sur six mois seraient rangées par cette règle, dont 1 aurait pris un autre compte »), avec les lignes concernées et le compte avant → après.</li>
+  <li><b>Les trois gestes qui évitent d’écrire une règle</b> : (1) <b>« Faire une règle de ce choix »</b>, sous une ligne de facture dont le compte vient d’être corrigé : tiers, compte et TVA sont déjà remplis, l’essai sur l’historique est déjà fait, il ne reste que « Activer la règle ». (2) <b>« Prospera a remarqué N choix répétés »</b> est <b>retiré de la 1.0</b> (tranché par Fable, PO délégué, le 16/12) : même story à numéroter que l’exemple d’ordre. (3) <b>« Enregistrer et essayer »</b> (tranché par Fable, PO délégué, le 16/12) : le formulaire enregistre la règle « À essayer » (une version), puis la fenêtre d’essai s’ouvre ; une phrase dit ce qui aurait changé (« 5 écritures sur six mois seraient rangées par cette règle, dont 1 aurait pris un autre compte »), avec les lignes concernées et le compte avant → après.</li>
   <li><b>Activer, c’est après l’essai</b> : « Activer la règle » n’est proposé qu’une fois l’essai lu ; « Enregistrer sans l’activer » garde la règle « À essayer » (carte en pointillés). Une règle active se désactive d’un clic ; ses lignes retrouvent la mémoire ou la suggestion, sans rien perdre.</li>
   <li><b>Tout reste au brouillard</b> : une règle propose, elle ne valide pas. Les écritures déjà passées ne changent pas ; une ligne que le collaborateur corrige à la main redevient « Modifié par vous » (la règle ne la reprend pas).</li>
-  <li><b>Droits</b> (catalogue de permissions, à servir par D) : l’<b>associé</b> gère les règles du cabinet ; le <b>collaborateur</b> gère celles d’un dossier et lit celles du cabinet ; sans le droit, tout se lit et s’essaie, rien ne se change (la phrase le dit). Module non ouvert : une phrase et « Demander l’ouverture ».</li>
-  <li><b>Où elles s’appliquent</b> : le bloc « Où les règles s’appliquent » dit l’état des trois entrées : lots de factures (en service, lu en direct sur le lot en cours), fichier importé (en service pour une ligne sans compte, affichage seulement), relevés bancaires (bientôt).</li>
+  <li><b>Droits</b> (catalogue de permissions, à servir par D) : l’<b>associé</b> gère les règles du cabinet ; le <b>collaborateur</b> gère celles d’un dossier et lit celles du cabinet ; sans le droit, tout se lit et s’essaie, rien ne se change (la phrase le dit). Module non ouvert : une phrase et le lien « Voir les modules du cabinet » (pas de route « demander l’ouverture » : tranché par Fable, PO délégué, le 16/12).</li>
+  <li><b>Où elles s’appliquent</b> : le bloc « Où les règles s’appliquent » dit l’état des trois entrées : lots de factures (en service, lu en direct sur le lot en cours), fichier importé (« Bientôt » : il passera « En service » avec l’écran d’import de FE-169, A ; tranché par Fable, PO délégué, le 16/12), relevés bancaires (bientôt).</li>
   </ul></div>
               <div class="dc-note" data-note><b>FE-170 · routes.</b> Relevé le 30/11 en lecture seule sur <code>origin/dev</code> de <code>prospera-comptabilite-service</code> : <b>aucun module d’affectation n’existe</b> (pas de dossier <code>automatisation</code>) ; existent seulement la mémoire des choix (<code>src/memoire</code>, STORY-1098 : <code>GET /dossiers/{d}/memoire-des-choix</code>, <code>GET /cabinet/memoire-des-choix</code>, <code>DELETE …/{memoireId}</code>) dont l’écran lit la provenance <code>MEMOIRE_DOSSIER</code> / <code>MEMOIRE_CABINET</code>. Tout le reste est <b>contrat à confirmer</b>, proposé par la maquette : <code>GET /cabinet/regles-d-affectation</code> et <code>GET /dossiers/{d}/regles-d-affectation</code> (règles, versions, état, compte de chaque règle contrôlé contre le plan) ; <code>POST</code> (une règle : <code>{ si: { tiers[], libelle[], montantMin, montantMax }, alors: { compte, traitementTva, axe }, portee, priorite }</code>) ; <code>PUT …/{n}</code> (nouvelle version) ; <code>POST …/{n}/activer</code> et <code>…/desactiver</code> ; <code>POST …/{n}/priorite</code> ; <code>POST …/regles-d-affectation/simuler</code> (une règle non enregistrée ou enregistrée, sur l’historique des six derniers mois : <code>{ concernees, gagnees, changees, depassees, nonAppliquees, lignes[] }</code>) ; <code>GET …/regles-d-affectation/propositions</code> (tiers répétés au même compte). Provenance sur les propositions du lot de factures (STORY-1097, 1100), de l’import (1173) et des relevés : <code>proposition.compte.source</code> prend <code>REGLE_DOSSIER</code> / <code>REGLE_CABINET</code> avec <code>{ regle, version }</code>. Droits supposés : <code>comptabilite:regle:gerer</code> (cabinet : associé ; dossier : collaborateur). Événement supposé : <code>comptabilite.regle.changee@1</code>. Refus à écrire en phrases : compte absent du plan, compte désactivé, règle sans condition, mêmes conditions qu’une autre règle, montant mini supérieur au maxi.</div>
               <div class="dc-note dc-gap" data-note><b>FE-170 · écarts, avec leur porteur.</b>
@@ -8131,25 +8131,29 @@
   <li><b>1 · Backend non commencé</b> (<b>D</b>) : STORY-1203 (8 pts) et 1204 (5 pts), lot 8, derrière STORY-1173 ; aucune route ni collection n’existe. L’ordre « règle du dossier, règle du cabinet, mémoire, suggestion » est celui du plan (§4.1, ligne 21) : <b>la mémoire (<code>src/memoire</code>, B)</b> et la suggestion du serveur doivent savoir qu’une règle les précède.</li>
   <li><b>2 · Le moteur côté serveur</b> (<b>D</b>) : la maquette définit « qui l’emporte » (dossier avant cabinet, puis la priorité la plus basse) et « tous les critères à la fois » ; le serveur dira si une priorité égale est refusée ou départagée par la date. Aucune expression libre, jamais.</li>
   <li><b>3 · Le compte contre le plan</b> (<b>B</b>, <b>D</b>) : une règle du <b>dossier</b> est contrôlée contre le plan du dossier (<code>plan-propre</code>, FE-148) à l’enregistrement ; une règle du <b>cabinet</b> contre le modèle du cabinet, et contre le plan de <b>chaque dossier au moment de l’appliquer</b> (non appliquée sinon). La maquette ne montre pas de notification quand un compte disparaît du plan après coup : à décider.</li>
-  <li><b>4 · L’historique de l’essai est inventé</b> (<b>A</b>) : 36 écritures d’achats d’Ets Kossi, du 1er mai au 31 octobre 2026, fabriquées par le générateur (deux erreurs de compte glissées pour que l’essai ait quelque chose à dire) ; elles ne sont pas celles du journal de FE-163. Chez le serveur, l’essai lit les écritures d’achats du dossier (journal et brouillard) ; pour une règle du cabinet, <b>tous les dossiers</b> (la démonstration n’en lit qu’un). Volume et durée de l’essai à fixer (<b>D</b>).</li>
-  <li><b>5 · Les axes</b> (<b>C</b>, <b>D</b>) : « Boutique de Bè » et « Dépôt de Kara » sont des exemples ; le prototype n’a pas encore d’écran d’axes analytiques. Si le contrat n’a pas d’axe en février, la colonne disparaît sans toucher le reste.</li>
+  <li><b>4 · L’historique de l’essai est inventé</b> (<b>A</b>) : 36 écritures d’achats d’Ets Kossi, du 1er mai au 31 octobre 2026, fabriquées par le générateur (deux erreurs de compte glissées pour que l’essai ait quelque chose à dire) ; elles ne sont pas celles du journal de FE-163. Chez le serveur, l’essai lit les écritures d’achats du dossier (journal et brouillard) ; pour une règle du cabinet, <b>le dossier choisi</b> dans la fenêtre d’essai, un dossier à la fois (tranché par Fable, PO délégué, le 16/12). Volume et durée de l’essai à fixer (<b>D</b>).</li>
+  <li><b>5 · Les axes</b> (<b>C</b>, <b>D</b>) : « Boutique de Bè » et « Dépôt de Kara » sont des exemples ; le prototype n’a pas encore d’écran d’axes analytiques. En 1.0, l’axe se saisit <b>en texte libre</b> (tranché par Fable, PO délégué, le 16/12) ; une liste fermée viendra avec la story « registre et écran des axes analytiques » (C et D), à numéroter.</li>
   <li><b>6 · Les relevés ne lisent pas encore la provenance « règle »</b> (<b>A</b>, écran du rapprochement) : annoncé « Bientôt » dans l’écran. Le lot de factures (FE-149/150) et le fichier importé (FE-169) la lisent depuis cette maquette : <b>modifs minimales dans ces deux écrans</b> (une ligne de provenance et un bouton « Faire une règle de ce choix » dans FE-149/150 ; une phrase sous « ligne sans compte » dans FE-169), sans changer leurs chiffres ni leurs contrôles. Le lot d’exemple de FE-149/150 est donc maintenant rangé par les règles : SODIGAZ, M. AMEGAN et TRANSIT EXPRESS par une règle du dossier, CEET par une règle du cabinet, TOGOCOM par la mémoire, TOTAL TOGO par la suggestion.</li>
   <li><b>7 · Le plan d’Ets Kossi n’est pas le même partout</b> (<b>A</b>) : le plan que lisent les règles réunit celui de FE-149/150 et celui de FE-169 (six comptes de charges de plus). À rapprocher quand les plans seront servis par le serveur (FE-148).</li>
   <li><b>8 · FE-171 et FE-172</b> (<b>A</b>) : les actions en masse (réimputer) et les écritures récurrentes proposées doivent aussi porter la provenance « règle » ; rien n’est maquetté ici pour eux.</li>
   <li><b>9 · Bientôt, rien de promis</b> : une règle qui propose une écriture entière (plusieurs lignes), une règle écrite en langage courant par l’assistant, l’export des règles d’un cabinet vers un autre.</li>
   </ul></div>
+              <div class="dc-note" data-note><b>FE-170 · alignement sur l’écran livré (16/12, tranché par Fable, PO délégué, le 16/12).</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Retirés de la 1.0</b> : « Prospera a remarqué N choix répétés » et « Voir l’ordre sur un exemple de ligne » (le serveur ne les sert pas). Story de comptabilité <b>à numéroter</b>, à la suite de STORY-1203 : « suggestions de règles et rejeu de l’ordre », avec sa greffe au front (D).</li>
+  <li><b>Module non ouvert</b> : le lien « Voir les modules du cabinet » remplace « Demander l’ouverture » (aucune route).</li>
+  <li><b>Au profil du cabinet</b> : le formulaire demande le plan comptable des dossiers (le référentiel) au lieu de « Ce dossier » ; une règle du cabinet s’essaie sur un dossier choisi, et la fenêtre d’essai montre le compte avec son libellé, lu au plan de ce dossier. Sur les cartes du cabinet, le <b>numéro seul</b> : le libellé viendra avec la story de comptabilité « servir le plan publié d’un référentiel », <b>à numéroter</b> (D).</li>
+  <li><b>Axe en texte libre</b> ; liste fermée avec la story « registre et écran des axes analytiques », <b>à numéroter</b> (C et D).</li>
+  <li><b>Les versions</b> de chaque carte remplacent le journal « Ce qui a changé ». <b>« Fichier importé »</b> est « Bientôt » jusqu’à l’écran d’import de FE-169 (A). Le formulaire dit <b>« Enregistrer et essayer »</b> : la règle enregistrée reste « À essayer ». Sans traitement choisi, la règle garde « la TVA de la facture ».</li>
+  </ul></div>
               <div class="dc-note" data-note><b>FE-170 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-regles-fe170.py</code> lit le plan UNIQUE d’Ets Kossi (<code>#planDossierData</code>, produit par <code>generer-plan-dossier.py</code> : aucun écran n’en garde de copie), la mémoire des choix et les huit pièces du lot de démonstration de FE-149/150 (<code>#facData</code>), <b>fabrique</b> l’historique de six mois (36 écritures) et les neuf règles (quatre du cabinet, cinq d’Ets Kossi, avec leurs versions), <b>refait le calcul</b> du moteur et <b>s’arrête</b> si : un numéro ou une priorité est en double ; un compte d’une règle du dossier n’est pas au plan ; une règle n’a aucune condition ou est active sans avoir été essayée ; la dernière version n’est pas la règle ; une écriture de l’historique sort des six mois ; un compteur d’essai n’est pas la somme de ses parties (concernées = rangées + dépassées + non appliquées) ; un exemple ou une pièce du lot ne donne pas le résultat annoncé (SODIGAZ → règle n° 5, CEET → règle n° 1, TOGOCOM → mémoire, TOTAL TOGO → suggestion, assurance → rien ; la règle n° 2 « gaz » du cabinet dépassée cinq fois par la règle n° 5 ; la règle n° 4 non appliquée chez Ets Kossi) ; les propositions ne sont pas celles attendues. <code>window.__lot8d170.verifier()</code> refait le calcul dans la page et le recoupe : les chiffres de chaque règle, les exemples, l’ordre des quatre étapes, les huit pièces du lot de FE-149/150 (celles qui sont en cours, jusque dans leur provenance), les invariants de l’état courant (numéros, priorités, comptes au plan, essai avant activation, versions), l’écran (une carte par règle, l’ordre montré, aucun code, aucun geste sans le droit, aucun geste du collaborateur sur une règle du cabinet), et rappelle <code>__lot8d169.verifier()</code>.</div>
               <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-170).</b> (1) <b>Qui l’emporte entre deux règles qui s’appliquent ?</b> Par défaut : la règle du dossier avant celle du cabinet, puis la priorité la plus basse ; la plus récente ne gagne pas d’office. (2) <b>Une règle du cabinet dont le compte manque dans un dossier ?</b> Par défaut : elle n’est pas appliquée dans ce dossier, la carte le dit, on passe à la mémoire. (3) <b>Qui change une règle ?</b> Par défaut : l’associé les règles du cabinet, le collaborateur celles d’un dossier. (4) <b>« Activer » exige-t-il l’essai ?</b> Par défaut : oui, l’essai sur l’historique est lu avant d’activer ; il suffit d’un clic. (5) <b>Une règle remplace-t-elle le choix déjà mémorisé ?</b> Par défaut : oui, elle passe avant ; le choix mémorisé n’est pas effacé, il reprend la main si la règle est désactivée.</div>
-              <div class="dc-note" data-note><b>Pour la démonstration (FE-170).</b> Le chemin en trois gestes : (1) ouvrir <b>Profil du cabinet › Règles d’affectation</b> : l’ordre en quatre étapes, les neuf règles, « Prospera a remarqué 2 choix répétés » ; (2) cliquer <b>« Faire les 2 règles »</b> : TOGOCOM et IMPRIMERIE DU GOLFE deviennent des règles actives, déjà essayées (« 5 écritures sur six mois, aucune n’aurait changé de compte ») ; (3) <b>Atelier › Factures › « Essayer avec des factures d’exemple »</b> : chaque ligne dit d’où vient son compte (« Règle n° 5 · SODIGAZ → 6053 », « Règle n° 1 · CEET → 6052 »). Pour « Faire une règle de ce choix » : sur une ligne, changer le compte, puis le lien qui apparaît sous « Modifié par vous ». Pour l’ordre : « Voir l’ordre sur un exemple de ligne », puis les cinq lignes types. Les mêmes écrans sont dans la fiche du dossier d’Ets Kossi, onglet « Règles d’affectation ».
+              <div class="dc-note" data-note><b>Pour la démonstration (FE-170).</b> Le chemin en trois gestes : (1) ouvrir <b>Profil du cabinet › Règles d’affectation</b> : l’ordre en quatre étapes, les neuf règles, « Nouvelle règle » ; (2) remplir, puis <b>« Enregistrer et essayer »</b> : la règle est enregistrée « À essayer » et l’essai sur l’historique d’Ets Kossi s’ouvre, puis « Activer la règle » ; (3) <b>Atelier › Factures › « Essayer avec des factures d’exemple »</b> : chaque ligne dit d’où vient son compte (« Règle n° 5 · SODIGAZ → 6053 », « Règle n° 1 · CEET → 6052 »). Pour « Faire une règle de ce choix » : sur une ligne, changer le compte, puis le lien qui apparaît sous « Modifié par vous ». Les mêmes écrans sont dans la fiche du dossier d’Ets Kossi, onglet « Règles d’affectation ».
                 <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-170).</b> « Remettre à neuf » remet aussi le lot de factures (règles lues à nouveau).
                   <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="neuf">Remettre à neuf</button>
-                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="proposees">Deux choix répétés proposés</button>
                   <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="essai">Essayer la règle n° 9 (à activer)</button>
                   <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="choix">Faire une règle de ce choix (Quincaillerie Adjovi)</button>
                   <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="refus">Un compte absent du plan est refusé (625)</button>
-                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="depasse">L’ordre : SODIGAZ, la règle du dossier passe avant</button>
-                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="memoire">L’ordre : TOGOCOM, la mémoire répond</button>
-                  <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="sansregle">L’ordre : assurance, rien n’est proposé</button>
                   <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="desactive">La règle n° 5 désactivée : les lignes reviennent à la mémoire</button>
                   <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="ferme">Module non ouvert (bascule)</button>
                   <button class="btn btn-ghost btn-sm" type="button" data-rg-bench="sansdroit">Sans le droit de gérer les règles</button>
@@ -43459,11 +43463,14 @@
         up: ico('<path d="m18 15-6-6-6 6"/>', 14), down: ico('<path d="m6 9 6 6 6-6"/>', 14), plus: ico('<path d="M12 5v14M5 12h14"/>', 14)
       };
       var ETAPES = { regle_dossier: 'Règle du dossier', regle_cabinet: 'Règle du cabinet', memoire: 'Choix mémorisés', suggestion: 'Suggestion de Prospera' };
+      var REFS = { SN: 'SYSCOHADA, système normal', SMT: 'SYSCOHADA, système minimal de trésorerie', 'SFD-BCEAO': 'Plan des SFD (BCEAO)', CIMA: 'Plan CIMA (assurances)' };
       var TVA = { RECUPERABLE: 'TVA récupérable', NON_RECUPERABLE: 'TVA non récupérable', AUCUNE: 'sans TVA' };
+      /* sans traitement choisi, la règle garde la TVA de la facture (écran livré, 16/12) */
+      function tvaTxt(t) { return t ? TVA[t] : 'TVA de la facture'; }
 
       function remettre() {
-        S = { ouvert: true, regles: cp(D0.regles), next: 10, actes: [], demande: false };
-        U = { sansDroit: false, modal: null, ouv: { ordre: true }, prop: true, ech: 'e1', msg: '' };
+        S = { ouvert: true, regles: cp(D0.regles), next: 10, actes: [] };
+        U = { sansDroit: false, modal: null, ouv: {}, msg: '' };
       }
 
       /* ── Le plan du dossier et le modèle du cabinet ── */
@@ -43539,7 +43546,9 @@
         if (si.min != null || si.max != null) p.push('le montant hors taxes est ' + (si.min != null && si.max != null ? 'entre ' + fr(si.min) + ' et ' + fr(si.max) + ' FCFA' : si.min != null ? 'd’au moins ' + fr(si.min) + ' FCFA' : 'd’au plus ' + fr(si.max) + ' FCFA'));
         return 'Quand ' + p.join(' et que ');
       }
-      function alors(r) { return 'compte ' + nomC(r.alors.compte) + ' · ' + TVA[r.alors.tva] + (r.alors.axe ? ' · axe « ' + r.alors.axe + ' »' : ''); }
+      /* le libellé du compte est lu au plan du DOSSIER (fiche du dossier, fenêtre d'essai) ; sur les cartes du profil du cabinet, le numéro
+         seul : le plan publié d'un référentiel n'est pas encore servi (tranché par Fable, PO délégué, 16/12) */
+      function alors(r, numeroSeul) { var c = numeroSeul ? null : cptPlan(r.alors.compte); return 'compte ' + r.alors.compte + (c ? ' · ' + c.l : '') + ' · ' + tvaTxt(r.alors.tva) + (r.alors.axe ? ' · axe « ' + r.alors.axe + ' »' : ''); }
       function derniere(r) { return r.versions[r.versions.length - 1]; }
       function phraseEssai(r, e) {
         if (!e.concernees) return 'Aucune écriture des six derniers mois n’aurait été touchée par cette règle.';
@@ -43611,7 +43620,7 @@
         var cabDansDos = ctx === 'dos' && r.portee === 'cabinet';
         var pg = cabDansDos ? false : peut, dis = pg ? '' : ' disabled title="' + esc(cabDansDos ? 'Une règle du cabinet se modifie dans le profil du cabinet.' : raison(r)) + '"';
         var h = '<article class="rg-card' + (r.statut !== 'active' ? ' ' + r.statut : '') + (horsPlan && ctx === 'dos' ? ' att' : '') + '" data-rg-regle="' + r.n + '"><div class="top"><div><div class="t"><span class="rg-n">Règle n° ' + r.n + '</span> ' + esc(titre(r)) + '</div>';
-        h += '<small>' + esc(quand(r)) + ' : ' + esc(alors(r)) + '.</small>';
+        h += '<small>' + esc(quand(r)) + ' : ' + esc(alors(r, ctx === 'cab')) + '.</small>';
         if (horsPlan && ctx === 'dos') h += '<small class="bad">' + IC.warn + ' Le compte ' + esc(r.alors.compte) + ' n’est pas au plan de ' + esc(D0.dossier.nom) + ' : cette règle n’est pas appliquée dans ce dossier. <button type="button" class="rg-lien" data-rg-act="plan">Voir le plan du dossier</button></small>';
         else if (r.statut === 'active') h += '<small>' + (e.concernees ? (e.gagnees ? pl(e.gagnees, 'écriture rangée', 'écritures rangées') + ' par cette règle sur six mois' : 'Aucune écriture rangée par cette règle sur six mois') + (e.depassees ? ' · ' + pl(e.depassees, 'passe', 'passent') + ' par la règle n° ' + e.plusForte + ', qui est plus forte' : '') + '.' : 'Aucune écriture concernée sur six mois.') + '</small>';
         else if (r.statut === 'essai') h += '<small>Pas encore active : essayez-la sur l’historique, puis activez-la.</small>';
@@ -43625,7 +43634,7 @@
         else if (r.statut === 'off') h += '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="essayer" data-n="' + r.n + '" data-rg-droit="1"' + dis + '>Réactiver</button>';
         h += '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="monter" data-n="' + r.n + '" data-rg-droit="1" aria-label="Passer avant la règle précédente"' + dis + '>' + IC.up + '</button><button type="button" class="btn btn-ghost btn-sm" data-rg-act="descendre" data-n="' + r.n + '" data-rg-droit="1" aria-label="Passer après la règle suivante"' + dis + '>' + IC.down + '</button>';
         if (cabDansDos) h += '<button type="button" class="rg-lien" data-plan-goto="regles">Modifier dans le profil du cabinet</button>';
-        h += '</div><details class="rg-det"><summary>Version ' + dr.v + ' · ' + jjmmaa(dr.le) + ' · ' + esc(dr.par) + '</summary><ul>' + r.versions.slice().reverse().map(function (v) { return '<li><b>Version ' + v.v + '</b> · ' + jjmmaa(v.le) + ' · ' + esc(v.par) + ' : ' + esc(v.resume) + '</li>'; }).join('') + '</ul></details></div></article>';
+        h += '</div><details class="rg-det"><summary>Version ' + dr.v + ' · ' + jjmmaa(dr.le) + ' · par ' + esc(dr.par) + '</summary><ul>' + r.versions.slice().reverse().map(function (v) { return '<li><b>Version ' + v.v + '</b> · ' + jjmmaa(v.le) + ' · par ' + esc(v.par) + ' : ' + esc(v.resume) + '</li>'; }).join('') + '</ul></details></div></article>';
         return h;
       }
       function liste(ctx) {
@@ -43634,76 +43643,33 @@
         if (ctx === 'dos') {
           var d = tri('dossier');
           h += '<h4 class="rg-h">Les règles de ' + esc(D0.dossier.nom) + ' <small>(elles passent en premier)</small></h4>';
-          h += d.length ? '<div class="rg-list" data-rg-liste="dossier">' + d.map(function (r) { return carte(ctx, r); }).join('') + '</div>' : '<div class="rg-empty">Ce client n’a pas encore de règle propre. Corrigez un compte dans un lot de factures, puis « Faire une règle de ce choix ».</div>';
+          h += d.length ? '<div class="rg-list" data-rg-liste="dossier">' + d.map(function (r) { return carte(ctx, r); }).join('') + '</div>' : '<div class="rg-empty">Ce client n’a pas encore de règle propre. « Nouvelle règle » en fait une, essayée sur ses six derniers mois avant de servir.</div>';
         }
         var c = tri('cabinet');
         h += '<h4 class="rg-h">' + (ctx === 'dos' ? 'Les règles du cabinet <small>(elles passent après celles du dossier)</small>' : 'Les règles de tout le cabinet') + '</h4>';
         h += c.length ? '<div class="rg-list" data-rg-liste="cabinet">' + c.map(function (r) { return carte(ctx, r); }).join('') + '</div>' : '<div class="rg-empty">Le cabinet n’a pas encore de règle commune.</div>';
-        if (ctx === 'cab') h += '<p class="rg-ordre-p">Les règles propres à un client se règlent dans la fiche de son dossier, onglet « Règles d’affectation » : ' + pl(S.regles.filter(function (r) { return r.portee === 'dossier'; }).length, 'règle', 'règles') + ' pour ' + esc(D0.dossier.nom) + ' dans cette démonstration.</p>';
+        if (ctx === 'cab') h += '<p class="rg-ordre-p">Les règles propres à un client se règlent dans la fiche de son dossier, onglet « Règles d’affectation ».</p>';
         return h;
-      }
-      function panneauProp(ctx) {
-        var ps = propositions(), portee = ctx === 'cab' ? 'cabinet' : 'dossier', peut = peutNouvelle(ctx);
-        if (!ps.length || !U.prop) return '';
-        var dis = peut ? '' : ' disabled title="' + esc(U.sansDroit ? 'Vous n’avez pas le droit de gérer les règles.' : 'Réservé à l’associé.') + '"';
-        var h = '<section class="rg-prop" data-rg-prop><div><b>Prospera a remarqué ' + pl(ps.length, 'choix répété', 'choix répétés') + '</b><small>Chaque fois, le même compte : autant en faire des règles. Chacune a été essayée sur l’historique, vous n’avez rien à régler.</small></div><ul class="rg-ol">';
-        ps.forEach(function (p) {
-          var r = regleDeProp(p, portee), e = essai(r, S.regles);
-          h += '<li><div><b>' + esc(p.tiers) + ' → ' + esc(p.compte) + '</b> <small>' + pl(p.fois, 'facture', 'factures') + ' sur six mois, toujours au même compte (' + esc(libC(p.compte)) + ') · ' + TVA[p.tva] + '</small><small>' + esc(phraseEssai(r, e)) + '</small></div><button type="button" class="btn btn-ghost btn-sm" data-rg-act="prop" data-id="' + esc(p.tiers) + '" data-rg-droit="1"' + dis + '>Faire cette règle</button></li>';
-        });
-        h += '</ul><div class="rg-acts">' + (ps.length > 1 ? '<button type="button" class="btn btn-primary btn-sm" data-rg-act="proptout" data-rg-droit="1"' + dis + '>Faire les ' + ps.length + ' règles</button>' : '') + '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="plustard">Plus tard</button></div></section>';
-        return h;
-      }
-      function lots() {
-        var f = null, W = {}; try { f = window.__fac && window.__fac(); W = f && f.W ? f.W : {}; } catch (x) { W = {}; }
-        var ids = Object.keys(W).filter(function (k) { return W[k].statut !== 'ILLISIBLE'; });
-        return { n: ids.length, nr: ids.filter(function (k) { return W[k].source && /^REGLE_/.test(W[k].source.origine); }).length };
       }
       function ouEst() {
-        var L = lots(), h = '<details class="rg-det" data-rg-ou' + (U.ouv.ou ? ' open' : '') + ' data-rg-det="ou"><summary>Où les règles s’appliquent</summary><ul class="rg-ou">';
-        h += '<li>' + pill('ok', 'En service') + ' <b>Lots de factures</b> : ' + (L.n ? pl(L.nr, 'ligne', 'lignes') + ' sur ' + L.n + ' ' + (L.nr > 1 ? 'viennent' : 'vient') + ' d’une règle dans le lot en cours.' : 'aucun lot en cours ; dès que vous déposez des factures, la règle qui connaît le fournisseur propose le compte, la TVA et l’axe.') + '</li>';
-        h += '<li>' + pill('ok', 'En service') + ' <b>Fichier importé</b> : une ligne sans compte reçoit, sous la phrase qui la signale, le compte que la règle propose ; rien n’est ajouté tout seul.</li>';
-        h += '<li>' + pill('mute', 'Bientôt') + ' <b>Relevés bancaires</b> : même règle quand une ligne de relevé devient une écriture ; l’écran du rapprochement ne montre pas encore la provenance « règle ».</li></ul><p class="rg-ordre-p">Dans tous les cas, l’écriture reste au brouillard, avec la mention « Règle n° … » ; un humain du cabinet la valide.</p></details>';
+        var h = '<details class="rg-det" data-rg-ou' + (U.ouv.ou ? ' open' : '') + ' data-rg-det="ou"><summary>Où les règles s’appliquent</summary><ul class="rg-ou">';
+        h += '<li>' + pill('ok', 'En service') + ' <b>Lots de factures</b> : dès que vous déposez des factures, la règle qui connaît le fournisseur propose le compte, la TVA et l’axe.</li>';
+        /* « Bientôt » jusqu'à l'écran d'import de FE-169 (A), qui la passera « En service » (tranché par Fable, 16/12) */
+        h += '<li>' + pill('mute', 'Bientôt') + ' <b>Fichier importé</b> : une ligne sans compte recevra, sous la phrase qui la signale, le compte que la règle propose ; rien ne sera ajouté tout seul.</li>';
+        h += '<li>' + pill('mute', 'Bientôt') + ' <b>Relevés bancaires</b> : même règle quand une ligne de relevé devient une écriture.</li></ul><p class="rg-ordre-p">Dans tous les cas, l’écriture reste au brouillard, avec la mention « Règle n° … » ; un humain du cabinet la valide.</p></details>';
         return h;
-      }
-      function blocOrdre() {
-        var e = D0.echantillons.filter(function (x) { return x.id === U.ech; })[0] || D0.echantillons[0], r = evaluer(e);
-        var h = '<details class="rg-det" data-rg-det="ordre"' + (U.ouv.ordre ? ' open' : '') + '><summary>Voir l’ordre sur un exemple de ligne</summary><div class="rg-ex"><div class="rg-chips" role="group" aria-label="Une ligne d’exemple">' + D0.echantillons.map(function (x) { return '<button type="button" class="rg-chip" data-rg-ech="' + x.id + '" aria-pressed="' + (x.id === e.id) + '">' + esc(x.titre) + '</button>'; }).join('') + '</div>';
-        h += '<p class="rg-ordre-p">Ligne : <b>' + esc(e.libelle) + '</b>, ' + fcfa(e.ht) + ' hors taxes, chez ' + esc(D0.dossier.nom) + '.</p><ol class="rg-et" data-rg-et>';
-        var trouve = false, retenueTxt = '';
-        r.etapes.forEach(function (s, i) {
-          var gagne = !trouve && !!s.compte, apres = trouve, t = '';
-          if (s.niveau === 'regle_dossier' || s.niveau === 'regle_cabinet') {
-            if (s.regle) { var rr = s.regle; t = 'Règle n° ' + rr.n + ' · ' + esc(titre(rr)) + ' : compte ' + esc(nomC(rr.alors.compte)); if (gagne) retenueTxt = 'Règle n° ' + rr.n + ' · ' + titre(rr); }
-            else t = 'Aucune règle ' + (s.niveau === 'regle_dossier' ? 'du dossier' : 'du cabinet') + ' ne s’applique.';
-            if (s.ignorees.length) t += ' <span class="bad">' + IC.warn + ' La règle n° ' + s.ignorees.join(', ') + ' irait, mais son compte n’est pas au plan de ce dossier : elle est laissée de côté.</span>';
-            if (trouve && s.aussi.concat(s.regle ? [s.regle.n] : []).length) t = 'La règle n° ' + s.aussi.concat(s.regle ? [s.regle.n] : []).join(', ') + ' irait aussi, mais une règle plus forte a déjà répondu.';
-          } else if (s.niveau === 'memoire') {
-            if (s.compte) { t = 'Votre mémoire propose ' + esc(nomC(s.compte)) + ' (choix ' + (s.de === 'dossier' ? 'de ce client' : 'du cabinet') + ').'; if (gagne) retenueTxt = 'Repris de vos choix mémorisés'; }
-            else if (s.ecartee) t = 'Votre mémoire proposait ' + esc(s.ecartee) + ', désactivé au plan du dossier : il n’est pas repris.';
-            else t = 'Rien de mémorisé pour ce tiers.';
-          } else { if (s.compte) { t = 'Prospera suggère ' + esc(nomC(s.compte)) + '.'; if (gagne) retenueTxt = 'Compte proposé par Prospera'; } else t = 'Prospera n’a pas de suggestion.'; }
-          h += '<li class="' + (gagne ? 'gagne' : apres ? 'apres' : '') + '"><span class="rg-num">' + (i + 1) + '</span><span><b>' + ETAPES[s.niveau] + '</b>' + (gagne ? ' ' + pill('ok', IC.ok + ' retenu') : '') + '<small>' + t + '</small></span></li>';
-          if (gagne) trouve = true;
-        });
-        h += '</ol><p class="rg-fin" data-rg-fin>' + (retenueTxt ? IC.ok + ' La ligne arrive au brouillard avec le compte ' + esc(r.retenue ? nomCompteRetenu(r) : '') + ' et la mention « <b>' + esc(retenueTxt) + '</b> ».' : IC.info + ' Rien n’est proposé : vous choisissez le compte, à la main.') + '</p></div></details>';
-        return h;
-      }
-      function nomCompteRetenu(r) { var c = null; r.etapes.forEach(function (s) { if (!c && s.compte) c = s.compte; }); return c ? nomC(c) : ''; }
-      function journal() {
-        if (!S.actes.length) return '';
-        return '<details class="rg-det"><summary>Ce qui a changé (' + S.actes.length + ')</summary><ul>' + S.actes.map(function (a) { return '<li>' + jjmmaa(a.le) + ' · ' + esc(a.par) + ' : ' + esc(a.texte) + '</li>'; }).join('') + '</ul></details>';
       }
       function html(ctx) {
         var dos = ctx === 'dos', peut = peutNouvelle(ctx);
         var h = '<div class="rg-head"><div><h3>' + (dos ? 'Règles d’affectation de ' + esc(D0.dossier.nom) : 'Règles d’affectation du cabinet') + '</h3><p>' + (dos ? 'Quand une facture, un fichier ou un relevé de ce client ressemble à une règle, Prospera propose le compte, la TVA et l’axe. Vous gardez la main : tout arrive au brouillard.' : 'Ce que Prospera fait pour tous vos clients quand une ligne ressemble à une règle. Un dossier peut avoir ses propres règles, qui passent avant celles du cabinet.') + '</p></div>';
         if (!S.ouvert) {
-          return h + '</div><div class="rg-empty" data-rg-ferme><p style="margin:0 0 0.6rem">Les règles d’affectation ne sont pas encore ouvertes pour votre cabinet.</p>' + (S.demande ? '<span class="rg-pill ok">' + IC.ok + ' Demande envoyée</span>' : '<button type="button" class="btn btn-primary btn-sm" data-rg-act="demander">Demander l’ouverture</button>') + '</div>';
+          /* pas de route « demander l'ouverture » : le lien mène aux modules du cabinet (tranché par Fable, 16/12) */
+          return h + '</div><div class="rg-empty" data-rg-ferme><p style="margin:0 0 0.6rem">Les règles d’affectation ne sont pas encore ouvertes pour votre cabinet.</p><button type="button" class="btn btn-primary btn-sm" data-plan-goto="home" data-rg-modules>Voir les modules du cabinet</button></div>';
         }
-        h += '<div class="rg-acts">' + (!U.prop && propositions().length ? '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="proposer">Proposer des règles</button>' : '') + '<button type="button" class="btn btn-primary btn-sm" data-rg-act="nouvelle" data-rg-droit="1"' + (peut ? '' : ' disabled title="' + esc(U.sansDroit ? 'Vous n’avez pas le droit de gérer les règles.' : 'Réservé à l’associé : une règle du cabinet sert tous les dossiers.') + '"') + '>' + IC.plus + ' Nouvelle règle</button></div></div>';
+        h += '<div class="rg-acts"><button type="button" class="btn btn-primary btn-sm" data-rg-act="nouvelle" data-rg-droit="1"' + (peut ? '' : ' disabled title="' + esc(U.sansDroit ? 'Vous n’avez pas le droit de gérer les règles.' : 'Réservé à l’associé : une règle du cabinet sert tous les dossiers.') + '"') + '>' + IC.plus + ' Nouvelle règle</button></div></div>';
         if (!peut) h += '<div class="rg-note">' + IC.lock + '<span>' + (U.sansDroit ? 'Vous n’avez pas le droit de gérer les règles : vous pouvez les lire et les essayer, pas les changer.' : 'Seul l’associé change les règles du cabinet : vous pouvez les lire et les essayer.') + '</span></div>';
         if (U.msg) h += '<div class="rg-note ok" role="status" data-rg-msg>' + IC.ok + '<span>' + U.msg + '</span></div>';
-        h += ordre(ctx) + panneauProp(ctx) + liste(ctx) + blocOrdre() + ouEst() + journal();
+        h += ordre(ctx) + liste(ctx) + ouEst();
         return h;
       }
       function rend() {
@@ -43717,7 +43683,7 @@
       function lis(s) { return String(s || '').split(';').map(function (x) { return x.trim(); }).filter(Boolean); }
       function nb(s) { var t = String(s == null ? '' : s).replace(/[^\d]/g, ''); return t === '' ? null : parseInt(t, 10); }
       function enRegle(f, n) {
-        return { n: n || 0, portee: f.portee, prio: 0, statut: 'essai', si: { tiers: lis(f.tiers), libelle: lis(f.libelle), min: nb(f.min), max: nb(f.max) }, alors: { compte: String(f.compte || '').trim(), tva: f.tva, axe: f.axe || null } };
+        return { n: n || 0, portee: f.portee, prio: 0, statut: 'essai', si: { tiers: lis(f.tiers), libelle: lis(f.libelle), min: nb(f.min), max: nb(f.max) }, alors: { compte: String(f.compte || '').trim(), tva: f.tva || null, axe: String(f.axe || '').trim() || null } };
       }
       function memeConditions(a, b) { return JSON.stringify(a.si) === JSON.stringify(b.si); }
       function valider(f, n) {
@@ -43747,9 +43713,9 @@
         return { r: r, e: essai(r, rg) };
       }
       function ouvrirForm(opt) {
-        var base = { tiers: '', libelle: '', min: '', max: '', compte: '', tva: 'RECUPERABLE', axe: '', portee: 'dossier', place: 'fin' };
+        var base = { tiers: '', libelle: '', min: '', max: '', compte: '', tva: 'RECUPERABLE', axe: '', portee: 'dossier', place: 'fin', referentiel: 'SN' };
         var f = Object.assign(base, opt.f || {}), n = opt.n || null;
-        U.modal = { kind: 'form', n: n, f: f, titre: opt.titre || (n ? 'Modifier la règle n° ' + n : 'Nouvelle règle'), sous: opt.sous || '', err: '', essai: null };
+        U.modal = { kind: 'form', ctx: opt.ctx || 'dos', n: n, f: f, titre: opt.titre || (n ? 'Modifier la règle n° ' + n : 'Nouvelle règle'), sous: opt.sous || '', err: '', essai: null };
         if (opt.auto) { var er = valider(f, n); if (er) U.modal.err = er; else U.modal.essai = essaiForm(f, n); }
         rendModal(true);
       }
@@ -43765,10 +43731,15 @@
         h += '<label>ou le libellé contient<input type="text" data-rg-f="libelle" value="' + esc(f.libelle) + '" placeholder="gaz"></label>';
         h += '<div class="rg-row"><label>montant hors taxes, de<input type="text" inputmode="numeric" data-rg-f="min" value="' + esc(f.min) + '" placeholder="facultatif"></label><label>à<input type="text" inputmode="numeric" data-rg-f="max" value="' + esc(f.max) + '" placeholder="facultatif"></label></div></fieldset>';
         h += '<fieldset><legend>…alors</legend><label>mettre le compte<input type="text" data-rg-f="compte" list="rgComptes" value="' + esc(f.compte) + '" placeholder="6053" inputmode="numeric"><small data-rg-lib>' + (f.compte && libC(f.compte) ? esc(libC(f.compte)) : '') + '</small></label>';
-        h += '<div class="rg-row"><label>TVA<select data-rg-f="tva">' + ['RECUPERABLE', 'NON_RECUPERABLE', 'AUCUNE'].map(function (k) { return '<option value="' + k + '"' + (f.tva === k ? ' selected' : '') + '>' + TVA[k] + '</option>'; }).join('') + '</select></label>';
-        h += '<label>axe<select data-rg-f="axe"><option value="">aucun axe</option>' + D0.axes.map(function (a) { return '<option' + (f.axe === a ? ' selected' : '') + '>' + esc(a) + '</option>'; }).join('') + '</select></label></div></fieldset></div>';
+        h += '<div class="rg-row"><label>TVA<select data-rg-f="tva">' + ['RECUPERABLE', 'NON_RECUPERABLE', 'AUCUNE'].map(function (k) { return '<option value="' + k + '"' + (f.tva === k ? ' selected' : '') + '>' + TVA[k] + '</option>'; }).join('') + '<option value=""' + (f.tva ? '' : ' selected') + '>celle de la facture</option></select></label>';
+        /* l'axe en texte libre en 1.0 ; une liste fermée viendra avec le registre des axes analytiques (tranché par Fable, 16/12) */
+        h += '<label>axe<input type="text" data-rg-f="axe" value="' + esc(f.axe) + '" placeholder="aucun axe"></label></div></fieldset></div>';
         h += '<div class="rg-row">';
-        if (!edit) {
+        if (!edit && m.ctx === 'cab') {
+          /* au profil du cabinet, la règle vaut pour les dossiers d'un plan (le référentiel), qu'on choisit ici */
+          h += '<label>Plan comptable des dossiers<select data-rg-f="referentiel">' + Object.keys(REFS).map(function (k) { return '<option value="' + k + '"' + (f.referentiel === k ? ' selected' : '') + '>' + REFS[k] + '</option>'; }).join('') + '</select></label>';
+          h += '<label>Sa place<select data-rg-f="place"><option value="fin">après les autres règles (par défaut)</option><option value="debut"' + (f.place === 'debut' ? ' selected' : '') + '>avant toutes les autres</option>' + S.regles.filter(function (o) { return o.portee === 'cabinet'; }).sort(function (a, b) { return a.prio - b.prio; }).map(function (o) { return '<option value="avant:' + o.n + '"' + (f.place === 'avant:' + o.n ? ' selected' : '') + '>juste avant la règle n° ' + o.n + '</option>'; }).join('') + '</select></label>';
+        } else if (!edit) {
           h += '<div class="rg-seg" role="group" aria-label="Où la règle s’applique"><label><input type="radio" name="portee" value="dossier" data-rg-f="portee"' + (f.portee === 'dossier' ? ' checked' : '') + '> Ce dossier seulement</label><label><input type="radio" name="portee" value="cabinet" data-rg-f="portee"' + (f.portee === 'cabinet' ? ' checked' : '') + (admin() ? '' : ' disabled') + '> Tout le cabinet' + (admin() ? '' : ' (associé)') + '</label></div>';
           h += '<label>Sa place<select data-rg-f="place"><option value="fin">après les autres règles (par défaut)</option><option value="debut"' + (f.place === 'debut' ? ' selected' : '') + '>avant toutes les autres</option>' + S.regles.filter(function (o) { return o.portee === f.portee; }).sort(function (a, b) { return a.prio - b.prio; }).map(function (o) { return '<option value="avant:' + o.n + '"' + (f.place === 'avant:' + o.n ? ' selected' : '') + '>juste avant la règle n° ' + o.n + '</option>'; }).join('') + '</select></label>';
         } else h += '<small>' + (f.portee === 'dossier' ? 'Règle de ce dossier.' : 'Règle de tout le cabinet.') + ' Chaque modification fait une nouvelle version ; les anciennes restent lisibles.</small>';
@@ -43779,17 +43750,19 @@
       }
       function essaiHtml(m) {
         var r = S.regles.filter(function (o) { return o.n === m.n; })[0]; if (!r) return '';
-        var e = essai(r, S.regles);
-        return '<p class="rg-ordre-p" style="margin:0"><b>Règle n° ' + r.n + '</b> · ' + esc(titre(r)) + '<br>' + esc(quand(r)) + ' : ' + esc(alors(r)) + '.</p><div class="rg-essai" data-rg-essai><b>' + IC.ok + ' ' + esc(phraseEssai(r, e)) + '</b>' + listeChangees(e, r) + '<small>Les écritures déjà passées ne changent pas : la règle ne sert que pour les prochaines lignes proposées, qui restent au brouillard.</small></div>';
+        var e = essai(r, S.regles), avantAct = m.apresForm && r.statut !== 'active';
+        /* au profil du cabinet, une règle du cabinet s'essaie sur un dossier choisi ; le compte s'y lit avec son libellé au plan de ce dossier */
+        var choix = m.ctx === 'cab' ? '<label class="rg-sel" data-rg-essai-dossier>Sur l’historique du dossier<select><option value="' + esc(D0.dossier.id) + '">' + esc(D0.dossier.nom) + '</option></select><small>Une règle du cabinet s’essaie sur un dossier à la fois : les six derniers mois de ses écritures.</small></label>' : '';
+        return '<p class="rg-ordre-p" style="margin:0" data-rg-essai-regle><b>Règle n° ' + r.n + '</b> · ' + esc(titre(r)) + '<br>' + esc(quand(r)) + ' : ' + esc(alors(r)) + '.</p>' + choix + '<div class="rg-essai" data-rg-essai><b>' + IC.ok + ' ' + esc(phraseEssai(r, e)) + '</b>' + listeChangees(e, r) + '<small>' + (avantAct ? 'Rien n’est écrit tant que vous n’avez pas activé la règle.' : 'Les écritures déjà passées ne changent pas : la règle ne sert que pour les prochaines lignes proposées, qui restent au brouillard.') + '</small></div>';
       }
       function pied(m) {
         if (m.kind === 'essai') {
           var r = S.regles.filter(function (o) { return o.n === m.n; })[0], pe = r && peutRegle(r);
-          return '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="fermer">Fermer</button>' + (r && r.statut !== 'active' ? '<button type="button" class="btn btn-primary btn-sm" data-rg-act="activer" data-n="' + m.n + '"' + (pe ? '' : ' disabled') + '>Activer la règle</button>' : '');
+          return '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="fermer">' + (m.apresForm && r && r.statut !== 'active' ? 'Enregistrer sans l’activer' : 'Fermer') + '</button>' + (r && r.statut !== 'active' ? '<button type="button" class="btn btn-primary btn-sm" data-rg-act="activer" data-n="' + m.n + '"' + (pe ? '' : ' disabled') + '>Activer la règle</button>' : '');
         }
         var h = '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="fermer">Annuler</button>';
         if (m.essai) h += '<button type="button" class="btn btn-ghost btn-sm" data-rg-act="enregistrer">Enregistrer sans l’activer</button><button type="button" class="btn btn-primary btn-sm" data-rg-act="enregistreractiver">Activer la règle</button>';
-        else h += '<button type="button" class="btn btn-primary btn-sm" data-rg-act="essaiform">Essayer sur l’historique</button>';
+        else h += '<button type="button" class="btn btn-primary btn-sm" data-rg-act="essaiform">Enregistrer et essayer</button>';
         return h;
       }
       function rendModal(focus) {
@@ -43808,7 +43781,7 @@
         var n = S.next++, r = enRegle(f, n);
         r.prio = prioPour(f, 0); r.statut = activer ? 'active' : 'essai'; r.essaiLe = activer ? D0.auj : null;
         r.versions = [{ v: 1, le: D0.auj, par: qui(), resume: 'Création : ' + titre(r) + '.' }];
-        if (f.portee === 'dossier') r.dossier = D0.dossier.id;
+        if (f.portee === 'dossier') r.dossier = D0.dossier.id; else r.referentiel = f.referentiel || 'SN';
         S.regles.push(r); renumeroter(r.portee); acte('Règle n° ' + n + ' créée' + (activer ? ' et activée' : '') + ' : ' + titre(r) + '.');
         return r;
       }
@@ -43824,19 +43797,10 @@
       function fait(titreN, texte) { try { notify('success', titreN, texte); } catch (x) { /* notify absent */ } majVoisins(); rend(); }
       function agir(a, b) {
         var n = b.dataset.n, ctx = (b.closest('[data-rg-root]') || {}).dataset ? b.closest('[data-rg-root]').dataset.rgRoot : 'dos', r;
-        if (a === 'demander') { S.demande = true; try { notify('success', 'Demande envoyée', 'Money Vibes ouvrira les règles d’affectation pour votre cabinet.'); } catch (x) { /* */ } rend(); return; }
         if (a === 'plan') { var t = document.querySelector('[data-dc-tab="plan"]'); if (t) t.click(); return; }
-        if (a === 'plustard') { U.prop = false; rend(); return; }
-        if (a === 'proposer') { U.prop = true; rend(); return; }
         if (a === 'fermer') { U.modal = null; rend(); return; }
-        if (a === 'nouvelle') { ouvrirForm({ f: { portee: ctx === 'cab' ? 'cabinet' : 'dossier' } }); return; }
-        if (a === 'prop' || a === 'proptout') {
-          var portee = ctx === 'cab' ? 'cabinet' : 'dossier', ps = propositions().filter(function (p) { return a === 'proptout' || p.tiers === b.dataset.id; }), mots = [];
-          ps.forEach(function (p) { var x = creer({ tiers: p.tiers, libelle: '', min: '', max: '', compte: p.compte, tva: p.tva, axe: '', portee: portee, place: 'fin' }, true); mots.push('n° ' + x.n); });
-          U.msg = ps.length > 1 ? ps.length + ' règles faites et activées (' + mots.join(', ') + ') : elles servent dès la prochaine facture.' : 'La règle ' + mots[0] + ' est faite et activée : elle sert dès la prochaine facture.';
-          fait(ps.length > 1 ? 'Règles activées' : 'Règle activée', ps.length > 1 ? ps.length + ' règles servent dès la prochaine facture.' : 'La règle sert dès la prochaine facture.'); return;
-        }
-        if (a === 'essayer') { r = regle(n); if (!r) return; U.modal = { kind: 'essai', n: r.n }; rendModal(true); return; }
+        if (a === 'nouvelle') { ouvrirForm({ ctx: ctx, f: { portee: ctx === 'cab' ? 'cabinet' : 'dossier' } }); return; }
+        if (a === 'essayer') { r = regle(n); if (!r) return; U.modal = { kind: 'essai', n: r.n, ctx: ctx }; rendModal(true); return; }
         if (a === 'activer') { r = regle(n); if (!r || !peutRegle(r)) return; r.statut = 'active'; r.essaiLe = D0.auj; acte('Règle n° ' + r.n + ' activée.'); U.modal = null; U.msg = 'La règle n° ' + r.n + ' est active : elle sert dès la prochaine ligne proposée.'; fait('Règle activée', titre(r)); return; }
         if (a === 'desactiver') { r = regle(n); if (!r || !peutRegle(r)) return; r.statut = 'off'; acte('Règle n° ' + r.n + ' désactivée.'); U.msg = 'La règle n° ' + r.n + ' est désactivée : les lignes qu’elle rangeait retrouvent la mémoire ou la suggestion.'; fait('Règle désactivée', titre(r)); return; }
         if (a === 'monter' || a === 'descendre') {
@@ -43847,11 +43811,15 @@
         }
         if (a === 'modifier') {
           r = regle(n); if (!r || !peutRegle(r)) return;
-          ouvrirForm({ n: r.n, f: { tiers: r.si.tiers.join('; '), libelle: r.si.libelle.join('; '), min: r.si.min == null ? '' : String(r.si.min), max: r.si.max == null ? '' : String(r.si.max), compte: r.alors.compte, tva: r.alors.tva, axe: r.alors.axe || '', portee: r.portee, place: 'garde' } }); return;
+          ouvrirForm({ n: r.n, ctx: ctx, f: { tiers: r.si.tiers.join('; '), libelle: r.si.libelle.join('; '), min: r.si.min == null ? '' : String(r.si.min), max: r.si.max == null ? '' : String(r.si.max), compte: r.alors.compte, tva: r.alors.tva, axe: r.alors.axe || '', portee: r.portee, place: 'garde' } }); return;
         }
         if (a === 'essaiform') {
+          /* « Enregistrer et essayer » : la règle est enregistrée « À essayer » (une version), puis l'essai s'ouvre (tranché par Fable, 16/12) */
           lireForm(); var m2 = U.modal, er = valider(m2.f, m2.n);
-          m2.err = er; m2.essai = er ? null : essaiForm(m2.f, m2.n); rendModal(true); return;
+          if (er) { m2.err = er; m2.essai = null; rendModal(true); return; }
+          var x1 = m2.n ? modifier(m2.n, m2.f, false) : creer(m2.f, false);
+          U.modal = { kind: 'essai', n: x1.n, ctx: m2.ctx, apresForm: true, sous: m2.n ? 'La règle n° ' + x1.n + ' a une nouvelle version (version ' + derniere(x1).v + ') : elle attend d’être activée.' : 'La règle n° ' + x1.n + ' est enregistrée : elle attend d’être activée.' };
+          U.msg = ''; majVoisins(); rend(); return;
         }
         if (a === 'enregistrer' || a === 'enregistreractiver') {
           lireForm(); var m3 = U.modal, er3 = valider(m3.f, m3.n); if (er3) { m3.err = er3; m3.essai = null; rendModal(true); return; }
@@ -43862,7 +43830,7 @@
       }
       /* « Faire une règle de ce choix » : depuis une ligne que le cabinet vient de corriger (FE-149/150) */
       function depuisChoix(c) {
-        if (!S || !S.ouvert) { try { notify('info', 'Règles non ouvertes', 'Demandez l’ouverture des règles d’affectation dans le profil du cabinet.'); } catch (x) { /* */ } return; }
+        if (!S || !S.ouvert) { try { notify('info', 'Règles non ouvertes', 'Les règles d’affectation ne sont pas encore ouvertes pour votre cabinet.'); } catch (x) { /* */ } return; }
         if (U.sansDroit) { try { notify('info', 'Droit manquant', 'Vous n’avez pas le droit de gérer les règles.'); } catch (x) { /* */ } return; }
         ouvrirForm({ titre: 'Faire une règle de ce choix', sous: 'Vous avez mis ' + c.compte + ' pour ' + c.tiers + ' : Prospera le ferait tout seul pour les prochaines factures de ce tiers.',
           f: { tiers: c.tiers, compte: c.compte, tva: c.tva === 'NON_RECUPERABLE' ? 'NON_RECUPERABLE' : 'RECUPERABLE', portee: 'dossier', place: 'fin' }, auto: true });
@@ -43873,7 +43841,6 @@
         var t = ev.target; if (!t.closest) return;
         var m = t.closest('[data-rg-modal]'); if (m && t === m) { U.modal = null; rend(); return; }
         var b = t.closest('[data-rg-act]'); if (b && S && !b.disabled) { agir(b.dataset.rgAct, b); return; }
-        b = t.closest('[data-rg-ech]'); if (b && S) { U.ech = b.dataset.rgEch; rend(); return; }
         b = t.closest('[data-rg-depuis]'); if (b && S) { var f = null; try { f = window.__fac && window.__fac(); } catch (x) { f = null; } var w = f && f.W ? f.W[b.dataset.rgDepuis] : null; if (w) depuisChoix({ tiers: w.fournisseur, compte: w.compte, tva: w.traitement, ht: parseInt(String(w.ht).replace(/[^\d]/g, ''), 10) || 0 }); return; }
         b = t.closest('[data-rg-bench]'); if (b && S) banc(b.dataset.rgBench);
       });
@@ -43905,13 +43872,9 @@
         else if (k === 'avecdroit') U.sansDroit = false;
         else if (k === 'collab') { r = document.querySelector('#roleSeg [data-role="user"]'); if (r) r.click(); }
         else if (k === 'associe') { r = document.querySelector('#roleSeg [data-role="admin"]'); if (r) r.click(); }
-        else if (k === 'proposees') { U.prop = true; }
         else if (k === 'essai') { U.modal = { kind: 'essai', n: 9 }; }
         else if (k === 'choix') { rend(); depuisChoix({ tiers: 'QUINCAILLERIE ADJOVI', compte: '6055', tva: 'RECUPERABLE', ht: 120000 }); return; }
         else if (k === 'refus') { rend(); ouvrirForm({ n: null, f: { libelle: 'assurance', compte: '625', tva: 'AUCUNE', portee: 'dossier' } }); lireForm(); U.modal.err = valider(U.modal.f, null); rendModal(true); return; }
-        else if (k === 'depasse') { U.ech = 'e1'; U.ouv.ordre = true; }
-        else if (k === 'memoire') { U.ech = 'e3'; }
-        else if (k === 'sansregle') { U.ech = 'e5'; }
         else if (k === 'desactive') { r = regle(5); r.statut = 'off'; majVoisins(); }
         rend();
       }
@@ -43920,7 +43883,7 @@
       function verifier() {
         var bad = [], A = D0.attendu, rg = D0.regles, hi = D0.historique;
         /* 1. Le moteur, rejoué sur les données d'origine, redonne les chiffres du générateur */
-        var avantEtat = S; var neuf = { ouvert: true, regles: cp(D0.regles), next: 10, actes: [], demande: false }; S = neuf; FIGE = true;
+        var avantEtat = S; var neuf = { ouvert: true, regles: cp(D0.regles), next: 10, actes: [] }; S = neuf; FIGE = true;
         try {
           if (rg.length !== A.regles) bad.push('nombre de règles : ' + rg.length + ' au lieu de ' + A.regles);
           if (hi.length !== A.historique) bad.push('historique : ' + hi.length + ' écritures au lieu de ' + A.historique);
@@ -43980,11 +43943,28 @@
             if (U.sansDroit && el.querySelectorAll('[data-rg-droit]:not([disabled])').length) bad.push('des gestes restent permis sans le droit');
           });
           if (!U.sansDroit && !admin() && cab.querySelectorAll('[data-rg-droit]:not([disabled])').length) bad.push('le collaborateur peut changer une règle du cabinet');
-        } else if (cab && cab.querySelector('[data-rg-act]:not([data-rg-act="demander"])')) bad.push('module non ouvert : des gestes sont proposés');
+        } else if (cab && cab.querySelector('[data-rg-act]')) bad.push('module non ouvert : des gestes sont proposés');
+        else if (cab && !cab.querySelector('[data-rg-modules]')) bad.push('module non ouvert : le lien vers les modules du cabinet manque');
+        /* 5. L'alignement sur l'écran livré (tranché par Fable, PO délégué, 16/12) */
+        if (cab && dos && S.ouvert) {
+          [cab, dos].forEach(function (el) {
+            if (el.querySelector('[data-rg-prop],[data-rg-det="ordre"]') || /choix répétés|exemple de ligne|Ce qui a changé|Demander l’ouverture/.test(el.textContent)) bad.push('un bloc retiré de la 1.0 est encore à l’écran');
+            if (!/Bientôt\s*Fichier importé/.test((el.querySelector('[data-rg-ou]') || {}).textContent || '')) bad.push('« Fichier importé » devrait être « Bientôt »');
+          });
+          S.regles.filter(function (r) { return r.portee === 'cabinet'; }).forEach(function (r) {
+            var c = cab.querySelector('[data-rg-regle="' + r.n + '"]'), p = cptPlan(r.alors.compte), lb = p ? p.l : D0.modele[r.alors.compte];
+            if (c && lb && c.textContent.indexOf('compte ' + r.alors.compte + ' · ' + lb) >= 0) bad.push('carte du cabinet n° ' + r.n + ' : le numéro seul, sans libellé');
+            var x = essaiHtml({ kind: 'essai', n: r.n, ctx: 'cab' });
+            if (x.indexOf('data-rg-essai-dossier') < 0) bad.push('essai de la règle n° ' + r.n + ' au cabinet : le dossier n’est pas choisi');
+            if (p && x.indexOf(esc('compte ' + r.alors.compte + ' · ' + p.l)) < 0) bad.push('essai de la règle n° ' + r.n + ' : le libellé du compte au plan du dossier manque');
+            if (!p && x.indexOf(esc(D0.modele[r.alors.compte] || '§')) >= 0) bad.push('essai de la règle n° ' + r.n + ' : un libellé hors du plan du dossier');
+          });
+          if (pied({ kind: 'form', f: {}, essai: null }).indexOf('Enregistrer et essayer') < 0) bad.push('le formulaire doit dire « Enregistrer et essayer »');
+        }
         ['__lot8d169'].forEach(function (nom) { try { var v2 = window[nom] && window[nom].verifier(); if (v2 && v2.length) bad.push(nom + ' : ' + v2.join(' | ')); } catch (x) { bad.push(nom + ' : ' + x.message); } });
         return bad;
       }
-      window.__lot8d170 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); majVoisins(); rend(); }, banc: banc, vue: function () { return U; }, pourLigne: pourLigne, evaluer: evaluer, essai: essai, titre: titre, depuisChoix: depuisChoix, propositions: propositions };
+      window.__lot8d170 = { verifier: verifier, etat: function () { return S; }, rejouer: function () { remettre(); majVoisins(); rend(); }, banc: banc, vue: function () { return U; }, pourLigne: pourLigne, evaluer: evaluer, essai: essai, titre: titre, depuisChoix: depuisChoix, propositions: propositions, modal: function () { return U.modal; } };
       remettre(); rend();
     })();
     /* ═════ LOT 8 · FE-171 · Les actions en masse dans le brouillard (EPIC-281, STORY-1205) ═════
