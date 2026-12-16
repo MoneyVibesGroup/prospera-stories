@@ -773,6 +773,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-16, STORY-1247 — garde-fous de l'IA, `contrats-ia-v4`, annoncé AVANT les fusions.** (1) `prospera-plateforme`
+  `contrats/ia/` (branche `MNV-1247`), par ajout : `codes-ia.json` v4 (`NON_SOURCEE`, 200, ETAT, AD-26 ; les 29 codes v3
+  inchangés) ; `reponse-proposition.schema.json` @1 : état `NON_SOURCEE` ; `redaction.schema.json` @1 : motif de repli
+  `CHIFFRE_NON_SOURCE` ; **neuf** `objets-interdits.json` (+ schéma) : version `2026.1`, sept objets d'AD-6 (`credit`,
+  `garantie`, `sinistre`, `paiement`, `refus`, `blocage`, `resiliation`). (2) `prospera-ia-service` : la réponse du port
+  peut être `200 { etat: 'NON_SOURCEE', motif }` (rien de stocké, rien dans la file) ; une capacité de langage peut rendre
+  `422 SANTE_HORS_INSTANCE` ; la fiche de capacité gagne `effets[]`, `touchePersonne`, `revueJuridique` (facultatifs ;
+  sans `effets`, la capacité est servie `JURIDIQUE_OU_FINANCIER`) ; cliché `openapi.json` (énumération de `etat`).
+  Aucune route neuve, aucun fait Kafka, aucun manifeste. **Pour A** : types à régénérer ; `NON_SOURCEE` se traite comme
+  les autres états (rien à afficher, FE-181 AC-3). **Pour D** : copier `objets-interdits.json` pour 1281 ; se rebaser
+  sur `dev` après la fusion (`capacites/fiche.ts` : trois champs facultatifs). Fiche : `stories/STORY-1247.md`.
+
 - **2026-12-16, demande « al » de C (STORY-1236) — droit de PLATEFORME `jours-feries:publier`, annoncé AVANT les fusions.**
   (1) `auth-service` : un code de plus dans `Permission` (catalogue plateforme, 22 codes), lu dans `perms[]`, porté par
   `PLATFORM_ADMIN` seul (catalogue entier, aucun rôle neuf : même décision que `referentiel-social:publier`) ; `MAX_PERMS_PAR_JETON`
