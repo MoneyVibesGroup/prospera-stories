@@ -1,6 +1,6 @@
 # STORY-1243 : Le statut du paquet fiscal, lisible — « validé par un fiscaliste le …, par … » (P7, R2)
 
-Status: in-progress — 2026-12-16 (poste 2, `REGLES-DES-GROUPES.md` §1.11 ; groupe C, lot 9 n° 20, EPIC-286, 2 points).
+Status: code — 2026-12-16 (poste 2, `REGLES-DES-GROUPES.md` §1.11 ; groupe C, lot 9 n° 20, EPIC-286, 2 points).
 Fiche écrite juste avant le code, annoncée dans « ⚠ Contrats » du journal de C.
 
 **Service :** `prospera-fiscal-service` (module `paquets`, domaine `paquet-fiscal`). Aucun autre dépôt.
@@ -104,3 +104,25 @@ tout écran (FE-102, à A) ; la publication d'un paquet validé.
   `PaquetsService.statutDuPaquet` ; DTO `src/modules/paquets/dto/statut-paquet.dto.ts`. `openapi.json` régénéré par
   `npm run openapi:snapshot`.
 - La branche `MNV-1243` du dépôt est la base de 1284.
+
+## Livraison (poste 2, 16/12/2026)
+
+**Statut : `code`** — PR `prospera-fiscal-service` **#110** (base `dev`, NON fusionnée), branche `MNV-1243`, tête
+`23701b6`. À intégrer par le poste 1 (groupe C).
+
+**Prouvé sans Docker** : eslint (fichiers touchés, 0 avertissement), `tsc`, `nest build` (prebuild inclus) verts ;
+unitaires domaine + service + contrôleur 75/75 (9 tests neufs du domaine, 2 du service, 1 du contrôleur) ; mutations
+des règles neuves 6/6 rouges sur l'assertion (tous les statuts, PARTIEL sous une rubrique, rubrique propre seule,
+`_meta` exclu, validation la plus récente) ; `openapi.json` régénéré (+181 lignes, aucune suppression), contrat
+`src/openapi.spec.ts` 11/11 ; suite complète 304 suites / 4721 tests verts, 8 suites rouges étrangères aux fichiers
+touchés (kafka-producer, outbox-relay, `app.module.invariant`, `app-cablage.invariant`, livrable-ac7, livrable-notes,
+livrable-etats-fiscaux, balayage-lineaire : Kafka Confluent et délais de ce poste).
+
+**Reste à prouver sur le poste 1** : `docker compose up` du service ; e2e sur vrai MongoDB (la route lit le paquet
+octroyé d'une vraie organisation) ; les 8 suites rouges rejouées ; **régénération d'`openapi.json` après rebase sur
+`story/1236-ebnl-echeances`** (`npm run openapi:snapshot`, conflit attendu).
+
+**Écart** : la garantie n'est pas livrée (D-1243-1, décision du 16/12). **→ A (FE-102)** : le marqueur lit `statut`,
+`derniereValidation` ; le détail lit `sections[]` ; en cas d'échec de lecture (502), « Statut non lu » (le statut n'est
+jamais supposé validé).
+
