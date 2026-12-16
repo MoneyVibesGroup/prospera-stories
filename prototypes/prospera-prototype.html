@@ -44060,6 +44060,7 @@
         });
         var g172 = ok_(function () { return window.__lot8d172 && window.__lot8d172.brouillard(); }); if (g172) g172.forEach(function (e) { out.push(e); });
         var g177 = ok_(function () { return window.__lot8e177 && window.__lot8e177.brouillard(); }); if (g177) g177.forEach(function (e) { out.push(e); });
+        var g191 = ok_(function () { return window.__lot9d && window.__lot9d.brouillard(); }); if (g191) g191.forEach(function (e) { out.push(e); });   /* FE-191 : au compte d'attente tant que la proposition n'est pas acceptée */
         out.forEach(function (e) { e.debit = 0; e.credit = 0; e.lignes.forEach(function (l) { e.debit += l.debit; e.credit += l.credit; }); e.total = Math.max(e.debit, e.credit); });
         return out;
       }
@@ -44068,6 +44069,7 @@
       /* ── Les contrôles de la validation unitaire, réutilisés : compte manquant et équilibre (FE-159), mois clos (FE-160) ── */
       function classe(c) { var k = String(c).charAt(0); return k === '6' ? 'charges' : k === '7' ? 'produits' : 'bilan'; }
       function cible(e) {
+        if (e.src === 'F191') { var k9 = -1; e.lignes.forEach(function (l, i) { if (l.compte === '471') k9 = i; }); if (k9 >= 0) return { i: k9 }; }
         var vides = [], cl = [];
         e.lignes.forEach(function (l, i) { if (!l.compte) vides.push(i); else if (/^[67]/.test(l.compte)) cl.push(i); });
         if (vides.length === 1) return { i: vides[0] };
@@ -44080,6 +44082,7 @@
           if (e.val) return 'Elle est déjà validée' + (e.par ? ' par ' + e.par : '') + (e.le ? ' le ' + jjmmaa(e.le) : '') + '.';
           if (!e.lignes.length) return 'Elle n’a aucune ligne.';
           if (e.lignes.some(function (l) { return !l.compte; })) return 'Il manque un compte : choisissez-le (« Changer le compte »), puis validez-la.';
+          if (e.src === 'F191' && e.lignes.some(function (l) { return l.compte === '471'; })) return 'Elle est au compte d’attente 471 : choisissez son compte (« Changer le compte »)' + (e.marque ? ', ou décidez le compte proposé par l’assistant' : '') + ', puis validez-la.';
           if (e.debit !== e.credit) return 'Elle n’est pas équilibrée : ' + fcfa(e.debit) + ' au débit, ' + fcfa(e.credit) + ' au crédit, il manque ' + fcfa(Math.abs(e.debit - e.credit)) + (e.debit > e.credit ? ' au crédit' : ' au débit') + '.';
           var P = planDe(e.compta), inc = e.lignes.filter(function (l) { return !P[l.compte]; })[0];
           if (inc) return 'Le compte ' + inc.compte + ' n’est plus au plan de ' + nomPlan(e.compta) + '.';
@@ -44110,6 +44113,7 @@
           if (t.err === 'aucune') return 'Elle n’a ni compte de charges ni compte de produits à changer.';
           if (t.err === 'plusieurs') return 'Elle a plusieurs lignes à changer : on les change une à une depuis son écran d’origine.';
           var l = e.lignes[t.i];
+          if (e.src === 'F191' && l.compte === '471') return cpt === '471' ? 'Elle est déjà au compte d’attente 471 : choisissez son vrai compte.' : null;
           if (l.compte && classe(l.compte) !== classe(cpt)) return 'Le compte ' + cpt + ' est un compte de ' + classe(cpt) + ' ; cette ligne est un compte de ' + classe(l.compte) + '.';
           if (!l.compte && classe(cpt) === 'bilan') return 'Cette ligne attend un compte de charges ou de produits.';
           if (l.compte === cpt) return 'Elle est déjà au compte ' + cpt + '.';
@@ -44130,6 +44134,7 @@
           else if (e.src === 'F169') { o.statut = 'VALIDEE'; o.validePar = q; o.valideLe = d; }
           else if (e.src === 'F172') { window.__lot8d172.accepter(o, q, d, rp); }
           else if (e.src === 'F177') { window.__lot8e177.accepter(o, q, d, rp); }
+          else if (e.src === 'F191') { window.__lot9d.valider(o, q, d); }
           else {
             f = f149(); o.statut = 'VALIDEE'; o.numDef = (String(o.num).indexOf('VTE') === 0 ? 'VTE-' : 'ACH-') + ('000000' + (f.S.defn++)).slice(-6); o.validePar = q; o.valideLe = d;
             var m = o.mem && f.MEM ? memE(f.MEM, o.mem) : null;
@@ -44141,10 +44146,12 @@
           t = cible(e); S.modif[e.id] = true;
           if (e.src === 'F159') { o.lignes[t.i].compte = cpt; o.lignes[t.i].modifie = true; o.lignes[t.i].aChoisir = false; }
           else if (e.src === 'F160') { o.lignes[t.i].compte = cpt; if (o.contre && o.contre.lignes[t.i]) o.contre.lignes[t.i].compte = cpt; if (o.compteCharge) o.compteCharge = cpt; }
+          else if (e.src === 'F191') { window.__lot9d.reimputer(o, t.i, cpt, q, d); }
           else if (e.src === 'F169' || e.src === 'F172' || e.src === 'F177') { o.lignes[t.i].compte = cpt; }
           else { w = e.w; if (w) { w.compte = cpt; w.compteChange = true; if (w.L) w.L.forEach(function (l) { if (l.role === 'CHARGE' || l.role === 'PRODUIT') { l.compte = cpt; l.mod = true; } }); } else S.sur[o.id] = cpt; }
         } else if (g === 'supprimer') {
           if (e.src === 'F172') { window.__lot8d172.retirer(o); }
+          else if (e.src === 'F191') { window.__lot9d.retirer(o, q, d); }
           else if (e.src === 'F169') {
             var c9 = s169(); c9.brou[e.compta] = c9.brou[e.compta].filter(function (x) { return x.id !== o.id; });
             c9.imports[e.compta].forEach(function (i) { if (i.id === o.import) { i.ids = i.ids.filter(function (z) { return z !== o.id; }); i.mises = i.ids.length; } });
@@ -44202,7 +44209,7 @@
       function importsActifs(c) { var s = s169(), out = []; if (!s) return out; (s.imports[c] || []).forEach(function (i) { if (!i.retire && s.brou[c].some(function (x) { return x.import === i.id && x.statut !== 'VALIDEE'; })) out.push(i); }); return out; }
       function pastille() {
         var c = document.querySelector('.atl-tab[data-atl-tab="brouillard"] .count'); if (!c || !S) return;
-        var n = tout().filter(function (e) { return !e.val; }).length; c.textContent = S.ouvert ? (n ? n + ' à valider' : 'À jour') : 'Bientôt';
+        var n = drafts('kossi').length; c.textContent = S.ouvert ? (n ? n + ' à valider' : 'À jour') : 'Bientôt';
       }
       function lignesHtml(e) {
         var P = planDe(e.compta), h = '<table class="bro-tbl"><thead><tr><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead><tbody>';
@@ -44216,6 +44223,7 @@
         h += '<div class="bro-b"><div class="t">' + esc(e.lib) + '</div><small>' + jjmmaa(e.date) + ' · ' + esc(JNOM[e.journal] || e.journal) + ' · <span class="bro-pill ' + PCLS[e.prov] + '" data-bro-prov-de="' + e.prov + '">' + PROV[e.prov] + '</span> ' + esc(e.provTxt) + '</small>';
         h += '<small>' + (e.piece ? esc(e.pieceTxt || 'Pièce rangée') : esc(e.sansPieceTxt || 'Sans pièce rangée : le fichier importé ne porte pas de justificatif')) + '</small>';
         if (r) h += '<small class="bro-why">' + IC.warn + ' ' + esc(r) + '</small>';
+        if (e.marque) h += '<small data-bro-marque><span class="bro-pill ' + (e.marque.txt === 'À relire' ? 'warn' : 'info') + '">' + esc(e.marque.txt) + '</span><button type="button" class="bro-lien" data-d9-voir="' + esc(e.marque.id) + '">' + (e.marque.txt === 'À relire' ? 'Voir la proposition de l’assistant, à relire' : 'Compte ' + esc(e.marque.cpt) + ' proposé par l’assistant : voir la proposition') + '</button></small>';
         if (!e.val && S.report[e.id]) h += '<small data-bro-report>' + IC.lock + ' Reportée au ' + jjmmaa(S.report[e.id]) + ' : sa date d’origine du ' + jjmmaa(e.date) + ' reste en référence.</small>';
         else if (rp && rp !== 'aucun') h += '<small><button type="button" class="bro-lien" data-bro-act="reporter1" data-id="' + esc(e.id) + '" data-bro-droit="1"' + (droit() ? '' : ' disabled') + '>Reporter au ' + prem(rp) + '</button> <em>(la date d’origine reste en référence)</em></small>';
         if (e.val) h += '<small>' + IC.ok + ' Validée' + (e.par ? ' par ' + esc(e.par) : '') + (e.le ? ' le ' + jjmmaa(e.le) : '') + (S.report[e.id] ? ' (au ' + jjmmaa(S.report[e.id]) + ', mois d’origine clos)' : '') + '.</small>';
@@ -44356,7 +44364,7 @@
         });
         /* une seule source par fait : chaque écriture des sources est listée une fois */
         var a = s159(), b = s160(), c = s169(), f = f149(), n = 0;
-        if (a) n += a.ecritures.length; if (b) ['kossi', 'cabinet'].forEach(function (z) { n += (b.regul[z] || []).length + (b.regul[z] || []).filter(contreListee).length; }); if (c) ['kossi', 'cabinet'].forEach(function (z) { n += c.brou[z].length; }); if (f) n += f.S.brouillards.length; n += ok_(function () { return window.__lot8d172.brouillard().length; }) || 0; n += ok_(function () { return window.__lot8e177.brouillard().length; }) || 0;
+        if (a) n += a.ecritures.length; if (b) ['kossi', 'cabinet'].forEach(function (z) { n += (b.regul[z] || []).length + (b.regul[z] || []).filter(contreListee).length; }); if (c) ['kossi', 'cabinet'].forEach(function (z) { n += c.brou[z].length; }); if (f) n += f.S.brouillards.length; n += ok_(function () { return window.__lot8d172.brouillard().length; }) || 0; n += ok_(function () { return window.__lot8e177.brouillard().length; }) || 0; n += ok_(function () { return window.__lot9d.brouillard().length; }) || 0;
         if (n !== T.length) bad.push('la liste (' + T.length + ') ne retrouve pas les sources (' + n + ')');
         if (f) T.forEach(function (e) { if (e.src === 'F149' && !e.val && e.debit !== e.o.debit) bad.push(e.lib + ' : lignes ' + e.debit + ' ≠ total de FE-149 ' + e.o.debit); });
         /* la piste : une ligne par écriture, l'action citée ; ok + refus = taille de la sélection */
@@ -50821,7 +50829,15 @@
   .d9-switch .t { flex: 1 1 18rem; min-width: 0; }
   .d9-switch .t b { display: flex; align-items: center; gap: 0.45rem; font-size: 0.95rem; }
   .d9-switch .t p { margin: 0.2rem 0 0; font-size: 0.82rem; color: var(--muted-fg); }
-  .d9-switch .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+  .d9-switch .btn[disabled], .d9 .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+  .d9-e.d9-mini h4 { margin-bottom: 0.2rem; }
+  .d9-e.foc { outline: 2px solid var(--primary, #2563eb); outline-offset: 2px; }
+  .d9-confirm ul { margin: 0 0 0 1.1rem; padding: 0; flex: 1 1 100%; }
+  .d9-confirm ul + p, .d9-confirm p:first-child { flex-basis: 100%; }
+  .d9-confirm li { margin: 0.15rem 0; }
+  .d9-eteint { color: var(--muted, #6b7280); font-style: italic; }
+  .d9-arb.d9-prop-ia input[disabled] { opacity: 0.35; }
+  .bro-row [data-bro-marque] .bro-lien { margin-left: 0.25rem; }
   .d9-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--success); flex: none; }
   .d9-dot.off { background: var(--danger); }
   .d9-m h4 { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
@@ -50868,7 +50884,7 @@
     .d9-e h4 .grow { display: none; }
   }
 </style>
-<script type="application/json" id="lot9dData">{"auj":"2026-12-16","cabinet":"Cabinet Diallo & Associés","f191":{"dossier":"Ets Kossi Distribution","compta":"kossi","taux":18,"axes":["Boutique de Bè","Dépôt de Kara"],"ecritures":[{"id":"e-01","date":"2026-12-10","lib":"SODIGAZ : gaz du mois 12, facture G-1212","arrivee":"Facture déposée par le client le 11/12/2026","tiers":"SODIGAZ","actuel":"471","prop":{"id":"p-9101","compte":"6053","compteLib":"Fournitures non stockables (gaz)","tva":"RECUPERABLE","tvaMontant":14400,"base":80000,"axe":"Dépôt de Kara","lignes":[["6053","Fournitures non stockables (gaz)",80000,0],["4452","État, TVA récupérable sur achats",14400,0],["401","Fournisseur SODIGAZ",0,94400]],"total":94400,"origine":"REGLE","regle":{"n":5,"texte":"SODIGAZ → 6053","portee":"du dossier","par":"Kofi Santos","le":"2026-10-08","statut":"active"},"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},"montant":94400},{"id":"e-02","date":"2026-12-05","lib":"CEET : facture 12/2026","arrivee":"Facture déposée par le client le 06/12/2026","tiers":"CEET","actuel":"471","prop":{"id":"p-9102","compte":"6052","compteLib":"Fournitures non stockables (eau, énergie)","tva":"RECUPERABLE","tvaMontant":16200,"base":90000,"axe":null,"lignes":[["6052","Fournitures non stockables (eau, énergie)",90000,0],["4452","État, TVA récupérable sur achats",16200,0],["401","Fournisseur CEET",0,106200]],"total":106200,"origine":"REGLE","regle":{"n":1,"texte":"CEET → 6052","portee":"du cabinet","par":"Awa Diallo","le":"2026-09-14","statut":"active"},"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},"montant":106200},{"id":"e-03","date":"2026-12-08","lib":"TOGOCOM : abonnement internet, décembre","arrivee":"Facture déposée par le client le 09/12/2026","tiers":"TOGOCOM","actuel":"471","prop":{"id":"p-9103","compte":"628","compteLib":"Frais de télécommunications","tva":"RECUPERABLE","tvaMontant":4500,"base":25000,"axe":null,"lignes":[["628","Frais de télécommunications",25000,0],["4452","État, TVA récupérable sur achats",4500,0],["401","Fournisseur TOGOCOM",0,29500]],"total":29500,"origine":"MODELE","confiance":0.93,"facteurs":["six factures TOGOCOM passées en 628 depuis mai 2026","libellé : « abonnement internet »","TVA de 18 % lue sur la facture"],"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},"montant":29500},{"id":"e-04","date":"2026-12-12","lib":"TOTAL TOGO : carburant, bon 4471","arrivee":"Facture déposée par le client le 13/12/2026","tiers":"TOTAL TOGO","actuel":"471","prop":{"id":"p-9104","compte":"6041","compteLib":"Achats stockés de fournitures consommables","tva":"NON_RECUPERABLE","tvaMontant":8100,"base":45000,"axe":"Dépôt de Kara","lignes":[["6041","Achats stockés de fournitures consommables",53100,0],["401","Fournisseur TOTAL TOGO",0,53100]],"total":53100,"origine":"MODELE","confiance":0.81,"facteurs":["huit bons TOTAL TOGO passés en 6041 depuis juin 2026","le camion de livraison est rattaché au dépôt de Kara"],"article":{"ref":"CGI art. 197, 7°","texte":"les frais de carburant pour véhicules sont exclus du droit à déduction"},"aRelire":"La règle n° 9 (en essai, pas encore activée) dit « TVA récupérable » ; l'article 197 l'exclut pour le carburant. Relisez avant d'accepter.","calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},"montant":53100},{"id":"e-05","date":"2026-12-14","lib":"NSIA Assurances : multirisque boutique, 2027","arrivee":"Facture déposée par le client le 14/12/2026","tiers":"NSIA ASSURANCES","actuel":"471","prop":{"id":"p-9105","compte":"616","compteLib":"Primes d'assurance","tva":"AUCUNE","tvaMontant":0,"base":120000,"axe":"Boutique de Bè","lignes":[["616","Primes d'assurance",120000,0],["401","Fournisseur NSIA Assurances",0,120000]],"total":120000,"origine":"MODELE","confiance":0.88,"facteurs":["libellé : « multirisque boutique »","la police couvre la boutique de Bè","les primes d'assurance d'Ets Kossi vont en 616"],"ecartee":"La règle n° 4 du cabinet (assurance → 625) ne s'applique pas : 625 n'est pas au plan d'Ets Kossi Distribution.","calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},"montant":120000},{"id":"e-06","date":"2026-12-12","lib":"Orabank : virement reçu « VIR PHARMA GOLFE »","arrivee":"Import du relevé Orabank du 14/12/2026","tiers":"PHARMACIE DU GOLFE","actuel":"471","prop":{"id":"p-9106","compte":"411","compteLib":"Clients","tva":"AUCUNE","tvaMontant":0,"base":185000,"axe":null,"lignes":[["521200","Orabank Lomé",185000,0],["411","Clients",0,185000]],"total":185000,"origine":"MODELE","confiance":0.91,"facteurs":["libellé du virement : nom du client","une facture ouverte de 185 000 F (FV-2026-298)","ce client paie par virement Orabank depuis 2024"],"aussi":"avalider","calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},"montant":185000},{"id":"e-07","date":"2026-12-15","lib":"Orabank : « FRAIS TENUE CPTE NOV »","arrivee":"Import du relevé Orabank du 15/12/2026","tiers":"ORABANK","actuel":"471","prop":{"id":"p-9107","compte":"631","compteLib":"Frais bancaires","tva":"AUCUNE","tvaMontant":0,"base":7500,"axe":null,"lignes":[["631","Frais bancaires",7500,0],["521200","Orabank Lomé",0,7500]],"total":7500,"origine":"REGLE","regle":{"n":3,"texte":"agios ou frais bancaires → 631","portee":"du cabinet","par":"Fatou Adjovi","le":"2026-05-18","statut":"active"},"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},"montant":7500},{"id":"e-08","date":"2026-12-12","lib":"T-Money : paiement marchand « TMONEY 228 90 12 34 56 »","arrivee":"Import du relevé T-Money du 14/12/2026","tiers":null,"actuel":"471","prop":null,"montant":35000}],"pretes":["p-9101","p-9102","p-9103","p-9105","p-9106","p-9107"],"lettrages":[{"id":"p-9111","compte":"411","tiers":"Supérette Bè","origine":"REGLE","regle":{"texte":"même montant, référence de la facture dans le libellé du paiement"},"gauche":[["Facture FV-2026-311 du 28/11/2026",236000]],"droite":[["Flooz · encaissement du 10/12/2026, réf. FV311",236000]],"aussi":"avalider","total":236000,"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},{"id":"p-9112","compte":"411","tiers":"Hôtel du 2 Février","origine":"MODELE","confiance":0.84,"facteurs":["la somme de deux factures ouvertes égale le virement","ce client règle souvent deux factures ensemble (4 fois en 2026)"],"gauche":[["Facture FV-2026-301 du 20/11/2026",240000],["Facture FV-2026-305 du 27/11/2026",160000]],"droite":[["Orabank · virement du 15/12/2026",400000]],"total":400000,"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},{"id":"p-9113","compte":"401","tiers":"CEET","origine":"REGLE","regle":{"texte":"même tiers, même montant, à moins de 30 jours"},"gauche":[["Facture CEET 11/2026 du 05/11/2026",100300]],"droite":[["Orabank · prélèvement CEET du 03/12/2026",100300]],"total":100300,"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},{"id":"p-9114","compte":"401","tiers":"M. AMEGAN","origine":"REGLE","regle":{"texte":"même tiers, même montant, à moins de 30 jours"},"gauche":[["Loyer boutique de Bè, décembre 2026",75000]],"droite":[["Caisse boutique Bè · sortie du 02/12/2026",75000]],"total":75000,"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},{"id":"p-9115","compte":"411","tiers":"Supermarché Champion Kara","origine":"MODELE","confiance":0.62,"facteurs":["même client, encaissement cinq jours après l'échéance","aucune autre facture ouverte de ce client"],"gauche":[["Facture FV-2026-290 du 10/11/2026",500000]],"droite":[["BOA · virement du 11/12/2026",450000]],"ecart":50000,"aRelire":"Il manque 50 000 F : escompte accordé, avoir oublié ou reste dû ? Accepter lettre en partiel ; les 50 000 F restent dus.","total":500000,"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"}],"lprets":["p-9111","p-9112","p-9113","p-9114"],"motifs":["Mauvais compte, mauvaise TVA ou mauvais axe","Pièce mal lue","Doublon","Déjà traité autrement","Autre raison (dite au fil du dossier)"],"comptesPlan":["601","601100","6041","605","6052","6053","6055","605900","611","616","622300","628","631","651","6594","661","661100","664","681","6911"],"libs":{"191":"Provisions pour litiges","1981":"Provisions pour amendes et pénalités","1988":"Provisions pour divers risques et charges","245":"Matériel de transport","2813":"Amortissements des logiciels","2831":"Amortissements des bâtiments","2835":"Amortissements des aménagements","2841":"Amortissements du matériel","2844":"Amortissements du mobilier et du matériel de bureau","2845":"Amortissements du matériel de transport","401":"Fournisseurs","401LOME":"Fournisseurs Lomé","408":"Fournisseurs, factures non parvenues","411":"Clients","411KARA":"Clients Kara","411KOSSI":"Clients grands comptes Kara","411LOME":"Clients Lomé","416":"Clients douteux ou litigieux","418":"Clients, produits à recevoir (factures à établir)","421":"Personnel, avances et acomptes","422":"Personnel, rémunérations dues","431":"Sécurité sociale","433":"Organismes sociaux (AMU)","443":"État, TVA facturée","4452":"État, TVA récupérable sur achats","447":"État, impôts retenus à la source","471":"Débiteurs et créditeurs divers","476":"Charges constatées d'avance","477":"Produits constatés d'avance","485":"Créances sur cessions d'immobilisations","491":"Dépréciations des comptes clients","521":"Banques locales","521100":"BOA Lomé","521200":"Orabank Lomé","521300":"Ecobank Lomé","552":"Monnaie électronique (mobile money)","571":"Caisse siège social","571100":"Caisse principale","571300":"Caisse boutique Bè","585":"Virements internes","601":"Achats de marchandises","601100":"Achats de marchandises locales","6041":"Achats stockés de fournitures consommables","605":"Autres achats","6052":"Fournitures non stockables (eau, énergie)","6053":"Fournitures non stockables (gaz)","605900":"Autres achats","6055":"Autres achats","611":"Transports sur achats","616":"Primes d'assurance","622300":"Loyer boutique Bè","628":"Frais de télécommunications","631":"Frais bancaires","651":"Pertes sur créances adhérents, clients et autres débiteurs","6594":"Charges pour dépréciations sur créances","661":"Rémunérations directes du personnel national","661100":"Salaires du personnel","664":"Charges sociales","681":"Dotations aux amortissements d'exploitation","6911":"Dotations aux provisions pour risques et charges","701100":"Ventes de marchandises Lomé","706":"Services vendus","707":"Produits accessoires","7594":"Reprises de charges pour dépréciations sur créances","7911":"Reprises de provisions pour risques et charges","812":"Valeurs comptables des cessions d'immobilisations","822":"Produits des cessions d'immobilisations"},"refus":{"p-9102":"Kofi Santos a déjà changé le compte de cette écriture, le 16/12/2026 à 10 h 12 : la proposition n'a pas été appliquée.","p-9107":"Cette proposition a expiré le 15/12/2026 à 18 h 00 : rien n'a été changé. Elle sera refaite au prochain import du relevé."}},"f192":{"types":[{"id":"lettrer","nom":"Lettrer un rapprochement sûr","engage":false,"defait":"oui, en délettrant","max":"MANDAT"},{"id":"recurrente","nom":"Inscrire au brouillard une écriture récurrente","engage":false,"defait":"oui, en la retirant du brouillard","max":"MANDAT"},{"id":"frais","nom":"Inscrire au brouillard les frais bancaires d'un relevé","engage":false,"defait":"oui, en la retirant du brouillard","max":"MANDAT"},{"id":"rappel","nom":"Envoyer au client un rappel des pièces du mois","engage":false,"defait":"non : un message parti ne se reprend pas","max":"VALIDATION"},{"id":"relance","nom":"Relancer un client pour une facture impayée","engage":false,"defait":"non : un message parti ne se reprend pas","max":"VALIDATION"},{"id":"valider","nom":"Valider une écriture","engage":true,"defait":"non : elle se contre-passe","max":"JAMAIS"},{"id":"deposer","nom":"Déposer une déclaration ou une liasse","engage":true,"defait":"non","max":"JAMAIS"},{"id":"payer","nom":"Payer, rembourser, accorder une remise","engage":true,"defait":"non","max":"JAMAIS"}],"mandats":[{"id":"m-1","nom":"Lettrages sûrs","type":"lettrer","perimetre":["Ets Kossi Distribution","Pharmacie du Golfe"],"plafondMois":1500000,"plafondUnite":500000,"jusquau":"2027-03-31","delivrePar":"Awa Diallo","delivreLe":"2026-12-01","statut":"ACTIF","consomme":1082300,"reste":417700,"pct":72},{"id":"m-2","nom":"Écritures récurrentes","type":"recurrente","perimetre":["Ets Kossi Distribution","Pharmacie du Golfe","Menuiserie Togblé"],"plafondMois":2000000,"plafondUnite":null,"jusquau":"2027-06-30","delivrePar":"Awa Diallo","delivreLe":"2026-11-28","statut":"ACTIF","consomme":505000,"reste":1495000,"pct":25},{"id":"m-3","nom":"Frais bancaires des relevés","type":"frais","perimetre":["Ets Kossi Distribution"],"plafondMois":100000,"plafondUnite":25000,"jusquau":"2026-11-30","delivrePar":"Awa Diallo","delivreLe":"2026-09-01","statut":"EXPIRE","retombee":{"le":"2026-11-30","prevenu":"Awa Diallo"},"consomme":0,"reste":100000,"pct":0}],"executions":[{"id":"x-12","le":"2026-12-16T07:02","mandat":"m-1","dossier":"Ets Kossi Distribution","lib":"Lettrage : facture FV-2026-302 (Clinique Autel d'Elie) et virement du 15/12/2026","montant":480000,"resultat":"PLAFOND_MOIS","annulee":null,"consoAvant":1082300,"depasse":1562300},{"id":"x-11","le":"2026-12-15T07:02","mandat":"m-1","dossier":"Pharmacie du Golfe","lib":"Lettrage : facture Ubipharm UB-3307 et virement du 14/12/2026","montant":410000,"resultat":"FAITE","annulee":null,"consoAvant":672300},{"id":"x-10","le":"2026-12-15T07:02","mandat":"m-1","dossier":"Ets Kossi Distribution","lib":"Lettrage : facture FV-2026-298 et virement Orabank du 12/12/2026","montant":185000,"resultat":"FAITE","annulee":null,"consoAvant":487300},{"id":"x-09","le":"2026-12-12T07:02","mandat":"m-1","dossier":"Ets Kossi Distribution","lib":"Lettrage : facture FV-2026-287 (Hôtel Sarakawa) et virement du 11/12/2026","montant":620000,"resultat":"PLAFOND_UNITE","annulee":null,"consoAvant":487300},{"id":"x-08","le":"2026-12-11T07:02","mandat":"m-1","dossier":"Ets Kossi Distribution","lib":"Lettrage : loyer de Bè de décembre et sortie de caisse du 02/12/2026","montant":75000,"resultat":"FAITE","annulee":null,"consoAvant":412300},{"id":"x-07","le":"2026-12-09T07:02","mandat":"m-1","dossier":"Pharmacie du Golfe","lib":"Lettrage : facture FP-2026-140 (Clinique Biasa) et virement du 08/12/2026","montant":450000,"resultat":"FAITE","annulee":{"par":"Kofi Santos","le":"2026-12-09T11:20","pourquoi":"la clinique a payé une autre facture ; lettrage défait"},"consoAvant":412300},{"id":"x-06","le":"2026-12-05T07:02","mandat":"m-1","dossier":"Pharmacie du Golfe","lib":"Lettrage : facture Laborex LB-8812 et virement Ecobank du 04/12/2026","montant":312000,"resultat":"FAITE","annulee":null,"consoAvant":100300},{"id":"x-05","le":"2026-12-03T07:02","mandat":"m-1","dossier":"Ets Kossi Distribution","lib":"Lettrage : facture CEET 11/2026 et prélèvement du 03/12/2026","montant":100300,"resultat":"FAITE","annulee":null,"consoAvant":0},{"id":"x-04","le":"2026-12-01T06:00","mandat":"m-2","dossier":"Boulangerie Tokoin","lib":"Loyer du fournil, décembre 2026","montant":350000,"resultat":"HORS_PERIMETRE","annulee":null,"consoAvant":505000},{"id":"x-03","le":"2026-12-01T06:00","mandat":"m-2","dossier":"Menuiserie Togblé","lib":"Échéance d'emprunt Ecobank, décembre 2026, inscrite au brouillard","montant":180000,"resultat":"FAITE","annulee":null,"consoAvant":325000},{"id":"x-02","le":"2026-12-01T06:00","mandat":"m-2","dossier":"Pharmacie du Golfe","lib":"Loyer de l'officine, décembre 2026, inscrit au brouillard","montant":250000,"resultat":"FAITE","annulee":null,"consoAvant":75000},{"id":"x-01","le":"2026-12-01T06:00","mandat":"m-2","dossier":"Ets Kossi Distribution","lib":"Loyer boutique de Bè, décembre 2026, inscrit au brouillard","montant":75000,"resultat":"FAITE","annulee":null,"consoAvant":0}],"regles":[{"id":"r-1","nom":"Lettrer les rapprochements sûrs","quand":"chaque jour à 7 h 00","si":"même montant et même tiers, ou référence de la facture dans le libellé","type":"lettrer","mode":"AUTO_SOUS_MANDAT","mandat":"m-1","creeePar":"Awa Diallo","creeeLe":"2026-12-01","passage":{"le":"2026-12-16T07:02","faites":0,"file":1}},{"id":"r-2","nom":"Inscrire les écritures récurrentes du mois","quand":"le 1er de chaque mois à 6 h 00","si":"une écriture récurrente du dossier arrive à son mois","type":"recurrente","mode":"AUTO_SOUS_MANDAT","mandat":"m-2","creeePar":"Awa Diallo","creeeLe":"2026-11-28","passage":{"le":"2026-12-01T06:00","faites":3,"file":1}},{"id":"r-3","nom":"Les frais bancaires des relevés","quand":"à chaque relevé importé","si":"libellé « frais », « agios » ou « commission » (règle n° 3)","type":"frais","mode":"VALIDATION","mandat":"m-3","creeePar":"Awa Diallo","creeeLe":"2026-09-01","retombee":true,"passage":{"le":"2026-12-15T09:14","faites":0,"file":2}},{"id":"r-4","nom":"Rappeler les pièces du mois aux clients","quand":"le 15 de chaque mois à 8 h 00","si":"des pièces du mois manquent au dossier","type":"rappel","mode":"VALIDATION","mandat":null,"quota":"un message par client et par semaine au plus","creeePar":"Fatou Adjovi","creeeLe":"2026-10-02","passage":{"le":"2026-12-15T08:00","faites":0,"file":4}},{"id":"r-5","nom":"Relance préventive des factures de plus de 30 jours","quand":"chaque lundi à 8 h 00","si":"facture du client impayée depuis plus de 30 jours","type":"relance","mode":"SUGGESTION","mandat":null,"quota":"une relance par client tous les 15 jours au plus","creeePar":"Kofi Santos","creeeLe":"2026-12-14","neuve":true,"passage":null}],"arbitrage":[{"id":"a-1","regle":"r-1","dossier":"Ets Kossi Distribution","lib":"Lettrer la facture FV-2026-302 (Clinique Autel d'Elie) et le virement du 15/12/2026","montant":480000,"pourquoi":"Le plafond de décembre du mandat « Lettrages sûrs » serait dépassé : rien n'a été fait seul.","le":"2026-12-16T07:02"},{"id":"a-2","regle":"r-1","dossier":"Ets Kossi Distribution","lib":"Lettrer la facture FV-2026-287 (Hôtel Sarakawa) et le virement du 11/12/2026","montant":620000,"pourquoi":"Le montant dépasse le plafond par action du mandat (500 000 F) : rien n'a été fait seul.","le":"2026-12-12T07:02"},{"id":"a-3","regle":"r-2","dossier":"Boulangerie Tokoin","lib":"Inscrire au brouillard le loyer du fournil, décembre 2026","montant":350000,"pourquoi":"Ce dossier n'est pas dans le périmètre du mandat « Écritures récurrentes ».","le":"2026-12-01T06:00"},{"id":"a-4","regle":"r-3","dossier":"Ets Kossi Distribution","lib":"Inscrire au brouillard « FRAIS TENUE CPTE NOV » sur 631","montant":7500,"pourquoi":"Le mandat « Frais bancaires des relevés » a expiré le 30/11/2026 : la règle attend votre accord.","le":"2026-12-15T09:14"},{"id":"a-5","regle":"r-3","dossier":"Ets Kossi Distribution","lib":"Inscrire au brouillard « COMMISSION VIREMENT » sur 631","montant":2500,"pourquoi":"Le mandat « Frais bancaires des relevés » a expiré le 30/11/2026 : la règle attend votre accord.","le":"2026-12-15T09:14"},{"id":"a-6","regle":"r-4","dossier":"Pharmacie du Golfe","lib":"Envoyer le rappel des pièces de décembre (3 pièces manquent)","montant":null,"pourquoi":"Un message à une personne n'est jamais envoyé seul.","le":"2026-12-15T08:00"},{"id":"a-7","regle":"r-4","dossier":"Menuiserie Togblé","lib":"Envoyer le rappel des pièces de décembre (5 pièces manquent)","montant":null,"pourquoi":"Un message à une personne n'est jamais envoyé seul.","le":"2026-12-15T08:00"},{"id":"a-8","regle":"r-4","dossier":"Boutique Adjo","lib":"Envoyer le rappel des pièces de décembre (relevé Moov Money)","montant":null,"pourquoi":"Un message à une personne n'est jamais envoyé seul.","le":"2026-12-15T08:00"},{"id":"a-9","regle":"r-4","dossier":"Boulangerie Tokoin","lib":"Envoyer le rappel des pièces de décembre (2 pièces manquent)","montant":null,"pourquoi":"Un message à une personne n'est jamais envoyé seul.","le":"2026-12-15T08:00"}],"borne":{"defaut":25,"max":100,"garde":30},"interrupteur":{"coupePar":"Awa Diallo","coupeLe":"2026-12-16T10:52"},"acceptation30j":96,"dossiers":["Ets Kossi Distribution","Pharmacie du Golfe","Menuiserie Togblé","Boutique Adjo","Boulangerie Tokoin"],"autorite":{"Awa Diallo":5000000}}}</script>
+<script type="application/json" id="lot9dData">{"auj":"2026-12-16","cabinet":"Cabinet Diallo & Associés","f191":{"dossier":"Ets Kossi Distribution","compta":"kossi","taux":18,"axes":["Boutique de Bè","Dépôt de Kara"],"ecritures":[{"id":"e-01","date":"2026-12-10","lib":"SODIGAZ : gaz du mois 12, facture G-1212","arrivee":"Facture déposée par le client le 11/12/2026","tiers":"SODIGAZ","actuel":"471","prop":{"id":"p-9101","compte":"6053","compteLib":"Fournitures non stockables (gaz)","tva":"RECUPERABLE","tvaMontant":14400,"base":80000,"axe":"Dépôt de Kara","lignes":[["6053","Fournitures non stockables (gaz)",80000,0],["4452","État, TVA récupérable sur achats",14400,0],["401","Fournisseur SODIGAZ",0,94400]],"total":94400,"origine":"REGLE","regle":{"n":5,"texte":"SODIGAZ → 6053","portee":"du dossier","par":"Kofi Santos","le":"2026-10-08","statut":"active"},"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},"montant":94400,"journal":"ACH","cles":["FAC:SODIGAZ-G-1212"],"attente":[["471","Débiteurs et créditeurs divers",94400,0],["401","Fournisseur SODIGAZ",0,94400]]},{"id":"e-02","date":"2026-12-05","lib":"CEET : facture 12/2026","arrivee":"Facture déposée par le client le 06/12/2026","tiers":"CEET","actuel":"471","prop":{"id":"p-9102","compte":"6052","compteLib":"Fournitures non stockables (eau, énergie)","tva":"RECUPERABLE","tvaMontant":16200,"base":90000,"axe":null,"lignes":[["6052","Fournitures non stockables (eau, énergie)",90000,0],["4452","État, TVA récupérable sur achats",16200,0],["401","Fournisseur CEET",0,106200]],"total":106200,"origine":"REGLE","regle":{"n":1,"texte":"CEET → 6052","portee":"du cabinet","par":"Awa Diallo","le":"2026-09-14","statut":"active"},"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},"montant":106200,"journal":"ACH","cles":["FAC:CEET-2026-12"],"attente":[["471","Débiteurs et créditeurs divers",106200,0],["401","Fournisseur CEET",0,106200]]},{"id":"e-03","date":"2026-12-08","lib":"TOGOCOM : abonnement internet, décembre","arrivee":"Facture déposée par le client le 09/12/2026","tiers":"TOGOCOM","actuel":"471","prop":{"id":"p-9103","compte":"628","compteLib":"Frais de télécommunications","tva":"RECUPERABLE","tvaMontant":4500,"base":25000,"axe":null,"lignes":[["628","Frais de télécommunications",25000,0],["4452","État, TVA récupérable sur achats",4500,0],["401","Fournisseur TOGOCOM",0,29500]],"total":29500,"origine":"MODELE","confiance":0.93,"facteurs":["six factures TOGOCOM passées en 628 depuis mai 2026","libellé : « abonnement internet »","TVA de 18 % lue sur la facture"],"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},"montant":29500,"journal":"ACH","cles":["FAC:TOGOCOM-2026-12"],"attente":[["471","Débiteurs et créditeurs divers",29500,0],["401","Fournisseur TOGOCOM",0,29500]]},{"id":"e-04","date":"2026-12-12","lib":"TOTAL TOGO : carburant, bon 4471","arrivee":"Facture déposée par le client le 13/12/2026","tiers":"TOTAL TOGO","actuel":"471","prop":{"id":"p-9104","compte":"6041","compteLib":"Achats stockés de fournitures consommables","tva":"NON_RECUPERABLE","tvaMontant":8100,"base":45000,"axe":"Dépôt de Kara","lignes":[["6041","Achats stockés de fournitures consommables",53100,0],["401","Fournisseur TOTAL TOGO",0,53100]],"total":53100,"origine":"MODELE","confiance":0.81,"facteurs":["huit bons TOTAL TOGO passés en 6041 depuis juin 2026","le camion de livraison est rattaché au dépôt de Kara"],"article":{"ref":"CGI art. 197, 7°","texte":"les frais de carburant pour véhicules sont exclus du droit à déduction"},"aRelire":"La règle n° 9 (en essai, pas encore activée) dit « TVA récupérable » ; l'article 197 l'exclut pour le carburant. Relisez avant d'accepter.","calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},"montant":53100,"journal":"ACH","cles":["FAC:TOTAL-4471"],"attente":[["471","Débiteurs et créditeurs divers",53100,0],["401","Fournisseur TOTAL TOGO",0,53100]]},{"id":"e-05","date":"2026-12-14","lib":"NSIA Assurances : multirisque boutique, 2027","arrivee":"Facture déposée par le client le 14/12/2026","tiers":"NSIA ASSURANCES","actuel":"471","prop":{"id":"p-9105","compte":"616","compteLib":"Primes d'assurance","tva":"AUCUNE","tvaMontant":0,"base":120000,"axe":"Boutique de Bè","lignes":[["616","Primes d'assurance",120000,0],["401","Fournisseur NSIA Assurances",0,120000]],"total":120000,"origine":"MODELE","confiance":0.88,"facteurs":["libellé : « multirisque boutique »","la police couvre la boutique de Bè","les primes d'assurance d'Ets Kossi vont en 616"],"ecartee":"La règle n° 4 du cabinet (assurance → 625) ne s'applique pas : 625 n'est pas au plan d'Ets Kossi Distribution.","calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},"montant":120000,"journal":"ACH","cles":["FAC:NSIA-2027"],"attente":[["471","Débiteurs et créditeurs divers",120000,0],["401","Fournisseur NSIA Assurances",0,120000]]},{"id":"e-06","date":"2026-12-12","lib":"Orabank : virement reçu « VIR PHARMA GOLFE »","arrivee":"Import du relevé Orabank du 14/12/2026","tiers":"PHARMACIE DU GOLFE","actuel":"471","prop":{"id":"p-9106","compte":"411","compteLib":"Clients","tva":"AUCUNE","tvaMontant":0,"base":185000,"axe":null,"lignes":[["521200","Orabank Lomé",185000,0],["411","Clients",0,185000]],"total":185000,"origine":"MODELE","confiance":0.91,"facteurs":["libellé du virement : nom du client","une facture ouverte de 185 000 F (FV-2026-298)","ce client paie par virement Orabank depuis 2024"],"aussi":"avalider","calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},"montant":185000,"journal":"BQ","cles":["BQ:ORA-2026-12-12-PHARMA","FAC:FV-2026-298"],"attente":[["521200","Orabank Lomé",185000,0],["471","Débiteurs et créditeurs divers",0,185000]]},{"id":"e-07","date":"2026-12-15","lib":"Orabank : « FRAIS TENUE CPTE NOV »","arrivee":"Import du relevé Orabank du 15/12/2026","tiers":"ORABANK","actuel":"471","prop":{"id":"p-9107","compte":"631","compteLib":"Frais bancaires","tva":"AUCUNE","tvaMontant":0,"base":7500,"axe":null,"lignes":[["631","Frais bancaires",7500,0],["521200","Orabank Lomé",0,7500]],"total":7500,"origine":"REGLE","regle":{"n":3,"texte":"agios ou frais bancaires → 631","portee":"du cabinet","par":"Fatou Adjovi","le":"2026-05-18","statut":"active"},"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},"montant":7500,"journal":"BQ","cles":["BQ:ORA-2026-12-15-FRAIS"],"attente":[["471","Débiteurs et créditeurs divers",7500,0],["521200","Orabank Lomé",0,7500]]},{"id":"e-08","date":"2026-12-12","lib":"T-Money : paiement marchand « TMONEY 228 90 12 34 56 »","arrivee":"Import du relevé T-Money du 14/12/2026","tiers":null,"actuel":"471","prop":null,"montant":35000,"journal":"MM","cles":["MM:TMONEY-2026-12-12"],"attente":[["471","Débiteurs et créditeurs divers",35000,0],["552","Monnaie électronique (mobile money)",0,35000]]}],"pretes":["p-9101","p-9102","p-9103","p-9105","p-9106","p-9107"],"lettrages":[{"id":"p-9111","compte":"411","tiers":"Supérette Bè","origine":"REGLE","regle":{"texte":"même montant, référence de la facture dans le libellé du paiement"},"gauche":[["Facture FV-2026-311 du 28/11/2026",236000]],"droite":[["Flooz · encaissement du 10/12/2026, réf. FV311",236000]],"aussi":"avalider","cles":["FAC:FV-2026-311","MM:FLOOZ-2026-12-10"],"total":236000,"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},{"id":"p-9112","compte":"411","tiers":"Hôtel du 2 Février","origine":"MODELE","confiance":0.84,"facteurs":["la somme de deux factures ouvertes égale le virement","ce client règle souvent deux factures ensemble (4 fois en 2026)"],"gauche":[["Facture FV-2026-301 du 20/11/2026",240000],["Facture FV-2026-305 du 27/11/2026",160000]],"droite":[["Orabank · virement du 15/12/2026",400000]],"cles":["FAC:FV-2026-301","FAC:FV-2026-305","BQ:ORA-2026-12-15-HOTEL"],"total":400000,"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},{"id":"p-9113","compte":"401","tiers":"TOGOCOM","origine":"REGLE","regle":{"texte":"même tiers, même montant, à moins de 30 jours"},"gauche":[["Facture TOGOCOM 11/2026 du 08/11/2026",29500]],"droite":[["T-Money · paiement TOGOCOM du 04/12/2026",29500]],"cles":["FAC:TOGOCOM-2026-11","MM:TMONEY-2026-12-04"],"total":29500,"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},{"id":"p-9114","compte":"401","tiers":"M. AMEGAN","origine":"REGLE","regle":{"texte":"même tiers, même montant, à moins de 30 jours"},"gauche":[["Loyer boutique de Bè, décembre 2026",75000]],"droite":[["Caisse boutique Bè · sortie du 02/12/2026",75000]],"cles":["FAC:AMEGAN-LOYER-2026-12","CA:BE-2026-12-02"],"total":75000,"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"},{"id":"p-9115","compte":"411","tiers":"Supermarché Champion Kara","origine":"MODELE","confiance":0.62,"facteurs":["même client, encaissement cinq jours après l'échéance","aucune autre facture ouverte de ce client"],"gauche":[["Facture FV-2026-290 du 10/11/2026",500000]],"droite":[["BOA · virement du 11/12/2026",450000]],"ecart":50000,"aRelire":"Il manque 50 000 F : escompte accordé, avoir oublié ou reste dû ? Accepter lettre en partiel ; les 50 000 F restent dus.","cles":["FAC:FV-2026-290","BQ:BOA-2026-12-11"],"total":500000,"calculeLe":"2026-12-16T07:05","expireLe":"2026-12-23"}],"lprets":["p-9111","p-9112","p-9113","p-9114"],"motifs":["Mauvais compte, mauvaise TVA ou mauvais axe","Pièce mal lue","Doublon","Déjà traité autrement","Autre raison (dite au fil du dossier)"],"comptesPlan":["601","601100","6041","605","6052","6053","6055","605900","611","616","622300","628","631","651","6594","661","661100","664","681","6911"],"libs":{"191":"Provisions pour litiges","1981":"Provisions pour amendes et pénalités","1988":"Provisions pour divers risques et charges","245":"Matériel de transport","2813":"Amortissements des logiciels","2831":"Amortissements des bâtiments","2835":"Amortissements des aménagements","2841":"Amortissements du matériel","2844":"Amortissements du mobilier et du matériel de bureau","2845":"Amortissements du matériel de transport","401":"Fournisseurs","401LOME":"Fournisseurs Lomé","408":"Fournisseurs, factures non parvenues","411":"Clients","411KARA":"Clients Kara","411KOSSI":"Clients grands comptes Kara","411LOME":"Clients Lomé","416":"Clients douteux ou litigieux","418":"Clients, produits à recevoir (factures à établir)","421":"Personnel, avances et acomptes","422":"Personnel, rémunérations dues","431":"Sécurité sociale","433":"Organismes sociaux (AMU)","443":"État, TVA facturée","4452":"État, TVA récupérable sur achats","447":"État, impôts retenus à la source","471":"Débiteurs et créditeurs divers","476":"Charges constatées d'avance","477":"Produits constatés d'avance","485":"Créances sur cessions d'immobilisations","491":"Dépréciations des comptes clients","521":"Banques locales","521100":"BOA Lomé","521200":"Orabank Lomé","521300":"Ecobank Lomé","552":"Monnaie électronique (mobile money)","571":"Caisse siège social","571100":"Caisse principale","571300":"Caisse boutique Bè","585":"Virements internes","601":"Achats de marchandises","601100":"Achats de marchandises locales","6041":"Achats stockés de fournitures consommables","605":"Autres achats","6052":"Fournitures non stockables (eau, énergie)","6053":"Fournitures non stockables (gaz)","605900":"Autres achats","6055":"Autres achats","611":"Transports sur achats","616":"Primes d'assurance","622300":"Loyer boutique Bè","628":"Frais de télécommunications","631":"Frais bancaires","651":"Pertes sur créances adhérents, clients et autres débiteurs","6594":"Charges pour dépréciations sur créances","661":"Rémunérations directes du personnel national","661100":"Salaires du personnel","664":"Charges sociales","681":"Dotations aux amortissements d'exploitation","6911":"Dotations aux provisions pour risques et charges","701100":"Ventes de marchandises Lomé","706":"Services vendus","707":"Produits accessoires","7594":"Reprises de charges pour dépréciations sur créances","7911":"Reprises de provisions pour risques et charges","812":"Valeurs comptables des cessions d'immobilisations","822":"Produits des cessions d'immobilisations"},"refus":{"p-9102":{"cpt":"6052","etat":"Compte choisi par Kofi Santos","par":"Kofi Santos","le":"2026-12-16T10:12","phrase":"Kofi Santos a déjà choisi le compte de cette écriture, le 16/12/2026 à 10 h 12 : la proposition n'a pas été appliquée."},"p-9107":{"retiree":true,"etat":"Retirée du brouillard par Fatou Adjovi","par":"Fatou Adjovi","le":"2026-12-16T10:05","phrase":"Fatou Adjovi a retiré cette ligne du brouillard (doublon du relevé du 14/12/2026), le 16/12/2026 à 10 h 05 : la proposition n'a plus d'objet."}}},"f192":{"types":[{"id":"lettrer","nom":"Lettrer un rapprochement sûr","engage":false,"defait":"oui, en délettrant","max":"MANDAT"},{"id":"recurrente","nom":"Inscrire au brouillard une écriture récurrente","engage":false,"defait":"oui, en la retirant du brouillard","max":"MANDAT"},{"id":"frais","nom":"Inscrire au brouillard les frais bancaires d'un relevé","engage":false,"defait":"oui, en la retirant du brouillard","max":"MANDAT"},{"id":"rappel","nom":"Envoyer au client un rappel des pièces du mois","engage":false,"defait":"non : un message parti ne se reprend pas","max":"VALIDATION"},{"id":"relance","nom":"Relancer un client pour une facture impayée","engage":false,"defait":"non : un message parti ne se reprend pas","max":"VALIDATION"},{"id":"valider","nom":"Valider une écriture","engage":true,"defait":"non : elle se contre-passe","max":"JAMAIS"},{"id":"deposer","nom":"Déposer une déclaration ou une liasse","engage":true,"defait":"non","max":"JAMAIS"},{"id":"payer","nom":"Payer, rembourser, accorder une remise","engage":true,"defait":"non","max":"JAMAIS"}],"mandats":[{"id":"m-1","nom":"Lettrages sûrs","type":"lettrer","perimetre":["Ets Kossi Distribution","Pharmacie du Golfe"],"plafondMois":1500000,"plafondUnite":500000,"jusquau":"2027-03-31","delivrePar":"Awa Diallo","delivreLe":"2026-12-01","statut":"ACTIF","consomme":1129100,"reste":370900,"pct":75},{"id":"m-2","nom":"Écritures récurrentes","type":"recurrente","perimetre":["Ets Kossi Distribution","Pharmacie du Golfe","Menuiserie Togblé"],"plafondMois":2000000,"plafondUnite":null,"jusquau":"2027-06-30","delivrePar":"Awa Diallo","delivreLe":"2026-11-28","statut":"ACTIF","consomme":505000,"reste":1495000,"pct":25},{"id":"m-3","nom":"Frais bancaires des relevés","type":"frais","perimetre":["Pharmacie du Golfe"],"plafondMois":100000,"plafondUnite":25000,"jusquau":"2026-11-30","delivrePar":"Awa Diallo","delivreLe":"2026-09-01","statut":"EXPIRE","retombee":{"le":"2026-11-30","prevenu":"Awa Diallo"},"consomme":0,"reste":100000,"pct":0}],"executions":[{"id":"x-12","le":"2026-12-16T07:02","mandat":"m-1","dossier":"Ets Kossi Distribution","lib":"Lettrage : facture FV-2026-302 (Clinique Autel d'Elie) et virement du 15/12/2026","montant":480000,"resultat":"PLAFOND_MOIS","annulee":null,"consoAvant":1129100,"depasse":1609100,"cles":["FAC:FV-2026-302","BQ:ORA-2026-12-15-ELIE"]},{"id":"x-11","le":"2026-12-15T07:02","mandat":"m-1","dossier":"Pharmacie du Golfe","lib":"Lettrage : facture Ubipharm UB-3307 et virement du 14/12/2026","montant":410000,"resultat":"FAITE","annulee":null,"consoAvant":719100,"cles":["FAC:UB-3307","BQ:ECO-2026-12-14"]},{"id":"x-10","le":"2026-12-15T07:02","mandat":"m-1","dossier":"Ets Kossi Distribution","lib":"Lettrage : facture FV-2026-294 (Station Total Bè) et virement Orabank du 11/12/2026","montant":212400,"resultat":"FAITE","annulee":null,"consoAvant":506700,"cles":["FAC:FV-2026-294","BQ:ORA-2026-12-11"]},{"id":"x-09","le":"2026-12-12T07:02","mandat":"m-1","dossier":"Ets Kossi Distribution","lib":"Lettrage : facture FV-2026-287 (Hôtel Sarakawa) et virement du 11/12/2026","montant":620000,"resultat":"PLAFOND_UNITE","annulee":null,"consoAvant":506700,"cles":["FAC:FV-2026-287","BQ:ORA-2026-12-11-SARA"]},{"id":"x-08","le":"2026-12-11T07:02","mandat":"m-1","dossier":"Ets Kossi Distribution","lib":"Lettrage : facture SODIGAZ G-1111 et prélèvement Orabank du 10/12/2026","montant":94400,"resultat":"FAITE","annulee":null,"consoAvant":412300,"cles":["FAC:SODIGAZ-G-1111","BQ:ORA-2026-12-10"]},{"id":"x-07","le":"2026-12-09T07:02","mandat":"m-1","dossier":"Pharmacie du Golfe","lib":"Lettrage : facture FP-2026-140 (Clinique Biasa) et virement du 08/12/2026","montant":450000,"resultat":"FAITE","annulee":{"par":"Kofi Santos","le":"2026-12-09T11:20","pourquoi":"la clinique a payé une autre facture ; lettrage défait"},"consoAvant":412300,"cles":["FAC:FP-2026-140","BQ:PG-2026-12-08"]},{"id":"x-06","le":"2026-12-05T07:02","mandat":"m-1","dossier":"Pharmacie du Golfe","lib":"Lettrage : facture Laborex LB-8812 et virement Ecobank du 04/12/2026","montant":312000,"resultat":"FAITE","annulee":null,"consoAvant":100300,"cles":["FAC:LB-8812","BQ:ECO-2026-12-04"]},{"id":"x-05","le":"2026-12-03T07:02","mandat":"m-1","dossier":"Ets Kossi Distribution","lib":"Lettrage : facture CEET 11/2026 et prélèvement du 03/12/2026","montant":100300,"resultat":"FAITE","annulee":null,"consoAvant":0,"cles":["FAC:CEET-2026-11","BQ:ORA-2026-12-03"]},{"id":"x-04","le":"2026-12-01T06:00","mandat":"m-2","dossier":"Boulangerie Tokoin","lib":"Loyer du fournil, décembre 2026","montant":350000,"resultat":"HORS_PERIMETRE","annulee":null,"consoAvant":505000,"cles":["REC:FOURNIL-2026-12"]},{"id":"x-03","le":"2026-12-01T06:00","mandat":"m-2","dossier":"Menuiserie Togblé","lib":"Échéance d'emprunt Ecobank, décembre 2026, inscrite au brouillard","montant":180000,"resultat":"FAITE","annulee":null,"consoAvant":325000,"cles":["REC:ECOBANK-EMPRUNT-2026-12"]},{"id":"x-02","le":"2026-12-01T06:00","mandat":"m-2","dossier":"Pharmacie du Golfe","lib":"Loyer de l'officine, décembre 2026, inscrit au brouillard","montant":250000,"resultat":"FAITE","annulee":null,"consoAvant":75000,"cles":["REC:OFFICINE-2026-12"]},{"id":"x-01","le":"2026-12-01T06:00","mandat":"m-2","dossier":"Ets Kossi Distribution","lib":"Loyer boutique de Bè, décembre 2026, inscrit au brouillard","montant":75000,"resultat":"FAITE","annulee":null,"consoAvant":0,"cles":["REC:AMEGAN-LOYER-2026-12"]}],"regles":[{"id":"r-1","nom":"Lettrer les rapprochements sûrs","quand":"chaque jour à 7 h 00","si":"virement ou prélèvement bancaire de même montant, avec la référence de la facture ou le même tiers","type":"lettrer","mode":"AUTO_SOUS_MANDAT","mandat":"m-1","creeePar":"Awa Diallo","creeeLe":"2026-12-01","passage":{"le":"2026-12-16T07:02","faites":0,"file":1}},{"id":"r-2","nom":"Inscrire les écritures récurrentes du mois","quand":"le 1er de chaque mois à 6 h 00","si":"une écriture récurrente du dossier arrive à son mois","type":"recurrente","mode":"AUTO_SOUS_MANDAT","mandat":"m-2","creeePar":"Awa Diallo","creeeLe":"2026-11-28","passage":{"le":"2026-12-01T06:00","faites":3,"file":1}},{"id":"r-3","nom":"Les frais bancaires des relevés","quand":"à chaque relevé importé","si":"libellé « frais », « agios » ou « commission » (règle n° 3)","type":"frais","mode":"VALIDATION","mandat":"m-3","creeePar":"Awa Diallo","creeeLe":"2026-09-01","retombee":true,"passage":{"le":"2026-12-15T09:14","faites":0,"file":2}},{"id":"r-4","nom":"Rappeler les pièces du mois aux clients","quand":"le 15 de chaque mois à 8 h 00","si":"des pièces du mois manquent au dossier","type":"rappel","mode":"VALIDATION","mandat":null,"quota":"un message par client et par semaine au plus","creeePar":"Fatou Adjovi","creeeLe":"2026-10-02","passage":{"le":"2026-12-15T08:00","faites":0,"file":4}},{"id":"r-5","nom":"Relance préventive des factures de plus de 30 jours","quand":"chaque lundi à 8 h 00","si":"facture du client impayée depuis plus de 30 jours","type":"relance","mode":"SUGGESTION","mandat":null,"quota":"une relance par client tous les 15 jours au plus","creeePar":"Kofi Santos","creeeLe":"2026-12-14","neuve":true,"passage":null}],"arbitrage":[{"id":"a-1","regle":"r-1","dossier":"Ets Kossi Distribution","lib":"Lettrer la facture FV-2026-302 (Clinique Autel d'Elie) et le virement du 15/12/2026","montant":480000,"cles":["FAC:FV-2026-302"],"pourquoi":"Le plafond de décembre du mandat « Lettrages sûrs » serait dépassé : rien n'a été fait seul.","le":"2026-12-16T07:02"},{"id":"a-2","regle":"r-1","dossier":"Ets Kossi Distribution","lib":"Lettrer la facture FV-2026-287 (Hôtel Sarakawa) et le virement du 11/12/2026","montant":620000,"cles":["FAC:FV-2026-287"],"pourquoi":"Le montant dépasse le plafond par action du mandat (500 000 F) : rien n'a été fait seul.","le":"2026-12-12T07:02"},{"id":"a-3","regle":"r-2","proposition":true,"cles":["REC:FOURNIL-2026-12"],"dossier":"Boulangerie Tokoin","lib":"Inscrire au brouillard le loyer du fournil, décembre 2026","montant":350000,"pourquoi":"L'assistant le propose (ce loyer revient chaque mois), mais ce dossier n'est pas dans le périmètre du mandat « Écritures récurrentes ».","le":"2026-12-01T06:00"},{"id":"a-4","regle":"r-3","dossier":"Pharmacie du Golfe","lib":"Inscrire au brouillard « FRAIS TENUE CPTE NOV » d'Ecobank sur 631","montant":6000,"cles":["BQ:ECO-2026-12-15-FRAIS"],"pourquoi":"Le mandat « Frais bancaires des relevés » a expiré le 30/11/2026 : la règle attend votre accord.","le":"2026-12-15T09:14"},{"id":"a-5","regle":"r-3","dossier":"Pharmacie du Golfe","lib":"Inscrire au brouillard « COMMISSION VIREMENT » d'Ecobank sur 631","montant":2500,"cles":["BQ:ECO-2026-12-15-COMM"],"pourquoi":"Le mandat « Frais bancaires des relevés » a expiré le 30/11/2026 : la règle attend votre accord.","le":"2026-12-15T09:14"},{"id":"a-6","regle":"r-4","dossier":"Pharmacie du Golfe","lib":"Envoyer le rappel des pièces de décembre (3 pièces manquent)","montant":null,"pourquoi":"Un message à une personne n'est jamais envoyé seul.","le":"2026-12-15T08:00"},{"id":"a-7","regle":"r-4","dossier":"Menuiserie Togblé","lib":"Envoyer le rappel des pièces de décembre (5 pièces manquent)","montant":null,"pourquoi":"Un message à une personne n'est jamais envoyé seul.","le":"2026-12-15T08:00"},{"id":"a-8","regle":"r-4","dossier":"Boutique Adjo","lib":"Envoyer le rappel des pièces de décembre (relevé Moov Money)","montant":null,"pourquoi":"Un message à une personne n'est jamais envoyé seul.","le":"2026-12-15T08:00"},{"id":"a-9","regle":"r-4","dossier":"Boulangerie Tokoin","lib":"Envoyer le rappel des pièces de décembre (2 pièces manquent)","montant":null,"pourquoi":"Un message à une personne n'est jamais envoyé seul.","le":"2026-12-15T08:00"}],"borne":{"defaut":25,"max":100,"garde":30},"interrupteur":{"coupePar":"Awa Diallo","coupeLe":"2026-12-16T10:52"},"acceptation30j":96,"dossiers":["Ets Kossi Distribution","Pharmacie du Golfe","Menuiserie Togblé","Boutique Adjo","Boulangerie Tokoin"],"autorite":{"Awa Diallo":{"plafond":5000000,"fixePar":"Awa Diallo","fixeLe":"2026-11-20"}},"delegue":3500000,"resteDelegable":1500000,"charges":{"Kofi Santos":["Ets Kossi Distribution","Menuiserie Togblé","Boulangerie Tokoin"]}}}</script>
 <script>
 /* Lot 9 de D, paquet 2 : FE-191 (dans l'onglet Brouillard de l'Atelier) et FE-192 (page « Agents et automatisations »). */
 (function () {
@@ -50877,9 +50893,9 @@
   var I = D.f191, A = D.f192;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
-  var NB = " ";
+  var NB = "\u00a0";
   function f(n) { if (n === null || n === undefined) return "—"; return String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NB); }
-  function F(n) { return f(n) + " F"; }
+  function F(n) { return f(n) + "\u00a0F"; }
   function d(iso) { var p = iso.slice(0, 10).split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
   function dh(iso) { return d(iso) + " à " + iso.slice(11, 16).replace(":", " h "); }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -50996,9 +51012,9 @@
     }).join("") + '</tbody></table>';
   }
   function done(x, quoi) {
-    var lib = { ACCEPTEE: ["ok", "Acceptée"], MODIFIEE: ["warn", "Modifiée puis acceptée"], REJETEE: ["fin-mute", "Rejetée"] }[x.statut];
+    var lib = { ACCEPTEE: ["ok", x.lot ? "Acceptée en lot" : "Acceptée"], MODIFIEE: ["warn", "Modifiée puis acceptée"], REJETEE: ["fin-mute", "Rejetée"] }[x.statut];
     return '<div class="d9-done"><span class="dc-badge ' + lib[0] + '">' + lib[1] + '</span><span>par ' + esc(x.par) + ', le ' + dh(x.le) +
-      (x.valeur ? ' · retenu : ' + esc(x.valeur) : '') + (x.motif ? ' · motif : ' + esc(x.motif) : '') + ' · ' + quoi + '</span></div>';
+      (x.valeur ? ' · retenu : ' + esc(x.valeur) : '') + (x.motif ? ' · motif : ' + esc(x.motif) : '') + (quoi ? ' · ' + quoi : '') + '</span></div>';
   }
   function edition191(p, s) {
     if (s.edit !== p.id) return "";
@@ -51021,42 +51037,77 @@
       (lettrage ? '' : btn("Modifier", 'data-d9-a="modifier" data-d9-id="' + id + '"', 0, off, t)) +
       '<button class="btn btn-ghost btn-sm" type="button" data-d9-a="rejeter" data-d9-id="' + id + '"' + (off ? ' disabled' : '') + '>Rejeter</button></div>';
   }
+  /* Ce que le brouillard de FE-171 a fait de l'écriture (s.b) : compte choisi, validée, retirée. Une écriture dont le compte a été
+     choisi ou qui a été retirée n'a plus de proposition à décider : sa carte le dit, sans geste. */
+  function etatB(s, e) { return s.b[e.id] || {}; }
+  function bloque(s, e) { var b = etatB(s, e); return b.retiree || b.cpt ? b : null; }
+  function phraseB(e, b) {
+    if (b.phrase) return b.phrase;
+    if (b.retiree) return b.retiree.par + " a retiré cette écriture du brouillard, le " + dh(b.retiree.le) + " : la proposition n'a plus d'objet.";
+    return b.cptPar + " a choisi le compte " + b.cpt + " dans le brouillard, le " + dh(b.cptLe) + " : la proposition n'a plus d'objet.";
+  }
+  function badgeB(b) { return '<span class="dc-badge ' + (b.retiree ? 'fin-mute' : 'warn') + '">' + esc(b.etat || (b.retiree ? "Retirée du brouillard" : "Compte choisi dans le brouillard")) + '</span>'; }
   function carteE(e, s) {
-    var p = e.prop, x = p ? s.dec[p.id] : null;
-    var h = '<article class="card-surface a9-prop d9-e" data-d9-ecr="' + e.id + '"' + (p ? ' data-d9-prop="' + p.id + '"' : '') + '><div class="a9-prop-h"><span class="dc-badge">' + (/^Import/.test(e.arrivee) ? "Relevé importé" : "Facture déposée") + '</span><span>' + d(e.date) + '</span><span class="grow"></span>' +
-      (p ? provI(p) + (p.aRelire ? '<span class="a9-eng">à relire</span>' : '<span class="dc-badge ok">prête</span>') + '<span class="a9-exp">à décider avant le ' + d(p.expireLe) + '</span>' : '<span class="dc-badge soon">aucune proposition</span>') + '</div>' +
-      '<h4><span>' + esc(e.lib) + '</span><span class="grow"></span>' + (p ? '<span class="d9-mt">' + F(p.total) + '</span>' : '<span class="d9-mt">' + F(e.montant) + '</span>') + '</h4>' +
-      '<p class="d9-now">' + esc(e.arrivee) + ' · aujourd\'hui au compte d\'attente ' + e.actuel + ' (' + esc(I.libs[e.actuel] || "") + ')</p>';
+    var p = e.prop, x = p ? s.dec[p.id] : null, b = bloque(s, e), B = etatB(s, e), mini = !!(x || b);
+    var h = '<article class="card-surface a9-prop d9-e' + (mini ? ' d9-mini' : '') + (p && s.focus === p.id ? ' foc' : '') + '" data-d9-ecr="' + e.id + '"' + (p ? ' data-d9-prop="' + p.id + '"' : '') + '><div class="a9-prop-h"><span class="dc-badge">' + (/^Import/.test(e.arrivee) ? "Relevé importé" : "Facture déposée") + '</span><span>' + d(e.date) + '</span><span class="grow"></span>' +
+      (p ? provI(p) + (mini ? '' : (p.aRelire ? '<span class="a9-eng">à relire</span>' : '<span class="dc-badge ok">prête</span>') + '<span class="a9-exp">à décider avant le ' + d(p.expireLe) + '</span>') : '<span class="dc-badge soon">aucune proposition</span>') + '</div>' +
+      '<h4><span>' + esc(e.lib) + '</span><span class="grow"></span><span class="d9-mt">' + F(p ? p.total : e.montant) + '</span></h4>';
+    if (x) {
+      var quoi = x.statut === "REJETEE" ? (B.cpt ? "compte " + esc(B.cpt) + " choisi ensuite dans le brouillard par " + esc(B.cptPar) + ", le " + dh(B.cptLe) : "l'écriture reste au compte d'attente 471, au brouillard") :
+        B.val ? "validée au brouillard par " + esc(B.val.par) + ", le " + dh(B.val.le) : B.retiree ? "retirée ensuite du brouillard par " + esc(B.retiree.par) + ", le " + dh(B.retiree.le) :
+        B.cpt ? "compte changé ensuite dans le brouillard pour " + esc(B.cpt) + ", par " + esc(B.cptPar) : "l'écriture reste au brouillard, non validée";
+      return h + done(x, quoi) + '</article>';
+    }
+    if (b) return h + '<div class="d9-done">' + badgeB(b) + '<span>' + esc(phraseB(e, b)) + (B.val ? ' Validée au brouillard par ' + esc(B.val.par) + ', le ' + dh(B.val.le) + '.' : '') + '</span></div></article>';
+    h += '<p class="d9-now">' + esc(e.arrivee) + ' · aujourd\'hui au compte d\'attente ' + e.actuel + ' (' + esc(I.libs[e.actuel] || "") + ')</p>';
     if (!p) {
       return h + '<p class="a9-eff">L\'assistant n\'a rien trouvé de sûr pour ce paiement : aucun tiers connu, aucune facture ouverte de ce montant. Choisissez le compte dans le brouillard.</p><div class="a9-act">' + btn("Choisir le compte dans le brouillard", 'data-d9-o="brouillard"') + '</div></article>';
     }
-    var val = x && x.statut === "MODIFIEE" ? x.v : null;
-    var cpt = val ? val.compte : p.compte, tv = val ? val.tva : p.tva, ax = val ? val.axe : p.axe;
-    h += '<div class="d9-grid"><div' + (val && cpt !== p.compte ? ' class="chg"' : '') + '><span>Compte</span><b>' + esc(cpt) + '</b> · ' + esc(I.libs[cpt] || "") + '</div>' +
-      '<div' + (val && tv !== p.tva ? ' class="chg"' : '') + '><span>TVA</span>' + (val && tv !== p.tva ? TVA[tv] : tvaTxt(p)) + '</div>' +
-      '<div' + (val && ax !== p.axe ? ' class="chg"' : '') + '><span>Axe</span>' + (ax ? esc(ax) : 'aucun') + '</div></div>';
-    h += lignes(p, val && cpt !== p.compte ? { compte: cpt, lib: I.libs[cpt] } : null) + pourquoiI(p);
+    h += '<div class="d9-grid"><div><span>Compte</span><b>' + esc(p.compte) + '</b> · ' + esc(I.libs[p.compte] || "") + '</div><div><span>TVA</span>' + tvaTxt(p) + '</div><div><span>Axe</span>' + (p.axe ? esc(p.axe) : 'aucun') + '</div></div>';
+    h += lignes(p, null) + pourquoiI(p);
     if (p.aRelire) h += '<p class="a9-cumul">' + esc(p.aRelire) + '</p>';
     if (p.aussi) h += '<p class="a9-eff">Aussi dans « À valider aujourd\'hui » : la décision prise ici y est reprise.</p>';
     if (s.msg && s.msg[0] === p.id) h += notice("ko", "erreur", s.msg[1], s.msg[2] || "");
-    if (x) return h + done(x, x.statut === "REJETEE" ? "l'écriture reste au compte d'attente, au brouillard" : "l'écriture reste au brouillard, non validée") + '</article>';
     return h + edition191(p, s) + (s.edit === p.id ? '' : actions191(p.id, s)) + '</article>';
   }
   function carteL(L, s) {
     var x = s.dec[L.id];
-    var h = '<article class="card-surface a9-prop d9-e" data-d9-prop="' + L.id + '"><div class="a9-prop-h"><span class="dc-badge">' + L.compte + ' · ' + esc(I.libs[L.compte] || "") + '</span><b>' + esc(L.tiers) + '</b><span class="grow"></span>' +
-      provI({ origine: L.origine === "REGLE" ? "REGLE_L" : "MODELE", confiance: L.confiance }) + (L.aRelire ? '<span class="a9-eng">à relire</span>' : '<span class="dc-badge ok">prêt</span>') + '<span class="a9-exp">à décider avant le ' + d(L.expireLe) + '</span></div>' +
-      '<div class="d9-pair"><div><span>' + (L.compte === "411" ? "Factures du client" : "Factures du fournisseur") + '</span><ul>' + L.gauche.map(function (g) { return '<li><span>' + esc(g[0]) + '</span><b>' + F(g[1]) + '</b></li>'; }).join("") + '</ul></div>' +
+    var h = '<article class="card-surface a9-prop d9-e' + (x ? ' d9-mini' : '') + (s.focus === L.id ? ' foc' : '') + '" data-d9-prop="' + L.id + '"><div class="a9-prop-h"><span class="dc-badge">' + L.compte + ' · ' + esc(I.libs[L.compte] || "") + '</span><b>' + esc(L.tiers) + '</b><span class="grow"></span>' +
+      provI({ origine: L.origine === "REGLE" ? "REGLE_L" : "MODELE", confiance: L.confiance }) + (x ? '' : (L.aRelire ? '<span class="a9-eng">à relire</span>' : '<span class="dc-badge ok">prêt</span>') + '<span class="a9-exp">à décider avant le ' + d(L.expireLe) + '</span>') + '</div>';
+    if (x) return h + '<h4><span>' + L.gauche.map(function (g) { return esc(g[0]); }).join(" + ") + '</span><span class="grow"></span><span class="d9-mt">' + F(L.total) + '</span></h4>' +
+      done(x, x.statut === "REJETEE" ? "rien n'est lettré" : (L.ecart ? "lettré en partiel : " + F(L.ecart) + " restent dus" : "lettré ; se défait dans « Rapprochement »")) + '</article>';
+    h += '<div class="d9-pair"><div><span>' + (L.compte === "411" ? "Factures du client" : "Factures du fournisseur") + '</span><ul>' + L.gauche.map(function (g) { return '<li><span>' + esc(g[0]) + '</span><b>' + F(g[1]) + '</b></li>'; }).join("") + '</ul></div>' +
       '<div><span>' + (L.compte === "411" ? "Encaissements" : "Paiements") + '</span><ul>' + L.droite.map(function (g) { return '<li><span>' + esc(g[0]) + '</span><b>' + F(g[1]) + '</b></li>'; }).join("") + '</ul></div></div>' +
       (L.ecart ? '<p class="d9-ecart">Écart : ' + F(L.ecart) + ' non réglés.</p>' : '') +
       '<div class="a9-why"><b>Pourquoi :</b><ul>' + (L.regle ? '<li>' + esc(L.regle.texte) + '</li>' : '') + (L.facteurs || []).map(function (y) { return '<li>' + esc(y) + '</li>'; }).join("") + '</ul></div>';
     if (L.aRelire) h += '<p class="a9-cumul">' + esc(L.aRelire) + '</p>';
     if (L.aussi) h += '<p class="a9-eff">Aussi dans « À valider aujourd\'hui » : la décision prise ici y est reprise.</p>';
-    if (x) return h + done(x, x.statut === "REJETEE" ? "rien n'est lettré" : (L.ecart ? "lettré en partiel : " + F(L.ecart) + " restent dus" : "lettré ; se défait dans « Rapprochement »")) + '</article>';
     return h + edition191({ id: L.id }, s) + (s.edit === L.id ? '' : actions191(L.id, s, true, !!L.ecart)) + '</article>';
   }
-  function ouvertsI(s) { return I.ecritures.filter(function (e) { return e.prop && !s.dec[e.prop.id]; }); }
+  function ouvertsI(s) { return I.ecritures.filter(function (e) { return e.prop && !s.dec[e.prop.id] && !bloque(s, e); }); }
   function ouvertsL(s) { return I.lettrages.filter(function (L) { return !s.dec[L.id]; }); }
+  /* les prêtes qui restent : ni décidées, ni rendues sans objet par le brouillard */
+  function restent(s, lett) { return (lett ? I.lprets : I.pretes).filter(function (id) { var t = trouve(id); return !s.dec[id] && !(t.e && bloque(s, t.e)); }); }
+  function compteurs(s, lett) {
+    var n = { pretes: 0, acc: 0, rej: 0, non: 0, relire: 0, sans: 0 }, parts = [];
+    (lett ? I.lettrages : I.ecritures).forEach(function (it) {
+      var p = lett ? it : it.prop;
+      if (!p) { n.sans += 1; return; }
+      var x = s.dec[p.id];
+      if (x) { if (x.statut === "REJETEE") n.rej += 1; else n.acc += 1; return; }
+      if (!lett && bloque(s, it)) { n.non += 1; return; }
+      if (p.aRelire) n.relire += 1; else n.pretes += 1;
+    });
+    var g = lett ? ["prêt", "prêts", "accepté", "acceptés", "rejeté", "rejetés"] : ["prête", "prêtes", "acceptée", "acceptées", "rejetée", "rejetées"];
+    if (n.pretes) parts.push('<b>' + n.pretes + '</b> ' + g[n.pretes > 1 ? 1 : 0]);
+    if (n.acc) parts.push('<b>' + n.acc + '</b> ' + g[n.acc > 1 ? 3 : 2]);
+    if (n.rej) parts.push('<b>' + n.rej + '</b> ' + g[n.rej > 1 ? 5 : 4]);
+    if (n.non) parts.push('<b>' + n.non + '</b> non appliquée' + (n.non > 1 ? 's' : ''));
+    if (n.relire) parts.push('<b>' + n.relire + '</b> à relire');
+    if (n.sans) parts.push('<b>' + n.sans + '</b> sans proposition');
+    return { html: parts.join(" · "), n: n };
+  }
+  function provCourte(t) { var p = t.p || t.L; return p.origine === "REGLE" ? (t.p ? "Règle n° " + p.regle.n : "règle de lettrage") : "IA, confiance " + virg(p.confiance); }
   function rendu191(s) {
     var ici = compta171() === "kossi" && s.v !== "aucune";
     var nI = ici ? ouvertsI(s).length : 0, nL = ici ? ouvertsL(s).length : 0;
@@ -51069,24 +51120,31 @@
     if (s.v === "horsligne") return h + notice("warn", "horsligne", "Vous êtes hors ligne.", "Les propositions ne sont pas chargées ; le brouillard affiché est celui de votre dernière connexion. Rien n'est perdu : tout reprend à la reconnexion.");
     if (s.o === "brouillard") {
       if (!ici) return h + notice("", "info", "Aucune proposition sur ce brouillard.", "Chaque écriture a déjà son compte, ou l'assistant n'a rien trouvé de sûr. Le brouillard marche comme d'habitude.");
-      if (!nI && !nL) return h + notice("ok", "ok", "Toutes les propositions de ce brouillard sont décidées.", "Les écritures acceptées restent au brouillard : validez-les ici, par vous.");
-      return h + notice("", "info", "L'assistant propose un compte pour " + nI + " écriture" + (nI > 1 ? "s" : "") + " et " + nL + " lettrage" + (nL > 1 ? "s" : "") + ".", "Accepter range l'écriture : elle reste au brouillard. La validation reste votre geste.", btn("Voir les comptes proposés", 'data-d9-o="imputation"', 1));
+      var att = brouillard().filter(function (e) { return !e.val && e.lignes.some(function (l) { return l.compte === "471"; }); }).length;
+      if (!nI && !nL) return h + notice("ok", "ok", "Toutes les propositions de ce brouillard sont décidées.", "Les écritures acceptées restent au brouillard, dans la liste ci-dessous : validez-les, par vous." + (att ? " " + att + " attend" + (att > 1 ? "ent" : "") + " encore au compte d'attente 471 : choisissez leur compte dans la liste." : ""));
+      return h + notice("", "info", "L'assistant propose un compte pour " + nI + " écriture" + (nI > 1 ? "s" : "") + " et " + nL + " lettrage" + (nL > 1 ? "s" : "") + ".",
+        "Dans la liste ci-dessous, ces écritures sont au compte d'attente 471, marquées « compte proposé » ou « à relire » : la marque mène à la proposition. Accepter range l'écriture ; elle reste au brouillard. La validation reste votre geste.",
+        '<div class="a9-act">' + btn("Voir les comptes proposés", 'data-d9-o="imputation"', 1) + btn("Les voir dans la liste", 'data-d9-a="liste"') + '</div>');
     }
     if (!ici) return h + etat("empty", "ok", "Aucune proposition", "Chaque écriture de ce brouillard a déjà son compte, ou l'assistant n'a rien trouvé de sûr.");
     if (s.v === "sansdroit") h += notice("warn", "ferme", "Votre rôle ne permet pas de passer des écritures dans ce dossier.", "Vous voyez les propositions. Pour les accepter, demandez à Kofi Santos, chargé du dossier, ou à Awa Diallo, associée.", btn("Prévenir l'associée", 'data-d9-a="prevenir"'));
     if (s.prevenu) h += notice("ok", "ok", "Awa Diallo est prévenue.", "Message envoyé le " + dh(s.prevenu) + ", par " + esc(moi()) + ".");
     var lett = s.o === "lettrage";
-    var items = lett ? I.lettrages : I.ecritures, pretes = lett ? I.lprets : I.pretes;
-    var restent = pretes.filter(function (id) { return !s.dec[id]; });
-    var aRelire = lett ? I.lettrages.filter(function (L) { return L.aRelire; }).length : I.ecritures.filter(function (e) { return e.prop && e.prop.aRelire; }).length;
-    h += '<div class="a9-tools"><span class="d9-cpt"><b>' + (lett ? I.lettrages.length : I.ecritures.filter(function (e) { return e.prop; }).length) + '</b> ' + (lett ? "lettrages proposés" : "comptes proposés") + ' · <b>' + pretes.length + '</b> ' + (lett ? "prêts" : "prêtes") + ' · <b>' + aRelire + '</b> à relire' +
-      (lett ? '' : ' · <b>' + I.ecritures.filter(function (e) { return !e.prop; }).length + '</b> sans proposition') + '</span><span class="grow" style="flex:1"></span>' +
-      btn("Accepter les " + restent.length + (lett ? " prêts" : " prêtes"), 'data-d9-a="lot"', 1, !restent.length || !droit191(s) || s.confirm, !droit191(s) ? "Votre rôle ne permet pas de passer des écritures dans ce dossier." : "") + '</div>';
-    if (s.confirm) h += '<div class="d9-confirm" role="alertdialog" aria-label="Confirmer"><p>' + (lett ? "Lettrer " + restent.length + " rapprochements ? Les factures sortent des impayés de leurs clients et fournisseurs." : "Accepter " + restent.length + " propositions ? Chaque écriture reçoit son compte, sa TVA et son axe ; elle reste au brouillard, non validée.") + ' Celles « à relire » ne sont pas comprises.</p>' +
-      btn(lett ? "Lettrer les " + restent.length : "Accepter les " + restent.length, 'data-d9-a="lot-ok"', 1) + btn("Annuler", 'data-d9-a="lot-non"') + '</div>';
+    var items = lett ? I.lettrages : I.ecritures, r = restent(s, lett), C = compteurs(s, lett), off = !droit191(s);
+    h += '<div class="a9-tools"><span class="d9-cpt">' + C.html + '</span><span class="grow" style="flex:1"></span>' +
+      (r.length ? btn("Accepter les " + r.length + (lett ? " prêts" : " prêtes"), 'data-d9-a="lot"', 1, off || s.confirm, off ? "Votre rôle ne permet pas de passer des écritures dans ce dossier." : "") :
+        '<span class="f188-mute" data-d9-plusrien>Plus rien de prêt : ce qui reste se décide une par une.</span>') + '</div>';
+    if (s.confirm && r.length) {
+      var nR = r.filter(function (id) { var t = trouve(id); return (t.p || t.L).origine === "REGLE"; }).length, nIA = r.length - nR;
+      h += '<div class="d9-confirm" role="alertdialog" aria-label="Confirmer"><p><b>' + (lett ? "Lettrer ces " + r.length + " rapprochements ?" : "Accepter ces " + r.length + " propositions ?") + '</b> ' +
+        [nR ? nR + " par une règle" : "", nIA ? nIA + " par l'IA" : ""].filter(Boolean).join(", ") + '. Chaque décision est tracée une à une, « acceptée en lot », à votre nom ; 25 au plus par geste.</p><ul>' +
+        r.map(function (id) { var t = trouve(id); return '<li><b>' + esc(t.p ? t.e.lib : t.L.tiers + " · " + F(t.L.total)) + '</b> · ' + (t.p ? 'compte ' + esc(t.p.compte) + ' · ' : '') + provCourte(t) + '</li>'; }).join("") +
+        '</ul><p>' + (lett ? "Les factures sortent des impayés de leurs clients et fournisseurs ; un lettrage se défait dans « Rapprochement »." : "Chaque écriture reçoit son compte, sa TVA et son axe ; elle reste au brouillard, non validée.") + ' Celles « à relire » ne sont pas comprises.</p>' +
+        btn(lett ? "Lettrer les " + r.length : "Accepter les " + r.length, 'data-d9-a="lot-ok"', 1) + btn("Annuler", 'data-d9-a="lot-non"') + '</div>';
+    }
     if (s.res && s.res.lett === lett) {
       var ko = s.res.refus;
-      h += notice(ko.length ? "warn" : "ok", ko.length ? "alerte" : "ok", s.res.ok + (lett ? " lettrage" + (s.res.ok > 1 ? "s acceptés" : " accepté") : " proposition" + (s.res.ok > 1 ? "s acceptées" : " acceptée")) + (ko.length ? " ; " + ko.length + " n'" + (ko.length > 1 ? "ont" : "a") + " pas été appliquée" + (ko.length > 1 ? "s" : "") + " :" : "."),
+      h += notice(ko.length ? "warn" : "ok", ko.length ? "alerte" : "ok", s.res.ok + (lett ? " lettrage" + (s.res.ok > 1 ? "s acceptés" : " accepté") : " proposition" + (s.res.ok > 1 ? "s acceptées" : " acceptée")) + " en lot" + (ko.length ? " ; " + ko.length + " n'" + (ko.length > 1 ? "ont" : "a") + " pas été appliquée" + (ko.length > 1 ? "s" : "") + " :" : "."),
         (ko.length ? '<ul class="d9-ko">' + ko.map(function (k) { return '<li><b style="display:inline">' + esc(k[0]) + '</b> : ' + esc(k[1]) + '</li>'; }).join("") + '</ul>' : '') +
         (lett ? "Un lettrage se défait dans « Rapprochement »." : "Les écritures restent au brouillard, avec leur compte. Elles se valident dans « Le brouillard », par vous."));
     }
@@ -51099,10 +51157,18 @@
     I.lettrages.forEach(function (L) { if (L.id === id) r = { L: L }; });
     return r;
   }
+  function i471(L) { var k = -1; L.forEach(function (l, i) { if ((l.compte || l[0]) === "471") k = i; }); return k; }
   function geste191(s, a, id) {
     if (a === "variante") {
-      s.v = id; s.dec = {}; s.edit = null; s.msg = null; s.res = null; s.confirm = null; s.prevenu = null;
-      if (id === "refus") { s.o = "imputation"; lot(s, false); }
+      s.v = id; s.dec = {}; s.b = {}; s.edit = null; s.msg = null; s.res = null; s.confirm = null; s.prevenu = null; s.focus = null;
+      if (id === "refus") {
+        s.o = "imputation";
+        Object.keys(I.refus).forEach(function (k) {
+          var r = I.refus[k], e = trouve(k).e;
+          s.b[e.id] = r.retiree ? { retiree: { par: r.par, le: r.le }, etat: r.etat, phrase: r.phrase } : { cpt: r.cpt, i: i471(e.attente), cptPar: r.par, cptLe: r.le, etat: r.etat, phrase: r.phrase };
+        });
+        lot(s, false, I.pretes.slice());
+      }
       else if (id === "servie" || id === "sansdroit") s.o = "imputation";
       return;
     }
@@ -51111,14 +51177,15 @@
     if (a === "axe") { s.val.axe = id || null; return; }
     if (a === "annuler") { s.edit = null; s.mode = null; s.motif = null; s.val = {}; return; }
     if (a === "prevenir") { s.prevenu = maintenant(); return; }
+    if (a === "liste") { setTimeout(function () { var c = $('[data-bro-filtre="acorriger"]'); if (c) c.click(); }, 0); return; }
     if (a === "modifier") { s.edit = id; s.mode = "mod"; s.val = {}; s.msg = null; return; }
     if (a === "rejeter") { s.edit = id; s.mode = "rejet"; s.motif = null; s.msg = null; return; }
     if (a === "lot") { s.confirm = true; s.res = null; return; }
     if (a === "lot-non") { s.confirm = null; return; }
-    if (a === "lot-ok") { s.confirm = null; lot(s, s.o === "lettrage"); return; }
+    if (a === "lot-ok") { s.confirm = null; lot(s, s.o === "lettrage", restent(s, s.o === "lettrage")); return; }
     if (a === "accepter" || a === "modifier-ok" || a === "rejeter-ok") {
-      var t = trouve(id);
-      if (s.v === "refus" && I.refus[id] && a !== "rejeter-ok") { s.msg = [id, I.refus[id]]; s.edit = null; return; }
+      var t = trouve(id), b = t.e ? bloque(s, t.e) : null;
+      if (b) { s.msg = [id, phraseB(t.e, b)]; s.edit = null; return; }
       var x = { statut: "ACCEPTEE", par: moi(), le: maintenant() };
       if (a === "rejeter-ok") { x.statut = "REJETEE"; x.motif = I.motifs[+s.motif]; }
       if (a === "modifier-ok") {
@@ -51128,11 +51195,13 @@
       s.dec[id] = x; s.edit = null; s.mode = null; s.motif = null; s.val = {}; s.msg = null;
     }
   }
-  function lot(s, lett) {
-    var ids = (lett ? I.lprets : I.pretes).filter(function (id) { return !s.dec[id]; }), ok = 0, refus = [];
-    ids.forEach(function (id) {
-      if (s.v === "refus" && I.refus[id]) { var t = trouve(id); refus.push([t.e ? t.e.lib : t.L.tiers, I.refus[id]]); return; }
-      s.dec[id] = { statut: "ACCEPTEE", par: moi(), le: maintenant() }; ok += 1;
+  /* le lot : 25 au plus par geste ; chaque décision est tracée une à une, « acceptée en lot » */
+  function lot(s, lett, ids) {
+    var ok = 0, refus = [], le = maintenant();
+    ids.filter(function (id) { return !s.dec[id]; }).slice(0, 25).forEach(function (id) {
+      var t = trouve(id), b = t.e ? bloque(s, t.e) : null;
+      if (b) { refus.push([t.e.lib, phraseB(t.e, b)]); return; }
+      s.dec[id] = { statut: "ACCEPTEE", par: moi(), le: le, lot: true }; ok += 1;
     });
     s.res = { lett: lett, ok: ok, refus: refus };
   }
@@ -51140,13 +51209,53 @@
     var r = $("[data-bro-root]"); if (!r) return;
     var panne = s.v === "indisponible" || s.v === "horsligne";
     r.hidden = !(s.o === "brouillard" || panne || s.v === "chargement");
+    try { if (window.__lot9d && window.__lot8d171 && window.__lot8d171.rend) window.__lot8d171.rend(); } catch (x) { /* le brouillard de FE-171 n'est pas là */ }
   }
+  /* Les écritures de FE-191 dans la liste de FE-171 : au compte d'attente 471 tant que leur proposition n'est pas acceptée */
+  function lg9(l) { return { compte: l[0], lib: l[1], debit: l[2], credit: l[3] }; }
+  function lignesRet(p, x) {
+    var L = p.lignes.map(lg9);
+    if (!(x.statut === "MODIFIEE" && x.v)) return L;
+    var v = x.v, tiers = L[L.length - 1];
+    if (p.tvaMontant && v.tva !== p.tva) {
+      var ttc = p.base + p.tvaMontant;
+      return v.tva === "RECUPERABLE" ? [{ compte: v.compte, lib: I.libs[v.compte] || "", debit: p.base, credit: 0 }, { compte: "4452", lib: I.libs["4452"] || "", debit: p.tvaMontant, credit: 0 }, tiers] : [{ compte: v.compte, lib: I.libs[v.compte] || "", debit: ttc, credit: 0 }, tiers];
+    }
+    L.forEach(function (l) { if (l.compte === p.compte) { l.compte = v.compte; l.lib = I.libs[v.compte] || ""; } });
+    return L;
+  }
+  function lignesBro(s, e) {
+    var x = e.prop ? s.dec[e.prop.id] : null, b = etatB(s, e);
+    var L = x && x.statut !== "REJETEE" ? lignesRet(e.prop, x) : e.attente.map(lg9);
+    if (b.cpt && L[b.i]) { L[b.i].compte = b.cpt; L[b.i].lib = I.libs[b.cpt] || ""; }
+    return L;
+  }
+  function brouillard() {
+    var s = BLOCS.bro ? BLOCS.bro.s : null; if (!s) return [];
+    var avec = s.v === "servie" || s.v === "refus" || s.v === "sansdroit";
+    return I.ecritures.filter(function (e) { return !etatB(s, e).retiree; }).map(function (e) {
+      var b = etatB(s, e), p = e.prop, x = p ? s.dec[p.id] : null, L = lignesBro(s, e), ach = e.journal === "ACH";
+      return { id: "F191:" + e.id, src: "F191", o: e, compta: I.compta, prov: ach ? "facture" : "import", provTxt: e.arrivee, date: e.date, lib: e.lib, journal: e.journal, lignes: L,
+        val: !!b.val, par: b.val ? b.val.par : "", le: b.val ? b.val.le : "", piece: ach, pieceTxt: ach ? "Facture rangée au dossier" : "", sansPieceTxt: ach ? "" : "Ligne du relevé : sans pièce rangée",
+        marque: avec && p && !x && !b.cpt && i471(L) >= 0 ? { txt: p.aRelire ? "À relire" : "Compte proposé", cpt: p.compte, id: p.id } : null };
+    });
+  }
+  function quand(d0) { return d0 && String(d0).length > 10 ? d0 : maintenant(); }
+  function majB(o, k) { var s = BLOCS.bro.s, b = s.b[o.id] || {}; Object.keys(k).forEach(function (c) { b[c] = k[c]; }); s.b[o.id] = b; }
 
   /* ─────────── FE-192 · agents sous mandat et automatisations par règles ─────────── */
   var MODE = { MANDAT: "Seul, sous mandat", AUTO_SOUS_MANDAT: "Seule, sous mandat", VALIDATION: "À valider", SUGGESTION: "Suggestion", JAMAIS: "Jamais seul" };
   var TYP = {}; A.types.forEach(function (t) { TYP[t.id] = t; });
   var MAN = {}; A.mandats.forEach(function (m) { MAN[m.id] = m; });
   function droit192(s) { return admin() && s.v !== "sansdroit"; }
+  /* l'arbitrage : chacun dans ses propres droits (D-192-3) ; un collaborateur ne voit que ses dossiers (D-192-1) */
+  function droitArb(s) { return s.v !== "sansdroit"; }
+  function mesDos() { return admin() ? null : (A.charges[moi()] || A.charges["Kofi Santos"]); }
+  function execsVues() { var m = mesDos(); return A.executions.filter(function (e) { return !m || m.indexOf(e.dossier) >= 0; }); }
+  function arbVue() { var m = mesDos(); return A.arbitrage.filter(function (x) { return !m || m.indexOf(x.dossier) >= 0; }); }
+  /* l'autorité de délégation (Q-D-57) : par associé, fixée par le titulaire, appréciée en cumul */
+  function aut(s) { return s.sansAutorite ? null : A.autorite["Awa Diallo"]; }
+  function delegue(s) { var t = 0; A.mandats.concat(s.nouveaux).forEach(function (m) { if (m.statut === "ACTIF" && !s.revoque[m.id] && m.delivrePar === "Awa Diallo") t += m.plafondMois; }); return t; }
   function enMarche(s) { return !s.coupe; }
   function statutM(m, s) {
     if (s.revoque[m.id]) return ["", "Révoqué"];
@@ -51155,7 +51264,7 @@
     return ["ok", "Actif"];
   }
   function plafond(m) { return F(m.plafondMois) + " par mois" + (m.plafondUnite ? " · " + F(m.plafondUnite) + " par action" : " · pas de plafond par action"); }
-  function nArb(s) { return A.arbitrage.filter(function (x) { return !s.arb[x.id]; }).length + (s.coupe ? 0 : 0); }
+  function nArb(s) { return arbVue().filter(function (x) { return !s.arb[x.id]; }).length; }
   function carteM(m, s) {
     var st = statutM(m, s), t = TYP[m.type], ok = droit192(s), actif = st[1] === "Actif";
     var h = '<article class="card-surface f188-card d9-m' + (st[1] === "Actif" ? '' : ' d9-off') + '" data-d9-mandat="' + m.id + '"><h4>' + esc(m.nom) + ' <span class="dc-badge ' + st[0] + '">' + st[1] + '</span></h4>' +
@@ -51181,7 +51290,9 @@
       '<label><span class="lbl">Plafond du mois (francs CFA)</span><input type="text" inputmode="numeric" data-d9-c="fPlafond" value="' + esc(F_.plafond) + '"></label>' +
       '<label><span class="lbl">Plafond par action (facultatif)</span><input type="text" inputmode="numeric" data-d9-c="fUnite" value="' + esc(F_.unite) + '"></label>' +
       '<label><span class="lbl">Jusqu\'au</span><input type="date" data-d9-c="fFin" value="' + esc(F_.fin) + '"></label>' +
-      '<p class="hint">Un mandat dure douze mois au plus et se révoque à tout instant. Vous ne déléguez jamais plus que ce que vous pouvez signer vous-même : ' + F(A.autorite["Awa Diallo"]) + ' par mois. Délivré par ' + esc(moi()) + '.</p>' +
+      (aut(s) ? '<p class="hint" data-d9-reste>Votre autorité de délégation : ' + F(aut(s).plafond) + ' par mois, fixée par ' + esc(aut(s).fixePar) + ', titulaire du cabinet, le ' + d(aut(s).fixeLe) + '. Déjà délégué : ' + F(delegue(s)) + ' (les plafonds du mois de vos mandats actifs) ; <b>il vous reste ' + F(aut(s).plafond - delegue(s)) + '</b>. Si votre autorité baisse, les mandats en excédent retombent en « à valider » et vous êtes prévenue.</p>' :
+        notice("warn", "ferme", "Aucun plafond de délégation n'est fixé pour vous : demandez au titulaire du cabinet.", "Il se fixe dans le profil du cabinet, associé par associé, sans valeur par défaut. Tant qu'il ne l'est pas, vous ne délivrez aucun mandat.")) +
+      '<p class="hint">Un mandat dure douze mois au plus et se révoque à tout instant. Délivré par ' + esc(moi()) + ', le ' + d(D.auj) + '.</p>' +
       (F_.msg ? notice("ko", "erreur", F_.msg[0], F_.msg[1]) : '') +
       '<div class="a9-act">' + btn("Délivrer le mandat", 'data-d9-a="delivrer"', 1) + btn("Annuler", 'data-d9-a="form-non"') + '</div></div>';
     return h;
@@ -51199,45 +51310,55 @@
   function rendu192(s) {
     var ok = droit192(s);
     var h = tete("", "Ce que Prospera fait seul pour le cabinet, et sous quel mandat. Seul ce qui n'engage pas un dossier et se défait peut l'être ; valider, déposer, payer restent votre geste.",
-      demo("État de la page", [["servie", "Servie"], ["coupe", "Agents coupés"], ["nouveau", "Délivrer un mandat"], ["vide", "Aucun mandat"], ["sansdroit", "Sans le droit"], ["indisponible", "Service indisponible"], ["chargement", "Chargement"]], s.v));
+      demo("État de la page", [["servie", "Servie"], ["coupe", "Agents coupés"], ["nouveau", "Délivrer un mandat"], ["autorite", "Autorité non fixée"], ["vide", "Aucun mandat"], ["sansdroit", "Sans le droit"], ["indisponible", "Service indisponible"], ["chargement", "Chargement"]], s.v));
     if (s.v === "chargement") return h + chargement(5);
     if (s.v === "indisponible") return h + notice("ko", "erreur", "Le service des automatisations ne répond pas.", "Rien ne s'exécute seul tant qu'il ne répond pas ; tout reste possible à la main, et les propositions attendent dans « À valider aujourd'hui ».", btn("Réessayer", ""));
     if (s.v === "vide") return h + etat("empty", "info", "Aucun agent n'agit pour le cabinet", "Tout ce que Prospera propose attend votre geste dans « À valider aujourd'hui ». Un mandat permet à une règle d'agir seule, dans un périmètre, sous un plafond, jusqu'à une date.", admin() ? btn("Délivrer un mandat", 'data-d9-a="nouveau"', 1) : "");
     var actifs = A.mandats.filter(function (m) { return m.statut === "ACTIF" && !s.revoque[m.id]; }).length;
     var seules = A.regles.filter(function (r) { return r.mode === "AUTO_SOUS_MANDAT" && !s.revoque[r.mandat]; }).length;
     h += '<div class="card-surface d9-switch"><div class="t"><b><span class="d9-dot' + (s.coupe ? ' off' : '') + '" aria-hidden="true"></span>' + (s.coupe ? "Les agents du cabinet sont coupés" : "Les agents du cabinet sont en marche") + '</b><p>' +
-      (s.coupe ? "Coupés le " + dh(s.coupe.le) + ", par " + esc(s.coupe.par) + ". Rien ne s'exécute seul : ce que les règles auraient fait attend votre accord dans la file d'arbitrage." : actifs + " mandats actifs, " + seules + " règles agissent seules. Couper arrête toute exécution seule dès le prochain passage, sans rien défaire.") + '</p></div>' +
-      (s.coupe ? btn("Remettre en marche", 'data-d9-a="marche"', 1, !ok, ok ? "" : "Seule une associée remet les agents en marche.") : btn("Tout couper", 'data-d9-a="couper"', 0, !ok, ok ? "" : "Seule une associée coupe les agents.")) + '</div>';
+      (s.coupe ? "Coupés le " + dh(s.coupe.le) + ", par " + esc(s.coupe.par) + ". Rien ne s'exécute seul : ce que les règles auraient fait attend votre accord dans la file d'arbitrage." : actifs + " mandats actifs, " + seules + " règles agissent seules. Couper arrête toute exécution seule dès le prochain passage, sans rien défaire." + (s.remis ? " Remis en marche le " + dh(s.remis.le) + ", par " + esc(s.remis.par) + "." : "")) + '</p></div>' +
+      (s.coupe ? btn("Remettre en marche", 'data-d9-a="marche"', 1, !ok || s.confirmMarche, ok ? "" : "Seule une associée remet les agents en marche.") : btn("Tout couper", 'data-d9-a="couper"', 0, !ok, ok ? "" : "Seule une associée coupe les agents.")) + '</div>';
+    if (s.coupe && s.confirmMarche && ok) {
+      var rel = A.regles.filter(function (r) { return r.mode === "AUTO_SOUS_MANDAT" && r.mandat && MAN[r.mandat].statut === "ACTIF" && !s.revoque[r.mandat]; });
+      h += '<div class="d9-confirm" role="alertdialog" aria-label="Confirmer" data-d9-marche><p><b>Remettre les agents en marche ?</b> Ces règles redeviennent « seules, sous mandat » dès leur prochain passage :</p><ul>' +
+        rel.map(function (r) { var m = MAN[r.mandat]; return '<li><b>' + esc(r.nom) + '</b> · ' + esc(r.quand) + ' · mandat « ' + esc(m.nom) + ' », ' + F(m.plafondMois) + ' par mois, jusqu\'au ' + d(m.jusquau) + '</li>'; }).join("") +
+        '</ul><p>Les autres restent « à valider » ou « suggestion ». Ce qui attend dans la file d\'arbitrage y reste. Le geste est tracé à votre nom.</p>' + btn("Remettre en marche", 'data-d9-a="marche-ok"', 1) + btn("Garder coupés", 'data-d9-a="marche-non"') + '</div>';
+    }
     if (!ok) h += notice("warn", "ferme", "Seule une associée délivre ou révoque un mandat, coupe les agents ou change une règle.", "Vous voyez ce que font les agents" + (admin() ? "" : " sur vos dossiers") + ". Pour un changement, demandez à Awa Diallo.");
     var nA = nArb(s);
-    h += onglets([["mandats", "Mandats · " + A.mandats.length], ["executions", "Exécutions · " + A.executions.length], ["arbitrage", "À arbitrer · " + nA], ["automatisations", "Automatisations · " + A.regles.length], ["types", "Types d'action"]], s.o);
+    h += onglets([["mandats", "Mandats · " + A.mandats.length], ["executions", "Exécutions · " + execsVues().length], ["arbitrage", "À arbitrer · " + nA], ["automatisations", "Automatisations · " + A.regles.length], ["types", "Types d'action"]], s.o);
     if (s.o === "mandats") {
       if (ok && !s.form) h += '<div class="a9-act">' + btn("Délivrer un mandat", 'data-d9-a="nouveau"', 1) + '</div>';
       if (s.form) h += formM(s);
       if (s.nouveaux.length) s.nouveaux.forEach(function (m) { h += carteM(m, s); });
       A.mandats.forEach(function (m) { h += carteM(m, s); });
     } else if (s.o === "executions") {
-      h += '<p class="f188-mute" style="margin:0">Chaque exécution est faite par l\'agent sous le mandat qu\'elle cite, et notifiée à la personne responsable de sa règle. Annuler la défait par son moyen prévu (délettrer, retirer du brouillard) ; sa ligne reste au journal.</p>';
-      h += table([{ t: "Quand" }, { t: "Ce qui a été fait" }, { t: "Montant", n: 1 }, { t: "Mandat" }, { t: "Résultat" }, { t: "", nolab: 1 }], A.executions.map(function (e) {
+      if (mesDos()) h += notice("", "info", "Vos dossiers seulement : " + mesDos().join(", ") + ".", "Un collaborateur voit les exécutions et la file d'arbitrage des dossiers dont il a la charge.");
+      h += '<p class="f188-mute" style="margin:0">Chaque exécution est faite par l\'agent sous le mandat qu\'elle cite, et notifiée à la personne responsable de sa règle. Une associée l\'annule par son moyen prévu (délettrer, retirer du brouillard) ; sa ligne reste au journal.</p>';
+      h += table([{ t: "Quand" }, { t: "Ce qui a été fait" }, { t: "Montant", n: 1 }, { t: "Mandat" }, { t: "Résultat" }].concat(ok ? [{ t: "", nolab: 1 }] : []), execsVues().map(function (e) {
         var m = MAN[e.mandat], annulable = e.resultat === "FAITE" && !e.annulee && !s.annule[e.id];
         return { c: ['<span style="white-space:nowrap">' + dh(e.le) + '</span><span class="d9-sub">par l\'agent, sous le mandat d\'' + esc(m.delivrePar) + '</span>', esc(e.lib) + '<span class="d9-sub">' + esc(e.dossier) + '</span>', F(e.montant),
           esc(m.nom) + '<span class="d9-sub">' + F(m.plafondMois) + ' par mois, jusqu\'au ' + d(m.jusquau) + '</span>', resultat(e, s),
-          annulable ? btn("Annuler", 'data-d9-a="annuler-x" data-d9-id="' + e.id + '"', 0, !ok, ok ? "" : "Seule une associée annule une exécution.") : ""] };
+          annulable ? btn("Annuler", 'data-d9-a="annuler-x" data-d9-id="' + e.id + '"', 0) : ""].slice(0, ok ? 6 : 5) };
       }), 1);
     } else if (s.o === "arbitrage") {
-      var sel = A.arbitrage.filter(function (x) { return s.sel[x.id] && !s.arb[x.id]; }).length;
-      h += '<div class="a9-tools"><span>' + nA + ' en attente · une décision groupée prend ' + A.borne.defaut + ' éléments au plus (au-delà, un motif ; jamais plus de ' + A.borne.max + ') · un élément non décidé expire après ' + A.borne.garde + ' jours</span></div>';
+      var okA = droitArb(s), vue = arbVue(), sel = vue.filter(function (x) { return s.sel[x.id] && !s.arb[x.id] && !x.proposition; }).length;
+      if (mesDos()) h += notice("", "info", "Vos dossiers seulement : " + mesDos().join(", ") + ".", "Un collaborateur voit les exécutions et la file d'arbitrage des dossiers dont il a la charge.");
+      h += '<div class="a9-tools"><span>' + nA + ' en attente · la sélection groupée ne vaut que pour les éléments des règles : ' + A.borne.defaut + ' au plus par geste (au-delà, un motif ; jamais plus de ' + A.borne.max + ') · un élément non décidé expire après ' + A.borne.garde + ' jours</span></div>';
       h += notice("warn", "alerte", "Vous avez accepté " + A.acceptation30j + " % des éléments de la file ces 30 derniers jours.", "Au-delà de 90 %, Prospera le signale : relisez-vous chaque élément ? Rien n'est bloqué.");
       if (s.arbMsg) h += notice("ok", "ok", s.arbMsg[0], s.arbMsg[1]);
-      h += '<div class="card-surface d9-list">' + A.arbitrage.map(function (x) {
-        var r = A.regles.filter(function (y) { return y.id === x.regle; })[0], dx = s.arb[x.id];
-        return '<div class="d9-arb">' + (dx ? '<span></span>' : '<input type="checkbox" value="' + x.id + '" data-d9-c="sel" aria-label="Choisir"' + (s.sel[x.id] ? ' checked' : '') + (ok ? '' : ' disabled') + '>') +
+      h += '<div class="card-surface d9-list">' + vue.map(function (x) {
+        var r = A.regles.filter(function (y) { return y.id === x.regle; })[0], dx = s.arb[x.id], pr = !!x.proposition;
+        return '<div class="d9-arb' + (pr ? ' d9-prop-ia' : '') + '"' + (pr ? ' data-d9-eteint' : '') + '>' + (dx ? '<span></span>' : pr ? '<input type="checkbox" disabled aria-label="Proposition de l\'assistant : à décider une par une">' : '<input type="checkbox" value="' + x.id + '" data-d9-c="sel" aria-label="Choisir"' + (s.sel[x.id] ? ' checked' : '') + (okA ? '' : ' disabled') + '>') +
           '<div><b>' + esc(x.lib) + '</b><p>' + esc(x.dossier) + ' · règle « ' + esc(r.nom) + ' » · ' + dh(x.le) + '</p><p>' + esc(x.pourquoi) + '</p>' +
-          (dx ? '<p><span class="dc-badge ' + (dx.statut === "ACCEPTEE" ? "ok" : "fin-mute") + '">' + (dx.statut === "ACCEPTEE" ? "Acceptée" : "Écartée") + '</span> par ' + esc(dx.par) + ', le ' + dh(dx.le) + '</p>' : '') + '</div>' +
+          (pr && !dx ? '<p class="d9-eteint"><span class="a9-prov ia">IA</span> Proposition de l\'assistant : à décider une par une.</p><div class="a9-act">' + btn("Accepter", 'data-d9-a="arb1-ok" data-d9-id="' + x.id + '"', 0, !okA) + btn("Écarter", 'data-d9-a="arb1-non" data-d9-id="' + x.id + '"', 0, !okA) + '</div>' : '') +
+          (dx ? '<p><span class="dc-badge ' + (dx.statut === "ACCEPTEE" ? "ok" : "fin-mute") + '">' + (dx.statut === "ACCEPTEE" ? "Acceptée" : "Écartée") + '</span> par ' + esc(dx.par) + ', le ' + dh(dx.le) + (dx.seul ? ', décidée seule' : '') + '</p>' : '') + '</div>' +
           '<span class="m">' + (x.montant ? F(x.montant) : '') + '</span></div>';
       }).join("") + '</div>';
-      h += '<div class="a9-act">' + btn("Tout cocher", 'data-d9-a="tout"', 0, !ok || !nA) + btn("Accepter la sélection (" + sel + ")", 'data-d9-a="arb-ok"', 1, !ok || !sel) + btn("Écarter la sélection (" + sel + ")", 'data-d9-a="arb-non"', 0, !ok || !sel) + '</div>';
-      h += '<p class="f188-mute" style="margin:0">Accepter fait l\'action comme si vous l\'aviez faite vous-même, en votre nom : un rappel part, un lettrage se fait, une écriture entre au brouillard (jamais validée).</p>';
+      var cochables = vue.filter(function (x) { return !s.arb[x.id] && !x.proposition; }).length;
+      h += '<div class="a9-act">' + btn("Tout cocher (" + cochables + ")", 'data-d9-a="tout"', 0, !okA || !cochables) + btn("Accepter la sélection (" + sel + ")", 'data-d9-a="arb-ok"', 1, !okA || !sel) + btn("Écarter la sélection (" + sel + ")", 'data-d9-a="arb-non"', 0, !okA || !sel) + '</div>';
+      h += '<p class="f188-mute" style="margin:0">Accepter fait l\'action comme si vous l\'aviez faite vous-même, en votre nom, dans la limite de vos propres droits sur le dossier : un rappel part, un lettrage se fait, une écriture entre au brouillard (jamais validée).</p>';
     } else if (s.o === "automatisations") {
       h += '<p class="f188-mute" style="margin:0">Une automatisation se compose dans une liste fermée (quand, si, alors) : aucune formule libre. Toute règle neuve commence en « suggestion » ou « à valider » ; « seule, sous mandat » se choisit ensuite, si le type d\'action le permet et qu\'un mandat la couvre. Un mode se baisse toujours, ne s\'élève jamais sans ce contrôle.</p>';
       h += table([{ t: "Automatisation" }, { t: "Quand" }, { t: "Mode" }, { t: "Dernier passage" }, { t: "", nolab: 1 }], A.regles.map(function (r) {
@@ -51261,13 +51382,16 @@
   function geste192(s, a, id) {
     if (a === "variante") {
       s.v = id; s.coupe = id === "coupe" ? { par: A.interrupteur.coupePar, le: A.interrupteur.coupeLe } : null; s.revoque = {}; s.annule = {}; s.sel = {}; s.arb = {}; s.arbMsg = null; s.modes = {}; s.nouveaux = []; s.confirmRev = null;
-      s.form = id === "nouveau" ? { type: "lettrer", dos: { "Ets Kossi Distribution": true, "Menuiserie Togblé": true }, plafond: "6 000 000", unite: "", fin: "2027-06-30", msg: null } : null;
-      s.o = id === "nouveau" ? "mandats" : (id === "coupe" ? "automatisations" : s.o);
-      if (id === "nouveau") geste192(s, "delivrer");
+      s.sansAutorite = id === "autorite"; s.confirmMarche = null; s.remis = null;
+      s.form = id === "nouveau" || id === "autorite" ? { type: "lettrer", dos: { "Ets Kossi Distribution": true, "Menuiserie Togblé": true }, plafond: "2 000 000", unite: "", fin: "2027-06-30", msg: null } : null;
+      s.o = s.form ? "mandats" : (id === "coupe" ? "automatisations" : s.o);
+      if (s.form) geste192(s, "delivrer");
       compte192(s); return;
     }
-    if (a === "couper") { s.coupe = { par: moi(), le: maintenant() }; return; }
-    if (a === "marche") { s.coupe = null; return; }
+    if (a === "couper") { s.coupe = { par: moi(), le: maintenant() }; s.remis = null; s.confirmMarche = null; return; }
+    if (a === "marche") { s.confirmMarche = true; return; }
+    if (a === "marche-non") { s.confirmMarche = null; return; }
+    if (a === "marche-ok") { s.remis = { par: moi(), le: maintenant() }; s.coupe = null; s.confirmMarche = null; return; }
     if (a === "nouveau") { s.o = "mandats"; s.form = { type: "lettrer", dos: {}, plafond: "", unite: "", fin: "", msg: null }; return; }
     if (a === "form-non") { s.form = null; return; }
     if (a === "fType") { s.form.type = id; return; }
@@ -51279,7 +51403,9 @@
       var Fm = s.form, n = +String(Fm.plafond).replace(/\D/g, ""), u = +String(Fm.unite).replace(/\D/g, "") || null, dos = Object.keys(Fm.dos);
       if (!dos.length) { Fm.msg = ["Choisissez au moins un dossier.", "Un mandat sans périmètre n'autorise rien. Rien n'a été délivré."]; return; }
       if (!n) { Fm.msg = ["Indiquez le plafond du mois, en francs CFA.", "Un mandat sans plafond n'est pas délivré. Rien n'a été délivré."]; return; }
-      if (n > A.autorite["Awa Diallo"]) { Fm.msg = ["Votre propre plafond de signature est de " + F(A.autorite["Awa Diallo"]) + " par mois : vous ne pouvez pas déléguer " + F(n) + ".", "Rien n'a été délivré. Baissez le plafond, ou demandez à un associé qui a cette autorité."]; return; }
+      var au = aut(s), dl = delegue(s);
+      if (!au) { Fm.msg = ["Aucun plafond de délégation n'est fixé pour vous : demandez au titulaire du cabinet.", "Rien n'a été délivré."]; return; }
+      if (n > au.plafond - dl) { Fm.msg = ["Vous avez déjà délégué " + F(dl) + " sur " + F(au.plafond) + " : il vous reste " + F(au.plafond - dl) + ".", "Rien n'a été délivré. Baissez le plafond du mois à " + F(au.plafond - dl) + " au plus, ou révoquez d'abord un mandat."]; return; }
       if (!Fm.fin || Fm.fin <= D.auj || Fm.fin > "2027-12-16") { Fm.msg = ["La date de fin doit venir après aujourd'hui, à douze mois au plus.", "Rien n'a été délivré."]; return; }
       s.nouveaux.unshift({ id: "m-n" + s.nouveaux.length, nom: TYP[Fm.type].nom, type: Fm.type, perimetre: dos, plafondMois: n, plafondUnite: u, jusquau: Fm.fin, delivrePar: moi(), delivreLe: D.auj, statut: "ACTIF", consomme: 0, reste: n, pct: 0 });
       s.form = null; return;
@@ -51287,12 +51413,19 @@
     if (a === "revoquer") { s.confirmRev = id; return; }
     if (a === "revoquer-non") { s.confirmRev = null; return; }
     if (a === "revoquer-ok") { s.revoque[id] = { par: moi(), le: maintenant() }; s.confirmRev = null; return; }
-    if (a === "annuler-x") { s.annule[id] = { par: moi(), le: maintenant() }; return; }
+    if (a === "annuler-x") { if (droit192(s)) s.annule[id] = { par: moi(), le: maintenant() }; return; }
+    if (a === "arb1-ok" || a === "arb1-non") {
+      if (!droitArb(s)) return;
+      s.arb[id] = { statut: a === "arb1-ok" ? "ACCEPTEE" : "ECARTEE", par: moi(), le: maintenant(), seul: true };
+      s.arbMsg = a === "arb1-ok" ? ["Élément accepté, en votre nom.", "Il est au journal, avec votre nom et l'heure."] : ["Élément écarté.", "Rien n'a été fait."];
+      compte192(s); return;
+    }
     if (a === "sel") { if (id.charAt(0) === "!") delete s.sel[id.slice(1)]; else s.sel[id] = true; return; }
-    if (a === "tout") { A.arbitrage.forEach(function (x) { if (!s.arb[x.id]) s.sel[x.id] = true; }); return; }
+    if (a === "tout") { arbVue().forEach(function (x) { if (!s.arb[x.id] && !x.proposition) s.sel[x.id] = true; }); return; }
     if (a === "arb-ok" || a === "arb-non") {
       var le = maintenant(), n2 = 0;
-      A.arbitrage.forEach(function (x) { if (s.sel[x.id] && !s.arb[x.id]) { s.arb[x.id] = { statut: a === "arb-ok" ? "ACCEPTEE" : "ECARTEE", par: moi(), le: le }; n2 += 1; } });
+      if (!droitArb(s)) return;
+      arbVue().slice(0, A.borne.max).forEach(function (x) { if (s.sel[x.id] && !s.arb[x.id] && !x.proposition && n2 < A.borne.defaut) { s.arb[x.id] = { statut: a === "arb-ok" ? "ACCEPTEE" : "ECARTEE", par: moi(), le: le }; n2 += 1; } });
       s.sel = {};
       s.arbMsg = a === "arb-ok" ? [n2 + " élément" + (n2 > 1 ? "s acceptés" : " accepté") + ", en votre nom.", "Chacun est au journal, avec votre nom et l'heure."] : [n2 + " élément" + (n2 > 1 ? "s écartés" : " écarté") + ".", "Rien n'a été fait ; la règle repassera au prochain déclenchement."];
       compte192(s); return;
@@ -51305,12 +51438,19 @@
     n.textContent = k; n.hidden = !k;
   }
 
-  bloc("bro", rendu191, { v: "servie", o: "brouillard", dec: {}, edit: null, mode: null, motif: null, val: {}, msg: null, res: null, confirm: null, prevenu: null }, geste191, apres191);
-  bloc("agents", rendu192, { v: "servie", o: "mandats", coupe: null, revoque: {}, annule: {}, sel: {}, arb: {}, arbMsg: null, modes: {}, nouveaux: [], form: null, confirmRev: null }, geste192, compte192);
+  bloc("bro", rendu191, { v: "servie", o: "brouillard", dec: {}, b: {}, focus: null, edit: null, mode: null, motif: null, val: {}, msg: null, res: null, confirm: null, prevenu: null }, geste191, apres191);
+  bloc("agents", rendu192, { v: "servie", o: "mandats", coupe: null, revoque: {}, annule: {}, sel: {}, arb: {}, arbMsg: null, modes: {}, nouveaux: [], form: null, confirmRev: null, confirmMarche: null, remis: null, sansAutorite: false }, geste192, compte192);
 
   /* le brouillard de FE-171 change de comptabilité, le rôle change : on relit */
   document.addEventListener("click", function (ev) {
     if (ev.d9) return;
+    var vr = ev.target.closest && ev.target.closest("[data-d9-voir]");
+    if (vr) {
+      var B = BLOCS.bro, id = vr.getAttribute("data-d9-voir");
+      B.s.o = /^p-91[1-9]/.test(id) && I.lettrages.some(function (L) { return L.id === id; }) ? "lettrage" : "imputation"; B.s.focus = id; B.s.msg = null; B.s.confirm = null; dessine("bro");
+      var c = $('[data-d9="bro"] [data-d9-prop="' + id + '"]'); if (c && c.scrollIntoView) c.scrollIntoView({ block: "center" });
+      return;
+    }
     if (ev.target.closest("#roleSeg [data-role]")) setTimeout(function () { dessine("bro"); dessine("agents"); }, 0);
     else if (ev.target.closest('[data-atl-panel="brouillard"]')) setTimeout(function () { dessine("bro"); }, 0);
   });
@@ -51318,7 +51458,7 @@
 
   /* window.__lot9d.verifier() : [] si tout tient */
   function verifier() {
-    var bad = [], s = { v: "servie", o: "imputation", dec: {}, val: {}, edit: null };
+    var bad = [], s = { v: "servie", o: "imputation", dec: {}, b: {}, val: {}, edit: null };
     var div = document.createElement("div");
     div.innerHTML = rendu191(s);
     $$("[data-d9-prop]", div).forEach(function (c) { if (!$(".a9-prov", c)) bad.push("proposition sans provenance : " + c.dataset.d9Prop); });
@@ -51333,13 +51473,37 @@
       if (m) bad.push("code à l'écran (" + ["imputation", "lettrage", "agents"][i] + ") : " + m[0]);
     });
     A.mandats.forEach(function (m) { if (m.statut === "ACTIF" && t3.indexOf(F(m.consomme) + " engagés") < 0) bad.push("consommation du mandat non affichée : " + m.nom); });
-    if ((t3.match(/sous le mandat d'/g) || []).length !== A.executions.length) bad.push("une exécution ne cite pas son mandat");
+    if ((t3.match(/sous le mandat d'/g) || []).length !== execsVues().length) bad.push("une exécution ne cite pas son mandat");
     var nav = $('.nav-item[data-page="agents"] .count');
-    if (nav && +nav.textContent !== A.arbitrage.length && BLOCS.agents.s.v === "servie" && !Object.keys(BLOCS.agents.s.arb).length) bad.push("le menu ne compte pas la file d'arbitrage");
+    if (nav && +nav.textContent !== arbVue().length && BLOCS.agents.s.v === "servie" && !Object.keys(BLOCS.agents.s.arb).length) bad.push("le menu ne compte pas la file d'arbitrage");
+    /* une seule histoire : ce que l'agent a lettré, ou ce qui attend l'arbitrage, n'est pas proposé par FE-191 */
+    var K = {};
+    I.ecritures.forEach(function (e) { e.cles.forEach(function (k) { K[k] = 1; }); }); I.lettrages.forEach(function (L) { L.cles.forEach(function (k) { K[k] = 1; }); });
+    A.executions.forEach(function (e) { if (e.resultat === "FAITE" && !e.annulee && MAN[e.mandat].type === "lettrer") e.cles.forEach(function (k) { if (K[k]) bad.push("FE-191 propose ce que l'agent a déjà lettré : " + k); }); });
+    A.arbitrage.forEach(function (x) { (x.cles || []).forEach(function (k) { if (K[k]) bad.push("FE-191 et la file d'arbitrage portent la même pièce : " + k); }); });
+    A.mandats.forEach(function (m) { if (m.type === "frais" && m.perimetre.indexOf(I.dossier) >= 0) bad.push("frais bancaires d'Ets Kossi : déjà proposés par la règle n° 3 dans FE-191"); });
+    /* les écritures de FE-191 sont dans la liste de FE-171, au compte d'attente, marquées */
+    var s0 = { v: "servie", dec: {}, b: {} }, B0 = BLOCS.bro.s; BLOCS.bro.s = s0; var g0 = brouillard(); BLOCS.bro.s = B0;
+    if (g0.length !== I.ecritures.length) bad.push("FE-171 ne reçoit pas les " + I.ecritures.length + " écritures de FE-191");
+    g0.forEach(function (e) {
+      if (i471(e.lignes) < 0) bad.push(e.lib + " : pas au compte d'attente avant décision");
+      if (e.o.prop && !e.marque) bad.push(e.lib + " : sans marque dans le brouillard");
+      var dt = 0, ct = 0; e.lignes.forEach(function (l) { dt += l.debit; ct += l.credit; }); if (dt !== ct || dt !== e.o.montant) bad.push(e.lib + " : écriture d'attente déséquilibrée");
+    });
+    I.ecritures.forEach(function (e) { if (e.prop) { var x0 = { statut: "ACCEPTEE" }, L0 = lignesRet(e.prop, x0), dt = 0, ct = 0; L0.forEach(function (l) { dt += l.debit; ct += l.credit; }); if (dt !== ct || i471(L0) >= 0) bad.push(e.lib + " : la proposition acceptée ne sort pas du compte d'attente"); } });
+    /* l'autorité de délégation : le reste délégable affiché est le calcul du cumul */
+    var au = A.autorite["Awa Diallo"]; if (au && au.plafond - A.delegue !== A.resteDelegable) bad.push("reste délégable faux");
+    if (A.arbitrage.filter(function (x) { return x.proposition; }).length !== 1) bad.push("la file d'arbitrage n'a pas sa proposition de l'assistant");
     var r = $("[data-bro-root]"), sb = BLOCS.bro.s;
     if (r && r.hidden !== !(sb.o === "brouillard" || sb.v === "indisponible" || sb.v === "horsligne" || sb.v === "chargement")) bad.push("le brouillard de FE-171 n'est pas montré quand il le faut");
     return bad;
   }
-  window.__lot9d = { D: D, verifier: verifier, etat: function (nom, v, o) { var B = BLOCS[nom]; if (!B) return; B.geste(B.s, "variante", v || B.s.v); if (o) B.s.o = o; dessine(nom); } };
+  window.__lot9d = { D: D, verifier: verifier, etat: function (nom, v, o) { var B = BLOCS[nom]; if (!B) return; B.geste(B.s, "variante", v || B.s.v); if (o) B.s.o = o; dessine(nom); }, geste: function (nom, a, id) { var B = BLOCS[nom]; if (!B) return; B.geste(B.s, a, id); dessine(nom); },
+    /* la porte de FE-171 vers les écritures de FE-191 */
+    brouillard: brouillard,
+    valider: function (o, q, d0) { majB(o, { val: { par: q, le: quand(d0) } }); dessine("bro"); },
+    reimputer: function (o, i, cpt, q, d0) { majB(o, { cpt: cpt, i: i, cptPar: q, cptLe: quand(d0), phrase: null, etat: null }); dessine("bro"); },
+    retirer: function (o, q, d0) { majB(o, { retiree: { par: q, le: quand(d0) }, phrase: null, etat: null }); dessine("bro"); } };
+  try { if (window.__lot8d171 && window.__lot8d171.rend) window.__lot8d171.rend(); } catch (x) { /* le brouillard de FE-171 n'est pas là */ }
 })();
 </script>

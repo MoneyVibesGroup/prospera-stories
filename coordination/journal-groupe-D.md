@@ -710,6 +710,18 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 - **→ B (2026-12-16, 1279 → 1281) : capacités dans `prospera-ia-service` `src/modules/ia/capacites/` — prêt de ce dossier demandé (ou capacités écrites par B) — ouverte.**
 - **→ B (2026-12-16) : passation limitée de `prospera-comptabilite-service` pour 1279 et 1280, prise par D, rendue à leur fusion — information.**
+- **→ A (2026-12-16, FE-191, écart) : l'en-tête de l'Atelier écrit « Dossier : Ets Kossi Distribution · exercice 2024 »
+  en dur** (code commun de l'Atelier), alors que le brouillard et les propositions de FE-191 sont de décembre 2026 :
+  l'en-tête doit suivre l'exercice des données de la vue. Non touché par D. Ouverte, non bloquante.
+- **→ B et D (2026-12-16, FE-192, D-192-2 tranchée par Fable) : les types sous mandat (lettrer, inscrire au brouillard)
+  sont à déclarer au référentiel des types d'action dans une autre catégorie que `JURIDIQUE_OU_FINANCIER`**, sinon
+  `TYPE_NON_AUTONOMISABLE` les refuse. Ouverte, à servir avec STORY-1281 / 1282.
+- **→ D (2026-12-16, note pour STORY-1281, Q-D-57 tranchée par Fable)** : autorité de délégation par associé dans le
+  profil du cabinet, fixée par le titulaire sans valeur par défaut, en cumul (somme des plafonds mensuels des mandats
+  actifs), refus nommés (« Aucun plafond de délégation n'est fixé pour vous… », « Vous avez déjà délégué X F sur Y F… »),
+  retombée en « à valider » des mandats en excédent si elle baisse (notifiée), trace « par Prénom Nom, le … » ;
+  exécutions et file filtrées par dossiers en charge pour un collaborateur (D-192-1) ; élément d'arbitrage issu d'une
+  proposition hors décision groupée (D-192-3). `frontend-stories/FE-192.md`.
 - **→ A (2026-12-16, FE-191, information) : FE-181 cite « Règle R-07 · SOTOCO → 601 » et « L-01 »**, absentes des
   règles numérotées de FE-170 (n° 1 → 9) ; FE-191 affiche « Règle n° k · … » de FE-170 : harmoniser l'étiquette dans
   FE-181 (ouverte, non bloquante).
@@ -2473,11 +2485,18 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Questions à l'utilisateur ou au PO
 
-- **Q-D-56 (2026-12-16, FE-191, choix par défaut appliqué) — accepter en lot les propositions « prêtes » du brouillard ?**
+- **Q-D-56 (2026-12-16, FE-191) — TRANCHÉE par Fable le 16/12 (arbitrage du PO délégué par l'utilisateur)** : le lot
+  reste dans FE-191 (homogène, non engageant, défaisable, servi par le serveur ; 25 au plus par geste ; aucun seuil de
+  confiance ; ouverture réelle après la garde de STORY-1248) ; FE-181 reste à l'unité (D-181-2 « hors champ »).
+  Question d'origine : accepter en lot les propositions « prêtes » du brouillard ?
   FE-181 a retenu « pas d'acceptation groupée en 1.0 » (D-181-2) ; le plan (§6.2, 1280 « acceptés en masse ») et FE-191
   la demandent. Défaut : le lot reste dans FE-191, borné aux « prêtes » servies, avec confirmation ; l'écriture reste au
   brouillard. `frontend-stories/FE-191.md`.
-- **Q-D-57 (2026-12-16, FE-192, choix par défaut appliqué) — d'où vient l'autorité de délégation d'un associé ?**
+- **Q-D-57 (2026-12-16, FE-192) — TRANCHÉE par Fable le 16/12** : paramètre par associé dans le profil du cabinet,
+  fixé par le titulaire sans défaut, en cumul ; règles complètes dans FE-192 et la note → D ci-dessus.
+  **Q-D-57 bis — à l'utilisateur** : la lettre de mission ou les conditions du cabinet doivent-elles mentionner qu'un
+  agent agit seul, sous mandat, sur le dossier d'un client ? Question d'origine : d'où vient l'autorité de délégation
+  d'un associé ?
   Défaut : un paramètre par associé dans le profil du cabinet (5 000 000 F par mois pour Awa Diallo dans la maquette).
   `frontend-stories/FE-192.md`.
 - **Q-D-55 (2026-12-08, STORY-1189, choix par défaut appliqué) — les paiements saisis par le dirigeant deviennent-ils
