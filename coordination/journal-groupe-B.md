@@ -949,6 +949,17 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   proposition n'a pas de champ « version du corpus » sur une source ; défaut sans changement : `sources[] = { type: "corpus-legal", ref:
   "CGI art. 221", extrait }` et la version figée dans `provenance.versionParametres`. PR de code en `code` jusqu'à 1248 (arbitrage du 16/12,
   point 1). Fiche : `stories/STORY-1249.md`.
+- **2026-12-17, STORY-1276 (poste 2) : l'aide au contrôle fiscal, AUCUN contrat de plateforme, aucune route, aucun fait, aucun manifeste, aucun code.**
+  `prospera-ia-service`, module propre `src/modules/ia/controle-fiscal/` (`ServiceControleFiscal`, `ModuleControleFiscal`, fiche fabriquée
+  `ficheControleFiscal(service)`) ; référentiels copiés à l'octet dans `src/vendor/procedure-controle-fiscal/` (procédure de contrôle, sanctions,
+  paquet fiscal ; `ORIGINE.json`). Capacité `fiscal/controle-fiscal@1`, `REGLE`, `ANALYSE`, N0, `NON_ENGAGEANT`, `effets: []`, par le port unique ;
+  **non inscrite** (`capacitesServies` et `capacites/**` intacts). Forme de `contenu` propre à la capacité : `echeances[]`, `points[]` (articles
+  `RESOLUE` | `NON_RESOLUE`, pièces manquantes), `constats[]` (`REPRISE_PRESCRITE`, `MAJORATION_SANS_QUALIFICATION`, `MAJORATION_HORS_TEXTE`,
+  `MAJORATION_MAL_CALCULEE`, `PENALITE_RETARD_MAL_CALCULEE`, `TAUX_HORS_TEXTE`, `CALCUL_DES_DROITS_INCOHERENT`, `DUREE_VERIFICATION_DEPASSEE`),
+  `indisponibles[]`. **⚠ Commun** : `ia.module.ts` ne reçoit que l'import de `ModuleControleFiscal` (une ligne). **→ B (1248)** : inscrire
+  `ficheControleFiscal(service)` au pack cabinet (état publié requis). **→ A (FE-193)** : le type du contrôle et le délai qui en découle sont
+  servis (`controle.delaiReponseJours`) ; aucune date tant que le type n'est pas précisé. PR de code empilée sur #5 (base `MNV-1249`), en `code`.
+  Fiche : `stories/STORY-1276.md`.
 
 
 ## Questions à l'utilisateur ou au PO
@@ -967,6 +978,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `corpus-legal-tg@2025.2` en `VALIDE`. **Q-PO-1249-2** : le corpus passe-t-il au catalogue (`ReferentielVersion`) ? Défaut : copie épinglée
   pour 1.0, publication au lot 10. **Q-PO-1249-3** : les 5 articles LPF abrogés et les « bis/ter » : aucun texte recopié à la main, une
   nouvelle extraction les apportera. Détail : `stories/STORY-1249.md`.
+- **[OUVERTE, 17/12, STORY-1276 (poste 2)] Q-PO-1276-1 : la pénalité de l'art. 115 se lit-elle 10 % + 1 % × (mois − 1) ou 10 % + 1 % × mois ?**
+  Défaut : on ne repère que l'excédent aux deux lectures. **Q-PO-1276-2** : délais calendaires, jours fériés togolais ? Défaut : calendaires,
+  report hors samedi et dimanche, fériés ignorés et dit. **Q-PO-1276-3** : qui valide les règles de contrôle fiscal ? Défaut : repères « à valider
+  par un fiscaliste ». **Q-PO-1276-4** : point de départ de la durée de l'art. 233 ? Défaut : la date d'intervention, avec réserves.
+  **Q-PO-1276-5** : contrôle « partiel » et « sur pièces » sans code au référentiel ? Défaut : `CONTROLE_BUREAU` et `controle.partiel`.
+  Détail : `stories/STORY-1276.md`.
 
 - **[OUVERTE, 16/12, demande « ak »] Faire valider par un juriste que la signature du registre des donateurs par le cabinet, sur
   mandat du représentant légal, satisfait l'art. 17 du SYCEBNL.** Choix retenu par défaut : le cabinet signe (`CAB_ASSOCIE`),
