@@ -215,13 +215,15 @@ reserved_ranges:
       #221 (dev 70c1893), fusionnée sans CI GitHub sur preuves locales. Ouvert : poste soldé en N absent du bilan
       (comparatif et variation TFT perdus, tous référentiels). Débloque 1233, 1234, 1237, FE-180.
   - range: "STORY-1233"
-    status: "ready-for-dev"
+    status: "done"
     owner: "Groupe C, lot 9 n° 11 (EPIC-284, 5 pts) — SMT des EBNL : balance-service lève le refus SYCEBNL-SMT (plan SYCEBNL, cahiers ouverts) ; bilan-service projette dossier.axes.decides, applique la règle de taille de l'art. 6 (D-L9-3) et l'affiche (LiasseDto.systemeEbnl), sert le paquet d'états etats-sycebnl-smt@1.0 (bilan, compte de résultat, notes 1 à 5 dont le journal de trésorerie)"
     source_doc: "prospera-stories/stories/STORY-1233.md"
     reserved_on: "2026-12-08"
     note: >-
       Fiche écrite avant le code le 2026-12-15. D-1233-1 → 8 ; Q-PO-1233-1 (table des ressources de l'art. 6) et
-      Q-PO-1233-2 (la bascule sert le système normal en le disant), défauts appliqués.
+      Q-PO-1233-2 (la bascule sert le système normal en le disant), défauts appliqués. DONE le 2026-12-16 :
+      balance-service #212 (dev b3fd9e3) et bilan-service #223 (dev 1f39842), fusionnées sans CI GitHub sur preuves
+      locales. Débloque FE-180 (SMT à l'écran), 1237, 1238.
   - range: "STORY-1235"
     status: "done"
     owner: "Groupe C, lot 9 n° 13 (EPIC-285, 5 pts, R3) — registre des donateurs SYCEBNL (art. 17) : module ebnl de bilan-service (D-L9-4), écritures numérotées sans trou, signature du représentant légal sous le droit registre-donateurs:signer et chaîne d'empreintes, rapprochement informatif avec le poste RC (1232), export PDF et XLSX ; → B le droit dans auth-service"
