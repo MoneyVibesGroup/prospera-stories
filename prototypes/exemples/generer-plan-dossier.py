@@ -31,7 +31,8 @@ sys.dont_write_bytecode = True
 ICI = os.path.dirname(os.path.abspath(__file__))
 
 # ───────────── Le plan d'Ets Kossi Distribution : l'union des comptes que ses écrans emploient ─────────────
-# (numéro, libellé). 605900 est un compte du dossier désactivé (FE-149) : il reste au plan mais n'est plus proposé.
+# (numéro, libellé). 6041, 6052, 6053, 6055 : libellés LUS au plan publié syscohada-revise@2.5 (src/plan-propre/plans-publies.json de la
+# comptabilité, 16/12) ; ils étaient inventés. 605900 est un compte du dossier désactivé (FE-149) : il reste au plan mais n'est plus proposé.
 PLAN_KOSSI = [
     ('191', 'Provisions pour litiges'),
     ('1981', 'Provisions pour amendes et pénalités'),
@@ -75,12 +76,12 @@ PLAN_KOSSI = [
     ('585', 'Virements internes'),
     ('601', 'Achats de marchandises'),
     ('601100', 'Achats de marchandises locales'),
-    ('6041', 'Achats stockés de fournitures consommables'),
+    ('6041', 'Matières consommables'),
     ('605', 'Autres achats'),
-    ('6052', 'Fournitures non stockables (eau, énergie)'),
-    ('6053', 'Fournitures non stockables (gaz)'),
+    ('6052', 'Fournitures non stockables - Electricité'),
+    ('6053', 'Fournitures non stockables – Autres énergies'),
     ('605900', 'Autres achats'),
-    ('6055', 'Autres achats'),
+    ('6055', 'Fournitures de bureau non stockables'),
     ('611', 'Transports sur achats'),
     ('616', "Primes d'assurance"),
     ('622300', 'Loyer boutique Bè'),
