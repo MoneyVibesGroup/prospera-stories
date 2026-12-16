@@ -730,6 +730,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-16, STORY-1278 (poste 2, lot 10 n° 12) — `auth-service`, le rôle métier effectif, annoncé AVANT le code.** Par ajout, rien de renommé. `GET /users` et `GET /admin/organizations/{id}` rendent déjà `roleMetier` (STORY-942, inchangés). Neuf : `PATCH /users/{id}` rend aussi `roleMetier` (`{ code, libelle, origine: ATTRIBUE | PAR_DEFAUT, droits[] }` ou `null`), parce que changer `role` change le rôle par défaut ; le `libelle` d'un rôle du socle n'est plus `null` quand la ligne manque en base (repli sur `TENANT_SYSTEM_ROLES`). Pas de `GET /users/{id}`, `POST /users` inchangé (D-1278-3, 4). Cliché `openapi.json` d'auth mis à jour. **Pour A** : FE-115 lit `roleMetier` (code, libellé, origine, droits) et ne déduit rien de `role` ; types à régénérer. Fiche : `stories/STORY-1278.md`.
+
 - **2026-12-16, demande « ak » de C (STORY-1235) et arbitrage du PO du 16/12 (point 4) — `auth-service`, annoncé AVANT les fusions.**
   (1) Deux codes de plus dans le catalogue de TENANT du jeton (`perms[]`, 27 codes) : `registre-donateurs:signer` (lu par
   `bilan-service` #222) et `ia:registre:lire` (lu par `prospera-ia-service`) ; `registre-donateurs:signer` va à `CAB_ASSOCIE` seul
