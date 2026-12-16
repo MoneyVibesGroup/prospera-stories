@@ -4,6 +4,10 @@
 
 ## État
 
+- **STORY-1236 (lot 9 n° 14, EPIC-285, 5 pts) — en cours depuis le 16/12** : les obligations fiscales des EBNL au Togo
+  et le **report des échéances au premier jour ouvrable** (LPF Art. 5 et 19, arbitrage de Fable du 16/12) dans le
+  calcul commun de fiscal-service. Fiche `stories/STORY-1236.md` (ready-for-dev) ; `prospera-fiscal-service`, branche
+  `story/1236-ebnl-echeances`. Contrat annoncé (« ⚠ Contrats ») ; Q-PO-1236-1 → 6 (défauts appliqués) ; → B, → A.
 - **STORY-1235 (lot 9 n° 13, EPIC-285, 5 pts) — DONE le 16/12 : bilan-service #222, `dev` `5e28873`** (docs #1459 et
   #1465). Le registre des donateurs des EBNL (art. 17) : module `ebnl`, écritures numérotées sans trou, signature du
   représentant légal et chaîne d'empreintes, rapprochement informatif avec le poste RC, export PDF et XLSX (« ⚠ Contrats »).
@@ -325,6 +329,16 @@ seulement.
   l'a fait) et demande à D toute modification, ici.
 
 ## Demandes aux autres groupes
+
+- **→ B (2026-12-16, STORY-1236) : le droit de la plateforme `jours-feries:publier`** dans auth-service (donné à
+  `PLATFORM_ADMIN`, comme `referentiel-social:publier`), sa recopie dans `permission.enum.ts` du catalogue et le relais
+  du BFF `admin-panel` vers `/api/v1/admin/referentiels/jours-feries/{pays}/{annee}` de fiscal-service (`GET`,
+  `POST …/versions`). Lire = `catalog:read` ou ce droit. Sans lui, aucun jour férié n'est publié : seuls les week-ends
+  sont reportés, et les réponses le disent. — ouverte
+- **→ A (2026-12-16, STORY-1236) : FE-094 lit `echeanceOuvrable`** (date légale, date effective, motif, articles,
+  `samediAConfirmer`, `joursFeries[].publies`) sur `GET /api/v1/echeances` et les obligations ; **et l'écran de la
+  console qui publie les jours fériés du Togo par année, avec leur source** (une story AP à créer par A, sur les deux
+  routes ci-dessus). Prévenu à la fusion par la session principale de C. — ouverte
 
 - **→ B (2026-12-15, STORY-1235) : le droit d'organisation `registre-donateurs:signer` dans auth-service** — porté dans
   `perms[]`, donné par l'administrateur de l'organisation au compte du représentant légal d'un dossier EBNL (la
@@ -818,6 +832,19 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-16, STORY-1236 (lot 9 n° 14, EPIC-285) — `prospera-fiscal-service`, annoncé AVANT le code.** Objet commun
+  `echeanceOuvrable` = `{ dateLegale, dateEffective, reportee, motif, joursFeries }` ; `motif` = `null` ou
+  `{ code: 'JOUR_NON_OUVRABLE', joursNonOuvrables: [{ date, raison: SAMEDI|DIMANCHE|JOUR_FERIE, libelle }],
+  articles: ['LPF Art. 5', 'LPF Art. 19'], samediAConfirmer }` ; `joursFeries` = `[{ annee, publies, version }]`.
+  **Additif** sur les lignes de `GET /api/v1/echeances`, `GET /api/v1/obligations/calendrier` et
+  `GET /api/v1/exercices/{id}/obligations`. **Sens changé** : `date` (`/echeances`) et `echeanceLegale` (obligations)
+  sont la date **effective** (report de l'art. 5 compris) ; la date du texte est `echeanceOuvrable.dateLegale`.
+  **Routes neuves** : `GET` et `POST …/versions` sous `/api/v1/admin/referentiels/jours-feries/{pays}/{annee}` (droits
+  `catalog:read`, `jours-feries:publier`) ; `GET /api/v1/dossiers/{dossierId}/ebnl/obligations-fiscales?exerciceId=`.
+  Refus neufs : `422 PAYS_SANS_REGLE_DE_REPORT`, `422 JOURS_FERIES_INVALIDES`, `409 CONFLIT_CONCURRENT`,
+  `409 OBLIGATIONS_HORS_EBNL`, `409 OBLIGATIONS_EBNL_PAYS_NON_COUVERT`, `403 DROIT_INSUFFISANT`. Collection neuve
+  `jours_feries_publies` (référentiel de la plateforme). Aucun topic, aucun paquet publié ne change. Fiche :
+  `stories/STORY-1236.md`. **→ B** : le droit (« Demandes »). **→ A** : FE-094 et l'écran de la console.
 - **2026-12-15, STORY-1233 (lot 9 n° 11, EPIC-284) — `balance-service` et `bilan-service`, annoncé AVANT le code.**
   `balance-service` : un dossier `EBNL` décidé `SMT` n'est plus refusé (`SYSTEME_COMPTABLE_INDETERMINE` / `SYCEBNL-SMT`
   ne sort plus) ; ses balances, saisies ou agrégées des cahiers, portent le tag `SYCEBNL`. Ni route, ni champ, ni topic.
@@ -957,6 +984,14 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-16 — STORY-1236 : obligations fiscales des EBNL et report des échéances.** **Choix par défaut
+  appliqués** : **Q-PO-1236-1** — pas de paquet fiscal `fiscal-tg-ebnl` en 1.0 : une route de lecture et un référentiel
+  sourcé (extraits mot pour mot du LPF) dans fiscal-service. **Q-PO-1236-2** — IS, TVA et taxe professionnelle des EBNL
+  ne sont pas servis comme obligations : « à confirmer par le fiscaliste », avec les articles lus (CGI Art. 92, 93,
+  112). **Q-PO-1236-3** — la date de déclaration suit le système décidé par dossier-service (pas celui appliqué par
+  bilan-service après l'art. 6). **Q-PO-1236-4** — un exercice qui ne clôt pas au 31/12 : déclaration `INDETERMINABLE`
+  avec son motif. **Q-PO-1236-5** — pas de migration des obligations déjà dérivées : le report vient à la prochaine
+  dérivation ou à la publication des jours fériés de leur année. **Q-PO-1236-6** — aucune règle de report hors du Togo.
 - **❓ 2026-12-15 — STORY-1233 : quelles ressources pour la règle de l'art. 6 ?** L'acte nomme cinq ressources sans
   comptes. **Choix par défaut appliqué (Q-PO-1233-1)** : la table de D-1233-4 (produits de classe 7 et 8, hausse des
   fonds `10x`, `14`, `16x`), à valider par un expert ; total N-1 lu sur les produits seuls (minorant) ; hors franc CFA,

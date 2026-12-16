@@ -235,6 +235,14 @@ reserved_ranges:
       déclarable absente, adresseElectroniqueAbsente). DONE le 2026-12-16 : bilan-service #222 (dev 5e28873), fusionnée
       sans CI GitHub sur preuves locales ; refus en plus 409 RAPPROCHEMENT_SANS_PERIODE ; export C13 à neuf objets.
       → B ouverte : le droit registre-donateurs:signer dans auth-service. Débloque 1236, FE-180 (registre), 1237.
+  - range: "STORY-1236"
+    status: "ready-for-dev"
+    owner: "Groupe C, lot 9 n° 14 (EPIC-285, 5 pts, R1) — obligations fiscales des EBNL au Togo (route de lecture, référentiel sourcé LPF Art. 22, 23, 26, 27, 49, 50, 99) et report des échéances au premier jour ouvrable (LPF Art. 5 et 19, arbitrage de Fable du 16/12) dans le calcul commun de fiscal-service : echeanceOuvrable (date légale, date effective, motif), jours fériés du Togo publiés par année par la console"
+    source_doc: "prospera-stories/stories/STORY-1236.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      Fiche écrite avant le code le 2026-12-16. D-1236-1 → 6 ; Q-PO-1236-1 → 6, défauts appliqués. → B le droit
+      jours-feries:publier (auth, catalogue, BFF) ; → A FE-094 lit echeanceOuvrable, écran de la console des jours fériés.
   - range: "STORY-1265"
     status: "done"
     owner: "Groupe C, lot 9 n° 7 (EPIC-266, 3 pts, R4) — les exigences des banques publiées par la console : bilan-service sert la route de AP-50 (brouillon, publication datée et sourcée, différences, relecture) sous /api/v1/admin/referentiels/exigences-bancaires-uemoa ; le dossier lit la version en vigueur par le port de STORY-1085"
