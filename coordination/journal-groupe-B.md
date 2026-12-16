@@ -5,6 +5,9 @@
 
 ## État
 
+- 🖥 **poste 2 : STORY-1249 en cours (16/12)** : l'ancrage légal : corpus CGI et LPF versionné, index, citation résolue (EPIC-099, R2), `prospera-ia-service (module propre ; fusion après 1248)`.
+  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
+  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1278 — **code** : auth PR #77, à intégrer par le poste 1. Le rôle métier effectif dans la réponse des membres (ticket de FE-115, arbitrage du 16/12 point 24) : `PATCH /users/{id}` rend `roleMetier`, libellé du socle de repli (la liste et la console l'avaient depuis 942). Reste à prouver ici : `docker compose up` d'auth, les quatre suites Kafka (binding natif absent sur le poste 2), e2e sur vrai MongoDB, rebase.
   Prise par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`), PR non fusionnée. Suivi : `coordination/journal-poste-2.md`.
   → A : FE-115 peut lire le rôle effectif (`roleMetier` : code, libellé, origine, droits ; contrat dans « ⚠ Contrats » du 16/12) ; types à régénérer depuis le cliché d'auth une fois la PR #77 intégrée.
