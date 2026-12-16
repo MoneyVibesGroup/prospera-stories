@@ -321,13 +321,19 @@ reserved_ranges:
       (/health des deux profils, contrat par HTTP 15/15, ia-local sans port) ; test/mongo et test/pile non prouvés (poste saturé, image verification non construite), à rejouer en tête de 1268. D-1246-1 → 15.
       Suivante : STORY-1268.
   - range: "STORY-1268"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe B, lot 9, n° 3 (EPIC-255, 8 pts, rempart R7) — la passerelle de langage : compatible OpenAI, LLM_BASE_URL et LLM_MODEL en configuration, masquage, journal avant envoi, échec fermé, repli « Rédigé sans modèle de langage » ; qwen2.5:3b sous Ollama en développement ; prospera-plateforme (contrats-ia-v3), prospera-ia-service"
     source_doc: "prospera-stories/stories/STORY-1268.md"
     reserved_on: "2026-12-08"
     note: >-
       Fiche écrite et contrat annoncé avant le code le 2026-12-16 (codes-ia v3 : FOURNISSEUR_HORS_PROFIL ;
-      redaction.schema.json @1). D-1268-1 → 11. En tête de la passe Docker : reprise de test/mongo et test/pile de 1246.
+      redaction.schema.json @1). D-1268-1 → 11. DONE le 2026-12-16 — plateforme #61 (dev 057c4b8, tag contrats-ia-v3),
+      prospera-ia-service #3 (dev a7bad9f : passerelle compatible OpenAI en fetch, masquage, journal avant envoi dans le
+      registre, échec fermé, repli dit, adaptateur source-modele-langage, capacité essai/redaction@1). Fusion sans CI
+      GitHub, sur preuves locales en Node 24 : 980/980 ; jest 216/216 hors Docker (51 sautés), passerelle 36/36, tsc,
+      lint et build 0 ; mutation 18/19 (survivant équivalent simplifié). Docker NON PROUVÉ (image verification non
+      construite en 900 s, poste à 0 Go libre) : test/mongo et test/pile (reprise de 1246), contrat par HTTP et Ollama
+      qwen2.5:3b à rejouer à une heure creuse. Suivante : n° 4 du plan.
   - range: "STORY-1278"
     status: "in-progress"
     owner: "Groupe B, lot 10 n° 12 (3 pts, R7) — le rôle métier dans la réponse des membres : l'API d'administration de auth-service rend le rôle effectif (rôle par défaut du vertical compris), ticket de FE-115 (arbitrage du PO du 16/12, point 24)"

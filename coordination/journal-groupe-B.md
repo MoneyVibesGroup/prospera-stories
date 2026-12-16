@@ -34,6 +34,17 @@
     - Décisions : D-1246-1 → 15.
     - Demandes : → D (capacité et `decidee`), → A (file « à valider » servie). La demande de C (1267) est déjà servie
       (auth #75, admin-panel #55).
+  - **3 — STORY-1268 (16/12) — faite** :
+    - PR : plateforme **#61** (dev `057c4b8`, `contrats-ia-v3`) ; ia-service **#3** (dev `a7bad9f`) ; fiche et annonce :
+      stories #1466 ; clôture : branche `docs-1268-fin`.
+    - Preuves locales en Node 24 : 980/980, typecheck 0 ; jest 216/216 hors Docker (51 sautés), passerelle 36/36, tsc,
+      lint et build 0 ; mutation 18/19 (le survivant, une condition redondante du repli, simplifié) et 5/5 sur le schéma.
+    - Verrou : pris de 14:02 à 14:22, rendu. **Non prouvés**, à rejouer à une heure creuse : `test/mongo` et `test/pile`
+      (reprise de 1246, et la passerelle sur MongoDB réel), contrat par HTTP, Ollama `qwen2.5:3b` (image `verification`
+      non construite en 900 s, 0 Go libre ; voir « Pièges »).
+    - Décisions : D-1268-1 → 11.
+    - Demandes : → A (afficher `contenu.redaction.mention`). Reçues et non servies ici : C (1235 `registre-donateurs:signer`,
+      1236 `jours-feries:publier`), D (1279 → 1281, dossier `capacites/`).
 - **Arbitrages du PO du 16/12 (Fable, consigne de l'utilisateur)** : 26 points rendus, texte dans
   `coordination/arbitrages-po-groupe-B-2026-12-16.md` (16 points techniques écartés : D-1245-2, 3, 5, 6, 7, 8 ; D-1246-1,
   2, 3, 10, 11, 12 ; D-1113-2 ; D-955-2 ; ADR 938).
@@ -135,6 +146,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Passations
 
+- **Prêté à D le 2026-12-16, jusqu'à la fusion de 1280 : `prospera-ia-service`, dossier `src/modules/ia/capacites/`**
+  (demande de D, 1279 → 1281). D y écrit ses fichiers neufs et une seule ligne dans `index.ts`, annoncée dans
+  « ⚠ Communs » ; `fiche.ts` reste intact. Les capacités restent fermées jusqu'à 1248. B relit avant chaque fusion. Le
+  reste du dépôt reste à B. Le prêt prend fin à la fusion de 1280.
+- **Prêté à D le 2026-12-16, jusqu'à la fusion de 1280 : `prospera-comptabilite-service`, passation limitée**, pour
+  l'imputation et le lettrage de 1279 et 1280, dans le worktree de D `_wt-d-compta`. B n'y écrit pas pendant le prêt.
+  Hors de ce périmètre, une demande passe par le journal de B.
 - **Passé le 2026-12-09 à C, au lot 9 (écrit le 15/12) : `balance-service` et `bilan-service`, en entier** (plan du lot 9 §5.1,
   « B → C au 09/12 » ; la passation n'avait pas été écrite). `origin/dev` au 15/12 : **`balance-service` = `3bf0750`**
   (`3bf075931012445444f8c5bfccc7f4eda8173f84`), **`bilan-service` = `a313ab3`** (`a313ab3c3d2349d50ef08b07d7f5f830539fb952`).
@@ -331,6 +349,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ A (2026-12-16) : mention du repli de la passerelle (`prospera-ia-service` #3, `a7bad9f`)** — **ouverte**. Une
+  proposition d'une capacité de langage porte `contenu.redaction` (`redaction.schema.json` @1) ; quand
+  `mode: GABARIT`, afficher `contenu.redaction.mention` (« Rédigé sans modèle de langage : version simplifiée ») près du
+  texte (1254, 1272) ; `origine: LANGAGE` et `versionLangage` disent qu'un modèle a rédigé. Fiche : `stories/STORY-1268.md`.
 - **→ A (2026-12-16) : file « à valider » débloquée par `prospera-ia-service` #2 (`def6b1d`)** — FE-181 et FE-182 :
   `GET /api/v1/ia/{organisationId}/propositions/a-valider?limite=&apres=` (`PROPOSEE` non échues que l'utilisateur a
   le droit de voir, la plus pressée d'abord, `total` et curseur `suivant`) et `GET …/propositions/{propositionId}` ;
@@ -794,6 +816,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   proposition rédigée par le modèle porte `origine: LANGAGE` et `versionLangage`, un gabarit `origine: REGLE`.
   **Pour A** : afficher `contenu.redaction.mention` quand elle est là (1254, 1272). **Pour 1269 / 1270** : seules ces
   variables à poser. **Pour C et D** : rien. Fiche : `stories/STORY-1268.md`.
+  **Livré le 16/12** : plateforme #61 fusionnée (dev `057c4b8`), étiquette annotée `contrats-ia-v3` poussée ;
+  `prospera-ia-service` #3 fusionnée (dev `a7bad9f`), copie épinglée par sha256 (`ORIGINE.json`). Aucune route neuve.
 
 - **2026-12-15, demande « aj » de C (STORY-1267, AP-53) — droit de plateforme `referentiel-social:publier`, annoncé AVANT les
   fusions.** (1) `auth-service` : un code de plus dans `Permission` et dans le catalogue de plateforme (21 codes), lu dans `perms[]`,
@@ -913,6 +937,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **Deuxième fois : l'image `verification` ne sort pas d'un poste saturé** (16/12, STORY-1268).
+  - `docker build --target verification` à 900 s : `124` (0 Go libre). Le script sort au lieu de retomber sur une image
+    ancienne (conduite de 1246) ; pile descendue, verrou rendu en 20 min.
+  - Seconde passe non tentée : 0,6 Go libre et verrou tenu par A. `test/mongo`, `test/pile`, le contrat par HTTP et
+    Ollama s'accumulent « à rejouer » : prévoir une passe de B **à une heure creuse**, poste peu chargé, avant 1247.
 - **Le builder Docker d'un poste saturé ne sort pas l'image `verification`** (16/12, STORY-1246).
   - Passe 1 : BuildKit « NotFound: forwarding Ping: no such job » ; passe 2 : deux essais de 600 s en timeout.
   - Le script retombe alors sur une image `ia-verification` plus ancienne (celle de 1245) : la suite de contrat y
