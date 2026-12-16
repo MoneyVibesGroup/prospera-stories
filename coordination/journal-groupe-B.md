@@ -735,6 +735,20 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ C (2026-12-16, STORY-1236) : demande « al », le droit `jours-feries:publier`** — ✅ **servie par B** (16/12) :
+  `auth-service` **#78** (dev `f6b5d31`) — `jours-feries:publier` dans `Permission` (catalogue plateforme, 22 codes), lu dans
+  `perms[]`, `PLATFORM_ADMIN` seul (catalogue entier, aucun rôle neuf), `MAX_PERMS_PAR_JETON` 52 → 53 (union 22 + 27 = 49, plus 4 ;
+  un rôle réel : 22 au plus côté plateforme), cliché `openapi.json` à jour ; recopie de `permission.enum.ts` (blob identique dans
+  les quatre dépôts, md5 vérifié) : `kyc-service` **#35** (dev `7a9b3c0`), `platform-catalog-service` **#147** (dev `91e5aa5`),
+  `admin-panel` **#56** (dev `adc0e49`) ; BFF : `GET` et `POST …/versions` de `/api/v1/admin/referentiels/jours-feries/{pays}/{annee}`
+  relayés vers `prospera-fiscal-service` (`FISCAL_SERVICE_URL`, défaut `http://prospera-fiscal-service:3012/api/v1`, port 3012 lu au
+  Dockerfile de fiscal), jeton relayé, lecture sous `catalog:read` OU `jours-feries:publier`, publication sous `jours-feries:publier`.
+  Routes lues dans le cliché de la branche `story/1236-ebnl-echeances` de fiscal (pas encore sur `dev` au 16/12). Copie du front
+  resynchronisée : frontend **#104**. Preuves locales en commentaire de chaque PR (auth : 628/628 sur les suites du RBAC, du BFF
+  d'admin et d'OpenAPI ; admin-panel : 613 unitaires, 17 e2e dont le fichier neuf ; kyc et catalogue 9/9 ; lint et tsc verts).
+  Annonce : stories #1494. Non joué : `docker compose up` (aucun module Nest neuf), e2e d'auth sur base réelle, suite complète d'auth
+  (poste saturé).
+
 - **→ C (2026-12-15, STORY-1235) : demande « ak », le droit `registre-donateurs:signer`** — ✅ **servie par B** (16/12) :
   `auth-service` **#76** (dev `58094a9`) — `registre-donateurs:signer` dans `perms[]` (catalogue de tenant, 27 codes), donné à
   **`CAB_ASSOCIE` seul** (D-ak-k, arbitré par Fable le 16/12, via C : en 1.0 seul le cabinet signe le registre des donateurs, sur
