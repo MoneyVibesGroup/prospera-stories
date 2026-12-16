@@ -376,14 +376,15 @@ reserved_ranges:
       Fiche et annonce fusionnées (stories #1484). Code rendu le 2026-12-16 : auth PR #77 (`MNV-1278`, tête b8b8e05, base dev, NON fusionnée),
       à intégrer par le poste 1 : docker compose up d'auth, quatre suites Kafka (binding natif absent sur le poste 2), e2e MongoDB, rebase.
   - range: "STORY-1249"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe B, lot 9 n° 6 (EPIC-099, 11 pts, R2) — l'ancrage légal : corpus CGI et LPF versionné, index, citation résolue ; prospera-ia-service (module propre) ; fusion après 1248 (arbitrage du 16/12, point 1)"
     source_doc: "prospera-stories/stories/STORY-1249.md"
     reserved_on: "2026-12-08"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
       (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
-      Fiche à écrire juste avant le code.
+      Fiche et annonce fusionnées (stories #1500). Code rendu le 2026-12-16 : ia-service PR #5 (`MNV-1249`, tête 3450f62, base dev, NON fusionnée),
+      à intégrer par le poste 1 APRÈS 1248 : docker compose up d'ia-service, test/mongo, test/pile, contrat HTTP, suites Kafka, rebase.
   - range: "STORY-1279"
     status: "in-progress"
     owner: "Groupe D, lot 9, n° 9 (EPIC-117, 8 pts) — l'imputation proposée : compte, TVA et axe proposés à chaque ligne du brouillard, provenance (Règle, IA, article cité), jamais validée seule ; décision humaine publiée par ia.proposition.decidee@1 (prospera-comptabilite-service, passation limitée de B, dossier src/propositions ; capacité comptabilite/imputation@1 dans prospera-ia-service, prêt de B)"

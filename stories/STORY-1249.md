@@ -1,6 +1,6 @@
 # STORY-1249 : L'ancrage légal — corpus CGI et LPF versionné, index reconstructible, citation résolue
 
-Status: in-progress (2026-12-16) — **poste 2** (règle §1.11) ; lot 9 de B, n° 6 (`coordination/PLAN-LOT-9-2026-12-08.md`
+Status: code (2026-12-16) — **poste 2** (règle §1.11) ; lot 9 de B, n° 6 (`coordination/PLAN-LOT-9-2026-12-08.md`
 §4.2, ligne 6 ; identifiant réservé par le plan). Sera marquée `code` (PR non fusionnée) et intégrée par le poste 1
 **après 1248**.
 
@@ -158,3 +158,16 @@ catalogue ; autres pays (donnée : `corpus-legal-<pays>`).
 La PR de code reste **en `code` (non fusionnée)** jusqu'à 1248 : aucune capacité métier ne fusionne avant la garde
 `IA_NOT_ENTITLED` (arbitrage du 16/12, point 1). Ce module n'expose aucune capacité ; il est inerte tant qu'aucune
 capacité ne l'appelle.
+
+## Livraison (poste 2, 16/12)
+
+- **PR** : prospera-ia-service **#5** (`MNV-1249`, tête `3450f62`, base `dev`, **non fusionnée**, à intégrer après 1248) ;
+  fiche et annonce : stories #1500.
+- **Prouvé sans Docker** (Node 25) : ancrage 38/38 ; jest complet 254 verts, 51 sautés (MongoDB, pile) ; tsc, build et
+  eslint des fichiers touchés 0 ; le corpus part dans `dist/` et le service s'y charge ; **mutations 13/13 tuées** sur
+  l'assertion (abrogé, version figée et ignorée, empreintes d'article et de corpus, garde d'empreinte, `NON_SOURCEE`,
+  livre deviné, article voisin, extrait non vérifié, index ET→OU, texte tronqué, version courante).
+- **Reste à prouver sur le poste 1** : `docker compose up` d'ia-service (câblage de `ModuleAncrage`), `test/mongo`,
+  `test/pile`, suite de contrat par HTTP, suites chargeant le client Kafka de Confluent (Node 24), rebase sur `dev`.
+- **Aux décisions de la fiche près, rien d'autre** : D-1249-1 à 11 tenues ; aucune route ; `ia.module.ts` n'a reçu que
+  l'import.
