@@ -22,7 +22,7 @@
       auth et le relais du BFF admin-panel.
   - **2 — STORY-1246 (16/12) — faite** :
     - PR : plateforme **#60** (dev `287ff86`, `contrats-ia-v2`) ; ia-service **#2** (dev `def6b1d`) ; annonce et fiche :
-      stories #1454 ; clôture : stories @@DOCS@@.
+      stories #1454 ; clôture : stories #1462.
     - Preuves locales en Node 24 : plateforme 977/977 ; ia-service jest 178/178 hors Docker (35 sautés), contrat 23/23, tsc, lint et build 0 ;
       mutation 19/19.
     - Docker (verrou 23:35 → 00:06, 02:09 → 02:35, 02:52 → 03:21 ; rendu) : pile saine, kafka-ia sain (délais KRaft relevés),
