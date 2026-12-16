@@ -49406,6 +49406,10 @@
   .a9-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.82rem; }
   .a9-tools select { font: inherit; font-size: 0.9rem; padding: 0.35rem 0.5rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card); color: var(--foreground); }
   .a9-x { overflow-x: auto; }
+  .a9-sante table.tbl.a9-t th { white-space: normal; vertical-align: bottom; font-size: 0.7rem; line-height: 1.3; }
+  .a9-sante table.tbl.a9-t td { vertical-align: top; font-size: 0.82rem; }
+  .a9-sante .a9-sr { display: block; font-size: 0.76rem; line-height: 1.35; margin-top: 0.1rem; }
+  @media (max-width: 40rem) { .a9-sante .a9-sr { display: inline; margin-left: 0.35rem; } }
   table.tbl.a9-t { font-size: 0.83rem; }
   table.tbl.a9-t th, table.tbl.a9-t td { padding: 0.45rem 0.75rem; }
   table.tbl.a9-t td.num, table.tbl.a9-t th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -50319,9 +50323,9 @@
     var L = SA.dossiers.filter(function (x) { return admin() || ["kossi", "togble"].indexOf(x.dossierId) >= 0; });
     var h = notice("", "info", "Une information, pas un verdict.", "Le score ne bloque rien, ne refuse rien et ne fixe aucun prix, honoraires compris. Cinq variables, toujours les mêmes ; aucune ne porte sur la personne du dirigeant.");
     h += '<p class="f188-mute" style="font-size:0.8rem;margin:0"><span class="a9-prov regle">Règle ' + esc(SA.regle) + '</span> · calculé le ' + dh(SA.calculeLe) + ' · chaque variable vaut ' + SA.max + ' points.</p>';
-    h += table([{ t: "Dossier" }, { t: "Score", n: 1 }].concat(SA.vars.map(function (v) { return { t: esc(v[1]) }; })), L.map(function (x) {
-      return { c: ['<b>' + esc(x.dossier) + '</b>', '<b>' + x.score + '</b> / 100'].concat(SA.vars.map(function (v) { var p = x.points[v[0]]; return '<b>' + p[0] + '</b> <span class="f188-mute">· ' + esc(p[1]) + '</span>'; })) };
-    }), 0);
+    h += '<div class="a9-sante">' + table([{ t: "Dossier" }, { t: "Score", n: 1 }].concat(SA.vars.map(function (v) { return { t: esc(v[1]) }; })), L.map(function (x) {
+      return { c: ['<b>' + esc(x.dossier) + '</b>', '<b>' + x.score + '</b> / 100'].concat(SA.vars.map(function (v) { var p = x.points[v[0]]; return '<b>' + p[0] + '</b><span class="a9-sr f188-mute">' + esc(p[1]) + '</span>'; })) };
+    }), 0) + '</div>';
     return h + '<ul class="f188-list">' + SA.sans.map(function (x) { return '<li><span class="a9-niv aucun">pas de score</span><span><b>' + esc(x[0]) + '</b> : ' + esc(x[1]) + '.</span></li>'; }).join("") + '</ul>';
   }
 
