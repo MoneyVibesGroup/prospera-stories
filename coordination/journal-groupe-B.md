@@ -811,6 +811,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-16, demande « am » de D (STORY-1279) — `auth-service` #79 et `platform-catalog-service` #148, annoncé AVANT les fusions.**
+  (1) auth : un code de plus dans le catalogue de TENANT du jeton (`perms[]`, 28 codes), `ia:capacite:consulter` (lu par
+  `prospera-ia-service` ; sans lui 404 et la comptabilité affiche INDISPONIBLE). **D-am-k** : à `CAB_ASSOCIE` et `CAB_COLLABORATEUR`
+  (ils tiennent les livres ; le manifeste `ia` le destine à UM, RM, DSI, DG), pas à `CAB_ARCHIVISTE` (aucun droit d'un autre module),
+  pas à `DIST_ADMIN` ; le DG du distributeur ne l'a pas non plus (hors demande, à ouvrir par une story qui sert l'IA du distributeur).
+  `permission.enum.ts` (catalogue plateforme) INCHANGÉ : aucune recopie vers kyc, catalogue, admin-panel. `MAX_PERMS_PAR_JETON` 53 → 54
+  (union 22 + 28 = 50, plus 4). Cliché `openapi.json` : l'énumération des droits de tenant gagne le code ; A recopie la copie du
+  front (PR `MNV-am-auth-openapi` de B, après la fusion d'auth, comme #103 et #104). (2) catalogue : recopie du manifeste `comptabilite`
+  0.25.0 (D) depuis `prospera-stories@f89f652` (identique à `src/module.manifest.ts` de `MNV-1279`) : capacité d'IA
+  `comptabilite/imputation@1`, fait publié `ia.proposition.decidee`, une lecture (`imputations-proposees`), aucun droit ; seul
+  `comptabilite` change (missions 0.8.0 et paie 0.4.0 de main ne sont pas recopiés : code non fusionné ; comptabilite 0.26.0 de 1280
+  non plus). Aucun fait Kafka neuf, aucun schéma.
 - **2026-12-16, STORY-1247 — garde-fous de l'IA, `contrats-ia-v4`, annoncé AVANT les fusions.** (1) `prospera-plateforme`
   `contrats/ia/` (branche `MNV-1247`), par ajout : `codes-ia.json` v4 (`NON_SOURCEE`, 200, ETAT, AD-26 ; les 29 codes v3
   inchangés) ; `reponse-proposition.schema.json` @1 : état `NON_SOURCEE` ; `redaction.schema.json` @1 : motif de repli
