@@ -49135,7 +49135,7 @@
     if (s.v === "vide") return tete + etat("empty", "vide", "Aucune balance validée pour l'exercice " + A.exercice, "Les états d'une association se calculent sur une balance validée et étiquetée SYCEBNL. Validez la balance dans l'Atelier.", '<button class="btn btn-primary btn-sm" type="button">Aller à l\'Atelier</button>');
     var o = s.o || "bilan";
     var h = tete + onglets([["bilan", "Bilan"], ["resultat", "Compte de résultat"], ["tft", "Flux de trésorerie"], ["notes", "Notes annexes"], ["controles", "Contrôles"], ["registre", "Registre des donateurs"], ["liasse", "Liasse"],
-      ["budget", "Budget et exécution", "Au lot 10 (FE-189)", "lot 10"], ["bailleurs", "États par bailleur", "Au lot 10 (FE-189)", "lot 10"]], o);
+      ["budget", "Budget et exécution"], ["bailleurs", "États par bailleur"], ["nature", "Contributions en nature"]], o);
     var c = '<div class="card-surface f188-card">';
     var cols = [{ t: "Réf." }, { t: "Poste" }, { t: A.exercice, n: 1 }];
     if (o === "bilan") {
@@ -49152,28 +49152,29 @@
         '<li><span class="dc-badge ok">Servie</span><span><b>Note 13 · Disponibilités</b> : ' + f(v.BW) + ' F.</span></li>' +
         '<li><span class="dc-badge ok">Servie</span><span><b>Note 15 · Dotation</b> : ' + f(v.CA) + ' F, sans droit de reprise.</span></li>' +
         '<li><span class="dc-badge ok">Servie</span><span><b>Note 23 · Revenus et autres produits</b> : dont ' + f(v.RC) + ' F liés à la générosité, rapprochés du registre des donateurs.</span></li>' +
-        '<li><span class="dc-badge warn">À compléter</span><span><b>Note 1 · Dettes garanties et engagements</b> : à saisir par le cabinet ; les contributions en nature y viendront au lot 10.</span></li>' +
+        '<li><span class="dc-badge warn">À compléter</span><span><b>Note 1 · Dettes garanties, engagements et contributions en nature</b> : contributions en nature servies (onglet « Contributions en nature ») ; dettes garanties et engagements à saisir par le cabinet.</span></li>' +
         '<li><span class="dc-badge warn">À compléter</span><span><b>Note 29B · Effectif et personnel extérieur</b> : à saisir par le cabinet.</span></li>' +
         '<li><span class="dc-badge soon">Sans objet</span><span><b>Note 17B · Fonds affectés et reportés</b> : aucun fonds affecté cette année.</span></li>' +
-        '<li><span class="dc-badge soon">Lot 10</span><span><b>Note 35 · Tableau d\'exécution budgétaire</b> : avec le budget (FE-189).</span></li></ul>' +
+        '<li><span class="dc-badge soon">Sans objet</span><span><b>Note 35 · Tableau d\'exécution budgétaire</b> : aucun budget saisi pour 2025 (onglet « Budget et exécution »).</span></li></ul>' +
         '<p class="f188-mute" style="margin:0.6rem 0 0">Et ' + (A.notes - 8) + ' autres notes, chacune servie, à compléter ou sans objet.</p>';
     } else if (o === "controles") {
       c += '<h4>Contrôles de cohérence</h4><ul class="f188-list">' + A.controles.map(function (k) {
         return '<li><span class="dc-badge ' + (k[2] === "OK" ? 'ok">OK' : 'soon">Sans objet') + '</span><span><span class="f188-c">' + k[0] + '</span> ' + k[1] + (k[2] === "OK" ? "" : " : pas de budget saisi ; la liasse reste validable.") + '</span></li>';
       }).join("") + '</ul>';
     } else if (o === "registre") {
-      var aSigner = A.registre.filter(function (r) { return !r[5]; }).length;
+      var X9 = window.__fe189 ? window.__fe189.registre(s) : null, signe = function (r) { return r[5] || (X9 && X9.signee === r[1]); };
+      var aSigner = A.registre.filter(function (r) { return !signe(r); }).length;
       var lr = A.registre.map(function (r) {
-        return { c: [d(r[0]), '<b>' + r[1] + '</b><br><span class="f188-mute">' + r[2] + '</span>', f(r[3]), r[4], r[5] ? '<span class="dc-badge ok">Signée</span>' : '<span class="dc-badge warn">À signer</span>'] };
+        return { c: [d(r[0]), '<b>' + r[1] + '</b><br><span class="f188-mute">' + r[2] + '</span>', f(r[3]), r[4], signe(r) ? '<span class="dc-badge ok">Signée</span>' : '<span class="dc-badge warn">À signer</span>'] };
       });
       lr.push({ tot: 1, c: ["", "Dons en numéraire (= poste RC)", f(A.numeraire), "", ""] });
       c += '<h4>Registre des donateurs ' + A.exercice + ' <span class="f188-mute">dons, donations et legs (art. 17)</span></h4>' +
         table([{ t: "Date" }, { t: "Donateur" }, { t: "Montant", n: 1 }, { t: "Libération" }, { t: "Signature" }], lr, { carte: 1 }) +
-        '<p class="f188-mute" style="margin:0.6rem 0 0">Chaque écriture est signée par le représentant légal de l\'association. Identité complète (domicile, adresse électronique, NIF d\'une personne morale) dans la fiche de chaque don. Le don en nature n\'entre pas au compte de résultat : il ira en classe 9 (note 1) au lot 10.</p>';
+        '<p class="f188-mute" style="margin:0.6rem 0 0">Chaque écriture est signée par le représentant légal de l\'association. Identité complète (domicile, adresse électronique, NIF d\'une personne morale) dans la fiche de chaque don. Le don en nature n\'entre pas au compte de résultat : il est valorisé en classe 9 et présenté en note 1 (onglet « Contributions en nature »).</p>';
       if (s.a === "envoye") c += notice("ok", "ok", "Envoyé à la présidente pour signature.", "Elle signe depuis son espace ; le registre se met à jour à sa signature.");
       c += '<div class="f188-act"><button class="btn btn-ghost" type="button" style="border:1px solid var(--border)">Ajouter un don</button>' +
-        (aSigner && s.a !== "envoye" ? '<button class="btn btn-primary" type="button" data-f188-a="envoye">Envoyer à la présidente pour signature (' + aSigner + ')</button>' : '') +
-        '<span class="grow"></span><button class="btn btn-ghost" type="button" style="border:1px solid var(--border)">Exporter le registre (PDF, Excel)</button></div>';
+        (aSigner && s.a !== "envoye" ? '<button class="btn btn-primary" type="button" data-f188-a="envoye"' + (X9 && !X9.pret ? ' disabled title="Une écriture à signer est incomplète (art. 17)."' : '') + '>Envoyer à la présidente pour signature (' + aSigner + ')</button>' : '') +
+        '<span class="grow"></span><button class="btn btn-ghost" type="button" style="border:1px solid var(--border)">Exporter le registre (PDF, Excel)</button></div>' + (X9 ? window.__fe189.don(s) : "");
     } else if (o === "liasse") {
       var fige = s.a === "fige";
       c += '<h4>Liasse SYCEBNL ' + A.exercice + ' <span class="f188-mute">export figé et versionné</span></h4>' +
@@ -49182,7 +49183,7 @@
         '<div class="f188-act">' + (fige ? '<button class="btn btn-primary" type="button">' + ICO.doc + ' Télécharger le PDF</button><button class="btn btn-ghost" type="button" style="border:1px solid var(--border)">Télécharger l\'Excel</button>' :
           (adm ? '<button class="btn btn-primary" type="button" data-f188-a="fige">Figer la liasse ' + A.exercice + '</button>' : '<span class="f188-mute">Un associé fige la liasse ; vous pouvez la préparer et la relire.</span>')) + '</div>';
     } else {
-      c += etat("empty", "vide", "Au lot 10", "Le budget et les états par bailleur arrivent avec FE-189.");
+      c += window.__fe189 ? window.__fe189.onglet("asso", o, s) : "";
     }
     return h + c + '</div>';
   }, { v: "servi", o: "bilan" });
@@ -49191,16 +49192,16 @@
   bloc("projet", function (s) {
     var P = D.projet;
     var tete = '<div class="f188-head"><div><h3>' + P.entite + ' · exercice ' + P.exercice + ' <span class="dc-badge soon">sycebnl@1.0</span> <span class="dc-badge info">EBNL · projet de développement</span> <span class="dc-badge warn">À valider par un expert</span></h3>' +
-      '<p>Bailleur : ' + P.bailleur + '. Dans un projet, chaque charge est couverte par les fonds du bailleur : le résultat est nul et les immobilisations ne s\'amortissent pas.</p></div>' +
+      '<p>' + (P.bailleurs ? 'Bailleurs : ' + P.bailleurs.map(function (b) { return b[1]; }).join(' et ') : 'Bailleur : ' + P.bailleur) + '. Dans un projet, chaque charge est couverte par les fonds des bailleurs : le résultat est nul et les immobilisations ne s\'amortissent pas.</p></div>' +
       demo("États du projet", [["servi", "Servi"], ["ecart", "Écart de trésorerie"], ["loading", "Chargement"], ["error", "Erreur"]], s.v) + '</div>';
     if (s.v === "loading") return tete + chargement(8);
     if (s.v === "error") return tete + erreur("Les états du projet");
     var o = s.o || "er";
-    var h = tete + onglets([["er", "Emplois et ressources"], ["reco", "Réconciliation de trésorerie"], ["bilan", "Bilan"], ["cexp", "Compte d'exploitation"], ["notes", "Notes annexes"], ["budget", "Exécution budgétaire", "Au lot 10 (FE-189)", "lot 10"]], o);
+    var h = tete + onglets([["er", "Emplois et ressources"], ["reco", "Réconciliation de trésorerie"], ["bilan", "Bilan"], ["cexp", "Compte d'exploitation"], ["notes", "Notes annexes"], ["budget", "Exécution budgétaire"], ["bailleurs", "États par bailleur"], ["nature", "Contributions en nature"]], o);
     var c = '<div class="card-surface f188-card">', cols = [{ t: "Réf." }, { t: "Poste" }, { t: P.exercice, n: 1 }];
     var releve = s.v === "ecart" ? P.FX - 250000 : P.FX;
     if (o === "er") {
-      var L = [{ sec: "Ressources" }, { c: ['<span class="f188-c">FA</span>', "Fonds reçus du bailleur", f(P.recu)] }, { tot: 1, c: ['<span class="f188-c">GR</span>', "I. Ressources", f(P.recu)] }, { sec: "Emplois" }]
+      var L = [{ sec: "Ressources" }].concat(P.bailleurs ? P.bailleurs.map(function (b) { return { c: ['<span class="f188-c">' + b[0] + '</span>', "Fonds reçus, " + b[1], f(b[2])] }; }) : [{ c: ['<span class="f188-c">FA</span>', "Fonds reçus du bailleur", f(P.recu)] }], [{ tot: 1, c: ['<span class="f188-c">GR</span>', "I. Ressources", f(P.recu)] }, { sec: "Emplois" }])
         .concat(P.immo.map(function (x) { return { c: ['<span class="f188-c">' + x[0] + '</span>', x[1], f(x[2])] }; }), [{ tot: 1, c: ['<span class="f188-c">GS</span>', "A. Total des immobilisations", f(P.GS)] }],
           P.fonct.map(function (x) { return { c: ['<span class="f188-c">' + x[0] + '</span>', x[1], f(x[2])] }; }),
           [{ tot: 1, c: ['<span class="f188-c">GT</span>', "B. Total des charges de fonctionnement", f(P.GT)] }, { tot: 1, c: ['<span class="f188-c">GU</span>', "II. Emplois (A + B)", f(P.GU)] },
@@ -49220,9 +49221,9 @@
       c += '<h4>Compte d\'exploitation ' + P.exercice + '</h4>' + table([{ t: "" }, { t: "Montant", n: 1 }], [{ c: ["Charges de fonctionnement engagées", f(P.exploitation.charges)] }, { c: ["Quote-part des fonds du bailleur rapportée aux charges", f(P.exploitation.produits)] }, { tot: 1, c: ["Résultat du projet", "0"] }]) +
         '<p class="f188-mute" style="margin:0.6rem 0 0">Le résultat est nul par construction : il n\'est pas un « 0 » de saisie, il est la règle des projets.</p>';
     } else if (o === "notes") {
-      c += '<h4>Notes annexes du projet <span class="f188-mute">' + P.notes + ' notes du gabarit des projets</span></h4><ul class="f188-list"><li><span class="dc-badge ok">Servie</span><span><b>Immobilisations du projet</b> : ' + f(P.GS) + ' F, non amorties.</span></li><li><span class="dc-badge ok">Servie</span><span><b>Fonds reçus par bailleur</b> : ' + P.bailleur + ', ' + f(P.recu) + ' F.</span></li><li><span class="dc-badge warn">À compléter</span><span><b>Clé de répartition investissement / fonctionnement</b> : la clé définitive du bailleur est attendue.</span></li></ul>';
+      c += '<h4>Notes annexes du projet <span class="f188-mute">' + P.notes + ' notes du gabarit des projets</span></h4><ul class="f188-list"><li><span class="dc-badge ok">Servie</span><span><b>Immobilisations du projet</b> : ' + f(P.GS) + ' F, non amorties.</span></li><li><span class="dc-badge ok">Servie</span><span><b>Fonds reçus par bailleur</b> : ' + (P.bailleurs ? P.bailleurs.map(function (b) { return b[1] + ', ' + f(b[2]) + ' F'; }).join(' ; ') : P.bailleur + ', ' + f(P.recu) + ' F') + ' (onglet « États par bailleur »).</span></li><li><span class="dc-badge warn">À compléter</span><span><b>Clé de répartition investissement / fonctionnement</b> : la clé définitive du bailleur est attendue.</span></li></ul>';
     } else {
-      c += etat("empty", "vide", "Au lot 10", "Le tableau d'exécution budgétaire arrive avec FE-189.");
+      c += window.__fe189 ? window.__fe189.onglet("projet", o, s) : "";
     }
     return h + c + '</div>';
   }, { v: "servi", o: "er" });
@@ -50442,5 +50443,325 @@
     barrePme: function () { return '<b>' + logoHtml() + '<span>' + esc(nomCabinet()) + '</span></b>'; },
     couleurPme: couleur
   };
+})();
+</script>
+
+<!-- ═════════ FE-189 · SYCEBNL (2) à l'écran : budget et exécution, états par bailleur, contributions en nature ═════════
+     Dans Bilan › États, référentiels « SYCEBNL, association » et « SYCEBNL, projet » (FE-180, FE-188) : onglets « Budget et
+     exécution » / « Exécution budgétaire », « États par bailleur », « Contributions en nature » ; dans l'onglet « Registre
+     des donateurs », la fiche de l'écriture à signer et la case « Le donateur n'a pas d'adresse électronique »
+     (Q-PO-1235-2, arbitrage du 16/12). Chiffres : #fe189Data, produit par prototypes/exemples/generer-paquet2-fe189.py
+     (organisations, personnes et montants fictifs). Serveur : STORY-1262 → 1264 (lot 10), STORY-1235. -->
+<style>
+  .f189-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 0.7rem; }
+  .f189-bar h4 { margin: 0; font-size: 0.9rem; font-weight: 650; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .f189-bar .states-demo { flex-wrap: wrap; border-radius: 1rem; }
+  .f189-sep { border: 0; border-top: 1px solid var(--border); margin: 1.1rem 0 0.9rem; }
+  .f189-sub { margin: 0 0 0.6rem; font-size: 0.86rem; font-weight: 650; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .f189-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.6rem; margin-bottom: 0.9rem; }
+  .f189-kpis > div { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.55rem 0.75rem; min-width: 0; }
+  .f189-kpis b { display: block; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+  .f189-kpis small { color: var(--muted-fg); font-size: 0.75rem; }
+  .f189-kpis .ko b { color: var(--danger); }
+  .f189-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.6rem; margin-bottom: 0.8rem; }
+  .f189-chips > div { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.55rem 0.75rem; font-size: 0.82rem; min-width: 0; }
+  .f189-chips b { display: block; font-size: 0.86rem; }
+  .f189-chips span { color: var(--muted-fg); }
+  .f189-form { display: flex; flex-direction: column; gap: 0.5rem; }
+  .f189-ligne { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 7.5rem 11.5rem 9.5rem; gap: 0.5rem; align-items: start; }
+  .f189-ligne.tete { font-size: 0.74rem; font-weight: 600; color: var(--muted-fg); }
+  .f189-ligne .dc-field label { display: none; }
+  .f189-ligne input.num { text-align: right; font-family: var(--font-mono); }
+  .f189-ligne input[aria-invalid="true"], .f189-don input[aria-invalid="true"] { border-color: var(--danger); }
+  .f189-err { margin: 0.2rem 0 0; font-size: 0.76rem; color: var(--danger); }
+  .f189-chk { display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.84rem; cursor: pointer; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: var(--radius); }
+  .f189-chk input { width: 1.1rem; height: 1.1rem; margin-top: 0.1rem; flex: none; accent-color: var(--primary); }
+  .f189-chk small { display: block; color: var(--muted-fg); font-size: 0.76rem; margin-top: 0.1rem; }
+  .f189-don .dc-grid { margin-bottom: 0.7rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+  .f189-don input:disabled { background: var(--hover-surface); color: var(--muted-fg); font-style: italic; }
+  .f189-val { font-size: 0.84rem; padding: 0.45rem 0; }
+  .f189-val i { color: var(--muted-fg); }
+  table.tbl.f189-serre th { white-space: normal; vertical-align: bottom; font-size: 0.68rem; }
+  table.tbl.f189-serre th, table.tbl.f189-serre td { padding: 0.5rem 0.38rem; }
+  table.tbl.f189-serre { font-size: 0.8rem; }
+  table.tbl.f189-serre td:nth-child(2) { min-width: 7.5rem; }
+  table.tbl.f189-t td[data-th="Date"] { white-space: nowrap; }
+  [data-f188="asso"] .btn:disabled, [data-f188="projet"] .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .f189-ligne .f189-err { grid-column: 1 / -1; margin-top: -0.2rem; }
+  [data-f188] .f188-grid2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .f189-cpt { font-family: var(--font-mono); font-size: 0.74rem; white-space: nowrap; }
+  @media (max-width: 40rem) {
+    .f189-ligne.tete { display: none; }
+    .f189-ligne .dc-field label { display: flex; }
+    .f189-ligne { grid-template-columns: 5rem minmax(0, 1fr); }
+    .f189-ligne > :nth-child(2) { grid-column: 1 / -1; order: 3; }
+    .f189-ligne > :nth-child(3) { order: 4; }
+    .f189-ligne > :nth-child(4) { order: 5; }
+    .f189-ligne > :nth-child(5) { order: 2; }
+    .f189-ligne > .f189-err { order: 6; }
+    .f189-ligne { border-bottom: 1px solid var(--border); padding-bottom: 0.6rem; }
+    .f189-bar { align-items: flex-start; }
+    .f189-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-f188] .f188-act .btn { white-space: normal; max-width: 100%; height: auto; min-height: 2.4rem; text-align: center; }
+    table.tbl.f189-t.f188-carte td .v { min-width: 0; overflow-wrap: anywhere; }
+    table.tbl.f189-t.f188-carte td[data-th="Date"] { white-space: normal; }
+  }
+</style>
+<script type="application/json" id="fe189Data">{"budget":{"projet":"Projet Eau potable de Kloto (exemple)","exercice":"2025","lignes":[{"code":"1.1","libelle":"Forages et adduction d'eau","poste":"FH","comptes":["234"],"budget":120000000,"decaissement":112000000,"engagement":5000000,"realisation":117000000,"disponible":3000000,"execution":975},{"code":"2.1","libelle":"Équipements et fournitures","poste":"FM","comptes":["604","605"],"budget":7000000,"decaissement":6000000,"engagement":400000,"realisation":6400000,"disponible":600000,"execution":914},{"code":"3.1","libelle":"Études, contrôle et suivi des travaux","poste":"FO","comptes":["6261"],"budget":11500000,"decaissement":9500000,"engagement":1200000,"realisation":10700000,"disponible":800000,"execution":930},{"code":"3.2","libelle":"Sensibilisation des communautés","poste":"FO","comptes":["627"],"budget":4000000,"decaissement":3575000,"engagement":0,"realisation":3575000,"disponible":425000,"execution":894},{"code":"3.3","libelle":"Audit des comptes du projet","poste":"FO","comptes":["6324"],"budget":2500000,"decaissement":0,"engagement":2500000,"realisation":2500000,"disponible":0,"execution":1000},{"code":"4.1","libelle":"Taxes et droits","poste":"FP","comptes":["64"],"budget":150000,"decaissement":170000,"engagement":0,"realisation":170000,"disponible":-20000,"execution":1133},{"code":"5.1","libelle":"Personnel du projet","poste":"FR","comptes":["66"],"budget":9600000,"decaissement":8755000,"engagement":0,"realisation":8755000,"disponible":845000,"execution":912}],"tot":{"budget":154750000,"decaissement":140000000,"engagement":9100000,"realisation":149100000,"disponible":5650000,"execution":963},"engagements":[["Avenant n° 1 au marché de forage","2025-11-20","Forages du Plateau (exemple)","1.1","Contrat",5000000],["BC-2025-031","2025-12-05","Quincaillerie de Kpalimé (exemple)","2.1","Bon de commande",400000],["Contrôle des travaux, dernière tranche","2025-10-01","Bureau d'études Agou (exemple)","3.1","Contrat",1200000],["Lettre de mission de l'auditeur, exercice 2025","2025-12-10","Cabinet Audit Mono (exemple)","3.3","Contrat",2500000]],"depassements":["4.1"],"sansBudget":["3.2","3.3"],"colonnes":["Budget de l'exercice","Décaissement","Engagement","Réalisation","Crédit disponible","Exécution du budget (%)"],"source":"Guide d'application SYCEBNL (SYCEBNL-GUIDE-D-APPLICATION.pdf, 37 p., document Word d'avril 2023, auteur non indiqué), p. 36 (Application 22) ; c'est aussi la note 35 des associations et la note 24 des projets"},"bailleurs":{"liste":[{"code":"FA","nom":"Bailleur A (exemple)","suffixe":"25","recu":100000000,"emplois":{"FH":80000000,"FM":2000000,"FO":8000000,"FP":170000,"FR":6000000},"total":96170000,"debut":0,"solde":3830000},{"code":"FB","nom":"Bailleur B (exemple)","suffixe":"42","recu":50000000,"emplois":{"FH":32000000,"FM":4000000,"FO":5075000,"FP":0,"FR":2755000},"total":43830000,"debut":0,"solde":6170000}],"postes":["FH","FM","FO","FP","FR"],"noms":{"FH":"Aménagements, agencements et installations","FM":"Achats de biens et services","FO":"Services extérieurs","FP":"Impôts et taxes","FR":"Charges de personnel"},"nonAffecte":{"poste":"FO","montant":1250000,"comptes":3,"bailleur":"FB"},"GU":140000000,"recu":150000000,"FX":10000000},"nature":{"entite":"Association Lumière du Zio (exemple)","exercice":"2025","lignes":[["2025-12-14","Don en nature","Imprimerie du Golfe (exemple)","Impressions et fournitures pour la campagne de santé","Valeur de la facture pro forma du donateur",null,null,450000,"901","910","Registre des donateurs, don du 14/12/2025"],["2025-12-31","Mise à disposition","Commune de Tsévié (exemple)","Local du siège prêté gratuitement, 12 mois","Loyer d'un local comparable (attestation d'une agence)",12,120000,1440000,"901","910","Convention de mise à disposition"],["2025-07-19","Prestation en nature","Dr Kafui Amouzou (exemple)","Consultations gratuites pendant la campagne","Tarif horaire du praticien (attestation)",20,15000,300000,"902","911","Attestation du praticien"],["2025-07-19","Bénévolat","32 bénévoles (feuille de présence)","Campagne de santé, 25 heures chacun","SMIG horaire du pays",800,302.89,242312,"904","914","Feuille de présence signée"]],"total":2432312,"note1":{"emplois":[["901","Mises à disposition gratuite de biens",1890000],["902","Prestations en nature",300000],["904","Personnel bénévole",242312]],"ressources":[["910","Dons en nature",1890000],["911","Prestations en nature",300000],["914","Bénévolat",242312]]},"sansMethode":["2025-09-06","Mise à disposition","Garage du Zio (exemple)","Véhicule prêté pour la tournée d'octobre",null,null,null,null,"901","910",null],"libelles":{"900":"Secours en nature","901":"Mises à disposition gratuite de biens","902":"Prestations en nature","904":"Personnel bénévole","910":"Dons en nature","911":"Prestations en nature","914":"Bénévolat"},"smig":{"mensuel":52500,"horaire":302.89,"texte":"arrêté n° 3790/MFPTDS/DGT du 31 décembre 2022","depuis":"2023-01-01","version":"social-tg@2026.1","heures":173.33}},"don":{"numero":5,"date":"2025-11-30","nom":"Afi Lawson","montant":2500000,"mode":"Virement","domicile":"Quartier Agbélouvé, Tsévié (exemple)"}}</script>
+<script>
+/* FE-189 : rendu des onglets SYCEBNL (2) dans les blocs « asso » et « projet » de FE-188, et la fiche du don. */
+(function () {
+  var F = window.__fe188;
+  if (!F) return;
+  var D = JSON.parse(document.getElementById("fe189Data").textContent);
+  var NB = "\u00a0";
+  function f(n) { if (n === null || n === undefined) return "—"; var s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NB); return (n < 0 ? "−" : "") + s; }
+  function fz(n) { return n ? f(n) : "—"; }
+  function pc(t) { return t === null || t === undefined ? "—" : Math.floor(t / 10) + "," + (t % 10) + " %"; }
+  function dt(iso) { var p = iso.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function hr(x) { return String(x).replace(".", ","); }
+  var ICO = {
+    attention: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+    information: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+    ferme: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    erreur: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>',
+    vide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>'
+  };
+  var GHOST = 'class="btn btn-ghost" type="button" style="border:1px solid var(--border)"';
+  var GHOST_SM = 'class="btn btn-ghost btn-sm" type="button" style="border:1px solid var(--border)"';
+  function notice(cls, ico, titre, texte, bouton) {
+    return '<div class="f188-notice ' + cls + '" role="status"><span class="ico" aria-hidden="true">' + ICO[ico] + '</span><div><b>' + titre + '</b><p>' + texte + '</p></div>' + (bouton || "") + '</div>';
+  }
+  function etat(cls, ico, titre, texte, bouton) {
+    return '<div class="state ' + cls + '"><span class="glyph" aria-hidden="true">' + ICO[ico] + '</span><h3>' + titre + '</h3><p>' + texte + '</p>' + (bouton || "") + '</div>';
+  }
+  function erreur(quoi) {
+    return etat("error", "erreur", quoi + " n'a pas pu être lu", "Le service n'a pas répondu. Vos données ne sont pas perdues.", '<button ' + GHOST_SM + '>Réessayer</button>');
+  }
+  /* Les états de démo d'un onglet : boutons [data-f188-a="189:clé:valeur"], consommés par le rendu (le clic est capté par FE-188). */
+  function demo(nom, cle, items, sel) {
+    return '<div class="states-demo" role="tablist" aria-label="' + nom + ' (démo)" data-note>' + items.map(function (it) {
+      return '<button role="tab" type="button" data-f188-a="189:' + cle + ':' + it[0] + '" aria-selected="' + (it[0] === sel) + '">' + it[1] + '</button>';
+    }).join("") + '</div>';
+  }
+  function seg(nom, cle, items, sel) {
+    return '<div class="states-demo" role="tablist" aria-label="' + nom + '">' + items.map(function (it) {
+      return '<button role="tab" type="button" data-f188-a="189:' + cle + ':' + it[0] + '" aria-selected="' + (it[0] === sel) + '">' + it[1] + '</button>';
+    }).join("") + '</div>';
+  }
+  /* Même motif que FE-188 : trois colonnes ou plus passent en grille (« ligne ») ou en cartes (« carte ») sous 40rem. */
+  function table(cols, lignes, opt) {
+    opt = opt || {};
+    var mode = opt.carte != null ? " f188-carte" : (cols.length >= 3 ? " f188-ligne" : "");
+    var th = function (c) { return String(c.t).replace(/<[^>]+>/g, ""); };
+    var h = '<div class="f188-x"><table class="tbl f188-t f189-t' + mode + (opt.cls ? " " + opt.cls : "") + '"><thead><tr>' + cols.map(function (c) { return '<th' + (c.n ? ' class="num"' : '') + '>' + c.t + '</th>'; }).join("") + '</tr></thead><tbody>';
+    lignes.forEach(function (l) {
+      if (l.sec) { h += '<tr class="sec"><td colspan="' + cols.length + '">' + l.sec + '</td></tr>'; return; }
+      h += '<tr' + (l.tot ? ' class="tot"' : '') + '>' + l.c.map(function (v, i) {
+        var cl = (cols[i].n ? "num" : "") + (opt.carte === i ? " tete" : "");
+        return '<td' + (cl ? ' class="' + cl.trim() + '"' : '') + (th(cols[i]) ? ' data-th="' + (cols[i].lab || th(cols[i])) + '"' : '') + '>' + (v === "" ? "" : '<span class="v">' + v + '</span>') + '</td>';
+      }).join("") + '</tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+  function code(c) { return '<span class="f188-c">' + c + '</span>'; }
+
+  /* État de démo de chaque onglet (clé « bloc.onglet »), la vue du bailleur et la fiche du don. */
+  var ST = { "asso.budget": "vide", "asso.bailleurs": "vide", "asso.nature": "servi", "projet.budget": "servi", "projet.bailleurs": "servi", "projet.nature": "vide", vue: "combine", don: "manquante" };
+  var DON_BASCULE = { manquante: "absente", absente: "manquante", renseignee: "conflit", conflit: "renseignee" };
+  function consomme(s) {
+    if (!s || typeof s.a !== "string" || s.a.indexOf("189:") !== 0) return;
+    var p = s.a.split(":"); s.a = null;
+    if (p[1] === "don" && p[2] === "bascule") { var champ = document.getElementById("f189Courriel"); ST.don = (champ && !champ.disabled && champ.value.trim() && ST.don === "manquante") ? "conflit" : (DON_BASCULE[ST.don] || ST.don); return; }
+    ST[p[1]] = p[2];
+  }
+
+  /* ─────────── 1 · Budget et tableau d'exécution budgétaire (art. 12 ; note 24 des projets, note 35 des associations) ─────────── */
+  function budget(nom, v) {
+    var B = D.budget, asso = nom === "asso";
+    var cle = nom + ".budget";
+    var titre = asso ? "Budget et exécution · exercice " + B.exercice + ' <span class="f188-mute">note 35</span>' : "Tableau d'exécution budgétaire · exercice " + B.exercice + ' <span class="f188-mute">art. 12 · note 24</span>';
+    var h = '<div class="f189-bar"><h4>' + titre + '</h4>' + demo("Budget", cle, asso ? [["vide", "Aucun budget"], ["saisie", "Saisie"], ["erreur", "Erreur"]] : [["servi", "Servi"], ["a-completer", "À compléter"], ["vide", "Aucun budget"], ["saisie", "Saisie"], ["erreur", "Erreur"], ["lecture", "Lecture seule"]], v) + '</div>';
+    if (v === "erreur") return h + erreur("Le tableau d'exécution budgétaire");
+    if (v === "vide") {
+      return h + (asso ?
+        etat("empty", "vide", "Aucun budget saisi pour " + B.exercice, "Une association n'est pas tenue de présenter un budget. Si elle gère un projet sur budget, la note 35 en reprend l'exécution ; sans budget, la note 35 est « sans objet » et la liasse reste validable.", '<button class="btn btn-primary btn-sm" type="button" data-f188-a="189:' + cle + ':saisie">Saisir un budget</button>') :
+        etat("empty", "vide", "Aucun budget saisi pour " + B.exercice, "Le tableau d'exécution budgétaire est un des états du projet (art. 4 de l'Acte) : saisissez le budget voté, ligne par ligne de la nomenclature du projet. Sans lui, la liasse du projet ne se fige pas.", '<button class="btn btn-primary btn-sm" type="button" data-f188-a="189:' + cle + ':saisie">Saisir le budget</button> <button ' + GHOST_SM + '>Importer le budget (Excel)</button>'));
+    }
+    var lignesSrc = B.lignes;
+    if (v === "saisie") {
+      var POSTES = { FH: "FH · Installations", FM: "FM · Achats", FO: "FO · Services extérieurs", FP: "FP · Impôts et taxes", FR: "FR · Personnel" };
+      var form = '<div class="f189-form"><div class="f189-ligne tete"><span>Code</span><span>Ligne budgétaire</span><span>Comptes</span><span>Poste (déduit)</span><span style="text-align:right">Budget voté (F)</span></div>';
+      (asso ? [{ code: "1.1", libelle: "", comptes: [], poste: null, budget: null }] : lignesSrc.concat([{ code: "3.1", libelle: "Frais de mission des contrôleurs", comptes: ["6384"], poste: "FO", budget: 600000, doublon: true }])).forEach(function (l) {
+        var err = l.doublon;
+        form += '<div class="f189-ligne"><div class="dc-field"><label>Code</label><input value="' + l.code + '"' + (err ? ' aria-invalid="true" aria-describedby="f189ErrCode"' : '') + '></div>' +
+          '<div class="dc-field"><label>Ligne budgétaire</label><input value="' + l.libelle.replace(/"/g, "&quot;") + '"' + (l.libelle ? '' : ' placeholder="Libellé de la ligne"') + '></div>' +
+          '<div class="dc-field"><label>Comptes</label><input value="' + l.comptes.join(", ") + '"' + (l.comptes.length ? '' : ' placeholder="ex. 6261"') + '></div>' +
+          '<div class="dc-field"><label>Poste (déduit)</label><div class="f189-val">' + (l.poste ? POSTES[l.poste] : '<i>selon les comptes</i>') + '</div></div>' +
+          '<div class="dc-field"><label>Budget voté (F)</label><input class="num" inputmode="numeric" value="' + (l.budget === null ? "" : f(l.budget)) + '"' + (l.budget === null ? ' placeholder="0"' : '') + '></div>' +
+          (err ? '<p class="f189-err" id="f189ErrCode">Le code 3.1 est déjà pris par « Études, contrôle et suivi des travaux » : chaque ligne a son propre code.<span data-note> (422 BUDGET_LIGNE_INVALIDE)</span></p>' : '') + '</div>';
+      });
+      form += '</div>';
+      return h + '<p class="f188-ph" style="margin-bottom:0.7rem">' + (asso ? "Budget d'un projet de l'association" : "Projet « " + B.projet.replace(/^Projet /, "").replace(" (exemple)", "") + " »") + ' · exercice ' + B.exercice + '. Une ligne par ligne de la nomenclature budgétaire du projet ; ses comptes disent où lire ses décaissements dans la balance (un compte ne porte qu\'une ligne) et le poste du tableau emplois-ressources qu\'elle alimente.</p>' + form +
+        '<p class="f188-mute" style="margin:0.7rem 0 0">Le budget se modifie jusqu\'au figement de la liasse ; chaque version est datée et garde son auteur.</p>' +
+        '<div class="f188-act f189-act"><button ' + GHOST + '>Ajouter une ligne</button><span class="grow"></span><button ' + GHOST + ' data-f188-a="189:' + cle + ':servi">Annuler</button><button class="btn btn-primary" type="button" disabled title="' + (asso ? "Saisissez au moins une ligne." : "Corrigez le code en double.") + '">Enregistrer le budget</button></div>';
+    }
+    var acomp = v === "a-completer", lecture = v === "lecture";
+    var lignes = lignesSrc.map(function (l) {
+      var sans = acomp && B.sansBudget.indexOf(l.code) >= 0;
+      var dispo = sans ? "—" : (l.disponible < 0 ? '<span class="dc-badge fin-ko">' + f(l.disponible) + '</span>' : f(l.disponible));
+      var ex = sans ? "—" : (l.execution > 1000 ? '<span class="dc-badge warn">' + pc(l.execution) + '</span>' : pc(l.execution));
+      return { c: [code(l.code), l.libelle, sans ? '<span class="dc-badge warn">À saisir</span>' : f(l.budget), fz(l.decaissement), fz(l.engagement), f(l.realisation), dispo, ex] };
+    });
+    var T = B.tot;
+    if (acomp) {
+      var bud = 0, rea = 0;
+      lignesSrc.forEach(function (l) { if (B.sansBudget.indexOf(l.code) < 0) { bud += l.budget; rea += l.realisation; } });
+      lignes.push({ tot: 1, c: ["", "Total des lignes budgétées", f(bud), f(T.decaissement), f(T.engagement), f(T.realisation), "—", "—"] });
+    } else {
+      lignes.push({ tot: 1, c: ["", "Total", f(T.budget), f(T.decaissement), f(T.engagement), f(T.realisation), f(T.disponible), pc(T.execution)] });
+    }
+    var cols = [{ t: "Code" }, { t: "Ligne budgétaire" }, { t: "Budget voté (1)", n: 1 }, { t: "Décaissé (2)", n: 1 }, { t: "Engagé (3)", n: 1 }, { t: "Réalisé (4 = 2 + 3)", n: 1 }, { t: "Disponible (5 = 1 − 4)", n: 1 }, { t: "Exécution (4 / 1)", n: 1 }];
+    var depasse = B.lignes.filter(function (l) { return l.disponible < 0; })[0];
+    if (lecture) h += notice("", "ferme", "Liasse " + B.exercice + " figée (version 1) : le budget et les engagements se lisent, ils ne se modifient plus.", "Une correction passe par une version 2 de la liasse ; la version 1 reste lisible.");
+    if (acomp) h += notice("warn", "attention", B.sansBudget.length + " lignes ont des décaissements ou des engagements sans budget voté.", (asso ? "La note 35 reste « à compléter »." : "Le tableau d'exécution budgétaire et la note 24 restent « à compléter » : la liasse du projet ne se fige pas tant que leur budget n'est pas saisi.") + " Les montants réalisés, eux, sont déjà lus dans la balance.", '<button class="btn btn-primary btn-sm" type="button" data-f188-a="189:' + cle + ':saisie">Saisir le budget manquant</button>');
+    if (!acomp) {
+      h += '<div class="f189-kpis" style="margin-top:' + (lecture ? "0.8rem" : "0") + '"><div><b>' + f(T.budget) + '</b><small>budget voté</small></div><div><b>' + f(T.realisation) + '</b><small>réalisé (décaissé + engagé)</small></div>' +
+        '<div><b>' + f(T.disponible) + '</b><small>crédit disponible</small></div><div><b>' + pc(T.execution) + '</b><small>exécution du budget</small></div>' +
+        '<div class="ko"><b>' + B.depassements.length + ' ligne</b><small>en dépassement</small></div></div>';
+    } else h += '<div style="height:0.8rem"></div>';
+    h += table(cols, lignes, { carte: 1, cls: "f189-serre" });
+    if (!acomp && depasse) h += '<div style="margin-top:0.8rem">' + notice("warn", "attention", "Ligne " + depasse.code + " « " + depasse.libelle + " » : " + f(depasse.realisation) + " F réalisés pour " + f(depasse.budget) + " F votés.", "Dépassement de " + f(-depasse.disponible) + " F. Le tableau le montre tel quel ; l'explication se porte en note annexe.") + '</div>';
+    h += '<p class="f188-mute" style="margin:0.7rem 0 0">Décaissements lus dans la balance validée, sur les comptes de chaque ligne ; ils retombent, poste par poste, sur les emplois du tableau emplois-ressources (' + f(T.decaissement) + ' F). Engagements : contrats et bons de commande signés et non exécutés au 31/12, saisis par le cabinet.<span data-note> Colonnes : art. 12 de l\'Acte ; formules 4 = 2 + 3, 5 = 1 − 4, 6 = 4 / 1 : ' + B.source + '.</span></p>';
+    h += '<hr class="f189-sep"><p class="f189-sub">Engagements non encore payés au 31/12/' + B.exercice + ' <span class="f188-mute">' + B.engagements.length + ' pièces</span></p>';
+    h += table([{ t: "Pièce" }, { t: "Date" }, { t: "Tiers" }, { t: "Ligne" }, { t: "Nature" }, { t: "Montant", n: 1 }], B.engagements.map(function (e) { return { c: [e[0], dt(e[1]), e[2], code(e[3]), e[4], f(e[5])] }; }).concat([{ tot: 1, c: ["Total", "", "", "", "", f(T.engagement)] }]), { carte: 0 });
+    h += '<div class="f188-act f189-act">' + (lecture ? '' : '<button ' + GHOST + '>Ajouter un engagement</button><button ' + GHOST + ' data-f188-a="189:' + cle + ':saisie">Modifier le budget</button>') + '<span class="grow"></span><button ' + GHOST + '>Exporter (PDF, Excel)</button></div>';
+    return h;
+  }
+
+  /* ─────────── 2 · États par bailleur (suffixe de compte, états combinés) ─────────── */
+  function bailleurs(nom, v) {
+    var Bl = D.bailleurs, L = Bl.liste, cle = nom + ".bailleurs", lecture = v === "lecture", acomp = v === "a-completer";
+    var h = '<div class="f189-bar"><h4>États par bailleur · exercice ' + D.budget.exercice + '</h4>' + demo("États par bailleur", cle, [["servi", "Servi"], ["a-completer", "Comptes sans suffixe"], ["vide", "Aucun bailleur"], ["erreur", "Erreur"], ["lecture", "Lecture seule"]], v) + '</div>';
+    if (v === "erreur") return h + erreur("Les états par bailleur");
+    if (v === "vide") return h + etat("empty", "vide", "Aucun compte suivi par bailleur", "La balance " + D.budget.exercice + " de " + (nom === "asso" ? "l'association" : "ce projet") + " n'a aucun compte suffixé par un bailleur : tout est présenté dans les états combinés. Pour suivre un bailleur, déclarez-le avec son suffixe ; la prochaine balance importée sera lue par bailleur.", '<button class="btn btn-primary btn-sm" type="button">Déclarer un bailleur</button>');
+    var NA = Bl.nonAffecte;
+    function emp(b, p) { var x = b.emplois[p]; if (acomp && b.code === NA.bailleur && p === NA.poste) x -= NA.montant; return x; }
+    function tot(b) { var t = 0; Bl.postes.forEach(function (p) { t += emp(b, p); }); return t; }
+    h += '<div class="f189-chips">' + L.map(function (b) {
+      return '<div><b>' + b.nom + '</b><span>Suffixe ' + b.suffixe + ' · ' + f(b.recu) + ' F reçus en ' + D.budget.exercice + '</span></div>';
+    }).join("") + '</div>';
+    if (lecture) h += notice("", "ferme", "Liasse " + D.budget.exercice + " figée (version 1) : les états par bailleur se lisent et s'exportent ; les bailleurs et la répartition ne se modifient plus.", "Une correction passe par une version 2.") + '<div style="height:0.8rem"></div>';
+    if (acomp) h += notice("warn", "attention", NA.comptes + " comptes sans suffixe de bailleur (services extérieurs, " + f(NA.montant) + " F).", "Ils sont dans le tableau combiné, dans aucun état par bailleur : répartissez-les, ou corrigez la balance et importez-la de nouveau.", '<button class="btn btn-primary btn-sm" type="button">Répartir</button>') + '<div style="height:0.8rem"></div>';
+    var vues = [["combine", "Tous les bailleurs (combiné)"]].concat(L.map(function (b) { return [b.code, b.nom.replace(" (exemple)", "")]; }));
+    h += '<div class="f189-bar"><p class="f189-sub" style="margin:0">' + (ST.vue === "combine" ? "Tableau emplois-ressources, par bailleur et combiné" : "Tableau emplois-ressources du " + L.filter(function (b) { return b.code === ST.vue; })[0].nom) + '</p>' + seg("Bailleur", "vue", vues, ST.vue) + '</div>';
+    if (ST.vue === "combine") {
+      var cols = [{ t: "Réf." }, { t: "Poste" }].concat(L.map(function (b) { return { t: b.nom.replace(" (exemple)", ""), n: 1 }; }), acomp ? [{ t: "Non affecté", n: 1 }] : [], [{ t: "Combiné", n: 1 }]);
+      function rang(c, lib, vals, na, comb, t) { return { tot: t, c: [code(c), lib].concat(vals, acomp ? [na] : [], [comb]) }; }
+      var R = [{ sec: "Ressources" }];
+      L.forEach(function (b) { R.push(rang(b.code, "Fonds reçus, " + b.nom, L.map(function (x) { return x === b ? f(b.recu) : "—"; }), "—", f(b.recu))); });
+      R.push(rang("GR", "I. Ressources", L.map(function (b) { return f(b.recu); }), "—", f(Bl.recu), 1));
+      R.push({ sec: "Emplois" });
+      Bl.postes.forEach(function (p) {
+        var comb = 0; L.forEach(function (b) { comb += b.emplois[p]; });
+        R.push(rang(p, Bl.noms[p], L.map(function (b) { return fz(emp(b, p)); }), acomp && p === NA.poste ? f(NA.montant) : "—", f(comb)));
+      });
+      R.push(rang("GU", "II. Emplois", L.map(function (b) { return f(tot(b)); }), acomp ? f(NA.montant) : "—", f(Bl.GU), 1));
+      R.push(rang("GX", "V. Encaisse disponible en fin d'exercice", L.map(function (b) { return f(b.recu - tot(b)); }), acomp ? f(-NA.montant) : "—", f(Bl.FX), 1));
+      h += table(cols, R, { carte: 1 });
+      h += '<div style="margin-top:0.8rem">' + (acomp ?
+        notice("warn", "attention", "Contrôle V = VI : écart sur le " + L[1].nom + ".", "Encaisse calculée " + f(L[1].recu - tot(L[1])) + " F, fonds du bailleur en fin d'exercice (comptes suffixés " + L[1].suffixe + ") " + f(L[1].solde) + " F : l'écart de " + f(NA.montant) + " F est celui des comptes non affectés. Le combiné, lui, retombe sur le tableau du projet.") :
+        notice("ok", "ok", "Le combiné retombe sur le tableau emplois-ressources du projet.", "Ressources " + f(Bl.recu) + " F, emplois " + f(Bl.GU) + " F, encaisse de fin " + f(Bl.FX) + " F ; contrôle V = VI juste pour chaque bailleur.")) + '</div>';
+    } else {
+      var b = L.filter(function (x) { return x.code === ST.vue; })[0], t = tot(b);
+      var Lb = [{ sec: "Ressources" }, { c: [code(b.code), "Fonds reçus, " + b.nom, f(b.recu)] }, { tot: 1, c: [code("GR"), "I. Ressources", f(b.recu)] }, { sec: "Emplois" }]
+        .concat(Bl.postes.map(function (p) { return { c: [code(p), Bl.noms[p], fz(emp(b, p))] }; }),
+          [{ tot: 1, c: [code("GU"), "II. Emplois", f(t)] }, { tot: 1, c: [code("GV"), "III. Excédent des fonds reçus sur les emplois", f(b.recu - t)] }, { c: [code("GW"), "IV. Fonds disponibles en début d'exercice", fz(b.debut)] },
+           { tot: 1, c: [code("GX"), "V. Montant net de l'encaisse disponible", f(b.recu - t)] }, { c: [code("FX"), "Fonds du bailleur en fin d'exercice (comptes suffixés " + b.suffixe + ")", f(b.solde)] },
+           { tot: 1, c: [code("GZ"), "VII. Contrôle : V = VI", b.recu - t === b.solde ? '<span class="dc-badge ok">OK</span>' : '<span class="dc-badge fin-ko">Écart ' + f(b.recu - t - b.solde) + '</span>'] }]);
+      h += table([{ t: "Réf." }, { t: "Poste" }, { t: D.budget.exercice, n: 1 }], Lb);
+    }
+    h += '<p class="f188-mute" style="margin:0.7rem 0 0">Un compte suffixé (par exemple 245125 et 625225 pour le bailleur 25) est lu sur son compte racine pour les états combinés, et sur son suffixe pour l\'état du bailleur. Avec des bailleurs suivis, les états combinés sont obligatoires.<span data-note> Source : guide d\'application, p. 18 (sycebnl-amorce.json, mecanismes.suiviParBailleur) ; cadrage Q3.</span></p>';
+    h += '<div class="f188-act f189-act">' + (lecture ? '' : '<button ' + GHOST + '>Déclarer un bailleur</button>') + '<span class="grow"></span><button ' + GHOST + '>Exporter l\'état ' + (ST.vue === "combine" ? "combiné" : "du bailleur") + ' (PDF, Excel)</button></div>';
+    return h;
+  }
+
+  /* ─────────── 3 · Contributions volontaires en nature (classe 9, note 1) ─────────── */
+  function nature(nom, v) {
+    var N = D.nature, S = N.smig, cle = nom + ".nature", asso = nom === "asso", lecture = v === "lecture", acomp = v === "a-completer";
+    var h = '<div class="f189-bar"><h4>Contributions volontaires en nature · exercice ' + N.exercice + ' <span class="f188-mute">classe 9 · ' + (asso ? "note 1" : "notes annexes") + '</span></h4>' +
+      demo("Contributions en nature", cle, [["servi", "Servi"], ["a-completer", "À compléter"], ["vide", "Aucune"], ["erreur", "Erreur"], ["lecture", "Lecture seule"]], v) + '</div>';
+    if (v === "erreur") return h + erreur("Les contributions en nature");
+    if (v === "vide") return h + etat("empty", "vide", "Aucune contribution en nature déclarée pour " + N.exercice, "Bénévolat, prêt de locaux ou de matériel, dons de biens, prestations gratuites : ils s'enregistrent en classe 9 s'ils sont significatifs et valorisables, avec une pièce par contribution. Ils ne touchent ni la trésorerie ni le résultat ; " + (asso ? "la note 1 les présente." : "les notes annexes les présentent."), '<button class="btn btn-primary btn-sm" type="button">Déclarer une contribution</button>');
+    h += notice("", "information", "Bénévolat valorisé au SMIG horaire : " + hr(S.horaire) + " F de l'heure.",
+      "SMIG mensuel " + f(S.mensuel) + " F (" + S.texte + "), tiré du référentiel social " + S.version + ", divisé par " + hr(S.heures) + " heures : base horaire à confirmer (texte de la durée légale non relu). Modifiable pour ce dossier.",
+      lecture ? "" : '<button ' + GHOST_SM + '>Modifier pour ce dossier</button>');
+    if (lecture) h += '<div style="height:0.6rem"></div>' + notice("", "ferme", "Liasse " + N.exercice + " figée (version 1) : les contributions se lisent, elles ne se modifient plus.", "Une correction passe par une version 2.");
+    if (acomp) h += '<div style="height:0.6rem"></div>' + notice("warn", "attention", "1 contribution sans méthode de valorisation : elle n'est pas comptabilisée.", "Une pièce par contribution : date, nature, personne, mode d'évaluation. Tant que sa valeur n'est pas établie, elle reste hors de la classe 9 et de la note 1.", '<button class="btn btn-primary btn-sm" type="button">Compléter</button>');
+    var rows = N.lignes.map(function (l) {
+      var meth = l[5] !== null && l[4] === "SMIG horaire du pays" ? "SMIG horaire du pays : " + f(l[5]) + NB + "h × " + hr(l[6]) + NB + "F" : (l[5] !== null ? l[4] + " : " + l[5] + " × " + f(l[6]) + NB + "F" : l[4]);
+      return { c: [dt(l[0]), '<b>' + l[2] + '</b><br><span class="f188-mute">' + l[1] + '</span>', l[3], meth, f(l[7]), '<span class="f189-cpt">' + l[8] + ' / ' + l[9] + '</span>'] };
+    });
+    if (acomp) { var x = N.sansMethode; rows.push({ c: [dt(x[0]), '<b>' + x[2] + '</b><br><span class="f188-mute">' + x[1] + '</span>', x[3], '<span class="dc-badge warn">Méthode à renseigner</span>', "—", '<span class="f189-cpt">—</span>'] }); }
+    rows.push({ tot: 1, c: ["", "Total valorisé", "", "", f(N.total), ""] });
+    h += '<div style="height:0.8rem"></div>' + table([{ t: "Date" }, { t: "Contributeur" }, { t: "Objet" }, { t: "Méthode de valorisation", lab: "Méthode" }, { t: "Valeur", n: 1 }, { t: "Comptes (emploi / ressource)", lab: "Comptes" }], rows, { carte: 1 });
+    var dn = N.lignes[0];
+    h += '<p class="f188-mute" style="margin:0.6rem 0 0">Le don en nature reçu le ' + dt(dn[0]) + ' (' + dn[2] + ') est la même pièce que son écriture du registre des donateurs : il est valorisé ici, jamais au compte de résultat.</p>';
+    h += '<hr class="f189-sep"><p class="f189-sub">' + (asso ? "Note 1 · contributions volontaires en nature" : "Note annexe · contributions volontaires en nature") + ' <span class="f188-mute">ni trésorerie ni résultat</span></p>';
+    var cc = [{ t: "Compte" }, { t: "Libellé" }, { t: "Montant", n: 1 }];
+    h += '<div class="f188-grid2"><div>' + table(cc, [{ sec: "Emplois (comptes 90)" }].concat(N.note1.emplois.map(function (r) { return { c: [code(r[0]), r[1], f(r[2])] }; }), [{ tot: 1, c: ["", "Total des emplois", f(N.total)] }])) + '</div><div>' +
+      table(cc, [{ sec: "Ressources (comptes 91)" }].concat(N.note1.ressources.map(function (r) { return { c: [code(r[0]), r[1], f(r[2])] }; }), [{ tot: 1, c: ["", "Total des ressources", f(N.total)] }])) + '</div></div>';
+    h += '<p class="f188-mute" style="margin:0.6rem 0 0">Emplois et ressources s\'équilibrent. Les comptes 86 et 87 du plan SYCEBNL ne portent pas ces contributions (86 : reprises HAO ; 87 : variations de stocks de dons en nature HAO).<span data-note> Sources : plan-comptable-sycebnl.json (comptes 900 à 914) ; guide d\'application, Application 20 (sycebnl-amorce.json) ; cadrage Q4 (SMIG du paquet, modifiable par dossier).</span></p>';
+    h += '<div class="f188-act f189-act">' + (lecture ? '' : '<button ' + GHOST + '>Déclarer une contribution</button>') + '<span class="grow"></span><button ' + GHOST + '>Exporter ' + (asso ? "la note 1" : "la note") + ' (PDF, Excel)</button></div>';
+    return h;
+  }
+
+  /* ─────────── 4 · Registre des donateurs : la fiche de l'écriture à signer (Q-PO-1235-2, arbitrage du 16/12) ─────────── */
+  function don(s) {
+    consomme(s);
+    var X = D.don, v = ST.don, signee = v === "signee";
+    var absente = v === "absente" || v === "conflit" || signee, adresse = (v === "renseignee" || v === "conflit") ? "afi.lawson@exemple.tg" : "";
+    var etatB = { manquante: '<span class="dc-badge warn">À compléter</span>', absente: '<span class="dc-badge ok">Complète</span>', renseignee: '<span class="dc-badge ok">Complète</span>', conflit: '<span class="dc-badge fin-ko">À corriger</span>', signee: '<span class="dc-badge ok">Signée</span>' }[v];
+    var h = '<hr class="f189-sep"><div class="f189-don"><div class="f189-bar"><p class="f189-sub" style="margin:0">Écriture n° ' + X.numero + ' · ' + X.nom + ' · ' + f(X.montant) + NB + 'F · ' + X.mode.toLowerCase() + ' ' + etatB + '</p>' +
+      demo("Fiche du don", "don", [["manquante", "Adresse manquante"], ["absente", "Absence déclarée"], ["conflit", "Adresse et case (erreur)"], ["renseignee", "Adresse renseignée"], ["signee", "Signée"]], v) + '</div>';
+    if (signee) {
+      h += notice("ok", "ok", "Écriture signée le 12/01/2026 par la présidente (rang 5).", "Une écriture signée ne se modifie plus ; une erreur se corrige par une nouvelle écriture.") +
+        '<div class="dc-grid" style="margin-top:0.8rem"><div class="dc-field"><label>Personne physique</label><div class="f189-val">' + X.nom + '</div></div><div class="dc-field"><label>Domicile</label><div class="f189-val">' + X.domicile + '</div></div>' +
+        '<div class="dc-field"><label>Adresse électronique</label><div class="f189-val"><i>néant (déclaré par l\'entité)</i></div></div><div class="dc-field"><label>Date et mode</label><div class="f189-val">' + dt(X.date) + ' · ' + X.mode.toLowerCase() + '</div></div></div></div>';
+      return h;
+    }
+    h += '<div class="dc-grid"><div class="dc-field"><label for="f189Nom">Nom et prénoms</label><input id="f189Nom" value="' + X.nom + '"></div>' +
+      '<div class="dc-field"><label for="f189Dom">Domicile</label><input id="f189Dom" value="' + X.domicile + '"></div>' +
+      '<div class="dc-field' + (v === "manquante" ? ' todo' : '') + '"><label for="f189Courriel">Adresse électronique</label><input id="f189Courriel" type="email" value="' + adresse + '"' +
+        (v === "absente" ? ' disabled placeholder="néant (déclaré par l\'entité)"' : (v === "manquante" ? ' placeholder="à compléter"' : '')) + (v === "conflit" ? ' aria-invalid="true" aria-describedby="f189ErrCourriel"' : '') + '>' +
+        (v === "conflit" ? '<p class="f189-err" id="f189ErrCourriel">Une adresse est saisie et son absence est déclarée : effacez l\'adresse ou décochez la case.<span data-note> (422 ECRITURE_DONATEUR_INVALIDE)</span></p>' : '') + '</div></div>' +
+      '<label class="f189-chk"><input type="checkbox" data-f188-a="189:don:bascule"' + (absente ? ' checked' : '') + '><span><b>Le donateur n\'a pas d\'adresse électronique</b><small>L\'absence est déclarée par l\'entité : l\'adresse n\'est plus exigée pour signer, et le registre comme son export indiquent « néant (déclaré par l\'entité) ».</small></span></label>';
+    if (v === "manquante") h += '<div style="height:0.7rem"></div>' + notice("warn", "attention", "Il manque l'adresse électronique du donateur.", "L'art. 17 la demande pour une personne physique. S'il n'en a pas, cochez la case ci-dessus : l'écriture pourra partir à la signature.");
+    if (v === "absente") h += '<p class="f188-mute" style="margin:0.6rem 0 0">Dans le registre et à l\'export : « Adresse électronique : néant (déclaré par l\'entité) ».</p>';
+    if (v === "renseignee") h += '<p class="f188-mute" style="margin:0.6rem 0 0">L\'écriture est complète : elle part avec l\'envoi à la présidente pour signature.</p>';
+    h += '<div class="f188-act f189-act"><button ' + GHOST + (v === "conflit" ? ' disabled title="Effacez l\'adresse ou décochez la case."' : '') + '>Enregistrer la fiche</button></div></div>';
+    return h;
+  }
+
+  /* L'onglet demandé par FE-188 (bloc « asso » ou « projet »). */
+  function onglet(nom, o, s) {
+    consomme(s);
+    var v = ST[nom + "." + o];
+    if (o === "budget") return budget(nom, v);
+    if (o === "bailleurs") return bailleurs(nom, v);
+    if (o === "nature") return nature(nom, v);
+    return "";
+  }
+
+  /* Le projet est cofinancé par deux bailleurs : l'en-tête, le tableau emplois-ressources et les notes de FE-188 les lisent. */
+  F.D.projet.bailleurs = D.bailleurs.liste.map(function (b) { return [b.code, b.nom, b.recu]; });
+  window.__fe189 = {
+    D: D, onglet: onglet, don: don,
+    registre: function (s) { consomme(s); return { signee: ST.don === "signee" ? D.don.nom : null, pret: ST.don === "absente" || ST.don === "renseignee" }; },
+    etat: function (nom, o, v) { if (o === "don") ST.don = v; else if (o === "vue") ST.vue = v; else ST[nom + "." + o] = v; F.etat(nom, "servi", o === "don" ? "registre" : (o === "vue" ? "bailleurs" : o)); }
+  };
+  F.etat("projet", "servi", "er");
+  F.etat("asso", "servi", "bilan");
 })();
 </script>
