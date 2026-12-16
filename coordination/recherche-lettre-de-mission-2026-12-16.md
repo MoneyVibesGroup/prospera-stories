@@ -485,3 +485,35 @@ fiche du client.
    extrait plus long, demander l'autorisation à l'OHADA (Secrétariat permanent) ou à l'IFAC.
 4. **Vérifier** les textes non ouverts : loi LBC/FT applicable au Togo (2018-004 ou la loi de décembre 2025), loi sur les
    données personnelles, article de l'AUDCIF équivalent à l'ancien article 8, plan d'action IFAC de l'ONECCA-Togo (2021).
+
+## 9. Arbitrages PO du 16/12 (Fable)
+
+Les points « Au PO » du § 7, et le mandat du registre des donateurs, tranchés le 16/12 par un sous-agent Fable (reçus de
+D, appliqués par C). Numéros pris par C : **STORY-1285** (la lettre adaptée pour un client, § 5.3) et **STORY-1286** (le
+modèle de base 2027.1 à variantes par famille), toutes deux « à planifier, lot 10 » ; **FE-144** amendée le 16/12
+(AC-8 → AC-17).
+
+1. **Plan du guide OHADA pour la 2027.1** : confirmé. La publication attend la relecture par un expert-comptable inscrit.
+   Aucune clause ne dit qu'un agent IA agit seul. (STORY-1286, D-1286-1.)
+2. **Segment « ni un audit, ni un examen limité » de `nature`** : verrouillé (422 `LETTRE_PIED_VERROUILLE` sur ce
+   segment seulement). `vigilance` reste obligatoire et réécrivable. FE-144 : cadenas sur la phrase, l'assistant n'y
+   propose rien. (STORY-1285, D-1285-3 ; STORY-1286, D-1286-4 ; FE-144 AC-9.)
+3. **Marque « adaptée » dans le PDF** : aucune, ni à l'aperçu ni dans la version figée ; un test le vérifie. La marque
+   reste à l'écran et dans l'historique. (STORY-1285, D-1285-5 et AC-6 ; FE-144 AC-10.)
+4. **Motif d'une adaptation** : facultatif, sauf pour la réécriture d'une clause obligatoire : REQUIS, 10 à 300
+   caractères (422 `LETTRE_MOTIF_REQUIS`) ; confirmé par l'utilisateur le 16/12 (relayé par D). FE-144 : champ requis
+   dans ce cas, avec sa phrase d'erreur. (STORY-1285, D-1285-4 ; FE-144 AC-11.)
+5. **Variantes par famille** : une story à part, **STORY-1286**, livrée AVANT la publication de la 2027.1 (`travaux`
+   n'existe que par ses variantes).
+6. **Annexes A et B** : obligatoires, réécrivables, non retirables, à l'étape « Lettre » ; B préremplie depuis les
+   prestations de la mission. (STORY-1286, D-1286-5 ; FE-144 AC-12.)
+7. **Avenant** : les adaptations précédentes sont `proposees`. Une route de confirmation par clause, rien de précoché,
+   pas de « tout reprendre ». (STORY-1285, D-1285-6 et AC-8 ; FE-144 AC-13.)
+8. **Mandat du registre des donateurs** : il reste une PIÈCE À PART. La 2027.1 gagne une clause facultative
+   `mandat-registre-donateurs`, EBNL seulement, avec une pastille obligatoire « référence du mandat ». L'empreinte prend
+   la référence et la date de la pièce. Révoquer ou renouveler le mandat n'impose pas d'avenant. La pièce elle-même
+   relève de la story SYCEBNL de C (bilan, lot après 1234, rien à coder ici). FE-144 : la clause n'est proposée qu'aux
+   clients EBNL. (STORY-1286, D-1286-6 ; STORY-1285, D-1285-8 ; FE-144 AC-14.)
+
+Maquette : étape « Lettre » de FE-144 et signature sur mandat du registre des donateurs (STORY-1235), avec le pied de
+l'export, dans le prototype cumulatif (vue « Espace applicatif »).
