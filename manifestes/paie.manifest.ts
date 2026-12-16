@@ -1,12 +1,12 @@
 // Manifeste M41 — La paie du cabinet : les salariés d'un client et les éléments du mois (format du contrat de module,
 // clause C1, amendée le 2026-11-10, le 2026-11-11 et le 2026-11-12).
 // Source : prospera-stories, `manifestes/paie.manifest.ts` (STORY-1091, 2026-12-02 ; 0.2.0 : STORY-1092, 2026-12-02 ;
-// 0.3.0 : STORY-1170, 2026-12-02). Le service porteur en garde une
+// 0.3.0 : STORY-1170, 2026-12-02 ; 0.4.0 : STORY-1169, 2026-12-16). Le service porteur en garde une
 // copie à l'octet dans `src/vendor/manifestes/paie.manifest.ts`, gardée par son empreinte (`ORIGINE.json`).
 // Références : prds/prd-services-cabinet-2026-11-18/prd.md (FR-20 → FR-22, §2.3, §5) ; epics-services-cabinet-2026-11-18.md
 //              (EPIC-269, lot P1 : STORY-1091, 1092, FE-145, AP-53) ; plan du lot 8, D-L8-4 (le référentiel social lu
 //              au paquet fiscal du Togo) ; spine du moteur AD-17, AD-24 (état publié) ; stories/STORY-1091.md,
-//              stories/STORY-1092.md, stories/STORY-1170.md.
+//              stories/STORY-1092.md, stories/STORY-1170.md, stories/STORY-1169.md.
 //
 // Hors manifeste, pour mémoire :
 // - Module porté par le service NEUF `prospera-paie-service` (code `paie`), dossier `src/modules/paie/`, derrière SA
@@ -33,6 +33,10 @@
 //   bulletins figés, coordonnées du salarié bénéficiaire), figés (SHA-256), chiffrés au repos, versionnés ; aucune route
 //   qui paie, vire ou transmet à une banque, aucun accès bancaire de l'employeur (garde structurelle). Aucun fait, aucun
 //   droit neuf : produire exige `paie:periode:cloturer`, le fichier en clair `paie:salarie:gerer` (tracé).
+// - 0.4.0 (STORY-1169) : la déclaration CNSS mensuelle (DRC) d'une période clôturée, PRODUITE et JAMAIS DÉPOSÉE : un fichier
+//   Excel au format du guide de la CNSS (v1.0, décembre 2023 : 15 colonnes), chiffres des bulletins figés, figé (SHA-256),
+//   chiffré au repos, versionné ; le dépôt sur le portail de la CNSS reste au client (la route « depot » note seulement la
+//   référence). Aucun fait, aucun droit neuf : produire exige `paie:periode:cloturer`, le fichier en clair `paie:salarie:gerer`.
 // - Droits (C7) : déclarés ici, attribués dans `auth-service` (catalogue de tenant, HORS du jeton) : `CAB_ASSOCIE` (et
 //   `TENANT_ADMIN`) les quatre ; `CAB_COLLABORATEUR` (et `TENANT_USER`) tous sauf `paie:periode:cloturer` (FE-145 : le
 //   collaborateur prépare, l'associé clôture). Aucun au client. Le service les lit par `GET /moi/droits`.
@@ -42,7 +46,7 @@
 
 export const MANIFESTE_PAIE = {
   code: 'paie',
-  version: '0.3.0',
+  version: '0.4.0',
 
   // C1 : aucune dépendance dure. dossier-service est du socle : il n'entre pas dans `depends`.
   depends: [],
@@ -102,6 +106,8 @@ export const MANIFESTE_PAIE = {
     'GET /api/v1/paie/dossiers/{dossierId}/periodes/{periode}/ordres-de-virement',
     'GET /api/v1/paie/dossiers/{dossierId}/periodes/{periode}/ordres-de-virement/banque',
     'GET /api/v1/paie/dossiers/{dossierId}/periodes/{periode}/ordres-de-virement/mobile-money',
+    'GET /api/v1/paie/dossiers/{dossierId}/periodes/{periode}/declaration-cnss',
+    'GET /api/v1/paie/dossiers/{dossierId}/periodes/{periode}/declaration-cnss/fichier',
   ],
 
   // C13, point 7 (chemins vus par le service). À créer.

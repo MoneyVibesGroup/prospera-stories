@@ -339,6 +339,9 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ B (2026-12-16, STORY-1169, poste 2) : recopier le manifeste `paie` 0.4.0 au catalogue** (deux routes de lecture
+  neuves : `GET …/periodes/{periode}/declaration-cnss` et `…/declaration-cnss/fichier` ; aucun droit, aucun fait neuf),
+  regroupée avec la recopie de la 0.3.0 (STORY-1170) si elle est encore ouverte. — ouverte
 - **→ B (2026-12-16, STORY-1236) : le droit de la plateforme `jours-feries:publier`** dans auth-service (donné à
   `PLATFORM_ADMIN`, comme `referentiel-social:publier`), sa recopie dans `permission.enum.ts` du catalogue et le relais
   du BFF `admin-panel` vers `/api/v1/admin/referentiels/jours-feries/{pays}/{annee}` de fiscal-service (`GET`,
@@ -843,6 +846,17 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-16, STORY-1169 (lot 9 n° 21, EPIC-269, poste 2) — `prospera-paie-service`, annoncé AVANT le code.** Quatre routes
+  neuves sous `/api/v1/paie/dossiers/{dossierId}/periodes/{periode}` : `GET /declaration-cnss` (aperçu : récapitulatif,
+  lignes aux numéros d'assuré masqués, échéance, manques, version produite et dépôts ; `paie:dossier:consulter`),
+  `POST /declaration-cnss` (produire ou rendre la version courante ; `paie:periode:cloturer`), `GET
+  /declaration-cnss/fichier` (le `.xlsx` figé au format du guide de la CNSS, 15 colonnes, `X-Empreinte-Sha256`,
+  téléchargement tracé ; `paie:salarie:gerer`), `POST /declaration-cnss/depot` (`{ reference, deposeLe? }` : noter le
+  dépôt fait par le client sur le portail, rien n'est transmis ; `paie:periode:cloturer`). Refus : `422
+  DONNEES_DRC_MANQUANTES { manques }`, `404 DRC_NON_PRODUITE` ; repris `PERIODE_NON_CLOTUREE`, `PRODUCTION_CONCURRENTE`,
+  `DOCUMENT_ALTERE`. Manifeste `paie` **0.4.0** (deux lectures neuves), aucun droit, aucun fait, aucun topic. Document
+  `paie_documents` nature `DRC_CNSS`. Fiche : `stories/STORY-1169.md`. **→ B** : recopie au catalogue. **→ A/C (FE-145
+  amendée R1)** : l'écran lit ces routes.
 - **2026-12-16, STORY-1234 (lot 9 n° 12, EPIC-284) — `bilan-service`, annoncé AVANT le code.** Additif facultatif
   `LiasseDto.projetEbnl` (`ProjetEbnlDto`) : `{ paquet, tableauEmploisRessources: { ouvertureN1, lignes: [{ code,
   libelle, type, montantN, cumulDebut, cumulFin, statut, posteeParProspera, comptes, motif }], horsTableau, controleVVI },
@@ -1004,6 +1018,11 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-16 — STORY-1169 : la DRC CNSS (poste 2).** **Choix par défaut appliqués** (fiche `stories/STORY-1169.md`) :
+  **Q-PO-1169-1** — modèle `.xlsx` de la CNSS inconnu (portail) : un onglet `DRC`, en-tête des 15 libellés du guide en
+  ligne 1 ; **Q-PO-1169-2** — une ligne par salarié, nature de rémunération 1 ; **Q-PO-1169-3** — arrondi : la somme des
+  entiers des bulletins ; **Q-PO-1169-4** — échéance le 15 sans report d'un jour non ouvré, majorations non calculées ;
+  **Q-PO-1169-5** — motifs de sortie aux codes à trois chiffres (101 → 206), colonnes « complément AMU » non produites.
 - **❓ 2026-12-16 — STORY-1234 : les projets de développement sous SYCEBNL.** **Choix par défaut appliqués, à trancher
   par Fable** (fiche `stories/STORY-1234.md`) : **Q-PO-1234-1** — compte d'exploitation : `RC` (`71`) repris de la
   table p. 431 bien qu'absent de la p. 402, `XA` = `RA` → `RE` ; les codes `TJ` et `TK` imprimés deux fois deviennent
