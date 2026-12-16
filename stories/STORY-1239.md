@@ -1,8 +1,8 @@
 # STORY-1239 : NAEMA facultatif ; indicateurs calculés et gardés à chaque balance validée, sans affichage ; rien ne bloque sans NAEMA (P8, R6)
 
-Status: in-progress — 2026-12-16 (poste 2, `REGLES-DES-GROUPES.md` §1.11 ; groupe C, lot 9 n° 17, EPIC-286, 4 points).
+Status: code — 2026-12-16 (poste 2, `REGLES-DES-GROUPES.md` §1.11 ; groupe C, lot 9 n° 17, EPIC-286, 4 points).
 Amendée P8 le 08/12/2026 (décision de l'utilisateur). Fiche écrite juste avant le code, annoncée dans « ⚠ Contrats » du
-journal de C. Dépôts : `prospera-balance-service` (le code NAEMA ne bloque rien) et `prospera-bilan-service` (les
+journal de C. Code rendu : balance PR **#215**, bilan PR **#227** (non fusionnées). Dépôts : `prospera-balance-service` (le code NAEMA ne bloque rien) et `prospera-bilan-service` (les
 indicateurs gardés).
 
 **Rempart :** R6 (données de tous les cabinets) · **Proposition :** P8 (les repères de secteur) · **Écran :** FE-183 (A,
@@ -97,3 +97,28 @@ rapport au secteur » ; le rattrapage du passé ; la nomenclature NAEMA publiée
   code NAEMA se lit et s'écrit par le profil de la société, comme avant ; sans code, la complétude ne dit plus rien.
 - **→ B (1255)** : la lecture de l'état de l'accord et la règle de sortie sont à vous ; les indicateurs gardés sont au
   `bilan-service`, par dossier, **sans** route de valeur : à ouvrir par 1255, derrière le consentement.
+
+## Livraison (poste 2, 16/12/2026)
+
+**Statut : `code`** — `prospera-balance-service` PR **#215** (`MNV-1239`, tête `b1f8ce3`, base `dev`) et `prospera-bilan-service` PR **#227**
+(`MNV-1239`, tête `27fafe7`, base `dev`), **non fusionnées**, à intégrer par le poste 1.
+
+**Livré.** balance : `codeNaema` quitte `CHAMPS_OPTIONNELS_DSF` (D-1239-1) ; 3 tests neufs, attendus de l'e2e `GET /completude` mis à
+jour. bilan : module `indicateurs-gardes` (collection `indicateurs_gardes`, règle pure, service, dépôt par dossier, route de métadonnées),
+appel ajouté à la fin de `JeuEtatsService.creerBrouillon` et `recalculer`, plans C13 (effacement oui, export non justifié), `openapi.json`
+régénéré. Aucun topic, aucun fait sortant, aucun consommateur Kafka neuf.
+
+**Prouvé sans Docker.** balance : tsc, eslint ; `profil-societe` 24 suites sur 25, 366 tests ; mutation (NAEMA réclamé de nouveau) : 4 rouges.
+bilan : tsc, build, eslint ; `indicateurs-gardes` 4 suites / 16 tests ; `jeu-etats.service.spec` 188/188 (5 neufs) ; plans C13 verts ;
+`openapi.spec` 10/10 ; mutations (classement sans NAEMA, jeu sans balance, garde qui bloque, `upsert`, fuite du code, appel de création retiré) :
+6/6 rouges sur l'assertion.
+
+**Reste à prouver sur le poste 1.** `docker compose up` des deux services ; e2e sur vrai MongoDB (jeu sur balance validée ⇒ une ligne, rejeu ⇒
+une ligne, index unique ; e2e `profil-societe` de balance) ; les 5 suites qui chargent `@confluentinc/kafka-javascript` (balance
+`profil-societe.module.spec`, bilan `bilan.module.*.spec` x3 et `declaration-deposee-consumer.bootstrap.spec`) ; suite complète de bilan (non
+rejouée : plus de 5 minutes par suite sous charge) ; régénération d'`openapi.json` après rebase sur `c/story-1234` et `a-ecarts-lot9`.
+
+**Écarts.** Le fait de validation ne porte pas les lignes : une balance validée **sans jeu d'états** ne garde rien (Q-PO-1239-1) ; pas de
+rattrapage du passé (Q-PO-1239-2) ; la règle de sortie au retrait de l'accord est celle de 1255 (Q-PO-1239-3). **→ A** : FE-183 lit
+`GET …/bilan/indicateurs-gardes` pour le « combien / quel exercice / quelle balance » ; le code NAEMA se lit et s'écrit par le profil, sa
+complétude ne le réclame plus.

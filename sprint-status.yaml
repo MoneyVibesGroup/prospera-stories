@@ -340,14 +340,15 @@ reserved_ranges:
       le poste 1 : `POST …/dossier/viser` (droit `valider`), niveau de preuve calculé, accusés joints, visa caduc si le
       dossier change ; rien dans `bilan` ni `scripts/referentiels` ; `openapi.json` à régénérer après rebase sur 1234.
   - range: "STORY-1239"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, lot 9 n° 17 (EPIC-286, 4 pts, P8, R6) — NAEMA facultatif : gardé s'il est saisi ; indicateurs calculés et gardés à chaque balance validée, sans affichage ; rien ne bloque sans NAEMA ; balance-service, bilan-service"
     source_doc: "prospera-stories/stories/STORY-1239.md"
     reserved_on: "2026-12-08"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
       (PR non fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend.
-      Fiche à écrire juste avant le code.
+      Code rendu le 2026-12-16 : balance PR #215 (tête b1f8ce3), bilan PR #227 (tête 27fafe7), base dev, NON fusionnées.
+      Reste à prouver sur le poste 1 : docker compose up des deux services, e2e sur vrai MongoDB, suites Kafka, openapi.json.
   - range: "STORY-1284"
     status: "code"
     owner: "Groupe C, lot 9 n° 20 bis (EPIC-286, 5 pts, R1, R2) — un paquet fiscal Togo par loi de finances (2026, 2027 à parution, 2025, 2024), chaque valeur citée mot pour mot, statut « à valider par un fiscaliste » ; prospera-fiscal-service, après 1243"
