@@ -148,7 +148,8 @@ exercices/{exerciceId}/lettrages-proposes` :
   caduque, prete, reserves: Reserve[], proposeeLe, proposeePar, decision?: { decision, par, le, motif, commentaire?,
   enLot?, lettrage?: { id, code } } }` (montants en entiers, unité de la devise).
 - `LigneProposee` : `{ cle, ecritureId, ligne, numero, journal, dateEcriture, libelle, reference | null, sens, montant,
-  reste, montantPropose }` (`reste` : à la lecture ; `null` partout si la ligne n'est plus lue).
+  reste, montantPropose }` (`reste` : le reste à lettrer à la lecture, 0 pour une ligne lettrée entièrement ; les
+  autres champs sont ceux du moment de la proposition).
 - `Provenance` : `{ type: 'REGLE', source: 'REGLE_DU_LETTRAGE', critere: 'REFERENCE' | 'MONTANT_ET_DATE', fenetreJours,
   explication }` ou `{ type: 'IA', source: 'IA', ia: { propositionId, capacite: 'comptabilite/lettrage@1', version,
   confiance, expireLe }, explication, article? }`.
@@ -166,7 +167,8 @@ exercices/{exerciceId}/lettrages-proposes` :
 ## Fichiers communs (D-L8-1)
 
 - `prospera-comptabilite-service` : `src/lettrage/lettrage.service.ts` (B : `DemandeDeLettrage.reprise`, origine reprise
-  dans `choixDuLettrage`, lecture publique `lignesOuvertes`) ; `src/module.manifest.ts` et sa garde (0.26.0) ;
+  dans `choixDuLettrage`, lecture publique `lignesOuvertes`) ; `src/lettrage/lettrage.module.ts` (B : `exports:
+  [LettrageService]`, complément du 16/12) ; `src/module.manifest.ts` et sa garde (0.26.0) ;
   `src/instance/effacement/plan-d-effacement.ts` (une collection) ; `openapi.json` (cliché). Source du manifeste :
   `manifestes/comptabilite.manifest.ts` 0.26.0 (cette PR) ; recopie au catalogue → B.
 - `prospera-ia-service` : `src/modules/ia/capacites/index.ts` (une ligne, prêt de B).
