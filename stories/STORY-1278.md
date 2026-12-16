@@ -1,6 +1,6 @@
 # STORY-1278 : Le rôle métier effectif dans toutes les réponses d'administration des membres
 
-Status: in-progress (2026-12-16) — poste 2 (`REGLES-DES-GROUPES.md` §1.11), prise en avance du lot 10 de B, n° 12
+Status: code (2026-12-16, auth PR #77 non fusionnée, à intégrer par le poste 1) — poste 2 (`REGLES-DES-GROUPES.md` §1.11), prise en avance du lot 10 de B, n° 12
 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 12 ; identifiant réservé par le plan).
 
 **Épic :** EPIC-264 (droits et rôles) · ticket `TICKET-BACKEND-role-metier-absent-de-la-reponse-des-membres.md`
@@ -77,6 +77,18 @@ Par ajout, sans casser l'existant :
 - Les écrans (FE-115, groupe A) ; le BFF de l'espace applicatif ; le jeton (inchangé) ; les droits hors du jeton
   (STORY-949) ; les rôles de plateforme.
 
-## Livraison
+## Livraison (poste 2)
 
-(à écrire à la livraison)
+Code : `prospera-auth-service` **PR #77** (base `dev`, branche `MNV-1278`, tête `b8b8e05`), **non fusionnée**.
+
+- `PATCH /users/{id}` rend `roleMetier` ; `UpdatedMember` porte le `tenantRole` stocké ; le libellé du socle se replie sur
+  `TENANT_SYSTEM_ROLES` ; cliché `openapi.json` mis à jour (D-1278-1 à 6 inchangées).
+- Preuves sans Docker (Node 25) : lint des six fichiers touchés 0 ; `tsc` 0 ; `nest build` 0 ; jest complet **108/112
+  suites, 1705/1706 tests** (les 4 suites rouges, kafka-producer, kafka-bootstrap, outbox-relay et app-cablage,
+  n'ont pas le binding natif `@confluentinc/kafka-javascript` sur ce poste Windows) ; users + rbac + admin + openapi
+  **33/33 suites, 544/544** ; trois mutations rougissent sur l'assertion (réponse du PATCH sans rôle, sans repli de
+  libellé, sans `tenantRole` stocké).
+- Reste à prouver sur le poste 1 : `docker compose up` d'auth ; les quatre suites Kafka et le câblage ; e2e sur vrai
+  MongoDB (un associé sans rôle attribué rétrogradé par `PATCH` répond `CAB_COLLABORATEUR`, `PAR_DEFAUT`) ; rebase
+  sur `dev` à jour.
+- Qui doit agir : le groupe B (intégration) ; A (FE-115) lit `roleMetier`, types à régénérer depuis le cliché d'auth.
