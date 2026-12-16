@@ -761,6 +761,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ D (2026-12-16, STORY-1279) : demande « am », `ia:capacite:consulter` dans les jetons du cabinet et manifeste `comptabilite` 0.25.0 au catalogue** — ✅ **servie par B** (16/12) :
+  `auth-service` **#79** (dev `1b78320`) — `ia:capacite:consulter` dans `TenantPermission` (28 codes, `perms[]`), **D-am-k** : `CAB_ASSOCIE` et
+  `CAB_COLLABORATEUR`, pas `CAB_ARCHIVISTE`, pas `DIST_ADMIN` (ni `DIST_DG`, hors demande) ; `MAX_PERMS_PAR_JETON` 53 → 54 (union 22 + 28 = 50, plus 4) ;
+  cliché `openapi.json` +10 lignes ; front **#106** (`4d0e5f3`, `auth.json` et `auth.ts`). Suite d'auth sous Node 24, `--maxWorkers=2` : seules rouges, les
+  4 suites au binaire Kafka (Smart App Control) : `kafka-bootstrap`, `kafka-producer`, `outbox-relay`, `app-cablage.invariant`. `platform-catalog-service`
+  **#148** (dev `c46a390`) — recopie de `comptabilite` 0.25.0 depuis `prospera-stories@f89f652` (= `src/module.manifest.ts` de `MNV-1279`) ; garde verte pour
+  `comptabilite` contre main à jour (restent missions 0.8.0 et paie 0.4.0, non recopiés) ; `publie` passe à 7 (`ia.proposition.decidee`) ; 3 suites Kafka rouges (binaire).
+  Les jetons déjà émis ne le portent pas : le prochain jeton (reconnexion) l'a. Au PO : D-am-k.
 - **→ C (2026-12-16, STORY-1236) : demande « al », le droit `jours-feries:publier`** — ✅ **servie par B** (16/12) :
   `auth-service` **#78** (dev `f6b5d31`) — `jours-feries:publier` dans `Permission` (catalogue plateforme, 22 codes), lu dans
   `perms[]`, `PLATFORM_ADMIN` seul (catalogue entier, aucun rôle neuf), `MAX_PERMS_PAR_JETON` 52 → 53 (union 22 + 27 = 49, plus 4 ;
