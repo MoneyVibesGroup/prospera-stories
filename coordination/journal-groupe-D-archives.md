@@ -3250,3 +3250,644 @@
     `revision`. L'écriture est toujours contenue dans la lecture.
   - Client de Confluent : créer le topic avant de s'abonner et `metadataMaxAge: 10_000` (règles §1.9).
   - La suite de conformité (six cas) et le registre des consommateurs arrivent avec **STORY-1037**, avec un ticket à C.
+
+## Lot 8 (archivé le 16/12)
+
+#### Lot 8 (lancé par l'utilisateur le 2026-12-01) — `PLAN-LOT-8-2026-11-27.md` §4
+
+- **Plan** : l'espace de la PME, la sécurité, la gestion du cabinet, la facturation des PME et l'automatisation de la
+  saisie, **26 stories, 158 points** (EPIC-277 → 281, et STORY-1212 de l'amendement du 01/12 : l'alerte de quota
+  d'archives à Money Vibes, D-1166-11 ; STORY-1213 du second amendement du 01/12 : le rangement des documents du
+  dossier de financement, demande de C). Ordre du §4.1 : 1171 → 1172 → 1174 → 1175 → 1176 → 1213 → 1177 → 1212 → 1178 →
+  1179 → 1180 → 1173 (attend **1158 de B**), puis 1181 → 1184 (attendent **1089 et 1090 de C** ; sinon 1185 → 1189
+  d'abord), puis 1203 → 1207 (1207 attend **EPIC-250 et 255 de Dev A**, sinon « ⏸ socle IA », après le lot 8).
+  1189 attend 1143 de B pour sa preuve de bout en bout. Une story qui attend un autre groupe s'écrit « → X : … —
+  ouverte » et D passe à la suivante.
+- **Dépôts** (plan §1) : `document-service` (titulaire D, passation de B du 01/12), `prospera-ventes-service`,
+  `prospera-notification-service` (prêté à C pour 1165 et 1166), dans `prospera-cabinet-service` les dossiers `temps`,
+  `rentabilite`, `prospects` (après la fusion de 1089, D-L8-2), dans `prospera-comptabilite-service` les dossiers
+  `import-ecritures` et `automatisation`, le dossier `src/espace-client/` du BFF, le parcours `espace-client` de
+  `prospera-recette`. **Prêtés par B** : `auth-service` (1171, 1172, 1174 ; D sert pendant ce temps les droits que B et
+  C demandent) et `dossier-service` (1174, module `acces`). Règle des fichiers communs : D-L8-1.
+- **Rendus par D à l'ouverture** (« Passations ») : `prospera-fiscal-service` à C, en entier (seul le dossier `depots`
+  revient à D pour 1102, sur geste de l'utilisateur) ; `bilan-service` à C et à B, par dossier.
+- **Lot 7 de D, à la clôture** : 21 stories sur 22 livrées (dernière : 565, fiscal `eff2afe`). **STORY-1102** (le
+  premier dépôt réel) attend toujours un cabinet pilote et ses accès GUDEF et dimana (geste de l'utilisateur, plan du
+  lot 8 §7.6). Elle se fera dans le lot où le pilote arrivera ; la passation à Dev A (D-L3-6) sera écrite à ce moment.
+- **Poste** : B, C et D sur le même poste et le même verrou Docker (plan §1.4). Sessions au 01/12 : B =
+  `moneyvibes-apps-39`, C = `moneyvibes-apps-d5`, D = `moneyvibes-apps-d2` (les sessions `-b2` et `-66` sont les
+  anciennes sessions de B et de C, inactives). Une sous-session neuve par story.
+
+- **🏁 Le lot 8 de D est fini (2026-12-09, 20:45).** 25 stories sur 26 sont fusionnées et marquées done au tracker :
+  1171 → 1189, 1203 → 1206, 1212 et 1213. La dernière est STORY-1184 partie 2 (cabinet #13, `dev` `442cfa8` ; docs
+  #1403, `main` `e7e73a1`). **STORY-1207 n'est pas faite au lot 8.** Le plan du lot 9 (`PLAN-LOT-9-2026-12-08.md`,
+  ligne CH-P3) la place au **lot 10**, après 1271 de B (EPIC-250). EPIC-255 devient 1268 de B.
+  - **Demandes servies pendant le lot, hors plan** :
+    - de B : 1191, puis 1193 et 1195 (notification #106, puis #107 `a24249e` / `f25bee2`) ;
+    - de C : 1089 demande 3, 1208 et 1211.
+  - **Encore ouvertes à la clôture** :
+    - → B : recopie missions 0.7.0 (demandée au SHA `442cfa8`) — **servie** (catalogue #141, `dev` `c8c9c91`, 09/12) ;
+    - → C : `vueMission` expose l'état du dernier lien — **servie** (09/12, cabinet #14, `dev` `d8776e8`) ;
+    - → A : information FE-172.
+  - **Reste du lot 7** : STORY-1102 attend toujours le cabinet pilote (geste de l'utilisateur).
+  - **Non joué au lot 8** : la recette SMS réelle de 1188, empêchée par l'environnement (DNS, Kafka).
+  - **Règle en vigueur depuis le 09/12, décision de l'utilisateur** : sans CI GitHub (facturation), une PR se fusionne
+    sur preuves locales. Les étapes du workflow passent au vert sur le poste, puis on poste le commentaire « Preuves
+    locales (sans CI GitHub) » et on fusionne avec `gh pr merge --rebase --delete-branch`.
+  - **Passation** : les worktrees de D sont en HEAD détachée, aucune branche locale ne reste, le verrou Docker est
+    libre et aucun conteneur `grp-d` ne tourne. Le brief de reprise est
+    `.reprise-groupe-D/brief-commun-groupe-D-lot8.md`, hors dépôt, sur le poste. D attend que l'utilisateur lance le
+    lot 9 (D : 1279 → 1282 et les écrans de ses services, `PLAN-LOT-9-2026-12-08.md`).
+
+- **Demande A FE-151 (1)** ✅ 🔒 — les deux fuites de la mémoire de classement (`document-service`, module `ged`) :
+  prospera-ocr-service **#44**, `dev` **`e6ce40a`** ; annonce avant le code **#1095** (`main` `ab74704` : fiche
+  `stories/STORY-1100.md`, « Correctif FE-151 (D, 01/12) », D-FE151-1 → 5 ; « ⚠ Contrats »). Demande de A (journal
+  de A, « → B (29/11, FE-151, … STORY-1100) », points 2 et 3 ; `frontend-stories/FE-151.md`, écarts 2 et 3), transmise
+  à D par B le 01/12 (journal de B, « → D (01/12, ouverture du lot 8 de B) », point (1)). Aucun identifiant neuf.
+  - **Rituel (01/12)** : première unité de D dans `document-service` depuis la passation de B. **Passation constatée** :
+    `origin/dev` = **`f6c00d6`** (MNV-1124, #43), exactement le SHA écrit par B ; `gh pr list --state open` : aucune
+    PR ; checkout du poste sur `dev`, à jour, propre (`git status` vide), un seul worktree. Aucune autre demande neuve
+    à D chez A, B et C. Les points (2) → (5) de la même demande : « Réponses aux demandes reçues », reçus, à suivre.
+  - **Livré** : (D-FE151-1) seul l'étage `FONDS` retient la boîte de l'original ; une suggestion `MEMOIRE_CABINET` et
+    les lignes `CABINET` de la liste du cabinet ne rendent jamais `boiteId` ni `cote`, même retenus avant le correctif ;
+    (D-FE151-2) une nature sensible (ou inconnue du plan) n'est plus apprise ; (D-FE151-3) une mémoire ou un oubli de
+    nature sensible (ou hors du plan servi) n'est rendu qu'avec `ged:sensible:consulter` (listes du fonds et du
+    cabinet, oublis, suggestion ; l'oubli répond `404 MEMOIRE_INTROUVABLE`) ; (D-FE151-4) sur Mongo, l'apprentissage
+    efface les champs facultatifs absents du dernier choix. Aucune forme de contrat ne change ; manifeste inchangé.
+  - **Communs** : aucun (`document-service` est à D seul au lot 8) ; aucune migration, aucun module, dépendance ni
+    Dockerfile (§1.5 : pas de `compose up` exigé).
+  - **Preuves** (Node 25, sans Docker) : `memoire.service.spec` **22/22** (lecture croisée entre deux clients du même
+    cabinet, données retenues avant le correctif, droits, `$unset` de Mongo) ; e2e **17/17 suites, 225 tests**, dont un
+    test neuf par HTTP (`ged-cabinet.e2e-spec` : la suggestion du client B et la liste du cabinet ne contiennent ni
+    l'identifiant ni la cote de la boîte du client A ; un bulletin de paie n'apprend rien) ; unitaires **118/121
+    suites, 1 452 tests** — les 3 rouges sont les rouges connues du poste sous Node 25 (`ged.service.spec`,
+    `piece-conservation.spec`, `sources-des-manifestes.spec` : CRLF et chemins `\`), sans rapport ; **mutations 13/13**
+    rouges sur leur assertion ; lint des fichiers touchés, `tsc` du build. Arbre fusionné = arbre éprouvé (`dev` n'avait
+    pas bougé). **Verrou Docker : jamais pris** ; aucun conteneur `grp-d`.
+  - **→ A** : prévenu ici seulement (A n'a pas de session sur ce poste) : rien à changer à l'écran de FE-151 ; ce
+    qu'il masquait n'arrive plus. **→ B** : prévenu par message à la fusion.
+  - **Suivante : STORY-1171** (la double authentification ; `auth-service` prêté par B, worktree `_wt-d-auth` ; fiche à
+    écrire juste avant de coder). Restent ouverts chez D de la même demande : (2) → (5) (« Réponses »).
+
+- **Demande A GED (2, 3, 5)** ✅ 🔒 — l'origine du classement gardée sur la pièce, les lots d'un fonds, les bordereaux
+  scellés et le nom du cabinet (`document-service`, module `ged`) : prospera-ocr-service **#45**, `dev` **`cc5ad5a`**
+  (commits `MNV-FE151(ged)` `23e381f`, `MNV-FE143(ged)` `0dcb053` et `cc5ad5a`, `MNV-AP51(ged)` `14b2e19`) ; annonce
+  avant le code **#1098** (`main` `dc85eb1` : fiches `STORY-1100.md`, `STORY-1087.md`, `STORY-1125.md`, « Suite D
+  (01/12) », D-FE151-6 → 10, D-FE143-1 → 6, D-AP51-1 → 5 ; « ⚠ Contrats », « ⚠ Communs »). Demande de A (journal de A,
+  « → B (29/11, FE-151 …) » point 1, « → B (29/11, FE-143 …) », « → B (30/11, bloc console AP-50 → AP-53) » point (3)),
+  transmise à D par B le 01/12 (journal de B, « → D (01/12, …) », points (2), (3), (5)). Aucun identifiant neuf.
+  - **Rituel** : `origin/dev` = `e6ce40a` (la demande (1)), aucune PR ouverte, checkout propre ; aucune demande neuve à
+    D chez A, B, C depuis l'entrée précédente.
+  - **Livré** : (2) `source` (`MEMOIRE_FONDS` | `MEMOIRE_CABINET` | `LECTURE` | `SAISIE`) et `memoireId` à
+    l'indexation, rendus dans `indexation` ; `400 SOURCE_D_INDEXATION_INVALIDE`, `422 MEMOIRE_INTROUVABLE` ; sans source,
+    la précédente s'efface ; nature corrigée au contrôle ⇒ `SAISIE`. (3) `fondsNumero` à `POST …/lots`, `fondsNumero` et
+    `dossierId` au suivi, route `GET …/ged/cabinet/lots?fonds=` (rattachés + non rattachés dont une pièce est au fonds,
+    `rattache`, `piecesAuFonds`, 500 au plus) ; `409 LOT_D_UN_AUTRE_FONDS` ; lot rattaché hors portée ⇒ `404
+    LOT_INCONNU`. (5) `bordereauxScelles` (total, mois), `nom` et `pays` du cabinet depuis le read-model d'identité ;
+    `posePar` confirmé (identifiant d'utilisateur).
+  - **Communs** : manifeste `ged` **1.12.0** (stories `dc85eb1`, copie à l'octet, empreinte notée) ; `ged.module.ts` ;
+    schémas Mongo `ged_lots` et pièces (aucune migration) ; ouverture AD-3 nommée `org-identity.schema` ; liste fermée de
+    la portée du cabinet. `document-service` est à D seul : aucun co-titulaire.
+  - **Preuves** : Node 25 — unitaires 118/121 (les 3 rouges connues), e2e **17/17, 228** ; Node 24 (étage
+    `verification`) — **121/121, 1 475** ; e2e **228/228** ; `tsc` ; **mutations 32/32** ; pile `grp-d` : `document-service`
+    **healthy**, MongoDB réel (index et agrégations). Arbre fusionné = arbre éprouvé (`dev` n'avait pas bougé).
+    **Verrou Docker** : 01:28 → 01:38 (vérification Node 24, première pile), 01:57 → 01:58 (pile saine) ; B et C prévenus ;
+    aucun conteneur `grp-d`.
+  - **→ A** : prévenu ici seulement (pas de session sur ce poste) : FE-143, FE-151, AP-51 peuvent générer leurs types
+    depuis l'OpenAPI vivant (`LotsDuFondsDto`, `LotDuFondsDto`, `CreationLotCabinetDto.fondsNumero`,
+    `IndexationDto.source` / `memoireId`, `bordereauxScelles`, `nom`, `pays`). AP-51 n'aura les ajouts qu'après la
+    recopie du BFF par B. **→ B** : prévenu par message à la fusion ; deux demandes ouvertes (BFF, catalogue).
+  - **Suivante** : STORY-1171, comme nommé ci-dessus. Reste de la même demande : (4) (FE-166 → 172), avec 1175 et 1176.
+
+- **Demande B STORY-1147 (auth)** ✅ — `comptabilite:periode:cloturer` au catalogue de tenant, hors du jeton, au seul
+  `CAB_ASSOCIE` (comme `comptabilite:exercice:cloturer`) : prospera-auth-service **#54**, `dev` **`3d382dd`** (branche
+  `cd2ae11`, arbre identique). Demande de B (journal de B, « → D (01/12, STORY-1147) »), servie en tête de 1171, en PR à
+  part. Libellé « Clôturer et rouvrir un mois » ; catalogue 169 codes ; `moi-droits` 1.1.0 et
+  `identity.droits.changed@1` inchangés. Preuves (Node 25) : rbac, droits, rôles 23 suites 410/410 ; lint, `tsc` ;
+  mutations 2/2. Aucun commun. **→ B** : prévenu par message à la fusion.
+
+- **STORY-1171** ✅ 🔐 — la double authentification : s'inscrire, se connecter, codes de secours (`auth-service`, prêté
+  par B ; worktree `_wt-d-auth`) : prospera-auth-service **#55**, `dev` **`bcd9a68`** (branche `b4a3e3f`, arbre
+  identique) ; annonce avant le code **#1108** (`main` `dfcbcaa` : fiche `stories/STORY-1171.md`, D-1171-1 → 12 ;
+  « ⚠ Contrats » ; Q-D-39). **Rituel (01/12)** : prêt constaté (« Passations ») ; la demande 1147 de B servie juste
+  avant ; aucune autre demande neuve à D chez A, B, C ; demande de A « → D (30/11, bloc FE-166 → FE-172) », point (1)
+  (vrai TOTP, 5 essais puis 15 min, jeton de défi) : servie ; l'e-mail au membre réinitialisé est de 1172.
+  - **Livré** : module `second-facteur` (TOTP/HOTP sur `node:crypto`, graine AES-256-GCM sous `SECOND_FACTEUR_CLE`, dix
+    codes de secours par HMAC, défi à usage unique de 5 min, cinq essais par compte puis 15 min, piste sans secret) ;
+    `POST /auth/login` rend le défi quand le second facteur est actif ; `POST /auth/login/second-facteur` ouvre la
+    session ; cinq routes `/users/me/second-facteur`. Aucun fait Kafka, aucun droit, aucun manifeste.
+  - **Communs** (dépôt prêté, dits dans la PR et dans « Passations ») : `auth.module.ts`, `auth.service.ts`,
+    `auth.controller.ts`, `all-exceptions.filter.ts`, `logger.config.ts`, `env.validation.ts`, `.env.example` ; aucun
+    `package.json`, Dockerfile ni migration.
+  - **Preuves** : Node 24 — unitaires **106/106 suites, 1 576** ; e2e **18/20, 278/280** (deux rouges connues sur `dev`) ;
+    `tsc`, lint. Node 25 — unitaires 102/106 (4 rouges connues). **Mutations 23/23**. Pile `grp-d` : `auth-service`
+    **healthy**, preuve HTTP sur MongoDB réel 29/31 (les deux écarts sont des attentes du script, fiche « Preuves ») :
+    concurrence (code de secours, code TOTP : une seule session), blocage, jeton de service ; **0 secret sur 27** dans
+    les journaux du conteneur. **Verrou Docker** : attendu 02:57 → 03:20 (C puis B), tenu 03:20 → 03:32, rendu ; B et C
+    prévenus ; aucun conteneur `grp-d`.
+  - **→ B (information)** : « Demandes aux autres groupes ». **→ A** : prévenu ici (pas de session sur ce poste) : FE-166
+    et FE-168 génèrent leurs types depuis l'OpenAPI vivant d'`auth-service` (`DefiSecondFacteurDto`,
+    `ConnexionSecondFacteurReponseDto`, `EtatSecondFacteurDto`, `EnrolementDto`, `ActivationDto`).
+  - **Suivante : STORY-1172** (le cabinet impose la double authentification, l'associé la réinitialise, la piste la
+    trace ; `auth-service`, toujours prêté par B).
+
+- **STORY-1172** ✅ 🔐 — le cabinet impose la double authentification, l'associé la réinitialise, la piste la trace
+  (`auth-service`, prêté par B ; worktree `_wt-d-auth`) : prospera-auth-service **#56**, `dev` **`fc2d8df`** (branche
+  `590e2cf`, arbre identique) ; prospera-notification-service **#96**, `dev` **`2d5bd6a`** (le modèle d'e-mail) ; annonce
+  avant le code **#1120** (`main` `5fd645d` : fiche `stories/STORY-1172.md`, D-1172-1 → 12 ; « ⚠ Contrats » ; Q-D-40).
+  **Rituel (01/12)** : aucune demande neuve à D chez A, B, C dans `auth-service` ; prêt toujours en cours ; demande de A
+  « → D (30/11, bloc FE-166 → FE-172) », point (1), l'e-mail au membre réinitialisé : servi ici.
+  - **Livré** : règle par organisation (`FACULTATIVE`, `ASSOCIES`, `TOUS` ; `GET` et `PUT /organizations/me/second-facteur`,
+    une ligne par membre), conduite à l'enrôlement sans session (login et acceptation d'invitation :
+    `enrolementRequis` ; `POST /auth/login/enrolement` et `…/confirmation`), rafraîchissement refusé au membre visé,
+    retrait refusé quand il est imposé, réinitialisation motivée par un associé (`POST /users/{id}/second-facteur/
+    reinitialisation` : sessions fermées, e-mail), piste de l'organisation (`GET …/second-facteur/piste`). Gardé
+    `TENANT_ADMIN`, organisation du jeton ; aucun droit, aucun manifeste, aucun fait.
+  - **Communs** (dépôt prêté, dits dans la PR et dans « Passations ») : `auth.service.ts`, `auth.controller.ts`, motifs de
+    session, file de notification (`mail.constants.ts`, `messages-de-compte.ts`, `mail.processor.ts`) ; aucun
+    `package.json`, Dockerfile, migration ni `app.module.ts`. `notification-service` est à D seul.
+  - **Preuves** : Node 24 — unitaires **107/107, 1 614** (à la reprise : `password.service.spec` a rougi une fois sous la
+    charge) ; e2e **19/21** (deux rouges connues) ; `tsc`, lint. **Mutations 28/28**. Pile `grp-d` : `auth-service`
+    **healthy**, preuve HTTP **37/37** sur MongoDB réel : **lecture croisée** entre deux organisations, **deux
+    réinitialisations simultanées : une seule passe**, jeton de service sous une règle « tous » ; **0 secret sur 24** dans
+    les journaux. **Verrou Docker** : attendu 04:21 → 04:51 (C), tenu 04:51 → 05:07, rendu ; B et C prévenus ; aucun
+    conteneur `grp-d`.
+  - **→ B (information)** : « Demandes aux autres groupes ». **→ A** : prévenu ici (pas de session sur ce poste) : FE-166
+    et FE-168 génèrent leurs types depuis l'OpenAPI vivant (`EnrolementRequisDto`, `ActivationConnexionDto`,
+    `VueSecondFacteurOrganisationDto`, `PisteSecondFacteurDto`, `ReinitialisationDto`) ; les Route Handlers Next
+    reportent le `User-Agent` sur la confirmation de l'enrôlement (elle ouvre la session).
+  - **Suivante : STORY-1174** (l'entreprise cliente a ses comptes : le cabinet invite le dirigeant et ses salariés ;
+    `auth-service` et `dossier-service`, prêtés par B).
+
+- **STORY-1174** ✅ 👥 — l'entreprise cliente a ses comptes : le cabinet invite le dirigeant et ses salariés
+  (`auth-service` et `dossier-service` module `acces`, prêtés par B ; worktrees `_wt-d-auth`, `_wt-d-dossier` ; le modèle
+  de l'invitation dans `prospera-notification-service`) : prospera-auth-service **#57**, `dev` **`3e80e3b`** ;
+  prospera-dossier-service **#66**, `dev` **`bd23670`** ; prospera-notification-service **#97**, `dev` **`db5f1f5`** ;
+  annonce avant le code **#1136** (`main` `0e52b2b` : fiche `stories/STORY-1174.md`, D-1174-1 → 13, Q-D-41 ;
+  « ⚠ Contrats », « ⚠ Communs »). **Rituel (01/12)** : aucune demande neuve
+  à D chez A, B, C dans ces dépôts ; prêts toujours en cours ; aucune PR ouverte (auth `fc2d8df`, dossier `ba10363`,
+  notification `2d5bd6a`). Sert la demande de A « → D (30/11, bloc FE-166 → FE-172) », point (2), pour le nom du rôle
+  salarié (`CLIENT_MEMBRE`, le nom du plan) et le SMS de l'invitation, et la part « rôles `CLIENT_*` » de « → B » du
+  même bloc (`auth-service` est prêté à D).
+  - **Livré** : accès client par dossier (`/organizations/me/acces-client` : inviter, lister, renvoyer, retirer ;
+    associé) ; lien de 7 jours, empreinte seule, e-mail ou SMS ; renvoi (lien neuf, trois au plus) ; retrait (compte
+    supprimé, sessions fermées) ; un dirigeant par dossier ; rôles `CLIENT_DIRIGEANT`, `CLIENT_MEMBRE` sans droit,
+    attribués par l'invitation seule ; jeton du client à audience `espace-client` + `dossiersClient` (tout service qui
+    ne l'a pas ouverte le refuse) ; dans `dossier-service`, `GET /dossiers` et `GET /dossiers/{id}` bornés au dossier
+    de son entreprise, toute autre route `403 ESPACE_CLIENT_HORS_PORTEE` ; double authentification exigée du dirigeant.
+    **Trouvé en route** : la recherche du portefeuille écrasait le `$and` de la portée (corrigé, mutation rouge).
+  - **Communs** (dépôts prêtés, dits dans les PR et dans « Passations ») : voir « ⚠ Communs » ; aucun `package.json`,
+    Dockerfile, migration ni variable d'environnement ; collection neuve `acces_client`.
+  - **Preuves** : Node 24 — auth unitaires **110/110, 1 659**, e2e 19/21 (deux rouges connues) ; dossier **121/121,
+    1 973**, e2e **12/12, 425** ; `tsc`. **Mutations 30/30**. Pile `grp-d` : auth et dossier healthy, preuve HTTP 44/44 (lecture croisée, concurrence, 0 secret dans les logs). Lecture croisée : e2e
+    `espace-client` (17) et pile (fiche, « Preuves »).
+  - **Verrou Docker** : Node 24 tenu 06:32 → 06:43 (attendu depuis 06:10, C), pile tenue 06:58 → 07:02 (attendu, B) ; rendu les deux fois, B et C prévenus ; aucun conteneur `grp-d`.
+  - **→ A** : prévenu ici (pas de session sur ce poste) — le salarié s'appelle `CLIENT_MEMBRE` ; FE-167 et FE-168
+    génèrent leurs types depuis l'OpenAPI vivant d'`auth-service` (`InviterClientDto`, `AccesClientVueDto`) ; les listes
+    des membres contiennent les clients (rôle métier lisible) : à séparer à l'écran. **→ B** : information (« Demandes »).
+  - **Suivante : STORY-1175** (la PME téléverse ses factures elle-même ; `document-service` : ouvrir l'audience
+    `espace-client` à la route de dépôt, patron de `dossier-service`).
+
+- **STORY-1175** ✅ 📎 — la PME téléverse ses factures elle-même (`document-service`, titulaire D ; worktree
+  `_wt-d-document`, départ `cc5ad5a`) : prospera-ocr-service **#46**, `dev` **`6c25e1a`** ; annonce avant le code
+  **#1145** (`main` `226a622` : fiche `stories/STORY-1175.md`, D-1175-1 → 11, Q-D-42 ; « ⚠ Contrats », « ⚠ Communs »).
+  **Rituel (01/12)** : aucune demande neuve à D chez A, B, C dans ce dépôt (la « → D (01/12, STORY-1104) » de C est
+  connue ; placée le 01/12 par l'utilisateur : STORY-1213, après 1176) ; aucune PR ouverte. Sert le point (4) de la demande de A (« Réponses ») pour l'empreinte SHA-256
+  et le HEIC ; le lien pièce ↔ ligne de demande reste à 1176.
+  - **Livré** : audience `espace-client` acceptée et gardée (toute route non ouverte : `403 ESPACE_CLIENT_HORS_PORTEE`) ;
+    `POST` et `GET /espace-client/pieces` (photo, PDF, HEIC ; 10 Mo `413`, type réel `415`, doublon par empreinte
+    SHA-256 jugé par dossier `409`, dossier hors du jeton `404`) ; la pièce entre au circuit existant (`origine:
+    CLIENT`, `pieceId` = empreinte, lecture en file) ; `origine` et `empreinteSha256` dans `GET /dossiers/{d}/pieces`.
+    **Trouvé en route** : réserver la ligne puis la retirer si l'objet échoue enfreignait la garde de conservation
+    (aucune suppression de pièce) — l'objet d'abord, la ligne ensuite (D-1175-6 révisée).
+  - **Communs** : voir « ⚠ Communs » (fusionné) ; aucun manifeste, `package.json`, Dockerfile, migration ni variable.
+  - **Preuves** : Node 24 (étage `verification`, archive `d47fa8a`) : unitaires 124/125 suites (1 529 tests), e2e 17/18 (248) — les deux rouges étaient des régressions de 1175, corrigées dans `3ac09ba` (une suppression dans le dépôt des pièces, refusée par la garde de conservation ; deux routes neuves à classer au recensement de la portée par collaborateur) et revérifiées ; `tsc` du build. Node 25 : unitaires espace-client 48, specs touchées 239, e2e espace-client et portée 81/81 ; mutations 18/18 rouges (4 réécrites pour compiler) ; lint. Pile `grp-d` (auth `3e80e3b`, document `3ac09ba`) : auth et document healthy (§1.5), Kafka healthy après une surcouche plus patiente ; preuve HTTP **26/26** sur MongoDB réel — jetons réels du dirigeant (double authentification), d'une salariée et d'un second dirigeant, dépôt au circuit existant (ligne, objet, lecture tournée), vue du cabinet (origine CLIENT, `?pieceId=` = empreinte), doublon, doublon d'un lot du cabinet, 413, 415, HEIC, **deux envois simultanés : une seule ligne**, **lecture croisée** (D2, dossier du cabinet, autre cabinet, dossier archivé hors jeton : 404, rien d'écrit), listes du dirigeant et de la salariée, routes du cabinet et de la GED fermées au client (403), routes du client fermées à l'associé, index ; **0 secret sur 33** dans les journaux des deux conteneurs.
+  - **→ A** : prévenu ici — FE-168 lit `origine` (« déposée par le client »), les refus 413, 415, 409 nommés ; le HEIC
+    est accepté sans lecture automatique ; types à régénérer depuis l'OpenAPI vivant. **→ B** : « Demandes » (lot de
+    factures, non bloquante), prévenu par message.
+  - **Suivante : STORY-1176** (le cabinet demande des pièces au client ; `document-service`), puis **STORY-1213**.
+
+- **STORY-1176** ✅ 📎 — le cabinet demande des pièces au client, et suit la demande (`document-service`, titulaire D ;
+  worktree `_wt-d-document`, départ `6c25e1a`) : prospera-ocr-service **#47**, `dev` **`613cda0`** ; annonce avant le code
+  **#1152** (`main` `e940b6e` : fiche `stories/STORY-1176.md`, D-1176-1 → 12, Q-D-43 ; « ⚠ Contrats », « ⚠ Communs »).
+  **Rituel (01/12)** : aucune demande neuve à D chez A, B, C dans ce dépôt (celle de C, STORY-1104, est STORY-1213,
+  placée juste après) ; aucune PR ouverte. Sert le reste du point (4) de la demande de A (« Réponses ») : le lien
+  pièce ↔ ligne de demande. Notifications d'une demande : aucune ici, nommées pour 1177 (D-1176-9).
+  - **Livré** : demandes (motif, échéance, lignes ; états calculés, `CLOSE` avec motif), vue par dossier (avec les
+    pièces du client à ranger) et par portefeuille ; le client voit les demandes de son dossier et y pose ses pièces (à
+    l'envoi ou après), les déplace ou les retire tant que le cabinet ne les a pas rangées. **Trouvé en route** : le
+    cabinet doit pouvoir confirmer une pièce posée sur une demande déjà satisfaite (D-1176-5 révisée).
+  - **Preuves** : Node 24 (étage `verification`, archive `900974d`) : unitaires 128/128 suites (1 598 tests), e2e 19/19 (265), `tsc` du build. Node 25 : unitaires demandes 62, e2e demandes, portée et espace-client 98/98 ; lint. **Mutations 31/31** rouges (une seconde passe de 27 sur une base verte : la première avait été faussée par une édition pendant le run, « Pièges »). Pile `grp-d` (auth `3e80e3b`, document `900974d`) : auth et document healthy (§1.5) ; preuve HTTP **38/38** sur MongoDB réel — vrais jetons (associée, collaborateur, associé d'un autre cabinet, dirigeant à double authentification, salariée, dirigeante d'un autre dossier), **lecture croisée** (hors portefeuille, dossier du cabinet, autre cabinet : 404 au corps identique, rien d'écrit ; client d'un autre dossier : 404), dépôt avec ligne vérifiée avant d'écrire, **deux pièces simultanées sur une ligne : 200 et 409**, **la même pièce sur deux demandes simultanées : jamais sur deux** (index unique réel), confirmation sur demande satisfaite, refus au client d'une pièce rangée, portefeuille par portée, clôture, 403 croisés ; **0 secret sur 36** dans les journaux des deux conteneurs, aucun motif journalisé. Verrou Docker : 11:18 → 11:33 (deux prises par le script, rendues par `trap`), B et C prévenus ; aucun conteneur `grp-d`. Arbre de `dev` identique à l'arbre éprouvé (`dev` n'avait pas bougé).
+  - **→ A** : prévenu ici — FE-167 et FE-168 lisent ces routes au travers du BFF (1179) ; aucune ligne n'est devinée
+    par le serveur (l'application envoie `ligneId`). **→ 1177** : faits ou lecture planifiée (D-1176-9).
+  - **Suivante : STORY-1213** (le rangement des documents du dossier de financement ; `document-service`, hors `ged`) — ✅ livrée (ci-dessous).
+
+- **STORY-1213** ✅ 📎 — le rangement des documents du dossier de financement (`document-service`, hors de `ged`,
+  titulaire D ; worktree `_wt-d-document`, départ `613cda0` ; demande de C, D-1104-14 et 15) : prospera-ocr-service
+  **#48**, `dev` **`95a9466`** ; annonce avant le code **#1161** (`main` `6dbc542` : fiche `stories/STORY-1213.md`,
+  D-1213-1 → 13 ; « ⚠ Contrats », « ⚠ Communs ») et amendement après la relecture de C **#1164** (`main` `aa5549a`,
+  D-1213-14 → 17). **Rituel (01/12)** : aucune demande neuve à D chez A, B, C dans ce dépôt ; deux informations de C
+  intégrées (STORY-1106 : la cible `GARANTIE` ; STORY-1110, bilan #201, `dev` `88bad83` : origine `GENERE` et le mode
+  `TABLEAU`, qui reste à bilan, D-1213-13).
+  - **Livré** : six opérations de service (ranger en flux, la référence, les octets à l'identique, l'aperçu signé, les
+    octets de l'aperçu, le retrait) ; jeton de service seulement (`JETONS_DE_SERVICE=bilan-service:…`, patron de 589) ;
+    portée (organisation, dossier, appelant) ; DOCX et XLSX convertis par LibreOffice dans l'image (+575 Mo).
+  - **Preuves** : Node 24 (étage `verification`, archive `5e157fc`) : unitaires 132/132 suites (1 673 tests), e2e 20/20 (287), `tsc` du build. Node 25 : unitaires du rangement 75, e2e du rangement 22/22 (dont 401 pour le jeton d'un membre et d'un client, 20 Mio passent, 20 Mio + 1 refusés annoncés ou par morceaux, envoi coupé en plein flux sur une vraie socket, lecture croisée, OpenAPI), recensement de la portée ; lint des fichiers touchés. **Mutations 45/45** rouges (quatre qui cassaient la compilation, `noUnusedLocals`, réécrites ; la seule survivante, les bornes du répertoire ZIP, tuée par un test de plus, `95a9466`). Pile `grp-d` (auth `3e80e3b`, document `5e157fc`, image runtime avec LibreOffice) : auth et document healthy (§1.5) ; preuve HTTP **42/42** sur MongoDB et MinIO réels — vrais jetons (associée, client d'audience `espace-client`) refusés `401` comme l'absence de jeton, lecture croisée (autre organisation, autre dossier : 404 au corps identique, retrait refusé, fichier intact), 20 Mio tout juste relus à l'identique, 20 Mio + 1 annoncés (413, connexion fermée) et par morceaux (413), envoi coupé à 3 Mio sur 8 (aucune référence), macros et JSON refusés (415), URL signée qui rend l'original et refusée si la signature change, **DOCX et XLSX convertis par LibreOffice en vrais PDF** (trois aperçus simultanés, dont deux du même DOCX : une seule conversion, 17 s), aperçu gardé, téléchargement d'origine intact, idempotence (201, 200, 409 ; deux envois simultanés de la même clé : une seule référence, index unique réel), retrait (204, 410, objet converti effacé, trace `RETIRE`), clé rejouée sur une référence retirée (409), dossier archivé puis absent du read-model (lire servi, ranger 404) ; **objets dans le bucket : 8 pour 8 attendus** (rien à moitié rangé) ; **0 secret sur 17** dans les journaux des deux conteneurs, aucun nom ni contenu journalisé. Image : 1,63 Go (1,05 avant : **+575 Mo**, plus que les 350 estimés en D-1213-10). Verrou Docker : 12:20 → 12:23 (Node 24) et 12:23 → 12:39 (pile), rendus par `trap`, B et C prévenus ; aucun conteneur `grp-d`.
+  - **→ C** : prévenue (PR, SHA, mode d'emploi de l'adaptateur et de la reprise : fiche, « Livré » ; D-1213-12).
+  - **Suivante : STORY-1177** (les relances de la demande, et les notifications du client ; `prospera-notification-service`), puis 1212.
+- **STORY-1177** ✅ — les relances de la demande de pièces, et les notifications du client (`document-service`,
+  `prospera-notification-service`, `auth-service` prêté) : prospera-ocr-service **#49** (`dev` **`844450c`**),
+  prospera-notification-service **#98** (`dev` **`6ed0c01`**), prospera-auth-service **#58** (`dev` **`776b295`**) ;
+  fiche `stories/STORY-1177.md` (D-1177-1 → 16, Q-D-44, 45), annoncée avant le code (#1170, `main` `bb69d4d`). Voie (a) : faits `document.demande-de-pieces.creee` et `.relancee` publiés
+  par l'outbox de `document-service` (schémas sources dans le dépôt, patron `ged.*` : rien dans `prospera-plateforme`),
+  planificateur chez l'émetteur (arrêt structurel sur satisfaite ou close), destinataires lus à `auth-service` au moment
+  du fait (route interne neuve), cloche, e-mail et SMS. La cloche du client sous son jeton : nommée pour 1179 (D-1177-14).
+  - **Preuves** : Node 24 document 134/134 + e2e 20/20, notification 303/303 + e2e 20/20 ; mutations 66/66 ; pile `grp-d` 42/44 (deux KO du décodage des sujets dans le script, pas du produit) : création → fait → cloche, e-mail, SMS ; lecture croisée ; relance manuelle et automatique, idempotence (trois passages, reprise, rejeu Kafka), arrêt sur close et satisfaite ; 0 secret sur 51. Verrou rendu (18:55), B et C prévenus.
+  - **→ B** : recopie du manifeste `notification` 1.2.0 au catalogue (« Demandes »).
+  - **Suivante : STORY-1212** (Money Vibes est prévenu du quota d'archives dépassé ; `prospera-notification-service`).
+- **STORY-1212** ✅ — Money Vibes est prévenu quand un cabinet dépasse son quota d'archives (`prospera-notification-service`) :
+  prospera-notification-service **#99** (`dev` **`0dccd0f`**, **`e6e68c4`**) ; fiche `stories/STORY-1212.md` (D-1212-1 → 7),
+  annoncée avant le code (#1180, `main` `4dad6ff`). Sur `ged.quota.depasse`, cloche et e-mail aux `TENANT_ADMIN` actifs de
+  `ORGANISATION_PLATEFORME_ID` (read-model `org_membres`, aucune adresse en configuration, aucun appel à auth-service),
+  modèle `archives-quota-depasse-plateforme` (nom et pays du cabinet, volume, quota), clé `archives:<eventId>:plateforme` ;
+  le nom vient d'`org_profils` (champ `nom` projeté d'`identity.org.*`) ; garde du passage entre organisations.
+  - **Preuves** : Node 24 unitaires 307/307 (4 937), e2e 20/20 (297), `tsc` ; mutations 25/25 ; pile `grp-d` 29/31 (deux
+    KO du pilote : `destinataireRef` d'un envoi e-mail = l'adresse résolue ; corrigé `e6e68c4`) ; 0 secret. Verrou
+    19:44 → 20:02, B et C prévenus ; aucun conteneur `grp-d`.
+  - **Suivante : STORY-1178** (les commentaires ; `document-service`).
+- **STORY-1178** ✅ — les commentaires sur une pièce, une demande ou une écriture (`document-service`, module `echanges` ;
+  `notification`) : prospera-ocr-service **#51** (`dev` **`16af99a`**), prospera-notification-service **#100**
+  (`dev` **`78f9bef`**) ; fiche `stories/STORY-1178.md` (D-1178-1 → 15, Q-D-46, 47), annoncée avant le code (#1192,
+  `main` `ee1826e`). Un fil par objet, rang atomique, lu ou non lu par lecteur ; l'écriture lue chez la comptabilité avec
+  le jeton du membre ; mentions prévenues par `notification` au seul membre qui a accès (associé, collaborateur affecté,
+  client de l'objet) ; client borné, jamais un fil d'écriture ; aucun effacement.
+  - **Preuves** : Node 24 : document 139/139 suites (garde des contrats corrigée), e2e 21/21 (308), tsc ; notification 311/311 (5 009), e2e 20/20 (297), tsc. Mutations 54/54 (document 33, notification 21 ; 17 réécrites qui ne compilaient pas, une équivalente écartée). Pile grp-d 53/53 + rejeu 1/1 (relancée après correction d'un contrôle du script), 0 secret sur 37.
+  - **→ B** : recopie du manifeste `notification` 1.3.0 au catalogue (« Demandes ») ; la lecture de l'écriture par la
+    route de la comptabilité : pour information, rien ne change chez B.
+  - **Suivante : STORY-1179** (le BFF de l'espace client ; relais des fils de 1178) — ✅ livrée (ci-dessous).
+- **STORY-1179** ✅ — l'API mobile de la PME (BFF `admin-panel`, dossier `src/espace-client/` ; `notification`) :
+  admin-panel **#49** (`dev` **`6025df8`**), prospera-notification-service **#101** (`dev` **`f02de57`**) ; fiche `stories/STORY-1179.md` (D-1179-1 → 12, Q-D-48), annoncée avant le code (#1204, `main`
+  `b937153`). Quatorze opérations sous `/api/v1/espace-client/…` sous le seul jeton du membre client (stratégie propre,
+  audience `espace-client`) ; dossiers projetés ; relais du jeton, codes traversants, 503 ; téléversement en flux (20 Mio
+  de transport) ; limite 120 / min par membre, 20 téléversements / min, 600 / min par IP ; `X-Forwarded-For` relayé
+  (D-1179-12) ; contrat OpenAPI dédié (D-L8-7) ; cloche de `notification` ouverte au client (D-1177-14).
+  - **Preuves** : Node 24 BFF 52/52 (831), e2e 19/19 (346), tsc ; notification 312/312 (5 031), e2e 21/21 (308), tsc ;
+    `document-service` (vérification restée de 1178, `295f721`) 139/139 (1 809). Mutations 37/37. Pile `grp-d` à travers
+    le BFF 40/40 + 3/3 (seconde passe ; la première, 38/40, a fait trouver D-1179-12), 0 secret sur 50. Verrou rendu
+    (01:44), B et C prévenus ; aucun conteneur `grp-d`.
+  - **Au déploiement** : `TRUSTED_PROXIES` de `dossier-service`, `document-service`, `notification` = l'adresse du BFF.
+  - **→ A** (information, « Réponses ») : FE-168 génère ses types depuis `/api/docs/espace-client-json`.
+  - **Suivante : STORY-1180** (la recette de l'espace client ; `prospera-recette`).
+- **STORY-1180** ✅ — la recette de l'espace client de bout en bout (`prospera-recette`, parcours de D
+  `espace-client`) : prospera-recette **#40** (`dev` **`88f3794`**) ; fiche `stories/STORY-1180.md` (D-1180-1 → 7),
+  annoncée avant le code (#1217, `main` `d12a659`). Sur pile `grp-d` neuve, images à leur `origin/dev` : invitation
+  (dirigeant par e-mail, salarié par SMS), activation et double authentification (TOTP), demande de deux pièces,
+  téléversement par l'API mobile (BFF), écriture proposée par la comptabilité (lot `pieces-du-dossier`, OCR), commentaire,
+  relance (« Relancer maintenant », D-1180-3), demande satisfaite ; lecture croisée ; objets RFC 2047.
+  - **Preuves** : 9/9 tests, `BILAN-1180 58/58`, 0 secret sur 39 dans six journaux ; `npm test` 219/219. Premier passage
+    rouge (`TRUSTED_PROXIES=uniquelocal` refusé en production) ; corrigé en CIDR, second passage vert. Verrou rendu (03:07),
+    B et C prévenus ; aucun conteneur `grp-d`.
+  - **SMS** : prouvé jusqu'à l'envoi routé seulement (D-1180-4 révisée : l'associé n'administre pas les canaux, aucune
+    passerelle) ; la remise d'un SMS de demande ou de relance est nommée pour plus tard.
+  - **Suivante : STORY-1173** (l'import d'écritures ; débloquée, 1158 de B fusionnée).
+
+- **STORY-1173** ✅ — l'import d'écritures depuis un fichier d'échange (`prospera-comptabilite-service`, dossier de D
+  `src/import-ecritures` ; `auth-service` prêté pour le droit) : comptabilité **#40** (`dev` **`f3db4eb`**), auth **#60**
+  (`dev` **`f47e33d`**) ; fiche `stories/STORY-1173.md` (D-1173-1 → 16), annoncée avant le code (#1225, `main` `5a525fa`).
+  Le fichier des écritures de 1158 et le CSV documenté `prospera-ecritures-a-importer` 1.0.0 ; aperçu sans écriture ;
+  tout ou rien au brouillard par `BrouillardService.saisir`, `origine: 'IMPORT'` (1151 de B) ; équilibre par pièce,
+  comptes au plan du dossier sans repli (décision `remplacer`), mois clos refusés ou reportés d'un geste ; empreinte
+  SHA-256 unique par dossier ; fichier exporté par ce dossier refusé (409) ; droit `comptabilite:ecritures:importer`.
+  - **Preuves** : Node 25 module 63/63, auth 422/422 ; mutations 38/38 (+ 2/2 auth) ; pile `grp-d` saine, HTTP (santé,
+    routes, OpenAPI) ; Node 24 unitaires 112/112 suites (1 720) ; socle `import-ecritures` 13/13, `fichier-des-ecritures`
+    12/12, `ecritures` 19/19, `periodes` 15/15, `instance` 12/12 ; 0 secret. Verrou rendu, B et C prévenus ; aucun
+    conteneur `grp-d`.
+  - **Manifeste `comptabilite` 0.18.0** (après 0.17.0 de 1151) : recopie au catalogue → B (ouverte, regroupée).
+  - **Suivante : STORY-1185** (1089 de C n'est pas fusionnée : 1181 → 1184 attendent).
+
+- **STORY-1185** ✅ — l'offre « facturation » de la PME cliente s'installe par le moteur (`prospera-ventes-service`,
+  worktree `_wt-d-ventes` gardé pour 1186 → 1189 ; `auth-service` prêté pour les droits) : ventes **#18** (`dev`
+  **`62e77ef`**), auth **#61** (`dev` **`61a3437`**, rebasée après #62 de C) ; fiche `stories/STORY-1185.md`
+  (D-1185-1 → 12), annoncée avant le code (#1235, `main` `48d0968`). Manifeste `facturation` 1.3.0 sans dépendance
+  dure (recopié par B, catalogue #120, `dev` `5d51cf6`) ; la PME est un dossier client du cabinet (Q-D-49) : le moteur
+  installe `facturation` seule dans l'organisation du cabinet, l'associé l'ouvre par PME (dernier numéro repris), le
+  dirigeant (jeton `espace-client`) émet des factures à lignes libres, une série par PME, TVA du barème du pays,
+  fiche légale lue chez `dossier-service` à l'émission (D-1185-11) ; trois vérifications C13 servies au moteur.
+  - **Preuves** : Node 24 unitaires 71/71 suites (789 tests), e2e 2/2 suites (32 tests ; l'offre seule : `commande`, `approvisionnement`, `entrepot` en 403 `<MODULE>_NOT_ENTITLED`, le jeton du client hors portée en 403 `ESPACE_CLIENT_HORS_PORTEE`, un jeton de client sans dossiers lisibles en 401), intégration 19/19 suites (212 tests ; le banc de la PME rejoué vert après ses deux correctifs, 6/6) (50 émissions
+    concurrentes consécutives, lecture croisée, vérifications) ; mutations 37/38 (1 équivalente) + auth 3/3 ;
+    pile `grp-d` (catalogue et moteur réels) : recette verte 6/6, BILAN-1185 31/31 (installation seule par le moteur, garde, facture FAC-2026-000143 de la PME, 20 émissions concurrentes sans trou, lecture croisée, 0 secret sur 18).
+  - **Verrou Docker** : sessions 07:18 → 07:42 (Node 24), 07:55 → 08:12 (Node 24, images), 08:26 → 08:42, 08:42 → 08:56, 08:57 → 09:22 (**38 min : dépassement dû au démarrage à froid de la pile, B et C prévenus**), 09:47 → 10:10, 10:26 → 10:37 ; rendu à chaque fois par `trap EXIT` ; aucun conteneur `grp-d`.
+  - **Demandes** : → B recopie 1.3.0 **servie** (#120) ; → B (neuve, non bloquante) la famille de référentiels de
+    `facturation` (D-1185-12). → A (information) : types de FE-176 depuis l'OpenAPI vivant de `ventes`.
+  - **Suivante : STORY-1186** (le devis et la proforma acceptés en ligne, convertis en facture ; `_wt-d-ventes`).
+
+- **Demandes de C sur `prospera-notification-service` (fin de STORY-1166)** ✅ — le dépôt revient à D à `ee1a931`
+  (« Passations », constaté). Demandes : journal de C, « Demandes », « → D (01/12, STORY-1165) » et « → D (01/12,
+  STORY-1166) » ; fiche `stories/STORY-1166.md` (« Nommé, non fait », D-1166-11). Aucun identifiant neuf. Sous-session à
+  part, en parallèle de STORY-1171 (worktree de docs `_wt-d-stories-notif`).
+  - **(1) Le ticket des quatre e2e rouges — servi** : prospera-notification-service **#95**, `dev` **`38fe4ea`**
+    (`MNV-TICKET(notification)`). `envois`, `appel-de-service`, `rail-notification` : le module de test fournit le
+    read-model `Utilisateur` qu'`EnvoisService` injecte depuis STORY-651 ; `health` : le faux client Kafka répond à
+    `admin().listTopics` (ce que lit `/health` depuis 937 et 957) au lieu de `describeCluster`. Aucune assertion ne
+    change, aucun fichier de `src/`. Ticket `tickets/TICKET-BACKEND-notification-e2e-rouges.md` : **fermé**.
+  - **(2) Le manifeste `notification` 1.1.0 — servi** (cette PR de docs) : `consomme` rattrapé sur le code —
+    `fiscal.obligation.alerte-echeance` (1165), les cinq `ged.*@1` (1166), et, trouvé en plus, `sinistres.dossier.changed@1`
+    (STORY-1051) ; l'état publié est noté branché (950). `publie` inchangé (`notification.envoi_de_masse.termine` est
+    déclaré dans le code mais publié nulle part : il reste hors du manifeste). **→ B** : recopie au catalogue
+    (« Demandes aux autres groupes »).
+  - **(3) « Money Vibes en est prévenu » du quota dépassé (AP-51, D-1166-11) — évalué, non codé : à placer par
+    l'utilisateur** (recommandation et estimation dans « Réponses aux demandes reçues »).
+  - **Communs** : le manifeste `notification` (« ⚠ Communs ») ; la PR de code n'en touche aucun.
+  - **Preuves** : Node 25 — les quatre suites **4/4, 75 tests** ; mutation du faux Kafka (un `listTopics` qui rejette)
+    ⇒ 3 tests de `health` rouges ; Node 24 (étage `verification`, archive LF) — e2e **20/20 suites, 297/297 tests** (avant :
+    16/20, 229/297) ; lint des fichiers touchés, `tsc --noEmit` 0. §1.5 : sans objet (tests seulement). Arbre fusionné
+    = arbre éprouvé (`dev` n'avait pas bougé). **Verrou Docker** : 02:21 → 02:24 (script autonome, rendu par son
+    `trap`) ; B et C prévenus ; image jetable supprimée, aucun conteneur `grp-d`.
+  - **Servies au passage** (par 1165 et 1166 de C, dans le dépôt prêté) : « ← A (29/11, FE-143) » (le rappel d'un
+    original rendu en retard), le quota de « ← A (30/11, AP-50 → AP-53) » pour le cabinet, « ← B (26/11, STORY-1123) »
+    et « ← C (26/11, STORY-318) » (« Réponses » et « Demandes » ci-dessous).
+  - **Suivante** : celle de la session de groupe (STORY-1171 est en cours dans une autre sous-session).
+
+- **Demandes de B (STORY-1142) et de C (STORY-1168) sur `dossier-service` — le miroir des paquets** ✅ B · ✅ C —
+  `src/modules/pays/paquets-packages.miroir.ts` (`dossier-service`, prêté par B ; worktree `_wt-d-dossier`). Sous-session
+  à part, en parallèle de STORY-1172 (worktree de docs `_wt-d-stories-dossier`). Aucun identifiant neuf.
+  - **Rituel (01/12)** : première unité de D dans ce dépôt au lot 8 ; **prêt constaté** (« Passations ») à `origin/dev`
+    `45e5d6f`, le SHA écrit par B dans ses « Passations », aucune PR ouverte.
+  - **← B 1142 — servie** : prospera-dossier-service **#64**, `dev` **`f73ebaf`** (branche `53c1896`, arbre identique ;
+    `dev` n'avait pas bougé) ; annonce dans « ⚠ Communs » avant la fusion (**#1118**, `main` `d80fd5b`).
+    `syscohada-revise@2.4` et `smt-togo@1.1`, `packageDans` balance + bilan, relevés sur bilan `e9d89db` et balance
+    `d4c4620` ; specs du registre alignées (le Togo à quatorze référentiels de bout en bout, `@2.4` pour les dix-sept
+    pays OHADA) ; aucun statut de pays ne change. **→ B** prévenu par message à la fusion (`moneyvibes-apps-f3`).
+  - **← C 1168 — servie** : prospera-dossier-service **#65**, `dev` **`ba10363`** (`zone-franche-togo@1.1`,
+    `packageDans: ['bilan-service']`, après `@1.0`, relevé sur bilan `a64223b`, PR #197 de C) ; aucune spec du registre
+    à réaligner (bilan seul). **→ C** prévenu par message (`moneyvibes-apps-d5`).
+  - **Communs** : la copie de référentiel (« ⚠ Communs ») et les deux specs du registre ; aucune migration, aucun module,
+    aucune dépendance, aucun Dockerfile (§1.5 : pas de `compose up` exigé).
+  - **Preuves** (Node 25, sans Docker) : `src/modules/pays` **115/116** (sur `origin/dev` : 113/116 — les deux
+    confrontations « ni plus, ni moins » à bilan et balance que #64 verdit, et une rouge du poste, « Pièges ») ;
+    unitaires 113/120 suites, 1 939 tests verts (6 suites du client Kafka natif, connues sous Node 25, et la même
+    rouge) ; **mutations 3/3** ; lint des fichiers touchés 0 ; `nest build` 0. **Verrou Docker : jamais pris** ; aucun
+    conteneur `grp-d`. `_wt-d-dossier` remis en HEAD détachée sur `f73ebaf` (gardé pour 1174).
+  - **Suivante** : STORY-1172 (en cours dans l'autre sous-session), puis 1174 (`dossier-service`, module `acces`).
+
+- **Demande 3 de C (STORY-1089) sur `dossier-service` — la mission signée, une preuve de mandat de plus** ✅ C —
+  (AC-5 de 1089, FE-144 point 2 de A ; `dossier-service` prêté par B ; worktree `_wt-d-dossier`, branche
+  `MNV-1089-dossier` ; docs `_wt-d-stories-2`, en parallèle de STORY-1186). Aucun identifiant neuf, pas de fiche.
+  - **Servie** : prospera-dossier-service **#68**, `dev` **`b9156e3`** (branche `9e55f55`, arbre identique, `dev` n'avait
+    pas bougé) ; annonce « ⚠ Communs » et « ⚠ Contrats » avant la fusion **#1266** (`main` `ea7713d`).
+  - **Livré** : module `src/modules/mandats/`, consommateur supervisé de `missions.mission.signee@1` (groupe
+    `dossier-missions`, `fromBeginning`) ; entrée **`MISSION_SIGNEE`** (« Lettre de mission signée ») au journal du
+    dossier ; `MANDAT_ATTESTE` inchangé. Décisions (sans fiche, notées ici) : **(1)** un type d'entrée neuf plutôt qu'un
+    second `MANDAT_ATTESTE` (l'attestation de création reste seule de son type) ; **(2)** auteur `SYSTEME`, `le` = heure
+    d'enregistrement (règle du journal), date de signature dans `details.signeeLe` ; **(3)** une preuve par mission :
+    marque `missions_signees_recues`, `missionId` unique, **sans TTL** (le journal est append-only : un rejeu tardif ou
+    un fait réémis sous un autre `eventId` ne doit rien réécrire), dans la transaction de l'entrée ; **(4)** dossier
+    inconnu ou d'une autre organisation que celle du fait : rien d'écrit, message passé, trace sans le nom du
+    signataire ; dossier archivé : la preuve est écrite ; **(5)** lecture stricte des champs exigés, tolérante aux
+    champs en plus, signataire réduit à nom et fonction, `schemaVersion` ≠ 1 refusée.
+  - **Communs** (dépôt prêté, dits dans la PR et dans « Passations ») : voir « ⚠ Communs ». Aucune dépendance,
+    Dockerfile ni migration ; pas de manifeste de module pour `dossier-service` : **aucune recopie → B**.
+  - **Preuves** : Node 25, `src/modules/mandats` 40/40 ; lint des fichiers touchés 0 ; `tsc` 0 ; **mutations 12/12**
+    rouges sur leur assertion (trois réécrites pour compiler). **Node 24** (étage `verification`, archive `9e55f55`) :
+    unitaires **123/123 suites, 2 015 tests** ; e2e **12/12, 425** ; `tsc` du build. **Pile `grp-d`** (mongo, kafka,
+    `dossier-service` runtime, **healthy**, `/health` kafka up ; §1.5) — **consommateur réel sur Kafka**, neuf messages
+    clés par `dossierId` (topic à 3 partitions), groupe à lag 0 : D1 reçoit **2** `MISSION_SIGNEE` (lettre v1 SCAN,
+    avenant v2 LIEN), le dossier archivé D3 **1**, le dossier de l'autre cabinet D2 **0** (fait de l'organisation A qui
+    vise D2 : refusé) ; rejeu exact et même mission sous un autre `eventId` : rien de plus ; `schemaVersion` 2, corps
+    illisible, dossier inconnu : ignorés et tracés (4 lignes) sans bloquer la partition ; `MANDAT_ATTESTE` 1/1/1
+    inchangés ; 3 marques, index unique présent ; entrée relue (auteur `SYSTEME`, organisation A, détails complets) ;
+    **nom du signataire dans les journaux du conteneur : 0**. Relecture depuis le début non jouée (piège ci-dessous) :
+    l'idempotence est prouvée par les deux rejeux.
+  - **Verrou Docker** : tenu 12:10 → 12:18 (pris libre), rendu par le `trap` ; aucun conteneur `grp-d`.
+  - **→ C** prévenu par message à la fusion. **Suivante** : celle de la session de groupe (STORY-1186 en cours ailleurs).
+
+- **STORY-1186** ✅ — le devis et la proforma de la PME, acceptés en ligne, puis convertis en facture
+  (`prospera-ventes-service`, worktree `_wt-d-ventes` gardé pour 1187 → 1189 ; `notification` et `auth` (prêté) par un
+  sous-agent) : ventes **#19** (`dev` **`bfec2c2`**), notification **#103** (`dev` **`9aa4b43`**), auth **#65** (`dev`
+  **`ac39c83`**) ; fiche `stories/STORY-1186.md` (D-1186-1 → 12, Q-D-51), annoncée avant le code (#1261, `main`
+  `234af75`). Brouillon sans numéro ; envoi `DEV-`/`PRO-` dans la série de la PME (émetteur lu chez `dossier-service`,
+  mentions de la future facture jugées, empreinte SHA-256, lien de 7 jours, SMS par `notification`) ; page publique au
+  patron de 1089 (code SMS, trois essais, cinq codes, usage unique) ; acceptation tracée (nom, instant, canal,
+  téléphone masqué, deux empreintes) ; conversion sans ressaisie, un devis une facture, dans la transaction du numéro.
+  - **Preuves** : Node 24 unitaires 72/72 (826), e2e 2/2 (32), intégration 20/20 (219) dont `devis-pme-http` 7/7
+    (10 conversions concurrentes ⇒ une facture ; 20 envois ⇒ 20 numéros consécutifs) ; mutations 12/12 + 8/8 (+2/2
+    notification, 1/1 auth) ; compose `grp-d` sain (§1.5). Recette de bout en bout avec SMS réel : nommée, avec 1188.
+  - **Verrou Docker** : sept sessions de 12:41 à 13:27 (la plus longue 6 min), rendu par `trap EXIT`, 90 s avant toute
+    reprise ; aucun conteneur `grp-d`.
+  - **Demandes** : → A (information) : types de « Mes ventes » et de la page publique depuis l'OpenAPI vivant de
+    `ventes` ; l'adresse du lien est `FACTURATION_DEVIS_LIENS_BASE_URL` + jeton (la page de A au déploiement).
+  - **Suivante : STORY-1187** (les factures récurrentes ; `_wt-d-ventes`).
+
+- **Demande de C (STORY-1208, 02/12) sur `auth-service` — le droit de plateforme `parrainage:gerer`** ✅ C — (AP-63,
+  fiche `stories/STORY-1208.md` D-1208-9 de C ; `auth-service` prêté par B ; worktree `_wt-d-auth`, branche
+  `MNV-1208-auth` ; docs `_wt-d-stories-2`). Aucun identifiant neuf, pas de fiche de D.
+  - **Servie** : prospera-auth-service **#66**, `dev` **`5173e39`**.
+  - **Livré** : `parrainage:gerer` entre au **catalogue des permissions de la plateforme** (STORY-103 : 18 codes, avec
+    son libellé pour les cases à cocher de la console) ; **rôle système neuf `PLATFORM_SALES`** (« Équipe commerciale »,
+    `parrainage:gerer` seul, seedé et réaligné au démarrage, non supprimable) ; `PLATFORM_ADMIN` le porte par
+    construction (catalogue entier). Droit de plateforme ⇒ dans `perms[]` du jeton d'un membre de Money Vibes doté du
+    rôle (perms = droitsPlateforme ∪ droits), jamais hors du jeton.
+  - **Décisions** : **D-1208-auth-1** — le rôle « Équipe commerciale » n'existait pas : rôle **système** (code) plutôt
+    que rôle composé à la console (donnée), parce qu'AP-63 le place dans le sélecteur de profils de toute installation,
+    avec `parrainage:gerer` **seul** (« il ne voit que cette page ») ; nom anglais au patron des sept autres
+    (`PLATFORM_SALES`), libellé français dans sa description. Ni `org:read` ni `catalog:read` : la page n'en a pas
+    besoin. **D-1208-auth-2** — porteurs : l'équipe commerciale et l'administrateur plateforme (défaut de la question 1
+    d'AP-63) ; agent KYC, support, auditeur, comptable, marketing, direction : non. **D-1208-auth-3** — borne du jeton :
+    catalogue plateforme + droits du jeton = **43 sur 44** (`borne-du-jeton.spec`) : **une seule place reste** ; le
+    prochain droit dans le jeton devra passer hors du jeton ou relever la borne (mesurée).
+  - **Preuves** : Node 25, `src/common/rbac`, `src/modules/rbac`, `src/modules/droits`, `src/modules/admin`,
+    `src/modules/auth` : 38/38 suites, 612 tests (rôle par rôle : `PLATFORM_SALES` et `PLATFORM_ADMIN` l'ont dans
+    `droitsPlateforme` et `perms[]`, les six autres rôles plateforme et tous les rôles de tenant non) ; **mutations 4/4**
+    rouges ; lint des fichiers touchés 0 ; `nest build` 0. Deux e2e ne changent que leur compteur (17 → 18). **Verrou
+    Docker : jamais pris.**
+  - **→ B** (recopie à l'octet de `permission.enum.ts`, voir « Demandes ») ; **→ C** prévenu par message à la fusion.
+
+- **STORY-1187** ✅ — les factures récurrentes de la PME (`prospera-ventes-service`, worktree `_wt-d-ventes` gardé
+  pour 1188 → 1189) : ventes **#21** (`dev` **`99beb36`**), et en tête ventes **#20** (`dev` `7261d5e` : recette de 1185
+  sans `zone-franche-togo@1.1`, D-1185-12, demande de B) ; fiche `stories/STORY-1187.md` (D-1187-1 → 12, Q-D-52),
+  annoncée avant le code (#1274, `main` `37ec96e`). Modèle (depuis une facture ou des lignes), périodicité mensuelle,
+  trimestrielle, annuelle, date de fin ; planificateur horaire : brouillon sans numéro ou facture émise à l'échéance,
+  une échéance traitée une fois (clé unique dans la transaction) ; pause sautée, panne rattrapée, arrêt définitif ;
+  repli en brouillon nommé ; offre coupée ⇒ rien ne se crée.
+  - **Preuves** : Node 24 intégration 21/21 (224) dont `recurrentes-pme-http` 5/5 (4 répliques concurrentes ⇒ une
+    facture), unitaires 73/73 (838), e2e 2/2 (32), build ; mutations service 13/13 + pures 10/10 ; pile `grp-d` : recette de 1185
+    rejouée sans référentiel 6/6 (BILAN 31/31), `ventes` sain (§1.5).
+  - **Verrou Docker** : cinq sessions de 14:38 à 16:20 (la plus longue 28 min, images de la pile, coupée avant 30 min),
+    rendu par `trap EXIT`, 90 s avant toute reprise ; aucun conteneur `grp-d`.
+  - **Demandes** : → B D-1185-12 **servie** (ventes #20) ; → A (information) : types de « Factures qui reviennent » et
+    « Facture à relire » depuis l'OpenAPI vivant de `ventes`.
+  - **Suivante : STORY-1188** (le lien de paiement et les relances de la PME ; `_wt-d-ventes`).
+
+- **STORY-1188** ✅ — les relances automatiques des factures impayées de la PME (`prospera-ventes-service`, worktree
+  `_wt-d-ventes` gardé pour 1189 ; `notification`) : ventes **#22** (`dev` **`0432d8c`**), notification **#104** (`dev`
+  **`6a3be8b`**) ; fiche `stories/STORY-1188.md` (D-1188-1 → 13, Q-D-53), annoncée avant le code (#1285). Envoi de la
+  facture par SMS et e-mail avec le lien de la facture (dérivé, un pour sa vie) ; page sans compte (reste dû,
+  modalités) ; paiements saisis et reste dû (hausse conditionnelle, jamais plus que le TTC) ; calendrier par PME
+  (−3, 0, +7, +15, +30), client coupé ; planificateur (une ligne par facture et par étape, la plus récente seule après
+  une panne, coupures sans rattrapage) ; « Relancer maintenant » une fois par jour ; « Qui me doit de l'argent ».
+  Correctif de 1186 trouvé par la recette : canal de la route directe en minuscules (400 sinon).
+  - **Preuves** : Node 24 intégration 22/22 (230) dont `relances-pme-http` 6/6 (quatre répliques ⇒ une relance ;
+    dix « Il a payé » concurrents ⇒ un ; rattrapage : la plus récente seule), unitaires 74/74 (867), e2e 2/2 (32),
+    build ; mutations service 18/18 + pures 12/12. Pile `grp-d` : ventes et notification healthy (§1.5) ; la recette
+    de bout en bout avec SMS réel (`scripts/recette/1188/`) a trouvé le défaut du canal de 1186 (400), puis **non
+    jouée jusqu'au bout, cause environnement** (poste surchargé le 07/12 au soir ; nommée : la rejouer).
+  - **Verrou Docker** : dix sessions du 07/12 18:17 au 08/12 00:50 ; **une de 40 min** (recette, 22:19 → 22:59 :
+    amorçage lent, `down -v` expiré, douze conteneurs retirés par la session de groupe) — au-delà des 30 min ; le
+    trap vérifie désormais zéro conteneur `grp-d` avant de rendre ; aucun conteneur `grp-d`.
+  - **Demandes** : → C (07/12) : `cabinet-service` envoyait le canal en majuscules à `notification` (400) — **servie**
+    (prospera-cabinet-service #3, `dev` `e459ba2` : `email` pour le lien, `sms` pour le code ; D-1089-27 ; docs `d25c57f`) ;
+    → A (information) : types de « Qui me doit de l'argent », du calendrier et de la page de la facture depuis
+    l'OpenAPI vivant de `ventes` ; adresse du lien = `FACTURATION_FACTURES_LIENS_BASE_URL` + jeton.
+  - **Suivante : STORY-1189** (les faits de la facture et de ses paiements portant le dossier) ; sa preuve attendait
+    1143 de B : **fusionnée** (comptabilité #26, `dev` `7278bd2`).
+
+- **Demandes 1193 et 1195 de B servies (09/12) sur `prospera-notification-service` — les modèles `correctif-securite` (1193) et `fin-de-maintenance` (1195) au périmètre de `centrale-service`, dans la même PR** ✅ B — (journal de B « → D (09/12, STORY-1193) » et « → D (09/12, STORY-1195) », fiches `stories/STORY-1193.md` et `STORY-1195.md` de B ; worktree `_wt-d-notif`, branche `MNV-1193-notification` ; docs `_wt-d-stories-2`). Aucun identifiant neuf, pas de fiche de D ; chemin de 1191.
+  - **Servie** : prospera-notification-service **#107**, `dev` **`f25bee2`** (1193 = `a24249e`, 1195 = `f25bee2`). Périmètre de `centrale-service` : `['instance-silence', 'correctif-securite', 'fin-de-maintenance']` ; modèle système `correctif-securite` (1193 ; e-mail, `fr` et `en` ; variables, toutes des chaînes : `instanceId`, `version`, `niveauCorrectif`, `avis`, `critique`, `cvss`, `exploitee`, `annonceLe`) ; modèle système `fin-de-maintenance` (1195 ; e-mail, `fr` et `en` ; `instanceId`, `version`, `majeure`, `finMaintenance`, `joursRestants`, `miseAJour`) ; ni lien, ni secret, ni organisation ; inventaire des modèles 61 → 63. Appel inchangé (route directe `POST /api/v1/service/envois`, même jeton, `canal: 'email'`). Preuves (SHA testé `dde7091`, arbre identique à `f25bee2`) : Node 24 Docker (verrou 19:15 → 19:31, rendu à zéro conteneur) lint complet 0, tsc 0, unitaires 322 suites / 5 361 tests (5 360 verts, 1 ignoré), e2e 21 suites / 308 tests, build 0 ; Node 25 tsc 0, lint 0, 69 suites / 2 030 tests ; mutations 14/14 tuées (7 par modèle). Un premier passage Docker (17:21) n'avait rien prouvé (npm ci en échec réseau, `nest: not found`) : rejoué en entier. Manifeste notification inchangé (ni modèles ni appelants) : aucune recopie → B. Aucun fichier commun (D-L8-1). Fusion sans CI GitHub (règle du 09/12 : preuves locales en commentaire de la PR).
+
+- **Demande de B (STORY-1191, 08/12) sur `prospera-notification-service` — `centrale-service` appelant de la route directe et modèle `instance-silence`** ✅ B — (journal de B « → D (08/12, STORY-1191) » ; worktree `_wt-d-notif`, branche `MNV-1191-notification` ; docs `_wt-d-stories-2`). Aucun identifiant neuf, pas de fiche de D. Reprise après le redémarrage du poste du 08/12.
+  - **Servie** : prospera-notification-service **#106**, `dev` **`087ac2a`**. Appelant `centrale-service` (périmètre : `instance-silence` seule) ; modèle système `instance-silence` (e-mail, `fr` et `en` ; `instanceId`, `dernierContactLe`, `joursDeSilence` ; ni lien ni secret) ; inventaire des modèles 60 → 61 ; jeton : entrée `centrale-service:<jeton ≥ 32 caractères>` de `JETONS_DE_SERVICE` (côté centrale : `CENTRALE_NOTIFICATION_JETON`). Preuves : Node 25, 1669 tests, tsc, lint, mutations rouges ; pas de Docker (aucun module Nest ni dépendance). Manifeste notification inchangé (ni modèles ni appelants).
+
+- **Demande de C (STORY-1211, plan §6, 07/12) sur `prospera-notification-service` — l'abonnement prolongé par un
+  parrainage, prévenu au parrain et au filleul** ✅ C — (fiche `stories/STORY-1211.md` D-1211-9 de C ; producteur
+  paiement #133, `dev` `010c0e5` ; worktree `_wt-d-notif`, branche `MNV-1211-notification` ; docs `_wt-d-stories-2`).
+  Aucun identifiant neuf, pas de fiche de D.
+  - **Servie** : prospera-notification-service **#105**, `dev` **`f983527`** ; annonce #1311 (`main` `2d52d3c`).
+  - **Livré** : consommateur de `paiement.abonnement.prolonge@1` (module `parrainage`, groupe `notification-parrainage`,
+    `KAFKA_PARRAINAGE_GROUP_ID`) ; cloche et e-mail, `fr`, par la porte interne, aux associés (`TENANT_ADMIN`) actifs
+    du cabinet abonné ; trois modèles système (`fr`, `en`) : `parrainage-parrain-prolonge` (filleul, mois, echeance),
+    `parrainage-parrain-plafond-atteint` (« plafond annuel atteint » quand `mois < moisPrevus`),
+    `parrainage-filleul-prolonge` (echeance) ; pile de preuve `scripts/recette/1211`.
+  - **Décisions** : **D-1211-notif-1** — trois modèles plutôt qu'une variable de texte (aucune conditionnelle, AD-8 ;
+    le texte du plafond reste traduit) ; cloche et e-mail comme les autres alertes d'un cabinet ; le plafond ne vaut que
+    pour le parrain (D-1211-7). **D-1211-notif-2** — le cabinet prévenu est `organisationAbonnee` : l'`Envoi` s'écrit
+    dans ce cabinet, l'`orgId` du fait (la plateforme) n'est que la clé de partition ; aucun passage entre
+    organisations (la garde de 1212 nomme ce service) ; aucun contrôle de l'`orgId` contre `ORGANISATION_PLATEFORME_ID`
+    (topic à producteur unique, schéma fermé ; la garde de 1212 réserve ce réglage). Hors contrat (statut autre
+    qu'`ACTIF`, origine inconnue, échéance non repoussée…) : ignoré, l'offset avance. **D-1211-notif-3** — l'autre
+    cabinet nommé par l'annuaire local `org_profils` (projeté d'`identity.org.*` depuis 1212), seulement dans le message
+    au parrain ; inconnu ou sans nom : « nom non connu » (patron de D-1212-3), jamais un identifiant ; le message au
+    filleul ne nomme pas le parrain (texte de C). **D-1211-notif-4** — clé `prolongation:<origine>:<reference>` (la clé
+    de rejeu du producteur, pas l'`eventId`) ; une référence hors des caractères d'une clé passe par son empreinte
+    SHA-256. **D-1211-notif-5** — péremption 72 h (D-1165-8 : groupe neuf en `fromBeginning`). **D-1211-notif-6** —
+    destinataires : les `TENANT_ADMIN` actifs (D-1165-2) ; aucun : rien ne part, journalisé.
+  - **Preuves** : Node 25 : 51 + 8 tests neufs, gardes vertes, tsc et lint 0 ; mutations 27/27 rouges sur assertion. Node 24 (archive de `aa63656`) : unitaires 5295 verts, 2 gardes rouges (`purete-du-domaine` : le domaine importait `kafka/` ; `aucun-appel-au-paiement` : un chemin d’import nommant le paiement) corrigées par `058b44c` (le domaine porte `OrigineProlongation`, le contrat entrant devient `kafka/evenements-entrants/abonnement-events.ts` ; aucune logique changée, tsc 0) ; e2e 21/21 (308 tests) ; build ok. Image `runtime`, pile `grp-d` saine (health/live 200, UnknownDependencies 0) ; pilote `scripts/recette/1211` 28/28 (parrain, filleul, rejeu, hors contrat, plafond, nom non connu, aucune adresse au journal).
+  - **→ B** : recopie du manifeste `notification` 1.4.0 au catalogue (« Demandes ») ; **→ C** prévenu par message.
+
+- **STORY-1181** ✅ — le temps passé, par collaborateur, par dossier et par mission, et le budget d'heures
+  (`prospera-cabinet-service`, dossier `src/modules/temps/` sous la garde de `missions` ; worktree `_wt-d-cabinet` gardé
+  pour 1182 → 1184 ; `auth-service` prêté) : cabinet **#5** (`dev` **`b55f5ed`**), auth **#68** (`dev` **`96c37f5`**) ;
+  fiche `stories/STORY-1181.md` (D-1181-1 → 13, Q-D-54), annoncée avant le code (#1320, manifeste `missions` 0.3.0).
+  Saisie par pas de 15 min sur mission signée ou en interne ; chrono tenu par le serveur (un par membre, plafonné) ;
+  habitudes et reprise de semaine ; envoi dès le vendredi, réouverture ; validation de l'associé en lot (verrou) ;
+  corrections avec motif ; vues de la semaine, de l'équipe et du budget (consommé, non validé, restant, dépassement,
+  pourcentage au plus proche — D-1181-10 amendé —, alerte à 80 %). Aucun fait publié : 1182 et 1183 lisent `TempsService`.
+  - **Preuves** : Node 24 e2e 3/3 suites (29) dont `temps` 9/9 (saisies concurrentes : jamais plus de 24 h par jour ;
+    lecture croisée entre organisations), unitaires 29/29 (371) ; mutations 14/14 (service) + 28/28 (pures) + 2/2
+    (auth) ; Node 25 domaine 21/21, invariants 7/7, `tsc` et lint 0 ; `cabinet-service` healthy dans `grp-d` (§1.5).
+  - **Verrou Docker** : une session, 08/12 12:16 → 12:24, rendu par `trap EXIT` après zéro conteneur `grp-d`. Deux
+    lancements antérieurs n'ont jamais pris le verrou (poste saturé, puis redémarrage de 11:13) : relancés.
+  - **Demandes** : → B (ordre « aa ») **servie** (catalogue #132) ; → C prévenu de la fusion (communs du socle) ;
+    → A (information) : types de FE-173 depuis l'OpenAPI vivant de `cabinet-service`.
+  - **Suivante : STORY-1182** (la facture au temps passé ; `_wt-d-cabinet`).
+
+- **STORY-1189** ✅ — les ventes de la PME arrivent dans la comptabilité de son dossier (`prospera-ventes-service`,
+  worktree `_wt-d-ventes`) : ventes **#23** (`dev` **`41351fa`**) ; fiche `stories/STORY-1189.md` (D-1189-1 → 7, Q-D-55),
+  annoncée avant le code (#1321). Chaque facture émise de la PME publie `facturation.facture.emise@1` dans la
+  transaction de son numéro (dossier, client, lignes et nature, TVA par taux, `tiersId` `pme:<clientCle>`) ;
+  `natureDesVentes` réglée par l'associé à l'ouverture ; `commande` écarte un fait qui porte `dossierId`.
+  - **Preuves** : Node 25 unitaires 97/97, mutations pures 11/11 ; **Node 24** (Docker, image `base`, MongoDB 7 en jeu de répliques) : unitaires 887/887, e2e 32/32, build ok (6cfde2a) ; intégration 230/231, le rouge (`devis-pme-http`, attente pas à jour : nature `null` sur les lignes d'un devis sans `natureDesVentes`) corrigé par 058084d, puis les 4 suites PME 25/25 ; mutations du service 5/5 rouges sur assertion (S1 aucun fait, réécrite pour compiler ; S3 nature non figée ; S4 nature non réglée ; S5 changement de nature jugé inchangé ; S6 vue sans nature).
+    Bout en bout : le vrai consommateur de 1143 de la comptabilité (`dev` `8d0e769`, image de vérification de B, Kafka KRaft et MongoDB 8 réels) lit les faits produits par `ventes` : **4/4** — AC-6 écriture FLUX proposée, complète, au brouillard VE (411 = TTC 997 100, 7011 845 000, **4431** 152 100) et client au tiers ; AC-3 sans nature : incomplète (`IMPUTATION_A_CHOISIR`) ; rejeu : aucune seconde écriture ; AC-5 autre dossier : rien ici. (Premier passage 3/4 : la spec attendait 4432, erreur de la spec corrigée ; B ne change rien.)
+  - **Verrou Docker** : trois passages par script autonome (12:05 final, 12:11 int, 12:26 mut), chacun sous 30 min ; rendu par le `trap` à zéro conteneur `grp-d` (dernier rendu 12:28).
+  - **Demandes** : → B ordre « z » partie 1 **servie** (paiement #135, `dev` `950544e`) ; partie 2 (recopie des deux
+    schémas dans `contrat/consommes/` de la comptabilité) **ouverte**, SHA de ventes `41351fa` donné à B.
+  - **Suivante : STORY-1203** (l'automatisation de la saisie, `_wt-d-compta`).
+
+- **STORY-1203** ✅ — les règles d'affectation du cabinet (`prospera-comptabilite-service`, dossier de D
+  `src/automatisation`, worktree `_wt-d-compta`) : comptabilité **#55** (`dev` **`1750ad6`**) et auth **#69** (`dev`
+  `3dd7995`) ; fiche `stories/STORY-1203.md` (D-1203-1 → 13), annoncée avant le code (#1343). Une règle est une donnée
+  (tiers, mots du libellé, fourchette HT → compte, TVA, compte de TVA, axe), portée cabinet ou dossier, rang unique et
+  contigu, versions en ajout seul, compte au plan à l'enregistrement et à l'activation ; moteur pur pour 1204.
+  - **Preuves** : Node 25 61 tests, mutations 37/37 rouges sur assertion (7 réécrites pour compiler) ; **Node 24** unitaires
+    1986, socle des règles 8/8, `instance`, `plan-propre`, `memoire` verts ; compose `grp-d` sain, routes 401.
+  - **Rouge transitoire** : `module.manifest.spec` de la comptabilité, tant que B n'a pas recopié le manifeste 0.23.0.
+  - **Demandes** : → B recopie du manifeste `comptabilite` 0.23.0 (ouverte, SHA `1750ad6`).
+  - **Suivante : STORY-1204** (l'application des règles aux écritures proposées, `_wt-d-compta`).
+
+- **STORY-1204** ✅ — les règles s'appliquent aux écritures proposées (`prospera-comptabilite-service`, dossiers de D
+  `src/automatisation` et `src/import-ecritures`, worktree `_wt-d-compta`) : comptabilité **#56** (`dev` **`7112f0a`**) ;
+  fiche `stories/STORY-1204.md` (D-1204-1 → 11), annoncée avant le code (#1353). `AffectationParLesReglesService.proposer`
+  (la règle active qui l'emporte, au plan du dossier ; source `REGLE_DOSSIER` / `REGLE_CABINET`), essai sur six mois
+  (`POST …/{numero}/essai`, trace `dernierEssai`), `ESSAI_REQUIS` à l'activation, `comptesAbsents[].regles` (aperçu).
+  - **Preuves** : Node 25 82 + 68 tests, mutations 40 (37 rouges sur assertion, 3 équivalentes) ; Docker : fiche.
+  - **Demandes** : → B lot de factures avant la mémoire (ouverte, non bloquante, SHA donné) ; → B recopie 0.23.0 servie.
+  - **Suivante : STORY-1205** (les actions en masse dans le brouillard, `_wt-d-compta`).
+
+- **STORY-1205** ✅ — les actions en masse dans le brouillard (`prospera-comptabilite-service`, dossier de D
+  `src/automatisation`, worktree `_wt-d-compta`) : comptabilité **#59** (`dev` **`6eb2eb3`**) ; fiche
+  `stories/STORY-1205.md` (D-1205-1 → 12), annoncée avant le code (#1363). `POST …/exercices/{e}/actions-en-masse/
+  validation | reimputation | suppression` : chaque écriture par le service unitaire de B, une issue par écriture, un
+  bilan qui dit `complete` ; la ligne de piste du geste cite l'action (`donnees.actionEnMasse`, demande « ag » de B).
+  - **Preuves** : voir la fiche (Node 25, mutations, Node 24 et socle, compose).
+  - **Demandes** : → B « ag » servie (#57, `82fbbb2`) ; → B « af » (1204, lot de factures) servie (#58, `b88ed6d`).
+  - **Suivante : STORY-1206** (les écritures récurrentes du dossier, `_wt-d-compta`).
+
+- **STORY-1206** ✅ — les écritures récurrentes du dossier (`prospera-comptabilite-service`, dossier de D
+  `src/automatisation`, worktree `_wt-d-compta`) : comptabilité **#60** (`dev` **`ec80295`**) ; fiche
+  `stories/STORY-1206.md` (D-1206-1 → 12), annoncée avant le code (#1379) ; manifeste 0.24.0 recopié dans
+  prospera-stories (#1381). Modèles `FIXE` ou `EMPRUNT` au dossier ; passage du planificateur à l'exercice (une
+  proposition par modèle et par mois, réservée avant la saisie de B, reprise sans doublon) ; `PERIODE_CLOSE` refusée
+  puis reportée d'un geste.
+  - **Preuves** : voir la fiche (Node 25, mutations 88/88, Node 24 et socle, compose) ; sans CI GitHub (facturation).
+  - **Demandes** : → B recopie du manifeste `comptabilite` 0.24.0 — ouverte ; → A information FE-172 — ouverte.
+  - **Suivante : STORY-1207** (la lecture d'une pièce par le modèle de langage, `document-service`).
+
+- **STORY-1182** ✅ — la facture au temps passé (`prospera-cabinet-service`, sous-dossier `src/modules/temps/facturation/`
+  sous la garde de `missions` ; worktree `_wt-d-cabinet` gardé pour 1183 → 1184) : cabinet **#6** (`dev` **`a95f129`**) ;
+  fiche `stories/STORY-1182.md` (D-1182-1 → 11), annoncée avant le code (#1339, manifeste `missions` 0.4.0). Le temps
+  validé du mois d'une mission marquée devient un brouillon de facture d'honoraires de 1090 (`preparerBrouillon`,
+  origine `TEMPS`, série `HON-` unique ; une ligne par collaborateur, heures × taux = HT au franc) ; un temps n'entre que
+  dans une facture (lot + marque `factureLot` en transaction, 409 `TEMPS_DEJA_FACTURE`) ; le lot suit sa facture
+  (brouillon supprimé : libéré ; émise : jamais) ; taux par membre (facturé, coût) et missions facturables. Aucun droit
+  neuf, aucun fait publié.
+  - **Preuves** : Node 25 : unitaires 14/14, tsc/lint 0, mutations pures 23/23 ; Node 24 (Docker) : e2e 4 suites 36/36, unitaires 30 suites 382/382, `cabinet-service` sain (§1.5) ; mutations du service 16/16 (11/16 puis cinq cas e2e de plus, D-1182-11 ; e2e facture-temps 6/6) ; arbre fusionné = arbre prouvé (`ae3eeda`).
+  - **Verrou Docker** : pris par scripts autonomes (trap : rendu à zéro conteneur `grp-d`), rendu à 14:29 et 15:15 ; aucun message de verrou.
+  - **Demandes** : → B (recopie 0.4.0) **servie** (catalogue #134) ; → C (lignes au temps non modifiables) **servie**
+    (cabinet #7 `137bbbd`) ; C prévenu de la fusion (communs du socle).
+  - **Suivante : STORY-1183** (la rentabilité par dossier et par collaborateur ; `_wt-d-cabinet`).
+
+- **STORY-1183** ✅ — la rentabilité par dossier et par collaborateur (`prospera-cabinet-service`, dossier
+  `src/modules/rentabilite/` sous la garde de `missions` ; worktree `_wt-d-cabinet` gardé pour 1184) : cabinet **#8**
+  (`dev` **`685ec41`**) ; fiche `stories/STORY-1183.md` (D-1183-1 → 12), annoncée avant le code (#1356, manifeste
+  `missions` 0.5.0). `GET /cabinet/rentabilite?du&au` (`missions:catalogue:gerer`, lecture seule) : facturé HT (émis −
+  avoirs, `FacturesService`), encaissé HT (`EncaissementsHtService`, D-1226-4), temps valorisé au coût de l'heure
+  (1182), marge ; par dossier et mission, par collaborateur (part au taux facturé, plus fort reste), par mois (« pas
+  encore facturé ») ; constats de FE-174 ; mêmes totaux sur les trois regards. Aucun droit neuf, aucun fait publié.
+  - **Preuves** : Node 25 : unitaires 24/24, tsc/lint 0, mutations pures 55/55 ; Node 24 (Docker) : e2e rentabilite 8/8, toutes les e2e 5 suites 44/44, unitaires 31 suites 406/406, `cabinet-service` sain (§1.5) ; mutations du service 21/21 ; arbre fusionné = arbre prouvé (`3341028`).
+  - **Verrou Docker** : pris par script autonome (trap : rendu à zéro conteneur `grp-d`) ; aucun message de verrou.
+  - **Demandes** : → B recopie du manifeste `missions` 0.5.0 (ouverte, SHA `685ec41`) ; C prévenu de la fusion (communs du socle).
+  - **Suivante : STORY-1184** (les prospects du cabinet ; `_wt-d-cabinet`).
+
+- **STORY-1184** ✅ **partie 2 fusionnée** (2026-12-09) — la proposition est la mission de 1089 du prospect, « gagné »
+  rattache la mission signée : cabinet **#13** (`dev` **`442cfa8`**) ; fiche « Livré — partie 2 » (D-1184-14 → 21,
+  AC-8 → 12) ; annonce #1398 (manifeste `missions` 0.7.0). Rien dans `src/modules/missions/`.
+  - **Preuves** : Node 25 : lint 0, tsc 0, unitaires 40 suites 488/488 (5 ignorés), build 0, mutations pures 58/58 (50 au premier passage ; 7 qui ne compilaient pas réécrites, une survivante tuée par un test) ; Node 24 (Docker) : unitaires 40 suites 493/493, e2e prospects 20/20 (la neuve `prospects-propositions` 7/7, la partie 1 13/13), toutes les e2e 8 suites 71/71, tsc 0, build 0, `cabinet-service` sain (§1.5 : runtime + compose grp-d, /health 200, 401 sans jeton, 0 secret aux journaux) ; mutations du service 46/46 (base verte ; 7 réécrites pour compiler avant la passe) ; arbre fusionné = arbre prouvé (`e0c12be`).
+  - **Verrou Docker** : pris par scripts autonomes (trap : rendu à zéro conteneur `grp-d`) ; aucun message de verrou.
+  - **Demandes** : → B recopie missions 0.7.0 — **servie** (catalogue #141, `dev` `c8c9c91`) ; → C état du dernier lien dans `vueMission` — **servie** (09/12, cabinet #14, `d8776e8`), non
+    bloquante.
+  - **Suivante** : aucune au lot 8 (1207 placée au lot 10 par le plan du lot 9) ; le lot 8 de D est fini.
+- **STORY-1184** 🔧 **partie 1 fusionnée** (2026-12-09 ; sans C, décision de la session de groupe du 08/12) — les
+  prospects du cabinet : cabinet **#12** (`dev` **`c11a004`** ; remplace #9, conflit sur `invariants.spec.ts` après 1266),
+  auth **#70** (`dev` `2a026ab`) ; fiche `stories/STORY-1184.md` (D-1184-1 → 13 ; AC-1 → 7 livrés). Cycle du prospect
+  (ajout, fiche, rendez-vous, relance, prochaine action, perdu, reprise, page et actions du jour) et ouverture du dossier
+  par `POST /api/v1/dossiers` de `dossier-service` ; manifeste `missions` 0.6.0 (`missions:prospect:gerer|superviser`).
+  - **Preuves** : Node 25 : unitaires prospects + invariants 40/40, lint 0, tsc 0, mutations pures 55/55 ; Node 24 (Docker) : unitaires 39 suites 478/478, e2e prospects 12/12, toutes les e2e 7 suites 63/63, tsc 0, build 0, `cabinet-service` sain (§1.5 : runtime + compose grp-d, /health 200, 401 sans jeton, 0 secret aux journaux) ; mutations du service 45/45 (43/46, deux cas e2e de plus, une équivalente nommée) ; arbre fusionné = arbre prouvé (`d76904d`).
+  - **Verrou Docker** : pris par scripts autonomes (trap : rendu à zéro conteneur `grp-d`) ; aucun message de verrou.
+  - **Demandes** : → B recopie du manifeste `missions` 0.6.0 **servie** (catalogue #139, `dev` `38ebe58`) ; C prévenu (manifeste, droits).
+  - **Partie 2 attend une session neuve** : la suite de 1089 de C est fusionnée (cabinet #10, `dev` `a66b7a9`) ; la
+    proposition devient une mission de prospect, « gagné » appelle `rattacherAuDossier` (AC-8 → 12).
+  - **Partie 2 en cours (2026-12-09)** : contrat et décisions D-1184-14 → 21 annoncés (« ⚠ Contrats », « ⚠ Communs »),
+    manifeste `missions` 0.7.0 ; code sur la branche `MNV-1184-p2` (`_wt-d-cabinet`).
+- **STORY-1184** ⏸ (avant) — les prospects du cabinet, jusqu'au dossier ouvert (`prospera-cabinet-service`, `prospects`, FE-175) :
+  **attend C** (« → C (08/12, STORY-1184) », « Demandes ») — une proposition devient une mission de 1089, et une mission
+  n'existe aujourd'hui que sous un dossier (`dev` `685ec41`). Rien de codé, aucune fiche, aucune branche de code ;
+  verrou Docker jamais pris. La session de groupe décide de la suite (voir la demande : ce qui peut avancer sans C).
