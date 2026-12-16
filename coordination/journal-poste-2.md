@@ -11,7 +11,7 @@
 | 1 | STORY-1169 déclaration CNSS mensuelle (DRC) | C | `prospera-paie-service` | **code** (16/12) : à intégrer par le poste 1 | paie #6 |
 | 2 | STORY-1278 rôle métier dans la réponse des membres | B | `prospera-auth-service` | **code** (16/12) : à intégrer par le poste 1 | auth #77 |
 | 3 | STORY-1240 sept missions clés en main et compteur | C | `prospera-cabinet-service` | **code** (16/12) : à intégrer par le poste 1 | cabinet #15 |
-| 4 | STORY-1241 dossier pour la banque signé par le cabinet | C | `bilan-service` (après la fusion de 1234) | prévue | — |
+| 4 | STORY-1241 dossier pour la banque signé par le cabinet | C | `bilan-service` (module `financement`, hors des branches ouvertes de 1234 et de A) | en cours (16/12) | — |
 | 5 | STORY-1249 ancrage légal (si la liste de B le permet) | B | `prospera-ia-service` | prévue | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker

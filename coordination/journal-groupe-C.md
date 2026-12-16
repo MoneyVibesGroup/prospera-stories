@@ -4,6 +4,9 @@
 
 ## État
 
+- 🖥 **poste 2 : STORY-1241 en cours (16/12)** : le dossier pour la banque signé par le cabinet (P3, R4), `prospera-bilan-service (module financement)`.
+  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
+  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1240 — **code** : cabinet PR #15 (`[poste 2]`, base `dev`, SHA `a76400b4`, **non fusionnée**), à intégrer par le poste 1.
   Les sept missions clés en main (lecture, adoption qui crée les prestations marquées `cleEnMain`) et le compteur
   « honoraires facturés grâce à Prospera » (HT facturé du mois, net d'avoirs ; il LIT, rien d'automatique) ; prix conseillé
