@@ -335,14 +335,15 @@ reserved_ranges:
       construite en 900 s, poste à 0 Go libre) : test/mongo et test/pile (reprise de 1246), contrat par HTTP et Ollama
       qwen2.5:3b à rejouer à une heure creuse. Suivante : n° 4 du plan.
   - range: "STORY-1278"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe B, lot 10 n° 12 (3 pts, R7) — le rôle métier dans la réponse des membres : l'API d'administration de auth-service rend le rôle effectif (rôle par défaut du vertical compris), ticket de FE-115 (arbitrage du PO du 16/12, point 24)"
     source_doc: "prospera-stories/stories/STORY-1278.md"
     reserved_on: "2026-12-08"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
       (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
-      Fiche à écrire juste avant le code.
+      Fiche et annonce fusionnées (stories #1484). Code rendu le 2026-12-16 : auth PR #77 (`MNV-1278`, tête b8b8e05, base dev, NON fusionnée),
+      à intégrer par le poste 1 : docker compose up d'auth, quatre suites Kafka (binding natif absent sur le poste 2), e2e MongoDB, rebase.
   - range: "STORY-1279"
     status: "in-progress"
     owner: "Groupe D, lot 9, n° 9 (EPIC-117, 8 pts) — l'imputation proposée : compte, TVA et axe proposés à chaque ligne du brouillard, provenance (Règle, IA, article cité), jamais validée seule ; décision humaine publiée par ia.proposition.decidee@1 (prospera-comptabilite-service, passation limitée de B, dossier src/propositions ; capacité comptabilite/imputation@1 dans prospera-ia-service, prêt de B)"
