@@ -1,6 +1,7 @@
 # STORY-1233 : SYCEBNL, le SMT des EBNL — règle de taille par ressource (art. 6), journal de trésorerie, états SMT
 
-Status: ready-for-dev — fiche écrite le 2026-12-15 **avant le code**.
+Status: done — fiche écrite le 2026-12-15 **avant le code** ; livrée le 2026-12-16 : balance-service #212 (`dev`
+`b3fd9e3`), bilan-service #223 (`dev` `1f39842`), sans CI GitHub, sur preuves locales.
 
 **Épic :** EPIC-284 (`epics-sycebnl-2026-12-09.md`). **Points :** 5. **Lot :** 9 (plan §5.3, n° 11).
 **Dépôts :** `bilan-service`, `balance-service`. **Dépend de :** STORY-1232 (paquet d'états
@@ -164,3 +165,26 @@ fils, mutations), composition (remplacement), moteur (choix SN / SMT / bascule, 
 (payload, projection, résolution datée), `balance-service` (résolveur, agrégation, instance) ; `meta-complete` et
 `syscohada-2.5` connaissent le nouvel asset. Suites unitaires et e2e des deux dépôts, `nest build`, lint, `tsc`, repères
 MongoDB de `bilan-service` (sous verrou) ; `bilan-service` démarre en Docker (un module change : un consommateur neuf).
+
+## Livraison (2026-12-16)
+
+- **balance-service #212, `dev` `b3fd9e3`** : `SYSTEME_EBNL_SMT_NON_SERVI` est retiré. Un EBNL se résout en `SYCEBNL`,
+  qu'il soit SN ou SMT (résolveur, agrégation des cahiers et vérification d'instance : même fonction). Specs du type
+  d'entité, du résolveur (SMT → `sycebnl@1.0`) et de l'agrégation (cahiers d'un EBNL SMT sous `SYCEBNL`).
+- **bilan-service #223, `dev` `1f39842`** :
+  - Paquet `etats-sycebnl-smt@1.0`, sha `3d6ed34f…`. Le paquet des associations est inchangé à l'octet (`54cf7038…`).
+  - Gardes SMT du générateur, avec une mutation par garde.
+  - Règle de l'art. 6 dans `regle-taille-sycebnl.ts`.
+  - Read-model `dossiers_systeme_comptable` (groupe `bilan-axes`). La collection est ajoutée aux plans d'effacement et
+    d'export C13 : l'invariant C13 l'a exigé.
+  - `LiasseDto.systemeEbnl` dans `openapi.json`.
+- **Écart à AC-5, sans effet sur les chiffres** : `HB` ne lit que `131`/`139`. Avant affectation, le moteur y **place**
+  le résultat (rôle `RESULTAT_BILAN`, comme `CH` en 1232). `HB` n'est donc pas une ligne émise. Le résultat (5 M)
+  ferme l'équilibre `GZ = HZ` et se lit au contrôle (`resultatNetN`, `equilibreN`). `posteResultatBilan` reste `null`,
+  car le poste a deux racines (règle de STORY-426).
+- **Preuves** : voir les commentaires « Preuves locales (sans CI GitHub) » de #212 et #223.
+  - Lint, `tsc`, build et suites unitaires et e2e ont été joués dans les deux dépôts. Les rouges étaient des délais ou
+    des budgets de temps, sur un poste chargé par trois suites jest à la fois. Chacun est vert rejoué seul.
+  - Repères MongoDB (`mongo:7`, sous verrou) : 10/10, dont le nouveau `systemes-comptables-dossier.mongo-spec.ts`.
+  - L'application compilée démarre contre `mongo:7` : modules initialisés, routes montées, `/api/v1/health` répond
+    (503 sans Kafka, attendu).
