@@ -4,6 +4,11 @@
 
 ## État
 
+- **STORY-1234 (lot 9 n° 12, EPIC-284, 8 pts) — en cours depuis le 16/12** : les projets de développement sous SYCEBNL
+  (art. 4) : tableau emplois-ressources et réconciliation de trésorerie reconstitués des balances, bilan et compte
+  d'exploitation du JO (p. 401-402, tables p. 430-431), 26 notes ; paquet d'états `etats-sycebnl-projets@1.0`. Fiche
+  `stories/STORY-1234.md` (ready-for-dev) ; `bilan-service`, branche `c/story-1234`. Contrat annoncé (« ⚠ Contrats ») ;
+  Q-PO-1234-1 → 6 (défauts appliqués) ; → A (FE-180, FE-189, portés par C).
 - **STORY-1236 (lot 9 n° 14, EPIC-285, 5 pts) — en cours depuis le 16/12** : les obligations fiscales des EBNL au Togo
   et le **report des échéances au premier jour ouvrable** (LPF Art. 5 et 19, arbitrage de Fable du 16/12) dans le
   calcul commun de fiscal-service. Fiche `stories/STORY-1236.md` (ready-for-dev) ; `prospera-fiscal-service`, branche
@@ -833,6 +838,15 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-16, STORY-1234 (lot 9 n° 12, EPIC-284) — `bilan-service`, annoncé AVANT le code.** Additif facultatif
+  `LiasseDto.projetEbnl` (`ProjetEbnlDto`) : `{ paquet, tableauEmploisRessources: { ouvertureN1, lignes: [{ code,
+  libelle, type, montantN, cumulDebut, cumulFin, statut, posteeParProspera, comptes, motif }], horsTableau, controleVVI },
+  reconciliationTresorerie: { lignes, controle } }`, servi pour un dossier `EBNL` / `PROJET` au système normal, absent
+  sinon. `systemeEbnl` servi aussi pour un projet (art. 6, 4°). `409 ETATS_EBNL_NON_SERVIS` ne sort plus pour `PROJET`
+  (il reste pour une famille inconnue). Le bilan, le compte d'exploitation et les notes d'un projet passent par les DTO
+  existants (TFT `NON_APPLICABLE`). Ni route, ni topic, ni paquet au catalogue (paquet d'états interne). Points
+  d'extension : `executionBudgetaire` (1262), `parBailleur` (1263), note 1 zone D (1264). Fiche : `stories/STORY-1234.md`.
+  **→ A (FE-180 et FE-189, portés par C)** : `projetEbnl` et la liasse des projets.
 - **2026-12-16, STORY-1236 (lot 9 n° 14, EPIC-285) — `prospera-fiscal-service`, annoncé AVANT le code.** Objet commun
   `echeanceOuvrable` = `{ dateLegale, dateEffective, reportee, motif, joursFeries }` ; `motif` = `null` ou
   `{ code: 'JOUR_NON_OUVRABLE', joursNonOuvrables: [{ date, raison: SAMEDI|DIMANCHE|JOUR_FERIE, libelle }],
@@ -985,6 +999,19 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-16 — STORY-1234 : les projets de développement sous SYCEBNL.** **Choix par défaut appliqués, à trancher
+  par Fable** (fiche `stories/STORY-1234.md`) : **Q-PO-1234-1** — compte d'exploitation : `RC` (`71`) repris de la
+  table p. 431 bien qu'absent de la p. 402, `XA` = `RA` → `RE` ; les codes `TJ` et `TK` imprimés deux fois deviennent
+  `TJ2` (dotations) et `TK2` (produits HAO), `repere` = le code imprimé ; aucune ligne inventée pour les comptes que le
+  JO ne range pas (`COMPTES_NON_AFFECTES` les nomme). **Q-PO-1234-2** — renvois de notes selon la fiche récapitulative
+  (p. 403), la colonne « Note » des états étant décalée d'un rang. **Q-PO-1234-3** — tableau emplois-ressources : table
+  d'amorce de Prospera (variation des comptes de bilan, solde des comptes de gestion), dettes fournisseurs (`40`, `481`)
+  sur des rangées « non ventilé » `FTN` et `FLN` posées par Prospera (pas de clé de répartition, comme Q-PO-189-4),
+  toute la trésorerie en `FU` / `FX`, écart V = VI nommé et informatif. **Q-PO-1234-4** — colonnes cumulées : premier
+  exercice (sans N-1) début 0 et fin = N ; sinon `null` jusqu'à la liasse N-1 figée (1237). **Q-PO-1234-5** —
+  réconciliation : `E` (virements sur comptes opérationnels) = 0, trésorerie prise en bloc ; `H` (paiements en instance)
+  à compléter. **Q-PO-1234-6** — un projet peut être au SMT (art. 6, 4°) : pont `PROJET|SMT` vers les états SMT, règle de
+  taille de 1233.
 - **❓ 2026-12-16 — FE-189 : SYCEBNL (2) à l'écran (budget, bailleurs, contributions en nature).** Maquette validée par
   Claude (groupe C) par délégation de l'utilisateur, le 16/12/2026 (#1469, Artifact `1797394789-1578`). **Choix par défaut
   appliqués, à trancher par Fable** (fiche `frontend-stories/FE-189.md`) :
