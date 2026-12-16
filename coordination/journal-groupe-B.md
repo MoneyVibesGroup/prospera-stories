@@ -75,6 +75,8 @@
       est déclaré dans `manifestes/ia.manifest.ts` (commentaire « AUD, RM ») et exigé par `prospera-ia-service` (origin/dev,
       `lecture.service.ts`) ; `auth-service` (origin/dev) et `prospera-plateforme` ne le donnent encore à aucun rôle, `DIST_ADMIN`
       compris. Il reste à l'attribuer à l'associé et au DG.
+      ✅ **FAIT le 16/12 (demande « ak »)** : auth #76 (dev `58094a9`), `ia:registre:lire` à `CAB_ASSOCIE` et `DIST_DG`, pas
+      `DIST_ADMIN`, dans `perms[]`.
     - **Lot 10** : une story « période payée d'un module désinstallé » au catalogue (point 12, Q-B-L8-4), à nommer au placement,
       sans identifiant réservé ici. Le point 24 est déjà STORY-1278.
 - **D-L9B-1 — lancement et ordre** : lancé par l'utilisateur le 15/12 ; session de groupe `moneyvibes-apps-ef`. Ordre = plan
@@ -732,6 +734,22 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ C (2026-12-15, STORY-1235) : demande « ak », le droit `registre-donateurs:signer`** — ✅ **servie par B** (16/12) :
+  `auth-service` **#76** (dev `58094a9`) — `registre-donateurs:signer` dans `perms[]` (catalogue de tenant, 27 codes), donné à
+  **`CAB_ASSOCIE` seul** (D-ak-k, arbitré par Fable le 16/12, via C : en 1.0 seul le cabinet signe le registre des donateurs, sur
+  mandat du représentant légal ; la signature du dirigeant viendra plus tard avec l'espace client, sous un rôle « représentant
+  légal » distinct). `TENANT_ADMIN` peut l'attribuer à un autre collaborateur du dossier : l'attribution d'un droit à un rôle
+  d'organisation accepte tout code du catalogue de tenant (`isTenantPermission`, `organization-roles.service.ts`), aucun mécanisme
+  neuf. Avec lui, l'arbitrage du PO du 16/12 point 4 : `ia:registre:lire` à `CAB_ASSOCIE` et `DIST_DG`, pas `DIST_ADMIN`.
+  **D-ak-1** : les deux codes entrent dans `TenantPermission`, pas dans `permission.enum.ts` (catalogue plateforme : un rôle de
+  tenant ne peut pas y porter de droit et `PLATFORM_ADMIN` l'aurait reçu) ; `permission.enum.ts` est donc INCHANGÉ, **aucune
+  recopie** vers kyc, catalogue, admin-panel, aucun relais BFF. La forme d'un code de tenant admet deux segments
+  (`<module>:<acte>`, code imposé par bilan-service #222), un seul segment reste refusé. **Borne du jeton** : 46 → 52 (D-ak-2), voir
+  « Pièges ». Cliché `openapi.json` d'auth à jour ; copie du front resynchronisée (demande de A) : frontend **#103**
+  (`src/types/api/openapi/auth.json`, `auth.ts`). Preuves locales en commentaire (auth : 1701/1702 jest, les 4 suites rouges
+  chargent le binaire Kafka bloqué par Smart App Control ; lint et tsc verts ; clichés vérifiés par `gen:api --verifier-services`).
+  Annonce : stories #1476. **→ C (transmis par la session mère)** : l'audience `espace-client` sur la route de signature de `bilan-service` n'est plus nécessaire en 1.0 (le signataire est un membre du cabinet, audience ordinaire) ; elle le redeviendra avec le rôle « représentant légal » de l'espace client. **Au PO : D-ak-k (arbitré), D-ak-2.**
+
 - **→ C (2026-12-15, STORY-1267) : demande « aj », le référentiel social publié par la console (AP-53)** — ✅ **servie par B**
   (15/12) : `auth-service` **#75** (dev `155e95f`) — `referentiel-social:publier` dans `perms[]`, `PLATFORM_ADMIN` seul, 21 codes,
   borne du jeton 45 → 46 (aucune place ne reste), cliché `openapi.json` à jour ; recopie de `permission.enum.ts` (blob identique
@@ -834,6 +852,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 
 ## Questions à l'utilisateur ou au PO
+
+- **[OUVERTE, 16/12, demande « ak »] Faire valider par un juriste que la signature du registre des donateurs par le cabinet, sur
+  mandat du représentant légal, satisfait l'art. 17 du SYCEBNL.** Choix retenu par défaut : le cabinet signe (`CAB_ASSOCIE`),
+  D-ak-k arbitré par Fable (16/12, via C). Réservée à l'utilisateur.
 
 - **[CLOS le 16/12, CONFIRME, point 10 — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **Q-B-L8-6 (10/12, STORY-1265 et 1266) — l'« opérateur catalogue » est-il un rôle système à créer ?** La demande de C parlait d'un « opérateur catalogue » : aucun rôle de ce nom n'existe dans auth-service. **Choix retenu par défaut** (décision de B, confirmée par C : c'est une fonction, pas un rôle ; précédent `referentiel:publish`, STORY-149, porté par PLATFORM_ADMIN seul) : `exigences-bancaires:publier` et `modele-lettre:publier` vont à PLATFORM_ADMIN seul, aucun rôle neuf. Si le PO veut un rôle dédié, il reçoit ces deux droits (une ligne dans `system-roles.ts`, un cran de la borne du jeton : elle est pleine à 45).
 
@@ -942,6 +964,20 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
     ancienne (conduite de 1246) ; pile descendue, verrou rendu en 20 min.
   - Seconde passe non tentée : 0,6 Go libre et verrou tenu par A. `test/mongo`, `test/pile`, le contrat par HTTP et
     Ollama s'accumulent « à rejouer » : prévoir une passe de B **à une heure creuse**, poste peu chargé, avant 1247.
+
+- **`MAX_PERMS_PAR_JETON` déborde à chaque droit neuf** (16/12, demande « ak »). Le test d'union (catalogue plateforme + droits du jeton)
+  était à `toBe(46)` sans aucune marge : chaque droit de tenant « dans le jeton » (exception de STORY-342 à STORY-960) force à relever
+  la borne. Mesure du 16/12 : un rôle réel porte au plus 9 droits du jeton (`CAB_ASSOCIE`) et `PLATFORM_ADMIN` 21 ; le pire cas
+  réel est l'union des deux catalogues, 21 + 27 = 48 (une surcharge de rôle par le cabinet peut y arriver). Borne portée à 52
+  (48 + 4, D-ak-2) : la mesure en octets signe désormais l'union des codes RÉELS, car 52 codes de 40 caractères dépassent
+  `MAX_JETON_OCTETS` (3584) alors qu'aucun code réel ne dépasse 36 ; `MAX_JETON_OCTETS` n'a pas bougé. **Recommandation** : ne
+  plus relever la borne droit par droit. Soit **regrouper par famille** (un droit de famille dans le jeton, le détail lu par
+  `/moi/droits`), soit **tirer les droits** (le service les lit par `/moi/droits`, comme `financement` et `ged`) au lieu de les
+  pousser dans `perms[]`. Un service qui décide sur `perms[]` (bilan, ia, fiscal) bloque cette voie : c'est à lui de migrer.
+- **`npm ci` sur un poste saturé** (16/12) : 3 essais coupés à 500 puis 900 s, 4e réussi en plus de 50 min (auth) ; le front n'a pas
+  fini en 50 min. Le front a été servi par `node scripts/gen-api.mjs --copier/--verifier-services` sur une installation PARTIELLE
+  (openapi-typescript et ses dépendances suffisent). `bcrypt` demande `npm rebuild bcrypt` après `npm ci --ignore-scripts`.
+
 - **Le builder Docker d'un poste saturé ne sort pas l'image `verification`** (16/12, STORY-1246).
   - Passe 1 : BuildKit « NotFound: forwarding Ping: no such job » ; passe 2 : deux essais de 600 s en timeout.
   - Le script retombe alors sur une image `ia-verification` plus ancienne (celle de 1245) : la suite de contrat y
