@@ -162,7 +162,7 @@ def main():
     assert not any(c['n'] == '625' for c in plan), '625 ne doit pas être au plan d\'Ets Kossi (cas « non appliquée »)'
     # Modèle du cabinet (FE-148) : un compte de règle du cabinet doit être connu du référentiel (trois premiers chiffres)
     modele = {}
-    for n in ['6052', '6053', '631', '625', '628', '6041', '6055', '611', '622300']:
+    for n in ['6052', '6053', '631', '625', '628', '6041', '6055', '6015', '622300']:
         modele[n] = libelle(n) if n in dict((c['n'], 1) for c in plan) else (refs.get(n[:3]) or libelle(n))
     assert '625' in modele and refs.get('625'), 'le référentiel ne connaît pas 625'
 
@@ -190,8 +190,8 @@ def main():
          'versions': [v(1, '2026-10-08', 'Kofi Santos', 'Création : le loyer de M. AMEGAN (50 000 à 100 000 FCFA) va au compte 622300.'),
                       v(2, '2026-10-20', PAR, 'Le loyer est replacé sur l\'axe « Boutique de Bè ».')]},
         {'n': 7, 'portee': 'dossier', 'dossier': 'kossi', 'prio': 3, 'si': {'tiers': [], 'libelle': ['transit', 'transport'], 'min': None, 'max': None},
-         'alors': {'compte': '611', 'tva': 'RECUPERABLE', 'axe': None}, 'statut': 'active', 'essaiLe': '2026-10-08',
-         'versions': [v(1, '2026-10-08', 'Kofi Santos', 'Création : transit et transport vont au compte 611.')]},
+         'alors': {'compte': '6015', 'tva': 'RECUPERABLE', 'axe': None}, 'statut': 'active', 'essaiLe': '2026-10-08',
+         'versions': [v(1, '2026-10-08', 'Kofi Santos', 'Création : transit et transport vont au compte 6015.')]},
         {'n': 8, 'portee': 'dossier', 'dossier': 'kossi', 'prio': 4, 'si': {'tiers': [], 'libelle': ['timbre', 'enveloppe'], 'min': None, 'max': 10000},
          'alors': {'compte': '6055', 'tva': 'AUCUNE', 'axe': None}, 'statut': 'active', 'essaiLe': '2026-10-21',
          'versions': [v(1, '2026-10-21', PAR, 'Création : timbres et enveloppes (10 000 FCFA au plus) vont au compte 6055.')]},
@@ -214,7 +214,7 @@ def main():
         h(d, 'SODIGAZ', 'SODIGAZ : gaz du mois ' + d[5:7], ht, c)
     for mois in ('05', '06', '07', '08', '09', '10'):
         h('2026-%s-02' % mois, 'M. AMEGAN', 'Loyer boutique, mois ' + mois, 75000, '622300', 'AUCUNE')
-    h('2026-07-23', 'TRANSIT EXPRESS', 'Transit Express : transport de marchandises', 50000, '611')
+    h('2026-07-23', 'TRANSIT EXPRESS', 'Transit Express : transport de marchandises', 50000, '6015')
     h('2026-09-23', 'TRANSPORTS AGBODJAN', 'Transport de marchandises', 100000, '601')
     for d in ('2026-07-31', '2026-08-31', '2026-09-30'):
         h(d, '', 'Frais bancaires, mois ' + d[5:7], 6500, '631', 'AUCUNE')
