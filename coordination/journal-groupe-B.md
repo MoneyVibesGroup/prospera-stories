@@ -727,6 +727,17 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-16, demande « ak » de C (STORY-1235) et arbitrage du PO du 16/12 (point 4) — `auth-service`, annoncé AVANT les fusions.**
+  (1) Deux codes de plus dans le catalogue de TENANT du jeton (`perms[]`, 27 codes) : `registre-donateurs:signer` (lu par
+  `bilan-service` #222) et `ia:registre:lire` (lu par `prospera-ia-service`) ; `registre-donateurs:signer` va à `CAB_ASSOCIE` seul
+  (D-ak-k, arbitré par Fable le 16/12 via C : en 1.0, seul le cabinet signe, sur mandat du représentant légal) et `ia:registre:lire`
+  à `CAB_ASSOCIE` et `DIST_DG`, jamais `DIST_ADMIN`. `TenantPermission` est la seule liste qui change : `permission.enum.ts`
+  (catalogue plateforme) est INCHANGÉ, donc aucune recopie vers kyc, le catalogue et admin-panel (D-ak-1). La forme d'un code de
+  tenant admet deux segments (`<module>:<acte>`), un seul reste refusé. (2) `MAX_PERMS_PAR_JETON` 46 → 52 (union 21 + 27 = 48, plus 4).
+  (3) Cliché `openapi.json` d'auth : l'énumération des droits de tenant gagne les deux codes ; A recopie la copie du front
+  (`src/types/api/openapi/auth.json`, fichier commun du front, **⚠ Communs** : une PR `MNV-ak-auth-openapi` de B, après la fusion d'auth).
+  Aucun fait Kafka, aucun manifeste.
+
 - **2026-12-15, STORY-1245 (lot 9, n° 1) — contrat NEUF `prospera-plateforme/contrats/ia/`, annoncé AVANT la fusion**
   (plateforme **#59**, branche `MNV-1245`, étiquette `contrats-ia-v1` posée après la fusion). `codes-ia.json` (+ schéma
   draft-07 `@1`) : la **table unique des codes** de `prospera-ia-service` (AD-51) — `ETAT` en 200 (`INDISPONIBLE`,
