@@ -317,8 +317,8 @@ ECHEANCES = {"calculeLe": "2026-12-15T06:00", "paquet": "tg-2026.4",
 
 # ───────────────────────── FE-078 : CR ↔ résultat comptable, CA ↔ liquidation ─────────────────────────
 ARTIC = {"dossier": "Ets Kossi Distribution", "exercice": 2025, "cr": {"xi": 200 * M, "xb": 16000 * M},
-         "ok": {"rc": 200 * M, "ca": 16000 * M, "source": "résultat fiscal 2025, calculé le 24/04/2026 sur la liasse validée (version 2)"},
-         "ecart": {"rc": 350 * M, "ca": 15400 * M, "source": "résultat fiscal 2025, calculé le 20/04/2026 sur la version 1 de la liasse ; la liasse a été revalidée le 24/04/2026 (version 2)"}}
+         "ok": {"rc": 200 * M, "ca": 16000 * M, "source": "dossier fiscal 2025, calculé le 24/04/2026 sur la liasse validée (version 2) ; résultat fiscal 360 000 F"},
+         "ecart": {"rc": 350 * M, "ca": 15400 * M, "source": "dossier fiscal 2025, calculé le 20/04/2026 sur la version 1 de la liasse, revalidée depuis le 24/04/2026 (version 2)"}}
 # L'écart et le verdict sont servis par bilan-service (écart de backend de FE-078) : l'écran n'en calcule aucun.
 for _k in ("ok", "ecart"):
     _f = ARTIC[_k]
@@ -505,9 +505,9 @@ CONTROLE = {"dossier": "Ets Kossi Distribution", "forme": "vérification de comp
                         "origine": "MODELE", "confiance": 0.82},
                        {"chef": 2, "point": "Prescription du droit de reprise pour 2022", "base": "LPF Art. 316", "pieces": [["notification du 27/11/2026", True]], "origine": "REGLE", "regle": "CF-03"},
                        {"chef": None, "point": "Charges déductibles : les conditions générales", "base": "CGI Art. 98", "pieces": [["grand livre 2024", True], ["factures des charges retenues", True]], "origine": "REGLE", "regle": "CF-01"}],
-            "avis": {"recu": "2026-06-15", "intervention": "2026-06-22",
+            "avis": {"recu": "2026-06-15", "intervention": "2026-06-22", "enregistre": ["2026-06-16", "Kofi Santos"], "delaiJours": 7, "prorogation": None,
                      "checklist": [["Exercices et impôts vérifiés mentionnés", True, "LPF Art. 227"], ["Mention du droit de se faire assister d'un conseil", True, "LPF Art. 227 : nullité si elle manque"],
-                                   ["Charte du contribuable vérifié jointe", False, "LPF Art. 227 ; absente du scan déposé : à demander à l'OTR"]]}}
+                                   ["Charte du contribuable vérifié jointe", False, "LPF Art. 227 ; absente de l'avis déposé : à soulever dans la réponse"]]}}
 if CONTROLE["restant"] != 27:
     stop("jours restants avant la réponse")
 
@@ -523,12 +523,15 @@ def impot(resultat, ca_n1):
 
 
 PREVU, CA25 = 1400 * M, 16000 * M
-LEVIERS = [{"id": "L1", "titre": "Provision pour la créance de la Boulangerie du Port (310 000 F, impayée depuis le 30/04/2026, deux relances)", "deduction": 310 * M,
+LEVIERS = [{"id": "L1", "court": "provision", "titre": "Provision pour la créance de la Boulangerie du Port (310 000 F, impayée depuis le 30/04/2026, deux relances)", "deduction": 310 * M,
             "base": "CGI Art. 102", "condition": "perte nettement précisée, constatée en comptabilité en 2026, portée au relevé des provisions", "origine": "MODELE", "confiance": 0.78},
-           {"id": "L2", "titre": "Six étagères de magasin à 85 000 F HT l'unité, passées en charge plutôt qu'amorties", "deduction": 408 * M,
+           {"id": "L2", "court": "étagères", "titre": "Six étagères de magasin à 85 000 F HT l'unité, passées en charge plutôt qu'amorties", "deduction": 408 * M,
+            "brut": 510 * M, "dotation": 102 * M, "dureeAns": 5,
             "base": "CGI Art. 100", "condition": "valeur unitaire hors taxes de 100 000 F au plus", "origine": "REGLE", "regle": "O-02"},
-           {"id": "L3", "titre": "Amortissement dégressif du camion neuf acheté le 01/07/2026", "deduction": 420 * M,
+           {"id": "L3", "court": "amortissement dégressif du camion", "titre": "Amortissement dégressif du camion neuf acheté le 01/07/2026", "deduction": 420 * M,
             "base": "CGI Art. 100", "condition": "matériel neuf ; le taux dégressif est celui du paquet", "origine": "REGLE", "regle": "O-03"}]
+if LEVIERS[1]["brut"] != 6 * 85 * M or LEVIERS[1]["brut"] - LEVIERS[1]["dotation"] != LEVIERS[1]["deduction"] or LEVIERS[1]["brut"] // LEVIERS[1]["dureeAns"] != LEVIERS[1]["dotation"]:
+    stop("étagères : 510 000 F passés en charge moins la dotation de 102 000 F")
 SANS_LEVIER = impot(PREVU, CA25)
 for l in LEVIERS:
     l["impact"] = SANS_LEVIER["du"] - impot(PREVU - l["deduction"], CA25)["du"]
@@ -540,10 +543,12 @@ for sc in SCEN:
     sc["resultat"] = PREVU - ded
     sc.update(impot(PREVU - ded, CA25))
     sc["gain"] = SANS_LEVIER["du"] - sc["du"]
+    sc["leviersNoms"] = [l["court"] for l in LEVIERS if l["id"] in sc["leviers"]]
 if [l["impact"] for l in LEVIERS] != [83700, 110160, 113400] or SCEN[0]["du"] != 184140 or SCEN[1]["du"] != 160 * M or not SCEN[1]["plancher"]:
     stop("impacts des leviers ou plancher du minimum forfaitaire")
 OPTIM = {"dossier": "Ets Kossi Distribution", "exercice": 2026, "prevu": PREVU, "sans": SANS_LEVIER, "ca25": CA25, "leviers": LEVIERS, "scenarios": SCEN,
-         "depose2025": {"is": 97200, "mfp": 160 * M, "du": 160 * M},
+         "depose2025": {"resultatComptable": 200 * M, "resultat": 360 * M, "is": 97200, "mfp": 160 * M, "du": 160 * M,
+                        "source": "dossier fiscal 2025, calculé le 24/04/2026 sur la liasse validée (version 2)"},
          "calcul": "fiscal-service, paquet tg-2026.4", "calculeLe": "2026-12-15T09:10"}
 if impot(360 * M, CA25)["is"] != OPTIM["depose2025"]["is"]:
     stop("IS 2025 de Kossi")
