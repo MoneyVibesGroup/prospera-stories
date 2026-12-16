@@ -1632,7 +1632,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   1279 et 1280), branche `MNV-1280` empilée sur `MNV-1279` : **`src/lettrage/lettrage.service.ts` (fichier de B)** —
   `DemandeDeLettrage.reprise` (interne, jamais lue du corps HTTP : la proposition de 1280 reprise, origine `REGLE` ou
   `MODELE`), `choixDuLettrage` en tire l'origine (figée à `REGLE` jusqu'ici), lecture publique `lignesOuvertes` (la
-  lecture en instantané de `proposer`) ; routes de 969 inchangées (D-1280-5). `src/module.manifest.ts` et sa garde
+  lecture en instantané de `proposer`) ; routes de 969 inchangées (D-1280-5) ; **`src/lettrage/lettrage.module.ts`
+  (fichier de B)** : `exports: [LettrageService]` (complément du 16/12). `src/module.manifest.ts` et sa garde
   (**0.26.0**), `src/instance/effacement/plan-d-effacement.ts` (`lettrages_proposes`), `openapi.json` (cliché). Source
   `manifestes/comptabilite.manifest.ts` 0.26.0 (cette PR) ; recopie au catalogue → B. Aucune migration, dépendance ni
   Dockerfile. `prospera-ia-service` (prêt de B) : `src/modules/ia/capacites/index.ts` (une ligne). Fiche
