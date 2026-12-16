@@ -15,7 +15,7 @@
 | 5 | STORY-1249 ancrage légal | B | `prospera-ia-service` | **code** (16/12) : à intégrer par le poste 1 (après 1248) | ia #5 |
 | 6 | STORY-1243 statut du paquet fiscal et texte de la garantie (lot 2) | C | `prospera-fiscal-service` (module `paquets`) | **code** (16/12) : à intégrer par le poste 1 | fiscal #110 |
 | 7 | STORY-1284 un paquet fiscal Togo par loi de finances (lot 2) | C | `prospera-fiscal-service` (module `paquets`, après 1243) | **code** (16/12) : à intégrer par le poste 1 (après #110) | fiscal #111 |
-| 8 | STORY-1239 NAEMA facultatif, indicateurs gardés (lot 2) | C | `balance-service`, `bilan-service` (hors modules de 1234 et de A) | suivante | — |
+| 8 | STORY-1239 NAEMA facultatif, indicateurs gardés (lot 2) | C | `balance-service`, `bilan-service` (hors modules de 1234 et de A) | en cours (16/12) | — |
 | 9 | STORY-1276 aide au contrôle fiscal (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | prévue | — |
 | 10 | STORY-1277 optimisation fiscale légale (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | prévue | — |
 
