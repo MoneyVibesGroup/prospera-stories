@@ -91,6 +91,8 @@ version en vigueur pour chaque mois, sans changer d'appel.
 - **Q-PO-1267-1** — La durée légale et les majorations ne sont pas inventées : elles restent à compléter jusqu'à ce que
   l'opérateur les saisisse avec leur texte. Défaut : rien dans le code, aucune valeur d'essai en production (AP-53,
   question 3).
+  **Changée le 16/12/2026** (demande de l'utilisateur, valeurs fixées par Fable) : valeurs de départ en `A_CONFIRMER`
+  au lieu de « à compléter », livrées dans la version embarquée 2026.2 (section « Valeurs de départ » ci-dessous).
 - **Q-PO-1267-2** — Une version qui prend effet en cours de mois vaut pour tout le mois (le dernier jour fait foi,
   comme `enVigueurDepuis`). L'autre choix : le premier jour du mois. Défaut : le dernier jour.
 
@@ -157,3 +159,50 @@ CI GitHub) » sur la PR.
 - Écarts à la fiche : aucun refus `SOCIAL_VERSION_PUBLIEE` (aucune route n'écrit une version) ; la 2026.1 montre le
   barème sans l'article par tranche (la source de l'élément le porte) ; la forme des limites des déductions du brut :
   `tauxDuBrut` ou `montantAnnuel`.
+
+## Valeurs de départ (Fable, 16/12/2026, demande de l'utilisateur)
+
+L'utilisateur a demandé le 16/12 de « fixer quelque chose pour débuter » afin de commencer les tests réels ; les
+valeurs se corrigent ensuite par la console (une version suivante). Fable a fixé les valeurs ; aucune nouvelle story.
+
+- **Q-PO-1267-1 changée** : la durée légale et les majorations ne restent plus « à compléter ». Elles reçoivent des
+  **valeurs de départ en `A_CONFIRMER`** (source écrite « Non sourcé, valeur de départ », « à confirmer » rempli),
+  jamais `PUBLIE`. Q-PO-1267-2 inchangée.
+- **D-1267-13 — Une version embarquée, la 2026.2.** Le service n'avait ni seed ni migration : la 2026.1 est le paquet
+  embarqué, les suivantes viennent de la console, en base. Les valeurs de départ sont donc une **version livrée avec le
+  service**, comme la 2026.1 : `src/modules/paie/social-tg/versions/social-tg-2026.2.json` (asset de `nest build`),
+  chargée au démarrage par `chargerVersionsEmbarquees` et **vérifiée comme une publication de la console** (formes,
+  sources, liens, SMIG, calculable par la paie ; un fichier refusé arrête le service). Elle existe dans tout
+  environnement neuf sans saisie, n'est jamais réécrite ; la console numérote à la suite (2026.3). Le fichier n'écrit
+  que les éléments changés depuis la 2026.1 ; les dix autres sont repris à l'identique (test qui compare).
+- **D-1267-14 — Date d'effet 2026-01-01** : les valeurs manquaient, elles ne changent pas la loi ; tout mois de 2026 lit
+  la 2026.2 (à égalité de date, le plus grand numéro), une période clôturée garde le référentiel qu'elle a lu. Les dix
+  valeurs reprises sont identiques : un bulletin sans heures supplémentaires ne change pas de montant.
+- **D-1267-15 — `source.statut` de la paie** : `valeurs-de-depart-a-confirmer` pour la 2026.2 (au lieu de
+  `publie-par-la-console`) : l'aperçu des bulletins et `GET /api/v1/paie/referentiel-social` le montrent, et chaque
+  élément garde `statut: A_CONFIRMER` et son `aConfirmer`.
+
+| Élément | Valeur de départ | Source | Statut |
+| --- | --- | --- | --- |
+| `DUREE_LEGALE_DU_TRAVAIL` | 40 h par semaine (173,33 h par mois, 40 × 52 / 12) | non sourcé, valeur de départ (Code du travail, loi n° 2021-012, article à relever) | `A_CONFIRMER` |
+| `MAJORATIONS_HEURES_SUPPLEMENTAIRES` | JOUR 20 % pour les 34,67 premières heures du mois (8 × 52 / 12, de la 41e à la 48e heure de la semaine), puis 40 % ; NUIT 65 % ; DIMANCHE_OU_FERIE 65 % | non sourcé, valeur de départ (convention collective interprofessionnelle de 2011, loi n° 2021-012) | `A_CONFIRMER` |
+| `SMIG` | 52 500 F par mois, 302,89 F l'heure (déjà dans la 2026.1, `PUBLIE`) | arrêté n° 3790/MFPTDS/DGT du 31/12/2022 | `A_CONFIRMER` |
+| `AMU` | employeur 5 %, salarié 5 %, brut déplafonné, depuis le 2024-01-01 (déjà dans la 2026.1, cohérent) | décret n° 2023-096/PR, art. 14 (lu par extrait) | `A_CONFIRMER` |
+
+La première tranche JOUR vaut **34,67 h** : le schéma accepte deux décimales (D-1267-8). Limites dites dans
+« à confirmer » : la nuit des dimanches et jours fériés (100 % d'usage) n'a pas de case et se paie à 65 % ; SMIG
+horaire au centime le plus proche (le calcul exact donne 302,88, sous la tolérance de 1,50 F), montant au franc le plus
+proche ; AMU versée à la CNSS au plus tard le 15 du mois suivant. Restent à l'expert : les articles de la durée légale et
+des majorations, le décret AMU intégral.
+
+**Effet** : la 2026.2 est en vigueur (2026.1 remplacée), compte 4 publiées, 10 à confirmer, 0 à compléter ; les trois
+bulletins de référence sont `CALCULE` ; un bulletin avec heures supplémentaires **n'attend plus** (10 h de jour pour un
+cadre à 650 000 : 45 000 F ; 6 h de nuit : 37 125 F).
+
+**Livré le 16/12/2026, sans CI GitHub** : `prospera-paie-service` PR #5, SHA testé `74d51a8`, fusionné en rebase sur
+`dev` → `0c5a96c`. Preuves (commentaire « Preuves locales (sans CI GitHub) ») : prettier, eslint 0, `tsc` 0, `nest
+build` (asset `versions/social-tg-2026.2.json` dans `dist`) ; unitaires 32 suites, 349 réussis, 5 sautés
+(`social-tg.embarquees.spec` 7/7 : les quatre valeurs `A_CONFIRMER`, les dix autres identiques à la 2026.1, bulletins
+de référence calculés, heures supplémentaires 45 000 / 183 998 / 37 125 F, 2026.3 après la 2026.2, fichiers refusés) ;
+e2e console 5/5 ; e2e MongoDB réel (verrou, pile `grp-c-vdep`) 16/16 : la période 2026-11 lit la 2026.2 sans saisie,
+`complet: true`, le salarié avec 6 h de nuit `CALCULE` au lieu de `EN_ATTENTE`.
