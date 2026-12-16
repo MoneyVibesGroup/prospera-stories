@@ -9,7 +9,7 @@
   FE-102 le 16/12). **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur vrai MongoDB, 8 suites rouges de ce
   poste (Kafka, délais) rejouées, régénération d'`openapi.json` après rebase sur 1236. **→ A : FE-102 peut lire** cette route.
   Suivi : `coordination/journal-poste-2.md`.
-- 🖥 **poste 2 : STORY-1284 réservée (16/12), codée après 1243** : un paquet fiscal Togo par loi de finances (ajoutée par l'utilisateur le 11/12), après 1243, `prospera-fiscal-service (module paquets)`.
+- 🖥 **poste 2 : STORY-1284 en cours (16/12), empilée sur 1243 (#110)** : un paquet fiscal Togo par loi de finances (2024, 2025, 2026 ; 2027 à la parution de la LF au JO ; ajoutée par l'utilisateur le 11/12), `prospera-fiscal-service (module paquets)`. Fiche : `stories/STORY-1284.md`.
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
   reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 **poste 2 : STORY-1239 réservée (16/12), codée après 1284** : NAEMA facultatif et indicateurs gardés à chaque balance validée (P8, R6), `balance-service, bilan-service`.
@@ -888,6 +888,8 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-16, STORY-1284 (lot 9 n° 20 bis, EPIC-286, R1, R2, poste 2) — `prospera-fiscal-service`, annoncé AVANT le code.** **Le contrat de lecture d'un paquet ne change pas** : le paquet se choisit déjà par l'année de clôture de l'exercice (version `<année>.x` du code `fiscal-tg-entreprise`). **Ajouts seulement** : trois paquets (2024, 2025, 2026 enrichi) et trois surcouches zone franche, rubriques neuves `reportDeficits`, `amortissementsReputesDifferes`, `minimumForfaitairePerception.plafond`, `liquidation.caseH` (chacune avec sa source, `ABSENT_DU_CORPUS` quand le corpus ne dit rien) ; un service interne `ReglesLoiDeFinancesService` (aucune route, aucun DTO, aucun topic). Fiche : `stories/STORY-1284.md`. **→ B (recopie)** : déposer les six sources de `test/fixtures/paquet-fiscal/par-loi-de-finances/` (PR fiscal) dans `balance-service/scripts/referentiels/sources/`, rejouer `build.mjs`, publier les empreintes ; recopier dans `dossier-service` et `bilan-service` si leurs lecteurs copient le paquet. Le paquet 2026 publié (`00ea67a7…`) reste à l'octet.
+
 - **2026-12-16, STORY-1243 (lot 9 n° 20, EPIC-286, P7, poste 2) — `prospera-fiscal-service`, annoncé AVANT le code.** Une
   route de lecture neuve : `GET /api/v1/paquets-fiscaux/{type}/{pays}/{annee}/statut` (mêmes droits et refus que la lecture
   du paquet ; aucun droit neuf) → `{ code, version, checksum, statut: VALIDE|PARTIEL|A_VALIDER, statutPublie, derniereValidation:
@@ -1096,6 +1098,8 @@ seulement.
   sur `GET …/dossier`. Fiche : `stories/STORY-1241.md`.
 
 ## Questions à l'utilisateur ou au PO
+
+- **❓ 2026-12-16 — STORY-1284 : un paquet fiscal par loi de finances (poste 2).** **Choix par défaut appliqués** (fiche `stories/STORY-1284.md`) : **Q-PO-1284-1** — plancher du minimum forfaitaire **20 000 FCFA au régime réel** (le corpus tranche : CGI Art. 120 ; le 50 000 et le plafond de 500 M des sources anciennes n'y sont pas) ; **Q-PO-1284-2** — **texte des amortissements réputés différés absent du corpus** (report illimité, condition de déclaration, ordre d'imputation, fin en cas de reprise) : à fournir ; défaut, les ARD ne se calculent pas ; **Q-PO-1284-3** — arrondi du minimum forfaitaire au franc le plus proche ; **Q-PO-1284-4** — **textes des lois de finances 2024, 2025, 2026 (JO) et 2027** à fournir : sans eux, 2024 et 2025 portent les valeurs de la LF 2023 du corpus, mises en garde ; **Q-PO-1284-5** — règle de la case H et paliers de la zone franche (loi n° 2012-016 ou 2011-018) : texte à fournir ; défaut, règle vide.
 
 - **❓ 2026-12-16 — STORY-1243 : le statut du paquet fiscal (poste 2).** **Choix par défaut appliqués** (fiche
   `stories/STORY-1243.md`) : **Q-PO-1243-1** — la garantie ne revient pas (décision de l'utilisateur du 16/12, FE-102) :
