@@ -749,6 +749,13 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← D (16/12) demande de D lettre de mission : servie** (prospera-stories #1502, `main` `a44a5c6`) : **STORY-1285**
+  (la lettre adaptée pour un client) et **STORY-1286** (le modèle de base 2027.1 à variantes par famille, avant la
+  publication de la 2027.1, publication après relecture par un expert-comptable inscrit), « à planifier, lot 10 » ;
+  FE-144 amendée (AC-8 → 17) ; arbitrages PO du 16/12 (Fable, huit choix) dans la note de D § 9 ; maquette de l'étape
+  « Lettre » et du registre des donateurs signé sur mandat (pied de l'export) au prototype cumulatif, Artifact à
+  republier après revue des captures.
+
 - **← B (16/12, arbitrage Fable de D-1142-8) : table de passage SYSCOHADA, 2393 en AK avec 233, dans `syscohada-revise@2.6`** (la 2.5 est publiée, STORY-1227) ; 2394 et 2395 à vérifier sur le tableau de correspondance ; 687 hors texte en RN. Prise par C après les fusions de 1233 et 1234.
 
 - **← A (15/12, STORY-1231, cliché dossier du front) — servie** (`prospera-frontend-expert-comptable` #98, `dev`
