@@ -1638,6 +1638,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `manifestes/comptabilite.manifest.ts` 0.26.0 (cette PR) ; recopie au catalogue → B. Aucune migration, dépendance ni
   Dockerfile. `prospera-ia-service` (prêt de B) : `src/modules/ia/capacites/index.ts` (une ligne). Fiche
   `stories/STORY-1280.md`.
+- **ANNONCÉ (2026-12-16, FE-170, avant la fusion)** — `prospera-frontend-expert-comptable`, branche `fe-170` :
+  `src/components/layout/nav-config.ts` (entrée « Règles d’affectation » sous « Choix mémorisés »),
+  `src/features/dossiers/components/dossier-detail-view.tsx` (onglet `regles`), `src/features/plan-comptable/
+  components/profil-onglets.tsx` (onglet du profil), `src/i18n/messages/fr.json` (`nav.reglesDAffectation`,
+  `pages.reglesDAffectation`), `src/features/memoire/lib/memoire-presentation.ts` (greffe FE-149/150 :
+  `marqueDeRegle`, lue en tête de `marqueDuCompte`). Ajouts seulement. A (f3) et C (17) : message impossible le
+  16/12 (sessions hors d'atteinte après la relance) — cette annonce en tient lieu ; PR rebasée sur `origin/dev`
+  juste avant la fusion.
 - **ANNONCÉ (2026-12-16, STORY-1279, avant le code)** — `prospera-comptabilite-service` (passation limitée de B ;
   dossier neuf de D `src/propositions/`), branche `MNV-1279` : `src/app.module.ts` (`PropositionsModule`),
   `src/module.manifest.ts` et sa garde (**0.25.0** après 0.24.0 de 1206), `src/config/configuration.ts` et
