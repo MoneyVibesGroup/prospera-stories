@@ -50897,7 +50897,7 @@
   function f(n) { if (n === null || n === undefined) return "—"; return String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NB); }
   function F(n) { return f(n) + "\u00a0F"; }
   function d(iso) { var p = iso.slice(0, 10).split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
-  function dh(iso) { return d(iso) + " à " + iso.slice(11, 16).replace(":", " h "); }
+  function dh(iso) { return d(iso) + " à " + iso.slice(11, 16).replace(":", "\u00a0h\u00a0"); }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function admin() { var b = $('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === "admin"; }
   function moi() { var n = $("[data-hdr-name]"); return n ? n.textContent.trim() : "Awa Diallo"; }
