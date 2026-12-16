@@ -665,6 +665,25 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## ⚠ Contrats
 
+- **2026-12-16 (FE-077, session A), AVANT la fusion** : `prospera-balance-service`, branche `fe-077-cabinet` (moteur d'export partagé, titulaire C ; consigne de l'utilisateur du 13/12 : A fusionne lui-même ; décision de l'utilisateur du 16/12, relayée par f3 : **logo et couleur du cabinet sur les exports dès la 1.0**, ce qui remplace le « reporté » de l'écart 2). **Aucune route neuve, aucun schéma OpenAPI changé** (`openapi.json` inchangé) ; aucun droit neuf ; aucun événement produit.
+  - **Consommateur neuf** : `identity.org.created` et `identity.org.updated` (producteur `auth-service`, STORY-129, état absolu de `buildOrgUpdatedPayload`), groupe `balance-identite` (`KAFKA_IDENTITE_GROUP_ID`), depuis le début. Seuls `name`, `brandColor` et `logoStorageKey` sont lus. Supervisé (STORY-693), idempotent (`ProcessedEvent`), ordonné par `occurredAt` (un état plus ancien est ignoré). Une couleur hors `#RRGGBB` ou une clé hors `org-logos/<orgId>/…` (ou d'une autre org) est écartée et journalisée ; l'événement est projeté quand même.
+  - **Collection neuve** : `org_identite_visuelle` (`orgId` unique, `nom`, `couleur`, `logoCle`, `occurredAt`), un read-model local.
+  - **Lecture du logo** : `GET` signé (SigV4) dans le bucket privé de l'auth, sans dépendance neuve ; 1 Mo au plus ; délai de 3 s. Réglages, tous **optionnels** et aux défauts du compose racine : `MINIO_ENDPOINT` (minio), `MINIO_PORT` (9000), `MINIO_USE_SSL` (false), `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD` (minioadmin), `BRANDING_MINIO_BUCKET` (org-branding), `MINIO_REGION` (us-east-1), `BRANDING_TIMEOUT_MS` (3000).
+  - **PNG et JPEG seulement** : le format se lit sur les octets. Un SVG (entrée non sûre) ou tout autre format n'est pas rendu, et l'en-tête porte alors le nom seul.
+  - **Contenu des exports changé** : export de balance (PDF, XLSX, CSV), état de rapprochement (PDF, XLSX) et dossier de justification fiscal (PDF).
+    - Sur la 1re page : le logo, le nom du cabinet en texte, et un filet à sa couleur (PDF) ou une ligne du nom à sa couleur (XLSX).
+    - Le nom vient aussi en **1re métadonnée** « Cabinet : <nom> » (le CSV n'a que celle-là).
+    - Sans logo publié : le nom seul. Sans couleur : ni filet ni fond. Rien n'est inventé.
+  - **Empreinte étendue** : le cabinet (nom, couleur, empreinte SHA-256 du logo) entre dans le modèle **avant** l'empreinte (`X-Empreinte-Document`). Changer de logo, de nom ou de couleur change donc l'empreinte. Le rangement au dossier de révision la calcule de la même façon.
+    - Sans cabinet connu, l'empreinte reste celle d'avant.
+    - La trace du dossier de justification est inchangée : son empreinte porte sur le contenu.
+  - **Jamais une erreur d'export à cause de l'identité.**
+    - Identité pas encore projetée (consommateur démarré avant la publication) : rattrapage au nom du dossier « Mon cabinet », sans logo ni couleur, dit dans les journaux.
+    - Logo illisible : le nom seul, journalisé.
+    - Aucun nom nulle part : pas d'en-tête.
+  - Recette (titulaire B) : `prospera-recette`, branche `fe-077-branding-essai`. `balance-essai` lit `BRANDING_MINIO_BUCKET: org-branding-essai`, le bucket de l'auth de l'essai, et la garde du profil le vérifie. Le réel garde les défauts.
+  - Pour le front (A, FE-077) : rien à régénérer.
+
 - **2026-12-15 (FE-077, session A), AVANT la fusion** : `prospera-balance-service` #210, branche `fe-077` (titulaire B ; consigne de l'utilisateur du 13/12 : A fusionne lui-même, le coordinateur prévient B après). Écart 1 de FE-077 (« ranger la pièce au dossier de révision », demande → C du 29/11) réglé dans la story. **Ajouts seuls** ; aucun droit neuf ; aucun événement Kafka ; aucune collection neuve (la feuille de justification de STORY-1160 reçoit un élément).
   - **Route neuve** : `POST /api/v1/dossiers/{dossierId}/rapprochement/etat/ranger`, corps `{ compteId, exerciceDebut, exerciceFin, au? }` (les bornes de `GET …/rapprochement/etat`, rien d'autre : tout autre champ ⇒ 400). Gardes : TENANT_ADMIN | TENANT_USER, accès balance, portée du dossier. Le serveur relit l'état comme l'export (`vueExportable`), en calcule l'empreinte comme l'export (celle de `X-Empreinte-Document`), puis dépose dans la feuille `TRESORERIE` de l'exercice (année de `exerciceFin`) un élément `RAPPROCHEMENT` : `libelle` « État de rapprochement · <compte> (<compte comptable>) au JJ/MM/AAAA[ — provisoire] », `montant` = **solde comptable théorique** de l'état, `compte` = le compte de balance apparié s'il est unique, `reference` = `sha256:<empreinte>`, `au` = jour d'arrêté. Le même compte au même jour remplace l'élément précédent ; un état identique ne se redépose pas.
   - Réponse `RangementEtatRapprochementDto { rangement: AJOUTE | REMPLACE | DEJA_RANGE (énumération nommée RangementEtatRapprochement), empreinte, provisoire, feuille: FeuilleDto }`.
