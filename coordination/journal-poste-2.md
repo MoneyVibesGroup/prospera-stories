@@ -1,0 +1,27 @@
+# Journal du poste 2
+
+> Écrit par le poste 2 seulement. Règle : `REGLES-DES-GROUPES.md` §1.11 (décision de l'utilisateur du 2026-12-16).
+> Le poste 2 code sans Docker des stories de C et de B prises en fin de liste, les rend en `code` (PR non fusionnée) ;
+> le groupe titulaire les intègre sur le poste 1.
+
+## État
+
+| # | Story | Groupe | Dépôt | État | PR |
+|:-:|---|:-:|---|---|---|
+| 1 | STORY-1169 déclaration CNSS mensuelle (DRC) | C | `prospera-paie-service` | en cours (16/12) | — |
+| 2 | STORY-1278 rôle métier dans la réponse des membres | B | `prospera-auth-service` | prévue | — |
+| 3 | STORY-1240 sept missions clés en main et compteur | C | `prospera-cabinet-service` | prévue | — |
+| 4 | STORY-1241 dossier pour la banque signé par le cabinet | C | `bilan-service` (après la fusion de 1234) | prévue | — |
+| 5 | STORY-1249 ancrage légal (si la liste de B le permet) | B | `prospera-ia-service` | prévue | — |
+
+Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
+la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
+
+## Demandes reçues du poste 1
+
+(aucune)
+
+## Pièges du poste 2
+
+- Le checkout `prospera-frontend-expert-comptable` du poste 2 porte 21 fichiers modifiés du 27/11 et 118 commits de
+  retard : ne jamais y travailler, partir d'un worktree sur `origin/dev`.

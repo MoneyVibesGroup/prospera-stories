@@ -159,6 +159,36 @@
 - Karapace répond 500 quelques secondes après son démarrage, même `healthy` : relancer.
 
 
+### 1.11 Le poste 2 : coder sans Docker, la story marquée « code » (décision de l'utilisateur, 2026-12-16)
+
+Un second poste code des stories pendant que les sessions de groupe tournent sur le poste 1. Il **ne lève aucune pile
+Docker** : il code, prouve ce qui se prouve sans pile, ouvre la PR **sans la fusionner**, et marque la story `code`.
+Le groupe titulaire la reprend sur le poste 1 : il intègre, teste sur la pile, fusionne et la passe à `done`.
+*Pourquoi : faire avancer le lot 9 plus vite sans que deux postes se disputent Docker ni la même story.*
+
+1. **Ce que le poste 2 prend.** Des stories de **C** et de **B** (D seulement sur demande de l'utilisateur), choisies
+   **en fin de liste** du groupe dans le plan du lot, jamais la suivante, et jamais dans un dépôt et un module où le
+   groupe a une story en cours. **Pas d'écran** (groupe A, ni les FE de C et D) : un écran ne se prouve pas sans gate ni
+   capture face au prototype. Sa liste et son état vivent dans `coordination/journal-poste-2.md`.
+2. **Réserver avant la première ligne de code.** Dans la même PR de docs, fusionnée sur `main` avant le code :
+   l'entrée de la story au tracker en `in-progress` avec « poste 2 » dans `note`, et une ligne
+   « 🖥 **poste 2** : STORY-<n> en cours » en tête de « État » du journal du groupe. **Une story marquée « poste 2 »
+   n'est prise par aucune session du poste 1.**
+3. **Le reste du rituel ne change pas** : fiche avant le code (décisions, questions au PO avec leur défaut), contrat
+   annoncé dans « ⚠ Contrats » du journal du groupe avant la PR, branche `MNV-<n>` depuis `origin/dev` à jour, demandes
+   aux autres groupes dans le journal du groupe.
+4. **Les preuves du poste 2** : lint et `tsc` des fichiers touchés, build, tests unitaires (et les e2e qui tournent sans
+   pile, MongoDB en mémoire compris), mutation des règles neuves. La fiche dit, dans une section « Livraison (poste 2) »,
+   ce qui est prouvé et **ce qui reste à prouver sur le poste 1** (au minimum : `docker compose up` du service, e2e sur
+   vrai MongoDB, Kafka s'il y en a).
+5. **Marquer « code ».** Branche poussée, PR ouverte vers `dev` **non fusionnée** (titre préfixé `[poste 2]`), tracker
+   en `code` avec le numéro de PR, ligne du journal du groupe devenue « 🖥 STORY-<n> — **code** : PR #…, à intégrer par
+   le poste 1 ». `code` se lit comme `review` par les outils.
+6. **La reprise par le poste 1.** Le groupe titulaire, quand il le peut : `git fetch`, rebase de la PR sur `origin/dev`,
+   preuves restantes sur sa pile (`COMPOSE_PROJECT_NAME` du groupe), défauts **corrigés à la source** dans la même PR,
+   fusion en « Rebase and merge », PR de docs qui passe la story à `done` et le note dans la fiche. Le poste 2 ne
+   retouche plus une PR une fois marquée `code`, sauf demande écrite dans `journal-poste-2.md`.
+
 ### 1.10 Économiser les tokens (consigne de l'utilisateur, 2026-12-01)
 
 Décidé par l'utilisateur le 01/12 pour **les trois groupes du poste (B, C, D), et pour tous les lots suivants** : « faut
