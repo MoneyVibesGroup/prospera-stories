@@ -223,14 +223,18 @@ reserved_ranges:
       Fiche écrite avant le code le 2026-12-15. D-1233-1 → 8 ; Q-PO-1233-1 (table des ressources de l'art. 6) et
       Q-PO-1233-2 (la bascule sert le système normal en le disant), défauts appliqués.
   - range: "STORY-1235"
-    status: "ready-for-dev"
+    status: "done"
     owner: "Groupe C, lot 9 n° 13 (EPIC-285, 5 pts, R3) — registre des donateurs SYCEBNL (art. 17) : module ebnl de bilan-service (D-L9-4), écritures numérotées sans trou, signature du représentant légal sous le droit registre-donateurs:signer et chaîne d'empreintes, rapprochement informatif avec le poste RC (1232), export PDF et XLSX ; → B le droit dans auth-service"
     source_doc: "prospera-stories/stories/STORY-1235.md"
     reserved_on: "2026-12-08"
     note: >-
       Fiche écrite avant le code le 2026-12-15 (EPIC-285 écrit dans epics-sycebnl-2026-12-09.md). D-1235-1 → 6 ;
       Q-PO-1235-1 (droit et chaîne d'empreintes), 1235-2 (tous les champs de l'art. 17 pour signer), 1235-3
-      (rapprochement RC informatif), défauts appliqués. Débloque 1236, FE-180 (registre).
+      (rapprochement RC informatif), défauts appliqués. Arbitrage par Fable le 16/12 : 1235-1 confirmée à titre
+      provisoire (jamais « coté et paraphé » ni « opposable »), 1235-3 confirmée, 1235-2 changée (adresse électronique
+      déclarable absente, adresseElectroniqueAbsente). DONE le 2026-12-16 : bilan-service #222 (dev 5e28873), fusionnée
+      sans CI GitHub sur preuves locales ; refus en plus 409 RAPPROCHEMENT_SANS_PERIODE ; export C13 à neuf objets.
+      → B ouverte : le droit registre-donateurs:signer dans auth-service. Débloque 1236, FE-180 (registre), 1237.
   - range: "STORY-1265"
     status: "done"
     owner: "Groupe C, lot 9 n° 7 (EPIC-266, 3 pts, R4) — les exigences des banques publiées par la console : bilan-service sert la route de AP-50 (brouillon, publication datée et sourcée, différences, relecture) sous /api/v1/admin/referentiels/exigences-bancaires-uemoa ; le dossier lit la version en vigueur par le port de STORY-1085"

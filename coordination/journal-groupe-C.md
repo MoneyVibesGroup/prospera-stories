@@ -4,6 +4,12 @@
 
 ## État
 
+- **STORY-1235 (lot 9 n° 13, EPIC-285, 5 pts) — DONE le 16/12 : bilan-service #222, `dev` `5e28873`** (docs #1459 et
+  #1465). Le registre des donateurs des EBNL (art. 17) : module `ebnl`, écritures numérotées sans trou, signature du
+  représentant légal et chaîne d'empreintes, rapprochement informatif avec le poste RC, export PDF et XLSX (« ⚠ Contrats »).
+  Q-PO-1235-1 provisoire, 1235-3 confirmée, 1235-2 changée (adresse électronique déclarable absente). **→ B ouverte** :
+  le droit `registre-donateurs:signer`. Reste à C : la case « Le donateur n'a pas d'adresse électronique » au prototype
+  (FE-180). Débloque 1236, FE-180, 1237.
 - **STORY-1233 (lot 9 n° 11, EPIC-284, 5 pts) — en cours depuis le 15/12** : le SMT des EBNL. Fiche
   `stories/STORY-1233.md` (ready-for-dev) ; `bilan-service` et `balance-service`, branches `c/story-1233`.
 - **Plan des lots 9 et 10 (08/12, décisions de l'utilisateur) : `coordination/PLAN-LOT-9-2026-12-08.md`** — l'expert-comptable 1.0 complète vers le 15/01 : lot 9 jusqu'au 21/12 (recette intermédiaire 1244 et revue de la date le 18-19/12), lot 10 du 04/01 (recette finale 1283 les 13-14/01, verdict le 15/01). C : FE-179, PRA-07 → 09, PRA-11, FE-188, SYCEBNL (1230 → 1238, 1262 → 1264, FE-189), console (1265 → 1267), remparts (1239 amendée, 1240, 1241, 1243, 1169), écrans (FE-032, 033, 091, 180, 144, 145, 152 → 156). 1242 (P2) hors 1.0. Arrêts : 11/12 et 16/12 (maquettes), modèle de langage avant le 14/12. Lancement par l'utilisateur.
@@ -820,7 +826,7 @@ seulement.
   producteur inchangé) ; un dossier `EBNL` / `ASSOCIATION` au SMT reçoit les états SMT du JO (p. 434-438) par les mêmes
   DTO. Paquet d'états `etats-sycebnl-smt@1.0`, interne. Fiche : `stories/STORY-1233.md`. **→ A (FE-180, porté par C)** :
   `systemeEbnl` et la liasse SMT. **→ B (pour information)** : un consommateur de plus sur `dossier.axes.decides`.
-- **2026-12-15, STORY-1235 (lot 9 n° 13, EPIC-285) — `bilan-service`, annoncé AVANT le code.** Module neuf `ebnl`, six
+- **2026-12-15, STORY-1235 (lot 9 n° 13, EPIC-285) — `bilan-service`, annoncé AVANT le code, PUBLIÉ le 16/12 (#222 `dev` `5e28873`).** Module neuf `ebnl`, six
   routes sous `/api/v1/dossiers/{dossierId}/ebnl/registre-donateurs` : `GET` (registre par période, totaux, état de la
   chaîne), `POST` (écriture), `PATCH /{numero}`, `POST /{numero}/signature` (droit `registre-donateurs:signer`),
   `GET /rapprochement?jeuEtatsId=` (dons en numéraire face au poste `RC`, informatif), `GET /export?format=pdf|xlsx`.
@@ -828,7 +834,9 @@ seulement.
   `422 ECRITURE_INCOMPLETE`, `409 ECRITURE_SIGNEE`, `409 REGISTRE_CONCURRENT`, `409 RAPPROCHEMENT_HORS_SYCEBNL` ;
   `403 DROIT_INSUFFISANT`. Collection neuve `ebnl_registre_donateurs` (plans C13). Aucun topic, aucun DTO existant ne
   change. Fiche : `stories/STORY-1235.md`. **→ B** : le droit (« Demandes »). **→ A (FE-180, porté par C)** : l'onglet
-  « Registre des donateurs » lit ces routes.
+  « Registre des donateurs » lit ces routes. **Publié avec deux ajouts** : un refus de plus, `409 RAPPROCHEMENT_SANS_PERIODE`
+  (bornes de l'exercice du jeu inconnues) ; le champ `donateur.adresseElectroniqueAbsente` (Q-PO-1235-2 changée le 16/12,
+  scellé dans l'empreinte). L'export C13 de bilan sert un objet de plus, `ebnl-registre-donateurs` (neuf objets).
 
 - **2026-12-15, STORY-1232 (lot 9 n° 10, EPIC-284) — `bilan-service`, annoncé AVANT le code, PUBLIÉ le 15/12 (#221 `dev` `70c1893`).** Un refus neuf,
   `409 ETATS_EBNL_NON_SERVIS` (dossier `EBNL` de famille `PROJET` jusqu'à STORY-1234, ou de famille inconnue). Les
@@ -956,10 +964,15 @@ seulement.
   (Q-PO-1233-2)** : la liasse bascule au système normal et le dit (`systemeEbnl.applique: SN`, critère et chiffre),
   au lieu de refuser.
 
+- **Arbitrage par Fable le 16/12** : Q-PO-1230-1/2, 1231-1/2, 1232-1/2, 1233-1/2, 1235-1/3, 1267-1/2, défauts de FE-188
+  et PRA-09 confirmés ; Q-PO-1235-2 changée (adresse électronique déclarable absente). Restent à l'utilisateur : la
+  lecture de l'art. 6 (cumul sur deux exercices), la valeur opposable du registre (cotation et paraphe, art. 17), les
+  textes de la durée légale et des majorations, le décret AMU intégral.
 - **❓ 2026-12-15 — STORY-1235 : le registre des donateurs.** **Choix par défaut appliqués** : **Q-PO-1235-1** — signer =
   le droit `registre-donateurs:signer` du représentant légal et une chaîne d'empreintes sha256 (rang, empreinte
   précédente) ; ni signature électronique qualifiée, ni lien de signature par courriel. **Q-PO-1235-2** — tous les
-  champs de l'art. 17 sont exigés pour signer, adresse électronique comprise. **Q-PO-1235-3** — le rapprochement des
+  champs de l'art. 17 sont exigés pour signer, adresse électronique comprise (**changée le 16/12** : l'adresse peut
+  être déclarée absente ; livré dans #222). **Q-PO-1235-3** — le rapprochement des
   dons en numéraire avec le poste `RC` est informatif, jamais bloquant (le `704` porte aussi des quêtes sans donateur
   nommé ; un don affecté à un investissement va en `16x`).
 - **Q-PO-1267-1 (15/12, STORY-1267)** — durée légale et majorations des heures supplémentaires : rien d'inventé, elles restent
