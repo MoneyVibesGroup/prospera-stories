@@ -886,6 +886,14 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-16, STORY-1237 (lot 9 n° 15, EPIC-285) — `bilan-service`, annoncé AVANT le code.** Additif facultatif sur
+  les routes existantes du jeu d'états : `LiasseDto.etatsEbnl` (`EtatsEbnlDto` : `paquet` `code@version`, `checksum`
+  sha256 du paquet d'états, `famille` `ASSOCIATION` | `PROJET`, `systeme` `SN` | `SMT`), servi pour une liasse `EBNL`,
+  absent sinon ; `ProjetEbnlDto.tableauEmploisRessources.cumulsDepuis` (`{ jeuEtatsId, version, exercice } | null`) et
+  colonnes `cumulDebut` / `cumulFin` remplies depuis la liasse N-1 figée. L'export PDF / XLSX de la liasse gagne, pour
+  une liasse SYCEBNL seulement, des métadonnées (paquet d'états, système) et des sections (art. 6, tableau
+  emplois-ressources, réconciliation). Ni route, ni topic, ni paquet au catalogue. Fiche : `stories/STORY-1237.md`.
+  **→ A (FE-180, porté par C)** : `etatsEbnl`, `cumulsDepuis`.
 - **2026-12-16, STORY-1239 (lot 9 n° 17, EPIC-286, P8, R6, poste 2) — `balance-service` et `bilan-service`, annoncé AVANT le code.**
   **balance-service : aucune route, aucun DTO, aucun fait.** Seul changement visible : `GET …/profil-societe/completude` ne
   compte plus `codeNaema` parmi les champs optionnels (un profil sans code est `complet`, `champsManquants` ne le nomme plus) ;
@@ -1108,6 +1116,13 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-16 — STORY-1237 : la liasse SYCEBNL figée.** **Choix par défaut appliqués, à trancher par Fable** (fiche
+  `stories/STORY-1237.md`) : **Q-PO-1237-1** — un seul geste de gel, celui de toutes les liasses (`valider`, `rouvrir`,
+  version N+1, export `?version=N`), pas de route « liasse SYCEBNL » (défaut : chemin commun). **Q-PO-1237-2** — le
+  système est épinglé par le snapshot : une version figée garde le sien, un brouillon suit la décision du jour (défaut :
+  rien de stocké sur le jeu). **Q-PO-1237-3** — colonnes cumulées du tableau emplois-ressources lues sur la dernière
+  version figée de l'exercice N-1 désigné, ligne par code ; sinon `null` à compléter (défaut : cette règle).
+  **Q-PO-1237-4** — le registre des donateurs n'est pas joint à la liasse, il garde son export (défaut : non joint).
 - **❓ 2026-12-16 — STORY-1239 : NAEMA facultatif et indicateurs gardés (poste 2).** **Choix par défaut appliqués** (fiche
   `stories/STORY-1239.md`) : **Q-PO-1239-1** — les indicateurs sont gardés quand `bilan-service` tient les soldes d'une balance
   validée (création et rafraîchissement du jeu d'états), car le fait de validation ne porte pas les lignes ; défaut, on ne
