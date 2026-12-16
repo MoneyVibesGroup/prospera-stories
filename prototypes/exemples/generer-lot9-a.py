@@ -257,6 +257,17 @@ def jours(a, b):
 
 
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+JABR = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
+# Jours fériés du Togo publiés par la console pour 2026 et 2027 (exemple). Sans liste publiée, seuls les week-ends
+# sont reportés (arbitrage de Fable du 16/12/2026) ; le samedi est non ouvrable, à confirmer par le fiscaliste.
+FERIES = {"2026-11-01", "2026-12-25", "2027-01-01", "2027-01-13", "2027-04-27", "2027-05-01"}
+
+
+def ouvrable(iso):
+    x = J(iso)
+    while x.weekday() >= 5 or x.isoformat() in FERIES:
+        x += dt.timedelta(days=1)
+    return x.isoformat()
 
 # ───────────────────────── FE-094 : le calendrier de dépôt du portefeuille (STORY-539) ─────────────────────────
 # Dates du paquet (referentiels/procedures-fiscales-togo.json) : DSF société 30-04, états SMT 31-03 (LPF Art. 56),
@@ -283,9 +294,9 @@ ECH = [
     {"dossier": "Boulangerie Tokoin", "dossierId": "tokoin", "etat": "Déclaration statistique et fiscale", "periode": "exercice 2026", "periodicite": "annuelle",
      "date": None, "statut": "INDETERMINABLE", "motif": "les bornes de l'exercice 2026 ne sont pas saisies : c'est le premier exercice, et sa date d'ouverture manque (Bilan › Exercices)"},
     {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "Acompte d'IS n° 1", "periode": "2027", "periodicite": "4 par an",
-     "date": "2027-01-31", "base": "Art. 114 CGI", "statut": "A_VENIR", "montant": 40 * M, "report": "aucun report déclaré par le paquet"},
+     "date": "2027-01-31", "base": "Art. 114 CGI", "statut": "A_VENIR", "montant": 40 * M},
     {"dossier": "Menuiserie Togblé", "dossierId": "togble", "etat": "Acompte d'IS n° 1", "periode": "2027", "periodicite": "4 par an",
-     "date": "2027-01-31", "base": "Art. 114 CGI", "statut": "A_VENIR", "montant": 65 * M, "report": "aucun report déclaré par le paquet"},
+     "date": "2027-01-31", "base": "Art. 114 CGI", "statut": "A_VENIR", "montant": 65 * M},
     {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "Déclaration statistique et fiscale", "periode": "exercice 2026", "periodicite": "annuelle",
      "date": "2027-04-30", "base": "procédures fiscales du Togo, société : 30-04", "statut": "A_VENIR"},
     {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "Déclaration statistique et fiscale", "periode": "exercice 2025", "periodicite": "annuelle",
@@ -296,8 +307,11 @@ for e in ECH:
     if e["statut"] == "INDETERMINABLE" and (e["date"] or not e.get("motif")):
         stop("INDETERMINABLE sans motif, ou avec une date : " + e["etat"])
     if e["date"]:
-        e["jour"] = JOURS[J(e["date"]).weekday()]
-        e.setdefault("report", "aucun report déclaré par le paquet")
+        e["dateLegale"] = e["date"]
+        e["date"] = ouvrable(e["dateLegale"])          # date effective : retard, pénalité et tri en partent
+        e["jour"] = JABR[J(e["date"]).weekday()]
+        if e["date"] != e["dateLegale"]:
+            e["report"] = {"du": e["dateLegale"], "jourDu": JABR[J(e["dateLegale"]).weekday()], "motif": "jour non ouvrable", "base": "LPF Art. 5 et 19"}
     if e["statut"] == "EN_RETARD":
         e["retard"] = jours(e["date"], AUJ.isoformat())
         if not (e.get("penalite") or e.get("sansPenalite")):
@@ -308,11 +322,11 @@ for e in ECH:
         stop("« à déposer » hors du jour")
 if [RANG[e["statut"]] for e in ECH] != sorted(RANG[e["statut"]] for e in ECH):
     stop("le calendrier n'est pas trié par urgence")
-if ECH[0]["retard"] != 259 or ECH[1]["retard"] != 45 or ECH[6]["jour"] != "dimanche":
-    stop("retards ou jour du 31/01/2027")
+if ECH[0]["retard"] != 259 or ECH[1]["retard"] != 43 or ECH[1]["date"] != "2026-11-02" or ECH[6]["date"] != "2027-02-01" or ECH[6]["report"]["jourDu"] != "dim.":
+    stop("retards ou reports du 31/10/2026 et du 31/01/2027")
 if ECH[0]["penalite"]["montant"] != 28800 or ECH[0]["penalite"]["apres"] != 38400:
     stop("pénalité de taxation d'office")
-ECHEANCES = {"calculeLe": "2026-12-15T06:00", "paquet": "tg-2026.4",
+ECHEANCES = {"calculeLe": "2026-12-15T06:00", "paquet": "tg-2026.4", "feries": "jours fériés du Togo publiés par la console pour 2026 et 2027",
              "calendrier": "section « Calendrier des échéances » du paquet, validée le 10/12/2026 par Me Afi Mensah, fiscaliste (exemple)", "lignes": ECH}
 
 # ───────────────────────── FE-078 : CR ↔ résultat comptable, CA ↔ liquidation ─────────────────────────
@@ -450,7 +464,8 @@ REDAC = {
                 "repli": [["Monsieur, les factures suivantes restent à régler : HON-2026-000011 (100 300 F), HON-2026-000012 (reste 50 300 F), HON-2026-000014 (100 300 F).", "factures du dossier"],
                           ["Total restant dû : 250 900 F.", "reste dû servi par Mission et factures"],
                           ["Conditions de paiement : 30 jours (lettre de mission signée le 09/02/2026).", "lettre de mission M-KOSSI"]],
-                "range": "Mission et factures › Relances"},
+                "range": "Mission et factures › Relances",
+                "phraseMontant": ["Des frais de relance de 5 000 F s'ajouteront au solde si le règlement n'arrive pas avant le 31/12/2026.", None, "un montant"]},
     "lettre": {"titre": "Lettre de mission (renouvellement)", "dossier": "Ets Kossi Distribution", "pour": "Komlan Kossi, gérant",
                "phrases": [["Notre mission couvre la tenue de votre comptabilité, vos déclarations fiscales de la période et les états financiers de l'exercice.", "mission M-KOSSI, périmètre"],
                            ["Elle est renouvelée pour douze mois à compter du 01/03/2027.", "mission M-KOSSI : effet le 01/03/2026, durée 12 mois"],
@@ -488,6 +503,10 @@ for c in CH:
 TOTAL = sum(c["droits"] + c["majoration"] for c in CH)
 if TOTAL != 1190700:
     stop("total de la notification")
+PONCT_LEG = (J(NOTIF) + dt.timedelta(days=22)).isoformat()
+PONCT = ouvrable(PONCT_LEG)
+if PONCT_LEG != "2026-12-19" or PONCT != "2026-12-21" or ouvrable(REPONSE) != REPONSE:
+    stop("délai de 22 jours reporté au lundi, ou 45 jours tombant un jour ouvrable")
 CONTROLE = {"dossier": "Ets Kossi Distribution", "forme": "vérification de comptabilité", "regime": "système normal",
             "exercices": "2023, 2024 et 2025", "impots": "IS, TVA, retenues à la source",
             "etapes": [["Avis de vérification reçu", "2026-06-15", "déposé au dossier par Awa Diallo", "LPF Art. 227"],
@@ -495,6 +514,10 @@ CONTROLE = {"dossier": "Ets Kossi Distribution", "forme": "vérification de comp
                        ["Fin de l'intervention", "2026-10-30", "6 mois au plus au système normal : respecté", "LPF Art. 233"],
                        ["Notification de redressement reçue", NOTIF, "saisie le 28/11/2026 par Awa Diallo", "LPF Art. 205"]],
             "reponse": REPONSE, "restant": jours(AUJ.isoformat(), REPONSE),
+            "type": {"libelle": "vérification générale de comptabilité, sur place", "delai": 45, "lu": "lu sur l'avis du 15/06/2026"},
+            "ponctuel": {"libelle": "contrôle ponctuel", "delai": 22, "legale": PONCT_LEG, "reponse": PONCT, "jourLegal": JABR[J(PONCT_LEG).weekday()],
+                         "jour": JABR[J(PONCT).weekday()], "restant": jours(AUJ.isoformat(), PONCT)},
+            "types": [["generale", "Vérification générale de comptabilité (45 jours)"], ["ponctuelle", "Contrôle ponctuel, partiel ou sur pièces (22 jours)"]],
             "chefs": CH, "total": TOTAL,
             "reperes": [{"chef": 2, "texte": "Le chef n° 2 porte sur 2022. Le droit de reprise de l'IS 2022 s'est éteint le 31/12/2025, fin de la troisième année qui suit.", "base": "LPF Art. 316",
                          "montant": CH[1]["droits"] + CH[1]["majoration"], "origine": "REGLE", "regle": "CF-03"},
@@ -505,7 +528,7 @@ CONTROLE = {"dossier": "Ets Kossi Distribution", "forme": "vérification de comp
                         "origine": "MODELE", "confiance": 0.82},
                        {"chef": 2, "point": "Prescription du droit de reprise pour 2022", "base": "LPF Art. 316", "pieces": [["notification du 27/11/2026", True]], "origine": "REGLE", "regle": "CF-03"},
                        {"chef": None, "point": "Charges déductibles : les conditions générales", "base": "CGI Art. 98", "pieces": [["grand livre 2024", True], ["factures des charges retenues", True]], "origine": "REGLE", "regle": "CF-01"}],
-            "avis": {"recu": "2026-06-15", "intervention": "2026-06-22", "enregistre": ["2026-06-16", "Kofi Santos"], "delaiJours": 7, "prorogation": None,
+            "avis": {"recu": "2026-06-15", "intervention": "2026-06-22", "enregistre": ["2026-06-16", "Awa Diallo"], "delaiJours": 7, "prorogation": None,
                      "checklist": [["Exercices et impôts vérifiés mentionnés", True, "LPF Art. 227"], ["Mention du droit de se faire assister d'un conseil", True, "LPF Art. 227 : nullité si elle manque"],
                                    ["Charte du contribuable vérifié jointe", False, "LPF Art. 227 ; absente de l'avis déposé : à soulever dans la réponse"]]}}
 if CONTROLE["restant"] != 27:
@@ -529,7 +552,11 @@ LEVIERS = [{"id": "L1", "court": "provision", "titre": "Provision pour la créan
             "brut": 510 * M, "dotation": 102 * M, "dureeAns": 5,
             "base": "CGI Art. 100", "condition": "valeur unitaire hors taxes de 100 000 F au plus", "origine": "REGLE", "regle": "O-02"},
            {"id": "L3", "court": "amortissement dégressif du camion", "titre": "Amortissement dégressif du camion neuf acheté le 01/07/2026", "deduction": 420 * M,
-            "base": "CGI Art. 100", "condition": "matériel neuf ; le taux dégressif est celui du paquet", "origine": "REGLE", "regle": "O-03"}]
+            "cout": 4200 * M, "duree": 5, "coef": 2, "dotDeg": 840 * M, "dotLin": 420 * M,
+            "base": "CGI Art. 100", "condition": "matériel neuf d'une société à l'IS", "origine": "REGLE", "regle": "O-03"}]
+_c = LEVIERS[2]
+if _c["cout"] * 100 // _c["duree"] * _c["coef"] // 100 // 2 != _c["dotDeg"] or _c["cout"] // _c["duree"] // 2 != _c["dotLin"] or _c["dotDeg"] - _c["dotLin"] != _c["deduction"]:
+    stop("camion : 4 200 000 F sur 5 ans, coefficient 2, six mois en 2026")
 if LEVIERS[1]["brut"] != 6 * 85 * M or LEVIERS[1]["brut"] - LEVIERS[1]["dotation"] != LEVIERS[1]["deduction"] or LEVIERS[1]["brut"] // LEVIERS[1]["dureeAns"] != LEVIERS[1]["dotation"]:
     stop("étagères : 510 000 F passés en charge moins la dotation de 102 000 F")
 SANS_LEVIER = impot(PREVU, CA25)
@@ -549,9 +576,54 @@ if [l["impact"] for l in LEVIERS] != [83700, 110160, 113400] or SCEN[0]["du"] !=
 OPTIM = {"dossier": "Ets Kossi Distribution", "exercice": 2026, "prevu": PREVU, "sans": SANS_LEVIER, "ca25": CA25, "leviers": LEVIERS, "scenarios": SCEN,
          "depose2025": {"resultatComptable": 200 * M, "resultat": 360 * M, "is": 97200, "mfp": 160 * M, "du": 160 * M,
                         "source": "dossier fiscal 2025, calculé le 24/04/2026 sur la liasse validée (version 2)"},
-         "calcul": "fiscal-service, paquet tg-2026.4", "calculeLe": "2026-12-15T09:10"}
+         "calcul": "fiscal-service, paquet tg-2026.4", "calculeLe": "2026-12-15T09:10",
+         "coefficients": "1,5 (3 ou 4 ans), 2 (5 ou 6 ans), 2,5 (plus de 6 ans)"}
 if impot(360 * M, CA25)["is"] != OPTIM["depose2025"]["is"]:
     stop("IS 2025 de Kossi")
+
+# ───────────────────────── FE-168 : l'engagement « Jamais sans vous » (texte validé par l'utilisateur, 16/12) ─────────────────────────
+ENGAGEMENT = "Prospera ne contacte jamais vos clients sans vous et ne leur vend rien en direct."
+
+# ───────────────────────── FE-118 compléments 1.0 : zone d'implantation et conditions de maintien ─────────────────────────
+# Loi n° 2011-18 du 24/06/2011 (décision de l'utilisateur du 16/12/2026) : art. 21 (zone I) : IS à 0 % pendant 5 ans, 8 % de
+# la 6e à la 10e année, 10 % de la 11e à la 20e, 20 % ensuite ; art. 22 : exonération de 10 ans en zones II et III, 15 ans en
+# zones IV et V (la suite, 10 % puis 20 %, est celle de l'art. 21 : à confirmer par le fiscaliste). Année 1 = l'exercice de
+# l'agrément (arbitrage de Fable, loi art. 21). Paliers servis par le paquet zone franche (STORY-1284), jamais écrits au front.
+def paliers(exo):
+    if exo == 5:
+        return [[1, 5, 0, "loi 2011-18, art. 21"], [6, 10, 8, "loi 2011-18, art. 21"], [11, 20, 10, "loi 2011-18, art. 21"], [21, None, 20, "loi 2011-18, art. 21"]]
+    return [[1, exo, 0, "loi 2011-18, art. 22"], [exo + 1, 20, 10, "loi 2011-18, art. 21"], [21, None, 20, "loi 2011-18, art. 21"]]
+
+
+AGR, EXZ = "2021-03-15", 2025
+ANNEE = EXZ - int(AGR[:4]) + 1
+ZONES = {}
+for z, exo in (("I", 5), ("II", 10), ("III", 10), ("IV", 15), ("V", 15)):
+    P = paliers(exo)
+    cur = [p for p in P if p[0] <= ANNEE and (p[1] is None or ANNEE <= p[1])][0]
+    nxt = P[P.index(cur) + 1]
+    ZONES[z] = {"paliers": P, "taux": cur[2], "base": cur[3],
+                "suivant": {"taux": nxt[2], "annee": nxt[0], "exercice": EXZ + nxt[0] - ANNEE, "base": nxt[3]}}
+if ANNEE != 5 or ZONES["I"]["taux"] != 0 or ZONES["I"]["suivant"]["taux"] != 8 or ZONES["I"]["suivant"]["exercice"] != 2026 \
+        or ZONES["II"]["suivant"]["exercice"] != 2031 or ZONES["IV"]["suivant"]["exercice"] != 2036:
+    stop("paliers de la loi 2011-18 (zone I : 8 % dès 2026 ; zone II : 2031 ; zone IV : 2036)")
+AUTO = {"le": "2025-02-10", "ref": "autorisation n° 2025-017 de l'autorité de la zone franche", "enregistre": ["2025-02-14", "Awa Diallo"]}
+COND = {
+    "respecte": {"part": 12, "partDeclaree": ["2026-01-20", "Kofi Santos"], "auto": AUTO, "etats": ["RESPECTE", "RESPECTE", "AUCUNE"]},
+    "surveiller": {"part": 27, "partDeclaree": ["2026-01-20", "Kofi Santos"], "auto": AUTO, "etats": ["RESPECTE", "A_SURVEILLER", "AUCUNE"]},
+    "sansautorisation": {"part": 8, "partDeclaree": ["2026-01-20", "Kofi Santos"], "auto": None, "etats": ["RESPECTE", "AUTORISATION_MANQUANTE", "AUCUNE"]},
+    "miseendemeure": {"part": 34, "partDeclaree": ["2026-01-20", "Kofi Santos"], "auto": AUTO, "etats": ["NON_RESPECTE", "DEPASSE", "MISE_EN_DEMEURE"],
+                      "md": {"recue": "2026-12-02", "enregistre": ["2026-12-03", "Awa Diallo"], "motif": "vente locale de 34 % de la production 2025, au-delà des 30 % autorisés", "ref": "lettre n° ZF/MD/2026-118"}},
+    "retrait": {"part": 34, "partDeclaree": ["2026-01-20", "Kofi Santos"], "auto": AUTO, "etats": ["NON_RESPECTE", "DEPASSE", "RETRAIT"],
+                "md": {"recue": "2026-12-02", "enregistre": ["2026-12-03", "Awa Diallo"], "motif": "vente locale de 34 % de la production 2025, au-delà des 30 % autorisés", "ref": "lettre n° ZF/MD/2026-118"},
+                "retrait": {"notifie": "2026-12-11", "enregistre": ["2026-12-12", "Awa Diallo"], "ref": "décision n° ZF/R/2026-031"}},
+}
+for k, c in COND.items():
+    c["export"] = 100 - c["part"]
+    if (c["part"] > 30) != (c["etats"][1] == "DEPASSE") or (c["etats"][1] == "A_SURVEILLER") != (25 <= c["part"] <= 30 and c["auto"] is not None):
+        stop("état de la vente locale : " + k)
+ZF = {"dossier": "Agro-export Kpalimé", "agrement": AGR, "numero": "ZF/2021/0042", "exercice": EXZ, "annee": ANNEE, "zoneDeclaree": None,
+      "zones": ZONES, "seuil": 30, "alerte": 25, "paquet": "togo-zonefranche@2026 (à valider par un fiscaliste)", "cond": COND}
 
 # ───────────────────────── FE-182 : score de santé du dossier (STORY-1273) ─────────────────────────
 VARS = [["depots", "Dépôts et paiements à l'heure (12 derniers mois)"], ["pieces", "Pièces reçues avant la clôture du mois"], ["treso", "Trésorerie prévue à 13 semaines"],
@@ -574,7 +646,8 @@ SANTED = {"regle": "sante-dossier@0 (règle v0 ; un modèle viendra sous le mêm
 DATA = {"auj": AUJ.isoformat(), "cabinet": CAB, "avalider": {"total": len(PROPS), "items": PROPS, "motifs": MOTIFS},
         "treso": TRESO, "sansPrevision": SANS, "mesure": MESURE, "courrier": COURRIER, "clair": CLAIR, "reperes": REPERES, "paquet": PAQUET,
         "echeances": ECHEANCES, "artic": ARTIC, "notes": NOTESD, "impl": IMPL, "remu": REMU, "roles": RLS, "redac": REDAC,
-        "controle": CONTROLE, "optim": OPTIM, "sante": SANTED}
+        "controle": CONTROLE, "optim": OPTIM, "sante": SANTED,
+        "reglesAValider": ["O-02", "O-03", "CF-01", "CF-02", "CF-03", "CF-07"], "zf": ZF, "engagement": ENGAGEMENT}
 
 out = json.dumps(DATA, ensure_ascii=False, separators=(",", ":"))
 if "--ecrire" in sys.argv:
