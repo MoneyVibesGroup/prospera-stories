@@ -5,6 +5,9 @@
 
 ## État
 
+- 🖥 **poste 2 : STORY-1278 en cours (16/12)** : le rôle métier effectif dans la réponse des membres (ticket de FE-115, arbitrage du 16/12 point 24), prise en avance du lot 10, `prospera-auth-service`.
+  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
+  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 ### Lot 9 (ouvert le 2026-12-15)
 
 - **Avancement** (une ligne par story livrée : « n — STORY-<n> (date) — faite » : PR, SHA, preuves, verrou, décisions, demandes) :
