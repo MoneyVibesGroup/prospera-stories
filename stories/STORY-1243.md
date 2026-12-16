@@ -126,3 +126,6 @@ octroyé d'une vraie organisation) ; les 8 suites rouges rejouées ; **régéné
 `derniereValidation` ; le détail lit `sections[]` ; en cas d'échec de lecture (502), « Statut non lu » (le statut n'est
 jamais supposé validé).
 
+**Vérification des quatre suites non-Kafka (poste 2, 16/12, par STORY-1284)** : `livrable-ac7`, `livrable-notes`,
+`livrable-etats-fiscaux`, `balayage-lineaire` jouées seules (`--runInBand`) sur `origin/MNV-1243` : 4/4 suites, 141/141 tests verts. Leur
+rouge en suite complète est un délai sous charge du poste 2, **préexistant** ; 1243 ne les fait pas rougir, aucune correction.

@@ -1,8 +1,8 @@
 # STORY-1284 : Un paquet fiscal Togo par loi de finances (2024, 2025, 2026), chaque valeur citée, « à valider par un fiscaliste » (R1, R2)
 
-Status: in-progress — 2026-12-16 (poste 2, `REGLES-DES-GROUPES.md` §1.11 ; groupe C, lot 9 n° 20 bis, EPIC-286, 5 points).
+Status: code — 2026-12-16 (poste 2, `REGLES-DES-GROUPES.md` §1.11 ; groupe C, lot 9 n° 20 bis, EPIC-286, 5 points).
 Ajoutée par l'utilisateur le 11/12/2026 (via A). Fiche écrite juste avant le code, annoncée dans « ⚠ Contrats » du
-journal de C. **Empilée sur STORY-1243** (fiscal PR #110, branche `MNV-1243`, non fusionnée).
+journal de C. **Empilée sur STORY-1243** (fiscal PR #110, branche `MNV-1243`, non fusionnée). Code rendu : fiscal PR **#111**.
 
 **Service :** `prospera-fiscal-service` (module `paquets`, domaine `paquet-fiscal`). **Aucun autre dépôt touché** ; la
 publication des paquets (sources, build, registre, catalogue) est au dépôt `balance-service` (à B) : demande « → B ».
@@ -114,3 +114,35 @@ tout écran (A) ; la publication au catalogue (B) ; le paquet 2027 (LF non parue
   `build.mjs`, recopier dans `dossier-service`/`bilan-service` si leurs lecteurs copient le paquet, publier au catalogue.
 - **→ A** : FE-117 — l'option « garder le déficit » n'a pas de base légale d'après l'Art. 101 (« déduit ») ; FE-116 — la
   case H et le palier de la zone franche restent sans règle sourcée (Q-PO-1284-5).
+
+## Livraison (poste 2, 16/12/2026)
+
+**Statut : `code`** — PR `prospera-fiscal-service` **#111** (base `MNV-1243`, **empilée sur #110**, NON fusionnée), branche
+`MNV-1284`, tête `540e2d1`. À rebaser sur `dev` après la fusion de #110 ; à intégrer par le poste 1 (groupe C).
+
+**Livré** : trois paquets (2024, 2025, 2026 enrichi) et trois surcouches zone franche (`test/fixtures/paquet-fiscal/par-loi-de-finances/`,
+générés par `scripts/paquets-lf/construire.mjs` ; citations vérifiées au corpus : 9/9) ; domaine pur
+`src/domain/paquet-fiscal/regles-loi-de-finances.ts` ; `ReglesLoiDeFinancesService` (module `paquets`). Aucune route, aucun DTO,
+`openapi.json` inchangé. Empreintes : 2024 `ea8da4a7…`, 2025 `4813682d…`, 2026 enrichi `17f73625…` ; zone franche 2024
+`c00375d3…`, 2025 `f61eaf1c…`, 2026 `a2d64c9e…` ; le paquet 2026 publié (`00ea67a7…`) et sa surcouche (`da92a432…`) restent à l'octet.
+
+**Prouvé sans Docker** : eslint des fichiers touchés (0 avertissement), `tsc`, `npm run build` (prebuild inclus) verts ; fichiers LF ;
+les six paquets acceptés par le validateur de `balance-service` (`exigerPaquetFiscalComplet`, R4 : un `source` retiré est refusé) ;
+unitaires neufs 41 (25 domaine, 12 paquets, 4 service) ; dossiers `paquets` + `paquet-fiscal` 19 suites / 246 tests verts ; suite
+complète 306 suites / 4 686 tests verts, 9 rouges (les 8 de 1243 + `suivi-depot.table`), **les cinq non-Kafka verts seuls** ;
+mutations 7/7 rouges sur l'assertion (plafond 50 %, ordre d'imputation, plancher ignoré, plancher à tout régime, borne d'un palier,
+refus des ARD, choix du paquet par exercice).
+
+**Vérification demandée sur les quatre suites de 1243** (`livrable-ac7`, `livrable-notes`, `livrable-etats-fiscaux`,
+`balayage-lineaire`) : jouées **seules**, `--runInBand`, sur `origin/MNV-1243` : **4/4 suites, 141/141 tests verts**. Elles ne sont
+donc pas rougies par 1243 : leur rouge en suite complète vient des délais sous charge de ce poste (`livrable-notes` 563 s en
+parallèle, 29 s seule), comme `suivi-depot.table` (rouge en suite complète, verte seule). Non rejouées sur `dev` : verte sur
+1243 suffit à innocenter 1243. **Préexistant au poste 2** (charge), aucune correction de 1243 nécessaire.
+
+**Reste à prouver sur le poste 1** : `docker compose up` du service (provider neuf dans `PaquetsModule`) ; e2e sur vrai MongoDB ;
+suites Kafka rejouées ; rebase sur `dev` après #110 et `story/1236-ebnl-echeances` ; `npm run openapi:snapshot` (aucun changement
+attendu) ; **publication par B des six sources** (`balance-service/scripts/referentiels/sources/`, `build.mjs`, catalogue).
+
+**Écarts** : ARD, case H, plafond du minimum et paliers sourcés : `ABSENT_DU_CORPUS` (Q-PO-1284-2, -4, -5) ; 2027 : aucun paquet
+(LF non parue). 2024 et 2025 portent les valeurs de la LF 2023 du corpus, mises en garde. **→ A** : FE-117, l'option « garder le
+déficit » n'a pas de base dans l'Art. 101 ; FE-116, case H et paliers sans règle sourcée.

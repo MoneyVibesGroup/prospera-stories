@@ -339,14 +339,16 @@ reserved_ranges:
       (PR non fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend.
       Fiche à écrire juste avant le code.
   - range: "STORY-1284"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, lot 9 n° 20 bis (EPIC-286, 5 pts, R1, R2) — un paquet fiscal Togo par loi de finances (2026, 2027 à parution, 2025, 2024), chaque valeur citée mot pour mot, statut « à valider par un fiscaliste » ; prospera-fiscal-service, après 1243"
     source_doc: "prospera-stories/stories/STORY-1284.md"
     reserved_on: "2026-12-08"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
-      (PR non fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend.
-      Fiche à écrire juste avant le code.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : codée sans Docker le 2026-12-16, rendue en `code` : prospera-fiscal-service
+      PR #111 (base MNV-1243, EMPILÉE sur #110, non fusionnée, tête 540e2d1), à rebaser sur dev après #110 et à intégrer par le
+      groupe C sur le poste 1. Trois paquets (2024, 2025, 2026) + trois surcouches zone franche en fixtures (publication par B :
+      demande « → B recopie » au journal de C) ; ARD, case H et plafond du minimum ABSENT_DU_CORPUS (Q-PO-1284-2/4/5) ; plancher
+      20 000 FCFA tranché par le corpus. Aucune route, openapi.json inchangé.
   - range: "STORY-1243"
     status: "code"
     owner: "Groupe C, lot 9 n° 20 (EPIC-286, 2 pts, P7, R2) — statut du paquet fiscal (« validé par un fiscaliste le …, par … ») et texte de la garantie ; prospera-fiscal-service"
