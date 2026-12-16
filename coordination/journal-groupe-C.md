@@ -4,6 +4,15 @@
 
 ## État
 
+- 🖥 **poste 2 : STORY-1243 en cours (16/12)** : statut du paquet fiscal et texte de la garantie (P7, R2), `prospera-fiscal-service (module paquets)`.
+  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
+  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 **poste 2 : STORY-1284 réservée (16/12), codée après 1243** : un paquet fiscal Togo par loi de finances (ajoutée par l'utilisateur le 11/12), après 1243, `prospera-fiscal-service (module paquets)`.
+  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
+  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 **poste 2 : STORY-1239 réservée (16/12), codée après 1284** : NAEMA facultatif et indicateurs gardés à chaque balance validée (P8, R6), `balance-service, bilan-service`.
+  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
+  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1241 — **code** : bilan PR #226 (`[poste 2]`, base `dev`, SHA `f2820277`, **non fusionnée**), à intégrer par le poste 1.
   Le visa du cabinet sur le dossier pour la banque : `POST …/dossier/viser` (droit existant `valider`), niveau de preuve
   calculé, accusés joints, `visa` sur `GET …/dossier` ; unitaires 23 neufs, mutations 7/7, tsc, lint, build, openapi
