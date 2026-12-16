@@ -83,7 +83,6 @@ PLAN_KOSSI = [
     ('605900', 'Autres achats'),
     ('6055', 'Fournitures de bureau non stockables'),
     ('6015', 'Frais sur achats'),   # plan publié syscohada-revise@2.5 (revue du 16/12) : les règles de FE-170 y rangent le transport sur achats
-    ('611', 'Transports sur achats'),   # TEMPORAIRE : absent du plan publié ; encore employé par facData (FE-149/150) et l'import de FE-169 (A), qui le retireront après #1511
     ('616', "Primes d'assurance"),
     ('622300', 'Loyer boutique Bè'),
     ('628', 'Frais de télécommunications'),

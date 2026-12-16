@@ -76,7 +76,7 @@ KOSSI = [
     ('ACH', '10/09/2026', 'FA-0224', 'CEET — facture de septembre', [('6052', 85000, 0, ''), ('4452', 15300, 0, ''), ('401', 0, 100300, 'CEET')]),
     ('ACH', '16/09/2026', 'SG-5640', 'SODIGAZ — gaz de septembre', [('6053', 80000, 0, ''), ('4452', 14400, 0, ''), ('401', 0, 94400, 'SODIGAZ')]),
     ('BQ', '20/09/2026', 'VIR-0920', 'Paiement SODIGAZ SG-5603', [('401', 94400, 0, 'SODIGAZ'), ('521', 0, 94400, '')]),
-    ('ACH', '23/09/2026', 'FA-0231', 'Transport de marchandises', [('611', 100000, 0, ''), ('4452', 18000, 0, ''), ('401', 0, 100000, 'Transports Agbodjan')]),
+    ('ACH', '23/09/2026', 'FA-0231', 'Transport de marchandises', [('6015', 100000, 0, ''), ('4452', 18000, 0, ''), ('401', 0, 100000, 'Transports Agbodjan')]),
     ('BQ', '28/09/2026', 'ASS-VEH', 'Assurance du véhicule de livraison', [('625', 48000, 0, ''), ('521', 0, 48000, '')]),
     ('BQ', '30/09/2026', 'FRAIS-09', 'Frais bancaires, septembre', [('631', 6500, 0, ''), ('521', 0, 6500, '')]),
     ('BQ', '31/09/2026', 'VIR-0931', 'Paiement du fournisseur de septembre', [('401', 50000, 0, 'CEET'), ('521', 0, 50000, '')]),
