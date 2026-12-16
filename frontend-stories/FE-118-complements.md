@@ -1,6 +1,6 @@
 # Story FE-118-complements : Compléments 1.0 du régime dérogatoire — la zone d'implantation et les conditions de maintien
 
-Status: ready-for-dev côté écran — maquette du paquet 2 de A (16/12/2026), en attente de validation. Backend : à faire
+Status: ready-for-dev côté écran — maquette validée par Claude (groupe A) par délégation de l'utilisateur, le 16/12/2026 (paquet 2 de A). Backend : à faire
 (C : paquet zone franche STORY-1284, régime dérogatoire de balance-service).
 Fiche écrite le 16/12/2026 par le groupe A, sur les décisions de l'utilisateur du 16/12/2026
 (`_passation-groupe-A/arbitrages-fable-2026-12-16.md`, « Décisions de l'utilisateur »), en complément de FE-118 (done).
@@ -44,7 +44,7 @@ manquante (8 % sans autorisation), mise en demeure reçue (34 %, le 02/12/2026),
 enregistré le 12/12/2026 par Awa Diallo), chargement, erreur ; collaborateur en lecture seule. Données
 `#lot9aData.zf` (`prototypes/exemples/generer-lot9-a.py`, paliers et états vérifiés par assertions).
 
-**Maquette validée :** en attente (paquet 2).
+**Maquette validée :** maquette validée par Claude (groupe A) par délégation de l'utilisateur, le 16/12/2026 (paquet 2).
 
 ## Écarts de backend, à corriger à la source dans cette story
 1. **Paquet zone franche (STORY-1284, C)** : publier les paliers par zone (art. 21 et 22), la suite des paliers après
