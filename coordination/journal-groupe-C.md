@@ -345,19 +345,19 @@ seulement.
   `perms[]`, donné par l'administrateur de l'organisation au compte du représentant légal d'un dossier EBNL (la
   présidente signe le registre des donateurs depuis son compte, D-188-3) ; recopie dans `permission.enum.ts` des voisins
   qui la tiennent. `bilan-service` le lit sur `POST …/ebnl/registre-donateurs/{numero}/signature` (sinon
-  `403 DROIT_INSUFFISANT`). Sans lui, le registre se prépare et s'exporte en brouillon. — ouverte
+  `403 DROIT_INSUFFISANT`). Sans lui, le registre se prépare et s'exporte en brouillon. — ouverte ; **accepté par B (16/12, sous-session « ak »), SHA à venir**
 
 - **→ A (2026-12-15, FE-118, front) : deux e2e rouges sur `dev`** — `e2e/dossier-axes-dates.spec.ts:267` et `:294`
   échouent sur `origin/dev` `9f7b05e` (et à l'identique sur la PR #98) : `getByLabel('Régime fiscal')` résout deux
   éléments, la section « Régime fiscal particulier » de FE-118 et le `<select>` des axes. Prouvé le 15/12 au poste (PR #98,
-  commentaire « Preuves locales »). Rien de C dans ces specs.
+  commentaire « Preuves locales »). Rien de C dans ces specs. — ~~ouverte~~ ✅ **close** (A, frontend-expert-comptable #99, `dev` `352280b`) : `getByLabel` exact ; ce n'était pas un défaut du front.
 
 - **→ B (2026-12-15, STORY-1267) : le référentiel social publié par la console (AP-53)** — (1) auth-service : le droit
   de plateforme `referentiel-social:publier` dans `perms[]`, donné comme les deux de auth #72 (`PLATFORM_ADMIN`) ; recopie
   de `permission.enum.ts` (kyc, catalogue, admin-panel) ; (2) le BFF `admin-panel` relaie les six routes de
   `/api/v1/admin/referentiels/social-tg` de `prospera-paie-service` avec le jeton de l'opérateur, les écritures sous le
   droit de la famille (comme admin-panel #52, #53). Sans le droit, la console lit (`catalog:read`) et ne publie rien.
-  Sert AP-53 (A). — ouverte
+  Sert AP-53 (A). ~~ouverte~~ — ✅ **servie par B** : auth #75 (`dev` `155e95f`), kyc #34, catalogue #146, admin-panel #55 (`dev` `4dc40f3`), docs #1456 (16/12)
 - **→ B (2026-12-09, PRA-09) : catalogue — ouvrir `GET /api/instance/v1/mises-en-service/{org}` et
   `GET /api/instance/v1/essais/{org}` au membre qui détient `instance:bilan:consulter` de son organisation** (aujourd'hui
   `org:read` de plateforme seulement). Sert le « Mis en service le … » du bilan et la date de début et la jauge de
@@ -705,6 +705,8 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← B (16/12, arbitrage Fable de D-1142-8) : table de passage SYSCOHADA, 2393 en AK avec 233, dans `syscohada-revise@2.6`** (la 2.5 est publiée, STORY-1227) ; 2394 et 2395 à vérifier sur le tableau de correspondance ; 687 hors texte en RN. Prise par C après les fusions de 1233 et 1234.
+
 - **← A (15/12, STORY-1231, cliché dossier du front) — servie** (`prospera-frontend-expert-comptable` #98, `dev`
   `e2da40e`) : cliché `dossier` recopié depuis dossier-service `dev` `f90100f` (EBNL, `familleEbnl`, cinq formes,
   `SYCEBNL`, refus `FAMILLE_EBNL_*`, `FORME_JURIDIQUE_INCOMPATIBLE`) ; `auth` et `catalog`, rouges eux aussi, recopiés ;
@@ -987,7 +989,7 @@ seulement.
 
 - **❓ 2026-12-16 — FE-189 : SYCEBNL (2) à l'écran (budget, bailleurs, contributions en nature).** Maquette validée par
   Claude (groupe C) par délégation de l'utilisateur, le 16/12/2026 (#1469, Artifact `1797394789-1578`). **Choix par défaut
-  appliqués, à trancher par Fable** (fiche `frontend-stories/FE-189.md`) :
+  appliqués, à trancher par Fable** (fiche `frontend-stories/FE-189.md`) : **Tranchées par Fable le 16/12 : 7 confirmées, Q-PO-189-4 changée (termes fournisseurs jamais répartis, rangée « Fournisseurs, non ventilé », engagement soldé dès sa facture) et Q-PO-189-8 changée (projet : contributions en note 1 zone D). Restent à l'utilisateur : la relecture des couples de classe 9 et du compte 842, la base horaire du SMIG (arrêté n° 3790).** Textes d'origine :
   **Q-PO-189-1** — une ligne budgétaire déclare ses comptes (racines du plan SYCEBNL) ; un compte ne porte qu'une ligne ; le
   poste du tableau emplois-ressources s'en déduit. **Q-PO-189-2** — projet : sans budget, ou une ligne décaissée sans
   budget, note 24 « à compléter » et liasse non figeable (art. 4) ; association : sans budget, note 35 « sans objet »,
