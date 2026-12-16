@@ -49392,7 +49392,10 @@
   .a9-mini .body .pme-like { border: 0; border-radius: 0.8rem; color: #fff; padding: 0.6rem; font-weight: 650; text-align: center; }
   .a9-logo { width: 1.55rem; height: 1.55rem; border-radius: 0.45rem; display: inline-grid; place-items: center; font-size: 0.66rem; font-weight: 700; flex: none; background: rgba(255,255,255,0.22); color: #fff; }
   .pme-bar.a9-marque { color: rgba(255,255,255,0.86); }
-  .pme-bar.a9-marque b { color: #fff; display: inline-flex; align-items: center; gap: 0.45rem; min-width: 0; }
+  .pme-bar.a9-marque b { color: #fff; display: inline-flex; align-items: center; gap: 0.45rem; min-width: 0; flex: 1 1 auto; }
+  .pme-bar.a9-marque b span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pme-bar.a9-marque > span { flex: 0 1 auto; max-width: 38%; }
+  @media (max-width: 40rem) { .pme-phone .pme-tabs button span { font-size: 0.62rem; } }
   .a9-paq { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; padding: 0.55rem 0.8rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); font-size: 0.82rem; margin: 0.8rem 0; }
   .a9-st { font-size: 0.74rem; font-weight: 650; padding: 0.15rem 0.55rem; border-radius: 999px; white-space: nowrap; }
   .a9-st.VALIDE { background: var(--success-soft); color: var(--success); }
@@ -49752,8 +49755,8 @@
     if (!s.ouvert || s.v === "chargement") return h;
     h += '<div class="f188-grid2"><div class="card-surface f188-card"><h4>Les sections du paquet <span class="f188-mute" style="font-weight:400">version ' + P.version + ' · empreinte ' + P.condensat + '</span></h4>' +
       (g !== "NON_VALIDE" ? '<p class="f188-mute" style="margin:0 0 0.4rem">Validées par ' + esc(P.valideur) + '.</p>' : '') +
-      table([{ t: "Section" }, { t: "Statut" }, { t: "Validée le" }], secs.map(function (x) {
-        return { c: [esc(x[0]), '<span class="a9-st ' + (x[1] === "VALIDE" ? "VALIDE" : "A_VALIDER") + '">' + (x[1] === "VALIDE" ? "validée" : "à valider") + '</span>', x[2] ? d(x[2]) : ""] };
+      table([{ t: "Section" }, { t: "Statut" }, { t: "Validée" }], secs.map(function (x) {
+        return { c: [esc(x[0]), '<span class="a9-st ' + (x[1] === "VALIDE" ? "VALIDE" : "A_VALIDER") + '">' + (x[1] === "VALIDE" ? "validée" : "à valider") + '</span>', x[2] ? "le " + d(x[2]) + " par " + esc(P.valideur) : ""] };
       }), 0) + '<p class="f188-mute" style="margin:0.5rem 0 0">Une validation vaut pour cette version : une mise à jour de la loi de finances repasse la section « à valider ».</p></div>';
     h += '<div class="card-surface a9-garantie"><h4>La garantie Prospera <span class="f188-mute" style="font-weight:400">' + esc(P.garantie.version) + '</span></h4>' +
       (g === "NON_VALIDE" ? '<p><b>Elle ne couvre pas encore ce paquet :</b> aucune section n\'est validée par un fiscaliste.</p>' : '<p>' + esc(P.garantie.texte) + '</p><p>Plafond : <b>' + (P.garantie.plafond ? esc(P.garantie.plafond) : "à définir au contrat") + '</b>.</p>') +
@@ -49779,7 +49782,7 @@
       '<div class="body"><span>Bonjour Komlan. Le cabinet vous demande 2 pièces, avant le 18/12.</span><button type="button" class="pme-like" style="background:' + (claire ? "#fde68a" : couleur()) + '" disabled>Prendre en photo</button></div></div>' +
       '<div style="flex:1 1 16rem;min-width:0;font-size:0.82rem;color:var(--muted-fg)">' +
       (claire ? notice("ko", "erreur", "Cette couleur est trop claire pour un texte blanc.", "Le contraste serait de 1,4 pour 1 ; il en faut 4,5 pour 1. Choisissez une couleur plus foncée : l'ancienne est gardée.") :
-        '<p style="margin:0 0 0.4rem">La barre, les gros boutons et les liens de l\'espace prennent votre couleur. Sans logo, vos initiales sont utilisées.</p><p style="margin:0">Les messages, les rappels et les e-mails envoyés au dirigeant portent le nom du cabinet.</p>') + '</div></div>';
+        '<p style="margin:0 0 0.4rem;display:flex;align-items:center;gap:0.4rem"><span style="width:0.9rem;height:0.9rem;border-radius:0.25rem;background:' + couleur() + '"></span>Couleur du cabinet : <b style="font-family:var(--font-mono)">' + couleur() + '</b>, celle choisie ci-dessus.</p><p style="margin:0 0 0.4rem">La barre, les gros boutons et les liens de l\'espace prennent votre couleur. Sans logo, vos initiales sont utilisées.</p><p style="margin:0">Les messages, les rappels et les e-mails envoyés au dirigeant portent le nom du cabinet.</p>') + '</div></div>';
     return h;
   }
 
@@ -49804,7 +49807,7 @@
   /* FE-168 (P1) : la barre du téléphone du dirigeant prend le nom, le logo et la couleur du cabinet. */
   window.__lot9a = {
     D: D,
-    etat: function (nom, v, o) { var b = BLOCS[nom]; if (!b) return; if (v) b.s.v = v; if (o) b.s.o = o; dessine(nom); },
+    etat: function (nom, v, o) { var b = BLOCS[nom]; if (!b) return; if (v) b.s.v = v; if (o) b.s.o = o; if (nom === "avalider") { b.s.dec = {}; b.s.mod = {}; b.s.edit = null; b.s.msg = null; compte181(); } dessine(nom); },
     stylePme: function () { return ' style="--primary:' + couleur() + '"'; },
     barrePme: function () { return '<b>' + logoHtml() + '<span>' + esc(nomCabinet()) + '</span></b>'; },
     couleurPme: couleur
