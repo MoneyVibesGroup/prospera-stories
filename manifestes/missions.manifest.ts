@@ -2,7 +2,7 @@
 // clause C1, amendée le 2026-11-10, le 2026-11-11 et le 2026-11-12).
 // Source : prospera-stories, `manifestes/missions.manifest.ts` (STORY-1089, 2026-12-02 ; 0.2.0 : STORY-1090, 2026-12-02 ; 0.3.0 : STORY-1181
 // de D, 2026-12-08, le temps passé ; 0.4.0 : STORY-1182 de D, 2026-12-08, la facture au temps passé ;
-// 0.5.0 : STORY-1183 de D, 2026-12-08, la rentabilité ; 0.6.0 : STORY-1184 de D, 2026-12-08, les prospects ; 0.7.0 : STORY-1184 de D, partie 2, 2026-12-09, la proposition). Le service porteur en garde une
+// 0.5.0 : STORY-1183 de D, 2026-12-08, la rentabilité ; 0.6.0 : STORY-1184 de D, 2026-12-08, les prospects ; 0.7.0 : STORY-1184 de D, partie 2, 2026-12-09, la proposition ; 0.8.0 : STORY-1240 de C, 2026-12-16, les missions clés en main et le compteur). Le service porteur en garde une
 // copie à l'octet dans `src/vendor/manifestes/missions.manifest.ts`, gardée par son empreinte (`ORIGINE.json`).
 // Références : prds/prd-services-cabinet-2026-11-18/prd.md (FR-12, FR-13, FR-18, §2.3, NFR-1 → NFR-5, D-SC-7, D-SC-8,
 //              D-SC-9) ; epics-services-cabinet-2026-11-18.md (EPIC-268, lot M1 : STORY-1089, 1090, FE-144, AP-52) ;
@@ -10,7 +10,8 @@
 //              stories/STORY-1090.md (D-1090-1 → 18 : FR-14, FR-15) ; stories/STORY-1181.md (D-1181-1 → 13, EPIC-279, FE-173) ;
 //              stories/STORY-1182.md (D-1182-1 → 10, EPIC-279, FE-174) ;
 //              stories/STORY-1183.md (D-1183-1 → 12, EPIC-279, FE-174) ;
-//              stories/STORY-1184.md (D-1184-1 → 21, EPIC-279, FE-175).
+//              stories/STORY-1184.md (D-1184-1 → 21, EPIC-279, FE-175) ;
+//              stories/STORY-1240.md (D-1240-1 → 10, EPIC-286, P5, FE-144).
 //
 // Hors manifeste, pour mémoire :
 // - Module porté par le service NEUF `prospera-cabinet-service` (D-SC-7 : le code de M39 est `missions`), dossier
@@ -72,13 +73,18 @@
 //   `missions.facture.emise@1` (créancier : l'organisation du cabinet ; source `HONORAIRE`, moduleAppelant `MISSIONS`) ;
 //   le lien de paiement n'est proposé que sur un compte d'encaissement DU cabinet (lu chez paiement avec le jeton du
 //   membre : aucun compte de Money Vibes n'y figure) ; sinon, saisie manuelle seule.
+// - Missions clés en main (STORY-1240, P5 ; 0.8.0) : sept missions que Prospera propose au catalogue du cabinet (une
+//   lecture, une adoption qui crée les prestations du cabinet, marquées) ; le prix conseillé est vide tant que le PO ne
+//   le fixe (D-L9-5). Le compteur « honoraires facturés grâce à Prospera » LIT les factures d'honoraires émises du mois
+//   dont une ligne reprend une prestation marquée, nettes d'avoirs : rien d'automatique côté facture. Une lecture de
+//   plus pour chacun, une écriture (`missions:catalogue:gerer`). Aucun droit neuf, aucun fait publié (D-1240-9).
 // - Montants entiers en FCFA (NFR-3), TVA par ligne arrondie au franc, demi supérieur (`(ht × taux + 50) div 100`).
 // - Le catalogue ne connaît pas encore ce module (recopie par B) : tant qu'il ne publie aucun état pour `missions`, la
 //   garde refuse tout (fermé, voulu).
 
 export const MANIFESTE_MISSIONS = {
   code: 'missions',
-  version: '0.7.0',
+  version: '0.8.0',
 
   // C1 : aucune dépendance dure. dossier-service est du socle : il n'entre pas dans `depends`.
   depends: [],
@@ -140,6 +146,7 @@ export const MANIFESTE_MISSIONS = {
   // C2, C13 point 5 : routes autorisées en LECTURE_SEULE (sous /api/v1).
   routesLectureSeule: [
     'GET /api/v1/cabinet/catalogue',
+    'GET /api/v1/cabinet/catalogue/missions-cles-en-main',
     'GET /api/v1/cabinet/reglages-facturation',
     'GET /api/v1/cabinet/modele-lettre',
     'GET /api/v1/cabinet/modele-lettre/informations',
@@ -153,6 +160,7 @@ export const MANIFESTE_MISSIONS = {
     'GET /api/v1/cabinet/dossiers/{dossierId}/avoirs/{avoirId}/pdf',
     'GET /api/v1/cabinet/factures',
     'GET /api/v1/cabinet/facturation/synthese',
+    'GET /api/v1/cabinet/facturation/honoraires-prospera',
     'GET /api/v1/cabinet/reglages-facturation/comptes',
     'GET /api/v1/cabinet/temps',
     'GET /api/v1/cabinet/temps/habitudes',
