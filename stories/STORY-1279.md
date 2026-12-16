@@ -129,6 +129,30 @@ passe par son service (`BrouillardService.imputer`), jamais par une écriture di
 - **D-1279-12** — Les propositions sont effacées avec l'organisation (plan d'effacement) ; elles ne sont pas exportées
   (calculées, et redemandables).
 
+### Choix du PO, tranchés par Fable (16/12, arbitrage délégué par l'utilisateur)
+
+- **D-1279-13** — *Tranché par Fable.* L'état **« prête »** se définit sur des critères factuels servis par le
+  serveur : la proposition est complète, son compte est au plan du dossier, aucune règle n'est contredite, aucune
+  réserve. **Aucun seuil de confiance** n'entre dans cette définition (FR-134 : la confiance s'affiche, elle n'ouvre
+  rien). Application : `prete = statut PROPOSEE ∧ non caduque ∧ compte et TVA donnés ∧ reserves = []` ; le plan est
+  contrôlé quand la proposition est faite (un compte hors plan ou collectif n'est jamais proposé, D-1279-3) et de
+  nouveau par `imputer` à la décision. Une proposition qui n'est pas prête est « à relire ». *Au PO* : la TVA exigée
+  pour « complète ».
+- **D-1279-14** — *Tranché par Fable.* Le serveur sert, pour chaque proposition, sa provenance (règle n°, IA, article
+  cité) **et une réserve éventuelle** ; la maquette FE-191 montre une règle à l'essai contredite par l'article 197, 7°
+  du CGI, qui fait passer la proposition à « à relire ». Application : `reserves: Reserve[]`, calculées quand la
+  proposition est faite ; une seule réserve aujourd'hui, `REGLE_EN_ESSAI_CONTREDITE` : une règle **à essayer** (1204,
+  du dossier puis du cabinet, ses comptes au plan) répond à la ligne et dit un autre compte ou une autre TVA que la
+  proposition. *Au PO* : seules les règles à l'essai font une réserve (une règle active l'emporte déjà, D-1279-2).
+- **D-1279-15** — *Tranché par Fable.* L'**acceptation en lot** porte sur **25 propositions au plus par geste**
+  (FR-127), d'un **même dossier** (et du même exercice : la route est sous l'exercice ; une proposition d'ailleurs est
+  `PROPOSITION_INTROUVABLE`). Chaque décision est tracée **une à une**, avec la mention « acceptée en lot »
+  (`decision.enLot: true`) : c'est ce qui sert la mesure « qui avait raison » de 1274 ; chaque proposition de l'IA a
+  son fait `ia.proposition.decidee@1`. Accepter range l'écriture au brouillard ; **cela ne la valide jamais**.
+  Application (*au PO*) : seules les propositions **prêtes** s'acceptent en lot (sinon 409 `PROPOSITION_NON_PRETE` pour
+  elle) ; un refus nommé (4xx) n'arrête pas le lot, une panne (5xx) l'arrête et le reste est `NON_TRAITEE` (patron de
+  D-1205-6).
+
 ## Contrat (annoncé avant le code)
 
 `prospera-comptabilite-service`, manifeste **0.25.0** (après 0.24.0 de 1206), sous `/api/v1/dossiers/{dossierId}/
@@ -139,10 +163,14 @@ exercices/{exerciceId}/imputations-proposees` :
 | `POST …/imputations-proposees` | `comptabilite:ecriture:saisir` | `{ ecritureIds: string[1..50] }` → `200 { propositions: Proposition[], ia: { etat: 'DISPONIBLE' \| 'NON_CONFIGURE' \| 'INDISPONIBLE' \| 'NON_INSTALLE' \| 'DEGRADE' \| 'CAPACITE_BIENTOT' \| 'NON_DEMANDEE', raison? }, ecrituresIgnorees: number, lignesSansProposition: number }` |
 | `GET …/imputations-proposees?ecritureId=&statut=` | `comptabilite:dossier:consulter` (lecture seule) | `200 { propositions: Proposition[] }` (500 au plus, les plus récentes d'abord) |
 | `POST …/imputations-proposees/{propositionId}/decision` | `comptabilite:ecriture:saisir` | `{ decision: 'ACCEPTEE' \| 'MODIFIEE' \| 'REJETEE', valeurRetenue?: Valeur, motif?: 'INCORRECTE' \| 'NON_PERTINENTE', commentaire?: string ≤ 500 }` → `200 { proposition: Proposition }` |
+| `POST …/imputations-proposees/acceptation-en-lot` (D-1279-15) | `comptabilite:ecriture:saisir` | `{ propositionIds: string[1..25], distincts }` → `200 { resultats: Array<{ propositionId, issue: 'ACCEPTEE' \| 'REFUSEE' \| 'NON_TRAITEE', proposition?: Proposition, refus?: { code, message, details? } }>, acceptees: number, refusees: number }` |
 
 - `Proposition` : `{ propositionId, nature: 'IMPUTATION', ecritureId, numeroProvisoire, ligne, compteActuel | null,
   valeur: Valeur, provenance: Provenance, statut: 'PROPOSEE' | 'ACCEPTEE' | 'MODIFIEE' | 'REJETEE' | 'EXPIREE', caduque:
-  boolean, proposeeLe, proposeePar, decision?: { decision, par, le, motif, valeurRetenue?, commentaire? } }`.
+  boolean, prete: boolean, reserves: Reserve[], proposeeLe, proposeePar, decision?: { decision, par, le, motif,
+  valeurRetenue?, commentaire?, enLot? } }` (`prete`, `reserves`, `enLot` : D-1279-13 → 15).
+- `Reserve` : `{ code: 'REGLE_EN_ESSAI_CONTREDITE', message, regle: { numero, version, portee }, valeurDeLaRegle:
+  Valeur }`.
 - `Valeur` : `{ compte, tva?: 'RECUPERABLE' | 'NON_RECUPERABLE' | 'FACTUREE' | 'SANS_TVA', compteDeTva?, axe? }` (les
   formes de `Resultat` des règles de 1203).
 - `Provenance` : `{ type: 'REGLE' | 'IA', source: 'REGLE_DOSSIER' | 'REGLE_CABINET' | 'MEMOIRE_DOSSIER' |
@@ -150,18 +178,22 @@ exercices/{exerciceId}/imputations-proposees` :
   propositionId, capacite: 'comptabilite/imputation@1', version, confiance, expireLe }, explication: string, article?:
   string }`.
 - Refus : 400 `IDENTIFIANT_MALFORME`, corps invalide, `VALEUR_RETENUE_REQUISE` (modifier sans valeur),
-  `VALEUR_RETENUE_INATTENDUE` (accepter ou rejeter avec une valeur), `VALEUR_IDENTIQUE` (modifier vers la valeur
-  proposée) ; 404 `PROPOSITION_INTROUVABLE` (hors portée compris) ; 409 `PROPOSITION_DEJA_DECIDEE`,
-  `PROPOSITION_CADUQUE`, `PROPOSITION_EXPIREE` ; et les refus de `BrouillardService.imputer` (`PERIODE_CLOSE`,
+  `VALEUR_RETENUE_INVALIDE` (une valeur retenue mal formée), `VALEUR_RETENUE_INATTENDUE` (accepter ou rejeter avec une
+  valeur), `VALEUR_IDENTIQUE` (modifier vers la valeur proposée), `MOTIF_INATTENDU` (un motif hors du rejet) ; 404
+  `PROPOSITION_INTROUVABLE` (hors portée compris) ; 409 `PROPOSITION_DEJA_DECIDEE`, `PROPOSITION_CADUQUE`,
+  `PROPOSITION_EXPIREE`, `PROPOSITION_NON_PRETE` (en lot seulement) ; et les refus de `BrouillardService.imputer` (`PERIODE_CLOSE`,
   `COMPTE_*`, `TIERS_REQUIS`, `ECRITURE_VALIDEE_INALTERABLE`…).
 - **Fait publié** : `ia.proposition.decidee@1` (contrat de B, `prospera-plateforme/contrats/ia/faits/`, copie à
-  l'octet dans `contrat/ia/` avec son empreinte) — producteur : le module `comptabilite`, pour une proposition « IA »
+  l'octet dans `src/propositions/contrat/` avec son empreinte, `ORIGINE.json`) — producteur : le module `comptabilite`, pour une proposition « IA »
   seulement. Rien au catalogue (le fait y est déjà, B le 15/12).
 - **Manifeste** : `routesLectureSeule` + la lecture ; `publie` + `ia.proposition.decidee` ; `ia: { capacites:
   ['comptabilite/imputation@1'], finalites: ['imputation'] }` (C11). Aucun droit neuf. Configuration neuve :
   `IA_SERVICE_URL` (facultative, préfixe d'API compris, `http://ia-en-ligne:3417/api/v1`), `IA_DELAI_MS`.
-- **Pour A (FE-191)** : l'écran lit ces trois routes (types générés d'`openapi.json` de `origin/dev` après la fusion) ;
-  « Règle » ou « IA » et l'article viennent de `provenance` ; « par Prénom Nom » de `decision.par` et `proposeePar`.
+- **Piste** : le geste unitaire d'imputation (B) cite la proposition — `donnees: { proposition, sourceProposee }`
+  (`ContexteDuGeste`, à côté de l'action en masse).
+- **Pour A (FE-191)** : l'écran lit ces quatre routes (types générés d'`openapi.json` de `origin/dev` après la fusion) ;
+  « Règle » ou « IA » et l'article viennent de `provenance` ; « par Prénom Nom » de `decision.par` et `proposeePar` ; « prête » ou « à relire » de `prete` et `reserves` (D-1279-13, 14) ; l'acceptation en lot, de la quatrième
+  route (25 au plus, D-1279-15).
 
 ## Fichiers communs (D-L8-1)
 
@@ -169,7 +201,7 @@ exercices/{exerciceId}/imputations-proposees` :
   `src/config/configuration.ts` et `src/config/env.validation.ts` (deux variables facultatives),
   `src/instance/effacement/plan-d-effacement.ts` (une collection), `src/ecritures/action-en-masse.ts`
   (`ContexteDuGeste` : la proposition citée à la piste, à côté de l'action en masse), `openapi.json` (cliché),
-  `contrat/ia/` (copie neuve). Source du manifeste : `manifestes/comptabilite.manifest.ts` 0.25.0 (prospera-stories) ;
+  `src/propositions/contrat/` (copie neuve, dossier de D). Source du manifeste : `manifestes/comptabilite.manifest.ts` 0.25.0 (prospera-stories) ;
   recopie au catalogue → B.
 - `prospera-ia-service` : `src/modules/ia/capacites/index.ts` (une ligne d'enregistrement, prêt de B).
 
