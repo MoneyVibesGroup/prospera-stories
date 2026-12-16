@@ -33,11 +33,11 @@
   `docker compose up` du service, l'e2e MongoDB réel (test « STORY-1169 », écrit non joué), l'OpenAPI, puis comparer au
   premier modèle réel de `compte.cnss.tg` (Q-PO-1169-1). Fiche `stories/STORY-1169.md` (« Livraison (poste 2) »). **→ B**
   ouverte : recopie de `paie` 0.4.0. Suivi : `coordination/journal-poste-2.md`.
-- **STORY-1234 (lot 9 n° 12, EPIC-284, 8 pts) — en cours depuis le 16/12** : les projets de développement sous SYCEBNL
+- **STORY-1234 (lot 9 n° 12, EPIC-284, 8 pts) — DONE le 16/12** : les projets de développement sous SYCEBNL
   (art. 4) : tableau emplois-ressources et réconciliation de trésorerie reconstitués des balances, bilan et compte
   d'exploitation du JO (p. 401-402, tables p. 430-431), 26 notes ; paquet d'états `etats-sycebnl-projets@1.0`. Fiche
-  `stories/STORY-1234.md` (ready-for-dev) ; `bilan-service`, branche `c/story-1234`. Contrat annoncé (« ⚠ Contrats ») ;
-  Q-PO-1234-1 → 6 (défauts appliqués) ; → A (FE-180, FE-189, portés par C).
+  `stories/STORY-1234.md` (done) ; bilan-service #225 (`dev` `bfe0ef8`). Contrat publié (« ⚠ Contrats ») ;
+  Q-PO-1234-1 → 6 (défauts appliqués) ; → A (FE-180, FE-189, portés par C). Débloque 1237, 1238, 1262 → 1264.
 - **Valeurs de départ du référentiel social (16/12, demande de l'utilisateur, valeurs de Fable) — DONE :
   `prospera-paie-service` #5 → `dev` `0c5a96c`.** Version **2026.2 embarquée** (asset `versions/social-tg-2026.2.json`,
   vérifiée au démarrage comme une publication de la console), effet 2026-01-01 : durée légale 40 h, majorations (JOUR 20 %
@@ -930,7 +930,7 @@ seulement.
   `DOCUMENT_ALTERE`. Manifeste `paie` **0.4.0** (deux lectures neuves), aucun droit, aucun fait, aucun topic. Document
   `paie_documents` nature `DRC_CNSS`. Fiche : `stories/STORY-1169.md`. **→ B** : recopie au catalogue. **→ A/C (FE-145
   amendée R1)** : l'écran lit ces routes.
-- **2026-12-16, STORY-1234 (lot 9 n° 12, EPIC-284) — `bilan-service`, annoncé AVANT le code.** Additif facultatif
+- **2026-12-16, STORY-1234 (lot 9 n° 12, EPIC-284) — `bilan-service`, annoncé AVANT le code, PUBLIÉ le 16/12 (bilan #225 `dev` `bfe0ef8`).** Additif facultatif
   `LiasseDto.projetEbnl` (`ProjetEbnlDto`) : `{ paquet, tableauEmploisRessources: { ouvertureN1, lignes: [{ code,
   libelle, type, montantN, cumulDebut, cumulFin, statut, posteeParProspera, comptes, motif }], horsTableau, controleVVI },
   reconciliationTresorerie: { lignes, controle } }`, servi pour un dossier `EBNL` / `PROJET` au système normal, absent
