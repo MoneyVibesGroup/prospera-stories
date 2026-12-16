@@ -4,9 +4,12 @@
 
 ## État
 
-- 🖥 **poste 2 : STORY-1169 en cours (16/12)** : la déclaration CNSS mensuelle (DRC), `prospera-paie-service`.
-  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
-  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1169 — **code** : paie PR #6 (`[poste 2]`, base `dev`, SHA `86069303`, **non fusionnée**), à intégrer par le poste 1.
+  La DRC CNSS (quatre routes, fichier Excel de 15 colonnes aux chiffres des bulletins figés, jamais déposée ; manifeste
+  `paie` 0.4.0). Prouvé sans Docker : lint, tsc, build, 36 suites / 386 tests, mutations 49/49. **Reste à prouver ici** :
+  `docker compose up` du service, l'e2e MongoDB réel (test « STORY-1169 », écrit non joué), l'OpenAPI, puis comparer au
+  premier modèle réel de `compte.cnss.tg` (Q-PO-1169-1). Fiche `stories/STORY-1169.md` (« Livraison (poste 2) »). **→ B**
+  ouverte : recopie de `paie` 0.4.0. Suivi : `coordination/journal-poste-2.md`.
 - **STORY-1234 (lot 9 n° 12, EPIC-284, 8 pts) — en cours depuis le 16/12** : les projets de développement sous SYCEBNL
   (art. 4) : tableau emplois-ressources et réconciliation de trésorerie reconstitués des balances, bilan et compte
   d'exploitation du JO (p. 401-402, tables p. 430-431), 26 notes ; paquet d'états `etats-sycebnl-projets@1.0`. Fiche

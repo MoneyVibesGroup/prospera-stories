@@ -1,6 +1,6 @@
 # STORY-1169 : La déclaration CNSS mensuelle (DRC), au format du guide de la CNSS, produite et jamais déposée
 
-Status: in-progress (2026-12-16, **poste 2**, groupe C, lot 9 n° 21) — fiche écrite juste avant le code, d'après le plan du
+Status: code (2026-12-16, **poste 2**, groupe C, lot 9 n° 21 ; prospera-paie-service **#6** non fusionnée, à intégrer par le poste 1) — fiche écrite juste avant le code, d'après le plan du
 lot 9 (D-L9-1 : « STORY-1169 revient en 1.0 »), la recherche du 27/11 (`coordination/recherche-cnss-mobile-money-2026-11-27.md`,
 sujet 1), le plan du lot 8 (§3.2 : ce qui reste ouvert), FE-188 (D-188-4 : l'amendement R1 de FE-145 « la DRC CNSS du mois »)
 et les fiches de STORY-1091 (salarié), 1092 (bulletins figés, D-1092-20 aucun taux dans le code), 1170 (fichier produit,
@@ -30,7 +30,7 @@ rien et ne paie rien (le dépôt sur le portail et l'AMU en ligne restent après
 | AC-3 | **Aucun taux, aucun montant de référence dans le code** (D-1092-20) : les libellés d'en-tête portant un taux (« RP (2%) »…) se lisent au référentiel social du mois ; l'échéance se lit à l'élément `DATE_DE_VERSEMENT`. Le garde `contrat-1092.spec.ts` couvre les fichiers neufs. |
 | AC-4 | **Jamais une déclaration fausse** : avant la clôture, 409 ; un numéro d'assuré CNSS manquant, un contrat de type `AUTRE` (aucun code d'assuré), un salarié sorti sans motif connu : **422 nommé** (salarié et champ, jamais une valeur), aucun fichier ; l'aperçu nomme les mêmes manques avant la production. |
 | AC-5 | **Données sensibles** : le fichier est chiffré au repos (`champs-sensibles` v1, champ `paie.documents`) ; l'aperçu masque le numéro d'assuré ; le fichier en clair exige `paie:salarie:gerer` et son téléchargement est tracé ; aucune donnée personnelle dans les journaux, les erreurs ni la base en clair. |
-| AC-6 | **Figé, versionné** : SHA-256 sur les octets, servi re-haché (502 `DOCUMENT_ALTERE` s'il est altéré) ; les mêmes octets rendent la même version ; une fiche corrigée donne la version suivante ; deux productions concurrentes : l'une passe, l'autre 409. |
+| AC-6 | **Figé, versionné** : SHA-256 sur les octets, servi re-haché (502 `DOCUMENT_ALTERE` s'il est altéré) ; les mêmes données (même contenu, D-1169-13) rendent la même version ; une fiche corrigée donne la version suivante ; deux productions concurrentes : l'une passe, l'autre 409. |
 | AC-7 | **Le dépôt reste au client** : aucune route ne transmet à la CNSS, aucun client HTTP vers `cnss.tg` ; « J'ai déposé la DRC » **note** la référence du portail et le jour du dépôt, tracés, sans rien envoyer (garde structurelle). |
 | AC-8 | **L'échéance est dite** : le 15 du mois suivant (lue au référentiel), avec ses réserves (report d'un jour non ouvré non appliqué, majorations non calculées) ; le récapitulatif donne masse salariale, nombre de salariés, cotisations par branche (parts salariale et patronale) et cotisations dues, au format de l'en-tête de la grille du portail. |
 
@@ -86,6 +86,14 @@ rien et ne paie rien (le dépôt sur le portail et l'AMU en ligne restent après
   dépôt) avec stockage simulé ; garde structurelle (motifs qui mordent) ; invariants du socle ; e2e sur vrai MongoDB écrit
   (poste 1) ; mutations des règles neuves.
 
+- **D-1169-13 — Pris au code : la version se décide sur le contenu, pas sur les octets.** Une archive Excel porte l'heure
+  d'écriture de ses entrées : deux écritures des mêmes données n'ont pas les mêmes octets (vérifié). La production compare
+  donc l'**empreinte du contenu** (libellés + lignes, `fichier.empreinteContenu`) à celle de la version courante : égale ⇒
+  même version, rien n'est réécrit ; différente ⇒ version suivante. Le SHA-256 des octets (`fichier.empreinte`) reste celui
+  du fichier figé, servi re-haché. (Amende D-1169-7 : « mêmes octets ».)
+- **D-1169-14 — Pris au code : la DRC se produit même sans référentiel lisible.** Si aucune source ne couvre le mois, les
+  libellés n'ont pas de taux (comme D-1169-6) et l'échéance est `null` ; la DRC ne dépend que des bulletins figés.
+
 ## Routes (paie, sous `/api/v1/paie/dossiers/{dossierId}/periodes/{periode}`)
 
 | Route | Droit |
@@ -120,3 +128,38 @@ période : `PRODUCTION_DRC_CNSS`, `TELECHARGEMENT_DRC_CNSS`, `DEPOT_DRC_CNSS_NOT
 Le dépôt sur le portail de la CNSS et tout accès à `compte.cnss.tg` (après la 1.0) ; l'AMU en ligne ; le calcul des
 majorations de retard et le report d'un jour non ouvré ; la ventilation par nature de rémunération ; les colonnes
 « complément AMU » ; le numéro d'employeur CNSS (pas tenu) ; l'écran (FE-145 amendée R1, C) ; l'écriture comptable (B).
+
+## Livraison (poste 2) — 2026-12-16
+
+**Code :** `prospera-paie-service` **#6** (`[poste 2]`, base `dev`, **non fusionnée**), branche `MNV-1169`, SHA de tête
+`86069303d7ba1705676cfe3b81d678bbd0f4089d`. Manifeste `paie` 0.4.0 recopié à l'octet (docs #1480, `main` `3d110d0`, sha256
+LF `48f42b9f…`).
+
+**Ce qui est livré** (conforme à l'annonce) : `DeclarationCnssService` et son contrôleur (`modules/paie/declaration-cnss/`),
+le domaine pur (`domaine/drc.ts`), le rendu Excel (`documents/rendu-drc.ts`), la nature de document `DRC_CNSS`, le
+sous-document `drc` de la période, la garde structurelle `src/socle/garde-aucun-depot-cnss.spec.ts`, le script de mutations
+`scripts/recette/1169/mutations-1169.mjs`. La clôture de 1092 et les ordres de 1170 ne sont pas touchés ; aucune dépendance
+ajoutée (`exceljs` y était).
+
+**Prouvé sur le poste 2** (Node 25, `npm ci --ignore-scripts`, sans Docker, sans CI GitHub) :
+- `prettier --check`, `eslint --max-warnings 0`, `tsc --noEmit`, `nest build` : verts.
+- Unitaires : **36 suites, 386 réussis, 5 sautés** (les specs MongoDB), 0 rouge. Neufs : domaine 14, rendu Excel 3, service
+  sur faux modèles 16 (409 avant la clôture, 422 nommé sans valeur, version 1 chiffrée, rejeu même version, fiche corrigée ⇒
+  version 2, course ⇒ 409, 502 sur un fichier altéré, dépôt noté, jour futur refusé, taux lus au référentiel, plancher du
+  SMIG, échéance non lisible), garde structurelle 4, invariants du socle et garde « aucun taux dans le code » verts.
+- **Mutations 49/49 tuées** (45 au premier passage ; quatre survivantes — jours travaillés, assiette cotisable, taux des
+  libellés, état « à compléter » de l'échéance — tuées par des tests ajoutés).
+
+**À prouver sur le poste 1** (rien de ceci n'a pu être joué sans Docker) :
+1. `docker compose up` du service (câblage Nest de `DeclarationCnssController` et du service : aucune
+   `UnknownDependenciesException`).
+2. L'**e2e sur vrai MongoDB** en jeu de répliques (`test/paie.e2e-spec.ts`, test « STORY-1169 », écrit, **jamais joué**,
+   17 tests sautés ici faute de `MONGODB_URI_TEST`) ; le test final « aucune donnée personnelle en clair » couvre les trois
+   numéros d'assuré. Point à vérifier : un `PUT` de la fiche conserve la sortie de Yao (motif 102 attendu au fichier).
+3. Le contrat OpenAPI (`/api/docs-json`) des quatre routes, le scénario `grp-c` sur le vrai service (un
+   `gate-1169.mjs` n'a pas été écrit : pas de pile ici), le fichier ouvert dans Excel.
+4. La comparaison du fichier au premier **modèle réel** téléchargé sur `compte.cnss.tg` (Q-PO-1169-1).
+
+**Demandes** : **→ B** — recopie de `paie` 0.4.0 au catalogue (regroupée avec 0.3.0), aucun droit neuf. **→ A/C** — FE-145
+amendée R1 lit les quatre routes. **Ouvert** : Q-PO-1169-1 → 5 (défauts appliqués) ; le numéro d'employeur CNSS n'est pas
+tenu (le portail le demande) ; majorations de retard et report d'un jour non ouvré non calculés.
