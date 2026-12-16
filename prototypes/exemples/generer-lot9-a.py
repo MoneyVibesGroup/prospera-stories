@@ -9,6 +9,16 @@ Paquet 1 :
   - FE-183 (P8, R6) : le code NAEMA facultatif et le consentement aux repères (STORY-1239, STORY-1255) ;
   - FE-102 (P7, R2) : le statut du paquet fiscal, section par section, et le texte de la garantie (STORY-1243).
 
+Paquet 2 :
+  - FE-094 (R1) : le calendrier de dépôt du portefeuille, trié par urgence, INDETERMINABLE avec son motif (STORY-539) ;
+  - FE-078 : CR ↔ résultat comptable du dossier fiscal, CA ↔ CA de la liquidation ;
+  - FE-092 : les notes annexes PUBLIÉES (gabarit de bilan-service, --notes=chemin), regroupées par masse ;
+  - FE-113, FE-114 : implantations, redevables, mandats ; base de rémunération versionnée (STORY-362, 563, 567, 569, 345) ;
+  - FE-115 (R7) : les rôles du cabinet (STORY-166, 167, 365, 902 ; rôle effectif : STORY-1278) ;
+  - FE-190 : « Rédiger avec l'assistant » (STORY-1268, 1272) ; FE-193 (R2) : le contrôle fiscal (STORY-1276) ;
+  - FE-052 (R2) : l'optimisation légale, bornée par le minimum forfaitaire (STORY-096, 097, 1277) ;
+  - FE-182 : le score de santé du dossier, liste fermée de variables (STORY-1273).
+
 Organisations, personnes, montants et mesures sont FICTIFS (démonstration). Le script s'arrête si :
   - une écriture proposée n'est pas équilibrée, ou si sa TVA n'est pas son taux appliqué à la base ;
   - un lettrage proposé n'apparie pas deux montants égaux ;
@@ -64,7 +74,7 @@ PROPS = [
     {"id": "p-7f41", "dossier": "Ets Kossi Distribution", "dossierId": "kossi", "charge": "kofi", "module": "Atelier › Rapprochement",
      "type": "Lettrage proposé", "capacite": "comptabilite/lettrage@1", "origine": "REGLE", "effet": "NON_ENGAGEANT",
      "titre": "Facture FV-2026-311 (Supérette Bè) et encaissement Flooz du 10/12/2026",
-     "contenu": {"paires": [["411 Supérette Bè · FV-2026-311 du 28/11/2026", 2360000], ["Flooz · encaissement du 10/12/2026, réf. FV311", 2360000]]},
+     "contenu": {"paires": [["411 Supérette Bè · FV-2026-311 du 28/11/2026", 236000], ["Flooz · encaissement du 10/12/2026, réf. FV311", 236000]]},
      "regle": {"code": "L-01", "libelle": "même montant et référence de la facture dans le libellé du paiement"},
      "sources": ["relevé Flooz du 14/12/2026", "facture FV-2026-311"], "version": "lettrage@1", "calculeLe": "2026-12-15T07:12", "expireLe": "2026-12-22",
      "effetTexte": "Accepter lettre la facture : elle sort des impayés du client."},
@@ -77,16 +87,16 @@ PROPS = [
      "effetTexte": "Accepter range le compte sur ce poste de la liasse, pour ce dossier."},
     {"id": "p-7f60", "dossier": "Menuiserie Togblé", "dossierId": "togble", "charge": "kofi", "module": "Atelier › Contrôle de la balance",
      "type": "Contrôle de balance", "capacite": "balance/controle-explique@1", "origine": "REGLE", "effet": "NON_ENGAGEANT",
-     "titre": "Le compte 6226 « Honoraires » a doublé : 1 840 000 F contre 910 000 F en 2024",
-     "contenu": {"pistes": ["deux écritures du 30/09/2026 de 465 000 F portent la même pièce (HON-0412) : doublon possible", "honoraires d'un avocat pour un litige client (pièce HON-0398)", "une facture de 2024 reçue en 2025 (pièce HON-0377)"]},
+     "titre": "Le compte 6226 « Honoraires » a doublé : 1 840 000 F contre 910 000 F en 2025",
+     "contenu": {"pistes": ["deux écritures du 30/09/2026 de 465 000 F portent la même pièce (HON-0412) : doublon possible", "honoraires d'un avocat pour un litige client (pièce HON-0398)", "une facture de 2025 reçue en 2026 (pièce HON-0377)"]},
      "regle": {"code": "C-14", "libelle": "un compte de charges qui varie de plus de 50 % et de plus de 500 000 F est expliqué"},
-     "sources": ["balance 2025 au 30/11/2026", "grand livre du 6226"], "version": "controles@2", "calculeLe": "2026-12-15T07:13", "expireLe": "2026-12-29",
+     "sources": ["balance 2026 au 30/11/2026", "grand livre du 6226"], "version": "controles@2", "calculeLe": "2026-12-15T07:13", "expireLe": "2026-12-29",
      "effetTexte": "Accepter garde le contrôle dans le dossier de révision, avec vos pistes."},
     {"id": "p-7f66", "dossier": "Ets Kossi Distribution", "dossierId": "kossi", "charge": "kofi", "module": "Atelier › Rapprochement",
      "type": "Imputation proposée", "capacite": "comptabilite/imputation@1", "origine": "MODELE", "effet": "JURIDIQUE_OU_FINANCIER", "confiance": 0.91,
-     "titre": "Orabank, virement reçu le 12/12/2026 « VIR PHARMA GOLFE » : 850 000 F",
-     "contenu": ecriture([["521", "Orabank", 850000, 0], ["411", "Client Pharmacie du Golfe", 0, 850000]]),
-     "facteurs": ["libellé du virement : nom du client", "une facture ouverte de 850 000 F (FV-2026-298)", "ce client paie par virement Orabank depuis 2024"],
+     "titre": "Orabank, virement reçu le 12/12/2026 « VIR PHARMA GOLFE » : 185 000 F",
+     "contenu": ecriture([["521", "Orabank", 185000, 0], ["411", "Client Pharmacie du Golfe", 0, 185000]]),
+     "facteurs": ["libellé du virement : nom du client", "une facture ouverte de 185 000 F (FV-2026-298)", "ce client paie par virement Orabank depuis 2024"],
      "sources": ["relevé Orabank du 14/12/2026"], "version": "imputation@1.0", "calculeLe": "2026-12-15T07:12", "expireLe": "2026-12-18",
      "effetTexte": "Accepter inscrit l'écriture au brouillard du dossier."},
     {"id": "p-7f70", "dossier": "Boulangerie Tokoin", "dossierId": "tokoin", "charge": "kofi", "module": "Atelier › Écritures récurrentes",
@@ -98,9 +108,9 @@ PROPS = [
      "effetTexte": "Accepter inscrit l'écriture au brouillard du dossier."},
     {"id": "p-7f7c", "dossier": "Pharmacie du Golfe", "dossierId": "golfe", "charge": "fatou", "module": "Mission et factures",
      "type": "Courrier à relire", "capacite": "cabinet/redaction-relance@1", "origine": "LANGAGE", "effet": "NON_ENGAGEANT",
-     "titre": "Relance d'honoraires : facture HON-2026-118 de 450 000 F, échue le 30/11/2026",
-     "contenu": {"phrases": [["Madame, nous n'avons pas encore reçu le règlement de notre facture HON-2026-118 du 31/10/2026, de 450 000 F, échue le 30/11/2026.", "facture HON-2026-118"], ["Conformément à l'article 4 de notre lettre de mission, nos honoraires sont payables à 30 jours.", "lettre de mission du 02/01/2026, art. 4"], ["Nous vous remercions de procéder au règlement, ou de nous dire si un point de la facture vous pose question.", None]]},
-     "sources": ["facture HON-2026-118", "lettre de mission du 02/01/2026"], "version": "redaction@1 · modèle qwen2.5:3b", "calculeLe": "2026-12-15T07:20", "expireLe": "2026-12-20",
+     "titre": "Relance d'honoraires : facture HON-2026-000013 de 141 600 F, échue le 31/10/2026",
+     "contenu": {"phrases": [["Madame, nous n'avons pas encore reçu le règlement de notre facture HON-2026-000013 du 01/10/2026 (suivi fiscal du 4e trimestre), de 141 600 F, échue le 31/10/2026.", "facture HON-2026-000013"], ["Nos honoraires sont payables à 30 jours, comme le prévoit la lettre de mission signée le 12/03/2026.", "lettre de mission signée le 12/03/2026"], ["Nous vous remercions de procéder au règlement, ou de nous dire si un point de la facture vous pose question.", None]]},
+     "sources": ["facture HON-2026-000013", "lettre de mission signée le 12/03/2026"], "version": "redaction@1 · modèle qwen2.5:3b", "calculeLe": "2026-12-15T07:20", "expireLe": "2026-12-20",
      "effetTexte": "Accepter range le brouillon dans « Mission et factures ». Rien ne part sans votre envoi."},
     {"id": "p-7f88", "dossier": "Boutique Adjo", "dossierId": "adjo", "charge": "fatou", "module": "Veille du portefeuille",
      "type": "Dossier fragile", "capacite": "cabinet/tresorerie-13-semaines@1", "origine": "REGLE", "effet": "NON_ENGAGEANT",
@@ -148,9 +158,9 @@ def serie(nom, ident, charge, depart, enc, dec, niveau, raisons, donnees):
 
 M = 1000
 TRESO = [
-    serie("Ets Kossi Distribution", "kossi", "kofi", 8450 * M,
-          [4200 * M, 3900 * M, 2100 * M, 3600 * M, 4000 * M, 4400 * M, 3800 * M, 4100 * M, 4300 * M, 3900 * M, 4000 * M, 4200 * M, 4500 * M],
-          [3100 * M, 5800 * M, 2400 * M, 4900 * M, 3300 * M, 3600 * M, 5200 * M, 3400 * M, 4600 * M, 3200 * M, 3500 * M, 5100 * M, 3300 * M],
+    serie("Ets Kossi Distribution", "kossi", "kofi", 845 * M,
+          [420 * M, 390 * M, 210 * M, 360 * M, 400 * M, 440 * M, 380 * M, 410 * M, 430 * M, 390 * M, 400 * M, 420 * M, 450 * M],
+          [310 * M, 580 * M, 240 * M, 490 * M, 330 * M, 360 * M, 520 * M, 340 * M, 460 * M, 320 * M, 350 * M, 510 * M, 330 * M],
           "sain", [], ["relevés Orabank et Flooz au 14/12/2026", "14 factures clients ouvertes", "paie, CNSS, TVA, loyer"]),
     serie("Pharmacie du Golfe", "golfe", "fatou", 3120 * M,
           [2500 * M, 2600 * M, 2100 * M, 2400 * M, 2500 * M, 2600 * M, 2500 * M, 2400 * M, 2600 * M, 2500 * M, 2500 * M, 2600 * M, 2500 * M],
@@ -173,31 +183,31 @@ if TRESO[2]["sousZero"]["lundi"] != "2027-01-18" or TRESO[3]["sousZero"]["lundi"
     stop("les dates « sous zéro » des raisons T-02 ne sont plus celles des séries")
 
 # ───────────────────────── FE-182 : impact d'une mesure (STORY-1253) ─────────────────────────
-CONCERNES = [["Ets Kossi Distribution", "kossi", 1140 * M], ["Menuiserie Togblé", "togble", 260 * M], ["Boulangerie Tokoin", "tokoin", 380 * M]]
-MESURE = {"id": "m-2027-01", "titre": "Report de l'acompte d'impôt sur les sociétés de mars 2027 au 15/06/2027",
-          "exemple": True, "texte": "mesure d'exemple, pour la démonstration (à remplacer par le texte publié)", "regle": "MES-01 : dossiers au réel, acompte d'IS dû le 15/03/2027",
-          "concernes": [{"dossier": c[0], "dossierId": c[1], "montant": c[2], "avant": "2027-03-15", "apres": "2027-06-15"} for c in CONCERNES],
-          "nonConcernes": [["Pharmacie du Golfe", "TPU : pas d'acompte d'IS"], ["Boutique Adjo", "TPU : pas d'acompte d'IS"], ["Mutuelle d'Épargne Bè", "SFD : hors du champ de la mesure"]],
+CONCERNES = [["Ets Kossi Distribution", "kossi", 40 * M], ["Menuiserie Togblé", "togble", 65 * M]]  # le quart de l'IS 2025 (160 000 et 260 000 F), Art. 114 CGI
+MESURE = {"id": "m-2027-01", "titre": "Report de l'acompte d'impôt sur les sociétés du 31/01/2027 au 30/04/2027",
+          "exemple": True, "texte": "mesure d'exemple, pour la démonstration (à remplacer par le texte publié)", "regle": "MES-01 : dossiers au réel qui doivent un acompte d'IS le 31/01/2027 (Art. 114 CGI)",
+          "concernes": [{"dossier": c[0], "dossierId": c[1], "montant": c[2], "avant": "2027-01-31", "apres": "2027-04-30"} for c in CONCERNES],
+          "nonConcernes": [["Boulangerie Tokoin", "premier exercice : pas d'acompte, faute d'IS de l'année d'avant"], ["Pharmacie du Golfe", "TPU : pas d'acompte d'IS"], ["Boutique Adjo", "TPU : pas d'acompte d'IS"], ["Mutuelle d'Épargne Bè", "SFD : hors du champ de la mesure"]],
           "total": sum(c[2] for c in CONCERNES), "calculeLe": "2026-12-15T06:45", "version": "fiscal tg-2026.4"}
-if MESURE["total"] != 1780 * M:
+if MESURE["total"] != 105 * M:
     stop("total de la mesure")
 COURRIER = [["Madame, Monsieur,", None],
-            ["Une mesure publiée le 14/12/2026 permet de reporter le paiement de l'acompte d'impôt sur les sociétés dû le 15/03/2027.", "mesure m-2027-01 (exemple)"],
-            ["Pour votre entreprise, cet acompte est de {montant} F : vous pouvez le payer le 15/06/2027 au lieu du 15/03/2027.", "liquidation de l'IS 2025 du dossier"],
-            ["Nous vous proposons de garder cette somme pour vos échéances du premier trimestre ; nous en parlerons à notre prochain point.", None]]
+            ["Une mesure publiée le 14/12/2026 permet de reporter le paiement de l'acompte d'impôt sur les sociétés dû le 31/01/2027.", "mesure m-2027-01 (exemple)"],
+            ["Pour votre entreprise, cet acompte est de {montant} F : vous pouvez le payer le 30/04/2027 au lieu du 31/01/2027.", "liquidation de l'IS 2025 du dossier"],
+            ["Nous vous proposons de garder cette somme pour vos échéances de février et de mars ; nous en parlerons à notre prochain point.", None]]
 
 # ───────────────────────── FE-182 : bilan en langage clair (STORY-1254) ─────────────────────────
-K = {"ca24": 184200 * M, "ca23": 164500 * M, "rn24": 9870 * M, "rn23": 7420 * M, "clients": 15650 * M, "treso": 6950 * M, "df": 12000 * M, "cp": 41300 * M}
+K = {"ca25": 16000 * M, "ca24": 16780 * M, "rn25": 200 * M, "rn24": 800 * M, "clients": 430 * M, "treso": 850 * M, "df": 700 * M, "cp": 4350 * M}
 
 
 def pct(a, b):
     return round((a - b) * 100 / b)
 
 
-p_ca, p_rn = pct(K["ca24"], K["ca23"]), pct(K["rn24"], K["rn23"])
-jours = round(K["clients"] * 360 / K["ca24"])
+p_ca, p_rn = pct(K["ca25"], K["ca24"]), pct(K["rn25"], K["rn24"])
+jours = round(K["clients"] * 360 / K["ca25"])
 endet = round(K["df"] * 100 / K["cp"])
-if (p_ca, p_rn, jours, endet) != (12, 33, 31, 29):
+if (p_ca, p_rn, jours, endet) != (-5, -75, 10, 16):
     stop("bilan en clair : un pourcentage ne retombe pas (%s)" % [p_ca, p_rn, jours, endet])
 
 
@@ -205,14 +215,18 @@ def mf(n):
     return ("%.1f" % (n / 1e6)).replace(".", ",")
 
 
-CLAIR = {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "exercice": 2024, "liasse": "liasse 2024 validée le 03/12/2026 par Kofi Santos (version 2)",
+def mk(n):
+    return ("%.0f" % (n / 1e3))
+
+
+CLAIR = {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "exercice": 2025, "liasse": "liasse 2025 validée le 24/04/2026 par Kofi Santos (version 2), déposée le 28/04/2026",
          "gabarit": "bilan-clair@1", "calculeLe": "2026-12-15T07:30",
          "phrases": [
-             ["L'activité a progressé : vous avez vendu pour %s millions de francs en 2024, %d %% de plus qu'en 2023 (%s millions)." % (mf(K["ca24"]), p_ca, mf(K["ca23"])), "Compte de résultat 2024 et 2023, chiffre d'affaires (XB)", "REGLE"],
-             ["Votre entreprise a gagné %s millions de francs, un tiers de plus que l'année d'avant (%s millions)." % (mf(K["rn24"]), mf(K["rn23"])), "Compte de résultat, résultat net (XI)", "REGLE"],
-             ["Vos clients vous paient en %d jours en moyenne : c'est raisonnable pour un distributeur." % jours, "Bilan 2024, clients ; chiffre d'affaires (XB)", "LANGAGE", "Délai moyen de paiement des clients : %d jours." % jours],
-             ["Vous aviez %s millions de francs en banque et en caisse au 31 décembre." % mf(K["treso"]), "Bilan 2024, trésorerie-actif", "REGLE"],
-             ["Vos emprunts représentent %d %% de ce qui vous appartient en propre : votre entreprise peut encore emprunter si un projet le justifie." % endet, "Bilan 2024, dettes financières et capitaux propres", "LANGAGE", "Dettes financières : %d %% des capitaux propres." % endet]],
+             ["Vos ventes ont un peu baissé : %s millions de francs en 2025, %d %% de moins qu'en 2024 (%s millions)." % (mf(K["ca25"]), -p_ca, mf(K["ca24"])), "Compte de résultat 2025 et 2024, chiffre d'affaires (XB)", "REGLE"],
+             ["Votre entreprise a gagné %s 000 francs, quatre fois moins que l'année d'avant (%s 000)." % (mk(K["rn25"]), mk(K["rn24"])), "Compte de résultat, résultat net (XI)", "REGLE"],
+             ["Vos clients vous paient en %d jours en moyenne : c'est rapide, la plupart paient comptant." % jours, "Bilan 2025, clients (BI) ; chiffre d'affaires (XB)", "LANGAGE", "Délai moyen de paiement des clients : %d jours." % jours],
+             ["Vous aviez %s 000 francs en banque et en caisse au 31 décembre." % mk(K["treso"]), "Bilan 2025, trésorerie-actif (BT)", "REGLE"],
+             ["Vos emprunts représentent %d %% de ce qui vous appartient en propre : votre entreprise peut encore emprunter si un projet le justifie." % endet, "Bilan 2025, dettes financières (DD) et capitaux propres (CP)", "LANGAGE", "Dettes financières : %d %% des capitaux propres." % endet]],
          "chiffres": K}
 for ph in CLAIR["phrases"]:
     if not ph[1]:
@@ -223,7 +237,7 @@ REPERES = {"dossier": "Ets Kossi Distribution", "naema": {"code": "4711", "libel
            "consentement": {"etat": "DONNE", "par": "Komlan Kossi", "le": "2026-12-12", "ou": "depuis son espace, sur son téléphone", "version": "finalité « repères sectoriels », texte v1"},
            "retire": {"par": "Komlan Kossi", "le": "2026-12-14"},
            "cabinet": {"clause": "contrat d'abonnement, clause « repères sectoriels » acceptée le 01/12/2026 par Awa Diallo"},
-           "indicateurs": [{"exercice": 2024, "balance": "balance 2024 validée le 03/12/2026 par Kofi Santos", "gardes": 14}],
+           "indicateurs": [{"exercice": 2026, "balance": "balance au 30/11/2026 validée le 08/12/2026 par Kofi Santos", "gardes": 14}],
            "seuil": "≈ 300 dossiers consentants"}
 
 # ───────────────────────── FE-102 : statut du paquet et garantie (1243) ─────────────────────────
@@ -234,8 +248,320 @@ PAQUET = {"nom": "Paquet fiscal Togo 2026", "version": "tg-2026.4", "condensat":
                        "texte": "Si une pénalité de l'OTR vient d'une erreur d'un élément validé de ce paquet (taux, barème, date), Prospera la rembourse, jusqu'au plafond de votre contrat.",
                        "exclus": ["les erreurs de saisie et les choix du cabinet", "les éléments du paquet encore « à valider par un fiscaliste »", "les paquets d'une version antérieure à celle validée"]}}
 
+# ═════════════════════════ Paquet 2 ═════════════════════════
+J = dt.date.fromisoformat
+
+
+def jours(a, b):
+    return (J(b) - J(a)).days
+
+
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+
+# ───────────────────────── FE-094 : le calendrier de dépôt du portefeuille (STORY-539) ─────────────────────────
+# Dates du paquet (referentiels/procedures-fiscales-togo.json) : DSF société 30-04, états SMT 31-03 (LPF Art. 56),
+# acomptes 31-01 / 31-05 / 31-07 / 31-10 (Art. 114-116 CGI), retenues sur prestations le 15 du mois suivant (LPF Art. 99 ;
+# le référentiel écrit « Art. 99 CGI », le corpus range la retenue au LPF : écart signalé dans la fiche).
+# Pénalité chiffrée : la seule que le paquet publie pour un défaut de déclaration est la majoration de taxation d'office,
+# 30 % puis 40 % des droits (LPF Art. 121). Le retard d'un acompte n'a pas de pénalité publiée : elle n'est pas chiffrée.
+TPU_ADJO = 96 * M
+ECH = [
+    {"dossier": "Boutique Adjo", "dossierId": "adjo", "etat": "États financiers SMT", "periode": "exercice 2025", "periodicite": "annuelle",
+     "date": "2026-03-31", "base": "LPF Art. 56", "statut": "EN_RETARD",
+     "penalite": {"montant": TPU_ADJO * 30 // 100, "apres": TPU_ADJO * 40 // 100, "base": "LPF Art. 121",
+                  "texte": "30 % des droits si la déclaration est régularisée dans les 15 jours d'une mise en demeure, 40 % ensuite",
+                  "droits": "TPU 2025 du dossier : %s F" % f(TPU_ADJO)}},
+    {"dossier": "Menuiserie Togblé", "dossierId": "togble", "etat": "Acompte d'IS n° 4", "periode": "2026", "periodicite": "4 par an",
+     "date": "2026-10-31", "base": "Art. 114 CGI", "statut": "EN_RETARD", "montant": 65 * M,
+     "penalite": None, "sansPenalite": "le paquet tg-2026.4 ne publie pas la pénalité du retard d'un acompte : elle n'est pas chiffrée, et aucune action n'est proposée"},
+    {"dossier": "Pharmacie du Golfe", "dossierId": "golfe", "etat": "États financiers SMT", "periode": "exercice 2025", "periodicite": "annuelle",
+     "date": "2026-03-31", "base": "LPF Art. 56", "statut": "REJETEE", "acte": "déposés le 27/03/2026 par Fatou Adjovi ; rejetés le 11/12/2026 (avis de rejet de l'OTR)"},
+    {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "Retenues à la source sur prestations", "periode": "novembre 2026", "periodicite": "mensuelle",
+     "date": "2026-12-15", "base": "LPF Art. 99", "statut": "A_DEPOSER"},
+    {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "TVA", "periode": "novembre 2026", "periodicite": "mensuelle",
+     "date": None, "statut": "INDETERMINABLE", "motif": "le paquet tg-2026.4 ne publie pas encore la date de la TVA mensuelle (point « à confirmer » du référentiel)"},
+    {"dossier": "Boulangerie Tokoin", "dossierId": "tokoin", "etat": "Déclaration statistique et fiscale", "periode": "exercice 2026", "periodicite": "annuelle",
+     "date": None, "statut": "INDETERMINABLE", "motif": "les bornes de l'exercice 2026 ne sont pas saisies : c'est le premier exercice, et sa date d'ouverture manque (Bilan › Exercices)"},
+    {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "Acompte d'IS n° 1", "periode": "2027", "periodicite": "4 par an",
+     "date": "2027-01-31", "base": "Art. 114 CGI", "statut": "A_VENIR", "montant": 40 * M, "report": "aucun report déclaré par le paquet"},
+    {"dossier": "Menuiserie Togblé", "dossierId": "togble", "etat": "Acompte d'IS n° 1", "periode": "2027", "periodicite": "4 par an",
+     "date": "2027-01-31", "base": "Art. 114 CGI", "statut": "A_VENIR", "montant": 65 * M, "report": "aucun report déclaré par le paquet"},
+    {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "Déclaration statistique et fiscale", "periode": "exercice 2026", "periodicite": "annuelle",
+     "date": "2027-04-30", "base": "procédures fiscales du Togo, société : 30-04", "statut": "A_VENIR"},
+    {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "Déclaration statistique et fiscale", "periode": "exercice 2025", "periodicite": "annuelle",
+     "date": "2026-04-30", "base": "procédures fiscales du Togo, société : 30-04", "statut": "DEPOSEE", "acte": "déposée le 28/04/2026 par Kofi Santos ; accusé de réception de l'OTR"},
+]
+RANG = {"EN_RETARD": 0, "REJETEE": 1, "A_DEPOSER": 2, "INDETERMINABLE": 3, "A_VENIR": 4, "DEPOSEE": 5}
+for e in ECH:
+    if e["statut"] == "INDETERMINABLE" and (e["date"] or not e.get("motif")):
+        stop("INDETERMINABLE sans motif, ou avec une date : " + e["etat"])
+    if e["date"]:
+        e["jour"] = JOURS[J(e["date"]).weekday()]
+        e.setdefault("report", "aucun report déclaré par le paquet")
+    if e["statut"] == "EN_RETARD":
+        e["retard"] = jours(e["date"], AUJ.isoformat())
+        if not (e.get("penalite") or e.get("sansPenalite")):
+            stop("retard sans pénalité ni motif : " + e["etat"])
+    if e["statut"] == "A_VENIR" and e["date"] <= AUJ.isoformat():
+        stop("« à venir » déjà passé : " + e["etat"])
+    if e["statut"] == "A_DEPOSER" and e["date"] != AUJ.isoformat():
+        stop("« à déposer » hors du jour")
+if [RANG[e["statut"]] for e in ECH] != sorted(RANG[e["statut"]] for e in ECH):
+    stop("le calendrier n'est pas trié par urgence")
+if ECH[0]["retard"] != 259 or ECH[1]["retard"] != 45 or ECH[6]["jour"] != "dimanche":
+    stop("retards ou jour du 31/01/2027")
+if ECH[0]["penalite"]["montant"] != 28800 or ECH[0]["penalite"]["apres"] != 38400:
+    stop("pénalité de taxation d'office")
+ECHEANCES = {"calculeLe": "2026-12-15T06:00", "paquet": "tg-2026.4",
+             "calendrier": "section « Calendrier des échéances » du paquet, validée le 10/12/2026 par Me Afi Mensah, fiscaliste (exemple)", "lignes": ECH}
+
+# ───────────────────────── FE-078 : CR ↔ résultat comptable, CA ↔ liquidation ─────────────────────────
+ARTIC = {"dossier": "Ets Kossi Distribution", "exercice": 2025, "cr": {"xi": 200 * M, "xb": 16000 * M},
+         "ok": {"rc": 200 * M, "ca": 16000 * M, "source": "résultat fiscal 2025, calculé le 24/04/2026 sur la liasse validée (version 2)"},
+         "ecart": {"rc": 350 * M, "ca": 15400 * M, "source": "résultat fiscal 2025, calculé le 20/04/2026 sur la version 1 de la liasse ; la liasse a été revalidée le 24/04/2026 (version 2)"}}
+
+# ───────────────────────── FE-092 : les notes annexes publiées (STORY-559) ─────────────────────────
+import os
+from collections import Counter
+NOTES_SRC = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--notes=")), None) or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "bilan-service", "scripts", "referentiels", "sources", "notes-syscohada-2.2.json")
+with open(NOTES_SRC, encoding="utf-8") as fh:
+    BRUT = json.load(fh)
+MASSES = [["actif", "Actif", ["3A", "3B", "3C", "3D", "3E", "4", "5", "6", "7", "8", "8A", "9", "10", "11", "12"]],
+          ["passif", "Passif", ["13", "14", "15A", "15B", "16A", "17", "18", "19", "20"]],
+          ["resultat", "Résultat", ["21", "22", "23", "24", "25", "26", "27A", "27B", "28", "29", "30", "32", "33"]],
+          ["engagements", "Engagements", ["1", "16B", "16Bbis", "16C"]],
+          ["synthese", "Fiscal et synthèse", ["31", "34", "35"]]]
+NOTES = []
+for n in BRUT:
+    m = re.search(r"feuille « ([^»]+) »", n.get("source", ""))
+    NOTES.append({"code": n["note"], "titre": n["libelle"].split(" : ", 1)[1], "mode": n["mode"], "colonnes": n["colonnes"],
+                  "feuille": m.group(1).strip() if m else "NOTE " + n["note"]})
+NOTES.append({"code": "35", "titre": None, "mode": "NON_MODELISEE", "colonnes": [], "feuille": "NOTE 35"})
+if sorted(n["code"] for n in NOTES) != sorted(c for m in MASSES for c in m[2]) or len(NOTES) != 44:
+    stop("les masses ne couvrent pas exactement les 43 notes publiées et la 35")
+if Counter(n["mode"] for n in NOTES) != Counter({"VENTILATION": 16, "MIXTE": 14, "TRAME": 13, "NON_MODELISEE": 1}):
+    stop("décompte des notes")
+
+
+def var(a, b):
+    if not b:
+        return None
+    x = (a - b) * 1000 / b                      # arrondi au dixième, la moitié vers le haut (6,25 -> 6,3)
+    return (1 if x >= 0 else -1) * int(abs(x) + 0.5) / 10
+
+
+DETAIL = {
+    "11": {"lignes": [["Banques (521)", 610 * M, 560 * M], ["Caisse (571)", 240 * M, 240 * M]], "poste": ["BS", "Banques, chèques postaux, caisse et assimilés", 850 * M]},
+    "7": {"lignes": [["Clients (411)", 410 * M, 690 * M], ["Clients, factures à établir (4181)", 20 * M, 0]], "poste": ["BI", "Clients", 430 * M],
+          "aCompleter": "l'antériorité des créances (à un an au plus, de un à deux ans, à plus de deux ans) : aucune balance ne la connaît",
+          "ecart": {"texte": "le compte 4181 « Clients, factures à établir » (20 000 F) n'est ventilé dans aucune ligne de la note"}},
+}
+for k, v in DETAIL.items():
+    tn = sum(l[1] for l in v["lignes"])
+    tn1 = sum(l[2] for l in v["lignes"])
+    v["total"] = [tn, tn1, var(tn, tn1)]
+    v["lignes"] = [l + [var(l[1], l[2])] for l in v["lignes"]]
+    if tn != v["poste"][2]:
+        stop("la note %s ne rejoint pas son poste" % k)
+E7 = DETAIL["7"]["ecart"]
+E7["lignes"] = DETAIL["7"]["lignes"][:1]
+E7["total"] = [E7["lignes"][0][1], E7["lignes"][0][2], var(E7["lignes"][0][1], E7["lignes"][0][2])]
+E7["ecart"] = DETAIL["7"]["poste"][2] - E7["total"][0]
+if E7["ecart"] != 20 * M:
+    stop("écart de la note 7")
+NOTESD = {"paquet": "syscohada-revise-2.4", "masses": MASSES, "notes": NOTES, "detail": DETAIL}
+
+# ───────────────────────── FE-113 : implantations, redevables, mandats (362, 563, 567, 569) ─────────────────────────
+IMPL = {"dossier": "Ets Kossi Distribution",
+        "implantations": [{"pays": "Togo", "role": "siège", "identifiant": "NIF 1000745307", "depuis": "2016-03-01", "etat": "ACTIVE"},
+                          {"pays": "Bénin", "role": "dépôt de Cotonou", "identifiant": "IFU 3201910456782", "depuis": "2024-02-01", "etat": "CLOTUREE", "cloture": ["2025-06-30", "Awa Diallo"]}],
+        "redevables": [{"id": "ent", "nom": "Ets Kossi Distribution", "qualite": "l'entreprise", "entreprise": True},
+                       {"id": "komlan", "nom": "Komlan Kossi", "qualite": "gérant", "mandat": ["2026-11-12", "Awa Diallo"],
+                        "rattachement": {"etat": "ACTIF", "propose": ["2026-11-13", "Awa Diallo"], "accepte": ["2026-11-14", "Komlan Kossi"]}},
+                       {"id": "kodjo", "nom": "Kodjo Kossi", "qualite": "associé", "mandat": ["2026-11-12", "Awa Diallo"], "rattachement": None},
+                       {"id": "afi", "nom": "Afi Kossi", "qualite": "associée", "mandat": None, "constitue": ["2026-12-05", "Kofi Santos"], "rattachement": None}],
+        "invitations": [{"nom": "Komlan Kossi", "etat": "COMPTE_OUVERT", "invite": ["2026-11-13", "Awa Diallo"], "rappel": None},
+                        {"nom": "Afi Kossi", "etat": "INVITE", "invite": ["2026-12-05", "Kofi Santos"], "rappel": ["2026-12-12", "Kofi Santos"]},
+                        {"nom": "Kodjo Kossi", "etat": "NON_ABOUTIE", "invite": ["2026-11-02", "Awa Diallo"], "rappel": ["2026-11-09", "Awa Diallo"]}]}
+
+# ───────────────────────── FE-114 : la base de rémunération d'une période (STORY-345) ─────────────────────────
+BASE_V3 = [["Komlan Kossi", "Dirigeant", 400 * M], ["Afi Kossi", "Associée", 150 * M], ["Yawo Amegee", "Salarié", 120 * M]]
+BASE_V4 = [["Komlan Kossi", "Dirigeant", 400 * M], ["Afi Kossi", "Associée", 180 * M], ["Yawo Amegee", "Salarié", 120 * M]]
+MIENNE = [["Komlan Kossi", "Dirigeant", 400 * M], ["Afi Kossi", "Associée", 150 * M], ["Yawo Amegee", "Salarié", 125 * M]]
+
+
+def totaux(b):
+    t = {}
+    for l in b:
+        t[l[1]] = t.get(l[1], 0) + l[2]
+    return {"total": sum(l[2] for l in b), "parType": [[k, v] for k, v in t.items()]}
+
+
+REMU = {"dossier": "Ets Kossi Distribution", "periode": "novembre 2026",
+        "proposes": [["Komlan Kossi", "gérant, mandat attesté"], ["Kodjo Kossi", "associé, mandat attesté"], ["Afi Kossi", "associée, mandat à attester"]],
+        "versions": [[1, "2026-11-05", "Kofi Santos"], [2, "2026-11-20", "Kofi Santos"], [3, "2026-12-05", "Kofi Santos"]],
+        "base": BASE_V3, "totaux": totaux(BASE_V3), "mienne": MIENNE, "totauxMienne": totaux(MIENNE),
+        "concurrente": {"version": 4, "le": "2026-12-15T10:32", "par": "Awa Diallo", "base": BASE_V4, "totaux": totaux(BASE_V4)}}
+if REMU["totaux"]["total"] != 670 * M or REMU["concurrente"]["totaux"]["total"] != 700 * M:
+    stop("totaux de la base de rémunération")
+
+# ───────────────────────── FE-115 : les rôles du cabinet (166, 167, 365, 902 ; 1278) ─────────────────────────
+PERMS = [["fiscalite:declaration:preparer", "Préparer une déclaration", "Fiscalité"], ["fiscalite:declaration:valider", "Valider une déclaration", "Fiscalité"],
+         ["fiscalite:declaration:deposer", "Déposer une déclaration", "Fiscalité"], ["comptabilite:ecriture:saisir", "Saisir des écritures", "Comptabilité"],
+         ["comptabilite:ecriture:valider", "Valider des écritures", "Comptabilité"], ["comptabilite:periode:cloturer", "Clôturer une période", "Comptabilité"],
+         ["missions:mission:preparer", "Préparer une mission", "Missions"], ["missions:facture:emettre", "Émettre une facture d'honoraires", "Missions"],
+         ["facturation:facture:emettre", "Émettre une facture client", "Facturation"]]
+NON_SOUSCRITS = {"Facturation": "le cabinet n'a pas souscrit le module Facturation"}
+ROLES = [{"id": "CAB_ASSOCIE", "nom": "Associé", "publie": True, "perms": [p[0] for p in PERMS if p[2] != "Facturation"],
+          "cumul": "prépare, valide et dépose la même déclaration"},
+         {"id": "CAB_COLLABORATEUR", "nom": "Collaborateur", "publie": True, "perms": ["fiscalite:declaration:preparer", "comptabilite:ecriture:saisir", "missions:mission:preparer"],
+          "surcharge": {"ajouts": ["comptabilite:ecriture:valider"], "retraits": [], "le": "2026-12-02", "par": "Awa Diallo"}},
+         {"id": "chef-mission", "nom": "Chef de mission", "publie": False, "compose": ["2026-12-02", "Awa Diallo"],
+          "perms": ["fiscalite:declaration:preparer", "fiscalite:declaration:valider", "comptabilite:ecriture:saisir", "comptabilite:ecriture:valider", "comptabilite:periode:cloturer", "missions:mission:preparer"],
+          "cumul": "saisit et valide les mêmes écritures"}]
+MEMBRES = [{"nom": "Awa Diallo", "acces": "admin", "role": "CAB_ASSOCIE", "source": "par défaut : administrateur sans rôle métier"},
+           {"nom": "Kofi Santos", "acces": "user", "role": "chef-mission", "source": "attribué le 02/12/2026 par Awa Diallo"},
+           {"nom": "Mariam Bello", "acces": "user", "role": "CAB_COLLABORATEUR", "source": "par défaut : invitée"},
+           {"nom": "Emmanuel Koffi", "acces": "admin", "role": "CAB_ASSOCIE", "source": "attribué le 20/11/2026 par Awa Diallo"},
+           {"nom": "Fatou Adjovi", "acces": "user", "role": "CAB_COLLABORATEUR", "source": "par défaut"}]
+for r in ROLES:
+    r["porteurs"] = [m["nom"] for m in MEMBRES if m["role"] == r["id"]]
+    if len(r["perms"]) > 44:
+        stop("borne du jeton")
+RLS = {"perms": PERMS, "nonSouscrits": NON_SOUSCRITS, "roles": ROLES, "membres": MEMBRES, "borne": 44}
+
+# ───────────────────────── FE-190 : « Rédiger avec l'assistant » (STORY-1268, STORY-1272) ─────────────────────────
+REDAC = {
+    "relance": {"titre": "Relance d'honoraires", "dossier": "Ets Kossi Distribution", "pour": "Komlan Kossi, gérant",
+                "phrases": [["Monsieur, trois factures d'honoraires restent à régler à ce jour, pour un total de 250 900 F.", "factures HON-2026-000011, 000012 et 000014 ; reste dû servi par Mission et factures"],
+                            ["La facture HON-2026-000011 (suivi de septembre, 100 300 F) est échue depuis le 01/10/2026, et il reste 50 300 F sur la facture HON-2026-000012, échue le 31/10/2026.", "factures HON-2026-000011 et HON-2026-000012"],
+                            ["Nos honoraires sont payables à 30 jours, comme le prévoit la lettre de mission signée le 09/02/2026.", "lettre de mission M-KOSSI, signée le 09/02/2026"],
+                            ["Nous savons que la fin d'année est chargée pour un distributeur.", None],
+                            ["Vous pouvez régler par PI-SPI ou Mobile Money, depuis le lien de la facture.", "réglages de facturation du cabinet"]],
+                "repli": [["Monsieur, les factures suivantes restent à régler : HON-2026-000011 (100 300 F), HON-2026-000012 (reste 50 300 F), HON-2026-000014 (100 300 F).", "factures du dossier"],
+                          ["Total restant dû : 250 900 F.", "reste dû servi par Mission et factures"],
+                          ["Conditions de paiement : 30 jours (lettre de mission signée le 09/02/2026).", "lettre de mission M-KOSSI"]],
+                "range": "Mission et factures › Relances"},
+    "lettre": {"titre": "Lettre de mission (renouvellement)", "dossier": "Ets Kossi Distribution", "pour": "Komlan Kossi, gérant",
+               "phrases": [["Notre mission couvre la tenue de votre comptabilité, vos déclarations fiscales de la période et les états financiers de l'exercice.", "mission M-KOSSI, périmètre"],
+                           ["Elle est renouvelée pour douze mois à compter du 01/03/2027.", "mission M-KOSSI : effet le 01/03/2026, durée 12 mois"],
+                           ["Le suivi comptable mensuel est facturé 85 000 F hors taxes par mois.", "catalogue du cabinet, prestation P02"],
+                           ["Nous serons aussi à vos côtés pour développer votre entreprise.", None]],
+               "repli": [["Périmètre : tenue de la comptabilité, déclarations fiscales de la période, états financiers de l'exercice.", "mission M-KOSSI"],
+                         ["Durée : 12 mois à compter du 01/03/2027.", "mission M-KOSSI"],
+                         ["Honoraires : suivi comptable mensuel, 85 000 F HT par mois.", "catalogue, P02"]],
+               "range": "Mission et factures › Lettre de mission (brouillon)"},
+    "otr": {"titre": "Réponse à la notification de redressement", "dossier": "Ets Kossi Distribution", "pour": "le service de vérification de l'OTR",
+            "phrases": [["Nous accusons réception de la notification de redressement du 27/11/2026 et y répondons dans le délai de 45 jours.", "LPF Art. 205"],
+                        ["Le chef n° 2 porte sur l'exercice 2022 : le droit de reprise de l'administration est prescrit depuis le 31/12/2025.", "LPF Art. 316"],
+                        ["La majoration de 80 % suppose une dissimulation, que la notification n'établit pas.", "LPF Art. 120"],
+                        ["La rémunération du gérant correspond à un travail effectif et n'est pas excessive au regard du service rendu.", "CGI Art. 99 c) ; PV de l'assemblée du 30/06/2024"],
+                        ["Notre client a toujours fait preuve de bonne foi.", None]],
+            "repli": [["Objet : réponse à la notification de redressement du 27/11/2026 (délai : LPF Art. 205).", "LPF Art. 205"],
+                      ["Chef n° 2, exercice 2022 : prescrit (LPF Art. 316).", "LPF Art. 316"],
+                      ["Majoration de 80 % : dissimulation non établie (LPF Art. 120).", "LPF Art. 120"]],
+            "range": "Atelier › Impôts et taxes › Contrôle fiscal"}}
+for k, v in REDAC.items():
+    for ph in v["repli"]:
+        if not ph[1]:
+            stop("le repli sans modèle de langage n'écrit que des phrases sourcées : " + k)
+
+# ───────────────────────── FE-193 : préparer un contrôle fiscal (STORY-1276) ─────────────────────────
+# Délais : referentiels/procedure-controle-fiscal-togo.json (LPF Art. 205, 227, 233, 316).
+NOTIF = "2026-11-27"
+REPONSE = (J(NOTIF) + dt.timedelta(days=45)).isoformat()
+if REPONSE != "2027-01-11":
+    stop("délai de réponse de 45 jours")
+CH = [{"n": 1, "exercice": 2024, "objet": "Rémunération du gérant jugée excessive : réintégration de 1 800 000 F", "droits": 486 * M},
+      {"n": 2, "exercice": 2022, "objet": "Charges non justifiées : réintégration de 650 000 F", "droits": 175500}]
+for c in CH:
+    c["majoration"] = c["droits"] * 80 // 100
+TOTAL = sum(c["droits"] + c["majoration"] for c in CH)
+if TOTAL != 1190700:
+    stop("total de la notification")
+CONTROLE = {"dossier": "Ets Kossi Distribution", "forme": "vérification de comptabilité", "regime": "système normal",
+            "exercices": "2023, 2024 et 2025", "impots": "IS, TVA, retenues à la source",
+            "etapes": [["Avis de vérification reçu", "2026-06-15", "déposé au dossier par Awa Diallo", "LPF Art. 227"],
+                       ["Intervention sur place", "2026-06-22", "7 jours au moins après l'avis : respecté", "LPF Art. 227"],
+                       ["Fin de l'intervention", "2026-10-30", "6 mois au plus au système normal : respecté", "LPF Art. 233"],
+                       ["Notification de redressement reçue", NOTIF, "saisie le 28/11/2026 par Awa Diallo", "LPF Art. 205"]],
+            "reponse": REPONSE, "restant": jours(AUJ.isoformat(), REPONSE),
+            "chefs": CH, "total": TOTAL,
+            "reperes": [{"chef": 2, "texte": "Le chef n° 2 porte sur 2022. Le droit de reprise de l'IS 2022 s'est éteint le 31/12/2025, fin de la troisième année qui suit.", "base": "LPF Art. 316",
+                         "montant": CH[1]["droits"] + CH[1]["majoration"], "origine": "REGLE", "regle": "CF-03"},
+                        {"chef": 1, "texte": "La majoration de 80 % est celle de la dissimulation ; la notification ne qualifie aucun fait de dissimulation pour le chef n° 1.", "base": "LPF Art. 120",
+                         "montant": CH[0]["majoration"], "origine": "REGLE", "regle": "CF-07"}],
+            "justif": [{"chef": 1, "point": "Travail effectif et rémunération non excessive du gérant", "base": "CGI Art. 99 c)",
+                        "pieces": [["PV de l'assemblée du 30/06/2024 fixant la rémunération", True], ["bulletins de 2024 et déclarations des retenues", True], ["contrat de gérance et fiche de fonctions", False]],
+                        "origine": "MODELE", "confiance": 0.82},
+                       {"chef": 2, "point": "Prescription du droit de reprise pour 2022", "base": "LPF Art. 316", "pieces": [["notification du 27/11/2026", True]], "origine": "REGLE", "regle": "CF-03"},
+                       {"chef": None, "point": "Charges déductibles : les conditions générales", "base": "CGI Art. 98", "pieces": [["grand livre 2024", True], ["factures des charges retenues", True]], "origine": "REGLE", "regle": "CF-01"}],
+            "avis": {"recu": "2026-06-15", "intervention": "2026-06-22",
+                     "checklist": [["Exercices et impôts vérifiés mentionnés", True, "LPF Art. 227"], ["Mention du droit de se faire assister d'un conseil", True, "LPF Art. 227 : nullité si elle manque"],
+                                   ["Charte du contribuable vérifié jointe", False, "LPF Art. 227 ; absente du scan déposé : à demander à l'OTR"]]}}
+if CONTROLE["restant"] != 27:
+    stop("jours restants avant la réponse")
+
+# ───────────────────────── FE-052 : optimisation fiscale légale (096, 097, 1277) ─────────────────────────
+IS_TAUX, MFP_TAUX = 27, 1
+
+
+def impot(resultat, ca_n1):
+    r = resultat // 1000 * 1000                    # Art. 113 CGI : la fraction inférieure à 1 000 F est négligée
+    is_ = r * IS_TAUX // 100
+    mfp = max(ca_n1 * MFP_TAUX // 100, 20 * M)     # Art. 120 CGI : 1 % du CA HT du dernier exercice clos, 20 000 F au moins
+    return {"is": is_, "mfp": mfp, "du": max(is_, mfp), "plancher": is_ < mfp}
+
+
+PREVU, CA25 = 1400 * M, 16000 * M
+LEVIERS = [{"id": "L1", "titre": "Provision pour la créance de la Boulangerie du Port (310 000 F, impayée depuis le 30/04/2026, deux relances)", "deduction": 310 * M,
+            "base": "CGI Art. 102", "condition": "perte nettement précisée, constatée en comptabilité en 2026, portée au relevé des provisions", "origine": "MODELE", "confiance": 0.78},
+           {"id": "L2", "titre": "Six étagères de magasin à 85 000 F HT l'unité, passées en charge plutôt qu'amorties", "deduction": 408 * M,
+            "base": "CGI Art. 100", "condition": "valeur unitaire hors taxes de 100 000 F au plus", "origine": "REGLE", "regle": "O-02"},
+           {"id": "L3", "titre": "Amortissement dégressif du camion neuf acheté le 01/07/2026", "deduction": 420 * M,
+            "base": "CGI Art. 100", "condition": "matériel neuf ; le taux dégressif est celui du paquet", "origine": "REGLE", "regle": "O-03"}]
+SANS_LEVIER = impot(PREVU, CA25)
+for l in LEVIERS:
+    l["impact"] = SANS_LEVIER["du"] - impot(PREVU - l["deduction"], CA25)["du"]
+SCEN = [{"id": "S1", "nom": "Provision et étagères", "leviers": ["L1", "L2"], "par": ["2026-12-14", "Awa Diallo"]},
+        {"id": "S2", "nom": "Les trois leviers", "leviers": ["L1", "L2", "L3"], "par": ["2026-12-14", "Awa Diallo"]}]
+for sc in SCEN:
+    ded = sum(l["deduction"] for l in LEVIERS if l["id"] in sc["leviers"])
+    sc["deduction"] = ded
+    sc["resultat"] = PREVU - ded
+    sc.update(impot(PREVU - ded, CA25))
+    sc["gain"] = SANS_LEVIER["du"] - sc["du"]
+if [l["impact"] for l in LEVIERS] != [83700, 110160, 113400] or SCEN[0]["du"] != 184140 or SCEN[1]["du"] != 160 * M or not SCEN[1]["plancher"]:
+    stop("impacts des leviers ou plancher du minimum forfaitaire")
+OPTIM = {"dossier": "Ets Kossi Distribution", "exercice": 2026, "prevu": PREVU, "sans": SANS_LEVIER, "ca25": CA25, "leviers": LEVIERS, "scenarios": SCEN,
+         "depose2025": {"is": 97200, "mfp": 160 * M, "du": 160 * M},
+         "calcul": "fiscal-service, paquet tg-2026.4", "calculeLe": "2026-12-15T09:10"}
+if impot(360 * M, CA25)["is"] != OPTIM["depose2025"]["is"]:
+    stop("IS 2025 de Kossi")
+
+# ───────────────────────── FE-182 : score de santé du dossier (STORY-1273) ─────────────────────────
+VARS = [["depots", "Dépôts et paiements à l'heure (12 derniers mois)"], ["pieces", "Pièces reçues avant la clôture du mois"], ["treso", "Trésorerie prévue à 13 semaines"],
+        ["creances", "Créances clients de plus de 90 jours"], ["rappro", "Rapprochement bancaire à jour"]]
+SANTE = [{"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "points": {"depots": [20, "tous à l'heure"], "pieces": [14, "3 mois sur 12 en retard"], "treso": [20, "jamais sous zéro"], "creances": [16, "aucune de plus de 90 jours ; une de plus de 60"], "rappro": [8, "Orabank non rapproché depuis octobre"]}},
+         {"dossier": "Pharmacie du Golfe", "dossierId": "golfe", "points": {"depots": [12, "états SMT 2025 rejetés le 11/12/2026"], "pieces": [16, "2 mois sur 12 en retard"], "treso": [12, "à surveiller (T-03)"], "creances": [14, "2 créances de plus de 90 jours"], "rappro": [10, "Ecobank rapproché jusqu'à septembre"]}},
+         {"dossier": "Menuiserie Togblé", "dossierId": "togble", "points": {"depots": [10, "acompte du 31/10/2026 non payé"], "pieces": [12, "4 mois sur 12 en retard"], "treso": [0, "passe sous zéro le 18/01/2027 (T-02)"], "creances": [4, "2 140 000 F sur trois clients (C-05)"], "rappro": [15, "à jour à fin octobre"]}},
+         {"dossier": "Boutique Adjo", "dossierId": "adjo", "points": {"depots": [0, "états SMT 2025 non déposés"], "pieces": [10, "5 mois sur 12 en retard"], "treso": [0, "passe sous zéro le 28/12/2026 (T-02)"], "creances": [15, "1 créance de plus de 90 jours"], "rappro": [10, "Moov Money rapproché jusqu'à septembre"]}}]
+for s_ in SANTE:
+    if set(s_["points"]) != set(v[0] for v in VARS):
+        stop("variables hors de la liste fermée : " + s_["dossier"])
+    s_["score"] = sum(p[0] for p in s_["points"].values())
+if [s_["score"] for s_ in SANTE] != [78, 64, 41, 35]:
+    stop("scores de santé")
+SANTED = {"regle": "sante-dossier@0 (règle v0 ; un modèle viendra sous le même contrat)", "max": 20, "vars": VARS, "dossiers": SANTE,
+          "sans": [["Boulangerie Tokoin", "moins de 12 mois d'historique : le score se calcule après le premier exercice"], ["Mutuelle d'Épargne Bè", "système financier décentralisé : hors du champ de ce score"]],
+          "calculeLe": "2026-12-15T06:40"}
+
+
 DATA = {"auj": AUJ.isoformat(), "cabinet": CAB, "avalider": {"total": len(PROPS), "items": PROPS, "motifs": MOTIFS},
-        "treso": TRESO, "sansPrevision": SANS, "mesure": MESURE, "courrier": COURRIER, "clair": CLAIR, "reperes": REPERES, "paquet": PAQUET}
+        "treso": TRESO, "sansPrevision": SANS, "mesure": MESURE, "courrier": COURRIER, "clair": CLAIR, "reperes": REPERES, "paquet": PAQUET,
+        "echeances": ECHEANCES, "artic": ARTIC, "notes": NOTESD, "impl": IMPL, "remu": REMU, "roles": RLS, "redac": REDAC,
+        "controle": CONTROLE, "optim": OPTIM, "sante": SANTED}
 
 out = json.dumps(DATA, ensure_ascii=False, separators=(",", ":"))
 if "--ecrire" in sys.argv:
