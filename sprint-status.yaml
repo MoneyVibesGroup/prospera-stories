@@ -255,6 +255,14 @@ reserved_ranges:
     note: >-
       Fiche écrite avant le code le 2026-12-16. D-1236-1 → 6 ; Q-PO-1236-1 → 6, défauts appliqués. → B le droit
       jours-feries:publier (auth, catalogue, BFF) ; → A FE-094 lit echeanceOuvrable, écran de la console des jours fériés.
+  - range: "STORY-1237"
+    status: "ready-for-dev"
+    owner: "Groupe C, lot 9 n° 15 (EPIC-285, 5 pts, R3) — liasse SYCEBNL figée et versionnée, exportée en PDF et XLSX : gel commun (valider, rouvrir, version N+1), paquet d'états scellé dans la liasse (LiasseDto.etatsEbnl), système épinglé par le gel, colonnes cumulées du tableau emplois-ressources lues sur la liasse N-1 figée (cumulsDepuis), sections SYCEBNL de l'export (art. 6, tableau emplois-ressources, réconciliation)"
+    source_doc: "prospera-stories/stories/STORY-1237.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      Fiche écrite avant le code le 2026-12-16. D-1237-1 → 7 ; Q-PO-1237-1 → 4, défauts appliqués. → A (FE-180, porté
+      par C) : etatsEbnl, cumulsDepuis.
   - range: "STORY-1265"
     status: "done"
     owner: "Groupe C, lot 9 n° 7 (EPIC-266, 3 pts, R4) — les exigences des banques publiées par la console : bilan-service sert la route de AP-50 (brouillon, publication datée et sourcée, différences, relecture) sous /api/v1/admin/referentiels/exigences-bancaires-uemoa ; le dossier lit la version en vigueur par le port de STORY-1085"
