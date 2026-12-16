@@ -984,6 +984,22 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-16 — FE-189 : SYCEBNL (2) à l'écran (budget, bailleurs, contributions en nature).** Maquette validée par
+  Claude (groupe C) par délégation de l'utilisateur, le 16/12/2026 (#1469, Artifact `1797394789-1578`). **Choix par défaut
+  appliqués, à trancher par Fable** (fiche `frontend-stories/FE-189.md`) :
+  **Q-PO-189-1** — une ligne budgétaire déclare ses comptes (racines du plan SYCEBNL) ; un compte ne porte qu'une ligne ; le
+  poste du tableau emplois-ressources s'en déduit. **Q-PO-189-2** — projet : sans budget, ou une ligne décaissée sans
+  budget, note 24 « à compléter » et liasse non figeable (art. 4) ; association : sans budget, note 35 « sans objet »,
+  liasse validable. **Q-PO-189-3** — un dépassement se montre tel quel (crédit disponible négatif), ne bloque rien,
+  s'explique en note annexe. **Q-PO-189-4** — engagements = contrats et bons de commande saisis par le cabinet + solde
+  créditeur des fournisseurs lu dans la balance (formule du guide). **Q-PO-189-5** — comptes sans suffixe dans un projet
+  suivi par bailleur : avertissement et colonne « Non affecté » du combiné, jamais de répartition automatique.
+  **Q-PO-189-6** — contreparties de classe 9 : mise à disposition 901 / 910 (application 20 du guide), prestation
+  902 / 911, bénévolat 904 / 914 ; 86 et 87 ne les portent pas. **Q-PO-189-7** — SMIG horaire 302,89 F (52 500 F,
+  arrêté n° 3790/MFPTDS/DGT, ÷ 173,33 h, tel que le paquet) ; durée légale non relue : « base horaire à confirmer ».
+  **Q-PO-189-8** — l'onglet « Contributions en nature » existe aussi pour un projet (mêmes routes, notes annexes du
+  projet). **Q-PO-189-9** — registre : cocher la case alors qu'une adresse est saisie ne l'efface pas ; l'erreur demande
+  de choisir (`422 ECRITURE_DONATEUR_INVALIDE`).
 - **❓ 2026-12-16 — STORY-1236 : obligations fiscales des EBNL et report des échéances.** **Choix par défaut
   appliqués** : **Q-PO-1236-1** — pas de paquet fiscal `fiscal-tg-ebnl` en 1.0 : une route de lecture et un référentiel
   sourcé (extraits mot pour mot du LPF) dans fiscal-service. **Q-PO-1236-2** — IS, TVA et taxe professionnelle des EBNL
