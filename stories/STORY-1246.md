@@ -144,7 +144,7 @@ Routes servies par `prospera-ia-service` (cliché `openapi.json`), toutes sous l
 ## Livraison (15 → 16/12)
 
 - **PR** : plateforme **#60** (dev `287ff86`, étiquette annotée `contrats-ia-v2`) ; prospera-ia-service **#2**
-  (dev `def6b1d`) ; annonce et fiche : stories #1454 ; clôture : stories @@DOCS@@.
+  (dev `def6b1d`) ; annonce et fiche : stories #1454 ; clôture : stories #1462.
 - **Preuves locales en Node 24** (sans CI GitHub) : plateforme 977/977, typecheck 0 ; ia-service jest 178/178
   hors Docker (35 sautés ; suite de contrat rendue robuste à la charge : délai de 30 s), build 0, tsc 0, lint des fichiers touchés 0 ; **mutation 19/19** (15
   au premier passage ; les 4 survivants, dont un introuvable, sont tués par `chaine.spec.ts`, `relais.spec.ts` et
