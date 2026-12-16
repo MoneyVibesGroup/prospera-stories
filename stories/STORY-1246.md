@@ -108,22 +108,28 @@ Routes servies par `prospera-ia-service` (cliché `openapi.json`), toutes sous l
   l'instance (1248), qui croise modules installés et packs.
 - **D-1246-4** — La garde de l'état publié (`IA_NOT_ENTITLED`, D-1245-1) passe à **1248** : elle exige le
   consommateur de l'état publié, dont le catalogue de l'instance se dérive aussi. Les codes restent fermés.
+  - Arbitrage du PO (16/12) : CONFIRME, sous condition : la garde `IA_NOT_ENTITLED` est un AC bloquant de 1248 ; aucune capacité métier ne fusionne avant elle. Point 1.
 - **D-1246-5** — Le « module d'essai » du « Fini quand » est la capacité `essai/parite@1` (N0, `NON_ENGAGEANT`, règle
   citée), servie **seulement** si `IA_CAPACITE_ESSAI=ACTIVE` (fermé, défaut `INACTIVE`) : la suite de contrat par HTTP
   et les clients de D et A s'y essaient. Aucune capacité métier ici (1248 et suivantes).
+  - Arbitrage du PO (16/12) : CONFIRME, avec un ajout à la fiche 1269 : refuser le montage si `IA_CAPACITE_ESSAI=ACTIVE` hors développement et recette. Point 3.
 - **D-1246-6** — Les droits : la fiche de capacité déclare `droitRequis` ; sans lui, la demande est refusée
   (`ROLE_NON_AUTORISE`, rendu `404`) et la proposition n'apparaît ni dans la file ni en lecture (AD-11 : droits à
   l'entrée et à la sortie). `registre/verification` exige `ia:registre:lire`.
+  - Arbitrage du PO (16/12) : CONFIRME, avec deux ajouts. (1) `ia:registre:lire` va à l'associé du cabinet et au DG du distributeur (règle de D-1131-5), pas à `DIST_ADMIN`. (2) FE-181 AC-6 attend que le serveur limite la file aux dossiers du collaborateur : si le code ne le fait pas, c'est un AC de 1248, à livrer avant la gate e2e de FE-181. Point 4.
 - **D-1246-7** — Registre : base `MONGODB_BASE_REGISTRE` (défaut `ia_service_audit`), une chaîne par organisation
   (`rang` unique ; genèse = 64 zéros). L'ajout seul tient par le code et par une règle neuve du balayage
   (`registre-en-ajout-seul`) ; la protection par un **rôle MongoDB** vient avec le gabarit d'instance (1269) ; le
   chiffrement par champ et la clé par organisation, avec la première donnée personnelle au registre (aucune ici :
   références et codes seulement).
+  - Arbitrage du PO (16/12) : CONFIRME, sous condition : aucune donnée personnelle n'entre au registre sans chiffrement ; la première capacité qui en porte l'a en AC bloquant. La protection par rôle MongoDB reste en 1269. Point 5.
 - **D-1246-8** — Le contexte brut (valeurs des `donnees`) vit dans `contextes` de la base du registre ; la purge
   retire les valeurs et garde le document (aucune suppression). Défaut : 7 jours (`ia.retention_contexte_brut_jours`).
+  - Arbitrage du PO (16/12) : CONFIRME (7 jours, valeur provisoire : calibrage et validation juridique de la durée de conservation) ; la purge de tout contexte brut à 7 jours est gardée. CHANGE : le nom canonique est celui de `prd.md`, `ia.registre.contexte_brut_jours` ; `ia.retention_contexte_brut_jours` et `IA_REGISTRE_CONTEXTE_BRUT_JOURS` sont des alias. Point 6.
 - **D-1246-9** — Paramètres de l'annexe D en configuration, avec leur défaut, jusqu'au registre des paramètres
   (`ia:parametre:regler`) : `IA_PROPOSITION_EXPIRATION_JOURS` (IA-P01, 30), `IA_PROPOSITION_GRACE_S` (300),
   `IA_REPONSE_DELAI_MAX_MS` (10 000, `ia.delai_reponse_max_s`), `IA_REGISTRE_CONTEXTE_BRUT_JOURS` (7).
+  - Arbitrage du PO (16/12) : CONFIRME (30 j, grâce 300 s, plafond 10 s : valeurs provisoires). CHANGE : noms canoniques de `prd.md` `ia.proposition.expiration_jours`, `ia.reponse.delai_max_s`, `ia.registre.contexte_brut_jours` ; `IA_PROPOSITION_EXPIRATION_JOURS`, `IA_PROPOSITION_GRACE_S`, `IA_REPONSE_DELAI_MAX_MS`, `ia.delai_reponse_max_s`, `IA_REGISTRE_CONTEXTE_BRUT_JOURS` sont des alias. Point 6.
 - **D-1246-10** — Les travaux (expiration, relais de la boîte d'envoi, purge) sont des **job schedulers BullMQ** à clé
   fixe (AD-37), dans le même processus ; les deux rôles d'AD-50 viennent avec le premier calcul lourd (1274). Redis
   entre dans la pile.
@@ -134,12 +140,15 @@ Routes servies par `prospera-ia-service` (cliché `openapi.json`), toutes sous l
   le journal ; le consommateur relit le statut par `GET`.
 - **D-1246-13** — `AUTO` et `AUTO_SOUS_MANDAT` sont refusés sur une capacité `JURIDIQUE_OU_FINANCIER`
   (`TYPE_NON_AUTONOMISABLE`) : la première moitié d'AD-6 ; mandat et types d'action en 1247 et 1281.
+  - Arbitrage du PO (16/12) : CONFIRME. Point 7.
 - **D-1246-14** — `NON_SOURCEE` (une `ANALYSE` sans source n'est pas rendue) vient avec la provenance obligatoire
   (1247) ; `masquee` est au contrat dès `@1`.
+  - Arbitrage du PO (16/12) : CONFIRME, sous condition : aucune capacité de famille `ANALYSE` n'est servie avant 1247. Point 8.
 - **D-1246-15** — La file « à valider » : `PROPOSEE`, `expireLe` à venir, triée par `expireLe` puis `id`, `limite` ≤ 100
   (défaut 50), curseur `apres` ; elle rend `total` (même filtre). Le geste de décision appartient au module
   consommateur de la proposition (`vocabulaire`, `capacite`, `objetRef` disent lequel) : `ia` n'a pas de route de
   décision (AD-41).
+  - Arbitrage du PO (16/12) : CONFIRME ; aucun tri par montant ou par dossier en 1.0. Point 9.
 
 ## Livraison (15 → 16/12)
 
