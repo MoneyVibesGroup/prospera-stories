@@ -1,6 +1,6 @@
 # STORY-1268 : La passerelle de langage — compatible OpenAI, masquée, journalisée avant l'envoi, fermée en cas d'échec
 
-Status: in-progress (2026-12-16) — lot 9 de B, n° 3 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 3 ;
+Status: done (2026-12-16) — lot 9 de B, n° 3 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 3 ;
 identifiant réservé par le plan).
 
 **Épic :** EPIC-255 (passerelle de langage, modèle ouvert hébergé, `llama-server`) · FR-33, FR-34, FR-183 · spine de
@@ -119,6 +119,24 @@ est une configuration, jamais du code.
   `TRANSFERT_NON_DECLARE` (1270) ; `SANTE_HORS_INSTANCE`, détecteur de santé implicite, contrôle des chiffres et des
   citations d'AD-26 (1247) ; `llama-server` et inspection du trafic de l'instance (1269).
 
-## Livraison
+## Livraison (16/12)
 
-(à compléter à la fin)
+- **PR** : plateforme **#61** (dev `057c4b8`, étiquette annotée `contrats-ia-v3`) ; prospera-ia-service **#3**
+  (dev `a7bad9f`) ; annonce et fiche : stories #1466 ; clôture : branche stories `docs-1268-fin`.
+- **Preuves locales en Node 24** (sans CI GitHub) : plateforme 980/980 (dont `contrats-ia` 17/17), typecheck 0,
+  mutation du schéma de rédaction 5/5 ; ia-service jest **216/216** hors Docker (51 sautés : MongoDB, pile), passerelle
+  36/36 (faux serveur compatible OpenAI : masquage, journal avant l'envoi, échec fermé, cinq motifs de repli, rejeu,
+  changement de modèle, santé), tsc, build et lint des fichiers touchés 0 ; **mutation 18/19** (le survivant était
+  une condition redondante du repli, simplifiée en `a50e9b3`).
+- **Docker** : **à rejouer à une heure creuse**. Passe sous verrou de 14:02 à 14:22 : l'image `verification` n'a pas fini en 900 s (builder saturé, 0 Go libre, comme en 1246) ; pile descendue, verrou rendu. Seconde passe non tentée (0,6 Go libre, verrou tenu par A). Restent : `test/mongo` et `test/pile` (reprise de 1246 et passerelle sur MongoDB réel), suite de contrat par HTTP, `up` des deux conteneurs. Script prêt : construire `verification`, puis jouer `test/mongo test/pile`, puis `test/contrat` avec `CIBLES_CONTRAT`.
+- **Ollama (`qwen2.5:3b`)** : **à rejouer** (mémoire libre < 4 Go) : `docker compose --profile langage up ollama`, `ollama pull qwen2.5:3b`, puis `test/pile/langage.spec.ts` avec `PILE_IA` et `PILE_LLM`.
+
+## Nommé pour plus tard
+
+- **1269** : `llama-server` sous l'agent (mêmes variables `LLM_*`, hôte interne), mesure du palier, « désactiver en le
+  disant », inspection du trafic de l'instance ; **1270** : modèle hébergé, tableau des fournisseurs admis (rétention,
+  entraînement), quota `QUOTA_INFERENCE_DEPASSE`, `TRANSFERT_NON_DECLARE` ; **1247** : `SANTE_HORS_INSTANCE`,
+  détecteur de santé implicite, contrôle des chiffres et des citations (AD-26) ; **1248** : activation par
+  organisation (état publié) ; registre des paramètres : modèle par capacité (`ia.passerelle.modele.<capacite>`) ;
+  **lot 11** : le masquage passe à `prospera-plateforme` quand l'assurance l'emploie.
+- **→ A** : `contenu.redaction.mention` à afficher telle quelle sur les écrans des capacités de langage (1254, 1272).
