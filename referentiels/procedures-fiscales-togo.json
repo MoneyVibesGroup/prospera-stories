@@ -21,14 +21,31 @@
     "echeances": ["31-01", "31-05", "31-07", "31-10"],
     "regle": "chaque acompte = 1/4 des cotisations du dernier exercice clos, arrondi au millier inferieur",
     "dispenseSurRequete": "au moins 15 jours avant l'echeance, aupres du Commissaire des Impots",
+    "penaliteRetard": {
+      "regle": "retard de paiement d'un acompte provisionnel : penalite de 10 % des sommes dont le versement a ete differe pour le premier mois, majoree de 1 % a l'expiration de chaque mois de retard ; toute periode d'un mois commencee est comptee entierement ; minimum 1 000 FCFA",
+      "tauxPremierMois": 0.10,
+      "majorationParMois": 0.01,
+      "minimum": 1000,
+      "unite": "FCFA",
+      "texte": "La meme sanction est applicable en matiere d'acomptes provisionnels, de precomptes et de retenues a la source.",
+      "source": "LPF Art. 115 (OTR 2025, p. 260) ; publie au paquet fiscal de balance-service, penalites.retardDePaiement (STORY-344)"
+    },
     "source": "Art. 114-116 CGI"
+  },
+  "tva": {
+    "declarationMensuelle": {
+      "dateLimite": "15 du mois suivant",
+      "regle": "declaration souscrite aupres du service des impots au plus tard le 15 de chaque mois, au titre du mois precedent, meme sans operation imposable",
+      "source": "LPF Art. 60 (OTR 2025, p. 235) ; publie au paquet fiscal de balance-service, tva.declaration.echeance (jourLimite 15, STORY-307)"
+    },
+    "note": "Seule la periodicite mensuelle (regime de droit commun) est publiee ; une periodicite trimestrielle n'est pas extraite du texte (paquet fiscal : tva.declaration, A_CONFIRMER)."
   },
   "tpu": {
     "declaratif": { "depot": "31-03", "support": "etats financiers Systeme Minimal de Tresorerie (SMT)", "source": "LPF Art. 56" },
     "forfaitaire": { "beneficiaire": "collectivites locales", "note": "paiement selon modalites collectivites (LPF Section Paiement)" }
   },
   "versementRetenuesSource": {
-    "prestationsResidents_RSH": "au plus tard le 15 du mois suivant celui du paiement (Art. 99 CGI)",
+    "prestationsResidents_RSH": "au plus tard le 15 du mois suivant celui du paiement (LPF Art. 99 ; le CGI Art. 99 porte sur les remunerations)",
     "nonResidents": "dans le mois qui suit celui du paiement des sommes taxables (Art. 98 CGI)",
     "capitauxMobiliers": "distributions : dans les 6 mois suivant la cloture de l'exercice (Art. 79 CGI)",
     "cessions": "retenue par le cessionnaire, versee dans le mois suivant le paiement",
@@ -84,7 +101,7 @@
   },
   "aFaire": [
     "Extraire les delais exacts de prescription/reprise et de reclamation contentieuse",
-    "Confirmer la date de depot societe (30/04) et le calendrier TVA mensuel/trimestriel",
+    "Confirmer la date de depot societe (30/04) et la periodicite trimestrielle de la TVA (la mensuelle est publiee : LPF Art. 60, le 15 du mois suivant)",
     "Detailler les procedures de controle (sur place / sur pieces) et de documentation prix de transfert",
     "Validation experte"
   ]
