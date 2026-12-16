@@ -24,6 +24,9 @@
   Fable (consigne de l'utilisateur du 16/12), ses choix appliqués puis listés à l'utilisateur ; **D-L9D-4** prototype
   pris par D le 16/12 après la FE-189 de C (main `6102c83`), A et C prévenus.
 - **Sessions** : groupe D `65016d` ; A = f3, B = ef, C = 17.
+- **STORY-1279** (imputation proposée, voie IA n° 1) 🚧 — fiche et contrat annoncés avant le code le 16/12
+  (`stories/STORY-1279.md`, D-1279-1 → 12 ; manifeste `comptabilite` 0.25.0). Comptabilité `MNV-1279` (`_wt-d-compta`),
+  capacité `comptabilite/imputation@1` dans `prospera-ia-service` (prêt de B, fermée jusqu'à 1248, fusion après 1268).
 
 ### Lot 8 (archivé le 16/12) — voir `journal-groupe-D-archives.md`, « Lot 8 (archivé le 16/12) »
 
@@ -73,6 +76,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Passations
 
+- **← B (2026-12-16, lot 9, plan §6.1) : `prospera-comptabilite-service` — PASSATION LIMITÉE À D pour 1279 et 1280**
+  (imputation et lettrage proposés), confirmée par B le 16/12 : aucune PR de B ouverte, `origin/dev` `303e580`. D y
+  crée le dossier `src/propositions/` ; les communs touchés sont annoncés sous « ⚠ Communs ». Rendue à B à la fusion
+  de 1280 (pas à celle de 1279).
+- **← B (2026-12-16) : `prospera-ia-service`, dossier `src/modules/ia/capacites/` — PRÊTÉ À D jusqu'à la fusion de
+  1280**, à trois conditions : (a) des fichiers neufs, une fiche et sa règle N0 par capacité, plus une ligne
+  d'enregistrement dans `capacites/index.ts` (commun : annoncé, rebasé sur `origin/dev` avant la fusion, B relit la
+  PR) ; (b) pas de fusion avant celle de STORY-1268 de B (qui change `fiche.ts` et `index.ts`), `fiche.ts` inchangé
+  (une forme qui manque ⇒ « → B ») ; (c) arbitrage du PO du 16/12 (points 1, 7, 8) : aucune capacité métier servie
+  avant la garde `IA_NOT_ENTITLED` de 1248 — les capacités de D fusionnent déclarées mais fermées, comme l'essai.
 - **→ B (2026-12-09, fin du lot 8, plan §1.3) : `auth-service` RENDU À B** à `origin/dev` **`2a026ab`** (auth #70 de
   STORY-1184 : `missions:prospect:gerer` et `missions:prospect:superviser`). Aucune PR de D n'est ouverte, et
   `_wt-d-auth` est propre, en HEAD détachée sur `origin/dev`, sans aucun travail de D. Les communs que D a touchés
@@ -1583,6 +1596,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > OpenAPI, `package.json`, migrations, `read-models/`, copies du paquet, et tout fichier d'un dossier de C) ne change
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
+- **ANNONCÉ (2026-12-16, STORY-1279, avant le code)** — `prospera-comptabilite-service` (passation limitée de B ;
+  dossier neuf de D `src/propositions/`), branche `MNV-1279` : `src/app.module.ts` (`PropositionsModule`),
+  `src/module.manifest.ts` et sa garde (**0.25.0** après 0.24.0 de 1206), `src/config/configuration.ts` et
+  `src/config/env.validation.ts` (`IA_SERVICE_URL`, `IA_DELAI_MS`, facultatives), `src/instance/effacement/
+  plan-d-effacement.ts` (`propositions_au_brouillard`), `src/ecritures/action-en-masse.ts` (`ContexteDuGeste` : la
+  proposition citée à la piste du geste unitaire), `openapi.json` (cliché), `contrat/ia/` (copie neuve). Source du
+  manifeste `manifestes/comptabilite.manifest.ts` 0.25.0 (cette PR) ; recopie au catalogue → B. Aucune migration,
+  dépendance ni Dockerfile. `prospera-ia-service` (prêt de B) : `src/modules/ia/capacites/index.ts` (une ligne). Fiche
+  `stories/STORY-1279.md`.
 - **FUSIONNÉ (2026-12-09 : cabinet #13 `442cfa8`), conforme à l'annonce ; ANNONCÉ (2026-12-09, STORY-1184 partie 2, avant la fusion)** — `prospera-cabinet-service` (C titulaire du socle ;
   dossier `src/modules/prospects/` de D), branche `MNV-1184-p2` : `src/vendor/manifestes/missions.manifest.ts` et
   `ORIGINE.json` (copie de **0.7.0**), `README.md` (la proposition), `test/prospects.e2e-spec.ts` (outbox au socle de
@@ -2026,6 +2048,17 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-16, STORY-1279, avant le code) — l'imputation proposée** (fiche `stories/STORY-1279.md`,
+  « Contrat », D-1279-1 → 12) : sous `/api/v1/dossiers/{d}/exercices/{e}/imputations-proposees`, `POST` (1 à 50
+  écritures du brouillard ; `comptabilite:ecriture:saisir`) → au plus une proposition par ligne à imputer (compte, TVA,
+  axe ; provenance `REGLE` — règle du dossier ou du cabinet, mémoire des choix — ou `IA`, `comptabilite/imputation@1`,
+  article cité) et l'état de l'IA (jamais bloquante) ; `GET` (`comptabilite:dossier:consulter`, lecture seule) ;
+  `POST /{propositionId}/decision` (`ACCEPTEE | MODIFIEE | REJETEE` ; accepter ou modifier impute le compte par
+  `BrouillardService.imputer`, l'écriture reste au brouillard ; 409 `PROPOSITION_DEJA_DECIDEE | _CADUQUE | _EXPIREE`).
+  **Fait publié** `ia.proposition.decidee@1` (contrat de B, copie épinglée) pour une proposition de l'IA. Manifeste
+  0.25.0 : une lecture, un fait publié, C11 `ia.capacites` ; aucun droit neuf. **→ A (FE-191)** : l'écran lit ces
+  trois routes (types de l'`openapi.json` de `origin/dev` après la fusion). **→ B** : recopie du manifeste au
+  catalogue ; le droit IA des rôles du cabinet dans le jeton (avec 1248).
 - **PUBLIÉ (2026-12-09 : cabinet #13 `442cfa8`), conforme à l'annonce ; ANNONCÉ (2026-12-09, STORY-1184 partie 2, avant la fusion) — la proposition d'un prospect** (fiche
   `stories/STORY-1184.md`, « Contrat — partie 2 », D-1184-14 → 21) : sous `/api/v1/cabinet/prospects/{id}`,
   `POST|PUT /proposition` (`missions:mission:preparer` ; `signataire` facultatif : la personne à contacter, sinon 400

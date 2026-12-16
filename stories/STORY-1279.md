@@ -1,0 +1,187 @@
+# STORY-1279 : l'imputation proposée — compte, TVA et axe proposés à chaque écriture du brouillard
+
+Status: in-progress — fiche et contrat annoncés avant le code le 2026-12-16 — lot 9 de D, n° 9 (voie IA, n° 1)
+
+**Plan :** `coordination/PLAN-LOT-9-2026-12-08.md` §6.2, ligne n° 9 : « imputation proposée : compte, TVA et axe
+proposés à chaque écriture, provenance, jamais validée seule » ; §2.1 étape 3 (« imputation et lettrage proposés ») ;
+§2.3 P4 (« l'IA propose, le cabinet signe »). Recette intermédiaire du 19/12 : tête du chemin critique de l'IA (1279 →
+1280 → FE-191).
+**Épic :** EPIC-117 (assistance à l'imputation et au lettrage ; doctrine DO-1 : une suggestion en échec ne bloque
+jamais la saisie ; Q3 : la piste distingue « proposé par la machine » de « choisi par l'utilisateur ») · **Points :** 8
+· **Dépend de :** STORY-1246 de B ✅ (`prospera-ia-service` #2, `dev` `def6b1d` ; `contrats-ia-v2`). **Rempart :**
+aucun (P4).
+**Contrat de B :** journal de B, « → D (2026-12-16) » et « ⚠ Contrats » du 15/12 (STORY-1246) ; `stories/STORY-1246.md`
+(D-1246-1 → 15 et l'arbitrage du PO du 16/12) ; `prospera-plateforme/contrats/ia/` à l'étiquette `contrats-ia-v2`.
+**Dépôts :**
+- `prospera-comptabilite-service` (B titulaire) — **passation limitée de B à D pour 1279 et 1280** (plan §6.1,
+  confirmée par B le 16/12 : aucune PR de B ouverte) ; worktree `_wt-d-compta`, branche `MNV-1279` depuis `origin/dev`
+  `303e580`. Dossier neuf de D : `src/propositions/`.
+- `prospera-ia-service` (B titulaire) — **prêt du dossier `src/modules/ia/capacites/`** jusqu'à la fusion de 1280,
+  accordé par B le 16/12 à trois conditions : fichiers neufs (une fiche et sa règle N0 par capacité) et une ligne
+  d'enregistrement dans `capacites/index.ts` (commun : annoncé, rebasé avant la fusion, relu par B) ; pas de fusion
+  avant celle de STORY-1268 (qui change `fiche.ts` et `index.ts`) ; `fiche.ts` inchangé ; aucune capacité métier
+  **servie** avant la garde `IA_NOT_ENTITLED` de STORY-1248 (arbitrage du PO du 16/12, points 1, 7 et 8) : la capacité
+  fusionne déclarée mais fermée.
+
+**Rituel (16/12)** : aucune PR ouverte sur la comptabilité ni sur `prospera-stories` ; aucune migration en vol ; aucune
+demande « → D » neuve sur ce dépôt chez A, B ou C. Le brouillard (`src/ecritures`) reste à B : l'imputation d'une ligne
+passe par son service (`BrouillardService.imputer`), jamais par une écriture directe.
+
+## Ce qui existait déjà
+
+- D (lot 8) : les règles d'affectation (1203) et leur application aux lignes proposées
+  (`AffectationParLesReglesService.proposer`, 1204 : règle du dossier, puis du cabinet, au plan du dossier ; source
+  `REGLE_DOSSIER | REGLE_CABINET`, la règle citée) ; les actions en masse (1205, `ContexteDuGeste` cité à la piste) ;
+  les écritures récurrentes (1206).
+- B : la mémoire des choix (1098, `MemoireService.suggestions` : clé NIF, nom ou libellé, dossier puis cabinet) ;
+  `BrouillardService.imputer` (1143 : la ligne n reçoit un compte du plan du dossier, piste `IMPUTATION_CHOISIE`,
+  provenance `CHOISI_PAR_L_UTILISATEUR`, jamais une validation) ; l'outbox du service (`outbox_events`).
+- `prospera-ia-service` (1246) : le port `POST /api/v1/ia/{organisationId}/propositions` (jeton de l'utilisateur,
+  réponse `200` « une proposition OU un état », jamais bloquante) ; le fait d'intention `ia.proposition.decidee@1`
+  (producteur : le module consommateur ; `MODIFIEE` exige `valeurRetenue`) ; une seule capacité, `essai/parite@1`, servie
+  sous `IA_CAPACITE_ESSAI=ACTIVE`.
+- Le manifeste `comptabilite` 0.24.0 : C11 vide (« les capacités d'IA viendront de `prospera-ia-service` »).
+
+## Ce qui doit être vrai à la fin (critères)
+
+- **AC-1 — Proposer.** Pour des écritures du brouillard choisies (1 à 50), chaque ligne à imputer reçoit **au plus une
+  proposition** : un compte, une TVA (régime et compte de TVA) et un axe, avec sa **provenance** — « Règle » (une règle
+  d'affectation du dossier ou du cabinet, citée par son numéro et sa version ; ou la mémoire des choix du dossier ou du
+  cabinet, citée par son choix d'origine) ou « IA » (la capacité `comptabilite/imputation@1`, sa version, sa confiance,
+  son explication et l'**article cité**). Un compte proposé est au plan du dossier et n'est pas un collectif (sinon la
+  proposition n'est pas rendue, et le compte l'est). Rien n'est écrit sur l'écriture.
+- **AC-2 — Jamais bloquant.** L'IA absente (adresse non configurée), lente (délai), en panne, qui refuse ou qui répond
+  hors contrat : les propositions des règles et de la mémoire sont rendues, et la réponse dit l'état de l'IA (`etat`,
+  `raison`) ; aucune erreur.
+- **AC-3 — Jamais validée seule.** Une proposition ne change rien tant qu'un humain ne l'a pas décidée. **Accepter**
+  ou **modifier** impute le compte retenu à la ligne par `BrouillardService.imputer` (mêmes contrôles et refus, piste
+  `IMPUTATION_CHOISIE` citant la proposition) ; l'écriture **reste au brouillard** : sa validation reste un geste à
+  part. **Rejeter** ne change rien à l'écriture. Une décision n'est prise qu'une fois (409 `PROPOSITION_DEJA_DECIDEE`).
+- **AC-4 — Le fait de la décision.** La décision humaine d'une proposition « IA » publie `ia.proposition.decidee@1`
+  par l'outbox, dans la transaction de la décision (`decideur: HUMAIN`, `decision.auteur`, `motifCode` de la liste de la
+  capacité ; `MODIFIEE` porte `valeurRetenue`), validé par Ajv contre la copie épinglée du contrat de B. Une proposition
+  « Règle » n'a pas de fait IA : sa décision est à la piste.
+- **AC-5 — Caduque, échue.** Une proposition dont la ligne a changé depuis (compte, montants, libellé) ou dont
+  l'écriture n'est plus au brouillard est **caduque** : sa décision est refusée (409 `PROPOSITION_CADUQUE`) et une
+  nouvelle demande la remplace. Une proposition « IA » passée son `expireLe` est **échue** (`EXPIREE` en lecture, 409
+  `PROPOSITION_EXPIREE` à la décision).
+- **AC-6 — Lire.** Les propositions d'un exercice, filtrées par écriture et par statut, avec leur provenance et leur
+  décision (« par » l'identifiant de l'auteur, « le » la date) ; lecture ouverte en lecture seule.
+- **AC-7 — Cloisonnement.** Tout est borné à l'organisation du jeton et au dossier résolu par `dossier-service` : une
+  autre organisation ne lit ni ne décide une proposition (404), même avec son identifiant.
+- **AC-8 — La capacité.** `comptabilite/imputation@1` est déclarée au manifeste (C11) et, dans `prospera-ia-service`,
+  par sa fiche et sa règle N0 (`src/modules/ia/capacites/`), **fermée** jusqu'à 1248 ; la comptabilité fonctionne sans
+  elle (AC-2).
+
+## Décisions retenues par défaut (contestables)
+
+- **D-1279-1** — Un dossier neuf de D, `src/propositions/` (« les propositions au brouillard »), porte un objet commun
+  à 1279 et 1280 : une proposition vise une écriture et une **cible** (`ligne` pour l'imputation ; 1280 y ajoutera ses
+  lignes à lettrer) et a une **nature** (`IMPUTATION` ; `LETTRAGE` réservé à 1280). Le port vers l'IA, la décision, le
+  fait et la lecture sont communs ; seul le calcul des candidats est propre à la nature. Collection
+  `propositions_au_brouillard`.
+- **D-1279-2** — **Une proposition par ligne, la plus forte** : règle du dossier, puis règle du cabinet (l'ordre de
+  1204), puis mémoire du dossier, puis mémoire du cabinet (l'ordre de 1098), puis l'IA. L'IA n'est demandée **que pour
+  une ligne qu'aucune règle ni mémoire ne connaît** (sobriété ; le cabinet garde la main sur ce qu'il a déjà décidé).
+  Les alternatives (plusieurs sources sur une même ligne) sont nommées pour plus tard. *Au PO.*
+- **D-1279-3** — Les lignes à imputer d'une écriture : une ligne **à compléter** (`aChoisir`, 1143) et une ligne **sans
+  tiers de charges (6) ou de produits (7)** (le périmètre de 1204 et de la réimputation de 1205). Le sens : charge au
+  débit = achat, produit au crédit = vente ; une ligne à compléter au débit = achat, au crédit = vente. Le tiers est
+  celui de la ligne de tiers de l'écriture. Une proposition **identique au compte actuel** n'est pas rendue (rien à
+  décider).
+- **D-1279-4** — **TVA et axe sont proposés et gardés avec la décision, pas écrits sur l'écriture** : une ligne du
+  brouillard ne porte ni régime de TVA ni axe analytique (la ligne de TVA est une ligne à part, l'analytique n'existe
+  pas encore au journal). Accepter ou modifier n'écrit que le **compte** ; la TVA et l'axe retenus vont à la décision
+  (et à `valeurRetenue` du fait). *Au PO* : l'axe écrit sur la ligne viendra avec l'analytique.
+- **D-1279-5** — La décision applique d'abord le compte (`BrouillardService.imputer`, sa transaction et ses refus), puis
+  écrit la décision et le fait dans une seconde transaction, conditionnée au statut `PROPOSEE`. Deux décisions
+  concurrentes : la seconde reçoit 409 `PROPOSITION_DEJA_DECIDEE` (le compte imputé est le même geste, rejoué). Un refus
+  de l'imputation (période close, compte désactivé…) laisse la proposition `PROPOSEE`.
+- **D-1279-6** — Les motifs d'une décision (liste fermée, celle de la fiche de la capacité, `MOTIF_HORS_LISTE` chez
+  `ia`) : `CORRECTE` (accepter), `VALEUR_CORRIGEE` (modifier), `INCORRECTE` ou `NON_PERTINENTE` (rejeter ; défaut
+  `INCORRECTE`). Le commentaire libre reste dans la comptabilité (AD-41), jamais dans le fait. `decideur` vaut toujours
+  `HUMAIN` (aucune règle, aucun mandat : 1281). `cleIdempotence` du fait : `decision-<propositionId>`.
+- **D-1279-7** — Demander l'IA : `POST {IA_SERVICE_URL}/ia/{organisationId}/propositions` **au jeton du membre**,
+  délai `IA_DELAI_MS` (défaut 3 000 ms), une demande par ligne, `cleIdempotence` = `imputation-<ecritureId>-<ligne>-
+  <empreinte de la ligne>` (un rejeu rend la même proposition ; une ligne changée en demande une autre), `vocabulaire`
+  `cabinet`, `objetRef { type: 'ecriture', id }`, `versionParametres` `imputation@1`, `mode` `SUGGESTION`. Données
+  (minimisées, AD-1) : `sens`, `libelle`, `libelleEcriture`, `montantHt`, `referentiel`, `tiersNom` (jamais le NIF).
+  Adresse absente : `NON_CONFIGURE` ; toute réponse non `200`, hors contrat, ou d'une autre capacité : `INDISPONIBLE`
+  et sa raison. La proposition « IA » garde `propositionId`, `expireLe`, `confiance`, la version de la règle et
+  l'explication (`regleAppliquee.article` ⇒ l'article cité).
+- **D-1279-8** — Une demande porte **1 à 50 écritures** du brouillard de l'exercice (le brouillard affiché à l'écran) :
+  une écriture validée ou d'un autre exercice est ignorée et comptée. Une proposition `PROPOSEE` encore valable est
+  **rendue telle quelle** (aucune nouvelle demande à l'IA) ; une caduque ou échue est remplacée (`remplace` à l'IA).
+- **D-1279-9** — Les droits : demander et décider sous `comptabilite:ecriture:saisir` (le geste d'imputer) ; lire sous
+  `comptabilite:dossier:consulter`. Aucun droit neuf dans la comptabilité. Côté `ia`, la fiche exige
+  `ia:capacite:consulter` (le droit des capacités du manifeste `ia`).
+- **D-1279-10** — La capacité `comptabilite/imputation@1` (secteur `comptabilite`, code `imputation`, famille
+  `recommandation`, niveau `RECOMMANDATION`, maturité `N0`, origine `REGLE`, **`JURIDIQUE_OU_FINANCIER`**, appel
+  `SYNC`) : une règle N0 pure, un lexique de libellés vers les comptes SYSCOHADA (loyer → 6222, électricité → 6052,
+  carburant → 6042…), la TVA selon le sens, l'article cité (le compte du plan SYSCOHADA révisé et, pour la TVA, la règle
+  de déduction). Servie **seulement** avec la capacité d'essai (`IA_CAPACITE_ESSAI=ACTIVE`, développement et recette)
+  jusqu'à la garde de 1248, qui l'ouvrira : « déclarée mais fermée » (réponse de B, 16/12). *Au PO* : le contenu du
+  lexique N0.
+- **D-1279-11** — `ia.proposition.statut.change@1` n'est **pas consommé** par 1279 : la décision locale fait foi pour
+  le brouillard, l'échéance est lue de `expireLe`. Une décision que `ia` refuserait (journalisée chez `ia`, sans fait)
+  ne change rien au brouillard. Le consommateur vient avec 1280 ou FE-191 s'il faut montrer le statut du registre.
+  *Au PO.*
+- **D-1279-12** — Les propositions sont effacées avec l'organisation (plan d'effacement) ; elles ne sont pas exportées
+  (calculées, et redemandables).
+
+## Contrat (annoncé avant le code)
+
+`prospera-comptabilite-service`, manifeste **0.25.0** (après 0.24.0 de 1206), sous `/api/v1/dossiers/{dossierId}/
+exercices/{exerciceId}/imputations-proposees` :
+
+| Route | Droit | Corps / réponse |
+|---|---|---|
+| `POST …/imputations-proposees` | `comptabilite:ecriture:saisir` | `{ ecritureIds: string[1..50] }` → `200 { propositions: Proposition[], ia: { etat: 'DISPONIBLE' \| 'NON_CONFIGURE' \| 'INDISPONIBLE' \| 'NON_INSTALLE' \| 'DEGRADE' \| 'CAPACITE_BIENTOT' \| 'NON_DEMANDEE', raison? }, ecrituresIgnorees: number, lignesSansProposition: number }` |
+| `GET …/imputations-proposees?ecritureId=&statut=` | `comptabilite:dossier:consulter` (lecture seule) | `200 { propositions: Proposition[] }` (500 au plus, les plus récentes d'abord) |
+| `POST …/imputations-proposees/{propositionId}/decision` | `comptabilite:ecriture:saisir` | `{ decision: 'ACCEPTEE' \| 'MODIFIEE' \| 'REJETEE', valeurRetenue?: Valeur, motif?: 'INCORRECTE' \| 'NON_PERTINENTE', commentaire?: string ≤ 500 }` → `200 { proposition: Proposition }` |
+
+- `Proposition` : `{ propositionId, nature: 'IMPUTATION', ecritureId, numeroProvisoire, ligne, compteActuel | null,
+  valeur: Valeur, provenance: Provenance, statut: 'PROPOSEE' | 'ACCEPTEE' | 'MODIFIEE' | 'REJETEE' | 'EXPIREE', caduque:
+  boolean, proposeeLe, proposeePar, decision?: { decision, par, le, motif, valeurRetenue?, commentaire? } }`.
+- `Valeur` : `{ compte, tva?: 'RECUPERABLE' | 'NON_RECUPERABLE' | 'FACTUREE' | 'SANS_TVA', compteDeTva?, axe? }` (les
+  formes de `Resultat` des règles de 1203).
+- `Provenance` : `{ type: 'REGLE' | 'IA', source: 'REGLE_DOSSIER' | 'REGLE_CABINET' | 'MEMOIRE_DOSSIER' |
+  'MEMOIRE_CABINET' | 'IA', regle?: { numero, version, portee }, memoire?: { memoireId, choisiLe, choisiPar }, ia?: {
+  propositionId, capacite: 'comptabilite/imputation@1', version, confiance, expireLe }, explication: string, article?:
+  string }`.
+- Refus : 400 `IDENTIFIANT_MALFORME`, corps invalide, `VALEUR_RETENUE_REQUISE` (modifier sans valeur),
+  `VALEUR_RETENUE_INATTENDUE` (accepter ou rejeter avec une valeur), `VALEUR_IDENTIQUE` (modifier vers la valeur
+  proposée) ; 404 `PROPOSITION_INTROUVABLE` (hors portée compris) ; 409 `PROPOSITION_DEJA_DECIDEE`,
+  `PROPOSITION_CADUQUE`, `PROPOSITION_EXPIREE` ; et les refus de `BrouillardService.imputer` (`PERIODE_CLOSE`,
+  `COMPTE_*`, `TIERS_REQUIS`, `ECRITURE_VALIDEE_INALTERABLE`…).
+- **Fait publié** : `ia.proposition.decidee@1` (contrat de B, `prospera-plateforme/contrats/ia/faits/`, copie à
+  l'octet dans `contrat/ia/` avec son empreinte) — producteur : le module `comptabilite`, pour une proposition « IA »
+  seulement. Rien au catalogue (le fait y est déjà, B le 15/12).
+- **Manifeste** : `routesLectureSeule` + la lecture ; `publie` + `ia.proposition.decidee` ; `ia: { capacites:
+  ['comptabilite/imputation@1'], finalites: ['imputation'] }` (C11). Aucun droit neuf. Configuration neuve :
+  `IA_SERVICE_URL` (facultative, préfixe d'API compris, `http://ia-en-ligne:3417/api/v1`), `IA_DELAI_MS`.
+- **Pour A (FE-191)** : l'écran lit ces trois routes (types générés d'`openapi.json` de `origin/dev` après la fusion) ;
+  « Règle » ou « IA » et l'article viennent de `provenance` ; « par Prénom Nom » de `decision.par` et `proposeePar`.
+
+## Fichiers communs (D-L8-1)
+
+- `prospera-comptabilite-service` : `src/app.module.ts` (un module), `src/module.manifest.ts` et sa garde (0.25.0),
+  `src/config/configuration.ts` et `src/config/env.validation.ts` (deux variables facultatives),
+  `src/instance/effacement/plan-d-effacement.ts` (une collection), `src/ecritures/action-en-masse.ts`
+  (`ContexteDuGeste` : la proposition citée à la piste, à côté de l'action en masse), `openapi.json` (cliché),
+  `contrat/ia/` (copie neuve). Source du manifeste : `manifestes/comptabilite.manifest.ts` 0.25.0 (prospera-stories) ;
+  recopie au catalogue → B.
+- `prospera-ia-service` : `src/modules/ia/capacites/index.ts` (une ligne d'enregistrement, prêt de B).
+
+## Demandes
+
+- → B (16/12, réponse reçue) : prêt de `capacites/` (accordé, trois conditions) ; passation limitée confirmée.
+- → B : le droit `ia:capacite:consulter` (ou le droit que 1248 retiendra) dans le jeton des rôles du cabinet
+  (`CAB_ASSOCIE`, `CAB_COLLABORATEUR`) : sans lui, `ia` refuse la demande (404 `ROLE_NON_AUTORISE`) et la comptabilité
+  dit l'IA `INDISPONIBLE`. À servir avec 1248.
+
+## Nommé pour plus tard
+
+- Les alternatives rendues à l'humain (plusieurs sources par ligne) ; la consommation de `statut.change` (D-1279-11) ;
+  l'axe écrit sur la ligne avec l'analytique (D-1279-4) ; l'ouverture de la capacité après 1248 ; 1280 (le lettrage
+  proposé) dans le même dossier ; FE-191.
