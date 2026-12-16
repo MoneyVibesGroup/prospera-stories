@@ -319,6 +319,14 @@ ECHEANCES = {"calculeLe": "2026-12-15T06:00", "paquet": "tg-2026.4",
 ARTIC = {"dossier": "Ets Kossi Distribution", "exercice": 2025, "cr": {"xi": 200 * M, "xb": 16000 * M},
          "ok": {"rc": 200 * M, "ca": 16000 * M, "source": "résultat fiscal 2025, calculé le 24/04/2026 sur la liasse validée (version 2)"},
          "ecart": {"rc": 350 * M, "ca": 15400 * M, "source": "résultat fiscal 2025, calculé le 20/04/2026 sur la version 1 de la liasse ; la liasse a été revalidée le 24/04/2026 (version 2)"}}
+# L'écart et le verdict sont servis par bilan-service (écart de backend de FE-078) : l'écran n'en calcule aucun.
+for _k in ("ok", "ecart"):
+    _f = ARTIC[_k]
+    _f["e3"] = ARTIC["cr"]["xi"] - _f["rc"]
+    _f["e5"] = ARTIC["cr"]["xb"] - _f["ca"]
+    _f["v3"] = "OK" if _f["e3"] == 0 else "ECART"
+    _f["v5"] = "OK" if _f["e5"] == 0 else "ECART"
+assert ARTIC["ecart"]["e3"] == -150 * M and ARTIC["ecart"]["e5"] == 600 * M
 
 # ───────────────────────── FE-092 : les notes annexes publiées (STORY-559) ─────────────────────────
 import os
