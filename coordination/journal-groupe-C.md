@@ -4,9 +4,12 @@
 
 ## État
 
-- 🖥 **poste 2 : STORY-1241 en cours (16/12)** : le dossier pour la banque signé par le cabinet (P3, R4), `prospera-bilan-service (module financement)`.
-  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
-  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1241 — **code** : bilan PR #226 (`[poste 2]`, base `dev`, SHA `f2820277`, **non fusionnée**), à intégrer par le poste 1.
+  Le visa du cabinet sur le dossier pour la banque : `POST …/dossier/viser` (droit existant `valider`), niveau de preuve
+  calculé, accusés joints, `visa` sur `GET …/dossier` ; unitaires 23 neufs, mutations 7/7, tsc, lint, build, openapi
+  régénéré. **Reste à prouver ici** : `docker compose up` du service ; e2e sur vrai MongoDB (cas visa écrit, non lancé) ;
+  `openapi.json` à régénérer après rebase sur 1234 et `a-ecarts-lot9` ; tests du binding Kafka. → C : FE-155 (P3) peut
+  lire `visa` sur `GET …/dossier` (`niveau`, `accuses`, `caduc`, `visePar`).
 - 🖥 STORY-1240 — **code** : cabinet PR #15 (`[poste 2]`, base `dev`, SHA `a76400b4`, **non fusionnée**), à intégrer par le poste 1.
   Les sept missions clés en main (lecture, adoption qui crée les prestations marquées `cleEnMain`) et le compteur
   « honoraires facturés grâce à Prospera » (HT facturé du mois, net d'avoirs ; il LIT, rien d'automatique) ; prix conseillé

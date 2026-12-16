@@ -1,6 +1,6 @@
 # STORY-1241 : Le dossier pour la banque signé par le cabinet (le visa, le niveau de preuve, les accusés joints)
 
-Status: in-progress — **prise par le poste 2 le 2026-12-16** (`REGLES-DES-GROUPES.md` §1.11), codée sans Docker et rendue
+Status: code — **prise par le poste 2 le 2026-12-16** (`REGLES-DES-GROUPES.md` §1.11), codée sans Docker et rendue
 en `code` (PR non fusionnée) pour intégration par le poste 1 ; fiche écrite juste avant le code, contrat annoncé dans
 « ⚠ Contrats » du journal de C.
 
@@ -14,6 +14,15 @@ dossier signé » · **Rempart : R4** (la chaîne de preuve).
 modifient ; cette story n'y touche pas.
 
 ---
+
+## Livraison (poste 2)
+
+`prospera-bilan-service` PR #226 (`[poste 2]`, base `dev`, SHA `f2820277`, non fusionnée) ; fiche et contrat #1492.
+Code : `dossier-banque/visa.ts` (pur), `viser` dans `DossiersBanqueService`, route et DTO, refus
+`DOSSIER_BANQUE_NON_FIGE`, `DOSSIER_BANQUE_DEJA_VISE`, `ACCUSE_INTROUVABLE`. Preuves : tsc, eslint, build, unitaires
+financement + openapi 2 530 tests (23 neufs ; 2 suites de tableur rouges en charge, vertes seules), mutations 7/7 rouges,
+`openapi.json` régénéré. **À prouver sur le poste 1** : `docker compose up`, e2e sur vrai MongoDB, régénération
+d'`openapi.json` après rebase sur 1234 et `a-ecarts-lot9`, tests du binding Kafka.
 
 ## Pourquoi
 
