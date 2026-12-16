@@ -291,6 +291,15 @@ reserved_ranges:
       prospera-paie-service PR #6 (`[poste 2]`, base `dev`, NON fusionnée, SHA 86069303), à intégrer par le groupe C sur le
       poste 1 (docker compose up, e2e MongoDB réel, OpenAPI, modèle réel de la CNSS). Fiche stories/STORY-1169.md ;
       D-1169-1 → 14, Q-PO-1169-1 → 5 (défauts appliqués) ; manifeste paie 0.4.0 (→ B : recopie au catalogue).
+  - range: "STORY-1240"
+    status: "in-progress"
+    owner: "Groupe C, lot 9 n° 18 (EPIC-286, 5 pts, P5) — sept missions clés en main et compteur « honoraires facturés grâce à Prospera » : prospera-cabinet-service (missions, honoraires), après 1266"
+    source_doc: "prospera-stories/stories/STORY-1240.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
+      (PR non fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend.
+      Fiche à écrire juste avant le code.
   - range: "STORY-1245 → STORY-1256"
     status: "RÉSERVÉ"
     owner: "Groupe B, lot 9 (après la fin du moteur) — l'IA du cabinet, commune avec l'assurance, en N0 : 1245 socle prospera-ia-service, 1246 contrat de proposition et registre, 1247 garde-fous, 1248 catalogue et pack cabinet, 1249 ancrage légal (099), 1250 rattachement de comptes (100), 1251 contrôle de balance, 1252 trésorerie à 13 semaines, 1253 impact d'une mesure, 1254 bilan en langage clair, 1255 finalité repères sectoriels et recette, 1256 Copilot (si la marge le permet)"
