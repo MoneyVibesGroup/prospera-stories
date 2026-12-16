@@ -2494,7 +2494,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   brouillard. `frontend-stories/FE-191.md`.
 - **Q-D-57 (2026-12-16, FE-192) — TRANCHÉE par Fable le 16/12** : paramètre par associé dans le profil du cabinet,
   fixé par le titulaire sans défaut, en cumul ; règles complètes dans FE-192 et la note → D ci-dessus.
-  **Q-D-57 bis — à l'utilisateur** : la lettre de mission ou les conditions du cabinet doivent-elles mentionner qu'un
+  **Q-D-57 bis — tranchée par l'utilisateur le 16/12 : non, pas de mention pour l'instant.** Question d'origine : la lettre de mission ou les conditions du cabinet doivent-elles mentionner qu'un
   agent agit seul, sous mandat, sur le dossier d'un client ? Question d'origine : d'où vient l'autorité de délégation
   d'un associé ?
   Défaut : un paramètre par associé dans le profil du cabinet (5 000 000 F par mois pour Awa Diallo dans la maquette).
