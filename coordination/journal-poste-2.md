@@ -10,7 +10,7 @@
 |:-:|---|:-:|---|---|---|
 | 1 | STORY-1169 déclaration CNSS mensuelle (DRC) | C | `prospera-paie-service` | **code** (16/12) : à intégrer par le poste 1 | paie #6 |
 | 2 | STORY-1278 rôle métier dans la réponse des membres | B | `prospera-auth-service` | **code** (16/12) : à intégrer par le poste 1 | auth #77 |
-| 3 | STORY-1240 sept missions clés en main et compteur | C | `prospera-cabinet-service` | en cours (16/12) | — |
+| 3 | STORY-1240 sept missions clés en main et compteur | C | `prospera-cabinet-service` | **code** (16/12) : à intégrer par le poste 1 | cabinet #15 |
 | 4 | STORY-1241 dossier pour la banque signé par le cabinet | C | `bilan-service` (après la fusion de 1234) | prévue | — |
 | 5 | STORY-1249 ancrage légal (si la liste de B le permet) | B | `prospera-ia-service` | prévue | — |
 

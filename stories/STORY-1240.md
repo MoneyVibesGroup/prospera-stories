@@ -1,7 +1,8 @@
 # STORY-1240 : Sept missions clés en main et le compteur « honoraires facturés grâce à Prospera » (P5)
 
-Status: in-progress — fiche écrite le 2026-12-16 par le **poste 2** (règle §1.11 de `REGLES-DES-GROUPES.md`), **avant le
-code** ; la story reviendra `code` (PR non fusionnée) pour intégration par le groupe C sur le poste 1.
+Status: code — fiche écrite le 2026-12-16 par le **poste 2** (règle §1.11 de `REGLES-DES-GROUPES.md`), **avant le
+code** ; codée le même jour : `prospera-cabinet-service` PR #15 (`[poste 2]`, base `dev`, **non fusionnée**), à intégrer par le
+groupe C sur le poste 1.
 
 **Épic :** EPIC-286 (lot 9, plan §5.3, n° 18). **Points :** 5. **Proposition :** P5. **Rempart :** P5 (le cabinet vend plus
 de missions, et le voit). **Dépôt :** `prospera-cabinet-service` (dossiers `missions` et `honoraires`).
@@ -125,3 +126,21 @@ marquage rétroactif des prestations existantes ; l'encaissé (Q-PO-1240-3).
 Specs du domaine (sept missions, prestations, prix, calcul du compteur et du prorata), du service (magasin doublé),
 invariants du socle (manifeste 0.8.0, routes) ; lint, `tsc`, build, suites unitaires entières ; mutations des règles
 neuves rouges sur l'assertion. E2e sur MongoDB réel écrit, non joué : à prouver sur le poste 1.
+
+## Livraison (poste 2, 2026-12-16)
+
+`prospera-cabinet-service` **PR #15**, branche `MNV-1240`, SHA `a76400b4…` (`a76400b4b32d9b256a88480661c2b249e24c41d4`), base `dev`,
+**non fusionnée**. Écarts à la fiche : refus ajouté `PRIX_INCONNU` (422 : un prix pour une prestation que la mission n'a pas,
+ou donné deux fois) ; `Prestation` est aussi enregistrée dans le module `honoraires` (le compteur la lit) ; les sept
+missions sont toujours rendues par le compteur, à zéro si rien n'est facturé. Manifeste `missions` 0.8.0 : copie à l'octet
+et `ORIGINE.json` (commit `baa178df`).
+
+**Prouvé sans Docker :** eslint `--max-warnings 0` sur `src` et `test` (0), prettier conforme, `tsc` 0, `nest build` OK ;
+`jest` entier **43 suites, 527 réussis, 5 sautés** ; mutations des règles neuves 9 sur 9 rouges sur l'assertion (prix
+conseillé posé, ligne non marquée comptée, arrondi du prorata, brouillon compté, borne de fin du mois, « déjà adoptée » levé,
+retour arrière de l'adoption, marque non posée).
+
+**Reste à prouver sur le poste 1 :** `docker compose up` du service (câblage Nest) ; `test/cles-en-main.e2e-spec.ts` (écrit,
+non joué) sur MongoDB en jeu de répliques ; l'OpenAPI générée ; les routes derrière la vraie garde du module. **→ B** :
+recopie du manifeste `missions` 0.8.0. **→ A/C** : FE-144 amendée P5 lit les trois routes (`prixConseilleHt` toujours `null`
+tant que D-L9-5 tient ; le prix de l'abonnement Prospera ne vient pas de ce service).

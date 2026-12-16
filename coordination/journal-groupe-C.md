@@ -4,9 +4,14 @@
 
 ## État
 
-- 🖥 **poste 2 : STORY-1240 en cours (16/12)** : sept missions clés en main et compteur « honoraires facturés grâce à Prospera » (P5), `prospera-cabinet-service`.
-  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
-  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1240 — **code** : cabinet PR #15 (`[poste 2]`, base `dev`, SHA `a76400b4`, **non fusionnée**), à intégrer par le poste 1.
+  Les sept missions clés en main (lecture, adoption qui crée les prestations marquées `cleEnMain`) et le compteur
+  « honoraires facturés grâce à Prospera » (HT facturé du mois, net d'avoirs ; il LIT, rien d'automatique) ; prix conseillé
+  **vide** (D-L9-5) ; manifeste `missions` 0.8.0. Prouvé sans Docker : lint, tsc, build, 43 suites / 527 tests, mutations
+  9/9. **Reste à prouver ici** : `docker compose up` du service, l'e2e MongoDB réel (`test/cles-en-main.e2e-spec.ts`, écrit
+  non joué), l'OpenAPI. **→ B** : recopie de `missions` 0.8.0. **→ A/C** : FE-144 (P5) lit
+  `GET /api/v1/cabinet/catalogue/missions-cles-en-main`, `POST …/{code}/adoption`, `GET /api/v1/cabinet/facturation/honoraires-prospera`.
+  Fiche `stories/STORY-1240.md` (« Livraison (poste 2) »). Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1169 — **code** : paie PR #6 (`[poste 2]`, base `dev`, SHA `86069303`, **non fusionnée**), à intégrer par le poste 1.
   La DRC CNSS (quatre routes, fichier Excel de 15 colonnes aux chiffres des bulletins figés, jamais déposée ; manifeste
   `paie` 0.4.0). Prouvé sans Docker : lint, tsc, build, 36 suites / 386 tests, mutations 49/49. **Reste à prouver ici** :
