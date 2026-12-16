@@ -709,6 +709,16 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
     - **État** : la provenance de la balance de référence s'écrit en mots (`ocr` : « lue par reconnaissance de texte
       (OCR) », `sage` : « importée d'un export Sage », `direct` : « transmise directement par un logiciel intégré »).
       Elle entre dans l'empreinte, comme avant sous la forme « source ocr ».
+  - **Complément du 16/12 au soir, toujours avant la fusion** (effacement C13 des noms) :
+    - Le consommateur `balance-identite` lit en plus `identity.membership.changed` (STORY-123), soit le couple
+      `orgId`/`userId` seul (ni rôle ni statut). Il l'ajoute à `appartenances` (liste) dans `identite_utilisateur`.
+      L'opération est idempotente. Le champ `occurredAt` devient facultatif : une appartenance peut précéder le profil.
+    - **Effacement C13** d'une organisation (`EffaceurMongo`, titulaire C) :
+      - `org_identite_visuelle` est effacée par `orgId` (plan d'effacement) ;
+      - l'organisation est retirée des appartenances de chaque personne ;
+      - la personne dont c'était la dernière organisation est effacée ; une personne encore membre ailleurs reste
+        (même règle que `identity_users` de `dossier-service`).
+    - **Export C13** : aucune des deux collections n'y entre. Ce sont des copies d'un voisin, et l'auth en est la source.
 
 - **2026-12-15 (FE-077, session A), AVANT la fusion** : `prospera-balance-service` #210, branche `fe-077` (titulaire B ; consigne de l'utilisateur du 13/12 : A fusionne lui-même, le coordinateur prévient B après). Écart 1 de FE-077 (« ranger la pièce au dossier de révision », demande → C du 29/11) réglé dans la story. **Ajouts seuls** ; aucun droit neuf ; aucun événement Kafka ; aucune collection neuve (la feuille de justification de STORY-1160 reçoit un élément).
   - **Route neuve** : `POST /api/v1/dossiers/{dossierId}/rapprochement/etat/ranger`, corps `{ compteId, exerciceDebut, exerciceFin, au? }` (les bornes de `GET …/rapprochement/etat`, rien d'autre : tout autre champ ⇒ 400). Gardes : TENANT_ADMIN | TENANT_USER, accès balance, portée du dossier. Le serveur relit l'état comme l'export (`vueExportable`), en calcule l'empreinte comme l'export (celle de `X-Empreinte-Document`), puis dépose dans la feuille `TRESORERIE` de l'exercice (année de `exerciceFin`) un élément `RAPPROCHEMENT` : `libelle` « État de rapprochement · <compte> (<compte comptable>) au JJ/MM/AAAA[ — provisoire] », `montant` = **solde comptable théorique** de l'état, `compte` = le compte de balance apparié s'il est unique, `reference` = `sha256:<empreinte>`, `au` = jour d'arrêté. Le même compte au même jour remplace l'élément précédent ; un état identique ne se redépose pas.
