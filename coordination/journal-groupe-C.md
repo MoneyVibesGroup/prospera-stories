@@ -4,9 +4,11 @@
 
 ## État
 
-- 🖥 **poste 2 : STORY-1243 en cours (16/12)** : statut du paquet fiscal et texte de la garantie (P7, R2), `prospera-fiscal-service (module paquets)`.
-  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
-  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1243 — **code** : fiscal PR #110 (`MNV-1243`, tête `23701b6`, non fusionnée), à intégrer par le poste 1. Statut du
+  paquet fiscal servi par `GET …/paquets-fiscaux/{type}/{pays}/{annee}/statut` ; la garantie n'est pas livrée (retirée de
+  FE-102 le 16/12). **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur vrai MongoDB, 8 suites rouges de ce
+  poste (Kafka, délais) rejouées, régénération d'`openapi.json` après rebase sur 1236. **→ A : FE-102 peut lire** cette route.
+  Suivi : `coordination/journal-poste-2.md`.
 - 🖥 **poste 2 : STORY-1284 réservée (16/12), codée après 1243** : un paquet fiscal Togo par loi de finances (ajoutée par l'utilisateur le 11/12), après 1243, `prospera-fiscal-service (module paquets)`.
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
   reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
