@@ -203,7 +203,7 @@ def construire(html):
         dossier=dict(nom='Ets Kossi Distribution', referentiel='SN', exercice='2026', nif='1000745307'),
         tva=TVA_ACHAT, journaux=[dict(c='ACH', l='Achats'), dict(c='VTE', l='Ventes'), dict(c='OD', l='Opérations diverses')],
         plan=dict(refs=refs),     # le référentiel (les racines que Prospera connaît) ; le PLAN du dossier est unique : #planDossierData
-        comptes=[dict(n=n) for n in ('601100', '6052', '6053', '6041', '611', '622300', '628', '6055', '605900')],    # comptes proposés pour les factures ; libellés et désactivation : le plan unique
+        comptes=[dict(n=n) for n in ('601100', '6052', '6053', '6041', '6015', '622300', '628', '6055', '605900')],    # comptes proposés pour les factures ; libellés et désactivation : le plan unique
         pieces=PIECES, ventes=VENTES, clients=CLIENTS, brouillards=BROUILLARDS, memoire=MEMOIRE, signaux=SIGNAUX, refus=REFUS, compteurs=comp,
         lot=dict(lotId='lot-demo', sens='ACHAT', avoir=False, devise='XOF', creeLe='2026-04-15', creePar='Kofi Santos'))
 
