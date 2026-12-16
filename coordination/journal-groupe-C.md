@@ -879,6 +879,14 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-16, STORY-1243 (lot 9 n° 20, EPIC-286, P7, poste 2) — `prospera-fiscal-service`, annoncé AVANT le code.** Une
+  route de lecture neuve : `GET /api/v1/paquets-fiscaux/{type}/{pays}/{annee}/statut` (mêmes droits et refus que la lecture
+  du paquet ; aucun droit neuf) → `{ code, version, checksum, statut: VALIDE|PARTIEL|A_VALIDER, statutPublie, derniereValidation:
+  { par, le } | null, valideurs[], sections[{ chemin, statut, valideePar, valideeLe, elementsValides }] }`, calculé de
+  `_meta.validations` du paquet octroyé et vérifié (fail-closed). **La garantie n'est pas livrée** : retirée de FE-102 par
+  l'utilisateur le 16/12 (aucun champ, aucun texte). Aucun fait, aucun topic, aucun manifeste. Fiche :
+  `stories/STORY-1243.md`. **→ A (FE-102)** : le marqueur et le détail des sections lisent cette route.
+
 - **2026-12-16, STORY-1240 (lot 9 n° 18, EPIC-286, P5, poste 2) — `prospera-cabinet-service`, annoncé AVANT le code.** Trois
   routes neuves sous `/api/v1/cabinet` : `GET /catalogue/missions-cles-en-main` (les sept missions, adoptées ou non,
   `prixConseilleHt: null` : D-L9-5 ; `missions:mission:consulter`), `POST /catalogue/missions-cles-en-main/{code}/adoption`
@@ -1079,6 +1087,11 @@ seulement.
   sur `GET …/dossier`. Fiche : `stories/STORY-1241.md`.
 
 ## Questions à l'utilisateur ou au PO
+
+- **❓ 2026-12-16 — STORY-1243 : le statut du paquet fiscal (poste 2).** **Choix par défaut appliqués** (fiche
+  `stories/STORY-1243.md`) : **Q-PO-1243-1** — la garantie ne revient pas (décision de l'utilisateur du 16/12, FE-102) :
+  aucun champ ; si elle revient, un champ facultatif additif, vide tant que le texte et le plafond ne sont pas fixés ;
+  **Q-PO-1243-2** — le paquet n'est `VALIDE` que si toutes ses rubriques le sont, sinon `PARTIEL`.
 
 - **❓ 2026-12-16 — STORY-1240 : les sept missions clés en main et le compteur (poste 2).** **Choix par défaut appliqués**
   (fiche `stories/STORY-1240.md`) : **Q-PO-1240-1** — prix conseillé de chaque mission : **vide** (D-L9-5) tant que
