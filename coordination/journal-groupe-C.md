@@ -4,6 +4,9 @@
 
 ## État
 
+- 🖥 **poste 2 : STORY-1240 en cours (16/12)** : sept missions clés en main et compteur « honoraires facturés grâce à Prospera » (P5), `prospera-cabinet-service`.
+  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
+  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1169 — **code** : paie PR #6 (`[poste 2]`, base `dev`, SHA `86069303`, **non fusionnée**), à intégrer par le poste 1.
   La DRC CNSS (quatre routes, fichier Excel de 15 colonnes aux chiffres des bulletins figés, jamais déposée ; manifeste
   `paie` 0.4.0). Prouvé sans Docker : lint, tsc, build, 36 suites / 386 tests, mutations 49/49. **Reste à prouver ici** :
