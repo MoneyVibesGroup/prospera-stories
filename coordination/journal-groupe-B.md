@@ -862,10 +862,26 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   4xx relayés tels quels, 5xx en 503 ; lectures sous `catalog:read`, écritures sous `referentiel-social:publier` ; pas de route de
   relecture. Variable facultative `PAIE_SERVICE_URL` (défaut `http://prospera-paie-service:3422/api/v1`). Aucun fait Kafka, aucun
   manifeste. **Pour A** : types du BFF à régénérer (AP-53).
-
+- **2026-12-16, STORY-1249 (poste 2) : l'ancrage légal, AUCUN contrat de plateforme, aucune route, aucun fait, aucun manifeste, aucun code.**
+  `prospera-ia-service`, module propre `src/modules/ia/ancrage/` (service `AncrageLegal` injecté, `ModuleAncrage`) ; corpus copié à
+  l'octet dans `src/vendor/corpus-legal/` (source `prospera-stories` `a7ffae04`, sha256 `0e38f784…d5f7`, `ORIGINE.json`).
+  Rendus : `resoudre` (`RESOLUE` avec texte, `versionCorpus` « corpus-legal-tg@2025.1 », empreintes ; ou `NON_RESOLUE` avec un motif fermé
+  `REFERENCE_ILLISIBLE`, `LIVRE_ABSENT`, `ARTICLE_INCONNU`, `ARTICLE_ABROGE_OU_ABSENT`, `VERSION_CORPUS_INCONNUE`), `qualifierSourcage`
+  (`SOURCEE` | `NON_SOURCEE`), `extrait`, `verifierExtrait`, `chercher`, `versions`. Les motifs sont des valeurs d'un résultat, pas des codes
+  de `codes-ia.json` (reste v3). **⚠ Commun** : `ia.module.ts` ne reçoit que l'import de `ModuleAncrage` (une ligne) ; `capacites/**`, le
+  contrat, le registre et les propositions ne sont pas touchés ; `capacitesServies` inchangé. **Demande → B (1247)** : le contrat de
+  proposition n'a pas de champ « version du corpus » sur une source ; défaut sans changement : `sources[] = { type: "corpus-legal", ref:
+  "CGI art. 221", extrait }` et la version figée dans `provenance.versionParametres`. PR de code en `code` jusqu'à 1248 (arbitrage du 16/12,
+  point 1). Fiche : `stories/STORY-1249.md`.
 
 
 ## Questions à l'utilisateur ou au PO
+
+- **[OUVERTE, 16/12, STORY-1249 (poste 2)] Q-PO-1249-1 : qui valide le corpus CGI et LPF (extraction automatique d'un PDF, « amorce à valider
+  expert »), et quand ?** Choix par défaut : statut `A_VALIDER` porté par chaque résolution ; la validation par un fiscaliste fait une version
+  `corpus-legal-tg@2025.2` en `VALIDE`. **Q-PO-1249-2** : le corpus passe-t-il au catalogue (`ReferentielVersion`) ? Défaut : copie épinglée
+  pour 1.0, publication au lot 10. **Q-PO-1249-3** : les 5 articles LPF abrogés et les « bis/ter » : aucun texte recopié à la main, une
+  nouvelle extraction les apportera. Détail : `stories/STORY-1249.md`.
 
 - **[OUVERTE, 16/12, demande « ak »] Faire valider par un juriste que la signature du registre des donateurs par le cabinet, sur
   mandat du représentant légal, satisfait l'art. 17 du SYCEBNL.** Choix retenu par défaut : le cabinet signe (`CAB_ASSOCIE`),
