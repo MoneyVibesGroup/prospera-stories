@@ -25,7 +25,7 @@
   pris par D le 16/12 après la FE-189 de C (main `6102c83`), A et C prévenus.
 - **Sessions** : groupe D `65016d` ; A = f3, B = ef, C = 17.
 - **STORY-1279** (imputation proposée, voie IA n° 1) 🚧 — fiche et contrat annoncés avant le code le 16/12
-  (`stories/STORY-1279.md`, D-1279-1 → 12 ; manifeste `comptabilite` 0.25.0). Comptabilité `MNV-1279` (`_wt-d-compta`),
+  (`stories/STORY-1279.md`, D-1279-1 → 15 ; manifeste `comptabilite` 0.25.0). Comptabilité `MNV-1279` (`_wt-d-compta`),
   capacité `comptabilite/imputation@1` dans `prospera-ia-service` (prêt de B, fermée jusqu'à 1248, fusion après 1268).
 
 ### Lot 8 (archivé le 16/12) — voir `journal-groupe-D-archives.md`, « Lot 8 (archivé le 16/12) »
@@ -2059,6 +2059,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   0.25.0 : une lecture, un fait publié, C11 `ia.capacites` ; aucun droit neuf. **→ A (FE-191)** : l'écran lit ces
   trois routes (types de l'`openapi.json` de `origin/dev` après la fusion). **→ B** : recopie du manifeste au
   catalogue ; le droit IA des rôles du cabinet dans le jeton (avec 1248).
+  **COMPLÉMENT ANNONCÉ (2026-12-16, avant le code, choix du PO tranchés par Fable, D-1279-13 → 15)** : `Proposition`
+  gagne `prete` (critères factuels, aucun seuil de confiance) et `reserves` (`REGLE_EN_ESSAI_CONTREDITE` : une règle à
+  l'essai contredite → « à relire »), `decision.enLot` ; une quatrième route `POST …/imputations-proposees/
+  acceptation-en-lot` (`comptabilite:ecriture:saisir` ; 25 propositions **prêtes** au plus, même dossier et exercice,
+  chacune décidée et tracée une à une « acceptée en lot », son fait pour l'IA ; 409 `PROPOSITION_NON_PRETE`). Accepter
+  ne valide jamais. **→ A (FE-191)** : quatre routes, `prete` et `reserves` pour « prête » / « à relire ».
 - **PUBLIÉ (2026-12-09 : cabinet #13 `442cfa8`), conforme à l'annonce ; ANNONCÉ (2026-12-09, STORY-1184 partie 2, avant la fusion) — la proposition d'un prospect** (fiche
   `stories/STORY-1184.md`, « Contrat — partie 2 », D-1184-14 → 21) : sous `/api/v1/cabinet/prospects/{id}`,
   `POST|PUT /proposition` (`missions:mission:preparer` ; `signataire` facultatif : la personne à contacter, sinon 400
