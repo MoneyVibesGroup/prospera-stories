@@ -17,8 +17,8 @@
 // - Q1 (D-L3-4) : un exercice est tenu aux cahiers (balance) OU au journal (ce module), jamais les deux (STORY-959).
 // - Q2 (D-L3-4) : le brouillard est validé avant toute balance publiée (STORY-964, 967).
 // - Q3 (D-L3-4) : la piste d'audit distingue « proposé par la machine » de « choisi par l'utilisateur » dès le socle
-//   (`provenance` de chaque entrée, STORY-958). C11 : les capacités d'IA (EPIC-117, 118) viendront de
-//   `prospera-ia-service` ; aucune n'est déclarée tant qu'elles ne sont pas dans un lot.
+//   (`provenance` de chaque entrée, STORY-958). C11 : les capacités d'IA (EPIC-117, 118) viennent de
+//   `prospera-ia-service` ; STORY-1279 (D, lot 9) déclare `comptabilite/imputation@1` (`ia`, plus bas).
 // - Droits (C7) : DÉCLARÉS et ATTRIBUÉS depuis STORY-971 (auth-service, catalogue de tenant, hors du jeton) : le
 //   rôle `CAB_ASSOCIE` reçoit les neuf, `CAB_COLLABORATEUR` six (ni `exercice:ouvrir`, ni `journal:administrer`, ni
 //   `exercice:cloturer`). Le service les lit par `GET /moi/droits` (`droits ∪ droitsHorsJeton`), jamais dans le jeton.
@@ -189,6 +189,13 @@
 //   (SHA-256), publie `comptabilite.reporting.envoye` et range le PDF à la GED. Lire : `comptabilite:dossier:consulter` ;
 //   le mot : `comptabilite:ecriture:saisir` ; envoyer : `comptabilite:periode:cloturer`. Collections
 //   `mots_du_reporting` (ajout seul) et `envois_de_reporting`.
+// - L'imputation proposée (STORY-1279, D, EPIC-117) : à une ligne à imputer d'une écriture du brouillard, un compte, une
+//   TVA et un axe proposés, avec leur provenance — « Règle » (règle d'affectation, mémoire des choix) ou « IA »
+//   (`comptabilite/imputation@1` de `prospera-ia-service`, au jeton du membre, jamais bloquante) et l'article cité.
+//   Jamais validée seule : accepter ou modifier impute le compte par le geste unitaire du brouillard, l'écriture reste
+//   au brouillard ; la décision humaine d'une proposition de l'IA publie `ia.proposition.decidee@1`. Demander et
+//   décider : `comptabilite:ecriture:saisir` ; lire : `comptabilite:dossier:consulter`. Collection
+//   `propositions_au_brouillard`.
 
 export const MANIFESTE_COMPTABILITE = {
   code: 'comptabilite',
@@ -247,7 +254,11 @@ export const MANIFESTE_COMPTABILITE = {
   // d'un dossier, une règle d'un dossier). Aucun fait.
   // 0.24.0 (2026-12-09, STORY-1206, D) : les écritures récurrentes du dossier — deux routes de lecture (les modèles du
   // dossier, un modèle et ses propositions). Aucun droit neuf (gestes sous `comptabilite:ecriture:saisir`), aucun fait.
-  version: '0.24.0',
+  // 0.25.0 (2026-12-16, STORY-1279, D) : l'imputation proposée au brouillard — une route de lecture (les propositions
+  // d'un exercice), le fait publié `ia.proposition.decidee` (v1, contrat de prospera-ia-service : la décision humaine
+  // d'une proposition de l'IA), la capacité `comptabilite/imputation@1` déclarée (C11). Aucun droit neuf (demander et
+  // décider : `comptabilite:ecriture:saisir`).
+  version: '0.25.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -291,6 +302,7 @@ export const MANIFESTE_COMPTABILITE = {
     'comptabilite.periode.cloturee', // STORY-1147 : un mois clos, l'empreinte de sa balance au dernier jour, v1 (outbox)
     'comptabilite.periode.rouverte', // STORY-1147 : un mois rouvert, avec les mois suivants, v1 (outbox)
     'comptabilite.reporting.envoye', // STORY-1164 : le reporting d'un mois figé (PDF, SHA-256), son envoi demandé, v1 (outbox)
+    'ia.proposition.decidee', // STORY-1279 : la décision humaine d'une proposition de l'IA, v1 (contrat de prospera-ia-service, outbox)
   ],
   consomme: [
     'etat-publie.changed.essai@1', // la garde (AD-24), dans l'espace d'essai
@@ -409,6 +421,7 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/regles-d-affectation/{numero}', // STORY-1203 : une règle du dossier et ses versions
     'GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes', // STORY-1206 : les modèles d'écritures récurrentes du dossier
     'GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes/{modeleId}', // STORY-1206 : un modèle et ses propositions
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/imputations-proposees', // STORY-1279 : les propositions d'imputation
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
@@ -428,4 +441,10 @@ export const MANIFESTE_COMPTABILITE = {
   objetsDeReprise: [],
 
   domainesEchange: [],
+
+  // C11 (STORY-1279) : les capacités d'IA que la comptabilité demande à `prospera-ia-service` (secteur du module, AD-47).
+  ia: {
+    capacites: ['comptabilite/imputation@1'], // STORY-1279 : compte, TVA et axe proposés à une ligne du brouillard
+    finalites: ['imputation'],
+  },
 } as const;
