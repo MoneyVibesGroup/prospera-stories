@@ -12,6 +12,13 @@
   d'exploitation du JO (p. 401-402, tables p. 430-431), 26 notes ; paquet d'états `etats-sycebnl-projets@1.0`. Fiche
   `stories/STORY-1234.md` (ready-for-dev) ; `bilan-service`, branche `c/story-1234`. Contrat annoncé (« ⚠ Contrats ») ;
   Q-PO-1234-1 → 6 (défauts appliqués) ; → A (FE-180, FE-189, portés par C).
+- **Valeurs de départ du référentiel social (16/12, demande de l'utilisateur, valeurs de Fable) — DONE :
+  `prospera-paie-service` #5 → `dev` `0c5a96c`.** Version **2026.2 embarquée** (asset `versions/social-tg-2026.2.json`,
+  vérifiée au démarrage comme une publication de la console), effet 2026-01-01 : durée légale 40 h, majorations (JOUR 20 %
+  sur 34,67 h/mois puis 40 %, NUIT 65 %, DIMANCHE_OU_FERIE 65 %), SMIG 302,89, AMU 5 % + 5 %, toutes `A_CONFIRMER`.
+  Un bulletin avec heures supplémentaires se calcule (e2e MongoDB 16/16). Q-PO-1267-1 changée ; fiche
+  `stories/STORY-1267.md` § « Valeurs de départ » ; « ⚠ Contrats ». STORY-1169 (poste 2, même dépôt) se rebase sur
+  `0c5a96c` : la période 2026-11 de `test/paie.e2e-spec.ts` lit la 2026.2 et n'attend plus.
 - **STORY-1236 (lot 9 n° 14, EPIC-285, 5 pts) — en cours depuis le 16/12** : les obligations fiscales des EBNL au Togo
   et le **report des échéances au premier jour ouvrable** (LPF Art. 5 et 19, arbitrage de Fable du 16/12) dans le
   calcul commun de fiscal-service. Fiche `stories/STORY-1236.md` (ready-for-dev) ; `prospera-fiscal-service`, branche
@@ -866,6 +873,13 @@ seulement.
   existants (TFT `NON_APPLICABLE`). Ni route, ni topic, ni paquet au catalogue (paquet d'états interne). Points
   d'extension : `executionBudgetaire` (1262), `parBailleur` (1263), note 1 zone D (1264). Fiche : `stories/STORY-1234.md`.
   **→ A (FE-180 et FE-189, portés par C)** : `projetEbnl` et la liasse des projets.
+- **2026-12-16, STORY-1267, valeurs de départ — `prospera-paie-service` (`dev` `0c5a96c`).** Sans publication à la
+  console, `GET /api/v1/paie/referentiel-social` et les bulletins de 2026 lisent désormais la **2026.2 embarquée** :
+  `source.nature` `SOCIAL_TG`, `source.version` `2026.2`, `origine` `social-tg@2026.2` et une valeur **additive** de
+  `source.statut` : `valeurs-de-depart-a-confirmer` (une version de la console garde `publie-par-la-console`). Aucun
+  élément `A_COMPLETER` ; durée, majorations, SMIG, AMU `A_CONFIRMER` avec `aConfirmer`. La console voit la 2026.2 en
+  vigueur et la 2026.1 remplacée ; sa prochaine publication est la 2026.3. Routes, schémas, fait
+  `paie.periode.cloturee@1` et manifeste inchangés (le fait porte `referentiel.nature` `SOCIAL_TG`, déjà annoncé).
 - **2026-12-16, STORY-1236 (lot 9 n° 14, EPIC-285) — `prospera-fiscal-service`, annoncé AVANT le code.** Objet commun
   `echeanceOuvrable` = `{ dateLegale, dateEffective, reportee, motif, joursFeries }` ; `motif` = `null` ou
   `{ code: 'JOUR_NON_OUVRABLE', joursNonOuvrables: [{ date, raison: SAMEDI|DIMANCHE|JOUR_FERIE, libelle }],
@@ -1081,7 +1095,8 @@ seulement.
 - **Q-PO-1267-1 (15/12, STORY-1267)** — durée légale et majorations des heures supplémentaires : rien d'inventé, elles restent
   à compléter jusqu'à la saisie sourcée par la console (défaut : aucune valeur d'essai en production). **Q-PO-1267-2** — une
   version qui prend effet en cours de mois vaut pour tout le mois (défaut : le dernier jour du mois fait foi, comme
-  `enVigueurDepuis`). Textes à fournir par l'utilisateur ou son fiscaliste.
+  `enVigueurDepuis`). Textes à fournir par l'utilisateur ou son fiscaliste. **Q-PO-1267-1 changée le 16/12** (demande de l'utilisateur,
+  valeurs de Fable) : valeurs de départ en `A_CONFIRMER` dans la 2026.2 embarquée (`0c5a96c`), au lieu de « à compléter ».
 - **❓ 2026-12-15 — STORY-1232 : le TFT des associations depuis une balance.** Le JO (p. 348) impose la méthode directe ;
   une balance N et N-1 ne porte pas les mouvements. **Choix par défaut appliqué (Q-PO-1232-1)** : chaque ligne lit des
   postes (table de D-1232-4, lignes « estimé »), `FD` (manifestations, `706` rangé en `RG` par le JO), `FL`, `FO`, `FQ`
