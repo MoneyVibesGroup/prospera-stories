@@ -31,6 +31,38 @@
     - Décisions : D-1246-1 → 15.
     - Demandes : → D (capacité et `decidee`), → A (file « à valider » servie). La demande de C (1267) est déjà servie
       (auth #75, admin-panel #55).
+- **Arbitrages du PO du 16/12 (Fable, consigne de l'utilisateur)** : 26 points rendus, texte dans
+  `coordination/arbitrages-po-groupe-B-2026-12-16.md` (16 points techniques écartés : D-1245-2, 3, 5, 6, 7, 8 ; D-1246-1,
+  2, 3, 10, 11, 12 ; D-1113-2 ; D-955-2 ; ADR 938).
+  - 1 — D-1245-1 et D-1246-4 : CONFIRME, sous condition (garde `IA_NOT_ENTITLED` en AC bloquant de 1248).
+  - 2 — D-1245-4 : CONFIRME.
+  - 3 — D-1246-5 : CONFIRME, ajout à 1269 (refuser `ACTIVE` hors développement et recette).
+  - 4 — D-1246-6 : CONFIRME, deux ajouts (`ia:registre:lire` ; file limitée aux dossiers du collaborateur).
+  - 5 — D-1246-7 : CONFIRME, sous condition (chiffrement par champ en AC bloquant dès la première donnée personnelle).
+  - 6 — D-1246-8 et 9 : CONFIRME, valeurs PROVISOIRES ; CHANGE des noms (canoniques de `prd.md`, le reste en alias).
+  - 7 — D-1246-13 : CONFIRME. 8 — D-1246-14 : CONFIRME, sous condition (aucune `ANALYSE` avant 1247). 9 — D-1246-15 : CONFIRME.
+  - 10 — Q-B-L8-6 : CONFIRME, close. 11 — Q-B-L8-5 : CONFIRME, PROVISOIRE (validation juridique). 12 — Q-B-L8-4 : CHANGE
+    (story au lot 10, défaut d'ici là, PROVISOIRE). 13 — Q-B-L8-3 : PROVISOIRE maintenu. 14 — Q-B-L8-2 : PROVISOIRE, geste de
+    l'utilisateur. 15 — Q-B-L8-1 : close. 16 — D-1131-5 : CONFIRME, close. 17 — D-1137-3 : CONFIRME la voie (a).
+  - 18 — D-1128-11 : geste de l'utilisateur, PROVISOIRE. 19 — D-1103-1 : CONFIRME, close. 20 — D-960-10 : CONFIRME.
+    21 — D-960-12 : CONFIRME. 22 — D-973-2, 5, 6 : CONFIRME. 23 — D-974-8 : CONFIRME jusqu'au rejeu du dossier d'installation.
+  - 24 — passation d'auth « sans rôle métier » : CHANGE, c'est STORY-1278 (lot 10, n° 12). 25 — réglages GitHub : geste de
+    l'utilisateur, PROVISOIRE. 26 — D-1142-8 : CHANGE, ligne « → C » (16/12) dans « Demandes ».
+  - **À reprendre par les stories à venir** (lecture obligatoire des sous-sessions) :
+    - **1248** : garde `IA_NOT_ENTITLED` en AC bloquant, aucune capacité métier ne fusionne avant elle (point 1) ; filtre de la
+      file « à valider » aux dossiers du collaborateur (FE-181 AC-6), si le code ne le fait pas, à livrer avant la gate e2e de
+      FE-181 (point 4).
+    - **1247** : aucune capacité de famille `ANALYSE` n'est servie avant elle (point 8).
+    - **1269** : refuser `IA_CAPACITE_ESSAI=ACTIVE` hors développement et recette (point 3) ; protection du registre par rôle
+      MongoDB (point 5).
+    - **Première capacité qui porte une donnée personnelle** : chiffrement par champ et clé par organisation en AC bloquant
+      (point 5).
+    - **`ia:registre:lire`** : associé du cabinet et DG du distributeur, pas `DIST_ADMIN` (point 4). Constat du 16/12 : le droit
+      est déclaré dans `manifestes/ia.manifest.ts` (commentaire « AUD, RM ») et exigé par `prospera-ia-service` (origin/dev,
+      `lecture.service.ts`) ; `auth-service` (origin/dev) et `prospera-plateforme` ne le donnent encore à aucun rôle, `DIST_ADMIN`
+      compris. Il reste à l'attribuer à l'associé et au DG.
+    - **Lot 10** : une story « période payée d'un module désinstallé » au catalogue (point 12, Q-B-L8-4), à nommer au placement,
+      sans identifiant réservé ici. Le point 24 est déjà STORY-1278.
 - **D-L9B-1 — lancement et ordre** : lancé par l'utilisateur le 15/12 ; session de groupe `moneyvibes-apps-ef`. Ordre = plan
   `PLAN-LOT-9-2026-12-08.md` §4.2 n° 1 → 11 : **1245, 1246, 1268, 1247, 1248, 1249, 1250, 1251, 1252, 1253, 1254** (≈ 100 pts).
   La demande « a » de C (SYCEBNL dans la comptabilité) est déjà servie (comptabilité #61, 10/12). Lot 10 : n° 12 → 22.
@@ -412,11 +444,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   comptabilité (`contrat/consommes/`) à votre fusion. La preuve de bout en bout de 1189 : un fait avec `dossierId` d'un
   dossier tenu au journal ⇒ `GET …/ecritures?origine=FLUX` le montre au brouillard.
 
-- **→ C (01/12, STORY-1142) : la table de passage de la liasse (`bilan-service`)** — **ouverte, décision attendue** :
-  2393 « Ouvrages d'infrastructure en cours » (texte, p. 233) est rangé en `AL` (aménagements) depuis STORY-676, d'après
-  un libellé de site ; au sens du texte il va avec 233 en `AK` ; 2394 et 2395 (aménagements en cours) tombent en `AK` par
-  239. Et 687, gardé « hors texte » dans `@2.4` parce que la table le range en `RN`. 1142 ne les corrige pas (AC-4 : la
-  liasse ne bouge pas) ; une correction serait un `@2.5` (fiche STORY-1142, D-1142-8).
+- **→ C (16/12, réponse du PO à D-1142-8, accusé de réception de C le 16/12)** : le texte de l'Acte uniforme prime. Le
+  `syscohada-revise@2.5` étant déjà publié (STORY-1227, `e6a01d5`, 08/12), le changement ira dans une **@2.6** portée par C dans
+  `bilan-service`, après la fusion de 1233 et 1234 : 2393 passe en `AK` avec 233 ; 2394 et 2395 restent en `AL` si le tableau
+  de correspondance du texte le confirme (Fable les cite de mémoire : C vérifie sur la page de l'Acte avant de publier) ; 687
+  reste « hors texte » et en `RN` ; la liasse déjà produite (`@2.4`, `@2.5`) ne bouge pas. Voir
+  `coordination/arbitrages-po-groupe-B-2026-12-16.md`, point 26. (Remplace la ligne « décision attendue » du 01/12.)
 - **→ C (2026-11-27, STORY-1131) : information** — D-979-47 est réglé côté catalogue (`fiscalite:*` effectif quand
   `declarations` ou `fiscalite` est ouvert) ; votre alignement du manifeste `declarations` reste à votre prochaine version,
   puis B le recopie. La partie A appelle vos routes d'export C13 sous le jeton du moteur (forme inchangée). Message envoyé.
@@ -747,43 +780,43 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Questions à l'utilisateur ou au PO
 
-- **Q-B-L8-6 (10/12, STORY-1265 et 1266) — l'« opérateur catalogue » est-il un rôle système à créer ?** La demande de C parlait d'un « opérateur catalogue » : aucun rôle de ce nom n'existe dans auth-service. **Choix retenu par défaut** (décision de B, confirmée par C : c'est une fonction, pas un rôle ; précédent `referentiel:publish`, STORY-149, porté par PLATFORM_ADMIN seul) : `exigences-bancaires:publier` et `modele-lettre:publier` vont à PLATFORM_ADMIN seul, aucun rôle neuf. Si le PO veut un rôle dédié, il reçoit ces deux droits (une ligne dans `system-roles.ts`, un cran de la borne du jeton : elle est pleine à 45).
+- **[CLOS le 16/12, CONFIRME, point 10 — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **Q-B-L8-6 (10/12, STORY-1265 et 1266) — l'« opérateur catalogue » est-il un rôle système à créer ?** La demande de C parlait d'un « opérateur catalogue » : aucun rôle de ce nom n'existe dans auth-service. **Choix retenu par défaut** (décision de B, confirmée par C : c'est une fonction, pas un rôle ; précédent `referentiel:publish`, STORY-149, porté par PLATFORM_ADMIN seul) : `exigences-bancaires:publier` et `modele-lettre:publier` vont à PLATFORM_ADMIN seul, aucun rôle neuf. Si le PO veut un rôle dédié, il reçoit ces deux droits (une ligne dans `system-roles.ts`, un cran de la borne du jeton : elle est pleine à 45).
 
-- **Q-B-L8-5 (09/12, STORY-1199) — le vocabulaire des finalités** : aucun document ne fixe la liste fermée des finalités
+- **[PROVISOIRE, ouverte : CONFIRME le 16/12 (version 1 à trois finalités, « Repères sectoriels » en version 2 avec 1255), le texte des clauses attend la validation juridique, point 11 — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **Q-B-L8-5 (09/12, STORY-1199) — le vocabulaire des finalités** : aucun document ne fixe la liste fermée des finalités
   (AD-13 la demande, l'IA commune en nomme deux). **Choix retenu par défaut** (D-1199-2, version `1` de
   `contrats/agent/consentements.json`) : `correction-des-erreurs` (niveaux 1 et 2), `apprentissage-commun` (niveau 3),
   `agregats-de-mesure` (niveau 3). Une finalité de plus, ou d'autres niveaux, font une version `2` du contrat ; la
   validation juridique des clauses (PRD §8.2) reste ouverte.
 
-- **Q-B-L8-4 (08/12, STORY-1192) — l'échéance d'un module désinstallé** : une échéance soldée ne prolonge pas un droit
+- **[CHANGE le 16/12, point 12 : une période payée suit le module (l'échéance soldée le note « acquis » sans le rouvrir, la réinstallation reprend le terme payé) ; story de B à nommer au lot 10 (catalogue) ; le défaut ci-dessous reste en place d'ici là, PROVISOIRE tant que les conditions commerciales ne sont pas signées — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **Q-B-L8-4 (08/12, STORY-1192) — l'échéance d'un module désinstallé** : une échéance soldée ne prolonge pas un droit
   `REVOKED` (« ne rien rouvrir de ce qu'une décision a fermé », STORY-279). Réinstallé après son échéance, le module revient
   donc avec son ancien terme (`PREAVIS`, puis `LECTURE_SEULE`) si aucun acquis du contrat ne porte la période payée.
   **Choix retenu par défaut** : rien ne change (le paiement d'un module désinstallé n'est pas prolongé en silence) ; si le
   PO veut que la période payée suive, l'échéance soldée noterait le module « acquis » (à la manière d'un module jamais
   installé), sans le rouvrir.
 
-- **Q-B-L8-3 (07/12, STORY-1190, D-1190-2) — la configuration minimale d'une instance sur site** : le PRD (NFR-10, et
+- **[PROVISOIRE, ouverte le 16/12, point 13 : valeur maintenue ; un test au volume avant S10 (29/01) lève seul le drapeau `provisoire` — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **Q-B-L8-3 (07/12, STORY-1190, D-1190-2) — la configuration minimale d'une instance sur site** : le PRD (NFR-10, et
   l'assurance FR-23 / FR-234) veut des chiffres issus d'un test au volume, qui n'est pas fait. **Choix retenu par
   défaut** : 4 processeurs, 16 Gio de mémoire, 200 Gio libres sur le volume des données (`configuration-minimale.json`
   du gabarit, `provisoire: true`) ; le montage refuse en dessous. À confirmer ou corriger par le PO avant S10 (29/01).
 
-- **Q-B-L8-2 (01/12) — le dépôt de `zone-franche-togo@1.1` et son octroi aux organisations en zone franche** : le
+- **[PROVISOIRE, ouverte le 16/12, point 14 : geste réservé à l'utilisateur, rien d'octroyé — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **Q-B-L8-2 (01/12) — le dépôt de `zone-franche-togo@1.1` et son octroi aux organisations en zone franche** : le
   catalogue connaît désormais le paquet (#97) mais **n'octroie la version à aucun pack ni aucune organisation**. Déposer
   la version et l'octroyer aux organisations en zone franche est un geste de l'utilisateur. **Choix retenu par défaut** :
   rien d'octroyé ; `@1.0` reste la version servie.
 
-- **Q-B-L8-1 (01/12) — le référentiel à contenu éditable de la console (AP-50 → 53)** : A demande au catalogue un
+- **[CLOSE le 16/12, point 15 : tranchée par le plan du lot 9 (AP-50, 52, 53 après 1265 → 1267), 1267 servie côté B — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **Q-B-L8-1 (01/12) — le référentiel à contenu éditable de la console (AP-50 → 53)** : A demande au catalogue un
   mécanisme de référentiel éditable (exigences bancaires, modèle de lettre de mission, référentiel social) et trois
   droits `…:publier`. C'est un chantier neuf, hors du plan du lot 8. **Choix retenu par défaut** : non placé au lot 8 ;
   C lit les versions publiées par paquet en attendant (D-L8-3, D-L8-4). À placer par l'utilisateur (après la comptabilité
   de B, ou au lot 9).
 
-- **STORY-1131, D-1131-5 — qui exporte les données d'une organisation par défaut ?** (ouverte) **Choix retenu par défaut,
+- **[CLOS le 16/12, CONFIRME, point 16 — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **STORY-1131, D-1131-5 — qui exporte les données d'une organisation par défaut ?** (ouverte) **Choix retenu par défaut,
   appliqué** : l'associé du cabinet (donc l'administrateur d'un cabinet et le premier administrateur d'un essai de cabinet)
   et le DG du distributeur ; pas l'administrateur du distributeur (`DIST_ADMIN` ne lit aucune donnée métier, annexe B) ;
   toute organisation peut l'attribuer à d'autres rôles (STORY-167).
 
-- **STORY-1137, D-1137-3 — comment un module s'installe-t-il dans l'essai d'un prospect ?** (ouverte, architecture ; ticket
+- **[CLOS le 16/12, CONFIRME la voie (a), point 17 ; la voie (b) est hors 1.0 — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **STORY-1137, D-1137-3 — comment un module s'installe-t-il dans l'essai d'un prospect ?** (ouverte, architecture ; ticket
   « modules ouverts dans l'essai », point 2) Deux voies : (a) **l'ordre d'ouverture porte les modules** (et leurs
   référentiels) et le moteur de l'essai les installe avant de répondre, en un geste ; (b) le BFF relaie l'offre et les
   plans au catalogue de l'essai (`?espace=ESSAI`), et la console installe après l'ouverture avec les écrans d'AP-55.
@@ -792,7 +825,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   tard, à côté de (a), pour ajouter un module pendant l'essai. Le KYC dans l'essai n'est plus une question : **Q-D-17
   confirmée** (25/11) pour balance, bilan et dossier.
 
-- **STORY-1128, D-1128-11 — la ligne « Contrat d'état publié » de `REGLES-DES-GROUPES.md` §3** (ouverte) : elle dit « figé
+- **[PROVISOIRE, ouverte le 16/12, point 18 : geste réservé à l'utilisateur (§6 des règles) — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **STORY-1128, D-1128-11 — la ligne « Contrat d'état publié » de `REGLES-DES-GROUPES.md` §3** (ouverte) : elle dit « figé
   (étiquette `contrat-etat-publie-v1`) : ajouts seulement, tout ajout facultatif (compatibilité BACKWARD vérifiée au
   registre) ». Toujours vraie, elle ne nomme ni la version figée (1.1.0, `contrat-etat-publie-v1.1`), ni « un octet = une
   version », ni le transitif ; le fichier ne change que par une PR demandée par l'utilisateur (§6). **Choix retenu par
@@ -800,7 +833,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   demandez : « figé à la dernière version de `contrat/historique/etat-publie/versions.json` : un octet = une version,
   ajouts facultatifs seuls dans une majeure, matrice inchangée, registre en BACKWARD_TRANSITIVE ».
 
-- **STORY-1103, D-1103-1 — qui touche `prospera-expert-comptable` pour l'e-mail du renvoi ?** (ouverte) Le dépôt
+- **[CLOS le 16/12, CONFIRME D, point 19 — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **STORY-1103, D-1103-1 — qui touche `prospera-expert-comptable` pour l'e-mail du renvoi ?** (ouverte) Le dépôt
   n'est tenu par personne (plan maître §2) ; il porte le consommateur des trois e-mails KYC (STORY-021, STORY-590), et
   les textes sont chez D (notification). **Choix retenu par défaut : D**, qui reçoit la demande du modèle, porte aussi
   le consommateur dans `prospera-expert-comptable` (même patron que les trois autres e-mails).
@@ -815,21 +848,21 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 - ~~**STORY-961, le plan de journaux du SMT**~~ (D-961-1) : **renversée** par l'utilisateur (18/11) et **servie par
   STORY-973** : le plan SMT déclare le journal de trésorerie (recettes et dépenses) et les à-nouveaux. Restent
-  contestables D-973-2 (le journal `AN` gardé), D-973-5 (l'écart de règlement refusé sans journal d'OD) et D-973-6
+  contestables (**CONFIRMÉS le 16/12, points 22 et 23, clos**) D-973-2 (le journal `AN` gardé), D-973-5 (l'écart de règlement refusé sans journal d'OD) et D-973-6
   (aucun compte de trésorerie imposé dans `TR`).
-- **STORY-960, les droits d'`automatisations`** (D-960-10) : l'annexe B (et l'annexe A, C7) du PRD distributeur
+- **[CONFIRME le 16/12, point 20 : l'annexe B fait foi, close — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **STORY-960, les droits d'`automatisations`** (D-960-10) : l'annexe B (et l'annexe A, C7) du PRD distributeur
   nomment `automatisations:regle:gerer`, `:regle:activer`, `:cible:valider`, `:journal:consulter` ; le manifeste
   `manifestes/automatisations.manifest.ts` déclare `:regle:ecrire`, `:regle:activer`, `:arbitrage:decider`,
   `:execution:annuler`. Auth suit l'annexe B. Choix par défaut : le manifeste se réaligne sur l'annexe avec la story
   du module. Contestable.
-- **STORY-960, rôle par défaut du distributeur** (D-960-12) : aucun ; un membre sans rôle `DIST_*` n'a aucun droit.
+- **[CLOS le 16/12, CONFIRME, point 21 : aucun rôle par défaut — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **STORY-960, rôle par défaut du distributeur** (D-960-12) : aucun ; un membre sans rôle `DIST_*` n'a aucun droit.
   Choix par défaut : on garde (FR-4). Alternative : `DIST_ADMIN` par défaut au `TENANT_ADMIN`.
 
 - ~~**STORY-951, l'invitation au réel**~~ (D-951-8) : **tranchée** par l'utilisateur (« avant février ») et
-  **servie par STORY-974** (18/11). Reste contestable D-974-8 : la liste des invités vient de l'ordre de la console,
+  **servie par STORY-974** (18/11). Reste contestable D-974-8 (**CONFIRMÉ le 16/12, point 23, jusqu'au rejeu du dossier d'installation**) : la liste des invités vient de l'ordre de la console,
   tant que le dossier d'installation (FR-8) n'est pas rejoué.
 
-- **Réglages de `centrale-service` et `agent-instance`** (STORY-955) : la fusion par commit, par squash et par rebase
+- **[PROVISOIRE, ouverte le 16/12, point 25 : geste réservé à l'utilisateur ; fusion en rebase par discipline — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **Réglages de `centrale-service` et `agent-instance`** (STORY-955) : la fusion par commit, par squash et par rebase
   est permise dans les deux dépôts. « Rebase and merge » seul est **à poser par l'utilisateur** dans les réglages
   GitHub ; la session ne touche pas aux réglages.
 - **D-955-2 : pas de NestJS au premier incrément de l'agent et de la centrale.** Ils tournent en TypeScript natif
@@ -839,11 +872,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 - **ADR « droits hors du jeton » (STORY-938)** : adoptée par défaut, sur la recommandation de A. **Contestable** par le
   PO jusqu'à sa première story de mise en œuvre.
-- **Passation d'auth, reste non traité** : la console affiche « sans rôle métier » pour un membre qui reçoit le rôle
+- **[CHANGE le 16/12, point 24 : l'API d'administration rend le rôle effectif ; c'est STORY-1278 (lot 10, n° 12) — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **Passation d'auth, reste non traité** : la console affiche « sans rôle métier » pour un membre qui reçoit le rôle
   par défaut (l'API d'administration rend le `tenantRole` stocké, pas le rôle effectif). À nommer en story (B, lot
   suivant).
 
-- **Réglages de `prospera-plateforme`** (plan §10, action 1) : « Rebase and merge » seul n'a pas pu être posé par la
+- **[PROVISOIRE, ouverte le 16/12, point 25 : geste réservé à l'utilisateur — coordination/arbitrages-po-groupe-B-2026-12-16.md]** **Réglages de `prospera-plateforme`** (plan §10, action 1) : « Rebase and merge » seul n'a pas pu être posé par la
   session (commande refusée par le mode automatique). Commits de fusion et squash y sont encore permis. À poser dans
   les réglages GitHub du dépôt.
 

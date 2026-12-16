@@ -79,6 +79,7 @@ Routes servies par `prospera-ia-service` (cliché `openapi.json`) : `GET /api/v1
 - **D-1245-1** — La garde de l'état publié (`IA_NOT_ENTITLED`, `ASSISTANT_NOT_ENTITLED`, `AUTOMATISATIONS_NOT_ENTITLED`)
   vient avec la **première route métier** (1246) : les seules routes du socle sont des routes d'instance (`sante`), que le
   moteur appelle quel que soit l'état publié (patron de STORY-975). Les trois codes sont déjà fermés dans la table.
+  - Arbitrage du PO (16/12) : CONFIRME, sous condition. La garde `IA_NOT_ENTITLED` est un AC bloquant de la fiche 1248 ; aucune capacité métier (1249 et suivantes) ne fusionne avant elle. Voir `coordination/arbitrages-po-groupe-B-2026-12-16.md`, point 1.
 - **D-1245-2** — Les manifestes ne changent pas : ils décrivent déjà le service (`:3417`, trois modules, routes `sante`).
   Le service en tient une copie à l'octet (`src/vendor/prospera-stories/`) d'où il lit les dépendances ; le catalogue a
   déjà la sienne. Aucune recopie au catalogue.
@@ -87,6 +88,7 @@ Routes servies par `prospera-ia-service` (cliché `openapi.json`) : `GET /api/v1
   contrat de proposition, les clients générés y lisent les codes.
 - **D-1245-4** — Un code interne est rendu `INTROUVABLE` (404, public), et une route inconnue rend le même corps : la
   réponse ne distingue pas « autre organisation » de « rien ici » (AD-5, AD-11).
+  - Arbitrage du PO (16/12) : CONFIRME (`INTROUVABLE` 404 identique pour « autre organisation » et « rien ici »). Point 2.
 - **D-1245-5** — Le profil local se prouve « sans port entrant » par l'absence de publication de son conteneur ; le
   balayage complet des ports d'une instance montée (`prospera-plateforme/scripts/balayage-instance.ts`, STORY-1190) se
   joue quand le service entre au gabarit d'instance (1269).
