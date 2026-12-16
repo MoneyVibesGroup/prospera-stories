@@ -763,6 +763,21 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   **Livré le 16/12** : plateforme #60 fusionnée (dev `287ff86`), étiquette annotée `contrats-ia-v2` poussée ;
   `prospera-ia-service` #2 fusionnée (dev `def6b1d`), copie vendue épinglée par sha256 (`ORIGINE.json`).
   `openapi.json` du service porte les quatre routes.
+- **2026-12-16, STORY-1268 (lot 9, n° 3) — contrat de la PASSERELLE DE LANGAGE, annoncé AVANT le code**
+  (plateforme branche `MNV-1268`, étiquette `contrats-ia-v3` après la fusion). `prospera-plateforme/contrats/ia/`, par
+  ajout : `codes-ia.json` **v3** (`FOURNISSEUR_HORS_PROFIL` 422 `REFUS`, AD-24 : le démarrage est refusé si l'adresse
+  du modèle sort de ce que le profil admet ; les 28 codes v2 inchangés) ; `redaction.schema.json` `@1` (draft-07,
+  objet fermé) : la rédaction d'une capacité de langage, dans `contenu.redaction` — `texte`, `mode` (`LANGAGE` |
+  `GABARIT`), `versionGabarit`, `modele` (si et seulement si `LANGAGE`), `mention` « Rédigé sans modèle de langage :
+  version simplifiée » (si et seulement si `GABARIT`), `motifRepli` (`PASSERELLE_INACTIVE`, `MODELE_INDISPONIBLE`,
+  `DELAI_DEPASSE`, `REPONSE_INVALIDE`, `JOURNAL_INDISPONIBLE`). `prospera-ia-service` : aucune route neuve, aucun fait
+  Kafka, aucun manifeste ; configuration lue par la passerelle seule (`LLM_BASE_URL` — vide = passerelle inactive,
+  gabarit —, `LLM_MODEL`, `LLM_REGION`, `LLM_API_KEY` facultative, `LLM_DELAI_MS` < `IA_REPONSE_DELAI_MAX_MS`,
+  `LLM_HOTES_INTERNES`) ; registre : catégorie `PASSERELLE` (`ENVOI_PASSERELLE` avant l'appel, `RESULTAT_PASSERELLE`,
+  `REFUS_PASSERELLE`) ; `sante` du module `ia` : ligne de moteur `langage` quand la passerelle est configurée ; une
+  proposition rédigée par le modèle porte `origine: LANGAGE` et `versionLangage`, un gabarit `origine: REGLE`.
+  **Pour A** : afficher `contenu.redaction.mention` quand elle est là (1254, 1272). **Pour 1269 / 1270** : seules ces
+  variables à poser. **Pour C et D** : rien. Fiche : `stories/STORY-1268.md`.
 
 - **2026-12-15, demande « aj » de C (STORY-1267, AP-53) — droit de plateforme `referentiel-social:publier`, annoncé AVANT les
   fusions.** (1) `auth-service` : un code de plus dans `Permission` et dans le catalogue de plateforme (21 codes), lu dans `perms[]`,

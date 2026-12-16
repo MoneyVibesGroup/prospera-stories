@@ -292,6 +292,14 @@ reserved_ranges:
       977/977 ; jest 178/178 hors Docker (35 sautés), contrat 23/23, tsc, lint et build 0 ; mutation 19/19. Docker : reprise de 1245 prouvée
       (/health des deux profils, contrat par HTTP 15/15, ia-local sans port) ; test/mongo et test/pile non prouvés (poste saturé, image verification non construite), à rejouer en tête de 1268. D-1246-1 → 15.
       Suivante : STORY-1268.
+  - range: "STORY-1268"
+    status: "in-progress"
+    owner: "Groupe B, lot 9, n° 3 (EPIC-255, 8 pts, rempart R7) — la passerelle de langage : compatible OpenAI, LLM_BASE_URL et LLM_MODEL en configuration, masquage, journal avant envoi, échec fermé, repli « Rédigé sans modèle de langage » ; qwen2.5:3b sous Ollama en développement ; prospera-plateforme (contrats-ia-v3), prospera-ia-service"
+    source_doc: "prospera-stories/stories/STORY-1268.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      Fiche écrite et contrat annoncé avant le code le 2026-12-16 (codes-ia v3 : FOURNISSEUR_HORS_PROFIL ;
+      redaction.schema.json @1). D-1268-1 → 11. En tête de la passe Docker : reprise de test/mongo et test/pile de 1246.
   - range: "STORY-1257 → STORY-1261"
     status: "RÉSERVÉ"
     owner: "APRÈS LA 1.0 (décision du 08/12, retirées du lot 9 ; réservation conservée, sans date) — groupe D — 1257 API publique (clés, droits, quotas), 1258 documentation et recette de l'API, 1259 collecte par e-mail dédié, 1260 collecte par WhatsApp, 1261 facture certifiée OTR"
