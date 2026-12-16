@@ -859,6 +859,18 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-16, STORY-1240 (lot 9 n° 18, EPIC-286, P5, poste 2) — `prospera-cabinet-service`, annoncé AVANT le code.** Trois
+  routes neuves sous `/api/v1/cabinet` : `GET /catalogue/missions-cles-en-main` (les sept missions, adoptées ou non,
+  `prixConseilleHt: null` : D-L9-5 ; `missions:mission:consulter`), `POST /catalogue/missions-cles-en-main/{code}/adoption`
+  (`{ prix: [{ ref, prixHt }] }` : crée les prestations marquées `cleEnMain` au catalogue du cabinet ;
+  `missions:catalogue:gerer`), `GET /facturation/honoraires-prospera?mois=AAAA-MM` (`{ devise, mois, factureHt, avoirsHt,
+  netHt, factures, parMission[] }` : HT des lignes marquées des factures émises du mois, net d'avoirs, **facturé** et
+  non encaissé ; `missions:mission:consulter`). Refus `MISSION_CLE_INCONNUE` (404), `MISSION_CLE_DEJA_ADOPTEE` (409),
+  `PRIX_A_FIXER` (422), `MOIS_INVALIDE` (422) ; `PRESTATION_EN_DOUBLE` repris. `PrestationVue` gagne `cleEnMain?`.
+  Manifeste `missions` **0.8.0** (deux lectures neuves), aucun droit, aucun fait, aucun topic. Fiche :
+  `stories/STORY-1240.md`. **→ B** : recopie du manifeste au catalogue. **→ A/C (FE-144 amendée P5)** : l'écran lit ces
+  routes.
+
 - **2026-12-16, STORY-1169 (lot 9 n° 21, EPIC-269, poste 2) — `prospera-paie-service`, annoncé AVANT le code.** Quatre routes
   neuves sous `/api/v1/paie/dossiers/{dossierId}/periodes/{periode}` : `GET /declaration-cnss` (aperçu : récapitulatif,
   lignes aux numéros d'assuré masqués, échéance, manques, version produite et dépôts ; `paie:dossier:consulter`),
@@ -1037,6 +1049,12 @@ seulement.
 > (§ « ⚠ Contrats »).
 
 ## Questions à l'utilisateur ou au PO
+
+- **❓ 2026-12-16 — STORY-1240 : les sept missions clés en main et le compteur (poste 2).** **Choix par défaut appliqués**
+  (fiche `stories/STORY-1240.md`) : **Q-PO-1240-1** — prix conseillé de chaque mission : **vide** (D-L9-5) tant que
+  l'utilisateur ne le fixe pas ; **Q-PO-1240-2** — les sept missions de la note P5, l'archivage en deux prestations
+  (mise en archive au forfait, conservation en abonnement annuel) ; **Q-PO-1240-3** — le compteur compte le **facturé**
+  net d'avoirs, pas l'encaissé ; **Q-PO-1240-4** — les prestations déjà au catalogue ne sont pas marquées après coup.
 
 - **❓ 2026-12-16 — STORY-1169 : la DRC CNSS (poste 2).** **Choix par défaut appliqués** (fiche `stories/STORY-1169.md`) :
   **Q-PO-1169-1** — modèle `.xlsx` de la CNSS inconnu (portail) : un onglet `DRC`, en-tête des 15 libellés du guide en
