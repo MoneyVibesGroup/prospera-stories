@@ -1056,6 +1056,16 @@ seulement.
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-C-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-16, STORY-1241 (lot 9 n° 19, EPIC-286, P3, R4) — `bilan-service`, module `financement`, annoncé AVANT le code (poste 2).** Une route
+  neuve : `POST /api/v1/dossiers/{dossierId}/financements/{financementId}/banques/{banqueId}/dossier/viser` (200), corps
+  `{ version?, accuses?: [{ documentId, source: OTR|CNSS|AUTRE, libelle? }] }` : le visa de l'associé sur la version figée et à
+  jour du dossier de la banque. Droit lu dans `perms[]` : `financement:dossier:valider` (existant, **aucun droit neuf**, aucune
+  demande à B). Champ neuf, en ajout seul, sur chaque génération de `GET …/dossier` : `visa` (`viseLe`, `visePar` = le `sub`,
+  `cabinet`, `version`, `empreinteDonnees`, `niveau` : DECLARE|ETABLI|ETABLI_ET_DEPOSE calculé, `accuses[]`, `mention`,
+  `caduc`). Refus nommés : `DOSSIER_BANQUE_NON_FIGE`, `DOSSIER_BANQUE_PERIME`, `DOSSIER_BANQUE_DEJA_VISE` (409),
+  `ACCUSE_INTROUVABLE` (422), `DOSSIER_FINANCEMENT_NON_MODIFIABLE`. Aucun topic, aucune migration. FE-155 (P3) lira `visa`
+  sur `GET …/dossier`. Fiche : `stories/STORY-1241.md`.
+
 ## Questions à l'utilisateur ou au PO
 
 - **❓ 2026-12-16 — STORY-1240 : les sept missions clés en main et le compteur (poste 2).** **Choix par défaut appliqués**
@@ -1387,6 +1397,10 @@ coup ») ; détail dans `stories/STORY-980.md`, « Décisions retenues par défa
   transition ; seule une commande acceptée consomme sa clé d'idempotence.
 - **D-980-3** : **pas de KYC** dans le gate de `sinistres-service` (C2 ne demande que le droit du module). Si le PO veut
   le KYC de la compagnie à chaque requête, comme dans `assurance-service`, il le dit.
+
+- **❓ 2026-12-16 — STORY-1241 : le visa du cabinet.** Choix par défaut appliqués : **Q-PO-1241-1** la remise n'exige pas le
+  visa (facultatif) ; **Q-PO-1241-2** pas d'accusé joint après le visa (nouvelle version, nouveau visa) ; **Q-PO-1241-3** pas de
+  droit propre `financement:dossier:viser`, `valider` suffit. Le PO dit s'il en veut autrement.
 
 ## Pièges rencontrés
 
