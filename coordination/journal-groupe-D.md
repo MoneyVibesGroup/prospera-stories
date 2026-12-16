@@ -27,6 +27,10 @@
 - **STORY-1279** (imputation proposée, voie IA n° 1) 🚧 — fiche et contrat annoncés avant le code le 16/12
   (`stories/STORY-1279.md`, D-1279-1 → 15 ; manifeste `comptabilite` 0.25.0). Comptabilité `MNV-1279` (`_wt-d-compta`),
   capacité `comptabilite/imputation@1` dans `prospera-ia-service` (prêt de B, fermée jusqu'à 1248, fusion après 1268).
+- **Lettre de mission (demande de l'utilisateur du 16/12)** : recherche faite, note `coordination/recherche-lettre-de-mission-2026-12-16.md`. Q-SC-2 : aucun modèle de l'ONECCA-Togo ; modèle réel retenu,
+  l'exemple de lettre de présentation de comptes du Guide pratique OHADA Tome 2 (règlement n° 01/CM/2017) ; proposition
+  2027.1 [R] à faire relire par un expert-comptable inscrit ; personnalisation par client proposée à C (story à numéroter,
+  amendement de FE-144).
 
 ### Lot 8 (archivé le 16/12) — voir `journal-groupe-D-archives.md`, « Lot 8 (archivé le 16/12) »
 
@@ -708,6 +712,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ C (2026-12-16, lettre de mission, demande de l'utilisateur) : la lettre adaptée pour un client** (ajouter, retirer
+  une facultative, réécrire une clause pour une seule mission, sans toucher au modèle du cabinet ; marque « adaptée pour
+  ce client », trace, refus nommés, effet d'un changement de modèle, assistant FE-190) et le modèle de base 2027.1 à
+  variantes par famille : story backend à numéroter par C (§ 5.3) et amendement de FE-144 (§ 5.4) dans
+  `coordination/recherche-lettre-de-mission-2026-12-16.md`. Ouverte.
 - **→ B (2026-12-16, 1279 → 1281) : capacités dans `prospera-ia-service` `src/modules/ia/capacites/` — prêt de ce dossier demandé (ou capacités écrites par B) — ouverte.**
 - **→ B (2026-12-16) : passation limitée de `prospera-comptabilite-service` pour 1279 et 1280, prise par D, rendue à leur fusion — information.**
 - **→ A (2026-12-16, FE-191, écart) : l'en-tête de l'Atelier écrit « Dossier : Ets Kossi Distribution · exercice 2024 »
