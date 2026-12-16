@@ -435,6 +435,14 @@ reserved_ranges:
     note: >-
       Fiche écrite et contrat annoncé avant le code le 2026-12-16 (D-1279-1 → 12 ; manifeste comptabilite 0.25.0 :
       une lecture, le fait ia.proposition.decidee, C11). Capacité fermée jusqu'à 1248 ; PR ia-service après 1268.
+  - range: "STORY-1280"
+    status: "in-progress"
+    owner: "Groupe D, lot 9, n° 10 (EPIC-117, 8 pts) — le lettrage proposé : rapprochements suggérés (règles du lettrage automatique de B, puis IA), provenance, prêt ou à relire (écart, partiel), décidés par un humain (accepter lettre par le geste de B, jamais modifié), acceptés en lot (25 prêts) ; décision humaine publiée par ia.proposition.decidee@1 (prospera-comptabilite-service, passation limitée de B, dossier src/propositions ; capacité comptabilite/lettrage@1 dans prospera-ia-service, prêt de B)"
+    source_doc: "prospera-stories/stories/STORY-1280.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      Fiche écrite et contrat annoncé avant le code le 2026-12-16 (D-1280-1 → 12 ; manifeste comptabilite 0.26.0 :
+      une lecture, C11). Empilée sur 1279 (MNV-1279, MNV-1279-capacite). Capacité fermée jusqu'à 1248.
   - range: "STORY-1257 → STORY-1261"
     status: "RÉSERVÉ"
     owner: "APRÈS LA 1.0 (décision du 08/12, retirées du lot 9 ; réservation conservée, sans date) — groupe D — 1257 API publique (clés, droits, quotas), 1258 documentation et recette de l'API, 1259 collecte par e-mail dédié, 1260 collecte par WhatsApp, 1261 facture certifiée OTR"
