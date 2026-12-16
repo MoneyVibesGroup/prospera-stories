@@ -20,6 +20,17 @@
     - Décisions : D-1245-1 → 8.
     - Demande reçue, non servie pendant la story : C (1267) demande à B le droit `referentiel-social:publier` dans
       auth et le relais du BFF admin-panel.
+  - **2 — STORY-1246 (16/12) — faite** :
+    - PR : plateforme **#60** (dev `287ff86`, `contrats-ia-v2`) ; ia-service **#2** (dev `def6b1d`) ; annonce et fiche :
+      stories #1454 ; clôture : stories @@DOCS@@.
+    - Preuves locales en Node 24 : plateforme 977/977 ; ia-service jest 178/178 hors Docker (35 sautés), contrat 23/23, tsc, lint et build 0 ;
+      mutation 19/19.
+    - Docker (verrou 23:35 → 00:06, 02:09 → 02:35, 02:52 → 03:21 ; rendu) : pile saine, kafka-ia sain (délais KRaft relevés),
+      **reprise de 1245 prouvée** (`/health` des deux profils, contrat par HTTP 15/15, `ia-local` sans port publié) ;
+      **non prouvés** : `test/mongo` (DepotMongo) et `test/pile` (décision par Kafka), image `verification` non construite puis poste à court de mémoire (voir « Pièges ») ; à rejouer en tête de 1268.
+    - Décisions : D-1246-1 → 15.
+    - Demandes : → D (capacité et `decidee`), → A (file « à valider » servie). La demande de C (1267) est déjà servie
+      (auth #75, admin-panel #55).
 - **D-L9B-1 — lancement et ordre** : lancé par l'utilisateur le 15/12 ; session de groupe `moneyvibes-apps-ef`. Ordre = plan
   `PLAN-LOT-9-2026-12-08.md` §4.2 n° 1 → 11 : **1245, 1246, 1268, 1247, 1248, 1249, 1250, 1251, 1252, 1253, 1254** (≈ 100 pts).
   La demande « a » de C (SYCEBNL dans la comptabilité) est déjà servie (comptabilité #61, 10/12). Lot 10 : n° 12 → 22.
@@ -285,6 +296,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ A (2026-12-16) : file « à valider » débloquée par `prospera-ia-service` #2 (`def6b1d`)** — FE-181 et FE-182 :
+  `GET /api/v1/ia/{organisationId}/propositions/a-valider?limite=&apres=` (`PROPOSEE` non échues que l'utilisateur a
+  le droit de voir, la plus pressée d'abord, `total` et curseur `suivant`) et `GET …/propositions/{propositionId}` ;
+  types à générer de `openapi.json`. Le geste accepter / modifier / rejeter passe par la route du **module
+  consommateur** (`vocabulaire`, `capacite`, `objetRef` disent lequel), qui publie `ia.proposition.decidee@1` : `ia`
+  n'a pas de route de décision (AD-41). Pour s'essayer : `IA_CAPACITE_ESSAI=ACTIVE` sert `essai/parite@1`.
+- **→ D (2026-12-16) : contrat de proposition servi par `prospera-ia-service` #2 (`def6b1d`), `contrats-ia-v2`** —
+  1279 → 1281 : déclarer la capacité au manifeste (clause C11, croisée par 1248) ; demander par
+  `POST /api/v1/ia/{organisationId}/propositions` avec le jeton de l'utilisateur ; garder la décision humaine et
+  publier `ia.proposition.decidee@1` (`MODIFIEE` exige `valeurRetenue`, `MANDAT` exige `mandatId`) ; lire
+  `ia.proposition.statut.change@1`. La capacité elle-même (fiche et règle N0) s'ajoute dans
+  `src/modules/ia/capacites/` : à demander à B, ou par passation limitée à ce dossier.
 - **→ A (2026-12-15) : AP-53 débloquée par `auth-service` #75 (`155e95f`) et `admin-panel` #55 (`4dc40f3`)** — le BFF sert les six
   routes `GET|PUT|DELETE|POST /api/v1/admin/referentiels/social-tg[…]` (corps opaques, refus `SOCIAL_*`, `CONFLIT_CONCURRENT`,
   `DROIT_INSUFFISANT` relayés tels quels ; 503 si l'amont tombe) ; le droit `referentiel-social:publier` entre dans `perms[]` du
@@ -704,6 +727,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   lit `statut.change` ; la capacité (fiche et règle N0) s'ajoute dans `src/modules/ia/capacites/`. **Pour A** (FE-181) :
   la file est une route du service ; types à générer de son `openapi.json` après la fusion du code. Fiche :
   `stories/STORY-1246.md`.
+  **Livré le 16/12** : plateforme #60 fusionnée (dev `287ff86`), étiquette annotée `contrats-ia-v2` poussée ;
+  `prospera-ia-service` #2 fusionnée (dev `def6b1d`), copie vendue épinglée par sha256 (`ORIGINE.json`).
+  `openapi.json` du service porte les quatre routes.
 
 - **2026-12-15, demande « aj » de C (STORY-1267, AP-53) — droit de plateforme `referentiel-social:publier`, annoncé AVANT les
   fusions.** (1) `auth-service` : un code de plus dans `Permission` et dans le catalogue de plateforme (21 codes), lu dans `perms[]`,
@@ -823,6 +849,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **Le builder Docker d'un poste saturé ne sort pas l'image `verification`** (16/12, STORY-1246).
+  - Passe 1 : BuildKit « NotFound: forwarding Ping: no such job » ; passe 2 : deux essais de 600 s en timeout.
+  - Le script retombe alors sur une image `ia-verification` plus ancienne (celle de 1245) : la suite de contrat y
+    passe (elle est celle de 1245), `test/mongo` et `test/pile` n'y existent pas (« No tests found », `mongo-pile=1`).
+    Conduite : étiqueter l'image de la passe (`ia-verification-<story>`) et sortir si son build échoue.
+  - Repli sans build : MongoDB 8.0 seul en jeu de réplicas (`127.0.0.1:27099`, `directConnection=true`) et
+    `test/mongo` lancé depuis l'hôte. `test/pile` (Kafka) ne se lance pas depuis l'hôte : le client natif est bloqué
+    sous Windows.
+  - Les **délais KRaft relevés** de `kafka-ia` (session 30 s, heartbeat 3 s, quorum 15 s) ont tenu : broker sain au
+    premier `up --wait`, sous la même saturation que 1245.
+- **Sous charge, le premier test d'une suite qui monte deux applications dépasse 5 s** (16/12, STORY-1246) :
+  `jest.setTimeout(30_000)` en tête de `test/contrat/suite-contrat.spec.ts`.
 - **Un poste saturé peut empêcher un Kafka KRaft à nœud unique de devenir healthy** (15/12, STORY-1245).
   - Symptôme : en boucle, « Unable to send a heartbeat because the RPC got timed out » et « Recorded new KRaft
     controller ». Le broker perd ses heartbeats vers son propre contrôleur.
