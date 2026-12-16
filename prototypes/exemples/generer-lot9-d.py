@@ -175,6 +175,28 @@ for e in ECR:
             stop("proposition IA sans confiance ni facteurs : " + e["id"])
     if p.get("article") and not p["article"].get("texte"):
         stop("article sans texte")
+# Ce que la liste de FE-171 montre aujourd'hui : chaque écriture au compte d'attente 471 (la proposition remplace 471 par ses comptes)
+CLES = {"e-01": ["FAC:SODIGAZ-G-1212"], "e-02": ["FAC:CEET-2026-12"], "e-03": ["FAC:TOGOCOM-2026-12"], "e-04": ["FAC:TOTAL-4471"],
+        "e-05": ["FAC:NSIA-2027"], "e-06": ["BQ:ORA-2026-12-12-PHARMA", "FAC:FV-2026-298"], "e-07": ["BQ:ORA-2026-12-15-FRAIS"],
+        "e-08": ["MM:TMONEY-2026-12-12"]}
+for e in ECR:
+    p = e["prop"]
+    e["journal"] = "ACH" if e["arrivee"].startswith("Facture") else ("MM" if "T-Money" in e["arrivee"] else "BQ")
+    e["cles"] = CLES[e["id"]]
+    if p:
+        dt_, ct_, att = 0, 0, []
+        for l in p["lignes"]:
+            if l[0] in (p["compte"], "4452"):
+                dt_ += l[2]
+                ct_ += l[3]
+            else:
+                att.append(list(l))
+        att.insert(0 if dt_ else len(att), ["471", lib("471"), dt_, ct_])
+    else:
+        att = [["471", lib("471"), e["montant"], 0], ["552", lib("552"), 0, e["montant"]]]
+    if sum(l[2] for l in att) != sum(l[3] for l in att) or sum(1 for l in att if l[0] == "471") != 1:
+        stop("écriture d'attente fausse : " + e["id"])
+    e["attente"] = att
 # règle n° 9 en essai : elle n'a rien proposé, et le carburant la contredit (TVA)
 if REGLES[9]["statut"] != "essai" or REGLES[9]["alors"]["tva"] != "RECUPERABLE":
     stop("la règle n° 9 de FE-170 a changé : revoir e-04")
@@ -193,9 +215,9 @@ LETT = [
     {"id": "p-9112", "compte": "411", "tiers": "Hôtel du 2 Février", "origine": "MODELE", "confiance": 0.84,
      "facteurs": ["la somme de deux factures ouvertes égale le virement", "ce client règle souvent deux factures ensemble (4 fois en 2026)"],
      "gauche": [["Facture FV-2026-301 du 20/11/2026", 240000], ["Facture FV-2026-305 du 27/11/2026", 160000]], "droite": [["Orabank · virement du 15/12/2026", 400000]]},
-    {"id": "p-9113", "compte": "401", "tiers": "CEET", "origine": "REGLE",
+    {"id": "p-9113", "compte": "401", "tiers": "TOGOCOM", "origine": "REGLE",
      "regle": {"texte": "même tiers, même montant, à moins de 30 jours"},
-     "gauche": [["Facture CEET 11/2026 du 05/11/2026", 100300]], "droite": [["Orabank · prélèvement CEET du 03/12/2026", 100300]]},
+     "gauche": [["Facture TOGOCOM 11/2026 du 08/11/2026", 29500]], "droite": [["T-Money · paiement TOGOCOM du 04/12/2026", 29500]]},
     {"id": "p-9114", "compte": "401", "tiers": "M. AMEGAN", "origine": "REGLE",
      "regle": {"texte": "même tiers, même montant, à moins de 30 jours"},
      "gauche": [["Loyer boutique de Bè, décembre 2026", 75000]], "droite": [["Caisse boutique Bè · sortie du 02/12/2026", 75000]]},
@@ -204,7 +226,11 @@ LETT = [
      "gauche": [["Facture FV-2026-290 du 10/11/2026", 500000]], "droite": [["BOA · virement du 11/12/2026", 450000]],
      "ecart": 50000, "aRelire": "Il manque 50 000 F : escompte accordé, avoir oublié ou reste dû ? Accepter lettre en partiel ; les 50 000 F restent dus."},
 ]
+LCLES = {"p-9111": ["FAC:FV-2026-311", "MM:FLOOZ-2026-12-10"], "p-9112": ["FAC:FV-2026-301", "FAC:FV-2026-305", "BQ:ORA-2026-12-15-HOTEL"],
+         "p-9113": ["FAC:TOGOCOM-2026-11", "MM:TMONEY-2026-12-04"], "p-9114": ["FAC:AMEGAN-LOYER-2026-12", "CA:BE-2026-12-02"],
+         "p-9115": ["FAC:FV-2026-290", "BQ:BOA-2026-12-11"]}
 for L in LETT:
+    L["cles"] = LCLES[L["id"]]
     lib(L["compte"])
     g = sum(x[1] for x in L["gauche"])
     dr = sum(x[1] for x in L["droite"])
@@ -225,11 +251,17 @@ MOTIFS = ["Mauvais compte, mauvaise TVA ou mauvais axe", "Pièce mal lue", "Doub
 F191 = {"dossier": "Ets Kossi Distribution", "compta": "kossi", "taux": TAUX, "axes": AXES, "ecritures": ECR, "pretes": PRETES,
         "lettrages": LETT, "lprets": LPRETS, "motifs": MOTIFS,
         "comptesPlan": sorted([c for c in PLAN if re.match(r"^6", c)]), "libs": PLAN,
-        "refus": {"p-9102": "Kofi Santos a déjà changé le compte de cette écriture, le 16/12/2026 à 10 h 12 : la proposition n'a pas été appliquée.",
-                  "p-9107": "Cette proposition a expiré le 15/12/2026 à 18 h 00 : rien n'a été changé. Elle sera refaite au prochain import du relevé."}}
-for k in F191["refus"]:
+        "refus": {"p-9102": {"cpt": "6052", "etat": "Compte choisi par Kofi Santos", "par": "Kofi Santos", "le": "2026-12-16T10:12",
+                             "phrase": "Kofi Santos a déjà choisi le compte de cette écriture, le 16/12/2026 à 10 h 12 : la proposition n'a pas été appliquée."},
+                  "p-9107": {"retiree": True, "etat": "Retirée du brouillard par Fatou Adjovi", "par": "Fatou Adjovi", "le": "2026-12-16T10:05",
+                             "phrase": "Fatou Adjovi a retiré cette ligne du brouillard (doublon du relevé du 14/12/2026), le 16/12/2026 à 10 h 05 : la proposition n'a plus d'objet."}}}
+for k, r_ in F191["refus"].items():
     if k not in PRETES:
         stop("refus hors du lot")
+    if r_.get("cpt"):
+        lib(r_["cpt"])
+    if not (CALC < r_["le"] and r_["le"][:10] == AUJ and r_["par"] in r_["phrase"]) or bool(r_.get("cpt")) == bool(r_.get("retiree")):
+        stop("refus incohérent avec la date du jour : " + k)
 
 # ───────────────────────── FE-192 : types d'action, mandats, exécutions ─────────────────────────
 TYPES = [
@@ -254,7 +286,7 @@ MANDATS = [
      "plafondMois": 1500000, "plafondUnite": 500000, "jusquau": "2027-03-31", "delivrePar": "Awa Diallo", "delivreLe": "2026-12-01", "statut": "ACTIF"},
     {"id": "m-2", "nom": "Écritures récurrentes", "type": "recurrente", "perimetre": ["Ets Kossi Distribution", "Pharmacie du Golfe", "Menuiserie Togblé"],
      "plafondMois": 2000000, "plafondUnite": None, "jusquau": "2027-06-30", "delivrePar": "Awa Diallo", "delivreLe": "2026-11-28", "statut": "ACTIF"},
-    {"id": "m-3", "nom": "Frais bancaires des relevés", "type": "frais", "perimetre": ["Ets Kossi Distribution"],
+    {"id": "m-3", "nom": "Frais bancaires des relevés", "type": "frais", "perimetre": ["Pharmacie du Golfe"],
      "plafondMois": 100000, "plafondUnite": 25000, "jusquau": "2026-11-30", "delivrePar": "Awa Diallo", "delivreLe": "2026-09-01", "statut": "EXPIRE",
      "retombee": {"le": "2026-11-30", "prevenu": "Awa Diallo"}},
 ]
@@ -275,9 +307,9 @@ EXEC = [
     ["2026-12-05T07:02", "m-1", "Pharmacie du Golfe", "Lettrage : facture Laborex LB-8812 et virement Ecobank du 04/12/2026", 312000, "FAITE", None],
     ["2026-12-09T07:02", "m-1", "Pharmacie du Golfe", "Lettrage : facture FP-2026-140 (Clinique Biasa) et virement du 08/12/2026", 450000, "FAITE",
      {"par": "Kofi Santos", "le": "2026-12-09T11:20", "pourquoi": "la clinique a payé une autre facture ; lettrage défait"}],
-    ["2026-12-11T07:02", "m-1", "Ets Kossi Distribution", "Lettrage : loyer de Bè de décembre et sortie de caisse du 02/12/2026", 75000, "FAITE", None],
+    ["2026-12-11T07:02", "m-1", "Ets Kossi Distribution", "Lettrage : facture SODIGAZ G-1111 et prélèvement Orabank du 10/12/2026", 94400, "FAITE", None],
     ["2026-12-12T07:02", "m-1", "Ets Kossi Distribution", "Lettrage : facture FV-2026-287 (Hôtel Sarakawa) et virement du 11/12/2026", 620000, "PLAFOND_UNITE", None],
-    ["2026-12-15T07:02", "m-1", "Ets Kossi Distribution", "Lettrage : facture FV-2026-298 et virement Orabank du 12/12/2026", 185000, "FAITE", None],
+    ["2026-12-15T07:02", "m-1", "Ets Kossi Distribution", "Lettrage : facture FV-2026-294 (Station Total Bè) et virement Orabank du 11/12/2026", 212400, "FAITE", None],
     ["2026-12-15T07:02", "m-1", "Pharmacie du Golfe", "Lettrage : facture Ubipharm UB-3307 et virement du 14/12/2026", 410000, "FAITE", None],
     ["2026-12-16T07:02", "m-1", "Ets Kossi Distribution", "Lettrage : facture FV-2026-302 (Clinique Autel d'Elie) et virement du 15/12/2026", 480000, "PLAFOND_MOIS", None],
 ]
@@ -310,12 +342,18 @@ for e in EXECS:
         e["depasse"] = e["consoAvant"] + e["montant"]
         if e["depasse"] <= MAN[e["mandat"]]["plafondMois"]:
             stop("refus de plafond sans dépassement")
-if (conso["m-1"], conso["m-2"]) != (1082300, 505000) or (MAN["m-1"]["pct"], MAN["m-2"]["pct"]) != (72, 25):
+if (conso["m-1"], conso["m-2"]) != (1129100, 505000) or (MAN["m-1"]["pct"], MAN["m-2"]["pct"]) != (75, 25):
     stop("consommation des mandats : %s" % conso)
+XCLES = [["REC:AMEGAN-LOYER-2026-12"], ["REC:OFFICINE-2026-12"], ["REC:ECOBANK-EMPRUNT-2026-12"], ["REC:FOURNIL-2026-12"],
+         ["FAC:CEET-2026-11", "BQ:ORA-2026-12-03"], ["FAC:LB-8812", "BQ:ECO-2026-12-04"], ["FAC:FP-2026-140", "BQ:PG-2026-12-08"],
+         ["FAC:SODIGAZ-G-1111", "BQ:ORA-2026-12-10"], ["FAC:FV-2026-287", "BQ:ORA-2026-12-11-SARA"], ["FAC:FV-2026-294", "BQ:ORA-2026-12-11"],
+         ["FAC:UB-3307", "BQ:ECO-2026-12-14"], ["FAC:FV-2026-302", "BQ:ORA-2026-12-15-ELIE"]]
+for e, k in zip(EXECS, XCLES):
+    e["cles"] = k
 EXECS.reverse()   # le journal se lit du plus récent au plus ancien
 
 REGLES192 = [
-    {"id": "r-1", "nom": "Lettrer les rapprochements sûrs", "quand": "chaque jour à 7 h 00", "si": "même montant et même tiers, ou référence de la facture dans le libellé",
+    {"id": "r-1", "nom": "Lettrer les rapprochements sûrs", "quand": "chaque jour à 7 h 00", "si": "virement ou prélèvement bancaire de même montant, avec la référence de la facture ou le même tiers",
      "type": "lettrer", "mode": "AUTO_SOUS_MANDAT", "mandat": "m-1", "creeePar": "Awa Diallo", "creeeLe": "2026-12-01",
      "passage": {"le": "2026-12-16T07:02", "faites": 0, "file": 1}},
     {"id": "r-2", "nom": "Inscrire les écritures récurrentes du mois", "quand": "le 1er de chaque mois à 6 h 00", "si": "une écriture récurrente du dossier arrive à son mois",
@@ -346,15 +384,15 @@ if [e["resultat"] for e in EXECS if e["le"].startswith("2026-12-16")] != ["PLAFO
     stop("passage du 16/12 de r-1")
 
 ARB = [
-    {"id": "a-1", "regle": "r-1", "dossier": "Ets Kossi Distribution", "lib": "Lettrer la facture FV-2026-302 (Clinique Autel d'Elie) et le virement du 15/12/2026", "montant": 480000,
+    {"id": "a-1", "regle": "r-1", "dossier": "Ets Kossi Distribution", "lib": "Lettrer la facture FV-2026-302 (Clinique Autel d'Elie) et le virement du 15/12/2026", "montant": 480000, "cles": ["FAC:FV-2026-302"],
      "pourquoi": "Le plafond de décembre du mandat « Lettrages sûrs » serait dépassé : rien n'a été fait seul.", "le": "2026-12-16T07:02"},
-    {"id": "a-2", "regle": "r-1", "dossier": "Ets Kossi Distribution", "lib": "Lettrer la facture FV-2026-287 (Hôtel Sarakawa) et le virement du 11/12/2026", "montant": 620000,
+    {"id": "a-2", "regle": "r-1", "dossier": "Ets Kossi Distribution", "lib": "Lettrer la facture FV-2026-287 (Hôtel Sarakawa) et le virement du 11/12/2026", "montant": 620000, "cles": ["FAC:FV-2026-287"],
      "pourquoi": "Le montant dépasse le plafond par action du mandat (500 000 F) : rien n'a été fait seul.", "le": "2026-12-12T07:02"},
-    {"id": "a-3", "regle": "r-2", "dossier": "Boulangerie Tokoin", "lib": "Inscrire au brouillard le loyer du fournil, décembre 2026", "montant": 350000,
-     "pourquoi": "Ce dossier n'est pas dans le périmètre du mandat « Écritures récurrentes ».", "le": "2026-12-01T06:00"},
-    {"id": "a-4", "regle": "r-3", "dossier": "Ets Kossi Distribution", "lib": "Inscrire au brouillard « FRAIS TENUE CPTE NOV » sur 631", "montant": 7500,
+    {"id": "a-3", "regle": "r-2", "proposition": True, "cles": ["REC:FOURNIL-2026-12"], "dossier": "Boulangerie Tokoin", "lib": "Inscrire au brouillard le loyer du fournil, décembre 2026", "montant": 350000,
+     "pourquoi": "L'assistant le propose (ce loyer revient chaque mois), mais ce dossier n'est pas dans le périmètre du mandat « Écritures récurrentes ».", "le": "2026-12-01T06:00"},
+    {"id": "a-4", "regle": "r-3", "dossier": "Pharmacie du Golfe", "lib": "Inscrire au brouillard « FRAIS TENUE CPTE NOV » d'Ecobank sur 631", "montant": 6000, "cles": ["BQ:ECO-2026-12-15-FRAIS"],
      "pourquoi": "Le mandat « Frais bancaires des relevés » a expiré le 30/11/2026 : la règle attend votre accord.", "le": "2026-12-15T09:14"},
-    {"id": "a-5", "regle": "r-3", "dossier": "Ets Kossi Distribution", "lib": "Inscrire au brouillard « COMMISSION VIREMENT » sur 631", "montant": 2500,
+    {"id": "a-5", "regle": "r-3", "dossier": "Pharmacie du Golfe", "lib": "Inscrire au brouillard « COMMISSION VIREMENT » d'Ecobank sur 631", "montant": 2500, "cles": ["BQ:ECO-2026-12-15-COMM"],
      "pourquoi": "Le mandat « Frais bancaires des relevés » a expiré le 30/11/2026 : la règle attend votre accord.", "le": "2026-12-15T09:14"},
 ] + [{"id": "a-%d" % (6 + i), "regle": "r-4", "dossier": d_, "lib": "Envoyer le rappel des pièces de décembre (" + n_ + ")", "montant": None,
       "pourquoi": "Un message à une personne n'est jamais envoyé seul.", "le": "2026-12-15T08:00"}
@@ -368,10 +406,28 @@ BORNE = {"defaut": 25, "max": 100, "garde": 30}
 if len(ARB) > BORNE["defaut"]:
     stop("file au-delà de la décision groupée par défaut")
 
+DELEGUE = sum(m["plafondMois"] for m in MANDATS if m["statut"] == "ACTIF" and m["delivrePar"] == "Awa Diallo")
+if DELEGUE != 3500000:
+    stop("cumul délégué par Awa Diallo : %d" % DELEGUE)
+
+# ── Une seule histoire entre FE-191 et FE-192 : ce que l'agent a lettré, ou ce qui attend l'arbitrage, n'est plus proposé ni au brouillard ──
+K191 = set(k for e in ECR for k in e["cles"]) | set(k for L in LETT for k in L["cles"])
+KLET = set(k for e in EXECS if e["resultat"] == "FAITE" and not e["annulee"] and MAN[e["mandat"]]["type"] == "lettrer" for k in e["cles"])
+KARB = set(k for a in ARB for k in a.get("cles", []))
+if K191 & KLET:
+    stop("FE-191 propose ce que l'agent a déjà lettré : " + ", ".join(sorted(K191 & KLET)))
+if K191 & KARB:
+    stop("FE-191 et la file d'arbitrage de FE-192 portent la même pièce : " + ", ".join(sorted(K191 & KARB)))
+for m in MANDATS:
+    if m["id"] == "m-3" and "Ets Kossi Distribution" in m["perimetre"]:
+        stop("frais bancaires d'Ets Kossi : FE-191 les propose déjà (règle n° 3)")
+
 F192 = {"types": TYPES, "mandats": MANDATS, "executions": EXECS, "regles": REGLES192, "arbitrage": ARB, "borne": BORNE,
         "interrupteur": {"coupePar": "Awa Diallo", "coupeLe": "2026-12-16T10:52"}, "acceptation30j": 96,
         "dossiers": ["Ets Kossi Distribution", "Pharmacie du Golfe", "Menuiserie Togblé", "Boutique Adjo", "Boulangerie Tokoin"],
-        "autorite": {"Awa Diallo": 5000000}}
+        "autorite": {"Awa Diallo": {"plafond": 5000000, "fixePar": "Awa Diallo", "fixeLe": "2026-11-20"}},
+        "delegue": DELEGUE, "resteDelegable": 5000000 - DELEGUE,
+        "charges": {"Kofi Santos": ["Ets Kossi Distribution", "Menuiserie Togblé", "Boulangerie Tokoin"]}}
 
 DATA = {"auj": AUJ, "cabinet": CAB, "f191": F191, "f192": F192}
 out = json.dumps(DATA, ensure_ascii=False, separators=(",", ":"))
