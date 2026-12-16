@@ -445,6 +445,24 @@ reserved_ranges:
       (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
       Fiche et annonce fusionnées (stories #1500). Code rendu le 2026-12-16 : ia-service PR #5 (`MNV-1249`, tête 3450f62, base dev, NON fusionnée),
       à intégrer par le poste 1 APRÈS 1248 : docker compose up d'ia-service, test/mongo, test/pile, contrat HTTP, suites Kafka, rebase.
+  - range: "STORY-1276"
+    status: "in-progress"
+    owner: "Groupe B, lot 10 n° 21 (EPIC-251, 8 pts, R2) — aide au contrôle fiscal : dossier de justification, articles cités, redressement gonflé repéré ; prospera-ia-service, sur l'ancrage 1249, fusion après 1248"
+    source_doc: "prospera-stories/stories/STORY-1276.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
+      (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
+      Fiche à écrire juste avant le code.
+  - range: "STORY-1277"
+    status: "in-progress"
+    owner: "Groupe B, lot 10 n° 22 (EPIC-251, 8 pts, R2) — optimisation fiscale légale : scénarios avec la base légale ; prospera-ia-service (calculs par fiscal), sur l'ancrage 1249, fusion après 1248"
+    source_doc: "prospera-stories/stories/STORY-1277.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
+      (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
+      Fiche à écrire juste avant le code.
   - range: "STORY-1279"
     status: "in-progress"
     owner: "Groupe D, lot 9, n° 9 (EPIC-117, 8 pts) — l'imputation proposée : compte, TVA et axe proposés à chaque ligne du brouillard, provenance (Règle, IA, article cité), jamais validée seule ; décision humaine publiée par ia.proposition.decidee@1 (prospera-comptabilite-service, passation limitée de B, dossier src/propositions ; capacité comptabilite/imputation@1 dans prospera-ia-service, prêt de B)"
