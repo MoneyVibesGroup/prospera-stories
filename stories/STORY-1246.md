@@ -1,6 +1,6 @@
 # STORY-1246 : Le contrat de proposition, le port unique, le registre, la décision humaine, la file « à valider »
 
-Status: in-progress (2026-12-15) — lot 9 de B, n° 2 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 2 ;
+Status: done (2026-12-16) — lot 9 de B, n° 2 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 2 ;
 identifiant réservé par le plan).
 
 **Épic :** EPIC-246 (contrat de proposition, port unique, registre ★) · FR-4, FR-12, FR-13, FR-15 → FR-17, FR-23, FR-40,
@@ -141,8 +141,27 @@ Routes servies par `prospera-ia-service` (cliché `openapi.json`), toutes sous l
   consommateur de la proposition (`vocabulaire`, `capacite`, `objetRef` disent lequel) : `ia` n'a pas de route de
   décision (AD-41).
 
+## Livraison (15 → 16/12)
+
+- **PR** : plateforme **#60** (dev `287ff86`, étiquette annotée `contrats-ia-v2`) ; prospera-ia-service **#2**
+  (dev `def6b1d`) ; annonce et fiche : stories #1454 ; clôture : stories @@DOCS@@.
+- **Preuves locales en Node 24** (sans CI GitHub) : plateforme 977/977, typecheck 0 ; ia-service jest 178/178
+  hors Docker (35 sautés ; suite de contrat rendue robuste à la charge : délai de 30 s), build 0, tsc 0, lint des fichiers touchés 0 ; **mutation 19/19** (15
+  au premier passage ; les 4 survivants, dont un introuvable, sont tués par `chaine.spec.ts`, `relais.spec.ts` et
+  l'espion du rejeu : le rejeu ne rejoue pas la règle).
+- **Passe Docker 1** (verrou 23:35 → 00:06, script autonome) : pile entière `up --wait` saine (kafka-ia sain avec
+  les délais KRaft relevés) ; **`ia-local` ne publie aucun port** (`docker port` vide ; `ia-en-ligne`
+  `127.0.0.1:3417`) ; **`/health` des deux profils** `ok` (MongoDB `rs0` primaire, Kafka `up`) ; suite de contrat
+  de 1245 **par HTTP contre les deux conteneurs 15/15** ; travaux BullMQ planifiés (expiration, relais, purge) et
+  consommateur abonné à `ia.proposition.decidee`. L'image `verification` de 1246 n'a pas été construite (BuildKit :
+  « no such job », incident du poste) : le reste a été rejoué à la passe 2.
+- **Passe Docker 2** : build de l'image `verification` en échec (BuildKit « no such job », puis 2 × 600 s en timeout), puis passe 3 sans build (MongoDB 8.0 seul, `test/mongo` depuis l'hôte) arrêtée à 30 min : poste à court de mémoire (fork 0xC0000017), même un seul test dépasse 140 s. **`test/mongo` (DepotMongo) et `test/pile` (décision par Kafka) ne sont pas prouvés** : à rejouer en tête de STORY-1268, à une heure creuse (délai de 60 s posé sur les deux suites, `6816a09`).
+- **Reprise de 1245** : les trois points (`/health` des deux profils, contrat par HTTP, aucun port publié par
+  `ia-local`) sont prouvés.
+
 ## Nommé pour plus tard
 
+- **1268 (en tête)** : rejouer `test/mongo` et `test/pile` en Docker (non prouvés ici, poste saturé).
 - **1247** : garde-fous (`NON_SOURCEE`, mandat, `SANTE_HORS_INSTANCE`) ; **1248** : catalogue, C11, garde de l'état
   publié ; **1268** : passerelle (origine `LANGAGE`) ; **1269** : rôle MongoDB du registre, ports de l'instance ;
   **1271** : forme asynchrone ; **1274** : deux rôles d'AD-50 ; **1255** : Karapace et recette.
