@@ -283,14 +283,13 @@ ECH = [
                   "texte": "30 % des droits si la déclaration est régularisée dans les 15 jours d'une mise en demeure, 40 % ensuite",
                   "droits": "TPU 2025 du dossier : %s F" % f(TPU_ADJO)}},
     {"dossier": "Menuiserie Togblé", "dossierId": "togble", "etat": "Acompte d'IS n° 4", "periode": "2026", "periodicite": "4 par an",
-     "date": "2026-10-31", "base": "Art. 114 CGI", "statut": "EN_RETARD", "montant": 65 * M,
-     "penalite": None, "sansPenalite": "le paquet tg-2026.4 ne publie pas la pénalité du retard d'un acompte : elle n'est pas chiffrée, et aucune action n'est proposée"},
+     "date": "2026-10-31", "base": "Art. 114 CGI", "statut": "EN_RETARD", "montant": 65 * M, "penalite115": True},
     {"dossier": "Pharmacie du Golfe", "dossierId": "golfe", "etat": "États financiers SMT", "periode": "exercice 2025", "periodicite": "annuelle",
      "date": "2026-03-31", "base": "LPF Art. 56", "statut": "REJETEE", "acte": "déposés le 27/03/2026 par Fatou Adjovi ; rejetés le 11/12/2026 (avis de rejet de l'OTR)"},
     {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "Retenues à la source sur prestations", "periode": "novembre 2026", "periodicite": "mensuelle",
      "date": "2026-12-15", "base": "LPF Art. 99", "statut": "A_DEPOSER"},
     {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "TVA", "periode": "novembre 2026", "periodicite": "mensuelle",
-     "date": None, "statut": "INDETERMINABLE", "motif": "le paquet tg-2026.4 ne publie pas encore la date de la TVA mensuelle (point « à confirmer » du référentiel)"},
+     "date": "2026-12-15", "base": "LPF Art. 60", "statut": "A_DEPOSER"},
     {"dossier": "Boulangerie Tokoin", "dossierId": "tokoin", "etat": "Déclaration statistique et fiscale", "periode": "exercice 2026", "periodicite": "annuelle",
      "date": None, "statut": "INDETERMINABLE", "motif": "les bornes de l'exercice 2026 ne sont pas saisies : c'est le premier exercice, et sa date d'ouverture manque (Bilan › Exercices)"},
     {"dossier": "Ets Kossi Distribution", "dossierId": "kossi", "etat": "Acompte d'IS n° 1", "periode": "2027", "periodicite": "4 par an",
@@ -314,6 +313,19 @@ for e in ECH:
             e["report"] = {"du": e["dateLegale"], "jourDu": JABR[J(e["dateLegale"]).weekday()], "motif": "jour non ouvrable", "base": "LPF Art. 5 et 19"}
     if e["statut"] == "EN_RETARD":
         e["retard"] = jours(e["date"], AUJ.isoformat())
+        if e.pop("penalite115", False):
+            # LPF Art. 115 : 10 % le premier mois, + 1 % par mois de retard commencé ; 1 000 F au moins.
+            debut = J(e["date"]) + dt.timedelta(days=1)
+            def mois(n):
+                y, m = debut.year + (debut.month - 1 + n) // 12, (debut.month - 1 + n) % 12 + 1
+                return dt.date(y, m, debut.day)
+            n = 1
+            while mois(n) <= AUJ:
+                n += 1
+            taux, suivant = 10 + (n - 1), mois(n)
+            e["penalite"] = {"montant": max(e["montant"] * taux // 100, 1000), "apres": max(e["montant"] * (taux + 1) // 100, 1000), "base": "LPF Art. 115",
+                             "texte": "%d %% de l'acompte dû (10 %% le premier mois, puis 1 %% par mois de retard commencé), %d %% à partir du %s" % (taux, taux + 1, suivant.strftime("%d/%m/%Y")),
+                             "droits": "acompte de %s F" % f(e["montant"])}
         if not (e.get("penalite") or e.get("sansPenalite")):
             stop("retard sans pénalité ni motif : " + e["etat"])
     if e["statut"] == "A_VENIR" and e["date"] <= AUJ.isoformat():
@@ -324,6 +336,8 @@ if [RANG[e["statut"]] for e in ECH] != sorted(RANG[e["statut"]] for e in ECH):
     stop("le calendrier n'est pas trié par urgence")
 if ECH[0]["retard"] != 259 or ECH[1]["retard"] != 43 or ECH[1]["date"] != "2026-11-02" or ECH[6]["date"] != "2027-02-01" or ECH[6]["report"]["jourDu"] != "dim.":
     stop("retards ou reports du 31/10/2026 et du 31/01/2027")
+if ECH[1]["penalite"]["montant"] != 7150 or ECH[1]["penalite"]["apres"] != 7800 or "03/01/2027" not in ECH[1]["penalite"]["texte"]:
+    stop("pénalité de l'acompte de Togblé (LPF Art. 115 : 11 % au 15/12/2026, 12 % dès le 03/01/2027)")
 if ECH[0]["penalite"]["montant"] != 28800 or ECH[0]["penalite"]["apres"] != 38400:
     stop("pénalité de taxation d'office")
 ECHEANCES = {"calculeLe": "2026-12-15T06:00", "paquet": "tg-2026.4", "feries": "jours fériés du Togo publiés par la console pour 2026 et 2027",
@@ -485,6 +499,11 @@ REDAC = {
                       ["Chef n° 2, exercice 2022 : prescrit (LPF Art. 316).", "LPF Art. 316"],
                       ["Majoration de 80 % : dissimulation non établie (LPF Art. 120).", "LPF Art. 120"]],
             "range": "Atelier › Impôts et taxes › Contrôle fiscal"}}
+import copy
+REDAC["otr22"] = copy.deepcopy(REDAC["otr"])
+REDAC["otr22"]["phrases"][0] = ["Nous accusons réception de la notification de redressement du 27/11/2026 et y répondons dans le délai de 22 jours prévu pour un contrôle ponctuel.", "LPF Art. 205"]
+REDAC["otrX"] = copy.deepcopy(REDAC["otr"])
+REDAC["otrX"]["phrases"][0] = ["Nous accusons réception de la notification de redressement du 27/11/2026 et y répondons dans le délai légal.", None]
 for k, v in REDAC.items():
     for ph in v["repli"]:
         if not ph[1]:
@@ -517,7 +536,7 @@ CONTROLE = {"dossier": "Ets Kossi Distribution", "forme": "vérification de comp
             "type": {"libelle": "vérification générale de comptabilité, sur place", "delai": 45, "lu": "lu sur l'avis du 15/06/2026"},
             "ponctuel": {"libelle": "contrôle ponctuel", "delai": 22, "legale": PONCT_LEG, "reponse": PONCT, "jourLegal": JABR[J(PONCT_LEG).weekday()],
                          "jour": JABR[J(PONCT).weekday()], "restant": jours(AUJ.isoformat(), PONCT)},
-            "types": [["generale", "Vérification générale de comptabilité (45 jours)"], ["ponctuelle", "Contrôle ponctuel, partiel ou sur pièces (22 jours)"]],
+            "types": [["generale", "Générale : 45 jours"], ["ponctuelle", "Ponctuel, partiel, sur pièces : 22 jours"]],
             "chefs": CH, "total": TOTAL,
             "reperes": [{"chef": 2, "texte": "Le chef n° 2 porte sur 2022. Le droit de reprise de l'IS 2022 s'est éteint le 31/12/2025, fin de la troisième année qui suit.", "base": "LPF Art. 316",
                          "montant": CH[1]["droits"] + CH[1]["majoration"], "origine": "REGLE", "regle": "CF-03"},
