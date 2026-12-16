@@ -5,6 +5,12 @@
 
 ## État
 
+- 🖥 **poste 2 : STORY-1276 en cours (16/12)** : aide au contrôle fiscal : dossier de justification, articles cités, redressement gonflé repéré (EPIC-251, R2), `prospera-ia-service (sur 1249, fusion après 1248)`.
+  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
+  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 **poste 2 : STORY-1277 réservée (16/12), codée après 1276** : optimisation fiscale légale : scénarios avec la base légale (EPIC-251, R2), après 1276, `prospera-ia-service (sur 1249, fusion après 1248)`.
+  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
+  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1249 — **code** : ia-service PR #5 (`MNV-1249`, tête 3450f62, base dev, NON fusionnée), à intégrer par le poste 1 **après 1248**. L'ancrage légal : `corpus-legal-tg@2025.1` (copie à l'octet, `A_VALIDER`), index, `resoudre` / `qualifierSourcage` / `extrait` (EPIC-099, R2). Reste à prouver ici : `docker compose up` d'ia-service (câblage Nest de `ModuleAncrage`), `test/mongo`, `test/pile`, suite de contrat HTTP, suites Kafka (Node 24), rebase. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1278 — **code** : auth PR #77, à intégrer par le poste 1. Le rôle métier effectif dans la réponse des membres (ticket de FE-115, arbitrage du 16/12 point 24) : `PATCH /users/{id}` rend `roleMetier`, libellé du socle de repli (la liste et la console l'avaient depuis 942). Reste à prouver ici : `docker compose up` d'auth, les quatre suites Kafka (binding natif absent sur le poste 2), e2e sur vrai MongoDB, rebase.
   Prise par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`), PR non fusionnée. Suivi : `coordination/journal-poste-2.md`.
