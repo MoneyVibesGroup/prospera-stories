@@ -196,8 +196,11 @@ def main():
          'alors': {'compte': '6055', 'tva': 'AUCUNE', 'axe': None}, 'statut': 'active', 'essaiLe': '2026-10-21',
          'versions': [v(1, '2026-10-21', PAR, 'Création : timbres et enveloppes (10 000 FCFA au plus) vont au compte 6055.')]},
         {'n': 9, 'portee': 'dossier', 'dossier': 'kossi', 'prio': 5, 'si': {'tiers': ['TOTAL TOGO'], 'libelle': [], 'min': None, 'max': None},
-         'alors': {'compte': '6041', 'tva': 'RECUPERABLE', 'axe': None}, 'statut': 'essai', 'essaiLe': None,
-         'versions': [v(1, '2026-11-27', 'Kofi Santos', 'Création : le tiers TOTAL TOGO va au compte 6041. Pas encore activée.')]},
+         # carburant du camion : 6053 « Fournitures non stockables – Autres énergies », comme le lexique de STORY-1279 ; l'historique
+         # l'avait passé en 6041 (matières consommables STOCKÉES) : l'essai le montre (16/12). Sa TVA « récupérable » reste FAUSSE à dessein :
+         # FE-191 (e-04, generer-lot9-d.py) la signale à relire (CGI Togo, art. 197, 7°).
+         'alors': {'compte': '6053', 'tva': 'RECUPERABLE', 'axe': None}, 'statut': 'essai', 'essaiLe': None,
+         'versions': [v(1, '2026-11-27', 'Kofi Santos', 'Création : le tiers TOTAL TOGO va au compte 6053. Pas encore activée.')]},
     ]
 
     # ── Historique : achats d'Ets Kossi, six mois, factices ──
@@ -258,7 +261,7 @@ def main():
     assert essais[5]['concernees'] == 5 and essais[5]['changees'] == 1, essais[5]
     assert essais[2]['gagnees'] == 0 and essais[2]['depassees'] == 5, 'la règle « gaz » du cabinet doit être dépassée par celle de SODIGAZ : %r' % essais[2]
     assert essais[4]['nonAppliquees'] == essais[4]['concernees'] and essais[4]['concernees'] == 0, essais[4]  # l'historique d'Ets Kossi n'a pas d'assurance
-    assert essais[9]['concernees'] == 4 and essais[9]['changees'] == 0, essais[9]
+    assert essais[9]['concernees'] == 4 and essais[9]['changees'] == 4, essais[9]
 
     # ── Échantillons de « Qui l'emporte ? » ──
     ech = [

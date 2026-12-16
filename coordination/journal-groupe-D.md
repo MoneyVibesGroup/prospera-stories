@@ -1646,6 +1646,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `marqueDeRegle`, lue en tête de `marqueDuCompte`). Ajouts seulement. A (f3) et C (17) : message impossible le
   16/12 (sessions hors d'atteinte après la relance) — cette annonce en tient lieu ; PR rebasée sur `origin/dev`
   juste avant la fusion.
+- **ANNONCÉ (2026-12-16, FE-170, PR de docs #1511)** — prototype, plan unique d'Ets Kossi
+  (`prototypes/exemples/generer-plan-dossier.py`, `#planDossierData`) : les libellés de 6041, 6052, 6053 et 6055 sont
+  repris du plan publié `syscohada-revise@2.5` (ils étaient inventés). Numéros inchangés ; tous les écrans qui lisent
+  `window.planDossier` les affichent ; les 34 vérificateurs de la page rendent `[]`. A et C : information.
 - **ANNONCÉ (2026-12-16, STORY-1279, avant le code)** — `prospera-comptabilite-service` (passation limitée de B ;
   dossier neuf de D `src/propositions/`), branche `MNV-1279` : `src/app.module.ts` (`PropositionsModule`),
   `src/module.manifest.ts` et sa garde (**0.25.0** après 0.24.0 de 1206), `src/config/configuration.ts` et
