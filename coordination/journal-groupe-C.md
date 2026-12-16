@@ -9,9 +9,7 @@
   FE-102 le 16/12). **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur vrai MongoDB, 8 suites rouges de ce
   poste (Kafka, délais) rejouées, régénération d'`openapi.json` après rebase sur 1236. **→ A : FE-102 peut lire** cette route.
   Suivi : `coordination/journal-poste-2.md`.
-- 🖥 **poste 2 : STORY-1284 en cours (16/12), empilée sur 1243 (#110)** : un paquet fiscal Togo par loi de finances (2024, 2025, 2026 ; 2027 à la parution de la LF au JO ; ajoutée par l'utilisateur le 11/12), `prospera-fiscal-service (module paquets)`. Fiche : `stories/STORY-1284.md`.
-  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
-  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1284 — **code** : fiscal PR #111 (`MNV-1284`, tête `540e2d1`, base `MNV-1243`, **empilée sur #110**, non fusionnée), à intégrer par le poste 1 (après #110). Trois paquets fiscaux Togo (2024, 2025, 2026) et trois surcouches zone franche en fixtures ; domaine `regles-loi-de-finances` et `ReglesLoiDeFinancesService` ; aucune route. **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur vrai MongoDB, rebase sur dev après #110 et 1236 ; **→ B : publier les six sources** (`balance-service`). Fiche : `stories/STORY-1284.md`. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 **poste 2 : STORY-1239 réservée (16/12), codée après 1284** : NAEMA facultatif et indicateurs gardés à chaque balance validée (P8, R6), `balance-service, bilan-service`.
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
   reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
