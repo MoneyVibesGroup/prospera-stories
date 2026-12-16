@@ -4,6 +4,9 @@
 
 ## État
 
+- 🖥 **poste 2 : STORY-1169 en cours (16/12)** : la déclaration CNSS mensuelle (DRC), `prospera-paie-service`.
+  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
+  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - **STORY-1234 (lot 9 n° 12, EPIC-284, 8 pts) — en cours depuis le 16/12** : les projets de développement sous SYCEBNL
   (art. 4) : tableau emplois-ressources et réconciliation de trésorerie reconstitués des balances, bilan et compte
   d'exploitation du JO (p. 401-402, tables p. 430-431), 26 notes ; paquet d'états `etats-sycebnl-projets@1.0`. Fiche
