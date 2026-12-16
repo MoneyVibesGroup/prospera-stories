@@ -46,6 +46,18 @@
     - Décisions : D-1268-1 → 11.
     - Demandes : → A (afficher `contenu.redaction.mention`). Reçues et non servies ici : C (1235 `registre-donateurs:signer`,
       1236 `jours-feries:publier`), D (1279 → 1281, dossier `capacites/`).
+  - **4 — STORY-1247 (16/12) — faite** :
+    - PR : plateforme **#62** (dev `4bd87ba`, `contrats-ia-v4`) ; ia-service **#6** (dev `90b6f5b`) ; fiche et annonce :
+      stories #1496 ; clôture : branche `docs-1247-fin`.
+    - Preuves : plateforme 985/985, typecheck 0 ; ia-service, étage `verification` 298/298, jest ciblé sur l'hôte
+      228/228, tsc et lint 0 ; mutation 16/16.
+    - **Passe Docker exclusive** (consigne de l'utilisateur ; A, C et D hors Docker ; verrou de 21:58 à 22:18, puis de
+      22:21 à 22:22) : image `verification` construite en 126 s ; pile saine, `ia-local` sans port publié ; contrat par
+      HTTP 23/23 ; `test/mongo` 65/65 ; `test/pile` Kafka 1/1 ; Ollama `qwen2.5:3b` 3/3.
+      **Dette Docker de 1245, 1246 et 1268 payée.**
+    - Décisions : D-1247-1 → 9. Au PO : D-1247-3, 4, 6, 7.
+    - Demandes : → A (types, état `NON_SOURCEE`) ; → D (rebase, `objets-interdits.json` pour 1281).
+      Le poste 2 a une PR ouverte dans `prospera-ia-service` (#5, `MNV-1249`) : à rebaser sur `90b6f5b`.
 - **Arbitrages du PO du 16/12 (Fable, consigne de l'utilisateur)** : 26 points rendus, texte dans
   `coordination/arbitrages-po-groupe-B-2026-12-16.md` (16 points techniques écartés : D-1245-2, 3, 5, 6, 7, 8 ; D-1246-1,
   2, 3, 10, 11, 12 ; D-1113-2 ; D-955-2 ; ADR 938).
@@ -351,6 +363,20 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   membre qui reçoit le rôle par défaut (l'API d'administration rend le `tenantRole` stocké, pas le rôle effectif).
 
 ## Demandes aux autres groupes
+
+- **→ A (2026-12-16) : garde-fous servis par `prospera-ia-service` #6 (`90b6f5b`), `contrats-ia-v4`** — ouverte.
+  - La réponse du port peut être `200 { etat: 'NON_SOURCEE', motif }` : une proposition sans provenance n'est ni rendue
+    ni dans la file (FE-181 AC-3 tenu par le serveur). L'écran la traite comme les autres états : rien à afficher.
+  - Une capacité de langage peut rendre `422 SANTE_HORS_INSTANCE`.
+  - Le motif de repli `CHIFFRE_NON_SOURCE` s'affiche avec la mention, comme les autres motifs.
+  - Types à régénérer depuis `openapi.json`. Fiche : `stories/STORY-1247.md`.
+- **→ D (2026-12-16) : 1247 fusionnée (`prospera-ia-service` dev `90b6f5b`)** — ouverte.
+  - Rebaser `MNV-1279-capacite` et `MNV-1280-capacite`.
+  - `capacites/fiche.ts` porte trois champs facultatifs : `effets`, `touchePersonne`, `revueJuridique`. Une fiche sans
+    `effets` est servie `JURIDIQUE_OU_FINANCIER`.
+  - Pour 1281 : copier `contrats/ia/objets-interdits.json` (plateforme, étiquette `contrats-ia-v4`) dans le chargeur
+    des types d'action.
+  - Une proposition `ANALYSE` ou `LANGAGE` sans `sources`, ou une `REGLE` sans `regleAppliquee`, rend `NON_SOURCEE`.
 
 - **→ A (2026-12-16) : mention du repli de la passerelle (`prospera-ia-service` #3, `a7bad9f`)** — **ouverte**. Une
   proposition d'une capacité de langage porte `contenu.redaction` (`redaction.schema.json` @1) ; quand
@@ -901,6 +927,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Questions à l'utilisateur ou au PO
 
+- **[OUVERTE, 16/12, STORY-1247] Garde-fous : quatre choix par défaut au PO.**
+  - **D-1247-3** : `NON_SOURCEE` n'est pas rendue et n'est visible qu'au registre. L'annexe B dit « non affichée », le
+    PRD « visible mais inacceptable ».
+  - **D-1247-4** : en ligne, même le modèle ouvert hébergé par Money Vibes est « hors instance » pour la santé (défaut
+    fermé).
+  - **D-1247-6** : une détection implicite de santé rend aussi `422`, pas le gabarit.
+  - **D-1247-7** : un chiffre non sourcé fait rendre le gabarit, pas `422` comme le dit l'annexe B.
+  - Détail : `stories/STORY-1247.md`.
+
 - **[OUVERTE, 16/12, STORY-1249 (poste 2)] Q-PO-1249-1 : qui valide le corpus CGI et LPF (extraction automatique d'un PDF, « amorce à valider
   expert »), et quand ?** Choix par défaut : statut `A_VALIDER` porté par chaque résolution ; la validation par un fiscaliste fait une version
   `corpus-legal-tg@2025.2` en `VALIDE`. **Q-PO-1249-2** : le corpus passe-t-il au catalogue (`ReferentielVersion`) ? Défaut : copie épinglée
@@ -1012,6 +1047,18 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **Un service garde en cache la clé JWKS d'un conteneur de test déjà arrêté** (16/12, STORY-1247).
+  - `ia-en-ligne` lit le JWKS de `contrat:8099` et le met en cache (jwks-rsa).
+  - Un second `docker run --name contrat` sert une clé neuve : `401` sur `test/pile/decision-kafka`.
+  - Conduite : jouer contrat, `test/mongo` et `test/pile` dans le **même** conteneur, ou relever `ia-en-ligne` entre
+    deux conteneurs.
+- **Une passe Docker ne tient que sur un poste vidé** (16/12, STORY-1247).
+  - Avant la passe exclusive : 0,5 Go libres sur l'hôte et `docker info` muet en 90 s.
+  - Après l'arrêt des jest de A, C et D et la relance de Docker Desktop : image `verification` en 126 s, toute la
+    pile en 20 min.
+  - Une passe de mutation se joue sur une copie propre, ou après Docker. La passe s'est jouée sur un worktree détaché
+    au SHA poussé, jamais sur le checkout où tourne la mutation.
 
 - **Deuxième fois : l'image `verification` ne sort pas d'un poste saturé** (16/12, STORY-1268).
   - `docker build --target verification` à 900 s : `124` (0 Go libre). Le script sort au lieu de retomber sur une image

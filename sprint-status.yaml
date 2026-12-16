@@ -403,13 +403,17 @@ reserved_ranges:
       construite en 900 s, poste à 0 Go libre) : test/mongo et test/pile (reprise de 1246), contrat par HTTP et Ollama
       qwen2.5:3b à rejouer à une heure creuse. Suivante : n° 4 du plan.
   - range: "STORY-1247"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe B, lot 9, n° 4 (EPIC-247, 8 pts, rempart R7) — les garde-fous de l'IA : autonomie interdite (objets interdits, effets des capacités), aucun chiffre inventé, santé hors instance (SANTE_HORS_INSTANCE), provenance obligatoire (NON_SOURCEE) ; prospera-plateforme (contrats-ia-v4), prospera-ia-service"
     source_doc: "prospera-stories/stories/STORY-1247.md"
     reserved_on: "2026-12-08"
     note: >-
       Fiche écrite et contrat annoncé avant la fusion le 2026-12-16 (codes-ia v4 : NON_SOURCEE ; motif de repli
-      CHIFFRE_NON_SOURCE ; objets-interdits.json 2026.1). D-1247-1 → 9.
+      CHIFFRE_NON_SOURCE ; objets-interdits.json 2026.1). D-1247-1 → 9. DONE le 2026-12-16 — plateforme #62 (dev
+      4bd87ba, tag contrats-ia-v4), prospera-ia-service #6 (dev 90b6f5b : garde-fous/, port, passerelle). Fusion sans CI
+      GitHub, sur preuves : plateforme 985/985 ; étage verification 298/298 ; mutation 16/16 ; passe Docker exclusive :
+      contrat HTTP 23/23, test/mongo 65/65, test/pile 1/1, Ollama qwen2.5:3b 3/3 (dette de 1245, 1246, 1268 payée).
+      Au PO : D-1247-3, 4, 6, 7. Suivante : STORY-1248.
   - range: "STORY-1278"
     status: "code"
     owner: "Groupe B, lot 10 n° 12 (3 pts, R7) — le rôle métier dans la réponse des membres : l'API d'administration de auth-service rend le rôle effectif (rôle par défaut du vertical compris), ticket de FE-115 (arbitrage du PO du 16/12, point 24)"

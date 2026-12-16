@@ -1,6 +1,6 @@
 # STORY-1247 : Les garde-fous de l'IA : autonomie interdite, aucun chiffre inventé, santé hors instance, provenance obligatoire
 
-Status: in-progress — lot 9 de B, n° 4 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 4 ; identifiant
+Status: done (2026-12-16) — lot 9 de B, n° 4 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 4 ; identifiant
 réservé par le plan).
 
 **Épic :** EPIC-247 (garde-fous ★) · FR-14, FR-16, FR-19, FR-20, FR-26, FR-28, FR-36, FR-143, FR-179 · spine de l'IA
@@ -121,3 +121,30 @@ capacité gagne `effets[]`, `touchePersonne` et `revueJuridique` (facultatifs) ;
   à afficher).
 - **1281 (D)** : `objets-interdits.json` (contrats-ia-v4) est la liste à copier ; la fiche de capacité porte `effets`.
 - **1279 (D)** : `comptabilite/imputation@1` reste `JURIDIQUE_OU_FINANCIER` (sans `effets`, elle l'est de toute façon).
+
+## Livraison (16/12)
+
+- **PR** : plateforme **#62** (dev `4bd87ba`, étiquette annotée `contrats-ia-v4`) ; prospera-ia-service **#6** (dev
+  `90b6f5b`) ; fiche et annonce : stories #1496 ; clôture : branche `docs-1247-fin`.
+- **Preuves locales** (sans CI GitHub) : plateforme 985/985 (`contrats-ia` 22/22), typecheck 0 ; ia-service, étage
+  `verification` (lint, typecheck, jest) 298/298, 69 sautés hors pile ; jest ciblé sur l'hôte 228/228 (garde-fous 82,
+  dont le corpus de santé implicite à fuite 0) ; `openapi.json` régénéré ; **mutation 16/16** (objets interdits, chargeur,
+  provenance, chiffres, santé, passerelle, port).
+- **Passe Docker exclusive** (consigne de l'utilisateur ; verrou de 21:58 à 22:18, puis de 22:21 à 22:22) :
+  - image `verification` construite en 126 s ; pile `en-ligne` et `local` saine, `ia-local` sans port publié ;
+  - contrat par HTTP contre les deux profils : 23/23 ;
+  - `test/mongo` 65/65 : 1246, 1268 et ces garde-fous sur MongoDB réel ;
+  - `test/pile` (décision par Kafka) : 1/1, rejoué sur un service neuf (cache JWKS, voir « Pièges » du journal) ;
+  - Ollama `qwen2.5:3b` (profil `langage`) : `langage.spec` 3/3. Le modèle rédige en `LANGAGE` et passe le contrôle
+    des chiffres ; une note médicale en `EN_LIGNE` rend `422 SANTE_HORS_INSTANCE`.
+  - La dette Docker de 1245, 1246 et 1268 est payée.
+- **Au PO** : D-1247-3, D-1247-4, D-1247-6, D-1247-7 (journal de B, « Questions »).
+
+## Nommé pour plus tard
+
+- **1248** : la garde `IA_NOT_ENTITLED` et le catalogue lisent les fiches gardées (catégorie forcée, revue juridique).
+- **1254, 1272** : `PHRASE_SANS_SOURCE` par phrase, et le contrat de la rédaction sourcée.
+- **1273** : l'équité, `VARIABLE_NON_AUTORISEE`, l'interrupteur de revue juridique tracé.
+- **1281 (D)** : le chargeur des types d'action lit `objets-interdits.json` ; le balayage CI des étiquettes `ia:*`.
+- **Lot 11 (assurance)** : `MONTANT_INTERDIT` et ses `interdictions[]`.
+- **Plus tard** : l'observation et l'opposition de la personne concernée (FR-22), l'échantillon d'audit (FR-27).
