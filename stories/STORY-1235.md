@@ -60,6 +60,8 @@ dons en numéraire avec le poste `RC` des états de 1232.
   « néant (déclaré par l'entité) ». *Défaut d'origine (exigée dans tous les cas) abandonné.*
   **Suite de maquette pour C** : la case « Le donateur n'a pas d'adresse électronique » du prototype (vue `app`, fiche
   d'un don) n'est pas dessinée maintenant (A tient le prototype pour son paquet 2) ; à faire avec FE-180.
+  **Dessinée avec FE-189** (fiche de l'écriture sous le registre, cinq états) : maquette validée par Claude (groupe C) par délégation de l'utilisateur, le 16/12/2026 ; elle
+  vaut pour l'onglet « Registre des donateurs » de FE-180.
 - **D-1235-5 — Le rapprochement avec les états (`GET …/rapprochement?jeuEtatsId=`) est informatif.** Il lit la liasse du
   jeu d'états (calculée pour un brouillon, figée sinon), son poste `RC` en N, et la somme des dons **en numéraire**
   (`ESPECES`, `CHEQUE`, `VIREMENT`) datés dans l'exercice du jeu ; statut `CONCORDANT` ou `ECART` (avec l'écart), et le
