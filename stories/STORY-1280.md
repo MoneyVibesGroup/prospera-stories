@@ -83,7 +83,7 @@ aucune migration en vol ; aucune demande « → D » sur le lettrage chez A, B o
   969 et 1144 : RÉFÉRENCE, puis MONTANT_ET_DATE ; fenêtre de 90 jours par défaut, seuil d'écart de B), provenance
   `REGLE`, source `REGLE_DU_LETTRAGE`, le critère cité ; (2) l'**IA**, seulement pour les comptes de tiers où il reste,
   après les règles, des lignes ouvertes au débit **et** au crédit. Aucune mémoire des lettrages (il n'en existe pas).
-  *Au PO* : l'IA n'est demandée que là où les règles n'ont rien trouvé (sobriété, patron de D-1279-2).
+  *Au PO* : l'IA n'est demandée que là où les règles n'ont rien trouvé (sobriété, patron de D-1279-2). **Tranché par Fable (PO délégué), 16/12.**
 - **D-1280-3** — Une demande porte sur l'exercice ouvert et tenu au journal (refus de B sinon), un `tiersId` facultatif
   et une `fenetreJours` facultative (0 à 366). L'IA est demandée pour **20 comptes de tiers au plus** par demande, **40
   lignes au plus** par compte (les plus anciennes) ; à la première panne, on s'arrête (patron de 1279).
@@ -101,11 +101,11 @@ aucune migration en vol ; aucune demande « → D » sur le lettrage chez A, B o
   `REJETEE` ; `MODIFIEE` est refusée (400 `DECISION_NON_PERMISE`). Motifs (liste fermée de la fiche) : `CORRECTE`
   (accepter), `INCORRECTE` ou `NON_PERTINENTE` (rejeter, défaut `INCORRECTE`). Commentaire libre dans la comptabilité
   seulement. *Au PO* : modifier un rapprochement proposé (retirer une ligne, changer un montant) se fait en lettrant à
-  la main, hors de la proposition.
+  la main, hors de la proposition. **Tranché par Fable (PO délégué), 16/12.**
 - **D-1280-7** — **Prête et réserves** (patron de D-1279-13, 14) : `prete = PROPOSEE ∧ non caduque ∧ reserves = []`.
   `ECART_A_SOLDER` quand débit ≠ crédit ; `LETTRAGE_PARTIEL` quand une ligne n'est prise qu'en partie. Une proposition
   avec réserve ne part qu'à l'unité. *Au PO* : un écart sous le seuil est « à relire » (FE-191 : « il manque … »), même
-  quand la règle de B l'aurait soldé seule.
+  quand la règle de B l'aurait soldé seule. **Tranché par Fable (PO délégué), 16/12.**
 - **D-1280-8** — **La demande à l'IA** : `POST {IA_SERVICE_URL}/ia/{organisationId}/propositions` au jeton du membre,
   une par compte de tiers, `capacite` `comptabilite/lettrage@1`, `versionParametres` `lettrage@1`, `mode`
   `SUGGESTION`, `objetRef { type: 'compte-de-tiers', id: tiersId }`, `cleIdempotence` `lettrage-<empreinte>`. Données
@@ -122,12 +122,14 @@ aucune migration en vol ; aucune demande « → D » sur le lettrage chez A, B o
   `fenetreJours` : le plus fort pris à hauteur du plus faible (un règlement partiel). **Plusieurs solutions ou aucune :
   pas de proposition** (contenu vide, confiance 0 ; principe de Fable pour le lexique de 1279). Confiance : 0,8 (somme),
   0,6 (seule ligne). `regleAppliquee` toujours rempli (1247). Déclarée mais **fermée** jusqu'à 1248. *Au PO* : ces deux
-  rapprochements et leurs confiances.
+  rapprochements et leurs confiances. **Tranché par Fable (PO délégué), 16/12.** Précisions de Fable : une somme exacte sans réserve est « prête », donc
+  acceptable en lot ; la seule ligne ouverte (lettrage partiel) prend la réserve `LETTRAGE_PARTIEL` et ne s'accepte
+  qu'à l'unité ; un écart retombe sous D-1280-7 ; la confiance reste indicative et n'entre pas dans « prête ».
 - **D-1280-10** — Les droits : demander et décider sous `comptabilite:lettrage:realiser` (le geste de lettrer, celui de
   969) ; lire sous `comptabilite:dossier:consulter`. Aucun droit neuf. Côté `ia`, `ia:capacite:consulter` (demande de
   1279 à B, avec 1248).
 - **D-1280-11** — Les routes de 969 (`…/lettrages/propositions`, `…/acceptation`) **restent** : rien ne les retire.
-  FE-191 lit les routes de 1280. *Au PO* : retirer ou aligner les routes de 969 après FE-191 (→ B, son choix).
+  FE-191 lit les routes de 1280. *Au PO* : retirer ou aligner les routes de 969 après FE-191 (→ B, son choix). **Tranché par Fable (PO délégué), 16/12.**
 - **D-1280-12** — Les propositions sont effacées avec l'organisation (plan d'effacement) et ne sont pas exportées
   (calculées, redemandables).
 
