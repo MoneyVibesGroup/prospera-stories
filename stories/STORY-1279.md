@@ -1,6 +1,6 @@
 # STORY-1279 : l'imputation proposée — compte, TVA et axe proposés à chaque écriture du brouillard
 
-Status: in-progress — fiche et contrat annoncés avant le code le 2026-12-16 — lot 9 de D, n° 9 (voie IA, n° 1)
+Status: done — livrée le 2026-12-17 (prospera-comptabilite-service #63, dev `9404242` ; prospera-ia-service #8, dev `d2d2021`) ; fiche et contrat annoncés avant le code le 2026-12-16 — lot 9 de D, n° 9 (voie IA, n° 1)
 
 **Plan :** `coordination/PLAN-LOT-9-2026-12-08.md` §6.2, ligne n° 9 : « imputation proposée : compte, TVA et axe
 proposés à chaque écriture, provenance, jamais validée seule » ; §2.1 étape 3 (« imputation et lettrage proposés ») ;
@@ -258,6 +258,20 @@ exercices/{exerciceId}/imputations-proposees` :
 - → B : le droit `ia:capacite:consulter` (ou le droit que 1248 retiendra) dans le jeton des rôles du cabinet
   (`CAB_ASSOCIE`, `CAB_COLLABORATEUR`) : sans lui, `ia` refuse la demande (404 `ROLE_NON_AUTORISE`) et la comptabilité
   dit l'IA `INDISPONIBLE`. À servir avec 1248.
+
+## Preuves (2026-12-17, sans CI GitHub)
+
+- Comptabilité `3d4620f` (sur `dev` `303e580`, sans rebase) : lint, tsc, build 0 ; `npm test -- --ci` dans l'image de
+  vérification Linux 140/140 suites, 2252 passés ; socle Docker `imputation-proposee` 21/21, `regles-d-affectation`,
+  `actions-en-masse`, `ecritures`, `memoire`, `instance` verts ; `schemas:compatibilite` 0 ; mutants 14/14 tués.
+- Preuve réelle `test/socle/ia-reelle` contre `prospera-ia-service` `dev` `458feda` (cas réel de 1248 : état publié
+  `ia` et `comptabilite` EN_SERVICE, capacité ouverte sans essai) : 4 passés (électricité 6052/4452 idempotente,
+  libellé inconnu, jeton sans droit INDISPONIBLE, fait `ia.proposition.decidee@1` décidé ACCEPTEE au registre).
+- Ajouts depuis le contrat, au fil de B : `RIEN_A_PROPOSER` lu comme « source suivante », `CAPACITE_NON_DECLAREE`,
+  `IA_NOT_ENTITLED`, `NON_INSTALLE`, `NON_SOURCEE` lus sans exception (INDISPONIBLE ou état), `dossierId` envoyé (v5).
+- ia-service #8 : lexique N0 de 17 entrées (D-1279-10), 29 tests ; capacité ouverte par 1248 (`CAPACITES_METIER`).
+- Reste hors de cette fusion : N0 « rien à proposer » côté ia (`rienAProposer`, PR relue par B) ; preuve « langage »
+  (vrai modèle, `essai/redaction@1`) dans la fenêtre mémoire commune avec 1280 (D-1279-16).
 
 ## Nommé pour plus tard
 

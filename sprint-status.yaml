@@ -560,13 +560,17 @@ reserved_ranges:
       (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
       Fiche à écrire juste avant le code.
   - range: "STORY-1279"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe D, lot 9, n° 9 (EPIC-117, 8 pts) — l'imputation proposée : compte, TVA et axe proposés à chaque ligne du brouillard, provenance (Règle, IA, article cité), jamais validée seule ; décision humaine publiée par ia.proposition.decidee@1 (prospera-comptabilite-service, passation limitée de B, dossier src/propositions ; capacité comptabilite/imputation@1 dans prospera-ia-service, prêt de B)"
     source_doc: "prospera-stories/stories/STORY-1279.md"
     reserved_on: "2026-12-08"
     note: >-
       Fiche écrite et contrat annoncé avant le code le 2026-12-16 (D-1279-1 → 12 ; manifeste comptabilite 0.25.0 :
       une lecture, le fait ia.proposition.decidee, C11). Capacité fermée jusqu'à 1248 ; PR ia-service après 1268.
+      DONE le 2026-12-17 : prospera-comptabilite-service #63 (dev 9404242) et prospera-ia-service #8 (dev d2d2021),
+      fusionnées sans CI GitHub sur preuves locales (unitaires 2252 dans l'image Linux, socle Docker, preuve réelle contre
+      ia-service 458feda au cas de 1248, schémas, mutants 14/14). Capacité ouverte par 1248 (ia #14, 458feda). Reste : N0
+      « rien à proposer » côté ia (PR relue par B) ; preuve « langage » (vrai modèle) dans la fenêtre mémoire commune avec 1280.
   - range: "STORY-1280"
     status: "in-progress"
     owner: "Groupe D, lot 9, n° 10 (EPIC-117, 8 pts) — le lettrage proposé : rapprochements suggérés (règles du lettrage automatique de B, puis IA), provenance, prêt ou à relire (écart, partiel), décidés par un humain (accepter lettre par le geste de B, jamais modifié), acceptés en lot (25 prêts) ; décision humaine publiée par ia.proposition.decidee@1 (prospera-comptabilite-service, passation limitée de B, dossier src/propositions ; capacité comptabilite/lettrage@1 dans prospera-ia-service, prêt de B)"
