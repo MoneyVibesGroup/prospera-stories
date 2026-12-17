@@ -34,6 +34,8 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 # (numéro, libellé). 6041, 6052, 6053, 6055 : libellés LUS au plan publié syscohada-revise@2.5 (src/plan-propre/plans-publies.json de la
 # comptabilité, 16/12) ; ils étaient inventés. 605900 est un compte du dossier désactivé (FE-149) : il reste au plan mais n'est plus proposé.
 PLAN_KOSSI = [
+    ('162', 'Emprunts et dettes auprès des établissements de crédit'),   # plan publié syscohada-revise@2.5 (FE-172, 17/12) : l'emprunt du camion
+    ('671', 'Intérêts des emprunts'),   # plan publié syscohada-revise@2.5 (FE-172, 17/12)
     ('191', 'Provisions pour litiges'),
     ('1981', 'Provisions pour amendes et pénalités'),
     ('1988', 'Provisions pour divers risques et charges'),
@@ -135,7 +137,7 @@ PLAN_CABINET = [
 # comptes désactivés dans le plan du dossier (restent au plan, ne sont plus proposés à la saisie)
 DESACTIVES = {'kossi': ['605900'], 'cabinet': []}
 # comptes que les GESTES ajoutent au plan : ils ne sont PAS au plan de départ (FE-169 : fichiers d'exemple ; FE-172 : emprunt)
-ABSENTS_DE_DEPART = {'kossi': ['162', '625', '632', '658', '671'], 'cabinet': ['604', '622', '625', '631']}
+ABSENTS_DE_DEPART = {'kossi': ['625', '632', '658'], 'cabinet': ['604', '622', '625', '631']}
 
 
 def lire(chemin):
@@ -208,7 +210,7 @@ def construire(chemin):
         comptes_de(json_de(H, ident), 'kossi', sortie)
         for c, n in sortie:
             if ident == 'recData' and n in ABSENTS_DE_DEPART['kossi']:
-                continue    # l'emprunt : 162 et 671 sont ajoutés par le geste « ajouter au plan »
+                continue    # (17/12 : plus aucun compte de FE-172 n'est ajouté par un geste ; 162 et 671 sont au plan publié)
             assert n in plan[c], ident + ' : le compte ' + n + ' n\'est pas au plan de ' + c
             nb += 1
     fac = json_de(H, 'facData')
