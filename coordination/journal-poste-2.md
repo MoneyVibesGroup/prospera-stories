@@ -22,6 +22,22 @@
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
 
+## Attribuées au poste 2, pas encore commencées (décision de l'utilisateur, 17/12)
+
+L'utilisateur a attribué ces stories au poste 2 le 17/12, **sans lancer leur code pour l'instant**. Elles ne sont pas
+réservées au tracker (règle §1.11 point 2 : la réservation se fait juste avant le code) ; **les sessions du poste 1 ne
+les prennent pas sans un accord de l'utilisateur**. Quand le code est lancé, chacune est réservée comme les autres.
+
+| Story | Groupe | Objet | Pts | Dépôt et module | Préalable |
+|---|:-:|---|:-:|---|---|
+| STORY-1262 | C (lot 10) | SYCEBNL : budget par projet et par ligne, engagements, tableau d'exécution budgétaire | 8 | `bilan-service`, module `ebnl` | 1234 ✅ |
+| STORY-1254 | B (lot 9) | bilan en langage clair, sourcé (P3) | 5 | `prospera-ia-service`, module propre | fusion après 1248 |
+| STORY-1250 | B (lot 9) | rattachement d'un compte inconnu, écart annoncé / recalculé | 13 | `prospera-ia-service`, module propre | fusion après 1248 |
+| STORY-1251 | B (lot 9) | contrôle de balance qui explique | 5 | `prospera-ia-service`, module propre | fusion après 1248 |
+| STORY-1252 | B (lot 9) | trésorerie à 13 semaines et dossiers fragiles (P6) | 8 | `prospera-ia-service`, module propre | fusion après 1248 |
+| STORY-1253 | B (lot 9) | impact d'une mesure sur le portefeuille, courrier prêt (P6) | 5 | `prospera-ia-service`, module propre | fusion après 1248 |
+| STORY-1281 | D (lot 9) | agents sous mandat : types d'action, mandat borné, plafond, interrupteur | 13 | `prospera-ia-service`, `src/modules/automatisations` | 1246 ✅, 1247 ✅ |
+
 ## File d'intégration (règle §1.11 point 7 : une PR à la fin de chaque story du groupe)
 
 Le groupe titulaire prend **la première ligne de sa file dont les préalables sont remplis**, et la coche ici

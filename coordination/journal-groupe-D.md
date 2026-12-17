@@ -5,6 +5,8 @@
 
 ## État
 
+- 🖥 **Attribuée au poste 2 par l'utilisateur (17/12), code pas encore lancé** : STORY-1281 (agents sous mandat).
+  Ne pas la prendre sans accord de l'utilisateur ; 1282 et FE-192 en dépendent. Détail : `coordination/journal-poste-2.md`.
 ### Lot 9 (lancé par l'utilisateur le 2026-12-16) — `PLAN-LOT-9-2026-12-08.md` §6
 
 - **Ordre de l'utilisateur (16/12, « suis cet ordre »)**, échéance : recette intermédiaire de la 1.0 le 19/12.
