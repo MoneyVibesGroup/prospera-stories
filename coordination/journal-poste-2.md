@@ -20,7 +20,7 @@
 | 10 | STORY-1277 optimisation fiscale légale (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248, #5 et #10) | ia #11 |
 | 11 | STORY-1262 SYCEBNL : budget, engagements, tableau d'exécution budgétaire (lot 3) | C | `bilan-service` (module `ebnl`) | **code** (17/12) : à intégrer par le poste 1 | bilan #231 |
 | 12 | STORY-1254 bilan en langage clair, sourcé (lot 3) | B | `prospera-ia-service` (module propre, fusion après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248) | ia #13 |
-| 13 | STORY-1281 agents sous mandat (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`) | en cours (17/12) | — |
+| 13 | STORY-1281 agents sous mandat (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`) | **code** (17/12) : à intégrer par le poste 1 | ia #16 |
 | 14 | STORY-1282 automatisations planifiées (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`, après 1281) | réservée (17/12) | — |
 | 15 | STORY-1285 lettre adaptée pour un client (lot 4) | C | `prospera-cabinet-service` (module `missions`) | réservée (17/12) | — |
 | 16 | STORY-1286 modèle de base 2027.1 à variantes (lot 4) | C | `prospera-cabinet-service` (module `missions`, après 1285) | réservée (17/12) | — |
@@ -66,6 +66,12 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 3 | STORY-1276 aide au contrôle fiscal | ia #10 | #5 fusionnée ; inscription au pack cabinet (1248) | |
 | 4 | STORY-1277 optimisation fiscale légale | ia #11 | #10 fusionnée ; inscription au pack cabinet (1248) | |
 | 5 | STORY-1254 bilan en langage clair | ia #13 | 1248 fusionnée ; inscription au pack cabinet | |
+
+**Groupe D**
+
+| Ordre | Story | PR de code | Préalable | Intégrée |
+|:-:|---|---|---|---|
+| 1 | STORY-1281 agents sous mandat | ia #16 | aucun ; droits auth (→ B : `automatisations:mandat:consulter\|delivrer\|revoquer`, `:interrupteur:basculer`, `:autorite:fixer`, `:execution:demander`, `:portee:portefeuille`) ; `test/mongo/agents.mongo.spec.ts` à rejouer ; `openapi.json` à régénérer si une autre PR l'a changé | |
 
 Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `paie` 0.4.0 (1169) et `missions` 0.8.0
 (1240) ; publication des six paquets fiscaux de 1284 dans `balance-service`.

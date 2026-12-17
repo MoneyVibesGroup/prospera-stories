@@ -536,14 +536,18 @@ reserved_ranges:
       jest 385 verts / 69 sautés (58 de 1254), mutations 16/16 tuées. Reste au poste 1 : docker compose up, test/mongo, test/pile, Kafka,
       inscription au pack cabinet (1248), clause C11 du manifeste bilan, rebase.
   - range: "STORY-1281"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe D, lot 9 n° 11 (EPIC-254, 13 pts) — agents sous mandat : types d'action, mandat borné, plafond, interrupteur ; rien d'engageant en automatique ; prospera-ia-service, src/modules/automatisations ; après 1246 ✅ et 1247 ✅"
     source_doc: "prospera-stories/stories/STORY-1281.md"
     reserved_on: "2026-12-08"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
       (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du poste 1 ne la prend.
-      Fiche à écrire juste avant le code.
+      CODE le 2026-12-17 : prospera-ia-service PR #16 (base dev, NON fusionnée, tête a8426e3), docs #1557 ; eslint 0, tsc 0, build OK,
+      balayage 52/52, jest 434 verts / 95 sautés (53 des agents), mutations 22/22 rouges. Reste au poste 1 : docker compose up, test/mongo
+      (agents.mongo.spec.ts), test/pile, Kafka ; droits auth -> B (automatisations:mandat:*, interrupteur:basculer, autorite:fixer,
+      execution:demander, portee:portefeuille) ; exécutant assistant + faits ia.execution.* ; portée des dossiers par public.ts d'ia.
+      1282 part de la branche MNV-1281.
   - range: "STORY-1273"
     status: "in-progress"
     owner: "Groupe B, lot 10 n° 17 (EPIC-249, 8 pts) — score de santé du dossier client : note expliquée, variables fermées, jamais bloquant ; prospera-ia-service (module propre)"
