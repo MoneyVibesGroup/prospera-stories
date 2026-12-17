@@ -9,6 +9,9 @@
   figée, sections SYCEBNL de l'export) ; choix de Fable appliqués (premier exercice attesté, `H` saisi, gel refusé sans
   eux, `ESTIME` imprimé). Fiche `stories/STORY-1237.md` (done) ; bilan-service #230 (`dev` `e2206e4`). Contrat publié
   (« ⚠ Contrats ») ; Q-PO-1237-1 → 4 (défauts appliqués) ; → A (FE-180, porté par C). Débloque FE-180 (liasse), 1238.
+  **Correctif du 17/12** (Fable : Q1, Q2 et Q4 confirmées, Q3 changée) : reprise `projet.cumulsDebut`, gel refusé pour
+  `CUMULS_A_COMPLETER` et `N1_ROUVERTE`, bilan-service #233 (`dev` `7c1a31d`). La réserve de Q1 est notée dans
+  STORY-1262, et FE-180 est complétée (« ⚠ Contrats »).
 - 🖥 **poste 2 : STORY-1285 en cours (17/12)** : la lettre adaptée pour un client, `prospera-cabinet-service` (module
   `missions`) ; branche `MNV-1285` **empilée sur `MNV-1240`** (cabinet #15, D-1285-11). Fiche complétée, contrat annoncé
   ci-dessous. Aucune session du poste 1 ne la prend.
@@ -976,7 +979,7 @@ seulement.
   **→ A (FE-180, porté par C)** : `etatsEbnl`, `cumulsDepuis`, la saisie de `H` et la case « premier exercice » ; et
   depuis le 17/12, **la saisie des cumuls de reprise** (`projet.cumulsDebut`, ligne `cumulable`, `cumulsOrigine`), plus
   les refus du gel `CUMULS_A_COMPLETER` et `N1_ROUVERTE` (`cumulsDepuis.rouverte`).
-- **2026-12-17, STORY-1237, correctif Q-PO-1237-3 (choix de Fable) — `bilan-service`, annoncé AVANT le code.** Additif :
+- **2026-12-17, STORY-1237, correctif Q-PO-1237-3 (choix de Fable) — `bilan-service`, annoncé AVANT le code, PUBLIÉ le 17/12 (bilan #233 `dev` `7c1a31d`).** Additif :
   - `PUT …/complements` accepte `projet.cumulsDebut: [{ code, montant }]` (entier), rendu dans `complements.projet.cumulsDebut`.
     Il n'est permis qu'avec `ouvertureN1: BALANCE` et sans liasse N-1 figée ; sinon, 422 `COMPLEMENT_NON_COMPLETABLE`.
     Un code saisi deux fois donne `COMPLEMENT_DUPLIQUE`.
