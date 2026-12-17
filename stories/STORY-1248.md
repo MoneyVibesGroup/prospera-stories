@@ -88,13 +88,20 @@ catalogue de la plateforme.
 
 ## Ouvrir une capacité de D une fois la garde en place
 
-La garde ferme désormais toute organisation sans droit à l'IA ; le catalogue ferme toute capacité sans ligne de pack
-ou dont le module n'est pas en service. Pour ouvrir `comptabilite/imputation@1` et `comptabilite/lettrage@1`, D sort
-leurs deux lignes de la branche `ACTIVE` de `capacitesServies` dans `capacites/index.ts` (elles sont servies quel que
-soit `IA_CAPACITE_ESSAI`), dans sa PR rebasée sur `dev` après 1248. Le pack cabinet les déclare déjà `EN_SERVICE`
-(module `comptabilite`) ; il faut encore, pour une organisation donnée : `ia` et `comptabilite` en service dans
-l'état publié, et le droit de la fiche dans le jeton. Le consommateur passe `dossierId` (D-1248-7) et traite l'état
-`RIEN_A_PROPOSER` comme « source suivante ».
+La garde ferme désormais toute organisation sans droit à l'IA, et le catalogue ferme toute capacité qui n'a pas de
+ligne de pack ou dont le module n'est pas en service. Une capacité métier n'a donc plus besoin de l'essai pour rester
+fermée : `capacites/index.ts` sépare `CAPACITES_METIER` (toujours servies) et `CAPACITES_ESSAI` (sous
+`IA_CAPACITE_ESSAI=ACTIVE` seulement).
+
+- **`comptabilite/imputation@1`** (ia-service #8, fusionnée avant 1248, `dev` `d2d2021`) : ouverte ici, dans
+  `CAPACITES_METIER`, à la demande de la session mère.
+- **`comptabilite/lettrage@1`** (PR #9 de D) : D l'ajoute à `CAPACITES_METIER` (une ligne) après rebase sur `dev`.
+
+Le pack cabinet déclare déjà les deux capacités `EN_SERVICE` (module `comptabilite`). Pour qu'une organisation soit
+servie, il faut encore trois choses : `ia` et `comptabilite` en service dans son état publié, le droit de la fiche dans
+le jeton, et `module: 'comptabilite'` dans la demande. Le consommateur passe `dossierId` (D-1248-7) et lit l'état
+`RIEN_A_PROPOSER` comme « source suivante ». Pour une règle qui n'a rien à proposer, D peut remplacer le « contenu vide,
+confiance 0 » de D-1279-10 par `rienAProposer(motif)`.
 
 ## Nommé pour plus tard
 
