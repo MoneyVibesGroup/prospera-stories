@@ -793,11 +793,13 @@ seulement.
 ## Réponses aux demandes reçues
 
 - **T2 « openapi-bilan » (17/12) : cliché OpenAPI du bilan resynchronisé dans le front** : `src/types/api/openapi/bilan.json` = `openapi.json` de bilan-service `origin/dev` 7c1a31d à l'octet, `src/types/api/bilan.ts` régénéré par `npm run gen:api bilan` (174 chemins ; +942 lignes : `systemeEbnl`, `etatsEbnl`, registre des donateurs, `CodeRefusJeuEtats` complété, `TableauApercuDto`/`TableauDocumentGenereDto` redéfinis). Aucun contrat modifié ; FE-180 se rebase dessus.
-- **← A (17/12) RSH « LPF Art. 99 » et NOTE 2 : en cours** (T1 « rsh-note2 ») : fiscal-service (copie de test du paquet
-  `tg-2026` à l'octet, `6e0df908…`) ; bilan-service : sa copie `scripts/referentiels/sources/paquet-fiscal-togo-2026.json`
-  n'est **pas** une copie de celui de balance (squelette de MNV-038, 97 lignes, embarqué tel quel dans chaque
-  `syscohada-revise@x` publié ; ni RSH ni « Art. 99 ») : rien à recopier, une version publiée ne se réécrit pas. NOTE 2 :
-  ajoutée en `syscohada-revise@2.7` (Q-PO-rsh-1).
+- **← A (17/12) RSH « LPF Art. 99 » et NOTE 2 : servies** (T1 « rsh-note2 ») : **← A RSH** fiscal-service #113 (`dev`
+  `d34c98a`) : copie de test du paquet `tg-2026` recopiée à l'octet de balance (`6e0df908…`) ; bilan-service : sa copie
+  `scripts/referentiels/sources/paquet-fiscal-togo-2026.json` n'est **pas** une copie de celle de balance (squelette de
+  MNV-038, 97 lignes, embarqué tel quel dans chaque `syscohada-revise@x` publié ; ni RSH ni « Art. 99 ») : rien à recopier,
+  une version publiée ne se réécrit pas. **← A NOTE 2** bilan-service #234 (`dev` `ddbe076`) : ajoutée en
+  `syscohada-revise@2.7` (`552faefa…`, 45 notes, la 2 en trame de quatre rubriques, Q-PO-rsh-1 et 2). Contrats annoncés
+  (#1576). **→ A** : recopie de `@2.7` dans balance-service, tag SN, octroi au catalogue (« ⚠ Contrats »).
 
 - **← D (16/12) demande de D lettre de mission : servie** (prospera-stories #1502, `main` `a44a5c6`) : **STORY-1285**
   (la lettre adaptée pour un client) et **STORY-1286** (le modèle de base 2027.1 à variantes par famille, avant la
