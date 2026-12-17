@@ -17,7 +17,7 @@
 | 7 | STORY-1284 un paquet fiscal Togo par loi de finances (lot 2) | C | `prospera-fiscal-service` (module `paquets`, après 1243) | **code** (16/12) : à intégrer par le poste 1 (après #110) | fiscal #111 |
 | 8 | STORY-1239 NAEMA facultatif, indicateurs gardés (lot 2) | C | `balance-service`, `bilan-service` (hors modules de 1234 et de A) | **code** (16/12) : à intégrer par le poste 1 | balance #215, bilan #227 |
 | 9 | STORY-1276 aide au contrôle fiscal (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248 et #5) | ia #10 |
-| 10 | STORY-1277 optimisation fiscale légale (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | suivante | — |
+| 10 | STORY-1277 optimisation fiscale légale (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **en cours** (17/12) | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.

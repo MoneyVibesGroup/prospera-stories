@@ -7,7 +7,7 @@
 
 - 🖥 STORY-1276 — **code** : ia PR #10 (empilée sur #5, base `MNV-1249`, tête 68768f1, NON fusionnée), à intégrer par le poste 1 **après 1248** et #5. L'aide au contrôle fiscal : `fiscal/controle-fiscal@1`, dossier de justification, articles résolus, redressement gonflé repéré (EPIC-251, R2). Reste à prouver ici : `docker compose up` (câblage de `ModuleControleFiscal`), `test/mongo`, `test/pile`, suites Kafka, inscription au catalogue de 1248, rebase. Suivi : `coordination/journal-poste-2.md`.
   → A : FE-193 peut lire `contenu.controle.delaiReponseJours`, `echeances[]`, `points[]`, `constats[]` (forme dans « ⚠ Contrats » du 17/12) une fois la PR intégrée ; maquette « avis » : 16/06 → 22/06 fait 6 jours, la règle dit « non respecté ».
-- 🖥 **poste 2 : STORY-1277 réservée (16/12), codée après 1276** : optimisation fiscale légale : scénarios avec la base légale (EPIC-251, R2), après 1276, `prospera-ia-service (sur 1249, fusion après 1248)`.
+- 🖥 **poste 2 : STORY-1277 en cours (17/12)** : optimisation fiscale légale : scénarios avec la base légale (EPIC-251, R2), après 1276, `prospera-ia-service (sur 1249, fusion après 1248)`.
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
   reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1249 — **code** : ia-service PR #5 (`MNV-1249`, tête e8c2315 après rebase sur dev, base dev, NON fusionnée), à intégrer par le poste 1 **après 1248**. L'ancrage légal : `corpus-legal-tg@2025.1` (copie à l'octet, `A_VALIDER`), index, `resoudre` / `qualifierSourcage` / `extrait` (EPIC-099, R2). Reste à prouver ici : `docker compose up` d'ia-service (câblage Nest de `ModuleAncrage`), `test/mongo`, `test/pile`, suite de contrat HTTP, suites Kafka (Node 24), rebase. Suivi : `coordination/journal-poste-2.md`.
@@ -959,6 +959,20 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `ficheControleFiscal(service)` au pack cabinet (état publié requis). **→ A (FE-193)** : le type du contrôle et le délai qui en découle sont
   servis (`controle.delaiReponseJours`) ; aucune date tant que le type n'est pas précisé. PR de code empilée sur #5 (base `MNV-1249`), en `code`.
   Fiche : `stories/STORY-1276.md`.
+- **2026-12-17, STORY-1277 (poste 2) : l'optimisation fiscale légale, AUCUN contrat de plateforme, aucune route, aucun fait, aucun manifeste, aucun code.**
+  `prospera-ia-service`, module propre `src/modules/ia/optimisation-fiscale/` (`ServiceOptimisationFiscale`, `ModuleOptimisationFiscale`, fiche fabriquée
+  `ficheOptimisationFiscale(service)`) ; catalogue d'options daté `referentiels/options-optimisation-fiscale-togo.json` (prospera-stories), copié à l'octet
+  dans `src/vendor/optimisation-fiscale/` (`ORIGINE.json`). Capacité `fiscal/optimisation-fiscale@1`, famille `simulation`, `REGLE`, `ANALYSE`, N0,
+  `NON_ENGAGEANT`, `effets: []`, par le port unique ; **non inscrite** (`capacitesServies` et `capacites/**` intacts). Entrée : `regime`, `exercice`,
+  `situations[]`, `parametresPublies[]`, `chiffrages[]` (calculs du moteur fournis par l'appelant : `economieReelle`, `impotSansLevier`, `impotAvecScenario`,
+  `baseRetenue`), `versionCorpus`. Sortie : `scenarios[]` (base légale `RESOLUE` | `NON_RESOLUE`, conditions, risques, justificatifs, `chiffrage` `CALCULE` |
+  `A_VENIR` « chiffrage à venir » | `SANS_EFFET_SUR_IMPOT`), `combinaisons[]`, `comparatif?`, `obligations[]` (imputation des déficits, minimum forfaitaire : jamais
+  un choix), `interdits[]` (minoration de recettes, charge fictive), `indisponibles[]`. **L'IA ne calcule aucun impôt** : sans chiffrage fourni, pas de nombre.
+  **⚠ Commun** : `ia.module.ts` ne reçoit que l'import de `ModuleOptimisationFiscale` (une ligne). **→ B (1248)** : inscrire `ficheOptimisationFiscale(service)` au
+  pack cabinet (état publié requis). **→ C** : aucune route de simulation sans état chez `fiscal` ni `balance` (seulement `simuler` d'un scénario brouillon, 096) ;
+  une route `POST …/simulation` (leviers → impôt, économie réelle, `baseRetenue`, rien de stocké) rendrait le chiffrage immédiat ; défaut : l'appelant passe par 096.
+  **→ A (FE-052)** : lire `scenarios[]`, `chiffrage`, `comparatif`, `interdits[]` ; le dégressif n'est pas servi sans les coefficients du paquet. PR de code empilée
+  sur #10 (base `MNV-1276`), en `code`. Fiche : `stories/STORY-1277.md`.
 
 
 ## Questions à l'utilisateur ou au PO
@@ -983,6 +997,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   par un fiscaliste ». **Q-PO-1276-4** : point de départ de la durée de l'art. 233 ? Défaut : la date d'intervention, avec réserves.
   **Q-PO-1276-5** : contrôle « partiel » et « sur pièces » sans code au référentiel ? Défaut : `CONTROLE_BUREAU` et `controle.partiel`.
   Détail : `stories/STORY-1276.md`.
+
+- **[OUVERTE, 17/12, STORY-1277 (poste 2)] Q-PO-1277-1 : qui valide le catalogue d'options d'optimisation légale ?** Défaut : un fiscaliste (repères « à valider »).
+  **Q-PO-1277-2** : zone franche (loi hors corpus) ? Défaut : proposée quand le corpus la portera, `OPTION_SANS_ARTICLE` d'ici là. **Q-PO-1277-3** : l'imputation des
+  déficits est de plein droit (art. 101), jamais un choix ? Défaut : oui. **Q-PO-1277-4** : le dégressif attend les coefficients du paquet ? Défaut : oui.
+  **Q-PO-1277-5** : qui expose la simulation sans état ? Défaut : l'appelant utilise `simuler` de `balance-service` (096). Détail : `stories/STORY-1277.md`.
 
 - **[OUVERTE, 16/12, demande « ak »] Faire valider par un juriste que la signature du registre des donateurs par le cabinet, sur
   mandat du représentant légal, satisfait l'art. 17 du SYCEBNL.** Choix retenu par défaut : le cabinet signe (`CAB_ASSOCIE`),
