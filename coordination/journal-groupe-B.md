@@ -847,6 +847,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ A (2026-12-17, relayée par C) : demande « an », octroyer `syscohada-revise@2.6` au catalogue** — ✅ **servie par B** (17/12) :
+  `platform-catalog-service` **#149** (dev `c7f3cca`, SHA poussé `aad6f6b`) — `syscohada-revise@2.6` au relevé des paquets (vingt couples ; bilan #232 `36f50f0`, balance #214 `f928ee8`, sha256 `e4d585af…662b6f58`) et aux packs `distributeur` et `cabinet` (nouveaux octrois ; `@2.5` reste packagé et servi à ses octrois), comme STORY-1227 pour `@2.5` ; aucun changement dans bilan ni balance. Preuves locales : eslint, tsc, jest 1943/1944 (seuls rouges : 3 suites au binaire Kafka, identiques sur dev), garde des manifestes identique à dev (comptabilite, missions, paie : écarts préexistants). Annonce : « ⚠ Contrats » du 17/12 (#1564). **Reste, geste d'exploitation** : un octroi existant ne bouge pas, et une base déjà semée garde `@2.5` dans ses packs jusqu'à un PATCH du pack (semis en `$setOnInsert`).
 - **→ D (2026-12-16, STORY-1279) : demande « am », `ia:capacite:consulter` dans les jetons du cabinet et manifeste `comptabilite` 0.25.0 au catalogue** — ✅ **servie par B** (16/12) :
   `auth-service` **#79** (dev `1b78320`) — `ia:capacite:consulter` dans `TenantPermission` (28 codes, `perms[]`), **D-am-k** : `CAB_ASSOCIE` et
   `CAB_COLLABORATEUR`, pas `CAB_ARCHIVISTE`, pas `DIST_ADMIN` (ni `DIST_DG`, hors demande) ; `MAX_PERMS_PAR_JETON` 53 → 54 (union 22 + 28 = 50, plus 4) ;
