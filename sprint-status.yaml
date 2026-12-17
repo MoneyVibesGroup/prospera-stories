@@ -318,6 +318,8 @@ reserved_ranges:
       arbitrages du PO du 16/12 (Fable, § 9). Débloque FE-144 amendée (étape « Lettre »).
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-17 par le poste 2, codée sans Docker, rendue en
       `code` (PR non fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend.
+      EN COURS le 2026-12-17 (poste 2) : fiche complétée (D-1285-11 → 26, Q-PO-1285-1 → 4), branche MNV-1285 empilée sur MNV-1240
+      (cabinet #15), manifeste missions 0.9.0 (→ B : recopie), contrat annoncé au journal de C.
   - range: "STORY-1286"
     status: "in-progress"
     owner: "Groupe C, lot 10 (EPIC-268, 5 pts, P5) — le modèle de base 2027.1 à variantes par famille de mission (tenue et présentation, social, fiscal, conseil), annexes A et B, clause mandat-registre-donateurs des EBNL (prospera-cabinet-service) ; livrée AVANT la publication de la 2027.1, publication après relecture par un expert-comptable inscrit"
