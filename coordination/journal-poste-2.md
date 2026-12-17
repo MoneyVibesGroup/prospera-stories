@@ -18,6 +18,8 @@
 | 8 | STORY-1239 NAEMA facultatif, indicateurs gardés (lot 2) | C | `balance-service`, `bilan-service` (hors modules de 1234 et de A) | **code** (16/12) : à intégrer par le poste 1 | balance #215, bilan #227 |
 | 9 | STORY-1276 aide au contrôle fiscal (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248 et #5) | ia #10 |
 | 10 | STORY-1277 optimisation fiscale légale (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248, #5 et #10) | ia #11 |
+| 11 | STORY-1262 SYCEBNL : budget, engagements, tableau d'exécution budgétaire (lot 3) | C | `bilan-service` (module `ebnl`) | en cours (17/12) | — |
+| 12 | STORY-1254 bilan en langage clair, sourcé (lot 3) | B | `prospera-ia-service` (module propre, fusion après 1248) | réservée (17/12) | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -30,8 +32,6 @@ les prennent pas sans un accord de l'utilisateur**. Quand le code est lancé, ch
 
 | Story | Groupe | Objet | Pts | Dépôt et module | Préalable |
 |---|:-:|---|:-:|---|---|
-| STORY-1262 | C (lot 10) | SYCEBNL : budget par projet et par ligne, engagements, tableau d'exécution budgétaire | 8 | `bilan-service`, module `ebnl` | 1234 ✅ |
-| STORY-1254 | B (lot 9) | bilan en langage clair, sourcé (P3) | 5 | `prospera-ia-service`, module propre | fusion après 1248 |
 | STORY-1250 | B (lot 9) | rattachement d'un compte inconnu, écart annoncé / recalculé | 13 | `prospera-ia-service`, module propre | fusion après 1248 |
 | STORY-1251 | B (lot 9) | contrôle de balance qui explique | 5 | `prospera-ia-service`, module propre | fusion après 1248 |
 | STORY-1252 | B (lot 9) | trésorerie à 13 semaines et dossiers fragiles (P6) | 8 | `prospera-ia-service`, module propre | fusion après 1248 |
