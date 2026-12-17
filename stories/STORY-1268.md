@@ -90,8 +90,10 @@ est une configuration, jamais du code.
 - **D-1268-1** — **Aucun SDK** : le client compatible OpenAI est écrit en `fetch` natif (Node 24) dans la passerelle.
   AD-24 nomme le paquet `openai`, mais le balayage de 1245 interdit tout SDK de fournisseur dans `package.json` ; le
   port, les chemins et la configuration sont ceux de l'API compatible OpenAI (Ollama, `llama-server`, hébergé).
+  Arbitrage du PO (17/12) : CONFIRME. Écart de spine : AD-24 devrait dire « un client compatible OpenAI » ; l'amendement revient à l'utilisateur.
 - **D-1268-2** — **Un modèle par service** (`LLM_MODEL`) ; le modèle par capacité (`ia.passerelle.modele.<capacite>`)
   vient avec le registre des paramètres. `LLM_BASE_URL` vide = palier P0 : la passerelle n'envoie rien.
+  Arbitrage du PO (17/12) : CONFIRME pour le lot 9 ; `ia.passerelle.modele.<capacite>` devient un AC de 1271 (modèle de vision).
 - **D-1268-3** — **Hôte interne** = un nom sans point (service Compose) ou un hôte de `LLM_HOTES_INTERNES`. `LOCAL` :
   hôte interne seulement ; `EN_LIGNE` : `https`, ou hôte interne (modèle hébergé dans le même réseau).
 - **D-1268-4** — **Le masquage vit dans la passerelle** (aucune bibliothèque de plateforme n'existe ; elle y passera
@@ -99,6 +101,7 @@ est une configuration, jamais du code.
   `PIECE_IDENTITE`, `ADRESSE`, `POSITION`, `IDENTIFIANT` masqués en jetons `[[TYPE_n]]` ; `MONTANT`, `DATE`, `CODE`
   gardés ; `TEXTE_LIBRE` balayé (courriels, téléphones, et toute valeur masquée qui y reparaît). Un jeton inconnu dans
   la réponse la fait jeter.
+  Arbitrage du PO (17/12) : CONFIRME pour le lot 9 ; CHANGE avant toute mise en ligne : un champ TEXTE_LIBRE ne sort de l'instance que sur déclaration explicite du gabarit ou du pack, sinon repli sur le gabarit (AC bloquant de 1270 ; même règle pour les images de pièces en 1271) ; bibliothèque de plateforme au lot 11.
 - **D-1268-5** — **Journal** dans le registre unique (catégorie `PASSERELLE`) : modèle, région, version du gabarit,
   taille et empreinte SHA-256 du contenu masqué, types masqués, `envoiId` (porté aussi par l'en-tête
   `X-Prospera-Envoi`). La réponse n'est utilisée qu'après l'écriture de sa ligne de résultat ; le contenu masqué n'est
@@ -108,6 +111,7 @@ est une configuration, jamais du code.
   arrive avant `INDISPONIBLE`.
 - **D-1268-7** — **Provenance** : `LANGAGE` seulement si le texte vient du modèle ; un gabarit est une règle
   (« Règle »).
+  Arbitrage du PO (17/12) : CONFIRME.
 - **D-1268-8** — **Santé** : `GET /models` borné à 2 s, mis en cache 30 s ; sans configuration, aucune ligne
   `langage` (la mesure du palier et « désactiver en le disant » viennent avec 1269).
 - **D-1268-9** — **Capacité d'essai `essai/redaction@1`** (N0, `NON_ENGAGEANT`, servie si `IA_CAPACITE_ESSAI=ACTIVE`),

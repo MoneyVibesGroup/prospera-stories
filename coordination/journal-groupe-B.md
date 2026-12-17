@@ -107,6 +107,19 @@
     21 — D-960-12 : CONFIRME. 22 — D-973-2, 5, 6 : CONFIRME. 23 — D-974-8 : CONFIRME jusqu'au rejeu du dossier d'installation.
   - 24 — passation d'auth « sans rôle métier » : CHANGE, c'est STORY-1278 (lot 10, n° 12). 25 — réglages GitHub : geste de
     l'utilisateur, PROVISOIRE. 26 — D-1142-8 : CHANGE, ligne « → C » (16/12) dans « Demandes ».
+  - **Arbitrages du PO du 17/12 (Fable, second lot)** : 15 points, texte dans `coordination/arbitrages-po-groupe-B-2026-12-17.md`
+    (écartés comme techniques : D-1248-3 ; D-ak-2 sur le fond).
+    - 1 — D-1247-3 : CONFIRME ; pour une affirmation légale, mention « réponse non sourcée », jamais le texte (aussi 1249 et 1272).
+    - 2 — D-1247-4 : CONFIRME, PROVISOIRE (champ du pack du pays et revue juridique, lot 11).
+    - 3 — D-1247-6 : CHANGE ; santé implicite ⇒ repli sur le gabarit (SANTE_IMPLICITE, REFUS_PASSERELLE, mention « Rédigé sans modèle de langage »), 422 gardé pour un champ classé santé.
+    - 4 — D-1247-7 : CONFIRME avec gabarit ; sans gabarit (Copilot) 422 CHIFFRE_NON_SOURCE. Annexe B : à l'utilisateur.
+    - 5 — D-1268-1 : CONFIRME ; AD-24 à amender par l'utilisateur. 6 — D-1268-2 : CONFIRME ; modèle par capacité en AC de 1271.
+    - 7 — D-1268-4 : CONFIRME pour le lot 9 ; TEXTE_LIBRE hors instance seulement sur déclaration explicite (AC de 1270, images en 1271).
+    - 8 — D-1268-7 : CONFIRME. 9 — D-1248-4 : CONFIRME, PROVISOIRE (règles N0 en données de pack, lot 11).
+    - 10 — D-1248-5 : CONFIRME, refus de montage hors développement et recette (1269). 11 — D-1248-6 : CONFIRME ; ligne INVOCATION dès qu'un modèle sert la capacité (1274).
+    - 12 — D-1248-7 : CHANGE ; portée DOSSIER (422 sans dossierId) ou ORGANISATION (CAB_ASSOCIE seul) ; correctif de 1248.
+    - 13 — D-1248-8 : CONFIRME, libellé « Bientôt » seul, PROVISOIRE. 14 — D-ak-2 : CONFIRME pour le lot 9 ; story de B au lot 10.
+    - 15 — D-am-k : CONFIRME (`CAB_ASSOCIE` et `CAB_COLLABORATEUR` ; archiviste, `DIST_DG`, `DIST_ADMIN` rien pour l'instant).
   - **À reprendre par les stories à venir** (lecture obligatoire des sous-sessions) :
     - **1248** : garde `IA_NOT_ENTITLED` en AC bloquant, aucune capacité métier ne fusionne avant elle (point 1) ; filtre de la
       file « à valider » aux dossiers du collaborateur (FE-181 AC-6), si le code ne le fait pas, à livrer avant la gate e2e de
@@ -124,6 +137,18 @@
       `DIST_ADMIN`, dans `perms[]`.
     - **Lot 10** : une story « période payée d'un module désinstallé » au catalogue (point 12, Q-B-L8-4), à nommer au placement,
       sans identifiant réservé ici. Le point 24 est déjà STORY-1278.
+    - **Arbitrages du 17/12 :**
+      - **Correctif de 1248, en tête de la reprise** : portée DOSSIER ou ORGANISATION dans la fiche de capacité, 422 sans
+        dossierId, portée ORGANISATION réservée à CAB_ASSOCIE (point 12) ; avant la gate e2e de FE-181.
+      - **1272** : santé implicite ⇒ repli sur le gabarit (point 3), 422 CHIFFRE_NON_SOURCE pour une capacité sans gabarit
+        (point 4), mention « réponse non sourcée » (point 1). **1249** : la même mention « réponse non sourcée » (point 1).
+      - **1270** : TEXTE_LIBRE hors instance seulement sur déclaration explicite (point 7).
+      - **1271** : modèle par capacité et images de pièces (points 6 et 7).
+      - **1274** : RIEN_A_PROPOSER fait une ligne INVOCATION quand un modèle sert la capacité (point 11).
+      - **1269** : refus de montage de l'essai hors développement et recette (point 10).
+      - **Lot 10** : story « borne du jeton : regrouper par famille ou lire /moi/droits » (point 14).
+      - **Lot 11** : règles N0 en données de pack (point 9).
+      - **A** : libellé « Bientôt » seul (point 13).
 - **D-L9B-1 — lancement et ordre** : lancé par l'utilisateur le 15/12 ; session de groupe `moneyvibes-apps-ef`. Ordre = plan
   `PLAN-LOT-9-2026-12-08.md` §4.2 n° 1 → 11 : **1245, 1246, 1268, 1247, 1248, 1249, 1250, 1251, 1252, 1253, 1254** (≈ 100 pts).
   La demande « a » de C (SYCEBNL dans la comptabilité) est déjà servie (comptabilité #61, 10/12). Lot 10 : n° 12 → 22.
@@ -815,7 +840,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   4 suites au binaire Kafka (Smart App Control) : `kafka-bootstrap`, `kafka-producer`, `outbox-relay`, `app-cablage.invariant`. `platform-catalog-service`
   **#148** (dev `c46a390`) — recopie de `comptabilite` 0.25.0 depuis `prospera-stories@f89f652` (= `src/module.manifest.ts` de `MNV-1279`) ; garde verte pour
   `comptabilite` contre main à jour (restent missions 0.8.0 et paie 0.4.0, non recopiés) ; `publie` passe à 7 (`ia.proposition.decidee`) ; 3 suites Kafka rouges (binaire).
-  Les jetons déjà émis ne le portent pas : le prochain jeton (reconnexion) l'a. Au PO : D-am-k.
+  Les jetons déjà émis ne le portent pas : le prochain jeton (reconnexion) l'a. Au PO : D-am-k. **Arbitrage du PO (17/12) : D-am-k CONFIRME** (l'archiviste n'a rien ; `DIST_DG` et `DIST_ADMIN` n'ont rien jusqu'à la story qui sert l'IA du distributeur, qui l'ouvrira au DG).
 - **→ C (2026-12-16, STORY-1236) : demande « al », le droit `jours-feries:publier`** — ✅ **servie par B** (16/12) :
   `auth-service` **#78** (dev `f6b5d31`) — `jours-feries:publier` dans `Permission` (catalogue plateforme, 22 codes), lu dans
   `perms[]`, `PLATFORM_ADMIN` seul (catalogue entier, aucun rôle neuf), `MAX_PERMS_PAR_JETON` 52 → 53 (union 22 + 27 = 49, plus 4 ;
@@ -844,7 +869,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   « Pièges ». Cliché `openapi.json` d'auth à jour ; copie du front resynchronisée (demande de A) : frontend **#103**
   (`src/types/api/openapi/auth.json`, `auth.ts`). Preuves locales en commentaire (auth : 1701/1702 jest, les 4 suites rouges
   chargent le binaire Kafka bloqué par Smart App Control ; lint et tsc verts ; clichés vérifiés par `gen:api --verifier-services`).
-  Annonce : stories #1476. **→ C (transmis par la session mère)** : l'audience `espace-client` sur la route de signature de `bilan-service` n'est plus nécessaire en 1.0 (le signataire est un membre du cabinet, audience ordinaire) ; elle le redeviendra avec le rôle « représentant légal » de l'espace client. **Au PO : D-ak-k (arbitré), D-ak-2.**
+  Annonce : stories #1476. **→ C (transmis par la session mère)** : l'audience `espace-client` sur la route de signature de `bilan-service` n'est plus nécessaire en 1.0 (le signataire est un membre du cabinet, audience ordinaire) ; elle le redeviendra avec le rôle « représentant légal » de l'espace client. **Au PO : D-ak-k (arbitré), D-ak-2.** **Arbitrage du PO (17/12) : D-ak-2 CONFIRME pour le lot 9** (borne = union des catalogues + 4, aujourd'hui 54 ; le vrai rempart est `MAX_JETON_OCTETS` 3584 ; story de B au lot 10 : regrouper par famille ou lire `/moi/droits`).
 
 - **→ C (2026-12-15, STORY-1267) : demande « aj », le référentiel social publié par la console (AP-53)** — ✅ **servie par B**
   (15/12) : `auth-service` **#75** (dev `155e95f`) — `referentiel-social:publier` dans `perms[]`, `PLATFORM_ADMIN` seul, 21 codes,
@@ -1066,6 +1091,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 
 ## Questions à l'utilisateur ou au PO
+
+- **[17/12, arbitrages du PO, second lot] Réservé à l'utilisateur** : amender l'annexe B du PRD de l'IA commune (« ou repli sur
+  le gabarit », point 4) ; amender AD-24 de la spine (« un client compatible OpenAI », point 5).
+- **[17/12, arbitrages du PO, second lot] Valeurs PROVISOIRES** : point 2 (santé hors instance même chez Money Vibes, champ
+  du pack et revue juridique au lot 11) ; point 9 (règles N0 dans les fiches jusqu'au lot 11) ; point 13 (libellé « Bientôt »).
 
 - **[OUVERTE, 17/12, STORY-1248] Catalogue : six choix par défaut au PO.**
   - **D-1248-3** : catalogue dérivé à la lecture, sans collection `selection` avant 1274 (niveau servi = maturité, N0).

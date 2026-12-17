@@ -72,17 +72,22 @@ catalogue de la plateforme.
 - **D-1248-4** — Le pack 1.0 porte vocabulaire, modules, lignes de capacités et statuts ; les **règles N0 restent dans
   les fiches** (stratégies typées du service, données dans le code) : leur passage en données de pack (AD-8) est
   nommé pour plus tard. Un pack ne retire aucun garde-fou : il n'a aucun champ pour le faire.
+  Arbitrage du PO (17/12) : CONFIRME pour la 1.0, PROVISOIRE : aucune valeur réglementaire ni seuil modifiable dans une fiche (ils viennent du module consommateur) ; passage en données de pack = story de B à nommer au lot 11.
 - **D-1248-5** — Les capacités d'essai (`essai/*`, seulement sous `IA_CAPACITE_ESSAI=ACTIVE`) restent hors pack et hors
   croisement C11 : elles servent toute organisation qui passe la garde, et figurent au catalogue sans pack ni module.
+  Arbitrage du PO (17/12) : CONFIRME, avec refus de montage hors développement et recette (fiche 1269) ; un client ne voit jamais une ligne essai/*.
 - **D-1248-6** — La forme « rien à proposer » est un **état** (`RIEN_A_PROPOSER`, 200), pas une proposition vide
   (elle encombrerait la file et le registre) ni `INDISPONIBLE` (qui dit une panne). La règle rend
   `{ rienAProposer: motif }` (`fiche.ts`, type élargi, compatible). Rien n'est inscrit au registre : aucune proposition
   n'est née ; la règle est pure, un rejeu redonne le même état.
+  Arbitrage du PO (17/12) : CONFIRME pour une règle N0 ; fiche 1274 : dès qu'un modèle sert la capacité, cet état fait une ligne INVOCATION.
 - **D-1248-7** — Une proposition **sans** `dossierId` (objet d'organisation, ou consommateur qui ne le passe pas) est
   visible par droit seulement, comme avant. Le filtre ne vaut donc que si le consommateur passe `dossierId` : **→ D**
   (1279, 1280) le passe ; « → A » : FE-181 lit la file filtrée.
+  Arbitrage du PO (17/12) : CHANGE : la fiche de capacité déclare sa portée, DOSSIER ou ORGANISATION ; portée DOSSIER sans dossierId : 422 ; portée ORGANISATION visible seulement par qui voit tout le portefeuille (CAB_ASSOCIE) ; correctif de 1248 (contrats ia et ia-service), avant la gate e2e de FE-181.
 - **D-1248-8** — Le pack s'applique à une organisation quand un de ses modules y est en service ; les lignes
   « bientôt » s'affichent alors (le bouton « bientôt » de A), sans appel réel.
+  Arbitrage du PO (17/12) : CONFIRME, libellé PROVISOIRE « Bientôt » seul, sans date ni promesse (A le vérifie sur le bouton).
 - **D-1248-9** — Identité du Copilot : `assistant/copilot@1` (le module porteur est le secteur, comme
   `comptabilite/imputation@1`).
 

@@ -92,19 +92,23 @@ capacité gagne `effets[]`, `touchePersonne` et `revueJuridique` (facultatifs) ;
   `ANALYSE` ⇒ `sources`. `NON_SOURCEE` est un **état de la réponse** (`200`), la proposition n'est ni stockée ni dans
   la file ; elle reste « visible » au registre (ligne `PROPOSITION_NON_SOURCEE`, empreinte du résultat, ce qui manque).
   L'annexe B dit « non affichée » et le PRD « visible mais inacceptable » : retenu, non rendue, visible au registre.
+  Arbitrage du PO (17/12) : NON_SOURCEE : CONFIRME. Pour une affirmation légale, l'écran affiche la mention « réponse non sourcée », jamais le texte (ajout aux fiches 1249 et 1272).
 - **D-1247-4** — « Hors de l'instance » : un modèle configuré, sauf en profil `LOCAL` (le modèle de l'instance, hôte
   interne seulement). En `EN_LIGNE`, même le modèle ouvert hébergé par Money Vibes est tenu pour hors de l'instance
   (AD-27 l'admet comme issue : à trancher, défaut fermé).
+  Arbitrage du PO (17/12) : CONFIRME, PROVISOIRE : l'ouverture passera par un champ du pack du pays et une revue juridique (assurance, lot 11).
 - **D-1247-5** — Les champs classés se cherchent dans **toute** la demande (le texte d'AD-27 : « une demande dont un
   champ est classé santé »), pas seulement dans les champs que le gabarit envoie ; le registre `classification-sante`
   est copié à l'octet à l'étiquette `contrats-ia-v4`.
 - **D-1247-6** — Le détecteur de santé implicite est un **lexique fermé** de racines, passé sur ce qui partirait en
   clair (les champs masqués ne partent pas tels quels) ; il préfère un refus de trop à une fuite (« santé » seule,
   « analyse », « scanner », « pharmacie », « décès » n'y sont pas). Une détection implicite rend aussi `422`.
+  Arbitrage du PO (17/12) : CHANGE : une détection implicite fait revenir au gabarit (mention « Rédigé sans modèle de langage », motifRepli SANTE_IMPLICITE, ligne REFUS_PASSERELLE au registre, aucun octet ne part) ; le 422 SANTE_HORS_INSTANCE reste pour un champ classé santé (AD-27) ; lexique fermé confirmé ; AC bloquant de 1272.
 - **D-1247-7** — Le contrôle des chiffres ne vise que le **texte d'un modèle** (une règle N0 est déterministe, elle
   peut citer un compte) ; les sources sont les données de la demande et le contenu calculé par la règle ; un nombre
   arrondi au nombre de décimales écrites compte ; un texte fautif est **remplacé par le gabarit** (jamais bloquant),
   pas refusé en `422` comme le dit l'annexe B pour `CHIFFRE_NON_SOURCE`.
+  Arbitrage du PO (17/12) : CONFIRME quand la capacité a un gabarit ; une capacité sans gabarit (Copilot, FR-132) rend 422 CHIFFRE_NON_SOURCE (fiche 1272) ; l'amendement de l'annexe B revient à l'utilisateur.
 - **D-1247-8** — La revue juridique est une donnée de la fiche (`touchePersonne`, `revueJuridique {le, reference}`),
   pas encore un registre de revues : l'interrupteur et sa trace viennent avec la première capacité qui touche une
   personne (1273, puis l'assurance au lot 11).
