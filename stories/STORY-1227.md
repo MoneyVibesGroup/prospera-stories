@@ -52,6 +52,10 @@ texte) parce que la table le range en `RN`.
   mappés de la liasse (il se passe sur 697). La source du plan reste une copie à l'octet de `balance-service` : le
   générateur retire le compte, et sa garde refuse de retirer un compte qui n'est pas dans la source ou qui porte une page
   du texte.
+- **Confirmées le 17/12 face à D-1142-8** (nouvel arbitrage de Fable sur 687, décision de C, titulaire de bilan) :
+  D-1227-1 (2393 en `AL`, tableau de correspondance p. 1049) et D-1227-4 (687 hors du plan, p. 265 ; `RN` = 697 seul)
+  restent en vigueur. Le texte prime : la demande de B (2393 en `AK`, 687 en `RN`) est close, et la
+  `syscohada-revise@2.7` annulée (journal de C, « Réponses aux demandes reçues »).
 - **D-1227-5 — Un bump, pour les nouveaux octrois seulement** (le schéma de D-1142-9) : `@2.5` est packagé à côté de
   `@2.4` ; `@2.1` → `@2.4`, `smt-togo@1.0`/`@1.1` et `zone-franche-togo@1.0`/`@1.1` restent identiques à l'octet. Un
   dossier `@2.4` garde sa liasse. Postes, notes et paquet fiscal : ceux de `@2.4`. Pas de migration d'octrois.
