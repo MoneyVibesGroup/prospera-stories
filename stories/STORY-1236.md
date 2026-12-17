@@ -1,6 +1,6 @@
 # STORY-1236 : Les obligations fiscales des EBNL au Togo, et le report des échéances au premier jour ouvrable
 
-Status: ready-for-dev — fiche écrite le 2026-12-16 **avant le code**.
+Status: done — fiche écrite le 2026-12-16 **avant le code** (docs #1468) ; livrée le 2026-12-16 : fiscal-service #109, `dev` `e4ad9c4`.
 
 **Épic :** EPIC-285 (`epics-sycebnl-2026-12-09.md`). **Points :** 5. **Lot :** 9 (plan §5.3, n° 14). **Rempart :** R1.
 **Dépôt :** `prospera-fiscal-service` seul. **Dépend de :** STORY-1235 (le registre des donateurs, pièce jointe à la
@@ -160,3 +160,29 @@ obligations EBNL : dates, systèmes, conditions, extraits présents dans le corp
 dépôt, dérivation, publication et recalcul, route EBNL) ; specs des contrôleurs (droits) ; e2e des routes neuves et de
 `GET /echeances` (vrais jetons et gardes, données doublées) ; invariants du dépôt ; lint, `nest build`, suites unitaires
 et e2e de la CI ; OpenAPI régénéré. Aucune pile Docker : la CI de fiscal-service n'en lève pas.
+
+## Livraison (2026-12-16)
+
+**prospera-fiscal-service #109, `dev` `e4ad9c4`** (deux commits, `35fc554` puis `e4ad9c4` ; sans CI GitHub, sur preuves locales, Node 24 : commentaire « Preuves
+locales » de la PR).
+
+- Report pur `src/domain/jours-ouvrables/` (samedi à confirmer, dimanche, jours fériés publiés ; jusqu'à 31 jours
+  sautés ; chaque année consultée nommée) ; `avecEcheanceOuvrable` appliqué à la dérivation des obligations et au
+  calendrier de dépôt (`GET /echeances`, `date` et `resteEnJours` sur la date effective ; ligne `INDETERMINABLE` :
+  `echeanceOuvrable: null`). Un pays sans règle (tout autre que `TG`) : `echeanceOuvrable: null`, aucun report.
+- Module `jours-feries` : collection `jours_feries_publies` (index unique `jours_feries_par_version`), registre Mongo,
+  recalcul des obligations non clôturées du pays dont la date du texte tombe dans l'année publiée (transaction, journal
+  `OBLIGATION_REDERIVEE`, motif `JOURS_FERIES_PUBLIES`). `DROIT_INSUFFISANT` ajouté aux codes de la garde ; la
+  publication est exemptée de `@ExigeDroitFiscal` (droit de la plateforme, invariant des routes d'écriture à jour).
+- Module `obligations-ebnl` : référentiel `obligations-ebnl-tg.json` (`A_VALIDER_PAR_UN_FISCALISTE`), domaine pur,
+  service (type d'entité du read-model, système de `GET /dossiers/:id/axes` de dossier-service, désormais lu :
+  `systemeComptable`), route `GET /dossiers/:dossierId/ebnl/obligations-fiscales?exerciceId=`. Le registre des donateurs
+  est nommé comme pièce, avec la route d'export de bilan-service (STORY-1235).
+- `openapi.json` régénéré (trois routes neuves, `echeanceOuvrable` sur les échéances, les obligations et le calendrier).
+
+**Écarts au contrat annoncé** (dits au journal de C, « ⚠ Contrats ») : (1) la « taxe professionnelle » de la fiche est
+la **patente** du CGI (Art. 251), toujours à confirmer ; (2) trois refus de plus sur la route des EBNL :
+`404 DOSSIER_INTROUVABLE`, `404 EXERCICE_INTROUVABLE`, `404 CABINET_INTROUVABLE` (jeton sans organisation) ; (3) la route
+des EBNL est bornée à l'organisation (comme `GET /echeances`), pas au portefeuille du collaborateur.
+
+**Preuves** : lint complet 0 ; `nest build` (prebuild compris) 0 ; unitaires 306/316 suites puis les 10 tombées rejouées seules, vertes (deux corrigées pour le nouveau contrat : `calendrier-portefeuille.service`, `echeances.controller` ; quatre délais du fil xlsx sous charge ; quatre suites Kafka avec la lib doublée par `moduleNameMapper`, le binaire natif ne se chargeant pas sur le poste) ; e2e 16/20 puis les 4 rejouées seules, vertes (`obligations.e2e` mis au nouveau contrat : samedi et dimanche reportés au lundi) ; OpenAPI régénéré ; **MongoDB réel** sous verrou (`mongo:7` en replica set) : `jours-feries.conformite` neuve 3/3 (versions immuables, publications simultanées, recalcul au journal chaîné, rejoué sans effet) et non-régression `obligations` 8/8, `calendrier-portefeuille` 10/10, `reports-echeance` 5/5, `alertes-echeance` 5/5. SHA testé `34c3531` ; commentaire « Preuves locales » de la PR. L'étape CI « binaire Kafka natif » n'est pas reproductible sur le poste.

@@ -43,10 +43,17 @@
   Un bulletin avec heures supplémentaires se calcule (e2e MongoDB 16/16). Q-PO-1267-1 changée ; fiche
   `stories/STORY-1267.md` § « Valeurs de départ » ; « ⚠ Contrats ». STORY-1169 (poste 2, même dépôt) se rebase sur
   `0c5a96c` : la période 2026-11 de `test/paie.e2e-spec.ts` lit la 2026.2 et n'attend plus.
-- **STORY-1236 (lot 9 n° 14, EPIC-285, 5 pts) — en cours depuis le 16/12** : les obligations fiscales des EBNL au Togo
-  et le **report des échéances au premier jour ouvrable** (LPF Art. 5 et 19, arbitrage de Fable du 16/12) dans le
-  calcul commun de fiscal-service. Fiche `stories/STORY-1236.md` (ready-for-dev) ; `prospera-fiscal-service`, branche
-  `story/1236-ebnl-echeances`. Contrat annoncé (« ⚠ Contrats ») ; Q-PO-1236-1 → 6 (défauts appliqués) ; → B, → A.
+- **STORY-1236 (lot 9 n° 14, EPIC-285, 5 pts) — DONE le 16/12 : fiscal-service #109, `dev` `e4ad9c4`** (docs #1468 et
+  cette PR). Le **report des échéances au premier jour ouvrable** (LPF Art. 5 et 19, arbitrage de Fable du 16/12) dans
+  le calcul commun : samedi (à confirmer par le fiscaliste), dimanche, jours fériés publiés par la console ; dépôts et
+  paiements, toutes entités, TG. `echeanceOuvrable` servi ; retard, pénalités et tri sur la date effective. Les
+  obligations fiscales des EBNL : référentiel sourcé (LPF Art. 22, 23, 26, 27, 49, 50, 99 ; IS, TVA, patente à
+  confirmer) et `GET /dossiers/{id}/ebnl/obligations-fiscales`. Q-PO-1236-1 → 6 (défauts appliqués). → B servie (« al »),
+  → A ouverte (FE-094, écran de la console). Pièges : (1) **le binaire natif de Kafka ne se charge pas** dans ce
+  worktree (« The specified module could not be found ») : câblage, module racine et OpenAPI prouvés avec un doublon
+  de la lib (`moduleNameMapper`) ; (2) sous la charge du poste, le fil xlsx dépasse sa minuterie
+  (`CLASSEUR_TROP_COUTEUX`) : les suites des livrables se rejouent seules ; (3) les e2e d'obligations datées un samedi
+  ou un dimanche changent de date (nouveau contrat) : `obligations.e2e` mis à jour.
 - **STORY-1235 (lot 9 n° 13, EPIC-285, 5 pts) — DONE le 16/12 : bilan-service #222, `dev` `5e28873`** (docs #1459 et
   #1465). Le registre des donateurs des EBNL (art. 17) : module `ebnl`, écritures numérotées sans trou, signature du
   représentant légal et chaîne d'empreintes, rapprochement informatif avec le poste RC, export PDF et XLSX (« ⚠ Contrats »).
@@ -377,11 +384,14 @@ seulement.
   `PLATFORM_ADMIN`, comme `referentiel-social:publier`), sa recopie dans `permission.enum.ts` du catalogue et le relais
   du BFF `admin-panel` vers `/api/v1/admin/referentiels/jours-feries/{pays}/{annee}` de fiscal-service (`GET`,
   `POST …/versions`). Lire = `catalog:read` ou ce droit. Sans lui, aucun jour férié n'est publié : seuls les week-ends
-  sont reportés, et les réponses le disent. — ouverte
+  sont reportés, et les réponses le disent. — **servie le 16/12 (« al » de B)** : auth #78 (`dev` `f6b5d31`,
+  `PLATFORM_ADMIN` seul), kyc #35, catalogue #147, admin-panel #56 (`dev` `7a9b3c0`, relaie `GET` et `POST …/versions`
+  vers fiscal), front auth #104, docs #1494, #1506, #1507. Routes inchangées à la fusion de fiscal #109.
 - **→ A (2026-12-16, STORY-1236) : FE-094 lit `echeanceOuvrable`** (date légale, date effective, motif, articles,
   `samediAConfirmer`, `joursFeries[].publies`) sur `GET /api/v1/echeances` et les obligations ; **et l'écran de la
   console qui publie les jours fériés du Togo par année, avec leur source** (une story AP à créer par A, sur les deux
-  routes ci-dessus). Prévenu à la fusion par la session principale de C. — ouverte
+  routes ci-dessus). Prévenu à la fusion par la session principale de C. — ouverte ; le contrat est **publié** (fiscal
+  #109, `dev` `e4ad9c4`) et admin-panel le relaie déjà (#56).
 
 - **→ B (2026-12-15, STORY-1235) : le droit d'organisation `registre-donateurs:signer` dans auth-service** — porté dans
   `perms[]`, donné par l'administrateur de l'organisation au compte du représentant légal d'un dossier EBNL (la
@@ -952,7 +962,10 @@ seulement.
   élément `A_COMPLETER` ; durée, majorations, SMIG, AMU `A_CONFIRMER` avec `aConfirmer`. La console voit la 2026.2 en
   vigueur et la 2026.1 remplacée ; sa prochaine publication est la 2026.3. Routes, schémas, fait
   `paie.periode.cloturee@1` et manifeste inchangés (le fait porte `referentiel.nature` `SOCIAL_TG`, déjà annoncé).
-- **2026-12-16, STORY-1236 (lot 9 n° 14, EPIC-285) — `prospera-fiscal-service`, annoncé AVANT le code.** Objet commun
+- **2026-12-16, STORY-1236 (lot 9 n° 14, EPIC-285) — `prospera-fiscal-service`, annoncé AVANT le code, PUBLIÉ le 16/12 (#109 `dev` `e4ad9c4`).**
+  **Écarts à l'annonce** : la « taxe professionnelle » est la **patente** (CGI Art. 251), à confirmer ; trois refus de
+  plus sur la route des EBNL, `404 DOSSIER_INTROUVABLE`, `404 EXERCICE_INTROUVABLE`, `404 CABINET_INTROUVABLE` ; la
+  route des EBNL est bornée à l'organisation (comme `GET /echeances`), pas au portefeuille du collaborateur. Objet commun
   `echeanceOuvrable` = `{ dateLegale, dateEffective, reportee, motif, joursFeries }` ; `motif` = `null` ou
   `{ code: 'JOUR_NON_OUVRABLE', joursNonOuvrables: [{ date, raison: SAMEDI|DIMANCHE|JOUR_FERIE, libelle }],
   articles: ['LPF Art. 5', 'LPF Art. 19'], samediAConfirmer }` ; `joursFeries` = `[{ annee, publies, version }]`.
