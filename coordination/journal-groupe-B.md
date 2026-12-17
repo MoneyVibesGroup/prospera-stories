@@ -74,6 +74,22 @@
     - Décisions : D-1247-1 → 9. Au PO : D-1247-3, 4, 6, 7.
     - Demandes : → A (types, état `NON_SOURCEE`) ; → D (rebase, `objets-interdits.json` pour 1281).
       Le poste 2 a une PR ouverte dans `prospera-ia-service` (#5, `MNV-1249`) : à rebaser sur `90b6f5b`.
+  - **5 — STORY-1248 (17/12) — faite** :
+    - PR : plateforme **#63** (dev `19eb8b1`, `contrats-ia-v5`) ; ia-service **#14** (dev `458feda`, rebasée sur `893c464`
+      après les #8 et #12 de D) ; fiche et annonce : stories #1538 ; clôture : branche `docs-1248-fin`.
+    - Preuves : plateforme 990/990, typecheck 0 ; ia-service en Node 24 : lint, typecheck et build 0, jest 381/381
+      (74 sautés hors pile) ; mutation 18/19 (survivant équivalent : version égale d'une affectation).
+    - **Passe Docker exclusive** (feu vert de la session mère ; A, C et D hors Docker ; verrou de 02:51 à 02:56, puis de
+      02:57 à 02:59, rendu ; `down -v`) : image `verification` 367/367 ; pile saine ; contrat par HTTP 29/29 ;
+      `test/mongo` + `test/pile` 71/72 puis 72/72 sur une pile neuve (401 du JWKS en cache, voir « Pièges », corrigé à
+      la source dans #14).
+    - Décisions : D-1248-1 → 9. Au PO : D-1248-3, 4, 5, 6, 7, 8.
+    - AC du PO tenus : garde `IA_NOT_ENTITLED` (point 1) ; file « à valider » limitée aux dossiers du collaborateur
+      (point 4) ; forme « rien à proposer » de D (`RIEN_A_PROPOSER`, D-1248-6).
+    - Capacités de D : `comptabilite/imputation@1` et `comptabilite/lettrage@1` dans `CAPACITES_METIER`, ouvertes par la
+      garde et le pack cabinet (plus par l'essai).
+    - Demandes : → D, → A (voir « Demandes »). Poste 2 : ia-service #5, #10 et #11 ouvertes, non touchées.
+    - **Pause du groupe après cinq stories (D-L9B-2).**
 - **Arbitrages du PO du 16/12 (Fable, consigne de l'utilisateur)** : 26 points rendus, texte dans
   `coordination/arbitrages-po-groupe-B-2026-12-16.md` (16 points techniques écartés : D-1245-2, 3, 5, 6, 7, 8 ; D-1246-1,
   2, 3, 10, 11, 12 ; D-1113-2 ; D-955-2 ; ADR 938).
@@ -379,6 +395,21 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   membre qui reçoit le rôle par défaut (l'API d'administration rend le `tenantRole` stocké, pas le rôle effectif).
 
 ## Demandes aux autres groupes
+
+- **→ D (2026-12-17) : 1248 fusionnée (`prospera-ia-service` #14, dev `458feda`, `contrats-ia-v5`)** — ouverte.
+  - Vos deux capacités sont servies sans l'essai : `CAPACITES_METIER` = imputation, lettrage. Une organisation est
+    servie si `ia` et `comptabilite` sont en service dans son état publié, si le jeton porte le droit de la fiche, et
+    si la demande porte `module: 'comptabilite'`.
+  - Copier `contrats-ia-v5` côté comptabilité (`dossierId` accepté) ; lire `200 { etat: 'RIEN_A_PROPOSER', motif }`
+    comme « source suivante » ; une règle sans proposition peut rendre `rienAProposer(motif)` (`capacites/fiche.ts`).
+  - Une nouvelle capacité de D entre dans `CAPACITES_METIER` (une ligne) et dans `packs/cabinet.pack.json` (plateforme).
+  - Débloquée par : ia-service #14.
+- **→ A (2026-12-17) : catalogue et file filtrée (`prospera-ia-service` #14, dev `458feda`)** — ouverte.
+  - Route `GET /api/v1/ia/{organisationId}/capacites` (`catalogue.schema.json`) : lignes `EN_SERVICE`, `BIENTOT`
+    (bouton « bientôt », Copilot), `PLUS_TARD`.
+  - États neufs du port : `RIEN_A_PROPOSER`, `CAPACITE_BIENTOT` ; refus `IA_NOT_ENTITLED`, `ABONNEMENT_EXPIRE`.
+  - La file « à valider » est limitée aux dossiers du collaborateur (FE-181 AC-6) ; `TENANT_ADMIN` voit tout.
+  - Types à régénérer depuis `openapi.json`. Débloquée par : ia-service #14.
 
 - **→ A (2026-12-16) : garde-fous servis par `prospera-ia-service` #6 (`90b6f5b`), `contrats-ia-v4`** — ouverte.
   - La réponse du port peut être `200 { etat: 'NON_SOURCEE', motif }` : une proposition sans provenance n'est ni rendue
@@ -1036,6 +1067,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Questions à l'utilisateur ou au PO
 
+- **[OUVERTE, 17/12, STORY-1248] Catalogue : six choix par défaut au PO.**
+  - **D-1248-3** : catalogue dérivé à la lecture, sans collection `selection` avant 1274 (niveau servi = maturité, N0).
+  - **D-1248-4** : les règles N0 restent dans les fiches, pas en données de pack.
+  - **D-1248-5** : capacités d'essai hors pack et hors croisement C11.
+  - **D-1248-6** : « rien à proposer » est un état (200), rien n'est inscrit au registre.
+  - **D-1248-7** : une proposition sans `dossierId` reste visible par droit (le filtre de la file n'agit qu'avec lui).
+  - **D-1248-8** : un pack s'applique dès qu'un de ses modules est en service ; ses lignes « bientôt » s'affichent.
+  - Détail : `stories/STORY-1248.md`.
+
 - **[OUVERTE, 16/12, STORY-1247] Garde-fous : quatre choix par défaut au PO.**
   - **D-1247-3** : `NON_SOURCEE` n'est pas rendue et n'est visible qu'au registre. L'annexe B dit « non affichée », le
     PRD « visible mais inacceptable ».
@@ -1177,6 +1217,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   - Un second `docker run --name contrat` sert une clé neuve : `401` sur `test/pile/decision-kafka`.
   - Conduite : jouer contrat, `test/mongo` et `test/pile` dans le **même** conteneur, ou relever `ia-en-ligne` entre
     deux conteneurs.
+  - **Reproduit le 17/12 (STORY-1248), corrigé à la source** (ia-service #14) : `test/contrat/jetons.ts` tirait une clé
+    neuve par processus sous un `kid` FIXE, et jwks-rsa garde la clé par `kid` (10 min) sans recharger. Le `kid` est
+    désormais l'empreinte SHA-256 de la clé publique : un `kid` inconnu fait recharger le JWKS. Ne jamais remettre un
+    `kid` fixe dans un IdP de test.
+- **Une passe de mutation arrêtée au milieu laisse un mutant dans le code** (17/12, STORY-1248).
+  - Arrêt demandé pendant une pause Docker, puis `timeout` : à chaque fois, un fichier restait muté.
+  - Conduite : après tout arrêt, `git status` et `git checkout --` du fichier ; reprendre au mutant suivant
+    (`DEBUT=n`), jamais committer pendant la passe.
 - **Une passe Docker ne tient que sur un poste vidé** (16/12, STORY-1247).
   - Avant la passe exclusive : 0,5 Go libres sur l'hôte et `docker info` muet en 90 s.
   - Après l'arrêt des jest de A, C et D et la relance de Docker Desktop : image `verification` en 126 s, toute la
