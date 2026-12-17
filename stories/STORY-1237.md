@@ -1,6 +1,7 @@
 # STORY-1237 : la liasse SYCEBNL figée et versionnée, exportée en PDF et en XLSX
 
-Status: ready-for-dev — fiche écrite le 2026-12-16 **avant le code**.
+Status: done — fiche écrite le 2026-12-16 **avant le code** ; livrée le 2026-12-17 : bilan-service #230 (`dev`
+`e2206e4`), sans CI GitHub, sur preuves locales.
 
 **Épic :** EPIC-285 (`epics-sycebnl-2026-12-09.md`). **Points :** 5. **Lot :** 9 (plan §5.3, n° 15). **Risque :** R3.
 **Dépôt :** `bilan-service` seul. **Dépend de :** STORY-1232 (paquet d'états des associations, pont
@@ -131,3 +132,26 @@ métadonnées SYCEBNL, « à compléter », non-régression SYSCOHADA), rendus P
 liasse de projet N puis N+1, cumuls lus de la version figée. Suite unitaire complète (2 workers au plus), e2e, repères
 MongoDB sous verrou, `nest build`, lint, `tsc`, `openapi:snapshot`. Sans CI GitHub : commentaire « Preuves locales (sans
 CI GitHub) » sur la PR.
+
+## Livraison (2026-12-17)
+
+- **bilan-service #230, `dev` `e2206e4`** :
+  - `LiasseDto.etatsEbnl` (`EtatsEbnlDto`) produit par le moteur pour toute liasse `EBNL` servie par un paquet d'états :
+    `etats-sycebnl-associations@1.0`, `…-smt@1.0` ou `…-projets@1.0`, avec le sha vérifié au chargement, la famille et
+    le système. Il est dans la liasse, donc dans le snapshot et sous son empreinte.
+  - `avecCumulsDeLaLiasseN1` (fonction pure) et `JeuEtatsService.avecCumulsDeN1`, seul point de passage
+    (consultation, recalcul, saisie, gel) ; `SnapshotLiasseRepository.derniereFigeeDeProjet` lit la dernière liasse
+    figée de l'exercice N-1 désigné qui porte un `projetEbnl`, dans le dossier courant. Les lignes de trésorerie
+    restent sans cumul (leur cumul N-1 l'est toujours).
+  - Choix de Fable : `ComplementsLiasse.projet` (`reconciliation`, `premierExercice`), persisté avec `saisiPar` et
+    `saisiAt`, rendu dans `complements.projet` ; lignes `saisissable` de la réconciliation ; refus de saisie en 422
+    `COMPLEMENT_NON_COMPLETABLE` (ligne calculée, liasse sans projet, attestation avec N-1) ou `COMPLEMENT_DUPLIQUE` ;
+    `obstaclesAuGelDuProjet` au gel (422 `LIASSE_NON_VALIDABLE`, avant toute transaction).
+  - Export : `sections-ebnl.ts` (métadonnées et sections, statut en clair et motif) ajouté par `modeleLiasse` ; un montant
+    absent reste une cellule vide (jamais 0) et la colonne « Statut » dit « à compléter ». Empreinte d'un export SYSCOHADA
+    inchangée (filet de STORY-528).
+  - `openapi.json` régénéré : `EtatsEbnlDto`, `SourceCumulsDto`, `ComplementsProjetDto`, `ComplementReconciliationDto`,
+    `ComplementProjetSaisiDto`, `ComplementReconciliationSaisiDto` ajoutés, sans retrait.
+- **Preuves locales (sans CI GitHub)** : lint plein 0, tsc 0, build 0 ; unitaires 433 suites / 15 749 tests ; e2e 54 suites / 4 104 tests ; repères MongoDB 4 suites / 18 tests (dont `liasse-sycebnl-n1`) sous verrou ; après rebase sur `36f50f0` (syscohada-revise@2.6) : référentiel, liasse, export et `openapi.spec` 72 suites / 2 282 tests, e2e liasse, export, contrat et catalogue 4 suites / 720 tests ; `openapi.json` additif. Commentaire « Preuves locales (sans CI GitHub) » sur la PR.
+- **Hors 1237, inchangé** : exécution budgétaire (1262), états par bailleur (1263), contributions en nature (1264) ;
+  le statut `ESTIME` de `FA`, `FC`, `FD` vient du lot bilan en parallèle (Q-PO-1234-3 changée) et s'imprime déjà.
