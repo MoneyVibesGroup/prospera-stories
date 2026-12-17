@@ -1,8 +1,10 @@
 # STORY-1285 : La lettre adaptée pour un client — les clauses d'une mission ajoutées, retirées ou réécrites sans toucher au modèle du cabinet
 
-Status: à planifier (lot 10) — fiche écrite le 2026-12-16 par une sous-session du groupe C, **avant le code**, sur la
+Status: en cours (poste 2) — fiche écrite le 2026-12-16 par une sous-session du groupe C, **avant le code**, sur la
 demande de D du 16/12 (`coordination/recherche-lettre-de-mission-2026-12-16.md` § 5.3, « à numéroter par C ») et les
-arbitrages du PO du 16/12 (Fable, reçus de D).
+arbitrages du PO du 16/12 (Fable, reçus de D) ; complétée le 2026-12-17 par le **poste 2** (règle §1.11 de
+`REGLES-DES-GROUPES.md`) juste avant le code : « Existant relu », décisions D-1285-11 → 26, questions au PO, contrat
+corrigé, « Ce que 1286 doit savoir ». Codée sans Docker, rendue en `code` (PR non fusionnée) pour le groupe C du poste 1.
 
 **Épic :** EPIC-268 (`epics-services-cabinet-2026-11-18.md`, lot M1). **Points :** 8. **Rempart :** P5. **Lot :** 10
 (à planifier).
@@ -90,13 +92,161 @@ toucher à son modèle, en voyant ce qui est adapté et pourquoi, et sans pouvoi
 11. **Preuves** : unitaires (domaine pur : application des adaptations, segments, refus, recomposition, propositions),
     e2e sur MongoDB réel, mutations sur l'application des adaptations et le contrôle des segments ; OpenAPI à jour.
 
-## Contrat (à annoncer avant le code, journal de C « ⚠ Contrats »)
+## Contrat (annoncé le 2026-12-17 dans « ⚠ Contrats » du journal de C, avant le code)
 
-Routes neuves sous `/api/v1/cabinet/missions/{id}/lettre/…` (AC-1, 2, 7, 8) ; champs neufs `lettre.nbAdaptations`,
-`lettre.modeleAChange` ; `segments[].verrou` et `pourFamilleClient` dans la forme d'une clause (modèle du cabinet et
-console) ; refus neufs `LETTRE_MOTIF_REQUIS`, `LETTRE_CLAUSE_NON_APPLICABLE`, `LETTRE_SOURCES_MANQUANTES`. Manifeste
-`missions` : version mineure. **→ B** : recopie du manifeste ; **→ A** : AP-52 lit `segments[].verrou` et
-`pourFamilleClient`.
+**Correction du 17/12** : les routes de la lettre vivent sous celles des missions, **portée du dossier** :
+`/api/v1/cabinet/dossiers/{dossierId}/missions/{missionId}/lettre/…` (et non `/api/v1/cabinet/missions/{id}/…`) ; la
+forme d'une clause garde le nom `segs[]` du code (la fiche disait `segments[]`) : `segs[].verrou` pour un segment texte,
+`pourFamilleClient` sur la clause. On ne renomme rien.
+
+- **Neuves** (droit `missions:mission:consulter` pour la lecture, `missions:mission:preparer` pour tout geste) :
+  `GET …/lettre/clauses` ; `PUT …/lettre/clauses/{cle}` ; `POST …/lettre/clauses` ; `DELETE …/lettre/clauses/{cle}` ;
+  `POST …/lettre/clauses/{cle}/retour-au-modele` ; `POST …/lettre/recomposer` ; `POST
+  …/lettre/clauses/{cle}/proposition/confirmation` ; `POST …/lettre/clauses/{cle}/proposition/ecart`.
+- **Additifs** : `lettre` de la vue d'une mission porte `nbAdaptations` et `modeleAChange` (un brouillon porte maintenant
+  `lettre`, réduite à ces deux champs) ; `historique[]` gagne `clause` et `motif` sur les gestes de la lettre ; la clause
+  porte `segs[].verrou` et `pourFamilleClient` au modèle du cabinet (`GET|PUT /cabinet/modele-lettre`) et à la console
+  (brouillon, versions) ; `DossierEnPortee` et la projection des dossiers gagnent `typeEntite`.
+- **Refus** : neufs `LETTRE_MOTIF_REQUIS`, `LETTRE_CLAUSE_NON_APPLICABLE`, `LETTRE_SOURCES_MANQUANTES`,
+  `LETTRE_CLAUSE_INTROUVABLE` (404), `LETTRE_PROPOSITION_INTROUVABLE` (404) ; réemployés `LETTRE_PIED_VERROUILLE` (étendu
+  au segment et à la clause verrouillés), `LETTRE_CLAUSE_OBLIGATOIRE`, `LETTRE_VARIABLE_MANQUANTE`,
+  `LETTRE_VARIABLE_INCONNUE`, `LETTRE_CLAUSE_INVALIDE`, `MISSION_NON_MODIFIABLE`, `CONFLIT_CONCURRENT`.
+- Manifeste `missions` **0.9.0** (une lecture de plus : `GET …/lettre/clauses`), aucun droit neuf, aucun fait publié.
+  **→ B** : recopie du manifeste au catalogue. **→ A** : AP-52 lit `segs[].verrou` et `pourFamilleClient` ; FE-144 amendée
+  lit les routes ci-dessus.
+
+## Existant relu (poste 2, 2026-12-17)
+
+- **`domaine/modele-lettre.ts`** : une clause = `{ k, nom, titre, segs[] }`, un segment `{ t }` ou `{ v }` ; la base ajoute
+  `oblig`, `verrou` (clause, le pied seul), `aide`. `verifierModeleDuCabinet(clauses, base)` est LA règle (informations
+  connues, sept obligatoires, clauses obligatoires, pied inchangé et dernier, 1 à 30 clauses, clés uniques) ; elle sert au
+  `PUT /cabinet/modele-lettre` et à la console (`verifierClausesDeBase`). Le pied est le seul `verrou` de la 2026.1 et la
+  règle ne lit qu'**un** verrou. `rendreClauses` rend sans aucune marque ; `clausesDe(base)` copie les segments par
+  `{ ...s }` (un `verrou` de segment survivrait), mais `ClauseDto/SegmentDto`, `ecrireModele` et `clausesRecues` de la
+  console **recopient champ à champ** `{ t }` ou `{ v }` : un `verrou` ou un `pourFamilleClient` y serait perdu.
+- **`ReglagesService.modeleEnVigueur`** rend les clauses du cabinet (adaptées, sinon la copie de la base en vigueur),
+  `versionDeBase` et `version` (0 : jamais adapté) ; la base (`SourceDuModeleDeBase.enVigueur()`) n'est lue que par
+  `lireModele` et `ecrireModele`.
+- **`MissionsService`** : `preparerLettre` rend `clauses: modele.clauses` ; l'aperçu (brouillon) et l'envoi rendent
+  par `rendreClauses` puis `rendrePdfLettre` ; l'envoi fige `LettreFigee` + `clauses` + `donnees` (D-1089-23) ; la
+  signature rend depuis `lettre.clauses` : **une clause adaptée figée à l'envoi se retrouve donc à la signature sans autre
+  geste**. `vueMission` (exportée, sync) n'a pas de `lettre` pour un brouillon. `avenant` copie lignes, durée, périmètre,
+  responsable, signataire, client : aucune adaptation.
+- **Le dossier** : la projection `socle_dossiers` ne garde ni `typeEntite` ni la famille ; `dossier.created|updated` v1 de
+  dossier-service publie pourtant `typeEntite` (`ENTREPRISE`, `MICROFINANCE`, `ASSURANCE`, `EBNL`) sur tous les dossiers
+  (+ `familleEbnl` hors sujet ici). Une clause réservée à `EBNL` se décide donc sur `typeEntite`.
+- **Autres branches du dépôt** : `MNV-1089-canal|prospect|vue-lien`, `MNV-1090`, `MNV-1181 → 1183`, `MNV-1226` sont
+  fusionnées ou mortes (non touchées). **Seule `MNV-1240` (#15, poste 2, non fusionnée)** chevauche : elle change
+  `dto/missions.dto.ts`, `schemas/schemas.ts`, `missions.module.ts`, `socle/invariants.spec.ts`,
+  `vendor/manifestes/missions.manifest.ts` et `ORIGINE.json`, que cette story change aussi.
+
+## Décisions prises au code (poste 2, D-1285-11 → 26)
+
+- **D-1285-11 — Base de branche : empilée sur #15.** `git diff --name-only origin/dev...origin/MNV-1240` montre six
+  fichiers en commun avec ce que touche 1285 (`missions.dto.ts`, `schemas.ts`, `missions.module.ts`, `invariants.spec.ts`,
+  `missions.manifest.ts`, `ORIGINE.json`) : la branche `MNV-1285` part de `origin/MNV-1240`, la PR a pour base `MNV-1240`
+  (« à rebaser sur `dev` après #15 »). Intégration : #15 d'abord, puis rebase de #… sur `dev`.
+- **D-1285-12 — Les routes** sont celles du « Contrat » corrigé ci-dessus ; la mission d'un **prospect** (portée de D) n'a
+  aucune route de la lettre ici : `MissionsService` sait lire sa famille (aucune, donc pas de clause réservée) mais C ne
+  l'expose pas (D-1089-29).
+- **D-1285-13 — Le stockage est avec la mission** : `adaptations[]` (version courante, une par clé), `propositions[]`
+  (avenant), `modeleCompose { versionModeleDuCabinet, versionModeleDeBase }` (posée à la composition, à l'avenant et à
+  `recomposer` ; absente sur une mission d'avant la story : `modeleAChange` faux), `lettreRevision` (entier, garde de
+  concurrence : un geste qui perd la course ⇒ 409 `CONFLIT_CONCURRENT`, un brouillon devenu envoyé ⇒ 409
+  `MISSION_NON_MODIFIABLE`). L'envoi fige dans `lettre` : `adaptations`, `propositionsNonReprises` ; la signature rend depuis
+  les clauses figées. Le modèle du cabinet n'est jamais lu en écriture par ces gestes.
+- **D-1285-14 — La forme d'une adaptation** : `{ cle, nature, segs?, titre?, nom?, apres?, par, le, motif?, origine,
+  sources?, aRevoir? }`. Réécrire = de nouveaux `segs` (texte et informations, comme une clause du modèle) et un `titre`
+  facultatif ; ajouter = `{ cle, nom, titre, segs, apres }`. La vue d'une clause rend `segs` ET `texte` (informations entre
+  accolades, `{client.nom}`), `modele` (le texte du modèle, pour « Voir l'écart »), `adaptation`, `obligatoire`,
+  `verrouillee`, `retiree`. `par` est l'identifiant du membre, comme `historique[].par` ; le nom se résout à l'écran
+  (« par Prénom Nom », règle AUTEUR-PARTOUT) comme pour tout l'historique de la mission.
+- **D-1285-15 — La règle commune est étendue, pas dupliquée** : `verifierModeleDuCabinet` apprend (a) **toute** clause
+  `verrou` de la base (présente, segments identiques) en plus du pied, qui reste dernier ; (b) **le segment verrouillé** :
+  un `{ t, verrou: true }` de la base doit se retrouver tel quel (texte exact) dans la clause, sinon 422
+  `LETTRE_PIED_VERROUILLE` qui nomme la clause et le segment ; une clause facultative dont un segment est verrouillé ne se
+  retire pas non plus (même refus). Au `PUT /cabinet/modele-lettre` et à la console, le même contrôle s'applique (AC-4).
+  Le flag `verrou` d'un segment est **re-posé depuis la base** par clé et texte (le cabinet ne le pose pas, la console
+  le garde d'une version à l'autre) ; `pourFamilleClient` est re-posé depuis la base au `PUT` du cabinet, accepté tel quel
+  à la console.
+- **D-1285-16 — Base de vérification d'une mission** : les clauses de la base dont la clé est dans le modèle du cabinet. Un
+  cabinet qui garde une copie plus ancienne (une obligation que sa copie n'a pas) ne bloque donc pas ses missions : l'écart
+  de copie est l'écart 7 d'AP-52 (hors périmètre).
+- **D-1285-17 — Famille de client** : la projection des dossiers garde `typeEntite` (facultatif, lu de
+  `dossier.created|updated`) ; `DossierEnPortee.typeEntite` ; la famille est ce `typeEntite`. Absent (dossier projeté avant
+  cette story, jusqu'à son prochain `dossier.updated`) : **inconnue, donc la clause réservée n'est pas proposée** (fermé).
+  Une clause réservée à une autre famille est absente de `GET …/lettre/clauses` et du rendu ; `POST …/lettre/clauses` avec
+  la clé d'une clause du modèle réservée à une autre famille ⇒ 422 `LETTRE_CLAUSE_NON_APPLICABLE`.
+- **D-1285-18 — Les gestes, au détail** : une clé inconnue ⇒ 404 `LETTRE_CLAUSE_INTROUVABLE` ; réécrire une clause
+  **ajoutée** garde sa nature `AJOUTEE` ; une réécriture **identique** au modèle vaut retour au modèle (aucune adaptation) ;
+  retirer une clause **ajoutée** supprime son adaptation (les clauses ajoutées après elle prennent son `apres`) ; retirer
+  une clause du modèle pose `RETIREE` ; `retour-au-modele` d'une clause sans adaptation est sans effet (200) et, sur une
+  clause ajoutée, refusé (422 `LETTRE_CLAUSE_INVALIDE`, « retirez-la ») ; ajouter : clé neuve (`^[a-z][a-z0-9-]{0,39}$`,
+  jamais celle d'une clause du modèle, retirée ou non), `nom` de 1 à 80, `titre` jusqu'à 80, `apres` une clause visible,
+  jamais le pied (le pied reste dernier : 422 `LETTRE_PIED_VERROUILLE`).
+- **D-1285-19 — L'ordre des contrôles** : clé ⇒ forme des segments ⇒ règle commune (verrou, obligatoire vide, informations)
+  ⇒ motif ⇒ sources. Le motif n'est requis (10 à 300) que pour une **réécriture d'une clause obligatoire de la base** ;
+  partout ailleurs 0 à 300 (au-delà : 422 `LETTRE_CLAUSE_INVALIDE`).
+- **D-1285-20 — L'assistant** : `origine: ASSISTANT` exige `sources` (1 à 20 entrées de 1 à 300 caractères, ou la mention
+  « sans source » par phrase) ⇒ sinon 422 `LETTRE_SOURCES_MANQUANTES` ; pour `HUMAIN`, `sources` n'est pas gardé. Le service
+  n'appelle pas l'assistant.
+- **D-1285-21 — Recomposer** : le modèle du cabinet en vigueur devient la référence (`modeleCompose` mise à jour) ; chaque
+  adaptation est essayée **seule** contre ce modèle avec la règle commune : valide ⇒ reprise (`aRevoir` levé), sinon
+  `aRevoir: true` avec `raisonARevoir` (code du refus ou `CLAUSE_ABSENTE`). Une adaptation `aRevoir` **n'est pas
+  appliquée** au rendu, ne bloque pas l'envoi (défaut, Q-PO-1285-1) et reste à l'historique de la lettre figée. Le geste
+  qui la traite (réécrire, retirer, retour au modèle sur la même clé) la remplace.
+- **D-1285-22 — Avenant** : `POST …/avenants` pose `propositions[]` = les adaptations de la lettre signée précédente
+  (`lettre.adaptations`, sans les `aRevoir`), non appliquées ; `modeleCompose` = le modèle en vigueur. `confirmation` rejoue
+  le geste correspondant contre le modèle en vigueur avec les **mêmes refus** (`motif` du corps, facultatif, remplace celui de
+  la proposition ; `par` = qui confirme, `origine` et `sources` repris) ; `ecart` l'écarte. Une clé sans proposition ⇒ 404
+  `LETTRE_PROPOSITION_INTROUVABLE`. À l'envoi les propositions restantes tombent : `lettre.propositionsNonReprises` (clés)
+  et une entrée `PROPOSITION_NON_REPRISE` par clé à l'historique. Aucune route « tout reprendre ».
+- **D-1285-23 — L'historique** : chaque geste ajoute `{ le, par, geste, clause, motif? }` avec `geste` parmi `CLAUSE_REECRITE`,
+  `CLAUSE_AJOUTEE`, `CLAUSE_RETIREE`, `CLAUSE_RETOUR_AU_MODELE`, `LETTRE_RECOMPOSEE`, `PROPOSITION_CONFIRMEE`,
+  `PROPOSITION_ECARTEE`, `PROPOSITION_NON_REPRISE`.
+- **D-1285-24 — Le rendu** : `preparerLettre` applique la famille puis les adaptations ; sans adaptation et sans clause
+  réservée, la liste de clauses rendue est **la même** (test d'identité : les lettres sans adaptation gardent leurs
+  empreintes, 1286 AC-8). À l'envoi, si la lettre porte des adaptations, la règle commune est rejouée sur l'ensemble (un
+  modèle changé sous le brouillon ne laisse pas partir une lettre sans clause obligatoire). Aucune marque dans le texte
+  rendu : un test regarde le texte des deux PDF.
+- **D-1285-25 — `modeleAChange`** : vrai si le modèle du cabinet en vigueur a une `version` ou une `versionDeBase` différente
+  de `modeleCompose`, pour un brouillon seulement (envoyée ou signée : faux, une lettre figée ne bouge pas).
+- **D-1285-26 — Preuves du poste 2** : domaine pur et service en mémoire (unitaires), mutations sur la règle commune et les
+  gestes ; l'e2e sur MongoDB réel est **écrit, non joué** (`test/lettre-adaptee.e2e-spec.ts`) ; l'OpenAPI se génère au
+  démarrage (décorateurs et DTO typés), il n'y a pas de fichier `openapi.json` dans ce dépôt.
+
+## Questions au PO (défaut appliqué, on avance)
+
+- **Q-PO-1285-1** — Une lettre dont une adaptation est `aRevoir` peut-elle partir ? **Défaut : oui**, l'adaptation non reprise
+  n'est pas appliquée et reste à l'historique ; l'écran (FE-144) montre le bandeau « À revoir » avant l'envoi. Refuser
+  l'envoi demanderait un code neuf (`LETTRE_ADAPTATIONS_A_REVOIR`).
+- **Q-PO-1285-2** — Forme des `sources` de l'assistant : **défaut** liste de textes (une référence, ou « sans source »). B
+  (STORY-1272) peut demander une forme plus riche (référence + phrase) : changement additif.
+- **Q-PO-1285-3** — La « famille de client » d'une clause réservée est le `typeEntite` du dossier (`EBNL`, `ENTREPRISE`,
+  `MICROFINANCE`, `ASSURANCE`). **Défaut : oui**, sans nouveau champ chez dossier-service.
+- **Q-PO-1285-4** — Une réécriture identique au modèle vaut retour au modèle (pas d'adaptation vide). **Défaut : oui.**
+
+## Ce que 1286 doit savoir
+
+- **Les variantes se développent AVANT les adaptations.** Dans `MissionsService.preparerLettre` (poste unique : la liste de
+  clauses d'une mission naît là), 1286 choisit les variantes par famille de mission **puis** passe la liste à
+  `clausesDeLaLettre` (`domaine/lettre-adaptee.ts`) ; une réécriture garde ses `segs` complets : si les prestations de la
+  mission changent après, la clause adaptée ne suit pas. Hook proposé : `modeleCompose` peut porter la liste des familles
+  retenues, `modeleAChange` la compare.
+- **La règle commune sait déjà** le segment verrouillé (`segs[].verrou`, comparaison par texte) et la clause réservée
+  (`pourFamilleClient`). Pour une clause à `variantes`, le contrôle du segment verrouillé doit chercher dans les `segs` de la
+  **variante retenue** : le point d'entrée est `segmentsVerrouilles(clauseDeBase)` de `domaine/modele-lettre.ts`.
+- **Obligatoire** vient de la base par clé (`oblig`) : les annexes A et B obligatoires, réécrivables, non retirables
+  fonctionnent sans autre code (`LETTRE_CLAUSE_OBLIGATOIRE` au retrait, `LETTRE_MOTIF_REQUIS` à la réécriture).
+- **Une pastille obligatoire dans SA clause** (`mandat.reference`) n'est pas une règle de 1285 : la règle commune ne
+  connaît que les sept informations obligatoires de la lettre entière ; à ajouter dans `verifierModeleDuCabinet` (par clause
+  réservée) ou à l'ajout.
+- **Informations neuves** : `INFORMATIONS` (liste fermée) et `valeursDeLettre` (`domaine/composition.ts`) ; une information
+  inconnue est refusée partout (`LETTRE_VARIABLE_INCONNUE`).
+- **`typeEntite`** est déjà projeté et lu (`DossierEnPortee.typeEntite`) : `mandat-registre-donateurs` n'a qu'à porter
+  `pourFamilleClient: 'EBNL'`.
+- **Empreintes 2026.1** : un test de 1285 prouve qu'une lettre sans adaptation ni clause réservée rend la même liste de
+  clauses qu'avant ; 1286 doit garder ce test vert.
 
 ## Hors périmètre
 

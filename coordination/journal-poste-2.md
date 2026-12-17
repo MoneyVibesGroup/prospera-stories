@@ -22,7 +22,7 @@
 | 12 | STORY-1254 bilan en langage clair, sourcé (lot 3) | B | `prospera-ia-service` (module propre, fusion après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248) | ia #13 |
 | 13 | STORY-1281 agents sous mandat (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`) | **code** (17/12) : à intégrer par le poste 1 | ia #16 |
 | 14 | STORY-1282 automatisations planifiées (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`, après 1281) | **code** (17/12) : à intégrer par le poste 1 (après #16) | ia #18 |
-| 15 | STORY-1285 lettre adaptée pour un client (lot 4) | C | `prospera-cabinet-service` (module `missions`) | suivante | — |
+| 15 | STORY-1285 lettre adaptée pour un client (lot 4) | C | `prospera-cabinet-service` (module `missions`, empilée sur #15) | en cours (17/12) | — |
 | 16 | STORY-1286 modèle de base 2027.1 à variantes (lot 4) | C | `prospera-cabinet-service` (module `missions`, après 1285) | réservée (17/12) | — |
 | 17 | STORY-1273 score de santé du dossier (lot 4) | B | `prospera-ia-service` (module propre) | réservée (17/12) | — |
 

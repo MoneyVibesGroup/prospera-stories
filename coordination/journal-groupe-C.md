@@ -9,7 +9,9 @@
   figée, sections SYCEBNL de l'export) ; choix de Fable appliqués (premier exercice attesté, `H` saisi, gel refusé sans
   eux, `ESTIME` imprimé). Fiche `stories/STORY-1237.md` (done) ; bilan-service #230 (`dev` `e2206e4`). Contrat publié
   (« ⚠ Contrats ») ; Q-PO-1237-1 → 4 (défauts appliqués) ; → A (FE-180, porté par C). Débloque FE-180 (liasse), 1238.
-- 🖥 **poste 2 : STORY-1285 réservée (17/12), codée après 1282** : la lettre adaptée pour un client, `prospera-cabinet-service`.
+- 🖥 **poste 2 : STORY-1285 en cours (17/12)** : la lettre adaptée pour un client, `prospera-cabinet-service` (module
+  `missions`) ; branche `MNV-1285` **empilée sur `MNV-1240`** (cabinet #15, D-1285-11). Fiche complétée, contrat annoncé
+  ci-dessous. Aucune session du poste 1 ne la prend.
 - 🖥 **poste 2 : STORY-1286 réservée (17/12), codée après 1285** : le modèle de base 2027.1 à variantes, `prospera-cabinet-service`.
   Réservées par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne les prend**. Elles
   reviendront marquées `code` (PR non fusionnées) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
@@ -919,8 +921,29 @@ seulement.
 > Entrées du lot 8 : archivées le 2026-12-07 dans `coordination/journal-groupe-C-archives.md`
 > (§ « ⚠ Communs — lot 8 »).
 
+- **2026-12-17, STORY-1285 (poste 2) — `prospera-cabinet-service`, annoncé avant la PR.** Fichiers communs touchés, listés dans le
+  corps de la PR : `socle/dossiers/*` (la projection garde `typeEntite`), `domaine/modele-lettre.ts` (la règle
+  `verifierModeleDuCabinet`, commune au `PUT` du cabinet et à la console), `modele-de-base/modele-de-base.domaine.ts` (la
+  console garde `verrou` et `pourFamilleClient`), `dto/missions.dto.ts`, `schemas/schemas.ts`, `missions.module.ts`,
+  `socle/invariants.spec.ts`, manifeste `missions` 0.9.0 et `ORIGINE.json` : **tous aussi touchés par #15 (1240)**, d'où la
+  PR empilée sur `MNV-1240` (D-1285-11).
+
 ## ⚠ Contrats
 
+- **2026-12-17, STORY-1285 (lot 10, EPIC-268, poste 2) — `prospera-cabinet-service`, module `missions`, annoncé AVANT le code.**
+  **Huit routes neuves** sous `/api/v1/cabinet/dossiers/{dossierId}/missions/{missionId}/lettre` (portée du dossier ; la fiche
+  disait `/cabinet/missions/{id}`) : `GET /clauses` (`consulter`), `PUT /clauses/{cle}` (réécrire), `POST /clauses`
+  (ajouter, `apres`), `DELETE /clauses/{cle}` (retirer), `POST /clauses/{cle}/retour-au-modele`, `POST /recomposer`, `POST
+  /clauses/{cle}/proposition/confirmation` et `/proposition/ecart` (tous `preparer`, mission `BROUILLON` seulement : sinon
+  409 `MISSION_NON_MODIFIABLE`). **Additifs** : `lettre.nbAdaptations` et `lettre.modeleAChange` sur la vue d'une mission (un
+  brouillon porte désormais `lettre`, réduite à ces champs) ; `historique[].clause` et `.motif` ; `segs[].verrou` (segment
+  texte) et `pourFamilleClient` (clause) au modèle du cabinet et à la console. **Refus neufs** : `422
+  LETTRE_MOTIF_REQUIS`, `LETTRE_CLAUSE_NON_APPLICABLE`, `LETTRE_SOURCES_MANQUANTES`, `404 LETTRE_CLAUSE_INTROUVABLE`,
+  `LETTRE_PROPOSITION_INTROUVABLE` ; `LETTRE_PIED_VERROUILLE` s'étend au segment et à la clause verrouillés (nomme le
+  segment), au `PUT /cabinet/modele-lettre` et à la console comme à la mission. Manifeste `missions` **0.9.0** (une lecture
+  de plus), aucun droit, aucun fait publié. **Rien ne change dans le PDF** : aucune marque « adaptée ». **→ B** : recopie du
+  manifeste. **→ A (AP-52, FE-144 amendée, portées par C)** : lire `segs[].verrou`, `pourFamilleClient`, les routes
+  ci-dessus. **Commun** : la projection des dossiers gagne `typeEntite`. Fiche : `stories/STORY-1285.md`.
 - **2026-12-17, lot bilan (suite du 16/12 de STORY-1235 et 1233, choix de Fable) — `bilan-service`, annoncé avant la fusion.**
   **Rupture** sur `POST /api/v1/dossiers/{dossierId}/ebnl/registre-donateurs/{numero}/signature` : le corps exige en plus
   `mode` (`SUR_MANDAT`, seul accepté en 1.0 ; `DIRECTE` → `422 MODE_DE_SIGNATURE_NON_OUVERT`) et `mandat` { `date`
@@ -1193,6 +1216,11 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-17 — STORY-1285 : la lettre adaptée pour un client (poste 2).** **Choix par défaut appliqués** (fiche
+  `stories/STORY-1285.md`) : **Q-PO-1285-1** — une lettre dont une adaptation est « à revoir » peut partir (non appliquée,
+  gardée à l'historique ; défaut : oui) ; **Q-PO-1285-2** — `sources` de l'assistant = liste de textes (défaut) ; **Q-PO-1285-3**
+  — la famille de client est le `typeEntite` du dossier (défaut) ; **Q-PO-1285-4** — réécriture identique au modèle = retour au
+  modèle (défaut).
 - **✅ 2026-12-17 — Arbitrages de Fable appliqués (lot bilan)** : Q-PO-1234-1, 2, 4, 5, 6 **CONFIRMÉES** ; **Q-PO-1234-3
   CHANGÉE** (FA, FC, FD `ESTIME` dès qu'un des comptes 163, 463, 4693, 164, 464, 4694 bouge ; GR reste calculé ; B et D de
   la réconciliation héritent), livrée par bilan-service #229. Points 5 à 7 des valeurs de départ (art. 6, pied du
