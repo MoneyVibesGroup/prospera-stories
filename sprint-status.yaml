@@ -446,14 +446,14 @@ reserved_ranges:
       Fiche et annonce fusionnées (stories #1500). Code rendu le 2026-12-16 : ia-service PR #5 (`MNV-1249`, tête 3450f62, base dev, NON fusionnée),
       à intégrer par le poste 1 APRÈS 1248 : docker compose up d'ia-service, test/mongo, test/pile, contrat HTTP, suites Kafka, rebase.
   - range: "STORY-1276"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe B, lot 10 n° 21 (EPIC-251, 8 pts, R2) — aide au contrôle fiscal : dossier de justification, articles cités, redressement gonflé repéré ; prospera-ia-service, sur l'ancrage 1249, fusion après 1248"
     source_doc: "prospera-stories/stories/STORY-1276.md"
     reserved_on: "2026-12-08"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
-      (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
-      Fiche à écrire juste avant le code.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : codée sans Docker le 2026-12-17, PR prospera-ia-service #10 (empilée sur #5,
+      base MNV-1249, non fusionnée), à intégrer par le poste 1 après 1248 et #5. Prouvé : tsc, eslint, build, jest 382 verts,
+      mutations 14/14. Reste au poste 1 : docker compose up, test/mongo, test/pile, suites Kafka, inscription au catalogue 1248, rebase.
   - range: "STORY-1277"
     status: "in-progress"
     owner: "Groupe B, lot 10 n° 22 (EPIC-251, 8 pts, R2) — optimisation fiscale légale : scénarios avec la base légale ; prospera-ia-service (calculs par fiscal), sur l'ancrage 1249, fusion après 1248"

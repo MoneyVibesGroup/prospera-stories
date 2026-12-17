@@ -5,13 +5,12 @@
 
 ## État
 
-- 🖥 **poste 2 : STORY-1276 en cours (16/12)** : aide au contrôle fiscal : dossier de justification, articles cités, redressement gonflé repéré (EPIC-251, R2), `prospera-ia-service (sur 1249, fusion après 1248)`.
-  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
-  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1276 — **code** : ia PR #10 (empilée sur #5, base `MNV-1249`, tête 68768f1, NON fusionnée), à intégrer par le poste 1 **après 1248** et #5. L'aide au contrôle fiscal : `fiscal/controle-fiscal@1`, dossier de justification, articles résolus, redressement gonflé repéré (EPIC-251, R2). Reste à prouver ici : `docker compose up` (câblage de `ModuleControleFiscal`), `test/mongo`, `test/pile`, suites Kafka, inscription au catalogue de 1248, rebase. Suivi : `coordination/journal-poste-2.md`.
+  → A : FE-193 peut lire `contenu.controle.delaiReponseJours`, `echeances[]`, `points[]`, `constats[]` (forme dans « ⚠ Contrats » du 17/12) une fois la PR intégrée ; maquette « avis » : 16/06 → 22/06 fait 6 jours, la règle dit « non respecté ».
 - 🖥 **poste 2 : STORY-1277 réservée (16/12), codée après 1276** : optimisation fiscale légale : scénarios avec la base légale (EPIC-251, R2), après 1276, `prospera-ia-service (sur 1249, fusion après 1248)`.
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
   reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
-- 🖥 STORY-1249 — **code** : ia-service PR #5 (`MNV-1249`, tête 3450f62, base dev, NON fusionnée), à intégrer par le poste 1 **après 1248**. L'ancrage légal : `corpus-legal-tg@2025.1` (copie à l'octet, `A_VALIDER`), index, `resoudre` / `qualifierSourcage` / `extrait` (EPIC-099, R2). Reste à prouver ici : `docker compose up` d'ia-service (câblage Nest de `ModuleAncrage`), `test/mongo`, `test/pile`, suite de contrat HTTP, suites Kafka (Node 24), rebase. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1249 — **code** : ia-service PR #5 (`MNV-1249`, tête e8c2315 après rebase sur dev, base dev, NON fusionnée), à intégrer par le poste 1 **après 1248**. L'ancrage légal : `corpus-legal-tg@2025.1` (copie à l'octet, `A_VALIDER`), index, `resoudre` / `qualifierSourcage` / `extrait` (EPIC-099, R2). Reste à prouver ici : `docker compose up` d'ia-service (câblage Nest de `ModuleAncrage`), `test/mongo`, `test/pile`, suite de contrat HTTP, suites Kafka (Node 24), rebase. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1278 — **code** : auth PR #77, à intégrer par le poste 1. Le rôle métier effectif dans la réponse des membres (ticket de FE-115, arbitrage du 16/12 point 24) : `PATCH /users/{id}` rend `roleMetier`, libellé du socle de repli (la liste et la console l'avaient depuis 942). Reste à prouver ici : `docker compose up` d'auth, les quatre suites Kafka (binding natif absent sur le poste 2), e2e sur vrai MongoDB, rebase.
   Prise par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`), PR non fusionnée. Suivi : `coordination/journal-poste-2.md`.
   → A : FE-115 peut lire le rôle effectif (`roleMetier` : code, libellé, origine, droits ; contrat dans « ⚠ Contrats » du 16/12) ; types à régénérer depuis le cliché d'auth une fois la PR #77 intégrée.
@@ -978,8 +977,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   `corpus-legal-tg@2025.2` en `VALIDE`. **Q-PO-1249-2** : le corpus passe-t-il au catalogue (`ReferentielVersion`) ? Défaut : copie épinglée
   pour 1.0, publication au lot 10. **Q-PO-1249-3** : les 5 articles LPF abrogés et les « bis/ter » : aucun texte recopié à la main, une
   nouvelle extraction les apportera. Détail : `stories/STORY-1249.md`.
-- **[OUVERTE, 17/12, STORY-1276 (poste 2)] Q-PO-1276-1 : la pénalité de l'art. 115 se lit-elle 10 % + 1 % × (mois − 1) ou 10 % + 1 % × mois ?**
-  Défaut : on ne repère que l'excédent aux deux lectures. **Q-PO-1276-2** : délais calendaires, jours fériés togolais ? Défaut : calendaires,
+- **[OUVERTE, 17/12, STORY-1276 (poste 2)] Q-PO-1276-1 : la pénalité de l'art. 115 se lit-elle 10 % + 1 % × (mois − 1) ?**
+  Défaut : oui. **Q-PO-1276-2** : délais calendaires, jours fériés togolais ? Défaut : calendaires,
   report hors samedi et dimanche, fériés ignorés et dit. **Q-PO-1276-3** : qui valide les règles de contrôle fiscal ? Défaut : repères « à valider
   par un fiscaliste ». **Q-PO-1276-4** : point de départ de la durée de l'art. 233 ? Défaut : la date d'intervention, avec réserves.
   **Q-PO-1276-5** : contrôle « partiel » et « sur pièces » sans code au référentiel ? Défaut : `CONTROLE_BUREAU` et `controle.partiel`.
