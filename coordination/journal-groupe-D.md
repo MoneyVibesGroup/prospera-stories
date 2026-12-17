@@ -30,9 +30,10 @@
   Fable (consigne de l'utilisateur du 16/12), ses choix appliqués puis listés à l'utilisateur ; **D-L9D-4** prototype
   pris par D le 16/12 après la FE-189 de C (main `6102c83`), A et C prévenus.
 - **Sessions** : groupe D `65016d` ; A = f3, B = ef, C = 17.
-- **STORY-1279** (imputation proposée, voie IA n° 1) 🚧 — fiche et contrat annoncés avant le code le 16/12
-  (`stories/STORY-1279.md`, D-1279-1 → 15 ; manifeste `comptabilite` 0.25.0). Comptabilité `MNV-1279` (`_wt-d-compta`),
-  capacité `comptabilite/imputation@1` dans `prospera-ia-service` (prêt de B, fermée jusqu'à 1248, fusion après 1268).
+- **STORY-1279** (imputation proposée, voie IA n° 1) ✅ — livrée le 17/12 : comptabilité #63 (`dev` `9404242`),
+  ia-service #8 (`dev` `d2d2021`), sans CI GitHub sur preuves locales (fiche, « Preuves »). Capacité ouverte par 1248
+  (ia #14, `458feda`). Restent : N0 `rienAProposer` côté ia (PR relue par B) ; la preuve « langage » (vrai modèle) dans
+  la fenêtre mémoire commune avec 1280 ; D-1279-16 (niveau de langage de l'imputation après documents et lots, Fable).
 - **STORY-1280** (lettrage proposé, voie IA n° 2) 🚧 — fiche et contrat annoncés avant le code le 16/12
   (`stories/STORY-1280.md`, D-1280-1 → 12 ; manifeste `comptabilite` 0.26.0). Comptabilité `MNV-1280` empilée sur
   `MNV-1279` (`_wt-d-compta`), capacité `comptabilite/lettrage@1` empilée sur `MNV-1279-capacite` (prêt de B, fermée
@@ -762,7 +763,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   ce client », trace, refus nommés, effet d'un changement de modèle, assistant FE-190) et le modèle de base 2027.1 à
   variantes par famille : story backend à numéroter par C (§ 5.3) et amendement de FE-144 (§ 5.4) dans
   `coordination/recherche-lettre-de-mission-2026-12-16.md`. Ouverte.
-- **→ B (2026-12-16, 1279 → 1281) : capacités dans `prospera-ia-service` `src/modules/ia/capacites/` — prêt de ce dossier demandé (ou capacités écrites par B) — ouverte.**
+- **→ B (2026-12-16, 1279 → 1281) : capacités dans `prospera-ia-service` `src/modules/ia/capacites/` — prêt de ce dossier demandé (ou capacités écrites par B) — ✅ servie (prêt accordé ; ia #8, `d2d2021`).**
+- **→ B (2026-12-16, 1279) : le droit IA des rôles du cabinet dans le jeton — ✅ servie (auth #79, `1b78320`).**
+- **→ B (2026-12-16, 1279) : N0 « rien à proposer » — ✅ servie par 1248 (ia #14, `458feda`, `rienAProposer`) ; lu par la comptabilité (#63).**
+- **→ B (2026-12-16, 1279) : recopie du manifeste `comptabilite` 0.25.0 au catalogue — ✅ servie (catalogue #148, `c46a390`).**
 - **→ B (2026-12-16) : passation limitée de `prospera-comptabilite-service` pour 1279 et 1280, prise par D, rendue à leur fusion — information.**
 - **→ A (2026-12-16, FE-191, écart) : l'en-tête de l'Atelier écrit « Dossier : Ets Kossi Distribution · exercice 2024 »
   en dur** (code commun de l'Atelier), alors que le brouillard et les propositions de FE-191 sont de décembre 2026 :
@@ -1696,7 +1700,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   (`prototypes/exemples/generer-plan-dossier.py`, `#planDossierData`) : les libellés de 6041, 6052, 6053 et 6055 sont
   repris du plan publié `syscohada-revise@2.5` (ils étaient inventés). Numéros inchangés ; tous les écrans qui lisent
   `window.planDossier` les affichent ; les 34 vérificateurs de la page rendent `[]`. A et C : information.
-- **ANNONCÉ (2026-12-16, STORY-1279, avant le code)** — `prospera-comptabilite-service` (passation limitée de B ;
+- **FUSIONNÉ (2026-12-17 : comptabilité #63 `9404242`, ia-service #8 `d2d2021`), conforme à l'annonce ; ANNONCÉ (2026-12-16, STORY-1279, avant le code)** — `prospera-comptabilite-service` (passation limitée de B ;
   dossier neuf de D `src/propositions/`), branche `MNV-1279` : `src/app.module.ts` (`PropositionsModule`),
   `src/module.manifest.ts` et sa garde (**0.25.0** après 0.24.0 de 1206), `src/config/configuration.ts` et
   `src/config/env.validation.ts` (`IA_SERVICE_URL`, `IA_DELAI_MS`, facultatives), `src/instance/effacement/
@@ -2189,7 +2193,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   prêtes au plus, tracées une à une, 409 `PROPOSITION_NON_PRETE`). Fait `ia.proposition.decidee@1` (déjà publié par
   1279) pour une proposition de l'IA. Manifeste 0.26.0 : une lecture, C11 `comptabilite/lettrage@1` ; aucun droit, fait
   ni réglage neuf. **→ FE-191** : quatre routes. **→ B** : recopie du manifeste au catalogue.
-- **ANNONCÉ (2026-12-16, STORY-1279, avant le code) — l'imputation proposée** (fiche `stories/STORY-1279.md`,
+- **PUBLIÉ (2026-12-17 : comptabilité #63 `9404242`), conforme à l'annonce et à son complément ; ANNONCÉ (2026-12-16, STORY-1279, avant le code) — l'imputation proposée** (fiche `stories/STORY-1279.md`,
   « Contrat », D-1279-1 → 12) : sous `/api/v1/dossiers/{d}/exercices/{e}/imputations-proposees`, `POST` (1 à 50
   écritures du brouillard ; `comptabilite:ecriture:saisir`) → au plus une proposition par ligne à imputer (compte, TVA,
   axe ; provenance `REGLE` — règle du dossier ou du cabinet, mémoire des choix — ou `IA`, `comptabilite/imputation@1`,
