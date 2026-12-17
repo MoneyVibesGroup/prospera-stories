@@ -834,6 +834,40 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-17, STORY-1248 — catalogue des capacités, garde de l'état publié, `contrats-ia-v5`, annoncé AVANT les
+  fusions.**
+  - (1) `prospera-plateforme` `contrats/ia/` (branche `MNV-1248`), par ajout :
+    - `codes-ia.json` v5 : état `RIEN_A_PROPOSER` (200, ETAT) ; refus `ABONNEMENT_EXPIRE` (403, REFUS). Les 30 codes
+      v4 ne changent pas.
+    - `reponse-proposition` @1 : état `RIEN_A_PROPOSER`.
+    - `demande-proposition` @1 et `proposition` @1 : `dossierId` facultatif (24 hexadécimaux).
+    - Fichiers **neufs** : `pack.schema.json` (fermé), `packs/cabinet.pack.json` 2026.1, `catalogue.schema.json`.
+  - (2) `prospera-ia-service` :
+    - **Garde globale `IA_NOT_ENTITLED`** (`ASSISTANT_…`, `AUTOMATISATIONS_…`) sur toute route métier. Elle lit la
+      projection de `etat-publie.changed.<espace>@1` (`KAFKA_ESPACE`, défaut `REEL`). Une organisation sans état
+      publié reçoit `403`. En `LECTURE_SEULE`, une demande reçoit `403 ABONNEMENT_EXPIRE`. La route `sante` n'est pas
+      gardée.
+    - **Route neuve** `GET /api/v1/ia/{organisationId}/capacites` (droit `ia:capacite:consulter`).
+    - **Le port lit le catalogue** :
+      - une ligne `BIENTOT` rend `200 CAPACITE_BIENTOT` ;
+      - un module consommateur hors service rend `200 NON_INSTALLE` ;
+      - un `module` qui ne déclare pas la capacité rend `403 CAPACITE_NON_DECLAREE` (C11) ;
+      - une règle peut rendre `rienAProposer(motif)`, et le port répond alors `200 { etat: 'RIEN_A_PROPOSER', motif }`
+        sans rien stocker.
+    - **File « à valider »** filtrée aux dossiers du collaborateur (`TENANT_ADMIN` : tout). Les affectations viennent
+      de `dossier.created` et `dossier.updated`, consommés ici.
+    - `capacites/index.ts` : `CAPACITES_METIER`, servies hors essai (`comptabilite/imputation@1` ouverte).
+    - Cliché `openapi.json` mis à jour.
+  - Aucun fait Kafka produit, aucun manifeste changé.
+  - **Pour A** : types à régénérer. FE-181 lit la file filtrée. L'écran `/ia/capacites` lit la route neuve : le bouton
+    « bientôt » s'affiche pour les lignes `BIENTOT`. Les états `RIEN_A_PROPOSER` et `NON_INSTALLE` n'affichent rien.
+  - **Pour D** :
+    - recopier le contrat v5 (le client de la comptabilité envoie déjà `dossierId`) ;
+    - traiter `RIEN_A_PROPOSER` comme « source suivante » ;
+    - envoyer `module: 'comptabilite'` ;
+    - ouvrir le lettrage dans `CAPACITES_METIER` (PR #9, après rebase).
+  - Fiche : `stories/STORY-1248.md`.
+
 - **2026-12-16, demande « am » de D (STORY-1279) — `auth-service` #79 et `platform-catalog-service` #148, annoncé AVANT les fusions.**
   (1) auth : un code de plus dans le catalogue de TENANT du jeton (`perms[]`, 28 codes), `ia:capacite:consulter` (lu par
   `prospera-ia-service` ; sans lui 404 et la comptabilité affiche INDISPONIBLE). **D-am-k** : à `CAB_ASSOCIE` et `CAB_COLLABORATEUR`
