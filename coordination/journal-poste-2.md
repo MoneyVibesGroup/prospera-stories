@@ -21,8 +21,8 @@
 | 11 | STORY-1262 SYCEBNL : budget, engagements, tableau d'exécution budgétaire (lot 3) | C | `bilan-service` (module `ebnl`) | **code** (17/12) : à intégrer par le poste 1 | bilan #231 |
 | 12 | STORY-1254 bilan en langage clair, sourcé (lot 3) | B | `prospera-ia-service` (module propre, fusion après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248) | ia #13 |
 | 13 | STORY-1281 agents sous mandat (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`) | **code** (17/12) : à intégrer par le poste 1 | ia #16 |
-| 14 | STORY-1282 automatisations planifiées (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`, après 1281) | en cours (17/12) | — |
-| 15 | STORY-1285 lettre adaptée pour un client (lot 4) | C | `prospera-cabinet-service` (module `missions`) | réservée (17/12) | — |
+| 14 | STORY-1282 automatisations planifiées (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`, après 1281) | **code** (17/12) : à intégrer par le poste 1 (après #16) | ia #18 |
+| 15 | STORY-1285 lettre adaptée pour un client (lot 4) | C | `prospera-cabinet-service` (module `missions`) | suivante | — |
 | 16 | STORY-1286 modèle de base 2027.1 à variantes (lot 4) | C | `prospera-cabinet-service` (module `missions`, après 1285) | réservée (17/12) | — |
 | 17 | STORY-1273 score de santé du dossier (lot 4) | B | `prospera-ia-service` (module propre) | réservée (17/12) | — |
 
@@ -72,6 +72,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | Ordre | Story | PR de code | Préalable | Intégrée |
 |:-:|---|---|---|---|
 | 1 | STORY-1281 agents sous mandat | ia #16 | aucun ; droits auth (→ B : `automatisations:mandat:consulter\|delivrer\|revoquer`, `:interrupteur:basculer`, `:autorite:fixer`, `:execution:demander`, `:portee:portefeuille`) ; `test/mongo/agents.mongo.spec.ts` à rejouer ; `openapi.json` à régénérer si une autre PR l'a changé | |
+| 2 | STORY-1282 automatisations planifiées | ia #18 | #16 fusionnée ; capacité `cabinet/arbitrage@1` au catalogue (→ B) ; `test/mongo/regles.mongo.spec.ts`, Redis et Kafka à rejouer ; `openapi.json` à régénérer après rebase | |
 
 Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `paie` 0.4.0 (1169) et `missions` 0.8.0
 (1240) ; publication des six paquets fiscaux de 1284 dans `balance-service`.

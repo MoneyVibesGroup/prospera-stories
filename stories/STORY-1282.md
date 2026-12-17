@@ -1,7 +1,7 @@
 # STORY-1282 : Les automatisations par règles planifiées, la file d'arbitrage bornée, le journal
 
-Status: in-progress (2026-12-17) — **poste 2** (règle §1.11) ; lot 10 de D, n° 13, prise en avance
-(`coordination/PLAN-LOT-9-2026-12-08.md` §6.2 ligne 13). Sera marquée `code` (PR non fusionnée, **empilée sur la PR #16
+Status: code (2026-12-17) — **poste 2** (règle §1.11) ; lot 10 de D, n° 13, prise en avance
+(`coordination/PLAN-LOT-9-2026-12-08.md` §6.2 ligne 13). Marquée `code` (PR non fusionnée, **empilée sur la PR #16
 de STORY-1281**) et intégrée par le poste 1.
 
 **Épic :** EPIC-254 · FR-127 (un seul moteur d'automatisation, le mode le plus strict par défaut ; grammaire fermée ;
@@ -176,3 +176,28 @@ EPIC-242) ; les quotas de sollicitation par personne contactée (un seul quota m
 
 La PR de code est **non fusionnée** (poste 2) et **empilée sur la PR #16** (base `MNV-1281`) : à rebaser sur `dev`
 après la fusion de #16, puis intégrée par le poste 1.
+
+## Livraison (poste 2, 17/12)
+
+- **PR de code** : `prospera-ia-service` **#18** (base `MNV-1281`, branche `MNV-1282`, NON fusionnée, tête `ef6239f`) ; docs :
+  fiche #1562, correction D-1282-11 #1566, clôture ci-jointe. À rebaser sur `dev` après la fusion de #16.
+- **Code** : `src/modules/automatisations/regles/` (`regle.ts` grammaire et calendrier purs, `regles.service.ts`,
+  `planificateur.ts` balayage et travailleur BullMQ, `consommateur.ts` fait `ia.proposition.decidee@1`, `ports.ts`, `depot*.ts`
+  mémoire et MongoDB, `dto.ts`, `regles.controller.ts`) ; `automatisations.module.ts` (seul fichier de 1281 touché : câblage) ;
+  `openapi.json` régénéré ; `test/ia/regles-comportement.ts` (joué sur la mémoire et sur MongoDB) et
+  `test/mongo/regles.mongo.spec.ts`. Aucune dépendance neuve, aucun fichier d'`ia`, aucun fait publié, aucun droit neuf.
+  Aucun défaut trouvé dans #16.
+- **Preuves (sans Docker)** : eslint 0, tsc 0, `nest build`, balayage de la CI 0 faute (règle `route-ecriture-statut`
+  intacte), jest complet 28 suites vertes (4 sautées hors pile), 479 tests (127 sautés), dont 98 du module `automatisations` ;
+  **mutations 20/20 rouges sur l'assertion** (règle sans mandat actif qui déclenche, échéance non stricte, file sans borne de
+  taille, expiration à 31 jours, auteur du journal perdu, engageant montable en seul, rejeu d'un passage interrompu, décision
+  non atomique, fait non lié accepté, fait tardif (statut et date), décideur non humain, grammaire ouverte, quota, règle
+  suspendue déclenchée, portée ignorée, suggestion transmise, passage manqué rattrapé, issue du port inventée, seuil du signal).
+- **Écart de conception** : la route `POST arbitrage/decider` annoncée d'abord a été **supprimée** (D-1282-11) ; le port d'`ia`
+  se résout par `ModuleRef` à l'appel (`IaModule.pour` est dynamique : un import statique ne le voit pas, ce que seul
+  `docker compose up` ou la suite d'application prouve).
+- **Reste à prouver sur le poste 1** : `docker compose up` ; `test/mongo/regles.mongo.spec.ts` ; le balayage sur un vrai Redis ;
+  le consommateur sur un vrai Kafka (`ia.proposition.decidee@1`, `createTopics` et `metadataMaxAge` déjà dans le patron) ;
+  suites de pile ; **→ B** : capacité `cabinet/arbitrage@1` du module `automatisations` au catalogue (1248), codes v6 ;
+  adaptateurs de `ExecutantDeDecision` et de `PorteeDesDossiers` ; **→ D (FE-192)** : « accepter / écarter » passe par le module
+  qui émet le fait (Q-1282-5).
