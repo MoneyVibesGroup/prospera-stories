@@ -5,6 +5,9 @@
 
 ## État
 
+- 🖥 **Attribuées au poste 2 par l'utilisateur (17/12), code pas encore lancé** : STORY-1250, 1251, 1252, 1253 et 1254.
+  Ne pas les prendre sans accord de l'utilisateur ; après 1248, la suite de B est donc le lot 10 (1269 → 1275).
+  Détail : « Attribuées au poste 2 » de `coordination/journal-poste-2.md`.
 - ⏩ **Consigne de l'utilisateur (17/12, `REGLES-DES-GROUPES.md` §1.11 point 7)** : à la fin de **chaque** story,
   intégrer **une** PR `code` du poste 2 (la première prête de la file du groupe dans « File d'intégration » de
   `coordination/journal-poste-2.md`), puis la cocher dans cette file.

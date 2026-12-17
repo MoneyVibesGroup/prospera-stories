@@ -4,6 +4,8 @@
 
 ## État
 
+- 🖥 **Attribuée au poste 2 par l'utilisateur (17/12), code pas encore lancé** : STORY-1262 (budget SYCEBNL,
+  module `ebnl`). Ne pas la prendre sans accord de l'utilisateur. Détail : `coordination/journal-poste-2.md`.
 - ⏩ **Consigne de l'utilisateur (17/12, `REGLES-DES-GROUPES.md` §1.11 point 7)** : à la fin de **chaque** story,
   intégrer **une** PR `code` du poste 2 (la première prête de la file du groupe dans « File d'intégration » de
   `coordination/journal-poste-2.md`), puis la cocher dans cette file.
