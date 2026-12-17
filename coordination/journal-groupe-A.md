@@ -718,7 +718,18 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
       - l'organisation est retirée des appartenances de chaque personne ;
       - la personne dont c'était la dernière organisation est effacée ; une personne encore membre ailleurs reste
         (même règle que `identity_users` de `dossier-service`).
-    - **Export C13** : aucune des deux collections n'y entre. Ce sont des copies d'un voisin, et l'auth en est la source.
+    - ~~**Export C13** : aucune des deux collections n'y entre.~~ Remplacé le 17/12, voir ci-dessous.
+  - **Complément du 17/12, avant la fusion** (contrôle demandé par C, titulaire de C13) :
+    - **Plan d'export C13** :
+      - `org_identite_visuelle` est **exportée**, filtrée par `orgId`. L'objet s'appelle `org-identite-visuelle`.
+      - `identite_utilisateur` est **exportée par appartenance**. Seules les personnes dont `appartenances` contient
+        l'organisation sortent, avec `userId`, `prenom`, `nom` et `appartenances` **réduite à l'organisation exportée**.
+        Leurs autres organisations ne sortent jamais. L'objet s'appelle `identite-utilisateur` et vient en dernier.
+      - L'export C13 de balance passe de 40 à **42 objets**.
+    - **Collections sans champ d'organisation** : la liste `SANS_ORGANISATION` du plan d'effacement les nomme toutes,
+      avec ce que l'effacement en fait. Ce sont `identite_utilisateur` et `processed_events`. Un invariant lit les
+      schémas pour la tenir complète. `processed_events` n'est pas exportée : ce sont des identifiants de
+      déduplication, et sa raison est écrite.
 
 - **2026-12-15 (FE-077, session A), AVANT la fusion** : `prospera-balance-service` #210, branche `fe-077` (titulaire B ; consigne de l'utilisateur du 13/12 : A fusionne lui-même, le coordinateur prévient B après). Écart 1 de FE-077 (« ranger la pièce au dossier de révision », demande → C du 29/11) réglé dans la story. **Ajouts seuls** ; aucun droit neuf ; aucun événement Kafka ; aucune collection neuve (la feuille de justification de STORY-1160 reçoit un élément).
   - **Route neuve** : `POST /api/v1/dossiers/{dossierId}/rapprochement/etat/ranger`, corps `{ compteId, exerciceDebut, exerciceFin, au? }` (les bornes de `GET …/rapprochement/etat`, rien d'autre : tout autre champ ⇒ 400). Gardes : TENANT_ADMIN | TENANT_USER, accès balance, portée du dossier. Le serveur relit l'état comme l'export (`vueExportable`), en calcule l'empreinte comme l'export (celle de `X-Empreinte-Document`), puis dépose dans la feuille `TRESORERIE` de l'exercice (année de `exerciceFin`) un élément `RAPPROCHEMENT` : `libelle` « État de rapprochement · <compte> (<compte comptable>) au JJ/MM/AAAA[ — provisoire] », `montant` = **solde comptable théorique** de l'état, `compte` = le compte de balance apparié s'il est unique, `reference` = `sha256:<empreinte>`, `au` = jour d'arrêté. Le même compte au même jour remplace l'élément précédent ; un état identique ne se redépose pas.
