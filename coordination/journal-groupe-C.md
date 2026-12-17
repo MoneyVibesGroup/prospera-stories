@@ -12,9 +12,11 @@
   **Correctif du 17/12** (Fable : Q1, Q2 et Q4 confirmées, Q3 changée) : reprise `projet.cumulsDebut`, gel refusé pour
   `CUMULS_A_COMPLETER` et `N1_ROUVERTE`, bilan-service #233 (`dev` `7c1a31d`). La réserve de Q1 est notée dans
   STORY-1262, et FE-180 est complétée (« ⚠ Contrats »).
-- 🖥 **poste 2 : STORY-1285 en cours (17/12)** : la lettre adaptée pour un client, `prospera-cabinet-service` (module
-  `missions`) ; branche `MNV-1285` **empilée sur `MNV-1240`** (cabinet #15, D-1285-11). Fiche complétée, contrat annoncé
-  ci-dessous. Aucune session du poste 1 ne la prend.
+- 🖥 **STORY-1285 — code : cabinet PR #16** (base `MNV-1240`, empilée sur #15, à intégrer par le poste 1 après #15) : la lettre
+  adaptée pour un client, `prospera-cabinet-service` (module `missions`). Prouvé sans Docker : lint, `tsc`, build, 46 suites /
+  581 tests verts, 9 mutations rouges. **Reste à prouver sur le poste 1** : `docker compose up` (câblage Nest), e2e MongoDB
+  (non écrit), tests chargeant Kafka, OpenAPI à l'exécution ; `typeEntite` des dossiers déjà projetés au prochain
+  `dossier.updated`. Aucune session du poste 1 ne la reprend d'ailleurs que pour l'intégrer.
 - 🖥 **poste 2 : STORY-1286 réservée (17/12), codée après 1285** : le modèle de base 2027.1 à variantes, `prospera-cabinet-service`.
   Réservées par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne les prend**. Elles
   reviendront marquées `code` (PR non fusionnées) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.

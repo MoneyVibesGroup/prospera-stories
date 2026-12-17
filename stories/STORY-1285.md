@@ -1,6 +1,6 @@
 # STORY-1285 : La lettre adaptée pour un client — les clauses d'une mission ajoutées, retirées ou réécrites sans toucher au modèle du cabinet
 
-Status: en cours (poste 2) — fiche écrite le 2026-12-16 par une sous-session du groupe C, **avant le code**, sur la
+Status: code (poste 2, PR cabinet #16) — fiche écrite le 2026-12-16 par une sous-session du groupe C, **avant le code**, sur la
 demande de D du 16/12 (`coordination/recherche-lettre-de-mission-2026-12-16.md` § 5.3, « à numéroter par C ») et les
 arbitrages du PO du 16/12 (Fable, reçus de D) ; complétée le 2026-12-17 par le **poste 2** (règle §1.11 de
 `REGLES-DES-GROUPES.md`) juste avant le code : « Existant relu », décisions D-1285-11 → 26, questions au PO, contrat
@@ -259,3 +259,21 @@ amendée) ; l'assistant lui-même (FE-190, STORY-1272) ; l'alerte d'un cabinet d
 Specs du domaine (adaptations, segments, motif, propositions, famille de client), du magasin, du service, du contrôleur
 (vrais gardes) ; e2e sur MongoDB réel (Docker, sous verrou) ; texte des PDF sans marque ; lint, `tsc`, build, suites
 unitaires entières ; OpenAPI régénéré.
+
+## Livraison (poste 2)
+
+- **PR de code** : `prospera-cabinet-service` **#16**, branche `MNV-1285`, base `MNV-1240` (empilée sur #15, STORY-1240 ; à rebaser sur `dev`
+  après #15), tête `cba4d7d`, **non fusionnée**. Fichiers communs avec #15 : `missions.dto.ts`, `schemas.ts`, `missions.module.ts`,
+  `invariants.spec.ts` (version du manifeste attendue 0.9.0), `missions.manifest.ts`, `ORIGINE.json`. Touché chez D : `prospects.ts` et
+  `prospects.service.ts` (le brouillon porte désormais `lettre`).
+- **Écarts d'additif au contrat annoncé** : `lettre.nbARevoir` en plus de `nbAdaptations` et `modeleAChange` ; la vue des clauses porte
+  aussi `retirees`. Tout est en ajout.
+- **Prouvé sans Docker** : eslint `--max-warnings 0`, `tsc`, `nest build` ; `jest` entier 46 suites passées, 581 tests passés (5 ignorés,
+  586). Mutations rouges sur l'assertion (9/9) : segment verrouillé accepté, motif exigé partout, motif jamais exigé, clause
+  obligatoire retirable, mission hors `BROUILLON` acceptée, retour au modèle sans effet, auteur perdu, lettre figée sans adaptations,
+  rendu qui ignore les adaptations. « Modèle du cabinet jamais modifié » est affirmé par `modeleIntact()` dans le spec du service
+  (pas de mutation dédiée).
+- **Reste à prouver sur le poste 1** : `docker compose up` (câblage Nest du contrôleur et du service) ; e2e MongoDB (non écrit : à écrire
+  avec la pile, patron `test/cles-en-main.e2e-spec.ts`) ; tests qui chargent le client Kafka ; OpenAPI régénérée à l'exécution ; un dossier
+  déjà projeté n'a son `typeEntite` qu'au prochain `dossier.updated` (famille inconnue ⇒ clause réservée non proposée).
+- **Pour B** : recopier le manifeste `missions` 0.9.0 (déjà fait dans la PR, sha256 `eed83065…`).

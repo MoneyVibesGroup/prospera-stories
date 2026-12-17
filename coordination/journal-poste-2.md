@@ -22,8 +22,8 @@
 | 12 | STORY-1254 bilan en langage clair, sourcé (lot 3) | B | `prospera-ia-service` (module propre, fusion après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248) | ia #13 |
 | 13 | STORY-1281 agents sous mandat (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`) | **code** (17/12) : à intégrer par le poste 1 | ia #16 |
 | 14 | STORY-1282 automatisations planifiées (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`, après 1281) | **code** (17/12) : à intégrer par le poste 1 (après #16) | ia #18 |
-| 15 | STORY-1285 lettre adaptée pour un client (lot 4) | C | `prospera-cabinet-service` (module `missions`, empilée sur #15) | en cours (17/12) | — |
-| 16 | STORY-1286 modèle de base 2027.1 à variantes (lot 4) | C | `prospera-cabinet-service` (module `missions`, après 1285) | réservée (17/12) | — |
+| 15 | STORY-1285 lettre adaptée pour un client (lot 4) | C | `prospera-cabinet-service` (module `missions`, empilée sur #15) | **code** (17/12) : à intégrer par le poste 1 (après #15) | cabinet #16 |
+| 16 | STORY-1286 modèle de base 2027.1 à variantes (lot 4) | C | `prospera-cabinet-service` (module `missions`, après 1285) | suivante (17/12) | — |
 | 17 | STORY-1273 score de santé du dossier (lot 4) | B | `prospera-ia-service` (module propre) | réservée (17/12) | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
@@ -56,6 +56,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 5 | STORY-1243 statut du paquet fiscal | fiscal #110 | rebase sur 1236 si elle est fusionnée avant | |
 | 6 | STORY-1284 un paquet par loi de finances | fiscal #111 | #110 fusionnée (rebase sur `dev`) ; → B : publication des six paquets | |
 | 7 | STORY-1262 budget SYCEBNL | bilan #231 | aucun ; `openapi.json` à régénérer ; conflit probable avec #227 sur `instance-c13/plan-d-*.ts` | |
+| 8 | STORY-1285 lettre adaptée | cabinet #16 | (#15 si empilée) : #15 fusionnée d'abord, #16 rebasée sur `dev` ; → B : recopie `missions` 0.9.0 | |
 
 **Groupe B**
 
