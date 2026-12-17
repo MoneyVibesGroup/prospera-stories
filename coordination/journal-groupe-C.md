@@ -4,6 +4,9 @@
 
 ## État
 
+- ⏩ **Consigne de l'utilisateur (17/12, `REGLES-DES-GROUPES.md` §1.11 point 7)** : à la fin de **chaque** story,
+  intégrer **une** PR `code` du poste 2 (la première prête de la file du groupe dans « File d'intégration » de
+  `coordination/journal-poste-2.md`), puis la cocher dans cette file.
 - 🖥 STORY-1243 — **code** : fiscal PR #110 (`MNV-1243`, tête `23701b6`, non fusionnée), à intégrer par le poste 1. Statut du
   paquet fiscal servi par `GET …/paquets-fiscaux/{type}/{pays}/{annee}/statut` ; la garantie n'est pas livrée (retirée de
   FE-102 le 16/12). **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur vrai MongoDB, 8 suites rouges de ce

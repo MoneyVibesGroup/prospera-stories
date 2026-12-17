@@ -5,6 +5,9 @@
 
 ## État
 
+- ⏩ **Consigne de l'utilisateur (17/12, `REGLES-DES-GROUPES.md` §1.11 point 7)** : à la fin de **chaque** story,
+  intégrer **une** PR `code` du poste 2 (la première prête de la file du groupe dans « File d'intégration » de
+  `coordination/journal-poste-2.md`), puis la cocher dans cette file.
 - 🖥 STORY-1276 — **code** : ia PR #10 (empilée sur #5, base `MNV-1249`, tête 68768f1, NON fusionnée), à intégrer par le poste 1 **après 1248** et #5. L'aide au contrôle fiscal : `fiscal/controle-fiscal@1`, dossier de justification, articles résolus, redressement gonflé repéré (EPIC-251, R2). Reste à prouver ici : `docker compose up` (câblage de `ModuleControleFiscal`), `test/mongo`, `test/pile`, suites Kafka, inscription au catalogue de 1248, rebase. Suivi : `coordination/journal-poste-2.md`.
   → A : FE-193 peut lire `contenu.controle.delaiReponseJours`, `echeances[]`, `points[]`, `constats[]` (forme dans « ⚠ Contrats » du 17/12) une fois la PR intégrée ; maquette « avis » : 16/06 → 22/06 fait 6 jours, la règle dit « non respecté ».
 - 🖥 STORY-1277 — **code** : ia PR #11 (empilée sur #10, base `MNV-1276`, tête a829693, NON fusionnée), à intégrer par le poste 1 **après 1248**, #5 et #10. L'optimisation fiscale légale : `fiscal/optimisation-fiscale@1`, scénarios avec base légale résolue, chiffrage fourni par le moteur (jamais calculé ici), obligations et interdits rappelés (EPIC-251, R2). Reste à prouver ici : `docker compose up` (câblage de `ModuleOptimisationFiscale`), `test/mongo`, `test/pile`, suites Kafka, inscription au catalogue de 1248, rebase. Suivi : `coordination/journal-poste-2.md`.
