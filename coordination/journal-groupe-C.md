@@ -892,6 +892,11 @@ seulement.
   une liasse SYCEBNL seulement, des métadonnées (paquet d'états, système) et des sections (art. 6, tableau
   emplois-ressources, réconciliation). Ni route, ni topic, ni paquet au catalogue. Fiche : `stories/STORY-1237.md`.
   **→ A (FE-180, porté par C)** : `etatsEbnl`, `cumulsDepuis`.
+  **Complété le 17/12 (choix de Fable, Q-PO-1234-4/5)** : `tableauEmploisRessources.premierExerciceAtteste` ;
+  `PUT …/complements` accepte `projet: { reconciliation: [{ code, montant }], premierExercice }` (rendu dans
+  `complements.projet`) ; `POST …/valider` refuse en 422 `LIASSE_NON_VALIDABLE` un projet à `H` vide
+  (`RECONCILIATION_A_COMPLETER`) ou sans N-1 ni attestation (`PREMIER_EXERCICE_NON_ATTESTE`). **→ A (FE-180)** : saisie
+  de `H` et case « premier exercice du projet » dans l'onglet de la liasse.
 - **2026-12-16, STORY-1239 (lot 9 n° 17, EPIC-286, P8, R6, poste 2) — `balance-service` et `bilan-service`, annoncé AVANT le code.**
   **balance-service : aucune route, aucun DTO, aucun fait.** Seul changement visible : `GET …/profil-societe/completude` ne
   compte plus `codeNaema` parmi les champs optionnels (un profil sans code est `complet`, `champsManquants` ne le nomme plus) ;
