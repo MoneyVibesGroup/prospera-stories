@@ -49,13 +49,16 @@ OpenAPI typée, `Refus` nommés ; écritures : `auteurNom` « Prénom Nom » dan
 | `PATCH regles/{id}` | `automatisations:regle:ecrire` | modifie nom, quand, si, périmètre, alors, quota ; une règle `AUTO_SOUS_MANDAT` dont le type ou le périmètre change retombe en `VALIDATION` |
 | `POST regles/{id}/mode` | `automatisations:regle:activer` | on baisse toujours ; on monte à `AUTO_SOUS_MANDAT` seulement si le type est délégable (`422 TYPE_NON_AUTONOMISABLE`) et si un mandat actif couvre chaque dossier (`200 { change: false, motif: 'AUCUN_MANDAT_ACTIF' }`) |
 | `POST regles/{id}/activer`, `POST regles/{id}/suspendre` | `automatisations:regle:activer` | la règle |
-| `GET arbitrage` | `…:mandat:consulter` | `{ elements, bornes { groupe: 25, maximum: 100, expirationJours: 30 }, signal }` ; filtré par portée |
-| `POST arbitrage/decider` | `automatisations:arbitrage:decider` | `{ decision: 'ACCEPTER' \| 'ECARTER', elementIds, motifLibre?, auteurNom }` → `{ decides, ignores[{ id, raison }] }` |
+| `GET arbitrage` | `…:mandat:consulter` | `{ elements, bornes { groupe: 25, maximum: 100, expirationJours: 30, tailleMax: 500 }, signal }` ; chaque élément porte `proposition { etat, id? }` (la proposition qui porte sa décision, ou l'issue du port) ; filtré par portée. **Aucune route de décision** (D-1282-11) |
 | `GET declenchements` | `…:mandat:consulter` | le journal des déclenchements (règle, échéance, issue, résultats par dossier), filtré par portée, `?regleId=` |
 | `GET journal` | `…:mandat:consulter` | les actes humains et du service : règle créée / modifiée / activée / changée de mode, élément décidé ou expiré, règle retombée, par qui, quand |
 
-**Faits : aucun** (§1.9, D-1281-8) : notification d'une règle qui retombe et faits `ia.execution.*` restent **→ B** /
-poste 1. **Données** : collections `automatisations_regles`, `automatisations_declenchements` (unique
+**Faits publiés : aucun** (§1.9, D-1281-8). **Fait consommé** : `ia.proposition.decidee@1` (`TOPICS.decidee` de `ia/public.ts`,
+groupe de consommateurs `{clientId}-automatisations-arbitrage`, un seul topic) : il décide les éléments liés à une proposition ;
+l'écriture du statut de la proposition reste celle d'`ia` (`EcrivainDesStatuts`). **Port appelé** : `PortDesPropositions`
+(par `ia/public.ts` seulement), capacité `{ secteur: 'cabinet', code: 'arbitrage', majeure: 1 }` du module `automatisations`,
+identité du service portant `automatisations:mandat:consulter`. Notification d'une règle qui retombe et faits `ia.execution.*`
+restent **→ B** / poste 1. **Données** : collections `automatisations_regles`, `automatisations_declenchements` (unique
 `(organisationId, regleId, echeance)`), `automatisations_arbitrage` (unique `(organisationId, cleOrigine)`),
 `automatisations_journal` (ajout seul) ; mémoire quand le service est monté sans infrastructure.
 **Planification** : file BullMQ `automatisations-regles`, un job scheduler à clé fixe `balayage` toutes les 60 s
@@ -80,20 +83,23 @@ poste 1. **Données** : collections `automatisations_regles`, `automatisations_d
 6. **`VALIDATION` et `SUGGESTION`** : un élément par dossier ; accepter un élément `VALIDATION` transmet la décision à
    l'exécutant par un port (`ExecutantDeDecision`, adaptateur livré : en attente) ; accepter une suggestion la prend en
    note sans rien transmettre.
-7. **File bornée** : au plus 25 éléments par décision sans motif ; de 26 à 100 un `motifLibre` est exigé ; plus de 100
-   est refusé ; un élément issu d'une proposition ne se décide jamais en groupe (D-192-3) ; un élément non décidé
-   **expire au bout de 30 jours** ; décider ce qui est déjà décidé ou expiré l'ignore (`ignores`).
+7. **File bornée** : au plus 500 éléments en attente (au-delà une règle ne pose plus rien : `FILE_PLEINE`) ; un élément non
+   décidé **expire au bout de 30 jours** (par « l'équipe Prospera ») ; les bornes d'un lot de décisions (25 sans motif,
+   100 au plus, une proposition de l'assistant seule, D-192-3) sont **dites** à la lecture et tenues par le module qui
+   prend la décision humaine (D-1282-11), pas par une route d'`ia-service`.
 8. **Signal des 90 %** : si celui qui lit a accepté plus de 90 % de ses décisions des 30 derniers jours (au moins 20),
    la lecture le dit ; rien n'est bloqué (FR-127).
-9. **Décision humaine journalisée** : accepter / écarter garde qui (`userId` et « Prénom Nom »), quand, motif ; ajout
-   seul. Idem pour chaque acte sur une règle.
+9. **Décision humaine journalisée** : le fait `ia.proposition.decidee@1` d'une proposition liée décide l'élément
+   (`ACCEPTE` / `ECARTE`) « par » le décideur du fait, quand ; ajout seul. Idempotent (un fait rejoué ne change rien), un fait
+   d'une proposition non liée ou d'un décideur non humain est ignoré, un fait arrivé après `expireLe` laisse l'élément
+   `EXPIRE`. Idem pour chaque acte sur une règle.
 10. **Engageant jamais seul** : un type non délégable ne peut être en `AUTO_SOUS_MANDAT` ; une demande qu'il ferait quand
     même est mise en proposition par 1281 ; le quota de sollicitation (obligatoire pour un type qui touche une
     personne) borne le nombre d'éléments par mois et par règle ; au-delà, `QUOTA_ATTEINT`.
 11. **Rejeu idempotent** : un même passage (règle, échéance) rejoué ne crée ni deuxième déclenchement, ni deuxième
     demande, ni deuxième élément (clés uniques) ; un passage interrompu (`EN_COURS`) est repris sans doublon.
 12. **Passage manqué** : une échéance échue de plus de 24 h (service arrêté) est journalisée `MANQUE`, jamais rattrapée.
-13. **Portée** (D-192-1, D-192-6) : un collaborateur lit et décide les éléments et déclenchements de ses dossiers ; sans
+13. **Portée** (D-192-1, D-192-6) : un collaborateur lit les éléments et déclenchements de ses dossiers ; sans
     portée connue il ne lit rien (fermé).
 14. **Aucun code ni nom de champ à l'écran** : motifs fermés ; `Refus` HTTP de la table des codes.
 
@@ -111,30 +117,52 @@ poste 1. **Données** : collections `automatisations_regles`, `automatisations_d
 - **D-1282-5 — Une file, trois origines** : `EXECUTION` (les exécutions `enFile` de 1281, importées par clé
   `execution-{id}`, sans dupliquer le journal des exécutions), `REGLE`, `PROPOSITION` (réservée à l'assistant : la
   méthode existe, aucune route).
-- **D-1282-6 — Accepter = décider, pas exécuter** : la décision est transmise au port `ExecutantDeDecision` sous la
-  responsabilité de celui qui accepte ; faute d'exécutant l'élément reste `ACCEPTE`, `transmise: false`, et le dit.
-- **D-1282-7 — Décision groupée** : tout ou rien pour les bornes et les propositions (rien n'est décidé si la demande
-  viole une borne) ; les éléments déjà décidés ou expirés sont ignorés et listés.
+- **D-1282-6 — Accepter = décider, pas exécuter** : la décision (le fait) est transmise au port `ExecutantDeDecision` sous
+  la responsabilité de celui qui a accepté ; faute d'exécutant l'élément reste `ACCEPTE` et la transmission est dite
+  non faite dans le journal (`transmise: false`).
+- **D-1282-7 — Un lot de décisions n'est pas une route d'`ia-service`** : voir D-1282-11 ; le service garde la taille de la
+  file, l'expiration et le signal des 90 %.
 - **D-1282-8 — Qui change un mode** : `automatisations:regle:activer` (l'associé, D-192-4) ; écrire une règle
   (`regle:ecrire`) ne peut ni élever un mode ni activer.
 - **D-1282-9 — L'acteur du service** : `{ userId: 'systeme', nom: "l'équipe Prospera" }` pour les expirations et les
   retombées (revue plateforme, règle « par Prénom Nom partout »).
 - **D-1282-10 — Pas de nouveau droit** : lecture par `mandat:consulter`, écriture par `regle:ecrire`, mode et
-  activation par `regle:activer`, décision par `arbitrage:decider`.
+  activation par `regle:activer`. `arbitrage:decider` reste celui du module qui prend la décision (pas de route ici).
+- **D-1282-11 — La décision d'arbitrage passe par le fait, pas par une route** (AD-41, arbitrage du 17/12). Le contrat
+  public d'`ia` le dit pour `automatisations` : « `src/modules/ia/public.ts` (STORY-1246) : ils demandent par le port
+  (`PortDesPropositions`) et décident par le fait `ia.proposition.decidee@1`, comme tout module ». La règle de la CI
+  `route-ecriture-statut` reste intacte (aucune route `…decid…`) : la route `POST arbitrage/decider` annoncée d'abord est
+  **supprimée**, sans renommage ni exception. Conséquences : (a) un élément de la file (exécution `EN_FILE` ou `REFUSEE`
+  avec `enFile`, élément de règle, `PROPOSITION`) est **lié à une proposition** demandée par le port (une fois, clé
+  `cleOrigine`) ; si le port refuse (`CAPACITE_NON_DECLAREE`) ou n'a rien (`INDISPONIBLE`), l'élément garde cette issue dans
+  `proposition.etat` et attend, le balayage le relie quand la capacité est déclarée ; (b) un consommateur de
+  `ia.proposition.decidee@1` lit le fait et décide l'élément, sans réécrire le statut de la proposition (déjà fait par
+  `EcrivainDesStatuts`) ; seul un décideur `HUMAIN` compte ; (c) les bornes 25 / 100 d'un lot sont **dites** par `GET
+  arbitrage` et tenues par le module qui prend la décision humaine et émet les faits (FE-192 : le geste « accepter /
+  écarter » ne vise plus `ia-service`) ; ce service borne la file (500 en attente, 30 jours) et lit le signal des 90 %.
 
 ## Questions au PO (avec leur défaut)
 
 - **Q-1282-1** : un élément non décidé expire-t-il à 30 jours (FE-192) ? Défaut : oui.
 - **Q-1282-2** : une échéance manquée par une panne est-elle rattrapée ? Défaut : non au-delà de 24 h (journalisée).
 - **Q-1282-3** : seuil du signal : plus de 90 % sur au moins 20 décisions en 30 jours. Défaut : oui.
-- **Q-1282-4** : accepter un élément par un associé suffit-il à lancer l'action engageante par l'exécutant ? Défaut :
-  oui, sous les droits de celui qui accepte (D-192-3) ; l'exécutant refait ses propres contrôles.
+- **Q-1282-4** : accepter un élément (le fait de décision) suffit-il à lancer l'action engageante par l'exécutant ? Défaut :
+  oui, sous les droits de celui qui a accepté (D-192-3) ; l'exécutant refait ses propres contrôles.
+- **Q-1282-5** : **qui émet le fait `ia.proposition.decidee@1` pour une automatisation ?** Défaut : le module exécutant
+  (celui qui reçoit déjà la décision acceptée) pour le compte de la personne qui accepte à l'écran ; `decision.auteur` porte
+  alors son « Prénom Nom », gardé tel quel au journal.
 
 ## Demandes
 
+- **→ B (catalogue, 1248)** : **déclarer au catalogue la capacité d'automatisation** du module `automatisations`
+  (`{ secteur: 'cabinet', code: 'arbitrage', majeure: 1 }`, appel `SYNC`, `droitRequis: automatisations:mandat:consulter`,
+  aucune donnée d'entrée) ; tant qu'elle ne l'est pas le port rend `CAPACITE_NON_DECLAREE` et les éléments attendent sans
+  proposition (aucune décision possible).
 - **→ B (contrats)** : `GRAMMAIRE_FERMEE` et `MODE_NON_PERMIS_CABINET` au `codes-ia.json` v6 (déjà demandés par 1281) ;
-  fait de notification « règle retombée à valider » ; fait `ia.arbitrage.decide@1` si l'exécutant veut consommer les
-  décisions par un fait plutôt que par le port.
+  fait de notification « règle retombée à valider ».
+- **→ D (FE-192)** : le bouton « accepter / écarter » de « À arbitrer » ne vise plus une route d'`ia-service` : il passe par
+  le module qui prend la décision et émet `ia.proposition.decidee@1` (Q-1282-5) ; l'écran lit `GET arbitrage` (éléments,
+  `proposition`, bornes dites) et applique lui-même les bornes de lot.
 - **→ poste 1** : adaptateur de `ExecutantDeDecision` et de `PorteeDesDossiers` ; le balayage sur un vrai Redis ; les
   suites de pile.
 - **→ A** : client généré de FE-192 à régénérer depuis `openapi.json`.

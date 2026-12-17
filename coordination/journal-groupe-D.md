@@ -730,6 +730,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     - **Recettes** : `scripts/recette/1068` → `1071` (piles `grp-d`, pilotes Python, mutations).
 
 ## Demandes aux autres groupes
+- **→ B (2026-12-17, STORY-1282, poste 2)** : **déclarer au catalogue (1248) la capacité d'automatisation** du module
+  `automatisations` (`{ secteur: 'cabinet', code: 'arbitrage', majeure: 1 }`, `SYNC`, `droitRequis`
+  `automatisations:mandat:consulter`, aucune donnée d'entrée) : sans elle le port rend `CAPACITE_NON_DECLAREE` et les
+  éléments de la file n'ont pas de proposition, donc aucune décision possible (fiche 1282, D-1282-11). Ouverte, non bloquante
+  pour la PR de code.
 - **→ B (2026-12-17, STORY-1281, poste 2)** : droits `automatisations:mandat:consulter`, `:mandat:delivrer`,
   `:mandat:revoquer`, `:interrupteur:basculer`, `:autorite:fixer`, `:execution:demander`, `:portee:portefeuille`
   (manifeste, catalogue de permissions, rôles du cabinet) ; claim `name` du jeton ; `codes-ia.json` v6
@@ -2161,15 +2166,20 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   client généré (FE-192, lot 10) à régénérer depuis `openapi.json` de la PR.
 
 - **ANNONCÉ (2026-12-17, STORY-1282, poste 2, avant le code, lot 10) — les automatisations par règles planifiées** (fiche
-  `stories/STORY-1282.md`, « Contrat annoncé », D-1282-1 → 10) : `prospera-ia-service`, module `automatisations`, dossier
-  `src/modules/automatisations/regles/`, sous `/api/v1/instance/automatisations/{organisationId}/` : `GET|POST regles`,
-  `PATCH regles/{id}`, `POST regles/{id}/mode|activer|suspendre` (`200 { change: false, motif: 'AUCUN_MANDAT_ACTIF' }`,
-  `422 TYPE_NON_AUTONOMISABLE`), `GET arbitrage` (`{ elements, bornes 25 / 100 / 30 jours, signal }`),
-  `POST arbitrage/decider` (`{ decides, ignores }` ; plus de 25 : `motifLibre` ; plus de 100 refusé), `GET declenchements`,
-  `GET journal`. Écritures : `auteurNom` dans le corps. Aucun fait Kafka, aucun nouveau droit (réutilise
-  `mandat:consulter`, `regle:ecrire`, `regle:activer`, `arbitrage:decider`). Collections `automatisations_*` (mémoire sans
-  infrastructure) ; file BullMQ `automatisations-regles`, job scheduler `balayage` (60 s). Refus de grammaire :
-  `DEMANDE_INVALIDE` (détail `GRAMMAIRE_FERMEE`) tant que B n'a pas la v6. **→ A** : client généré de FE-192 à régénérer.
+  `stories/STORY-1282.md`, « Contrat annoncé », D-1282-1 → 11 ; **corrigé le 17/12 : plus de route de décision**) :
+  `prospera-ia-service`, module `automatisations`, dossier `src/modules/automatisations/regles/`, sous
+  `/api/v1/instance/automatisations/{organisationId}/` : `GET|POST regles`, `PATCH regles/{id}`,
+  `POST regles/{id}/mode|activer|suspendre` (`200 { change: false, motif: 'AUCUN_MANDAT_ACTIF' }`,
+  `422 TYPE_NON_AUTONOMISABLE`), `GET arbitrage` (`{ elements (avec `proposition { etat, id? }`), bornes 25 / 100 / 30
+  jours / 500 en file, signal }`), `GET declenchements`, `GET journal`. **Retirée : `POST arbitrage/decider`** (la règle de
+  la CI `route-ecriture-statut` reste intacte, D-1282-11) : la décision d'un élément arrive par le fait
+  `ia.proposition.decidee@1` (`ia/public.ts` : « demandent par le port et décident par le fait »). **Consommé** :
+  `ia.proposition.decidee@1` (seul topic, groupe `{clientId}-automatisations-arbitrage`) ; **appelé** : `PortDesPropositions`
+  (capacité `cabinet/arbitrage@1` du module `automatisations`). Écritures : `auteurNom` dans le corps. Aucun fait publié,
+  aucun nouveau droit. Collections `automatisations_*` (mémoire sans infrastructure) ; file BullMQ `automatisations-regles`,
+  job scheduler `balayage` (60 s). Refus de grammaire : `DEMANDE_INVALIDE` (détail `GRAMMAIRE_FERMEE`) tant que B n'a pas
+  la v6. **→ B** : déclarer la capacité au catalogue (1248). **→ D (FE-192)** : « accepter / écarter » passe par le module
+  qui émet le fait, plus par `ia-service`. **→ A** : client généré de FE-192 à régénérer.
 
 - **ANNONCÉ (2026-12-17, STORY-1288, avant le code, lot 10) — les corrections des lectures** (fiche
   `stories/STORY-1288.md`, « Le contrat ») : `lectureId` et `page` ajoutés, facultatifs, à `document.piece.extrait` et
@@ -2606,10 +2616,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Questions à l'utilisateur ou au PO
-- **Q-1282-1 → Q-1282-4 (2026-12-17, STORY-1282, poste 2) — défauts retenus, à confirmer par le PO** : Q-1282-1 un élément
+- **Q-1282-1 → Q-1282-5 (2026-12-17, STORY-1282, poste 2) — défauts retenus, à confirmer par le PO** : Q-1282-1 un élément
   non décidé expire à 30 jours ; Q-1282-2 une échéance manquée de plus de 24 h est journalisée, jamais rattrapée ;
   Q-1282-3 signal des 90 % sur au moins 20 décisions en 30 jours ; Q-1282-4 accepter un élément le transmet à l'exécutant
-  sous les droits de celui qui accepte. Fiche `stories/STORY-1282.md`.
+  sous les droits de celui qui a accepté ; Q-1282-5 le fait de décision est émis par le module exécutant (défaut). Fiche `stories/STORY-1282.md`.
 - **Q-1281-1 → Q-1281-4 (2026-12-17, STORY-1281, poste 2) — défauts retenus, à confirmer par le PO** : Q-1281-1 le nom
   « Prénom Nom » vient du BFF (`auteurNom`), le jeton ne le porte pas (sinon claim `name`, → B) ; Q-1281-2 un mandat peut
   couvrir « tous les dossiers » ; Q-1281-3 plafond sur le mois civil ; Q-1281-4 un message à une personne n'est jamais
