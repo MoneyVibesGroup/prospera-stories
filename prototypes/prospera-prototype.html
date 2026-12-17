@@ -6015,7 +6015,8 @@
     [data-rec-root] .rec-stat { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     [data-rec-root] .rec-stat > div { padding: 0.4rem 0.5rem; }
     [data-rec-root] .rec-hero .rec-acts { width: 100%; }
-    [data-rec-root] .rec-acts .btn { flex: 1 1 100%; }
+    [data-rec-root] .rec-acts .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
+    [data-rec-root] .rec-form input, [data-rec-root] .rec-form select, [data-rec-root] .rec-form label { width: 100%; }
   }
   [data-rec-root] .rec-note.ok { background: var(--success-soft); border-color: transparent; }
   [data-rec-root] .rec-h { margin: 0.3rem 0 0; font-size: 0.95rem; }
@@ -10870,7 +10871,8 @@
                        Les propositions arrivent au brouillard de FE-171 (provenance « Récurrente » ou « Lu par l'assistant ») : on y valide, ici on règle. -->
                   <div class="atl-panel atl-body" data-atl-panel="recurrentes" hidden>
                     <div class="fac-wrap" data-rec-root></div>
-                    <script type="application/json" id="recData">{"auj":"2026-11-29","annee":2026,"tva":"4452","comptas":[{"id":"kossi","nom":"Ets Kossi Distribution","court":"Ets Kossi Distribution"},{"id":"cabinet","nom":"Cabinet Diallo & Associés","court":"Notre propre comptabilité"}],"emprunt":{"banque":"BOA Togo","capital":25000000,"taux":12,"mois":48,"mensualite":658346,"derniere":658339,"interets":6600601,"debut":"2026-12-05","compteCapital":"162","compteInteret":"671","compteBanque":"521","libelles":{"162":"Emprunts auprès des établissements de crédit","671":"Intérêts des emprunts"}},"modeles":[{"id":"R-1","sid":"S-LOY","compta":"kossi","nom":"Loyer boutique Bè","tiers":"M. AMEGAN","kind":"fixe","journal":"ACH","jour":2,"per":"M","debut":"2026-09-02","fin":"","lignes":[{"compte":"622300","lib":"Loyer boutique Bè","debit":75000,"credit":0},{"compte":"401","lib":"M. AMEGAN","debit":0,"credit":75000}],"origine":"Faite depuis le loyer de mars (LOY-03)","par":"Kofi Santos","le":"2026-09-01","histo":["2026-09","2026-10"]},{"id":"R-2","sid":"S-TGC","compta":"kossi","nom":"Abonnement TOGOCOM","tiers":"TOGOCOM","kind":"fixe","journal":"ACH","jour":5,"per":"M","debut":"2026-03-05","fin":"2027-02-05","lignes":[{"compte":"628","lib":"Frais de télécommunications","debit":25000,"credit":0},{"compte":"4452","lib":"TVA récupérable","debit":4500,"credit":0},{"compte":"401","lib":"TOGOCOM","debit":0,"credit":29500}],"origine":"Faite depuis la facture T-0391 de février","par":"Fatou Adjovi","le":"2026-03-04","histo":["2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"]}],"sugg":[{"id":"S-LOY","compta":"kossi","nom":"Loyer boutique Bè","tiers":"M. AMEGAN","kind":"fixe","journal":"ACH","jour":2,"per":"M","debut":"2026-12-02","fin":"","lignes":[{"compte":"622300","lib":"Loyer boutique Bè","debit":75000,"credit":0},{"compte":"401","lib":"M. AMEGAN","debit":0,"credit":75000}],"source":"Vu sur vos factures de mars et d’avril : loyer de M. AMEGAN, 75 000 FCFA, le 2 du mois (LOY-03)."},{"id":"S-TGC","compta":"kossi","nom":"Abonnement TOGOCOM","tiers":"TOGOCOM","kind":"fixe","journal":"ACH","jour":5,"per":"M","debut":"2026-12-05","fin":"","lignes":[{"compte":"628","lib":"Frais de télécommunications","debit":25000,"credit":0},{"compte":"4452","lib":"TVA récupérable","debit":4500,"credit":0},{"compte":"401","lib":"TOGOCOM","debit":0,"credit":29500}],"source":"Vu sur vos factures de février et d’avril : TOGOCOM, 29 500 FCFA TTC, le 5 du mois (T-0391, T-0418)."},{"id":"S-EMP","compta":"kossi","nom":"Échéance de l’emprunt du camion","tiers":"BOA Togo","kind":"emprunt","journal":"BQ","jour":5,"per":"M","debut":"2026-12-05","fin":"","lignes":[],"source":"Calculée depuis l’échéancier du dossier de financement (FE-152) : 25 000 000 FCFA, 12 % l’an, 48 mois, capital et intérêts séparés à chaque échéance (si la banque accorde le prêt).","planManque":["162","671"]}],"pieces":[{"id":"L-1","compta":"kossi","nom":"Recu-station-TOTAL-photo.jpg","recue":"Photo prise par le dirigeant le 24/11 (FE-168)","compte":"6041","compteSource":"Compte habituel de ce fournisseur (mémoire du dossier)","lecture":{"fournisseur":{"v":"TOTAL TOGO","c":97},"num":{"v":"8850","c":91},"date":{"v":"2026-11-24","c":94},"ht":{"v":50000,"c":88},"tva":{"v":9000,"c":79},"ttc":{"v":59000,"c":96}}},{"id":"L-2","compta":"kossi","nom":"Facture-SODIGAZ-photo-floue.jpg","recue":"Photo déposée par le cabinet le 26/11","compte":"6053","compteSource":"Compte habituel de ce fournisseur (mémoire du dossier)","lecture":{"fournisseur":{"v":"SODIGAZ","c":96},"num":{"v":"SG-5560","c":74},"date":{"v":"2026-11-26","c":41},"ht":{"v":80000,"c":76},"tva":{"v":14400,"c":72},"ttc":{"v":94400,"c":90}}},{"id":"L-3","compta":"kossi","nom":"Scan-tres-flou.jpg","recue":"Photo déposée par le dirigeant le 27/11 (FE-168)","compte":"","compteSource":"","lecture":null}],"seuils":{"sur":80,"lu":50},"attendu":{"echeances":48,"premiere":[658346,408346,250000],"derniere":658339,"interets":6600601,"clos":7}}</script>
+                    <script type="application/json" id="recData">{"auj":"2026-11-29","annee":2026,"tva":"4452","comptas":[{"id":"kossi","nom":"Ets Kossi Distribution","court":"Ets Kossi Distribution"},{"id":"cabinet","nom":"Cabinet Diallo & Associés","court":"Notre propre comptabilité"}],"emprunt":{"banque":"BOA Togo","capital":25000000,"taux":12,"mois":48,"mensualite":658346,"derniere":658339,"interets":6600601,"debut":"2026-12","jour":5,"compteCapital":"162","compteInteret":"671","compteBanque":"521100","journal":"BQ1","piece":"BOA-PRET-2026-114","pieceTxt":"tableau d’amortissement remis par BOA Togo","contracteLe":"2026-11-05","libelle":"Échéance de l’emprunt du camion","libelles":{"162":"Emprunts et dettes auprès des établissements de crédit","671":"Intérêts des emprunts"}},"modeles":[{"id":"R-1","sid":"S-LOY","compta":"kossi","nom":"Loyer boutique Bè","tiers":"M. AMEGAN","kind":"fixe","journal":"ACH","jour":2,"per":"M","debut":"2026-09","fin":"","lignes":[{"compte":"622300","lib":"Loyer boutique Bè","debit":75000,"credit":0},{"compte":"401","lib":"M. AMEGAN","debit":0,"credit":75000}],"piece":"BAIL-BE-2026","pieceTxt":"bail de la boutique de Bè, signé avec M. AMEGAN","par":"Kofi Santos","le":"2026-09-01","histo":["2026-09","2026-10"]},{"id":"R-2","sid":"S-TGC","compta":"kossi","nom":"Abonnement TOGOCOM","tiers":"TOGOCOM","kind":"fixe","journal":"ACH","jour":5,"per":"M","debut":"2026-03","fin":"2027-02","lignes":[{"compte":"628","lib":"Frais de télécommunications","debit":25000,"credit":0},{"compte":"4452","lib":"TVA récupérable","debit":4500,"credit":0},{"compte":"401","lib":"TOGOCOM","debit":0,"credit":29500}],"piece":"T-0391","pieceTxt":"facture de février","par":"Fatou Adjovi","le":"2026-03-04","histo":["2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"]}],"rattrapage":{"id":"R-3","compta":"kossi","nom":"Abonnement internet MOOV AFRICA","tiers":"MOOV AFRICA TOGO","kind":"fixe","journal":"ACH","jour":10,"per":"M","debut":"2026-06","fin":"","lignes":[{"compte":"628","lib":"Frais de télécommunications","debit":20000,"credit":0},{"compte":"4452","lib":"TVA récupérable","debit":3600,"credit":0},{"compte":"401","lib":"MOOV AFRICA TOGO","debit":0,"credit":23600}],"piece":"MOOV-0610","pieceTxt":"facture de juin","histo":[]},"sugg":[],"pieces":[{"id":"L-1","compta":"kossi","nom":"Recu-station-TOTAL-photo.jpg","recue":"Photo prise par le dirigeant le 24/11 (FE-168)","compte":"6041","compteSource":"Compte habituel de ce fournisseur (mémoire du dossier)","lecture":{"fournisseur":{"v":"TOTAL TOGO","c":97},"num":{"v":"8850","c":91},"date":{"v":"2026-11-24","c":94},"ht":{"v":50000,"c":88},"tva":{"v":9000,"c":79},"ttc":{"v":59000,"c":96}}},{"id":"L-2","compta":"kossi","nom":"Facture-SODIGAZ-photo-floue.jpg","recue":"Photo déposée par le cabinet le 26/11","compte":"6053","compteSource":"Compte habituel de ce fournisseur (mémoire du dossier)","lecture":{"fournisseur":{"v":"SODIGAZ","c":96},"num":{"v":"SG-5560","c":74},"date":{"v":"2026-11-26","c":41},"ht":{"v":80000,"c":76},"tva":{"v":14400,"c":72},"ttc":{"v":94400,"c":90}}},{"id":"L-3","compta":"kossi","nom":"Scan-tres-flou.jpg","recue":"Photo déposée par le dirigeant le 27/11 (FE-168)","compte":"","compteSource":"","lecture":null}],"seuils":{"sur":80,"lu":50},"attendu":{"echeances":48,"premiere":[658346,408346,250000],"derniere":658339,"interets":6600601,"clos":7}}</script>
+                    <div class="dc-note" data-note><b>FE-172 « récurrentes » · aligné le 17/12 sur le contrat servi (STORY-1206, lot 9 de D).</b> Décisions D-172-1 → 9 (fiche <code>frontend-stories/FE-172.md</code>, « Livraison en cours ») : la comptabilité est celle du dossier choisi en haut de l’Atelier (plus de bascule) ; plus de suggestions « vues sur vos factures » (aucune route) : on fait revenir <b>une écriture déjà passée</b> (liste des achats récents, ou le geste du Brouillard), ou <b>l’échéance d’un emprunt</b> recopiée du tableau de la banque (nature <code>EMPRUNT</code> : le serveur calcule mensualité, dernière échéance et intérêts ; l’échéancier ligne à ligne n’est pas servi) ; chaque modèle cite sa <b>pièce</b> ; début et dernier mois en mois ; « Modifier » change les lignes, la périodicité, le jour et le dernier mois des propositions à venir ; un mois clos reste nommé jusqu’au report (plus de « Laisser ») ; le passage interrompu se relance sans doublon ; module non ouvert : « Voir les modules du cabinet » ; plus de « Prévenir l’associé ». Libellés des comptes : ceux du plan du dossier ; 162 et 671 avec les libellés du <b>plan publié</b> (162 et 671 sont au plan d’Ets Kossi : le serveur ne crée en compte propre qu’une subdivision d’une racine publiée). La partie « assistant » (pièces lues par le modèle) attend le lot 10 : montrée par le banc seulement. Bancs neufs : emprunt (vide, comptes absents, prêt, fait), passage interrompu, écritures passées.</div>
                     <div class="dc-note" data-note><b>FE-172 · les écritures récurrentes et la lecture par l’assistant.</b> Onglet « Récurrentes » de l’Atelier, juste après « Brouillard » (FE-171), pour <code>prospera-comptabilite-service</code> (STORY-1206, <code>modules/automatisation</code>, EPIC-281, lot 8 de D, <b>non commencée</b>, derrière STORY-1203/1204) et <code>document-service</code> (STORY-1207, <code>piece-extraction</code>, <b>⏸ socle IA</b> : elle attend EPIC-250 et 255 de Dev A).
   <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
   <li><b>Où, et pourquoi là</b> : un onglet de l’Atelier, et non la fiche du dossier ni le profil du cabinet. Une écriture qui revient est <b>propre à un dossier</b> (le loyer d’Ets Kossi n’est pas celui d’un autre client), donc pas au profil du cabinet (c’est la place des règles de FE-170, qui valent pour plusieurs dossiers). Et c’est <b>dans l’Atelier que le comptable passe ses écritures</b> : il y voit, à côté du brouillard, ce qui va arriver au prochain mois. Même comptabilité à choisir que FE-159 et FE-171 (Ets Kossi Distribution, ou « notre propre comptabilité »).</li>
@@ -10902,14 +10904,21 @@
                     <div class="dc-note" data-note><b>Pour la démonstration (FE-172).</b> Le chemin en trois gestes chez Ets Kossi : (1) ouvrir l’onglet « Récurrentes » : le loyer et l’abonnement TOGOCOM reviennent déjà, avec « Prochaine proposition le 02/12/2026 » ; plus bas, « Échéance de l’emprunt du camion » est à faire revenir ; (2) « <b>Ajouter au plan et faire revenir chaque mois</b> » : une phrase, première échéance le 05/12 avec capital et intérêts ; (3) « Les voir au brouillard » : les écritures de novembre y sont, marquées « Récurrente ». Pour la lecture : « Faire lire par l’assistant » sur la photo de la station TOTAL (champs, confiances, écriture proposée), puis sur la photo floue (la date manque : tapez-la). Au banc : « Le planificateur redémarre » (rien de plus), « Un loyer rattrapé depuis juin » (deux mois clos refusés, le geste du premier mois ouvert), « L’assistant n’est pas encore disponible ».
                       <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-172).</b> « Remettre à neuf » remet aussi le brouillard de FE-171 à neuf.
                         <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="neuf">Remettre à neuf</button>
-                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="sans">Rien ne revient encore (trois écritures à faire revenir)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="sans">Rien ne revient encore</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="passees">Faire revenir une écriture déjà passée (liste ouverte)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="emp-vide">L’échéance d’un emprunt : formulaire vide</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="emp-incoherent">Emprunt : une mensualité qui ne rembourse pas</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="emp-compte">Emprunt : un compte hors du plan (6715)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="emp-pret">Emprunt : le tableau de la banque recopié</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="emp-fait">Emprunt : l’échéance revient</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="interrompu">Le passage s’arrête en route (05/12)</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="avance">Avancer au 05/12 : le planificateur propose</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="reprise">Le planificateur redémarre deux fois (rien de plus)</button>
-                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="clos">Un loyer rattrapé depuis juin (deux mois clos refusés)</button>
-                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="lire1">Une pièce lue par l’assistant (photo nette)</button>
-                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="lu3">Les trois pièces lues (une manque de date, une est illisible)</button>
-                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="ia-ko">L’assistant n’est pas encore disponible</button>
-                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="ia-ok">L’assistant est disponible</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="clos">Un abonnement commencé en juin (deux mois clos refusés)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="lire1">Lot 10 · Une pièce lue par l’assistant (photo nette)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="lu3">Lot 10 · Les trois pièces lues (une manque de date, une est illisible)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="ia-ko">Lot 10 · L’assistant n’est pas encore disponible</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="ia-ok">Lot 10 · L’assistant est disponible</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="cabinet">Notre propre comptabilité (rien ne revient)</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="ferme">Module non ouvert (bascule)</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-rec-bench="sansdroit">Sans le droit de passer des écritures</button>
@@ -23569,7 +23578,7 @@
   </div>
 
 <script type="application/json" id="planData">{"refs":[{"n":"101","l":"Capital social"},{"n":"104","l":"Primes liées au capital social"},{"n":"111","l":"Réserve légale"},{"n":"118","l":"Autres réserves"},{"n":"121","l":"Report à nouveau créditeur"},{"n":"129","l":"Report à nouveau débiteur"},{"n":"131","l":"Résultat net : bénéfice"},{"n":"139","l":"Résultat net : perte"},{"n":"161","l":"Emprunts obligataires"},{"n":"162","l":"Emprunts auprès des établissements de crédit"},{"n":"213","l":"Logiciels"},{"n":"231","l":"Bâtiments industriels, agricoles et commerciaux"},{"n":"241","l":"Matériel et outillage industriels"},{"n":"244","l":"Matériel et mobilier de bureau"},{"n":"245","l":"Matériel de transport"},{"n":"311","l":"Marchandises A"},{"n":"312","l":"Marchandises B"},{"n":"321","l":"Matières premières"},{"n":"401","l":"Fournisseurs, dettes en compte"},{"n":"402","l":"Fournisseurs, effets à payer"},{"n":"408","l":"Fournisseurs, factures non parvenues"},{"n":"409","l":"Fournisseurs débiteurs"},{"n":"411","l":"Clients"},{"n":"412","l":"Clients, effets à recevoir"},{"n":"416","l":"Clients douteux ou litigieux"},{"n":"418","l":"Clients, produits non encore facturés"},{"n":"419","l":"Clients créditeurs"},{"n":"421","l":"Personnel, avances et acomptes"},{"n":"422","l":"Personnel, rémunérations dues"},{"n":"431","l":"Sécurité sociale"},{"n":"432","l":"Caisses de retraite"},{"n":"441","l":"État, impôt sur les bénéfices"},{"n":"443","l":"État, TVA facturée"},{"n":"445","l":"État, TVA récupérable"},{"n":"447","l":"État, impôts retenus à la source"},{"n":"471","l":"Débiteurs et créditeurs divers"},{"n":"481","l":"Fournisseurs d’investissements"},{"n":"491","l":"Dépréciations des comptes clients"},{"n":"511","l":"Effets à encaisser"},{"n":"512","l":"Effets à l’encaissement"},{"n":"513","l":"Chèques à encaisser"},{"n":"514","l":"Chèques à l’encaissement"},{"n":"515","l":"Cartes bancaires à encaisser"},{"n":"518","l":"Autres valeurs à l’encaissement"},{"n":"521","l":"Banques locales"},{"n":"522","l":"Banques autres États de la région"},{"n":"523","l":"Banques autres États de la zone monétaire"},{"n":"524","l":"Banques hors zone monétaire"},{"n":"525","l":"Banques, dépôts à terme"},{"n":"526","l":"Banques, intérêts courus"},{"n":"571","l":"Caisse siège social"},{"n":"572","l":"Caisse succursale A"},{"n":"573","l":"Caisse succursale B"},{"n":"601","l":"Achats de marchandises"},{"n":"602","l":"Achats de matières premières"},{"n":"604","l":"Achats stockés de fournitures consommables"},{"n":"605","l":"Autres achats"},{"n":"608","l":"Achats d’emballages"},{"n":"611","l":"Transports sur achats"},{"n":"612","l":"Transports sur ventes"},{"n":"621","l":"Sous-traitance générale"},{"n":"622","l":"Locations et charges locatives"},{"n":"624","l":"Entretien, réparations et maintenance"},{"n":"625","l":"Primes d’assurance"},{"n":"627","l":"Publicité et relations publiques"},{"n":"628","l":"Frais de télécommunications"},{"n":"631","l":"Frais bancaires"},{"n":"632","l":"Rémunérations d’intermédiaires et de conseils"},{"n":"641","l":"Impôts et taxes directs"},{"n":"661","l":"Rémunérations directes du personnel national"},{"n":"664","l":"Charges sociales"},{"n":"671","l":"Intérêts des emprunts"},{"n":"701","l":"Ventes de marchandises"},{"n":"702","l":"Ventes de produits finis"},{"n":"706","l":"Services vendus"},{"n":"707","l":"Produits accessoires"}],"cab":{"version":3,"maj":"12/11/2026","par":"Awa Diallo","historique":[{"v":1,"d":"02/09/2026","par":"Awa Diallo","t":"Modèle créé : 6 comptes, 6 journaux."},{"v":2,"d":"29/09/2026","par":"Awa Diallo","t":"Ajout de 521300 Ecobank Lomé et de 571100 Caisse principale."},{"v":3,"d":"12/11/2026","par":"Awa Diallo","t":"Désactivation de 521900 UTB Lomé (compte clôturé)."}],"comptes":[{"n":"401LOME","l":"Fournisseurs Lomé","a":true},{"n":"411KARA","l":"Clients Kara","a":true},{"n":"411LOME","l":"Clients Lomé","a":true},{"n":"521100","l":"BOA Lomé","a":true},{"n":"521200","l":"Orabank Lomé","a":true},{"n":"521300","l":"Ecobank Lomé","a":true},{"n":"521900","l":"UTB Lomé (compte clôturé)","a":false},{"n":"571100","l":"Caisse principale","a":true},{"n":"601100","l":"Achats de marchandises locales","a":true},{"n":"661100","l":"Salaires du personnel","a":true},{"n":"701100","l":"Ventes de marchandises Lomé","a":true}],"journaux":[{"c":"ACH","l":"Achats","t":"ACHATS","cpt":"","a":true},{"c":"BQ1","l":"Banque BOA Lomé","t":"TRESORERIE","cpt":"521100","a":true},{"c":"BQ2","l":"Banque Orabank Lomé","t":"TRESORERIE","cpt":"521200","a":true},{"c":"CAI","l":"Caisse principale","t":"TRESORERIE","cpt":"571100","a":true},{"c":"OD","l":"Opérations diverses","t":"OD","cpt":"","a":true},{"c":"VTE","l":"Ventes","t":"VENTES","cpt":"","a":true}]},"cli":{"nom":"Ets Kossi Distribution","comptes":[{"n":"411KOSSI","l":"Clients grands comptes Kara","a":true},{"n":"571300","l":"Caisse boutique Bè","a":true},{"n":"622300","l":"Loyer boutique Bè","a":true}],"journaux":[{"c":"CAI2","l":"Caisse boutique Bè","t":"TRESORERIE","cpt":"571300","a":true}],"masques":["521300"],"mouvementes":["411LOME","521100","601100","661100","701100","411KOSSI","571300"]},"sample":"Numéro de compte;Intitulé du compte;Type;Collectif\r\n401;Fournisseurs;Général;\r\n411;Clients;Général;\r\n521;Banques locales;Général;\r\n521100;BOA Lomé;Général;\r\n521400;Coris Bank Lomé;Général;\r\n521500;UTB Kara;Général;\r\n521600;;Général;\r\n516000;Terminal de paiement (TPE);Général;\r\n571200;Caisse Kara;Général;\r\n411ACCR;Clients Accra;Tiers;411\r\n411SOKO;Clients Sokodé;Tiers;411\r\n401KARA;Fournisseurs Kara;Tiers;401\r\n401IMPT;Fournisseurs import Chine;Tiers;401\r\n443100;TVA facturée sur ventes;Général;\r\n445100;TVA récupérable sur achats;Général;\r\n605100;Fournitures de bureau;Général;\r\n622100;Loyer entrepôt Lomé;Général;\r\n628100;Téléphone et internet;Général;\r\n631100;Frais bancaires BOA;Général;\r\n661200;Primes et gratifications;Général;\r\n706100;Prestations de transport;Général;\r\n","sampleNom":"export-sage-plan-comptable-cabinet-diallo.csv"}</script>
-<script type="application/json" id="planDossierData">{"version":1,"dossiers":[{"id":"kossi","nom":"Ets Kossi Distribution"},{"id":"cabinet","nom":"Cabinet Diallo & Associés"}],"plan":{"kossi":{"191":"Provisions pour litiges","1981":"Provisions pour amendes et pénalités","1988":"Provisions pour divers risques et charges","245":"Matériel de transport","2813":"Amortissements des logiciels","2831":"Amortissements des bâtiments","2835":"Amortissements des aménagements","2841":"Amortissements du matériel","2844":"Amortissements du mobilier et du matériel de bureau","2845":"Amortissements du matériel de transport","401":"Fournisseurs","401LOME":"Fournisseurs Lomé","408":"Fournisseurs, factures non parvenues","411":"Clients","411KARA":"Clients Kara","411KOSSI":"Clients grands comptes Kara","411LOME":"Clients Lomé","416":"Clients douteux ou litigieux","418":"Clients, produits à recevoir (factures à établir)","421":"Personnel, avances et acomptes","422":"Personnel, rémunérations dues","431":"Sécurité sociale","433":"Organismes sociaux (AMU)","443":"État, TVA facturée","4452":"État, TVA récupérable sur achats","447":"État, impôts retenus à la source","471":"Débiteurs et créditeurs divers","476":"Charges constatées d'avance","477":"Produits constatés d'avance","485":"Créances sur cessions d'immobilisations","491":"Dépréciations des comptes clients","521":"Banques locales","521100":"BOA Lomé","521200":"Orabank Lomé","521300":"Ecobank Lomé","552":"Monnaie électronique (mobile money)","571":"Caisse siège social","571100":"Caisse principale","571300":"Caisse boutique Bè","585":"Virements internes","601":"Achats de marchandises","601100":"Achats de marchandises locales","6041":"Matières consommables","605":"Autres achats","6052":"Fournitures non stockables – Électricité","6053":"Fournitures non stockables – Autres énergies","605900":"Autres achats","6055":"Fournitures de bureau non stockables","6015":"Frais sur achats","616":"Primes d'assurance","622300":"Loyer boutique Bè","628":"Frais de télécommunications","631":"Frais bancaires","651":"Pertes sur créances adhérents, clients et autres débiteurs","6594":"Charges pour dépréciations sur créances","661":"Rémunérations directes du personnel national","661100":"Salaires du personnel","664":"Charges sociales","681":"Dotations aux amortissements d'exploitation","6911":"Dotations aux provisions pour risques et charges","701100":"Ventes de marchandises Lomé","706":"Services vendus","707":"Produits accessoires","7594":"Reprises de charges pour dépréciations sur créances","7911":"Reprises de provisions pour risques et charges","812":"Valeurs comptables des cessions d'immobilisations","822":"Produits des cessions d'immobilisations"},"cabinet":{"411":"Clients","443":"État, TVA facturée","706":"Services vendus","707":"Produits accessoires","521":"Banques locales","571":"Caisse siège social","552":"Monnaie électronique (mobile money)","661":"Rémunérations directes du personnel national","664":"Charges sociales","422":"Personnel, rémunérations dues","421":"Personnel, avances et acomptes","431":"Sécurité sociale","433":"Organismes sociaux (AMU)","447":"État, impôts retenus à la source","681":"Dotations aux amortissements d'exploitation","812":"Valeurs comptables des cessions d'immobilisations","822":"Produits des cessions d'immobilisations","485":"Créances sur cessions d'immobilisations","2813":"Amortissements des logiciels","2831":"Amortissements des bâtiments","2835":"Amortissements des aménagements","2841":"Amortissements du matériel","2844":"Amortissements du mobilier et du matériel de bureau","2845":"Amortissements du matériel de transport","245":"Matériel de transport"}},"desactives":{"kossi":["605900"],"cabinet":[]},"propres":["401LOME","411KARA","411LOME","521100","521200","521300","571100","601100","661100","701100","411KOSSI","571300","622300"],"absentsDeDepart":{"kossi":["162","625","632","658","671"],"cabinet":["604","622","625","631"]},"attendu":{"kossi":67,"cabinet":25,"propres":13,"desactives":1,"employes":152}}</script>
+<script type="application/json" id="planDossierData">{"version":1,"dossiers":[{"id":"kossi","nom":"Ets Kossi Distribution"},{"id":"cabinet","nom":"Cabinet Diallo & Associés"}],"plan":{"kossi":{"162":"Emprunts et dettes auprès des établissements de crédit","191":"Provisions pour litiges","1981":"Provisions pour amendes et pénalités","1988":"Provisions pour divers risques et charges","245":"Matériel de transport","2813":"Amortissements des logiciels","2831":"Amortissements des bâtiments","2835":"Amortissements des aménagements","2841":"Amortissements du matériel","2844":"Amortissements du mobilier et du matériel de bureau","2845":"Amortissements du matériel de transport","401":"Fournisseurs","401LOME":"Fournisseurs Lomé","408":"Fournisseurs, factures non parvenues","411":"Clients","411KARA":"Clients Kara","411KOSSI":"Clients grands comptes Kara","411LOME":"Clients Lomé","416":"Clients douteux ou litigieux","418":"Clients, produits à recevoir (factures à établir)","421":"Personnel, avances et acomptes","422":"Personnel, rémunérations dues","431":"Sécurité sociale","433":"Organismes sociaux (AMU)","443":"État, TVA facturée","4452":"État, TVA récupérable sur achats","447":"État, impôts retenus à la source","471":"Débiteurs et créditeurs divers","476":"Charges constatées d'avance","477":"Produits constatés d'avance","485":"Créances sur cessions d'immobilisations","491":"Dépréciations des comptes clients","521":"Banques locales","521100":"BOA Lomé","521200":"Orabank Lomé","521300":"Ecobank Lomé","552":"Monnaie électronique (mobile money)","571":"Caisse siège social","571100":"Caisse principale","571300":"Caisse boutique Bè","585":"Virements internes","601":"Achats de marchandises","601100":"Achats de marchandises locales","6015":"Frais sur achats","6041":"Matières consommables","605":"Autres achats","6052":"Fournitures non stockables – Électricité","6053":"Fournitures non stockables – Autres énergies","6055":"Fournitures de bureau non stockables","605900":"Autres achats","616":"Primes d'assurance","622300":"Loyer boutique Bè","628":"Frais de télécommunications","631":"Frais bancaires","651":"Pertes sur créances adhérents, clients et autres débiteurs","6594":"Charges pour dépréciations sur créances","661":"Rémunérations directes du personnel national","661100":"Salaires du personnel","664":"Charges sociales","671":"Intérêts des emprunts","681":"Dotations aux amortissements d'exploitation","6911":"Dotations aux provisions pour risques et charges","701100":"Ventes de marchandises Lomé","706":"Services vendus","707":"Produits accessoires","7594":"Reprises de charges pour dépréciations sur créances","7911":"Reprises de provisions pour risques et charges","812":"Valeurs comptables des cessions d'immobilisations","822":"Produits des cessions d'immobilisations"},"cabinet":{"411":"Clients","443":"État, TVA facturée","706":"Services vendus","707":"Produits accessoires","521":"Banques locales","571":"Caisse siège social","552":"Monnaie électronique (mobile money)","661":"Rémunérations directes du personnel national","664":"Charges sociales","422":"Personnel, rémunérations dues","421":"Personnel, avances et acomptes","431":"Sécurité sociale","433":"Organismes sociaux (AMU)","447":"État, impôts retenus à la source","681":"Dotations aux amortissements d'exploitation","812":"Valeurs comptables des cessions d'immobilisations","822":"Produits des cessions d'immobilisations","485":"Créances sur cessions d'immobilisations","2813":"Amortissements des logiciels","2831":"Amortissements des bâtiments","2835":"Amortissements des aménagements","2841":"Amortissements du matériel","2844":"Amortissements du mobilier et du matériel de bureau","2845":"Amortissements du matériel de transport","245":"Matériel de transport"}},"desactives":{"kossi":["605900"],"cabinet":[]},"propres":["401LOME","411KARA","411LOME","521100","521200","521300","571100","601100","661100","701100","411KOSSI","571300","622300"],"absentsDeDepart":{"kossi":["625","632","658"],"cabinet":["604","622","625","631"]},"attendu":{"kossi":69,"cabinet":25,"propres":13,"desactives":1,"employes":152}}</script>
 <script>
 /* LOT 8 · Le plan de comptes UNIQUE de chaque dossier (écart « deux plans », corrigé le 30/11).
    Une seule source, #planDossierData (prototypes/exemples/generer-plan-dossier.py) : un plan pour Ets Kossi Distribution, un pour le cabinet.
@@ -44548,7 +44557,7 @@
       if (!elD || !root) return;
       var D0 = JSON.parse(elD.textContent), S = null, U = null, ECH = [];
       var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-      var JNOM = { ACH: 'Achats', BQ: 'Banque', VTE: 'Ventes', VE: 'Ventes', OD: 'Opérations diverses', CA: 'Caisse', MM: 'Mobile money' };
+      var JNOM = { ACH: 'Achats', BQ: 'Banque', BQ1: 'Banque BOA Lomé', BQ2: 'Banque Orabank Lomé', VTE: 'Ventes', VE: 'Ventes', OD: 'Opérations diverses', CA: 'Caisse', MM: 'Mobile money' };
       var PERT = { M: 'chaque mois', T: 'chaque trimestre', A: 'chaque année' }, STEP = { M: 1, T: 3, A: 12 };
       var CHAMPS = [['fournisseur', 'Fournisseur', 'le fournisseur'], ['num', 'N° de facture', 'le numéro'], ['date', 'Date', 'la date'], ['ht', 'Montant HT', 'le montant HT'], ['tva', 'TVA', 'la TVA'], ['ttc', 'Montant TTC', 'le montant TTC']];
       function cp(o) { return JSON.parse(JSON.stringify(o)); }
@@ -44561,6 +44570,7 @@
       function admin() { var b = document.querySelector('#roleSeg [aria-selected="true"]'); return !b || b.dataset.role === 'admin'; }
       function qui() { return window.membreConnecte().name; }
       function nomC(c) { return c === 'cabinet' ? 'la comptabilité du cabinet' : 'Ets Kossi Distribution'; }
+      function duPlan(c) { return c === 'cabinet' ? 'de notre comptabilité' : 'd’Ets Kossi Distribution'; }
       function nomPlan(c) { return c === 'cabinet' ? 'notre comptabilité' : 'Ets Kossi Distribution'; }
       function droit() { return !U.sansDroit && (admin() || U.compta !== 'cabinet'); }
       function ico(p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="' + (w || 16) + '" height="' + (w || 16) + '">' + p + '</svg>'; }
@@ -44581,18 +44591,21 @@
       function ajouterAuPlan(c, n) { return window.planDossier.ajouter(c, n, D0.emprunt.libelles[n], 'fe172'); }    /* le geste écrit dans le plan UNIQUE */
 
       /* ── L'échéancier de l'emprunt du camion (FE-152) : capital et intérêts séparés ── */
-      function echeancier() {
-        var E = D0.emprunt, solde = E.capital, out = [], i, it, cap;
+      function echeancier(E0) {
+        var E = E0 || { capital: D0.emprunt.capital, taux: D0.emprunt.taux, mois: D0.emprunt.mois, mensualite: D0.emprunt.mensualite }, solde = E.capital, out = [], i, it, cap;
         for (i = 1; i <= E.mois; i++) { it = Math.floor((solde * E.taux + 600) / 1200); cap = i < E.mois ? E.mensualite - it : solde; out.push({ n: i, tot: cap + it, cap: cap, int: it, reste: solde - cap }); solde -= cap; }
         return out;
       }
-
+      /* la mensualité constante quand le tableau de la banque n'en donne pas (le serveur la calcule : ici, la maquette fait comme lui) */
+      function mensualiteDe(C, taux, n) { var r = taux / 1200; return r ? Math.ceil(C * r / (1 - Math.pow(1 + r, -n))) : Math.ceil(C / n); }
+      function dateDebut(m) { return m.debut + '-' + pad2(Math.min(m.jour, 28)); }
+      function moisTxt(per) { return per ? per.slice(5, 7) + '/' + per.slice(0, 4) : ''; }
       /* ── Un modèle revient : ses occurrences ── */
       function occ(m, jusqua) {
-        var out = [], p = m.debut.split('-').map(Number), st = STEP[m.per], i, mm, y, mo, d, lim = m.kind === 'emprunt' ? D0.emprunt.mois : 600;
+        var out = [], p = m.debut.split('-').map(Number), st = STEP[m.per], i, mm, y, mo, d, lim = m.kind === 'emprunt' ? (m.emp ? m.emp.duree : D0.emprunt.mois) : 600;
         for (i = 0; i < lim; i++) {
           mm = p[1] - 1 + i * st; y = p[0] + Math.floor(mm / 12); mo = mm % 12 + 1; d = iso(y, mo, Math.min(m.jour, 28));
-          if (m.fin && d > m.fin) break; if (d > jusqua) break;
+          if (m.fin && (y + '-' + pad2(mo)) > m.fin) break; if (d > jusqua) break;
           out.push({ n: i + 1, periode: y + '-' + pad2(mo), date: d });
         }
         return out;
@@ -44602,16 +44615,16 @@
       function prochaine(m) { if (!m.actif || m.arrete) return null; var o = occ(m, '9999-12-31'), k; for (k = 0; k < o.length; k++) if (!S.cles[cleDe(m, o[k])] && o[k].date >= (m.depuis || '')) return o[k]; return null; }
       function derniere(m) { var o = occ(m, '9999-12-31'), r = null; o.forEach(function (x) { var c = S.cles[cleDe(m, x)]; if (c) r = { date: x.date, periode: x.periode, etat: c, n: x.n }; }); return r; }
       function lignesDe(m, n) {
-        if (m.kind === 'emprunt') { var e = ECH[n - 1]; return [{ compte: D0.emprunt.compteCapital, lib: 'Capital remboursé', debit: e.cap, credit: 0 }, { compte: D0.emprunt.compteInteret, lib: 'Intérêts', debit: e.int, credit: 0 }, { compte: D0.emprunt.compteBanque, lib: 'Banque', debit: 0, credit: e.tot }]; }
+        if (m.kind === 'emprunt') { var e = (m.ech || ECH)[n - 1], c = m.emp || { cc: D0.emprunt.compteCapital, ci: D0.emprunt.compteInteret, cb: D0.emprunt.compteBanque }; return [{ compte: c.cc, lib: 'Capital remboursé', debit: e.cap, credit: 0 }, { compte: c.ci, lib: 'Intérêts', debit: e.int, credit: 0 }, { compte: c.cb, lib: 'Échéance payée', debit: 0, credit: e.tot }]; }
         return cp(m.lignes);
       }
       function totalDe(m, n) { return lignesDe(m, n || 1).reduce(function (t, l) { return t + l.debit; }, 0); }
-      function libDe(m, o) { return m.nom + ' · ' + periodeTxt(o.periode) + (m.kind === 'emprunt' ? ' · échéance n° ' + o.n + ' sur ' + D0.emprunt.mois : ''); }
+      function libDe(m, o) { return m.nom + (m.kind === 'emprunt' ? ' — échéance ' + o.n + '/' + (m.emp ? m.emp.duree : D0.emprunt.mois) : '') + ' — ' + moisTxt(o.periode); }
       function histo(m) { (m.histo || []).forEach(function (p) { S.cles[m.id + ':' + p] = 'VALIDEE'; S.hist[m.id + ':' + p] = { par: m.par, le: m.le }; }); }
 
       /* ── Le planificateur : idempotent, une clé « modèle + période » ne produit qu'une proposition, même relancé ── */
-      function planifier() {
-        var neuf = 0, P;
+      function planifier(max) {
+        var neuf = 0, rest = 0, P;
         S.refus = S.refus.filter(function (r) { return r.type === 'clos'; });
         S.modeles.forEach(function (m) {
           if (!m.actif || m.arrete) return;
@@ -44619,14 +44632,16 @@
           occ(m, S.auj).forEach(function (o) {
             var cle = cleDe(m, o);
             if (S.cles[cle] || o.date < (m.depuis || '')) return;
-            if (statutMois(m.compta, o.date) === 'CLOS') { S.cles[cle] = 'REFUSEE'; S.refus.push({ cle: cle, modele: m.id, compta: m.compta, periode: o.periode, date: o.date, type: 'clos', n: o.n }); S.piste.unshift({ lib: libDe(m, o), detail: 'refusée : le mois est clos', par: 'Prospera', le: S.auj }); return; }
+            if (max != null && neuf >= max) { rest++; return; }
+            if (statutMois(m.compta, o.date) === 'CLOS') { S.cles[cle] = 'REFUSEE'; S.refus.push({ cle: cle, modele: m.id, compta: m.compta, periode: o.periode, date: o.date, type: 'clos', n: o.n }); S.piste.unshift({ compta: m.compta, lib: libDe(m, o), detail: 'refusée : le mois est clos', par: qui(), le: S.auj }); return; }
             var lg = lignesDe(m, o.n), manque = P ? lg.filter(function (l) { return !P[l.compte]; }).map(function (l) { return l.compte; }) : [];
             if (manque.length) { S.refus.push({ cle: cle, modele: m.id, compta: m.compta, periode: o.periode, date: o.date, type: 'plan', manque: manque, n: o.n }); return; }
             S.cles[cle] = 'PROPOSEE'; neuf++;
             S.props.push({ id: 'R:' + cle, kind: 'rec', cle: cle, modele: m.id, compta: m.compta, periode: o.periode, date: o.date, n: o.n, lib: libDe(m, o), journal: m.journal, lignes: lg, statut: 'PROPOSEE', validePar: '', valideLe: '' });
-            S.piste.unshift({ lib: libDe(m, o), detail: 'proposée au brouillard (le ' + jjmmaa(o.date) + ')', par: 'Prospera', le: S.auj });
+            S.piste.unshift({ compta: m.compta, lib: libDe(m, o), detail: 'proposée au brouillard, datée du ' + jjmmaa(o.date), par: qui(), le: S.auj });
           });
         });
+        S.passage = { proposees: neuf, restantes: rest, interrompu: max != null && rest > 0 };
         return neuf;
       }
       function modele(id) { return S.modeles.filter(function (m) { return m.id === id; })[0]; }
@@ -44646,7 +44661,7 @@
       }
       function accepter(o, q, d, rp) {
         o.statut = 'VALIDEE'; o.validePar = q; o.valideLe = d; if (rp) o.reportee = rp; if (o.kind === 'rec') S.cles[o.cle] = 'VALIDEE';
-        S.piste.unshift({ lib: o.lib, detail: 'validée par ' + q + ' depuis le brouillard' + (rp ? ' (au ' + jjmmaa(rp) + ', mois d’origine clos)' : ''), par: q, le: d }); rend();
+        S.piste.unshift({ compta: o.compta, lib: o.lib, detail: 'validée par ' + q + ' depuis le brouillard' + (rp ? ' (au ' + jjmmaa(rp) + ', mois d’origine clos)' : ''), par: q, le: d }); rend();
       }
       function retirer(o) {
         S.props = S.props.filter(function (x) { return x.id !== o.id; });
@@ -44661,54 +44676,101 @@
       function prem(iso) { var p = String(iso).split('-'); return '1er ' + MOIS[+p[1] - 1]; }
       /* « Faire revenir chaque mois » posé sur une écriture déjà passée ou au brouillard (FE-159, FE-171) : la même carte que les écritures que Prospera a vues se répéter, déjà remplie */
       function prochainePeriodeDe(jour) { var y = +S.auj.slice(0, 4), m = +S.auj.slice(5, 7), d = iso(y, m, jour); if (d <= S.auj) { m++; if (m > 12) { m = 1; y++; } d = iso(y, m, jour); } return d; }
-      function nomCourt(lib) { return String(lib || 'Écriture').replace(/\s*[·\-–:]?\s*(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\s+\d{4}\s*$/i, '').replace(/\s+/g, ' ').trim() || 'Écriture'; }
+      function nomCourt(lib) { return String(lib || 'Écriture').replace(/\s+[—–-]\s+[A-Z0-9][A-Z0-9-]*\s*$/, '').replace(/\s*[·\-–:]?\s*(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\s+\d{4}\s*$/i, '').replace(/\s+/g, ' ').trim() || 'Écriture'; }
       function depuis(e) {
         if (!S || !S.ouvert || !e || !e.lignes || !e.lignes.length) return false;
         var s = S.extra.filter(function (x) { return x.src === e.id; })[0];
         if (!s) {
           if (e.debit !== e.credit || e.lignes.some(function (l) { return !l.compte; })) { U.compta = e.compta; U.msg = 'Cette écriture n’est pas complète (un compte manque ou elle n’est pas équilibrée) : complétez-la d’abord, puis faites-la revenir.'; aller('recurrentes'); rend(); return false; }
           var jour = Math.min(28, +String(e.date).slice(8, 10) || 1);
-          s = { id: 'S-X' + (++S.nX), src: e.id, compta: e.compta, nom: nomCourt(e.lib), tiers: e.provTxt || 'Dossier', kind: 'fixe', journal: e.journal, jour: jour, per: 'M', debut: prochainePeriodeDe(jour), fin: '', lignes: e.lignes.map(function (l) { return { compte: l.compte, lib: l.lib || '', debit: l.debit || 0, credit: l.credit || 0 }; }), planManque: [], source: 'Vue dans l’écriture « ' + e.lib + ' » du ' + jjmmaa(e.date) + (e.val ? ' (déjà validée).' : ' (encore au brouillard).'), origine: 'Faite depuis l’écriture « ' + e.lib + ' » du ' + jjmmaa(e.date) };
+          s = { id: 'S-X' + (++S.nX), src: e.id, compta: e.compta, nom: nomPropose(e), tiers: tiersDe(e), kind: 'fixe', journal: e.journal, jour: jour, per: 'M', debut: prochainePeriodeDe(jour).slice(0, 7), fin: '', piece: e.lib, pieceTxt: 'écriture du ' + jjmmaa(e.date), lignes: e.lignes.map(function (l) { return { compte: l.compte, lib: l.lib || '', debit: l.debit || 0, credit: l.credit || 0 }; }), planManque: [], source: 'Vue dans l’écriture « ' + e.lib + ' » du ' + jjmmaa(e.date) + (e.val ? ' (déjà validée).' : ' (encore au brouillard).'), origine: 'Faite depuis l’écriture « ' + e.lib + ' » du ' + jjmmaa(e.date) };
           S.extra.unshift(s);
         }
-        U.compta = e.compta; U.focusSug = s.id; U.msg = 'Voici cette écriture, prête à revenir chaque mois : un seul geste la fait revenir, rien n’est validé tout seul.';
+        U.compta = e.compta; U.focusSug = s.id; U.msg = 'Voici « ' + s.nom + ' », prête à revenir chaque mois : vérifiez ses lignes, puis un seul geste la fait revenir. Rien n’est validé tout seul.';
         aller('recurrentes'); rend();
         var el = root.querySelector('[data-rec-sugg="' + s.id + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' });
         return true;
+      }
+      function nomPropose(e) { var n = nomCourt(e.lib), t = tiersDe(e); if (!t || n.toLowerCase() !== t.toLowerCase()) return n; var l6 = (e.lignes || []).filter(function (l) { return /^6/.test(l.compte) && l.debit; })[0]; var lib = l6 ? libCompte(e.compta, l6.compte) : ''; return lib || n; }
+      function tiersDe(e) { var t = (e.lignes || []).filter(function (l) { return /^40/.test(l.compte) && l.lib; })[0]; return t ? t.lib : ''; }
+      /* les écritures d'achat passées du dossier (validées ou au brouillard), les plus récentes : la source du geste */
+      function passees(c) {
+        var t = ok_(function () { return window.__lot8d171.tout(); }) || [];
+        return t.filter(function (e) { return e.compta === c && e.src !== 'F172' && e.journal === 'ACH' && e.date <= S.auj && e.lignes.length && e.debit === e.credit && e.debit > 0 && !e.lignes.some(function (l) { return !l.compte; }); })
+          .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }).slice(0, 4);
       }
       function manqueAuPlan(s) { var P = planDe(s.compta), out = []; if (!P) return out; (s.planManque || []).forEach(function (c) { if (!P[c]) out.push(c); }); return out; }
       function faire(sid, ajouter) {
         var s = tousSugg().filter(function (x) { return x.id === sid; })[0]; if (!s || S.modeles.some(function (m) { return m.sid === sid; })) return;
         var mq = manqueAuPlan(s);
         if (mq.length) { if (!ajouter) return; mq.forEach(function (c) { ajouterAuPlan(s.compta, c); }); }
-        var m = { id: 'R-' + (++S.nM), sid: sid, compta: s.compta, nom: s.nom, tiers: s.tiers, kind: s.kind, journal: s.journal, jour: s.jour, per: s.per, debut: s.debut, fin: s.fin, lignes: cp(s.lignes), actif: true, depuis: '', origine: s.origine || 'Faite depuis une écriture vue sur le dossier', par: qui(), le: S.auj };
+        var m = { id: 'R-' + (++S.nM), sid: sid, compta: s.compta, nom: s.nom, tiers: s.tiers, kind: s.kind, journal: s.journal, jour: s.jour, per: s.per, debut: s.debut, fin: s.fin, lignes: cp(s.lignes), actif: true, depuis: '', piece: s.piece, pieceTxt: s.pieceTxt, par: qui(), le: S.auj };
         S.modeles.push(m); var n = planifier(), nx = prochaine(m);
-        S.piste.unshift({ lib: m.nom, detail: 'modèle créé : ' + PERT[m.per] + ', le ' + m.jour, par: qui(), le: S.auj });
+        S.piste.unshift({ lib: m.nom, detail: 'créée : ' + PERT[m.per] + ', le ' + m.jour, par: qui(), le: S.auj });
         U.msg = 'C’est fait : « ' + m.nom + ' » revient ' + PERT[m.per] + (m.kind === 'emprunt' ? ', capital et intérêts séparés' : ' pour ' + fcfa(totalDe(m))) + '. ' + (nx ? 'Prochaine proposition le ' + jjmmaa(nx.date) + '.' : 'Rien à proposer pour l’instant.') + ' Rien n’est validé tout seul.' + (n ? ' ' + pl(n, 'écriture attend', 'écritures attendent') + ' déjà au brouillard.' : '');
         notify('success', 'Écriture récurrente créée', m.nom + ' · prochaine proposition le ' + (nx ? jjmmaa(nx.date) : '—'));
       }
-      function refaire(m, ttc) {
-        var ch = m.lignes.filter(function (l) { return /^6/.test(l.compte); })[0], tv = m.lignes.filter(function (l) { return l.compte === D0.tva; })[0], ti = m.lignes.filter(function (l) { return l.credit > 0; })[0];
-        if (!ch || !ti) return;
-        var ht = tv ? Math.round(ttc / 1.18) : ttc; ch.debit = ht; if (tv) tv.debit = ttc - ht; ti.credit = ttc;
-      }
+      function equilibre(lg) { var d = 0, c = 0; lg.forEach(function (l) { d += l.debit; c += l.credit; }); return { d: d, c: c }; }
       function enregistrer(id, f) {
         var m = modele(id), err = null; if (!m) return;
-        var per = f.per, fin = f.fin, ttc = f.ttc;
-        if (m.kind === 'fixe' && !(ttc > 0)) err = 'Le montant doit être supérieur à zéro.';
-        var nx = prochaine(m);
-        if (!err && fin && nx && fin < nx.date) err = 'La date de fin est avant la prochaine proposition (' + jjmmaa(nx.date) + ') : la récurrence s’arrêterait aussitôt. Choisissez une date plus tardive, ou « Arrêter ».';
+        var nx = prochaine(m), lg = cp(m.lignes), eq;
+        f.montants.forEach(function (v, i) { if (lg[i].debit) lg[i].debit = v; else lg[i].credit = v; });
+        eq = equilibre(lg);
+        if (f.montants.some(function (v) { return !(v > 0); })) err = 'Chaque ligne doit avoir un montant supérieur à zéro.';
+        else if (eq.d !== eq.c) err = 'Les lignes ne sont pas équilibrées (débit ' + fcfa(eq.d) + ', crédit ' + fcfa(eq.c) + ') : rien n’est enregistré.';
+        else if (!(f.jour >= 1 && f.jour <= 31)) err = 'Le jour du mois va de 1 à 31.';
+        else if (f.fin && !/^\d{4}-\d{2}$/.test(f.fin)) err = 'Le dernier mois s’écrit comme 02/2027.';
+        else if (f.fin && f.fin < m.debut) err = 'Le dernier mois est avant le premier (' + moisTxt(m.debut) + ') : choisissez un mois plus tardif, ou « Arrêter ».';
+        else if (f.fin && nx && f.fin < nx.periode) err = 'Le dernier mois est avant la prochaine proposition (' + jjmmaa(nx.date) + ') : la récurrence s’arrêterait aussitôt. Choisissez un mois plus tardif, ou « Arrêter ».';
         if (err) { U.err[id] = err; return; }
-        delete U.err[id]; if (m.kind === 'fixe') { refaire(m, ttc); m.per = per; } m.fin = m.kind === 'emprunt' ? '' : fin; U.edit = null;
-        var n = planifier(); S.piste.unshift({ lib: m.nom, detail: 'modèle modifié : ' + PERT[m.per] + (m.fin ? ', jusqu’au ' + jjmmaa(m.fin) : ', sans date de fin') + ' ; les écritures déjà proposées ne changent pas', par: qui(), le: S.auj });
-        U.msg = 'Enregistré. Les écritures déjà proposées ne changent pas ; la suite suit le nouveau modèle.' + (n ? ' ' + pl(n, 'nouvelle écriture attend', 'nouvelles écritures attendent') + ' au brouillard.' : '');
+        delete U.err[id]; m.lignes = lg; m.per = f.per; m.jour = f.jour; m.fin = f.fin; U.edit = null; m.modifPar = qui(); m.modifLe = S.auj;
+        var n = planifier(); S.piste.unshift({ lib: m.nom, detail: 'modifiée : ' + PERT[m.per] + ', le ' + m.jour + (m.fin ? ', jusqu’en ' + periodeTxt(m.fin) : ', sans date de fin') + ' ; les écritures déjà proposées ne changent pas', par: qui(), le: S.auj });
+        U.msg = '« ' + m.nom + ' » : enregistré pour les propositions à venir ; celles déjà au brouillard ne changent pas.' + (n ? ' ' + pl(n, 'nouvelle écriture attend', 'nouvelles écritures attendent') + ' au brouillard.' : '');
       }
+      function empVide() { return { libelle: '', piece: '', capital: '', taux: '', duree: '', mensualite: '', debut: '', jour: '', cc: '', ci: '', cb: '', journal: 'BQ1' }; }
+      function empDemo() { var E = D0.emprunt; return { libelle: E.libelle, piece: E.piece, capital: String(E.capital), taux: String(E.taux), duree: String(E.mois), mensualite: String(E.mensualite), debut: E.debut, jour: String(E.jour), cc: E.compteCapital, ci: E.compteInteret, cb: E.compteBanque, journal: E.journal }; }
+      function num(v) { var x = parseFloat(String(v == null ? '' : v).replace(/\s/g, '').replace(',', '.')); return isNaN(x) ? null : x; }
+      function empManque(v) { var P = planDe(U.compta) || {}; return [v.cc, v.ci, v.cb].filter(function (n) { return n && !P[n]; }); }
+      function creerEmprunt() {
+        var v = U.emp.v, C = num(v.capital), t = num(v.taux), n = num(v.duree), ms = num(v.mensualite), j = num(v.jour), err = null, mq;
+        if (!String(v.libelle).trim()) err = 'Donnez un libellé, par exemple « Échéance de l’emprunt du camion ».';
+        else if (!String(v.piece).trim()) err = 'Choisissez la pièce : le tableau d’amortissement remis par la banque.';
+        else if (!(C > 0) || !(t > 0) || !(n >= 1 && n <= 600 && n === Math.floor(n))) err = 'Le capital, le taux et la durée (en mois) se lisent sur le tableau de la banque : ils doivent être supérieurs à zéro.';
+        else if (!/^\d{4}-\d{2}$/.test(v.debut) || !(j >= 1 && j <= 31)) err = 'La première échéance : le mois (comme 12/2026) et le jour du mois.';
+        else if (!/^16/.test(v.cc) || !/^67/.test(v.ci) || !/^5[27]/.test(v.cb)) err = 'Les comptes : le capital en 16…, les intérêts en 67…, la banque en 52….';
+        if (!err && (mq = empManque(v)).length) { U.emp.manque = mq; U.emp.err = (mq.length > 1 ? 'Les comptes ' + mq.join(' et ') + ' ne sont pas' : 'Le compte ' + mq[0] + ' n’est pas') + ' au plan ' + duPlan(U.compta) + ' : rien n’est créé.' + (mq.every(function (n) { return D0.emprunt.libelles[n] && !/^(162|671)$/.test(n); }) ? '' : ' Vérifiez le numéro sur le plan comptable du dossier.'); return; }
+        U.emp.manque = [];
+        var mens = ms || mensualiteDe(C, t, n), E = { capital: C, taux: t, mois: n, mensualite: mens }, ech = echeancier(E);
+        if (!err && (mens <= ech[0].int || ech[n - 1].cap <= 0 || ech[n - 1].cap > 2 * mens)) err = 'Cette mensualité ne rembourse pas le prêt dans la durée dite : vérifiez-la sur le tableau de la banque.';
+        if (err) { U.emp.err = err; return; }
+        var m = { id: 'R-' + (++S.nM), compta: U.compta, nom: String(v.libelle).trim(), tiers: '', kind: 'emprunt', journal: v.journal, jour: j, per: 'M', debut: v.debut, fin: '', lignes: [], actif: true, depuis: '', piece: v.piece, pieceTxt: D0.emprunt.pieceTxt, par: qui(), le: S.auj,
+          emp: { capital: C, taux: t, duree: n, mensualite: mens, derniere: ech[n - 1].tot, interets: ech.reduce(function (a, e) { return a + e.int; }, 0), cc: v.cc, ci: v.ci, cb: v.cb }, ech: ech };
+        S.modeles.push(m); var k = planifier(), nx = prochaine(m); U.emp = null;
+        S.piste.unshift({ lib: m.nom, detail: 'créée : ' + n + ' échéances de ' + fcfa(mens) + ', capital et intérêts séparés', par: qui(), le: S.auj });
+        U.msg = 'C’est fait : « ' + m.nom + ' » revient chaque mois, capital et intérêts séparés. ' + (nx ? 'Première proposition le ' + jjmmaa(nx.date) + '.' : '') + ' Rien n’est validé tout seul.' + (k ? ' ' + pl(k, 'écriture attend', 'écritures attendent') + ' déjà au brouillard.' : '');
+      }
+      function empHtml() {
+        var v = U.emp.v, dp = droit(), J = [['BQ1', 'Banque BOA Lomé (BQ1)'], ['BQ2', 'Banque Orabank Lomé (BQ2)'], ['OD', 'Opérations diverses (OD)']], P = [['', 'Choisir la pièce'], [D0.emprunt.piece, D0.emprunt.piece + ' · tableau de ' + D0.emprunt.banque]];
+        function inp(k, lab, ph, t) { return '<label>' + lab + '<input type="' + (t || 'text') + '"' + (t ? '' : ' inputmode="numeric"') + ' data-rec-e="' + k + '" value="' + esc(v[k]) + '" placeholder="' + esc(ph || '') + '"></label>'; }
+        var d = v.debut && v.jour ? v.debut + '-' + pad2(Math.min(+v.jour || 1, 28)) : '', lab = v.duree && d ? 'Faire revenir l’échéance chaque mois : ' + v.duree + ' échéances dès le ' + jjmmaa(d) : 'Faire revenir l’échéance chaque mois';
+        var h = '<div class="rec-form" data-rec-emp><b>L’échéance d’un emprunt · ' + esc(nomC(U.compta)) + '</b><small>Recopiez les termes du tableau d’amortissement remis par la banque. Prospera calcule chaque échéance (capital et intérêts séparés) et la propose au brouillard le jour dit ; rien n’est validé tout seul.</small>';
+        h += '<div class="row"><label>Libellé<input type="text" data-rec-e="libelle" value="' + esc(v.libelle) + '" placeholder="Échéance de l’emprunt du camion" style="width:18rem"></label><label>Pièce<select data-rec-e="piece" style="width:20rem">' + P.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (v.piece === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label></div>';
+        h += '<div class="row">' + inp('capital', 'Capital emprunté (FCFA)', '25 000 000') + inp('taux', 'Taux annuel (%)', '12') + inp('duree', 'Durée (mois)', '48') + inp('mensualite', 'Mensualité du tableau (facultatif)', '658 346') + '</div>';
+        h += '<div class="row">' + inp('debut', 'Première échéance (mois)', '', 'month') + inp('jour', 'Le jour du mois', '5') + '<label>Journal<select data-rec-e="journal" style="width:14rem">' + J.map(function (x) { return '<option value="' + x[0] + '"' + (v.journal === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label></div>';
+        h += '<div class="row">' + inp('cc', 'Compte du capital (16…)', '162') + inp('ci', 'Compte des intérêts (67…)', '671') + inp('cb', 'Compte de la banque (52…)', '521100') + '</div>';
+        if (U.emp.err) h += '<div class="rec-note bad" role="alert">' + IC.warn + '<span>' + esc(U.emp.err) + (U.emp.manque && U.emp.manque.length && U.emp.manque.every(function (n) { return D0.emprunt.libelles[n] && !/^(162|671)$/.test(n); }) ? ' ' + esc(U.emp.manque.map(function (n) { return n + ' · ' + (D0.emprunt.libelles[n] || 'compte à créer au plan du dossier'); }).join(' ; ')) + ' (libellés du plan publié).' : '') + '</span></div>';
+        h += '<div class="rec-acts">';
+        if (U.emp.manque && U.emp.manque.length && U.emp.manque.every(function (n) { return D0.emprunt.libelles[n] && !/^(162|671)$/.test(n); })) h += '<button type="button" class="btn btn-primary btn-sm" data-rec-act="emp-plan" data-rec-droit="1"' + (dp ? '' : ' disabled') + '>Ajouter ' + U.emp.manque.join(' et ') + ' au plan ' + esc(duPlan(U.compta)) + '</button>';
+        else h += '<button type="button" class="btn btn-primary btn-sm" data-rec-act="emp-creer" data-rec-droit="1"' + (dp ? '' : ' disabled') + '>' + esc(lab) + '</button>';
+        return h + '<button type="button" class="btn btn-ghost btn-sm" data-rec-act="emp-fermer">Annuler</button></div></div>';
+      }
+      function lireEmp() { var f = root.querySelector('[data-rec-emp]'); if (!f || !U.emp) return; [].forEach.call(f.querySelectorAll('[data-rec-e]'), function (x) { U.emp.v[x.getAttribute('data-rec-e')] = x.value; }); }
       function reporter(cle) {
         var r = S.refus.filter(function (x) { return x.cle === cle && x.type === 'clos'; })[0], m = r && modele(r.modele), d = r && premierOuvert(r.compta); if (!r || !m || !d) return;
         S.refus = S.refus.filter(function (x) { return x !== r; }); S.cles[cle] = 'PROPOSEE';
         S.props.push({ id: 'R:' + cle, kind: 'rec', cle: cle, modele: m.id, compta: m.compta, periode: r.periode, date: d, ref: r.date, n: r.n, lib: libDe(m, r), journal: m.journal, lignes: lignesDe(m, r.n), statut: 'PROPOSEE', validePar: '', valideLe: '' });
         S.piste.unshift({ lib: libDe(m, r), detail: 'proposée au ' + jjmmaa(d) + ' (premier mois ouvert), à la demande de ' + qui() + ' ; période d’origine ' + jjmmaa(r.date), par: qui(), le: S.auj });
-        U.msg = 'Proposée au brouillard au ' + jjmmaa(d) + ', premier mois ouvert ; la période d’origine reste en référence.';
+        U.msg = '« ' + libDe(m, r) + ' » est proposée au brouillard au ' + jjmmaa(d) + ', premier mois ouvert ; sa date d’origine, le ' + jjmmaa(r.date) + ', reste en référence.';
       }
 
       /* ── La lecture par l'assistant (STORY-1207) ── */
@@ -44755,61 +44817,71 @@
         var nx = prochaine(m), der = derniere(m), s;
         if (m.arrete) return 'Arrêtée : rien de plus ne sera proposé.' + (der ? ' Dernière proposition le ' + jjmmaa(der.date) + '.' : '');
         if (!m.actif) return 'Suspendue : rien n’est proposé' + (der ? ' ; dernière proposition le ' + jjmmaa(der.date) + '' : '') + '. À la reprise, les mois suspendus ne sont pas rattrapés.';
-        s = nx ? 'Prochaine proposition le ' + jjmmaa(nx.date) : 'Plus rien à proposer : la dernière échéance est passée';
+        s = nx ? (nx.date <= S.auj ? 'À proposer depuis le ' + jjmmaa(nx.date) + ' : le dernier passage s’est arrêté avant elle' : 'Prochaine proposition le ' + jjmmaa(nx.date)) : 'Plus rien à proposer : la dernière échéance est passée';
         if (der) s += ' · dernière le ' + jjmmaa(der.date) + ' (' + ({ PROPOSEE: 'elle attend sa validation au brouillard', VALIDEE: 'validée', RETIREE: 'retirée du brouillard', REFUSEE: 'refusée, le mois est clos' }[der.etat] || '') + ')';
         return s + '.';
       }
       function montantTxt(m) {
-        if (m.kind === 'emprunt') { var nx = prochaine(m), e = ECH[(nx ? nx.n : 1) - 1]; return fcfa(e.tot) + ' dont ' + fcfa(e.int) + ' d’intérêts'; }
+        if (m.kind === 'emprunt') return fcfa(m.emp ? m.emp.mensualite : D0.emprunt.mensualite) + ' par mois';
         return fcfa(totalDe(m));
       }
+      function libCompte(c, n) { var P = planDe(c) || {}; return P[n] || D0.emprunt.libelles[n] || ''; }
+      function lignesHtml(m) {
+        if (m.kind === 'emprunt') { var e = m.emp; return '<table class="rec-tbl"><thead><tr><th>À chaque échéance</th><th>Compte</th></tr></thead><tbody>' + [['Capital remboursé (débit)', e.cc], ['Intérêts (débit)', e.ci], ['Échéance payée (crédit)', e.cb]].map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + esc(x[1] + ' · ' + libCompte(m.compta, x[1])) + '</td></tr>'; }).join('') + '</tbody></table>'; }
+        var q = equilibre(m.lignes);
+        return '<table class="rec-tbl"><thead><tr><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead><tbody>' + m.lignes.map(function (l) { return '<tr><td>' + esc(l.compte + ' · ' + libCompte(m.compta, l.compte)) + (/^40/.test(l.compte) && l.lib ? ' · <i>' + esc(l.lib) + '</i>' : '') + '</td><td class="n">' + (l.debit ? fr(l.debit) : '') + '</td><td class="n">' + (l.credit ? fr(l.credit) : '') + '</td></tr>'; }).join('') + '<tr class="tot"><td>Total</td><td class="n">' + fr(q.d) + '</td><td class="n">' + fr(q.c) + '</td></tr></tbody></table>';
+      }
       function carteModele(m) {
-        var c = U.compta, h, ed = U.edit === m.id, conf = U.conf === m.id, nx = prochaine(m), att = S.props.filter(function (o) { return o.modele === m.id && o.statut !== 'VALIDEE'; });
+        var h, ed = U.edit === m.id, conf = U.conf === m.id, nx = prochaine(m), att = S.props.filter(function (o) { return o.modele === m.id && o.statut !== 'VALIDEE'; }), dp = droit();
         h = '<article class="rec-card' + (m.actif && !m.arrete ? '' : ' off') + '" data-rec-modele="' + esc(m.id) + '"><div class="rec-b"><div class="t">' + esc(m.nom) + '</div>';
-        h += '<small>' + esc(m.tiers) + ' · ' + PERT[m.per] + ', le ' + m.jour + ' · ' + esc(JNOM[m.journal]) + ' · ' + (m.kind === 'emprunt' ? 'dernière échéance le ' + jjmmaa(finDe(m)) : m.fin ? 'se termine le ' + jjmmaa(m.fin) : 'sans date de fin') + '</small>';
+        h += '<small>' + (m.tiers ? esc(m.tiers) + ' · ' : '') + PERT[m.per] + ', le ' + m.jour + ' · journal ' + esc(JNOM[m.journal] || m.journal) + ' · ' + (m.kind === 'emprunt' ? 'dernière échéance le ' + jjmmaa(finDe(m)) : m.fin ? 'dernière proposition en ' + periodeTxt(m.fin) : 'sans date de fin') + '</small>';
         h += '<small class="rec-nx">' + IC.cyc + ' ' + esc(phraseModele(m)) + '</small>';
         if (att.length) h += '<small>' + IC.info + ' ' + (att.length > 1 ? att.length + ' écritures de ce modèle attendent au brouillard : vous les validez là-bas, avec les autres.' : 'Une écriture de ce modèle attend au brouillard : vous la validez là-bas, avec les autres.') + '</small>';
-        if (m.kind === 'emprunt') h += '<details class="rec-det"><summary>Voir les prochaines échéances (calculées depuis l’échéancier du financement)</summary>' + echTable(m) + '</details>';
-        h += '<small class="rec-ori">' + esc(m.origine) + ' · ' + esc(m.par) + ', ' + jjmmaa(m.le) + '</small>';
+        if (m.kind === 'emprunt') h += '<small>Prêt de ' + fcfa(m.emp.capital) + ' à ' + String(m.emp.taux).replace('.', ',') + ' % l’an sur ' + m.emp.duree + ' mois : dernière échéance ' + fcfa(m.emp.derniere) + ', intérêts sur la durée ' + fcfa(m.emp.interets) + ' (calculés par Prospera).</small>';
+        h += '<details class="rec-det" data-rec-lignes><summary>Voir les lignes · ' + (m.kind === 'emprunt' ? '3 comptes' : pl(m.lignes.length, 'ligne', 'lignes')) + '</summary>' + lignesHtml(m) + '</details>';
+        h += '<small class="rec-ori">Pièce : ' + esc(m.piece) + (m.pieceTxt ? ' (' + esc(m.pieceTxt) + ')' : '') + ' · créée le ' + jjmmaa(m.le) + ' par ' + esc(m.par) + (m.modifLe ? ' · modifiée le ' + jjmmaa(m.modifLe) + ' par ' + esc(m.modifPar) : '') + '</small>';
         if (ed) h += editHtml(m);
-        if (conf) h += '<div class="rec-conf" role="alertdialog"><b>Arrêter « ' + esc(m.nom) + ' » pour de bon ?</b><span>Plus rien ne sera proposé. Les écritures déjà passées ou proposées ne changent pas. Pour une simple pause, choisissez « Suspendre ».</span><div class="rec-acts"><button type="button" class="btn btn-ghost btn-sm" data-rec-act="annuler">Garder</button><button type="button" class="btn btn-danger btn-sm" data-rec-act="arreter-oui" data-id="' + esc(m.id) + '">Oui, arrêter</button></div></div>';
+        if (conf) h += '<div class="rec-conf" role="alertdialog"><b>Arrêter « ' + esc(m.nom) + ' » pour de bon ?</b><span>Plus rien ne sera proposé. Les écritures déjà passées ou proposées ne changent pas. Pour une simple pause, choisissez « Suspendre ».</span><div class="rec-acts"><button type="button" class="btn btn-ghost btn-sm" data-rec-act="annuler">Garder</button><button type="button" class="btn btn-danger btn-sm" data-rec-act="arreter-oui" data-id="' + esc(m.id) + '" data-rec-droit="1"' + (dp ? '' : ' disabled') + '>Oui, arrêter « ' + esc(m.nom) + ' »</button></div></div>';
         h += '</div><div class="m">' + esc(montantTxt(m)) + '<br>' + (m.arrete ? pill('mute', 'Arrêtée') : m.actif ? (nx ? pill('ok', 'Active') : pill('mute', 'Terminée')) : pill('warn', 'Suspendue')) + '</div>';
-        if (!m.arrete) {
-          h += '<div class="rec-acts rec-g"><button type="button" class="btn btn-ghost btn-sm" data-rec-act="' + (m.actif ? 'pause' : 'reprendre') + '" data-id="' + esc(m.id) + '" data-rec-droit="1"' + (droit() ? '' : ' disabled') + '>' + (m.actif ? 'Suspendre' : 'Reprendre') + '</button>';
-          h += '<button type="button" class="btn btn-ghost btn-sm" data-rec-act="modifier" data-id="' + esc(m.id) + '" data-rec-droit="1"' + (droit() ? '' : ' disabled') + '>' + (ed ? 'Fermer' : 'Modifier') + '</button>';
-          h += '<button type="button" class="btn btn-ghost btn-sm" data-rec-act="arreter" data-id="' + esc(m.id) + '" data-rec-droit="1"' + (droit() ? '' : ' disabled') + '>Arrêter</button></div>';
+        if (!m.arrete && !ed && !conf) {
+          h += '<div class="rec-acts rec-g"><button type="button" class="btn btn-ghost btn-sm" data-rec-act="' + (m.actif ? 'pause' : 'reprendre') + '" data-id="' + esc(m.id) + '" data-rec-droit="1"' + (dp ? '' : ' disabled') + '>' + (m.actif ? 'Suspendre' : 'Reprendre') + '</button>';
+          h += '<button type="button" class="btn btn-ghost btn-sm" data-rec-act="modifier" data-id="' + esc(m.id) + '" data-rec-droit="1"' + (dp ? '' : ' disabled') + '>Modifier</button>';
+          h += '<button type="button" class="btn btn-ghost btn-sm" data-rec-act="arreter" data-id="' + esc(m.id) + '" data-rec-droit="1"' + (dp ? '' : ' disabled') + '>Arrêter</button></div>';
         }
         return h + '</article>';
       }
-      function echTable(m) {
-        var nx = prochaine(m), k = nx ? nx.n : ECH.length + 1, rows = ECH.slice(k - 1, k + 2), o = occ(m, '9999-12-31');
-        if (!rows.length) return '<p class="rec-sub">Plus d’échéance à venir.</p>';
-        return '<table class="rec-tbl"><thead><tr><th>Échéance</th><th class="n">Capital</th><th class="n">Intérêts</th><th class="n">Total</th></tr></thead><tbody>' + rows.map(function (e) { return '<tr><td>' + jjmmaa(o[e.n - 1].date) + ' · n° ' + e.n + ' sur ' + D0.emprunt.mois + '</td><td class="n">' + fr(e.cap) + '</td><td class="n">' + fr(e.int) + '</td><td class="n">' + fr(e.tot) + '</td></tr>'; }).join('') + '</tbody></table>';
-      }
+      function echTable(m) { return ''; }    /* 17/12 : le serveur ne sert pas l'échéancier ligne à ligne (mensualité, dernière, intérêts seulement) */
       function editHtml(m) {
-        var h = '<div class="rec-form" data-rec-edit="' + esc(m.id) + '"><b>Modifier « ' + esc(m.nom) + ' »</b><small>Les écritures déjà proposées ne changent pas ; la suite suit ce nouveau réglage.</small><div class="row">';
-        if (m.kind === 'fixe') h += '<label>Montant TTC (FCFA)<input type="text" inputmode="numeric" data-rec-f="ttc" value="' + esc(totalDe(m)) + '"></label><label>Il revient<select data-rec-f="per">' + ['M', 'T', 'A'].map(function (k) { return '<option value="' + k + '"' + (m.per === k ? ' selected' : '') + '>' + PERT[k] + '</option>'; }).join('') + '</select></label>';
-        else h += '<small>Le montant, les intérêts et le capital sont calculés depuis l’échéancier du financement : rien à saisir ici. Si le prêt change, on change le financement.</small>';
-        if (m.kind === 'fixe') h += '<label>Se termine le (vide : sans date de fin)<input type="date" data-rec-f="fin" value="' + esc(m.fin) + '"></label>';
-        h += '</div>';
+        var nx = prochaine(m), dp = droit(), h = '<div class="rec-form" data-rec-edit="' + esc(m.id) + '"><b>Modifier « ' + esc(m.nom) + ' »</b><small>Pour les propositions à venir' + (nx ? ', dès le ' + jjmmaa(nx.date) : '') + ' ; celles déjà au brouillard ne changent pas.</small>';
+        if (m.kind === 'emprunt') return h + '<small>Les termes du prêt viennent du tableau de la banque. Si la banque les change, arrêtez ce modèle et faites revenir l’échéance du nouveau tableau.</small><div class="rec-acts"><button type="button" class="btn btn-ghost btn-sm" data-rec-act="modifier" data-id="' + esc(m.id) + '">Fermer</button></div></div>';
+        h += '<div class="row">' + m.lignes.map(function (l, i) { return '<label>' + esc(l.compte + ' · ' + libCompte(m.compta, l.compte)) + (l.debit ? ' (débit)' : ' (crédit)') + '<input type="text" inputmode="numeric" data-rec-l="' + i + '" value="' + esc(l.debit || l.credit) + '"></label>'; }).join('') + '</div>';
+        h += '<div class="row"><label>Il revient<select data-rec-f="per">' + ['M', 'T', 'A'].map(function (k) { return '<option value="' + k + '"' + (m.per === k ? ' selected' : '') + '>' + PERT[k] + '</option>'; }).join('') + '</select></label><label>Le jour du mois<input type="text" inputmode="numeric" data-rec-f="jour" value="' + esc(m.jour) + '"></label><label>Dernier mois (vide : sans fin)<input type="month" data-rec-f="fin" value="' + esc(m.fin) + '"></label></div>';
         if (U.err[m.id]) h += '<div class="rec-note bad" role="alert">' + IC.warn + '<span>' + esc(U.err[m.id]) + '</span></div>';
-        return h + '<div class="rec-acts">' + (m.kind === 'fixe' ? '<button type="button" class="btn btn-primary btn-sm" data-rec-act="enreg" data-id="' + esc(m.id) + '" data-rec-droit="1"' + (droit() ? '' : ' disabled') + '>Enregistrer</button>' : '') + '<button type="button" class="btn btn-ghost btn-sm" data-rec-act="modifier" data-id="' + esc(m.id) + '">Fermer</button></div></div>';
+        return h + '<div class="rec-acts"><button type="button" class="btn btn-primary btn-sm" data-rec-act="enreg" data-id="' + esc(m.id) + '" data-rec-droit="1"' + (dp ? '' : ' disabled') + '>Enregistrer pour les propositions à venir</button><button type="button" class="btn btn-ghost btn-sm" data-rec-act="modifier" data-id="' + esc(m.id) + '">Annuler</button></div></div>';
       }
       function carteRefus(r) {
         var m = modele(r.modele), o = { n: r.n, periode: r.periode }, h, pr = premierOuvert(r.compta);
         if (r.type === 'clos') {
-          h = '<li class="rec-ref" data-rec-refus="' + esc(r.cle) + '"><div><b>' + esc(libDe(m, o)) + '</b><small>' + IC.lock + ' Le mois est clos (' + (dernierClos(r.compta) ? 'jusqu’à ' + MOIS[dernierClos(r.compta) - 1] + ' ' + D0.annee : 'période d’origine') + ') : rien n’est proposé pour cette période, c’est la règle. ' + (pr ? 'Vous pouvez la reporter au ' + jjmmaa(pr) + ', premier mois ouvert, d’un geste ; la période d’origine reste en référence.' : 'Aucun mois n’est ouvert.') + '</small></div><div class="rec-acts">';
+          h = '<li class="rec-ref" data-rec-refus="' + esc(r.cle) + '"><div><b>' + esc(libDe(m, o)) + '</b><small>' + IC.lock + ' Le mois est clos (' + (dernierClos(r.compta) ? 'jusqu’à ' + MOIS[dernierClos(r.compta) - 1] + ' ' + D0.annee : 'période d’origine') + ') : rien n’est proposé pour cette période, c’est la règle. ' + (pr ? 'Vous pouvez la reporter au ' + jjmmaa(pr) + ', premier mois ouvert, d’un geste ; la date d’origine reste en référence. Sans ce geste, rien n’est passé pour ce mois.' : 'Aucun mois n’est ouvert.') + '</small></div><div class="rec-acts">';
           if (pr) h += '<button type="button" class="btn btn-ghost btn-sm" data-rec-act="reporter" data-cle="' + esc(r.cle) + '" data-rec-droit="1"' + (droit() ? '' : ' disabled') + '>Reporter au ' + prem(pr) + '</button>';
-          return h + '<button type="button" class="btn btn-ghost btn-sm" data-rec-act="laisser" data-cle="' + esc(r.cle) + '">Laisser</button></div></li>';
+          return h + '</div></li>';
         }
         return '<li class="rec-ref" data-rec-refus="' + esc(r.cle) + '"><div><b>' + esc(libDe(m, o)) + '</b><small>' + IC.warn + ' ' + (r.manque.length > 1 ? 'Les comptes ' + r.manque.join(' et ') + ' ne sont pas au plan de ' : 'Le compte ' + r.manque[0] + ' n’est pas au plan de ') + esc(nomPlan(r.compta)) + ' : l’écriture n’est pas proposée. Ajoutez-' + (r.manque.length > 1 ? 'les' : 'le') + ' au plan, elle arrive aussitôt.</small></div><div class="rec-acts"><button type="button" class="btn btn-primary btn-sm" data-rec-act="plan" data-cle="' + esc(r.cle) + '" data-rec-droit="1"' + (droit() ? '' : ' disabled') + '>Ajouter ' + r.manque.join(' et ') + ' au plan</button></div></li>';
       }
       function carteSugg(s) {
-        var mq = manqueAuPlan(s), h = '<article class="rec-card sug' + (U.focusSug === s.id ? ' foc' : '') + '" data-rec-sugg="' + esc(s.id) + '"><div class="rec-b"><div class="t">' + esc(s.nom) + '</div><small>' + esc(s.source) + '</small>';
-        h += '<small>Il revient ' + PERT[s.per] + ', le ' + s.jour + (s.kind === 'emprunt' ? '' : ' · ' + fcfa(s.lignes.reduce(function (t, l) { return t + l.debit; }, 0))) + ' · la première fois le ' + jjmmaa(s.debut) + ' · sans date de fin' + (s.kind === 'emprunt' ? ' (elle se termine avec le prêt)' : '') + '.</small>';
-        if (mq.length) h += '<small class="rec-why">' + IC.warn + ' Il manque ' + (mq.length > 1 ? 'les comptes ' + mq.join(' et ') : 'le compte ' + mq[0]) + ' au plan de ' + esc(nomPlan(s.compta)) + ' (' + mq.map(function (c) { return D0.emprunt.libelles[c]; }).join(' ; ').toLowerCase() + ') : un seul geste les ajoute et fait revenir l’écriture.</small>';
-        h += '</div><div class="rec-acts"><button type="button" class="btn btn-primary" data-rec-act="' + (mq.length ? 'ajouter-faire' : 'faire') + '" data-id="' + esc(s.id) + '" data-rec-droit="1"' + (droit() ? '' : ' disabled') + '>' + (mq.length ? 'Ajouter au plan et faire revenir chaque mois' : 'Faire revenir cette écriture chaque mois') + '</button></div></article>';
+        var h = '<article class="rec-card sug' + (U.focusSug === s.id ? ' foc' : '') + '" data-rec-sugg="' + esc(s.id) + '"><div class="rec-b"><div class="t">' + esc(s.nom) + '</div><small>' + esc(s.source) + '</small><div class="rec-form" style="padding:0.5rem 0.7rem"><label>Libellé des écritures à venir<input type="text" data-rec-s-lib="' + esc(s.id) + '" value="' + esc(s.nom) + '" style="width:18rem"></label></div>';
+        h += '<small>Il revient ' + PERT[s.per] + ', le ' + s.jour + ' · ' + fcfa(s.lignes.reduce(function (t, l) { return t + l.debit; }, 0)) + ' · la première fois le ' + jjmmaa(dateDebut(s)) + ' · sans date de fin.</small>';
+        h += '<details class="rec-det"><summary>Voir les lignes · ' + pl(s.lignes.length, 'ligne', 'lignes') + '</summary>' + lignesHtml({ kind: 'fixe', compta: s.compta, lignes: s.lignes }) + '</details>';
+        h += '</div><div class="rec-acts"><button type="button" class="btn btn-primary" data-rec-act="faire" data-id="' + esc(s.id) + '" data-rec-droit="1"' + (droit() ? '' : ' disabled') + '>Faire revenir chaque mois, dès le ' + jjmmaa(dateDebut(s)) + '</button></div></article>';
         return h;
+      }
+      function nouvelleHtml(c) {
+        var ps = passees(c), dp = droit(), h = '<h4 class="rec-h">Faire revenir une écriture</h4><div class="rec-list" data-rec-nouvelle>';
+        h += '<details class="rec-det top" data-rec-passees' + (U.ouvrePassees ? ' open' : '') + '><summary>Une écriture déjà passée (loyer, abonnement) · ' + (ps.length ? pl(ps.length, 'écriture récente', 'écritures récentes') : 'aucune ici') + '</summary>';
+        h += ps.length ? '<ul class="rec-ol">' + ps.map(function (e) { return '<li><b>' + esc(e.lib) + '</b> · ' + jjmmaa(e.date) + ' · ' + fcfa(e.debit) + (e.val ? ' · validée' : ' · au brouillard') + ' <button type="button" class="rec-lien" data-rec-act="depuis" data-id="' + esc(e.id) + '" data-rec-droit="1"' + (dp ? '' : ' disabled') + '>Faire revenir chaque mois</button></li>'; }).join('') + '</ul>' : '<p class="rec-sub">Aucune écriture d’achat passée ici.</p>';
+        h += '<small>Le même geste existe sur une écriture du Brouillard et sur une écriture validée.</small></details>';
+        h += U.emp ? empHtml() : '<div class="rec-acts"><button type="button" class="btn btn-ghost" data-rec-act="emp-ouvrir" data-rec-droit="1"' + (dp ? '' : ' disabled') + '>Faire revenir l’échéance d’un emprunt</button></div>';
+        return h + '</div>';
       }
       function barre(c) { return '<span class="rec-bar" role="img" aria-label="confiance ' + c + ' %"><i style="width:' + c + '%"></i></span>'; }
       function cartePiece(p) {
@@ -44837,48 +44909,57 @@
       }
       function rend() {
         if (!S) return; pastille();
-        if (!S.ouvert) { root.innerHTML = '<div class="rec-head"><div><h3>Écritures récurrentes</h3></div></div><div class="rec-empty"><p style="margin:0 0 0.6rem">Les écritures récurrentes ne sont pas encore ouvertes pour votre cabinet.</p><button type="button" class="btn btn-ghost" data-rec-act="demander">Demander l’ouverture</button></div>'; return; }
-        var c = U.compta, ms = S.modeles.filter(function (m) { return m.compta === c; }), sg = suggeres(c), rf = S.refus.filter(function (r) { return r.compta === c; }), pcs = S.pieces.filter(function (p) { return p.compta === c; }), dp = droit(), att = aValider(c).filter(function (o) { return o.kind === 'rec'; }), h;
-        h = '<div class="rec-head"><div><h3>Écritures récurrentes</h3><p>Le loyer, l’abonnement, l’échéance d’un emprunt : on le dit une fois, Prospera le propose à chaque période ' + (c === 'kossi' ? 'chez ' + esc(nomC(c)) : 'dans la comptabilité du cabinet') + '. Vous validez, comme le reste, au brouillard.</p></div>';
-        h += '<div class="rec-who" role="group" aria-label="Quelle comptabilité">' + D0.comptas.map(function (x) { return '<button type="button" class="rec-chip" data-rec-compta="' + x.id + '" aria-pressed="' + (c === x.id) + '">' + esc(x.court) + ' · ' + S.modeles.filter(function (m) { return m.compta === x.id && !m.arrete; }).length + '</button>'; }).join('') + '</div></div>';
+        if (!S.ouvert) { root.innerHTML = '<div class="rec-head"><div><h3>Écritures récurrentes</h3></div></div><div class="rec-empty" data-rec-ferme><p style="margin:0 0 0.6rem">Les écritures récurrentes ne sont pas encore ouvertes pour votre cabinet.</p><button type="button" class="btn btn-primary btn-sm" data-plan-goto="home" data-rec-modules>Voir les modules du cabinet</button></div>'; return; }
+        var c = U.compta, ms = S.modeles.filter(function (m) { return m.compta === c; }), sg = suggeres(c), rf = S.refus.filter(function (r) { return r.compta === c; }), pcs = S.pieces.filter(function (p) { return p.compta === c; }), dp = droit(), att = aValider(c).filter(function (o) { return o.kind === 'rec'; }), h, pa = S.passage;
+        /* 17/12 (D-171-8) : la comptabilité est celle du dossier choisi en haut de l'Atelier ; l'onglet le nomme, sans bascule */
+        h = '<div class="rec-head"><div><h3>Écritures récurrentes</h3><p>Le loyer, l’abonnement, l’échéance d’un emprunt : on le dit une fois, Prospera le propose à chaque période ' + (c === 'kossi' ? 'chez ' + esc(nomC(c)) : 'dans la comptabilité du cabinet') + '. Vous validez, comme le reste, au brouillard.</p></div></div>';
         if (U.msg) h += '<div class="rec-note ok" role="status" data-rec-msg>' + IC.ok + '<span>' + esc(U.msg) + '</span> <button type="button" class="rec-lien" data-rec-act="fermer">Fermer</button></div>';
-        if (!dp) h += '<div class="rec-note warn">' + IC.lock + '<span>' + (U.sansDroit ? 'Vous n’avez pas le droit de passer des écritures : vous pouvez tout lire.' : 'Seul l’associé crée ou modifie une écriture récurrente dans la comptabilité du cabinet : vous pouvez tout lire.') + ' <button type="button" class="rec-lien" data-rec-act="prevenir">Prévenir l’associé</button></span></div>';
-        h += '<div class="rec-hero' + (att.length ? ' ok' : ' mute') + '" data-rec-hero><div><b>' + (att.length ? (att.length > 1 ? att.length + ' écritures récurrentes attendent' : 'Une écriture récurrente attend') + ' votre validation' : 'Rien n’attend votre validation') + '</b><span class="sub">' + (att.length ? 'Elles sont déjà au brouillard, avec les autres, chacune marquée « Récurrente ». Rien ne part sans votre geste.' : ms.length ? 'Le prochain rendez-vous est dit sur chaque carte ci-dessous.' : 'Rien ne revient encore ici.') + '</span></div>' + (att.length ? '<div class="rec-acts"><button type="button" class="btn btn-primary" data-rec-act="brouillard">Les voir au brouillard</button></div>' : '') + '</div>';
-        h += '<h4 class="rec-h">Ce qui revient</h4>' + (ms.length ? '<div class="rec-list" data-rec-liste>' + ms.map(carteModele).join('') + '</div>' : '<div class="rec-empty">Aucune écriture ne revient ' + (c === 'kossi' ? 'chez ' + esc(nomC(c)) : 'dans la comptabilité du cabinet') + (sg.length ? ' : choisissez-en une ci-dessous, un seul geste.' : '. Dès qu’une écriture se répète (loyer, abonnement), Prospera vous le proposera ici.') + '</div>');
+        if (!dp) h += '<div class="rec-note warn">' + IC.lock + '<span>' + (U.sansDroit ? 'Vous n’avez pas le droit de passer des écritures ' + (c === 'kossi' ? 'chez ' + esc(nomC(c)) : 'dans la comptabilité du cabinet') + ' : vous pouvez tout lire.' : 'Seul l’associé crée ou modifie une écriture récurrente dans la comptabilité du cabinet : vous pouvez tout lire.') + '</span></div>';
+        if (pa && pa.interrompu) h += '<div class="rec-note warn" data-rec-passage>' + IC.warn + '<span><b>Le passage s’est arrêté en route</b> : le service des pièces ne répondait plus. ' + pl(pa.proposees, 'écriture a été proposée', 'écritures ont été proposées') + ' ; ' + pl(pa.restantes, 'écriture échue reste', 'écritures échues restent') + ' à proposer. Relancer ne propose rien deux fois.</span> <button type="button" class="btn btn-ghost btn-sm" data-rec-act="relancer" data-rec-droit="1"' + (dp ? '' : ' disabled') + '>Relancer le passage (' + pl(pa.restantes, 'écriture', 'écritures') + ')</button></div>';
+        h += '<div class="rec-hero' + (att.length ? ' ok' : ' mute') + '" data-rec-hero><div><b>' + (att.length ? (att.length > 1 ? att.length + ' écritures récurrentes attendent' : 'Une écriture récurrente attend') + ' votre validation' : 'Rien n’attend votre validation') + '</b><span class="sub">' + (att.length ? 'Elles sont déjà au brouillard ' + (c === 'kossi' ? 'd’' + esc(nomC(c)) : 'du cabinet') + ', avec les autres, chacune marquée « Récurrente ». Rien ne part sans votre geste.' : ms.length ? 'Le prochain rendez-vous est dit sur chaque carte ci-dessous.' : 'Rien ne revient encore ici.') + '</span></div>' + (att.length ? '<div class="rec-acts"><button type="button" class="btn btn-primary" data-rec-act="brouillard">' + (att.length > 1 ? 'Voir les ' + att.length + ' au brouillard' : 'La voir au brouillard') + '</button></div>' : '') + '</div>';
+        h += '<h4 class="rec-h">Ce qui revient</h4>' + (ms.length ? '<div class="rec-list" data-rec-liste>' + ms.map(carteModele).join('') + '</div>' : '<div class="rec-empty">Aucune écriture ne revient ' + (c === 'kossi' ? 'chez ' + esc(nomC(c)) : 'dans la comptabilité du cabinet') + ' : faites revenir une écriture déjà passée, ou l’échéance d’un emprunt, ci-dessous.</div>');
         if (rf.length) h += '<h4 class="rec-h">À régler</h4><ul class="rec-ols" data-rec-refus-liste>' + rf.map(carteRefus).join('') + '</ul>';
-        if (sg.length) h += '<h4 class="rec-h">On peut les faire revenir</h4><div class="rec-list" data-rec-suggs>' + sg.map(carteSugg).join('') + '</div>';
-        h += '<h4 class="rec-h">Pièces que la lecture automatique n’a pas lues</h4>';
-        if (!S.ia) h += '<div class="rec-note warn" data-rec-ia>' + IC.warn + '<span><b>La lecture par l’assistant n’est pas encore disponible.</b> Ces pièces restent à saisir ; chacune est nommée, rien n’est deviné.</span></div>';
-        h += pcs.length ? '<div class="rec-list" data-rec-pieces>' + pcs.map(cartePiece).join('') + '</div>' : '<div class="rec-empty">Toutes les pièces ont été lues.</div>';
-        if (S.piste.length) h += '<details class="rec-det top" data-rec-piste><summary>La piste · ' + pl(S.piste.length, 'ligne', 'lignes') + '</summary><ul class="rec-ol">' + S.piste.slice(0, 10).map(function (p) { return '<li><b>' + esc(p.lib) + '</b> — ' + esc(p.detail) + ' · ' + esc(p.par) + ', ' + jjmmaa(p.le) + '</li>'; }).join('') + '</ul></details>';
+        if (sg.length) h += '<h4 class="rec-h">Prête à revenir</h4><div class="rec-list" data-rec-suggs>' + sg.map(carteSugg).join('') + '</div>';
+        h += nouvelleHtml(c);
+        /* La lecture par l'assistant (STORY-1207) : partie « assistant » de FE-172, lot 10 ; montrée par le banc seulement */
+        if (U.lot10) {
+          h += '<h4 class="rec-h">Pièces que la lecture automatique n’a pas lues <span class="rec-pill mute">Lot 10</span></h4>';
+          if (!S.ia) h += '<div class="rec-note warn" data-rec-ia>' + IC.warn + '<span><b>La lecture par l’assistant n’est pas encore disponible.</b> Ces pièces restent à saisir ; chacune est nommée, rien n’est deviné.</span></div>';
+          h += pcs.length ? '<div class="rec-list" data-rec-pieces>' + pcs.map(cartePiece).join('') + '</div>' : '<div class="rec-empty">Toutes les pièces ont été lues.</div>';
+        }
+        S.piste.forEach(function (x) { if (!x.compta) x.compta = c; });    /* un geste de l'onglet vaut pour la comptabilité affichée */
+        var pis = S.piste.filter(function (x) { return x.compta === c; });
+        if (pis.length) h += '<details class="rec-det top" data-rec-piste><summary>Ce qui s’est passé · ' + pl(pis.length, 'ligne', 'lignes') + '</summary><ul class="rec-ol">' + pis.slice(0, 10).map(function (p) { return '<li><b>' + esc(p.lib) + '</b> — ' + esc(p.detail) + ' · le ' + jjmmaa(p.le) + ' par ' + esc(p.par) + '</li>'; }).join('') + '</ul></details>';
         root.innerHTML = h;
       }
-
       /* ── Les évènements ── */
       function aller(t) { var tb = document.querySelector('.atl-tab[data-atl-tab="' + t + '"]'); if (tb) tb.click(); }
       root.addEventListener('click', function (ev) {
         var b = ev.target.closest('[data-rec-act]'), ch = ev.target.closest('[data-rec-compta]');
-        if (ch) { U.compta = ch.dataset.recCompta; U.msg = null; U.edit = null; U.conf = null; return rend(); }
+        if (ch) { U.compta = ch.dataset.recCompta; U.msg = null; U.edit = null; U.conf = null; U.emp = null; return rend(); }
         if (!b || b.disabled) return;
         var a = b.dataset.recAct, id = b.dataset.id, m;
-        if (a === 'faire') faire(id, false); else if (a === 'ajouter-faire') faire(id, true);
+        if (a === 'faire') { var sl = root.querySelector('[data-rec-s-lib="' + id + '"]'), sx = tousSugg().filter(function (x) { return x.id === id; })[0]; if (sl && sx && sl.value.trim()) sx.nom = sl.value.trim().slice(0, 150); faire(id, false); } else if (a === 'ajouter-faire') faire(id, true);
         else if (a === 'pause') { m = modele(id); if (m) { m.actif = false; S.piste.unshift({ lib: m.nom, detail: 'suspendue', par: qui(), le: S.auj }); } }
         else if (a === 'reprendre') { m = modele(id); if (m) { m.actif = true; m.depuis = S.auj; S.piste.unshift({ lib: m.nom, detail: 'reprise : les mois suspendus ne sont pas rattrapés', par: qui(), le: S.auj }); planifier(); } }
-        else if (a === 'modifier') { U.edit = U.edit === id ? null : id; U.conf = null; }
-        else if (a === 'enreg') { var f = root.querySelector('[data-rec-edit="' + id + '"]'); m = modele(id); if (f && m) { var g = function (k) { var x = f.querySelector('[data-rec-f="' + k + '"]'); return x ? x.value : null; }; enregistrer(id, { ttc: parseInt(String(g('ttc') || '').replace(/\s/g, ''), 10) || 0, per: g('per') || m.per, fin: g('fin') || '' }); } }
+        else if (a === 'modifier') { U.edit = U.edit === id ? null : id; U.conf = null; delete U.err[id]; }
+        else if (a === 'enreg') { var f = root.querySelector('[data-rec-edit="' + id + '"]'); m = modele(id); if (f && m) { var g = function (k) { var x = f.querySelector('[data-rec-f="' + k + '"]'); return x ? x.value : null; }; enregistrer(id, { montants: [].map.call(f.querySelectorAll('[data-rec-l]'), function (x) { return parseInt(String(x.value || '').replace(/\s/g, ''), 10) || 0; }), per: g('per') || m.per, jour: parseInt(g('jour'), 10) || 0, fin: g('fin') || '' }); } }
         else if (a === 'arreter') { U.conf = id; U.edit = null; }
         else if (a === 'arreter-oui') { m = modele(id); if (m) { m.arrete = true; m.actif = false; S.piste.unshift({ lib: m.nom, detail: 'arrêtée pour de bon', par: qui(), le: S.auj }); U.msg = '« ' + m.nom + ' » est arrêtée : plus rien ne sera proposé. Ce qui est déjà passé ou proposé ne change pas.'; } U.conf = null; }
         else if (a === 'annuler') U.conf = null;
         else if (a === 'reporter') reporter(b.dataset.cle);
-        else if (a === 'laisser') S.refus = S.refus.filter(function (r) { return r.cle !== b.dataset.cle; });
+        else if (a === 'depuis') { var t = ok_(function () { return window.__lot8d171.tout(); }) || [], e = t.filter(function (x) { return x.id === id; })[0]; if (e) { depuis(e); return; } }
+        else if (a === 'emp-ouvrir') { U.emp = { v: empVide(), err: null, manque: [] }; }
+        else if (a === 'emp-fermer') U.emp = null;
+        else if (a === 'emp-creer') { lireEmp(); creerEmprunt(); }
+        else if (a === 'emp-plan') { lireEmp(); var mq = U.emp.manque.slice(); mq.forEach(function (n) { ajouterAuPlan(U.compta, n); }); S.piste.unshift({ lib: mq.join(' et '), detail: 'ajouté' + (mq.length > 1 ? 's' : '') + ' au plan ' + duPlan(U.compta) + ' (libellés du plan publié)', par: qui(), le: S.auj }); U.emp.manque = []; U.emp.err = null; U.msg = (mq.length > 1 ? 'Les comptes ' + mq.join(' et ') + ' sont ajoutés' : 'Le compte ' + mq[0] + ' est ajouté') + ' au plan ' + duPlan(U.compta) + '. Rien d’autre n’est créé : faites maintenant revenir l’échéance.'; }
+        else if (a === 'relancer') { var nr = planifier(); U.msg = 'Passage relancé : ' + (nr ? pl(nr, 'écriture proposée', 'écritures proposées') + ' au brouillard' : 'rien de plus à proposer') + ', aucune en double.'; }
         else if (a === 'plan') { var r = S.refus.filter(function (x) { return x.cle === b.dataset.cle; })[0], ok = !!r; if (ok) { r.manque.forEach(function (c) { ajouterAuPlan(r.compta, c); }); var n = planifier(); U.msg = 'Ajouté au plan de ' + nomPlan(r.compta) + '. ' + (n ? pl(n, 'écriture est', 'écritures sont') + ' maintenant proposée' + (n > 1 ? 's' : '') + ' au brouillard.' : 'Rien de plus à proposer pour l’instant.'); } }
         else if (a === 'lire') lire(id);
         else if (a === 'proposer') { var inp = root.querySelector('[data-rec-date="' + id + '"]'); saisirDate(id, inp ? inp.value : ''); }
         else if (a === 'saisir') { aller('saisie-directe'); return; }
         else if (a === 'brouillard') { aller('brouillard'); return; }
         else if (a === 'fermer') U.msg = null;
-        else if (a === 'demander') { notify('success', 'Demande envoyée', 'L’équipe Prospera ouvre les écritures récurrentes pour votre cabinet.'); return; }
-        else if (a === 'prevenir') { notify('success', 'Associé prévenu', 'Il recevra la demande dans ses notifications.'); return; }
         rend();
       });
 
@@ -44900,7 +44981,7 @@
             if (cles[o.cle]) bad.push(o.cle + ' : deux propositions pour la même période'); cles[o.cle] = true;
             if (!S.cles[o.cle]) bad.push(o.cle + ' : proposition sans clé de période');
             var m = modele(o.modele); if (!m) bad.push(o.lib + ' : modèle introuvable');
-            else if (m.kind === 'emprunt') { var e = ECH[o.n - 1]; if (!e || o.lignes[0].debit !== e.cap || o.lignes[1].debit !== e.int || o.lignes[2].credit !== e.tot) bad.push(o.lib + ' : ne retrouve pas l’échéancier'); }
+            else if (m.kind === 'emprunt') { var e = (m.ech || ECH)[o.n - 1]; if (!e || o.lignes[0].debit !== e.cap || o.lignes[1].debit !== e.int || o.lignes[2].credit !== e.tot) bad.push(o.lib + ' : ne retrouve pas l’échéancier'); }
             if (!o.ref && statutMois(o.compta, o.date) === 'CLOS' && o.statut !== 'VALIDEE') bad.push(o.lib + ' : proposée dans un mois clos');
           } else {
             var p = piece(o.pieceId); if (!p || p.statut !== 'LU') bad.push(o.lib + ' : pièce lue introuvable');
@@ -44910,12 +44991,13 @@
         S.modeles.forEach(function (m) {
           if (m.fin && m.fin < m.debut) bad.push(m.nom + ' : la fin est avant le début');
           var nx = prochaine(m), dr = derniere(m); if (nx && dr && nx.date <= dr.date) bad.push(m.nom + ' : la prochaine proposition n’est pas après la dernière');
-          if (m.actif && !m.arrete) occ(m, S.auj).forEach(function (o) { if (o.date >= (m.depuis || '') && !S.cles[cleDe(m, o)] && !S.refus.some(function (r) { return r.cle === cleDe(m, o); })) bad.push(m.nom + ' : ' + o.periode + ' n’est ni proposée ni refusée'); });
+          if (m.actif && !m.arrete && !(S.passage && S.passage.interrompu)) occ(m, S.auj).forEach(function (o) { if (o.date >= (m.depuis || '') && !S.cles[cleDe(m, o)] && !S.refus.some(function (r) { return r.cle === cleDe(m, o); })) bad.push(m.nom + ' : ' + o.periode + ' n’est ni proposée ni refusée'); });
         });
         for (k in S.cles) if (S.cles[k] === 'PROPOSEE' && !S.props.some(function (o) { return o.cle === k; })) bad.push(k + ' : clé « proposée » sans écriture');
         S.refus.forEach(function (r) { if (r.type === 'clos' && statutMois(r.compta, r.date) !== 'CLOS') bad.push(r.cle + ' : refusée comme close alors que le mois est ouvert'); });
         /* idempotence : relancer le planificateur ne change rien */
-        var n0 = S.props.length, r0 = S.refus.length; planifier(); if (S.props.length !== n0 || S.refus.length !== r0) bad.push('le planificateur relancé a proposé une seconde fois');
+        if (S.passage && S.passage.interrompu) { var dues = 0; S.modeles.forEach(function (m) { if (m.actif && !m.arrete) occ(m, S.auj).forEach(function (o) { if (!S.cles[cleDe(m, o)] && o.date >= (m.depuis || '')) dues++; }); }); if (dues !== S.passage.restantes) bad.push('passage interrompu : ' + dues + ' échues non passées pour ' + S.passage.restantes + ' dites'); }
+        else { var n0 = S.props.length, r0 = S.refus.length, pa0 = S.passage; planifier(); S.passage = pa0; if (S.props.length !== n0 || S.refus.length !== r0) bad.push('le planificateur relancé a proposé une seconde fois'); }
         /* la lecture de l'assistant */
         D0.pieces.forEach(function (p0) { if (p0.lecture) CHAMPS.forEach(function (c) { var x = p0.lecture[c[0]]; if (x.c < 0 || x.c > 100) bad.push(p0.nom + ' : confiance hors de 0 à 100'); }); });
         S.pieces.forEach(function (p) {
@@ -44932,10 +45014,14 @@
           if (/\b[A-Z]{3,}(?:_[A-Z0-9]+)+\b/.test(tx)) bad.push('écran : un code est visible (' + (tx.match(/\b[A-Z]{3,}(?:_[A-Z0-9]+)+\b/) || [''])[0] + ')');
           if (/\bundefined\b|\bNaN\b|\[object|\bnull\b/.test(tx)) bad.push('écran : un texte vide ou illisible est visible');
           if (!droit()) [].forEach.call(root.querySelectorAll('[data-rec-droit="1"]'), function (x) { if (!x.disabled) bad.push('écran : un geste reste actif sans le droit : ' + x.getAttribute('data-rec-act')); });
-          if (!S.ia && root.querySelector('[data-rec-act="lire"]')) bad.push('écran : « Faire lire par l’assistant » est proposé sans l’assistant');
-          if (!S.ia && !root.querySelector('[data-rec-ia]')) bad.push('écran : l’assistant manque et l’écran ne le dit pas');
+          if (U.lot10 && !S.ia && root.querySelector('[data-rec-act="lire"]')) bad.push('écran : « Faire lire par l’assistant » est proposé sans l’assistant');
+          if (U.lot10 && !S.ia && !root.querySelector('[data-rec-ia]')) bad.push('écran : l’assistant manque et l’écran ne le dit pas');
           var bs = root.querySelectorAll('[data-rec-act="faire"], [data-rec-act="ajouter-faire"]'); if (bs.length !== suggeres(U.compta).length) bad.push('écran : ' + bs.length + ' gestes pour ' + suggeres(U.compta).length + ' suggestions');
-        } else if (root.querySelector('[data-rec-act]:not([data-rec-act="demander"])')) bad.push('module non ouvert : des gestes sont proposés');
+          if (!U.lot10 && root.querySelector('[data-rec-pieces], [data-rec-act="lire"]')) bad.push('écran : la partie « assistant » (lot 10) est montrée');
+          if (root.querySelector('[data-rec-compta], [data-rec-act="prevenir"], [data-rec-act="laisser"]')) bad.push('écran : un geste sans route est proposé');
+          [].forEach.call(root.querySelectorAll('[data-rec-modele]'), function (x) { var m = modele(x.getAttribute('data-rec-modele')); if (m && m.kind === 'fixe') m.lignes.forEach(function (l) { if (!libCompte(m.compta, l.compte)) bad.push(m.nom + ' : le compte ' + l.compte + ' n’a pas de libellé au plan'); }); });
+          S.modeles.forEach(function (m) { if (!/^\d{4}-\d{2}$/.test(m.debut) || (m.fin && !/^\d{4}-\d{2}$/.test(m.fin))) bad.push(m.nom + ' : début ou fin hors AAAA-MM'); if (!m.piece) bad.push(m.nom + ' : sans pièce'); });
+        } else if (root.querySelector('[data-rec-act]')) bad.push('module non ouvert : des gestes sont proposés');
         ['__lot8c159', '__lot8c160'].forEach(function (nm) { try { var v2 = window[nm] && window[nm].verifier(); if (v2 && v2.length) bad.push(nm + ' : ' + v2.join(' | ')); } catch (x2) { bad.push(nm + ' : ' + x2.message); } });
         return bad;
       }
@@ -44945,7 +45031,7 @@
         window.planDossier.retirerPar('fe172');    /* les comptes que ce geste a ajoutés sortent du plan unique avec lui */
         ECH = echeancier();
         S = { ouvert: true, auj: D0.auj, extra: [], nX: 0, modeles: [], cles: {}, hist: {}, props: [], refus: [], piste: [], nM: 2, ia: true, pieces: cp(D0.pieces).map(function (p) { p.statut = 'A_LIRE'; p.champs = null; p.attente = false; return p; }) };
-        U = { compta: 'kossi', msg: null, edit: null, conf: null, err: {}, errP: {}, sansDroit: false };
+        U = { compta: 'kossi', msg: null, edit: null, conf: null, err: {}, errP: {}, sansDroit: false, lot10: false, emp: null };
         D0.modeles.forEach(function (m) { var x = cp(m); x.actif = true; x.arrete = false; x.depuis = ''; S.modeles.push(x); histo(x); });
         planifier();
       }
@@ -44956,12 +45042,21 @@
         else {
           if (!S.ouvert && k !== 'ferme') S.ouvert = true;
           if (['ferme', 'sansdroit', 'avecdroit', 'collab', 'associe', 'ia-ok', 'ia-ko'].indexOf(k) < 0) remettre();
+          if (['lire1', 'lu', 'lu3', 'ia-ok', 'ia-ko'].indexOf(k) >= 0) U.lot10 = true;
           if (k === 'sans') { aucune(); }
           else if (k === 'avance') { S.auj = '2026-12-05'; n = planifier(); U.msg = 'Le planificateur a tourné le 05/12/2026 : ' + (n ? pl(n, 'nouvelle proposition', 'nouvelles propositions') : 'rien de nouveau') + '.'; }
           else if (k === 'reprise') { S.auj = '2026-12-05'; planifier(); var a = S.props.length; planifier(); planifier(); U.msg = 'Le planificateur a redémarré deux fois : ' + (S.props.length === a ? 'aucune écriture de plus, une seule proposition par période.' : 'ANOMALIE'); }
           else if (k === 'clos') {
-            var m = cp(D0.modeles[0]); m.id = 'R-3'; m.nom = 'Loyer entrepôt (rattrapé depuis juin)'; m.tiers = 'M. AMEGAN'; m.debut = '2026-06-02'; m.histo = []; m.sid = 'S-ENT'; m.actif = true; m.arrete = false; m.depuis = ''; m.origine = 'Faite depuis le loyer de mars, à partir de juin'; S.modeles.push(m); S.nM = 3; planifier();
+            var m = cp(D0.rattrapage); m.actif = true; m.arrete = false; m.depuis = ''; m.par = qui(); m.le = S.auj; S.modeles.push(m); S.nM = 3; planifier();
+            U.msg = 'C’est fait : « ' + m.nom + ' » revient chaque mois depuis juin. Juin et juillet sont clos : refusés et nommés ci-dessous ; août à novembre sont au brouillard.';
           }
+          else if (k === 'interrompu') { S.auj = '2026-12-05'; planifier(1); }
+          else if (k === 'emp-vide') { U.emp = { v: empVide(), err: null, manque: [] }; }
+          else if (k === 'emp-incoherent') { U.emp = { v: empDemo(), err: null, manque: [] }; U.emp.v.mensualite = '200000'; creerEmprunt(); }
+          else if (k === 'emp-compte') { U.emp = { v: empDemo(), err: null, manque: [] }; U.emp.v.ci = '6715'; creerEmprunt(); }
+          else if (k === 'emp-pret') { U.emp = { v: empDemo(), err: null, manque: [] }; }
+          else if (k === 'emp-fait') { U.emp = { v: empDemo(), err: null, manque: [] }; creerEmprunt(); }
+          else if (k === 'passees') { U.ouvrePassees = true; }
           else if (k === 'lu' || k === 'lu3') { S.pieces.forEach(function (p) { lire(p.id); }); }
           else if (k === 'lire1') { lire('L-1'); }
           else if (k === 'ia-ok') S.ia = true;

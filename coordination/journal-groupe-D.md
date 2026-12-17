@@ -57,6 +57,14 @@
   (`COMPTE_D_UNE_AUTRE_FAMILLE`). Fiche `frontend-stories/FE-171.md`, « Livraison en cours ». Suivante : FE-172
   « récurrentes ». Reprise : `.reprise-groupe-D/etat-FE-171.md`.
 
+- **FE-172 « récurrentes »** (voie écrans n° 5, 5 pts) 🚧 — 17/12 : maquette alignée sur le contrat servi de STORY-1206
+  (D-172-1 → 9 : plus de suggestions ni de bascule, une écriture passée ou l'échéance d'un emprunt saisie depuis le
+  tableau de la banque, pièce citée, mois en `AAAA-MM`, plus de « Laisser », passage interrompu relancé ; partie
+  « assistant » derrière les bancs « Lot 10 ») ; PR de docs `docs-fe172`, captures `cap172`, attend le feu vert ;
+  Q-D-69, Q-D-70 au PO. Comptabilité inchangée. Front `fe-172` ensuite ; Docker après « FE-172 : à toi pour Docker ».
+  Fiche `frontend-stories/FE-172.md`, « Livraison en cours ». Suivante : FE-176 et FE-177. Reprise :
+  `.reprise-groupe-D/etat-FE-172.md`.
+
 ### Lot 8 (archivé le 16/12) — voir `journal-groupe-D-archives.md`, « Lot 8 (archivé le 16/12) »
 
 - **25/26 stories livrées** ; clôture du 09/12 (PR de docs #1404). **1207** attend EPIC-250 et 255 de Dev A : au lot 10.
@@ -736,6 +744,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     - **Recettes** : `scripts/recette/1068` → `1071` (piles `grp-d`, pilotes Python, mutations).
 
 ## Demandes aux autres groupes
+- **→ A (2026-12-17, FE-172) : deux points du plan unique d'Ets Kossi** (`prototypes/exemples/generer-plan-dossier.py`) :
+  (1) le compte propre `622300` « Loyer boutique Bè » est rangé sous `6223` « Locations de matériels et outillages » ; un
+  loyer de boutique va sous `6222` « Locations de bâtiments » (employé par FE-149, 150, 169, 170, 171, 172) ; (2) `401`
+  « Fournisseurs » et `4452` « État, TVA récupérable sur achats » diffèrent du plan publié (« Fournisseurs, dettes en
+  compte », « T.V.A. récupérable sur achats » ; 4452 est repris par `comptes-de-facturation@1`). Ouverte, non bloquante.
 - **→ B (2026-12-17, STORY-1282, poste 2)** : **déclarer au catalogue (1248) la capacité d'automatisation** du module
   `automatisations` (`{ secteur: 'cabinet', code: 'arbitrage', majeure: 1 }`, `SYNC`, `droitRequis`
   `automatisations:mandat:consulter`, aucune donnée d'entrée) : sans elle le port rend `CAPACITE_NON_DECLAREE` et les
@@ -1684,6 +1697,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   seul** sur chacun (squash et commit de fusion encore permis), comme sur `reseau-service`.
 
 ## ⚠ Communs
+- **ANNONCÉ (2026-12-17, FE-172, avant la fusion de la maquette)** — `prototypes/exemples/generer-plan-dossier.py` et le bloc
+  `#planDossierData` du prototype (plan unique d'Ets Kossi, A) : `162` « Emprunts et dettes auprès des établissements de
+  crédit » et `671` « Intérêts des emprunts » (libellés du plan publié syscohada-revise@2.5) passent au plan de départ
+  d'Ets Kossi (69 comptes) et sortent de `absentsDeDepart` : ils étaient « ajoutés par un geste » de FE-172, que le
+  serveur ne sert pas (un compte propre est une subdivision d'une racine publiée). Aucun autre écran ne les employait.
 - **ANNONCÉ (2026-12-17, FE-171, avant la fusion)** — `prospera-frontend-expert-comptable`, branche `fe-171` :
   `src/features/atelier/components/atelier-nav.tsx` (onglet « Brouillard » après « Factures »), `src/i18n/messages/fr.json`
   (`atelier.nav.brouillard`). Ajouts seulement ; le reste dans `src/features/automatisation` (dossier de D) et la page
@@ -2645,6 +2663,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Questions à l'utilisateur ou au PO
+- **Q-D-69 (2026-12-17, FE-172) — défaut retenu, au PO** : un emprunt renégocié ne se modifie pas à l'écran (le `PATCH`
+  des termes n'est pas employé) : on arrête le modèle et on fait revenir l'échéance du nouveau tableau de la banque.
+- **Q-D-70 (2026-12-17, FE-172) — défaut retenu, au PO** : « Faire revenir une écriture déjà passée » propose les quatre
+  achats les plus récents du dossier (jusqu'à aujourd'hui), sans recherche ; le même geste viendra sur une ligne du
+  Brouillard après la fusion de FE-171. Fiche `frontend-stories/FE-172.md`, D-172-2 et D-172-6.
 - **Q-1282-1 → Q-1282-5 (2026-12-17, STORY-1282, poste 2) — défauts retenus, à confirmer par le PO** : Q-1282-1 un élément
   non décidé expire à 30 jours ; Q-1282-2 une échéance manquée de plus de 24 h est journalisée, jamais rattrapée ;
   Q-1282-3 signal des 90 % sur au moins 20 décisions en 30 jours ; Q-1282-4 accepter un élément le transmet à l'exécutant
