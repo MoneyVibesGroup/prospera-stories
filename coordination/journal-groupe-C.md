@@ -4,6 +4,10 @@
 
 ## État
 
+- 🖥 **poste 2 : STORY-1285 réservée (17/12), codée après 1282** : la lettre adaptée pour un client, `prospera-cabinet-service`.
+- 🖥 **poste 2 : STORY-1286 réservée (17/12), codée après 1285** : le modèle de base 2027.1 à variantes, `prospera-cabinet-service`.
+  Réservées par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne les prend**. Elles
+  reviendront marquées `code` (PR non fusionnées) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1262 — **code** : bilan PR #231 (`MNV-1262`, tête `741c189`, base `dev`, non fusionnée), à intégrer par le poste 1.
   SYCEBNL : budget par exercice et par ligne (versions append-only), engagements, tableau d'exécution budgétaire,
   `prospera-bilan-service (module ebnl)`. **Reste à prouver sur le poste 1** : `docker compose up` (câblage de

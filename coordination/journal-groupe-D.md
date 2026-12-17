@@ -5,6 +5,9 @@
 
 ## État
 
+- 🖥 **poste 2 : STORY-1282 réservée (17/12), codée après 1281** : automatisations par règles planifiées, file d'arbitrage bornée, journal (EPIC-254), après 1281, `prospera-ia-service (src/modules/automatisations, après 1281)`.
+  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
+  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 **poste 2 : STORY-1281 en cours (17/12)** : agents sous mandat : types d'action, mandat borné, plafond, interrupteur (EPIC-254), `prospera-ia-service (src/modules/automatisations)`.
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
   reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.

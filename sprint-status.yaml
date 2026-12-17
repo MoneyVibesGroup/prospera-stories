@@ -293,21 +293,34 @@ reserved_ranges:
       dans perms[] (catalog:read, referentiel-social:publier) ; → B le droit dans auth et le relais du BFF admin-panel.
       Débloque AP-53 (A) et le cas « cadre avec heures supplémentaires » de 1092 dès la publication de la durée légale.
       Livrée le 2026-12-15 : paie PR #4 → dev 5f66f52 (preuves locales, sans CI GitHub ; e2e MongoDB réel joué).
+  - range: "STORY-1282"
+    status: "in-progress"
+    owner: "Groupe D, lot 10 n° 13 (EPIC-254, 8 pts) — automatisations par règles planifiées, file d'arbitrage bornée, journal ; prospera-ia-service, src/modules/automatisations ; après 1281"
+    source_doc: "prospera-stories/stories/STORY-1282.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-17 par le poste 2, codée sans Docker, rendue en `code`
+      (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du poste 1 ne la prend.
+      Fiche à écrire juste avant le code.
   - range: "STORY-1285"
-    status: "à planifier, lot 10"
+    status: "in-progress"
     owner: "Groupe C, lot 10 (EPIC-268, 8 pts, P5) — la lettre adaptée pour un client : les clauses d'une mission ajoutées, retirées ou réécrites sans toucher au modèle du cabinet (prospera-cabinet-service, missions) ; segment verrouillé, motif requis pour une clause obligatoire, aucune marque dans le PDF, avenant à confirmer clause par clause"
     source_doc: "prospera-stories/stories/STORY-1285.md"
     reserved_on: "2026-12-16"
     note: >-
       Fiche écrite avant le code le 2026-12-16, demande de D (recherche-lettre-de-mission-2026-12-16.md § 5.3) ;
       arbitrages du PO du 16/12 (Fable, § 9). Débloque FE-144 amendée (étape « Lettre »).
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-17 par le poste 2, codée sans Docker, rendue en
+      `code` (PR non fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend.
   - range: "STORY-1286"
-    status: "à planifier, lot 10"
+    status: "in-progress"
     owner: "Groupe C, lot 10 (EPIC-268, 5 pts, P5) — le modèle de base 2027.1 à variantes par famille de mission (tenue et présentation, social, fiscal, conseil), annexes A et B, clause mandat-registre-donateurs des EBNL (prospera-cabinet-service) ; livrée AVANT la publication de la 2027.1, publication après relecture par un expert-comptable inscrit"
     source_doc: "prospera-stories/stories/STORY-1286.md"
     reserved_on: "2026-12-16"
     note: >-
       Fiche écrite avant le code le 2026-12-16 (choix 5 de Fable : une story à part). Dépend de 1266 et 1285.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-17 par le poste 2 après 1285, codée sans Docker, rendue en
+      `code` (PR non fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend.
   - range: "STORY-1287"
     status: "ready-for-dev"
     owner: "Groupe D, hors plan du lot 9 (EPIC-281, 8 pts) — PaddleOCR dans document-service : sidecar Python (PP-OCR, fr, processeur) dans ocr-paddle/, PaddleOcrProvider choisi par OCR_PROVIDER (Tesseract par défaut et en repli, cause notée), lignes et mots avec zones pour les citations, orientation des photos, mesure comparative Tesseract / PaddleOCR (prospera-ocr-service)"
@@ -530,6 +543,15 @@ reserved_ranges:
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
       (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du poste 1 ne la prend.
+      Fiche à écrire juste avant le code.
+  - range: "STORY-1273"
+    status: "in-progress"
+    owner: "Groupe B, lot 10 n° 17 (EPIC-249, 8 pts) — score de santé du dossier client : note expliquée, variables fermées, jamais bloquant ; prospera-ia-service (module propre)"
+    source_doc: "prospera-stories/stories/STORY-1273.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-17 par le poste 2, codée sans Docker, rendue en `code`
+      (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
       Fiche à écrire juste avant le code.
   - range: "STORY-1279"
     status: "in-progress"
