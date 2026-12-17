@@ -197,3 +197,17 @@ GitHub) » sur la PR.
 - **Preuves** : voir le commentaire « Preuves locales (sans CI GitHub) » de #225. Elles couvrent :
   - le lint, `tsc`, le build, les suites unitaires et e2e ;
   - les repères MongoDB (`mongo:7`, sous verrou), 15/15.
+
+## Suite du 16/12 (arbitrage de Fable sur Q-PO-1234-1 → 6)
+
+- **Q-PO-1234-1, 2, 4, 5 et 6 : CONFIRMÉES** (défauts livrés).
+- **Q-PO-1234-3 : CHANGÉE sur un point**, livrée par bilan-service #229, `dev` `e465088`. Dès qu'un compte de fonds de
+  l'État ou d'autres financeurs (`163`, `463`, `4693`, `164`, `464`, `4694`) a bougé (solde N ≠ solde N-1), `FA`, `FC`
+  et `FD` passent en `ESTIME`, avec un motif. La raison : tout le `702` et le `792` vont en `FA`, y compris la
+  consommation des fonds de l'État ou d'autres financeurs. Par exemple, l'État verse 100 en `463` et 60 sont consommés :
+  le tableau affiche `FC` = 40 et `FA` = 60 au lieu de 100 et 0. Seul le total est exact, donc `GR` reste `CALCULE`.
+  Dans la réconciliation, `B` et `D` héritent de l'estimation. `G` couvre `FA`, `FC` et `FD` : elle reste calculée, sauf
+  une autre cause. **Contrat inchangé** (`statut` et `motif` existaient). Le test : `etats-sycebnl-projets.spec.ts`,
+  « Suite du 16/12 (Q-PO-1234-3 CHANGÉE) ».
+- À faire relire par l'expert : `C` lit tout le `77` hors `779` (donc aussi `773` et `776`) sous « intérêts reçus », sans
+  effet sur `G` ; `FT` = `4091`/`4093` ; le `20` en `FD`. Le paquet `etats-sycebnl-projets@1.0` reste une « amorce ».

@@ -42,6 +42,13 @@
   `docker compose up` du service, l'e2e MongoDB réel (test « STORY-1169 », écrit non joué), l'OpenAPI, puis comparer au
   premier modèle réel de `compte.cnss.tg` (Q-PO-1169-1). Fiche `stories/STORY-1169.md` (« Livraison (poste 2) »). **→ B**
   ouverte : recopie de `paie` 0.4.0. Suivi : `coordination/journal-poste-2.md`.
+- **Lot bilan, suite du 16/12 (choix de Fable, provisoires) — code livré : bilan-service #229 → `dev` `e465088`.**
+  Art. 6 : avertissement non bloquant `systemeEbnl.avertissements[]` (N + N-1 au-delà de 30 M sans bascule) ; pied de
+  l'export du registre des donateurs, mot pour mot (PDF, XLSX) ; signature du registre **par le cabinet, sur mandat**
+  (`mode: SUR_MANDAT`, `mandat { date, piece }`, 422 sans eux ; « ⚠ Contrats ») ; Q-PO-1234-3 changée (FA, FC, FD
+  `ESTIME` quand un compte de l'État ou d'autres financeurs bouge). Fiches `STORY-1235.md` (D-1235-3 corrigée, « Suite du
+  16/12 ») et `STORY-1234.md` (« Suite du 16/12 »). **En attente** : `syscohada-revise@2.7` (← B, D-1142-8 : 2393 en AK),
+  après la fusion de la 2.6 de A (nouvelle PR bilan qui remplace #224).
 - **STORY-1234 (lot 9 n° 12, EPIC-284, 8 pts) — DONE le 16/12** : les projets de développement sous SYCEBNL
   (art. 4) : tableau emplois-ressources et réconciliation de trésorerie reconstitués des balances, bilan et compte
   d'exploitation du JO (p. 401-402, tables p. 430-431), 26 notes ; paquet d'états `etats-sycebnl-projets@1.0`. Fiche
@@ -775,7 +782,7 @@ seulement.
   « Lettre » et du registre des donateurs signé sur mandat (pied de l'export) au prototype cumulatif, Artifact à
   republier après revue des captures.
 
-- **← B (16/12, arbitrage Fable de D-1142-8) : table de passage SYSCOHADA, 2393 en AK avec 233, dans `syscohada-revise@2.6`** (la 2.5 est publiée, STORY-1227) ; 2394 et 2395 à vérifier sur le tableau de correspondance ; 687 hors texte en RN. Prise par C après les fusions de 1233 et 1234.
+- **← B (16/12, arbitrage Fable de D-1142-8) : table de passage SYSCOHADA, 2393 en AK avec 233, dans `syscohada-revise@2.6`** (la 2.5 est publiée, STORY-1227) ; 2394 et 2395 à vérifier sur le tableau de correspondance ; 687 hors texte en RN. Prise par C après les fusions de 1233 et 1234. **17/12 : en attente de A** : la 2.7 part de la 2.6 de A (nouvelle PR bilan qui remplace #224 ; balance #213 fusionnée) ; elle sera faite après sa fusion.
 
 - **← A (15/12, STORY-1231, cliché dossier du front) — servie** (`prospera-frontend-expert-comptable` #98, `dev`
   `e2da40e`) : cliché `dossier` recopié depuis dossier-service `dev` `f90100f` (EBNL, `familleEbnl`, cinq formes,
@@ -905,6 +912,16 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-17, lot bilan (suite du 16/12 de STORY-1235 et 1233, choix de Fable) — `bilan-service`, annoncé avant la fusion.**
+  **Rupture** sur `POST /api/v1/dossiers/{dossierId}/ebnl/registre-donateurs/{numero}/signature` : le corps exige en plus
+  `mode` (`SUR_MANDAT`, seul accepté en 1.0 ; `DIRECTE` → `422 MODE_DE_SIGNATURE_NON_OUVERT`) et `mandat` { `date`
+  `AAAA-MM-JJ`, `piece` } ; sans eux ou incomplets → `422 SIGNATURE_SUR_MANDAT_REQUISE` (`details.manquants`) ; mandat
+  daté après le jour de la signature → `422 MANDAT_POSTERIEUR_A_LA_SIGNATURE`. Ils entrent dans l'empreinte canonique ;
+  `signeParUserId` reste l'utilisateur du cabinet. **Additifs** : `signature.mode` et `signature.mandat` (`null` pour une
+  signature d'avant le 16/12), `signature.mention` (« signé par le cabinet pour le compte de <nom>, <qualité>, sur mandat
+  du <date> ») ; `LiasseDto.systemeEbnl.avertissements[]` (`{ code: CUMUL_DEUX_EXERCICES_AU_DELA_DU_SEUIL, message }`,
+  non bloquant) ; pied mot pour mot de l'export du registre. **→ A (FE-180 / FE-189, portés par C)** : l'écran de
+  signature envoie `mode` et `mandat`, affiche `mention` et les avertissements de l'art. 6.
 - **2026-12-17, STORY-1262 (lot 10 n° 35, EPIC-284, poste 2) — `bilan-service`, module `ebnl`, annoncé AVANT le code.**
   **Six routes neuves** sous `/api/v1/dossiers/{dossierId}/ebnl` : `GET|PUT /budgets/{exercice}` (lignes `{ code, libelle,
   comptes, montant }`, version, `modifiePar`), `GET|POST /engagements?exercice=` et `PATCH|DELETE /engagements/{id}`
@@ -1155,6 +1172,11 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **✅ 2026-12-17 — Arbitrages de Fable appliqués (lot bilan)** : Q-PO-1234-1, 2, 4, 5, 6 **CONFIRMÉES** ; **Q-PO-1234-3
+  CHANGÉE** (FA, FC, FD `ESTIME` dès qu'un des comptes 163, 463, 4693, 164, 464, 4694 bouge ; GR reste calculé ; B et D de
+  la réconciliation héritent), livrée par bilan-service #229. Points 5 à 7 des valeurs de départ (art. 6, pied du
+  registre, signature sur mandat) livrés au même SHA. Reste à l'utilisateur : la validation juridique du mandat et son
+  modèle ; la relecture par l'expert de la table emplois-ressources (`C` = 77 hors 779, `FT`, le 20 en `FD`).
 - **❓ 2026-12-17 — STORY-1262 : budget et exécution budgétaire SYCEBNL (poste 2).** **Choix par défaut appliqués** (fiche
   `stories/STORY-1262.md`) : **Q-PO-1262-1** — l'exécution est une route à part, pas un champ de la liasse (cycle de modules ;
   défaut : route) ; **Q-PO-1262-2** — décaissement lu des soldes (classe 2 par variation, classes 6 et 8 par solde N), pas
