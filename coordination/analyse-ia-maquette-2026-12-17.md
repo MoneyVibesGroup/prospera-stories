@@ -1,119 +1,211 @@
-# À quel niveau une IA sert dans Prospera : analyse de la maquette (17/12/2026)
+# À quel niveau une IA sert dans Prospera : analyse de la maquette (17/12/2026, relue le même jour)
 
 **Demande de l'utilisateur (17/12)** : « Analyse profondément la maquette et dis-moi à quel niveau une IA sera utile. »
+**Relecture du 17/12, après sa lecture de la première version (#1541)** : « il y a beaucoup que tu n'as pas pris en compte ». Il cite :
+- remplir les classeurs ;
+- les prévisions ;
+- l'analyse et le rapport au dirigeant ;
+- la recherche des anciennes factures aux archives ;
+- le conseil fiscal, que l'IA traitera avec un RAG, de façon professionnelle.
+
 **Auteur** : groupe D, sous-session d'analyse. Aucun code écrit ; aucune maquette dessinée.
-**Ce qui a été lu** :
-- la maquette `prototypes/prospera-prototype.html` (`origin/main` `f8f25dd`, 51 913 lignes), lue par extraits : 23 pages, 21 onglets de l'Atelier, 10 onglets de la fiche dossier, 10 panneaux du Bilan, 14 sections de « Impôts et taxes » ;
-- les fiches FE-041, 043, 149, 150, 170, 181, 182, 190 → 193 ;
-- les stories 1097, 1247, 1249, 1279, 1280 et le plan du lot 9 (`PLAN-LOT-9-2026-12-08.md`, lignes 246 → 277) ;
+
+**Note sœur** : `coordination/socle-documents-et-lots-2026-12-17.md` (la chaîne de lecture des pièces en six étapes, STORY-1287 PaddleOCR). Les deux notes s'accordent. Le propriétaire de l'enregistrement des corrections est `document-service`, sur l'instance.
+
+## Ce qui a été relu
+
+**Environ 100 écrans et vues**, dans la maquette `prototypes/prospera-prototype.html` (`origin/main` `561a719`, 51 913 lignes, lue par extraits) :
+- 23 pages ;
+- 20 onglets de l'Atelier ;
+- 10 onglets de la fiche dossier ;
+- 10 panneaux du Bilan ;
+- 14 sections de « Impôts et taxes » ;
+- environ 23 vues rendues par le script : connexion, double authentification, téléphone du dirigeant, ventes de la PME, parrainage, administration, SYCEBNL, lot 9.
+
+Lus aussi :
+- les fiches FE-041, 043, 096, 143, 149, 150, 164, 165, 170, 181 → 193 ;
+- les stories 1097, 1109, 1111, 1164, 1247, 1249, 1279, 1280 ;
+- le plan du lot 9 ;
 - la spine de l'IA commune (AD-24, 25, 26, 43) ;
-- `prospera-ia-service` (`580111e`), `prospera-apprentissage-service` (`56ac5d8`), `document-service` (OCR) et `prospera-comptabilite-service` (factures) ;
-- le corpus `referentiels/corpus-complet-cgi-lpf-togo.json`.
+- dans le code : `prospera-ia-service`, `prospera-apprentissage-service`, `document-service` (OCR, index de recherche de la GED, STORY-1122) et `prospera-comptabilite-service` (factures) ;
+- le corpus CGI et LPF.
 
-**Note sœur, du même jour** : `coordination/socle-documents-et-lots-2026-12-17.md`, avec **STORY-1287** (PaddleOCR dans `document-service`, ready-for-dev).
-- Le socle trace la chaîne de lecture des pièces en six étapes.
-- La présente note la replace parmi tous les écrans de la maquette.
-- Les deux notes s'accordent. Le propriétaire de l'enregistrement des corrections est celui du socle : `document-service`, sur l'instance.
+**Les vues que la première version n'avait pas couvertes, ou trop vite** :
+- **Classeurs** :
+  - le classeur de dépôt de la DSF (FE-096 : 92 feuilles, dont 36 non prises en charge) ;
+  - les feuilles de justification, le programme de travail, la grille de contrôle interne et la lettre de recommandations de la révision (FE-164, STORY-1160 → 1162) ;
+  - les six documents du dossier de crédit et leurs blocs « à compléter » (STORY-1109).
+- **Prévisions** :
+  - les hypothèses et la projection (FE-035, FE-036) ;
+  - les aides à la décision (STORY-1111) ;
+  - la trésorerie mensuelle du projet (1110) ;
+  - le budget et l'exécution budgétaire, les états par bailleur et les contributions en nature des associations et projets (SYCEBNL, FE-189) ;
+  - le registre des donateurs (FE-188).
+- **Analyse et rapport au dirigeant** :
+  - le reporting du mois (FE-165, STORY-1164) ;
+  - l'analyse financière (FE-141) ;
+  - le bilan en langage clair (1254, livré par le poste 2 le 17/12, en intégration) ;
+  - l'impact d'une mesure et ses courriers (1253) ;
+  - les repères de secteur NAEMA (FE-183) ;
+  - la rentabilité du cabinet (FE-174) ;
+  - le tableau de bord d'accueil.
+- **Archives** : la **recherche** de FE-143 (« retrouver en moins de trois gestes », FR-9) et l'index aveugle de `document-service` (STORY-1122).
+- **Fiscal** :
+  - le résultat fiscal, réintégrations et déductions par code de la DSF (FE-050) ;
+  - les déficits (FE-117) ;
+  - le statut du paquet et sa garantie (FE-102 amendée) ;
+  - les implantations et la base de rémunération (FE-113, FE-114).
+- **Côté PME** :
+  - l'espace du dirigeant sur son téléphone (FE-168) ;
+  - les devis, proformas et factures de la PME (FE-176) ;
+  - les factures récurrentes et les relances d'impayés (FE-177).
+- **Le reste** :
+  - immobilisations et amortissements (FE-097, FE-098), inventaire (FE-084) ;
+  - notes annexes publiées (FE-092), contrôles de la liasse (FE-078) ;
+  - plan comptable propre (FE-148), tenue de l'exercice (FE-158), axes (FE-146) ;
+  - profil de la société (FE-040), portefeuille et création de dossier (FE-D00, FE-D01), fil d'activité (FE-068) ;
+  - double authentification (FE-166), rôles (FE-115), parrainage (FE-178), administration (PRA-08, PRA-09).
 
-## Le verdict
+## Le verdict (revu)
 
-1. **L'IA rapporte d'abord à la saisie** : lire la pièce, puis proposer le compte. C'est 60 à 70 % du temps d'un collaborateur de cabinet sur un dossier de PME. Tout le reste vient loin derrière.
-2. **La moitié des écrans n'a besoin d'aucune IA.** Une règle, un calcul du paquet fiscal ou un gabarit suffisent : TVA, liquidation, liasse, paie, CNSS, échéances, clôture, temps, facturation. Y mettre un modèle de langage ajoute du risque sans rien gagner.
-3. **Le socle est déjà en place.** La maquette porte déjà le dépôt de factures en lot, la relecture à côté de l'image et les corrections (FE-149 et FE-150, livrées), ainsi que la provenance « Règle / IA / article » sur chaque proposition (FE-181, FE-191). Il manque surtout trois choses :
-   - un **meilleur moteur de lecture** : Tesseract aujourd'hui ;
-   - l'**enregistrement champ par champ des corrections** ;
-   - une **boîte de dépôt du cabinet, multi-dossiers et par mois**.
-4. **Le conseil fiscal est l'usage le plus risqué.** Il ne doit venir qu'après le corpus versionné (STORY-1249), sous trois conditions : citation vérifiée mot pour mot, aucun chiffre produit par le modèle, visa de l'expert-comptable.
+1. **La saisie reste le premier gisement.** Lire la pièce, puis proposer le compte : c'est 60 à 70 % du temps d'un collaborateur sur un dossier de PME.
+2. **Remplir les classeurs vient juste après**, et la première version l'avait manqué.
+   - Le classeur de dépôt de la DSF a 92 feuilles : 36 ne sont pas prises en charge, 27 se saisissent et 4 se recopient à la main.
+   - Il faut y ajouter les feuilles de révision et les documents du dossier de crédit.
+   - Les trois quarts de ce remplissage relèvent de **règles d'agrégation** sur des données que Prospera a déjà. Le reste, de l'**extraction** des pièces et d'une **rédaction sourcée**.
+3. **Le conseil fiscal devient un usage de premier plan, sous la forme d'un assistant RAG professionnel (§4).**
+   - Il repose sur un corpus validé et daté, des citations vérifiées mot pour mot, des refus quand la source manque et le visa de l'expert-comptable.
+   - Il **explique, repère et prépare**. Le **moteur fiscal calcule**.
+   - Il n'est plus classé « dangereux » : il est encadré.
+4. **Le rapport au dirigeant et l'analyse** sont un usage naturel de la rédaction sourcée. Les chiffres viennent des états, les phrases citent leur poste (1254, 1164, FE-141). Un écran manque : le rapport de gestion annuel.
+5. **La recherche aux archives est utile si elle est bien faite (§5).**
+   - La requête en langage naturel est traduite en filtres visibles.
+   - La recherche porte sur les champs extraits et sur le texte lu, **sans jamais sortir du droit d'accès** ni de l'index chiffré du cabinet.
+6. **Les prévisions ont surtout besoin de statistiques simples**, pas d'un modèle de langage : saisonnalité, délais de paiement des clients, repères de secteur. Le langage ne sert qu'au récit du plan d'affaires.
+7. **Restent sans IA** :
+   - le **calcul** de la TVA, de l'impôt et de la liasse, au moteur fiscal ;
+   - la paie et la CNSS, au calcul réglementaire ;
+   - la clôture, le temps, la facturation et la double authentification.
 
 ---
 
 ## 1. Le tableau principal, geste par geste
 
 Légende :
-- **Technique** : *Règle* (code déterministe, paquet, gabarit) ; *OCR* (lecture de caractères et extraction de champs) ; *Recherche* (recherche floue ou sémantique, RAG) ; *Classeur* (petit modèle d'apprentissage classique sur données tabulaires ou texte court) ; *LLM* (modèle de langage) ; *Vision* (modèle d'image et de langage).
+- **Technique** : *Règle* (code déterministe, paquet, gabarit) ; *OCR* (lecture de caractères et extraction de champs) ; *Recherche* (recherche floue ou sémantique) ; *RAG* (recherche dans un corpus, puis réponse citée) ; *Stat.* (statistique simple : moyenne saisonnière, délai moyen) ; *Classeur* (petit modèle d'apprentissage classique) ; *LLM* (modèle de langage) ; *Vision* (modèle d'image et de langage).
 - **Priorité** : P1 = dans la 1.0 ; P2 = après le socle ; P3 = plus tard ; « — » = pas d'IA.
+- La marque **(revu)** signale une ligne changée par la relecture.
 
 ### 1.1 Saisie, pièces, OCR
 
 | Écran ou geste | Le comptable aujourd'hui | Ce que l'IA ferait | Technique suffisante | Gain estimé | Risque | Ce qui existe | Prio. |
 |---|---|---|---|---|---|---|---|
-| **Déposer un lot de factures** (Atelier › Factures, `atl-tab=factures`, FE-149) | Tape tiers, date, numéro, HT, TVA et TTC pour chaque facture | Lire les champs, contrôler HT + TVA = TTC, repérer le doublon | **OCR + règles d'extraction** (NIF, totaux, taux). Tesseract aujourd'hui ; **PaddleOCR** (PP-OCRv4 et PP-Structure pour les tableaux) bien meilleur sur les photos et les tickets, sur processeur seul | Fort : 2 à 4 min par facture → 20 à 40 s de relecture | Fiscal : TVA déduite à tort, date hors exercice. Données personnelles : faibles (factures d'entreprises) | STORY-1097, FE-149/150 livrées ; `OcrProvider` abstrait dans `document-service` (Tesseract) ; **STORY-1287** (PaddleOCR, ready-for-dev) ; signaux `ECART_HT_TVA_TTC`, `DOUBLON_PROBABLE`, `TVA_ABSENTE` | **P1** (changer de moteur) |
-| **Relire une pièce à côté de son image** (FE-149, vue « Relecture ») | Compare l'image et les valeurs, corrige | Montrer la **confiance par champ** et surligner la zone lue sur l'image | OCR (boîtes englobantes : `extractDetailed` existe déjà pour les statuts) | Moyen : l'œil va droit au champ douteux | Aucun de plus | Image à côté et valeurs modifiables : livrées. Zone surlignée : absente | P1 |
-| **Pièce que l'OCR ne lit pas** (FE-172 « assistant », STORY-1207 / 1271) | Saisie à la main… qui n'est **pas** dans le contrat de FE-149 (« la saisie à la main d'une pièce illisible » est absente) | Un modèle de vision lit la pièce, avec une confiance par champ | **Vision** : Qwen2.5-VL 3B/7B ; olmOCR pour les PDF denses. Voir §6 | Moyen : 10 à 20 % des pièces (photos floues, manuscrites) | Élevé : un chiffre inventé passe pour lu. Garde : cohérence HT/TVA/TTC obligatoire, jamais « prête » sans relecture | 1271 (B) et 1207 (D) au lot 10 ; rien de codé | P1 au plan ; **P2 conseillé** (poste sans carte graphique) |
-| **Vente : choisir le client** (D-1097-3 : l'OCR ne lit que l'émetteur) | Choisit le client dans la liste | Rapprocher le nom ou le NIF lu des tiers du dossier | **Recherche floue** (trigrammes, NIF exact) | Faible à moyen | Faible | Rien | P2 |
-| **Choisir le compte d'une ligne** (Brouillard, FE-191, STORY-1279) | Choisit le compte 6xx ou 7xx, la TVA, l'axe | Proposer compte, TVA et axe avec la provenance | Dans l'ordre : **règles d'affectation** (FE-170) → **mémoire des choix** (FE-150) → lexique N0 (1279) → plus tard un **classeur** entraîné sur les corrections | Fort sur le volume : la plupart des lignes reviennent chaque mois | Fiscal moyen : charge non déductible, TVA non récupérable | FE-170 et FE-150 livrées ; 1279 = lexique N0, capacité **fermée** jusqu'à 1248 | **P1** règles ; P3 classeur |
-| **Écritures proposées des flux** (FE-159) | Rien : la vente, l'encaissement, la paie et les dotations produisent l'écriture | — | **Règle** (schéma d'écriture) | — | — | STORY-1143 → 1146 | — |
-| **Écritures récurrentes** (FE-172) | Repère le loyer ou l'abonnement qui revient | Détecter la répétition | **Règle** : même tiers, montant voisin, période | Faible | Faible | STORY-1206 | — |
-| **Actions en masse, lot « prêtes »** (FE-171) | Coche et valide | — : « prête » repose sur des critères factuels, jamais sur la confiance | Règle | — | — | STORY-1205 | — |
-| **Cahiers : photo d'un cahier tenu à la main** (FE-043/044, STORY-084) | Le commerçant photographie le cahier ; le cabinet relit | Lire l'écriture manuscrite et le montant ; proposer le poste de dépense (aucun aujourd'hui, par choix) | OCR manuscrit : Tesseract est faible ici, **PaddleOCR** moyen, **Vision** bon. Poste : **classeur** sur le libellé | Fort pour la clientèle informelle | Élevé : document opposable ; un poste « au hasard » est interdit (FE-044) | Dépôt OCR livré (084) ; relecture « l'image en face du chiffre » livrée | P2 |
-| **Caisse et mobile money** (FE-162) | Saisit les captures et les SMS TMoney et Flooz | Lire capture et SMS : montant, référence, date, correspondant | **Règle** : expressions régulières sur le format fixe des SMS. OCR pour les captures | Moyen | Données personnelles : numéros de téléphone | Rien de lu ; « la preuve reste la capture ou le SMS » | P2 |
-| **Importer des écritures** (FE-169) ; **profils d'import de balance** (FE-048) | Dépose un fichier | Reconnaître les colonnes | **Règle** (titres de colonnes, profil) | — | — | Livré ou en cours | — |
-| **Rattacher un compte inconnu d'une balance importée** (STORY-1250) | Choisit le compte du plan SYSCOHADA | Proposer le compte d'après le libellé et la classe | **Recherche** sur le plan + règle de classe | Moyen, à la reprise d'un client | Faible : l'écart est recalculé | 1250 (B), lot 9 | P1 |
-| **Classer une pièce dans les archives** (FE-143, FE-151) | Choisit le type et le fonds | Proposer le type (facture, relevé, statuts, contrat…) | **Classeur** simple sur le texte OCR + mémoire de classement | Faible à moyen | Faible | Mémoire de classement (1100) | P2 |
-| **KYC, statuts, carte CFE** (page `kyc`, FE-041) | Relit les champs pré-remplis | — de plus (déjà fait) | OCR + règles | Déjà acquis | **Élevé** : pièces d'identité. Ne jamais les envoyer hors de l'instance (AD-24, masquage) | STORY-081 livrée | (fait) |
+| **Déposer un lot de factures** (Atelier › Factures, FE-149) | Tape tiers, date, numéro, HT, TVA et TTC pour chaque facture | Lire les champs, contrôler HT + TVA = TTC, repérer le doublon | **OCR + règles d'extraction**. **PaddleOCR** (STORY-1287) remplace Tesseract sur les photos et les tickets, sur processeur seul | Fort : 2 à 4 min par facture → 20 à 40 s de relecture | Fiscal : TVA déduite à tort, date hors exercice | STORY-1097, FE-149/150 livrées ; `OcrProvider` (Tesseract) ; STORY-1287 ready-for-dev | **P1** |
+| **Relire une pièce à côté de son image** (FE-149) | Compare l'image et les valeurs, corrige | Confiance par champ ; zone lue surlignée | OCR (boîtes de STORY-1287) | Moyen | — | Image à côté : livrée. Zone surlignée : absente | P1 |
+| **Pièce que l'OCR ne lit pas** (FE-172, STORY-1207 / 1271) | Saisie à la main, **absente** du contrat de FE-149 | Lire les seuls champs ambigus, chacun citant sa source dans la pièce | Étape 4 du socle : **LLM** (`qwen3:8b`) sur le texte OCR ; **Vision** (Qwen-VL, olmOCR) seulement avec une carte graphique | Moyen : 10 à 20 % des pièces | Élevé : un chiffre inventé. Garde : cohérence arithmétique, citation, relecture | 1271 et 1207 au lot 10 | P2 |
+| **Vente : choisir le client** (D-1097-3) | Choisit dans la liste | Rapprocher le nom ou le NIF lu des tiers du dossier | **Recherche floue** | Faible à moyen | Faible | Rien | P2 |
+| **Choisir le compte d'une ligne** (Brouillard, FE-191, STORY-1279) | Choisit compte, TVA, axe | Proposer, avec la provenance | Règles (FE-170) → mémoire (FE-150) → lexique N0 (1279) → plus tard un **classeur** entraîné sur les corrections | Fort sur le volume | Fiscal moyen | FE-170, FE-150 livrées ; 1279 fermée jusqu'à 1248 | **P1** règles ; P3 classeur |
+| **Écritures des flux, récurrentes, actions en masse** (FE-159, 172, 171) | Valide | — | Règle | — | — | 1143 → 1146, 1205, 1206 | — |
+| **Photo d'un cahier tenu à la main** (FE-043/044) | Le commerçant photographie, le cabinet relit | Lire l'écriture manuscrite ; proposer le poste de dépense | PaddleOCR (moyen sur le manuscrit), Vision (bon). Poste : **classeur** sur le libellé | Fort pour la clientèle informelle | Élevé : document opposable ; jamais de poste « au hasard » | 084 livrée | P2 |
+| **Pièces envoyées par le dirigeant depuis son téléphone** (FE-168, FE-167 « Ranger cette pièce ») **(revu)** | Range chaque pièce reçue sur la demande qui l'attend | Contrôler la photo (floue, coupée), reconnaître le type, proposer la demande et le mois | **Règle** pour la netteté ; **Classeur** pour le type ; OCR pour la date | Moyen | Faible | Rangement « sur la première ligne qui l'attend » | P2 |
+| **Caisse et mobile money** (FE-162) | Saisit captures et SMS | Lire montant, référence, date | **Règle** (format fixe des SMS) ; OCR pour les captures | Moyen | Numéros de téléphone | Rien | P2 |
+| **Imports, profils, plan comptable, tenue, axes** (FE-169, FE-048, FE-148, FE-158, FE-146) | Dépose, règle | — | Règle | — | — | Livré ou en cours | — |
+| **Compte inconnu d'une balance importée** (STORY-1250) | Choisit le compte | Proposer d'après le libellé | **Recherche** + règle de classe | Moyen | Faible | 1250 (B) | P1 |
+| **KYC, statuts, carte CFE, profil de la société** (FE-041, FE-040) | Relit le pré-rempli | — de plus | OCR + règles | Acquis | **Élevé** (pièces d'identité) : sur l'instance seulement | 081 livrée | (fait) |
 
 ### 1.2 Banque, lettrage, anomalies, clôture
 
 | Écran ou geste | Le comptable aujourd'hui | Ce que l'IA ferait | Technique suffisante | Gain estimé | Risque | Ce qui existe | Prio. |
 |---|---|---|---|---|---|---|---|
-| **Rapprochement : pointage** (`atl-tab=rapprochement`, FE-049/069) | Pointe la banque contre les cahiers | Apparier montant, date ±n jours, référence | **Règle**. Recherche floue sur les libellés bancaires obscurs, en second | Moyen | Faible : le pointage se défait | Pointage livré (71 appariements dans l'exemple) | P1 règle |
-| **Relevé bancaire en PDF** | **Refusé** (« CSV ou Excel uniquement ») : le client doit trouver l'export | Lire le tableau du relevé PDF | **OCR de tableau** (PP-Structure de PaddleOCR) ; texte natif du PDF d'abord (`pdfjs-dist` est déjà là) | **Fort** au Togo : beaucoup de PME n'ont que le PDF | Moyen : solde de contrôle obligatoire (ouverture + mouvements = clôture) | Rien | **P2** (premier après le socle) |
-| **Lettrage** (Brouillard, FE-191, STORY-1280) | Lettre facture et règlement | Proposer les rapprochements | **Règle N0** : somme exacte, référence. Un classeur seulement pour les partiels | Moyen | Faible : réversible | 1280 en cours (règle N0, fermée jusqu'à 1248) | P1 règle |
-| **Anomalies du journal** (FE-163, STORY-1157) | Regarde les dix points | — en 1.0 : les dix règles suffisent | **Règle**. Plus tard, **détection statistique** : montant atypique pour ce tiers, TVA à un taux inattendu | Moyen | Faux positifs → lassitude | 10 règles (1157) | P1 règles ; P3 statistique |
-| **Clôture du mois** (FE-160) ; **fin d'exercice** (FE-161) | Coche les contrôles, passe les régularisations | — : la dépréciation des créances se calcule à l'ancienneté, la provision se décide | **Règle** + jugement humain | — | Fiscal : provisions déductibles (CGI) | 1147 → 1152 | — |
+| **Pointage** (Rapprochement, FE-049/069) | Pointe | Apparier montant, date, référence | **Règle** ; recherche floue sur les libellés obscurs | Moyen | Faible | Livré | P1 règle |
+| **Relevé bancaire en PDF** | **Refusé** (« CSV ou Excel uniquement ») | Lire le tableau, contrôler le solde | Texte natif du PDF, puis **OCR de tableau** (PaddleOCR) | **Fort** au Togo | Moyen : solde de contrôle obligatoire | Rien ; étape 1 du socle | **P2** |
+| **Lettrage** (FE-191, STORY-1280) | Lettre | Proposer | **Règle N0** ; classeur pour les partiels | Moyen | Faible | 1280 en cours | P1 règle |
+| **Anomalies du journal** (FE-163) | Regarde les 10 points | — en 1.0 ; plus tard, montants atypiques | **Règle** ; **Stat.** ensuite | Moyen | Faux positifs | 1157 | P1 ; P3 stat. |
+| **Clôture du mois, fin d'exercice, inventaire, immobilisations** (FE-160, 161, 084, 097, 098) | Passe les régularisations | — | Règle + jugement humain | — | Fiscal (provisions) | Livré ou en cours | — |
 
-### 1.3 Fiscal, liasse, paie
-
-| Écran ou geste | Le comptable aujourd'hui | Ce que l'IA ferait | Technique suffisante | Gain estimé | Risque | Ce qui existe | Prio. |
-|---|---|---|---|---|---|---|---|
-| **TVA du mois** (`fis-tab=tva`) | Relit collectée, déductible, écartée | — : l'écart « TVA jamais déduite sur charge non déductible » est une règle sur le compte et la catégorie | **Règle** (paquet fiscal) | — | Fiscal élevé si un modèle s'en mêlait | Paquet fiscal, liste des charges exclues | — |
-| **Impôt à payer, TPU, minimum forfaitaire, déficits, régime** (FE-116, FE-118) | Relit | — **jamais de modèle** : le chiffre vient du moteur | **Règle** (moteur fiscal) | — | — | Livré | — |
-| **Obligations, échéances, dépôt, classeur** (FE-112, FE-094, FE-081, FE-096) | Suit le calendrier | — | **Règle** | — | — | Livré | — |
-| **Optimisation légale** (FE-052, STORY-1277) | Cherche les leviers à la main | Proposer des leviers, chacun avec son article ; expliquer | **Règle** pour les leviers connus ; **RAG + LLM** pour l'explication ; **le chiffrage reste au moteur** | Moyen pour l'associé | **Élevé** : la frontière avec l'abus de droit (LPF) | 1277 en code (poste 2) | P2 |
-| **Préparer un contrôle fiscal** (FE-193, STORY-1276) | Rassemble pièces et articles, rédige la réponse à l'OTR | Délais (LPF art. 205, 227, 233, 316), redressement gonflé repéré, brouillon de réponse cité | **Règle** pour les délais ; **RAG + LLM** pour la rédaction (FE-190) | Fort quand le cas se présente (rare) | **Élevé** juridique : rien n'est envoyé par l'assistant | 1276 en code | P2 |
-| **Question fiscale libre** (« conseil fiscal ») | Cherche dans le CGI papier ou le PDF | Répondre avec les articles cités | **RAG + LLM**, sous les conditions du §4 | Fort pour un petit cabinet | **Le plus élevé** | **Aucun écran** ; le Copilot est hors de la 1.0 | P3 |
-| **États, liasse, validation** (Bilan, panneaux `etats` et `validation`) | Relit, valide, fige | — | **Règle** (calcul, contrôles bloquants) | — | — | Livré | — |
-| **Notes annexes** (44 notes) | Rédige les notes en texte (méthodes, événements postérieurs, engagements) | Brouillon des notes de texte à partir du dossier ; chiffres pris dans les états | **Gabarit** d'abord ; **LLM** pour adapter, chiffres verrouillés (AD-26) | Moyen | Moyen : document déposé | Notes chiffrées livrées ; notes de texte à la main | P2 |
-| **Analyse financière** (FE-141) ; **bilan en langage clair** (STORY-1254) | Commente les ratios pour le dirigeant | Phrases sourcées sur les 19 indicateurs | **Règle** pour les indicateurs ; **gabarit**, puis LLM pour le ton | Moyen | Faible si les chiffres sont verrouillés | 1254 (B) | P1 gabarit ; P2 LLM |
-| **Prévisionnel et projection** (FE-035/036) | Pose les hypothèses | Suggérer des hypothèses | — en 1.0 | — | Engage le cabinet devant la banque | Calcul livré | P3 |
-| **Paie, bulletins, DRC de la CNSS** (onglet `paie`, FE-145) | Saisit ou importe les éléments variables | — : un calcul réglementaire | **Règle** (référentiel social publié) | — | **Données personnelles maximales** (salaires, numéro CNSS, arrêts maladie = santé, AD-27) : aucun envoi hors de l'instance | 1091, 1092, 1170 | — |
-
-### 1.4 Révision, client, cabinet, financement, pilotage
+### 1.3 Classeurs : les remplir à partir des pièces et des données **(nouveau)**
 
 | Écran ou geste | Le comptable aujourd'hui | Ce que l'IA ferait | Technique suffisante | Gain estimé | Risque | Ce qui existe | Prio. |
 |---|---|---|---|---|---|---|---|
-| **Révision : ce qui a bougé** (onglet `revision`, FE-164) | Explique chaque variation significative | Proposer une explication à partir des écritures du compte (« honoraires et assurance en hausse ») | Seuils par **règle** ; explication : **gabarit** sur les écritures (nouveaux tiers, plus gros mouvements), puis **LLM** | **Fort** à la révision | Moyen : une explication fausse et signée | Seuils dessinés ; « explication proposée » sans moteur (1159) | P2 |
-| **Feuilles de justification des soldes** (FE-164) | Rassemble les justificatifs | — : le pré-remplissage se fait par règle | **Règle** | — | — | 1160 | — |
-| **Contrôle de balance qui explique** (STORY-1251) | Cherche pourquoi la balance cloche | Phrase d'explication | **Règle** + gabarit | Moyen | Faible | 1251 (B) | P1 |
-| **Lettre de mission** (onglet `mission`, FE-144, FE-190, STORY-1272) | Part du modèle publié (AP-52) | Adapter les clauses au client | **Gabarit** (modèle publié) ; LLM sourcé en option | Faible à moyen | **Juridique** : la responsabilité du cabinet, les règles de l'Ordre | Modèle AP-52 ; FE-190 prête | P2 |
-| **Avec le client : demander les pièces, relancer** (onglet `client`, FE-167) | Liste ce qui manque, écrit la relance | — pour la liste (une règle croise FE-149, FE-160 et FE-163) ; texte de relance | **Règle** + **gabarit** ; LLM seulement pour le ton | Moyen | Message à une personne : jamais seul, même sous mandat (D-192-5) | 1174 → 1178 | P1 règle |
-| **Reporting du dirigeant** (FE-165) | Écrit trois messages par mois | — : trois phrases choisies parmi cinq, par règle | **Règle** ; LLM pour reformuler | Faible | Faible | 1164 | P2 |
-| **Veille du portefeuille, trésorerie à 13 semaines, dossiers fragiles, score de santé** (page `veille`, FE-182) | Rien d'outillé aujourd'hui | Signaler les dossiers à risque, expliquer pourquoi | **Règles** T-01 → T-03 et S-01 ; plus tard un **classeur**, sous le même contrat | Moyen (valeur commerciale forte) | Moyen : jamais un prix, jamais bloquant | 1252 → 1254, 1273 | P1 règles |
-| **« À valider aujourd'hui »** (page `avalider`, FE-181) | — | File des propositions, avec leur provenance | Aucune IA en soi (c'est la porte de décision) | — | — | 1246 livrée | P1 |
-| **Agents sous mandat** (page `agents`, FE-192, STORY-1281/1282) | — | Exécuter seul un type **non engageant et réversible** | **Règle** planifiée + mandat | Faible à moyen | Élevé si mal borné ; le cabinet ne délègue ni dépôt ni validation | Maquette proposée le 16/12 | P2 |
-| **Temps passé** (FE-173) ; **facturation, rentabilité** (FE-144, FE-174) ; **prospects** (FE-175) ; **tableau de bord, échéances** | Chrono, facture, suivi | — | **Règle** (chrono, habitudes, calcul) | — | — | Lot 8 de D | — |
-| **Dossier de crédit** (onglet `financement`, FE-152 → 157) | Rassemble pièces et chiffres ; rédige la note de présentation et le CV du promoteur | Brouillon de la note à partir du dossier | **Gabarit** (« modèles remplis, aucun appel à une IA » : décision ouverte à l'utilisateur) ; LLM sourcé en option | Moyen | Engagement du cabinet (dossier **signé**, P3) | Gabarits dessinés | P2 |
-| **Assurance** | — | — | — | — | — | **Aucun écran** dans la maquette (seulement des référentiels CIMA) ; l'IA commune la servira plus tard | hors périmètre |
+| **Classeur de dépôt DSF : les 27 feuilles « à saisir »** (Bilan › Classeur, FE-096) : notes 1, 3A → 3E, 4, 7, 8, 12, 13, 15 → 19, 27B, 28, 31 → 34 | Saisit chaque tableau de note | Pré-remplir depuis la balance, le registre des immobilisations, les tiers et les écritures | **Règle d'agrégation**, sans aucun modèle | **Fort** : des heures par liasse | Fiscal : document déposé. Garde : chaque case porte sa source (la route `…/trace` existe) | 17 feuilles remplies, 8 calculées | **P1** (règles) |
+| **Les 36 feuilles « non prises en charge »** : résultat fiscal, liquidation, déficits, détail des charges et des produits (P64 → P69), CA fiscal, dettes et créances fiscales, TVA, TVM, provisions, amortissements, principaux clients et fournisseurs, dirigeants, fiche d'identification 2 | Recopie à la main dans GUDEF | Remplir depuis le moteur fiscal (résultat, liquidation, déficits), la balance et les tiers (détails, listes), les **statuts lus par OCR** (dirigeants) | **Règle** pour la plupart ; **OCR** pour les dirigeants ; **Classeur** pour ventiler un compte en rubriques de détail quand le plan ne suffit pas | **Fort** | Fiscal élevé : chaque montant cite son origine, rien n'est déposé sans visa | Le moteur calcule déjà ces montants ; la transcription manque | **P1 → P2** (par lots de feuilles) |
+| **Les 4 feuilles « à recopier »** (notes 21, 22, 26, 30) | Recopie | Idem | Règle | Moyen | — | — | P2 |
+| **Notes de texte** (note 2 : informations obligatoires, règles et méthodes ; note 35 : informations sociales et environnementales) | Rédige | Brouillon à partir du dossier : référentiel, méthodes d'amortissement, effectif, événements | **Gabarit** d'abord ; **LLM** sourcé (FE-190), chiffres verrouillés (AD-26) | Moyen | Moyen : document déposé | Rien | P2 |
+| **Feuilles de justification des soldes** (Révision, FE-164, STORY-1160) | Rassemble les justificatifs par cycle : relevé au 31/12, factures non payées, PV de caisse | Retrouver la pièce aux archives (« le relevé de décembre n'est pas aux archives » → demande au client), lister les non-lettrés, rapprocher le solde | **Règle** (lettrage, soldes) + **Recherche** aux archives (§5) | **Fort** à la révision | Moyen : une pièce mal rattachée. Garde : la revue par une autre personne | Éléments pré-remplis dessinés | **P2** |
+| **Programme de travail** (13 travaux, STORY-1161) | Coche | — | Règle | — | — | Dessiné | — |
+| **Grille de contrôle interne** (STORY-1162 : « la même personne saisit et paie ? »…) | Interroge le client, coche | Proposer une réponse **observée** dans les données (qui saisit et qui valide les paiements, factures de vente sans trou de numéro) | **Règle** sur la piste d'audit et la numérotation | Moyen | Moyen : une réponse déduite à tort. Toujours « proposée, à confirmer » | Grille « proposée, à valider par l'expert » | P2 |
+| **Lettre de recommandations** (STORY-1162) | Rédige depuis les constats | Brouillon : un constat → un risque → une recommandation, chacun relié à son observation | **Gabarit** ; **LLM** sourcé (FE-190) | Moyen | Juridique : la responsabilité du cabinet | Lettre générée depuis les observations (gabarit) | P2 |
+| **Dossier de crédit : six documents, blocs « à compléter »** (onglet `financement`, STORY-1109) : note de présentation, plan d'affaires, lettres, décision des associés | Rédige les blocs (parcours du promoteur, marché, stratégie) ; « modèles remplis, sans IA » par décision | Brouillon des blocs à partir du dossier et d'un entretien ; les chiffres viennent de la projection | **Gabarit** (existant) ; **LLM** sourcé, option à ouvrir par l'utilisateur (FR-IA07, FR-IA09) | Moyen à fort : le dossier est signé (1241) | Engagement du cabinet devant la banque | 1109 livrée (gabarits) | P2 |
+| **Ce que la banque exige, et ce qu'il manque** (STORY-1085) | Cherche chaque pièce exigée | Retrouver les pièces exigées aux archives, dire ce qui manque | **Recherche** + **Classeur** de type de pièce | Moyen | Faible | Liste des exigences (1085, 1265) | P2 |
 
-**En résumé, sur une cinquantaine de gestes :**
-- environ 22 n'ont besoin d'aucune IA ;
-- environ 12 se règlent par une règle ou un gabarit déjà prévu ;
-- environ 8 demandent de l'OCR ou de la recherche ;
-- 5 ou 6 seulement justifient un modèle de langage ou d'image.
+### 1.4 Prévisions **(nouveau ou revu)**
+
+| Écran ou geste | Le comptable aujourd'hui | Ce que l'IA ferait | Technique suffisante | Gain estimé | Risque | Ce qui existe | Prio. |
+|---|---|---|---|---|---|---|---|
+| **Hypothèses de prévisionnel** (Bilan › Prévisionnel, FE-035) ; **aides à la décision** (STORY-1111) | Pose les hypothèses ; les suggestions viennent de l'historique, avec leur crédibilité | Ajouter la **saisonnalité** mensuelle et le **repère de secteur** de chaque hypothèse | **Stat.** (moyennes saisonnières sur les ventes mensuelles) ; repères NAEMA agrégés et consentis (FE-183, P8) | Moyen | Engage le cabinet devant la banque. Toujours « suggérée, avec sa source » | 1111 livrée (règles) | P2 |
+| **Projection 3 ans, trésorerie mensuelle, scénarios** (FE-036, STORY-1110) | Lit | — : un calcul | Règle | — | — | Livré | — |
+| **Récit du plan d'affaires** (STORY-1109) | Rédige | Brouillon sourcé : chaque phrase cite une hypothèse ou un chiffre de la projection | **LLM** sourcé | Moyen | Moyen | Gabarits | P2 |
+| **Trésorerie à 13 semaines** (Veille, FE-182, STORY-1252) | Rien d'outillé | Prévoir les encaissements au **délai de paiement réel** de chaque client | Règles T-01 → T-03 ; puis **Stat.** (délai moyen observé par client) | Moyen | Moyen : jamais bloquant | 1252 | P1 règles ; P2 stat. |
+| **Budget et exécution budgétaire, états par bailleur, contributions en nature** (SYCEBNL, FE-189) | Saisit le budget ; ventile les charges par bailleur | Rattacher les lignes du budget aux comptes ; proposer le bailleur d'une charge ; commenter les écarts | **Règle** (axes) + **Classeur** ; commentaire en **gabarit**, puis LLM | Moyen | Moyen : compte rendu au bailleur | FE-189 dessinée | P2 |
+| **Budget annuel d'une PME, prévu contre réalisé** | — (pas d'écran) | Comparer chaque mois, expliquer l'écart | Règle + gabarit | Moyen | Faible | **Manque** (§6) | P3 |
+
+### 1.5 Analyse et rapport au dirigeant **(revu)**
+
+| Écran ou geste | Le comptable aujourd'hui | Ce que l'IA ferait | Technique suffisante | Gain estimé | Risque | Ce qui existe | Prio. |
+|---|---|---|---|---|---|---|---|
+| **Reporting du mois** (Atelier › Reporting, FE-165, STORY-1164) | Envoie la page ; écrit le « mot » (faits marquants, décisions attendues) | Brouillon des **faits marquants** depuis les écritures du mois : nouveau gros client, charge inhabituelle, trésorerie sous un seuil | Trois messages choisis par **règle** (existant) ; faits marquants : **Règle** de détection + **LLM** sourcé, chiffres verrouillés | Moyen par dossier, **fort à l'échelle du portefeuille** | Faible : relu, puis envoyé par un humain | 1164 | P1 règles ; P2 LLM |
+| **Analyse financière** (FE-141) ; **bilan en langage clair** (STORY-1254, livrée par le poste 2 le 17/12, en intégration) | Commente les 19 indicateurs | Phrases sourcées, chacune reliée à son poste, son montant et son exercice | **Gabarit** (1254) ; **LLM** pour le ton | Moyen | Faible si chiffres verrouillés | 1254 en intégration | P1 |
+| **Commentaire des écarts N / N-1** (Révision › ce qui a bougé, FE-164) | Explique chaque variation | Explication proposée depuis les écritures du compte | **Règle** (seuils) + **gabarit**, puis **LLM** | **Fort** | Moyen | Seuils dessinés | P2 |
+| **Rapport de gestion annuel et procès-verbal d'approbation des comptes** | Rédigés dans Word | Brouillon depuis la liasse figée et le bilan en clair | **Gabarit** + **LLM** sourcé | Fort (chaque dossier, chaque année) | Juridique (OHADA) : signé par le dirigeant | **Manque** (§6) | P2 |
+| **Veille du portefeuille, dossiers fragiles, impact d'une mesure et courriers, score de santé** (FE-182, 1252 → 1254, 1273) | Rien d'outillé | Signaler, expliquer, préparer le courrier | **Règles** ; plus tard un **classeur** sous le même contrat | Moyen (valeur commerciale forte) | Moyen : jamais un prix, jamais bloquant | B, lot 9 | P1 |
+| **Repères de secteur** (FE-183) | — | Situer le dossier face à son secteur | **Stat.** sur des agrégats consentis (k ≥ 5) | Moyen | Données d'autres cabinets : agrégats seulement | FE-183, 1255 | P2 |
+| **Rentabilité du cabinet, temps, facturation** (FE-174, FE-173, FE-144) | Lit | Repérer une mission sous-facturée (heures contre forfait) | **Règle** | Faible | — | Lot 8 de D | — |
+| **Tableau de bord, fil d'activité, échéances** (accueil, FE-068, FE-094) | Lit | — | Règle | — | — | Livré | — |
+
+### 1.6 Fiscal : le moteur calcule, l'assistant explique, repère et prépare **(revu)**
+
+| Écran ou geste | Le comptable aujourd'hui | Ce que l'IA ferait | Technique suffisante | Gain estimé | Risque | Ce qui existe | Prio. |
+|---|---|---|---|---|---|---|---|
+| **TVA, impôt, TPU, minimum forfaitaire, déficits, liasse** (FE-116, 117, 118, `fis-tab=tva`) | Relit | **Le calcul reste au moteur, jamais à un modèle** | **Règle** (paquet fiscal) | — | — | Livré | — |
+| **Expliquer un calcul** (à côté de chaque montant du moteur) | Refait le raisonnement pour le client ou pour l'OTR | Expliquer la trace du moteur en phrases, avec l'article de chaque étape | **Gabarit** sur la trace + **RAG** pour l'article cité | Moyen | Faible si la trace fait foi | Trace du moteur ; marqueur du paquet (FE-102) | **P2** |
+| **Repérer un oubli : réintégrations** (Résultat fiscal, FE-050) | Saisit les réintégrations par code de la DSF | Proposer les réintégrations probables (amendes et pénalités, charges somptuaires, TVA non récupérable, provisions non déductibles, dons au-delà du plafond), chacune avec son article | **Règle** sur les comptes + **Classeur** sur les libellés + **RAG** pour la citation | **Fort** : le redressement le plus fréquent | Fiscal : toujours une proposition, montant pris aux écritures | Saisie par code | **P2** |
+| **Repérer un oubli : obligations** (FE-112, FE-113) | Suit la liste dérivée | Signaler l'obligation manquante (retenues à la source, TVM) | **Règle** (dérivation) | Moyen | — | 1.0 | — |
+| **Optimisation légale** (FE-052, STORY-1277) | Cherche les leviers | Leviers avec base légale ; chiffrés par le moteur | **Règle** + **RAG** | Moyen | Frontière de l'abus de droit : refus (§4) | 1277 en code | P2 |
+| **Préparer un contrôle fiscal** (FE-193, STORY-1276) | Rassemble, rédige la réponse à l'OTR | Délais (LPF), redressement gonflé, brouillon de réponse cité | **Règle** + **RAG** + **LLM** (FE-190) | Fort quand le cas se présente | Juridique : rien n'est envoyé par l'assistant | 1276 en code | P2 |
+| **Question fiscale** (assistant RAG, §4) | Cherche dans le CGI | Réponse citée, datée, visée | **RAG professionnel** (§4) | **Fort** pour un petit cabinet | Encadré par le dispositif du §4 | **Aucun écran** (Copilot hors 1.0) | **P2** dès que le corpus est validé |
+| **Obligations, échéances, dépôt, rejet, export** (FE-094, FE-081, FE-095, FE-038) | Suit, dépose | — | Règle | — | — | Livré | — |
+
+### 1.7 Archives, relation client, missions, cabinet
+
+| Écran ou geste | Le comptable aujourd'hui | Ce que l'IA ferait | Technique suffisante | Gain estimé | Risque | Ce qui existe | Prio. |
+|---|---|---|---|---|---|---|---|
+| **Retrouver une ancienne pièce** (Archives du client, FE-143, recherche) **(nouveau)** | Tape un tiers ou une référence ; filtre par nature, exercice, mois, montant | Comprendre « la facture CEET de mars 2025 » et la traduire en filtres visibles ; trouver par les champs extraits ; trouver par le sens | Requête → filtres : **Règle** + dictionnaire des tiers ; champs extraits : **index** ; sens : **Recherche** sémantique **sur l'instance seulement** (§5) | **Fort** à la révision, au contrôle et au dossier de crédit | Droits d'accès, pièces sensibles, fuite d'un index (§5) | Index aveugle (1122), recherche par mots et filtres, « chez mes autres clients » | **P2** |
+| **Classer une pièce dans les archives** (FE-151) | Choisit type et fonds | Proposer le type | **Classeur** + mémoire de classement | Faible à moyen | Faible | 1100 | P2 |
+| **Lettre de mission** (FE-144, FE-190, 1272) | Part du modèle publié | Adapter les clauses | **Gabarit** ; LLM sourcé en option | Faible à moyen | Juridique | AP-52, FE-190 | P2 |
+| **Demandes, relances, commentaires** (FE-167) ; **relances d'impayés de la PME** (FE-177) | Liste, relance | — pour la liste ; ton du texte | **Règle** + **gabarit** | Moyen | Jamais seul (D-192-5) | 1174 → 1178, FE-177 | P1 règle |
+| **Devis, proformas, factures de la PME** (FE-176) | Le dirigeant facture | — | Règle | — | — | Dessiné | — |
+| **Paie, bulletins, DRC de la CNSS** (FE-145) | Saisit ou importe | — : calcul réglementaire | Règle | — | **Données personnelles maximales** (AD-27) | Livré | — |
+| **À valider aujourd'hui** (FE-181) ; **agents sous mandat** (FE-192) | — | File ; actions non engageantes sous mandat | Contrat 1246 ; règle + mandat | Faible à moyen | Élevé si mal borné | 1246 livrée ; 1281/1282 | P1 / P2 |
+| **Prospects, parrainage, double authentification, rôles, administration** (FE-175, 178, 166, 115, PRA-08/09) | — | — | Règle | — | — | — | — |
+| **Assurance** | — | — | — | — | — | Aucun écran (référentiels CIMA seulement) | hors périmètre |
+
+**En résumé, sur une soixantaine de gestes :**
+- environ 25 n'ont besoin d'aucune IA ;
+- environ 15 se règlent par une règle ou un gabarit (dont le gros du remplissage des classeurs) ;
+- environ 10 demandent de l'OCR, de la recherche ou des statistiques simples ;
+- environ 10 justifient un modèle de langage, toujours avec ses sources (rédaction, RAG fiscal, champs ambigus).
 
 ## 2. Les niveaux d'IA, du plus sûr au plus risqué
 
 | Niveau | Où il sert dans la maquette | Garde-fou |
 |---|---|---|
-| **1. Automatisation par règles** | Règles d'affectation (FE-170), mémoire des choix (FE-150), flux (FE-159), récurrentes (FE-172), anomalies (FE-163), clôture (FE-160), relances (FE-167), veille (FE-182), échéances | La règle est une phrase lisible et versionnée ; sa provenance est citée sur chaque ligne (« Règle n° 5 ») ; un humain valide l'écriture |
-| **2. Extraction (OCR, champs)** | Factures (FE-149), cahiers (FE-043/044), KYC et statuts (FE-041), captures mobile money, relevés PDF (à venir) | DO-1 : « l'OCR propose, l'humain décide » ; confiance par champ ; contrôle HT + TVA = TTC ; **rien n'est écrit sans relecture**, l'inscription crée un brouillard, jamais une écriture validée |
-| **3. Classement et proposition** | Imputation (1279), lettrage (1280), compte inconnu (1250), classement GED, poste d'une dépense, client d'une vente | **Choix fermé dans le plan du dossier** : un compte hors plan est refusé ; catégorie `JURIDIQUE_OU_FINANCIER`, jamais `AUTO` ; « prête » repose sur des critères factuels, pas sur la confiance |
-| **4. Détection d'anomalies** | Anomalies (FE-163), révision (FE-164), score de santé (1273), dossiers fragiles (1252), contrôle fiscal (1276 : redressement gonflé) | Une raison nommée par alerte ; « C'est normal » avec un motif dans une liste fermée, tracé ; jamais bloquant, jamais un prix |
-| **5. Rédaction sourcée** | Lettre de mission, relance, courrier (FE-190, 1272), bilan en clair (1254), explication de révision, notes annexes, note de présentation du crédit | **Citation obligatoire** : une phrase sans source est marquée (FE-190) ; **aucun chiffre inventé** (AD-26 : un nombre absent des entrées fait jeter le texte) ; brouillon jamais envoyé seul ; repli « Rédigé sans modèle de langage » |
-| **6. Conseil fiscal** | Optimisation (1277), contrôle fiscal (1276) ; plus tard une question libre | Citation **résolue mot pour mot** contre une version figée du corpus (1249, `verifierExtrait`) ; chiffre du moteur seulement ; **visa de l'expert-comptable** ; refus listés (§4) |
-| **7. Agent sous mandat** | Agents (FE-192, 1281/1282) | Seul un type **non engageant et réversible** agit seul ; mandat borné (périmètre, plafond, échéance, révocable) ; interrupteur général qui ferme tout ; aucun dépôt, aucune validation, aucun message à une personne sans humain |
-
-Le contrat commun (STORY-1246, AD-41) vaut pour tous les niveaux. L'IA propose et le module consommateur décide (accepter, modifier, rejeter avec un motif d'une liste fermée). L'IA n'a aucune route de décision et ne valide ni ne dépose rien.
+| **1. Automatisation par règles** | Règles d'affectation, mémoire, flux, récurrentes, anomalies, clôture, relances, veille, **remplissage des classeurs** (DSF, feuilles de révision), **trace du moteur fiscal** | Règle lisible, versionnée, citée sur chaque ligne ; **chaque case d'un classeur porte sa source** |
+| **2. Extraction (OCR, champs)** | Factures, cahiers, pièces du téléphone, KYC et statuts (dont les **dirigeants de la DSF**), captures, relevés PDF | DO-1 : l'OCR propose, l'humain décide ; confiance par champ ; cohérence arithmétique ; rien n'est écrit sans relecture |
+| **3. Classement, proposition, recherche** | Imputation, lettrage, compte inconnu, type de pièce, poste de dépense, bailleur d'une charge, **réintégrations probables**, **recherche aux archives** | Choix fermé dans le plan du dossier ; jamais `AUTO` ; **la recherche filtre par les droits avant de classer** |
+| **4. Détection d'anomalies et statistiques** | Anomalies, révision, score de santé, dossiers fragiles, **saisonnalité et délais de paiement** des prévisions, repères de secteur | Une raison nommée par alerte ; jamais bloquant ; agrégats consentis seulement (k ≥ 5) |
+| **5. Rédaction sourcée** | Lettre de mission, relances, courriers, **faits marquants du mois**, bilan en clair, **rapport de gestion**, **notes de texte**, **lettre de recommandations**, **blocs du dossier de crédit**, récit du plan d'affaires | Une phrase sans source est marquée ; aucun chiffre inventé (AD-26) ; brouillon jamais envoyé seul |
+| **6. Assistant fiscal RAG** | Question fiscale, explication d'un calcul, oublis, optimisation, contrôle | Le dispositif du §4 : corpus validé et daté, citation vérifiée mot pour mot, refus, visa ; **le moteur calcule** |
+| **7. Agent sous mandat** | FE-192 | Type non engageant et réversible ; mandat borné ; interrupteur ; ni dépôt, ni validation, ni message à une personne sans humain |
 
 ## 3. Les données d'entraînement : ce qu'il faut enregistrer dès le départ
 
@@ -121,132 +213,203 @@ Le contrat commun (STORY-1246, AD-41) vaut pour tous les niveaux. L'IA propose e
 
 | Écran | L'événement d'apprentissage | Les champs à garder | Qui le garde |
 |---|---|---|---|
-| Factures (FE-149), cahiers (FE-043/044), captures | **Champ rectifié** | pièce (empreinte SHA-256), champ, **valeur lue**, **valeur retenue**, confiance, **zone sur l'image**, moteur OCR et version, page, sens (achat ou vente), auteur pseudonymisé, date | **À créer** (voir l'encadré) |
-| Pièce illisible saisie à la main | **Étiquette complète** (rien de lu) | pièce + toutes les valeurs saisies + raison de l'échec | À créer (ce geste n'existe pas encore, §5) |
-| Imputation (FE-191, 1279), règles (FE-170), mémoire (FE-150) | **Compte changé** | proposition (compte, TVA, axe, origine `REGLE` / `MODELE`, version), **valeur retenue**, libellé, tiers, montant, sens, plan du dossier | `ia.proposition.decidee@1` avec `MODIFIEE` et la valeur retenue (contrat 1246) ; la mémoire apprend déjà la clé → compte |
-| Lettrage (1280) | **Lettrage refusé ou modifié** | lignes proposées, lignes retenues, **motif codé** | `ia.proposition.decidee@1` (`REJETEE` + motif) |
-| Anomalies (FE-163), révision (FE-164) | **Faux positif** (« C'est normal ») ; **explication réécrite** | règle, écritures, motif ; texte proposé contre texte retenu | historique du dossier (déjà prévu) → à relier à la proposition |
-| Rédaction (FE-190, 1272), contrôle (1276), optimisation (1277) | **Réponse corrigée** | texte proposé, **texte signé**, citations gardées et citations retirées, version du corpus, du gabarit et du modèle | à créer : la version signée doit être reliée à la proposition |
-| Veille, score de santé (1252, 1273) | **Qui avait raison** | prédiction, réalité constatée **définitive**, horizon | AD-43 : `ia.prediction.enregistree@1` et `<module>.realite.constatee@1` ; classement calculé une fois, sur l'instance |
-| Classement GED (FE-151) | **Type de pièce changé** | type proposé, type retenu | mémoire de classement (1100) |
+| Factures, cahiers, pièces du téléphone, captures | **Champ rectifié** | pièce (empreinte), champ, valeur lue, valeur retenue, confiance, zone et page, moteur et version, sens, auteur pseudonymisé, date | **`document-service`**, sur l'instance, lié à la pièce. La comptabilité, qui reçoit les corrections à l'inscription, les lui remet (à créer) |
+| Pièce illisible saisie à la main | **Étiquette complète** | pièce + valeurs saisies + raison de l'échec | `document-service` (geste à créer, §6) |
+| Imputation, règles, mémoire | **Compte changé** | proposition et valeur retenue, libellé, tiers, montant, sens, plan | `ia.proposition.decidee@1` (`MODIFIEE` exige `valeurRetenue`) |
+| Lettrage | **Lettrage refusé ou modifié** | lignes proposées et retenues, motif codé | `ia.proposition.decidee@1` |
+| **Classeur DSF, feuilles de révision** | **Case corrigée** | feuille, case, valeur proposée, valeur retenue, source citée | à créer, côté `fiscal` (classeur) et `balance` (révision) |
+| **Réintégrations proposées** | **Réintégration refusée ou ajoutée** | code de la DSF, compte, montant, article, décision | `ia.proposition.decidee@1` (capacité à créer) |
+| **Recherche aux archives** | **Le bon résultat** | requête (sur l'instance seulement), filtres interprétés, pièce ouverte, filtre corrigé à la main | `document-service`, **jamais exporté en clair** (la requête peut contenir un nom) |
+| Rédaction (courriers, faits marquants, rapport de gestion, notes, recommandations, crédit) | **Texte réécrit** | texte proposé, texte signé, citations gardées et retirées, versions | à relier à la proposition |
+| **Assistant fiscal** | **Réponse corrigée ou refusée par l'expert** | question, articles trouvés, réponse proposée, réponse visée, citations gardées et retirées, version du corpus | registre de l'IA + module fiscal ; c'est le **jeu d'évaluation** du RAG |
+| Veille, prévisions | **Qui avait raison** | prédiction, réalité définitive, horizon | AD-43 |
 
-> **Le trou le plus important.** À l'inscription d'une facture, `prospera-comptabilite-service` trace `ACCEPTEE` ou `MODIFIEE`. Il applique les `corrections` (« une correction prime sur la lecture »). Mais il **ne garde pas** le couple champ par champ (valeur lue, valeur retenue, zone) : `lot-de-factures.schema.ts` ne contient pas les corrections. C'est pourtant la donnée la plus précieuse pour améliorer l'OCR et la lecture par modèle.
-
-**À ajouter avant toute mise en service, avec l'étape 3 du socle et pas après :** un enregistrement par champ rectifié.
-- Il est **gardé par `document-service`**, qui détient l'image, sur l'instance et lié à la pièce (choix de la note du socle).
-- Comme les corrections arrivent à la comptabilité au moment de l'inscription, **la comptabilité doit les remettre** à `document-service` par un fait publié.
-- C'est une story de D, à numéroter, plus une demande à C (titulaire de la comptabilité) pour la remise.
-- Côté B, il faut ensuite le module qui dépose ces lots dans la file d'export (§3.2).
+> **Le trou le plus important** reste celui de la première version.
+> - La comptabilité trace `ACCEPTEE` ou `MODIFIEE`, mais elle **ne garde pas** le couple champ par champ (valeur lue, valeur retenue, zone).
+> - L'enregistrement est à faire **avec l'étape 3 du socle**, pas après. C'est une story de D, plus une demande à C pour la remise des corrections.
+> - Côté B, il faut ensuite le module qui dépose ces lots dans la file d'export.
 
 **Règles d'enregistrement :**
-- **Motif codé** dans une liste fermée, pour chaque rejet. La spine prévoit que l'IA ne lit que le motif codé, jamais le commentaire libre.
-- **Versions figées** sur chaque proposition : modèle, règle, gabarit, corpus. Sans elles, une correction ne dit pas à quoi elle répondait.
-- **L'image reste sur l'instance.** Seuls les pseudonymes et les valeurs sortent, et seulement avec consentement (§3.2).
+- motif codé dans une liste fermée (l'IA ne lit pas le commentaire libre) ;
+- versions figées sur chaque proposition (modèle, règle, gabarit, corpus) ;
+- l'image et le texte complet d'une pièce restent sur l'instance.
 
 ### 3.2 Ce que fait `prospera-apprentissage-service` (groupe B, 0.2.0)
 
-**Ce que c'est : la réception centrale, chez Money Vibes**, des échantillons préparés sur les instances des cabinets. Il **n'entraîne rien** et **ne collecte pas les corrections** lui-même.
+**Ce que c'est : la réception centrale, chez Money Vibes**, d'exports consentis. Il **n'entraîne rien** et **ne collecte pas les corrections** lui-même.
 
 **Ce qu'il fait :**
 - **STORY-1201 (niveau 1, finalité `correction-des-erreurs`)** :
-  - il reçoit un export (manifeste et approbation du DG, signés ES256), puis des morceaux JSONL de 256 Kio au plus ;
-  - il vérifie le certificat de l'instance (mTLS), le jeton d'export et l'approbation du responsable des données ;
-  - il range le tout en SQLite, en ajout seul et journalisé.
-- **STORY-1202** : copie signée du **registre des consentements** (périmée après 14 jours), **quarantaine** d'un export dont le consentement est retiré, **niveau 3** (`apprentissage-commun`). Le **niveau 2 est fermé**.
+  - un manifeste et l'approbation du DG, signés ES256 ;
+  - des morceaux JSONL de 256 Kio au plus ;
+  - mTLS et jeton d'export portant l'approbation du responsable des données ;
+  - SQLite, en ajout seul.
+- **STORY-1202** :
+  - la copie du registre des consentements (périmée après 14 jours) ;
+  - la quarantaine d'un export dont le consentement est retiré ;
+  - le niveau 3 (`apprentissage-commun`). Le niveau 2 est fermé.
 
-**Ce que fait l'instance avant l'envoi** (contrat `apprentissage.json`) :
-- l'agent remplace chaque identifiant par un HMAC-SHA256 salé, avec un sel par export ;
-- il retire les groupes de moins de **k = 5** lignes ;
-- la table de correspondance ne quitte jamais l'instance.
+**Ce que fait l'instance avant l'envoi :**
+- l'agent pseudonymise (HMAC-SHA256 salé, un sel par export) ;
+- il retire les groupes de moins de 5 lignes ;
+- la table de correspondance reste sur l'instance.
 
-**Ce qui reste à faire :**
-- **1274** : la boucle locale (écarts, calibration de nuit, « qui avait raison ») ;
-- **1275** : l'export consenti, qui alimente ce service ;
-- toutes deux au lot 10, B.
+**Ce qu'il ne reçoit pas :** ni image, ni texte complet de pièce. Un modèle de lecture s'affine donc sur l'instance, ou sur un jeu constitué avec l'accord écrit de cabinets pilotes. Le centre n'apprend que sur des valeurs : libellé → compte, champ lu → champ retenu.
 
-**Conséquence pour l'entraînement :** les **images** de pièces ne peuvent pas partir telles quelles. Le schéma n'admet que des colonnes `PSEUDONYME`, `QUASI_IDENTIFIANT` ou `VALEUR`. Il y a deux voies :
-- l'affinage d'un modèle de lecture se fait **sur l'instance**, ou sur un jeu constitué **avec l'accord écrit** de cabinets pilotes ;
-- le centre n'apprend que sur les **valeurs** : couples libellé → compte, champ lu → champ retenu, sans image.
+**Ce qui reste à faire :** la boucle locale (1274) et l'export consenti (1275), au lot 10, B.
 
-## 4. Le conseil fiscal : ce qu'il faut pour qu'il soit sûr
+## 4. L'assistant fiscal : un RAG professionnel
 
-**L'état du corpus aujourd'hui :**
-- `corpus-complet-cgi-lpf-togo.json` contient 1 185 articles (CGI 644, LPF 541) ;
-- il est extrait de l'édition **OTR 2025** du PDF, avec livre, article, page et texte verbatim ;
-- 42 articles pivots sont marqués ;
-- son statut est « **amorce à valider expert** » ;
-- **aucune date d'entrée en vigueur par article** et **aucune loi de finances 2026 intégrée**.
+### 4.1 Le partage des rôles
 
-STORY-1249 le fige en `corpus-legal-tg@2025.1` (empreinte, citation résolue, `verifierExtrait`, refus `LIVRE_ABSENT` et `ARTICLE_ABROGE_OU_ABSENT`).
+- **Le moteur fiscal calcule** : TVA, IS et IR, minimum forfaitaire, TPU, déficits, liasse, DSF. Ses chiffres font foi, et l'assistant n'en produit aucun (AD-26).
+- **L'assistant explique, repère et prépare** :
+  - il **explique** un calcul du moteur, étape par étape, avec l'article de chaque étape ;
+  - il **repère un oubli** : réintégration probable, obligation manquante, TVA récupérée sur une charge qui ne l'ouvre pas ;
+  - il **prépare** un contrôle (délais, dossier de justification, brouillon de réponse) et une optimisation légale (leviers et base légale, chiffrés par le moteur) ;
+  - il **répond à une question** de droit fiscal togolais, avec ses sources.
 
-**Les conditions d'une réponse sûre :**
-1. **RAG sur le CGI et le LPF**, en recherche hybride : mots-clés (BM25) et plongements multilingues. Le **livre est obligatoire**, parce que les numérotations du CGI et du LPF sont indépendantes.
-2. **Citation vérifiée mot pour mot.** Chaque extrait cité doit se retrouver à l'octet dans l'article de la version figée. Sinon la phrase est retirée, et pas seulement marquée.
-3. **Version du texte en vigueur.** Il faut une version du corpus **par loi de finances**, avec la date d'effet. La réponse se résout contre la version applicable à l'exercice du dossier, et la question dit pour quel exercice elle vaut. Tant que la LF 2026 n'est pas intégrée, la réponse porte l'avertissement « texte de l'édition 2025 ».
-4. **Aucun chiffre du modèle** (AD-26). Un taux, un seuil ou un montant vient du **paquet fiscal validé** (statut `VALIDE`, FE-102) ou du moteur de calcul. Un paquet `A_VALIDER` ou `ABSENT` entraîne une réponse sans chiffre.
-5. **Visa de l'expert-comptable.** La réponse est un brouillon. Elle ne devient un avis qu'une fois signée (nom, date, version), et tout est journalisé (registre chaîné). Le texte signé est la donnée d'apprentissage du §3.
-6. **Validation du corpus par un fiscaliste** (pilier 2 du plan) avant toute ouverture aux cabinets.
+### 4.2 Le dispositif
 
-**Les cas où l'IA doit refuser :**
-- aucun article pertinent n'est trouvé, ou les passages trouvés se contredisent ;
-- l'exercice n'est couvert par aucune version du corpus, ou l'article est abrogé ;
-- la question demande un **montant d'impôt** (renvoi au moteur, jamais une estimation) ;
-- la question porte sur une **dissimulation**, une fraude ou un montage dont le but est d'éluder l'impôt (abus de droit, LPF) ;
-- un **contentieux en cours** ou une affaire **pénale** : renvoi à l'associé ou à l'avocat ;
-- un droit **hors corpus** : conventions fiscales, directives UEMOA, droit OHADA, code du travail et de la CNSS, doctrine et rescrits de l'OTR ;
-- toute donnée de **santé** ou d'une personne nommée (AD-27, masquage) ;
-- une question posée par un rôle qui n'a pas le droit fiscal du dossier.
+1. **Un corpus validé et daté**, qui est la condition de tout le reste :
+   - le **CGI et le LPF** consolidés par édition : aujourd'hui l'édition OTR 2025, 1 185 articles, statut « amorce à valider expert » ;
+   - les **lois de finances successives** (LF 2026 d'abord), chacune comme une **version** qui modifie des articles ;
+   - une **date d'entrée en vigueur** par article et par version (« en vigueur du … au … ») ;
+   - les **notes et circulaires de l'OTR**, rangées comme une source de rang inférieur à la loi ;
+   - plus tard, dans des corpus distincts, chacun avec son rang : les directives UEMOA (TVA) et les actes uniformes OHADA utiles (comptabilité, sociétés).
+   - **Chaque version est validée par un fiscaliste** avant d'être servie (pilier 2 du plan). Le corpus est figé (`corpus-legal-tg@AAAA.N`, empreinte : STORY-1249).
+2. **Un découpage par article et par alinéa.** Chaque morceau porte livre, article, alinéa, version, dates d'effet et rang de la source. Le livre est obligatoire : les numérotations du CGI et du LPF sont indépendantes.
+3. **Une recherche hybride** :
+   - mots-clés (BM25), pour les termes exacts : « minimum forfaitaire », « TVM » ;
+   - plongements multilingues, pour le sens ;
+   - un reclassement ;
+   - **le filtre de version** : seuls les articles en vigueur pour l'exercice du dossier.
+4. **Une génération contrainte**, en réponse structurée :
+   - la règle ;
+   - les conditions ;
+   - les exceptions ;
+   - les articles cités ;
+   - l'exercice visé ;
+   - ce qui reste à vérifier.
+   Le modèle ne reçoit que les passages trouvés, avec la consigne de ne rien affirmer hors d'eux.
+5. **La citation vérifiée mot pour mot.** Chaque extrait cité doit se retrouver à l'octet dans l'article de la version applicable (`verifierExtrait` de 1249). Sinon, la phrase est **retirée**. Une réponse dont l'essentiel perd sa source est **refusée**.
+6. **Des chiffres seulement venus du paquet validé ou du moteur.** Un paquet `A_VALIDER` ou `ABSENT` donne une réponse sans chiffre.
+7. **Le visa de l'expert-comptable.** La réponse reste un brouillon jusqu'à sa signature (nom, date, version du corpus), journalisée dans le registre chaîné. Seule la réponse visée sort du cabinet.
+8. **La veille.** Quand une loi de finances modifie un article, chaque réponse visée qui le cite passe en « à revoir ».
+9. **L'évaluation.** Avant toute ouverture, et à chaque version du corpus :
+   - un jeu de 200 à 300 questions et réponses écrit par un fiscaliste ;
+   - mesures : exactitude des citations, taux de refus justes, absence de chiffres hors source ;
+   - les réponses corrigées par les experts l'enrichissent ensuite (§3).
 
-## 5. Les écrans qui manquent pour que l'IA soit utile
+### 4.3 L'ordre de construction
+
+1. Valider l'édition 2025 et ajouter les dates d'effet (fiscaliste + D) ; intégrer la LF 2026 comme version suivante.
+2. La résolution des citations et le contrôle mot pour mot : **STORY-1249**, en code.
+3. L'index hybride, sur l'instance et chez Money Vibes, et le filtre de version.
+4. L'**explication d'un calcul** et les **réintégrations probables** : sur la trace du moteur, peu de génération libre, donc le risque le plus bas. Premier usage à ouvrir.
+5. Le contrôle fiscal (1276) et l'optimisation (1277), déjà en code, sur ce socle.
+6. Le jeu d'évaluation et l'écran de question avec visa (§6).
+7. Les circulaires de l'OTR, puis les corpus UEMOA et OHADA.
+
+### 4.4 Quand l'assistant refuse
+
+- Aucun article en vigueur ne répond, ou les passages se contredisent.
+- L'exercice n'est couvert par aucune version validée du corpus.
+- On lui demande de **calculer** un impôt : il renvoie au moteur.
+- Dissimulation, fraude, ou montage dont le but est d'éluder l'impôt (abus de droit).
+- Contentieux en cours ou affaire pénale : il renvoie à l'associé.
+- Droit hors corpus (convention fiscale, code du travail et de la CNSS, doctrine absente) : il le dit, sans improviser.
+- Données de santé ou personne nommée (AD-27).
+- Le demandeur n'a pas le droit fiscal du dossier.
+
+## 5. La recherche dans les archives : utile, si elle est bien faite
+
+**Ce qui existe :**
+- FE-143 : recherche par début de mot sur le tiers et la référence, par mot entier dans le texte lu ; filtres nature, exercice, mois, montant ; option « chercher aussi chez mes autres clients », sous droits.
+- `document-service` (STORY-1122) : un **index aveugle**. Chaque mot y devient un jeton HMAC sous une clé propre au cabinet ; le texte lu n'est déchiffré qu'à l'indexation ; le texte des natures **sensibles** (bulletins de paie) n'est jamais indexé ; l'entrée d'une pièce détruite est vidée.
+
+**Ce que l'IA ajoute :**
+1. **La requête en langage naturel, traduite en filtres visibles.** « La facture CEET de mars 2025 » devient tiers = CEET, nature = facture d'achat, mois = 2025-03. Les filtres s'affichent en étiquettes modifiables, et l'utilisateur voit ce qui a été compris.
+   - Une **règle** suffit pour l'essentiel : dictionnaire des tiers du cabinet, noms de mois, natures, montants.
+   - Un petit **LLM local** ne sert que pour les phrases ambiguës.
+2. **Les champs extraits comme filtres** : HT, TVA, TTC, numéro, NIF, échéance (étape 3 du socle). Exemples : « les factures SODIGAZ de plus de 50 000 F », « la facture n° SG-4100 ».
+3. **La recherche par le sens**, pour « la facture du groupe électrogène » quand la pièce dit « fourniture d'un générateur ».
+   - Des plongements calculés **sur l'instance**, gardés **chiffrés sous la clé du cabinet**, à côté de l'index aveugle.
+   - **Jamais envoyés à la centrale**, ni à un fournisseur : un vecteur laisse deviner le texte.
+4. **Les questions chiffrées** (« combien a-t-on payé à CEET en 2025 ? ») sont **calculées sur les écritures** par la comptabilité, et chaque pièce est citée. **Jamais une somme écrite par un modèle.**
+5. **Les usages qui en dépendent** : feuilles de justification de la révision, pièces exigées par la banque, préparation d'un contrôle.
+
+**Ce que la recherche ne doit jamais faire :**
+- sortir de l'organisation, ou d'un dossier sans droit. **Le filtre de droits s'applique avant le classement**, pas après : sinon le nombre de résultats trahit l'existence d'une pièce ;
+- indexer ou résumer le texte d'une pièce sensible ;
+- montrer un extrait sans lien vers la pièce et son empreinte ;
+- inventer une pièce ou un résumé ;
+- envoyer le texte lu ou la requête à un modèle hors de l'instance ;
+- retrouver une pièce détruite à l'échéance de conservation.
+
+## 6. Les écrans qui manquent pour que l'IA soit utile
 
 Je les cite sans les dessiner. Toute maquette ira dans le prototype cumulatif.
 
-1. **La boîte de dépôt du cabinet.** On dépose un paquet de pièces de plusieurs clients et de plusieurs mois. Prospera propose le **dossier** (NIF ou nom lu) et le **mois** (date lue), puis forme des lots « dossier × mois ». Aujourd'hui, FE-149 ne travaille que sur un dossier et un exercice déjà ouverts.
-2. **Le rapport de lot.** Après l'inscription : lues, prêtes, corrigées (par champ), en échec, temps passé, taux de correction par fournisseur. C'est aussi la preuve du gain.
-3. **La saisie à la main d'une pièce illisible**, à côté de l'image. Elle manque au contrat de FE-149. Elle sert à la fois de repli et d'étiquette d'entraînement.
-4. **La zone lue surlignée et la confiance par champ** dans la relecture de FE-149. L'image est déjà à côté ; il manque le lien du champ vers sa zone.
-5. **L'import d'un relevé bancaire en PDF**, avec contrôle du solde (aujourd'hui refusé).
-6. **La lecture des captures et SMS de mobile money** dans « Caisse et mobile money ».
-7. **La question fiscale** : on pose la question, on lit la réponse avec ses articles verbatim, la version du corpus, le visa et les refus en clair. Le Copilot est hors de la 1.0 ; l'écran est à prévoir pour la suite.
-8. **La qualité de l'IA pour l'associé.** Taux d'acceptation par capacité et par collaborateur, « qui avait raison », motifs de rejet les plus fréquents. FE-192 ne signale que les mandats au-delà de 90 %.
-9. **Le consentement à l'export d'apprentissage et la revue de l'échantillon avant envoi** (DG et responsable des données, 1275). Il n'est pas dans la vue `app` ; il relève peut-être de la console d'instance. À trancher.
+**Déjà listés par la première version et par la note du socle :**
+1. la **boîte de dépôt du cabinet**, multi-dossiers, en lots « dossier × mois » ;
+2. le **rapport de lot** ;
+3. la **saisie à la main d'une pièce illisible**, à côté de l'image ;
+4. la **zone lue surlignée** et la confiance par champ ;
+5. l'**import d'un relevé bancaire en PDF** ;
+6. la **lecture des captures et SMS** de mobile money ;
+7. un **tableau de la qualité de l'IA** pour l'associé ;
+8. le **consentement à l'export d'apprentissage** et la revue de l'échantillon (peut-être dans la console d'instance).
 
-## 6. Les contraintes du poste pour les essais
+**Ajoutés par la relecture :**
+
+9. **Les feuilles « non prises en charge » du classeur DSF** : par feuille, la valeur proposée, sa source (règle, écriture, statuts lus) et la correction en un geste. Une extension de FE-096.
+10. **La trace d'une case du classeur** : la route `…/trace` existe, l'écran non.
+11. **L'assistant fiscal** : la question, la réponse structurée, les articles en texte exact avec leur version et leur date d'effet, les refus en clair, le visa, et le marquage « à revoir » après une loi de finances.
+12. **L'explication d'un calcul**, à côté de chaque montant du moteur (impôt, TVA, minimum forfaitaire).
+13. **Les réintégrations probables**, dans le résultat fiscal (FE-050) : proposées, avec article et montant, acceptées une par une.
+14. **La recherche en langage naturel** dans les archives (FE-143), avec ses filtres interprétés en étiquettes modifiables.
+15. **Le rapport de gestion annuel et le procès-verbal d'approbation des comptes**, depuis la liasse figée.
+16. **Le budget annuel d'une PME, prévu contre réalisé**, pour le dirigeant. Il existe pour les associations (FE-189), pas pour une entreprise.
+17. **La gestion du corpus légal** (console) : versions, dates d'effet, validation par le fiscaliste, circulaires.
+
+## 7. Les contraintes du poste pour les essais
 
 **Le poste :**
-- i7-1165G7 : 4 cœurs, 8 fils, AVX-512, carte graphique Iris Xe non utilisable pour l'inférence ;
+- i7-1165G7 : 4 cœurs, 8 fils, sans carte graphique utilisable ;
 - VM Docker de 7,6 Go ;
 - `qwen3:8b` sous Ollama, de 30 à 60 s par appel ;
 - Docker en pause aujourd'hui.
 
 **Faisable en local :**
-- **Tesseract** (déjà là) et **PaddleOCR** sur processeur (PP-OCRv4 mobile, environ 1 à 3 s par page, moins de 1 Go de mémoire). PaddleOCR est en Python : il se branche derrière l'`OcrProvider` de `document-service`, comme service à part, sans toucher au code métier. C'est le meilleur rapport gain sur effort ;
-- l'extraction des champs par règles, les contrôles de cohérence, la lecture du texte natif des PDF ;
-- la **recherche** sur le corpus : BM25 et petits plongements multilingues (`multilingual-e5-small` ou `bge-m3` quantifié). Les 1 185 articles s'indexent en quelques minutes ;
-- les **classeurs** classiques (régression logistique, fastText, LightGBM) entraînés sur les corrections : quelques secondes ;
-- la **rédaction** par `qwen2.5:3b` ou `qwen3:8b`, en **tâche de fond** (brouillons préparés la nuit, lots). Pas en interactif : 30 à 60 s par appel ne tiennent pas devant un collaborateur.
+- **PaddleOCR** (1 à 3 s par page) et Tesseract en repli ;
+- l'extraction par règles ;
+- le **remplissage des classeurs** : des règles, sans modèle ;
+- la **recherche** hybride sur le corpus (1 185 articles indexés en quelques minutes) et sur les archives ;
+- les statistiques des prévisions ;
+- les classeurs (régression logistique, LightGBM) ;
+- la **rédaction et le RAG en tâche de fond** : brouillons préparés la nuit, faits marquants du mois en lot.
 
 **Demande une carte graphique ou un modèle hébergé :**
-- **les modèles de vision** :
-  - Qwen2.5-VL 3B tourne sur processeur, mais à 1 à 3 min par page : bon pour quelques essais, pas pour un lot ;
-  - Qwen2.5-VL 7B et **olmOCR** (7B) demandent une carte de 16 à 24 Go ;
-- l'**affinage** (LoRA) d'un modèle de 3 à 8 milliards de paramètres sur les corrections ;
-- l'évaluation de lots de plusieurs centaines de pièces ;
-- la rédaction interactive.
+- les modèles de vision (Qwen-VL, olmOCR : plusieurs minutes par page sur ce processeur) ;
+- l'affinage d'un modèle ;
+- l'**assistant fiscal interactif** (une réponse en moins de 10 s) ;
+- l'évaluation de lots de centaines de pièces.
 
 **L'hébergement (AD-24 et AD-25) :**
-- en ligne, le modèle par défaut est un **modèle ouvert hébergé chez Money Vibes** (STORY-1270). Le **pays ou la région d'hébergement** figure dans la configuration de chaque modèle et dans le journal ;
-- un **fournisseur externe** n'est utilisé qu'avec l'**accord du client**, sous contrat interdisant l'entraînement et bornant la rétention, et toujours après masquage ;
-- un contenu de santé ou un pays qui interdit la sortie des données : modèle hébergé seulement, sinon refus ;
-- chez le cabinet, palier **P0 par défaut** sans carte graphique : règles, OCR, classeurs et gabarits, avec la mention « Rédigé sans modèle de langage ». P1 et P2 sont mesurés au démarrage (1269) ;
-- la loi togolaise sur les données personnelles (loi n° 2019-014, à confirmer par la revue juridique) s'applique aux pièces d'identité, à la paie et aux relevés.
+- en ligne, le modèle par défaut est un modèle ouvert hébergé chez Money Vibes, avec son **pays ou sa région d'hébergement** dans la configuration et dans le journal ;
+- un fournisseur externe n'est utilisé qu'avec l'accord du client, sans entraînement, avec une rétention bornée, et après masquage ;
+- chez le cabinet, **P0 par défaut** sans carte graphique : règles, OCR, recherche, statistiques, gabarits, avec la mention « Rédigé sans modèle de langage » ;
+- la loi togolaise sur les données personnelles (loi n° 2019-014, à confirmer par la revue juridique) s'applique aux pièces d'identité, à la paie, aux relevés et aux archives.
 
-**Mon conseil d'ordre de marche :**
-1. PaddleOCR derrière `OcrProvider` (**STORY-1287**), et l'enregistrement champ par champ des corrections (§3.1) ;
+**Ordre de marche conseillé (revu) :**
+1. PaddleOCR (STORY-1287) et l'enregistrement champ par champ des corrections ;
 2. la boîte de dépôt et le rapport de lot ;
-3. le relevé bancaire en PDF ;
-4. un classeur d'imputation entraîné sur les corrections réelles ;
-5. le RAG fiscal sur le corpus validé et versionné ;
-6. en dernier, la lecture par modèle de vision, sur un modèle hébergé.
-
-*Notes pour plus tard :* **Qwen2.5-VL** et **olmOCR** sont les deux candidats de la lecture par modèle (1271). Ils sont à évaluer sur un jeu de 200 pièces togolaises réelles, relues, avant tout choix. Ce jeu sera constitué par l'enregistrement des corrections décrit au §3.
+3. le **remplissage des classeurs** par règles (DSF, feuilles de révision) ;
+4. le **corpus fiscal validé et daté**, puis l'explication des calculs et les réintégrations probables ;
+5. la recherche aux archives (requête → filtres, champs extraits) ;
+6. le relevé bancaire en PDF ;
+7. la rédaction sourcée du rapport au dirigeant ;
+8. le classeur d'imputation entraîné sur les corrections ;
+9. l'assistant fiscal ouvert aux questions ;
+10. en dernier, les modèles de vision, sur un modèle hébergé.
