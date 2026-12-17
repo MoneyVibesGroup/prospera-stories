@@ -30,8 +30,10 @@ lus par le modèle de langage), qui s'appuient sur les boîtes.
   processeur) servi par une petite API HTTP interne (`GET /sante`, `POST /lire`), versions épinglées
   (`requirements.txt`), modèles téléchargés **à la construction de l'image** (aucun réseau au démarrage), utilisateur
   non root, son `Dockerfile` et son compose à part (profil `ocr-paddle`, `restart: "no"`, borne mémoire).
-- **AC-2 — Le choix du moteur** : `OCR_PROVIDER=tesseract|paddle` ; **Tesseract reste le défaut** tant que la bascule
-  n'est pas prouvée. Seule la liaison de `OcrModule` change ; aucun code métier ne connaît Paddle.
+- **AC-2 — Le choix du moteur** : `OCR_PROVIDER=tesseract|paddle|auto` ; **Tesseract reste le défaut** de la story.
+  `auto` (Q-D-59) : les images (photos, tickets) vont à Paddle, les PDF et les pages de PDF rendues par l'appelant
+  (`source: 'page-pdf'`, lecteur de la GED) vont à Tesseract ; le repli de AC-3 ne change pas. Seule la liaison de
+  `OcrModule` change ; aucun code métier ne connaît Paddle.
 - **AC-3 — Le repli** : sidecar absent, en échec, hors délai ou pas prêt ⇒ la pièce est lue par Tesseract, le résultat
   porte `repli { de: 'paddle', cause }` et le journal le dit ; une image que Paddle juge illisible n'est **pas**
   rejouée (c'est la pièce, pas le service). Après un échec, Paddle n'est plus appelé pendant une pause courte.
@@ -70,8 +72,9 @@ lus par le modèle de langage), qui s'appuient sur les boîtes.
   Pause après échec : `OCR_PADDLE_PAUSE_MS` (60 s) ; délai par page : `OCR_PADDLE_DELAI_MS` (60 s).
 - **D-1287-6 — Confiance** : Paddle rend 0..1 par ligne ; la confiance d'une page est la moyenne pondérée par le
   nombre de caractères, celle d'un document pondérée par le nombre de mots (comme Tesseract). `extract()` la rend à
-  l'échelle 0–100 (chemin KYC inchangé). Le seuil reste celui de la configuration (40) ; Paddle est souvent très sûr
-  de lui, même faux : le seuil propre à Paddle se décide sur la mesure (Q-D-59).
+  l'échelle 0–100 (chemin KYC inchangé). Paddle est souvent très sûr de lui, même faux : son seuil `unreadable` est
+  une variable à part, `OCR_PADDLE_MIN_CONFIDENCE` (défaut : `OCR_MIN_CONFIDENCE`, 40), appliquée au moteur qui a
+  réellement lu la pièce (Q-D-60). Les seuils des pièces du dossier (0,3) et des pages de la GED ne changent pas.
 - **D-1287-7 — Mots dans une ligne** : la zone d'un mot est la part de la ligne au prorata de ses caractères (espaces
   compris). Approximation honnête pour une ligne horizontale ; elle sert à surligner et à citer, pas à mesurer.
 - **D-1287-8 — Langue** : un modèle chargé au démarrage du sidecar (`PADDLE_LANGUE=fr`, le modèle latin lit aussi
@@ -81,14 +84,19 @@ lus par le modèle de langage), qui s'appuient sur les boîtes.
 - **D-1287-10 — Lancement** : compose à part (`ocr-paddle/docker-compose.yml`, profil `ocr-paddle`), jamais dans la
   pile par défaut ; `restart: "no"` ; `mem_limit` 2 Go (VM Docker de 7,6 Go sur ce poste).
 
-## Questions au PO (choix par défaut appliqués)
+## Questions au PO
 
-- **Q-D-59** — Bascule par défaut sur Paddle en 1.0 ? **Défaut : non**, Tesseract reste le défaut ; Paddle activé par
-  `OCR_PROVIDER=paddle` là où la mesure le justifie (photos, tickets), la bascule se décide sur le tableau de AC-6.
-- **Q-D-60** — Seuil de confiance de Paddle ? **Défaut : le même seuil (40/100)** jusqu'à la mesure ; un seuil propre
-  à Paddle (proposé : 70/100) si la mesure montre des lectures fausses à confiance haute.
-- **Q-D-61** — Langues ? **Défaut : français seul** (modèle latin, qui lit l'anglais des factures importées) ; l'anglais
-  explicite et d'autres alphabets plus tard.
+- **Q-D-59 — choix du PO (Fable), 17/12, modifié** — Bascule par défaut sur Paddle en 1.0 ? Tesseract reste le défaut
+  de la story. `OCR_PROVIDER` accepte `tesseract` (défaut), `paddle` et `auto` : en `auto`, les images (photos, tickets)
+  vont à Paddle, les PDF rendus à Tesseract ; le repli de D-1287-5 ne change pas. **`auto` deviendra le défaut de la
+  1.0** si, sur un échantillon réel de photos, Paddle fait **nettement moins d'erreurs** que Tesseract, en **10 s par
+  page au plus** sur processeur et avec **2 Go au plus** pour le sidecar (chiffres à ajuster à la mesure) ; sinon
+  `auto` reste optionnel.
+- **Q-D-60 — choix du PO (Fable), 17/12, confirmé** — Seuil de confiance de Paddle : 40/100 jusqu'à la mesure, mais
+  dans sa **variable à part**, `OCR_PADDLE_MIN_CONFIDENCE` (passer à 70 sans toucher au code). La valeur finale sort
+  de la mesure par moteur de STORY-1288.
+- **Q-D-61 — choix du PO (Fable), 17/12, confirmé** — Langues : français seul, `PADDLE_LANGUE=fr`, aucune autre langue
+  en 1.0.
 - **Q-D-62 — tranchée par l'utilisateur, 17/12** — Modèles qui lisent l'image directement (Qwen2.5-VL, Qwen3-VL,
   olmOCR) : le plan du lot 9 (§4.4) les citait pour la lecture des pièces. **Décision : une simple note, hors 1.0**
   (plusieurs minutes par page sur ce poste, sans carte graphique) ; à reconsidérer avec une carte graphique. Fable ne
