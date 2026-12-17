@@ -1,6 +1,6 @@
 # STORY-1277 : L'optimisation fiscale légale — scénarios avec leur base légale, chiffrés par le moteur de calcul
 
-Status: ready-for-dev (2026-12-17) — **poste 2** (règle §1.11) ; lot 10 de B, n° 22, prise en avance
+Status: code (2026-12-17) — **poste 2** (règle §1.11) ; lot 10 de B, n° 22, prise en avance
 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 22 ; identifiant réservé par le plan). Sera marquée `code` (PR non
 fusionnée, empilée sur la PR #10 de 1276, elle-même empilée sur la PR #5 de 1249) et intégrée par le poste 1 **après 1248**.
 
@@ -182,3 +182,21 @@ catalogue (1248).
 La PR de code est **empilée sur la PR #10** (base `MNV-1276`), en `code`, **non fusionnée** : à rebaser sur `dev` après #5 et #10,
 elles-mêmes après 1248 (garde `IA_NOT_ENTITLED`, arbitrage du PO du 16/12 point 1). Le module est inerte tant que le catalogue ne
 l'inscrit pas.
+
+## Livraison (poste 2, 17/12)
+
+- **PR** : prospera-ia-service **#11** (`MNV-1277`, tête `a829693`, base **`MNV-1276`**, empilée sur #10 puis #5, **non fusionnée**).
+  Fiche, catalogue et annonce : stories #1527.
+- **Prouvé sans Docker** : tsc 0, eslint 0, build (référentiel dans `dist/`), jest complet 426 verts / 69 sautés (dont 44 de 1277) ;
+  **mutations 14/14 tuées** (scénario sans article résolu, économie recalculée hors moteur, obligation chiffrée comme option, scénario
+  « appliqué », plancher décidé localement, source non résolue, régime synthétique, dégressif sans coefficients, option sans article,
+  classement, garde-fou omis, rappels sans scénario, chiffrages divergents, montant négatif) ; un 15e mutant (garde redondante des
+  sources) était équivalent : la garde a été retirée ; la capacité passe par le port (proposition conforme au contrat, `NON_SOURCEE`
+  sans scénario sourcé).
+- **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `ModuleOptimisationFiscale`), `test/mongo`, `test/pile`, suites
+  Kafka (Node 24), inscription au catalogue de 1248 (`ficheOptimisationFiscale(service)`), rebase sur `dev` après #5 et #10.
+- **Demande → C** : route de simulation sans état (leviers → impôt, économie réelle, `baseRetenue`) absente de `fiscal` et de `balance` ;
+  d'ici là l'appelant simule un brouillon 096 et recopie le résultat dans `chiffrages[]`.
+- **→ A (FE-052)** : lire `scenarios[]` (base légale résolue, conditions, risques, justificatifs manquants, `chiffrage`), `comparatif`,
+  `combinaisons[]`, `obligations[]`, `interdits[]`, `indisponibles[]` (`PARAMETRE_NON_PUBLIE` pour le dégressif, `OPTION_SANS_ARTICLE`
+  pour la zone franche) ; la phrase du plancher est servie (`phrasePlancher`) ; « chiffrage à venir » tant que l'appelant ne chiffre pas.
