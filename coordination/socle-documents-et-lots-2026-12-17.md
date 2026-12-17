@@ -43,4 +43,4 @@ manuscrit). Mais sur ce poste (i7-1165G7, sans carte graphique utilisable, VM Do
 prend **plusieurs minutes par page** et la plus grande part de la mémoire. **Pas pour la 1.0** : à reconsidérer avec une
 carte graphique (instance hébergée ou serveur du cabinet), en complément de l'étape 4 pour les seules pièces que
 PaddleOCR lit mal, jamais à la place de l'OCR. Le plan du lot 9 (§4.4) citait Qwen2.5-VL pour la lecture des pièces :
-ce choix devient cette note (Q-D-62).
+ce choix devient cette note (Q-D-62, tranchée par l'utilisateur le 17/12 : hors 1.0).

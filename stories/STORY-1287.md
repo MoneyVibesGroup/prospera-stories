@@ -89,9 +89,10 @@ lus par le modèle de langage), qui s'appuient sur les boîtes.
   à Paddle (proposé : 70/100) si la mesure montre des lectures fausses à confiance haute.
 - **Q-D-61** — Langues ? **Défaut : français seul** (modèle latin, qui lit l'anglais des factures importées) ; l'anglais
   explicite et d'autres alphabets plus tard.
-- **Q-D-62** — Modèles qui lisent l'image directement (Qwen2.5-VL, Qwen3-VL, olmOCR) : le plan du lot 9 (§4.4) les
-  citait pour la lecture des pièces. **Défaut : note seulement, pas pour la 1.0** (plusieurs minutes par page sur ce
-  poste, sans carte graphique) ; à reconsidérer avec une carte graphique.
+- **Q-D-62 — tranchée par l'utilisateur, 17/12** — Modèles qui lisent l'image directement (Qwen2.5-VL, Qwen3-VL,
+  olmOCR) : le plan du lot 9 (§4.4) les citait pour la lecture des pièces. **Décision : une simple note, hors 1.0**
+  (plusieurs minutes par page sur ce poste, sans carte graphique) ; à reconsidérer avec une carte graphique. Fable ne
+  s'y prononce pas.
 
 ## Preuves attendues
 

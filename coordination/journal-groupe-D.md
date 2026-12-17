@@ -2578,10 +2578,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   consentement : mention au contrat et à la notice, données bornées à l'organisation, effacement avec la pièce).
   Ajouts : effacement par tiers dans AC-7 (D-1288-10) ; juriste avant l'export (IPDCP, qualification de « personne
   morale »). Détail : `stories/STORY-1288.md`.
-- **Q-D-59 → Q-D-62 (2026-12-17, STORY-1287) — ouvertes, défauts appliqués, à trancher par Fable** : Q-D-59 bascule
+- **Q-D-59 → Q-D-61 (2026-12-17, STORY-1287) — ouvertes, défauts appliqués, à trancher par Fable ; Q-D-62 tranchée par
+  l'utilisateur le 17/12** : Q-D-59 bascule
   par défaut sur Paddle en 1.0 (défaut : non, Tesseract reste le défaut) ; Q-D-60 seuil de confiance de Paddle (défaut :
   40/100 comme Tesseract jusqu'à la mesure) ; Q-D-61 langues (défaut : français seul, modèle latin) ; Q-D-62 Qwen-VL et
-  olmOCR (défaut : note seulement, pas pour la 1.0). Détail : `stories/STORY-1287.md`.
+  olmOCR (**tranchée par l'utilisateur, 17/12** : une simple note, hors 1.0 ; Fable ne s'y prononce pas). Détail : `stories/STORY-1287.md`.
 - **Q-D-58 (2026-12-16, FE-170) — TRANCHÉE par Fable le 16/12 (PO délégué)** : les écarts de l'écran livré à la
   maquette sont acceptés et le prototype s'aligne (PR de docs `docs-fe170-2`) ; D-170-1 retouchée (« Enregistrer et
   essayer »), D-170-4 corrigée pour la fenêtre d'essai (libellé du compte lu au plan du dossier choisi), les autres
