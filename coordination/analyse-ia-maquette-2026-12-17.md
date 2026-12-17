@@ -8,6 +8,13 @@
 - la recherche des anciennes factures aux archives ;
 - le conseil fiscal, que l'IA traitera avec un RAG, de façon professionnelle.
 
+**Deuxième relecture du 17/12** : passe dédiée, écran par écran et geste par geste, sur trois grands parcours :
+- **l'Atelier** (§8) ;
+- **le dossier de financement** (§9) ;
+- **le module Bilan** (§10).
+
+Elle met à jour le classement (§11) et mesure la couverture de chaque module dans la note (§12). Les sections 1 à 7 restent valables ; quand elles divergent, ce sont les sections 8 à 12 qui font foi.
+
 **Auteur** : groupe D, sous-session d'analyse. Aucun code écrit ; aucune maquette dessinée.
 
 **Note sœur** : `coordination/socle-documents-et-lots-2026-12-17.md` (la chaîne de lecture des pièces en six étapes, STORY-1287 PaddleOCR). Les deux notes s'accordent. Le propriétaire de l'enregistrement des corrections est `document-service`, sur l'instance.
@@ -413,3 +420,265 @@ Je les cite sans les dessiner. Toute maquette ira dans le prototype cumulatif.
 8. le classeur d'imputation entraîné sur les corrections ;
 9. l'assistant fiscal ouvert aux questions ;
 10. en dernier, les modèles de vision, sur un modèle hébergé.
+
+---
+
+## 8. L'Atelier, geste par geste (deuxième relecture)
+
+**Ce que l'Atelier est.** C'est le module amont (D13). Il **reconstruit une balance** à partir de trois sources : un export de logiciel (Sage, SAARI), une saisie ou ingestion directe (IMF, distributeur), ou les cahiers et pièces photographiés. Depuis le lot 8, il tient aussi la saisie au journal.
+
+**Les deux services**, et qui les tient :
+- `balance-service` (à C depuis le 15/12) : sources, profils, cahiers, rattachement, rapprochement, fiscal, balances ;
+- `prospera-comptabilite-service` : factures, écritures, brouillard, clôture.
+
+**Vues relues** (page `atelier`, 20 onglets, plus ce qui y mène) :
+- l'entrée « d'où vient votre balance ? » (accès, refus e-mail, KYC, droit) ;
+- les **sources** (choix de la source, paramétrage du référentiel et du paquet, attente des axes FE-146) ;
+- les **profils d'import** (FE-048), les **balances stockées** et leur validation (FE-027, FE-058), la **reprise d'à-nouveaux** ;
+- les **cahiers** de recettes et de dépenses (FE-043, FE-044 : dépôt des images, relecture, application) ;
+- le **rattachement** au plan (FE-046) ;
+- le **rapprochement** (FE-049, FE-069 ; état et export FE-077) ;
+- **Impôts et taxes** (FE-051, FE-050) ;
+- les factures (FE-149/150), les écritures proposées (FE-159), le brouillard (FE-171, FE-191), les récurrentes (FE-172), la clôture du mois (FE-160), la fin d'exercice (FE-161), la caisse et le mobile money (FE-162), les anomalies et l'export (FE-163), l'import d'écritures (FE-169), le reporting (FE-165), les immobilisations (FE-097/098), l'inventaire (FE-084) ;
+- côté dossier : le **plan comptable propre** (FE-148) et le **profil de la société lu par OCR** (FE-040/041) ;
+- côté Bilan : la **table de passage** (FE-030, route de suggestion FE-056).
+
+**Stories relues** : 082 → 085, 086, 089/090, 100 → 102, 391/392, 403, 418 → 425, 1020, 1097 → 1099, 1287, 1288.
+
+| # | Geste (vue) | L'utilisateur aujourd'hui | Ce que l'IA ferait | Technique suffisante | Gain | Risque | Ce qui existe | Prio. | Correction à enregistrer |
+|---|---|---|---|---|---|---|---|---|---|
+| A1 | Choisir la source (Sources) | Choisit Sage, directe ou cahiers | — | Règle | — | — | Livré | — | — |
+| A2 | Créer un profil d'import (FE-048) | Désigne les colonnes compte, libellé, solde, mouvements | Reconnaître les colonnes par l'en-tête **et par le contenu** (format d'un numéro de compte, montants, colonnes par paire) | **Règle** (déjà « Suggéré » sur l'en-tête) | Faible | Une colonne décalée reste plausible : l'aperçu brut est gardé | Suggestion sur l'en-tête | P3 | Colonne réaffectée (le profil la garde déjà) |
+| A3 | Importer un export Sage ou SAARI → balance | Dépose, analyse, enregistre | — | Règle + contrôle d'équilibre | — | — | Livré | — | — |
+| A4 | Saisie directe ; **statut de preuve** (fichier, OCR, saisie, estimé) (Balances) | Saisit ; une balance « majoritairement estimée » est signalée | Pour chaque ligne estimée, **retrouver aux archives la pièce qui la justifierait**, ou la demander au client | **Recherche** aux archives (§5) + règle | Moyen : une balance justifiée se défend mieux | Faible | Statut de preuve servi | P2 | Pièce rattachée ou refusée |
+| A5 | Reprise d'à-nouveaux | Prévisualise, reporte | — | Règle | — | — | Livré | — | — |
+| A6 | **Plan du client** à 8 caractères, plan du cabinet (FE-148), compte inconnu (STORY-1250) | Choisit le compte du plan | Proposer le compte d'après le libellé et la classe | **Recherche** + règle | Moyen à la reprise d'un client | Faible | Voie B (8 caractères) livrée ; 1250 (B) | **P1** | Compte retenu (`ia.proposition.decidee@1`) |
+| A7 | **Table de passage** : un compte non reconnu → un poste de la liasse | « Affecter à un poste », compte par compte ; le compte d'attente se solde | Proposer le poste d'après le libellé, et **la surcharge déjà posée par le cabinet** dans un autre dossier | Règle (route de suggestion FE-056) + **mémoire** des surcharges | Moyen | Fiscal : un poste faux déplace la liasse. Le compte d'attente n'est jamais proposé | Suggestion servie | **P1** | Surcharge locale posée = étiquette |
+| A8 | **Cahiers : déposer les images du mois** (photos de cahier, captures mobile money, factures normalisées) | Déclare le type de pièce : « jamais deviné du format » | **Lire** (PaddleOCR) ; plus tard, **proposer le type** au dépôt, confirmé d'un geste, pour ne plus avoir deux dépôts séparés | **OCR** (STORY-1287) ; type : **Classeur** sur l'image et le texte | **Fort** pour la PME informelle | Une facture lue comme un reçu perd son HT, sa TVA et son NIF : le type reste confirmé par l'humain | Dépôt OCR (084), 1287 ready-for-dev | **P1** OCR ; P2 type | Type de pièce corrigé |
+| A9 | **Relire le lot** : `DATE_MANQUANTE`, `SENS_CONTRAIRE`, `DOUBLON_PROBABLE` | Saisit la date illisible ; décide | Proposer la date à partir des lignes voisines de la même page (une page de cahier suit l'ordre des jours) | **Règle** (encadrement par les voisines), jamais appliquée sans geste | Faible à moyen | Un mois faux dans un document opposable : jamais par défaut | Signaux servis ; rien n'est pré-coché sous le seuil | P2 | Date saisie (STORY-1288) |
+| A10 | **Appliquer** (`POST …/pieces/ocr/{lotId}/appliquer`) | Applique les pièces retenues | — | Règle | — | — | `auditOcr` sur chaque ligne (lot, pièce, confiance, brut) | — | **Le couple lu / retenu** : `balance-service` doit le remettre à `document-service` (trou relevé par STORY-1288) |
+| A11 | **Rattacher les recettes** (classe 7) : règle exacte sur le libellé ou le tiers → mots-clés → **701 par défaut** | Pose des règles. « SODIGAZ » ne prend pas « SODIGAZ SA » ni « Sodigaz Lomé » : une règle par écriture exacte | (a) **Regrouper les variantes d'un tiers** et proposer la règle qui les couvre ; (b) remplacer le **701 par défaut** (« pas un choix ») par une proposition apprise des corrections | (a) **Recherche floue** sur les tiers ; (b) **Classeur** sur libellé, tiers et activité | **Fort** : un CA mal ventilé passe inaperçu, la balance restant équilibrée | Fiscal moyen. Une règle reste décidée par un humain | Règles, mots-clés, origine `REGLE` / `MOT_CLE` / `ACTIVITE` / `DEFAUT` (418) | **P1** (a) ; P2 (b) | Compte changé après `DEFAUT` ou `MOT_CLE`. **À garder : l'origine n'est pas conservée à l'écriture** (limite écrite dans la maquette) |
+| A12 | **Cahier de dépenses** : la catégorie porte le compte ; aucune n'est pré-sélectionnée | Choisit la catégorie de chaque dépense | Proposer la catégorie (mémoire, puis classeur), **jamais pré-cochée** | **Mémoire** (STORY-1099) + **Classeur** | Moyen | Fiscal : la déductibilité est portée par la catégorie | Mémoire des choix des cahiers | P2 | Catégorie retenue |
+| A13 | Page mixte (recettes et dépenses sur la même image) | — : la destination par ligne est servie (403) | — | Règle (sens lu) | — | — | Livré | — | — |
+| A14 | **Profil de la société lu par OCR** (statuts, carte CFE → `profil-societe/ocr/{extractionId}/appliquer`) | Relit, corrige, applique | Meilleure lecture (PaddleOCR) ; dirigeants et capital repris dans la DSF (§1.3) | **OCR** | Moyen | Données personnelles (dirigeants) : sur l'instance | 081 livrée | P1 | Champ rectifié (STORY-1288, source `profil`) |
+| A15 | **Relevé bancaire** : profil de relevé, vocabulaire de l'opérateur (« Cash-in », « Frais ») | Classe chaque mot en entrée ou en sortie : « aucune machine ne sait » | Proposer le sens d'un mot inconnu à partir des montants et du solde après opération (le solde qui s'enchaîne dit le sens) | **Règle** (chaîne des soldes) | Faible | Une sortie rangée en entrée fausse la trésorerie : toujours confirmé | Refus `SENS_INDETERMINE` | P3 | Sens classé |
+| A16 | Relevé en **PDF** | Refusé | Lire le tableau, contrôler la chaîne des soldes | Texte du PDF, puis **OCR de tableau** | **Fort** | Moyen | Rien ; étape 1 du socle | P2 | Lignes corrigées |
+| A17 | **Pointage** : l'exact est appliqué seul, le reste est « à trancher » (date décalée, remise groupée, règlement fractionné) | Confirme ou rejette | — de plus : des règles le font déjà, avec leur motif | Règle | — | — | Livré | — | Proposition refusée (déjà tracée) |
+| A18 | **Qualifier les écarts** : encaissements et décaissements non déclarés, recettes sans encaissement | Justifie ou marque « à corriger », motif obligatoire | Proposer la **nature** de l'écart d'après le libellé bancaire : « VERSEMENT ESPECES GUICHET » = virement interne de la caisse, **pas une recette non déclarée** ; « PRLV ECHEANCE PRET » = remboursement d'emprunt (capital et intérêts) ; « FRAIS TENUE DE COMPTE » = frais bancaires | **Règle** (lexique bancaire des banques togolaises) + **Classeur** ensuite | **Fort** : c'est là que se jouent la TVA et l'IS | **Fiscal élevé** : jamais tranché d'office ; la décision reste signée | Qualification à la main | **P2** | Qualification retenue et motif |
+| A19 | État de rapprochement, export PDF ou XLSX (FE-077) | Exporte, signe banque par banque | — | Règle | — | — | Livré (1020) | — | — |
+| A20 | **Impôts et taxes** de l'Atelier (FE-051, FE-050) | Relit ; saisit les réintégrations | Le moteur calcule. L'assistant **explique** et propose les **réintégrations probables** (§1.6, §4) | Règle + **RAG** | Fort | Fiscal | Moteur livré | P2 | Réintégration acceptée ou refusée |
+| A21 | **Valider ou rejeter la balance** (FE-058), motif obligatoire | Valide, engage sa responsabilité | Avant le geste, une **liste des risques** : lignes estimées, écarts non qualifiés, lignes au 701 par défaut, compte d'attente non soldé | **Règle** | Moyen : évite une balance fausse et figée | Faible | Statut de preuve, équilibre | **P1** | — |
+| A22 | **Passer au fiscal et au Bilan** (STORY-100 → 102 : contrat canonique, ingestion directe `balance.submitted`) | — : la balance validée est disponible | — | Règle (contrôle d'équilibre FR-A25) | — | — | Livré | — | — |
+| A23 | Factures, flux, brouillard, récurrentes, clôture, fin d'exercice, caisse, anomalies, import, reporting, immobilisations, inventaire | Voir §1.1, §1.2, §1.5 | Voir §1.1, §1.2, §1.5 | — | — | — | — | — | Voir §3.1 |
+
+**Ce que la relecture de l'Atelier change :**
+- **Quatre usages nouveaux** :
+  - regrouper les variantes d'un tiers dans le rattachement (P1) ;
+  - qualifier les écarts de rapprochement (P2) ;
+  - lister les risques avant de valider une balance (P1, par règles) ;
+  - retrouver les pièces des lignes estimées (P2).
+- **Deux enregistrements à ne pas oublier** :
+  - le couple lu / retenu à l'application d'un lot de cahier, qui manque aussi côté `balance-service` (STORY-1288) ;
+  - l'**origine** du compte (`DEFAUT`, `MOT_CLE`…), aujourd'hui perdue à l'écriture : sans elle, impossible d'apprendre quelles propositions étaient fausses.
+
+## 9. Le dossier de financement, geste par geste (deuxième relecture)
+
+**Ce que c'est.**
+- L'onglet `financement` de la fiche dossier : la liste des demandes de prêt.
+- L'écran d'une demande, en sept étapes : **projet, banques, pièces, chiffres, garanties, dossier pour la banque, suivi**.
+- Il s'appuie sur le **prévisionnel** et la **projection** du Bilan (FE-035, FE-036).
+- Le service est `bilan-service` (C, module financement). Les fichiers sont rangés par `document-service` (STORY-1213, **hors de la GED**).
+
+**Vues relues** :
+- la liste des demandes (états brouillon, prêt, remis, accordé, refusé, abandonné) ;
+- la création et l'abandon (motif) ;
+- les étapes 1 à 7 et leurs variantes : jeune société ou société établie ; pro forma expiré ou deux pro forma ; dette existante ; projection retenue ; montant soutenable et différé ; garanties ; dossier figé ; suivi par banque (remis, compléments, comité, accord, contre-proposition, refus, offres comparées, conditions préalables, décaissement).
+
+**Stories relues** : 1083, 1084, 1085, 1086, 1104 → 1111, 1213, 1241, 1265, AP-50 ; `prospera-microfinance-service` (README, modules).
+
+**Les SFD.** La maquette ne fait demander un prêt qu'à des **banques** : BOA, Orabank, Ecobank, ou une « banque générique de l'UEMOA ». Une SFD n'apparaît que comme **client** du cabinet, avec le référentiel `sfd-bceao`.
+
+`prospera-microfinance-service` tient le **portefeuille d'une SFD** : membres, dépôts, crédits par événements, échéancier, classement et provisionnement BCEAO, états DIMF, ratios prudentiels. Ce n'est **pas** un canal de demande de prêt pour une PME.
+
+| # | Geste (étape) | L'utilisateur aujourd'hui | Ce que l'IA ferait | Technique suffisante | Gain | Risque | Ce qui existe | Prio. | Correction à enregistrer |
+|---|---|---|---|---|---|---|---|---|---|
+| F1 | Créer la demande : objet, type (investissement, trésorerie, crédit-bail), durée, différé (1) | Saisit | — | Règle | — | — | 1083 | — | — |
+| F2 | **Déposer le pro forma** (1, STORY-1104) | Dépose le fichier **et saisit** fournisseur, numéro, date, validité, TTC (« le TTC est le montant lu sur la pièce ») | **Lire le pro forma** comme une facture : fournisseur, numéro, date, TTC ; HT et TVA se déduisent ; validité calculée ; expiré = bloquant | **OCR + règles** : même chaîne que les factures (socle, STORY-1287) | Moyen (2 à 5 pro forma par demande), mais presque gratuit une fois le socle fait | Montant financé faux → relecture obligatoire, rien n'est figé sans le geste | Rangement 1213 ; lecture : rien | **P1** (réutilise le socle) | Champ rectifié → STORY-1288, avec une **source `financement`** à ajouter |
+| F3 | Frais annexes, apport, montant demandé (1) | Coche, saisit l'apport | — ; le repère d'apport (20 à 30 %, 30 à 40 % pour une jeune société) est une règle | Règle | — | — | 1104 | — | — |
+| F4 | Profil de l'entreprise, établie ou jeune (3) | Lit le profil déduit, le modifie | — | Règle (date de création, exercices validés) | — | — | Dessiné | — | — |
+| F5 | Choisir 1 à 3 banques et la relation du client avec chacune (2) | Coche « déjà client, compte mouvementé » ou « nouveau » | **Déduire la relation** des comptes bancaires du dossier (compte 521 par banque, ancienneté, mouvements au rapprochement) | **Règle** sur les données de l'Atelier | Faible à moyen | Faible | « Préremplie quand elle est connue » (à venir) | P2 | Relation corrigée |
+| F6 | **Les pièces exigées** par banque (3, STORY-1085 : 32 exigences ; AP-50, 1265) | « Ce qui est déjà dans Prospera est coché » ; dépose le reste | **Retrouver la pièce aux archives** (statuts, RCCM, carte NIF, attestations OTR et CNSS, relevés), **lire sa date de validité**, dire « expirée » | **Recherche** (§5) + **Classeur** de type + **OCR** de la date | **Fort** : la chasse aux pièces est le temps mort du dossier | Une attestation périmée remise à la banque : la date lue est relue | Statuts fournie, manquante, expirée, sans objet | **P2** | Pièce rattachée ou refusée ; date corrigée |
+| F7 | Demander au client les pièces manquantes (message WhatsApp ou e-mail prêt) | Envoie | — | Gabarit | — | Jamais envoyé seul | Dessiné | — | — |
+| F8 | **Dettes existantes** (4, STORY-1084) | « Un clic : nous préparons la ligne, vous vérifiez » | (a) Lire le **tableau d'amortissement** ou le contrat du prêt en cours ; (b) **repérer une dette non déclarée** aux prélèvements « ÉCHÉANCE PRÊT » du rapprochement et aux comptes 16 | (a) **OCR** ; (b) **Règle** | Moyen | **Élevé** : une dette oubliée rend le dossier faux devant la banque | Emprunts du dossier, échéancier calculé | P2 | Dette ajoutée ou retirée |
+| F9 | **Créer la projection depuis l'historique** (4, STORY-1111) : hypothèses reprises des exercices validés, projet injecté | Complète les trois informations propres au projet (« brouillon proposé ») | Brouillons des informations propres au projet appuyés sur des **repères** : projets comparables du cabinet, secteur NAEMA, en agrégats consentis | **Stat.** (agrégats, k ≥ 5) ; jamais un LLM | Moyen | **Élevé** : une hypothèse gonflée trompe la banque. Toujours « brouillon, avec sa source » | Hypothèses de l'historique (1111 livrée) | P3 | Valeur retenue contre brouillon |
+| F10 | **« Les hypothèses tiennent-elles ? »** (vert, ambre, rouge) (4) | Lit « À justifier : appuyez-le sur des contrats » | Rédiger la **justification** à partir des pièces déposées (contrats, bons de commande, tournées) et la placer dans la note de présentation | **LLM** sourcé (chaque phrase cite sa pièce) | Moyen | Moyen | Repères par règle (1111) | P2 | Texte réécrit |
+| F11 | Ratios de la banque (couverture du service de la dette, capacité d'endettement, autonomie), montant soutenable, différé, scénario prudent (4) | Lit, ajuste | — : du calcul ; l'assistant peut **expliquer** un ratio | Règle (moteur 1111) | — | — | Livré | — | — |
+| F12 | **Garanties** (5, STORY-1106) : type, bien, valeur, décote, couverture ; « la suggestion du gage n'est jamais ajoutée d'office » | Saisit | Pré-remplir la description du bien depuis la pièce (carte grise, titre foncier, police d'assurance) ; **jamais la valeur** | **OCR** | Faible | La valeur et la décote restent humaines | Dessiné, 1106 | P3 | Champ corrigé |
+| F13 | **Synthèse d'une page** en tête du dossier pour la banque (6, STORY-1086) : points forts et de vigilance « tirés de règles, sans texte libre généré ni IA » | Relit, fige | — : la décision D-1086 est bonne ; une reformulation peut venir plus tard | Règle | — | — | 1086 | P3 | — |
+| F14 | **Documents générés** (6, STORY-1109) : note de présentation (société établie), plan d'affaires (jeune société, questionnaire court), lettre de demande, décision des associés, engagement de domiciliation, CV du promoteur ; blocs « à compléter » | Rédige les blocs dans Word ; « modèles remplis, sans IA » (option IA à décider par l'utilisateur) | Rédiger les **blocs à compléter** (parcours du promoteur, marché, clients, stratégie) à partir du **questionnaire** et d'un entretien. Les chiffres et tableaux restent ceux de Prospera | **LLM** sourcé (FE-190, AD-26) | **Fort** : c'est l'heure de rédaction la plus longue du dossier | Engagement du cabinet (visa 1241) : une phrase sans source est marquée | Gabarits livrés (1109) | **P2** (premier usage du langage dans le financement) | **Le texte déposé qui remplace le généré** : les deux restent dans l'historique, c'est un couple d'entraînement tout fait |
+| F15 | Visa du cabinet, figement, un dossier par banque (6, STORY-1241) | Signe | — | Humain | — | — | 1241 | — | — |
+| F16 | **Suivi par banque** (7, STORY-1107) : compléments demandés, comité, accord, contre-proposition, refus ; **offre détaillée** (taux, durée, différé, frais, assurance, garanties exigées, conditions préalables) | Saisit chaque réponse et chaque offre | **Lire la lettre d'offre ou le courrier de la banque** et pré-remplir l'offre et la liste des conditions préalables, chaque champ citant sa ligne | **OCR** + **LLM** (champs ambigus, étape 4 du socle) | Moyen | Un taux mal lu fausse la comparaison : relecture champ à champ | Saisie à la main | **P2** | Champ rectifié |
+| F17 | **Comparer les offres** (7) | Lit le comparatif | — : un calcul (coût total, mensualité) ; l'assistant peut l'expliquer | Règle | — | — | 1107 | — | — |
+| F18 | **Lever les conditions préalables, décaisser** (7, STORY-1108) | Joint une pièce ou un motif par condition | Proposer la pièce qui lève la condition (attestation d'assurance, gage enregistré, apport versé vu au relevé) | **Recherche** + règle (l'apport se voit au rapprochement) | Faible à moyen | Faible | 1108 | P3 | Pièce acceptée ou refusée |
+| F19 | Rangement des fichiers (STORY-1213) | — | — | — | — | Les fichiers du financement sont **hors de la GED** : la recherche aux archives (§5) ne les voit pas. À décider : les indexer, ou non | 1213 livrée | — | — |
+| F20 | **Demander un prêt à une SFD** | — (pas d'écran) | Exigences d'une SFD : montants plus petits, caution solidaire, groupe, épargne préalable | Règle (référentiel des exigences) | Moyen pour la petite clientèle | — | **Manque** (§11) | P3 | — |
+| F21 | Côté **SFD cliente** : classement des crédits, provisionnement, DIMF, ratios (`prospera-microfinance-service`) | Calculé par le service | **Aucun scoring de crédit par l'IA** : décision sur des personnes, données personnelles, risque de discrimination ; hors cadre sans revue juridique (STORY-1247, point 2) | Règle (réglementation BCEAO) | — | **Élevé** | Service livré | — (refus) | — |
+
+**Ce que la relecture du financement change :**
+- **Trois usages nouveaux à fort gain** :
+  - lire les pro forma (P1, presque gratuit avec le socle) ;
+  - retrouver et dater les pièces exigées (P2) ;
+  - rédiger les blocs à compléter des documents (P2).
+- **Deux usages moyens** : lire les offres et courriers des banques (P2) ; repérer une dette non déclarée (P2).
+- **Ce qui reste de la règle ou du calcul** : la synthèse (D-1086), les ratios, le montant soutenable, le scénario prudent.
+- **Un refus net** : le scoring de crédit.
+
+## 10. Le module Bilan, geste par geste (deuxième relecture)
+
+**Ce que c'est.**
+- Le module aval : `bilan-service`, à C.
+- Il construit la liasse sur une **balance validée** de l'Atelier, et ses chiffres **viennent du moteur, jamais d'un modèle**.
+- Dix onglets : **Balance source, Table de passage, États, Validation, Export, Dépôt, Classeur, Analyse, Prévisionnel, Projection**.
+
+**Vues relues** :
+- l'accès (e-mail, KYC, droit) ;
+- la balance source (FE-029) ;
+- la table de passage (FE-030, FE-056) ;
+- les **états** : bilan (FE-031), compte de résultat et SIG (FE-079), **TFT** et ses compléments (FE-032, FE-080), **notes annexes** (FE-033, FE-080, FE-092 : 43 notes, 16 alimentées par la balance, 27 « à compléter »), **contrôles de cohérence** (FE-033, FE-078 : les 8 contrôles intermontants de l'administration, dont 1 calculé et 1 en partie) ;
+- la **validation, les versions et la piste** (FE-034) ;
+- l'**export** (FE-038) ;
+- le **dépôt et l'accusé** (FE-081), le **rejet** (FE-095) ;
+- le **classeur** (FE-096) ;
+- l'**analyse** (FE-141), le **prévisionnel** (FE-035), la **projection** (FE-036) ;
+- les référentiels : **SMT** (FE-091), **SYCEBNL** (FE-180, FE-188, FE-189 : budget, bailleurs, contributions en nature, registre des donateurs), **SFD** (l'analyse rend « non applicable » ; les états DIMF et les ratios prudentiels sont servis par `prospera-microfinance-service`, **sans écran dans le Bilan**).
+
+**Stories relues** : 400, 401, 436, 441 → 454, 457 → 485, 537, 538, 552 → 556, 681 → 691, 1159.
+
+| # | Geste (onglet) | L'utilisateur aujourd'hui | Ce que l'IA ferait | Technique suffisante | Gain | Risque | Ce qui existe | Prio. | Correction à enregistrer |
+|---|---|---|---|---|---|---|---|---|---|
+| B1 | Choisir la balance source (Balance source) | Choisit une balance validée | — | Règle | — | — | Livré | — | — |
+| B2 | **Table de passage** : comptes non reconnus (ex. 4762, 1815, le compte d'attente 999999), triés par montant | Affecte chaque compte à un poste ; une surcharge locale au dossier | Proposer le poste (libellé, mémoire des surcharges du cabinet) ; **ne jamais proposer d'affecter un compte d'attente** : il se solde à l'Atelier | Règle (FE-056) + **mémoire** | Moyen | Fiscal : un poste faux déplace la liasse | Suggestion servie | **P1** | Surcharge posée (= A7) |
+| B3 | **États** : bilan, compte de résultat, SIG (États) | Relit le brouillon recalculé | **Expliquer les écarts N / N-1 par poste**, en reprenant les explications de la revue analytique (FE-164) | **Gabarit** + **LLM** sourcé, chiffres du moteur | Moyen | Faible | États livrés ; revue analytique dessinée | P2 | Explication réécrite |
+| B4 | **TFT : les 4 lignes à compléter** (acquisitions et cessions d'immobilisations, augmentations de capital…) (FE-080) | Saisit hors balance | **Pré-remplir** depuis le registre des immobilisations (acquisitions, cessions) et les écritures de capital et d'emprunt | **Règle** | Moyen | Faible : le TFT porte sa propre ligne de contrôle | Compléments saisis (STORY-436) | **P1** | Valeur corrigée |
+| B5 | **Notes annexes : les 27 « à compléter »** (trames hors balance : ventilation des créances et des dettes par échéance, tableau des immobilisations 3A, engagements hors bilan, effectifs et masse salariale…) | Saisit chaque trame | **Pré-remplir** : échéances depuis les factures non lettrées et l'échéancier des emprunts ; immobilisations depuis le registre (FE-097) ; effectifs depuis la paie ; **engagements hors bilan** depuis les garanties données au financement (F12) et les contrats | **Règle** surtout ; **OCR** pour les contrats | **Fort** | Moyen : une note fausse est un motif de rejet (FE-095) | 16 notes par la balance ; 27 à la main | **P1 → P2** | Case corrigée |
+| B6 | **Notes de texte** (informations obligatoires, méthodes, événements postérieurs, informations sociales) | Rédige | Brouillon sourcé : référentiel, méthodes d'amortissement du registre, événements du dossier | **Gabarit** + **LLM** sourcé | Moyen | Moyen : document déposé | Rien | P2 | Texte réécrit |
+| B7 | **Notes manquantes ou incohérentes** | Découvre l'écart au rejet de l'OTR (« la note 8 ne concorde pas avec le poste Créances ») | **Détecter avant le dépôt** : chaque note contre son poste du bilan, notes « sans objet » déclarées vides alors que le poste a un solde | **Règle** : pas d'IA, un contrôle | **Fort** : évite le rejet et le redépôt | — | 2 contrôles sur 8 couverts | **P1** | — |
+| B8 | **Contrôles de cohérence** : les 8 contrôles intermontants de la DSF (résultat au CR et au passif, CA au CR et à la liquidation, etc.) | Lit « 1 calculé, 1 pour partie, sur 8 » | — : **les 6 contrôles manquants sont des règles à écrire**, pas de l'IA | Règle | **Fort** | — | Batterie partielle | **P1** (règles) | — |
+| B9 | **Résultat non affecté** (`RESULTAT_NON_AFFECTE`), exercices de durées différentes | Lit le refus | — ; c'est l'assemblée qui affecte : renvoi au **PV d'approbation** (B15) | Règle | — | — | Livré | — | — |
+| B10 | **Validation, versions, piste** (FE-034) | Valide, rouvre, refige | Avant la validation, une **liste des points** : notes à compléter, contrôles en anomalie, écarts N / N-1 non expliqués | **Règle** | Moyen | — | Contrôles bloquants | P1 | — |
+| B11 | **Export** de la liasse (FE-038) | Exporte | — | Règle | — | — | Livré | — | — |
+| B12 | **Classeur de dépôt** (FE-096) | Voir §1.3 | Voir §1.3 | Règle surtout | Fort | Fiscal | 17 remplies, 8 calculées | P1 → P2 | Case corrigée |
+| B13 | **Dépôt et accusé** (FE-081) | Dépose sur GUDEF, saisit le numéro d'accusé, la date, le signataire | Lire l'accusé (numéro, date) | **OCR** | Faible | Faible | Saisie | P3 | Champ rectifié |
+| B14 | **Rejet de l'OTR** (FE-095) : message en majuscules, en texte libre | Lit, cherche la note en cause, corrige, redépose | **Relier le motif** au contrôle, à la note et au poste concernés, et ouvrir le bon écran | **Règle** sur le vocabulaire des 8 contrôles ; **LLM local** en repli pour un texte inattendu | Moyen | Faible : l'humain corrige | Rejet, retransmission | **P2** | Lien motif → note confirmé |
+| B15 | **Approbation des comptes** : procès-verbal d'assemblée, affectation du résultat | — (pas d'écran) | Brouillon du PV depuis la liasse figée : résultat, proposition d'affectation, quitus | **Gabarit** (aucun modèle n'est nécessaire) | Fort (chaque dossier, chaque année) | Juridique (OHADA, AUSCGIE) : signé par les associés | **Manque** | **P2** | Texte réécrit |
+| B16 | **Rapport de gestion** du dirigeant | — (pas d'écran) | Brouillon sourcé : activité, résultats, événements, perspectives ; les chiffres viennent des états, les phrases du bilan en clair (1254) | **Gabarit** + **LLM** sourcé | Fort | Juridique : signé par le dirigeant | **Manque** | **P2** | Texte réécrit |
+| B17 | **Retraitements fiscaux** (réintégrations, déductions) et **écritures d'inventaire** | Voir §1.6 (FE-050) et §1.2 (FE-161, FE-084) | Réintégrations probables (§1.6) | Règle + **RAG** | Fort | Fiscal | — | P2 | Réintégration décidée |
+| B18 | **Analyse** (FE-141), **prévisionnel** (FE-035), **projection** (FE-036) | Voir §1.4, §1.5 | Voir §1.4, §1.5 | — | — | — | — | — | — |
+| B19 | **SMT** (FE-091) | Liasse simplifiée | — | Règle | — | — | Livré | — | — |
+| B20 | **SYCEBNL** (FE-180, FE-189, FE-188) : budget et exécution, états par bailleur, contributions en nature, registre des donateurs | Saisit le budget, ventile les charges par bailleur | Rattacher le budget aux comptes ; proposer le bailleur d'une charge ; **rédiger le compte rendu au bailleur** | Règle + **Classeur** ; **LLM** sourcé pour le compte rendu | Moyen | Moyen : redevabilité envers le bailleur | Dessiné | P2 | Bailleur corrigé ; texte réécrit |
+| B21 | **États SFD** (DIMF 2000 et 2080, ratios prudentiels BCEAO) | Servis par `prospera-microfinance-service` ; l'analyse du Bilan dit « non applicable » | — pour le calcul (règle réglementaire) ; plus tard, un commentaire sourcé des ratios | Règle ; gabarit | Moyen pour un cabinet qui tient des SFD | Réglementaire (BCEAO) | Service livré, **pas d'écran dans le Bilan** | P3 | — |
+
+**Ce que la relecture du Bilan change :**
+- **L'essentiel du gain du Bilan vient de règles, pas d'IA** :
+  - les 6 contrôles manquants de la DSF ;
+  - la concordance des notes avec leurs postes ;
+  - le pré-remplissage des 27 notes et du TFT.
+  Tout cela évite le rejet de l'OTR.
+- **L'IA y sert à expliquer** (écarts N / N-1), à **rédiger avec ses sources** (notes de texte, rapport de gestion, compte rendu au bailleur) et à **relier un rejet** à sa cause.
+- **Deux écrans manquent** : le PV d'approbation et le rapport de gestion.
+
+## 11. Le classement mis à jour et les écrans manquants ajoutés
+
+### 11.1 Les usages, du plus utile au moins utile (toutes sections)
+
+| Rang | Usage | Technique | Prio. | Sections |
+|---|---|---|---|---|
+| 1 | **Lire les pièces** : factures, cahiers, captures, pro forma, profil de la société | OCR (PaddleOCR) + règles | P1 | §1.1, A8, A14, F2 |
+| 2 | **Proposer le compte** : imputation, rattachement (variantes des tiers, fin du 701 par défaut), table de passage | Règles → mémoire → classeur | P1 → P2 | §1.1, A6, A7, A11, B2 |
+| 3 | **Remplir les classeurs et les annexes** : DSF, 27 notes, TFT, feuilles de révision ; **et les contrôles** qui évitent le rejet | **Règles** | P1 | §1.3, B4, B5, B7, B8 |
+| 4 | **Qualifier les écarts de rapprochement** ; repérer une dette non déclarée | Règle (lexique bancaire) + classeur | P2 | A18, F8 |
+| 5 | **Assistant fiscal RAG** : expliquer, repérer les réintégrations, préparer un contrôle, répondre | RAG + moteur | P2 | §1.6, §4 |
+| 6 | **Rédiger avec ses sources** : blocs du dossier de crédit, notes de texte, rapport de gestion, PV, faits marquants, compte rendu au bailleur | Gabarit + LLM sourcé | P2 | F14, B6, B15, B16, §1.5 |
+| 7 | **Retrouver et dater les pièces** : archives, pièces exigées par les banques, justificatifs des lignes estimées | Recherche + OCR | P2 | §5, F6, A4 |
+| 8 | **Lire les courriers** : offres des banques, rejet de l'OTR, accusés | OCR + LLM ou règles | P2 | F16, B14, B13 |
+| 9 | **Prévisions** : saisonnalité, délais de paiement, repères | Statistiques | P2 → P3 | §1.4, F9 |
+| — | **Refus** : calcul des impôts et des états par un modèle, paie, scoring de crédit | — | — | §1.6, F21 |
+
+### 11.2 Les écrans manquants ajoutés par cette relecture
+
+**Atelier :**
+- la **qualification proposée des écarts** de rapprochement ;
+- le **regroupement des variantes d'un tiers** dans le rattachement ;
+- la **liste des risques avant la validation** d'une balance ;
+- plus tard, le **type de pièce proposé** au dépôt des cahiers.
+
+**Financement :**
+- la **lecture du pro forma** au dépôt ;
+- la **lecture de la lettre d'offre et des courriers** de la banque ;
+- le **questionnaire du plan d'affaires** d'une jeune société (« à venir » dans la maquette) ;
+- les **justificatifs des hypothèses** à partir des pièces ;
+- la **demande de prêt à une SFD**.
+
+**Bilan :**
+- le **PV d'approbation des comptes et l'affectation du résultat** ;
+- le **rapport de gestion** ;
+- les **6 contrôles DSF manquants et la concordance notes / postes** avant le dépôt ;
+- le **rejet de l'OTR relié à sa note** ;
+- les **états SFD** (DIMF, ratios prudentiels) dans le Bilan.
+
+## 12. La couverture des modules dans la note (mesurée le 17/12)
+
+**Méthode.** Nombre de mentions de chaque module de la maquette dans cette note, après la deuxième relecture, par `grep` sur son nom et ses fiches.
+
+| Module de la maquette | Mentions | Verdict |
+|---|---|---|
+| Fiscal (Impôts et taxes, conseil, DSF) | 54 | couvert (§1.6, §4, B12, B14, B17) |
+| Bilan, liasse | 28 | couvert (§10) |
+| Révision | 27 | couvert (§1.3, §1.5) |
+| Archives, GED | 25 | couvert (§5) |
+| Financement, crédit | 23 | couvert (§9) |
+| SFD, microfinance | 16 | couvert (F20, F21, B21) |
+| Prévisionnel, projection | 14 | couvert (§1.4, F9 → F11) |
+| Atelier | 12 (et les 23 gestes du §8) | couvert (§8) |
+| Paie | 12 | **mince en profondeur** : une seule ligne de tableau (voir plus bas) |
+| Agents sous mandat | 10 | couvert (§2, §1.7) |
+| Téléphone du dirigeant (FE-168), ventes de la PME (FE-176/177) | 8 et 6 | couvert (§1.1, §1.7) |
+| Veille, repères (FE-182, FE-183) | 7 et 7 | couvert (§1.5) |
+| Administration (PRA-08/09) | 7 | sans IA (§1.7) |
+| Avec le client, relances (FE-167) | 6 | couvert (§1.7) |
+| SYCEBNL | 5 | couvert (§1.4, B20) |
+| Caisse et mobile money, reporting | 5 et 5 | couvert |
+| Double authentification (FE-166) | 5 | sans IA |
+| Missions, lettre de mission, honoraires (FE-144) | 4 | juste |
+| Rentabilité (FE-174), parrainage (FE-178), plan comptable (FE-148), KYC | 4 chacun | sans IA ou couvert |
+| **Temps passé (FE-173)** | **2** | **moins de 3** |
+| **Prospects (FE-175)** | **2** | **moins de 3** |
+| **« À valider aujourd'hui » (FE-181)** | **2** | **moins de 3** |
+| Assurance | 4 (référentiels CIMA seulement) | aucun écran dans la maquette |
+
+### Les modules signalés (moins de 3 mentions), et un mot sur chacun
+
+**Temps passé (FE-173).**
+- Le collaborateur lance le chrono et valide sa semaine, pré-remplie par le chrono et ses habitudes.
+- **Une règle suffit** : pré-remplir la semaine à partir du **fil d'activité** (FE-068 : qui a travaillé sur quel dossier, et quand).
+- Aucun modèle. Priorité P3.
+
+**Prospects (FE-175).**
+- Cinq étapes et une prochaine action datée.
+- **Aucune IA utile en 1.0.** Plus tard (P3), un brouillon de proposition commerciale à partir du catalogue (FE-144), par gabarit.
+
+**« À valider aujourd'hui » (FE-181).**
+- Ce n'est pas un usage de l'IA : c'est **la porte de décision de tous les autres**.
+- Chaque acceptation, modification ou rejet avec son motif y produit la donnée d'entraînement (§3).
+- Son écart (pas de filtre par dossier ni par capacité, B) compte pour l'ergonomie, pas pour l'IA.
+
+**Paie (FE-145), mince en profondeur.**
+- Le calcul et la DRC de la CNSS restent au calcul réglementaire.
+- Deux usages raisonnables :
+  - **contrôler l'import** des éléments variables : écart au mois précédent, salarié sorti encore payé. C'est une **règle**, en P2 ;
+  - **lire les pièces de paie** (contrat, avenant), en P3, **sur l'instance seulement**.
+- Les arrêts de maladie relèvent de la **santé** (AD-27) : aucun envoi hors de l'instance.
+
+**Missions et honoraires (FE-144), juste.**
+- Le catalogue, la facturation et les avoirs sont des calculs.
+- L'IA ne sert qu'à la lettre de mission (FE-190) et, plus tard, à repérer les missions sous-facturées (règle, FE-174).
