@@ -792,6 +792,7 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **T2 « openapi-bilan » (17/12) : cliché OpenAPI du bilan resynchronisé dans le front** : `src/types/api/openapi/bilan.json` = `openapi.json` de bilan-service `origin/dev` 7c1a31d à l'octet, `src/types/api/bilan.ts` régénéré par `npm run gen:api bilan` (174 chemins ; +942 lignes : `systemeEbnl`, `etatsEbnl`, registre des donateurs, `CodeRefusJeuEtats` complété, `TableauApercuDto`/`TableauDocumentGenereDto` redéfinis). Aucun contrat modifié ; FE-180 se rebase dessus.
 - **← A (17/12) RSH « LPF Art. 99 » et NOTE 2 : en cours** (T1 « rsh-note2 ») : fiscal-service (copie de test du paquet
   `tg-2026` à l'octet, `6e0df908…`) ; bilan-service : sa copie `scripts/referentiels/sources/paquet-fiscal-togo-2026.json`
   n'est **pas** une copie de celui de balance (squelette de MNV-038, 97 lignes, embarqué tel quel dans chaque
