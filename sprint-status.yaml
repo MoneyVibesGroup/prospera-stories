@@ -309,7 +309,7 @@ reserved_ranges:
       test/mongo (regles.mongo.spec.ts), Redis (balayage), Kafka (consommateur), test/pile ; capacité cabinet/arbitrage@1 au
       catalogue (-> B) ; FE-192 (-> D) ; exécutant de décision et portée des dossiers. À rebaser sur dev après #16.
   - range: "STORY-1285"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, lot 10 (EPIC-268, 8 pts, P5) — la lettre adaptée pour un client : les clauses d'une mission ajoutées, retirées ou réécrites sans toucher au modèle du cabinet (prospera-cabinet-service, missions) ; segment verrouillé, motif requis pour une clause obligatoire, aucune marque dans le PDF, avenant à confirmer clause par clause"
     source_doc: "prospera-stories/stories/STORY-1285.md"
     reserved_on: "2026-12-16"
@@ -318,8 +318,9 @@ reserved_ranges:
       arbitrages du PO du 16/12 (Fable, § 9). Débloque FE-144 amendée (étape « Lettre »).
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-17 par le poste 2, codée sans Docker, rendue en
       `code` (PR non fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend.
-      EN COURS le 2026-12-17 (poste 2) : fiche complétée (D-1285-11 → 26, Q-PO-1285-1 → 4), branche MNV-1285 empilée sur MNV-1240
-      (cabinet #15), manifeste missions 0.9.0 (→ B : recopie), contrat annoncé au journal de C.
+      CODE le 2026-12-17 (poste 2) : PR cabinet #16 (base MNV-1240, empilée sur #15, non fusionnée) ; fiche D-1285-11 → 26,
+      manifeste missions 0.9.0 (→ B : recopie). 46 suites / 581 tests, 9 mutations rouges, sans Docker. Reste au poste 1 :
+      docker compose up, e2e Mongo (non écrit), tests Kafka, OpenAPI à l'exécution ; intégrer après #15.
   - range: "STORY-1286"
     status: "in-progress"
     owner: "Groupe C, lot 10 (EPIC-268, 5 pts, P5) — le modèle de base 2027.1 à variantes par famille de mission (tenue et présentation, social, fiscal, conseil), annexes A et B, clause mandat-registre-donateurs des EBNL (prospera-cabinet-service) ; livrée AVANT la publication de la 2027.1, publication après relecture par un expert-comptable inscrit"
