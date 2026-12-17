@@ -3554,6 +3554,22 @@
   table.plan-tbl th { text-align: left; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-fg); padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
   table.plan-tbl td { padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border); vertical-align: top; }
   table.plan-tbl tr.off td { color: var(--muted-fg); }
+  @media (max-width: 40rem) {
+    table.plan-tbl.ins-pile { min-width: 0; }
+    table.plan-tbl.ins-pile, table.plan-tbl.ins-pile tbody { display: block; width: 100%; }
+    table.plan-tbl.ins-pile thead { display: none; }
+    table.plan-tbl.ins-pile tr { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem 0.75rem; margin-bottom: 0.55rem; }
+    table.plan-tbl.ins-pile td { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; border: 0; padding: 0.16rem 0; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+    table.plan-tbl.ins-pile td::before { content: attr(data-th); color: var(--muted-fg); font-family: var(--font-sans); font-size: 0.76rem; text-align: left; flex: none; max-width: 42%; }
+    table.plan-tbl.ins-pile td.plan-num { order: -1; justify-content: flex-start; font-weight: 700; font-size: 0.9rem; }
+    table.plan-tbl.ins-pile td.plan-num::before { content: none; }
+    table.plan-tbl.ins-pile td.plan-pact { justify-content: flex-start; flex-wrap: wrap; gap: 0.4rem; padding-top: 0.4rem; }
+    table.plan-tbl.ins-pile td.plan-pact::before, table.plan-tbl.ins-pile td:empty { content: none; display: none; }
+    table.plan-tbl.ins-pile td.plan-pact:not(:empty) { display: flex; }
+    table.plan-tbl.ins-pile input { min-width: 0; }
+    table.plan-tbl.ins-pile td[data-th="Rattaché à"] { display: block; text-align: left; }
+    table.plan-tbl.ins-pile td[data-th="Rattaché à"]::before { display: block; max-width: none; }
+  }
   table.plan-tbl tr.off .lib { text-decoration: line-through; }
   table.plan-tbl tr.neuf td { background: var(--success-soft); }
   .plan-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
@@ -4390,7 +4406,28 @@
   .ana-na h4 { margin: 0 0 0.3rem; }
   .ana-na p { margin: 0 auto; max-width: 36rem; font-size: 0.86rem; color: var(--muted-fg); }
   .ana-dette h4 .dc-badge { margin-left: 0.3rem; }
-  @media (max-width: 900px) { .fac-grid, .fac-two { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .fac-grid, .fac-two { grid-template-columns: minmax(0, 1fr); } }
+  /* 360 px (revue du 17/12) : une colonne, champs côte à côte à la ligne, écriture proposée en cartes (motif table.tbl.ins-pile) */
+  @media (max-width: 40rem) {
+    .fac-fields { grid-template-columns: minmax(0, 1fr); }
+    .fac-detail { padding: 0.8rem 0.75rem; }
+    .fac-item { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .fac-cta .btn { white-space: normal; height: auto; min-height: 2.5rem; }
+    table.fac-tbl.fac-pile, table.fac-tbl.fac-pile tbody { display: block; width: 100%; }
+    table.fac-tbl.fac-pile thead { display: none; }
+    table.fac-tbl.fac-pile tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem 0.65rem; margin-bottom: 0.55rem; }
+    table.fac-tbl.fac-pile td { display: flex; flex-direction: column; align-items: stretch; gap: 0.15rem; border: 0; padding: 0.1rem 0; min-width: 0; }
+    table.fac-tbl.fac-pile td[data-th="Compte"] { flex: 1 1 100%; }
+    table.fac-tbl.fac-pile td.n { flex: 1 1 6rem; text-align: left; }
+    table.fac-tbl.fac-pile td::before { content: attr(data-th); color: var(--muted-fg); font-family: var(--font-sans); font-size: 0.76rem; font-weight: 400; }
+    table.fac-tbl.fac-pile td:last-child { flex: none; margin-left: auto; }
+    table.fac-tbl.fac-pile td:last-child::before { content: none; }
+    table.fac-tbl.fac-pile .fac-in.cpt, table.fac-tbl.fac-pile .fac-in.num { min-width: 0; }
+    table.fac-tbl:has(> tfoot:only-child), table.fac-tbl:has(> tfoot:only-child) tfoot { display: block; width: 100%; }
+    table.fac-tbl:has(> tfoot:only-child) tfoot tr { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
+    table.fac-tbl:has(> tfoot:only-child) tfoot td:first-child { flex: 1 1 100%; }
+    table.fac-tbl:has(> tfoot:only-child) tfoot td[style] { display: none; }
+  }
   @media (max-width: 560px) { .fac-sens { grid-template-columns: 1fr; } .ana-tbl td.det { padding-left: 1rem; } }
   .fac-wrap .btn:disabled, .fac-cta .btn:disabled, .fac-wrap .fin-act .btn:disabled, [data-mem-root] .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .fac-tbl .rac .linklike, .fac-tbl .rac .linklike svg { display: inline-flex; vertical-align: middle; }
@@ -29228,16 +29265,27 @@
         var rows = M.comptes.filter(function (c) { return (S.off || c.a) && (!q || (c.n + ' ' + c.l).toLowerCase().indexOf(q) !== -1); });
         rows.sort(function (a, b) { return a.n < b.n ? -1 : 1; });
         h += '<div class="plan-sec" style="margin-top:.4rem"><h3>Comptes du cabinet <span class="dc-badge mute fin-mute" data-plan-n-comptes>' + rows.length + '</span></h3>';
-        h += '<div class="scroll-x"><table class="plan-tbl"><thead><tr><th>Numéro</th><th>Libellé</th><th>Rattaché à</th><th>État</th>' + (ecrit ? '<th></th>' : '') + '</tr></thead><tbody>' +
+        h += '<div class="scroll-x"><table class="plan-tbl ins-pile"><thead><tr><th>Numéro</th><th>Libellé</th><th>Rattaché à</th><th>État</th>' + (ecrit ? '<th></th>' : '') + '</tr></thead><tbody>' +
           (rows.length ? rows.map(function (c) { return ligneCompteCab(c, ecrit); }).join('') : '<tr><td colspan="' + (ecrit ? 5 : 4) + '" class="plan-root">Aucun compte ne correspond à « ' + esc(S.q.cab) + ' ».</td></tr>') + '</tbody></table></div></div>';
         h += '<div class="plan-sec"><h3>Journaux du cabinet <span class="dc-badge mute fin-mute" data-plan-n-journaux>' + M.journaux.length + '</span></h3><p>Les journaux du plan publié restent disponibles en plus de ceux-ci.</p>';
-        h += '<div class="scroll-x"><table class="plan-tbl"><thead><tr><th>Code</th><th>Libellé</th><th>Type</th><th>Compte lié</th><th>État</th>' + (ecrit ? '<th></th>' : '') + '</tr></thead><tbody>' +
+        h += '<div class="scroll-x"><table class="plan-tbl ins-pile"><thead><tr><th>Code</th><th>Libellé</th><th>Type</th><th>Compte lié</th><th>État</th>' + (ecrit ? '<th></th>' : '') + '</tr></thead><tbody>' +
           M.journaux.map(function (j) {
             return '<tr class="' + (j.a ? '' : 'off') + '"><td class="plan-num">' + esc(j.c) + '</td><td class="lib">' + esc(j.l) + '</td><td>' + esc(TYPES[j.t]) + '</td><td class="plan-root">' + (j.cpt ? esc(j.cpt) : '—') + '</td><td>' + badgeEtat(j.a) + '</td>' +
               (ecrit ? '<td class="plan-ra"><button class="btn btn-ghost btn-sm" type="button" data-plan-bascule="journal:' + esc(j.c) + '">' + (j.a ? 'Désactiver' : 'Réactiver') + '</button></td>' : '') + '</tr>';
           }).join('') + '</tbody></table></div></div>';
         h += '<p class="plan-last">Un compte ou un journal ne se supprime pas : il se désactive, et son historique reste lisible.' + (S.last && S.last.ctx === 'cab' ? ' <b>' + esc(S.last.t) + '</b>' : '') + '</p>';
-        el.innerHTML = h; majAide(el);
+        el.innerHTML = h; etiqueter(el); majAide(el);
+      }
+
+      /* 360 px : chaque cellule porte l'intitulé de sa colonne (data-th), pour le motif en cartes de table.tbl.ins-pile */
+      function etiqueter(el) {
+        el.querySelectorAll('table.plan-tbl').forEach(function (t) {
+          var th = Array.prototype.map.call(t.querySelectorAll('thead th'), function (x) { return x.textContent.trim(); });
+          t.querySelectorAll('tbody tr').forEach(function (tr) {
+            if (tr.children.length !== th.length) return;
+            Array.prototype.forEach.call(tr.children, function (td, i) { if (th[i]) td.setAttribute('data-th', th[i]); else td.classList.add('plan-pact'); });
+          });
+        });
       }
 
       function rendreCli() {
@@ -29265,7 +29313,7 @@
         if (ouvert) h += S.form.k === 'compte' ? formCompte('cli') : formJournal('cli');
         h += '<div class="plan-tools"><div class="plan-seg" role="group" aria-label="Afficher">' + vues.map(function (v) { return '<button type="button" data-plan-vue="' + v[0] + '" aria-pressed="' + (S.vue === v[0]) + '">' + v[1] + ' (' + v[2] + ')</button>'; }).join('') + '</div>' +
           '<input type="search" data-plan-q="cli" placeholder="Chercher un compte : numéro ou libellé" aria-label="Chercher un compte" value="' + esc(S.q.cli) + '"></div>';
-        h += '<div class="scroll-x"><table class="plan-tbl"><thead><tr><th>Numéro</th><th>Libellé</th><th>Origine</th><th>Rattaché à</th><th></th></tr></thead><tbody>' +
+        h += '<div class="scroll-x"><table class="plan-tbl ins-pile"><thead><tr><th>Numéro</th><th>Libellé</th><th>Origine</th><th>Rattaché à</th><th></th></tr></thead><tbody>' +
           (rows.length ? rows.map(function (x) {
             var org = x.o === 'cabinet' ? '<span class="dc-badge info">Du cabinet</span>' : x.o === 'dossier' ? '<span class="dc-badge ok">Propre au client</span>' : '<span class="dc-badge fin-mute">Référentiel</span>';
             var act = '';
@@ -29285,13 +29333,13 @@
           }).join('') : '<tr><td colspan="5" class="plan-root">Aucun compte ne correspond.</td></tr>') + '</tbody></table></div>';
         var jh = M.journaux.filter(function (j) { return j.a; }), jp = C.journaux;
         h += '<div class="plan-sec"><h3>Journaux <span class="dc-badge fin-mute" data-plan-n-jh>' + jh.length + ' hérités</span><span class="dc-badge ok" data-plan-n-jp>' + jp.length + ' propre' + (jp.length > 1 ? 's' : '') + ' au client</span></h3>';
-        h += '<div class="scroll-x"><table class="plan-tbl"><thead><tr><th>Code</th><th>Libellé</th><th>Type</th><th>Origine</th><th></th></tr></thead><tbody>' +
+        h += '<div class="scroll-x"><table class="plan-tbl ins-pile"><thead><tr><th>Code</th><th>Libellé</th><th>Type</th><th>Origine</th><th></th></tr></thead><tbody>' +
           jh.concat(jp).map(function (j, i) {
             var propre = i >= jh.length;
             return '<tr data-plan-jrow="' + esc(j.c) + '"><td class="plan-num">' + esc(j.c) + '</td><td>' + esc(j.l) + '</td><td>' + esc(TYPES[j.t]) + (j.cpt ? ' <span class="plan-root">· ' + esc(j.cpt) + '</span>' : '') + '</td><td>' + (propre ? '<span class="dc-badge ok">Propre au client</span>' : '<span class="dc-badge info">Du cabinet</span>') + '</td><td class="plan-ra">' + (propre ? '<button class="btn btn-ghost btn-sm" type="button" data-plan-bascule="journal:' + esc(j.c) + '">' + (j.a ? 'Désactiver' : 'Réactiver') + '</button>' : '') + '</td></tr>';
           }).join('') + '</tbody></table></div></div>';
         h += '<p class="plan-last" data-plan-last>' + (S.last && S.last.ctx === 'cli' ? 'Inscrit au journal du dossier : ' + esc(S.last.t) : 'Le plan du dossier s’ajoute au modèle du cabinet : il ne le remplace pas et ne le copie pas.') + '</p>';
-        el.innerHTML = h; majAide(el);
+        el.innerHTML = h; etiqueter(el); majAide(el);
       }
       function rendre() { rendreCab(); rendreCli(); }
 
@@ -30044,12 +30092,12 @@
       }
       function ecrHtml(w) {
         var c = calc(w), ro = S.ro;
-        var h = '<table class="fac-tbl"><thead><tr><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th><th></th></tr></thead><tbody>';
+        var h = '<table class="fac-tbl fac-pile"><thead><tr><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th><th></th></tr></thead><tbody>';
         c.lignes.forEach(function (l, i) {
-          h += '<tr data-fac-row="' + i + '"><td><input class="fac-in cpt" list="facComptes" data-fac-l="' + i + ':compte" value="' + esc(l.compte) + '" placeholder="Rechercher un compte…" autocomplete="off" aria-label="Compte de la ligne ' + (i + 1) + '"' + (ro ? ' disabled' : '') + '><span class="rac" data-fac-lab="' + i + '">' + labelLigne(w, l) + '</span>'
+          h += '<tr data-fac-row="' + i + '"><td data-th="Compte"><input class="fac-in cpt" list="facComptes" data-fac-l="' + i + ':compte" value="' + esc(l.compte) + '" placeholder="Rechercher un compte…" autocomplete="off" aria-label="Compte de la ligne ' + (i + 1) + '"' + (ro ? ' disabled' : '') + '><span class="rac" data-fac-lab="' + i + '">' + labelLigne(w, l) + '</span>'
             + '<span data-fac-lmod="' + i + '">' + (l.mod ? '<span class="rep chg">' + IC.mem + 'Modifié par vous</span>' : '') + '</span></td>'
-            + '<td class="n"><input class="fac-in num" inputmode="numeric" data-fac-l="' + i + ':debit" value="' + (l.debit ? esc(fr(num(l.debit))) : '') + '" placeholder="0" aria-label="Débit de la ligne ' + (i + 1) + '"' + (ro ? ' disabled' : '') + '></td>'
-            + '<td class="n"><input class="fac-in num" inputmode="numeric" data-fac-l="' + i + ':credit" value="' + (l.credit ? esc(fr(num(l.credit))) : '') + '" placeholder="0" aria-label="Crédit de la ligne ' + (i + 1) + '"' + (ro ? ' disabled' : '') + '></td>'
+            + '<td class="n" data-th="Débit"><input class="fac-in num" inputmode="numeric" data-fac-l="' + i + ':debit" value="' + (l.debit ? esc(fr(num(l.debit))) : '') + '" placeholder="0" aria-label="Débit de la ligne ' + (i + 1) + '"' + (ro ? ' disabled' : '') + '></td>'
+            + '<td class="n" data-th="Crédit"><input class="fac-in num" inputmode="numeric" data-fac-l="' + i + ':credit" value="' + (l.credit ? esc(fr(num(l.credit))) : '') + '" placeholder="0" aria-label="Crédit de la ligne ' + (i + 1) + '"' + (ro ? ' disabled' : '') + '></td>'
             + '<td class="n"><button class="btn btn-ghost btn-sm" type="button" data-fac-del="' + i + '" aria-label="Supprimer la ligne ' + (i + 1) + '"' + (ro ? ' disabled' : '') + '>' + IC.x + '</button></td></tr>';
         });
         h += '</tbody></table><div data-fac-tot>' + totHtml(w) + '</div>';
