@@ -4,9 +4,14 @@
 
 ## État
 
-- 🖥 **poste 2 : STORY-1262 en cours (17/12)** : SYCEBNL : budget par projet et par ligne, engagements, tableau d'exécution budgétaire, `prospera-bilan-service (module ebnl)`.
-  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
-  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1262 — **code** : bilan PR #231 (`MNV-1262`, tête `741c189`, base `dev`, non fusionnée), à intégrer par le poste 1.
+  SYCEBNL : budget par exercice et par ligne (versions append-only), engagements, tableau d'exécution budgétaire,
+  `prospera-bilan-service (module ebnl)`. **Reste à prouver sur le poste 1** : `docker compose up` (câblage de
+  `BudgetController` dans `EbnlModule`), e2e sur vrai MongoDB (index `ebnl_budgets_par_version`, course de versions), les deux
+  e2e mis à jour (`instance-c13`, portée du collaborateur : 38 contrôleurs), `openapi.json` à régénérer après rebase ; conflit
+  probable avec bilan #227 sur `instance-c13/plan-d-*.ts` (garder les deux côtés). **→ C : FE-189 lit l'exécution à
+  `GET …/ebnl/execution-budgetaire?jeuEtatsId=`, pas dans la liasse** (Q-PO-1262-1) ; **1237** doit poser le refus de
+  `valider` sur `figeable.ok` (fiche, « Ce que 1237 doit savoir »). Suivi : `coordination/journal-poste-2.md`.
 - ⏩ **Consigne de l'utilisateur (17/12, `REGLES-DES-GROUPES.md` §1.11 point 7)** : à la fin de **chaque** story,
   intégrer **une** PR `code` du poste 2 (la première prête de la file du groupe dans « File d'intégration » de
   `coordination/journal-poste-2.md`), puis la cocher dans cette file.

@@ -18,7 +18,7 @@
 | 8 | STORY-1239 NAEMA facultatif, indicateurs gardés (lot 2) | C | `balance-service`, `bilan-service` (hors modules de 1234 et de A) | **code** (16/12) : à intégrer par le poste 1 | balance #215, bilan #227 |
 | 9 | STORY-1276 aide au contrôle fiscal (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248 et #5) | ia #10 |
 | 10 | STORY-1277 optimisation fiscale légale (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248, #5 et #10) | ia #11 |
-| 11 | STORY-1262 SYCEBNL : budget, engagements, tableau d'exécution budgétaire (lot 3) | C | `bilan-service` (module `ebnl`) | en cours (17/12) | — |
+| 11 | STORY-1262 SYCEBNL : budget, engagements, tableau d'exécution budgétaire (lot 3) | C | `bilan-service` (module `ebnl`) | **code** (17/12) : à intégrer par le poste 1 | bilan #231 |
 | 12 | STORY-1254 bilan en langage clair, sourcé (lot 3) | B | `prospera-ia-service` (module propre, fusion après 1248) | réservée (17/12) | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
@@ -53,6 +53,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 4 | STORY-1239 NAEMA facultatif, indicateurs gardés | balance #215 + bilan #227 | aucun ; `openapi.json` à régénérer | |
 | 5 | STORY-1243 statut du paquet fiscal | fiscal #110 | rebase sur 1236 si elle est fusionnée avant | |
 | 6 | STORY-1284 un paquet par loi de finances | fiscal #111 | #110 fusionnée (rebase sur `dev`) ; → B : publication des six paquets | |
+| 7 | STORY-1262 budget SYCEBNL | bilan #231 | aucun ; `openapi.json` à régénérer ; conflit probable avec #227 sur `instance-c13/plan-d-*.ts` | |
 
 **Groupe B**
 
