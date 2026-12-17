@@ -5,7 +5,11 @@
 
 ## État
 
-- 🖥 **Attribuées au poste 2 par l'utilisateur (17/12), code pas encore lancé** : STORY-1250, 1251, 1252, 1253 et 1254.
+- 🖥 **poste 2 : STORY-1254 réservée (17/12), codée après 1262** : le bilan en langage clair, sourcé (P3), `prospera-ia-service (module propre, fusion après 1248)`.
+  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
+  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 **Attribuées au poste 2 par l'utilisateur (17/12), code pas encore lancé** : STORY-1250, 1251, 1252 et 1253
+  (1254 : réservée ci-dessous).
   Ne pas les prendre sans accord de l'utilisateur ; après 1248, la suite de B est donc le lot 10 (1269 → 1275).
   Détail : « Attribuées au poste 2 » de `coordination/journal-poste-2.md`.
 - ⏩ **Consigne de l'utilisateur (17/12, `REGLES-DES-GROUPES.md` §1.11 point 7)** : à la fin de **chaque** story,
