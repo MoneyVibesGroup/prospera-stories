@@ -68,6 +68,22 @@ sans recalcul. Une liasse SYCEBNL y passe déjà, mais trois choses lui manquent
   XLSX, mention « brouillon » tant qu'une écriture est à signer, pied de l'art. 17) ; le joindre exigerait de le figer
   avec la liasse, ce que l'art. 17 ne demande pas. **Q-PO-1237-4** (défaut : non joint ; l'écran FE-180 propose les deux
   exports côte à côte).
+- **D-1237-8 — Choix de Fable du 16/12 (Q-PO-1234-4 et 1234-5, précisions pour 1237), appliqués.**
+  - **Premier exercice attesté.** `SUPPOSEE_NULLE` se déduit de la seule absence de balance N-1. Au gel de la liasse
+    d'un projet sans balance N-1, le cabinet doit **attester** qu'il s'agit du premier exercice du projet, ou fournir
+    N-1. L'attestation est un complément du jeu (`PUT …/complements`, `projet.premierExercice: true`), recopié dans le
+    snapshot avec son auteur et sa date ; la liasse la rend (`tableauEmploisRessources.premierExerciceAtteste`,
+    `null` quand une balance N-1 existe). Attester avec une balance N-1 : 422 `COMPLEMENT_NON_COMPLETABLE`.
+  - **`H` se saisit, et un gel sans `H` est refusé.** Les lignes de la réconciliation que le paquet déclare hors
+    balance (`lecture: A_COMPLETER`, aujourd'hui `H`, paiements en instance) se saisissent par
+    `projet.reconciliation: [{ code, montant }]` (entier, 0 accepté) ; la ligne devient `CALCULE` avec le motif « saisi
+    par le cabinet » et `I` = `G` − `H` se calcule. Toute autre ligne est refusée (422 `COMPLEMENT_NON_COMPLETABLE`).
+    Valider une liasse de projet dont une telle ligne est vide, ou sans attestation quand l'ouverture est supposée
+    nulle, rend 422 `LIASSE_NON_VALIDABLE`, le message nommant `RECONCILIATION_A_COMPLETER` (`H`) ou
+    `PREMIER_EXERCICE_NON_ATTESTE` (art. 4 et 13, même logique que Q-PO-189-2).
+  - **`ESTIME` s'imprime avec son motif.** La liasse figée et son export rendent le statut et le motif de chaque ligne
+    du tableau emplois-ressources et de la réconciliation : `FA`, `FC`, `FD` passent en `ESTIME` quand 163, 463, 4693,
+    164, 464 ou 4694 bougent (lot bilan en parallèle, Q-PO-1234-3 changée), et `B`, `D` en héritent.
 - **D-1237-7 — Hors 1237.** L'exécution budgétaire (1262), les états par bailleur (1263), les contributions en nature
   (1264) : leurs blocs entreront dans la liasse, donc dans le gel, et leur section d'export se posera dans le même
   module. Les écrans (FE-180). Le défaut connu du moteur (poste présent en N-1 et absent de N).
@@ -87,9 +103,13 @@ sans recalcul. Une liasse SYCEBNL y passe déjà, mais trois choses lui manquent
    sections de D-1237-5 ; un `null` s'imprime « à compléter » ; brouillon nommé `…-brouillon` et marqué non figé, version
    nommée `…-vN` ; la version `N` exportée après un changement de décision garde son système ; une liasse SYSCOHADA a
    exactement les sections d'avant.
-5. **Contrat** : `LiasseDto.etatsEbnl` et `TableauEmploisRessourcesDto.cumulsDepuis` documentés dans `openapi.json`
+5. **Choix de Fable** : projet sans N-1 non attesté, ou `H` vide → 422 `LIASSE_NON_VALIDABLE` nommant la cause ; `H`
+   saisi à 0 et attestation posée → gel accepté, saisies dans le snapshot ; `H` saisi sur une association ou un code
+   non déclaré, attestation avec une N-1 → 422 `COMPLEMENT_NON_COMPLETABLE` ; une ligne `ESTIME` s'imprime avec son
+   motif en PDF et en XLSX.
+6. **Contrat** : `LiasseDto.etatsEbnl` et `TableauEmploisRessourcesDto.cumulsDepuis` documentés dans `openapi.json`
    (régénéré, sans retrait).
-6. **Non-régression** : suites unitaire et e2e complètes de `bilan-service`, repères MongoDB sous verrou, `nest build`,
+7. **Non-régression** : suites unitaire et e2e complètes de `bilan-service`, repères MongoDB sous verrou, `nest build`,
    lint, `tsc`.
 
 ## Contrat (annoncé avant le code, journal de C « ⚠ Contrats »)
@@ -97,7 +117,10 @@ sans recalcul. Une liasse SYCEBNL y passe déjà, mais trois choses lui manquent
 `bilan-service`, additif facultatif sur les routes existantes du jeu d'états : `LiasseDto.etatsEbnl` (`EtatsEbnlDto` :
 `paquet`, `checksum`, `famille`, `systeme`) ; `ProjetEbnlDto.tableauEmploisRessources.cumulsDepuis`
 (`{ jeuEtatsId, version, exercice } | null`) ; les colonnes `cumulDebut` / `cumulFin` sont désormais remplies quand la
-liasse N-1 est figée. L'export PDF / XLSX gagne des métadonnées et des sections pour une liasse SYCEBNL (aucune pour les
+liasse N-1 est figée ; `tableauEmploisRessources.premierExerciceAtteste` (`boolean | null`). `PUT …/complements` accepte
+`projet: { reconciliation?: [{ code, montant }], premierExercice?: boolean }` (rendu dans `complements.projet` avec
+`saisiPar`, `saisiAt`) ; `POST …/valider` refuse en 422 `LIASSE_NON_VALIDABLE` un projet à `H` vide ou à premier
+exercice non attesté. L'export PDF / XLSX gagne des métadonnées et des sections pour une liasse SYCEBNL (aucune pour les
 autres). Ni route, ni topic, ni paquet au catalogue. **→ A (FE-180, porté par C)** : `etatsEbnl`, `cumulsDepuis`.
 
 ## Preuves attendues
