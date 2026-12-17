@@ -19,7 +19,7 @@
 | 9 | STORY-1276 aide au contrôle fiscal (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248 et #5) | ia #10 |
 | 10 | STORY-1277 optimisation fiscale légale (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248, #5 et #10) | ia #11 |
 | 11 | STORY-1262 SYCEBNL : budget, engagements, tableau d'exécution budgétaire (lot 3) | C | `bilan-service` (module `ebnl`) | **code** (17/12) : à intégrer par le poste 1 | bilan #231 |
-| 12 | STORY-1254 bilan en langage clair, sourcé (lot 3) | B | `prospera-ia-service` (module propre, fusion après 1248) | **en cours** (17/12) | — |
+| 12 | STORY-1254 bilan en langage clair, sourcé (lot 3) | B | `prospera-ia-service` (module propre, fusion après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248) | ia #13 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -63,6 +63,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 2 | STORY-1249 ancrage légal | ia #5 | **1248 fusionnée** | |
 | 3 | STORY-1276 aide au contrôle fiscal | ia #10 | #5 fusionnée ; inscription au pack cabinet (1248) | |
 | 4 | STORY-1277 optimisation fiscale légale | ia #11 | #10 fusionnée ; inscription au pack cabinet (1248) | |
+| 5 | STORY-1254 bilan en langage clair | ia #13 | 1248 fusionnée ; inscription au pack cabinet | |
 
 Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `paie` 0.4.0 (1169) et `missions` 0.8.0
 (1240) ; publication des six paquets fiscaux de 1284 dans `balance-service`.

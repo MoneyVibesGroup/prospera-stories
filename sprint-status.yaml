@@ -508,14 +508,16 @@ reserved_ranges:
       mutations 14/14. Reste au poste 1 : docker compose up, test/mongo, test/pile, suites Kafka, inscription au catalogue 1248, rebase.
       Demande -> C : route de simulation sans état.
   - range: "STORY-1254"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe B, lot 9 n° 11 (EPIC-251, 5 pts, P3) — bilan en langage clair, sourcé ; prospera-ia-service (module propre), fusion après 1248"
     source_doc: "prospera-stories/stories/STORY-1254.md"
     reserved_on: "2026-12-08"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
       (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
-      Fiche à écrire juste avant le code.
+      CODE le 2026-12-17 : prospera-ia-service PR #13 (base dev, NON fusionnée, à fusionner après 1248), docs #1542 ; eslint 0, tsc 0, build OK,
+      jest 385 verts / 69 sautés (58 de 1254), mutations 16/16 tuées. Reste au poste 1 : docker compose up, test/mongo, test/pile, Kafka,
+      inscription au pack cabinet (1248), clause C11 du manifeste bilan, rebase.
   - range: "STORY-1279"
     status: "in-progress"
     owner: "Groupe D, lot 9, n° 9 (EPIC-117, 8 pts) — l'imputation proposée : compte, TVA et axe proposés à chaque ligne du brouillard, provenance (Règle, IA, article cité), jamais validée seule ; décision humaine publiée par ia.proposition.decidee@1 (prospera-comptabilite-service, passation limitée de B, dossier src/propositions ; capacité comptabilite/imputation@1 dans prospera-ia-service, prêt de B)"
