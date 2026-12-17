@@ -248,13 +248,15 @@ reserved_ranges:
       sans CI GitHub sur preuves locales ; refus en plus 409 RAPPROCHEMENT_SANS_PERIODE ; export C13 à neuf objets.
       → B ouverte : le droit registre-donateurs:signer dans auth-service. Débloque 1236, FE-180 (registre), 1237.
   - range: "STORY-1236"
-    status: "ready-for-dev"
+    status: "done"
     owner: "Groupe C, lot 9 n° 14 (EPIC-285, 5 pts, R1) — obligations fiscales des EBNL au Togo (route de lecture, référentiel sourcé LPF Art. 22, 23, 26, 27, 49, 50, 99) et report des échéances au premier jour ouvrable (LPF Art. 5 et 19, arbitrage de Fable du 16/12) dans le calcul commun de fiscal-service : echeanceOuvrable (date légale, date effective, motif), jours fériés du Togo publiés par année par la console"
     source_doc: "prospera-stories/stories/STORY-1236.md"
     reserved_on: "2026-12-08"
     note: >-
-      Fiche écrite avant le code le 2026-12-16. D-1236-1 → 6 ; Q-PO-1236-1 → 6, défauts appliqués. → B le droit
-      jours-feries:publier (auth, catalogue, BFF) ; → A FE-094 lit echeanceOuvrable, écran de la console des jours fériés.
+      DONE le 2026-12-16 : prospera-fiscal-service #109, dev e4ad9c4 (docs #1468 et la PR de livraison). Fiche écrite
+      avant le code. D-1236-1 → 6 ; Q-PO-1236-1 → 6, défauts appliqués. → B servie (« al » : auth #78, admin-panel #56) ;
+      → A ouverte (FE-094 lit echeanceOuvrable, écran de la console des jours fériés). Écarts : patente (CGI Art. 251),
+      trois 404 de plus sur la route des EBNL, route bornée à l'organisation.
   - range: "STORY-1237"
     status: "ready-for-dev"
     owner: "Groupe C, lot 9 n° 15 (EPIC-285, 5 pts, R3) — liasse SYCEBNL figée et versionnée, exportée en PDF et XLSX : gel commun (valider, rouvrir, version N+1), paquet d'états scellé dans la liasse (LiasseDto.etatsEbnl), système épinglé par le gel, colonnes cumulées du tableau emplois-ressources lues sur la liasse N-1 figée (cumulsDepuis), sections SYCEBNL de l'export (art. 6, tableau emplois-ressources, réconciliation)"
