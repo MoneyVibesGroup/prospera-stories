@@ -39,10 +39,16 @@ dons en numéraire avec le poste `RC` des états de 1232.
   valeur). À la création, seuls la date, le type, le nom (ou la dénomination), le montant et le mode sont exigés :
   le cabinet complète ensuite (`PATCH`). Une incohérence (nom absent pour une personne physique, `descriptionNature`
   hors `NATURE`) → `422 ECRITURE_DONATEUR_INVALIDE` en nommant la raison.
-- **D-1235-3 — Signer = un acte du représentant légal, sous un droit, scellé dans une chaîne d'empreintes.**
-  `POST …/:numero/signature` exige le droit d'organisation **`registre-donateurs:signer`** dans `perms[]` du jeton
-  (sinon `403 DROIT_INSUFFISANT`) : le cabinet prépare, le représentant légal signe depuis son compte (D-188-3). Le corps
-  nomme le signataire (`nom`, `qualite`, ex. « Présidente ») ; l'utilisateur du jeton et l'instant sont gardés. Signer
+- **D-1235-3 — Signer = un acte du cabinet, sur mandat du représentant légal, sous un droit, scellé dans une chaîne
+  d'empreintes** (*corrigée le 16/12, choix de Fable, point 7 : « le représentant légal signe depuis son compte » est
+  abandonné en 1.0*). `POST …/:numero/signature` exige le droit d'organisation **`registre-donateurs:signer`** dans
+  `perms[]` du jeton (sinon `403 DROIT_INSUFFISANT`), livré par B (auth #76 : `CAB_ASSOCIE` seul, attribuable par
+  `TENANT_ADMIN`) : **le cabinet signe pour le compte du représentant légal, sur un mandat** qui est une pièce à part (pas
+  une clause de la lettre de mission ; le révoquer ou le renouveler n'impose pas d'avenant). Le corps nomme le
+  représentant (`nom`, `qualite`, ex. « Présidente »), le `mode` (`SUR_MANDAT`, seul ouvert en 1.0 ; `DIRECTE`, prévu
+  pour l'espace client, est refusé) et le `mandat` { `date`, `piece` } ; `signePar` reste l'utilisateur du cabinet et
+  l'instant est gardé ; l'export et la lecture écrivent « signé par le cabinet pour le compte de <nom>, <qualité>, sur
+  mandat du <date> ». Signer
   exige une écriture **complète** au sens de l'art. 17 (`422 ECRITURE_INCOMPLETE`, `details.manquants`), non signée
   (`409 ECRITURE_SIGNEE`). La signature reçoit un `rang` (1, 2, … dans l'ordre des signatures, index unique) et une
   **empreinte** sha256 du contenu canonique de l'écriture, du signataire, de l'instant, du rang **et de l'empreinte de la
@@ -141,3 +147,32 @@ toujours `donateur.type` quand il touche au donateur. Le nom du fichier exporté
 `test/mongo/registre-donateurs.mongo-spec.ts` sur un vrai MongoDB (index, dix créations et trois signatures
 simultanées, chaîne rompue en base, isolement) ; invariants (plans C13, liste blanche, câblage, OpenAPI) ; suite unitaire 411/424 puis les 13 suites tombées rejouées seules, vertes (deux vraies corrigées : liste de l'export C13 et compteur de l'invariant de portée) ; e2e 48/54 puis les 6 rejouées seules, vertes (liste C13 et compteurs de la portée par collaborateur corrigés) ; vrai MongoDB 5/5 (registre) et 4/4 (repères) sous le verrou ; lint, `tsc`, `nest build` à 0 ; SHA testé 604d51c.
 
+## Suite du 16/12 (choix de Fable, provisoires, à confirmer par l'expert)
+
+**bilan-service #229, `dev` `e465088`** (sans CI GitHub, sur preuves locales : commentaire « Preuves locales » de la PR).
+
+1. **Avertissement de l'art. 6 (point 5)** : le bloc `systemeEbnl` de la liasse porte `avertissements[]` (`{ code, message }`).
+   Le code `CUMUL_DEUX_EXERCICES_AU_DELA_DU_SEUIL` sort quand les ressources de N et de N-1 cumulées dépassent 30 000 000
+   alors que la règle n'impose pas le Système normal (verdict `ELIGIBLE_SMT`). Sans balance N-1, le total N seul suffit.
+   L'avertissement est **non bloquant** : le verdict et le système appliqué ne changent pas, et l'expert tranche. La lecture
+   de l'art. 6 reste celle de D-1233-4 et D-L9-3. Le tableau est vide le plus souvent.
+2. **Pied de l'export du registre (point 6)**, mot pour mot, en PDF et en XLSX (`DocumentExport.pied`, après la dernière
+   section) : « Registre des donateurs tenu sous forme électronique (Acte uniforme SYCEBNL, art. 17). Écritures signées
+   dans Prospera par le cabinet, sur mandat du représentant légal ; intégrité contrôlable par la chaîne d'empreintes.
+   Document établi pour l'auditeur : il ne remplace pas les formalités de l'art. 17 auprès de la juridiction compétente,
+   qui restent à la charge de l'entité. » La mention « brouillon » reste tant qu'une écriture de la période est à signer.
+3. **Signature `SUR_MANDAT` (point 7)**, voir D-1235-3 corrigée :
+   - corps de `POST …/:numero/signature` : `nom`, `qualite`, `mode`, `mandat` { `date` `AAAA-MM-JJ`, `piece` } ;
+   - refus `422` : `SIGNATURE_SUR_MANDAT_REQUISE` (`details.manquants` : `mode`, `mandat.date`, `mandat.piece`),
+     `MODE_DE_SIGNATURE_NON_OUVERT` (`DIRECTE`), `MANDAT_POSTERIEUR_A_LA_SIGNATURE` (mandat daté après le jour de la
+     signature) ; un `mode` hors liste ou une date mal formée reste un `400` de validation ;
+   - `mode` et `mandat` entrent dans le contenu canonique de l'empreinte. Une signature posée avant le 16/12, sans eux,
+     garde son empreinte : ses clés restent absentes du contenu canonique ;
+   - la lecture ajoute à `signature` : `mode`, `mandat` (`null` avant le 16/12) et `mention`. L'export écrit la mention
+     et une ligne « Mandat » (pièce, date). Il n'écrit jamais « signé par le représentant légal ».
+   - **Écart pour plus tard** : aucune collection de mandats en 1.0. La référence et la date sont reprises du corps à
+     chaque signature, sans contrôle de révocation ni d'échéance. Une collection de mandats (pièce classée, révocation,
+     renouvellement) reste à faire, avec l'espace client (`DIRECTE`). La validation juridique du mandat (juriste OHADA)
+     et son modèle restent à l'utilisateur.
+
+**Preuves** : lint, `tsc` et build à 0 ; unitaires 15 720 verts (430/431 suites ; le rouge de charge `homogeneisation.regles` rejoué seul, 73/73) ; e2e 4 104/4 104 ; vrai MongoDB 15/15 sous le verrou (le registre relit `mode` et `mandat`) ; `openapi.json` régénéré ; SHA testé `822408d`. Specs : `registre-donateurs.{regles,service,controller}.spec.ts`, `rendu-pdf.spec.ts`, `rendu-excel.spec.ts`, `regle-taille-sycebnl.spec.ts`.
