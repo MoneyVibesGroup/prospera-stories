@@ -51,6 +51,12 @@
   par C, retenu par D, complété par les trois demandes de A du 17/12. Dépend de 1287 ; liens 1274 et 1275 (B). Code
   `MNV-1288` (`_wt-d-document`) au lot 10.
 
+- **FE-171** (actions en masse dans le brouillard, voie écrans n° 4) 🚧 — 17/12 : maquette alignée sur le contrat servi
+  (D-171-1 → 8, PR de docs `docs-fe171`, captures `cap171`, attend le feu vert) ; front `fe-171` (PR ouverte, gates
+  après « FE-171 : à toi pour Docker ») ; défaut de STORY-1205 corrigé à la source : comptabilité `MNV-171` #66
+  (`COMPTE_D_UNE_AUTRE_FAMILLE`). Fiche `frontend-stories/FE-171.md`, « Livraison en cours ». Suivante : FE-172
+  « récurrentes ». Reprise : `.reprise-groupe-D/etat-FE-171.md`.
+
 ### Lot 8 (archivé le 16/12) — voir `journal-groupe-D-archives.md`, « Lot 8 (archivé le 16/12) »
 
 - **25/26 stories livrées** ; clôture du 09/12 (PR de docs #1404). **1207** attend EPIC-250 et 255 de Dev A : au lot 10.
@@ -1672,6 +1678,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   seul** sur chacun (squash et commit de fusion encore permis), comme sur `reseau-service`.
 
 ## ⚠ Communs
+- **ANNONCÉ (2026-12-17, FE-171, avant la fusion)** — `prospera-frontend-expert-comptable`, branche `fe-171` :
+  `src/features/atelier/components/atelier-nav.tsx` (onglet « Brouillard » après « Factures »), `src/i18n/messages/fr.json`
+  (`atelier.nav.brouillard`). Ajouts seulement ; le reste dans `src/features/automatisation` (dossier de D) et la page
+  `src/app/(app)/atelier/brouillard`. PR rebasée sur `origin/dev` juste avant la fusion. → A, C : information.
+- **ANNONCÉ (2026-12-17, FE-171, PR de docs `docs-fe171`)** — prototype, onglet « Brouillard » (`data-bro-root`) aligné
+  sur STORY-1205 (D-171-1 → 8) : plus de lot « Sans pièce », de bascule de comptabilité ni de piste en bas d'écran ;
+  « sans effet » et panne en route au bilan. Les blocs voisins (FE-191 `data-d9="bro"`) ne changent pas, sauf qu'ils se
+  cachent quand le module n'est pas ouvert.
 
 > Lot 7, D-L7-2 : un fichier commun de `prospera-fiscal-service` (`app.module.ts`, manifeste `declarations`, contrat
 > OpenAPI, `package.json`, migrations, `read-models/`, copies du paquet, et tout fichier d'un dossier de C) ne change
@@ -2155,6 +2169,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+- **ANNONCÉ (2026-12-17, FE-171, avant la fusion) — la réimputation en masse garde la famille du compte**
+  (`prospera-comptabilite-service` #66, `MNV-171`, dossier `src/automatisation` de D) : `POST …/actions-en-masse/
+  reimputation` refuse par écriture `COMPTE_D_UNE_AUTRE_FAMILLE` (`details.ancien`, `details.compte`) quand la ligne
+  changée est en 6 ou en 7 et que le compte choisi n'est pas de la même classe ; rien n'est écrit. Additif (un code de
+  refus de plus, description de `RefusDUneEcritureDto.code`). Aucun droit, aucun fait, manifeste inchangé. D-171-4, Q-D-67.
 - **ANNONCÉ (2026-12-17, STORY-1281, poste 2, avant le code, lot 9) — les agents sous mandat** (fiche
   `stories/STORY-1281.md`, « Contrat annoncé », D-1281-1 → 14) : `prospera-ia-service`, module `automatisations`,
   dossier `src/modules/automatisations/agents/`, sous `/api/v1/instance/automatisations/{organisationId}/` :
@@ -2623,6 +2642,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   non décidé expire à 30 jours ; Q-1282-2 une échéance manquée de plus de 24 h est journalisée, jamais rattrapée ;
   Q-1282-3 signal des 90 % sur au moins 20 décisions en 30 jours ; Q-1282-4 accepter un élément le transmet à l'exécutant
   sous les droits de celui qui a accepté ; Q-1282-5 le fait de décision est émis par le module exécutant (défaut). Fiche `stories/STORY-1282.md`.
+- **Q-D-67 (2026-12-17, FE-171) — au PO, défaut appliqué** : en masse, une ligne de charges ne passe pas en produits
+  (ni en bilan) et l'inverse : refus nommé `COMPTE_D_UNE_AUTRE_FAMILLE` (serveur #66), l'écriture se change à l'unité.
+  Autre choix : laisser passer, l'humain ayant choisi le compte. Fiche `frontend-stories/FE-171.md`, D-171-4.
+- **Q-D-68 (2026-12-17, FE-171) — au PO, défaut appliqué** : accepter les écarts de la maquette au contrat servi
+  (D-171-1 → 8 : lot « Sans pièce » retiré, provenance « Règle d'affectation » sans numéro, piste non relue à l'écran,
+  bascule de comptabilité remplacée par le dossier choisi, « Prévenir l'associé » et « Demander l'ouverture » retirés),
+  prototype aligné. Fiche `frontend-stories/FE-171.md`.
 - **Q-1281-1 → Q-1281-4 (2026-12-17, STORY-1281, poste 2) — défauts retenus, à confirmer par le PO** : Q-1281-1 le nom
   « Prénom Nom » vient du BFF (`auteurNom`), le jeton ne le porte pas (sinon claim `name`, → B) ; Q-1281-2 un mandat peut
   couvrir « tous les dossiers » ; Q-1281-3 plafond sur le mois civil ; Q-1281-4 un message à une personne n'est jamais
