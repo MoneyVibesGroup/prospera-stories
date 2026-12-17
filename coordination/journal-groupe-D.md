@@ -736,6 +736,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     - **Recettes** : `scripts/recette/1068` → `1071` (piles `grp-d`, pilotes Python, mutations).
 
 ## Demandes aux autres groupes
+- **→ A (2026-12-17, FE-171) : libellés du plan SYSCOHADA publié** (`balance-service`, paquet `syscohada-revise`,
+  repris tel quel par `plans-publies.json` de la comptabilité) : `6051` « Fournitures non stockables -Eau » et `6052`
+  « Fournitures non stockables - Electricité » ont un tiret court et pas d'accent, alors que `6053` porte « – Autres
+  énergies ». Demande : « Fournitures non stockables – Eau » et « – Électricité ». Le prototype affiche déjà la forme
+  corrigée ; l'app lit le libellé servi. Non bloquante.
+
 - **→ B (2026-12-17, STORY-1281, poste 2)** : droits `automatisations:mandat:consulter`, `:mandat:delivrer`,
   `:mandat:revoquer`, `:interrupteur:basculer`, `:autorite:fixer`, `:execution:demander`, `:portee:portefeuille`
   (manifeste, catalogue de permissions, rôles du cabinet) ; claim `name` du jeton ; `codes-ia.json` v6
@@ -2159,7 +2165,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 - **ANNONCÉ (2026-12-17, FE-171, avant la fusion) — la réimputation en masse garde la famille du compte**
   (`prospera-comptabilite-service` #66, `MNV-171`, dossier `src/automatisation` de D) : `POST …/actions-en-masse/
   reimputation` refuse par écriture `COMPTE_D_UNE_AUTRE_FAMILLE` (`details.ancien`, `details.compte`) quand la ligne
-  changée est en 6 ou en 7 et que le compte choisi n'est pas de la même classe ; rien n'est écrit. Additif (un code de
+  changée est en 6 ou en 7 et que le compte choisi n'est pas de la même famille (deux chiffres, 60 à 63 ensemble,
+  Q-D-67 tranché le 17/12) ; rien n'est écrit. Additif (un code de
   refus de plus, description de `RefusDUneEcritureDto.code`). Aucun droit, aucun fait, manifeste inchangé. D-171-4, Q-D-67.
 - **ANNONCÉ (2026-12-17, STORY-1281, poste 2, avant le code, lot 9) — les agents sous mandat** (fiche
   `stories/STORY-1281.md`, « Contrat annoncé », D-1281-1 → 14) : `prospera-ia-service`, module `automatisations`,
@@ -2609,13 +2616,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Questions à l'utilisateur ou au PO
-- **Q-D-67 (2026-12-17, FE-171) — au PO, défaut appliqué** : en masse, une ligne de charges ne passe pas en produits
-  (ni en bilan) et l'inverse : refus nommé `COMPTE_D_UNE_AUTRE_FAMILLE` (serveur #66), l'écriture se change à l'unité.
-  Autre choix : laisser passer, l'humain ayant choisi le compte. Fiche `frontend-stories/FE-171.md`, D-171-4.
-- **Q-D-68 (2026-12-17, FE-171) — au PO, défaut appliqué** : accepter les écarts de la maquette au contrat servi
-  (D-171-1 → 8 : lot « Sans pièce » retiré, provenance « Règle d'affectation » sans numéro, piste non relue à l'écran,
-  bascule de comptabilité remplacée par le dossier choisi, « Prévenir l'associé » et « Demander l'ouverture » retirés),
-  prototype aligné. Fiche `frontend-stories/FE-171.md`.
+- **Q-D-67 (2026-12-17, FE-171) — tranché par le PO (Fable, 17/12), MODIFIÉ** : la ligne changée en masse garde sa
+  famille, sur deux chiffres, avec 60 à 63 qui n'en font qu'une ; 64 → 69 et chaque famille de produits sont isolées ;
+  6 → 2 est refusé ; la ligne à compléter reste libre (limite nommée). Appliqué : comptabilité #66 (`familleDuCompte`,
+  le message nomme la famille), prototype, fiche FE-171 D-171-4.
+- **Q-D-68 (2026-12-17, FE-171) — tranché par le PO (Fable, 17/12)** : les huit écarts D-171-1 → 8 sont acceptés ;
+  D-171-3 (numéro de règle) et D-171-7 (demande d'ouverture) restent des dettes nommées dans « Hors de l'écran ».
 - **Q-1281-1 → Q-1281-4 (2026-12-17, STORY-1281, poste 2) — défauts retenus, à confirmer par le PO** : Q-1281-1 le nom
   « Prénom Nom » vient du BFF (`auteurNom`), le jeton ne le porte pas (sinon claim `name`, → B) ; Q-1281-2 un mandat peut
   couvrir « tous les dossiers » ; Q-1281-3 plafond sur le mois civil ; Q-1281-4 un message à une personne n'est jamais
