@@ -10840,6 +10840,7 @@
   <li><b>9 · Les chiffres sont ceux des écrans voisins</b> (<b>A</b>) : aucune écriture n’est fabriquée ici ; le script ne fabrique que les lignes des quatre factures de mars (le plan, lui, est unique : <code>#planDossierData</code>) (FE-149 ne garde que leurs totaux).</li>
   <li><b>10 · Bientôt, rien de promis</b> : « Annuler la dernière action en masse », sélection par recherche (tiers, montant, période), actions en masse sur les écritures déjà validées (contre-passation en lot).</li>
   </ul></div>
+                    <div class="dc-note" data-note><b>FE-171 · aligné le 17/12 sur le contrat servi (STORY-1205, lot 9 de D).</b> Décisions D-171-1 → 8 (fiche <code>frontend-stories/FE-171.md</code>, « Livraison en cours ») : plus de lot « Sans pièce » (le serveur vérifie la pièce de chaque écriture) ; « Règle d’affectation » sans numéro ; pas de famille croisée en changeant le compte (refus du serveur <code>COMPTE_D_UNE_AUTRE_FAMILLE</code>, comptabilité #66, Q-D-67) et les régularisations ne changent pas de compte d’ici ; « déjà validée » et « déjà à ce compte » sont <b>sans effet</b>, pas des refus ; une panne en route dit l’écriture à relire et les suivantes non traitées ; le bilan cite la <b>référence</b> de l’action (la piste n’est pas relue ici) ; le report est la correction unitaire (date du premier jour ouvert, date d’origine en référence) ; le lot « À corriger » ne coche rien d’avance ; module non ouvert : « Voir les modules du cabinet » ; plus de « Prévenir l’associé » ni de bascule de comptabilité (le dossier choisi en haut de l’Atelier). Bancs neufs : « À corriger », « Le service s’arrête en route ». Q-D-68.</div>
                     <div class="dc-note" data-note><b>FE-171 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-brouillard-fe171.py</code> lit le plan UNIQUE de chaque comptabilité (<code>#planDossierData</code> : Ets Kossi 67 comptes, cabinet 25 ; les comptes créés par un import ou une récurrente s’y ajoutent en direct), les écritures de FE-159, les régularisations de FE-160 et les brouillards de FE-149 (<code>#facData</code>) ; il <b>fabrique</b> les lignes des quatre factures de mars (SODIGAZ 94 400, CEET 118 000, loyer 75 000, SODIGAZ 94 400), et <b>s’arrête</b> si : un compte d’une écriture proposée, d’une régularisation ou d’une facture n’est pas au plan de sa comptabilité ; un compte n’a pas de libellé ; les lignes d’une facture ne retrouvent pas son total de FE-149 ; les mois clos de FE-160 ne sont pas ceux de FE-159. <code>window.__lot8d171.verifier()</code> relit en direct : chaque écriture des quatre sources est listée <b>une fois</b> (aucune copie) ; chaque brouillard est équilibré et ses comptes sont au plan ; une action = autant de lignes de piste que d’écritures parties, jamais deux pour la même ; validées + refusées = taille de la sélection ; des écritures d’essai vérifient les phrases (déséquilibre avec son écart, compte manquant, déjà validée, classe de compte, compte absent) ; l’écran montre autant de lignes que d’écritures, un bouton qui dit le bon nombre, aucun geste sans le droit, aucun code ; et <code>__lot8c159</code>, <code>__lot8c160</code>, <code>__lot8c161</code>, <code>__lot8d169</code> tiennent encore.</div>
                     <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-171).</b> (1) <b>Valider en masse demande-t-il une confirmation ?</b> Oui par défaut, en une phrase, parce que le geste est définitif ; elle annonce déjà combien ne passeront pas. (2) <b>Un mois clos refuse-t-il ou reporte-t-il ?</b> <b>Les deux, en deux temps</b> (décision de la finition, une règle pour tout le bloc) : la pièce est refusée et nommée, puis un geste explicite « Reporter au 1er août » la date du premier mois ouvert, date d’origine en référence ; jamais automatiquement. (3) <b>Supprime-t-on une écriture calculée par Prospera (paie, immobilisations, régularisation) ?</b> Non par défaut : on corrige la source ; le flux la reproposerait. (4) <b>Une écriture sans pièce rangée (import) se valide-t-elle comme une autre ?</b> Oui par défaut, le lot « Sans pièce » sert à les repérer et à les relire d’abord. (5) <b>Qui ?</b> Le collaborateur chez les clients, l’associé seul dans la comptabilité du cabinet (même droit que FE-159).</div>
                     <div class="dc-note" data-note><b>Pour la démonstration (FE-171).</b> Le chemin en trois gestes chez Ets Kossi : (1) ouvrir l’onglet « Brouillard » : le lot « Toutes celles qui sont prêtes » est déjà choisi (écritures de paie et d’immobilisations, deux régularisations d’août, quatre factures de mars), chacune avec sa provenance ; (2) « Valider les N » puis « Oui, valider » : <b>« Les N écritures sont validées. »</b> ; (3) pour voir un refus, ouvrir la comptabilité du cabinet, « Tout le brouillard » : <b>« 7 validées ; 1 n’est pas partie : »</b> avec la facture qui manque d’un compte et « Voir ». Puis « Changer le compte » : taper 999 (refus d’un compte absent du plan), puis 706 ; ou, avec l’import (banc d’essai), « Venues de l’import du 29/11 » puis « Supprimer » (les écritures importées partent, celles que Prospera calcule restent et sont nommées).
@@ -10848,9 +10849,10 @@
                         <button class="btn btn-ghost btn-sm" type="button" data-bro-bench="import">Ets Kossi : après l’import du 29/11 (21 écritures importées au brouillard)</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-bro-bench="factures">Des factures déposées au brouillard, dont une par règle</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-bro-bench="cabinet">Notre propre comptabilité : tout le brouillard (une facture sans compte)</button>
-                        <button class="btn btn-ghost btn-sm" type="button" data-bro-bench="sanspiece">Le lot « Sans pièce » (écritures importées)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-bro-bench="acorriger">Le lot « À corriger » (rien n’est coché d’avance)</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-bro-bench="tout">Tout le brouillard d’Ets Kossi, quatre provenances</button>
-                        <button class="btn btn-ghost btn-sm" type="button" data-bro-bench="concurrent">Un collègue valide une écriture pendant que vous choisissez</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-bro-bench="concurrent">Un collègue a validé une écriture pendant que vous choisissiez (« une l’était déjà »)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-bro-bench="interrompue">Le service s’arrête en route (une à relire, les suivantes non traitées)</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-bro-bench="reimputer">Changer le compte d’un lot (le champ est ouvert)</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-bro-bench="validees">Y compris les validées (supprimer est refusé sur elles)</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-bro-bench="vide">Tout validé : le brouillard est vide</button>
@@ -44100,10 +44102,10 @@
         var out = [], a = s159(), b = s160(), c = s169(), f = f149();
         if (a) a.ecritures.forEach(function (e) { out.push({ id: 'F159:' + e.id, src: 'F159', o: e, compta: e.compta, prov: e.origine === 'FACTURE_EMISE' ? 'facture' : 'flux', provTxt: ORIG[e.origine] || 'Flux', date: e.date, lib: e.libelle, journal: e.journal, lignes: e.lignes.map(lg), val: e.statut === 'PASSEE', par: e.validePar, le: e.valideLe, piece: true, pieceTxt: e.source && e.source.texte || '' }); });
         if (b) ['kossi', 'cabinet'].forEach(function (k) { (b.regul[k] || []).forEach(function (r) { out.push({ id: 'F160:' + r.id, src: 'F160', o: r, compta: k, prov: 'regul', provTxt: 'Régularisation de la clôture', date: r.date, lib: r.libelle, journal: 'OD', lignes: r.lignes.map(lg), val: r.statut === 'PASSEE', par: r.validePar, le: r.valideLe, piece: true, pieceTxt: r.source && r.source.texte || '' }); if (contreListee(r)) out.push({ id: 'F160C:' + r.id, src: 'F160', contre: true, o: r, compta: k, prov: 'regul', provTxt: 'Annulation de la régularisation « ' + r.libelle + ' » (contre-passation)', date: r.contre.date, lib: 'Contre-passation : ' + r.libelle, journal: 'OD', lignes: r.contre.lignes.map(lg), val: r.contre.statut === 'PASSEE', par: r.contre.validePar, le: r.contre.valideLe, piece: true, pieceTxt: 'Elle annule la régularisation du ' + jjmmaa(r.date) + '.' }); }); });
-        if (c) ['kossi', 'cabinet'].forEach(function (k) { c.brou[k].forEach(function (x) { var im = c.imports[k].filter(function (i) { return i.id === x.import; })[0]; out.push({ id: 'F169:' + x.id, src: 'F169', o: x, compta: k, prov: 'import', provTxt: 'Import du ' + jjmmaa(im ? im.le : x.le) + (x.ref ? ' · date d’origine du ' + jjmmaa(x.ref) : ''), imp: x.import, impLe: im ? im.le : x.le, date: x.date, lib: x.lib, journal: x.journal, lignes: x.lignes.map(lg), val: x.statut === 'VALIDEE', par: x.validePar, le: x.valideLe, piece: false, pieceTxt: 'Pièce ' + x.piece + ' du fichier ' + x.fichier }); }); });
+        if (c) ['kossi', 'cabinet'].forEach(function (k) { c.brou[k].forEach(function (x) { var im = c.imports[k].filter(function (i) { return i.id === x.import; })[0]; out.push({ id: 'F169:' + x.id, src: 'F169', o: x, compta: k, prov: 'import', provTxt: 'Import du ' + jjmmaa(im ? im.le : x.le) + (x.ref ? ' · date d’origine du ' + jjmmaa(x.ref) : ''), imp: x.import, impLe: im ? im.le : x.le, date: x.date, lib: x.lib, journal: x.journal, lignes: x.lignes.map(lg), val: x.statut === 'VALIDEE', par: x.validePar, le: x.valideLe, piece: true, pieceTxt: 'Pièce ' + x.piece + ' du fichier ' + x.fichier }); }); });   /* 17/12 (D-171-2) : le serveur vérifie la pièce de chaque écriture importée : aucune n'est « sans pièce » */
         if (f) f.S.brouillards.forEach(function (x) {
           var w = x.pieceId && f.W ? f.W[x.pieceId] : null, rg = !!(w && w.source && /^REGLE_/.test(w.source.origine || ''));
-          out.push({ id: 'F149:' + x.id, src: 'F149', o: x, w: w, compta: 'kossi', prov: rg ? 'regle' : 'facture', provTxt: rg ? 'Règle n° ' + w.source.regle + ' · ' + (w.source.texte || '') : 'Facture déposée', date: x.date, lib: x.libelle, journal: String(x.num).indexOf('VTE') === 0 ? 'VTE' : 'ACH', lignes: lignesFac(x, w), val: x.statut === 'VALIDEE', par: x.validePar || '', le: x.valideLe || '', piece: true, pieceTxt: 'Pièce ' + x.ref });
+          out.push({ id: 'F149:' + x.id, src: 'F149', o: x, w: w, compta: 'kossi', prov: rg ? 'regle' : 'facture', provTxt: rg ? 'Règle d’affectation' : 'Facture déposée',   /* 17/12 (D-171-3) : l'écriture ne dit pas quelle règle (origine REGLE seule) */ date: x.date, lib: x.libelle, journal: String(x.num).indexOf('VTE') === 0 ? 'VTE' : 'ACH', lignes: lignesFac(x, w), val: x.statut === 'VALIDEE', par: x.validePar || '', le: x.valideLe || '', piece: true, pieceTxt: 'Pièce ' + x.ref });
         });
         var g172 = ok_(function () { return window.__lot8d172 && window.__lot8d172.brouillard(); }); if (g172) g172.forEach(function (e) { out.push(e); });
         var g177 = ok_(function () { return window.__lot8e177 && window.__lot8e177.brouillard(); }); if (g177) g177.forEach(function (e) { out.push(e); });
@@ -44156,14 +44158,14 @@
         if (g === 'reimputer') {
           if (e.val) return 'Elle est déjà validée : elle ne se modifie plus, on la contre-passe.';
           if (e.contre) return 'C’est l’annulation d’une régularisation : elle suit son écriture d’origine, on ne la change pas seule.';
+          if (e.src === 'F160') return 'Prospera l’a calculée à la clôture du mois : on la reprend là-bas, pas d’ici.';   /* 17/12 (D-171-4) : ECRITURE_CALCULEE du serveur */
           var t = cible(e);
           if (t.err === 'aucune') return 'Elle n’a ni compte de charges ni compte de produits à changer.';
           if (t.err === 'plusieurs') return 'Elle a plusieurs lignes à changer : on les change une à une depuis son écran d’origine.';
           var l = e.lignes[t.i];
           if (e.src === 'F191' && l.compte === '471') return cpt === '471' ? 'Elle est déjà au compte d’attente 471 : choisissez son vrai compte.' : null;
-          if (l.compte && classe(l.compte) !== classe(cpt)) return 'Le compte ' + cpt + ' est un compte de ' + classe(cpt) + ' ; cette ligne est un compte de ' + classe(l.compte) + '.';
-          if (!l.compte && classe(cpt) === 'bilan') return 'Cette ligne attend un compte de charges ou de produits.';
-          if (l.compte === cpt) return 'Elle est déjà au compte ' + cpt + '.';
+          /* 17/12 (D-171-4, Q-D-67) : une ligne de charges ne passe pas en produits ni l’inverse — refus du serveur (COMPTE_D_UNE_AUTRE_FAMILLE, servi avec FE-171) ; une ligne à compléter prend tout compte du plan */
+          if (l.compte && /^[67]/.test(l.compte) && String(cpt).charAt(0) !== l.compte.charAt(0)) return 'Le compte ' + cpt + ' n’est pas un compte de ' + classe(l.compte) + ' comme celui de cette ligne (' + l.compte + ') : changez-la à l’unité si c’est voulu.';
           return null;
         }
         return null;
@@ -44210,23 +44212,48 @@
         S.piste.unshift({ id: 'P-' + ('000' + (S.nP++)).slice(-3), action: aid, geste: g, ecr: e.id, lib: e.lib, par: q, le: d, detail: g === 'reporter' ? 'reportée au ' + jjmmaa(S.report[e.id]) + ' (mois d’origine clos, date d’origine du ' + jjmmaa(e.date) + ' gardée en référence)' : g === 'valider' ? (S.report[e.id] ? 'validée le ' + jjmmaa(S.report[e.id]) + ' (mois d’origine clos, date d’origine gardée en référence)' : 'validée') : g === 'reimputer' ? 'compte changé pour ' + cpt : 'retirée du brouillard' });
       }
       var GESTE = { valider: 'Validation', reimputer: 'Changement de compte', supprimer: 'Suppression', reporter: 'Report' };
-      function lancer(g, cpt, only) {
-        var explicit = !!only, ids = only || Object.keys(U.sel).filter(function (k) { return U.sel[k]; }), aid = 'M-' + ('000' + (++S.nA)).slice(-3), oks = [], kos = [];
-        ids.forEach(function (id) {
+      /* 17/12 (D-171-5) : « sans effet » du serveur (SANS_EFFET) — déjà validée, déjà à ce compte : rien d'écrit, ce n'est pas un refus */
+      function sansEffet(e, g, cpt) {
+        if (g === 'valider' && e.val) return true;
+        if (g === 'reimputer' && !e.val && !e.contre && e.src !== 'F160') { var t = cible(e); return !t.err && e.lignes[t.i].compte === cpt; }
+        return false;
+      }
+      /* l'identifiant de l'action (UUID au serveur) : l'écran en montre les huit premiers caractères, cités par la piste */
+      function refAction(n) { return ('00000000' + ((0x3f9a1c27 + n * 0x9e3779b1) >>> 0).toString(16)).slice(-8); }
+      function lancer(g, cpt, only, arret) {
+        var explicit = !!only, ids = only || Object.keys(U.sel).filter(function (k) { return U.sel[k]; }), aid = refAction(++S.nA), oks = [], kos = [], sans = [], arr = [], nt = [];
+        /* l'ordre du serveur : la date, puis le journal (D-1205-4) */
+        ids = ids.slice().sort(function (a, b) { var x = parId(a), y = parId(b); if (!x || !y) return x ? -1 : y ? 1 : 0; return x.date < y.date ? -1 : x.date > y.date ? 1 : (x.journal < y.journal ? -1 : x.journal > y.journal ? 1 : 0); });
+        ids.forEach(function (id, i) {
           var e = parId(id);
+          if (arret != null && i > arret) { nt.push({ id: id, lib: e ? e.lib : 'Une écriture de la sélection' }); return; }
           if (!e) { kos.push({ id: id, lib: 'Une écriture de la sélection', motif: 'Elle n’est plus au brouillard : elle a été retirée entre-temps.' }); return; }
+          if (arret != null && i === arret) { arr.push({ id: id, lib: e.lib }); return; }
+          if (sansEffet(e, g, cpt)) { sans.push({ id: id, lib: e.lib }); return; }
           var r = refus(e, g, cpt);
           if (r) kos.push({ id: id, lib: e.lib, motif: r }); else { appliquer(e, g, cpt, aid); oks.push({ id: id, lib: e.lib }); }
         });
         if (g === 'reporter' && oks.length) cpt = S.report[oks[0].id];
-        S.actions.unshift({ id: aid, geste: g, par: qui(), le: D0.auj, n: ids.length, ok: oks.length, refus: kos.map(function (k) { return { id: k.id, lib: k.lib, motif: k.motif }; }), cpt: cpt || '' });
+        S.actions.unshift({ id: aid, geste: g, par: qui(), le: D0.auj, n: ids.length, ok: oks.length, sans: sans.length, arret: arr, nonTraitees: nt, refus: kos.map(function (k) { return { id: k.id, lib: k.lib, motif: k.motif }; }), cpt: cpt || '' });
         U.res = S.actions[0]; U.conf = null; U.cptErr = null; U.focus = null;
         var rest = {}; if (explicit) Object.keys(U.sel).forEach(function (k) { if (U.sel[k] && parId(k)) rest[k] = true; });
-        (g === 'reimputer' || g === 'reporter' ? ids : kos.map(function (k) { return k.id; })).forEach(function (i) { if (parId(i)) rest[i] = true; }); U.sel = rest; U.auto = false;
+        (g === 'reimputer' || g === 'reporter' ? ids : kos.concat(arr, nt).map(function (k) { return k.id; })).forEach(function (i) { var x = parId(i); if (x && !x.val) rest[i] = true; }); U.sel = rest; U.auto = false;
         ok_(function () { if (window.__facMaj) window.__facMaj(); }); majVoisins();
         if (oks.length) notify('success', g === 'valider' ? pl(oks.length, 'écriture validée', 'écritures validées') : g === 'supprimer' ? pl(oks.length, 'écriture retirée', 'écritures retirées') : g === 'reporter' ? pl(oks.length, 'écriture reportée', 'écritures reportées') : pl(oks.length, 'écriture changée de compte', 'écritures changées de compte'), kos.length ? kos.length + (kos.length > 1 ? ' ne sont pas parties : elles sont nommées.' : ' n’est pas partie : elle est nommée.') : 'Une ligne de piste par écriture, l’action ' + aid + ' est citée.');
       }
       function phrase(a) {
+        /* 17/12 : le bilan du serveur (appliquées, sans effet, refusées, panne) — même phrase que l’écran (phraseDuBilan) */
+        var n = a.ok, m = a.refus.length, s = a.sans || 0, stop = a.arret && a.arret.length;
+        if (a.geste === 'reporter' || (!s && !stop)) return phrase0(a);
+        if (!n && !m && s && !stop) return a.geste === 'valider' ? (s > 1 ? 'Les ' + s + ' écritures étaient déjà validées : rien n’a été écrit.' : 'L’écriture était déjà validée : rien n’a été écrit.') : (s > 1 ? 'Les ' + s + ' écritures étaient déjà au compte ' + a.cpt + ' : rien n’a été écrit.' : 'L’écriture était déjà au compte ' + a.cpt + ' : rien n’a été écrit.');
+        var CRT = { valider: ['validée', 'validées'], supprimer: ['retirée du brouillard', 'retirées du brouillard'], reimputer: ['changée de compte', 'changées de compte'] }[a.geste];
+        var parts = [!n && !m ? 'Rien n’est parti' : !n ? (a.geste === 'valider' ? 'Aucune écriture n’est partie' : a.geste === 'supprimer' ? 'Aucune écriture n’a été retirée' : 'Aucune écriture n’a changé de compte') : a.geste === 'reimputer' ? pl(n, 'écriture est', 'écritures sont') + ' maintenant au compte ' + a.cpt : pl(n, CRT[0], CRT[1])];
+        if (s) parts.push(a.geste === 'valider' ? (s > 1 ? s + ' l’étaient déjà' : 'une l’était déjà') : (s > 1 ? s + ' y étaient déjà' : 'une y était déjà'));
+        if (m && n) parts.push(a.geste === 'supprimer' ? pl(m, 'est restée', 'sont restées') : a.geste === 'reimputer' ? pl(m, 'n’a pas changé', 'n’ont pas changé') : pl(m, 'n’est pas partie', 'ne sont pas parties'));
+        if (stop) parts.push('l’action s’est arrêtée en route');
+        return parts.join(' ; ') + (m || stop ? ' :' : '.');
+      }
+      function phrase0(a) {
         var n = a.ok, m = a.refus.length;
         if (a.geste === 'reporter') return !m ? (n > 1 ? 'Les ' + n + ' écritures sont reportées au ' + jjmmaa(a.cpt) + '.' : 'L’écriture est reportée au ' + jjmmaa(a.cpt) + '.') : (n ? pl(n, 'reportée', 'reportées') + ' au ' + jjmmaa(a.cpt) + ' ; ' + pl(m, 'n’est pas partie', 'ne sont pas parties') + ' :' : 'Aucune écriture n’a été reportée :');
         if (a.geste === 'valider') return !m ? (n > 1 ? 'Les ' + n + ' écritures sont validées.' : 'L’écriture est validée.') : (n ? pl(n, 'validée', 'validées') + ' ; ' + pl(m, 'n’est pas partie', 'ne sont pas parties') + ' :' : 'Aucune écriture n’est partie :');
@@ -44249,7 +44276,9 @@
         var fn = filtreFn(U.filtre);
         return tout().filter(function (e) { return e.compta === U.compta && fn(e) && (U.prov === 'ALL' || e.prov === U.prov); }).sort(function (a, b) { return a.val !== b.val ? (a.val ? 1 : -1) : (a.date < b.date ? -1 : a.date > b.date ? 1 : 0); });
       }
-      function choisir() { U.sel = {}; visibles().forEach(function (e) { if (!e.val) U.sel[e.id] = true; }); U.auto = true; }
+      /* note 8 de la fiche (16/12) : le lot « À corriger » ne coche rien d’avance — ces écritures ne se valident pas en l’état */
+      function choisir() { U.sel = {}; if (U.filtre !== 'acorriger') visibles().forEach(function (e) { if (!e.val) U.sel[e.id] = true; }); U.auto = true; }
+      function validables() { return Object.keys(U.sel).filter(function (k) { return U.sel[k]; }).map(parId).filter(function (e) { return e && (e.val || !refus(e, 'valider')); }).length; }
       function aReporter() { return Object.keys(U.sel).filter(function (k) { return U.sel[k]; }).map(parId).filter(function (e) { return e && !refus(e, 'reporter'); }); }
       function revenable(e) { return e.src !== 'F172' && e.src !== 'F177' && e.src !== 'F160' && !e.contre && e.lignes.length >= 2 && e.lignes.length <= 3 && e.debit === e.credit && e.lignes.every(function (l) { return l.compte; }); }
       function nSel() { return Object.keys(U.sel).filter(function (k) { return U.sel[k]; }).length; }
@@ -44267,7 +44296,7 @@
         var r = e.val ? null : refus(e, 'valider'), rp = e.val ? null : reportDe(e), on = !!U.sel[e.id], h;
         h = '<article class="bro-row' + (on ? ' on' : '') + (r ? ' att' : '') + (e.val ? ' fait' : '') + (U.focus === e.id ? ' foc' : '') + '" data-bro-ligne="' + esc(e.id) + '">';
         h += '<label class="bro-ck"><input type="checkbox" data-bro-ck="' + esc(e.id) + '"' + (on ? ' checked' : '') + ' aria-label="Choisir ' + esc(e.lib) + '"></label>';
-        h += '<div class="bro-b"><div class="t">' + esc(e.lib) + '</div><small>' + jjmmaa(e.date) + ' · ' + esc(JNOM[e.journal] || e.journal) + ' · <span class="bro-pill ' + PCLS[e.prov] + '" data-bro-prov-de="' + e.prov + '">' + PROV[e.prov] + '</span> ' + esc(e.provTxt) + '</small>';
+        h += '<div class="bro-b"><div class="t">' + esc(e.lib) + '</div><small>' + jjmmaa(S.report[e.id] || e.date) + ' · ' + esc(JNOM[e.journal] || e.journal) + ' · <span class="bro-pill ' + PCLS[e.prov] + '" data-bro-prov-de="' + e.prov + '">' + PROV[e.prov] + '</span> ' + esc(e.provTxt) + '</small>';
         h += '<small>' + (e.piece ? esc(e.pieceTxt || 'Pièce rangée') : esc(e.sansPieceTxt || 'Sans pièce rangée : le fichier importé ne porte pas de justificatif')) + '</small>';
         if (r) h += '<small class="bro-why">' + IC.warn + ' ' + esc(r) + '</small>';
         if (e.marque) h += '<small data-bro-marque><span class="bro-pill ' + (e.marque.txt === 'À relire' ? 'warn' : 'info') + '">' + esc(e.marque.txt) + '</span><button type="button" class="bro-lien" data-d9-voir="' + esc(e.marque.id) + '">' + (e.marque.txt === 'À relire' ? 'Voir la proposition de l’assistant, à relire' : 'Compte ' + esc(e.marque.cpt) + ' proposé par l’assistant : voir la proposition') + '</button></small>';
@@ -44292,7 +44321,7 @@
       }
       function reimpHtml(n) {
         var P = planDe(U.compta), cnt = {}, ids = Object.keys(U.sel).filter(function (k) { return U.sel[k]; });
-        ids.map(parId).filter(Boolean).forEach(function (e) { var t = cible(e); if (!t.err && e.lignes[t.i].compte) cnt[e.lignes[t.i].compte] = (cnt[e.lignes[t.i].compte] || 0) + 1; });
+        ids.map(parId).filter(Boolean).forEach(function (e) { var t = cible(e); if (!t.err && e.lignes[t.i].compte && e.lignes[t.i].compte !== '471') cnt[e.lignes[t.i].compte] = (cnt[e.lignes[t.i].compte] || 0) + 1; });
         var sug = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || (a < b ? -1 : 1); }).slice(0, 3);
         var opts = Object.keys(P).filter(function (k) { return /^[67]/.test(k); }).sort().map(function (k) { return '<option value="' + k + '">' + esc(P[k]) + '</option>'; }).join('');
         var h = '<div class="bro-form" data-bro-reimp><b>Quel compte pour ' + (n > 1 ? 'les ' + n + ' écritures' : 'l’écriture') + ' ?</b><small>Un seul choix pour toute la sélection. Seuls les comptes du plan de ' + esc(nomPlan(U.compta)) + ' sont acceptés ; une écriture qui ne s’y prête pas sera nommée, les autres changent.</small>';
@@ -44303,28 +44332,34 @@
       }
       function resHtml() {
         var a = U.res; if (!a) return '';
-        var h = '<div class="bro-res' + (a.refus.length ? ' att' : '') + '" role="status" data-bro-res="' + a.id + '"><div><b>' + esc(phrase(a)) + '</b><small>' + GESTE[a.geste] + ' en masse · ' + esc(a.par) + ' · ' + jjmmaa(a.le) + ' · action ' + a.id + ' · une ligne de piste par écriture</small></div>';
-        if (a.refus.length) {
-          h += '<ul class="bro-ol">' + a.refus.map(function (k) { return '<li><b>' + esc(k.lib) + '</b> — ' + esc(k.motif) + (parId(k.id) ? ' <button type="button" class="bro-lien" data-bro-act="voir" data-id="' + esc(k.id) + '">Voir</button>' : '') + '</li>'; }).join('') + '</ul>';
-          h += '<div class="bro-acts"><button type="button" class="btn btn-ghost btn-sm" data-bro-act="garder">Ne garder que ' + (a.refus.length > 1 ? 'ces ' + a.refus.length : 'celle-ci') + '</button><button type="button" class="btn btn-ghost btn-sm" data-bro-act="fermer">Fermer</button></div>';
-        } else h += '<div class="bro-acts"><button type="button" class="btn btn-ghost btn-sm" data-bro-act="fermer">Fermer</button></div>';
+        var stop = a.arret && a.arret.length, nt = a.nonTraitees || [];
+        var h = '<div class="bro-res' + (a.refus.length || stop ? ' att' : '') + '" role="status" data-bro-res="' + a.id + '"><div><b>' + esc(phrase(a)) + '</b><small>' + (a.geste === 'reporter' ? 'Report par ' + esc(a.par) + ' le ' + jjmmaa(a.le) + ' · une correction par écriture, sa date d’origine gardée en référence' : GESTE[a.geste] + ' en masse par ' + esc(a.par) + ' le ' + jjmmaa(a.le) + ' · référence ' + a.id + ', citée sur la piste de chaque écriture') + '</small></div>';   /* le report passe par la correction unitaire (D-1205-11) : pas d’action en masse à citer */
+        var li = function (k) { return '<li><b>' + esc(k.lib) + '</b> — ' + esc(k.motif) + (parId(k.id) ? ' <button type="button" class="bro-lien" data-bro-act="voir" data-id="' + esc(k.id) + '">Voir</button>' : '') + '</li>'; };
+        /* 17/12 (revue des captures) : au-delà de cinq refus, les suivants se replient — le geste reste sous les yeux à 360 px */
+        if (a.refus.length) h += '<ul class="bro-ol">' + a.refus.slice(0, 5).map(li).join('') + '</ul>' + (a.refus.length > 5 ? '<details class="bro-det" data-bro-refus-plus><summary>' + (a.refus.length - 5 > 1 ? 'Les ' + (a.refus.length - 5) + ' autres' : 'L’autre') + '</summary><ul class="bro-ol">' + a.refus.slice(5).map(li).join('') + '</ul></details>' : '');
+        /* 17/12 (D-171-6) : INTERROMPUE puis NON_TRAITEE du serveur — une panne en route, dite en phrases */
+        if (stop) h += '<ul class="bro-ol" data-bro-arret>' + a.arret.map(function (k) { return '<li><b>' + esc(k.lib) + '</b> — Le service s’est arrêté pendant son traitement : elle est peut-être passée, relisez-la avant de relancer. <button type="button" class="bro-lien" data-bro-act="voir" data-id="' + esc(k.id) + '">Voir</button></li>'; }).join('') + (nt.length ? '<li>' + (nt.length > 1 ? 'Les ' + nt.length + ' suivantes n’ont pas été traitées' : 'La suivante n’a pas été traitée') + ' : elles restent au brouillard, cochées.</li>' : '') + '</ul>';
+        var nk = a.refus.length + (stop ? a.arret.length + nt.length : 0);
+        h += '<div class="bro-acts">' + (nk ? '<button type="button" class="btn btn-ghost btn-sm" data-bro-act="garder">Ne garder que ' + (nk > 1 ? 'ces ' + nk : 'celle-ci') + '</button>' : '') + '<button type="button" class="btn btn-ghost btn-sm" data-bro-act="fermer">Fermer</button></div>';
         return h + '</div>';
       }
       function rend() {
         if (!S) return;
         if (U.auto && !U.conf && !U.reimp && S.ouvert) choisir();
         pastille();
-        if (!S.ouvert) { root.innerHTML = '<div class="bro-head"><div><h3>Brouillard</h3></div></div><div class="bro-empty"><p style="margin:0 0 0.6rem">Les actions en masse sur le brouillard ne sont pas encore ouvertes pour votre cabinet.</p><button type="button" class="btn btn-ghost" data-bro-act="demander">Demander l’ouverture</button></div>'; return; }
+        var d9b = document.querySelector('[data-d9="bro"]'); if (d9b) d9b.hidden = !S.ouvert;   /* 17/12 : module non ouvert, l’assistant ne propose rien non plus */
+        if (!S.ouvert) { root.innerHTML = '<div class="bro-head"><div><h3>Brouillard</h3></div></div><div class="bro-empty"><p style="margin:0 0 0.6rem">La comptabilité n’est pas encore ouverte pour votre cabinet : le brouillard et ses actions en masse viennent avec elle.</p><button type="button" class="btn btn-primary btn-sm" data-plan-goto="home" data-bro-modules>Voir les modules du cabinet</button></div>'; return; }   /* 17/12 (D-171-7) : aucune route « Demander l’ouverture » (D-170-6) */
         var c = U.compta, br = drafts(c), pr = br.filter(function (e) { return !refus(e, 'valider'); }), vis = visibles(), n = nSel(), dp = droit(), h;
         h = '<div class="bro-head"><div><h3>Brouillard</h3><p>Tout ce qui attend d’être validé ' + (c === 'kossi' ? 'chez ' + esc(nomC(c)) : 'dans la comptabilité du cabinet') + ', d’où qu’il vienne. Choisissez un lot, un seul geste.</p></div>';
-        h += '<div class="bro-who" role="group" aria-label="Quelle comptabilité">' + D0.comptas.map(function (x) { return '<button type="button" class="bro-chip" data-bro-compta="' + x.id + '" aria-pressed="' + (c === x.id) + '">' + esc(x.court) + ' · ' + drafts(x.id).length + '</button>'; }).join('') + '</div></div>';
+        /* 17/12 (D-171-8) : la comptabilité est celle du dossier choisi en haut de l’Atelier (portée du dossier) : plus de bascule ici */
+        if (false) h += '<div class="bro-who" role="group" aria-label="Quelle comptabilité">' + D0.comptas.map(function (x) { return '<button type="button" class="bro-chip" data-bro-compta="' + x.id + '" aria-pressed="' + (c === x.id) + '">' + esc(x.court) + ' · ' + drafts(x.id).length + '</button>'; }).join('') + '</div></div>'; else h += '</div>';
         if (U.msg) h += '<div class="bro-note" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
-        if (!dp) h += '<div class="bro-note warn">' + IC.lock + '<span>' + (U.sansDroit ? 'Vous n’avez pas le droit de passer des écritures : vous pouvez tout relire et choisir.' : 'Seul l’associé valide, change un compte ou supprime dans la comptabilité du cabinet : vous pouvez tout relire et choisir.') + ' <button type="button" class="bro-lien" data-bro-act="prevenir">Prévenir l’associé</button></span></div>';
+        if (!dp) h += '<div class="bro-note warn">' + IC.lock + '<span>' + (U.sansDroit ? 'Vous n’avez pas le droit de passer des écritures : vous pouvez tout relire et choisir.' : 'Seul l’associé valide, change un compte ou supprime dans la comptabilité du cabinet : vous pouvez tout relire et choisir.') + '</span></div>';   /* 17/12 (D-171-7) : « Prévenir l’associé » retiré, aucune route */
         h += '<div class="bro-stat"><div>Au brouillard<b>' + br.length + '</b></div><div>Prêtes à valider<b>' + pr.length + '</b></div><div>À corriger<b>' + (br.length - pr.length) + '</b></div></div>';
         /* les lots tout prêts */
         var chips = [['pretes', 'Toutes celles qui sont prêtes', pr.length]], ia = importsActifs(c);
         ia.forEach(function (i) { chips.push(['imp:' + i.id, 'Venues de l’import du ' + jjmm(i.le), br.filter(function (e) { return e.imp === i.id; }).length]); });
-        chips.push(['sanspiece', 'Sans pièce', br.filter(function (e) { return !e.piece; }).length], ['acorriger', 'À corriger', br.length - pr.length], ['tout', 'Tout le brouillard', br.length], ['validees', 'Y compris les validées', tout().filter(function (e) { return e.compta === c; }).length]);
+        chips.push(['acorriger', 'À corriger', br.length - pr.length], ['tout', 'Tout le brouillard', br.length], ['validees', 'Y compris les validées', tout().filter(function (e) { return e.compta === c; }).length]);
         h += '<div class="bro-chips" role="group" aria-label="Quel lot">' + chips.map(function (k) { return '<button type="button" class="bro-chip" data-bro-filtre="' + k[0] + '" aria-pressed="' + (U.filtre === k[0]) + '">' + k[1] + ' · ' + k[2] + '</button>'; }).join('') + '</div>';
         var pc = {}; br.forEach(function (e) { pc[e.prov] = (pc[e.prov] || 0) + 1; });
         h += '<div class="bro-chips sec" role="group" aria-label="D’où vient l’écriture"><span class="bro-lab">D’où elles viennent</span><button type="button" class="bro-chip" data-bro-prov="ALL" aria-pressed="' + (U.prov === 'ALL') + '">Toutes</button>' + Object.keys(PROV).filter(function (k) { return pc[k] || U.prov === k; }).map(function (k) { return '<button type="button" class="bro-chip" data-bro-prov="' + k + '" aria-pressed="' + (U.prov === k) + '">' + PROV[k] + ' · ' + (pc[k] || 0) + '</button>'; }).join('') + '</div>';
@@ -44333,15 +44368,18 @@
         else if (U.reimp) h += reimpHtml(n);
         else if (!br.length && !vis.length) h += '<div class="bro-hero ok"><div><b>' + IC.ok + ' Le brouillard est vide</b><span class="sub">Tout est validé dans ' + esc(nomC(c)) + '. Rien n’attend votre décision.</span></div></div>';
         else {
-          h += '<div class="bro-hero' + (n ? '' : ' mute') + '" data-bro-hero><div><b>' + (n ? (n > 1 ? n + ' écritures choisies' : 'Une écriture choisie') : 'Aucune écriture choisie') + '</b><span class="sub">' + (n ? 'Cochez ou décochez pour ajuster ; rien ne part avant votre geste.' : 'Choisissez un lot ci-dessus, ou cochez des écritures.') + '</span></div>';
-          h += '<div class="bro-acts"><button type="button" class="btn btn-primary" data-bro-act="valider" data-bro-droit="1"' + (dp && n ? '' : ' disabled') + '>' + (n > 1 ? 'Valider les ' + n : n === 1 ? 'Valider l’écriture' : 'Valider') + '</button>';
+          h += '<div class="bro-hero' + (n ? '' : ' mute') + '" data-bro-hero><div><b>' + (n ? (n > 1 ? n + ' écritures choisies' : 'Une écriture choisie') : 'Aucune écriture choisie') + '</b><span class="sub">' + (n ? 'Cochez ou décochez pour ajuster ; rien ne part avant votre geste.' : (U.filtre === 'acorriger' ? 'Ces écritures ne se valident pas en l’état : cochez celles à corriger, puis changez leur compte ou reportez-les.' : 'Choisissez un lot ci-dessus, ou cochez des écritures.')) + '</span></div>';
+          var nv = validables();
+          if (n && !nv) h = h.replace('rien ne part avant votre geste.', 'aucune ne se valide en l’état : changez le compte ou reportez-les d’abord.');
+          h += '<div class="bro-acts"><button type="button" class="btn btn-primary" data-bro-act="valider" data-bro-droit="1"' + (dp && n && nv ? '' : ' disabled') + '>' + (n > 1 ? 'Valider les ' + n : n === 1 ? 'Valider l’écriture' : 'Valider') + '</button>';
           var ar = aReporter(); if (ar.length) h += '<button type="button" class="btn btn-ghost" data-bro-act="reporter" data-bro-droit="1"' + (dp ? '' : ' disabled') + '>Reporter ' + (ar.length > 1 ? 'les ' + ar.length + ' d’un mois clos' : 'celle d’un mois clos') + ' au ' + prem(reportDe(ar[0])) + '</button>';
           h += '<button type="button" class="btn btn-ghost" data-bro-act="reimputer" data-bro-droit="1"' + (dp && n ? '' : ' disabled') + '>Changer le compte</button>';
           h += '<button type="button" class="btn btn-ghost" data-bro-act="supprimer" data-bro-droit="1"' + (dp && n ? '' : ' disabled') + '>Supprimer</button></div></div>';
         }
         h += '<div class="bro-tools"><button type="button" class="bro-lien" data-bro-act="tout">' + (vis.filter(function (e) { return !e.val; }).length && vis.filter(function (e) { return !e.val; }).every(function (e) { return U.sel[e.id]; }) ? 'Tout décocher' : 'Tout cocher') + '</button><span>' + pl(vis.length, 'écriture affichée', 'écritures affichées') + '</span></div>';
         h += '<div class="bro-list" data-bro-liste>' + (vis.length ? vis.map(ligne).join('') : '<div class="bro-empty">Aucune écriture dans ce lot.</div>') + '</div>';
-        if (S.piste.length) h += '<details class="bro-det top" data-bro-piste' + (U.pistOuv ? ' open' : '') + '><summary>La piste · ' + pl(S.piste.length, 'ligne', 'lignes') + ' (une par écriture, l’action en masse citée)</summary><ul class="bro-ol">' + S.piste.slice(0, 12).map(function (p) { return '<li><b>' + esc(p.lib) + '</b> — ' + esc(p.detail) + ' · ' + esc(p.par) + ', ' + jjmmaa(p.le) + ' · <span class="bro-pill mute">action ' + p.action + '</span></li>'; }).join('') + (S.piste.length > 12 ? '<li><small>… et ' + (S.piste.length - 12) + ' autres lignes</small></li>' : '') + '</ul></details>';
+        /* 17/12 (D-171-6) : la piste ne se relit pas d’ici (aucune route de lecture) : la référence de l’action suffit */
+        if (false) h += '<details class="bro-det top" data-bro-piste' + (U.pistOuv ? ' open' : '') + '><summary>La piste · ' + pl(S.piste.length, 'ligne', 'lignes') + ' (une par écriture, l’action en masse citée)</summary><ul class="bro-ol">' + S.piste.slice(0, 12).map(function (p) { return '<li><b>' + esc(p.lib) + '</b> — ' + esc(p.detail) + ' · ' + esc(p.par) + ', ' + jjmmaa(p.le) + ' · <span class="bro-pill mute">action ' + p.action + '</span></li>'; }).join('') + (S.piste.length > 12 ? '<li><small>… et ' + (S.piste.length - 12) + ' autres lignes</small></li>' : '') + '</ul></details>';
         root.innerHTML = h;
         if (U.focus) { var el = root.querySelector('[data-bro-ligne="' + (window.CSS && CSS.escape ? CSS.escape(U.focus) : U.focus) + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); }
       }
@@ -44366,7 +44404,7 @@
         else if (a === 'sug') { U.cptVal = b.dataset.cpt; U.cptErr = null; }
         else if (a === 'tout') { U.auto = false; var v = visibles().filter(function (e) { return !e.val; }), tous = v.length && v.every(function (e) { return U.sel[e.id]; }); U.sel = {}; if (!tous) v.forEach(function (e) { U.sel[e.id] = true; }); }
         else if (a === 'voir') { var id = b.dataset.id, e = parId(id); if (!e) return; U.compta = e.compta; U.filtre = 'tout'; U.prov = 'ALL'; U.ouv[id] = true; U.sel = {}; U.sel[id] = true; U.focus = id; U.auto = false; }
-        else if (a === 'garder') { var ids = U.res ? U.res.refus.map(function (k) { return k.id; }).filter(parId) : [], e0 = ids.length ? parId(ids[0]) : null; if (e0) U.compta = e0.compta; U.filtre = 'tout'; U.prov = 'ALL'; U.sel = {}; ids.forEach(function (i) { U.sel[i] = true; }); U.auto = false; }
+        else if (a === 'garder') { var ids = U.res ? U.res.refus.concat(U.res.arret || [], U.res.nonTraitees || []).map(function (k) { return k.id; }).filter(parId) : [], e0 = ids.length ? parId(ids[0]) : null; if (e0) U.compta = e0.compta; U.filtre = 'tout'; U.prov = 'ALL'; U.sel = {}; ids.forEach(function (i) { U.sel[i] = true; }); U.auto = false; }
         else if (a === 'fermer') { U.res = null; }
         else if (a === 'prevenir') { notify('success', 'Associé prévenu', 'Awa Diallo reçoit une cloche et un e-mail : des écritures attendent sa décision.'); return; }
         else if (a === 'demander') { notify('success', 'Demande envoyée', 'Money Vibes ouvre les actions en masse du brouillard pour votre cabinet.'); return; }
@@ -44416,7 +44454,7 @@
         if (f) T.forEach(function (e) { if (e.src === 'F149' && !e.val && e.debit !== e.o.debit) bad.push(e.lib + ' : lignes ' + e.debit + ' ≠ total de FE-149 ' + e.o.debit); });
         /* la piste : une ligne par écriture, l'action citée ; ok + refus = taille de la sélection */
         S.actions.forEach(function (x) {
-          if (x.ok + x.refus.length !== x.n) bad.push('action ' + x.id + ' : ' + x.ok + ' + ' + x.refus.length + ' ≠ ' + x.n);
+          if (x.ok + (x.sans || 0) + x.refus.length + (x.arret || []).length + (x.nonTraitees || []).length !== x.n) bad.push('action ' + x.id + ' : le bilan ne retrouve pas la sélection (' + x.n + ')');
           var np = S.piste.filter(function (p) { return p.action === x.id; }).length; if (np !== x.ok) bad.push('action ' + x.id + ' : ' + np + ' lignes de piste pour ' + x.ok + ' écritures');
           x.refus.forEach(function (r) { if (/\b[A-Z]{3,}(?:_[A-Z0-9]+)+\b/.test(r.motif)) bad.push('un refus s’écrit avec un code'); });
         });
@@ -44427,8 +44465,10 @@
         Z.lignes[1].credit = 100; Z.credit = 100; if (refus(Z, 'valider')) bad.push('essai : une écriture équilibrée est refusée : ' + refus(Z, 'valider'));
         Z.lignes[1].compte = ''; if (!/manque un compte/.test(refus(Z, 'valider') || '')) bad.push('essai : un compte manquant n’est pas refusé');
         Z.lignes[1].compte = '401'; Z.val = true; if (!/déjà validée/.test(refus(Z, 'valider') || '') || !/contre-passe/.test(refus(Z, 'supprimer') || '') || !/ne se modifie plus/.test(refus(Z, 'reimputer', '6052') || '')) bad.push('essai : une écriture validée n’est pas protégée'); Z.val = false;
-        if (!/compte de produits/.test(refus(Z, 'reimputer', '706') || '')) bad.push('essai : un compte de produits remplace un compte de charges');
+        if (!/pas un compte de charges/.test(refus(Z, 'reimputer', '706') || '')) bad.push('essai : un compte de produits remplace un compte de charges');
         if (refus(Z, 'reimputer', '6052')) bad.push('essai : un compte de charges est refusé pour une ligne de charges : ' + refus(Z, 'reimputer', '6052'));
+        if (!sansEffet(Z, 'reimputer', '6053') || sansEffet(Z, 'reimputer', '6052')) bad.push('essai : « déjà à ce compte » n’est pas sans effet');
+        Z.src = 'F160'; if (!/clôture du mois/.test(refus(Z, 'reimputer', '6052') || '')) bad.push('essai : une régularisation change de compte d’ici'); Z.src = 'F169';
         if (planDe('kossi')['999999']) bad.push('essai : un compte inventé est au plan');
         /* l'écran dit ce que l'état contient */
         if (S.ouvert) {
@@ -44436,14 +44476,15 @@
           if (cartes !== vis.length) bad.push('écran : ' + cartes + ' lignes pour ' + vis.length + ' écritures');
           var bt = root.querySelector('[data-bro-act="valider"]');
           if (bt && !bt.disabled) { var m = /(\d+)/.exec(bt.textContent), ns = nSel(); if (ns > 1 && (!m || +m[1] !== ns)) bad.push('écran : le bouton ne dit pas ' + ns); if (ns === 1 && !/l’écriture/.test(bt.textContent)) bad.push('écran : le bouton ne dit pas une'); }
-          if (nSel() && bt && bt.disabled && droit()) bad.push('écran : écritures choisies, bouton éteint');
+          if (nSel() && validables() && bt && bt.disabled && droit()) bad.push('écran : écritures choisies, bouton éteint');
+          if (U.filtre === 'acorriger' && U.auto && nSel()) bad.push('écran : le lot « À corriger » coche d’avance');
           if (!droit()) [].forEach.call(root.querySelectorAll('[data-bro-droit="1"]'), function (x) { if (!x.disabled) bad.push('écran : un geste reste actif sans le droit : ' + x.getAttribute('data-bro-act')); });
           var tx = root.textContent;
           if (/\b[A-Z]{3,}(?:_[A-Z0-9]+)+\b/.test(tx)) bad.push('écran : un code est visible (' + (tx.match(/\b[A-Z]{3,}(?:_[A-Z0-9]+)+\b/) || [''])[0] + ')');
           if (/\bundefined\b|\bNaN\b|\[object/.test(tx)) bad.push('écran : un texte vide ou illisible est visible');
-          if (U.res && U.res.ok + U.res.refus.length !== U.res.n) bad.push('écran : le résultat ne retrouve pas la sélection');
+          if (U.res && U.res.ok + (U.res.sans || 0) + U.res.refus.length + (U.res.arret || []).length + (U.res.nonTraitees || []).length !== U.res.n) bad.push('écran : le résultat ne retrouve pas la sélection');
           if (U.res) { var sentence = root.querySelector('[data-bro-res] b'); if (!sentence || !sentence.textContent) bad.push('écran : le résultat n’a pas de phrase'); }
-        } else if (root.querySelector('[data-bro-act]:not([data-bro-act="demander"])')) bad.push('module non ouvert : des gestes sont proposés');
+        } else if (root.querySelector('[data-bro-act]') || !root.querySelector('[data-bro-modules]')) bad.push('module non ouvert : des gestes sont proposés, ou le lien des modules manque');
         /* les écrans voisins relisent les mêmes écritures et tiennent encore */
         ['__lot8c159', '__lot8c160', '__lot8c161', '__lot8d169', '__lot8d172', '__lot8e177'].forEach(function (nm) { try { var v2 = window[nm] && window[nm].verifier(); if (v2 && v2.length) bad.push(nm + ' : ' + v2.join(' | ')); } catch (x2) { bad.push(nm + ' : ' + x2.message); } });
         return bad;
@@ -44464,12 +44505,14 @@
           if (k === 'import') { window.__lot8d169.banc('importe'); U.filtre = 'imp:IM-001'; choisir(); }
           else if (k === 'factures') { var fb = document.querySelector('[data-fac-bench="brouillard"]'); if (fb) fb.click(); U.filtre = 'pretes'; choisir(); }
           else if (k === 'cabinet') { U.compta = 'cabinet'; U.filtre = 'tout'; choisir(); }
-          else if (k === 'sanspiece') { window.__lot8d169.banc('importe'); U.filtre = 'sanspiece'; choisir(); }
+          else if (k === 'acorriger') { window.__lot8d169.banc('importe'); U.filtre = 'acorriger'; choisir(); }
+          else if (k === 'interrompue') { U.filtre = 'pretes'; choisir(); U.auto = false; var ks = Object.keys(U.sel).filter(function (z) { return U.sel[z]; }); lancer('valider', null, null, Math.min(3, Math.max(0, ks.length - 2))); }
           else if (k === 'tout') { window.__lot8d169.banc('importe'); U.filtre = 'tout'; choisir(); }
           else if (k === 'concurrent') {
             U.filtre = 'pretes'; choisir(); U.auto = false;
             var un = tout().filter(function (e) { return e.compta === 'kossi' && e.src === 'F159' && !e.val; })[0];
-            if (un) { un.o.statut = 'PASSEE'; un.o.validePar = 'Kofi Santos'; un.o.valideLe = D0.auj; majVoisins(); U.msg = 'Pendant que vous choisissiez, Kofi Santos a validé une écriture de la liste : votre choix ne le sait pas encore.'; }
+            if (un) { un.o.statut = 'PASSEE'; un.o.validePar = 'Kofi Santos'; un.o.valideLe = D0.auj; majVoisins(); }
+            lancer('valider');   /* 17/12 (D-171-5) : l’écran ne le sait qu’au bilan : « une l’était déjà » (sans effet, rien d’écrit) */
           }
           else if (k === 'validees') { U.filtre = 'validees'; U.compta = 'cabinet'; choisir(); }
           else if (k === 'reimputer') { window.__lot8d169.banc('importe'); U.filtre = 'tout'; choisir(); U.reimp = true; }
