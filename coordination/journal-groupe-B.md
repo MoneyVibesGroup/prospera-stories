@@ -5,7 +5,7 @@
 
 ## État
 
-- 🖥 **poste 2 : STORY-1254 réservée (17/12), codée après 1262** : le bilan en langage clair, sourcé (P3), `prospera-ia-service (module propre, fusion après 1248)`.
+- 🖥 **poste 2 : STORY-1254 en cours (17/12)** : le bilan en langage clair, sourcé (P3), `prospera-ia-service (module propre, fusion après 1248)` ; fiche `stories/STORY-1254.md`.
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
   reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 **Attribuées au poste 2 par l'utilisateur (17/12), code pas encore lancé** : STORY-1250, 1251, 1252 et 1253
@@ -1017,6 +1017,20 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   une route `POST …/simulation` (leviers → impôt, économie réelle, `baseRetenue`, rien de stocké) rendrait le chiffrage immédiat ; défaut : l'appelant passe par 096.
   **→ A (FE-052)** : lire `scenarios[]`, `chiffrage`, `comparatif`, `interdits[]` ; le dégressif n'est pas servi sans les coefficients du paquet. PR de code empilée
   sur #10 (base `MNV-1276`), en `code`. Fiche : `stories/STORY-1277.md`.
+- **2026-12-17, STORY-1254 (poste 2) : le bilan en langage clair, sourcé, AUCUN contrat de plateforme, aucune route, aucun fait, aucun manifeste, aucun code.**
+  `prospera-ia-service`, module propre `src/modules/ia/bilan-clair/` (`ServiceBilanClair`, `ModuleBilanClair`, fiche fabriquée `ficheBilanEnLangageClair()`) ;
+  gabarits datés `referentiels/gabarits-bilan-clair-togo.json` (prospera-stories, amorce « à relire par un expert-comptable »), copiés à l'octet dans
+  `src/vendor/bilan-clair/` (`ORIGINE.json`). Capacité **`bilan/langage-clair@1`**, famille `explication`, `REGLE`, `ANALYSE`, N0, `NON_ENGAGEANT`, `effets: []`,
+  par le port unique ; **non inscrite** (`capacitesServies`, `capacites/**` et les packs intacts). Entrée : `liasse` (`jeuEtatsId`, `version`, `exercice`,
+  `exerciceN1?`, `referentiel` SYSCOHADA, `devise` XOF, `statut` : seule `VALIDEE` ouvre le texte), `etats` (le `contenu.etats` de la liasse figée, tel que servi par
+  `bilan-service`), `indicateurs[]` (ceux de `…/bilan/analyse`, verdicts du serveur). Sortie : `phrases[]` (`texte`, `chiffres[]`, `sources[]` : poste, état, exercice,
+  montant, version du jeu), `texte`, **`redaction`** (`mode: GABARIT`, mention « Rédigé sans modèle de langage : version simplifiée », `motifRepli: PASSERELLE_INACTIVE`),
+  `omises[]`, `indisponibles[]` (`LIASSE_NON_VALIDEE`, `REFERENTIEL_NON_COUVERT`, `DEVISE_NON_COUVERTE`), `sourcage`. **Aucune phrase sans chiffre sourcé** ; montants recopiés,
+  seule l'évolution N / N-1 est calculée (entiers, arrondie) ; aucun verdict que `bilan-service` n'ait rendu ; `origine: REGLE`, `versionLangage: null` (le modèle viendra avec 1272, même forme).
+  **⚠ Commun** : `ia.module.ts` ne reçoit que l'import de `ModuleBilanClair` (une ligne). **→ B (1248)** : après sa fusion, ajouter au pack cabinet la ligne
+  `bilan/langage-clair@1` (module `bilan`, `EN_SERVICE`) et inscrire la fiche (état publié requis) ; clause C11 du manifeste `bilan` à ajouter par C.
+  **→ A (FE-182)** : afficher `phrases[]` avec leurs `sources`, et `contenu.redaction.mention` près du texte ; `LIASSE_NON_VALIDEE` ⇒ variante « liasse non validée ».
+  PR de code sur `dev`, en `code`. Fiche : `stories/STORY-1254.md`.
 
 
 ## Questions à l'utilisateur ou au PO
@@ -1046,6 +1060,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   **Q-PO-1277-2** : zone franche (loi hors corpus) ? Défaut : proposée quand le corpus la portera, `OPTION_SANS_ARTICLE` d'ici là. **Q-PO-1277-3** : l'imputation des
   déficits est de plein droit (art. 101), jamais un choix ? Défaut : oui. **Q-PO-1277-4** : le dégressif attend les coefficients du paquet ? Défaut : oui.
   **Q-PO-1277-5** : qui expose la simulation sans état ? Défaut : l'appelant utilise `simuler` de `balance-service` (096). Détail : `stories/STORY-1277.md`.
+
+- **[OUVERTE, 17/12, STORY-1254 (poste 2)] Q-PO-1254-1 : qui relit les gabarits du bilan en langage clair ?** Défaut : un expert-comptable (le fichier reste une amorce).
+  **Q-PO-1254-2** : SYCEBNL (postes de l'état de gestion) ? Défaut : pas de texte (`REFERENTIEL_NON_COUVERT`) tant que le fichier ne les porte pas. **Q-PO-1254-3** : le texte se joint-il au
+  dossier pour la banque (1241) ? Défaut : oui, par un geste de l'écran après le visa. **Q-PO-1254-4** : montants en « millions » ? Défaut : non, montants exacts. Détail : `stories/STORY-1254.md`.
 
 - **[OUVERTE, 16/12, demande « ak »] Faire valider par un juriste que la signature du registre des donateurs par le cabinet, sur
   mandat du représentant légal, satisfait l'art. 17 du SYCEBNL.** Choix retenu par défaut : le cabinet signe (`CAB_ASSOCIE`),
