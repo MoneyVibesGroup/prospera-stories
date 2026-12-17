@@ -8,7 +8,7 @@
 - 🖥 **poste 2 : STORY-1282 réservée (17/12), codée après 1281** : automatisations par règles planifiées, file d'arbitrage bornée, journal (EPIC-254), après 1281, `prospera-ia-service (src/modules/automatisations, après 1281)`.
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
   reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
-- 🖥 **poste 2 : STORY-1281 en cours (17/12)** : agents sous mandat : types d'action, mandat borné, plafond, interrupteur (EPIC-254), `prospera-ia-service (src/modules/automatisations)`.
+- 🖥 **STORY-1281 — **code** (17/12) : ia PR #16 (base dev, non fusionnée, tête a8426e3), à intégrer par le poste 1** : agents sous mandat : types d'action, mandat borné, plafond, interrupteur (EPIC-254), `prospera-ia-service (src/modules/automatisations/agents)`. Prouvé : eslint, tsc, build, balayage, jest 434 verts, mutations 22/22. **Reste à prouver sur le poste 1** : `docker compose up`, `test/mongo/agents.mongo.spec.ts`, suites de pile ; droits auth (→ B : sept droits `automatisations:*`) ; exécutant `assistant` et faits `ia.execution.*` ; portée des dossiers par `public.ts` d'`ia`. STORY-1282 part de la branche `MNV-1281`.
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
   reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 ### Lot 9 (lancé par l'utilisateur le 2026-12-16) — `PLAN-LOT-9-2026-12-08.md` §6

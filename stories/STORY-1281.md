@@ -1,7 +1,7 @@
 # STORY-1281 : Les agents sous mandat — types d'action, mandat borné, plafond, interrupteur ; rien d'engageant en automatique
 
-Status: en cours (2026-12-17) — **poste 2** (règle §1.11) ; lot 9 de D, n° 11 (`coordination/PLAN-LOT-9-2026-12-08.md`
-§4.1, §6.1, §6.2 ligne 11 ; identifiant réservé par le plan). Sera marquée `code` (PR non fusionnée, base `dev`) et
+Status: code (2026-12-17) — **poste 2** (règle §1.11) ; lot 9 de D, n° 11 (`coordination/PLAN-LOT-9-2026-12-08.md`
+§4.1, §6.1, §6.2 ligne 11 ; identifiant réservé par le plan). Marquée `code` (PR non fusionnée, base `dev`) et
 intégrée par le poste 1.
 
 **Épic :** EPIC-254 (agents sous mandat et automatisations par règles) · FR-134 (catalogue de types d'action ; seule une
@@ -59,7 +59,7 @@ seulement, `@ModuleDeLaRoute('automatisations')`, OpenAPI typée, `Refus` nommé
 | `GET types-action` | `automatisations:mandat:consulter` | le catalogue : `code`, `libelle`, `engage`, `reversible`, `touchePersonne`, `delegable`, `autonomieMax` (`SOUS_MANDAT` \| `VALIDATION`), `moyenAnnulation`, `raison` |
 | `GET mandats` | idem | les mandats, avec `statutEffectif` (`ACTIF`, `COUPE`, `SUSPENDU_AUTORITE`, `EXPIRE`, `REVOQUE`), consommation du mois (`reserve`, `confirme`, `reste`, `pourcentage`) |
 | `POST mandats` | `automatisations:mandat:delivrer` | `201 { delivre: true, mandat }` ou `200 { delivre: false, motif, … }` (motifs : `TYPE_NON_DELEGABLE` → `TYPE_NON_AUTONOMISABLE` en `422`, `AUTORITE_NON_FIXEE`, `AUTORITE_INSUFFISANTE`, `CUMUL_DEPASSE` avec `delegue`, `autorite`, `reste`) |
-| `POST mandats/{id}/revoquer` | `automatisations:mandat:revoquer` | le mandat révoqué (effet immédiat, libère ce qui est réservé) |
+| `POST mandats/{id}/revoquer` | `automatisations:mandat:revoquer` | le mandat révoqué (effet immédiat sur les demandes suivantes ; ce qui est déjà demandé n'est pas annulé) |
 | `GET interrupteur`, `POST interrupteur/couper`, `POST interrupteur/remettre` | `…:mandat:consulter` ; `automatisations:interrupteur:basculer` | `{ enMarche, coupeLe?, coupePar?, mandatsActifs }` ; remettre nomme les mandats qui redeviennent actifs |
 | `GET autorites`, `PUT autorites/{userId}` | `…:mandat:consulter` ; `automatisations:autorite:fixer` | l'autorité de délégation par associé (Q-D-57) ; la baisse suspend les mandats en excédent et rend leurs identifiants à notifier |
 | `POST executions` | `automatisations:execution:demander` | une demande d'exécution d'un agent ou d'une règle (idempotente) ; rend l'exécution et son statut |
@@ -94,7 +94,8 @@ seulement, `@ModuleDeLaRoute('automatisations')`, OpenAPI typée, `Refus` nommé
 5. **Idempotence** (FR-136) : même `cleIdempotence` ⇒ même exécution, une seule réservation, une seule demande.
 6. **Interrupteur** (FR-137) : coupé, plus rien ne s'exécute seul à la demande suivante, sans rien défaire ; les
    mandats se lisent `COUPE` ; remettre en marche est un geste d'associé tracé. **Fermé par défaut** : un état
-   illisible vaut coupé (aucune exécution), un cabinet sans interrupteur écrit est coupé.
+   illisible vaut coupé (aucune exécution), un cabinet sans interrupteur écrit est coupé ; le premier mandat délivré
+   vaut mise en marche (écrit, tracé par celui qui délivre).
 7. **Rien d'engageant en automatique** : une action d'un type engageant ou non délégable devient une **proposition**
    (`EN_FILE`, motif `ACTION_ENGAGEANTE`) et ne s'exécute **jamais** seule, même sous un mandat couvrant (un tel mandat
    ne peut d'ailleurs pas exister) ; `AUTO` et `AUTO_SOUS_MANDAT` restent refusés pour elle (1247).
@@ -137,7 +138,7 @@ seulement, `@ModuleDeLaRoute('automatisations')`, OpenAPI typée, `Refus` nommé
   l'interrupteur ou du mandat = refus `INTERRUPTEUR_ILLISIBLE`, jamais une exécution.
 - **D-1281-7 — Un refus de bornes est une exécution `REFUSEE`** (journal, avec motif et chiffres) et **entre en file
   d'arbitrage** (`enFile: true`) ; une action engageante est `EN_FILE`. Les motifs sont fermés : `INTERRUPTEUR_COUPE`,
-  `AUCUN_MANDAT`, `HORS_PERIMETRE`, `MANDAT_EXPIRE`, `MANDAT_REVOQUE`, `PLAFOND_PAR_ACTION`, `PLAFOND_DE_LA_PERIODE`,
+  `INTERRUPTEUR_ILLISIBLE`, `AUCUN_MANDAT`, `HORS_PERIMETRE`, `MANDAT_EXPIRE`, `MANDAT_REVOQUE`, `MANDAT_SUSPENDU` (autorité abaissée), `PLAFOND_PAR_ACTION`, `PLAFOND_DE_LA_PERIODE`,
   `NOMBRE_MAX_ATTEINT`, `ACTION_ENGAGEANTE`.
 - **D-1281-8 — « L'assistant décide, il n'exécute pas »** (AD-45) : cette story ne publie rien et n'écrit dans la base
   d'aucun module. Elle décide, réserve et journalise, puis remet la demande à un **port `ExecuteurDAction`** (jeton
@@ -219,6 +220,30 @@ l'engagement fait rougir un test.
 - La portée par dossiers est un port (D-1281-11) à brancher une fois ; la notification (mandat expiré, autorité
   abaissée) n'est pas émise ici.
 - L'exécutant n'existe pas encore : une demande reste `DEMANDEE` (plafond réservé) ; ne pas la compter « faite ».
+
+## Livraison (poste 2, 17/12)
+
+- **PR de code** : `prospera-ia-service` **#16** (base `dev`, branche `MNV-1281`, NON fusionnée, tête `a8426e3`) ; docs :
+  fiche #1557, clôture ci-jointe.
+- **Code** : `src/modules/automatisations/agents/` (`types-action.ts`, `mandat.ts` règles pures, `agents.service.ts`,
+  `depot*.ts` mémoire et MongoDB, `ports.ts`, `dto.ts`, `agents.controller.ts`) ; `automatisations.module.ts` (seul
+  fichier existant touché, dans le dossier de D) ; `openapi.json` régénéré ; `test/ia/agents-comportement.ts` (joué sur la
+  mémoire et sur MongoDB) et `test/mongo/agents.mongo.spec.ts`. Aucun fichier d'`ia`, aucun fait Kafka, aucun registre.
+- **Preuves (sans Docker)** : eslint 0, tsc 0, `nest build`, balayage 52/52 ; jest complet 25 suites vertes, 434 tests
+  (3 suites et 95 tests sautés hors pile) dont 53 des agents (règles pures 25, comportement sur dépôt mémoire 20, HTTP
+  et cliché OpenAPI) ; **mutations 22/22 rouges sur l'assertion** (plafond par action, cumul du mois, expiration,
+  révocation, périmètre, nombre, interrupteur, engageant exécutable, effet interdit, effets non déclarés, personne
+  touchée, réservation sans plafond, fermé par défaut, plafond non libéré à l'annulation, course de même clé, autorité,
+  auteur du journal, portée, type non délégable délivré, devise, échéance de douze mois). Le retrait de la lecture
+  anticipée de la clé d'idempotence ne rougit pas : le dépôt (clé unique) et la libération de la réservation tiennent
+  seuls la garantie, et c'est eux que la mutation « course de même clé » vérifie.
+- **Reste à prouver sur le poste 1** : `test/mongo/agents.mongo.spec.ts` (le comportement complet sur `DepotAgentsMongo`,
+  surtout `reserver` sous demandes simultanées) ; `docker compose up` des profils ; suites de pile et tests chargeant
+  `@confluentinc/kafka-javascript` ; **droits dans auth (→ B)** : les sept droits de la fiche (sans eux toute route rend
+  `INTROUVABLE`) ; l'exécutant `assistant` et les faits `ia.execution.*` ; la portée des dossiers exportée par `public.ts`
+  d'`ia` ; la notification d'un mandat suspendu ; le claim `name` ou la confirmation de `auteurNom` (Q-1281-1).
+- **Écart de forme à annoncer** : `ROLE_NON_AUTORISE` est rendu `404 INTROUVABLE` par la table des codes (le droit
+  absent ne se trahit pas) ; l'écran lit donc un collaborateur sans droit comme « introuvable ».
 
 ## Fusion
 
