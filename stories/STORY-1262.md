@@ -186,6 +186,14 @@ sur le poste 1.
 - La note 24 (projet) ou 35 (association) de la liasse figée est vide de tableau tant que 1237 ne l'y met pas ; la note 2,
   zone B (« écarts budget / réalisation », Q-PO-189-3) reste une zone libre de commentaire.
 
+### Réserve de Fable sur Q-PO-1237-1 (17/12), à traiter ici
+
+Fable a confirmé Q-PO-1237-1 (un seul geste de gel), avec une réserve pour 1262 :
+- `valider` refuse un projet sans budget (refus sur `figeable.ok`, comme Q-PO-189-2) ;
+- le tableau d'exécution budgétaire est joint à l'export figé, par un port, sans importer `EbnlModule` dans `BilanModule`.
+
+1237 (bilan #230) ne pose ni l'un ni l'autre. Source : la fiche STORY-1237, section « Arbitrages de Fable (17/12) ».
+
 ## Livraison (poste 2, 2026-12-17)
 
 **bilan-service #231** (`[poste 2]`, base `dev`, tête `741c189`, **non fusionnée**), module `src/modules/ebnl/budget` ;

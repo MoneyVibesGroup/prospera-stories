@@ -133,6 +133,31 @@ liasse de projet N puis N+1, cumuls lus de la version figée. Suite unitaire com
 MongoDB sous verrou, `nest build`, lint, `tsc`, `openapi:snapshot`. Sans CI GitHub : commentaire « Preuves locales (sans
 CI GitHub) » sur la PR.
 
+## Arbitrages de Fable (17/12)
+
+- **Q-PO-1237-1, 2 et 4 : CONFIRMÉES.** Une réserve sur Q1 est à traiter dans **STORY-1262** (voir sa fiche) : `valider`
+  refuse un projet sans budget (refus sur `figeable.ok`, comme Q-PO-189-2), et le tableau d'exécution budgétaire est joint
+  à l'export figé par un port, sans importer `EbnlModule`.
+- **Q-PO-1237-3 : CHANGÉE sur trois points.** La règle de base ne change pas : on prend la dernière N-1 figée, ligne par
+  code, et les cumuls sont figés au gel.
+  1. **La reprise saisie.** `PUT …/complements` accepte `projet.cumulsDebut: [{ code, montant }]` pour les lignes de flux
+     (`cumulable`). Elle n'est permise qu'avec `ouvertureN1: BALANCE` et sans liasse N-1 figée. Sinon, la réponse est un
+     422 `COMPLEMENT_NON_COMPLETABLE` (ligne de trésorerie ou inconnue, premier exercice, N-1 figée), ou
+     `COMPLEMENT_DUPLIQUE` si le même code est saisi deux fois. Le tableau rend `cumulsOrigine: LIASSE_N1 | SAISIE | null`.
+     Pour une saisie, le motif est « Saisi par le cabinet (reprise). ». Une liasse N-1 figée remplace la reprise sur
+     toute la colonne.
+  2. **Gel refusé, `CUMULS_A_COMPLETER`**, en 422 `LIASSE_NON_VALIDABLE` : avec une balance N-1, une ligne de flux garde
+     un `cumulDebut` nul. Le message nomme les lignes.
+  3. **Gel refusé, `N1_ROUVERTE`** : le jeu N-1 lu n'est plus figé (rouvert, donc `BROUILLON`). Un jeu introuvable est
+     traité comme rouvert (fail-closed). Le statut est lu sur le jeu, car `derniereFigeeDeProjet` ne le regarde pas. Le
+     tableau le dit : `cumulsDepuis.rouverte`.
+- **Valeurs provisoires, à confirmer par l'utilisateur** :
+  - la source admise pour la reprise : les derniers états arrêtés du projet, saisis par le cabinet, sans pièce exigée ;
+  - le refus de figer N tant que N-1 est rouverte. On pourra l'assouplir en simple avertissement si les tests réels le
+    montrent trop strict.
+- **Limite connue** : une liasse N-1 figée avant ce correctif peut garder des cumuls nuls. Pour lever le blocage, la
+  rouvrir puis la figer de nouveau, une fois ses cumuls complets.
+
 ## Livraison (2026-12-17)
 
 - **bilan-service #230, `dev` `e2206e4`** :

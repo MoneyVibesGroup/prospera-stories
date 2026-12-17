@@ -950,7 +950,19 @@ seulement.
   colonnes `cumulDebut` / `cumulFin` remplies depuis la liasse N-1 figée. L'export PDF / XLSX de la liasse gagne, pour
   une liasse SYCEBNL seulement, des métadonnées (paquet d'états, système) et des sections (art. 6, tableau
   emplois-ressources, réconciliation). Ni route, ni topic, ni paquet au catalogue. Fiche : `stories/STORY-1237.md`.
-  **→ A (FE-180, porté par C)** : `etatsEbnl`, `cumulsDepuis`.
+  **→ A (FE-180, porté par C)** : `etatsEbnl`, `cumulsDepuis`, la saisie de `H` et la case « premier exercice » ; et
+  depuis le 17/12, **la saisie des cumuls de reprise** (`projet.cumulsDebut`, ligne `cumulable`, `cumulsOrigine`), plus
+  les refus du gel `CUMULS_A_COMPLETER` et `N1_ROUVERTE` (`cumulsDepuis.rouverte`).
+- **2026-12-17, STORY-1237, correctif Q-PO-1237-3 (choix de Fable) — `bilan-service`, annoncé AVANT le code.** Additif :
+  - `PUT …/complements` accepte `projet.cumulsDebut: [{ code, montant }]` (entier), rendu dans `complements.projet.cumulsDebut`.
+    Il n'est permis qu'avec `ouvertureN1: BALANCE` et sans liasse N-1 figée ; sinon, 422 `COMPLEMENT_NON_COMPLETABLE`.
+    Un code saisi deux fois donne `COMPLEMENT_DUPLIQUE`.
+  - `tableauEmploisRessources.cumulsOrigine` : `LIASSE_N1 | SAISIE | null`.
+  - `lignes[].cumulable` : vrai pour une ligne de flux.
+  - `cumulsDepuis.rouverte` : vrai si le jeu N-1 lu a été rouvert.
+  - `POST …/valider` refuse aussi en 422 `LIASSE_NON_VALIDABLE` dans deux cas : `CUMULS_A_COMPLETER` (ligne de flux sans
+    cumul de début, avec une balance N-1) et `N1_ROUVERTE`.
+  Fiche : `stories/STORY-1237.md`, section « Arbitrages de Fable (17/12) ». **→ A (FE-180, porté par C)** : ci-dessus.
   **Complété le 17/12 (choix de Fable, Q-PO-1234-4/5)** : `tableauEmploisRessources.premierExerciceAtteste` ;
   `PUT …/complements` accepte `projet: { reconciliation: [{ code, montant }], premierExercice }` (rendu dans
   `complements.projet`) ; `POST …/valider` refuse en 422 `LIASSE_NON_VALIDABLE` un projet à `H` vide
@@ -1199,6 +1211,11 @@ seulement.
   rien de stocké sur le jeu). **Q-PO-1237-3** — colonnes cumulées du tableau emplois-ressources lues sur la dernière
   version figée de l'exercice N-1 désigné, ligne par code ; sinon `null` à compléter (défaut : cette règle).
   **Q-PO-1237-4** — le registre des donateurs n'est pas joint à la liasse, il garde son export (défaut : non joint).
+  **Tranché par Fable (17/12)** : Q1, Q2 et Q4 sont confirmées. La réserve sur Q1 va dans STORY-1262 (refus sans budget,
+  exécution budgétaire jointe à l'export figé par un port). **Q3 est CHANGÉE** : reprise saisie `projet.cumulsDebut`, gel
+  refusé pour `CUMULS_A_COMPLETER` et pour `N1_ROUVERTE`. Deux points restent à l'utilisateur, avec une valeur
+  provisoire : la source admise pour la reprise (les derniers états arrêtés, sans pièce) et le refus pendant que N-1 est
+  rouverte (il pourra devenir un avertissement).
 - **❓ 2026-12-16 — STORY-1239 : NAEMA facultatif et indicateurs gardés (poste 2).** **Choix par défaut appliqués** (fiche
   `stories/STORY-1239.md`) : **Q-PO-1239-1** — les indicateurs sont gardés quand `bilan-service` tient les soldes d'une balance
   validée (création et rafraîchissement du jeu d'états), car le fait de validation ne porte pas les lignes ; défaut, on ne
