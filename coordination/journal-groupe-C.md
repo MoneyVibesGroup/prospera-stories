@@ -409,6 +409,7 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ D (2026-12-17, STORY-1289) : jumelle dossier-service numérotée.** `stories/STORY-1289.md` (ready-for-dev, EPIC-281, 3 pts, lot 10) ; STORY-1288 y renvoie. Contrat repris tel quel : `document.lecture.validee@1`, un par pièce lue, clé `lectureId`, outbox, idempotent, jamais bloquant ; aucun contrat publié par C. Le `contrat/champs-lus.json` (v1) doit rester la seule liste de noms : la table de correspondance de dossier-service est testée contre une copie. — ouverte
 - **→ B (2026-12-16, STORY-1169, poste 2) : recopier le manifeste `paie` 0.4.0 au catalogue** (deux routes de lecture
   neuves : `GET …/periodes/{periode}/declaration-cnss` et `…/declaration-cnss/fichier` ; aucun droit, aucun fait neuf),
   regroupée avec la recopie de la 0.3.0 (STORY-1170) si elle est encore ouverte. — ouverte
