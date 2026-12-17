@@ -421,6 +421,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ C (2026-12-17) : clause C11 du manifeste `declarations` pour deux capacités d'IA (STORY-1276, 1277)** — ouverte.
+  - Ajouter à `manifestes/declarations.manifest.ts` : `ia: { capacites: ['fiscal/controle-fiscal@1', 'fiscal/optimisation-fiscale@1'], finalites:
+    ['controle-fiscal', 'optimisation-fiscale'] }` (forme de `comptabilite.manifest.ts`, STORY-1279), version mineure.
+  - Ensuite B passe les deux lignes du pack cabinet de `BIENTOT` à `EN_SERVICE` et recopie le manifeste (catalogue, ia-service). Rien à coder chez C.
 - **→ D (2026-12-17) : 1248 fusionnée (`prospera-ia-service` #14, dev `458feda`, `contrats-ia-v5`)** — ouverte.
   - Vos deux capacités sont servies sans l'essai : `CAPACITES_METIER` = imputation, lettrage. Une organisation est
     servie si `ia` et `comptabilite` sont en service dans son état publié, si le jeton porte le droit de la fiche, et
@@ -1089,6 +1093,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   **→ A (FE-182)** : afficher `phrases[]` avec leurs `sources`, et `contenu.redaction.mention` près du texte ; `LIASSE_NON_VALIDEE` ⇒ variante « liasse non validée ».
   PR de code sur `dev`, en `code`. Fiche : `stories/STORY-1254.md`.
 
+
+- **2026-12-17, reprise de STORY-1249, 1276, 1277 par le poste 1 : `contrats-ia-v6`, pack cabinet 2026.2 (prospera-plateforme #64).**
+  Deux lignes au pack cabinet : `fiscal/controle-fiscal@1` et `fiscal/optimisation-fiscale@1`, module consommateur **`declarations`** (le module fiscal du
+  pack ; secteur `fiscal` gardé tel que les fiches l'ont annoncé), statut **`BIENTOT`** : tout appel rend `CAPACITE_BIENTOT` (jamais un appel réel), le
+  catalogue de l'organisation les montre « Bientôt ». Elles passeront `EN_SERVICE` (une ligne de pack, recopie) quand le manifeste `declarations` les
+  déclarera à sa clause C11 (→ C ci-dessous) : le service croise chaque ligne en service avec C11. Côté `prospera-ia-service` : les deux fiches sont
+  fabriquées au montage avec leur service et servies par `capacitesServies` (⚠ Commun : `ia.module.ts`, fournisseur `CAPACITES`) ; copie épinglée du pack à
+  `contrats-ia-v6`. 1249 : `qualifierSourcage` rend `mention: « Réponse non sourcée »` sur `NON_SOURCEE` (arbitrage du 17/12, point 1). Aucune route, aucun
+  fait, aucun code neuf.
 
 ## Questions à l'utilisateur ou au PO
 
