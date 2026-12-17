@@ -900,6 +900,18 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-17, STORY-1262 (lot 10 n° 35, EPIC-284, poste 2) — `bilan-service`, module `ebnl`, annoncé AVANT le code.**
+  **Six routes neuves** sous `/api/v1/dossiers/{dossierId}/ebnl` : `GET|PUT /budgets/{exercice}` (lignes `{ code, libelle,
+  comptes, montant }`, version, `modifiePar`), `GET|POST /engagements?exercice=` et `PATCH|DELETE /engagements/{id}`
+  (`{ id, piece, date, tiers, ligneCode, nature: CONTRAT | BON_DE_COMMANDE, montant, soldeLe | null }`), `GET
+  /execution-budgetaire?jeuEtatsId=` (colonnes 1 → 6 lues sur le serveur, `fournisseursNonVentiles`, `lignesSansBudget`,
+  `decaissementsNonRattaches`, `totaux`, `controleEmplois`, `note` `SERVIE | A_COMPLETER | SANS_OBJET`, `figeable`). Refus
+  neufs : `409 BUDGET_HORS_EBNL`, `404 BUDGET_INTROUVABLE`, `422 BUDGET_LIGNE_INVALIDE` (`details: [{ index, champ, raison }]`),
+  `409 BUDGET_FIGE`, `409 BUDGET_CONCURRENT`, `422 ENGAGEMENT_INVALIDE`, `404 ENGAGEMENT_INTROUVABLE`, `409
+  EXECUTION_HORS_SYCEBNL`. Deux collections neuves (`ebnl_budgets`, `ebnl_engagements`, plans C13). **`LiasseDto` ne change
+  pas** : l'exécution n'est PAS `projetEbnl.executionBudgetaire` (Q-PO-1262-1 : cycle `BilanModule` ↔ `EbnlModule`).
+  **→ A (FE-189, porté par C)** : lire l'exécution à `GET …/ebnl/execution-budgetaire`, pas dans la liasse. **→ 1237** : le
+  refus de figer sans budget (Q-PO-189-2) se pose dans `valider` à partir de `figeable.ok`. Fiche : `stories/STORY-1262.md`.
 - **2026-12-16, STORY-1237 (lot 9 n° 15, EPIC-285) — `bilan-service`, annoncé AVANT le code.** Additif facultatif sur
   les routes existantes du jeu d'états : `LiasseDto.etatsEbnl` (`EtatsEbnlDto` : `paquet` `code@version`, `checksum`
   sha256 du paquet d'états, `famille` `ASSOCIATION` | `PROJET`, `systeme` `SN` | `SMT`), servi pour une liasse `EBNL`,
@@ -1138,6 +1150,12 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-17 — STORY-1262 : budget et exécution budgétaire SYCEBNL (poste 2).** **Choix par défaut appliqués** (fiche
+  `stories/STORY-1262.md`) : **Q-PO-1262-1** — l'exécution est une route à part, pas un champ de la liasse (cycle de modules ;
+  défaut : route) ; **Q-PO-1262-2** — décaissement lu des soldes (classe 2 par variation, classes 6 et 8 par solde N), pas
+  des mouvements ; **Q-PO-1262-3** — `481` au non ventilé, tiers `42`/`43`/`44`/`47` hors formule (écart nommé) ;
+  **Q-PO-1262-4** — un engagement soldé après la clôture compte encore ; **Q-PO-1262-5** — colonnes 2 et 3 : formules du
+  guide, non confirmées par le JO.
 - **❓ 2026-12-16 — STORY-1237 : la liasse SYCEBNL figée.** **Choix par défaut appliqués, à trancher par Fable** (fiche
   `stories/STORY-1237.md`) : **Q-PO-1237-1** — un seul geste de gel, celui de toutes les liasses (`valider`, `rouvrir`,
   version N+1, export `?version=N`), pas de route « liasse SYCEBNL » (défaut : chemin commun). **Q-PO-1237-2** — le
