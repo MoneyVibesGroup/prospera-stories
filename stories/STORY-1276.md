@@ -1,6 +1,6 @@
 # STORY-1276 : L'aide au contrôle fiscal — dossier de justification, articles cités, redressement gonflé repéré
 
-Status: in-progress (2026-12-17) — **poste 2** (règle §1.11) ; lot 10 de B, n° 21, prise en avance
+Status: code (2026-12-17) — **poste 2** (règle §1.11) ; lot 10 de B, n° 21, prise en avance
 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 21 ; identifiant réservé par le plan). Sera marquée `code` (PR non
 fusionnée, empilée sur la PR #5 de 1249) et intégrée par le poste 1 **après 1248**.
 
@@ -45,7 +45,7 @@ elle ne dépose, n'envoie et ne signe rien.
 ## Contrat annoncé avant le code (« ⚠ Contrats » du journal de B, 17/12)
 
 **Aucun contrat de plateforme, aucune route, aucun fait Kafka, aucun manifeste, aucun code neuf** (`codes-ia.json` reste
-v4). La capacité est `fiscal/controle-fiscal@1` (famille `controle`, origine `REGLE`, niveau `ANALYSE`, maturité `N0`,
+v4). La capacité est `fiscal/controle-fiscal@1` (famille `controle-coherence`, origine `REGLE`, niveau `ANALYSE`, maturité `N0`,
 `NON_ENGAGEANT`, `effets: []`, droit `ia:capacite:consulter`). Elle passe par le **port unique** (`POST …/propositions`)
 quand 1248 l'inscrira ; rien n'est servi avant (`capacitesServies` non touché).
 
@@ -119,10 +119,10 @@ quand 1248 l'inscrira ; rien n'est servi avant (`capacitesServies` non touché).
 - **D-1276-4** — **Inconnu n'est pas faux** : une donnée absente ne produit jamais un constat (`dissimulationQualifiee`
   absent ⇒ pas de constat, `indisponibles` : `QUALIFICATION_A_PRECISER`) ; le type de contrôle absent ⇒ aucune date de
   réponse (`TYPE_DE_CONTROLE_A_PRECISER`), comme FE-193 l'exige.
-- **D-1276-5** — **Pénalité : on ne repère que l'excédent certain** : taux = 10 % + 1 % × (mois − 1) selon le texte
-  (« majoré, chaque mois, à raison de 1 % à l'expiration du 1er mois »), plancher 1 000 FCFA, arrondi au franc ; le constat
-  vaut au-delà de la borne haute de l'autre lecture possible (10 % + 1 % × mois) : si les deux lectures donnent des
-  montants différents, seul ce qui dépasse **les deux** est repéré (Q-PO-1276-1).
+- **D-1276-5** — **Pénalité** (amendée au code) : le texte de l'art. 115 se lit d'une seule façon : 10 % le premier mois, puis
+  + 1 % par mois commencé suivant ; permis = max(1 000 FCFA, montant différé × (10 % + 1 % × (mois − 1))), arrondi au franc ;
+  le constat vaut au-delà d'un franc de tolérance (Q-PO-1276-1 : lecture à confirmer). La fiche d'origine parlait de deux
+  lectures : retirée, la seconde contredisait « 10 % le premier mois ».
 - **D-1276-6** — **Jours calendaires, jours ouvrables = hors samedi et dimanche** (Art. 5 : report au premier jour
   ouvrable) ; les jours fériés ne sont pas connus du référentiel (Q-PO-1276-2). Le délai court du lendemain de la réception.
 - **D-1276-7** — **La version du corpus** est un champ de la demande (`versionCorpus`), parce que la règle pure ne voit pas
@@ -143,8 +143,8 @@ quand 1248 l'inscrira ; rien n'est servi avant (`capacitesServies` non touché).
 
 ## Questions au PO (avec leur défaut)
 
-- **Q-PO-1276-1** — La pénalité de l'art. 115 : « 10 % le premier mois, majoré de 1 % à l'expiration du 1er mois » se lit-elle
-  10 % + 1 % × (mois − 1) ou 10 % + 1 % × mois ? **Défaut** : on ne repère que l'excédent aux deux lectures (D-1276-5).
+- **Q-PO-1276-1** — La pénalité de l'art. 115 se lit-elle 10 % + 1 % × (mois − 1), tout mois commencé compté (lecture
+  retenue) ? **Défaut** : oui (D-1276-5).
 - **Q-PO-1276-2** — Les délais en jours sont-ils calendaires, et les jours fériés togolais reportent-ils l'échéance ?
   **Défaut** : calendaires, report au prochain jour hors samedi et dimanche (alerte 6 du référentiel), fériés ignorés, dit
   dans `echeances[].libelle` (« hors jours fériés, à confirmer »).
@@ -193,6 +193,19 @@ que le catalogue ne l'inscrit pas.
 - Les référentiels épinglés sont des amorces : toute valeur nouvelle se lit dans un fichier daté, jamais dans le code.
 - Le port est `ANALYSE` : sans source, `NON_SOURCEE`. Une optimisation sans article résolu ne sort pas.
 
-## Livraison (poste 2)
+- **D-1276-12** — **Famille** : `controle-coherence` (énumération du contrat, annexe A.1 : `controle` seul est refusé par le schéma).
 
-(à compléter à la clôture)
+## Livraison (poste 2, 17/12)
+
+- **PR** : prospera-ia-service **#10** (`MNV-1276`, tête `68768f1`, base **`MNV-1249`**, empilée sur #5, **non fusionnée**) ;
+  #5 rebasée sur `dev` après 1247 sans conflit (tête `e8c2315`, 38/38 de l'ancrage). Fiche et annonce : stories #1525.
+- **Prouvé sans Docker** : tsc 0, eslint 0, build (référentiels dans `dist/`), jest complet 382 verts / 69 sautés (dont 46 de 1276) ;
+  **mutations 14/14 tuées** (citation non résolue, délai de reprise, pénalité, minimum, qualification, fraude, source non
+  résolue, jour ouvrable, effets, taux, empreinte, totaux, délai abrégé, partiel) ; la capacité passe par le port (proposition
+  conforme au contrat, `NON_SOURCEE` sans article résolu).
+- **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `ModuleControleFiscal`), `test/mongo`, `test/pile`, suites
+  Kafka (Node 24), inscription au catalogue de 1248, rebase sur `dev` après #5.
+- **Écart connu** : `.gitattributes` (`vendor/** -text`) ne couvre pas `src/vendor/` (`text: auto`) ; les copies sont en LF et
+  `eol=lf` s'applique : sans risque, à durcir par B.
+- **→ A (FE-193)** : le maquette de l'étape « avis » donne l'avis du 16/06 et l'intervention du 22/06 comme « délai de 7 jours
+  tenu » : 6 jours seulement ; la règle (LPF Art. 227) rend `respectee: false` pour ces dates.
