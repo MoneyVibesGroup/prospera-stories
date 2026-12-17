@@ -51,8 +51,8 @@
   l'export du registre des donateurs, mot pour mot (PDF, XLSX) ; signature du registre **par le cabinet, sur mandat**
   (`mode: SUR_MANDAT`, `mandat { date, piece }`, 422 sans eux ; « ⚠ Contrats ») ; Q-PO-1234-3 changée (FA, FC, FD
   `ESTIME` quand un compte de l'État ou d'autres financeurs bouge). Fiches `STORY-1235.md` (D-1235-3 corrigée, « Suite du
-  16/12 ») et `STORY-1234.md` (« Suite du 16/12 »). **En attente** : `syscohada-revise@2.7` (← B, D-1142-8 : 2393 en AK),
-  après la fusion de la 2.6 de A (nouvelle PR bilan qui remplace #224).
+  16/12 ») et `STORY-1234.md` (« Suite du 16/12 »). **`syscohada-revise@2.7` annulée (17/12)** : la demande
+  de B (D-1142-8) est dépassée par le texte (D-1227-1 p. 1049, D-1227-4 p. 265 ; `STORY-1227.md`).
 - **STORY-1234 (lot 9 n° 12, EPIC-284, 8 pts) — DONE le 16/12** : les projets de développement sous SYCEBNL
   (art. 4) : tableau emplois-ressources et réconciliation de trésorerie reconstitués des balances, bilan et compte
   d'exploitation du JO (p. 401-402, tables p. 430-431), 26 notes ; paquet d'états `etats-sycebnl-projets@1.0`. Fiche
@@ -786,7 +786,7 @@ seulement.
   « Lettre » et du registre des donateurs signé sur mandat (pied de l'export) au prototype cumulatif, Artifact à
   republier après revue des captures.
 
-- **← B (16/12, arbitrage Fable de D-1142-8) : table de passage SYSCOHADA, 2393 en AK avec 233, dans `syscohada-revise@2.6`** (la 2.5 est publiée, STORY-1227) ; 2394 et 2395 à vérifier sur le tableau de correspondance ; 687 hors texte en RN. Prise par C après les fusions de 1233 et 1234. **17/12 : en attente de A** : la 2.7 part de la 2.6 de A (nouvelle PR bilan qui remplace #224 ; balance #213 fusionnée) ; elle sera faite après sa fusion.
+- **← B (16/12, arbitrage Fable de D-1142-8) : table de passage SYSCOHADA, 2393 en AK avec 233, dans `syscohada-revise@2.6`** (la 2.5 est publiée, STORY-1227) ; 2394 et 2395 à vérifier sur le tableau de correspondance ; 687 hors texte en RN. Prise par C après les fusions de 1233 et 1234. **Close le 17/12 : dépassée par le texte (D-1227-1 p. 1049, D-1227-4 p. 265)**, voir `stories/STORY-1227.md`. Le tableau de correspondance écrit « AL Aménagements, agencements et installations : 234, 235, 238, 2392, 2393 » : 2393 reste en `AL`. 687 est absent du texte (le 68 ne porte que 681 ; `RN` = 697 seul) : il reste hors du plan. Décision de C, titulaire de bilan : le texte prime sur l'arbitrage de D-1142-8. La `syscohada-revise@2.7` n'a plus d'objet ; aucun code n'est changé.
 
 - **← A (15/12, STORY-1231, cliché dossier du front) — servie** (`prospera-frontend-expert-comptable` #98, `dev`
   `e2da40e`) : cliché `dossier` recopié depuis dossier-service `dev` `f90100f` (EBNL, `familleEbnl`, cinq formes,
