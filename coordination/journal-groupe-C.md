@@ -4,6 +4,11 @@
 
 ## État
 
+- **STORY-1237 (lot 9 n° 15, EPIC-285, 5 pts) — DONE le 17/12** : la liasse SYCEBNL figée et versionnée, exportée
+  en PDF et XLSX (gel commun, paquet d'états scellé `etatsEbnl`, cumuls du tableau emplois-ressources repris de la N-1
+  figée, sections SYCEBNL de l'export) ; choix de Fable appliqués (premier exercice attesté, `H` saisi, gel refusé sans
+  eux, `ESTIME` imprimé). Fiche `stories/STORY-1237.md` (done) ; bilan-service #230 (`dev` `e2206e4`). Contrat publié
+  (« ⚠ Contrats ») ; Q-PO-1237-1 → 4 (défauts appliqués) ; → A (FE-180, porté par C). Débloque FE-180 (liasse), 1238.
 - 🖥 **poste 2 : STORY-1285 réservée (17/12), codée après 1282** : la lettre adaptée pour un client, `prospera-cabinet-service`.
 - 🖥 **poste 2 : STORY-1286 réservée (17/12), codée après 1285** : le modèle de base 2027.1 à variantes, `prospera-cabinet-service`.
   Réservées par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne les prend**. Elles
@@ -938,7 +943,7 @@ seulement.
   pas** : l'exécution n'est PAS `projetEbnl.executionBudgetaire` (Q-PO-1262-1 : cycle `BilanModule` ↔ `EbnlModule`).
   **→ A (FE-189, porté par C)** : lire l'exécution à `GET …/ebnl/execution-budgetaire`, pas dans la liasse. **→ 1237** : le
   refus de figer sans budget (Q-PO-189-2) se pose dans `valider` à partir de `figeable.ok`. Fiche : `stories/STORY-1262.md`.
-- **2026-12-16, STORY-1237 (lot 9 n° 15, EPIC-285) — `bilan-service`, annoncé AVANT le code.** Additif facultatif sur
+- **2026-12-16, STORY-1237 (lot 9 n° 15, EPIC-285) — `bilan-service`, annoncé AVANT le code, PUBLIÉ le 17/12 (bilan #230 `dev` `e2206e4`).** Additif facultatif sur
   les routes existantes du jeu d'états : `LiasseDto.etatsEbnl` (`EtatsEbnlDto` : `paquet` `code@version`, `checksum`
   sha256 du paquet d'états, `famille` `ASSOCIATION` | `PROJET`, `systeme` `SN` | `SMT`), servi pour une liasse `EBNL`,
   absent sinon ; `ProjetEbnlDto.tableauEmploisRessources.cumulsDepuis` (`{ jeuEtatsId, version, exercice } | null`) et
