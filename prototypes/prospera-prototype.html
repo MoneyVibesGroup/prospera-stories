@@ -3567,6 +3567,8 @@
     table.plan-tbl.ins-pile td.plan-pact::before, table.plan-tbl.ins-pile td:empty { content: none; display: none; }
     table.plan-tbl.ins-pile td.plan-pact:not(:empty) { display: flex; }
     table.plan-tbl.ins-pile input { min-width: 0; }
+    table.plan-tbl.ins-pile td[data-th="Type"] { display: block; text-align: right; }
+    table.plan-tbl.ins-pile td[data-th="Type"]::before { float: left; margin-right: 0.75rem; }
     table.plan-tbl.ins-pile td[data-th="Rattaché à"] { display: block; text-align: left; }
     table.plan-tbl.ins-pile td[data-th="Rattaché à"]::before { display: block; max-width: none; }
   }
@@ -4426,6 +4428,8 @@
     table.fac-tbl:has(> tfoot:only-child), table.fac-tbl:has(> tfoot:only-child) tfoot { display: block; width: 100%; }
     table.fac-tbl:has(> tfoot:only-child) tfoot tr { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
     table.fac-tbl:has(> tfoot:only-child) tfoot td:first-child { flex: 1 1 100%; }
+    table.fac-tbl:has(> tfoot:only-child) tfoot td.n { display: flex; flex-direction: column; text-align: left; }
+    table.fac-tbl:has(> tfoot:only-child) tfoot td.n::before { content: attr(data-th); color: var(--muted-fg); font-family: var(--font-sans); font-size: 0.76rem; font-weight: 400; }
     table.fac-tbl:has(> tfoot:only-child) tfoot td[style] { display: none; }
   }
   @media (max-width: 560px) { .fac-sens { grid-template-columns: 1fr; } .ana-tbl td.det { padding-left: 1rem; } }
@@ -30087,7 +30091,7 @@
       }
       function totHtml(w) {
         var c = calc(w);
-        return '<table class="fac-tbl"><tfoot><tr><td>Total · journal ' + esc(w.journal) + '</td><td class="n">' + fr(c.td) + '</td><td class="n">' + fr(c.tc) + '</td><td style="width:2.4rem"></td></tr></tfoot></table><p style="margin:.5rem 0 0">'
+        return '<table class="fac-tbl"><tfoot><tr><td>Total · journal ' + esc(w.journal) + '</td><td class="n" data-th="Débit">' + fr(c.td) + '</td><td class="n" data-th="Crédit">' + fr(c.tc) + '</td><td style="width:2.4rem"></td></tr></tfoot></table><p style="margin:.5rem 0 0">'
           + (c.equilibree ? '<span class="fac-bal ok">' + IC.ok + ' Équilibrée : ' + fr(c.td) + ' = ' + fr(c.tc) + '</span>' : '<span class="fac-bal ko">' + IC.warn + ' Déséquilibrée : débit ' + fr(c.td) + ', crédit ' + fr(c.tc) + ' (écart de ' + fr(Math.abs(c.td - c.tc)) + ')</span>') + '</p>';
       }
       function ecrHtml(w) {
