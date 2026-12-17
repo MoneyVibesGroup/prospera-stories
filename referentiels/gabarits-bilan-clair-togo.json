@@ -1,0 +1,230 @@
+{
+  "_meta": {
+    "artefact": "gabarits-bilan-clair-togo",
+    "gabarit": "bilan-clair@1",
+    "version": "2026-12-17",
+    "pays": "TG",
+    "statut": "AMORCE — à relire par un expert-comptable (STORY-1254, Q-PO-1254-1)",
+    "avertissement": "Gabarits de phrases du bilan en langage clair, rédigé sans modèle de langage (règles N0). Aucun nombre n'est écrit ici : chaque nombre d'une phrase vient d'un poste de la liasse validée ou d'un indicateur servi par bilan-service, recopié, ou de l'évolution entre N et N-1 arrondie à l'entier. Aucun verdict n'est écrit ici : le seul verdict d'une phrase est celui que bilan-service a rendu pour l'indicateur, dit avec le mot de la table « verdicts ». Un gabarit qui contient un chiffre, une variable inconnue ou un code de poste absent de la table est refusé au chargement (échec fermé).",
+    "source": "SYSCOHADA révisé : postes du guide GUIDEF/DSF (referentiels/postes-syscohada-guidef-togo.json), états de bilan-service (BILAN_ACTIF, BILAN_PASSIF, COMPTE_RESULTAT) ; indicateurs de STORY-552/553 (analyse financière). FE-182 (maquette validée le 15/12/2026).",
+    "modeEmploi": "Une phrase est écrite quand ses postes (ou son indicateur) sont dans la demande et que l'une de ses variantes correspond (premier accord, dans l'ordre du fichier) ; sinon elle est omise avec sa raison. Variables d'un gabarit : {exercice} {exerciceN1} {monnaie} {montantN} {montantN1} {evolution} (phrases de poste) ; {exercice} {exerciceN1} {n} {n1} {verdict} (phrases d'indicateur). Ajouter une phrase ou un référentiel = ajouter une entrée datée ici, pas une ligne de code."
+  },
+  "devises": {
+    "XOF": { "monnaie": "francs", "decimales": 0 }
+  },
+  "stabilite": { "evolutionMaxPourcent": 2 },
+  "arrondis": { "POURCENTAGE": 1, "JOURS": 0, "RATIO": 2, "ANNEES": 1, "MONTANT": 0 },
+  "verdicts": {
+    "TRES_BON": "très bon",
+    "BON": "bon",
+    "ACCEPTABLE": "acceptable",
+    "RISQUE": "à surveiller"
+  },
+  "phraseVerdict": "Les repères du référentiel d'analyse jugent ce niveau « {verdict} ».",
+  "referentiels": {
+    "SYSCOHADA": {
+      "libelle": "SYSCOHADA révisé",
+      "postes": {
+        "chiffreAffaires": {
+          "libelle": "chiffre d'affaires",
+          "etat": "COMPTE_RESULTAT",
+          "poste": "XB",
+          "champN": ["montantN", "valeurN"],
+          "champN1": ["montantN1", "valeurN1"]
+        },
+        "resultatNet": {
+          "libelle": "résultat net de l'exercice (bénéfice positif, perte négative)",
+          "etat": "BILAN_PASSIF",
+          "poste": "CJ",
+          "champN": ["montantN", "valeurN"],
+          "champN1": ["montantN1", "valeurN1"]
+        },
+        "tresorerieActif": {
+          "libelle": "trésorerie-actif",
+          "etat": "BILAN_ACTIF",
+          "poste": "BT",
+          "champN": ["netN"],
+          "champN1": ["netN1"]
+        }
+      }
+    }
+  },
+  "phrases": [
+    {
+      "code": "activite",
+      "ordre": 1,
+      "genre": "poste",
+      "poste": "chiffreAffaires",
+      "variantes": [
+        {
+          "code": "HAUSSE",
+          "quand": { "tendance": ["HAUSSE"] },
+          "texte": "Vos ventes ont augmenté : {montantN} {monnaie} en {exercice}, soit {evolution} % de plus qu'en {exerciceN1} ({montantN1} {monnaie})."
+        },
+        {
+          "code": "BAISSE",
+          "quand": { "tendance": ["BAISSE"] },
+          "texte": "Vos ventes ont baissé : {montantN} {monnaie} en {exercice}, soit {evolution} % de moins qu'en {exerciceN1} ({montantN1} {monnaie})."
+        },
+        {
+          "code": "STABLE",
+          "quand": { "tendance": ["STABLE"] },
+          "texte": "Vos ventes sont restées stables : {montantN} {monnaie} en {exercice}, contre {montantN1} {monnaie} en {exerciceN1}."
+        },
+        {
+          "code": "SANS_COMPARAISON",
+          "quand": { "tendance": ["SANS_COMPARATIF", "SANS_BASE"] },
+          "texte": "Vos ventes de {exercice} s'élèvent à {montantN} {monnaie}."
+        }
+      ]
+    },
+    {
+      "code": "resultat",
+      "ordre": 2,
+      "genre": "poste",
+      "poste": "resultatNet",
+      "variantes": [
+        {
+          "code": "BENEFICE_EN_HAUSSE",
+          "quand": { "signeN": ["POSITIF"], "signeN1": ["POSITIF"], "tendance": ["HAUSSE"] },
+          "texte": "Votre entreprise a gagné {montantN} {monnaie} en {exercice}, contre {montantN1} {monnaie} en {exerciceN1} : le bénéfice a progressé de {evolution} %."
+        },
+        {
+          "code": "BENEFICE_EN_BAISSE",
+          "quand": { "signeN": ["POSITIF"], "signeN1": ["POSITIF"], "tendance": ["BAISSE"] },
+          "texte": "Votre entreprise a gagné {montantN} {monnaie} en {exercice}, contre {montantN1} {monnaie} en {exerciceN1} : le bénéfice a reculé de {evolution} %."
+        },
+        {
+          "code": "BENEFICE_STABLE",
+          "quand": { "signeN": ["POSITIF"], "signeN1": ["POSITIF"], "tendance": ["STABLE"] },
+          "texte": "Votre entreprise a gagné {montantN} {monnaie} en {exercice}, un bénéfice stable par rapport à {exerciceN1} ({montantN1} {monnaie})."
+        },
+        {
+          "code": "RETOUR_AU_BENEFICE",
+          "quand": { "signeN": ["POSITIF"], "signeN1": ["NEGATIF"] },
+          "texte": "Votre entreprise a gagné {montantN} {monnaie} en {exercice}, alors qu'elle avait perdu {montantN1} {monnaie} en {exerciceN1}."
+        },
+        {
+          "code": "BENEFICE",
+          "quand": { "signeN": ["POSITIF"] },
+          "texte": "Votre entreprise a gagné {montantN} {monnaie} en {exercice}."
+        },
+        {
+          "code": "PERTE_APRES_BENEFICE",
+          "quand": { "signeN": ["NEGATIF"], "signeN1": ["POSITIF"] },
+          "texte": "Votre entreprise a perdu {montantN} {monnaie} en {exercice}, alors qu'elle avait gagné {montantN1} {monnaie} en {exerciceN1}."
+        },
+        {
+          "code": "PERTE_APRES_PERTE",
+          "quand": { "signeN": ["NEGATIF"], "signeN1": ["NEGATIF"] },
+          "texte": "Votre entreprise a perdu {montantN} {monnaie} en {exercice}, après une perte de {montantN1} {monnaie} en {exerciceN1}."
+        },
+        {
+          "code": "PERTE",
+          "quand": { "signeN": ["NEGATIF"] },
+          "texte": "Votre entreprise a perdu {montantN} {monnaie} en {exercice}."
+        },
+        {
+          "code": "EQUILIBRE",
+          "quand": { "signeN": ["NUL"] },
+          "texte": "Votre entreprise a terminé {exercice} à l'équilibre : ni bénéfice ni perte."
+        }
+      ]
+    },
+    {
+      "code": "marge-nette",
+      "ordre": 3,
+      "genre": "indicateur",
+      "indicateur": "MARGE_NETTE",
+      "unite": "POURCENTAGE",
+      "variantes": [
+        {
+          "code": "AVEC_COMPARAISON",
+          "quand": { "comparatif": [true] },
+          "texte": "Sur cent francs vendus en {exercice}, il vous reste {n} francs de résultat net, contre {n1} francs en {exerciceN1}."
+        },
+        {
+          "code": "SANS_COMPARAISON",
+          "quand": {},
+          "texte": "Sur cent francs vendus en {exercice}, il vous reste {n} francs de résultat net."
+        }
+      ]
+    },
+    {
+      "code": "tresorerie",
+      "ordre": 4,
+      "genre": "poste",
+      "poste": "tresorerieActif",
+      "variantes": [
+        {
+          "code": "HAUSSE",
+          "quand": { "tendance": ["HAUSSE"] },
+          "texte": "Vous aviez {montantN} {monnaie} en banque et en caisse à la clôture de {exercice}, contre {montantN1} {monnaie} à la clôture de {exerciceN1} : {evolution} % de plus."
+        },
+        {
+          "code": "BAISSE",
+          "quand": { "tendance": ["BAISSE"] },
+          "texte": "Vous aviez {montantN} {monnaie} en banque et en caisse à la clôture de {exercice}, contre {montantN1} {monnaie} à la clôture de {exerciceN1} : {evolution} % de moins."
+        },
+        {
+          "code": "STABLE",
+          "quand": { "tendance": ["STABLE"] },
+          "texte": "Vous aviez {montantN} {monnaie} en banque et en caisse à la clôture de {exercice}, autant qu'à la clôture de {exerciceN1} ({montantN1} {monnaie})."
+        },
+        {
+          "code": "SANS_COMPARAISON",
+          "quand": { "tendance": ["SANS_COMPARATIF", "SANS_BASE"] },
+          "texte": "Vous aviez {montantN} {monnaie} en banque et en caisse à la clôture de {exercice}."
+        }
+      ]
+    },
+    {
+      "code": "delai-clients",
+      "ordre": 5,
+      "genre": "indicateur",
+      "indicateur": "DSO",
+      "unite": "JOURS",
+      "variantes": [
+        {
+          "code": "EN_HAUSSE",
+          "quand": { "tendance": ["HAUSSE"] },
+          "texte": "Vos clients vous paient en {n} jours en moyenne en {exercice}, contre {n1} jours en {exerciceN1} : ils paient plus lentement."
+        },
+        {
+          "code": "EN_BAISSE",
+          "quand": { "tendance": ["BAISSE"] },
+          "texte": "Vos clients vous paient en {n} jours en moyenne en {exercice}, contre {n1} jours en {exerciceN1} : ils paient plus vite."
+        },
+        {
+          "code": "STABLE",
+          "quand": { "tendance": ["STABLE"] },
+          "texte": "Vos clients vous paient en {n} jours en moyenne en {exercice}, comme en {exerciceN1}."
+        },
+        {
+          "code": "SANS_COMPARAISON",
+          "quand": {},
+          "texte": "Vos clients vous paient en {n} jours en moyenne en {exercice}."
+        }
+      ]
+    },
+    {
+      "code": "endettement",
+      "ordre": 6,
+      "genre": "indicateur",
+      "indicateur": "ENDETTEMENT",
+      "unite": "RATIO",
+      "variantes": [
+        {
+          "code": "AVEC_COMPARAISON",
+          "quand": { "comparatif": [true] },
+          "texte": "Vos dettes financières représentent {n} fois vos capitaux propres en {exercice}, contre {n1} fois en {exerciceN1}."
+        },
+        {
+          "code": "SANS_COMPARAISON",
+          "quand": {},
+          "texte": "Vos dettes financières représentent {n} fois vos capitaux propres en {exercice}."
+        }
+      ]
+    }
+  ]
+}
