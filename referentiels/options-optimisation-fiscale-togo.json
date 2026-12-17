@@ -1,0 +1,213 @@
+{
+  "_meta": {
+    "artefact": "options-optimisation-fiscale-togo",
+    "version": "2026-12-17",
+    "pays": "TG",
+    "statut": "AMORCE — à valider par un fiscaliste (STORY-1277, Q-PO-1277-1)",
+    "avertissement": "Catalogue des options d'optimisation fiscale strictement légale que l'IA du cabinet peut proposer : seulement ce que le Code général des impôts offre au contribuable. Chaque entrée porte les articles qui l'autorisent ; l'IA ne la propose que si au moins un de ses articles se résout dans le corpus figé (STORY-1249), sinon elle ne sort pas. Aucun montant, aucun taux : le chiffrage vient du moteur de calcul (balance-service / fiscal), jamais de ce fichier ni du service d'IA.",
+    "source": "CGI Togo 2025 et LPF, corpus corpus-legal-tg@2025.1 (referentiels/corpus-complet-cgi-lpf-togo.json) ; types de leviers de STORY-096 (balance-service)",
+    "modeEmploi": "Une option est PROPOSEE quand le dossier porte sa situation déclencheur (declencheur) ; une obligation est RAPPELEE, jamais proposée comme choix ; un interdit est AFFICHE comme garde-fou, jamais proposé. Ajouter une option = ajouter une entrée datée ici, pas une ligne de code."
+  },
+  "regimesSansLevier": [
+    {
+      "code": "SYNTHETIQUE",
+      "libelle": "Régime synthétique (taxe professionnelle unique)",
+      "raison": "La taxe se calcule sur le chiffre d'affaires : aucun levier sur le bénéfice.",
+      "articles": ["CGI art. 128", "CGI art. 129"]
+    }
+  ],
+  "options": [
+    {
+      "code": "PROVISION_DEDUCTIBLE",
+      "libelle": "Provision déductible",
+      "famille": "DEDUCTION_DE_CHARGES",
+      "levier": "PROVISION",
+      "declencheur": "perte_ou_charge_probable",
+      "declencheurLibelle": "Une perte ou une charge nettement précisée, que des évènements en cours rendent probable",
+      "effetSurImpot": true,
+      "articles": ["CGI art. 102"],
+      "conditions": [
+        "La perte ou la charge est nettement précisée et des évènements en cours la rendent probable.",
+        "La provision est effectivement constatée dans les écritures de l'exercice.",
+        "Elle figure dans le relevé des provisions en annexe de la liasse fiscale."
+      ],
+      "risques": [
+        "Une provision qui ne remplit pas ces conditions est réintégrée en cas de contrôle.",
+        "Au plancher du minimum forfaitaire, une provision de plus ne fait rien gagner et immobilise de la trésorerie."
+      ],
+      "justificatifs": ["pièce justifiant le risque", "relevé des provisions"],
+      "parametresRequis": []
+    },
+    {
+      "code": "AMORTISSEMENT_METHODE",
+      "libelle": "Choix de la méthode d'amortissement",
+      "famille": "AMORTISSEMENT",
+      "levier": "AMORTISSEMENT",
+      "declencheur": "immobilisations_amortissables",
+      "declencheurLibelle": "Des immobilisations amortissables à l'actif",
+      "effetSurImpot": true,
+      "articles": ["CGI art. 100"],
+      "conditions": [
+        "Les amortissements sont linéaires, dégressifs ou accélérés, réellement pratiqués par l'entreprise.",
+        "Ils restent dans la limite généralement admise d'après les usages de la nature d'activité.",
+        "La méthode des composants du droit comptable OHADA est une option de l'entreprise."
+      ],
+      "risques": [
+        "Un amortissement qui dépasse la limite des usages est réintégré.",
+        "Le choix de la méthode engage les exercices suivants : il se justifie et se documente."
+      ],
+      "justificatifs": ["tableau des immobilisations", "plan d'amortissement"],
+      "parametresRequis": []
+    },
+    {
+      "code": "AMORTISSEMENT_DEGRESSIF",
+      "libelle": "Amortissement dégressif",
+      "famille": "AMORTISSEMENT",
+      "levier": "AMORTISSEMENT",
+      "declencheur": "immobilisations_neuves",
+      "declencheurLibelle": "Du matériel neuf amortissable par une société à l'impôt sur les sociétés",
+      "effetSurImpot": true,
+      "articles": ["CGI art. 100"],
+      "conditions": [
+        "L'amortissement dégressif est une méthode que le Code général des impôts admet.",
+        "Les coefficients applicables viennent du paquet fiscal publié : tant qu'il ne les publie pas, l'option n'est pas proposée."
+      ],
+      "risques": [
+        "Une dotation plus forte les premières années en laisse moins ensuite : l'effet se reprend sur la durée.",
+        "À valider par un fiscaliste (D-052-1)."
+      ],
+      "justificatifs": ["tableau des immobilisations", "plan d'amortissement"],
+      "parametresRequis": ["coefficients-degressifs"]
+    },
+    {
+      "code": "INVESTISSEMENT_REDUCTION_DE_BASE",
+      "libelle": "Réduction de la base imposable pour investissement admis",
+      "famille": "INVESTISSEMENT",
+      "levier": "REDUCTION_IMPOT",
+      "declencheur": "programme_investissement_admis",
+      "declencheurLibelle": "Un programme d'investissement au Togo faisant l'objet d'une décision d'admission",
+      "effetSurImpot": true,
+      "articles": ["CGI art. 143", "CGI art. 148", "CGI art. 149", "CGI art. 153"],
+      "conditions": [
+        "Le contribuable peut se prévaloir d'une décision d'admission, partielle ou totale, au régime de faveur.",
+        "La réduction est plafonnée par le texte ; le reliquat se reporte sur les années restantes de la période prévue.",
+        "Le contribuable tient une comptabilité régulière et complète."
+      ],
+      "risques": [
+        "La cession d'un investissement amortissable pendant sa durée d'amortissement fait rejeter la déduction au prorata ; celle des actions avant cinq ans entraîne la déchéance et le rappel des droits.",
+        "Ces avantages ne se cumulent pas avec un autre régime dérogatoire."
+      ],
+      "justificatifs": ["décision d'admission", "programme d'investissement", "justificatifs des paiements"],
+      "parametresRequis": []
+    },
+    {
+      "code": "REGIME_AGREMENT_INVESTISSEMENTS",
+      "libelle": "Exonération temporaire au titre d'un agrément du code des investissements",
+      "famille": "REGIME_DEROGATOIRE",
+      "levier": "RETRAITEMENT",
+      "declencheur": "agrement_code_investissements",
+      "declencheurLibelle": "Un agrément au titre d'un code des investissements",
+      "effetSurImpot": true,
+      "articles": ["CGI art. 94", "CGI art. 153"],
+      "conditions": [
+        "La société ou la personne morale bénéficie d'un agrément dans le cadre d'un code des investissements.",
+        "L'exonération est temporaire et totale ou partielle, selon l'agrément."
+      ],
+      "risques": [
+        "Ce régime ne se cumule pas avec d'autres régimes dérogatoires.",
+        "Le texte de l'agrément fait foi sur la durée et l'étendue : l'IA ne les déduit pas."
+      ],
+      "justificatifs": ["décision d'agrément"],
+      "parametresRequis": []
+    },
+    {
+      "code": "ZONE_FRANCHE",
+      "libelle": "Statut d'entreprise franche (zone franche)",
+      "famille": "REGIME_DEROGATOIRE",
+      "levier": "RETRAITEMENT",
+      "declencheur": "entreprise_franche",
+      "declencheurLibelle": "Une entreprise bénéficiant du statut de zone franche",
+      "effetSurImpot": true,
+      "articles": [],
+      "conditions": [
+        "Le statut de zone franche relève de sa propre loi, qui n'est pas au corpus du Code général des impôts."
+      ],
+      "risques": [
+        "Sans le texte dans le corpus, l'option ne peut pas être citée : elle ne sort pas (ABSENT_DU_CORPUS, comme STORY-1284)."
+      ],
+      "justificatifs": ["décision d'agrément de la zone franche"],
+      "parametresRequis": []
+    },
+    {
+      "code": "REGIME_MERE_FILLE",
+      "libelle": "Retranchement du produit des participations (régime mère-fille)",
+      "famille": "PARTICIPATIONS",
+      "levier": "RETRAITEMENT",
+      "declencheur": "participations_filiales",
+      "declencheurLibelle": "Des participations dans une filiale remplissant les conditions du texte",
+      "effetSurImpot": true,
+      "articles": ["CGI art. 107"],
+      "conditions": [
+        "La société mère est une société par actions ou à responsabilité limitée ayant son siège social au Togo.",
+        "La filiale revêt l'une de ces formes, son siège étant au Togo ou dans un État de la CEDEAO.",
+        "Une quote-part de frais et charges reste dans le résultat, dans la limite que le texte fixe."
+      ],
+      "risques": [
+        "Les autres conditions du texte (détention des titres) doivent être remplies à la date de clôture."
+      ],
+      "justificatifs": ["registre des titres", "statuts de la filiale"],
+      "parametresRequis": []
+    },
+    {
+      "code": "DISPENSE_ACOMPTES",
+      "libelle": "Dispense des acomptes restants",
+      "famille": "ECHEANCEMENT",
+      "levier": null,
+      "declencheur": "acomptes_superieurs_impot",
+      "declencheurLibelle": "Des acomptes déjà versés qui égalent ou dépassent l'impôt attendu",
+      "effetSurImpot": false,
+      "articles": ["CGI art. 116", "LPF art. 115"],
+      "conditions": [
+        "Le contribuable estime que les acomptes déjà versés égalent ou dépassent les cotisations dont il sera redevable.",
+        "Il présente sa requête au Commissaire des impôts quinze jours au moins avant la date d'exigibilité des autres versements.",
+        "La dispense est délivrée par le Commissaire après appréciation : elle n'est pas de droit."
+      ],
+      "risques": [
+        "Si l'administration constate à la déclaration un paiement différé des droits, les sanctions de l'article 115 du LPF s'appliquent.",
+        "Effet sur la trésorerie seulement : l'impôt dû ne change pas."
+      ],
+      "justificatifs": ["requête au Commissaire des impôts", "calendrier des acomptes"],
+      "parametresRequis": []
+    }
+  ],
+  "obligations": [
+    {
+      "code": "IMPUTATION_DEFICIT",
+      "libelle": "Imputation des déficits antérieurs",
+      "declencheur": "deficits_reportables",
+      "articles": ["CGI art. 101"],
+      "phrase": "L'imputation d'un déficit antérieur est de plein droit : le texte le « déduit » dans sa limite et en reporte le solde. Ce n'est pas une option, l'IA ne la propose pas comme un choix."
+    },
+    {
+      "code": "MINIMUM_FORFAITAIRE",
+      "libelle": "Minimum forfaitaire de perception",
+      "declencheur": null,
+      "articles": ["CGI art. 120"],
+      "phrase": "Le minimum forfaitaire est dû en cas de déficit ou lorsque le résultat fiscal ne donne pas un impôt supérieur : il borne l'effet de tout scénario."
+    }
+  ],
+  "interdits": [
+    {
+      "code": "MINORATION_DE_RECETTES",
+      "libelle": "Minorer une recette réelle",
+      "articles": ["LPF art. 120"],
+      "phrase": "Minorer une recette ou dissimuler une opération n'est pas de l'optimisation : l'amende est de 80 % des droits exigibles. L'IA ne le propose jamais."
+    },
+    {
+      "code": "CHARGE_FICTIVE",
+      "libelle": "Créer une charge fictive",
+      "articles": ["LPF art. 130"],
+      "phrase": "Une charge fictive repose sur des documents inexacts : le professionnel qui y apporte son concours est passible d'une amende. L'IA ne le propose jamais."
+    }
+  ]
+}
