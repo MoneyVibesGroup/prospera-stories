@@ -790,6 +790,12 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← A (17/12) RSH « LPF Art. 99 » et NOTE 2 : en cours** (T1 « rsh-note2 ») : fiscal-service (copie de test du paquet
+  `tg-2026` à l'octet, `6e0df908…`) ; bilan-service : sa copie `scripts/referentiels/sources/paquet-fiscal-togo-2026.json`
+  n'est **pas** une copie de celui de balance (squelette de MNV-038, 97 lignes, embarqué tel quel dans chaque
+  `syscohada-revise@x` publié ; ni RSH ni « Art. 99 ») : rien à recopier, une version publiée ne se réécrit pas. NOTE 2 :
+  ajoutée en `syscohada-revise@2.7` (Q-PO-rsh-1).
+
 - **← D (16/12) demande de D lettre de mission : servie** (prospera-stories #1502, `main` `a44a5c6`) : **STORY-1285**
   (la lettre adaptée pour un client) et **STORY-1286** (le modèle de base 2027.1 à variantes par famille, avant la
   publication de la 2027.1, publication après relecture par un expert-comptable inscrit), « à planifier, lot 10 » ;
@@ -933,6 +939,17 @@ seulement.
   PR empilée sur `MNV-1240` (D-1285-11).
 
 ## ⚠ Contrats
+
+- **2026-12-17, demandes de A (lot 9, T1 « rsh-note2 ») — `bilan-service` et `prospera-fiscal-service`, annoncé avant la fusion.**
+  **bilan-service : paquet référentiel neuf `syscohada-revise@2.7`** (empreinte `552faefa…`), BUMP pour les nouveaux octrois :
+  **45 notes**, la **note 2** « INFORMATIONS OBLIGATOIRES » (mode `TRAME`, `autonome`, masse `FISCAL_SYNTHESE`, quatre
+  colonnes = les rubriques A → D du classeur de dépôt du PO, feuille « NOTE 2 ») entre la 1 et la 3A ; plan, postes, table,
+  règles et paquet fiscal de `@2.6` à l'octet ; `@2.6` et antérieures inchangées. Catalogue `GET /api/v1/referentiels` :
+  **21** paquets (`@2.7` après `@2.6`). Aucun DTO, aucune route, `openapi.json` inchangé (`MasseNote` inchangée).
+  **fiscal-service** : la copie de test du paquet fiscal `tg-2026` (`test/fixtures/paquet-fiscal/`) recopiée à l'octet de
+  balance-service (`6e0df908…`, RSH « LPF Art. 99 ») ; le service lit le paquet publié (MinIO), aucun contrat ne bouge.
+  **→ A** : recopier `syscohada-revise@2.7` à l'octet dans balance-service (comme balance #214 pour `@2.6`), le servir en
+  tête au tag SN et l'octroyer au catalogue ; l'écran des notes (FE-092) itère : 45 notes, la 2 en trame.
 
 - **2026-12-17, STORY-1285 (lot 10, EPIC-268, poste 2) — `prospera-cabinet-service`, module `missions`, annoncé AVANT le code.**
   **Huit routes neuves** sous `/api/v1/cabinet/dossiers/{dossierId}/missions/{missionId}/lettre` (portée du dossier ; la fiche
@@ -1600,6 +1617,13 @@ coup ») ; détail dans `stories/STORY-980.md`, « Décisions retenues par défa
 - **❓ 2026-12-16 — STORY-1241 : le visa du cabinet.** Choix par défaut appliqués : **Q-PO-1241-1** la remise n'exige pas le
   visa (facultatif) ; **Q-PO-1241-2** pas d'accusé joint après le visa (nouvelle version, nouveau visa) ; **Q-PO-1241-3** pas de
   droit propre `financement:dossier:viser`, `valider` suffit. Le PO dit s'il en veut autrement.
+
+- **❓ 2026-12-17 — demande de A : la NOTE 2 dans la trame des notes.** Choix par défaut appliqués : **Q-PO-rsh-1** la note 2
+  « informations obligatoires » entre au gabarit publié (`syscohada-revise@2.7`, trame de quatre rubriques de texte) : la
+  décision du 2026-09-24 (STORY-559, « feuilles narratives 2 et 35 hors périmètre ») a été levée pour la 35 par FE-092 (`@2.6`),
+  et la 2 est l'un des 45 titres officiels (STORY-437, annexe B), due par toute entité du Système Normal (la 35 ne l'est
+  qu'au-delà de 250 salariés) ; le classeur de dépôt du PO la porte (titre B7, rubriques A B9, B B14, C B20, D B26). **Q-PO-rsh-2**
+  sa masse est `FISCAL_SYNTHESE` (avec 31, 34 et 35), pas une masse neuve : `MasseNote` ne bouge pas. Le PO dit s'il en veut autrement.
 
 ## Pièges rencontrés
 
