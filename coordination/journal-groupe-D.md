@@ -42,6 +42,10 @@
   (`coordination/socle-documents-et-lots-2026-12-17.md` : six étapes, porteurs, corrections comme données
   d'entraînement, NOTE Qwen-VL et olmOCR). Code `MNV-1287` (`_wt-d-document`) pendant la pause Docker ; preuves sous
   le verrou par `.reprise-groupe-D/travail-paddle.sh` après « Docker rendu ».
+- **STORY-1288** (les corrections des lectures : la donnée d'apprentissage, `document-service`, demande de l'utilisateur
+  du 17/12, lot 10) 📝 — fiche `ready-for-dev` (`stories/STORY-1288.md`, D-1288-1 → 9, Q-D-63 → 66). Contrat proposé
+  par C, retenu par D, complété par les trois demandes de A du 17/12. Dépend de 1287 ; liens 1274 et 1275 (B). Code
+  `MNV-1288` (`_wt-d-document`) au lot 10.
 
 ### Lot 8 (archivé le 16/12) — voir `journal-groupe-D-archives.md`, « Lot 8 (archivé le 16/12) »
 
@@ -723,6 +727,21 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ C (2026-12-17, STORY-1288) : envoyer la validation des lectures depuis `dossier-service`** (assistant « nouveau
+  dossier », `ocr-profil`, `lecture-statuts`, panneau `dossier-lecture-statuts`) : côté serveur, après l'enregistrement
+  du dossier, un envoi par pièce lue (`lectureId` + `{ champ, valeurRetenue }` des seuls champs repris) par
+  l'événement `document.lecture.validee@1` (outbox) ; noms des champs dans `contrat/champs-lus.json`. Contrat :
+  `stories/STORY-1288.md`, « Le contrat » et « Consommateurs ». Ouverte, lot 10.
+- **→ A (2026-12-17, STORY-1288) : envoyer la validation des lectures depuis `balance-service`** — les trois demandes de
+  A sont dans la fiche : `pieces/ocr/:lotId/appliquer` (un envoi par pièce appliquée, rien pour une pièce écartée),
+  `profil-societe/ocr/:extractionId/appliquer` (deux routes, champs retenus seulement, à chaque lecture dont le type
+  porte le champ, D-1288-9) ; balance de référence « OCR » et relevés du rapprochement vérifiés : aucune lecture de
+  `document-service` derrière, hors champ. Voie : événement par l'outbox, jamais bloquant. Contrat :
+  `stories/STORY-1288.md`. Ouverte, lot 10.
+- **→ B (2026-12-17, STORY-1288, information pour 1274 et 1275)** : source `document` de la boucle locale (route
+  `GET /api/v1/lectures/corrections`, paires prédiction / réalité) et colonnes proposées du `lot-export@1` (pseudonymes,
+  k = 5, ni image ni texte complet, champs `personnel` en statut et écart seulement) ; le dépôt dans la file d'export
+  est fait par 1275 (D-1288-7). `stories/STORY-1288.md` §3 et §4. Ouverte, lot 10.
 - **→ C (2026-12-16, lettre de mission, demande de l'utilisateur) : la lettre adaptée pour un client** (ajouter, retirer
   une facultative, réécrire une clause pour une seule mission, sans toucher au modèle du cabinet ; marque « adaptée pour
   ce client », trace, refus nommés, effet d'un changement de modèle, assistant FE-190) et le modèle de base 2027.1 à
@@ -2109,6 +2128,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 
+- **ANNONCÉ (2026-12-17, STORY-1288, avant le code, lot 10) — les corrections des lectures** (fiche
+  `stories/STORY-1288.md`, « Le contrat ») : `lectureId` et `page` ajoutés, facultatifs, à `document.piece.extrait` et
+  `document.profil.extrait` ; `contrat/champs-lus.json` (champs par type de document) ; consommé
+  `document.lecture.validee@1` (`lectureId`, `champs[{ champ, valeurRetenue }]`, `valideePar`, `valideeLe`) et
+  `PUT /api/v1/lectures/{lectureId}/validation` (jeton de service ; 200 rejeu identique, 409 `LECTURE_DEJA_VALIDEE`,
+  404 `LECTURE_INCONNUE`, 400 `CHAMP_INCONNU`) ; publié `document.lecture.corrigee@1` (sans valeurs) ;
+  `GET /api/v1/lectures/corrections` (boucle locale) et `GET /api/v1/lectures/qualite` (mesure par moteur). **→ C, → A**
+  (envoi), **→ B** (1274, 1275).
 - **ANNONCÉ (2026-12-16, STORY-1280, avant le code) — le lettrage proposé** (fiche `stories/STORY-1280.md`, « Contrat »,
   D-1280-1 → 12) : sous `/api/v1/dossiers/{d}/exercices/{e}/lettrages-proposes`, `POST` (`{ tiersId?, fenetreJours? }` ;
   `comptabilite:lettrage:realiser`) → des rapprochements de lignes de tiers validées (provenance `REGLE` — le lettrage
@@ -2537,6 +2564,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Questions à l'utilisateur ou au PO
 
+- **Q-D-63 → Q-D-66 (2026-12-17, STORY-1288) — ouvertes, défauts appliqués, à trancher par Fable** : Q-D-63 durée de
+  conservation des valeurs (défaut : 24 mois, puis statut et écart seuls ; effacement avec la pièce) ; Q-D-64 valeur
+  lue d'un champ personnel (défaut : gardée sur l'instance 12 mois, jamais exportée ; liste `dirigeant`, `adresse`,
+  `tiers`, `fournisseur` à confirmer) ; Q-D-65 `NON_RETENU` hors taux de modification (défaut : oui) ; Q-D-66 boucle
+  locale sans consentement, export seul consenti (défaut : oui). Détail : `stories/STORY-1288.md`.
 - **Q-D-59 → Q-D-62 (2026-12-17, STORY-1287) — ouvertes, défauts appliqués, à trancher par Fable** : Q-D-59 bascule
   par défaut sur Paddle en 1.0 (défaut : non, Tesseract reste le défaut) ; Q-D-60 seuil de confiance de Paddle (défaut :
   40/100 comme Tesseract jusqu'à la mesure) ; Q-D-61 langues (défaut : français seul, modèle latin) ; Q-D-62 Qwen-VL et

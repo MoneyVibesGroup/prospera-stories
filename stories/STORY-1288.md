@@ -1,0 +1,203 @@
+# STORY-1288 : Les corrections des lectures : la donnée d'apprentissage
+
+Status: ready-for-dev — fiche écrite avant le code le 2026-12-17 (demande de l'utilisateur du 17/12) ; lot 10
+
+**Demande :** l'utilisateur, 17/12 : chaque correction d'un comptable sur ce que l'OCR a lu devient une donnée
+d'entraînement, enregistrée dès le départ. C'est le but même du socle « documents et lots »
+(`coordination/socle-documents-et-lots-2026-12-17.md`, « Les corrections, données d'entraînement ») et de l'analyse de
+la maquette (`coordination/analyse-ia-maquette-2026-12-17.md` §3.1, « Le trou le plus important »).
+**Épic :** EPIC-281 (CH-P3, automatisation de la saisie) ; liens EPIC-256 (boucle locale) et EPIC-257 (export
+consenti) · **Points :** 8 · **Groupe :** D (titulaire de `document-service`, dépôt `prospera-ocr-service`).
+**Dépôt :** `prospera-ocr-service`, worktree `_wt-d-document`, branche `MNV-1288` depuis `origin/dev`.
+**Dépend de :** STORY-1287 (moteur et version sur chaque résultat ; lignes, mots, zones et pages). À faire **avec
+l'étape 3** du socle, pas après. **Débloque :** STORY-1274 et STORY-1275 (B, lot 10) pour la source `document` ; la
+mesure de bascule de Q-D-59 (Tesseract ou PaddleOCR) sur des corrections réelles.
+**Contrat :** proposé par C, retenu par D le 17/12 ; complété par les trois demandes de A du 17/12 (« Consommateurs »).
+
+## Le trou
+
+- À l'inscription d'une facture, `prospera-comptabilite-service` trace `ACCEPTEE` ou `MODIFIEE` et applique les
+  `corrections`, mais ne garde pas le couple champ par champ (valeur lue, valeur retenue, zone) :
+  `src/factures/lot-de-factures.schema.ts` ne porte que le `pieceId` (SHA-256 de la pièce chez `document-service`).
+- Même chose dans `balance-service` (A) : `pieces/ocr/{lotId}/appliquer` et `profil-societe/ocr/{extractionId}/appliquer`
+  recopient les champs retenus sans dire à `document-service` ce qui a été changé.
+- `document-service` publie aujourd'hui `document.piece.extrait` (`FACTURE`, `CAPTURE_TRANSACTION`) et
+  `document.profil.extrait` (`STATUTS`, `CARTE_CFE`) : `champs[] { champ, valeur, confiance, zone?, brut }`,
+  `ocrProvider` en chaîne libre, **sans page, sans version du moteur et sans identifiant de lecture**.
+
+## Le contrat
+
+### 1. La lecture figée (`document-service`)
+
+- Chaque résultat d'extraction (pièce, profil, KYC) reçoit un **`lectureId`** (UUID v4) et se fige dans
+  `lectures_champs` (module neuf `src/modules/corrections`) : organisation, `lectureId`, `pieceId` (SHA-256),
+  `typeDocument`, `dossierId?`, **moteur** (`tesseract` | `paddle` | `couche-texte`), **version du moteur** (rendue par
+  1287), **version de l'extracteur** (version du service qui porte les règles de lecture), `repli?` (1287, AC-3), statut
+  de la lecture (`PRETE` | `ECHEC`) et, pour chaque champ lu : `champ`, `valeurLue` (normalisée par l'extracteur),
+  `brut` (256 caractères au plus), `confiance` (0..1), `zone { x, y, w, h }`, `page`.
+- `lectureId` s'ajoute, en champ facultatif et compatible, à `document.piece.extrait`, `document.profil.extrait` (un
+  par pièce) et aux réponses des extractions ; `page` s'ajoute à chaque champ. Une relecture (OCR relancé) donne un
+  **nouveau** `lectureId` : une correction se rapporte toujours à la lecture qu'on a montrée.
+- **Les noms de `champ`** (demande 1 de A) sont ceux de la lecture de `document-service`. Leur liste par type de
+  document est publiée dans le contrat (`contrat/champs-lus.json`, version 1). A et C font la correspondance chez eux.
+
+| Type de document | Lecture | Champs (`champ`) |
+|---|---|---|
+| `FACTURE` | `piece-extraction` | `date`, `montantHT`, `montantTVA`, `montantTTC`, `fournisseur`, `numeroFacture`, `nifEmetteur` |
+| `CAPTURE_TRANSACTION` (reçu, ticket, capture de paiement) | `piece-extraction` | `date`, `montant`, `tiers`, `reference`, `sens` |
+| `STATUTS` | `profil-extraction` | `raisonSociale`, `sigle`, `formeJuridique`, `capitalSocial`, `objetSocial`, `dateCreation`, `dirigeant` |
+| `CARTE_CFE` (profil société) | `profil-extraction` | `nif`, `rccm`, `raisonSociale`, `adresse`, `codeNaema`, `dateCreation` |
+| `RCCM` (KYC) | `extraction` | `registrationNumber`, `denomination`, `legalForm`, `documentDate` |
+| `CFE` (KYC) | `extraction` | `registrationNumber`, `taxId`, `denomination`, `documentDate` |
+
+  Chaque champ porte dans ce fichier son normaliseur (`date`, `montant`, `texte`, `identifiant`) et une marque
+  `personnel` (Q-D-64 : `dirigeant`, `adresse`, `tiers`, `fournisseur`). **Pas de relevé** : aucun relevé n'est lu par
+  `document-service` aujourd'hui (voir A, point 3). Un type neuf (facture normalisée et relevé en fichier de l'étape 1,
+  champs de l'étape 3 : échéance, lignes) ajoute sa liste dans le même fichier, version montée.
+
+### 2. La validation (le service qui valide → `document-service`)
+
+- Le service qui valide n'envoie que **`lectureId`** et la liste **`{ champ, valeurRetenue }`** (chaîne non vide), plus
+  `valideePar` (identifiant de l'utilisateur, rien d'autre) et `valideeLe`. **La valeur lue ne transite jamais par les
+  écrans** : elle est relue dans `lectures_champs`. Rien n'est falsifiable.
+- L'envoi se fait **côté serveur, après la validation métier**, jamais sur un clic du front. **Un échec de
+  l'enregistrement ne fait jamais tomber la validation du comptable** (demande 2 de A).
+- **Voie par défaut : l'événement.** `document.lecture.validee@1`, schéma publié par `document-service`
+  (`contrat/consommes`), écrit par l'outbox du service qui valide dans la même transaction que sa validation, rejoué
+  jusqu'au succès. Clé Kafka : `lectureId`.
+- **Voie HTTP, pour un service sans outbox et pour les tests** : `PUT /api/v1/lectures/{lectureId}/validation`, jeton
+  de service seulement (aucune route du front). Même traitement que l'événement. **200** sur un rejeu identique ;
+  **409** `LECTURE_DEJA_VALIDEE` sur un rejeu différent pour le même `lectureId`.
+- `document-service` **calcule lui-même**, champ par champ, après la normalisation propre au champ :
+  - `ACCEPTEE` : valeur retenue = valeur lue ;
+  - `MODIFIEE` : valeur retenue ≠ valeur lue ;
+  - `AJOUTEE` : champ de la liste du type, non lu (une lecture `ECHEC` saisie à la main donne une étiquette complète,
+    tout en `AJOUTEE`) ;
+  - `NON_RETENU` : champ lu mais absent de l'envoi (le comptable ne l'a pas repris : rien ne dit que la lecture était
+    fausse ; hors taux de modification, Q-D-65).
+  - L'**écart** : distance d'édition en caractères entre valeurs normalisées et longueur de la valeur lue ; pour un
+    montant, la différence en valeur. Motif codé (FR-58) : `LECTURE_FAUSSE` (MODIFIEE), `NON_LU` (AJOUTEE).
+
+### 3. La sortie (lecture des corrections)
+
+- **Fait `document.lecture.corrigee@1`** après chaque enregistrement (outbox) : `lectureId`, `typeDocument`, moteur et
+  versions, et par champ `{ champ, statut, ecart }`, **sans aucune valeur**.
+- **Boucle locale (STORY-1274)** : `GET /api/v1/lectures/corrections?depuis=<curseur>&limite=<≤ 500>`, jeton de
+  service (agent de l'instance, `prospera-ia-service`), curseur stable, valeurs comprises (elles restent dans le
+  cabinet). Chaque ligne est une paire prédiction / réalité (AD-13) sous une clé stable (`lectureId`, `champ`).
+- **Mesure de la qualité par moteur** : `GET /api/v1/lectures/qualite?du&au&typeDocument&moteur` (administrateur du
+  cabinet) ; par moteur et version, et par type de pièce : lectures validées, champs lus, taux `MODIFIEE` /
+  (`ACCEPTEE` + `MODIFIEE`), taux `AJOUTEE`, distance moyenne rapportée à la longueur (taux d'erreur par caractère
+  approché), détail par champ. Une case de moins de 5 lectures dit « échantillon trop petit » au lieu du taux.
+
+### 4. L'export consenti (STORY-1275, B) — le format, pas le dépôt
+
+Les corrections restent dans le cabinet. Pour l'export, 1275 dépose un `lot-export@1` (`contrats-agent-v1.13`,
+`lot-export.schema.json`, source `document`) depuis la route de la boucle locale, colonnes :
+- `IDENTIFIANT` (pseudonyme salé par export) : `lectureId`, `pieceId`, `valideePar` ;
+- `QUASI_IDENTIFIANT` (groupes de moins de k = 5 retirés) : `typeDocument`, `champ`, `moteur`, `versionMoteur`,
+  `versionExtracteur`, mois de validation (jamais la date exacte) ;
+- `VALEUR` : `statut`, `motif`, `ecart`, `longueurLue`, `confiance`, `page`, zone rapportée à la page (0..1) ;
+  `valeurLue` et `valeurRetenue` (256 caractères au plus) **seulement pour un champ non `personnel`**.
+- **Ni image, ni texte complet de pièce, ni `brut`** ; un champ `personnel` ne sort qu'en statut et écart.
+
+### 5. Le lien avec `ia.proposition.decidee@1`
+
+Le compte changé (imputation, 1279) et le lettrage refusé (1280) y sont déjà (`MODIFIEE` exige `valeurRetenue`, contrat
+`contrats-ia-v2`). Cette story ne les recopie pas : elle couvre **ce que l'OCR a lu**, en amont de la proposition. La
+boucle locale relie les deux par le `pieceId` (la ligne du brouillard issue d'une pièce porte son `pieceId`).
+
+## Consommateurs (qui envoie la validation)
+
+- **C — `dossier-service`** : à la création du dossier (assistant « nouveau dossier », `ocr-profil`,
+  `lecture-statuts`) et le panneau `dossier-lecture-statuts` : un envoi par pièce lue (`STATUTS`, `CARTE_CFE`) après
+  l'enregistrement du dossier, champs repris seulement.
+- **A — `balance-service` (l'Atelier)**, points d'accroche (demande 3 de A, vérifiés sur `origin/dev` `427e4b0`) :
+  - `POST /api/v1/dossiers/:dossierId/pieces/ocr/:lotId/appliquer` (module `cahiers/pieces-ocr`, cahiers et dépenses de
+    la balance) : **un envoi par pièce appliquée**, donc par `lectureId`. Les pièces écartées ne sont pas des
+    corrections : rien n'est envoyé.
+  - `POST /api/v1/dossiers/:dossierId/profil-societe/ocr/:extractionId/appliquer` et la route historique
+    `POST /api/v1/profil-societe/ocr/:extractionId/appliquer` : l'`extractionId` de A réunit deux pièces (Statuts et
+    CFE, chacune son `lectureId`) ; **seuls les champs retenus sont envoyés**, à chaque lecture dont le type porte le
+    champ (D-1288-9).
+  - **Balance de référence « OCR »** : aucune lecture de `document-service` derrière. Le PDF est refusé à l'import
+    (`imports/fichier-tabulaire.ts` : « Le format PDF n'est pas encore pris en charge (OCR à venir) ») ; `source: 'ocr'`
+    est l'étiquette du contrat canonique posée par le chemin des cahiers. Hors champ.
+  - **Relevés de `rapprochement.service`** : lus depuis `tresorerie/releves`, import d'un fichier tabulaire selon un
+    profil (`releve-parser.service.ts`), sans `document-service`. Hors champ jusqu'à un relevé lu par
+    `document-service` (étape 1 du socle), qui ajoutera son type au fichier des champs.
+- **D (plus tard)** : les lignes du brouillard issues des pièces, et l'inscription d'un lot de factures
+  (`prospera-comptabilite-service`, `factures/lot-de-factures`, qui applique déjà les `corrections`) : un envoi par
+  facture inscrite.
+- KYC (`RCCM`, `CFE`) : la liste est publiée, aucun consommateur aujourd'hui.
+
+## Ce qui doit être vrai à la fin (critères)
+
+- **AC-1 — La lecture figée** : toute extraction (pièce, profil, KYC) crée sa lecture sous un `lectureId` publié dans
+  son fait et sa réponse ; moteur, version du moteur, version de l'extracteur, et pour chaque champ la valeur lue, la
+  zone, la page et la confiance. Le fichier `contrat/champs-lus.json` est vérifié par un test contre chaque parseur
+  (aucun parseur ne lit un champ absent de la liste).
+- **AC-2 — Statuts calculés par le serveur** : `ACCEPTEE`, `MODIFIEE`, `AJOUTEE`, `NON_RETENU` et l'écart sont calculés
+  par `document-service` depuis la lecture figée ; un envoi qui porte une valeur lue, un statut ou un écart est refusé
+  (400, schéma fermé).
+- **AC-3 — Idempotence** : sur `lectureId`, par appel comme par événement. Même contenu (empreinte du corps canonique,
+  champs triés) : aucune nouvelle écriture, 200 ou événement acquitté. Contenu différent : 409
+  `LECTURE_DEJA_VALIDEE`, ou événement rangé au journal des rejets, sans rien écraser.
+- **AC-4 — Refus** : un `lectureId` inconnu ou d'un autre cabinet donne la **même** réponse (404 `LECTURE_INCONNUE`,
+  aucune fuite) ; un `champ` hors de la liste du type : 400 `CHAMP_INCONNU`, rien n'est écrit. Un refus d'événement
+  est définitif (journal des rejets, métrique), jamais rejoué ; une panne passagère (base) est rejouée. Test de lecture
+  croisée entre deux organisations.
+- **AC-5 — Jamais bloquant** : le service qui valide n'attend pas `document-service` ; démontré par un test où
+  `document-service` est arrêté : la validation passe, l'événement part plus tard.
+- **AC-6 — Aucune donnée personnelle superflue** : on garde l'identifiant de l'utilisateur (ni nom, ni courriel), ni
+  image, ni découpe d'image, ni texte complet de la pièce ; `brut` borné à 256 caractères ; le fait
+  `document.lecture.corrigee@1` ne porte aucune valeur.
+- **AC-7 — Conservation** (Q-D-63, Q-D-64) : les valeurs (`valeurLue`, `brut`, `valeurRetenue`) s'effacent à
+  l'échéance (24 mois ; 12 mois pour un champ `personnel`) ; statut, écart, moteur, type et champ restent pour la
+  mesure. La suppression d'une pièce efface ses lectures et corrections. Tâche de purge quotidienne testée.
+- **AC-8 — Lecture pour la boucle locale** : la route `corrections` rend, au curseur, toutes les corrections du
+  cabinet du jeton, sans trou ni doublon sur un rejeu ; bornée à l'organisation.
+- **AC-9 — Mesure de la qualité par moteur** : la route `qualite` rend, par moteur et version et par type de pièce,
+  le taux de champs modifiés, le taux de champs ajoutés et l'écart moyen, pour comparer Tesseract et PaddleOCR ; une
+  case de moins de 5 lectures ne rend pas de taux. Valeurs attendues écrites dans les tests.
+
+## Décisions retenues par défaut (contestables)
+
+- **D-1288-1 — `lectureId` neuf par résultat** plutôt que l'identifiant d'extraction existant : une extraction profil
+  de A réunit deux pièces, et une relecture doit se distinguer de la première.
+- **D-1288-2 — L'événement d'abord** (demande 2 de A) ; la route HTTP existe pour un service sans outbox et pour les
+  tests, avec le même traitement.
+- **D-1288-3 — `NON_RETENU`** pour un champ lu que le comptable n'a pas repris : gardé, hors taux de modification.
+- **D-1288-4 — La comparaison passe par le normaliseur du champ** (le même que l'extracteur) ; la valeur retenue
+  brute est gardée à côté de sa forme normalisée.
+- **D-1288-5 — Un envoi refusé est refusé en entier** (pas d'enregistrement partiel).
+- **D-1288-6 — Le fait `document.lecture.corrigee@1` ne porte pas de valeurs** ; les valeurs se lisent par la route de
+  la boucle locale, jeton de service, dans le cabinet.
+- **D-1288-7 — Le dépôt du lot d'export est fait par 1275 (B)**, pas par `document-service` : ce service n'a pas accès
+  à la file `<echange>/exports/` ; il fournit le format et la route.
+- **D-1288-8 — Seuil d'affichage de la mesure : 5 lectures** par case (même k que l'export).
+- **D-1288-9 — Profil de A** : un champ retenu est envoyé à chaque lecture de l'extraction dont le type porte ce champ
+  (`raisonSociale`, `dateCreation` sur Statuts et CFE) ; chaque lecture reçoit son statut.
+
+## Questions au PO (choix par défaut appliqués)
+
+- **Q-D-63 — Durée de conservation** des valeurs. **Défaut : 24 mois** après la validation, puis effacement des
+  valeurs (statut et écart gardés) ; effacement immédiat avec la pièce.
+- **Q-D-64 — La valeur lue d'un champ à donnée personnelle** (`dirigeant`, `adresse`, `tiers`, `fournisseur`).
+  **Défaut : gardée sur l'instance, 12 mois seulement, jamais exportée** (ni en clair ni pseudonymisée : seuls statut
+  et écart sortent). La liste des champs `personnel` est elle-même à confirmer (un nom d'établissement individuel
+  contient un nom de personne).
+- **Q-D-65 — `NON_RETENU`** : compté à part, hors taux de modification. **Défaut : oui.**
+- **Q-D-66 — Boucle locale sans consentement** : les corrections servent la boucle locale du cabinet (1274) sans
+  consentement du registre ; seul l'export (1275) l'exige. **Défaut : oui**, au titre de la correction des erreurs du
+  service rendu au cabinet.
+
+## Preuves attendues
+
+- Tests unitaires : calcul des statuts et de l'écart par normaliseur (dates, montants, texte, identifiants),
+  idempotence (même corps, corps différent), refus (inconnu, autre cabinet, champ hors liste), purge, mesure (valeurs
+  attendues écrites) ; mutations sur la logique neuve ; `tsc`, lint des fichiers touchés.
+- Test du fichier des champs contre les parseurs ; compatibilité des faits `document.piece.extrait` et
+  `document.profil.extrait` (champs ajoutés facultatifs).
+- Sous le verrou : e2e MongoDB et Kafka réels (Node 24) : extraction → `lectureId` → validation par événement et par
+  route → rejeu → lecture croisée entre deux organisations → mesure.
