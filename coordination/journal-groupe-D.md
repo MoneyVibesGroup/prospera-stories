@@ -43,7 +43,7 @@
   d'entraînement, NOTE Qwen-VL et olmOCR). Code `MNV-1287` (`_wt-d-document`) pendant la pause Docker ; preuves sous
   le verrou par `.reprise-groupe-D/travail-paddle.sh` après « Docker rendu ».
 - **STORY-1288** (les corrections des lectures : la donnée d'apprentissage, `document-service`, demande de l'utilisateur
-  du 17/12, lot 10) 📝 — fiche `ready-for-dev` (`stories/STORY-1288.md`, D-1288-1 → 9, Q-D-63 → 66). Contrat proposé
+  du 17/12, lot 10) 📝 — fiche `ready-for-dev` (`stories/STORY-1288.md`, D-1288-1 → 11, Q-D-63 → 66 tranchées par Fable le 17/12). Contrat proposé
   par C, retenu par D, complété par les trois demandes de A du 17/12. Dépend de 1287 ; liens 1274 et 1275 (B). Code
   `MNV-1288` (`_wt-d-document`) au lot 10.
 
@@ -742,6 +742,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `GET /api/v1/lectures/corrections`, paires prédiction / réalité) et colonnes proposées du `lot-export@1` (pseudonymes,
   k = 5, ni image ni texte complet, champs `personnel` en statut et écart seulement) ; le dépôt dans la file d'export
   est fait par 1275 (D-1288-7). `stories/STORY-1288.md` §3 et §4. Ouverte, lot 10.
+- **→ B (2026-12-17, STORY-1288, arbitrage de Fable du 17/12) : retrait du consentement** — il arrête les exports à
+  venir (la route de `document-service` ne rend plus rien pour la finalité retirée) ; **le sort des lots déjà déposés
+  est à traiter dans 1275** (purge de la file, quarantaine côté `apprentissage-service` comme 1202). Aussi pour 1275 :
+  champs `selon-tiers` en valeur seulement pour une personne morale avérée et derrière `EXPORT_VALEURS_TIERS`, coupé
+  jusqu'à l'avis d'un juriste. `stories/STORY-1288.md` §4. Ouverte, lot 10.
 - **→ C (2026-12-16, lettre de mission, demande de l'utilisateur) : la lettre adaptée pour un client** (ajouter, retirer
   une facultative, réécrire une clause pour une seule mission, sans toucher au modèle du cabinet ; marque « adaptée pour
   ce client », trace, refus nommés, effet d'un changement de modèle, assistant FE-190) et le modèle de base 2027.1 à
@@ -2134,7 +2139,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `document.lecture.validee@1` (`lectureId`, `champs[{ champ, valeurRetenue }]`, `valideePar`, `valideeLe`) et
   `PUT /api/v1/lectures/{lectureId}/validation` (jeton de service ; 200 rejeu identique, 409 `LECTURE_DEJA_VALIDEE`,
   404 `LECTURE_INCONNUE`, 400 `CHAMP_INCONNU`) ; publié `document.lecture.corrigee@1` (sans valeurs) ;
-  `GET /api/v1/lectures/corrections` (boucle locale) et `GET /api/v1/lectures/qualite` (mesure par moteur). **→ C, → A**
+  `GET /api/v1/lectures/corrections` (boucle locale), `GET /api/v1/lectures/qualite` (mesure par moteur) ; après Fable (17/12) : `formeJuridiqueTiers` facultatif dans l’envoi, `POST /api/v1/lectures/effacements-tiers`, drapeau `EXPORT_VALEURS_TIERS`. **→ C, → A**
   (envoi), **→ B** (1274, 1275).
 - **ANNONCÉ (2026-12-16, STORY-1280, avant le code) — le lettrage proposé** (fiche `stories/STORY-1280.md`, « Contrat »,
   D-1280-1 → 12) : sous `/api/v1/dossiers/{d}/exercices/{e}/lettrages-proposes`, `POST` (`{ tiersId?, fenetreJours? }` ;
@@ -2564,11 +2569,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Questions à l'utilisateur ou au PO
 
-- **Q-D-63 → Q-D-66 (2026-12-17, STORY-1288) — ouvertes, défauts appliqués, à trancher par Fable** : Q-D-63 durée de
-  conservation des valeurs (défaut : 24 mois, puis statut et écart seuls ; effacement avec la pièce) ; Q-D-64 valeur
-  lue d'un champ personnel (défaut : gardée sur l'instance 12 mois, jamais exportée ; liste `dirigeant`, `adresse`,
-  `tiers`, `fournisseur` à confirmer) ; Q-D-65 `NON_RETENU` hors taux de modification (défaut : oui) ; Q-D-66 boucle
-  locale sans consentement, export seul consenti (défaut : oui). Détail : `stories/STORY-1288.md`.
+- **Q-D-63 → Q-D-66 (2026-12-17, STORY-1288) — TRANCHÉES par Fable (PO délégué) le 17/12, appliquées dans la fiche** :
+  Q-D-63 **modifié** (valeurs non personnelles gardées autant que la pièce, purge des seuls champs `personnel`, durée en
+  paramètre d'instance) ; Q-D-64 **modifié** (`dirigeant`, `adresse` personnels, 12 mois, jamais exportés ; `tiers`,
+  `fournisseur` gardés comme les autres, exportés en valeur seulement pour une personne morale avérée, derrière le
+  drapeau `EXPORT_VALEURS_TIERS` coupé jusqu'à l'avis d'un juriste ; nature `selon-tiers`, dans le doute personnel) ;
+  Q-D-65 **confirmé** (`NON_RETENU` à part, jamais une étiquette négative) ; Q-D-66 **confirmé** (boucle locale sans
+  consentement : mention au contrat et à la notice, données bornées à l'organisation, effacement avec la pièce).
+  Ajouts : effacement par tiers dans AC-7 (D-1288-10) ; juriste avant l'export (IPDCP, qualification de « personne
+  morale »). Détail : `stories/STORY-1288.md`.
 - **Q-D-59 → Q-D-62 (2026-12-17, STORY-1287) — ouvertes, défauts appliqués, à trancher par Fable** : Q-D-59 bascule
   par défaut sur Paddle en 1.0 (défaut : non, Tesseract reste le défaut) ; Q-D-60 seuil de confiance de Paddle (défaut :
   40/100 comme Tesseract jusqu'à la mesure) ; Q-D-61 langues (défaut : français seul, modèle latin) ; Q-D-62 Qwen-VL et
