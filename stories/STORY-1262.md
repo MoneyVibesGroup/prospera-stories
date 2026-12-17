@@ -1,6 +1,7 @@
 # STORY-1262 : SYCEBNL, budget par projet et par ligne, engagements, tableau d'exécution budgétaire
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-17 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-17 **avant le code** (docs #1535) ; code rendu le 2026-12-17 :
+bilan-service #231 (`MNV-1262`, tête `741c189`), non fusionnée, à intégrer par le poste 1.
 
 **Épic :** EPIC-284 (`epics-sycebnl-2026-12-09.md`). **Points :** 8. **Lot :** 10 (plan §5.3, n° 35, prise en avance).
 **Dépôt :** `bilan-service` seul, module `ebnl` (D-L9-4). **Dépend de :** STORY-1234 (projets de développement ; bilan-service
@@ -184,3 +185,29 @@ sur le poste 1.
   libellé, pas par jeu.
 - La note 24 (projet) ou 35 (association) de la liasse figée est vide de tableau tant que 1237 ne l'y met pas ; la note 2,
   zone B (« écarts budget / réalisation », Q-PO-189-3) reste une zone libre de commentaire.
+
+## Livraison (poste 2, 2026-12-17)
+
+**bilan-service #231** (`[poste 2]`, base `dev`, tête `741c189`, **non fusionnée**), module `src/modules/ebnl/budget` ;
+`src/modules/bilan/**` n'est pas touché (Q-PO-1262-1) ; `openapi.json` régénéré (+1032 lignes).
+
+- **Livré** : budget par exercice (versions append-only, auteur et instant gardés), engagements (saisie, solde, réouverture,
+  suppression), tableau d'exécution budgétaire (colonnes 1 → 6, fournisseurs non ventilés, lignes déduites `SANS-<poste>`,
+  contrôle face à `GU`, note 24 / 35, `figeable`), `409 BUDGET_FIGE` sur un jeu `VALIDE` ou `DEPOSE` de l'exercice. Une seule
+  classe de contrôleur (`BudgetController`) ; aucun droit neuf. Collections `ebnl_budgets` et `ebnl_engagements` aux plans C13
+  d'effacement et d'export (l'export passe à onze objets).
+- **Écarts à la fiche** : le budget et les engagements sont aussi **exportés** (plan d'export), pas seulement effacés ;
+  `GET budgets/{exercice}` rend `fige` (lecture seule) en plus du contrat de FE-189 ; chaque détail de `422
+  BUDGET_LIGNE_INVALIDE` porte `code` en plus de `index`, `champ`, `raison` ; chaque ligne de l'exécution porte `deduite`.
+- **Prouvé sans Docker** : `tsc` 0, `nest build` 0, eslint 0 ; 8 suites et 99 tests verts sur `src/modules/ebnl` (règles, exécution,
+  service avec dépôt simulé, contrôleur, cohérence de la table avec le paquet) ; **mutations 17/17 rouges sur l'assertion** ;
+  suite unitaire complète : 422 suites vertes sur 436, 15 522 tests verts, 14 suites rouges sans lien avec la story (13 par
+  le binding natif Kafka absent de ce poste, 1 par le checkout en CRLF : `dossier-scope.invariant`, test du littéral
+  `ApiParam({`). Plans C13 et compteurs de contrôleurs (44 / 38) à jour.
+- **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `BudgetController`, `ExecutionBudgetaireService` dans
+  `EbnlModule` ; `app-cablage.invariant`, `bilan.module.*`, `read-models.module.graphe`) ; e2e sur vrai MongoDB (index
+  `ebnl_budgets_par_version`, course de deux saisies, isolement par dossier et organisation, ajouter une `*.mongo-spec.ts`) ;
+  `test/instance-c13.e2e-spec.ts` et `test/bilan-dossier-portee-collaborateur.e2e-spec.ts` (mis à jour, non lancés) ;
+  `dossier-scope.invariant.spec` sur un checkout en LF ; `openapi.json` à régénérer après rebase ; **conflit probable avec
+  bilan #227** sur `instance-c13/plan-d-effacement.ts`, `plan-d-export.ts` et leurs specs (garder les deux côtés) ; l'expert
+  qui valide le paquet relit Q-PO-1262-2 (soldes au lieu de mouvements) et Q-PO-1262-3.
