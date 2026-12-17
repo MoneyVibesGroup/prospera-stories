@@ -193,6 +193,12 @@ passe par son service (`BrouillardService.imputer`), jamais par une écriture di
   Application (*au PO*) : seules les propositions **prêtes** s'acceptent en lot (sinon 409 `PROPOSITION_NON_PRETE` pour
   elle) ; un refus nommé (4xx) n'arrête pas le lot, une panne (5xx) l'arrête et le reste est `NON_TRAITEE` (patron de
   D-1205-6).
+- **D-1279-16** — *Déjà tranché par Fable (17/12), pas de nouvelle question.* L'imputation aura un **niveau de
+  langage** (N2), mais **après** le socle des documents et des lots, dans cet ordre : 1) lecture OCR et extraction des
+  pièces, 2) lots de pièces, 3) imputation N2, story portée par B. Garanties : le choix reste **fermé dans le plan du
+  dossier**, la proposition **cite** sa source, et la **validation est humaine**. D'ici là, `comptabilite/imputation@1`
+  reste une règle N0 : un libellé hors lexique n'atteint jamais le modèle (constaté par la preuve réelle du 17/12 ; le
+  modèle de langage n'y est prouvé que par `essai/redaction@1`).
 
 ## Contrat (annoncé avant le code)
 
