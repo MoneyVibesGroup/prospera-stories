@@ -22,6 +22,34 @@
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
 
+## File d'intégration (règle §1.11 point 7 : une PR à la fin de chaque story du groupe)
+
+Le groupe titulaire prend **la première ligne de sa file dont les préalables sont remplis**, et la coche ici
+(« ✅ fusionnée le …, dev `<sha>` ») dans sa PR de docs.
+
+**Groupe C**
+
+| Ordre | Story | PR de code | Préalable | Intégrée |
+|:-:|---|---|---|---|
+| 1 | STORY-1169 DRC CNSS | paie #6 | aucun | |
+| 2 | STORY-1240 missions clés en main et compteur | cabinet #15 | aucun (→ B : recopie `missions` 0.8.0) | |
+| 3 | STORY-1241 dossier pour la banque signé | bilan #226 | aucun ; `openapi.json` à régénérer si 1234 est fusionnée avant | |
+| 4 | STORY-1239 NAEMA facultatif, indicateurs gardés | balance #215 + bilan #227 | aucun ; `openapi.json` à régénérer | |
+| 5 | STORY-1243 statut du paquet fiscal | fiscal #110 | rebase sur 1236 si elle est fusionnée avant | |
+| 6 | STORY-1284 un paquet par loi de finances | fiscal #111 | #110 fusionnée (rebase sur `dev`) ; → B : publication des six paquets | |
+
+**Groupe B**
+
+| Ordre | Story | PR de code | Préalable | Intégrée |
+|:-:|---|---|---|---|
+| 1 | STORY-1278 rôle métier dans la réponse des membres | auth #77 | aucun | |
+| 2 | STORY-1249 ancrage légal | ia #5 | **1248 fusionnée** | |
+| 3 | STORY-1276 aide au contrôle fiscal | ia #10 | #5 fusionnée ; inscription au pack cabinet (1248) | |
+| 4 | STORY-1277 optimisation fiscale légale | ia #11 | #10 fusionnée ; inscription au pack cabinet (1248) | |
+
+Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `paie` 0.4.0 (1169) et `missions` 0.8.0
+(1240) ; publication des six paquets fiscaux de 1284 dans `balance-service`.
+
 ## Demandes reçues du poste 1
 
 (aucune)

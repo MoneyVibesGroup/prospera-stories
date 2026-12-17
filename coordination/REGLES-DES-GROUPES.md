@@ -188,6 +188,13 @@ Le groupe titulaire la reprend sur le poste 1 : il intègre, teste sur la pile, 
    preuves restantes sur sa pile (`COMPOSE_PROJECT_NAME` du groupe), défauts **corrigés à la source** dans la même PR,
    fusion en « Rebase and merge », PR de docs qui passe la story à `done` et le note dans la fiche. Le poste 2 ne
    retouche plus une PR une fois marquée `code`, sauf demande écrite dans `journal-poste-2.md`.
+7. **La cadence (décision de l'utilisateur, 2026-12-17).** Chaque groupe du poste 1 **intègre une PR `code` du poste 2
+   à la fin de chacune de ses stories**, avant d'ouvrir la suivante : la première de **sa** file dans « File
+   d'intégration » de `journal-poste-2.md` dont les préalables sont remplis (les PR empilées dans l'ordre). Il la coche
+   dans cette file (« ✅ fusionnée le …, dev `<sha>` ») dans sa PR de docs. Si aucune n'est prête (préalable non
+   rempli), il le dit en une ligne dans son journal et passe à sa story suivante.
+   *Pourquoi : une PR du poste 2 qui attend diverge de `dev` et ne compte pas pour la 1.0 ; le gain du poste 2 n'existe
+   qu'une fois fusionné.*
 
 ### 1.10 Économiser les tokens (consigne de l'utilisateur, 2026-12-01)
 
