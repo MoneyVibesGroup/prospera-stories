@@ -10,6 +10,11 @@
 - `prospera-ia-service` (`580111e`), `prospera-apprentissage-service` (`56ac5d8`), `document-service` (OCR) et `prospera-comptabilite-service` (factures) ;
 - le corpus `referentiels/corpus-complet-cgi-lpf-togo.json`.
 
+**Note sœur, du même jour** : `coordination/socle-documents-et-lots-2026-12-17.md`, avec **STORY-1287** (PaddleOCR dans `document-service`, ready-for-dev).
+- Le socle trace la chaîne de lecture des pièces en six étapes.
+- La présente note la replace parmi tous les écrans de la maquette.
+- Les deux notes s'accordent. Le propriétaire de l'enregistrement des corrections est celui du socle : `document-service`, sur l'instance.
+
 ## Le verdict
 
 1. **L'IA rapporte d'abord à la saisie** : lire la pièce, puis proposer le compte. C'est 60 à 70 % du temps d'un collaborateur de cabinet sur un dossier de PME. Tout le reste vient loin derrière.
@@ -32,7 +37,7 @@ Légende :
 
 | Écran ou geste | Le comptable aujourd'hui | Ce que l'IA ferait | Technique suffisante | Gain estimé | Risque | Ce qui existe | Prio. |
 |---|---|---|---|---|---|---|---|
-| **Déposer un lot de factures** (Atelier › Factures, `atl-tab=factures`, FE-149) | Tape tiers, date, numéro, HT, TVA et TTC pour chaque facture | Lire les champs, contrôler HT + TVA = TTC, repérer le doublon | **OCR + règles d'extraction** (NIF, totaux, taux). Tesseract aujourd'hui ; **PaddleOCR** (PP-OCRv4 et PP-Structure pour les tableaux) bien meilleur sur les photos et les tickets, sur processeur seul | Fort : 2 à 4 min par facture → 20 à 40 s de relecture | Fiscal : TVA déduite à tort, date hors exercice. Données personnelles : faibles (factures d'entreprises) | STORY-1097, FE-149/150 livrées ; `OcrProvider` abstrait dans `document-service` (Tesseract) ; signaux `ECART_HT_TVA_TTC`, `DOUBLON_PROBABLE`, `TVA_ABSENTE` | **P1** (changer de moteur) |
+| **Déposer un lot de factures** (Atelier › Factures, `atl-tab=factures`, FE-149) | Tape tiers, date, numéro, HT, TVA et TTC pour chaque facture | Lire les champs, contrôler HT + TVA = TTC, repérer le doublon | **OCR + règles d'extraction** (NIF, totaux, taux). Tesseract aujourd'hui ; **PaddleOCR** (PP-OCRv4 et PP-Structure pour les tableaux) bien meilleur sur les photos et les tickets, sur processeur seul | Fort : 2 à 4 min par facture → 20 à 40 s de relecture | Fiscal : TVA déduite à tort, date hors exercice. Données personnelles : faibles (factures d'entreprises) | STORY-1097, FE-149/150 livrées ; `OcrProvider` abstrait dans `document-service` (Tesseract) ; **STORY-1287** (PaddleOCR, ready-for-dev) ; signaux `ECART_HT_TVA_TTC`, `DOUBLON_PROBABLE`, `TVA_ABSENTE` | **P1** (changer de moteur) |
 | **Relire une pièce à côté de son image** (FE-149, vue « Relecture ») | Compare l'image et les valeurs, corrige | Montrer la **confiance par champ** et surligner la zone lue sur l'image | OCR (boîtes englobantes : `extractDetailed` existe déjà pour les statuts) | Moyen : l'œil va droit au champ douteux | Aucun de plus | Image à côté et valeurs modifiables : livrées. Zone surlignée : absente | P1 |
 | **Pièce que l'OCR ne lit pas** (FE-172 « assistant », STORY-1207 / 1271) | Saisie à la main… qui n'est **pas** dans le contrat de FE-149 (« la saisie à la main d'une pièce illisible » est absente) | Un modèle de vision lit la pièce, avec une confiance par champ | **Vision** : Qwen2.5-VL 3B/7B ; olmOCR pour les PDF denses. Voir §6 | Moyen : 10 à 20 % des pièces (photos floues, manuscrites) | Élevé : un chiffre inventé passe pour lu. Garde : cohérence HT/TVA/TTC obligatoire, jamais « prête » sans relecture | 1271 (B) et 1207 (D) au lot 10 ; rien de codé | P1 au plan ; **P2 conseillé** (poste sans carte graphique) |
 | **Vente : choisir le client** (D-1097-3 : l'OCR ne lit que l'émetteur) | Choisit le client dans la liste | Rapprocher le nom ou le NIF lu des tiers du dossier | **Recherche floue** (trigrammes, NIF exact) | Faible à moyen | Faible | Rien | P2 |
@@ -125,7 +130,13 @@ Le contrat commun (STORY-1246, AD-41) vaut pour tous les niveaux. L'IA propose e
 | Veille, score de santé (1252, 1273) | **Qui avait raison** | prédiction, réalité constatée **définitive**, horizon | AD-43 : `ia.prediction.enregistree@1` et `<module>.realite.constatee@1` ; classement calculé une fois, sur l'instance |
 | Classement GED (FE-151) | **Type de pièce changé** | type proposé, type retenu | mémoire de classement (1100) |
 
-> **Le trou le plus important.** À l'inscription d'une facture, `prospera-comptabilite-service` trace `ACCEPTEE` ou `MODIFIEE`. Il applique les `corrections` (« une correction prime sur la lecture »). Mais il **ne garde pas** le couple champ par champ (valeur lue, valeur retenue, zone) : `lot-de-factures.schema.ts` ne contient pas les corrections. C'est pourtant la donnée la plus précieuse pour améliorer l'OCR et la lecture par modèle. **À ajouter avant toute mise en service** : un enregistrement `lecture-corrigee` par champ, côté comptabilité, qui reçoit les corrections, ou bien côté `document-service`, qui détient l'image. Je suggère la comptabilité, avec un fait publié. C'est une demande à C et B, à numéroter.
+> **Le trou le plus important.** À l'inscription d'une facture, `prospera-comptabilite-service` trace `ACCEPTEE` ou `MODIFIEE`. Il applique les `corrections` (« une correction prime sur la lecture »). Mais il **ne garde pas** le couple champ par champ (valeur lue, valeur retenue, zone) : `lot-de-factures.schema.ts` ne contient pas les corrections. C'est pourtant la donnée la plus précieuse pour améliorer l'OCR et la lecture par modèle.
+
+**À ajouter avant toute mise en service, avec l'étape 3 du socle et pas après :** un enregistrement par champ rectifié.
+- Il est **gardé par `document-service`**, qui détient l'image, sur l'instance et lié à la pièce (choix de la note du socle).
+- Comme les corrections arrivent à la comptabilité au moment de l'inscription, **la comptabilité doit les remettre** à `document-service` par un fait publié.
+- C'est une story de D, à numéroter, plus une demande à C (titulaire de la comptabilité) pour la remise.
+- Côté B, il faut ensuite le module qui dépose ces lots dans la file d'export (§3.2).
 
 **Règles d'enregistrement :**
 - **Motif codé** dans une liste fermée, pour chaque rejet. La spine prévoit que l'IA ne lit que le motif codé, jamais le commentaire libre.
@@ -231,7 +242,7 @@ Je les cite sans les dessiner. Toute maquette ira dans le prototype cumulatif.
 - la loi togolaise sur les données personnelles (loi n° 2019-014, à confirmer par la revue juridique) s'applique aux pièces d'identité, à la paie et aux relevés.
 
 **Mon conseil d'ordre de marche :**
-1. PaddleOCR derrière `OcrProvider`, et l'enregistrement champ par champ des corrections (§3.1) ;
+1. PaddleOCR derrière `OcrProvider` (**STORY-1287**), et l'enregistrement champ par champ des corrections (§3.1) ;
 2. la boîte de dépôt et le rapport de lot ;
 3. le relevé bancaire en PDF ;
 4. un classeur d'imputation entraîné sur les corrections réelles ;
