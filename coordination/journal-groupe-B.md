@@ -905,6 +905,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-17, demande « an » de A (relayée par C) — `platform-catalog-service` : `syscohada-revise@2.6` au relevé des paquets et dans les packs, annoncé AVANT la fusion.**
+  Relevé `REFERENTIELS_PACKAGES` : vingt couples (+ `syscohada-revise@2.6`, sha256 `e4d585af…662b6f58` = bilan-service #232 `36f50f0` et balance-service #214 `f928ee8`) ; packs `distributeur` et `cabinet` : `@2.6` seule (nouveaux octrois ; semis en `$setOnInsert`, une base déjà semée garde `@2.5` jusqu'à un PATCH du pack ; un octroi existant reste `@2.5`). `@2.5` reste packagé. Aucun schéma, route ni manifeste de module ne change ; la lecture des packs sert `@2.6`.
 - **2026-12-17, STORY-1248 — catalogue des capacités, garde de l'état publié, `contrats-ia-v5`, annoncé AVANT les
   fusions.**
   - (1) `prospera-plateforme` `contrats/ia/` (branche `MNV-1248`), par ajout :
