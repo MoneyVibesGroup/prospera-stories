@@ -460,14 +460,18 @@ reserved_ranges:
       contrat HTTP 23/23, test/mongo 65/65, test/pile 1/1, Ollama qwen2.5:3b 3/3 (dette de 1245, 1246, 1268 payée).
       Au PO : D-1247-3, 4, 6, 7. Suivante : STORY-1248.
   - range: "STORY-1248"
-    status: "code"
+    status: "done"
     owner: "Groupe B, lot 9, n° 5 (EPIC-248, EPIC-261, 8 pts) — le catalogue des capacités (fiches ∩ packs ∩ état publié), les trois niveaux (N0 servi), le pack cabinet, les lignes « bientôt » (Copilot) ; garde IA_NOT_ENTITLED (arbitrage du PO du 16/12, point 1), file « à valider » limitée aux dossiers du collaborateur (point 4), état RIEN_A_PROPOSER (demande de D) ; prospera-plateforme (contrats-ia-v5), prospera-ia-service"
     source_doc: "prospera-stories/stories/STORY-1248.md"
     reserved_on: "2026-12-08"
     note: >-
       Fiche écrite et contrat annoncé avant les fusions le 2026-12-17 (codes-ia v5 : RIEN_A_PROPOSER,
       ABONNEMENT_EXPIRE ; dossierId ; pack.schema.json, packs/cabinet.pack.json 2026.1, catalogue.schema.json).
-      D-1248-1 → 9. Code poussé : plateforme MNV-1248, ia-service MNV-1248.
+      D-1248-1 → 9. DONE le 2026-12-17 — plateforme #63 (dev 19eb8b1, tag contrats-ia-v5), prospera-ia-service #14
+      (dev 458feda : garde IA_NOT_ENTITLED, catalogue, pack cabinet, RIEN_A_PROPOSER, portée de la file ; imputation et
+      lettrage de D ouverts par la garde). Fusion sans CI GitHub, sur preuves : plateforme 990/990 ; ia-service lint,
+      typecheck, build 0, jest 381/381 (74 sautés) ; mutation 18/19 (survivant équivalent : version égale d'une affectation) ; passe Docker exclusive : verification 367/367,
+      contrat HTTP 29/29, test/mongo + test/pile 72/72. Au PO : D-1248-3, 4, 5, 6, 7, 8. Pause du groupe (D-L9B-2).
   - range: "STORY-1278"
     status: "code"
     owner: "Groupe B, lot 10 n° 12 (3 pts, R7) — le rôle métier dans la réponse des membres : l'API d'administration de auth-service rend le rôle effectif (rôle par défaut du vertical compris), ticket de FE-115 (arbitrage du PO du 16/12, point 24)"

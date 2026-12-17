@@ -95,7 +95,8 @@ fermée : `capacites/index.ts` sépare `CAPACITES_METIER` (toujours servies) et 
 
 - **`comptabilite/imputation@1`** (ia-service #8, fusionnée avant 1248, `dev` `d2d2021`) : ouverte ici, dans
   `CAPACITES_METIER`, à la demande de la session mère.
-- **`comptabilite/lettrage@1`** (PR #9 de D) : D l'ajoute à `CAPACITES_METIER` (une ligne) après rebase sur `dev`.
+- **`comptabilite/lettrage@1`** (ia-service #12 de D, fusionnée avant 1248, `dev` `893c464`) : ouverte ici aussi, dans
+  `CAPACITES_METIER`, au rebase de #14.
 
 Le pack cabinet déclare déjà les deux capacités `EN_SERVICE` (module `comptabilite`). Pour qu'une organisation soit
 servie, il faut encore trois choses : `ia` et `comptabilite` en service dans son état publié, le droit de la fiche dans
@@ -110,3 +111,13 @@ confiance 0 » de D-1279-10 par `rienAProposer(motif)`.
 - Les fiches de l'horizon d'EPIC-261 (Risque, Pulse, …) et le contrôle FR-129 à la publication du catalogue.
 - Les lignes en service des capacités de B (1249 → 1254) : chaque story ajoute la sienne au pack cabinet.
 - `ia:capacite:consulter` dans le jeton des rôles du cabinet (demande de D, auth-service) : voir le journal.
+
+## Livraison (2026-12-17)
+
+- **PR** : plateforme #63 (dev `19eb8b1`, étiquette `contrats-ia-v5`) ; ia-service #14 (dev `458feda`) ; fiche et annonce :
+  stories #1538.
+- **Preuves** (sans CI GitHub) : plateforme 990/990 ; ia-service lint, typecheck et build 0, jest 381/381 (74 sautés) ;
+  mutation 18/19 (survivant équivalent : version égale d'une affectation) ; passe Docker exclusive : `verification` 367/367, contrat par HTTP 29/29, `test/mongo` + `test/pile`
+  72/72.
+- **Capacités de D servies** : imputation (1279) et lettrage (1280), ouvertes par la garde et le pack cabinet.
+- **Harnais de test** : `kid` de test = empreinte de la clé (piège du JWKS en cache contre la pile).
