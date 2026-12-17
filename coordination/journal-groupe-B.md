@@ -5,6 +5,9 @@
 
 ## État
 
+- 🖥 **poste 2 : STORY-1273 réservée (17/12), codée après 1286** : le score de santé du dossier client : note expliquée, variables fermées, jamais bloquant (EPIC-249), `prospera-ia-service (module propre)`.
+  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
+  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1254 — **code** : ia PR #13 (base `dev`, tête 18328ca, NON fusionnée), à intégrer par le poste 1 **après 1248**. Le bilan en langage clair, sourcé : `bilan/langage-clair@1`, phrases par gabarit reliées à leur poste, montant, exercice et version du jeu d'états, sans modèle de langage (EPIC-251, P3). Reste à prouver ici : `docker compose up` (câblage de `ModuleBilanClair`), `test/mongo`, `test/pile`, suites Kafka, lecture d'une vraie liasse validée, inscription au catalogue et ligne `bilan/langage-clair@1` au pack cabinet (1248), clause C11 du manifeste `bilan` (C), rebase. Suivi : `coordination/journal-poste-2.md`.
   → A : FE-182 peut lire `contenu.phrases[]` (texte, `sources[]`) et `contenu.redaction.mention` (forme dans « ⚠ Contrats » du 17/12) une fois la PR intégrée ; `LIASSE_NON_VALIDEE` ⇒ variante « liasse non validée ».
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
