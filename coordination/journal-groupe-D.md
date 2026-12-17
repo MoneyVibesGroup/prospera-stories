@@ -5,7 +5,7 @@
 
 ## État
 
-- 🖥 **poste 2 : STORY-1282 réservée (17/12), codée après 1281** : automatisations par règles planifiées, file d'arbitrage bornée, journal (EPIC-254), après 1281, `prospera-ia-service (src/modules/automatisations, après 1281)`.
+- 🖥 **poste 2 : STORY-1282 en cours (17/12), codée après 1281 (empilée sur ia #16)** : automatisations par règles planifiées, file d'arbitrage bornée, journal (EPIC-254), après 1281, `prospera-ia-service (src/modules/automatisations, après 1281)`.
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
   reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 **STORY-1281 — **code** (17/12) : ia PR #16 (base dev, non fusionnée, tête a8426e3), à intégrer par le poste 1** : agents sous mandat : types d'action, mandat borné, plafond, interrupteur (EPIC-254), `prospera-ia-service (src/modules/automatisations/agents)`. Prouvé : eslint, tsc, build, balayage, jest 434 verts, mutations 22/22. **Reste à prouver sur le poste 1** : `docker compose up`, `test/mongo/agents.mongo.spec.ts`, suites de pile ; droits auth (→ B : sept droits `automatisations:*`) ; exécutant `assistant` et faits `ia.execution.*` ; portée des dossiers par `public.ts` d'`ia`. STORY-1282 part de la branche `MNV-1281`.
@@ -1669,6 +1669,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 > OpenAPI, `package.json`, migrations, `read-models/`, copies du paquet, et tout fichier d'un dossier de C) ne change
 > que dans une PR qui le dit, rebasée sur `origin/dev` juste avant la fusion, et annoncée ici **avant** la fusion.
 > Une seule migration en vol sur le service.
+- **ANNONCÉ (2026-12-17, STORY-1282, poste 2, avant le code)** — `prospera-ia-service` : aucun fichier commun touché
+  hors `src/modules/automatisations/` (le module `automatisations.module.ts` enregistre le planificateur) ; BullMQ déjà
+  dépendance (aucun `package.json` modifié) ; la file `automatisations-regles` et son job scheduler à clé fixe `balayage`
+  (identifiant sans `:`, §1.9) ; l'acteur du service s'écrit `{ userId: 'systeme', nom: "l'équipe Prospera" }`. La PR de
+  code est empilée sur ia #16 (base `MNV-1281`).
 - **ANNONCÉ (2026-12-16, STORY-1280, avant le code)** — `prospera-comptabilite-service` (passation limitée de B pour
   1279 et 1280), branche `MNV-1280` empilée sur `MNV-1279` : **`src/lettrage/lettrage.service.ts` (fichier de B)** —
   `DemandeDeLettrage.reprise` (interne, jamais lue du corps HTTP : la proposition de 1280 reprise, origine `REGLE` ou
@@ -2155,6 +2160,17 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   types d'action, faits `ia.execution.*` et `action.*`, export de la portée des dossiers par `public.ts`. **→ A** :
   client généré (FE-192, lot 10) à régénérer depuis `openapi.json` de la PR.
 
+- **ANNONCÉ (2026-12-17, STORY-1282, poste 2, avant le code, lot 10) — les automatisations par règles planifiées** (fiche
+  `stories/STORY-1282.md`, « Contrat annoncé », D-1282-1 → 10) : `prospera-ia-service`, module `automatisations`, dossier
+  `src/modules/automatisations/regles/`, sous `/api/v1/instance/automatisations/{organisationId}/` : `GET|POST regles`,
+  `PATCH regles/{id}`, `POST regles/{id}/mode|activer|suspendre` (`200 { change: false, motif: 'AUCUN_MANDAT_ACTIF' }`,
+  `422 TYPE_NON_AUTONOMISABLE`), `GET arbitrage` (`{ elements, bornes 25 / 100 / 30 jours, signal }`),
+  `POST arbitrage/decider` (`{ decides, ignores }` ; plus de 25 : `motifLibre` ; plus de 100 refusé), `GET declenchements`,
+  `GET journal`. Écritures : `auteurNom` dans le corps. Aucun fait Kafka, aucun nouveau droit (réutilise
+  `mandat:consulter`, `regle:ecrire`, `regle:activer`, `arbitrage:decider`). Collections `automatisations_*` (mémoire sans
+  infrastructure) ; file BullMQ `automatisations-regles`, job scheduler `balayage` (60 s). Refus de grammaire :
+  `DEMANDE_INVALIDE` (détail `GRAMMAIRE_FERMEE`) tant que B n'a pas la v6. **→ A** : client généré de FE-192 à régénérer.
+
 - **ANNONCÉ (2026-12-17, STORY-1288, avant le code, lot 10) — les corrections des lectures** (fiche
   `stories/STORY-1288.md`, « Le contrat ») : `lectureId` et `page` ajoutés, facultatifs, à `document.piece.extrait` et
   `document.profil.extrait` ; `contrat/champs-lus.json` (champs par type de document) ; consommé
@@ -2590,6 +2606,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Questions à l'utilisateur ou au PO
+- **Q-1282-1 → Q-1282-4 (2026-12-17, STORY-1282, poste 2) — défauts retenus, à confirmer par le PO** : Q-1282-1 un élément
+  non décidé expire à 30 jours ; Q-1282-2 une échéance manquée de plus de 24 h est journalisée, jamais rattrapée ;
+  Q-1282-3 signal des 90 % sur au moins 20 décisions en 30 jours ; Q-1282-4 accepter un élément le transmet à l'exécutant
+  sous les droits de celui qui accepte. Fiche `stories/STORY-1282.md`.
 - **Q-1281-1 → Q-1281-4 (2026-12-17, STORY-1281, poste 2) — défauts retenus, à confirmer par le PO** : Q-1281-1 le nom
   « Prénom Nom » vient du BFF (`auteurNom`), le jeton ne le porte pas (sinon claim `name`, → B) ; Q-1281-2 un mandat peut
   couvrir « tous les dossiers » ; Q-1281-3 plafond sur le mois civil ; Q-1281-4 un message à une personne n'est jamais
