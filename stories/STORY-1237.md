@@ -178,5 +178,17 @@ CI GitHub) » sur la PR.
   - `openapi.json` régénéré : `EtatsEbnlDto`, `SourceCumulsDto`, `ComplementsProjetDto`, `ComplementReconciliationDto`,
     `ComplementProjetSaisiDto`, `ComplementReconciliationSaisiDto` ajoutés, sans retrait.
 - **Preuves locales (sans CI GitHub)** : lint plein 0, tsc 0, build 0 ; unitaires 433 suites / 15 749 tests ; e2e 54 suites / 4 104 tests ; repères MongoDB 4 suites / 18 tests (dont `liasse-sycebnl-n1`) sous verrou ; après rebase sur `36f50f0` (syscohada-revise@2.6) : référentiel, liasse, export et `openapi.spec` 72 suites / 2 282 tests, e2e liasse, export, contrat et catalogue 4 suites / 720 tests ; `openapi.json` additif. Commentaire « Preuves locales (sans CI GitHub) » sur la PR.
+- **Correctif Q-PO-1237-3 (Fable, 17/12) : bilan-service #233, `dev` `7c1a31d`.**
+  - `avecCumulsSaisis` (fonction pure) : la reprise `projet.cumulsDebut`, avec `cumulsOrigine: SAISIE`.
+  - `avecCumulsDeLaLiasseN1` : `cumulsOrigine: LIASSE_N1`. Elle remplace la reprise sur toute la colonne.
+  - `cumulable` est posé sur chaque ligne du tableau.
+  - `obstaclesAuGelDuProjet` ajoute deux refus : `CUMULS_A_COMPLETER` et `N1_ROUVERTE`.
+  - `avecCumulsDeN1` lit le statut du jeu N-1 par `JeuEtatsRepository.findById`, dans le dossier courant. Un jeu
+    introuvable est traité comme rouvert.
+  - `exigerSaisiesDeProjet` contrôle la reprise sur la liasse après lecture de N-1.
+  - L'export affiche « saisi par le cabinet (reprise) » ou « rouverte depuis, à figer de nouveau ».
+  - Le repository n'est pas modifié.
+  - Preuves locales sur `1f741da` : lint plein 0, tsc 0, build 0, unitaires 434 suites / 15 806 tests, e2e 54 suites /
+    4 104 tests ; `openapi.json` additif.
 - **Hors 1237, inchangé** : exécution budgétaire (1262), états par bailleur (1263), contributions en nature (1264) ;
   le statut `ESTIME` de `FA`, `FC`, `FD` vient du lot bilan en parallèle (Q-PO-1234-3 changée) et s'imprime déjà.
