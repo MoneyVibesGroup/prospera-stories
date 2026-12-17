@@ -9,10 +9,8 @@
   → A : FE-182 peut lire `contenu.phrases[]` (texte, `sources[]`) et `contenu.redaction.mention` (forme dans « ⚠ Contrats » du 17/12) une fois la PR intégrée ; `LIASSE_NON_VALIDEE` ⇒ variante « liasse non validée ».
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
   reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
-- 🖥 **Attribuées au poste 2 par l'utilisateur (17/12), code pas encore lancé** : STORY-1250, 1251, 1252 et 1253
-  (1254 : réservée ci-dessous).
-  Ne pas les prendre sans accord de l'utilisateur ; après 1248, la suite de B est donc le lot 10 (1269 → 1275).
-  Détail : « Attribuées au poste 2 » de `coordination/journal-poste-2.md`.
+- ↩ **Rendues à B par l'utilisateur (17/12)** : STORY-1250, 1251, 1252 et 1253 ne sont plus attribuées au poste 2 ;
+  B les reprend dans l'ordre du plan (§4.2).
 - ⏩ **Consigne de l'utilisateur (17/12, `REGLES-DES-GROUPES.md` §1.11 point 7)** : à la fin de **chaque** story,
   intégrer **une** PR `code` du poste 2 (la première prête de la file du groupe dans « File d'intégration » de
   `coordination/journal-poste-2.md`), puis la cocher dans cette file.

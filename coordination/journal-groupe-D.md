@@ -5,8 +5,9 @@
 
 ## État
 
-- 🖥 **Attribuée au poste 2 par l'utilisateur (17/12), code pas encore lancé** : STORY-1281 (agents sous mandat).
-  Ne pas la prendre sans accord de l'utilisateur ; 1282 et FE-192 en dépendent. Détail : `coordination/journal-poste-2.md`.
+- 🖥 **poste 2 : STORY-1281 en cours (17/12)** : agents sous mandat : types d'action, mandat borné, plafond, interrupteur (EPIC-254), `prospera-ia-service (src/modules/automatisations)`.
+  Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
+  reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 ### Lot 9 (lancé par l'utilisateur le 2026-12-16) — `PLAN-LOT-9-2026-12-08.md` §6
 
 - **Ordre de l'utilisateur (16/12, « suis cet ordre »)**, échéance : recette intermédiaire de la 1.0 le 19/12.
