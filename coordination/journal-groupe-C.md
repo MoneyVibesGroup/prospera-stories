@@ -1225,6 +1225,11 @@ seulement.
   bilan-service après l'art. 6). **Q-PO-1236-4** — un exercice qui ne clôt pas au 31/12 : déclaration `INDETERMINABLE`
   avec son motif. **Q-PO-1236-5** — pas de migration des obligations déjà dérivées : le report vient à la prochaine
   dérivation ou à la publication des jours fériés de leur année. **Q-PO-1236-6** — aucune règle de report hors du Togo.
+  **✅ Arbitrages de Fable (17/12)** : 1, 3, 4, 5, 6 confirmées ; **Q-PO-1236-2 CHANGÉE** — toujours « à confirmer »,
+  mais sources corrigées (CGI Art. 92 2-k et 93 pour l'IS, Art. 180 IV-1 p. 89 pour la TVA, Art. 251 pour la patente ;
+  « dépend du caractère lucratif des activités, que Prospera ne connaît pas ») : fiscal-service #112 `dev` `06b62ab`,
+  forme de la réponse inchangée. Limite de Q3 → **FE-180** : avertir quand `systemeEbnl.applique ≠ declare`. Condition
+  d'exploitation de Q5 : publier les jours fériés 2026 et 2027 du Togo avant le premier cabinet réel.
 - **❓ 2026-12-15 — STORY-1233 : quelles ressources pour la règle de l'art. 6 ?** L'acte nomme cinq ressources sans
   comptes. **Choix par défaut appliqué (Q-PO-1233-1)** : la table de D-1233-4 (produits de classe 7 et 8, hausse des
   fonds `10x`, `14`, `16x`), à valider par un expert ; total N-1 lu sur les produits seuls (minorant) ; hors franc CFA,

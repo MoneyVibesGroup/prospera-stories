@@ -10,8 +10,9 @@ les jours fériés (→ A).
 
 **Sources lues** (corpus `src/domain/obligations/assets/corpus-complet-cgi-lpf-togo.json` de fiscal-service, CGI et LPF,
 édition OTR 2025) : **LPF Art. 5** dernier alinéa (p. 213), **LPF Art. 19** (p. 221), **LPF Art. 22** et **23** (p. 222),
-**LPF Art. 26** et **27** (p. 223), **LPF Art. 49** et **50** (p. 230), **LPF Art. 99** (p. 252) ; CGI Art. 92, 93 et 112
-(lus, non tranchants pour les EBNL : voir Q-PO-1236-2). Arbitrage de Fable du 16/12 (point 1,
+**LPF Art. 26** et **27** (p. 223), **LPF Art. 49** et **50** (p. 230), **LPF Art. 99** (p. 252) ; pour les sujets « à
+confirmer » (Q-PO-1236-2, sources corrigées le 17/12) : **CGI Art. 92** 2-k (p. 47), **CGI Art. 93** (p. 48), **CGI
+Art. 112** (p. 67), **CGI Art. 180** IV-1 (p. 89), **CGI Art. 251** (p. 125). Arbitrage de Fable du 16/12 (point 1,
 `_passation-groupe-A/arbitrages-fable-2026-12-16.md`), écart 1 de FE-094.
 
 ## Pourquoi
@@ -102,6 +103,12 @@ les jours fériés (→ A).
 - **Q-PO-1236-2** — IS, TVA et taxe professionnelle des EBNL : le corpus lu (CGI Art. 92, 93, 112) ne tranche pas le
   cas général d'une association. **Défaut :** rien n'est servi comme obligation ; la réponse les liste « à confirmer
   par le fiscaliste », avec les articles lus.
+  **CHANGÉE par Fable (17/12)** : toujours non servis et « à confirmer », mais les sources étaient fausses, le corpus
+  traite ces cas. IS : CGI Art. 92 2-k (personnes morales à opérations lucratives) et Art. 93 (exonération des
+  organismes sans but lucratif à gestion désintéressée, pour les services rendus à leurs membres) ; TVA : CGI Art. 180
+  IV-1 (services bénévoles ou au prix de revient exonérés ; hébergement, restauration, bars et buvettes taxés) ;
+  patente : CGI Art. 251. Note servie : « dépend du caractère lucratif des activités, que Prospera ne connaît pas ».
+  Livré : fiscal-service #112, `dev` `06b62ab`.
 - **Q-PO-1236-3** — Le système qui fixe la date de déclaration : celui que dossier-service a décidé, ou celui que
   bilan-service applique après la règle de taille de l'art. 6 (STORY-1233) ? **Défaut :** le système décidé.
 - **Q-PO-1236-4** — Un exercice d'EBNL qui ne clôt pas au 31 décembre : les Art. 22 et 49 datent au 31 mars et au
@@ -111,6 +118,19 @@ les jours fériés (→ A).
   prochaine dérivation, ou à la publication des jours fériés de leur année.
 - **Q-PO-1236-6** — Les pays autres que le Togo. **Défaut :** aucune règle de report (le LPF est togolais) ; la règle
   du paquet de dépôt reste seule.
+
+## Arbitrages de Fable (17/12)
+
+- **Q-PO-1236-1 confirmée** : pas de paquet `fiscal-tg-ebnl` en 1.0 ; une route de lecture et un référentiel sourcé.
+- **Q-PO-1236-2 CHANGÉE** : voir ci-dessus ; extraits copiés mot pour mot du corpus, vérifiés par le spec « extrait
+  présent dans le corpus ». La forme de la réponse ne change pas (ni contrat, ni OpenAPI).
+- **Q-PO-1236-3 confirmée** (le système décidé par dossier-service), **avec une limite** : si bilan-service applique un
+  autre système après la règle de taille de l'art. 6 (STORY-1233), la date de déclaration servie peut ne pas être la
+  bonne. À traiter dans **FE-180** : avertir quand `systemeEbnl.applique ≠ declare`.
+- **Q-PO-1236-4 confirmée** : exercice qui ne clôt pas au 31/12 ⇒ `INDETERMINABLE` avec son motif.
+- **Q-PO-1236-5 confirmée**, **condition d'exploitation** : publier les jours fériés du Togo **2026 et 2027** dans la
+  console avant le premier cabinet réel (sans liste publiée, seuls les week-ends sont reportés).
+- **Q-PO-1236-6 confirmée** : aucune règle de report hors du Togo.
 
 ## Critères d'acceptation
 
