@@ -134,7 +134,7 @@ boucle locale relie les deux par le `pieceId` (la ligne du brouillard issue d'un
 
 ## Consommateurs (qui envoie la validation)
 
-- **C — `dossier-service`** : à la création du dossier (assistant « nouveau dossier », `ocr-profil`,
+- **C — `dossier-service`** (jumelle : **STORY-1289**) : à la création du dossier (assistant « nouveau dossier », `ocr-profil`,
   `lecture-statuts`) et le panneau `dossier-lecture-statuts` : un envoi par pièce lue (`STATUTS`, `CARTE_CFE`) après
   l'enregistrement du dossier, champs repris seulement.
 - **A — `balance-service` (l'Atelier)**, points d'accroche (demande 3 de A, vérifiés sur `origin/dev` `427e4b0`) :
