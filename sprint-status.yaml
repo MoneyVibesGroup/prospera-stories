@@ -325,7 +325,7 @@ reserved_ranges:
     note: >-
       Fiche écrite avant le code le 2026-12-17, demande de l'utilisateur (but du socle « documents et lots ») ; contrat
       proposé par C, retenu par D, complété par A (noms des champs, jamais bloquant, points d'accroche). Dépend de 1287 ;
-      liens 1274 et 1275 (B). D-1288-1 → 9 ; Q-D-63 → 66, défauts appliqués. Consommateurs : C (dossier-service), A
+      liens 1274 et 1275 (B). D-1288-1 → 11 ; Q-D-63 → 66 tranchées par Fable (PO délégué) le 17/12. Consommateurs : C (dossier-service), A
       (balance-service), D plus tard (brouillard, lot de factures).
   - range: "STORY-1169"
     status: "code"

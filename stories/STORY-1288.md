@@ -1,6 +1,6 @@
 # STORY-1288 : Les corrections des lectures : la donnée d'apprentissage
 
-Status: ready-for-dev — fiche écrite avant le code le 2026-12-17 (demande de l'utilisateur du 17/12) ; lot 10
+Status: ready-for-dev — fiche écrite avant le code le 2026-12-17 (demande de l’utilisateur du 17/12) ; lot 10 ; Q-D-63 → 66 tranchées par Fable (PO délégué) le 17/12
 
 **Demande :** l'utilisateur, 17/12 : chaque correction d'un comptable sur ce que l'OCR a lu devient une donnée
 d'entraînement, enregistrée dès le départ. C'est le but même du socle « documents et lots »
@@ -50,8 +50,16 @@ mesure de bascule de Q-D-59 (Tesseract ou PaddleOCR) sur des corrections réelle
 | `RCCM` (KYC) | `extraction` | `registrationNumber`, `denomination`, `legalForm`, `documentDate` |
 | `CFE` (KYC) | `extraction` | `registrationNumber`, `taxId`, `denomination`, `documentDate` |
 
-  Chaque champ porte dans ce fichier son normaliseur (`date`, `montant`, `texte`, `identifiant`) et une marque
-  `personnel` (Q-D-64 : `dirigeant`, `adresse`, `tiers`, `fournisseur`). **Pas de relevé** : aucun relevé n'est lu par
+  Chaque champ porte dans ce fichier son normaliseur (`date`, `montant`, `texte`, `identifiant`) et sa **nature**
+  (Q-D-64, tranché par Fable (PO délégué), 17/12) :
+  - `personnel` : `dirigeant`, `adresse` — toujours personnels ;
+  - `selon-tiers` : `fournisseur`, `tiers`, `raisonSociale`, `sigle`, `denomination`, `rccm`, `registrationNumber`,
+    `nif`, `taxId`, `nifEmetteur` — personnels **sauf personne morale avérée** (forme juridique connue, hors entreprise
+    individuelle : la dénomination et le RCCM d'une entreprise individuelle sont personnels). **Dans le doute, le champ
+    est personnel** ;
+  - `non-personnel` : montants, dates, numéros de facture, référence, sens, capital, objet social, code NAEMA.
+
+  **Pas de relevé** : aucun relevé n'est lu par
   `document-service` aujourd'hui (voir A, point 3). Un type neuf (facture normalisée et relevé en fichier de l'étape 1,
   champs de l'étape 3 : échéance, lignes) ajoute sa liste dans le même fichier, version montée.
 
@@ -60,6 +68,10 @@ mesure de bascule de Q-D-59 (Tesseract ou PaddleOCR) sur des corrections réelle
 - Le service qui valide n'envoie que **`lectureId`** et la liste **`{ champ, valeurRetenue }`** (chaîne non vide), plus
   `valideePar` (identifiant de l'utilisateur, rien d'autre) et `valideeLe`. **La valeur lue ne transite jamais par les
   écrans** : elle est relue dans `lectures_champs`. Rien n'est falsifiable.
+- Facultatif : `formeJuridiqueTiers` (code de la liste fermée des formes OHADA : `SA`, `SARL`, `SAS`, `SNC`, `SCS`,
+  `GIE`, …, `EI` compris), quand le service qui valide connaît le tiers de la pièce (fiche du tiers, profil du
+  dossier). Pour une lecture `STATUTS`, la valeur retenue de `formeJuridique` en tient lieu. `document-service` en tire
+  `personneMoraleAveree` (forme connue et différente de `EI`) ; absente ⇒ personne physique présumée.
 - L'envoi se fait **côté serveur, après la validation métier**, jamais sur un clic du front. **Un échec de
   l'enregistrement ne fait jamais tomber la validation du comptable** (demande 2 de A).
 - **Voie par défaut : l'événement.** `document.lecture.validee@1`, schéma publié par `document-service`
@@ -74,7 +86,8 @@ mesure de bascule de Q-D-59 (Tesseract ou PaddleOCR) sur des corrections réelle
   - `AJOUTEE` : champ de la liste du type, non lu (une lecture `ECHEC` saisie à la main donne une étiquette complète,
     tout en `AJOUTEE`) ;
   - `NON_RETENU` : champ lu mais absent de l'envoi (le comptable ne l'a pas repris : rien ne dit que la lecture était
-    fausse ; hors taux de modification, Q-D-65).
+    fausse ; compté à part, hors taux de modification, et **jamais une étiquette négative** : Q-D-65, tranché par
+    Fable (PO délégué), 17/12).
   - L'**écart** : distance d'édition en caractères entre valeurs normalisées et longueur de la valeur lue ; pour un
     montant, la différence en valeur. Motif codé (FR-58) : `LECTURE_FAUSSE` (MODIFIEE), `NON_LU` (AJOUTEE).
 
@@ -84,7 +97,11 @@ mesure de bascule de Q-D-59 (Tesseract ou PaddleOCR) sur des corrections réelle
   versions, et par champ `{ champ, statut, ecart }`, **sans aucune valeur**.
 - **Boucle locale (STORY-1274)** : `GET /api/v1/lectures/corrections?depuis=<curseur>&limite=<≤ 500>`, jeton de
   service (agent de l'instance, `prospera-ia-service`), curseur stable, valeurs comprises (elles restent dans le
-  cabinet). Chaque ligne est une paire prédiction / réalité (AD-13) sous une clé stable (`lectureId`, `champ`).
+  cabinet). Chaque ligne est une paire prédiction / réalité (AD-13) sous une clé stable (`lectureId`, `champ`) ; une
+  ligne `NON_RETENU` porte `etiquette: false` (jamais une étiquette négative).
+- **Boucle locale sans consentement** (Q-D-66, tranché par Fable (PO délégué), 17/12), à trois conditions : une
+  mention dans le contrat du cabinet et dans la notice d'information ; des données bornées à l'organisation (AC-8) ;
+  l'effacement avec la pièce (AC-7). Ces mentions sont à écrire avant la mise en service.
 - **Mesure de la qualité par moteur** : `GET /api/v1/lectures/qualite?du&au&typeDocument&moteur` (administrateur du
   cabinet) ; par moteur et version, et par type de pièce : lectures validées, champs lus, taux `MODIFIEE` /
   (`ACCEPTEE` + `MODIFIEE`), taux `AJOUTEE`, distance moyenne rapportée à la longueur (taux d'erreur par caractère
@@ -98,8 +115,16 @@ Les corrections restent dans le cabinet. Pour l'export, 1275 dépose un `lot-exp
 - `QUASI_IDENTIFIANT` (groupes de moins de k = 5 retirés) : `typeDocument`, `champ`, `moteur`, `versionMoteur`,
   `versionExtracteur`, mois de validation (jamais la date exacte) ;
 - `VALEUR` : `statut`, `motif`, `ecart`, `longueurLue`, `confiance`, `page`, zone rapportée à la page (0..1) ;
-  `valeurLue` et `valeurRetenue` (256 caractères au plus) **seulement pour un champ non `personnel`**.
-- **Ni image, ni texte complet de pièce, ni `brut`** ; un champ `personnel` ne sort qu'en statut et écart.
+  `valeurLue` et `valeurRetenue` (256 caractères au plus) **seulement pour un champ `non-personnel`**, ou pour un champ
+  `selon-tiers` d'une personne morale avérée.
+- **Ni image, ni texte complet de pièce, ni `brut`** ; un champ `personnel` (`dirigeant`, `adresse`) ne sort jamais
+  qu'en statut et écart ; un champ `selon-tiers` d'une personne physique ou d'un tiers inconnu non plus (Q-D-64,
+  tranché par Fable (PO délégué), 17/12).
+- **Drapeau d'instance `EXPORT_VALEURS_TIERS`, coupé par défaut** : tant qu'il est coupé, aucun champ `selon-tiers` ne
+  sort en valeur, même d'une personne morale avérée. Il ne s'ouvre qu'après l'avis d'un juriste (voir « À valider par
+  un juriste »).
+- **Retrait du consentement** : il arrête les exports à venir (la route ne rend plus rien pour la finalité retirée). Le
+  sort des lots déjà déposés se traite dans 1275 (B).
 
 ### 5. Le lien avec `ia.proposition.decidee@1`
 
@@ -152,9 +177,18 @@ boucle locale relie les deux par le `pieceId` (la ligne du brouillard issue d'un
 - **AC-6 — Aucune donnée personnelle superflue** : on garde l'identifiant de l'utilisateur (ni nom, ni courriel), ni
   image, ni découpe d'image, ni texte complet de la pièce ; `brut` borné à 256 caractères ; le fait
   `document.lecture.corrigee@1` ne porte aucune valeur.
-- **AC-7 — Conservation** (Q-D-63, Q-D-64) : les valeurs (`valeurLue`, `brut`, `valeurRetenue`) s'effacent à
-  l'échéance (24 mois ; 12 mois pour un champ `personnel`) ; statut, écart, moteur, type et champ restent pour la
-  mesure. La suppression d'une pièce efface ses lectures et corrections. Tâche de purge quotidienne testée.
+- **AC-7 — Conservation et effacement** (Q-D-63 et Q-D-64, tranchés par Fable (PO délégué), 17/12) :
+  - les valeurs des champs `non-personnel` et `selon-tiers` (montants, dates, numéros, NIF, tiers, fournisseur) sont
+    gardées **autant que la pièce** et effacées avec elle : aucune purge à échéance pour elles ;
+  - la purge à échéance ne vise que les champs `personnel` (`dirigeant`, `adresse`) : `valeurLue`, `brut` et
+    `valeurRetenue` effacés après une durée qui est un **paramètre d'instance** (`CORRECTIONS_PERSONNEL_DUREE_MOIS`,
+    12 par défaut) ; statut, écart, moteur, type et champ restent pour la mesure ; tâche de purge quotidienne testée ;
+  - la suppression d'une pièce efface ses lectures et corrections ;
+  - **droit à l'effacement par tiers** : `POST /api/v1/lectures/effacements-tiers` (administrateur du cabinet ;
+    `{ nif }` ou `{ nom }` normalisé) efface les valeurs des champs `personnel` et `selon-tiers` de toutes les lectures
+    du cabinet où ce tiers est lu ou retenu ; statut et écart restent ; l'effacement est tracé (qui, quand, combien),
+    sans recopier la valeur cherchée. Charge raisonnable : un index sur la valeur normalisée des champs `selon-tiers`
+    et une route (D-1288-10).
 - **AC-8 — Lecture pour la boucle locale** : la route `corrections` rend, au curseur, toutes les corrections du
   cabinet du jeton, sans trou ni doublon sur un rejeu ; bornée à l'organisation.
 - **AC-9 — Mesure de la qualité par moteur** : la route `qualite` rend, par moteur et version et par type de pièce,
@@ -178,23 +212,45 @@ boucle locale relie les deux par le `pieceId` (la ligne du brouillard issue d'un
 - **D-1288-8 — Seuil d'affichage de la mesure : 5 lectures** par case (même k que l'export).
 - **D-1288-9 — Profil de A** : un champ retenu est envoyé à chaque lecture de l'extraction dont le type porte ce champ
   (`raisonSociale`, `dateCreation` sur Statuts et CFE) ; chaque lecture reçoit son statut.
+- **D-1288-10 — L'effacement par tiers est dans cette story** (remarque de Fable du 17/12) : la charge reste
+  raisonnable (un index, une route, un test) ; aucune story de suite.
+- **D-1288-11 — La personne morale avérée** se lit sur `formeJuridiqueTiers` envoyé par le service qui valide (ou sur
+  `formeJuridique` retenue des Statuts) ; sans forme connue, le tiers est présumé personne physique.
 
-## Questions au PO (choix par défaut appliqués)
+## Questions au PO — tranchées par Fable (PO délégué), 17/12
 
-- **Q-D-63 — Durée de conservation** des valeurs. **Défaut : 24 mois** après la validation, puis effacement des
-  valeurs (statut et écart gardés) ; effacement immédiat avec la pièce.
-- **Q-D-64 — La valeur lue d'un champ à donnée personnelle** (`dirigeant`, `adresse`, `tiers`, `fournisseur`).
-  **Défaut : gardée sur l'instance, 12 mois seulement, jamais exportée** (ni en clair ni pseudonymisée : seuls statut
-  et écart sortent). La liste des champs `personnel` est elle-même à confirmer (un nom d'établissement individuel
-  contient un nom de personne).
-- **Q-D-65 — `NON_RETENU`** : compté à part, hors taux de modification. **Défaut : oui.**
-- **Q-D-66 — Boucle locale sans consentement** : les corrections servent la boucle locale du cabinet (1274) sans
-  consentement du registre ; seul l'export (1275) l'exige. **Défaut : oui**, au titre de la correction des erreurs du
-  service rendu au cabinet.
+- **Q-D-63 — Durée de conservation** — **modifié**, tranché par Fable (PO délégué), 17/12. Défaut d'origine : 24 mois
+  pour toutes les valeurs. **Choix** : les valeurs des champs non personnels (montants, dates, numéros, NIF de société)
+  sont gardées autant que la pièce et effacées avec elle, plus de purge à 24 mois pour elles ; la purge ne vise que
+  les champs `personnel`, sa durée est un paramètre d'instance (AC-7).
+- **Q-D-64 — Valeur lue d'un champ à donnée personnelle** — **modifié**, tranché par Fable (PO délégué), 17/12.
+  Défaut d'origine : `dirigeant`, `adresse`, `tiers`, `fournisseur` tous personnels, 12 mois, jamais exportés.
+  **Choix** : `dirigeant` et `adresse` restent `personnel` (12 mois sur l'instance, jamais exportés) ; `tiers` et
+  `fournisseur` sortent de la liste fixe, gardés sur l'instance comme les autres valeurs ; à l'export, leur valeur ne
+  sort que si le tiers est une personne morale avérée (forme juridique connue, hors entreprise individuelle), sinon
+  seuls le statut et l'écart sortent ; cette sortie reste coupée par un drapeau (`EXPORT_VALEURS_TIERS`) jusqu'à l'avis
+  d'un juriste. **Remarque intégrée** : la marque dépend de la nature du tiers, pas seulement du nom du champ (la
+  dénomination et le RCCM d'une entreprise individuelle sont personnels) ; dans le doute, le champ est personnel
+  (nature `selon-tiers`, §1).
+- **Q-D-65 — `NON_RETENU`** — **confirmé**, tranché par Fable (PO délégué), 17/12 : compté à part, et ne sert jamais
+  d'étiquette négative (`etiquette: false`, §3).
+- **Q-D-66 — Boucle locale sans consentement** — **confirmé**, tranché par Fable (PO délégué), 17/12, à trois
+  conditions : une mention dans le contrat et dans la notice d'information ; des données bornées à l'organisation ;
+  l'effacement avec la pièce (§3, AC-7, AC-8). Seul l'export (1275) exige le consentement du registre ; son retrait
+  arrête les exports à venir, le sort des lots déjà déposés se traite dans 1275 (B).
+
+## À valider par un juriste avant d'activer l'export
+
+- Les formalités auprès de l'IPDCP (Instance de protection des données à caractère personnel, Togo) pour ce
+  traitement et pour l'export.
+- La qualification de « personne morale » retenue (forme juridique connue, hors entreprise individuelle) et la liste
+  des natures `selon-tiers`.
+- Jusque-là, `EXPORT_VALEURS_TIERS` reste coupé.
 
 ## Preuves attendues
 
-- Tests unitaires : calcul des statuts et de l'écart par normaliseur (dates, montants, texte, identifiants),
+- Tests unitaires : calcul des statuts et de l'écart par normaliseur (dates, montants, texte, identifiants), nature
+  `selon-tiers` (personne morale avérée, `EI`, forme absente), drapeau `EXPORT_VALEURS_TIERS`, effacement par tiers,
   idempotence (même corps, corps différent), refus (inconnu, autre cabinet, champ hors liste), purge, mesure (valeurs
   attendues écrites) ; mutations sur la logique neuve ; `tsc`, lint des fichiers touchés.
 - Test du fichier des champs contre les parseurs ; compatibilité des faits `document.piece.extrait` et
