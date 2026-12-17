@@ -730,6 +730,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     - **Recettes** : `scripts/recette/1068` → `1071` (piles `grp-d`, pilotes Python, mutations).
 
 ## Demandes aux autres groupes
+- **→ B (2026-12-17, STORY-1281, poste 2)** : droits `automatisations:mandat:consulter`, `:mandat:delivrer`,
+  `:mandat:revoquer`, `:interrupteur:basculer`, `:autorite:fixer`, `:execution:demander`, `:portee:portefeuille`
+  (manifeste, catalogue de permissions, rôles du cabinet) ; claim `name` du jeton ; `codes-ia.json` v6
+  (`AUTORITE_INSUFFISANTE`, `MODE_NON_PERMIS_CABINET`, `GRAMMAIRE_FERMEE`) ; référentiel des types d'action ; faits
+  `ia.execution.demandee@1`, `ia.execution.terminee@1`, `action.executee@1`, `action.annulee@1` ; export par `public.ts`
+  d'`ia` de la portée des dossiers (fiche 1281, D-1281-11). Ouverte, non bloquante pour la PR de code.
 
 - **→ C (2026-12-17, STORY-1288) : envoyer la validation des lectures depuis `dossier-service`** (assistant « nouveau
   dossier », `ocr-profil`, `lecture-statuts`, panneau `dossier-lecture-statuts`) : côté serveur, après l'enregistrement
@@ -2136,6 +2142,18 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+- **ANNONCÉ (2026-12-17, STORY-1281, poste 2, avant le code, lot 9) — les agents sous mandat** (fiche
+  `stories/STORY-1281.md`, « Contrat annoncé », D-1281-1 → 14) : `prospera-ia-service`, module `automatisations`,
+  dossier `src/modules/automatisations/agents/`, sous `/api/v1/instance/automatisations/{organisationId}/` :
+  `GET types-action`, `GET|POST mandats` (`201 { delivre: true }` ou `200 { delivre: false, motif }` :
+  `AUTORITE_NON_FIXEE`, `AUTORITE_INSUFFISANTE`, `CUMUL_DEPASSE` ; `422 TYPE_NON_AUTONOMISABLE`),
+  `POST mandats/{id}/revoquer`, `GET interrupteur`, `POST interrupteur/couper|remettre`, `GET autorites`,
+  `PUT autorites/{userId}`, `POST executions` (idempotente ; statut `FAITE | DEMANDEE | REFUSEE | EN_FILE`, motif fermé
+  D-1281-7), `GET executions`, `POST executions/{id}/annuler`. Écritures : `auteurNom` (« Prénom Nom ») dans le corps.
+  Aucun fait Kafka, aucun topic, aucune capacité, aucun fichier d'`ia`. Collections `agents_*` (mémoire sans
+  infrastructure). **→ B** : sept droits `automatisations:*` (manifeste, auth), claim `name`, codes v6, référentiel des
+  types d'action, faits `ia.execution.*` et `action.*`, export de la portée des dossiers par `public.ts`. **→ A** :
+  client généré (FE-192, lot 10) à régénérer depuis `openapi.json` de la PR.
 
 - **ANNONCÉ (2026-12-17, STORY-1288, avant le code, lot 10) — les corrections des lectures** (fiche
   `stories/STORY-1288.md`, « Le contrat ») : `lectureId` et `page` ajoutés, facultatifs, à `document.piece.extrait` et
@@ -2572,6 +2590,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Questions à l'utilisateur ou au PO
+- **Q-1281-1 → Q-1281-4 (2026-12-17, STORY-1281, poste 2) — défauts retenus, à confirmer par le PO** : Q-1281-1 le nom
+  « Prénom Nom » vient du BFF (`auteurNom`), le jeton ne le porte pas (sinon claim `name`, → B) ; Q-1281-2 un mandat peut
+  couvrir « tous les dossiers » ; Q-1281-3 plafond sur le mois civil ; Q-1281-4 un message à une personne n'est jamais
+  délégable (D-192-5), à rouvrir avec un juriste. Fiche `stories/STORY-1281.md`.
 
 - **Q-D-63 → Q-D-66 (2026-12-17, STORY-1288) — TRANCHÉES par Fable (PO délégué) le 17/12, appliquées dans la fiche** :
   Q-D-63 **modifié** (valeurs non personnelles gardées autant que la pièce, purge des seuls champs `personnel`, durée en
