@@ -107,7 +107,7 @@
   - 18 — D-1128-11 : geste de l'utilisateur, PROVISOIRE. 19 — D-1103-1 : CONFIRME, close. 20 — D-960-10 : CONFIRME.
     21 — D-960-12 : CONFIRME. 22 — D-973-2, 5, 6 : CONFIRME. 23 — D-974-8 : CONFIRME jusqu'au rejeu du dossier d'installation.
   - 24 — passation d'auth « sans rôle métier » : CHANGE, c'est STORY-1278 (lot 10, n° 12). 25 — réglages GitHub : geste de
-    l'utilisateur, PROVISOIRE. 26 — D-1142-8 : CHANGE, ligne « → C » (16/12) dans « Demandes ».
+    l'utilisateur, PROVISOIRE. 26 — D-1142-8 : CHANGE, ligne « → C » (16/12) dans « Demandes » ; **annulé le 17/12**, le texte (p. 1049, p. 265) contredit le changement : 2393 reste en `AL`, 687 hors du plan.
   - **Arbitrages du PO du 17/12 (Fable, second lot)** : 15 points, texte dans `coordination/arbitrages-po-groupe-B-2026-12-17.md`
     (écartés comme techniques : D-1248-3 ; D-ak-2 sur le fond).
     - 1 — D-1247-3 : CONFIRME ; pour une affirmation légale, mention « réponse non sourcée », jamais le texte (aussi 1249 et 1272).
@@ -581,6 +581,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   de correspondance du texte le confirme (Fable les cite de mémoire : C vérifie sur la page de l'Acte avant de publier) ; 687
   reste « hors texte » et en `RN` ; la liasse déjà produite (`@2.4`, `@2.5`) ne bouge pas. Voir
   `coordination/arbitrages-po-groupe-B-2026-12-16.md`, point 26. (Remplace la ligne « décision attendue » du 01/12.)
+  — ✅ **CLOSE le 17/12, sans publication** (réponse de C, acceptée par B). Le texte qu'invoque l'arbitrage le contredit, et
+  l'arbitrage citait les comptes de mémoire :
+  - le tableau de correspondance du SYSCOHADA révisé range 2392 et 2393 en `AL`, avec 234, 235 et 238 (p. 1049, D-1227-1) ;
+  - la classe 68 ne porte que 681, et `RN` = 697 seul (p. 265) : 687 est sorti du plan depuis la 2.5 (D-1227-4, accepté par
+    B en D-1227-7).
+
+  Le texte primant, 2393 reste en `AL` et 687 hors du plan : aucune @2.6 ni @2.7 pour ce point. Un 687 importé bloque la
+  liasse au contrôle `COMPTES_NON_AFFECTES`, et le cabinet le reclasse (697, à faire valider par l'expert). Le point 26 de
+  l'arbitrage du 16/12 est donc annulé.
 - **→ C (2026-11-27, STORY-1131) : information** — D-979-47 est réglé côté catalogue (`fiscalite:*` effectif quand
   `declarations` ou `fiscalite` est ouvert) ; votre alignement du manifeste `declarations` reste à votre prochaine version,
   puis B le recopie. La partie A appelle vos routes d'export C13 sous le jeton du moteur (forme inchangée). Message envoyé.
