@@ -1,6 +1,6 @@
 # STORY-1254 : Le bilan en langage clair, sourcé — chaque phrase reliée à son poste, son montant, son état, son exercice
 
-Status: in-progress (2026-12-17) — **poste 2** (règle §1.11) ; lot 9 de B, n° 11 (`coordination/PLAN-LOT-9-2026-12-08.md`
+Status: code (2026-12-17) — **poste 2** (règle §1.11) ; lot 9 de B, n° 11 (`coordination/PLAN-LOT-9-2026-12-08.md`
 §4.2, ligne 11). Sera marquée `code` (PR non fusionnée, base `dev`) et intégrée par le poste 1 **après 1248**.
 
 **Épic :** EPIC-251 (« prévoir, rédiger, expliquer » : règles N0 des capacités du cabinet) · FR-107 (l'IA ne calcule aucun
@@ -156,3 +156,11 @@ lecture de la liasse (l'appelant) ; tout conseil ou verdict.
 
 La PR de code est sur `dev`, en `code`, **non fusionnée** : à rebaser sur `dev` après 1248 (garde `IA_NOT_ENTITLED`). Le module est
 inerte tant que le catalogue ne l'inscrit pas.
+
+## Livraison (poste 2, 17/12)
+
+- **PR** : prospera-ia-service **#13** (`MNV-1254`, tête `18328ca`, base `dev`, **non fusionnée**, à fusionner après 1248). Fiche, gabarits et annonce : stories #1542.
+- **Prouvé sans Docker** : eslint 0, tsc 0, build (gabarits dans `dist/`), jest complet 19 suites, 385 verts / 69 sautés (dont 58 de 1254) ; **mutations 16/16 tuées** (phrase au nombre non sourcé produite, montant recalculé, verdict inventé, évolution inversée / tronquée / sur base nulle, seuil de stabilité, mention absente, liasse non validée rédigée, effet d'envoi, sourçage affirmé sans phrase, unité ignorée, résultat nul dit bénéfice, devise sans gabarit, gabarit à chiffre accepté, montant négatif sans signe) ; la capacité passe par le port (proposition conforme, `redaction` conforme au schéma, `NON_SOURCEE` sans phrase).
+- **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `ModuleBilanClair`), `test/mongo`, `test/pile`, suites Kafka (Node 24), lecture d'une vraie liasse validée (champs `montantN` / `netN` de `…/versions/{n}/contenu`), inscription de `ficheBilanEnLangageClair(service)` et ligne `bilan/langage-clair@1` (module `bilan`) au pack cabinet après 1248, clause C11 du manifeste `bilan` (C), rebase sur `dev`.
+- **Écarts** : SYCEBNL non couvert (`REFERENTIEL_NON_COUVERT`, Q-PO-1254-2) ; le résultat se lit au passif `CJ` (D-1254-5) ; les phrases sans leur poste sont omises avec leur raison.
+- **→ A (FE-182)** : lire `contenu.phrases[]` (`texte`, `sources[]`, `chiffres[]`), `contenu.redaction.mention` (toujours là), `omises[]`, `indisponibles[]` (`LIASSE_NON_VALIDEE`) ; types générés depuis l'OpenAPI du port.
