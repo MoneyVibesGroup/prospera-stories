@@ -270,8 +270,21 @@ exercices/{exerciceId}/imputations-proposees` :
 - Ajouts depuis le contrat, au fil de B : `RIEN_A_PROPOSER` lu comme « source suivante », `CAPACITE_NON_DECLAREE`,
   `IA_NOT_ENTITLED`, `NON_INSTALLE`, `NON_SOURCEE` lus sans exception (INDISPONIBLE ou état), `dossierId` envoyé (v5).
 - ia-service #8 : lexique N0 de 17 entrées (D-1279-10), 29 tests ; capacité ouverte par 1248 (`CAPACITES_METIER`).
-- Reste hors de cette fusion : N0 « rien à proposer » côté ia (`rienAProposer`, PR relue par B) ; preuve « langage »
-  (vrai modèle, `essai/redaction@1`) dans la fenêtre mémoire commune avec 1280 (D-1279-16).
+- Hors de la fusion compta, faits ensuite : N0 « rien à proposer » côté ia (`rienAProposer`, ia #17, `dev` `99e3e02`) ;
+  preuve « langage » ci-dessous (D-1279-16).
+
+### Preuve « langage » avec un vrai modèle (2026-12-18)
+
+- Modèle : `ai/qwen3:4b-instruct-2507-q4_K_M` (instruct, sans « thinking »), servi par **Docker Model Runner**
+  (llama.cpp, CPU, sur l'hôte, port 7777, API compatible OpenAI). `ia-en-ligne` le joint par
+  `http://host.docker.internal:7777/engines/v1`, admis par `LLM_HOTES_INTERNES` (D-1268-3) ; sans cette liste,
+  le démarrage est refusé (`FOURNISSEUR_HORS_PROFIL`), comme attendu.
+- Testé : comptabilité `dev` `9404242`, ia `dev` `99e3e02`, `test/socle/ia-reelle` avec `IA_LANGAGE_REEL` : **6/6**.
+- Temps : chauffe 49,8 s (un premier appel à froid a dépassé 4 min plus tôt ; la chauffe admet 300 s) ; puis
+  `essai/redaction@1` en 13,7 s, `origine` LANGAGE, `provenance.versionLangage` = le modèle ; un libellé hors lexique
+  rend `RIEN_A_PROPOSER` (« aucune entrée du lexique »), sans proposition inventée.
+- Fiabilité : sans RAG, ce modèle a défini le compte 6052 comme « frais de transport » (faux). C'est ce que les
+  garde-fous arrêtent : sources exigées, refus `NON_SOURCEE`, choix fermé dans le plan du dossier, décision humaine.
 
 ## Nommé pour plus tard
 
