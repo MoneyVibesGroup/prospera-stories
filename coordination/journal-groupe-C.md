@@ -11,7 +11,8 @@
   (« ⚠ Contrats ») ; Q-PO-1237-1 → 4 (défauts appliqués) ; → A (FE-180, porté par C). Débloque FE-180 (liasse), 1238.
   **Correctif du 17/12** (Fable : Q1, Q2 et Q4 confirmées, Q3 changée) : reprise `projet.cumulsDebut`, gel refusé pour
   `CUMULS_A_COMPLETER` et `N1_ROUVERTE`, bilan-service #233 (`dev` `7c1a31d`). La réserve de Q1 est notée dans
-  STORY-1262, et FE-180 est complétée (« ⚠ Contrats »).
+  STORY-1262, et FE-180 est complétée (« ⚠ Contrats »). **Correctif du 18/12 (FE-180)** : la reprise ne saisit que
+  les lignes de flux de détail, les totaux se calculent, et le gel n'exige plus de total (bilan-service #235 ; « ⚠ Contrats »).
 - 🖥 **STORY-1285 — code : cabinet PR #16** (base `MNV-1240`, empilée sur #15, à intégrer par le poste 1 après #15) : la lettre
   adaptée pour un client, `prospera-cabinet-service` (module `missions`). Prouvé sans Docker : lint, `tsc`, build, 46 suites /
   581 tests verts, 9 mutations rouges. **Reste à prouver sur le poste 1** : `docker compose up` (câblage Nest), e2e MongoDB
@@ -1032,6 +1033,13 @@ seulement.
   `complements.projet`) ; `POST …/valider` refuse en 422 `LIASSE_NON_VALIDABLE` un projet à `H` vide
   (`RECONCILIATION_A_COMPLETER`) ou sans N-1 ni attestation (`PREMIER_EXERCICE_NON_ATTESTE`). **→ A (FE-180)** : saisie
   de `H` et case « premier exercice du projet » dans l'onglet de la liasse.
+- **2026-12-18, STORY-1237, correctif du 18/12 (FE-180) — `bilan-service`, annoncé AVANT la fusion (bilan #235).**
+  Reprise des cumuls (`projet.cumulsDebut`) : **seules les lignes de flux de détail** (`cumulable` et `type: detail`) se
+  saisissent ; le cumul de début d'un total (`GR`, `GS`, `GT`, `GU`, `GV`) se calcule à partir de ses composantes. Un
+  total dans `PUT …/complements` est refusé en 422 `COMPLEMENT_NON_COMPLETABLE` (ignoré dans une saisie enregistrée
+  avant). `CUMULS_A_COMPLETER` ne nomme plus que des lignes de détail. Liasse N-1 figée : inchangé. `openapi.json` :
+  trois descriptions, aucun schéma. **→ A (FE-180, porté par C)** : ne saisir que les lignes de détail ; recopie de
+  `bilan.json` inutile. Fiche : `stories/STORY-1237.md`, section « Correctif du 18/12 (FE-180) ».
 - **2026-12-16, STORY-1239 (lot 9 n° 17, EPIC-286, P8, R6, poste 2) — `balance-service` et `bilan-service`, annoncé AVANT le code.**
   **balance-service : aucune route, aucun DTO, aucun fait.** Seul changement visible : `GET …/profil-societe/completude` ne
   compte plus `codeNaema` parmi les champs optionnels (un profil sans code est `complet`, `champsManquants` ne le nomme plus) ;
