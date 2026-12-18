@@ -577,7 +577,8 @@ reserved_ranges:
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-17 par le poste 2, codée sans Docker, rendue en `code`
       (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
-      Fiche à écrire juste avant le code.
+      Fiche écrite le 2026-12-18 (stories/STORY-1273.md, barème referentiels/bareme-sante-dossier-togo.json), annonce « ⚠ Contrats » faite ;
+      code ensuite.
   - range: "STORY-1279"
     status: "done"
     owner: "Groupe D, lot 9, n° 9 (EPIC-117, 8 pts) — l'imputation proposée : compte, TVA et axe proposés à chaque ligne du brouillard, provenance (Règle, IA, article cité), jamais validée seule ; décision humaine publiée par ia.proposition.decidee@1 (prospera-comptabilite-service, passation limitée de B, dossier src/propositions ; capacité comptabilite/imputation@1 dans prospera-ia-service, prêt de B)"

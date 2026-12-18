@@ -5,7 +5,7 @@
 
 ## État
 
-- 🖥 **poste 2 : STORY-1273 réservée (17/12), codée après 1286** : le score de santé du dossier client : note expliquée, variables fermées, jamais bloquant (EPIC-249), `prospera-ia-service (module propre)`.
+- 🖥 **poste 2 : STORY-1273 en cours (18/12), fiche écrite** : le score de santé du dossier client : note expliquée, variables fermées, jamais bloquant (EPIC-249), `prospera-ia-service (module propre)`.
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
   reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1254 — **code** : ia PR #13 (base `dev`, tête 18328ca, NON fusionnée), à intégrer par le poste 1 **après 1248**. Le bilan en langage clair, sourcé : `bilan/langage-clair@1`, phrases par gabarit reliées à leur poste, montant, exercice et version du jeu d'états, sans modèle de langage (EPIC-251, P3). Reste à prouver ici : `docker compose up` (câblage de `ModuleBilanClair`), `test/mongo`, `test/pile`, suites Kafka, lecture d'une vraie liasse validée, inscription au catalogue et ligne `bilan/langage-clair@1` au pack cabinet (1248), clause C11 du manifeste `bilan` (C), rebase. Suivi : `coordination/journal-poste-2.md`.
@@ -1107,6 +1107,19 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   **→ A (FE-182)** : afficher `phrases[]` avec leurs `sources`, et `contenu.redaction.mention` près du texte ; `LIASSE_NON_VALIDEE` ⇒ variante « liasse non validée ».
   PR de code sur `dev`, en `code`. Fiche : `stories/STORY-1254.md`.
 
+- **2026-12-18, STORY-1273 (poste 2) : le score de santé du dossier client, AUCUN contrat de plateforme, aucune route, aucun fait, aucun manifeste, aucun code.**
+  `prospera-ia-service`, module propre `src/modules/ia/sante-dossier/` (`ServiceSanteDossier`, `ModuleSanteDossier`, fiche fabriquée `ficheSanteDuDossier()`) ;
+  barème daté `referentiels/bareme-sante-dossier-togo.json` (prospera-stories, `sante-dossier@0`, amorce « à relire par un expert-comptable »), copié à l'octet dans
+  `src/vendor/sante-dossier/` (`ORIGINE.json`). Capacité **`dossier/sante@1`**, famille `score-tiers`, `REGLE`, `ANALYSE`, N0, `NON_ENGAGEANT`, `effets: []`, par le port
+  unique ; **non inscrite** (`capacitesServies`, `capacites/**` et les packs intacts). Entrée : `dossier` (`id`, `nature`, `ancienneteMois`) et `variables` à **clés fermées**
+  (`depots`, `pieces`, `treso`, `creances`, `rappro`, chacune `{ total, enDefaut }` | `{ verdict }` | `{ comptes, moisDeRetard }`, absente = donnée manquante) ; toute autre clé ⇒
+  aucune note (`ENTREE_HORS_LISTE`). Sortie : `note` (`valeur` sur 100, `evaluees`, points gagnés / perdus / possibles), `variables[]` (toujours les cinq : `points`, `max`,
+  `perdus`, `palier`, `valeur`, `raison`, `source`, ou `NON_EVALUEE` + motif : **jamais un zéro inventé**), `versionBareme`, `portee: "INFORMATION"`. Sans note (hors champ,
+  moins de 12 mois, moins de 3 variables évaluées…) : `rienAProposer(motif)` ⇒ état `RIEN_A_PROPOSER`. Jamais bloquant : aucun refus, blocage ni prix n'en dépend.
+  **⚠ Commun** : `ia.module.ts` ne reçoit que l'import de `ModuleSanteDossier` (une ligne). **→ B (1248)** : après la fusion, ajouter au pack cabinet la ligne `dossier/sante@1`
+  (module consommateur proposé `comptabilite`, `EN_SERVICE`) et inscrire la fiche ; clause C11 du manifeste du module consommateur (C). **→ A (FE-182)** : afficher la note, les
+  cinq variables avec leurs points et leur raison, « non évaluée » avec son motif, et `RIEN_A_PROPOSER` + `motif` pour un dossier sans score. Fiche : `stories/STORY-1273.md`.
+
 
 - **2026-12-17, reprise de STORY-1249, 1276, 1277 par le poste 1 : `contrats-ia-v6`, pack cabinet 2026.2 (prospera-plateforme #64).**
   Deux lignes au pack cabinet : `fiscal/controle-fiscal@1` et `fiscal/optimisation-fiscale@1`, module consommateur **`declarations`** (le module fiscal du
@@ -1162,6 +1175,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 - **[OUVERTE, 17/12, STORY-1254 (poste 2)] Q-PO-1254-1 : qui relit les gabarits du bilan en langage clair ?** Défaut : un expert-comptable (le fichier reste une amorce).
   **Q-PO-1254-2** : SYCEBNL (postes de l'état de gestion) ? Défaut : pas de texte (`REFERENTIEL_NON_COUVERT`) tant que le fichier ne les porte pas. **Q-PO-1254-3** : le texte se joint-il au
   dossier pour la banque (1241) ? Défaut : oui, par un geste de l'écran après le visa. **Q-PO-1254-4** : montants en « millions » ? Défaut : non, montants exacts. Détail : `stories/STORY-1254.md`.
+
+- **[OUVERTE, 18/12, STORY-1273 (poste 2)] Q-PO-1273-1 : le score de santé d'un dossier est-il un « score sur une personne » qui exige la revue juridique de 1247 ?** Défaut : non (le sujet est un dossier, les cinq variables sont des faits de tenue, aucune ne porte sur le dirigeant ; bascule = `touchePersonne: true` + revue datée).
+  **Q-PO-1273-2** : qui relit le barème (poids égaux, seuils, minimum de trois variables) ? Défaut : un expert-comptable, le fichier reste une amorce. **Q-PO-1273-3** : le score se montre-t-il un jour au dirigeant ? Défaut : non (D-182-6). **Q-PO-1273-4** : poids égaux (20 points chacune) ? Défaut : oui. Détail : `stories/STORY-1273.md`.
 
 - **[OUVERTE, 16/12, demande « ak »] Faire valider par un juriste que la signature du registre des donateurs par le cabinet, sur
   mandat du représentant légal, satisfait l'art. 17 du SYCEBNL.** Choix retenu par défaut : le cabinet signe (`CAB_ASSOCIE`),
