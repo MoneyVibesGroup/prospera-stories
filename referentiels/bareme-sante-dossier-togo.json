@@ -1,0 +1,135 @@
+{
+  "_meta": {
+    "artefact": "bareme-sante-dossier-togo",
+    "bareme": "sante-dossier",
+    "generation": 0,
+    "version": "2026-12-18",
+    "pays": "TG",
+    "statut": "AMORCE — à relire par un expert-comptable (STORY-1273, Q-PO-1273-2)",
+    "avertissement": "Une information, pas un verdict : le score ne bloque rien, ne refuse rien et ne fixe aucun prix, honoraires compris. Cinq variables, toujours les mêmes ; aucune ne porte sur la personne du dirigeant.",
+    "source": "FE-182 (paquet 2, maquette validée le 16/12/2026) : cinq variables, vingt points chacune ; FR-93 à FR-95 de l'IA commune (note expliquée, liste fermée de variables, information seule) ; verdicts de la trésorerie à 13 semaines de STORY-1252 (sain, à surveiller, fragile).",
+    "modeEmploi": "Le barème est une donnée versionnée : changer un palier ou un poids, c'est publier une autre version de ce fichier (la version est dite dans chaque note). Une variable se mesure de trois façons : PART (une part en défaut sur un total, en pour cent entier, comparée à des paliers croissants), CATEGORIE (un mot parmi une liste fermée) ou RETARD (un nombre de mois). Aucun texte de raison ne contient de chiffre : un nombre vient de l'entrée de l'appelant ou du calcul entier de la règle (pour cent arrondi par défaut), jamais de ce fichier. La note est le total des points des variables évaluées, ramené à cent ; une variable sans donnée n'est pas évaluée (jamais zéro). En dessous du minimum de variables évaluées, il n'y a pas de note."
+  },
+  "note": { "sur": 100, "minimumEvaluees": 3 },
+  "champ": {
+    "ancienneteMinMois": 12,
+    "natures": ["ENTREPRISE", "SFD", "ASSOCIATION"],
+    "naturesCouvertes": ["ENTREPRISE"]
+  },
+  "variables": [
+    {
+      "code": "depots",
+      "ordre": 1,
+      "libelle": "Dépôts et paiements à l'heure (12 derniers mois)",
+      "poids": 20,
+      "mesure": "PART",
+      "champs": ["total", "enDefaut"],
+      "source": {
+        "service": "fiscal-service",
+        "objet": "échéances de dépôt et de paiement du dossier, douze derniers mois",
+        "detail": "total = échéances échues ; enDefaut = déposées ou payées en retard, rejetées ou non faites"
+      },
+      "paliers": [
+        { "code": "AUCUN", "jusquaPourcent": 0, "points": 20, "raison": "Aucune des {total} échéances n'est en retard, rejetée ou non faite." },
+        { "code": "FAIBLE", "jusquaPourcent": 10, "points": 16, "raison": "{enDefaut} échéance(s) sur {total} en retard, rejetée(s) ou non faite(s), soit {pourcent} % au plus." },
+        { "code": "MOYEN", "jusquaPourcent": 25, "points": 12, "raison": "{enDefaut} échéance(s) sur {total} en retard, rejetée(s) ou non faite(s), soit {pourcent} % au plus." },
+        { "code": "ELEVE", "jusquaPourcent": 50, "points": 6, "raison": "{enDefaut} échéance(s) sur {total} en retard, rejetée(s) ou non faite(s), soit {pourcent} % au plus." },
+        { "code": "TRES_ELEVE", "jusquaPourcent": 100, "points": 0, "raison": "{enDefaut} échéance(s) sur {total} en retard, rejetée(s) ou non faite(s), plus de la moitié." }
+      ]
+    },
+    {
+      "code": "pieces",
+      "ordre": 2,
+      "libelle": "Pièces reçues avant la clôture du mois",
+      "poids": 20,
+      "mesure": "PART",
+      "champs": ["total", "enDefaut"],
+      "source": {
+        "service": "document-service",
+        "objet": "date de réception des pièces du dossier, par mois, douze derniers mois",
+        "detail": "total = mois observés ; enDefaut = mois dont les pièces sont arrivées après la clôture"
+      },
+      "paliers": [
+        { "code": "AUCUN", "jusquaPourcent": 0, "points": 20, "raison": "Les pièces des {total} mois observés sont arrivées avant la clôture." },
+        { "code": "FAIBLE", "jusquaPourcent": 17, "points": 16, "raison": "{enDefaut} mois sur {total} avec des pièces arrivées après la clôture." },
+        { "code": "MOYEN", "jusquaPourcent": 25, "points": 14, "raison": "{enDefaut} mois sur {total} avec des pièces arrivées après la clôture." },
+        { "code": "ELEVE", "jusquaPourcent": 34, "points": 12, "raison": "{enDefaut} mois sur {total} avec des pièces arrivées après la clôture." },
+        { "code": "TRES_ELEVE", "jusquaPourcent": 42, "points": 10, "raison": "{enDefaut} mois sur {total} avec des pièces arrivées après la clôture." },
+        { "code": "CRITIQUE", "jusquaPourcent": 100, "points": 4, "raison": "{enDefaut} mois sur {total} avec des pièces arrivées après la clôture." }
+      ]
+    },
+    {
+      "code": "treso",
+      "ordre": 3,
+      "libelle": "Trésorerie prévue à 13 semaines",
+      "poids": 20,
+      "mesure": "CATEGORIE",
+      "champs": ["verdict"],
+      "source": {
+        "service": "prospera-ia-service",
+        "objet": "verdict de la prévision de trésorerie à 13 semaines (STORY-1252), tel que servi",
+        "detail": "verdict = SAIN, A_SURVEILLER ou FRAGILE ; la règle du verdict est celle de 1252, jamais recalculée ici"
+      },
+      "paliers": [
+        { "code": "SAIN", "valeur": "SAIN", "points": 20, "raison": "La prévision à treize semaines est saine : la trésorerie ne passe pas sous zéro." },
+        { "code": "A_SURVEILLER", "valeur": "A_SURVEILLER", "points": 12, "raison": "La prévision à treize semaines est à surveiller." },
+        { "code": "FRAGILE", "valeur": "FRAGILE", "points": 0, "raison": "La prévision à treize semaines est fragile." }
+      ]
+    },
+    {
+      "code": "creances",
+      "ordre": 4,
+      "libelle": "Créances clients de plus de 90 jours",
+      "poids": 20,
+      "mesure": "PART",
+      "champs": ["total", "enDefaut"],
+      "source": {
+        "service": "comptabilite-service",
+        "objet": "lignes ouvertes des comptes clients (411), par ancienneté de la pièce",
+        "detail": "total = montant ouvert des créances clients, en francs ; enDefaut = part ouverte depuis plus de quatre-vingt-dix jours"
+      },
+      "paliers": [
+        { "code": "AUCUN", "jusquaPourcent": 0, "points": 20, "raison": "Aucune créance client ouverte depuis plus de quatre-vingt-dix jours sur {total} francs ouverts." },
+        { "code": "FAIBLE", "jusquaPourcent": 5, "points": 16, "raison": "{enDefaut} francs sur {total} ouverts depuis plus de quatre-vingt-dix jours, soit {pourcent} % au plus." },
+        { "code": "MOYEN", "jusquaPourcent": 10, "points": 14, "raison": "{enDefaut} francs sur {total} ouverts depuis plus de quatre-vingt-dix jours, soit {pourcent} % au plus." },
+        { "code": "ELEVE", "jusquaPourcent": 20, "points": 10, "raison": "{enDefaut} francs sur {total} ouverts depuis plus de quatre-vingt-dix jours, soit {pourcent} % au plus." },
+        { "code": "TRES_ELEVE", "jusquaPourcent": 35, "points": 4, "raison": "{enDefaut} francs sur {total} ouverts depuis plus de quatre-vingt-dix jours, soit {pourcent} % au plus." },
+        { "code": "CRITIQUE", "jusquaPourcent": 100, "points": 0, "raison": "{enDefaut} francs sur {total} ouverts depuis plus de quatre-vingt-dix jours, plus du tiers." }
+      ]
+    },
+    {
+      "code": "rappro",
+      "ordre": 5,
+      "libelle": "Rapprochement bancaire à jour",
+      "poids": 20,
+      "mesure": "RETARD",
+      "champs": ["comptes", "moisDeRetard"],
+      "source": {
+        "service": "comptabilite-service",
+        "objet": "dernier mois rapproché de chaque compte bancaire du dossier",
+        "detail": "comptes = comptes bancaires suivis ; moisDeRetard = retard du compte le plus en retard, en mois entiers"
+      },
+      "paliers": [
+        { "code": "A_JOUR", "jusquaMois": 0, "points": 20, "raison": "Les {comptes} compte(s) bancaire(s) sont rapprochés à jour." },
+        { "code": "RETARD_1", "jusquaMois": 1, "points": 15, "raison": "Le compte le plus en retard l'est d'un mois, sur {comptes} compte(s)." },
+        { "code": "RETARD_2", "jusquaMois": 2, "points": 10, "raison": "Le compte le plus en retard l'est de {moisDeRetard} mois, sur {comptes} compte(s)." },
+        { "code": "RETARD_3", "jusquaMois": 3, "points": 5, "raison": "Le compte le plus en retard l'est de {moisDeRetard} mois, sur {comptes} compte(s)." },
+        { "code": "RETARD_LONG", "jusquaMois": null, "points": 0, "raison": "Le compte le plus en retard l'est de {moisDeRetard} mois, sur {comptes} compte(s)." }
+      ]
+    }
+  ],
+  "nonEvaluee": {
+    "DONNEE_ABSENTE": "La donnée n'a pas été fournie : la variable n'est pas évaluée.",
+    "SANS_OBSERVATION": "Rien à observer sur la période (total nul) : la variable n'est pas évaluée.",
+    "ENTREE_INCOHERENTE": "Les chiffres fournis sont incohérents : la variable n'est pas évaluée.",
+    "VALEUR_INCONNUE": "La valeur fournie n'est pas de celles que le barème connaît : la variable n'est pas évaluée."
+  },
+  "sansScore": {
+    "ENTREE_HORS_LISTE": "L'entrée porte un champ ou une variable hors de la liste fermée : aucune note n'est calculée.",
+    "NATURE_INCONNUE": "La nature du dossier n'est pas fournie ou n'est pas connue : aucune note n'est calculée.",
+    "HORS_CHAMP": "Cette nature de dossier est hors du champ de ce score.",
+    "ANCIENNETE_INCONNUE": "L'ancienneté du dossier n'est pas fournie : aucune note n'est calculée.",
+    "HISTORIQUE_INSUFFISANT": "Moins de douze mois d'historique : la note se calcule après le premier exercice.",
+    "DONNEES_INSUFFISANTES": "Trop peu de variables sont évaluées pour donner une note honnête."
+  }
+}
