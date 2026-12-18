@@ -192,3 +192,23 @@ CI GitHub) » sur la PR.
     4 104 tests ; `openapi.json` additif.
 - **Hors 1237, inchangé** : exécution budgétaire (1262), états par bailleur (1263), contributions en nature (1264) ;
   le statut `ESTIME` de `FA`, `FC`, `FD` vient du lot bilan en parallèle (Q-PO-1234-3 changée) et s'imprime déjà.
+
+## Correctif du 18/12 (FE-180)
+
+- **Défaut constaté par FE-180** (PR front #111) : après une reprise (balance N-1, aucune liasse N-1 figée), le gel
+  exigeait aussi le cumul de début des **totaux** cumulables (`GR`, `GS`, `GT`, `GU`, `GV`), que l'écran ne demande pas :
+  le gel était impossible après une reprise.
+- **Règle** : seules les lignes de flux **de détail** (`cumulable` et `type: detail`) se saisissent. Le cumul de début
+  d'un total se **calcule** à partir de ses composantes, comme son montant N ; `cumulFin` = début + N. Il reste `null`
+  tant qu'une de ses composantes l'est.
+- **Un total saisi** : refusé en 422 `COMPLEMENT_NON_COMPLETABLE` par `PUT …/complements` (même voie qu'une ligne de
+  trésorerie : le contrat refusait déjà toute ligne qui ne se reprend pas) ; dans une saisie enregistrée avant ce
+  correctif, il est ignoré (le calcul l'emporte).
+- **Gel** : `CUMULS_A_COMPLETER` ne nomme que les lignes de flux de détail sans cumul de début ; un total n'est jamais
+  nommé. Les cumuls repris d'une liasse N-1 figée sont inchangés (totaux compris, lus sur `cumulFin` N-1).
+- **Code** : bilan-service #235 — `avecCumulsSaisis` (reçoit la définition du tableau), `obstaclesAuGelDuProjet`,
+  `exigerSaisiesDeProjet`, descriptions des DTO. `openapi.json` : trois descriptions, aucun schéma changé (FE-180 n'a pas
+  à recopier `bilan.json`). Repository inchangé.
+- **Tests** : reprise des seules lignes de flux (fonction pure et moteur réel) → `GR` … `GV` calculés, gel sans obstacle ;
+  un total saisi ignoré, une composante manquante laisse son total vide ; obstacles limités aux lignes de détail ; 422
+  sur un total ; N-1 figée inchangée.
