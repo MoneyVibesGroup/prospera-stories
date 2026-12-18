@@ -4,6 +4,13 @@
 
 ## État
 
+- **FE-180 (lot 9, 8 pts) — DONE le 18/12** : SYCEBNL à l'écran, frontend-expert-comptable #111 (`dev` `149bfe7`).
+  Fiche `frontend-stories/FE-180.md` (done), preuves locales sur `9f0a12b`, captures v2 validées.
+  Les éléments neufs restent à porter au prototype. Points ouverts, hors FE-180 :
+  - **Ouvert (C, écrans Bilan)** : la carte « Dossier : … » de Bilan s'écrase en colonne étroite à 360 px.
+  - **Ouvert (→ A, FE-077, commit `afc6142`, PR front de FE-077)** : la coque déborde à 360 px (avatar, étapes
+    d'activation).
+  - **Ouvert (C, Validation)** : la modale de validation écrit « XOF » quand les états écrivent « F ».
 - **STORY-1237 (lot 9 n° 15, EPIC-285, 5 pts) — DONE le 17/12** : la liasse SYCEBNL figée et versionnée, exportée
   en PDF et XLSX (gel commun, paquet d'états scellé `etatsEbnl`, cumuls du tableau emplois-ressources repris de la N-1
   figée, sections SYCEBNL de l'export) ; choix de Fable appliqués (premier exercice attesté, `H` saisi, gel refusé sans
