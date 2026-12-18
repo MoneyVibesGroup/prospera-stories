@@ -206,9 +206,11 @@ CI GitHub) » sur la PR.
   correctif, il est ignoré (le calcul l'emporte).
 - **Gel** : `CUMULS_A_COMPLETER` ne nomme que les lignes de flux de détail sans cumul de début ; un total n'est jamais
   nommé. Les cumuls repris d'une liasse N-1 figée sont inchangés (totaux compris, lus sur `cumulFin` N-1).
-- **Code** : bilan-service #235 — `avecCumulsSaisis` (reçoit la définition du tableau), `obstaclesAuGelDuProjet`,
+- **Code** : bilan-service #235, `dev` `30fe7d8` — `avecCumulsSaisis` (reçoit la définition du tableau), `obstaclesAuGelDuProjet`,
   `exigerSaisiesDeProjet`, descriptions des DTO. `openapi.json` : trois descriptions, aucun schéma changé (FE-180 n'a pas
   à recopier `bilan.json`). Repository inchangé.
 - **Tests** : reprise des seules lignes de flux (fonction pure et moteur réel) → `GR` … `GV` calculés, gel sans obstacle ;
   un total saisi ignoré, une composante manquante laisse son total vide ; obstacles limités aux lignes de détail ; 422
   sur un total ; N-1 figée inchangée.
+- **Preuves locales (sans CI GitHub)** sur `bbed509` : lint plein 0, tsc 0, build 0, unitaires 435 suites / 15 840 tests,
+  e2e 54 suites / 4 104 tests ; MongoDB non rejoué (aucun repository touché).
