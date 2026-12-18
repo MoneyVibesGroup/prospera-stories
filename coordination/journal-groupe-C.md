@@ -17,9 +17,12 @@
   581 tests verts, 9 mutations rouges. **Reste à prouver sur le poste 1** : `docker compose up` (câblage Nest), e2e MongoDB
   (non écrit), tests chargeant Kafka, OpenAPI à l'exécution ; `typeEntite` des dossiers déjà projetés au prochain
   `dossier.updated`. Aucune session du poste 1 ne la reprend d'ailleurs que pour l'intégrer.
-- 🖥 **poste 2 : STORY-1286 — en cours (18/12), codée sur 1285 (PR #16)** : le modèle de base 2027.1 à variantes, `prospera-cabinet-service`.
-  Réservées par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne les prend**. Elles
-  reviendront marquées `code` (PR non fusionnées) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1286 — **code** : cabinet PR #17 (`MNV-1286`, tête `f939bdd`, base `MNV-1285`, **empilée sur #16**, non fusionnée), à intégrer par le
+  poste 1 (après #15 et #16) : le modèle de base 2027.1 à variantes par famille de mission, annexes A et B obligatoires, clause du mandat
+  des EBNL, `prospera-cabinet-service` (module `missions`), manifeste `missions` 0.10.0 (→ B : recopie). Prouvé sans Docker : lint, `tsc`,
+  build, 52 suites / 660 tests verts, 11 mutations rouges. **Reste à prouver sur le poste 1** : `docker compose up`, e2e MongoDB (non écrit),
+  OpenAPI à l'exécution. **⚠ Q-PO-1286-7 : la console ne peut pas publier la 2027.1 du plan de la note** (retire `objet` et
+  `responsabilites`, obligatoires de la 2026.1) : défaut, garder ces deux clés. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1262 — **code** : bilan PR #231 (`MNV-1262`, tête `741c189`, base `dev`, non fusionnée), à intégrer par le poste 1.
   SYCEBNL : budget par exercice et par ligne (versions append-only), engagements, tableau d'exécution budgétaire,
   `prospera-bilan-service (module ebnl)`. **Reste à prouver sur le poste 1** : `docker compose up` (câblage de
@@ -1260,6 +1263,10 @@ seulement.
   référentiel dérivé du type d'entité, EBNL → SYCEBNL, sinon SYSCOHADA révisé (défaut) ; **Q-PO-1286-4** — informations du § 4.4
   sans source au service rendues « … » jusqu'à leur story de projection (défaut) ; **Q-PO-1286-5** — le mandat se saisit sur la
   mission en attendant la pièce (défaut). Reste à l'utilisateur : la relecture par l'expert-comptable (2027.1, annexes A et B).
+  **Ajoutées à la livraison (18/12)** : **Q-PO-1286-6** — `{{mission.perimetre}}` (obligatoire) n'est dans aucune clause du texte de la note :
+  à placer dans une clause commune (défaut : oui) ; **⚠ Q-PO-1286-7** — la console refuse la 2027.1 du plan de la note (elle retire
+  `objet` et `responsabilites`, obligatoires de la 2026.1) : défaut, la 2027.1 garde ces deux clés ; sinon une story de `retraits`
+  explicites au brouillon. D-1286-25 à 27 : la console déclare `oblig`, reformule le pied, annexes avant le pied.
 - **❓ 2026-12-17 — STORY-1285 : la lettre adaptée pour un client (poste 2).** **Choix par défaut appliqués** (fiche
   `stories/STORY-1285.md`) : **Q-PO-1285-1** — une lettre dont une adaptation est « à revoir » peut partir (non appliquée,
   gardée à l'historique ; défaut : oui) ; **Q-PO-1285-2** — `sources` de l'assistant = liste de textes (défaut) ; **Q-PO-1285-3**

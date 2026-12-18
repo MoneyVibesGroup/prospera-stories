@@ -1,10 +1,10 @@
 # STORY-1286 : Le modèle de base 2027.1 à variantes par famille de mission — la lettre prend les variantes des prestations de la mission
 
-Status: en cours (poste 2) — fiche écrite le 2026-12-16 par une sous-session du groupe C, **avant le code**, sur la
+Status: code (poste 2, PR cabinet #17) — fiche écrite le 2026-12-16 par une sous-session du groupe C, **avant le code**, sur la
 demande de D du 16/12 (`coordination/recherche-lettre-de-mission-2026-12-16.md` § 4 et § 5.3 AC-9) et les arbitrages du
 PO du 16/12 (Fable, choix 5 : une story à part) ; complétée le 2026-12-18 par le **poste 2** (règle §1.11 de
-`REGLES-DES-GROUPES.md`) juste avant le code : « Existant relu », D-1286-9 → 24, questions au PO, contrat corrigé. Code
-empilé sur la PR cabinet #16 (STORY-1285), sans Docker, rendu en `code` (PR non fusionnée).
+`REGLES-DES-GROUPES.md`) juste avant le code : « Existant relu », D-1286-9 → 27, questions au PO, contrat corrigé. Codée sans
+Docker, empilée sur la PR cabinet #16 (STORY-1285), rendue en `code` (PR #17 non fusionnée) pour le groupe C du poste 1.
 
 **Épic :** EPIC-268 (`epics-services-cabinet-2026-11-18.md`, lot M1). **Points :** 5. **Rempart :** P5. **Lot :** 10
 (à planifier).
@@ -131,6 +131,17 @@ Le modèle de 2026.1 n'a pas de variantes : une clause a un seul texte. Sans cet
 - **D-1286-22 — Ordre de composition** : variantes développées, puis clauses réservées (famille de client), puis
   adaptations ; la règle commune se rejoue sur le résultat.
 - **D-1286-23 — Hors code** : le texte des annexes, la relecture, la publication, l'écran. L'OpenAPI se génère au démarrage.
+- **D-1286-25 — La console déclare l'obligation** (`ClauseDto.oblig`, console seule) : la 2027.1 ne pouvait pas rendre ses annexes A et B
+  obligatoires (une clause ajoutée était toujours facultative, D-1266-8). L'obligation ne fait que croître d'une version à
+  l'autre (la base la garde, la console l'ajoute) ; une clause déclarée obligatoire et vide : `LETTRE_CLAUSE_OBLIGATOIRE`. Le modèle du
+  cabinet ignore `oblig` : il le reçoit de la base.
+- **D-1286-26 — Le pied reformulé par la console** (D-1286-8) : le pied de la 2026.1 était intouchable même pour la console (D-1266-8) ;
+  la 2027.1 le reformule (« Lettre établie avec Prospera… »). La console peut changer son texte tant qu'il reste verrouillé, en dernier et
+  porte les mêmes informations (`modele.version`, `lettre.version`, `lettre.empreinte`) ; le cabinet, lui, ne le change toujours pas.
+  Le cas « pied privé d'une information » reste refusé (`LETTRE_PIED_VERROUILLE`).
+- **D-1286-27 — L'ordre des clauses de la 2027.1** : les annexes A et B précèdent le pied, qui reste la dernière clause (la note les
+  liste après lui). Les informations obligatoires doivent se trouver dans le **texte commun** (une information qui n'est que dans une
+  variante manquerait aux lettres des autres familles).
 - **D-1286-24 — Sans régression** : toute clause sans `variantes` se rend comme avant ; le test de 1285 « rendu identique »
   et un test d'empreinte (même liste de clauses 2026.1 avant/après) le prouvent.
 
@@ -144,6 +155,14 @@ Le modèle de 2026.1 n'a pas de variantes : une clause a un seul texte. Sans cet
 - **Q-PO-1286-4** — Les informations du § 4.4 sans source au service (fiche client, KYC, fiscal) se rendent « … » jusqu'à leur
   story de projection. **Défaut : oui** ; la 2027.1 reste « à relire » et n'est pas publiable sans elles pour un usage réel.
 - **Q-PO-1286-5** — Le mandat se saisit sur la mission en attendant la pièce (D-1286-16). **Défaut : oui**, comme la fiche.
+- **Q-PO-1286-6** — `{{mission.perimetre}}`, une des sept informations obligatoires, n'est employée par **aucune** clause du texte [R] de
+  la note (§ 4.3) : la note la range en variante `CONSEIL`, mais une information obligatoire doit se trouver dans le texte commun. La 2027.1
+  d'essai la place dans `ouverture`. **Défaut : oui** (à placer dans une clause commune à la saisie de la 2027.1 à la console).
+- **Q-PO-1286-7 — ⚠ La console ne peut pas publier la 2027.1 telle que la note la dessine.** Le plan du Guide OHADA retire `objet` et
+  `responsabilites`, obligatoires dans la 2026.1 : la règle de la console (D-1266-8) refuse de retirer une clause obligatoire
+  (`LETTRE_CLAUSE_OBLIGATOIRE`). Non levé dans cette story (un retrait délibéré demande un champ de brouillon, une revue et un
+  texte de différences). **Défaut : la 2027.1 garde les clés `objet` et `responsabilites`** (par exemple `objet` porte
+  `{{mission.perimetre}}`, ce qui règle aussi Q-PO-1286-6) ; sinon, une story de plus : `retraits` explicites au brouillon.
 
 ## Critères d'acceptation
 
@@ -184,3 +203,22 @@ adaptations par client (STORY-1285).
 Specs du domaine (variantes, annexes, informations, clause réservée), du catalogue, de la console ; e2e sur MongoDB réel
 (Docker, sous verrou) ; non-régression des empreintes 2026.1 ; lint, `tsc`, build, suites unitaires entières ; OpenAPI
 régénéré.
+
+## Livraison (poste 2)
+
+- **PR de code** : `prospera-cabinet-service` **#17**, branche `MNV-1286`, base `MNV-1285`, tête `f939bdd`, **non fusionnée** (empilée sur
+  #16, elle-même sur #15 ; à rebaser sur `dev` après #15 puis #16). Aucun défaut trouvé dans #16 (toujours ouverte, tête `cba4d7d`).
+  Fichiers communs avec #15 et #16 : `missions.dto.ts`, `schemas.ts`, `modele-lettre.ts`, `modele-de-base.domaine.ts`,
+  `missions.service.ts`, `lettre-adaptee.service.ts`, `invariants.spec.ts`, `missions.manifest.ts`, `ORIGINE.json`.
+- **Manifeste** `missions` **0.10.0** (prospera-stories `207915c1`, sha256 `a26ffa75…`, copié à l'octet). → B : recopie. Aucune route, aucun
+  droit, aucun fait neuf.
+- **Prouvé sans Docker** : eslint `--max-warnings 0`, `tsc`, `nest build` ; `jest` entier 52 suites passées, 660 tests passés (5 ignorés,
+  665). **11/11 mutations rouges sur l'assertion** : variante prise sans la famille, segment verrouillé de variante accepté, quatre
+  obligatoires exigées pour la 2026.1, `oblig` de la console ignoré, pastille du mandat non exigée, `LETTRE_AUCUNE_FAMILLE` jamais levée,
+  référence du mandat non exigée à l'envoi, inscription non exigée, modèle du cabinet modifié par le développement, annexe B non
+  préremplie, date de la lettre non portée. Le test de 1285 « rendu identique » reste vert. La 2027.1 des tests est une **2027.1 d'essai**
+  (`test/fixtures/modele-2027-1.ts`), jamais publiée.
+- **Reste à prouver sur le poste 1** : `docker compose up` (câblage Nest) ; **e2e MongoDB non écrit** (famille au catalogue, composition,
+  lettre 2027.1, console ; patron `test/missions.e2e-spec.ts`) ; OpenAPI régénérée à l'exécution ; rebase après #15 et #16 ; la
+  publication de la 2027.1 attend la relecture par un expert-comptable **et** la réponse à Q-PO-1286-7.
+- **Pour A (AP-52, FE-144, portées par C)** : lire/écrire `variantes`, `oblig`, `famille` ; saisir `mandat`, `preavisMois`, `inscription`.
