@@ -17,7 +17,7 @@
   581 tests verts, 9 mutations rouges. **Reste à prouver sur le poste 1** : `docker compose up` (câblage Nest), e2e MongoDB
   (non écrit), tests chargeant Kafka, OpenAPI à l'exécution ; `typeEntite` des dossiers déjà projetés au prochain
   `dossier.updated`. Aucune session du poste 1 ne la reprend d'ailleurs que pour l'intégrer.
-- 🖥 **poste 2 : STORY-1286 réservée (17/12), codée après 1285** : le modèle de base 2027.1 à variantes, `prospera-cabinet-service`.
+- 🖥 **poste 2 : STORY-1286 — en cours (18/12), codée sur 1285 (PR #16)** : le modèle de base 2027.1 à variantes, `prospera-cabinet-service`.
   Réservées par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne les prend**. Elles
   reviendront marquées `code` (PR non fusionnées) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1262 — **code** : bilan PR #231 (`MNV-1262`, tête `741c189`, base `dev`, non fusionnée), à intégrer par le poste 1.
@@ -956,6 +956,18 @@ seulement.
   **→ A** : recopier `syscohada-revise@2.7` à l'octet dans balance-service (comme balance #214 pour `@2.6`), le servir en
   tête au tag SN et l'octroyer au catalogue ; l'écran des notes (FE-092) itère : 45 notes, la 2 en trame.
 
+- **2026-12-18, STORY-1286 (lot 10, EPIC-268, poste 2) — `prospera-cabinet-service`, module `missions`, annoncé AVANT le code.**
+  **Additifs seulement, aucune route neuve** : `famille` (`TENUE_PRESENTATION`, `SOCIAL`, `FISCAL`, `CONSEIL`) sur la prestation du
+  catalogue (corps et vue) et sur les lignes d'une mission ; `variantes` (`{ FAMILLE: segs[] }`) dans la forme d'une clause du
+  modèle du cabinet et de la console ; `mandat { reference, date? }` et `preavisMois` sur le corps d'une mission ;
+  `identite.inscription` aux réglages ; informations neuves à la liste fermée (`cabinet.inscription`, `referentiel`,
+  `lettre.date`, `mission.preavis`, `mandat.reference`, `mandat.date`, `repartition`, `rapport.forme` et le reste du § 4.4 de
+  la note). **Refus neuf** : `422 LETTRE_AUCUNE_FAMILLE` ; `LETTRE_VARIABLE_MANQUANTE` s'étend à une pastille obligatoire
+  de SA clause ; `LETTRE_PIED_VERROUILLE` vaut aussi pour un segment verrouillé d'une variante. La 2026.1 se rend à l'identique.
+  Manifeste `missions` **0.10.0**. **→ B** : recopie. **→ A (AP-52, FE-144, portées par C)** : lire/écrire `variantes`,
+  `famille`, la répartition préremplie. **Commun** : `domaine/modele-lettre.ts` et `modele-de-base.domaine.ts` (règle commune),
+  `dto/missions.dto.ts`, `schemas/schemas.ts`, `missions.module.ts`, `invariants.spec.ts`, `ORIGINE.json` : tous touchés par #15 et
+  #16, d'où la PR empilée sur `MNV-1285`. Fiche : `stories/STORY-1286.md`.
 - **2026-12-17, STORY-1285 (lot 10, EPIC-268, poste 2) — `prospera-cabinet-service`, module `missions`, annoncé AVANT le code.**
   **Huit routes neuves** sous `/api/v1/cabinet/dossiers/{dossierId}/missions/{missionId}/lettre` (portée du dossier ; la fiche
   disait `/cabinet/missions/{id}`) : `GET /clauses` (`consulter`), `PUT /clauses/{cle}` (réécrire), `POST /clauses`
@@ -1242,6 +1254,12 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-18 — STORY-1286 : le modèle de base 2027.1 à variantes (poste 2).** **Choix par défaut appliqués** (fiche
+  `stories/STORY-1286.md`) : **Q-PO-1286-1** — annexe B : aucune répartition client/cabinet proposée d'avance, le cabinet coche
+  (défaut : oui) ; **Q-PO-1286-2** — préavis de dénonciation 3 mois par défaut, par mission (défaut) ; **Q-PO-1286-3** —
+  référentiel dérivé du type d'entité, EBNL → SYCEBNL, sinon SYSCOHADA révisé (défaut) ; **Q-PO-1286-4** — informations du § 4.4
+  sans source au service rendues « … » jusqu'à leur story de projection (défaut) ; **Q-PO-1286-5** — le mandat se saisit sur la
+  mission en attendant la pièce (défaut). Reste à l'utilisateur : la relecture par l'expert-comptable (2027.1, annexes A et B).
 - **❓ 2026-12-17 — STORY-1285 : la lettre adaptée pour un client (poste 2).** **Choix par défaut appliqués** (fiche
   `stories/STORY-1285.md`) : **Q-PO-1285-1** — une lettre dont une adaptation est « à revoir » peut partir (non appliquée,
   gardée à l'historique ; défaut : oui) ; **Q-PO-1285-2** — `sources` de l'assistant = liste de textes (défaut) ; **Q-PO-1285-3**

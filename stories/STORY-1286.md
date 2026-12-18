@@ -1,8 +1,10 @@
 # STORY-1286 : Le modèle de base 2027.1 à variantes par famille de mission — la lettre prend les variantes des prestations de la mission
 
-Status: à planifier (lot 10) — fiche écrite le 2026-12-16 par une sous-session du groupe C, **avant le code**, sur la
+Status: en cours (poste 2) — fiche écrite le 2026-12-16 par une sous-session du groupe C, **avant le code**, sur la
 demande de D du 16/12 (`coordination/recherche-lettre-de-mission-2026-12-16.md` § 4 et § 5.3 AC-9) et les arbitrages du
-PO du 16/12 (Fable, choix 5 : une story à part).
+PO du 16/12 (Fable, choix 5 : une story à part) ; complétée le 2026-12-18 par le **poste 2** (règle §1.11 de
+`REGLES-DES-GROUPES.md`) juste avant le code : « Existant relu », D-1286-9 → 24, questions au PO, contrat corrigé. Code
+empilé sur la PR cabinet #16 (STORY-1285), sans Docker, rendu en `code` (PR non fusionnée).
 
 **Épic :** EPIC-268 (`epics-services-cabinet-2026-11-18.md`, lot M1). **Points :** 5. **Rempart :** P5. **Lot :** 10
 (à planifier).
@@ -54,6 +56,95 @@ Le modèle de 2026.1 n'a pas de variantes : une clause a un seul texte. Sans cet
 - **D-1286-8 — Le texte** : la 2027.1 se saisit à la console (AP-52) depuis le texte [R] de la note ; elle n'est pas
   écrite dans le code (la 2026.1 y reste, D-1266-4). Le pied devient « Lettre établie avec Prospera · modèle … » (note § 3).
 
+## Existant relu (18/12, sur `MNV-1285`, tête `cba4d7d`)
+
+- **`domaine/modele-lettre.ts`** : `Clause { k, nom, titre, segs, pourFamilleClient? }`, `Segment` (texte avec `verrou?` ou
+  information), `INFORMATIONS` (20, liste fermée), `INFORMATIONS_OBLIGATOIRES` (sept), `rattacherALaBase`,
+  `verifierModeleDuCabinet` (règle commune : cabinet, console, mission), `segmentsVerrouilles(clause)`, `clausesDe`,
+  `rendreClauses`. **Aucune notion de variante ni de famille de mission.**
+- **`domaine/lettre-adaptee.ts`** (1285) : `clausesApplicables`, `clausesARendre(modele, adaptations, famille)`, `refusDeLaLettre`
+  (règle commune sur la lettre de la mission, base filtrée par `baseDeVerification`), `recomposer`, gestes. Une réécriture
+  garde ses `segs` complets.
+- **`missions.service.ts`** `preparerLettre` : poste unique où naît la liste des clauses (aperçu, envoi) ; la lettre figée
+  garde `clauses` et `donnees` (la signature re-rend depuis cette source : toute valeur neuve doit être dans `donnees`).
+  `lettre-adaptee.service.ts` `contexte()` : `modele.clauses`, `base`, `familleDe(typeEntite)`.
+- **Ligne de mission** : copie du catalogue à la composition (`champsDe`), sans famille. **Prestation** : sans famille.
+  **Identité du cabinet** : `nom, adresse, nif, rccm` (pas d'inscription). **Modèle de base** : `ModeleDeBaseLu`, la console
+  (`modele-de-base.domaine.ts` `clausesRecues`) recopie champ à champ : une variante serait silencieusement perdue.
+- Le test de 1285 « sans adaptation ni clause réservée, rendu identique » (`missions-lettre-adaptee.spec.ts`) doit rester vert.
+
+## Décisions du poste 2 (18/12, défauts contestables : voir « Questions au PO »)
+
+- **D-1286-9 — Où se développent les variantes** : nouveau `domaine/variantes.ts`, fonctions pures. `developperClauses(clauses,
+  familles)` produit, pour une mission, des clauses **sans variantes** : texte commun, puis la variante de chaque famille
+  retenue (dans l'ordre `TENUE_PRESENTATION`, `SOCIAL`, `FISCAL`, `CONSEIL`), séparées par un saut de ligne. Le modèle du
+  cabinet **et** la base sont développés **avant** `clausesARendre` et la règle commune : les gestes de 1285 travaillent sur
+  des `segs` à plat. Une réécriture garde ses `segs` : si les prestations changent ensuite, la clause adaptée ne suit pas ;
+  `modeleAChange` passe à vrai (D-1286-18) et la règle rejouée à l'envoi refuse un segment verrouillé perdu.
+- **D-1286-10 — La famille d'une ligne** : copiée du catalogue à la composition (`lignes[].famille`), comme le prix ; une
+  ligne sans famille (missions d'avant, prestation sans famille) n'apporte aucune variante ; l'avenant reprend les lignes.
+  `PrestationDto.famille` : une des quatre, absente pour la retirer ; la vue du catalogue la rend.
+- **D-1286-11 — `LETTRE_AUCUNE_FAMILLE`** (422, « Choisissez au moins une prestation rattachée à une famille de mission ») :
+  une clause sans texte commun dont aucune variante n'est retenue. Refusé à la composition et à la modification de la mission
+  (si le modèle en vigueur a une telle clause), à l'aperçu, à l'envoi et à la lecture des clauses.
+- **D-1286-12 — Variantes dans la règle commune** (`verifierModeleDuCabinet`) : les familles d'une clause sont connues
+  (sinon 422 `LETTRE_CLAUSE_INVALIDE`) ; les informations, longueurs et segments verrouillés des variantes se vérifient comme
+  ceux du texte commun ; **un segment verrouillé d'une variante de la base se retrouve dans la même variante du modèle
+  adapté** (`LETTRE_PIED_VERROUILLE`, qui nomme famille et segment) ; une clause obligatoire à variantes n'est pas « vide »
+  tant qu'une variante a du texte ; `rattacherALaBase` scelle aussi les segments des variantes.
+- **D-1286-13 — Obligatoires par la base** : `INFORMATIONS_OBLIGATOIRES` (sept) reste ; s'y ajoutent, pour la lettre, celles de
+  `cabinet.inscription`, `referentiel`, `lettre.date`, `mission.preavis` **que la base porte dans ses clauses**. La 2026.1 n'en
+  porte aucune : sa règle est inchangée (AC-8). La 2027.1, saisie à la console, les porte (note § 4.3).
+- **D-1286-14 — Informations connues** : toute la table du § 4.4 de la note rejoint `INFORMATIONS` (sinon la console refuse le
+  texte [R] : `LETTRE_VARIABLE_INCONNUE`). Valeurs portées par le service : `cabinet.inscription` (identité du cabinet,
+  nouveau champ facultatif), `referentiel` (dérivé du `typeEntite` : EBNL → « le SYCEBNL », sinon « le SYSCOHADA révisé »),
+  `lettre.date` (jour d'envoi, figé dans `donnees` ; aperçu : aujourd'hui), `mission.preavis` (mois, champ de la mission,
+  défaut 3), `mandat.reference` et `mandat.date` (D-1286-16), `repartition` (D-1286-17), `rapport.forme` (déduite de la
+  famille). **Les autres informations du § 4.4** (`cabinet.ville`, `client.forme`, `client.rccm`, `exercice.cloture`…) sont
+  connues mais **le service n'en détient pas encore la source** (fiche client, KYC, fiscal) : elles se rendent « … » jusqu'aux
+  stories de projection ; l'écran les montre à compléter (réécriture de la clause).
+- **D-1286-15 — Pastille obligatoire dans sa clause** : table `INFORMATIONS_PAR_CLAUSE` (clé de clause → informations) ;
+  `mandat-registre-donateurs` exige `mandat.reference`. Vérifiée par la règle commune quand la clause est présente
+  (`LETTRE_VARIABLE_MANQUANTE`, qui nomme clause et information). Aucun champ neuf chez la console.
+- **D-1286-16 — Mandat du registre des donateurs** : en attendant la pièce (bilan-service), la mission porte `mandat`
+  `{ reference, date? }` (champ facultatif du corps de la mission, reprise à l'avenant) ; `mandat.reference` et `mandat.date`
+  se rendent depuis `donnees` (figées à l'envoi : l'empreinte de la lettre change si l'un des deux change, puisque la
+  référence et la date sont dans le texte). **Envoi** refusé en 422 `LETTRE_VARIABLE_MANQUANTE` si la lettre porte la clause et
+  que la référence manque ; l'aperçu rend « … ». Révoquer le mandat : aucun lien avec le service, donc aucun avenant.
+  `mandat-registre-donateurs` porte `pourFamilleClient: EBNL` (mécanisme de 1285) : rien d'autre à coder.
+- **D-1286-17 — Annexe B préremplie** : `repartition` = une ligne par tâche des familles retenues, « tâche — client : [ ] ·
+  cabinet : [ ] » ; le cabinet coche en réécrivant la clause (annexe B, obligatoire, réécrivable). Les tâches de
+  `TENUE_PRESENTATION` sont celles de la note § 4.3 (classement et envoi des pièces ; saisie ; rapprochements bancaires ;
+  inventaire physique des stocks ; écritures d'inventaire ; états financiers ; liasse) ; celles de `SOCIAL`, `FISCAL` et
+  `CONSEIL` sont tirées des variantes de `nature` et `travaux` de la note, **à valider par un expert-comptable**. Sans famille
+  retenue : une ligne « à compléter ».
+- **D-1286-18 — `modeleAChange` suit aussi les familles** : `modeleCompose` garde les familles de la composition ; si les
+  prestations de la mission ont changé depuis, le brouillon le dit (le texte adapté ne suit pas).
+- **D-1286-19 — Identité du cabinet** : `identite.inscription` (facultatif, 0 à 60 caractères) ; si la lettre rendue porte
+  `cabinet.inscription` et que l'inscription manque, l'envoi est refusé en `IDENTITE_DU_CABINET_INCOMPLETE` (comme pour
+  `nif` ou `rccm`).
+- **D-1286-20 — Aucune clause n'est écrite dans le code** : la 2027.1 reste à saisir à la console (D-1286-8). Les tests
+  portent une **2027.1 d'essai** reprise mot pour mot de la note (§ 4.3 [R]) ; le texte des annexes A et B (« à écrire avec
+  l'expert-comptable relecteur ») est marqué **« à valider par un expert-comptable »** dans la fixture, jamais inventé.
+- **D-1286-21 — Manifeste `missions` 0.10.0** (la forme visible change : `famille`, `mandat`, `preavisMois`, `variantes`,
+  `inscription`, refus neuf). → B : recopie.
+- **D-1286-22 — Ordre de composition** : variantes développées, puis clauses réservées (famille de client), puis
+  adaptations ; la règle commune se rejoue sur le résultat.
+- **D-1286-23 — Hors code** : le texte des annexes, la relecture, la publication, l'écran. L'OpenAPI se génère au démarrage.
+- **D-1286-24 — Sans régression** : toute clause sans `variantes` se rend comme avant ; le test de 1285 « rendu identique »
+  et un test d'empreinte (même liste de clauses 2026.1 avant/après) le prouvent.
+
+## Questions au PO (défaut appliqué, on avance)
+
+- **Q-PO-1286-1** — Annexe B : qui fait quoi n'est pas inscrit d'avance (« client : [ ] · cabinet : [ ] ») ; le cabinet
+  coche. **Défaut : oui**, aucune répartition proposée sans l'avis de l'expert-comptable relecteur.
+- **Q-PO-1286-2** — Préavis de dénonciation : **défaut 3 mois**, modifiable par mission (`preavisMois`, 1 à 24).
+- **Q-PO-1286-3** — Référentiel comptable dérivé du type d'entité (EBNL → SYCEBNL, sinon SYSCOHADA révisé), sans lecture du
+  dossier comptable. **Défaut : oui.**
+- **Q-PO-1286-4** — Les informations du § 4.4 sans source au service (fiche client, KYC, fiscal) se rendent « … » jusqu'à leur
+  story de projection. **Défaut : oui** ; la 2027.1 reste « à relire » et n'est pas publiable sans elles pour un usage réel.
+- **Q-PO-1286-5** — Le mandat se saisit sur la mission en attendant la pièce (D-1286-16). **Défaut : oui**, comme la fiche.
+
 ## Critères d'acceptation
 
 1. **Catalogue** : une prestation porte `famille` (une des quatre ou absente) ; lue et écrite par les routes du catalogue.
@@ -75,9 +166,12 @@ Le modèle de 2026.1 n'a pas de variantes : une clause a un seul texte. Sans cet
 
 ## Contrat (à annoncer avant le code, journal de C « ⚠ Contrats »)
 
-`famille` sur la prestation du catalogue ; `variantes` dans la forme d'une clause (console et modèle du cabinet) ;
-informations neuves ; refus neuf `LETTRE_AUCUNE_FAMILLE`. Manifeste `missions` : version mineure. **→ B** : recopie du
-manifeste. **→ A** : AP-52 édite les variantes par famille et marque les segments verrouillés.
+`famille` sur la prestation du catalogue (`PrestationDto`, vue) et sur les lignes d'une mission ; `variantes` dans la forme
+d'une clause (`ClauseDto` : `variantes{ FAMILLE → segs[] }`, console et modèle du cabinet) ; `mandat { reference, date? }` et
+`preavisMois` sur le corps d'une mission ; `identite.inscription` aux réglages ; informations neuves (liste fermée) ; refus neuf
+`422 LETTRE_AUCUNE_FAMILLE` ; `LETTRE_VARIABLE_MANQUANTE` s'étend à la pastille d'une clause. Tout est additif. Manifeste
+`missions` **0.10.0**. **→ B** : recopie du manifeste. **→ A** : AP-52 édite les variantes par famille et marque les segments
+verrouillés ; FE-144 lit `famille`, `variantes`, la répartition préremplie.
 
 ## Hors périmètre
 
