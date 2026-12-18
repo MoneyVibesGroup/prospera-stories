@@ -570,15 +570,16 @@ reserved_ranges:
       execution:demander, portee:portefeuille) ; exécutant assistant + faits ia.execution.* ; portée des dossiers par public.ts d'ia.
       1282 part de la branche MNV-1281.
   - range: "STORY-1273"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe B, lot 10 n° 17 (EPIC-249, 8 pts) — score de santé du dossier client : note expliquée, variables fermées, jamais bloquant ; prospera-ia-service (module propre)"
     source_doc: "prospera-stories/stories/STORY-1273.md"
     reserved_on: "2026-12-08"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-17 par le poste 2, codée sans Docker, rendue en `code`
       (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
-      Fiche écrite le 2026-12-18 (stories/STORY-1273.md, barème referentiels/bareme-sante-dossier-togo.json), annonce « ⚠ Contrats » faite ;
-      code ensuite.
+      CODE le 2026-12-18 : prospera-ia-service PR #19 (base dev, NON fusionnée, tête 126e5f3), docs #1584 ; eslint 0, tsc 0, build OK,
+      balayage 52/52, jest 470 verts / 74 sautés (89 de 1273), mutations 25/25 rouges. Reste au poste 1 : docker compose up, test/mongo,
+      test/pile, Kafka ; inscription au pack cabinet (ligne dossier/sante@1, module à confirmer par B) et clause C11 (C) ; rebase après 1248.
   - range: "STORY-1279"
     status: "done"
     owner: "Groupe D, lot 9, n° 9 (EPIC-117, 8 pts) — l'imputation proposée : compte, TVA et axe proposés à chaque ligne du brouillard, provenance (Règle, IA, article cité), jamais validée seule ; décision humaine publiée par ia.proposition.decidee@1 (prospera-comptabilite-service, passation limitée de B, dossier src/propositions ; capacité comptabilite/imputation@1 dans prospera-ia-service, prêt de B)"

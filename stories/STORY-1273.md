@@ -1,6 +1,6 @@
 # STORY-1273 : Le score de santé du dossier client — une note expliquée, des variables fermées, jamais bloquante
 
-Status: in-progress (2026-12-18) — **poste 2** (règle §1.11) ; lot 10 de B, n° 17 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2,
+Status: code (2026-12-18) — **poste 2** (règle §1.11) ; lot 10 de B, n° 17 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2,
 ligne 17). Sera marquée `code` (PR non fusionnée, base `dev`) et intégrée par le poste 1.
 
 **Épic :** EPIC-249 (« les capacités du jugement : scores, probabilités, relances, recommandations ») · FR-93 (un score est une
@@ -172,3 +172,23 @@ dossiers fragiles sont 1252).
 L'écran (FE-182, A) ; l'agrégation des cinq variables à partir de leurs services (l'appelant) ; la prévision de trésorerie et son
 verdict (1252) ; un modèle statistique (sous le même contrat, plus tard) ; le suivi d'équité (EPIC-256) ; tout refus, blocage,
 prix ou honoraires fondé sur le score (interdit par construction) ; la route et le catalogue (1248).
+
+## Fusion après 1248
+
+La PR de code est sur `dev`, en `code`, **non fusionnée** : à rebaser sur `dev` après 1248 (garde `IA_NOT_ENTITLED`). Le module est
+inerte tant que le catalogue ne l'inscrit pas. `ia.module.ts` reçoit `imports: [ModuleSanteDossier]` : conflit trivial possible
+avec la PR #13 (1254, même ligne).
+
+## Livraison (poste 2, 18/12)
+
+- **PR** : prospera-ia-service **#19** (`MNV-1273`, tête `126e5f3`, base `dev`, **non fusionnée**). Fiche, barème et annonce : stories #1584.
+- **Prouvé sans Docker** : eslint 0, tsc 0, build (barème dans `dist/vendor/`), balayage 52/52, jest complet 23 suites passées / 2 sautées, 470 verts / 74 sautés
+  (dont 89 de 1273) ; **mutations 25/25 tuées** (variable ou champ hors liste ignorés, minimum de variables évaluées, note non ramenée sur les évaluées, pour cent
+  tronqué, seuils inclus / exclus, points perdus, ancienneté, défaut > total, total nul, hors champ, raison sans ses nombres, verdict inconnu pris pour le pire,
+  source d'une variable non évaluée, version du barème, confiance, effet et catégorie de la fiche, empreinte, poids, chiffre dans une raison, points croissants) ;
+  la capacité passe par le port (proposition conforme au contrat, `RIEN_A_PROPOSER` avec motif, champ non déclaré refusé, isolation par organisation).
+- **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `ModuleSanteDossier`), `test/mongo`, `test/pile`, suites Kafka (Node 24), inscription de
+  `ficheSanteDuDossier(service)` et ligne `dossier/sante@1` au pack cabinet après 1248 (module consommateur à confirmer, D-1273-4), clause C11 (C), rebase sur `dev`.
+- **Écarts** : le barème est une amorce (Q-PO-1273-2) ; pas de suivi d'équité dans cette story (D-1273-10) ; l'agrégation des cinq variables reste à l'appelant.
+- **→ A (FE-182)** : lire `contenu.note`, `contenu.variables[]` (`points`, `max`, `raison`, `valeur`, `source`, `statut`, `motifNonEvaluee`), `contenu.versionBareme`
+  et `contenu.avertissement` ; pour un dossier sans score, l'état `RIEN_A_PROPOSER` et son `motif` (`CODE : raison`) ; types générés depuis l'OpenAPI du port.
