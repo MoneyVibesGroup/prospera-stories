@@ -95,6 +95,14 @@ def main():
          'debut': '2026-03', 'fin': '2027-02', 'lignes': togo, 'piece': 'T-0391', 'pieceTxt': 'facture de février', 'par': 'Fatou Adjovi', 'le': '2026-03-04',
          'histo': ['2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10']},
     ]
+    # 17/12 (revue FE-172) : parmi les quatre dernières écritures d'achat, un abonnement (le dépôt, chez CAFE Informatique) ;
+    # validée, elle vit au journal des achats, pas au brouillard. Un autre fournisseur que MOOV : le banc « mois clos » ne double rien.
+    cafe = [L('628', 'Frais de télécommunications', 15000, 0), L('4452', 'TVA récupérable', 2700, 0), L('401', 'CAFE INFORMATIQUE', 0, 17700)]
+    passees = [{'id': 'P172-1', 'src': 'F172P', 'compta': 'kossi', 'journal': 'ACH', 'date': '2026-11-25', 'lib': 'Abonnement internet du dépôt — novembre 2026',
+                'piece': 'CAFE-1125', 'lignes': cafe, 'debit': 17700, 'credit': 17700, 'val': True, 'par': 'Kofi Santos', 'le': '2026-11-26'}]
+    for e in passees:
+        assert sum(l['debit'] for l in e['lignes']) == e['debit'] == sum(l['credit'] for l in e['lignes']) == e['credit']
+        assert all(l['compte'] in plan['kossi'] for l in e['lignes']) and e['date'] <= BRO['auj']
     sugg = []    # 17/12 : aucune route ne sert de suggestion ; « Faire revenir chaque mois » part d'une écriture passée (D-172-2)
     moov = [L('628', 'Frais de télécommunications', 20000, 0), L('4452', 'TVA récupérable', 3600, 0), L('401', 'MOOV AFRICA TOGO', 0, 23600)]
     rattrapage = {'id': 'R-3', 'compta': 'kossi', 'nom': 'Abonnement internet MOOV AFRICA', 'tiers': 'MOOV AFRICA TOGO', 'kind': 'fixe', 'journal': 'ACH',
@@ -139,7 +147,7 @@ def main():
             assert p['compte'] in plan['kossi'], p['nom'] + ' : compte ' + p['compte'] + ' hors plan'
     assert sum(1 for p in pieces if p['lecture']) == 2 and any(not p['lecture'] for p in pieces)
     out = {
-        'auj': BRO['auj'], 'annee': BRO['annee'], 'tva': BRO['tva'], 'comptas': BRO['comptas'], 'emprunt': EMP, 'modeles': models, 'rattrapage': rattrapage, 'sugg': sugg, 'pieces': pieces,
+        'auj': BRO['auj'], 'annee': BRO['annee'], 'tva': BRO['tva'], 'comptas': BRO['comptas'], 'emprunt': EMP, 'modeles': models, 'rattrapage': rattrapage, 'sugg': sugg, 'passees': passees, 'pieces': pieces,
         'seuils': {'sur': 80, 'lu': 50},
         'attendu': {'echeances': len(E), 'premiere': [E[0][1], E[0][2], E[0][3]], 'derniere': E[-1][1], 'interets': EMP['interets'], 'clos': max(clos)},
     }

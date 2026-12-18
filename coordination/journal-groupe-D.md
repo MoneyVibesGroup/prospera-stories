@@ -2663,9 +2663,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Questions à l'utilisateur ou au PO
-- **Q-D-69 (2026-12-17, FE-172) — défaut retenu, au PO** : un emprunt renégocié ne se modifie pas à l'écran (le `PATCH`
+- **Q-D-69 (2026-12-17, FE-172) — tranché PO (Fable, 17/12), défaut confirmé** : un emprunt renégocié ne se modifie pas à l'écran (le `PATCH`
   des termes n'est pas employé) : on arrête le modèle et on fait revenir l'échéance du nouveau tableau de la banque.
-- **Q-D-70 (2026-12-17, FE-172) — défaut retenu, au PO** : « Faire revenir une écriture déjà passée » propose les quatre
+- **Q-D-70 (2026-12-17, FE-172) — tranché PO (Fable, 17/12), défaut confirmé** : « Faire revenir une écriture déjà passée » propose les quatre
   achats les plus récents du dossier (jusqu'à aujourd'hui), sans recherche ; le même geste viendra sur une ligne du
   Brouillard après la fusion de FE-171. Fiche `frontend-stories/FE-172.md`, D-172-2 et D-172-6.
 - **Q-1282-1 → Q-1282-5 (2026-12-17, STORY-1282, poste 2) — défauts retenus, à confirmer par le PO** : Q-1282-1 un élément
