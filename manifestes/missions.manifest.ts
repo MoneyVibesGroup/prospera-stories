@@ -2,7 +2,7 @@
 // clause C1, amendée le 2026-11-10, le 2026-11-11 et le 2026-11-12).
 // Source : prospera-stories, `manifestes/missions.manifest.ts` (STORY-1089, 2026-12-02 ; 0.2.0 : STORY-1090, 2026-12-02 ; 0.3.0 : STORY-1181
 // de D, 2026-12-08, le temps passé ; 0.4.0 : STORY-1182 de D, 2026-12-08, la facture au temps passé ;
-// 0.5.0 : STORY-1183 de D, 2026-12-08, la rentabilité ; 0.6.0 : STORY-1184 de D, 2026-12-08, les prospects ; 0.7.0 : STORY-1184 de D, partie 2, 2026-12-09, la proposition ; 0.8.0 : STORY-1240 de C, 2026-12-16, les missions clés en main et le compteur ; 0.9.0 : STORY-1285 de C, 2026-12-17, la lettre adaptée pour un client). Le service porteur en garde une
+// 0.5.0 : STORY-1183 de D, 2026-12-08, la rentabilité ; 0.6.0 : STORY-1184 de D, 2026-12-08, les prospects ; 0.7.0 : STORY-1184 de D, partie 2, 2026-12-09, la proposition ; 0.8.0 : STORY-1240 de C, 2026-12-16, les missions clés en main et le compteur ; 0.9.0 : STORY-1285 de C, 2026-12-17, la lettre adaptée pour un client ; 0.10.0 : STORY-1286 de C, 2026-12-18, le modèle de base 2027.1 à variantes par famille de mission). Le service porteur en garde une
 // copie à l'octet dans `src/vendor/manifestes/missions.manifest.ts`, gardée par son empreinte (`ORIGINE.json`).
 // Références : prds/prd-services-cabinet-2026-11-18/prd.md (FR-12, FR-13, FR-18, §2.3, NFR-1 → NFR-5, D-SC-7, D-SC-8,
 //              D-SC-9) ; epics-services-cabinet-2026-11-18.md (EPIC-268, lot M1 : STORY-1089, 1090, FE-144, AP-52) ;
@@ -12,7 +12,8 @@
 //              stories/STORY-1183.md (D-1183-1 → 12, EPIC-279, FE-174) ;
 //              stories/STORY-1184.md (D-1184-1 → 21, EPIC-279, FE-175) ;
 //              stories/STORY-1240.md (D-1240-1 → 10, EPIC-286, P5, FE-144) ;
-//              stories/STORY-1285.md (D-1285-1 → 26, EPIC-268, P5, FE-144 amendée).
+//              stories/STORY-1285.md (D-1285-1 → 26, EPIC-268, P5, FE-144 amendée) ;
+//              stories/STORY-1286.md (D-1286-1 → 26, EPIC-268, P5, FE-144 amendée, AP-52).
 //
 // Hors manifeste, pour mémoire :
 // - Module porté par le service NEUF `prospera-cabinet-service` (D-SC-7 : le code de M39 est `missions`), dossier
@@ -87,13 +88,23 @@
 //   `LETTRE_CLAUSE_NON_APPLICABLE`). À l'avenant, les adaptations précédentes sont proposées, une confirmation par clause.
 //   Sept routes d'écriture sous `…/missions/{missionId}/lettre` (droit `missions:mission:preparer`), une lecture de plus.
 //   Aucun droit neuf, aucun fait publié.
+// - Modèle de base 2027.1 à variantes par famille de mission (STORY-1286, P5 ; 0.10.0) : une prestation du catalogue porte une
+//   `famille` (`TENUE_PRESENTATION`, `SOCIAL`, `FISCAL`, `CONSEIL`), copiée sur les lignes de la mission ; une clause du modèle
+//   porte un texte commun, des `variantes{ famille → morceaux }`, ou les deux, et la lettre prend celles des familles de la
+//   mission (422 `LETTRE_AUCUNE_FAMILLE` sans famille quand une clause n'existe que par ses variantes). Le segment verrouillé
+//   d'une variante se protège comme celui du texte commun ; la console déclare `oblig` (annexes A et B obligatoires, non
+//   retirables) et peut reformuler le pied, qui reste verrouillé. Informations neuves (inscription du cabinet, référentiel,
+//   date de la lettre, préavis, mandat du registre des donateurs, répartition de l'annexe B…) ; clause `mandat-registre-donateurs`
+//   réservée aux EBNL, dont la référence est exigée à l'envoi (422 `LETTRE_VARIABLE_MANQUANTE`). Champs de plus au corps
+//   d'une mission (`mandat`, `preavisMois`), aux réglages (`identite.inscription`), au catalogue (`famille`) et à la forme
+//   d'une clause (`variantes`, `oblig`). Aucune route neuve, aucun droit neuf, aucun fait publié.
 // - Montants entiers en FCFA (NFR-3), TVA par ligne arrondie au franc, demi supérieur (`(ht × taux + 50) div 100`).
 // - Le catalogue ne connaît pas encore ce module (recopie par B) : tant qu'il ne publie aucun état pour `missions`, la
 //   garde refuse tout (fermé, voulu).
 
 export const MANIFESTE_MISSIONS = {
   code: 'missions',
-  version: '0.9.0',
+  version: '0.10.0',
 
   // C1 : aucune dépendance dure. dossier-service est du socle : il n'entre pas dans `depends`.
   depends: [],
