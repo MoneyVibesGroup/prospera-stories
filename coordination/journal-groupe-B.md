@@ -5,14 +5,32 @@
 
 ## État
 
+- 🖥 **poste 2 : STORY-1272 réservée (19/12), codée dans l'ordre du lot 5** : rédaction sourcée : lettre de mission, courrier, note à l'OTR, relance, `prospera-ia-service` (lot 10).
+  Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
+  prend**. Elle reviendra marquée `code` (PR non fusionnée). Suivi : `coordination/journal-poste-2.md`.
+- 🖥 **poste 2 : STORY-1271 réservée (19/12), codée dans l'ordre du lot 5** : lecture d'une pièce que l'OCR ne lit pas (modèle de vision), `prospera-ia-service` (lot 10).
+  Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
+  prend**. Elle reviendra marquée `code` (PR non fusionnée). Suivi : `coordination/journal-poste-2.md`.
+- 🖥 **poste 2 : STORY-1253 réservée (19/12), codée dans l'ordre du lot 5** : impact d'une mesure sur le portefeuille, courrier prêt, `prospera-ia-service` (lot 9).
+  Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
+  prend**. Elle reviendra marquée `code` (PR non fusionnée). Suivi : `coordination/journal-poste-2.md`.
+- 🖥 **poste 2 : STORY-1252 réservée (19/12), codée dans l'ordre du lot 5** : trésorerie à 13 semaines et dossiers fragiles, `prospera-ia-service` (lot 9).
+  Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
+  prend**. Elle reviendra marquée `code` (PR non fusionnée). Suivi : `coordination/journal-poste-2.md`.
+- 🖥 **poste 2 : STORY-1250 réservée (19/12), codée dans l'ordre du lot 5** : rattachement d'un compte inconnu, écart annoncé / recalculé, `prospera-ia-service` (lot 9).
+  Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
+  prend**. Elle reviendra marquée `code` (PR non fusionnée). Suivi : `coordination/journal-poste-2.md`.
+- 🖥 **poste 2 : STORY-1251 en cours (19/12)** : contrôle de balance qui explique, `prospera-ia-service` (lot 9).
+  Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
+  prend**. Elle reviendra marquée `code` (PR non fusionnée). Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1273 — **code** : ia PR #19 (base `dev`, tête 126e5f3, NON fusionnée), à intégrer par le poste 1. Le score de santé du dossier client : `dossier/sante@1`, note sur 100 expliquée, cinq variables fermées (`depots`, `pieces`, `treso`, `creances`, `rappro`), barème daté `sante-dossier@0`, donnée manquante = « non évaluée » (jamais zéro), jamais bloquant (EPIC-249). Reste à prouver ici : `docker compose up` (câblage de `ModuleSanteDossier`), `test/mongo`, `test/pile`, suites Kafka, inscription de `ficheSanteDuDossier(service)` et ligne `dossier/sante@1` (module `comptabilite`, à confirmer) au pack cabinet (1248), clause C11 du module consommateur (C), rebase (conflit trivial possible avec #13 sur `imports` d'`ia.module.ts`). Suivi : `coordination/journal-poste-2.md`.
   → A : FE-182 (onglet « Score de santé ») lit `contenu.note`, `contenu.variables[]` (points, raison, source, `NON_EVALUEE` + motif) et l'état `RIEN_A_PROPOSER` + `motif` pour un dossier sans score (forme dans « ⚠ Contrats » du 18/12).
 - 🖥 STORY-1254 — **code** : ia PR #13 (base `dev`, tête 18328ca, NON fusionnée), à intégrer par le poste 1 **après 1248**. Le bilan en langage clair, sourcé : `bilan/langage-clair@1`, phrases par gabarit reliées à leur poste, montant, exercice et version du jeu d'états, sans modèle de langage (EPIC-251, P3). Reste à prouver ici : `docker compose up` (câblage de `ModuleBilanClair`), `test/mongo`, `test/pile`, suites Kafka, lecture d'une vraie liasse validée, inscription au catalogue et ligne `bilan/langage-clair@1` au pack cabinet (1248), clause C11 du manifeste `bilan` (C), rebase. Suivi : `coordination/journal-poste-2.md`.
   → A : FE-182 peut lire `contenu.phrases[]` (texte, `sources[]`) et `contenu.redaction.mention` (forme dans « ⚠ Contrats » du 17/12) une fois la PR intégrée ; `LIASSE_NON_VALIDEE` ⇒ variante « liasse non validée ».
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
   reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
-- ↩ **Rendues à B par l'utilisateur (17/12)** : STORY-1250, 1251, 1252 et 1253 ne sont plus attribuées au poste 2 ;
-  B les reprend dans l'ordre du plan (§4.2).
+- ↪ **Reprises par le poste 2 (décision de l'utilisateur du 19/12)** : STORY-1250, 1251, 1252 et 1253 (B n'a pas commencé,
+  le lot 9 finit le 19/12) ; avec 1271 et 1272 (lot 10). Voir les lignes 🖥 ci-dessus.
 - ⏩ **Consigne de l'utilisateur (17/12, `REGLES-DES-GROUPES.md` §1.11 point 7)** : à la fin de **chaque** story,
   intégrer **une** PR `code` du poste 2 (la première prête de la file du groupe dans « File d'intégration » de
   `coordination/journal-poste-2.md`), puis la cocher dans cette file.
