@@ -1,6 +1,6 @@
 # STORY-1169 : La déclaration CNSS mensuelle (DRC), au format du guide de la CNSS, produite et jamais déposée
 
-Status: code (2026-12-16, **poste 2**, groupe C, lot 9 n° 21 ; prospera-paie-service **#6** non fusionnée, à intégrer par le poste 1) — fiche écrite juste avant le code, d'après le plan du
+Status: done (2026-12-19 ; codée le 16/12 par le **poste 2**, intégrée par le poste 1 : prospera-paie-service **#6** → `dev` `4ff8690` ; groupe C, lot 9 n° 21) — fiche écrite juste avant le code, d'après le plan du
 lot 9 (D-L9-1 : « STORY-1169 revient en 1.0 »), la recherche du 27/11 (`coordination/recherche-cnss-mobile-money-2026-11-27.md`,
 sujet 1), le plan du lot 8 (§3.2 : ce qui reste ouvert), FE-188 (D-188-4 : l'amendement R1 de FE-145 « la DRC CNSS du mois »)
 et les fiches de STORY-1091 (salarié), 1092 (bulletins figés, D-1092-20 aucun taux dans le code), 1170 (fichier produit,
@@ -163,3 +163,34 @@ ajoutée (`exceljs` y était).
 **Demandes** : **→ B** — recopie de `paie` 0.4.0 au catalogue (regroupée avec 0.3.0), aucun droit neuf. **→ A/C** — FE-145
 amendée R1 lit les quatre routes. **Ouvert** : Q-PO-1169-1 → 5 (défauts appliqués) ; le numéro d'employeur CNSS n'est pas
 tenu (le portail le demande) ; majorations de retard et report d'un jour non ouvré non calculés.
+
+## Intégration (poste 1) — 2026-12-19
+
+**Fusion :** `prospera-paie-service` **#6** en « Rebase and merge » → `dev` **`4ff8690`** (tête de branche testée `07d1e36`).
+La branche partait déjà de `dev` `0c5a96c` (valeurs de départ 2026.2, STORY-1267) : rebase sans changement.
+
+**Défauts corrigés à la source dans la PR :**
+- **Les valeurs de départ ne se voyaient pas sur la DRC.** La 2026.2 embarquée porte **toutes** ses valeurs `A_CONFIRMER`
+  (taux, plafond, SMIG, échéance) ; la DRC les lit (taux des libellés, échéance) et les bulletins figés s'en servent
+  (assiette, plancher). Les éléments dont dépend la DRC encore `A_CONFIRMER` au référentiel du mois sont désormais nommés
+  dans les réserves de l'aperçu (« Valeurs du référentiel social encore à confirmer par l'expert (…) ») ; unitaire, e2e et
+  scénario. Champ `reserves[]` existant : aucun contrat ne bouge.
+- **L'e2e écrit sur le poste 2 n'avait jamais tourné** : il supposait la ligne 2 du fichier = S0001, alors que les lignes
+  suivent le rang des bulletins figés. Chaque ligne est retrouvée par son matricule (le code était juste).
+- La pile `scripts/recette/1169/pile-1169.yml` et le scénario `gate-1169.mjs`, que le poste 2 n'avait pas pu écrire.
+
+**Prouvé sur le poste 1** (commentaire « Preuves locales (sans CI GitHub) » de la PR) : prettier, eslint, tsc, build : 0 ;
+unitaires 36 suites, **387** réussis, 5 sautés ; **mutations 49/49** ; **e2e sur vrai MongoDB en jeu de répliques 22/22**
+(dont « STORY-1169 » : la sortie de Yao, motif 102, conservée après un `PUT` de la fiche ; « aucune donnée personnelle en
+clair ») ; spec MongoDB du socle 9/9 ; images `verification` et `runtime` (Node 24) ; **`docker compose up`** du service
+(MongoDB rs, Kafka KRaft) : démarré, aucune `UnknownDependenciesException` ; **scénario `gate-1169` 20/20** sur le vrai
+service : 409, manque nommé, 422, 403, 404, version 1 (cotisations de la DRC = livre), empreinte, rejeu, dépôt noté,
+**OpenAPI 4/4 routes**, DRC chiffrée, aucun numéro ni nom en clair, trace ; journaux du service sans donnée personnelle.
+
+**Le modèle réel de la CNSS : ce qui se prouve, ce qui reste.** Le scénario compare le fichier au guide **public** de la
+CNSS (« Guide de préparation du fichier Excel de chargement », v1.0, décembre 2023,
+`cnss.tg/cnss-media/2024/01/GUIDE-EXCEL_DRC.pdf`) : les **15 libellés A → O à l'identique**, taux compris
+(`RP (2%)`, `PF (3%)`, `PV (16.5%)`, `AMU (10%)`, lus au référentiel), le formatage TEXTE (A-D, I, J) / NOMBRE (les autres),
+les codes du tableau 1 (CDI 1, apprenti 4, CDD 5) et du tableau 3 (démission 102) : **conformes**. **Non prouvable ici** :
+le gabarit `.xlsx` qui ne se télécharge qu'une fois connecté à `compte.cnss.tg` (nom d'onglet, ligne d'en-tête,
+éventuelles lignes d'employeur) : Q-PO-1169-1 reste ouverte, à lever sur le premier fichier réel du cabinet pilote.
