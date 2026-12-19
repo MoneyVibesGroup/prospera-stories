@@ -8,7 +8,7 @@
 
 | # | Story | Groupe | Dépôt | État | PR |
 |:-:|---|:-:|---|---|---|
-| 1 | STORY-1169 déclaration CNSS mensuelle (DRC) | C | `prospera-paie-service` | **code** (16/12) : à intégrer par le poste 1 | paie #6 |
+| 1 | STORY-1169 déclaration CNSS mensuelle (DRC) | C | `prospera-paie-service` | **done** (19/12) : intégrée par le poste 1, dev `4ff8690` | paie #6 |
 | 2 | STORY-1278 rôle métier dans la réponse des membres | B | `prospera-auth-service` | **code** (16/12) : à intégrer par le poste 1 | auth #77 |
 | 3 | STORY-1240 sept missions clés en main et compteur | C | `prospera-cabinet-service` | **code** (16/12) : à intégrer par le poste 1 | cabinet #15 |
 | 4 | STORY-1241 dossier pour la banque signé par le cabinet | C | `bilan-service` (module `financement`, hors des branches ouvertes de 1234 et de A) | **code** (16/12) : à intégrer par le poste 1 | bilan #226 |
@@ -58,7 +58,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 
 | Ordre | Story | PR de code | Préalable | Intégrée |
 |:-:|---|---|---|---|
-| 1 | STORY-1169 DRC CNSS | paie #6 | aucun | |
+| 1 | STORY-1169 DRC CNSS | paie #6 | aucun | ✅ fusionnée le 19/12, dev `4ff8690` |
 | 2 | STORY-1240 missions clés en main et compteur | cabinet #15 | aucun (→ B : recopie `missions` 0.8.0) | |
 | 3 | STORY-1241 dossier pour la banque signé | bilan #226 | aucun ; `openapi.json` à régénérer si 1234 est fusionnée avant | |
 | 4 | STORY-1239 NAEMA facultatif, indicateurs gardés | balance #215 + bilan #227 | aucun ; `openapi.json` à régénérer | |
