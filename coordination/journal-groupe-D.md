@@ -58,6 +58,14 @@
   par C, retenu par D, complété par les trois demandes de A du 17/12. Dépend de 1287 ; liens 1274 et 1275 (B). Code
   `MNV-1288` (`_wt-d-document`) au lot 10.
 
+- **FE-170** (règles d'affectation à l'écran, voie écrans n° 3, 8 pts) ✅ — livrée le 19/12 : front #112 (`dev`
+  `2e96f0b`, remplace #105 fermée : rebase sans push forcé), sans CI GitHub sur preuves locales (commentaire de #112) ;
+  docs #1517 (maquette alignée). Captures validées par la session de groupe le 19/12 (ambre « hors plan » compris). Défaut
+  trouvé par le gate et corrigé : une règle active perdait la trace de son essai (activer fait une version côté
+  comptabilité). Passe des 7 lots verte sauf `lecture-statuts.spec.ts:440` (pièce de test absente, hors FE-170).
+  Écarts acceptés : ambre plus pâle que la maquette ; libellé du compte absent sous « mettre le compte » (D-170-8).
+  Suivante : FE-171. Reprise : `.reprise-groupe-D/etat-FE-170.md`.
+
 - **FE-171** (actions en masse dans le brouillard, voie écrans n° 4) 🚧 — 17/12 : maquette alignée sur le contrat servi
   (D-171-1 → 8, PR de docs `docs-fe171`, captures `cap171`, attend le feu vert) ; front `fe-171` (PR ouverte, gates
   après « FE-171 : à toi pour Docker ») ; défaut de STORY-1205 corrigé à la source : comptabilité `MNV-171` #66
@@ -751,6 +759,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     - **Recettes** : `scripts/recette/1068` → `1071` (piles `grp-d`, pilotes Python, mutations).
 
 ## Demandes aux autres groupes
+
+- **→ C (2026-12-19, vu aux captures de FE-170, hors FE-170) : coque à 360 px** — sur une page dossier, l'en-tête
+  avec la pastille « Dossier actif » portait la page à environ 452 px de large, et le nom du dossier était coupé en « E… »
+  dans la fiche (captures `cap170app/app-03-dossier-360.png`, front `77b40e3`). FE-077 (A, `dev` `01fbd4d`) annonce
+  « l'en-tête ne déborde plus à 360 px » : à vérifier sur `dev` ; le nom coupé de la fiche reste à regarder.
 - **→ A (2026-12-19, vu à la passe de FE-172) : deux gates rouges hors FE-172** — `e2e/gate/impot-a-payer.spec.ts:260`
   (FE-116) et `e2e/gate/regime-derogatoire.spec.ts:177` (FE-118) attendent `anneeExploitation` 3 (agréé le 12/06/2023,
   exercice ouvert le 01/01/2026) et fiscal-service (`origin/dev`) sert 4. À trancher : le test ou le calcul. Pour
@@ -3079,6 +3092,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Pièges rencontrés
 
+- **FE-170 (18-19/12)** : (1) **masquer un compte au plan d'un dossier** : seul un compte du modèle du cabinet se
+  masque (`COMPTE_PROPRE_INTROUVABLE` sinon) ; un gate « hors plan » crée d'abord un compte propre du cabinet.
+  (2) **activer, déplacer, désactiver une règle font une version** sans changer son contenu : ne pas comparer
+  `dernierEssai.version` à la version courante pour une règle active. (3) Le portefeuille d'un cabinet de gate compte
+  aussi le dossier du cabinet lui-même : choisir le dossier explicitement dans un sélecteur. (4) Sortie de Python sous
+  Windows en cp1252 : un `grep` UTF-8 ne la voit pas (`LC_ALL=C grep -a`).
 - **FE-172 (18-19/12)** : (1) **capture `fullPage` de l'app** : la page défile dans son cadre, pas dans la fenêtre ; la
   capture ne montre que le haut — amener la zone testée dans le champ (`scrollIntoView`) avant chaque capture.
   (2) **`verrou-d.sh` attend 3 h au plus** : un lot « jamais pris » ne tourne pas, la passe continue sans lui ; deux
