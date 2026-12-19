@@ -1,6 +1,6 @@
 # STORY-1251 : Le contrôle de balance qui explique — chaque écart dit pourquoi, sa gravité, quoi faire, et d'où il vient
 
-Status: in-progress (2026-12-19) — **poste 2** (règle §1.11) ; lot 9 de B, n° 8 (`coordination/PLAN-LOT-9-2026-12-08.md`
+Status: code (2026-12-19) — **poste 2** (règle §1.11) ; lot 9 de B, n° 8 (`coordination/PLAN-LOT-9-2026-12-08.md`
 §4.2, ligne 8), reprise par le poste 2 (décision de l'utilisateur du 19/12). Sera marquée `code` (PR non fusionnée, base
 `dev`) et intégrée par le poste 1.
 
@@ -177,3 +177,11 @@ matérialité ; la rédaction par modèle (1272) ; tout blocage, refus ou écrit
 La PR de code est sur `dev`, en `code`, **non fusionnée** : à rebaser sur `dev` après 1248 (garde `IA_NOT_ENTITLED`). Le module est
 inerte tant que le catalogue ne l'inscrit pas. `ia.module.ts` reçoit `imports: [ModuleControleBalance]` : conflit trivial possible
 avec les PR #13 (1254) et #19 (1273), même ligne.
+
+## Livraison (poste 2, 19/12)
+
+- **PR** : prospera-ia-service **#20** (`MNV-1251`, tête `1945bf4`, base `dev`, **non fusionnée**, à fusionner après 1248). Fiche, fichier d'explications et annonce : stories #1597, #1599, #1600.
+- **Prouvé sans Docker** : eslint 0, tsc 0, build (fichier dans `dist/vendor/`), jest complet 23 suites passées / 2 sautées, 430 verts / 74 sautés (dont 49 de 1251), balayage 52/52 ; **mutations 47/47 tuées** sur l'assertion (gravité sans la sévérité ou selon le montant, tri, contrôle conforme non listé, écart signé, sens inversé, variable non servie rendue, nombre de comptes plafonné, code inconnu tu, totaux (bloquants, avertissements, prêt pour dépôt) et entrées fermées (demande, rapport, balance, contrôle) non vérifiés, sévérité hors liste admise, motif inconnu deviné, `empecheLeDepot` d'un contrôle non applicable, phrase de preuve, confiance, source, portée, fiche engageante ou à effet, empreinte, chiffre ou variable inconnue dans le fichier, couple de gravité manquant) ; la capacité passe par le port (proposition conforme au contrat, `RIEN_A_PROPOSER` avec motif, champ non déclaré refusé, isolation par organisation).
+- **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `ModuleControleBalance`), `test/mongo`, `test/pile`, suites Kafka (Node 24), lecture d'un vrai rapport `GET …/balances/{id}/controles` (champs `integrite`, `coherence`, `statutPreuve.controle`), inscription de `ficheControleDeBalance(service)` et ligne `balance/controle-explique@1` (module `balance`) au pack cabinet après 1248, clause C11 du manifeste `balance` (C), rebase sur `dev` (conflit trivial possible sur `ia.module.ts`).
+- **Écarts** : le fichier est une amorce (Q-PO-1251-1) ; seul le sens de l'écart est dit, jamais son importance (Q-PO-1251-2) ; le statut de preuve est repris à part, pas rangé en constat (D-1251-7) ; deux ajouts au fichier avant le code (sens propre à chaque contrôle, #1599 ; motif `AUCUN_CODE_CONNU`, #1600).
+- **→ A (FE-181)** : lire `contenu.constats[]` (`gravite`, `graviteLibelle`, `pourquoi`, `constat`, `action`, `source`, `empecheLeDepot`), `contenu.synthese`, `contenu.preuve`, `contenu.conformes[]` ; pour `RIEN_A_PROPOSER`, son `motif` (`AUCUN_ECART` : « tous les contrôles sont conformes ») ; types générés depuis l'OpenAPI du port.
