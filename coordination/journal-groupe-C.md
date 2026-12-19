@@ -1054,6 +1054,17 @@ seulement.
   pas** : l'exécution n'est PAS `projetEbnl.executionBudgetaire` (Q-PO-1262-1 : cycle `BilanModule` ↔ `EbnlModule`).
   **→ A (FE-189, porté par C)** : lire l'exécution à `GET …/ebnl/execution-budgetaire`, pas dans la liasse. **→ 1237** : le
   refus de figer sans budget (Q-PO-189-2) se pose dans `valider` à partir de `figeable.ok`. Fiche : `stories/STORY-1262.md`.
+- **2026-12-19, STORY-1262 — `bilan-service`, réserve de Fable sur Q-PO-1237-1 appliquée à l'intégration du poste 1 (annoncé
+  AVANT la fusion de #231).** **`valider` refuse** une liasse SYCEBNL dont le tableau d'exécution n'est pas figeable : même
+  `422 LIASSE_NON_VALIDABLE`, lignes neuves de `message` `AUCUN_BUDGET : note 24, …` (projet sans budget) et
+  `DECAISSEMENTS_NON_RATTACHES : note 24|35, … (comptes …)` (Q-PO-189-2) ; une association sans budget se fige. **Le tableau lu
+  au gel est scellé dans la liasse figée** (`LiasseProduite.executionBudgetaire`, couvert par l'empreinte du snapshot) et
+  **joint à l'export figé** PDF/XLSX : métadonnée « Tableau d'exécution budgétaire » (version du budget, état de la note) et
+  section « Tableau d'exécution budgétaire (note 24|35 : …) » (colonnes 1 → 6, « Fournisseurs, non ventilé », total), plus
+  le contrôle face aux emplois. Port `PortExecutionBudgetaire` exporté par `BilanModule`, branché par `EbnlModule` (aucun
+  import de `EbnlModule` dans `BilanModule`). **`LiasseDto` ne change pas** (le tableau scellé n'y est pas exposé), aucune
+  route neuve, `openapi.json` = celui de #231 régénéré après rebase (+1032 lignes, additif). **→ A (FE-189, porté par C)** :
+  le refus de figer nomme `AUCUN_BUDGET` ou `DECAISSEMENTS_NON_RATTACHES` ; l'écran mène au budget de l'exercice.
 - **2026-12-19, STORY-1263 (lot 10 n° 36, EPIC-284, poste 2) — `bilan-service` (module `ebnl`) et `balance-service`, annoncé AVANT le code.**
   **Convention de suffixe** (guide p. 18, `sycebnl-amorce.json`) : numéro d'un compte du plan + identifiant du bailleur, sans séparateur
   (`2451` + `25` = `245125`) ; défaut Prospera : suffixe de 1 à 4 chiffres, **à valider par un expert-comptable**. **Quatre routes neuves** sous
