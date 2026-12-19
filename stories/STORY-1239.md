@@ -1,8 +1,8 @@
 # STORY-1239 : NAEMA facultatif ; indicateurs calculés et gardés à chaque balance validée, sans affichage ; rien ne bloque sans NAEMA (P8, R6)
 
-Status: code — 2026-12-16 (poste 2, `REGLES-DES-GROUPES.md` §1.11 ; groupe C, lot 9 n° 17, EPIC-286, 4 points).
+Status: done (2026-12-19 ; codée le 16/12 par le poste 2, `REGLES-DES-GROUPES.md` §1.11 ; groupe C, lot 9 n° 17, EPIC-286, 4 points).
 Amendée P8 le 08/12/2026 (décision de l'utilisateur). Fiche écrite juste avant le code, annoncée dans « ⚠ Contrats » du
-journal de C. Code rendu : balance PR **#215**, bilan PR **#227** (non fusionnées). Dépôts : `prospera-balance-service` (le code NAEMA ne bloque rien) et `prospera-bilan-service` (les
+journal de C. Intégrée par le poste 1 : balance **#215** → `dev` `5aa06f1`, bilan **#227** → `dev` `8b34b8d`. Dépôts : `prospera-balance-service` (le code NAEMA ne bloque rien) et `prospera-bilan-service` (les
 indicateurs gardés).
 
 **Rempart :** R6 (données de tous les cabinets) · **Proposition :** P8 (les repères de secteur) · **Écran :** FE-183 (A,
@@ -122,3 +122,38 @@ rejouée : plus de 5 minutes par suite sous charge) ; régénération d'`openapi
 rattrapage du passé (Q-PO-1239-2) ; la règle de sortie au retrait de l'accord est celle de 1255 (Q-PO-1239-3). **→ A** : FE-183 lit
 `GET …/bilan/indicateurs-gardes` pour le « combien / quel exercice / quelle balance » ; le code NAEMA se lit et s'écrit par le profil, sa
 complétude ne le réclame plus.
+
+## Intégration (poste 1) — 2026-12-19
+
+**Fusions** (« Rebase and merge », balance d'abord : aucune dépendance de contrat entre les deux PR) :
+`prospera-balance-service` **#215** → `dev` **`5aa06f1`** (tête testée `fbb0c8e`) ; `prospera-bilan-service` **#227** → `dev`
+**`8b34b8d`** (tête testée `4de0997`, arbre identique). Rebases sur `dev` (balance `f24fbec`, après FE-077 et les recopies
+2.6 et 2.7 ; bilan `b780f85`, après 1234, 1237, 2.7, les cumuls et 1241) sans conflit textuel, `core.autocrlf=false` ;
+`openapi:snapshot` rejoué dans les deux dépôts : `openapi.json` **inchangé**. Contrat inchangé (forme annoncée le 16/12).
+
+**Défauts d'intégration corrigés à la source dans #227** (le contrôleur neuf arrive après STORY-1235, qui a pris le rang
+précédent) : `dossier-scope.invariant.spec` (44 contrôleurs gardés, 38 nichés) et la batterie
+`bilan-dossier-portee-collaborateur.e2e-spec` (38 contrôleurs, 26 hors consolidation ; la route neuve passe 857/857).
+**Écart comblé** : `bilan.module.indicateurs-gardes.spec.ts` (7) — la garde est `@Optional()` dans `JeuEtatsService` : un
+provider oublié ne casserait pas le démarrage et plus rien ne serait gardé, sans erreur ; le graphe réel de `BilanModule`
+prouve que le jeu d'états la reçoit (cas voisin : privé d'elle, le module se compile encore et n'en porte plus).
+
+**Ajouté :** `test/mongo/indicateurs-gardes.mongo-spec.ts` (paquet, production, calcul, read-model du dossier et repères
+réels) ; `scripts/recette/1239/pile-1239.yml` et `gate-1239.mjs` dans les deux dépôts.
+
+**Prouvé sur le poste 1** (commentaires « Preuves locales (sans CI GitHub) » des deux PR) :
+- **balance** : lint, tsc, build 0 ; unitaires 337 suites, 6 880 réussis (dont `profil-societe.module.spec`, binaire Kafka
+  chargé) ; e2e 42 suites, 2 661/2 661 (dont `profil-societe`) ; `docker compose up` (Nest démarré, 0 erreur de
+  dépendance) ; **`gate-1239` 14/14** : profil créé, lu et `complet: true` **sans NAEMA**, aucun champ manquant ne le nomme ;
+  `4711` saisi, gardé, relu et rangé en base ; vidé par `null` (champ retiré en base), plus réclamé ; témoin `sigle` réclamé.
+- **bilan** : lint, tsc, build 0 ; unitaires 442/442 suites, 15 891 réussis (dont les quatre suites Kafka de la fiche) ;
+  e2e 54 suites, 4 113/4 113 ; **repères sur vrai MongoDB 6 suites, 30/30** (`indicateurs-gardes` 7/7 : index unique, une
+  ligne sans NAEMA avec 19 indicateurs en `ObjectId`, rejeu ⇒ une ligne, NAEMA saisi ⇒ ligne remplacée et classée,
+  **cinq gardes simultanées ⇒ une ligne**, lecture sans valeur, isolation ; mutation `upsert` retiré : 6/7 rouges) ;
+  `docker compose up` (Nest démarré, 0 erreur de dépendance) ; **`gate-1239` 13/13** : OpenAPI (une route en lecture,
+  six métadonnées), 401, KYC/état publié/dossiers lus sur Kafka, index unique posé par le service au démarrage (E11000 sur
+  un doublon), deux lignes relues sans valeur ni verdict ni code NAEMA, isolation par dossier.
+
+**Reste ouvert** (inchangé) : Q-PO-1239-1 → 3 (défauts appliqués). **→ A (FE-183)** : rien ne change de forme ; la route
+`GET …/bilan/indicateurs-gardes` est sur `dev`. **Note pour les intégrations suivantes** (#231, #236, #237) : un contrôleur
+gardé de plus reprend les deux comptes ci-dessus (44/38 et 38/26 à ce jour).

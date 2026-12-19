@@ -60,7 +60,14 @@
   poste (Kafka, délais) rejouées, régénération d'`openapi.json` après rebase sur 1236. **→ A : FE-102 peut lire** cette route.
   Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1284 — **code** : fiscal PR #111 (`MNV-1284`, tête `540e2d1`, base `MNV-1243`, **empilée sur #110**, non fusionnée), à intégrer par le poste 1 (après #110). Trois paquets fiscaux Togo (2024, 2025, 2026) et trois surcouches zone franche en fixtures ; domaine `regles-loi-de-finances` et `ReglesLoiDeFinancesService` ; aucune route. **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur vrai MongoDB, rebase sur dev après #110 et 1236 ; **→ B : publier les six sources** (`balance-service`). Fiche : `stories/STORY-1284.md`. Suivi : `coordination/journal-poste-2.md`.
-- 🖥 STORY-1239 — **code** : balance PR #215 (`MNV-1239`, tête `b1f8ce3`) et bilan PR #227 (`MNV-1239`, tête `27fafe7`), base `dev`, **non fusionnées**, à intégrer par le poste 1. `codeNaema` quitte les champs optionnels de la complétude (balance) ; les 19 indicateurs sont gardés à la création et au recalcul d'un jeu d'états sur balance validée (bilan, collection `indicateurs_gardes`, jamais bloquant, jamais exposé), une route de métadonnées `GET …/bilan/indicateurs-gardes`. **Reste à prouver sur le poste 1** : `docker compose up` des deux services, e2e sur vrai MongoDB, 5 suites Kafka, `openapi.json` à régénérer après rebase sur 1234 et `a-ecarts-lot9`. **→ A : FE-183** lit la route de métadonnées. Fiche : `stories/STORY-1239.md`. Suivi : `coordination/journal-poste-2.md`.
+- **STORY-1239 (lot 9 n° 17, 4 pts, P8, R6) — DONE le 19/12** : NAEMA facultatif, indicateurs gardés sans affichage,
+  codés par le poste 2, **intégrés par le poste 1** : balance #215 → `dev` `5aa06f1`, bilan #227 → `dev` `8b34b8d`.
+  balance : `gate-1239` 14/14 (profil complet sans NAEMA, code gardé, vidé, plus réclamé), e2e 2 661/2 661. bilan :
+  repères MongoDB réels 30/30 (cinq gardes simultanées → une ligne ; NAEMA saisi → ligne remplacée et classée), e2e
+  4 113/4 113, `docker compose up`, `gate-1239` 13/13 (index unique posé, métadonnées seules, isolation). `openapi.json`
+  inchangé ; contrat inchangé. **Défauts d'intégration corrigés** : comptes de contrôleurs gardés après 1235 (invariant
+  44/38, portée 38/26) — à reprendre par #231, #236, #237 s'ils ajoutent un contrôleur ; garde `@Optional()` prouvée
+  au graphe réel. **→ A (FE-183)** : la route de métadonnées est sur `dev`, aucune forme ne change. Fiche `stories/STORY-1239.md` (done).
 - **STORY-1241 (lot 9 n° 19, 3 pts, P3, R4) — DONE le 19/12** : le visa du cabinet sur le dossier pour la banque, codé
   par le poste 2, **intégré par le poste 1** : bilan #226 → `dev` `b780f85`. Repères MongoDB réels 23/23 (visa 5/5 :
   rangé et relu, non réécrit, cinq visas simultanés → un seul), e2e 4 109/4 109, `docker compose up`, `gate-1241` 18/18
