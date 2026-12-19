@@ -507,15 +507,15 @@ reserved_ranges:
       empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
       poste 1 ne la prend. Fiche à écrire juste avant le code.
   - range: "STORY-1306"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe D, distributeur (EPIC-233, FR-173, FR-100) — le plan de journée et la tournée ordonnée ; prospera-terrain-service (module terrain)"
     source_doc: "prospera-stories/stories/STORY-1306.md"
     reserved_on: "2026-12-19"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 6 du poste 2, groupe 2 « distributeur », décision de l'utilisateur
-      du 19/12) : prise le 2026-12-19 par le poste 2, backend seul, codée sans Docker dans l'ordre (1306 → 1309, PR
-      empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
-      poste 1 ne la prend. Fiche à écrire juste avant le code.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : codée sans Docker le 2026-12-19 ; PR prospera-terrain-service #5
+      (`MNV-1306`, tête d0bba4d, base `dev`, NON fusionnée) à intégrer par le groupe D sur le poste 1 (docker compose
+      up, test:int dont plans.int-spec.ts neuf, e2e et invariants avec le vrai binding Kafka ; consommateurs Kafka et
+      tâche du soir hors story). 1307 → 1309 s'empilent sur `MNV-1306`. Fiche : stories/STORY-1306.md.
   - range: "STORY-1307"
     status: "in-progress"
     owner: "Groupe D, distributeur (EPIC-233, FR-101 → FR-103) — la visite : « Y aller », clôture à moins de 200 m ou avec un motif, une seule visite comptée ; prospera-terrain-service (module terrain)"
