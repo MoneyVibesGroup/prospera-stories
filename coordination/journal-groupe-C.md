@@ -54,12 +54,12 @@
 - ⏩ **Consigne de l'utilisateur (17/12, `REGLES-DES-GROUPES.md` §1.11 point 7)** : à la fin de **chaque** story,
   intégrer **une** PR `code` du poste 2 (la première prête de la file du groupe dans « File d'intégration » de
   `coordination/journal-poste-2.md`), puis la cocher dans cette file.
-- 🖥 STORY-1243 — **code** : fiscal PR #110 (`MNV-1243`, tête `23701b6`, non fusionnée), à intégrer par le poste 1. Statut du
-  paquet fiscal servi par `GET …/paquets-fiscaux/{type}/{pays}/{annee}/statut` ; la garantie n'est pas livrée (retirée de
-  FE-102 le 16/12). **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur vrai MongoDB, 8 suites rouges de ce
-  poste (Kafka, délais) rejouées, régénération d'`openapi.json` après rebase sur 1236. **→ A : FE-102 peut lire** cette route.
-  Suivi : `coordination/journal-poste-2.md`.
-- 🖥 STORY-1284 — **code** : fiscal PR #111 (`MNV-1284`, tête `540e2d1`, base `MNV-1243`, **empilée sur #110**, non fusionnée), à intégrer par le poste 1 (après #110). Trois paquets fiscaux Togo (2024, 2025, 2026) et trois surcouches zone franche en fixtures ; domaine `regles-loi-de-finances` et `ReglesLoiDeFinancesService` ; aucune route. **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur vrai MongoDB, rebase sur dev après #110 et 1236 ; **→ B : publier les six sources** (`balance-service`). Fiche : `stories/STORY-1284.md`. Suivi : `coordination/journal-poste-2.md`.
+- **STORY-1243 (lot 9 n° 20, 2 pts, P7, R2) — DONE le 19/12** : le statut du paquet fiscal (`GET …/paquets-fiscaux/
+  {type}/{pays}/{annee}/statut`), codé par le poste 2, **intégré par le poste 1** : fiscal #110 → `dev` `33edba8`.
+  Unitaires 4 803 verts, e2e 463/463, conformité MongoDB réel `statut-paquet` 4/4, `docker compose up`, `gate-1243` 14/14.
+  `openapi.json` inchangé après rebase ; contrat inchangé ; aucun défaut ; garantie hors serveur (décision du 16/12).
+  **→ A : FE-102** lit la route. #111 (1284) repassée en base `dev`. Fiche `stories/STORY-1243.md` (done).
+- 🖥 STORY-1284 — **code** : fiscal PR #111 (`MNV-1284`, tête `540e2d1`, base `dev` depuis le 19/12 (#110 fusionnée), non fusionnée), à intégrer par le poste 1. Trois paquets fiscaux Togo (2024, 2025, 2026) et trois surcouches zone franche en fixtures ; domaine `regles-loi-de-finances` et `ReglesLoiDeFinancesService` ; aucune route. **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur vrai MongoDB, rebase sur dev après #110 et 1236 ; **→ B : publier les six sources** (`balance-service`). Fiche : `stories/STORY-1284.md`. Suivi : `coordination/journal-poste-2.md`.
 - **STORY-1239 (lot 9 n° 17, 4 pts, P8, R6) — DONE le 19/12** : NAEMA facultatif, indicateurs gardés sans affichage,
   codés par le poste 2, **intégrés par le poste 1** : balance #215 → `dev` `5aa06f1`, bilan #227 → `dev` `8b34b8d`.
   balance : `gate-1239` 14/14 (profil complet sans NAEMA, code gardé, vidé, plus réclamé), e2e 2 661/2 661. bilan :

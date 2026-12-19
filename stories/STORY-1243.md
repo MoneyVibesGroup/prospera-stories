@@ -1,7 +1,8 @@
 # STORY-1243 : Le statut du paquet fiscal, lisible — « validé par un fiscaliste le …, par … » (P7, R2)
 
-Status: code — 2026-12-16 (poste 2, `REGLES-DES-GROUPES.md` §1.11 ; groupe C, lot 9 n° 20, EPIC-286, 2 points).
-Fiche écrite juste avant le code, annoncée dans « ⚠ Contrats » du journal de C.
+Status: done (2026-12-19 ; codée le 2026-12-16 par le poste 2, `REGLES-DES-GROUPES.md` §1.11 ; groupe C, lot 9 n° 20,
+EPIC-286, 2 points ; fiche écrite juste avant le code, annoncée dans « ⚠ Contrats » du journal de C ; intégrée par le
+poste 1 : `prospera-fiscal-service` **#110** → `dev` `33edba8`).
 
 **Service :** `prospera-fiscal-service` (module `paquets`, domaine `paquet-fiscal`). Aucun autre dépôt.
 **Proposition :** P7 « la garantie » · **Rempart :** R2 (référentiel tenu et garanti) · **Dépend de :** STORY-298
@@ -129,3 +130,28 @@ jamais supposé validé).
 **Vérification des quatre suites non-Kafka (poste 2, 16/12, par STORY-1284)** : `livrable-ac7`, `livrable-notes`,
 `livrable-etats-fiscaux`, `balayage-lineaire` jouées seules (`--runInBand`) sur `origin/MNV-1243` : 4/4 suites, 141/141 tests verts. Leur
 rouge en suite complète est un délai sous charge du poste 2, **préexistant** ; 1243 ne les fait pas rougir, aucune correction.
+
+## Intégration (poste 1) — 2026-12-19
+
+**Fusion :** `prospera-fiscal-service` **#110** en « Rebase and merge » → `dev` **`33edba8`** (tête testée `6e650b0`,
+puis `234e5e0` qui ne touche que `scripts/recette/1243`). Rebase de `23701b6` sur `dev` `d34c98a` (après 1236 #109,
+Q-PO-1236-2 #112 et la RSH #113) **sans conflit**, avec `core.autocrlf=false` ; `openapi:snapshot` rejoué : `openapi.json`
+**inchangé**. Contrat inchangé (forme annoncée le 16/12). **Aucun défaut trouvé** ; aucun changement de `src/` à
+l'intégration. La garantie reste hors du serveur (décision de l'utilisateur du 16/12, relayée par A).
+
+**Ajouté dans la PR :** `test/statut-paquet.conformite-spec.ts` (MongoDB réel : l'octroi d'une vraie organisation rangé en
+base, PARTIEL par rubrique avec valideur et date, l'entrée sans valideur ignorée ; une nouvelle version octroyée repart
+de SES validations ; octroi révoqué et objet altéré refusés) ; deux cas e2e de la route dans `test/paquets.e2e-spec.ts` ;
+la pile `scripts/recette/1243/pile-1243.yml` (MongoDB authentifié de STORY-295, Kafka, Redis, MinIO, service en image de
+production) et le scénario `gate-1243.mjs`.
+
+**Prouvé sur le poste 1** (commentaire « Preuves locales (sans CI GitHub) » de la PR) : binaire Kafka natif chargé ;
+eslint, tsc, build : 0 ; **unitaires 317 suites, 4 803 réussis, 2 sautés, 0 rouge** (les 8 suites rouges du poste 2 sont
+vertes ici en suite complète) ; **e2e 20 suites, 463/463** ; **conformité sur `mongo:7` en jeu de répliques** :
+`statut-paquet` 4/4, `rattachements-paquet` 5/5, `versions` 10/10 ; **`docker compose up`** : Nest démarré, aucune erreur
+de dépendance ; **`gate-1243` 14/14** : 401, 403 `KYC_NOT_APPROVED`, 200 `PARTIEL` (sections dans l'ordre, `_meta` exclu,
+dernière validation, valideurs, `statutPublie`), aucune garantie ni plafond, nouvelle version `A_VALIDER` partout, objet
+altéré 502 `REFERENTIEL_INTEGRITY`, lecture seule, OpenAPI du service (route et enum).
+
+**Reste ouvert :** **→ A (FE-102)** : le marqueur lit `statut` et `derniereValidation`, le détail `sections[]` ; 502 →
+« Statut non lu ». STORY-1284 (#111) repassée en base `dev` avant la fusion, intégrée ensuite.

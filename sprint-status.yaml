@@ -426,7 +426,7 @@ reserved_ranges:
       demande « → B recopie » au journal de C) ; ARD, case H et plafond du minimum ABSENT_DU_CORPUS (Q-PO-1284-2/4/5) ; plancher
       20 000 FCFA tranché par le corpus. Aucune route, openapi.json inchangé.
   - range: "STORY-1243"
-    status: "code"
+    status: "done"
     owner: "Groupe C, lot 9 n° 20 (EPIC-286, 2 pts, P7, R2) — statut du paquet fiscal (« validé par un fiscaliste le …, par … ») et texte de la garantie ; prospera-fiscal-service"
     source_doc: "prospera-stories/stories/STORY-1243.md"
     reserved_on: "2026-12-08"
@@ -435,6 +435,10 @@ reserved_ranges:
       NON fusionnée, branche MNV-1243, tête 23701b6) à intégrer par le groupe C sur le poste 1 (docker compose up, e2e vrai
       MongoDB, régénération d'openapi.json après rebase sur 1236). Route GET /paquets-fiscaux/{type}/{pays}/{annee}/statut ;
       la garantie n'est pas livrée (retirée de FE-102 le 2026-12-16).
+      Fait le 2026-12-19 : intégrée par C sur le poste 1 : prospera-fiscal-service PR #110 fusionnée → dev `33edba8`
+      (rebase sur dev d34c98a sans conflit, openapi.json inchangé). Preuves : unitaires 4 803 verts, e2e 463/463,
+      conformité MongoDB réel statut-paquet 4/4 (+ rattachements-paquet 5/5, versions 10/10), docker compose up,
+      gate-1243 14/14. Aucun défaut. → A : FE-102 lit la route. #111 (1284) repassée en base dev.
   - range: "STORY-1264"
     status: "code"
     owner: "Groupe C, lot 10 n° 37 (EPIC-285, 3 pts) — SYCEBNL : contributions volontaires en nature (classe 9, note 1), bénévolat au SMIG du paquet ; bilan-service"
