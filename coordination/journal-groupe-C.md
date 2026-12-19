@@ -4,9 +4,12 @@
 
 ## État
 
-- 🖥 **poste 2 : STORY-1263 en cours (19/12)** : SYCEBNL : suivi par bailleur, `balance-service, bilan-service` (lot 10).
-  Prise par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la prend**. Fiche
-  écrite avant le code : `stories/STORY-1263.md`. Elle reviendra marquée `code` (PR non fusionnées). Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1263 — **code** : balance PR #219 (`MNV-1263`, tête `cb0c4c2`, base `dev`) et bilan PR #237 (`MNV-1263`, tête `a849dc0`, base
+  `MNV-1264`), non fusionnées, à intégrer par le poste 1 (bilan après #231 et #236). SYCEBNL : suivi par bailleur (suffixe de compte,
+  compte racine pour la table de passage, états par bailleur), `balance-service` et `prospera-bilan-service (module ebnl)`.
+  **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `BailleursController`, `ParBailleurService`), e2e sur vrai
+  MongoDB (index de `ebnl_bailleurs`, isolation), e2e mis à jour (`instance-c13` 14 objets, portée : 40 contrôleurs), `openapi.json`
+  à régénérer après rebase, suites Kafka. Fiche : `stories/STORY-1263.md`. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1264 — **code** : bilan PR #236 (`MNV-1264`, tête `b99d5f9`, base `MNV-1262`, non fusionnée), à intégrer par le poste 1
   après #231. SYCEBNL : contributions volontaires en nature (classe 9, note 1), bénévolat au SMIG du paquet fiscal,
   modifiable par dossier, `prospera-bilan-service (module ebnl)`. **Reste à prouver sur le poste 1** : `docker compose up`
@@ -1032,7 +1035,7 @@ seulement.
   modifieLe }` ; POST `{ nom, suffixe }`), `PATCH /bailleurs/{id}`, et `GET /par-bailleur?jeuEtatsId=` → `{ exercice, jeuEtatsId, parBailleur:
   null | { paquet, bailleurs: [{ code, nom, suffixe, ressources (GR), emplois { FE… }, debut (GW), encaisseCalculee (GX), fondsFin (GY),
   controleVVI { ok, ecart } (GZ), tableau }], nonAffecte { montant, comptesTotal, comptes [{ compte, racine, poste, montant }], tableau },
-  combine, suffixesNonDeclares [{ suffixe, comptes }], controleSomme { ok, ecarts } }, motif: AUCUN_BAILLEUR | FAMILLE_ASSOCIATION }`.
+  combine, suffixesNonDeclares [{ suffixe, comptes }], controleSomme { ok, ecarts } }, motif: AUCUN_BAILLEUR | PAS_DE_TABLEAU_EMPLOIS_RESSOURCES }`.
   Refus neufs : `422 BAILLEUR_INVALIDE` (`details: [{ champ, code, raison }]`), `404 BAILLEUR_INTROUVABLE`, `409 BAILLEURS_HORS_EBNL`,
   `409 BAILLEUR_CONCURRENT`, `409 PAR_BAILLEUR_HORS_SYCEBNL`. Une collection neuve (`ebnl_bailleurs`, plans C13). **`LiasseDto` ne change pas** : les
   états par bailleur sont une vue de lecture (somme exacte : bailleurs + non affecté = combiné, au franc) ; un compte sans suffixe connu est
