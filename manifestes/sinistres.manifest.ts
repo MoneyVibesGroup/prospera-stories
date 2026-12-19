@@ -300,6 +300,8 @@ export const MANIFESTE_SINISTRES = {
     'GET /api/v1/sinistres/dossiers/{id}/affectation/candidats', // STORY-1002 : la liste de choix d'un dossier (FR-50, FR-51), figée
     'GET /api/v1/sinistres/dossiers/{id}/instruction', // STORY-1011 : le formulaire d'instruction du dossier, sa version figée et ses valeurs (FR-55), figée
     'GET /api/v1/sinistres/dossiers/{id}/evaluations', // STORY-1013 : les évaluations arrêtées du dossier, versions et décompte figés, et les cinq montants (FR-75), figée
+    'GET /api/v1/sinistres/dossiers/{id}/separation', // STORY-1291 : les constats de séparation des tâches du dossier, CONFORME, ALERTE ou VIOLATION (FR-81), figée
+    'GET /api/v1/sinistres/suppleances', // STORY-1291 : les suppléances datées de la signature, lues par AUD, DG, DT et RESP (FR-78), figée
     'GET /api/v1/sinistres/dossiers/{id}/decision', // STORY-1290 : la fiche de décision figée à l'envoi en validation, ses tolérances et les renvois motivés (FR-77, FR-80), figée
     'GET /api/v1/instance/sinistres/{organisationId}/export',
   ],
