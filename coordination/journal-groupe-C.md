@@ -77,7 +77,7 @@
   au guide public de la CNSS v1.0 : 15 libellés, formatage, codes). Corrigé à l'intégration : les valeurs de départ 2026.2
   (toutes `A_CONFIRMER`) sont nommées dans les réserves de la DRC ; l'e2e du poste 2 (jamais joué) retrouve les lignes par
   matricule. Aucun contrat ne bouge. **Ouvert** : Q-PO-1169-1 (gabarit réel de `compte.cnss.tg`, à comparer au premier
-  fichier du cabinet pilote). **→ B** toujours ouverte : recopie de `paie` 0.4.0. Fiche `stories/STORY-1169.md` (done).
+  fichier du cabinet pilote). **→ B** : recopie de `paie` 0.4.0 ✅ servie (catalogue #152, `3211262`). Fiche `stories/STORY-1169.md` (done).
 - **Lot bilan, suite du 16/12 (choix de Fable, provisoires) — code livré : bilan-service #229 → `dev` `e465088`.**
   Art. 6 : avertissement non bloquant `systemeEbnl.avertissements[]` (N + N-1 au-delà de 30 M sans bascule) ; pied de
   l'export du registre des donateurs, mot pour mot (PDF, XLSX) ; signature du registre **par le cabinet, sur mandat**
@@ -434,7 +434,7 @@ seulement.
 - **→ D (2026-12-17, STORY-1289) : jumelle dossier-service numérotée.** `stories/STORY-1289.md` (ready-for-dev, EPIC-281, 3 pts, lot 10) ; STORY-1288 y renvoie. Contrat repris tel quel : `document.lecture.validee@1`, un par pièce lue, clé `lectureId`, outbox, idempotent, jamais bloquant ; aucun contrat publié par C. Le `contrat/champs-lus.json` (v1) doit rester la seule liste de noms : la table de correspondance de dossier-service est testée contre une copie. — ouverte
 - **→ B (2026-12-16, STORY-1169, poste 2) : recopier le manifeste `paie` 0.4.0 au catalogue** (deux routes de lecture
   neuves : `GET …/periodes/{periode}/declaration-cnss` et `…/declaration-cnss/fichier` ; aucun droit, aucun fait neuf),
-  regroupée avec la recopie de la 0.3.0 (STORY-1170) si elle est encore ouverte. — ouverte (confirmée le 19/12 : 1169
+  regroupée avec la recopie de la 0.3.0 (STORY-1170) si elle est encore ouverte. — ✅ servie par B (catalogue #152, `3211262`, 19/12) (confirmée le 19/12 : 1169
   fusionnée, paie `dev` `4ff8690`, manifeste 0.4.0 inchangé à l'intégration)
 - **→ B (2026-12-16, STORY-1236) : le droit de la plateforme `jours-feries:publier`** dans auth-service (donné à
   `PLATFORM_ADMIN`, comme `referentiel-social:publier`), sa recopie dans `permission.enum.ts` du catalogue et le relais
