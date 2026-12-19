@@ -1,0 +1,132 @@
+{
+  "_meta": {
+    "artefact": "tresorerie-13-semaines-togo",
+    "regle": "tresorerie-13-semaines",
+    "generation": 0,
+    "version": "2026-12-19",
+    "pays": "TG",
+    "statut": "AMORCE — seuils et phrases à relire par un expert-comptable (STORY-1252, Q-PO-1252-1)",
+    "avertissement": "Une information, pas un verdict : la prévision est un calcul d'après les relevés et les échéances que le dossier fournit ; elle ne bloque rien, ne refuse rien et ne remplace pas le jugement du cabinet. Une donnée absente est dite « non évaluée », jamais comptée pour zéro.",
+    "source": "FE-182 (la veille du portefeuille, mode crise) ; PLAN-LOT-9 §2.3 (P6) ; EPIC-251 (FR-105 : la prévision de trésorerie est une règle versionnée) ; AD-26 (aucun chiffre inventé) ; maquette `prospera-prototype.html` (règles T-01, T-02, T-03, C-05, S-01).",
+    "modeEmploi": "T-01 est la prévision : pour chacune des treize semaines, le flux habituel (la moyenne arrondie des semaines de relevés, au plus `historique.maxSemaines`) plus les échéances connues qui tombent dans la semaine ; le solde de la semaine est celui d'avant plus les encaissements moins les décaissements. Les critères de fragilité sont la LISTE FERMÉE `criteres` : un critère qui n'est pas ici n'existe pas, une entrée ne peut pas en ajouter, et un critère ne peut être évalué que par une règle que le service connaît (un code inconnu fait refuser le fichier). Le verdict se déduit des seuls critères déclenchés : FRAGILE si l'un est de niveau FRAGILE, A_SURVEILLER si l'un est de niveau A_SURVEILLER, SAIN si tous sont évalués et aucun n'est déclenché, NON_EVALUE sinon (jamais un « sain » par défaut). Aucun texte de ce fichier ne contient de chiffre : un nombre vient de l'entrée de l'appelant, d'un paramètre de ce fichier ou du calcul de la règle. Les relevés d'historique que l'appelant fournit ne doivent pas contenir les flux qu'il liste aussi en échéances (paie, CNSS, TVA, loyers, emprunts, factures ouvertes) : la règle ne peut pas le vérifier. Changer un seuil ou un texte, c'est publier une autre version de ce fichier (la version est dite dans chaque résultat)."
+  },
+  "parametres": {
+    "semaines": 13,
+    "historique": { "minSemaines": 8, "maxSemaines": 12 },
+    "limites": { "dossiers": 100, "echeances": 200, "historique": 60, "montantMax": 1000000000000 }
+  },
+  "natures": {
+    "FACTURE_CLIENT": { "sens": "ENCAISSEMENT", "libelle": "Facture client à encaisser" },
+    "FACTURE_FOURNISSEUR": { "sens": "DECAISSEMENT", "libelle": "Facture fournisseur à payer" },
+    "PAIE": { "sens": "DECAISSEMENT", "libelle": "Paie" },
+    "CNSS": { "sens": "DECAISSEMENT", "libelle": "Cotisations CNSS" },
+    "TVA": { "sens": "DECAISSEMENT", "libelle": "TVA à payer" },
+    "IMPOT": { "sens": "DECAISSEMENT", "libelle": "Impôt ou acompte à payer" },
+    "LOYER": { "sens": "DECAISSEMENT", "libelle": "Loyer" },
+    "EMPRUNT": { "sens": "DECAISSEMENT", "libelle": "Échéance d'emprunt" }
+  },
+  "dossiers": {
+    "ENTREPRISE": { "applicable": true },
+    "ASSOCIATION": { "applicable": true },
+    "SFD": { "applicable": false, "motif": "REFERENTIEL_NON_CONCERNE" }
+  },
+  "verdicts": {
+    "ordre": ["FRAGILE", "A_SURVEILLER", "SAIN", "NON_EVALUE"],
+    "libelles": {
+      "FRAGILE": "Fragile",
+      "A_SURVEILLER": "À surveiller",
+      "SAIN": "Sain",
+      "NON_EVALUE": "Non évalué"
+    }
+  },
+  "prevision": {
+    "regle": {
+      "code": "T-01",
+      "libelle": "encaissements et décaissements habituels des dernières semaines de relevés, plus les échéances connues (factures ouvertes, paie, CNSS, TVA, loyers, emprunts)"
+    },
+    "habituel": {
+      "encaissements": "Encaissements habituels : moyenne des semaines de relevés",
+      "decaissements": "Décaissements habituels : moyenne des semaines de relevés"
+    }
+  },
+  "criteres": [
+    {
+      "code": "T-02",
+      "ordre": 1,
+      "famille": "TRESORERIE",
+      "niveau": "FRAGILE",
+      "regle": "solde prévu négatif dans les semaines de la prévision",
+      "raison": "la trésorerie prévue passe sous zéro la semaine du {lundi} (semaine {rang} de la prévision)",
+      "piste": "Prévenir le dirigeant et lui proposer un plan de trésorerie ; regarder les échéances de cette semaine.",
+      "parametres": {}
+    },
+    {
+      "code": "T-03",
+      "ordre": 2,
+      "famille": "TRESORERIE",
+      "niveau": "A_SURVEILLER",
+      "regle": "plus bas niveau prévu inférieur à un nombre de mois de charges fixes",
+      "raison": "le plus bas niveau prévu ({solde}, semaine du {lundi}) couvre moins de {mois} mois de charges fixes ({chargesFixes} par mois)",
+      "piste": "Garder un œil sur la semaine la plus basse et préparer, avec le dirigeant, ce qui peut être décalé.",
+      "parametres": { "moisDeCharges": 1 }
+    },
+    {
+      "code": "C-05",
+      "ordre": 3,
+      "famille": "CREANCES",
+      "niveau": "A_SURVEILLER",
+      "regle": "part des créances clients échues depuis plus de N jours",
+      "raison": "créances clients de plus de {jours} jours : {montant}, soit {pourcent} % des créances ouvertes",
+      "piste": "Relancer les clients en retard de paiement.",
+      "parametres": { "jours": 90, "partMinPourCent": 25 }
+    },
+    {
+      "code": "S-01",
+      "ordre": 4,
+      "famille": "VENTES",
+      "niveau": "A_SURVEILLER",
+      "regle": "baisse des ventes d'un mois sur le même mois de l'année d'avant",
+      "raison": "ventes de {mois} en baisse de {pourcent} % sur le même mois de l'année d'avant ({montant} contre {montantAnneePrecedente})",
+      "piste": "Comprendre la baisse avec le dirigeant avant qu'elle ne pèse sur la trésorerie.",
+      "parametres": { "baissePourCent": 30 }
+    }
+  ],
+  "nonEvalue": {
+    "PAS_DE_PREVISION": "la prévision de trésorerie n'a pas pu être faite : ce critère en dépend",
+    "CHARGES_FIXES_NON_FOURNIES": "les charges fixes mensuelles ne sont pas fournies",
+    "CREANCES_NON_FOURNIES": "les créances clients ne sont pas fournies",
+    "VENTES_NON_FOURNIES": "les ventes ne sont pas fournies",
+    "CHARGES_FIXES_NULLES": "les charges fixes mensuelles sont nulles : il n'y a rien à couvrir",
+    "BASE_NULLE": "la base de comparaison est nulle : aucun pourcentage n'est calculable"
+  },
+  "motifsSansPrevision": {
+    "TRESORERIE_NON_FOURNIE": {
+      "pourquoi": "Aucune donnée de trésorerie n'est fournie pour ce dossier.",
+      "action": "Importer les relevés bancaires et renseigner le solde du jour."
+    },
+    "SOLDE_DE_DEPART_NON_FOURNI": {
+      "pourquoi": "Le solde de trésorerie du jour n'est pas connu : la prévision part de lui.",
+      "action": "Renseigner le solde de trésorerie du jour (dernier relevé)."
+    },
+    "RELEVES_INSUFFISANTS": {
+      "pourquoi": "{n} semaine(s) de relevés seulement : la prévision en demande {minimum} au moins.",
+      "action": "Importer les relevés des semaines manquantes."
+    }
+  },
+  "motifsHorsChamp": {
+    "REFERENTIEL_NON_CONCERNE": {
+      "pourquoi": "Système financier décentralisé : la trésorerie à 13 semaines ne s'applique pas à ce référentiel.",
+      "action": "Aucune action : ce dossier n'est pas évalué par cette règle."
+    }
+  },
+  "horsFenetre": {
+    "AVANT_LE_DEBUT": "échéance avant le début de la prévision : elle n'est pas comptée",
+    "APRES_LA_FENETRE": "échéance après la dernière semaine de la prévision : elle n'est pas comptée"
+  },
+  "sansExplication": {
+    "ENTREE_HORS_LISTE": "La demande contient une clé que cette capacité ne connaît pas : aucune prévision n'est faite sur une entrée que la règle ne comprend pas en entier.",
+    "ENTREE_ILLISIBLE": "Une valeur de la demande est illisible (type, date, montant ou liste hors des règles) : aucune prévision n'est faite.",
+    "AUCUN_DOSSIER": "Aucun dossier n'est fourni.",
+    "AUCUN_DOSSIER_EVALUABLE": "Aucun dossier n'a pu être évalué : ni prévision, ni critère."
+  }
+}
