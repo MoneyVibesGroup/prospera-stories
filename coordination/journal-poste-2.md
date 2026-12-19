@@ -34,8 +34,8 @@
 | 24 | STORY-1207 lecture d'une pièce par le modèle quand l'OCR échoue (lot 5, lot 10 du plan) | D | `prospera-document-service` | **code** (19/12) : à intégrer par le poste 1 (avec ia #24) | ocr #58 |
 | 25 | STORY-1272 rédaction sourcée : lettre de mission, courrier, note à l'OTR, relance (lot 5, lot 10 du plan) | B | `prospera-ia-service` | **code** (19/12) : à intégrer par le poste 1 (après 1248) | ia #25 |
 | 26 | STORY-1263 SYCEBNL : suivi par bailleur (lot 5, lot 10 du plan) | C | `balance-service, bilan-service` (bilan empilée sur 1264) | **code** (19/12) : à intégrer par le poste 1 | balance #219, bilan #237 |
-| 27 | STORY-1290 envoyer en validation avec une fiche de décision préparée ; tolérances affichées au signataire, renvoi motivé (lot 6, EPIC-209) | C | `prospera-sinistres-service` | en cours (19/12) | — |
-| 28 | STORY-1291 appliquer la matrice de délégation à la décision ; celui qui décide ne paie pas (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1290) | réservée (19/12), codée dans l'ordre du lot 6 | — |
+| 27 | STORY-1290 envoyer en validation avec une fiche de décision préparée ; tolérances affichées au signataire, renvoi motivé (lot 6, EPIC-209) | C | `prospera-sinistres-service` | **code** (19/12) : à intégrer par le poste 1 | sinistres #34 |
+| 28 | STORY-1291 appliquer la matrice de délégation à la décision ; celui qui décide ne paie pas (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1290) | en cours (19/12) | — |
 | 29 | STORY-1292 le comité sinistres : quorum, votes, procès-verbal (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1291) | réservée (19/12), codée dans l'ordre du lot 6 | — |
 | 30 | STORY-1293 l'offre définitive ou provisionnelle, envoyée sous 48 heures ouvrées (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1292) | réservée (19/12), codée dans l'ordre du lot 6 | — |
 | 31 | STORY-1294 les délais légaux du corporel et la pénalité de 5 % par mois (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1293) | réservée (19/12), codée dans l'ordre du lot 6 | — |
@@ -89,6 +89,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 9 | STORY-1286 modèle de base 2027.1 à variantes | cabinet #17 | #15 puis #16 fusionnées, #17 rebasée sur `dev` ; → B : recopie `missions` 0.10.0 ; ⚠ Q-PO-1286-7 avant la publication de la 2027.1 | |
 | 10 | STORY-1264 contributions en nature SYCEBNL (classe 9) | bilan #236 | #231 fusionnée (#236 rebasée sur `dev`) ; `openapi.json` à régénérer ; e2e Mongo et lecture réelle du paquet fiscal | |
 | 11 | STORY-1263 suivi par bailleur SYCEBNL | balance #219 + bilan #237 | #231 puis #236 fusionnées (#237 rebasée sur `dev`) ; `openapi.json` à régénérer ; conflits attendus avec #227 sur `bilan.module.ts`, `plan-d-*.ts` ; e2e Mongo (`ebnl_bailleurs`) | |
+| 12 | STORY-1290 envoi en validation, fiche de décision, tolérances, renvoi motivé | sinistres #34 | aucun ; manifeste `sinistres` à recopier depuis le SHA fusionné de la PR de docs ; suites de câblage et Kafka, banc MongoDB réel, e2e sans stub ; première de la pile 1290 → 1299 (les suivantes s'empilent) | |
 
 **Groupe B**
 
