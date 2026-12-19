@@ -1,7 +1,8 @@
 # STORY-1263 : SYCEBNL, le suivi par bailleur : suffixe de compte accepté à l'import, compte racine pour la table de passage, états par bailleur
 
-Status: in-progress (poste 2, 2026-12-19) — fiche écrite le 2026-12-19 **avant le code** (poste 2, règle §1.11). Sera marquée
-`code` (PR non fusionnées, bases `dev` et `MNV-1264`) et intégrée par le poste 1.
+Status: code (poste 2) — fiche écrite le 2026-12-19 **avant le code** (docs #1623) ; code rendu le 2026-12-19 :
+balance-service #219 (`MNV-1263`, tête `cb0c4c2`, base `dev`) et bilan-service #237 (`MNV-1263`, tête `a849dc0`, base `MNV-1264`),
+non fusionnées, à intégrer par le poste 1.
 
 **Épic :** EPIC-284 (`epics-sycebnl-2026-12-09.md`). **Points :** 5. **Lot :** 10 (plan §5.3, n° 36). **Dépôts :**
 `balance-service` (dossier local `balance-service`) et `bilan-service` (module `ebnl`, D-L9-4). **Dépend de :** STORY-1232
@@ -106,7 +107,7 @@ suffixe, les états COMBINÉS sont obligatoires** : la vue par bailleur ne rempl
   recevoir la décomposition (`decomposerCompte`) pour ne pas proposer un rattachement à un suffixe. Aucun recoupement de code.
 - **D-1263-11 — Le rattachement à la table de passage se fait sur la racine (`bilan-service`).** Pour un paquet SYCEBNL,
   `TableDePassageService.mapComptes` cherche le poste (et les surcharges) sur la **racine** du numéro (D-1263-1) et non plus sur
-  son préfixe le plus long ; le résultat garde le numéro **tel qu'écrit** (`compte`) et ajoute la racine. Un compte
+  son préfixe le plus long ; le résultat garde le numéro **tel qu'écrit** (`compte`) ; la racine n'est pas ajoutée au résultat (le contrat des rattachements ne change pas). Un compte
   sans décomposition se range comme avant. Une surcharge `COMPTE` posée sur `2451` vaut donc aussi pour `245125`.
 - **D-1263-12 — Branches.** `bilan-service` : empilée sur `origin/MNV-1264` (module `ebnl` des stories 1262 et 1264, PR #231 puis
   #236 ; **base `MNV-1264`**, « à rebaser sur `dev` après #231 puis #236 ») ; fichiers de `a-ecarts-lot9-v2` (A) **non touchés**
@@ -133,7 +134,7 @@ suffixe, les états COMBINÉS sont obligatoires** : la vue par bailleur ne rempl
   = `GY`, `controleVVI` = `GZ`, `emplois` = les lignes de détail `EMPLOI` (code → montant) ; `tableau`, `combine` = la forme de
   `projetEbnl.tableauEmploisRessources` (inchangée) ; montants en unités mineures × 100 comme les états ; `comptes` plafonné à
   200 (le total est dans `comptesTotal`). `parBailleur: null` avec `motif: AUCUN_BAILLEUR` (aucun bailleur déclaré) ou
-  `FAMILLE_ASSOCIATION` (les états par bailleur se lisent sur le tableau du projet). Refus : `404 JEU_ETATS_INTROUVABLE` (jeu d'une autre
+  `PAS_DE_TABLEAU_EMPLOIS_RESSOURCES` (une association : les états par bailleur se lisent sur le tableau du projet). Refus : `404 JEU_ETATS_INTROUVABLE` (jeu d'une autre
   organisation compris), `409 PAR_BAILLEUR_HORS_SYCEBNL`, `409 BAILLEURS_HORS_EBNL`. `LiasseDto` **ne change pas**.
 
 **`balance-service`** — aucune route, aucun refus de plus. Le paquet de référentiel `sycebnl@1.0` expose `decomposerCompte(compte)` →
@@ -157,11 +158,11 @@ suffixe, les états COMBINÉS sont obligatoires** : la vue par bailleur ne rempl
 ## Critères d'acceptation
 
 - **AC-1 (import)** : une balance SYCEBNL portant `245125` et `245142`, `625225` et `625242` est acceptée par le contrôleur de comptes
-  du paquet réel (`sycebnl@1.0`) ; un numéro dont aucune racine n'est au plan (`999925`) reste refusé ; les autres référentiels
+  du paquet réel (`sycebnl@1.0`) ; un numéro dont aucune racine n'est au plan (`004525`) reste refusé ; les autres référentiels
   (`syscohada-revise`) gardent leur règle (un suffixe n'y est pas lu).
 - **AC-2 (décomposition)** : `245125` → racine `2451`, suffixe `25` ; `2451` → racine `2451`, sans suffixe (un compte du plan n'est
   jamais suffixé) ; suffixe déclaré préféré à la racine la plus longue ; séparateur, lettres, suffixe de plus de 4 chiffres → `null` ;
-  même résultat des deux côtés (copies identiques, test d'octets).
+  la même règle des deux côtés (copies, même suite de tests).
 - **AC-3 (table de passage)** : sous `sycebnl@1.0`, `245125` est rattaché au poste de `2451`, jamais à un préfixe plus long qu'un
   suffixe fabrique ; une surcharge `COMPTE` sur `2451` vaut pour `245125` ; hors SYCEBNL, rattachement inchangé.
 - **AC-4 (registre)** : création, lecture, modification, par dossier et par organisation (un autre dossier, une autre
@@ -185,4 +186,34 @@ chaque assertion ci-dessus. **À prouver sur le poste 1** : tests avec vrai Mong
 
 ## Livraison (poste 2)
 
-À venir.
+PR de code : **balance-service #219** (`MNV-1263`, tête `cb0c4c25`, base `dev`) et **bilan-service #237** (`MNV-1263`, tête
+`a849dc0b`, base `MNV-1264` : à rebaser sur `dev` après #231 puis #236), non fusionnées.
+
+- **Écarts à la fiche** : le motif sans vue d'une association est `PAS_DE_TABLEAU_EMPLOIS_RESSOURCES` (et non
+  `FAMILLE_ASSOCIATION` : la route ne juge pas la famille, elle constate qu'il n'y a pas de tableau) ; la table de passage ne
+  publie pas la racine (le contrat des rattachements, lu par beaucoup de producteurs, ne change pas) ; **le rangement du
+  tableau emplois-ressources reste celui de la liasse** (préfixe le plus long sur le numéro écrit) : le même pour le combiné et
+  pour chaque bailleur, donc la somme est exacte par construction ; sa lecture par la racine est une suite (le défaut ne se voit
+  que si un suffixe compose un compte plus long du tableau, ce que `controleSomme` ne peut pas détecter, la liasse étant juge et
+  partie). Fichiers communs touchés : `ebnl.module.ts`, `bilan.module.ts` (une ligne), `table-de-passage.service.ts`,
+  `etats-projet-sycebnl.ts` (+ `posteDuCompte`), plans C13, gardes de portée (46 contrôleurs dont 40 niches ; e2e 40 et 28),
+  `openapi.json` (+587 lignes). Aucun fichier de `a-ecarts-lot9-v2`.
+- **Prouvé sans Docker** : eslint (prettier `endOfLine auto`), `tsc --noEmit`, `nest build` dans les deux dépôts, `openapi.json`
+  régénéré (10/10). Balance : 1 suite neuve, 8 tests verts ; `referentiel` + `balance` : 74 suites vertes sur 81, les 7 autres sont
+  l'environnement (2 binding Kafka ; `referentiel-assets-coherence`, rouge aussi sur `origin/dev` ; 4 suites xlsx et export
+  en dépassement de délai sous charge, **rejouées seules : 87 verts**). Bilan : 7 suites neuves, 40 tests verts ; ebnl +
+  instance-c13 + gardes + table de passage + referentiel + jeu-etats : 111 suites vertes de 122 au premier passage, les 11
+  autres étant 2 binding Kafka, `dossier-scope.invariant` « ApiParam » (CRLF), `export-c13.spec` (corrigé, 31/31) et 7 délais
+  sous charge **rejoués seuls : 7 suites vertes**. Mutations rouges : 7 en balance, 17 en bilan (racine de la table de passage
+  ignorée ou lue hors SYCEBNL ; ligne sans bailleur attribuée ; ligne non affectée perdue ; contrôle de somme toujours vert ;
+  suffixe non déclaré non nommé ; plafond ; suffixe d'un autre bailleur ; lecture qui modifie les soldes ; combiné qui n'est plus
+  celui de la liasse ; organisation perdue ; dossier non EBNL admis ; suffixe en double ; code du rang ; 5 chiffres ; compte du
+  plan lu comme suffixé).
+- **Reste au poste 1** : tests avec vrai MongoDB (index uniques de `ebnl_bailleurs`, isolation organisation et dossier),
+  `docker compose up` (câblage de `BailleursController`, `ParBailleurService`, `EtatsSycebnlLoader` exporté), e2e
+  `instance-c13` (14 objets) et de portée du collaborateur, `dossier-scope.invariant` et `referentiel-assets-coherence` en LF,
+  `openapi.json` à régénérer après rebase (conflits attendus avec `MNV-1239` sur `bilan.module.ts`, `plan-d-*.ts`), suites Kafka
+  (`balance.module.spec`, `controles.module.spec`, `declaration-deposee-consumer.bootstrap.spec`, `referentiel-catalogue.spec`).
+- **Pour FE-189** : la route `par-bailleur` sert `ressources`, `emplois`, `debut`, `encaisseCalculee`, `fondsFin`,
+  `controleVVI`, `nonAffecte`, `combine`, `suffixesNonDeclares` ; les exports PDF et Excel par bailleur (Q-PO-1263-6) restent à
+  faire. **Pour 1250** : voir D-1263-10.

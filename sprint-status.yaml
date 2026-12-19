@@ -439,14 +439,15 @@ reserved_ranges:
       (rebase sur dev, régénération d'openapi.json, e2e vrai MongoDB, docker compose up, lecture réelle du paquet fiscal).
       Fiche : stories/STORY-1264.md.
   - range: "STORY-1263"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, lot 10 n° 36 (EPIC-284, 5 pts) — SYCEBNL : suivi par bailleur (suffixe de compte à l'import, compte racine, états par bailleur) ; balance-service, bilan-service ; en dernier (branche a-ecarts-lot9-v2 de A)"
     source_doc: "prospera-stories/stories/STORY-1263.md"
     reserved_on: "2026-12-19"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 5 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
-      par le poste 2, codée sans Docker, rendue en `code` (PR non fusionnée) pour intégration par le groupe C sur
-      le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite avant le code : stories/STORY-1263.md (docs ouverture).
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : codée sans Docker le 2026-12-19 ; PR prospera-balance-service #219
+      (`MNV-1263`, tête cb0c4c2, base `dev`) et prospera-bilan-service #237 (`MNV-1263`, tête a849dc0, base `MNV-1264`),
+      NON fusionnées, à intégrer par le groupe C sur le poste 1 (bilan après #231 et #236 : rebase sur dev, régénération
+      d'openapi.json, e2e vrai MongoDB, docker compose up, suites Kafka). Fiche : stories/STORY-1263.md.
   - range: "STORY-1262"
     status: "code"
     owner: "Groupe C, lot 10 n° 35 (EPIC-284, 8 pts) — SYCEBNL : budget par projet et par ligne, engagements, tableau d'exécution budgétaire ; bilan-service, module ebnl (D-L9-4) ; après 1234 ✅"

@@ -33,7 +33,7 @@
 | 23 | STORY-1271 lecture d'une pièce que l'OCR ne lit pas (modèle de vision) (lot 5, lot 10 du plan) | B | `prospera-ia-service` (module propre `lecture-piece`) | **code** (19/12) : à intégrer par le poste 1 (après 1248) | ia #24 |
 | 24 | STORY-1207 lecture d'une pièce par le modèle quand l'OCR échoue (lot 5, lot 10 du plan) | D | `prospera-document-service` | **code** (19/12) : à intégrer par le poste 1 (avec ia #24) | ocr #58 |
 | 25 | STORY-1272 rédaction sourcée : lettre de mission, courrier, note à l'OTR, relance (lot 5, lot 10 du plan) | B | `prospera-ia-service` | **code** (19/12) : à intégrer par le poste 1 (après 1248) | ia #25 |
-| 26 | STORY-1263 SYCEBNL : suivi par bailleur (lot 5, lot 10 du plan) | C | `balance-service, bilan-service` | en cours (19/12) | — |
+| 26 | STORY-1263 SYCEBNL : suivi par bailleur (lot 5, lot 10 du plan) | C | `balance-service, bilan-service` (bilan empilée sur 1264) | **code** (19/12) : à intégrer par le poste 1 | balance #219, bilan #237 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -68,6 +68,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 8 | STORY-1285 lettre adaptée | cabinet #16 | (#15 si empilée) : #15 fusionnée d'abord, #16 rebasée sur `dev` ; → B : recopie `missions` 0.9.0 | |
 | 9 | STORY-1286 modèle de base 2027.1 à variantes | cabinet #17 | #15 puis #16 fusionnées, #17 rebasée sur `dev` ; → B : recopie `missions` 0.10.0 ; ⚠ Q-PO-1286-7 avant la publication de la 2027.1 | |
 | 10 | STORY-1264 contributions en nature SYCEBNL (classe 9) | bilan #236 | #231 fusionnée (#236 rebasée sur `dev`) ; `openapi.json` à régénérer ; e2e Mongo et lecture réelle du paquet fiscal | |
+| 11 | STORY-1263 suivi par bailleur SYCEBNL | balance #219 + bilan #237 | #231 puis #236 fusionnées (#237 rebasée sur `dev`) ; `openapi.json` à régénérer ; conflits attendus avec #227 sur `bilan.module.ts`, `plan-d-*.ts` ; e2e Mongo (`ebnl_bailleurs`) | |
 
 **Groupe B**
 
