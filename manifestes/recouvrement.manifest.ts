@@ -121,6 +121,7 @@ export const MANIFESTE_RECOUVREMENT = {
     'recouvrement:promesse:enregistrer',
     'recouvrement:credit:bloquer',
     'recouvrement:credit:debloquer', // DAF seul (distributeur) ; ROC seul (IMF)
+    'recouvrement:creance:abandonner', // STORY-1300 : clore un dossier malgré un reste dû (abandon de créance) ; DAF seul (distributeur)
     'recouvrement:regle:definir',
     'recouvrement:balance:consulter', // « Balance âgée »
     'recouvrement:affectation:definir', // affectation des REC par zone (IMF)
