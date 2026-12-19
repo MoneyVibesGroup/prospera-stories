@@ -375,16 +375,17 @@ reserved_ranges:
       valeurs de départ 2026.2 (toutes A_CONFIRMER) nommées dans les réserves de la DRC. Q-PO-1169-1 → 5 (défauts
       appliqués ; 1 : gabarit réel de compte.cnss.tg à comparer au premier fichier). → B : recopie de paie 0.4.0.
   - range: "STORY-1240"
-    status: "code"
+    status: "done"
     owner: "Groupe C, lot 9 n° 18 (EPIC-286, 5 pts, P5) — sept missions clés en main et compteur « honoraires facturés grâce à Prospera » : prospera-cabinet-service (missions, honoraires), après 1266"
     source_doc: "prospera-stories/stories/STORY-1240.md"
     reserved_on: "2026-12-08"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : codée le 2026-12-16 par le poste 2 sans Docker, rendue en `code` :
-      prospera-cabinet-service PR #15 (`[poste 2]`, base `dev`, NON fusionnée, SHA a76400b4), à intégrer par le groupe C
-      sur le poste 1 (docker compose up, e2e MongoDB réel `test/cles-en-main.e2e-spec.ts`, OpenAPI). 43 suites / 527 tests,
-      mutations 9/9. D-1240-1 → 10, Q-PO-1240-1 → 4 (défauts appliqués, prix conseillé vide) ; manifeste missions 0.8.0
-      (→ B : recopie).
+      Fait le 2026-12-19 : codée le 16/12 par le poste 2 (§1.11), intégrée par C sur le poste 1 :
+      prospera-cabinet-service PR #15 fusionnée → dev `e60e584`. Preuves : e2e MongoDB réel 74/74 (cles-en-main 3/3),
+      docker compose up, gate-1240 31/31 (garde réelle du module, compteur par l'API, OpenAPI des trois routes),
+      unitaires 528. Corrigé à l'intégration : une facture annulée (soldée par avoir) compte et son avoir la retire (plus
+      de double retrait) ; refus de validation 400. D-1240-1 → 10, Q-PO-1240-1 → 4 (défauts appliqués, prix conseillé
+      vide). → B : recopie de missions 0.8.0.
   - range: "STORY-1241"
     status: "code"
     owner: "Groupe C, lot 9 n° 19 (EPIC-286, 3 pts, P3, R4) — le dossier pour la banque signé par le cabinet : visa du cabinet, niveau de preuve, accusés joints ; prospera-bilan-service (module financement)"

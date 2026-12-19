@@ -1,8 +1,7 @@
 # STORY-1240 : Sept missions clés en main et le compteur « honoraires facturés grâce à Prospera » (P5)
 
-Status: code — fiche écrite le 2026-12-16 par le **poste 2** (règle §1.11 de `REGLES-DES-GROUPES.md`), **avant le
-code** ; codée le même jour : `prospera-cabinet-service` PR #15 (`[poste 2]`, base `dev`, **non fusionnée**), à intégrer par le
-groupe C sur le poste 1.
+Status: done (2026-12-19 ; fiche écrite le 2026-12-16 par le **poste 2** (règle §1.11 de `REGLES-DES-GROUPES.md`), **avant
+le code**, codée le même jour ; intégrée par le poste 1 : `prospera-cabinet-service` **#15** → `dev` `e60e584`).
 
 **Épic :** EPIC-286 (lot 9, plan §5.3, n° 18). **Points :** 5. **Proposition :** P5. **Rempart :** P5 (le cabinet vend plus
 de missions, et le voit). **Dépôt :** `prospera-cabinet-service` (dossiers `missions` et `honoraires`).
@@ -57,7 +56,8 @@ Prospera ».
   cabinet crée lui-même ne compte pas, même au libellé semblable ; la marque suit la prestation (modifier le libellé ou
   le prix ne la retire pas ; une prestation retirée garde la marque).
 - **D-1240-7 — Ce que compte le compteur** (`GET /api/v1/cabinet/facturation/honoraires-prospera?mois=AAAA-MM`, mois
-  courant par défaut) : le **HT** des lignes marquées des factures **émises** dans le mois (ni brouillon ni annulée),
+  courant par défaut) : le **HT** des lignes marquées des factures **émises** dans le mois (pas les brouillons ; une
+  facture annulée, c'est-à-dire émise puis soldée par avoir, compte, et son avoir la retire : corrigé à l'intégration),
   **moins** la part marquée des avoirs émis dans le mois (au prorata du HT des lignes marquées dans la facture,
   arrondi au franc), au total et par mission clé en main. **Facturé, pas encaissé** (Q-PO-1240-3). Entiers en FCFA.
 - **D-1240-8 — Portée et droit :** tout le cabinet (organisation), sans nom de client ; lecture sous
@@ -88,7 +88,7 @@ Trois routes neuves (OpenAPI typée) :
 - `POST /api/v1/cabinet/catalogue/missions-cles-en-main/{code}/adoption` (`missions:catalogue:gerer`) : corps `{ prix:
   [{ ref, prixHt }] }` (entiers FCFA) ; 201, les prestations créées (forme `PrestationVue` de 1089 + `cleEnMain`).
   Refus : 404 `MISSION_CLE_INCONNUE`, 409 `MISSION_CLE_DEJA_ADOPTEE`, 409 `PRESTATION_EN_DOUBLE`, 422 `PRIX_A_FIXER`,
-  422 de validation.
+  400 de validation (le `ValidationPipe` de tout le service ; « 422 » corrigé à l'intégration).
 - `GET /api/v1/cabinet/facturation/honoraires-prospera?mois=AAAA-MM` (`missions:mission:consulter`) : `{ devise:
   'XOF', mois, factureHt, avoirsHt, netHt, factures, parMission: [{ code, nom, factureHt, avoirsHt, netHt, factures }] }` ;
   mois mal formé : 422 `MOIS_INVALIDE`.
@@ -144,3 +144,34 @@ retour arrière de l'adoption, marque non posée).
 non joué) sur MongoDB en jeu de répliques ; l'OpenAPI générée ; les routes derrière la vraie garde du module. **→ B** :
 recopie du manifeste `missions` 0.8.0. **→ A/C** : FE-144 amendée P5 lit les trois routes (`prixConseilleHt` toujours `null`
 tant que D-L9-5 tient ; le prix de l'abonnement Prospera ne vient pas de ce service).
+
+## Intégration (poste 1) — 2026-12-19
+
+**Fusion :** `prospera-cabinet-service` **#15** en « Rebase and merge » → `dev` **`e60e584`** (tête de branche testée
+`2b672d1`, arbre identique). La branche partait déjà de `dev` `d8776e8` : rebase sans changement. STORY-1285 (#16) et
+1286 (#17), empilées sur `MNV-1240`, n'étaient pas sur `dev` : #16 a désormais `dev` pour base (à rebaser par son
+intégrateur).
+
+**Défauts corrigés à la source dans la PR :**
+- **Une facture annulée était retirée deux fois.** Le compteur excluait les factures `ANNULEE` tout en retirant leurs
+  avoirs du mois ; or une facture n'est `ANNULEE` qu'une fois émise puis soldée par avoir sans encaissement. L'exclure
+  donnait un net négatif et réécrivait le mois de son émission. Le compteur lit désormais toute facture émise (sauf
+  `BROUILLON`) ; ses avoirs la retirent (D-1240-7 précisée). Spec du service, cas du domaine, e2e MongoDB (facture annulée
+  par un avoir total dans le mois : net inchangé). Forme du contrat inchangée.
+- **L'e2e écrit sur le poste 2 n'avait jamais tourné** : les avoirs posés en base doivent porter un numéro (index unique
+  `{ organisationId, numero }`).
+- Le refus de validation est un **400** (règle du service), pas 422 : fiche corrigée, code inchangé.
+- La pile `scripts/recette/1240/pile-1240.yml` et le scénario `gate-1240.mjs`, que le poste 2 n'avait pas pu écrire.
+
+**Prouvé sur le poste 1** (commentaire « Preuves locales (sans CI GitHub) » de la PR) : prettier, eslint, tsc, build : 0 ;
+unitaires 43 suites, **528** réussis, 5 sautés ; **e2e sur vrai MongoDB en jeu de répliques : 9 suites, 74/74** (dont
+`cles-en-main.e2e-spec.ts` 3/3) ; images `verification` et `runtime` (Node 24) ; **`docker compose up`** du service
+(MongoDB rs, Kafka KRaft) : démarré, aucune `UnknownDependenciesException` ; **scénario `gate-1240` 31/31** sur le vrai
+service derrière la vraie garde du module (403 `MISSIONS_NOT_ENTITLED` avant l'état publié, lu ensuite sur Kafka) : les
+sept, prix conseillé `null`, adoptions et refus (403, 422 `PRIX_A_FIXER` et `PRIX_INCONNU`, 400, 409 ×2, 404), rien de
+créé d'automatique, mission signée puis facture émise et avoir **par l'API** : 300 000 comptés (ligne propre exclue),
+avoir de 70 000 → 60 000 au prorata, net 240 000, détail = total ; 422 `MOIS_INVALIDE` ; lectures sans écriture ;
+**OpenAPI** : les trois routes, `AdoptionDto`, paramètres `code` et `mois`, bearer.
+
+**Reste ouvert :** **→ B** recopie du manifeste `missions` 0.8.0 au catalogue (inchangé à l'intégration). **→ A/C** :
+FE-144 amendée P5 lit les trois routes.
