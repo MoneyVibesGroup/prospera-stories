@@ -1,7 +1,7 @@
 # STORY-1287 : PaddleOCR dans document-service
 
-Status: ready-for-dev — fiche écrite avant le code le 2026-12-17 (demande de l'utilisateur du 17/12) ; code pendant la
-pause Docker, preuves Docker après « Docker rendu »
+Status: done — livré le 2026-12-19 (prospera-ocr-service #57, `dev` `b97c613`, preuves locales sans CI GitHub) ;
+fiche écrite avant le code le 2026-12-17 (demande de l'utilisateur du 17/12)
 
 **Demande :** l'utilisateur, 17/12 : « Intègre PaddleOCR, et intègre-le pour l'analyse des images et tout le processus.
 Ajoute Qwen-VL et olmOCR comme note. » Étape 2 du socle « documents et lots »
@@ -56,10 +56,11 @@ lus par le modèle de langage), qui s'appuient sur les boîtes.
 - **D-1287-1 — Un sidecar Python, pas un portage** : PaddleOCR n'a pas de binding Node maintenu ; un processus Python
   à part garde le service Node léger et laisse le moteur se remplacer sans toucher à Nest. API en bibliothèque
   standard (`http.server`), **une lecture à la fois** (mémoire bornée, file côté Nest par BullMQ), port interne 8866.
-- **D-1287-2 — Versions** : `paddleocr==3.1.0`, `paddlepaddle==3.1.0` (roues CPU de PyPI), Python 3.11 ; la liste
-  complète figée (`pip freeze`) est écrite dans l'image (`/app/versions.txt`) et rendue par `GET /sante`. La première
-  construction sous Docker vérifie la paire ; si elle ne s'installe pas, la paire stable précédente est épinglée et la
-  fiche le dit.
+- **D-1287-2 — Versions** : le **trio** `paddleocr==3.2.0`, `paddlex[ocr-core]==3.2.1`, `paddlepaddle==3.2.0` (roues CPU
+  de PyPI), Python 3.11, `numpy==1.26.4`, `pillow==11.3.0` ; la liste complète figée (`pip freeze`) est écrite dans
+  l'image (`/app/versions.txt`). La paire 3.1.0 d'abord épinglée a échoué au premier build (18/12) : paddleocr 3.1.0 ne
+  bornait pas paddlex, pip prenait paddlex 3.8.0 (`PaddlePredictorOption.__init__()` au préchauffage) ; paddleocr 3.2.0
+  borne paddlex à 3.2.x.
 - **D-1287-3 — Modèles** : PP-OCRv5 *mobile* (détection) et modèle de reconnaissance latin (`lang=fr`), téléchargés au
   build par un préchauffage ; le *server* (plus juste, 3 à 5 fois plus lent sur processeur) reste une variable
   (`PADDLE_DETECTION`, `PADDLE_RECONNAISSANCE`). Redressement de la page déformée (`UVDoc`) coupé par défaut
@@ -101,6 +102,34 @@ lus par le modèle de langage), qui s'appuient sur les boîtes.
   olmOCR) : le plan du lot 9 (§4.4) les citait pour la lecture des pièces. **Décision : une simple note, hors 1.0**
   (plusieurs minutes par page sur ce poste, sans carte graphique) ; à reconsidérer avec une carte graphique. Fable ne
   s'y prononce pas.
+
+## Livraison du 2026-12-19
+
+prospera-ocr-service #57 fusionnée en rebase (`dev` `b97c613`, arbre identique à la branche testée). Preuves sous le
+verrou (`.reprise-groupe-D/travail-paddle.sh`, pile `grp-d-1287`) :
+- **Construire** : tests Python dans l'image 28/28 ; image du sidecar 792 s, 2,33 Go ; préchauffage lu.
+- **CI sur Node 24** : Kafka natif, lint, build 0 ; e2e 21/21 suites (308) ; unitaires 1863/1864. Le seul rouge,
+  `src/openapi.spec.ts` (cliché), vient de l'étage `verification` du Dockerfile qui ne copie pas `openapi.json`
+  (défaut déjà sur `dev`) ; la même spec passe sur le poste au SHA testé (7/7).
+- **Mesurer** : sidecar prêt en 25 s (moteur en 20 s) ; mémoire 375 Mio au repos, pointe 1,35 Gio (`docker stats`),
+  RSS de pointe 1,59 Go, sous la borne de 2 Go ; specs sur Node 24 104 passés ; repli réel (sidecar arrêté) vert :
+  Tesseract lit, cause « délai dépassé » (le nom ne se résout plus). Avant : Python 28/28, mutations 11/11 (TypeScript)
+  et 4/4 (Python).
+
+**Mesure comparative (AC-6)**, pièces fabriquées sans donnée réelle, erreur par caractère (texte normalisé) :
+
+| Pièce | Tesseract : erreur / ms / confiance | PaddleOCR : erreur / ms / confiance / lignes |
+|---|---|---|
+| scan de constat (PDF, JPEG 85) | 0,000 / 2674 / 0,92 | 0,000 / 7637 / 0,96 / 9 |
+| sample.png (scan de livre) | 0,003 / 1250 / 0,90 | 0,006 / 3080 / 0,96 / 8 |
+| ticket de travers (4°, JPEG 60) | 0,018 / 1114 / 0,89 | 0,083 / 4282 / 0,98 / 16 |
+| facture tournée à 90° (JPEG 75) | **0,824** / 2077 / 0,25 | **0,048** / 3948 / 0,97 / 16 |
+
+Lecture : sur un scan droit, Tesseract fait aussi bien, deux à trois fois plus vite ; PaddleOCR l'emporte nettement sur
+la photo tournée (angle 90 détecté ; zones rendues dans le repère de la photo, titre à droite, AC-5 vert). Paddle se dit
+sûr de lui même quand il se trompe (0,98 sur le ticket à 8 % d'erreur) : le seuil à part de Q-D-60 est justifié. Critères
+de Q-D-59 pour faire d'`auto` le défaut : temps (≤ 10 s par page, 3 à 8 s ici) et mémoire (≤ 2 Go) tenus ; l'avantage en
+erreurs reste à prouver sur un **échantillon réel** de photos (STORY-1288).
 
 ## Preuves attendues
 
