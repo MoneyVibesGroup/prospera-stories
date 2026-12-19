@@ -1,8 +1,8 @@
 # STORY-1271 : La lecture d'une pièce que l'OCR ne lit pas — un modèle de vision, une confiance par champ, rien sans confirmation
 
-Status: in-progress (2026-12-19) — **poste 2** (règle §1.11) ; lot 10 de B, n° 15 (`coordination/PLAN-LOT-9-2026-12-08.md`
-§4, ligne 15), prise par le poste 2 (décision de l'utilisateur du 19/12). Sera marquée `code` (PR non fusionnée, base
-`dev`) et intégrée par le poste 1. Suivie par **STORY-1207** (D, `document-service`), codée juste après.
+Status: code (2026-12-19) — **poste 2** (règle §1.11) ; lot 10 de B, n° 15 (`coordination/PLAN-LOT-9-2026-12-08.md`
+§4, ligne 15), prise par le poste 2 (décision de l'utilisateur du 19/12). PR de code **`prospera-ia-service` #24** (base `dev`,
+tête `4c46ae8`, NON fusionnée), à intégrer par le poste 1. Suivie par **STORY-1207** (D, `document-service`), codée juste après.
 
 **Épic :** EPIC-250 (« lire, classer, contrôler ») · FR-99 (la lecture d'une pièce extrait, classe et pré-remplit, sans jamais
 valider ni rejeter), FR-145 (un modèle de vision sous le même contrat) · spines AD-24, AD-25, AD-26, AD-27, AD-31, AD-41.
@@ -47,7 +47,7 @@ modèle n'a pas lu n'est pas deviné ; sans modèle de vision, la capacité le d
 ## Contrat annoncé avant le code (« ⚠ Contrats » du journal de B, 19/12)
 
 **Aucun contrat de plateforme, aucune route, aucun fait Kafka, aucun manifeste, aucun code neuf** (`codes-ia.json` reste
-v4/v5/v6, `contrats-ia-v6`). La capacité est **`piece/lecture@1`** (famille `lecture-piece`, origine `LANGAGE`, niveau
+v4/v5/v6, `contrats-ia-v6`). La capacité est **`piece/lecture@1`** (famille `lecture-pieces`, origine `LANGAGE`, niveau
 `EXTRACTION`, maturité `N0`, `NON_ENGAGEANT`, `effets: []`, droit `ia:capacite:consulter`). Elle passe par le **port
 unique** quand 1248 l'inscrira (ligne au pack cabinet, module consommateur `comptabilite`, à confirmer par B) ; rien n'est
 servi avant. **Capacité sur le chemin du port, par `POST /api/v1/ia/{organisationId}/propositions`** (aucune route neuve).
@@ -85,13 +85,12 @@ servi avant. **Capacité sur le chemin du port, par `POST /api/v1/ia/{organisati
 
 Rien n'est renommé ni retiré ; tout est en ajout :
 
-1. `passerelle/client.ts` : `MessageDeLangage.content` accepte aussi une liste de parties (`text`, `image_url`) ; une
-   méthode `completerParties(...)` (même `fetch`, même minuteur) ; un client peut être construit pour **un autre modèle** du
-   même serveur.
+1. `passerelle/client.ts` : `MessageDeLangage.content` accepte aussi une liste de parties (`text`, `image_url`) ;
+   `pourLeModele(modele, delaiMs)` rend le même client pour **un autre modèle** du même serveur (même adresse, même clé).
 2. `passerelle/configuration.ts` : un champ facultatif `parCapacite` lu de **`LLM_MODELES_CAPACITES`** (JSON fermé) :
    `{ "piece/lecture@1": { "modele": "…", "region"?: "…", "delaiMs"?: n, "vision": true, "horsInstanceDeclare"?: bool } }`
    (D-1268-2 : le modèle **par capacité**). Même serveur et même clé que `LLM_BASE_URL` ; aucune clé d'API dans le JSON.
-3. `passerelle/passerelle.service.ts` : `PasserelleDeLangage.lire(demande)` (ne lève jamais) : modèle de la capacité,
+3. `passerelle/passerelle.service.ts` (et `passerelle/lecture.ts`, les formes) : `PasserelleDeLangage.lire(demande)` (ne lève jamais) : modèle de la capacité,
    déclaration de transfert, santé implicite sur le texte, masquage du texte, ligne `ENVOI_PASSERELLE` acquittée AVANT
    l'appel (taille, empreinte, nombre d'images : **jamais le contenu**), appel, ligne `RESULTAT_PASSERELLE` liée.
 4. `capacites/fiche.ts` : champ facultatif `vision` de la fiche (la lecture, appelée **avant** la règle) ;
@@ -141,7 +140,7 @@ chaque genre.
 
 - **D-1271-1** — **Une seule capacité, `piece/lecture@1`**, qui lit le texte ET les images (le texte seul marche : un
   modèle de vision lit aussi du texte). Le type de pièce est **fourni** ou **classé** par l'assistant (FR-99). Famille
-  `lecture-piece`, module consommateur `comptabilite` (le dossier et ses pièces), à confirmer par B à l'inscription.
+  `lecture-pieces`, module consommateur `comptabilite` (le dossier et ses pièces), à confirmer par B à l'inscription.
 - **D-1271-2** — **Champs, clés et formats = ceux de `document-service`** (`date`, `montantHT`…, chaîne normalisée) : D
   écrit les valeurs lues là où il écrit déjà celles de Tesseract, sans table de correspondance.
 - **D-1271-3** — **Modèle par capacité** (AC du point 6 du PO) : variable `LLM_MODELES_CAPACITES` (JSON fermé), même serveur
@@ -160,7 +159,7 @@ chaque genre.
   « validé » ; le seuil `sur` n'ouvre aucune écriture automatique (`aConfirmer: true` toujours).
 - **D-1271-8** — **Pièce illisible = état, pas erreur** : aucun champ lu ⇒ `PIECE_ILLISIBLE` (200) ; le lot de `document-service`
   continue (FR-99, « sans arrêter le lot »).
-- **D-1271-9** — **Corps JSON à 2,5 Mo** (`main.ts`) : trois images de 500 Ko en base64 ; la limite par défaut de Nest
+- **D-1271-9** — **Corps JSON à 2,5 Mo** (`main.ts` ; un corps plus gros rend `413`, et non `ERREUR_INTERNE` : `contrats/filtre-des-codes.ts`) : trois images de 500 Ko en base64 ; la limite par défaut de Nest
   (100 Ko) refuserait toute image. Elle vaut pour tout le service (la route est gardée par jeton ; une limite par route
   demanderait de sortir du cadre de Nest) ; à relire en revue de sécurité (Q-PO-1271-4).
 - **D-1271-10** — **Une page par image, trois au plus** : `document-service` réduit chaque page (grand côté ≤ 1 600 px, JPEG,
@@ -203,3 +202,38 @@ chaque genre.
   aucun entraînement ; aucune lecture d'un PDF ni d'un fichier ; aucune correction apprise (STORY-1288).
 - **Aucune preuve avec un vrai modèle** : la preuve avec un vrai modèle (Docker Model Runner) est celle du poste 1 ; ici un
   faux serveur compatible OpenAI.
+
+## Livraison (poste 2)
+
+**PR de code** : `prospera-ia-service` **#24** (`MNV-1271`, tête `4c46ae8`, base `dev`, **NON fusionnée**). Aucun Docker, aucun vrai
+modèle : un faux serveur compatible OpenAI (`test/ia/faux-vision.ts`).
+
+**Livré**
+- Module propre `src/modules/ia/lecture-piece/` : `referentiels.ts` (chargeur du fichier daté, échec fermé), `regles.ts` (entrée
+  fermée, consigne, formats, validation champ par champ), `lecture-piece.service.ts` (`lireLaPiece` avant la règle, `proposer`
+  la règle pure), `fiche.ts` (`ficheLectureDePiece`), `lecture-piece.module.ts`. Fichier daté `lecture-piece@0` copié à l'octet
+  dans `src/vendor/lecture-piece/` (`ORIGINE.json`, commit `9c4cee75`).
+- Ajouts à la passerelle et au port, tous en ajout : `client.ts` (`content` en parties, `pourLeModele`), `configuration.ts`
+  (`LLM_MODELES_CAPACITES`), `passerelle/lecture.ts` + `PasserelleDeLangage.lire`, `capacites/fiche.ts` (`vision`),
+  `port.service.ts` (lecture avant la règle), `main.ts` (corps 2,5 Mo), `contrats/filtre-des-codes.ts` (413). `ia.module.ts` :
+  `imports: [ModuleLecturePiece]`.
+- **Écart de contrat constaté au code** : la famille du catalogue est **`lecture-pieces`** (liste fermée de
+  `proposition.schema.json`), non `lecture-piece` : le port refusait la proposition (`proposition hors contrat`) ; corrigé.
+
+**Preuves** (Node 25 local ; la CI et le poste 1 jouent Node 24)
+- eslint `{src,test,scripts}` 0, `tsc --noEmit` 0, `nest build` 0.
+- jest : 25 suites passées (2 sautées), **431 verts / 74 sautés** ; **50 tests de 1271** (47 dans `lecture-piece/` : 36 unitaires et
+  11 par le port, plus 3 sur la limite du corps JSON dans `test/contrat/corps-json.spec.ts`), balayage de la CI sans faute.
+- Mutations : **19/19 rouges** (`_wt-p2-mut1271.py`) : champ hors liste compté et rendu, confiance non bornée, seuil d'écart, champ
+  sans citation, plafond d'écart arithmétique, entrée vide, signature d'image, `aConfirmer`, modèle de vision absent, transfert non
+  déclaré, santé implicite, isolation par organisation, modèle de la capacité, image non envoyée, texte non masqué, échec ouvert du
+  journal, clé inconnue de `LLM_MODELES_CAPACITES`, limite du corps JSON.
+- Montré par les tests : image et texte jamais au registre ni dans la proposition (rétention zéro) ; aucune connexion sans modèle
+  de vision ; rien ne part sans déclaration vers un modèle hors de l'instance ; ligne d'envoi acquittée avant l'appel ;
+  `HT + TVA ≠ TTC` signalé et jamais corrigé ; une fiche sans `vision` passe comme avant.
+
+**Reste au poste 1** : `docker compose up` (câblage de `ModuleLecturePiece`) ; `test/mongo` et `test/pile` ; suites Kafka ;
+**un vrai modèle de vision** (Docker Model Runner : poser `LLM_MODELES_CAPACITES={"piece/lecture@1":{"modele":"…","vision":true}}`,
+mesurer les seuils 0,8 et 0,5 sur de vraies pièces, Q-PO-1271-5) ; inscription de `ficheLectureDePiece(service)` et de la ligne
+`piece/lecture@1` (module `comptabilite` à confirmer) au pack cabinet après 1248 ; clause C11 du manifeste `comptabilite` (C) ;
+rebase (`ia.module.ts` : même ligne que #13, #19, #20, #21, #22).

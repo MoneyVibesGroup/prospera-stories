@@ -30,8 +30,8 @@
 | 20 | STORY-1252 trésorerie à 13 semaines et dossiers fragiles (lot 5, lot 9 du plan) | B | `prospera-ia-service` | **code** (19/12) : à intégrer par le poste 1 (après 1248) | ia #22 |
 | 21 | STORY-1253 impact d'une mesure sur le portefeuille, courrier prêt (lot 5, lot 9 du plan) | B | `prospera-ia-service` (empilée sur #22) | **code** (19/12) : à intégrer par le poste 1 (après #22) | ia #23 |
 | 22 | STORY-1264 SYCEBNL : contributions volontaires en nature (classe 9) (lot 5, lot 10 du plan) | C | `bilan-service` (module `ebnl`, empilée sur 1262) | **code** (19/12) : à intégrer par le poste 1 (après #231) | bilan #236 |
-| 23 | STORY-1271 lecture d'une pièce que l'OCR ne lit pas (modèle de vision) (lot 5, lot 10 du plan) | B | `prospera-ia-service` | en cours (19/12) | — |
-| 24 | STORY-1207 lecture d'une pièce par le modèle quand l'OCR échoue (lot 5, lot 10 du plan) | D | `prospera-document-service` | réservée (19/12), codée dans l'ordre du lot 5 | — |
+| 23 | STORY-1271 lecture d'une pièce que l'OCR ne lit pas (modèle de vision) (lot 5, lot 10 du plan) | B | `prospera-ia-service` (module propre `lecture-piece`) | **code** (19/12) : à intégrer par le poste 1 (après 1248) | ia #24 |
+| 24 | STORY-1207 lecture d'une pièce par le modèle quand l'OCR échoue (lot 5, lot 10 du plan) | D | `prospera-document-service` | suivante (19/12) : codée juste après 1271 | — |
 | 25 | STORY-1272 rédaction sourcée : lettre de mission, courrier, note à l'OTR, relance (lot 5, lot 10 du plan) | B | `prospera-ia-service` | en cours (19/12) | — |
 | 26 | STORY-1263 SYCEBNL : suivi par bailleur (lot 5, lot 10 du plan) | C | `balance-service, bilan-service` | réservée (19/12), codée dans l'ordre du lot 5 | — |
 
@@ -83,6 +83,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 8 | STORY-1250 rattachement d'un compte inconnu | ia #21 | 1248 fusionnée ; inscription au pack cabinet (lignes `balance/rattachement@1` et `balance/rattachement-recalcule@1`, module `balance`) ; conflit trivial possible avec #13, #19, #20 (`ia.module.ts`) | |
 | 9 | STORY-1252 trésorerie à 13 semaines et dossiers fragiles | ia #22 | 1248 fusionnée ; inscription au pack cabinet (ligne `cabinet/tresorerie-13-semaines@1`, module `comptabilite`) ; conflit trivial possible avec #13, #19, #20, #21 (`ia.module.ts`) | |
 | 10 | STORY-1253 impact d'une mesure sur le portefeuille, courrier prêt | ia #23 | **#22 fusionnée** (PR empilée, base `MNV-1252`, à rebaser sur `dev`) ; 1248 fusionnée ; inscription au pack cabinet (ligne `cabinet/impact-mesure@1`, module `comptabilite`) ; première mesure réelle à publier (C, PO) ; conflit trivial possible avec #13, #19, #20, #21, #22 (`ia.module.ts`) | |
+| 11 | STORY-1271 lecture d'une pièce que l'OCR ne lit pas (modèle de vision) | ia #24 | 1248 fusionnée ; inscription au pack cabinet (ligne `piece/lecture@1`, module `comptabilite` à confirmer) ; un vrai modèle de vision (`LLM_MODELES_CAPACITES`) ; conflit trivial possible avec #13, #19, #20, #21, #22 (`ia.module.ts`) ; touche `passerelle/`, `capacites/fiche.ts`, `port.service.ts`, `main.ts` | |
 
 **Groupe D**
 

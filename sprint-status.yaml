@@ -616,16 +616,19 @@ reserved_ranges:
       PR de code : prospera-ia-service #23 (`MNV-1253`, base `MNV-1252` = #22, tête 47fda92, NON fusionnée) ; à intégrer par le poste 1 après
       1248 et #22. Le fichier daté des mesures part vide (aucune mesure publiée). Mutations 59/59, jest 482 verts, balayage 52/52.
   - range: "STORY-1271"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe B, lot 10 n° 15 (EPIC-250, 8 pts) — lecture d'une pièce que l'OCR ne lit pas (modèle de vision), confiance par champ, rien sans confirmation ; prospera-ia-service"
     source_doc: "prospera-stories/stories/STORY-1271.md"
     reserved_on: "2026-12-19"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 5 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
-      par le poste 2, codée sans Docker, rendue en `code` (PR non fusionnée) pour intégration par le groupe B sur
-      le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite le 2026-12-19 (`stories/STORY-1271.md`, D-1271-1 → 12,
-      Q-PO-1271-1 → 5, section « Ce que 1207 doit savoir »), contrat annoncé dans « ⚠ Contrats » du journal de B ; ajouts à la
-      passerelle annoncés (demande à B).
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 5 du poste 2, décision de l'utilisateur du 19/12) : `code` le 2026-12-19,
+      PR de code `prospera-ia-service` #24 (`MNV-1271`, tête 4c46ae8, base `dev`, NON fusionnée), à intégrer par le groupe B
+      sur le poste 1 après 1248. `piece/lecture@1` (famille `lecture-pieces`, `LANGAGE`, `EXTRACTION`, `N0`, `NON_ENGAGEANT`),
+      module propre `lecture-piece`, fichier daté `lecture-piece@0` ; ajouts à la passerelle (`LLM_MODELES_CAPACITES`,
+      `PasserelleDeLangage.lire`, champ `vision` de la fiche, corps JSON 2,5 Mo). eslint 0, tsc 0, build, jest 431 verts / 74
+      sautés (50 de 1271), balayage 0, mutations 19/19. Reste au poste 1 : `docker compose up`, `test/mongo`, `test/pile`,
+      Kafka, un vrai modèle de vision (seuils sur de vraies pièces), inscription au pack cabinet, clause C11, rebase.
+      Fiche : `stories/STORY-1271.md` (D-1271-1 → 12, Q-PO-1271-1 → 5, « Ce que 1207 doit savoir »).
   - range: "STORY-1272"
     status: "in-progress"
     owner: "Groupe B, lot 10 n° 16 (EPIC-251, 8 pts) — rédaction sourcée : lettre de mission, courrier au client, note à l'OTR, relance d'honoraires ; prospera-ia-service"
