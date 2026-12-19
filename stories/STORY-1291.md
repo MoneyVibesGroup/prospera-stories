@@ -1,6 +1,7 @@
 # STORY-1291 : appliquer la matrice de délégation à la décision ; celui qui décide ne paie pas
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-19 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-19 **avant le code** ; code rendu le 2026-12-19 : sinistres PR **#35**
+(`MNV-1291`, tête `dcadd72`, base `MNV-1290`), non fusionnée, à intégrer par le poste 1 après #34.
 
 **Complexité :** forte (une suppléance datée et son registre, deux limites séparées par rôle, le montant validé du signataire, le cumul anti-fractionnement, trois constats de séparation, ce que 1296 lira)
 
@@ -46,6 +47,7 @@ Status: in-progress (poste 2) — fiche écrite le 2026-12-19 **avant le code**.
 - **D-1291-8 — Les constats sont calculés à la lecture, jamais stockés.** `CONFORME` : la règle tient et aucun refus ; `ALERTE` : la règle tient mais un refus de séparation ou de délégation a bloqué une tentative (la ligne de piste est citée) ; `VIOLATION` : l'état du dossier viole la règle (impossible par la machine, possible par une reprise de données ou une écriture hors machine, d'où le contrôle permanent). Les refus sont lus dans la piste d'audit chaînée (AD-17).
 - **D-1291-9 — La provision du dossier n'entre pas dans la décision de paiement** (D-1291-3) ; la fiche de 1290 n'est pas modifiée.
 - **D-1291-10 — Le niveau de la fiche (1290) suit le cumul.** La fiche copie le niveau requis ce jour-là : elle le calcule maintenant avec le cumul anti-fractionnement, donc le signataire voit le comité avant de décider ; la fiche déjà figée ne change pas.
+- **D-1291-11 — Le contrôle du niveau 1 se juge sur le montant évalué (inchangé de 1003) et les offres engagées.** Un dossier évalué au-delà de 1 000 000 FCFA n'a pas de contrôle du niveau 1 : le signataire ne le ramène pas sous le seuil par un montant validé plus bas sans réévaluer (`CONTROLE_IMPOSSIBLE`, puis 10a refusée `CONTROLE_ABSENT`). La décision se prépare sur le montant évalué ; la fiche de 1290 montre le niveau avant la décision.
 
 ## Questions au PO (défaut appliqué)
 
@@ -66,3 +68,18 @@ Status: in-progress (poste 2) — fiche écrite le 2026-12-19 **avant le code**.
 ## Reste (hors 1291)
 
 - 1292 le comité ; 1293 l'offre ; 1295 contre-proposition, refus ; 1296 l'ordre refuse `ceuxQuiOntDecide` et recalcule le cumul des montants **ordonnés** ; honoraires ; double contrôle `DG` de la modification de la matrice ; état des délégations exercées (30 jours) ; alerte `AUD` à la création d'une suppléance (« → B »).
+
+---
+
+## Livraison (poste 2)
+
+**2026-12-19** — `prospera-sinistres-service` **#35** (`MNV-1291`, tête `dcadd72`, base `MNV-1290`, non fusionnée, empilée sur #34) :
+
+- `delegation/` : `limites-2026.1.json` + `limites.ts` (paiement et provision séparés, empreinte `ba245096…` testée), `suppleance.ts` (pur : jugement et usage d'une suppléance), `decisions.ts` (registre `validation.decisions`, cumul, vie de l'offre, `ceuxQuiOntDecide`), `registre-des-suppleances.ts` (mémoire et Mongo, collection `sinistres_suppleances`), `suppleances.controller.ts` ; `partie/constats-de-separation.ts` ; machine : la limite de paiement du rôle de signature ; service : `preparerLaValidation` (montant validé, suppléance, cumul), `creerUneSuppleance`, `lesSuppleances`, `separation` ; DTO de la transition (`montantValide`, `nature`, `suppleanceId`) ; manifeste `sinistres` : deux GET en lecture seule (copie à l'octet, origine `02f7f2a4`, empreinte `88c95ec4…`).
+- **Prouvé sans Docker** : 19 purs + 11 de service (dépôt mémoire) + 3 d'invariant de route ; suite complète 74 suites vertes, 1310 tests (2 suites rouges : `app.module.invariant` et `app-cablage.invariant`, binding Kafka natif absent) ; tests existants sans régression (565 sur dossiers, partie, machine, décision) ; `tsc --noEmit`, `eslint` des fichiers touchés, `npm run build` : 0. **15 mutations, toutes rouges** sur l'assertion : durée non bornée, groupe accepté, dates ignorées, délégant ignoré, limites confondues, délégation jugée sur l'évalué, cumul sans les engagés, offre remplacée comptée, décision écrasée, décideurs ignorés, refus jamais alerte, validé au-delà de l'évalué, limite de paiement non passée à la machine, rôle du délégant non pris, constat `MONTANT_VALIDE` non posé.
+- **Écarts au PRD, nommés** : la limite de provision et son cumul sont posés en paramètre et en fonction (testés) mais pas appliqués ici : la validation d'une provision s'écrit chez `assurance` (AD-11) ; les honoraires par niveau, la modification de la matrice avec double contrôle du `DG`, l'état des délégations exercées et l'alerte `AUD` à la création (« → B ») restent hors story ; la révocation anticipée d'une suppléance aussi (Q-PO-1291-3).
+- **Pour les suivantes** : 1292 écrit les voix du comité dans `validation.decisions` ; 1293 passe par 10b (engage la décision) ; 1295 : 15, 16, 27 rendent l'offre sans effet seuls ; 1296 refuse `ceuxQuiOntDecide` à l'émission de l'ordre (cumul 2) et lit `cumulEngage`.
+
+**Reste à prouver sur le poste 1**
+- `docker compose up` du service (nouveau modèle Mongo `SinistresSuppleance`, `SuppleancesController`) ; suites de câblage (`app.module.invariant`, `app-cablage.invariant`) et Kafka ; banc MongoDB réel de `dossiers.service.spec` (`MONGODB_URI_TEST`, `validation.decisions` en Mixed) ; e2e HTTP sans stub (les nouvelles routes n'ont pas d'e2e ici) ; rebase sur `origin/dev` après #34.
+- **Recopier le manifeste `sinistres` depuis le SHA fusionné** de la PR de docs de 1291 : `sources-des-manifestes.ts` vise `02f7f2a4` (SHA de la branche `docs-1291` avant fusion en « Rebase and merge », qui le réécrit) ; l'empreinte `88c95ec4…` reste la bonne.

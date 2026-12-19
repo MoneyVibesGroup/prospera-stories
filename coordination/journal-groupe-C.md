@@ -4,6 +4,13 @@
 
 ## État
 
+- 🖥 STORY-1291 — **code** : sinistres PR #35 (`MNV-1291`, tête `dcadd72`, base `MNV-1290`), non fusionnée, à intégrer par le
+  poste 1 (après #34). La matrice de délégation appliquée à la décision : suppléance datée (personne nommée, 30 jours,
+  registre), limites de paiement et de provision séparées par rôle, montant validé du signataire, cumul anti-fractionnement
+  (`validation.decisions`), « celui qui décide ne paie pas » par la personne, constats de séparation lisibles de `AUD`
+  (`GET …/dossiers/{id}/separation`, `GET /sinistres/suppleances`). **Reste à prouver sur le poste 1** : `docker compose up`,
+  suites de câblage et Kafka, banc MongoDB réel, e2e sans stub, recopie du manifeste `sinistres` depuis le SHA fusionné,
+  rebase après #34. Fiche : `stories/STORY-1291.md`.
 - 🖥 STORY-1290 — **code** : sinistres PR #34 (`MNV-1290`, tête `459ba43`, base `dev`), non fusionnée, à intégrer par le
   poste 1 (en tête de la pile 1290 → 1299). Envoi en validation avec une fiche de décision figée (points forts et vigilances
   sourcés, tolérances 10 % / 25 % datées, aucun pourcentage au corporel, fraude seule bloquante) et renvoi motivé (11, 12, 13)
