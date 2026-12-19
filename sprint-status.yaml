@@ -445,7 +445,7 @@ reserved_ranges:
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 5 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
       par le poste 2, codée sans Docker, rendue en `code` (PR non fusionnée) pour intégration par le groupe C sur
-      le poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire juste avant le code.
+      le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite avant le code : stories/STORY-1263.md (docs ouverture).
   - range: "STORY-1262"
     status: "code"
     owner: "Groupe C, lot 10 n° 35 (EPIC-284, 8 pts) — SYCEBNL : budget par projet et par ligne, engagements, tableau d'exécution budgétaire ; bilan-service, module ebnl (D-L9-4) ; après 1234 ✅"
