@@ -1,8 +1,7 @@
 # STORY-1272 : La rédaction sourcée — lettre de mission, courrier au client, note à l'OTR, relance d'honoraires : chaque phrase de fait reliée à sa source, jamais envoyée seule
 
-Status: in-progress (2026-12-19) — **poste 2** (règle §1.11) ; lot 10 de B, n° 16 (`coordination/PLAN-LOT-9-2026-12-08.md`
-l. 269), reprise par le poste 2 (décision de l'utilisateur du 19/12). Sera marquée `code` (PR non fusionnée, base `dev`) et
-intégrée par le poste 1.
+Status: code (2026-12-19) — **poste 2** (règle §1.11) ; lot 10 de B, n° 16 (`coordination/PLAN-LOT-9-2026-12-08.md`
+l. 269), reprise par le poste 2 (décision de l'utilisateur du 19/12). Marquée `code` (PR non fusionnée, base `dev`) ; à intégrer par le poste 1.
 
 **Épic :** EPIC-251 (« les capacités de langage et de calcul : prévoir, rédiger… ») · FR-112 (un brouillon n'est jamais envoyé seul ;
 gabarit ou modèle de langage, il le dit), FR-113 (un résumé dit d'où vient chaque phrase), FR-120 (la règle fait foi) · spines AD-6,
@@ -127,3 +126,11 @@ L'écran (FE-190, A) ; l'envoi (le cabinet) ; la lecture des missions, honoraire
 ## Fusion
 
 La PR de code est en base `dev`, `code`, **non fusionnée** : inerte tant que le catalogue ne l'inscrit pas. `ia.module.ts` reçoit `imports: [ModuleRedaction]` : conflit trivial possible avec #13, #19 → #23, même ligne.
+
+## Livraison (poste 2, 19/12)
+
+- **PR** : prospera-ia-service **#25** (`MNV-1272`, tête `77e9cc5`, base `dev`, **non fusionnée**). Fiche, fichier daté (deux versions : ouverture #1615, marque « non sourcé » #1616) et annonce : prospera-stories.
+- **Prouvé sans Docker** : eslint 0, tsc 0, build (fichier dans `dist/vendor/redaction/`), jest complet 23 suites passées / 2 sautées, 439 verts / 74 sautés (58 de 1272), balayage de la CI à 0 faute ; **mutations 38/38 tuées** sur l'assertion (fait sans source, phrase non sourcée déguisée en fait ou sans marque, aucun fait sourcé admis, segment verrouillé reformulé ou recopié, texte du segment non vérifié, article non résolu cité, extrait du corpus perdu, article en double, facture du jour tenue pour échue, total faux ou absent, un jour de retard, échéance avant la facture, montant non entier, clé hors liste, type hérité de `Object`, type de source libre, fait en double, brouillon « envoyé », portée, confiance, sourçage, clause ou articles envoyés au modèle, destinataire non masqué, repli vide, mention non sourcée, effet, fiche engageante, langage non déclaré, empreinte, chiffre dans un gabarit, types libres). Par le port avec un faux serveur compatible OpenAI : modèle honnête (`LANGAGE`), montant inventé (repli `CHIFFRE_NON_SOURCE`), panne et réponse illisible (repli), octets envoyés (nom masqué ; jamais la clause, un segment verrouillé ni les articles), segment verrouillé sans appel au modèle, isolation par organisation, décision par `decidee`.
+- **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `ModuleRedaction`), `test/mongo`, `test/pile`, suites Kafka (Node 24), vrai modèle de langage, inscription au pack cabinet (ligne `cabinet/redaction-sourcee@1`, module `missions` à confirmer) après 1248, lien du jeton `ANCRAGE_REDACTION` à `AncrageLegal` après 1249 (sans lui, aucun article n'est cité) et test de contrat contre le vrai corpus, crochet `verifier` de la passerelle après 1271 (D-1272-7), clause C11 du manifeste `missions` (C), rebase (`ia.module.ts` : même ligne que #13, #19 → #23).
+- **Écarts** : aucun fichier de B touché (1271 modifie `passerelle/`, `fiche.ts`, `port.service.ts`) ; le texte d'un modèle n'est pas vérifié phrase par phrase (D-1272-7, demande à B) ; sans ancrage lié, la note à l'OTR ne cite aucun article ; la passerelle remplace tout le texte, donc la reformulation d'une clause se lit dans `redaction.texte` (`mode: LANGAGE`), identique à l'avant sinon ; `npm ci` sur ce poste : `--ignore-scripts` ; le `node_modules` partagé par jonction avec le worktree de 1271 a disparu avec lui (réinstallé).
+- **→ A (FE-190)** : « Ce que l'écran lit ». **→ C (`missions`)** : la reformulation est une proposition, jamais appliquée seule.
