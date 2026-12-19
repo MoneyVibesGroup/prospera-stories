@@ -1,0 +1,101 @@
+{
+  "_meta": {
+    "rattachement": "rattachement-compte",
+    "generation": 0,
+    "version": "2026-12-19",
+    "statut": "AMORCE",
+    "avertissement": "Amorce à relire par un expert-comptable : le rattachement est une piste d'après le plan du référentiel et le libellé, jamais une décision ; le cabinet l'accepte, la corrige ou la refuse."
+  },
+  "referentiels": {
+    "SYSCOHADA": {
+      "libelle": "SYSCOHADA révisé",
+      "plan": "plan-comptable-syscohada.json",
+      "tableDePassage": "table-de-passage-syscohada.json"
+    },
+    "SYCEBNL": {
+      "libelle": "SYCEBNL",
+      "plan": "plan-comptable-sycebnl.json"
+    }
+  },
+  "regle": {
+    "code": "rattachement-compte",
+    "libelle": "Rattachement d'un compte inconnu : le plus long compte du plan qui préfixe le numéro, sinon le libellé le plus proche ; le solde et son poste sont repris de la balance et de la table de passage, rien n'est appliqué sans décision humaine.",
+    "longueurPrefixeMin": 2,
+    "longueurPrefixeFort": 3,
+    "confiancePrefixeFort": 0.9,
+    "confiancePrefixeMin": 0.6,
+    "bonusLibelle": 0.05,
+    "plafondConfiance": 0.95,
+    "seuilDeProposition": 0.6,
+    "scoreLibelleMin": 0.75,
+    "confianceLibelleSeul": 0.6,
+    "longueurJetonMin": 4,
+    "jetonsIgnores": [
+      "autre",
+      "autres",
+      "divers",
+      "diverses",
+      "comptes",
+      "compte",
+      "avec",
+      "dans",
+      "pour",
+      "sans",
+      "sous",
+      "vers",
+      "chez",
+      "entre"
+    ]
+  },
+  "provenances": {
+    "PREFIXE": "Le numéro commence par le compte {prefixe} du plan, le plus long compte du plan qui le préfixe : rattachement à {cible} ({libelleCible}).",
+    "LIBELLE": "Le numéro ne commence par aucun compte du plan de cette classe ; le libellé se rapproche de celui du compte {cible} ({libelleCible}), sans autre compte aussi proche.",
+    "CORROBORATION": "Le libellé du compte partage {mots} avec celui du compte du plan."
+  },
+  "etats": {
+    "BILAN_ACTIF": "bilan, actif",
+    "BILAN_PASSIF": "bilan, passif",
+    "COMPTE_RESULTAT": "compte de résultat"
+  },
+  "sens": {
+    "DEBITEUR": "débiteur",
+    "CREDITEUR": "créditeur",
+    "NUL": "nul"
+  },
+  "ecart": {
+    "sansRattachement": "Sans rattachement, le solde de ce compte ({sens}, {montant}) reste hors des états.",
+    "avecPoste": "Rattaché à {cible}, ce solde ({sens}, {montant}) entre au poste {poste} ({libellePoste}), {etat} : il n'est plus hors des états.",
+    "sansPoste": "Rattaché à {cible}, ce solde ({sens}, {montant}) reste hors des états : la table de passage n'a aucun poste pour ce compte dans le sens de son solde.",
+    "sansTable": "Rattaché à {cible}, ce solde ({sens}, {montant}) reste à situer dans les états : ce référentiel n'a pas de table de passage publiée.",
+    "soldeNul": "Ce compte a un solde nul : le rattachement ne change aucun état."
+  },
+  "sansProposition": {
+    "ENTREE_HORS_LISTE": "La demande porte un champ que la capacité ne lit pas : rien n'est proposé.",
+    "REFERENTIEL_INCONNU": "Le référentiel n'est pas un de ceux dont le plan est publié : rien n'est proposé.",
+    "COMPTE_ILLISIBLE": "Le compte n'est pas lisible (numéro, libellé ou solde hors de ce que la balance sert) : rien n'est proposé.",
+    "COMPTE_DEJA_CONNU": "Ce compte figure déjà au plan du référentiel : il n'y a rien à rattacher.",
+    "AUCUN_RAPPROCHEMENT": "Aucun compte du plan ne se rapproche assez de ce numéro ni de ce libellé : le cabinet choisit le compte.",
+    "RAPPROCHEMENT_AMBIGU": "Plusieurs comptes du plan se rapprochent autant du libellé : le cabinet choisit le compte.",
+    "CONFIANCE_INSUFFISANTE": "Le rapprochement trouvé est en dessous du seuil de proposition : le cabinet choisit le compte."
+  },
+  "recalcul": {
+    "etats": {
+      "RATTACHE": "Rattaché à {cible} : son solde ({sens}, {montant}) entre au poste {poste} ({etat}).",
+      "RATTACHE_SANS_POSTE": "Rattaché à {cible}, mais le solde ({sens}, {montant}) reste hors des états faute de poste dans la table de passage.",
+      "EN_ATTENTE": "Pas encore décidé : le solde ({sens}, {montant}) reste hors des états.",
+      "REFUSE": "Rattachement refusé : le solde ({sens}, {montant}) reste hors des états."
+    },
+    "synthese": {
+      "avant": "Avant les décisions, {montant} ({sens}) restaient hors des états.",
+      "apres": "Après les décisions, {montant} ({sens}) restent hors des états."
+    },
+    "sansRecalcul": {
+      "ENTREE_HORS_LISTE": "La demande porte un champ que la capacité ne lit pas : rien n'est recalculé.",
+      "REFERENTIEL_INCONNU": "Le référentiel n'est pas un de ceux dont le plan est publié : rien n'est recalculé.",
+      "COMPTES_ILLISIBLES": "La liste des comptes n'est pas lisible : rien n'est recalculé.",
+      "DECISIONS_ILLISIBLES": "La liste des décisions n'est pas lisible : rien n'est recalculé.",
+      "AUCUNE_DECISION": "Aucune décision n'a été prise : l'écart annoncé reste celui des propositions, rien n'est recalculé.",
+      "DECISION_INCOHERENTE": "Une décision ne correspond ni à un compte de la liste ni à un rattachement que la règle sait fonder : rien n'est recalculé."
+    }
+  }
+}
