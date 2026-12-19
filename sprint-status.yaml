@@ -630,7 +630,7 @@ reserved_ranges:
       Kafka, un vrai modèle de vision (seuils sur de vraies pièces), inscription au pack cabinet, clause C11, rebase.
       Fiche : `stories/STORY-1271.md` (D-1271-1 → 12, Q-PO-1271-1 → 5, « Ce que 1207 doit savoir »).
   - range: "STORY-1272"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe B, lot 10 n° 16 (EPIC-251, 8 pts) — rédaction sourcée : lettre de mission, courrier au client, note à l'OTR, relance d'honoraires ; prospera-ia-service"
     source_doc: "prospera-stories/stories/STORY-1272.md"
     reserved_on: "2026-12-19"
@@ -639,6 +639,9 @@ reserved_ranges:
       par le poste 2, codée sans Docker, rendue en `code` (PR non fusionnée) pour intégration par le groupe B sur
       le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite le 2026-12-19 (`stories/STORY-1272.md`, D-1272-1 → 12,
       Q-PO-1272-1 → 5, section « Ce que l'écran lit »), contrat annoncé dans « ⚠ Contrats » du journal de B ; aucun fichier de B touché.
+      CODE le 2026-12-19 : prospera-ia-service PR #25 (base dev, tête 77e9cc5, NON fusionnée) ; eslint 0, tsc 0, build OK,
+      jest 439 verts / 74 sautés (58 de 1272), balayage 0 faute, mutations 38/38 tuées. Reste au poste 1 : docker compose up, test/mongo,
+      test/pile, Kafka, vrai modèle, inscription au pack cabinet (1248), lien de l'ancrage légal (1249), crochet `verifier` (après 1271), clause C11 `missions`, rebase.
   - range: "STORY-1254"
     status: "code"
     owner: "Groupe B, lot 9 n° 11 (EPIC-251, 5 pts, P3) — bilan en langage clair, sourcé ; prospera-ia-service (module propre), fusion après 1248"
