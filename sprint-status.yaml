@@ -415,7 +415,7 @@ reserved_ranges:
       ligne), e2e 4 113/4 113, unitaires 442/442 suites, docker compose up des deux services, gate-1239 13/13 ;
       openapi.json inchangé. Défauts d'intégration corrigés : comptes de contrôleurs gardés (invariant, portée) après 1235.
   - range: "STORY-1284"
-    status: "code"
+    status: "done"
     owner: "Groupe C, lot 9 n° 20 bis (EPIC-286, 5 pts, R1, R2) — un paquet fiscal Togo par loi de finances (2026, 2027 à parution, 2025, 2024), chaque valeur citée mot pour mot, statut « à valider par un fiscaliste » ; prospera-fiscal-service, après 1243"
     source_doc: "prospera-stories/stories/STORY-1284.md"
     reserved_on: "2026-12-08"
@@ -425,6 +425,13 @@ reserved_ranges:
       groupe C sur le poste 1. Trois paquets (2024, 2025, 2026) + trois surcouches zone franche en fixtures (publication par B :
       demande « → B recopie » au journal de C) ; ARD, case H et plafond du minimum ABSENT_DU_CORPUS (Q-PO-1284-2/4/5) ; plancher
       20 000 FCFA tranché par le corpus. Aucune route, openapi.json inchangé.
+      Fait le 2026-12-19 : intégrée par C sur le poste 1 : prospera-fiscal-service PR #111 fusionnée → dev `969473f` (rebase
+      --onto dev sans les commits de #110). Corrigé à la source : zone franche sur la loi n° 2011-018 (décision de
+      l'utilisateur du 16/12, remplace D-901-6) — version datée, regimesDerogatoires.zoneFranche.{zones, paliersIs,
+      anneeAgrementCompteEntiere, conditionsDeMaintien}, 29 citations vérifiées au texte ; paquets régénérés sur le tg-2026
+      de dev (6e0df908). Preuves : unitaires 320 suites, 4 852 verts, e2e 20/20 suites, 463/463, conformité MongoDB réel 6/6 + 4/4 + 10/10, docker compose
+      up, gate-1243 14/14 ; openapi.json inchangé. Demande de A (accents, article du taux majoré) servie. → B : publier les
+      six paquets ; → A (FE-118) : lire regimesDerogatoires.zoneFranche. Q-PO-1284-6 (MFP) et -7 (zone à la liquidation).
   - range: "STORY-1243"
     status: "done"
     owner: "Groupe C, lot 9 n° 20 (EPIC-286, 2 pts, P7, R2) — statut du paquet fiscal (« validé par un fiscaliste le …, par … ») et texte de la garantie ; prospera-fiscal-service"

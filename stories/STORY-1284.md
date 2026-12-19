@@ -1,6 +1,7 @@
 # STORY-1284 : Un paquet fiscal Togo par loi de finances (2024, 2025, 2026), chaque valeur citée, « à valider par un fiscaliste » (R1, R2)
 
-Status: code — 2026-12-16 (poste 2, `REGLES-DES-GROUPES.md` §1.11 ; groupe C, lot 9 n° 20 bis, EPIC-286, 5 points).
+Status: done — 2026-12-19 (codée par le poste 2 le 16/12, `REGLES-DES-GROUPES.md` §1.11 ; intégrée par le poste 1 : fiscal
+PR #111 → `dev` `969473f` ; groupe C, lot 9 n° 20 bis, EPIC-286, 5 points).
 Ajoutée par l'utilisateur le 11/12/2026 (via A). Fiche écrite juste avant le code, annoncée dans « ⚠ Contrats » du
 journal de C. **Empilée sur STORY-1243** (fiscal PR #110, branche `MNV-1243`, non fusionnée). Code rendu : fiscal PR **#111**.
 
@@ -28,7 +29,7 @@ déficits sous forme lisible par un moteur, les amortissements réputés différ
 | Dispenses du minimum | oui, CGI Art. 121 | déjà au paquet 2026 |
 | ARD : l'existence | **en partie**, CGI Art. 100 (p. 55) | « … y compris les amortissements qui auraient été différés au cours d'exercices antérieurs déficitaires … » |
 | ARD : report illimité, condition de la déclaration (« art. 49 »), ordre d'imputation, fin en cas de reprise ou de transfert d'activité | **absent du corpus** | L'Art. 49 du CGI du corpus traite des comptes courants, l'Art. 49 du LPF de la déclaration du résultat : la rédaction de l'analyse du 11/12 vient de sources en ligne anciennes, non primaires. Rien n'est écrit au paquet : `valeur: null`, `statut: ABSENT_DU_CORPUS`. |
-| Zone franche, paliers par ancienneté | **non** : source secondaire (Africarrières, 06/08/2026) | surcouche existante : exonération années 1 à 10, 15 % ensuite ; paramétrable, loi 2012-016 ou 2011-018 non tranchée |
+| Zone franche, paliers par ancienneté | **non** au corpus CGI/LPF ; **oui** dans la loi n° 2011-018 (19/12) | ~~surcouche Africarrières : 10 ans puis 15 %~~ → loi n° 2011-018, Art. 21 et 22, cités mot pour mot (section « Zone franche : la loi n° 2011-018 ») |
 | Case H de la liasse (`IMPOT_REGIME_DEROGATOIRE`) | **non** : règle donnée par l'utilisateur, pas une source primaire | le paquet publie le poste, pas la règle de calcul |
 | Lois de finances 2024, 2025, 2026, 2027 | **non** : le corpus s'arrête à la LF 2023 (Loi n° 2022-022 du 27 décembre 2022) | `_meta.loiDeFinances` le dit déjà pour 2026 |
 
@@ -57,7 +58,8 @@ déficits sous forme lisible par un moteur, les amortissements réputés différ
 - **D-1284-5 — Le plancher du minimum forfaitaire est 20 000 FCFA, au régime réel seulement** : le corpus tranche
   (Art. 120, texte déjà cité mot pour mot au paquet 2026). **Q-PO-1284-1 est donc close** ; le 50 000 des sources anciennes
   n'est écrit nulle part.
-- **D-1284-6 — Zone franche : une surcouche par loi de finances** (copies de la surcouche 2026 dont `annee` et `base`
+- ~~**D-1284-6**~~ **REMPLACÉE le 19/12 par D-1284-13 → 16** (décision de l'utilisateur du 16/12 : la loi n° 2011-018 au lieu de
+  D-901-6). Texte d'origine : **Zone franche : une surcouche par loi de finances** (copies de la surcouche 2026 dont `annee` et `base`
   changent : `togo@2024`, `togo@2025`), mêmes paliers, même mise en garde (source secondaire, non vérifiée pour la LF de
   l'exercice). Le palier de l'ancienneté se **lit** de `is.paliers`, jamais d'un nombre du code.
 - **D-1284-7 — Les lecteurs refusent plutôt que de défauter.** Un paquet sans la rubrique, ou dont la règle est
@@ -84,7 +86,8 @@ déficits sous forme lisible par un moteur, les amortissements réputés différ
 - **Q-PO-1284-3 — Arrondi du minimum forfaitaire** (Art. 120 muet). Défaut : au franc le plus proche.
 - **Q-PO-1284-4 — Textes des lois de finances 2024, 2025, 2026** (JO) et **2027** à sa parution : à fournir pour relever
   les différences ; sans eux, 2024 et 2025 portent les valeurs de la LF 2023. Défaut : comme décrit, mis en garde.
-- **Q-PO-1284-5 — Règle de calcul de la case H** et paliers de la zone franche : texte de la loi sur la zone franche
+- **Q-PO-1284-5 — Règle de calcul de la case H** (la part « paliers de la zone franche » est **close le 19/12** : loi
+  n° 2011-018, décision de l'utilisateur du 16/12) ; à l'origine : paliers de la zone franche, texte de la loi sur la zone franche
   (n° 2012-016 ou 2011-018) à fournir. Défaut : règle `null`, rien calculé.
 
 ## Critères d'acceptation
@@ -99,7 +102,9 @@ déficits sous forme lisible par un moteur, les amortissements réputés différ
 4. Report des déficits : imputation à 50 % du bénéfice, durée illimitée, solde reporté, ordre « plus ancien d'abord » ;
    la part et le plafond viennent du paquet (un autre plafond au paquet change le résultat).
 5. Minimum forfaitaire : 1 % du CA HT, plancher du paquet au régime réel seulement ; plafond jamais appliqué.
-6. Paliers : l'ancienneté choisit le palier de la surcouche (années 1 à 10 : 0 %, 11 et plus : 15 %) ; hors paliers : refus.
+6. Paliers (amendé le 19/12, loi n° 2011-018) : l'ancienneté et la zone d'implantation choisissent le palier de la surcouche —
+   zone I (par défaut, lue du paquet) : 0 % (1 à 5), 8 % (6 à 10), 10 % (11 à 20), 20 % (21 et plus) ; zones II et III : 0 %
+   (1 à 10) puis l'Art. 21 ; zones IV et V : 0 % (1 à 15) puis l'Art. 21 ; zone inconnue ou hors paliers : refus.
 7. ARD et case H : règle `ABSENT_DU_CORPUS` ⇒ `REGLE_NON_PUBLIEE` nommant le chemin, jamais un défaut.
 8. Aucune route, aucun DTO, aucun topic renommé ; les 8 suites rouges de 1243 ne sont pas aggravées.
 
@@ -114,6 +119,70 @@ tout écran (A) ; la publication au catalogue (B) ; le paquet 2027 (LF non parue
   `build.mjs`, recopier dans `dossier-service`/`bilan-service` si leurs lecteurs copient le paquet, publier au catalogue.
 - **→ A** : FE-117 — l'option « garder le déficit » n'a pas de base légale d'après l'Art. 101 (« déduit ») ; FE-116 — la
   case H et le palier de la zone franche restent sans règle sourcée (Q-PO-1284-5).
+
+## Zone franche : la loi n° 2011-018 (décision de l'utilisateur du 16/12/2026, appliquée à l'intégration le 19/12)
+
+L'utilisateur a remplacé **D-901-6** (base Africarrières, « 10 ans puis 15 % », « 80 % de la production exportée ») par
+les articles de la **loi n° 2011-18 du 24 juin 2011 portant statut de zone franche industrielle**, toujours en vigueur au
+16/12/2026 (projet de loi ZES adopté en Conseil des ministres le 22/10/2026, ni voté ni promulgué). Le texte est lu dans la
+transcription de Droit-Afrique (PDF, sha256 `c8983c14…`), rangé au dépôt (`scripts/paquets-lf/sources/
+loi-2011-018-zone-franche.txt`, à confronter au Journal officiel) ; ses 29 citations (`citations-loi-2011-018.json`) sont
+**vérifiées au texte et à la page** à chaque génération.
+
+- **D-1284-13 — Version DATÉE du régime.** `_meta.regimeJuridique` : `code: TG-ZONE-FRANCHE-LOI-2011-018`, `numero:
+  2011-018`, `date: 2011-06-24`, `remplaceePar: null`, veille (projet ZES ; loi n° 2022-021 textile et code des
+  investissements de 2019 non repris). Une loi ZES s'ajoutera comme une **nouvelle version** de la surcouche ; celle-ci ne
+  sera jamais réécrite.
+- **D-1284-14 — `regimesDerogatoires.zoneFranche`** (champs convenus avec A, FE-118) :
+  `zones { liste[{code, region, exonerationIsAnnees, texte, source}], parDefaut: "I", parDefautMotif, decoupage, implantation }`
+  (Art. 3) ; `paliersIs { parZone { I, II, III, IV, V : [{de, a, taux, source}] }, lecture, texte[] }` (Art. 21 a, 22) ;
+  `anneeAgrementCompteEntiere { valeur: true, regle, nature, texte[] }` (Art. 21 chapeau, Art. 25 ; lecture de l'arbitrage du
+  16/12, FE-118 écart 2) ; `conditionsDeMaintien { liste[{code, libelle, article, texte, source}], suivi }` :
+  `EXPORTATION_DE_LA_TOTALITE` (Art. 8), `VENTE_LOCALE_PLAFONNEE` (Art. 28, `plafondPartDeLaProduction: 0.3`),
+  `MISE_EN_DEMEURE_PUIS_RETRAIT` et `RETRAIT_POUR_FAUSSE_DECLARATION` (Art. 35).
+- **D-1284-15 — `is.paliers` = la zone I** (0 / 8 / 10 / 20 %), lue par les liquidations existantes ; les zones II à V se
+  lisent par `ReglesLoiDeFinancesService.paliersZoneFranche(…, zone)`. Après l'exonération de l'Art. 22, l'Art. 21 reprend
+  **à l'année atteinte** (10 % jusqu'à la 20e, 20 % ensuite) : lecture à valider par un fiscaliste.
+- **D-1284-16 — Le reste de la surcouche suit la loi** : impôt sur les dividendes (Art. 21 b : 0 % de 1 à 5, 50 % du droit
+  commun de 6 à 10, droit commun ensuite), taxe professionnelle (Art. 21 d : exonérée 5 ans, 5 % de 6 à 20, 15 % ensuite),
+  TVA (Art. 21 f), douane (Art. 20) ; `conditionsAgrement` sans le « 80 % » (il n'est pas dans la loi : l'Art. 3 vise
+  80 % du personnel pour situer une entreprise de services) ; `_meta.parametrage` vide (plus aucune valeur sans texte).
+  Non transcrits (aucun moteur) : taxe sur les salaires (Art. 21 c, 22), taxe foncière (Art. 21 e).
+- **Q-PO-1284-6 — Minimum forfaitaire en zone franche.** L'Art. 21 a) prévoit « l'impôt minimum forfaitaire
+  proportionnellement correspondant » et l'Art. 22 son exonération 10 ou 15 ans ; la surcouche garde l'exonération totale du
+  MFP (CGI Art. 121) que les moteurs appliquent. **Défaut : inchangé dans cette story**, signalé dans `_meta.miseEnGarde` ;
+  à trancher par un fiscaliste (l'Art. 38 de la loi dit que le CGI ne la modifie pas).
+- **Q-PO-1284-7 — La zone à la liquidation.** La liquidation de `balance-service` lit `is.paliers` (zone I) : une
+  entreprise des zones II à V y serait imposée à 8 % les années 6 à 10 au lieu de 0 %. **Défaut : zone I tant que la zone
+  d'implantation n'est pas un attribut du régime du dossier** (A, FE-118 compléments) ; `regimesDerogatoires` est déclarée
+  dans `_meta.rubriquesNonConsommees`, avec sa justification, pour que l'écart se voie.
+
+## Livraison (poste 1, intégration du 19/12/2026)
+
+**Statut : `done`** — fiscal PR **#111** fusionnée (rebase) → `dev` `969473f`. Rebase `--onto origin/dev` (sans les commits de
+#110, déjà sur `dev`) : un commit du poste 2 + un commit d'intégration.
+
+**Corrigé à la source dans la même PR** (décisions de l'utilisateur du 16/12) : la zone franche sur la loi n° 2011-018
+(D-1284-13 → 16) ; les six paquets régénérés depuis le `tg-2026` de `dev` (la RSH citée au LPF Art. 99, A, FE-094 : le
+paquet publié est désormais `6e0df908…`, et non `00ea67a7…`). Demande de A (« → C (12/12, STORY-1284) ») **servie** : le
+paquet 2026 enrichi publie `exonerations[].libelle` (Art. 121) et `tauxMajore.cas` (Art. 120, « Ce taux est porté à
+2% … ») avec leurs accents et l'article du taux majoré, dans une **nouvelle version** ; `togo@2026` publié n'est pas réécrit.
+
+**Empreintes** : 2024 `dc27136c…`, 2025 `4dc675e5…`, 2026 enrichi `b52244da…` ; zone franche 2024 `0cf3e595…`, 2025
+`1d4dfc74…`, 2026 `716764a5…`. Les six acceptées par le validateur de `balance-service@dev` (`5aa06f1`,
+`exigerPaquetFiscalComplet`, R4 : un palier de la zone IV sans source est refusé).
+
+**Preuves (SHA `b0dc351`, Node 24)** : lint 0, `tsc` 0, build 0 ; unitaires 320 suites, 4 852 verts ; e2e 20/20 suites, 463/463 ; conformité sur MongoDB réel
+(`mongo:7` en jeu de répliques) : `regles-loi-de-finances` 6/6 (neuve : octroi réel, choix par exercice, 2027 refusé, zones,
+intégrité), `statut-paquet` 4/4, `versions` 10/10 ; `docker compose up` (pile `grp-c-1284`, MongoDB authentifié, Kafka,
+Redis, MinIO) : Nest démarré, 0 erreur de dépendance (provider `ReglesLoiDeFinancesService`), `gate-1243` 14/14 en
+non-régression ; `openapi:snapshot` : `openapi.json` inchangé. Mutations du lecteur de zone : 3/4 rouges sur l'assertion, la
+4e équivalente (la zone inconnue est refusée par la lecture des paliers).
+
+**Reste** : **→ B** publier les six sources (`balance-service/scripts/referentiels/sources/`, `build.mjs`, catalogue :
+`togo@2024`, `togo@2025`, nouvelle version de `togo@2026`, `togo-zonefranche@2024/2025` et nouvelle version de
+`togo-zonefranche@2026`). **→ A (FE-118)** : lire `regimesDerogatoires.zoneFranche` (forme ci-dessus) ; la zone
+d'implantation devient un attribut du régime (zone I par défaut). Q-PO-1284-2 → 7 ouvertes avec leur défaut.
 
 ## Livraison (poste 2, 16/12/2026)
 
