@@ -621,7 +621,9 @@ reserved_ranges:
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 5 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
       par le poste 2, codée sans Docker, rendue en `code` (PR non fusionnée) pour intégration par le groupe B sur
-      le poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire juste avant le code.
+      le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite le 2026-12-19 (`stories/STORY-1271.md`, D-1271-1 → 12,
+      Q-PO-1271-1 → 5, section « Ce que 1207 doit savoir »), contrat annoncé dans « ⚠ Contrats » du journal de B ; ajouts à la
+      passerelle annoncés (demande à B).
   - range: "STORY-1272"
     status: "in-progress"
     owner: "Groupe B, lot 10 n° 16 (EPIC-251, 8 pts) — rédaction sourcée : lettre de mission, courrier au client, note à l'OTR, relance d'honoraires ; prospera-ia-service"
