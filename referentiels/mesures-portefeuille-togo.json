@@ -1,0 +1,60 @@
+{
+  "_meta": {
+    "artefact": "mesures-portefeuille-togo",
+    "regle": "impact-mesure",
+    "generation": 0,
+    "version": "2026-12-19",
+    "pays": "TG",
+    "statut": "AMORCE — aucune mesure publiée à ce jour ; gabarits à relire par un expert-comptable (STORY-1253, Q-PO-1253-1)",
+    "avertissement": "Une information, pas un verdict : l'impact d'une mesure est la différence, sur la même règle de trésorerie, entre les échéances d'avant et celles d'après la mesure ; il ne bloque rien, ne refuse rien et ne fixe aucun prix. Un dossier dont on ne sait pas si la mesure s'applique, ou dont la trésorerie n'est pas prévisible, est dit « non évalué », jamais « sans impact ». Le courrier est un brouillon : il n'est jamais envoyé seul.",
+    "source": "FE-182 (onglet « Impact d'une mesure ») ; PLAN-LOT-9 §2.3 (P6) ; EPIC-251 (FR-112 : un brouillon n'est jamais envoyé seul ; FR-125 : une simulation n'entre dans aucun indicateur) ; AD-26 (aucun chiffre inventé) ; STORY-1252 (la prévision, `prevoirDossier`).",
+    "modeEmploi": "`mesures` est la LISTE FERMÉE des mesures publiques ou réglementaires que le cabinet peut évaluer : une demande nomme une mesure par son identifiant et ne peut ni la décrire, ni la modifier (un identifiant hors de cette liste fait refuser la demande). Une mesure porte sa source officielle (`source.statut` OFFICIELLE avec sa référence) ou le dit (`A_VALIDER`) : le courrier le dit alors lui aussi et n'est pas à envoyer avant validation. Le seul effet évalué est le report d'une échéance de décaissement (`REPORT_ECHEANCE` : les échéances d'une nature, dues un jour donné, sont payées un jour plus tard) ; une mesure d'une autre sorte (un taux, un abattement) change un montant que ce fichier ne calcule pas, et n'a donc pas de place ici. L'impact se mesure en appelant deux fois la règle de trésorerie à treize semaines (STORY-1252), avec les échéances d'avant puis d'après, et en comparant le plus bas niveau prévu et la semaine de passage sous zéro. Les gabarits de phrase ne contiennent aucun chiffre : un nombre vient de l'entrée de l'appelant, d'une mesure de ce fichier ou du calcul de la règle. Seuls le titre et la référence d'une mesure, qui sont des citations, peuvent en porter. Changer un gabarit ou ajouter une mesure, c'est publier une autre version de ce fichier (la version est dite dans chaque résultat)."
+  },
+  "parametres": {
+    "mesures": 50,
+    "dossiers": 100
+  },
+  "mesures": [],
+  "effets": {
+    "REPORT_ECHEANCE": "Report de paiement : les échéances de cette nature, dues le jour dit, sont payées un autre jour."
+  },
+  "evolutionsSousZero": {
+    "AUCUN": "Ni avant ni après la mesure, la trésorerie prévue ne passe sous zéro ; son plus bas niveau passe de {avant} à {apres}.",
+    "LEVE": "Avant la mesure, la trésorerie prévue passait sous zéro la semaine du {lundiAvant} ; après la mesure, elle ne passe plus sous zéro. Son plus bas niveau passe de {avant} à {apres}.",
+    "REPOUSSE": "La mesure repousse le passage sous zéro de la trésorerie prévue de la semaine du {lundiAvant} à la semaine du {lundiApres}. Son plus bas niveau passe de {avant} à {apres}.",
+    "AVANCE": "La mesure avance le passage sous zéro de la trésorerie prévue de la semaine du {lundiAvant} à la semaine du {lundiApres}. Son plus bas niveau passe de {avant} à {apres}.",
+    "INCHANGE": "La trésorerie prévue passe sous zéro la semaine du {lundiApres}, avec ou sans la mesure. Son plus bas niveau passe de {avant} à {apres}.",
+    "APPARAIT": "Après la mesure, la trésorerie prévue passerait sous zéro la semaine du {lundiApres}, ce qu'elle ne faisait pas avant. Son plus bas niveau passe de {avant} à {apres}."
+  },
+  "motifsNonConcerne": {
+    "NATURE_DE_DOSSIER_HORS_MESURE": {
+      "pourquoi": "Ce dossier est hors du champ de la mesure : sa nature n'y figure pas.",
+      "action": "Aucune action : la mesure ne s'applique pas à ce dossier."
+    },
+    "AUCUNE_ECHEANCE_CONCERNEE": {
+      "pourquoi": "Aucune échéance « {nature} » due le {avant} dans les échéances fournies pour ce dossier.",
+      "action": "Aucune action, sauf si une échéance de ce dossier manque dans les données fournies."
+    }
+  },
+  "motifsNonEvalue": {
+    "ECHEANCES_NON_FOURNIES": {
+      "pourquoi": "Aucune échéance n'est fournie pour ce dossier : on ne peut pas dire si la mesure s'y applique.",
+      "action": "Importer les échéances du dossier (déclarations, paie, loyers, emprunts) puis relancer l'évaluation."
+    }
+  },
+  "courrier": {
+    "salutation": "Madame, Monsieur,",
+    "mesure": "Une mesure publiée le {publieLe} permet de reporter un paiement : « {titre} ».",
+    "mesureAValider": "Une mesure, dont le texte officiel reste à vérifier, pourrait permettre de reporter un paiement : « {titre} ».",
+    "echeance": "Pour votre dossier, l'échéance « {nature} » de {montant}, due le {avant}, peut être payée le {apres}.",
+    "cloture": "Nous restons à votre disposition pour en parler à notre prochain point.",
+    "avertissementAValider": "La source officielle de cette mesure est à valider : ne pas envoyer ce courrier avant de l'avoir vérifiée.",
+    "mentionBrouillon": "Brouillon à relire : rien n'est envoyé sans le geste du cabinet."
+  },
+  "sansExplication": {
+    "ENTREE_HORS_LISTE": "La demande contient une clé que cette capacité ne connaît pas : une mesure ne se décrit pas dans la demande, elle se choisit dans la liste du fichier daté.",
+    "ENTREE_ILLISIBLE": "Une valeur de la demande est illisible (identifiant, dossier, date, montant ou liste hors des règles) : aucun impact n'est calculé.",
+    "MESURE_HORS_LISTE": "Cette mesure n'est pas dans la liste fermée du fichier daté : aucune mesure n'est inventée.",
+    "AUCUN_DOSSIER": "Aucun dossier n'est fourni."
+  }
+}
