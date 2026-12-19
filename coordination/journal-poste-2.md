@@ -31,7 +31,7 @@
 | 21 | STORY-1253 impact d'une mesure sur le portefeuille, courrier prêt (lot 5, lot 9 du plan) | B | `prospera-ia-service` (empilée sur #22) | **code** (19/12) : à intégrer par le poste 1 (après #22) | ia #23 |
 | 22 | STORY-1264 SYCEBNL : contributions volontaires en nature (classe 9) (lot 5, lot 10 du plan) | C | `bilan-service` (module `ebnl`, empilée sur 1262) | **code** (19/12) : à intégrer par le poste 1 (après #231) | bilan #236 |
 | 23 | STORY-1271 lecture d'une pièce que l'OCR ne lit pas (modèle de vision) (lot 5, lot 10 du plan) | B | `prospera-ia-service` (module propre `lecture-piece`) | **code** (19/12) : à intégrer par le poste 1 (après 1248) | ia #24 |
-| 24 | STORY-1207 lecture d'une pièce par le modèle quand l'OCR échoue (lot 5, lot 10 du plan) | D | `prospera-document-service` | en cours (19/12) | — |
+| 24 | STORY-1207 lecture d'une pièce par le modèle quand l'OCR échoue (lot 5, lot 10 du plan) | D | `prospera-document-service` | **code** (19/12) : à intégrer par le poste 1 (avec ia #24) | ocr #58 |
 | 25 | STORY-1272 rédaction sourcée : lettre de mission, courrier, note à l'OTR, relance (lot 5, lot 10 du plan) | B | `prospera-ia-service` | **code** (19/12) : à intégrer par le poste 1 (après 1248) | ia #25 |
 | 26 | STORY-1263 SYCEBNL : suivi par bailleur (lot 5, lot 10 du plan) | C | `balance-service, bilan-service` | en cours (19/12) | — |
 
@@ -92,6 +92,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 |:-:|---|---|---|---|
 | 1 | STORY-1281 agents sous mandat | ia #16 | aucun ; droits auth (→ B : `automatisations:mandat:consulter\|delivrer\|revoquer`, `:interrupteur:basculer`, `:autorite:fixer`, `:execution:demander`, `:portee:portefeuille`) ; `test/mongo/agents.mongo.spec.ts` à rejouer ; `openapi.json` à régénérer si une autre PR l'a changé | |
 | 2 | STORY-1282 automatisations planifiées | ia #18 | #16 fusionnée ; capacité `cabinet/arbitrage@1` au catalogue (→ B) ; `test/mongo/regles.mongo.spec.ts`, Redis et Kafka à rejouer ; `openapi.json` à régénérer après rebase | |
+| 3 | STORY-1207 lecture d'une pièce par l'assistant quand l'OCR échoue | ocr #58 | ia #24 fusionnée ; `IA_SERVICE_URL` au compose ; test Mongo de `lectureAssistant`, vrais PDF, jeton réel à rejouer | — |
 
 Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `paie` 0.4.0 (1169) et `missions` 0.8.0
 (1240) ; publication des six paquets fiscaux de 1284 dans `balance-service`.
