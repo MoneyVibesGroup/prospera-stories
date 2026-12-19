@@ -447,15 +447,15 @@ reserved_ranges:
       conformité MongoDB réel statut-paquet 4/4 (+ rattachements-paquet 5/5, versions 10/10), docker compose up,
       gate-1243 14/14. Aucun défaut. → A : FE-102 lit la route. #111 (1284) repassée en base dev.
   - range: "STORY-1300"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe D, distributeur (EPIC-235, FR-113, FR-114) — le dossier de recouvrement par tiers, ouvert depuis les créances échues ; prospera-recouvrement-service"
     source_doc: "prospera-stories/stories/STORY-1300.md"
     reserved_on: "2026-12-19"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 6 du poste 2, groupe 2 « distributeur », décision de l'utilisateur
-      du 19/12) : prise le 2026-12-19 par le poste 2, backend seul, codée sans Docker dans l'ordre (1300 → 1305, PR
-      empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
-      poste 1 ne la prend. Fiche à écrire juste avant le code.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : codée sans Docker le 2026-12-19 ; PR prospera-recouvrement-service #3
+      (`MNV-1300`, tête 12c5d27, base `dev`), NON fusionnée, à intégrer par le groupe D sur le poste 1 (docker compose up,
+      test:int sur vrai MongoDB, 2 suites Kafka, droit recouvrement:creance:abandonner au catalogue d'auth → B). Les PR
+      1301 → 1305 s'empilent sur `MNV-1300`. Fiche : stories/STORY-1300.md.
   - range: "STORY-1301"
     status: "in-progress"
     owner: "Groupe D, distributeur (EPIC-235, FR-115) — l'échelle d'escalade paramétrable et la file du jour, triée par ce qu'elle rapporte ; prospera-recouvrement-service"
