@@ -465,7 +465,7 @@ reserved_ranges:
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 6 du poste 2, groupe 2 « distributeur », décision de l'utilisateur
       du 19/12) : prise le 2026-12-19 par le poste 2, backend seul, codée sans Docker dans l'ordre (1300 → 1305, PR
       empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
-      poste 1 ne la prend. Fiche à écrire juste avant le code.
+      poste 1 ne la prend. Fiche écrite le 19/12 (réalise FR-114 + FR-120 ; FR-115 du PRD est la relance, 1302).
   - range: "STORY-1302"
     status: "in-progress"
     owner: "Groupe D, distributeur (EPIC-235, FR-116) — la relance qui part vraiment : WhatsApp, avec repli SMS ; prospera-recouvrement-service (envoi par notification)"
