@@ -59,7 +59,13 @@
   Unitaires 4 803 verts, e2e 463/463, conformité MongoDB réel `statut-paquet` 4/4, `docker compose up`, `gate-1243` 14/14.
   `openapi.json` inchangé après rebase ; contrat inchangé ; aucun défaut ; garantie hors serveur (décision du 16/12).
   **→ A : FE-102** lit la route. #111 (1284) repassée en base `dev`. Fiche `stories/STORY-1243.md` (done).
-- 🖥 STORY-1284 — **code** : fiscal PR #111 (`MNV-1284`, tête `540e2d1`, base `dev` depuis le 19/12 (#110 fusionnée), non fusionnée), à intégrer par le poste 1. Trois paquets fiscaux Togo (2024, 2025, 2026) et trois surcouches zone franche en fixtures ; domaine `regles-loi-de-finances` et `ReglesLoiDeFinancesService` ; aucune route. **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur vrai MongoDB, rebase sur dev après #110 et 1236 ; **→ B : publier les six sources** (`balance-service`). Fiche : `stories/STORY-1284.md`. Suivi : `coordination/journal-poste-2.md`.
+- **STORY-1284 (lot 9 n° 20 bis, 5 pts, R1, R2) — DONE le 19/12** : un paquet fiscal Togo par loi de finances (2024, 2025,
+  2026 enrichi ; 2027 refusé tant que la LF n'est pas parue), codé par le poste 2, **intégré par le poste 1** : fiscal #111 →
+  `dev` `969473f`. **Corrigé à la source** : zone franche sur la **loi n° 2011-018** (décision de l'utilisateur du 16/12,
+  remplace D-901-6), version datée, `regimesDerogatoires.zoneFranche` (« ⚠ Contrats ») ; paquets régénérés sur le tg-2026
+  de `dev`. Unitaires 320 suites, 4 852 verts, e2e 20/20 suites, 463/463, conformité MongoDB réel 6/6 + 4/4 + 10/10, `docker compose up`, `gate-1243` 14/14 ;
+  `openapi.json` inchangé. Demande de A (accents, article du taux majoré) servie. **→ B** : publier les six paquets ;
+  **→ A (FE-118)** : lire `regimesDerogatoires.zoneFranche`. Q-PO-1284-6 et -7. Fiche `stories/STORY-1284.md` (done).
 - **STORY-1239 (lot 9 n° 17, 4 pts, P8, R6) — DONE le 19/12** : NAEMA facultatif, indicateurs gardés sans affichage,
   codés par le poste 2, **intégrés par le poste 1** : balance #215 → `dev` `5aa06f1`, bilan #227 → `dev` `8b34b8d`.
   balance : `gate-1239` 14/14 (profil complet sans NAEMA, code gardé, vidé, plus réclamé), e2e 2 661/2 661. bilan :
@@ -438,6 +444,12 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ B (19/12, STORY-1284)** : publier les six paquets fiscaux de `prospera-fiscal-service`
+  `test/fixtures/paquet-fiscal/par-loi-de-finances/` (`dev` `969473f`) dans `balance-service/scripts/referentiels/sources/`
+  (`paquet-fiscal-togo-2024/2025/2026.json`, `paquet-fiscal-togo-zonefranche-2024/2025/2026.json`), rejouer `build.mjs`
+  (déjà acceptés par `exigerPaquetFiscalComplet` de `5aa06f1`), publier au catalogue (nouvelles versions pour 2026), recopier
+  dans `dossier-service`/`bilan-service` si leurs lecteurs copient le paquet. Empreintes : `dc27136c…`, `4dc675e5…`,
+  `b52244da…`, `0cf3e595…`, `1d4dfc74…`, `716764a5…`.
 - **→ D (2026-12-17, STORY-1289) : jumelle dossier-service numérotée.** `stories/STORY-1289.md` (ready-for-dev, EPIC-281, 3 pts, lot 10) ; STORY-1288 y renvoie. Contrat repris tel quel : `document.lecture.validee@1`, un par pièce lue, clé `lectureId`, outbox, idempotent, jamais bloquant ; aucun contrat publié par C. Le `contrat/champs-lus.json` (v1) doit rester la seule liste de noms : la table de correspondance de dossier-service est testée contre une copie. — ouverte
 - **→ B (2026-12-16, STORY-1240, poste 2) : recopier le manifeste `missions` 0.8.0 au catalogue** (deux lectures neuves
   dans `routesLectureSeule` : `GET …/catalogue/missions-cles-en-main` et `GET …/facturation/honoraires-prospera` ; aucun
@@ -824,6 +836,12 @@ seulement.
 
 ## Réponses aux demandes reçues
 
+- **← A (12/12, STORY-1284) accents et article du taux majoré : servie le 19/12** (fiscal #111, `dev` `969473f`) : le paquet
+  2026 enrichi (nouvelle version, `b52244da…`, et 2024, 2025) publie `minimumForfaitairePerception.exonerations[].libelle`
+  (CGI Art. 121 cité mot pour mot) et `tauxMajore.cas` (« Ce taux est porté à 2% en ce qui concerne l’importation en vue de
+  la revente, des véhicules d’occasion mis en circulation sur le territoire togolais. », `source` « CGI Art. 120 (édition OTR
+  2025, p. 69) ») avec leurs accents ; `togo@2026` publié (`6e0df908…`) n'est pas réécrit. Visible quand B aura publié la
+  nouvelle version (→ B ci-dessous).
 - **T2 « openapi-bilan » (17/12) : cliché OpenAPI du bilan resynchronisé dans le front** : `src/types/api/openapi/bilan.json` = `openapi.json` de bilan-service `origin/dev` 7c1a31d à l'octet, `src/types/api/bilan.ts` régénéré par `npm run gen:api bilan` (174 chemins ; +942 lignes : `systemeEbnl`, `etatsEbnl`, registre des donateurs, `CodeRefusJeuEtats` complété, `TableauApercuDto`/`TableauDocumentGenereDto` redéfinis). Aucun contrat modifié ; FE-180 se rebase dessus.
 - **← A (17/12) RSH « LPF Art. 99 » et NOTE 2 : servies** (T1 « rsh-note2 ») : **← A RSH** fiscal-service #113 (`dev`
   `d34c98a`) : copie de test du paquet `tg-2026` recopiée à l'octet de balance (`6e0df908…`) ; bilan-service : sa copie
@@ -1393,6 +1411,12 @@ seulement.
   validées (gardées au prochain rafraîchissement) ; **Q-PO-1239-3** — au retrait de l'accord (1255), la ligne reste mais rien
   ne sort : la règle de sortie est celle de 1255.
 
+- **❓ 2026-12-19 — STORY-1284, intégration (zone franche, loi n° 2011-018).** **Q-PO-1284-5** close pour la zone franche
+  (décision de l'utilisateur du 16/12 ; la case H reste ouverte). **Q-PO-1284-6** — MFP en zone franche : l'Art. 21 a)
+  prévoit « l'impôt minimum forfaitaire proportionnellement correspondant » ; défaut : l'exonération totale (CGI Art. 121)
+  reste, signalée. **Q-PO-1284-7** — la liquidation de balance-service lit `is.paliers` (zone I) ; défaut : zone I tant que la
+  zone d'implantation n'est pas un attribut du régime du dossier (A, FE-118). Lecture retenue : après l'exonération de l'Art. 22,
+  l'Art. 21 reprend à l'année atteinte. Fiche `stories/STORY-1284.md`.
 - **❓ 2026-12-16 — STORY-1284 : un paquet fiscal par loi de finances (poste 2).** **Choix par défaut appliqués** (fiche `stories/STORY-1284.md`) : **Q-PO-1284-1** — plancher du minimum forfaitaire **20 000 FCFA au régime réel** (le corpus tranche : CGI Art. 120 ; le 50 000 et le plafond de 500 M des sources anciennes n'y sont pas) ; **Q-PO-1284-2** — **texte des amortissements réputés différés absent du corpus** (report illimité, condition de déclaration, ordre d'imputation, fin en cas de reprise) : à fournir ; défaut, les ARD ne se calculent pas ; **Q-PO-1284-3** — arrondi du minimum forfaitaire au franc le plus proche ; **Q-PO-1284-4** — **textes des lois de finances 2024, 2025, 2026 (JO) et 2027** à fournir : sans eux, 2024 et 2025 portent les valeurs de la LF 2023 du corpus, mises en garde ; **Q-PO-1284-5** — règle de la case H et paliers de la zone franche (loi n° 2012-016 ou 2011-018) : texte à fournir ; défaut, règle vide.
 
 - **❓ 2026-12-16 — STORY-1243 : le statut du paquet fiscal (poste 2).** **Choix par défaut appliqués** (fiche
