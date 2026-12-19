@@ -7,8 +7,8 @@
 - 🖥 **poste 2 : STORY-1263 réservée (19/12), codée dans l'ordre du lot 5** : SYCEBNL : suivi par bailleur, `balance-service, bilan-service` (lot 10).
   Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
   prend**. Elle reviendra marquée `code` (PR non fusionnée). Suivi : `coordination/journal-poste-2.md`.
-- 🖥 **poste 2 : STORY-1264 réservée (19/12), codée dans l'ordre du lot 5** : SYCEBNL : contributions volontaires en nature (classe 9), `bilan-service` (lot 10).
-  Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
+- 🖥 **poste 2 : STORY-1264 — en cours (19/12)** : SYCEBNL : contributions volontaires en nature (classe 9), `bilan-service` (lot 10), empilée sur `MNV-1262`.
+  Fiche écrite avant le code (`stories/STORY-1264.md`). Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
   prend**. Elle reviendra marquée `code` (PR non fusionnée). Suivi : `coordination/journal-poste-2.md`.
 - **FE-180 (lot 9, 8 pts) — DONE le 18/12** : SYCEBNL à l'écran, frontend-expert-comptable #111 (`dev` `149bfe7`).
   Fiche `frontend-stories/FE-180.md` (done), preuves locales sur `9f0a12b`, captures v2 validées.
@@ -1021,6 +1021,21 @@ seulement.
   pas** : l'exécution n'est PAS `projetEbnl.executionBudgetaire` (Q-PO-1262-1 : cycle `BilanModule` ↔ `EbnlModule`).
   **→ A (FE-189, porté par C)** : lire l'exécution à `GET …/ebnl/execution-budgetaire`, pas dans la liasse. **→ 1237** : le
   refus de figer sans budget (Q-PO-189-2) se pose dans `valider` à partir de `figeable.ok`. Fiche : `stories/STORY-1262.md`.
+- **2026-12-19, STORY-1264 (lot 10 n° 37, EPIC-285, poste 2) — `bilan-service`, module `ebnl`, annoncé AVANT le code.**
+  **Six routes neuves** sous `/api/v1/dossiers/{dossierId}/ebnl` : `GET|POST /contributions-nature?exercice=` et
+  `PATCH|DELETE /contributions-nature/{id}` (`{ id, exercice, date, categorie: DON_EN_NATURE | MISE_A_DISPOSITION |
+  PRESTATION | BENEVOLAT | SECOURS, contributeur, objet, methode: SMIG_HORAIRE | VALEUR_DE_MARCHE | AUTRE | null,
+  precisionMethode, quantite, unite, valeurUnitaire, montant, compteEmploi, compteRessource, piece, numeroRegistre, smig,
+  statut: VALORISEE | NON_VALORISEE }` ; la liste rend aussi `note1 { statut, rendu, emplois, ressources, equilibre,
+  nonValorisees }` et `fige`), `GET /parametres?exercice=` (`smigHoraire { valeur, mensuel, texte, version, origine,
+  surchargeDossier }`) et `PUT /parametres/smig-horaire` (`{ valeur | null, motif? }`, versions append-only avec auteur).
+  Refus neufs : `409 CONTRIBUTIONS_HORS_EBNL`, `409 CONTRIBUTIONS_FIGEES`, `422 CONTRIBUTION_INVALIDE` (`details: [{ champ,
+  code, raison }]`), `404 CONTRIBUTION_INTROUVABLE`, `422 SMIG_INVALIDE`, `503 SMIG_INDISPONIBLE`. Deux collections neuves
+  (`ebnl_contributions_nature`, `ebnl_parametres`, plans C13). **`LiasseDto` ne change pas** (même cycle de modules que
+  1262) : la note 1 se lit à la route, pas dans la liasse. **Lecture du SMIG** : `fiscal-service`
+  `GET /paquets-fiscaux/entreprise/TG/{année}` avec le jeton du membre ; variables neuves `FISCAL_SERVICE_URL` (`-` :
+  aucune source) et `FISCAL_SERVICE_DELAI_MS`. **→ A (FE-189, porté par C)** : lire la note 1 et le SMIG à ces routes ;
+  projet : `note1.rendu = INFORMATIONS_COMPLEMENTAIRES`. **→ B** : aucune demande. Fiche : `stories/STORY-1264.md`.
 - **2026-12-16, STORY-1237 (lot 9 n° 15, EPIC-285) — `bilan-service`, annoncé AVANT le code, PUBLIÉ le 17/12 (bilan #230 `dev` `e2206e4`).** Additif facultatif sur
   les routes existantes du jeu d'états : `LiasseDto.etatsEbnl` (`EtatsEbnlDto` : `paquet` `code@version`, `checksum`
   sha256 du paquet d'états, `famille` `ASSOCIATION` | `PROJET`, `systeme` `SN` | `SMT`), servi pour une liasse `EBNL`,
@@ -1304,6 +1319,12 @@ seulement.
   des mouvements ; **Q-PO-1262-3** — `481` au non ventilé, tiers `42`/`43`/`44`/`47` hors formule (écart nommé) ;
   **Q-PO-1262-4** — un engagement soldé après la clôture compte encore ; **Q-PO-1262-5** — colonnes 2 et 3 : formules du
   guide, non confirmées par le JO.
+- **❓ 2026-12-19 — STORY-1264 : contributions volontaires en nature SYCEBNL (poste 2).** **Choix par défaut appliqués**
+  (fiche `stories/STORY-1264.md`) : **Q-PO-1264-1** — SMIG lu au paquet fiscal `entreprise/TG/{année de l'exercice}`
+  avec le jeton du membre, jamais l'année la plus récente (défaut : cela) ; **Q-PO-1264-2** — méthodes `SMIG_HORAIRE`,
+  `VALEUR_DE_MARCHE`, `AUTRE`, **à valider par un expert-comptable** ; **Q-PO-1264-3** — secours en nature : contrepartie
+  laissée au cabinet (Fable, 16/12) ; **Q-PO-1264-4** — aucun rapprochement avec les soldes de classe 9 de la balance ;
+  **Q-PO-1264-5** — compte 842 non utilisé, usage non sourcé.
 - **❓ 2026-12-16 — STORY-1237 : la liasse SYCEBNL figée.** **Choix par défaut appliqués, à trancher par Fable** (fiche
   `stories/STORY-1237.md`) : **Q-PO-1237-1** — un seul geste de gel, celui de toutes les liasses (`valider`, `rouvrir`,
   version N+1, export `?version=N`), pas de route « liasse SYCEBNL » (défaut : chemin commun). **Q-PO-1237-2** — le

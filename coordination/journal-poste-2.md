@@ -29,7 +29,7 @@
 | 19 | STORY-1250 rattachement d'un compte inconnu, écart annoncé / recalculé (lot 5, lot 9 du plan) | B | `prospera-ia-service` | **code** (19/12) : à intégrer par le poste 1 | ia #21 |
 | 20 | STORY-1252 trésorerie à 13 semaines et dossiers fragiles (lot 5, lot 9 du plan) | B | `prospera-ia-service` | suivante (19/12) | — |
 | 21 | STORY-1253 impact d'une mesure sur le portefeuille, courrier prêt (lot 5, lot 9 du plan) | B | `prospera-ia-service` | réservée (19/12), codée dans l'ordre du lot 5 | — |
-| 22 | STORY-1264 SYCEBNL : contributions volontaires en nature (classe 9) (lot 5, lot 10 du plan) | C | `bilan-service` | réservée (19/12), codée dans l'ordre du lot 5 | — |
+| 22 | STORY-1264 SYCEBNL : contributions volontaires en nature (classe 9) (lot 5, lot 10 du plan) | C | `bilan-service` (module `ebnl`, empilée sur 1262) | en cours (19/12) | — |
 | 23 | STORY-1271 lecture d'une pièce que l'OCR ne lit pas (modèle de vision) (lot 5, lot 10 du plan) | B | `prospera-ia-service` | réservée (19/12), codée dans l'ordre du lot 5 | — |
 | 24 | STORY-1207 lecture d'une pièce par le modèle quand l'OCR échoue (lot 5, lot 10 du plan) | D | `prospera-document-service` | réservée (19/12), codée dans l'ordre du lot 5 | — |
 | 25 | STORY-1272 rédaction sourcée : lettre de mission, courrier, note à l'OTR, relance (lot 5, lot 10 du plan) | B | `prospera-ia-service` | réservée (19/12), codée dans l'ordre du lot 5 | — |
