@@ -149,7 +149,8 @@
     "retardUnJour": "Elle est en retard d'un jour à la date de ce courrier.",
     "retard": "Elle est en retard de {jours} jours à la date de ce courrier.",
     "total": "Le total restant dû s'élève à {total}.",
-    "segment": "{texte}"
+    "segment": "{texte}",
+    "nonSourcee": "{texte} [non sourcé : à vérifier avant l'envoi]"
   },
   "mentions": {
     "brouillon": "Brouillon à relire : rien n'est envoyé sans le geste du cabinet.",
