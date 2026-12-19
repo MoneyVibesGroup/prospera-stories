@@ -1108,6 +1108,21 @@ seulement.
   neuf.** Les valeurs ne sortent qu'avec le registre des consentements de STORY-1255 (B). Fiche : `stories/STORY-1239.md`.
   **→ A (FE-183)** : la route donne le « combien / quel exercice / quelle balance » ; **→ B (1255)** : la sortie est à vous.
 
+- **2026-12-19, STORY-1284 — `prospera-fiscal-service`, la surcouche zone franche sur la loi n° 2011-018 (annoncé AVANT la
+  fusion de #111).** Décision de l'utilisateur du 16/12 : **D-901-6 est remplacée**. Les surcouches `togo-zonefranche@2024,
+  2025, 2026` (nouvelle version pour 2026) portent `_meta.regimeJuridique` (`TG-ZONE-FRANCHE-LOI-2011-018`, `2011-06-24`,
+  `remplaceePar: null` : une loi ZES sera une nouvelle version) et une rubrique **neuve** `regimesDerogatoires.zoneFranche`
+  : `zones { liste[{code, region, exonerationIsAnnees, texte, source}], parDefaut: "I" }` (Art. 3), `paliersIs { parZone
+  { I…V: [{de, a, taux, source}] } }` (Art. 21 a, 22), `anneeAgrementCompteEntiere { valeur: true, regle }`,
+  `conditionsDeMaintien { liste[{code, libelle, article, texte, source}] }` (Art. 8, 28, 35). **Champs qui changent de
+  valeur** : `is.paliers` = zone I (0 % de 1 à 5, 8 % de 6 à 10, 10 % de 11 à 20, 20 % ensuite, au lieu de 0 % puis 15 %) ;
+  `revenusValeursMobilieres` et `taxeProfessionnelle` par `paliers` (`partDuDroitCommun`), `revenusValeursMobilieres.taux`
+  retiré ; `conditionsAgrement.partProductionExporteeMin` (0,8) retiré ; `_meta.parametrage` vide. Rien ne change au paquet
+  de droit commun sauf la nouvelle version 2026 enrichie (accents, Art. 120 cité). Aucune route, aucun topic, `openapi.json`
+  inchangé ; `ReglesLoiDeFinancesService.paliersZoneFranche(…, zone?)` (interne). **→ A (FE-118)** : les paliers du
+  régime et le « 80 % exporté » changent ; lire `regimesDerogatoires.zoneFranche` ; la zone d'implantation (I à V, I par
+  défaut) est un attribut du régime à ajouter au dossier. **→ B** : publier les six paquets (sources, `build.mjs`, catalogue).
+
 - **2026-12-16, STORY-1284 (lot 9 n° 20 bis, EPIC-286, R1, R2, poste 2) — `prospera-fiscal-service`, annoncé AVANT le code.** **Le contrat de lecture d'un paquet ne change pas** : le paquet se choisit déjà par l'année de clôture de l'exercice (version `<année>.x` du code `fiscal-tg-entreprise`). **Ajouts seulement** : trois paquets (2024, 2025, 2026 enrichi) et trois surcouches zone franche, rubriques neuves `reportDeficits`, `amortissementsReputesDifferes`, `minimumForfaitairePerception.plafond`, `liquidation.caseH` (chacune avec sa source, `ABSENT_DU_CORPUS` quand le corpus ne dit rien) ; un service interne `ReglesLoiDeFinancesService` (aucune route, aucun DTO, aucun topic). Fiche : `stories/STORY-1284.md`. **→ B (recopie)** : déposer les six sources de `test/fixtures/paquet-fiscal/par-loi-de-finances/` (PR fiscal) dans `balance-service/scripts/referentiels/sources/`, rejouer `build.mjs`, publier les empreintes ; recopier dans `dossier-service` et `bilan-service` si leurs lecteurs copient le paquet. Le paquet 2026 publié (`00ea67a7…`) reste à l'octet.
 
 - **2026-12-16, STORY-1243 (lot 9 n° 20, EPIC-286, P7, poste 2) — `prospera-fiscal-service`, annoncé AVANT le code.** Une
