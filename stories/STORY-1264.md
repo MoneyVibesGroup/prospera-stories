@@ -1,6 +1,7 @@
 # STORY-1264 : SYCEBNL, les contributions volontaires en nature (classe 9, note 1), le bénévolat valorisé au SMIG
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-19 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-19 **avant le code** (docs #1606) ; code rendu le 2026-12-19 :
+bilan-service #236 (`MNV-1264`, tête `b99d5f9`, base `MNV-1262`), non fusionnée, à intégrer par le poste 1.
 
 **Épic :** EPIC-285 (`epics-sycebnl-2026-12-09.md`). **Points :** 3. **Lot :** 10 (plan §5.3, n° 37). **Dépôt :**
 `bilan-service` seul, module `ebnl` (D-L9-4). **Dépend de :** STORY-1232 (états des associations, note 1 en trame ;
@@ -152,3 +153,27 @@ calculée.
 Lint, `tsc`, build, tests unitaires (règles pures, service, contrôleur, adaptateur SMIG), mutations rouges sur chaque
 assertion ci-dessus. **À prouver sur le poste 1** : tests avec vrai MongoDB (index, isolation), lecture réelle du paquet
 du `fiscal-service` sur la pile, régénération d'`openapi.json` après rebase sur `dev`.
+
+## Livraison (poste 2)
+
+PR de code : **bilan-service #236** (`MNV-1264`, tête `b99d5f96`, base `MNV-1262` : à rebaser sur `dev` après #231),
+non fusionnée.
+
+- **Écarts à la fiche** : `env.validation.ts` n'a pas été touché (aucune variable à valider : `FISCAL_SERVICE_URL` et
+  `FISCAL_SERVICE_DELAI_MS` sont lues par `configuration.ts`) ; un refus de plus, `409 SMIG_CONCURRENT` (course perdue sur
+  la version du SMIG, trois essais). Fichiers communs touchés : `ebnl.module.ts`, `config/configuration.ts`, plans C13
+  (`plan-d-effacement`, `plan-d-export` et leurs gardes), `openapi.json`, compteurs des gardes de portée (45 contrôleurs
+  dont 39 niches ; e2e 39 et 27).
+- **Prouvé sans Docker** : eslint (prettier `endOfLine auto`), `tsc --noEmit`, `nest build`, `openapi.json` régénéré
+  (`src/openapi.spec.ts` 10/10) ; 5 suites neuves, 42 tests verts (règles, service, adaptateur SMIG, contrôleur) + le spec de
+  configuration ; ebnl + instance-c13 + gardes + config : 38 suites, 427 tests verts sur 428 (le rouge,
+  `dossier-scope.invariant` « ApiParam », lit un décorateur en CRLF sur ce poste Windows : fichier non touché).
+  Mutations rouges : SMIG ×10, surcharge ignorée, note 1 comptant les non valorisées, ressources faussées, figement ignoré,
+  valeur saisie avec `SMIG_HORAIRE`, auteur de la surcharge, recalcul au changement de SMIG, organisation de l'appelant.
+- **Reste au poste 1** : tests sur vrai MongoDB (index uniques de `ebnl_parametres`, isolation organisation et dossier),
+  lecture réelle du paquet `entreprise/TG/{année}` du `fiscal-service` avec un jeton de membre, `docker compose up` (câblage
+  de `ContributionsController`, `SourceSmig`, `APPEL_HTTP_FISCAL` dans `EbnlModule`), e2e `instance-c13` (13 objets) et de
+  portée du collaborateur, `dossier-scope.invariant` rejoué en LF, `openapi.json` à régénérer après rebase.
+- **Pour STORY-1263** : le suffixe de bailleur ne change rien ici ; `ContributionsService` ne lit aucun solde (Q-PO-1264-4),
+  une comparaison avec les comptes 90/91 d'une balance reste à écrire après 1263.
+

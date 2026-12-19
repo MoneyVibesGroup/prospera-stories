@@ -428,15 +428,15 @@ reserved_ranges:
       MongoDB, régénération d'openapi.json après rebase sur 1236). Route GET /paquets-fiscaux/{type}/{pays}/{annee}/statut ;
       la garantie n'est pas livrée (retirée de FE-102 le 2026-12-16).
   - range: "STORY-1264"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, lot 10 n° 37 (EPIC-285, 3 pts) — SYCEBNL : contributions volontaires en nature (classe 9, note 1), bénévolat au SMIG du paquet ; bilan-service"
     source_doc: "prospera-stories/stories/STORY-1264.md"
     reserved_on: "2026-12-19"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 5 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
-      par le poste 2, codée sans Docker, rendue en `code` (PR non fusionnée) pour intégration par le groupe C sur
-      le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite le 2026-12-19 avant le code
-      (`stories/STORY-1264.md`) ; en cours, empilée sur `MNV-1262` (bilan #231).
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : codée sans Docker le 2026-12-19 ; PR prospera-bilan-service #236
+      (`MNV-1264`, tête b99d5f9, base `MNV-1262`, NON fusionnée) à intégrer par le groupe C sur le poste 1 après #231
+      (rebase sur dev, régénération d'openapi.json, e2e vrai MongoDB, docker compose up, lecture réelle du paquet fiscal).
+      Fiche : stories/STORY-1264.md.
   - range: "STORY-1263"
     status: "in-progress"
     owner: "Groupe C, lot 10 n° 36 (EPIC-284, 5 pts) — SYCEBNL : suivi par bailleur (suffixe de compte à l'import, compte racine, états par bailleur) ; balance-service, bilan-service ; en dernier (branche a-ecarts-lot9-v2 de A)"
