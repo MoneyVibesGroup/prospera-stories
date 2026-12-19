@@ -4,6 +4,14 @@
 
 ## État
 
+- 🖥 **poste 2 : STORY-1290 → 1299 réservées (19/12), codées dans l'ordre du dossier** (lot 6 du poste 2, décision de
+  l'utilisateur du 19/12) : l'assurance de la décision à la clôture, `prospera-sinistres-service` (module `sinistres`),
+  EPIC-209 → 211 — 1290 envoi en validation (FR-77, 80), 1291 délégation et « celui qui décide ne paie pas » (FR-78, 81),
+  1292 comité sinistres (FR-79), 1293 offre sous 48 h ouvrées (FR-82, 84), 1294 délais légaux du corporel et pénalité
+  de 5 % (FR-85), 1295 accord, contre-proposition, refus, relances (FR-86 → 89, 124), 1296 ordre de règlement (FR-90 →
+  92, 99), 1297 quittance et chèque (FR-94, 96, 97, 101), 1298 espèces, LBC/FT, 72 h, export (FR-98, 100, 102, 103),
+  1299 clore, sortir, rouvrir (FR-104, 105, 107, 121, 123, 126). PR empilées dans cet ordre. **Aucune session du
+  poste 1 ne les prend.** Elles reviendront marquées `code` (PR non fusionnées). Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1263 — **code** : balance PR #219 (`MNV-1263`, tête `cb0c4c2`, base `dev`) et bilan PR #237 (`MNV-1263`, tête `a849dc0`, base
   `MNV-1264`), non fusionnées, à intégrer par le poste 1 (bilan après #231 et #236). SYCEBNL : suivi par bailleur (suffixe de compte,
   compte racine pour la table de passage, états par bailleur), `balance-service` et `prospera-bilan-service (module ebnl)`.

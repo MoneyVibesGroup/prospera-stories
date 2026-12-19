@@ -34,6 +34,16 @@
 | 24 | STORY-1207 lecture d'une pièce par le modèle quand l'OCR échoue (lot 5, lot 10 du plan) | D | `prospera-document-service` | **code** (19/12) : à intégrer par le poste 1 (avec ia #24) | ocr #58 |
 | 25 | STORY-1272 rédaction sourcée : lettre de mission, courrier, note à l'OTR, relance (lot 5, lot 10 du plan) | B | `prospera-ia-service` | **code** (19/12) : à intégrer par le poste 1 (après 1248) | ia #25 |
 | 26 | STORY-1263 SYCEBNL : suivi par bailleur (lot 5, lot 10 du plan) | C | `balance-service, bilan-service` (bilan empilée sur 1264) | **code** (19/12) : à intégrer par le poste 1 | balance #219, bilan #237 |
+| 27 | STORY-1290 envoyer en validation avec une fiche de décision préparée ; tolérances affichées au signataire, renvoi motivé (lot 6, EPIC-209) | C | `prospera-sinistres-service` | en cours (19/12) | — |
+| 28 | STORY-1291 appliquer la matrice de délégation à la décision ; celui qui décide ne paie pas (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1290) | réservée (19/12), codée dans l'ordre du lot 6 | — |
+| 29 | STORY-1292 le comité sinistres : quorum, votes, procès-verbal (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1291) | réservée (19/12), codée dans l'ordre du lot 6 | — |
+| 30 | STORY-1293 l'offre définitive ou provisionnelle, envoyée sous 48 heures ouvrées (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1292) | réservée (19/12), codée dans l'ordre du lot 6 | — |
+| 31 | STORY-1294 les délais légaux du corporel et la pénalité de 5 % par mois (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1293) | réservée (19/12), codée dans l'ordre du lot 6 | — |
+| 32 | STORY-1295 l'accord enregistré, la contre-proposition, le refus qui mène au litige, les relances d'une offre sans réponse (lot 6, EPIC-209, EPIC-211) | C | `prospera-sinistres-service` (empilée sur 1294) | réservée (19/12), codée dans l'ordre du lot 6 | — |
+| 33 | STORY-1296 l'ordre de règlement né de l'accord : stable, immuable une fois libéré, plusieurs par dossier, rejet par la comptabilité (lot 6, EPIC-210) | C | `prospera-sinistres-service` (empilée sur 1295) | réservée (19/12), codée dans l'ordre du lot 6 | — |
+| 34 | STORY-1297 la quittance signée avant paiement, le chèque remis au guichet, le chèque non retiré (lot 6, EPIC-210) | C | `prospera-sinistres-service` (empilée sur 1296) | réservée (19/12), codée dans l'ordre du lot 6 | — |
+| 35 | STORY-1298 les espèces plafonnées, les contrôles LBC/FT, le paiement sous 72 h, l'export pour la comptabilité (lot 6, EPIC-210) | C | `prospera-sinistres-service` (empilée sur 1297) | réservée (19/12), codée dans l'ordre du lot 6 | — |
+| 36 | STORY-1299 clore, sortir, rouvrir : solde à zéro avec motif, refus motivé, classement sans suite, réouverture (lot 6, EPIC-211) | C | `prospera-sinistres-service` (empilée sur 1298) | réservée (19/12), codée dans l'ordre du lot 6 | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
