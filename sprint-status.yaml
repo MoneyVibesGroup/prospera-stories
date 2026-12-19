@@ -576,7 +576,7 @@ reserved_ranges:
       eslint 0, tsc 0, build OK, balayage 52/52, jest 430 verts / 74 sautés (49 de 1251), mutations 47/47 rouges. Reste au poste 1 : docker compose up,
       test/mongo, test/pile, Kafka ; inscription au pack cabinet (ligne balance/controle-explique@1, module balance) et clause C11 (C) ; rebase après 1248.
   - range: "STORY-1250"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe B, lot 9 n° 7 (EPIC-100, 13 pts) — rattachement d'un compte inconnu, écart annoncé / recalculé ; prospera-ia-service"
     source_doc: "prospera-stories/stories/STORY-1250.md"
     reserved_on: "2026-12-19"
@@ -585,6 +585,9 @@ reserved_ranges:
       par le poste 2, codée sans Docker, rendue en `code` (PR non fusionnée) pour intégration par le groupe B sur
       le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite le 2026-12-19 (stories/STORY-1250.md), contrat annoncé
       dans « ⚠ Contrats » de B, fichier daté referentiels/rattachement-compte-togo.json ; code en cours.
+      CODE le 2026-12-19 : prospera-ia-service PR #21 (base dev, NON fusionnée, tête 8d1d471), fiche et contrat #1602, fichier daté #1603 ;
+      eslint 0, tsc 0, build OK, balayage 52/52, jest 427 verts / 74 sautés (46 de 1250), mutations 45/45 rouges. Reste au poste 1 : docker compose up,
+      test/mongo, test/pile, Kafka ; inscription au pack cabinet (balance/rattachement@1 et balance/rattachement-recalcule@1, module balance) et clause C11 (C) ; rebase après 1248.
   - range: "STORY-1252"
     status: "in-progress"
     owner: "Groupe B, lot 9 n° 9 (EPIC-251, 8 pts, P6) — trésorerie à 13 semaines et dossiers fragiles ; prospera-ia-service"

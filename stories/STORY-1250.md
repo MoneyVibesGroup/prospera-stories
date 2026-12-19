@@ -1,6 +1,6 @@
 # STORY-1250 : Le rattachement d'un compte inconnu — l'IA propose le compte du plan, annonce l'écart que ce choix produit sur les états, et le recalcule quand le cabinet a décidé
 
-Status: in-progress (2026-12-19) — **poste 2** (règle §1.11) ; lot 9 de B, n° 7 (`coordination/PLAN-LOT-9-2026-12-08.md`
+Status: code (2026-12-19) — **poste 2** (règle §1.11) ; lot 9 de B, n° 7 (`coordination/PLAN-LOT-9-2026-12-08.md`
 §4.2, ligne 7), reprise par le poste 2 (décision de l'utilisateur du 19/12). Sera marquée `code` (PR non fusionnée, base
 `dev`) et intégrée par le poste 1.
 
@@ -110,7 +110,7 @@ Droit : `ia:capacite:consulter` pour les deux. Les deux règles sont **pures** (
 - **Après décision seulement** : sans aucune décision, `rienAProposer("AUCUNE_DECISION : …")` ; un compte non décidé ou
   refusé reste **hors des états** dans l'écart recalculé ; seules `ACCEPTEE` et `MODIFIEE` l'en sortent, et seulement si la
   table de passage a un poste.
-- **Sortie** (`contenu`) : `comptes[]` `{ numero, etat: RATTACHE | RATTACHE_SANS_POSTE | EN_ATTENTE | REFUSE, cible?, poste?,
+- **Sortie** (`contenu`) : `comptes[]` `{ numero, etat: RATTACHE | RATTACHE_SANS_POSTE | EN_ATTENTE | REFUSE | SOLDE_NUL, cible?, poste?,
   solde, phrase }`, `postes[]` (par poste touché : débit et crédit entrés), `ecart { avant { debiteur, crediteur, net, sens,
   nbComptes }, apres { … } }`, `synthese { comptes, rattaches, sansPoste, enAttente, refuses }`, phrases du fichier. Chaque
   nombre est une somme des soldes reçus (AD-26). `sources[]` : un `{ type: "decision", ref: "<propositionId>" }` par décision
@@ -204,3 +204,12 @@ d'un tiers (autre capacité) ; le conseil fiscal ; tout modèle de langage ; tou
 
 La PR de code est sur `dev`, en `code`, **non fusionnée**, à fusionner après 1248. Le module est inerte tant que le catalogue ne
 l'inscrit pas. `ia.module.ts` reçoit `imports: [ModuleRattachement]` : conflit trivial possible avec #13, #19, #20 (même ligne).
+
+## Livraison (poste 2, 19/12)
+
+- **PR** : prospera-ia-service **#21** (`MNV-1250`, tête `8d1d471`, base `dev`, **non fusionnée**, à fusionner après 1248). Docs : stories #1602 (fiche, contrat), #1603 (état `SOLDE_NUL` du fichier daté).
+- **Prouvé sans Docker** : eslint 0, tsc 0, build (fichiers dans `dist/vendor/rattachement`), jest complet 23 suites passées / 2 sautées, 427 verts / 74 sautés (dont 46 de 1250), balayage 52/52 ; **mutations 45/45 tuées** sur l'assertion (écart signé ou sommé, sens inversé, écart qui tombe à zéro sans poste, poste choisi au hasard ou à contre-sens, compte connu proposé, préfixe le plus court, confiance et plafond, classe du libellé, ambiguïté, seuil, décision incohérente ou en double, non décidé ou refusé sorti de l'écart, cible d'une acceptée crue, fiche engageante, source, empreinte, chiffre dans le fichier…). Un code mort (libellé vide) a été retiré.
+- **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `ModuleRattachement`), `test/mongo`, `test/pile`, suites Kafka (Node 24), lecture d'un vrai rapport `COMPTE_HORS_PLAN` et des lignes de balance de `balance-service`, inscription des deux fiches et lignes `balance/rattachement@1` et `balance/rattachement-recalcule@1` (module `balance`) au pack cabinet après 1248, clause C11 du manifeste `balance` (C), rebase sur `dev` (conflit trivial possible sur `ia.module.ts`).
+- **Écarts** : « connu » = présent au plan (D-1250-8) ; le recalcul ne relit pas le registre (D-1250-5, Q-PO-1250-3) ; état `SOLDE_NUL` ajouté au recalcul (compte à solde nul) ; pas de table de passage SYCEBNL (l'écart est « à situer »).
+- **→ A (FE-181, FE-046)** : lire `contenu.cible`, `provenance.phrase`, `ecart.phrase`, `valeurRetenue.cible` et, pour `RIEN_A_PROPOSER`, son `motif` ; le recalcul : `comptes[].etat`, `ecart.avant` / `ecart.apres`, `synthese`.
+- **→ 1252 / 1253** : module propre sans toucher `capacites/**`, `ia.module.ts` ne reçoit que `imports: [Module…]` ; fichiers épinglés avec `ORIGINE.json` (empreinte logique) ; dans les tests publier `etatPublie(org, 'balance')` et des `cleIdempotence` de 8 caractères au moins.
