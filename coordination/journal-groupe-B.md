@@ -928,6 +928,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-19, STORY-1251 (poste 2) : le contrôle de balance qui explique, AUCUN contrat de plateforme, aucune route, aucun fait, aucun manifeste, aucun code.**
+  `prospera-ia-service`, module propre `src/modules/ia/controle-balance/` (`ServiceControleBalance`, `ModuleControleBalance`, fiche fabriquée `ficheControleDeBalance()`) ;
+  fichier daté `referentiels/explications-controle-balance-togo.json` (prospera-stories, `explications-controle-balance@0`, amorce « à relire par un expert-comptable »), copié à l'octet dans
+  `src/vendor/controle-balance/` (`ORIGINE.json`, empreinte vérifiée au démarrage). `codes-ia.json` reste v4/v5/v6 (`contrats-ia-v6`). Capacité **`balance/controle-explique@1`** (famille
+  `controle-coherence`, `REGLE`, `ANALYSE`, `N0`, `NON_ENGAGEANT`, `effets: []`, droit `ia:capacite:consulter`), via le port unique quand 1248 l'inscrira.
+  - **Entrée** (`donnees`, un champ : `rapport`) : le rapport de `balance-service` tel que servi (`GET /api/v1/dossiers/{dossierId}/balances/{id}/controles` : `balance`, `integrite[]`, `coherence[]`, `statutPreuve`, `aVerifierEnAval[]`, `bloquants`, `avertissements`, `pretPourDepot`). Clé hors liste ⇒ `RIEN_A_PROPOSER` / `ENTREE_HORS_LISTE` ; totaux qui se contredisent ⇒ `RAPPORT_INCOHERENT`.
+  - **Sortie** (`contenu`) : `synthese`, `constats[]` (code, résultat, sévérité servie, `gravite` ELEVEE | MOYENNE | INFORMATION déduite du couple servi, `empecheLeDepot` = ce que `balance-service` fait déjà, `pourquoi`, `constat`, `consequence`, `action`, `ecart`, `sens`, `comptes`, `source`), `conformes[]`, `nonExpliques[]`, `preuve`, `enAval[]` ; `RIEN_A_PROPOSER` + motif (`AUCUN_ECART`, `AUCUN_CONTROLE`, `RAPPORT_ILLISIBLE`, `RAPPORT_INCOHERENT`, `ENTREE_HORS_LISTE`). Jamais bloquant, aucune sévérité modifiée, aucun contrôle refait.
+  - → B (1248) : ligne `balance/controle-explique@1` (module `balance`) au pack cabinet et `ficheControleDeBalance(service)` au catalogue, après la fusion ; clause C11 du manifeste `balance` (C). → A (FE-181) : lire `constats[]`. ⚠ Commun : `ia.module.ts` reçoit `imports: [ModuleControleBalance]` (même ligne que #13, #19). Détail : `stories/STORY-1251.md`.
 - **2026-12-19, demande « ap » de D (STORY-1280) — `platform-catalog-service` : recopie du manifeste `comptabilite` 0.26.0, annoncée AVANT la fusion.**
   `copies.json` : `comptabilite` 0.25.0 → 0.26.0, à l'identique de `prospera-stories` `manifestes/comptabilite.manifest.ts` (= `src/module.manifest.ts` de comptabilité #68, `dev` `47a8224`). Différences : version ; une lecture (`GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/lettrages-proposes`) ; capacité d'IA `comptabilite/lettrage@1` et finalité `lettrage` (`ia`). Aucun droit neuf (`comptabilite:lettrage:realiser` existe déjà), aucun fait neuf, aucun autre module touché. Le catalogue sert la version à son prochain semis.
 - **2026-12-18, demande « ao » de A — `platform-catalog-service` : `syscohada-revise@2.7` au relevé des paquets et dans les packs, annoncé AVANT la fusion.**
@@ -1203,6 +1211,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 - **[OUVERTE, 18/12, STORY-1273 (poste 2)] Q-PO-1273-1 : le score de santé d'un dossier est-il un « score sur une personne » qui exige la revue juridique de 1247 ?** Défaut : non (le sujet est un dossier, les cinq variables sont des faits de tenue, aucune ne porte sur le dirigeant ; bascule = `touchePersonne: true` + revue datée).
   **Q-PO-1273-2** : qui relit le barème (poids égaux, seuils, minimum de trois variables) ? Défaut : un expert-comptable, le fichier reste une amorce. **Q-PO-1273-3** : le score se montre-t-il un jour au dirigeant ? Défaut : non (D-182-6). **Q-PO-1273-4** : poids égaux (20 points chacune) ? Défaut : oui. Détail : `stories/STORY-1273.md`.
+
+- **[OUVERTE, 19/12, STORY-1251 (poste 2)] Q-PO-1251-1 : qui relit les explications du contrôle de balance (pourquoi, conséquence, action) avant qu'un cabinet les montre ?** Défaut : un expert-comptable, le fichier reste une amorce.
+  **Q-PO-1251-2** : la gravité d'un écart dépend-elle de son montant (seuil de matérialité) ? Défaut : non, la gravité est celle de `balance-service`, le montant est dit. **Q-PO-1251-3** : une synthèse rédigée par modèle pour le dirigeant ? Défaut : non, cabinet seulement, sans modèle. **Q-PO-1251-4** : un lien « proposer une correction » (ex. rattachement 1250) ? Défaut : non, l'action est un texte. Détail : `stories/STORY-1251.md`.
 
 - **[OUVERTE, 16/12, demande « ak »] Faire valider par un juriste que la signature du registre des donateurs par le cabinet, sur
   mandat du représentant légal, satisfait l'art. 17 du SYCEBNL.** Choix retenu par défaut : le cabinet signe (`CAB_ASSOCIE`),
