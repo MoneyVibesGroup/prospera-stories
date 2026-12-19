@@ -1003,6 +1003,16 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-19, STORY-1290 (poste 2) — `sinistres` : la fiche de décision à l'envoi en validation, annoncée avant la PR.**
+  **Aucune route d'écriture neuve** : la fiche est un effet de la transition 8 (`POST …/dossiers/{id}/transitions`,
+  `transition: "8"`), le renvoi un effet de 11, 12, 13 (motif écrit obligatoire, déjà dans la machine). **Lecture neuve**
+  `GET /api/v1/sinistres/dossiers/{id}/decision` (lecture seule au manifeste `sinistres`, copie à recopier depuis le SHA
+  fusionné) : `{ dossierId, version, statut, fiche | null, fiches[], renvois[] }` ; une fiche = points forts et vigilances
+  sourcés, tolérances (`tolerance_expert_pct` 10, `tolerance_provision_pct` 25, paramètres datés copiés dans la fiche),
+  `fraude.bloquant`, niveau de délégation requis ; **au corporel aucun pourcentage** ; la provision est retirée pour un
+  rôle qui ne la lit pas. Ligne de file : champ optionnel `renvoi { issue, motif, par, role, le }`. **Aucun fait neuf**
+  (`sinistres.dossier.changed@1` seul), table des transitions inchangée (`2026.2`). Fiche : `stories/STORY-1290.md`. — poste 2.
+
 - **2026-12-17, demandes de A (lot 9, T1 « rsh-note2 ») — `bilan-service` et `prospera-fiscal-service`, annoncé avant la fusion.**
   **bilan-service : paquet référentiel neuf `syscohada-revise@2.7`** (empreinte `552faefa…`), BUMP pour les nouveaux octrois :
   **45 notes**, la **note 2** « INFORMATIONS OBLIGATOIRES » (mode `TRAME`, `autonome`, masse `FISCAL_SYNTHESE`, quatre
