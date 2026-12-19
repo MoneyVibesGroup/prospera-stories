@@ -1009,6 +1009,17 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-19, STORY-1291 (poste 2) — `sinistres` : la matrice de délégation appliquée à la décision, la suppléance datée, « celui qui décide ne paie pas », annoncés avant la PR.**
+  **Écriture neuve** : `POST /api/v1/sinistres/suppleances` (le délégant : `RESP`, `DT`, `DG`) `{ roleDuDelegant, suppleantId, suppleantNom?, du, au, motif }`
+  (personne nommée, motif, 30 jours au plus ; refus `SUPPLEANCE_NON_NOMMEE`, `SUPPLEANCE_NON_DATEE`, `SUPPLEANCE_TROP_LONGUE`). **Transition 10a** (route
+  unique, inchangée) : champs optionnels `montantValide` (la délégation s'applique à lui), `nature` (`INDEMNITE` | `COMMERCIAL` : le `DG` seul), `suppleanceId`
+  (le suppléant signe avec le rôle du délégant, sans le dépasser) ; refus neufs `MONTANT_VALIDE_AU_DELA`, `SUPPLEANCE_INCONNUE`, `SUPPLEANCE_HORS_DATES`. **Lectures neuves**
+  (lecture seule au manifeste `sinistres`) : `GET /api/v1/sinistres/suppleances?actives=` (`AUD`, `DG`, `DT`, `RESP`) et `GET …/dossiers/{id}/separation` (trois
+  constats `CONFORME` / `ALERTE` / `VIOLATION`). Donnée : `Dossier.validation.decisions[]` (ajout seul, états `EN_COURS` / `ENGAGEE` / `SANS_EFFET` : le cumul
+  anti-fractionnement = les décisions `ENGAGEE` + le montant en cours ; 15, 16, 27, 42 les rendent sans effet) ; collection `sinistres_suppleances`. **Aucun fait neuf**,
+  table des transitions inchangée (`2026.2`). Limites par rôle (`paiement`, `provision`) en paramètre daté ; l'application de la limite de provision revient à la
+  validation d'une provision chez `assurance` (→ groupe C/assurance). **→ B** : une alerte `AUD` à la création d'une suppléance (H-276), `sinistres` n'envoie rien.
+  Pour 1292 : écrire les voix du comité dans `validation.decisions` ; pour 1296 : refuser `ceuxQuiOntDecide` (cumul 2). Fiche : `stories/STORY-1291.md`.
 - **2026-12-19, STORY-1290 (poste 2) — `sinistres` : la fiche de décision à l'envoi en validation, annoncée avant la PR.**
   **Aucune route d'écriture neuve** : la fiche est un effet de la transition 8 (`POST …/dossiers/{id}/transitions`,
   `transition: "8"`), le renvoi un effet de 11, 12, 13 (motif écrit obligatoire, déjà dans la machine). **Lecture neuve**
