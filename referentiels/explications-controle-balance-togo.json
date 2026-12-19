@@ -1,0 +1,199 @@
+{
+  "_meta": {
+    "artefact": "explications-controle-balance-togo",
+    "explications": "explications-controle-balance",
+    "generation": 0,
+    "version": "2026-12-19",
+    "pays": "TG",
+    "statut": "AMORCE — à relire par un expert-comptable (STORY-1251, Q-PO-1251-1)",
+    "avertissement": "Un signalement, pas un verdict : l'IA explique ce que le contrôle de balance a constaté ; elle ne le remplace pas, ne corrige rien et ne bloque rien. La gravité est celle que balance-service a rendue ; l'action est une piste, le cabinet décide.",
+    "source": "balance-service : contrôles d'une balance (STORY-098, FR-A25/A26/A27, rapport `GET /api/v1/dossiers/{dossierId}/balances/{id}/controles`), codes et sévérités tels que servis ; FR-101 de l'IA commune (le contrôle de cohérence signale, avec gravité et action, et ne bloque pas) ; AD-26 (aucun chiffre inventé).",
+    "modeEmploi": "Un contrôle est expliqué par son CODE (table `controles`) : pourquoi on le fait, ce que son échec veut dire, quoi faire. La gravité ne vient jamais d'un jugement de ce fichier : elle se déduit du couple (résultat, sévérité) que balance-service a servi, par la table `gravites`. Aucun texte de ce fichier ne contient de chiffre : un nombre vient de l'entrée de l'appelant (écart, nombre de comptes, comptes). Les modèles de `constat` n'emploient que {ecart}, {sens}, {nbComptes}, {comptes}, {statut}, {statutEnregistre} ; un modèle dont une variable n'est pas servie n'est pas rendu (jamais une valeur devinée). Changer un texte ou une gravité, c'est publier une autre version de ce fichier (la version est dite dans chaque explication)."
+  },
+  "gravites": {
+    "ordre": ["ELEVEE", "MOYENNE", "INFORMATION"],
+    "libelles": {
+      "ELEVEE": "À corriger avant de déposer",
+      "MOYENNE": "À regarder",
+      "INFORMATION": "Pour information"
+    },
+    "regles": [
+      { "resultat": "ECHEC", "severite": "BLOQUANT", "gravite": "ELEVEE" },
+      { "resultat": "ECHEC", "severite": "AVERTISSEMENT", "gravite": "MOYENNE" },
+      { "resultat": "NON_APPLICABLE", "severite": "BLOQUANT", "gravite": "INFORMATION" },
+      { "resultat": "NON_APPLICABLE", "severite": "AVERTISSEMENT", "gravite": "INFORMATION" }
+    ]
+  },
+  "sens": {
+    "positif": "le débit dépasse le crédit",
+    "negatif": "le crédit dépasse le débit"
+  },
+  "controles": [
+    {
+      "code": "EQUILIBRE_MOUVEMENTS",
+      "ordre": 1,
+      "famille": "INTEGRITE",
+      "pourquoi": "Chaque écriture a deux faces : le total des mouvements au débit doit être égal au total des mouvements au crédit.",
+      "constat": "Les mouvements sont déséquilibrés : {sens}, d'un écart de {ecart}.",
+      "consequence": "Un montant a été perdu, saisi d'un seul côté ou mal importé : aucun état fiable ne peut sortir d'une balance déséquilibrée.",
+      "action": "Chercher la ligne ou l'écriture qui n'a qu'une face (d'abord les dernières lignes saisies ou le fichier source), la corriger à la source, puis recharger la balance."
+    },
+    {
+      "code": "EQUILIBRE_SOLDES",
+      "ordre": 2,
+      "famille": "INTEGRITE",
+      "pourquoi": "Le total des soldes débiteurs doit être égal au total des soldes créditeurs.",
+      "constat": "Les soldes sont déséquilibrés : {sens}, d'un écart de {ecart}.",
+      "consequence": "Un solde a été mal calculé, mal reporté ou omis : le bilan construit sur cette balance ne bouclerait pas.",
+      "action": "Comparer les soldes aux mouvements compte par compte, repérer le solde qui ne reprend pas ses mouvements (ou l'à-nouveau oublié), corriger à la source, puis recharger la balance."
+    },
+    {
+      "code": "DOUBLON_COMPTE",
+      "ordre": 3,
+      "famille": "INTEGRITE",
+      "pourquoi": "Chaque compte ne doit figurer qu'une seule fois dans la balance.",
+      "constat": "Des comptes figurent plusieurs fois : {comptes} (nombre de comptes concernés : {nbComptes}).",
+      "consequence": "Un compte répété compte deux fois dans les totaux : les états seraient faux sans que rien ne le montre.",
+      "action": "Regrouper les lignes d'un même compte en une seule dans le fichier source (ou retirer l'import en double), puis recharger la balance."
+    },
+    {
+      "code": "MONTANT_NEGATIF",
+      "ordre": 4,
+      "famille": "INTEGRITE",
+      "pourquoi": "Une balance n'a pas de montant négatif : un solde créditeur se porte dans la colonne crédit, jamais en négatif au débit.",
+      "constat": "Des comptes portent un montant négatif : {comptes} (nombre de comptes concernés : {nbComptes}).",
+      "consequence": "Le montant est lu à l'envers ou annule un autre montant : les totaux et les états sont faussés.",
+      "action": "Remettre chaque montant négatif dans la bonne colonne (débit ou crédit) avec son signe positif, à la source, puis recharger la balance."
+    },
+    {
+      "code": "COMPTE_HORS_PLAN",
+      "ordre": 5,
+      "famille": "INTEGRITE",
+      "pourquoi": "Tous les comptes de la balance doivent exister dans le plan comptable du dossier : sinon l'état ne sait pas où les ranger.",
+      "constat": "Des comptes n'appartiennent pas au plan du dossier : {comptes} (nombre de comptes concernés : {nbComptes}).",
+      "consequence": "Ces comptes ne seraient repris dans aucun poste du bilan ni du compte de résultat, et la validation de la balance est refusée tant qu'ils y figurent.",
+      "action": "Corriger le numéro de compte s'il est mal saisi, ou rattacher le compte à un compte du plan (rattachement d'un compte inconnu), puis recharger la balance."
+    },
+    {
+      "code": "EQUILIBRE_ACTIF_PASSIF",
+      "ordre": 6,
+      "famille": "COHERENCE",
+      "pourquoi": "Une fois le résultat affecté, l'actif et le passif doivent s'égaler : tout compte qui n'est ni de bilan ni de résultat doit se compenser, sinon le bilan ne bouclera pas.",
+      "constat": "Le bilan ne boucle pas : {sens}, d'un écart de {ecart}.",
+      "consequence": "Le bilan et le compte de résultat tirés de cette balance seraient inexacts.",
+      "action": "Vérifier les comptes qui ne sont ni de bilan ni de résultat (engagements hors bilan, comptes de regroupement), et le report du résultat de l'exercice précédent ; corriger à la source, puis recharger la balance."
+    },
+    {
+      "code": "ARTICULATION_RESULTAT",
+      "ordre": 7,
+      "famille": "COHERENCE",
+      "pourquoi": "Le résultat net porté par son compte doit être égal au résultat que donnent les comptes de produits et de charges.",
+      "constat": "Le résultat net de la balance ne correspond pas au résultat des comptes de gestion : {sens}, d'un écart de {ecart}.",
+      "consequence": "Le résultat affiché au bilan ne serait pas celui du compte de résultat.",
+      "action": "Contrôler que le compte de résultat net a été passé après la clôture des comptes de gestion, et qu'aucun compte de produits ou de charges n'a été omis ; corriger à la source."
+    },
+    {
+      "code": "ARTICULATION_RESULTAT_TABLEAU_FISCAL",
+      "ordre": 8,
+      "famille": "COHERENCE",
+      "pourquoi": "Le résultat comptable de la balance doit se retrouver dans le tableau de passage fiscal du dossier.",
+      "constat": "Le résultat de la balance diffère de la base fiscale retenue : {sens}, d'un écart de {ecart}.",
+      "consequence": "La déclaration reposerait sur un résultat qui n'est pas celui de la comptabilité.",
+      "action": "Comparer la balance au tableau fiscal du dossier : une des deux a été modifiée après l'autre ; refaire le tableau à partir de la balance validée ou corriger la balance à la source."
+    },
+    {
+      "code": "ARTICULATION_CA",
+      "ordre": 9,
+      "famille": "COHERENCE",
+      "pourquoi": "Le chiffre d'affaires des comptes de la balance doit être celui que retient la base fiscale du dossier.",
+      "constat": "Le chiffre d'affaires de la balance diffère de la base fiscale retenue : {sens}, d'un écart de {ecart}.",
+      "consequence": "Les impôts assis sur le chiffre d'affaires seraient calculés sur un chiffre qui n'est pas celui de la comptabilité.",
+      "action": "Rechercher les ventes comptabilisées après l'établissement de la base fiscale, ou une facture passée sur un mauvais compte ; corriger à la source."
+    },
+    {
+      "code": "ARTICULATION_TVA",
+      "ordre": 10,
+      "famille": "COHERENCE",
+      "pourquoi": "Le solde du compte de TVA due doit être égal à la TVA à payer déclarée aux cahiers du dossier.",
+      "constat": "La TVA de la balance diffère de la TVA déclarée : {sens}, d'un écart de {ecart}.",
+      "consequence": "La TVA comptabilisée et la TVA déclarée racontent deux histoires : un redressement est possible.",
+      "action": "Rapprocher le compte de TVA des déclarations du dossier : une déclaration non comptabilisée, ou une écriture de régularisation oubliée, explique en général l'écart."
+    },
+    {
+      "code": "STATUT_PREUVE_PERIME",
+      "ordre": 11,
+      "famille": "PREUVE",
+      "pourquoi": "Le statut de preuve porté par la balance (justifiée, partiellement estimée, majoritairement estimée) doit être celui que disent ses montants.",
+      "constat": "La balance porte le statut « {statutEnregistre} », ses montants disent « {statut} ».",
+      "consequence": "Une balance qui se présente comme mieux justifiée qu'elle ne l'est se défendrait mal devant un banquier ou l'administration.",
+      "action": "Rapprocher les lignes estimées ou saisies sans pièce de leurs justificatifs (relevés bancaires, factures), puis recalculer le statut."
+    }
+  ],
+  "motifsNonApplicable": {
+    "RACINES_DE_GESTION_NON_SOURCEES": {
+      "pourquoi": "Le paquet fiscal ne dit pas quelles classes de comptes sont des comptes de gestion pour ce plan comptable.",
+      "action": "Demander la publication du paquet fiscal du plan comptable du dossier ; le contrôle se fera alors seul."
+    },
+    "COMPTE_RESULTAT_NON_SOURCE": {
+      "pourquoi": "Le plan comptable du dossier ne dit pas quel compte porte le résultat net.",
+      "action": "Faire compléter le paramétrage du plan comptable ; le contrôle se fera alors seul."
+    },
+    "COMPTE_RESULTAT_ABSENT_BALANCE": {
+      "pourquoi": "Le compte du résultat net ne figure pas dans la balance : c'est normal avant la clôture des comptes de gestion.",
+      "action": "Passer le résultat de l'exercice si la clôture est faite ; sinon, rien à corriger."
+    },
+    "AUCUNE_BASE_FISCALE": {
+      "pourquoi": "Aucune base fiscale (tableau de passage ou cahiers) n'existe encore pour ce dossier : il n'y a rien à comparer à la balance.",
+      "action": "Établir la base fiscale du dossier si une déclaration est à préparer ; sinon, rien à faire."
+    },
+    "BALANCE_HORS_BASE_FISCALE": {
+      "pourquoi": "Cette balance (socle d'à-nouveaux ou portefeuille) n'est pas une base de calcul fiscal : il n'y a rien à articuler.",
+      "action": "Aucune action : le contrôle ne s'applique pas à ce type de balance."
+    },
+    "CHIFFRE_AFFAIRES_NON_SOURCE": {
+      "pourquoi": "Le paquet fiscal ne dit pas quels comptes forment le chiffre d'affaires pour ce plan comptable.",
+      "action": "Demander la publication du paquet fiscal du plan comptable du dossier ; le contrôle se fera alors seul."
+    },
+    "AUCUNE_TVA_AUX_CAHIERS": {
+      "pourquoi": "Aucun cahier du dossier ne porte de TVA : il n'y a pas de TVA déclarée à comparer au compte de TVA.",
+      "action": "Aucune action si le dossier n'est pas assujetti à la TVA ; sinon, saisir les déclarations de TVA aux cahiers."
+    },
+    "COMPTE_TVA_ABSENT_BALANCE": {
+      "pourquoi": "Le compte de TVA due ne figure pas dans la balance : il n'y a rien à comparer à la TVA déclarée.",
+      "action": "Vérifier que la TVA a bien été comptabilisée si le dossier y est assujetti."
+    },
+    "COMPTE_TVA_NON_SOURCE": {
+      "pourquoi": "Le paquet fiscal ne dit pas quel compte porte la TVA due pour ce plan comptable.",
+      "action": "Demander la publication du paquet fiscal du plan comptable du dossier ; le contrôle se fera alors seul."
+    },
+    "REGIME_INCOMPATIBLE": {
+      "pourquoi": "Le régime fiscal du dossier ne comporte pas ce contrôle.",
+      "action": "Aucune action : le contrôle ne s'applique pas à ce régime."
+    },
+    "PARAMETRAGE_FISCAL": {
+      "pourquoi": "Le paramétrage fiscal du dossier n'a pas pu être lu.",
+      "action": "Vérifier le paramétrage fiscal du dossier, puis relancer le contrôle."
+    }
+  },
+  "motifInconnu": {
+    "pourquoi": "Le contrôle n'a pas pu être évalué (motif servi : {motif}).",
+    "action": "Relancer le contrôle ; si le motif persiste, le signaler à l'équipe Prospera."
+  },
+  "enAval": {
+    "EQUILIBRE_BILAN_LIASSE": "Se vérifie à l'établissement de la liasse : le total de l'actif doit égaler celui du passif.",
+    "TRESORERIE_TFT": "Se vérifie à l'établissement du tableau des flux : la trésorerie du bilan doit être celle de clôture du tableau.",
+    "AMORTISSEMENTS_NOTES": "Se vérifie à l'établissement des notes annexes : les amortissements du bilan doivent être le cumul des notes."
+  },
+  "preuve": {
+    "justifiée": "Les montants reposent sur des pièces : la balance peut être présentée comme justifiée.",
+    "partiellement_estimée": "Une partie des montants est estimée ou saisie sans pièce : la balance ne peut pas être présentée comme entièrement justifiée.",
+    "majorite_estimée": "La majorité des montants est estimée ou saisie sans pièce : la balance reste livrable, mais ne peut pas être présentée comme justifiée."
+  },
+  "sansExplication": {
+    "ENTREE_HORS_LISTE": "L'entrée porte un champ que la capacité ne connaît pas : rien n'est expliqué.",
+    "RAPPORT_ILLISIBLE": "Le rapport de contrôles n'a pas la forme servie par balance-service : rien n'est expliqué.",
+    "RAPPORT_INCOHERENT": "Les totaux du rapport ne correspondent pas à ses contrôles : rien n'est expliqué sur un rapport qui se contredit.",
+    "AUCUN_CONTROLE": "Le rapport ne porte aucun contrôle : rien n'est expliqué.",
+    "AUCUN_ECART": "Tous les contrôles servis sont conformes : il n'y a rien à expliquer."
+  }
+}
