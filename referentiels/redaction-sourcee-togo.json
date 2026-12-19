@@ -1,0 +1,182 @@
+{
+  "_meta": {
+    "artefact": "redaction-sourcee-togo",
+    "regle": "redaction-sourcee",
+    "generation": 0,
+    "version": "2026-12-19",
+    "pays": "TG",
+    "statut": "AMORCE — phrases à relire par un expert-comptable (STORY-1272, Q-PO-1272-1)",
+    "avertissement": "Un brouillon, jamais un envoi : le texte est préparé par gabarit fermé (ou reformulé par un modèle de langage, mais seulement si la passerelle le permet), chaque phrase de fait est reliée à sa source, une phrase qui n'a pas de source est marquée « non sourcée », et rien n'est envoyé sans le geste du cabinet. Aucun article n'est cité qui ne soit dans le corpus légal versionné ; aucun verdict fiscal n'est écrit ; une lettre de mission n'est jamais réécrite : seul un passage libre d'une clause peut être reformulé, jamais un passage verrouillé.",
+    "source": "FE-190 (« Rédiger avec l'assistant » : brouillon jamais envoyé seul, phrase non sourcée marquée) ; PLAN-LOT-9 (rempart R2, ancrage légal) ; EPIC-251 (FR-112 : un brouillon n'est jamais envoyé seul ; FR-113 : un résumé dit d'où vient chaque phrase) ; AD-26 (aucun chiffre inventé) ; STORY-1253 (la forme d'un courrier sourcé) ; STORY-1285 (segment verrouillé d'une clause de lettre de mission) ; STORY-1249 (ancrage légal).",
+    "modeEmploi": "`types` est la LISTE FERMÉE des documents que cette capacité prépare : une demande nomme un `type` et un `objet` de ce type, et ne peut ni décrire un autre document, ni changer une formule. Pour chaque objet, `requis` et `permis` disent les champs de la demande (un champ d'un autre document est refusé). Un fait vient de l'appelant avec sa source ; sans source, la phrase est écrite mais marquée « non sourcée ». Une facture de relance est sa propre source. Une référence d'article ne se cite que si l'ancrage légal la résout dans le corpus ; sinon elle est écartée et dite. Une lettre de mission n'est pas réécrite : l'objet `ACCOMPAGNEMENT` prépare le mot qui l'accompagne, l'objet `REFORMULATION_CLAUSE` propose de reformuler un seul passage libre d'une clause ; le texte des passages verrouillés ne figure jamais dans ce que reçoit un modèle. Les gabarits de phrase ne contiennent aucun chiffre : un nombre vient de l'entrée de l'appelant ou du calcul. Changer une formule, c'est publier une autre version de ce fichier (la version est dite dans chaque résultat)."
+  },
+  "parametres": {
+    "faits": 12,
+    "factures": 20,
+    "articles": 8,
+    "segments": 12,
+    "faitMax": 300,
+    "segmentMax": 1500,
+    "nomMax": 120,
+    "referenceMax": 200,
+    "jetonsMax": 700
+  },
+  "devises": {
+    "XOF": { "monnaie": "FCFA" }
+  },
+  "sourcesAdmises": [
+    "facture",
+    "mission",
+    "piece",
+    "echeance",
+    "releve-bancaire",
+    "courrier-recu",
+    "declaration",
+    "bilan",
+    "balance",
+    "clause-modele",
+    "dossier"
+  ],
+  "types": {
+    "LETTRE_DE_MISSION": {
+      "libelle": "Lettre de mission : mot d'accompagnement, ou reformulation d'un passage libre d'une clause (la lettre elle-même n'est jamais réécrite)",
+      "objets": {
+        "ACCOMPAGNEMENT": {
+          "libelle": "Mot qui accompagne l'envoi de la lettre de mission",
+          "requis": ["faits"],
+          "permis": ["destinataire", "expediteur"],
+          "intro": "Veuillez trouver ci-joint la lettre de mission établie pour votre dossier.",
+          "cloture": "Nous vous invitons à la relire, puis à nous la retourner datée et signée si elle vous convient."
+        },
+        "REFORMULATION_CLAUSE": {
+          "libelle": "Reformulation d'un passage libre d'une clause de la lettre de mission",
+          "requis": ["clause", "segmentId", "segmentTexte"],
+          "permis": [],
+          "intro": null,
+          "cloture": null
+        }
+      }
+    },
+    "COURRIER_CLIENT": {
+      "libelle": "Courrier au client",
+      "objets": {
+        "INFORMATION": {
+          "libelle": "Information du client",
+          "requis": ["faits"],
+          "permis": ["destinataire", "expediteur"],
+          "intro": "Nous vous écrivons pour vous informer de ce qui suit.",
+          "cloture": "Nous restons à votre disposition pour tout complément."
+        },
+        "DEMANDE_DE_PIECES": {
+          "libelle": "Demande de pièces ou de précisions",
+          "requis": ["faits"],
+          "permis": ["destinataire", "expediteur"],
+          "intro": "Pour poursuivre le traitement de votre dossier, nous avons besoin de précisions.",
+          "cloture": "Merci de nous transmettre les éléments demandés dès que possible."
+        },
+        "ECHEANCE": {
+          "libelle": "Rappel d'une échéance",
+          "requis": ["faits"],
+          "permis": ["destinataire", "expediteur"],
+          "intro": "Nous attirons votre attention sur une échéance de votre dossier.",
+          "cloture": "Nous vous invitons à nous contacter si vous souhaitez en parler."
+        }
+      }
+    },
+    "NOTE_OTR": {
+      "libelle": "Note à l'administration fiscale (OTR)",
+      "objets": {
+        "DEMANDE_DE_DELAI": {
+          "libelle": "Demande de délai",
+          "requis": ["faits"],
+          "permis": ["destinataire", "expediteur", "articles"],
+          "intro": "Nous vous écrivons, pour le compte de notre client, afin de solliciter un délai.",
+          "cloture": "Nous vous remercions de l'attention que vous porterez à cette demande."
+        },
+        "DEMANDE_DE_REMISE": {
+          "libelle": "Demande d'examen d'une remise de pénalités",
+          "requis": ["faits"],
+          "permis": ["destinataire", "expediteur", "articles"],
+          "intro": "Nous vous écrivons, pour le compte de notre client, afin de solliciter l'examen d'une remise de pénalités.",
+          "cloture": "Nous vous remercions de l'attention que vous porterez à cette demande."
+        },
+        "REPONSE_A_UN_AVIS": {
+          "libelle": "Réponse à un avis reçu",
+          "requis": ["faits"],
+          "permis": ["destinataire", "expediteur", "articles"],
+          "intro": "Nous répondons, pour le compte de notre client, à l'avis reçu de votre administration.",
+          "cloture": "Nous restons à votre disposition pour tout élément complémentaire."
+        },
+        "INFORMATION": {
+          "libelle": "Information de l'administration",
+          "requis": ["faits"],
+          "permis": ["destinataire", "expediteur", "articles"],
+          "intro": "Nous vous informons, pour le compte de notre client, de ce qui suit.",
+          "cloture": "Nous restons à votre disposition pour tout élément complémentaire."
+        }
+      }
+    },
+    "RELANCE_HONORAIRES": {
+      "libelle": "Relance d'honoraires",
+      "objets": {
+        "RAPPEL_COURTOIS": {
+          "libelle": "Rappel courtois",
+          "requis": ["factures", "date"],
+          "permis": ["destinataire", "expediteur"],
+          "intro": "Sauf erreur de notre part, nous n'avons pas encore reçu le règlement de nos honoraires.",
+          "cloture": "Il s'agit peut-être d'un oubli ; si le règlement a été fait depuis, merci de ne pas tenir compte de ce rappel."
+        },
+        "RAPPEL_FERME": {
+          "libelle": "Rappel appuyé, sans menace ni pénalité",
+          "requis": ["factures", "date"],
+          "permis": ["destinataire", "expediteur"],
+          "intro": "Malgré notre précédent rappel, nous n'avons pas reçu le règlement de nos honoraires.",
+          "cloture": "Nous vous demandons de bien vouloir régulariser cette situation dans les meilleurs délais."
+        }
+      }
+    }
+  },
+  "formules": {
+    "adresse": "À l'attention de {destinataire}.",
+    "salutation": "Madame, Monsieur,",
+    "politesse": "Nous vous prions d'agréer, Madame, Monsieur, l'expression de nos salutations distinguées.",
+    "signature": "{expediteur}"
+  },
+  "phrases": {
+    "article": "Nous nous référons à {reference}.",
+    "facture": "Notre facture {numero} du {dateFacture}, d'un montant de {montant}, était due le {echeance}.",
+    "factureSansNumero": "Notre facture du {dateFacture}, d'un montant de {montant}, était due le {echeance}.",
+    "retardUnJour": "Elle est en retard d'un jour à la date de ce courrier.",
+    "retard": "Elle est en retard de {jours} jours à la date de ce courrier.",
+    "total": "Le total restant dû s'élève à {total}.",
+    "segment": "{texte}"
+  },
+  "mentions": {
+    "brouillon": "Brouillon à relire : rien n'est envoyé sans le geste du cabinet.",
+    "nonSourcee": "Une ou plusieurs phrases ne sont pas sourcées : à vérifier avant tout envoi.",
+    "corpusAValider": "Les articles cités viennent d'un corpus à valider par un fiscaliste : à vérifier avant tout envoi.",
+    "reformulation": "Reformulation du seul passage libre de la clause : les passages verrouillés ne sont ni envoyés à un modèle ni modifiés. Sans modèle de langage, le passage reste inchangé."
+  },
+  "articlesEcartes": {
+    "REFERENCE_ILLISIBLE": "La référence n'est pas lisible : elle n'est pas citée.",
+    "LIVRE_ABSENT": "Le livre n'est pas dans le corpus : la référence n'est pas citée.",
+    "ARTICLE_INCONNU": "L'article n'est pas dans le corpus : il n'est pas cité.",
+    "ARTICLE_ABROGE_OU_ABSENT": "L'article est abrogé ou absent du corpus : il n'est pas cité.",
+    "VERSION_CORPUS_INCONNUE": "La version du corpus est inconnue : la référence n'est pas citée.",
+    "EXTRAIT_NON_CONFORME": "L'extrait du corpus n'est pas conforme : la référence n'est pas citée.",
+    "ANCRAGE_INDISPONIBLE": "Le corpus d'articles n'est pas disponible : aucune référence n'est citée."
+  },
+  "langage": {
+    "version": "redaction-sourcee/2026-12-19",
+    "consigne": "Tu rédiges, en français et sur un ton professionnel, le brouillon du document demandé (champs `type` et `objet`) à partir UNIQUEMENT des éléments fournis (`faits`, `factures`, `segmentTexte`). N'ajoute aucun fait, aucun nombre, aucune date, aucune pénalité, aucun article de loi, aucune conclusion fiscale ou juridique. Si `segmentTexte` est fourni, reformule ce seul passage en gardant son sens, ses nombres et tout élément entre accolades, et rends uniquement le texte du passage."
+  },
+  "sansExplication": {
+    "ENTREE_HORS_LISTE": "La demande contient une clé que ce document n'accepte pas : un document ne se décrit pas dans la demande, il se choisit dans la liste du fichier daté.",
+    "ENTREE_ILLISIBLE": "Une valeur de la demande est illisible (type de source, date, montant, identifiant ou liste hors des règles) : aucun brouillon n'est préparé.",
+    "TYPE_HORS_LISTE": "Ce type de document n'est pas dans la liste fermée du fichier daté : aucun document n'est inventé.",
+    "OBJET_HORS_LISTE": "Cet objet n'existe pas pour ce type de document.",
+    "SEGMENT_VERROUILLE": "Ce passage de la clause est verrouillé : il n'est ni reformulé ni envoyé à un modèle.",
+    "AUCUN_FAIT_SOURCE": "Aucun fait n'est relié à une source : il n'y a rien de sourcé à rédiger.",
+    "AUCUNE_FACTURE_ECHUE": "Aucune des factures fournies n'est échue à la date du courrier."
+  }
+}
