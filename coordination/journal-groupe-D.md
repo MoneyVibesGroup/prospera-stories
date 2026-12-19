@@ -44,7 +44,11 @@
   l'exemple de lettre de présentation de comptes du Guide pratique OHADA Tome 2 (règlement n° 01/CM/2017) ; proposition
   2027.1 [R] à faire relire par un expert-comptable inscrit ; personnalisation par client proposée à C (story à numéroter,
   amendement de FE-144).
-- **STORY-1287** (PaddleOCR dans `document-service`, demande de l'utilisateur du 17/12, hors plan) 📝 — fiche écrite
+- **STORY-1287** (PaddleOCR dans `document-service`, demande de l'utilisateur du 17/12, hors plan) ✅ **livrée le
+  19/12** : prospera-ocr-service #57 → `dev` `b97c613` ; facture tournée à 90° lue à 4,8 % d'erreur par Paddle contre
+  82 % par Tesseract, scans droits à égalité (Tesseract 2 à 3 fois plus rapide) ; sidecar 1,35 Gio en pointe. Pièges :
+  paddleocr 3.1.0 ne borne pas paddlex (épingler le trio) ; l'étage `verification` du Dockerfile ne copie pas
+  `openapi.json` (cliché rouge en Docker seulement, à corriger). Suivante : STORY-1288 (corrections des lectures). Fiche écrite
   avant le code (`stories/STORY-1287.md`, D-1287-1 → 10, Q-D-59 → 62) ; note d'épopée du socle « documents et lots »
   (`coordination/socle-documents-et-lots-2026-12-17.md` : six étapes, porteurs, corrections comme données
   d'entraînement, NOTE Qwen-VL et olmOCR). Code `MNV-1287` (`_wt-d-document`) pendant la pause Docker ; preuves sous
