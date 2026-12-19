@@ -5,7 +5,7 @@
 
 ## État
 
-- 🖥 **poste 2 : STORY-1207 réservée (19/12), codée dans l'ordre du lot 5** : lecture d'une pièce par le modèle quand l'OCR échoue, `prospera-document-service` (lot 10).
+- 🖥 **poste 2 : STORY-1207 en cours (19/12), codée dans l'ordre du lot 5** : lecture d'une pièce par le modèle quand l'OCR échoue, `prospera-document-service` (lot 10).
   Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
   prend**. Elle reviendra marquée `code` (PR non fusionnée). Suivi : `coordination/journal-poste-2.md`.
 - 🖥 **STORY-1282 — **code** (17/12) : ia PR #18 (base MNV-1281, empilée sur #16, non fusionnée, tête ef6239f), à intégrer par le poste 1** : automatisations par règles planifiées, file d'arbitrage bornée, journal (EPIC-254), `prospera-ia-service (src/modules/automatisations/regles)`. Prouvé : eslint, tsc, build, balayage 0 faute, jest 479 verts, mutations 20/20. La décision d'un élément passe par le fait `ia.proposition.decidee@1` (aucune route, D-1282-11). **Reste à prouver sur le poste 1** : `docker compose up`, `test/mongo/regles.mongo.spec.ts`, balayage sur Redis, consommateur sur Kafka, suites de pile ; **→ B** : capacité `cabinet/arbitrage@1` au catalogue (1248) ; **→ D (FE-192)** : « accepter / écarter » par le module qui émet le fait ; exécutant de décision et portée des dossiers. À rebaser sur `dev` après la fusion de #16.
@@ -2201,6 +2201,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+- **ANNONCÉ (2026-12-19, STORY-1207, poste 2, avant le code, lot 10) — la lecture d'une pièce par le modèle quand l'OCR échoue**
+  (fiche `stories/STORY-1207.md`, D-1207-1 → 9) : `prospera-ocr-service` (`document-service`), module neuf `lecture-assistant` :
+  `POST /api/v1/piece-extractions/{id}/lecture-assistant` (corps facultatif `{ relancer }`, `TENANT_ADMIN` | `TENANT_USER`, portée du dossier gardée), qui relaie
+  **le jeton de l'utilisateur** à `POST /api/v1/ia/{organisationId}/propositions` (capacité `piece/lecture@1` de STORY-1271, ia #24). `200 { etat: PROPOSEE |
+  RIEN_A_PROPOSER | INDISPONIBLE | NON_INSTALLE | CAPACITE_BIENTOT, tentative, motif?, phrase, champs[], aConfirmer: true }` ; `404` ; `409 LECTURE_PAR_OCR_REUSSIE` |
+  `LECTURE_OCR_EN_COURS`. Sous-document facultatif `lectureAssistant` sur `piece_extractions` ; `champs`, `statut` et `document.piece.extrait@1` **inchangés**.
+  Configuration : `IA_SERVICE_URL`, `IA_DELAI_MS`. Additif (aucun renommage, aucun fait, aucun droit, manifeste inchangé). Attend ia #24 pour la preuve réelle. → **A / FE-172** : l'écran « Faire lire par l'assistant » appelle cette route.
 - **ANNONCÉ (2026-12-17, FE-171, avant la fusion) — la réimputation en masse garde la famille du compte**
   (`prospera-comptabilite-service` #66, `MNV-171`, dossier `src/automatisation` de D) : `POST …/actions-en-masse/
   reimputation` refuse par écriture `COMPTE_D_UNE_AUTRE_FAMILLE` (`details.ancien`, `details.compte`) quand la ligne
@@ -2671,6 +2678,8 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Questions à l'utilisateur ou au PO
+- **Q-1207-1 → Q-1207-3 (2026-12-19, STORY-1207, poste 2) — défauts retenus, à confirmer par le PO** : Q-1207-1 `ia.proposition.decidee@1` non consommé par `document-service` en v1 ;
+  Q-1207-2 le texte lu par l'OCR n'est pas envoyé à l'IA (images seules) ; Q-1207-3 pas de lecture automatique à l'échec (le worker n'a pas de jeton d'utilisateur ; un jeton de service d'instance serait une décision de sécurité). Fiche `stories/STORY-1207.md`.
 - **Q-D-69 (2026-12-17, FE-172) — tranché PO (Fable, 17/12), défaut confirmé** : un emprunt renégocié ne se modifie pas à l'écran (le `PATCH`
   des termes n'est pas employé) : on arrête le modèle et on fait revenir l'échéance du nouveau tableau de la banque.
 - **Q-D-70 (2026-12-17, FE-172) — tranché PO (Fable, 17/12), défaut confirmé** : « Faire revenir une écriture déjà passée » propose les quatre
