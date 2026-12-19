@@ -797,7 +797,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 - **→ B (2026-12-16, 1279) : N0 « rien à proposer » — ✅ servie par 1248 (ia #14, `458feda`, `rienAProposer`) ; lu par la comptabilité (#63).**
 - **→ B (2026-12-16, 1279) : recopie du manifeste `comptabilite` 0.25.0 au catalogue — ✅ servie (catalogue #148, `c46a390`).**
 - **→ B (2026-12-16) : passation limitée de `prospera-comptabilite-service` pour 1279 et 1280, prise par D — ✅ rendue à B le 19/12 (1279 #63, 1280 #68 fusionnées).**
-- **→ B (2026-12-19, 1280) : recopie du manifeste `comptabilite` 0.26.0 au catalogue — fusion comptabilité #68, `dev` `47a8224e04f75b2eb09bf1c5abdfd263f6ab17a6`** (source : `prospera-stories` `manifestes/comptabilite.manifest.ts` 0.26.0, identique à `src/module.manifest.ts`). Ouverte.
+- **→ B (2026-12-19, 1280) : recopie du manifeste `comptabilite` 0.26.0 au catalogue — fusion comptabilité #68, `dev` `47a8224e04f75b2eb09bf1c5abdfd263f6ab17a6`** (source : `prospera-stories` `manifestes/comptabilite.manifest.ts` 0.26.0, identique à `src/module.manifest.ts`). ✅ servie (catalogue #151, `bac5bc2`).
 - **→ A (2026-12-16, FE-191, écart) : l'en-tête de l'Atelier écrit « Dossier : Ets Kossi Distribution · exercice 2024 »
   en dur** (code commun de l'Atelier), alors que le brouillard et les propositions de FE-191 sont de décembre 2026 :
   l'en-tête doit suivre l'exercice des données de la vue. Non touché par D. Ouverte, non bloquante.
