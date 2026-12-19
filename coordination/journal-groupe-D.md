@@ -64,13 +64,13 @@
   (`COMPTE_D_UNE_AUTRE_FAMILLE`). Fiche `frontend-stories/FE-171.md`, « Livraison en cours ». Suivante : FE-172
   « récurrentes ». Reprise : `.reprise-groupe-D/etat-FE-171.md`.
 
-- **FE-172 « récurrentes »** (voie écrans n° 5, 5 pts) 🚧 — 17/12 : maquette alignée sur le contrat servi de STORY-1206
-  (D-172-1 → 9 : plus de suggestions ni de bascule, une écriture passée ou l'échéance d'un emprunt saisie depuis le
-  tableau de la banque, pièce citée, mois en `AAAA-MM`, plus de « Laisser », passage interrompu relancé ; partie
-  « assistant » derrière les bancs « Lot 10 ») ; PR de docs `docs-fe172`, captures `cap172`, attend le feu vert ;
-  Q-D-69, Q-D-70 au PO. Comptabilité inchangée. Front `fe-172` ensuite ; Docker après « FE-172 : à toi pour Docker ».
-  Fiche `frontend-stories/FE-172.md`, « Livraison en cours ». Suivante : FE-176 et FE-177. Reprise :
-  `.reprise-groupe-D/etat-FE-172.md`.
+- **FE-172 « récurrentes »** (voie écrans n° 5, 5 pts) ✅ — livrée le 19/12 : front #110 (`dev` `f13bb89`), sans CI
+  GitHub sur preuves locales ; docs #1578 (maquette, Artifact `1797595218-ff67`), #1620 (communs annoncés). Gate
+  `recurrentes` vert, captures validées par la session de groupe (deux revues : journal en clair, « revient déjà »,
+  lignes dans « Prête à revenir », boutons longs à la ligne à 360). Passe : 31 verts, 3 échecs hors FE-172 (FE-116 et
+  FE-118 `anneeExploitation` servie 4 au lieu de 3 par fiscal-service → A ; CORRECTIFS-1 pièce de test absente du
+  poste). D-172-12 : le doublon d'un modèle n'est empêché qu'à l'écran (refus côté comptabilité à proposer au lot 10).
+  Partie « assistant » au lot 10. Suivante : FE-176 et FE-177. Fiche `frontend-stories/FE-172.md`, « Livraison ».
 
 ### Lot 8 (archivé le 16/12) — voir `journal-groupe-D-archives.md`, « Lot 8 (archivé le 16/12) »
 
@@ -751,6 +751,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     - **Recettes** : `scripts/recette/1068` → `1071` (piles `grp-d`, pilotes Python, mutations).
 
 ## Demandes aux autres groupes
+- **→ A (2026-12-19, vu à la passe de FE-172) : deux gates rouges hors FE-172** — `e2e/gate/impot-a-payer.spec.ts:260`
+  (FE-116) et `e2e/gate/regime-derogatoire.spec.ts:177` (FE-118) attendent `anneeExploitation` 3 (agréé le 12/06/2023,
+  exercice ouvert le 01/01/2026) et fiscal-service (`origin/dev`) sert 4. À trancher : le test ou le calcul. Pour
+  information, `lecture-statuts.spec.ts:440` (CORRECTIFS-1) lit une pièce de test dans le scratchpad d'une autre session.
 - **→ A (2026-12-17, FE-172) : deux points du plan unique d'Ets Kossi** (`prototypes/exemples/generer-plan-dossier.py`) :
   (1) le compte propre `622300` « Loyer boutique Bè » est rangé sous `6223` « Locations de matériels et outillages » ; un
   loyer de boutique va sous `6222` « Locations de bâtiments » (employé par FE-149, 150, 169, 170, 171, 172) ; (2) `401`
@@ -3074,6 +3078,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   « totales » attribuées à quelqu'un d'autre lèvent l'alerte CM-2.
 
 ## Pièges rencontrés
+
+- **FE-172 (18-19/12)** : (1) **capture `fullPage` de l'app** : la page défile dans son cadre, pas dans la fenêtre ; la
+  capture ne montre que le haut — amener la zone testée dans le champ (`scrollIntoView`) avant chaque capture.
+  (2) **`verrou-d.sh` attend 3 h au plus** : un lot « jamais pris » ne tourne pas, la passe continue sans lui ; deux
+  scripts d'une même marque peuvent se croire tous deux titulaires — une marque par file (`FE-172`, `FE-172r`, `FE-172s`).
+  (3) **réécrire un fichier en Python sous Windows** (`write_text`) passe les fins de ligne en CRLF : écrire en octets ou
+  `newline="\n"`.
 
 - **STORY-1206 (09/12)** : (1) **mutations tuées par leur `timeout`** : le mutant en cours reste appliqué ; restaurer
   au commit, rejouer à partir du mutant coupé. (2) **`docker run -i` sous `timeout`** : le conteneur survit au client ;
