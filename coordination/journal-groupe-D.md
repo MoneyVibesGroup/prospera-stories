@@ -3097,6 +3097,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   `dernierEssai.version` à la version courante pour une règle active. (3) Le portefeuille d'un cabinet de gate compte
   aussi le dossier du cabinet lui-même : choisir le dossier explicitement dans un sélecteur. (4) Sortie de Python sous
   Windows en cp1252 : un `grep` UTF-8 ne la voit pas (`LC_ALL=C grep -a`).
+- **FE-171 (18-19/12)** : (1) **une caisse ne devient jamais créditrice** : la contrepartie d'un gate qui valide va en
+  banque (521, journal BANQUE). (2) **`GET …/journaux` rend `PlanDeJournauxDto { journaux }`**, pas un tableau. (3) Un
+  sous-compte d'une racine publiée (699999) est accepté au plan arrêté : le compte « hors plan » d'un gate est sans racine
+  (801100). (4) `getByText("Validée")` trouve aussi « Validée par … » : `exact: true`. (5) `next build` Turbopack refuse
+  la jonction `node_modules` d'un worktree : `--webpack`.
 - **FE-172 (18-19/12)** : (1) **capture `fullPage` de l'app** : la page défile dans son cadre, pas dans la fenêtre ; la
   capture ne montre que le haut — amener la zone testée dans le champ (`scrollIntoView`) avant chaque capture.
   (2) **`verrou-d.sh` attend 3 h au plus** : un lot « jamais pris » ne tourne pas, la passe continue sans lui ; deux
