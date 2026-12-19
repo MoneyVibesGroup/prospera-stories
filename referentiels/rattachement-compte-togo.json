@@ -83,7 +83,8 @@
       "RATTACHE": "Rattaché à {cible} : son solde ({sens}, {montant}) entre au poste {poste} ({etat}).",
       "RATTACHE_SANS_POSTE": "Rattaché à {cible}, mais le solde ({sens}, {montant}) reste hors des états faute de poste dans la table de passage.",
       "EN_ATTENTE": "Pas encore décidé : le solde ({sens}, {montant}) reste hors des états.",
-      "REFUSE": "Rattachement refusé : le solde ({sens}, {montant}) reste hors des états."
+      "REFUSE": "Rattachement refusé : le solde ({sens}, {montant}) reste hors des états.",
+   "SOLDE_NUL": "Le solde de ce compte est nul : il ne pèse sur aucun état, quelle que soit la décision."
     },
     "synthese": {
       "avant": "Avant les décisions, {montant} ({sens}) restaient hors des états.",
