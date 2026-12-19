@@ -668,6 +668,12 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - **2026-12-17 (écarts du lot 9 de A, FE-092 ; recopie de `syscohada-revise@2.7`, feu vert de l'utilisateur du 17/12 ; session A, coordinateur f3)** : `prospera-balance-service` **#218**, branche `a-recopie-2-7`. **balance sert `@2.7` en tête au tag SN, 45 notes** : le paquet de bilan-service #234 (C, dev `ddbe076`) est recopié à l'octet (sha256 `552faefa1e533e4defca616aacbb9d6a21149a6c62db955f001c8842483fb36e`). La note 2 « informations obligatoires » (trame A → D, masse `FISCAL_SYNTHESE`) se place entre la 1 et la 3A ; le reste est celui de `@2.6`. Le pont `SN` sert `['2.7', '2.6', '2.5', '2.4', '2.3', '2.2', '2.1']` : l'habilitation choisit, et un octroi `@2.6` reste servi `@2.6`. Sans route neuve ; `openapi.json` et `MasseNote` inchangés. Suite hors PR : l'octroi de `@2.7` au catalogue (B), relayé par f3. Pour FE-092 (45 notes) : une organisation habilitée `@2.7`.
   - **Fusionné le 18/12** (preuves locales, sans CI GitHub) : balance #218 (dev `f24fbec`, 18/12 ; preuves : référentiel 768/768 sous Node 24, `verification` Docker unit 6874/6874 et e2e 2661/2661, `openapi.json` inchangé).
 
+- **2026-12-18 (FE-077, session A), AVANT la fusion du front** : `prospera-frontend-expert-comptable`, commit `afc6142` (PR du front de FE-077), touche la **coque** (titulaire C, PRA-07 → 11). Relevé à la validation des captures par f3 : à 360 px, la grappe de droite de l'en-tête ne rétrécissait pas, et la page faisait ~452 px de large. Classes seulement, aucune API ni prop changée :
+  - `src/components/layout/app-header.tsx` : `min-w-0` sur la grappe de droite ; `shrink-0` sur le bouton de nav, la cloche et la bascule de thème ; sous `sm`, le titre passe en `max-sm:sr-only` (toujours lu par les lecteurs d'écran ; commit `4d78e7e`) ;
+  - `src/features/dossiers/components/dossier-selector.tsx` : `min-w-0` sur le déclencheur (le nom du dossier se tronque) ;
+  - `src/components/layout/user-menu.tsx` : `shrink-0` sur le déclencheur de l'avatar.
+  - Preuve : la capture du gate mesure `document.documentElement.scrollWidth` ≤ largeur à 1280 et 360. C prévenu par f3 avant la fusion.
+
 - **2026-12-16 (écarts du lot 9 de A : FE-092, FE-094, FE-118 é2 ; session A, coordinateur f3), AVANT la fusion** : branches `a-ecarts-lot9` de `prospera-bilan-service`, `prospera-balance-service`, `prospera-dossier-service` (titulaires C et B ; consigne de l'utilisateur : A fusionne lui-même, f3 prévient les titulaires). Aucune route neuve ; aucun droit neuf ; aucun événement Kafka ; aucune collection neuve.
   - **bilan-service, paquet neuf `syscohada-revise@2.6`** (`notes-syscohada-2.3.json`) : les 43 notes de `@2.5` + la **note 35** (« Liste des informations sociales, environnementales et sociétales à fournir », mode `TRAME`, classeur de dépôt du PO, feuille « NOTE 35 ») = 44 notes ; plan, postes, table, règles et paquet fiscal identiques à `@2.5`. `@2.5` et les versions antérieures gardent leurs octets (servies telles quelles à leurs octrois).
   - **bilan-service, champ neuf optionnel** : `masse` sur chaque note (`NoteAnnexeDto`, donc `NotesAnnexesDto` de `POST /api/v1/dossiers/{dossierId}/bilan/etats/notes-annexes/dry-run` et `NotesAnnexesDeLiasseDto` de la liasse) (énumération nommée `MasseNote` : `ACTIF | PASSIF | RESULTAT | ENGAGEMENTS | FISCAL_SYNTHESE`), présent dès `@2.6`, absent avant (aucune masse devinée). Regroupement de la maquette validée de FE-092.
@@ -1066,7 +1072,7 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   sur `GET /pays`) ; (3) RÉGLÉ (balance-service #208 : `GET …/fiscal/regime-derogatoire`, avantage daté) ; (2), (4), (5)
   restent à l'arbitrage du PO (décisions par défaut : comportement de l'API gardé et dit ; 10 ans retenus, « à
   confirmer » à l'écran ; conditions de maintien non suivies).
-- → C (29/11, FE-077, `prospera-balance-service`, export de l'état de rapprochement, STORY-1020) — **ouverte, non bloquante**
+- → C (29/11, FE-077, `prospera-balance-service`, export de l'état de rapprochement, STORY-1020) — ✅ **close le 16/12** : (1) réglé par A (balance #211, route `…/rapprochement/etat/ranger`) ; (2) réglé par A dans le moteur d'export partagé (balance #217, décision de l'utilisateur du 16/12 : logo et couleur dès la 1.0). Demande d'origine :
   (maquette validée le 29/11) : (1) ranger la pièce exportée au dossier de révision : aucune route ni écran ne la reçoit
   (classement d'archives FE-151 bloqué) — l'écran le dit « pas encore disponible » ; (2) le moteur d'export ne lit ni le logo
   ni la couleur du cabinet (comme pour FE-038). Détail dans `frontend-stories/FE-077.md`.
@@ -1447,6 +1453,31 @@ Aucune modification du paquet : il faut l'article du CGI ou de la loi cité mot 
 - Piège : `NODE_OPTIONS=--require /c/...` casse `npx` (« Could not determine Node.js install directory ») : chemin en `C:/...`.
 - Piège : l'outillage des gates (`scratchpad/gate/outillage` : `classeur-synth.xlsx`, `gabarit.xlsx`, paquets, deux PDF) a été en partie effacé pendant une passe (19/12, 00:04) ; `rejet` rouge en ENOENT. Le restaurer depuis `prospera-recette` `origin/passation-groupe-a`, `passation/groupe-A/outillage`, et rejouer le lot.
 - Hors story, signalé à f3 : clichés OpenAPI auth et bilan du front dérivés de dev (`--verifier-services`), pris par B (auth) et C (bilan).
+
+## FE-077 — export de l'état de rapprochement (livrée le 2026-12-19) — dernière story du lot 7 de A
+- Passe unique des 25 gates verte sur piles neuves (18/12 23:33 → 19/12 03:57 ; `depot` et `lecture-statuts` rejoués après
+  la disparition de pièces de test partagées, ENOENT) ; gate `etat-rapprochement` vert ; captures validées par f3 le 18/12.
+- PR : balance-service #211 (`dev → 6b1bc96`, route ranger), balance-service #217 (`dev 427e4b0 → cc1c2c5`, en-tête du
+  cabinet dans le moteur d'export partagé, read-models effacés et exportés par C13), prospera-recette #45 (`dev → 5bc645d`),
+  puis front #113 (`dev b8f90b0 → a98db60`, remplace #100 et #102 ; correctif de la coque à 360 px, accord de C).
+- Suite possible (remarque de f3) : la 2e page d'un PDF ne porte ni numéro de page ni rappel du cabinet ou de
+  l'empreinte (moteur partagé, déjà le cas sur main) ; non faite.
+- Piège : un `reload` juste avant `goto` coupe en vol le refresh silencieux du démarrage ; le cookie tourné est perdu
+  et la session tombe (401). Une seule navigation.
+- Piège : l'export est plafonné à 10 par minute et par IP (`THROTTLE_EXPORT`) ; deux specs de suite sur la même pile
+  se le partagent.
+- Consigne de l'utilisateur (13/12) : A fusionne lui-même ; f3 a prévenu B (recette) et C (moteur, titulaire ; sa 1233 était
+  en vol). Preuves dues tenues : « ⚠ Contrats » (stories #1447, #1452, #1463, #1471, #1498, #1536), toute la suite sous Node 24,
+  étage `verification` en Docker (`--memory 5g --maxWorkers=3`), mutations rouges.
+- Écart 2 : décision de l'utilisateur du 16/12 (logo et couleur dès la 1.0 ; remplace le « reporté » du matin). En-tête
+  validé par f3 sur captures de la page 1 (avec et sans logo), puis trois retouches : auteur et heure de Lomé sur la date
+  de tirage, tableau vide sans en-tête, provenance de la balance en mots.
+- Écarts 3 et 4 (données de démonstration du prototype FE-049) : restent à A, avec la démo.
+- Piège : `identity.user.*` n'a pas d'`orgId` ; l'enveloppe commune (`parseEventEnvelope`) le rejetterait.
+- Piège : un spec qui importe un `*-consumer.bootstrap.ts` charge le Kafka natif et ne tourne pas sur le poste ; les
+  fonctions pures du consommateur vont dans un `*.util.ts`.
+- Piège : un test e2e qui pose un double (`mockResolvedValue`) et dépasse son délai le laisse posé pour les suivants ;
+  donner un délai large, remettre le double dans un `finally`.
 
 ## Procédures
 
