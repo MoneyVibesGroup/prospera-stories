@@ -605,7 +605,7 @@ reserved_ranges:
       eslint 0, tsc 0, build OK, balayage 52/52, jest 432 verts / 74 sautés (51 de 1252), mutations 57/57 rouges. Reste au poste 1 : docker compose up,
       test/mongo, test/pile, Kafka ; inscription au pack cabinet (cabinet/tresorerie-13-semaines@1, module comptabilite) et clause C11 (C) ; rebase après 1248.
   - range: "STORY-1253"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe B, lot 9 n° 10 (EPIC-251, 5 pts, P6) — impact d'une mesure sur le portefeuille, courrier prêt ; prospera-ia-service"
     source_doc: "prospera-stories/stories/STORY-1253.md"
     reserved_on: "2026-12-19"
@@ -613,6 +613,8 @@ reserved_ranges:
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 5 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
       par le poste 2, codée sans Docker, rendue en `code` (PR non fusionnée, empilée sur ia #22 = 1252) pour intégration par le groupe B sur
       le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite le 19/12 (stories/STORY-1253.md).
+      PR de code : prospera-ia-service #23 (`MNV-1253`, base `MNV-1252` = #22, tête 47fda92, NON fusionnée) ; à intégrer par le poste 1 après
+      1248 et #22. Le fichier daté des mesures part vide (aucune mesure publiée). Mutations 59/59, jest 482 verts, balayage 52/52.
   - range: "STORY-1271"
     status: "in-progress"
     owner: "Groupe B, lot 10 n° 15 (EPIC-250, 8 pts) — lecture d'une pièce que l'OCR ne lit pas (modèle de vision), confiance par champ, rien sans confirmation ; prospera-ia-service"

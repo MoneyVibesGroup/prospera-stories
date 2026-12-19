@@ -1,6 +1,6 @@
 # STORY-1253 : L'impact d'une mesure sur le portefeuille, courrier prêt — la même règle avant et après, chaque phrase du courrier reliée à sa source
 
-Status: in-progress (2026-12-19) — **poste 2** (règle §1.11) ; lot 9 de B, n° 10 (`coordination/PLAN-LOT-9-2026-12-08.md`
+Status: code (2026-12-19) — **poste 2** (règle §1.11) ; lot 9 de B, n° 10 (`coordination/PLAN-LOT-9-2026-12-08.md`
 §4.2, ligne 10), reprise par le poste 2 (décision de l'utilisateur du 19/12). Sera marquée `code` (PR non fusionnée, base
 `MNV-1252`) et intégrée par le poste 1 **après STORY-1252** (ia #22).
 
@@ -197,3 +197,11 @@ tout blocage, refus ou écriture.
 La PR de code est **empilée** sur `MNV-1252` (base `MNV-1252`, ia #22), en `code`, **non fusionnée** : à rebaser sur `dev` après 1248 puis #22.
 Le module est inerte tant que le catalogue ne l'inscrit pas. `ia.module.ts` reçoit `imports: [ModuleMesure]` : conflit trivial possible avec
 #13, #19, #20, #21 et #22, même ligne.
+
+## Livraison (poste 2, 19/12)
+
+- **PR** : prospera-ia-service **#23** (`MNV-1253`, tête `47fda92`, **base `MNV-1252`** = ia #22, **non fusionnée**, à rebaser sur `dev` après 1248 puis #22). Fiche, fichier daté et annonce : stories #1612.
+- **Prouvé sans Docker** : eslint 0, tsc 0, build (fichier dans `dist/vendor/mesure/`), jest complet 24 suites passées / 2 sautées, 482 verts / 74 sautés (50 de 1253), balayage 52/52 ; **mutations 59/59 tuées** sur l'assertion (mesure hors liste ou décrite dans la demande, échéance déplacée hors de sa nature ou de son jour, montant ou date inchangés, avant et après, ecart du plus bas, évolutions LEVE / APPARAIT / INCHANGE / REPOUSSE, dossier sans prévision ou sans échéance dit « évalué » ou « non concerné », tri, total et décomptes, montant du dossier, dossier en double, salutation prise pour un fait, phrase de fait sans source, mesure à valider non dite, courrier « envoyé », mention sans modèle, verdict dans le courrier, confiance, portée, simulation, sources, fiche engageante, champ de fiche, famille, empreinte, chiffre dans un gabarit, variable inconnue, nature qui n'est pas un décaissement, report vers l'arrière ou sur place, mesure ou identifiant en double, listes fermées) ; le module se câble (TestingModule) ; la capacité passe par le port (proposition conforme, `RIEN_A_PROPOSER` avec motif, champ non déclaré refusé, isolation par organisation).
+- **Reste à prouver sur le poste 1** : `docker compose up` (câblage réel de `ModuleMesure`), `test/mongo`, `test/pile`, suites Kafka (Node 24), lecture réelle des dossiers et échéances par la passerelle de l'écran, inscription de `ficheImpactMesure(service)` et ligne `cabinet/impact-mesure@1` (module `comptabilite`) au pack cabinet après 1248, clause C11 du manifeste `comptabilite` (C), **première mesure réelle** (C, PO, Q-PO-1253-1), rebase (`ia.module.ts` : même ligne que #13, #19, #20, #21, #22).
+- **Écarts** : le fichier daté part **sans mesure** (aucune mesure publiée ; la mesure de la maquette est un exemple fictif) : toute demande rend `MESURE_HORS_LISTE` jusqu'à la première mesure ; le test de 1252 « seul `ia.module.ts` importe ce module » ignore désormais le dossier `mesure` (qui appelle `ServiceTresorerie`) ; gabarits sans chiffre (le chargeur les refuse), seuls le titre et la référence d'une mesure, qui sont des citations, peuvent en porter ; `npm ci` sur ce poste : `--ignore-scripts`. Aucun défaut trouvé dans #22.
+- **→ A (FE-182)** : voir « Pour A ». **→ 1272** : voir « Ce que 1272 doit savoir ».
