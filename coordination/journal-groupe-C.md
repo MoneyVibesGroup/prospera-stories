@@ -7,9 +7,12 @@
 - 🖥 **poste 2 : STORY-1263 réservée (19/12), codée dans l'ordre du lot 5** : SYCEBNL : suivi par bailleur, `balance-service, bilan-service` (lot 10).
   Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
   prend**. Elle reviendra marquée `code` (PR non fusionnée). Suivi : `coordination/journal-poste-2.md`.
-- 🖥 **poste 2 : STORY-1264 — en cours (19/12)** : SYCEBNL : contributions volontaires en nature (classe 9), `bilan-service` (lot 10), empilée sur `MNV-1262`.
-  Fiche écrite avant le code (`stories/STORY-1264.md`). Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
-  prend**. Elle reviendra marquée `code` (PR non fusionnée). Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1264 — **code** : bilan PR #236 (`MNV-1264`, tête `b99d5f9`, base `MNV-1262`, non fusionnée), à intégrer par le poste 1
+  après #231. SYCEBNL : contributions volontaires en nature (classe 9, note 1), bénévolat au SMIG du paquet fiscal,
+  modifiable par dossier, `prospera-bilan-service (module ebnl)`. **Reste à prouver sur le poste 1** : `docker compose up`
+  (câblage de `ContributionsController`), e2e sur vrai MongoDB (index `ebnl_parametres_par_version`, isolation), lecture réelle
+  du paquet `entreprise/TG/{année}` du fiscal-service, les e2e mis à jour (`instance-c13` 13 objets, portée : 39
+  contrôleurs), `openapi.json` à régénérer après rebase. Fiche : `stories/STORY-1264.md`. Suivi : `coordination/journal-poste-2.md`.
 - **FE-180 (lot 9, 8 pts) — DONE le 18/12** : SYCEBNL à l'écran, frontend-expert-comptable #111 (`dev` `149bfe7`).
   Fiche `frontend-stories/FE-180.md` (done), preuves locales sur `9f0a12b`, captures v2 validées.
   Les éléments neufs restent à porter au prototype. Points ouverts, hors FE-180 :
@@ -1030,7 +1033,7 @@ seulement.
   nonValorisees }` et `fige`), `GET /parametres?exercice=` (`smigHoraire { valeur, mensuel, texte, version, origine,
   surchargeDossier }`) et `PUT /parametres/smig-horaire` (`{ valeur | null, motif? }`, versions append-only avec auteur).
   Refus neufs : `409 CONTRIBUTIONS_HORS_EBNL`, `409 CONTRIBUTIONS_FIGEES`, `422 CONTRIBUTION_INVALIDE` (`details: [{ champ,
-  code, raison }]`), `404 CONTRIBUTION_INTROUVABLE`, `422 SMIG_INVALIDE`, `503 SMIG_INDISPONIBLE`. Deux collections neuves
+  code, raison }]`), `404 CONTRIBUTION_INTROUVABLE`, `422 SMIG_INVALIDE`, `409 SMIG_CONCURRENT`, `503 SMIG_INDISPONIBLE`. Deux collections neuves
   (`ebnl_contributions_nature`, `ebnl_parametres`, plans C13). **`LiasseDto` ne change pas** (même cycle de modules que
   1262) : la note 1 se lit à la route, pas dans la liasse. **Lecture du SMIG** : `fiscal-service`
   `GET /paquets-fiscaux/entreprise/TG/{année}` avec le jeton du membre ; variables neuves `FISCAL_SERVICE_URL` (`-` :
