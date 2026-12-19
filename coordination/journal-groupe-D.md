@@ -1705,6 +1705,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   seul** sur chacun (squash et commit de fusion encore permis), comme sur `reseau-service`.
 
 ## ⚠ Communs
+- **ANNONCÉ (2026-12-19, FE-172 « récurrentes », avant la fusion de #110)** — `prospera-frontend-expert-comptable`, branche
+  `fe-172` : `src/features/atelier/components/atelier-nav.tsx` (onglet « Récurrentes » après « Brouillard »),
+  `src/i18n/messages/fr.json` (`atelier.nav.recurrentes`). Ajouts seulement ; le reste dans `src/features/automatisation/
+  recurrentes` (dossier de D), la page `src/app/(app)/atelier/recurrentes` et `e2e/gate/recurrentes.spec.ts`. PR rebasée
+  sur `origin/dev` juste avant la fusion. → A, C : information.
 - **ANNONCÉ (2026-12-17, FE-172, avant la fusion de la maquette)** — `prototypes/exemples/generer-plan-dossier.py` et le bloc
   `#planDossierData` du prototype (plan unique d'Ets Kossi, A) : `162` « Emprunts et dettes auprès des établissements de
   crédit » et `671` « Intérêts des emprunts » (libellés du plan publié syscohada-revise@2.5) passent au plan de départ
