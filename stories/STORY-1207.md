@@ -1,6 +1,6 @@
 # STORY-1207 : La lecture d'une pièce par le modèle quand l'OCR échoue — `document-service` appelle l'IA commune sous le jeton de l'utilisateur, les champs restent proposés
 
-Status: in-progress (2026-12-19) — **poste 2** (règle §1.11) ; lot 10 de D, n° 15 (`coordination/PLAN-LOT-9-2026-12-08.md` §4, ligne 15),
+Status: code (2026-12-19) — **poste 2** (règle §1.11) ; PR de code **`prospera-ocr-service` #58** (base `dev`, tête `b7384f1`, NON fusionnée) ; lot 10 de D, n° 15 (`coordination/PLAN-LOT-9-2026-12-08.md` §4, ligne 15),
 prise par le poste 2 (décision de l'utilisateur du 19/12), codée juste après STORY-1271.
 
 **Épic :** EPIC-278 · CH-P3 (la lecture d'une pièce par le modèle quand l'OCR échoue) · FR-99 (la lecture extrait, classe et
@@ -79,3 +79,16 @@ Un sous-document facultatif `lectureAssistant` sur la pièce (`piece_extractions
 
 Aucun écran (FE-172) ; aucun fait émis ; aucune consommation de `ia.proposition.decidee@1` ; aucun jeton de service ; aucune écriture comptable ;
 aucune lecture du texte OCR. Preuve avec un vrai `ia-service` (#24) et de vrais PDF : poste 1.
+
+## Livraison (poste 2)
+
+**PR de code** : `prospera-ocr-service` **#58** (`MNV-1207`, tête `b7384f1`, base `dev`, **NON fusionnée**). Aucun Docker, aucun vrai `ia-service` (client HTTP simulé).
+
+**Livré** : module `src/modules/lecture-assistant/` (route, service, port `IaPropositions` HTTP, `PreparateurDImages`), sous-document `lectureAssistant`
+(schéma et dépôt : `trouverPourLecture`, `noterLectureAssistant`), configuration `IA_SERVICE_URL` / `IA_DELAI_MS`, cliché `openapi.json` (ajouts seuls).
+
+**Preuves** (Node 25) : tsc 0, `nest build` 0, eslint 0 (fichiers touchés) ; jest lecture-assistant 5 suites, **45 verts** ; suite complète 147/148 suites, 1908 verts,
+1 rouge préexistant (`sources-des-manifestes`, empreinte du manifeste ged en CRLF sous Windows, rouge aussi sans ces changements) ; mutations **10/10** tuées ;
+rendu PDF et JPEG réels (`@napi-rs/canvas`) : cinq pages ⇒ trois JPEG de 500 000 octets au plus.
+
+**Reste au poste 1** : vrai `ia-service` avec ia #24, pile, vrais PDF et photos, test Mongo de `lectureAssistant`, `IA_SERVICE_URL` au compose, jeton réel de bout en bout, `sources-des-manifestes` sous Linux. FE-172 (partie « assistant ») appelle la route.
