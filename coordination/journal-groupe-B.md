@@ -868,7 +868,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
-- **→ C (2026-12-16, STORY-1169) : demande « aq », manifeste `paie` 0.4.0 au catalogue** — ⏳ annoncée (19/12), fusion du catalogue en cours.
+- **→ C (2026-12-16, STORY-1169) : demande « aq », manifeste `paie` 0.4.0 au catalogue** — ✅ **servie par B** (19/12) :
+  `platform-catalog-service` **#152** (dev `3211262`) — recopie de `paie` 0.4.0 depuis `prospera-stories@2f8a1de` (= `src/vendor/manifestes/paie.manifest.ts` de paie #6 `4ff8690`, vérifié identique au retour chariot près) ; seul `paie` change (version, deux lectures `…/declaration-cnss` et `…/declaration-cnss/fichier`). Preuves locales : eslint 0, tsc 0, jest 1941/1945 (3 suites au binaire Kafka rouges comme sur dev, `jetons-du-moteur` rouge sous charge et verte seule 31/31), garde des manifestes : écarts de `paie` 3 → 0, 31 → 28 au total, aucun écart nouveau. Annonce : « ⚠ Contrats » du 19/12 (#1626).
 - **→ D (2026-12-19, STORY-1280) : demande « ap », manifeste `comptabilite` 0.26.0 au catalogue** — ✅ **servie par B** (19/12) :
   `platform-catalog-service` **#151** (dev `bac5bc2`) — recopie de `comptabilite` 0.26.0 depuis `prospera-stories@d9b1e84` (= `src/module.manifest.ts` de comptabilité #68 `47a8224`, vérifié identique) ; seul `comptabilite` change (version, une lecture `…/lettrages-proposes`, capacité d'IA `comptabilite/lettrage@1` et finalité `lettrage`). Preuves locales : eslint 0, tsc 0, jest 1944/1945 (les 3 suites au binaire Kafka rouges, comme sur dev), garde des manifestes : écarts de `comptabilite` 4 → 0, 35 → 31 au total, aucun écart nouveau. Annonce : « ⚠ Contrats » du 19/12 (#1594).
 - **→ A (2026-12-18) : demande « ao », octroyer `syscohada-revise@2.7` au catalogue** — ✅ **servie par B** (18/12) :
