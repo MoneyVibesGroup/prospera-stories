@@ -2239,6 +2239,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   Collections neuves `terrain_visites` (l'arrêt = la visite planifiée, que 1307 fera vivre) et `terrain_etat_des_tiers` ; paramètres : clé `plan` (motifs, fréquences, horaires) ;
   droits existants (`terrain:visite:realiser`, `terrain:tournee:planifier`, `terrain:equipe:consulter`), aucun droit ni fait neuf, manifeste inchangé. L'agent ne lit que son plan,
   le superviseur sa portée. → **1307** : empiler sur `MNV-1306`. → **poste 1** : consommateurs `reseau.commercial.changed@1` (`userId`), `paiement.creance.changed@1` (état du Tiers), tâche du soir.
+- **ANNONCÉ (2026-12-19, STORY-1307, poste 2, avant le code, lot 6 groupe 2) — la visite : « Y aller », clôture à 200 m ou avec motif, une seule visite comptée**
+  (fiche `stories/STORY-1307.md`, D-1307-1 → 12) : `prospera-terrain-service`, module `terrain`, routes neuves `POST /api/v1/terrain/visites/{id}/demarrer` et
+  `POST …/visites/{id}/cloturer` (droit existant `terrain:visite:realiser`, agent propriétaire seul ; refus `VISITE_DEJA_EN_COURS`, `VISITE_PAS_ENCORE`, `VISITE_NON_DEMARREE`,
+  `MOTIF_HORS_RAYON_REQUIS`, `COMMENTAIRE_OBLIGATOIRE`, `DEMONSTRATION_INTERDITE`) ; `PATCH plans/{id}/visites/{id}` accepte aussi `REPORTEE`/`ANNULEE` sur une visite `EN_COURS` ;
+  `VisiteDto` s'enrichit (démarrage, clôture, distance, `surPlace`, signalements, sans coordonnées). **Fait neuf publié : `terrain.visite.changed@1`** (état complet, `versionDuFait`,
+  déjà au manifeste `terrain`, qui reste inchangé) par une outbox `terrain_evenements_sortants` écrite dans la transaction de la transition ; **le relais Kafka est à porter par le poste 1**
+  (patron `ventes`). Collections neuves `terrain_positions` (TTL 90 jours, A-2) et `terrain_evenements_sortants`, index unique partiel « une seule `EN_COURS` par agent » sur `terrain_visites` ;
+  paramètres : clé `visite` (rayon 200 m, conservation 90 j, résultats). → **1308** : base `MNV-1307`, rattacher commande et encaissement à une visite `EN_COURS`, poser la vérification des objets liés
+  à la clôture. → **consommateurs** : `credit`, IA (`terrain.visite.changed@1`), alerte hors rayon (FR-174, 1309).
 - **ANNONCÉ (2026-12-19, STORY-1207, poste 2, avant le code, lot 10) — la lecture d'une pièce par le modèle quand l'OCR échoue**
   (fiche `stories/STORY-1207.md`, D-1207-1 → 9) : `prospera-ocr-service` (`document-service`), module neuf `lecture-assistant` :
   `POST /api/v1/piece-extractions/{id}/lecture-assistant` (corps facultatif `{ relancer }`, `TENANT_ADMIN` | `TENANT_USER`, portée du dossier gardée), qui relaie
