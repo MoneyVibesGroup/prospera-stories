@@ -1,6 +1,6 @@
 # STORY-1280 : le lettrage proposé — rapprochements suggérés (règle ou IA), décidés par un humain, acceptés en lot
 
-Status: in-progress — fiche et contrat annoncés avant le code le 2026-12-16 — lot 9 de D, n° 10 (voie IA, n° 2)
+Status: done — livrée le 2026-12-19 (prospera-comptabilite-service #68, dev `47a8224` ; prospera-ia-service #12 et #15, dev `6f1da24`) ; fiche et contrat annoncés avant le code le 2026-12-16 — lot 9 de D, n° 10 (voie IA, n° 2)
 
 **Plan :** `coordination/PLAN-LOT-9-2026-12-08.md` §6.2, ligne n° 10 : « lettrage proposé : rapprochements suggérés,
 acceptés en masse » ; §2.1 étape 3 (« imputation et lettrage proposés ») ; §2.3 P4 (« l'IA propose, le cabinet
@@ -179,6 +179,30 @@ exercices/{exerciceId}/lettrages-proposes` :
 
 - → B : relire la PR ia-service de la capacité (prêt de `capacites/`) et les deux retouches de `src/lettrage/` ;
   recopie du manifeste 0.26.0 au catalogue.
+
+## Preuves (2026-12-17 → 19, sans CI GitHub)
+
+- Comptabilité `492c8d5` (sur `dev` `7f5a785`, rebasée sans push forcé ; #64 → #65 → #67 → #68) : `npm test -- --ci`
+  dans l'image de vérification Linux 143/143 suites, 2318 passés ; build et `eslint src test` 0 ; tsc 0 ; openapi 8/8.
+- Socle Docker : `lettrage-propose` 9/9 ; `lettrage.socle` de B vert (26) ; `imputation-proposee` et `instance` verts
+  (passe du 17/12) ; `schemas:compatibilite` 0. La passe réelle a trouvé une erreur de la fixture (« fv 311 » ne vaut
+  pas « FV-311 » pour `referenceNormalisee` de B, qui garde le tiret) : corrigée dans le test, pas dans la règle.
+- Condition de B : `lettrage.controller.spec` (configuration réelle du service) — un `reprise` dans le corps de
+  POST …/lettrages est refusé en 400 et jamais transmis.
+- Preuve réelle `test/socle/ia-reelle-lettrage` contre `prospera-ia-service` `dev` `6f1da24` (cas 1248 : état publié
+  `ia` et `comptabilite` EN_SERVICE, capacité ouverte sans essai) : 5/5 (somme prête, partiel `LETTRAGE_PARTIEL`,
+  rien de sûr ⇒ `RIEN_A_PROPOSER` ou contenu vide, jeton sans droit dit par un état, fait décidé ACCEPTEE au registre).
+- ia-service #12 (capacité N0, `dev` `893c464`) puis #15 (ambigu ⇒ `rienAProposer(motif)`, `dev` `6f1da24`) :
+  suite complète 381 passés, tsc, build, lint 0. Un gabarit de langage, ajouté puis retiré avant la relecture : la
+  capacité reste déterministe (D-1280-9 ; le niveau « modèle » vient après le socle « documents et lots », Fable).
+
+### Preuve « langage » avec un vrai modèle (2026-12-18)
+
+- Modèle : `ai/qwen3:4b-instruct-2507-q4_K_M`, moteur **Docker Model Runner** (llama.cpp, CPU, hôte, port 7777),
+  recette de 1279 (`travail-1279-dmr.sh`, `LLM_HOTES_INTERNES`). Testé : comptabilité `63e5b22`, ia `99e3e02`.
+- Temps : chauffe 17,2 s (modèle déjà chargé par 1279) ; `ia-reelle-lettrage` **6/6 en 9,8 s**.
+- Résultat attendu et constaté : le lettrage **n'appelle pas le modèle** (`origine` REGLE, `versionLangage` nul, pas de
+  `redaction`) ; le vrai appel au modèle est prouvé par `essai/redaction@1` dans la preuve de 1279 (13,7 s).
 
 ## Nommé pour plus tard
 
