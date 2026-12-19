@@ -2230,6 +2230,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+- **ANNONCÉ (2026-12-19, STORY-1306, poste 2, avant le code, lot 6 groupe 2) — le plan de journée et la tournée ordonnée**
+  (fiche `stories/STORY-1306.md`, D-1306-1 → 15) : `prospera-terrain-service`, module `terrain`, routes neuves `/api/v1/terrain/` : `GET plans`, `GET plans/{id}`,
+  `GET plans/semaine`, `GET visites/historique`, `GET visites/{id}`, `POST plans/proposer`, `POST plans/{id}/valider`, `POST plans/{id}/visites`, `PATCH plans/{id}/visites/{visiteId}`.
+  Collections neuves `terrain_visites` (l'arrêt = la visite planifiée, que 1307 fera vivre) et `terrain_etat_des_tiers` ; paramètres : clé `plan` (motifs, fréquences, horaires) ;
+  droits existants (`terrain:visite:realiser`, `terrain:tournee:planifier`, `terrain:equipe:consulter`), aucun droit ni fait neuf, manifeste inchangé. L'agent ne lit que son plan,
+  le superviseur sa portée. → **1307** : empiler sur `MNV-1306`. → **poste 1** : consommateurs `reseau.commercial.changed@1` (`userId`), `paiement.creance.changed@1` (état du Tiers), tâche du soir.
 - **ANNONCÉ (2026-12-19, STORY-1207, poste 2, avant le code, lot 10) — la lecture d'une pièce par le modèle quand l'OCR échoue**
   (fiche `stories/STORY-1207.md`, D-1207-1 → 9) : `prospera-ocr-service` (`document-service`), module neuf `lecture-assistant` :
   `POST /api/v1/piece-extractions/{id}/lecture-assistant` (corps facultatif `{ relancer }`, `TENANT_ADMIN` | `TENANT_USER`, portée du dossier gardée), qui relaie
