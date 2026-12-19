@@ -908,6 +908,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-19, demande « ap » de D (STORY-1280) — `platform-catalog-service` : recopie du manifeste `comptabilite` 0.26.0, annoncée AVANT la fusion.**
+  `copies.json` : `comptabilite` 0.25.0 → 0.26.0, à l'identique de `prospera-stories` `manifestes/comptabilite.manifest.ts` (= `src/module.manifest.ts` de comptabilité #68, `dev` `47a8224`). Différences : version ; une lecture (`GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/lettrages-proposes`) ; capacité d'IA `comptabilite/lettrage@1` et finalité `lettrage` (`ia`). Aucun droit neuf (`comptabilite:lettrage:realiser` existe déjà), aucun fait neuf, aucun autre module touché. Le catalogue sert la version à son prochain semis.
 - **2026-12-18, demande « ao » de A — `platform-catalog-service` : `syscohada-revise@2.7` au relevé des paquets et dans les packs, annoncé AVANT la fusion.**
   Relevé `REFERENTIELS_PACKAGES` : vingt et un couples (+ `syscohada-revise@2.7`, sha256 `552faefa…483fb36e` = bilan-service #234 `ddbe076` et balance-service #218 `f24fbec` ; 45 notes dont la note 2) ; packs `distributeur` et `cabinet` : `@2.7` seule (nouveaux octrois ; semis en `$setOnInsert`, une base déjà semée garde `@2.6` jusqu'à un PATCH du pack ; un octroi existant reste `@2.6`). `@2.6` reste packagé. Aucun schéma, route ni manifeste de module ne change ; la lecture des packs sert `@2.7`.
 - **2026-12-17, demande « an » de A (relayée par C) — `platform-catalog-service` : `syscohada-revise@2.6` au relevé des paquets et dans les packs, annoncé AVANT la fusion.**
