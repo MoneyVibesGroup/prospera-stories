@@ -559,15 +559,20 @@ reserved_ranges:
       Reste au poste 1 : `docker compose up`, suites Kafka et de câblage, banc MongoDB réel, e2e sans stub, recopie du
       manifeste depuis le SHA fusionné, rebase. Fiche : stories/STORY-1290.md.
   - range: "STORY-1291"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-209, FR-78, FR-81) — appliquer la matrice de délégation à la décision ; celui qui décide ne paie pas ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1291.md"
     reserved_on: "2026-12-19"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 6 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
       par le poste 2, codée sans Docker dans l'ordre du dossier (1290 → 1299, PR empilées), rendue en `code` (PR non
-      fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire
-      juste avant le code.
+      fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend.
+      🖥 poste 2 : **code** le 2026-12-19 — sinistres PR #35 (`MNV-1291`, tête `dcadd72`, base `MNV-1290`, empilée sur #34),
+      non fusionnée. Suppléance datée (personne nommée, 30 jours, registre), limites de paiement et de provision séparées,
+      montant validé du signataire, cumul anti-fractionnement (`validation.decisions`), constats de séparation
+      (CONFORME/ALERTE/VIOLATION) ; deux GET en lecture seule ; aucun fait neuf. Reste au poste 1 : `docker compose up`,
+      suites Kafka et de câblage, banc MongoDB réel, e2e sans stub, recopie du manifeste depuis le SHA fusionné, rebase
+      après #34. Fiche : stories/STORY-1291.md.
   - range: "STORY-1292"
     status: "in-progress"
     owner: "Groupe C, assurance (EPIC-209, FR-79) — le comité sinistres : quorum, votes, procès-verbal ; prospera-sinistres-service"
