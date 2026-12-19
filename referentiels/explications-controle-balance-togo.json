@@ -8,25 +8,41 @@
     "statut": "AMORCE — à relire par un expert-comptable (STORY-1251, Q-PO-1251-1)",
     "avertissement": "Un signalement, pas un verdict : l'IA explique ce que le contrôle de balance a constaté ; elle ne le remplace pas, ne corrige rien et ne bloque rien. La gravité est celle que balance-service a rendue ; l'action est une piste, le cabinet décide.",
     "source": "balance-service : contrôles d'une balance (STORY-098, FR-A25/A26/A27, rapport `GET /api/v1/dossiers/{dossierId}/balances/{id}/controles`), codes et sévérités tels que servis ; FR-101 de l'IA commune (le contrôle de cohérence signale, avec gravité et action, et ne bloque pas) ; AD-26 (aucun chiffre inventé).",
-    "modeEmploi": "Un contrôle est expliqué par son CODE (table `controles`) : pourquoi on le fait, ce que son échec veut dire, quoi faire. La gravité ne vient jamais d'un jugement de ce fichier : elle se déduit du couple (résultat, sévérité) que balance-service a servi, par la table `gravites`. Aucun texte de ce fichier ne contient de chiffre : un nombre vient de l'entrée de l'appelant (écart, nombre de comptes, comptes). Les modèles de `constat` n'emploient que {ecart}, {sens}, {nbComptes}, {comptes}, {statut}, {statutEnregistre} ; un modèle dont une variable n'est pas servie n'est pas rendu (jamais une valeur devinée). Changer un texte ou une gravité, c'est publier une autre version de ce fichier (la version est dite dans chaque explication)."
+    "modeEmploi": "Un contrôle est expliqué par son CODE (table `controles`) : pourquoi on le fait, ce que son échec veut dire, quoi faire. La gravité ne vient jamais d'un jugement de ce fichier : elle se déduit du couple (résultat, sévérité) que balance-service a servi, par la table `gravites`. Aucun texte de ce fichier ne contient de chiffre : un nombre vient de l'entrée de l'appelant (écart, nombre de comptes, comptes). Le sens d'un écart (`sens`) est propre à chaque contrôle : balance-service définit le signe de son écart contrôle par contrôle (débit moins crédit, balance moins base fiscale…). Les modèles de `constat` n'emploient que {ecart}, {sens}, {nbComptes}, {comptes}, {statut}, {statutEnregistre} ; un modèle dont une variable n'est pas servie n'est pas rendu (jamais une valeur devinée). Changer un texte ou une gravité, c'est publier une autre version de ce fichier (la version est dite dans chaque explication)."
   },
   "gravites": {
-    "ordre": ["ELEVEE", "MOYENNE", "INFORMATION"],
+    "ordre": [
+      "ELEVEE",
+      "MOYENNE",
+      "INFORMATION"
+    ],
     "libelles": {
       "ELEVEE": "À corriger avant de déposer",
       "MOYENNE": "À regarder",
       "INFORMATION": "Pour information"
     },
     "regles": [
-      { "resultat": "ECHEC", "severite": "BLOQUANT", "gravite": "ELEVEE" },
-      { "resultat": "ECHEC", "severite": "AVERTISSEMENT", "gravite": "MOYENNE" },
-      { "resultat": "NON_APPLICABLE", "severite": "BLOQUANT", "gravite": "INFORMATION" },
-      { "resultat": "NON_APPLICABLE", "severite": "AVERTISSEMENT", "gravite": "INFORMATION" }
+      {
+        "resultat": "ECHEC",
+        "severite": "BLOQUANT",
+        "gravite": "ELEVEE"
+      },
+      {
+        "resultat": "ECHEC",
+        "severite": "AVERTISSEMENT",
+        "gravite": "MOYENNE"
+      },
+      {
+        "resultat": "NON_APPLICABLE",
+        "severite": "BLOQUANT",
+        "gravite": "INFORMATION"
+      },
+      {
+        "resultat": "NON_APPLICABLE",
+        "severite": "AVERTISSEMENT",
+        "gravite": "INFORMATION"
+      }
     ]
-  },
-  "sens": {
-    "positif": "le débit dépasse le crédit",
-    "negatif": "le crédit dépasse le débit"
   },
   "controles": [
     {
@@ -36,7 +52,11 @@
       "pourquoi": "Chaque écriture a deux faces : le total des mouvements au débit doit être égal au total des mouvements au crédit.",
       "constat": "Les mouvements sont déséquilibrés : {sens}, d'un écart de {ecart}.",
       "consequence": "Un montant a été perdu, saisi d'un seul côté ou mal importé : aucun état fiable ne peut sortir d'une balance déséquilibrée.",
-      "action": "Chercher la ligne ou l'écriture qui n'a qu'une face (d'abord les dernières lignes saisies ou le fichier source), la corriger à la source, puis recharger la balance."
+      "action": "Chercher la ligne ou l'écriture qui n'a qu'une face (d'abord les dernières lignes saisies ou le fichier source), la corriger à la source, puis recharger la balance.",
+      "sens": {
+        "positif": "le débit dépasse le crédit",
+        "negatif": "le crédit dépasse le débit"
+      }
     },
     {
       "code": "EQUILIBRE_SOLDES",
@@ -45,7 +65,11 @@
       "pourquoi": "Le total des soldes débiteurs doit être égal au total des soldes créditeurs.",
       "constat": "Les soldes sont déséquilibrés : {sens}, d'un écart de {ecart}.",
       "consequence": "Un solde a été mal calculé, mal reporté ou omis : le bilan construit sur cette balance ne bouclerait pas.",
-      "action": "Comparer les soldes aux mouvements compte par compte, repérer le solde qui ne reprend pas ses mouvements (ou l'à-nouveau oublié), corriger à la source, puis recharger la balance."
+      "action": "Comparer les soldes aux mouvements compte par compte, repérer le solde qui ne reprend pas ses mouvements (ou l'à-nouveau oublié), corriger à la source, puis recharger la balance.",
+      "sens": {
+        "positif": "le débit dépasse le crédit",
+        "negatif": "le crédit dépasse le débit"
+      }
     },
     {
       "code": "DOUBLON_COMPTE",
@@ -79,9 +103,13 @@
       "ordre": 6,
       "famille": "COHERENCE",
       "pourquoi": "Une fois le résultat affecté, l'actif et le passif doivent s'égaler : tout compte qui n'est ni de bilan ni de résultat doit se compenser, sinon le bilan ne bouclera pas.",
-      "constat": "Le bilan ne boucle pas : {sens}, d'un écart de {ecart}.",
+      "constat": "Le bilan ne boucle pas : les comptes qui ne sont ni de bilan ni de résultat ont un solde net {sens}, d'un montant de {ecart}.",
       "consequence": "Le bilan et le compte de résultat tirés de cette balance seraient inexacts.",
-      "action": "Vérifier les comptes qui ne sont ni de bilan ni de résultat (engagements hors bilan, comptes de regroupement), et le report du résultat de l'exercice précédent ; corriger à la source, puis recharger la balance."
+      "action": "Vérifier les comptes qui ne sont ni de bilan ni de résultat (engagements hors bilan, comptes de regroupement), et le report du résultat de l'exercice précédent ; corriger à la source, puis recharger la balance.",
+      "sens": {
+        "positif": "créditeur",
+        "negatif": "débiteur"
+      }
     },
     {
       "code": "ARTICULATION_RESULTAT",
@@ -90,7 +118,11 @@
       "pourquoi": "Le résultat net porté par son compte doit être égal au résultat que donnent les comptes de produits et de charges.",
       "constat": "Le résultat net de la balance ne correspond pas au résultat des comptes de gestion : {sens}, d'un écart de {ecart}.",
       "consequence": "Le résultat affiché au bilan ne serait pas celui du compte de résultat.",
-      "action": "Contrôler que le compte de résultat net a été passé après la clôture des comptes de gestion, et qu'aucun compte de produits ou de charges n'a été omis ; corriger à la source."
+      "action": "Contrôler que le compte de résultat net a été passé après la clôture des comptes de gestion, et qu'aucun compte de produits ou de charges n'a été omis ; corriger à la source.",
+      "sens": {
+        "positif": "le résultat net porté par la balance dépasse celui des comptes de gestion",
+        "negatif": "le résultat net porté par la balance est inférieur à celui des comptes de gestion"
+      }
     },
     {
       "code": "ARTICULATION_RESULTAT_TABLEAU_FISCAL",
@@ -99,7 +131,11 @@
       "pourquoi": "Le résultat comptable de la balance doit se retrouver dans le tableau de passage fiscal du dossier.",
       "constat": "Le résultat de la balance diffère de la base fiscale retenue : {sens}, d'un écart de {ecart}.",
       "consequence": "La déclaration reposerait sur un résultat qui n'est pas celui de la comptabilité.",
-      "action": "Comparer la balance au tableau fiscal du dossier : une des deux a été modifiée après l'autre ; refaire le tableau à partir de la balance validée ou corriger la balance à la source."
+      "action": "Comparer la balance au tableau fiscal du dossier : une des deux a été modifiée après l'autre ; refaire le tableau à partir de la balance validée ou corriger la balance à la source.",
+      "sens": {
+        "positif": "le résultat de la balance dépasse la base fiscale",
+        "negatif": "le résultat de la balance est inférieur à la base fiscale"
+      }
     },
     {
       "code": "ARTICULATION_CA",
@@ -108,7 +144,11 @@
       "pourquoi": "Le chiffre d'affaires des comptes de la balance doit être celui que retient la base fiscale du dossier.",
       "constat": "Le chiffre d'affaires de la balance diffère de la base fiscale retenue : {sens}, d'un écart de {ecart}.",
       "consequence": "Les impôts assis sur le chiffre d'affaires seraient calculés sur un chiffre qui n'est pas celui de la comptabilité.",
-      "action": "Rechercher les ventes comptabilisées après l'établissement de la base fiscale, ou une facture passée sur un mauvais compte ; corriger à la source."
+      "action": "Rechercher les ventes comptabilisées après l'établissement de la base fiscale, ou une facture passée sur un mauvais compte ; corriger à la source.",
+      "sens": {
+        "positif": "le chiffre d'affaires de la balance dépasse la base fiscale",
+        "negatif": "le chiffre d'affaires de la balance est inférieur à la base fiscale"
+      }
     },
     {
       "code": "ARTICULATION_TVA",
@@ -117,7 +157,11 @@
       "pourquoi": "Le solde du compte de TVA due doit être égal à la TVA à payer déclarée aux cahiers du dossier.",
       "constat": "La TVA de la balance diffère de la TVA déclarée : {sens}, d'un écart de {ecart}.",
       "consequence": "La TVA comptabilisée et la TVA déclarée racontent deux histoires : un redressement est possible.",
-      "action": "Rapprocher le compte de TVA des déclarations du dossier : une déclaration non comptabilisée, ou une écriture de régularisation oubliée, explique en général l'écart."
+      "action": "Rapprocher le compte de TVA des déclarations du dossier : une déclaration non comptabilisée, ou une écriture de régularisation oubliée, explique en général l'écart.",
+      "sens": {
+        "positif": "la TVA comptabilisée dépasse la TVA déclarée",
+        "negatif": "la TVA comptabilisée est inférieure à la TVA déclarée"
+      }
     },
     {
       "code": "STATUT_PREUVE_PERIME",

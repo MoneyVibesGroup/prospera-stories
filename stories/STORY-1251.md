@@ -81,7 +81,7 @@ bloque rien**.
 
 ## Le fichier d'explications (amorce : `referentiels/explications-controle-balance-togo.json`, `explications-controle-balance@0`, 2026-12-19)
 
-Une entrée par code de contrôle (`pourquoi`, `constat` à variables, `consequence`, `action`), la table des **gravités**
+Une entrée par code de contrôle (`pourquoi`, `constat` à variables, `consequence`, `action`, et `sens` — propre à chaque contrôle, car `balance-service` définit le signe de son écart contrôle par contrôle : débit moins crédit, balance moins base fiscale…), la table des **gravités**
 (déduite du couple `(résultat, sévérité)` servi : `ECHEC`+`BLOQUANT` ⇒ `ELEVEE` ; `ECHEC`+`AVERTISSEMENT` ⇒ `MOYENNE` ;
 `NON_APPLICABLE` ⇒ `INFORMATION`), les phrases par **motif** de non-application, la phrase par statut de preuve, la phrase
 par contrôle laissé à `bilan-service` (`aVerifierEnAval`) et les motifs sans explication. **Aucun chiffre** dans le fichier :
