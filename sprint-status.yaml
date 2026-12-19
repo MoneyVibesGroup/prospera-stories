@@ -387,7 +387,7 @@ reserved_ranges:
       de double retrait) ; refus de validation 400. D-1240-1 → 10, Q-PO-1240-1 → 4 (défauts appliqués, prix conseillé
       vide). → B : recopie de missions 0.8.0.
   - range: "STORY-1241"
-    status: "code"
+    status: "done"
     owner: "Groupe C, lot 9 n° 19 (EPIC-286, 3 pts, P3, R4) — le dossier pour la banque signé par le cabinet : visa du cabinet, niveau de preuve, accusés joints ; prospera-bilan-service (module financement)"
     source_doc: "prospera-stories/stories/STORY-1241.md"
     reserved_on: "2026-12-08"
@@ -395,9 +395,11 @@ reserved_ranges:
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
       (PR non fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend.
       Fiche à écrire juste avant le code.
-      CODE (16/12) : prospera-bilan-service PR #226 (`[poste 2]`, base `dev`, SHA `f2820277`, NON fusionnée), à intégrer par
-      le poste 1 : `POST …/dossier/viser` (droit `valider`), niveau de preuve calculé, accusés joints, visa caduc si le
-      dossier change ; rien dans `bilan` ni `scripts/referentiels` ; `openapi.json` à régénérer après rebase sur 1234.
+      Fait le 2026-12-19 : codée le 16/12 par le poste 2 (PR #226), intégrée par C sur le poste 1 :
+      prospera-bilan-service PR #226 fusionnée → dev `b780f85`. `POST …/dossier/viser` (droit `valider`), niveau de
+      preuve calculé, accusés joints, visa caduc si le dossier change. Preuves : repères MongoDB réels 23/23 (visa 5/5,
+      cinq visas simultanés → un seul), e2e 4 109/4 109, docker compose up, gate-1241 18/18, unitaires verts (13 suites
+      Kafka dans l'image verification) ; openapi.json inchangé après rebase. Aucun défaut. → C : FE-155 (P3) lit le visa.
   - range: "STORY-1239"
     status: "code"
     owner: "Groupe C, lot 9 n° 17 (EPIC-286, 4 pts, P8, R6) — NAEMA facultatif : gardé s'il est saisi ; indicateurs calculés et gardés à chaque balance validée, sans affichage ; rien ne bloque sans NAEMA ; balance-service, bilan-service"

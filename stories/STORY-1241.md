@@ -1,8 +1,8 @@
 # STORY-1241 : Le dossier pour la banque signé par le cabinet (le visa, le niveau de preuve, les accusés joints)
 
-Status: code — **prise par le poste 2 le 2026-12-16** (`REGLES-DES-GROUPES.md` §1.11), codée sans Docker et rendue
-en `code` (PR non fusionnée) pour intégration par le poste 1 ; fiche écrite juste avant le code, contrat annoncé dans
-« ⚠ Contrats » du journal de C.
+Status: done (2026-12-19 ; **prise par le poste 2 le 2026-12-16** (`REGLES-DES-GROUPES.md` §1.11), fiche écrite juste
+avant le code, contrat annoncé dans « ⚠ Contrats » du journal de C ; intégrée par le poste 1 :
+`prospera-bilan-service` **#226** → `dev` `b780f85`).
 
 **Service :** `prospera-bilan-service`, module `financement` (dossier de C) · **Points :** 3 · **Épic :** EPIC-286 ·
 **Plan :** `coordination/PLAN-LOT-9-2026-12-08.md` §2.1 (ligne 9), §2.3 (P3), §5.3 (ligne 19) · **Proposition :** P3 « le
@@ -87,6 +87,32 @@ figée, à jour.
 - **Q-PO-1241-2** : joindre un accusé **après** le visa (sans nouvelle version) ? *Défaut : non (D-1241-5).*
 - **Q-PO-1241-3** : un visa doit-il être **réservé aux associés** par un droit propre (`financement:dossier:viser`) ?
   *Défaut : non, `valider` suffit ; un droit neuf demanderait B (auth, catalogue).*
+
+## Intégration (poste 1) — 2026-12-19
+
+**Fusion :** `prospera-bilan-service` **#226** en « Rebase and merge » → `dev` **`b780f85`** (tête testée `61ba6b0`, arbre
+identique). Rebase de `f282027` sur `dev` `30fe7d8` (après 1234, 1237 et son correctif, #229, #232, #234, #235) sans
+conflit, avec `core.autocrlf=false` ; `openapi:snapshot` rejoué : `openapi.json` **inchangé**. Contrat inchangé (forme
+annoncée le 16/12). **Aucun défaut trouvé** ; aucun changement de `src/` à l'intégration.
+
+**Ajouté dans la PR (commit `61ba6b0`) :** `test/mongo/visa-dossier-banque.mongo-spec.ts` (le visa sur un vrai MongoDB :
+rangé par l'écriture conditionnelle et relu tel quel, `caduc` jamais rangé, un visa ne se réécrit pas, **cinq visas
+simultanés n'en laissent qu'un**, isolation du dossier client, caduc à la relecture) ; la pile
+`scripts/recette/1241/pile-1241.yml` et le scénario `gate-1241.mjs`, que le poste 2 ne pouvait pas écrire.
+
+**Prouvé sur le poste 1** (commentaire « Preuves locales (sans CI GitHub) » de la PR) : eslint, tsc, build : 0 ;
+unitaires 424 suites, 15 625 réussis, 7 sautés, et les 13 suites qui chargent le binaire Kafka natif (absent du
+`node_modules` Windows) rejouées dans l'image `verification` : 13/13, 238/238 ; **e2e 54 suites, 4 109/4 109** (dont le cas
+STORY-1241 écrit sur le poste 2, vert au premier passage) ; **repères sur vrai MongoDB 5 suites, 23/23** (dont
+`visa-dossier-banque` 5/5) ; binaire Kafka natif chargé et `src/kafka` 13 suites 65/65 dans l'image `verification` ;
+**`docker compose up`** (MongoDB rs, Kafka KRaft) : Nest démarré, aucune erreur de dépendance, route mappée ;
+**`gate-1241` 18/18** : OpenAPI servie (route, `ViserDossierBanqueDto`, `VisaDossierBanqueDto`, `AccuseJointDto`), 401,
+KYC, état publié et dossier lus sur Kafka, 403 `DROIT_INSUFFISANT`, 400 ×2, 404 `BANQUE_INTROUVABLE`, 409
+`DOSSIER_BANQUE_NON_FIGE` ×2, `DOSSIER_BANQUE_DEJA_VISE`, `DOSSIER_BANQUE_PERIME`, aucun refus n'écrit, visa relu sur
+`GET …/dossier` et **caduc** quand le dossier a changé. Le visa accepté (200) se prouve sur vrai MongoDB par la spec (la
+chaîne de données d'un dossier complet n'existe pas sur la pile).
+
+**Reste ouvert :** **→ C** : FE-155 amendée P3 lit `visa` sur `GET …/dossier` (`niveau`, `accuses`, `caduc`, `visePar`).
 
 ## Contrat
 
