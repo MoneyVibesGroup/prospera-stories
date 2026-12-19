@@ -15,7 +15,7 @@
 | 5 | STORY-1249 ancrage légal | B | `prospera-ia-service` | **code** (16/12) : à intégrer par le poste 1 (après 1248) | ia #5 (rebasée sur dev le 17/12, tête e8c2315) |
 | 6 | STORY-1243 statut du paquet fiscal et texte de la garantie (lot 2) | C | `prospera-fiscal-service` (module `paquets`) | **code** (16/12) : à intégrer par le poste 1 | fiscal #110 |
 | 7 | STORY-1284 un paquet fiscal Togo par loi de finances (lot 2) | C | `prospera-fiscal-service` (module `paquets`, après 1243) | **code** (16/12) : à intégrer par le poste 1 (après #110) | fiscal #111 |
-| 8 | STORY-1239 NAEMA facultatif, indicateurs gardés (lot 2) | C | `balance-service`, `bilan-service` (hors modules de 1234 et de A) | **code** (16/12) : à intégrer par le poste 1 | balance #215, bilan #227 |
+| 8 | STORY-1239 NAEMA facultatif, indicateurs gardés (lot 2) | C | `balance-service`, `bilan-service` (hors modules de 1234 et de A) | **done** (19/12) : intégrée par le poste 1, dev balance `5aa06f1`, bilan `8b34b8d` | balance #215, bilan #227 |
 | 9 | STORY-1276 aide au contrôle fiscal (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248 et #5) | ia #10 |
 | 10 | STORY-1277 optimisation fiscale légale (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248, #5 et #10) | ia #11 |
 | 11 | STORY-1262 SYCEBNL : budget, engagements, tableau d'exécution budgétaire (lot 3) | C | `bilan-service` (module `ebnl`) | **code** (17/12) : à intégrer par le poste 1 | bilan #231 |
@@ -61,7 +61,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 1 | STORY-1169 DRC CNSS | paie #6 | aucun | ✅ fusionnée le 19/12, dev `4ff8690` |
 | 2 | STORY-1240 missions clés en main et compteur | cabinet #15 | aucun (→ B : recopie `missions` 0.8.0) | ✅ fusionnée le 19/12, dev `e60e584` |
 | 3 | STORY-1241 dossier pour la banque signé | bilan #226 | aucun ; `openapi.json` à régénérer si 1234 est fusionnée avant | ✅ fusionnée le 19/12, dev `b780f85` |
-| 4 | STORY-1239 NAEMA facultatif, indicateurs gardés | balance #215 + bilan #227 | aucun ; `openapi.json` à régénérer | |
+| 4 | STORY-1239 NAEMA facultatif, indicateurs gardés | balance #215 + bilan #227 | aucun ; `openapi.json` à régénérer | ✅ fusionnée le 19/12, dev balance `5aa06f1`, bilan `8b34b8d` |
 | 5 | STORY-1243 statut du paquet fiscal | fiscal #110 | rebase sur 1236 si elle est fusionnée avant | |
 | 6 | STORY-1284 un paquet par loi de finances | fiscal #111 | #110 fusionnée (rebase sur `dev`) ; → B : publication des six paquets | |
 | 7 | STORY-1262 budget SYCEBNL | bilan #231 | aucun ; `openapi.json` à régénérer ; conflit probable avec #227 sur `instance-c13/plan-d-*.ts` | |
