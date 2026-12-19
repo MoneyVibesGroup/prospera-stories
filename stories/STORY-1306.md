@@ -1,6 +1,7 @@
 # STORY-1306 : le plan de journée et la tournée ordonnée — le serveur propose, le superviseur retouche, l'agent lit son plan
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-19 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-19 **avant le code** (docs #1639) ; code rendu le 2026-12-19 :
+prospera-terrain-service #5 (`MNV-1306`, tête `d0bba4d`, base `dev`), non fusionnée, à intégrer par le poste 1.
 
 **Épic :** EPIC-233 (le terrain). **Exigences :** FR-173 (générer le plan de journée), FR-100 (plan de journée et tournée
 ordonnée). **Dépôt :** `prospera-terrain-service` (module `terrain`, partagé avec la microfinance : le vocabulaire est une
@@ -191,4 +192,27 @@ MongoDB (index uniques, courses de l'ajout et de la génération, import du jeu 
 
 ## Livraison (poste 2)
 
-*(à remplir à la fin)*
+PR de code : **prospera-terrain-service #5** (`MNV-1306`, tête `d0bba4d`, base `dev`), non fusionnée. 1307 s'empile sur `MNV-1306`.
+
+- **Écarts à la fiche** : les refus de validation répondent **400** (la fabrique de refus n'a pas de 422) : `JOUR_NON_OUVRE`, `DATE_PASSEE`,
+  `DATE_INVALIDE`, `MOTIF_INVALIDE`, `MOTIF_OBLIGATOIRE`, `DEMANDE_INVALIDE` ; `POST /plans/{id}/visites` répond `201` (créé) ou `200` (clé rejouée)
+  avec `{ visite, dejaCree }` ; `POST /plans/proposer` et `…/valider` répondent `201` ; `POST proposer` rend `{ plans: [PlanVu + dejaPropose] }`.
+  **Q-PO-1306-3 corrigée** : 14 arrêts à 65 minutes finissent à **22:05** (pas 21:25) ; un plan dont le dernier arrêt passerait minuit est refusé
+  à la validation des paramètres. Un agent est reconnu par `terrain_commerciaux.userId` **ou** par son `commercialId` (celui du jeu est le compte,
+  `identifiant-du-jeu.ts`). Un `PUT` des paramètres qui ne parle que du calendrier **garde le plan courant** (jamais remis aux défauts).
+  Un plan du jeu importé avant 1306 n'a pas d'arrêts en lignes : l'import se rejoue (essai) pour les produire.
+- **Fichiers communs touchés** : `terrain.module.ts`, `jeu/schemas.ts` (champs du plan, `userId`), `parametres/` (clé `plan`), `instance/part-terrain.ts`
+  (arrêts du jeu, plan d'effacement : `terrain_visites`, `terrain_etat_des_tiers`), attentes de `part-terrain.spec`, `parametres.spec`,
+  `instance-c13.int-spec`, `parametres.int-spec`.
+- **Prouvé sans pile (Node 24)** : `tsc` (src et test), lint, build ; unitaires **410** (règles 31, service sur dépôt en mémoire 30) ; e2e **35**
+  (plans 6) et invariants de câblage (`app-cablage`, `app.module`, `acces`) rejoués avec une doublure locale du binding Kafka natif (hors dépôt) ;
+  **mutations 28/28 rouges** (seuil de relance, reprise, fréquence, doublon, plafond, rangs, ordre des retards, intervalle, départ du groupe,
+  gain, durée, semaine, Dossier en tête, règle de motif, minuit, figement 18:00, révision, portée de l'agent, déplacement par l'agent, motifs
+  obligatoires, statut, jour ouvré, validation idempotente, signalement, clés d'idempotence). Un mutant survivant (tri des urgents au plafond) a donné
+  un test de plus.
+- **Reste au poste 1** : `docker compose up` ; `npm run test:int` sur vrai MongoDB (`test/integration/plans.int-spec.ts`, neuf et non exécuté ici ;
+  `instance-c13` et `parametres` mis à jour) ; e2e et invariants avec le vrai binding Kafka ; consommateurs Kafka (`reseau.commercial.changed@1` →
+  `userId`, `paiement.creance.changed@1` → `terrain_etat_des_tiers`, avec amendement du manifeste `consomme`) ; tâche du soir (Q-PO-1306-5).
+- **Pour 1307** : base `MNV-1306` ; `terrain_visites` porte déjà `EN_COURS`/`REALISEE` dans son énumération ; à poser : index unique partiel « une
+  seule `EN_COURS` par agent », `demarreeA`/clôture/position, `terrain.visite.changed@1`. `retoucherPlan` (révision) et `prendreUnRang` sont
+  réutilisables ; `DepotDesPlans` est le port (doublure : `test/utils/depot-en-memoire.ts`).
