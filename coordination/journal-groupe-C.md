@@ -4,9 +4,9 @@
 
 ## État
 
-- 🖥 **poste 2 : STORY-1263 réservée (19/12), codée dans l'ordre du lot 5** : SYCEBNL : suivi par bailleur, `balance-service, bilan-service` (lot 10).
-  Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
-  prend**. Elle reviendra marquée `code` (PR non fusionnée). Suivi : `coordination/journal-poste-2.md`.
+- 🖥 **poste 2 : STORY-1263 en cours (19/12)** : SYCEBNL : suivi par bailleur, `balance-service, bilan-service` (lot 10).
+  Prise par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la prend**. Fiche
+  écrite avant le code : `stories/STORY-1263.md`. Elle reviendra marquée `code` (PR non fusionnées). Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1264 — **code** : bilan PR #236 (`MNV-1264`, tête `b99d5f9`, base `MNV-1262`, non fusionnée), à intégrer par le poste 1
   après #231. SYCEBNL : contributions volontaires en nature (classe 9, note 1), bénévolat au SMIG du paquet fiscal,
   modifiable par dossier, `prospera-bilan-service (module ebnl)`. **Reste à prouver sur le poste 1** : `docker compose up`
@@ -1024,6 +1024,20 @@ seulement.
   pas** : l'exécution n'est PAS `projetEbnl.executionBudgetaire` (Q-PO-1262-1 : cycle `BilanModule` ↔ `EbnlModule`).
   **→ A (FE-189, porté par C)** : lire l'exécution à `GET …/ebnl/execution-budgetaire`, pas dans la liasse. **→ 1237** : le
   refus de figer sans budget (Q-PO-189-2) se pose dans `valider` à partir de `figeable.ok`. Fiche : `stories/STORY-1262.md`.
+- **2026-12-19, STORY-1263 (lot 10 n° 36, EPIC-284, poste 2) — `bilan-service` (module `ebnl`) et `balance-service`, annoncé AVANT le code.**
+  **Convention de suffixe** (guide p. 18, `sycebnl-amorce.json`) : numéro d'un compte du plan + identifiant du bailleur, sans séparateur
+  (`2451` + `25` = `245125`) ; défaut Prospera : suffixe de 1 à 4 chiffres, **à valider par un expert-comptable**. **Quatre routes neuves** sous
+  `/api/v1/dossiers/{dossierId}/ebnl` : `GET|POST /bailleurs` (`{ id, code: FA | FB | B3…, nom, suffixe, creePar, creeLe, modifiePar,
+  modifieLe }` ; POST `{ nom, suffixe }`), `PATCH /bailleurs/{id}`, et `GET /par-bailleur?jeuEtatsId=` → `{ exercice, jeuEtatsId, parBailleur:
+  null | { paquet, bailleurs: [{ code, nom, suffixe, ressources (GR), emplois { FE… }, debut (GW), encaisseCalculee (GX), fondsFin (GY),
+  controleVVI { ok, ecart } (GZ), tableau }], nonAffecte { montant, comptesTotal, comptes [{ compte, racine, poste, montant }], tableau },
+  combine, suffixesNonDeclares [{ suffixe, comptes }], controleSomme { ok, ecarts } }, motif: AUCUN_BAILLEUR | FAMILLE_ASSOCIATION }`.
+  Refus neufs : `422 BAILLEUR_INVALIDE` (`details: [{ champ, code, raison }]`), `404 BAILLEUR_INTROUVABLE`, `409 BAILLEURS_HORS_EBNL`,
+  `409 BAILLEUR_CONCURRENT`, `409 PAR_BAILLEUR_HORS_SYCEBNL`. Une collection neuve (`ebnl_bailleurs`, plans C13). **`LiasseDto` ne change pas** : les
+  états par bailleur sont une vue de lecture (somme exacte : bailleurs + non affecté = combiné, au franc) ; un compte sans suffixe connu est
+  « non affecté », jamais réparti. La table de passage lit la **racine** d'un compte suffixé (paquet SYCEBNL seul). `balance-service` : aucune route, le
+  paquet `sycebnl@1.0` expose `decomposerCompte` ; l'import accepte déjà les suffixés (prouvé). **→ A (FE-189, porté par C)** : lire ces routes ;
+  `suffixesNonDeclares` est l'avertissement nommé. **→ B** : aucune demande (1250 : fiche D-1263-10). Fiche : `stories/STORY-1263.md`.
 - **2026-12-19, STORY-1264 (lot 10 n° 37, EPIC-285, poste 2) — `bilan-service`, module `ebnl`, annoncé AVANT le code.**
   **Six routes neuves** sous `/api/v1/dossiers/{dossierId}/ebnl` : `GET|POST /contributions-nature?exercice=` et
   `PATCH|DELETE /contributions-nature/{id}` (`{ id, exercice, date, categorie: DON_EN_NATURE | MISE_A_DISPOSITION |
@@ -1322,6 +1336,11 @@ seulement.
   des mouvements ; **Q-PO-1262-3** — `481` au non ventilé, tiers `42`/`43`/`44`/`47` hors formule (écart nommé) ;
   **Q-PO-1262-4** — un engagement soldé après la clôture compte encore ; **Q-PO-1262-5** — colonnes 2 et 3 : formules du
   guide, non confirmées par le JO.
+- **❓ 2026-12-19 — STORY-1263 : suivi par bailleur SYCEBNL (poste 2).** **Choix par défaut appliqués** (fiche `stories/STORY-1263.md`) :
+  **Q-PO-1263-1** — convention : suffixe de 1 à 4 chiffres sans séparateur, ambiguïté levée par le suffixe déclaré puis la racine la plus longue,
+  **à valider par un expert-comptable** (défaut : cela) ; **Q-PO-1263-2** — codes `FA`, `FB`, puis `B3`… ; **Q-PO-1263-3** — un suffixe qui compose un
+  compte du plan est lu comme ce compte ; **Q-PO-1263-4** — trésorerie d'un bailleur = ses comptes de trésorerie suffixés ; **Q-PO-1263-5** — bailleur et
+  donateur du registre restent deux objets ; **Q-PO-1263-6** — exports PDF/Excel par bailleur non faits ici (FE-189).
 - **❓ 2026-12-19 — STORY-1264 : contributions volontaires en nature SYCEBNL (poste 2).** **Choix par défaut appliqués**
   (fiche `stories/STORY-1264.md`) : **Q-PO-1264-1** — SMIG lu au paquet fiscal `entreprise/TG/{année de l'exercice}`
   avec le jeton du membre, jamais l'année la plus récente (défaut : cela) ; **Q-PO-1264-2** — méthodes `SMIG_HORAIRE`,
