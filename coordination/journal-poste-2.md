@@ -26,7 +26,7 @@
 | 16 | STORY-1286 modèle de base 2027.1 à variantes (lot 4) | C | `prospera-cabinet-service` (module `missions`, après 1285) | **code** (18/12) : à intégrer par le poste 1 (après #15, #16) | cabinet #17 |
 | 17 | STORY-1273 score de santé du dossier (lot 4) | B | `prospera-ia-service` (module propre `sante-dossier`) | **code** (18/12) : à intégrer par le poste 1 | ia #19 |
 | 18 | STORY-1251 contrôle de balance qui explique (lot 5, lot 9 du plan) | B | `prospera-ia-service` (module propre `controle-balance`) | **code** (19/12) : à intégrer par le poste 1 (après 1248) | ia #20 |
-| 19 | STORY-1250 rattachement d'un compte inconnu, écart annoncé / recalculé (lot 5, lot 9 du plan) | B | `prospera-ia-service` | suivante (19/12) | — |
+| 19 | STORY-1250 rattachement d'un compte inconnu, écart annoncé / recalculé (lot 5, lot 9 du plan) | B | `prospera-ia-service` | en cours (19/12) | — |
 | 20 | STORY-1252 trésorerie à 13 semaines et dossiers fragiles (lot 5, lot 9 du plan) | B | `prospera-ia-service` | réservée (19/12), codée dans l'ordre du lot 5 | — |
 | 21 | STORY-1253 impact d'une mesure sur le portefeuille, courrier prêt (lot 5, lot 9 du plan) | B | `prospera-ia-service` | réservée (19/12), codée dans l'ordre du lot 5 | — |
 | 22 | STORY-1264 SYCEBNL : contributions volontaires en nature (classe 9) (lot 5, lot 10 du plan) | C | `bilan-service` | réservée (19/12), codée dans l'ordre du lot 5 | — |
