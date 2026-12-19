@@ -238,6 +238,7 @@
     "RAPPORT_ILLISIBLE": "Le rapport de contrôles n'a pas la forme servie par balance-service : rien n'est expliqué.",
     "RAPPORT_INCOHERENT": "Les totaux du rapport ne correspondent pas à ses contrôles : rien n'est expliqué sur un rapport qui se contredit.",
     "AUCUN_CONTROLE": "Le rapport ne porte aucun contrôle : rien n'est expliqué.",
-    "AUCUN_ECART": "Tous les contrôles servis sont conformes : il n'y a rien à expliquer."
+    "AUCUN_ECART": "Tous les contrôles servis sont conformes : il n'y a rien à expliquer.",
+    "AUCUN_CODE_CONNU": "Les contrôles en écart ne sont pas connus du fichier d'explications : rien n'est expliqué sans inventer."
   }
 }

@@ -73,7 +73,7 @@ bloque rien**.
   "controle-balance", ref: "<balance.id>:<code>", extrait }` par constat ; `confiance` : 1 si aucun contrôle n'est « non
   expliqué », 0,7 sinon.
 - **Sans explication** : la règle rend `rienAProposer("<CODE> : <raison>")`, donc l'état `RIEN_A_PROPOSER` avec `motif` (codes :
-  `ENTREE_HORS_LISTE`, `RAPPORT_ILLISIBLE`, `RAPPORT_INCOHERENT`, `AUCUN_CONTROLE`, `AUCUN_ECART`).
+  `ENTREE_HORS_LISTE`, `RAPPORT_ILLISIBLE`, `RAPPORT_INCOHERENT`, `AUCUN_CONTROLE`, `AUCUN_ECART`, `AUCUN_CODE_CONNU` : des écarts dont aucun code n'est connu du fichier).
 - **Pour A (FE-181, écran des contrôles de balance)** : afficher `constats[]` dans l'ordre servi, chacun avec sa gravité
   (`graviteLibelle`), `pourquoi`, `constat`, `action` et sa source ; `empecheLeDepot` dit seulement que `balance-service`
   retient la validation ; pour `RIEN_A_PROPOSER` + `AUCUN_ECART`, dire « tous les contrôles sont conformes ». **Aucun geste
