@@ -31,7 +31,7 @@
 | 21 | STORY-1253 impact d'une mesure sur le portefeuille, courrier prêt (lot 5, lot 9 du plan) | B | `prospera-ia-service` (empilée sur #22) | **code** (19/12) : à intégrer par le poste 1 (après #22) | ia #23 |
 | 22 | STORY-1264 SYCEBNL : contributions volontaires en nature (classe 9) (lot 5, lot 10 du plan) | C | `bilan-service` (module `ebnl`, empilée sur 1262) | **code** (19/12) : à intégrer par le poste 1 (après #231) | bilan #236 |
 | 23 | STORY-1271 lecture d'une pièce que l'OCR ne lit pas (modèle de vision) (lot 5, lot 10 du plan) | B | `prospera-ia-service` (module propre `lecture-piece`) | **code** (19/12) : à intégrer par le poste 1 (après 1248) | ia #24 |
-| 24 | STORY-1207 lecture d'une pièce par le modèle quand l'OCR échoue (lot 5, lot 10 du plan) | D | `prospera-document-service` | suivante (19/12) : codée juste après 1271 | — |
+| 24 | STORY-1207 lecture d'une pièce par le modèle quand l'OCR échoue (lot 5, lot 10 du plan) | D | `prospera-document-service` | en cours (19/12) | — |
 | 25 | STORY-1272 rédaction sourcée : lettre de mission, courrier, note à l'OTR, relance (lot 5, lot 10 du plan) | B | `prospera-ia-service` | en cours (19/12) | — |
 | 26 | STORY-1263 SYCEBNL : suivi par bailleur (lot 5, lot 10 du plan) | C | `balance-service, bilan-service` | réservée (19/12), codée dans l'ordre du lot 5 | — |
 
