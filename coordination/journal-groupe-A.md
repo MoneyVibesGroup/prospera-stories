@@ -1437,6 +1437,17 @@ Aucune modification du paquet : il faut l'article du CGI ou de la loi cité mot 
 - Piège : le cliché `dossier` du front n'a pas STORY-1231 (EBNL) ; `gen:api -- --copier` l'emporterait et casserait `tsc`.
   Copier seulement ce que la story ajoute ; l'adoption de 1231 au front revient à C.
 
+## FE-098 é2 — ventilation automatique du 681 sur les 28 (19/12/2026)
+- balance-service #209 (dev `db5eedf`), puis front #101 (`149bfe7 → b8f90b0`) ; contrat au « ⚠ Contrats » (stories #1443, #1449) ; prototype #1448 (`3cdb9f2`), maquette validée par Claude (groupe A) par délégation de l'utilisateur, le 15/12/2026.
+- Mutations 18/18 (backend) et 15/15 (front) rouges ; gate neuf `plan-ventilation` ; passe unique 25 fichiers, 33/33 tests verts sur pile neuve (passe 6, du 18/12 20:58 au 19/12 01:52 ; le lot 6 rejoué à part pour un rouge d'infrastructure : outillage du poste effacé).
+- Correctif FE-118 pris en route (front #99, `352280b`) : `getByLabel('Régime fiscal', { exact: true })` dans `dossier-axes-dates` et `dossier-journal`.
+- **Gates périmés par balance `c0bd25a` (ECARTS-LOT9, FE-118 é2 : l'année 1 est l'exercice de l'agrément), corrigés dans la story** : front **#108** (dev `1f80768`), `impot-a-payer` et `regime-derogatoire` passent à la 4e année (agréments 2023, exercice 2026) et la fin d'exonération au 31/12/2032 ; valeurs recalculées avec `debutExerciceDeLAgrement`, `calculerAnneeExploitation`, `daterPaliers`, `finExoneration` ; 5/5 sur pile neuve. ⚠ À retenir : un changement de règle de backend doit mettre à jour les gates du front qui l'exercent dans la même livraison.
+- Piège : des chaînes de gates en double sous la même marque de verrou se croient toutes titulaires (`grep ^MARQUE`) et jouent en même temps sur `grp-a` : rouges croisés. Un `TaskStop` ne tue pas les enfants bash : vérifier `ps` et tuer l'arbre.
+- Piège : la borne de Git Bash peut ne tuer que l'enveloppe `npx` ; Playwright finit seul. Juger un lot sur « Running N tests », `[N/N]`, le résumé et `.last-run.json`, pas sur le code 124.
+- Piège : `NODE_OPTIONS=--require /c/...` casse `npx` (« Could not determine Node.js install directory ») : chemin en `C:/...`.
+- Piège : l'outillage des gates (`scratchpad/gate/outillage` : `classeur-synth.xlsx`, `gabarit.xlsx`, paquets, deux PDF) a été en partie effacé pendant une passe (19/12, 00:04) ; `rejet` rouge en ENOENT. Le restaurer depuis `prospera-recette` `origin/passation-groupe-a`, `passation/groupe-A/outillage`, et rejouer le lot.
+- Hors story, signalé à f3 : clichés OpenAPI auth et bilan du front dérivés de dev (`--verifier-services`), pris par B (auth) et C (bilan).
+
 ## Procédures
 
 ### Publier le paquet fiscal Togo 2026 au catalogue, à la mise en service (geste d'administration)
