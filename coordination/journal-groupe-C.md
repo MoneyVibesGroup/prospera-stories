@@ -32,7 +32,7 @@
   `CUMULS_A_COMPLETER` et `N1_ROUVERTE`, bilan-service #233 (`dev` `7c1a31d`). La réserve de Q1 est notée dans
   STORY-1262, et FE-180 est complétée (« ⚠ Contrats »). **Correctif du 18/12 (FE-180)** : la reprise ne saisit que
   les lignes de flux de détail, les totaux se calculent, et le gel n'exige plus de total (bilan-service #235, `dev` `30fe7d8` ; « ⚠ Contrats »).
-- 🖥 **STORY-1285 — code : cabinet PR #16** (base `MNV-1240`, empilée sur #15, à intégrer par le poste 1 après #15) : la lettre
+- 🖥 **STORY-1285 — code : cabinet PR #16** (base `dev` depuis le 19/12 : #15 fusionnée, `dev` `e60e584` ; à rebaser) : la lettre
   adaptée pour un client, `prospera-cabinet-service` (module `missions`). Prouvé sans Docker : lint, `tsc`, build, 46 suites /
   581 tests verts, 9 mutations rouges. **Reste à prouver sur le poste 1** : `docker compose up` (câblage Nest), e2e MongoDB
   (non écrit), tests chargeant Kafka, OpenAPI à l'exécution ; `typeEntite` des dossiers déjà projetés au prochain
@@ -67,14 +67,12 @@
   régénéré. **Reste à prouver ici** : `docker compose up` du service ; e2e sur vrai MongoDB (cas visa écrit, non lancé) ;
   `openapi.json` à régénérer après rebase sur 1234 et `a-ecarts-lot9` ; tests du binding Kafka. → C : FE-155 (P3) peut
   lire `visa` sur `GET …/dossier` (`niveau`, `accuses`, `caduc`, `visePar`).
-- 🖥 STORY-1240 — **code** : cabinet PR #15 (`[poste 2]`, base `dev`, SHA `a76400b4`, **non fusionnée**), à intégrer par le poste 1.
-  Les sept missions clés en main (lecture, adoption qui crée les prestations marquées `cleEnMain`) et le compteur
-  « honoraires facturés grâce à Prospera » (HT facturé du mois, net d'avoirs ; il LIT, rien d'automatique) ; prix conseillé
-  **vide** (D-L9-5) ; manifeste `missions` 0.8.0. Prouvé sans Docker : lint, tsc, build, 43 suites / 527 tests, mutations
-  9/9. **Reste à prouver ici** : `docker compose up` du service, l'e2e MongoDB réel (`test/cles-en-main.e2e-spec.ts`, écrit
-  non joué), l'OpenAPI. **→ B** : recopie de `missions` 0.8.0. **→ A/C** : FE-144 (P5) lit
-  `GET /api/v1/cabinet/catalogue/missions-cles-en-main`, `POST …/{code}/adoption`, `GET /api/v1/cabinet/facturation/honoraires-prospera`.
-  Fiche `stories/STORY-1240.md` (« Livraison (poste 2) »). Suivi : `coordination/journal-poste-2.md`.
+- **STORY-1240 (lot 9 n° 18, 5 pts, P5) — DONE le 19/12** : les sept missions clés en main et le compteur « honoraires
+  facturés grâce à Prospera », codés par le poste 2, **intégrés par le poste 1** : cabinet #15 → `dev` `e60e584`. e2e
+  MongoDB réel 74/74, `docker compose up`, `gate-1240` 31/31 (garde réelle du module, compteur par l'API, OpenAPI 3/3).
+  Corrigé à l'intégration : une facture annulée (émise puis soldée par avoir) compte et son avoir la retire (le
+  compteur retirait deux fois) ; refus de validation 400 (la fiche disait 422). Forme des contrats inchangée. **→ B**
+  ouverte : recopie de `missions` 0.8.0. **→ A/C** : FE-144 (P5) lit les trois routes. Fiche `stories/STORY-1240.md` (done).
 - **STORY-1169 (lot 9 n° 21, 8 pts) — DONE le 19/12** : la DRC CNSS, codée par le poste 2, **intégrée par le poste 1** :
   paie #6 → `dev` `4ff8690`. e2e MongoDB réel 22/22, `docker compose up`, `gate-1169` 20/20 (OpenAPI 4/4 ; fichier conforme
   au guide public de la CNSS v1.0 : 15 libellés, formatage, codes). Corrigé à l'intégration : les valeurs de départ 2026.2
@@ -435,6 +433,10 @@ seulement.
 ## Demandes aux autres groupes
 
 - **→ D (2026-12-17, STORY-1289) : jumelle dossier-service numérotée.** `stories/STORY-1289.md` (ready-for-dev, EPIC-281, 3 pts, lot 10) ; STORY-1288 y renvoie. Contrat repris tel quel : `document.lecture.validee@1`, un par pièce lue, clé `lectureId`, outbox, idempotent, jamais bloquant ; aucun contrat publié par C. Le `contrat/champs-lus.json` (v1) doit rester la seule liste de noms : la table de correspondance de dossier-service est testée contre une copie. — ouverte
+- **→ B (2026-12-16, STORY-1240, poste 2) : recopier le manifeste `missions` 0.8.0 au catalogue** (deux lectures neuves
+  dans `routesLectureSeule` : `GET …/catalogue/missions-cles-en-main` et `GET …/facturation/honoraires-prospera` ; aucun
+  droit, aucun fait). — ouverte (confirmée le 19/12 : 1240 fusionnée, cabinet `dev` `e60e584`, manifeste 0.8.0 inchangé
+  à l'intégration)
 - **→ B (2026-12-16, STORY-1169, poste 2) : recopier le manifeste `paie` 0.4.0 au catalogue** (deux routes de lecture
   neuves : `GET …/periodes/{periode}/declaration-cnss` et `…/declaration-cnss/fichier` ; aucun droit, aucun fait neuf),
   regroupée avec la recopie de la 0.3.0 (STORY-1170) si elle est encore ouverte. — ✅ servie par B (catalogue #152, `3211262`, 19/12) (confirmée le 19/12 : 1169
