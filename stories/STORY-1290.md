@@ -1,6 +1,7 @@
 # STORY-1290 : envoyer en validation avec une fiche de décision préparée ; tolérances affichées au signataire, renvoi motivé
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-19 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-19 **avant le code** ; code rendu le 2026-12-19 : sinistres PR **#34**
+(`MNV-1290`, tête `459ba43`, base `dev`), non fusionnée, à intégrer par le poste 1.
 
 **Complexité :** moyenne (une fiche pure et datée, un branchement dans la seule route qui écrit le statut, une lecture, deux paramètres)
 
@@ -72,3 +73,18 @@ La transition 8 (`EVALUE → EN_VALIDATION`) existe dans la table depuis 988, ma
 - FR-83 : la proposition de motif par l'IA, le blocage du clic seul, le taux de motifs identiques pour `AUD`.
 - Les comparables du matériel (FR-65), la part du tiers et le recours (EPIC recours), l'offre sous le barème au corporel (1293) : `nonDisponibles` se vide à mesure.
 - Le « reste à payer à zéro » du refus (11 → 13) : 1295, 1296.
+
+---
+
+## Livraison (poste 2)
+
+**2026-12-19** — `prospera-sinistres-service` **#34** (`MNV-1290`, tête `459ba43`, base `dev`, non fusionnée) :
+
+- `src/modules/sinistres/decision/` : `decision.ts` (pur : `composerLaFiche`, `ecartDeTolerance`, `tolerancesEnVigueur`, `fichePourLeLecteur`, `renvoiDeLaTransition`, `renvoiAMontrer`), `tolerances-2026.1.json` (empreinte `a34b1f96…` testée), `decision.spec.ts` (17), `decision.invariant.spec.ts` (2). Dossier : `validation { fiches[], renvois[] }` (Mixed, ajout seul). Service : `transitionner` compose la fiche (8) ou range le renvoi (11, 12, 13) dans l'écriture même du statut ; `decision()` lit. Route `GET …/dossiers/{id}/decision` ; ligne de file : `renvoi`. Manifeste `sinistres` : le GET en lecture seule (copie à l'octet de `manifestes/sinistres.manifest.ts`, empreinte `5e289df5…` dans `sources-des-manifestes.ts`).
+- **Prouvé sans Docker** : 17 purs, 2 d'invariant, 8 de service (dépôt mémoire), 1 e2e HTTP ; suite complète 72 suites vertes, 1277 tests (2 suites rouges : `app.module.invariant` et `app-cablage.invariant`, binding Kafka natif absent) ; e2e `dossiers.e2e-spec` 13/13 avec un stub du binding Kafka (hors dépôt) ; eslint des fichiers touchés, `tsc --noEmit`, `npm run build` : 0. **8 mutations**, toutes rouges sur l'assertion : seuil `>=`, corporel calculé, fraude jamais bloquante, provision non retirée au lecteur, renvoi montré partout, fiche non écrite, fiche écrasée, renvoi non rangé.
+- **Écart au PRD, nommé** : FR-77 « proposition de motif par l'IA » et le taux de motifs identiques (D-1290-9) ne sont pas codés ici ; le reste à payer d'un refus (11 → 13) est un constat zéro (D-1290-11).
+
+**Reste à prouver sur le poste 1**
+- `docker compose up` du service ; les suites de câblage (`app.module.invariant`, `app-cablage.invariant`, Kafka) ; le banc MongoDB réel de `dossiers.service.spec` (`MONGODB_URI_TEST`) : la fiche et les renvois passent par `validation` (Mixed) ; l'e2e sans stub.
+- **Recopier le manifeste `sinistres` depuis le SHA fusionné** de la PR de docs de 1290 : `sources-des-manifestes.ts` vise `8a128ba1` (SHA de la branche `docs-1290` avant fusion en « Rebase and merge », qui le réécrit) ; l'empreinte `5e289df5…` reste la bonne.
+- Rebase de la PR sur `origin/dev`, puis les PR empilées 1291 → 1299.

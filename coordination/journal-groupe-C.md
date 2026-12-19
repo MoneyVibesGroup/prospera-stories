@@ -4,6 +4,12 @@
 
 ## État
 
+- 🖥 STORY-1290 — **code** : sinistres PR #34 (`MNV-1290`, tête `459ba43`, base `dev`), non fusionnée, à intégrer par le
+  poste 1 (en tête de la pile 1290 → 1299). Envoi en validation avec une fiche de décision figée (points forts et vigilances
+  sourcés, tolérances 10 % / 25 % datées, aucun pourcentage au corporel, fraude seule bloquante) et renvoi motivé (11, 12, 13)
+  montré dans la file ; `GET …/dossiers/{id}/decision`. **Reste à prouver sur le poste 1** : `docker compose up`, suites de
+  câblage et Kafka (binding natif absent ici), banc MongoDB réel, e2e sans stub, recopie du manifeste `sinistres` depuis le
+  SHA fusionné de la PR de docs, rebase. Fiche : `stories/STORY-1290.md`.
 - 🖥 **poste 2 : STORY-1290 → 1299 réservées (19/12), codées dans l'ordre du dossier** (lot 6 du poste 2, décision de
   l'utilisateur du 19/12) : l'assurance de la décision à la clôture, `prospera-sinistres-service` (module `sinistres`),
   EPIC-209 → 211 — 1290 envoi en validation (FR-77, 80), 1291 délégation et « celui qui décide ne paie pas » (FR-78, 81),
