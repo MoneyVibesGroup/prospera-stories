@@ -1,6 +1,6 @@
 # STORY-1252 : La trésorerie à 13 semaines et les dossiers fragiles — chaque semaine reliée à ses flux, chaque raison à sa règle
 
-Status: in-progress (2026-12-19) — **poste 2** (règle §1.11) ; lot 9 de B, n° 9 (`coordination/PLAN-LOT-9-2026-12-08.md`
+Status: code (2026-12-19) — **poste 2** (règle §1.11) ; lot 9 de B, n° 9 (`coordination/PLAN-LOT-9-2026-12-08.md`
 §4.2, ligne 9), reprise par le poste 2 (décision de l'utilisateur du 19/12). Sera marquée `code` (PR non fusionnée, base
 `dev`) et intégrée par le poste 1.
 
@@ -66,8 +66,9 @@ le **port unique** quand 1248 l'inscrira ; rien n'est servi avant.
     source: { type, ref } }] }`. `nature` d'une échéance : liste fermée du fichier (`FACTURE_CLIENT` encaissement ; `FACTURE_FOURNISSEUR`,
     `PAIE`, `CNSS`, `TVA`, `IMPOT`, `LOYER`, `EMPRUNT` décaissements : le sens se déduit de la nature, jamais de l'appelant).
     Les montants sont des **francs entiers** ; une semaine d'historique est un lundi **avant** `debut`.
-  - `chargesFixesMensuelles` : franc entier ou `null` ; `creancesClients` : `{ total, plusDe90Jours }` (francs entiers) ;
-    `ventes` : `{ mois (AAAA-MM), montant, montantAnneePrecedente }` (le même mois, un an avant).
+  - `chargesFixesMensuelles` : franc entier ou `null` ; `creancesClients` : `{ total, plusDe90Jours, source }` (francs entiers) ;
+    `ventes` : `{ mois (AAAA-MM), montant, montantAnneePrecedente, source }` (le même mois, un an avant) ; la `source`
+    `{ type, ref }` est exigée (chaque raison cite la donnée qui l'a déclenchée).
   - **Toute clé de plus** (à la demande, au dossier, à un bloc, à une ligne), en particulier **un critère** (`criteres`, `verdict`,
     `seuil`), ⇒ **aucune prévision**, motif `ENTREE_HORS_LISTE`. Une valeur hors règle (date qui n'est pas un lundi, montant non
     entier ou négatif, nature inconnue, `id` en double, `plusDe90Jours` > `total`…) ⇒ `ENTREE_ILLISIBLE`, avec le dossier et le champ.
@@ -216,3 +217,11 @@ honoraires ; tout blocage, refus ou écriture.
 La PR de code est sur `dev`, en `code`, **non fusionnée** : à rebaser sur `dev` après 1248 (garde `IA_NOT_ENTITLED`). Le module est inerte tant que
 le catalogue ne l'inscrit pas. `ia.module.ts` reçoit `imports: [ModuleTresorerie]` : conflit trivial possible avec les PR #13, #19, #20 et #21,
 même ligne.
+
+## Livraison (poste 2, 19/12)
+
+- **PR** : prospera-ia-service **#22** (`MNV-1252`, tête `e2ca2b3`, base `dev`, **non fusionnée**, à fusionner après 1248). Fiche, fichier daté et annonce : stories #1607 et #1609.
+- **Prouvé sans Docker** : eslint 0, tsc 0, build (fichier dans `dist/vendor/tresorerie/`), jest complet 23 suites passées / 2 sautées, 432 verts / 74 sautés (51 de 1252), balayage 52/52 ; **mutations 57/57 tuées** sur l'assertion (semaine reliée à ses flux et sources, moyenne arrondie, douze semaines, échéance hors fenêtre, sens par la nature, plus bas, zéro non « sous zéro », seuils T-02/T-03/C-05/S-01 aux limites, pourcentage arrondi vers le bas, « sain par défaut », tri, entrées fermées, liste fermée des critères, donnée manquante non évaluée, SFD hors champ, confiance, portée, fiche engageante, empreinte, chiffre dans le fichier) ; la capacité passe par le port (proposition conforme, `RIEN_A_PROPOSER` avec motif, champ non déclaré refusé, isolation par organisation).
+- **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `ModuleTresorerie`), `test/mongo`, `test/pile`, suites Kafka (Node 24), lecture réelle des relevés, échéances, créances et ventes par la passerelle de l'écran, inscription de `ficheTresorerie13Semaines(service)` et ligne `cabinet/tresorerie-13-semaines@1` (module `comptabilite`) au pack cabinet après 1248, clause C11 du manifeste `comptabilite` (C), rebase sur `dev`.
+- **Écarts** : la `source` des créances et des ventes est exigée (ajout à l'entrée annoncée) ; le fichier daté a dû écrire « treize semaines » en lettres dans la phrase hors champ (le chargeur refuse un chiffre dans un texte, #1609) ; seuils amorcés, à relire (Q-PO-1252-1) ; `npm ci` sur ce poste : `--ignore-scripts` (la compilation native de Kafka échoue sous Node 25).
+- **→ A (FE-182)** : voir « Pour A » ; types générés depuis l'OpenAPI du port. **→ 1253** : voir « Ce que 1253 doit savoir ».

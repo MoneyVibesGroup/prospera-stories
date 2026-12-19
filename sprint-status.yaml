@@ -592,7 +592,7 @@ reserved_ranges:
       eslint 0, tsc 0, build OK, balayage 52/52, jest 427 verts / 74 sautés (46 de 1250), mutations 45/45 rouges. Reste au poste 1 : docker compose up,
       test/mongo, test/pile, Kafka ; inscription au pack cabinet (balance/rattachement@1 et balance/rattachement-recalcule@1, module balance) et clause C11 (C) ; rebase après 1248.
   - range: "STORY-1252"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe B, lot 9 n° 9 (EPIC-251, 8 pts, P6) — trésorerie à 13 semaines et dossiers fragiles ; prospera-ia-service"
     source_doc: "prospera-stories/stories/STORY-1252.md"
     reserved_on: "2026-12-19"
@@ -601,6 +601,9 @@ reserved_ranges:
       par le poste 2, codée sans Docker, rendue en `code` (PR non fusionnée) pour intégration par le groupe B sur
       le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite le 2026-12-19 (stories/STORY-1252.md), contrat annoncé
       dans « ⚠ Contrats » de B, fichier daté referentiels/tresorerie-13-semaines-togo.json ; code en cours.
+      CODE le 2026-12-19 : prospera-ia-service PR #22 (base dev, NON fusionnée, tête e2ca2b3), fiche et contrat #1607, fichier daté #1609 ;
+      eslint 0, tsc 0, build OK, balayage 52/52, jest 432 verts / 74 sautés (51 de 1252), mutations 57/57 rouges. Reste au poste 1 : docker compose up,
+      test/mongo, test/pile, Kafka ; inscription au pack cabinet (cabinet/tresorerie-13-semaines@1, module comptabilite) et clause C11 (C) ; rebase après 1248.
   - range: "STORY-1253"
     status: "in-progress"
     owner: "Groupe B, lot 9 n° 10 (EPIC-251, 5 pts, P6) — impact d'une mesure sur le portefeuille, courrier prêt ; prospera-ia-service"
