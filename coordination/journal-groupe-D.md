@@ -5,6 +5,7 @@
 
 ## État
 
+- 🖥 STORY-1300 — **code** (19/12) : recouvrement PR #3 (base dev, non fusionnée, tête 12c5d27), à intégrer par le poste 1 : le dossier de recouvrement par tiers, ouvert depuis les créances échues (EPIC-235), `prospera-recouvrement-service`. Prouvé : eslint, tsc, build, 127 tests neufs (434 verts, 2 suites Kafka rouges aussi sur dev), mutations 30/30. Reste au poste 1 : `docker compose up`, `test:int` sur vrai MongoDB, droit `recouvrement:creance:abandonner` (→ B). 1301 → 1305 s'empilent sur `MNV-1300`. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 **poste 2 : STORY-1300 → 1309 réservées (19/12), backend seul, codées dans l'ordre** (lot 6 du poste 2,
   groupe 2 « distributeur », décision de l'utilisateur du 19/12). Recouvrement, `prospera-recouvrement-service`
   (EPIC-235) : 1300 dossier par tiers (FR-113, 114), 1301 escalade et file du jour (FR-115), 1302 relance WhatsApp et

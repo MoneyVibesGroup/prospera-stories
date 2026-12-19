@@ -1,6 +1,7 @@
 # STORY-1300 : le dossier de recouvrement par tiers, ouvert depuis les créances échues
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-19 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-19 **avant le code** (docs #1640) ; code rendu le 2026-12-19 :
+prospera-recouvrement-service #3 (`MNV-1300`, tête `12c5d27`, base `dev`), non fusionnée, à intégrer par le poste 1.
 
 **Épic :** EPIC-235 (`epics-distributeur-2026-11-13.md`). **Dépôt :** `prospera-recouvrement-service` (module `recouvrement`, sous-dossier
 `dossiers/`). **Dépend de :** STORY-1042/1043 (socle), STORY-1053 (accès : droits, portée), STORY-965 (`paiement.creance.changed@1`, dev de
@@ -122,9 +123,10 @@ quand tout est payé, ou sur décision motivée du DAF. C'est le socle des cinq 
   `dossier:traiter` | `balance:consulter`.
 - `POST /dossiers` `{ sujetId, motif, noeudId? }` → `201` le dossier ; `409 DOSSIER_DEJA_OUVERT` (`details.dossierId`) ; `422 SUJET_SANS_CREANCE`.
   `dossier:traiter`, portée d'écriture.
-- `POST /dossiers/{id}/notes` `{ texte }` (1 à 1 000 caractères) → `201` ; `POST /dossiers/{id}/annulations` `{ rang, motif }` → `201` ;
-  `POST /dossiers/{id}/cloture` `{ motif }` → `200`. `409 DOSSIER_CLOS`, `409 ANNULATION_REFUSEE`, `409 RESTE_DU_NON_NUL` (clôture « reste nul »
-  demandée avec un reste), `403 DROIT_INSUFFISANT` (abandon sans `creance:abandonner`).
+- `POST /dossiers/{id}/notes` `{ texte }` (1 à 1 000 caractères, en-tête facultatif `Idempotency-Key`) → `201` ; `POST /dossiers/{id}/annulations`
+  `{ rang, motif }` → `201` ; `POST /dossiers/{id}/cloture` `{ motif, abandon? }` → `200`. `409 DOSSIER_CLOS`, `409 ANNULATION_REFUSEE`
+  (`details.raison`), `409 RESTE_DU_NON_NUL` (il reste un dû et `abandon` n'est pas demandé), `403 DROIT_INSUFFISANT` (abandon sans
+  `creance:abandonner`), `400 MOTIF_TROP_COURT`.
 - `POST /dossiers/balayage` → `{ examinees, ouvertes, rattachees }` (`regle:definir`, organisation du jeton seulement).
 - **Droit neuf** `recouvrement:creance:abandonner` (manifeste C7, **DAF seul** par défaut) → **demande à B (auth-service, catalogue des droits et
   rôles par défaut)** ; tant qu'il n'est pas au catalogue, personne ne peut abandonner (échec fermé).
@@ -174,3 +176,40 @@ Lint, `tsc`, build, tests unitaires (règles pures, projection, ouverture, statu
 dépôt en mémoire), **mutations rouges** sur les règles neuves. **À prouver sur le poste 1** : `docker compose up` (câblage Nest, consommateur Kafka,
 topic `paiement.creance.changed`), suite d'intégration sur vrai MongoDB (index uniques partiels, course d'ouverture, rang du journal, révision),
 e2e avec `paiement` réel, droit `recouvrement:creance:abandonner` au catalogue d'auth.
+
+## Livraison (poste 2)
+
+PR de code : **prospera-recouvrement-service #3** (`MNV-1300`, tête `12c5d27`, base `dev`), non fusionnée. PR de docs : #1640 (fiche et
+contrat), #1643 (manifeste : droit `recouvrement:creance:abandonner`, source copiée à l'octet, commit `55744a4`).
+
+- **Écarts à la fiche** : la clôture prend `abandon` (booléen) en plus du motif, pour qu'on n'abandonne jamais sans l'avoir demandé
+  (`409 RESTE_DU_NON_NUL` sinon) ; un recalcul qui constate « tout est soldé » clôt le dossier (`RESOLU`, `SYSTEME`) et la demande de clôture
+  à la main rend alors ce dossier clos sans erreur ; la Créance soldée n'écrit qu'**un** événement `CREANCE_SOLDEE` par dossier (clé
+  `SOLDEE:<creanceId>`) ; l'ouverture à la main d'un membre à portée restreinte exige `noeudId` (sinon il ne verrait pas son dossier) ;
+  le garde-fou de la portée d'écriture vide répond `403 PORTEE_INSUFFISANTE`.
+- **Fichiers communs touchés** : `config/configuration.ts` et `env.validation.ts` (`KAFKA_CREANCES_GROUP_ID`, `BALAYAGE_INTERVALLE_MS`),
+  `recouvrement.module.ts` (collections, contrôleur, service, consommateur, balayage), `module.manifest.ts` et
+  `socle/manifestes/sources-des-manifestes.ts` (nouvelle empreinte). Aucun fichier du socle d'accès modifié.
+- **Prouvé sans Docker** : `eslint --max-warnings 0` sur le dépôt, `tsc --noEmit`, `nest build` : verts. Jest : **38 suites vertes sur 40, 434
+  tests verts** ; les 2 suites rouges (`app.module.invariant`, `app-cablage.invariant`, 5 tests) chargent le binding Kafka et sont rouges
+  aussi sur `origin/dev` (« à rejouer sur le poste 1 »), comme `test/socle.e2e-spec.ts`. Suites neuves (7, **127 tests**) : règles pures,
+  lecture du fait, service (projection, ouverture, balayage, ouverture à la main, journal, annulation, clôture, portée, lectures),
+  consommateur, balayage, contrôleur par HTTP avec **les vraies gardes** (modules, droits) et le vrai `ValidationPipe`, et le **contrat du
+  dépôt** joué sur la copie en mémoire (12 cas : plus haute révision, un dossier ouvert par sujet en course, rangs et clés du journal en
+  course, candidates du balayage, portée, chiffres). **Mutations : 30 sur 30 tuées** (seuil `>=`, signe du retard, reste nul compté, non
+  échue admise, annulation ignorée, déjà annulé, pas le dernier, source `PRIME`, abandon posé en `RESOLU`, somme des Créances non dues,
+  effet de la relance, droit du DAF, abandon implicite, motif d'abandon, portée, clôture automatique, dossier abandonné rouvert, seuil
+  ignoré, sujet sans Créance, annulation concurrente, dossier déjà ouvert, auteur de la note, motif, piste, devise, périmètre, organisation
+  du fait, échéance illisible, droit de la route de clôture, clé du journal) ; trois ont d'abord survécu (résumé, motif d'ouverture,
+  route de clôture) : tests renforcés, puis tuées.
+- **Reste au poste 1** : `docker compose up` (câblage de `DossiersController`, `ConsommateurDesCreances`, `BalayageDesDossiers`, topic
+  `paiement.creance.changed`) ; `npm run test:int` sur vrai MongoDB (`test/integration/dossiers.int-spec.ts`, fourni, **non joué** : le
+  contrat du dépôt sur l'adaptateur réel, index unique partiel `ouvert: true`, courses d'ouverture et de rang) ; e2e avec la chaîne
+  complète (JWT RS256) et un `paiement` réel (un fait publié, un dossier ouvert) ; les 2 suites Kafka ; le droit
+  `recouvrement:creance:abandonner` au catalogue d'auth et au rôle DAF (→ B).
+- **Pour 1301 → 1305** : branche de base **`MNV-1300`** (PR #3). Points d'extension : `DossiersService.enregistrerUneAction(org, dossierId,
+  type, auteur, charge, cle)` (un événement au journal, statut recalculé, idempotent par `cle`) ; le registre `TYPES_D_EVENEMENT`
+  (`regles.ts`) porte déjà les effets de `RELANCE_ENVOYEE`, `PROMESSE_ENREGISTREE`, `VISITE_PLANIFIEE`, `CONTENTIEUX_DECIDE` ; le port
+  `ReglagesDeRecouvrement` (seuil d'ouverture) à brancher sur le premier palier de l'échelle (1301) ; `SUJET_PAR_SOURCE` (`types.ts`) et
+  `LIBELLE_DU_GENRE` pour le prêt de l'IMF ; `Dossier.revision` pour le fait `recouvrement.dossier.changed@1` (outbox à bâtir avec 1304) ;
+  `DepotDesDossiers` (port) + `testing/depot-en-memoire.ts` + `testing/contrat-du-depot.ts` pour tout nouvel accès aux données.
