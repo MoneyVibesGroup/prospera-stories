@@ -18,7 +18,7 @@
 | 8 | STORY-1239 NAEMA facultatif, indicateurs gardés (lot 2) | C | `balance-service`, `bilan-service` (hors modules de 1234 et de A) | **done** (19/12) : intégrée par le poste 1, dev balance `5aa06f1`, bilan `8b34b8d` | balance #215, bilan #227 |
 | 9 | STORY-1276 aide au contrôle fiscal (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248 et #5) | ia #10 |
 | 10 | STORY-1277 optimisation fiscale légale (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248, #5 et #10) | ia #11 |
-| 11 | STORY-1262 SYCEBNL : budget, engagements, tableau d'exécution budgétaire (lot 3) | C | `bilan-service` (module `ebnl`) | **code** (17/12) : à intégrer par le poste 1 | bilan #231 |
+| 11 | STORY-1262 SYCEBNL : budget, engagements, tableau d'exécution budgétaire (lot 3) | C | `bilan-service` (module `ebnl`) | **done** (19/12) : intégrée par le poste 1, dev `dcbf0e5` | bilan #231 |
 | 12 | STORY-1254 bilan en langage clair, sourcé (lot 3) | B | `prospera-ia-service` (module propre, fusion après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248) | ia #13 |
 | 13 | STORY-1281 agents sous mandat (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`) | **code** (17/12) : à intégrer par le poste 1 | ia #16 |
 | 14 | STORY-1282 automatisations planifiées (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`, après 1281) | **code** (17/12) : à intégrer par le poste 1 (après #16) | ia #18 |
@@ -84,7 +84,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 4 | STORY-1239 NAEMA facultatif, indicateurs gardés | balance #215 + bilan #227 | aucun ; `openapi.json` à régénérer | ✅ fusionnée le 19/12, dev balance `5aa06f1`, bilan `8b34b8d` |
 | 5 | STORY-1243 statut du paquet fiscal | fiscal #110 | rebase sur 1236 si elle est fusionnée avant | ✅ fusionnée le 19/12, dev `33edba8` |
 | 6 | STORY-1284 un paquet par loi de finances | fiscal #111 | #110 fusionnée (rebase sur `dev`) ; → B : publication des six paquets | ✅ fusionnée le 19/12, dev `969473f` |
-| 7 | STORY-1262 budget SYCEBNL | bilan #231 | aucun ; `openapi.json` à régénérer ; conflit probable avec #227 sur `instance-c13/plan-d-*.ts` | |
+| 7 | STORY-1262 budget SYCEBNL | bilan #231 | aucun ; `openapi.json` à régénérer ; conflit probable avec #227 sur `instance-c13/plan-d-*.ts` | ✅ fusionnée le 19/12, dev `dcbf0e5` (#236 reciblée sur `dev`) |
 | 8 | STORY-1285 lettre adaptée | cabinet #16 | (#15 si empilée) : #15 fusionnée d'abord, #16 rebasée sur `dev` ; → B : recopie `missions` 0.9.0 | |
 | 9 | STORY-1286 modèle de base 2027.1 à variantes | cabinet #17 | #15 puis #16 fusionnées, #17 rebasée sur `dev` ; → B : recopie `missions` 0.10.0 ; ⚠ Q-PO-1286-7 avant la publication de la 2027.1 | |
 | 10 | STORY-1264 contributions en nature SYCEBNL (classe 9) | bilan #236 | #231 fusionnée (#236 rebasée sur `dev`) ; `openapi.json` à régénérer ; e2e Mongo et lecture réelle du paquet fiscal | |

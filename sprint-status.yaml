@@ -667,7 +667,7 @@ reserved_ranges:
       NON fusionnées, à intégrer par le groupe C sur le poste 1 (bilan après #231 et #236 : rebase sur dev, régénération
       d'openapi.json, e2e vrai MongoDB, docker compose up, suites Kafka). Fiche : stories/STORY-1263.md.
   - range: "STORY-1262"
-    status: "code"
+    status: "done"
     owner: "Groupe C, lot 10 n° 35 (EPIC-284, 8 pts) — SYCEBNL : budget par projet et par ligne, engagements, tableau d'exécution budgétaire ; bilan-service, module ebnl (D-L9-4) ; après 1234 ✅"
     source_doc: "prospera-stories/stories/STORY-1262.md"
     reserved_on: "2026-12-08"
@@ -679,6 +679,14 @@ reserved_ranges:
       collections aux plans C13 ; LiasseDto inchangée. Prouvé : tsc, eslint, build, 99 tests ebnl verts, mutations 17/17,
       suite complète 15 522 verts (14 suites rouges : binding Kafka absent et CRLF, sans lien). Reste au poste 1 : docker
       compose up, e2e vrai MongoDB, e2e instance-c13 et portée, openapi.json après rebase, conflit probable avec bilan #227.
+      Fait le 2026-12-19 : intégrée par C sur le poste 1 : prospera-bilan-service PR #231 fusionnée → dev `dcbf0e5` (rebase
+      sur dev 8b34b8d). Conflits : plans C13 (les deux côtés), contrôleurs gardés 45/39 et 39/27 après 1239 ; openapi.json
+      régénéré (+1032, additif). Corrigé à la source : réserve de Fable sur Q-PO-1237-1 — valider refuse sur figeable.ok
+      (AUCUN_BUDGET, DECAISSEMENTS_NON_RATTACHES), tableau d'exécution scellé dans la liasse figée et joint à l'export, par
+      PortExecutionBudgetaire (sans importer EbnlModule ; LiasseDto inchangée ; « ⚠ Contrats », docs #1637). Preuves :
+      unitaires 448/448 suites, 15 958 verts, e2e 54/54, 4 141/4 141, MongoDB réel 7 suites 35/35 (budget-ebnl 5/5), docker
+      compose up, gate-1262 24/24, mutations 6/6. → A (FE-189, porté par C) : lire l'exécution à la route, mener au budget
+      quand le gel refuse AUCUN_BUDGET. #236 (1264) reciblée sur dev.
   - range: "STORY-1245 → STORY-1256"
     status: "RÉSERVÉ"
     owner: "Groupe B, lot 9 (après la fin du moteur) — l'IA du cabinet, commune avec l'assurance, en N0 : 1245 socle prospera-ia-service, 1246 contrat de proposition et registre, 1247 garde-fous, 1248 catalogue et pack cabinet, 1249 ancrage légal (099), 1250 rattachement de comptes (100), 1251 contrôle de balance, 1252 trésorerie à 13 semaines, 1253 impact d'une mesure, 1254 bilan en langage clair, 1255 finalité repères sectoriels et recette, 1256 Copilot (si la marge le permet)"
