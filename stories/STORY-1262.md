@@ -1,7 +1,9 @@
 # STORY-1262 : SYCEBNL, budget par projet et par ligne, engagements, tableau d'exécution budgétaire
 
-Status: code (poste 2) — fiche écrite le 2026-12-17 **avant le code** (docs #1535) ; code rendu le 2026-12-17 :
-bilan-service #231 (`MNV-1262`, tête `741c189`), non fusionnée, à intégrer par le poste 1.
+Status: done — 2026-12-19 (fiche écrite le 2026-12-17 **avant le code**, docs #1535 ; codée par le poste 2,
+`REGLES-DES-GROUPES.md` §1.11 ; intégrée par le poste 1 : bilan-service #231 → `dev` `dcbf0e5`). La réserve de Fable sur
+Q-PO-1237-1 est appliquée ici (voir « Livraison (poste 1) ») : `valider` refuse sur `figeable.ok`, et le tableau est scellé
+dans la liasse figée et joint à l'export.
 
 **Épic :** EPIC-284 (`epics-sycebnl-2026-12-09.md`). **Points :** 8. **Lot :** 10 (plan §5.3, n° 35, prise en avance).
 **Dépôt :** `bilan-service` seul, module `ebnl` (D-L9-4). **Dépend de :** STORY-1234 (projets de développement ; bilan-service
@@ -193,6 +195,47 @@ Fable a confirmé Q-PO-1237-1 (un seul geste de gel), avec une réserve pour 126
 - le tableau d'exécution budgétaire est joint à l'export figé, par un port, sans importer `EbnlModule` dans `BilanModule`.
 
 1237 (bilan #230) ne pose ni l'un ni l'autre. Source : la fiche STORY-1237, section « Arbitrages de Fable (17/12) ».
+
+## Livraison (poste 1, intégration du 19/12/2026)
+
+**bilan-service #231 fusionnée** (rebase) → `dev` `dcbf0e5` ; titre sans `[poste 2]` ; commentaire « Preuves locales (sans CI
+GitHub) » sur la PR. Rebase sur `dev` `8b34b8d` (1237 et ses correctifs #233/#235, la 2.7, 1241, 1239) en
+`git -c core.autocrlf=false`.
+
+- **Conflits résolus à la source** : plans C13 d'effacement (`indicateurs_gardes` de 1239 et les deux collections du budget :
+  les deux côtés) ; **comptes de contrôleurs gardés** (leçon de 1239) : `BudgetController` arrive après
+  `IndicateursGardesController`, donc **45ᵉ contrôleur, 39ᵉ niché** à `dossier-scope.invariant` et **39 contrôleurs, 27 hors
+  consolidation** à l'e2e `bilan-dossier-portee-collaborateur` (au lieu de 44/38 et 38/26 de la PR). `openapi.json` pris de
+  `dev` puis régénéré : +1032 lignes, les six routes, aucun retrait.
+- **Réserve de Fable sur Q-PO-1237-1 appliquée (corrigé à la source dans #231)** : port `PortExecutionBudgetaire`
+  (`src/modules/bilan/jeu-etats/execution-budgetaire/`), fourni et exporté par `BilanModule`, sans dépendance ;
+  `ExecutionBudgetaireService` y branche sa source au démarrage (`onModuleInit`) — `BilanModule` n'importe pas `EbnlModule`.
+  `valider` lit le tableau au gel sur les soldes **du jeu** (famille du paquet scellé `etatsEbnl`, fin de l'exercice du jeu)
+  et refuse en `422 LIASSE_NON_VALIDABLE` quand `figeable.ok` est faux (`AUCUN_BUDGET : note 24, …`,
+  `DECAISSEMENTS_NON_RATTACHES : note 24|35, … (comptes …)`, Q-PO-189-2) ; sinon le tableau est rangé dans la liasse figée
+  (`LiasseProduite.executionBudgetaire`, couvert par l'empreinte ; **hors `LiasseDto`**, Q-PO-1262-1 tient) et l'export figé
+  l'imprime (métadonnée « Tableau d'exécution budgétaire », section colonnes 1 → 6 + « Fournisseurs, non ventilé » + total,
+  contrôle face aux emplois). Port non branché (module `bilan` seul) ou liasse hors SYCEBNL : le gel d'avant. Annoncé au
+  « ⚠ Contrats » du journal de C avant la fusion (docs #1637). « Ce que 1237 doit savoir » ci-dessous est donc servi ici.
+- **Q-PO-189-4 (Fable) vérifiée dans le code** : `40` (hors `409`), `481` et `409` vont à `totaux.fournisseursNonVentiles`
+  (décaissement = dette N-1 − N + avances N − N-1 ; engagement = dette N), jamais sur une ligne ; un engagement soldé
+  (`soldeLe` ≤ fin d'exercice) sort de la colonne 3. Q8 de Fable (1264) n'est pas traitée ici.
+- **Preuves (SHA `8989678` ; `6551c43` = même code, seul le scénario `.mjs` du gate change)**, Node 24, binaire Kafka natif
+  chargé sur le poste : lint 0, `tsc` 0, build 0 ; **unitaires 448/448 suites, 15 958 verts, 6 sautés** (dont
+  `dossier-scope.invariant` sur un arbre en LF, `app-cablage`, `bilan.module.*`, `read-models.module.graphe`) ; **e2e 54/54 suites, 4 141/4 141**
+  (dont `instance-c13`, onze objets, et `portee-collaborateur`) ; **MongoDB réel** (`mongo:7`, sous verrou) : 7 suites, 35/35,
+  dont `test/mongo/budget-ebnl.mongo-spec.ts` 5/5 (index, dix saisies simultanées → versions continues, perdantes en `409
+  BUDGET_CONCURRENT`, E11000 en base, isolation par dossier et organisation) ; **`docker compose up`** (pile `grp-c-1262`,
+  image de production, jeu de répliques, Kafka) : Nest démarré, 0 erreur de dépendance, **`gate-1262` 24/24** (OpenAPI servie,
+  hors EBNL, versions et auteur, refus nommés, course de cinq saisies, engagements soldés, isolation, index en base).
+  Tests neufs : gel (5), export (1), source au gel (3), graphe d'injection réel d'`EbnlModule` (4) ; **mutations 6/6 rouges**
+  (refus retiré, tableau non scellé, famille inversée, source jamais branchée, export sans tableau, garde hors SYCEBNL).
+- **Défauts trouvés** : la réserve de Fable absente de la PR (corrigée ci-dessus) ; les comptes de contrôleurs de la PR
+  périmés après 1239 (corrigés) ; aucun autre. Défaut de moteur connu, non traité ici : un poste présent en N-1 mais absent de
+  la balance N perd son comparatif au TFT.
+- **Reste** : FE-189 (écran de C, lot 10) lit `GET …/ebnl/execution-budgetaire` et mène au budget quand le gel refuse
+  `AUCUN_BUDGET`. STORY-1264 (bilan #236) était empilée sur `MNV-1262` : reciblée sur `dev` le 19/12 avant la suppression de la
+  branche, à rebaser par `git rebase --onto origin/dev 741c189` à son intégration. L'expert qui valide le paquet relit Q-PO-1262-2 et Q-PO-1262-3.
 
 ## Livraison (poste 2, 2026-12-17)
 

@@ -18,7 +18,7 @@
   **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `BailleursController`, `ParBailleurService`), e2e sur vrai
   MongoDB (index de `ebnl_bailleurs`, isolation), e2e mis à jour (`instance-c13` 14 objets, portée : 40 contrôleurs), `openapi.json`
   à régénérer après rebase, suites Kafka. Fiche : `stories/STORY-1263.md`. Suivi : `coordination/journal-poste-2.md`.
-- 🖥 STORY-1264 — **code** : bilan PR #236 (`MNV-1264`, tête `b99d5f9`, base `MNV-1262`, non fusionnée), à intégrer par le poste 1
+- 🖥 STORY-1264 — **code** : bilan PR #236 (`MNV-1264`, tête `b99d5f9`, base `dev` depuis le 19/12 — reciblée à la fusion de #231, à rebaser `--onto origin/dev 741c189` —, non fusionnée), à intégrer par le poste 1
   après #231. SYCEBNL : contributions volontaires en nature (classe 9, note 1), bénévolat au SMIG du paquet fiscal,
   modifiable par dossier, `prospera-bilan-service (module ebnl)`. **Reste à prouver sur le poste 1** : `docker compose up`
   (câblage de `ContributionsController`), e2e sur vrai MongoDB (index `ebnl_parametres_par_version`, isolation), lecture réelle
@@ -51,14 +51,14 @@
   build, 52 suites / 660 tests verts, 11 mutations rouges. **Reste à prouver sur le poste 1** : `docker compose up`, e2e MongoDB (non écrit),
   OpenAPI à l'exécution. **⚠ Q-PO-1286-7 : la console ne peut pas publier la 2027.1 du plan de la note** (retire `objet` et
   `responsabilites`, obligatoires de la 2026.1) : défaut, garder ces deux clés. Suivi : `coordination/journal-poste-2.md`.
-- 🖥 STORY-1262 — **code** : bilan PR #231 (`MNV-1262`, tête `741c189`, base `dev`, non fusionnée), à intégrer par le poste 1.
-  SYCEBNL : budget par exercice et par ligne (versions append-only), engagements, tableau d'exécution budgétaire,
-  `prospera-bilan-service (module ebnl)`. **Reste à prouver sur le poste 1** : `docker compose up` (câblage de
-  `BudgetController` dans `EbnlModule`), e2e sur vrai MongoDB (index `ebnl_budgets_par_version`, course de versions), les deux
-  e2e mis à jour (`instance-c13`, portée du collaborateur : 38 contrôleurs), `openapi.json` à régénérer après rebase ; conflit
-  probable avec bilan #227 sur `instance-c13/plan-d-*.ts` (garder les deux côtés). **→ C : FE-189 lit l'exécution à
-  `GET …/ebnl/execution-budgetaire?jeuEtatsId=`, pas dans la liasse** (Q-PO-1262-1) ; **1237** doit poser le refus de
-  `valider` sur `figeable.ok` (fiche, « Ce que 1237 doit savoir »). Suivi : `coordination/journal-poste-2.md`.
+- **STORY-1262 (lot 10 n° 35, EPIC-284, 8 pts) — DONE le 19/12** : budget SYCEBNL par exercice et par ligne (versions
+  append-only), engagements, tableau d'exécution budgétaire, codé par le poste 2, **intégré par le poste 1** : bilan #231 →
+  `dev` `dcbf0e5`. Conflits résolus (plans C13 ; contrôleurs gardés 45/39 et 39/27 après 1239) ; `openapi.json` régénéré
+  (+1032). **Réserve de Fable sur Q-PO-1237-1 appliquée** : `valider` refuse sur `figeable.ok` (`AUCUN_BUDGET`,
+  `DECAISSEMENTS_NON_RATTACHES`), tableau scellé dans la liasse figée et joint à l'export, par `PortExecutionBudgetaire`
+  (« ⚠ Contrats », docs #1637). Unitaires 448/448 suites, e2e 54/54, MongoDB réel 35/35, `docker compose up`, `gate-1262`
+  24/24, mutations 6/6. **→ A (FE-189, porté par C)** : l'exécution se lit à la route ; le refus `AUCUN_BUDGET` mène au
+  budget. bilan #236 (1264) reciblée sur `dev` (à rebaser `--onto origin/dev 741c189`). Fiche `stories/STORY-1262.md` (done).
 - ⏩ **Consigne de l'utilisateur (17/12, `REGLES-DES-GROUPES.md` §1.11 point 7)** : à la fin de **chaque** story,
   intégrer **une** PR `code` du poste 2 (la première prête de la file du groupe dans « File d'intégration » de
   `coordination/journal-poste-2.md`), puis la cocher dans cette file.
