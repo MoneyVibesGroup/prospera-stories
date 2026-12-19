@@ -4,6 +4,12 @@
 
 ## État
 
+- 🖥 **poste 2 : STORY-1263 réservée (19/12), codée dans l'ordre du lot 5** : SYCEBNL : suivi par bailleur, `balance-service, bilan-service` (lot 10).
+  Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
+  prend**. Elle reviendra marquée `code` (PR non fusionnée). Suivi : `coordination/journal-poste-2.md`.
+- 🖥 **poste 2 : STORY-1264 réservée (19/12), codée dans l'ordre du lot 5** : SYCEBNL : contributions volontaires en nature (classe 9), `bilan-service` (lot 10).
+  Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la
+  prend**. Elle reviendra marquée `code` (PR non fusionnée). Suivi : `coordination/journal-poste-2.md`.
 - **FE-180 (lot 9, 8 pts) — DONE le 18/12** : SYCEBNL à l'écran, frontend-expert-comptable #111 (`dev` `149bfe7`).
   Fiche `frontend-stories/FE-180.md` (done), preuves locales sur `9f0a12b`, captures v2 validées.
   Les éléments neufs restent à porter au prototype. Points ouverts, hors FE-180 :
