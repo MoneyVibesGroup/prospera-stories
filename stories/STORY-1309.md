@@ -125,4 +125,10 @@ localement, mutations. **À prouver sur le poste 1** : `docker compose up`, rela
 
 ## Livraison (poste 2)
 
-*À écrire à la livraison.*
+PR prospera-terrain-service **#8** (`MNV-1309`, base `MNV-1308`, tête 9283f67), non fusionnée, à intégrer par le poste 1 après #5, #6 et #7.
+
+Preuves (sans Docker) : tsc, eslint, prettier, build OK ; unitaires 555/557 (les 2 rouges de `acces.spec` sont des délais sous charge, 16/16 rejoués seuls) ; e2e 53/53 ; intégration 51/51 sur MongoDB 7 en jeu de répliques local ; mutation de 83 règles neuves, toutes tuées sauf équivalentes (garde `ids.length===0`, garde symétrique du classement, filtre `REALISEE` du relevé, que seules les visites faites portent).
+
+Écarts à la fiche : le refus d'un commercial hors portée ou inconnu est le code existant `AGENT_INCONNU` (la fiche disait `AGENT_INTROUVABLE`) ; la fenêtre des jours sans remise est le paramètre `fenetreJoursSansRemise` ; l'obligation de relevé pour REASSORT et RECLAMATION a obligé à passer les jeux de test de visite à FIDELISATION. Défaut trouvé et corrigé : `conforme: 'false'` était accepté comme vrai par la conversion implicite (`@Transform`) ; même faille côté `modeDemonstration` de 1307 (échoue côté sûr), non corrigée ici.
+
+Reste au poste 1 : `docker compose up` ; relais Kafka de l'outbox ; aller-retour réel avec `ventes` et `paiement` ; régénération de `openapi.json` ; l'écran « Tournées » (groupe D) appelant `GET /terrain/tournees?date=`, `GET /terrain/tournees/{commercialId}?date=`, `GET /terrain/couverture?du=&au=` ; notifications poussées des alertes ; route FR-108 dans `commande` quand `stock` existera.

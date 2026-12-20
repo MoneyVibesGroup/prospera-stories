@@ -564,7 +564,7 @@ reserved_ranges:
       Code livré le 2026-12-20 : PR prospera-terrain-service #7 (`MNV-1308`, base `MNV-1307`, non fusionnée, tête f5db90b),
       à intégrer par le poste 1 après #5 et #6 ; aucune touche à ventes ni paiement ; reste au poste 1 dans la fiche.
   - range: "STORY-1309"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe D, distributeur (EPIC-233, FR-107, FR-108, FR-174) — la vue du superviseur : la tournée telle qu'elle s'est passée (backend seul ; l'écran de prospera-app reste à D) ; prospera-terrain-service (module terrain)"
     source_doc: "prospera-stories/stories/STORY-1309.md"
     reserved_on: "2026-12-19"
@@ -573,6 +573,9 @@ reserved_ranges:
       du 19/12) : prise le 2026-12-19 par le poste 2, backend seul, codée sans Docker dans l'ordre (1306 → 1309, PR
       empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
       poste 1 ne la prend. Fiche à écrire juste avant le code.
+      Code livré le 2026-12-20 : PR prospera-terrain-service #8 (`MNV-1309`, base `MNV-1308`, non fusionnée, tête 9283f67),
+      à intégrer par le poste 1 après #5, #6 et #7 ; FR-108 non codé (pas de service stock, demande ouverte au journal D) ;
+      reste au poste 1 dans la fiche.
   - range: "STORY-1290"
     status: "code"
     owner: "Groupe C, assurance (EPIC-209, FR-77, FR-80) — envoyer en validation avec une fiche de décision préparée ; tolérances affichées au signataire, renvoi motivé ; prospera-sinistres-service"
