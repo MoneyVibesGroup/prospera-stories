@@ -2252,6 +2252,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   (patron `ventes`). Collections neuves `terrain_positions` (TTL 90 jours, A-2) et `terrain_evenements_sortants`, index unique partiel « une seule `EN_COURS` par agent » sur `terrain_visites` ;
   paramètres : clé `visite` (rayon 200 m, conservation 90 j, résultats). → **1308** : base `MNV-1307`, rattacher commande et encaissement à une visite `EN_COURS`, poser la vérification des objets liés
   à la clôture. → **consommateurs** : `credit`, IA (`terrain.visite.changed@1`), alerte hors rayon (FR-174, 1309).
+- **ANNONCÉ (2026-12-20, STORY-1308, poste 2, avant le code, lot 6 groupe 2) — la commande et l'encaissement d'espèces en visite, la remise de caisse et son écart**
+  (fiche `stories/STORY-1308.md`, D-1308-1 → 11) : `prospera-terrain-service`, module `terrain`, **aucune touche à `ventes` ni à `paiement`** (leurs routes existantes suffisent :
+  commande du canal `TERRAIN` avec `visiteId`, déclaration `ESPECES` puis validation par `remise`). Routes neuves (droits existants) : `POST /api/v1/terrain/visites/{id}/commandes` et
+  `…/encaissements` (le **lien** de la visite, vérifié par lecture chez le propriétaire avec le jeton de l'agent), `POST /terrain/remises`, `GET /terrain/remises`, `GET /terrain/caisse`,
+  `POST /terrain/remises/{id}/rapprochement` (valide chez `paiement` avec le jeton du rapprocheur, **sans changer l'écart**), `GET /terrain/equipe/carte` ; la clôture de 1307 gagne
+  `COMMANDE_LIEE_REQUISE` / `ENCAISSEMENT_LIE_REQUIS`. L'écart est **calculé** sur les espèces déclarées de la tournée, « remise non saisie » plutôt que 0. **Fait publié :
+  `terrain.remise.declaree@1`** (état complet, déjà au manifeste) par l'outbox de 1307, relais Kafka au poste 1. Collections neuves `terrain_liens_de_visite`, `terrain_remises` (plan C13).
+  Appels sortants neufs (`VENTES_SERVICE_URL`, `PAIEMENT_SERVICE_URL`) : droits de lecture des agents à confirmer au poste 1. → **1309** : base `MNV-1308`, lire visites, liens, espèces déclarées,
+  remises et écart. → **consommateurs** : alerte `ECART_DE_CAISSE`, « non remis » (`notification`).
 - **ANNONCÉ (2026-12-19, STORY-1207, poste 2, avant le code, lot 10) — la lecture d'une pièce par le modèle quand l'OCR échoue**
   (fiche `stories/STORY-1207.md`, D-1207-1 → 9) : `prospera-ocr-service` (`document-service`), module neuf `lecture-assistant` :
   `POST /api/v1/piece-extractions/{id}/lecture-assistant` (corps facultatif `{ relancer }`, `TENANT_ADMIN` | `TENANT_USER`, portée du dossier gardée), qui relaie
