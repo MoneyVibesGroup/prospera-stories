@@ -457,7 +457,7 @@ reserved_ranges:
       test:int sur vrai MongoDB, 2 suites Kafka, droit recouvrement:creance:abandonner au catalogue d'auth → B). Les PR
       1301 → 1305 s'empilent sur `MNV-1300`. Fiche : stories/STORY-1300.md.
   - range: "STORY-1301"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe D, distributeur (EPIC-235, FR-115) — l'échelle d'escalade paramétrable et la file du jour, triée par ce qu'elle rapporte ; prospera-recouvrement-service"
     source_doc: "prospera-stories/stories/STORY-1301.md"
     reserved_on: "2026-12-19"
@@ -466,6 +466,10 @@ reserved_ranges:
       du 19/12) : prise le 2026-12-19 par le poste 2, backend seul, codée sans Docker dans l'ordre (1300 → 1305, PR
       empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
       poste 1 ne la prend. Fiche écrite le 19/12 (réalise FR-114 + FR-120 ; FR-115 du PRD est la relance, 1302).
+      🖥 poste 2 : codée sans Docker le 2026-12-19 ; PR prospera-recouvrement-service #4 (`MNV-1301`, tête d0bdf2b, base
+      `MNV-1300`), NON fusionnée, à intégrer par le groupe D sur le poste 1 après #3 (docker compose up, test:int sur vrai
+      MongoDB, 2 suites Kafka, `recouvrement:regle:definir` à DIST_ADMIN et au DAF → B). Les PR 1302 → 1305 s'empilent sur
+      `MNV-1301`. Fiche : stories/STORY-1301.md.
   - range: "STORY-1302"
     status: "in-progress"
     owner: "Groupe D, distributeur (EPIC-235, FR-116) — la relance qui part vraiment : WhatsApp, avec repli SMS ; prospera-recouvrement-service (envoi par notification)"
