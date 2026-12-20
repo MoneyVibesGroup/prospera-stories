@@ -1,6 +1,6 @@
 # STORY-1285 : La lettre adaptée pour un client — les clauses d'une mission ajoutées, retirées ou réécrites sans toucher au modèle du cabinet
 
-Status: code (poste 2, PR cabinet #16) — fiche écrite le 2026-12-16 par une sous-session du groupe C, **avant le code**, sur la
+Status: done (2026-12-20 ; intégrée par le poste 1 : `prospera-cabinet-service` **#16** → `dev` `af8b6d1`) — fiche écrite le 2026-12-16 par une sous-session du groupe C, **avant le code**, sur la
 demande de D du 16/12 (`coordination/recherche-lettre-de-mission-2026-12-16.md` § 5.3, « à numéroter par C ») et les
 arbitrages du PO du 16/12 (Fable, reçus de D) ; complétée le 2026-12-17 par le **poste 2** (règle §1.11 de
 `REGLES-DES-GROUPES.md`) juste avant le code : « Existant relu », décisions D-1285-11 → 26, questions au PO, contrat
@@ -277,3 +277,47 @@ unitaires entières ; OpenAPI régénéré.
   avec la pile, patron `test/cles-en-main.e2e-spec.ts`) ; tests qui chargent le client Kafka ; OpenAPI régénérée à l'exécution ; un dossier
   déjà projeté n'a son `typeEntite` qu'au prochain `dossier.updated` (famille inconnue ⇒ clause réservée non proposée).
 - **Pour B** : recopier le manifeste `missions` 0.9.0 (déjà fait dans la PR, sha256 `eed83065…`).
+
+## Intégration (poste 1) — 2026-12-20
+
+**Fusion :** `prospera-cabinet-service` **#16** en « Rebase and merge » → `dev` **`af8b6d1`** (tête de branche testée
+`c375659`, arbre identique). Rebase de `cba4d7d` sur `dev` `e60e584` (#15 fusionnée) sans conflit : le commit de #15
+(`a76400b`) est sauté, déjà sur `dev`. **#17 (1286)**, empilée sur `MNV-1285`, a `dev` pour base depuis le 20/12 (changée
+avant la suppression de la branche), toujours ouverte, à rebaser par son intégrateur.
+
+**Défaut corrigé à la source dans la PR :**
+- **Une réécriture identique au modèle laissait une fausse « réécriture » à l'historique.** Elle rendait bien la clause au
+  modèle (Q-PO-1285-4), mais le service écrivait une ligne `CLAUSE_REECRITE` (avec son motif) et montait
+  `lettreRevision`, même quand la clause n'était pas adaptée. Désormais : sans adaptation avant, rien n'est écrit ; avec,
+  l'historique dit `CLAUSE_RETOUR_AU_MODELE`. Spec du service (rouge sur l'ancien code) ; trouvé par l'e2e MongoDB. Forme
+  du contrat inchangée.
+- L'e2e MongoDB (non écrit sur le poste 2) : `test/lettre-adaptee.e2e-spec.ts`. La pile `scripts/recette/1285/pile-1285.yml`
+  et le scénario `gate-1285.mjs`.
+- Précision pour l'écran : la durée porte `mission.duree`, l'une des sept informations obligatoires. Son retrait est donc
+  refusé (422 `LETTRE_VARIABLE_MANQUANTE`), comme au modèle du cabinet. Avec la 2026.1, aucune clause du modèle ne se
+  retire.
+
+**Prouvé sur le poste 1** (commentaire « Preuves locales (sans CI GitHub) » de la PR) :
+- prettier, eslint, tsc et build : 0.
+- Unitaires : 46 suites, **583** réussis, 5 sautés. Les suites qui chargent le client Kafka en font partie.
+- **e2e sur vrai MongoDB en jeu de répliques : 10 suites, 82/82**, dont `lettre-adaptee` 8/8. Ce scénario couvre :
+  - la publication par la console d'une 2026.2 (segment verrouillé, clause réservée aux EBNL) ;
+  - les refus nommés ; le segment verrouillé refusé aussi au `PUT /cabinet/modele-lettre` ;
+  - le modèle du cabinet intact ;
+  - le texte de l'aperçu et de la lettre figée, sans aucune marque ;
+  - l'avenant, avec ses propositions une à une et « non reprises » à l'envoi ;
+  - la famille EBNL et la recomposition « à revoir ».
+- Images `verification` et `runtime` (Node 24). **`docker compose up`** du service (MongoDB rs, Kafka KRaft) : démarré,
+  aucune `UnknownDependenciesException`.
+- **Scénario `gate-1285` 30/30** sur le vrai service, derrière la vraie garde du module. Il vérifie :
+  - `typeEntite` projeté depuis `dossier.created` ;
+  - **un dossier d'avant la story** : famille `null`, puis `EBNL` au `dossier.updated` suivant ;
+  - les gestes et les refus par l'API, et les droits lus chez « auth » ;
+  - le modèle du cabinet intact, et la lecture qui n'écrit rien ;
+  - l'envoi qui fige les adaptations, puis 409 ;
+  - `modeleAChange`, puis la recomposition ;
+  - **l'OpenAPI à l'exécution** : les 8 routes, les corps typés, bearer.
+
+**Reste ouvert :** recopie du manifeste `missions` par B. B la fera **une seule fois, en 0.10.0, après la fusion de #17**
+(1286). La 0.9.0 ne se recopie pas seule, et aucune demande « → B » 0.9.0 n'est ouverte. **→ A/C** : FE-144 amendée lit
+les routes de la lettre.

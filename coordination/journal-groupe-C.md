@@ -62,12 +62,14 @@
   `CUMULS_A_COMPLETER` et `N1_ROUVERTE`, bilan-service #233 (`dev` `7c1a31d`). La réserve de Q1 est notée dans
   STORY-1262, et FE-180 est complétée (« ⚠ Contrats »). **Correctif du 18/12 (FE-180)** : la reprise ne saisit que
   les lignes de flux de détail, les totaux se calculent, et le gel n'exige plus de total (bilan-service #235, `dev` `30fe7d8` ; « ⚠ Contrats »).
-- 🖥 **STORY-1285 — code : cabinet PR #16** (base `dev` depuis le 19/12 : #15 fusionnée, `dev` `e60e584` ; à rebaser) : la lettre
-  adaptée pour un client, `prospera-cabinet-service` (module `missions`). Prouvé sans Docker : lint, `tsc`, build, 46 suites /
-  581 tests verts, 9 mutations rouges. **Reste à prouver sur le poste 1** : `docker compose up` (câblage Nest), e2e MongoDB
-  (non écrit), tests chargeant Kafka, OpenAPI à l'exécution ; `typeEntite` des dossiers déjà projetés au prochain
-  `dossier.updated`. Aucune session du poste 1 ne la reprend d'ailleurs que pour l'intégrer.
-- 🖥 STORY-1286 — **code** : cabinet PR #17 (`MNV-1286`, tête `f939bdd`, base `MNV-1285`, **empilée sur #16**, non fusionnée), à intégrer par le
+- **STORY-1285 (lot 10, EPIC-268, 8 pts, P5) — DONE le 20/12** : la lettre adaptée pour un client, codée par le poste 2,
+  **intégrée par le poste 1** : cabinet #16 → `dev` `af8b6d1`. Unitaires 583 ; e2e MongoDB réel 82/82 (dont
+  `lettre-adaptee` 8/8, écrit à l'intégration) ; `docker compose up` ; `gate-1285` 30/30 (garde réelle, `typeEntite` par
+  Kafka, y compris un dossier d'avant la story au `dossier.updated`, gestes par l'API, OpenAPI des 8 routes). Corrigé à
+  l'intégration : une réécriture identique au modèle n'écrit plus `CLAUSE_REECRITE` à l'historique (rien, ou
+  `CLAUSE_RETOUR_AU_MODELE`). Forme des contrats inchangée. **Recopie du manifeste `missions` : elle attend #17** (B fera
+  une seule recopie, en 0.10.0, après #16 et #17 ; pas de demande 0.9.0). Fiche `stories/STORY-1285.md` (done).
+- 🖥 STORY-1286 — **code** : cabinet PR #17 (`MNV-1286`, tête `f939bdd`, base `dev` depuis le 20/12 : #16 fusionnée, `dev` `af8b6d1` ; à rebaser ; non fusionnée), à intégrer par le
   poste 1 (après #15 et #16) : le modèle de base 2027.1 à variantes par famille de mission, annexes A et B obligatoires, clause du mandat
   des EBNL, `prospera-cabinet-service` (module `missions`), manifeste `missions` 0.10.0 (→ B : recopie). Prouvé sans Docker : lint, `tsc`,
   build, 52 suites / 660 tests verts, 11 mutations rouges. **Reste à prouver sur le poste 1** : `docker compose up`, e2e MongoDB (non écrit),
