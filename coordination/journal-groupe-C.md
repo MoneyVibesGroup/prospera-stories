@@ -1016,6 +1016,20 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-20, STORY-1284 (suite, verdict Fable du 19/12, feu vert de l'utilisateur du 20/12) — annoncé AVANT le code.**
+  **`prospera-fiscal-service` — nouvelle version des surcouches `togo-zonefranche` 2024, 2025, 2026** (celles de `969473f`
+  ne sont pas réécrites) : `minimumForfaitairePerception.exonerationRegime` devient **bornée** (`portee:
+  "PALIER_IS_A_TAUX_NUL"`, `anneesParZone { I: 5, II: 10, III: 10, IV: 15, V: 15 }` ; Art. 21 a, 22, 23) — un lecteur qui
+  l'ignorerait exonérerait à vie : balance-service la lit dans la PR 2 ; rubrique **neuve**
+  `minimumForfaitairePerception.imfProportionnel` (`lecture: "ratio-taux-palier-sur-27"`, `tauxReference: 0.27`,
+  `regleImpotDu: "MAX_IS_PALIER_IMF_PROPORTIONNEL"`, `autreLecture`, `miseEnGarde`) ; `regimesDerogatoires.zoneFranche.zones
+  .avertissementSansZone` (texte) ; `is.zonesImplantation` (renvoi). Aucune route, aucun topic, `openapi.json` inchangé.
+  **`balance-service` — six paquets publiés** (`togo@2024`, `togo@2025`, nouvelle version de `togo@2026`,
+  `togo-zonefranche@2024`, `@2025`, nouvelle version de `togo-zonefranche@2026`) ; **liquidation** : MFP exonéré tant que le
+  palier d'IS est à 0 %, ensuite `max(IS palier, IMF proportionnel)`, champs de réponse neufs pour l'IMF proportionnel et
+  **l'avertissement « zone d'implantation non renseignée »** (exposé dans la réponse, `openapi.json` régénéré). **→ B** :
+  recopie dans dossier-service et catalogue (versions et empreintes à la fin de la PR 2). **→ A (FE-118)** : l'attribut zone
+  d'implantation ; l'écran lit l'avertissement. Fiche `stories/STORY-1284.md` (section « Suite »).
 - **2026-12-19, STORY-1291 (poste 2) — `sinistres` : la matrice de délégation appliquée à la décision, la suppléance datée, « celui qui décide ne paie pas », annoncés avant la PR.**
   **Écriture neuve** : `POST /api/v1/sinistres/suppleances` (le délégant : `RESP`, `DT`, `DG`) `{ roleDuDelegant, suppleantId, suppleantNom?, du, au, motif }`
   (personne nommée, motif, 30 jours au plus ; refus `SUPPLEANCE_NON_NOMMEE`, `SUPPLEANCE_NON_DATEE`, `SUPPLEANCE_TROP_LONGUE`). **Transition 10a** (route
