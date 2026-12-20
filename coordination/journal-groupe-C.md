@@ -487,7 +487,7 @@ seulement.
   ouverte ci-dessous). Une lecture neuve dans `routesLectureSeule` : `GET …/missions/{missionId}/lettre/clauses` ; aucun
   droit neuf, aucun fait publié. **Le manifeste qui fait foi** : `prospera-stories` `main` `207915c`
   (`manifestes/missions.manifest.ts`, sha256 `a26ffa75c1e22b37ab7c29451d5587bd664870931f275ade673377820828be71`), identique à
-  l'octet à la copie de `prospera-cabinet-service` `dev` après #16 (`af8b6d1`) et #17 (`46fbd80`). — ouverte
+  l'octet à la copie de `prospera-cabinet-service` `dev` après #16 (`af8b6d1`) et #17 (`46fbd80`). — ✅ servie par B (catalogue #154, `56a092a`, 20/12).
 - **→ B (19/12, STORY-1284 ; mise à jour le 20/12)** — ✅ **servie par B** (20/12 : catalogue #153 `75d10d7`, dossier #77 `8595897`, six sha256 recalculés à balance `2ec517f` concordants ; bilan-service garde sa propre source `paquet-fiscal-togo-2026.json` (AMORCE, ni copie à l'octet ni empreinte de balance) : non touché) : la publication dans `balance-service` est **faite par C** (balance
   #220 → `dev` `2ec517f`, sources identiques à l'octet à fiscal `dev` `64ee7ae` ; les empreintes `0cf3e595…`, `1d4dfc74…`,
   `716764a5…` du 19/12 ne sont jamais parues). **Reste à B** : publier au catalogue les versions ci-dessous (les deux
@@ -504,7 +504,7 @@ seulement.
 - **→ D (2026-12-17, STORY-1289) : jumelle dossier-service numérotée.** `stories/STORY-1289.md` (ready-for-dev, EPIC-281, 3 pts, lot 10) ; STORY-1288 y renvoie. Contrat repris tel quel : `document.lecture.validee@1`, un par pièce lue, clé `lectureId`, outbox, idempotent, jamais bloquant ; aucun contrat publié par C. Le `contrat/champs-lus.json` (v1) doit rester la seule liste de noms : la table de correspondance de dossier-service est testée contre une copie. — ouverte
 - **→ B (2026-12-16, STORY-1240, poste 2) : recopier le manifeste `missions` 0.8.0 au catalogue** (deux lectures neuves
   dans `routesLectureSeule` : `GET …/catalogue/missions-cles-en-main` et `GET …/facturation/honoraires-prospera` ; aucun
-  droit, aucun fait). — ouverte (confirmée le 19/12 : 1240 fusionnée, cabinet `dev` `e60e584`, manifeste 0.8.0 inchangé
+  droit, aucun fait). — ✅ servie par B avec la 0.10.0 (catalogue #154, `56a092a`, 20/12) (confirmée le 19/12 : 1240 fusionnée, cabinet `dev` `e60e584`, manifeste 0.8.0 inchangé
   à l'intégration)
 - **→ B (2026-12-16, STORY-1169, poste 2) : recopier le manifeste `paie` 0.4.0 au catalogue** (deux routes de lecture
   neuves : `GET …/periodes/{periode}/declaration-cnss` et `…/declaration-cnss/fichier` ; aucun droit, aucun fait neuf),
