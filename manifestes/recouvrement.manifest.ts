@@ -160,6 +160,9 @@ export const MANIFESTE_RECOUVREMENT = {
     'paiement.credit-tiers.changed@1',
     'paiement.promesse.constatee',
     'notification.reponse.recue',
+    'notification.envoi.delivre', // [STORY-1302] l'accusé de remise d'une relance : seul « envoyée » (topics de `notification`, sans suffixe)
+    'notification.envoi.lu',
+    'notification.envoi.echoue', // l'échec d'un canal : le repli SMS part, ou l'échec final est écrit au dossier
     'pdv.plafond.changed@1', // blocage au-dessus du plafond (distributeur)
     // Microfinance (A.10, noms corrigés par le catalogue d'AD-9) :
     'credit.dossier.changed@1', // prêt EN_GESTION, clôture, nouveau cycle (FR-225)
