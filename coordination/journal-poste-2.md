@@ -36,8 +36,8 @@
 | 26 | STORY-1263 SYCEBNL : suivi par bailleur (lot 5, lot 10 du plan) | C | `balance-service, bilan-service` (bilan empilée sur 1264) | **code** (19/12) : à intégrer par le poste 1 | balance #219, bilan #237 |
 | 27 | STORY-1290 envoyer en validation avec une fiche de décision préparée ; tolérances affichées au signataire, renvoi motivé (lot 6, EPIC-209) | C | `prospera-sinistres-service` | **code** (19/12) : à intégrer par le poste 1 | sinistres #34 |
 | 28 | STORY-1291 appliquer la matrice de délégation à la décision ; celui qui décide ne paie pas (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1290) | **code** (19/12) : à intégrer par le poste 1 (après #34) | sinistres #35 |
-| 29 | STORY-1292 le comité sinistres : quorum, votes, procès-verbal (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1291) | en cours (19/12) | — |
-| 30 | STORY-1293 l'offre définitive ou provisionnelle, envoyée sous 48 heures ouvrées (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1292) | réservée (19/12), codée dans l'ordre du lot 6 | — |
+| 29 | STORY-1292 le comité sinistres : quorum, votes, procès-verbal (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1291) | **code** (20/12) : à intégrer par le poste 1 (après #34, #35) | sinistres #36 |
+| 30 | STORY-1293 l'offre définitive ou provisionnelle, envoyée sous 48 heures ouvrées (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1292) | en cours (20/12) | — |
 | 31 | STORY-1294 les délais légaux du corporel et la pénalité de 5 % par mois (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1293) | réservée (19/12), codée dans l'ordre du lot 6 | — |
 | 32 | STORY-1295 l'accord enregistré, la contre-proposition, le refus qui mène au litige, les relances d'une offre sans réponse (lot 6, EPIC-209, EPIC-211) | C | `prospera-sinistres-service` (empilée sur 1294) | réservée (19/12), codée dans l'ordre du lot 6 | — |
 | 33 | STORY-1296 l'ordre de règlement né de l'accord : stable, immuable une fois libéré, plusieurs par dossier, rejet par la comptabilité (lot 6, EPIC-210) | C | `prospera-sinistres-service` (empilée sur 1295) | réservée (19/12), codée dans l'ordre du lot 6 | — |
@@ -91,6 +91,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 11 | STORY-1263 suivi par bailleur SYCEBNL | balance #219 + bilan #237 | #231 puis #236 fusionnées (#237 rebasée sur `dev`) ; `openapi.json` à régénérer ; conflits attendus avec #227 sur `bilan.module.ts`, `plan-d-*.ts` ; e2e Mongo (`ebnl_bailleurs`) | |
 | 12 | STORY-1290 envoi en validation, fiche de décision, tolérances, renvoi motivé | sinistres #34 | aucun ; manifeste `sinistres` à recopier depuis le SHA fusionné de la PR de docs ; suites de câblage et Kafka, banc MongoDB réel, e2e sans stub ; première de la pile 1290 → 1299 (les suivantes s'empilent) | |
 | 13 | STORY-1291 matrice de délégation appliquée à la décision, suppléance, celui qui décide ne paie pas | sinistres #35 | #34 fusionnée d'abord (#35 rebasée sur `dev`) ; manifeste `sinistres` à recopier depuis le SHA fusionné de la PR de docs de 1291 ; `docker compose up` (modèle Mongo `SinistresSuppleance`), suites de câblage et Kafka, banc MongoDB réel, e2e sans stub | |
+| 14 | STORY-1292 comité sinistres, visa du DT | sinistres #36 | #34 puis #35 fusionnées d'abord (#36 rebasée sur `dev`) ; `docker compose up` (modèles Mongo `SinistresComiteComposition`, `SinistresComiteSeance`), suites de câblage et Kafka, banc MongoDB réel, e2e sans stub ; manifeste `sinistres` : origine `5ce965a9` déjà fusionnée, rien à recopier | |
 
 **Groupe B**
 

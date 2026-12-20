@@ -580,15 +580,20 @@ reserved_ranges:
       suites Kafka et de câblage, banc MongoDB réel, e2e sans stub, recopie du manifeste depuis le SHA fusionné, rebase
       après #34. Fiche : stories/STORY-1291.md.
   - range: "STORY-1292"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-209, FR-79) — le comité sinistres : quorum, votes, procès-verbal ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1292.md"
     reserved_on: "2026-12-19"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 6 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
       par le poste 2, codée sans Docker dans l'ordre du dossier (1290 → 1299, PR empilées), rendue en `code` (PR non
-      fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire
-      juste avant le code.
+      fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend.
+      🖥 poste 2 : **code** le 2026-12-20 — sinistres PR #36 (`MNV-1292`, tête `0f4d7d6`, base `MNV-1291`, empilée sur #35 et
+      #34), non fusionnée. Le comité sinistres : composition à 4 sièges (titulaire + suppléant), séance, quorum en sièges,
+      votes nominatifs sous séparation des tâches, majorité des présents et voix du président, délai 5 jours ouvrés avec
+      alerte au 3e et repli écrit, procès-verbal scellé et rangé ; visa du DT (DG si le DT a voté) par la 10a ; quatre
+      GET en lecture seule (origine du manifeste `5ce965a9`) ; aucun fait neuf. Reste au poste 1 : `docker compose up`,
+      suites Kafka et de câblage, banc MongoDB réel, e2e sans stub, rebase après #34 et #35. Fiche : stories/STORY-1292.md.
   - range: "STORY-1293"
     status: "in-progress"
     owner: "Groupe C, assurance (EPIC-209, FR-82, FR-84) — l'offre définitive ou provisionnelle, envoyée sous 48 heures ouvrées ; prospera-sinistres-service"
