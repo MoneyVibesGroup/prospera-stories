@@ -1,6 +1,6 @@
 # STORY-1301 : l'échelle d'escalade paramétrable et la file du jour, triée par ce qu'elle rapporte
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-19 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-19 **avant le code** ; PR de code non fusionnée, à intégrer par le poste 1 (après #3).
 
 **Épic :** EPIC-235 (`epics-distributeur-2026-11-13.md`). **Dépôt :** `prospera-recouvrement-service` (module `recouvrement`, sous-dossiers
 `echelle/` et `file-du-jour/`). **Dépend de :** STORY-1300 (le dossier, son journal, le port `ReglagesDeRecouvrement`, le balayage) ; **empilée sur
@@ -194,3 +194,37 @@ Lint, `tsc`, build, tests unitaires (validation, règle de probabilité, palier 
 dépôts en mémoire), **contrat des deux dépôts** étendu et joué sur les copies en mémoire, **mutations rouges** sur les règles neuves. **À prouver sur le
 poste 1** : `docker compose up` (câblage Nest du module élargi), `test:int` sur vrai MongoDB (index unique des versions d'échelle, lecture des dossiers
 ouverts et des événements par lot), droit `recouvrement:regle:definir` à `DIST_ADMIN` et au DAF dans le catalogue d'auth.
+
+## Livraison (poste 2)
+
+PR de code : **prospera-recouvrement-service #4** (`MNV-1301`, tête `d0bdf2b`, **base `MNV-1300`**), non fusionnée, « à rebaser sur `dev` après la
+fusion de #3 ». PR de docs : #1648 (fiche et contrat).
+
+- **Écarts à la fiche** : le report refuse une date illisible (`400 REPORT_INVALIDE`) en plus de la borne de 60 jours ; le minuteur consigne
+  les paliers dans le même passage que l'ouverture des dossiers (un dossier ouvert à J+1 écrit son palier tout de suite) ; l'adaptateur
+  MongoDB de l'échelle écrit la version et sa ligne d'audit dans une même transaction (jeu de répliques exigé, comme `terrain_parametres`) ;
+  un dossier sans plus ancienne échéance due n'écrit aucun palier.
+- **Fichiers communs touchés** : `recouvrement.module.ts` (échelle, escalade, file, exécuteurs vides), `dossiers.service.ts` (`tenterUneAction`,
+  `reporter`), `regles.ts` (types `PALIER_ATTEINT`, `REPORTE`), `depot-des-dossiers` (port, copie en mémoire, adaptateur MongoDB : trois lectures
+  neuves), `balayage-des-dossiers.service.ts`, `dossiers.controller.ts` (report, balayage). Manifeste `recouvrement` **inchangé**.
+- **Prouvé sans Docker** : `eslint --max-warnings 0`, `tsc --noEmit`, `nest build` verts. Jest : 47 suites vertes sur 49, **514 tests verts**
+  (80 neufs) ; les 2 suites rouges (`app.module.invariant`, `app-cablage.invariant`) chargent le binding Kafka natif, rouges aussi sur `dev`
+  (le e2e `socle` aussi). Neufs : validation de l'échelle, version et piste, palier atteint et exécuteur, règle de probabilité, file, report,
+  **contrat du dépôt des dossiers étendu** (dossiers ouverts par curseur, portée, événements par lot) et **contrat du dépôt de l'échelle**
+  (neuf), joués sur les copies en mémoire ; HTTP avec les vraies gardes. **Mutations : 40 sur 40 tuées** (délais et bornes de l'échelle,
+  doublon délai + canal, palier atteint et sauté, seuil d'ouverture, garde-fous, version périmée, motif, les cinq bases de probabilité et ses
+  poids, bornes 5 et 98, arrondi, groupes de prévision, ordre de la file et ses égalités, capacité, report à la date, seuil du contentieux,
+  paiement partiel, exécuteur d'un palier À VALIDER, borne du report) ; trois ont d'abord survécu (exécuteur appelé en À VALIDER, motif de
+  3 caractères, repli J+1) : tests renforcés, puis tuées.
+- **Reste au poste 1** : `docker compose up` (câblage Nest élargi) ; `npm run test:int` sur vrai MongoDB (`test/integration/echelle.int-spec.ts`
+  neuf, `dossiers.int-spec.ts` rejoue le contrat étendu : **non joués**) ; les 2 suites Kafka ; `recouvrement:regle:definir` à `DIST_ADMIN` et au
+  DAF dans le catalogue d'auth (→ B) ; fusion **dans l'ordre** : #3 puis #4.
+- **Pour 1302 → 1305** : base `MNV-1301`. **1302** : inscrire un `ExecuteurDePalier` (`actions: ['RELANCE', 'RAPPEL_PREVENTIF']`) dans
+  `EXECUTEURS_DE_PALIER` (`recouvrement.module.ts`, aujourd'hui `useValue: []`) ; il reçoit `{ organisationId, dossierId, palier, echelleVersion,
+  retardJours, cle }`, doit être idempotent par `cle`, écrire `RELANCE_ENVOYEE` par `DossiersService.enregistrerUneAction`, et prévoir sa
+  **reprise** (rappelé seulement à l'écriture du `PALIER_ATTEINT` ; relire ceux dont `execution.etat = A_EXECUTER` sans trace). Le rappel
+  préventif (J−3) n'ouvre pas de dossier : l'envoyer depuis la Créance. **1303** : une promesse rompue écrit un événement à effet `EN_RELANCE`
+  et remonte d'un palier (fonction `palierSuivant` à écrire dans `echelle.ts`). **1304** : exécuteur de `BLOCAGE_CREDIT` (palier au délai 61) et
+  `ALERTE_DIRECTION`, avec l'outbox ; l'autre condition du blocage (plafond) est la sienne. **1305** : enregistrer le type `PAIEMENT_ENREGISTRE`
+  au registre (`regles.ts`) : la file s'en sert alors pour le +10 et « relancer le solde » (`nonServi` cesse de le citer).
+
