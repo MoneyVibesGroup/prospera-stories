@@ -523,6 +523,7 @@ reserved_ranges:
       du 19/12) : prise le 2026-12-19 par le poste 2, backend seul, codée sans Docker dans l'ordre (1300 → 1305, PR
       empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
       poste 1 ne la prend. Fiche à écrire juste avant le code.
+      Fiche écrite le 20/12 avant le code (stories/STORY-1304.md : FR-119 ; la liste disait FR-119, 120, FR-120 étant la file du jour de 1301) ; pdv-service n'existe pas, 1305 retirée.
   - range: "STORY-1305"
     status: "RÉSERVÉ"
     owner: "Groupe D, distributeur (EPIC-235, FR-121) — un paiement enregistré depuis le dossier ; le même reste dû partout ; prospera-recouvrement-service (par paiement)"
