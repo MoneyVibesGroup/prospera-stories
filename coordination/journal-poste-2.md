@@ -40,10 +40,10 @@
 | 30 | STORY-1293 l'offre définitive ou provisionnelle, envoyée sous 48 heures ouvrées (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1292) | en cours (20/12) | — |
 | 31 | STORY-1294 les délais légaux du corporel et la pénalité de 5 % par mois (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1293) | réservée (19/12), codée dans l'ordre du lot 6 | — |
 | 32 | STORY-1295 l'accord enregistré, la contre-proposition, le refus qui mène au litige, les relances d'une offre sans réponse (lot 6, EPIC-209, EPIC-211) | C | `prospera-sinistres-service` (empilée sur 1294) | réservée (19/12), codée dans l'ordre du lot 6 | — |
-| 33 | STORY-1296 l'ordre de règlement né de l'accord : stable, immuable une fois libéré, plusieurs par dossier, rejet par la comptabilité (lot 6, EPIC-210) | C | `prospera-sinistres-service` (empilée sur 1295) | réservée (19/12), codée dans l'ordre du lot 6 | — |
-| 34 | STORY-1297 la quittance signée avant paiement, le chèque remis au guichet, le chèque non retiré (lot 6, EPIC-210) | C | `prospera-sinistres-service` (empilée sur 1296) | réservée (19/12), codée dans l'ordre du lot 6 | — |
-| 35 | STORY-1298 les espèces plafonnées, les contrôles LBC/FT, le paiement sous 72 h, l'export pour la comptabilité (lot 6, EPIC-210) | C | `prospera-sinistres-service` (empilée sur 1297) | réservée (19/12), codée dans l'ordre du lot 6 | — |
-| 36 | STORY-1299 clore, sortir, rouvrir : solde à zéro avec motif, refus motivé, classement sans suite, réouverture (lot 6, EPIC-211) | C | `prospera-sinistres-service` (empilée sur 1298) | réservée (19/12), codée dans l'ordre du lot 6 | — |
+| 33 | STORY-1296 l'ordre de règlement né de l'accord : stable, immuable une fois libéré, plusieurs par dossier, rejet par la comptabilité (lot 6, EPIC-210) | C | `prospera-sinistres-service` (empilée sur 1295) | ↩ **rendue au groupe C** (20/12, décision de l'utilisateur : touche au paiement) | — |
+| 34 | STORY-1297 la quittance signée avant paiement, le chèque remis au guichet, le chèque non retiré (lot 6, EPIC-210) | C | `prospera-sinistres-service` (empilée sur 1296) | ↩ **rendue au groupe C** (20/12, décision de l'utilisateur : touche au paiement) | — |
+| 35 | STORY-1298 les espèces plafonnées, les contrôles LBC/FT, le paiement sous 72 h, l'export pour la comptabilité (lot 6, EPIC-210) | C | `prospera-sinistres-service` (empilée sur 1297) | ↩ **rendue au groupe C** (20/12, décision de l'utilisateur : touche au paiement) | — |
+| 36 | STORY-1299 clore, sortir, rouvrir : solde à zéro avec motif, refus motivé, classement sans suite, réouverture (lot 6, EPIC-211) | C | `prospera-sinistres-service` (empilée sur 1298) | ↩ **rendue au groupe C** (20/12, décision de l'utilisateur : touche au paiement) | — |
 | 37 | STORY-1300 le dossier de recouvrement par tiers, ouvert depuis les créances échues (lot 6 groupe 2, EPIC-235) | D | `prospera-recouvrement-service` | **code** (19/12) : à intégrer par le poste 1 | recouvrement #3 |
 | 38 | STORY-1301 l'échelle d'escalade paramétrable et la file du jour, triée par ce qu'elle rapporte (lot 6 groupe 2, EPIC-235) | D | `prospera-recouvrement-service` (empilée sur 1300) | **code** (19/12) : à intégrer par le poste 1 (après #3) | recouvrement #4 |
 | 39 | STORY-1302 la relance qui part vraiment : WhatsApp, avec repli SMS (lot 6 groupe 2, EPIC-235) | D | `prospera-recouvrement-service (envoi par notification)` (empilée sur 1301) | réservée (19/12), codée dans l'ordre du groupe 2 | — |
@@ -57,6 +57,9 @@
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
+
+**20/12 : lot 6 arrêté après STORY-1295 (décision de l'utilisateur).** STORY-1296 → 1299 (ordre de règlement,
+quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiement : rendues au groupe C, sans fiche.
 
 ## Attribuées au poste 2, pas encore commencées (décision de l'utilisateur, 17/12)
 
