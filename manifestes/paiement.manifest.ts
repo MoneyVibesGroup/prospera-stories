@@ -1,3 +1,4 @@
+// Amendé le 2026-12-20 (STORY-1303, groupe D, EPIC-235, FR-118, AD-27) : C5, la promesse n'est plus écrite par `paiement` mais par `recouvrement` (depuis le dossier, sur la Créance) : `paiement.promesse.enregistree` n'est plus publié (aucun consommateur), `recouvrement.promesse.changed@1` est consommé (groupe paiement-promesses : `paiement` n'en garde que de quoi constater la tenue) ; `paiement.promesse.constatee` est inchangé ; les routes `POST|GET /creances/{id}/promesses` sont retirées ; version 1.7.0 → 1.8.0 (un retrait de fait, une mineure).
 // Amendé le 2026-12-09 (STORY-1199, groupe B, EPIC-157, FR-27) : C5, + `paiement.abonnement.contrat.signe@1` publié (schéma neuf au dépôt, `contrat/schemas/paiement.abonnement.contrat.signe.json`) : à l'engagement d'un contrat qui porte des consentements (`consentements` facultatif de `POST /api/v1/abonnements` : signataire, référence du contrat, une clause par finalité), dans la même transaction, keyé sur Money Vibes ; lu par l'agent de la plateforme (le signataire devient le DG enregistré de l'organisation abonnée, une ligne du registre des consentements par clause du vocabulaire, `contrats-agent-v1.10`) ; sans consentements, rien ne change ; aucun droit neuf ; version 1.6.0 → 1.7.0 (un ajout, une mineure).
 // Amendé le 2026-12-07 (STORY-1211, groupe C, dossier `parrainage`, condition 1 de B) : C5, + `paiement.abonnement.prolonge@1` publié (schéma neuf au dépôt, `contrat/schemas/paiement.abonnement.prolonge.json`) : la prochaine échéance d'un contrat ACTIF repoussée de n mois par un parrainage validé (origine `PARRAINAGE_PARRAIN` ou `PARRAINAGE_FILLEUL`, clé de rejeu `reference` + `origine`, une seule prolongation par parrainage et par origine) ; les créances déjà émises ne changent pas ; lu par la centrale (licence d'une instance sur site, EPIC-150, B) et `notification` (D) ; version 1.5.0 → 1.6.0 (un ajout, une mineure).
 // Amendé le 2026-12-02 (ordre « s » du lot 8 de B, demande de C pour STORY-1090) : la Créance au créancier « cabinet » — la source `HONORAIRE` (module `MISSIONS`) est servie, ouverte par son seul fait : C5, + consommés `missions.facture.emise@1` (ouvre la Créance `(HONORAIRE, factureId)` du cabinet, tiers = dossier, montant = net à payer), `missions.avoir.emis@1` (la réduit de `reductionCreanceMineur` seulement) et `missions.encaissement.saisi@1` (le paiement manuel saisi chez le cabinet devient un encaissement certain, `missions:<encaissementId>`) ; `paiement.encaissement.affecte@1` et `paiement.creance.changed@1` gagnent la valeur `HONORAIRE` de leur énumération `source` (Karapace BACKWARD) ; route neuve `POST /api/v1/creances/sources/HONORAIRE/{factureId}/lien` (droit `paiement:demande:emettre`, aucun droit neuf) ; C4, `missions` en `enrichiPar` ; version 1.4.0 → 1.5.0 (des ajouts, une mineure).
@@ -85,7 +86,7 @@
 
 export const MANIFESTE_PAIEMENT = {
   code: 'paiement',
-  version: '1.7.0',
+  version: '1.8.0',
 
   depends: [],
 
@@ -107,7 +108,7 @@ export const MANIFESTE_PAIEMENT = {
   // - missions (cabinet, STORY-1090 de C) : source `HONORAIRE` — la facture d'honoraires ouvre la Créance du cabinet
   //   créancier, son avoir la réduit, le paiement saisi chez le cabinet l'encaisse ; le lien d'une facture
   //   d'honoraires vers un compte d'encaissement du cabinet. Sans lui, aucune Créance d'honoraires.
-  enrichiPar: ['notification', 'facturation', 'commande', 'freelance', 'credit', 'coeur-sfd', 'missions'],
+  enrichiPar: ['notification', 'facturation', 'commande', 'freelance', 'credit', 'coeur-sfd', 'missions', 'recouvrement'],
 
   referentielFamilies: [],
 
@@ -137,7 +138,6 @@ export const MANIFESTE_PAIEMENT = {
     'paiement.encaissement.affecte@1', // [STORY-1144] un encaissement devenu certain sur une créance (NOTIFICATION, VALIDATION, MANUELLE) : canal, montants figés, frais ; lu par comptabilite ; [STORY-1090] + source HONORAIRE (lu par missions, ignoré par comptabilite)
     'paiement.encaissement.annule',
     'paiement.encaissement.ecart.constate',
-    'paiement.promesse.enregistree',
     'paiement.promesse.constatee',
     'paiement.creance.materialisee',
     'paiement.creance.soldee',
@@ -164,6 +164,7 @@ export const MANIFESTE_PAIEMENT = {
     'instance.journal@1', // à ajouter (le journal transactionnel `EcritureDArgent` existe déjà)
   ],
   consomme: [
+    'recouvrement.promesse.changed@1', // [STORY-1303] la promesse écrite par le recouvrement : `paiement` la range sous son identifiant et constate sa tenue à sa date ; groupe paiement-promesses
     'etat-publie.changed.essai@1', // à brancher (C2, AD-24 du moteur) ; remplace `entitlement.changed`
     'etat-publie.changed.reel@1',
     'entitlement.changed',
