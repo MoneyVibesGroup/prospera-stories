@@ -4,6 +4,15 @@
 
 ## État
 
+- 🖥 STORY-1292 — **code** : sinistres PR #36 (`MNV-1292`, tête `0f4d7d6`, base `MNV-1291`), non fusionnée, à intégrer par le
+  poste 1 (après #34 et #35). Le comité sinistres : composition à 4 sièges (titulaire + suppléant), séance convoquée sur une liste
+  de dossiers, quorum de 3 sièges, votes nominatifs (instructeur exclu), majorité des présents et voix du président, délai de
+  5 jours ouvrés (alerte au 3e, repli en délibération écrite), refus motivé qui renvoie le dossier, procès-verbal scellé SHA-256 et
+  rangé au dossier ; le visa du `DT` (le `DG` s'il a voté) est la transition 10a ; les votants entrent dans `ceuxQuiOntDecide`
+  (4 GET en lecture seule). **Reste à prouver sur le poste 1** : `docker compose up` (modèles Mongo `SinistresComiteComposition` et
+  `SinistresComiteSeance`), suites de câblage et Kafka, banc MongoDB réel (séances en Mixed, verrou `version`), e2e sans stub,
+  rebase après #34 et #35. **Demande → B** : convocation, alerte du 3e jour ouvré et bascule en délibération écrite au 5e (état
+  lu sur `GET …/comite/seances/{id}` : `delai.etat`, `mode`). Fiche : `stories/STORY-1292.md`.
 - 🖥 STORY-1291 — **code** : sinistres PR #35 (`MNV-1291`, tête `dcadd72`, base `MNV-1290`), non fusionnée, à intégrer par le
   poste 1 (après #34). La matrice de délégation appliquée à la décision : suppléance datée (personne nommée, 30 jours,
   registre), limites de paiement et de provision séparées par rôle, montant validé du signataire, cumul anti-fractionnement

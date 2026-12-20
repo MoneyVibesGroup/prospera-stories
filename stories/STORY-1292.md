@@ -1,6 +1,7 @@
 # STORY-1292 : le comité sinistres : quorum, votes, procès-verbal ; le visa du directeur technique
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-20 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-20 **avant le code** ; code rendu le 2026-12-20 : sinistres PR **#36**
+(`MNV-1292`, tête `0f4d7d6`, base `MNV-1291`), non fusionnée, à intégrer par le poste 1 après #34 et #35.
 
 **Complexité :** forte (une composition à sièges, une séance et ses échéances, des votes jugés par la séparation des tâches, une majorité avec voix prépondérante, un procès-verbal scellé, le visa qui lève la validation, ce que 1293 et 1296 liront)
 
@@ -76,3 +77,18 @@ Au-delà de 1 000 000 FCFA cumulés, aucun rôle ne valide seul : la matrice (10
 ## Reste (hors 1292)
 
 - 1293 l'offre (part de la validation acquise) ; 1296 l'ordre refuse `ceuxQuiOntDecide` (votants et visa compris) ; écrans du comité ; convocations et alerte du 3e jour (→ B) ; archive GED du procès-verbal ; signature qualifiée ; mise en service qui exige la composition.
+
+---
+
+## Livraison (poste 2)
+
+**2026-12-20** — `prospera-sinistres-service` **#36** (`MNV-1292`, tête `0f4d7d6`, base `MNV-1291`, non fusionnée, empilée sur #35 et #34) :
+
+- `comite/` : `comite-2026.1.json` (règles datées, empreinte `b3d8f788…` testée), `comite.ts` (pur : composition, quorum en sièges, majorité et voix prépondérante, délai et mode écrit, procès-verbal scellé, visa, accord en vigueur), `registre-du-comite.ts` (mémoire et Mongo : `sinistres_comite_compositions`, `sinistres_comite_seances`, verrou optimiste par `version`), `comite.service.ts`, `comite.controller.ts` (6 écritures, 4 lectures) ; `dossiers.service.ts` : `situationPourLeComite`, `rangerLaDecisionDuComite` (accord : commande tracée ; refus : transition 11 par la route unique), `rangerLeProcesVerbal`, le visa dans `preparerLaValidation` (10a au niveau `COMITE`) ; `ceuxQuiOntDecide`, `actesDe`, `partiesDu` lisent les votants ; manifeste `sinistres` : quatre GET en lecture seule (copie à l'octet, origine `5ce965a9`, empreinte `835dac82…`).
+- **Prouvé sans Docker** : 34 purs + 13 de service (dépôt mémoire) + 4 d'invariant de route ; suite complète 77 suites vertes, 1361 tests (2 suites rouges attendues : `app.module.invariant`, `app-cablage.invariant`, binding Kafka natif absent) ; `tsc --noEmit`, `eslint` des fichiers touchés, `npm run build` : 0. **17 mutations, toutes rouges** : quorum à 2, majorité `>=`, voix prépondérante ignorée, exclusion de l'instructeur ignorée, complétude de la composition ignorée, signal bloquant ignoré, refus sans renvoi, accord d'une ancienne fiche accepté, DT qui vise toujours, alerte au 5e jour, procès-verbal toujours intact, séance close votable, votants hors `ceuxQuiOntDecide`, montant décidé ignoré, repli écrit jamais déclenché, clôture sans décisions rendues, votes incomplets ignorés.
+- **Écarts au PRD, nommés** : le comité n'est pas un rôle (D-1292-1) ; le `DG` ne donne le visa que si le `DT` a voté (le visa est strict) ; la signature du procès-verbal est le sceau du serveur au nom du président (Q-PO-1292-3) ; la convocation, l'alerte du 3e jour et la bascule écrite ne sont pas envoyées (→ B) ; l'écran de mise en service qui exige la composition n'existe pas (la convocation refuse `COMITE_INCOMPLET`) ; la portée réseau n'est pas appliquée aux votes (D-1292-12) ; l'archive GED du procès-verbal reste à EPIC-214.
+- **Pour les suivantes** : 1293 part d'une validation acquise (au niveau du comité, par le visa) ; 1296 refuse `ceuxQuiOntDecide` (votants et visa compris) à l'émission de l'ordre.
+
+**Reste à prouver sur le poste 1**
+- `docker compose up` du service (nouveaux modèles Mongo `SinistresComiteComposition` et `SinistresComiteSeance`, `ComiteController`, `ComiteService`) ; suites de câblage (`app.module.invariant`, `app-cablage.invariant`) et Kafka ; banc MongoDB réel (séance rangée en Mixed, `remplacerLaSeance` par `version`, index uniques `numero` et `seanceId`) ; e2e HTTP sans stub (les nouvelles routes n'ont pas d'e2e ici) ; rebase sur `origin/dev` après #34 et #35.
+- Le manifeste `sinistres` vise déjà le SHA fusionné `5ce965a9` : rien à recopier si #34 et #35 ne le retouchent pas.
