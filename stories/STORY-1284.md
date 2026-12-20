@@ -1,8 +1,9 @@
 # STORY-1284 : Un paquet fiscal Togo par loi de finances (2024, 2025, 2026), chaque valeur citée, « à valider par un fiscaliste » (R1, R2)
 
 Status: done — 2026-12-19 (codée par le poste 2 le 16/12, `REGLES-DES-GROUPES.md` §1.11 ; intégrée par le poste 1 : fiscal
-PR #111 → `dev` `969473f` ; groupe C, lot 9 n° 20 bis, EPIC-286, 5 points). **Suite du 20/12 en cours** (verdict
-Fable : Q-PO-1284-6 changée, 7 confirmée ; une PR fiscal puis une PR balance, section « Suite » ci-dessous).
+PR #111 → `dev` `969473f` ; groupe C, lot 9 n° 20 bis, EPIC-286, 5 points). **Suite du 20/12 livrée** (verdict
+Fable : Q-PO-1284-6 changée, 7 confirmée) : fiscal #114 → `dev` `64ee7ae`, balance #220 → `dev` `2ec517f` (sections
+« Suite » et « Livraison de la suite » ci-dessous).
 Ajoutée par l'utilisateur le 11/12/2026 (via A). Fiche écrite juste avant le code, annoncée dans « ⚠ Contrats » du
 journal de C. **Empilée sur STORY-1243** (fiscal PR #110, branche `MNV-1243`, non fusionnée). Code rendu : fiscal PR **#111**.
 
@@ -194,6 +195,41 @@ nouvelle version) ; liquidation : MFP exonéré tant que le palier d'IS est à 0
 proportionnel)` lu dans le paquet ; lecture inconnue ⇒ MFP entier (l'autre lecture, qui ne sous-impose pas) ; zone non
 renseignée ⇒ zone par défaut du paquet et avertissement visible ; lecture par zone prête pour l'attribut de A. Aucun
 écran, aucune coque, ni dossier-service : la recopie et le catalogue restent à B.
+
+## Livraison de la suite (poste 1, 20/12/2026)
+
+**Statut : `done`** — deux PR de code fusionnées (rebase), preuves locales en commentaire (sans CI GitHub).
+
+- **`prospera-fiscal-service` #114 → `dev` `64ee7ae`** : nouvelle version des trois surcouches zone franche (une entrée de
+  plus à `_meta.revision`, bases 2024-2026 inchangées), 30 citations vérifiées au texte (Art. 23 ajouté), lecteur pur
+  `lireRegleMinimumZoneFranche` / `calculerImpotZoneFranche` / `avertissementSansZone` et
+  `ReglesLoiDeFinancesService.minimumZoneFranche`. Preuves : unitaires 320 suites, 4 868 verts ; e2e 20/20 suites,
+  463/463 ; lint, build, tsc 0 ; `openapi.json` inchangé ; conformité MongoDB réel 7/7 + 4/4 + 10/10.
+- **`balance-service` #220 → `dev` `2ec517f`** : les six paquets publiés (sources identiques à l'octet à fiscal `64ee7ae`,
+  `build.mjs` rejoué, registre) ; liquidation et acompte théorique de N−1 : MFP exonéré tant que le palier d'IS est à 0 %,
+  ensuite `max(IS palier, IMF proportionnel)` lu dans le paquet ; portée, lecture ou règle inconnue ⇒ MFP entier et
+  avertissement ; zone non renseignée ⇒ zone par défaut, `ZONE_IMPLANTATION_NON_RENSEIGNEE` et
+  `zoneImplantation { code, renseignee, avertissement }` dans la réponse ; `imfProportionnel` publié (champs facultatifs,
+  `openapi.json` régénéré). Preuves : lint, typecheck, build 0 ; unitaires 337 suites, 6 904 verts ; e2e 42/42 suites,
+  2 661/2 661 ; écart OpenAPI 0 ; pile `scripts/recette/1284/` sur l'image de production, Nest démarré sans erreur
+  d'injection, `gate-1284` **31/31** (5e année exonérée, 6e année IMF 800 000 = 2 700 000 × 8/27, 21e année 20/27, zone IV
+  15e année exonérée, droit commun inchangé, OpenAPI servie).
+
+Paquets publiés et versions de catalogue proposées à B :
+
+| Catalogue | Clé du manifeste balance | Fichier | sha256 |
+|---|---|---|---|
+| `fiscal-tg-entreprise@2024.1` | `togo@2024` | `paquet-fiscal-togo-2024.json` | `dc27136ca14a2c422a59d2c22dea23e784cc92d0014a3e4ad04aaf54e7a9bdb6` |
+| `fiscal-tg-entreprise@2025.1` | `togo@2025` | `paquet-fiscal-togo-2025.json` | `4dc675e59669e166714350c2ea292da59729c93aad008a8e9acbcd7f44c9faf4` |
+| `fiscal-tg-entreprise@2026.2` (remplace `@2026.1`) | `togo@2026` | `paquet-fiscal-togo-2026.json` | `b52244dab66863d18ed2ba100eb8ecaa46a928ea27f5101cc7da66ed3d78dff3` |
+| `fiscal-tg-entreprise-zone-franche@2024.1` | `togo-zonefranche@2024` | `paquet-fiscal-togo-zonefranche-2024.json` | `a0d696358e3c5bb97a18142d6637239da1f58d5a764bc3a098838e1efb8c5302` |
+| `fiscal-tg-entreprise-zone-franche@2025.1` | `togo-zonefranche@2025` | `paquet-fiscal-togo-zonefranche-2025.json` | `407d3418fb89d810e139ef9c01c3d661486ee9cc8f5ca566b3048969f425a196` |
+| `fiscal-tg-entreprise-zone-franche@2026.2` (remplace `@2026.1`) | `togo-zonefranche@2026` | `paquet-fiscal-togo-zonefranche-2026.json` | `a5fe891469b8d26aa96aa9c4e1eb014cefef3debcf9692310ff3460980563919` |
+
+**Q-PO encore ouvertes** : la formule de l'IMF proportionnel (`ratio-taux-palier-sur-27`, autre lecture : MFP entier) et la
+lecture « l'Art. 21 reprend à l'année atteinte » attendent un fiscaliste togolais ; la transcription Droit-Afrique de la
+loi n° 2011-018 est à confronter au Journal officiel ; l'attribut « zone d'implantation » est à A (FE-118 compléments),
+balance lit déjà les paliers de la zone ; Q-PO-1284-2 à 5 restent sur leurs défauts.
 
 ## Livraison (poste 1, intégration du 19/12/2026)
 

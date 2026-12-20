@@ -432,6 +432,12 @@ reserved_ranges:
       de dev (6e0df908). Preuves : unitaires 320 suites, 4 852 verts, e2e 20/20 suites, 463/463, conformité MongoDB réel 6/6 + 4/4 + 10/10, docker compose
       up, gate-1243 14/14 ; openapi.json inchangé. Demande de A (accents, article du taux majoré) servie. → B : publier les
       six paquets ; → A (FE-118) : lire regimesDerogatoires.zoneFranche. Q-PO-1284-6 (MFP) et -7 (zone à la liquidation).
+      Suite du 2026-12-20 (verdict Fable du 19/12, feu vert de l'utilisateur du 20/12) : Q-PO-1284-6 changée (MFP exonéré
+      pendant la seule période à 0 %, puis max(IS palier, IMF proportionnel), lecture ratio-taux-palier-sur-27 à valider),
+      -7 confirmée (zone I par défaut, avertissement visible). prospera-fiscal-service #114 → dev `64ee7ae` (unitaires 4 868,
+      e2e 463/463, conformité MongoDB 7/7 + 4/4 + 10/10) ; balance-service #220 → dev `2ec517f` : les six paquets publiés
+      (unitaires 6 904, e2e 2 661/2 661, écart OpenAPI 0, gate-1284 31/31). → B : catalogue fiscal-tg-entreprise et
+      fiscal-tg-entreprise-zone-franche @2024.1, @2025.1, @2026.2 (remplace @2026.1).
   - range: "STORY-1243"
     status: "done"
     owner: "Groupe C, lot 9 n° 20 (EPIC-286, 2 pts, P7, R2) — statut du paquet fiscal (« validé par un fiscaliste le …, par … ») et texte de la garantie ; prospera-fiscal-service"

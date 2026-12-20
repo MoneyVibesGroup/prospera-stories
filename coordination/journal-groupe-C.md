@@ -96,6 +96,9 @@
   de `dev`. Unitaires 320 suites, 4 852 verts, e2e 20/20 suites, 463/463, conformité MongoDB réel 6/6 + 4/4 + 10/10, `docker compose up`, `gate-1243` 14/14 ;
   `openapi.json` inchangé. Demande de A (accents, article du taux majoré) servie. **→ B** : publier les six paquets ;
   **→ A (FE-118)** : lire `regimesDerogatoires.zoneFranche`. Q-PO-1284-6 et -7. Fiche `stories/STORY-1284.md` (done).
+  **Suite du 20/12 livrée** (verdict Fable) : fiscal #114 → `dev` `64ee7ae` (surcouches zone franche, nouvelle version) ;
+  balance #220 → `dev` `2ec517f` (six paquets publiés par C ; MFP exonéré pendant la période à 0 %, puis max(IS palier,
+  IMF proportionnel) ; zone non renseignée visible) ; `gate-1284` 31/31. **→ B** : catalogue (demande ci-dessous).
 - **STORY-1239 (lot 9 n° 17, 4 pts, P8, R6) — DONE le 19/12** : NAEMA facultatif, indicateurs gardés sans affichage,
   codés par le poste 2, **intégrés par le poste 1** : balance #215 → `dev` `5aa06f1`, bilan #227 → `dev` `8b34b8d`.
   balance : `gate-1239` 14/14 (profil complet sans NAEMA, code gardé, vidé, plus réclamé), e2e 2 661/2 661. bilan :
@@ -474,12 +477,19 @@ seulement.
 
 ## Demandes aux autres groupes
 
-- **→ B (19/12, STORY-1284)** : publier les six paquets fiscaux de `prospera-fiscal-service`
-  `test/fixtures/paquet-fiscal/par-loi-de-finances/` (`dev` `969473f`) dans `balance-service/scripts/referentiels/sources/`
-  (`paquet-fiscal-togo-2024/2025/2026.json`, `paquet-fiscal-togo-zonefranche-2024/2025/2026.json`), rejouer `build.mjs`
-  (déjà acceptés par `exigerPaquetFiscalComplet` de `5aa06f1`), publier au catalogue (nouvelles versions pour 2026), recopier
-  dans `dossier-service`/`bilan-service` si leurs lecteurs copient le paquet. Empreintes : `dc27136c…`, `4dc675e5…`,
-  `b52244da…`, `0cf3e595…`, `1d4dfc74…`, `716764a5…`.
+- **→ B (19/12, STORY-1284 ; mise à jour le 20/12)** : la publication dans `balance-service` est **faite par C** (balance
+  #220 → `dev` `2ec517f`, sources identiques à l'octet à fiscal `dev` `64ee7ae` ; les empreintes `0cf3e595…`, `1d4dfc74…`,
+  `716764a5…` du 19/12 ne sont jamais parues). **Reste à B** : publier au catalogue les versions ci-dessous (les deux
+  `@2026.2` remplacent `@2026.1`), et recopier dans `dossier-service`/`bilan-service` si leurs lecteurs copient le paquet.
+
+  | Catalogue | Fichier (`balance-service/scripts/referentiels/sources/`) | sha256 |
+  |---|---|---|
+  | `fiscal-tg-entreprise@2024.1` | `paquet-fiscal-togo-2024.json` | `dc27136ca14a2c422a59d2c22dea23e784cc92d0014a3e4ad04aaf54e7a9bdb6` |
+  | `fiscal-tg-entreprise@2025.1` | `paquet-fiscal-togo-2025.json` | `4dc675e59669e166714350c2ea292da59729c93aad008a8e9acbcd7f44c9faf4` |
+  | `fiscal-tg-entreprise@2026.2` | `paquet-fiscal-togo-2026.json` | `b52244dab66863d18ed2ba100eb8ecaa46a928ea27f5101cc7da66ed3d78dff3` |
+  | `fiscal-tg-entreprise-zone-franche@2024.1` | `paquet-fiscal-togo-zonefranche-2024.json` | `a0d696358e3c5bb97a18142d6637239da1f58d5a764bc3a098838e1efb8c5302` |
+  | `fiscal-tg-entreprise-zone-franche@2025.1` | `paquet-fiscal-togo-zonefranche-2025.json` | `407d3418fb89d810e139ef9c01c3d661486ee9cc8f5ca566b3048969f425a196` |
+  | `fiscal-tg-entreprise-zone-franche@2026.2` | `paquet-fiscal-togo-zonefranche-2026.json` | `a5fe891469b8d26aa96aa9c4e1eb014cefef3debcf9692310ff3460980563919` |
 - **→ D (2026-12-17, STORY-1289) : jumelle dossier-service numérotée.** `stories/STORY-1289.md` (ready-for-dev, EPIC-281, 3 pts, lot 10) ; STORY-1288 y renvoie. Contrat repris tel quel : `document.lecture.validee@1`, un par pièce lue, clé `lectureId`, outbox, idempotent, jamais bloquant ; aucun contrat publié par C. Le `contrat/champs-lus.json` (v1) doit rester la seule liste de noms : la table de correspondance de dossier-service est testée contre une copie. — ouverte
 - **→ B (2026-12-16, STORY-1240, poste 2) : recopier le manifeste `missions` 0.8.0 au catalogue** (deux lectures neuves
   dans `routesLectureSeule` : `GET …/catalogue/missions-cles-en-main` et `GET …/facturation/honoraires-prospera` ; aucun
@@ -1489,6 +1499,12 @@ seulement.
   validées (gardées au prochain rafraîchissement) ; **Q-PO-1239-3** — au retrait de l'accord (1255), la ligne reste mais rien
   ne sort : la règle de sortie est celle de 1255.
 
+- **❓ 2026-12-20 — STORY-1284, suite (verdict Fable du 19/12).** **Q-PO-1284-6 changée** : MFP exonéré pendant la seule
+  période à 0 %, puis `max(IS palier, IMF proportionnel)` ; la lecture `ratio-taux-palier-sur-27` (et la reprise de
+  l'Art. 21 à l'année atteinte) reste à valider par un fiscaliste togolais, l'autre lecture (MFP entier) est publiée ;
+  lecture inconnue ⇒ MFP entier. **Q-PO-1284-7 confirmée** : zone I par défaut avec avertissement visible ; l'attribut est
+  à A (FE-118 compléments). La transcription Droit-Afrique de la loi n° 2011-018 est à confronter au Journal officiel.
+  Q-PO-1284-2 à 5 restent sur leurs défauts. Fiche `stories/STORY-1284.md`.
 - **❓ 2026-12-19 — STORY-1284, intégration (zone franche, loi n° 2011-018).** **Q-PO-1284-5** close pour la zone franche
   (décision de l'utilisateur du 16/12 ; la case H reste ouverte). **Q-PO-1284-6** — MFP en zone franche : l'Art. 21 a)
   prévoit « l'impôt minimum forfaitaire proportionnellement correspondant » ; défaut : l'exonération totale (CGI Art. 121)
