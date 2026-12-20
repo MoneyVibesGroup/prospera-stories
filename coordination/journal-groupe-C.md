@@ -1182,6 +1182,13 @@ seulement.
   `GET /paquets-fiscaux/entreprise/TG/{année}` avec le jeton du membre ; variables neuves `FISCAL_SERVICE_URL` (`-` :
   aucune source) et `FISCAL_SERVICE_DELAI_MS`. **→ A (FE-189, porté par C)** : lire la note 1 et le SMIG à ces routes ;
   projet : `note1.rendu = INFORMATIONS_COMPLEMENTAIRES`. **→ B** : aucune demande. Fiche : `stories/STORY-1264.md`.
+- **2026-12-20, STORY-1264 — `bilan-service`, précision à l'intégration du poste 1 (annoncé AVANT la fusion de #236).**
+  **L'année du paquet lu pour le SMIG est l'année de clôture de l'exercice** : la dernière année à quatre chiffres du libellé
+  (`2025` ⇒ 2025, `2025-2026` ⇒ 2026), comme `fiscal-service` rattache un paquet à un exercice (`anneeDuPaquet`, STORY-298) ;
+  la version de `poste 2` lisait l'année d'ouverture. **Q-PO-1264-6** (défaut appliqué : année de clôture). Rien d'autre ne
+  bouge : mêmes six routes, mêmes refus, `openapi.json` régénéré après rebase sur `dev` (additif). Version lue : celle que
+  l'organisation a octroyée pour l'année (`fiscal-tg-entreprise@2026.2` au catalogue depuis le 20/12), rendue avec son empreinte ;
+  aucune valeur écrite dans le code. **→ A (FE-189, porté par C)** : `smigHoraire.version` nomme la version du paquet lue.
 - **2026-12-16, STORY-1237 (lot 9 n° 15, EPIC-285) — `bilan-service`, annoncé AVANT le code, PUBLIÉ le 17/12 (bilan #230 `dev` `e2206e4`).** Additif facultatif sur
   les routes existantes du jeu d'états : `LiasseDto.etatsEbnl` (`EtatsEbnlDto` : `paquet` `code@version`, `checksum`
   sha256 du paquet d'états, `famille` `ASSOCIATION` | `PROJET`, `systeme` `SN` | `SMT`), servi pour une liasse `EBNL`,
