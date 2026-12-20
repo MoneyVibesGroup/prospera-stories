@@ -1,7 +1,8 @@
 # STORY-1264 : SYCEBNL, les contributions volontaires en nature (classe 9, note 1), le bénévolat valorisé au SMIG
 
-Status: code (poste 2) — fiche écrite le 2026-12-19 **avant le code** (docs #1606) ; code rendu le 2026-12-19 :
-bilan-service #236 (`MNV-1264`, tête `b99d5f9`, base `MNV-1262`), non fusionnée, à intégrer par le poste 1.
+Status: done — 2026-12-20 (fiche écrite le 2026-12-19 **avant le code**, docs #1606 ; codée par le poste 2,
+`REGLES-DES-GROUPES.md` §1.11 ; intégrée par le poste 1 : bilan-service #236 → `dev` `986bc70`). Un défaut corrigé à
+l'intégration : le SMIG se lit au paquet de l'**année de clôture** de l'exercice (Q-PO-1264-6, voir « Livraison (poste 1) »).
 
 **Épic :** EPIC-285 (`epics-sycebnl-2026-12-09.md`). **Points :** 3. **Lot :** 10 (plan §5.3, n° 37). **Dépôt :**
 `bilan-service` seul, module `ebnl` (D-L9-4). **Dépend de :** STORY-1232 (états des associations, note 1 en trame ;
@@ -177,3 +178,39 @@ non fusionnée.
 - **Pour STORY-1263** : le suffixe de bailleur ne change rien ici ; `ContributionsService` ne lit aucun solde (Q-PO-1264-4),
   une comparaison avec les comptes 90/91 d'une balance reste à écrire après 1263.
 
+## Livraison (poste 1, intégration du 20/12/2026)
+
+**bilan-service #236 fusionnée** (rebase) → `dev` `986bc70` (arbre identique au SHA testé `68f5424`) ; titre sans `[poste 2]` ;
+commentaire « Preuves locales (sans CI GitHub) » sur la PR. Rebase `git -c core.autocrlf=false rebase --onto origin/dev 741c189`
+(`741c189` = tête de l'ancienne `MNV-1262`, vérifiée : même message, mêmes fichiers hors `openapi.json`) sur `dev` `dcbf0e5`.
+
+- **Conflits résolus à la source** : compteurs des gardes de portée après 1239 et 1262 : `ContributionsController` est le
+  **46ᵉ contrôleur, 40ᵉ niché** (`dossier-scope.invariant`) et **40 contrôleurs, 28 hors consolidation**
+  (`bilan-dossier-portee-collaborateur`) ; plans C13 et `ebnl.module.ts` fusionnés sans conflit (les deux côtés) ;
+  `openapi.json` pris de `dev` puis régénéré (+989 lignes, additif).
+- **Lecture réelle du paquet fiscal vérifiée** : `fiscal-service` sert la version **octroyée** à l'organisation pour l'année
+  (`selectionnerReference` : `fiscal-tg-entreprise@{année}.x`, unique) ; le catalogue octroie `fiscal-tg-entreprise@2026.2`
+  (platform-catalog `75d10d7`, `b52244da…78dff3` = sha256 du fichier publié de balance-service `dev` `2ec517f`). 1264 ne porte
+  ni version ni valeur : elle rend `version` et `checksum` de la réponse et lit `contenu.cnss.assiette.smig`.
+- **Défaut corrigé à la source (même PR, `28c426e`)** : un exercice à cheval (`2025-2026`) lisait le paquet de son année
+  d'**ouverture** ; `fiscal-service` rattache à un exercice le paquet de l'année de sa **clôture** (`anneeDuPaquet`,
+  STORY-298). `anneeDeLExercice` prend la dernière année à quatre chiffres du libellé ; tests utilitaire et service ; mutation
+  (`annees[0]`) : 2 rouges. Annoncé au « ⚠ Contrats » du journal de C avant la fusion (docs #1664). **Q-PO-1264-6** ci-dessous.
+- **Preuves (SHA `68f5424`)**, Node 24, binaire Kafka natif chargé : lint 0, `tsc` 0, build 0 ; **unitaires 453/453 suites,
+  16 001 verts, 6 sautés** (dont `dossier-scope.invariant` rejoué en LF : vert) ; **e2e 54/54 suites, 4 165/4 165** (dont
+  `instance-c13`, treize objets, et la portée du collaborateur) ; **MongoDB réel** (`mongo:7`, sous verrou) : 8 suites, 40/40, dont
+  `test/mongo/contributions-ebnl.mongo-spec.ts` 5/5 (neuf : index unique `ebnl_parametres_par_version`, course de cinq saisies du
+  SMIG → versions continues, perdantes en `409 SMIG_CONCURRENT`, E11000 en base, isolation organisation et dossier, rien de
+  rangé recalculé) ; **pile `grp-c-1264`** (`scripts/recette/1264/`, images de production) : vrai bilan-service + **vrai
+  fiscal-service `dev` `64ee7ae`** (MongoDB authentifié, MinIO, Redis), Kafka ; le semeur dépose les paquets publiés
+  `@2025.1` et `@2026.2` et range l'octroi ; **`gate-1264` 31/31** : jeton du membre relayé, 2026 → `@2026.2` à 30 289 (la valeur
+  lue au fichier publié, rien d'écrit dans le scénario), 2025 → `@2025.1`, `2025-2026` → `@2026.2`, 2027 → `INDISPONIBLE`
+  (jamais le plus récent), organisation sans octroi → `422 FISCAL_NOT_ENTITLED` chez fiscal → `503 SMIG_INDISPONIBLE`,
+  bénévolat 800 h = 24 231 200 gardé avec version et empreinte, surcharge (auteur, append-only, rien recalculé), note 1
+  équilibrée, hors EBNL, isolation, PATCH et DELETE ; `docker compose up` : Nest démarré (bilan et fiscal), 0 erreur de dépendance.
+- **Défauts trouvés** : l'année du paquet (corrigée ci-dessus) ; les compteurs de la PR périmés après 1239 (corrigés) ; aucun autre.
+- **Q-PO-1264-6 — Année du paquet d'un exercice à cheval.** *Défaut appliqué* : l'année de clôture, comme `fiscal-service`.
+  Alternative : l'année de chaque contribution (sa date) ; à revoir si un SMIG change en cours d'exercice.
+- **Reste** : STORY-1263 (bilan #237, base `dev` depuis le 20/12, ouverte) était empilée sur l'ancienne `MNV-1264` : à rebaser par
+  `git rebase --onto origin/dev b99d5f9` ; compteurs attendus après 1239, 1262 et 1264 : 47/41 et 41/29. FE-189 lit la note 1
+  et `smigHoraire.version` à ces routes.

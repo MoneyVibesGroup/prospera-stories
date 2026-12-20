@@ -35,17 +35,18 @@
   1299 clore, sortir, rouvrir (FR-104, 105, 107, 121, 123, 126). PR empilées dans cet ordre. **Aucune session du
   poste 1 ne les prend.** Elles reviendront marquées `code` (PR non fusionnées). Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1263 — **code** : balance PR #219 (`MNV-1263`, tête `cb0c4c2`, base `dev`) et bilan PR #237 (`MNV-1263`, tête `a849dc0`, base
-  `MNV-1264`), non fusionnées, à intégrer par le poste 1 (bilan après #231 et #236). SYCEBNL : suivi par bailleur (suffixe de compte,
+  `dev` depuis le 20/12 — reciblée à la fusion de #236, à rebaser `--onto origin/dev b99d5f9`, compteurs attendus 47/41 et 41/29 —), non fusionnées, à intégrer par le poste 1 (bilan après #231 et #236). SYCEBNL : suivi par bailleur (suffixe de compte,
   compte racine pour la table de passage, états par bailleur), `balance-service` et `prospera-bilan-service (module ebnl)`.
   **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `BailleursController`, `ParBailleurService`), e2e sur vrai
   MongoDB (index de `ebnl_bailleurs`, isolation), e2e mis à jour (`instance-c13` 14 objets, portée : 40 contrôleurs), `openapi.json`
   à régénérer après rebase, suites Kafka. Fiche : `stories/STORY-1263.md`. Suivi : `coordination/journal-poste-2.md`.
-- 🖥 STORY-1264 — **code** : bilan PR #236 (`MNV-1264`, tête `b99d5f9`, base `dev` depuis le 19/12 — reciblée à la fusion de #231, à rebaser `--onto origin/dev 741c189` —, non fusionnée), à intégrer par le poste 1
-  après #231. SYCEBNL : contributions volontaires en nature (classe 9, note 1), bénévolat au SMIG du paquet fiscal,
-  modifiable par dossier, `prospera-bilan-service (module ebnl)`. **Reste à prouver sur le poste 1** : `docker compose up`
-  (câblage de `ContributionsController`), e2e sur vrai MongoDB (index `ebnl_parametres_par_version`, isolation), lecture réelle
-  du paquet `entreprise/TG/{année}` du fiscal-service, les e2e mis à jour (`instance-c13` 13 objets, portée : 39
-  contrôleurs), `openapi.json` à régénérer après rebase. Fiche : `stories/STORY-1264.md`. Suivi : `coordination/journal-poste-2.md`.
+- **STORY-1264 (lot 10 n° 37, EPIC-285, 3 pts) — DONE le 20/12** : contributions volontaires en nature SYCEBNL (classe 9,
+  note 1), bénévolat au SMIG du paquet fiscal, codé par le poste 2, **intégré par le poste 1** : bilan #236 → `dev` `986bc70`.
+  Compteurs 46/40 et 40/28 ; `openapi.json` régénéré (+989). **Défaut corrigé** : le SMIG se lit au paquet de l'année de
+  clôture (Q-PO-1264-6, « ⚠ Contrats », docs #1664). Unitaires 453/453 suites, e2e 54/54, MongoDB réel 40/40, `gate-1264`
+  31/31 sur vrai fiscal-service (`fiscal-tg-entreprise@2026.2` du catalogue lu, 30 289, sans valeur en dur). **→ A (FE-189,
+  porté par C)** : note 1 et `smigHoraire.version` aux routes. bilan #237 (1263) reciblée sur `dev` (à rebaser
+  `--onto origin/dev b99d5f9`). Fiche `stories/STORY-1264.md` (done).
 - **FE-180 (lot 9, 8 pts) — DONE le 18/12** : SYCEBNL à l'écran, frontend-expert-comptable #111 (`dev` `149bfe7`).
   Fiche `frontend-stories/FE-180.md` (done), preuves locales sur `9f0a12b`, captures v2 validées.
   Les éléments neufs restent à porter au prototype. Points ouverts, hors FE-180 :
@@ -1502,7 +1503,8 @@ seulement.
   avec le jeton du membre, jamais l'année la plus récente (défaut : cela) ; **Q-PO-1264-2** — méthodes `SMIG_HORAIRE`,
   `VALEUR_DE_MARCHE`, `AUTRE`, **à valider par un expert-comptable** ; **Q-PO-1264-3** — secours en nature : contrepartie
   laissée au cabinet (Fable, 16/12) ; **Q-PO-1264-4** — aucun rapprochement avec les soldes de classe 9 de la balance ;
-  **Q-PO-1264-5** — compte 842 non utilisé, usage non sourcé.
+  **Q-PO-1264-5** — compte 842 non utilisé, usage non sourcé. **Ajoutée à l'intégration (20/12, poste 1)** : **Q-PO-1264-6** — l'année du
+  paquet d'un exercice à cheval (`2025-2026`) est celle de sa clôture, comme `fiscal-service` (défaut appliqué, corrigé dans #236).
 - **❓ 2026-12-16 — STORY-1237 : la liasse SYCEBNL figée.** **Choix par défaut appliqués, à trancher par Fable** (fiche
   `stories/STORY-1237.md`) : **Q-PO-1237-1** — un seul geste de gel, celui de toutes les liasses (`valider`, `rouvrir`,
   version N+1, export `?version=N`), pas de route « liasse SYCEBNL » (défaut : chemin commun). **Q-PO-1237-2** — le
