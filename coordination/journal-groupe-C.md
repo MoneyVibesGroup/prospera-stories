@@ -26,7 +26,10 @@
   montré dans la file ; `GET …/dossiers/{id}/decision`. **Reste à prouver sur le poste 1** : `docker compose up`, suites de
   câblage et Kafka (binding natif absent ici), banc MongoDB réel, e2e sans stub, recopie du manifeste `sinistres` depuis le
   SHA fusionné de la PR de docs, rebase. Fiche : `stories/STORY-1290.md`.
-- 🖥 **poste 2 : STORY-1290 → 1299 réservées (19/12), codées dans l'ordre du dossier** (lot 6 du poste 2, décision de
+- ↩ **STORY-1296 → 1299 rendues au groupe C par l'utilisateur (20/12)** : elles touchent au paiement (ordre de
+  règlement, quittance et chèque, espèces/LBC-FT/72 h/export, clôture) ; le poste 2 s'arrête à 1295. Plus réservées,
+  aucune fiche : C les prend sur le poste 1 dans l'ordre du dossier, après l'intégration de la pile 1290 → 1295.
+- 🖥 **poste 2 : STORY-1290 → 1295 réservées (19/12 ; 1296 → 1299 rendues le 20/12), codées dans l'ordre du dossier** (lot 6 du poste 2, décision de
   l'utilisateur du 19/12) : l'assurance de la décision à la clôture, `prospera-sinistres-service` (module `sinistres`),
   EPIC-209 → 211 — 1290 envoi en validation (FR-77, 80), 1291 délégation et « celui qui décide ne paie pas » (FR-78, 81),
   1292 comité sinistres (FR-79), 1293 offre sous 48 h ouvrées (FR-82, 84), 1294 délais légaux du corporel et pénalité

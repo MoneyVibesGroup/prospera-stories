@@ -639,45 +639,41 @@ reserved_ranges:
       fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire
       juste avant le code.
   - range: "STORY-1296"
-    status: "in-progress"
+    status: "RÉSERVÉ"
     owner: "Groupe C, assurance (EPIC-210, FR-90 → FR-92, FR-99) — l'ordre de règlement né de l'accord : stable, immuable une fois libéré, plusieurs par dossier, rejet par la comptabilité ; prospera-sinistres-service (et prospera-paiement-service si le registre l'exige)"
     source_doc: "prospera-stories/stories/STORY-1296.md"
     reserved_on: "2026-12-19"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 6 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
-      par le poste 2, codée sans Docker dans l'ordre du dossier (1290 → 1299, PR empilées), rendue en `code` (PR non
-      fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire
-      juste avant le code.
+      ↩ Rendue au groupe C par l'utilisateur le 2026-12-20 : elle touche au paiement, le poste 2 ne la code pas (lot 6 du
+      poste 2 arrêté après 1295). Plus réservée au poste 2 ; aucune fiche écrite. Le groupe C la prend sur le poste 1,
+      dans l'ordre du dossier, après l'intégration de la pile 1290 → 1295 (sinistres #34 → …).
   - range: "STORY-1297"
-    status: "in-progress"
+    status: "RÉSERVÉ"
     owner: "Groupe C, assurance (EPIC-210, FR-94, FR-96, FR-97, FR-101) — la quittance signée avant paiement, le chèque remis au guichet, le chèque non retiré ; prospera-sinistres-service (et prospera-paiement-service si le registre l'exige)"
     source_doc: "prospera-stories/stories/STORY-1297.md"
     reserved_on: "2026-12-19"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 6 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
-      par le poste 2, codée sans Docker dans l'ordre du dossier (1290 → 1299, PR empilées), rendue en `code` (PR non
-      fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire
-      juste avant le code.
+      ↩ Rendue au groupe C par l'utilisateur le 2026-12-20 : elle touche au paiement, le poste 2 ne la code pas (lot 6 du
+      poste 2 arrêté après 1295). Plus réservée au poste 2 ; aucune fiche écrite. Le groupe C la prend sur le poste 1,
+      dans l'ordre du dossier, après l'intégration de la pile 1290 → 1295 (sinistres #34 → …).
   - range: "STORY-1298"
-    status: "in-progress"
+    status: "RÉSERVÉ"
     owner: "Groupe C, assurance (EPIC-210, FR-98, FR-100, FR-102, FR-103) — les espèces plafonnées, les contrôles LBC/FT, le paiement sous 72 h, l'export pour la comptabilité ; prospera-sinistres-service (et prospera-paiement-service si le registre l'exige)"
     source_doc: "prospera-stories/stories/STORY-1298.md"
     reserved_on: "2026-12-19"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 6 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
-      par le poste 2, codée sans Docker dans l'ordre du dossier (1290 → 1299, PR empilées), rendue en `code` (PR non
-      fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire
-      juste avant le code.
+      ↩ Rendue au groupe C par l'utilisateur le 2026-12-20 : elle touche au paiement, le poste 2 ne la code pas (lot 6 du
+      poste 2 arrêté après 1295). Plus réservée au poste 2 ; aucune fiche écrite. Le groupe C la prend sur le poste 1,
+      dans l'ordre du dossier, après l'intégration de la pile 1290 → 1295 (sinistres #34 → …).
   - range: "STORY-1299"
-    status: "in-progress"
+    status: "RÉSERVÉ"
     owner: "Groupe C, assurance (EPIC-211, FR-104, FR-105, FR-107, FR-121, FR-123, FR-126) — clore, sortir, rouvrir : solde à zéro avec motif, refus motivé, classement sans suite, réouverture ; prospera-sinistres-service (et document-service pour le versement)"
     source_doc: "prospera-stories/stories/STORY-1299.md"
     reserved_on: "2026-12-19"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 6 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
-      par le poste 2, codée sans Docker dans l'ordre du dossier (1290 → 1299, PR empilées), rendue en `code` (PR non
-      fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire
-      juste avant le code.
+      ↩ Rendue au groupe C par l'utilisateur le 2026-12-20 : elle touche au paiement, le poste 2 ne la code pas (lot 6 du
+      poste 2 arrêté après 1295). Plus réservée au poste 2 ; aucune fiche écrite. Le groupe C la prend sur le poste 1,
+      dans l'ordre du dossier, après l'intégration de la pile 1290 → 1295 (sinistres #34 → …).
   - range: "STORY-1264"
     status: "done"
     owner: "Groupe C, lot 10 n° 37 (EPIC-285, 3 pts) — SYCEBNL : contributions volontaires en nature (classe 9, note 1), bénévolat au SMIG du paquet ; bilan-service"
