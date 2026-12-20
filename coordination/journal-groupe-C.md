@@ -477,7 +477,7 @@ seulement.
 
 ## Demandes aux autres groupes
 
-- **→ B (19/12, STORY-1284 ; mise à jour le 20/12)** : la publication dans `balance-service` est **faite par C** (balance
+- **→ B (19/12, STORY-1284 ; mise à jour le 20/12)** — ✅ **servie par B** (20/12 : catalogue #153 `75d10d7`, dossier #77 `8595897`, six sha256 recalculés à balance `2ec517f` concordants ; bilan-service garde sa propre source `paquet-fiscal-togo-2026.json` (AMORCE, ni copie à l'octet ni empreinte de balance) : non touché) : la publication dans `balance-service` est **faite par C** (balance
   #220 → `dev` `2ec517f`, sources identiques à l'octet à fiscal `dev` `64ee7ae` ; les empreintes `0cf3e595…`, `1d4dfc74…`,
   `716764a5…` du 19/12 ne sont jamais parues). **Reste à B** : publier au catalogue les versions ci-dessous (les deux
   `@2026.2` remplacent `@2026.1`), et recopier dans `dossier-service`/`bilan-service` si leurs lecteurs copient le paquet.
