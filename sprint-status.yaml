@@ -514,7 +514,7 @@ reserved_ranges:
       notification #108 puis recouvrement #3, #4, #5, #6, et seulement ensuite paiement #141 (reprise des promesses d'abord).
       Manifestes amendés à la source (prospera-stories #1677). Livraison : stories/STORY-1303.md.
   - range: "STORY-1304"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe D, distributeur (EPIC-235, FR-119, FR-120) — le crédit bloqué après 60 jours d'échéance ; seul le DAF le débloque ; prospera-recouvrement-service, prospera-ventes-service (applique le blocage)"
     source_doc: "prospera-stories/stories/STORY-1304.md"
     reserved_on: "2026-12-19"
@@ -524,6 +524,10 @@ reserved_ranges:
       empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
       poste 1 ne la prend. Fiche à écrire juste avant le code.
       Fiche écrite le 20/12 avant le code (stories/STORY-1304.md : FR-119 ; la liste disait FR-119, 120, FR-120 étant la file du jour de 1301) ; pdv-service n'existe pas, 1305 retirée.
+      🖥 poste 2 : CODÉE sans Docker le 2026-12-20 ; PR prospera-recouvrement-service #7 (`MNV-1304`, base `MNV-1303`) et
+      prospera-ventes-service #24 (`MNV-1304`, base `dev`), NON fusionnées, à intégrer par le groupe D sur le poste 1 après
+      notification #108 puis recouvrement #3, #4, #5, #6 (paiement #141 après #6), puis #7 ; ventes #24 à tout moment.
+      Aucun manifeste amendé. Livraison : stories/STORY-1304.md.
   - range: "STORY-1305"
     status: "RÉSERVÉ"
     owner: "Groupe D, distributeur (EPIC-235, FR-121) — un paiement enregistré depuis le dossier ; le même reste dû partout ; prospera-recouvrement-service (par paiement)"
