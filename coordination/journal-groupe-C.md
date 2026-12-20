@@ -4,6 +4,15 @@
 
 ## État
 
+- 🖥 STORY-1294 — **code** : sinistres PR #38 (`MNV-1294`, tête `71909a0`, base `MNV-1293`), non fusionnée, à intégrer par le
+  poste 1 (après #34, #35, #36 et #37). Les délais légaux du corporel automobile : chronomètre calculé à chaque lecture
+  (12 mois, décès 8 mois, provisionnelle, définitive après consolidation, demande motivée 30 jours), séparé des délais
+  internes ; suspensions automatiques des art. 247 et 249-250 fusionnées avec les saisies ; pénalité de 5 % par mois
+  entamé exposée (montant, base, période, source, « estimation, base non validée »), jamais payée ; faits datés et
+  signés ; réduction motivée du `RESP` ou du `DG`. 1 GET en lecture seule (manifeste `7f151b7f`), 2 POST ; aucun fait
+  neuf, aucun paiement. **Reste à prouver sur le poste 1** : `docker compose up`, banc MongoDB réel (`delaisLegaux`), e2e
+  sans stub, suites de câblage et Kafka, rebase après #34 → #37. **Demande → B** : l'alerte « échéance légale proche ou
+  dépassée » se lit sur `GET …/delais-legaux` et sur les jalons de 989. Fiche : `stories/STORY-1294.md`.
 - 🖥 STORY-1293 — **code** : sinistres PR #37 (`MNV-1293`, tête `c737a39`, base `MNV-1292`), non fusionnée, à intégrer par le
   poste 1 (après #34, #35 et #36). L'offre définitive, provisionnelle (corporel) ou partielle (hors corporel) née de la
   décision validée, scellée par son empreinte, avec ses mentions légales verrouillées ; l'envoi est la transition 10b avec
@@ -495,6 +504,9 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ B (20/12, STORY-1294, poste 2)** : pour notifier une échéance légale du corporel (offre due, demande motivée à répondre),
+  lire `GET /api/v1/sinistres/dossiers/{id}/delais-legaux` (états `PROCHE`, `DEPASSEE`, `TARDIVE`) ; rien d'autre à construire
+  côté `sinistres`. Aucune demande à `paiement` ni à `assurance` : la pénalité n'est jamais payée ici.
 - **→ B (20/12, STORY-1285 et STORY-1286, intégrées par C) : recopie du manifeste `missions` en 0.10.0** au catalogue, une
   seule fois pour les deux stories (la 0.9.0 ne se recopie pas seule ; la 0.10.0 contient aussi la 0.8.0 de 1240, encore
   ouverte ci-dessous). Une lecture neuve dans `routesLectureSeule` : `GET …/missions/{missionId}/lettre/clauses` ; aucun
