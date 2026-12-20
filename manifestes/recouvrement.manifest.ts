@@ -68,13 +68,13 @@
 
 export const MANIFESTE_RECOUVREMENT = {
   code: 'recouvrement',
-  version: '1.0.0',
+  version: '1.0.1',
 
   // C1 : aucune dépendance dure vers un module d'une seule verticale (annexe A.17 point 8 du PRD distributeur).
   depends: [
     {
       code: 'paiement',
-      raison: 'La Créance (registre unique), les promesses et les liens de paiement sont portés par paiement.',
+      raison: 'La Créance (registre unique), le constat de la tenue des promesses et les liens de paiement sont portés par paiement ; la promesse elle-même est écrite par recouvrement (STORY-1303).',
     },
     {
       code: 'notification',
