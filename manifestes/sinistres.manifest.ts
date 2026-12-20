@@ -306,6 +306,8 @@ export const MANIFESTE_SINISTRES = {
     'GET /api/v1/sinistres/comite/seances', // STORY-1292 : les séances du comité, leur délai et leur mode (séance ou écrite) (FR-79), figée
     'GET /api/v1/sinistres/comite/seances/{id}', // STORY-1292 : une séance : présents, votes nominatifs, décisions (FR-79), figée
     'GET /api/v1/sinistres/comite/seances/{id}/proces-verbal', // STORY-1292 : le procès-verbal scellé de la séance (FR-79), figée
+    'GET /api/v1/sinistres/dossiers/{id}/offre', // STORY-1293 : les offres du dossier (empreinte, mentions légales, envoi et sa preuve) et le délai d'envoi lu à l'instant (FR-82, FR-84), figée
+    'GET /api/v1/sinistres/offres/a-envoyer', // STORY-1293 : l'alerte des offres validées non envoyées, terme en heures ouvrées et retard (FR-84), figée
     'GET /api/v1/sinistres/dossiers/{id}/decision', // STORY-1290 : la fiche de décision figée à l'envoi en validation, ses tolérances et les renvois motivés (FR-77, FR-80), figée
     'GET /api/v1/instance/sinistres/{organisationId}/export',
   ],
