@@ -1,6 +1,6 @@
 # STORY-1294 : les délais légaux du corporel et la pénalité de 5 % par mois
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-20 **avant le code** ; code attendu : `prospera-sinistres-service` branche `MNV-1294`, PR empilée sur #37 (`MNV-1293`, tête `c737a39`), elle-même sur #36, #35, #34.
+Status: code (poste 2) — fiche écrite le 2026-12-20 **avant le code** ; code rendu le 2026-12-20 : sinistres PR **#38** (`MNV-1294`, tête `71909a0`, base `MNV-1293`), non fusionnée, à intégrer par le poste 1 après #34, #35, #36 et #37.
 
 **Complexité :** forte (un chronomètre légal composé de lignes réglementaires séparées des délais internes, des suspensions automatiques et saisies qui décalent le terme sans jamais l'effacer, une pénalité calculée et exposée avec sa base, sa période et sa source, une réduction motivée journalisée)
 
@@ -73,3 +73,19 @@ Le référentiel des échéances (989) sait ouvrir l'offre d'indemnité à l'acc
 ## Reste (hors 1294)
 
 - 1295 : accord, contre-proposition, refus, `EXPIREE`, `RETOURNEE`, relances ; 1296 et suivantes (hors poste 2) : dénonciation de 15 jours, paiement sous un mois, pénalité de paiement, ligne de provision « risque de pénalité » ; assureur meneur (J-11) ; fonds de garantie (FR-111) ; articulation suspension et saisine du juge (J-32, à valider par le juriste : les échéances restent affichées) ; écrans (A).
+
+---
+
+## Livraison (poste 2)
+
+**2026-12-20** — `prospera-sinistres-service` **#38** (`MNV-1294`, tête `71909a0`, base `MNV-1293`, non fusionnée, empilée sur #34, #35, #36, #37) :
+
+- `delais-legaux/` : `delais-legaux-2026.1.json` (taux 5 %, art. 233, base `OFFRE`, `baseValidee: false`, suspensions de 1 mois et de 6 semaines ; empreinte `cfbcc1f1…` testée), `delais-legaux.ts` (pur : le chronomètre calculé à la lecture sur le référentiel de la survenance et le calendrier de la compagnie, suspensions automatiques 247 et 249-250 fusionnées avec les saisies de 989, pénalité par mois entamé, base lue d'une seule façon, jugement des faits et des réductions) ; `dossiers/` : `GET …/delais-legaux`, `POST …/delais-legaux/faits`, `POST …/delais-legaux/penalite/reduction`, `Dossier.delaisLegaux` (Mixed), l'échéancier de 989 reçoit les faits et, à la 10b, `OFFRE_PROVISIONNELLE_ENVOYEE` ou `OFFRE_DEFINITIVE_ENVOYEE`.
+- **Prouvé sans Docker** : 36 purs + 13 de service (dépôt mémoire) + 4 d'invariant de route ; suite complète 83 suites vertes sur 86 (1454 tests verts ; 2 suites rouges attendues : `app.module.invariant`, `app-cablage.invariant`, binding Kafka natif absent ; 1 skipped) ; `tsc --noEmit`, `eslint` des fichiers touchés, `npm run build` : 0. **20 mutations, toutes rouges** : taux 4 %, mois révolu au lieu d'entamé, base de l'offre ignorée, chronomètre sur un matériel, fait accepté hors corporel automobile, date future acceptée, rectification sans motif, avis tardif ignoré, 6 semaines ramenées à 4, double comptage d'un jour suspendu, suspension postérieure au terme comptée, réduction sans motif, ligne de 12 mois non remplacée au décès, 100 % accepté comme réduction, alerte à 0 jour, offre partielle qui arrête la ligne, pénalité sur toute ligne, événement de l'offre définitive absent à la 10b, pénalité arrêtée à maintenant au lieu de l'envoi, réponse avant sa demande acceptée.
+- **Manifeste `sinistres`** : une lecture seule de plus ; PR de docs prospera-stories #1674 fusionnée (`7f151b7f`), le service y vise son SHA.
+- **Écarts au PRD, nommés** : les suspensions 248, 251, 252, 252 bis et 253 se saisissent à la main (route de 989, avec l'article) ; la ligne « risque de pénalité » de la provision (FR-76) n'est pas écrite (base non validée : « n'entre dans aucun état ») ; le délai de dénonciation de 15 jours et le délai de paiement d'un mois sont aux stories du paiement ; l'alerte de l'échéancier de 989 se pose sur le terme sans suspension automatique (elle peut partir plus tôt que le terme réel, jamais plus tard) et ne couvre que la première demande motivée ; une rectification de date n'actualise pas la ligne stockée de 989 (la vue, elle, est juste).
+- **Pour les suivantes** : 1295 lit la même vue (un refus ou un silence ne rouvre ni n'arrête la ligne ; un litige laisse le chronomètre affiché).
+
+**Reste à prouver sur le poste 1**
+- `docker compose up` du service (route `delais-legaux` du contrôleur des dossiers, champ Mongo `delaisLegaux`) ; suites de câblage (`app.module.invariant`, `app-cablage.invariant`) et Kafka ; banc MongoDB réel (faits et réductions en Mixed, dates relues) ; e2e HTTP sans stub ; rebase sur `origin/dev` après #34, #35, #36 et #37.
+- Le manifeste `sinistres` vise le SHA fusionné `7f151b7f` : rien à recopier si les PR d'avant ne le retouchent pas.
