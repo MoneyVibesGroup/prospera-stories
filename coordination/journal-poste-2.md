@@ -39,7 +39,7 @@
 | 29 | STORY-1292 le comité sinistres : quorum, votes, procès-verbal (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1291) | **code** (20/12) : à intégrer par le poste 1 (après #34, #35) | sinistres #36 |
 | 30 | STORY-1293 l'offre définitive ou provisionnelle, envoyée sous 48 heures ouvrées (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1292) | **code** (20/12) : à intégrer par le poste 1 (après #34, #35, #36) | sinistres #37 |
 | 31 | STORY-1294 les délais légaux du corporel et la pénalité de 5 % par mois (lot 6, EPIC-209) | C | `prospera-sinistres-service` (empilée sur 1293) | **code** (20/12) : à intégrer par le poste 1 (après #34, #35, #36, #37) | sinistres #38 |
-| 32 | STORY-1295 l'accord enregistré, la contre-proposition, le refus qui mène au litige, les relances d'une offre sans réponse (lot 6, EPIC-209, EPIC-211) | C | `prospera-sinistres-service` (empilée sur 1294) | en cours (20/12) | — |
+| 32 | STORY-1295 l'accord enregistré, la contre-proposition, le refus qui mène au litige, les relances d'une offre sans réponse (lot 6, EPIC-209, EPIC-211) | C | `prospera-sinistres-service` (empilée sur 1294) | **code** (20/12) : à intégrer par le poste 1 (après #34, #35, #36, #37, #38) | sinistres #39 |
 | 33 | STORY-1296 l'ordre de règlement né de l'accord : stable, immuable une fois libéré, plusieurs par dossier, rejet par la comptabilité (lot 6, EPIC-210) | C | `prospera-sinistres-service` (empilée sur 1295) | ↩ **rendue au groupe C** (20/12, décision de l'utilisateur : touche au paiement) | — |
 | 34 | STORY-1297 la quittance signée avant paiement, le chèque remis au guichet, le chèque non retiré (lot 6, EPIC-210) | C | `prospera-sinistres-service` (empilée sur 1296) | ↩ **rendue au groupe C** (20/12, décision de l'utilisateur : touche au paiement) | — |
 | 35 | STORY-1298 les espèces plafonnées, les contrôles LBC/FT, le paiement sous 72 h, l'export pour la comptabilité (lot 6, EPIC-210) | C | `prospera-sinistres-service` (empilée sur 1297) | ↩ **rendue au groupe C** (20/12, décision de l'utilisateur : touche au paiement) | — |
@@ -57,6 +57,8 @@
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
+
+🏁 lot 6 terminé (1290 → 1295 en `code`, pile #34 → #39 à intégrer dans l'ordre)
 
 **20/12 : lot 6 arrêté après STORY-1295 (décision de l'utilisateur).** STORY-1296 → 1299 (ordre de règlement,
 quittance et chèque, espèces/LBC-FT/72 h/export, clôture) touchent au paiement : rendues au groupe C, sans fiche.
@@ -96,6 +98,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 13 | STORY-1291 matrice de délégation appliquée à la décision, suppléance, celui qui décide ne paie pas | sinistres #35 | #34 fusionnée d'abord (#35 rebasée sur `dev`) ; manifeste `sinistres` à recopier depuis le SHA fusionné de la PR de docs de 1291 ; `docker compose up` (modèle Mongo `SinistresSuppleance`), suites de câblage et Kafka, banc MongoDB réel, e2e sans stub | |
 | 14 | STORY-1292 comité sinistres, visa du DT | sinistres #36 | #34 puis #35 fusionnées d'abord (#36 rebasée sur `dev`) ; `docker compose up` (modèles Mongo `SinistresComiteComposition`, `SinistresComiteSeance`), suites de câblage et Kafka, banc MongoDB réel, e2e sans stub ; manifeste `sinistres` : origine `5ce965a9` déjà fusionnée, rien à recopier | |
 | 16 | STORY-1294 les délais légaux du corporel et la pénalité de 5 % par mois | sinistres #38 | #34 → #37 fusionnées d'abord (#38 rebasée sur `dev`) ; `docker compose up` (route `delais-legaux`), suites de câblage et Kafka, banc MongoDB réel (`delaisLegaux` en Mixed), e2e sans stub ; manifeste `sinistres` : origine `7f151b7f` déjà fusionnée, rien à recopier | |
+| 17 | STORY-1295 l'accord, la contre-proposition, le refus, les relances d'une offre sans réponse | sinistres #39 | #34 → #38 fusionnées d'abord (#39 rebasée sur `dev`) ; `docker compose up` (routes `offre/accord`, `offre/retour`), suites de câblage et Kafka, banc MongoDB réel (`offres.accord` en Mixed), e2e sans stub ; manifeste `sinistres` inchangé, rien à recopier | |
 | 15 | STORY-1293 l'offre, envoyée sous 48 heures ouvrées | sinistres #37 | #34, #35 et #36 fusionnées d'abord (#37 rebasée sur `dev`) ; `docker compose up` (contrôleur `OffresController`), suites de câblage et Kafka, banc MongoDB réel (`offres` en Mixed), e2e sans stub ; manifeste `sinistres` : origine `7830b30a` déjà fusionnée, rien à recopier | |
 
 **Groupe B**

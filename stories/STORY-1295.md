@@ -1,6 +1,6 @@
 # STORY-1295 : l'accord enregistré, la contre-proposition, le refus qui mène au litige, les relances d'une offre sans réponse
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-20 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-20 **avant le code** ; code rendu le 2026-12-20 : sinistres PR **#39** (`MNV-1295`, tête `d1fc92a`, base `MNV-1294`), non fusionnée, à intégrer par le poste 1 après #34, #35, #36, #37 et #38.
 
 **Complexité :** forte (trois réponses possibles à une offre, chacune avec ses preuves et sa séparation des tâches ; un accord qui libère l'argent sans être l'ordre ; un silence qui se lit au terme de réponse ; aucune échéance légale arrêtée par une réponse qui n'en est pas une)
 
@@ -73,3 +73,18 @@ Une offre est partie (1293) ; le dossier reste en `OFFRE_ENVOYEE` et rien ne dit
 
 - 1296 et suivantes, **rendues au groupe C** : l'ordre de règlement né de la transition 14, sa stabilité, le rejet par la comptabilité, la quittance, le chèque, les espèces, le paiement sous 72 h, la dénonciation (transition 42, `PREUVE_RECEPTION_ABSENTE`).
 - EPIC-211 : la sortie du litige (transition 30, offre partielle sur la part non contestée, FR-124), la contre-expertise ordonnée, la revue de provision à l'entrée en litige (écart de 2 000 000 FCFA), la saisine du juge et son signalement anticipé (art. 239), le classement sans suite et la clôture.
+
+---
+
+## Livraison (poste 2)
+
+**2026-12-20** — `prospera-sinistres-service` **#39** (`MNV-1295`, tête `d1fc92a`, base `MNV-1294`, non fusionnée, empilée sur #34 → #38) :
+
+- `offre/reponse.ts` + `reponse-2026.1.json` (empreinte `ddbd9984…` testée) : accord, contre-proposition, refus, pli retourné, suivi lu à l'instant ; la machine reçoit trois faits calculés (`CONTRE_PROPOSITION_ENREGISTREE`, `REFUS_ENREGISTRE`, `OFFRE_SANS_REPONSE`), la table `2026.2` ne change pas ; `partie` compte enregistrer l'accord comme acte de partie ; le service range l'accord, applique les événements d'échéance, lève les relances, pose le constat `ACCORD_ENREGISTRE` (remis à faux à l'envoi d'une offre neuve) ; 2 POST (accord, retour), champ `reponse` aux transitions 15 et 16, `suivi` dans `GET …/offre` (manifeste inchangé).
+- **Prouvé sans Docker** : 18 tests purs, 12 de service (dépôt mémoire), machine 383 (fixtures adaptées : les trois conditions sont calculées), invariant de route adapté ; suite `src/modules/sinistres` complète : 45 suites vertes, 1089 tests verts sur 1090 (1 ignoré) après correction de trois tests (deux de la garde de police rangeaient l'accord avant l'envoi) ; build, eslint et prettier propres sur les fichiers touchés ; **13 mutations rouges** (seuil strict, même agent, montant identique, terme de réponse, canaux retournables, empreinte de l'offre signée, séparation, rôle de l'accord, date d'éligibilité, signature future, acte de partie, refus et silence calculés par la machine).
+- **Écarts au PRD, nommés** : la transition 14 et l'ordre (1296, rendue au groupe C) ; la dénonciation et `PREUVE_RECEPTION_ABSENTE` (J-39) ; la sortie du litige, l'offre partielle, la contre-expertise ordonnée, la revue de provision à l'entrée en litige, l'avertissement de saisine anticipée (art. 239) ; l'envoi physique de la relance (notification) ; le classement sans suite lui-même (le fait est calculé, la sortie est à EPIC-211).
+- **Pour 1296** : lire `offre.accord` (complet, `empreinteOffre`, `eligibleLe`, `enregistrements[].par`) et le constat `ACCORD_ENREGISTRE`.
+
+**Reste à prouver sur le poste 1**
+- `docker compose up` du service (contrôleur, DTO, champs Mongo `offres.accord|contreProposition|refus|retour`) ; suites de câblage et Kafka ; banc MongoDB réel (dates relues en `Date`) ; e2e.
+- Rebase de la pile #34 → #39 dans l'ordre ; le manifeste `sinistres` n'a pas changé : rien à recopier.
