@@ -302,6 +302,10 @@ export const MANIFESTE_SINISTRES = {
     'GET /api/v1/sinistres/dossiers/{id}/evaluations', // STORY-1013 : les évaluations arrêtées du dossier, versions et décompte figés, et les cinq montants (FR-75), figée
     'GET /api/v1/sinistres/dossiers/{id}/separation', // STORY-1291 : les constats de séparation des tâches du dossier, CONFORME, ALERTE ou VIOLATION (FR-81), figée
     'GET /api/v1/sinistres/suppleances', // STORY-1291 : les suppléances datées de la signature, lues par AUD, DG, DT et RESP (FR-78), figée
+    'GET /api/v1/sinistres/comite/composition', // STORY-1292 : la composition du comité sinistres (un titulaire et un suppléant par siège), lue par AUD, DG, DT et RESP (FR-79), figée
+    'GET /api/v1/sinistres/comite/seances', // STORY-1292 : les séances du comité, leur délai et leur mode (séance ou écrite) (FR-79), figée
+    'GET /api/v1/sinistres/comite/seances/{id}', // STORY-1292 : une séance : présents, votes nominatifs, décisions (FR-79), figée
+    'GET /api/v1/sinistres/comite/seances/{id}/proces-verbal', // STORY-1292 : le procès-verbal scellé de la séance (FR-79), figée
     'GET /api/v1/sinistres/dossiers/{id}/decision', // STORY-1290 : la fiche de décision figée à l'envoi en validation, ses tolérances et les renvois motivés (FR-77, FR-80), figée
     'GET /api/v1/instance/sinistres/{organisationId}/export',
   ],
