@@ -611,15 +611,17 @@ reserved_ranges:
       GET en lecture seule (origine du manifeste `5ce965a9`) ; aucun fait neuf. Reste au poste 1 : `docker compose up`,
       suites Kafka et de câblage, banc MongoDB réel, e2e sans stub, rebase après #34 et #35. Fiche : stories/STORY-1292.md.
   - range: "STORY-1293"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-209, FR-82, FR-84) — l'offre définitive ou provisionnelle, envoyée sous 48 heures ouvrées ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1293.md"
     reserved_on: "2026-12-19"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 6 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
-      par le poste 2, codée sans Docker dans l'ordre du dossier (1290 → 1299, PR empilées), rendue en `code` (PR non
-      fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire
-      juste avant le code.
+      🖥 poste 2 : code rendu le 2026-12-20, sans Docker — sinistres PR #37 (`MNV-1293`, tête `c737a39`, base `MNV-1292`),
+      non fusionnée, à intégrer par le groupe C (après #34, #35, #36). L'offre définitive, provisionnelle ou partielle
+      née de la décision validée, scellée, envoyée par la 10b avec canal, preuve et personne, délai de 48 heures ouvrées
+      du calendrier de la compagnie, alerte du RESP (2 GET en lecture seule, manifeste 7830b30a) ; aucun fait neuf.
+      20 mutations rouges. Reste au poste 1 : docker compose up, banc MongoDB réel, e2e, suites Kafka et de câblage,
+      rebase. Fiche : stories/STORY-1293.md.
   - range: "STORY-1294"
     status: "in-progress"
     owner: "Groupe C, assurance (EPIC-209, FR-85) — les délais légaux du corporel et la pénalité de 5 % par mois ; prospera-sinistres-service"
