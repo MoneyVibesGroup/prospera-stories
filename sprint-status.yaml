@@ -508,6 +508,7 @@ reserved_ranges:
       du 19/12) : prise le 2026-12-19 par le poste 2, backend seul, codée sans Docker dans l'ordre (1300 → 1305, PR
       empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
       poste 1 ne la prend. Fiche à écrire juste avant le code.
+      Fiche écrite le 20/12 avant le code (stories/STORY-1303.md : FR-118 ; la liste disait FR-117, 118) ; 1305 retirée par l'utilisateur.
   - range: "STORY-1304"
     status: "in-progress"
     owner: "Groupe D, distributeur (EPIC-235, FR-119, FR-120) — le crédit bloqué après 60 jours d'échéance ; seul le DAF le débloque ; prospera-recouvrement-service, prospera-ventes-service (applique le blocage)"
