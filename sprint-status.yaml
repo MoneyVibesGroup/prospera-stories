@@ -499,7 +499,7 @@ reserved_ranges:
       après #3, #4 (docker compose up, test:int, Kafka, un envoi réel par notification). Les PR 1303 → 1305 s'empilent sur
       `MNV-1302`. Fiche : stories/STORY-1302.md (FR-115 du PRD ; la liste disait FR-116).
   - range: "STORY-1303"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe D, distributeur (EPIC-235, FR-117, FR-118) — les promesses de paiement, déplacées de paiement vers le recouvrement ; une promesse non tenue relance ; prospera-recouvrement-service, prospera-paiement-service (retrait du module promesses)"
     source_doc: "prospera-stories/stories/STORY-1303.md"
     reserved_on: "2026-12-19"
@@ -509,6 +509,10 @@ reserved_ranges:
       empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
       poste 1 ne la prend. Fiche à écrire juste avant le code.
       Fiche écrite le 20/12 avant le code (stories/STORY-1303.md : FR-118 ; la liste disait FR-117, 118) ; 1305 retirée par l'utilisateur.
+      🖥 poste 2 : CODÉE sans Docker le 2026-12-20 ; PR prospera-recouvrement-service #6 (`MNV-1303`, base `MNV-1302`) et
+      prospera-paiement-service #141 (retrait, base `dev`), NON fusionnées, à intégrer par le groupe D sur le poste 1 après
+      notification #108 puis recouvrement #3, #4, #5, #6, et seulement ensuite paiement #141 (reprise des promesses d'abord).
+      Manifestes amendés à la source (prospera-stories #1677). Livraison : stories/STORY-1303.md.
   - range: "STORY-1304"
     status: "in-progress"
     owner: "Groupe D, distributeur (EPIC-235, FR-119, FR-120) — le crédit bloqué après 60 jours d'échéance ; seul le DAF le débloque ; prospera-recouvrement-service, prospera-ventes-service (applique le blocage)"
