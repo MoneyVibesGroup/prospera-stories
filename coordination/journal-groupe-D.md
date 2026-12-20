@@ -11,9 +11,10 @@
   groupe 2 « distributeur », décision de l'utilisateur du 19/12). Recouvrement, `prospera-recouvrement-service`
   (EPIC-235) : 1300 dossier par tiers (FR-113, 114), 1301 escalade et file du jour (FR-115), 1302 relance WhatsApp et
   repli SMS (FR-116), 1303 promesses déplacées de `paiement` (FR-117, 118), 1304 crédit bloqué à 60 jours, déblocage
-  par le DAF (FR-119, 120), 1305 paiement depuis le dossier (FR-121). Terrain, `prospera-terrain-service` (EPIC-233) :
+  par le DAF (FR-119, 120), ~~1305 paiement depuis le dossier (FR-121)~~ ⏸ retirée par l'utilisateur le
+  20/12 « pour le moment » (non commencée, réservation levée). Terrain, `prospera-terrain-service` (EPIC-233) :
   1306 plan de journée (FR-173, 100), 1307 la visite (FR-101 → 103), 1308 commande, espèces, remise et écart (FR-104 →
-  106), 1309 vue du superviseur, backend (FR-107, 108, 174). Deux chaînes de PR empilées (1300 → 1305, 1306 → 1309).
+  106), 1309 vue du superviseur, backend (FR-107, 108, 174). Deux chaînes de PR empilées (1300 → 1304, 1306 → 1309).
   Les écrans restent à D. **Aucune session du poste 1 ne les prend.** Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1306 — **code** (19/12) : terrain PR #5 (base dev, non fusionnée, tête d0bba4d), à intégrer par le poste 1 : le plan de journée et la tournée ordonnée, `prospera-terrain-service` (module `terrain`, EPIC-233 ; 1307 s'empile dessus).
 - 🖥 STORY-1307 — **code** (20/12) : terrain PR #6 (base `MNV-1306`, non fusionnée, tête 5a24859), à intégrer par le poste 1 après #5 : la visite, « Y aller » (une seule `EN_COURS` par agent), clôture à 200 m ou avec motif, une seule visite comptée, fait `terrain.visite.changed@1` par outbox (relais Kafka au poste 1), `prospera-terrain-service` (module `terrain`, EPIC-233 ; 1308 s'empile dessus). Prouvé : tsc, lint, build, unitaires 446, e2e 41, intégration 38/38 sur vrai MongoDB 7 (sans Docker), mutations 30/32 ; corrige `poserEtatDuTiers` de 1306. Suivi : `coordination/journal-poste-2.md`.
