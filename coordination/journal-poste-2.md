@@ -52,7 +52,7 @@
 | 42 | STORY-1305 un paiement enregistré depuis le dossier ; le même reste dû partout (lot 6 groupe 2, EPIC-235) | D | `prospera-recouvrement-service (par paiement)` (empilée sur 1304) | ⏸ **retirée du lot par l'utilisateur (20/12), pour le moment** : non commencée, réservation levée | — |
 | 43 | STORY-1306 le plan de journée et la tournée ordonnée (lot 6 groupe 2, EPIC-233) | D | `prospera-terrain-service (module terrain)` | **code** (19/12) : à intégrer par le poste 1 (terrain #5) | terrain #5 |
 | 44 | STORY-1307 la visite : « Y aller », clôture à moins de 200 m ou avec un motif, une seule visite comptée (lot 6 groupe 2, EPIC-233) | D | `prospera-terrain-service (module terrain)` (empilée sur 1306) | **code** (19/12) : à intégrer par le poste 1 (après #5) | terrain #6 |
-| 45 | STORY-1308 la commande et l'encaissement d'espèces en visite, la remise de caisse et son écart (lot 6 groupe 2, EPIC-233) | D | `prospera-terrain-service (vers commande et paiement)` (empilée sur 1307) | réservée (19/12), codée dans l'ordre du groupe 2 | — |
+| 45 | STORY-1308 la commande et l'encaissement d'espèces en visite, la remise de caisse et son écart (lot 6 groupe 2, EPIC-233) | D | `prospera-terrain-service (vers commande et paiement)` (empilée sur 1307) | **code** (20/12) : à intégrer par le poste 1 (après #5, #6) | terrain #7 |
 | 46 | STORY-1309 la vue du superviseur : la tournée telle qu'elle s'est passée (backend seul ; l'écran de prospera-app reste à D) (lot 6 groupe 2, EPIC-233) | D | `prospera-terrain-service (module terrain)` (empilée sur 1308) | réservée (19/12), codée dans l'ordre du groupe 2 | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
