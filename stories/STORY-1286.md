@@ -1,6 +1,6 @@
 # STORY-1286 : Le modèle de base 2027.1 à variantes par famille de mission — la lettre prend les variantes des prestations de la mission
 
-Status: code (poste 2, PR cabinet #17) — fiche écrite le 2026-12-16 par une sous-session du groupe C, **avant le code**, sur la
+Status: done (2026-12-20 ; intégrée par le poste 1 : `prospera-cabinet-service` **#17** → `dev` `46fbd80` ; la **2027.1 n'est pas publiée** : elle attend la relecture d'un expert-comptable inscrit) — fiche écrite le 2026-12-16 par une sous-session du groupe C, **avant le code**, sur la
 demande de D du 16/12 (`coordination/recherche-lettre-de-mission-2026-12-16.md` § 4 et § 5.3 AC-9) et les arbitrages du
 PO du 16/12 (Fable, choix 5 : une story à part) ; complétée le 2026-12-18 par le **poste 2** (règle §1.11 de
 `REGLES-DES-GROUPES.md`) juste avant le code : « Existant relu », D-1286-9 → 27, questions au PO, contrat corrigé. Codée sans
@@ -163,6 +163,17 @@ Le modèle de 2026.1 n'a pas de variantes : une clause a un seul texte. Sans cet
   (`LETTRE_CLAUSE_OBLIGATOIRE`). Non levé dans cette story (un retrait délibéré demande un champ de brouillon, une revue et un
   texte de différences). **Défaut : la 2027.1 garde les clés `objet` et `responsabilites`** (par exemple `objet` porte
   `{{mission.perimetre}}`, ce qui règle aussi Q-PO-1286-6) ; sinon, une story de plus : `retraits` explicites au brouillon.
+- **Q-PO-1286-6 et Q-PO-1286-7 — tranchées par Fable le 20/12 : défaut CONFIRMÉ.** La 2027.1 garde `objet` et
+  `responsabilites`, obligatoires ; pas de story `retraits` (à ouvrir seulement si le relecteur exige un vrai retrait).
+  `objet` = le paragraphe d'ouverture du plan OHADA (M4 : termes, objectif, nature, limites), au rang 5, avec
+  `{{mission.perimetre}}` et `{{mission.date_entretien}}` : la clé `ouverture` n'est pas créée. `responsabilites` = les
+  responsabilités de la direction et du professionnel (M8, M9 : « Vous demeurez responsable… », diligence, éthique),
+  sorties de `notre-mission`, qui garde normes, référentiel et usage prévu. Appliqué à la 2027.1 d'essai
+  (`test/fixtures/modele-2027-1.ts`) et à la note (§ 4.2, § 4.3). **La publication reste bloquée** par la relecture d'un
+  expert-comptable inscrit, faite sur le texte ainsi réparti. Point à vérifier à la saisie (« la console laisse-t-elle
+  placer `objet` au rang 5 ? ») : **vérifié à l'intégration** sur la 2027.1 d'essai (spec de la console et e2e MongoDB :
+  vérifiée et publiée dans la base du test après la 2026.1, `objet` au rang 5 ; sans `objet` ou `responsabilites` :
+  `LETTRE_CLAUSE_OBLIGATOIRE`).
 
 ## Critères d'acceptation
 
@@ -222,3 +233,42 @@ régénéré.
   lettre 2027.1, console ; patron `test/missions.e2e-spec.ts`) ; OpenAPI régénérée à l'exécution ; rebase après #15 et #16 ; la
   publication de la 2027.1 attend la relecture par un expert-comptable **et** la réponse à Q-PO-1286-7.
 - **Pour A (AP-52, FE-144, portées par C)** : lire/écrire `variantes`, `oblig`, `famille` ; saisir `mandat`, `preavisMois`, `inscription`.
+
+## Intégration (poste 1) — 2026-12-20
+
+**Fusion :** `prospera-cabinet-service` **#17** en « Rebase and merge » → `dev` **`46fbd80`** (tête de branche testée
+`cb90d00`, arbre identique). Rebase de `f939bdd` sur `dev` `af8b6d1` (#16 fusionnée) sans conflit : les commits de #15
+(`a76400b`) et de #16 (`cba4d7d`) sont sautés, déjà sur `dev`. **La 2027.1 n'est pas publiée** (relecture d'un
+expert-comptable inscrit).
+
+**Défauts corrigés dans la PR** (le code du service n'a pas changé ; les tests étaient périmés par le contrat de 1286, jamais
+joués sur le poste 2) :
+- `modele-de-base-console.e2e-spec.ts` (e2e sans conteneur) attendait 20 informations : la liste fermée en compte 49.
+  **Rouge sur la tête rebasée.**
+- Sur un vrai MongoDB, **10 rouges** dans `missions.e2e-spec.ts` (l'identité des réglages porte `inscription: ''` ; 49
+  informations) et `lettre-adaptee.e2e-spec.ts` (sa 2026.2 d'essai publiait une clause `mandat-registre-donateurs` sans
+  `{{mandat.reference}}`, que D-1286-15 refuse). Tests mis au contrat ; scénario de 1285 inchangé.
+- Q-PO-1286-7 (Fable, 20/12) appliquée à la 2027.1 d'essai, avec un test de la console (`objet` au rang 5, retraits
+  refusés).
+- L'e2e MongoDB (non écrit sur le poste 2) : `test/modele-2027-variantes.e2e-spec.ts`. La pile
+  `scripts/recette/1286/pile-1286.yml` et le scénario `gate-1286.mjs`.
+
+**Prouvé sur le poste 1** (commentaire « Preuves locales (sans CI GitHub) » de la PR) :
+- prettier, eslint, tsc et build : 0. Unitaires : 52 suites, **663** réussis, 5 sautés.
+- **e2e sur vrai MongoDB en jeu de répliques : 11 suites, 89/89**, dont `modele-2027-variantes` 7/7 :
+  - la famille au catalogue (écrite, relue, modifiée ; `AUDIT` refusée) ;
+  - la console : la 2027.1 d'essai publiée dans la base du test (famille inconnue : `LETTRE_CLAUSE_INVALIDE` ; `objet` ou
+    `responsabilites` retirés : `LETTRE_CLAUSE_OBLIGATOIRE`) ;
+  - « tenue + paie » : `TENUE_PRESENTATION` puis `SOCIAL` dans `nature` et `travaux`, segment verrouillé, annexes A et B
+    (B préremplie), préavis, référentiel ; `LETTRE_AUCUNE_FAMILLE` dès la composition ; gestes refusés ;
+  - l'inscription exigée à l'envoi ; la clause du mandat (EBNL seul, référence exigée, figée dans la lettre, SYCEBNL).
+- Images `verification` et `runtime` (Node 24). **`docker compose up`** du service (MongoDB rs, Kafka KRaft) : démarré,
+  aucune `UnknownDependenciesException`.
+- **Scénario `gate-1286` 18/18** sur le vrai service, derrière la vraie garde du module : famille au catalogue ; **sans
+  régression sur la 2026.1** (mission sans famille, 10 clauses, envoi sans inscription) ; inscription aux réglages ; mandat
+  d'un EBNL ; console (refus nommés, brouillon à variantes programmé et relu en base) ; **OpenAPI à l'exécution**
+  (`famille`, `variantes`, `oblig`, `preavisMois`, `mandat`, `inscription`).
+
+**Reste ouvert :** **→ B** : recopie du manifeste `missions` **0.10.0** (une seule, pour #16 et #17 ; journal de C).
+**→ A/C** : AP-52 et FE-144 (variantes, `oblig`, `famille`, `mandat`, `preavisMois`, `inscription`). La publication de
+la 2027.1 par la console, après relecture.

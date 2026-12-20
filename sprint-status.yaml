@@ -325,7 +325,7 @@ reserved_ranges:
       Corrigé à l'intégration : une réécriture identique au modèle n'écrit plus « CLAUSE_REECRITE » à l'historique (rien,
       ou CLAUSE_RETOUR_AU_MODELE). Manifeste missions 0.9.0 : recopie par B en une fois, en 0.10.0, après #17 (1286).
   - range: "STORY-1286"
-    status: "code"
+    status: "done"
     owner: "Groupe C, lot 10 (EPIC-268, 5 pts, P5) — le modèle de base 2027.1 à variantes par famille de mission (tenue et présentation, social, fiscal, conseil), annexes A et B, clause mandat-registre-donateurs des EBNL (prospera-cabinet-service) ; livrée AVANT la publication de la 2027.1, publication après relecture par un expert-comptable inscrit"
     source_doc: "prospera-stories/stories/STORY-1286.md"
     reserved_on: "2026-12-16"
@@ -335,8 +335,13 @@ reserved_ranges:
       `code` (PR non fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend.
       CODE le 2026-12-18 (poste 2) : PR cabinet #17 (base MNV-1285, empilée sur #16, non fusionnée) ; fiche D-1286-9 → 27, Q-PO-1286-1 → 7
       (⚠ Q-PO-1286-7 : la console refuse la 2027.1 du plan de la note) ; manifeste missions 0.10.0 (→ B : recopie). 52 suites / 660 tests,
-      11 mutations rouges, sans Docker. Reste au poste 1 : docker compose up, e2e Mongo (non écrit), OpenAPI à l'exécution ;
-      intégrer après #15 et #16.
+      11 mutations rouges, sans Docker.
+      Fait le 2026-12-20 : intégrée par C sur le poste 1 : prospera-cabinet-service PR #17 fusionnée → dev `46fbd80`
+      (rebasée sur dev af8b6d1). Preuves : unitaires 663, e2e MongoDB réel 89/89 (modele-2027-variantes 7/7, écrit à
+      l'intégration), docker compose up, gate-1286 18/18 (garde réelle, famille au catalogue, 2026.1 sans régression,
+      console, OpenAPI). Tests périmés par 1286 corrigés (49 informations, identite.inscription, pastille du mandat).
+      Q-PO-1286-6 et 7 tranchées par Fable le 20/12 (défaut confirmé : objet au rang 5, responsabilites). 2027.1 NON
+      publiée (relecture d'un expert-comptable inscrit). → B : recopie du manifeste missions 0.10.0.
   - range: "STORY-1287"
     status: "done"
     owner: "Groupe D, hors plan du lot 9 (EPIC-281, 8 pts) — PaddleOCR dans document-service : sidecar Python (PP-OCR, fr, processeur) dans ocr-paddle/, PaddleOcrProvider choisi par OCR_PROVIDER (Tesseract par défaut et en repli, cause notée), lignes et mots avec zones pour les citations, orientation des photos, mesure comparative Tesseract / PaddleOCR (prospera-ocr-service)"

@@ -69,12 +69,15 @@
   l'intégration : une réécriture identique au modèle n'écrit plus `CLAUSE_REECRITE` à l'historique (rien, ou
   `CLAUSE_RETOUR_AU_MODELE`). Forme des contrats inchangée. **Recopie du manifeste `missions` : elle attend #17** (B fera
   une seule recopie, en 0.10.0, après #16 et #17 ; pas de demande 0.9.0). Fiche `stories/STORY-1285.md` (done).
-- 🖥 STORY-1286 — **code** : cabinet PR #17 (`MNV-1286`, tête `f939bdd`, base `dev` depuis le 20/12 : #16 fusionnée, `dev` `af8b6d1` ; à rebaser ; non fusionnée), à intégrer par le
-  poste 1 (après #15 et #16) : le modèle de base 2027.1 à variantes par famille de mission, annexes A et B obligatoires, clause du mandat
-  des EBNL, `prospera-cabinet-service` (module `missions`), manifeste `missions` 0.10.0 (→ B : recopie). Prouvé sans Docker : lint, `tsc`,
-  build, 52 suites / 660 tests verts, 11 mutations rouges. **Reste à prouver sur le poste 1** : `docker compose up`, e2e MongoDB (non écrit),
-  OpenAPI à l'exécution. **⚠ Q-PO-1286-7 : la console ne peut pas publier la 2027.1 du plan de la note** (retire `objet` et
-  `responsabilites`, obligatoires de la 2026.1) : défaut, garder ces deux clés. Suivi : `coordination/journal-poste-2.md`.
+- **STORY-1286 (lot 10, EPIC-268, 5 pts, P5) — DONE le 20/12** : le modèle de base 2027.1 à variantes par famille de
+  mission (annexes A et B obligatoires, clause du mandat des EBNL), codé par le poste 2, **intégré par le poste 1** :
+  cabinet #17 → `dev` `46fbd80`. Unitaires 663 ; e2e MongoDB réel 89/89 (dont `modele-2027-variantes` 7/7, écrit à
+  l'intégration) ; `docker compose up` ; `gate-1286` 18/18 (garde réelle, famille au catalogue, 2026.1 sans régression,
+  console, OpenAPI). Corrigé à l'intégration : des tests périmés par 1286 (49 informations, `identite.inscription`, pastille
+  du mandat D-1286-15 ; 11 rouges, code du service inchangé). **Q-PO-1286-6 et 7 tranchées par Fable (20/12)** : la 2027.1
+  garde `objet` (rang 5, ouverture M4, `{{mission.perimetre}}`) et `responsabilites` (M8, M9) ; 2027.1 d'essai et note
+  § 4.2 alignées. **La 2027.1 n'est pas publiée** : relecture d'un expert-comptable inscrit. **→ B** : recopie du manifeste
+  `missions` 0.10.0 (demande ci-dessous). Fiche `stories/STORY-1286.md` (done).
 - **STORY-1262 (lot 10 n° 35, EPIC-284, 8 pts) — DONE le 19/12** : budget SYCEBNL par exercice et par ligne (versions
   append-only), engagements, tableau d'exécution budgétaire, codé par le poste 2, **intégré par le poste 1** : bilan #231 →
   `dev` `dcbf0e5`. Conflits résolus (plans C13 ; contrôleurs gardés 45/39 et 39/27 après 1239) ; `openapi.json` régénéré
@@ -479,6 +482,12 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ B (20/12, STORY-1285 et STORY-1286, intégrées par C) : recopie du manifeste `missions` en 0.10.0** au catalogue, une
+  seule fois pour les deux stories (la 0.9.0 ne se recopie pas seule ; la 0.10.0 contient aussi la 0.8.0 de 1240, encore
+  ouverte ci-dessous). Une lecture neuve dans `routesLectureSeule` : `GET …/missions/{missionId}/lettre/clauses` ; aucun
+  droit neuf, aucun fait publié. **Le manifeste qui fait foi** : `prospera-stories` `main` `207915c`
+  (`manifestes/missions.manifest.ts`, sha256 `a26ffa75c1e22b37ab7c29451d5587bd664870931f275ade673377820828be71`), identique à
+  l'octet à la copie de `prospera-cabinet-service` `dev` après #16 (`af8b6d1`) et #17 (`46fbd80`). — ouverte
 - **→ B (19/12, STORY-1284 ; mise à jour le 20/12)** — ✅ **servie par B** (20/12 : catalogue #153 `75d10d7`, dossier #77 `8595897`, six sha256 recalculés à balance `2ec517f` concordants ; bilan-service garde sa propre source `paquet-fiscal-togo-2026.json` (AMORCE, ni copie à l'octet ni empreinte de balance) : non touché) : la publication dans `balance-service` est **faite par C** (balance
   #220 → `dev` `2ec517f`, sources identiques à l'octet à fiscal `dev` `64ee7ae` ; les empreintes `0cf3e595…`, `1d4dfc74…`,
   `716764a5…` du 19/12 ne sont jamais parues). **Reste à B** : publier au catalogue les versions ci-dessous (les deux
@@ -1455,6 +1464,11 @@ seulement.
   à placer dans une clause commune (défaut : oui) ; **⚠ Q-PO-1286-7** — la console refuse la 2027.1 du plan de la note (elle retire
   `objet` et `responsabilites`, obligatoires de la 2026.1) : défaut, la 2027.1 garde ces deux clés ; sinon une story de `retraits`
   explicites au brouillon. D-1286-25 à 27 : la console déclare `oblig`, reformule le pied, annexes avant le pied.
+  **Tranchées par Fable le 20/12 : Q-PO-1286-6 et Q-PO-1286-7 CONFIRMÉES** : la 2027.1 garde `objet` (paragraphe
+  d'ouverture M4, rang 5, `{{mission.perimetre}}` ; pas de clé `ouverture`) et `responsabilites` (M8, M9, sorties de
+  `notre-mission`) ; pas de story `retraits` sauf exigence du relecteur. Appliqué à la 2027.1 d'essai (cabinet `dev`
+  `46fbd80`) et à la note § 4.2 et § 4.3. « La console laisse-t-elle placer `objet` au rang 5 ? » : vérifié à l'intégration
+  (spec de la console, e2e MongoDB). La publication reste bloquée par la relecture d'un expert-comptable inscrit.
 - **❓ 2026-12-17 — STORY-1285 : la lettre adaptée pour un client (poste 2).** **Choix par défaut appliqués** (fiche
   `stories/STORY-1285.md`) : **Q-PO-1285-1** — une lettre dont une adaptation est « à revoir » peut partir (non appliquée,
   gardée à l'historique ; défaut : oui) ; **Q-PO-1285-2** — `sources` de l'assistant = liste de textes (défaut) ; **Q-PO-1285-3**

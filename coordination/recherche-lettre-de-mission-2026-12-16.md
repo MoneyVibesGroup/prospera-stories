@@ -214,15 +214,23 @@ moyens », « tacite reconduction », « frais et débours », « conditions gé
 
 Notation : `{{information}}` = une pastille ; **O** = obligatoire ; **F** = facultative ; **V** = verrouillée.
 
+> **Mise à jour du 20/12 (Q-PO-1286-6 et Q-PO-1286-7, tranchées par Fable)** : la 2027.1 garde les clés `objet` et
+> `responsabilites`, obligatoires dans la 2026.1 (la console refuse de retirer une clause obligatoire, D-1266-8). La clé
+> `ouverture` n'est pas créée : `objet` en tient lieu au rang 5 et porte `{{mission.perimetre}}`. `responsabilites` (7 bis)
+> reçoit les responsabilités de la direction et du professionnel (M8, M9), sorties de `notre-mission`. Le texte reste à
+> relire par un expert-comptable inscrit avant la publication. À vérifier à la saisie : la console laisse placer `objet`
+> au rang 5 (prouvé à l'intégration de STORY-1286 sur la 2027.1 d'essai, cabinet `dev` `46fbd80`).
+
 | # | Clé | Titre affiché | O/F/V | Source du plan |
 |---|---|---|---|---|
 | 1 | `entete` | — | O | S5, S6 |
 | 2 | `lieu-date` | — | O | S5, S6 (« Date ») |
 | 3 | `destinataire` | — | O | S5, S6, S7 |
 | 4 | `titre` | Lettre de mission | O | S5 |
-| 5 | `ouverture` | — | O | S5 (paragraphe d'ouverture) |
+| 5 | `objet` | — | O | S5 (paragraphe d'ouverture) ; clé de la 2026.1 (Q-PO-1286-7) |
 | 6 | `entite` | Votre entité | F | S5 « VOTRE ENTITE » |
-| 7 | `notre-mission` | Notre mission | O | S5 « NOTRE MISSION », C.5, S7 §24(b)(d)(e) |
+| 7 | `notre-mission` | Notre mission | O | S5 « NOTRE MISSION », C.5, S7 §24(b) |
+| 7 bis | `responsabilites` | Responsabilités | O | S5 « NOTRE MISSION », S7 §24(d)(e) ; clé de la 2026.1 (Q-PO-1286-7) |
 | 8 | `prestations` | Les prestations retenues | O | S5 « Missions complémentaires » |
 | 9 | `duree` | Durée de la mission | O | S5 « Durée de la mission » |
 | 10 | `nature` | Nature et objectif de la mission | O, à variantes | S5, C.5, S7 |
@@ -248,18 +256,20 @@ Notation : `{{information}}` = une pastille ; **O** = obligatoire ; **F** = facu
 3. **`destinataire`** — À l'attention de `{{signataire.nom}}`, `{{signataire.fonction}}` de `{{client.nom}}`
    (`{{client.forme}}`, NIF `{{client.nif}}`, RCCM `{{client.rccm}}`), `{{client.adresse}}`.
 4. **`titre`** — Lettre de mission (le composeur ajoute « — avenant n° N »).
-5. **`ouverture`** — Madame, Monsieur, vous envisagez de confier à notre cabinet, en qualité d'expert-comptable, la
-   mission décrite ci-après. Cette lettre en fixe par écrit les termes, l'objectif, la nature et les limites, ainsi que
+5. **`objet`** (ex-`ouverture`, Q-PO-1286-7) — Madame, Monsieur, vous envisagez de confier à notre cabinet, en qualité
+   d'expert-comptable, la mission décrite ci-après (`{{mission.perimetre}}`). Cette lettre en fixe par écrit les termes, l'objectif, la nature et les limites, ainsi que
    nos obligations réciproques, tels que nous en sommes convenus le `{{mission.date_entretien}}`.
 6. **`entite`** (F) — Nous avons pris connaissance de votre entité : `{{client.activite}}` ; exercice clos le
    `{{exercice.cloture}}` ; `{{client.effectif}}` salariés ; organisation comptable : `{{client.organisation_comptable}}`.
 7. **`notre-mission`** — Nous exécuterons la mission selon les normes professionnelles prescrites par le règlement
-   n° 01/CM/2017 de l'OHADA et son Guide pratique, selon le code d'éthique des professionnels de la comptabilité et de
-   l'audit, et selon les textes qui régissent notre Ordre au Togo. Vos comptes annuels sont établis selon
-   `{{referentiel}}` et doivent être réguliers, sincères et donner une image fidèle de votre patrimoine, de votre
-   situation financière et de votre résultat. Vous demeurez responsable, envers les tiers, des comptes, de l'exhaustivité,
+   n° 01/CM/2017 de l'OHADA et son Guide pratique, et selon les textes qui régissent notre Ordre au Togo. Vos comptes
+   annuels sont établis selon `{{referentiel}}` et doivent être réguliers, sincères et donner une image fidèle de votre
+   patrimoine, de votre situation financière et de votre résultat. Les états que nous établirons sont destinés à
+   `{{mission.usage_prevu}}`.
+7 bis. **`responsabilites`** (Q-PO-1286-7) — Vous demeurez responsable, envers les tiers, des comptes, de l'exhaustivité,
    de la fiabilité et de l'exactitude des informations que vous nous remettez, et du contrôle interne qui concourt à
-   leur établissement. Les états que nous établirons sont destinés à `{{mission.usage_prevu}}`.
+   leur établissement. Nous exécutons la mission avec diligence, selon le code d'éthique des professionnels de la
+   comptabilité et de l'audit.
 8. **`prestations`** — Vous nous confiez les prestations suivantes : `{{prestations}}`. Toute autre prestation fera
    l'objet d'un avenant.
 9. **`duree`** — La mission prend effet le `{{mission.effet}}` pour `{{mission.duree}}` mois. Elle se renouvelle ensuite
