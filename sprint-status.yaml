@@ -515,15 +515,15 @@ reserved_ranges:
       empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
       poste 1 ne la prend. Fiche à écrire juste avant le code.
   - range: "STORY-1305"
-    status: "in-progress"
+    status: "RÉSERVÉ"
     owner: "Groupe D, distributeur (EPIC-235, FR-121) — un paiement enregistré depuis le dossier ; le même reste dû partout ; prospera-recouvrement-service (par paiement)"
     source_doc: "prospera-stories/stories/STORY-1305.md"
     reserved_on: "2026-12-19"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 6 du poste 2, groupe 2 « distributeur », décision de l'utilisateur
-      du 19/12) : prise le 2026-12-19 par le poste 2, backend seul, codée sans Docker dans l'ordre (1300 → 1305, PR
-      empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
-      poste 1 ne la prend. Fiche à écrire juste avant le code.
+      ⏸ Retirée du lot 6 du poste 2 (groupe 2 « distributeur ») par l'utilisateur le 2026-12-20, « pour le moment » :
+      non commencée (ni fiche, ni branche, ni PR), réservation du poste 2 levée, numéro gardé. Reprise sur nouvelle
+      décision de l'utilisateur ; elle partirait de la dernière branche de la chaîne du recouvrement (1304 au plus
+      tard). Historique : réservée le 2026-12-19 par le poste 2 (PR docs #1638).
   - range: "STORY-1306"
     status: "code"
     owner: "Groupe D, distributeur (EPIC-233, FR-173, FR-100) — le plan de journée et la tournée ordonnée ; prospera-terrain-service (module terrain)"
