@@ -1,7 +1,8 @@
 # STORY-1284 : Un paquet fiscal Togo par loi de finances (2024, 2025, 2026), chaque valeur citée, « à valider par un fiscaliste » (R1, R2)
 
 Status: done — 2026-12-19 (codée par le poste 2 le 16/12, `REGLES-DES-GROUPES.md` §1.11 ; intégrée par le poste 1 : fiscal
-PR #111 → `dev` `969473f` ; groupe C, lot 9 n° 20 bis, EPIC-286, 5 points).
+PR #111 → `dev` `969473f` ; groupe C, lot 9 n° 20 bis, EPIC-286, 5 points). **Suite du 20/12 en cours** (verdict
+Fable : Q-PO-1284-6 changée, 7 confirmée ; une PR fiscal puis une PR balance, section « Suite » ci-dessous).
 Ajoutée par l'utilisateur le 11/12/2026 (via A). Fiche écrite juste avant le code, annoncée dans « ⚠ Contrats » du
 journal de C. **Empilée sur STORY-1243** (fiscal PR #110, branche `MNV-1243`, non fusionnée). Code rendu : fiscal PR **#111**.
 
@@ -156,6 +157,43 @@ loi-2011-018-zone-franche.txt`, à confronter au Journal officiel) ; ses 29 cita
   entreprise des zones II à V y serait imposée à 8 % les années 6 à 10 au lieu de 0 %. **Défaut : zone I tant que la zone
   d'implantation n'est pas un attribut du régime du dossier** (A, FE-118 compléments) ; `regimesDerogatoires` est déclarée
   dans `_meta.rubriquesNonConsommees`, avec sa justification, pour que l'écart se voie.
+
+## Suite (verdict Fable du 19/12/2026, feu vert de l'utilisateur du 20/12)
+
+Arbitrage du PO par Fable (consigne de l'utilisateur du 16/12), relu sur le texte de la loi n° 2011-018 rangé au dépôt
+fiscal. Deux PR de code, l'une après l'autre, chacune avec ses preuves locales (sans CI GitHub), par le groupe C.
+
+- **Q-PO-1284-6 — Minimum forfaitaire en zone franche : CHANGÉE.** L'exonération totale et permanente du MFP (CGI Art. 121,
+  base Africarrières écartée le 16/12) ne tient plus. **D-1284-17** : le MFP n'est exonéré que pendant la période à 0 % de
+  la zone — années 1 à 5 en zone I (Art. 21 a, 1er tiret, et Art. 23 : exonération de ce qui n'est pas « expressément
+  visé »), 1 à 10 en zones II et III, 1 à 15 en zones IV et V (Art. 22). **D-1284-18** : ensuite, l'impôt dû est
+  `max(IS au taux du palier, IMF proportionnel)`, l'« impôt minimum forfaitaire proportionnellement correspondant » de
+  l'Art. 21 a) étant lu `MFP de droit commun (CGI Art. 120, plancher compris) × taux du palier ÷ 27 %` (8/27, 10/27,
+  20/27). La loi ne donne pas ce mode de calcul : c'est une **lecture nommée et paramétrable** du paquet
+  (`minimumForfaitairePerception.imfProportionnel.lecture = "ratio-taux-palier-sur-27"`, taux de référence publié, pas
+  en dur), avec `miseEnGarde` « formule non écrite par la loi, à valider par un fiscaliste ; autre lecture : MFP entier ».
+  L'Art. 38 interdit au CGI de modifier la loi.
+- **Q-PO-1284-7 — La zone à la liquidation : CONFIRMÉE, avec un complément.** Zone I par défaut maintenue (l'hypothèse
+  qui ne sous-impose pas ; pas de refus de liquider). **D-1284-19** : quand la zone d'implantation n'est pas renseignée,
+  la liquidation porte un **avertissement visible** dans sa réponse (pas seulement `_meta`) : « zone d'implantation non
+  renseignée : zone I appliquée ; zones II à V : IS et IMF exonérés 10 ou 15 ans, Art. 22 ». Le texte est publié par la
+  surcouche ; l'attribut « zone d'implantation » reste à A (FE-118 compléments), puis balance-service lit les paliers de
+  la zone.
+
+**PR 1 — `prospera-fiscal-service`** : **nouvelle version** des surcouches `togo-zonefranche` 2024, 2025, 2026 (celles de
+`969473f` ne sont pas réécrites : une entrée de plus à `_meta.revision`, nouvelles empreintes) —
+`minimumForfaitairePerception.exonerationRegime` bornée (`portee: "PALIER_IS_A_TAUX_NUL"`, `anneesParZone`),
+`minimumForfaitairePerception.imfProportionnel` (lecture nommée, `tauxReference`, `regleImpotDu`, `autreLecture`,
+`miseEnGarde`), `regimesDerogatoires.zoneFranche.zones.avertissementSansZone`, `is.zonesImplantation` (renvoi vers les
+zones, à côté de `is.paliersParZone`) ; citations de la loi n° 2011-018 Art. 21 a), 22, 23, 38 et du CGI Art. 120-121 ;
+lecteur pur et `ReglesLoiDeFinancesService` ; tests unitaires et conformité sur MongoDB réel.
+
+**PR 2 — `balance-service`** (après la fusion de la PR 1) : publication des **six paquets** (sources, `build.mjs`,
+assets, manifeste : `togo@2024`, `togo@2025`, `togo@2026` nouvelle version, `togo-zonefranche@2024`, `@2025`, `@2026`
+nouvelle version) ; liquidation : MFP exonéré tant que le palier d'IS est à 0 %, ensuite `max(IS palier, IMF
+proportionnel)` lu dans le paquet ; lecture inconnue ⇒ MFP entier (l'autre lecture, qui ne sous-impose pas) ; zone non
+renseignée ⇒ zone par défaut du paquet et avertissement visible ; lecture par zone prête pour l'attribut de A. Aucun
+écran, aucune coque, ni dossier-service : la recopie et le catalogue restent à B.
 
 ## Livraison (poste 1, intégration du 19/12/2026)
 
