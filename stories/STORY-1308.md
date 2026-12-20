@@ -1,6 +1,6 @@
 # STORY-1308 : la commande et l'encaissement d'espèces en visite, la remise de caisse et son écart
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-20 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-20 **avant le code** ; code livré, PR terrain #7 non fusionnée.
 
 **Épic :** EPIC-233 (le terrain). **Exigences :** FR-104 (encaisser en visite : le lien de la visite, la déclaration, le déclarant ne confirme pas),
 FR-105 (remise d'espèces et écart de caisse réels), la part « commande depuis la visite » de FR-103 que 1307 a laissée (le lien, la vérification à la
@@ -151,3 +151,22 @@ pouvoir dire « cette visite a produit cette commande, ces espèces » (pour exi
 Lint, `tsc`, build, unitaires (règles pures, services sur dépôt en mémoire et lecteurs doublés), e2e des routes (vraie chaîne de gardes, lecteurs doublés), intégration sur un
 vrai MongoDB 7 en jeu de répliques lancé localement, mutations. **À prouver sur le poste 1** : `docker compose up` (câblage Nest, adresses des services), un **aller-retour réel**
 avec `ventes` (commande du canal `TERRAIN`) et `paiement` (déclaration puis validation par remise), droits de lecture des agents, relais Kafka de l'outbox (`terrain.remise.declaree@1`).
+
+## Livraison (poste 2)
+
+PR `prospera-terrain-service` **#7** (`MNV-1308`, base `MNV-1307` = #6, elle-même sur #5 ; non fusionnée), tête f5db90b. Aucune touche à `ventes` ni `paiement`.
+
+**Amendement de D-1308-11** : les seuils de fraîcheur (30 min, 5 min) sont des **constantes** de `caisse/regles.ts`, pas des paramètres ; le relevé continu `POST /terrain/positions`
+n'est **pas** codé : la carte lit les positions de DÉMARRAGE et de CLÔTURE. Les questions Q-PO-1308-x ont reçu leur défaut.
+
+**Prouvé** : tsc, build, eslint `--max-warnings 0`, prettier ; unitaires 503/503 ; e2e 48/48 ; intégration 46/46 sur MongoDB 7.0 local en jeu de répliques (sans Docker) ;
+mutations 35/38 sur les règles (24 et 26 équivalentes : double défense par l'empreinte et `acces.propre` ; 33 : motif mal formé, cas réel couvert) et 4/4 sur le dépôt Mongo.
+
+**Reste au poste 1** : `docker compose up` ; relais Kafka de l'outbox (`terrain.remise.declaree@1`) ; aller-retour réel avec `ventes` (commande `TERRAIN`) et `paiement`
+(droit `paiement:demande:emettre` pour l'agent qui lit l'historique de créance, `paiement:encaissement:valider` pour le rapprocheur, sinon jeton de service) ;
+variables `VENTES_SERVICE_URL`, `PAIEMENT_SERVICE_URL`, `SERVICES_DELAI_MS`. **Non fait (nommé)** : alerte `ECART_DE_CAISSE`, relances « non remis » J+1/J+5, reçu au tiers,
+avance avant facture (FR-172), résultat « commande » masqué sans `commande`, relevé continu des positions, `PAUSE`/`BUREAU`, prioritaires, tops, écran Google Maps.
+
+**Pour STORY-1309** (base `MNV-1308`) : visites = `terrain_visites` + `chargeDeLaVisite` ; liens commande/encaissement = `DepotDeCaisse.liensDeLaVisite` / `liensDeLaTournee`
+(`terrain_liens_de_visite`) ; remises = `RemisesDeCaisse.caisse` / `lister` (`terrain_remises`) ; écart = `ecartsDeLaTournee` (calculé, jamais stocké) ; positions =
+`DepotDeCaisse.dernieresPositions` ; portée = `PlansDeJournee.accesDe`.
