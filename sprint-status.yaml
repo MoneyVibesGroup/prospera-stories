@@ -485,7 +485,7 @@ reserved_ranges:
       MongoDB, 2 suites Kafka, `recouvrement:regle:definir` à DIST_ADMIN et au DAF → B). Les PR 1302 → 1305 s'empilent sur
       `MNV-1301`. Fiche : stories/STORY-1301.md.
   - range: "STORY-1302"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe D, distributeur (EPIC-235, FR-116) — la relance qui part vraiment : WhatsApp, avec repli SMS ; prospera-recouvrement-service (envoi par notification)"
     source_doc: "prospera-stories/stories/STORY-1302.md"
     reserved_on: "2026-12-19"
@@ -493,7 +493,11 @@ reserved_ranges:
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 6 du poste 2, groupe 2 « distributeur », décision de l'utilisateur
       du 19/12) : prise le 2026-12-19 par le poste 2, backend seul, codée sans Docker dans l'ordre (1300 → 1305, PR
       empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
-      poste 1 ne la prend. Fiche à écrire juste avant le code.
+      poste 1 ne la prend. Fiche écrite le 20/12 avant le code.
+      🖥 poste 2 : codée sans Docker le 2026-12-20 ; PR prospera-recouvrement-service #5 (`MNV-1302`, tête b791e79, base
+      `MNV-1301`) et prospera-notification-service #108 (additive), NON fusionnées, à intégrer par le groupe D sur le poste 1
+      après #3, #4 (docker compose up, test:int, Kafka, un envoi réel par notification). Les PR 1303 → 1305 s'empilent sur
+      `MNV-1302`. Fiche : stories/STORY-1302.md (FR-115 du PRD ; la liste disait FR-116).
   - range: "STORY-1303"
     status: "in-progress"
     owner: "Groupe D, distributeur (EPIC-235, FR-117, FR-118) — les promesses de paiement, déplacées de paiement vers le recouvrement ; une promesse non tenue relance ; prospera-recouvrement-service, prospera-paiement-service (retrait du module promesses)"
