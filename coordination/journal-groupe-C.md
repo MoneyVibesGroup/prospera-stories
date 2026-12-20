@@ -4,6 +4,13 @@
 
 ## État
 
+- 🏁 **lot 6 du poste 2 terminé** (1290 → 1295 en `code`, pile #34 → #39 à intégrer dans l'ordre ; 1296 → 1299 rendues au groupe C).
+- 🖥 STORY-1295 — **code** : sinistres PR #39 (`MNV-1295`, tête `d1fc92a`, base `MNV-1294`), non fusionnée, à intégrer par le
+  poste 1 (après #34 → #38). L'accord enregistré par l'accueil sur la pièce signée (identité, empreinte de l'offre signée,
+  double enregistrement au-dessus de 3 000 000 FCFA, `eligibleLe` au corporel), la contre-proposition (15, l'instruction
+  reprend), le refus qui mène au litige (16), le silence (relance J+15, alerte J+30, `EXPIREE` lue, arbitrage, pli
+  `RETOURNEE`, 27 calculée). Aucun ordre de règlement ni transition 14. **Reste à prouver sur le poste 1** : `docker
+  compose up`, banc MongoDB réel, suites Kafka et de câblage, rebase de la pile. Fiche : `stories/STORY-1295.md`.
 - 🖥 STORY-1294 — **code** : sinistres PR #38 (`MNV-1294`, tête `71909a0`, base `MNV-1293`), non fusionnée, à intégrer par le
   poste 1 (après #34, #35, #36 et #37). Les délais légaux du corporel automobile : chronomètre calculé à chaque lecture
   (12 mois, décès 8 mois, provisionnelle, définitive après consolidation, demande motivée 30 jours), séparé des délais

@@ -643,15 +643,17 @@ reserved_ranges:
       aucun fait neuf. 20 mutations rouges. Reste au poste 1 : docker compose up, banc MongoDB réel, e2e, suites Kafka
       et de câblage, rebase. Fiche : stories/STORY-1294.md.
   - range: "STORY-1295"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-209, EPIC-211, FR-86 → FR-89, FR-124) — l'accord enregistré, la contre-proposition, le refus qui mène au litige, les relances d'une offre sans réponse ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1295.md"
     reserved_on: "2026-12-19"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 6 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
-      par le poste 2, codée sans Docker dans l'ordre du dossier (1290 → 1299, PR empilées), rendue en `code` (PR non
-      fusionnée) pour intégration par le groupe C sur le poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire
-      juste avant le code.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) — **code** (20/12) : sinistres PR #39 (`MNV-1295`, tête `d1fc92a`, base
+      `MNV-1294`), non fusionnée, à intégrer par le groupe C sur le poste 1 (après #34 → #38). L'accord enregistré
+      par l'accueil (pièce signée, identité, double enregistrement au-dessus de 3 000 000 FCFA), la contre-proposition
+      (15), le refus qui mène au litige (16), le silence (relances, EXPIREE, RETOURNEE, 27 calculée). Aucun ordre de
+      règlement (1296 rendue au groupe C). 13 mutations rouges. Reste au poste 1 : docker compose up, banc MongoDB
+      réel, suites Kafka et de câblage, rebase. Fiche : stories/STORY-1295.md.
   - range: "STORY-1296"
     status: "RÉSERVÉ"
     owner: "Groupe C, assurance (EPIC-210, FR-90 → FR-92, FR-99) — l'ordre de règlement né de l'accord : stable, immuable une fois libéré, plusieurs par dossier, rejet par la comptabilité ; prospera-sinistres-service (et prospera-paiement-service si le registre l'exige)"
