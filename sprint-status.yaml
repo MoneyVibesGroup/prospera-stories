@@ -521,15 +521,17 @@ reserved_ranges:
       up, test:int dont plans.int-spec.ts neuf, e2e et invariants avec le vrai binding Kafka ; consommateurs Kafka et
       tâche du soir hors story). 1307 → 1309 s'empilent sur `MNV-1306`. Fiche : stories/STORY-1306.md.
   - range: "STORY-1307"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe D, distributeur (EPIC-233, FR-101 → FR-103) — la visite : « Y aller », clôture à moins de 200 m ou avec un motif, une seule visite comptée ; prospera-terrain-service (module terrain)"
     source_doc: "prospera-stories/stories/STORY-1307.md"
     reserved_on: "2026-12-19"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 6 du poste 2, groupe 2 « distributeur », décision de l'utilisateur
-      du 19/12) : prise le 2026-12-19 par le poste 2, backend seul, codée sans Docker dans l'ordre (1306 → 1309, PR
-      empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
-      poste 1 ne la prend. Fiche à écrire juste avant le code.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : codée sans Docker le 2026-12-20 ; PR prospera-terrain-service #6
+      (`MNV-1307`, tête 5a24859, base `MNV-1306`, NON fusionnée, à rebaser sur `dev` après #5) à intégrer par le groupe D
+      sur le poste 1 (docker compose up, relais Kafka de l'outbox `terrain_evenements_sortants` pour
+      `terrain.visite.changed@1`, e2e et invariants avec le vrai binding Kafka). Prouvé : tsc, lint, build, unitaires 446,
+      e2e 41, intégration 38/38 sur un vrai MongoDB 7 (sans Docker), mutations 30/32 (2 équivalentes) ; corrige aussi
+      `poserEtatDuTiers` de 1306. 1308 s'empile sur `MNV-1307`. Fiche : stories/STORY-1307.md.
   - range: "STORY-1308"
     status: "in-progress"
     owner: "Groupe D, distributeur (EPIC-233, FR-104 → FR-106) — la commande et l'encaissement d'espèces en visite, la remise de caisse et son écart ; prospera-terrain-service (vers commande et paiement)"

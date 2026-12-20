@@ -1,6 +1,7 @@
 # STORY-1307 : la visite — « Y aller », clôture à moins de 200 m ou avec un motif, une seule visite comptée
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-19 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-19 **avant le code** (docs #1646) ; code rendu le 2026-12-20 :
+prospera-terrain-service #6 (`MNV-1307`, tête `5a24859`, base `MNV-1306`), non fusionnée, à intégrer par le poste 1 après #5.
 
 **Épic :** EPIC-233 (le terrain). **Exigences :** FR-101 (« Y aller » démarre la visite, pour de vrai), FR-102 (clôturer avec contrôle de
 présence) ; de FR-103 (commande depuis la visite) **seulement ce qui est de la visite** : le résultat « commande » se déclare à la clôture, la
@@ -162,3 +163,35 @@ Lint, `tsc`, build, unitaires (règles pures, service sur dépôt en mémoire), 
 MongoDB local sans Docker pour l'index unique partiel et la course si disponible. **À prouver sur le poste 1** : `docker compose up` (câblage
 Nest), `npm run test:int` sur vrai MongoDB en jeu de répliques (transaction visite + outbox, index TTL), relais Kafka de l'outbox, e2e et invariants
 avec le vrai binding Kafka.
+
+## Livraison (poste 2)
+
+PR de code : **prospera-terrain-service #6** (`MNV-1307`, tête `5a24859`, base `MNV-1306`), non fusionnée, « à rebaser sur `dev` après la fusion
+de #5 ». 1308 s'empile sur `MNV-1307`.
+
+- **Écarts à la fiche** : un superviseur **sans** le droit agent reçoit `403 DROIT_INSUFFISANT` (la garde des droits parle avant le service) ; `403
+  HORS_PORTEE` est celui d'un agent qui n'est pas l'agent de la visite. Un champ inconnu du corps (`surPlace`, `distanceAuTiersM` envoyés par
+  l'appareil) est refusé `400` par le tuyau de validation (corps fermé) : le serveur ne lit aucun verdict de l'appareil, prouvé en e2e.
+  `terrain.visite.changed@1` est aussi publié pour `REPORTEE` / `ANNULEE` d'une visite planifiée (le statut qui change = un fait). Le fait suit
+  la clé de partition `<organisation>:<visiteId>`.
+- **Correctif de 1306** : rejouée sur un **vrai MongoDB**, la suite `plans.int-spec.ts` de 1306 (jamais exécutée jusque-là) a trouvé un défaut :
+  `poserEtatDuTiers` rendait `IGNORE` sur un doublon d'upsert, même quand la ligne venait d'être créée par une course avec une révision plus basse
+  (la révision la plus haute était perdue). Corrigé à la source (`depot.ts`, rejeu du doublon), la suite repasse.
+- **Fichiers communs touchés** : `terrain.module.ts` (`VisitesDeTerrain`), `parametres/` (clé `visite`, `visite.ts`), `plan/schemas.ts` (champs de visite,
+  index unique partiel, `terrain_positions` TTL, `terrain_evenements_sortants`), `plan/depot.ts` (`transiterVisite`), `plans.service.ts` (report d'une
+  visite en cours, vue enrichie), `instance/part-terrain.ts` (plan d'effacement : deux collections de plus), `test/utils/depot-en-memoire.ts`.
+- **Prouvé sans pile (Node 24)** : `tsc`, eslint, prettier, build ; unitaires **446** (35 neufs : visites 31, règles de présence, paramètres, retouche) ;
+  e2e **41** (6 neufs, vraie chaîne de gardes) ; invariants de câblage rejoués avec une doublure locale du binding Kafka (hors dépôt) ; **intégration
+  38/38 sur un vrai MongoDB 7 en jeu de répliques** (mongod local téléchargé hors dépôt, sans Docker : `visites.int-spec.ts` neuf, index partiel, transaction
+  visite + position + fait, deux « Y aller » et deux clôtures simultanés, TTL qui purge une position échue ; et les suites 1306 `plans`, `parametres`,
+  `instance-c13`) ; **mutations 30/32 rouges** (rayon `<` / `<=`, arrondi, unité, position absente, motif hors rayon, commentaire, démonstration x3, clôture
+  sans « Y aller », jour futur et du jour, renvoi, second envoi non tracé, propriétaire, droit agent, conservation, départs de transition, retouche d'une
+  visite en cours x4, paramètres x3, index partiel, TTL, condition et outbox du dépôt Mongo). Deux survivantes **équivalentes** : le pré-contrôle du service
+  et la condition de départ du dépôt disent la même chose (double défense).
+- **Reste au poste 1** : `docker compose up` ; **relais Kafka de l'outbox** `terrain_evenements_sortants` (patron `prospera-ventes-service`, STORY-1056 : verrou,
+  producteur, reprise ; topic `terrain.visite.changed`, `schemaVersion 1`) ; e2e et invariants avec le vrai binding Kafka ; consommateurs de 1306
+  (`reseau.commercial.changed@1`, `paiement.creance.changed@1`) ; consommateur de l'alerte hors rayon (FR-174, 1309) ; avis juridique A-2 sur la position.
+- **Pour 1308** : base `MNV-1307` ; une visite `EN_COURS` est ce à quoi se rattachent commande et encaissement (`visiteId`) ; la clôture accepte déjà les
+  résultats `COMMANDE` / `ENCAISSEMENT` **sans vérifier l'objet lié** : 1308 pose cette vérification dans `VisitesDeTerrain.cloturer` (après le contrôle du
+  résultat, avant `transiterVisite`). `DepotDesPlans.transiterVisite` (conditionnelle, atomique, outbox) est le point d'extension pour tout nouveau fait de
+  visite ; `chargeDeLaVisite` (`plan/fait-visite.ts`) construit la charge.
