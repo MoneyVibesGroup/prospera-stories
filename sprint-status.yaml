@@ -556,7 +556,6 @@ reserved_ranges:
       du 19/12) : prise le 2026-12-19 par le poste 2, backend seul, codée sans Docker dans l'ordre (1306 → 1309, PR
       empilées), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le poste 1. Aucune session du
       poste 1 ne la prend. Fiche à écrire juste avant le code.
-  -
       Code livré le 2026-12-20 : PR prospera-terrain-service #7 (`MNV-1308`, base `MNV-1307`, non fusionnée, tête f5db90b),
       à intégrer par le poste 1 après #5 et #6 ; aucune touche à ventes ni paiement ; reste au poste 1 dans la fiche.
   - range: "STORY-1309"
