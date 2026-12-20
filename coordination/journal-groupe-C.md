@@ -4,6 +4,15 @@
 
 ## État
 
+- 🖥 STORY-1293 — **code** : sinistres PR #37 (`MNV-1293`, tête `c737a39`, base `MNV-1292`), non fusionnée, à intégrer par le
+  poste 1 (après #34, #35 et #36). L'offre définitive, provisionnelle (corporel) ou partielle (hors corporel) née de la
+  décision validée, scellée par son empreinte, avec ses mentions légales verrouillées ; l'envoi est la transition 10b avec
+  canal, personne et preuve (le constat de preuve est calculé par le service) ; délai de 48 heures ouvrées du calendrier de
+  la compagnie, tenu ou non rangé à l'envoi ; alerte du `RESP` lue sur `GET …/offres/a-envoyer` (2 GET en lecture seule).
+  **Reste à prouver sur le poste 1** : `docker compose up`, banc MongoDB réel (`offres`), e2e sans stub, suites de câblage
+  et Kafka, rebase après #34, #35, #36. **Demande → B** : l'envoi physique de l'offre (notification, courrier, SMS,
+  WhatsApp) part du fait `sinistres.dossier.changed@1` au statut `OFFRE_ENVOYEE` ; l'alerte « validée et non envoyée »
+  se lit sur `GET …/offres/a-envoyer`. Fiche : `stories/STORY-1293.md`.
 - 🖥 STORY-1292 — **code** : sinistres PR #36 (`MNV-1292`, tête `0f4d7d6`, base `MNV-1291`), non fusionnée, à intégrer par le
   poste 1 (après #34 et #35). Le comité sinistres : composition à 4 sièges (titulaire + suppléant), séance convoquée sur une liste
   de dossiers, quorum de 3 sièges, votes nominatifs (instructeur exclu), majorité des présents et voix du président, délai de
