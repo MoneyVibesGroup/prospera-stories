@@ -940,6 +940,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-21, reprise de STORY-1250 à 1254 par le poste 1 : `contrats-ia-v8`, pack cabinet 2026.3.** Six lignes `BIENTOT`, aucun schéma ni code changé :
+  - module `bilan` : `bilan/langage-clair@1` ; module `balance` : `balance/controle-explique@1`, `balance/rattachement@1`, `balance/rattachement-recalcule@1` ; toutes de portée `DOSSIER` ;
+  - module `comptabilite` : `cabinet/tresorerie-13-semaines@1` et `cabinet/impact-mesure@1`, de portée `ORGANISATION` (l'entrée est une liste de dossiers) : l'associé seul (`TENANT_ADMIN`) les demande et les lit.
+  - → C : clause C11 des manifestes `bilan` et `balance` quand leur module appelle la capacité ; B passe alors la ligne à `EN_SERVICE`. → A (FE-181, FE-182, FE-046) : d'ici là, le port rend `CAPACITE_BIENTOT` ; les onglets Trésorerie, Dossiers fragiles et Impact d'une mesure ne concernent que l'associé.
 - **2026-12-21, correctif de STORY-1248 : `contrats-ia-v7`, la portée d'une capacité (prospera-plateforme #65, arbitrage du PO du 17/12, point 12).**
   - Chaque fiche de capacité déclare sa portée. **`DOSSIER`** : `dossierId` obligatoire dans la demande, sinon `422 DOSSIER_REQUIS` (code neuf, `codes-ia.json` v6). **`ORGANISATION`** : la capacité ne se demande et ne se lit que par qui voit tout le portefeuille (`TENANT_ADMIN`, soit `CAB_ASSOCIE`), sinon `404` ; un `dossierId` y est refusé (`422 ENTREE_NON_DECLAREE`).
   - Une proposition stockée sans `dossierId` n'est plus visible par droit seul : elle est de portée organisation, `TENANT_ADMIN` seulement.
