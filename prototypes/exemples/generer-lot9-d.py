@@ -3,19 +3,21 @@
 """Lot 9 de D : les chiffres des maquettes FE-191 et FE-192 (données de #lot9dData), dans la vue « Espace applicatif ».
 
   - FE-191 (EPIC-117, STORY-1279 et 1280) : l'imputation proposée à chaque écriture du brouillard d'Ets Kossi Distribution
-    (compte, TVA, axe ; provenance « Règle n° k » de FE-170, « IA » avec sa confiance, article cité) et le lettrage proposé
-    (paires et groupes de rapprochement) ; forme de `proposition.schema.json` (contrats-ia-v2) ;
+    qui attend son compte au 471 (compte, TVA, axe ; provenance « Règle n° k » de FE-170, ou « IA » : le lexique N0 de
+    `comptabilite/imputation@1`, sa phrase, son article, confiance 0,6) et le lettrage proposé (règles du lettrage
+    automatique, puis `comptabilite/lettrage@1` : somme de lignes, seule ligne, partiel) ; forme servie par #69 ;
   - FE-192 (EPIC-254, STORY-1281 et 1282) : les types d'action, les mandats bornés (périmètre, plafond du mois, plafond par
     action, échéance), l'interrupteur, le journal des exécutions, la file d'arbitrage bornée, les automatisations planifiées.
 
 Lit dans le prototype, sans rien recopier : le plan UNIQUE d'Ets Kossi (#planDossierData) et les règles d'affectation de
 FE-170 (#rgData). Organisations, personnes et montants sont FICTIFS (démonstration). Le script s'arrête si :
-  - un compte proposé n'est pas au plan d'Ets Kossi, ou une écriture n'est pas équilibrée ;
-  - une TVA récupérable n'est pas 18 % de la base, ou une TVA non récupérable n'est pas comprise dans la charge ;
-  - une proposition « Règle n° k » ne donne pas le compte, la TVA et l'axe de la règle k de FE-170, ou cite une règle
-    inactive ; une proposition « IA » n'a ni confiance ni facteurs ; un article cité n'a pas son texte ;
-  - un lettrage « prêt » n'est pas équilibré, ou un écart annoncé n'est pas la différence des deux côtés ;
-  - le lot « prêtes » n'est pas exactement l'ensemble des propositions complètes et sans réserve ;
+  - un compte proposé n'est pas au plan d'Ets Kossi, une écriture n'est pas équilibrée ou n'a pas une seule ligne au 471 ;
+  - une TVA récupérable n'a pas sa ligne 4452 (ou l'inverse), ou les écritures ne sont pas dans l'ordre des dates ;
+  - une proposition « Règle n° k » cite une règle inactive (elle prend compte, TVA et axe de la règle k de FE-170) ; une
+    proposition « IA » n'a pas sa confiance, son explication ou son article, ou son mot n'est pas dans le libellé ;
+  - la règle n° 9 (à l'essai) a changé, ou le carburant de TOTAL TOGO n'est pas « à relire » ;
+  - un lettrage n'est pas équilibré sur les montants proposés, ou sa confiance n'est pas celle de sa règle (0,8 ; 0,6) ;
+  - le lot « prêtes » n'est pas exactement l'ensemble des propositions sans réserve, dans l'ordre de l'écran ;
   - en rejouant les exécutions dans l'ordre (réservation, confirmation, libération à l'annulation), un résultat annoncé
     (faite, refusée pour le plafond du mois, pour le plafond par action, hors du périmètre) n'est pas celui du rejeu, ou la
     consommation affichée d'un mandat n'est pas celle du rejeu ;
@@ -67,164 +69,151 @@ def lib(c):
 
 
 # ───────────────────────── FE-191 : l'imputation proposée ─────────────────────────
-def achat(ht, tva_regime):
-    """Lignes d'une facture d'achat : charge, TVA, fournisseur. Rend (lignes sans la charge, tva, ttc)."""
-    tva = ht * TAUX // 100
-    if ht * TAUX % 100:
-        stop("TVA non entière")
-    return tva, ht + tva
-
+# Alignée sur ce que servent STORY-1279 et 1280 (comptabilité #69, ia #26) : une proposition par LIGNE en attente (au
+# 471), d'une règle d'affectation (FE-170) ou du lexique de l'assistant (`comptabilite/imputation@1`, règle N0 : jamais
+# un modèle de langage). L'explication de l'IA est la phrase du lexique (« Le libellé contient « mot » : intitulé
+# (compte N) ; motif de TVA (compte 4452). »), l'article « SYSCOHADA révisé, compte N », la confiance 0,6. Un compte
+# hors du plan du dossier n'est jamais proposé : seuls des comptes du plan d'Ets Kossi figurent ici.
+CONF_LEXIQUE = 0.6
+CALC = "2026-12-16T07:05"
+EXP = "2026-12-23"
+LEXIQUE = {
+    "fournitures de bureau": ("6055", "Fournitures de bureau non stockables", "RECUPERABLE", "TVA à 18 % récupérable sur achats"),
+    "carburant": ("6053", "Fournitures non stockables, autres énergies", "NON_RECUPERABLE",
+                  "TVA à 18 % non déductible : les produits pétroliers sont exclus du droit à déduction (CGI Togo, art. 197, 7°)"),
+    "gasoil": ("6053", "Fournitures non stockables, autres énergies", "NON_RECUPERABLE",
+               "TVA à 18 % non déductible : les produits pétroliers sont exclus du droit à déduction (CGI Togo, art. 197, 7°)"),
+}
+TVA_REGLE = {"RECUPERABLE": "RECUPERABLE", "NON_RECUPERABLE": "NON_RECUPERABLE", "AUCUNE": "SANS_TVA"}
 
 ECR = []
 
 
-def ecriture(id_, date, libelle, arrivee, tiers, prop, compte_attente, montant=None):
-    lib(compte_attente)
-    ECR.append({"id": id_, "date": date, "lib": libelle, "arrivee": arrivee, "tiers": tiers, "actuel": compte_attente, "prop": prop,
-                "montant": prop["total"] if prop else montant})
+def ecriture(id_, date, libelle, arrivee, journal, cles, prop, lignes):
+    """`lignes` : l'écriture telle qu'elle est au brouillard, la ligne en attente au 471 ; `prop` : la proposition pour cette ligne."""
+    for l in lignes:
+        lib(l[0])
+    if sum(l[2] for l in lignes) != sum(l[3] for l in lignes):
+        stop("écriture non équilibrée : " + id_)
+    if sum(1 for l in lignes if l[0] == "471") != 1:
+        stop("une seule ligne en attente au 471 : " + id_)
+    ECR.append({"id": id_, "date": date, "lib": libelle, "arrivee": arrivee, "journal": journal, "cles": cles, "actuel": "471",
+                "prop": prop, "attente": lignes, "montant": sum(l[2] for l in lignes)})
 
 
-def p_achat(pid, ht, compte, tva, axe, tiers_compte, tiers_lib, **k):
-    t, ttc = achat(ht, tva)
+def achat(ht, tva, tiers):
+    """Une facture d'achat au brouillard : la charge en attente au 471, la TVA récupérable à part (4452), le fournisseur."""
+    t = ht * TAUX // 100
+    if ht * TAUX % 100:
+        stop("TVA non entière")
     if tva == "RECUPERABLE":
-        lignes = [[compte, lib(compte), ht, 0], ["4452", lib("4452"), t, 0], [tiers_compte, tiers_lib, 0, ttc]]
-    elif tva == "NON_RECUPERABLE":
-        lignes = [[compte, lib(compte), ttc, 0], [tiers_compte, tiers_lib, 0, ttc]]
-    else:
-        stop("régime de TVA inconnu")
-    d = {"id": pid, "compte": compte, "compteLib": lib(compte), "tva": tva, "tvaMontant": t, "base": ht, "axe": axe, "lignes": lignes, "total": ttc}
-    d.update(k)
-    return d
+        return [["471", lib("471"), ht, 0], ["4452", lib("4452"), t, 0], ["401", "Fournisseur " + tiers, 0, ht + t]]
+    return [["471", lib("471"), ht + t, 0], ["401", "Fournisseur " + tiers, 0, ht + t]]
 
 
-def p_simple(pid, compte, montant, contre, contre_lib, sens, axe=None, **k):
-    lignes = [[compte, lib(compte), montant, 0], [contre, contre_lib, 0, montant]] if sens == "D" else [[contre, contre_lib, montant, 0], [compte, lib(compte), 0, montant]]
-    d = {"id": pid, "compte": compte, "compteLib": lib(compte), "tva": "AUCUNE", "tvaMontant": 0, "base": montant, "axe": axe, "lignes": lignes, "total": montant}
-    d.update(k)
-    return d
-
-
-def regle(n):
+def regle(n, pid, axe_attendu=None):
     r = REGLES.get(n)
     if not r:
         stop("règle %d inconnue de FE-170" % n)
+    if r["statut"] != "active":
+        stop("proposition par une règle inactive : %d" % n)
     a = r["alors"]
     qui = r["si"]["tiers"][0] if r["si"]["tiers"] else " ou ".join(r["si"]["libelle"])
-    return {"n": n, "texte": qui + " → " + a["compte"], "portee": "du dossier" if r["portee"] == "dossier" else "du cabinet",
-            "par": r["versions"][-1]["par"], "le": r["versions"][-1]["le"], "statut": r["statut"]}
+    return {"id": pid, "origine": "REGLE", "compte": a["compte"], "tva": TVA_REGLE[a["tva"]], "axe": a["axe"],
+            "regle": {"n": n, "texte": qui + " → " + a["compte"], "portee": "du dossier" if r["portee"] == "dossier" else "du cabinet",
+                      "par": r["versions"][-1]["par"], "le": r["versions"][-1]["le"]}}
 
 
-CALC = "2026-12-16T07:05"
-EXP = "2026-12-23"
+def ia(pid, mot, libelle, **k):
+    if mot not in libelle.lower():
+        stop("le mot « %s » n'est pas dans le libellé « %s »" % (mot, libelle))
+    compte, intitule, tva, motif = LEXIQUE[mot]
+    d = {"id": pid, "origine": "MODELE", "compte": compte, "tva": tva, "axe": None, "confiance": CONF_LEXIQUE,
+         "explication": "Le libellé contient « %s » : %s (compte %s) ; %s%s." % (mot, intitule, compte, motif, " (compte 4452)" if tva == "RECUPERABLE" else ""),
+         "article": "SYSCOHADA révisé, compte " + compte + (" ; CGI Togo, art. 197, 7°" if mot in ("carburant", "gasoil") else ""),
+         "calculeLe": CALC, "expireLe": EXP}
+    if tva == "RECUPERABLE":
+        d["compteDeTva"] = "4452"
+    d.update(k)
+    return d
 
 
-ecriture("e-01", "2026-12-10", "SODIGAZ : gaz du mois 12, facture G-1212", "Facture déposée par le client le 11/12/2026", "SODIGAZ",
-         p_achat("p-9101", 80000, "6053", "RECUPERABLE", "Dépôt de Kara", "401", "Fournisseur SODIGAZ", origine="REGLE", regle=regle(5),
-                 calculeLe=CALC, expireLe=EXP), "471")
-ecriture("e-02", "2026-12-05", "CEET : facture 12/2026", "Facture déposée par le client le 06/12/2026", "CEET",
-         p_achat("p-9102", 90000, "6052", "RECUPERABLE", None, "401", "Fournisseur CEET", origine="REGLE", regle=regle(1),
-                 calculeLe=CALC, expireLe=EXP), "471")
-ecriture("e-03", "2026-12-08", "TOGOCOM : abonnement internet, décembre", "Facture déposée par le client le 09/12/2026", "TOGOCOM",
-         p_achat("p-9103", 25000, "628", "RECUPERABLE", None, "401", "Fournisseur TOGOCOM", origine="MODELE", confiance=0.93,
-                 facteurs=["six factures TOGOCOM passées en 628 depuis mai 2026", "libellé : « abonnement internet »", "TVA de 18 % lue sur la facture"],
-                 calculeLe=CALC, expireLe=EXP), "471")
-ecriture("e-04", "2026-12-12", "TOTAL TOGO : carburant, bon 4471", "Facture déposée par le client le 13/12/2026", "TOTAL TOGO",
-         p_achat("p-9104", 45000, "6041", "NON_RECUPERABLE", "Dépôt de Kara", "401", "Fournisseur TOTAL TOGO", origine="MODELE", confiance=0.81,
-                 facteurs=["huit bons TOTAL TOGO passés en 6041 depuis juin 2026", "le camion de livraison est rattaché au dépôt de Kara"],
-                 article={"ref": "CGI art. 197, 7°", "texte": "les frais de carburant pour véhicules sont exclus du droit à déduction"},
-                 aRelire="La règle n° 9 (en essai, pas encore activée) dit « TVA récupérable » ; l'article 197 l'exclut pour le carburant. Relisez avant d'accepter.",
-                 calculeLe=CALC, expireLe=EXP), "471")
-ecriture("e-05", "2026-12-14", "NSIA Assurances : multirisque boutique, 2027", "Facture déposée par le client le 14/12/2026", "NSIA ASSURANCES",
-         p_simple("p-9105", "616", 120000, "401", "Fournisseur NSIA Assurances", "D", "Boutique de Bè", origine="MODELE", confiance=0.88,
-                  facteurs=["libellé : « multirisque boutique »", "la police couvre la boutique de Bè", "les primes d'assurance d'Ets Kossi vont en 616"],
-                  ecartee="La règle n° 4 du cabinet (assurance → 625) ne s'applique pas : 625 n'est pas au plan d'Ets Kossi Distribution.",
-                  calculeLe=CALC, expireLe=EXP), "471")
-ecriture("e-06", "2026-12-12", "Orabank : virement reçu « VIR PHARMA GOLFE »", "Import du relevé Orabank du 14/12/2026", "PHARMACIE DU GOLFE",
-         p_simple("p-9106", "411", 185000, "521200", lib("521200"), "C", origine="MODELE", confiance=0.91,
-                  facteurs=["libellé du virement : nom du client", "une facture ouverte de 185 000 F (FV-2026-298)", "ce client paie par virement Orabank depuis 2024"],
-                  aussi="avalider", calculeLe=CALC, expireLe=EXP), "471")
-ecriture("e-07", "2026-12-15", "Orabank : « FRAIS TENUE CPTE NOV »", "Import du relevé Orabank du 15/12/2026", "ORABANK",
-         p_simple("p-9107", "631", 7500, "521200", lib("521200"), "D", origine="REGLE", regle=regle(3), calculeLe=CALC, expireLe=EXP), "471")
-ecriture("e-08", "2026-12-12", "T-Money : paiement marchand « TMONEY 228 90 12 34 56 »", "Import du relevé T-Money du 14/12/2026", None, None, "471", 35000)
+L01 = "SODIGAZ : gaz du mois 12, facture G-1212"
+L02 = "CEET : facture 12/2026"
+L04 = "TOTAL TOGO : carburant, bon 4471"
+L05 = "STATION CAP : gasoil du groupe électrogène, bon 812"
+L06 = "LIBRAIRIE DU GOLFE : fournitures de bureau, facture LG-5521"
+ecriture("e-02", "2026-12-05", L02, "Facture déposée par le client le 06/12/2026", "ACH", ["FAC:CEET-2026-12"], regle(1, "p-9102"), achat(90000, "RECUPERABLE", "CEET"))
+ecriture("e-01", "2026-12-10", L01, "Facture déposée par le client le 11/12/2026", "ACH", ["FAC:SODIGAZ-G-1212"], regle(5, "p-9101"), achat(80000, "RECUPERABLE", "SODIGAZ"))
+ecriture("e-06", "2026-12-11", L06, "Facture déposée par le client le 11/12/2026", "ACH", ["FAC:LIBGOLFE-LG-5521"],
+         ia("p-9106", "fournitures de bureau", L06), achat(40000, "RECUPERABLE", "LIBRAIRIE DU GOLFE"))
+ecriture("e-04", "2026-12-12", L04, "Facture déposée par le client le 13/12/2026", "ACH", ["FAC:TOTAL-4471"],
+         ia("p-9104", "carburant", L04), achat(45000, "NON_RECUPERABLE", "TOTAL TOGO"))
+ecriture("e-08", "2026-12-12", "T-Money : paiement marchand « TMONEY 228 90 12 34 56 »", "Import du relevé T-Money du 14/12/2026", "MM",
+         ["MM:TMONEY-2026-12-12"], None, [["471", lib("471"), 35000, 0], ["552", lib("552"), 0, 35000]])
+ecriture("e-05", "2026-12-14", L05, "Facture déposée par le client le 14/12/2026", "ACH", ["FAC:STATIONCAP-812"],
+         ia("p-9105", "gasoil", L05), achat(30000, "NON_RECUPERABLE", "STATION CAP"))
+ecriture("e-07", "2026-12-15", "Orabank : « FRAIS TENUE CPTE NOV »", "Import du relevé Orabank du 15/12/2026", "BQ", ["BQ:ORA-2026-12-15-FRAIS"],
+         regle(3, "p-9107"), [["471", lib("471"), 7500, 0], ["521200", lib("521200"), 0, 7500]])
 
+# L'ordre de l'écran : par date d'écriture (le tri reste stable pour une même date).
+if [e["date"] for e in ECR] != sorted(e["date"] for e in ECR):
+    stop("écritures hors de l'ordre des dates")
 for e in ECR:
     p = e["prop"]
     if not p:
         continue
-    d = sum(l[2] for l in p["lignes"])
-    c = sum(l[3] for l in p["lignes"])
-    if d != c or d != p["total"]:
-        stop("écriture non équilibrée : " + e["id"])
-    for l in p["lignes"]:
-        lib(l[0])
-    if p["tva"] == "RECUPERABLE" and p["tvaMontant"] != p["base"] * TAUX // 100:
-        stop("TVA récupérable fausse : " + e["id"])
-    if p["tva"] == "NON_RECUPERABLE" and p["lignes"][0][2] != p["base"] + p["tvaMontant"]:
-        stop("TVA non récupérable hors de la charge : " + e["id"])
+    lib(p["compte"])
     if p["axe"] is not None and p["axe"] not in AXES:
         stop("axe inconnu : " + str(p["axe"]))
-    if p["origine"] == "REGLE":
-        r = REGLES[p["regle"]["n"]]
-        if r["statut"] != "active":
-            stop("proposition par une règle inactive : " + e["id"])
-        a = r["alors"]
-        if (a["compte"], a["tva"], a["axe"]) != (p["compte"], p["tva"], p["axe"]):
-            stop("la proposition ne suit pas la règle %d : %s" % (p["regle"]["n"], e["id"]))
-    elif p["origine"] == "MODELE":
-        if not (p.get("confiance") and p.get("facteurs")):
-            stop("proposition IA sans confiance ni facteurs : " + e["id"])
-    if p.get("article") and not p["article"].get("texte"):
-        stop("article sans texte")
-# Ce que la liste de FE-171 montre aujourd'hui : chaque écriture au compte d'attente 471 (la proposition remplace 471 par ses comptes)
-CLES = {"e-01": ["FAC:SODIGAZ-G-1212"], "e-02": ["FAC:CEET-2026-12"], "e-03": ["FAC:TOGOCOM-2026-12"], "e-04": ["FAC:TOTAL-4471"],
-        "e-05": ["FAC:NSIA-2027"], "e-06": ["BQ:ORA-2026-12-12-PHARMA", "FAC:FV-2026-298"], "e-07": ["BQ:ORA-2026-12-15-FRAIS"],
-        "e-08": ["MM:TMONEY-2026-12-12"]}
+    if p["origine"] == "MODELE" and not (p.get("confiance") and p.get("explication") and p.get("article")):
+        stop("proposition IA sans confiance, explication ou article : " + e["id"])
+    a_tva = any(l[0] == "4452" for l in e["attente"])
+    if (p["tva"] == "RECUPERABLE") != a_tva:
+        stop("TVA récupérable sans ligne 4452, ou l'inverse : " + e["id"])
+    # la proposition remplace 471 par son compte : l'écriture sort du compte d'attente, équilibrée
+    e["lignes"] = [[p["compte"], lib(p["compte"])] + l[2:] if l[0] == "471" else list(l) for l in e["attente"]]
+    p["total"] = e["montant"]
+
+# règle n° 9 en essai (TOTAL TOGO → 6053, TVA récupérable) : le carburant de TOTAL TOGO est « à relire »
+R9 = REGLES[9]
+if R9["statut"] != "essai" or R9["alors"]["tva"] != "RECUPERABLE" or R9["si"]["tiers"] != ["TOTAL TOGO"]:
+    stop("la règle n° 9 de FE-170 a changé : revoir e-04")
 for e in ECR:
     p = e["prop"]
-    e["journal"] = "ACH" if e["arrivee"].startswith("Facture") else ("MM" if "T-Money" in e["arrivee"] else "BQ")
-    e["cles"] = CLES[e["id"]]
-    if p:
-        dt_, ct_, att = 0, 0, []
-        for l in p["lignes"]:
-            if l[0] in (p["compte"], "4452"):
-                dt_ += l[2]
-                ct_ += l[3]
-            else:
-                att.append(list(l))
-        att.insert(0 if dt_ else len(att), ["471", lib("471"), dt_, ct_])
-    else:
-        att = [["471", lib("471"), e["montant"], 0], ["552", lib("552"), 0, e["montant"]]]
-    if sum(l[2] for l in att) != sum(l[3] for l in att) or sum(1 for l in att if l[0] == "471") != 1:
-        stop("écriture d'attente fausse : " + e["id"])
-    e["attente"] = att
-# règle n° 9 en essai : elle n'a rien proposé, et le carburant la contredit (TVA)
-if REGLES[9]["statut"] != "essai" or REGLES[9]["alors"]["tva"] != "RECUPERABLE":
-    stop("la règle n° 9 de FE-170 a changé : revoir e-04")
-if "625" in PLAN:
-    stop("625 est au plan d'Ets Kossi : revoir e-05")
+    if p and p["origine"] == "MODELE" and any(t in e["lib"] for t in R9["si"]["tiers"]):
+        p["aRelire"] = "La règle n° 9 du dossier, à l’essai, dit autre chose : compte %s, TVA récupérable. Relisez avant d’accepter." % R9["alors"]["compte"]
+if not ECR[3]["prop"].get("aRelire") or ECR[3]["id"] != "e-04":
+    stop("e-04 doit être « à relire »")
 
 PRETES = [e["prop"]["id"] for e in ECR if e["prop"] and not e["prop"].get("aRelire")]
-if PRETES != ["p-9101", "p-9102", "p-9103", "p-9105", "p-9106", "p-9107"]:
+if PRETES != ["p-9102", "p-9101", "p-9106", "p-9105", "p-9107"]:
     stop("lot « prêtes » : " + ",".join(PRETES))
 
 # ───────────────────────── FE-191 : le lettrage proposé ─────────────────────────
+# Les règles du lettrage automatique (même référence ; même montant à moins de 90 jours), puis, là où elles n'ont rien
+# trouvé, l'assistant (`comptabilite/lettrage@1`, N0) : la somme de 2 ou 3 lignes (confiance 0,8), la seule ligne de
+# chaque sens (0,6, partielle si les montants diffèrent). Lignes : [libellé, date, montant proposé].
+REF = "Même référence de pièce au débit et au crédit (règle du lettrage automatique)."
+MONTANT = "Même montant au débit et au crédit, à moins de 90 jours (règle du lettrage automatique)."
+
+
+def fr_(n):
+    return re.sub(r"\B(?=(\d{3})+(?!\d))", "\u00a0", str(n))
+
+
 LETT = [
-    {"id": "p-9111", "compte": "411", "tiers": "Supérette Bè", "origine": "REGLE",
-     "regle": {"texte": "même montant, référence de la facture dans le libellé du paiement"},
-     "gauche": [["Facture FV-2026-311 du 28/11/2026", 236000]], "droite": [["Flooz · encaissement du 10/12/2026, réf. FV311", 236000]], "aussi": "avalider"},
-    {"id": "p-9112", "compte": "411", "tiers": "Hôtel du 2 Février", "origine": "MODELE", "confiance": 0.84,
-     "facteurs": ["la somme de deux factures ouvertes égale le virement", "ce client règle souvent deux factures ensemble (4 fois en 2026)"],
-     "gauche": [["Facture FV-2026-301 du 20/11/2026", 240000], ["Facture FV-2026-305 du 27/11/2026", 160000]], "droite": [["Orabank · virement du 15/12/2026", 400000]]},
-    {"id": "p-9113", "compte": "401", "tiers": "TOGOCOM", "origine": "REGLE",
-     "regle": {"texte": "même tiers, même montant, à moins de 30 jours"},
-     "gauche": [["Facture TOGOCOM 11/2026 du 08/11/2026", 29500]], "droite": [["T-Money · paiement TOGOCOM du 04/12/2026", 29500]]},
-    {"id": "p-9114", "compte": "401", "tiers": "M. AMEGAN", "origine": "REGLE",
-     "regle": {"texte": "même tiers, même montant, à moins de 30 jours"},
-     "gauche": [["Loyer boutique de Bè, décembre 2026", 75000]], "droite": [["Caisse boutique Bè · sortie du 02/12/2026", 75000]]},
-    {"id": "p-9115", "compte": "411", "tiers": "Supermarché Champion Kara", "origine": "MODELE", "confiance": 0.62,
-     "facteurs": ["même client, encaissement cinq jours après l'échéance", "aucune autre facture ouverte de ce client"],
-     "gauche": [["Facture FV-2026-290 du 10/11/2026", 500000]], "droite": [["BOA · virement du 11/12/2026", 450000]],
-     "ecart": 50000, "aRelire": "Il manque 50 000 F : escompte accordé, avoir oublié ou reste dû ? Accepter lettre en partiel ; les 50 000 F restent dus."},
+    {"id": "p-9111", "compte": "411", "tiers": "Supérette Bè", "origine": "REGLE", "explication": REF,
+     "gauche": [["Facture FV-2026-311", "2026-11-28", 236000]], "droite": [["Flooz, encaissement réf. FV-2026-311", "2026-12-10", 236000]]},
+    {"id": "p-9112", "compte": "411", "tiers": "Hôtel du 2 Février", "origine": "MODELE", "confiance": 0.8,
+     "gauche": [["Facture FV-2026-301", "2026-11-20", 240000], ["Facture FV-2026-305", "2026-11-27", 160000]],
+     "droite": [["Orabank, virement reçu", "2026-12-15", 400000]]},
+    {"id": "p-9113", "compte": "401", "tiers": "TOGOCOM", "origine": "REGLE", "explication": MONTANT,
+     "gauche": [["Facture TOGOCOM 11/2026", "2026-11-08", 29500]], "droite": [["T-Money, paiement TOGOCOM", "2026-12-04", 29500]]},
+    {"id": "p-9114", "compte": "401", "tiers": "M. AMEGAN", "origine": "REGLE", "explication": MONTANT,
+     "gauche": [["Loyer boutique de Bè, décembre 2026", "2026-12-01", 75000]], "droite": [["Caisse boutique Bè, sortie", "2026-12-02", 75000]]},
+    {"id": "p-9115", "compte": "411", "tiers": "Supermarché Champion Kara", "origine": "MODELE", "confiance": 0.6,
+     "gauche": [["Facture FV-2026-290", "2026-11-10", 450000]], "droite": [["BOA, virement reçu", "2026-12-11", 450000]], "reste": 50000},
 ]
 LCLES = {"p-9111": ["FAC:FV-2026-311", "MM:FLOOZ-2026-12-10"], "p-9112": ["FAC:FV-2026-301", "FAC:FV-2026-305", "BQ:ORA-2026-12-15-HOTEL"],
          "p-9113": ["FAC:TOGOCOM-2026-11", "MM:TMONEY-2026-12-04"], "p-9114": ["FAC:AMEGAN-LOYER-2026-12", "CA:BE-2026-12-02"],
@@ -232,35 +221,47 @@ LCLES = {"p-9111": ["FAC:FV-2026-311", "MM:FLOOZ-2026-12-10"], "p-9112": ["FAC:F
 for L in LETT:
     L["cles"] = LCLES[L["id"]]
     lib(L["compte"])
-    g = sum(x[1] for x in L["gauche"])
-    dr = sum(x[1] for x in L["droite"])
+    g = sum(x[2] for x in L["gauche"])
+    dr = sum(x[2] for x in L["droite"])
+    if g != dr:
+        stop("lettrage déséquilibré (montants proposés) : " + L["id"])
     L["total"] = g
-    if L.get("ecart", 0) != g - dr:
-        stop("écart de lettrage faux : " + L["id"])
-    if not L.get("ecart") and g != dr:
-        stop("lettrage déséquilibré : " + L["id"])
-    if L["origine"] == "MODELE" and not (L.get("confiance") and L.get("facteurs")):
-        stop("lettrage IA sans confiance : " + L["id"])
-    L["calculeLe"] = CALC
-    L["expireLe"] = EXP
+    if L["origine"] == "MODELE":
+        if len(L["gauche"]) > 1:
+            if L["confiance"] != 0.8:
+                stop("somme de lignes : confiance 0,8")
+            L["explication"] = "La somme de %d lignes ouvertes (%s) égale la ligne de %s de l’autre sens, à moins de 90 jours." % (
+                len(L["gauche"]), " + ".join(fr_(x[2]) for x in L["gauche"]), fr_(dr))
+        else:
+            if L["confiance"] != 0.6:
+                stop("seule ligne : confiance 0,6")
+            L["explication"] = "Seule ligne ouverte de chaque sens sur ce compte, à moins de 90 jours : lettrage partiel de %s ; %s restent à lettrer." % (
+                fr_(g), fr_(L["reste"]))
+            L["aRelire"] = "Lettrage partiel : %s FCFA restent à lettrer après celui-ci. À relire." % fr_(L["reste"])
+        L["calculeLe"] = CALC
+        L["expireLe"] = EXP
+    for x in L["gauche"] + L["droite"]:
+        if not (x[1] <= AUJ):
+            stop("ligne de lettrage datée après aujourd'hui : " + L["id"])
+LETT.sort(key=lambda L: L["tiers"].lower())
 LPRETS = [L["id"] for L in LETT if not L.get("aRelire")]
-if LPRETS != ["p-9111", "p-9112", "p-9113", "p-9114"]:
-    stop("lot de lettrages prêts")
+if LPRETS != ["p-9112", "p-9114", "p-9111", "p-9113"]:
+    stop("lot de lettrages prêts : " + ",".join(LPRETS))
 
-MOTIFS = ["Mauvais compte, mauvaise TVA ou mauvais axe", "Pièce mal lue", "Doublon", "Déjà traité autrement", "Autre raison (dite au fil du dossier)"]
+MOTIFS = ["Mauvais compte, mauvaise TVA ou mauvais axe", "Proposition sans rapport avec cette écriture"]
+MOTIFS_L = ["Ces lignes ne vont pas ensemble", "À ne pas lettrer pour l’instant"]
 F191 = {"dossier": "Ets Kossi Distribution", "compta": "kossi", "taux": TAUX, "axes": AXES, "ecritures": ECR, "pretes": PRETES,
-        "lettrages": LETT, "lprets": LPRETS, "motifs": MOTIFS,
-        "comptesPlan": sorted([c for c in PLAN if re.match(r"^6", c)]), "libs": PLAN,
-        "refus": {"p-9102": {"cpt": "6052", "etat": "Compte choisi par Kofi Santos", "par": "Kofi Santos", "le": "2026-12-16T10:12",
-                             "phrase": "Kofi Santos a déjà choisi le compte de cette écriture, le 16/12/2026 à 10 h 12 : la proposition n'a pas été appliquée."},
-                  "p-9107": {"retiree": True, "etat": "Retirée du brouillard par Fatou Adjovi", "par": "Fatou Adjovi", "le": "2026-12-16T10:05",
-                             "phrase": "Fatou Adjovi a retiré cette ligne du brouillard (doublon du relevé du 14/12/2026), le 16/12/2026 à 10 h 05 : la proposition n'a plus d'objet."}}}
+        "lettrages": LETT, "lprets": LPRETS, "motifs": MOTIFS, "motifsL": MOTIFS_L,
+        "comptesPlan": sorted([c for c in PLAN if re.match(r"^[67]", c)]), "libs": PLAN,
+        # le lot « Refus nommés » : deux prêtes que des collègues ont rendues sans objet avant le geste
+        "refus": {"p-9102": {"cpt": "6052", "par": "Kofi Santos", "le": "2026-12-16T10:12"},
+                  "p-9107": {"retiree": True, "par": "Fatou Adjovi", "le": "2026-12-16T10:05"}}}
 for k, r_ in F191["refus"].items():
     if k not in PRETES:
         stop("refus hors du lot")
     if r_.get("cpt"):
         lib(r_["cpt"])
-    if not (CALC < r_["le"] and r_["le"][:10] == AUJ and r_["par"] in r_["phrase"]) or bool(r_.get("cpt")) == bool(r_.get("retiree")):
+    if not (CALC < r_["le"] and r_["le"][:10] == AUJ) or bool(r_.get("cpt")) == bool(r_.get("retiree")):
         stop("refus incohérent avec la date du jour : " + k)
 
 # ───────────────────────── FE-192 : types d'action, mandats, exécutions ─────────────────────────
