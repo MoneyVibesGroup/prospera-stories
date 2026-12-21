@@ -1,8 +1,9 @@
 # STORY-1263 : SYCEBNL, le suivi par bailleur : suffixe de compte accepté à l'import, compte racine pour la table de passage, états par bailleur
 
-Status: code (poste 2) — fiche écrite le 2026-12-19 **avant le code** (docs #1623) ; code rendu le 2026-12-19 :
-balance-service #219 (`MNV-1263`, tête `cb0c4c2`, base `dev`) et bilan-service #237 (`MNV-1263`, tête `a849dc0`, base `MNV-1264`),
-non fusionnées, à intégrer par le poste 1.
+Status: done — intégrée le 2026-12-21 (fiche écrite le 2026-12-19 **avant le code**, docs #1623 ; codée par le poste 2,
+`REGLES-DES-GROUPES.md` §1.11 ; intégrée par le poste 1 : balance-service #219 → `dev` `836a23c`, bilan-service #237 → `dev`
+`9fc92a3`). Deux défauts corrigés à l'intégration, dont un de **STORY-1237 déjà sur `dev`** (les saisies d'un projet perdues par
+`PUT …/complements`, voir « Livraison (poste 1) »).
 
 **Épic :** EPIC-284 (`epics-sycebnl-2026-12-09.md`). **Points :** 5. **Lot :** 10 (plan §5.3, n° 36). **Dépôts :**
 `balance-service` (dossier local `balance-service`) et `bilan-service` (module `ebnl`, D-L9-4). **Dépend de :** STORY-1232
@@ -154,6 +155,9 @@ suffixe, les états COMBINÉS sont obligatoires** : la vue par bailleur ne rempl
 - **Q-PO-1263-5** — rapprocher bailleur et donateur du registre (art. 17) : non, deux objets (D-1263-4). Défaut : cela.
 - **Q-PO-1263-6** — export PDF et Excel de l'état d'un bailleur et du combiné (FE-189) : non fait ici, la route sert les chiffres
   que les exports liront ; à ouvrir avec FE-189. Défaut : cela.
+- **Q-PO-1263-7** (ajoutée à l'intégration) — un numéro du plan complété par des zéros (`521100` = `5211` + `00`) se lit comme un
+  suffixe `00` non déclaré : il est « non affecté » et nommé dans `suffixesNonDeclares`. Défaut : cela (rien n'est tu ni attribué) ;
+  alternative : ne pas nommer un suffixe fait de zéros.
 
 ## Critères d'acceptation
 
@@ -217,3 +221,33 @@ PR de code : **balance-service #219** (`MNV-1263`, tête `cb0c4c25`, base `dev`)
 - **Pour FE-189** : la route `par-bailleur` sert `ressources`, `emplois`, `debut`, `encaisseCalculee`, `fondsFin`,
   `controleVVI`, `nonAffecte`, `combine`, `suffixesNonDeclares` ; les exports PDF et Excel par bailleur (Q-PO-1263-6) restent à
   faire. **Pour 1250** : voir D-1263-10.
+
+## Livraison (poste 1, intégration du 21/12/2026)
+
+**balance-service #219 fusionnée** (rebase) → `dev` `836a23c` (arbre identique au SHA testé `5d338d1`), puis **bilan-service #237
+fusionnée** → `dev` `9fc92a3` (arbre identique au SHA testé `844ef5c`). Aucune des deux ne dépend du code de l'autre (la fonction
+`decomposerCompteSuffixe` est copiée des deux côtés) ; titres sans `[poste 2]` ; commentaires « Preuves locales (sans CI GitHub) ».
+Balance rebasée sur `dev` `2ec517f` sans conflit ; bilan rebasée par `rebase --onto origin/dev b99d5f9` (`b99d5f9` = ancienne tête
+de `MNV-1264`, vérifiée dans l'historique de la branche) sur `dev` `986bc70`.
+
+- **Conflits résolus à la source (bilan)** : `BailleursController` est le **47ᵉ contrôleur, 41ᵉ niché** (`dossier-scope.invariant`)
+  et porte les comptes à **41 contrôleurs, 29 hors consolidation** (portée du collaborateur) ; `bilan.module.ts` garde les deux
+  exports (`PortExecutionBudgetaire` et `EtatsSycebnlLoader`) ; `etats-projet-sycebnl.ts` garde les cumuls saisis et `posteDuCompte` ;
+  `openapi.json` pris de `dev` puis régénéré (+587, additif). `openapi.json` de balance : inchangé.
+- **Défaut de STORY-1237, déjà sur `dev`, corrigé dans #237** : le contrôleur de `PUT …/bilan/etats/{id}/complements` ne
+  transmettait pas `projet` au service. L'API répondait 200 et perdait `H`, l'attestation du premier exercice et la reprise des
+  cumuls : **la liasse d'un projet SYCEBNL ne pouvait pas être figée par l'API** (`422 LIASSE_NON_VALIDABLE`). Les tests de 1237
+  appelaient le service directement. Trouvé par `gate-1263`, corrigé, test du contrôleur **rouge sur l'ancien code**. Contrat
+  inchangé (`projet` y était déjà décrit).
+- **Défaut de 1263 corrigé** : le tableau de chaque bailleur disait `premierExerciceAtteste: false` alors que le combiné disait
+  `true` ; l'attestation vaut pour le projet entier et chaque tableau la porte. Test neuf, mutation rouge.
+- **Preuves balance** (Node 24) : lint, `tsc`, build 0 ; unitaires 338 suites, 6 912 verts (2 suites sautées sans `MONGO_URI`) ; e2e
+  42 suites, 2 661 ; `gate-1263` **11/11** (les quatre numéros du guide acceptés, rangés et relus tels quels ; `004525` refusé en
+  nommant `sycebnl@1.0` ; `60100000` toujours accepté ; dossier SN inchangé) ; `decomposer-1263` **9/9** dans l'image de production.
+- **Preuves bilan** : lint 0, typecheck 0, build 0 ; unitaires 460 suites, 16 042 verts, 6 sautés : chaque suite est verte dans au moins un des deux passages complets, qui ont eu chacun un seul rouge par délai sous charge, différent à chaque fois, dans des fichiers non touchés (`rendu-excel` AC-4, `homogeneisation.regles` « à la borne »), tous deux verts rejoués seuls ; e2e 54 suites, 4 181/4 181 ; **MongoDB réel** (`mongo:7`, sur `6943da8`, avant les deux correctifs, qui ne touchent pas
+  au dépôt) : 9 suites, 46/46, dont `test/mongo/bailleurs-ebnl.mongo-spec.ts` 6/6 (neuf : index uniques, dix créations
+  simultanées, même suffixe disputé, isolation organisation et dossier) ; **pile `grp-c-1263`** (`scripts/recette/1263/`, images
+  de production, sur `844ef5c`) : `docker compose up`, 0 erreur de dépendance, **`gate-1263` 30/30** : dossiers, exercices et
+  balances validées lus sur Kafka, vrai jeu d'états, FA et FB recomposés, suffixe 99 nommé, bailleurs + non affecté = combiné sur
+  37 lignes, liasse figée et empreinte inchangées par la lecture, association, hors EBNL, isolation, course.
+- **Reste** : FE-189 (écran et exports PDF et Excel par bailleur, Q-PO-1263-6). Aucune demande → B ni → D.
