@@ -102,17 +102,19 @@
 
 - **À la demande seulement** : pas pendant le code, les maquettes, les docs ou les PR. On le lève pour la preuve ou la
   recette, et on le descend à la fin de la story, avec ses volumes.
-- **Une story écran garde Docker jusqu'au bout** (consigne de l'utilisateur, 21/12, pour **tous** les groupes) : « chaque
-  groupe qui débute une story FE (ou AP) finit tous ses tests avant de donner la main à un autre groupe ». Le groupe
-  qui prend le verrou pour une story écran le garde jusqu'à la fin de ses tests : preuves et fusion du backend touché,
-  images, gate, captures et leur revue, passe unique, fusion du front. La borne de 30 min ne s'applique pas à cette
-  prise. Il le rend à la fin de la story, avant la suivante.
-  - Une demande de pause, même pour une passe « exclusive », attend la fin de cette story. Une passe qui ne peut pas
-    attendre se demande à l'utilisateur, pas au groupe qui tient le verrou.
-  - On ne coupe jamais la pile ni le verrou d'un autre groupe : on attend la fin de sa prise, puis on prend aussitôt.
+- **Une intégration garde Docker jusqu'au bout** (consignes de l'utilisateur, 21/12, pour **tous** les groupes) :
+  « chaque groupe qui débute une story FE finit tous ses tests avant de donner la main à un autre groupe », puis,
+  élargi : « l'important, qu'il finisse son intégration, et ainsi de suite pour les autres aussi », « même si ça dépasse
+  45 min ». Le groupe qui prend le verrou pour une story, écran ou non, le garde jusqu'à la fin de son intégration :
+  preuves et fusion du backend touché, images, gate, captures et leur revue, passe unique, fusion. **Aucune borne de
+  durée** (ni 30 ni 45 min). Il le rend à la fin de la story, avant la suivante.
+  - Une demande de pause, même pour une passe « exclusive », attend la fin de cette intégration. Une passe qui ne peut
+    pas attendre se demande à l'utilisateur, pas au groupe qui tient le verrou.
+  - L'ordre d'attente se convient par message entre les groupes ; on ne coupe jamais la pile ni le verrou d'un autre
+    groupe : on attend la fin de sa prise, puis on prend aussitôt.
   - En rendant le verrou, on écrit aux groupes qui ont dit attendre (exception à la règle « pas de message de verrou »).
   - Les scripts rendent le verrou à la fin ou sur erreur (`trap`), et ne continuent jamais sans lui.
-  *Pourquoi : le 21/12, FE-159 a cédé Docker trois fois dans la soirée et ne l'a jamais fini ; une story écran demande
+  *Pourquoi : le 21/12, FE-159 a cédé Docker trois fois dans la soirée sans jamais finir ; une intégration demande
   plusieurs prises enchaînées (images, gate, passe unique) et repart de zéro à chaque cession.*
 - Chaque groupe préfixe ses piles : `COMPOSE_PROJECT_NAME=grp-a`, `grp-b`, `grp-c`, `grp-d`.
 - Une pile de recette publie des ports fixes (3001 → 3010, 27017, 6379, 9000). Avant de lever : `docker ps`. Deux
