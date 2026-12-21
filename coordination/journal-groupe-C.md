@@ -1080,6 +1080,14 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-21, STORY-1263, correctif Q-PO-1263-7 (Fable : CHANGÉE) — `bilan-service` (module `ebnl`), annoncé AVANT le code.**
+  **Refus neuf** : `POST /api/v1/dossiers/{dossierId}/ebnl/bailleurs` et `PATCH …/bailleurs/{id}` avec un `suffixe` fait uniquement de
+  zéros (`0`, `00`, `000`, `0000`) → `422 BAILLEUR_INVALIDE`, `details: [{ champ: "suffixe", code: "SUFFIXE_FORME", raison }]` (code déjà
+  publié, cas neuf). **Lecture** : `GET …/par-bailleur` ne nomme plus dans `suffixesNonDeclares` un suffixe non déclaré fait de zéros
+  (`521100` = `5211` + `00`, compte complété) ; la ligne reste dans `nonAffecte` (bailleurs + non affecté = combiné inchangé) ; tout autre
+  suffixe non déclaré (`521199`) reste nommé. Forme des réponses inchangée ; `balance-service` et `decomposerCompte` inchangés. **→ A (FE-189,
+  porté par C)** : l'écran du registre montre `SUFFIXE_FORME` sous le champ suffixe pour `00` aussi (raison du service) ; l'avertissement
+  « suffixes non déclarés » n'affiche plus `00`. **→ B** : aucune demande. Fiche : `stories/STORY-1263.md`.
 - **2026-12-20, STORY-1295 (poste 2) — `sinistres` : l'accord enregistré, la contre-proposition, le refus qui mène au litige, les relances d'une offre sans réponse, annoncés avant la PR.**
   **Écritures neuves** : `POST /api/v1/sinistres/dossiers/{id}/offre/accord` (`ACC` seul ; pièce signée + SHA-256, identité du signataire, empreinte de l'offre signée, date de signature ; double enregistrement par deux agents au-dessus de 3 000 000 FCFA ; séparation des tâches, nouvel acte `ENREGISTRER_ACCORD`) ; `POST …/offre/retour` (`ACC`, `GEST`, `RESP` ; pli retourné). **Transitions 15 et 16** (route unique) : champ neuf `reponse { montantDemande?, contreExpertiseDemandee?, recueLe? }` ; faits calculés `CONTRE_PROPOSITION_ENREGISTREE`, `REFUS_ENREGISTRE`, `OFFRE_SANS_REPONSE` (27). **Lecture** : `GET …/offre` gagne `suivi` (aucune route de lecture neuve, manifeste inchangé).
   **Ce que 1296 lira** (l'ordre n'est PAS codé ici) : `offre.accord.complet`, `empreinteOffre`, `eligibleLe` (signature + 15 jours au corporel), `conclusionLe`, `enregistrements[].par`, constat `ACCORD_ENREGISTRE` (la transition 14 reste intacte). **Aucun fait Kafka neuf**, table `2026.2` inchangée. Fiche : `stories/STORY-1295.md`.
@@ -1541,7 +1549,8 @@ seulement.
   compte du plan est lu comme ce compte ; **Q-PO-1263-4** — trésorerie d'un bailleur = ses comptes de trésorerie suffixés ; **Q-PO-1263-5** — bailleur et
   donateur du registre restent deux objets ; **Q-PO-1263-6** — exports PDF/Excel par bailleur non faits ici (FE-189). **Ajoutée à
   l'intégration (21/12, poste 1)** : **Q-PO-1263-7** — un numéro complété par des zéros (`521100`) se lit comme un suffixe `00` non
-  déclaré, « non affecté » et nommé (défaut : cela).
+  déclaré, « non affecté » et nommé (défaut : cela). **Tranchée par Fable le 21/12 : CHANGÉE** — un suffixe tout en zéros
+  n'est plus nommé (la ligne reste non affectée) et un bailleur ne peut pas porter un tel suffixe (`422 SUFFIXE_FORME`) ; correctif bilan-service.
 - **❓ 2026-12-19 — STORY-1264 : contributions volontaires en nature SYCEBNL (poste 2).** **Choix par défaut appliqués**
   (fiche `stories/STORY-1264.md`) : **Q-PO-1264-1** — SMIG lu au paquet fiscal `entreprise/TG/{année de l'exercice}`
   avec le jeton du membre, jamais l'année la plus récente (défaut : cela) ; **Q-PO-1264-2** — méthodes `SMIG_HORAIRE`,
