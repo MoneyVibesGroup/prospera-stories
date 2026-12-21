@@ -517,8 +517,8 @@ seulement.
   (« at », un seul passage, neuf lignes) : `bilan/langage-clair@1`, `balance/controle-explique@1`, `balance/rattachement@1`, `balance/rattachement-recalcule@1`,
   `cabinet/tresorerie-13-semaines@1`, `cabinet/impact-mesure@1`, dans `contrats/ia/packs/cabinet.pack.json`. **Recopier les quatre manifestes** (catalogue,
   `prospera-ia-service`) : `comptabilite` 0.28.0, `declarations` 1.2.0, `balance` 1.6.0, `bilan` 1.1.0. La condition « quand le module appelle la capacité » est
-  levée par l'utilisateur (21/12). **Le manifeste qui fait foi** : `prospera-stories` `main` après la PR #PRNUM (sha256 `manifestes/comptabilite.manifest.ts`
-  `SHACOMPTA`, `manifestes/balance.manifest.ts` `SHABALANCE`, `manifestes/bilan.manifest.ts` `SHABILAN` ; `declarations` inchangé, voir #1696). — ouverte
+  levée par l'utilisateur (21/12). **Le manifeste qui fait foi** : `prospera-stories` `main` après la PR #1697 (sha256 `manifestes/comptabilite.manifest.ts`
+  `f4ccd17fc4f09cf617283dc0a7556752e3ad2d31d6d5fe258d4dadd6fc6d0d3e`, `manifestes/balance.manifest.ts` `4db24ffec19230aa100e3f686f9509ba1b330e9d84ad720b22382fa1d538ff41`, `manifestes/bilan.manifest.ts` `d0567e25c01721fa6dd19478d29055bf2194fb9822f45ec5a951e7dde0934b6f` ; `declarations` inchangé, voir #1696). — ouverte
 
 - **→ B (21/12, clauses C11 de 1271, 1276, 1277) : passer `piece/lecture@1`, `fiscal/controle-fiscal@1` et `fiscal/optimisation-fiscale@1` de BIENTOT à EN_SERVICE**
   dans `contrats/ia/packs/cabinet.pack.json`, et **recopier les deux manifestes** (catalogue, `prospera-ia-service`) : `comptabilite` 0.27.0 et
@@ -1094,7 +1094,7 @@ seulement.
 
 ## ⚠ Contrats
 
-- **2026-12-21, clauses C11 des six autres capacités d'IA du pack cabinet (STORY-1250 à 1254) — `manifestes/comptabilite.manifest.ts` 0.27.0 → 0.28.0, `manifestes/balance.manifest.ts` 1.5.0 → 1.6.0, `manifestes/bilan.manifest.ts` 1.0.0 → 1.1.0, documentation seule (PR #PRNUM).**
+- **2026-12-21, clauses C11 des six autres capacités d'IA du pack cabinet (STORY-1250 à 1254) — `manifestes/comptabilite.manifest.ts` 0.27.0 → 0.28.0, `manifestes/balance.manifest.ts` 1.5.0 → 1.6.0, `manifestes/bilan.manifest.ts` 1.0.0 → 1.1.0, documentation seule (PR #1697).**
   Ordre de l'utilisateur du 21/12 : déclarer maintenant les six lignes BIENTOT restantes, sans attendre que les modules appellent la capacité. `comptabilite` :
   `ia.capacites` gagne `cabinet/tresorerie-13-semaines@1` (1252) et `cabinet/impact-mesure@1` (1253), de portée `ORGANISATION` (associé seul, `TENANT_ADMIN`),
   finalités `tresorerie-13-semaines` et `impact-mesure`. `balance` : première clause `ia`, `balance/controle-explique@1` (1251), `balance/rattachement@1` et
@@ -1102,7 +1102,7 @@ seulement.
   `bilan` : première clause `ia`, `bilan/langage-clair@1` (1254), finalité `langage-clair` ; les états et le prévisionnel restent déterministes. L'en-tête C11
   « sans objet » est corrigé dans `balance` et `bilan`. Propositions, jamais opposables ; aucune route, aucun droit, aucun fait publié neuf. Orthographe des
   capacités vérifiée sur `prospera-plateforme` `dev` (`contrats/ia/packs/cabinet.pack.json`) et les fiches de `prospera-ia-service` `dev` ; finalités = le code de la
-  capacité (même règle que `imputation`, `lettrage`, `controle-fiscal`). sha256 : `comptabilite` `SHACOMPTA`, `balance` `SHABALANCE`, `bilan` `SHABILAN`. **→ B** : voir « Demandes aux autres groupes ».
+  capacité (même règle que `imputation`, `lettrage`, `controle-fiscal`). sha256 : `comptabilite` `f4ccd17fc4f09cf617283dc0a7556752e3ad2d31d6d5fe258d4dadd6fc6d0d3e`, `balance` `4db24ffec19230aa100e3f686f9509ba1b330e9d84ad720b22382fa1d538ff41`, `bilan` `d0567e25c01721fa6dd19478d29055bf2194fb9822f45ec5a951e7dde0934b6f`. **→ B** : voir « Demandes aux autres groupes ».
 
 - **2026-12-21, clauses C11 des capacités d'IA de B (STORY-1271, 1276, 1277) — `manifestes/comptabilite.manifest.ts` 0.26.0 → 0.27.0 et `manifestes/declarations.manifest.ts` 1.1.0 → 1.2.0, documentation seule (PR #1696).**
   `comptabilite` : `ia.capacites` gagne `piece/lecture@1` (la lecture d'une pièce que l'OCR ne lit pas, appelée par `document-service`, D, 1207),
