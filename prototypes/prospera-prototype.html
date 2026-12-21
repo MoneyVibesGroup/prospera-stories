@@ -51616,9 +51616,11 @@
     }
     var v = s.val, cpt = v.compte !== undefined ? v.compte : p.compte, tva = v.tva || p.tva, axe = v.axe !== undefined ? v.axe : (p.axe || "");
     return '<div class="a9-edit" role="group" aria-label="Modifier la proposition">' +
-      '<label>Compte <input type="text" inputmode="numeric" autocomplete="off" list="d9-cpt-' + id + '" data-d9-c="compte" value="' + esc(cpt) + '"></label>' +
-      '<label>TVA <select data-d9-c="tva">' + ["RECUPERABLE", "NON_RECUPERABLE", "FACTUREE", "SANS_TVA"].map(function (t) { return '<option value="' + t + '"' + (tva === t ? ' selected' : '') + '>' + TVA[t] + (t === p.tva ? ' (proposé)' : '') + '</option>'; }).join("") + '</select></label>' +
-      '<label>Axe <input type="text" autocomplete="off" list="d9-axe-' + id + '" placeholder="aucun" data-d9-c="axe" value="' + esc(axe) + '"></label>' +
+      /* les trois champs côte à côte, l'intitulé au-dessus, comme l'app ; l'un sous l'autre en étroit */
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:0.6rem">' +
+      '<label style="flex-direction:column;gap:0.2rem">Compte <input type="text" inputmode="numeric" autocomplete="off" list="d9-cpt-' + id + '" data-d9-c="compte" value="' + esc(cpt) + '"></label>' +
+      '<label style="flex-direction:column;gap:0.2rem">TVA <select data-d9-c="tva">' + ["RECUPERABLE", "NON_RECUPERABLE", "FACTUREE", "SANS_TVA"].map(function (t) { return '<option value="' + t + '"' + (tva === t ? ' selected' : '') + '>' + TVA[t] + (t === p.tva ? ' (proposé)' : '') + '</option>'; }).join("") + '</select></label>' +
+      '<label style="flex-direction:column;gap:0.2rem">Axe <input type="text" autocomplete="off" list="d9-axe-' + id + '" placeholder="aucun" data-d9-c="axe" value="' + esc(axe) + '"></label></div>' +
       '<datalist id="d9-cpt-' + id + '">' + I.comptesPlan.map(function (c) { return '<option value="' + c + '">' + esc(I.libs[c] || "") + '</option>'; }).join("") + '</datalist>' +
       '<datalist id="d9-axe-' + id + '">' + I.axes.map(function (x) { return '<option value="' + esc(x) + '"></option>'; }).join("") + '</datalist>' +
       '<p class="f188-mute" style="margin:0">Le compte se choisit dans le plan de Ets Kossi Distribution ; un compte hors du plan est refusé avant tout.</p>' +
