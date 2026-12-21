@@ -118,7 +118,7 @@ def regle(n, pid, axe_attendu=None):
     if r["statut"] != "active":
         stop("proposition par une règle inactive : %d" % n)
     a = r["alors"]
-    qui = r["si"]["tiers"][0] if r["si"]["tiers"] else " ou ".join(r["si"]["libelle"])
+    qui = r["si"]["tiers"][0] if r["si"]["tiers"] else "libellé : " + " ou ".join(r["si"]["libelle"])  # comme titreDeRegle du front
     return {"id": pid, "origine": "REGLE", "compte": a["compte"], "tva": TVA_REGLE[a["tva"]], "axe": a["axe"],
             "regle": {"n": n, "texte": qui + " → " + a["compte"], "portee": "du dossier" if r["portee"] == "dossier" else "du cabinet",
                       "par": r["versions"][-1]["par"], "le": r["versions"][-1]["le"]}}
