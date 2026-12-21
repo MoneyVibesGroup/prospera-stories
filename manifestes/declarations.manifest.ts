@@ -19,8 +19,10 @@
 // - Offre : pack cabinet ; obligation que tout cabinet a, vendue à part du conseil (STORY-549).
 // - Écrans : module d'écran `declarations` dans `prospera-app` (C8), tous les écrans par Dev B ; l'app
 //   expert-comptable suit la même règle. Chaque entrée de menu exige un des droits ci-dessous.
-// - C11 : sans objet. Tout calcul opposable est déterministe (NFR-F03) ; familles de calcul = registre de
-//   stratégies typées, jamais un interpréteur (AD de la spine).
+// - C11 (STORY-1276, 1277, B) : deux capacités d'IA de `prospera-ia-service` (clause `ia`, plus bas), des PROPOSITIONS,
+//   jamais opposables : l'aide au contrôle fiscal (`fiscal/controle-fiscal@1`) et l'optimisation fiscale légale
+//   (`fiscal/optimisation-fiscale@1`, scénarios chiffrés par le moteur). Tout calcul opposable reste déterministe
+//   (NFR-F03) ; familles de calcul = registre de stratégies typées, jamais un interpréteur (AD de la spine).
 // - Gate existante : `FiscalAccessGuard` (e-mail vérifié → KYC approuvé → entitlement), refus
 //   `FISCAL_NOT_ENTITLED`. Elle ouvre le service sur `fiscalite` OU `declarations` (`FISCAL_MODULE_CODES`) ;
 //   le read-model est keyé (organisation, module), D-549-1. `fiscalite` est retiré de l'offre (DEPRECATED)
@@ -51,7 +53,9 @@
 
 export const MANIFESTE_DECLARATIONS = {
   code: 'declarations',
-  version: '1.1.0',
+  // 1.2.0 (2026-12-21, STORY-1276 et 1277, B) : la clause C11 — `ia` déclare `fiscal/controle-fiscal@1` et
+  // `fiscal/optimisation-fiscale@1` (propositions, jamais opposables). Aucune route, aucun droit, aucun fait neuf.
+  version: '1.2.0',
 
   // C1 : bilan est une dépendance DURE. La DSF, livrable principal du dépôt, est produite par bilan-service ;
   // fiscal-service l'obtient (liasse figée, contenu), la met au format du canal et la dépose. « Le service
@@ -170,4 +174,14 @@ export const MANIFESTE_DECLARATIONS = {
   // Aucun domaine d'échange : les intégrations OTR et portails sont des intégrations de ce module, hors de
   // Connecteurs (amendement M43 du 2026-11-12, spine de Connecteurs AD-27), et aucune n'existe en v1.
   domainesEchange: [],
+
+  // C11 (STORY-1276, 1277) : les capacités d'IA que `declarations` demande à `prospera-ia-service` (secteur `fiscal`,
+  // AD-47). Des propositions (AD-1, AD-5), jamais opposables : le calcul opposable reste déterministe (NFR-F03).
+  ia: {
+    capacites: [
+      'fiscal/controle-fiscal@1', // STORY-1276 : délais, redressement gonflé repéré, dossier de justification avec ses articles
+      'fiscal/optimisation-fiscale@1', // STORY-1277 : scénarios avec leur base légale, chiffrés par le moteur
+    ],
+    finalites: ['controle-fiscal', 'optimisation-fiscale'],
+  },
 } as const;

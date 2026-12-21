@@ -18,7 +18,8 @@
 // - Q2 (D-L3-4) : le brouillard est validé avant toute balance publiée (STORY-964, 967).
 // - Q3 (D-L3-4) : la piste d'audit distingue « proposé par la machine » de « choisi par l'utilisateur » dès le socle
 //   (`provenance` de chaque entrée, STORY-958). C11 : les capacités d'IA (EPIC-117, 118) viennent de
-//   `prospera-ia-service` ; STORY-1279 (D, lot 9) déclare `comptabilite/imputation@1` (`ia`, plus bas).
+//   `prospera-ia-service` ; STORY-1279 (D, lot 9) déclare `comptabilite/imputation@1`, STORY-1280 `comptabilite/lettrage@1`
+//   et STORY-1271 (B) `piece/lecture@1` (`ia`, plus bas).
 // - Droits (C7) : DÉCLARÉS et ATTRIBUÉS depuis STORY-971 (auth-service, catalogue de tenant, hors du jeton) : le
 //   rôle `CAB_ASSOCIE` reçoit les neuf, `CAB_COLLABORATEUR` six (ni `exercice:ouvrir`, ni `journal:administrer`, ni
 //   `exercice:cloturer`). Le service les lit par `GET /moi/droits` (`droits ∪ droitsHorsJeton`), jamais dans le jeton.
@@ -267,7 +268,10 @@ export const MANIFESTE_COMPTABILITE = {
   // 0.26.0 (2026-12-16, STORY-1280, D) : le lettrage proposé — une route de lecture (les propositions de lettrage d'un
   // exercice), la capacité `comptabilite/lettrage@1` déclarée (C11). Aucun droit neuf (demander et décider :
   // `comptabilite:lettrage:realiser`), aucun fait neuf (`ia.proposition.decidee` publié depuis 0.25.0).
-  version: '0.26.0',
+  // 0.27.0 (2026-12-21, STORY-1271, B) : la lecture d'une pièce que l'OCR ne lit pas — la capacité `piece/lecture@1`
+  // déclarée (C11), finalité `lecture-pieces`, appelée par `document-service` (D, STORY-1207). Aucune route neuve,
+  // aucun droit neuf, aucun fait neuf (rien n'est écrit sans confirmation de l'utilisateur).
+  version: '0.27.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -457,7 +461,8 @@ export const MANIFESTE_COMPTABILITE = {
     capacites: [
       'comptabilite/imputation@1', // STORY-1279 : compte, TVA et axe proposés à une ligne du brouillard
       'comptabilite/lettrage@1', // STORY-1280 : un rapprochement de lignes de tiers que les règles du lettrage n'ont pas fait
+      'piece/lecture@1', // STORY-1271 : la lecture d'une pièce que l'OCR ne lit pas, appelée par document-service (D, 1207)
     ],
-    finalites: ['imputation', 'lettrage'],
+    finalites: ['imputation', 'lettrage', 'lecture-pieces'],
   },
 } as const;
