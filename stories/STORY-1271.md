@@ -1,6 +1,6 @@
 # STORY-1271 : La lecture d'une pièce que l'OCR ne lit pas — un modèle de vision, une confiance par champ, rien sans confirmation
 
-Status: code (2026-12-19) — **poste 2** (règle §1.11) ; lot 10 de B, n° 15 (`coordination/PLAN-LOT-9-2026-12-08.md`
+Status: done (2026-12-21, ia-service #36, dev `98d666e` ; plateforme #67, `contrats-ia-v9`) — **poste 2** (règle §1.11) ; lot 10 de B, n° 15 (`coordination/PLAN-LOT-9-2026-12-08.md`
 §4, ligne 15), prise par le poste 2 (décision de l'utilisateur du 19/12). PR de code **`prospera-ia-service` #24** (base `dev`,
 tête `4c46ae8`, NON fusionnée), à intégrer par le poste 1. Suivie par **STORY-1207** (D, `document-service`), codée juste après.
 
@@ -167,6 +167,16 @@ chaque genre.
 - **D-1271-11** — **Pas de route REST de lecture** : l'écran et `document-service` passent par le port (AD-4).
 - **D-1271-12** — **Aucune base d'apprentissage** : la correction humaine d'un champ reste celle de STORY-1288 (D) ; ici, la
   décision (`CORRECTE`, `INCORRECTE`, `VALEUR_CORRIGEE`) est seulement celle de tout le catalogue.
+- **D-1271-13** (intégration, poste 1) — **Portée `DOSSIER`** (champ obligatoire des fiches depuis `contrats-ia-v7`) : la pièce est
+  celle d'un dossier ; sans `dossierId`, `422 DOSSIER_REQUIS`, et rien ne part vers le modèle (test par le port, mutation rouge).
+- **D-1271-14** (intégration) — **Le vrai modèle de vision reste une preuve à faire** : tenté dans la passe exclusive (Ollama 0.5.7 de
+  la pile, `moondream` 1,7 Go, sur processeur, une facture JPEG de 41 Ko) par la passerelle du service ; l'image est partie (ligne
+  `ENVOI_PASSERELLE` acquittée avant l'appel), le modèle a rendu HTTP 500 après 105 s ⇒ `RIEN_A_PROPOSER` / `MODELE_INDISPONIBLE`,
+  ligne `RESULTAT_PASSERELLE` liée, image jamais au registre. Le repli nommé est prouvé ; la lecture réelle et la mesure des seuils
+  (Q-PO-1271-5) attendent un modèle plus fort (`qwen2.5vl` ou `gemma3`, Ollama ≥ 0.6) sur une machine qui le tient.
+- **D-1271-15** (intégration) — **Délai** : `LLM_MODELES_CAPACITES[…].delaiMs` doit rester sous `IA_REPONSE_DELAI_MAX_MS` (10 s par
+  défaut) ; un modèle de vision sur processeur en demande plus de 100. Pas de changement ici : l'exploitant relève la borne du port
+  avec le modèle, et 1207 appelle hors du chemin de l'utilisateur (lot de pièces) ; `DELAI_DEPASSE` reste un état nommé.
 
 ## Questions au PO (avec leur défaut)
 
@@ -237,3 +247,20 @@ modèle : un faux serveur compatible OpenAI (`test/ia/faux-vision.ts`).
 mesurer les seuils 0,8 et 0,5 sur de vraies pièces, Q-PO-1271-5) ; inscription de `ficheLectureDePiece(service)` et de la ligne
 `piece/lecture@1` (module `comptabilite` à confirmer) au pack cabinet après 1248 ; clause C11 du manifeste `comptabilite` (C) ;
 rebase (`ia.module.ts` : même ligne que #13, #19, #20, #21, #22).
+
+## Intégration par le poste 1 (2026-12-21)
+
+- **PR** : ia-service #36 (dev `98d666e`), qui remplace #24 du poste 2 (rebasée sur `dev` 204646f, commit d'origine gardé `b2239a6`,
+  #24 fermée) ; plateforme #67 (dev `0927753`, étiquette `contrats-ia-v9`), annoncée avant la fusion (stories #1690).
+- **Câblage** : conflit `ia.module.ts` résolu en passant par `capacites-fabriquees.ts` (ligne `ModuleLecturePiece`, `ServiceLecturePiece`,
+  `ficheLectureDePiece`) ; `ia.module.ts` inchangé. Pack cabinet 2026.4 : `piece/lecture@1`, module `comptabilite` (D-1271-1 confirmé),
+  **`BIENTOT` jusqu'à la clause C11** de ce module (→ C) ; copies épinglées `contrats-ia-v9` ; `LLM_MODELES_CAPACITES` passé aux deux
+  profils de `docker-compose.yml`. Tests suivis : catalogue, démarrage, port (ligne BIENTOT : `CAPACITE_BIENTOT`, rien ne part ;
+  `DOSSIER_REQUIS`), suite de contrat (pack 2026.4).
+- **Preuves** (sans CI GitHub ; passe Docker exclusive, deux prises : 23:12 → 23:23, 23:27 → 23:30) : étage `verification` = la CI
+  (binaire Kafka, lint, typecheck, build, jest) **830 réussis, 76 sautés, 0 échec** ; deux profils sains, `ia-local` sans port ;
+  contrat HTTP **33/33** contre les deux conteneurs ; `test/mongo` + `test/pile` **74 réussis, 0 échec** ; plateforme 990/990.
+  Local (Node 24) : jest ciblé 71/71, port 16/16, contrat en processus 30/30. Vrai modèle de vision : D-1271-14.
+- **Pour 1207 (D)** : rien ne change dans ce qui est lu ; `dossierId` obligatoire, `CAPACITE_BIENTOT` jusqu'à la clause C11, délai
+  (D-1271-15). Ligne « → D » dans le journal de B.
+- **1272** (ia #25) peut s'intégrer : le crochet `verifier` de la passerelle s'ajoute sur ce `dev`.

@@ -7,9 +7,8 @@
 
 - 🖥 STORY-1272 — **code** : ia PR #25 (base `dev`, tête 77e9cc5, NON fusionnée), à intégrer par le poste 1 **après 1248**. La rédaction sourcée : `cabinet/redaction-sourcee@1` (famille `redaction`, `REGLE` — `LANGAGE` si un modèle écrit —, `N0`, `NON_ENGAGEANT`, `effets: []`, gabarit de langage déclaré), module propre `src/modules/ia/redaction/`, fichier daté `redaction-sourcee@0` épinglé ; lettre de mission (mot d'accompagnement ou reformulation d'UN passage libre, segment verrouillé jamais reformulé ni envoyé), courrier au client, note à l'OTR (article cité seulement s'il est au corpus), relance d'honoraires (retard et total calculés, aucune pénalité) ; chaque phrase de fait reliée à sa source, phrase sans source marquée `NON_SOURCEE`, brouillon `A_RELIRE` jamais envoyé ; eslint 0, tsc 0, build, jest 439 verts / 74 sautés (58 de 1272), balayage 0, mutations 38/38. Reste au poste 1 : `docker compose up` (câblage de `ModuleRedaction`), `test/mongo`, `test/pile`, suites Kafka (Node 24), vrai modèle de langage, inscription au pack cabinet (ligne `cabinet/redaction-sourcee@1`, module `missions` à confirmer) après 1248, lien du jeton `ANCRAGE_REDACTION` à `AncrageLegal` après 1249 (sans lui, aucun article n'est cité) et test de contrat contre le vrai corpus, crochet `verifier` de la passerelle après 1271 (D-1272-7), clause C11 du manifeste `missions` (C), rebase (`ia.module.ts` : même ligne que #13, #19 → #23). Détail : `stories/STORY-1272.md`.
   → A : FE-190 lit `contenu.phrases[]` (type, texte, `sources[]`), `redaction.texte` et `mentions[]` (« Ce que l'écran lit » de la fiche). → C : `missions` reçoit la reformulation comme proposition, jamais appliquée seule.
-- 🖥 STORY-1271 — **code** : ia PR #24 (base `dev`, tête 4c46ae8, NON fusionnée), à intégrer par le poste 1 **après 1248**. La lecture d'une pièce que l'OCR ne lit pas : `piece/lecture@1` (famille `lecture-pieces`, `LANGAGE`, `EXTRACTION`, `N0`, `NON_ENGAGEANT`, `effets: []`), module propre `src/modules/ia/lecture-piece/`, fichier daté `lecture-piece@0` épinglé ; champs fermés par type, une confiance par champ (sûr 0,8, à relire 0,5, non lu : jamais rendu), citation obligatoire, `aConfirmer`, sans modèle de vision un `RIEN_A_PROPOSER` nommé ; **ajouts à la passerelle** (`LLM_MODELES_CAPACITES`, `PasserelleDeLangage.lire`, champ `vision` de la fiche, corps JSON 2,5 Mo). eslint 0, tsc 0, build, jest 431 verts / 74 sautés (50 de 1271), balayage 0, mutations 19/19. Reste au poste 1 : `docker compose up` (câblage de `ModuleLecturePiece`), `test/mongo`, `test/pile`, Kafka, **un vrai modèle de vision** (Docker Model Runner, seuils sur de vraies pièces), inscription au pack cabinet (ligne `piece/lecture@1`, module `comptabilite` à confirmer) après 1248, clause C11 (C), rebase (`ia.module.ts` : même ligne que #13, #19, #20, #21, #22). Détail : `stories/STORY-1271.md`.
-  → D : STORY-1207 (`document-service`) et FE-172 « assistant » lisent `contenu.champs[]` et l'état `RIEN_A_PROPOSER` + motif (contrat d'appel dans la fiche, « Ce que 1207 doit savoir »).
-  Réservée par le poste 2 (règle §1.11, décision de l'utilisateur du 19/12) : **aucune session du poste 1 ne la prend**. Suivi : `coordination/journal-poste-2.md`.
+- ✅ STORY-1271 — **done** (21/12) : intégrée par le poste 1, ia #36 (dev `98d666e`, remplace #24, fermée), plateforme #67 (dev `0927753`, `contrats-ia-v9`, pack cabinet 2026.4, ligne `piece/lecture@1` BIENTOT, module `comptabilite`) ; détail : `stories/STORY-1271.md`.
+  → D : STORY-1207 et FE-172 « assistant » lisent `contenu.champs[]` et `RIEN_A_PROPOSER` + motif (« Ce que 1207 doit savoir ») ; `dossierId` obligatoire (portée `DOSSIER`) ; `CAPACITE_BIENTOT` jusqu'à la clause C11 de `comptabilite`.
 - ✅ STORY-1253 — **done** (21/12) : intégrée par le poste 1, ia #34 (dev `e7d2dbc`) ; détail : `stories/STORY-1253.md`.
   → A : FE-182 (onglet « Impact d'une mesure ») lit `contenu.mesure`, `synthese`, `dossiers[]`, `courrier.phrases[]` (forme dans « ⚠ Contrats » du 19/12) ; sans mesure, « Aucune mesure publiée ». → 1272 : la forme du courrier (`phrases[]` avec `sources[]`, `redaction`, `A_RELIRE`) est celle d'un brouillon sourcé.
 - ✅ STORY-1252 — **done** (21/12) : intégrée par le poste 1, ia #33 (dev `36699a3`) ; détail : `stories/STORY-1252.md`.
@@ -186,6 +185,13 @@
 - **D-L9B-5 — `balance-service` et `bilan-service` passent en entier à C** (plan §5.1, « B → C au 09/12 ») ; passation écrite le
   15/12 dans « Passations » ; les demandes de A du 11/12 et du 28/11 sur balance sont relayées à C (« Demandes », ligne « → C (15/12, relais de A) »).
 - **Lot 8** : fini le 10/12 (36/36), détail dans les archives (`journal-groupe-B-archives.md`, sections « Lot 8 »).
+
+### Lot 10 (ouvert le 2026-12-21)
+
+- 15 — STORY-1271 (21/12) — faite : intégration de ia #24 du poste 2 → ia **#36** (dev `98d666e`, commit d'origine gardé `b2239a6`), plateforme **#67** (dev `0927753`, étiquette `contrats-ia-v9`, pack cabinet 2026.4), annonce docs #1690.
+  - Preuves (passe Docker exclusive, verrou 23:12 → 23:23 puis 23:27 → 23:30) : étage `verification` 830 réussis / 76 sautés / 0 échec ; deux profils sains ; contrat HTTP 33/33 ; `test/mongo` + `test/pile` 74 / 0 échec ; plateforme 990/990.
+  - Décisions : D-1271-13 portée `DOSSIER` ; D-1271-14 vrai modèle de vision tenté (`moondream`, Ollama 0.5.7, CPU) : HTTP 500 après 105 s ⇒ `MODELE_INDISPONIBLE` nommé, la lecture réelle reste une preuve à faire ; D-1271-15 le délai du port (10 s) est trop court pour un modèle de vision sur processeur.
+  - Demandes : → D (1207, délai), → C (clause C11 de `comptabilite`).
 
 ### Lots 1 à 7
 
@@ -445,7 +451,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
-- **→ B / poste 1 (2026-12-19, STORY-1271) : ajouts à la passerelle de 1268 et au port de 1246, annoncés AVANT la PR.** — ouverte.
+- **→ D (2026-12-21, STORY-1271 fusionnée, ia #36, dev `98d666e`) : ce que 1207 lit ne change pas, sauf deux points.** — ouverte.
+  - Portée `DOSSIER` : `dossierId` obligatoire dans la demande (sinon `422 DOSSIER_REQUIS`). La ligne du pack est `BIENTOT` : le port rend `200 CAPACITE_BIENTOT` jusqu'à la clause C11 de `comptabilite`.
+  - Délai (D-1271-15) : sur processeur, un modèle de vision met plus de 100 s ; le port borne à `IA_REPONSE_DELAI_MAX_MS` (10 s par défaut). Prévoir l'appel hors du chemin de l'utilisateur (le lot de pièces) et lire `MODELE_INDISPONIBLE` / `DELAI_DEPASSE` comme « la pièce reste à saisir ».
+- **→ C (2026-12-21, STORY-1271) : clause C11 du manifeste `comptabilite` pour `piece/lecture@1`** (finalité `lecture-pieces`), quand `document-service` (D, 1207) l'appelle ; B passe alors la ligne du pack à `EN_SERVICE`. Rien à coder chez C. — ouverte.
+- **→ B / poste 1 (2026-12-19, STORY-1271) : ajouts à la passerelle de 1268 et au port de 1246, annoncés AVANT la PR.** — servie le 21/12 (ia #36, dev `98d666e`) : ajouts relus au rebase, ligne au pack 2026.4 (`contrats-ia-v9`), `LLM_MODELES_CAPACITES` passé aux deux profils de la pile.
   - Fichiers de B touchés, tous en ajout : `passerelle/client.ts`, `passerelle/configuration.ts`, `passerelle/passerelle.service.ts`, `capacites/fiche.ts` (champ `vision` facultatif), `propositions/port.service.ts` (un appel avant la règle, seulement si la fiche a `vision`), `main.ts` (limite du corps JSON). À relire au rebase ; les mêmes lignes de `ia.module.ts` que #13, #19, #20, #21 et 1252.
   - À faire à l'inscription (1248) : ligne `piece/lecture@1` au pack cabinet et `LLM_MODELES_CAPACITES` à poser par l'exploitant pour allumer la lecture.
 - **→ B / poste 1 (2026-12-19, STORY-1272) : trois choses à l'inscription, aucun fichier de B touché.** — ouverte.

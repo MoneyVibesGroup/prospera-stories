@@ -917,11 +917,13 @@ reserved_ranges:
       PR de code : prospera-ia-service #23 (`MNV-1253`, base `MNV-1252` = #22, tête 47fda92, NON fusionnée) ; à intégrer par le poste 1 après
       1248 et #22. Le fichier daté des mesures part vide (aucune mesure publiée). Mutations 59/59, jest 482 verts, balayage 52/52.
   - range: "STORY-1271"
-    status: "code"
+    status: "done"
     owner: "Groupe B, lot 10 n° 15 (EPIC-250, 8 pts) — lecture d'une pièce que l'OCR ne lit pas (modèle de vision), confiance par champ, rien sans confirmation ; prospera-ia-service"
     source_doc: "prospera-stories/stories/STORY-1271.md"
     reserved_on: "2026-12-19"
     note: >-
+      DONE le 2026-12-21 : intégrée par le poste 1, prospera-ia-service #36 (dev 98d666e, remplace #24) et prospera-plateforme #67
+      (dev 0927753, contrats-ia-v9, pack cabinet 2026.4, ligne piece/lecture@1 BIENTOT, module comptabilite) ; détail dans la fiche.
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 5 du poste 2, décision de l'utilisateur du 19/12) : `code` le 2026-12-19,
       PR de code `prospera-ia-service` #24 (`MNV-1271`, tête 4c46ae8, base `dev`, NON fusionnée), à intégrer par le groupe B
       sur le poste 1 après 1248. `piece/lecture@1` (famille `lecture-pieces`, `LANGAGE`, `EXTRACTION`, `N0`, `NON_ENGAGEANT`),
