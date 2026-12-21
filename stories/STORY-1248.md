@@ -88,6 +88,9 @@ catalogue de la plateforme.
 - **D-1248-8** — Le pack s'applique à une organisation quand un de ses modules y est en service ; les lignes
   « bientôt » s'affichent alors (le bouton « bientôt » de A), sans appel réel.
   Arbitrage du PO (17/12) : CONFIRME, libellé PROVISOIRE « Bientôt » seul, sans date ni promesse (A le vérifie sur le bouton).
+- **D-1248-10** (correctif, 21/12) — « Qui voit tout le portefeuille » = `TENANT_ADMIN`, le rôle de l'associé (`auth-service` : `TENANT_ADMIN` ↔
+  `CAB_ASSOCIE`), déjà la règle de portée totale de `dossier-service`. En portée ORGANISATION, la demande elle-même est refusée aux autres
+  (`404`) : un rejeu rendrait sinon la proposition stockée. Un `dossierId` y est refusé (`422 ENTREE_NON_DECLAREE`).
 - **D-1248-9** — Identité du Copilot : `assistant/copilot@1` (le module porteur est le secteur, comme
   `comptabilite/imputation@1`).
 
@@ -126,3 +129,10 @@ confiance 0 » de D-1279-10 par `rienAProposer(motif)`.
   72/72.
 - **Capacités de D servies** : imputation (1279) et lettrage (1280), ouvertes par la garde et le pack cabinet.
 - **Harnais de test** : `kid` de test = empreinte de la clé (piège du JWKS en cache contre la pile).
+
+## Correctif de portée (2026-12-21, arbitrage du PO du 17/12, point 12)
+
+- **PR** : plateforme #65 (dev `ebf5f8f`, `contrats-ia-v7`) ; ia-service #26 (dev `c994433`) ; annonce : stories #1682.
+- Chaque fiche déclare `portee` ; `DOSSIER_REQUIS` (422, `codes-ia.json` v6) sans `dossierId` ; une proposition sans dossier n'est plus visible
+  par droit seul ; `portee` servie au catalogue. `imputation@1` et `lettrage@1` : `DOSSIER` (`comptabilite-service` envoie déjà `dossierId`).
+- **Preuves** : mutation 9/9 ; passe commune (sommet `3f30cd8`) : étage `verification` vert (779 réussis, 76 sautés), contrat HTTP 30/30 contre les deux profils, MongoDB et décision Kafka de bout en bout 74 réussis (0 échec) ; ia-service #35 (dev `204646f`) passe aussi `PILE_KAFKA` à l'étape du contrat dans `ci.yml`.

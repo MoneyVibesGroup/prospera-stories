@@ -1,6 +1,6 @@
 # STORY-1277 : L'optimisation fiscale légale — scénarios avec leur base légale, chiffrés par le moteur de calcul
 
-Status: code (2026-12-17) — **poste 2** (règle §1.11) ; lot 10 de B, n° 22, prise en avance
+Status: done (2026-12-21, ia-service #29, dev `800efcc`) — **poste 2** (règle §1.11) ; lot 10 de B, n° 22, prise en avance
 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 22 ; identifiant réservé par le plan). Sera marquée `code` (PR non
 fusionnée, empilée sur la PR #10 de 1276, elle-même empilée sur la PR #5 de 1249) et intégrée par le poste 1 **après 1248**.
 
@@ -200,3 +200,9 @@ l'inscrit pas.
 - **→ A (FE-052)** : lire `scenarios[]` (base légale résolue, conditions, risques, justificatifs manquants, `chiffrage`), `comparatif`,
   `combinaisons[]`, `obligations[]`, `interdits[]`, `indisponibles[]` (`PARAMETRE_NON_PUBLIE` pour le dégressif, `OPTION_SANS_ARTICLE`
   pour la zone franche) ; la phrase du plancher est servie (`phrasePlancher`) ; « chiffrage à venir » tant que l'appelant ne chiffre pas.
+
+## Intégration par le poste 1 (2026-12-21)
+
+- **PR** : ia-service #29 (dev `800efcc`), qui remplace la PR #11 du poste 2 (rebasée, commit d'origine gardé).
+- **Inscription** : `fiscal/optimisation-fiscale@1` au montage et au pack cabinet, module `declarations`, **`BIENTOT` jusqu'à la clause C11** de ce module ; portée `DOSSIER` (contrats-ia-v7).
+- **Preuves** (sans CI GitHub ; une seule passe pour toute la pile, sommet `3f30cd8`) : étage `verification` vert (779 réussis, 76 sautés), contrat HTTP 30/30 contre les deux profils, MongoDB et décision Kafka de bout en bout 74 réussis (0 échec) ; ia-service #35 (dev `204646f`) passe aussi `PILE_KAFKA` à l'étape du contrat dans `ci.yml`.

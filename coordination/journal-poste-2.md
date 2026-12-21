@@ -12,23 +12,23 @@
 | 2 | STORY-1278 rôle métier dans la réponse des membres | B | `prospera-auth-service` | **code** (16/12) : à intégrer par le poste 1 | auth #77 |
 | 3 | STORY-1240 sept missions clés en main et compteur | C | `prospera-cabinet-service` | **done** (19/12) : intégrée par le poste 1, dev `e60e584` | cabinet #15 |
 | 4 | STORY-1241 dossier pour la banque signé par le cabinet | C | `bilan-service` (module `financement`, hors des branches ouvertes de 1234 et de A) | **done** (19/12) : intégrée par le poste 1, dev `b780f85` | bilan #226 |
-| 5 | STORY-1249 ancrage légal | B | `prospera-ia-service` | **code** (16/12) : à intégrer par le poste 1 (après 1248) | ia #5 (rebasée sur dev le 17/12, tête e8c2315) |
+| 5 | STORY-1249 ancrage légal | B | `prospera-ia-service` | **done** (21/12) : intégrée par le poste 1, dev `a1b5cce` | ia #5 (rebasée sur dev le 17/12, tête e8c2315) |
 | 6 | STORY-1243 statut du paquet fiscal et texte de la garantie (lot 2) | C | `prospera-fiscal-service` (module `paquets`) | **done** (19/12) : intégrée par le poste 1, dev `33edba8` | fiscal #110 |
 | 7 | STORY-1284 un paquet fiscal Togo par loi de finances (lot 2) | C | `prospera-fiscal-service` (module `paquets`, après 1243) | **done** (19/12) : intégrée par le poste 1, dev `969473f` | fiscal #111 |
 | 8 | STORY-1239 NAEMA facultatif, indicateurs gardés (lot 2) | C | `balance-service`, `bilan-service` (hors modules de 1234 et de A) | **done** (19/12) : intégrée par le poste 1, dev balance `5aa06f1`, bilan `8b34b8d` | balance #215, bilan #227 |
-| 9 | STORY-1276 aide au contrôle fiscal (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248 et #5) | ia #10 |
-| 10 | STORY-1277 optimisation fiscale légale (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248, #5 et #10) | ia #11 |
+| 9 | STORY-1276 aide au contrôle fiscal (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **done** (21/12) : intégrée par le poste 1, dev `eac061e` | ia #10 |
+| 10 | STORY-1277 optimisation fiscale légale (lot 2) | B | `prospera-ia-service` (sur 1249, après 1248) | **done** (21/12) : intégrée par le poste 1, dev `800efcc` | ia #11 |
 | 11 | STORY-1262 SYCEBNL : budget, engagements, tableau d'exécution budgétaire (lot 3) | C | `bilan-service` (module `ebnl`) | **done** (19/12) : intégrée par le poste 1, dev `dcbf0e5` | bilan #231 |
-| 12 | STORY-1254 bilan en langage clair, sourcé (lot 3) | B | `prospera-ia-service` (module propre, fusion après 1248) | **code** (17/12) : à intégrer par le poste 1 (après 1248) | ia #13 |
+| 12 | STORY-1254 bilan en langage clair, sourcé (lot 3) | B | `prospera-ia-service` (module propre, fusion après 1248) | **done** (21/12) : intégrée par le poste 1, dev `f47296f` | ia #13 |
 | 13 | STORY-1281 agents sous mandat (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`) | **code** (17/12) : à intégrer par le poste 1 | ia #16 |
 | 14 | STORY-1282 automatisations planifiées (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`, après 1281) | **code** (17/12) : à intégrer par le poste 1 (après #16) | ia #18 |
 | 15 | STORY-1285 lettre adaptée pour un client (lot 4) | C | `prospera-cabinet-service` (module `missions`, empilée sur #15) | **done** (20/12) : intégrée par le poste 1, dev `af8b6d1` | cabinet #16 |
 | 16 | STORY-1286 modèle de base 2027.1 à variantes (lot 4) | C | `prospera-cabinet-service` (module `missions`, après 1285) | **done** (20/12) : intégrée par le poste 1, dev `46fbd80` | cabinet #17 |
 | 17 | STORY-1273 score de santé du dossier (lot 4) | B | `prospera-ia-service` (module propre `sante-dossier`) | **code** (18/12) : à intégrer par le poste 1 | ia #19 |
-| 18 | STORY-1251 contrôle de balance qui explique (lot 5, lot 9 du plan) | B | `prospera-ia-service` (module propre `controle-balance`) | **code** (19/12) : à intégrer par le poste 1 (après 1248) | ia #20 |
-| 19 | STORY-1250 rattachement d'un compte inconnu, écart annoncé / recalculé (lot 5, lot 9 du plan) | B | `prospera-ia-service` | **code** (19/12) : à intégrer par le poste 1 | ia #21 |
-| 20 | STORY-1252 trésorerie à 13 semaines et dossiers fragiles (lot 5, lot 9 du plan) | B | `prospera-ia-service` | **code** (19/12) : à intégrer par le poste 1 (après 1248) | ia #22 |
-| 21 | STORY-1253 impact d'une mesure sur le portefeuille, courrier prêt (lot 5, lot 9 du plan) | B | `prospera-ia-service` (empilée sur #22) | **code** (19/12) : à intégrer par le poste 1 (après #22) | ia #23 |
+| 18 | STORY-1251 contrôle de balance qui explique (lot 5, lot 9 du plan) | B | `prospera-ia-service` (module propre `controle-balance`) | **done** (21/12) : intégrée par le poste 1, dev `16730b5` | ia #20 |
+| 19 | STORY-1250 rattachement d'un compte inconnu, écart annoncé / recalculé (lot 5, lot 9 du plan) | B | `prospera-ia-service` | **done** (21/12) : intégrée par le poste 1, dev `0e61638` | ia #21 |
+| 20 | STORY-1252 trésorerie à 13 semaines et dossiers fragiles (lot 5, lot 9 du plan) | B | `prospera-ia-service` | **done** (21/12) : intégrée par le poste 1, dev `36699a3` | ia #22 |
+| 21 | STORY-1253 impact d'une mesure sur le portefeuille, courrier prêt (lot 5, lot 9 du plan) | B | `prospera-ia-service` (empilée sur #22) | **done** (21/12) : intégrée par le poste 1, dev `e7d2dbc` | ia #23 |
 | 22 | STORY-1264 SYCEBNL : contributions volontaires en nature (classe 9) (lot 5, lot 10 du plan) | C | `bilan-service` (module `ebnl`, empilée sur 1262) | **done** (20/12) : intégrée par le poste 1, dev `986bc70` | bilan #236 |
 | 23 | STORY-1271 lecture d'une pièce que l'OCR ne lit pas (modèle de vision) (lot 5, lot 10 du plan) | B | `prospera-ia-service` (module propre `lecture-piece`) | **code** (19/12) : à intégrer par le poste 1 (après 1248) | ia #24 |
 | 24 | STORY-1207 lecture d'une pièce par le modèle quand l'OCR échoue (lot 5, lot 10 du plan) | D | `prospera-document-service` | **code** (19/12) : à intégrer par le poste 1 (avec ia #24) | ocr #58 |
@@ -106,15 +106,15 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | Ordre | Story | PR de code | Préalable | Intégrée |
 |:-:|---|---|---|---|
 | 1 | STORY-1278 rôle métier dans la réponse des membres | auth #77 | aucun | |
-| 2 | STORY-1249 ancrage légal | ia #5 | **1248 fusionnée** | |
-| 3 | STORY-1276 aide au contrôle fiscal | ia #10 | #5 fusionnée ; inscription au pack cabinet (1248) | |
-| 4 | STORY-1277 optimisation fiscale légale | ia #11 | #10 fusionnée ; inscription au pack cabinet (1248) | |
-| 5 | STORY-1254 bilan en langage clair | ia #13 | 1248 fusionnée ; inscription au pack cabinet | |
+| 2 | STORY-1249 ancrage légal | ia #5 | **1248 fusionnée** | ✅ fusionnée le 21/12 (#27), dev `a1b5cce` |
+| 3 | STORY-1276 aide au contrôle fiscal | ia #10 | #5 fusionnée ; inscription au pack cabinet (1248) | ✅ fusionnée le 21/12 (#28), dev `eac061e` |
+| 4 | STORY-1277 optimisation fiscale légale | ia #11 | #10 fusionnée ; inscription au pack cabinet (1248) | ✅ fusionnée le 21/12 (#29), dev `800efcc` |
+| 5 | STORY-1254 bilan en langage clair | ia #13 | 1248 fusionnée ; inscription au pack cabinet | ✅ fusionnée le 21/12 (#30), dev `f47296f` |
 | 6 | STORY-1273 score de santé du dossier | ia #19 | 1248 fusionnée ; inscription au pack cabinet (ligne `dossier/sante@1`, module à confirmer) ; conflit trivial possible avec #13 (`ia.module.ts`) | |
-| 7 | STORY-1251 contrôle de balance qui explique | ia #20 | 1248 fusionnée ; inscription au pack cabinet (ligne `balance/controle-explique@1`, module `balance`) ; conflit trivial possible avec #13 et #19 (`ia.module.ts`) | |
-| 8 | STORY-1250 rattachement d'un compte inconnu | ia #21 | 1248 fusionnée ; inscription au pack cabinet (lignes `balance/rattachement@1` et `balance/rattachement-recalcule@1`, module `balance`) ; conflit trivial possible avec #13, #19, #20 (`ia.module.ts`) | |
-| 9 | STORY-1252 trésorerie à 13 semaines et dossiers fragiles | ia #22 | 1248 fusionnée ; inscription au pack cabinet (ligne `cabinet/tresorerie-13-semaines@1`, module `comptabilite`) ; conflit trivial possible avec #13, #19, #20, #21 (`ia.module.ts`) | |
-| 10 | STORY-1253 impact d'une mesure sur le portefeuille, courrier prêt | ia #23 | **#22 fusionnée** (PR empilée, base `MNV-1252`, à rebaser sur `dev`) ; 1248 fusionnée ; inscription au pack cabinet (ligne `cabinet/impact-mesure@1`, module `comptabilite`) ; première mesure réelle à publier (C, PO) ; conflit trivial possible avec #13, #19, #20, #21, #22 (`ia.module.ts`) | |
+| 7 | STORY-1251 contrôle de balance qui explique | ia #20 | 1248 fusionnée ; inscription au pack cabinet (ligne `balance/controle-explique@1`, module `balance`) ; conflit trivial possible avec #13 et #19 (`ia.module.ts`) | ✅ fusionnée le 21/12 (#31), dev `16730b5` |
+| 8 | STORY-1250 rattachement d'un compte inconnu | ia #21 | 1248 fusionnée ; inscription au pack cabinet (lignes `balance/rattachement@1` et `balance/rattachement-recalcule@1`, module `balance`) ; conflit trivial possible avec #13, #19, #20 (`ia.module.ts`) | ✅ fusionnée le 21/12 (#32), dev `0e61638` |
+| 9 | STORY-1252 trésorerie à 13 semaines et dossiers fragiles | ia #22 | 1248 fusionnée ; inscription au pack cabinet (ligne `cabinet/tresorerie-13-semaines@1`, module `comptabilite`) ; conflit trivial possible avec #13, #19, #20, #21 (`ia.module.ts`) | ✅ fusionnée le 21/12 (#33), dev `36699a3` |
+| 10 | STORY-1253 impact d'une mesure sur le portefeuille, courrier prêt | ia #23 | **#22 fusionnée** (PR empilée, base `MNV-1252`, à rebaser sur `dev`) ; 1248 fusionnée ; inscription au pack cabinet (ligne `cabinet/impact-mesure@1`, module `comptabilite`) ; première mesure réelle à publier (C, PO) ; conflit trivial possible avec #13, #19, #20, #21, #22 (`ia.module.ts`) | ✅ fusionnée le 21/12 (#34), dev `e7d2dbc` |
 | 11 | STORY-1271 lecture d'une pièce que l'OCR ne lit pas (modèle de vision) | ia #24 | 1248 fusionnée ; inscription au pack cabinet (ligne `piece/lecture@1`, module `comptabilite` à confirmer) ; un vrai modèle de vision (`LLM_MODELES_CAPACITES`) ; conflit trivial possible avec #13, #19, #20, #21, #22 (`ia.module.ts`) ; touche `passerelle/`, `capacites/fiche.ts`, `port.service.ts`, `main.ts` | |
 | 12 | STORY-1272 rédaction sourcée : lettre de mission, courrier, note à l'OTR, relance | ia #25 | 1248 fusionnée ; inscription au pack cabinet (ligne `cabinet/redaction-sourcee@1`, module `missions` à confirmer) ; après 1249 : lier `ANCRAGE_REDACTION` à `AncrageLegal` ; après 1271 : crochet `verifier` de la passerelle ; conflit trivial possible avec #13, #19 → #24 (`ia.module.ts`) | |
 
