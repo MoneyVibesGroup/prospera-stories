@@ -3,7 +3,8 @@
 Status: done — intégrée le 2026-12-21 (fiche écrite le 2026-12-19 **avant le code**, docs #1623 ; codée par le poste 2,
 `REGLES-DES-GROUPES.md` §1.11 ; intégrée par le poste 1 : balance-service #219 → `dev` `836a23c`, bilan-service #237 → `dev`
 `9fc92a3`). Deux défauts corrigés à l'intégration, dont un de **STORY-1237 déjà sur `dev`** (les saisies d'un projet perdues par
-`PUT …/complements`, voir « Livraison (poste 1) »).
+`PUT …/complements`, voir « Livraison (poste 1) »). **Q-PO-1263-7 tranchée par Fable le 21/12 : CHANGÉE** ; correctif
+bilan-service en cours (section « Correctif Q-PO-1263-7 »).
 
 **Épic :** EPIC-284 (`epics-sycebnl-2026-12-09.md`). **Points :** 5. **Lot :** 10 (plan §5.3, n° 36). **Dépôts :**
 `balance-service` (dossier local `balance-service`) et `bilan-service` (module `ebnl`, D-L9-4). **Dépend de :** STORY-1232
@@ -124,14 +125,14 @@ suffixe, les états COMBINÉS sont obligatoires** : la vue par bailleur ne rempl
 - `GET /bailleurs` → `{ bailleurs: [{ id, code: FA | FB | B3…, nom, suffixe, creePar, creeLe, modifiePar, modifieLe }] }` (ordre
   de création).
 - `POST /bailleurs` `{ nom, suffixe }` → `201` ; `PATCH /bailleurs/{id}` `{ nom?, suffixe? }` → `200`. `nom` : texte rogné, 1 à
-  120 caractères ; `suffixe` : 1 à 4 chiffres, unique dans le dossier. Refus : `422 BAILLEUR_INVALIDE` (`details: [{ champ, code,
+  120 caractères ; `suffixe` : 1 à 4 chiffres, **pas tout en zéros** (Q-PO-1263-7), unique dans le dossier. Refus : `422 BAILLEUR_INVALIDE` (`details: [{ champ, code,
   raison }]`, codes `NOM_VIDE`, `NOM_TROP_LONG`, `SUFFIXE_VIDE`, `SUFFIXE_FORME`, `SUFFIXE_EN_DOUBLE`), `404 BAILLEUR_INTROUVABLE`,
   `409 BAILLEURS_HORS_EBNL`, `409 BAILLEUR_CONCURRENT` (course perdue sur l'unicité du suffixe). L'auteur (`creePar`,
   `modifiePar`) est le `sub` du jeton : l'écran affiche « par Prénom Nom ».
 - `GET /par-bailleur?jeuEtatsId=` → `{ exercice, jeuEtatsId, parBailleur: null | { paquet, bailleurs: [{ code, nom, suffixe,
   ressources, emplois: { FE, FF, … }, debut, encaisseCalculee, fondsFin, controleVVI: { ok, ecart }, tableau }], nonAffecte: {
   montant, comptesTotal, comptes: [{ compte, racine, poste, montant }], tableau }, combine, suffixesNonDeclares: [{ suffixe,
-  comptes }], controleSomme: { ok, ecarts } }, motif }`. `ressources` = `GR`, `debut` = `GW`, `encaisseCalculee` = `GX`, `fondsFin`
+  comptes }] (sans les suffixes tout en zéros, Q-PO-1263-7), controleSomme: { ok, ecarts } }, motif }`. `ressources` = `GR`, `debut` = `GW`, `encaisseCalculee` = `GX`, `fondsFin`
   = `GY`, `controleVVI` = `GZ`, `emplois` = les lignes de détail `EMPLOI` (code → montant) ; `tableau`, `combine` = la forme de
   `projetEbnl.tableauEmploisRessources` (inchangée) ; montants en unités mineures × 100 comme les états ; `comptes` plafonné à
   200 (le total est dans `comptesTotal`). `parBailleur: null` avec `motif: AUCUN_BAILLEUR` (aucun bailleur déclaré) ou
@@ -156,8 +157,15 @@ suffixe, les états COMBINÉS sont obligatoires** : la vue par bailleur ne rempl
 - **Q-PO-1263-6** — export PDF et Excel de l'état d'un bailleur et du combiné (FE-189) : non fait ici, la route sert les chiffres
   que les exports liront ; à ouvrir avec FE-189. Défaut : cela.
 - **Q-PO-1263-7** (ajoutée à l'intégration) — un numéro du plan complété par des zéros (`521100` = `5211` + `00`) se lit comme un
-  suffixe `00` non déclaré : il est « non affecté » et nommé dans `suffixesNonDeclares`. Défaut : cela (rien n'est tu ni attribué) ;
-  alternative : ne pas nommer un suffixe fait de zéros.
+  suffixe `00` non déclaré. Défaut proposé : il est « non affecté » et nommé dans `suffixesNonDeclares`. **Tranchée par Fable le
+  21/12 : CHANGÉE.** Les cabinets d'Afrique de l'Ouest complètent couramment les comptes à 6 ou 8 chiffres par des zéros
+  (D-1263-2 : `60100000`) : nommer `00` ou `0000` noierait le vrai avertissement (un suffixe `99` non déclaré, faute de frappe).
+  Règle : (a) un suffixe non déclaré fait **uniquement de zéros** (`^0{1,4}$`) laisse la ligne « non affectée », comptée dans
+  `nonAffecte` (bailleurs + non affecté = combiné, AC-5), mais **n'est pas nommé** dans `suffixesNonDeclares` ; tout autre suffixe
+  non déclaré reste nommé ; (b) `decomposerCompte` / `decomposerCompteSuffixe` **inchangées** (`521100` → racine `5211`, suffixe
+  `00`) : le filtre ne porte que sur la liste ; aucun changement pour B ; (c) `POST` ou `PATCH` d'un bailleur au suffixe tout en
+  zéros → `422 BAILLEUR_INVALIDE`, code `SUFFIXE_FORME` (sinon tous les comptes complétés seraient attribués à ce bailleur, en
+  silence). **Limite** : un bailleur ne peut pas porter un suffixe fait de zéros (`0`, `00`, `000`, `0000`).
 
 ## Critères d'acceptation
 
@@ -170,12 +178,14 @@ suffixe, les états COMBINÉS sont obligatoires** : la vue par bailleur ne rempl
 - **AC-3 (table de passage)** : sous `sycebnl@1.0`, `245125` est rattaché au poste de `2451`, jamais à un préfixe plus long qu'un
   suffixe fabrique ; une surcharge `COMPTE` sur `2451` vaut pour `245125` ; hors SYCEBNL, rattachement inchangé.
 - **AC-4 (registre)** : création, lecture, modification, par dossier et par organisation (un autre dossier, une autre
-  organisation ne les voit pas) ; refus nommés ; code `FA`, `FB`, `B3` dans l'ordre ; suffixe en double refusé ; dossier non EBNL refusé ;
+  organisation ne les voit pas) ; refus nommés ; code `FA`, `FB`, `B3` dans l'ordre ; suffixe en double refusé ; suffixe fait de zéros (`00`) refusé à la
+  création et à la modification (`422 BAILLEUR_INVALIDE`, `SUFFIXE_FORME`, Q-PO-1263-7) ; dossier non EBNL refusé ;
   auteur et date.
 - **AC-5 (états par bailleur)** : le tableau d'un bailleur est la somme **exacte** des lignes de son suffixe ; la somme des
   bailleurs et du non affecté vaut le combiné, ligne par ligne ; le combiné est celui de la liasse.
 - **AC-6 (non affecté)** : un compte sans suffixe, ou au suffixe non déclaré, est non affecté et jamais attribué ; le suffixe
-  non déclaré est nommé dans `suffixesNonDeclares`.
+  non déclaré est nommé dans `suffixesNonDeclares`, **sauf s'il est fait de zéros** (Q-PO-1263-7) : `521100` est non affecté et
+  absent de la liste, `521199` est non affecté et nommé (`99`).
 - **AC-7 (liasse figée)** : la liasse figée (snapshot, empreinte) est inchangée par la lecture ; la route n'écrit rien ; `LiasseDto`
   inchangé.
 - **AC-8 (isolation)** : un jeu d'une autre organisation → `404` ; la lecture ne sort jamais les bailleurs d'une autre organisation ou d'un
@@ -251,3 +261,8 @@ de `MNV-1264`, vérifiée dans l'historique de la branche) sur `dev` `986bc70`.
   balances validées lus sur Kafka, vrai jeu d'états, FA et FB recomposés, suffixe 99 nommé, bailleurs + non affecté = combiné sur
   37 lignes, liasse figée et empreinte inchangées par la lecture, association, hors EBNL, isolation, course.
 - **Reste** : FE-189 (écran et exports PDF et Excel par bailleur, Q-PO-1263-6). Aucune demande → B ni → D.
+
+## Correctif Q-PO-1263-7 (poste 1, 21/12/2026)
+
+Verdict de Fable appliqué par un correctif de `bilan-service` (module `ebnl` : `par-bailleur.ts`, règles du bailleur), branche
+depuis `dev` `9fc92a3`. `balance-service` : rien (la décomposition ne change pas). Preuves : à venir.
