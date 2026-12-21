@@ -62,12 +62,14 @@
   92, 99), 1297 quittance et chèque (FR-94, 96, 97, 101), 1298 espèces, LBC/FT, 72 h, export (FR-98, 100, 102, 103),
   1299 clore, sortir, rouvrir (FR-104, 105, 107, 121, 123, 126). PR empilées dans cet ordre. **Aucune session du
   poste 1 ne les prend.** Elles reviendront marquées `code` (PR non fusionnées). Suivi : `coordination/journal-poste-2.md`.
-- 🖥 STORY-1263 — **code** : balance PR #219 (`MNV-1263`, tête `cb0c4c2`, base `dev`) et bilan PR #237 (`MNV-1263`, tête `a849dc0`, base
-  `dev` depuis le 20/12 — reciblée à la fusion de #236, à rebaser `--onto origin/dev b99d5f9`, compteurs attendus 47/41 et 41/29 —), non fusionnées, à intégrer par le poste 1 (bilan après #231 et #236). SYCEBNL : suivi par bailleur (suffixe de compte,
-  compte racine pour la table de passage, états par bailleur), `balance-service` et `prospera-bilan-service (module ebnl)`.
-  **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `BailleursController`, `ParBailleurService`), e2e sur vrai
-  MongoDB (index de `ebnl_bailleurs`, isolation), e2e mis à jour (`instance-c13` 14 objets, portée : 40 contrôleurs), `openapi.json`
-  à régénérer après rebase, suites Kafka. Fiche : `stories/STORY-1263.md`. Suivi : `coordination/journal-poste-2.md`.
+- **STORY-1263 (lot 10 n° 36, EPIC-284, 5 pts) — DONE le 21/12** : suivi par bailleur SYCEBNL (suffixe de compte, compte racine,
+  états par bailleur), codé par le poste 2, **intégré par le poste 1** : balance #219 → `dev` `836a23c`, bilan #237 → `dev`
+  `9fc92a3`. Compteurs 47/41 et 41/29 ; `openapi.json` de bilan régénéré (+587). Contrat tel qu'annoncé le 19/12.
+  **⚠ Défaut de STORY-1237, déjà sur `dev`, corrigé dans #237** : `PUT …/bilan/etats/{id}/complements` répondait 200 et perdait
+  `projet` (`H`, premier exercice, reprise des cumuls) ; la liasse d'un projet SYCEBNL ne pouvait pas être figée par l'API. Contrat
+  inchangé. Preuves : balance `gate-1263` 11/11, bilan lint/tsc/build 0, unitaires 460 suites (16 042), e2e 54 suites (4 181), MongoDB réel 46/46,
+  `gate-1263` 30/30. **→ A (FE-189, porté par C)** : confirmée, lire `bailleurs` et `par-bailleur` ; exports par bailleur à faire
+  (Q-PO-1263-6). **→ B, → D** : aucune demande. Fiche `stories/STORY-1263.md` (done).
 - **STORY-1264 (lot 10 n° 37, EPIC-285, 3 pts) — DONE le 20/12** : contributions volontaires en nature SYCEBNL (classe 9,
   note 1), bénévolat au SMIG du paquet fiscal, codé par le poste 2, **intégré par le poste 1** : bilan #236 → `dev` `986bc70`.
   Compteurs 46/40 et 40/28 ; `openapi.json` régénéré (+989). **Défaut corrigé** : le SMIG se lit au paquet de l'année de
@@ -1537,7 +1539,9 @@ seulement.
   **Q-PO-1263-1** — convention : suffixe de 1 à 4 chiffres sans séparateur, ambiguïté levée par le suffixe déclaré puis la racine la plus longue,
   **à valider par un expert-comptable** (défaut : cela) ; **Q-PO-1263-2** — codes `FA`, `FB`, puis `B3`… ; **Q-PO-1263-3** — un suffixe qui compose un
   compte du plan est lu comme ce compte ; **Q-PO-1263-4** — trésorerie d'un bailleur = ses comptes de trésorerie suffixés ; **Q-PO-1263-5** — bailleur et
-  donateur du registre restent deux objets ; **Q-PO-1263-6** — exports PDF/Excel par bailleur non faits ici (FE-189).
+  donateur du registre restent deux objets ; **Q-PO-1263-6** — exports PDF/Excel par bailleur non faits ici (FE-189). **Ajoutée à
+  l'intégration (21/12, poste 1)** : **Q-PO-1263-7** — un numéro complété par des zéros (`521100`) se lit comme un suffixe `00` non
+  déclaré, « non affecté » et nommé (défaut : cela).
 - **❓ 2026-12-19 — STORY-1264 : contributions volontaires en nature SYCEBNL (poste 2).** **Choix par défaut appliqués**
   (fiche `stories/STORY-1264.md`) : **Q-PO-1264-1** — SMIG lu au paquet fiscal `entreprise/TG/{année de l'exercice}`
   avec le jeton du membre, jamais l'année la plus récente (défaut : cela) ; **Q-PO-1264-2** — méthodes `SMIG_HORAIRE`,

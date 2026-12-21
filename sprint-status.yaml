@@ -717,7 +717,7 @@ reserved_ranges:
       64ee7ae (fiscal-tg-entreprise@2026.2 du catalogue lu, sans valeur en dur), mutation du correctif rouge. #237 (1263)
       reciblée sur dev, à rebaser --onto origin/dev b99d5f9.
   - range: "STORY-1263"
-    status: "code"
+    status: "done"
     owner: "Groupe C, lot 10 n° 36 (EPIC-284, 5 pts) — SYCEBNL : suivi par bailleur (suffixe de compte à l'import, compte racine, états par bailleur) ; balance-service, bilan-service ; en dernier (branche a-ecarts-lot9-v2 de A)"
     source_doc: "prospera-stories/stories/STORY-1263.md"
     reserved_on: "2026-12-19"
@@ -726,6 +726,12 @@ reserved_ranges:
       (`MNV-1263`, tête cb0c4c2, base `dev`) et prospera-bilan-service #237 (`MNV-1263`, tête a849dc0, base `MNV-1264`),
       NON fusionnées, à intégrer par le groupe C sur le poste 1 (bilan après #231 et #236 : rebase sur dev, régénération
       d'openapi.json, e2e vrai MongoDB, docker compose up, suites Kafka). Fiche : stories/STORY-1263.md.
+      Fait le 2026-12-21 : intégrée par C sur le poste 1 : prospera-balance-service PR #219 fusionnée → dev `836a23c`, puis
+      prospera-bilan-service PR #237 fusionnée → dev `9fc92a3` (rebase --onto origin/dev b99d5f9 sur 986bc70). Compteurs des
+      gardes 47/41 et 41/29 ; openapi.json de bilan régénéré (+587, additif), balance inchangé. Corrigé dans #237 : défaut de
+      STORY-1237 déjà sur dev (PUT complements ne transmettait pas `projet` : la liasse d'un projet ne se figeait pas par
+      l'API) ; attestation du premier exercice portée par le tableau de chaque bailleur. Preuves : balance unitaires 338
+      suites, e2e 42, gate-1263 11/11 ; bilan lint/tsc/build 0, unitaires 460 suites (16 042), e2e 54 suites (4 181), MongoDB réel 9 suites 46/46, gate-1263 30/30.
   - range: "STORY-1262"
     status: "done"
     owner: "Groupe C, lot 10 n° 35 (EPIC-284, 8 pts) — SYCEBNL : budget par projet et par ligne, engagements, tableau d'exécution budgétaire ; bilan-service, module ebnl (D-L9-4) ; après 1234 ✅"
