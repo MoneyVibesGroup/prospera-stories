@@ -940,6 +940,11 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-21, correctif de STORY-1248 : `contrats-ia-v7`, la portée d'une capacité (prospera-plateforme #65, arbitrage du PO du 17/12, point 12).**
+  - Chaque fiche de capacité déclare sa portée. **`DOSSIER`** : `dossierId` obligatoire dans la demande, sinon `422 DOSSIER_REQUIS` (code neuf, `codes-ia.json` v6). **`ORGANISATION`** : la capacité ne se demande et ne se lit que par qui voit tout le portefeuille (`TENANT_ADMIN`, soit `CAB_ASSOCIE`), sinon `404` ; un `dossierId` y est refusé (`422 ENTREE_NON_DECLAREE`).
+  - Une proposition stockée sans `dossierId` n'est plus visible par droit seul : elle est de portée organisation, `TENANT_ADMIN` seulement.
+  - Le catalogue (`GET /ia/{organisationId}/capacites`) sert `portee` sur chaque ligne en service (ajout facultatif au schéma).
+  - → D : `comptabilite/imputation@1` et `comptabilite/lettrage@1` sont de portée `DOSSIER` ; `comptabilite-service` passe déjà `dossierId`, rien à changer. → A (FE-181, FE-182) : types à régénérer après la fusion d'ia-service ; un collaborateur ne voit plus aucune proposition de tout le portefeuille. → Poste 2 (ia #5 → #25) : B ajoute `portee` à chaque fiche à l'intégration, rien à refaire.
 - **2026-12-19, STORY-1272 (poste 2) : la rédaction sourcée (lettre de mission, courrier au client, note à l'OTR, relance d'honoraires), AUCUN contrat de plateforme, aucune route, aucun fait, aucun manifeste, aucun code ; AUCUN fichier partagé de B touché.**
   `prospera-ia-service`, module propre `src/modules/ia/redaction/` (`ServiceRedaction`, `ModuleRedaction`, fiche fabriquée `ficheRedactionSourcee()`), base `dev` (**aucune dépendance** à 1249 ni à 1253 : leurs formes sont recopiées) ;
   fichier daté `referentiels/redaction-sourcee-togo.json` (prospera-stories, `redaction-sourcee@0`, amorce « à relire par un expert-comptable »), copié à l'octet dans `src/vendor/redaction/` (`ORIGINE.json`, empreinte vérifiée au démarrage). `codes-ia.json` reste v4/v5/v6 (`contrats-ia-v6`).
