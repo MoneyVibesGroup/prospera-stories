@@ -949,6 +949,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-21, intégration de STORY-1271 par le poste 1 (lot 10) : `contrats-ia-v9`, pack cabinet 2026.4.** Une ligne `BIENTOT`, aucun schéma ni code changé :
+  - module `comptabilite` : `piece/lecture@1` (la lecture d'une pièce que l'OCR ne lit pas), portée `DOSSIER` (`dossierId` obligatoire, sinon `422 DOSSIER_REQUIS`).
+  - Côté `prospera-ia-service` (PR qui remplace ia #24) : ajouts à la passerelle (`LLM_MODELES_CAPACITES`, `lire`), champ `vision` des fiches, corps JSON porté à 2,5 Mo (`413` au-delà) ; aucune route, aucun fait, aucun code d'erreur neuf.
+  - → C : clause C11 du manifeste `comptabilite` quand `document-service` appelle la capacité ; B passe alors la ligne à `EN_SERVICE`. → D (STORY-1207, FE-172) : d'ici là, le port rend `CAPACITE_BIENTOT` ; contrat d'appel inchangé (fiche, « Ce que 1207 doit savoir »), `dossierId` obligatoire.
 - **2026-12-21, reprise de STORY-1250 à 1254 par le poste 1 : `contrats-ia-v8`, pack cabinet 2026.3.** Six lignes `BIENTOT`, aucun schéma ni code changé :
   - module `bilan` : `bilan/langage-clair@1` ; module `balance` : `balance/controle-explique@1`, `balance/rattachement@1`, `balance/rattachement-recalcule@1` ; toutes de portée `DOSSIER` ;
   - module `comptabilite` : `cabinet/tresorerie-13-semaines@1` et `cabinet/impact-mesure@1`, de portée `ORGANISATION` (l'entrée est une liste de dossiers) : l'associé seul (`TENANT_ADMIN`) les demande et les lit.
