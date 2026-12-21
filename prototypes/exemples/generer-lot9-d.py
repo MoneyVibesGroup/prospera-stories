@@ -143,17 +143,17 @@ L02 = "CEET : facture 12/2026"
 L04 = "TOTAL TOGO : carburant, bon 4471"
 L05 = "STATION CAP : gasoil du groupe électrogène, bon 812"
 L06 = "LIBRAIRIE DU GOLFE : fournitures de bureau, facture LG-5521"
-ecriture("e-02", "2026-12-05", L02, "Facture déposée par le client le 06/12/2026", "ACH", ["FAC:CEET-2026-12"], regle(1, "p-9102"), achat(90000, "RECUPERABLE", "CEET"))
-ecriture("e-01", "2026-12-10", L01, "Facture déposée par le client le 11/12/2026", "ACH", ["FAC:SODIGAZ-G-1212"], regle(5, "p-9101"), achat(80000, "RECUPERABLE", "SODIGAZ"))
-ecriture("e-06", "2026-12-11", L06, "Facture déposée par le client le 11/12/2026", "ACH", ["FAC:LIBGOLFE-LG-5521"],
+ecriture("e-02", "2026-12-05", L02, "Facture déposée", "ACH", ["FAC:CEET-2026-12"], regle(1, "p-9102"), achat(90000, "RECUPERABLE", "CEET"))
+ecriture("e-01", "2026-12-10", L01, "Facture déposée", "ACH", ["FAC:SODIGAZ-G-1212"], regle(5, "p-9101"), achat(80000, "RECUPERABLE", "SODIGAZ"))
+ecriture("e-06", "2026-12-11", L06, "Facture déposée", "ACH", ["FAC:LIBGOLFE-LG-5521"],
          ia("p-9106", "fournitures de bureau", L06), achat(40000, "RECUPERABLE", "LIBRAIRIE DU GOLFE"))
-ecriture("e-04", "2026-12-12", L04, "Facture déposée par le client le 13/12/2026", "ACH", ["FAC:TOTAL-4471"],
+ecriture("e-04", "2026-12-12", L04, "Facture déposée", "ACH", ["FAC:TOTAL-4471"],
          ia("p-9104", "carburant", L04), achat(45000, "NON_RECUPERABLE", "TOTAL TOGO"))
-ecriture("e-08", "2026-12-12", "T-Money : paiement marchand « TMONEY 228 90 12 34 56 »", "Import du relevé T-Money du 14/12/2026", "MM",
+ecriture("e-08", "2026-12-12", "T-Money : paiement marchand « TMONEY 228 90 12 34 56 »", "Import du 14/12/2026", "MM",
          ["MM:TMONEY-2026-12-12"], None, [["471", lib("471"), 35000, 0], ["552", lib("552"), 0, 35000]])
-ecriture("e-05", "2026-12-14", L05, "Facture déposée par le client le 14/12/2026", "ACH", ["FAC:STATIONCAP-812"],
+ecriture("e-05", "2026-12-14", L05, "Facture déposée", "ACH", ["FAC:STATIONCAP-812"],
          ia("p-9105", "gasoil", L05), achat(30000, "NON_RECUPERABLE", "STATION CAP"))
-ecriture("e-07", "2026-12-15", "Orabank : « FRAIS TENUE CPTE NOV »", "Import du relevé Orabank du 15/12/2026", "BQ", ["BQ:ORA-2026-12-15-FRAIS"],
+ecriture("e-07", "2026-12-15", "Orabank : « FRAIS TENUE CPTE NOV »", "Import du 15/12/2026", "BQ", ["BQ:ORA-2026-12-15-FRAIS"],
          regle(3, "p-9107"), [["471", lib("471"), 7500, 0], ["521200", lib("521200"), 0, 7500]])
 
 # L'ordre de l'écran : par date d'écriture (le tri reste stable pour une même date).
