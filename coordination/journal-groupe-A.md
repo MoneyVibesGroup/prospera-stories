@@ -668,15 +668,16 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - 🟡 **FE-159 (21/12, `prospera-comptabilite-service`, titulaire B) — les écritures nées des flux disent un peu plus à
   l'écran.** Ajouts **facultatifs** aux réponses `EcritureDto` de `GET …/ecritures`, `GET …/ecritures/{id}` et de
   l'imputation ; aucune route, aucun droit, aucun champ d'entrée nouveaux ; un lecteur d'aujourd'hui n'a rien à changer.
-  - `lettragePropose { reference, mode: TOTAL | PARTIEL, reste? }`, sur un encaissement affecté ou un avoir émis : ce qu'il
+  - `lettrageAttendu { reference, mode: TOTAL | PARTIEL, reste? }` (annoncé d'abord `lettragePropose`, renommé le 21/12 avant
+    toute fusion : ce nom est celui des rapprochements proposés de STORY-1280), sur un encaissement affecté ou un avoir émis : ce qu'il
     règle sur sa facture, avoirs, encaissements et annulations d'avant compris. **Une lecture**, jamais un lettrage : celui de
     STORY-969 se propose toujours à la validation et s'accepte par un humain.
   - `lignes[].comptePropose` : le compte d’avant (celui du flux), gardé quand un humain le change ; effacé s'il y
-    revient. `lignes[].aChoisir.role` : ce que porte la ligne à compléter (`PRODUIT`, `TVA`, `TRESORERIE`…).
+    revient. Il vaut 471 quand la ligne attendait son compte : à dire ainsi, jamais comme un compte proposé. `lignes[].aChoisir.role` : ce que porte la ligne à compléter (`PRODUIT`, `TVA`, `TRESORERIE`…).
   - `fait.paie.clotureeLe` : le jour où la paie a été clôturée. Les écritures déjà gardées n'ont ni ce champ ni le rôle.
   - Libellés neufs seulement : « Encaissement … (espèces) », « Frais de l'encaissement … » (la référence n'est plus mise en
     minuscules), « Paie d'octobre 2026 ».
-  - Branche `fe-159-compta`. Rien à recopier au catalogue (manifeste inchangé).
+  - Branche `fe-159-compta`, `prospera-comptabilite-service` #70, à fusionner **après #69** (D, FE-191). Rien à recopier au catalogue (manifeste inchangé).
 
 - **2026-12-17 (écarts du lot 9 de A, FE-092 ; recopie de `syscohada-revise@2.7`, feu vert de l'utilisateur du 17/12 ; session A, coordinateur f3)** : `prospera-balance-service` **#218**, branche `a-recopie-2-7`. **balance sert `@2.7` en tête au tag SN, 45 notes** : le paquet de bilan-service #234 (C, dev `ddbe076`) est recopié à l'octet (sha256 `552faefa1e533e4defca616aacbb9d6a21149a6c62db955f001c8842483fb36e`). La note 2 « informations obligatoires » (trame A → D, masse `FISCAL_SYNTHESE`) se place entre la 1 et la 3A ; le reste est celui de `@2.6`. Le pont `SN` sert `['2.7', '2.6', '2.5', '2.4', '2.3', '2.2', '2.1']` : l'habilitation choisit, et un octroi `@2.6` reste servi `@2.6`. Sans route neuve ; `openapi.json` et `MasseNote` inchangés. Suite hors PR : l'octroi de `@2.7` au catalogue (B), relayé par f3. Pour FE-092 (45 notes) : une organisation habilitée `@2.7`.
   - **Fusionné le 18/12** (preuves locales, sans CI GitHub) : balance #218 (dev `f24fbec`, 18/12 ; preuves : référentiel 768/768 sous Node 24, `verification` Docker unit 6874/6874 et e2e 2661/2661, `openapi.json` inchangé).
