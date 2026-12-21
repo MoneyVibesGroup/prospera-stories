@@ -19,7 +19,8 @@
 // - Q3 (D-L3-4) : la piste d'audit distingue « proposé par la machine » de « choisi par l'utilisateur » dès le socle
 //   (`provenance` de chaque entrée, STORY-958). C11 : les capacités d'IA (EPIC-117, 118) viennent de
 //   `prospera-ia-service` ; STORY-1279 (D, lot 9) déclare `comptabilite/imputation@1`, STORY-1280 `comptabilite/lettrage@1`
-//   et STORY-1271 (B) `piece/lecture@1` (`ia`, plus bas).
+//   et STORY-1271 (B) `piece/lecture@1` ; STORY-1252 et 1253 (B) y ajoutent deux capacités de portée `ORGANISATION`
+//   (`ia`, plus bas).
 // - Droits (C7) : DÉCLARÉS et ATTRIBUÉS depuis STORY-971 (auth-service, catalogue de tenant, hors du jeton) : le
 //   rôle `CAB_ASSOCIE` reçoit les neuf, `CAB_COLLABORATEUR` six (ni `exercice:ouvrir`, ni `journal:administrer`, ni
 //   `exercice:cloturer`). Le service les lit par `GET /moi/droits` (`droits ∪ droitsHorsJeton`), jamais dans le jeton.
@@ -271,7 +272,11 @@ export const MANIFESTE_COMPTABILITE = {
   // 0.27.0 (2026-12-21, STORY-1271, B) : la lecture d'une pièce que l'OCR ne lit pas — la capacité `piece/lecture@1`
   // déclarée (C11), finalité `lecture-pieces`, appelée par `document-service` (D, STORY-1207). Aucune route neuve,
   // aucun droit neuf, aucun fait neuf (rien n'est écrit sans confirmation de l'utilisateur).
-  version: '0.27.0',
+  // 0.28.0 (2026-12-21, STORY-1252 et 1253, B) : la clause C11 des deux capacités du portefeuille — `cabinet/tresorerie-13-semaines@1`
+  // et `cabinet/impact-mesure@1`, de portée `ORGANISATION` (l'associé seul, `TENANT_ADMIN`). Des propositions, jamais opposables.
+  // Aucune route neuve, aucun droit neuf, aucun fait neuf. Déclarées sur l'ordre de l'utilisateur du 21/12, sans attendre
+  // que les modules appellent la capacité.
+  version: '0.28.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -462,7 +467,10 @@ export const MANIFESTE_COMPTABILITE = {
       'comptabilite/imputation@1', // STORY-1279 : compte, TVA et axe proposés à une ligne du brouillard
       'comptabilite/lettrage@1', // STORY-1280 : un rapprochement de lignes de tiers que les règles du lettrage n'ont pas fait
       'piece/lecture@1', // STORY-1271 : la lecture d'une pièce que l'OCR ne lit pas, appelée par document-service (D, 1207)
+      // Portée `ORGANISATION` (le portefeuille entier, pas un dossier) : l'associé seul, `TENANT_ADMIN`.
+      'cabinet/tresorerie-13-semaines@1', // STORY-1252 : la trésorerie à 13 semaines et les dossiers fragiles du portefeuille
+      'cabinet/impact-mesure@1', // STORY-1253 : l'impact d'une mesure sur le portefeuille, courrier prêt à relire
     ],
-    finalites: ['imputation', 'lettrage', 'lecture-pieces'],
+    finalites: ['imputation', 'lettrage', 'lecture-pieces', 'tresorerie-13-semaines', 'impact-mesure'],
   },
 } as const;

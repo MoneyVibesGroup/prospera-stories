@@ -16,7 +16,9 @@
 // - Écrans : module d'écran `bilan` dans `prospera-app` (C8), tous les écrans par Dev B ; l'app
 //   expert-comptable suit la même règle (`/dossiers/:id/bilan`). Chaque entrée de menu exige un des droits
 //   ci-dessous.
-// - C11 : sans objet. L'analyse et le prévisionnel sont des calculs déterministes sur hypothèses saisies.
+// - C11 (STORY-1254, B) : une capacité d'IA de `prospera-ia-service` (clause `ia`, plus bas), une PROPOSITION, jamais
+//   opposable : le bilan en langage clair (`bilan/langage-clair@1`, chaque phrase reliée à son poste). Les états, l'analyse
+//   et le prévisionnel restent des calculs déterministes sur hypothèses saisies.
 // - Gate existante : `@RequiresBilanAccess` (e-mail vérifié → KYC approuvé → entitlement `bilan`), refus
 //   `BILAN_NOT_ENTITLED`, plus `@Roles` et la portée de dossier (hors portée = 404 ; dossier archivé :
 //   lecture permise, écriture 409, D9). La consolidation ajoute une portée de groupe (`PorteeGroupeGuard`).
@@ -34,7 +36,9 @@
 
 export const MANIFESTE_BILAN = {
   code: 'bilan',
-  version: '1.0.0',
+  // 1.1.0 (2026-12-21, STORY-1254, B) : la clause C11 — `ia` déclare `bilan/langage-clair@1` (portée `DOSSIER`, proposition,
+  // jamais opposable). Aucune route, aucun droit, aucun fait neuf.
+  version: '1.1.0',
 
   // C1 : balance est une dépendance DURE. Le bilan n'ingère que des soldes, et les soldes viennent de la
   // balance validée (`balance.created`, D14) : « balance va partout où bilan va » (seed, STORY-366).
@@ -158,4 +162,13 @@ export const MANIFESTE_BILAN = {
 
   // Aucun domaine d'échange : un état financier est calculé, il ne s'échange pas avec Odoo.
   domainesEchange: [],
+
+  // C11 (STORY-1254) : la capacité d'IA que `bilan` demande à `prospera-ia-service` (secteur `bilan`, AD-47). Une proposition
+  // (AD-1, AD-5), jamais opposable : les états financiers restent déterministes.
+  ia: {
+    capacites: [
+      'bilan/langage-clair@1', // STORY-1254 : le bilan en langage clair, chaque phrase reliée à son poste
+    ],
+    finalites: ['langage-clair'],
+  },
 } as const;

@@ -17,8 +17,11 @@
 // - Écrans : module d'écran `balance` dans `prospera-app` (C8), tous les écrans par Dev B ; l'app
 //   expert-comptable suit la même règle (Atelier, `/dossiers/:id/atelier`). Chaque entrée de menu exige un
 //   des droits ci-dessous.
-// - C11 : sans objet. La suggestion de compte (STORY-139) est une règle (surcharges de l'organisation puis
-//   plan du référentiel lu à l'envers), sans modèle. L'OCR est celui de document-service (Tesseract).
+// - C11 (STORY-1250, 1251, B) : trois capacités d'IA de `prospera-ia-service` (clause `ia`, plus bas), des PROPOSITIONS,
+//   jamais opposables : le contrôle de balance expliqué (`balance/controle-explique@1`), le rattachement d'un compte
+//   inconnu (`balance/rattachement@1`) et l'écart recalculé après les rattachements décidés (`balance/rattachement-recalcule@1`).
+//   La suggestion de compte (STORY-139) reste une règle déterministe (surcharges de l'organisation puis plan du
+//   référentiel lu à l'envers), sans modèle. L'OCR est celui de document-service (Tesseract).
 // - Gate existante : `@RequiresBalanceAccess` (e-mail vérifié → KYC approuvé → entitlement `balance`),
 //   refus `BALANCE_NOT_ENTITLED`, plus `@Roles(TENANT_ADMIN, TENANT_USER)` et la portée de dossier
 //   (`DossierScopeGuard`, hors portée = 404). ⚠️ Écarts à combler à la prochaine gate du service :
@@ -55,7 +58,10 @@ export const MANIFESTE_BALANCE = {
   // analytique de 1159, les feuilles de justification et le taux au portefeuille). Aucun droit neuf, aucun fait.
   // 1.5.0 (2026-12-02, STORY-1162) : les lectures du programme de travail (1161, D-1161-12), du contrôle interne, des
   // observations et de la lettre de recommandations restent ouvertes en LECTURE_SEULE. Aucun droit neuf, aucun fait.
-  version: '1.5.0',
+  // 1.6.0 (2026-12-21, STORY-1250 et 1251, B) : la clause C11 — `ia` déclare `balance/controle-explique@1`,
+  // `balance/rattachement@1` et `balance/rattachement-recalcule@1` (portée `DOSSIER`, propositions, jamais opposables).
+  // Aucune route, aucun droit, aucun fait neuf.
+  version: '1.6.0',
 
   // Le module est la source : il ne dépend d'aucun autre module. Le référentiel comptable et le paquet
   // fiscal sont des artefacts du catalogue (STORY-078), pas des modules.
@@ -206,4 +212,15 @@ export const MANIFESTE_BALANCE = {
   // comptabilité d'Odoo vers Prospera « attend » (PRD Connecteurs FR-17). Le jour où elle vient, la voie
   // naturelle est une balance soumise par l'adaptateur #1 (`balance.submitted`) [À CONFIRMER].
   domainesEchange: [],
+
+  // C11 (STORY-1250, 1251) : les capacités d'IA que `balance` demande à `prospera-ia-service` (secteur `balance`, AD-47).
+  // Des propositions (AD-1, AD-5), jamais opposables : la suggestion de compte et les contrôles opposables restent déterministes.
+  ia: {
+    capacites: [
+      'balance/controle-explique@1', // STORY-1251 : ce qui cloche dans la balance, pourquoi, et quoi faire
+      'balance/rattachement@1', // STORY-1250 : le rattachement proposé d'un compte inconnu, avec l'écart annoncé
+      'balance/rattachement-recalcule@1', // STORY-1250 : l'écart recalculé après les rattachements décidés
+    ],
+    finalites: ['controle-explique', 'rattachement', 'rattachement-recalcule'],
+  },
 } as const;
