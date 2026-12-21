@@ -454,7 +454,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 - **→ D (2026-12-21, STORY-1271 fusionnée, ia #36, dev `98d666e`) : ce que 1207 lit ne change pas, sauf deux points.** — ouverte.
   - Portée `DOSSIER` : `dossierId` obligatoire dans la demande (sinon `422 DOSSIER_REQUIS`). La ligne du pack est `BIENTOT` : le port rend `200 CAPACITE_BIENTOT` jusqu'à la clause C11 de `comptabilite`.
   - Délai (D-1271-15) : sur processeur, un modèle de vision met plus de 100 s ; le port borne à `IA_REPONSE_DELAI_MAX_MS` (10 s par défaut). Prévoir l'appel hors du chemin de l'utilisateur (le lot de pièces) et lire `MODELE_INDISPONIBLE` / `DELAI_DEPASSE` comme « la pièce reste à saisir ».
-- **→ C (2026-12-21, STORY-1271) : clause C11 du manifeste `comptabilite` pour `piece/lecture@1`** (finalité `lecture-pieces`), quand `document-service` (D, 1207) l'appelle ; B passe alors la ligne du pack à `EN_SERVICE`. Rien à coder chez C. — servie le 21/12 (PR #PRNUM).
+- **→ C (2026-12-21, STORY-1271) : clause C11 du manifeste `comptabilite` pour `piece/lecture@1`** (finalité `lecture-pieces`), quand `document-service` (D, 1207) l'appelle ; B passe alors la ligne du pack à `EN_SERVICE`. Rien à coder chez C. — servie le 21/12 (PR #1696).
 - **→ B / poste 1 (2026-12-19, STORY-1271) : ajouts à la passerelle de 1268 et au port de 1246, annoncés AVANT la PR.** — servie le 21/12 (ia #36, dev `98d666e`) : ajouts relus au rebase, ligne au pack 2026.4 (`contrats-ia-v9`), `LLM_MODELES_CAPACITES` passé aux deux profils de la pile.
   - Fichiers de B touchés, tous en ajout : `passerelle/client.ts`, `passerelle/configuration.ts`, `passerelle/passerelle.service.ts`, `capacites/fiche.ts` (champ `vision` facultatif), `propositions/port.service.ts` (un appel avant la règle, seulement si la fiche a `vision`), `main.ts` (limite du corps JSON). À relire au rebase ; les mêmes lignes de `ia.module.ts` que #13, #19, #20, #21 et 1252.
   - À faire à l'inscription (1248) : ligne `piece/lecture@1` au pack cabinet et `LLM_MODELES_CAPACITES` à poser par l'exploitant pour allumer la lecture.
@@ -462,7 +462,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   - Après 1248 : ligne `cabinet/redaction-sourcee@1` (module `missions`, à confirmer) au pack cabinet et `ficheRedactionSourcee(service)` au catalogue.
   - Après 1249 : lier `ANCRAGE_REDACTION` à `AncrageLegal` (`{ provide: ANCRAGE_REDACTION, useExisting: AncrageLegal }`, `ModuleAncrage` importé) ; tant que ce n'est pas fait, la note à l'OTR ne cite aucun article (`ANCRAGE_INDISPONIBLE`).
   - Après 1271 : un crochet `verifier(texte, donnees)` facultatif sur `GabaritDeRedaction` (contrôle du texte d'un modèle contre les phrases sourcées, D-1272-7).
-- **→ C (2026-12-17) : clause C11 du manifeste `declarations` pour deux capacités d'IA (STORY-1276, 1277)** — servie le 21/12 (PR #PRNUM).
+- **→ C (2026-12-17) : clause C11 du manifeste `declarations` pour deux capacités d'IA (STORY-1276, 1277)** — servie le 21/12 (PR #1696).
   - Ajouter à `manifestes/declarations.manifest.ts` : `ia: { capacites: ['fiscal/controle-fiscal@1', 'fiscal/optimisation-fiscale@1'], finalites:
     ['controle-fiscal', 'optimisation-fiscale'] }` (forme de `comptabilite.manifest.ts`, STORY-1279), version mineure.
   - Ensuite B passe les deux lignes du pack cabinet de `BIENTOT` à `EN_SERVICE` et recopie le manifeste (catalogue, ia-service). Rien à coder chez C.

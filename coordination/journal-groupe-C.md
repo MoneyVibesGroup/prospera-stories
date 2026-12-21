@@ -515,8 +515,8 @@ seulement.
 
 - **→ B (21/12, clauses C11 de 1271, 1276, 1277) : passer `piece/lecture@1`, `fiscal/controle-fiscal@1` et `fiscal/optimisation-fiscale@1` de BIENTOT à EN_SERVICE**
   dans `contrats/ia/packs/cabinet.pack.json`, et **recopier les deux manifestes** (catalogue, `prospera-ia-service`) : `comptabilite` 0.27.0 et
-  `declarations` 1.2.0. **Le manifeste qui fait foi** : `prospera-stories` `main` `SHAMAIN` (`manifestes/comptabilite.manifest.ts`,
-  `manifestes/declarations.manifest.ts`). Les six autres lignes BIENTOT du pack (`bilan/langage-clair@1`, `balance/controle-explique@1`,
+  `declarations` 1.2.0. **Le manifeste qui fait foi** : `prospera-stories` `main` après la PR #1696 (sha256 `manifestes/comptabilite.manifest.ts` `1dc5492b70cd9fda2c6433918bacd4d5a3c8b762911a0eadd38cc65d1f5fddde`,
+  `manifestes/declarations.manifest.ts` `9b374d841fd3be2690c94f601086ff98b9913c0f8427490dca7c0a2a746323e8`). Les six autres lignes BIENTOT du pack (`bilan/langage-clair@1`, `balance/controle-explique@1`,
   `balance/rattachement@1`, `balance/rattachement-recalcule@1`, `cabinet/tresorerie-13-semaines@1`, `cabinet/impact-mesure@1`) restent à B, quand leur
   module appelle la capacité. — ouverte
 
@@ -1087,7 +1087,7 @@ seulement.
 
 ## ⚠ Contrats
 
-- **2026-12-21, clauses C11 des capacités d'IA de B (STORY-1271, 1276, 1277) — `manifestes/comptabilite.manifest.ts` 0.26.0 → 0.27.0 et `manifestes/declarations.manifest.ts` 1.1.0 → 1.2.0, documentation seule (PR #PRNUM).**
+- **2026-12-21, clauses C11 des capacités d'IA de B (STORY-1271, 1276, 1277) — `manifestes/comptabilite.manifest.ts` 0.26.0 → 0.27.0 et `manifestes/declarations.manifest.ts` 1.1.0 → 1.2.0, documentation seule (PR #1696).**
   `comptabilite` : `ia.capacites` gagne `piece/lecture@1` (la lecture d'une pièce que l'OCR ne lit pas, appelée par `document-service`, D, 1207),
   `ia.finalites` gagne `lecture-pieces`. `declarations` : première clause `ia`, `fiscal/controle-fiscal@1` et `fiscal/optimisation-fiscale@1`,
   finalités `controle-fiscal` et `optimisation-fiscale` ; l'en-tête C11 n'est plus « sans objet » (propositions, jamais opposables ; le calcul
