@@ -1,6 +1,6 @@
 # STORY-1254 : Le bilan en langage clair, sourcé — chaque phrase reliée à son poste, son montant, son état, son exercice
 
-Status: code (2026-12-17) — **poste 2** (règle §1.11) ; lot 9 de B, n° 11 (`coordination/PLAN-LOT-9-2026-12-08.md`
+Status: done (2026-12-21, ia-service #30, dev `f47296f`) — **poste 2** (règle §1.11) ; lot 9 de B, n° 11 (`coordination/PLAN-LOT-9-2026-12-08.md`
 §4.2, ligne 11). Sera marquée `code` (PR non fusionnée, base `dev`) et intégrée par le poste 1 **après 1248**.
 
 **Épic :** EPIC-251 (« prévoir, rédiger, expliquer » : règles N0 des capacités du cabinet) · FR-107 (l'IA ne calcule aucun
@@ -164,3 +164,10 @@ inerte tant que le catalogue ne l'inscrit pas.
 - **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `ModuleBilanClair`), `test/mongo`, `test/pile`, suites Kafka (Node 24), lecture d'une vraie liasse validée (champs `montantN` / `netN` de `…/versions/{n}/contenu`), inscription de `ficheBilanEnLangageClair(service)` et ligne `bilan/langage-clair@1` (module `bilan`) au pack cabinet après 1248, clause C11 du manifeste `bilan` (C), rebase sur `dev`.
 - **Écarts** : SYCEBNL non couvert (`REFERENTIEL_NON_COUVERT`, Q-PO-1254-2) ; le résultat se lit au passif `CJ` (D-1254-5) ; les phrases sans leur poste sont omises avec leur raison.
 - **→ A (FE-182)** : lire `contenu.phrases[]` (`texte`, `sources[]`, `chiffres[]`), `contenu.redaction.mention` (toujours là), `omises[]`, `indisponibles[]` (`LIASSE_NON_VALIDEE`) ; types générés depuis l'OpenAPI du port.
+
+## Intégration par le poste 1 (2026-12-21)
+
+- **PR** : ia-service #30 (dev `f47296f`), qui remplace la PR #13 du poste 2 (rebasée, commit d'origine gardé).
+- **Inscription** : `bilan/langage-clair@1` au montage et au pack cabinet, module `bilan`, **`BIENTOT` jusqu'à la clause C11** de ce module ; portée `DOSSIER` (contrats-ia-v7).
+- La lecture d'une vraie liasse validée se prouve avec l'appelant (module `bilan`), à sa clause C11.
+- **Preuves** (sans CI GitHub ; une seule passe pour toute la pile, sommet `3f30cd8`) : étage `verification` vert (779 réussis, 76 sautés), contrat HTTP 30/30 contre les deux profils, MongoDB et décision Kafka de bout en bout 74 réussis (0 échec) ; ia-service #35 (dev `204646f`) passe aussi `PILE_KAFKA` à l'étape du contrat dans `ci.yml`.

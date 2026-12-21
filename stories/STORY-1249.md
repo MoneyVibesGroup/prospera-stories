@@ -1,6 +1,6 @@
 # STORY-1249 : L'ancrage légal — corpus CGI et LPF versionné, index reconstructible, citation résolue
 
-Status: code (2026-12-16) — **poste 2** (règle §1.11) ; lot 9 de B, n° 6 (`coordination/PLAN-LOT-9-2026-12-08.md`
+Status: done (2026-12-21, ia-service #27, dev `a1b5cce`) — **poste 2** (règle §1.11) ; lot 9 de B, n° 6 (`coordination/PLAN-LOT-9-2026-12-08.md`
 §4.2, ligne 6 ; identifiant réservé par le plan). Sera marquée `code` (PR non fusionnée) et intégrée par le poste 1
 **après 1248**.
 
@@ -171,3 +171,9 @@ capacité ne l'appelle.
   `test/pile`, suite de contrat par HTTP, suites chargeant le client Kafka de Confluent (Node 24), rebase sur `dev`.
 - **Aux décisions de la fiche près, rien d'autre** : D-1249-1 à 11 tenues ; aucune route ; `ia.module.ts` n'a reçu que
   l'import.
+
+## Intégration par le poste 1 (2026-12-21)
+
+- **PR** : ia-service #27 (dev `a1b5cce`), qui remplace la PR #5 du poste 2 (rebasée, commit d'origine gardé).
+- Mention « Réponse non sourcée » portée par le domaine (arbitrage du PO du 17/12, point 1).
+- **Preuves** (sans CI GitHub ; une seule passe pour toute la pile, sommet `3f30cd8`) : étage `verification` vert (779 réussis, 76 sautés), contrat HTTP 30/30 contre les deux profils, MongoDB et décision Kafka de bout en bout 74 réussis (0 échec) ; ia-service #35 (dev `204646f`) passe aussi `PILE_KAFKA` à l'étape du contrat dans `ci.yml`.

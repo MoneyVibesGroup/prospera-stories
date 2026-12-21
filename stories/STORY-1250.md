@@ -1,6 +1,6 @@
 # STORY-1250 : Le rattachement d'un compte inconnu — l'IA propose le compte du plan, annonce l'écart que ce choix produit sur les états, et le recalcule quand le cabinet a décidé
 
-Status: code (2026-12-19) — **poste 2** (règle §1.11) ; lot 9 de B, n° 7 (`coordination/PLAN-LOT-9-2026-12-08.md`
+Status: done (2026-12-21, ia-service #32, dev `0e61638`) — **poste 2** (règle §1.11) ; lot 9 de B, n° 7 (`coordination/PLAN-LOT-9-2026-12-08.md`
 §4.2, ligne 7), reprise par le poste 2 (décision de l'utilisateur du 19/12). Sera marquée `code` (PR non fusionnée, base
 `dev`) et intégrée par le poste 1.
 
@@ -213,3 +213,10 @@ l'inscrit pas. `ia.module.ts` reçoit `imports: [ModuleRattachement]` : conflit 
 - **Écarts** : « connu » = présent au plan (D-1250-8) ; le recalcul ne relit pas le registre (D-1250-5, Q-PO-1250-3) ; état `SOLDE_NUL` ajouté au recalcul (compte à solde nul) ; pas de table de passage SYCEBNL (l'écart est « à situer »).
 - **→ A (FE-181, FE-046)** : lire `contenu.cible`, `provenance.phrase`, `ecart.phrase`, `valeurRetenue.cible` et, pour `RIEN_A_PROPOSER`, son `motif` ; le recalcul : `comptes[].etat`, `ecart.avant` / `ecart.apres`, `synthese`.
 - **→ 1252 / 1253** : module propre sans toucher `capacites/**`, `ia.module.ts` ne reçoit que `imports: [Module…]` ; fichiers épinglés avec `ORIGINE.json` (empreinte logique) ; dans les tests publier `etatPublie(org, 'balance')` et des `cleIdempotence` de 8 caractères au moins.
+
+## Intégration par le poste 1 (2026-12-21)
+
+- **PR** : ia-service #32 (dev `0e61638`), qui remplace la PR #21 du poste 2 (rebasée, commit d'origine gardé).
+- **Inscription** : `balance/rattachement@1` et `balance/rattachement-recalcule@1` au montage et au pack cabinet, module `balance`, **`BIENTOT` jusqu'à la clause C11** de ce module ; portée `DOSSIER` (contrats-ia-v7).
+- La lecture d'un vrai `COMPTE_HORS_PLAN` se prouve avec l'appelant, à la clause C11.
+- **Preuves** (sans CI GitHub ; une seule passe pour toute la pile, sommet `3f30cd8`) : étage `verification` vert (779 réussis, 76 sautés), contrat HTTP 30/30 contre les deux profils, MongoDB et décision Kafka de bout en bout 74 réussis (0 échec) ; ia-service #35 (dev `204646f`) passe aussi `PILE_KAFKA` à l'étape du contrat dans `ci.yml`.

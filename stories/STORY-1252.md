@@ -1,6 +1,6 @@
 # STORY-1252 : La trésorerie à 13 semaines et les dossiers fragiles — chaque semaine reliée à ses flux, chaque raison à sa règle
 
-Status: code (2026-12-19) — **poste 2** (règle §1.11) ; lot 9 de B, n° 9 (`coordination/PLAN-LOT-9-2026-12-08.md`
+Status: done (2026-12-21, ia-service #33, dev `36699a3`) — **poste 2** (règle §1.11) ; lot 9 de B, n° 9 (`coordination/PLAN-LOT-9-2026-12-08.md`
 §4.2, ligne 9), reprise par le poste 2 (décision de l'utilisateur du 19/12). Sera marquée `code` (PR non fusionnée, base
 `dev`) et intégrée par le poste 1.
 
@@ -225,3 +225,11 @@ même ligne.
 - **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `ModuleTresorerie`), `test/mongo`, `test/pile`, suites Kafka (Node 24), lecture réelle des relevés, échéances, créances et ventes par la passerelle de l'écran, inscription de `ficheTresorerie13Semaines(service)` et ligne `cabinet/tresorerie-13-semaines@1` (module `comptabilite`) au pack cabinet après 1248, clause C11 du manifeste `comptabilite` (C), rebase sur `dev`.
 - **Écarts** : la `source` des créances et des ventes est exigée (ajout à l'entrée annoncée) ; le fichier daté a dû écrire « treize semaines » en lettres dans la phrase hors champ (le chargeur refuse un chiffre dans un texte, #1609) ; seuils amorcés, à relire (Q-PO-1252-1) ; `npm ci` sur ce poste : `--ignore-scripts` (la compilation native de Kafka échoue sous Node 25).
 - **→ A (FE-182)** : voir « Pour A » ; types générés depuis l'OpenAPI du port. **→ 1253** : voir « Ce que 1253 doit savoir ».
+
+## Intégration par le poste 1 (2026-12-21)
+
+- **PR** : ia-service #33 (dev `36699a3`), qui remplace la PR #22 du poste 2 (rebasée, commit d'origine gardé).
+- **Inscription** : `cabinet/tresorerie-13-semaines@1` au montage et au pack cabinet, module `comptabilite`, **`BIENTOT` jusqu'à la clause C11** de ce module ; portée `ORGANISATION` (contrats-ia-v7).
+- **Conséquence de la portée** : l'associé seul (`TENANT_ADMIN`) demande et lit la proposition ; un collaborateur reçoit `404`.
+- La lecture réelle des relevés, échéances, créances et ventes se prouve avec l'appelant, à la clause C11.
+- **Preuves** (sans CI GitHub ; une seule passe pour toute la pile, sommet `3f30cd8`) : étage `verification` vert (779 réussis, 76 sautés), contrat HTTP 30/30 contre les deux profils, MongoDB et décision Kafka de bout en bout 74 réussis (0 échec) ; ia-service #35 (dev `204646f`) passe aussi `PILE_KAFKA` à l'étape du contrat dans `ci.yml`.

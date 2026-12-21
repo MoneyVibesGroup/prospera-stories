@@ -1,6 +1,6 @@
 # STORY-1276 : L'aide au contrôle fiscal — dossier de justification, articles cités, redressement gonflé repéré
 
-Status: code (2026-12-17) — **poste 2** (règle §1.11) ; lot 10 de B, n° 21, prise en avance
+Status: done (2026-12-21, ia-service #28, dev `eac061e`) — **poste 2** (règle §1.11) ; lot 10 de B, n° 21, prise en avance
 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 21 ; identifiant réservé par le plan). Sera marquée `code` (PR non
 fusionnée, empilée sur la PR #5 de 1249) et intégrée par le poste 1 **après 1248**.
 
@@ -209,3 +209,9 @@ que le catalogue ne l'inscrit pas.
   `eol=lf` s'applique : sans risque, à durcir par B.
 - **→ A (FE-193)** : le maquette de l'étape « avis » donne l'avis du 16/06 et l'intervention du 22/06 comme « délai de 7 jours
   tenu » : 6 jours seulement ; la règle (LPF Art. 227) rend `respectee: false` pour ces dates.
+
+## Intégration par le poste 1 (2026-12-21)
+
+- **PR** : ia-service #28 (dev `eac061e`), qui remplace la PR #10 du poste 2 (rebasée, commit d'origine gardé).
+- **Inscription** : `fiscal/controle-fiscal@1` au montage et au pack cabinet, module `declarations`, **`BIENTOT` jusqu'à la clause C11** de ce module ; portée `DOSSIER` (contrats-ia-v7).
+- **Preuves** (sans CI GitHub ; une seule passe pour toute la pile, sommet `3f30cd8`) : étage `verification` vert (779 réussis, 76 sautés), contrat HTTP 30/30 contre les deux profils, MongoDB et décision Kafka de bout en bout 74 réussis (0 échec) ; ia-service #35 (dev `204646f`) passe aussi `PILE_KAFKA` à l'étape du contrat dans `ci.yml`.

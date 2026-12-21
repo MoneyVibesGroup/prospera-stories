@@ -1,6 +1,6 @@
 # STORY-1251 : Le contrôle de balance qui explique — chaque écart dit pourquoi, sa gravité, quoi faire, et d'où il vient
 
-Status: code (2026-12-19) — **poste 2** (règle §1.11) ; lot 9 de B, n° 8 (`coordination/PLAN-LOT-9-2026-12-08.md`
+Status: done (2026-12-21, ia-service #31, dev `16730b5`) — **poste 2** (règle §1.11) ; lot 9 de B, n° 8 (`coordination/PLAN-LOT-9-2026-12-08.md`
 §4.2, ligne 8), reprise par le poste 2 (décision de l'utilisateur du 19/12). Sera marquée `code` (PR non fusionnée, base
 `dev`) et intégrée par le poste 1.
 
@@ -185,3 +185,10 @@ avec les PR #13 (1254) et #19 (1273), même ligne.
 - **Reste à prouver sur le poste 1** : `docker compose up` (câblage de `ModuleControleBalance`), `test/mongo`, `test/pile`, suites Kafka (Node 24), lecture d'un vrai rapport `GET …/balances/{id}/controles` (champs `integrite`, `coherence`, `statutPreuve.controle`), inscription de `ficheControleDeBalance(service)` et ligne `balance/controle-explique@1` (module `balance`) au pack cabinet après 1248, clause C11 du manifeste `balance` (C), rebase sur `dev` (conflit trivial possible sur `ia.module.ts`).
 - **Écarts** : le fichier est une amorce (Q-PO-1251-1) ; seul le sens de l'écart est dit, jamais son importance (Q-PO-1251-2) ; le statut de preuve est repris à part, pas rangé en constat (D-1251-7) ; deux ajouts au fichier avant le code (sens propre à chaque contrôle, #1599 ; motif `AUCUN_CODE_CONNU`, #1600).
 - **→ A (FE-181)** : lire `contenu.constats[]` (`gravite`, `graviteLibelle`, `pourquoi`, `constat`, `action`, `source`, `empecheLeDepot`), `contenu.synthese`, `contenu.preuve`, `contenu.conformes[]` ; pour `RIEN_A_PROPOSER`, son `motif` (`AUCUN_ECART` : « tous les contrôles sont conformes ») ; types générés depuis l'OpenAPI du port.
+
+## Intégration par le poste 1 (2026-12-21)
+
+- **PR** : ia-service #31 (dev `16730b5`), qui remplace la PR #20 du poste 2 (rebasée, commit d'origine gardé).
+- **Inscription** : `balance/controle-explique@1` au montage et au pack cabinet, module `balance`, **`BIENTOT` jusqu'à la clause C11** de ce module ; portée `DOSSIER` (contrats-ia-v7).
+- Le contrat d'entrée est celui du rapport réel de `balance-service` (relu sur `origin/dev` : 11 codes de contrôle et champs identiques) ; l'appel de bout en bout vient avec la clause C11.
+- **Preuves** (sans CI GitHub ; une seule passe pour toute la pile, sommet `3f30cd8`) : étage `verification` vert (779 réussis, 76 sautés), contrat HTTP 30/30 contre les deux profils, MongoDB et décision Kafka de bout en bout 74 réussis (0 échec) ; ia-service #35 (dev `204646f`) passe aussi `PILE_KAFKA` à l'étape du contrat dans `ci.yml`.

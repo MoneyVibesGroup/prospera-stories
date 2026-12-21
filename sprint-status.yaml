@@ -826,40 +826,44 @@ reserved_ranges:
       Fiche et annonce fusionnées (stories #1484). Code rendu le 2026-12-16 : auth PR #77 (`MNV-1278`, tête b8b8e05, base dev, NON fusionnée),
       à intégrer par le poste 1 : docker compose up d'auth, quatre suites Kafka (binding natif absent sur le poste 2), e2e MongoDB, rebase.
   - range: "STORY-1249"
-    status: "code"
+    status: "done"
     owner: "Groupe B, lot 9 n° 6 (EPIC-099, 11 pts, R2) — l'ancrage légal : corpus CGI et LPF versionné, index, citation résolue ; prospera-ia-service (module propre) ; fusion après 1248 (arbitrage du 16/12, point 1)"
     source_doc: "prospera-stories/stories/STORY-1249.md"
     reserved_on: "2026-12-08"
     note: >-
+      DONE le 2026-12-21 : intégrée par le poste 1, prospera-ia-service #27 (dev a1b5cce) ; détail dans la fiche.
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
       (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
       Fiche et annonce fusionnées (stories #1500). Code rendu le 2026-12-16 : ia-service PR #5 (`MNV-1249`, tête 3450f62, base dev, NON fusionnée),
       à intégrer par le poste 1 APRÈS 1248 : docker compose up d'ia-service, test/mongo, test/pile, contrat HTTP, suites Kafka, rebase.
   - range: "STORY-1276"
-    status: "code"
+    status: "done"
     owner: "Groupe B, lot 10 n° 21 (EPIC-251, 8 pts, R2) — aide au contrôle fiscal : dossier de justification, articles cités, redressement gonflé repéré ; prospera-ia-service, sur l'ancrage 1249, fusion après 1248"
     source_doc: "prospera-stories/stories/STORY-1276.md"
     reserved_on: "2026-12-08"
     note: >-
+      DONE le 2026-12-21 : intégrée par le poste 1, prospera-ia-service #28 (dev eac061e) ; détail dans la fiche.
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : codée sans Docker le 2026-12-17, PR prospera-ia-service #10 (empilée sur #5,
       base MNV-1249, non fusionnée), à intégrer par le poste 1 après 1248 et #5. Prouvé : tsc, eslint, build, jest 382 verts,
       mutations 14/14. Reste au poste 1 : docker compose up, test/mongo, test/pile, suites Kafka, inscription au catalogue 1248, rebase.
   - range: "STORY-1277"
-    status: "code"
+    status: "done"
     owner: "Groupe B, lot 10 n° 22 (EPIC-251, 8 pts, R2) — optimisation fiscale légale : scénarios avec la base légale ; prospera-ia-service (calculs par fiscal), sur l'ancrage 1249, fusion après 1248"
     source_doc: "prospera-stories/stories/STORY-1277.md"
     reserved_on: "2026-12-08"
     note: >-
+      DONE le 2026-12-21 : intégrée par le poste 1, prospera-ia-service #29 (dev 800efcc) ; détail dans la fiche.
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : codée sans Docker le 2026-12-17, PR prospera-ia-service #11 (empilée sur #10,
       base MNV-1276, non fusionnée), à intégrer par le poste 1 après 1248, #5 et #10. Prouvé : tsc, eslint, build, jest 426 verts,
       mutations 14/14. Reste au poste 1 : docker compose up, test/mongo, test/pile, suites Kafka, inscription au catalogue 1248, rebase.
       Demande -> C : route de simulation sans état.
   - range: "STORY-1251"
-    status: "code"
+    status: "done"
     owner: "Groupe B, lot 9 n° 8 (EPIC-250, 5 pts) — contrôle de balance qui explique ; prospera-ia-service"
     source_doc: "prospera-stories/stories/STORY-1251.md"
     reserved_on: "2026-12-19"
     note: >-
+      DONE le 2026-12-21 : intégrée par le poste 1, prospera-ia-service #31 (dev 16730b5) ; détail dans la fiche.
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 5 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
       par le poste 2, codée sans Docker, rendue en `code` (PR non fusionnée) pour intégration par le groupe B sur
       le poste 1. Aucune session du poste 1 ne la prend.
@@ -867,11 +871,12 @@ reserved_ranges:
       eslint 0, tsc 0, build OK, balayage 52/52, jest 430 verts / 74 sautés (49 de 1251), mutations 47/47 rouges. Reste au poste 1 : docker compose up,
       test/mongo, test/pile, Kafka ; inscription au pack cabinet (ligne balance/controle-explique@1, module balance) et clause C11 (C) ; rebase après 1248.
   - range: "STORY-1250"
-    status: "code"
+    status: "done"
     owner: "Groupe B, lot 9 n° 7 (EPIC-100, 13 pts) — rattachement d'un compte inconnu, écart annoncé / recalculé ; prospera-ia-service"
     source_doc: "prospera-stories/stories/STORY-1250.md"
     reserved_on: "2026-12-19"
     note: >-
+      DONE le 2026-12-21 : intégrée par le poste 1, prospera-ia-service #32 (dev 0e61638) ; détail dans la fiche.
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 5 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
       par le poste 2, codée sans Docker, rendue en `code` (PR non fusionnée) pour intégration par le groupe B sur
       le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite le 2026-12-19 (stories/STORY-1250.md), contrat annoncé
@@ -880,11 +885,12 @@ reserved_ranges:
       eslint 0, tsc 0, build OK, balayage 52/52, jest 427 verts / 74 sautés (46 de 1250), mutations 45/45 rouges. Reste au poste 1 : docker compose up,
       test/mongo, test/pile, Kafka ; inscription au pack cabinet (balance/rattachement@1 et balance/rattachement-recalcule@1, module balance) et clause C11 (C) ; rebase après 1248.
   - range: "STORY-1252"
-    status: "code"
+    status: "done"
     owner: "Groupe B, lot 9 n° 9 (EPIC-251, 8 pts, P6) — trésorerie à 13 semaines et dossiers fragiles ; prospera-ia-service"
     source_doc: "prospera-stories/stories/STORY-1252.md"
     reserved_on: "2026-12-19"
     note: >-
+      DONE le 2026-12-21 : intégrée par le poste 1, prospera-ia-service #33 (dev 36699a3) ; détail dans la fiche.
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 5 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
       par le poste 2, codée sans Docker, rendue en `code` (PR non fusionnée) pour intégration par le groupe B sur
       le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite le 2026-12-19 (stories/STORY-1252.md), contrat annoncé
@@ -893,11 +899,12 @@ reserved_ranges:
       eslint 0, tsc 0, build OK, balayage 52/52, jest 432 verts / 74 sautés (51 de 1252), mutations 57/57 rouges. Reste au poste 1 : docker compose up,
       test/mongo, test/pile, Kafka ; inscription au pack cabinet (cabinet/tresorerie-13-semaines@1, module comptabilite) et clause C11 (C) ; rebase après 1248.
   - range: "STORY-1253"
-    status: "code"
+    status: "done"
     owner: "Groupe B, lot 9 n° 10 (EPIC-251, 5 pts, P6) — impact d'une mesure sur le portefeuille, courrier prêt ; prospera-ia-service"
     source_doc: "prospera-stories/stories/STORY-1253.md"
     reserved_on: "2026-12-19"
     note: >-
+      DONE le 2026-12-21 : intégrée par le poste 1, prospera-ia-service #34 (dev e7d2dbc) ; détail dans la fiche.
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 5 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
       par le poste 2, codée sans Docker, rendue en `code` (PR non fusionnée, empilée sur ia #22 = 1252) pour intégration par le groupe B sur
       le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite le 19/12 (stories/STORY-1253.md).
@@ -931,11 +938,12 @@ reserved_ranges:
       jest 439 verts / 74 sautés (58 de 1272), balayage 0 faute, mutations 38/38 tuées. Reste au poste 1 : docker compose up, test/mongo,
       test/pile, Kafka, vrai modèle, inscription au pack cabinet (1248), lien de l'ancrage légal (1249), crochet `verifier` (après 1271), clause C11 `missions`, rebase.
   - range: "STORY-1254"
-    status: "code"
+    status: "done"
     owner: "Groupe B, lot 9 n° 11 (EPIC-251, 5 pts, P3) — bilan en langage clair, sourcé ; prospera-ia-service (module propre), fusion après 1248"
     source_doc: "prospera-stories/stories/STORY-1254.md"
     reserved_on: "2026-12-08"
     note: >-
+      DONE le 2026-12-21 : intégrée par le poste 1, prospera-ia-service #30 (dev f47296f) ; détail dans la fiche.
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
       (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
       CODE le 2026-12-17 : prospera-ia-service PR #13 (base dev, NON fusionnée, à fusionner après 1248), docs #1542 ; eslint 0, tsc 0, build OK,

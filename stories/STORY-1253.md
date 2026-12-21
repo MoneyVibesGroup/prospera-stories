@@ -1,6 +1,6 @@
 # STORY-1253 : L'impact d'une mesure sur le portefeuille, courrier prêt — la même règle avant et après, chaque phrase du courrier reliée à sa source
 
-Status: code (2026-12-19) — **poste 2** (règle §1.11) ; lot 9 de B, n° 10 (`coordination/PLAN-LOT-9-2026-12-08.md`
+Status: done (2026-12-21, ia-service #34, dev `e7d2dbc`) — **poste 2** (règle §1.11) ; lot 9 de B, n° 10 (`coordination/PLAN-LOT-9-2026-12-08.md`
 §4.2, ligne 10), reprise par le poste 2 (décision de l'utilisateur du 19/12). Sera marquée `code` (PR non fusionnée, base
 `MNV-1252`) et intégrée par le poste 1 **après STORY-1252** (ia #22).
 
@@ -205,3 +205,11 @@ Le module est inerte tant que le catalogue ne l'inscrit pas. `ia.module.ts` reç
 - **Reste à prouver sur le poste 1** : `docker compose up` (câblage réel de `ModuleMesure`), `test/mongo`, `test/pile`, suites Kafka (Node 24), lecture réelle des dossiers et échéances par la passerelle de l'écran, inscription de `ficheImpactMesure(service)` et ligne `cabinet/impact-mesure@1` (module `comptabilite`) au pack cabinet après 1248, clause C11 du manifeste `comptabilite` (C), **première mesure réelle** (C, PO, Q-PO-1253-1), rebase (`ia.module.ts` : même ligne que #13, #19, #20, #21, #22).
 - **Écarts** : le fichier daté part **sans mesure** (aucune mesure publiée ; la mesure de la maquette est un exemple fictif) : toute demande rend `MESURE_HORS_LISTE` jusqu'à la première mesure ; le test de 1252 « seul `ia.module.ts` importe ce module » ignore désormais le dossier `mesure` (qui appelle `ServiceTresorerie`) ; gabarits sans chiffre (le chargeur les refuse), seuls le titre et la référence d'une mesure, qui sont des citations, peuvent en porter ; `npm ci` sur ce poste : `--ignore-scripts`. Aucun défaut trouvé dans #22.
 - **→ A (FE-182)** : voir « Pour A ». **→ 1272** : voir « Ce que 1272 doit savoir ».
+
+## Intégration par le poste 1 (2026-12-21)
+
+- **PR** : ia-service #34 (dev `e7d2dbc`), qui remplace la PR #23 du poste 2 (rebasée, commit d'origine gardé).
+- **Inscription** : `cabinet/impact-mesure@1` au montage et au pack cabinet, module `comptabilite`, **`BIENTOT` jusqu'à la clause C11** de ce module ; portée `ORGANISATION` (contrats-ia-v7).
+- **Conséquence de la portée** : l'associé seul (`TENANT_ADMIN`) demande et lit la proposition ; un collaborateur reçoit `404`.
+- La liste des mesures reste vide : la première mesure réelle est à publier (C, PO).
+- **Preuves** (sans CI GitHub ; une seule passe pour toute la pile, sommet `3f30cd8`) : étage `verification` vert (779 réussis, 76 sautés), contrat HTTP 30/30 contre les deux profils, MongoDB et décision Kafka de bout en bout 74 réussis (0 échec) ; ia-service #35 (dev `204646f`) passe aussi `PILE_KAFKA` à l'étape du contrat dans `ci.yml`.
