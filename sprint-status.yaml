@@ -929,6 +929,16 @@ reserved_ranges:
       Fiche écrite et contrats annoncés avant le code le 2026-12-22 (« ⚠ Contrats » du journal de B) : paliers et fiche
       de licence (contrats-ia-v14, motif PALIER_INSUFFISANT), supervision.materiel (contrats-agent-v1.14). D-1269-1 → 9.
       Story neuve (aucune PR du poste 2). Docker en file (consigne du 22/12) : passe à la file de B.
+  - range: "STORY-1270"
+    status: "in-progress"
+    owner: "Groupe B, lot 10, n° 14 (EPIC-255, 5 pts) — le modèle ouvert hébergé chez Money Vibes : déploiement, fiche de licence, bascule par configuration ; prospera-plateforme (contrats-ia-v16), prospera-ia-service"
+    source_doc: "prospera-stories/stories/STORY-1270.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      Fiche écrite et contrats annoncés avant le code le 2026-12-22 (« ⚠ Contrats » du journal de B) : fiche de licence
+      des modèles hébergés (modeles-heberges.json, contrats-ia-v16), motif de repli TRANSFERT_NON_DECLARE (AC bloquant,
+      arbitrage du PO du 17/12, point 7). D-1270-1 → 8. Story neuve (aucune PR du poste 2). Aucun serveur à carte
+      graphique sur le poste : la bascule réelle est un geste de l'utilisateur. Docker en file (consigne du 22/12).
   - range: "STORY-1271"
     status: "done"
     owner: "Groupe B, lot 10 n° 15 (EPIC-250, 8 pts) — lecture d'une pièce que l'OCR ne lit pas (modèle de vision), confiance par champ, rien sans confirmation ; prospera-ia-service"
