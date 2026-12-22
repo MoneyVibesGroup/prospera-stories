@@ -184,7 +184,8 @@ Partie 2 — sur la suite de 1089 de C (cabinet #10, `dev` `a66b7a9`) ; D-1184-1
   stockée : brouillon → « Envoyer la lettre à <signataire> » (jour de la composition) ; envoyée, lien actif → « Relancer
   <signataire> : le lien est valable jusqu'au JJ/MM/AAAA » ; envoyée sans lien → « Relancer <signataire> pour la lettre
   signée » (les deux : trois jours après le plus tardif de l'envoi, du dernier lien et de la dernière relance) ; lien
-  expiré ou annulé → « Envoyer un nouveau lien à <signataire> » (jour de l'échéance ou de l'annulation) ; signée →
+  expiré → « Le lien de <signataire> a expiré : envoyer un nouveau lien » (jour de l'échéance ; phrase de la maquette,
+  22/12, D-175-14) ; annulé → « Envoyer un nouveau lien à <signataire> » (jour de l'annulation) ; signée →
   « <signataire> a signé la lettre : ouvrir son dossier client » (jour de la signature). Elle entre aux actions du jour
   comme les autres. La relance d'une proposition ne garde que sa date (`derniereRelanceLe`, `relances` + 1). **Le lien**
   : la vue de la mission de C ne dit pas l'état du lien ; D garde ce que `MissionsService` lui rend à l'envoi et au
