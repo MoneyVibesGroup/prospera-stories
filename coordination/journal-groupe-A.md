@@ -549,6 +549,33 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   `devise` à côté. Et, pour l'écran qui réunit l'exercice : lire les anomalies de l'exercice en une fois
   (`GET …/exercices/{e}/anomalies`, chaque point avec son mois) plutôt qu'un appel par mois commencé. En attendant,
   FE-163 montre la phrase du serveur, dates en jj/mm/aaaa, et lit chaque mois commencé.
+  *Complément du 22/12 (arbitré par Fable le 22/12, par délégation de l'utilisateur)* : priorité **normale**. La route
+  `GET /dossiers/{d}/tiers/{tiersId}` existe : FE-163 lit désormais le nom depuis `tiersId` et remplace « de ce tiers »
+  dans la phrase et sur les lignes de « Voir l'écriture » ; la demande reste pour la phrase servie (une seule source,
+  aussi pour assistant-service). Et sur « tiers à l'envers », la phrase dit « de ce tiers » même pour une ligne de
+  collectif sans tiers (`tiersId` nul) : dire alors « Le compte 401 est débiteur… », sans « de ce tiers ».
+
+- **→ B (comptabilité, auteur de STORY-1157) (2026-12-22, FE-163 ; arbitré par Fable le 22/12, par délégation de
+  l'utilisateur)** — **ouverte**. Le libellé de `SANS_PIECE` (« Une écriture n'a aucune pièce rattachée ») dit
+  « aucune pièce » alors que la règle ne juge que les écritures importées (celles qui n'ont que la pièce de l'import).
+  Demande : corriger le libellé (« Une écriture importée n'a que la pièce de son import »), ou étendre la règle aux
+  écritures saisies et de caisse sans pièce. En attendant, FE-163 écrit « seulement la pièce de l'import » sur ce point,
+  jamais « pièce rattachée », et propose le motif « Pièces restées dans l'ancien logiciel, disponibles sur demande ».
+
+- **→ B (comptabilité, auteur de STORY-1157) (2026-12-22, FE-163 ; arbitré par Fable le 22/12, par délégation de
+  l'utilisateur)** — **ouverte**. `PAIEMENT_PORTEFEUILLE_NEUF` : la fiche vise le paiement **vers** un compte neuf
+  (fraude au bénéficiaire) ; le serveur juge le paiement **depuis** un compte ou portefeuille neuf du dossier
+  (« Un paiement part d'un portefeuille ou d'un compte ouvert dans le mois »). Demande : faire valider ce sens par
+  l'expert-comptable, ou requalifier la règle en `A_VERIFIER` tant qu'il ne l'est pas (et, si la fraude au
+  bénéficiaire est voulue, la juger sur le compte du tiers payé). En attendant, FE-163 propose le motif « Nouveau compte
+  ou portefeuille du dossier, ouvert par le gérant ».
+
+- **→ D (session du front) (2026-12-22, FE-163 ; arbitré par Fable le 22/12, par délégation de l'utilisateur)** —
+  **ouverte**. La session du front n'expose aucun droit (`comptabilite:ecriture:valider`,
+  `comptabilite:ecritures:exporter`…) : l'écran devine par le rôle (`TENANT_ADMIN` pour l'export) ou attend le 403.
+  Demande : servir les droits effectifs de l'utilisateur dans la session (ou une route `GET …/mes-droits` par dossier),
+  pour griser un geste avant qu'il soit tenté. En attendant, FE-163 ouvre le motif de « C'est normal » sans rien
+  perdre : au 403, le motif écrit reste à l'écran, tous les gestes se grisent et une phrase le dit.
 
 - **→ B (comptabilité, auteur de STORY-1150 et 1151), (2026-12-22, FE-161 ; complétée le 22/12 après l'arbitrage de
   Fable, par délégation de l'utilisateur)** — **ouverte, non prioritaire**.
