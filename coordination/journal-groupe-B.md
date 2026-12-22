@@ -196,6 +196,11 @@
   - Preuves (passe Docker exclusive, verrou 23:12 → 23:23 puis 23:27 → 23:30) : étage `verification` 830 réussis / 76 sautés / 0 échec ; deux profils sains ; contrat HTTP 33/33 ; `test/mongo` + `test/pile` 74 / 0 échec ; plateforme 990/990.
   - Décisions : D-1271-13 portée `DOSSIER` ; D-1271-14 vrai modèle de vision tenté (`moondream`, Ollama 0.5.7, CPU) : HTTP 500 après 105 s ⇒ `MODELE_INDISPONIBLE` nommé, la lecture réelle reste une preuve à faire ; D-1271-15 le délai du port (10 s) est trop court pour un modèle de vision sur processeur.
   - Demandes : → D (1207, délai), → C (clause C11 de `comptabilite`).
+- 18 — STORY-1255 (22/12) — **code prouvé sans Docker, passe Docker en file** : plateforme **#75** (dev `6f3124e`, `contrats-agent-v1.15`), centrale **#20** (dev `04ad63d`) et apprentissage **#3** (dev `a49f581`) fusionnées ; en brouillon, agent **#19** (`c952bf5`, sur #18), dossier **#79** (`a62f827`), recette **#46** (`db4be83`).
+  - Preuves : plateforme 1023/1023, centrale 224/224 (mutants 10/10), apprentissage 17/17, agent 401/401 (mutants 48/48), recette 228/228 aux aides ; dossier : 438/438 en e2e, lint et `tsc` 0, 11 mutants sur 12 tués par un test (le 12e est équivalent). jest 2069/2070 : 6 suites sur 126 rouges, parce que le binaire natif Kafka est bloqué sur le poste ; elles passent avec une doublure.
+  - **Jamais exécuté** : la recette `ia-cabinet` et sa surcouche, les images de l'agent et du dossier, Karapace, la mesure p95, un agrégat sur de vraies valeurs. Aucun produit ne dépose encore un accord : tout dossier se lit `NON_DONNE`.
+  - Décisions : D-1255-1 → 9 (fiche). Au PO : -2 (dirigeant de l'entreprise seul), -4 (détail gardé sur l'instance), -5 (texte `PROVISOIRE` = rien ne sort), -7 (seuils), -8 (rien ne sort sur site).
+  - Demandes : → A (FE-183), réponse à la demande du 22/12 : 1, forme annoncée servie par la PR du dossier, types à régénérer à sa fusion, D-1255-2 inchangée ; 2, demander l'accord : **à placer**, aucune route ; 3, `completude` et `codeNaema` : **ouverte**, hors de 1255. → C : route interne des valeurs, non pressante (« ⚠ Contrats »).
 
 ### Lots 1 à 7
 

@@ -927,7 +927,10 @@ reserved_ranges:
     reserved_on: "2026-12-08"
     note: >-
       Fiche écrite et contrats annoncés avant le code le 2026-12-22 (« ⚠ Contrats » du journal de B). D-1255-1 → 9.
-      Texte de l'accord PROVISOIRE, à valider par un juriste : aucune valeur ne sort d'ici là. Docker en file (22/12).
+      Texte de l'accord PROVISOIRE, à valider par un juriste : aucune valeur ne sort d'ici là.
+      Code prouvé sans Docker le 22/12. Fusionnées : prospera-plateforme #75 (contrats-agent-v1.15), centrale-service #20,
+      prospera-apprentissage-service #3. En brouillon, pour la passe Docker : agent-instance #19 (sur #18), prospera-dossier-service
+      #79, prospera-recette #46 (recette ia-cabinet jamais exécutée).
   - range: "STORY-1269"
     status: "in-progress"
     owner: "Groupe B, lot 10, n° 13 (EPIC-255, 8 pts) — llama-server sous l'agent : paliers P0, P1, P2 mesurés au démarrage, repli dit à l'écran ; prospera-plateforme (contrats-ia-v14, contrats-agent-v1.14), agent-instance, centrale-service, prospera-ia-service"
