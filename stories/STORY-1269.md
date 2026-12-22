@@ -1,13 +1,13 @@
 # STORY-1269 : `llama-server` sous l'agent — paliers P0, P1, P2 mesurés au démarrage, repli dit à l'écran
 
-Status: in-progress (2026-12-22) — lot 10 de B, n° 13 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 13 ;
+Status: in-progress (2026-12-22, tout ce qui se fait sans Docker est fait ; en file pour la passe Docker de B) — lot 10 de B, n° 13 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 13 ;
 identifiant réservé par le plan). Story neuve (pas une PR du poste 2 : rien au tracker, dans `stories/` ni dans
 `coordination/journal-poste-2.md` le 22/12).
 
 **Épic :** EPIC-255 (passerelle de langage, modèle ouvert hébergé, `llama-server` sur l'instance) · FR-35, FR-41,
 FR-182 · spine de l'IA commune AD-3 (différence 2), AD-10, AD-24, AD-25 ; spine du moteur AD-9 (amendement du
 13/11 : écart nommé `PALIER_INSUFFISANT` au signal), AD-10 (Compose, l'agent seul aux commandes), AD-33 (`migrer`).
-**Dépôts :** `prospera-plateforme` (`contrats/ia/` → `contrats-ia-v14` ; `contrats/agent/` → `contrats-agent-v1.14`),
+**Dépôts :** `prospera-plateforme` (`contrats/ia/` → `contrats-ia-v15`, la v14 étant prise par 1273 ; `contrats/agent/` → `contrats-agent-v1.14`),
 `agent-instance` (mesure, palier, `llama-server` dans la composition), `centrale-service` (copie v1.14, ligne du parc),
 `prospera-ia-service` (palier lu par l'adaptateur local, repli `PALIER_INSUFFISANT`, garde de l'essai, rôle MongoDB du
 registre).
@@ -49,7 +49,7 @@ simplifiée ». Un écart entre le palier vendu au contrat et le palier mesuré 
 
 ## Contrats annoncés avant le code (« ⚠ Contrats » du journal de B, 22/12)
 
-1. **`contrats-ia-v14`** (`prospera-plateforme/contrats/ia/`) :
+1. **`contrats-ia-v15`** (`prospera-plateforme/contrats/ia/` ; annoncée v14, renumérotée : la v14 est celle de 1273) :
    - `paliers-materiel.json` + schéma (`ia.materiel.palier`, version 1, daté, `provisoire: true`) : P0, P1, P2 avec
      leurs seuils (processeurs, mémoire, mémoire graphique, disque libre), le modèle par défaut du palier et le budget
      de latence ; le palier mesuré est le plus haut dont **tous** les seuils tiennent.
@@ -80,7 +80,7 @@ simplifiée ». Un écart entre le palier vendu au contrat et le palier mesuré 
    composition, de la santé et de la sonde (désactivé en le disant, jamais « dégradé » à tort).
 5. **Côté service, en local** : `IA_PALIER` sous `IA_PALIER_CONTRAT` ⇒ `sante` rend le moteur `langage` en `DEGRADE`
    et toute capacité de langage rend son gabarit, mention « Rédigé sans modèle de langage : version simplifiée », motif
-   **`PALIER_INSUFFISANT`** (la lecture d'une pièce aussi, sans connexion) ; `IA_PALIER=P0` avec un modèle posé, ou un
+   **`PALIER_INSUFFISANT`** (la lecture d'une pièce ne part pas non plus, D-1269-12) ; `IA_PALIER=P0` avec un modèle posé, ou un
    modèle posé sans `IA_PALIER` : le service ne démarre pas. En ligne, `IA_PALIER*` posées : le service ne démarre pas
    (différence 2 d'AD-3, le palier est une affaire d'instance).
 6. **Modèle arrêté** (P1, `llama-server` tombé) : la capacité rend son gabarit (`MODELE_INDISPONIBLE`) et `sante` rend
@@ -102,7 +102,8 @@ simplifiée ». Un écart entre le palier vendu au contrat et le palier mesuré 
   Hugging Face `Qwen/Qwen2.5-7B-Instruct` et `-GGUF` ; le Q4_K_M officiel est en **deux fichiers**, `-00001-of-00002`
   et `-00002-of-00002`, que `llama-server` charge par le premier), P2 `qwen2.5-32b-instruct-q4_k_m` (Apache-2.0) ; `qwen2.5-3b-instruct` (licence Qwen Research,
   **non commerciale**) est inscrit `licenceVerifiee: false` : développement seulement, jamais servi sur une instance ;
-  `qwen2.5-0.5b-instruct-q4_k_m` (Apache-2.0) sert la preuve mécanique (palier simulé, environnement `test`).
+  `qwen2.5-0.5b-instruct-q4_k_m` (Apache-2.0, usage `PREUVE`) sert la preuve mécanique : servi seulement avec la racine
+  de `test`, où son condensat absent de la fiche est toléré (le condensat calculé est journalisé, `PALIER_MESURE`).
 - **D-1269-3** — **Condensat des fichiers GGUF** : la fiche porte `condensat: null` tant que le fichier n'est pas
   empaqueté (EPIC-258 reprendra la ligne de modèles) ; l'agent refuse alors de servir (`MODELE_NON_EMPREINT`) au lieu
   de faire confiance au fichier déposé. Fixer l'empreinte = déposer le fichier choisi et inscrire son sha256 (geste de
@@ -114,8 +115,11 @@ simplifiée ». Un écart entre le palier vendu au contrat et le palier mesuré 
   qu'avec l'environnement `test` (même règle que D-1190-3).
 - **D-1269-6** — **Noms des services** : `modele-langage` (le `llama-server` du manifeste) et `ia` (le service qui
   reçoit les variables du modèle). Commande : `--model /modeles/<fichier> --alias <code> --host 0.0.0.0 --port 8080
-  --ctx-size 4096 --parallel 2 --n-gpu-layers 999`, sans `--slot-save-path` (sans état, Q-3 de la spine) ; réservation
-  des cartes NVIDIA seulement si la mesure est réelle et en voit une.
+  --ctx-size 4096 --parallel 2 --n-gpu-layers 999` (0 sans carte), sans `--slot-save-path` (sans état, Q-3 de la spine) ;
+  réservation des cartes NVIDIA seulement si la mesure est réelle et en voit une. Les modèles sont dans un **volume
+  Docker externe** (`AGENT_VOLUME_MODELES`, défaut `<projet>-modeles-langage`), monté en lecture seule dans
+  `modele-langage` et lu par l'agent sous `AGENT_MODELES_LANGAGE` : jamais un chemin de l'hôte (AD-36). Un manifeste
+  sans `modele-langage` : `ia` reçoit `IA_PALIER=P0` (le palier SERVI, pas le mesuré).
 - **D-1269-7** — **Environnement du service** : `IA_ENVIRONNEMENT` (`DEVELOPPEMENT`, `RECETTE`, `PRODUCTION`), défaut
   `PRODUCTION` (fermé : sans le dire, l'essai ne monte pas). La pile de développement pose `DEVELOPPEMENT`.
 - **D-1269-8** — **Rôle du registre** : privilèges `find`, `insert`, `createCollection`, `createIndex` sur `registre`
@@ -124,6 +128,13 @@ simplifiée ». Un écart entre le palier vendu au contrat et le palier mesuré 
   (`MONGODB_UTILISATEUR`, mot de passe par `MONGODB_MOT_DE_PASSE`), sans rien supprimer.
 - **D-1269-9** — **Centrale** : copie `contrats-agent-v1.14` et la ligne du parc rend `materiel` (null pour un agent
   qui ne le porte pas) ; aucune alerte neuve (le voyant reste celui de la santé).
+- **D-1269-10** — **Pile sans agent** : en local, sans `IA_PALIER` ni `IA_PALIER_CONTRAT`, aucun palier n'est dit et le
+  comportement de 1268 est inchangé (pile de développement, Ollama) ; dès qu'une des deux est posée, la règle est fermée.
+- **D-1269-11** — **Modèle servi sous le contrat** (P1 servi, contrat P2) : le modèle sert quand même (mieux qu'un
+  gabarit) ; l'écart est dit (`sante` `DEGRADE`, signal `PALIER_INSUFFISANT`), rien n'est retiré.
+- **D-1269-12** — **Lecture d'une pièce** : sous le palier, la lecture ne part pas et rend `PASSERELLE_INACTIVE` (aucun
+  motif neuf) : la phrase de non-lecture vient du référentiel daté `lecture-piece-togo.json`, dont l'empreinte est
+  épinglée ; un motif `PALIER_INSUFFISANT` y demanderait une version neuve du référentiel (nommé pour plus tard).
 
 ## Preuves prévues
 
@@ -142,3 +153,20 @@ simplifiée ». Un écart entre le palier vendu au contrat et le palier mesuré 
 - Le palier du contrat dans l'état voulu signé (centrale) ; une alerte du parc sur `PALIER_INSUFFISANT`.
 - Les condensats des GGUF de P1 et P2 et leur paquet signé (EPIC-258) ; cartes non NVIDIA.
 - La recette d'un palier au volume (latence p95, débit, « le surplus attend ou se replie ») : 1255.
+
+## Livraison sans Docker (22/12) — en file pour la passe Docker
+
+- **Plateforme** : #73 fusionnée (dev `68ff7fd`), étiquettes **`contrats-ia-v15`** et **`contrats-agent-v1.14`** ;
+  preuves locales Node 24 : typecheck 0, `npm test` 997/997, contrats générés à jour.
+- **agent-instance** **#18** en brouillon (`3016304`) : `src/materiel/materiel.ts` (mesure, palier, licence, décision),
+  composition au palier (`executant.ts`), santé et sonde au palier (`supervision.ts`), `supervision.materiel` au contact
+  et dans `GET /supervision`, mesure au démarrage (`main.ts`), agent-0.16.0, copie `contrats-agent-v1.14` (plus
+  `contrats/ia/paliers-materiel.json` et `modeles-langage.json`).
+- **centrale-service** **#19** fusionnée (dev `023f26c`) : copie v1.14, `materiel` gardé et rendu au parc (D-1269-9) ; 220/220, tsc 0.
+- **prospera-ia-service** **#39** en brouillon (`5b0de8e`, empilée sur `MNV-1273-integ`) : palier lu par l'adaptateur
+  local, repli `PALIER_INSUFFISANT`, `sante` `DEGRADE` ; `IA_ENVIRONNEMENT` et refus de l'essai ; rôle
+  `iaRegistreAjoutSeul` et point d'entrée `migrer` (`/usr/local/bin/migrer`) ; `modele-langage` (profil `llama`) dans la
+  pile ; copie `contrats-ia-v15`.
+- **Reste à la passe Docker** : (a) → (e) de « Preuves prévues » ; `test/mongo/role-registre.mongo.spec.ts` sur un
+  `mongo:8.0` avec `MONGO_INITDB_ROOT_USERNAME` (`MONGODB_URI_AUTH_ADMIN`) ; puis rebase sur `dev` (après #37, 1272,
+  1273), fusions, docs.

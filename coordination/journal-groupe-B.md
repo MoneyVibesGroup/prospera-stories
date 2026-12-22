@@ -196,6 +196,11 @@
   - Preuves (passe Docker exclusive, verrou 23:12 → 23:23 puis 23:27 → 23:30) : étage `verification` 830 réussis / 76 sautés / 0 échec ; deux profils sains ; contrat HTTP 33/33 ; `test/mongo` + `test/pile` 74 / 0 échec ; plateforme 990/990.
   - Décisions : D-1271-13 portée `DOSSIER` ; D-1271-14 vrai modèle de vision tenté (`moondream`, Ollama 0.5.7, CPU) : HTTP 500 après 105 s ⇒ `MODELE_INDISPONIBLE` nommé, la lecture réelle reste une preuve à faire ; D-1271-15 le délai du port (10 s) est trop court pour un modèle de vision sur processeur.
   - Demandes : → D (1207, délai), → C (clause C11 de `comptabilite`).
+- 13 — STORY-1269 (22/12) — prête pour la passe Docker : plateforme **#73** fusionnée (dev `68ff7fd`, étiquettes `contrats-ia-v15` et `contrats-agent-v1.14`), centrale **#19** (copie v1.14, `materiel` au parc), agent **#18** en brouillon (agent-0.16.0), ia **#39** en brouillon (empilée sur `MNV-1273-integ`), fiche docs #1708.
+  - Preuves sans Docker : plateforme 997/997 ; centrale 220/220, tsc 0 ; agent 356/357 (`support` AC-3, délai sous charge, 25/25 seul), tsc 0 ; ia lint 0, tsc 0, build 0 ; jest 1005 réussis / 84 sautés (Docker), balayage vert après `5b0de8e` ; mutation à la main 14/14.
+  - Décisions : D-1269-1 → 12 (fiche) ; seuils provisoires, 7B/32B Apache-2.0 vérifiées le 22/12, condensats GGUF à fournir (sans condensat, pas de modèle servi).
+  - Demandes : → A : motif `PALIER_INSUFFISANT` à dire à l'écran (« Rédigé sans modèle de langage : version simplifiée ») ; → D : la pile de recette pose `IA_ENVIRONNEMENT=RECETTE` (sans elle, l'essai refuse le démarrage).
+  - Reste à la passe Docker : P0/contrat P1 → `DEGRADE` + `PALIER_INSUFFISANT` ; vrai `llama-server` + `qwen2.5-0.5b` (profil `llama`) → langage, puis arrêté → `MODELE_INDISPONIBLE` ; agent en racine `test`, P1 simulé, composition posée ; rôle MongoDB sous `--auth` (`test/mongo/role-registre.mongo.spec.ts`) ; étage `verification`, contrat HTTP des deux profils ; suites Kafka de l'agent. Puis rebase ia sur `dev`, fusions, docs.
 
 ### Lots 1 à 7
 
