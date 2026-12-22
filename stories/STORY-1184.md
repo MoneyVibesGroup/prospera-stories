@@ -186,14 +186,14 @@ Partie 2 — sur la suite de 1089 de C (cabinet #10, `dev` `a66b7a9`) ; D-1184-1
   signée » (les deux : trois jours après le plus tardif de l'envoi, du dernier lien et de la dernière relance) ; lien
   expiré → « Le lien de <signataire> a expiré : envoyer un nouveau lien » (jour de l'échéance ; phrase de la maquette,
   22/12, D-175-14) ; annulé → « Le lien de <signataire> a été annulé : envoyer un nouveau lien » (jour de
-  l'annulation ; même décision) ; signée →
+  l'annulation ; même décision) ; bloqué (trois codes faux) → « Le lien de <signataire> est bloqué : envoyer un nouveau
+  lien » (**aujourd'hui** : la mission ne donne pas la date du blocage, et la maquette dit « aujourd'hui ») ; signée →
   « <signataire> a signé la lettre : ouvrir son dossier client » (jour de la signature). Elle entre aux actions du jour
   comme les autres. La relance d'une proposition ne garde que sa date (`derniereRelanceLe`, `relances` + 1). **Le lien**
-  : la vue de la mission de C ne dit pas l'état du lien ; D garde ce que `MissionsService` lui rend à l'envoi et au
-  nouveau lien (`lien { depuis, jusquau }`) et la date de son annulation par D (`annuleLe`) ; expiré dès l'échéance.
-  Reste nommé : un lien **bloqué** (trois codes faux) se lit encore « actif » ici → C (exposer l'état du dernier lien
-  dans `vueMission`), non bloquante ; ce jour-là, la phrase sera « Le lien de <signataire> est bloqué : envoyer un
-  nouveau lien » (maquette, D-175-14).
+  : son état et son échéance se lisent dans la vue de la mission (`lien { statut, expireLe }`, D-1089-35, servie par C le
+  09/12, cabinet #14 `d8776e8` ; lue par D depuis le 22/12, `MNV-175`). Un lien échu y reste `ACTIF` : l'échéance décide.
+  D garde ce que `MissionsService` lui rend à l'envoi et au nouveau lien (`lien { depuis, jusquau }`) et la date de son
+  annulation (`annuleLe`), pour dater l'action. Le contrat gagne l'état `BLOQUE` (`EtatDuLienDuProspect`).
 - **D-1184-18** — **Perdu, reprise** : une proposition signée ne se perd plus (409 `LETTRE_SIGNEE`) ; sinon le
   prospect est perdu, son lien gardé noté annulé, puis le lien actif annulé chez C (rien à annuler : journalisé, sans
   refus). La mission ne se supprime pas (une lettre envoyée ne s'efface pas chez C) : **la reprise d'un prospect dont la
@@ -297,9 +297,8 @@ rebase sur `origin/dev` avant la fusion).
 
 ## Demandes
 
-- → C (2026-12-09, partie 2, **non bloquante**) : `vueMission` expose l'état du dernier lien d'acceptation
-  (`lien: { statut: ACTIF | UTILISE | ANNULE | BLOQUE, expireLe } | null`) ; D lira alors l'état réel (bloqué compris)
-  au lieu de sa copie (D-1184-17).
+- → C (2026-12-09, partie 2) : état du dernier lien dans `vueMission` — **SERVIE** le 09/12 (cabinet #14, `d8776e8` ;
+  docs #1408 ; D-1089-35), lue par D depuis le 22/12 (D-1184-17).
 - → B (partie 2, après la fusion) : recopie du manifeste `missions` 0.7.0 au catalogue (une lecture de plus) —
   **ouverte** (stories `main` `6ae24f4`, cabinet `dev` `442cfa8`).
 
@@ -330,7 +329,7 @@ rebase sur `origin/dev` avant la fusion).
   proposition, lettre signée, dossier ouvert, mission rattachée), unitaires du domaine et du port ;
   `scripts/recette/1184/mutations-1184-p2.mjs` (58 mutations pures, 46 du service).
 - **→ B** : recopie du manifeste `missions` 0.7.0 au catalogue — ouverte. **→ C** : état du dernier lien dans
-  `vueMission` — toujours ouverte, non bloquante (D-1184-17 : un lien bloqué se lit encore actif).
+  `vueMission` — servie le 09/12 (cabinet #14, `d8776e8`), lue par D depuis le 22/12 (D-1184-17).
 
 ## Preuves — partie 2
 
