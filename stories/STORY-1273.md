@@ -214,6 +214,14 @@ avec la PR #13 (1254, même ligne).
   jest ciblé : `sante-dossier` 91/91 (89 du poste 2 + 2) ; jest complet **991 réussis, 80 sautés, 0 échec** (35 suites, 3 sautées :
   Mongo, pile, Kafka) ; mutations de l'intégration **4/4 tuées** (portée `ORGANISATION`, ligne retirée du registre, module du pack
   changé, ligne du pack `EN_SERVICE`) ; plateforme : typecheck 0, 991/991.
+- **Clause C11 servie par C (22/12)** : `comptabilite` 0.29.0 (prospera-stories #1707, main `9d29c9e`, finalité `sante-dossier`,
+  D-1273-13 retenu). Plateforme **#72** (dev `3b28be0`, étiquette `contrats-ia-v14`, pack cabinet 2026.9) : `dossier/sante@1`
+  **`EN_SERVICE`** depuis le 2026-12-22 ; le test « bientôt daté » de la plateforme cherche la ligne BIENTOT (et non l'indice 12).
+  Catalogue **#157** (dev `6827d6f`) : recopie de `comptabilite` 0.29.0 (`copies.json`, `comptabilite` seul ; jest manifeste 126/126). ia #38 : copies v14 et `comptabilite` 0.29.0
+  (`c1879b1`) ; la capacité est servie par le pack réel (test sans ligne simulée) ; la clause C11 croise la ligne EN_SERVICE.
+  Collision : 1269 avait annoncé `contrats-ia-v14` 4 minutes avant l'étiquette ; 1269 passe en v15 (stories #1709).
+  Preuves (Node 24, `c1879b1`) : jest complet **991 réussis, 80 sautés, 0 échec** ; copies comparées aux sources (`codes.spec`,
+  voisins `9d29c9e` et `contrats-ia-v14`) 18/18 ; lint 0, typecheck 0 ; plateforme typecheck 0, 990/991 puis le test corrigé 28/28.
 - **Reste (passe Docker, au tour de B)** : rebase sur `dev` après #37 et 1272 ; étage `verification` (= la CI, suites Kafka) ;
   `docker compose up` des deux profils sain (câblage de `ModuleSanteDossier`) ; `test/mongo`, `test/pile` (avec `IA_JWKS_URI`,
   `IA_AUTH_ISSUER`) ; fusion de #38, fermeture de #19 ; docs (statut `done`, tracker, journal de B « Lot 10 » n° 17, file du poste 2).
