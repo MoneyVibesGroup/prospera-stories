@@ -2805,9 +2805,6 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Questions à l'utilisateur ou au PO
-- **Q-D-71 (2026-12-22, FE-174) — défaut appliqué, à confirmer par le PO** : un collaborateur sans taux bloque la facture au
-  temps de la mission (422 `TAUX_MANQUANT`, dit en une phrase qui le nomme, avec « Régler les taux » vers le Catalogue) ;
-  l'autre choix serait de facturer sans ses heures, en le disant. Fiche `frontend-stories/FE-174.md` (D-174-3).
 - **Q-1207-1 → Q-1207-3 (2026-12-19, STORY-1207, poste 2) — défauts retenus, à confirmer par le PO** : Q-1207-1 `ia.proposition.decidee@1` non consommé par `document-service` en v1 ;
   Q-1207-2 le texte lu par l'OCR n'est pas envoyé à l'IA (images seules) ; Q-1207-3 pas de lecture automatique à l'échec (le worker n'a pas de jeton d'utilisateur ; un jeton de service d'instance serait une décision de sécurité). Fiche `stories/STORY-1207.md`.
 - **Q-D-69 (2026-12-17, FE-172) — tranché PO (Fable, 17/12), défaut confirmé** : un emprunt renégocié ne se modifie pas à l'écran (le `PATCH`
