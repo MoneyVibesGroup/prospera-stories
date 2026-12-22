@@ -282,7 +282,11 @@ export const MANIFESTE_COMPTABILITE = {
   // 0.30.0 (2026-12-22, demande « au » de A, FE-167, B) : ce qui manque au dossier — une route de lecture (les écritures
   // sans pièce, les versements non attribués au compte d'attente et les factures illisibles d'un mois). Aucun droit neuf,
   // aucun fait neuf.
-  version: '0.30.0',
+  // 0.31.0 (2026-12-22, demande FE-161 de A, B) : la piste des travaux d'inventaire — une route de lecture (déclarations
+  // des étapes, versions du barème, procédures, créances perdues, registre des risques, revues des provisions) ; le calcul
+  // des dépréciations sert en plus les créances ouvertes de chaque client et la déclaration de sa procédure (additif).
+  // Aucun droit neuf, aucun fait neuf.
+  version: '0.31.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -448,6 +452,7 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/imputations-proposees', // STORY-1279 : les propositions d'imputation
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/lettrages-proposes', // STORY-1280 : les propositions de lettrage
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/periodes/{periode}/manques', // demande « au » : ce qui manque au dossier
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/travaux-inventaire/piste', // FE-161 : la piste des travaux d'inventaire
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
