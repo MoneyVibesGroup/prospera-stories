@@ -664,12 +664,15 @@ reserved_ranges:
       règlement (1296 rendue au groupe C). 13 mutations rouges. Reste au poste 1 : docker compose up, banc MongoDB
       réel, suites Kafka et de câblage, rebase. Fiche : stories/STORY-1295.md.
   - range: "STORY-1296"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-210, FR-90 → FR-92, FR-99) — l'ordre de règlement né de l'accord : stable, immuable une fois libéré, plusieurs par dossier, rejet par la comptabilité ; prospera-sinistres-service (et prospera-paiement-service si le registre l'exige)"
     source_doc: "prospera-stories/stories/STORY-1296.md"
     reserved_on: "2026-12-19"
     note: >-
-      🖥 Codée sans Docker sur le poste 1 (ordre de l'utilisateur du 22/12), à intégrer sous Docker. Fiche écrite le
+      🖥 **code** (22/12) : sinistres PR #40 (`MNV-1296`, tête `d827081`, base `MNV-1295`), non fusionnée, codée sans
+      Docker sur le poste 1, à intégrer sous Docker (après #34 → #39). Ordre de règlement né de l'accord (14), identité
+      et empreinte, libération 24 h, suspension, rejet (19), vue `reglements`, quatre faits ; 22 mutations rouges,
+      2 équivalentes. → D : le côté paiement (consommateurs, registre par ordreId). Fiche écrite le
       2026-12-22 avant le code : stories/STORY-1296.md (branche MNV-1296, base MNV-1295, empilée sur #34 → #39).
       Avant : ↩ rendue au groupe C par l'utilisateur le 2026-12-20 (elle touche au paiement).
   - range: "STORY-1297"
