@@ -494,13 +494,11 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
-- **→ D (document) (2026-12-22, FE-164, sans Docker)** — **ouverte**. Une feuille de travail (`PUT …/feuilles/{cycle}/elements`,
-  élément `PIECE_GED` qui exige `{pieceId, version}`) et une tâche du programme dont la preuve attendue est `PIECE_GED`
-  (`PUT …/programme/{code}`) demandent une pièce des archives du client avec sa version, mais l'écran ne peut pas en
-  choisir une : aucune route servie ne liste les pièces d'un dossier avec leur version courante. Demande : lister les
-  pièces GED d'un dossier (`id`, nom, version courante, date), filtrables par nom, lisibles par un membre affecté au
-  dossier. En attendant, FE-164 dit en phrase que la pièce se joint depuis les archives du client et n'est pas encore
-  possible d'ici ; la tâche reste « Sans objet » possible, et la feuille se justifie par un tableau.
+- **→ D (document) (2026-12-22, FE-164)** — **retirée le 22/12, sans rien demander à D**. Elle disait qu'aucune route ne
+  liste les pièces d'un dossier avec leur version : c'était faux. `GET /api/v1/ged/cabinet/recherche` (STORY-1122,
+  `origin/dev` `b97c613`) prend `dossierId` et `q`, rend `pieceId` et la version courante, et ne rend jamais une pièce
+  détruite ou retirée. FE-164 a maintenant son sélecteur de pièces, pour les feuilles et pour les travaux dont la preuve
+  est une pièce (arbitré par Fable le 22/12, par délégation de l'utilisateur).
 
 - **→ C (balance-service, revue analytique, STORY-1159) (2026-12-22, FE-164, sans Docker)** — **ouverte, non
   bloquante**. Le prototype propose une explication pour chaque compte signalé (« Garder les N explications
