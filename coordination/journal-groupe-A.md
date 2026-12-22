@@ -494,6 +494,26 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ B (BFF `prospera-admin-panel-service`, réglage commun), copie D (2026-12-22, FE-168, arbitré par Fable le 22/12)** —
+  **ouverte**. L'espace du dirigeant est une page web du front cabinet (`/espace`) qui appelle
+  `/api/v1/espace-client/…` du BFF depuis le navigateur (jeton client en `Authorization`). Ajouter l'origine **exacte**
+  du front à `CORS_ALLOWED_ORIGINS` du BFF (dev : `http://localhost:3100` ; recette et déploiements : l'origine du front),
+  sans joker, partout où la variable est posée (`.env.example`, composes de dev et de recette). Le code CORS
+  (`configurerCors`, STORY-173) suffit : rien à coder. Le BFF garde la vérification de l'audience côté serveur.
+
+- **→ D (2026-12-22, FE-168, amendement P1, écart (2) de la fiche) : le nom, le logo et la couleur du cabinet dans
+  l'API de l'espace client** — **ouverte**. La barre de l'espace du dirigeant porte le logo du cabinet (ses initiales
+  sans logo), son nom et sa couleur ; les gros boutons, les liens et les onglets prennent cette couleur, et « Prospera »
+  n'y figure pas (AC-P1-1, AC-P1-2 : couleur et logo viennent de l'organisation du cabinet, jamais écrits dans le front).
+  Les données existent dans `auth-service` (STORY-129 : `name`, `logoUrl` présignée, `brandColor` de
+  `OrganizationResponseDto`), mais le jeton du client (audience `espace-client`) ne les atteint par aucune route :
+  les quatorze opérations de `/api/v1/espace-client/…` (BFF, STORY-1179, `origin/dev` `7a9b3c0`) n'en rendent rien
+  (`projection-dossier.ts` ne recopie que la raison sociale, le sigle, le NIF, le RCCM, le pays, le statut et
+  l'adresse de l'entreprise). A n'invente pas de contrat : au titulaire du dossier `espace-client` de choisir la route
+  et la forme (par exemple le cabinet du dossier dans `GET /espace-client/dossiers/{id}`, ou une lecture à part), avec
+  le logo en URL de lecture comme dans `auth`, la couleur `#RRGGBB` facultative, et rien d'autre du cabinet. En
+  attendant, l'écran de FE-168 montre la barre aux initiales et à la couleur par défaut de l'application.
+
 - **→ B (auth), copie D (auteur de STORY-1174) (2026-12-22, FE-167, points 1, 10 et 12, arbitré par Fable le 22/12, par délégation de l'utilisateur)** — **ouverte**.
   1. **Prioritaire** : `GET /organizations/me/acces-client` ouvert au collaborateur, sur les dossiers de sa portée.
   2. Puis `POST /organizations/me/acces-client` et `POST …/{id}/renvoi` ouverts au collaborateur ; `DELETE …/{id}`
@@ -698,6 +718,31 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   évolue (l. 729-757, source `pack:…`), que la liste ne citait pas. **Close** : 917 fusionnée (recette #22),
   recettes depuis `dev` 87/87.
 - **← B (2026-11-16) : `/moi/droits` servi pour A-919** — **close** : STORY-919 fusionnée (fiscal #51).
+
+## ⚠ Communs
+
+- **DÉCIDÉ (2026-12-22, FE-168, écart 2 de la fiche, arbitré par Fable le 22/12, par délégation de l'utilisateur) — l'app
+  de la PME, → D pour FE-176 et FE-177** (réponse à la demande de D, « ⚠ Communs » de son journal, 22/12).
+  - **Forme** : une page web pensée pour le téléphone (pas d'application installée, pas de service worker ni de hors-ligne
+    au lot 9 ; la photo passe par `<input type="file" accept="image/*" capture>`).
+  - **Dépôt** : `prospera-frontend-expert-comptable`. **Chemins** : routes sous le seul préfixe `/espace`
+    (`src/app/(espace-client)/espace/…`, layout propre, sans la coque du cabinet) ; écrans dans
+    `src/features/espace-client/` (A) ; client d'API dédié vers le BFF `/api/v1/espace-client`, base lue d'une variable
+    d'environnement (`NEXT_PUBLIC_ESPACE_CLIENT_URL`).
+  - **Frontière** : `features/espace-client` et `features/ventes` n'importent rien de la coque ni des features du cabinet,
+    seulement les composants UI partagés (`src/components/ui`) et le client d'API de l'espace ; une règle de lint le
+    vérifie. L'aperçu de FE-167 importe ces composants, jamais l'inverse, et ne reçoit jamais de jeton client.
+  - **Session** : cookie propre au client (nom distinct, HttpOnly, Secure, SameSite, `Path=/espace`), jamais de
+    localStorage ; le middleware refuse un jeton client hors de `/espace` et un jeton du cabinet dans `/espace` (test
+    bloquant du gate). Après `/auth/accept-invitation`, un compte d'audience `espace-client` va à `/espace`.
+  - **« Mes ventes » (place de D)** : un onglet de la barre du téléphone, **après « Mes pièces » et « Messages », avant
+    « Rappels »** (ordre du prototype). A déclare l'onglet dans la barre (`src/features/espace-client/`) et rend le composant
+    de D `src/features/ventes/espace/mes-ventes.tsx` (stub de A qui rend une place vide, fichier à D), qui reçoit
+    `{ session, dossier }` : la session du client (jeton en mémoire, client d'API de l'espace) et le dossier de la PME
+    ouvert (`EspaceClientDossierDto` du BFF). La pastille de l'onglet vient d'une fonction exportée du même fichier
+    (`pastilleMesVentes`, 0 par défaut). D écrit dans `src/features/ventes/` sans toucher au reste ; la barre d'onglets,
+    le layout et les routes `/espace` restent à A (D-L8-1). Les chemins définitifs sont confirmés à l'ouverture de la PR
+    front de FE-168 ; D est prévenu à sa fusion.
 
 ## ⚠ Contrats
 
