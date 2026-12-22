@@ -479,6 +479,13 @@ export const MANIFESTE_COMPTABILITE = {
       'cabinet/impact-mesure@1', // STORY-1253 : l'impact d'une mesure sur le portefeuille, courrier prêt à relire
       'dossier/sante@1', // STORY-1273 : le score de santé du dossier client, note expliquée (portée `DOSSIER`, écran FE-182)
     ],
-    finalites: ['imputation', 'lettrage', 'lecture-pieces', 'tresorerie-13-semaines', 'impact-mesure', 'sante-dossier'],
+    finalites: [
+      'imputation',
+      'lettrage',
+      'lecture-pieces',
+      'tresorerie-13-semaines',
+      'impact-mesure',
+      'sante-dossier',
+    ],
   },
 } as const;
