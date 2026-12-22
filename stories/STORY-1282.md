@@ -141,6 +141,10 @@ restent **→ B** / poste 1. **Données** : collections `automatisations_regles`
   arbitrage` et tenues par le module qui prend la décision humaine et émet les faits (FE-192 : le geste « accepter /
   écarter » ne vise plus `ia-service`) ; ce service borne la file (500 en attente, 30 jours) et lit le signal des 90 %.
 
+- **D-1282-12 — Hors `EN_SERVICE`, rien ne se déclenche ni ne s'écrit** (abonnement expiré), et une autorité remontée ne
+  réactive pas un mandat suspendu : la règle reste « à valider » jusqu'à une nouvelle délivrance (D-1281-21 et 22 ; décisions
+  prises par délégation du PO, sous-agent Fable, 22/12).
+
 ## Questions au PO (avec leur défaut)
 
 - **Q-1282-1** : un élément non décidé expire-t-il à 30 jours (FE-192) ? Défaut : oui.

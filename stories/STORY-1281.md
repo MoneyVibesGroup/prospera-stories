@@ -3,6 +3,8 @@
 Status: code (2026-12-17) — **poste 2** (règle §1.11) ; lot 9 de D, n° 11 (`coordination/PLAN-LOT-9-2026-12-08.md`
 §4.1, §6.1, §6.2 ligne 11 ; identifiant réservé par le plan). Marquée `code` (PR non fusionnée, base `dev`) et
 intégrée par le poste 1.
+**22/12** : ia **#41** remplace #16 (fermée), intégrée sans Docker par D ; elle attend le tour Docker et les droits de B
+(voir « Arbitrages du 22/12 » et « Intégration (poste 1, 22/12) »).
 
 **Épic :** EPIC-254 (agents sous mandat et automatisations par règles) · FR-134 (catalogue de types d'action ; seule une
 action non engageante et réversible est autonome), FR-135 (mandat borné, plafond cumulé réservé puis confirmé), FR-136
@@ -71,8 +73,8 @@ seulement, `@ModuleDeLaRoute('automatisations')`, OpenAPI typée, `Refus` nommé
 **Données** : collections `agents_mandats`, `agents_executions`, `agents_interrupteur`, `agents_autorites`,
 `agents_evenements` (ajout seul) ; mémoire quand le service est monté sans infrastructure.
 **Droits neufs (→ B, auth, `automatisations`)** : `automatisations:mandat:consulter`, `:mandat:delivrer`,
-`:mandat:revoquer`, `:interrupteur:basculer`, `:autorite:fixer`, `:execution:demander`, `:portee:portefeuille`
-(ajouts au manifeste, au catalogue de permissions du tenant et aux rôles `CAB_ASSOCIE` / `CAB_COLLABORATEUR`).
+`:mandat:revoquer`, `:interrupteur:basculer`, `:autorite:fixer`, `:execution:demander`, `:execution:annuler`,
+`:portee:portefeuille`, huit au total (ajouts au manifeste, au catalogue de permissions du tenant et aux rôles `CAB_ASSOCIE` / `CAB_COLLABORATEUR`).
 
 ## Ce qui doit être vrai à la fin
 
@@ -150,12 +152,12 @@ seulement, `@ModuleDeLaRoute('automatisations')`, OpenAPI typée, `Refus` nommé
 - **D-1281-9 — Annuler** = demander la compensation (délettrer, retirer du brouillard) : statut `ANNULEE` (par qui,
   quand, pourquoi), réservation libérée, ligne d'origine gardée ; refusé pour un type non réversible
   (`TRANSITION_REFUSEE`) et pour une exécution déjà annulée ou refusée.
-- **D-1281-10 — Un seul compteur** (AD-45) : la consommation d'un mandat est tenue ici, par `(mandat, mois)`, et nulle
-  part ailleurs.
+- **D-1281-10 — Un seul compteur** (AD-45, dérogation du 22/12 : D-1281-15) : la consommation d'un mandat est tenue ici,
+  par `(mandat, mois)`, et nulle part ailleurs.
 - **D-1281-11 — Portée d'un collaborateur par un port** (`PorteeDesDossiers`) : `automatisations:portee:portefeuille`
   lit tout le cabinet ; sinon la portée vient du port, dont l'adaptateur par défaut est **vide** (fermé) : `ia` détient
   les affectations de dossiers mais ne les exporte pas par `public.ts` (**→ B**, une ligne ; branchement par 1282 ou
-  le poste 1).
+  le poste 1). **Fait le 22/12 dans #41** : export `AFFECTATIONS` accordé par B, port branché (D-1281-23).
 - **D-1281-12 — L'auteur** : `userId` du jeton signé est l'identité de référence ; `auteurNom` (« Prénom Nom », 1 à 120
   signes) vient du corps, fourni par le BFF, **pour l'affichage seulement** (le jeton ne porte pas de nom, Q-1281-1).
   Chaque acte garde les deux ; jamais l'un sans l'autre.
@@ -167,7 +169,34 @@ seulement, `@ModuleDeLaRoute('automatisations')`, OpenAPI typée, `Refus` nommé
   défaut** ; fixée par `automatisations:autorite:fixer` (le titulaire). Délivrer exige `Σ plafondPeriode(actifs de
   celui qui délivre) + nouveau ≤ autorité`. Une baisse suspend, du plus récent au plus ancien, les mandats en excédent
   (`SUSPENDU_AUTORITE`, aucune exécution seule) et rend leurs identifiants dans la réponse pour la notification (le
-  fait de notification est hors story, **→ B**).
+  fait de notification est hors story, **→ B**). « Le titulaire » est le dirigeant du cabinet (D-1281-17).
+
+### Arbitrages du 22/12
+
+Décisions prises par délégation du PO (sous-agent Fable, 22/12).
+
+- **D-1281-15 — Compteur, `Execution` et file restent dans `automatisations/agents` pour la 1.0** : dérogation datée à
+  AD-45 (note dans la spine), parce qu'`assistant` n'est qu'une coque. Un seul écrivain du compteur : `AgentsService`.
+- **D-1281-16 — Une demande encore `DEMANDEE` lors d'une coupure ou d'une révocation n'est jamais exécutée.** L'exécutant
+  relit `AgentsService.empechement` juste avant d'écrire ; s'il y a un empêchement, la demande passe `REFUSEE`, entre en
+  file et sa réservation est libérée. C'est une obligation du port `ExecuteurDAction` ; son test de contrat s'écrit avec
+  le premier exécutant.
+- **D-1281-17 — `automatisations:autorite:fixer` : le dirigeant l'a, aucun autre associé ne l'a par défaut.** La ligne
+  « associé : tous » des demandes contredisait D-1281-14 ; elle est corrigée. Le mécanisme est choisi par la story de B.
+- **D-1281-18 — Durée maximale d'un mandat : douze mois**, confirmée ; le paramètre `ia.mandat.duree_max_jours` vaut 365
+  pour le cabinet, 90 reste le défaut du socle (AD-29).
+- **D-1281-19 — Une clé d'idempotence n'engage qu'une action.** Même `cleIdempotence` et même demande : l'exécution
+  d'origine est rendue. Même clé, mais type, dossier, objet, montant ou demandeur différent : `DEMANDE_INVALIDE`, y compris
+  quand les deux demandes arrivent ensemble. Codé dans #41.
+- **D-1281-20 — Montant d'au moins 1 F pour un type délégable** (0 échapperait aux plafonds : `DEMANDE_INVALIDE`) ; 0 reste
+  permis pour un type non délégable, qui n'est que proposé. Codé dans #41. **L'exécutant vérifie le montant réel** et rend
+  un échec s'il dépasse le montant réservé ; le montant réel est à porter dans le résultat (story de l'exécutant).
+- **D-1281-21 — Abonnement expiré** : rien ne se déclenche ni ne s'écrit hors `EN_SERVICE` (à coder avec 1282), mais
+  **couper et révoquer restent possibles** (demande à B, acceptée).
+- **D-1281-22 — Une autorité remontée ne réactive pas un mandat suspendu** : on le redélivre. FE-192 le dit à l'écran.
+- **D-1281-23 — Portée d'un collaborateur branchée** sur les affectations d'`ia` (export `AFFECTATIONS`, accord de B du
+  22/12, cet export seul) : il lit les exécutions de ses dossiers, jamais celles des autres ; des affectations illisibles
+  sont un refus, jamais une liste vide.
 
 ## Questions au PO (avec leur défaut)
 
@@ -183,12 +212,16 @@ seulement, `@ModuleDeLaRoute('automatisations')`, OpenAPI typée, `Refus` nommé
 
 ## Demandes
 
-- **→ B (auth, `automatisations`)** : les sept droits ci-dessus, au manifeste (`droits`), au catalogue de permissions
-  du tenant et aux rôles du cabinet (associé : tous ; collaborateur : `mandat:consulter` seul) ; un claim `name`
-  (Q-1281-1).
+- **→ B (auth, `automatisations`)** : les huit droits ci-dessus, au manifeste (`droits`), au catalogue de permissions
+  du tenant et aux rôles du cabinet (associé : tous **sauf `autorite:fixer`**, que le dirigeant a et qu'aucun autre associé
+  n'a par défaut ; collaborateur : `mandat:consulter` seul), et dans le jeton ; un claim `name` (Q-1281-1).
+  **Réponse de B du 22/12** : B prend les huit droits, la borne du jeton (`MAX_PERMS_PAR_JETON`, 54 → 62 d'après notre
+  compte) et l'ouverture de « couper » et « révoquer » en `LECTURE_SEULE` (ces deux gestes seulement, avant le premier
+  exécutant). Ils passent après FE-166, PR à venir. **#41 ne se fusionne pas avant les droits.**
 - **→ B (contrats)** : `codes-ia.json` v6 (`AUTORITE_INSUFFISANTE`, `MODE_NON_PERMIS_CABINET`, `GRAMMAIRE_FERMEE`) ;
   référentiel des types d'action (`prospera-plateforme`) ; faits `ia.execution.demandee@1`, `ia.execution.terminee@1`,
-  `action.executee@1`, `action.annulee@1` ; `public.ts` d'`ia` : exporter la portée des dossiers (D-1281-11).
+  `action.executee@1`, `action.annulee@1` ; `public.ts` d'`ia` : exporter la portée des dossiers (D-1281-11 ;
+  ✅ accordé le 22/12, dans #41).
 - **→ poste 1** : l'exécutant `assistant` (consommer la demande, publier le résultat) ; les suites de pile.
 
 ## Rempart : R7
@@ -217,7 +250,8 @@ l'engagement fait rougir un test.
   (accepter, écarter), la borne 25 / 100, l'expiration à 30 jours ; ne pas dupliquer le journal des exécutions.
 - Les motifs sont l'énumération fermée de D-1281-7 ; les types, le catalogue de D-1281-1 ; un type neuf se déclare
   dans `types-action.ts` (la dérivation de l'engagement le range).
-- La portée par dossiers est un port (D-1281-11) à brancher une fois ; la notification (mandat expiré, autorité
+- La portée par dossiers est un port (D-1281-11), **branché dans #41** : `PorteeVide` n'existe plus. L'organisation lue
+  dans la route se met en minuscules avant tout usage (la garde compare sans la casse) ; la notification (mandat expiré, autorité
   abaissée) n'est pas émise ici.
 - L'exécutant n'existe pas encore : une demande reste `DEMANDEE` (plafond réservé) ; ne pas la compter « faite ».
 
@@ -245,7 +279,19 @@ l'engagement fait rougir un test.
 - **Écart de forme à annoncer** : `ROLE_NON_AUTORISE` est rendu `404 INTROUVABLE` par la table des codes (le droit
   absent ne se trahit pas) ; l'écran lit donc un collaborateur sans droit comme « introuvable ».
 
+## Intégration (poste 1, 22/12)
+
+- **PR** : `prospera-ia-service` **#41** (branche `MNV-1281-integ`, base `dev`, tête `e7435a9`, NON fusionnée) ; le commit du
+  poste 2 y est gardé tel quel ; #16 est fermée, sa branche `MNV-1281` reste la base de #18.
+- **Défauts corrigés, tests rouges d'abord** : coupure, révocation ou suspension pendant une demande ; coupure effacée par
+  le premier mandat ; autorité dépassée par deux délivrances simultanées ; plafond compté deux fois ; mandats illisibles ;
+  action faite notée échouée ; écritures hors de la portée du collaborateur ; **organisation écrite en majuscules dans la
+  route : elle avait son propre interrupteur, la coupure se contournait** ; et les gardes D-1281-19, 20 et 23.
+- **Preuves (sans Docker)** : eslint 0, tsc 0, `nest build` ; jest complet 37 suites vertes, 910 tests (3 suites et 111 tests sautés :
+  MongoDB et pile) ; contrat 36/36 ; mutations 27/27 puis 20/20 rouges.
+- **Reste à prouver** : le tour Docker (`test/mongo/agents.mongo.spec.ts`, suite de contrat contre les conteneurs, Kafka).
+
 ## Fusion
 
-La PR de code est **non fusionnée** (poste 2) ; elle s'intègre par le poste 1 après les droits (auth) et le branchement
-de l'exécutant. 1282 part de la branche `MNV-1281`.
+#41 est **non fusionnée** : elle attend son tour Docker et les droits de B (auth). L'exécutant vient après ; sans lui, rien
+ne s'exécute. 1282 (#18) part de la branche `MNV-1281` : à rebaser après la fusion de #41.
