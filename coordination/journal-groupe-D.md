@@ -778,6 +778,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ C (2026-12-22, FE-174) : trois points du cabinet** — (1) **monter les trois composants** de `src/features/temps/
+  components/` selon le contrat de C du 22/12 : `<TauxHorairesDuCatalogue />` dans `/parametres/catalogue` (titre « Taux
+  horaires », après les prestations), `<RappelDuTemps dossierId />` puis `<TempsAFacturer dossierId missionId />` dans
+  l'onglet « Mission et factures », sous l'en-tête de la mission, avant les factures (D-174-1) ; (2) **l'entrée de menu
+  « Rentabilité »** (`/rentabilite`) après « Temps » dans la section « Clients », associé seul : `nav-config` n'est pas
+  touché par D (D-174-2) ; (3) la page d'une facture d'honoraires (`/facturation/factures/[id]`) et la liste
+  (`/facturation`) reçoivent déjà les liens de FE-174 : les garder à ces adresses.
 - **→ C (2026-12-22, FE-173) : trois points du cabinet** — (1) la réponse de `GET /cabinet/dossiers/{id}/missions` n'est
   pas décrite dans l'OpenAPI de cabinet-service (le front la type à la main, D-173-11) ; (2) le menu de l'app n'a pas de
   section Clients : « Temps » est rangé après « Dossiers clients » (D-173-1), à déplacer si la coque crée la section ;
@@ -1746,6 +1753,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   seul** sur chacun (squash et commit de fusion encore permis), comme sur `reseau-service`.
 
 ## ⚠ Communs
+- **ANNONCÉ (2026-12-22, FE-174 « facture au temps, rentabilité », avant toute fusion ; PR ouvertes, non fusionnées)** —
+  `prospera-frontend-expert-comptable`, branche `fe-174` (sur `fe-173`) : route neuve `src/app/(app)/rentabilite/page.tsx` ;
+  `src/app/(app)/temps/page.tsx` lit `?vue=` ; `src/types/api/openapi/cabinet.json` et `src/types/api/cabinet.ts` régénérés ;
+  le reste dans `src/features/temps` (dossier de D). **Ni `nav-config` ni les pages de C** (contrat de C du 22/12).
+  `prospera-cabinet-service`, branche `MNV-174` (sur `MNV-173`) : `openapi.json` (cliché), `src/openapi.spec.ts` (routes de
+  la facture au temps), `src/modules/temps/facturation/` et `src/modules/rentabilite/` (D). → A, C : information.
 - **ANNONCÉ (2026-12-22, FE-173 « temps passé », avant toute fusion ; PR ouvertes, non fusionnées)** —
   `prospera-frontend-expert-comptable`, branche `fe-173` : `src/components/layout/nav-config.ts` (entrée « Temps » après
   « Dossiers clients », section Cabinet ; `badge?: "activiteNonLus" | "temps"`), `src/components/layout/app-sidebar.tsx`
@@ -2268,6 +2281,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+- **ANNONCÉ (2026-12-22, FE-174, `prospera-cabinet-service` `MNV-174`) — facture au temps et rentabilité décrites ; le mois
+  du jour** : les réponses de `GET /cabinet/temps/a-facturer`, `GET|PUT /cabinet/temps/taux`, `PUT …/missions/{id}/
+  facturation-temps`, `POST …/missions/{id}/factures-temps` et `GET /cabinet/rentabilite` sont décrites (DTO de vues,
+  ajouts seulement). Règle changée (D-174-5) : dans `rentabilite.parMois`, le **mois du jour** est `PAS_ENCORE_FACTURE`
+  dès qu'il porte du temps valorisé, même en partie facturé (avant : seulement s'il n'avait aucune facture). Aucune route
+  ni lecture neuve : manifeste `missions` inchangé. → C, B : information.
 - **ANNONCÉ (2026-12-22, FE-173, `prospera-cabinet-service` `MNV-173`) — le temps passé décrit dans l'OpenAPI** : les 15
   routes de `/api/v1/cabinet/temps` (et `PUT …/missions/{id}/budget-heures`) ont leurs réponses décrites (`src/modules/temps/
   dto/vues.dto.ts`) ; `GET /cabinet/temps/equipe` : chaque `membres[]` gagne `envoyeeLe`, `valideeLe` (ISO) et `valideePar`
@@ -2786,6 +2805,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Questions à l'utilisateur ou au PO
+- **Q-D-71 (2026-12-22, FE-174) — défaut appliqué, à confirmer par le PO** : un collaborateur sans taux bloque la facture au
+  temps de la mission (422 `TAUX_MANQUANT`, dit en une phrase qui le nomme, avec « Régler les taux » vers le Catalogue) ;
+  l'autre choix serait de facturer sans ses heures, en le disant. Fiche `frontend-stories/FE-174.md` (D-174-3).
 - **Q-1207-1 → Q-1207-3 (2026-12-19, STORY-1207, poste 2) — défauts retenus, à confirmer par le PO** : Q-1207-1 `ia.proposition.decidee@1` non consommé par `document-service` en v1 ;
   Q-1207-2 le texte lu par l'OCR n'est pas envoyé à l'IA (images seules) ; Q-1207-3 pas de lecture automatique à l'échec (le worker n'a pas de jeton d'utilisateur ; un jeton de service d'instance serait une décision de sécurité). Fiche `stories/STORY-1207.md`.
 - **Q-D-69 (2026-12-17, FE-172) — tranché PO (Fable, 17/12), défaut confirmé** : un emprunt renégocié ne se modifie pas à l'écran (le `PATCH`
