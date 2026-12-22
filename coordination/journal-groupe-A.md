@@ -514,6 +514,27 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   le logo en URL de lecture comme dans `auth`, la couleur `#RRGGBB` facultative, et rien d'autre du cabinet. En
   attendant, l'écran de FE-168 montre la barre aux initiales et à la couleur par défaut de l'application.
 
+- **→ D (2026-12-22, FE-168, points 2 et 8, arbitré par Fable le 22/12, par délégation de l'utilisateur) : deux dettes
+  de l'API de l'espace client** — **ouverte, non prioritaire**.
+  1. **Auteur côté cabinet dans un fil** : servir le **prénom seul** du collaborateur qui écrit (jamais son nom, son
+     e-mail ni son rôle) dans les commentaires de `/api/v1/espace-client/fils/{filId}` ; l'auteur ne porte aujourd'hui
+     que `{ userId, cote }`. En attendant, l'espace écrit « Le cabinet » (le prototype écrit « Awa »).
+  2. **Plusieurs dossiers pour un client** : plus tard, un choix du dossier quand `GET /espace-client/dossiers` en rend
+     plusieurs (forme à proposer par D). En attendant, l'espace ouvre le premier (STORY-1174 : un dossier par client).
+
+- **→ B (auth), copie D (auteur de STORY-1174) (2026-12-22, FE-168, points 4 et 5, arbitré par Fable le 22/12, par
+  délégation de l'utilisateur)** — **ouverte**.
+  1. **Point 4, l'audience dans `EnrolementRequisDto`** : `/auth/accept-invitation` et `/auth/login` rendent
+     `{ enrolementRequis, defi, expireDans }` sans dire si le compte est un client (audience `espace-client`) ou un
+     membre du cabinet. Le front envoie donc tout invité dont le cabinet exige la double authentification vers
+     `/espace/activation`, collaborateur compris, et ne refuse le collaborateur qu'à la fin (« Votre double
+     authentification est activée », ses codes de secours, puis `/login`). Demande : ajouter l'audience (ou un champ
+     `espaceClient: boolean`) à `EnrolementRequisDto`, pour que le collaborateur s'enrôle dans le cabinet.
+  2. **Point 5, le lien de l'e-mail d'invitation d'un `CLIENT_DIRIGEANT`** : il pointe aujourd'hui vers
+     `${APP_PUBLIC_URL}/auth/accept-invitation?token=…` (habillage et marque du cabinet, contraire à AC-P1-1). Il doit
+     pointer vers **`${APP_PUBLIC_URL}/espace/invitation?token=…`**, la page à l'habillage du téléphone livrée par FE-168
+     (même POST `/auth/accept-invitation`). Les invitations des membres du cabinet ne changent pas.
+
 - **→ B (auth), copie D (auteur de STORY-1174) (2026-12-22, FE-167, points 1, 10 et 12, arbitré par Fable le 22/12, par délégation de l'utilisateur)** — **ouverte**.
   1. **Prioritaire** : `GET /organizations/me/acces-client` ouvert au collaborateur, sur les dossiers de sa portée.
   2. Puis `POST /organizations/me/acces-client` et `POST …/{id}/renvoi` ouverts au collaborateur ; `DELETE …/{id}`
@@ -740,7 +761,8 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
     de D `src/features/ventes/espace/mes-ventes.tsx` (stub de A qui rend une place vide, fichier à D), qui reçoit
     `{ session, dossier }` : la session du client (jeton en mémoire, client d'API de l'espace) et le dossier de la PME
     ouvert (`EspaceClientDossierDto` du BFF). La pastille de l'onglet vient d'une fonction exportée du même fichier
-    (`pastilleMesVentes`, 0 par défaut). D écrit dans `src/features/ventes/` sans toucher au reste ; la barre d'onglets,
+    (`pastilleMesVentes`, 0 par défaut). **L'onglet reste masqué tant que ce fichier est le stub** (point 7, arbitré par
+    Fable le 22/12) : `MES_VENTES_OUVERT`, exporté du même fichier, vaut `false` ; D le passe à `true` avec FE-176. D écrit dans `src/features/ventes/` sans toucher au reste ; la barre d'onglets,
     le layout et les routes `/espace` restent à A (D-L8-1). Les chemins définitifs sont confirmés à l'ouverture de la PR
     front de FE-168 ; D est prévenu à sa fusion.
 
