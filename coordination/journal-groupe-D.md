@@ -28,6 +28,7 @@
 - 🖥 **STORY-1282 — **code** (17/12) : ia PR #18 (base MNV-1281, empilée sur #16, non fusionnée, tête ef6239f), à intégrer par le poste 1** : automatisations par règles planifiées, file d'arbitrage bornée, journal (EPIC-254), `prospera-ia-service (src/modules/automatisations/regles)`. Prouvé : eslint, tsc, build, balayage 0 faute, jest 479 verts, mutations 20/20. La décision d'un élément passe par le fait `ia.proposition.decidee@1` (aucune route, D-1282-11). **Reste à prouver sur le poste 1** : `docker compose up`, `test/mongo/regles.mongo.spec.ts`, balayage sur Redis, consommateur sur Kafka, suites de pile ; **→ B** : capacité `cabinet/arbitrage@1` au catalogue (1248) ; **→ D (FE-192)** : « accepter / écarter » par le module qui émet le fait ; exécutant de décision et portée des dossiers. À rebaser sur `dev` après la fusion de #16.
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 **STORY-1281 — **code** (17/12) : ia PR #16 (base dev, non fusionnée, tête a8426e3), à intégrer par le poste 1** : agents sous mandat : types d'action, mandat borné, plafond, interrupteur (EPIC-254), `prospera-ia-service (src/modules/automatisations/agents)`. Prouvé : eslint, tsc, build, balayage, jest 434 verts, mutations 22/22. **Reste à prouver sur le poste 1** : `docker compose up`, `test/mongo/agents.mongo.spec.ts`, suites de pile ; droits auth (→ B : sept droits `automatisations:*`) ; exécutant `assistant` et faits `ia.execution.*` ; portée des dossiers par `public.ts` d'`ia`. STORY-1282 part de la branche `MNV-1281`.
+  **22/12, intégration par D sans Docker** : ia **#41** (`MNV-1281-integ`, tête `e7435a9`, base dev, NON fusionnée) remplace #16, fermée. Défauts corrigés et arbitrages appliqués (D-1281-15 → 23, décisions prises par délégation du PO, sous-agent Fable, 22/12) : fiche, « Arbitrages du 22/12 » et « Intégration ». Prouvé : eslint, tsc, build, jest 910 verts (111 sautés, MongoDB et pile), contrat 36/36, mutations 27/27 puis 20/20. **Reste** : tour Docker, puis droits de B ; pas de fusion avant.
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Elle
   reviendra marquée `code` (PR non fusionnée) pour intégration ici. Suivi : `coordination/journal-poste-2.md`.
 ### Lot 9 (lancé par l'utilisateur le 2026-12-16) — `PLAN-LOT-9-2026-12-08.md` §6
@@ -777,6 +778,17 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     - **Recettes** : `scripts/recette/1068` → `1071` (piles `grp-d`, pilotes Python, mutations).
 
 ## Demandes aux autres groupes
+
+- **→ B (2026-12-22, STORY-1281, ia #41) — quatre points, tous acceptés par B le 22/12** :
+  (1) **huit droits** dans auth, au manifeste et dans le jeton : `automatisations:mandat:consulter`, `:mandat:delivrer`,
+  `:mandat:revoquer`, `:interrupteur:basculer`, `:autorite:fixer`, `:execution:demander`, `:execution:annuler`,
+  `:portee:portefeuille` ; collaborateur : `mandat:consulter` seul ; `autorite:fixer` : le dirigeant l'a, aucun autre associé
+  ne l'a par défaut, mécanisme choisi par la story de B ;
+  (2) la **borne du jeton** (`MAX_PERMS_PAR_JETON`, 54 → 62 d'après notre compte) ;
+  (3) **« couper » et « révoquer » ouverts en `LECTURE_SEULE`**, ces deux gestes seulement, avant le premier exécutant ;
+  (4) l'export **`AFFECTATIONS`** dans `modules/ia/public.ts` : ✅ fait dans #41, cet export seul.
+  Les points 1 à 3 passent après FE-166, PR de B à venir. **Bloquant pour la fusion de #41** (point 1). Remplace, pour les
+  droits et la portée, la demande du 17/12 ci-dessous ; claim `name`, codes v6, référentiel et faits restent ouverts.
 
 - **→ D (2026-12-20, STORY-1309, poste 2) : FR-108, la route de disponibilité de `commande`** — trois états seulement (`DISPONIBLE`, `LIMITE`, `RUPTURE`), jamais un nombre de stock, calculés sur l'entrepôt source du Tiers, « non installé » sans `stock` ; elle lira `stock.disponible.changed@1`. Rien à coder tant que `stock` n'existe pas (aucun dépôt, aucune route) ; à écrire avec lui, avec un test de non-fuite sur les clés de la réponse. — ouverte
 - **→ C (2026-12-19, vu aux captures de FE-170, hors FE-170) : coque à 360 px** — sur une page dossier, l'en-tête
@@ -2315,6 +2327,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   infrastructure). **→ B** : sept droits `automatisations:*` (manifeste, auth), claim `name`, codes v6, référentiel des
   types d'action, faits `ia.execution.*` et `action.*`, export de la portée des dossiers par `public.ts`. **→ A** :
   client généré (FE-192, lot 10) à régénérer depuis `openapi.json` de la PR.
+  **Précisé le 22/12 (ia #41)** : `POST executions` rend `DEMANDE_INVALIDE` pour une `cleIdempotence` déjà employée pour une
+  autre action et pour un montant 0 sur un type délégable ; `GET executions` d'un collaborateur rend celles de ses dossiers.
+  Aucune route ni aucun champ de moins.
 
 - **ANNONCÉ (2026-12-17, STORY-1282, poste 2, avant le code, lot 10) — les automatisations par règles planifiées** (fiche
   `stories/STORY-1282.md`, « Contrat annoncé », D-1282-1 → 11 ; **corrigé le 17/12 : plus de route de décision**) :
