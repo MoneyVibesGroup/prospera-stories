@@ -279,7 +279,10 @@ export const MANIFESTE_COMPTABILITE = {
   // 0.29.0 (2026-12-22, STORY-1273, B) : la clause C11 du score de santé du dossier client — `dossier/sante@1` (FE-182, cabinet
   // seulement, portée `DOSSIER`), finalité `sante-dossier`. Une note expliquée à variables fermées, jamais bloquante, jamais
   // opposable. Aucune route neuve, aucun droit neuf, aucun fait neuf.
-  version: '0.29.0',
+  // 0.30.0 (2026-12-22, demande « au » de A, FE-167, B) : ce qui manque au dossier — une route de lecture (les écritures
+  // sans pièce, les versements non attribués au compte d'attente et les factures illisibles d'un mois). Aucun droit neuf,
+  // aucun fait neuf.
+  version: '0.30.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -444,6 +447,7 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes/{modeleId}', // STORY-1206 : un modèle et ses propositions
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/imputations-proposees', // STORY-1279 : les propositions d'imputation
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/lettrages-proposes', // STORY-1280 : les propositions de lettrage
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/periodes/{periode}/manques', // demande « au » : ce qui manque au dossier
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
