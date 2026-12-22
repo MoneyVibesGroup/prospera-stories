@@ -96,6 +96,7 @@
   FE-118 `anneeExploitation` servie 4 au lieu de 3 par fiscal-service → A ; CORRECTIFS-1 pièce de test absente du
   poste). D-172-12 : le doublon d'un modèle n'est empêché qu'à l'écran (refus côté comptabilité à proposer au lot 10).
   Partie « assistant » au lot 10. Suivante : FE-176 et FE-177. Fiche `frontend-stories/FE-172.md`, « Livraison ».
+- **22/12 : ordre réel de D, décision de l'utilisateur** : FE-191 → FE-173 → FE-174 → FE-175 → STORY-1281, puis FE-176 et FE-177 à la fusion de FE-168 (A avance FE-167 et FE-168 après FE-160).
 
 ### Lot 8 (archivé le 16/12) — voir `journal-groupe-D-archives.md`, « Lot 8 (archivé le 16/12) »
 
@@ -1740,6 +1741,17 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   seul** sur chacun (squash et commit de fusion encore permis), comme sur `reseau-service`.
 
 ## ⚠ Communs
+- **ANNONCÉ (2026-12-22, FE-176 et FE-177, → A pour FE-167 et FE-168) — les places que D occupera** — D livrera FE-176 et FE-177
+  dans deux endroits que A construit. (1) Côté cabinet, un bandeau « Facturation de l'entreprise » **en tête de l'onglet « Avec
+  le client »** (FE-167) : offre installée ou non, bouton « Installer » (réservé à l'associé), besoins du client, accès à ses
+  ventes ; FE-177 y ajoute un bloc (relances, écritures proposées). (2) Côté téléphone du dirigeant (FE-168), un **4ᵉ onglet
+  « Mes ventes »**, après « Mes pièces » et « Messages » : devis, proformas, factures (FE-176), puis « Qui me doit de l'argent »,
+  factures qui reviennent, relances (FE-177). Besoin de A, cabinet : un emplacement en tête de l'onglet, qui reçoit le dossier
+  ouvert et les droits du rôle. Besoin de A, téléphone : l'onglet déclaré dans la barre d'onglets, la session et l'organisation
+  de la PME accessibles aux écrans de l'onglet, et le dossier `src/features/ventes` (ou son équivalent dans l'app de la PME) à D.
+  D écrit dans ces deux endroits sans toucher au reste ; menu, layout et barre d'onglets restent à A (D-L8-1). Décision de
+  l'utilisateur du 22/12 : A avance FE-167 puis FE-168 juste après FE-160 ; D fait FE-176 et FE-177 à la fusion de FE-168.
+  **Demande à A** : dire dans « ⚠ Communs » de son journal le dépôt et le chemin retenus pour l'app de la PME.
 - **ANNONCÉ (2026-12-19, FE-172 « récurrentes », avant la fusion de #110)** — `prospera-frontend-expert-comptable`, branche
   `fe-172` : `src/features/atelier/components/atelier-nav.tsx` (onglet « Récurrentes » après « Brouillard »),
   `src/i18n/messages/fr.json` (`atelier.nav.recurrentes`). Ajouts seulement ; le reste dans `src/features/automatisation/
