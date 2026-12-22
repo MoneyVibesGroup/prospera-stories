@@ -4,6 +4,8 @@
 
 ## État
 
+- 🖥 STORY-1297 en cours (sans Docker) : la quittance, le chèque émis (17), remis (20), opposé (21), le chèque non retiré ;
+  branche `MNV-1297` sur `MNV-1296` (#40). Fiche : `stories/STORY-1297.md`.
 - 🖥 STORY-1296 — **code** : sinistres #40, à intégrer sous Docker (`MNV-1296`, tête `d827081`, base `MNV-1295`, après
   #34 → #39). L'ordre de règlement né de l'accord (transition 14), identité `REG-…` et empreinte, libération 24 h,
   suspension, rejet par la comptabilité (19), vue `reglements`, quatre faits (schémas à publier dans la plateforme).
@@ -1108,6 +1110,15 @@ seulement.
   PR empilée sur `MNV-1240` (D-1285-11).
 
 ## ⚠ Contrats
+
+- **2026-12-22, STORY-1297 — la quittance et le chèque (`prospera-sinistres-service`, annoncé avant le code).** Deux faits publiés
+  pour la première fois (déjà au manifeste `sinistres`, aucun changement de manifeste) : `sinistres.quittance.changed@1` (état
+  absolu de la quittance : numéro `QUI-AAAA-NNNNN-RR-TT`, état `PRETE | EDITEE | SIGNEE | REMISE | ANNULEE`, `ordreId`, moyen,
+  banque, numéro et état du chèque) et `sinistres.remise.constatee@1` (ordre, tentative, banque, numéro, montant, auteur,
+  date ; jamais l'identité du retirant). Transitions (route unique, table `2026.2` inchangée) : 17 gagne `cheque`, 20 `remise`,
+  21 `opposition` ; le statut écrit est le statut **dérivé** des règlements (AD-4). Écriture neuve :
+  `POST …/dossiers/{id}/reglements/{ordreId}/quittance` (`ACC`, `GEST`, `CPT` : éditer, signer). La libération d'un ordre
+  électronique exige la quittance signée. → D : `paiement` consomme `sinistres.remise.constatee@1`. Fiche : `stories/STORY-1297.md`.
 
 - **2026-12-22, clause C11 du score de santé du dossier (STORY-1273) — `manifestes/comptabilite.manifest.ts` 0.28.0 → 0.29.0, documentation seule (PR #1707).**
   `ia.capacites` gagne `dossier/sante@1` (le score de santé du dossier client, note expliquée, variables fermées, jamais bloquante ; portée `DOSSIER`, écran FE-182) et `ia.finalites` gagne `sante-dossier` (finalité demandée par B le 22/12, pas `sante` seul). L'en-tête du manifeste énumère la capacité. Aucune route, aucun droit, aucun fait publié neuf. Orthographe vérifiée sur `prospera-plateforme` `origin/dev` `268f9ff` (`contrats/ia/packs/cabinet.pack.json`, pack 2026.8, ligne `BIENTOT`, module `comptabilite`). sha256 : `comptabilite` `956a37b763789befa0290e603b456d4542b9939669386b8a44e03bc05cec9c07`. **→ B** : voir « Demandes aux autres groupes ».

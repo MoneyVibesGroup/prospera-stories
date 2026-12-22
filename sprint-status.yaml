@@ -676,14 +676,14 @@ reserved_ranges:
       2026-12-22 avant le code : stories/STORY-1296.md (branche MNV-1296, base MNV-1295, empilée sur #34 → #39).
       Avant : ↩ rendue au groupe C par l'utilisateur le 2026-12-20 (elle touche au paiement).
   - range: "STORY-1297"
-    status: "RÉSERVÉ"
+    status: "in-progress"
     owner: "Groupe C, assurance (EPIC-210, FR-94, FR-96, FR-97, FR-101) — la quittance signée avant paiement, le chèque remis au guichet, le chèque non retiré ; prospera-sinistres-service (et prospera-paiement-service si le registre l'exige)"
     source_doc: "prospera-stories/stories/STORY-1297.md"
     reserved_on: "2026-12-19"
     note: >-
-      ↩ Rendue au groupe C par l'utilisateur le 2026-12-20 : elle touche au paiement, le poste 2 ne la code pas (lot 6 du
-      poste 2 arrêté après 1295). Plus réservée au poste 2 ; aucune fiche écrite. Le groupe C la prend sur le poste 1,
-      dans l'ordre du dossier, après l'intégration de la pile 1290 → 1295 (sinistres #34 → …).
+      🖥 **in-progress** (22/12) : codée sans Docker sur le poste 1 (ordre de l'utilisateur du 22/12), à intégrer sous
+      Docker. Fiche écrite le 2026-12-22 avant le code : stories/STORY-1297.md (branche MNV-1297, base MNV-1296, empilée
+      sur #34 → #40). Avant : ↩ rendue au groupe C par l'utilisateur le 2026-12-20 (elle touche au paiement).
   - range: "STORY-1298"
     status: "RÉSERVÉ"
     owner: "Groupe C, assurance (EPIC-210, FR-98, FR-100, FR-102, FR-103) — les espèces plafonnées, les contrôles LBC/FT, le paiement sous 72 h, l'export pour la comptabilité ; prospera-sinistres-service (et prospera-paiement-service si le registre l'exige)"
