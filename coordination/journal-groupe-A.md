@@ -494,6 +494,16 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ B, avec C et D (2026-12-22, FE-167, écart 3) : un point de lecture « ce qui manque au dossier »** — **ouverte**.
+  Le geste « Demander les pièces qui manquent » de l'onglet « Avec le client » doit partir d'une liste pré-remplie
+  de ce que le cabinet sait déjà manquer. La maquette rassemble trois sources : les dépenses payées sans pièce
+  (FE-163, comptabilité → B), le versement non attribué de la clôture du mois (FE-160, comptabilité → B) et les
+  factures illisibles (FE-149, `document-service` → D). STORY-1176 (« Hors périmètre ») renvoie ce point à « C et B ».
+  Aucune story ne le porte et A n'invente pas de contrat : au groupe titulaire de choisir le service, la route et la
+  forme (une lecture par dossier, chaque manque avec un libellé lisible par le dirigeant, un montant s'il y en a un,
+  et l'objet d'origine). En attendant, l'écran de FE-167 fait écrire les lignes au cabinet et dit que la liste
+  pré-remplie viendra (`avc-sans-liste`, PR front `[attend Docker]` FE-167).
+
 - **→ A (2026-11-23), remplacée** : la session C recopie elle-même la **0.4.0** (consigne de l'utilisateur). Pour
   mémoire, la demande d'origine : recopier le manifeste `comptabilite` **0.3.0** au catalogue
   (`copies.json`). Source : `manifestes/comptabilite.manifest.ts` (cette PR), identique à l'octet près à
