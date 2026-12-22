@@ -495,7 +495,9 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 ## Demandes aux autres groupes
 
 - **→ B (comptabilité ; module `import-ecritures` écrit par D, STORY-1173) (2026-12-22, FE-169, sans Docker)** —
-  **ouverte ; les points 1 à 3 comptent le plus**, aucun ne bloque l'écran. Contrat relevé sur `dev` `2a94475`.
+  **ouverte**, aucun point ne bloque l'écran. Contrat relevé sur `dev` `2a94475`. Priorités tranchées par Fable le 22/12,
+  par délégation de l'utilisateur. **Avant l'ouverture aux cabinets, dans cet ordre : 1, 2, 10, 9, 6. Plus tard : 3, 4, 5,
+  7, 8, 11.**
   1. **Retirer un import et pouvoir le refaire.** Aucune route ne défait un import. L'écran passe par
      `POST …/actions-en-masse/suppression` (200 écritures par appel), mais l'empreinte reste réservée : après un retrait,
      le même fichier ne s'importe plus jamais. Demande : `DELETE …/imports/ecritures/{importId}` (les brouillards partent,
@@ -512,7 +514,18 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
      qui est validé ou retiré. Demande : le statut de chaque écriture dans la vue de l'import, ou une pagination.
   7. **Le nom du fichier est lu en latin1** (« Ã©critures.csv » : `defParamCharset` de multer) ; l'écran le répare.
   8. **La réponse de `GET …/imports/ecritures/format` n'est pas décrite à l'OpenAPI.**
-  9. **Un import interrompu reste `EN_COURS`** : dire au bout de combien de temps le même fichier peut être redéposé.
+  9. **Un import interrompu reste `EN_COURS`** si le processus meurt : dire au bout de combien de temps le même fichier peut
+     être redéposé, ou défaire l'import au redémarrage. L'écriture est notée dans l'import juste après sa saisie : la
+     dernière peut être au brouillard sans y figurer. En attendant, l'écran propose le retrait après dix minutes, si deux
+     lectures espacées n'ont rien vu bouger.
+  10. **La reconnaissance par pièce** (journal, numéro, date, montant), promise par l'AC-3 de FE-169. Seul le fichier entier
+     est reconnu : un fichier modifié d'une ligne double tout. En attendant, l'écran compare avec les 200 derniers imports de
+     l'exercice et prévient, sans bloquer. Va avec le point 1 : tant qu'il manque, l'écran dit de déposer un fichier modifié.
+  11. **L'export porte l'identifiant de pièce du dossier source** : dans un autre dossier, il est refusé et il faut vider la
+     colonne. Demande : une référence de pièce lisible dans l'export.
+  Constat voisin (document-service, sans priorité donnée) : les documents de la fiche du dossier (statuts, lettre de mission,
+  autre) n'ont pas de `pieceId` et ne peuvent donc justifier aucune écriture. Un grand livre ne se choisit comme pièce de
+  l'import que s'il passe par Factures, où il attend comme une facture à inscrire ; l'écran le dit.
 
 - **→ B (auth-service, STORY-1172) (2026-12-22, FE-166 ; complétée après l'arbitrage de Fable du 22/12, par délégation de
   l'utilisateur)** — **ouverte ; le point 1 est IMPORTANT**, les autres ne bloquent pas l'écran.
