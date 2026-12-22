@@ -920,6 +920,14 @@ reserved_ranges:
       le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite le 19/12 (stories/STORY-1253.md).
       PR de code : prospera-ia-service #23 (`MNV-1253`, base `MNV-1252` = #22, tête 47fda92, NON fusionnée) ; à intégrer par le poste 1 après
       1248 et #22. Le fichier daté des mesures part vide (aucune mesure publiée). Mutations 59/59, jest 482 verts, balayage 52/52.
+  - range: "STORY-1255"
+    status: "in-progress"
+    owner: "Groupe B, lot 10, n° 18 (EPIC-157 et EPIC-260, 5 pts) — finalité « repères sectoriels » au registre des consentements (accord de l'entreprise par dossier, lecture pour FE-183, règle de sortie) ; recette de l'IA du cabinet ; prospera-plateforme (contrats-agent-v1.15), agent-instance, centrale-service, prospera-dossier-service, prospera-apprentissage-service, prospera-recette"
+    source_doc: "prospera-stories/stories/STORY-1255.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      Fiche écrite et contrats annoncés avant le code le 2026-12-22 (« ⚠ Contrats » du journal de B). D-1255-1 → 9.
+      Texte de l'accord PROVISOIRE, à valider par un juriste : aucune valeur ne sort d'ici là. Docker en file (22/12).
   - range: "STORY-1269"
     status: "in-progress"
     owner: "Groupe B, lot 10, n° 13 (EPIC-255, 8 pts) — llama-server sous l'agent : paliers P0, P1, P2 mesurés au démarrage, repli dit à l'écran ; prospera-plateforme (contrats-ia-v14, contrats-agent-v1.14), agent-instance, centrale-service, prospera-ia-service"
