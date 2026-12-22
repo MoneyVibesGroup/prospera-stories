@@ -185,13 +185,15 @@ Partie 2 — sur la suite de 1089 de C (cabinet #10, `dev` `a66b7a9`) ; D-1184-1
   <signataire> : le lien est valable jusqu'au JJ/MM/AAAA » ; envoyée sans lien → « Relancer <signataire> pour la lettre
   signée » (les deux : trois jours après le plus tardif de l'envoi, du dernier lien et de la dernière relance) ; lien
   expiré → « Le lien de <signataire> a expiré : envoyer un nouveau lien » (jour de l'échéance ; phrase de la maquette,
-  22/12, D-175-14) ; annulé → « Envoyer un nouveau lien à <signataire> » (jour de l'annulation) ; signée →
+  22/12, D-175-14) ; annulé → « Le lien de <signataire> a été annulé : envoyer un nouveau lien » (jour de
+  l'annulation ; même décision) ; signée →
   « <signataire> a signé la lettre : ouvrir son dossier client » (jour de la signature). Elle entre aux actions du jour
   comme les autres. La relance d'une proposition ne garde que sa date (`derniereRelanceLe`, `relances` + 1). **Le lien**
   : la vue de la mission de C ne dit pas l'état du lien ; D garde ce que `MissionsService` lui rend à l'envoi et au
   nouveau lien (`lien { depuis, jusquau }`) et la date de son annulation par D (`annuleLe`) ; expiré dès l'échéance.
   Reste nommé : un lien **bloqué** (trois codes faux) se lit encore « actif » ici → C (exposer l'état du dernier lien
-  dans `vueMission`), non bloquante.
+  dans `vueMission`), non bloquante ; ce jour-là, la phrase sera « Le lien de <signataire> est bloqué : envoyer un
+  nouveau lien » (maquette, D-175-14).
 - **D-1184-18** — **Perdu, reprise** : une proposition signée ne se perd plus (409 `LETTRE_SIGNEE`) ; sinon le
   prospect est perdu, son lien gardé noté annulé, puis le lien actif annulé chez C (rien à annuler : journalisé, sans
   refus). La mission ne se supprime pas (une lettre envoyée ne s'efface pas chez C) : **la reprise d'un prospect dont la
