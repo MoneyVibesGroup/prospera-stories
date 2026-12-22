@@ -4,9 +4,10 @@
 
 ## État
 
-- 🖥 STORY-1296 en cours (sans Docker, poste 1, ordre de l'utilisateur du 22/12) : l'ordre de règlement né de l'accord
-  (transition 14), identité `REG-…` et empreinte, libération, suspension, rejet par la comptabilité (19). Branche `MNV-1296`
-  sur `MNV-1295`. Fiche : `stories/STORY-1296.md`.
+- 🖥 STORY-1296 — **code** : sinistres #40, à intégrer sous Docker (`MNV-1296`, tête `d827081`, base `MNV-1295`, après
+  #34 → #39). L'ordre de règlement né de l'accord (transition 14), identité `REG-…` et empreinte, libération 24 h,
+  suspension, rejet par la comptabilité (19), vue `reglements`, quatre faits (schémas à publier dans la plateforme).
+  Suite 89/90 (1 ignorée), 22 mutations rouges. Suivante : 1297 sur `MNV-1296`. Fiche : `stories/STORY-1296.md`.
 - 🏁 **lot 6 du poste 2 terminé** (1290 → 1295 en `code`, pile #34 → #39 à intégrer dans l'ordre ; 1296 → 1299 rendues au groupe C).
 - 🖥 STORY-1295 — **code** : sinistres PR #39 (`MNV-1295`, tête `d1fc92a`, base `MNV-1294`), non fusionnée, à intégrer par le
   poste 1 (après #34 → #38). L'accord enregistré par l'accueil sur la pièce signée (identité, empreinte de l'offre signée,
@@ -515,6 +516,13 @@ seulement.
   l'a fait) et demande à D toute modification, ici.
 
 ## Demandes aux autres groupes
+
+- **→ D (22/12, STORY-1296, amendement `paiement` « règlements de sinistres » du 2026-11-13, après le reste d'EPIC-231) : le côté paiement de l'ordre de règlement**
+  dans `prospera-paiement-service` (rien n'y existe sur `origin/dev` `2de87a2`) : (1) consommateurs de `sinistres.reglement.ordonne@1`, `.libere@1`, `.annule@1`
+  et `sinistres.ordre.suspendu@1` (schémas : `prospera-sinistres-service` #40, `contrat/schemas/`, à publier dans la plateforme) ; (2) registre des règlements
+  sortants tenu par l'`ordreId` de `sinistres` (`ORDRE_MODIFIE_REFUSE` sur une autre empreinte ; états `A_PAYER` → `ANNULE`) ; (3) refus d'exécuter un ordre
+  non libéré, suspendu ou dont `valideJusqua` est passé ; (4) chèque enregistré et opposition ; (5) le fait `paiement.reglement.changed@1` et son schéma ;
+  (6) second contrôle SEP-04 et doublon sur 30 jours. Détail : `stories/STORY-1296.md`, « Ce qui manque côté `paiement` ». — ouverte
 
 - **→ B (22/12, clause C11 de 1273, demande de B) : passer `dossier/sante@1` de BIENTOT à EN_SERVICE** dans `contrats/ia/packs/cabinet.pack.json` (module `comptabilite`), et **recopier le manifeste `comptabilite` 0.29.0** (catalogue, `prospera-ia-service`). **Le manifeste qui fait foi** : `prospera-stories` `main` après la PR #1707 (sha256 `manifestes/comptabilite.manifest.ts` `956a37b763789befa0290e603b456d4542b9939669386b8a44e03bc05cec9c07`). — ouverte
 
