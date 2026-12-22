@@ -9,7 +9,7 @@
 
 - **Ordre (décision de l'utilisateur, 22/12)** : FE-159 → FE-160 → **FE-167 → FE-168** → 161 → 162 → 163 → 164 → 166 → 169 → 183 → 102 → 143 → 151 → 165 → 178 → AP-50 → AP-52 → AP-53 → AP-63 → FE-094 → FE-078, puis FE-181, FE-182, FE-157 (serveur incomplet). FE-167 et FE-168 avancent pour débloquer FE-176 et FE-177 de **D** (bandeau cabinet dans « Avec le client », « Mes ventes » du dirigeant) ; D ne reprend pas FE-168. À la fusion de FE-167 puis de FE-168, A écrit à D le dépôt et le chemin de l'app de la PME et l'endroit de l'onglet « Avec le client ».
 - **Sans Docker en attendant (décision de l'utilisateur, 22/12)** : pendant qu'une story de A intègre, la suivante se prépare sans pile (PR `[attend Docker]` non fusionnée), puis prend place **au bout de la file Docker commune** des groupes. File du 22/12 : A FE-159 → D FE-191 → C bilan #238 → B (at, puis 1272) → A FE-160 → B 1273.
-- 🔄 **FE-159** : intègre sous Docker (comptabilité #71, front #115). 🔄 **FE-160** : se prépare sans Docker.
+- ✅ **FE-159 DONE (22/12)** : comptabilité #71 (dev `2a94475`), front #115 (dev `58ed19f`), docs (cette PR) ; écarts arbitrés par Fable et dettes dans la fiche (« Livraison »). Signalé à D par la session de groupe : le socle lettrage-propose AC-7 de comptabilité est rouge sur dev (outbox partagée, antérieur à #71). 🔄 **FE-160** : se prépare sans Docker.
 
 ### Lot 7 du groupe A (2026-11-25) — FE-150 ✅, FE-158 ✅
 
@@ -901,7 +901,7 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## ⚠ Contrats
 
-- 🟡 **FE-159 (21/12, `prospera-comptabilite-service`, titulaire B) — les écritures nées des flux disent un peu plus à
+- ✅ **FE-159 (21/12, fusionné le 22/12, `prospera-comptabilite-service`, titulaire B) — les écritures nées des flux disent un peu plus à
   l'écran.** Ajouts **facultatifs** aux réponses `EcritureDto` de `GET …/ecritures`, `GET …/ecritures/{id}` et de
   l'imputation ; aucune route, aucun droit, aucun champ d'entrée nouveaux ; un lecteur d'aujourd'hui n'a rien à changer.
   - `lettrageAttendu { reference, mode: TOTAL | PARTIEL, reste? }` (annoncé d'abord `lettragePropose`, renommé le 21/12 avant
@@ -913,7 +913,7 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   - `fait.paie.clotureeLe` : le jour où la paie a été clôturée. Les écritures déjà gardées n'ont ni ce champ ni le rôle.
   - Libellés neufs seulement : « Encaissement … (espèces) », « Frais de l'encaissement … » (la référence n'est plus mise en
     minuscules), « Paie d'octobre 2026 ».
-  - Branche `fe-159-compta`, `prospera-comptabilite-service` #70, à fusionner **après #69** (D, FE-191). Rien à recopier au catalogue (manifeste inchangé).
+  - `prospera-comptabilite-service` **#71** (branche `fe-159-compta-2`, rebasée sur #69 de D), **fusionnée le 22/12 : dev `2a94475`** ; #70 (branche `fe-159-compta`) fermée et remplacée par #71. Rien à recopier au catalogue (manifeste inchangé).
 
 - **2026-12-17 (écarts du lot 9 de A, FE-092 ; recopie de `syscohada-revise@2.7`, feu vert de l'utilisateur du 17/12 ; session A, coordinateur f3)** : `prospera-balance-service` **#218**, branche `a-recopie-2-7`. **balance sert `@2.7` en tête au tag SN, 45 notes** : le paquet de bilan-service #234 (C, dev `ddbe076`) est recopié à l'octet (sha256 `552faefa1e533e4defca616aacbb9d6a21149a6c62db955f001c8842483fb36e`). La note 2 « informations obligatoires » (trame A → D, masse `FISCAL_SYNTHESE`) se place entre la 1 et la 3A ; le reste est celui de `@2.6`. Le pont `SN` sert `['2.7', '2.6', '2.5', '2.4', '2.3', '2.2', '2.1']` : l'habilitation choisit, et un octroi `@2.6` reste servi `@2.6`. Sans route neuve ; `openapi.json` et `MasseNote` inchangés. Suite hors PR : l'octroi de `@2.7` au catalogue (B), relayé par f3. Pour FE-092 (45 notes) : une organisation habilitée `@2.7`.
   - **Fusionné le 18/12** (preuves locales, sans CI GitHub) : balance #218 (dev `f24fbec`, 18/12 ; preuves : référentiel 768/768 sous Node 24, `verification` Docker unit 6874/6874 et e2e 2661/2661, `openapi.json` inchangé).

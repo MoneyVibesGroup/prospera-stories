@@ -37447,7 +37447,8 @@
         var passee = e.statut === 'PASSEE', manque = !passee && !complete(e), clos = passee, c;
         var h = '<article class="ecr-card' + (manque ? ' att' : '') + (passee ? ' passee' : '') + '" data-ecr-card="' + esc(e.id) + '">';
         h += '<div class="ecr-top"><div><div class="t">' + esc(e.libelle) + '</div><small>' + jjmmaa(e.date) + ' · ' + JOURNAL[e.journal] + (e.exercice ? ' · exercice ' + e.exercice : '') + '</small>';
-        h += '<small><button type="button" class="ecr-lien" data-ecr-act="source" data-id="' + esc(e.id) + '">' + esc(e.source.texte) + '</button></small>';
+        /* FE-159, livraison (22/12, Fable) : pas de lien sans cible. Seul le plan d'amortissement a un écran côté cabinet ; la facture, l'encaissement et la paie se disent en texte. */
+        h += '<small>' + (e.source.type === 'plan' ? '<button type="button" class="ecr-lien" data-ecr-act="source" data-id="' + esc(e.id) + '">' + esc(e.source.texte) + '</button>' : esc(e.source.texte)) + '</small>';
         if (e.lettrage) h += '<small>' + (e.lettrage.mode === 'TOTAL' ? 'Réglée en entier : elle sera lettrée avec la facture.' : 'Réglée en partie : elle sera lettrée en partie, il reste ' + fcfa(e.lettrage.reste) + ' à payer.') + '</small>';
         if (e.liee) h += '<small>' + (e.partiel ? 'Avoir partiel : seul son montant est repris sur la facture ' + esc(e.liee) + '.' : 'Annule la facture ' + esc(e.liee) + '.') + '</small>';
         h += '</div><div class="m">' + fcfa(e.total) + '<br>' + (passee ? '<span class="ecr-pill ok">' + IC.ok + ' Passée</span>' : manque ? '<span class="ecr-pill warn">Il manque un compte</span>' : '<span class="ecr-pill info">À passer</span>') + '</div></div>';
@@ -37460,15 +37461,16 @@
             h += '<select data-ecr-cpt="' + esc(cle) + '" aria-label="Compte de la ligne ' + esc(l.lib) + '"><option value="">Choisir le compte…</option>' + choixPour(l.compte, l, e.compta).map(function (k) { return '<option value="' + k + '"' + (k === l.compte ? ' selected' : '') + '>' + esc(libCompte(k)) + '</option>'; }).join('') + '</select>';
             if (nu) h += ' <button type="button" class="btn btn-ghost btn-sm" data-ecr-act="prendre" data-id="' + esc(cle) + '">Prendre ' + esc(libCompte(D0.choixProduit[0])) + '</button>';
           } else {
-            h += '<span class="cpt">' + esc(l.compte) + '</span> ' + esc(D0.plan[l.compte] || '') + (l.modifie ? ' <span class="ecr-pill mute">changé</span>' : '');
+            h += '<span class="cpt">' + esc(l.compte) + '</span> ' + esc(D0.plan[l.compte] || '') + (l.modifie && l.avant !== '471' ? ' <span class="ecr-pill mute">changé</span>' : '');
             if (!clos) h += ' <button type="button" class="ecr-lien" data-ecr-act="changer" data-id="' + esc(cle) + '">Changer</button>';
           }
+          if (!nu && !edit && l.avant === '471') h += '<br><small style="color:var(--muted-fg)">Était au compte d’attente (471).</small>';
           h += '<br><small style="color:var(--muted-fg)">' + esc(l.lib) + (l.aux ? ' · compte client' : '') + '</small></td><td class="n">' + (l.debit ? fr(l.debit) : '') + '</td><td class="n">' + (l.credit ? fr(l.credit) : '') + '</td></tr>';
         });
         h += '<tr class="tot"><td>Total</td><td class="n">' + fr(e.total) + '</td><td class="n">' + fr(e.total) + '</td></tr></tbody></table></details>';
         h += '<div class="ecr-foot">';
         h += '<span class="ecr-pill info">Proposé par Prospera</span>';
-        if (passee) h += '<span class="ecr-pill ok">' + IC.ok + ' Passé par ' + esc(e.validePar) + ' le ' + jjmmaa(e.valideLe) + '</span><span class="grow" style="flex:1"></span><button type="button" class="bro-vers" data-rec-revenir="F159:' + esc(e.id) + '">Faire revenir chaque mois</button>';
+        if (passee) h += '<span class="ecr-pill ok">' + IC.ok + ' Passé par ' + esc(e.validePar) + ' le ' + jjmmaa(e.valideLe) + '</span>';
         else {
           h += '<span class="grow" style="flex:1"></span>';
           h += '<button type="button" class="btn btn-ghost btn-sm" data-ecr-act="une" data-id="' + esc(e.id) + '"' + (!droit() || manque ? ' disabled' : '') + '>Passer celle-ci</button>';
@@ -37478,13 +37480,13 @@
       function rend() {
         if (!S) return;
         pastille();
-        if (!S.ouvert) { root.innerHTML = '<div class="ecr-head"><div><h3>Écritures proposées</h3></div></div><div class="ecr-empty"><p style="margin:0 0 0.6rem">Les écritures proposées ne sont pas encore ouvertes pour votre cabinet.</p><button type="button" class="btn btn-ghost" data-ecr-act="demander">Demander l’ouverture à Money Vibes</button></div>'; return; }
+        if (!S.ouvert) { root.innerHTML = '<div class="ecr-head"><div><h3>Écritures proposées</h3></div></div><div class="ecr-empty"><p style="margin:0 0 0.6rem">Les écritures proposées ne sont pas encore ouvertes pour votre cabinet.</p><button type="button" class="btn btn-ghost" data-plan-goto="home" data-ecr-modules>Voir les modules du cabinet</button></div>'; return; }
         var mes = S.ecritures.filter(deLaCompta), prop = mes.filter(function (e) { return e.statut === 'PROPOSEE'; }), pas = mes.filter(function (e) { return e.statut === 'PASSEE'; });
         var vis = prop.filter(dansFiltre), nPret = pretes().length, nMq = prop.filter(function (e) { return !complete(e); }).length;
         var cc = compta(U.compta), h = '<div class="ecr-head"><div><h3>Écritures proposées</h3><p>' + (U.compta === 'kossi' ? 'Prospera a préparé ces écritures à partir de la paie, du registre des immobilisations et des cessions de ' + esc(cc.nom) + '. ' : 'Prospera a préparé ces écritures à partir des factures, des avoirs et des encaissements d’honoraires du cabinet. ') + 'Rien n’est passé tant que vous ne l’avez pas décidé.</p></div>';
         h += '<div class="ecr-who" role="group" aria-label="Quelle comptabilité">' + D0.comptas.map(function (c) { var n = S.ecritures.filter(function (e) { return e.compta === c.id && e.statut === 'PROPOSEE'; }).length; return '<button type="button" class="ecr-chip" data-ecr-compta="' + c.id + '" aria-pressed="' + (c.id === U.compta) + '">' + esc(c.court) + (n ? ' · ' + n : '') + '</button>'; }).join('') + '</div></div>';
         if (U.msg) h += '<div class="ecr-note" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
-        if (!droit()) h += '<div class="ecr-note warn">' + IC.warn + '<span>Passer les écritures est réservé à l’associé du cabinet. Vous pouvez tout relire et choisir les comptes. <button type="button" class="ecr-lien" data-ecr-act="prevenir">Prévenir l’associé</button></span></div>';
+        if (!droit()) h += '<div class="ecr-note warn">' + IC.warn + '<span>Passer les écritures est réservé à l’associé du cabinet. Vous pouvez tout relire et choisir les comptes.</span></div>';
         h += '<div class="ecr-stat"><div>Prêtes à passer<b>' + prop.filter(prete).length + '</b></div><div>Attendent un compte<b>' + nMq + '</b></div><div>Déjà passées<b>' + pas.length + '</b></div></div>';
         if (nPret) h += '<div class="ecr-hero"><div><b>' + pl(nPret, 'écriture est prête', 'écritures sont prêtes') + '</b><span class="sub">' + (nMq && (U.filtre === 'ALL' || vis.some(function (e) { return !complete(e); })) ? 'Chacune est équilibrée et complète. ' + (nMq > 1 ? pl(nMq, 'autre attend', 'autres attendent') : 'Une autre attend') + ' un compte : elle reste là, en jaune.' : 'Chacune est équilibrée et complète.') + '</span></div><div class="ecr-acts"><button type="button" class="btn btn-primary btn-lg" data-ecr-act="passer"' + (droit() ? '' : ' disabled') + '>' + IC.ok + ' Passer les ' + nPret + ' écritures</button><button type="button" class="bro-vers" data-bro-vers="' + U.compta + '">Valider en masse dans le Brouillard</button></div></div>';
         else if (vis.length) h += '<div class="ecr-hero"><div><b>Il reste une écriture à compléter</b><span class="sub">Choisissez le compte qui manque : le reste est déjà rempli.</span></div></div>';
@@ -37540,7 +37542,7 @@
       function appliquer(cle, compte) {
         var p = cle.split(':'), e = ecr(p[0]); if (!e || e.statut !== 'PROPOSEE') return;
         var l = e.lignes[+p[1]]; if (!l) return;
-        if (compte && D0.plan[compte]) { if (l.compte && l.compte !== compte) l.modifie = true; if (!l.compte) l.modifie = false; l.compte = compte; l.aChoisir = false; }
+        if (compte && D0.plan[compte]) { if (l.compte && l.compte !== compte) { l.modifie = true; if (l.compte === '471') l.avant = '471'; } if (!l.compte) l.modifie = false; l.compte = compte; l.aChoisir = false; }
         U.edit = null; U.msg = null;
       }
       root.addEventListener('click', function (ev) {
