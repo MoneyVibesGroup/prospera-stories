@@ -290,7 +290,11 @@ export const MANIFESTE_COMPTABILITE = {
   // l'aperçu du fichier des écritures avant l'export, les dernières entrées de la piste. Les phrases des anomalies nomment
   // le tiers et la devise (additif : `tiersNom`, `devise`) ; catalogue `anomalies-du-journal@1` 1.1.0. Aucun droit neuf,
   // aucun fait neuf.
-  version: '0.32.0',
+  // 0.33.0 (2026-12-22, demande FE-162 de A, B) : une route de lecture — le relevé de l'opérateur d'un portefeuille (lu
+  // chez balance-service au jeton du membre, `BALANCE_SERVICE_URL` facultative) ; une route d'écriture propose ses lignes
+  // au brouillard (droit `comptabilite:ecriture:saisir`). Un manquant de caisse admet aussi 831 (`arretes-de-caisse@1`
+  // 1.1.0). Aucun droit neuf, aucun fait neuf, aucune collection neuve.
+  version: '0.33.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -460,6 +464,7 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/anomalies', // FE-163 : les anomalies de l'exercice
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/fichiers-des-ecritures/apercu', // FE-163 : ce que portera l'export
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/piste', // FE-163 : les dernières entrées de la piste
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/portefeuilles/{portefeuilleId}/releve', // FE-162 : le relevé de l'opérateur
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
