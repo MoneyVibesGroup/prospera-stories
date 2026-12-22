@@ -2280,6 +2280,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **`attenteAssumee` { `par`, `le` } se lit** sur chaque ligne de `EcritureDto` (`LigneDEcritureDto`, facultatif, additif) ;
   `PUT …/ecritures/{e}` (corriger) le garde si la ligne garde son compte, l'efface sinon. Consommateur : le front de D
   (FE-171 / FE-191, « Gardée au compte d’attente par Prénom Nom, le … »).
+  **Corrigé (relevé de B le 22/12)** : à la correction, la marque ne se reporte que si le nombre de lignes est inchangé,
+  sinon elle est perdue. Elle passait par rang de ligne, d'une ligne supprimée à une autre au même 471. PR comptabilité
+  **#77**, qui remplace #72.
 - **ANNONCÉ (2026-12-21, FE-191, avant la fusion de comptabilité #69)** — `prospera-comptabilite-service`,
   `GET /api/v1/comptabilite/dossiers/{d}/exercices/{x}/imputations-proposees` : champ neuf **`enAttente`** (les lignes du
   brouillard en attente : `ecritureId`, `numeroProvisoire`, `ligne`, `compteActuel`, `propositionId` ou null),
