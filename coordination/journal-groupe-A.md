@@ -526,6 +526,30 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   pour une opération à identifier, la pièce étant le relevé importé. En attendant, FE-162 ne calcule aucun frais
   (D-1155-11, D-L8-12) et dit qu'ils « se lisent sur le relevé, sur une ligne à part ».
 
+- **→ B (comptabilité, auteur de STORY-1158) (2026-12-22, FE-163, sans Docker)** — **ouverte**. Avant d'exporter, le
+  fichier des écritures ne se décrit pas : la maquette validée dit « Il portera 1 écriture validée, 3 lignes, débit =
+  crédit = 94 400 FCFA », et aucune route ne le donne sans écrire l'export à la piste (`POST …/fichiers-des-ecritures`
+  seulement, `origin/dev` `2a94475`). Demande : un aperçu en lecture seule, `GET …/exercices/{e}/fichiers-des-ecritures/apercu`
+  → `{ perimetre, du, au, exerciceClos, ecritures, lignes, totalDebit, totalCredit }` (mêmes règles que l'export,
+  D-1158-3 et 4, sans piste ni fichier gardé ; 409 `AUCUNE_PERIODE_CLOSE` repris). En attendant, FE-163 dit seulement
+  à quoi sert le fichier et ce qu'il portera en mois (« de janvier à juillet »), sans compte.
+
+- **→ B (comptabilité, auteur de STORY-964 et 1158) (2026-12-22, FE-163, sans Docker)** — **ouverte, dette mineure**.
+  La maquette montre « Les dernières lignes de l'historique (19 en tout) » : l'acte, son objet, l'auteur et la date des
+  dernières entrées de la piste. Seule `GET …/piste/verification` existe (le nombre et la tête). Demande : lire les
+  entrées de la piste d'un exercice, les plus récentes d'abord, `GET …/exercices/{e}/piste?limite=` → `{ entrees: [{ rang,
+  acte, objet, auteurId, le }], total }` (droit `comptabilite:piste:consulter`, sans les données). En attendant, FE-163
+  ne montre que la vérification, en phrase.
+
+- **→ B (comptabilité, auteur de STORY-1157) (2026-12-22, FE-163, sans Docker)** — **ouverte, dette mineure**. La phrase
+  servie par anomalie ne nomme ni le tiers ni la devise (« La facture SG-5521 du même fournisseur est inscrite 2 fois
+  (94 400 la dernière fois, le 2026-04-15) ») quand la maquette dit « La facture SG-5521 de SODIGAZ est inscrite deux
+  fois, chaque fois pour 94 400 FCFA » ; seul `tiersId` est servi, et l'écran n'a pas de quoi le nommer. Demande :
+  nommer le tiers (son nom au registre des tiers du dossier) et la devise dans `phrase`, ou servir `tiersNom` et
+  `devise` à côté. Et, pour l'écran qui réunit l'exercice : lire les anomalies de l'exercice en une fois
+  (`GET …/exercices/{e}/anomalies`, chaque point avec son mois) plutôt qu'un appel par mois commencé. En attendant,
+  FE-163 montre la phrase du serveur, dates en jj/mm/aaaa, et lit chaque mois commencé.
+
 - **→ B (comptabilité, auteur de STORY-1150 et 1151), (2026-12-22, FE-161 ; complétée le 22/12 après l'arbitrage de
   Fable, par délégation de l'utilisateur)** — **ouverte, non prioritaire**.
   1. **Le calcul des dépréciations** : `GET …/exercices/{e}/depreciations/creances` (`CalculDesDepreciationsDto`,
