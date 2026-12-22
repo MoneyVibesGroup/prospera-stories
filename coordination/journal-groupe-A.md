@@ -494,13 +494,21 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
-- **→ B (auth-service, STORY-1172) (2026-12-22, FE-166, sans Docker)** — **ouverte, non bloquante**. Deux manques dans
-  la vue du cabinet (`GET /organizations/me/second-facteur`, `MembreSecondFacteurDto`) :
-  1. **Un compte d'une entreprise cliente y figure comme un membre du cabinet** (rôles `CLIENT_*`), et rien ne le dit :
-     l'écran ne connaît que `associe`, et l'affiche donc « Collaborateur ». Demande : un champ qui le dit (l'audience,
-     `cabinet` ou `espace-client`, comme auth #82 le fait pour `EnrolementRequisDto`, ou le rôle), et le même champ sur
-     les entrées de la piste.
-  2. **`aActiver` est vrai pour un membre suspendu**, que personne ne conduira à activer : il ne peut pas se connecter.
+- **→ B (auth-service, STORY-1172) (2026-12-22, FE-166 ; complétée après l'arbitrage de Fable du 22/12, par délégation de
+  l'utilisateur)** — **ouverte ; le point 1 est IMPORTANT**, les autres ne bloquent pas l'écran.
+  1. **⚠ IMPORTANT : l'associé UNIQUE d'un cabinet qui perd son téléphone et sa feuille n'a aucune issue.** La
+     réinitialisation est réservée aux `TENANT_ADMIN`, la sienne lui est refusée (`REINITIALISATION_DE_SOI`), et aucune
+     route de la plateforme n'existe. Demande : une réinitialisation par le support (compte de la plateforme), avec un
+     motif obligatoire, une trace dans la piste du cabinet et l'e-mail au membre. D'ici là l'écran ne promet rien : il
+     dit « Si vous êtes le seul associé, personne ne pourra le faire ».
+  2. **La nature du membre manque dans `MembreSecondFacteurDto`** (`GET /organizations/me/second-facteur`) : un compte
+     d'une entreprise cliente (rôles `CLIENT_*`) y figure comme un membre du cabinet, et rien ne le dit. Demande : un
+     champ qui le dit, `cabinet` ou `espace-client` (comme `audience` d'auth #82 pour `EnrolementRequisDto`), et le même
+     sur les entrées de la piste. En attendant, l'écran dit « Associé » et ne donne aucun rôle aux autres.
+  3. **Pagination de `GET /organizations/me/second-facteur/piste`** : la route ne rend que les dernières lignes
+     (`limite`, 200 au plus) ; les plus anciennes sont gardées mais illisibles. Demande : un curseur (ou une date
+     « avant »). En attendant, l'écran le dit sous une piste de 200 lignes.
+  4. **`aActiver` est vrai pour un membre suspendu**, que personne ne conduira à activer : il ne peut pas se connecter.
      Demande : `false` quand `statut` vaut `SUSPENDU`. En attendant, l'écran l'écarte lui-même.
   Pour information : le front garde le défi en cookie `HttpOnly` et ne l'envoie pas au navigateur (la note « → A
   (01/12, ordre « e ») » proposait de l'y envoyer). `audience` d'auth #82 est lu dès qu'il est servi.
