@@ -4,6 +4,9 @@
 
 ## État
 
+- 🖥 STORY-1296 en cours (sans Docker, poste 1, ordre de l'utilisateur du 22/12) : l'ordre de règlement né de l'accord
+  (transition 14), identité `REG-…` et empreinte, libération, suspension, rejet par la comptabilité (19). Branche `MNV-1296`
+  sur `MNV-1295`. Fiche : `stories/STORY-1296.md`.
 - 🏁 **lot 6 du poste 2 terminé** (1290 → 1295 en `code`, pile #34 → #39 à intégrer dans l'ordre ; 1296 → 1299 rendues au groupe C).
 - 🖥 STORY-1295 — **code** : sinistres PR #39 (`MNV-1295`, tête `d1fc92a`, base `MNV-1294`), non fusionnée, à intégrer par le
   poste 1 (après #34 → #38). L'accord enregistré par l'accueil sur la pièce signée (identité, empreinte de l'offre signée,
@@ -1095,6 +1098,16 @@ seulement.
   PR empilée sur `MNV-1240` (D-1285-11).
 
 ## ⚠ Contrats
+
+- **2026-12-22, STORY-1296 — l'ordre de règlement (`prospera-sinistres-service`, annoncé avant le code).** Quatre faits publiés
+  pour la première fois (déjà au manifeste `sinistres`, aucun changement de manifeste) : `sinistres.reglement.ordonne@1` (un par
+  ordre : `ordreId` `REG-AAAA-NNNNN-RR` stable, `empreinteOrdre`, nature, bénéficiaire nom et qualité, montant, devise, moyen,
+  `libere`, `valideJusqua?`, `ordonnePar`, `accordEnregistrePar`, `valideePar`), `sinistres.reglement.libere@1` (`valideJusqua`,
+  24 h), `sinistres.reglement.annule@1` (cause codée, jamais le motif écrit), `sinistres.ordre.suspendu@1` (absolu, motif codé).
+  Jamais de champ de santé ni de date d'éligibilité (`paiement` ne calcule aucun délai). Transitions : 14 gagne `ordre`, 19 gagne
+  `rejet.ordreId` ; deux POST neufs (`…/reglements/{ordreId}/liberation`, `…/suspension`) ; la vue du dossier gagne `reglements`.
+  Schémas écrits dans `contrat/schemas/` du service, **à publier dans `prospera-plateforme` `contrats/assurance/sinistres/`
+  à l'intégration** (auteur : groupe C). Consommateur attendu : `paiement` (→ D, voir « Demandes aux autres groupes »).
 
 - **2026-12-22, clause C11 de la rédaction sourcée (STORY-1272) — `manifestes/missions.manifest.ts` 0.10.0 → 0.11.0, documentation seule (PR #1701).**
   Première clause `ia` de `missions` : `cabinet/redaction-sourcee@1` (lettre de mission, courrier au client, note à l'OTR, relance d'honoraires), portée `DOSSIER`, finalité `redaction-sourcee` (finalité = code de la capacité, demandée ainsi par B le 22/12). Proposition, jamais appliquée seule : `missions` la rejoue contre sa règle commune (`verifierModeleDuCabinet`, segment verrouillé, `LETTRE_VARIABLE_MANQUANTE`). L'en-tête du manifeste gagne la ligne C11 ; aucune route, aucun droit, aucun fait publié neuf. Orthographe vérifiée sur `prospera-plateforme` `origin/dev` (`contrats/ia/packs/cabinet.pack.json`, pack 2026.6, ligne `BIENTOT`, module `missions`). sha256 : `missions` `3d4cf590dd2bf442ae495396ac97efd73708872000a46ffc743fda8213a80387`. **→ B** : voir « Demandes aux autres groupes ».
