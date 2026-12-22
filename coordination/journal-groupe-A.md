@@ -494,6 +494,26 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ D (document) (2026-12-22, FE-164, sans Docker)** — **ouverte**. Une feuille de travail (`PUT …/feuilles/{cycle}/elements`,
+  élément `PIECE_GED` qui exige `{pieceId, version}`) et une tâche du programme dont la preuve attendue est `PIECE_GED`
+  (`PUT …/programme/{code}`) demandent une pièce des archives du client avec sa version, mais l'écran ne peut pas en
+  choisir une : aucune route servie ne liste les pièces d'un dossier avec leur version courante. Demande : lister les
+  pièces GED d'un dossier (`id`, nom, version courante, date), filtrables par nom, lisibles par un membre affecté au
+  dossier. En attendant, FE-164 dit en phrase que la pièce se joint depuis les archives du client et n'est pas encore
+  possible d'ici ; la tâche reste « Sans objet » possible, et la feuille se justifie par un tableau.
+
+- **→ C (balance-service, revue analytique, STORY-1159) (2026-12-22, FE-164, sans Docker)** — **ouverte, non
+  bloquante**. Le prototype propose une explication pour chaque compte signalé (« Garder les N explications
+  proposées ») ; le serveur n'en propose aucune (D-1159-11). Demande : servir, par compte signalé de
+  `GET …/revue-analytique`, une explication proposée (texte et source : écritures de l'exercice qui portent la
+  variation), que le collaborateur garde ou réécrit. En attendant, FE-164 n'a pas ce bouton : chaque explication s'écrit.
+
+- **→ C (balance-service, feuilles de travail, STORY-1160) (2026-12-22, FE-164, sans Docker)** — **ouverte, non
+  bloquante**. Une feuille `A_PREPARER` arrive sans élément : le collaborateur saisit lui-même chaque justification.
+  Demande : pré-remplir la feuille d'un cycle avec le détail non lettré du compte (ou les éléments de N-1 reconduits)
+  pour qu'il ne reste qu'à pointer. En attendant, FE-164 ajoute un élément à la main (tableau d'une ligne) et
+  « Retirer » vaut pour tout élément.
+
 - **→ D (notification) (2026-12-22, FE-162 ; arbitré par Fable le 22/12, par délégation de l'utilisateur)** —
   **ouverte**. Quand le caissier a signé l'arrêté de caisse (`POST …/arretes/{id}/signatures`, rôle `CAISSIER`,
   STORY-1154), le contrôleur n'est prévenu de rien : il doit ouvrir l'onglet « Caisse et mobile money » de lui-même.
