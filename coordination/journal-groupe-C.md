@@ -4,6 +4,10 @@
 
 ## État
 
+- **FE-032 (lot 9, 3 pts) — DONE le 22/12** : compte de résultat N/N-1, frontend-expert-comptable #118 (`dev` `f695359`),
+  sans Docker ; fiche `frontend-stories/FE-032.md` (done), captures validées (22, 1280/360). Rendus sans maquette validés,
+  à porter au prototype : encart « balance après détermination du résultat », tableau à 360 px (libellé figé, montants
+  défilants). Export → FE-038 ; contrôles 3 et 5 attendus de FE-078 (→ A) ; repères CA/VA/EBE sur `XB`/`XC`/`XD` (SYSCOHADA).
 - 🖥 STORY-1297 en cours (sans Docker) : la quittance, le chèque émis (17), remis (20), opposé (21), le chèque non retiré ;
   branche `MNV-1297` sur `MNV-1296` (#40). Fiche : `stories/STORY-1297.md`.
 - 🖥 STORY-1296 — **code** : sinistres #40, à intégrer sous Docker (`MNV-1296`, tête `d827081`, base `MNV-1295`, après
