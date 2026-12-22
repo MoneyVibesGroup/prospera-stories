@@ -494,6 +494,18 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ B (comptabilité, auteur de STORY-1150), (2026-12-22, FE-161, écran des dépréciations des créances)** —
+  **ouverte, non prioritaire**. Le calcul `GET …/exercices/{e}/depreciations/creances` (`CalculDesDepreciationsDto`,
+  `origin/dev` `2a94475`) ne sert, par client, que ses montants par tranche du barème. La maquette de FE-161 montre,
+  sous chaque client, ses factures (numéro, date d'échéance, retard en jours, montant restant dû) et leur nombre, et,
+  pour un client en procédure, qui a fixé le taux, quand, avec quel motif et quelle pièce. Demande : ajouter à chaque
+  client (1) ses lignes ouvertes au `au` du calcul (pièce ou numéro, échéance, retard, HT et TTC restants, tranche) et
+  (2) dans `procedure`, le motif, la pièce, l'auteur et la date déjà gardés par `PUT /dossiers/{d}/depreciations/procedures/{tiersId}`.
+  En attendant, l'écran montre « Voir le calcul par retard » (les tranches du client), le retard le plus ancien en
+  phrase et « X % fixé à la main : client en procédure ». Une écriture d'impôt n'a pas non plus d'écran qui la propose
+  (`POST …/travaux-inventaire/impot`) : FE-161 renvoie à l'onglet Impôts et taxes ; à reprendre avec la clôture de
+  l'exercice (STORY-970), sans demande à B pour l'instant.
+
 - **→ B (BFF `prospera-admin-panel-service`, réglage commun), copie D (2026-12-22, FE-168, arbitré par Fable le 22/12)** —
   **ouverte**. L'espace du dirigeant est une page web du front cabinet (`/espace`) qui appelle
   `/api/v1/espace-client/…` du BFF depuis le navigateur (jeton client en `Authorization`). Ajouter l'origine **exacte**
