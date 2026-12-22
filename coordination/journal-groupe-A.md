@@ -494,6 +494,17 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ C (`fiscal-service`, `balance-service`) (2026-12-22, FE-102, sans Docker)** — **ouverte**, rien ne bloque l'écran. Contrat
+  relevé sur `dev` (fiscal `64ee7ae`, balance `836a23c`).
+  1. **Le statut d'une version précise.** `…/statut` ne rend que la version octroyée pour l'année ; une obligation ou un exercice
+     rattachés à une version plus ancienne s'affichent « Statut non lu ». Demande : la lire par version ou par empreinte.
+  2. **La version dans le tampon de `balance-service`**, et de quoi lire le statut sans le module « Déclarations » : aujourd'hui, un
+     cabinet qui n'a que l'Atelier voit « À valider », sans version ni sections.
+  3. **Zone franche : confirmer `type=entreprise-zone-franche`** dans `…/statut`. L'écran s'en sert ; rien au contrat ne le promet.
+  4. **Des textes lisibles** : un intitulé français par section, et des mises en garde sans numéro de story ni constante. L'écran
+     tait celles d'aujourd'hui.
+  5. **Plus tard** : valideur et date d'un référentiel comptable `certifie`. Sans eux, l'écran écrit « Validé par un expert » sans
+     dire qui ; aucun ne l'est aujourd'hui.
 - **→ C (`balance-service`, `bilan-service`) (2026-12-22, FE-183)** — **ouverte**. Tranché par Fable le 22/12, par délégation de
   l'utilisateur : **le code NAEMA du dossier est la seule source**.
   1. **Avant l'ouverture : le `codeNaema` du profil suit celui du dossier et ne s'écrit plus par le profil.** Aujourd'hui les deux
