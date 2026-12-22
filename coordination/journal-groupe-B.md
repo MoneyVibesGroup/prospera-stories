@@ -165,7 +165,7 @@
         dossierId, portée ORGANISATION réservée à CAB_ASSOCIE (point 12) ; avant la gate e2e de FE-181.
       - **1272** : santé implicite ⇒ repli sur le gabarit (point 3), 422 CHIFFRE_NON_SOURCE pour une capacité sans gabarit
         (point 4), mention « réponse non sourcée » (point 1). **1249** : la même mention « réponse non sourcée » (point 1).
-      - **1270** : TEXTE_LIBRE hors instance seulement sur déclaration explicite (point 7).
+      - **1270** : TEXTE_LIBRE hors instance seulement sur déclaration explicite (point 7). Codé le 22/12 (ia #40, brouillon) : `TRANSFERT_NON_DECLARE`, fusion après la passe Docker.
       - **1271** : modèle par capacité et images de pièces (points 6 et 7).
       - **1274** : RIEN_A_PROPOSER fait une ligne INVOCATION quand un modèle sert la capacité (point 11).
       - **1269** : refus de montage de l'essai hors développement et recette (point 10).
@@ -196,6 +196,10 @@
   - Preuves (passe Docker exclusive, verrou 23:12 → 23:23 puis 23:27 → 23:30) : étage `verification` 830 réussis / 76 sautés / 0 échec ; deux profils sains ; contrat HTTP 33/33 ; `test/mongo` + `test/pile` 74 / 0 échec ; plateforme 990/990.
   - Décisions : D-1271-13 portée `DOSSIER` ; D-1271-14 vrai modèle de vision tenté (`moondream`, Ollama 0.5.7, CPU) : HTTP 500 après 105 s ⇒ `MODELE_INDISPONIBLE` nommé, la lecture réelle reste une preuve à faire ; D-1271-15 le délai du port (10 s) est trop court pour un modèle de vision sur processeur.
   - Demandes : → D (1207, délai), → C (clause C11 de `comptabilite`).
+- 14 — STORY-1270 (22/12) — **prête pour la passe Docker** (pas encore faite) : plateforme **#74** fusionnée (dev `94aa362`, étiquette `contrats-ia-v16`), annonce docs #1712 ; ia **#40** en brouillon (`MNV-1270`, empilée sur #39), à rebaser sur `dev` après #37 → 1272 → #38 → #39.
+  - Preuves sans Docker (Node 24) : plateforme typecheck 0, 1000/1000, mutations 7/7 ; ia tsc, lint, build 0, jest 1024 réussis / 84 sautés / 0 échec (tête `b95a8ac`), mutations 16/16 (un survivant tué par un test ajouté). Reste en Docker : étage `verification`, `test/mongo`, `test/pile` (rédaction sourcée sur Ollama, déclarée), `up` des deux profils.
+  - Décisions : D-1270-1 défaut `glm-5` (MIT, 8 × 141 Go), comparé à `qwen2.5-72b-instruct` (Qwen License) ; D-1270-4 aucun fournisseur externe ; D-1270-5 texte libre déclaré par le gabarit ou par `LLM_TEXTE_LIBRE_HORS_INSTANCE` (l'essai seule déclarée, `cabinet/redaction-sourcee@1` non) ; D-1270-7 gabarit vLLM dans `prospera-ia-service/deploiement/modele-heberge/` (`prospera-infra` en lecture seule) ; D-1270-8 garde en production seulement.
+  - Geste de l'utilisateur : le serveur à cartes NVIDIA (ou l'hébergeur compatible OpenAI), puis le gabarit et la bascule (`ia-service.heberge.env.exemple`, jeton posé). → A : motif `TRANSFERT_NON_DECLARE` (« ⚠ Contrats » du 22/12). → D : déclarer un texte libre envoyé à un modèle hébergé.
 
 ### Lots 1 à 7
 

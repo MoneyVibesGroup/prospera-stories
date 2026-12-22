@@ -1,6 +1,6 @@
 # STORY-1270 : le modèle ouvert hébergé chez Money Vibes — déploiement, fiche de licence, bascule par configuration
 
-Status: in-progress (2026-12-22) — lot 10 de B, n° 14 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 14 ;
+Status: in-progress (2026-12-22, prête pour la passe Docker : contrats fusionnés, PR de code en brouillon) — lot 10 de B, n° 14 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 14 ;
 identifiant réservé par le plan). Story neuve : rien au tracker, dans `stories/` ni dans
 `coordination/journal-poste-2.md` le 22/12.
 
@@ -82,10 +82,12 @@ Aucune route, aucun fait Kafka, aucun code d'erreur neuf. Variable neuve d'`ia` 
 ## Décisions retenues par défaut (contestables)
 
 - **D-1270-1** — **Modèle hébergé par défaut : `glm-5`** (`zai-org/GLM-5`, licence MIT lue le 22/12, 744 Md de
-  paramètres dont 40 Md actifs ; vLLM ≥ 0.19, 8 cartes en parallèle de tenseurs, classe H200), le candidat de
+  paramètres dont 40 Md actifs, poids FP8 `zai-org/GLM-5-FP8` ≈ 750 Go ; vLLM ≥ 0.19, 8 cartes de 141 Go en parallèle
+  de tenseurs, classe H200), le candidat de
   l'architecture et du plan ; **comparé à `qwen2.5-72b-instruct`** (français, raisonnement fiscal, citation) sur le
-  serveur fourni avant la mise en service. Si le serveur fourni ne tient pas GLM-5 (moins de huit cartes de 80 Go et
-  plus), `qwen2.5-72b-instruct` (deux cartes de 80 Go) devient le défaut, par configuration seulement. **Au PO.**
+  serveur fourni avant la mise en service. Si le serveur fourni ne tient pas GLM-5 (moins de huit cartes de 141 Go),
+  `qwen2.5-72b-instruct` (`Qwen/Qwen2.5-72B-Instruct-AWQ`, deux cartes de 80 Go) devient le défaut, par configuration
+  seulement (`LLM_MODEL`, et `MODELE_DEPOT`, `CARTES` du gabarit). **Au PO.**
 - **D-1270-2** — **Qwen2.5-72B** : licence « Qwen License Agreement » (pas Apache) : usage commercial admis sous
   100 millions d'utilisateurs actifs par mois, avis d'attribution à garder dans une copie distribuée, « Built with
   Qwen » si un modèle dérivé est distribué ; inscrite `licenceVerifiee: true` avec ces conditions. Mistral Large 3
@@ -107,6 +109,29 @@ Aucune route, aucun fait Kafka, aucun code d'erreur neuf. Variable neuve d'`ia` 
   faute d'accès en écriture à `prospera-infra` ; l'utilisateur le déplace s'il le veut.
 - **D-1270-8** — **Garde seulement en production** : la garde de la fiche ne vaut qu'en `IA_ENVIRONNEMENT=PRODUCTION`
   (le défaut, fermé) ; développement et recette gardent Ollama `qwen2.5:3b` (licence de recherche).
+
+## État au 22/12 (tout ce qui se fait sans Docker)
+
+- **Annonce** : prospera-stories #1712 (fiche, tracker, « ⚠ Contrats », main `c4c04d8`).
+- **Plateforme #74** fusionnée (dev `94aa362`), étiquette annotée **`contrats-ia-v16`** (vérifiée libre juste avant) :
+  `modeles-heberges.json` + schéma, `redaction@1` admet `TRANSFERT_NON_DECLARE`. Preuves (Node 24) : typecheck 0,
+  `npm test` 1000/1000, `contrats-ia` 36/36, mutations du schéma et de la fiche 7/7 tuées.
+- **ia-service #40 (brouillon, empilée sur #39)**, branche `MNV-1270` : `passerelle/heberge.ts` (garde),
+  `configuration.ts` (`LLM_TEXTE_LIBRE_HORS_INSTANCE`), `passerelle.service.ts` (`texteLibreNonDeclare`, repli
+  `TRANSFERT_NON_DECLARE`), `gabarit.ts`, `essai-redaction.ts` (déclarée), copies `contrats-ia-v16`,
+  `deploiement/modele-heberge/` (gabarit vLLM, profil « hébergé »), README et `.env.example`. La garde suit
+  l'adaptateur du profil (`modeleSurLInstance`), pas le nom du profil (balayage `branche-de-profil`).
+  Tests ajustés : `configuration.spec.ts` (Ollama = `DEVELOPPEMENT`), `redaction.spec.ts` et
+  `test/pile/redaction-langage.spec.ts` (la rédaction sourcée déclarée par l'exploitant ; un test de son repli sans
+  déclaration).
+- Preuves sans Docker (Node 24) : tsc 0, lint 0, build 0 ; `passerelle` + `redaction` + balayage 183/183 ;
+  `heberge.spec.ts` (garde, profil livré rejoué contre le faux serveur, bascule glm-5 → qwen2.5-72b-instruct, texte
+  libre déclaré ou non, local) ; suite complète 1024 réussis / 84 sautés (MongoDB, pile, Kafka : Docker) / 0 échec ;
+  mutations 16/16 tuées (un survivant, « écarté mais licence vérifiée », tué par un test ajouté). Dernier SHA poussé :
+  `b95a8ac`.
+- **Reste à la passe Docker de B** : rebase de #40 sur `dev` après #37 → 1272 → #38 → #39 ; étage `verification`
+  (= la CI : suites Kafka) ; `test/mongo` (passerelle sur MongoDB) ; `test/pile/redaction-langage.spec.ts` sur Ollama
+  (avec la déclaration) ; `up` des deux profils ; puis fusion et clôture des docs.
 
 ## Preuves prévues
 

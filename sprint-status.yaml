@@ -939,6 +939,8 @@ reserved_ranges:
       des modèles hébergés (modeles-heberges.json, contrats-ia-v16), motif de repli TRANSFERT_NON_DECLARE (AC bloquant,
       arbitrage du PO du 17/12, point 7). D-1270-1 → 8. Story neuve (aucune PR du poste 2). Aucun serveur à carte
       graphique sur le poste : la bascule réelle est un geste de l'utilisateur. Docker en file (consigne du 22/12).
+      Prête pour la passe Docker le 2026-12-22 : prospera-plateforme #74 fusionnée (dev 94aa362, contrats-ia-v16) ;
+      prospera-ia-service #40 en brouillon (MNV-1270, empilée sur #39). Reste : étage verification, test/mongo, test/pile, up.
   - range: "STORY-1271"
     status: "done"
     owner: "Groupe B, lot 10 n° 15 (EPIC-250, 8 pts) — lecture d'une pièce que l'OCR ne lit pas (modèle de vision), confiance par champ, rien sans confirmation ; prospera-ia-service"
