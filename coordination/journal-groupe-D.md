@@ -2308,6 +2308,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   décrit `email`, `adresse`, `activite` en chaînes `null`-ables (avant : objets vides). Phrase changée (D-175-4) : la prochaine
   action d'un rendez-vous dit « Rendez-vous avec X à 10 h » (avant : « à 10:00 ») ; les prospects déjà en base gardent leur
   phrase. Aucune route ni droit neuf : manifeste `missions` inchangé. → C, B : information.
+  Ajout (D-175-13) : `POST /prospects/{id}/proposition/envoi` accepte `signataire` (`SignataireDto` de C, facultatif) ; donné
+  et différent, il remplace celui du brouillon par le `PUT` de C avant l'envoi (`MissionsService.modifier`, fichier de C non
+  touché) ; `SignataireDeLaPropositionDto` rend aussi `email` et `telephone` (facultatifs). → C : information.
 - **PROPOSÉ (2026-12-22, FE-175 → C) — contrat de montage du composeur de FE-144** : voir « Demandes aux autres groupes »
   (→ C, FE-175, point 1). Le composant reste de C ; D le monte ; la route d'enregistrement est celle du prospect (D).
 - **ANNONCÉ (2026-12-22, FE-174, `prospera-cabinet-service` `MNV-174`) — facture au temps et rentabilité décrites ; le mois
