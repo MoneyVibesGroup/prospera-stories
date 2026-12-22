@@ -917,6 +917,15 @@ reserved_ranges:
       le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite le 19/12 (stories/STORY-1253.md).
       PR de code : prospera-ia-service #23 (`MNV-1253`, base `MNV-1252` = #22, tête 47fda92, NON fusionnée) ; à intégrer par le poste 1 après
       1248 et #22. Le fichier daté des mesures part vide (aucune mesure publiée). Mutations 59/59, jest 482 verts, balayage 52/52.
+  - range: "STORY-1269"
+    status: "in-progress"
+    owner: "Groupe B, lot 10, n° 13 (EPIC-255, 8 pts) — llama-server sous l'agent : paliers P0, P1, P2 mesurés au démarrage, repli dit à l'écran ; prospera-plateforme (contrats-ia-v14, contrats-agent-v1.14), agent-instance, centrale-service, prospera-ia-service"
+    source_doc: "prospera-stories/stories/STORY-1269.md"
+    reserved_on: "2026-12-08"
+    note: >-
+      Fiche écrite et contrats annoncés avant le code le 2026-12-22 (« ⚠ Contrats » du journal de B) : paliers et fiche
+      de licence (contrats-ia-v14, motif PALIER_INSUFFISANT), supervision.materiel (contrats-agent-v1.14). D-1269-1 → 9.
+      Story neuve (aucune PR du poste 2). Docker en file (consigne du 22/12) : passe à la file de B.
   - range: "STORY-1271"
     status: "done"
     owner: "Groupe B, lot 10 n° 15 (EPIC-250, 8 pts) — lecture d'une pièce que l'OCR ne lit pas (modèle de vision), confiance par champ, rien sans confirmation ; prospera-ia-service"
