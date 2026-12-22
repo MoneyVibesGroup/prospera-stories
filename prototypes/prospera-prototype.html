@@ -8275,6 +8275,7 @@
   <li><b>6 · Bientôt, rien de promis</b> : la facture au temps passé et la rentabilité (FE-174, STORY-1182 et 1183) ; la valorisation au taux horaire du collaborateur ; l’envoi automatique d’un rappel le vendredi ; l’export du temps.</li>
   </ul></div>
               <div class="dc-note" data-note><b>FE-173 · chiffres et contrôle.</b> Aucun total n’est écrit à la main : <code>prototypes/exemples/generer-temps-fe173.py</code> lit les missions de FE-144 et les membres de FE-166, fabrique les saisies des semaines du 2 au 30 novembre et s’arrête si le temps d’un membre ne se retrouve pas à l’identique par jour, par mission et par semaine, si une semaine verrouillée ne l’a pas été par un associé, si une mission non signée porte du temps ou si les deux alertes de la démonstration ne tiennent plus (Pharmacie du Golfe dépasse son budget, Ets Kossi est à plus de 80 %). <code>window.__lot8e173.verifier()</code> relit tout : heures par jour = par mission = total (état <b>et</b> écran) ; consommé recalculé, restant et dépassement ; consommé jamais plus grand que tout le temps noté ; aucune ligne d’une semaine verrouillée n’a bougé ; une habitude jamais prise deux fois ; pas de « undefined » ni de code de refus à l’écran ; missions et clients ceux de FE-144. Il rend <code>[]</code>.</div>
+              <div class="dc-note" data-note><b>FE-173 · aligné le 22/12 sur l’écran livré (STORY-1181, lot 9 de D).</b> Décisions D-173-1 → 12 (fiche <code>frontend-stories/FE-173.md</code>, « Livraison ») : plus de « Reprendre » habitude par habitude (le serveur reprend la semaine entière : « Tout reprendre ») ; plus de « Prévenir l’associé » ni de « Lui rappeler » (aucune route, le rappel est nommé pour plus tard) ; module non ouvert : « Voir les modules du cabinet » remplace « Demander l’ouverture ». Dans l’app, la page « Temps » est dans la section Cabinet après « Dossiers clients » (pas de section Clients dans le menu, écart de la coque) ; le rappel de l’onglet « Mission et factures » attend cet onglet (FE-144 de C).</div>
               <div class="dc-note" data-note><b>Pour la démonstration (FE-173).</b> Aujourd’hui, c’est le lundi 30/11/2026. Kofi (collaborateur) a déjà ses 2 h d’habitude du lundi (« Nous sommes vendredi 04/12 » prépare le reste de sa semaine et permet de la valider) ; Awa (associée) voit deux semaines de l’équipe à valider (Kofi et Emmanuel, semaine du 23/11) et sa propre semaine du 23/11 à compléter (« Tout reprendre », puis « Valider ma semaine ») ; Pharmacie du Golfe a dépassé son budget, Ets Kossi est à 81 %. Rôle : sélecteur du bandeau, ou boutons ci-dessous.
                 <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-173).</b>
                   <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="neuf">Remettre à neuf</button>
@@ -45330,7 +45331,7 @@
       var tous = sems(), i = tous.indexOf(sem);
       h += '<div class="tps-nav"><button type="button" class="btn btn-ghost btn-sm" data-tps-act="prec"' + (i <= 0 ? ' disabled' : '') + ' aria-label="Semaine précédente">‹</button><b data-tps-sem>Semaine du ' + jolie(sem) + ' au ' + jolie(plus(sem, 6)) + '</b><button type="button" class="btn btn-ghost btn-sm" data-tps-act="suiv"' + (i >= tous.length - 1 ? ' disabled' : '') + ' aria-label="Semaine suivante">›</button>'
         + (sem !== lundi(S.auj) ? '<button type="button" class="tps-lien" data-tps-act="courante">Revenir à cette semaine</button>' : '<span class="tps-pill info">Cette semaine</span>') + ' ' + pillStatut(s) + '</div>';
-      if (U.sansDroit) h += '<div class="tps-note warn">' + IC.warn + '<span>Vous pouvez consulter votre temps, pas le noter : l’associé doit vous en donner le droit. <button type="button" class="tps-lien" data-tps-act="prevenir">Prévenir l’associé</button></span></div>';
+      if (U.sansDroit) h += '<div class="tps-note warn">' + IC.warn + '<span>Vous pouvez consulter votre temps, pas le noter : l’associé doit vous en donner le droit.</span></div>';
       if (U.msg) h += '<div class="tps-note ok" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
       if (U.err) h += '<div class="tps-note bad" role="alert">' + IC.warn + '<span>' + esc(U.err) + '</span></div>';
       var np = enAttente();
@@ -45362,7 +45363,7 @@
             + '<div class="act">' + (ed ? '<button type="button" class="tps-lien" data-tps-act="retirer" data-id="' + e.id + '">Retirer</button>' : (s.statut === 'VERROUILLEE' ? IC.lock : '')) + '</div></div>';
         });
         if (modifiable(me, sem)) habitudesA(me, sem).filter(function (x) { return x.date === j; }).forEach(function (x) {
-          h += '<div class="tps-row prevu" data-tps-prevu="' + x.h.id + '"><div><div class="t">Prévu : ' + esc(x.h.lib) + '</div><small>' + esc(libMis(x.h.mission)) + ' · votre habitude du ' + JOURS[x.h.jour - 1] + '</small></div><div class="n">' + hm(x.h.min) + '</div><div class="act"><button type="button" class="tps-lien" data-tps-act="reprendre-une" data-id="' + x.h.id + '" data-date="' + j + '">Reprendre</button></div></div>';
+          h += '<div class="tps-row prevu" data-tps-prevu="' + x.h.id + '"><div><div class="t">Prévu : ' + esc(x.h.lib) + '</div><small>' + esc(libMis(x.h.mission)) + ' · votre habitude du ' + JOURS[x.h.jour - 1] + '</small></div><div class="n">' + hm(x.h.min) + '</div><div class="act"></div></div>';
         });
         if (!Lj.length && !(modifiable(me, sem) && habitudesA(me, sem).some(function (x) { return x.date === j; }))) h += '<small style="color:var(--muted-fg)">Rien noté ce jour-là.</small>';
         h += '</section>';
@@ -45432,7 +45433,6 @@
           var s = st(m.id, sem), tot = totalSem(m.id, sem), soi = m.id === moi().id;
           h += '<div class="tps-sem"><div>Semaine du ' + jolie(sem) + ' <small>' + (s.statut === 'VERROUILLEE' ? 'Validée par ' + esc(nomDe(s.validePar)) + ' le ' + jjmmaa(s.valideLe) : s.statut === 'SOUMISE' ? 'Envoyée le ' + jjmmaa(s.soumisLe) : sem === lundi(S.auj) ? 'Semaine en cours' : tot ? 'Pas encore envoyée' : 'Rien de noté') + '</small></div><div class="n">' + hm(tot) + '</div><div class="act">';
           if (s.statut === 'SOUMISE' && !soi) h += '<button type="button" class="btn btn-ghost btn-sm" data-tps-act="valider-une" data-id="' + m.id + '" data-sem="' + sem + '"' + (!S.ouvert || U.sansDroit ? ' disabled' : '') + '>Valider cette semaine</button>';
-          else if (s.statut === 'OUVERTE' && tot && !soi && sem !== lundi(S.auj)) h += '<button type="button" class="tps-lien" data-tps-act="prevenir-un" data-id="' + m.id + '">Lui rappeler</button>';
           else if (s.statut === 'OUVERTE' && soi && tot) h += '<button type="button" class="tps-lien" data-tps-act="ouvrir-semaine" data-sem="' + sem + '">Ouvrir ma semaine</button>';
           else h += pillStatut(s);
           h += '</div></div>';
@@ -45446,7 +45446,7 @@
       if ((U.vue === 'equipe' || U.vue === 'facturer') && !admin()) U.vue = 'semaine';
       var h;
       if (!S.ouvert) {
-        root.innerHTML = '<div class="tps-head"><div><h3>Temps passé</h3></div></div><div class="tps-empty"><p style="margin:0 0 0.6rem">Le temps passé n’est pas encore ouvert pour votre cabinet.</p><button type="button" class="btn btn-primary" data-tps-act="demander">Demander l’ouverture</button></div>';
+        root.innerHTML = '<div class="tps-head"><div><h3>Temps passé</h3></div></div><div class="tps-empty"><p style="margin:0 0 0.6rem">Le temps passé n’est pas encore ouvert pour votre cabinet.</p><button type="button" class="btn btn-primary" data-plan-goto="home" data-tps-modules>Voir les modules du cabinet</button></div>';
         majNav(); rendRappel(); return;
       }
       if (sems().indexOf(U.sem) < 0) U.sem = lundi(S.auj);
