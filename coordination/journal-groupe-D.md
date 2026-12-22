@@ -1768,7 +1768,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Communs
 - **ANNONCÉ (2026-12-22, FE-175 « prospects », avant toute fusion ; PR ouvertes, non fusionnées)** —
-  `prospera-frontend-expert-comptable`, branche `fe-175` (sur `fe-174`) : route neuve `src/app/(app)/prospects/page.tsx` ;
+  `prospera-frontend-expert-comptable` #126, branche `fe-175` (sur `fe-174`) : route neuve `src/app/(app)/prospects/page.tsx` ;
   clés `nav.prospects` et `pages.prospects` dans `src/i18n/messages/fr.json` ; `src/types/api/openapi/cabinet.json` et
   `src/types/api/cabinet.ts` régénérés ; le reste dans `src/features/prospects` (dossier neuf de D) ; e2e
   `e2e/prospects.spec.ts`, `e2e/utils/cabinet-prospects.ts`, gate `e2e/gate/prospects.spec.ts`. **Ni `nav-config` ni
