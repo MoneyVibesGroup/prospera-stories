@@ -494,17 +494,26 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
-- **→ B (comptabilité, auteur de STORY-1150), (2026-12-22, FE-161, écran des dépréciations des créances)** —
-  **ouverte, non prioritaire**. Le calcul `GET …/exercices/{e}/depreciations/creances` (`CalculDesDepreciationsDto`,
-  `origin/dev` `2a94475`) ne sert, par client, que ses montants par tranche du barème. La maquette de FE-161 montre,
-  sous chaque client, ses factures (numéro, date d'échéance, retard en jours, montant restant dû) et leur nombre, et,
-  pour un client en procédure, qui a fixé le taux, quand, avec quel motif et quelle pièce. Demande : ajouter à chaque
-  client (1) ses lignes ouvertes au `au` du calcul (pièce ou numéro, échéance, retard, HT et TTC restants, tranche) et
-  (2) dans `procedure`, le motif, la pièce, l'auteur et la date déjà gardés par `PUT /dossiers/{d}/depreciations/procedures/{tiersId}`.
-  En attendant, l'écran montre « Voir le calcul par retard » (les tranches du client), le retard le plus ancien en
-  phrase et « X % fixé à la main : client en procédure ». Une écriture d'impôt n'a pas non plus d'écran qui la propose
-  (`POST …/travaux-inventaire/impot`) : FE-161 renvoie à l'onglet Impôts et taxes ; à reprendre avec la clôture de
-  l'exercice (STORY-970), sans demande à B pour l'instant.
+- **→ B (comptabilité, auteur de STORY-1150 et 1151), (2026-12-22, FE-161 ; complétée le 22/12 après l'arbitrage de
+  Fable, par délégation de l'utilisateur)** — **ouverte, non prioritaire**.
+  1. **Le calcul des dépréciations** : `GET …/exercices/{e}/depreciations/creances` (`CalculDesDepreciationsDto`,
+     `origin/dev` `2a94475`) ne sert, par client, que ses montants par tranche du barème. La maquette de FE-161 montre,
+     sous chaque client, ses factures (numéro, échéance, retard en jours, restant dû) et leur nombre, et, pour un client
+     en procédure, qui a fixé le taux, quand, avec quel motif et quelle pièce. Demande : ajouter à chaque client (a) ses
+     lignes ouvertes au `au` du calcul (pièce ou numéro, échéance, retard, HT et TTC restants, tranche) et (b) dans
+     `procedure`, le motif, la pièce, l'auteur et la date déjà gardés par
+     `PUT /dossiers/{d}/depreciations/procedures/{tiersId}`. En attendant, l'écran montre « Voir le calcul par retard »,
+     le retard le plus ancien en phrase et « X % fixé à la main : client en procédure ».
+  2. **Une route de lecture de la piste de l'exercice** : les déclarations des travaux, la validation du barème, la
+     revue des risques et les versions du registre, **avec les créances passées en perte (motif, pièce, auteur, date)
+     et les procédures**. Aujourd'hui aucune route ne la lit : FE-161 reconstruit sa piste avec ce qui est servi, et
+     le motif et la pièce d'une créance perdue sont dits « gardés avec l'écriture », pas « à la piste ».
+
+- **Notes de FE-161 (2026-12-22, arbitré par Fable le 22/12, par délégation de l'utilisateur), sans demande** :
+  l'écran de clôture de l'exercice (STORY-970, serveur B) est à A, à venir ; FE-161 grise la centralisation et dit ce
+  qui manque. Le geste « passer l'écriture d'impôt » appartient à Impôts et taxes (écran de A) : le montant liquidé est
+  déjà servi par C (balance-service `GET …/fiscal/liquidation`, `impotDu`, `origin/dev` `836a23c`, lu par FE-051) et la
+  route `POST …/travaux-inventaire/impot` de B existe ; il ne manque que le geste à l'écran. Rien à demander à C.
 
 - **→ B (BFF `prospera-admin-panel-service`, réglage commun), copie D (2026-12-22, FE-168, arbitré par Fable le 22/12)** —
   **ouverte**. L'espace du dirigeant est une page web du front cabinet (`/espace`) qui appelle
