@@ -55,7 +55,7 @@ PROSPECTS = [
          action=dict(txt='Appeler le Dr Kpodar pour fixer un rendez-vous', date='2026-11-30'), creeLe='2026-11-24'),
     dict(id='PR-02', nom='Quincaillerie Adjanohoun', contact='M. Koffi Adjanohoun', tel='+228 91 •• •• 38', email='k.adjanohoun@quincaillerie-adjanohoun.example',
          adresse='Marché de Hanoukopé, Lomé', activite='Quincaillerie', origine='APPEL', origineDe='', resp='kofi', etape='RDV',
-         action=dict(txt='Rendez-vous avec M. Adjanohoun au cabinet, mercredi à 10 h', date='2026-12-02'), creeLe='2026-11-20'),
+         action=dict(txt='Rendez-vous avec Quincaillerie Adjanohoun à 10 h', date='2026-12-02'), creeLe='2026-11-20'),
     dict(id='PR-03', nom='Garage Amétépé', contact='M. Yaovi Amétépé', tel='+228 92 •• •• 77', email='y.ametepe@garage-ametepe.example',
          adresse='Route de Kpalimé, Agoè', activite='Garage automobile', origine='CONFRERE', origineDe='Cabinet Agbodjan', resp='kofi', etape='PROPOSITION',
          mission=dict(prest=['P01', 'P02'], etat='ENVOYEE', envoyeLe='2026-11-27', code='604217', responsable='Kofi Santos'), creeLe='2026-11-13'),
