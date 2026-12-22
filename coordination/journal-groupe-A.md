@@ -494,6 +494,24 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ C (balance-service, relevé de l'opérateur, STORY-1156), copie B (2026-12-22, FE-162, sans Docker)** — **ouverte**.
+  Le rapprochement de balance-service apparie le relevé d'un compte de trésorerie avec les **cahiers** seulement. Pour
+  un dossier tenu en comptabilité (tenue JOURNAL), le relevé d'un portefeuille (compte de trésorerie `MOBILE_MONEY`,
+  `compteComptable` 5520xx) n'est rapproché de rien : ni lignes appariées, ni suspens, ni l'égalité « relevé + suspens
+  = journal ». Demande : rapprocher le relevé du **journal du sous-compte 5520xx de la comptabilité** (les mouvements
+  de `GET /compta/dossiers/{d}/exercices/{e}/grand-livre/comptes/{compte}`, règle REFERENCE contre la référence des
+  lignes d'écriture, puis montant et date), et servir pour ce compte : les lignes appariées, les suspens des deux
+  côtés et l'égalité vérifiée. Une route de lecture côté B est peut-être à ouvrir (copie B). En attendant, FE-162 dit
+  en phrase que le rapprochement de ce relevé avec le journal du portefeuille n'est pas encore servi, et montre
+  seulement l'import, le contrôle de solde et les lots importés.
+
+- **→ B (comptabilité, auteur de STORY-1155) (2026-12-22, FE-162, sans Docker)** — **ouverte**. Ce que le relevé
+  importé montre seul (lignes `FRAIS` et `COMMISSION` de STORY-1156, opérations sans écriture) n'arrive pas au
+  Brouillard. Demande : proposer au Brouillard, dans le journal MMxx du portefeuille, les écritures de ces lignes avec
+  l'imputation déjà servie par `PortefeuilleDto.imputation` (frais 6317, commissions 7072) et le compte d'attente 471
+  pour une opération à identifier, la pièce étant le relevé importé. En attendant, FE-162 ne calcule aucun frais
+  (D-1155-11, D-L8-12) et dit qu'ils « se lisent sur le relevé, sur une ligne à part ».
+
 - **→ B (comptabilité, auteur de STORY-1150 et 1151), (2026-12-22, FE-161 ; complétée le 22/12 après l'arbitrage de
   Fable, par délégation de l'utilisateur)** — **ouverte, non prioritaire**.
   1. **Le calcul des dépréciations** : `GET …/exercices/{e}/depreciations/creances` (`CalculDesDepreciationsDto`,
