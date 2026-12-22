@@ -494,6 +494,26 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ B (auth), copie D (auteur de STORY-1174) (2026-12-22, FE-167, points 1, 10 et 12, arbitré par Fable le 22/12, par délégation de l'utilisateur)** — **ouverte**.
+  1. **Prioritaire** : `GET /organizations/me/acces-client` ouvert au collaborateur, sur les dossiers de sa portée.
+  2. Puis `POST /organizations/me/acces-client` et `POST …/{id}/renvoi` ouverts au collaborateur ; `DELETE …/{id}`
+     reste à l'associé. Raison : la maquette validée le permettait (Q5 de FE-167, « tout collaborateur invite ») et
+     D-1174-7 a étendu la réserve à l'associé sans validation.
+  3. Les noms des membres du cabinet lisibles par le collaborateur (auteurs des commentaires et des actes).
+  4. La date d'activation dans la vue d'un accès (`AccesClientVueDto`), pour l'historique de l'onglet.
+  En attendant, FE-167 montre au collaborateur une carte « réservé à l'associé » ; quand le serveur ouvrira la
+  lecture, la carte disparaîtra et « Seul un associé retire un accès » reviendra, comme la maquette.
+
+- **→ D (document) (2026-12-22, FE-167, points 11 et 14, arbitré par Fable le 22/12, par délégation de l'utilisateur)** — **ouverte**, non prioritaire.
+  1. Le libellé lisible de l'objet d'un fil (`GET /dossiers/{d}/fils`), surtout pour une écriture : l'écran dit
+     aujourd'hui « Une écriture du dossier ».
+  2. Le déposant dans `aRanger` de `GET /dossiers/{d}/demandes-de-pieces` (la donnée existe, D-1178-10) : l'écran
+     dit aujourd'hui « Le client a envoyé ».
+
+- **→ C (paie, titulaire à confirmer) (2026-12-22, FE-167, point 4, arbitré par Fable le 22/12, par délégation de l'utilisateur)** — **ouverte**, non prioritaire.
+  La liste des salariés d'un dossier avec leur téléphone (FE-145), pour inviter un salarié en un choix. En
+  attendant, FE-167 fait saisir le salarié dans un formulaire.
+
 - **→ B, avec C et D (2026-12-22, FE-167, écart 3) : un point de lecture « ce qui manque au dossier »** — **ouverte**.
   Le geste « Demander les pièces qui manquent » de l'onglet « Avec le client » doit partir d'une liste pré-remplie
   de ce que le cabinet sait déjà manquer. La maquette rassemble trois sources : les dépenses payées sans pièce
