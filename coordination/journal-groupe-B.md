@@ -893,6 +893,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ A, copie D (2026-12-22, FE-168) : CORS du BFF `prospera-admin-panel-service` (réglage commun)** — ✅ **servie par B** (22/12) : admin-panel **#58** (dev `4d92f31`). `.env.example` : `CORS_ALLOWED_ORIGINS=http://localhost:3110,http://localhost:3100` (origines exactes, sans joker) ; `configurerCors` inchangé.
+  - Preuves (Node 24, sans Docker) : lint 0, tsc 0, build 0 ; jest 842/842 ; e2e 382/382, dont `cors.e2e-spec.ts` 14/14 (3 neufs : liste de `.env.example` lue telle quelle, préflight de `:3100` vers `/api/v1/espace-client/dossiers` = 204, `:3101` refusée).
+  - D-d168-1 : rien à changer ailleurs. Le compose racine du poste (service `admin-panel`, défaut `3100 → 3120`, et `.env` racine) admet déjà `:3100`. `prospera-recette` est une surcouche du compose racine et ne pose pas la variable pour `admin-panel`. En déploiement : l'origine exacte du front et celle de la console.
+- **→ A, copie D (2026-12-22, FE-168, points 4 et 5) : `auth-service`, audience dans `EnrolementRequisDto` et lien `/espace/invitation` du client** — 🔄 **code prêt, en file Docker de B** (22/12) : auth **#82** (brouillon, `MNV-d168` `6eee96c`, base dev `0f0d90a`). Contrat dans « ⚠ Contrats » du 22/12 (docs #1726).
+  - Preuves sans Docker (Node 24) : tsc 0, build 0, lint complet 0 ; jest 1709/1710 (les 4 suites rouges chargent le binaire Kafka bloqué, comme pour av) ; e2e 292/292 (`trusted-proxies` a dépassé 5 s sous charge, vert au second tour) ; mutations 4/4 tuées. Reste à la passe Docker : l'étage `verification`.
+  - Décisions : D-d168-2 `audience` obligatoire, `'cabinet' | 'espace-client'`, même règle que le jeton (`CLIENT_*` attribué ; un rôle par défaut n'est jamais client). D-d168-3 lien `${APP_PUBLIC_URL}/espace/invitation?token=…`, littéral comme dans la demande. La base `APP_PUBLIC_URL` ne change pas (en dev, elle vise encore le backend `:3001/api/v1`, comme le lien des membres) : à régler au déploiement, pas dans cette dette. Le gabarit `invitation-espace-client` de notification reçoit le lien tel quel.
+  - Avec av (#81) : `git merge-tree` sans conflit. Les deux écarts de prettier hérités de dev sont corrigés à l'identique dans les deux PR.
+
 - **→ A, copie D (2026-12-22, FE-167, points 1, 10 et 12) : demande « av », `acces-client` ouvert au collaborateur, noms des membres, date d'activation** — 🔄 **code prêt, en file Docker de B** (22/12) : `auth-service` **#81** (brouillon, `MNV-av` `4824fc8`, base dev `0f0d90a`) ; contrat dans « ⚠ Contrats » du 22/12 (docs #1720).
   - Preuves sans Docker (Node 24) : tsc, build, lint complet 0 ; jest 1757/1758 (les 4 suites rouges chargent le binaire Kafka bloqué : `kafka-*`, `outbox-relay`, `app-cablage.invariant`) ; e2e 292/292 ; mutations 24/24 tuées. Reste à la passe Docker : étage `verification`, pile `grp-b` avec `dossier-service` réel (collaborateur affecté / non affecté, client, associé), `GET /users` du collaborateur, `activeLe` après une vraie acceptation ; puis fusion, ligne servie, messages à A et D.
   - Décisions : D-av-1 portée lue chez `dossier-service` en relayant le jeton du collaborateur (`GET /dossiers/{id}`, patron de 167 ; 403/404 ⇒ 404, le reste ⇒ 503 fermé) ; D-av-2 collaborateur = `TENANT_USER` actif, ni `CLIENT_*` ni `CAB_ARCHIVISTE`, lu en base ; D-av-3 `dossierId` obligatoire en lecture pour lui ; D-av-4 renvoi hors portée = 404 comme un inconnu ; D-av-5 noms : `GET /users` ouvert au collaborateur d'un cabinet (sans comptes clients, sans téléphone ni dernière connexion), aucune route neuve ; D-av-6 `activeLe` = `users.activatedAt` neuf, repli `emailVerifiedAt` ; D-av-7 `DOSSIER_SERVICE_URL` sans défaut d'hôte, posée au compose racine du poste (hors dépôt) ; la recette (`prospera-recette`, surcouche du compose racine) : à vérifier à la passe Docker. Deux écarts de prettier hérités de dev corrigés dans #81.
@@ -1462,6 +1470,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   les réglages GitHub du dépôt.
 
 ## Pièges rencontrés
+
+- **`git -C <dépôt> worktree add <chemin relatif>` crée le worktree DANS le dépôt** (22/12, dettes FE-168). Le chemin est relatif au dossier de `-C`. Donne toujours un chemin absolu, sinon `git worktree move`. Et `git -C <worktree> config core.autocrlf false` écrit dans la config **partagée** du dépôt, donc pour les worktrees des autres groupes. Si le dépôt n'a pas de `core.autocrlf` à lui (admin-panel), fais `extensions.worktreeConfig true` puis `config --worktree core.autocrlf false`.
 
 - **Un service garde en cache la clé JWKS d'un conteneur de test déjà arrêté** (16/12, STORY-1247).
   - `ia-en-ligne` lit le JWKS de `contrat:8099` et le met en cache (jwks-rsa).
