@@ -4,6 +4,10 @@
 
 ## État
 
+- **FE-033 (lot 9, 5 pts) — DONE le 22/12** : TFT, notes annexes et contrôles de cohérence, frontend-expert-comptable #129
+  (`dev` `2e13b3b`), sans Docker ; fiche `frontend-stories/FE-033.md` (done), captures validées (32, 1280/360). Hors
+  story : « Aller à une note » → FE-092 (A), intermontants DSF → FE-078 (A), compléments → FE-080. Écart du TFT de démo à
+  300 000 (STORY-434). Défaut non bloquant du mock e2e : sans comparatif, `ZA` reste à 700 000 (tuile « non calculable »).
 - **FE-032 (lot 9, 3 pts) — DONE le 22/12** : compte de résultat N/N-1, frontend-expert-comptable #118 (`dev` `f695359`),
   sans Docker ; fiche `frontend-stories/FE-032.md` (done), captures validées (22, 1280/360). Rendus sans maquette validés,
   à porter au prototype : encart « balance après détermination du résultat », tableau à 360 px (libellé figé, montants
