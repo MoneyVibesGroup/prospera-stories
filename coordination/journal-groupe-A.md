@@ -494,6 +494,20 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ D (notification) (2026-12-22, FE-162 ; arbitré par Fable le 22/12, par délégation de l'utilisateur)** —
+  **ouverte**. Quand le caissier a signé l'arrêté de caisse (`POST …/arretes/{id}/signatures`, rôle `CAISSIER`,
+  STORY-1154), le contrôleur n'est prévenu de rien : il doit ouvrir l'onglet « Caisse et mobile money » de lui-même.
+  Demande : une notification « un arrêté de caisse attend votre signature de contrôleur » aux membres du cabinet
+  affectés au dossier qui peuvent signer, sauf le caissier, avec le lien `/atelier/caisse?dossier={d}`. En attendant,
+  FE-162 dit au caissier qu'une autre personne ouvre l'onglet depuis sa session et signe.
+
+- **→ B (comptabilité, auteur de STORY-1154) (2026-12-22, FE-162 ; arbitré par Fable le 22/12, par délégation de
+  l'utilisateur)** — **ouverte, dette mineure**. La décision d'un manquant de caisse (`POST …/arretes/{id}/decision`)
+  n'admet que la classe 4 ou 6 (`DeciderDto`, `origin/dev` `2a94475`) : un manquant par **vol**, charge hors activités
+  ordinaires (HAO, classe 8), est refusé. Demande : admettre en face d'un manquant les comptes HAO de classe 8 que
+  le référentiel du dossier déclare pour les pertes exceptionnelles. En attendant, FE-162 propose la perte (6588),
+  le caissier (4211, avec le salarié) ou un autre motif sur un compte de classe 4 ou 6.
+
 - **→ C (balance-service, relevé de l'opérateur, STORY-1156), copie B (2026-12-22, FE-162, sans Docker)** — **ouverte**.
   Le rapprochement de balance-service apparie le relevé d'un compte de trésorerie avec les **cahiers** seulement. Pour
   un dossier tenu en comptabilité (tenue JOURNAL), le relevé d'un portefeuille (compte de trésorerie `MOBILE_MONEY`,
