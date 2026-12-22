@@ -494,6 +494,17 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ B (auth-service, STORY-1172) (2026-12-22, FE-166, sans Docker)** — **ouverte, non bloquante**. Deux manques dans
+  la vue du cabinet (`GET /organizations/me/second-facteur`, `MembreSecondFacteurDto`) :
+  1. **Un compte d'une entreprise cliente y figure comme un membre du cabinet** (rôles `CLIENT_*`), et rien ne le dit :
+     l'écran ne connaît que `associe`, et l'affiche donc « Collaborateur ». Demande : un champ qui le dit (l'audience,
+     `cabinet` ou `espace-client`, comme auth #82 le fait pour `EnrolementRequisDto`, ou le rôle), et le même champ sur
+     les entrées de la piste.
+  2. **`aActiver` est vrai pour un membre suspendu**, que personne ne conduira à activer : il ne peut pas se connecter.
+     Demande : `false` quand `statut` vaut `SUSPENDU`. En attendant, l'écran l'écarte lui-même.
+  Pour information : le front garde le défi en cookie `HttpOnly` et ne l'envoie pas au navigateur (la note « → A
+  (01/12, ordre « e ») » proposait de l'y envoyer). `audience` d'auth #82 est lu dès qu'il est servi.
+
 - **→ D (document) (2026-12-22, FE-164)** — **retirée le 22/12, sans rien demander à D**. Elle disait qu'aucune route ne
   liste les pièces d'un dossier avec leur version : c'était faux. `GET /api/v1/ged/cabinet/recherche` (STORY-1122,
   `origin/dev` `b97c613`) prend `dossierId` et `q`, rend `pieceId` et la version courante, et ne rend jamais une pièce
