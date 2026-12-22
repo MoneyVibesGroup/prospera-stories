@@ -494,6 +494,22 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ B (`dossier-service`) (2026-12-22, FE-183, sans Docker)** — **ouverte**, rien ne bloque l'écran. Contrat relevé sur `dev`
+  `8d0280d` et dans STORY-1255.
+  1. **1255 : servir la forme annoncée.** L'écran lit `accord.etat`, `donneLe`, `retireLe`, `versionTexte`, `cabinet.etat`, `le`,
+     `par`, `texte.corps`, `contribue`. Il écrit « par le dirigeant de l'entreprise » parce que D-1255-2 le garantit : le dire à A
+     si cela change. Un `404` sans `DOSSIER_INTROUVABLE` se lit « Pas encore disponible ».
+  2. **Plus tard, une route pour demander l'accord** au dirigeant, et la page dans son espace : la maquette a un bouton « Le
+     demander à … », absent de l'écran faute de route.
+  3. **`GET /dossiers/{id}/completude` compte encore `codeNaema`** parmi les champs facultatifs manquants. Demande : le retirer,
+     comme STORY-1239 l'a fait au profil (rien ne doit réclamer ce code). L'écran n'appelle pas cette route.
+- **→ C (`balance-service`, `bilan-service`) et B (`dossier-service`) (2026-12-22, FE-183)** — **ouverte**.
+  1. **Deux codes NAEMA peuvent diverger** : celui du dossier et celui du profil de la société. Le bilan classe sur celui du
+     **dossier** ; le journal de C et STORY-1239 parlent du profil, à corriger. Demande : une seule source, ou un profil qui suit
+     toujours le dossier. En attendant, l'écran écrit au dossier et signale l'écart.
+  2. **→ C : la nomenclature NAEMA** (codes, libellés, version), et un refus nommé d'un code inconnu : rien ne la sert et rien ne
+     vérifie le code. L'écran le dit.
+
 - **→ B (comptabilité ; module `import-ecritures` écrit par D, STORY-1173) (2026-12-22, FE-169, sans Docker)** —
   **ouverte**, aucun point ne bloque l'écran. Contrat relevé sur `dev` `2a94475`. Priorités tranchées par Fable le 22/12,
   par délégation de l'utilisateur. **Avant l'ouverture aux cabinets, dans cet ordre : 1, 2, 10, 9, 6. Plus tard : 3, 4, 5,
