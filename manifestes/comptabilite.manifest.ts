@@ -19,8 +19,8 @@
 // - Q3 (D-L3-4) : la piste d'audit distingue « proposé par la machine » de « choisi par l'utilisateur » dès le socle
 //   (`provenance` de chaque entrée, STORY-958). C11 : les capacités d'IA (EPIC-117, 118) viennent de
 //   `prospera-ia-service` ; STORY-1279 (D, lot 9) déclare `comptabilite/imputation@1`, STORY-1280 `comptabilite/lettrage@1`
-//   et STORY-1271 (B) `piece/lecture@1` ; STORY-1252 et 1253 (B) y ajoutent deux capacités de portée `ORGANISATION`
-//   (`ia`, plus bas).
+//   et STORY-1271 (B) `piece/lecture@1` ; STORY-1252 et 1253 (B) y ajoutent deux capacités de portée `ORGANISATION` ;
+//   STORY-1273 (B) y ajoute `dossier/sante@1` (le score de santé du dossier client, portée `DOSSIER`) (`ia`, plus bas).
 // - Droits (C7) : DÉCLARÉS et ATTRIBUÉS depuis STORY-971 (auth-service, catalogue de tenant, hors du jeton) : le
 //   rôle `CAB_ASSOCIE` reçoit les neuf, `CAB_COLLABORATEUR` six (ni `exercice:ouvrir`, ni `journal:administrer`, ni
 //   `exercice:cloturer`). Le service les lit par `GET /moi/droits` (`droits ∪ droitsHorsJeton`), jamais dans le jeton.
@@ -276,7 +276,10 @@ export const MANIFESTE_COMPTABILITE = {
   // et `cabinet/impact-mesure@1`, de portée `ORGANISATION` (l'associé seul, `TENANT_ADMIN`). Des propositions, jamais opposables.
   // Aucune route neuve, aucun droit neuf, aucun fait neuf. Déclarées sur l'ordre de l'utilisateur du 21/12, sans attendre
   // que les modules appellent la capacité.
-  version: '0.28.0',
+  // 0.29.0 (2026-12-22, STORY-1273, B) : la clause C11 du score de santé du dossier client — `dossier/sante@1` (FE-182, cabinet
+  // seulement, portée `DOSSIER`), finalité `sante-dossier`. Une note expliquée à variables fermées, jamais bloquante, jamais
+  // opposable. Aucune route neuve, aucun droit neuf, aucun fait neuf.
+  version: '0.29.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -470,7 +473,8 @@ export const MANIFESTE_COMPTABILITE = {
       // Portée `ORGANISATION` (le portefeuille entier, pas un dossier) : l'associé seul, `TENANT_ADMIN`.
       'cabinet/tresorerie-13-semaines@1', // STORY-1252 : la trésorerie à 13 semaines et les dossiers fragiles du portefeuille
       'cabinet/impact-mesure@1', // STORY-1253 : l'impact d'une mesure sur le portefeuille, courrier prêt à relire
+      'dossier/sante@1', // STORY-1273 : le score de santé du dossier client, note expliquée (portée `DOSSIER`, écran FE-182)
     ],
-    finalites: ['imputation', 'lettrage', 'lecture-pieces', 'tresorerie-13-semaines', 'impact-mesure'],
+    finalites: ['imputation', 'lettrage', 'lecture-pieces', 'tresorerie-13-semaines', 'impact-mesure', 'sante-dossier'],
   },
 } as const;
