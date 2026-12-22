@@ -105,7 +105,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 
 | Ordre | Story | PR de code | Préalable | Intégrée |
 |:-:|---|---|---|---|
-| 1 | STORY-1278 rôle métier dans la réponse des membres | auth #77 | aucun | |
+| 1 | STORY-1278 rôle métier dans la réponse des membres | auth #77 | aucun | ✅ fusionnée le 21/12 (#80, remplace #77), dev `0f0d90a` |
 | 2 | STORY-1249 ancrage légal | ia #5 | **1248 fusionnée** | ✅ fusionnée le 21/12 (#27), dev `a1b5cce` |
 | 3 | STORY-1276 aide au contrôle fiscal | ia #10 | #5 fusionnée ; inscription au pack cabinet (1248) | ✅ fusionnée le 21/12 (#28), dev `eac061e` |
 | 4 | STORY-1277 optimisation fiscale légale | ia #11 | #10 fusionnée ; inscription au pack cabinet (1248) | ✅ fusionnée le 21/12 (#29), dev `800efcc` |

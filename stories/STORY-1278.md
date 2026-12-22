@@ -1,6 +1,6 @@
 # STORY-1278 : Le rôle métier effectif dans toutes les réponses d'administration des membres
 
-Status: code (2026-12-16, auth PR #77 non fusionnée, à intégrer par le poste 1) — poste 2 (`REGLES-DES-GROUPES.md` §1.11), prise en avance du lot 10 de B, n° 12
+Status: done (2026-12-21, intégrée par le poste 1 : auth #80, dev `0f0d90a`) — poste 2 (`REGLES-DES-GROUPES.md` §1.11), prise en avance du lot 10 de B, n° 12
 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 12 ; identifiant réservé par le plan).
 
 **Épic :** EPIC-264 (droits et rôles) · ticket `TICKET-BACKEND-role-metier-absent-de-la-reponse-des-membres.md`
@@ -92,3 +92,11 @@ Code : `prospera-auth-service` **PR #77** (base `dev`, branche `MNV-1278`, tête
   MongoDB (un associé sans rôle attribué rétrogradé par `PATCH` répond `CAB_COLLABORATEUR`, `PAR_DEFAUT`) ; rebase
   sur `dev` à jour.
 - Qui doit agir : le groupe B (intégration) ; A (FE-115) lit `roleMetier`, types à régénérer depuis le cliché d'auth.
+
+## Intégration (poste 1, 21/12)
+
+PR **auth #80** (remplace #77, rebasée sur dev `1b78320`), fusionnée en rebase : dev `0f0d90a`. Preuves : lint, tsc, build 0 ;
+users + rbac + admin + openapi 545/545 ; étage `verification` jest 1730/1731 (un timeout bcrypt sous charge, vert seul),
+`test:e2e` 290/292 ; auth sain sur le compose racine (vrai MongoDB), `GET /users` rend `roleMetier`.
+**D-1278-7** : deux tests périmés sur dev corrigés dans la PR (`perms[]` du cabinet dans `auth.e2e-spec.ts` ; mock de
+`TenantRolesService` dans `users-self-service.e2e-spec.ts`, que le `PATCH` appelle désormais). `permission.enum` et la borne du jeton inchangés.

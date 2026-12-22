@@ -36,9 +36,9 @@
   → A : FE-052 peut lire `contenu.scenarios[]`, `comparatif`, `combinaisons[]`, `obligations[]`, `interdits[]`, `indisponibles[]` (forme dans « ⚠ Contrats » du 17/12) une fois la PR intégrée.
   → C : route de simulation sans état absente (`fiscal`, `balance`) ; défaut : l'appelant passe par `simuler` (096), sinon « chiffrage à venir ».
 - ✅ STORY-1249 — **done** (21/12) : intégrée par le poste 1, ia #27 (dev `a1b5cce`) ; détail : `stories/STORY-1249.md`.
-- 🖥 STORY-1278 — **code** : auth PR #77, à intégrer par le poste 1. Le rôle métier effectif dans la réponse des membres (ticket de FE-115, arbitrage du 16/12 point 24) : `PATCH /users/{id}` rend `roleMetier`, libellé du socle de repli (la liste et la console l'avaient depuis 942). Reste à prouver ici : `docker compose up` d'auth, les quatre suites Kafka (binding natif absent sur le poste 2), e2e sur vrai MongoDB, rebase.
+- ✅ STORY-1278 — **done** (21/12) : intégrée par le poste 1, auth **#80** (remplace #77, dev `0f0d90a`) ; détail dans « Lot 10 ».
   Prise par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`), PR non fusionnée. Suivi : `coordination/journal-poste-2.md`.
-  → A : FE-115 peut lire le rôle effectif (`roleMetier` : code, libellé, origine, droits ; contrat dans « ⚠ Contrats » du 16/12) ; types à régénérer depuis le cliché d'auth une fois la PR #77 intégrée.
+  → A (22/12) : FE-115 débloquée par `PATCH /users/{id}` qui rend `roleMetier` (auth dev `0f0d90a`) ; types à régénérer depuis le cliché `openapi.json` d'auth.
 ### Lot 9 (ouvert le 2026-12-15)
 
 - **Avancement** (une ligne par story livrée : « n — STORY-<n> (date) — faite » : PR, SHA, preuves, verrou, décisions, demandes) :
@@ -188,6 +188,10 @@
 
 ### Lot 10 (ouvert le 2026-12-21)
 
+- 12 — STORY-1278 (21/12) — faite : intégration de auth #77 du poste 2 → auth **#80** (dev `0f0d90a`, deux commits : le code d'origine `a663c17` et les correctifs de tests `0f0d90a`), #77 fermée.
+  - Preuves : lint, tsc, build 0 ; users+rbac+admin+openapi 545/545 ; passe Docker exclusive (verrou 23:33 → 23:57) : étage `verification` jest 1730/1731 (timeout bcrypt sous charge, vert seul) et `test:e2e` 290/292 ; compose racine : auth sain sur vrai MongoDB, `GET /users` rend `roleMetier`. Non joué : `PATCH` sur base réelle (l'invitation attend notification-service).
+  - Décisions : D-1278-7 deux tests périmés sur dev corrigés dans la PR (`perms[]` du cabinet après les demandes ak/IA ; mock de `TenantRolesService` dans `users-self-service`). Pas de recopie de `permission.enum` ni de borne (inchangés).
+  - Demandes : → A : FE-115, types à régénérer depuis le cliché d'auth (pas de copie dans le front). Piège : `npm ci --ignore-scripts` laisse bcrypt sans binaire ; `npm rebuild bcrypt` suffit pour les tests locaux ; worktree Windows : `core.autocrlf=false` en config de worktree avant le lint.
 - 15 — STORY-1271 (21/12) — faite : intégration de ia #24 du poste 2 → ia **#36** (dev `98d666e`, commit d'origine gardé `b2239a6`), plateforme **#67** (dev `0927753`, étiquette `contrats-ia-v9`, pack cabinet 2026.4), annonce docs #1690.
   - Preuves (passe Docker exclusive, verrou 23:12 → 23:23 puis 23:27 → 23:30) : étage `verification` 830 réussis / 76 sautés / 0 échec ; deux profils sains ; contrat HTTP 33/33 ; `test/mongo` + `test/pile` 74 / 0 échec ; plateforme 990/990.
   - Décisions : D-1271-13 portée `DOSSIER` ; D-1271-14 vrai modèle de vision tenté (`moondream`, Ollama 0.5.7, CPU) : HTTP 500 après 105 s ⇒ `MODELE_INDISPONIBLE` nommé, la lecture réelle reste une preuve à faire ; D-1271-15 le délai du port (10 s) est trop court pour un modèle de vision sur processeur.
