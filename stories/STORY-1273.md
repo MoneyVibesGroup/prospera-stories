@@ -192,3 +192,28 @@ avec la PR #13 (1254, même ligne).
 - **Écarts** : le barème est une amorce (Q-PO-1273-2) ; pas de suivi d'équité dans cette story (D-1273-10) ; l'agrégation des cinq variables reste à l'appelant.
 - **→ A (FE-182)** : lire `contenu.note`, `contenu.variables[]` (`points`, `max`, `raison`, `valeur`, `source`, `statut`, `motifNonEvaluee`), `contenu.versionBareme`
   et `contenu.avertissement` ; pour un dossier sans score, l'état `RIEN_A_PROPOSER` et son `motif` (`CODE : raison`) ; types générés depuis l'OpenAPI du port.
+
+## Intégration par le poste 1 (2026-12-22, en cours : attend la passe Docker de B)
+
+- **PR** : ia-service **#38** (brouillon, branche `MNV-1273-integ`), qui remplacera #19 du poste 2 ; commit d'origine gardé
+  (`126e5f3` rejoué en `46afc7b`) et un commit d'intégration (`fec401a`). Empilée sur MNV-at (#37) et l'intégration de 1272
+  (sauvegarde `14a5e3e`) : rebase sur `dev` après leurs fusions, au moment de la passe. Plateforme **#71** (dev `268f9ff`, étiquette
+  `contrats-ia-v13`, pack cabinet 2026.8), annoncée avant la fusion (stories #1705).
+- **Câblage** : conflit `ia.module.ts` résolu en passant par `capacites-fabriquees.ts` (ligne `ModuleSanteDossier`,
+  `ServiceSanteDossier`, `ficheSanteDuDossier`) ; `ia.module.ts` inchangé. Pack cabinet 2026.8 : `dossier/sante@1`, module
+  `comptabilite` (**D-1273-4 confirmé**), **`BIENTOT` jusqu'à la clause C11** de ce module (→ C) ; copies épinglées `contrats-ia-v13`.
+  Tests suivis : catalogue (pack 2026.8, ligne BIENTOT), démarrage (fiche servie par le catalogue), port (ligne du pack réel :
+  `CAPACITE_BIENTOT`, rien de stocké ; `DOSSIER_REQUIS`), suite de contrat (pack 2026.8).
+- **D-1273-12 — Portée `DOSSIER`** (correctif de 1248, arbitrage du 17/12 point 12, toute fiche la déclare) : une note est celle d'un
+  dossier client ; sans `dossierId`, `422 DOSSIER_REQUIS` ; seuls les affectés du dossier la demandent et la lisent. Écart nommé :
+  la règle ne voit pas le `dossierId` de la demande, `contenu.dossier.id` est repris tel que l'appelant le donne (l'appelant met le
+  même identifiant ; un contrôle croisé demanderait que le port passe `dossierId` à la règle, hors de cette story).
+- **D-1273-13 — Finalité C11 proposée `sante-dossier`** (et non `sante`, le code de la capacité) : « santé » seul se confondrait avec
+  la santé des personnes (1247, `classification-sante`) ; demande « → C » du 22/12.
+- **Preuves sans Docker** (Node 24.24.0, SHA `fec401a`) : lint 0, typecheck 0, build 0 (barème dans `dist/vendor/sante-dossier/`) ;
+  jest ciblé : `sante-dossier` 91/91 (89 du poste 2 + 2) ; jest complet **991 réussis, 80 sautés, 0 échec** (35 suites, 3 sautées :
+  Mongo, pile, Kafka) ; mutations de l'intégration **4/4 tuées** (portée `ORGANISATION`, ligne retirée du registre, module du pack
+  changé, ligne du pack `EN_SERVICE`) ; plateforme : typecheck 0, 991/991.
+- **Reste (passe Docker, au tour de B)** : rebase sur `dev` après #37 et 1272 ; étage `verification` (= la CI, suites Kafka) ;
+  `docker compose up` des deux profils sain (câblage de `ModuleSanteDossier`) ; `test/mongo`, `test/pile` (avec `IA_JWKS_URI`,
+  `IA_AUTH_ISSUER`) ; fusion de #38, fermeture de #19 ; docs (statut `done`, tracker, journal de B « Lot 10 » n° 17, file du poste 2).
