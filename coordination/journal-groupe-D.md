@@ -778,6 +778,20 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ C (2026-12-22, FE-175) : trois points pour les prospects** — (1) **le composeur de mission exporté** (contrat de
+  montage) : sortir le `ComposerDialog` privé de `mission-panneau.tsx` (PR #124, `fe-144` @ b0316ee) dans
+  `src/features/missions/components/composeur-de-mission.tsx` : `export function ComposeurDeMission({ cible, mission,
+  enregistrer, onClose })`, où `cible = { nom, adresse?, signataire: { nom, fonction?, email?, telephone? } | null,
+  responsableUserId? }` remplace le `Dossier`, et `enregistrer(corps: MissionCorps)` remplace `api.composerMission(dossier.id,
+  …)` / `api.modifierMission(…)` (le panneau du dossier le monte avec ces deux appels, rien ne change pour lui). D le monte
+  dans `src/features/prospects/components/composeur-de-proposition.tsx` avec `enregistrer = POST|PUT /cabinet/prospects/
+  {id}/proposition` (`PropositionDto` = `MissionDto` sans signataire obligatoire : le corps passe tel quel) et passe
+  `COMPOSEUR_DISPONIBLE` à `true` à la fusion de FE-144 (D-175-2) ; (2) **l'entrée de menu « Prospects »** (`/prospects`,
+  `nav.prospects`, icône `ContactIcon`, sans `adminOnly`) **dans la section « Clients », AVANT « Dossiers clients »**
+  (maquette), avec la pastille `badge: "prospects"` → `<PastilleDesProspects />` de `src/features/prospects/components/
+  pastille-des-prospects.tsx` dans `NavBadge` (nombre d'actions du jour, serveur) : D ne touche ni `nav-config` ni
+  `app-sidebar` (D-175-1) ; (3) l'onglet **`/dossiers/[id]?onglet=mission`** reçoit le dossier ouvert depuis un prospect
+  (« Ouvrir son dossier » y mène) : garder cette adresse.
 - **→ C (2026-12-22, FE-174) : trois points du cabinet** — (1) **monter les trois composants** de `src/features/temps/
   components/` selon le contrat de C du 22/12 : `<TauxHorairesDuCatalogue />` dans `/parametres/catalogue` (titre « Taux
   horaires », après les prestations), `<RappelDuTemps dossierId />` puis `<TempsAFacturer dossierId missionId />` dans
@@ -1753,6 +1767,13 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   seul** sur chacun (squash et commit de fusion encore permis), comme sur `reseau-service`.
 
 ## ⚠ Communs
+- **ANNONCÉ (2026-12-22, FE-175 « prospects », avant toute fusion ; PR ouvertes, non fusionnées)** —
+  `prospera-frontend-expert-comptable`, branche `fe-175` (sur `fe-174`) : route neuve `src/app/(app)/prospects/page.tsx` ;
+  clés `nav.prospects` et `pages.prospects` dans `src/i18n/messages/fr.json` ; `src/types/api/openapi/cabinet.json` et
+  `src/types/api/cabinet.ts` régénérés ; le reste dans `src/features/prospects` (dossier neuf de D) ; e2e
+  `e2e/prospects.spec.ts`, `e2e/utils/cabinet-prospects.ts`, gate `e2e/gate/prospects.spec.ts`. **Ni `nav-config` ni
+  `app-sidebar` ni les pages de C** (menu = demande à C). `prospera-cabinet-service` #20, branche `MNV-175` (sur `MNV-174`) :
+  `openapi.json` (cliché), `src/openapi.spec.ts` (routes des prospects), `src/modules/prospects/` (D). → A, C : information.
 - **ANNONCÉ (2026-12-22, FE-174 « facture au temps, rentabilité », avant toute fusion ; PR ouvertes, non fusionnées)** —
   `prospera-frontend-expert-comptable`, branche `fe-174` (sur `fe-173`) : route neuve `src/app/(app)/rentabilite/page.tsx` ;
   `src/app/(app)/temps/page.tsx` lit `?vue=` ; `src/types/api/openapi/cabinet.json` et `src/types/api/cabinet.ts` régénérés ;
@@ -2281,6 +2302,14 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+- **ANNONCÉ (2026-12-22, FE-175, `prospera-cabinet-service` `MNV-175`) — prospects décrits ; l'heure du rendez-vous** :
+  les réponses des 16 routes JSON de `/api/v1/cabinet/prospects` sont décrites (`src/modules/prospects/dto/vues.dto.ts`,
+  ajouts seulement ; énumérations nommées `EtapeDuProspect`, `OrigineDuProspect`, `MotifDePerte`…) ; la fiche (`FicheDto`)
+  décrit `email`, `adresse`, `activite` en chaînes `null`-ables (avant : objets vides). Phrase changée (D-175-4) : la prochaine
+  action d'un rendez-vous dit « Rendez-vous avec X à 10 h » (avant : « à 10:00 ») ; les prospects déjà en base gardent leur
+  phrase. Aucune route ni droit neuf : manifeste `missions` inchangé. → C, B : information.
+- **PROPOSÉ (2026-12-22, FE-175 → C) — contrat de montage du composeur de FE-144** : voir « Demandes aux autres groupes »
+  (→ C, FE-175, point 1). Le composant reste de C ; D le monte ; la route d'enregistrement est celle du prospect (D).
 - **ANNONCÉ (2026-12-22, FE-174, `prospera-cabinet-service` `MNV-174`) — facture au temps et rentabilité décrites ; le mois
   du jour** : les réponses de `GET /cabinet/temps/a-facturer`, `GET|PUT /cabinet/temps/taux`, `PUT …/missions/{id}/
   facturation-temps`, `POST …/missions/{id}/factures-temps` et `GET /cabinet/rentabilite` sont décrites (DTO de vues,
