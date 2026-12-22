@@ -1,7 +1,8 @@
 # STORY-1255 : la finalité « repères sectoriels » au registre des consentements, et la recette de l'IA du cabinet
 
-Status: in-progress (2026-12-22) — lot 10 de B, n° 18 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 18 ;
-identifiant réservé par le plan). Story neuve : aucune PR du poste 2.
+Status: in-progress (2026-12-22) — code écrit et prouvé sans Docker, passe Docker en file (« Livré » ci-dessous). Lot 10 de B,
+n° 18 (`coordination/PLAN-LOT-9-2026-12-08.md` §4.2, ligne 18 ; identifiant réservé par le plan). Story neuve : aucune PR
+du poste 2.
 
 **Épics :** EPIC-157 (consentements), EPIC-260 (recette de l'IA) · **Points :** 5 · **Proposition :** P8 · **Rempart :** R6
 **Dépôts :** `prospera-plateforme` (étiquette `contrats-agent-v1.15`), `agent-instance`, `centrale-service`,
@@ -133,3 +134,44 @@ lot de C, après la relecture juridique. La ligne gardée reste au retrait (Q-PO
 
 L'écran (FE-183) ; la route qui dépose une commande et l'espace du dirigeant ; la demande d'accord et la lettre de mission ;
 la route de `bilan-service` (C) ; les classes de taille ; l'écran « par rapport au secteur ».
+
+## Livré (2026-12-22, sans Docker)
+
+| Dépôt | PR | État |
+|---|---|---|
+| `prospera-plateforme` | #75, `ff08cc4` → dev `6f3124e` | **fusionnée**, étiquette `contrats-agent-v1.15` |
+| `centrale-service` | #20, `8d2f32e` → dev `04ad63d` | **fusionnée** |
+| `prospera-apprentissage-service` | #3, `40a43da` → dev `a49f581` | **fusionnée** |
+| `agent-instance` (0.17.0) | #19, `c952bf5`, empilée sur #18 (1269) | brouillon : image à construire |
+| `prospera-dossier-service` | #79, `a62f827` | brouillon : `docker compose up` et suites Kafka à jouer |
+| `prospera-recette` | #46, `db4be83` | brouillon : la recette n'a jamais tourné |
+
+**Preuves sans Docker** (Node 24, poste Windows)
+
+- Plateforme : 1023/1023 (la conformité MongoDB est sautée). Centrale : 224/224, mTLS réel, 10 mutants sur 10.
+  Apprentissage : 17/17.
+- Agent : 401/401, mTLS réel, 48 mutants sur 48 sur les règles d'accord et de sortie.
+- Dossier : 438/438 en e2e, lint et `tsc` 0, 11 mutants sur 12 tués par un test (le 12e est équivalent : même 503).
+  jest 2069/2070 : 6 suites sur 126 sont rouges, parce que le binaire natif Kafka est bloqué sur le poste ; elles passent
+  avec une doublure du client Kafka.
+- Recette : 228/228 aux tests des aides. `npm run verifier` sort en 1 pour un fichier déjà mal formaté sur `dev`
+  (`src/profil-de-recette.spec.ts`), non touché ici.
+
+**Jamais exécuté**
+
+- La recette `ia-cabinet` (9 contrôles) et sa surcouche `docker-compose.ia.yml` : ni levée, ni lue par `docker compose config`.
+  AC-9 n'est donc qu'écrite. La mesure p95 n'existe pas ; elle ne vaudra que pour le palier P0.
+- Les images de l'agent 0.17.0 et de `dossier-service` ; un jeton d'un vrai `auth-service` devant l'agent ; Karapace.
+- Un agrégat calculé sur de vraies valeurs : `bilan-service` n'a pas la route, les tests emploient une source écrite pour eux.
+
+**Reste pour la passe Docker**
+
+1. Agent : #18 (1269) d'abord, puis #19 rebasée sur `dev` ; image et tests dans l'image.
+2. Dossier : étage `verification` (les suites que le binaire Kafka bloque sur le poste), `docker compose up`, puis fusion.
+3. `RECETTE_SURCOUCHES="../../docker-compose.socle.yml;../../docker-compose.ia.yml" npm run recette -- ia-cabinet`, puis fusion.
+
+**Limites connues**
+
+- **Aucun produit ne dépose encore un accord** : la route qui dépose une commande signée du dirigeant et la page de son espace
+  n'existent pas. La recette écrit la commande dans l'échange de l'agent. En production, tout dossier se lit `NON_DONNE`.
+- **Avant toute sortie réelle** : la relecture du texte, de la clause et des seuils par un juriste, puis une version `VALIDE`.
