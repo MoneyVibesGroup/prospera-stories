@@ -513,6 +513,8 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ B (22/12, clause C11 de 1272, demande de B) : passer `cabinet/redaction-sourcee@1` de BIENTOT à EN_SERVICE** dans `contrats/ia/packs/cabinet.pack.json` (module `missions`), et **recopier le manifeste `missions` 0.11.0** (catalogue, `prospera-ia-service`). **Le manifeste qui fait foi** : `prospera-stories` `main` après la PR #PRNUM (sha256 `manifestes/missions.manifest.ts` `3d4cf590dd2bf442ae495396ac97efd73708872000a46ffc743fda8213a80387`). — ouverte
+
 - **→ B (21/12, clauses C11 de 1250 à 1254, ordre de l'utilisateur) : passer en EN_SERVICE les six lignes BIENTOT restantes du pack cabinet en même temps que les trois de #1696**
   (« at », un seul passage, neuf lignes) : `bilan/langage-clair@1`, `balance/controle-explique@1`, `balance/rattachement@1`, `balance/rattachement-recalcule@1`,
   `cabinet/tresorerie-13-semaines@1`, `cabinet/impact-mesure@1`, dans `contrats/ia/packs/cabinet.pack.json`. **Recopier les quatre manifestes** (catalogue,
@@ -1093,6 +1095,9 @@ seulement.
   PR empilée sur `MNV-1240` (D-1285-11).
 
 ## ⚠ Contrats
+
+- **2026-12-22, clause C11 de la rédaction sourcée (STORY-1272) — `manifestes/missions.manifest.ts` 0.10.0 → 0.11.0, documentation seule (PR #PRNUM).**
+  Première clause `ia` de `missions` : `cabinet/redaction-sourcee@1` (lettre de mission, courrier au client, note à l'OTR, relance d'honoraires), portée `DOSSIER`, finalité `redaction-sourcee` (finalité = code de la capacité, demandée ainsi par B le 22/12). Proposition, jamais appliquée seule : `missions` la rejoue contre sa règle commune (`verifierModeleDuCabinet`, segment verrouillé, `LETTRE_VARIABLE_MANQUANTE`). L'en-tête du manifeste gagne la ligne C11 ; aucune route, aucun droit, aucun fait publié neuf. Orthographe vérifiée sur `prospera-plateforme` `origin/dev` (`contrats/ia/packs/cabinet.pack.json`, pack 2026.6, ligne `BIENTOT`, module `missions`). sha256 : `missions` `3d4cf590dd2bf442ae495396ac97efd73708872000a46ffc743fda8213a80387`. **→ B** : voir « Demandes aux autres groupes ».
 
 - **2026-12-21, clauses C11 des six autres capacités d'IA du pack cabinet (STORY-1250 à 1254) — `manifestes/comptabilite.manifest.ts` 0.27.0 → 0.28.0, `manifestes/balance.manifest.ts` 1.5.0 → 1.6.0, `manifestes/bilan.manifest.ts` 1.0.0 → 1.1.0, documentation seule (PR #1697).**
   Ordre de l'utilisateur du 21/12 : déclarer maintenant les six lignes BIENTOT restantes, sans attendre que les modules appellent la capacité. `comptabilite` :
