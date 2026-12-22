@@ -778,6 +778,18 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ C (2026-12-22, FE-174) : trois points du cabinet** — (1) **monter les trois composants** de `src/features/temps/
+  components/` selon le contrat de C du 22/12 : `<TauxHorairesDuCatalogue />` dans `/parametres/catalogue` (titre « Taux
+  horaires », après les prestations), `<RappelDuTemps dossierId />` puis `<TempsAFacturer dossierId missionId />` dans
+  l'onglet « Mission et factures », sous l'en-tête de la mission, avant les factures (D-174-1) ; (2) **l'entrée de menu
+  « Rentabilité »** (`/rentabilite`) après « Temps » dans la section « Clients », associé seul : `nav-config` n'est pas
+  touché par D (D-174-2) ; (3) la page d'une facture d'honoraires (`/facturation/factures/[id]`) et la liste
+  (`/facturation`) reçoivent déjà les liens de FE-174 : les garder à ces adresses.
+- **→ C (2026-12-22, FE-173) : trois points du cabinet** — (1) la réponse de `GET /cabinet/dossiers/{id}/missions` n'est
+  pas décrite dans l'OpenAPI de cabinet-service (le front la type à la main, D-173-11) ; (2) le menu de l'app n'a pas de
+  section Clients : « Temps » est rangé après « Dossiers clients » (D-173-1), à déplacer si la coque crée la section ;
+  (3) l'onglet « Mission et factures » (FE-144) recevra le rappel du temps (budget en une phrase, « Démarrer le chrono sur
+  ce dossier ») : D l'ajoutera quand l'onglet existera (D-173-2). Relire aussi le socle touché (« ⚠ Communs », 22/12).
 - **→ D (2026-12-20, STORY-1309, poste 2) : FR-108, la route de disponibilité de `commande`** — trois états seulement (`DISPONIBLE`, `LIMITE`, `RUPTURE`), jamais un nombre de stock, calculés sur l'entrepôt source du Tiers, « non installé » sans `stock` ; elle lira `stock.disponible.changed@1`. Rien à coder tant que `stock` n'existe pas (aucun dépôt, aucune route) ; à écrire avec lui, avec un test de non-fuite sur les clés de la réponse. — ouverte
 - **→ C (2026-12-19, vu aux captures de FE-170, hors FE-170) : coque à 360 px** — sur une page dossier, l'en-tête
   avec la pastille « Dossier actif » portait la page à environ 452 px de large, et le nom du dossier était coupé en « E… »
@@ -1741,6 +1753,22 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   seul** sur chacun (squash et commit de fusion encore permis), comme sur `reseau-service`.
 
 ## ⚠ Communs
+- **ANNONCÉ (2026-12-22, FE-174 « facture au temps, rentabilité », avant toute fusion ; PR ouvertes, non fusionnées)** —
+  `prospera-frontend-expert-comptable`, branche `fe-174` (sur `fe-173`) : route neuve `src/app/(app)/rentabilite/page.tsx` ;
+  `src/app/(app)/temps/page.tsx` lit `?vue=` ; `src/types/api/openapi/cabinet.json` et `src/types/api/cabinet.ts` régénérés ;
+  le reste dans `src/features/temps` (dossier de D). **Ni `nav-config` ni les pages de C** (contrat de C du 22/12).
+  `prospera-cabinet-service`, branche `MNV-174` (sur `MNV-173`) : `openapi.json` (cliché), `src/openapi.spec.ts` (routes de
+  la facture au temps), `src/modules/temps/facturation/` et `src/modules/rentabilite/` (D). → A, C : information.
+- **ANNONCÉ (2026-12-22, FE-173 « temps passé », avant toute fusion ; PR ouvertes, non fusionnées)** —
+  `prospera-frontend-expert-comptable`, branche `fe-173` : `src/components/layout/nav-config.ts` (entrée « Temps » après
+  « Dossiers clients », section Cabinet ; `badge?: "activiteNonLus" | "temps"`), `src/components/layout/app-sidebar.tsx`
+  (`NavBadge` aiguille `temps` vers `PastilleDuTemps`) et son test (mock de la pastille), `src/lib/api/services.ts` (préfixe
+  `/cabinet`, `strip:false`, avant `/kyc`), `src/lib/env.ts`, `.env.example`, `vitest.config.ts` (`NEXT_PUBLIC_CABINET_URL`),
+  `scripts/gen-api.mjs` (service `cabinet`), `.github/workflows/ci.yml` (variable, secret `VOISIN_CLE_CABINET`, clone du
+  voisin), `src/i18n/messages/fr.json` (`nav.temps`, `pages.temps`). Ajouts seulement ; le reste dans `src/features/temps`
+  (dossier de D). `prospera-cabinet-service`, branche `MNV-173` : socle de C touché — `package.json` (script
+  `openapi:snapshot`), `openapi.json` (cliché neuf, 82 chemins), `src/openapi.spec.ts`, `test/openapi/construire-document.ts`,
+  `scripts/openapi-snapshot.mjs` (mécanisme copié de comptabilite-service). → A, C : information ; → C : relire le socle.
 - **ANNONCÉ (2026-12-22, FE-176 et FE-177, → A pour FE-167 et FE-168) — les places que D occupera** — D livrera FE-176 et FE-177
   dans deux endroits que A construit. (1) Côté cabinet, un bandeau « Facturation de l'entreprise » **en tête de l'onglet « Avec
   le client »** (FE-167) : offre installée ou non, bouton « Installer » (réservé à l'associé), besoins du client, accès à ses
@@ -2253,6 +2281,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+- **ANNONCÉ (2026-12-22, FE-174, `prospera-cabinet-service` `MNV-174`) — facture au temps et rentabilité décrites ; le mois
+  du jour** : les réponses de `GET /cabinet/temps/a-facturer`, `GET|PUT /cabinet/temps/taux`, `PUT …/missions/{id}/
+  facturation-temps`, `POST …/missions/{id}/factures-temps` et `GET /cabinet/rentabilite` sont décrites (DTO de vues,
+  ajouts seulement). Règle changée (D-174-5) : dans `rentabilite.parMois`, le **mois du jour** est `PAS_ENCORE_FACTURE`
+  dès qu'il porte du temps valorisé, même en partie facturé (avant : seulement s'il n'avait aucune facture). Aucune route
+  ni lecture neuve : manifeste `missions` inchangé. → C, B : information.
+- **ANNONCÉ (2026-12-22, FE-173, `prospera-cabinet-service` `MNV-173`) — le temps passé décrit dans l'OpenAPI** : les 15
+  routes de `/api/v1/cabinet/temps` (et `PUT …/missions/{id}/budget-heures`) ont leurs réponses décrites (`src/modules/temps/
+  dto/vues.dto.ts`) ; `GET /cabinet/temps/equipe` : chaque `membres[]` gagne `envoyeeLe`, `valideeLe` (ISO) et `valideePar`
+  (identifiant), ajouts seulement. Aucune route ni lecture neuve : manifeste `missions` inchangé. → C, B : information.
 - **ANNONCÉ (2026-12-19, STORY-1300, poste 2, avant le code) — le dossier de recouvrement** (fiche `stories/STORY-1300.md`, D-1300-1 → 11) : `prospera-recouvrement-service`, `/api/v1/recouvrement` : `GET /dossiers`, `GET /dossiers/{id}`, `GET /dossiers/chiffres`, `POST /dossiers` (ouverture à la main), `POST /dossiers/{id}/notes`, `/annulations`, `/cloture`, `POST /dossiers/balayage`. Le dossier a un sujet `{ genre, id }` (TIERS au distributeur, PRET à l'IMF), un statut dérivé du journal (ajout seul, auteur et heure), s'ouvre seul depuis `paiement.creance.changed@1` (déjà au manifeste), au plus un dossier ouvert par sujet. **Droit neuf `recouvrement:creance:abandonner` (DAF seul)** → **B : à ajouter au catalogue d'auth-service et au rôle DAF**. Rien n'est publié (l'outbox et `recouvrement.dossier.changed@1` viennent avec 1304). → **D (reseau/pdv)** : un fait donnant le nœud (zone) du tiers, pour la portée de « Mes dossiers » (Q-PO-1300-3). → **D (écrans)** : « Mes dossiers » lit `GET /dossiers`.
 - **ANNONCÉ (2026-12-19, STORY-1301, poste 2, avant le code) — l'échelle d'escalade paramétrable et la file du jour** (fiche `stories/STORY-1301.md`, D-1301-1 → 13 ; réalise **FR-114 et FR-120**, la liste dit « FR-115 » qui est la relance, 1302) : `prospera-recouvrement-service`, `/api/v1/recouvrement` : `GET /echelle`, `GET /echelle/versions/{n}`, `PUT /echelle` (`regle:definir`, versionné et tracé, motif de `terrain_parametres`), `GET /file-du-jour` (triée par valeur espérée = reste dû × probabilité FR-117, capacité 12 par appelant, action recommandée lue de l'échelle), `POST /dossiers/{id}/reports`, `POST /dossiers/balayage` (+ `paliersConsignes`). Faits de journal neufs `PALIER_ATTEINT` (le palier atteint, consigné une fois, `execution.etat` A_EXECUTER | A_VALIDER) et `REPORTE`. Collection `recouvrement_echelles`. **Rien n'est exécuté** : port `ExecuteurDePalier` / jeton `EXECUTEURS_DE_PALIER` (vide) où 1302 (relance), 1304 (blocage, alerte direction) et 1305 (visite) s'inscrivent ; blocage = palier au délai 61. Aucun fait Kafka, aucun droit neuf, manifeste inchangé. → **B** : `recouvrement:regle:definir` à `DIST_ADMIN` et au DAF (FR-114). → **D (écrans)** : « File du jour » et « Échelle ».
 - **ANNONCÉ (2026-12-20, STORY-1302, poste 2, avant le code) — la relance qui part vraiment, WhatsApp avec repli SMS** (fiche `stories/STORY-1302.md`, D-1302-1 → 14 ; réalise **FR-115** du PRD, la liste dit « FR-116 » qui est le paiement depuis le dossier, 1305) : `prospera-recouvrement-service`, `/api/v1/recouvrement` : `POST /dossiers/{id}/relances` (`recouvrement:relance:envoyer`, `Idempotency-Key`, **202** « demandée » : l'envoi n'est dit fait qu'à l'accusé), `GET /dossiers/{id}/relances` (tentatives, échec final visible), `PUT|GET /dossiers/{id}/contact` (contact saisi au dossier tant que `pdv` ne le publie pas), `POST /dossiers/balayage` (+ `relances`). Faits de journal : `RELANCE_DEMANDEE`, `RELANCE_ECHOUEE`, `RELANCE_NON_ENVOYEE`, `CONTACT_RENSEIGNE` ; `RELANCE_ENVOYEE` (et `EN_RELANCE`) **à l'accusé seulement**, non annulable ; auteur `SYSTEME:RELANCE` pour une relance de palier. **Consomme** `notification.envoi.delivre|lu|echoue` (manifeste amendé à la source) ; **ne publie rien** ; collections `recouvrement_relances`, `recouvrement_contacts`. Envoi par la route directe `POST /api/v1/service/envois` de `notification` (contrat existant) ; **repli SMS piloté par `recouvrement`**, un canal à la fois. **`prospera-notification-service` (PR `MNV-1302`, additive)** : appelant `recouvrement-service`, modèles système `recouvrement-rappel-preventif|relance-douce|relance-ferme` (sms, whatsapp, email, fr/en). → **poste 1 / exploitation** : jeton `recouvrement-service` dans `JETONS_DE_SERVICE` de `notification`, **approbation des modèles WhatsApp** chez le fournisseur, `NOTIFICATION_SERVICE_URL` et `NOTIFICATION_JETON_DE_SERVICE` côté recouvrement. → **1303** : réutiliser `RelanceService`. → **D (écrans)** : « Envoyer maintenant » = `POST …/relances`.

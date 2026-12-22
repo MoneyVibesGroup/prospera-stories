@@ -8239,6 +8239,7 @@
               <div class="f188" data-f188="missions" style="margin-top:1rem"></div>
               <div data-mis-root data-mis-cat style="margin-top:1rem"></div>
               <div data-tps-root data-tft-root data-tft-taux style="margin-top:1rem"></div>
+              <div class="dc-note" data-note data-a-venir="FE-144"><b>FE-174 · à venir avec FE-144.</b> Les taux horaires sont livrés par D (composant <code>TauxHorairesDuCatalogue</code>) ; ils paraissent dans l’app quand FE-144 (C) livre la page « Catalogue », après la liste des prestations, sous le titre « Taux horaires ». La vue « À facturer » et la page « Rentabilité » sont livrées ; « Voir la facture » et « Voir les factures » mènent aux pages de FE-144.</div>
               <div class="dc-note" data-note><b>FE-144 · catalogue.</b> Créer, modifier, retirer une prestation (AC-2) ; une prestation déjà facturée ne se supprime pas (pas de bouton « Supprimer », seulement « Retirer », qui la cache des nouvelles missions et la garde sur les factures émises). Un forfait se facture une fois, un abonnement à chaque période, un volume à l’unité. Le prix et la TVA d’une mission sont une <b>copie</b> prise à la composition : changer le catalogue ne touche pas une lettre signée. Réglages : abonnement en brouillon ou émis directement (AC-3), compte d’encaissement choisi <b>parmi les comptes du cabinet seulement</b> (aucun compte de Money Vibes n’est proposé). Droit <code>missions:catalogue:gerer</code> (associé) ; le collaborateur ne voit pas cette page (comme le profil du cabinet) mais compose ses missions depuis ce catalogue. Contrat à confirmer (voir l’onglet « Mission et factures » d’un dossier, notes de conception).</div>
             </section>
 
@@ -8275,6 +8276,7 @@
   <li><b>6 · Bientôt, rien de promis</b> : la facture au temps passé et la rentabilité (FE-174, STORY-1182 et 1183) ; la valorisation au taux horaire du collaborateur ; l’envoi automatique d’un rappel le vendredi ; l’export du temps.</li>
   </ul></div>
               <div class="dc-note" data-note><b>FE-173 · chiffres et contrôle.</b> Aucun total n’est écrit à la main : <code>prototypes/exemples/generer-temps-fe173.py</code> lit les missions de FE-144 et les membres de FE-166, fabrique les saisies des semaines du 2 au 30 novembre et s’arrête si le temps d’un membre ne se retrouve pas à l’identique par jour, par mission et par semaine, si une semaine verrouillée ne l’a pas été par un associé, si une mission non signée porte du temps ou si les deux alertes de la démonstration ne tiennent plus (Pharmacie du Golfe dépasse son budget, Ets Kossi est à plus de 80 %). <code>window.__lot8e173.verifier()</code> relit tout : heures par jour = par mission = total (état <b>et</b> écran) ; consommé recalculé, restant et dépassement ; consommé jamais plus grand que tout le temps noté ; aucune ligne d’une semaine verrouillée n’a bougé ; une habitude jamais prise deux fois ; pas de « undefined » ni de code de refus à l’écran ; missions et clients ceux de FE-144. Il rend <code>[]</code>.</div>
+              <div class="dc-note" data-note><b>FE-173 · aligné le 22/12 sur l’écran livré (STORY-1181, lot 9 de D).</b> Décisions D-173-1 → 12 (fiche <code>frontend-stories/FE-173.md</code>, « Livraison ») : plus de « Reprendre » habitude par habitude (le serveur reprend la semaine entière : « Tout reprendre ») ; plus de « Prévenir l’associé » ni de « Lui rappeler » (aucune route, le rappel est nommé pour plus tard) ; module non ouvert : « Voir les modules du cabinet » remplace « Demander l’ouverture ». Dans l’app, la page « Temps » est dans la section Cabinet après « Dossiers clients » (pas de section Clients dans le menu, écart de la coque) ; le rappel de l’onglet « Mission et factures » attend cet onglet (FE-144 de C).</div>
               <div class="dc-note" data-note><b>Pour la démonstration (FE-173).</b> Aujourd’hui, c’est le lundi 30/11/2026. Kofi (collaborateur) a déjà ses 2 h d’habitude du lundi (« Nous sommes vendredi 04/12 » prépare le reste de sa semaine et permet de la valider) ; Awa (associée) voit deux semaines de l’équipe à valider (Kofi et Emmanuel, semaine du 23/11) et sa propre semaine du 23/11 à compléter (« Tout reprendre », puis « Valider ma semaine ») ; Pharmacie du Golfe a dépassé son budget, Ets Kossi est à 81 %. Rôle : sélecteur du bandeau, ou boutons ci-dessous.
                 <div class="dp-rig" style="margin-top:0.5rem"><b>Banc d’essai (FE-173).</b>
                   <button class="btn btn-ghost btn-sm" type="button" data-tps-bench="neuf">Remettre à neuf</button>
@@ -9551,6 +9553,7 @@
               <div class="plan-wrap" data-dc-tabpanel="mission" hidden>
                 <div data-tps-root data-tps-rappel></div>
                 <div data-tps-root data-tft-root data-tft-dos></div>
+                <div class="dc-note" data-note data-a-venir="FE-144"><b>FE-174 · à venir avec FE-144.</b> Le rappel du temps et « Temps à facturer » sont livrés par D (composants <code>RappelDuTemps</code> et <code>TempsAFacturer</code>) ; ils paraissent dans l’app quand FE-144 (C) livre cet onglet, sous l’en-tête de la mission et avant les factures.</div>
                 <div data-mis-root data-mis-dos></div>
                 <div data-mis-root data-l144 style="margin-top:1rem"></div>
                 <div class="a9" data-a9="rediger" style="margin-top:1rem"></div>
@@ -45330,7 +45333,7 @@
       var tous = sems(), i = tous.indexOf(sem);
       h += '<div class="tps-nav"><button type="button" class="btn btn-ghost btn-sm" data-tps-act="prec"' + (i <= 0 ? ' disabled' : '') + ' aria-label="Semaine précédente">‹</button><b data-tps-sem>Semaine du ' + jolie(sem) + ' au ' + jolie(plus(sem, 6)) + '</b><button type="button" class="btn btn-ghost btn-sm" data-tps-act="suiv"' + (i >= tous.length - 1 ? ' disabled' : '') + ' aria-label="Semaine suivante">›</button>'
         + (sem !== lundi(S.auj) ? '<button type="button" class="tps-lien" data-tps-act="courante">Revenir à cette semaine</button>' : '<span class="tps-pill info">Cette semaine</span>') + ' ' + pillStatut(s) + '</div>';
-      if (U.sansDroit) h += '<div class="tps-note warn">' + IC.warn + '<span>Vous pouvez consulter votre temps, pas le noter : l’associé doit vous en donner le droit. <button type="button" class="tps-lien" data-tps-act="prevenir">Prévenir l’associé</button></span></div>';
+      if (U.sansDroit) h += '<div class="tps-note warn">' + IC.warn + '<span>Vous pouvez consulter votre temps, pas le noter : l’associé doit vous en donner le droit.</span></div>';
       if (U.msg) h += '<div class="tps-note ok" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
       if (U.err) h += '<div class="tps-note bad" role="alert">' + IC.warn + '<span>' + esc(U.err) + '</span></div>';
       var np = enAttente();
@@ -45362,7 +45365,7 @@
             + '<div class="act">' + (ed ? '<button type="button" class="tps-lien" data-tps-act="retirer" data-id="' + e.id + '">Retirer</button>' : (s.statut === 'VERROUILLEE' ? IC.lock : '')) + '</div></div>';
         });
         if (modifiable(me, sem)) habitudesA(me, sem).filter(function (x) { return x.date === j; }).forEach(function (x) {
-          h += '<div class="tps-row prevu" data-tps-prevu="' + x.h.id + '"><div><div class="t">Prévu : ' + esc(x.h.lib) + '</div><small>' + esc(libMis(x.h.mission)) + ' · votre habitude du ' + JOURS[x.h.jour - 1] + '</small></div><div class="n">' + hm(x.h.min) + '</div><div class="act"><button type="button" class="tps-lien" data-tps-act="reprendre-une" data-id="' + x.h.id + '" data-date="' + j + '">Reprendre</button></div></div>';
+          h += '<div class="tps-row prevu" data-tps-prevu="' + x.h.id + '"><div><div class="t">Prévu : ' + esc(x.h.lib) + '</div><small>' + esc(libMis(x.h.mission)) + ' · votre habitude du ' + JOURS[x.h.jour - 1] + '</small></div><div class="n">' + hm(x.h.min) + '</div><div class="act"></div></div>';
         });
         if (!Lj.length && !(modifiable(me, sem) && habitudesA(me, sem).some(function (x) { return x.date === j; }))) h += '<small style="color:var(--muted-fg)">Rien noté ce jour-là.</small>';
         h += '</section>';
@@ -45432,7 +45435,6 @@
           var s = st(m.id, sem), tot = totalSem(m.id, sem), soi = m.id === moi().id;
           h += '<div class="tps-sem"><div>Semaine du ' + jolie(sem) + ' <small>' + (s.statut === 'VERROUILLEE' ? 'Validée par ' + esc(nomDe(s.validePar)) + ' le ' + jjmmaa(s.valideLe) : s.statut === 'SOUMISE' ? 'Envoyée le ' + jjmmaa(s.soumisLe) : sem === lundi(S.auj) ? 'Semaine en cours' : tot ? 'Pas encore envoyée' : 'Rien de noté') + '</small></div><div class="n">' + hm(tot) + '</div><div class="act">';
           if (s.statut === 'SOUMISE' && !soi) h += '<button type="button" class="btn btn-ghost btn-sm" data-tps-act="valider-une" data-id="' + m.id + '" data-sem="' + sem + '"' + (!S.ouvert || U.sansDroit ? ' disabled' : '') + '>Valider cette semaine</button>';
-          else if (s.statut === 'OUVERTE' && tot && !soi && sem !== lundi(S.auj)) h += '<button type="button" class="tps-lien" data-tps-act="prevenir-un" data-id="' + m.id + '">Lui rappeler</button>';
           else if (s.statut === 'OUVERTE' && soi && tot) h += '<button type="button" class="tps-lien" data-tps-act="ouvrir-semaine" data-sem="' + sem + '">Ouvrir ma semaine</button>';
           else h += pillStatut(s);
           h += '</div></div>';
@@ -45446,7 +45448,7 @@
       if ((U.vue === 'equipe' || U.vue === 'facturer') && !admin()) U.vue = 'semaine';
       var h;
       if (!S.ouvert) {
-        root.innerHTML = '<div class="tps-head"><div><h3>Temps passé</h3></div></div><div class="tps-empty"><p style="margin:0 0 0.6rem">Le temps passé n’est pas encore ouvert pour votre cabinet.</p><button type="button" class="btn btn-primary" data-tps-act="demander">Demander l’ouverture</button></div>';
+        root.innerHTML = '<div class="tps-head"><div><h3>Temps passé</h3></div></div><div class="tps-empty"><p style="margin:0 0 0.6rem">Le temps passé n’est pas encore ouvert pour votre cabinet.</p><button type="button" class="btn btn-primary" data-plan-goto="home" data-tps-modules>Voir les modules du cabinet</button></div>';
         majNav(); rendRappel(); return;
       }
       if (sems().indexOf(U.sem) < 0) U.sem = lundi(S.auj);
@@ -45767,10 +45769,11 @@
 
     /* ── la facture au temps passé ── */
     function marques() { var o = {}, m = M(); if (m) m.factures.forEach(function (f) { f.lignes.forEach(function (l) { (l.tps || []).forEach(function (id) { o[id] = f; }); }); }); return o; }
+    function moisMoins(k, n) { var a = +k.slice(0, 4), mm = +k.slice(5, 7) - n; while (mm < 1) { mm += 12; a--; } return a + '-' + pad(mm); }
+    /* FE-174 (D-174-6) : comme l'app, on propose le mois du jour et les deux d'avant. */
     function moisDispo() {
-      var m = M(), t = T(), o = {}; if (!m || !t) return [];
-      t.entrees.forEach(function (e) { var mi = missionDe(m, e.mission); if (e.mission !== 'INTERNE' && signee(mi) && S.facturable[e.mission]) o[e.date.slice(0, 7)] = 1; });
-      o[t.auj.slice(0, 7)] = 1; return Object.keys(o).sort();
+      var t = T(); if (!t) return [];
+      var k = t.auj.slice(0, 7); return [moisMoins(k, 2), moisMoins(k, 1), k];
     }
     function moisDef() {
       var l = moisDispo(), r = null; l.forEach(function (k) { if (candidats(k).missions.length) r = k; });
@@ -45842,13 +45845,13 @@
       ids.forEach(function (id) { var d = c.dos[id]; if (!pire || d.marge < c.dos[pire].marge) pire = id; if (d.marge > 0 && (!meilleur || d.marge > c.dos[meilleur].marge)) meilleur = id; });
       if (pire && c.dos[pire].marge < 0) {
         var d = c.dos[pire], f = genreDe(m, pire) === 'f', pf = !S.facturable[pire];
-        out.push({ ton: 'bad', id: pire, txt: d.nom + ' vous coûte plus ' + (f ? 'qu’elle' : 'qu’il') + ' ne rapporte : ' + fr(d.fact) + ' F facturés pour ' + fr(d.valo) + ' F de temps passé (' + hm(d.min) + '), soit ' + fcfa(d.marge) + '.' + (pf ? ' Son temps ne se facture pas en plus du forfait : proposez un avenant, ou facturez ses heures au temps passé.' : ' Pensez à facturer ses heures validées.'), flag: pf ? pire : null });
+        out.push({ ton: 'bad', id: pire, txt: 'Le dossier ' + d.nom + ' vous coûte plus qu’il ne rapporte : ' + fr(d.fact) + ' F facturés pour ' + fr(d.valo) + ' F de temps passé (' + hm(d.min) + '), soit ' + fcfa(d.marge) + '.' + (pf ? ' Son temps ne se facture pas en plus du forfait : proposez un avenant, ou facturez ses heures au temps passé.' : ' Pensez à facturer ses heures validées.'), flag: pf ? pire : null });
       } else out.push({ ton: 'ok', txt: 'Aucun dossier ne vous coûte plus qu’il ne rapporte : chacun couvre son temps passé.' });
       if (meilleur) { var b = c.dos[meilleur]; out.push({ ton: 'ok', txt: b.nom + ' est votre dossier le plus rentable : ' + fr(b.marge) + ' F de marge' + (pct(b) != null ? ' (' + pct(b) + ' % de ce que vous lui avez facturé)' : '') + '.' }); }
       if (cand.missions.length) {
         var un = cand.missions.length === 1 ? cand.missions[0] : null, apres = '';
         if (un && !un.manque.length && c.dos[un.id]) { var d2 = c.dos[un.id], x2 = { fact: d2.fact + un.ht, marge: d2.marge + un.ht }; apres = ' En les facturant, sa marge passe de ' + fcfa(d2.marge) + ' à ' + fcfa(x2.marge) + '.'; }
-        out.push({ ton: 'warn', txt: 'Le temps validé de ' + moisNom(cand.mois) + ' n’est pas encore facturé : ' + hm(somme(cand.missions, function (x) { return x.min; })) + ' chez ' + cand.missions.map(function (x) { return x.nom; }).join(' et ') + ', soit ' + fr(somme(cand.missions, function (x) { return x.ht; })) + ' F HT à facturer.' + apres, facturer: true });
+        out.push({ ton: 'warn', txt: 'Le temps validé n’est pas encore facturé : ' + hm(somme(cand.missions, function (x) { return x.min; })) + ' chez ' + cand.missions.map(function (x) { return x.nom; }).join(' et ') + ', soit ' + fr(somme(cand.missions, function (x) { return x.ht; })) + ' F HT à facturer.' + apres, facturer: true });
       } else out.push({ ton: 'ok', txt: 'Tout le temps validé qui se facture est déjà dans une facture.' });
       return out;
     }
@@ -45866,7 +45869,7 @@
       var h = '<article class="tps-card off" data-tft-deja="' + mid + '"><div class="top"><div><b>' + esc(nomMission(m, mid)) + '</b><small>Déjà facturé : ' + hm(somme(Object.keys(dj), function (k) { return dj[k].min; })) + '</small></div><span class="tps-pill ok">' + IC.ok + ' Facturé</span></div>';
       Object.keys(dj).forEach(function (k) {
         var f = dj[k].f;
-        h += '<p class="tps-phrase">' + hm(dj[k].min) + ' dans ' + (f.numero ? 'la facture <b>' + esc(f.numero) + '</b>, émise le ' + jjmmaa(f.emiseLe) : 'un <b>brouillon</b> de facture (sans numéro)') + '. Ces heures ne se refacturent pas.</p><div class="tps-acts">'
+        h += '<p class="tps-phrase">' + hm(dj[k].min) + ' dans ' + (f.numero ? 'la facture <b>' + esc(f.numero) + '</b>' : 'un <b>brouillon</b> de facture (sans numéro)') + '. Ces heures ne se refacturent pas.</p><div class="tps-acts">'
           + (f.etat === 'BROUILLON' && admin() ? '<button type="button" class="btn btn-primary btn-sm" data-tft-act="emettre" data-fid="' + f.id + '">Émettre la facture</button>' : '')
           + '<button type="button" class="btn btn-ghost btn-sm" data-tft-act="voir" data-fid="' + f.id + '">Voir la facture</button></div>';
       });
@@ -45879,7 +45882,7 @@
       var mois = moisCourant(), c = candidats(mois), h = '', dispo = moisDispo(), nvTot = somme(Object.keys(c.nonValide), function (k) { return c.nonValide[k]; });
       if (U.msg) h += '<div class="tps-note ok" role="status" data-tft-msg>' + IC.ok + '<span>' + esc(U.msg) + (U.fids && U.fids.length ? ' <button type="button" class="tps-lien" data-tft-act="voir-liste">Voir les factures</button>' : '') + '</span></div>';
       if (U.err) h += '<div class="tps-note bad" role="alert">' + IC.warn + '<span>' + esc(U.err) + '</span></div>';
-      if (dispo.length > 1) h += '<div class="tps-acts"><label style="display:flex;gap:0.4rem;align-items:center;font-size:0.82rem;color:var(--muted-fg)">Mois <select data-tft-f="mois" aria-label="Mois à facturer">' + dispo.map(function (k) { return '<option value="' + k + '"' + (k === mois ? ' selected' : '') + '>' + esc(moiLabel(k)) + '</option>'; }).join('') + '</select></label></div>';
+      if (dispo.length) h += '<div class="tps-acts"><label style="display:flex;gap:0.4rem;align-items:center;font-size:0.82rem;color:var(--muted-fg)">Mois <select data-tft-f="mois" aria-label="Mois à facturer">' + dispo.map(function (k) { return '<option value="' + k + '"' + (k === mois ? ' selected' : '') + '>' + esc(moiLabel(k)) + '</option>'; }).join('') + '</select></label></div>';
       if (c.missions.length) {
         var pret = c.missions.filter(function (x) { return !x.manque.length; }), n = pret.length;
         h += '<div class="tps-hero" data-tft-hero="afacturer" data-tft-min="' + c.min + '" data-tft-ht="' + c.ht + '"><div><b>' + hm(somme(c.missions, function (x) { return x.min; })) + ' validées de ' + moisNom(mois) + ' sont prêtes à facturer</b><span class="sub">' + fr(somme(c.missions, function (x) { return x.ht; })) + ' F HT, TVA en plus, chez ' + c.missions.map(function (x) { return esc(x.nom); }).join(' et ') + '. Une facture d’honoraires par dossier, numérotée à la suite des vôtres.</span></div>'
@@ -45918,7 +45921,7 @@
         h += admin() ? '<div class="tps-acts"><button type="button" class="btn btn-primary" data-tft-act="facturer" data-id="' + mi.id + '" data-mois="' + mois + '"' + (x.manque.length ? ' disabled' : '') + '>Facturer les ' + hm(x.min) + ' validées de ' + moisNom(mois) + '</button></div>' : '<small>' + IC.lock + ' Seul l’associé prépare et émet les factures : il voit ce temps à facturer.</small>';
       } else {
         h += '<p class="tps-phrase">' + (dj ? 'Tout le temps validé de ' + moisNom(mois) + ' est déjà facturé.' : 'Rien de validé à facturer pour ' + moisNom(mois) + '.') + '</p>';
-        if (dj) Object.keys(dj).forEach(function (k) { var f = dj[k].f; h += '<small>' + hm(dj[k].min) + ' dans ' + (f.numero ? 'la facture ' + esc(f.numero) : 'un brouillon de facture, à émettre ci-dessus') + '. Ces heures ne se refacturent pas.</small>'; });
+        if (dj) Object.keys(dj).forEach(function (k) { var f = dj[k].f; h += '<small>' + hm(dj[k].min) + ' dans ' + (f.numero ? 'la facture ' + esc(f.numero) : 'un brouillon de facture, à émettre ci-dessous') + '. Ces heures ne se refacturent pas.</small>'; });
       }
       if (nv) h += '<small>' + IC.info + ' ' + hm(nv) + ' attendent la validation de l’associé : elles ne se facturent pas encore.</small>';
       el.innerHTML = h + '</section>';
@@ -45959,7 +45962,7 @@
     function rendRent() {
       var el = rootRent; if (!el) return;
       var c = calc(); if (!c) { el.innerHTML = ''; return; }
-      var h = '<div class="tps-head"><div><h3>Rentabilité</h3><p>Ce que chaque dossier rapporte, une fois le temps de l’équipe compté. Vous êtes ' + esc(moi().name) + '.</p></div></div>';
+      var h = '<div class="tps-head"><div><h3>Rentabilité</h3><p>Ce que chaque dossier rapporte, une fois le temps de l’équipe compté, de ' + esc(moiLabel(moisMoins(T().auj.slice(0, 7), 11))) + ' à ' + esc(moiLabel(T().auj.slice(0, 7))) + '.</p></div></div>';
       if (!ouvert()) { el.innerHTML = h + '<div class="tps-empty"><p style="margin:0 0 0.6rem">La rentabilité s’ouvre avec les missions et le temps passé.</p><button type="button" class="btn btn-primary" data-tps-act="demander">Demander l’ouverture</button></div>'; return; }
       if (!admin()) { el.innerHTML = h + '<div class="tps-empty" data-tft-refus>' + IC.lock + ' Réservé à l’associé du cabinet : la rentabilité montre ce que coûte le temps de chaque collaborateur.</div>'; return; }
       var ms = messages(c);
@@ -45969,23 +45972,18 @@
         + [['dossiers', 'Par dossier et mission'], ['collab', 'Par collaborateur'], ['mois', 'Par mois']].map(function (v) { return '<button type="button" class="tps-chip" data-tft-vue="' + v[0] + '" aria-pressed="' + (U.vue === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>';
       h += '<div class="tps-list" data-tft-vue-liste="' + U.vue + '">';
       if (U.vue === 'collab') {
-        TP.membres.forEach(function (mb) { var x = c.mem[mb.id]; if (!x) return; h += '<article class="tps-card" data-tft-ligne="' + x.id + '" data-tft-fact="' + x.fact + '" data-tft-enc="' + x.enc + '" data-tft-valo="' + x.valo + '"><div class="top"><div><b>' + esc(x.nom) + '</b><small>' + hm(x.min) + ' sur les dossiers' + (mb.statut === 'suspended' ? ' · ne fait plus partie de l’équipe' : '') + '</small></div><span class="tps-pill ' + ton(x) + '">' + dit(x) + '</span></div>' + metriques(x) + '</article>'; });
+        TP.membres.slice().sort(function (a, b) { return a.nom.localeCompare(b.nom, 'fr'); }).forEach(function (mb) { var x = c.mem[mb.id]; if (!x) return; h += '<article class="tps-card" data-tft-ligne="' + x.id + '" data-tft-fact="' + x.fact + '" data-tft-enc="' + x.enc + '" data-tft-valo="' + x.valo + '"><div class="top"><div><b>' + esc(x.nom) + '</b><small>' + hm(x.min) + ' sur les dossiers' + (mb.statut === 'suspended' ? ' · ne fait plus partie de l’équipe' : '') + '</small></div><span class="tps-pill ' + ton(x) + '">' + dit(x) + '</span></div>' + metriques(x) + '</article>'; });
         if (c.sans.fact || c.sans.enc) h += '<small>Honoraires sans temps noté : ' + fr(c.sans.fact) + ' F facturés, non attribués à un collaborateur.</small>';
         h += '<small>La part d’un collaborateur : les honoraires de chaque dossier, répartis selon ce que valent ses heures au taux facturé (une heure d’associé pèse plus qu’une heure de collaborateur). Sa marge = sa part − le coût de ses heures.</small>';
       } else if (U.vue === 'mois') {
-        Object.keys(c.mois).sort().forEach(function (k) { var x = c.mois[k]; h += '<article class="tps-card" data-tft-ligne="' + k + '" data-tft-fact="' + x.fact + '" data-tft-enc="' + x.enc + '" data-tft-valo="' + x.valo + '"><div class="top"><div><b>' + esc(moiLabel(k)) + '</b><small>' + (k === 'AVANT' ? 'Temps repris sans détail : à ne pas comparer aux mois suivants.' : x.enCours ? 'Le mois n’est pas fini : son temps noté n’est pas encore passé en facture. Ce n’est pas une perte.' : 'Honoraires émis ce mois-là, contre le temps noté ce mois-là.') + '</small></div>' + (x.enCours ? '<span class="tps-pill info">Mois en cours</span>' : '<span class="tps-pill ' + ton(x) + '">' + dit(x) + '</span>') + '</div>' + (x.enCours ? metriquesCours(x) : metriques(x)) + '</article>'; });
-        var dn = Object.keys(c.mois).filter(function (k) { return c.mois[k].enCours; }).pop(), cm = candidats(moisCourant());
-        if (dn && dn !== 'AVANT' && c.mois[dn].enCours && c.mois[dn].attente > 0 && cm.missions.length) h += '<div class="tps-note">' + IC.info + '<span>Le mois de ' + moisNom(dn) + ' n’est pas fini : ' + fr(c.mois[dn].attente) + ' F de temps ne sont pas encore facturés (ce n’est pas une perte). ' + hm(cm.min) + ' sont prêtes à facturer. <button type="button" class="tps-lien" data-tft-act="aller-facturer">Les facturer</button></span></div>';
+        Object.keys(c.mois).sort().forEach(function (k) { var x = c.mois[k]; h += '<article class="tps-card" data-tft-ligne="' + k + '" data-tft-fact="' + x.fact + '" data-tft-enc="' + x.enc + '" data-tft-valo="' + x.valo + '"><div class="top"><div><b>' + esc(moiLabel(k === 'AVANT' ? moisMoins(TP.debut.slice(0, 7), 1) : k)) + '</b><small>' + (x.enCours ? 'Son temps noté n’est pas encore passé en facture. Ce n’est pas une perte.' : 'Honoraires émis ce mois-là, contre le temps noté ce mois-là.') + '</small></div>' + (x.enCours ? '<span class="tps-pill info">Pas encore facturé</span>' : '<span class="tps-pill ' + ton(x) + '">' + dit(x) + '</span>') + '</div>' + (x.enCours ? metriquesCours(x) : metriques(x)) + '</article>'; });
       } else {
         c.ordre.forEach(function (id) {
           var x = c.dos[id], mi = missionDe(M(), id); if (!signee(mi) && !x.fact && !x.min) return;
-          h += '<article class="tps-card' + (x.marge < 0 ? ' bad' : '') + '" data-tft-ligne="' + id + '" data-tft-fact="' + x.fact + '" data-tft-enc="' + x.enc + '" data-tft-valo="' + x.valo + '"><div class="top"><div><b>' + esc(x.nom) + '</b><small>Mission' + (mi ? ' depuis le ' + jjmmaa(mi.effet) : '') + ' · ' + hm(x.min) + ' notées · ' + (S.facturable[id] ? 'temps facturé en plus' : 'temps compris dans le forfait') + '</small></div><span class="tps-pill ' + ton(x) + '">' + dit(x) + '</span></div>' + metriques(x) + '</article>';
+          h += '<article class="tps-card' + (x.marge < 0 ? ' bad' : '') + '" data-tft-ligne="' + id + '" data-tft-fact="' + x.fact + '" data-tft-enc="' + x.enc + '" data-tft-valo="' + x.valo + '"><div class="top"><div><b>' + esc(x.nom) + '</b><small>' + hm(x.min) + ' notées · ' + (S.facturable[id] ? 'temps facturé en plus' : 'temps compris dans le forfait') + '</small></div><span class="tps-pill ' + ton(x) + '">' + dit(x) + '</span></div>' + metriques(x) + '</article>';
         });
-        var nn = c.ordre.filter(function (id) { return !signee(missionDe(M(), id)) && !c.dos[id].fact && !c.dos[id].min; }).length;
-        if (nn) h += '<small>' + pl(nn, 'mission pas encore signée n’apparaît', 'missions pas encore signées n’apparaissent') + ' pas : elles n’ont ni honoraires ni temps.</small>';
       }
       h += '</div>';
-      if (c.interne.min) h += '<small>Le temps de la vie du cabinet (réunions, formation) n’est rattaché à aucun dossier : ' + hm(c.interne.min) + ', soit ' + fr(c.interne.valo) + ' F de temps valorisé, non compté dans les marges ci-dessus.</small>';
       var mq = Object.keys(c.manque).map(nomDe); if (mq.length) h += '<div class="tps-note warn">' + IC.warn + '<span>Le coût de l’heure de ' + esc(mq.join(' et ')) + ' n’est pas indiqué : son temps compte pour zéro.</span></div>';
       h += '<div class="tps-acts"><button type="button" class="btn btn-ghost btn-sm" data-tft-act="taux">Régler les taux horaires</button></div>';
       h += '<small>Marge = facturé HT (avoirs déduits) − temps valorisé au coût de l’heure de chaque collaborateur. L’encaissé est montré à côté : il ne change pas la marge.</small>';
@@ -46149,7 +46147,7 @@
       var m = moi(), r;
       if (k === 'neuf') { if (window.__lot8mis) window.__lot8mis.rejouer(); if (window.__lot8e173) window.__lot8e173.rejouer(); remettre(); rafraichir(); return; }
       if (k === 'brouillon') { r = toutFacturer(moisCourant()); dire(r); }
-      else if (k === 'emise') { r = toutFacturer(moisCourant()); dire(r); if (r.ok) r.fids.forEach(function (id) { window.__lot8mis.emettre(id); }); if (r.ok) { U.msg = 'Facture émise : elle est dans la série HON- de Facturation des clients.'; } }
+      else if (k === 'emise') { r = toutFacturer(moisCourant()); dire(r); if (r.ok) r.fids.forEach(function (id) { window.__lot8mis.emettre(id); }); if (r.ok) { U.msg = 'Facture émise : elle a pris le prochain numéro HON-, à la suite des vôtres.'; } }
       else if (k === 'valider') { var v = window.__lot8e173.validerEquipe(); U.msg = v && v.msg || null; U.err = v && !v.ok ? v.msg : null; }
       else if (k === 'refacturer') { tenter(); return; }
       else if (k === 'tauxvide') { S.taux.kofi.fact = 0; S.modif = true; U.msg = U.err = null; }
