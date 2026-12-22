@@ -494,6 +494,26 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ B (comptabilité ; module `import-ecritures` écrit par D, STORY-1173) (2026-12-22, FE-169, sans Docker)** —
+  **ouverte ; les points 1 à 3 comptent le plus**, aucun ne bloque l'écran. Contrat relevé sur `dev` `2a94475`.
+  1. **Retirer un import et pouvoir le refaire.** Aucune route ne défait un import. L'écran passe par
+     `POST …/actions-en-masse/suppression` (200 écritures par appel), mais l'empreinte reste réservée : après un retrait,
+     le même fichier ne s'importe plus jamais. Demande : `DELETE …/imports/ecritures/{importId}` (les brouillards partent,
+     les validées restent et sont nommées), qui libère l'empreinte quand plus aucune écriture n'en reste.
+  2. **La référence de pièce d'un autre logiciel.** La colonne `piece` n'accepte qu'un `pieceId` des archives du dossier ;
+     un vrai fichier y porte « FA-0188 » et il est refusé (`PIECE_JUSTIFICATIVE_INCONNUE`). Demande : garder ce texte comme
+     référence de l'écriture et laisser la pièce de l'import la justifier.
+  3. **La devise du fichier n'est pas comparée à celle du dossier** : un fichier en XAF entre dans un dossier tenu en XOF.
+     Demande : un refus nommé. En attendant, l'écran bloque l'import.
+  4. **Une ligne illisible fausse l'équilibre** : elle est écartée avant le contrôle, et son écriture est aussi dite
+     `PIECE_DESEQUILIBREE`. Demande : ne pas juger l'équilibre d'une écriture dont une ligne n'est pas lue.
+  5. **Le report est global** (`reporter: true` pour toutes les écritures de mois clos). Demande : par écriture.
+  6. **`GET …/ecritures?origine=IMPORT` rend 200 écritures au plus, sans suite** : au-delà, l'écran ne sait plus dire ce
+     qui est validé ou retiré. Demande : le statut de chaque écriture dans la vue de l'import, ou une pagination.
+  7. **Le nom du fichier est lu en latin1** (« Ã©critures.csv » : `defParamCharset` de multer) ; l'écran le répare.
+  8. **La réponse de `GET …/imports/ecritures/format` n'est pas décrite à l'OpenAPI.**
+  9. **Un import interrompu reste `EN_COURS`** : dire au bout de combien de temps le même fichier peut être redéposé.
+
 - **→ B (auth-service, STORY-1172) (2026-12-22, FE-166 ; complétée après l'arbitrage de Fable du 22/12, par délégation de
   l'utilisateur)** — **ouverte ; le point 1 est IMPORTANT**, les autres ne bloquent pas l'écran.
   1. **⚠ IMPORTANT : l'associé UNIQUE d'un cabinet qui perd son téléphone et sa feuille n'a aucune issue.** La
