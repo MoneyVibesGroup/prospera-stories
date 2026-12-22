@@ -264,3 +264,4 @@ rebase (`ia.module.ts` : même ligne que #13, #19, #20, #21, #22).
 - **Pour 1207 (D)** : rien ne change dans ce qui est lu ; `dossierId` obligatoire, `CAPACITE_BIENTOT` jusqu'à la clause C11, délai
   (D-1271-15). Ligne « → D » dans le journal de B.
 - **1272** (ia #25) peut s'intégrer : le crochet `verifier` de la passerelle s'ajoute sur ce `dev`.
+- **Arbitrage du PO du 22/12 (point 1, D-1271-14)** : la ligne `piece/lecture@1`, passée `EN_SERVICE` au pack 2026.5, repasse `BIENTOT` au pack 2026.10 (`contrats-ia-v17`) : elle n'est servie à aucun cabinet avant une vraie lecture sur un vrai modèle de vision, à retenter au lot 11.
