@@ -46614,7 +46614,7 @@
       var r;
       if (k === 'neuf') { if (window.__lot8mis) window.__lot8mis.rejouer(); if (window.__lot8e173) window.__lot8e173.rejouer(); if (window.__lot8e174) window.__lot8e174.rejouer(); remettre(); return; }
       if (k === 'ajout') { r = creer('Boutique Mensah', '+228 90 12 34 56'); dire(r.ok, r.msg, r.ok ? 'Prospect ajouté' : 'Pas possible'); }
-      else if (k === 'signe') { var p3 = parId('PR-03'), mi3 = p3 && missionMis(p3); r = mi3 ? window.__lot8mis.signer(mi3.id) : false; if (r) U.msg = 'Le Garage Amétépé a accepté la lettre depuis son lien : son dossier peut s’ouvrir.'; else U.err = 'La lettre du Garage Amétépé n’est pas en attente de signature.'; }
+      else if (k === 'signe') { var p3 = parId('PR-03'), mi3 = p3 && missionMis(p3); r = mi3 ? window.__lot8mis.signer(mi3.id) : false; if (!r) U.err = 'La lettre du Garage Amétépé n’est pas en attente de signature.'; }
       else if (k === 'expire') { var p4 = parId('PR-03'), mi4 = p4 && missionMis(p4); if (mi4 && mi4.courante.etat === 'ENVOYEE') { mi4.courante.envoyeLe = '2026-11-20'; window.__lot8mis.rafraichir(); U.msg = 'Le lien du Garage Amétépé a expiré : il faut en envoyer un nouveau.'; } }
       else if (k === 'ferme') U.ferme = true;
       else if (k === 'ouvert') U.ferme = false;
