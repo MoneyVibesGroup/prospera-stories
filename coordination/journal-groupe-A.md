@@ -494,21 +494,24 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
-- **→ B (`dossier-service`) (2026-12-22, FE-183, sans Docker)** — **ouverte**, rien ne bloque l'écran. Contrat relevé sur `dev`
-  `8d0280d` et dans STORY-1255.
-  1. **1255 : servir la forme annoncée.** L'écran lit `accord.etat`, `donneLe`, `retireLe`, `versionTexte`, `cabinet.etat`, `le`,
-     `par`, `texte.corps`, `contribue`. Il écrit « par le dirigeant de l'entreprise » parce que D-1255-2 le garantit : le dire à A
-     si cela change. Un `404` sans `DOSSIER_INTROUVABLE` se lit « Pas encore disponible ».
-  2. **Plus tard, une route pour demander l'accord** au dirigeant, et la page dans son espace : la maquette a un bouton « Le
-     demander à … », absent de l'écran faute de route.
-  3. **`GET /dossiers/{id}/completude` compte encore `codeNaema`** parmi les champs facultatifs manquants. Demande : le retirer,
-     comme STORY-1239 l'a fait au profil (rien ne doit réclamer ce code). L'écran n'appelle pas cette route.
-- **→ C (`balance-service`, `bilan-service`) et B (`dossier-service`) (2026-12-22, FE-183)** — **ouverte**.
-  1. **Deux codes NAEMA peuvent diverger** : celui du dossier et celui du profil de la société. Le bilan classe sur celui du
-     **dossier** ; le journal de C et STORY-1239 parlent du profil, à corriger. Demande : une seule source, ou un profil qui suit
-     toujours le dossier. En attendant, l'écran écrit au dossier et signale l'écart.
-  2. **→ C : la nomenclature NAEMA** (codes, libellés, version), et un refus nommé d'un code inconnu : rien ne la sert et rien ne
-     vérifie le code. L'écran le dit.
+- **→ C (`balance-service`, `bilan-service`) (2026-12-22, FE-183)** — **ouverte**. Tranché par Fable le 22/12, par délégation de
+  l'utilisateur : **le code NAEMA du dossier est la seule source**.
+  1. **Avant l'ouverture : le `codeNaema` du profil suit celui du dossier et ne s'écrit plus par le profil.** Aujourd'hui les deux
+     peuvent diverger, et le bilan classe sur celui du dossier. C dit comment cela s'accorde avec « activité reprise en bloc ».
+     Corriger aussi le journal de C et STORY-1239, qui parlent du profil. Une fois livré, A retire le champ du formulaire du
+     profil pour les dossiers clients ; d'ici là, l'écran signale l'écart.
+  2. **Avant tout premier calcul de repères : la nomenclature NAEMA** (codes, libellés, version) et le refus nommé d'un code
+     inconnu. Rien ne la sert et rien ne vérifie le code ; l'écran le dit.
+- **→ B (`dossier-service`) (2026-12-22, FE-183)** — **ouverte, plus tard** ; l'écran reste exact sans.
+  1. **STORY-1255 dans la forme annoncée.** L'écran lit `accord.etat`, `donneLe`, `retireLe`, `versionTexte`, `cabinet.etat`, `le`,
+     `par`, `texte.version`, `statut`, `corps`, et `contribue`. Il écrit « par le dirigeant de l'entreprise » parce que D-1255-2 le
+     garantit, et « aucun chiffre partagé » seulement si `contribue` vaut `false` : prévenir A si cela change.
+  2. **`codeNaema` hors de `CHAMPS_OPTIONNELS_DOSSIER`** (`GET /dossiers/{id}/completude`). Pas urgent : le front n'appelle pas cette
+     route, il lit la complétude de `balance-service`, déjà corrigée par 1239.
+  3. **Une route pour demander l'accord et la page du dirigeant.** Ce jour-là, prévenir A : l'écran dit en dur que cette page n'est
+     pas encore ouverte.
+- **→ utilisateur (2026-12-22, FE-183)** : faire relire par un juriste le texte de l'accord, la clause du contrat d'abonnement et les
+  seuils (10 entreprises, 3 cabinets, 30 %).
 
 - **→ B (comptabilité ; module `import-ecritures` écrit par D, STORY-1173) (2026-12-22, FE-169, sans Docker)** —
   **ouverte**, aucun point ne bloque l'écran. Contrat relevé sur `dev` `2a94475`. Priorités tranchées par Fable le 22/12,
