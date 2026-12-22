@@ -202,8 +202,9 @@
   - Décisions : D-1255-1 → 9 (fiche). Au PO : -2 (dirigeant de l'entreprise seul), -4 (détail gardé sur l'instance), -5 (texte `PROVISOIRE` = rien ne sort), -7 (seuils), -8 (rien ne sort sur site).
   - Demandes : → A (FE-183), réponse à la demande du 22/12 : 1, forme annoncée servie par la PR du dossier, types à régénérer à sa fusion, D-1255-2 inchangée ; 2, demander l'accord : **à placer**, aucune route ; 3, `completude` et `codeNaema` : **ouverte**, hors de 1255. → C : route interne des valeurs, non pressante (« ⚠ Contrats »).
 
-- Hors numéro — reports des arbitrages du PO du 22/12 (`coordination/arbitrages-po-groupe-B-2026-12-22.md`, 40 points, aucun CHANGE) : plateforme **#76** (`contrats-ia-v17`, pack 2026.10) ; ia, branche `MNV-arb` (brouillon empilé sur #40, **passe Docker en file**).
+- Hors numéro — reports des arbitrages du PO du 22/12 (`coordination/arbitrages-po-groupe-B-2026-12-22.md`, 40 points, aucun CHANGE) : plateforme **#76** (dev `15d95f3`, `contrats-ia-v17`, pack 2026.10, fusionnée) ; ia **#42** (`751bb44`, brouillon empilé sur #40, **passe Docker en file**). #37 porte le pack 2026.5, où `piece/lecture@1` est `EN_SERVICE` : la pile ne se livre pas sans #42.
   - Faits : points 1 (ligne `BIENTOT`), 2 (→ D), 12, 17 (contrôle au port, pour toute capacité de portée `DOSSIER` ; `balance/controle-explique@1` avait la même faille par `rapport.dossierId`), 33 (phrase au contrat), 37. Le paragraphe D-1272-18 (point 11) attend la reprise de 1272.
+  - Preuves sans Docker (Node 24) : plateforme 1023/1023 ; ia `751bb44` : lint, tsc et build 0, jest 1043 réussis, 84 sautés, 0 échec ; mutations 20/20 tuées. **Jamais exécuté** : contrat HTTP, MongoDB et pile de l'ia sur ce commit.
   - Restent : le test et le manifeste de D-au-6 (comptabilité #74, point 33) ; à la passe Docker, les points 30 et 34.
   - Vu, non traité, à placer au lot 11 : le port ne vérifie pas, à la demande, que l'appelant est affecté au dossier (la lecture, elle, le vérifie) ; et un rejeu (même clé, même capacité, même objet) rend la proposition déjà gardée même si `dossierId` diffère.
 
