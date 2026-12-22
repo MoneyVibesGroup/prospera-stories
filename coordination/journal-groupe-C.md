@@ -516,7 +516,7 @@ seulement.
 
 ## Demandes aux autres groupes
 
-- **→ B (22/12, clause C11 de 1273, demande de B) : passer `dossier/sante@1` de BIENTOT à EN_SERVICE** dans `contrats/ia/packs/cabinet.pack.json` (module `comptabilite`), et **recopier le manifeste `comptabilite` 0.29.0** (catalogue, `prospera-ia-service`). **Le manifeste qui fait foi** : `prospera-stories` `main` après la PR #PRNUM (sha256 `manifestes/comptabilite.manifest.ts` `956a37b763789befa0290e603b456d4542b9939669386b8a44e03bc05cec9c07`). — ouverte
+- **→ B (22/12, clause C11 de 1273, demande de B) : passer `dossier/sante@1` de BIENTOT à EN_SERVICE** dans `contrats/ia/packs/cabinet.pack.json` (module `comptabilite`), et **recopier le manifeste `comptabilite` 0.29.0** (catalogue, `prospera-ia-service`). **Le manifeste qui fait foi** : `prospera-stories` `main` après la PR #1707 (sha256 `manifestes/comptabilite.manifest.ts` `956a37b763789befa0290e603b456d4542b9939669386b8a44e03bc05cec9c07`). — ouverte
 
 - **→ B (22/12, clause C11 de 1272, demande de B) : passer `cabinet/redaction-sourcee@1` de BIENTOT à EN_SERVICE** dans `contrats/ia/packs/cabinet.pack.json` (module `missions`), et **recopier le manifeste `missions` 0.11.0** (catalogue, `prospera-ia-service`). **Le manifeste qui fait foi** : `prospera-stories` `main` après la PR #1701 (sha256 `manifestes/missions.manifest.ts` `3d4cf590dd2bf442ae495396ac97efd73708872000a46ffc743fda8213a80387`). — ouverte
 
@@ -1101,7 +1101,7 @@ seulement.
 
 ## ⚠ Contrats
 
-- **2026-12-22, clause C11 du score de santé du dossier (STORY-1273) — `manifestes/comptabilite.manifest.ts` 0.28.0 → 0.29.0, documentation seule (PR #PRNUM).**
+- **2026-12-22, clause C11 du score de santé du dossier (STORY-1273) — `manifestes/comptabilite.manifest.ts` 0.28.0 → 0.29.0, documentation seule (PR #1707).**
   `ia.capacites` gagne `dossier/sante@1` (le score de santé du dossier client, note expliquée, variables fermées, jamais bloquante ; portée `DOSSIER`, écran FE-182) et `ia.finalites` gagne `sante-dossier` (finalité demandée par B le 22/12, pas `sante` seul). L'en-tête du manifeste énumère la capacité. Aucune route, aucun droit, aucun fait publié neuf. Orthographe vérifiée sur `prospera-plateforme` `origin/dev` `268f9ff` (`contrats/ia/packs/cabinet.pack.json`, pack 2026.8, ligne `BIENTOT`, module `comptabilite`). sha256 : `comptabilite` `956a37b763789befa0290e603b456d4542b9939669386b8a44e03bc05cec9c07`. **→ B** : voir « Demandes aux autres groupes ».
 
 - **2026-12-22, STORY-1296 — l'ordre de règlement (`prospera-sinistres-service`, annoncé avant le code).** Quatre faits publiés
