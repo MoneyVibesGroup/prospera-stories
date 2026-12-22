@@ -822,11 +822,12 @@ reserved_ranges:
       typecheck, build 0, jest 381/381 (74 sautés) ; mutation 18/19 (survivant équivalent : version égale d'une affectation) ; passe Docker exclusive : verification 367/367,
       contrat HTTP 29/29, test/mongo + test/pile 72/72. Au PO : D-1248-3, 4, 5, 6, 7, 8. Pause du groupe (D-L9B-2).
   - range: "STORY-1278"
-    status: "code"
+    status: "done"
     owner: "Groupe B, lot 10 n° 12 (3 pts, R7) — le rôle métier dans la réponse des membres : l'API d'administration de auth-service rend le rôle effectif (rôle par défaut du vertical compris), ticket de FE-115 (arbitrage du PO du 16/12, point 24)"
     source_doc: "prospera-stories/stories/STORY-1278.md"
     reserved_on: "2026-12-08"
     note: >-
+      DONE le 2026-12-21 : intégrée par le poste 1, prospera-auth-service #80 (remplace #77, dev 0f0d90a) ; détail dans la fiche.
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-16 par le poste 2, codée sans Docker, rendue en `code`
       (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
       Fiche et annonce fusionnées (stories #1484). Code rendu le 2026-12-16 : auth PR #77 (`MNV-1278`, tête b8b8e05, base dev, NON fusionnée),
