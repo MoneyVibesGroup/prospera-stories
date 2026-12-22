@@ -44157,7 +44157,7 @@
           if (e.val) return 'Elle est déjà validée' + (e.par ? ' par ' + e.par : '') + (e.le ? ' le ' + jjmmaa(e.le) : '') + '.';
           if (!e.lignes.length) return 'Elle n’a aucune ligne.';
           if (e.lignes.some(function (l) { return !l.compte; })) return 'Il manque un compte : choisissez-le (« Changer le compte »), puis validez-la.';
-          if (e.src === 'F191' && e.lignes.some(function (l) { return l.compte === '471'; })) return 'Elle est au compte d’attente : choisissez son compte (« Changer le compte »)' + (e.marque ? ', ou décidez le compte proposé par l’assistant' : '') + ', puis validez-la.';
+          if (e.src === 'F191' && e.lignes.some(function (l) { return l.compte === '471' && !l.garde; })) return 'Elle est au compte d’attente : choisissez son compte (« Changer le compte »)' + (e.marque ? ', ou décidez le compte proposé par l’assistant' : '') + ', puis validez-la.';
           if (e.debit !== e.credit) return 'Elle n’est pas équilibrée : ' + fcfa(e.debit) + ' au débit, ' + fcfa(e.credit) + ' au crédit, il manque ' + fcfa(Math.abs(e.debit - e.credit)) + (e.debit > e.credit ? ' au crédit' : ' au débit') + '.';
           var P = planDe(e.compta), inc = e.lignes.filter(function (l) { return !P[l.compte]; })[0];
           if (inc) return 'Le compte ' + inc.compte + ' n’est plus au plan de ' + nomPlan(e.compta) + '.';
@@ -44189,7 +44189,7 @@
           if (t.err === 'aucune') return 'Elle n’a ni compte de charges ni compte de produits à changer.';
           if (t.err === 'plusieurs') return 'Elle a plusieurs lignes à changer : on les change une à une depuis son écran d’origine.';
           var l = e.lignes[t.i];
-          if (e.src === 'F191' && l.compte === '471') return cpt === '471' ? 'Elle est déjà au compte d’attente 471 : choisissez son vrai compte.' : null;
+          if (e.src === 'F191' && l.compte === '471') return null;   /* 22/12 (D-191-13) : 471 vers 471 garde la ligne au compte d’attente, comme le serveur */
           /* 17/12 (D-171-4, Q-D-67) : une ligne de charges ne passe pas en produits ni l’inverse — refus du serveur (COMPTE_D_UNE_AUTRE_FAMILLE, servi avec FE-171) ; une ligne à compléter prend tout compte du plan */
           if (l.compte && /^[67]/.test(l.compte) && famille(cpt).k !== famille(l.compte).k) return 'Le compte ' + cpt + ' n’est pas un compte ' + famille(l.compte).nom + ' comme celui de cette ligne (' + l.compte + ') : changez-la à l’unité si c’est voulu.';
           return null;
@@ -44326,6 +44326,7 @@
         h += '<small>' + (e.piece ? esc(e.pieceTxt || 'Pièce rangée') : esc(e.sansPieceTxt || 'Sans pièce rangée : le fichier importé ne porte pas de justificatif')) + '</small>';
         if (r) h += '<small class="bro-why">' + IC.warn + ' ' + esc(r) + '</small>';
         if (e.marque) h += '<small data-bro-marque><span class="bro-pill ' + (e.marque.txt === 'À relire' ? 'warn' : 'info') + '">' + esc(e.marque.txt) + '</span><button type="button" class="bro-lien" data-d9-voir="' + esc(e.marque.id) + '">' + (e.marque.txt === 'À relire' ? 'Voir la proposition de l’assistant, à relire' : 'Compte ' + esc(e.marque.cpt) + ' proposé par l’assistant : voir la proposition') + '</button></small>';
+        e.lignes.forEach(function (l) { if (l.garde) h += '<small data-bro-garde>' + esc(l.garde) + '.</small>'; });
         if (!e.val && S.report[e.id]) h += '<small data-bro-report>' + IC.lock + ' Reportée au ' + jjmmaa(S.report[e.id]) + ' : sa date d’origine du ' + jjmmaa(e.date) + ' reste en référence.</small>';
         else if (rp && rp !== 'aucun') h += '<small><button type="button" class="bro-lien" data-bro-act="reporter1" data-id="' + esc(e.id) + '" data-bro-droit="1"' + (droit() ? '' : ' disabled') + '>Reporter au ' + prem(rp) + '</button> <em>(la date d’origine reste en référence)</em></small>';
         if (e.val) h += '<small>' + IC.ok + ' Validée' + (e.par ? ' par ' + esc(e.par) : '') + (e.le ? ' le ' + jjmmaa(e.le) : '') + (S.report[e.id] ? ' (au ' + jjmmaa(S.report[e.id]) + ', mois d’origine clos)' : '') + '.</small>';
@@ -51434,6 +51435,19 @@
   .d9-arb p { margin: 0.1rem 0 0; color: var(--muted-fg); font-size: 0.8rem; }
   .d9-list { padding: 0; overflow: hidden; }
   td .d9-sub { display: block; font-size: 0.76rem; color: var(--muted-fg); margin-top: 0.1rem; white-space: normal; }
+  /* FE-191 (revue des captures du 21/12) : les composants de l'app, déjà validés dans FE-171, FE-170 et FE-181. */
+  [data-d9="bro"] .liasse-nav { gap: 0.15rem; border-bottom: 1px solid var(--border); }
+  [data-d9="bro"] .liasse-t { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; box-shadow: none; padding: 0.5rem 0.75rem; margin-bottom: -1px; font-weight: 500; font-size: 0.86rem; }
+  [data-d9="bro"] .liasse-t:hover:not([disabled]) { background: none; color: var(--foreground); }
+  [data-d9="bro"] .liasse-t[aria-selected="true"] { border-bottom-color: var(--orange-500); background: none; box-shadow: none; color: var(--foreground); font-weight: 650; }
+  [data-d9="bro"] .liasse-t[disabled] { border-style: none; border-bottom: 2px solid transparent; }
+  [data-d9="bro"] .a9-prov { border-radius: 999px; font-weight: 600; }
+  [data-d9="bro"] .a9-prov::before { display: none; }
+  [data-d9="bro"] .a9-prov.regle { background: var(--success-soft); color: var(--success); border-color: color-mix(in srgb, var(--success) 35%, transparent); }
+  [data-d9="bro"] .a9-prov.ia { background: rgb(37 99 235 / 0.1); color: #2563eb; border-color: rgb(37 99 235 / 0.3); }
+  [data-d9="bro"] .a9-prov.art { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
+  [data-d9="bro"] .d9-e h4 .d9-mt, [data-d9="bro"] table.d9-l td.num, [data-d9="bro"] table.d9-l td.c, [data-d9="bro"] .d9-pair li b { font-family: inherit; }
+  [data-d9="bro"] .d9-confirm { background: var(--warning-soft); border-color: color-mix(in srgb, #b45309 40%, transparent); }
   @media (max-width: 40rem) {
     .d9-grid, .d9-pair { grid-template-columns: minmax(0, 1fr); }
     .d9-dl { grid-template-columns: minmax(0, 1fr); gap: 0.05rem; }
@@ -51556,8 +51570,8 @@
   /* l'assistant ne répond pas, ou n'est pas ouvert : seules les propositions des règles restent */
   function sansIA(s) { return s.v === "indisponible" || s.v === "ferme"; }
   function ecrs(s) { return compta171() !== "kossi" ? [] : I.ecritures; }
-  function prop(s, e) { var p = e.prop; return !p || s.v === "aucune" || (sansIA(s) && p.origine !== "REGLE") ? null : p; }
-  function letts(s) { return s.v === "aucune" || compta171() !== "kossi" ? [] : I.lettrages.filter(function (L) { return !(sansIA(s) && L.origine !== "REGLE"); }).sort(function (a, b) { return a.tiers.localeCompare(b.tiers, "fr") || (a.id < b.id ? -1 : 1); }); } /* par tiers, comme l'app */
+  function prop(s, e) { var p = e.prop; return !p || s.v === "aucune" || s.v === "muet" || (sansIA(s) && p.origine !== "REGLE") ? null : p; }
+  function letts(s) { return s.v === "aucune" || s.v === "muet" || compta171() !== "kossi" ? [] : I.lettrages.filter(function (L) { return !(sansIA(s) && L.origine !== "REGLE"); }).sort(function (a, b) { return a.tiers.localeCompare(b.tiers, "fr") || (a.id < b.id ? -1 : 1); }); } /* par tiers, comme l'app */
   function provI(p) {
     if (p.origine === "REGLE") return '<span class="a9-prov regle">Règle n° ' + p.regle.n + ' · ' + esc(p.regle.texte) + '</span>';
     if (p.origine === "REGLE_L") return '<span class="a9-prov regle">Règle de lettrage</span>';
@@ -51621,7 +51635,7 @@
     var off = !droit191(s), t = off ? SANS_DROIT : "";
     return '<div class="a9-act"' + (off ? ' title="' + esc(SANS_DROIT) + '"' : '') + '>' + btn(lett ? (partiel ? "Lettrer en partiel" : "Accepter le lettrage") : "Accepter", 'data-d9-a="accepter" data-d9-id="' + id + '"', 1, off, t) +
       (lett ? '' : btn("Modifier", 'data-d9-a="modifier" data-d9-id="' + id + '"', 0, off, t)) +
-      '<button class="btn btn-ghost btn-sm" type="button" data-d9-a="rejeter" data-d9-id="' + id + '"' + (off ? ' disabled' : '') + '>Rejeter</button></div>';
+      '<button class="btn btn-ghost btn-sm" style="border-color:transparent;background:none" type="button" data-d9-a="rejeter" data-d9-id="' + id + '"' + (off ? ' disabled' : '') + '>Rejeter</button></div>';
   }
   /* l'état d'une carte : prete, a-relire, decidee, sans-objet, sans-proposition ; null : pas de carte */
   function etatE(s, e) {
@@ -51635,7 +51649,7 @@
   function carteE(e, s) {
     var p = prop(s, e), et = etatE(s, e), B = etatB(s, e), aDec = et === "prete" || et === "a-relire";
     if (!et) return "";
-    var h = '<article class="card-surface a9-prop d9-e' + (aDec || !p ? '' : ' d9-mini') + (p && s.focus === p.id ? ' foc' : '') + '" data-d9-ecr="' + e.id + '"' + (p ? ' data-d9-prop="' + p.id + '"' : '') + '><div class="a9-prop-h">' + (B.retiree ? '' : '<span class="dc-badge">' + (e.journal === "ACH" ? "Facture" : "Import") + '</span><span>' + d(e.date) + '</span>') + '<span class="grow"></span>' +
+    var h = '<article class="card-surface a9-prop d9-e' + (aDec || !p ? '' : ' d9-mini') + (p && s.focus === p.id ? ' foc' : '') + '" data-d9-ecr="' + e.id + '"' + (p ? ' data-d9-prop="' + p.id + '"' : '') + '><div class="a9-prop-h">' + (B.retiree ? '' : '<span class="dc-badge soon">' + (e.journal === "ACH" ? "Facture" : "Import") + '</span><span>' + d(e.date) + '</span>') + '<span class="grow"></span>' +
       (p ? provI(p) + (aDec ? statut(p) : '') : '<span class="dc-badge soon">aucune proposition</span>') + '</div>' +
       '<h4><span>' + esc(e.lib) + '</span><span class="grow"></span><span class="d9-mt">' + FC(e.montant) + '</span></h4>';
     if (et === "decidee") {
@@ -51660,7 +51674,7 @@
   }
   function carteL(L, s) {
     var et = etatL(s, L), x = s.dec[L.id], aDec = et !== "decidee", pv = { origine: L.origine === "REGLE" ? "REGLE_L" : "MODELE", confiance: L.confiance };
-    var h = '<article class="card-surface a9-prop d9-e' + (aDec ? '' : ' d9-mini') + (s.focus === L.id ? ' foc' : '') + '" data-d9-prop="' + L.id + '"><div class="a9-prop-h"><span class="dc-badge">' + L.compte + ' · ' + esc(I.libs[L.compte] || "") + '</span>' + (aDec ? '' : '<b>' + esc(L.tiers) + '</b>') + '<span class="grow"></span>' +
+    var h = '<article class="card-surface a9-prop d9-e' + (aDec ? '' : ' d9-mini') + (s.focus === L.id ? ' foc' : '') + '" data-d9-prop="' + L.id + '"><div class="a9-prop-h"><span class="dc-badge soon">' + L.compte + ' · ' + esc(I.libs[L.compte] || "") + '</span>' + (aDec ? '' : '<b>' + esc(L.tiers) + '</b>') + '<span class="grow"></span>' +
       provI(pv) + (aDec ? statut(L, true) : '') + '</div>';
     if (!aDec) return h + '<h4><span>' + L.gauche.map(function (g) { return esc(g[0]); }).join(" + ") + '</span><span class="grow"></span><span class="d9-mt">' + FC(L.total) + '</span></h4>' +
       done(x, true, x.statut === "REJETEE" ? "rien n’est lettré" : (L.reste ? "lettré en partiel" : "lettré") + " sous le code " + x.code) + '</article>';
@@ -51693,15 +51707,16 @@
     return quoi + " en lot ; " + ko + " n’" + (ko > 1 ? "ont" : "a") + " pas été " + pas + (ko > 1 ? "s" : "") + " :";
   }
   function annonce(s) {
+    if (s.v === "muet") return ""; /* rien ne répond : le bandeau suffit, comme l'app */
     var nC = cartes(s, false).filter(aDecider).length, nL = cartes(s, true).filter(aDecider).length;
     if (nC + nL > 0) {
       var quoi = [nC ? "un compte pour " + (nC > 1 ? nC + " écritures" : "une écriture") : "", nL ? (nL > 1 ? nL + " lettrages" : "un lettrage") : ""].filter(Boolean).join(" et ");
       return notice("", "info", "L’assistant propose " + quoi + ".", nC ? "Dans la liste ci-dessous, ces écritures portent la marque « compte proposé » ou « à relire », qui mène à la proposition. Accepter range l’écriture ; elle reste au brouillard. La validation reste votre geste." : "", "")
         /* les gestes sous le texte, comme l'app */
-        .replace(/<\/p><\/div><\/div>$/, '</p><div class="a9-act">' + btn(nC ? "Voir les comptes proposés" : "Voir les lettrages proposés", 'data-d9-o="' + (nC ? "imputation" : "lettrage") + '"', 1) + (nC ? btn("Les voir dans la liste", 'data-d9-a="liste"') : '') + '</div></div></div>');
+        .replace(/<\/p><\/div><\/div>$/, '</p><div class="a9-act" style="justify-content:flex-start;margin-top:0.5rem">' + btn(nC ? "Voir les comptes proposés" : "Voir les lettrages proposés", 'data-d9-o="' + (nC ? "imputation" : "lettrage") + '"', 1) + (nC ? btn("Les voir dans la liste", 'data-d9-a="liste"') : '') + '</div></div></div>');
     }
     if (sansIA(s)) return "";
-    var att = brouillard().filter(function (e) { return !e.val && e.lignes.some(function (l) { return l.compte === "471"; }); }).length;
+    var att = brouillard().filter(function (e) { return !e.val && e.lignes.some(function (l) { return l.compte === "471" && !l.garde; }); }).length;
     var restent = att ? " " + (att > 1 ? att + " attendent encore leur compte" : "Une attend encore son compte") + " : choisissez-le dans la liste." : "";
     if (Object.keys(s.dec).length) return notice("ok", "ok", "Toutes les propositions de ce brouillard sont décidées.", "Les écritures acceptées restent au brouillard, dans la liste ci-dessous : validez-les, par vous." + restent);
     return notice("", "info", "Aucune proposition sur ce brouillard.", att ? "L’assistant n’a rien trouvé de sûr." + restent : "Chaque écriture a déjà son compte. Le brouillard marche comme d’habitude.");
@@ -51734,12 +51749,13 @@
   }
   function rendu191(s) {
     var h = tete("Propositions de l’assistant", "Sur le brouillard de Ets Kossi Distribution : un compte, une TVA et un axe proposés aux écritures qui attendent leur compte, et les lettrages qui se tiennent. Rien n’est validé sans vous.",
-      demo("État des propositions", [["servie", "Servies"], ["chargement", "Chargement"], ["aucune", "Aucune proposition"], ["indisponible", "Assistant indisponible"], ["ferme", "Assistant pas ouvert"], ["horsligne", "Hors ligne"], ["refus", "Refus nommés"], ["sansdroit", "Sans le droit"]], s.v));
+      demo("État des propositions", [["servie", "Servies"], ["chargement", "Chargement"], ["aucune", "Aucune proposition"], ["indisponible", "Assistant indisponible"], ["muet", "Rien ne répond (ni l’assistant, ni une règle)"], ["ferme", "Assistant pas ouvert"], ["horsligne", "Hors ligne"], ["refus", "Refus nommés"], ["sansdroit", "Sans le droit"]], s.v));
     if (s.v === "chargement") return h + chargement(4);
     var eteint = s.v === "horsligne", nC = cartes(s, false).filter(aDecider).length, nL = cartes(s, true).filter(aDecider).length;
-    h += onglets([["brouillard", "Le brouillard"], ["imputation", "Comptes proposés · " + nC, eteint], ["lettrage", "Lettrages proposés · " + nL, eteint]], eteint ? "brouillard" : s.o);
+    var off0 = eteint || s.v === "muet";
+    h += onglets([["brouillard", "Le brouillard"], ["imputation", "Comptes proposés · " + nC, off0], ["lettrage", "Lettrages proposés · " + nL, off0]], off0 ? "brouillard" : s.o);
     if (eteint) return h + notice("warn", "horsligne", "Vous êtes hors ligne.", "Les propositions ne sont pas chargées ; le brouillard affiché est celui de votre dernière connexion. Rien n’est perdu : tout reprend à la reconnexion.");
-    if (s.v === "indisponible") h += notice("warn", "alerte", "L’assistant ne répond pas pour l’instant.", "Le brouillard marche sans lui : choisissez les comptes, validez, supprimez comme d’habitude. " +
+    if (s.v === "indisponible" || s.v === "muet") h += notice("warn", "alerte", "L’assistant ne répond pas pour l’instant.", "Le brouillard marche sans lui : choisissez les comptes, validez, supprimez comme d’habitude. " +
       (nC + nL ? "Ce que vos règles proposent reste ici ; le reste reviendra dès qu’il répondra." : "Les propositions reviendront ici dès qu’il répondra."));
     if (s.v === "ferme") h += notice("", "info", "L’assistant n’est pas ouvert pour votre cabinet.", "Le brouillard marche sans lui, et vos règles d’affectation proposent toujours leurs comptes ici.");
     if (s.o === "brouillard") return h + annonce(s);
@@ -51766,7 +51782,7 @@
         lot(s, false, I.pretes.slice());
       }
       else if (id === "servie" || id === "sansdroit") s.o = "imputation";
-      else if (id === "horsligne") s.o = "brouillard";
+      else if (id === "horsligne" || id === "muet") s.o = "brouillard";
       return;
     }
     if (a === "motif") { s.motif = id; return; }
@@ -51825,6 +51841,8 @@
     var x = e.prop ? s.dec[e.prop.id] : null, b = etatB(s, e);
     var L = x && x.statut !== "REJETEE" ? lignesRet(e, x) : e.attente.map(lg9);
     if (b.cpt && L[b.i]) { L[b.i].compte = b.cpt; L[b.i].lib = I.libs[b.cpt] || ""; }
+    /* 22/12 (D-191-13) : le 471 gardé par « Changer le compte » n’attend plus ; l’écriture dit qui l’a gardé et quand */
+    if (b.cpt === "471" && b.cptPar && L[b.i]) L[b.i].garde = "Gardée au compte d’attente par " + b.cptPar + ", le " + dh(b.cptLe);
     return L;
   }
   function brouillard() {

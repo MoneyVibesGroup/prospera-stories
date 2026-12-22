@@ -2257,6 +2257,17 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+- **ANNONCÉ (2026-12-22, FE-191, D-191-13 tranché par Fable : choix A, périmètre étroit)** — `prospera-comptabilite-service`,
+  `POST …/ecritures/{e}/validation` (et la validation en masse, STORY-1205, qui la reprend) : **deux refus neufs, 422**,
+  en phrase : `COMPTE_EN_ATTENTE` (`details` : `ligne`, `compte`) — une ligne sans tiers d'une écriture venue d'une machine
+  (import, règle, modèle, récurrente) est encore au 471 ; `PROPOSITION_A_DECIDER` (`details` : `ligne`) — un compte proposé
+  encore ouvert sur la ligne. Le 471 saisi par un humain, ou gardé par « Changer le compte » (`POST …/imputation` vers un
+  compte d'attente), se valide : la ligne porte alors **`attenteAssumee`** (`par`, `le`), quitte `enAttente` et ne reçoit
+  plus de proposition. **→ B** : relecture (validation, brouillard) ; aucun appelant à changer, la phrase du serveur est
+  montrée telle quelle par FE-171 et FE-191. **Mis à jour le 2026-12-22 après la relecture de B (accord)** : le champ
+  **`attenteAssumee` { `par`, `le` } se lit** sur chaque ligne de `EcritureDto` (`LigneDEcritureDto`, facultatif, additif) ;
+  `PUT …/ecritures/{e}` (corriger) le garde si la ligne garde son compte, l'efface sinon. Consommateur : le front de D
+  (FE-171 / FE-191, « Gardée au compte d’attente par Prénom Nom, le … »).
 - **ANNONCÉ (2026-12-21, FE-191, avant la fusion de comptabilité #69)** — `prospera-comptabilite-service`,
   `GET /api/v1/comptabilite/dossiers/{d}/exercices/{x}/imputations-proposees` : champ neuf **`enAttente`** (les lignes du
   brouillard en attente : `ecritureId`, `numeroProvisoire`, `ligne`, `compteActuel`, `propositionId` ou null),
