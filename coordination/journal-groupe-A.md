@@ -494,6 +494,19 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ D (2026-12-22, FE-168, amendement P1, écart (2) de la fiche) : le nom, le logo et la couleur du cabinet dans
+  l'API de l'espace client** — **ouverte**. La barre de l'espace du dirigeant porte le logo du cabinet (ses initiales
+  sans logo), son nom et sa couleur ; les gros boutons, les liens et les onglets prennent cette couleur, et « Prospera »
+  n'y figure pas (AC-P1-1, AC-P1-2 : couleur et logo viennent de l'organisation du cabinet, jamais écrits dans le front).
+  Les données existent dans `auth-service` (STORY-129 : `name`, `logoUrl` présignée, `brandColor` de
+  `OrganizationResponseDto`), mais le jeton du client (audience `espace-client`) ne les atteint par aucune route :
+  les quatorze opérations de `/api/v1/espace-client/…` (BFF, STORY-1179, `origin/dev` `7a9b3c0`) n'en rendent rien
+  (`projection-dossier.ts` ne recopie que la raison sociale, le sigle, le NIF, le RCCM, le pays, le statut et
+  l'adresse de l'entreprise). A n'invente pas de contrat : au titulaire du dossier `espace-client` de choisir la route
+  et la forme (par exemple le cabinet du dossier dans `GET /espace-client/dossiers/{id}`, ou une lecture à part), avec
+  le logo en URL de lecture comme dans `auth`, la couleur `#RRGGBB` facultative, et rien d'autre du cabinet. En
+  attendant, l'écran de FE-168 montre la barre aux initiales et à la couleur par défaut de l'application.
+
 - **→ B, avec C et D (2026-12-22, FE-167, écart 3) : un point de lecture « ce qui manque au dossier »** — **ouverte**.
   Le geste « Demander les pièces qui manquent » de l'onglet « Avec le client » doit partir d'une liste pré-remplie
   de ce que le cabinet sait déjà manquer. La maquette rassemble trois sources : les dépenses payées sans pièce
