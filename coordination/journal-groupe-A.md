@@ -504,9 +504,19 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   4. **Des réponses typées dans l'OpenAPI** (fonds, pièces, boîtes, réceptions, sorties, récolements, restitutions, suivi d'un lot, quota) :
      le front les écrit à la main (AC-5).
   5. **Plus tard** : qui a ouvert le fonds (`ouvertPar`).
+  - **Priorité, arbitrage du 23/12** : le point 1 au lot en cours, puis les points 2 à 4. Deux demandes neuves, au lot en cours aussi :
+  6. **`GET sorties?fonds=`**, et pour un membre non administrateur les seules sorties des dossiers qu'il suit : aujourd'hui celles des
+     autres clients passent sur le réseau, l'écran les filtre.
+  7. **Le nombre de factures de la comptabilité en attente d'un fonds** dans `GET dossiers/{id}/fonds`.
+  - **Contrat confirmé par D, PR à fusionner** : la sortie d'une pièce réservée porte `accesReserve: true`, sans `pieceId` ni `motif` (absent sinon,
+    jamais `false`), même forme au retour. Le front a un type provisoire à remplacer à la fusion.
 - **→ B (`dossier-service`) (2026-12-23, FE-143)** — **ouverte**. L'archiviste (`CAB_ARCHIVISTE`) n'ouvre que la fiche des dossiers dont il est
   contributeur ; les archives des autres clients lui restent fermées. Demande : la lecture de la fiche pour ce rôle, ou la règle écrite
   « l'archiviste est contributeur des dossiers qu'il range ». Recommandé : la lecture de la fiche pour ce rôle.
+  **Tranché le 23/12** : une liste et une fiche réduites de tous les dossiers du cabinet (`id`, `raisonSociale`, `statut`, `archiveLe`,
+  `estLeCabinet`), ouvertes par `ged:fonds:gerer` ; la fiche complète reste en 404. A attend le contrat publié pour l'écrire à l'écran.
+- **→ B (`auth-service`) (2026-12-23, FE-143)** — **acceptée**. L'associé reçoit par défaut les quatre droits de rangement (`ged:lot:numeriser`,
+  `ged:piece:indexer`, `ged:versement:verser`, `ged:physique:gerer`), rendus par `GET /moi/droits`. Le gate de FE-143 l'exige : à livrer avant sa passe Docker.
 - **→ B (`dossier-service`) et → C (`balance-service`) (2026-12-23, zone d'implantation en zone franche)** — **acceptée par B
   et C**, pas encore codée. À livrer avant qu'un cabinet ouvre un vrai dossier en zone franche.
   - **Défaut** : la zone n'est enregistrée nulle part ; `liquidation.service.ts` (461 et 781) la laisse vide et calcule tout
