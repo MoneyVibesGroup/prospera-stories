@@ -64,6 +64,7 @@ seulement, `@ModuleDeLaRoute('automatisations')`, OpenAPI typée, `Refus` nommé
 | `POST mandats/{id}/revoquer` | `automatisations:mandat:revoquer` | le mandat révoqué (effet immédiat sur les demandes suivantes ; ce qui est déjà demandé n'est pas annulé) |
 | `GET interrupteur`, `POST interrupteur/couper`, `POST interrupteur/remettre` | `…:mandat:consulter` ; `automatisations:interrupteur:basculer` | `{ enMarche, coupeLe?, coupePar?, mandatsActifs }` ; remettre nomme les mandats qui redeviennent actifs |
 | `GET autorites`, `PUT autorites/{userId}` | `…:mandat:consulter` ; `automatisations:autorite:fixer` | l'autorité de délégation par associé (Q-D-57) ; la baisse suspend les mandats en excédent et rend leurs identifiants à notifier. `PUT` relit le droit chez auth au moment du geste : `503 DROITS_INDISPONIBLES` si auth ne le confirme pas (D-1281-24) |
+| `GET autorites/{userId}/effet?plafondMensuel=` | `automatisations:autorite:fixer` | avant le geste, sans rien écrire : `{ userId, plafondMensuel, delegue, delegueApres, mandatsASuspendre }` (D-1281-25) |
 | `POST executions` | `automatisations:execution:demander` | une demande d'exécution d'un agent ou d'une règle (idempotente) ; rend l'exécution et son statut |
 | `GET executions` | `…:mandat:consulter` | le journal, du plus récent, filtré par dossiers pour qui n'a pas `automatisations:portee:portefeuille` (D-1281-11) |
 | `POST executions/{id}/annuler` | `automatisations:execution:annuler` | la demande de compensation ; la ligne d'origine reste |
@@ -213,6 +214,21 @@ Demande de B, tranchée par délégation du PO (sous-agent Fable).
   - Réglages : `AUTH_SERVICE_URL` (préfixe `/api/v1` compris), `AUTH_SERVICE_DELAI_MS` (3 000 par défaut). Une adresse fausse
     empêche le démarrage ; une adresse absente ne ferme que ce geste (une instance sans `automatisations` n'en a pas besoin).
 
+### Suites du 23/12 (écarts relevés en dessinant FE-192)
+
+- **D-1281-25 — L'effet d'un plafond se lit avant le geste.** `GET autorites/{userId}/effet?plafondMensuel=` rend les mandats
+  que ce plafond suspendrait, calculés par la règle du geste (`mandatsEnExces`), avec le cumul délégué avant et après. Rien
+  n'est écrit ; le droit du jeton suffit. Un montant vide est refusé (400) : il vaudrait 0. Si un mandat est délivré ou révoqué
+  entre la lecture et le geste, la réponse du geste (`mandatsSuspendus`) fait foi. Codé sur `MNV-1281-suites`.
+- **D-1281-26 — L'associé dont les mandats sont suspendus est prévenu** (Q-D-57), sauf s'il a fait le geste lui-même. Un fait
+  `automatisations.mandat.suspendu@1` par geste, écrit dans la transaction de la suspension, puis relayé : une panne n'annule
+  pas le geste et ne perd pas l'avis. Aujourd'hui **rien ne part** : seul le journal `agents_evenements` garde la suspension.
+  **Pas codé**, attend le contrat de B.
+- **D-1281-27 — On ne fixe une autorité que pour un associé du cabinet.** Aujourd'hui **n'importe quel identifiant est
+  accepté**. Cible : la personne est vérifiée chez auth au moment d'écrire ; sinon `422 PERSONNE_NON_ASSOCIEE`. Abaisser une
+  autorité déjà fixée resterait permis, pour suspendre les mandats d'un associé parti (proposé). **Pas codé**, attend une
+  route d'auth.
+
 ## Questions au PO (avec leur défaut)
 
 - **Q-1281-1** : le jeton d'accès ne porte pas le nom de l'utilisateur. Défaut retenu : `auteurNom` fourni par le BFF
@@ -241,6 +257,10 @@ Demande de B, tranchée par délégation du PO (sous-agent Fable).
   là, `ia` le déclare à part (`CODES_EN_ATTENTE`), et un test exige d'y retirer la ligne dès que la copie la sert.
 - **→ B (recette, 23/12)** : `AUTH_SERVICE_URL: http://auth-service:3001/api/v1` sur `ia-service` dans
   `docker-compose.ia.yml` (D-1281-24) ; sans elle, « fixer l'autorité » y rend 503.
+- **→ B (contrats, 23/12)** : schéma du fait `automatisations.mandat.suspendu@1` et sa ligne `publie` au manifeste (D-1281-26) ;
+  `PERSONNE_NON_ASSOCIEE` (422, `REFUS`, public, AD-29) dans `codes-ia.json` (D-1281-27).
+- **→ B (auth, 23/12)** : `GET /api/v1/organizations/me/associes/{userId}`, qui rend `etat` parmi `ASSOCIE`, `SANS_LE_ROLE`,
+  `HORS_DU_CABINET` (D-1281-27).
 - **→ poste 1** : l'exécutant `assistant` (consommer la demande, publier le résultat) ; les suites de pile.
 
 ## Rempart : R7
