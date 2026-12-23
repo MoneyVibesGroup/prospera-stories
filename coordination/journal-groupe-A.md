@@ -523,8 +523,12 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   6. **Un intitulé français par section** du paquet.
   7. **Valideur et date d'un référentiel comptable `certifie`** ; aucun ne l'est aujourd'hui.
 
-  **Pour information** : l'écran affiche `imfProportionnel` (STORY-1284). `ZONE_IMPLANTATION_NON_RENSEIGNEE` et `zoneImplantation`,
-  servis aussi, ne sont encore lus par aucun écran : à reprendre par A.
+  **Avant l'ouverture aux dossiers en zone franche : la zone d'implantation.** Elle n'est enregistrée nulle part ; le calcul retient
+  la zone I (`liquidation.service.ts`, `zone = undefined`). En zones II à V, l'exonération dure 10 ou 15 ans au lieu de 5.
+  - **→ B (`dossier-service`)** : porter la zone (I à V) dans la décision du régime dérogatoire, et la publier.
+  - **→ C (`balance-service`)** : calculer avec cette zone ; relayer `avertissementsRegimeDerogatoire` et `zoneImplantation` dans
+    `GET …/fiscal/regime-derogatoire`, aperçu compris. En attendant, la fiche relit la liquidation, et l'aperçu ne dit rien.
+  - **A** : ajouter le champ au formulaire de FE-118 dès que B le sert.
 - **→ C (`balance-service`, `bilan-service`) (2026-12-22, FE-183)** — **ouverte**. Tranché par Fable le 22/12, par délégation de
   l'utilisateur : **le code NAEMA du dossier est la seule source**.
   1. **Avant l'ouverture : le `codeNaema` du profil suit celui du dossier et ne s'écrit plus par le profil.** Aujourd'hui les deux
