@@ -487,6 +487,19 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ D (2026-12-23, STORY-1317, document-service) : la lecture d'une pièce pendant que le modèle se charge.** — ouverte ; à prendre avec la copie de `contrats-ia-v19`.
+  - `PHRASE_PAR_MOTIF` : ajouter `MODELE_EN_CHARGEMENT` (proposition : « L'assistant se prépare : la pièce reste à saisir, vous pouvez réessayer dans quelques minutes. »). Sans elle, l'écran montre `PHRASE_PAR_DEFAUT` : rien ne casse, mais personne ne sait qu'il suffit d'attendre.
+  - Le motif arrive tout de suite et rien n'est parti au modèle : la même demande peut être refaite telle quelle, la pièce non lue n'est pas gardée.
+  - **`IA_DELAI_MS`** : le défaut, 45 000, passe sous celui du modèle, qui vaut maintenant 90 000 (`LLM_DELAI_MS`, ou `delaiMs` de la capacité). Il doit dépasser ce délai de 2 s de marge et de 10 s de contrôle de portée : 110 000 par défaut. Le commentaire de `.env.example` est à refaire : le délai du modèle n'a plus à rester sous `IA_REPONSE_DELAI_MAX_MS`.
+- **→ D (2026-12-23, STORY-1317, gate de FE-191 et pile Docker Model Runner) : ne plus chauffer à la main.** — ouverte jusqu'à la passe commune d'ia #42, v18 et 1317.
+  - `ia` chauffe son modèle seule au démarrage. Le gate attend `modele-langage.etat = PRET` dans `GET /api/v1/health`, au lieu d'appeler le serveur de modèles.
+  - `docker model configure --keep-alive -1 <modèle>` garde le modèle chargé ; à revérifier après tout autre `configure`, qui peut l'effacer (docker/model-runner #726).
+  - Le délai de 8 s que tu contournais est corrigé : retirer `LLM_DELAI_MS` et `IA_REPONSE_DELAI_MAX_MS` de tes surcouches si elles ne servaient qu'à cela. `comptabilite-service` : `IA_DELAI_MS` (3 s) ne change que si elle appelle une capacité qui rédige.
+- **→ A (2026-12-23, STORY-1317, écrans du cabinet) et → D (console) : dire que l'assistant se prépare.** — ouverte ; rien à faire avant l'écran de rédaction (`cabinet/redaction-sourcee@1`) ou de santé de l'IA concerné.
+  - Motif neuf `MODELE_EN_CHARGEMENT` : le texte affiché est le gabarit. Dire « L'assistant se prépare », pas une panne, et proposer de redemander.
+  - **Redemander** : `cleIdempotence` neuve et `remplace` = la proposition reçue. La même clé rend le même gabarit.
+  - Une demande peut durer jusqu'à `LLM_DELAI_MS` (90 s par défaut sans carte graphique) : ni délai plus court côté navigateur, ni écran figé.
+  - Santé : `modele` facultatif (`PRET`, `EN_CHARGEMENT`, `ABSENT`) dans `moteurs[]` et `capacites[]`. Types à régénérer à la fusion d'ia.
 - **→ D (2026-12-23, STORY-1312) : porter la limite de débit par utilisateur dans vos services.** — ouverte. Le défaut que tu as trouvé (FE-191) est corrigé dans `dossier-service` : deux utilisateurs derrière la même IP ne partagent plus leur compteur. `document-service`, `prospera-notification-service`, `prospera-assurance-service`, `prospera-sinistres-service`, `prospera-liaison-assureur-service`, `prospera-assureur-fictif`, `prospera-ventes-service`, `prospera-terrain-service`, `prospera-recouvrement-service`, `prospera-pilotage-service`, `prospera-croissance-service`, `reseau-service` portent encore l'ancienne garde (blob `a3256f8`, identique partout).
   - **À reprendre** de `dossier-service`, `dev` `bb1f282` (#81), à l'octet : `src/common/guards/ip-throttler.guard.ts` et sa spec. Puis, sur le même modèle : `limiteUtilisateur` dans `configuration.ts` (`THROTTLE_LIMIT_UTILISATEUR`, défaut 600), la variable dans `env.validation.ts` et `.env.example`, le commentaire d'`app.module.ts`, et `test/debit.e2e-spec.ts` (seul le chemin de la `JwtStrategy` change). `THROTTLE_LIMIT` (100) garde son nom : c'est la limite par IP.
   - **Ce qui casse au portage** : tout test qui monte `IpThrottlerGuard` seul (`throttler-proxy.e2e-spec.ts`, `cors.e2e-spec.ts`) doit fournir `ConfigService`, sinon Nest ne démarre pas. Un service sans `limiteUtilisateur` refuse de démarrer : c'est voulu.
@@ -1598,6 +1611,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Questions à l'utilisateur ou au PO
 
+- **[OUVERTE, 23/12, STORY-1317] Deux défauts appliqués, à confirmer.** (1) `LLM_DELAI_MS` à 90 s : sur une machine sans carte graphique, l'utilisateur peut attendre jusque-là une rédaction avant de recevoir le gabarit ; une valeur plus basse rendrait presque toujours le gabarit. (2) D-1317-4 : après 4 minutes sans appel, `ia` demande un jeton au modèle pour vérifier qu'il est toujours chargé ; chez un fournisseur payant, `LLM_VERIFICATION_MS=0` l'arrête.
 - **[17/12, arbitrages du PO, second lot] Réservé à l'utilisateur** : amender l'annexe B du PRD de l'IA commune (« ou repli sur
   le gabarit », point 4) ; amender AD-24 de la spine (« un client compatible OpenAI », point 5).
 - **[17/12, arbitrages du PO, second lot] Valeurs PROVISOIRES** : point 2 (santé hors instance même chez Money Vibes, champ
@@ -1764,6 +1778,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Pièges rencontrés
 
+- **Un appel coupé arrête le chargement du modèle (23/12, STORY-1317).** Ollama et Docker Model Runner chargent un modèle dans la requête qui le demande et abandonnent si le client coupe : un délai court empêche le modèle d'être jamais prêt. Et le `fetch` de Node coupe seul à 300 s sans en-têtes, même sans délai posé : pour attendre plus, `node:http`.
 - **Client de Confluent 1.11 : deux `connect()` qui ne disent pas la même chose (23/12).** Celui du client **admin** réussit sans broker (`lib/admin.js:227`) : seul `listTopics` dit si Kafka répond, et un client admin connecté peut rester bloqué après une coupure (`/health` à 503 jusqu'au redémarrage). Celui du **producteur** attend les métadonnées et, raté, rend l'objet inutilisable : il en faut un neuf. Codes de référence : `client-admin-kafka.ts` (comptabilité `90b45dc`) et `kafka-producer.service.ts` (paiement `b2af89d`).
 - **`git -C <dépôt> worktree add <chemin relatif>` crée le worktree DANS le dépôt** (22/12, dettes FE-168). Le chemin est relatif au dossier de `-C`. Donne toujours un chemin absolu, sinon `git worktree move`. Et `git -C <worktree> config core.autocrlf false` écrit dans la config **partagée** du dépôt, donc pour les worktrees des autres groupes. Si le dépôt n'a pas de `core.autocrlf` à lui (admin-panel), fais `extensions.worktreeConfig true` puis `config --worktree core.autocrlf false`.
 
