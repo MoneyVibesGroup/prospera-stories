@@ -1011,7 +1011,7 @@ reserved_ranges:
     source_doc: "prospera-stories/stories/STORY-1272.md"
     reserved_on: "2026-12-19"
     note: >-
-      DONE le 2026-12-22 : intégrée par le poste 1, prospera-ia-service #⟨PR⟩ (dev ⟨SHA⟩, remplace #25), prospera-plateforme #69
+      DONE le 2026-12-22 : intégrée par le poste 1, prospera-ia-service #43 (dev ⟨SHA⟩, remplace #25), prospera-plateforme #69
       (contrats-ia-v11 : pack 2026.6, redaction@1 motif SANTE_IMPLICITE) et #70 (contrats-ia-v12 : pack 2026.7, ligne EN_SERVICE,
       clause C11 de missions 0.11.0), catalogue #156 (missions 0.11.0) ; détail dans la fiche (D-1272-13 → 18).
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 5 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
