@@ -735,11 +735,11 @@ reserved_ranges:
       demander. Fiche : stories/STORY-1312.md.
   - range: "STORY-1310"
     status: "in-progress"
-    owner: "Groupe B, lot 10 (3 pts) — auth-service : huit droits `automatisations:*` pour STORY-1281, le droit du dirigeant du cabinet, la borne du jeton (D-ak-2)"
+    owner: "Groupe B, lot 10 (3 pts) — auth-service : onze droits `automatisations:*` pour STORY-1281 et 1282, le droit du dirigeant du cabinet, la borne du jeton (D-ak-2)"
     source_doc: "prospera-stories/stories/STORY-1310.md"
     reserved_on: "2026-12-23"
     note: >-
-      Contrat annoncé avant le code le 2026-12-23. Branche `MNV-1281-droits` de prospera-auth-service, empilée sur auth #83
+      Contrat annoncé avant le code le 2026-12-23. Branche `MNV-1281-droits-b` de prospera-auth-service, PR auth #85 en brouillon, empilée sur #83
       (`MNV-fe166`) ; passe Docker en file. Fiche : stories/STORY-1310.md.
   - range: "STORY-1299"
     status: "RÉSERVÉ"
