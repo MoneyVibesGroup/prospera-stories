@@ -11205,6 +11205,13 @@
   <li><b>10 · Les chiffres du fichier d’exemple sont inventés</b> (<b>A</b>) : montants factices, tiers d’Ets Kossi ailleurs dans le prototype (CEET, SODIGAZ, M. AMEGAN) ; aucun fichier de contribuable lu.</li>
   <li><b>11 · Bientôt, rien de promis</b> : un format propre à un logiciel (Sage, Ciel, Odoo) lu sans passer par le CSV documenté, la reprise des à-nouveaux et du plan (déjà : FE-148 et l’onglet « À-nouveaux »), une aide de l’assistant pour choisir le compte proche.</li>
   </ul></div>
+                    <div class="dc-note" data-note><b>FE-169 · le contrat de STORY-1315, et les deux règles arbitrées (23/12).</b>
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Une écriture revient avec une autre date ou un autre montant : elle bloque</b>, et se décide pièce par pièce ; aucun geste n’importe tout quand même. L’ancienne est encore au brouillard : « Retirer l’import d’alors, puis redéposer » passe d’abord (le fichier en main est relu aussitôt). L’ancienne est validée : l’écran dit que les deux compteront tant qu’elle n’est pas contre-passée. Date et montant changés à la fois : c’est un numéro réemployé, une écriture neuve.</li>
+  <li><b>Une écriture contre-passée est déjà là</b> : section « Contre-passées : elles ne seront pas réimportées », « Réimporter » ligne par ligne, et un avertissement tant que la contre-passation n’est pas validée.</li>
+  <li><b>Retirer un import libère son fichier</b> : il se redépose tel quel. Les écritures validées restent, le fichier redéposé les reconnaît.</li>
+  <li><b>Ce que l’écran réel fait autrement que cette maquette</b> : le fichier entre en entier ou pas du tout, « Créer ce compte » n’existe pas, et la pièce justificative de l’import se choisit (fiche FE-169, « Contrat servi »).</li>
+  </ul></div>
                     <div class="dc-note" data-note><b>FE-169 · chiffres et contrôle.</b> <code>prototypes/exemples/generer-import-fe169.py</code> lit le plan UNIQUE de chaque comptabilité (<code>#planDossierData</code> : 625, 632, 658 n’y sont pas au départ), les colonnes et les mois clos de FE-163, les écritures du cabinet de FE-159, et le référentiel des comptes de FE-148 ; il <b>fabrique</b> les deux fichiers d’exemple et le modèle, <b>refait le calcul</b> de l’écran (lecture, regroupement par pièce, équilibre, comptes, mois clos) et <b>s’arrête</b> si : une pièce n’est pas dans la catégorie voulue (Ets Kossi : 27 écritures, 62 lignes, 25 équilibrées, 16 prêtes d’emblée ; 2 en mois clos, 4 à comptes créables — 625 trois fois, 632 une fois —, 1 compte que le référentiel ne connaît pas — 658 —, 1 pièce non équilibrée de 18 000 FCFA, 1 ligne sans compte, 1 date qui n’existe pas, 1 montant à centimes) ; un compte « à créer » n’est pas au référentiel ou un compte « absent » est au plan ; une pièce d’exemple est déjà au journal de la comptabilité ; le fichier n’est pas relu à l’identique. <code>window.__lot8d169.verifier()</code> refait le calcul dans la page et le recoupe : l’empreinte SHA-256 de chaque fichier (aussi calculée par le générateur), les compteurs, les comptes absents, le cas « tout réglé » (21 écritures prêtes chez Ets Kossi, 6 chez le cabinet), le second import qui ne crée rien, le fichier exporté par FE-163 relu à l’identique (écritures, lignes, débits, crédits, empreinte) et reconnu comme déjà là, l’état courant (brouillard équilibré, comptes au plan, hors mois clos, provenance « import », historique), l’écran (une carte par problème, aucun geste sans le droit, aucun code), et rappelle <code>__lot8c163.verifier()</code> (qui rappelle FE-159 à FE-162).</div>
                     <div class="dc-note" data-note><b>Questions pour l’utilisateur (FE-169).</b> (1) <b>Un fichier dont une partie est bonne passe-t-il en partie ?</b> Oui par défaut : les écritures prêtes partent au brouillard, les autres attendent sans bloquer ; le tout-ou-rien reste possible. (2) <b>Un compte absent du plan se crée-t-il d’un clic ?</b> Oui par défaut, seulement si le référentiel de Prospera le connaît ; sinon on choisit un compte proche, <b>jamais de compte de repli</b> choisi par la machine. (3) <b>Une pièce d’un mois clos est-elle refusée ?</b> Oui, nommée en une phrase, sans être redatée toute seule ; un geste « Reporter au 1er août » (ou « Reporter d’un coup ») la met au premier mois ouvert avec sa date d’origine en référence (règle commune du bloc). (4) <b>Qui importe ?</b> Le collaborateur chez les clients, l’associé seul dans la comptabilité du cabinet (même droit que FE-159 et FE-163). (5) <b>Un fichier déjà importé est-il reconnu par son empreinte et par pièce ?</b> Oui par défaut : « Ce fichier a déjà été importé : rien n’a été ajouté. »</div>
                     <div class="dc-note" data-note><b>Pour la démonstration (FE-169).</b> Le chemin en trois gestes chez Ets Kossi : (1) ouvrir l’onglet « Importer des écritures » et cliquer l’exemple « Écritures d’Ets Kossi Distribution tenues jusqu’ici dans l’ancien logiciel » (ou déposer un vrai fichier CSV) : <b>J’ai lu 27 écritures (62 lignes), du 26/06/2026 au 30/10/2026</b> ; (2) « Créer d’un coup les 2 comptes que Prospera connaît (625, 632) », puis, pour le compte 658 que Prospera ne connaît pas, choisir un compte proche dans la liste : <b>21 écritures sont prêtes</b> ; (3) « Mettre les 21 écritures au brouillard » : elles sont au brouillard avec la provenance « import », 6 attendent (deux en mois clos, une non équilibrée, une ligne sans compte, une date qui n’existe pas, un montant à centimes). Puis redéposez le fichier exporté par Prospera : « Ce fichier est celui que Prospera a exporté : l’écriture qu’il porte est déjà dans la comptabilité ».
@@ -11217,7 +11224,16 @@
                         <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="reporte">Comptes réglés et mois clos reportés au 1er août : 23 prêtes</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="importe">Importé : 21 au brouillard, 6 en attente</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="retire">Un import retiré du brouillard</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="confirmer">Retirer un import : la confirmation</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="memefichier">Le même fichier redéposé : rien n’est ajouté (cabinet)</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="changee">Un montant changé, l’ancienne au brouillard</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="changeeretirer">… retirer l’import d’alors : la confirmation</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="changeeretiree">… l’import d’alors retiré, le fichier relu</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="changeevalidee">Un montant changé, l’ancienne validée</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="quandmeme">… importée quand même</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="contrepassee">Une contre-passée dans le fichier</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="contrepasseeattente">Contre-passation pas encore validée</button>
+                        <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="reimporter">… réimportée quand même</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="exportkossi">Le fichier exporté par Prospera : Ets Kossi</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="exportcabinet">Le fichier exporté par Prospera : cabinet</button>
                         <button class="btn btn-ghost btn-sm" type="button" data-ime-bench="illisible">Fichier sans colonne « compte »</button>
@@ -43112,11 +43128,21 @@
         var g = e.g, tot = Math.max(e.debit, e.credit), i, x;
         if (e.erreur || !e.iso) return null;
         for (i = 0; i < J.length; i++) { x = J[i]; if (g.num && x.num === g.num && x.journal === g.journal) return { ou: 'journal', ref: x.num || x.id }; if (x.journal === g.journal && g.piece && x.piece === g.piece && x.date === e.iso && total(x) === tot) return { ou: 'journal', ref: x.num || x.id }; }
-        for (i = 0; i < brou.length; i++) { x = brou[i]; if (x.cle === g.cle || (x.journal === g.journal && g.piece && x.piece === g.piece && (x.ref || x.date) === e.iso && x.total === tot)) return { ou: 'brouillard', ref: x.id }; }
+        brou = vivantesDAbord(brou);
+        for (i = 0; i < brou.length; i++) { x = brou[i]; if (x.total === tot && (x.cle === g.cle || (memePiece(x, g) && (x.ref || x.date) === e.iso))) return { ou: x.statut === 'VALIDEE' ? 'journal' : 'brouillard', ref: x.id, x: x }; }
+        return null;
+      }
+      /* STORY-1315 : une contre-passée ne l'emporte jamais sur une écriture vivante de même pièce (elle a été réimportée depuis) */
+      function vivantesDAbord(brou) { return brou.filter(function (x) { return !x.cp; }).concat(brou.filter(function (x) { return x.cp; })); }
+      function memePiece(x, g) { return x.journal === g.journal && !!g.piece && x.piece === g.piece; }
+      /* même journal, même pièce, mais la date OU le montant a changé : une correction, que le comptable décide pour elle seule */
+      function autreDe(e, brou) {
+        var tot = Math.max(e.debit, e.credit), l = vivantesDAbord(brou), i, x;
+        for (i = 0; i < l.length; i++) { x = l[i]; if (memePiece(x, e.g) && ((x.ref || x.date) === e.iso) !== (x.total === tot)) return x; }
         return null;
       }
       function etudierSur(c, L, ctx) {
-        var P = planDe(c, ctx.planPlus, ctx.base), clos = ctx.clos != null ? ctx.clos : dernierClos(c), J = j163(c), R = { L: L, E: [], prets: [], attente: [], deja: [], comptes: [], cartes: [], du: null, au: null, nL: L.nbLignes, equilibrees: 0, debit: 0, credit: 0 }, idx = {};
+        var P = planDe(c, ctx.planPlus, ctx.base), clos = ctx.clos != null ? ctx.clos : dernierClos(c), J = j163(c), R = { L: L, E: [], prets: [], attente: [], deja: [], contre: [], comptes: [], cartes: [], du: null, au: null, nL: L.nbLignes, equilibrees: 0, debit: 0, credit: 0 }, idx = {};
         L.ecritures.forEach(function (g) {
           var e = { g: g, iso: dateIso(g.dateBrute), debit: 0, credit: 0, probs: [], statut: null, deja: null, erreur: false };
           g.lignes.forEach(function (l) { e.debit += l.debit; e.credit += l.credit; if (l.err) e.erreur = true; });
@@ -43132,7 +43158,10 @@
           if (!D0.journaux[g.journal]) e.probs.push({ t: 'journal' });
           if (!e.erreur && e.debit !== e.credit) e.probs.push({ t: 'equilibre', ecart: Math.abs(e.debit - e.credit), cote: e.debit > e.credit ? 'crédit' : 'débit' });
           if (!e.erreur && e.debit === e.credit) R.equilibrees++;
-          e.deja = dejaDe(c, e, J, ctx.brou);
+          var la = dejaDe(c, e, J, ctx.brou), voulue = !!(ctx.nouv && ctx.nouv[g.cle]), autre;
+          e.deja = voulue ? null : la;
+          if (la && la.x && la.x.cp) R.contre.push({ e: e, x: la.x, choisie: voulue });
+          if (!la && !e.erreur && e.iso) { autre = autreDe(e, ctx.brou); if (autre) e.probs.push({ t: 'autrement', x: autre, resolu: voulue }); }
           g.lignes.forEach(function (l) {
             if (!l.compte || P[l.compte] || e.deja) return;
             var a = idx[l.compte];
@@ -43146,7 +43175,7 @@
         R.comptes.sort(function (a, b) { return a.compte < b.compte ? -1 : a.compte > b.compte ? 1 : 0; });
         return R;
       }
-      function etudier(c) { var cur = S.cur[c]; return cur && cur.lecture.ok ? etudierSur(c, cur.lecture, { dec: S.dec[c], brou: S.brou[c], rep: S.rep[c] }) : null; }
+      function etudier(c) { var cur = S.cur[c]; return cur && cur.lecture.ok ? etudierSur(c, cur.lecture, { dec: S.dec[c], brou: S.brou[c], rep: S.rep[c], nouv: S.nouv[c] }) : null; }
       function lignesEff(e, dec) { return e.g.lignes.map(function (l) { var d = dec[l.compte]; return { compte: d && d.t === 'proche' ? d.vers : l.compte, orig: l.compte, aux: l.aux || '', debit: l.debit, credit: l.credit }; }); }
       function construire(c, e, dec, id, imp, nom) {
         var pc = e.probs.filter(function (p) { return p.t === 'clos' && p.resolu && p.report; })[0], dt = pc ? pc.report : e.iso;
@@ -43162,8 +43191,8 @@
       function charger(c, nom, texte, octets) {
         var L = lire(texte);
         S.cur[c] = { nom: nom, texte: texte, sha: sha256(texte), octets: octets != null ? octets : unescape(encodeURIComponent(texte)).length, lecture: L };
-        S.dec[c] = {}; S.rep[c] = {};
-        U.voir = {}; U.msg = null;
+        S.dec[c] = {}; S.rep[c] = {}; S.nouv[c] = {};
+        U.voir = {}; U.msg = null; U.conf = null;
       }
       function nomFichierDe(f) { return f && f.name ? f.name : 'fichier.csv'; }
       function deposer(f) {
@@ -43200,6 +43229,7 @@
       function phraseProbleme(e, p) {
         var g = e.g, t = intituleEcr(e);
         switch (p.t) {
+          case 'autrement': return 'La pièce ' + t + ' a déjà été importée' + (p.x.total === Math.max(e.debit, e.credit) ? ', datée du ' + jjmmaa(p.x.ref || p.x.date) : ' pour ' + fcfa(p.x.total) + ', et ce fichier la porte à ' + fcfa(Math.max(e.debit, e.credit))) + '.';
           case 'equilibre': return 'La pièce ' + t + ' n’est pas équilibrée : ' + fcfa(e.debit) + ' au débit, ' + fcfa(e.credit) + ' au crédit, il manque ' + fcfa(p.ecart) + ' au ' + p.cote + '. Prospera n’ajoute rien pour l’équilibrer.';
           case 'clos': return 'La pièce ' + t + ' est datée ' + (/^[aeiou]/.test(MOIS[p.mois - 1]) ? 'd’' : 'de ') + MOIS[p.mois - 1] + ', un mois déjà clos : elle est refusée telle quelle, sans être redatée.';
           case 'date': return 'La pièce ' + t + ' a une date qui n’existe pas (' + esc(g.dateBrute || 'vide') + ').';
@@ -43213,7 +43243,13 @@
         }
         return '';
       }
+      function aideAutrement(x) {
+        if (x.statut !== 'VALIDEE') return 'L’ancienne (n° ' + esc(x.id) + ') est encore au brouillard. Retirez l’import d’alors : ce fichier est relu aussitôt, et la bonne prend sa place. Si vous l’importez quand même, les deux seront au brouillard.';
+        if (!x.cp) return 'L’ancienne (n° ' + esc(x.id) + ') est validée, elle ne se retire plus. Si vous importez celle-ci, les deux compteront tant que l’ancienne n’est pas contre-passée.';
+        return x.cp === 'VALIDEE' ? 'L’ancienne (n° ' + esc(x.id) + ') est contre-passée : si vous importez celle-ci, elle prend sa place.' : 'L’ancienne (n° ' + esc(x.id) + ') est validée, et sa contre-passation attend au brouillard : si vous importez celle-ci, les deux compteront tant que cette contre-passation n’est pas validée.';
+      }
       function aideProbleme(p) {
+        if (p.t === 'autrement') return aideAutrement(p.x);
         if (p.t === 'equilibre') return 'Corrigez-la dans votre logiciel et redéposez le fichier : ce qui est déjà au brouillard ne sera pas doublé.';
         if (p.t === 'clos') return p.resolu ? 'Elle arrivera au brouillard le ' + jjmmaa(p.report) + ', sa date d’origine gardée en référence.' : p.report ? 'Reportez-la au 1er ' + MOIS[+p.report.slice(5, 7) - 1] + ' d’un geste (sa date d’origine reste en référence), ou faites rouvrir le mois par l’associé : elle n’est jamais redatée toute seule.' : 'Les douze mois sont clos : il faudrait que l’associé en rouvre un.';
         if (p.t === 'date' || p.t === 'montant' || p.t === 'sans_compte') return 'Corrigez la ligne dans le fichier et redéposez-le : ce qui est déjà au brouillard ne sera pas doublé.';
@@ -43232,11 +43268,36 @@
         }
         return h + '</div></div></div>';
       }
+      function boutonIme(act, id, txt, cls, ou) { return '<button type="button" class="btn ' + (cls || 'btn-ghost') + ' btn-sm" data-ime-act="' + act + '" data-id="' + esc(id) + '"' + (ou ? ' data-ou="' + esc(ou) + '"' : '') + ' data-ime-droit="1"' + (droit() ? '' : ' disabled') + '>' + txt + '</button>'; }
+      /* Règle du PO : retirer l'import d'alors d'abord tant que l'ancienne est au brouillard ; « quand même » vaut pour elle seule */
+      function gestesAutrement(e, p, cle) {
+        if (p.resolu) return boutonIme('defaire-nouv', e.g.cle, 'Annuler');
+        return (p.x.statut === 'VALIDEE' ? '' : boutonIme('retirer', p.x.import, 'Retirer l’import d’alors, puis redéposer', 'btn-primary', cle)) + boutonIme('quandmeme', e.g.cle, 'Importer quand même');
+      }
+      function importDe(c, id) { return S.imports[c].filter(function (i) { return i.id === id; })[0]; }
+      function confirmation(c, id, ou) {
+        var i = importDe(c, id), ent, v, n, h;
+        if (!i || !U.conf || U.conf.id !== id || U.conf.ou !== ou) return '';
+        ent = S.brou[c].filter(function (x) { return x.import === id; }); v = ent.filter(function (x) { return x.statut === 'VALIDEE'; }).length; n = ent.length - v;
+        h = ou === 'liste' ? 'Retirer ' + (n > 1 ? 'ces ' + n + ' écritures' : 'cette écriture') + ' du brouillard ?' + (v ? '' : ' Le fichier peut être redéposé.') : 'Retirer du brouillard ' + (n > 1 ? 'les ' + n + ' écritures' : 'l’écriture') + ' de l’import « ' + esc(i.nom) + ' » du ' + jjmmaa(i.le) + ' ? Ce fichier est relu aussitôt, sans le déposer de nouveau.';
+        if (ou !== 'liste') { var R = etudier(c), ici = R ? R.E.map(function (e) { return e.g.journal + '|' + e.g.piece; }) : [], perdues = ent.filter(function (x) { return x.statut !== 'VALIDEE' && ici.indexOf(x.journal + '|' + x.piece) < 0; }).length; if (perdues) h += ' ' + pl(perdues, 'n’est pas dans ce fichier : elle ne reviendra pas.', 'ne sont pas dans ce fichier : elles ne reviendront pas.'); }
+        if (v) h += ' ' + pl(v, 'écriture déjà validée reste : le fichier redéposé la reconnaîtra', 'écritures déjà validées restent : le fichier redéposé les reconnaîtra') + ', rien ne se double.';
+        return '<div class="foot" style="display:block" data-ime-conf><div class="ime-note warn">' + IC.warn + '<span>' + h + '<span class="ime-acts" style="margin-top:0.45rem">' + boutonIme('retirer-oui', id, 'Oui, retirer', 'btn-primary') + ' ' + boutonIme('garder', id, 'Garder') + '</span></span></div></div>';
+      }
+      /* Les contre-passées : déjà là, à part des autres ; « Réimporter » se clique ligne par ligne */
+      function contrePassees(R) {
+        if (!R.contre.length) return '';
+        return '<h4 class="ime-h">Contre-passées : elles ne seront pas réimportées</h4><div class="ime-list" data-ime-contre>' + R.contre.map(function (k) {
+          var x = k.x;
+          return '<div class="ime-card' + (k.choisie ? ' fait' : '') + '" data-ime-cp="' + esc(k.e.g.cle) + '"><div class="top"><div>' + (k.choisie ? '<div class="t"><span class="ime-pill ok">Sera réimportée</span></div>' : '') + '<div class="ime-ph"><b>' + jjmmaa(x.ref || x.date) + '</b> · ' + esc(D0.journaux[x.journal] || x.journal) + ' · ' + esc(x.piece) + ' <span class="ime-m">' + fcfa(x.total) + '</span></div><small>Validée, n° ' + esc(x.id) + ', puis contre-passée.</small>' + (x.cp === 'VALIDEE' ? '' : '<small style="color:#7c5300;font-weight:600">Sa contre-passation n’est pas encore validée : si vous la réimportez, les deux compteront tant qu’elle ne l’est pas.</small>') + '</div><div class="acts">' + (k.choisie ? boutonIme('defaire-nouv', k.e.g.cle, 'Annuler') : boutonIme('reimporter', k.e.g.cle, 'Réimporter')) + '</div></div></div>';
+        }).join('') + '</div>';
+      }
       function carteEcriture(c, e, p) {
         var cle = e.g.cle + '#' + p.t + (p.ligne ? ':' + p.ligne.n : ''), open = !!U.voir[cle], aide = aideProbleme(p);
         if (p.t === 'sans_compte') { try { var rgx = window.__lot8d170 && window.__lot8d170.pourLigne({ tiers: '', libelle: e.g.lib || '', ht: Math.max(e.debit, e.credit) }); if (rgx) aide = (aide ? aide + ' ' : '') + 'Une règle connaît cette ligne et propose le compte ' + rgx.compte + ' (Règle n° ' + rgx.n + ' · ' + rgx.titre + ') : à vous de le mettre dans le fichier, rien n’est ajouté tout seul.'; } catch (x) { /* les règles ne sont pas là */ } }
-        var h = '<div class="ime-card ' + (p.resolu ? 'fait' : 'att') + '" data-ime-prob="' + esc(cle) + '"><div class="top"><div><div class="t">' + (p.t === 'clos' ? (p.resolu ? '<span class="ime-pill ok">Sera reportée au ' + jjmmaa(p.report) + '</span>' : '<span class="ime-pill warn">Mois clos : à reporter ou à corriger</span>') : '<span class="ime-pill warn">À corriger dans le fichier</span>') + '</div><div class="ime-ph">' + phraseProbleme(e, p) + '</div>' + (aide ? '<small>' + aide + '</small>' : '') + '</div>';
-        h += '<div class="acts"><button type="button" class="btn btn-ghost btn-sm" data-ime-act="voir" data-id="' + esc(cle) + '" aria-expanded="' + open + '">' + (open ? 'Masquer les lignes' : 'Voir les lignes') + '</button>' + (p.t === 'clos' ? (p.report ? (p.resolu ? '<button type="button" class="btn btn-ghost btn-sm" data-ime-act="defaire-rep" data-id="' + esc(e.g.cle) + '" data-ime-droit="1"' + (droit() ? '' : ' disabled') + '>Annuler le report</button>' : '<button type="button" class="btn btn-primary btn-sm" data-ime-act="reporter" data-id="' + esc(e.g.cle) + '" data-ime-droit="1"' + (droit() ? '' : ' disabled') + '>Reporter au 1er ' + MOIS[+p.report.slice(5, 7) - 1] + '</button>') : '') + '<button type="button" class="btn btn-ghost btn-sm" data-ime-act="cloture">La clôture du mois</button>' : '') + '</div></div>';
+        var h = '<div class="ime-card ' + (p.resolu ? 'fait' : 'att') + '" data-ime-prob="' + esc(cle) + '"><div class="top"><div><div class="t">' + (p.t === 'clos' ? (p.resolu ? '<span class="ime-pill ok">Sera reportée au ' + jjmmaa(p.report) + '</span>' : '<span class="ime-pill warn">Mois clos : à reporter ou à corriger</span>') : p.t === 'autrement' ? (p.resolu ? '<span class="ime-pill ok">' + (p.x.cp === 'VALIDEE' ? 'Sera importée à la place de l’ancienne' : 'Sera importée en plus de l’ancienne') + '</span>' : '<span class="ime-pill warn">Déjà importée autrement : à décider</span>') : '<span class="ime-pill warn">À corriger dans le fichier</span>') + '</div><div class="ime-ph">' + phraseProbleme(e, p) + '</div>' + (aide ? '<small>' + aide + '</small>' : '') + '</div>';
+        h += '<div class="acts"><button type="button" class="btn btn-ghost btn-sm" data-ime-act="voir" data-id="' + esc(cle) + '" aria-expanded="' + open + '">' + (open ? 'Masquer les lignes' : 'Voir les lignes') + '</button>' + (p.t === 'clos' ? (p.report ? (p.resolu ? '<button type="button" class="btn btn-ghost btn-sm" data-ime-act="defaire-rep" data-id="' + esc(e.g.cle) + '" data-ime-droit="1"' + (droit() ? '' : ' disabled') + '>Annuler le report</button>' : '<button type="button" class="btn btn-primary btn-sm" data-ime-act="reporter" data-id="' + esc(e.g.cle) + '" data-ime-droit="1"' + (droit() ? '' : ' disabled') + '>Reporter au 1er ' + MOIS[+p.report.slice(5, 7) - 1] + '</button>') : '') + '<button type="button" class="btn btn-ghost btn-sm" data-ime-act="cloture">La clôture du mois</button>' : '') + (p.t === 'autrement' ? gestesAutrement(e, p, cle) : '') + '</div></div>';
+        if (p.t === 'autrement' && !p.resolu) h += confirmation(c, p.x.import, cle);
         if (open) h += '<div class="foot" style="display:block">' + ligneTable(e, S.dec[c]) + '</div>';
         return h + '</div>';
       }
@@ -43260,7 +43321,7 @@
       function hero(c, R, cur) {
         var dp = droit(), n = R.prets.length, nA = R.attente.length, nD = R.deja.length, nE = R.E.length, dej = dejaImporte(c, cur.sha), f = fichier163(c), exporte = f && f.sha === cur.sha;
         if (dej && !n && !nA) return '<div class="ime-hero ok" data-ime-hero="deja-fichier"><div><b>' + IC.ok + ' Ce fichier a déjà été importé le ' + jjmmaa(dej.le) + ' par ' + esc(dej.par) + ' : rien n’a été ajouté.</b><span class="sub">Ses ' + pl(nE, 'écriture est', 'écritures sont') + ' déjà au brouillard. Importer le même fichier deux fois ne crée jamais rien de plus.</span></div><div class="ime-acts"><button type="button" class="btn btn-ghost" data-ime-act="autre">Choisir un autre fichier</button></div></div>';
-        if (nD === nE) return '<div class="ime-hero ok" data-ime-hero="deja"><div><b>' + IC.ok + ' ' + (exporte ? 'Ce fichier est celui que Prospera a exporté' + (S.expDate ? ' le ' + jjmmaa(S.expDate) : '') + ' : ' + (nE > 1 ? 'ses ' + nE + ' écritures sont' : 'son écriture est') + ' déjà dans la comptabilité, rien n’a été ajouté.' : (nE > 1 ? 'Les ' + nE + ' écritures de ce fichier sont' : 'L’écriture de ce fichier est') + ' déjà ' + (R.deja.every(function (e) { return e.deja.ou === 'brouillard'; }) ? 'au brouillard' : 'dans la comptabilité') + ' : rien n’a été ajouté.') + '</b><span class="sub">Une pièce déjà là (même journal, même pièce, même date, même montant) n’est jamais reprise une seconde fois.</span></div><div class="ime-acts"><button type="button" class="btn btn-ghost" data-ime-act="autre">Choisir un autre fichier</button></div></div>';
+        if (nD === nE) return '<div class="ime-hero ok" data-ime-hero="deja"><div><b>' + IC.ok + ' ' + (exporte ? 'Ce fichier est celui que Prospera a exporté' + (S.expDate ? ' le ' + jjmmaa(S.expDate) : '') + ' : ' + (nE > 1 ? 'ses ' + nE + ' écritures sont' : 'son écriture est') + ' déjà dans la comptabilité, rien n’a été ajouté.' : (nE > 1 ? 'Les ' + nE + ' écritures de ce fichier sont' : 'L’écriture de ce fichier est') + ' déjà ' + (R.deja.every(function (e) { return e.deja.ou === 'brouillard'; }) ? 'au brouillard' : 'dans la comptabilité') + ' : rien n’a été ajouté.') + '</b><span class="sub">Une pièce déjà là (même journal, même pièce, même date, même montant) n’est jamais reprise une seconde fois.' + (R.contre.length ? ' ' + pl(R.contre.length, 'est contre-passée : réimportez-la ci-dessous si elle doit revenir.', 'sont contre-passées : réimportez ci-dessous celles qui doivent revenir.') : '') + '</span></div><div class="ime-acts"><button type="button" class="btn btn-ghost" data-ime-act="autre">Choisir un autre fichier</button></div></div>';
         var phrase = 'J’ai lu ' + pl(nE, 'écriture', 'écritures') + ' (' + pl(R.nL, 'ligne', 'lignes') + ')' + (R.du ? ', du ' + jjmmaa(R.du) + ' au ' + jjmmaa(R.au) : '') + '.';
         var sub = (R.equilibrees === nE ? 'Toutes sont équilibrées. ' : pl(R.equilibrees, 'est équilibrée', 'sont équilibrées') + '. ');
         sub += n ? pl(n, 'peut aller', 'peuvent aller') + ' au brouillard tout de suite' : 'Aucune ne peut encore aller au brouillard';
@@ -43293,8 +43354,9 @@
       }
       function carteImport(c, i) {
         var ent = S.brou[c].filter(function (x) { return x.import === i.id; }), open = !!U.ouv['imp' + i.id], dp = droit();
-        var h = '<div class="ime-card' + (i.retire ? ' ferme' : '') + '" data-ime-import="' + esc(i.id) + '"><div class="top"><div><div class="t">' + esc(i.nom) + '</div><small>Importé le ' + jjmmaa(i.le) + ' par ' + esc(i.par) + ' · ' + (i.retire ? 'retiré du brouillard' : pl(i.mises, 'écriture au brouillard', 'écritures au brouillard') + (ent.filter(function (x) { return x.statut === 'VALIDEE'; }).length ? ' dont ' + pl(ent.filter(function (x) { return x.statut === 'VALIDEE'; }).length, 'validée', 'validées') : '') + ' sur ' + i.lues + ' lues') + (i.comptesCrees.length ? ' · ' + pl(i.comptesCrees.length, 'compte créé', 'comptes créés') + ' (' + esc(i.comptesCrees.join(', ')) + ')' : '') + '</small><small>Empreinte <code>' + esc(i.sha.slice(0, 16)) + '…</code> · provenance « import »</small></div>';
-        h += '<div class="acts">' + (i.retire ? '' : '<button type="button" class="btn btn-ghost btn-sm" data-ime-act="deplier" data-id="' + esc(i.id) + '" aria-expanded="' + open + '">' + (open ? 'Masquer' : 'Voir ces écritures') + '</button><button type="button" class="btn btn-ghost btn-sm" data-ime-act="retirer" data-id="' + esc(i.id) + '" data-ime-droit="1"' + (dp ? '' : ' disabled') + '>Retirer du brouillard</button>') + '</div></div>';
+        var h = '<div class="ime-card' + (i.retire ? ' ferme' : '') + '" data-ime-import="' + esc(i.id) + '"><div class="top"><div><div class="t">' + esc(i.nom) + '</div><small>Importé le ' + jjmmaa(i.le) + ' par ' + esc(i.par) + ' · ' + (i.retire ? 'retiré du brouillard : le fichier peut être redéposé' : pl(i.mises, 'écriture au brouillard', 'écritures au brouillard') + (ent.filter(function (x) { return x.statut === 'VALIDEE'; }).length ? ' dont ' + pl(ent.filter(function (x) { return x.statut === 'VALIDEE'; }).length, 'validée', 'validées') : '') + ' sur ' + i.lues + ' lues') + (i.comptesCrees.length ? ' · ' + pl(i.comptesCrees.length, 'compte créé', 'comptes créés') + ' (' + esc(i.comptesCrees.join(', ')) + ')' : '') + '</small><small>Empreinte <code>' + esc(i.sha.slice(0, 16)) + '…</code> · provenance « import »</small></div>';
+        h += '<div class="acts">' + (i.retire ? '' : '<button type="button" class="btn btn-ghost btn-sm" data-ime-act="deplier" data-id="' + esc(i.id) + '" aria-expanded="' + open + '">' + (open ? 'Masquer' : 'Voir ces écritures') + '</button><button type="button" class="btn btn-ghost btn-sm" data-ime-act="retirer" data-id="' + esc(i.id) + '" data-ou="liste" data-ime-droit="1"' + (dp ? '' : ' disabled') + '>Retirer du brouillard</button>') + '</div></div>';
+        h += confirmation(c, i.id, 'liste');
         if (open && !i.retire) h += '<div class="foot" style="display:block"><ul class="ime-ol">' + ent.map(function (x) { return '<li><span class="ime-pill ' + (x.statut === 'VALIDEE' ? 'ok">Import · validée' : 'info">Import · brouillard') + '</span> <b>' + jjmmaa(x.date) + '</b> · ' + esc(D0.journaux[x.journal] || x.journal) + ' · ' + esc(x.piece) + ' · ' + esc(x.lib) + ' <span class="ime-m">' + fcfa(x.total) + '</span></li>'; }).join('') + '</ul></div>';
         return h + '</div>';
       }
@@ -43311,6 +43373,7 @@
         else {
           h += carteFichier(c, cur, R) + hero(c, R, cur);
           if (R.prets.length || R.attente.length) h += resteAFaire(c, R);
+          h += contrePassees(R);
           if (R.prets.length) h += '<details class="ime-det" data-ime-det="prets"' + (U.ouv.prets ? ' open' : '') + '><summary>Ce qui part au brouillard (' + R.prets.length + ')</summary>' + listeEcritures(R.prets, S.dec[c]) + '</details>';
           if (R.deja.length && R.deja.length < R.E.length) h += '<details class="ime-det" data-ime-det="deja"' + (U.ouv.deja ? ' open' : '') + '><summary>Déjà là, rien n’est refait (' + R.deja.length + ')</summary>' + listeEcritures(R.deja, S.dec[c], true) + '</details>';
         }
@@ -43347,14 +43410,14 @@
         var gardees = S.brou[c].filter(function (x) { return x.import === id && x.statut === 'VALIDEE'; }), enlevees = i.mises - gardees.length;
         if (!enlevees) { U.msg = 'Toutes les écritures de cet import sont déjà validées : on ne les retire pas, on les contre-passe.'; return; }
         S.brou[c] = S.brou[c].filter(function (x) { return x.import !== id || x.statut === 'VALIDEE'; }); i.ids = gardees.map(function (x) { return x.id; }); i.mises = i.ids.length; i.retire = !gardees.length;
-        U.msg = (enlevees > 1 ? 'Les ' + enlevees + ' écritures' : 'L’écriture') + ' de cet import encore au brouillard ' + (enlevees > 1 ? 'sont retirées' : 'est retirée') + ' du brouillard' + (gardees.length ? ' ; ' + pl(gardees.length, 'écriture déjà validée reste', 'écritures déjà validées restent') + ' (on les contre-passe, on ne les retire pas)' : '') + (i.comptesCrees.length ? ' ; les comptes créés restent au plan' : '') + '.';
+        U.msg = (enlevees > 1 ? 'Les ' + enlevees + ' écritures' : 'L’écriture') + ' de cet import encore au brouillard ' + (enlevees > 1 ? 'sont retirées' : 'est retirée') + ' du brouillard' + (gardees.length ? ' ; ' + pl(gardees.length, 'écriture déjà validée reste', 'écritures déjà validées restent') + ' (on les contre-passe, on ne les retire pas)' : '') + (i.comptesCrees.length ? ' ; les comptes créés restent au plan' : '') + '. ' + (gardees.length ? 'Vous pouvez redéposer un fichier corrigé : ce qui reste y sera reconnu.' : 'Le fichier peut être redéposé.');
       }
-      function agir(a, id) {
+      function agir(a, id, ou) {
         var c = U.compta, x;
         if (a === 'demander') { notify('success', 'Demande envoyée', 'Money Vibes ouvrira l’import d’écritures pour votre cabinet.'); return; }
         if (a === 'cloture') { aller('cloture'); return; }
         if (a === 'modele') { telecharger(D0.modele.nom, D0.modele.texte); notify('success', 'Modèle téléchargé', D0.modele.nom); return; }
-        if (a === 'autre') { S.cur[c] = null; S.dec[c] = {}; S.rep[c] = {}; U.msg = null; }
+        if (a === 'autre') { S.cur[c] = null; S.dec[c] = {}; S.rep[c] = {}; S.nouv[c] = {}; U.msg = null; U.conf = null; }
         else if (a === 'exemple') { var ex = D0.exemples[c]; charger(c, ex.nom, ex.texte); }
         else if (a === 'export') { var f = fichier163(c); if (!f || !f.ecritures) return; S.expDate = (window.__lot8c163 && window.__lot8c163.etat().exp && window.__lot8c163.etat().exp[c] ? window.__lot8c163.etat().exp[c].le : null); charger(c, nomExport(c, f), f.texte); }
         else if (a === 'voir') U.voir[id] = !U.voir[id];
@@ -43366,13 +43429,17 @@
         else if (a === 'defaire-rep') { if (!droit()) return; delete S.rep[c][id]; }
         else if (a === 'reportertous') { if (!droit()) return; (etudier(c) || { E: [] }).E.forEach(function (e) { if (e.statut !== 'DEJA' && e.probs.some(function (p) { return p.t === 'clos' && !p.resolu && p.report; })) S.rep[c][e.g.cle] = true; }); }
         else if (a === 'importer') importer(c);
-        else if (a === 'retirer') retirer(c, id);
+        else if (a === 'retirer') { if (!droit()) return; U.conf = { id: id, ou: ou || 'liste' }; U.msg = null; }
+        else if (a === 'garder') U.conf = null;
+        else if (a === 'retirer-oui') { U.conf = null; retirer(c, id); }
+        else if (a === 'quandmeme' || a === 'reimporter') { if (!droit()) return; S.nouv[c][id] = true; }
+        else if (a === 'defaire-nouv') { if (!droit()) return; delete S.nouv[c][id]; }
         rend();
       }
       root.addEventListener('click', function (ev) {
         var co = ev.target.closest('[data-ime-compta]'), b = ev.target.closest('[data-ime-act]');
         if (co) { U.compta = co.dataset.imeCompta; U.msg = null; return rend(); }
-        if (b && !b.disabled) agir(b.dataset.imeAct, b.dataset.id);
+        if (b && !b.disabled) agir(b.dataset.imeAct, b.dataset.id, b.dataset.ou);
       });
       root.addEventListener('toggle', function (ev) { var d = ev.target; if (d.getAttribute && d.hasAttribute('data-ime-det')) U.ouv[d.getAttribute('data-ime-det')] = d.open; }, true);
       root.addEventListener('change', function (ev) {
@@ -43387,8 +43454,8 @@
 
       function remettre() {
         window.planDossier.retirerPar('fe169');    /* les comptes que ce geste a créés sortent du plan unique avec lui */
-        S = { ouvert: true, cur: { kossi: null, cabinet: null }, dec: { kossi: {}, cabinet: {} }, rep: { kossi: {}, cabinet: {} }, brou: { kossi: [], cabinet: [] }, imports: { kossi: [], cabinet: [] }, seqE: { kossi: 1, cabinet: 1 }, seqI: { kossi: 1, cabinet: 1 }, expDate: null };
-        U = { compta: 'kossi', voir: {}, ouv: {}, msg: null, sansDroit: false };
+        S = { ouvert: true, cur: { kossi: null, cabinet: null }, dec: { kossi: {}, cabinet: {} }, rep: { kossi: {}, cabinet: {} }, nouv: { kossi: {}, cabinet: {} }, brou: { kossi: [], cabinet: [] }, imports: { kossi: [], cabinet: [] }, seqE: { kossi: 1, cabinet: 1 }, seqI: { kossi: 1, cabinet: 1 }, expDate: null };
+        U = { compta: 'kossi', voir: {}, ouv: {}, msg: null, conf: null, sansDroit: false };
         rend();
       }
 
@@ -43485,6 +43552,22 @@
           if (/\b(400|401|403|404|409|413|415|422|500)\s[A-Z]{3,}_[A-Z_]+/.test(txt)) bad.push('écran : un code HTTP est visible');
           if (/\bundefined\b|\bNaN\b|\[object/.test(txt)) bad.push('écran : un texte vide ou illisible est visible');
         } else if (root.querySelector('[data-ime-act]:not([data-ime-act="demander"])')) bad.push('module non ouvert : des gestes sont proposés');
+        /* 6 bis · STORY-1315 : une écriture se reconnaît seule ; changée ou contre-passée, elle se décide seule */
+        (function () {
+          var L8 = lire(D0.exemples.kossi.texte), e8 = etudierSur('kossi', L8, vide).prets[0], b8 = construire('kossi', e8, {}, 'T-8', 'IM-8', 'x.csv'), cle = e8.g.cle;
+          function sort(x, voulue) { var n = {}, y = cp(b8); Object.keys(x).forEach(function (k) { y[k] = x[k]; }); if (voulue) n[cle] = true; return etudierSur('kossi', L8, { dec: {}, planPlus: {}, base: true, clos: D0.closJusquaMois, brou: [y], nouv: n }).E.filter(function (z) { return z.g.cle === cle; })[0].statut; }
+          eq(sort({}), 'DEJA', 'la même écriture est laissée de côté');
+          eq(sort({ total: b8.total + 1000 }), 'ATTENTE', 'un montant changé bloque');
+          eq(sort({ cle: 'x', date: '2026-08-02' }), 'ATTENTE', 'une date changée bloque');
+          eq(sort({ total: b8.total + 1000, statut: 'VALIDEE' }), 'ATTENTE', 'changée, l’ancienne validée : elle bloque encore');
+          eq(sort({ total: b8.total + 1000 }, true), 'PRETE', 'importée quand même, nommée');
+          eq(sort({ statut: 'VALIDEE', cp: 'VALIDEE' }), 'DEJA', 'une contre-passée est déjà là');
+          eq(sort({ statut: 'VALIDEE', cp: 'BROUILLARD' }, true), 'PRETE', 'une contre-passée réimportée, nommée');
+        })();
+        if (S.ouvert && etudier(U.compta)) {
+          eq(root.querySelectorAll('[data-ime-cp]').length, etudier(U.compta).contre.length, 'écran : une ligne par contre-passée');
+          if (/tout importer/i.test(root.textContent)) bad.push('écran : un geste importe tout quand même');
+        }
         /* 7 · les écrans voisins relisent le même fil */
         ['__lot8c163'].forEach(function (n) { try { var v2 = window[n] && window[n].verifier(); if (v2 && v2.length) bad.push(n.replace('__lot8c', 'FE-') + ' ne tient plus : ' + v2[0]); } catch (x2) { /* l'écran voisin n'est pas là */ } });
         return bad;
@@ -43493,6 +43576,19 @@
       /* ═════ Banc d'essai ═════ */
       function voisins() { try { window.__lot8c159.rejouer(); window.__lot8c160.rejouer(); window.__lot8c161.rejouer(); window.__lot8c162.rejouer(); window.__lot8c163.rejouer(); } catch (x) { /* les écrans voisins reviennent à neuf s'ils sont là */ } }
       function tousRegler(c) { var R = etudier(c); R.comptes.forEach(function (a) { if (a.creable) nouvelleDecision(c, a.compte, { t: 'creer', lib: a.lib }); else nouvelleDecision(c, a.compte, { t: 'proche', vers: proches(c, a.compte)[0] }); }); }
+      /* STORY-1315 : quatre écritures de l'exemple importées, puis un fichier corrigé qui ne porte qu'elles */
+      function corrige(etat, change) {
+        var c = 'kossi', ex = D0.exemples[c], L, t, garde, ligne, cible;
+        U.compta = c; agir('exemple'); tousRegler(c); importer(c);
+        garde = S.brou[c].filter(function (x) { return x.piece && !x.ref && x.lignes.length === 2 && x.lignes.every(function (l) { return l.compte === l.orig; }); }).slice(0, 4);
+        cible = garde[1];
+        if (etat) { cible.statut = 'VALIDEE'; cible.validePar = D0.par; cible.valideLe = D0.auj; if (etat !== 'VALIDEE') cible.cp = etat === 'CP' ? 'VALIDEE' : 'BROUILLARD'; }
+        L = ex.texte.split(/\r?\n/);
+        t = [L[0]].concat(L.slice(1).filter(function (l) { return garde.some(function (x) { return champs(l, ';').indexOf(x.piece) >= 0 && champs(l, ';')[0] === x.journal; }); }));
+        if (change) t = t.map(function (l) { ligne = champs(l, ';'); return ligne.indexOf(cible.piece) < 0 ? l : ligne.map(function (v) { return v === String(cible.total) ? String(cible.total + 1000) : v; }).join(';'); });
+        charger(c, 'reprise-corrigee.csv', t.join('\r\n') + '\r\n');
+        return etudier(c).E.filter(function (e) { return e.g.piece === cible.piece && e.g.journal === cible.journal; })[0].g.cle;
+      }
       function banc(k) {
         var r;
         if (k === 'neuf') { voisins(); remettre(); }
@@ -43511,6 +43607,15 @@
           else if (k === 'illisible') { U.compta = 'kossi'; charger('kossi', 'releve.csv', 'date;libelle;montant\r\n01/09/2026;Loyer;75000\r\n'); }
           else if (k === 'excel') { U.compta = 'kossi'; S.cur.kossi = { nom: 'ecritures-sage.xlsx', texte: '', sha: '', octets: 48210, lecture: { ok: false, refus: 'Ce fichier n’est pas un fichier texte. Dans votre logiciel ou votre tableur, exportez-le en « CSV » (séparateur point-virgule) puis déposez-le de nouveau.', avert: [], ecritures: [] } }; }
           else if (k === 'retire') { U.compta = 'kossi'; agir('exemple'); tousRegler('kossi'); importer('kossi'); retirer('kossi', 'IM-001'); }
+          else if (k === 'changee') corrige(null, true);
+          else if (k === 'changeeretirer') { r = corrige(null, true); agir('retirer', 'IM-001', r + '#autrement'); }
+          else if (k === 'changeeretiree') { corrige(null, true); agir('retirer-oui', 'IM-001'); }
+          else if (k === 'changeevalidee') corrige('VALIDEE', true);
+          else if (k === 'quandmeme') agir('quandmeme', corrige('VALIDEE', true));
+          else if (k === 'contrepassee') corrige('CP', false);
+          else if (k === 'contrepasseeattente') corrige('CP_AU_BROUILLARD', false);
+          else if (k === 'reimporter') agir('reimporter', corrige('CP_AU_BROUILLARD', false));
+          else if (k === 'confirmer') { U.compta = 'kossi'; agir('exemple'); tousRegler('kossi'); importer('kossi'); agir('autre'); agir('retirer', 'IM-001', 'liste'); }
           else if (k === 'cabinet') { U.compta = 'cabinet'; agir('exemple'); }
           else if (k === 'ferme') { S.ouvert = !S.ouvert; notify('success', S.ouvert ? 'Import d’écritures ouvert' : 'Import d’écritures non ouvert', S.ouvert ? 'L’onglet revient.' : 'L’onglet dit que le module n’est pas ouvert.'); }
           else if (k === 'sansdroit') U.sansDroit = true;

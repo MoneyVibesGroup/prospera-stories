@@ -570,6 +570,14 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - **→ utilisateur (2026-12-22, FE-183)** : faire relire par un juriste le texte de l'accord, la clause du contrat d'abonnement et les
   seuils (10 entreprises, 3 cabinets, 30 %).
 
+- **→ B (STORY-1315, branche `MNV-import-ecritures`) (2026-12-23, FE-169, sans Docker)** : l'écran est réécrit sur le contrat
+  de 1315, qui répond aux onze demandes du 22/12. Trois compléments :
+  1. **`openapi.json` à régénérer et à pousser** : il ne porte pas encore les ajouts de 1315. Le cliché du front est écrit à la
+     main depuis les DTO ; à recopier avant la fusion de #133.
+  2. **`importId` dans les détails d'`ECRITURE_DEJA_IMPORTEE_AUTREMENT`** : l'écran propose de retirer l'import d'alors, et
+     doit le chercher page par page. Le service connaît déjà cette valeur.
+  3. **Le même fichier quand une partie manque** : `deja` est rendu même si `nouvelles` est citée, ou si l'import d'alors a été
+     arrêté ou retiré en partie. L'écran demande alors un fichier corrigé ou réduit à ces écritures.
 - **→ B (comptabilité ; module `import-ecritures` écrit par D, STORY-1173) (2026-12-22, FE-169, sans Docker)** —
   **ouverte**, aucun point ne bloque l'écran. Contrat relevé sur `dev` `2a94475`. Priorités tranchées par Fable le 22/12,
   par délégation de l'utilisateur. **Avant l'ouverture aux cabinets, dans cet ordre : 1, 2, 10, 9, 6. Plus tard : 3, 4, 5,
