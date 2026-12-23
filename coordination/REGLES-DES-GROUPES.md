@@ -114,6 +114,8 @@
     groupe : on attend la fin de sa prise, puis on prend aussitôt.
   - En rendant le verrou, on écrit aux groupes qui ont dit attendre (exception à la règle « pas de message de verrou »).
   - Les scripts rendent le verrou à la fin ou sur erreur (`trap`), et ne continuent jamais sans lui.
+  - **Deux FE du même groupe au plus par prise** (consigne de l'utilisateur, 23/12) : une seule pile, les tests propres et
+    les captures de chaque FE, une seule passe complète pour les deux réunies. Une FE pas prête ne retient pas l'autre.
   *Pourquoi : le 21/12, FE-159 a cédé Docker trois fois dans la soirée sans jamais finir ; une intégration demande
   plusieurs prises enchaînées (images, gate, passe unique) et repart de zéro à chaque cession.*
 - Chaque groupe préfixe ses piles : `COMPOSE_PROJECT_NAME=grp-a`, `grp-b`, `grp-c`, `grp-d`.
@@ -209,6 +211,26 @@ Le groupe titulaire la reprend sur le poste 1 : il intègre, teste sur la pile, 
    rempli), il le dit en une ligne dans son journal et passe à sa story suivante.
    *Pourquoi : une PR du poste 2 qui attend diverge de `dev` et ne compte pas pour la 1.0 ; le gain du poste 2 n'existe
    qu'une fois fusionné.*
+
+### 1.12 Écrire sans attendre les tests, et relayer les groupes en retard (consigne de l'utilisateur, 2026-12-23)
+
+Pour les **quatre groupes**, stories des **lots 9 et 10**.
+
+1. **On écrit la story suivante pendant que les tests de la précédente attendent leur tour** dans la file commune
+   (`lourd.sh`, un seul billet par story). Une seule story en écriture à la fois par groupe.
+2. **Cinq stories au plus écrites mais non vérifiées** par groupe. À cinq, on arrête d'écrire jusqu'à ce que l'une ait ses
+   contrôles verts. Une story n'entre dans la file Docker que vérifiée (tests sans Docker verts, captures ouvertes).
+3. **Un groupe qui a écrit toutes ses stories des lots 9 et 10 le signale** à l'utilisateur et aux trois autres groupes.
+   Il devient le **groupe de relais** : il prend toutes les demandes et petites corrections que les autres groupes doivent
+   faire, pour qu'ils terminent leurs stories non écrites. S'il y en a plusieurs, ils se partagent les demandes par dépôt.
+4. **Comment le relais travaille** (modalités proposées par A, à amender) :
+   - il code dans le dépôt du titulaire, dans son propre worktree, et annonce la demande qu'il prend, pour éviter le doublon ;
+   - le titulaire garde les choix de contrat et de règle métier ; sans objection de sa part, le relais fusionne sur preuves ;
+   - une demande qui change un contrat publié ou une donnée existante attend l'accord du titulaire ;
+   - ses propres passes Docker gardent leur rang.
+
+   *Pourquoi : la file des tests est partagée ; en l'attendant, plus aucune story ne s'écrivait, et les demandes croisées
+   interrompaient les groupes qui avaient encore des stories à écrire.*
 
 ### 1.10 Économiser les tokens (consigne de l'utilisateur, 2026-12-01)
 
