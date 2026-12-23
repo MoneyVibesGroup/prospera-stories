@@ -222,6 +222,13 @@ avec la PR #13 (1254, même ligne).
   Collision : 1269 avait annoncé `contrats-ia-v14` 4 minutes avant l'étiquette ; 1269 passe en v15 (stories #1709).
   Preuves (Node 24, `c1879b1`) : jest complet **991 réussis, 80 sautés, 0 échec** ; copies comparées aux sources (`codes.spec`,
   voisins `9d29c9e` et `contrats-ia-v14`) 18/18 ; lint 0, typecheck 0 ; plateforme typecheck 0, 990/991 puis le test corrigé 28/28.
-- **Reste (passe Docker, au tour de B)** : rebase sur `dev` après #37 et 1272 ; étage `verification` (= la CI, suites Kafka) ;
+- **Rebase du 23/12** : « at » et 1272 fusionnées (dev `7aa2e7b`) ; branche neuve `MNV-1273-integ2`, ia **#45** (brouillon) remplace #38 et
+  #19 ; l'écart avec l'ancienne tête `c1879b1` est exactement celui de `dev` (diff identique). Ajouts, essais seulement : `dossier/sante@1`
+  prouvée par HTTP dans la suite de contrat (note, `RIEN_A_PROPOSER`, `DOSSIER_REQUIS`, en ligne et en local), donc aussi contre les
+  conteneurs ; les essais nomment le même dossier que `dossierId`.
+- **Arbitrages du PO du 22/12 (points 17 à 21)** : D-1273-12 et les défauts des Q-PO-1273-1 à 4 confirmés. Ajout du point 17 (refuser un
+  `dossier.id` autre que `dossierId` avant de servir la capacité à un cabinet) : porté par ia #42, fusionnée après ; **pas de livraison
+  à un cabinet avant #42**.
+- **Reste (passe Docker, au tour de B)** : étage `verification` (= la CI, suites Kafka) ;
   `docker compose up` des deux profils sain (câblage de `ModuleSanteDossier`) ; `test/mongo`, `test/pile` (avec `IA_JWKS_URI`,
-  `IA_AUTH_ISSUER`) ; fusion de #38, fermeture de #19 ; docs (statut `done`, tracker, journal de B « Lot 10 » n° 17, file du poste 2).
+  `IA_AUTH_ISSUER`) ; fusion de #45, fermeture de #38 et #19 ; docs (statut `done`, tracker, journal de B « Lot 10 » n° 17, file du poste 2).
