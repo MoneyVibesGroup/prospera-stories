@@ -107,7 +107,7 @@ ni type de document, ni type de source connu du fichier seul : le fichier est co
 
 ## Questions au PO (avec leur défaut)
 
-- **Q-PO-1272-1** — Qui relit les formules (introductions, clôtures, retard, total) avant qu'un cabinet les montre ? **Défaut** : un expert-comptable ; le fichier est une amorce, versionné, modifiable.
+- **Q-PO-1272-1** — Qui relit les formules (introductions, clôtures, retard, total) avant qu'un cabinet les montre ? **Défaut** : un expert-comptable ; le fichier est une amorce, versionné, modifiable. **Arbitrage du 22/12 (point 12, provisoire)** : confirmé ; les formules de la note à l'OTR sont relues par un fiscaliste, ou par l'expert-comptable qui signe les notes fiscales.
 - **Q-PO-1272-2** — Une relance peut-elle citer un taux d'intérêt de retard ou une clause pénale ? **Défaut** : non (aucun nombre venu d'ailleurs que de l'entrée) ; si le contrat du cabinet en prévoit, l'appelant le fournit comme un fait sourcé (`mission`).
 - **Q-PO-1272-3** — La note à l'OTR peut-elle conclure (« la pénalité est donc indue ») ? **Défaut** : non, jamais de verdict ; elle expose les faits et cite les articles résolus ; la conclusion est celle du fiscaliste.
 - **Q-PO-1272-4** — Un seul module consommateur (`missions`) pour les quatre documents, ou une capacité par module (`comptabilite` pour le courrier, `declarations` pour l'OTR) ? **Défaut** : un seul, `missions` ; scinder plus tard est une nouvelle capacité.

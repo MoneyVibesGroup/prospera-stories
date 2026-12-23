@@ -1,6 +1,6 @@
 # STORY-1296 : l'ordre de règlement né de l'accord : stable, immuable une fois libéré, plusieurs par dossier, rejet par la comptabilité
 
-Status: in-progress — fiche écrite le 2026-12-22 **avant le code** ; codée **sans Docker** sur le poste 1 (ordre de l'utilisateur du 22/12), à intégrer sous Docker.
+Status: code — fiche écrite le 2026-12-22 **avant le code** ; codée **sans Docker** sur le poste 1 (ordre de l'utilisateur du 22/12) : `prospera-sinistres-service` **#40** (`MNV-1296`, tête `d827081`, base `MNV-1295`), non fusionnée, à intégrer sous Docker.
 
 **Complexité :** forte (l'ordre est la seule porte vers l'argent : il naît d'un accord complet, porte une identité et une empreinte qui ne bougent plus, se libère seulement quand toutes ses gardes sont vraies, et se rejette sans toucher aux autres règlements)
 
@@ -80,3 +80,21 @@ Existe : la Créance et ses faits (963, 965, 976, 1136, 1090, 1144), les **ordre
 ## Plan de preuves (sans Docker)
 
 `npm ci` ; tests purs de `reglement/ordre.ts` (identité, empreinte, jugement de l'ordre, gardes de libération, suspension, rejet, montants, table de vérité générée, empreinte du paramètre) ; tests de service sur le dépôt mémoire (14, libération, suspension, 19, vue) ; machine et invariants (route, faits au contrat, topics publiés) ; suite `src/modules/sinistres` puis suite complète ; lint et prettier des fichiers touchés, `tsc --noEmit`, `npm run build` ; **mutation de chaque règle neuve**.
+
+## Livraison (sans Docker, poste 1)
+
+**2026-12-22** — `prospera-sinistres-service` **#40** (`MNV-1296`, tête `d827081`, base `MNV-1295`, non fusionnée, empilée sur #34 → #39) :
+
+- `reglement/ordre.ts` (pur) + `reglement-2026.1.json` (empreinte `5e38b9a4…` testée) : identité `REG-AAAA-NNNNN-RR` et empreinte (`ORDRE_MODIFIE_REFUSE`), un ordre par ligne (somme exacte de l'accepté), cumul au plus le validé, moyens (`MOBILE_MONEY` « bientôt »), bénéficiaire conforme au corporel, gardes de la marque « libéré » (24 heures), suspension, rejet, montants et statut dérivé par la table de vérité du paramètre.
+- La machine reçoit `ordreDeLAccord` : `ACCORD_ENREGISTRE` et `MONTANT_VALIDE` sont calculés par le service (un constat posé à la main ne suffit plus) ; table `2026.2` inchangée. Le service juge l'ordre après la machine (14), rejette l'ordre visé (19, `rejet.ordreId`), libère (`POST …/reglements/:ordreId/liberation`, CPT) et suspend (`POST …/suspension`, RESP, DG, DT, AUD) ; vue `reglements` dans `GET /dossiers/:id` ; champ Mongo `reglements` (Mixed). **Manifeste inchangé** (les quatre faits y étaient déjà, aucune route de lecture neuve).
+- Quatre faits et leurs schémas locaux (`contrat/schemas/`, clé `aPublier` dans `ORIGINE-DES-SCHEMAS.json`) : ni motif écrit, ni date d'éligibilité, ni téléphone (testé par `faits-au-contrat`).
+- **Prouvé sans Docker** (Node 24) : `npm ci` ; `tsc --noEmit` 0 erreur ; `npm run build` vert ; eslint + prettier propres sur les fichiers touchés ; 22 tests purs (dont 312 combinaisons générées de la table de vérité), 9 de service (dépôt mémoire), machine 355 (+2), faits au contrat +1 ; suite complète `--maxWorkers=3` : **89 suites vertes sur 90 (1 ignorée), 1527 tests verts, 6 ignorés** ; e2e sans pile : 5 suites, 38 tests verts ; **24 mutations : 22 rouges sur l'assertion**, 2 équivalentes (`tousPayes`, que les lignes 1 → 3 rendent toujours vrai ; la séparation à l'émission, que le cumul 14 de la machine refuse déjà sur le même VALIDER). Une mutation survivante (la borne de `MONTANT_VALIDE` à la saisie) a fait ajouter un test au franc près.
+- **Q-PO** : les six défauts de la fiche sont appliqués tels quels.
+
+**Reste à prouver sous Docker (poste 1, à l'intégration)**
+- `docker compose up`, `/health` ; câblage du contrôleur, des DTO et des deux POST.
+- Banc MongoDB réel : `reglements` en Mixed, dates relues en `Date`.
+- Suites Kafka des quatre topics ; e2e sans stub ; parcours HTTP 10b → accord → 14 → libération → 19.
+- Publier les quatre schémas dans `prospera-plateforme` (`contrats/assurance/sinistres/`), puis les recopier à l'octet et retirer la clé `aPublier`.
+- Rebase de la pile #34 → #40 dans l'ordre ; rien à recopier du manifeste.
+- Côté `paiement` (**→ D**) : les six points de « Ce qui manque côté `paiement` ».

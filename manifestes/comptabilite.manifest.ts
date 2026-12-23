@@ -279,7 +279,22 @@ export const MANIFESTE_COMPTABILITE = {
   // 0.29.0 (2026-12-22, STORY-1273, B) : la clause C11 du score de santé du dossier client — `dossier/sante@1` (FE-182, cabinet
   // seulement, portée `DOSSIER`), finalité `sante-dossier`. Une note expliquée à variables fermées, jamais bloquante, jamais
   // opposable. Aucune route neuve, aucun droit neuf, aucun fait neuf.
-  version: '0.29.0',
+  // 0.30.0 (2026-12-22, demande « au » de A, FE-167, B) : ce qui manque au dossier — une route de lecture (les écritures
+  // sans pièce, les versements non attribués au compte d'attente et les factures illisibles d'un mois). Aucun droit neuf,
+  // aucun fait neuf.
+  // 0.31.0 (2026-12-22, demande FE-161 de A, B) : la piste des travaux d'inventaire — une route de lecture (déclarations
+  // des étapes, versions du barème, procédures, créances perdues, registre des risques, revues des provisions) ; le calcul
+  // des dépréciations sert en plus les créances ouvertes de chaque client et la déclaration de sa procédure (additif).
+  // Aucun droit neuf, aucun fait neuf.
+  // 0.32.0 (2026-12-22, demande FE-163 de A, B) : trois routes de lecture — les anomalies des mois commencés d'un exercice,
+  // l'aperçu du fichier des écritures avant l'export, les dernières entrées de la piste. Les phrases des anomalies nomment
+  // le tiers et la devise (additif : `tiersNom`, `devise`) ; catalogue `anomalies-du-journal@1` 1.1.0. Aucun droit neuf,
+  // aucun fait neuf.
+  // 0.33.0 (2026-12-22, demande FE-162 de A, B) : une route de lecture — le relevé de l'opérateur d'un portefeuille (lu
+  // chez balance-service au jeton du membre, `BALANCE_SERVICE_URL` facultative) ; une route d'écriture propose ses lignes
+  // au brouillard (droit `comptabilite:ecriture:saisir`). Un manquant de caisse admet aussi 831 (`arretes-de-caisse@1`
+  // 1.1.0). Aucun droit neuf, aucun fait neuf, aucune collection neuve.
+  version: '0.33.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -444,6 +459,12 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/ecritures-recurrentes/{modeleId}', // STORY-1206 : un modèle et ses propositions
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/imputations-proposees', // STORY-1279 : les propositions d'imputation
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/lettrages-proposes', // STORY-1280 : les propositions de lettrage
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/periodes/{periode}/manques', // demande « au » : ce qui manque au dossier
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/travaux-inventaire/piste', // FE-161 : la piste des travaux d'inventaire
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/anomalies', // FE-163 : les anomalies de l'exercice
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/fichiers-des-ecritures/apercu', // FE-163 : ce que portera l'export
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/piste', // FE-163 : les dernières entrées de la piste
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/portefeuilles/{portefeuilleId}/releve', // FE-162 : le relevé de l'opérateur
   ],
 
   // C13, point 7 (chemins vus par le service). Servis depuis STORY-975, sous l'identité du moteur seule : `import`
@@ -475,6 +496,13 @@ export const MANIFESTE_COMPTABILITE = {
       'cabinet/impact-mesure@1', // STORY-1253 : l'impact d'une mesure sur le portefeuille, courrier prêt à relire
       'dossier/sante@1', // STORY-1273 : le score de santé du dossier client, note expliquée (portée `DOSSIER`, écran FE-182)
     ],
-    finalites: ['imputation', 'lettrage', 'lecture-pieces', 'tresorerie-13-semaines', 'impact-mesure', 'sante-dossier'],
+    finalites: [
+      'imputation',
+      'lettrage',
+      'lecture-pieces',
+      'tresorerie-13-semaines',
+      'impact-mesure',
+      'sante-dossier',
+    ],
   },
 } as const;
