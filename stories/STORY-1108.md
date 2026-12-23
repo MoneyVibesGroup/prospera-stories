@@ -196,6 +196,12 @@ l'esprit.
   - → B : recopie de 0.12.0 au catalogue (groupée, SHA envoyé) ;
   - → A (FE-155) : les formes de D-1108-9, D-1108-16, D-1108-20 et D-1108-21.
 
+## Correctif du 2026-12-23 (trouvé en codant FE-155) — l'auteur d'une pièce
+
+Codé dans `prospera-bilan-service`, branche `c-financement-fe155` (contrat annoncé dans « ⚠ Contrats » du journal de C).
+
+- **D-1108-23** — `piece` d'une condition porte `deposePar` (l'identifiant du membre), dans `GET /suivi` et `GET …/conditions`.
+
 ## Hors périmètre
 
 - L'enregistrement de l'emprunt décaissé comme dette existante du client dans les dossiers suivants : à nommer plus tard.

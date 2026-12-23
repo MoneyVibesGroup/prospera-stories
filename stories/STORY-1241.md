@@ -125,6 +125,18 @@ Refus : `DOSSIER_FINANCEMENT_NON_MODIFIABLE`, `DOSSIER_BANQUE_NON_FIGE`, `DOSSIE
 droit `DROIT_INSUFFISANT` (`financement:dossier:valider`). Lecture : `GET …/dossier` (ajout de `visa` sur `derniere` et
 `figees[]`). OpenAPI typée.
 
+## Correctif du 2026-12-23 (trouvé en codant FE-155) — le niveau de preuve lu avant le visa
+
+Codé dans `prospera-bilan-service`, branche `c-financement-fe155` (contrat annoncé dans « ⚠ Contrats » du journal de C).
+
+- **D-1241-8 — `preuves` sur chaque génération** : `{ niveauSansAccuse, exercicesValides[], pieces[{ libelle, detail, etat: JOINT | MANQUE }] }`. Le
+  niveau sort de la même fonction, sur les mêmes exercices, que celui du visa (AC-2). `pieces` : les exercices validés ; ce que
+  cette banque demande parmi accusés de DSF, attestation CNSS et régularité fiscale ; les fichiers `ACCUSE_DEPOT` de la banque. Un
+  accusé présent ne compte que joint au visa. **`null` sur une génération périmée** : elle ne se vise plus, et ses données ne se
+  relisent pas ; le visa garde son niveau gelé.
+- Les accusés neufs se déposent sous `ACCUSE_DEPOT` (STORY-1104, D-1104-35) ; les autres documents courants se joignent toujours (AC-3).
+- Un visa ferme la correction du suivi de sa banque : STORY-1107, D-1107-31 (règle à confirmer).
+
 ## Hors périmètre
 
 L'écran (FE-155 amendée P3, par C) ; le lien avec les accusés OTR et CNSS de `fiscal-service` et `paie-service` (ici, un

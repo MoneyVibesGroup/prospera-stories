@@ -463,6 +463,15 @@ Codé dans `prospera-bilan-service`, branche `c-financement-fe153` (contrat anno
   (`422 RETRAIT_NON_ADMIS` ailleurs : on remplace). Le document passe `RETIRE` ; ses octets et sa ligne d'historique restent. Rejouable.
 - **AC-9** : après la mise à jour, l'ancien index n'existe plus et deux courants d'une même cible ordinaire restent impossibles.
 
+## Correctif du 2026-12-23 (trouvé en codant FE-155) — la cible des accusés de dépôt
+
+Codé dans `prospera-bilan-service`, branche `c-financement-fe155` (contrat annoncé dans « ⚠ Contrats » du journal de C).
+
+- **D-1104-35 — `ACCUSE_DEPOT`**, `cibleId` = une banque de la demande : plusieurs fichiers en vigueur, ajout, `remplace` et retrait comme
+  en D-1104-33 et 34. Dépôt et retrait ouverts en `BROUILLON`, `PRET` et `REMIS`, les états où l'associé vise (1241, AC-7) ;
+  `409 DOSSIER_FINANCEMENT_NON_MODIFIABLE` après. Ces fichiers n'entrent pas dans l'empreinte du dossier pour la banque : en déposer un ne périme rien.
+  Cible `COMPLEMENT` : STORY-1107, D-1107-27.
+
 ## Hors périmètre
 
 - La lecture automatique (OCR) du pro forma : nommée, sans fiche (journal de A).

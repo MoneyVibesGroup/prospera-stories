@@ -235,6 +235,13 @@ Codé dans `prospera-bilan-service`, branche `c-financement-fe152` (contrat anno
 - **AC-8** : la reprise ne retire qu'une fausse banque non retouchée d'un brouillon ; la seconde passe ne change rien.
 - **AC-9** : deux lectures, deux écritures : la seconde est refusée `409`, la liste de la première reste.
 
+## Correctif du 2026-12-23 (trouvé en codant FE-155) — l'état de chaque banque avec la demande
+
+Codé dans `prospera-bilan-service`, branche `c-financement-fe155` (contrat annoncé dans « ⚠ Contrats » du journal de C).
+
+- **D-1105-26** — `banques[].etatSuivi` sur la demande (liste, lecture, toute réponse `DossierFinancementDto`) : l'état du suivi de 1107,
+  `A_REMETTRE` tant que rien n'est remis. Les versions ne le portent pas.
+
 ## Hors périmètre
 
 - Les exigences de chaque banque et leur calcul (STORY-1085, AP-50).

@@ -37,11 +37,14 @@ doit les **comparer sur le coût total** et le client **choisit**. Les autres ba
 |---|---|---|---|
 | `A_REMETTRE` | `REMIS` | remettre (date, interlocuteur) | valider |
 | `REMIS` | `COMPLEMENTS_DEMANDES` | noter un complément demandé | valider |
-| `COMPLEMENTS_DEMANDES` | `REMIS` | tous les compléments fournis | préparer |
+| `EN_COMITE` | `COMPLEMENTS_DEMANDES` | noter un complément demandé après le comité (D-1107-28) | valider |
+| `COMPLEMENTS_DEMANDES` | `REMIS`, ou `EN_COMITE` si le comité est noté (D-1107-28) | tous les compléments fournis | préparer |
 | `REMIS` | `EN_COMITE` | noter le passage en comité (date) | valider |
-| `REMIS`, `EN_COMITE` | `ACCORD`, `REFUS`, `CONTRE_PROPOSITION` | noter la réponse | valider |
+| `REMIS`, `COMPLEMENTS_DEMANDES` (D-1107-28), `EN_COMITE` | `ACCORD`, `REFUS`, `CONTRE_PROPOSITION` | noter la réponse | valider |
 | `CONTRE_PROPOSITION` | `ACCORD` | accepter (la contre-proposition devient l'offre) | valider |
 | `CONTRE_PROPOSITION` | `DECLINEE` | décliner (motif) | valider |
+| `REMIS` | `REMIS` | corriger la remise (D-1107-29) | valider |
+| `ACCORD`, `CONTRE_PROPOSITION` | `ACCORD`, `CONTRE_PROPOSITION`, `REFUS` | corriger la réponse (D-1107-29) | valider |
 | `ACCORD` | `OFFRE_RETENUE` | le client choisit cette offre | valider |
 | toute banque non finale, hors celle choisie | `NON_RETENUE` | effet du choix | — |
 | `OFFRE_RETENUE` | `DECAISSE` | décaissement (STORY-1108) | valider |
@@ -302,6 +305,35 @@ changer l'esprit.
 - **Ouvert** :
   - → B : recopie de 0.11.0 au catalogue (groupée, SHA envoyé).
   - → A : les montants des états sont désormais en francs dans les routes listées ci-dessus (FE-142, FE-152 → 157).
+
+## Correctif du 2026-12-23 (trouvé en codant FE-155) — la pièce d'un complément, la saisie corrigée, compléments et comité
+
+Codé dans `prospera-bilan-service`, branche `c-financement-fe155` (contrat annoncé dans « ⚠ Contrats » du journal de C).
+
+- **D-1107-27 — La pièce d'un complément a sa place** (amende D-1107-23) : cible `COMPLEMENT`, `cibleId` = le complément, acceptée dès
+  qu'il existe, quel que soit l'état de la banque (`404 CIBLE_INTROUVABLE` sinon) ; un seul fichier courant. `GET /suivi` rend `piece`
+  (nom, type, taille, version, date et auteur du dépôt) sur chaque complément. Avant, elle remplaçait la lettre de la banque.
+  `REPONSE_BANQUE` reste la lettre (AC-6). Les pièces déjà déposées dessous n'ont pas bougé et se lisent : rien ne dit à quel
+  complément elles répondent, aucune reprise ne le devine.
+- **D-1107-28 — Compléments et comité** (amende la table, D-1107-16, D-1107-20) : `EN_COMITE` → `COMPLEMENTS_DEMANDES` ;
+  `COMPLEMENTS_DEMANDES` → `ACCORD`, `REFUS`, `CONTRE_PROPOSITION` (le complément reste non fourni). Le dernier complément fourni ramène la
+  banque à `EN_COMITE` si le comité est noté, à `REMIS` sinon. Demandé après le comité, un complément ne le précède pas ; la réponse
+  ne précède ni la remise, ni le comité, ni le dernier complément demandé.
+- **D-1107-29 — Corriger une saisie** (droit `valider`, corps et contrôles des `POST`) : `PUT …/suivi/{banqueId}/remise` tant que la banque
+  est `REMIS` ; `PUT …/suivi/{banqueId}/reponse` tant qu'elle est `ACCORD` ou `CONTRE_PROPOSITION`. Même type : l'état ne bouge pas
+  (une contre-proposition acceptée reste `ACCORD`) ; autre type : la banque passe à ce type, avec les effets de D-1107-14. Un pas
+  `REMISE_CORRIGEE` ou `REPONSE_CORRIGEE` porte `correction: { avant, apres }`, son auteur et sa date. Rien de changé : 200, aucun pas. La
+  remise corrigée ne dépasse pas le premier complément demandé ni le comité (`422 DATE_INCOHERENTE`, `details.auPlusTard`).
+  L'offre retenue ne se corrige pas (`409 ETAT_BANQUE_INTERDIT`) : une condition levée et un décaissement en dépendent.
+- **D-1107-30 — Les conditions suivent l'offre corrigée** : un libellé gardé garde sa condition (identifiant et pièce), un neuf reçoit un
+  identifiant neuf, les conditions ajoutées restent ; 20 au plus (`422 CONDITIONS_TROP_NOMBREUSES`).
+- **D-1107-31 — Visée, la banque ne se corrige plus** : `409 CORRECTION_VERROUILLEE` (`details.raison: VISA`, `version`, `viseLe`) dès qu'un
+  dossier de cette banque a été visé dans la version courante de la demande (en figer un autre sans visa ne rouvre rien). L'écriture vérifie aussi qu'aucun
+  visa n'est passé depuis la lecture. `gestesPermis` gagne `CORRIGER_REMISE` et `CORRIGER_REPONSE`, absents dans ce cas.
+  **À confirmer** : le visa se pose d'ordinaire avant la remise (STORY-1241), donc une banque visée ne se corrige jamais. Autre règle
+  possible : refuser seulement si le visa est postérieur à la saisie corrigée.
+- **AC-8** : la pièce d'un complément ne touche pas la lettre de la banque ; chaque ligne neuve de la machine est éprouvée ; une
+  correction garde l'ancienne et la nouvelle valeur ; après un visa, une offre retenue ou un décaissement, elle est refusée.
 
 ## Hors périmètre
 
