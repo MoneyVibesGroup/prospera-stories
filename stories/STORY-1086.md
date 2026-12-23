@@ -233,6 +233,17 @@ avant la fusion (docs #1233, `main` `0b225d3`). D-1086-14 est servie : l'AC-3 n'
   - aucune pile compose : aucune route ne change.
 - **Verrou** : 05:58 → 06:12, libre à la prise ; rendu par `trap`, aucun conteneur `grp-c`.
 
+## Correctif du 2026-12-23 (trouvé en codant FE-155) — les pièces d'une banque, sans celles des autres
+
+Codé dans `prospera-bilan-service`, branche `c-financement-fe155` (contrat annoncé dans « ⚠ Contrats » du journal de C).
+
+- **D-1086-25** — Les pièces jointes du dossier d'une banque se lisent pour cette banque seule. Avant, le nom, la date et l'empreinte
+  venaient de la banque la plus en défaut, ou de la première : une lettre signée « par banque » perdait sa source et son empreinte tant
+  qu'une autre banque n'avait pas la sienne, puis portait le nom de la lettre de la première banque ; et déposer la lettre d'une
+  autre banque périmait ce dossier.
+  Un dossier touché, pas encore remis, devient périmé : il se régénère. Pour une banque **déjà remise**, rien ne se régénère : une
+  version figée sur l'ancienne lecture reste à jour et son visa n'est pas caduc.
+
 ## Hors périmètre
 
 - AC-3 (D-1086-14), **livré le 02/12 (amendement ci-dessus)** ; la remise banque par banque, les compléments et la réponse (STORY-1107, 1108) ; l'écran (FE-142).

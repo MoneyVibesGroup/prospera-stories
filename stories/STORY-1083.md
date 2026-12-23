@@ -112,7 +112,8 @@ rien n'a bougé depuis la passation. Le checkout du poste était 13 commits derr
   pas atteignables par l'API dans cette story : les e2e les sèment en base (comme 1086 les produira) pour éprouver
   leurs lignes.
 - **D-1083-10 — Les versions.** `BROUILLON` se modifie en place (aucune version). `PRET` ne se modifie pas : on le
-  repasse en `BROUILLON` (droit valider, motif). `ACCORDE`, `REFUSE`, `ABANDONNE` sont finaux : rien ne se modifie.
+  repasse en `BROUILLON` (droit valider, motif). `ACCORDE`, `REFUSE`, `ABANDONNE` sont finaux : rien ne se modifie
+  (sauf un refus de banque noté par erreur, qui rouvre `REFUSE` : STORY-1107, D-1107-32).
   `REMIS` : `PATCH` refusé ; la correction (`POST …/versions`, valider, `motif` + les champs corrigés) archive la
   version n telle quelle (état `REMIS`, date de remise, transitions) et ouvre la version n+1 en `BROUILLON` : le
   contenu corrigé n'a pas été remis, il repassera `PRET` puis `REMIS` avec sa propre version figée. La version n

@@ -135,7 +135,7 @@ Codé dans `prospera-bilan-service`, branche `c-financement-fe155` (contrat anno
   accusé présent ne compte que joint au visa. **`null` sur une génération périmée** : elle ne se vise plus, et ses données ne se
   relisent pas ; le visa garde son niveau gelé.
 - Les accusés neufs se déposent sous `ACCUSE_DEPOT` (STORY-1104, D-1104-35) ; les autres documents courants se joignent toujours (AC-3).
-- Un visa ferme la correction du suivi de sa banque : STORY-1107, D-1107-31 (règle à confirmer).
+- Un visa ferme la correction des saisies du suivi faites avant lui, pas de celles qui le suivent : STORY-1107, D-1107-31.
 
 ## Hors périmètre
 

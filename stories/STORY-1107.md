@@ -44,12 +44,12 @@ doit les **comparer sur le coût total** et le client **choisit**. Les autres ba
 | `CONTRE_PROPOSITION` | `ACCORD` | accepter (la contre-proposition devient l'offre) | valider |
 | `CONTRE_PROPOSITION` | `DECLINEE` | décliner (motif) | valider |
 | `REMIS` | `REMIS` | corriger la remise (D-1107-29) | valider |
-| `ACCORD`, `CONTRE_PROPOSITION` | `ACCORD`, `CONTRE_PROPOSITION`, `REFUS` | corriger la réponse (D-1107-29) | valider |
+| `ACCORD`, `CONTRE_PROPOSITION`, `REFUS` | `ACCORD`, `CONTRE_PROPOSITION`, `REFUS` | corriger la réponse (D-1107-29, D-1107-32) | valider |
 | `ACCORD` | `OFFRE_RETENUE` | le client choisit cette offre | valider |
 | toute banque non finale, hors celle choisie | `NON_RETENUE` | effet du choix | — |
 | `OFFRE_RETENUE` | `DECAISSE` | décaissement (STORY-1108) | valider |
 
-États finaux : `REFUS`, `DECLINEE`, `NON_RETENUE`, `DECAISSE`. Toute autre transition : 409 `ETAT_BANQUE_INTERDIT`
+États finaux : `REFUS` (sauf correction, D-1107-32), `DECLINEE`, `NON_RETENUE`, `DECAISSE`. Toute autre transition : 409 `ETAT_BANQUE_INTERDIT`
 (`details: { depuis, vers }`).
 
 **Pour le dossier global** (états de 1083 conservés, un état de plus) : `BROUILLON`, `PRET`, `REMIS`, `ACCORDE`, `REFUSE`,
@@ -320,20 +320,27 @@ Codé dans `prospera-bilan-service`, branche `c-financement-fe155` (contrat anno
   banque à `EN_COMITE` si le comité est noté, à `REMIS` sinon. Demandé après le comité, un complément ne le précède pas ; la réponse
   ne précède ni la remise, ni le comité, ni le dernier complément demandé.
 - **D-1107-29 — Corriger une saisie** (droit `valider`, corps et contrôles des `POST`) : `PUT …/suivi/{banqueId}/remise` tant que la banque
-  est `REMIS` ; `PUT …/suivi/{banqueId}/reponse` tant qu'elle est `ACCORD` ou `CONTRE_PROPOSITION`. Même type : l'état ne bouge pas
+  est `REMIS` ; `PUT …/suivi/{banqueId}/reponse` tant qu'elle est `ACCORD`, `CONTRE_PROPOSITION` ou `REFUS`. Même type : l'état ne bouge pas
   (une contre-proposition acceptée reste `ACCORD`) ; autre type : la banque passe à ce type, avec les effets de D-1107-14. Un pas
   `REMISE_CORRIGEE` ou `REPONSE_CORRIGEE` porte `correction: { avant, apres }`, son auteur et sa date. Rien de changé : 200, aucun pas. La
   remise corrigée ne dépasse pas le premier complément demandé ni le comité (`422 DATE_INCOHERENTE`, `details.auPlusTard`).
   L'offre retenue ne se corrige pas (`409 ETAT_BANQUE_INTERDIT`) : une condition levée et un décaissement en dépendent.
 - **D-1107-30 — Les conditions suivent l'offre corrigée** : un libellé gardé garde sa condition (identifiant et pièce), un neuf reçoit un
   identifiant neuf, les conditions ajoutées restent ; 20 au plus (`422 CONDITIONS_TROP_NOMBREUSES`).
-- **D-1107-31 — Visée, la banque ne se corrige plus** : `409 CORRECTION_VERROUILLEE` (`details.raison: VISA`, `version`, `viseLe`) dès qu'un
-  dossier de cette banque a été visé dans la version courante de la demande (en figer un autre sans visa ne rouvre rien). L'écriture vérifie aussi qu'aucun
-  visa n'est passé depuis la lecture. `gestesPermis` gagne `CORRIGER_REMISE` et `CORRIGER_REPONSE`, absents dans ce cas.
-  **À confirmer** : le visa se pose d'ordinaire avant la remise (STORY-1241), donc une banque visée ne se corrige jamais. Autre règle
-  possible : refuser seulement si le visa est postérieur à la saisie corrigée.
+- **D-1107-31 — Un visa posé depuis la saisie ferme sa correction** : `409 CORRECTION_VERROUILLEE` (`details.raison: VISA`, `version`,
+  `viseLe`) quand le visa le plus récent de cette banque est postérieur à la remise ou à la réponse qui se corrige. Un visa
+  d'avant la remise, le cas ordinaire (STORY-1241), ne porte pas sur la réponse de la banque : il ne bloque rien. L'écriture vérifie
+  aussi qu'aucun visa n'est passé depuis la lecture. `gestesPermis` gagne `CORRIGER_REMISE` et `CORRIGER_REPONSE`, absents quand la
+  correction serait refusée.
+- **D-1107-32 — Un refus noté par erreur se corrige** (amende « États finaux » et D-1107-8 ; aucun critère d'acceptation ne dit le
+  contraire) : `REFUS` → `REFUS` (motif, date), `ACCORD`, `CONTRE_PROPOSITION`, par la même route, avec le même pas `REPONSE_CORRIGEE`. La
+  demande `REFUSE` parce que toutes les banques refusaient redevient `REMIS` dès que l'une ne refuse plus (transition écrite, motif
+  « Le refus d'une banque, noté par erreur, a été corrigé. ») ; c'est la seule écriture admise dans une demande `REFUSE`. Si le client a
+  retenu l'offre d'une autre banque : `409 CORRECTION_VERROUILLEE` (`details.raison: CHOIX`), annuler d'abord le choix.
+  `DECLINEE` reste sans sortie : c'est une décision du cabinet, pas la saisie d'une réponse.
 - **AC-8** : la pièce d'un complément ne touche pas la lettre de la banque ; chaque ligne neuve de la machine est éprouvée ; une
-  correction garde l'ancienne et la nouvelle valeur ; après un visa, une offre retenue ou un décaissement, elle est refusée.
+  correction garde l'ancienne et la nouvelle valeur ; après un visa posé depuis la saisie, une offre
+  retenue ou un décaissement, elle est refusée ; un refus corrigé rouvre la demande `REFUSE`.
 
 ## Hors périmètre
 
