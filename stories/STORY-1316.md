@@ -26,6 +26,8 @@ geste. Quand le fondateur part, le cabinet est bloqué, et l'écran lui dit « d
 7. **AC-7** — La procédure du support dit quelles preuves demander.
 8. **AC-8** (demande de D pour STORY-1281) — Le dirigeant du cabinet, et lui seul, peut savoir si une personne est un associé du cabinet au
    moment où il fixe son autorité. La réponse ne donne ni nom ni coordonnées, et ne dit jamais qu'un compte existe ailleurs.
+9. **AC-9** (demande de D pour STORY-1281) — ia sait, sans jeton d'utilisateur, si des personnes sont encore associées d'un cabinet et qui en est
+   le dirigeant, avec un secret qui n'ouvre rien d'autre. Mêmes états, même règle qu'à l'AC-8 ; ni nom ni coordonnées.
 
 ## Décisions
 
@@ -49,6 +51,12 @@ geste. Quand le fondateur part, le cabinet est bloqué, et l'écran lui dit « d
   l'appelant est relu en base par la règle de `GET /moi/droits`, jamais dans son jeton : l'ancien dirigeant est refusé tout de suite. Le
   refus reprend un code qui existe déjà, `DROIT_DU_DIRIGEANT`. Une personne inconnue, d'une autre organisation, invitée, suspendue ou
   supprimée reçoit une seule et même réponse, `HORS_DU_CABINET`. Un compte client du cabinet n'est jamais un associé.
+- **D-1316-10 — une lecture pour ia, avec son propre secret** (`POST /interne/associes/etats`, `ASSOCIES_JETON_IA`). ia n'entre pas dans
+  `IDENTITES_DE_SERVICE` : cette liste donne des jetons de service, valables ailleurs. Les états et le dirigeant sortent des mêmes documents
+  lus une fois. Hors d'un cabinet, personne n'est associé et il n'y a pas de dirigeant.
+- **D-1316-11 — « membre actif » demande un compte actif, partout** : un compte invité ou suspendu ne l'est pas, même si son appartenance
+  l'est. `GET /moi/droits` et l'état du dirigeant (STORY-1310) ne regardaient que la suppression du compte ; ils suivent maintenant la même
+  règle. Sinon une personne aurait été « hors du cabinet » et dirigeant à la fois.
 
 ## Critères de la story qui met le premier distributeur en service
 
