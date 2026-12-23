@@ -1,6 +1,6 @@
 # Arbitrages du PO, groupe B : quatrième lot (23/12, sous-agent Fable, consigne de l'utilisateur du 16/12)
 
-17 points (1 à 12, 14 à 18) lus sur `origin/main` (`f498274`) : `stories/STORY-1255.md`, `coordination/journal-groupe-B.md` (lignes 202,
+19 points (1 à 12, 14 à 20) lus sur `origin/main` (`f498274`) : `stories/STORY-1255.md`, `coordination/journal-groupe-B.md` (lignes 202,
 203, 915, 916, contrats du 22/12), `frontend-stories/FE-183.md` (arbitrages de A, commit `c3868d8`), et le code de
 `_wt-b-auth-fe166` (`aefe90b`, PR auth #83 en brouillon). Aucun dépôt modifié, Docker non lancé.
 
@@ -9,10 +9,10 @@ Trois natures :
 - **[P]** tranché mais PROVISOIRE : un juriste ou un expert-comptable doit confirmer (question en fin de fichier) ;
 - **[U]** réservé à l'utilisateur (dépense, engagement juridique) : non tranché, recommandation seulement.
 
-Bilan : 17 points tranchés (14 [T], 2 [P], 1 mixte [T]/[P] au point 7) ; 13 CONFIRMÉS, dont 7 avec un ajout (2, 3, 6,
-8, 11, 14, 18) ; **4 CHANGÉS** (points 7 et 10, FE-166 ; 12, STORY-1282 ; 16, STORY-1310 ; points 12 et 14 à 18 ajoutés le
-23/12 à la demande de B et D), tous à faire avant l'ouverture ; 2 suites [U] nommées (points 3 et 5) ; aucun arbitrage
-de A pour FE-183 n'est contredit. Le point 13 (moteur d'installation) sera publié avec sa propre story.
+Bilan : 19 points tranchés (15 [T], 2 [P], 2 mixtes [T]/[P] aux points 7 et 19) ; 14 CONFIRMÉS, dont 8 avec un ajout (2, 3, 6,
+8, 11, 14, 18, 20) ; **5 CHANGÉS** (points 7 et 10, FE-166 ; 12, STORY-1282 ; 16, STORY-1310 ; 19, STORY-1316 ; points 12 et
+14 à 20 ajoutés le 23/12 à la demande de B et D), tous à faire avant l'ouverture ; 2 suites [U] nommées (points 3 et 5) ;
+aucun arbitrage de A pour FE-183 n'est contredit. Le point 13 (moteur d'installation) sera publié avec sa propre story.
 
 ## STORY-1255 (apprentissage des modèles sous accord du client)
 
@@ -207,6 +207,52 @@ point 10). Code non lu : les deux points sont des règles de contrat.
       contre-passation n'est pas validée.
     Avant l'ouverture : oui, dans la PR de 1315.
 
+## STORY-1316 (changer le dirigeant d'un cabinet par le support)
+
+Lu : `stories/STORY-1316.md` et `coordination/procedure-support-second-facteur-2026-12-23.md`, section « Changer le
+dirigeant d'un cabinet » (`origin/main` `46f7efc`). Code non lu : les deux points sont de procédure et de périmètre.
+
+19. **Les preuves du changement de dirigeant** (proposition de B : rappel, pièce, extrait du RCCM de moins de trois
+    mois, 72 heures si l'ancien refuse ou ne répond pas) — **[T] pour la règle, [P] pour la liste des actes.**
+    CONFIRME les trois preuves, **CHANGE quatre choses**. Raison : la proposition prouve bien la fonction, mais elle
+    laisse passer sans délai le cas qu'un associé en conflit peut fabriquer lui-même.
+    - **« Parti ou suspendu » ne dispense plus du délai.** Un administrateur peut suspendre ou retirer le dirigeant,
+      puis demander sa place. Le délai et l'appel valent dès que l'ancien dirigeant est vivant, qu'il soit encore
+      membre ou non. Sans délai seulement : son accord écrit, ou son décès prouvé par l'acte de décès.
+    - **Délais** : il refuse, 72 heures après l'e-mail d'annonce (il sait, il peut produire un acte contraire) ; il ne
+      répond pas, **7 jours** et deux appels à deux jours différents. Attendre ne coûte rien au cabinet : il travaille,
+      seule l'autorité de l'automatisation reste figée. Dans ces deux cas, seul l'extrait du RCCM compte, pas le
+      procès-verbal.
+    - **Ce qu'un cabinet togolais peut fournir** : la modification du RCCM après une nomination peut prendre des
+      semaines. Hors conflit (accord de l'ancien, ou décès), le procès-verbal de nomination avec le récépissé de dépôt
+      suffit, et l'extrait à jour est versé au dossier KYC dans les trois mois. S'y ajoute, pour un cabinet,
+      l'attestation d'inscription au tableau de l'ONECCA-Togo au nom du nouveau dirigeant. Une copie de l'acte est
+      gardée au dossier KYC (document public) ; « précision » cite sa date et sa nature, jamais un numéro de pièce.
+    - **Cas que le support ne règle pas seul** : l'associé unique décédé (personne à désigner : AC-2 exige un membre
+      associé ou administrateur, et personne ne peut en inviter un) ; le cabinet en nom propre dont l'expert-comptable
+      est décédé ou radié ; le litige porté devant la justice ou devant l'Ordre. Le support s'arrête et prévient
+      l'utilisateur ; il n'agit que sur une décision de justice ou une désignation de l'Ordre (administrateur
+      provisoire). Ce n'est pas un changement de dirigeant, c'est une reprise de cabinet.
+    Gardés tels quels : le rappel au numéro du dossier, le dossier KYC mis à jour avant le geste, l'alerte si l'ancien
+    conteste. **B change** la procédure seulement (quatre retouches ci-dessus) ; rien dans le code de 1316. [P] : la
+    liste des actes (question au juriste ci-dessous).
+20. **D-1316-3** (route réservée aux cabinets ; l'ouvrir aux distributeurs maintenant ?) — **[T]** CONFIRME : non
+    maintenant. Raison : la règle « qui peut être désigné » d'un distributeur n'est pas écrite, et l'écrire sans
+    distributeur en service serait deviner ; ouvrir la route sans elle laisserait désigner n'importe quel membre
+    actif. Le distributeur n'est pas sans issue : la route interne du moteur reste ouverte à toute organisation
+    (D-1316-1, D-1316-7), donc le changement passe par le contrat du client, dont le signataire devient le DG
+    enregistré (STORY-1199). Pour que ce ne soit pas une limite empilée : **B change** le message du refus nommé, qui
+    dit cette issue, et ajoute une ligne à la procédure (« distributeur : mettre le contrat à jour ») ; la règle et
+    l'ouverture de la route deviennent un AC de la story qui met le premier distributeur en service, pas une note.
+    Non vérifié : que le chemin par le contrat aboutit de bout en bout pour un distributeur ; à prouver par un test
+    avant de l'écrire dans la procédure.
+    **Réserve du coordinateur (23/12), qui l'emporte sur ce point** : le chemin par le contrat n'existe pas aujourd'hui. B a
+    vérifié que la route interne du moteur n'a aucun appelant (STORY-1199, « Nommé pour plus tard »). Ni le message du refus
+    ni la procédure ne le citent : le refus dit que ce geste ne vaut que pour un cabinet, et la procédure que le support
+    s'arrête. La règle « qui peut être désigné chez un distributeur » et l'appel manquant (partie A du moteur,
+    `platform-catalog-service`, **groupe B**) sont des critères de la story du premier distributeur en service, écrits dans
+    `stories/STORY-1316.md`.
+
 ## Ce qui change dans le code
 
 | Point | Dépôt | Changement | Avant l'ouverture |
@@ -219,6 +265,8 @@ point 10). Code non lu : les deux points sont des règles de contrat.
 | 14 | `prospera-auth-service` (#85), écran FE-192 | `GET /moi/droits` rend `dirigeant { etat, nom? }` ; l'écran dit qui fixe l'autorité, ou qu'aucun dirigeant n'est enregistré | oui (avant l'écran) |
 | 16 | `prospera-ia-service` (1281, ia #41), fiche 1310 | la garde de « fixer l'autorité » lit `GET /moi/droits` à l'instant, fermée si auth se tait ; D-1310-3 corrigé | oui |
 | 18 | `prospera-comptabilite-service` (1315), écran FE-169 | `contrePassee { ecritureId, statut }`, aussi dans les détails de `ECRITURE_DEJA_IMPORTEE_AUTREMENT` ; compte à part à l'aperçu ; section « Contre-passées » à l'écran | oui |
+| 19 | docs (procédure du support) | délai et appel même si l'ancien dirigeant est parti ou suspendu ; 72 h (refus) ou 7 jours (silence) ; procès-verbal et récépissé hors conflit, attestation de l'ONECCA ; cas rendus à l'utilisateur | oui (avant le geste) |
+| 20 | `prospera-auth-service` (1316), docs | le refus nommé dit que le geste ne vaut que pour un cabinet, sans citer le contrat (réserve du coordinateur) ; critères de la story du premier distributeur | oui (message) |
 | 2 | docs | écart écrit dans AD-13 | non |
 
 ## Questions pour le juriste et l'expert-comptable ([P])
@@ -232,6 +280,9 @@ point 10). Code non lu : les deux points sont des règles de contrat.
 - Point 7 : le support peut-il consulter la pièce du dossier KYC pour cette vérification (finalité annoncée à la
   collecte) ? Faut-il le dire dans les conditions du service ?
 - Point 3 (avec [U]) : relecture du texte de l'accord et de la clause du cabinet avant toute version `VALIDE`.
+- Point 19 : au Togo, quels actes prouvent qu'une personne dirige un cabinet d'expertise comptable (extrait du RCCM,
+  procès-verbal et récépissé de dépôt, inscription au tableau de l'ONECCA) ? Pour un cabinet en nom propre ? Qui
+  représente le cabinet après le décès de son dirigeant, et sur quel acte ? Peut-on garder une copie de l'acte ?
 
 ## Réservé à l'utilisateur ([U])
 

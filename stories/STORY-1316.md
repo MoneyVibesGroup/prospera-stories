@@ -31,7 +31,9 @@ geste. Quand le fondateur part, le cabinet est bloqué, et l'écran lui dit « d
   est relu dans la transaction, donc la trace est juste même si deux gestes se croisent.
 - **D-1316-2 — la porte est celle de FE-166**, sortie en un service commun : opérateur relu en base, double authentification active, code
   neuf, vérifiés avant toute lecture du cabinet.
-- **D-1316-3 — les cabinets seulement.** Ailleurs, un dirigeant n'est pas forcément « associé » : la règle serait à écrire. Refus nommé.
+- **D-1316-3 — les cabinets seulement** (confirmé par le PO, point 20 du 23/12). Ailleurs, un dirigeant n'est pas forcément « associé » :
+  la règle serait à écrire. Le refus nommé dit que ce geste ne vaut que pour un cabinet, et ne promet aucun autre chemin : la route interne
+  du moteur n'a pas d'appelant.
 - **D-1316-4 — la piste du cabinet est celle de la sécurité** (`GET /organizations/me/second-facteur/piste`), avec l'acte neuf
   `DIRIGEANT_CHANGE`. Une seconde piste obligerait le cabinet à chercher à deux endroits.
 - **D-1316-5 — les sessions de l'ancien dirigeant restent ouvertes** (PO, point 16 du 23/12) : les fermer n'annule pas un jeton déjà
@@ -39,5 +41,19 @@ geste. Quand le fondateur part, le cabinet est bloqué, et l'écran lui dit « d
 - **D-1316-6 — l'ancien dirigeant n'apprend pas le nom du nouveau par l'e-mail** : il peut ne plus être membre du cabinet.
 - **D-1316-7 — un client du cabinet ne peut pas non plus être désigné par le moteur** : la route interne le refuse aussi
   (`422 DIRIGEANT_EST_UN_CLIENT`). Elle n'exigeait qu'un membre actif.
+
+- **D-1316-8 — les preuves et les délais** sont dans la procédure du support (PO, point 19) : `coordination/procedure-support-second-facteur-2026-12-23.md`.
+
+## Critères de la story qui met le premier distributeur en service
+
+Cette story n'a pas encore de fiche : le programme ne porte que la « recette du distributeur » (groupe C, S13). Qui l'écrit y recopie ces
+trois critères. Sans eux, un distributeur dont le dirigeant part n'a **aucune** issue.
+
+1. La règle « qui peut être désigné dirigeant chez un distributeur » est écrite et tranchée par le PO, puis codée dans `refusPourLeSupport` ;
+   la route du support s'ouvre alors aux distributeurs (**groupe B**, `prospera-auth-service`).
+2. La partie A du moteur (`platform-catalog-service`, **groupe B**) appelle `PUT /interne/organisations/{id}/dirigeant` quand l'état voulu
+   appliqué porte un dirigeant enregistré : l'appel que STORY-1199 a nommé pour plus tard (D-1199-12).
+3. Un test de bout en bout le prouve pour un distributeur : contrat signé, dirigeant enregistré, `GET /moi/droits` rend `ENREGISTRE`. La
+   procédure du support ne cite ce chemin qu'après.
 
 Contrat exact et textes des e-mails : `coordination/journal-groupe-B.md`, 23/12, STORY-1316.
