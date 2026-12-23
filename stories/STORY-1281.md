@@ -63,7 +63,7 @@ seulement, `@ModuleDeLaRoute('automatisations')`, OpenAPI typée, `Refus` nommé
 | `POST mandats` | `automatisations:mandat:delivrer` | `201 { delivre: true, mandat }` ou `200 { delivre: false, motif, … }` (motifs : `TYPE_NON_DELEGABLE` → `TYPE_NON_AUTONOMISABLE` en `422`, `AUTORITE_NON_FIXEE`, `AUTORITE_INSUFFISANTE`, `CUMUL_DEPASSE` avec `delegue`, `autorite`, `reste`) |
 | `POST mandats/{id}/revoquer` | `automatisations:mandat:revoquer` | le mandat révoqué (effet immédiat sur les demandes suivantes ; ce qui est déjà demandé n'est pas annulé) |
 | `GET interrupteur`, `POST interrupteur/couper`, `POST interrupteur/remettre` | `…:mandat:consulter` ; `automatisations:interrupteur:basculer` | `{ enMarche, coupeLe?, coupePar?, mandatsActifs }` ; remettre nomme les mandats qui redeviennent actifs |
-| `GET autorites`, `PUT autorites/{userId}` | `…:mandat:consulter` ; `automatisations:autorite:fixer` | l'autorité de délégation par associé (Q-D-57) ; la baisse suspend les mandats en excédent et rend leurs identifiants à notifier |
+| `GET autorites`, `PUT autorites/{userId}` | `…:mandat:consulter` ; `automatisations:autorite:fixer` | l'autorité de délégation par associé (Q-D-57) ; la baisse suspend les mandats en excédent et rend leurs identifiants à notifier. `PUT` relit le droit chez auth au moment du geste : `503 DROITS_INDISPONIBLES` si auth ne le confirme pas (D-1281-24) |
 | `POST executions` | `automatisations:execution:demander` | une demande d'exécution d'un agent ou d'une règle (idempotente) ; rend l'exécution et son statut |
 | `GET executions` | `…:mandat:consulter` | le journal, du plus récent, filtré par dossiers pour qui n'a pas `automatisations:portee:portefeuille` (D-1281-11) |
 | `POST executions/{id}/annuler` | `automatisations:execution:annuler` | la demande de compensation ; la ligne d'origine reste |
@@ -198,6 +198,21 @@ Décisions prises par délégation du PO (sous-agent Fable, 22/12).
   22/12, cet export seul) : il lit les exécutions de ses dossiers, jamais celles des autres ; des affectations illisibles
   sont un refus, jamais une liste vide.
 
+### Arbitrage du 23/12
+
+Demande de B, tranchée par délégation du PO (sous-agent Fable).
+
+- **D-1281-24 — `automatisations:autorite:fixer` est relu chez auth au moment du geste.** Après un changement de
+  dirigeant, l'ancien garde ce droit dans son jeton d'accès jusqu'à quinze minutes ; fermer ses sessions n'y change rien.
+  `PUT autorites/{userId}` exige le droit dans le jeton, puis appelle `GET /api/v1/moi/droits` avec le jeton de l'appelant
+  et l'organisation de la route, et le cherche dans `droits` ∪ `droitsHorsJeton`. Sans cache.
+  - Droit retiré, ou appartenance inactive (403 d'auth) : le même refus qu'un droit absent (`INTROUVABLE`).
+  - Auth muet, lent, en erreur, réponse hors contrat ou pour quelqu'un d'autre, adresse non configurée : `503
+    DROITS_INDISPONIBLES`. Rien n'est écrit, jamais d'accord par défaut.
+  - **Ce droit seul** : les sept autres restent lus dans le jeton, sans appel à auth.
+  - Réglages : `AUTH_SERVICE_URL` (préfixe `/api/v1` compris), `AUTH_SERVICE_DELAI_MS` (3 000 par défaut). Une adresse fausse
+    empêche le démarrage ; une adresse absente ne ferme que ce geste (une instance sans `automatisations` n'en a pas besoin).
+
 ## Questions au PO (avec leur défaut)
 
 - **Q-1281-1** : le jeton d'accès ne porte pas le nom de l'utilisateur. Défaut retenu : `auteurNom` fourni par le BFF
@@ -222,6 +237,10 @@ Décisions prises par délégation du PO (sous-agent Fable, 22/12).
   référentiel des types d'action (`prospera-plateforme`) ; faits `ia.execution.demandee@1`, `ia.execution.terminee@1`,
   `action.executee@1`, `action.annulee@1` ; `public.ts` d'`ia` : exporter la portée des dossiers (D-1281-11 ;
   ✅ accordé le 22/12, dans #41).
+- **→ B (contrats, 23/12)** : ajouter à `codes-ia.json` `DROITS_INDISPONIBLES` (503, `ERREUR`, public, AD-11 ; D-1281-24). D'ici
+  là, `ia` le déclare à part (`CODES_EN_ATTENTE`), et un test exige d'y retirer la ligne dès que la copie la sert.
+- **→ B (recette, 23/12)** : `AUTH_SERVICE_URL: http://auth-service:3001/api/v1` sur `ia-service` dans
+  `docker-compose.ia.yml` (D-1281-24) ; sans elle, « fixer l'autorité » y rend 503.
 - **→ poste 1** : l'exécutant `assistant` (consommer la demande, publier le résultat) ; les suites de pile.
 
 ## Rempart : R7
