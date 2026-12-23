@@ -130,3 +130,19 @@ Sources :
   quand ce réglage manque ou a été perdu. Elle coûte un jeton.
 - **D-1317-5 — Une chauffe à la fois.** Deux chargements ensemble sur la même machine se ralentissent. Le modèle principal d'abord.
 - **D-1317-6 — Aucun code dans `codes-ia.json`.** Le motif vit dans la rédaction, rendue en 200.
+
+## À jouer pendant la passe Docker (avec ia #42 et STORY-1314)
+
+Un vrai modèle, sur `127.0.0.1` et non `localhost` (IPv6 muet sur ce poste). Relever l'heure de chaque état dans les journaux d'`ia`
+(`SuiviDuModele`).
+
+1. **Démarrage à froid, Ollama** (`--profile langage`) : `ia` répond à `/health/live` sans attendre le modèle ; `/health` à 200 avec
+   `EN_CHARGEMENT`, puis `PRET`. Une rédaction demandée entre les deux : gabarit immédiat, `MODELE_EN_CHARGEMENT`.
+2. **Chargement de plus de 300 s, Docker Model Runner** (modèle de FE-191) : la chauffe tient, un seul chargement dans les
+   journaux du serveur, aucune ligne « aborting load ».
+3. **Après `PRET`** : une rédaction complète avec le délai par défaut ; noter sa durée et la comparer à 90 s.
+4. **Serveur arrêté puis relancé** : `ABSENT`, puis `PRET` sans redémarrer `ia` ; pendant l'arrêt, `MODELE_INDISPONIBLE`.
+5. **Modèle déchargé à la main** (`ollama stop`, `docker model unload`) : la vérification suivante le recharge.
+6. **Garder chargé** : dix minutes sans appel avec `LLM_VERIFICATION_MS=0` ; `GET /api/ps` d'Ollama montre encore le modèle.
+7. **Deux modèles** (langage et vision) : les chargements se suivent, et chaque capacité dit l'état du sien dans `sante`.
+8. **Modèle inconnu du serveur** : `ABSENT`, `ia` reste en service.
