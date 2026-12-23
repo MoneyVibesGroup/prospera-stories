@@ -36544,7 +36544,12 @@
           var av = parId(S.avoirs, o.aid), ff = parId(S.factures, av.facture);
           h = boite('Avoir ' + av.numero, esc(clientDe(ff.client).nom), docAvoir(av, clientDe(ff.client)), btn('ov-fermer', 'Fermer', 'btn-primary'), 1);
         } else if (o.k === 'emettre') {
-          h = boite('Émettre cette facture ?', esc(cl.nom), '<p style="margin:0"><b>' + esc(f.objet) + '</b> : ' + fcfa(f.ttc) + ' TTC.</p><div class="mis-note warn">' + IC.warn + '<span>Elle prendra le prochain numéro (HON-' + AUJ.slice(0, 4) + '-' + pad6(dernierNumero('HON', AUJ.slice(0, 4)) + 1) + ') et ne se modifiera plus. Pour la corriger, vous ferez un avoir.</span></div>' + (bilan(f.client).credit > 0 ? '<div class="mis-note ok">' + IC.info + '<span>Le client a ' + fcfa(bilan(f.client).credit) + ' de crédit : il sera déduit de cette facture.</span></div>' : ''), btn('ov-fermer', 'Pas maintenant', 'btn-ghost') + btnG('f-emettre-ok', 'Émettre la facture', f.id));
+          h = boite('Émettre cette facture ?', esc(cl.nom), '<p style="margin:0">' + esc(cl.nom) + ' : ' + fcfa(f.ttc) + ' TTC. Elle recevra son numéro définitif et ne se modifiera plus. Pour la corriger, il faudra faire un avoir.</p>' + (bilan(f.client).credit > 0 ? '<div class="mis-note ok">' + IC.info + '<span>Le client a ' + fcfa(bilan(f.client).credit) + ' de crédit : il sera déduit de cette facture.</span></div>' : ''), btn('ov-fermer', 'Pas maintenant', 'btn-ghost') + btnG('f-emettre-ok', 'Émettre la facture', f.id));
+        } else if (o.k === 'tout') {
+          h = boite('Émettre ces ' + o.ids.length + ' factures ?', '', '<p style="margin:0">' + o.ids.length + ' factures, pour un total de ' + fcfa(somme(o.ids, function (i) { return parId(S.factures, i).ttc; })) + ' TTC. Elles recevront leur numéro définitif et ne se modifieront plus. Pour en corriger une, il faudra faire un avoir.</p>', btn('ov-fermer', 'Pas maintenant', 'btn-ghost') + btnG('f-tout-ok', 'Émettre les ' + o.ids.length + ' factures'));
+        } else if (o.k === 'confirme') {
+          /* une question avant d'effacer : ce qui sera perdu, puis deux boutons qui disent ce qu'ils font */
+          h = boite(o.titre, o.sous || '', '<p style="margin:0">' + o.texte + '</p>', btn('ov-fermer', o.garder, 'btn-ghost') + '<button class="btn btn-danger" type="button" data-mis-act="confirme-ok">' + o.faire + '</button>');
         } else if (o.k === 'lot') {
           h = boite(o.ids.length === 1 ? 'Facture émise' : o.ids.length + ' factures émises', '', '<div class="mis-note ok">' + IC.info + '<span>' + o.ids.map(function (i) { var x = parId(S.factures, i); return '<b>' + esc(x.numero) + '</b> · ' + esc(clientDe(x.client).nom); }).join('<br>') + '</span></div><p style="margin:0">Les numéros se suivent, sans trou. Pour corriger l’une d’elles, faites un avoir.</p>', btn('ov-fermer', 'Terminé', 'btn-primary'));
         } else if (o.k === 'paiement') {
@@ -36635,7 +36640,8 @@
             U.form = null; rendTout(); break;
           case 'cat-retirer': parId(S.prestations, id).etat = 'RETIREE'; notify('success', 'Prestation retirée', nbFacturee(id) ? 'Elle reste sur les factures déjà émises.' : 'Elle n’est plus proposée.'); rendTout(); break;
           case 'cat-retablir': parId(S.prestations, id).etat = 'ACTIVE'; rendTout(); break;
-          case 'cat-suppr': if (nbFacturee(id)) { notify('error', 'Prestation déjà facturée', 'On ne la supprime pas : retirez-la.'); return; } S.prestations = S.prestations.filter(function (x) { return x.id !== id; }); rendTout(); break;
+          case 'cat-suppr': if (nbFacturee(id)) { notify('error', 'Prestation déjà facturée', 'On ne la supprime pas : retirez-la.'); return; }
+            var ps = parId(S.prestations, id); ouvrir({ k: 'confirme', titre: 'Supprimer cette prestation ?', texte: '« ' + esc(ps.libelle) + ' » sera effacée de votre catalogue, sans retour possible.' + (ps.etat === 'ACTIVE' ? ' Pour la cacher des nouvelles missions sans la perdre, choisissez plutôt « Retirer ».' : ''), garder: 'Garder la prestation', faire: 'Supprimer la prestation', fait: function () { S.prestations = S.prestations.filter(function (x) { return x.id !== id; }); rendTout(); } }); break;
           /* mission */
           case 'm-compo': ouvrir({ k: 'compo', cid: id }); break;
           case 'm-modif': ouvrir({ k: 'compo', mid: id }); break;
@@ -36677,12 +36683,15 @@
             fermer(); notify('success', 'Brouillon préparé', 'Il attend l’associé.'); rendTout(); break;
           case 'f-modif': ouvrir({ k: 'modif', fid: id }); break;
           case 'f-modif-ok': f = parId(S.factures, id); OV.querySelectorAll('[data-mis-lq]').forEach(function (e) { f.lignes[+e.dataset.misLq].qte = Math.max(1, Math.floor(+e.value) || 1); }); recalc(f); fermer(); rendTout(); break;
-          case 'f-suppr': S.factures = S.factures.filter(function (x) { return x.id !== id || x.etat !== 'BROUILLON'; }); notify('success', 'Brouillon supprimé', 'Il n’avait pas de numéro : rien n’est perdu dans la série.'); rendTout(); break;
+          case 'f-suppr': f = parId(S.factures, id); ouvrir({ k: 'confirme', titre: 'Supprimer ce brouillon ?', texte: 'La facture préparée pour ' + esc(clientDe(f.client).nom) + ' (' + fcfa(f.ttc) + ' TTC) sera effacée. Vous pourrez en préparer une autre depuis la mission.', garder: 'Garder le brouillon', faire: 'Supprimer le brouillon', fait: function () { S.factures = S.factures.filter(function (x) { return x.id !== id || x.etat !== 'BROUILLON'; }); rendTout(); } }); break;
           case 'f-emettre': if (!a) return; ouvrir({ k: 'emettre', fid: id }); break;
           case 'f-emettre-ok': f = parId(S.factures, id); if (f.etat !== 'BROUILLON') return; emettre(f); fermer(); notify('success', 'Facture émise', f.numero); rendTout(); break;
           case 'f-tout':
             if (!a) return; var ids = S.factures.filter(function (x) { return x.etat === 'BROUILLON' && (!id || x.mission === id); }).sort(function (x, y) { return x.creeLe < y.creeLe ? -1 : 1; }).map(function (x) { return x.id; });
-            if (!ids.length) return; ids.forEach(function (i) { emettre(parId(S.factures, i)); }); rendTout(); ouvrir({ k: 'lot', ids: ids }); break;
+            if (!ids.length) return; ouvrir(ids.length === 1 ? { k: 'emettre', fid: ids[0] } : { k: 'tout', ids: ids }); break;
+          case 'f-tout-ok':
+            if (!a || !U.ov || U.ov.k !== 'tout') return; var idt = U.ov.ids; idt.forEach(function (i) { emettre(parId(S.factures, i)); }); rendTout(); ouvrir({ k: 'lot', ids: idt }); break;
+          case 'confirme-ok': if (!U.ov || U.ov.k !== 'confirme') return; var fait = U.ov.fait; fermer(); fait(); break;
           case 'f-voir': ouvrir({ k: 'facture', fid: id }); break;
           case 'a-voir': ouvrir({ k: 'avoirdoc', aid: id }); break;
           case 'f-dl': f = parId(S.factures, id); telecharger((f.numero || 'brouillon') + '.html', '<!doctype html><meta charset="utf-8"><title>' + esc(f.numero || 'Brouillon') + '</title>' + OV.querySelector('.mis-doc').outerHTML); break;
@@ -51141,7 +51150,7 @@
     kossi: { nom: "Ets Kossi Distribution", sg: "Komlan Kossi", fn: "gérant", forme: "SARL", fams: "tenue et présentation, social", resp: "Awa Diallo" },
     zio: { nom: "Association Lumière du Zio (exemple)", sg: "Akossiwa Mensah", fn: "présidente", forme: "association (EBNL)", fams: "tenue et présentation", resp: "Kofi Santos" }
   };
-  var ST = { v: "compo", ecart: true, motif: "", menu: false, mandat: false, prop: { duree: null, predecesseur: null } };
+  var ST = { v: "compo", ecart: true, motif: "", menu: false, mandat: false, prop: { duree: null, predecesseur: null }, efface: {} };
   var REG = { mode: "rl", apercu: false };
   var root = null;
 
@@ -51157,7 +51166,7 @@
     var avant = 'La mission prend effet le ' + pa("01/01/2027") + ' pour ' + pa("12") + ' mois. Elle se renouvelle ensuite par tacite reconduction pour la même durée, sauf dénonciation par l\'une des parties, par écrit, au moins ' + pa("3") + ' mois avant son terme.';
     var apres = 'La mission prend effet le ' + pa("01/01/2027") + ' pour ' + pa("24") + ' mois<ins>, soit les exercices 2027 et 2028</ins>. Elle se renouvelle ensuite par tacite reconduction pour <del>la même durée</del><ins>douze mois</ins>, sauf dénonciation par l\'une des parties, par écrit, au moins ' + pa("3") + ' mois avant son terme.';
     var marque = adapte ? pill("info", "Adaptée pour ce client") : (prop ? propPill("duree") : "");
-    var acts = adapte ? act("ecart", ST.ecart ? "Masquer l'écart" : "Voir l'écart") + act("rien", "Revenir au modèle") : (prop ? "" : act("rien", "Adapter pour ce client"));
+    var acts = adapte ? act("ecart", ST.ecart ? "Masquer l'écart" : "Voir l'écart") + act("q-modele", "Revenir au modèle") : (prop ? "" : act("rien", "Adapter pour ce client"));
     var h = '<div class="l144-cl' + (adapte ? ' adaptee' : '') + (prop ? ' prop' : '') + '">' + tete(9, "Durée de la mission", "O", marque, acts);
     if (adapte && ST.ecart || prop) h += '<div class="l144-diff"><div><span class="cap">Modèle du cabinet</span>' + avant.replace(/<ins>.*?<\/ins>/g, "") + '</div><div><span class="cap">' + (prop ? "Adaptation de la version 1" : "Pour " + c.nom) + '</span>' + apres + '</div></div>';
     else h += '<p class="l144-tx">' + (adapte ? apres.replace(/<del>.*?<\/del>/g, "").replace(/<\/?ins>/g, "") : avant) + '</p>';
@@ -51211,13 +51220,13 @@
   }
   function cPredecesseur(mode) {
     var prop = mode === "prop";
-    return '<div class="l144-cl ' + (prop ? 'prop' : 'adaptee') + '">' + tete(18, "Reprise du dossier", "F", prop ? propPill("predecesseur") : pill("info", "Ajoutée pour ce client"), prop ? "" : act("rien", "Modifier") + act("rien", "Retirer")) +
+    return '<div class="l144-cl ' + (prop ? 'prop' : 'adaptee') + '">' + tete(18, "Reprise du dossier", "F", prop ? propPill("predecesseur") : pill("info", "Ajoutée pour ce client"), prop ? "" : act("rien", "Modifier") + act("q-retirer:predecesseur", "Retirer")) +
       '<p class="l144-tx">Votre dossier était tenu par ' + pa("le Cabinet Agbéko Conseil (exemple)") + '. Conformément aux règles de notre Ordre, nous l\'informons de notre intervention avant de commencer.</p>' +
       '<p class="l144-meta">Ajoutée par Awa Diallo le ' + (prop ? "14/01/2026" : "16/12/2026") + ' · motif : « Reprise d\'un dossier tenu par un confrère jusqu\'au 31/12/2026. »</p>' + (prop ? propActs("predecesseur") : "") + '</div>';
   }
   function cMandat() {
     var c = CLI.zio;
-    return '<div class="l144-cl adaptee">' + tete("17 bis", "Mandat pour le registre des donateurs", "F", pill("info", "Ajoutée pour ce client") + pill("mute", "Clients EBNL"), act("rien", "Modifier") + act("rien", "Retirer")) +
+    return '<div class="l144-cl adaptee">' + tete("17 bis", "Mandat pour le registre des donateurs", "F", pill("info", "Ajoutée pour ce client") + pill("mute", "Clients EBNL"), act("rien", "Modifier") + act("q-retirer:mandat", "Retirer")) +
       '<p class="l144-tx">Par une pièce distincte, référence ' + pa("MAND-2025-001") + ' du ' + pa("06/01/2025") + ', ' + c.sg + ', ' + c.fn + ', nous donne mandat de signer dans Prospera, pour le compte de l\'' + c.nom.replace(" (exemple)", "") + ', les écritures du registre des donateurs (Acte uniforme SYCEBNL, art. 17). Ce mandat se révoque ou se renouvelle par une nouvelle pièce.</p>' +
       '<p class="l144-meta"><b>Référence du mandat</b> : information obligatoire de cette clause. La référence et la date de la pièce entrent dans l\'empreinte de la lettre.</p>' +
       note("", "info", 'Le mandat reste une pièce à part : le révoquer ou le renouveler n\'impose pas d\'avenant.') + '</div>';
@@ -51258,6 +51267,7 @@
   }
   function propActs(k) {
     var p = ST.prop[k];
+    if (p === "non") return "";
     if (p) return '<div class="l144-acts">' + act("p-annule:" + k, "Changer d\'avis") + '</div>';
     return '<div class="l144-acts"><button class="btn btn-primary btn-sm" type="button" data-l144-a="p-oui:' + k + '">Reprendre cette adaptation</button>' + act("p-non:" + k, "Ne pas reprendre") + '</div>';
   }
@@ -51271,7 +51281,7 @@
   function rend() {
     if (!root) return;
     var c = cli(), v = ST.v, avenant = v === "avenant", ebnl = v === "ebnl";
-    var nAd = avenant ? 0 : (ebnl ? (ST.mandat ? 1 : 0) : 2);
+    var nAd = avenant ? 0 : (ebnl ? (ST.mandat ? 1 : 0) : 2 - (ST.efface.duree ? 1 : 0) - (ST.efface.predecesseur ? 1 : 0));
     var nProp = (ST.prop.duree === "oui" ? 1 : 0) + (ST.prop.predecesseur === "oui" ? 1 : 0);
     var h = '<div class="mis-card"><div class="l144-head"><div><h3>' + (avenant ? "Avenant n° 2 · " : "Composer la mission · ") + c.nom + '</h3>' +
       '<div class="sub">Modèle du cabinet (version 3, sur la base 2027.1) · ' + c.sg + ', ' + c.fn + ' · prestations : ' + c.fams + '</div></div>' +
@@ -51286,14 +51296,14 @@
         '<span style="color:var(--muted-fg);font-size:0.8rem">Une adaptation ne vaut que pour ' + c.nom + ' ; votre modèle ne change pas.</span></div>';
     }
     h += '<div class="l144-list">' + plie("1 → 8", "En-tête, lieu et date, destinataire, titre, ouverture, votre entité, notre mission, prestations");
-    h += cDuree(c, avenant ? "prop" : (ebnl ? "" : "adaptee"));
+    h += cDuree(c, avenant ? "prop" : (ebnl || ST.efface.duree ? "" : "adaptee"));
     h += v === "nature" ? cNatureEdit() : cNature();
     h += cTravaux();
     h += plie("12 → 15", "Exécution, modalités relationnelles, honoraires, secret professionnel");
     h += cVigilance(v === "motif");
     h += cAssurance();
     if (ebnl && ST.mandat) h += cMandat();
-    if (!ebnl) h += cPredecesseur(avenant ? "prop" : "");
+    if (!ebnl && (avenant || !ST.efface.predecesseur)) h += cPredecesseur(avenant ? "prop" : "");
     h += ajout();
     h += plie("19 → 20", "Acceptation, bon pour accord");
     h += cPied() + cAnnexes(c) + '</div>';
@@ -51302,6 +51312,10 @@
     root.innerHTML = h;
   }
 
+  /* Un texte écrit pour ce client ne se retrouve pas une fois effacé : on demande avant (fenêtre de FE-144). */
+  function demander(titre, texte, garder, faire, fait) {
+    window.__lot8mis.ouvrir({ k: "confirme", titre: titre, texte: texte, garder: garder, faire: faire, fait: function () { fait(); rend(); } });
+  }
   function surClic(ev) {
     var b = ev.target.closest("[data-l144-v],[data-l144-a]");
     if (!b || !root.contains(b) || b.disabled) return;
@@ -51314,7 +51328,9 @@
     else if (a === "menu") ST.menu = !ST.menu;
     else if (a === "mandat") { ST.mandat = true; ST.menu = false; }
     else if (a.indexOf("p-oui:") === 0) ST.prop[k] = "oui";
-    else if (a.indexOf("p-non:") === 0) ST.prop[k] = "non";
+    else if (a.indexOf("p-non:") === 0) { demander("Ne pas reprendre cette adaptation ?", "La proposition disparaîtra de cette lettre. Pour revenir en arrière, il faudra refaire l’adaptation à la main.", "Garder la proposition", "Ne pas la reprendre", function () { ST.prop[k] = "non"; }); return; }
+    else if (a === "q-modele") { demander("Revenir au modèle ?", "Le texte écrit pour " + cli().nom + " dans la clause « Durée de la mission » sera effacé. La clause reprendra le texte de votre modèle.", "Garder mon texte", "Revenir au modèle", function () { ST.efface.duree = true; }); return; }
+    else if (a.indexOf("q-retirer:") === 0) { demander("Retirer cette clause ?", "La clause « " + (k === "mandat" ? "Mandat pour le registre des donateurs" : "Reprise du dossier") + " », écrite pour " + cli().nom + ", sera effacée de la lettre. Pour la remettre, il faudra la réécrire.", "Garder la clause", "Retirer la clause", function () { if (k === "mandat") ST.mandat = false; else ST.efface[k] = true; }); return; }
     else if (a.indexOf("p-annule:") === 0) ST.prop[k] = null;
     else return;
     rend();
@@ -51329,7 +51345,7 @@
     if (court) ev.target.setAttribute("aria-invalid", "true"); else ev.target.removeAttribute("aria-invalid");
   }
   function etat(v, o) {
-    ST.v = v || ST.v; ST.menu = false; ST.motif = ""; ST.ecart = true;
+    ST.v = v || ST.v; ST.menu = false; ST.motif = ""; ST.ecart = true; ST.efface = {};
     ST.mandat = v === "ebnl" ? !(o && o.menu) : false;
     if (o && o.menu) ST.menu = true;
     if (v === "avenant") ST.prop = { duree: o && o.reprise ? "oui" : null, predecesseur: null };
