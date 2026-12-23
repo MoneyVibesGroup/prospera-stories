@@ -1281,7 +1281,9 @@ seulement.
   tracé par numéro servi, sans valeur) → `{ salaries: [{ salarieId, prenoms, nom, telephone | null }] }`, les salariés en poste
   aujourd'hui. Manifeste `paie` **0.4.0 → 0.5.0** (cette lecture à `routesLectureSeule`), aucun droit ni fait neuf ; sha256 LF
   `6d9e37a3469f361350f8d4d9cb777d19643128968ed90deab18860d6c55fd256`. Le service versionne désormais son `openapi.json` et décrit
-  toutes les réponses de la paie (aucun champ changé). Fiche : `frontend-stories/FE-145.md`, « Contrat réel ».
+  toutes les réponses de la paie. Même PR : `PUT /salaries/{id}` garde un numéro masqué absent du corps (`null` l'efface),
+  `PUT|DELETE /salaries/{id}/sortie` (corriger, annuler), `par` sur la DRC produite et ses dépôts, réserves de la DRC en libellés,
+  référentiel social 2026.3 (mêmes valeurs, textes relus). Fiche : `frontend-stories/FE-145.md`, « Contrat réel ».
 
 - **2026-12-22, STORY-1297 — la quittance et le chèque (`prospera-sinistres-service`, annoncé avant le code).** Deux faits publiés
   pour la première fois (déjà au manifeste `sinistres`, aucun changement de manifeste) : `sinistres.quittance.changed@1` (état
