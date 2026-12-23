@@ -11,6 +11,9 @@ partie « assistant » (« Faire lire par l'assistant », une confiance par cham
 **Sources :** `stories/STORY-1271.md` (« Ce que 1207 doit savoir »), `frontend-stories/FE-172.md` (point 6, AC-3),
 `PLAN-LOT-9` lignes 451-452 ; `document-service` relu sur `origin/dev` (`piece-extraction`, `PdfPageRenderer`, `OcrProvider`).
 
+> **Reprise par le groupe D (23/12) : `prospera-ocr-service` #60 remplace #58** (branche `MNV-1207-integ`, empilée sur `MNV-1716`). La lecture se
+> fait **hors de la requête** (D-1207-10) : la section « Reprise par le groupe D » **prime** sur « Le contrat », D-1207-1, 6, 7 et 8 ci-dessous.
+
 ## Pourquoi
 
 Tesseract ne lit pas une photo de travers, un ticket froissé ni un manuscrit : la pièce passe `ECHEC` et reste à saisir à la
@@ -92,3 +95,53 @@ aucune lecture du texte OCR. Preuve avec un vrai `ia-service` (#24) et de vrais 
 rendu PDF et JPEG réels (`@napi-rs/canvas`) : cinq pages ⇒ trois JPEG de 500 000 octets au plus.
 
 **Reste au poste 1** : vrai `ia-service` avec ia #24, pile, vrais PDF et photos, test Mongo de `lectureAssistant`, `IA_SERVICE_URL` au compose, jeton réel de bout en bout, `sources-des-manifestes` sous Linux. FE-172 (partie « assistant ») appelle la route.
+
+## Reprise par le groupe D (2026-12-23, poste 1)
+
+### Ce qui se passait vraiment avec #58
+1. **Aujourd'hui, partout** : `CAPACITE_BIENTOT` en une fraction de seconde. La ligne `piece/lecture@1` est `BIENTOT` au pack 2026.10 (arbitrage du PO du
+   22/12, point 1) tant qu'aucune vraie lecture n'a tourné sur un vrai modèle. Aucun cabinet ne peut faire lire une pièce, quel que soit le code de 1207.
+2. **La ligne ouverte, réglages par défaut, modèle sur processeur** : le délai du modèle doit rester sous la borne du port (10 s), un modèle de vision met
+   plus de 100 s : `DELAI_DEPASSE` **à chaque fois**. #58 disait alors « n'est pas disponible pour le moment », sans parler de délai.
+3. **Bornes relevées chez l'IA** : #58 coupait à 45 s, l'écran figé jusque-là ; l'IA finissait seule et un second clic, plus tard, retrouvait la proposition.
+La route synchrone ne pouvait donc servir qu'un modèle sur carte graphique.
+
+### Le contrat (remplace celui de #58 ; ajouts, et un seul changement : `POST` ne rend plus le résultat d'une lecture qu'il vient de lancer)
+- `POST /api/v1/piece-extractions/{id}/lecture-assistant` `{ relancer? }` → `200` **tout de suite** : `EN_COURS`, ou un résultat déjà gardé, ou un refus connu d'avance.
+- **`GET /api/v1/piece-extractions/{id}/lecture-assistant`** (neuve, mêmes rôles, n'appelle jamais l'IA) → le même corps ; l'écran la relit toutes les 5 s tant que `EN_COURS`.
+- `etat` gagne **`EN_COURS`** et **`NON_DEMANDEE`**. Le corps gagne `demandeeLe?`, `lueLe?`, `par?` (userId, le nom se résout à l'écran), `pagesNonLues?`.
+- `motif` neufs : `DOSSIER_REQUIS`, `ASSISTANT_OCCUPE`, `LECTURE_INTERROMPUE`, `HORS_PORTEE`, `NON_AUTHENTIFIE`, `PROPOSITION_INEXPLOITABLE` ; chacun a sa `phrase`.
+  **`PROPOSEE` avec un `motif`** : la dernière relance n'a pas abouti, les champs sont ceux de la lecture précédente.
+- `409` de plus : `PIECE_DEJA_INSCRITE` (une ligne de cahier en est née), `DOSSIER_ARCHIVE`. `champs`, `statut` et `document.piece.extrait@1` restent inchangés.
+- `champs[]` porte toujours **tous** les champs du type, dans l'ordre (sept pour une facture, cinq pour une capture) ; `NON_LU` ⇒ `valeur: null`.
+
+### Décisions
+- **D-1207-10 — La lecture se fait en fond, dans le processus, jamais dans BullMQ.** Elle part sous le jeton de l'utilisateur ; un job l'écrirait en clair dans Redis. Le jeton ne vit que
+  dans la mémoire du processus, le temps de la lecture. La pièce porte une réservation (`lectureAssistantEnCours` : propriétaire, tentative, auteur, échéance). Prix accepté : un
+  redémarrage perd les lectures en route ; l'échéance passée, la pièce dit `LECTURE_INTERROMPUE` et se redemande d'un clic, sous la même clé d'idempotence.
+- **D-1207-11 — Une réservation atomique par pièce** : deux clics ou deux relances simultanés font un seul appel ; un résultat tardif n'écrase pas la lecture qui a pris la suite.
+- **D-1207-12 — Une lecture à la fois par processus** (`IA_LECTURES_SIMULTANEES`, 1 par défaut), dix en attente au plus, puis `ASSISTANT_OCCUPE`. Le jeton dure 15 minutes : une lecture qui
+  attend plus longtemps est refusée par l'IA (`NON_AUTHENTIFIE`, « votre session a expiré avant la lecture »), jamais faite sous une autre identité.
+- **D-1207-13 — Aucune identité « système »** (ia #42, `8e6ca41`) : l'IA revérifie la portée du demandeur et rend `404` hors du dossier ou sans le droit ; la pièce dit `HORS_PORTEE` et reste à
+  saisir. Un geste = un appel, jamais de relance automatique. `document-service` envoie le `dossierId` de la pièce, qui ne change plus une fois posé. L'entrée interne du port n'est pas nécessaire.
+- **D-1207-14 — Sans dossier, rien n'est demandé** : `DOSSIER_REQUIS` (« Rattachez d'abord cette pièce à un dossier »).
+- **D-1207-15 — Ce que l'IA rend est revérifié** : liste fermée par type ; `NON_LU` sans citation, sous 0,5, au mauvais format, en double, date impossible, d'avant 2000 ou d'après-demain, montant nul (sauf
+  la taxe) ou de plus de douze chiffres. Une valeur trop longue n'est plus tronquée. Aucun champ lu ⇒ `PIECE_ILLISIBLE`, jamais une proposition vide.
+- **D-1207-16 — Une relance sans résultat garde la lecture précédente**, et le dit.
+- **D-1207-17 — Un même `404`** pour une pièce absente, d'une autre organisation ou hors du portefeuille (#58 rendait celui du dossier, qui trahissait l'existence de la pièce).
+- **D-1207-18 — Journaux** : la nature d'une erreur seulement, jamais son message ; jeton et image ne suivent pas une redirection.
+- **D-1207-19 — Au-delà de trois pages, l'écran le dit** (`pagesNonLues`) : un total est souvent en dernière page.
+
+### Exploitation
+`IA_DELAI_MS` (2 000 à 290 000, au-delà `fetch` coupe) doit **dépasser** `IA_REPONSE_DELAI_MAX_MS` d'ia-service, lui-même au-dessus du `delaiMs` du modèle. Sur processeur : 290 000 / 280 000 / 270 000.
+Sous ces réglages, une lecture de plus de 270 s n'aboutit pas : c'est la limite de cette solution.
+
+### Preuves
+**Au 23/12, rien n'est joué** : le poste était saturé, les passes sont suspendues, la PR est un brouillon. Joué seulement : `git range-diff` avec #58 (deux commits identiques).
+À jouer avant tout tour Docker : tests rouges sur le code de #58, tsc, eslint, build, jest complet (suites d'empreintes sur une extraction LF), e2e `test/lecture-assistant.e2e-spec.ts`, mutations,
+et `openapi.json` à régénérer (`npm run openapi:snapshot`).
+
+### Reste
+Tour Docker non joué (`.reprise-groupe-D/travail-1207.sh`, pile `grp-d-1207`, **après la fusion d'ia #42**) : CI sur Node 24, réservation sur un vrai MongoDB, vrai `ia-service`.
+**Vrai modèle de vision** : 1271 a essayé `moondream` (1,7 Go, Ollama 0.5.7, processeur) : HTTP 500 après 105 s ; la mémoire demandée n'a pas été relevée. Rien de probant n'est attendu sur ce
+poste avec la pile montée ; la preuve est au lot 11 (arbitrage du PO, point 1). Statut `code` jusqu'à la fusion.

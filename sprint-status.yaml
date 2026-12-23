@@ -1010,6 +1010,8 @@ reserved_ranges:
       le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite le 2026-12-19 (`stories/STORY-1207.md`, D-1207-1 → 9, Q-1207-1 → 3) ; contrat annoncé dans « ⚠ Contrats » de D ; dépôt `prospera-ocr-service`, branche MNV-1207.
       CODE le 2026-12-19 : prospera-ocr-service PR #58 (base dev, NON fusionnée, tête b7384f1), docs #1618 ; tsc 0, build OK, eslint 0, jest lecture-assistant
       45 verts (suite 1908 verts, 1 rouge préexistant sources-des-manifestes), mutations 10/10. Reste au poste 1 : ia #24, pile, vrais PDF, test Mongo, IA_SERVICE_URL.
+      REPRISE le 2026-12-23 par le groupe D : prospera-ocr-service PR #60 (brouillon, base MNV-1716, remplace #58), lecture hors de la requête, D-1207-10 → 19 ;
+      aucun contrôle joué encore, openapi.json à régénérer, tour Docker après ia #42, vrai modèle de vision au lot 11.
   - range: "STORY-1281"
     status: "code"
     owner: "Groupe D, lot 9 n° 11 (EPIC-254, 13 pts) — agents sous mandat : types d'action, mandat borné, plafond, interrupteur ; rien d'engageant en automatique ; prospera-ia-service, src/modules/automatisations ; après 1246 ✅ et 1247 ✅"
