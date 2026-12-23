@@ -23,7 +23,7 @@
 - 🖥 STORY-1307 — **code** (20/12) : terrain PR #6 (base `MNV-1306`, non fusionnée, tête 5a24859), à intégrer par le poste 1 après #5 : la visite, « Y aller » (une seule `EN_COURS` par agent), clôture à 200 m ou avec motif, une seule visite comptée, fait `terrain.visite.changed@1` par outbox (relais Kafka au poste 1), `prospera-terrain-service` (module `terrain`, EPIC-233 ; 1308 s'empile dessus). Prouvé : tsc, lint, build, unitaires 446, e2e 41, intégration 38/38 sur vrai MongoDB 7 (sans Docker), mutations 30/32 ; corrige `poserEtatDuTiers` de 1306. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1308 — **code** (20/12) : terrain PR #7 (base `MNV-1307`, non fusionnée, tête f5db90b), à intégrer par le poste 1 après #5 et #6 : liens visite ↔ commande / encaissement vérifiés chez `ventes` / `paiement`, clôture qui exige l'objet lié, remise de caisse et écart calculé (« remise non saisie »), rapprochement qui valide chez `paiement`, carte de l'équipe (données), `prospera-terrain-service` (aucune touche à `ventes` ni `paiement`). Prouvé : tsc, lint, build, unitaires 503, e2e 48, intégration 46/46 sur MongoDB 7 (sans Docker), mutations 35/38 + 4/4. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1309 — **code** (20/12, poste 2) : la vue du superviseur, backend seul (FR-107, FR-174, FR-182 ; FR-108 non codable, `stock` n'existe pas), terrain PR #8 (base `MNV-1308`, non fusionnée, tête 9283f67), à intégrer par le poste 1 après #5, #6, #7. Chaîne terrain 1306 → 1309 finie. Suivi : `coordination/journal-poste-2.md`.
-- 🖥 STORY-1207 — **code** (19/12) : ocr PR #58 (base dev, non fusionnée, tête b7384f1), à intégrer par le poste 1 (avec ia #24) : lecture d'une pièce par le modèle quand l'OCR échoue, `prospera-ocr-service` (module `lecture-assistant`, lot 10).
+- 🖥 STORY-1207 — **code** : reprise par D le 23/12, ocr PR #60 (brouillon, base `MNV-1716`, remplace #58) : lecture hors de la requête, relue par `GET`. **Aucun contrôle joué encore** ; `openapi.json` à régénérer ; tour Docker après ia #42.
   Prouvé : tsc, build, eslint, jest 45 verts (suite 1908 verts, 1 rouge préexistant), mutations 10/10. Reste au poste 1 : vrai `ia-service` (#24), pile, vrais PDF, test Mongo, `IA_SERVICE_URL`. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 **STORY-1282 — **code** (17/12) : ia PR #18 (base MNV-1281, empilée sur #16, non fusionnée, tête ef6239f), à intégrer par le poste 1** : automatisations par règles planifiées, file d'arbitrage bornée, journal (EPIC-254), `prospera-ia-service (src/modules/automatisations/regles)`. Prouvé : eslint, tsc, build, balayage 0 faute, jest 479 verts, mutations 20/20. La décision d'un élément passe par le fait `ia.proposition.decidee@1` (aucune route, D-1282-11). **Reste à prouver sur le poste 1** : `docker compose up`, `test/mongo/regles.mongo.spec.ts`, balayage sur Redis, consommateur sur Kafka, suites de pile ; **→ B** : capacité `cabinet/arbitrage@1` au catalogue (1248) ; **→ D (FE-192)** : « accepter / écarter » par le module qui émet le fait ; exécutant de décision et portée des dossiers. À rebaser sur `dev` après la fusion de #16.
   Réservée par le poste 2 (règle §1.11 de `REGLES-DES-GROUPES.md`) : **aucune session du poste 1 ne la prend**. Suivi : `coordination/journal-poste-2.md`.
@@ -778,6 +778,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ B (2026-12-23, STORY-1207) : trois points sur `piece/lecture@1`, aucun ne bloque la fusion de 1207** — ouverte.
+  (1) **Les images des pièces sont gardées sept jours** : le port écrit `demande.donnees` entier dans `contextes` (`port.service.ts`, `contexte: { donnees: demande.donnees }`), donc les pages en base64, alors que
+  1271 (« Ce qui doit être vrai », 9) dit que l'image n'est pas gardée. Demande : pour une fiche `vision`, ne garder que la taille, l'empreinte et le nombre d'images. **À régler avant d'ouvrir la ligne du pack.**
+  (2) **Une borne par capacité** : `delaiMs` du modèle doit rester sous `IA_REPONSE_DELAI_MAX_MS`, qui vaut pour tout le service ; lire une image sur processeur oblige à relever les 10 s de toutes les capacités. Demande :
+  pour une fiche `vision`, borner par le `delaiMs` de son modèle. D'ici là, l'exploitant relève la borne commune.
+  (3) **À savoir** : la preuve de bout en bout de 1207 ouvre la ligne `piece/lecture@1` dans une copie de preuve du pack ; rien n'est demandé au pack livré.
 - **→ D (2026-12-20, STORY-1309, poste 2) : FR-108, la route de disponibilité de `commande`** — trois états seulement (`DISPONIBLE`, `LIMITE`, `RUPTURE`), jamais un nombre de stock, calculés sur l'entrepôt source du Tiers, « non installé » sans `stock` ; elle lira `stock.disponible.changed@1`. Rien à coder tant que `stock` n'existe pas (aucun dépôt, aucune route) ; à écrire avec lui, avec un test de non-fuite sur les clés de la réponse. — ouverte
 - **→ C (2026-12-19, vu aux captures de FE-170, hors FE-170) : coque à 360 px** — sur une page dossier, l'en-tête
   avec la pastille « Dossier actif » portait la page à environ 452 px de large, et le nom du dossier était coupé en « E… »
@@ -2290,6 +2296,20 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   (`CRITERE_INCONNU`, `CRITERE_EN_DOUBLE`, `RELEVE_EXECUTION_REQUIS`) ; paramètres : clé `tournee` (seuils, couleurs, critères d'exécution). **Aucune collection, aucun droit, aucun fait neuf, aucune touche ailleurs ; manifeste inchangé.** 
   **FR-108 (disponibilité sans quantités) n'est pas codée** : c'est la route `/disponibilite` du module `commande` qui lira `stock`, et `stock` n'existe pas encore. → **groupe D, écran « Tournées »** : appeler ces trois routes. 
   → **poste 1** : alertes poussées (`notification`) = consommateurs de `terrain.visite.changed@1` et `terrain.remise.declaree@1`.
+- **ANNONCÉ (2026-12-23, STORY-1207, reprise par D, avant la fusion ; remplace l'annonce du 19/12 ci-dessous) — la lecture d'une pièce par l'assistant se fait hors de la requête**
+  (`prospera-ocr-service` #60, remplace #58 ; fiche `stories/STORY-1207.md`, « Reprise par le groupe D », D-1207-10 → 19). → **D / FE-172 « assistant »**, → **A** pour information :
+  `POST /api/v1/piece-extractions/{id}/lecture-assistant` rend la main tout de suite (`EN_COURS`) ; **`GET` de même adresse, neuve**, à relire toutes les 5 s tant que `EN_COURS`.
+  `etat` : `NON_DEMANDEE | EN_COURS | PROPOSEE | RIEN_A_PROPOSER | INDISPONIBLE | NON_INSTALLE | CAPACITE_BIENTOT`. Corps : `tentative, motif?, phrase, propositionId?, confiance?, champs[], aConfirmer: true,
+  pagesNonLues?, demandeeLe?, lueLe?, par?` (userId). `PROPOSEE` avec `motif` = relance sans résultat, champs de la lecture précédente. `409` : `LECTURE_PAR_OCR_REUSSIE`, `LECTURE_OCR_EN_COURS`,
+  `PIECE_DEJA_INSCRITE`, `DOSSIER_ARCHIVE`. Afficher `phrase`, jamais `motif`. Aucun fait, aucun droit, manifeste inchangé. Configuration : `IA_SERVICE_URL`, `IA_DELAI_MS`, `IA_LECTURES_SIMULTANEES`.
+  **Aujourd'hui tout cabinet reçoit `CAPACITE_BIENTOT`** (pack 2026.10, arbitrage du PO du 22/12).
+- **ANNONCÉ (2026-12-23, #1716, → A pour FE-167, avant la fusion) — le libellé de l'objet d'un fil, et le déposant d'une pièce à ranger** (`prospera-ocr-service` #59, `MNV-1716`, tête `5bcd013`). Ajouts seulement :
+  - **`objetLibelle: string`** (toujours là, jamais vide ni un identifiant) sur tout fil rendu : `GET /dossiers/{d}/fils`, `GET …/fils/{f}`, `POST …/fils/{f}/lecture`, `fil` de `POST …/commentaires`, et les quatre
+    routes `/espace-client`. Formes : `Demande : <motif>` ; `Pièce : <ligne de demande servie, sinon nom du fichier>` ou `Une pièce du dossier` ; `Écriture ACH-BR-000211 du 05/11/2026 : Loyer de novembre` ou `Une écriture
+    du dossier` ; objet parti : `Une pièce qui n’est plus dans ce dossier`, `Une demande de pièces qui n’est plus dans ce dossier` ; type inconnu : `Un objet du dossier`.
+  - **`aRanger[].deposePar?: string`** (`GET /dossiers/{d}/demandes-de-pieces`) : identifiant du compte client, **absent** (jamais nul) si inconnu ; le nom se résout à l'écran, comme celui d'un auteur (D-1178-15).
+  - **Limite : le libellé d'une écriture est celui lu au dernier commentaire.** Corrigée, validée ou supprimée depuis, elle garde ce nom jusqu'au commentaire suivant ; un fil d'écriture antérieur à la PR dit
+    « Une écriture du dossier » jusque-là. Aucune migration.
 - **ANNONCÉ (2026-12-19, STORY-1207, poste 2, avant le code, lot 10) — la lecture d'une pièce par le modèle quand l'OCR échoue**
   (fiche `stories/STORY-1207.md`, D-1207-1 → 9) : `prospera-ocr-service` (`document-service`), module neuf `lecture-assistant` :
   `POST /api/v1/piece-extractions/{id}/lecture-assistant` (corps facultatif `{ relancer }`, `TENANT_ADMIN` | `TENANT_USER`, portée du dossier gardée), qui relaie
@@ -2767,6 +2787,9 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.10).
 
 ## Questions à l'utilisateur ou au PO
+- **Q-1207-4 → Q-1207-6 (2026-12-23, STORY-1207, reprise par D) — défauts retenus, à confirmer par le PO** : Q-1207-4 une date d'avant 2000 ou d'après-demain et un montant nul (sauf la taxe) ne sont pas proposés,
+  le champ reste à saisir ; Q-1207-5 une lecture à la fois par processus, dix en attente, puis « l'assistant est occupé » ; Q-1207-6 pas de lecture par l'assistant sur un dossier archivé (`409`), comme tout geste neuf.
+  Fiche `stories/STORY-1207.md`, D-1207-12 et D-1207-15.
 - **Q-1207-1 → Q-1207-3 (2026-12-19, STORY-1207, poste 2) — défauts retenus, à confirmer par le PO** : Q-1207-1 `ia.proposition.decidee@1` non consommé par `document-service` en v1 ;
   Q-1207-2 le texte lu par l'OCR n'est pas envoyé à l'IA (images seules) ; Q-1207-3 pas de lecture automatique à l'échec (le worker n'a pas de jeton d'utilisateur ; un jeton de service d'instance serait une décision de sécurité). Fiche `stories/STORY-1207.md`.
 - **Q-D-69 (2026-12-17, FE-172) — tranché PO (Fable, 17/12), défaut confirmé** : un emprunt renégocié ne se modifie pas à l'écran (le `PATCH`
