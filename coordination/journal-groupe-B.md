@@ -471,6 +471,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ A (2026-12-23, STORY-1310 ; ta demande du 22/12 dans FE-163, « la session n'expose aucun droit ») : lire `GET /api/v1/moi/droits?organisationId=<org du jeton>` à l'ouverture de la session.** — ouverte. La route existe déjà dans auth et dans les types du front (`src/types/api/auth.ts`) : il n'y a pas de backend à attendre pour la comptabilité.
+  - Les droits de l'utilisateur sont **`droits` ∪ `droitsHorsJeton`** : `comptabilite:ecriture:valider` et `comptabilite:ecritures:exporter` sont dans le second. Ne pas les chercher dans `perms[]` du jeton, qui ne porte pas les droits de la comptabilité.
+  - Relire quand le `dv` du jeton dépasse celui de la réponse, et après un 403. Une seule lecture par session, pas par écran : auth limite chaque adresse IP à 100 requêtes par minute.
+  - Ces droits valent pour l'organisation, pas par dossier : l'affectation à un dossier reste jugée par chaque service. Si la lecture échoue, ne rien griser et laisser le service répondre 403.
+- **→ D (2026-12-23, STORY-1310, pour ia #41 et FE-192) : les huit droits de STORY-1281.** — ouverte jusqu'à la fusion d'auth. #41 garde ses codes et lit `perms[]`.
+  - Le dirigeant, en deux phrases : `automatisations:autorite:fixer` est au dirigeant enregistré de l'organisation, sinon à son fondateur, tant qu'il est associé ou administrateur du cabinet. Il ne vient d'aucun rôle, et sans dirigeant connu personne ne l'a.
+  - FE-192 : si personne ne peut fixer l'autorité, dire que le dirigeant du cabinet n'est pas enregistré ; ne pas proposer de donner le droit à un associé.
+  - Le manifeste `automatisations` ne déclare encore que `execution:annuler` parmi ces huit codes ; sa mise à jour et sa recopie au catalogue restent à faire, hors de cette story.
 - **→ D (2026-12-22, STORY-1207 ; arbitrages du PO du 22/12, points 1 et 2) : deux lignes à la fiche 1207, à vérifier à l'intégration de document-service #58.** — ouverte.
   - `DELAI_DEPASSE` se rejoue plus tard, avec la même clé (D-1207-4) ; il n'arrête pas le lot : les autres pièces continuent. Le délai du port reste à 10 s par défaut (D-1271-15).
   - La ligne `piece/lecture@1` repasse `BIENTOT` (pack 2026.10) : 1207 lira `CAPACITE_BIENTOT` jusqu'à la preuve sur un vrai modèle de vision (lot 11). L'état est déjà dans la fiche : rien à coder.
@@ -1023,6 +1031,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
+
+- **2026-12-23, STORY-1310 (demande de D pour STORY-1281 ; D-ak-2) : `prospera-auth-service`, huit droits `automatisations:*` et la borne du jeton — annoncé avant le code.** Fiche : `stories/STORY-1310.md`.
+  - **Sept droits de rôle, dans `perms[]`** : `automatisations:mandat:consulter`, `:mandat:delivrer`, `:mandat:revoquer`, `:interrupteur:basculer`, `:execution:demander`, `:execution:annuler`, `:portee:portefeuille`. `CAB_ASSOCIE` les a tous ; `CAB_COLLABORATEUR` a `mandat:consulter` seul. Codes identiques à ia #41 (`e7435a9`).
+  - **`automatisations:autorite:fixer`, dans `perms[]` du dirigeant du cabinet seul** : c'est le dirigeant enregistré de l'organisation, sinon son fondateur, tant qu'il est associé ou administrateur. Aucun rôle ne le porte ; le mettre dans un rôle ou une surcharge rend **`422 DROIT_DU_DIRIGEANT`**.
+  - Après un changement de dirigeant, `dv` avance (`identity.droits.changed@1`, cause `ROLE_METIER`, schéma inchangé) ; l'ancien dirigeant garde le droit jusqu'à la fin de son jeton d'accès, 15 min par défaut.
+  - **Borne du jeton : 54 → 62 droits**, toujours 3 584 octets. Pire cas mesuré : 58 droits, 3 307 octets.
+  - Communs : cliché `openapi.json` (l'énumération des droits de tenant gagne sept codes). Forme de `GET /moi/droits` inchangée ; aucun schéma Kafka touché.
+  - → D : #41 n'a rien à changer. → A : voir la demande du 23/12. → C : rien à faire.
 
 - **2026-12-22, arbitrages du PO du 22/12 (points 1 et 17) : `contrats-ia-v17`, pack cabinet 2026.10 — annoncé avant la fusion.** Texte : `coordination/arbitrages-po-groupe-B-2026-12-22.md`.
   - **`piece/lecture@1` repasse de `EN_SERVICE` à `BIENTOT`** : aucune vraie lecture n'a tourné sur un vrai modèle de vision. Le port rend `200 CAPACITE_BIENTOT`, sans rien appeler. La clause C11 de `comptabilite` ne change pas : la garde demande une clause pour chaque ligne `EN_SERVICE`, pas l'inverse. La ligne repassera `EN_SERVICE` avec la preuve (lot 11).
