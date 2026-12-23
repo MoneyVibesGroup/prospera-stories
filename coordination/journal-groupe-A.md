@@ -514,7 +514,8 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   contributeur ; les archives des autres clients lui restent fermées. Demande : la lecture de la fiche pour ce rôle, ou la règle écrite
   « l'archiviste est contributeur des dossiers qu'il range ». Recommandé : la lecture de la fiche pour ce rôle.
   **Tranché le 23/12** : une liste et une fiche réduites de tous les dossiers du cabinet (`id`, `raisonSociale`, `statut`, `archiveLe`,
-  `estLeCabinet`), ouvertes par `ged:fonds:gerer` ; la fiche complète reste en 404. A attend le contrat publié pour l'écrire à l'écran.
+  `estLeCabinet`), ouvertes par `ged:fonds:gerer` ; la fiche complète reste en 404. **Écran écrit le 23/12** sur le contrat annoncé (front #142) ; le gate de
+  FE-143 exige ces routes et `AUTH_SERVICE_URL` chez `dossier-service`. À la fusion de B : donner le SHA, A régénère les types.
 - **→ B (`auth-service`) (2026-12-23, FE-143)** — **acceptée**. L'associé reçoit par défaut les quatre droits de rangement (`ged:lot:numeriser`,
   `ged:piece:indexer`, `ged:versement:verser`, `ged:physique:gerer`), rendus par `GET /moi/droits`. Le gate de FE-143 l'exige : à livrer avant sa passe Docker.
 - **→ B (`dossier-service`) et → C (`balance-service`) (2026-12-23, zone d'implantation en zone franche)** — **acceptée par B
