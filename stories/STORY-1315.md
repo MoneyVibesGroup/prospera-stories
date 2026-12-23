@@ -19,11 +19,11 @@ les deux laisse un brouillard que rien ne rattache. Et si un abandon échoue pen
 ## Ce qui doit être vrai à la fin
 
 1. **AC-1** — `DELETE …/imports/ecritures/{importId}` retire les brouillards de l'import. Les validées restent et sont nommées.
-   Le fichier peut être redéposé dès qu'aucune écriture de l'import ne reste.
+   Le fichier peut être redéposé : seules les écritures qui manquent reviennent (D-1315-9).
 2. **AC-2** — La colonne `piece` accepte la référence d'un autre logiciel : l'écriture la garde, la pièce de l'import la justifie.
    L'identifiant d'une pièce du dossier marche comme avant.
-3. **AC-3** — Un fichier corrigé et redéposé ne double rien : l'aperçu dit quelles écritures sont déjà là, l'import les laisse de
-   côté.
+3. **AC-3** — Un fichier redéposé, corrigé ou tel quel, ne double rien : l'aperçu dit quelles écritures sont déjà là, l'import les
+   laisse de côté et ne crée que celles qui manquent.
 4. **AC-4** — Un import coupé est défait sans intervention, sans écriture orpheline.
 5. **AC-5** — La vue d'un import dit ce qu'est devenue chacune de ses écritures, sans plafond.
 6. **AC-6** — Une devise différente de celle du dossier est refusée par son nom.
@@ -47,7 +47,7 @@ Droit : `comptabilite:ecriture:saisir`, celui de la suppression au brouillard. `
 | `retirees` | le nombre de brouillards retirés par ce geste |
 | `dejaRetirees` | ceux qui n'étaient déjà plus là |
 | `restantes[]` | les écritures qui restent : `id`, `journal`, `numeroDuFichier`, `dateEcriture`, `statut`, `numeroProvisoire?`, `numero?`, `code`, `message` |
-| `fichierLibere` | vrai si plus aucune écriture ne reste : l'import a disparu, le fichier peut être redéposé |
+| `fichierLibere` | vrai si plus aucune écriture ne reste : l'import a disparu |
 
 `code` d'une restante : `ECRITURE_VALIDEE_INALTERABLE`, ou le code du refus rendu par la suppression au brouillard.
 Refus : `404 IMPORT_INTROUVABLE` ; `409 IMPORT_EN_COURS`, `409 RETRAIT_EN_COURS` ; `409 EXERCICE_CLOS` et les autres refus de la
@@ -62,6 +62,9 @@ Piste d'audit : une entrée `ECRITURE_ABANDONNEE` par brouillard, avec l'import,
 | `reporterLes: string[]` | les seules écritures à reporter, nommées comme dans `problemes[].ecriture` (« AC A-0001 ») |
 | `nouvelles: string[]` | des écritures reconnues comme déjà importées, à importer quand même (même façon de les nommer) |
 
+**Une même `nouvelle` n'entre qu'une fois par fichier** (même SHA-256) : si ce fichier l'a déjà créée par `nouvelles`, qu'elle est
+encore là et n'est pas contre-passée, elle compte comme déjà là. Renvoyer la même requête ne crée donc rien.
+
 500 noms au plus par liste. Un nom absent du fichier : problème `DECISION_SANS_OBJET`. Un nom en double : `DECISION_EN_DOUBLE`.
 
 ### Reconnaître une écriture déjà là
@@ -71,13 +74,17 @@ du débit), tels qu'ils étaient dans le fichier d'alors, ou une écriture valid
 Une écriture retirée ne compte plus. Une écriture déjà là est laissée de côté : elle n'est pas contrôlée et ne bloque rien.
 
 - **Même journal, même numéro, et la date ou le montant seul a changé** : problème `ECRITURE_DEJA_IMPORTEE_AUTREMENT`, colonne
-  `date` ou `debit`, détails `ecritureId`, `statut`, `date`, `montant`, `numeroProvisoire?`, `numero?` (ceux de l'écriture en place).
+  `date` ou `debit`, détails `ecritureId`, `statut`, `date`, `montant`, `numeroProvisoire?`, `numero?` (ceux de l'écriture en place),
+  `importId?` (l'import qui l'a créée, pour le retirer).
   Il se règle en retirant l'ancienne, ou par `nouvelles`.
   Détail `contrePassee?` aussi, même forme que ci-dessous : contre-passer puis redéposer corrigé est la correction attendue d'une
   validée.
 - **`contrePassee { ecritureId, statut }`** : l'écriture est contre-passée par `ecritureId`, `BROUILLARD` ou `VALIDEE`. Elle compte encore
   comme déjà là. Si la contre-passation est abandonnée, le champ disparaît.
-- **Tout est déjà là** : `409 ECRITURES_DEJA_IMPORTEES` à l'import, détail `total` ; `pret: false` et `aCreer: 0` à l'aperçu.
+- **Le même fichier (même SHA-256)** : une écriture que ce fichier a créée est déjà là tant qu'elle reste, quels que soient l'âge de
+  l'import d'alors et son exercice.
+- **Tout est déjà là** : si une de ces écritures vient de ce même fichier, le dépôt rend l'import d'alors (`200`, `dejaImporte`).
+  Sinon `409 ECRITURES_DEJA_IMPORTEES`, détail `total`. À l'aperçu : `pret: false` et `aCreer: 0`.
 
 ### L'aperçu (`POST …/apercu`), champs ajoutés
 
@@ -90,7 +97,10 @@ Une écriture retirée ne compte plus. Une écriture déjà là est laissée de 
 | `reportees[]` | `ecriture`, `date`, `dateEcriture` : les écritures que les décisions reportent |
 | `deviseDuDossier` | `XOF`, `XAF`… ou `null` si le dossier n'en dit pas |
 
-`deja` est `null` quand plus aucune écriture de l'import d'alors ne reste : le fichier passerait.
+**`deja`** (⚠ sens précisé, D-1315-9) : l'import que le dépôt rendrait sans rien créer. Il est `null` dès que l'import créerait
+quelque chose : une écriture du fichier manque, ou `nouvelles` en redemande une. Les écritures encore là sont alors dans
+`dejaPresentes[]`. Exception : `deja` porte aussi un import de ce fichier en plein travail (`EN_COURS`, `EN_RETRAIT`) ; le dépôt rendrait
+`409`. Un même fichier peut avoir plusieurs imports ; `deja` est le plus récent qui a encore une écriture.
 
 ### La vue d'un import (`POST`, `GET …`, `GET …/{importId}`), champs ajoutés
 
@@ -136,7 +146,7 @@ alors (`404`) et le fichier peut être redéposé. Un seul import ou retrait à 
 ## Pour l'écran FE-169 : ce qui se retire
 
 1. Le retrait par `actions-en-masse/suppression` (paquets de 200) : `DELETE …/{importId}`.
-2. La phrase « le fichier, tel quel, ne sera plus repris », et le conseil de sortir les validées du fichier : elles sont reconnues.
+2. La phrase « le fichier, tel quel, ne sera plus repris » (il l'est, pour ce qui manque), et le conseil de sortir les validées du fichier : elles sont reconnues.
 3. La comparaison avec les 200 derniers imports : `dejaPresentes[]` et `ECRITURE_DEJA_IMPORTEE_AUTREMENT`.
 4. `GET …/ecritures?origine=IMPORT` pour savoir ce qui est validé ou retiré : `etat` et `ecrituresCreees[].statut`.
 5. Les dix minutes et l'observation d'une minute d'un import arrêté : `repriseLe`.
@@ -156,14 +166,25 @@ alors (`404`) et le fichier peut être redéposé. Un seul import ou retrait à 
 
 - **D-1315-1 — L'import retiré en entier est effacé**, comme un import qui échoue (D-1173-11). La piste d'audit garde son nom, son
   empreinte et ses nombres.
-- **D-1315-2 — Une validée reste, donc l'empreinte aussi.** Le même fichier rend alors l'import d'alors ; un fichier corrigé passe, et
-  ses écritures déjà là sont reconnues.
+- ~~**D-1315-2 — Une validée reste, donc l'empreinte aussi.** Le même fichier rend alors l'import d'alors ; un fichier corrigé passe, et
+  ses écritures déjà là sont reconnues.~~ **Remplacée par D-1315-9 le 23/12**, à la demande de A (FE-169) : une écriture retirée ne
+  pouvait plus revenir par son fichier tant qu'une autre restait.
 - **D-1315-3 — Un import coupé est défait, pas repris.** Le fichier n'est pas gardé : rien ne permet de finir.
 - **D-1315-4 — Une transaction par écriture, pas une pour tout le fichier.** 500 écritures dépasseraient la durée d'une transaction
   de MongoDB et bloqueraient toute saisie du dossier.
 - **D-1315-5 — Un seul import à la fois par dossier.** Sans cela, deux fichiers corrigés déposés ensemble se doubleraient.
 - **D-1315-6 — Une reprise signe du nom du système** (`import-ecritures:reprise`), jamais de celui d'un membre. La piste dit
   pourquoi (`IMPORT_INTERROMPU`, ou `IMPORT_RETIRE` pour un retrait coupé que le service finit) et qui avait lancé le geste.
+
+- **D-1315-9 — L'empreinte du fichier n'est plus une barrière à elle seule** (remplace D-1315-2, amende D-1173-5). C'est la
+  reconnaissance, écriture par écriture, qui protège du double :
+  - toutes les écritures du fichier sont là et aucune n'est redemandée : l'import d'alors est rendu, rien n'est créé ;
+  - une partie manque, ou `nouvelles` en cite une : le fichier passe, et seules celles-là sont créées ;
+  - l'import d'alors, retrouvé par son empreinte, entre toujours dans la comparaison : ni le nombre d'imports faits depuis, ni
+    l'exercice, ni la date ou le montant changés depuis au brouillard ne le font oublier ;
+  - l'index unique sur l'empreinte disparaît. Deux dépôts simultanés restent sans double : un seul import à la fois par dossier
+    (D-1315-5), et ce qui est déjà là est relu une fois le dossier réservé ;
+  - une même `nouvelle` n'entre qu'une fois par fichier, sinon un simple renvoi de la requête la doublerait.
 
 ## Arbitrages du PO (Fable, 23/12, points 17 et 18 : `coordination/arbitrages-po-groupe-B-2026-12-23.md`)
 
