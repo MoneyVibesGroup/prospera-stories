@@ -1,6 +1,6 @@
 # Arbitrages du PO, groupe B : quatrième lot (23/12, sous-agent Fable, consigne de l'utilisateur du 16/12)
 
-15 points (1 à 12, 14 à 16) lus sur `origin/main` (`f498274`) : `stories/STORY-1255.md`, `coordination/journal-groupe-B.md` (lignes 202,
+17 points (1 à 12, 14 à 18) lus sur `origin/main` (`f498274`) : `stories/STORY-1255.md`, `coordination/journal-groupe-B.md` (lignes 202,
 203, 915, 916, contrats du 22/12), `frontend-stories/FE-183.md` (arbitrages de A, commit `c3868d8`), et le code de
 `_wt-b-auth-fe166` (`aefe90b`, PR auth #83 en brouillon). Aucun dépôt modifié, Docker non lancé.
 
@@ -9,8 +9,8 @@ Trois natures :
 - **[P]** tranché mais PROVISOIRE : un juriste ou un expert-comptable doit confirmer (question en fin de fichier) ;
 - **[U]** réservé à l'utilisateur (dépense, engagement juridique) : non tranché, recommandation seulement.
 
-Bilan : 15 points tranchés (12 [T], 2 [P], 1 mixte [T]/[P] au point 7) ; 11 CONFIRMÉS, dont 6 avec un ajout (2, 3, 6,
-8, 11, 14) ; **4 CHANGÉS** (points 7 et 10, FE-166 ; 12, STORY-1282 ; 16, STORY-1310 ; points 12 et 14 à 16 ajoutés le
+Bilan : 17 points tranchés (14 [T], 2 [P], 1 mixte [T]/[P] au point 7) ; 13 CONFIRMÉS, dont 7 avec un ajout (2, 3, 6,
+8, 11, 14, 18) ; **4 CHANGÉS** (points 7 et 10, FE-166 ; 12, STORY-1282 ; 16, STORY-1310 ; points 12 et 14 à 18 ajoutés le
 23/12 à la demande de B et D), tous à faire avant l'ouverture ; 2 suites [U] nommées (points 3 et 5) ; aucun arbitrage
 de A pour FE-183 n'est contredit. Le point 13 (moteur d'installation) sera publié avec sa propre story.
 
@@ -177,6 +177,36 @@ Lu : `stories/STORY-1310.md` (`origin/main` `02989d3`, D-1310-1 à -3) et `_wt-b
     ia #41 : la garde et son test, ancien dirigeant refusé avec un jeton encore valide) ; rien à changer dans auth
     #85 (`dv` avance déjà dans la transaction). Avant l'ouverture du geste : oui.
 
+## STORY-1315 (import d'écritures, reconnu pièce par pièce)
+
+Lu : `stories/STORY-1315.md` (`origin/main` `300bfaa`), D-1173-4, demande de A (journal du groupe A, `import-ecritures`,
+point 10). Code non lu : les deux points sont des règles de contrat.
+
+17. **D-1315-7** (même journal et même numéro, date ou montant changé : l'import est bloqué, sauf retrait de l'ancienne
+    ou « à importer quand même ») — **[T]** CONFIRME. Raison : c'est le fichier corrigé, le cas même où le doublon
+    naît ; laisser entrer la nouvelle à côté de l'ancienne fausserait le journal sans que personne l'ait décidé.
+    Cohérent avec « tout ou rien » (D-1173-4) : un problème nommé, réglé à l'écran par une décision, sans retoucher
+    le fichier. Deux conditions déjà tenues par le contrat, à ne pas perdre : `nouvelles` nomme chaque écriture
+    (aucun « tout importer quand même »), et les détails donnent l'ancienne valeur. Rien à changer chez B, sauf le
+    détail du point 18. À l'écran (→ A, FE-169) : l'issue proposée d'abord est « Retirer l'import d'alors, puis
+    redéposer » quand l'ancienne est au brouillard ; quand elle est validée, la phrase dit que les deux compteront
+    tant que l'ancienne n'est pas contre-passée.
+18. **D-1315-8** (une écriture contre-passée compte encore comme « déjà là » ; elle se réimporte par `nouvelles`) —
+    **[T]** CONFIRME, avec un ajout à coder. Raison : la règle laisse au comptable les deux choix sans retoucher le
+    fichier (la laisser, ou la réimporter par `nouvelles`), alors que la tenir pour absente ferait revenir seule,
+    à chaque fichier redéposé, une écriture qu'il a annulée exprès. Le risque de la règle est l'inverse du doublon :
+    une écriture annulée par erreur, laissée de côté sans bruit, manque au journal. D'où :
+    - **à coder par B** : `contrePassee` dit l'écriture de contre-passation et son statut (`{ ecritureId, statut }`,
+      si ce n'est aujourd'hui qu'un booléen), parce que réimporter pendant que la contre-passation n'est qu'au
+      brouillard, puis l'abandonner, laisse deux écritures ; le même champ entre dans les détails de
+      `ECRITURE_DEJA_IMPORTEE_AUTREMENT` (point 17), où « contre-passée puis redéposée corrigée » est la correction
+      attendue d'une écriture validée, pas un doublon ; l'aperçu compte à part les contre-passées (`dejaPresentes[]`
+      les porte déjà) ; un test par cas (contre-passation validée, au brouillard, abandonnée ensuite) ;
+    - **à l'écran** (→ A) : les contre-passées ne sont pas mêlées aux « déjà là » ; une section « Contre-passées :
+      elles ne seront pas réimportées », avec « Réimporter » ligne par ligne, et un avertissement si la
+      contre-passation n'est pas validée.
+    Avant l'ouverture : oui, dans la PR de 1315.
+
 ## Ce qui change dans le code
 
 | Point | Dépôt | Changement | Avant l'ouverture |
@@ -188,6 +218,7 @@ Lu : `stories/STORY-1310.md` (`origin/main` `02989d3`, D-1310-1 à -3) et `_wt-b
 | 12 | `prospera-ia-service` (module `automatisations`, balayage) | route de décision unique, droit `automatisations:arbitrage:decider`, bornes 25 / 100, effet au `statut.change`, exception exacte de `route-ecriture-statut` et son test ; AD-41, D-1282-7, -10, -11, Q-1282-5 corrigés | oui (avant FE-192) |
 | 14 | `prospera-auth-service` (#85), écran FE-192 | `GET /moi/droits` rend `dirigeant { etat, nom? }` ; l'écran dit qui fixe l'autorité, ou qu'aucun dirigeant n'est enregistré | oui (avant l'écran) |
 | 16 | `prospera-ia-service` (1281, ia #41), fiche 1310 | la garde de « fixer l'autorité » lit `GET /moi/droits` à l'instant, fermée si auth se tait ; D-1310-3 corrigé | oui |
+| 18 | `prospera-comptabilite-service` (1315), écran FE-169 | `contrePassee { ecritureId, statut }`, aussi dans les détails de `ECRITURE_DEJA_IMPORTEE_AUTREMENT` ; compte à part à l'aperçu ; section « Contre-passées » à l'écran | oui |
 | 2 | docs | écart écrit dans AD-13 | non |
 
 ## Questions pour le juriste et l'expert-comptable ([P])
