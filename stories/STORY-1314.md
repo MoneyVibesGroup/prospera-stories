@@ -21,7 +21,7 @@ l'élément sur sa proposition. S'y ajoutent des défauts trouvés à la relectu
 3. **AC-3** — Une décision refusée publie `ia.proposition.decision.refusee@1`, écrit dans la transaction de l'entrée du
    registre. La même décision relivrée ne refait ni entrée ni fait.
 4. **AC-4** — L'entrée interne accepte une expiration, future et à 30 jours au plus ; hors borne, la demande est refusée.
-5. **AC-5** — `LOT_HORS_BORNES` (`422`) est dans la table des codes.
+5. **AC-5** — `LOT_HORS_BORNES` (`422`) et `DROITS_INDISPONIBLES` (`503`, demande de STORY-1281) sont dans la table des codes.
 6. **AC-6** — L'image et le texte d'une pièce lue ne sont gardés nulle part : le contexte brut n'en a que l'empreinte et la taille.
 7. **AC-7** — Le délai du port suit celui du modèle de vision pour une lecture d'image, sans relever celui des autres capacités.
 8. **AC-8** — Une affectation reçue sans responsable ni contributeurs se complète à version égale ; elle ne se vide jamais ainsi.
@@ -81,6 +81,11 @@ service (`IA_PROPOSITION_EXPIRATION_JOURS`). Le rejeu d'une clé rend la proposi
 - **D-1314-7 — Le texte de l'OCR suit l'image.** STORY-1271 (point 9) promet que ni l'un ni l'autre n'est gardé.
 - **D-1314-8 — L'entrée interne vient du code de D.** Deux commits de STORY-1282, propres au module `ia`, sont repris tels
   quels ici après relecture ; D les retire de sa branche en se rebasant.
+- **D-1314-9 — La cause va au registre et au journal, pas au contrat.** `REPONSE_INVALIDE` reste le seul motif rendu
+  (D-1272-14). `RESULTAT_PASSERELLE.details.cause` et le journal disent `REPONSE_ILLISIBLE`, `JETON_INCONNU`,
+  `TEXTE_TROP_LONG`, `REFUSEE_PAR_LE_GABARIT` ou `CONTROLE_EN_ECHEC`, avec l'identifiant de l'envoi.
+- **D-1314-10 — Le délai de vision est dit par l'exploitant, 280 s au plus.** Un `delaiMs` écrit pour un modèle de vision peut
+  dépasser le délai du port, qui attend alors cette lecture (2 s de marge) et elle seule ; la portée garde le délai du port.
 
 ## Hors périmètre
 
