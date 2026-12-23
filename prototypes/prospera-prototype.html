@@ -36358,7 +36358,7 @@
       function pillMission(m) {
         var c = m.courante, le = lienEtat(m);
         if (c.etat === 'BROUILLON') return pill('mute', 'Brouillon');
-        if (c.etat === 'ENVOYEE') return pill('info', 'Envoyée au client');
+        if (c.etat === 'ENVOYEE') return le === 'EXPIRE' ? pill('warn', 'Lien expiré') : le === 'BLOQUE' ? pill('warn', 'Lien bloqué') : le === 'ANNULE' ? pill('warn', 'Lien annulé') : pill('info', 'Envoyée au client');
         if (c.etat === 'SIGNEE') return pill('ok', 'Signée le ' + jjmmaa(c.signeLe));
         return pill('mute', ETAPE_LIB[c.etat]);
       }
@@ -36375,9 +36375,9 @@
         var c = m.courante, le = lienEtat(m), sg = c.signataire;
         if (c.etat === 'BROUILLON') return { txt: 'La lettre est prête. Le lien d’acceptation de ' + esc(sg.nom) + ' s’affichera ici, à lui transmettre ; le code de signature lui arrive par SMS.', main: btnG('m-envoyer', 'Créer le lien pour ' + esc(sg.nom), m.id, !a), alt: btn('m-modif', 'Changer les prestations', 'btn-ghost', m.id) + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : 'L’associé l’envoie.' };
         if (c.etat === 'ENVOYEE') {
-          if (le === 'ACTIF') { var reste = 7 - ecartJours(c.envoyeLe, AUJ); return { txt: 'En attente de ' + esc(sg.nom) + ' : le lien est valable jusqu’au ' + jjmmaa(plusJours(c.envoyeLe, 7)) + (reste >= 0 ? ' (encore ' + pl(reste, 'jour', 'jours') + ')' : '') + '.', main: btnG('m-scan', 'Déposer la lettre signée', m.id, !a), alt: btn('m-page', 'Voir ce que reçoit le client', 'btn-ghost', m.id) + btn('m-annuler', 'Annuler le lien', 'btn-ghost', m.id, !a) + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : REFUS }; }
+          if (le === 'ACTIF') { var reste = 7 - ecartJours(c.envoyeLe, AUJ); return { txt: 'En attente de ' + esc(sg.nom) + ' : le lien est valable jusqu’au ' + jjmmaa(plusJours(c.envoyeLe, 7)) + (reste >= 0 ? ' (encore ' + pl(reste, 'jour', 'jours') + ')' : '') + '.', main: btnG('m-scan', 'Déposer la lettre signée', m.id, !a), alt: btn('m-page', 'Voir ce que reçoit le client', 'btn-ghost', m.id) + btn('m-annuler', 'Annuler le lien', 'btn-ghost', m.id, !a) + btn('m-nouveau', 'Créer un nouveau lien', 'btn-ghost', m.id, !a) + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : REFUS }; }
           var why = 'Le lien envoyé à ' + esc(sg.nom) + (le === 'EXPIRE' ? ' a expiré.' : le === 'BLOQUE' ? ' est bloqué après trois codes faux.' : ' est annulé.') + ' Créez-en un nouveau, ou déposez la lettre signée.';
-          return { txt: why, late: true, main: btnG('m-envoyer', 'Créer un nouveau lien', m.id, !a), alt: btn('m-scan', 'Déposer la lettre signée', 'btn-ghost', m.id, !a) + btn('m-page', 'Voir ce que verrait le client', 'btn-ghost', m.id), phrase: a ? '' : REFUS };
+          return { txt: why, late: true, main: btnG('m-nouveau', 'Créer un nouveau lien', m.id, !a), alt: btn('m-scan', 'Déposer la lettre signée', 'btn-ghost', m.id, !a) + btn('m-page', 'Voir ce que verrait le client', 'btn-ghost', m.id), phrase: a ? '' : REFUS };
         }
         if (c.etat === 'SIGNEE') {
           var pf = prochaineFacture(m), br = S.factures.filter(function (f) { return f.mission === m.id && f.etat === 'BROUILLON'; });
@@ -36530,6 +36530,10 @@
         if (o.k === 'envoi') {
           var sg = m.courante.signataire;
           h = boite('Créer le lien d’acceptation', esc(cl.nom), '<p style="margin:0">Le lien s’affichera ici dès sa création : <b>vous le transmettez</b> à ' + esc(sg.nom || 'le signataire') + '. Avec son e-mail, Prospera essaie aussi de le lui envoyer et vous dit si c’est parti. Le <b>code à 6 chiffres arrive par SMS</b> sur son téléphone. Le lien vaut <b>7 jours</b> et ne sert qu’une fois.</p><div class="mis-g2"><label class="mis-f">Nom du signataire<input data-mis-sg="nom" value="' + esc(sg.nom) + '"></label><label class="mis-f">Fonction<input data-mis-sg="fonction" value="' + esc(sg.fonction) + '"></label><label class="mis-f">E-mail (facultatif)<input data-mis-sg="email" value="' + esc(sg.email) + '"></label><label class="mis-f">Téléphone du SMS<input data-mis-sg="tel" value="' + esc(sg.tel) + '"></label></div>', btn('ov-fermer', 'Annuler', 'btn-ghost') + '<button class="btn btn-primary" type="button" data-mis-act="m-envoi-ok" data-id="' + m.id + '"' + (sg.nom.trim().length < 2 || !sg.tel.trim() ? ' disabled' : '') + '>Créer le lien</button>');
+        } else if (o.k === 'nouveau-lien') {
+          h = boite('Créer un nouveau lien ?', esc(cl.nom), '<p style="margin:0">Le lien déjà transmis à ' + esc(m.courante.signataire.nom) + ' ne marchera plus. Il faudra lui transmettre le nouveau.</p>', btn('ov-fermer', 'Garder le lien actuel', 'btn-ghost') + btnG('m-nouveau-ok', 'Créer le nouveau lien', m.id));
+        } else if (o.k === 'annuler-lien') {
+          h = boite('Annuler le lien ?', esc(cl.nom), '<p style="margin:0">' + esc(m.courante.signataire.nom) + ' ne pourra plus accepter la lettre avec ce lien. Vous pourrez en créer un nouveau, ou déposer la lettre signée.</p>', btn('ov-fermer', 'Garder le lien', 'btn-ghost') + '<button class="btn btn-danger" type="button" data-mis-act="m-annuler-ok" data-id="' + m.id + '">Annuler le lien</button>');
         } else if (o.k === 'scan') {
           h = boite('Déposer la lettre signée', esc(cl.nom), '<p style="margin:0">Choisissez la photo ou le PDF de la lettre signée par ' + esc(m.courante.signataire.nom) + '.</p><label class="mis-f">La lettre signée<input type="file" accept="application/pdf,image/*" data-mis-file></label><div data-mis-fileinfo style="font-size:0.84rem;color:var(--muted-fg)">Aucun fichier choisi.</div>', btn('ov-fermer', 'Annuler', 'btn-ghost') + '<button class="btn btn-primary" type="button" data-mis-act="m-scan-ok" data-id="' + m.id + '" disabled data-mis-scan-ok>Enregistrer la lettre signée</button>');
         } else if (o.k === 'lettre') {
@@ -36604,6 +36608,9 @@
         U.pub.etape = 'fait'; rendOv(); rendTout(true);
       }
 
+      function lienNeuf(email) { return { etat: 'ACTIF', code: String(100000 + Math.floor(Math.random() * 899999)), essais: 0, annonce: email ? 'Le lien est aussi parti par e-mail.' : 'Le signataire n’a pas d’e-mail : transmettez ce lien vous-même.' }; }
+      function nouveauLien(m) { m.courante.envoyeLe = AUJ; m.courante.lien = lienNeuf(m.courante.signataire.email); fermer(); rendTout(); }
+
       /* ═════ Actions ═════ */
       function lireCompo() {
         var lignes = [], mf = {};
@@ -36643,10 +36650,14 @@
             m = parId(S.missions, id); var sv = {}; OV.querySelectorAll('[data-mis-sg]').forEach(function (e) { sv[e.dataset.misSg] = e.value.trim(); });
             if (sv.nom.length < 2 || !sv.tel) return;
             Object.assign(m.courante.signataire, sv);
-            m.courante.etat = 'ENVOYEE'; m.courante.envoyeLe = AUJ; m.courante.lien = { etat: 'ACTIF', code: String(100000 + Math.floor(Math.random() * 899999)), essais: 0, annonce: sv.email ? 'Le lien est aussi parti par e-mail.' : 'Le signataire n’a pas d’e-mail : transmettez ce lien vous-même.' };
+            m.courante.etat = 'ENVOYEE'; m.courante.envoyeLe = AUJ; m.courante.lien = lienNeuf(sv.email);
             fermer(); rendTout(); break;
           case 'm-copier': var lu = parId(S.missions, id).courante.lien.url; try { navigator.clipboard.writeText(lu); } catch (e) { } notify('success', 'Lien copié', lu); break;
-          case 'm-annuler': if (!a) return; m = parId(S.missions, id); m.courante.lien.etat = 'ANNULE'; notify('success', 'Lien annulé', 'Il ne s’ouvre plus.'); rendTout(); break;
+          case 'm-annuler': if (!a) return; ouvrir({ k: 'annuler-lien', mid: id }); break;
+          case 'm-annuler-ok': if (!a) return; m = parId(S.missions, id); m.courante.lien.etat = 'ANNULE'; fermer(); rendTout(); break;
+          /* un lien actif est peut-être déjà chez le client, et le nouveau l'annule : on prévient d'abord */
+          case 'm-nouveau': if (!a) return; if (lienEtat(parId(S.missions, id)) === 'ACTIF') { ouvrir({ k: 'nouveau-lien', mid: id }); break; } nouveauLien(parId(S.missions, id)); break;
+          case 'm-nouveau-ok': if (!a) return; nouveauLien(parId(S.missions, id)); break;
           case 'm-scan': if (!a) return; ouvrir({ k: 'scan', mid: id }); break;
           case 'm-scan-ok':
             m = parId(S.missions, id); var fi = OV.querySelector('[data-mis-file]').files[0]; if (!fi) return;
