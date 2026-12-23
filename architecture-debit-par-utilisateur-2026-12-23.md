@@ -77,7 +77,11 @@ l'a jamais observé, et la partie 2 en retire la cause principale : on garde 600
 (D-1312-5). Descendre plus bas rapprocherait les lots de 25 du refus ; monter plus haut laisserait un compte volé ou une
 boucle d'écran faire plus de dix demandes par seconde sur une route.
 
-*À compléter : D rejoue son parcours à 600 ; sa mesure s'ajoute ici.*
+**Mesure à 600 (D, 23/12, 12:53).** Le parcours FE-191 complet passe au vert, avec un seul utilisateur (le robot de test) et
+comptabilité `efd7389`, avant la partie 2 : 305 appels vers `dossier-service` en tout, **195 au plus sur 60 secondes
+glissantes**, toutes routes confondues. 600 vaut donc trois fois ce pic, soit trois onglets ou trois services à ce rythme, même
+si tous les appels visaient une seule route ; la marge réelle est plus large, puisque le compteur est par route. Cette mesure a
+été prise avec l'ancienne garde et `THROTTLE_LIMIT=600` : elle valide le chiffre, pas la garde neuve.
 
 ### D-1312-5 — Le refus se lit
 
