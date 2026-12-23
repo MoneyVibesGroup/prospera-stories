@@ -1,6 +1,6 @@
 # STORY-1297 : la quittance signée avant paiement, le chèque émis et remis au guichet, le chèque non retiré
 
-Status: in-progress — fiche écrite le 2026-12-22 **avant le code** ; codée **sans Docker** sur le poste 1 (ordre de l'utilisateur du 22/12), à intégrer sous Docker. Branche `MNV-1297`, base `MNV-1296` (PR #40, non fusionnée), empilée sur #34 → #40.
+Status: code — sinistres PR #41 (`MNV-1297`, tête `32e1387`, base `MNV-1296`), non fusionnée, codée **sans Docker** sur le poste 1 (ordre de l'utilisateur du 22/12), à intégrer sous Docker après #34 → #40. Fiche écrite le 2026-12-22 **avant le code**.
 
 **Complexité :** forte (trois gestes de la comptabilité et du guichet qui touchent l'argent — émettre le chèque, le remettre, le mettre en opposition —, une quittance par règlement avec sa propre machine, et un statut du dossier qui se **dérive** des règlements au lieu de suivre la ligne de la table)
 
@@ -72,3 +72,21 @@ En plus des six points de 1296 (« → D » du journal de C) : (7) consommer `si
 ## Plan de preuves (sans Docker)
 
 `npm ci` ; tests purs de `reglement/quittance.ts` et `reglement/cheque.ts` (quittance, signature, émission, remise, opposition, paliers, empreinte du paramètre) ; tests de service sur le dépôt mémoire (17, 20, 21, quittance, statut dérivé avec plusieurs règlements, rejet, faits) ; machine (conditions calculées, tests générés) ; invariants (faits au contrat, topics) ; suite `src/modules/sinistres` puis suite complète ; lint et prettier des fichiers touchés, `tsc --noEmit`, `npm run build` ; **mutation de chaque règle neuve**.
+
+## Livraison (sans Docker, poste 1)
+
+**2026-12-23** — `prospera-sinistres-service` **#41** (`MNV-1297`, tête `32e1387`, base `MNV-1296`, non fusionnée, empilée sur #34 → #40) :
+
+- `reglement/quittance.ts` et `reglement/cheque.ts` (purs) + `remise-2026.1.json` (empreinte `99c36faa…` testée) : quittance née `PRETE` avec l'ordre (14), numérotée depuis l'ordre (`QUI-…-RR`), éditée, signée (pièce exigée, manuscrite seulement : `ACCEPTATION_ELECTRONIQUE_INACTIVE`), jamais par l'émetteur du chèque (cumul 15) ; annulée au rejet (19) et à l'opposition (21), une nouvelle `PRETE` après l'opposition. Émission (17) : moyen, état, délai, chèque complet, montant, gabarit au corporel, numéro jamais réutilisé par banque (dossier et organisation), ordre libéré, cumul 15. Remise (20) : chèque émis, délai, identité du retirant, quittance signée, pouvoir, chèque rempli à la main contrôlé (nom, montant, photo), cumul 3. Opposition (21) : référence et date jamais future. Paliers du chèque non retiré (7, 21, 30 jours) dans la vue.
+- Machine : six conditions calculées par le service (`reglementVise`), un constat posé à la main ne suffit plus ; table `2026.2` inchangée. Service : gestes par la route unique, ligne jugée depuis son départ quand le dossier est dans un statut dérivé, **statut écrit = statut dérivé** des règlements ; `POST …/reglements/:ordreId/quittance` (`ACC`, `GEST`, `CPT`) ; un virement naît différé tant que la quittance n'est pas signée (`QUITTANCE_SIGNEE` à la libération). **Manifeste inchangé.**
+- Deux faits et leurs schémas locaux (`sinistres.quittance.changed@1`, `sinistres.remise.constatee@1`, clé `aPublier`) : ni identité du retirant, ni pièce, ni observation (testé par `faits-au-contrat`).
+- **Prouvé sans Docker** (Node 24) : `npm ci` ; `tsc --noEmit` 0 erreur ; `npm run build` vert ; eslint + prettier propres sur les fichiers touchés ; 27 tests purs (`cheque.spec.ts`), 11 de service (dépôt mémoire), machine +1, faits au contrat +1 ; tests 1296 et 1291 ajustés (un ordre par chèque, la 17 jugée par le service) ; suite complète `--maxWorkers=3` : **90 suites vertes sur 91 (1 ignorée), 1584 tests verts, 6 ignorés** ; e2e sans pile : 5 suites, 38 tests verts ; **32 mutations, toutes rouges sur l'assertion** (aucune survivante ; quatre ont dû être réécrites pour compiler, sans changer la règle visée).
+- **Q-PO** : les six défauts de la fiche sont appliqués tels quels.
+
+**Reste à prouver sous Docker (poste 1, à l'intégration)**
+- `docker compose up`, `/health` ; câblage du contrôleur, des DTO (`cheque`, `remise`, `opposition`, `QuittanceDto`) et du POST `quittance`.
+- Banc MongoDB réel : `quittances`, `cheques`, `remise` dans `reglements` (Mixed), dates relues en `Date` ; `chequeDejaEmis` (`$elemMatch` imbriqué) sur Mongo.
+- Suites Kafka des deux topics ; e2e sans stub ; parcours HTTP 14 → 17 → quittance → 20, puis 17 → 21 → 17.
+- Publier les deux schémas dans `prospera-plateforme` (`contrats/assurance/sinistres/`), puis les recopier à l'octet et retirer la clé `aPublier`.
+- Rebase de la pile #34 → #41 dans l'ordre ; rien à recopier du manifeste.
+- Côté `paiement` (**→ D**) : les points 7 → 9 de « Ce qui manque côté `paiement` ».
