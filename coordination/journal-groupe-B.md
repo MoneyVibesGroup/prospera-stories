@@ -1056,6 +1056,15 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-23, STORY-1314 (demandes de D pour STORY-1282) : `contrats-ia-v18`, la file d'arbitrage du service d'IA — annoncé avant le code.** Fiche : `stories/STORY-1314.md` (tableau des champs).
+  - **`cabinet/arbitrage@1`**, pack cabinet 2026.11, `EN_SERVICE`, module `automatisations`, portée `DOSSIER`, droit `automatisations:mandat:consulter`. `donnees` : `origine`, `typeAction`, `montantPlafond`, `motif`, `expireLe`, et selon le cas `echeance`, `source`. Exactement la forme de D-1282-22. Dix motifs : les neuf de D-1282-7 et `NON_PRECISE`.
+  - **Réservée au service** : `404 INTROUVABLE` par la route du port, pour tout jeton. Elle se demande par `DemandesInternes` (`ia/public.ts`), qui gagne un 4e argument facultatif `{ expireLe }` : futur, 30 jours au plus, sinon `400 DEMANDE_INVALIDE`.
+  - **Fait neuf `ia.proposition.decision.refusee@1`** (topic `ia.proposition.decision.refusee`) : `eventId`, `schemaVersion`, `organisationId`, `propositionId`, `module`, `cleIdempotence`, `statutDemande`, `code`, `refuseLe`. Il peut arriver deux fois, avec le même `eventId`.
+  - **Un refus est définitif pour sa `cleIdempotence`** : décider à nouveau exige une clé neuve. → D : `decision-{élément}` ne suffit donc plus après un refus.
+  - **Codes, version 7** : `LOT_HORS_BORNES` (`422`), levé par la route de décision de D. Aucun code retiré.
+  - **Manifestes** : `automatisations` 1.1.0 (publie `ia.proposition.decidee@1`, consomme le refus, capacité, et sept droits de STORY-1310 qui manquaient) ; `ia` 1.1.0 (publie le refus). Copie au catalogue par B.
+  - → C : `comptabilite` émet `ia.proposition.decidee` ; elle peut lire le refus de ses propres décisions, rien ne l'y oblige.
+
 - **2026-12-23, STORY-1313 (demande de A, FE-118 et FE-102) : `prospera-dossier-service`, la zone d'implantation d'un dossier en zone franche — annoncé avant le code.** Fiche : `stories/STORY-1313.md`.
   - **`POST /api/v1/dossiers/{id}/axes`, champ facultatif `zoneImplantation`** : un code publié par le paquet du pays (`I` à `V` au Togo), comparé tel quel, sans changer la casse. Même date d'effet que le reste de la décision. Changer la zone seule est un changement : motif exigé, décision écrite.
   - **`null` retire la zone** (« non renseignée »), avec un motif. Taire le champ ne la retire jamais.
