@@ -107,16 +107,16 @@ est le tableau `attendu` de `#finPiecesData` du prototype du cabinet : sept cas,
     d'ouverture) : `DEPOSER` (D-1109-1 : leur bouton « Générer » reste inerte).
 - **D-1085-7 — La date d'un document et sa validité (AC-8).** Le dépôt sur `PIECE_EXIGENCE` accepte un champ de
   formulaire facultatif **`dateDocument`** (`AAAA-MM-JJ`, pas après aujourd'hui ; sinon `400`) : la date portée par la
-  pièce (l'attestation CNSS du 18/10/2025). Absent : la date du dépôt. Expiration = date + `validiteMois` mois (fin de mois
+  pièce (l'attestation CNSS du 18/10/2025). Absent : la date du dépôt *(remplacé le 2026-12-23 par **D-1085-19** : une pièce à durée de validité exige sa date)*. Expiration = date + `validiteMois` mois (fin de mois
   bornée) ; `EXPIREE` si elle est passée ; `validiteJusquau` est publié. La date se range sur le document ; la réponse du
-  dépôt ne change pas (elle se lit dans la source de l'exigence).
+  dépôt ne change pas (elle se lit dans la source de l'exigence) *(depuis D-1085-23, elle la rend)*.
 - **D-1085-8 — Le sans objet saisi (AC-7, AC-14).** `PUT …/exigences/{code}/sans-objet` `{ motif }` (10 à 300 caractères,
   sinon `422 MOTIF_REQUIS`) pose le motif pour **toutes les banques** du dossier ; `DELETE` le retire (204). Seule une
   exigence `sansObjetSaisissable` l'accepte (v1 : les exigences non bloquantes et la déclaration de patrimoine de la
   caution, qui n'existe pas sans caution) ; sinon `422 SANS_OBJET_INTERDIT`. Un code absent des versions du dossier :
-  `404 EXIGENCE_INTROUVABLE`. Brouillon seul (`409 DOSSIER_FINANCEMENT_NON_MODIFIABLE`).
+  `404 EXIGENCE_INTROUVABLE`. Brouillon seul (`409 DOSSIER_FINANCEMENT_NON_MODIFIABLE`). *(Auteur et date servis : D-1085-23.)*
 - **D-1085-9 — La demande au client (AC-11).** `GET …/demandes-pieces/message?canal=WHATSAPP|EMAIL` rend le texte prêt :
-  les pièces manquantes ou expirées dont l'action est `DEPOSER` (ce que le client doit remettre ; ce que le cabinet génère
+  *(texte regroupé et demande d'une seule banque : D-1085-21, D-1085-24)* les pièces manquantes ou expirées dont l'action est `DEPOSER` (ce que le client doit remettre ; ce que le cabinet génère
   ou importe n'y est pas), d'abord celles que **toutes** les banques attendent (une seule fois), puis banque par banque ;
   l'e-mail porte un objet. `POST …/demandes-pieces` `{ canal }` l'enregistre (canal, date, auteur, pièces, texte ; 201) ;
   rien à demander ⇒ `422 AUCUNE_PIECE_A_DEMANDER`. Les demandes se relisent dans `GET …/exigences` (`demandes`, la plus
@@ -209,6 +209,44 @@ taux indicatif 12 %, assurance 0,30 %, marge brute 25 %) : ceux d'AP-50.
   - mutations : 53/53 tuées (51 de la passe, dont une survivante tuée par un test ajouté, plus l’étiquette de D-1085-17) ;
   - **pile grp-c avec bilan et VRAI document-service (95a9466)** : 26/26 contrôles OK (statuts lus chez D avec le jeton du membre, dépôts rangés chez D, CNSS expirée puis remplacée, octets relus à l’identique, lettre signée par banque, PRET refusé par banque ; 0 jeton dans les journaux) ; une première passe a relevé le « : » refusé par D (D-1085-17).
 - **Verrou** : 22:15 → 22:27 (Node 24, passe 1), 22:30 → 22:41 (passe 2 et pile), 23:03 → 23:06 (pile), 23:11 → 23:19 (passe finale) ; B et D sont passés entre les passes ; rendu par `trap`, aucun conteneur `grp-c`.
+
+## Correctif du 2026-12-23 (trouvé en codant FE-153) — les pièces, banque par banque
+
+Codé dans `prospera-bilan-service`, branche `c-financement-fe153`, empilée sur `c-financement-fe152` (contrat annoncé dans
+« ⚠ Contrats » du journal de C). Aucun critère de l'épic ne change ; D-1085-7, D-1085-8, D-1085-9 sont amendées.
+
+- **D-1085-18 — La cible d'un dépôt est servie** : `depot { cible, cibleId } | null`, par exigence et par banque. Avant, l'écran
+  devait savoir seul quelles pièces se déposent et sous quel identifiant (`CODE`, `CODE:<banqueId>`,
+  `PLAN_TRESORERIE_MENSUEL`, un pro forma). `null` : la pièce ne se dépose pas (exercice, dettes, prévisionnel, document
+  rédigé), il n'y a rien à fournir, ou la cible diffère d'une banque à l'autre (au niveau de l'exigence). Elle ne dépend ni du statut
+  ni de l'état du dossier.
+- **D-1085-19 — Une pièce à durée de validité exige sa date** (remplace « Absent : la date du dépôt » de D-1085-7, une décision
+  par défaut). Une attestation vieille d'un an, déposée sans date, passait `FOURNIE` pour trois mois. Le dépôt sans
+  `dateDocument` ⇒ `422 DATE_DOCUMENT_REQUISE` (`details.code`, `details.validiteMois`), dès qu'une version des banques du dossier donne
+  une validité à cette pièce ; rien n'est rangé.
+  - Les pièces **déjà déposées sans date** ne sont ni supprimées ni datées d'office : `dateAVerifier: true`, jamais `FOURNIE`.
+    AC-7 fixe les statuts : aucun statut neuf, elles sont `MANQUANTE`, action `DEPOSER`, avec leur source et leur aperçu. Bloquantes,
+    elles empêchent `PRET` (`details` porte `dateAVerifier`). Le client ne les reçoit pas dans la demande : la pièce est là, c'est au
+    cabinet d'en lire la date.
+  - **Un dossier déjà `PRET` ou remis** ne se modifie plus : le contenu de son dossier pour la banque garde ces pièces comme il les
+    avait jugées, sinon la mise à jour du service rendrait caducs des visas sans geste possible. Figer une **nouvelle** version est
+    refusé tant que la date manque : le dossier revient d'abord en brouillon.
+- **D-1085-20 — Plusieurs fichiers pour les relevés bancaires et les contrats clients** (D-1104-33) : déposer les mois manquants effaçait
+  les relevés déjà là. `plusieursFichiers: true` ; `fichiers[]` liste les fichiers en vigueur de chaque exigence, le plus récent d'abord.
+  Pour une pièce à validité, le fichier en défaut (sans date, puis expiré) décide du statut. Le dossier pour la banque
+  écrit une ligne par fichier.
+- **D-1085-21 — Le message au client écrit chaque pièce une seule fois**, sous l'ensemble des banques qui l'attendent (« Pour BOA Togo et
+  Ecobank Togo : »). Avant, une pièce attendue par deux banques sur trois était écrite deux fois. AC-11 tient : les pièces communes une
+  fois, le reste par banques. La réponse gagne `pieces`, la liste plate.
+- **D-1085-22 — Un document généré se nomme par son titre**, jamais par son code (`NOTE_PRESENTATION`), dans `source.nom` et dans les pièces
+  jointes du dossier pour la banque. L'empreinte des versions figées ne change pas.
+- **D-1085-23 — Qui et quand** : `motif` porte `par` et `le` pour un sans objet du cabinet ; `source.date`, qui mélangeait deux dates,
+  devient `dateDocument` et `dateDepot` ; le document rendu porte `dateDocument`.
+- **D-1085-24 — Une seule banque** : `banqueId` facultatif sur la lecture du message et sur la demande enregistrée
+  (`404 BANQUE_INTROUVABLE`) ; la demande garde la banque visée.
+- **AC-15** : un extrait RCCM déposé sans date est refusé ; un extrait déjà là sans date n'est jamais `FOURNIE` et bloque `PRET`.
+- **AC-16** : trois relevés déposés l'un après l'autre restent tous les trois ; en remplacer ou en retirer un ne touche pas les deux autres.
+- **AC-17** : sur trois banques, aucune pièce n'est écrite deux fois dans le message ; la demande d'une banque ne porte que ses pièces.
 
 ## Hors périmètre
 

@@ -1142,6 +1142,16 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-23, STORY-1085 et STORY-1104, correctif demandé par FE-153 — `bilan-service` (module `financement`), annoncé AVANT le code** (après celui de FE-152).
+  **Changements cassants** : `POST …/documents` d'une pièce à durée de validité sans `dateDocument` → `422 DATE_DOCUMENT_REQUISE` (avant : la date du dépôt) ;
+  une telle pièce déjà déposée sans date → `dateAVerifier: true`, jamais `FOURNIE` ; `source.date` de `GET …/exigences` → `dateDocument` et `dateDepot`.
+  Aucun écran livré ne lit cette route. **Plusieurs fichiers** pour `RELEVES_BANCAIRES` et `CONTRATS_CLIENTS` : un dépôt ajoute, `remplace` (champ facultatif)
+  vise un fichier. **Écriture neuve** : `DELETE …/documents/{documentId}` (`preparer`), ces deux pièces seulement ; statut de document neuf `RETIRE`.
+  **Ajouté** : `depot`, `plusieursFichiers`, `fichiers`, auteur et date du sans objet, titre du document généré, `dateDocument` du document ;
+  `banqueId` facultatif et `pieces` pour la demande au client, dont le texte écrit chaque pièce une fois.
+  **Au démarrage** : un index de `documents_financement` est remplacé. **Manifeste inchangé** (aucune lecture ni droit de plus).
+  **→ FE-153 (portée par C)** : lire `dateAVerifier` avant `statut`. Fiches : `stories/STORY-1085.md` (D-1085-18 → 24), `stories/STORY-1104.md` (D-1104-33, 34).
+
 - **2026-12-23, STORY-1104 et STORY-1105, correctif demandé par FE-152 — `bilan-service` (module `financement`), annoncé AVANT le code.**
   **Lecture neuve** : `GET /api/v1/dossiers/{dossierId}/financements/{financementId}/banques/connues` (`consulter`) → `{ version, banques: [{ code, nom, pays }] }`,
   sans la banque générique. **Changement cassant** : `PUT …/banques` exige `revision` (rendue par `GET` et `PUT …/banques`) ; absente → 400, autre
