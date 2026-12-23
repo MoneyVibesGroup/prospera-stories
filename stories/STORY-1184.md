@@ -75,8 +75,8 @@ Partie 2 — sur la suite de 1089 de C (cabinet #10, `dev` `a66b7a9`) ; D-1184-1
   mission (HT, TTC par périodicité), jamais ressaisi ; une seule mission vivante par prospect (409 `MISSION_EN_COURS`).
   Sans personne à contacter, « Qui signera la lettre ? » est demandé d'abord.
 - **AC-9** — **La prochaine action d'une proposition se déduit de la mission** (FE-175 écart 5) : lettre prête →
-  « Envoyer la lettre à … » ; envoyée → « Relancer … : le lien est valable jusqu'au … » trois jours après l'envoi ; lien
-  expiré, annulé ou bloqué → « Envoyer un nouveau lien » ; signée → « … a signé la lettre : ouvrir son dossier client ».
+  « Créer le lien pour … » ; envoyée → « Relancer … : le lien est valable jusqu'au … » trois jours après l'envoi ; lien
+  expiré, annulé ou bloqué → « Créer un nouveau lien » ; signée → « … a signé la lettre : ouvrir son dossier client ».
   Seule la date de la dernière relance se stocke. L'envoi de la lettre reste à l'associé (`missions:mission:envoyer`).
 - **AC-10** — **Perdu** annule le lien actif ; une lettre signée ne se « perd » plus (409).
 - **AC-11** — **« Gagné »** : la lettre signée lue chez `MissionsService` remplace le port de la partie 1 ; après la
@@ -181,12 +181,12 @@ Partie 2 — sur la suite de 1089 de C (cabinet #10, `dev` `a66b7a9`) ; D-1184-1
   `prix = { uneFois, parMois, parTrimestre, parAn : { ht, ttc } | null, auVolume }` (forfaits une fois ; abonnements par
   leur périodicité, sans elle par mois comme la lettre ; le volume se facture au réel) ; `honoraires` = la phrase de C.
 - **D-1184-17** — **La prochaine action d'une proposition se déduit de sa mission** (FE-175 écart 5) et n'est pas
-  stockée : brouillon → « Envoyer la lettre à <signataire> » (jour de la composition) ; envoyée, lien actif → « Relancer
+  stockée : brouillon → « Créer le lien pour <signataire> » (jour de la composition) ; envoyée, lien actif → « Relancer
   <signataire> : le lien est valable jusqu'au JJ/MM/AAAA » ; envoyée sans lien → « Relancer <signataire> pour la lettre
   signée » (les deux : trois jours après le plus tardif de l'envoi, du dernier lien et de la dernière relance) ; lien
-  expiré → « Le lien de <signataire> a expiré : envoyer un nouveau lien » (jour de l'échéance ; phrase de la maquette,
-  22/12, D-175-14) ; annulé → « Le lien de <signataire> a été annulé : envoyer un nouveau lien » (jour de
-  l'annulation ; même décision) ; bloqué (trois codes faux) → « Le lien de <signataire> est bloqué : envoyer un nouveau
+  expiré → « Le lien de <signataire> a expiré : créer un nouveau lien » (jour de l'échéance ; mots des boutons,
+  23/12, D-175-15) ; annulé → « Le lien de <signataire> a été annulé : créer un nouveau lien » (jour de
+  l'annulation ; même décision) ; bloqué (trois codes faux) → « Le lien de <signataire> est bloqué : créer un nouveau
   lien » (**aujourd'hui** : la mission ne donne pas la date du blocage, et la maquette dit « aujourd'hui ») ; signée →
   « <signataire> a signé la lettre : ouvrir son dossier client » (jour de la signature). Elle entre aux actions du jour
   comme les autres. La relance d'une proposition ne garde que sa date (`derniereRelanceLe`, `relances` + 1). **Le lien**

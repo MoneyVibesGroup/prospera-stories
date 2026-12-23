@@ -46258,13 +46258,13 @@
       if (p.etape !== 'PROPOSITION') return null;
       mi = missionMis(p); if (!mi) return null;
       c = mi.courante; le = lienEtat(mi); sg = c.signataire;
-      if (c.etat === 'BROUILLON') return { txt: 'Envoyer la lettre à ' + sg.nom, date: AUJ, kind: 'envoyer', mid: mi.id, main: { act: 'envoyer', lib: 'Envoyer la lettre à ' + sg.nom, admin: true }, alts: [{ act: 'mis', mis: 'm-lettre', lib: 'Voir la lettre' }, { act: 'mis', mis: 'm-modif', lib: 'Changer les prestations' }] };
+      if (c.etat === 'BROUILLON') return { txt: 'Créer le lien pour ' + sg.nom, date: AUJ, kind: 'envoyer', mid: mi.id, main: { act: 'envoyer', lib: 'Créer le lien pour ' + sg.nom, admin: true }, alts: [{ act: 'mis', mis: 'm-lettre', lib: 'Voir la lettre' }, { act: 'mis', mis: 'm-modif', lib: 'Changer les prestations' }] };
       if (c.etat === 'SIGNEE') return { txt: sg.nom + ' a signé la lettre : ouvrir son dossier client', date: String(c.signeLe).slice(0, 10), kind: 'dossier', mid: mi.id, main: { act: 'dossier', lib: 'Ouvrir son dossier', admin: true }, alts: [{ act: 'mis', mis: 'm-lettre', lib: 'Voir la lettre signée' }] };
       if (le === 'ACTIF') {
         var fin = plusJours(c.envoyeLe, 7), rel = plusJours(p.relanceLe || c.envoyeLe, 3);
         return { txt: 'Relancer ' + sg.nom + ' : le lien est valable jusqu’au ' + jjmmaa(fin), date: rel, kind: 'relancer', mid: mi.id, main: { act: 'relance', lib: 'Relance faite' }, alts: [{ act: 'mis', mis: 'm-scan', lib: 'Déposer la lettre signée', admin: true }, { act: 'mis', mis: 'm-lettre', lib: 'Voir la lettre' }] };
       }
-      return { txt: 'Le lien de ' + sg.nom + (le === 'BLOQUE' ? ' est bloqué' : le === 'ANNULE' ? ' a été annulé' : ' a expiré') + ' : envoyer un nouveau lien', date: AUJ, kind: 'envoyer', mid: mi.id, main: { act: 'envoyer', lib: 'Envoyer un nouveau lien', admin: true }, alts: [{ act: 'mis', mis: 'm-scan', lib: 'Déposer la lettre signée', admin: true }] };
+      return { txt: 'Le lien de ' + sg.nom + (le === 'BLOQUE' ? ' est bloqué' : le === 'ANNULE' ? ' a été annulé' : ' a expiré') + ' : créer un nouveau lien', date: AUJ, kind: 'envoyer', mid: mi.id, main: { act: 'envoyer', lib: 'Créer un nouveau lien', admin: true }, alts: [{ act: 'mis', mis: 'm-scan', lib: 'Déposer la lettre signée', admin: true }] };
     }
     function enRetardOuJour(p) { var a = action(p); return !!a && a.date <= AUJ; }
     function dues() { return visibles().filter(enRetardOuJour).sort(function (a, b) { var x = action(a).date, y = action(b).date; return x < y ? -1 : x > y ? 1 : (a.nom < b.nom ? -1 : 1); }); }
