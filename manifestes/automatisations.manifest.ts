@@ -23,12 +23,14 @@
 //   `ia.proposition.decidee@1` (AD-41, arbitrage du PO du 23/12, point 12) et apprend un refus par
 //   `ia.proposition.decision.refusee@1` ; capacité `cabinet/arbitrage@1` ; les droits du mandat, de l'interrupteur et de
 //   l'autorité (STORY-1281, codes d'`auth-service`, STORY-1310).
+// Amendé le 2026-12-23 (STORY-1281) : 1.2.0. Publie `automatisations.mandat.suspendu@1` : l'associé dont le plafond a été
+//   abaissé apprend que ses mandats sont suspendus.
 // - Écart de l'annexe A.3 : elle écrit `automatisations.execution.demandee@1` ; la spine (AD-32, AD-45) retient
 //   `ia.execution.demandee@1`, déposé par le contrat public d'`ia`, que `assistant` consomme. La spine gagne.
 
 export const MANIFESTE_AUTOMATISATIONS = {
   code: 'automatisations',
-  version: '1.1.0',
+  version: '1.2.0',
 
   depends: [
     {
@@ -61,6 +63,7 @@ export const MANIFESTE_AUTOMATISATIONS = {
   publie: [
     'automatisations.regle.changed@1', // état absolu d'une règle : déclencheur, conditions, action, mode
     'ia.execution.demandee@1', // AD-45 : demande d'exécution déposée par le contrat public d'`ia` ; `automatisations` ne publie JAMAIS `assistant.action.demandee`
+    'automatisations.mandat.suspendu@1', // STORY-1281 : mandats suspendus par l'abaissement d'un plafond ; `prospera-notification-service` prévient l'associé
     'ia.proposition.decidee@1', // AD-41 : la décision humaine d'un élément de la file d'arbitrage (STORY-1282) ; `ia` seul écrit le statut
     'instance.journal@1', // [proposition, C13/journal d'instance] export, effacement, journal des déclenchements
   ],

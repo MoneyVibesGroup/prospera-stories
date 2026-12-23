@@ -21,7 +21,8 @@ l'élément sur sa proposition. S'y ajoutent des défauts trouvés à la relectu
 3. **AC-3** — Une décision refusée publie `ia.proposition.decision.refusee@1`, écrit dans la transaction de l'entrée du
    registre. La même décision relivrée ne refait ni entrée ni fait.
 4. **AC-4** — L'entrée interne accepte une expiration, future et à 30 jours au plus ; hors borne, la demande est refusée.
-5. **AC-5** — `LOT_HORS_BORNES` (`422`) et `DROITS_INDISPONIBLES` (`503`, demande de STORY-1281) sont dans la table des codes.
+5. **AC-5** — `LOT_HORS_BORNES` (`422`) et `DROITS_INDISPONIBLES` (`503`, demande de STORY-1281) sont dans la table des codes ; `PERSONNE_NON_ASSOCIEE` (`422`) aussi,
+   et le schéma de `automatisations.mandat.suspendu@1` est au contrat (STORY-1281 ; le code qui l'écrit est à D).
 6. **AC-6** — L'image et le texte d'une pièce lue ne sont gardés nulle part : le contexte brut n'en a que l'empreinte et la taille.
 7. **AC-7** — Le délai du port suit celui du modèle de vision pour une lecture d'image, sans relever celui des autres capacités.
 8. **AC-8** — Une affectation reçue sans responsable ni contributeurs se complète à version égale ; elle ne se vide jamais ainsi.
