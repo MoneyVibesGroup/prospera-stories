@@ -137,7 +137,7 @@ La PR de code est en base `dev`, `code`, **non fusionnée** : inerte tant que le
 
 ## Intégration par le poste 1 (2026-12-22)
 
-- **PR** : ia-service #⟨PR⟩ (dev `⟨SHA⟩`), qui remplace #25 du poste 2 (rebasée sur `dev`, commit d'origine gardé, #25 fermée) ;
+- **PR** : ia-service #43 (dev `⟨SHA⟩`), qui remplace #25 du poste 2 (rebasée sur `dev`, commit d'origine gardé, #25 fermée) ;
   plateforme #69 (dev `3fd3a2c`, étiquette `contrats-ia-v11`, rebasée sur la v10 de la demande « at »), annoncée avant la fusion (stories #1700) ;
   plateforme #70 (dev `5f99e06`, étiquette `contrats-ia-v12`, pack 2026.7 : la ligne passe `EN_SERVICE` après la clause C11 de `missions` 0.11.0, stories #1701 de C),
   annoncée avant la fusion (stories #1702) ; catalogue #156 (dev `9a78748`, recopie de `missions` 0.11.0 depuis `222ae7a`, `missions` seul).
@@ -166,5 +166,11 @@ La PR de code est en base `dev`, `code`, **non fusionnée** : inerte tant que le
   article non résolu est écarté et dit, jamais cité, et le crochet jette un texte de modèle qui en cite un ; une phrase sans source est marquée
   `NON_SOURCEE` avec sa mention. Point 4 (422 `CHIFFRE_NON_SOURCE` sans gabarit) : sans objet ici, la capacité a un gabarit (repli).
 - **Preuves** : ⟨PREUVES⟩
+- **D-1272-18** (intégration, arbitrage du PO du 22/12, point 11) — **La preuve sur un vrai modèle de langage se fait avec un modèle
+  plus petit mais réel** (décision de l'utilisateur du 17/12) : `qwen2.5:3b`. Sa licence est non commerciale (D-1269-2) : il ne sert
+  qu'en développement, jamais sur une instance. La preuve est **mécanique** : la demande part, la réponse
+  revient, le crochet `verifier` la juge, le gabarit reprend la main au moindre doute, la provenance dit quel modèle a écrit. Ce
+  n'est **pas une mesure de qualité** : un modèle de cette taille invente des citations. La qualité se mesurera sur le modèle retenu
+  pour les instances.
 - **Vrai modèle de langage** (`qwen2.5:3b`, mécanique seulement, D-1272-18) : ⟨MODELE⟩
 - **Demandes** : → C (clause C11 de `missions`) servie le 22/12 (#1701) ; → A (FE-190 : `motifRepli` peut valoir `SANTE_IMPLICITE`, afficher `mention`).
