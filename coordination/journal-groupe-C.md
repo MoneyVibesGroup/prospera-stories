@@ -168,6 +168,7 @@
   IMF proportionnel) ; zone non renseignée visible) ; `gate-1284` 31/31. **→ B** : catalogue (demande ci-dessous).
 - **STORY-1239 (lot 9 n° 17, 4 pts, P8, R6) — DONE le 19/12** : NAEMA facultatif, indicateurs gardés sans affichage,
   codés par le poste 2, **intégrés par le poste 1** : balance #215 → `dev` `5aa06f1`, bilan #227 → `dev` `8b34b8d`.
+  **Corrigé le 23/12** : le classement lit le code du **dossier**, pas celui du profil (« ⚠ Contrats », 23/12).
   balance : `gate-1239` 14/14 (profil complet sans NAEMA, code gardé, vidé, plus réclamé), e2e 2 661/2 661. bilan :
   repères MongoDB réels 30/30 (cinq gardes simultanées → une ligne ; NAEMA saisi → ligne remplacée et classée), e2e
   4 113/4 113, `docker compose up`, `gate-1239` 13/13 (index unique posé, métadonnées seules, isolation). `openapi.json`
@@ -1141,6 +1142,23 @@ seulement.
   PR empilée sur `MNV-1240` (D-1285-11).
 
 ## ⚠ Contrats
+
+- **2026-12-23, `balance-service` — trois corrections, PR ouvertes, pas fusionnées** (balance #222, #223, #224).
+  1. **Régime proposé (#222)** : `GET …/profil-societe/regime` prend le paquet de l'année de clôture de l'exercice, plus celui
+     de 2026 pour tous. `proposition.paquetFiscal` nomme l'année et l'empreinte. Année sans paquet : `200`, `proposition: null`
+     et `propositionAbsente { code, message, exerciceDemande }` ; le régime en vigueur et l'historique restent lisibles.
+     `balance.etat.document.change` : `depotLiasse.motif` peut aussi valoir `PAQUET_FISCAL_NON_PUBLIE` ou
+     `REGIME_DEROGATOIRE_NON_PACKAGE` (texte libre au contrat, `schemaVersion` inchangé). Les messages servis ne citent plus de
+     code interne. **→ A** : `get-proposition-regime.ts` appelle la route sans `debut` ni `fin`, elle répond donc toujours `400`.
+  2. **Code NAEMA (#223)** : le `codeNaema` du profil est celui du dossier, même vide. Envoyé à la création, au `PATCH` ou par
+     l'OCR, il est accepté, pas enregistré, et signalé dans `avertissements` (`CODE_NAEMA_NON_ENREGISTRE`). Un code resté au
+     profil quand le dossier n'en a pas est cité (`CODE_NAEMA_ABSENT_DU_DOSSIER`) et gardé en base ; `npm run inventaire:naema`
+     les compte et les liste. **→ A** : retirer le champ du formulaire du profil, il se saisit au dossier.
+  3. **Zone d'implantation (#224, attend la PR de B)** : `dossier.axes.decides` lit `zoneImplantation`, facultative,
+     `schemaVersion` inchangé. Absente : zone I par défaut et `ZONE_IMPLANTATION_NON_RENSEIGNEE`, comme avant. Inconnue du
+     paquet : `409 ZONE_IMPLANTATION_INCONNUE` (`details.zone`, `details.zonesPubliees`). `GET …/fiscal/regime-derogatoire`
+     rend aussi `zoneImplantation` et `avertissementsRegimeDerogatoire`, et prend `zoneImplantation` pour l'aperçu.
+     **→ B** : #224 se déploie avant votre première émission ; une décision lue avant elle perdrait sa zone.
 
 - **2026-12-23, STORY-1311 — la table des transitions `2026.3` (`prospera-sinistres-service`, annoncé avant le code).** Tout
   nouveau dossier s'ouvre sous `2026.3` ; `2026.1` et `2026.2` restent, inchangées, pour les dossiers déjà ouverts. Ligne

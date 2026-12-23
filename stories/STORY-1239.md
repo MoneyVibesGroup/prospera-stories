@@ -33,8 +33,10 @@ secteur (l'écran « par rapport au secteur » viendra après ≈ 300 dossiers c
 ## Décisions retenues par défaut (contestables)
 
 - **D-1239-1 — balance-service : `codeNaema` quitte la complétude.** Il sort de `CHAMPS_OPTIONNELS_DSF` : un profil sans
-  NAEMA est `complet`, n'a aucun champ manquant à ce titre, et ne reçoit aucun avertissement. Le champ reste saisissable,
-  gardé, vidable ; rien d'autre ne change (aucune route, aucun DTO, aucun fait renommé). Un test de non-régression prouve
+  NAEMA est `complet`, n'a aucun champ manquant à ce titre, et ne reçoit aucun avertissement. **Corrigé le 23/12** (le code
+  du dossier est la seule source, arbitrage du 22/12) : le code se saisit au **dossier** (`dossier-service`), et c'est lui que
+  `bilan-service` emploie pour classer (`codeNaemaDuDossierCourant`, `analyse.service.ts`) ; le profil le montre et ne
+  l'enregistre plus. À la livraison du 19/12, le champ du profil était encore saisissable, gardé, vidable ; rien d'autre ne change (aucune route, aucun DTO, aucun fait renommé). Un test de non-régression prouve
   que création, mise à jour, complétude et lecture passent sans code.
 - **D-1239-2 — bilan-service : le calcul a lieu quand le service tient les soldes d'une balance validée.** Il n'y a pas
   d'autre moment : le fait de validation ne porte pas les lignes, et le service n'a pas de jeton pour les redemander à
@@ -94,7 +96,8 @@ rapport au secteur » ; le rattrapage du passé ; la nomenclature NAEMA publiée
 ## Demandes
 
 - **→ A (FE-183)** : la route `GET …/bilan/indicateurs-gardes` rend le « combien / quel exercice / quelle balance » ; le
-  code NAEMA se lit et s'écrit par le profil de la société, comme avant ; sans code, la complétude ne dit plus rien.
+  code NAEMA s'écrit au **dossier**, et le profil de la société rend celui du dossier (corrigé le 23/12) ; sans code, la
+  complétude ne dit plus rien.
 - **→ B (1255)** : la lecture de l'état de l'accord et la règle de sortie sont à vous ; les indicateurs gardés sont au
   `bilan-service`, par dossier, **sans** route de valeur : à ouvrir par 1255, derrière le consentement.
 
@@ -120,8 +123,8 @@ rejouée : plus de 5 minutes par suite sous charge) ; régénération d'`openapi
 
 **Écarts.** Le fait de validation ne porte pas les lignes : une balance validée **sans jeu d'états** ne garde rien (Q-PO-1239-1) ; pas de
 rattrapage du passé (Q-PO-1239-2) ; la règle de sortie au retrait de l'accord est celle de 1255 (Q-PO-1239-3). **→ A** : FE-183 lit
-`GET …/bilan/indicateurs-gardes` pour le « combien / quel exercice / quelle balance » ; le code NAEMA se lit et s'écrit par le profil, sa
-complétude ne le réclame plus.
+`GET …/bilan/indicateurs-gardes` pour le « combien / quel exercice / quelle balance » ; le code NAEMA s'écrit au dossier et le profil rend
+celui du dossier (corrigé le 23/12) ; la complétude ne le réclame plus.
 
 ## Intégration (poste 1) — 2026-12-19
 
