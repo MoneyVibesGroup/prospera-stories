@@ -4,7 +4,7 @@ Status: done — intégrée le 2026-12-21 (fiche écrite le 2026-12-19 **avant l
 `REGLES-DES-GROUPES.md` §1.11 ; intégrée par le poste 1 : balance-service #219 → `dev` `836a23c`, bilan-service #237 → `dev`
 `9fc92a3`). Deux défauts corrigés à l'intégration, dont un de **STORY-1237 déjà sur `dev`** (les saisies d'un projet perdues par
 `PUT …/complements`, voir « Livraison (poste 1) »). **Q-PO-1263-7 tranchée par Fable le 21/12 : CHANGÉE** ; correctif
-bilan-service en cours (section « Correctif Q-PO-1263-7 »).
+fusionné le 23/12 : bilan-service #238 → `dev` `c98dddc` (section « Correctif Q-PO-1263-7 »).
 
 **Épic :** EPIC-284 (`epics-sycebnl-2026-12-09.md`). **Points :** 5. **Lot :** 10 (plan §5.3, n° 36). **Dépôts :**
 `balance-service` (dossier local `balance-service`) et `bilan-service` (module `ebnl`, D-L9-4). **Dépend de :** STORY-1232
@@ -265,4 +265,12 @@ de `MNV-1264`, vérifiée dans l'historique de la branche) sur `dev` `986bc70`.
 ## Correctif Q-PO-1263-7 (poste 1, 21/12/2026)
 
 Verdict de Fable appliqué par un correctif de `bilan-service` (module `ebnl` : `par-bailleur.ts`, règles du bailleur), branche
-depuis `dev` `9fc92a3`. `balance-service` : rien (la décomposition ne change pas). Preuves : à venir.
+depuis `dev` `9fc92a3`. `balance-service` : rien (la décomposition ne change pas).
+
+**Fusionné le 23/12/2026** : bilan-service #238 → `dev` `c98dddc`, sans CI GitHub (preuves locales sur `d84f1fc`) :
+
+- lint, tsc et build à 0 ; unitaires 459 suites sur 460, `rendu-excel` (délai de 5 s dépassé sous charge) verte seule, 8/8 ;
+  e2e 54 suites, 4 181 tests ; vrai MongoDB 9 suites, 46/46 ; client Kafka natif (image Linux) 8 suites, 69/69 ;
+- tests neufs rouges sur l'ancien code (3), verts après ;
+- pile réelle, `gate-1263` **31/31** : POST `00` et PATCH `0000` → 422 `SUFFIXE_FORME` ; `521100` non affecté mais pas nommé,
+  `521199` nommé ; bailleurs + non affecté = combiné sur 37 lignes.
