@@ -61,8 +61,8 @@ membre part vers cette même boîte. Le compte visé est celui d'un associé : t
    l'ouverture** : oui, le geste ne se fait pas sans la procédure écrite.
 8. **Validation par un second opérateur** (défaut : non) — **[T]** CONFIRME. Raison : la plateforme compte un ou deux
    `PLATFORM_ADMIN` ; exiger deux personnes fermerait l'issue aux cabinets d'un seul associé. Compensé par le code de
-   l'opérateur à chaque geste, le journal d'administration et les points 7 et 10. Ajout, lot 11, non bloquant : un
-   e-mail aux autres `PLATFORM_ADMIN` à chaque `MEMBER_SECOND_FACTOR_RESET`. À rouvrir dès trois opérateurs.
+   l'opérateur à chaque geste, le journal d'administration et les points 7 et 10. Ajout, d'abord prévu au
+   lot 11, **avancé à #83 le 23/12 (avant sa fusion)** : un e-mail aux autres `PLATFORM_ADMIN` à chaque `MEMBER_SECOND_FACTOR_RESET`. À rouvrir dès trois opérateurs.
 9. **Ouvrir le geste à `PLATFORM_SUPPORT`** (défaut : non) — **[T]** CONFIRME (D-fe166-1). Raison : le rôle ne porte que
    `org:read`, et sa dette (pièces d'identité visibles, STORY-105) n'est pas levée ; le geste le plus sensible de la
    console ne va pas au rôle le moins contrôlé.
@@ -79,6 +79,10 @@ membre part vers cette même boîte. Le compte visé est celui d'un associé : t
       l'acceptation d'une invitation ne le posent pas). Ce qui compte est la **dernière activité** : la plus récente entre
       `lastLoginAt` et le dernier usage de l'une des sessions du compte, fermée ou expirée comprise. Elle se nomme
       `derniereActiviteAt`, et remplace `lastLoginAt` dans tout ce point : refus, réponse, trace. `lastLoginAt` ne change pas.
+      **Corrigé à la source le 23/12** (une session est purgée 7 jours après son dernier usage, et la preuve partait avec
+      elle) : `derniereActiviteAt` est gardée sur l'**appartenance**, donc par membre et par organisation, posée à
+      l'ouverture d'une session et au rafraîchissement (une fois par jour au plus). La règle ci-dessus ne sert plus qu'à
+      la reprise des appartenances d'avant.
     - **S'il en reste un** : `409 UN_ASSOCIE_PEUT_AGIR`, détail `associes[] { userId, nom, lastLoginAt }`. La console
       affiche leurs noms et « Ce cabinet a un associé qui peut le faire. Le support n'agit que si chacun d'eux vous a
       dit lui-même qu'il est bloqué. »
@@ -141,7 +145,7 @@ membre part vers cette même boîte. Le compte visé est celui d'un associé : t
 | 10 | `prospera-auth-service` (#83) | « peut agir » = autre `TENANT_ADMIN` connecté depuis moins de 30 jours ; `409 UN_ASSOCIE_PEUT_AGIR` (détail `associes[]`) ; issue `associesEmpeches[]` (une preuve par associé, `422 ASSOCIES_EMPECHES_INCOMPLETS`, une fois par 30 jours : `409 DEROGATION_DEJA_UTILISEE`) ; trace `derogation`, `associesEmpeches`, `associesIgnores` ; tests, cliché, contrat | oui |
 | 10 | notification (D), console (D) | e-mail aux associés cités ou ignorés ; noms des associés et saisie d'une preuve par associé | oui |
 | 7 | docs (B), console (D) | procédure du support ; phrase d'aide sous « précision » | oui (procédure) |
-| 8 | `prospera-auth-service`, notification (D) | e-mail aux autres opérateurs | non (lot 11) |
+| 8 | `prospera-auth-service`, notification (D) | e-mail aux autres opérateurs (`second-facteur-reinitialise-support-operateur`) | oui (avancé du lot 11, #83) |
 | 12 | `prospera-ia-service` (module `automatisations`, balayage) | route de décision unique, droit `automatisations:arbitrage:decider`, bornes 25 / 100, effet au `statut.change`, exception exacte de `route-ecriture-statut` et son test ; AD-41, D-1282-7, -10, -11, Q-1282-5 corrigés | oui (avant FE-192) |
 | 2 | docs | écart écrit dans AD-13 | non |
 

@@ -36,7 +36,8 @@ cabinet, pas par cette fiche.
 2. Dans « précision », écrire **les preuves vues** : « rappel au numéro du dossier, CNI vue en visio ». **Jamais un numéro de
    pièce** ni un secret : le cabinet lit ces mots dans sa piste.
 3. Donner le code de sa propre application (un code neuf à chaque envoi).
-4. Lire la réponse. Si l'e-mail au membre ou aux associés n'est pas parti, les appeler aux numéros du dossier.
+4. Lire la réponse. Si l'e-mail au membre ou aux associés n'est pas parti, les appeler aux numéros du dossier. Si celui aux
+   autres opérateurs n'est pas parti, les prévenir soi-même.
 
 Le membre se reconnecte avec son mot de passe, puis active une nouvelle double authentification.
 
@@ -60,7 +61,7 @@ personne. Deux textes identiques sont refusés.
 
 La piste du cabinet et le journal d'administration gardent l'opérateur, la date, le motif, la précision, la dérogation, la
 preuve écrite pour chaque associé et les associés ignorés avec leur dernière activité. Le membre reçoit un e-mail, ainsi que
-chaque associé cité ou ignoré. **Un associé qui rappelle parce qu'il n'était pas bloqué est une alerte** (consigne ajoutée par B) : fermer le compte
+chaque associé cité ou ignoré, et chaque autre opérateur `PLATFORM_ADMIN`. **Un associé qui rappelle parce qu'il n'était pas bloqué est une alerte** (consigne ajoutée par B) : fermer le compte
 réinitialisé (suspension) avant de chercher à comprendre.
 
 ## Un opérateur de la plateforme a perdu le sien
