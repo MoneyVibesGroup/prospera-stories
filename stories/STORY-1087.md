@@ -69,8 +69,9 @@ autre dossier du cabinet), 409 `DOSSIER_ARCHIVE`, 422 `NATURE_INCONNUE`.
   non plus par `roleExerce` : `ged:fonds:gerer`, `ged:lot:numeriser`, `ged:piece:indexer`, `ged:versement:verser`,
   `ged:piece:consulter`, `ged:sensible:consulter`. Refus : 403 `DROIT_INSUFFISANT` (`details.droit`).
 - **Portée** : le `TENANT_ADMIN` et l'archiviste (`ged:fonds:gerer`) voient les fonds de tous les dossiers du cabinet ;
-  un collaborateur, ceux de son portefeuille ; hors portée : 404. `CAB_ARCHIVISTE` **ne lit rien d'autre** du dossier
-  (il n'a aucun droit d'un autre module : c'est l'affaire de B).
+  un collaborateur, ceux de son portefeuille ; hors portée : 404. `CAB_ARCHIVISTE` **ne lit du dossier que son nom, son
+  état et ses archives** : il n'a aucun droit d'un autre module, et `dossier-service` lui sert cinq champs par une lecture à
+  part (`GET /archives/dossiers`, arbitrage du PO du 23/12, point 25). La fiche complète lui répond 404.
 
 ### 5. Les pièces déjà déposées (AC-5)
 
