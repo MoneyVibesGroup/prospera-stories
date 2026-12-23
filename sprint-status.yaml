@@ -1006,11 +1006,14 @@ reserved_ranges:
       Kafka, un vrai modèle de vision (seuils sur de vraies pièces), inscription au pack cabinet, clause C11, rebase.
       Fiche : `stories/STORY-1271.md` (D-1271-1 → 12, Q-PO-1271-1 → 5, « Ce que 1207 doit savoir »).
   - range: "STORY-1272"
-    status: "code"
+    status: "done"
     owner: "Groupe B, lot 10 n° 16 (EPIC-251, 8 pts) — rédaction sourcée : lettre de mission, courrier au client, note à l'OTR, relance d'honoraires ; prospera-ia-service"
     source_doc: "prospera-stories/stories/STORY-1272.md"
     reserved_on: "2026-12-19"
     note: >-
+      DONE le 2026-12-22 : intégrée par le poste 1, prospera-ia-service #⟨PR⟩ (dev ⟨SHA⟩, remplace #25), prospera-plateforme #69
+      (contrats-ia-v11 : pack 2026.6, redaction@1 motif SANTE_IMPLICITE) et #70 (contrats-ia-v12 : pack 2026.7, ligne EN_SERVICE,
+      clause C11 de missions 0.11.0), catalogue #156 (missions 0.11.0) ; détail dans la fiche (D-1272-13 → 18).
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11, lot 5 du poste 2, décision de l'utilisateur du 19/12) : prise le 2026-12-19
       par le poste 2, codée sans Docker, rendue en `code` (PR non fusionnée) pour intégration par le groupe B sur
       le poste 1. Aucune session du poste 1 ne la prend. Fiche écrite le 2026-12-19 (`stories/STORY-1272.md`, D-1272-1 → 12,
