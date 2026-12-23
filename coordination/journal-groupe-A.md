@@ -504,6 +504,14 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   4. **Des réponses typées dans l'OpenAPI** (fonds, pièces, boîtes, réceptions, sorties, récolements, restitutions, suivi d'un lot, quota) :
      le front les écrit à la main (AC-5).
   5. **Plus tard** : qui a ouvert le fonds (`ouvertPar`).
+- **→ D (`document-service`) (2026-12-23, FE-151, sans Docker)** — **ouverte**, rien ne bloque l'écran. Contrat relevé sur `dev` `b97c613`.
+  1. **`origine.numero` et `origine.exerciceId`** sur la copie d'une facture (le fait `comptabilite.facture.inscrite` les porte) : l'archiviste
+     n'a pas accès à la comptabilité et ne peut pas savoir de quelle écriture vient la pièce qu'il contrôle.
+  2. **La date et la pièce de la mémoire au moment de la reprise**, gardées sur l'indexation (`choisiLe`, `pieceRef`) : la mémoire change de date
+     à chaque contrôle, la marque relue ne peut donc plus dire « du 14/10, pièce SG-4100 ».
+  3. **Une seule mémoire par émetteur** quand il est connu tantôt par son identifiant fiscal, tantôt par son nom : la clé change, deux
+     classements restent proposés pour le même tiers.
+  4. **Plus tard** : la suggestion en lot (une demande par pièce aujourd'hui), et la lecture des factures qui attendent un fonds.
 - **→ B (`dossier-service`) (2026-12-23, FE-143)** — **ouverte**. L'archiviste (`CAB_ARCHIVISTE`) n'ouvre que la fiche des dossiers dont il est
   contributeur ; les archives des autres clients lui restent fermées. Demande : la lecture de la fiche pour ce rôle, ou la règle écrite
   « l'archiviste est contributeur des dossiers qu'il range ». Recommandé : la lecture de la fiche pour ce rôle.
@@ -1439,14 +1447,14 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - → D (29/11, FE-143, `notification-service`) — ✅ **close : servie par STORY-1166** (cloche et e-mail). Demande d'origine : les rappels par e-mail d'un original sorti et rendu
   en retard ne partent pas (le fait n'est pas consommé) ; à couvrir par STORY-1166 du lot 8 (cloche et e-mail des faits `ged.*`)
   si le fait du retard en fait partie. L'écran dit « bientôt », sans rien promettre. Détail dans `frontend-stories/FE-143.md` (écart 4).
-- → B (29/11, FE-151, `document-service`, mémoire de classement, STORY-1100) — **ouverte ; points 2 et 3 à corriger avant le code**
+- → B (29/11, FE-151, `document-service`, mémoire de classement, STORY-1100) — ✅ **close : les trois points sont servis** (document-service #44 et #45, vérifié le 23/12). Demande d'origine
   (maquette validée le 29/11) : (1) l'indexation ne garde pas l'origine du classement : ajouter un `indexation.source` facultatif
   (`MEMOIRE_FONDS`, `MEMOIRE_CABINET`, `LECTURE`, `SAISIE`) avec le `memoireId` ; (2) ⚠️ **fuite** : une suggestion `MEMOIRE_CABINET`
   et la liste du cabinet rendent `boiteId` et `cote` de la boîte d'un AUTRE client — ne pas les rendre pour l'étage `CABINET` ;
   (3) ⚠️ **fuite** : un bulletin de paie fait retenir le tiers (« Employé n° 1 ») et la liste du fonds, lisible avec
   `ged:piece:consulter`, le rend à tout membre — ne pas retenir le tiers d'une nature sensible, ou filtrer par `ged:sensible:consulter`.
   L'écran masque 2 et 3, mais la donnée part quand même au navigateur. Détail dans `frontend-stories/FE-151.md` (écarts 1 à 3).
-- → C (29/11, FE-151, comptabilité, avec B) — **ouverte, non bloquante** : (1) la copie d'une facture comptabilisée ne porte que
+- → C (29/11, FE-151, comptabilité, avec B) — ✅ **close pour C** : la route par empreinte suffit (vérifié le 23/12) ; le point 2 passe à D. Demande d'origine : (1) la copie d'une facture comptabilisée ne porte que
   `origine.id` et `origine.empreinte`, pas l'exercice : confirmer que `GET /dossiers/{d}/pieces/{empreinte}/ecritures` suffit pour
   « Voir l'écriture », sinon ajouter `exerciceId` à `origine` ; (2) les factures qui attendent l'ouverture d'un fonds
   (`ged_factures_a_ranger`) n'ont pas de route de lecture (porteur B). Détail dans `frontend-stories/FE-151.md` (écart 4).
