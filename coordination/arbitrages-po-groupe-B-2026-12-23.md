@@ -1,6 +1,6 @@
 # Arbitrages du PO, groupe B : quatrième lot (23/12, sous-agent Fable, consigne de l'utilisateur du 16/12)
 
-11 points lus sur `origin/main` (`f498274`) : `stories/STORY-1255.md`, `coordination/journal-groupe-B.md` (lignes 202,
+12 points lus sur `origin/main` (`f498274`) : `stories/STORY-1255.md`, `coordination/journal-groupe-B.md` (lignes 202,
 203, 915, 916, contrats du 22/12), `frontend-stories/FE-183.md` (arbitrages de A, commit `c3868d8`), et le code de
 `_wt-b-auth-fe166` (`aefe90b`, PR auth #83 en brouillon). Aucun dépôt modifié, Docker non lancé.
 
@@ -9,9 +9,9 @@ Trois natures :
 - **[P]** tranché mais PROVISOIRE : un juriste ou un expert-comptable doit confirmer (question en fin de fichier) ;
 - **[U]** réservé à l'utilisateur (dépense, engagement juridique) : non tranché, recommandation seulement.
 
-Bilan : 11 points tranchés (8 [T], 2 [P], 1 mixte [T]/[P] au point 7) ; 9 CONFIRMÉS, dont 5 avec un ajout (2, 3, 6, 8, 11) ; **2 CHANGÉS** (points 7 et 10, FE-166,
-tous deux à faire avant l'ouverture du geste) ; 2 suites [U] nommées (points 3 et 5) ; aucun arbitrage de A pour FE-183
-n'est contredit.
+Bilan : 12 points tranchés (9 [T], 2 [P], 1 mixte [T]/[P] au point 7) ; 9 CONFIRMÉS, dont 5 avec un ajout (2, 3, 6,
+8, 11) ; **3 CHANGÉS** (points 7 et 10, FE-166 ; point 12, STORY-1282, ajouté le 23/12 à la demande de B et D), tous à
+faire avant l'ouverture ; 2 suites [U] nommées (points 3 et 5) ; aucun arbitrage de A pour FE-183 n'est contredit.
 
 ## STORY-1255 (apprentissage des modèles sous accord du client)
 
@@ -103,6 +103,37 @@ membre part vers cette même boîte. Le compte visé est celui d'un associé : t
     ligne, avant qu'un opérateur active la sienne ; et la console lit `secondFacteurRequis` d'abord (demande à D, déjà
     ouverte).
 
+## STORY-1282 (file d'arbitrage des automatisations), commun à B et D
+
+12. **D-1282-11** (« aucune route de décision », correction du 17/12) — **[T]** **CHANGE : une route de décision, une
+    seule, dans le module `automatisations`** (proposition de B, acceptée par D). Origine vérifiée : la correction du
+    17/12 vient de la sous-session du poste 2 (commit `ef339fc`, lecture d'AD-41 et de la règle de CI), pas de
+    l'utilisateur ; le fichier d'arbitrages du 17/12 ne la cite pas. Si l'utilisateur l'a dite ailleurs, le point
+    devient [U] avec la même recommandation. Raison : AD-41 dit que la décision humaine est « prise et gardée par le
+    module consommateur, qui la remet à `ia` » ; pour cette file, le consommateur est `automatisations`, et aucun autre
+    module ne peut la prendre. Une file que personne ne peut décider n'est pas livrable : elle se remplit, expire à
+    30 jours et fausse le signal des 90 %. La règle `route-ecriture-statut` protège l'écriture du statut, que la route
+    ne touche pas. Conditions, toutes dans la PR de la route :
+    - elle n'écrit aucun statut et n'appelle pas `EcrivainDesStatuts` ; elle garde la décision et son auteur, et pose
+      le fait `ia.proposition.decidee@1` dans la même transaction (boîte d'envoi) ; réponse `202`, l'élément reste
+      « décision transmise » ; **l'effet et l'état décidé de l'élément ne viennent qu'au `statut.change`** (D-1282-11 (b)
+      est corrigé en ce sens : une décision refusée par `ia`, expirée ou déjà prise, ne produit rien et se lit) ;
+    - décideur `HUMAIN` seul, identité et nom tirés du jeton, jamais du corps ; droit neuf
+      `automatisations:arbitrage:decider` (D-1282-10 change : un droit de plus, donné au collaborateur, D-192-6) ; la
+      portée du dossier est vérifiée élément par élément, un élément hors portée refuse tout le lot ;
+    - un élément sans proposition (`CAPACITE_NON_DECLAREE`, `INDISPONIBLE`) n'est pas décidable : `409` ; rejeu sans
+      double fait (clé : élément et décision) ; un fait par élément ;
+    - **les bornes sont tenues par cette route**, puisqu'elle est désormais « le module qui prend la décision humaine »
+      (D-1282-11 (c), D-1282-7) : 25 éléments au plus sans motif, motif obligatoire de 26 à 100, `422` au-delà de 100 ;
+      un élément issu d'une proposition de l'assistant se décide seul (D-192-3), lot refusé sinon. `GET arbitrage`
+      continue de les dire ;
+    - exception de `route-ecriture-statut` nommée et exacte (fichier, méthode, chemin), avec le test : toute autre
+      route de ce genre reste une faute, dans `ia` comme ailleurs dans `automatisations`, et la même route déplacée ou
+      renommée aussi ; AD-41 (lignes 118 et 168 de la spine) et Q-1282-5 reçoivent la phrase : pour `automatisations`,
+      c'est ce module qui émet le fait.
+    Avant l'ouverture : oui, avant les gestes Accepter / Écarter de FE-192. L'autre voie (attendre le module `assistant`)
+    est écartée : elle livre une file morte, et ce module n'a pas de date.
+
 ## Ce qui change dans le code
 
 | Point | Dépôt | Changement | Avant l'ouverture |
@@ -111,6 +142,7 @@ membre part vers cette même boîte. Le compte visé est celui d'un associé : t
 | 10 | notification (D), console (D) | e-mail aux associés cités ou ignorés ; noms des associés et saisie d'une preuve par associé | oui |
 | 7 | docs (B), console (D) | procédure du support ; phrase d'aide sous « précision » | oui (procédure) |
 | 8 | `prospera-auth-service`, notification (D) | e-mail aux autres opérateurs | non (lot 11) |
+| 12 | `prospera-ia-service` (module `automatisations`, balayage) | route de décision unique, droit `automatisations:arbitrage:decider`, bornes 25 / 100, effet au `statut.change`, exception exacte de `route-ecriture-statut` et son test ; AD-41, D-1282-7, -10, -11, Q-1282-5 corrigés | oui (avant FE-192) |
 | 2 | docs | écart écrit dans AD-13 | non |
 
 ## Questions pour le juriste et l'expert-comptable ([P])
