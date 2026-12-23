@@ -222,12 +222,25 @@ Demande de B, tranchée par délégation du PO (sous-agent Fable).
   entre la lecture et le geste, la réponse du geste (`mandatsSuspendus`) fait foi. Codé sur `MNV-1281-suites`.
 - **D-1281-26 — L'associé dont les mandats sont suspendus est prévenu** (Q-D-57), sauf s'il a fait le geste lui-même. Un fait
   `automatisations.mandat.suspendu@1` par geste, écrit dans la transaction de la suspension, puis relayé : une panne n'annule
-  pas le geste et ne perd pas l'avis. Aujourd'hui **rien ne part** : seul le journal `agents_evenements` garde la suspension.
-  **Pas codé**, attend le contrat de B.
-- **D-1281-27 — On ne fixe une autorité que pour un associé du cabinet.** Aujourd'hui **n'importe quel identifiant est
-  accepté**. Cible : la personne est vérifiée chez auth au moment d'écrire ; sinon `422 PERSONNE_NON_ASSOCIEE`. Abaisser une
-  autorité déjà fixée resterait permis, pour suspendre les mandats d'un associé parti (proposé). **Pas codé**, attend une
-  route d'auth.
+  pas le geste et ne perd pas l'avis. Codé le 23/12, **tests pas encore joués** :
+  - ia (`MNV-1281-suites`) : `automatisations` écrit par la façade `BoiteDEnvoi` d'`ia` (`deposer(faits, session)`, topics en
+    liste fermée, schéma contrôlé avant l'écriture ; `declencher()` après la validation). Une délivrance relit l'autorité
+    dans sa transaction : elle ne se croise plus avec une baisse.
+  - notification-service (`MNV-1281-notif`) : groupe `notification-mandats`, clé `mandat-suspendu:<eventId>`, modèle
+    `agents-mandats-suspendus`, cloche et e-mail, membre actif seulement. Pas de péremption : une suspension est définitive,
+    l'avis lu en retard reste vrai.
+- **D-1281-27 — On ne fixe une autorité que pour un associé du cabinet.** La personne est vérifiée chez auth au moment
+  d'écrire (`GET /organizations/me/associes/{userId}`). Codé le 23/12 sur `MNV-1281-suites`, **tests pas encore joués**.
+  - `ASSOCIE` : on écrit. `SANS_LE_ROLE`, `HORS_DU_CABINET` : `422 PERSONNE_NON_ASSOCIEE`.
+  - 403 d'auth (`DROIT_DU_DIRIGEANT`, `APPARTENANCE_INACTIVE`) : celui qui agit a perdu son droit, même refus qu'au geste
+    (`INTROUVABLE`).
+  - Identifiant mal formé : `400 DEMANDE_INVALIDE`, sans appel à auth. 400 d'auth malgré tout, 404, panne, délai, réponse
+    hors contrat : `503 DROITS_INDISPONIBLES`, rien n'est écrit.
+  - Une baisse, ou la même valeur, se passe de cette vérification : la comparaison se fait avec la valeur en base, dans la
+    transaction. Le droit de celui qui agit est toujours relu.
+- **À décider — les mandats d'un associé parti restent actifs** (relevé le 23/12, pas codé). `ia` ne lit aucun fait
+  d'identité : un associé retiré, suspendu ou sans le rôle garde ses mandats jusqu'à leur échéance (douze mois au plus). Sans
+  effet tant qu'aucun exécutant n'est branché ; **à corriger avant le premier exécutant**.
 
 ## Questions au PO (avec leur défaut)
 
@@ -258,9 +271,10 @@ Demande de B, tranchée par délégation du PO (sous-agent Fable).
 - **→ B (recette, 23/12)** : `AUTH_SERVICE_URL: http://auth-service:3001/api/v1` sur `ia-service` dans
   `docker-compose.ia.yml` (D-1281-24) ; sans elle, « fixer l'autorité » y rend 503.
 - **→ B (contrats, 23/12)** : schéma du fait `automatisations.mandat.suspendu@1` et sa ligne `publie` au manifeste (D-1281-26) ;
-  `PERSONNE_NON_ASSOCIEE` (422, `REFUS`, public, AD-29) dans `codes-ia.json` (D-1281-27).
+  `PERSONNE_NON_ASSOCIEE` (422, `REFUS`, public, AD-29) dans `codes-ia.json` (D-1281-27). ✅ `contrats-ia-v18` (#1813), étiquette
+  pas encore posée : `ia` garde ses copies provisoires jusque-là.
 - **→ B (auth, 23/12)** : `GET /api/v1/organizations/me/associes/{userId}`, qui rend `etat` parmi `ASSOCIE`, `SANS_LE_ROLE`,
-  `HORS_DU_CABINET` (D-1281-27).
+  `HORS_DU_CABINET` (D-1281-27). ✅ contrat #1814, livrée avec STORY-1316.
 - **→ poste 1** : l'exécutant `assistant` (consommer la demande, publier le résultat) ; les suites de pile.
 
 ## Rempart : R7
