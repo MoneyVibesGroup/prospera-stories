@@ -37,6 +37,10 @@ d'utilisateur tant que ce n'est pas fait.
 7. **AC-7** — Le délai d'une réponse se règle selon la machine ; une valeur fausse empêche le démarrage ; le port attend le
    modèle, et le gabarit arrive toujours avant `INDISPONIBLE`.
 8. **AC-8** — La pile de développement garde le modèle chargé.
+9. **AC-9** (PO, point 27) — Un appelant qui coupe arrête sa demande jusqu'au serveur du modèle. Le registre dit
+   `ABANDONNEE_PAR_L_APPELANT`. La même demande, refaite avec la même clé, rend le gabarit aussitôt.
+10. **AC-10** — Un abandon pendant `EN_CHARGEMENT` n'annule pas le chargement : la chauffe le tient seule. Un modèle `PRET` le reste.
+11. **AC-11** (PO, point 28) — Aucune vérification vers un modèle hébergé facturé à l'usage : `LLM_VERIFICATION_MS=0`.
 
 ## Contrat annoncé avant le code
 
@@ -66,6 +70,20 @@ modèle de lecture se prépare encore : la pièce reste à saisir pour l'instant
 **Pour redemander après le chargement.** Une rédaction rendue par gabarit est une proposition gardée sous sa clé : rejouer la
 même `cleIdempotence` rend le même gabarit. L'appelant envoie une clé neuve, avec `remplace`. Une pièce non lue n'est pas
 gardée : la même demande suffit.
+
+### Abandonner une demande
+
+L'appelant **coupe la connexion HTTP** de sa demande ; il n'y a ni route ni champ pour cela. `ia` arrête l'appel au modèle, inscrit
+`ABANDONNEE_PAR_L_APPELANT` au registre (`RESULTAT_PASSERELLE`), et garde le gabarit sous la clé de la demande.
+
+- **« Continuer sans l'assistant »** : couper, puis refaire la même demande avec la **même** `cleIdempotence`. Si l'abandon n'est
+  pas encore rangé, la seconde demande l'attend ; elle n'appelle pas le modèle. Pour redemander au modèle : clé neuve et `remplace`.
+- **Lecture d'une pièce** : rien n'est gardé, la même demande relit la pièce.
+- **Avant tout envoi** (modèle en chargement ou absent) : rien n'est parti, il n'y a rien à arrêter.
+- **Par un service métier, la coupure ne se transmet pas seule.** Lu le 23/12 : `comptabilite-service` (`port-ia.ts`) et
+  `document-service` (`ia-propositions.ts`) n'arrêtent leur appel qu'à leur propre délai. Un service qui appelle `ia` pour un écran
+  joint à ce délai un signal armé par le `close` de sa réponse. Un mandataire devant `ia` doit aussi transmettre la coupure
+  (nginx : `proxy_ignore_client_abort off`, son défaut).
 
 ### Réglages (validés au démarrage)
 
@@ -129,6 +147,13 @@ Sources :
 - **D-1317-4 — Une vérification après 4 minutes sans appel.** Le réglage du serveur reste la règle ; la vérification rend l'état vrai
   quand ce réglage manque ou a été perdu. Elle coûte un jeton.
 - **D-1317-5 — Une chauffe à la fois.** Deux chargements ensemble sur la même machine se ralentissent. Le modèle principal d'abord.
+- **D-1317-7 — L'abandon garde le gabarit sous la clé.** L'écran l'obtient donc tout de suite, sans champ neuf au contrat. Deux demandes
+  de même clé en même temps ne font plus qu'un appel au modèle.
+- **D-1317-8 — Après un abandon, le modèle est vérifié.** Si le serveur l'avait déchargé, la demande coupée avait relancé un
+  chargement, abandonné avec elle ; la chauffe le reprend et le tient. Avec `LLM_VERIFICATION_MS=0`, non : la demande suivante sans
+  réponse le fera voir.
+- **D-1317-9 — Hébergé : `LLM_VERIFICATION_MS=0`.** Posé dans `ia-service.heberge.env.exemple` (il y manquait). Il reste un jeton au
+  démarrage, et un après une demande sans réponse.
 - **D-1317-6 — Aucun code dans `codes-ia.json`.** Le motif vit dans la rédaction, rendue en 200.
 
 ## À jouer pendant la passe Docker (avec ia #42 et STORY-1314)
@@ -146,3 +171,8 @@ Un vrai modèle, sur `127.0.0.1` et non `localhost` (IPv6 muet sur ce poste). Re
 6. **Garder chargé** : dix minutes sans appel avec `LLM_VERIFICATION_MS=0` ; `GET /api/ps` d'Ollama montre encore le modèle.
 7. **Deux modèles** (langage et vision) : les chargements se suivent, et chaque capacité dit l'état du sien dans `sante`.
 8. **Modèle inconnu du serveur** : `ABSENT`, `ia` reste en service.
+9. **« Continuer sans l'assistant »** : couper une rédaction en cours ; le calcul s'arrête sur le serveur du modèle (processeur
+   qui retombe, journal du serveur), la même demande rend le gabarit, le modèle reste chargé. À jouer sous Ollama et Docker Model
+   Runner. Le faux serveur prouve que la connexion est coupée, pas que le vrai serveur cesse de calculer.
+10. **Deux demandes simultanées sans carte graphique** (PO, point 27) : deux personnes, deux clés, au même instant. Noter la durée de
+    chacune et le motif de la seconde. **Non mesuré à ce jour** : la seconde peut dépasser 90 s et recevoir `DELAI_DEPASSE`.
