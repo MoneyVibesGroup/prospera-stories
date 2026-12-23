@@ -36021,7 +36021,7 @@
         if (mq) h += '<div class="arc-note">' + IC.lock + '<span>' + pl(mq, 'classement réservé n’est pas affiché', 'classements réservés ne sont pas affichés') + ' (paie, contrats, identités).</span></div>';
         var ou = CAB.oublis.filter(function (o) { return o.etage === 'FONDS' && o.fondsNumero === S.fonds.numero; });
         if (ou.length && peut('gerer')) h += '<div class="arc-note">' + IC.info + '<span>' + ou.map(function (o) { return 'Oublié le ' + jj(o.le) + ' par ' + esc(o.par) + ' : ' + esc(o.tiers) + '.'; }).join(' ') + '<small>Ce classement ne sera plus proposé tant qu’une pièce de cet émetteur n’est pas contrôlée de nouveau.</small></span></div>';
-        if (!peut('gerer')) h += '<div class="arc-note">' + IC.lock + '<span>Vous pouvez lire ce classement. L’oublier est réservé à l’archiviste du cabinet.<small>' + esc(REFUS_DROIT) + '</small></span></div>';
+        if (!peut('gerer')) h += '<div class="arc-note">' + IC.lock + '<span>Vous pouvez lire ce classement.<small>Oublier : réservé à l’archiviste ou à l’associé du cabinet.</small></span></div>';
         if (!ALT) h += '<div class="arc-note sg-demo"><span><b>Pour la démonstration</b> : deux cabinets suivent le même client, chacun garde sa propre mémoire.</span>' + btn('autreCab', 'Voir ce client chez un autre cabinet', 'btn-ghost btn-sm') + '</div>';
         return h;
       }

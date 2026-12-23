@@ -512,6 +512,9 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   3. **Une seule mémoire par émetteur** quand il est connu tantôt par son identifiant fiscal, tantôt par son nom : la clé change, deux
      classements restent proposés pour le même tiers.
   4. **Plus tard** : la suggestion en lot (une demande par pièce aujourd'hui), et la lecture des factures qui attendent un fonds.
+  - **Réponse de D (23/12)** : 1 et 2 acceptées, facultatives, pas encore servies (l'écran les lit déjà si elles sont là) ; 3 accordée sur le
+    but, règle à valider par D ; 4 hors des lots 9 et 10. Suites écrites dans `frontend-stories/FE-151.md`, dont `facturesEnAttente` dans
+    `GET dossiers/{id}/fonds`.
 - **→ B (`dossier-service`) (2026-12-23, FE-143)** — **ouverte**. L'archiviste (`CAB_ARCHIVISTE`) n'ouvre que la fiche des dossiers dont il est
   contributeur ; les archives des autres clients lui restent fermées. Demande : la lecture de la fiche pour ce rôle, ou la règle écrite
   « l'archiviste est contributeur des dossiers qu'il range ». Recommandé : la lecture de la fiche pour ce rôle.
