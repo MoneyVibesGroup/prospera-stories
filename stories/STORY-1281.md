@@ -63,7 +63,7 @@ seulement, `@ModuleDeLaRoute('automatisations')`, OpenAPI typée, `Refus` nommé
 | `POST mandats` | `automatisations:mandat:delivrer` | `201 { delivre: true, mandat }` ou `200 { delivre: false, motif, … }` (motifs : `TYPE_NON_DELEGABLE` → `TYPE_NON_AUTONOMISABLE` en `422`, `AUTORITE_NON_FIXEE`, `AUTORITE_INSUFFISANTE`, `CUMUL_DEPASSE` avec `delegue`, `autorite`, `reste`) |
 | `POST mandats/{id}/revoquer` | `automatisations:mandat:revoquer` | le mandat révoqué (effet immédiat sur les demandes suivantes ; ce qui est déjà demandé n'est pas annulé) |
 | `GET interrupteur`, `POST interrupteur/couper`, `POST interrupteur/remettre` | `…:mandat:consulter` ; `automatisations:interrupteur:basculer` | `{ enMarche, coupeLe?, coupePar?, mandatsActifs }` ; remettre nomme les mandats qui redeviennent actifs |
-| `GET autorites`, `PUT autorites/{userId}` | `…:mandat:consulter` ; `automatisations:autorite:fixer` | l'autorité de délégation par associé (Q-D-57) ; la baisse suspend les mandats en excédent et rend leurs identifiants à notifier. `PUT` relit le droit chez auth au moment du geste : `503 DROITS_INDISPONIBLES` si auth ne le confirme pas (D-1281-24) |
+| `GET autorites`, `PUT autorites/{userId}` | `…:mandat:consulter` ; `automatisations:autorite:fixer` | l'autorité de délégation par associé (Q-D-57), avec `personneNom` (D-1281-30) ; la baisse suspend les mandats en excédent et rend leurs identifiants à notifier. `PUT` relit le droit chez auth au moment du geste : `503 DROITS_INDISPONIBLES` si auth ne le confirme pas (D-1281-24) |
 | `GET autorites/{userId}/effet?plafondMensuel=` | `automatisations:autorite:fixer` | avant le geste, sans rien écrire : `{ userId, plafondMensuel, delegue, delegueApres, mandatsASuspendre }` (D-1281-25) |
 | `POST executions` | `automatisations:execution:demander` | une demande d'exécution d'un agent ou d'une règle (idempotente) ; rend l'exécution et son statut |
 | `GET executions` | `…:mandat:consulter` | le journal, du plus récent, filtré par dossiers pour qui n'a pas `automatisations:portee:portefeuille` (D-1281-11) |
@@ -253,6 +253,12 @@ Demande de B, tranchée par délégation du PO (sous-agent Fable).
 - **D-1281-29 — Un fait impubliable n'arrête plus la boîte d'envoi** (défaut relevé le 23/12, confié par B). Topic inconnu de la
   version, ou fait hors contrat : écarté (`ecarteLe`, `ecarteMotif`), dit en erreur, relu toutes les heures et publié sous le même
   `eventId` dès que la version le sait. Une panne de Kafka n'écarte rien. Codé, **tests pas encore joués**.
+
+- **D-1281-30 — Le nom de l'associé visé est gardé avec son autorité** (relevé par la maquette de FE-192 : un associé parti n'a plus
+  d'endroit où lire son nom). `PUT autorites/{userId}` reçoit `personneNom` (« Prénom Nom », 1 à 120 signes), fourni par le BFF
+  **pour l'affichage seulement**, comme `auteurNom` (D-1281-12) ; l'identité de référence reste `userId`. `GET autorites` le rend.
+  Exigé pour fixer ou relever ; facultatif pour une baisse, qui garde le nom déjà connu : sinon l'autorité d'un associé parti au nom
+  inconnu ne pourrait plus être abaissée. Jamais reçu : champ absent, jamais inventé. Codé, **tests pas encore joués**.
 
 ## Questions au PO (avec leur défaut)
 
