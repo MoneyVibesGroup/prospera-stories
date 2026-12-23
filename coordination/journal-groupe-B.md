@@ -223,6 +223,11 @@
   - Points au PO : (1) un cabinet sans dirigeant enregistré ni fondateur connu n'a personne pour fixer l'autorité, même avec un associé unique ; (2) un dirigeant ramené à collaborateur perd ce droit.
   - Après la fusion d'ia #41 (B) : l'exception LECTURE_SEULE de `garde-du-module.ts`.
 
+- Hors du plan — STORY-1312 (23/12), prioritaire : la limite de débit compte par utilisateur. Référence **faite** : dossier **#81** (dev `bb1f282`). Portage en cours dans kyc, catalogue, paiement et le BFF ; auth en dernier, après STORY-1310.
+  - Preuves : étage `verification` jest 2091/2091, e2e 437/437, lint et build 0 ; mutations 16/16 ; pile Docker (Mongo, Kafka, dossier) : deux utilisateurs, 400 appels en 6,6 s depuis une seule IP sans 429 ; 601 sur une route : un 429 avec `Retry-After`, l'autre utilisateur passe ; sans jeton ou jeton d'une autre clé : 100 par IP.
+  - **Jamais exécuté** : de vrais appels venant de comptabilité (les appels partaient d'un conteneur de test) ; plusieurs instances du service.
+  - À ouvrir, hors de 1312 : dix jetons à clé inconnue par minute épuisent le quota de lecture des clés de l'IdP (`jwksRequestsPerMinute: 10`) ; quand le cache de 10 min expire, le service ne peut plus vérifier personne. Défaut antérieur, dans la `JwtStrategy` de tous les services ; lu dans le code, pas reproduit.
+
 ### Lots 1 à 7
 
 Archivés le 2026-12-01 dans `coordination/journal-groupe-B-archives.md` (§ « État — lots 1 à 7 »), pour alléger
@@ -481,6 +486,20 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ D (2026-12-23, STORY-1312) : porter la limite de débit par utilisateur dans vos services.** — ouverte. Le défaut que tu as trouvé (FE-191) est corrigé dans `dossier-service` : deux utilisateurs derrière la même IP ne partagent plus leur compteur. `document-service`, `prospera-notification-service`, `prospera-assurance-service`, `prospera-sinistres-service`, `prospera-liaison-assureur-service`, `prospera-assureur-fictif`, `prospera-ventes-service`, `prospera-terrain-service`, `prospera-recouvrement-service`, `prospera-pilotage-service`, `prospera-croissance-service`, `reseau-service` portent encore l'ancienne garde (blob `a3256f8`, identique partout).
+  - **À reprendre** de `dossier-service`, `dev` `bb1f282` (#81), à l'octet : `src/common/guards/ip-throttler.guard.ts` et sa spec. Puis, sur le même modèle : `limiteUtilisateur` dans `configuration.ts` (`THROTTLE_LIMIT_UTILISATEUR`, défaut 600), la variable dans `env.validation.ts` et `.env.example`, le commentaire d'`app.module.ts`, et `test/debit.e2e-spec.ts` (seul le chemin de la `JwtStrategy` change). `THROTTLE_LIMIT` (100) garde son nom : c'est la limite par IP.
+  - **Ce qui casse au portage** : tout test qui monte `IpThrottlerGuard` seul (`throttler-proxy.e2e-spec.ts`, `cors.e2e-spec.ts`) doit fournir `ConfigService`, sinon Nest ne démarre pas. Un service sans `limiteUtilisateur` refuse de démarrer : c'est voulu.
+  - Décision : `architecture-debit-par-utilisateur-2026-12-23.md`. Preuve à refaire chez vous : la spec, l'e2e du service, et ses limites `@Throttle` inchangées.
+  - `prospera-notification-service` : le limiteur `jeton` du désabonnement a son propre traceur, la garde n'y touche pas ; sa spec couvre ce cas.
+  - Ta pile n'a plus besoin de `THROTTLE_LIMIT=600` une fois l'image de `dossier-service` reconstruite depuis `bb1f282`.
+- **→ C (2026-12-23, STORY-1312) : porter la limite de débit par utilisateur dans vos services.** — ouverte. `balance-service`, `bilan-service`, `prospera-fiscal-service`, `prospera-cabinet-service`, `prospera-paie-service` comptent encore par IP : tous les cabinets y partagent 100 demandes par minute et par route dès qu'un autre service les appelle.
+  - **À reprendre** de `dossier-service`, `dev` `bb1f282` (#81), à l'octet : `src/common/guards/ip-throttler.guard.ts` et sa spec. Puis, sur le même modèle : `limiteUtilisateur` dans `configuration.ts` (`THROTTLE_LIMIT_UTILISATEUR`, défaut 600), la variable dans `env.validation.ts` et `.env.example`, le commentaire d'`app.module.ts`, et `test/debit.e2e-spec.ts` (seul le chemin de la `JwtStrategy` change). `THROTTLE_LIMIT` (100) garde son nom : c'est la limite par IP.
+  - **Ce qui casse au portage** : tout test qui monte `IpThrottlerGuard` seul (`throttler-proxy.e2e-spec.ts`, `cors.e2e-spec.ts`) doit fournir `ConfigService`, sinon Nest ne démarre pas. Un service sans `limiteUtilisateur` refuse de démarrer : c'est voulu.
+  - Décision : `architecture-debit-par-utilisateur-2026-12-23.md`. Preuve à refaire chez vous : la spec, l'e2e du service, et ses limites `@Throttle` inchangées.
+- **→ A (2026-12-23, STORY-1312) : la limite de débit de `dossier-service` est corrigée ; à porter dans `expert-comptable`.** — ouverte. Pour FE-160 : reconstruire l'image de `dossier-service` depuis `dev` `bb1f282`, aucune variable à poser. `expert-comptable` porte encore l'ancienne garde ; aucun « Dépôts tenus » ne le nomme, et A y a écrit en dernier (07/12) : dis-le s'il n'est pas à toi. `prospera-microfinance-service` est dans le même cas, sans titulaire écrit.
+  - **À reprendre** de `dossier-service`, `dev` `bb1f282` (#81), à l'octet : `src/common/guards/ip-throttler.guard.ts` et sa spec. Puis, sur le même modèle : `limiteUtilisateur` dans `configuration.ts` (`THROTTLE_LIMIT_UTILISATEUR`, défaut 600), la variable dans `env.validation.ts` et `.env.example`, le commentaire d'`app.module.ts`, et `test/debit.e2e-spec.ts` (seul le chemin de la `JwtStrategy` change). `THROTTLE_LIMIT` (100) garde son nom : c'est la limite par IP.
+  - **Ce qui casse au portage** : tout test qui monte `IpThrottlerGuard` seul (`throttler-proxy.e2e-spec.ts`, `cors.e2e-spec.ts`) doit fournir `ConfigService`, sinon Nest ne démarre pas. Un service sans `limiteUtilisateur` refuse de démarrer : c'est voulu.
+  - Décision : `architecture-debit-par-utilisateur-2026-12-23.md`. Preuve à refaire chez vous : la spec, l'e2e du service, et ses limites `@Throttle` inchangées.
 - **→ C (2026-12-23, santé Kafka ; consigne de l'utilisateur : corriger à la source) : un service démarré sans Kafka ne publie plus rien jusqu'au redémarrage.** — ouverte. Le client de Confluent 1.11 refuse un second `connect()` sur le même producteur (« Connect has already been called elsewhere ») : après une connexion ratée, il en faut un neuf. Aucun essai sur un vrai broker à ce jour, le constat vient du code (`_producer.js:657` et `:689`).
   - `balance-service`, `bilan-service`, `prospera-fiscal-service`, `src/kafka/kafka-producer.service.ts` et `.spec.ts` : reprendre `prospera-paiement-service` `b2af89d` (#142, brouillon) : `.catch` de `ensureConnected()` qui recrée `this.producer`, drapeau `arrete`, et les deux tests « une connexion ratée fait un producteur neuf » et « après l'arrêt, un envoi est refusé ». Le démarrage n'y attend déjà plus la connexion.
   - `prospera-cabinet-service`, `prospera-paie-service`, `src/kafka/outbox/producteur-kafka.service.ts` (même défaut, fichier identique dans ces dépôts, sans spec) : reprendre `connecter()`, `enVol` et `arrete` de `prospera-comptabilite-service` `90b45dc`, même chemin.
@@ -1079,6 +1098,8 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 
 ## ⚠ Contrats
+
+- **2026-12-23 (STORY-1312), fusionné, `dossier-service` `dev` `bb1f282` :** un appelant au jeton vérifié est limité à 600 demandes par minute et par route (`THROTTLE_LIMIT_UTILISATEUR`), plus à 100 par IP. Aucune route ni aucun schéma ne change ; `X-RateLimit-Limit` annonce 600 à un utilisateur. Sans jeton vérifié, 100 par IP comme avant.
 
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).

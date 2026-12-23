@@ -1,6 +1,6 @@
 # STORY-1312 : la limite de débit compte par utilisateur
 
-Status: in-progress (2026-12-23) — prioritaire, hors du plan du lot 10. Décision écrite avant le code.
+Status: in-progress (2026-12-23) — prioritaire, hors du plan du lot 10. Référence fusionnée (dossier #81, dev `bb1f282`) ; portage dans les autres dépôts de B en cours.
 
 **Points :** 3 · **Dépôts :** `dossier-service` (référence, branche `MNV-debit`), puis les autres dépôts de B : `kyc-service`,
 `platform-catalog-service`, `prospera-paiement-service`, `admin-panel`, et `auth-service` en dernier (après STORY-1310).
@@ -21,8 +21,16 @@ A, C et D portent le même fichier dans les leurs.
 6. **AC-6** — Le 429 porte `Retry-After`, et le journal dit la portée du refus sans identité ni adresse.
 7. **AC-7** — Un service dont la configuration ne donne pas la limite par utilisateur ne démarre pas.
 
-## À jouer à la passe Docker
+## Référence livrée : dossier-service #81, dev `bb1f282`
 
-Rejouer le cas de D sur la pile : plus de 180 demandes en 90 s par comptabilité pour un utilisateur, et un second utilisateur en
-même temps, sans 429. Vérifier dans le journal de `dossier-service` que l'appelant est bien `comptabilite-service`. Puis dépasser
-600 sur une route avec un seul utilisateur : 429, `Retry-After`, ligne « portée : utilisateur », et le second passe toujours.
+| AC | Preuve |
+|---|---|
+| 1, 2, 5, 6, 7 | `ip-throttler.guard.spec.ts`, 31 tests ; 16 mutations sur 16 tuées par une assertion |
+| 3 | spec (une clé pour 40 jetons forgés) et e2e (150 clés de signature inconnues : au plus dix lectures du JWKS) |
+| 4 | e2e (98 et 73 appels, puis un second utilisateur) et pile Docker (120 et 80 appels par utilisateur, deux à la fois, 6,6 s) |
+
+Pile Docker : 601 appels sur une route donnent 600 réponses 200 et un 429, `Retry-After: 60` ; l'autre utilisateur passe. Coût
+d'une vérification de jeton : 0,24 ms pour un jeton de 3 054 octets, sur le poste chargé.
+
+**Jamais exécuté** : le parcours réel par comptabilité (les appels de la passe partaient d'un conteneur de test, d'une seule IP) ;
+plusieurs instances. Le parcours FE-191 de D, à rejouer sans `THROTTLE_LIMIT=600`, en sera la preuve.
