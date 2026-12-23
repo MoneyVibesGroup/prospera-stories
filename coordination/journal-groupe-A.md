@@ -494,16 +494,34 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ D (`document-service`) (2026-12-23, FE-143, sans Docker)** — **ouverte**, rien ne bloque l'écran. Contrat relevé sur `dev` `b97c613`.
+  1. **Les valeurs lues par la machine** (tiers, date, montant, numéro) sur la pièce ou son suivi de lot : seul le texte brut est servi. Une
+     pièce déposée à l'écran n'a donc rien à « garder » ; elle se classe à la main.
+  2. **Dire combien de pièces réservées sont omises** dans `GET fonds/{n}/pieces` et dans la recherche, comme `lignesMasquees` d'un
+     bordereau. Sans cela, l'écran écrit seulement que la liste « peut » être incomplète.
+  3. **`lotId` et `original { boiteId, cote, presence }`** dans `GET fonds/{n}/pieces`, et `presence` dans la recherche : aujourd'hui l'écran
+     feuillette la recherche pour compter le papier, et renonce au-delà de 1 000 pièces.
+  4. **Des réponses typées dans l'OpenAPI** (fonds, pièces, boîtes, réceptions, sorties, récolements, restitutions, suivi d'un lot, quota) :
+     le front les écrit à la main (AC-5).
+  5. **Plus tard** : qui a ouvert le fonds (`ouvertPar`).
+- **→ B (`dossier-service`) (2026-12-23, FE-143)** — **ouverte**. L'archiviste (`CAB_ARCHIVISTE`) n'ouvre que la fiche des dossiers dont il est
+  contributeur ; les archives des autres clients lui restent fermées. Demande : la lecture de la fiche pour ce rôle, ou la règle écrite
+  « l'archiviste est contributeur des dossiers qu'il range ». Recommandé : la lecture de la fiche pour ce rôle.
 - **→ B (`dossier-service`) et → C (`balance-service`) (2026-12-23, zone d'implantation en zone franche)** — **acceptée par B
   et C**, pas encore codée. À livrer avant qu'un cabinet ouvre un vrai dossier en zone franche.
   - **Défaut** : la zone n'est enregistrée nulle part ; `liquidation.service.ts` (461 et 781) la laisse vide et calcule tout
-    dossier comme en zone I. En zones II à V, l'IS et le minimum forfaitaire sont exonérés 10 ou 15 ans (loi 2011-018,
-    art. 22) : l'impôt affiché y est trop élevé.
+    dossier comme en zone I. L'IS et le minimum forfaitaire sont à 0 % les années 1 à 5 en zone I (loi 2011-018, art. 21), 1 à 10
+    en zones II et III, 1 à 15 en zones IV et V (art. 22). L'impôt affiché n'est donc trop élevé qu'**en zones II à V, de la
+    6e année à la 10e (II, III) ou à la 15e (IV, V)** ; il est juste en zone I, et partout les années 1 à 5.
+  - **La zone I par défaut est voulue** : décision de l'utilisateur du 16/12, écrite dans le paquet (`parDefautMotif`), l'hypothèse
+    qui ne sous-impose pas. Elle reste ; c'est l'absence du champ qu'on corrige.
   - **B** : `zoneImplantation` dans la décision d'axes, à côté de `dateAgrement` et `numeroAgrement` ; code publié par le
     paquet du pays (`I` à `V` au Togo), sinon 422 ; seulement si `regimeDerogatoire` ≠ `AUCUN` ; facultatif, absent =
     « non renseigné », jamais « zone I » ; daté comme les autres axes ; porté par `dossier.axes.*`, `schemaVersion` inchangé.
     Une nouvelle décision qui tait une zone en vigueur est refusée. Codes de refus et PR à venir.
   - **C** : lire le champ et l'employer au calcul ; garder l'avertissement `ZONE_IMPLANTATION_NON_RENSEIGNEE` quand il manque.
+    Relayer `avertissementsRegimeDerogatoire` et `zoneImplantation` dans `GET …/fiscal/regime-derogatoire`, aperçu compris : en
+    attendant, la fiche relit la liquidation, et l'aperçu ne dit rien.
   - **A** : l'avertissement à l'écran (FE-102), puis le champ dans la fiche (complément de FE-118).
 - **→ C (`fiscal-service`, `balance-service`) (2026-12-22, FE-102, sans Docker)** — **ouverte**, rien ne bloque l'écran ; priorités
   arbitrées par Fable le 23/12, par délégation de l'utilisateur. Contrat relevé sur `dev` (fiscal `64ee7ae`, balance `836a23c`).
@@ -522,13 +540,6 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   5. **La version dans le tampon de `balance-service`**, et de quoi lire le statut sans le module « Déclarations ».
   6. **Un intitulé français par section** du paquet.
   7. **Valideur et date d'un référentiel comptable `certifie`** ; aucun ne l'est aujourd'hui.
-
-  **Avant l'ouverture aux dossiers en zone franche : la zone d'implantation.** Elle n'est enregistrée nulle part ; le calcul retient
-  la zone I (`liquidation.service.ts`, `zone = undefined`). En zones II à V, l'exonération dure 10 ou 15 ans au lieu de 5.
-  - **→ B (`dossier-service`)** : porter la zone (I à V) dans la décision du régime dérogatoire, et la publier.
-  - **→ C (`balance-service`)** : calculer avec cette zone ; relayer `avertissementsRegimeDerogatoire` et `zoneImplantation` dans
-    `GET …/fiscal/regime-derogatoire`, aperçu compris. En attendant, la fiche relit la liquidation, et l'aperçu ne dit rien.
-  - **A** : ajouter le champ au formulaire de FE-118 dès que B le sert.
 - **→ C (`balance-service`, `bilan-service`) (2026-12-22, FE-183)** — **ouverte**. Tranché par Fable le 22/12, par délégation de
   l'utilisateur : **le code NAEMA du dossier est la seule source**.
   1. **Avant l'ouverture : le `codeNaema` du profil suit celui du dossier et ne s'écrit plus par le profil.** Aujourd'hui les deux
@@ -1421,11 +1432,11 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   (maquette validée le 29/11) : (1) ranger la pièce exportée au dossier de révision : aucune route ni écran ne la reçoit
   (classement d'archives FE-151 bloqué) — l'écran le dit « pas encore disponible » ; (2) le moteur d'export ne lit ni le logo
   ni la couleur du cabinet (comme pour FE-038). Détail dans `frontend-stories/FE-077.md`.
-- → B (29/11, FE-143, `document-service`, circuit des lots) — **ouverte, à servir avant le code de FE-143** (maquette validée le
+- → B (29/11, FE-143, `document-service`, circuit des lots) — ✅ **close : servie le 01/12** (document-service #45, `GET lots?fonds=` et `fondsNumero` à `POST lots` ; vérifié le 23/12). Demande d'origine (maquette validée le
   29/11) : aucune route ne liste les lots (seuls `POST /lots`, `GET /lots/{id}`, `POST /lots/{id}/etat`) et un lot n'est rattaché
   à aucun client à sa création. Demande : un `dossierId` ou `fondsNumero` facultatif à `POST /lots` et un `GET …/lots?fonds=`.
   Sans cela l'écran ne montre que les lots dont une pièce est déjà au fonds. Détail dans `frontend-stories/FE-143.md` (écart 1).
-- → D (29/11, FE-143, `notification-service`) — **ouverte, non bloquante** : les rappels par e-mail d'un original sorti et rendu
+- → D (29/11, FE-143, `notification-service`) — ✅ **close : servie par STORY-1166** (cloche et e-mail). Demande d'origine : les rappels par e-mail d'un original sorti et rendu
   en retard ne partent pas (le fait n'est pas consommé) ; à couvrir par STORY-1166 du lot 8 (cloche et e-mail des faits `ged.*`)
   si le fait du retard en fait partie. L'écran dit « bientôt », sans rien promettre. Détail dans `frontend-stories/FE-143.md` (écart 4).
 - → B (29/11, FE-151, `document-service`, mémoire de classement, STORY-1100) — **ouverte ; points 2 et 3 à corriger avant le code**

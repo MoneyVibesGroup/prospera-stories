@@ -64,6 +64,64 @@ preuve écrite pour chaque associé et les associés ignorés avec leur dernièr
 chaque associé cité ou ignoré, et chaque autre opérateur `PLATFORM_ADMIN`. **Un associé qui rappelle parce qu'il n'était pas bloqué est une alerte** (consigne ajoutée par B) : fermer le compte
 réinitialisé (suspension) avant de chercher à comprendre.
 
+## Changer le dirigeant d'un cabinet (STORY-1316)
+
+Tranché par le PO le 23/12 (point 19). **PROVISOIRE, en attendant le juriste** : la liste des actes acceptés, et le droit d'en garder
+une copie. Le geste ne vaut que pour un **cabinet** : la console le refuse pour toute autre organisation, et le support s'arrête.
+
+Le dirigeant fixe seul ce que l'automatisation peut faire et donne seul le droit de consentir. Le risque n'est pas un téléphone perdu, c'est
+un **conflit entre associés** : la bonne identité ne suffit pas, il faut la preuve de la fonction.
+
+### Les trois preuves, toujours
+
+1. **Le rappel** (preuve A ci-dessus), au numéro inscrit au dossier du cabinet.
+2. **La pièce du nouveau dirigeant** (preuve B ci-dessus, PROVISOIRE), en visio ou sur place.
+3. **L'acte qui le nomme**, selon le cas ci-dessous.
+
+### L'ancien dirigeant décide du délai
+
+Le délai et l'appel valent dès que l'ancien dirigeant est **vivant**, qu'il soit encore membre du cabinet ou non. **« Parti » ou « suspendu »
+ne dispense de rien** : un administrateur peut le suspendre lui-même, puis demander sa place. Le support appelle l'ancien dirigeant au numéro
+du dossier et envoie l'e-mail d'annonce à son adresse.
+
+| L'ancien dirigeant | Délai | L'acte accepté |
+|---|---|---|
+| donne son accord **par écrit** | aucun | l'extrait du RCCM, ou l'acte provisoire ci-dessous |
+| est décédé, **acte de décès** vu | aucun | l'extrait du RCCM, ou l'acte provisoire ci-dessous |
+| refuse | **72 heures** après l'e-mail d'annonce | l'extrait du RCCM **seul** |
+| ne répond pas | **7 jours** après l'e-mail d'annonce, et **deux appels à deux jours différents** | l'extrait du RCCM **seul** |
+| n'existe pas (`INCONNU`), ou le fondateur demande lui-même son enregistrement | aucun | l'extrait du RCCM |
+
+Attendre ne coûte rien au cabinet : il travaille, seule l'autorité de l'automatisation reste figée.
+
+### Les actes qu'un cabinet togolais peut fournir
+
+- **L'extrait du RCCM** de moins de trois mois, qui porte le nom du nouveau dirigeant.
+- **L'acte provisoire**, hors conflit seulement (accord écrit, ou décès), parce que la modification du RCCM peut prendre des semaines : le
+  procès-verbal qui le nomme, **avec** le récépissé de son dépôt. L'extrait à jour est versé au dossier KYC **dans les trois mois**.
+- **Dans tous les cas**, l'attestation d'inscription au tableau de l'**ONECCA-Togo** au nom du nouveau dirigeant.
+
+Une copie de l'acte est gardée au dossier KYC, mis à jour **avant** le geste avec le nouveau représentant. Dans « précision » : les preuves
+vues, la nature et la date de l'acte, l'accord ou non de l'ancien. **Jamais un numéro de pièce.**
+
+### Le support s'arrête et prévient l'utilisateur
+
+Ce n'est plus un changement de dirigeant, c'est une reprise de cabinet. Il n'agit que sur une décision de justice ou une désignation de
+l'Ordre (administrateur provisoire) :
+
+- l'associé unique est décédé : il ne reste personne à désigner, et personne ne peut inviter quelqu'un ;
+- le cabinet est en nom propre, et l'expert-comptable est décédé ou radié ;
+- le litige est porté devant la justice ou devant l'Ordre.
+
+### Après le geste
+
+L'ancien dirigeant reçoit un e-mail. **S'il rappelle pour contester, c'est une alerte** : remettre l'ancien dirigeant (même geste, motif
+« erreur d'enregistrement »), puis chercher à comprendre.
+
+**Question au juriste** : au Togo, quels actes prouvent qu'une personne dirige un cabinet d'expertise comptable (extrait du RCCM,
+procès-verbal et récépissé de dépôt, inscription au tableau de l'ONECCA) ? Pour un cabinet en nom propre ? Qui représente le cabinet après
+le décès de son dirigeant, et sur quel acte ? Peut-on garder une copie de l'acte ?
+
 ## Un opérateur de la plateforme a perdu le sien
 
 Cette route le refuse. Il se sert de ses codes de secours ; sinon, l'exploitant intervient en base, sur décision de

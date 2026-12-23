@@ -19,12 +19,16 @@
 //   paramètres propres à chaque règle, déclarés par le client.
 // - Modes : `SUGGESTION`, `VALIDATION`, `AUTO`, `AUTO_SOUS_MANDAT` ; le plus strict est le défaut. Assurance :
 //   `AUTO` refusé (`MODE_NON_PERMIS_ASSURANCE`). Un type engageant n'est jamais en `AUTO` (`TYPE_NON_AUTONOMISABLE`).
+// Amendé le 2026-12-23 (STORY-1314, demande de STORY-1282) : 1.1.0. La file d'arbitrage décide par le fait d'intention
+//   `ia.proposition.decidee@1` (AD-41, arbitrage du PO du 23/12, point 12) et apprend un refus par
+//   `ia.proposition.decision.refusee@1` ; capacité `cabinet/arbitrage@1` ; les droits du mandat, de l'interrupteur et de
+//   l'autorité (STORY-1281, codes d'`auth-service`, STORY-1310).
 // - Écart de l'annexe A.3 : elle écrit `automatisations.execution.demandee@1` ; la spine (AD-32, AD-45) retient
 //   `ia.execution.demandee@1`, déposé par le contrat public d'`ia`, que `assistant` consomme. La spine gagne.
 
 export const MANIFESTE_AUTOMATISATIONS = {
   code: 'automatisations',
-  version: '1.0.0',
+  version: '1.1.0',
 
   depends: [
     {
@@ -44,18 +48,28 @@ export const MANIFESTE_AUTOMATISATIONS = {
     'automatisations:regle:activer', // RM ; `AUTO` pour les seuls types qui le permettent
     'automatisations:arbitrage:decider', // RM
     'automatisations:execution:annuler', // RM
+    // STORY-1281, STORY-1310. L'associé a les six premiers ; de ceux-ci, le collaborateur n'a que `mandat:consulter`.
+    'automatisations:mandat:consulter', // aussi le droit de lire et de demander `cabinet/arbitrage@1`
+    'automatisations:mandat:delivrer',
+    'automatisations:mandat:revoquer',
+    'automatisations:interrupteur:basculer',
+    'automatisations:execution:demander',
+    'automatisations:portee:portefeuille',
+    'automatisations:autorite:fixer', // le dirigeant enregistré du cabinet seul ; aucun rôle ne le porte
   ],
 
   publie: [
     'automatisations.regle.changed@1', // état absolu d'une règle : déclencheur, conditions, action, mode
     'ia.execution.demandee@1', // AD-45 : demande d'exécution déposée par le contrat public d'`ia` ; `automatisations` ne publie JAMAIS `assistant.action.demandee`
+    'ia.proposition.decidee@1', // AD-41 : la décision humaine d'un élément de la file d'arbitrage (STORY-1282) ; `ia` seul écrit le statut
     'instance.journal@1', // [proposition, C13/journal d'instance] export, effacement, journal des déclenchements
   ],
   consomme: [
     'etat-publie.changed.essai@1',
     'etat-publie.changed.reel@1',
     'ia.execution.terminee@1', // republié par `assistant` pour la règle demandeuse
-    'ia.proposition.statut.change@1',
+    'ia.proposition.statut.change@1', // l'effet d'une décision d'arbitrage ne vient que de lui
+    'ia.proposition.decision.refusee@1', // STORY-1314 : `ia` a refusé la décision ; l'élément redevient décidable ou expire
     'ia.capacite.changed@1',
     // Faits des modules qui déclenchent les règles (`<module>.<objet>.<evenement>@1`), choisis par le client dans
     // l'éditeur, parmi les faits publiés des modules installés ; aucun nom n'est consommé hors catalogue.
@@ -122,6 +136,7 @@ export const MANIFESTE_AUTOMATISATIONS = {
       'distributeur/automatisation@1',
       'microfinance/automatisation@1',
       'assurance/automatisation@1',
+      'cabinet/arbitrage@1', // STORY-1314 : la proposition qui porte la décision d'un élément de la file ; réservée au service, aucune route
     ],
     finalites: [],
   },

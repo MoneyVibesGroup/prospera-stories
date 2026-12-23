@@ -4,6 +4,9 @@
 
 ## État
 
+- **STORY-1263, correctif Q-PO-1263-7 — FUSIONNÉ le 23/12** : bilan-service #238 (`dev` `c98dddc`), `gate-1263` 31/31. Un
+  suffixe fait de zéros est refusé au registre des bailleurs et n'est plus nommé dans « suffixes non déclarés ». Fiche :
+  `stories/STORY-1263.md`.
 - **FE-091 (lot 9, 5 pts) — DONE le 23/12** : liasse au système minimal de trésorerie, onglets pilotés par le référentiel,
   frontend-expert-comptable #136 (`dev` `e1c28ac`), sans Docker ; fiche `frontend-stories/FE-091.md` (done), captures
   validées (28, 1280/360). Vitest complet : 42 échecs sous charge, rejoués à part (296/296), suite non relancée d'un bloc.

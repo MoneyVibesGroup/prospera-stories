@@ -36362,7 +36362,7 @@
       function pillMission(m) {
         var c = m.courante, le = lienEtat(m);
         if (c.etat === 'BROUILLON') return pill('mute', 'Brouillon');
-        if (c.etat === 'ENVOYEE') return le === 'ACTIF' ? pill('info', 'Envoyée au client') : pill('ko', le === 'EXPIRE' ? 'Lien expiré' : le === 'BLOQUE' ? 'Lien bloqué' : 'Lien annulé');
+        if (c.etat === 'ENVOYEE') return pill('info', 'Envoyée au client');
         if (c.etat === 'SIGNEE') return pill('ok', 'Signée le ' + jjmmaa(c.signeLe));
         return pill('mute', ETAPE_LIB[c.etat]);
       }
@@ -36377,11 +36377,11 @@
         var a = admin();
         if (!m) return { txt: 'Ce client n’a pas encore de mission. Choisissez ses prestations : la lettre se prépare toute seule.', main: btnG('m-compo', 'Composer la mission', cl.id) };
         var c = m.courante, le = lienEtat(m), sg = c.signataire;
-        if (c.etat === 'BROUILLON') return { txt: 'La lettre est prête. Le lien d’acceptation de ' + esc(sg.nom) + ' s’affichera ici, à lui transmettre ; le code de signature lui arrive par SMS.', main: btnG('m-envoyer', 'Créer le lien pour ' + esc(sg.nom), m.id, !a), alt: btn('m-modif', 'Changer les prestations', 'btn-ghost', m.id) + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : 'Votre brouillon attend l’associé : seul l’associé envoie la lettre.' };
+        if (c.etat === 'BROUILLON') return { txt: 'La lettre est prête. Le lien d’acceptation de ' + esc(sg.nom) + ' s’affichera ici, à lui transmettre ; le code de signature lui arrive par SMS.', main: btnG('m-envoyer', 'Créer le lien pour ' + esc(sg.nom), m.id, !a), alt: btn('m-modif', 'Changer les prestations', 'btn-ghost', m.id) + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : 'L’associé l’envoie.' };
         if (c.etat === 'ENVOYEE') {
           if (le === 'ACTIF') { var reste = 7 - ecartJours(c.envoyeLe, AUJ); return { txt: 'En attente de ' + esc(sg.nom) + ' : le lien est valable jusqu’au ' + jjmmaa(plusJours(c.envoyeLe, 7)) + (reste >= 0 ? ' (encore ' + pl(reste, 'jour', 'jours') + ')' : '') + '.', main: btnG('m-scan', 'Déposer la lettre signée', m.id, !a), alt: btn('m-page', 'Voir ce que reçoit le client', 'btn-ghost', m.id) + btn('m-annuler', 'Annuler le lien', 'btn-ghost', m.id, !a) + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : REFUS }; }
-          var why = le === 'EXPIRE' ? 'Le lien a expiré le ' + jjmmaa(plusJours(c.envoyeLe, 7)) + ' : ' + esc(sg.nom) + ' ne peut plus l’ouvrir.' : le === 'BLOQUE' ? 'Trois codes faux : le lien est bloqué.' : 'Vous avez annulé le lien.';
-          return { txt: why, late: true, main: btnG('m-envoyer', 'Envoyer un nouveau lien', m.id, !a), alt: btn('m-scan', 'Déposer la lettre signée', 'btn-ghost', m.id, !a) + btn('m-page', 'Voir ce que verrait le client', 'btn-ghost', m.id), phrase: a ? '' : REFUS };
+          var why = 'Le lien envoyé à ' + esc(sg.nom) + (le === 'EXPIRE' ? ' a expiré.' : le === 'BLOQUE' ? ' est bloqué après trois codes faux.' : ' est annulé.') + ' Créez-en un nouveau, ou déposez la lettre signée.';
+          return { txt: why, late: true, main: btnG('m-envoyer', 'Créer un nouveau lien', m.id, !a), alt: btn('m-scan', 'Déposer la lettre signée', 'btn-ghost', m.id, !a) + btn('m-page', 'Voir ce que verrait le client', 'btn-ghost', m.id), phrase: a ? '' : REFUS };
         }
         if (c.etat === 'SIGNEE') {
           var pf = prochaineFacture(m), br = S.factures.filter(function (f) { return f.mission === m.id && f.etat === 'BROUILLON'; });
@@ -36456,7 +36456,7 @@
         var b = bilan(null);
         h += '<div class="mis-card"><div class="mis-head"><div><h3>Facturation des clients</h3><div class="sub">Les honoraires de votre cabinet : ce que vous avez facturé, ce qui est arrivé, ce qu’il reste à encaisser. L’abonnement de votre cabinet à Prospera est ailleurs (menu Abonnement).</div></div></div><div style="margin-top:0.7rem">' + tiles(b, true) + '</div></div>';
         var cp = compte();
-        h += '<div class="mis-note ' + (cp ? '' : 'warn') + '">' + IC.info + '<span>' + (cp ? 'Les liens de paiement arrivent sur <b>votre</b> compte : ' + esc(cp.libelle) + '.' : 'Aucun compte d’encaissement n’est déclaré : pas de lien de paiement. Vous saisissez les paiements à la main, ou vous déclarez votre compte dans Catalogue › Réglages.') + '</span></div>';
+        h += '<div class="mis-note ' + (cp ? '' : 'warn') + '">' + IC.info + '<span>' + (cp ? 'Les liens de paiement arrivent sur <b>votre</b> compte : ' + esc(cp.libelle) + '.' : 'Aucun compte d’encaissement choisi : les paiements se saisissent à la main. Choisir le compte : Catalogue › Réglages.') + '</span></div>';
         var todo = [];
         if (br.length) todo.push('<div class="mis-todo"><span>' + (br.length === 1 ? 'Une facture est préparée et attend d’être émise.' : br.length + ' factures sont préparées et attendent d’être émises.') + (a ? ' Les numéros seront attribués maintenant, à la suite.' : '') + '</span>' + btnG('f-tout', br.length === 1 ? 'Émettre la facture' : 'Tout émettre', null, !a) + '</div>');
         if (late.length) todo.push('<div class="mis-todo late"><span>' + (late.length === 1 ? 'Une facture est en retard' : late.length + ' factures sont en retard') + ' : ' + fcfa(somme(late, function (f) { return mesF(f).reste; })) + ' à relancer.</span>' + btn('fil', 'Voir les retards', 'btn-ghost', 'retard') + '</div>');
@@ -36533,7 +36533,7 @@
         }
         if (o.k === 'envoi') {
           var sg = m.courante.signataire;
-          h = boite('Créer le lien d’acceptation', esc(cl.nom), '<p style="margin:0">Le lien s’affichera ici dès sa création : <b>vous le transmettez</b> à ' + esc(sg.nom || 'le signataire') + '. Avec son e-mail, Prospera essaie aussi de le lui envoyer et vous dit si c’est parti. Le <b>code à 6 chiffres arrive par SMS</b> sur son téléphone. Le lien vaut <b>7 jours</b> et ne sert qu’une fois.</p><div class="mis-g2"><label class="mis-f">Nom du signataire<input data-mis-sg="nom" value="' + esc(sg.nom) + '"></label><label class="mis-f">Fonction<input data-mis-sg="fonction" value="' + esc(sg.fonction) + '"></label><label class="mis-f">E-mail (facultatif)<input data-mis-sg="email" value="' + esc(sg.email) + '"></label><label class="mis-f">Téléphone du SMS<input data-mis-sg="tel" value="' + esc(sg.tel) + '"></label></div>', btn('ov-fermer', 'Annuler', 'btn-ghost') + btnG('m-envoi-ok', 'Créer le lien', m.id));
+          h = boite('Créer le lien d’acceptation', esc(cl.nom), '<p style="margin:0">Le lien s’affichera ici dès sa création : <b>vous le transmettez</b> à ' + esc(sg.nom || 'le signataire') + '. Avec son e-mail, Prospera essaie aussi de le lui envoyer et vous dit si c’est parti. Le <b>code à 6 chiffres arrive par SMS</b> sur son téléphone. Le lien vaut <b>7 jours</b> et ne sert qu’une fois.</p><div class="mis-g2"><label class="mis-f">Nom du signataire<input data-mis-sg="nom" value="' + esc(sg.nom) + '"></label><label class="mis-f">Fonction<input data-mis-sg="fonction" value="' + esc(sg.fonction) + '"></label><label class="mis-f">E-mail (facultatif)<input data-mis-sg="email" value="' + esc(sg.email) + '"></label><label class="mis-f">Téléphone du SMS<input data-mis-sg="tel" value="' + esc(sg.tel) + '"></label></div>', btn('ov-fermer', 'Annuler', 'btn-ghost') + '<button class="btn btn-primary" type="button" data-mis-act="m-envoi-ok" data-id="' + m.id + '"' + (sg.nom.trim().length < 2 || !sg.tel.trim() ? ' disabled' : '') + '>Créer le lien</button>');
         } else if (o.k === 'scan') {
           h = boite('Déposer la lettre signée', esc(cl.nom), '<p style="margin:0">Choisissez la photo ou le PDF de la lettre signée par ' + esc(m.courante.signataire.nom) + '.</p><label class="mis-f">La lettre signée<input type="file" accept="application/pdf,image/*" data-mis-file></label><div data-mis-fileinfo style="font-size:0.84rem;color:var(--muted-fg)">Aucun fichier choisi.</div>', btn('ov-fermer', 'Annuler', 'btn-ghost') + '<button class="btn btn-primary" type="button" data-mis-act="m-scan-ok" data-id="' + m.id + '" disabled data-mis-scan-ok>Enregistrer la lettre signée</button>');
         } else if (o.k === 'lettre') {
@@ -36557,7 +36557,8 @@
           el.innerHTML = h; el.hidden = false; majAvoir(); return;
         } else if (o.k === 'lien') {
           var cp = compte();
-          h = boite('Lien de paiement', esc(f.numero) + ' · ' + esc(cl.nom), '<p style="margin:0">Envoyez ce lien à ' + esc(cl.nom) + ' : il règle <b>' + fcfa(mesF(f).reste) + '</b>, et l’argent arrive sur <b>votre</b> compte.</p><div class="mis-note">' + IC.info + '<span data-mis-url>https://paiement.prospera.example/l/' + hash(f.numero).slice(0, 8) + '</span></div><p style="margin:0;font-size:0.8rem;color:var(--muted-fg)">Compte : ' + esc(cp ? cp.libelle : '') + '</p>', btn('ov-fermer', 'Fermer', 'btn-ghost') + btnG('f-copier', 'Copier le lien', f.id));
+          var lp = o.cree ? '<p style="margin:0">Lien de ' + fcfa(mesF(f).reste) + ', valable jusqu’au ' + jjmmaa(plusJours(AUJ, 7)) + '. Envoyez-le à votre client :</p><div class="mis-note">' + IC.info + '<span data-mis-url>https://paiement.prospera.example/l/' + hash(f.numero).slice(0, 8) + '</span></div>' : '<p style="margin:0">L’argent arrive sur le compte d’encaissement choisi dans vos réglages de facturation.</p>';
+          h = boite('Lien de paiement', esc(f.numero) + ' · ' + fcfa(mesF(f).reste) + ' restent dus', lp, btn('ov-fermer', 'Fermer', 'btn-ghost') + (o.cree ? btnG('f-copier', 'Copier le lien', f.id) : btnG('f-lien-creer', 'Créer le lien', f.id)));
         } else if (o.k === 'autre') {
           h = boite('Facturer autre chose', esc(cl.nom), '<p style="margin:0">Choisissez la prestation de la mission à facturer ; le brouillon se prépare tout seul.</p>' + m.lignes.filter(function (l) { return l.type !== 'ABONNEMENT'; }).map(function (l, i) { return '<label class="mis-f" style="flex-direction:row;align-items:center;gap:0.6rem;font-weight:400;color:var(--foreground)"><input type="radio" name="mis-aut" value="' + l.prest + '"' + (i === 0 ? ' checked' : '') + ' style="width:1.1rem;height:1.1rem">' + esc(l.lib) + (l.type === 'VOLUME' ? ' <input type="number" min="1" step="1" data-mis-aq="' + l.prest + '" value="' + l.qte + '" style="width:5rem;min-height:2rem;font:inherit"> ' + esc(l.unite || 'unité') + 's' : '') + '</label>'; }).join(''), btn('ov-fermer', 'Annuler', 'btn-ghost') + btnG('f-autre-ok', 'Préparer le brouillon', m.id));
         } else if (o.k === 'modif') {
@@ -36679,6 +36680,7 @@
           case 'a-voir': ouvrir({ k: 'avoirdoc', aid: id }); break;
           case 'f-dl': f = parId(S.factures, id); telecharger((f.numero || 'brouillon') + '.html', '<!doctype html><meta charset="utf-8"><title>' + esc(f.numero || 'Brouillon') + '</title>' + OV.querySelector('.mis-doc').outerHTML); break;
           case 'f-lien': ouvrir({ k: 'lien', fid: id }); break;
+          case 'f-lien-creer': U.ov.cree = true; rendOv(); break;
           case 'f-copier': var u = OV.querySelector('[data-mis-url]').textContent; try { navigator.clipboard.writeText(u); } catch (e) { } notify('success', 'Lien copié', 'Collez-le dans un message au client.'); break;
           case 'f-payer': if (!a) return; f = parId(S.factures, id); ouvrir({ k: 'paiement', cid: f ? f.client : id, premiere: f ? f.id : null }); break;
           case 'f-payer-ok':
@@ -36721,6 +36723,7 @@
         if (t.matches('[data-mis-pu], [data-mis-q], [data-mis-pk] input[type="checkbox"]')) { var lv = OV.querySelector('[data-mis-live]'); if (lv) lv.textContent = 'Total : ' + fcfa(totalCompo(OV)) + ' TTC (une seule fois pour les forfaits, à chaque échéance pour les abonnements)'; }
         if (t.matches('[data-mis-pay="montant"]')) majAlloc();
         if (t.matches('[data-mis-av="ht"]')) { U.ov.ht = t.value; majAvoir(); }
+        if (t.matches('[data-mis-sg]')) { var lk = OV.querySelector('[data-mis-act="m-envoi-ok"]'); if (lk) lk.disabled = OV.querySelector('[data-mis-sg="nom"]').value.trim().length < 2 || !OV.querySelector('[data-mis-sg="tel"]').value.trim(); }
         if (t.matches('[data-mis-file]')) { var fi = t.files[0], ok = OV.querySelector('[data-mis-scan-ok]'), inf = OV.querySelector('[data-mis-fileinfo]'); if (fi) { inf.innerHTML = esc(fi.name) + ' · ' + Math.max(1, Math.round(fi.size / 1024)) + ' Ko'; ok.disabled = false; } }
       });
       document.addEventListener('change', function (ev) {
