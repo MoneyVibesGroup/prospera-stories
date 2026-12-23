@@ -1167,6 +1167,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   - **Codes, version 7** : `LOT_HORS_BORNES` (`422`), levé par la route de décision de D. Aucun code retiré.
   - **Ajout du même jour, même version 7 (demande de D, STORY-1281)** : `DROITS_INDISPONIBLES` (`503`, `ERREUR`, public, AD-11) : `auth-service` n'a pas pu confirmer le droit au moment du geste (panne, délai, réponse hors contrat) ; rien n'est écrit, à réessayer. Même nom, même statut et même sens que dans `comptabilite-service` et `document-service`.
   - → D (1281) : en copiant `contrats-ia-v18`, vider `CODES_EN_ATTENTE` (`src/contrats/codes.ts`). Tant que la ligne y reste, le test « un code en attente du contrat n'est pas encore dans la copie » (`src/contrats/codes.spec.ts`) échoue : c'est son rôle.
+  - **Second ajout du même jour, pour STORY-1281, toujours version 7** : `PERSONNE_NON_ASSOCIEE` (`422`, `REFUS`, public, AD-29) : la personne dont on fixe l'autorité n'est pas un associé actif du cabinet. La réponse ne dit pas pourquoi.
+  - **Fait neuf `automatisations.mandat.suspendu@1`** (topic `automatisations.mandat.suspendu`, clé `organisationId`) : `eventId`, `schemaVersion`, `organisationId`, `destinataire`, `par`, `cause` (`AUTORITE_ABAISSEE`), `mandatIds[]`, `occurredAt`, tous obligatoires. Un fait par geste ; ni nom, ni montant, ni dossier. Il peut arriver deux fois, avec le même `eventId`. D l'écrit (`automatisations`) et le lit (`notification-service`).
+  - **Manifeste `automatisations` 1.2.0** : publie ce fait.
   - **Manifestes** : `automatisations` 1.1.0 (publie `ia.proposition.decidee@1`, consomme le refus, capacité, et sept droits de STORY-1310 qui manquaient) ; `ia` 1.1.0 (publie le refus). Copie au catalogue par B.
   - → C : `comptabilite` émet `ia.proposition.decidee` ; elle peut lire le refus de ses propres décisions, rien ne l'y oblige.
 
