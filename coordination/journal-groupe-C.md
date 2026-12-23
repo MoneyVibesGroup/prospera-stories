@@ -1142,6 +1142,17 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-23, STORY-1086, 1104, 1105, 1107, 1108 et 1241, correctif demandé par FE-155 — `bilan-service` (module `financement`), annoncé AVANT le code** (après celui de FE-153).
+  **Cibles de document neuves** : `COMPLEMENT` (`cibleId` = le complément) et `ACCUSE_DEPOT` (`cibleId` = la banque, plusieurs fichiers, en `BROUILLON`, `PRET`, `REMIS`).
+  **Écritures neuves** (`valider`) : `PUT …/suivi/{banqueId}/remise` et `PUT …/suivi/{banqueId}/reponse`, un pas « corrigé » gardant l'ancienne et la nouvelle valeur ;
+  refus neuf `409 CORRECTION_VERROUILLEE` (visa posé depuis la saisie, ou offre retenue).
+  **Un refus de banque se corrige** : la demande `REFUSE` peut redevenir `REMIS` (D-1107-32). **Table du suivi** : un complément après le comité, une réponse sans attendre le complément.
+  **Changement de comportement** : la réponse ne peut plus précéder le dernier complément demandé ; le dernier complément fourni ramène à `EN_COMITE` si le comité est noté ;
+  les pièces jointes d'un dossier pour la banque sont celles de cette banque seule (D-1086-25) : un dossier touché, non remis, se régénère.
+  **Ajouté** : `piece` d'un complément, `deposePar` d'une pièce, `preuves` sur chaque génération du dossier pour la banque, `banques[].etatSuivi` sur la demande,
+  `CORRIGER_REMISE` et `CORRIGER_REPONSE` dans `gestesPermis`. **Manifeste inchangé** (aucune lecture ni droit de plus), aucune migration.
+  **→ FE-155 (portée par C)** : se fier à `gestesPermis`. Fiches : D-1086-25, D-1104-35, D-1105-26, D-1107-27 → 32, D-1108-23, D-1241-8.
+
 - **2026-12-23, STORY-1085 et STORY-1104, correctif demandé par FE-153 — `bilan-service` (module `financement`), annoncé AVANT le code** (après celui de FE-152).
   **Changements cassants** : `POST …/documents` d'une pièce à durée de validité sans `dateDocument` → `422 DATE_DOCUMENT_REQUISE` (avant : la date du dépôt) ;
   une telle pièce déjà déposée sans date → `dateAVerifier: true`, jamais `FOURNIE` ; `source.date` de `GET …/exigences` → `dateDocument` et `dateDepot`.
