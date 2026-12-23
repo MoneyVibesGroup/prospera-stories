@@ -28,7 +28,7 @@
 
 export const MANIFESTE_IA = {
   code: 'ia',
-  version: '1.0.0',
+  version: '1.1.0', // 2026-12-23, STORY-1314 : `ia.proposition.decision.refusee@1`
 
   // C1 : aucune dépendance dure (socle de la plateforme seulement). Les quatre logiciels consomment l'IA par la
   // clause C11, sans dépendance dure (FR-40, FR-43) : un module sans IA rend `NON_INSTALLE` ou `INDISPONIBLE`.
@@ -60,6 +60,7 @@ export const MANIFESTE_IA = {
   publie: [
     'ia.proposition.rendue@1', // identifiant, capacité (`secteur/code@majeure`), version, maturité, origine (REGLE | MODELE | LANGAGE), niveau, statut ; pour les deux formes d'appel (AD-42)
     'ia.proposition.statut.change@1', // statut écrit par `ia` seul (AD-41), correction d'expiration comprise
+    'ia.proposition.decision.refusee@1', // STORY-1314 : une décision refusée (AD-41), écrite avec l'entrée du registre
     'ia.prediction.enregistree@1', // AD-14 : pour une proposition REMISE seulement ; `objetRef` pseudonyme ; ACL de topic : consommé par `ia` seul ; aucune valeur sur le bus pour la santé (AD-27)
     'ia.ecart.enregistre@1',
     'ia.desaccord.tranche@1', // IA_AVAIT_RAISON, HUMAIN_AVAIT_RAISON, INDECIDABLE (AD-43)
