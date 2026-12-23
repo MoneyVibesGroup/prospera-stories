@@ -53,7 +53,8 @@ geste. Quand le fondateur part, le cabinet est bloqué, et l'écran lui dit « d
   supprimée reçoit une seule et même réponse, `HORS_DU_CABINET`. Un compte client du cabinet n'est jamais un associé.
 - **D-1316-10 — une lecture pour ia, avec son propre secret** (`POST /interne/associes/etats`, `ASSOCIES_JETON_IA`). ia n'entre pas dans
   `IDENTITES_DE_SERVICE` : cette liste donne des jetons de service, valables ailleurs. Les états et le dirigeant sortent des mêmes documents
-  lus une fois. Hors d'un cabinet, personne n'est associé et il n'y a pas de dirigeant.
+  lus une fois. `cabinet` dit si l'organisation en est un : un cabinet que tous ses associés ont quitté ne se confond pas avec une
+  organisation d'un autre type. Une organisation inconnue reçoit 404 `ORGANISATION_INCONNUE`, comme pour un jeton de service.
 - **D-1316-11 — « membre actif » demande un compte actif, partout** : un compte invité ou suspendu ne l'est pas, même si son appartenance
   l'est. `GET /moi/droits` et l'état du dirigeant (STORY-1310) ne regardaient que la suppression du compte ; ils suivent maintenant la même
   règle. Sinon une personne aurait été « hors du cabinet » et dirigeant à la fois.
