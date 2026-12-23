@@ -104,7 +104,7 @@ Attendre ne coûte rien au cabinet : il travaille, seule l'autorité de l'automa
 Une copie de l'acte est gardée au dossier KYC, mis à jour **avant** le geste avec le nouveau représentant. Dans « précision » : les preuves
 vues, la nature et la date de l'acte, l'accord ou non de l'ancien. **Jamais un numéro de pièce.**
 
-### Le support s'arrête et prévient l'utilisateur
+### Le support s'arrête et prévient le responsable de la plateforme
 
 Ce n'est plus un changement de dirigeant, c'est une reprise de cabinet. Il n'agit que sur une décision de justice ou une désignation de
 l'Ordre (administrateur provisoire) :
@@ -124,6 +124,6 @@ le décès de son dirigeant, et sur quel acte ? Peut-on garder une copie de l'ac
 
 ## Un opérateur de la plateforme a perdu le sien
 
-Cette route le refuse. Il se sert de ses codes de secours ; sinon, l'exploitant intervient en base, sur décision de
-l'utilisateur, avec une trace. Deux comptes `PLATFORM_ADMIN` au moins, codes de secours gardés hors ligne, **avant** qu'un
+Cette route le refuse. Il se sert de ses codes de secours ; sinon, l'exploitant intervient en base, sur décision du
+responsable de la plateforme, avec une trace. Deux comptes `PLATFORM_ADMIN` au moins, codes de secours gardés hors ligne, **avant** qu'un
 opérateur active la sienne. La console doit d'abord savoir demander le second facteur (demande à D, ouverte).

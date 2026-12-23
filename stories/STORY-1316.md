@@ -24,6 +24,8 @@ geste. Quand le fondateur part, le cabinet est bloqué, et l'écran lui dit « d
 5. **AC-5** — Désigner la personne déjà enregistrée ne change rien : ni écriture, ni trace, ni e-mail.
 6. **AC-6** — L'écran lit l'état actuel et les personnes qui peuvent être désignées, par la règle même qui refuse les autres.
 7. **AC-7** — La procédure du support dit quelles preuves demander.
+8. **AC-8** (demande de D pour STORY-1281) — Le dirigeant du cabinet, et lui seul, peut savoir si une personne est un associé du cabinet au
+   moment où il fixe son autorité. La réponse ne donne ni nom ni coordonnées, et ne dit jamais qu'un compte existe ailleurs.
 
 ## Décisions
 
@@ -43,6 +45,10 @@ geste. Quand le fondateur part, le cabinet est bloqué, et l'écran lui dit « d
   (`422 DIRIGEANT_EST_UN_CLIENT`). Elle n'exigeait qu'un membre actif.
 
 - **D-1316-8 — les preuves et les délais** sont dans la procédure du support (PO, point 19) : `coordination/procedure-support-second-facteur-2026-12-23.md`.
+- **D-1316-9 — « est-ce un associé ? » se demande à auth, au moment du geste** (`GET /organizations/me/associes/{userId}`). Le droit de
+  l'appelant est relu en base par la règle de `GET /moi/droits`, jamais dans son jeton : l'ancien dirigeant est refusé tout de suite. Le
+  refus reprend un code qui existe déjà, `DROIT_DU_DIRIGEANT`. Une personne inconnue, d'une autre organisation, invitée, suspendue ou
+  supprimée reçoit une seule et même réponse, `HORS_DU_CABINET`. Un compte client du cabinet n'est jamais un associé.
 
 ## Critères de la story qui met le premier distributeur en service
 
