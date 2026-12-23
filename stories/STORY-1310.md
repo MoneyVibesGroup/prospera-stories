@@ -28,15 +28,51 @@ demande de A du 22/12 (FE-163 : la session du front n'expose aucun droit).
 - **D-1310-1 — le droit du dirigeant tient à la personne, pas au rôle.** Il est au membre que `dirigeantDe` désigne (le
   dirigeant enregistré, sinon le fondateur du compte), tant qu'il est associé ou administrateur d'un cabinet. La règle s'applique
   dans `ResolutionDesDroitsService`, que lisent le jeton et `/moi/droits`. Elle réutilise `dirigeantDe` : pas de seconde définition.
-- **D-1310-2 — fermé au moindre doute.** Sans dirigeant connu, ou si le dirigeant n'est plus membre, personne n'a ce droit,
-  **pas même un associé unique**. Le moteur pose le dirigeant (`PUT /interne/organisations/{id}/dirigeant`, 1199).
-- **D-1310-3 — délai après un changement de dirigeant.** L'ancien garde le droit jusqu'à la fin de son jeton d'accès (15 min par
-  défaut), le nouveau l'a à son prochain rafraîchissement. `prospera-ia-service` lit `perms[]`, donc suit ce délai.
+- **D-1310-2 — fermé au moindre doute, et l'écran sait pourquoi** (PO, point 14 du 23/12). Sans dirigeant connu, ou si le
+  dirigeant n'est plus membre, personne n'a ce droit, **pas même un associé unique**. `GET /moi/droits` rend `dirigeant { etat, nom? }`,
+  calculé par la règle qui donne le droit. États et phrases d'écran ci-dessous.
+- **D-1310-3 — l'ancien dirigeant perd le geste tout de suite** (changée par le PO, point 16 du 23/12). Son jeton porte encore le
+  droit jusqu'à 15 minutes, et fermer ses sessions n'y changerait rien. La garde de « fixer l'autorité », dans `prospera-ia-service`,
+  ne lit donc pas `perms[]` : elle lit `GET /moi/droits` au moment du geste, avec le jeton de l'appelant, **sans cache**, et refuse si
+  le droit n'y est pas ou si auth ne répond pas (→ D, ia #41). Les autres droits gardent le délai de 15 minutes.
 - **D-1310-4 — hors du catalogue des rôles.** Le droit n'apparaît pas parmi les droits à cocher d'un rôle, ni dans les droits d'un
   membre rendus par `GET /users` (ce sont ceux de son rôle).
 - **D-1310-5 — la borne passe de 54 à 62 droits** ; `MAX_JETON_OCTETS` reste 3 584. Mesure ci-dessous.
 - **D-1310-6 — D-ak-2 tranché : lire `/moi/droits`**, pas regrouper par famille. Un droit de famille changerait ce que chaque
   service lit dans `perms[]`, et le détail devrait quand même être lu par `/moi/droits`, qui existe déjà.
+
+## Qui fixe l'autorité : les cinq états de `dirigeant`
+
+Pour un cabinet, `GET /moi/droits` ajoute `dirigeant: { etat, nom? }`. L'écran n'a besoin d'une phrase que pour qui n'a pas le droit
+`automatisations:autorite:fixer`.
+
+| `etat` | Ce qu'il veut dire | `nom` | Phrase d'écran |
+|---|---|---|---|
+| `ENREGISTRE` | un dirigeant est enregistré, et il peut fixer l'autorité | oui | « Seul le dirigeant du cabinet, {nom}, fixe ce que l'automatisation peut faire. Demandez-lui. » |
+| `FONDATEUR` | aucun dirigeant enregistré : la personne qui a ouvert le compte en tient lieu | oui | « Seul {nom}, qui a ouvert le compte du cabinet, fixe ce que l'automatisation peut faire. Demandez-lui. » |
+| `INCONNU` | ni dirigeant enregistré, ni fondateur connu : personne ne peut | non | « Aucun dirigeant n'est enregistré pour ce cabinet. Demandez au support de Prospera de l'enregistrer. » |
+| `HORS_DU_CABINET` | le dirigeant (ou le fondateur qui en tient lieu) n'est plus membre actif : parti, suspendu ou compte supprimé ; personne ne peut | non | « Le dirigeant du cabinet n'a plus accès à Prospera. Un administrateur du cabinet peut lui rendre son accès. S'il est parti, demandez au support de Prospera d'enregistrer le nouveau. » |
+| `SANS_LE_ROLE` | il est membre actif, mais n'est plus ni associé ni administrateur ; personne ne peut | oui | « {nom}, dirigeant du cabinet, n'est plus associé. Un administrateur du cabinet peut lui rendre ce rôle. Si le dirigeant a changé, demandez au support de Prospera d'enregistrer le nouveau. » |
+
+- **Champ absent** : organisation qui n'est pas un cabinet, compte `CLIENT_*`, ou version d'auth plus ancienne. L'écran dit alors
+  « Seul le dirigeant du cabinet fixe ce que l'automatisation peut faire. »
+- **D-1310-10 — le nom ne sort que pour un membre du cabinet.** Un compte `CLIENT_*` ne reçoit rien du tout, ni nom ni état ; une autre
+  organisation que celle du jeton est refusée avant toute lecture. Le nom d'une personne partie n'est pas rendu : il n'aide pas à agir.
+- **Dépendance : la phrase « demandez au support » n'est vraie que si le support a un geste.** Aujourd'hui aucun écran ne change le
+  dirigeant d'un cabinet, et la route interne (`naissance.controller.ts:109`) n'a encore aucun appelant (STORY-1199, « Nommé pour plus
+  tard »). La route du support est la story suivante de B, empilée sur #85 : elle passe **avant** l'ouverture de l'écran de l'autorité.
+
+## Confirmer une adresse par un clic, plus en ouvrant un lien (demande de A, 23/12)
+
+Des messageries ouvrent les liens toutes seules pour les vérifier. Un `GET` qui change l'identifiant de connexion et ferme les sessions,
+ou qui vérifie une adresse à la place de son propriétaire, est donc un défaut.
+
+- **D-1310-11 — deux `POST`, jeton dans le corps** : `/auth/confirm-email-change` et `/auth/verify-email`. Mêmes effets, mêmes refus,
+  même limite de débit que les `GET`, qui sont marqués `deprecated` dans #85.
+- **D-1310-12 — les `GET` et les anciens liens partent dans une petite PR suivante**, prête, à fusionner dès que A donne le SHA de ses
+  pages. Le lien du changement d'adresse suit le compte : application `/confirmer-adresse`, client d'un cabinet
+  `/espace/confirmer-adresse`, opérateur sans organisation `/confirmer-adresse` de la console. Un opérateur peut bien changer son
+  adresse : `POST /users/me/email` ne demande ni rôle ni organisation.
 
 ## Mesure (23/12, jeton RS256 signé, clé de 2 048 bits)
 

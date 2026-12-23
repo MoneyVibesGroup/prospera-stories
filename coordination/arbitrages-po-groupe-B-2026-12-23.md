@@ -1,6 +1,6 @@
 # Arbitrages du PO, groupe B : quatrième lot (23/12, sous-agent Fable, consigne de l'utilisateur du 16/12)
 
-12 points lus sur `origin/main` (`f498274`) : `stories/STORY-1255.md`, `coordination/journal-groupe-B.md` (lignes 202,
+15 points (1 à 12, 14 à 16) lus sur `origin/main` (`f498274`) : `stories/STORY-1255.md`, `coordination/journal-groupe-B.md` (lignes 202,
 203, 915, 916, contrats du 22/12), `frontend-stories/FE-183.md` (arbitrages de A, commit `c3868d8`), et le code de
 `_wt-b-auth-fe166` (`aefe90b`, PR auth #83 en brouillon). Aucun dépôt modifié, Docker non lancé.
 
@@ -9,9 +9,10 @@ Trois natures :
 - **[P]** tranché mais PROVISOIRE : un juriste ou un expert-comptable doit confirmer (question en fin de fichier) ;
 - **[U]** réservé à l'utilisateur (dépense, engagement juridique) : non tranché, recommandation seulement.
 
-Bilan : 12 points tranchés (9 [T], 2 [P], 1 mixte [T]/[P] au point 7) ; 9 CONFIRMÉS, dont 5 avec un ajout (2, 3, 6,
-8, 11) ; **3 CHANGÉS** (points 7 et 10, FE-166 ; point 12, STORY-1282, ajouté le 23/12 à la demande de B et D), tous à
-faire avant l'ouverture ; 2 suites [U] nommées (points 3 et 5) ; aucun arbitrage de A pour FE-183 n'est contredit.
+Bilan : 15 points tranchés (12 [T], 2 [P], 1 mixte [T]/[P] au point 7) ; 11 CONFIRMÉS, dont 6 avec un ajout (2, 3, 6,
+8, 11, 14) ; **4 CHANGÉS** (points 7 et 10, FE-166 ; 12, STORY-1282 ; 16, STORY-1310 ; points 12 et 14 à 16 ajoutés le
+23/12 à la demande de B et D), tous à faire avant l'ouverture ; 2 suites [U] nommées (points 3 et 5) ; aucun arbitrage
+de A pour FE-183 n'est contredit. Le point 13 (moteur d'installation) sera publié avec sa propre story.
 
 ## STORY-1255 (apprentissage des modèles sous accord du client)
 
@@ -138,6 +139,44 @@ membre part vers cette même boîte. Le compte visé est celui d'un associé : t
     Avant l'ouverture : oui, avant les gestes Accepter / Écarter de FE-192. L'autre voie (attendre le module `assistant`)
     est écartée : elle livre une file morte, et ce module n'a pas de date.
 
+## STORY-1310 (droits des agents sous mandat ; `automatisations:autorite:fixer`)
+
+Lu : `stories/STORY-1310.md` (`origin/main` `02989d3`, D-1310-1 à -3) et `_wt-b-auth-1281-droits` (`d88979f`, auth #85).
+
+14. **D-1310-2** (ni dirigeant enregistré ni fondateur connu : personne n'a le droit, pas même un associé unique) —
+    **[T]** CONFIRME, avec un ajout à coder. Raison : ce droit fixe ce que l'automatisation peut faire ; le donner au
+    « seul associé présent » serait deviner le dirigeant, et un compte associé pris suffirait. L'issue existe déjà et
+    n'est pas dans auth : le dirigeant s'enregistre par le contrat du client (son signataire devient le DG enregistré,
+    STORY-1199, D-1199-12), que le moteur pose par `PUT /interne/organisations/{id}/dirigeant` ; un cabinet né d'une
+    inscription a son fondateur (`createdBy`). Le cas vide est donc celui d'un cabinet né du moteur sans contrat posé,
+    ou d'un dirigeant parti. Ce qui manque : l'écran ne peut pas le dire, `GET /moi/droits` ne rend que des listes de
+    droits. **À coder par B (auth #85)** : `GET /moi/droits` rend `dirigeant { etat, nom? }`, `etat` ∈ `ENREGISTRE`,
+    `FONDATEUR`, `INCONNU`, `HORS_DU_CABINET` (désigné mais plus membre actif), `SANS_LE_ROLE` (désigné, ramené à
+    collaborateur) ; tiré de `dirigeantDe`, sans seconde définition ; cliché `openapi.json`, test par état. L'écran
+    (FE-192, → D et A) dit alors « Seul le dirigeant du cabinet, Prénom Nom, fixe ce que l'automatisation peut
+    faire » ou « Aucun dirigeant n'est enregistré pour ce cabinet : demandez-le au support de Prospera ». Avant
+    l'ouverture de l'écran de l'autorité : oui.
+    **Précisé par B le 23/12** : aucun service n'appelle encore la route interne (STORY-1199, « Nommé pour plus tard »),
+    et la console n'a pas de geste. « Demandez-le au support » suppose donc la route du support, story suivante de B,
+    livrée avant l'ouverture de l'écran de l'autorité.
+15. **Un dirigeant ramené à collaborateur perd le droit** (D-1310-1) — **[T]** CONFIRME. Raison : un collaborateur qui
+    fixerait l'autorité des agents aurait plus de pouvoir que son rôle ; le droit revient seul s'il redevient associé,
+    et personne ne le reçoit à sa place (un autre associé ne se l'attribue pas en le rétrogradant). Rien à coder de
+    plus : l'état `SANS_LE_ROLE` du point 14 suffit à le dire. Pas de refus de la rétrogradation du dirigeant : le
+    cabinet reste maître de ses rôles, et le coût ne vaut pas le cas.
+16. **D-1310-3** (après un changement de dirigeant, l'ancien garde le droit jusqu'à la fin de son jeton, 15 minutes) —
+    **[T]** **CHANGE : le délai n'est pas accepté pour ce droit, mais fermer les sessions n'est pas le remède.**
+    Raison : fermer les sessions empêche de rafraîchir, pas d'user d'un jeton d'accès déjà émis (c'est la limite
+    écrite pour FE-166 : « un jeton déjà émis vit jusqu'à 15 minutes ») ; ce serait une déconnexion sans effet sur le
+    risque. Le dirigeant change le plus souvent à un départ ou à un conflit : c'est le moment où l'ancien ne doit plus
+    pouvoir élargir l'autorité des agents. Correction à la source, pour ce seul droit : la garde qui protège
+    « fixer l'autorité » dans `prospera-ia-service` ne se fie pas à `perms[]` ; elle lit `GET /moi/droits` (résolution
+    à l'instant, déjà lue par `financement` et `ged`) avec le jeton de l'appelant, et refuse si le droit n'y est pas
+    ou si auth ne répond pas (fermé). Coût : un appel sur un geste rare. Les autres droits gardent le délai de 15
+    minutes, comme partout. **À faire** : B corrige D-1310-3 dans la fiche et l'annonce au contrat (→ D, STORY-1281 /
+    ia #41 : la garde et son test, ancien dirigeant refusé avec un jeton encore valide) ; rien à changer dans auth
+    #85 (`dv` avance déjà dans la transaction). Avant l'ouverture du geste : oui.
+
 ## Ce qui change dans le code
 
 | Point | Dépôt | Changement | Avant l'ouverture |
@@ -147,6 +186,8 @@ membre part vers cette même boîte. Le compte visé est celui d'un associé : t
 | 7 | docs (B), console (D) | procédure du support ; phrase d'aide sous « précision » | oui (procédure) |
 | 8 | `prospera-auth-service`, notification (D) | e-mail aux autres opérateurs (`second-facteur-reinitialise-support-operateur`) | oui (avancé du lot 11, #83) |
 | 12 | `prospera-ia-service` (module `automatisations`, balayage) | route de décision unique, droit `automatisations:arbitrage:decider`, bornes 25 / 100, effet au `statut.change`, exception exacte de `route-ecriture-statut` et son test ; AD-41, D-1282-7, -10, -11, Q-1282-5 corrigés | oui (avant FE-192) |
+| 14 | `prospera-auth-service` (#85), écran FE-192 | `GET /moi/droits` rend `dirigeant { etat, nom? }` ; l'écran dit qui fixe l'autorité, ou qu'aucun dirigeant n'est enregistré | oui (avant l'écran) |
+| 16 | `prospera-ia-service` (1281, ia #41), fiche 1310 | la garde de « fixer l'autorité » lit `GET /moi/droits` à l'instant, fermée si auth se tait ; D-1310-3 corrigé | oui |
 | 2 | docs | écart écrit dans AD-13 | non |
 
 ## Questions pour le juriste et l'expert-comptable ([P])
