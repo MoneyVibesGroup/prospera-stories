@@ -43244,7 +43244,7 @@
         return '';
       }
       function aideAutrement(x) {
-        if (x.statut !== 'VALIDEE') return 'L’ancienne (n° ' + esc(x.id) + ') est encore au brouillard. Retirez l’import d’alors : ce fichier est relu aussitôt, et la bonne prend sa place. Si vous l’importez quand même, les deux seront au brouillard.';
+        if (x.statut !== 'VALIDEE') return 'L’ancienne (n° ' + esc(x.id) + ') est encore au brouillard. C’est la même pièce, corrigée : retirez l’import d’alors, ce fichier est relu aussitôt et la bonne prend sa place. Ce sont deux pièces différentes qui portent le même numéro : importez-la quand même, les deux seront au brouillard.';
         if (!x.cp) return 'L’ancienne (n° ' + esc(x.id) + ') est validée, elle ne se retire plus. Si vous importez celle-ci, les deux compteront tant que l’ancienne n’est pas contre-passée.';
         return x.cp === 'VALIDEE' ? 'L’ancienne (n° ' + esc(x.id) + ') est contre-passée : si vous importez celle-ci, elle prend sa place.' : 'L’ancienne (n° ' + esc(x.id) + ') est validée, et sa contre-passation attend au brouillard : si vous importez celle-ci, les deux compteront tant que cette contre-passation n’est pas validée.';
       }
@@ -43279,7 +43279,7 @@
         var i = importDe(c, id), ent, v, n, h;
         if (!i || !U.conf || U.conf.id !== id || U.conf.ou !== ou) return '';
         ent = S.brou[c].filter(function (x) { return x.import === id; }); v = ent.filter(function (x) { return x.statut === 'VALIDEE'; }).length; n = ent.length - v;
-        h = ou === 'liste' ? 'Retirer ' + (n > 1 ? 'ces ' + n + ' écritures' : 'cette écriture') + ' du brouillard ?' + (v ? '' : ' Le fichier peut être redéposé.') : 'Retirer du brouillard ' + (n > 1 ? 'les ' + n + ' écritures' : 'l’écriture') + ' de l’import « ' + esc(i.nom) + ' » du ' + jjmmaa(i.le) + ' ? Ce fichier est relu aussitôt, sans le déposer de nouveau.';
+        h = ou === 'liste' ? 'Retirer ' + (n > 1 ? 'ces ' + n + ' écritures' : 'cette écriture') + ' du brouillard ?' + (v ? '' : ' Le fichier peut être redéposé.') : 'Retirer du brouillard ' + (n > 1 ? 'les ' + n + ' écritures' : 'l’écriture') + ' de l’import « ' + esc(i.nom) + ' » du ' + jjmmaa(i.le) + ' ? Ce fichier est relu aussitôt, sans le déposer de nouveau. Ce que vous avez corrigé au brouillard sur ' + (n > 1 ? 'ces écritures sera perdu : elles reviennent telles que ce fichier les contient.' : 'cette écriture sera perdu : elle revient telle que ce fichier la contient.');
         if (ou !== 'liste') { var R = etudier(c), ici = R ? R.E.map(function (e) { return e.g.journal + '|' + e.g.piece; }) : [], perdues = ent.filter(function (x) { return x.statut !== 'VALIDEE' && ici.indexOf(x.journal + '|' + x.piece) < 0; }).length; if (perdues) h += ' ' + pl(perdues, 'n’est pas dans ce fichier : elle ne reviendra pas.', 'ne sont pas dans ce fichier : elles ne reviendront pas.'); }
         if (v) h += ' ' + pl(v, 'écriture déjà validée reste : le fichier redéposé la reconnaîtra', 'écritures déjà validées restent : le fichier redéposé les reconnaîtra') + ', rien ne se double.';
         return '<div class="foot" style="display:block" data-ime-conf><div class="ime-note warn">' + IC.warn + '<span>' + h + '<span class="ime-acts" style="margin-top:0.45rem">' + boutonIme('retirer-oui', id, 'Oui, retirer', 'btn-primary') + ' ' + boutonIme('garder', id, 'Garder') + '</span></span></div></div>';
