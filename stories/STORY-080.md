@@ -11,6 +11,10 @@
 **Sprint :** 15 (EXTENDED)
 **Service :** `balance-service` (:3007)
 **Couvre :** FR-A03 (détermination des 2 axes)
+**Complément du 23/12/2026** (balance **#225**, en brouillon) : la proposition seule se lit sur
+`GET /dossiers/{dossierId}/profil-societe/regime/proposition?debut&fin`, ouverte au collaborateur affecté. Sur les deux routes,
+l'avertissement « Un régime est déjà en vigueur » compare la proposition à la décision datée **du dossier**, au début de
+l'exercice, et plus au régime du cabinet ; sans décision, il ne paraît pas.
 
 > **Deux axes, pas un seul — l'erreur classique que ce système ne doit pas commettre.** Une approximation fréquente consiste à confondre « régime synthétique » et « SMT ». Ce sont **deux axes indépendants** (corrélés en pratique, mais **jamais** déduits l'un de l'autre) :
 > - **Axe comptable (OHADA)** : **Système Normal (SN)** vs **Système Minimal de Trésorerie (SMT)** → détermine le **plan de comptes** et le **gabarit de liasse**.

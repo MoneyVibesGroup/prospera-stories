@@ -59,6 +59,11 @@ tenu en local par l'équipe (`PROSPERA/tmp/securite-683-suites/`).
 - **D-694-7** — Deux invariants : tout contrôleur hors chemin `dossiers/:dossierId` porte le garde dédié ou
   une raison écrite ; tout fichier qui lit « Mon cabinet » est recensé avec sa raison (revue de code).
 
+- **Complément du 23/12 à D-694-5** (balance **#225**, en brouillon, empilée sur #222) — la vue du régime reste réservée à
+  l'administrateur, mais la **proposition** se lit sur sa propre route,
+  `GET /dossiers/{dossierId}/profil-societe/regime/proposition?debut&fin`, à la portée ordinaire du dossier et au droit de ses
+  balances. Elle ne lit que le dossier de l'URL et ne rend ni `enVigueur` ni `historique`.
+
 ## Progress Tracking
 
 **Statut : `ready-for-dev` (2026-10-02).** Créée à la clôture de STORY-683 (AC-4).

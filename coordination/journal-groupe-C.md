@@ -1159,6 +1159,12 @@ seulement.
      paquet : `409 ZONE_IMPLANTATION_INCONNUE` (`details.zone`, `details.zonesPubliees`). `GET …/fiscal/regime-derogatoire`
      rend aussi `zoneImplantation` et `avertissementsRegimeDerogatoire`, et prend `zoneImplantation` pour l'aperçu.
      **→ B** : #224 se déploie avant votre première émission ; une décision lue avant elle perdrait sa zone.
+  4. **Proposition de régime, route à part (#225, empilée sur #222, demande de A)** :
+     `GET /dossiers/{dossierId}/profil-societe/regime/proposition?debut&fin` rend `proposition` (ou `null` et
+     `propositionAbsente`), sans `enVigueur` ni `historique`. Droit : celui de `GET /dossiers/{dossierId}/balances`,
+     collaborateur affecté compris ; aucun profil « Mon cabinet » requis. L'ancienne route garde son format et reste à
+     l'administrateur. Sur les deux, l'avertissement de changement de régime se compare à la décision datée du dossier, plus
+     au régime du cabinet. **→ A** : l'écran du client appelle la nouvelle route, avec `debut` et `fin`.
 
 - **2026-12-23, STORY-1311 — la table des transitions `2026.3` (`prospera-sinistres-service`, annoncé avant le code).** Tout
   nouveau dossier s'ouvre sous `2026.3` ; `2026.1` et `2026.2` restent, inchangées, pour les dossiers déjà ouverts. Ligne
