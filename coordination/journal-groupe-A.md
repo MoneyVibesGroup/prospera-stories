@@ -494,17 +494,26 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
-- **→ C (`fiscal-service`, `balance-service`) (2026-12-22, FE-102, sans Docker)** — **ouverte**, rien ne bloque l'écran. Contrat
-  relevé sur `dev` (fiscal `64ee7ae`, balance `836a23c`).
-  1. **Le statut d'une version précise.** `…/statut` ne rend que la version octroyée pour l'année ; une obligation ou un exercice
-     rattachés à une version plus ancienne s'affichent « Statut non lu ». Demande : la lire par version ou par empreinte.
-  2. **La version dans le tampon de `balance-service`**, et de quoi lire le statut sans le module « Déclarations » : aujourd'hui, un
-     cabinet qui n'a que l'Atelier voit « À valider », sans version ni sections.
+- **→ C (`fiscal-service`, `balance-service`) (2026-12-22, FE-102, sans Docker)** — **ouverte**, rien ne bloque l'écran ; priorités
+  arbitrées par Fable le 23/12, par délégation de l'utilisateur. Contrat relevé sur `dev` (fiscal `64ee7ae`, balance `836a23c`).
+
+  **Avant l'ouverture :**
+  1. **Le paquet 2027**, droit commun et zone franche : `balance-service` ne porte que 2024 à 2026. Et la réponse des deux services
+     pour un exercice 2027 tant qu'il manque. L'assistant de création prend `404` ou `422` pour « aucun barème publié » et montre
+     alors 2026 ; un exercice clos en 2026 n'est pas touché.
+  2. **Des mises en garde lisibles** : un texte court pour le comptable, distinct de la note interne. L'écran tait celles
+     d'aujourd'hui, qui citent des numéros de story et des constantes.
   3. **Zone franche : confirmer `type=entreprise-zone-franche`** dans `…/statut`. L'écran s'en sert ; rien au contrat ne le promet.
-  4. **Des textes lisibles** : un intitulé français par section, et des mises en garde sans numéro de story ni constante. L'écran
-     tait celles d'aujourd'hui.
-  5. **Plus tard** : valideur et date d'un référentiel comptable `certifie`. Sans eux, l'écran écrit « Validé par un expert » sans
-     dire qui ; aucun ne l'est aujourd'hui.
+
+  **Plus tard :**
+  4. **Le statut d'une version précise**, par version ou par empreinte, avant la première validation consignée : `…/statut` ne rend
+     que la version octroyée pour l'année.
+  5. **La version dans le tampon de `balance-service`**, et de quoi lire le statut sans le module « Déclarations ».
+  6. **Un intitulé français par section** du paquet.
+  7. **Valideur et date d'un référentiel comptable `certifie`** ; aucun ne l'est aujourd'hui.
+
+  **Pour information** : l'écran affiche `imfProportionnel` (STORY-1284). `ZONE_IMPLANTATION_NON_RENSEIGNEE` et `zoneImplantation`,
+  servis aussi, ne sont encore lus par aucun écran : à reprendre par A.
 - **→ C (`balance-service`, `bilan-service`) (2026-12-22, FE-183)** — **ouverte**. Tranché par Fable le 22/12, par délégation de
   l'utilisateur : **le code NAEMA du dossier est la seule source**.
   1. **Avant l'ouverture : le `codeNaema` du profil suit celui du dossier et ne s'écrit plus par le profil.** Aujourd'hui les deux
