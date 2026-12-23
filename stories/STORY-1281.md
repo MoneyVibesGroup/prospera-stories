@@ -238,9 +238,20 @@ Demande de B, tranchée par délégation du PO (sous-agent Fable).
     hors contrat : `503 DROITS_INDISPONIBLES`, rien n'est écrit.
   - Une baisse, ou la même valeur, se passe de cette vérification : la comparaison se fait avec la valeur en base, dans la
     transaction. Le droit de celui qui agit est toujours relu.
-- **À décider — les mandats d'un associé parti restent actifs** (relevé le 23/12, pas codé). `ia` ne lit aucun fait
-  d'identité : un associé retiré, suspendu ou sans le rôle garde ses mandats jusqu'à leur échéance (douze mois au plus). Sans
-  effet tant qu'aucun exécutant n'est branché ; **à corriger avant le premier exécutant**.
+- **D-1281-28 — Un mandat ne survit pas au départ de l'associé qui l'a délivré.** Codé le 23/12 (`MNV-1281-suites` et
+  `MNV-1281-notif`), **tests pas encore joués**.
+  - `ia` consomme `identity.droits.changed@1` et relit l'état des délivreurs chez auth (`POST /interne/associes/etats`, secret
+    `ASSOCIES_JETON_IA`) ; même lecture en rattrapage, toutes les cinq minutes, un cabinet par seconde.
+  - `SANS_LE_ROLE` ou `HORS_DU_CABINET` : ses mandats actifs sont suspendus, avec un fait par délivreur (cause `DELIVREUR_PARTI`,
+    adressé au dirigeant en place), dans la même transaction. S'il revient, ils restent suspendus.
+  - Pas de dirigeant : la suspension n'attend pas ; l'avis part au premier dirigeant en place, une seule fois.
+  - Auth muet, 401, 429 ou réponse hors contrat : rien n'est suspendu, l'échec est au journal, le passage suivant relit.
+  - Personne d'associé **et** aucun dirigeant : auth répond la même chose d'une organisation qui n'est pas un cabinet. Rien n'est
+    suspendu sur cette seule réponse. `ia` joint à sa demande les autres associés qu'il connaît : un seul encore là lève le doute.
+    Limite : un cabinet vidé de tous ses associés connus, sans dirigeant, garde ses mandats actifs, en erreur au journal.
+- **D-1281-29 — Un fait impubliable n'arrête plus la boîte d'envoi** (défaut relevé le 23/12, confié par B). Topic inconnu de la
+  version, ou fait hors contrat : écarté (`ecarteLe`, `ecarteMotif`), dit en erreur, relu toutes les heures et publié sous le même
+  `eventId` dès que la version le sait. Une panne de Kafka n'écarte rien. Codé, **tests pas encore joués**.
 
 ## Questions au PO (avec leur défaut)
 
@@ -275,6 +286,9 @@ Demande de B, tranchée par délégation du PO (sous-agent Fable).
   pas encore posée : `ia` garde ses copies provisoires jusque-là.
 - **→ B (auth, 23/12)** : `GET /api/v1/organizations/me/associes/{userId}`, qui rend `etat` parmi `ASSOCIE`, `SANS_LE_ROLE`,
   `HORS_DU_CABINET` (D-1281-27). ✅ contrat #1814, livrée avec STORY-1316.
+- **→ B (auth, 23/12)** : `POST /api/v1/interne/associes/etats` (D-1281-28). ✅ contrat #1815 ; seconde cause du fait, #1816.
+  Reste demandé : un champ `cabinet: boolean` toujours présent, pour ne plus confondre un cabinet vide et une organisation qui n'en
+  est pas un.
 - **→ poste 1** : l'exécutant `assistant` (consommer la demande, publier le résultat) ; les suites de pile.
 
 ## Rempart : R7
