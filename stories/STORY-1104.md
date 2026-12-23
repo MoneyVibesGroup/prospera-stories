@@ -446,6 +446,23 @@ Codé dans `prospera-bilan-service`, branche `c-financement-fe152` (contrat anno
 - **AC-8** : trésorerie, besoin 25 000 000 ⇒ apport 0, demandé 25 000 000, aucun avertissement, `repereApport: null` ; un apport
   saisi reste après un changement de type, un apport par défaut suit le type.
 
+## Correctif du 2026-12-23 (trouvé en codant FE-153) — plusieurs fichiers pour une pièce, retirer un fichier
+
+Codé dans `prospera-bilan-service`, branche `c-financement-fe153` (contrat annoncé dans « ⚠ Contrats » du journal de C).
+
+- **D-1104-33 — Deux pièces gardent plusieurs fichiers en vigueur** (amende D-1104-9, « un seul document courant par cible ») :
+  `RELEVES_BANCAIRES` et `CONTRATS_CLIENTS`. Un dépôt y **ajoute** ; le champ facultatif `remplace: <documentId>` ne fait passer `REMPLACE` que
+  ce fichier (`404 DOCUMENT_INTROUVABLE`, `409 CONFLIT_CONCURRENT` s'il n'est plus courant). Toute autre cible garde un seul courant, et `remplace`
+  y dit quel fichier le membre a vu.
+  - Le document range `emplacement` (interne) : `null` pour une cible ordinaire, un identifiant propre à chaque fichier ajouté, repris par
+    celui qui le remplace. L'index unique des documents courants le compte : deux dépôts simultanés d'une cible ordinaire ne
+    laissent toujours qu'un courant.
+  - **Au démarrage** : le nouvel index se crée, puis l'ancien se retire, lui seul et par son nom. Rejouable ; aucun document n'est
+    réécrit. Une panne n'arrête pas le service : jusqu'au démarrage suivant, un ajout répond `409`, rien n'est perdu.
+- **D-1104-34 — Retirer un fichier** : `DELETE …/documents/{documentId}` (droit `preparer`, brouillon), pour ces deux pièces seulement
+  (`422 RETRAIT_NON_ADMIS` ailleurs : on remplace). Le document passe `RETIRE` ; ses octets et sa ligne d'historique restent. Rejouable.
+- **AC-9** : après la mise à jour, l'ancien index n'existe plus et deux courants d'une même cible ordinaire restent impossibles.
+
 ## Hors périmètre
 
 - La lecture automatique (OCR) du pro forma : nommée, sans fiche (journal de A).
