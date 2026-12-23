@@ -494,6 +494,19 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ D (`document-service`) (2026-12-23, FE-143, sans Docker)** — **ouverte**, rien ne bloque l'écran. Contrat relevé sur `dev` `b97c613`.
+  1. **Les valeurs lues par la machine** (tiers, date, montant, numéro) sur la pièce ou son suivi de lot : seul le texte brut est servi. Une
+     pièce déposée à l'écran n'a donc rien à « garder » ; elle se classe à la main.
+  2. **Dire combien de pièces réservées sont omises** dans `GET fonds/{n}/pieces` et dans la recherche, comme `lignesMasquees` d'un
+     bordereau. Sans cela, l'écran écrit seulement que la liste « peut » être incomplète.
+  3. **`lotId` et `original { boiteId, cote, presence }`** dans `GET fonds/{n}/pieces`, et `presence` dans la recherche : aujourd'hui l'écran
+     feuillette la recherche pour compter le papier, et renonce au-delà de 1 000 pièces.
+  4. **Des réponses typées dans l'OpenAPI** (fonds, pièces, boîtes, réceptions, sorties, récolements, restitutions, suivi d'un lot, quota) :
+     le front les écrit à la main (AC-5).
+  5. **Plus tard** : qui a ouvert le fonds (`ouvertPar`).
+- **→ B (`dossier-service`) (2026-12-23, FE-143)** — **ouverte**. L'archiviste (`CAB_ARCHIVISTE`) n'ouvre que la fiche des dossiers dont il est
+  contributeur ; les archives des autres clients lui restent fermées. Demande : la lecture de la fiche pour ce rôle, ou la règle écrite
+  « l'archiviste est contributeur des dossiers qu'il range ». Contournement : l'ajouter aux contributeurs.
 - **→ C (`fiscal-service`, `balance-service`) (2026-12-22, FE-102, sans Docker)** — **ouverte**, rien ne bloque l'écran. Contrat
   relevé sur `dev` (fiscal `64ee7ae`, balance `836a23c`).
   1. **Le statut d'une version précise.** `…/statut` ne rend que la version octroyée pour l'année ; une obligation ou un exercice
@@ -1397,11 +1410,11 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   (maquette validée le 29/11) : (1) ranger la pièce exportée au dossier de révision : aucune route ni écran ne la reçoit
   (classement d'archives FE-151 bloqué) — l'écran le dit « pas encore disponible » ; (2) le moteur d'export ne lit ni le logo
   ni la couleur du cabinet (comme pour FE-038). Détail dans `frontend-stories/FE-077.md`.
-- → B (29/11, FE-143, `document-service`, circuit des lots) — **ouverte, à servir avant le code de FE-143** (maquette validée le
+- → B (29/11, FE-143, `document-service`, circuit des lots) — ✅ **close : servie le 01/12** (document-service #45, `GET lots?fonds=` et `fondsNumero` à `POST lots` ; vérifié le 23/12). Demande d'origine (maquette validée le
   29/11) : aucune route ne liste les lots (seuls `POST /lots`, `GET /lots/{id}`, `POST /lots/{id}/etat`) et un lot n'est rattaché
   à aucun client à sa création. Demande : un `dossierId` ou `fondsNumero` facultatif à `POST /lots` et un `GET …/lots?fonds=`.
   Sans cela l'écran ne montre que les lots dont une pièce est déjà au fonds. Détail dans `frontend-stories/FE-143.md` (écart 1).
-- → D (29/11, FE-143, `notification-service`) — **ouverte, non bloquante** : les rappels par e-mail d'un original sorti et rendu
+- → D (29/11, FE-143, `notification-service`) — ✅ **close : servie par STORY-1166** (cloche et e-mail). Demande d'origine : les rappels par e-mail d'un original sorti et rendu
   en retard ne partent pas (le fait n'est pas consommé) ; à couvrir par STORY-1166 du lot 8 (cloche et e-mail des faits `ged.*`)
   si le fait du retard en fait partie. L'écran dit « bientôt », sans rien promettre. Détail dans `frontend-stories/FE-143.md` (écart 4).
 - → B (29/11, FE-151, `document-service`, mémoire de classement, STORY-1100) — **ouverte ; points 2 et 3 à corriger avant le code**
