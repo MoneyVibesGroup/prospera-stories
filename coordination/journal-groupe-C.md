@@ -19,6 +19,10 @@
   sans Docker ; fiche `frontend-stories/FE-032.md` (done), captures validées (22, 1280/360). Rendus sans maquette validés,
   à porter au prototype : encart « balance après détermination du résultat », tableau à 360 px (libellé figé, montants
   défilants). Export → FE-038 ; contrôles 3 et 5 attendus de FE-078 (→ A) ; repères CA/VA/EBE sur `XB`/`XC`/`XD` (SYSCOHADA).
+- 🖥 STORY-1311 — **en cours (sans Docker)** : l'amendement `2026.3` de la table des sinistres (arbitrages de Fable
+  Q-PO-1296-4 et Q-PO-1297-3) : ligne 14b `EN_VALIDATION → ORDRE_EMIS` (l'accord rangé repris après un rejet, sans
+  nouvelle offre) ; la quittance d'un ordre électronique séparée de sa libération, dans les deux sens. Branche `MNV-1311`,
+  base `MNV-1297`. Fiche : `stories/STORY-1311.md`.
 - 🖥 STORY-1297 — **code** : sinistres #41, à intégrer sous Docker (`MNV-1297`, tête `32e1387`, base `MNV-1296`, après
   #34 → #40). La quittance née avec l'ordre, signée avant tout paiement électronique ; le chèque émis (17), remis au
   guichet (20), opposé (21), paliers du chèque non retiré ; statut écrit = statut dérivé ; route `quittance` ; deux faits
@@ -1134,6 +1138,17 @@ seulement.
   PR empilée sur `MNV-1240` (D-1285-11).
 
 ## ⚠ Contrats
+
+- **2026-12-23, STORY-1311 — la table des transitions `2026.3` (`prospera-sinistres-service`, annoncé avant le code).** Tout
+  nouveau dossier s'ouvre sous `2026.3` ; `2026.1` et `2026.2` restent, inchangées, pour les dossiers déjà ouverts. Ligne
+  neuve **`14b`** (route unique, champ `ordre` de la 14) : `EN_VALIDATION → ORDRE_EMIS`, `ACC`, conditions
+  `VALIDATION_ACQUISE`, `ACCORD_ENREGISTRE`, `MONTANT_VALIDE`, `SEPARATION_DES_TACHES`, `AUCUN_SIGNAL_BLOQUANT` : après un
+  rejet (19) et une revalidation (10a) au plus égale à l'accepté, l'accord rangé fait naître un nouvel ordre sans nouvelle
+  offre (raisons de refus neuves `AUCUN_ORDRE_REJETE`, `NOUVELLE_OFFRE_REQUISE`). Paramètre de séparation `2026.2`
+  (`14b` → `ENREGISTRER_ACCORD`). `…/liberation` et `…/quittance` (`SIGNER`) refusent `SEPARATION_DES_TACHES` (cumul 15)
+  sur un ordre électronique : qui signe ne libère pas, qui libère ne signe pas. Vue : `reglements.ordres[].reprise?`.
+  **Aucun fait neuf, manifeste inchangé.** Pour les écrans (A) : la 14b apparaît dans `transitionsPossibles` de `ACC` en
+  `EN_VALIDATION`. Fiche : `stories/STORY-1311.md`.
 
 - **2026-12-22, STORY-1297 — la quittance et le chèque (`prospera-sinistres-service`, annoncé avant le code).** Deux faits publiés
   pour la première fois (déjà au manifeste `sinistres`, aucun changement de manifeste) : `sinistres.quittance.changed@1` (état
