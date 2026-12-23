@@ -4,6 +4,13 @@
 
 ## État
 
+- **FE-091 (lot 9, 5 pts) — DONE le 23/12** : liasse au système minimal de trésorerie, onglets pilotés par le référentiel,
+  frontend-expert-comptable #136 (`dev` `e1c28ac`), sans Docker ; fiche `frontend-stories/FE-091.md` (done), captures
+  validées (28, 1280/360). Vitest complet : 42 échecs sous charge, rejoués à part (296/296), suite non relancée d'un bloc.
+  Rien vérifié contre un service déployé. **Non tenus** : notes du SMT (absentes de `smt-togo@1.1`), comparaison au seuil
+  de l'art. 13 (publié nulle part). **Tâche backend de C n° 8** (`bilan-service`, prioritaire, après #238) : (c) l'axe SN/SMT
+  d'une entreprise n'est pas lu (409 `REFERENTIEL_AMBIGU`, ou liasse au SN pour une balance au SMT) ; (a) notes du SMT ;
+  (b) seuils de l'art. 13 ; (d) CRD/CRE/CRF à 0 sans « non calculé » ; (e) libellés de contrôles et mots internes.
 - **FE-033 (lot 9, 5 pts) — DONE le 22/12** : TFT, notes annexes et contrôles de cohérence, frontend-expert-comptable #129
   (`dev` `2e13b3b`), sans Docker ; fiche `frontend-stories/FE-033.md` (done), captures validées (32, 1280/360). Hors
   story : « Aller à une note » → FE-092 (A), intermontants DSF → FE-078 (A), compléments → FE-080. Écart du TFT de démo à
@@ -526,6 +533,9 @@ seulement.
   l'a fait) et demande à D toute modification, ici.
 
 ## Demandes aux autres groupes
+
+- **→ A (FE-102, FE-123), pour information (23/12, FE-091, front #136)** : le badge du référentiel du Bilan
+  (`referentiel-badge.tsx`) affiche maintenant le statut de validation et la provenance (norme, zone, pays, devise).
 
 - **→ D (22/12, STORY-1296, amendement `paiement` « règlements de sinistres » du 2026-11-13, après le reste d'EPIC-231) : le côté paiement de l'ordre de règlement**
   dans `prospera-paiement-service` (rien n'y existe sur `origin/dev` `2de87a2`) : (1) consommateurs de `sinistres.reglement.ordonne@1`, `.libere@1`, `.annule@1`
