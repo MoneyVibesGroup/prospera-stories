@@ -956,6 +956,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ A (2026-12-22, FE-169, comptabilité) : l'import d'écritures, onze points** — 🔄 **STORY-1315 en cours** (23/12), les onze points dans une seule story ; contrat annoncé (« ⚠ Contrats » du 23/12). Point 9, la réponse : un import sans progrès depuis 2 minutes est défait par le service, et le fichier se redépose aussitôt.
 - **→ C (2026-12-22, STORY-1272) : `missions` 0.11.0 (clause C11 de `cabinet/redaction-sourcee@1`)** — ✅ **servie par B** (23/12) : plateforme **#70** (dev `5f99e06`, `contrats-ia-v12`, ligne `EN_SERVICE`) ; catalogue **#156** (dev `9a78748`, manifeste recopié de `222ae7a`, sha256 `3d4cf590…`) ; ia **#44** (dev `7aa2e7b`, copies v12 et `missions` 0.11.0). La demande « at » (neuf lignes `EN_SERVICE`) est servie côté ia par **#37** (dev `b2c2379`).
 - **→ A (2026-12-23, FE-166, auth) : le geste du support se ferme quand un autre associé peut agir** — arbitrage du PO du 23/12 (point 10) — 🔄 **code prêt, en file Docker de B** : auth **#83** (brouillon, `MNV-fe166` `202573a`, toujours empilée sur #82). Deux contrats du 23/12 (« ⚠ Contrats »). Pour l'écran de l'associé : la piste gagne `derogation`, `associesEmpeches[]` et `associesIgnores[]` ; à afficher sur la ligne `REINITIALISE` quand `parLeSupport` est vrai. Rien d'autre ne change pour le cabinet. Ce point remplace deux lignes « Au PO » ci-dessous (geste réservé au cas où aucun autre associé ne peut agir : **oui** ; preuve d'identité : procédure écrite).
   - Preuves sans Docker (Node 24, `0ba29ae`) : tsc, lint complet, build 0 ; jest 1760/1761 (les 4 suites du binaire Kafka passent, 25/25, avec un module factice) ; e2e 299/299 ; mutations 90/90 tuées ; cliché OpenAPI. Trouvé par l'e2e : le filtre d'erreurs perdait `associes[]` et `raison` au bord HTTP ; ils passent désormais.
@@ -1068,6 +1069,16 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
+
+- **2026-12-23, STORY-1315 (demande de A, FE-169, onze points) : `prospera-comptabilite-service`, l'import d'écritures retiré, repris et reconnu pièce par pièce — annoncé avant le code.** Fiche : `stories/STORY-1315.md` (tableaux des champs, ce que l'écran retire).
+  - **Neuf : `DELETE …/imports/ecritures/{importId}`**, droit `comptabilite:ecriture:saisir`, `200` : `retirees`, `dejaRetirees`, `restantes[]` (les validées, nommées), `fichierLibere`. Le fichier se redépose quand plus aucune écriture ne reste.
+  - **Décisions** : `reporterLes[]` et `nouvelles[]`, des noms « AC A-0001 » comme dans `problemes[].ecriture`. `reporter: true` vaut toujours pour tout le fichier.
+  - **Aperçu** : `aCreer`, `dejaPresentes[]`, `referencesDePiece[]`, `reportees[]`, `deviseDuDossier`. **Vue d'un import** : `etat`, `ecrituresCreees[].statut` / `numero` / `montant`, `dejaPresentes[]`, `repriseLe`, `interrompu` ; statut neuf `EN_RETRAIT`. Liste : `?limite=` et `?apres=`, toujours un tableau.
+  - **Problèmes neufs** : `DEVISE_DIFFERENTE_DU_DOSSIER`, `ECRITURE_DEJA_IMPORTEE_AUTREMENT`. **Refus neufs, `409`** : `ECRITURES_DEJA_IMPORTEES`, `RETRAIT_EN_COURS`, `IMPORT_INTERROMPU`. `IMPORT_EN_COURS` vaut désormais pour tout fichier du dossier, et dit `repriseLe`.
+  - **`piece`** : un texte qui n'est pas une pièce du dossier devient `referenceDePiece` de l'écriture ; la pièce de l'import la justifie. `PIECE_JUSTIFICATIVE_INCONNUE` ne vise plus que la pièce de l'import.
+  - **Un import coupé** est défait par le service, 2 minutes après son dernier progrès, une minute de plus au pire.
+  - **Fichier des écritures 1.1.0** : 18e colonne `reference_piece`, à la fin ; l'import lit aussi la 1.0.0. → A (FE-163) : la colonne s'ajoute au format servi, rien à changer.
+  - → A (FE-169) : neuf contournements à retirer, listés dans la fiche. Types à régénérer à la fusion de la PR, empilée sur #79.
 
 - **2026-12-23, STORY-1314 (demandes de D pour STORY-1282) : `contrats-ia-v18`, la file d'arbitrage du service d'IA — annoncé avant le code.** Fiche : `stories/STORY-1314.md` (tableau des champs).
   - **`cabinet/arbitrage@1`**, pack cabinet 2026.11, `EN_SERVICE`, module `automatisations`, portée `DOSSIER`, droit `automatisations:mandat:consulter`. `donnees` : `origine`, `typeAction`, `montantPlafond`, `motif`, `expireLe`, et selon le cas `echeance`, `source`. Exactement la forme de D-1282-22. Dix motifs : les neuf de D-1282-7 et `NON_PRECISE`.
