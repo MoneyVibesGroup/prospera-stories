@@ -1051,6 +1051,17 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 > Entrées d'avant le lot 8 : archivées le 2026-12-01 dans `coordination/journal-groupe-B-archives.md`
 > (§ « ⚠ Contrats »).
 
+- **2026-12-23, STORY-1313 (demande de A, FE-118 et FE-102) : `prospera-dossier-service`, la zone d'implantation d'un dossier en zone franche — annoncé avant le code.** Fiche : `stories/STORY-1313.md`.
+  - **`POST /api/v1/dossiers/{id}/axes`, champ facultatif `zoneImplantation`** : un code publié par le paquet du pays (`I` à `V` au Togo), comparé tel quel, sans changer la casse. Même date d'effet que le reste de la décision. Changer la zone seule est un changement : motif exigé, décision écrite.
+  - **`null` retire la zone** (« non renseignée »), avec un motif. Taire le champ ne la retire jamais.
+  - **Refus** : `422 ZONE_IMPLANTATION_SANS_REGIME`, une zone est envoyée alors que le régime est `AUCUN` ou absent. `422 ZONE_IMPLANTATION_INCONNUE`, le paquet du pays ne publie pas ce code pour ce régime ; détails `pays`, `regimeDerogatoire`, `zoneImplantation`, `zonesImplantation[]` (codes admis, vide si le régime n'a pas de zones). `400 ZONE_IMPLANTATION_REQUISE`, le corps tait une zone en vigueur ; détail `zoneImplantation`, la zone à renvoyer.
+  - **Retour à `AUCUN`** : la zone tombe avec l'agrément, sans avoir à envoyer `null` ; le journal du dossier garde l'ancienne.
+  - **Lecture** : `zoneImplantation` dans la réponse du `POST`, dans `effectifs.decision` et dans `historique[]` du `GET …/axes`. Absent avec un régime : zone **non renseignée**, jamais « zone I ». `"I"` : zone I déclarée.
+  - **`GET /api/v1/pays` et `/pays/{code}`** : `regimesDerogatoires[]` gagne `zonesImplantation[] { code, region }`, les choix de l'écran. Ce sont les zones que le `POST` accepte.
+  - **`dossier.axes.decides`** : `zoneImplantation` facultatif, absent si le régime est `AUCUN` ou la zone non renseignée. `schemaVersion` reste 1, comme pour l'agrément (STORY-496). Même ajout dans l'état publié au moteur.
+  - Les décisions déjà prises ne changent pas : elles se lisent sans zone.
+  - → C : balance-service ignore aujourd'hui ce champ. **Le lire avant que A n'ouvre la saisie**, sinon une zone saisie entre-temps reste inconnue du calcul. → A : renvoyer la zone en vigueur à chaque décision ; n'ouvrir la saisie qu'après C.
+
 - **2026-12-23, STORY-1310 (demande de D pour STORY-1281 ; D-ak-2) : `prospera-auth-service`, huit droits `automatisations:*` et la borne du jeton — annoncé avant le code.** Fiche : `stories/STORY-1310.md`.
   - **Sept droits de rôle, dans `perms[]`** : `automatisations:mandat:consulter`, `:mandat:delivrer`, `:mandat:revoquer`, `:interrupteur:basculer`, `:execution:demander`, `:execution:annuler`, `:portee:portefeuille`. `CAB_ASSOCIE` les a tous ; `CAB_COLLABORATEUR` a `mandat:consulter` seul. Codes identiques à ia #41 (`e7435a9`).
   - **`automatisations:autorite:fixer`, dans `perms[]` du dirigeant du cabinet seul** : c'est le dirigeant enregistré de l'organisation, sinon son fondateur, tant qu'il est associé ou administrateur. Aucun rôle ne le porte ; le mettre dans un rôle ou une surcharge rend **`422 DROIT_DU_DIRIGEANT`**.
