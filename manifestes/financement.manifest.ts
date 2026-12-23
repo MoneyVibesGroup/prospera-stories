@@ -103,13 +103,16 @@
 //   (409 `CONDITIONS_OUVERTES`), qui fait passer la banque et le dossier `DECAISSE` en une écriture ; le choix du client
 //   ne s'annule plus dès qu'une condition est levée. Lever = `preparer` ; ajouter, rouvrir, décaisser = `valider` ; lire
 //   (`…/suivi/{banqueId}/conditions`) = `consulter`. Aucun droit neuf, aucun fait.
+// - Les banques connues (STORY-1105, D-1105-21 ; amendement 0.13.0) : le cabinet lit le code, le nom et le pays des banques
+//   des exigences en vigueur (`…/banques/connues`), sans la banque générique. Lire = `consulter`. Aucun droit neuf,
+//   aucun fait.
 // - Montants entiers en FCFA (NFR-3) ; aucune transmission à la banque (D-SC-2) : le cabinet remet le document figé.
 // - Le catalogue ne connaît pas encore ce module (copie des manifestes en retard, STORY-977) : tant qu'il ne publie
 //   aucun état pour `financement`, la garde refuse tout (fermé, voulu).
 
 export const MANIFESTE_FINANCEMENT = {
   code: 'financement',
-  version: '0.12.0',
+  version: '0.13.0',
 
   // C1 : bilan est une dépendance DURE. Le dossier de financement lit les états validés (historique), le prévisionnel
   // (scénario retenu, STORY-1084) et l'analyse (indicateurs) du module Bilan, dans le même service.
@@ -169,6 +172,7 @@ export const MANIFESTE_FINANCEMENT = {
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/documents/{documentId}/apercu', // STORY-1104
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/documents/{documentId}/fichier', // STORY-1104
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/banques', // STORY-1105
+    'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/banques/connues', // STORY-1105 (D-1105-21)
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/profil', // STORY-1105
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/garanties', // STORY-1106
     'GET /api/v1/dossiers/{dossierId}/financements/{financementId}/garanties/types', // STORY-1106
