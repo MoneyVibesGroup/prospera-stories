@@ -1142,6 +1142,16 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-23, STORY-1104 et STORY-1105, correctif demandé par FE-152 — `bilan-service` (module `financement`), annoncé AVANT le code.**
+  **Lecture neuve** : `GET /api/v1/dossiers/{dossierId}/financements/{financementId}/banques/connues` (`consulter`) → `{ version, banques: [{ code, nom, pays }] }`,
+  sans la banque générique. **Changement cassant** : `PUT …/banques` exige `revision` (rendue par `GET` et `PUT …/banques`) ; absente → 400, autre
+  → `409 CONFLIT_CONCURRENT`, rien d'écrit ; aucun écran livré n'appelle cette route. **Assoupli** : `POST …/financements` sans `banques` → liste vide
+  (`[]` envoyé : toujours `422 AUCUNE_BANQUE`) ; `PRET` exige toujours une banque ; `GET …/exigences` sans banque → `complet: false`.
+  **Ajouté** : `repereApport { minPct, maxPct } | null` partout où le projet est rendu. **Crédit de trésorerie** : apport par défaut 0, `repereApport: null`,
+  jamais `APPORT_SOUS_REPERE`. **Reprise au démarrage** : « Banque à choisir » / `A-DEFINIR` non retouchée retirée des brouillons.
+  **→ FE-152 (portée par C)** : ne plus envoyer « Banque à choisir » ; relire sur 409. **→ B, à la fusion** : recopier le manifeste `financement` 0.13.0 au catalogue
+  (une lecture de plus, aucun droit). Fiches : `stories/STORY-1104.md` (D-1104-31, 32), `stories/STORY-1105.md` (D-1105-21 → 25).
+
 - **2026-12-23, STORY-1311 — la table des transitions `2026.3` (`prospera-sinistres-service`, annoncé avant le code).** Tout
   nouveau dossier s'ouvre sous `2026.3` ; `2026.1` et `2026.2` restent, inchangées, pour les dossiers déjà ouverts. Ligne
   neuve **`14b`** (route unique, champ `ordre` de la 14) : `EN_VALIDATION → ORDRE_EMIS`, `ACC`, conditions
