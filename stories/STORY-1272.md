@@ -1,6 +1,6 @@
 # STORY-1272 : La rédaction sourcée — lettre de mission, courrier au client, note à l'OTR, relance d'honoraires : chaque phrase de fait reliée à sa source, jamais envoyée seule
 
-Status: done (2026-12-22) — intégrée par le poste 1 (section « Intégration par le poste 1 ») ; code (2026-12-19) — **poste 2** (règle §1.11) ; lot 10 de B, n° 16 (`coordination/PLAN-LOT-9-2026-12-08.md`
+Status: done (2026-12-23) — intégrée par le poste 1 (section « Intégration par le poste 1 ») ; code (2026-12-19) — **poste 2** (règle §1.11) ; lot 10 de B, n° 16 (`coordination/PLAN-LOT-9-2026-12-08.md`
 l. 269), reprise par le poste 2 (décision de l'utilisateur du 19/12). Marquée `code` (PR non fusionnée, base `dev`) ; à intégrer par le poste 1.
 
 **Épic :** EPIC-251 (« les capacités de langage et de calcul : prévoir, rédiger… ») · FR-112 (un brouillon n'est jamais envoyé seul ;
@@ -135,9 +135,9 @@ La PR de code est en base `dev`, `code`, **non fusionnée** : inerte tant que le
 - **Écarts** : aucun fichier de B touché (1271 modifie `passerelle/`, `fiche.ts`, `port.service.ts`) ; le texte d'un modèle n'est pas vérifié phrase par phrase (D-1272-7, demande à B) ; sans ancrage lié, la note à l'OTR ne cite aucun article ; la passerelle remplace tout le texte, donc la reformulation d'une clause se lit dans `redaction.texte` (`mode: LANGAGE`), identique à l'avant sinon ; `npm ci` sur ce poste : `--ignore-scripts` ; le `node_modules` partagé par jonction avec le worktree de 1271 a disparu avec lui (réinstallé).
 - **→ A (FE-190)** : « Ce que l'écran lit ». **→ C (`missions`)** : la reformulation est une proposition, jamais appliquée seule.
 
-## Intégration par le poste 1 (2026-12-22)
+## Intégration par le poste 1 (2026-12-22 → 23)
 
-- **PR** : ia-service #43 (dev `⟨SHA⟩`), qui remplace #25 du poste 2 (rebasée sur `dev`, commit d'origine gardé, #25 fermée) ;
+- **PR** : ia-service #44 (dev `7aa2e7b`), qui remplace #25 du poste 2 (rebasée sur `dev`, commit d'origine gardé, #25 fermée) ;
   plateforme #69 (dev `3fd3a2c`, étiquette `contrats-ia-v11`, rebasée sur la v10 de la demande « at »), annoncée avant la fusion (stories #1700) ;
   plateforme #70 (dev `5f99e06`, étiquette `contrats-ia-v12`, pack 2026.7 : la ligne passe `EN_SERVICE` après la clause C11 de `missions` 0.11.0, stories #1701 de C),
   annoncée avant la fusion (stories #1702) ; catalogue #156 (dev `9a78748`, recopie de `missions` 0.11.0 depuis `222ae7a`, `missions` seul).
@@ -165,12 +165,12 @@ La PR de code est en base `dev`, `code`, **non fusionnée** : inerte tant que le
 - **Arbitrages du 17/12** : point 1 (« réponse non sourcée » pour une affirmation légale) — aucune affirmation légale non sourcée n'est rendue : un
   article non résolu est écarté et dit, jamais cité, et le crochet jette un texte de modèle qui en cite un ; une phrase sans source est marquée
   `NON_SOURCEE` avec sa mention. Point 4 (422 `CHIFFRE_NON_SOURCE` sans gabarit) : sans objet ici, la capacité a un gabarit (repli).
-- **Preuves** : ⟨PREUVES⟩
+- **Preuves** : passe Docker groupée « at » + 1272 du 23/12, verrou pris à 14:36, pile descendue à 15:25, sur `9c2e1e3` (arbre identique à dev `7aa2e7b`) : étage `verification` (Node 24, Kafka natif) lint, tsc et build 0, jest 900 réussis / 80 sautés / 0 échec ; deux profils sains, aucun port publié en local ; contrat HTTP 33/33 ; `test/mongo` + `test/pile` 76 réussis / 0 échec.
 - **D-1272-18** (intégration, arbitrage du PO du 22/12, point 11) — **La preuve sur un vrai modèle de langage se fait avec un modèle
   plus petit mais réel** (décision de l'utilisateur du 17/12) : `qwen2.5:3b`. Sa licence est non commerciale (D-1269-2) : il ne sert
   qu'en développement, jamais sur une instance. La preuve est **mécanique** : la demande part, la réponse
   revient, le crochet `verifier` la juge, le gabarit reprend la main au moindre doute, la provenance dit quel modèle a écrit. Ce
   n'est **pas une mesure de qualité** : un modèle de cette taille invente des citations. La qualité se mesurera sur le modèle retenu
   pour les instances.
-- **Vrai modèle de langage** (`qwen2.5:3b`, mécanique seulement, D-1272-18) : ⟨MODELE⟩
+- **Vrai modèle de langage** (`qwen2.5:3b`, mécanique seulement, D-1272-18) : 5/5 en 294 s (Ollama 0.5.7, processeur) ; le courrier est écrit par le modèle (`LANGAGE`), la reformulation de clause revient au gabarit (`REPONSE_INVALIDE`).
 - **Demandes** : → C (clause C11 de `missions`) servie le 22/12 (#1701) ; → A (FE-190 : `motifRepli` peut valoir `SANTE_IMPLICITE`, afficher `mention`).
