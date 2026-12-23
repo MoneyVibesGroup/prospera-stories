@@ -60,7 +60,7 @@ Pour un cabinet, `GET /moi/droits` ajoute `dirigeant: { etat, nom? }`. L'écran 
   organisation que celle du jeton est refusée avant toute lecture. Le nom d'une personne partie n'est pas rendu : il n'aide pas à agir.
 - **Dépendance : la phrase « demandez au support » n'est vraie que si le support a un geste.** Aujourd'hui aucun écran ne change le
   dirigeant d'un cabinet, et la route interne (`naissance.controller.ts:109`) n'a encore aucun appelant (STORY-1199, « Nommé pour plus
-  tard »). La route du support est la story suivante de B, empilée sur #85 : elle passe **avant** l'ouverture de l'écran de l'autorité.
+  tard »). La route du support est STORY-1316, empilée sur #85 : elle passe **avant** l'ouverture de l'écran de l'autorité.
 
 ## Confirmer une adresse par un clic, plus en ouvrant un lien (demande de A, 23/12)
 
