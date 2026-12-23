@@ -1,8 +1,8 @@
 // Manifeste M41 — La paie du cabinet : les salariés d'un client et les éléments du mois (format du contrat de module,
 // clause C1, amendée le 2026-11-10, le 2026-11-11 et le 2026-11-12).
 // Source : prospera-stories, `manifestes/paie.manifest.ts` (STORY-1091, 2026-12-02 ; 0.2.0 : STORY-1092, 2026-12-02 ;
-// 0.3.0 : STORY-1170, 2026-12-02 ; 0.4.0 : STORY-1169, 2026-12-16). Le service porteur en garde une
-// copie à l'octet dans `src/vendor/manifestes/paie.manifest.ts`, gardée par son empreinte (`ORIGINE.json`).
+// 0.3.0 : STORY-1170, 2026-12-02 ; 0.4.0 : STORY-1169, 2026-12-16 ; 0.5.0 : FE-145, 2026-12-23). Le service porteur en
+// garde une copie à l'octet dans `src/vendor/manifestes/paie.manifest.ts`, gardée par son empreinte (`ORIGINE.json`).
 // Références : prds/prd-services-cabinet-2026-11-18/prd.md (FR-20 → FR-22, §2.3, §5) ; epics-services-cabinet-2026-11-18.md
 //              (EPIC-269, lot P1 : STORY-1091, 1092, FE-145, AP-53) ; plan du lot 8, D-L8-4 (le référentiel social lu
 //              au paquet fiscal du Togo) ; spine du moteur AD-17, AD-24 (état publié) ; stories/STORY-1091.md,
@@ -37,6 +37,9 @@
 //   Excel au format du guide de la CNSS (v1.0, décembre 2023 : 15 colonnes), chiffres des bulletins figés, figé (SHA-256),
 //   chiffré au repos, versionné ; le dépôt sur le portail de la CNSS reste au client (la route « depot » note seulement la
 //   référence). Aucun fait, aucun droit neuf : produire exige `paie:periode:cloturer`, le fichier en clair `paie:salarie:gerer`.
+// - 0.5.0 (FE-145, demande de FE-167) : une lecture de plus, les salariés EN POSTE et leur téléphone EN CLAIR (identifiant,
+//   prénoms, nom, téléphone ; rien d'autre de la fiche), pour inviter un salarié. Droit `paie:salarie:gerer`, geste tracé
+//   (un par numéro servi, sans valeur), réponse `no-store`. Aucun fait, aucun droit neuf.
 // - Droits (C7) : déclarés ici, attribués dans `auth-service` (catalogue de tenant, HORS du jeton) : `CAB_ASSOCIE` (et
 //   `TENANT_ADMIN`) les quatre ; `CAB_COLLABORATEUR` (et `TENANT_USER`) tous sauf `paie:periode:cloturer` (FE-145 : le
 //   collaborateur prépare, l'associé clôture). Aucun au client. Le service les lit par `GET /moi/droits`.
@@ -46,7 +49,7 @@
 
 export const MANIFESTE_PAIE = {
   code: 'paie',
-  version: '0.4.0',
+  version: '0.5.0',
 
   // C1 : aucune dépendance dure. dossier-service est du socle : il n'entre pas dans `depends`.
   depends: [],
@@ -59,7 +62,7 @@ export const MANIFESTE_PAIE = {
 
   // C7 : droits de tenant (format `<module>:<objet>:<action>`, 40 caractères au plus).
   droits: [
-    'paie:salarie:gerer', // tenir les salariés d'un client (entrée, fiche, sortie) et afficher un numéro CNSS (tracé)
+    'paie:salarie:gerer', // tenir les salariés d'un client (entrée, fiche, sortie), afficher un numéro CNSS et les téléphones (tracés)
     'paie:periode:preparer', // ouvrir le mois, saisir ou importer les éléments, ajuster un salaire, poser un rappel
     'paie:periode:cloturer', // clôturer la période (l'associé seul)
     'paie:dossier:consulter', // lire les salariés (masqués), les périodes, le gabarit et le référentiel social
@@ -95,6 +98,7 @@ export const MANIFESTE_PAIE = {
     'GET /api/v1/paie/referentiel-social',
     'GET /api/v1/paie/gabarit-elements',
     'GET /api/v1/paie/dossiers/{dossierId}/salaries',
+    'GET /api/v1/paie/dossiers/{dossierId}/salaries/telephones',
     'GET /api/v1/paie/dossiers/{dossierId}/salaries/{salarieId}',
     'GET /api/v1/paie/dossiers/{dossierId}/salaries/{salarieId}/numero-cnss',
     'GET /api/v1/paie/dossiers/{dossierId}/periodes',
