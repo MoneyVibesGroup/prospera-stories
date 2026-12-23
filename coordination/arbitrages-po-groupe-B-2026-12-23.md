@@ -1,6 +1,6 @@
 # Arbitrages du PO, groupe B : quatrième lot (23/12, sous-agent Fable, consigne de l'utilisateur du 16/12)
 
-19 points (1 à 12, 14 à 20) lus sur `origin/main` (`f498274`) : `stories/STORY-1255.md`, `coordination/journal-groupe-B.md` (lignes 202,
+21 points (1 à 12, 14 à 20, 24 et 25) lus sur `origin/main` (`f498274`) : `stories/STORY-1255.md`, `coordination/journal-groupe-B.md` (lignes 202,
 203, 915, 916, contrats du 22/12), `frontend-stories/FE-183.md` (arbitrages de A, commit `c3868d8`), et le code de
 `_wt-b-auth-fe166` (`aefe90b`, PR auth #83 en brouillon). Aucun dépôt modifié, Docker non lancé.
 
@@ -9,10 +9,11 @@ Trois natures :
 - **[P]** tranché mais PROVISOIRE : un juriste ou un expert-comptable doit confirmer (question en fin de fichier) ;
 - **[U]** réservé à l'utilisateur (dépense, engagement juridique) : non tranché, recommandation seulement.
 
-Bilan : 19 points tranchés (15 [T], 2 [P], 2 mixtes [T]/[P] aux points 7 et 19) ; 14 CONFIRMÉS, dont 8 avec un ajout (2, 3, 6,
-8, 11, 14, 18, 20) ; **5 CHANGÉS** (points 7 et 10, FE-166 ; 12, STORY-1282 ; 16, STORY-1310 ; 19, STORY-1316 ; points 12 et
-14 à 20 ajoutés le 23/12 à la demande de B et D), tous à faire avant l'ouverture ; 2 suites [U] nommées (points 3 et 5) ;
-aucun arbitrage de A pour FE-183 n'est contredit. Le point 13 (moteur d'installation) sera publié avec sa propre story.
+Bilan : 21 points tranchés (17 [T], 2 [P], 2 mixtes [T]/[P] aux points 7 et 19) ; 15 CONFIRMÉS, dont 9 avec un ajout (2, 3, 6,
+8, 11, 14, 18, 20, 25) ; **6 CHANGÉS** (points 7 et 10, FE-166 ; 12, STORY-1282 ; 16, STORY-1310 ; 19, STORY-1316 ; 24, FE-143 ;
+points 12, 14 à 20, 24 et 25 ajoutés le 23/12 à la demande de A, B et D), tous à faire avant l'ouverture ; 2 suites [U] nommées (points 3 et 5) ;
+aucun arbitrage de A pour FE-183 n'est contredit. Les points 13 (moteur d'installation) et
+21 à 23 (STORY-1274) seront publiés avec leur propre story.
 
 ## STORY-1255 (apprentissage des modèles sous accord du client)
 
@@ -253,6 +254,38 @@ dirigeant d'un cabinet » (`origin/main` `46f7efc`). Code non lu : les deux poin
     `platform-catalog-service`, **groupe B**) sont des critères de la story du premier distributeur en service, écrits dans
     `stories/STORY-1316.md`.
 
+## FE-143 (archives du client), demandes de A à B
+
+Lu : `_wt-b-auth-1316/src/modules/rbac/table-d-acces-cabinet.ts` (lignes 98 à 111), `stories/STORY-1087.md` (§4, ligne
+72), PRD des services du cabinet (FR-10, définition de la cote), journal du groupe A (ligne 507), D-am-k (17/12) et
+D-av-2 (22/12). Précisions de A reçues par le coordinateur.
+
+24. **L'associé d'un petit cabinet qui range lui-même les archives** — **[T]** **CHANGE la table (option a)** :
+    `ged:lot:numeriser`, `ged:piece:indexer`, `ged:versement:verser` et `ged:physique:gerer` vont par défaut à
+    `CAB_ASSOCIE`, en plus de `CAB_ARCHIVISTE` ; A est d'accord. Raison : l'associé gère déjà les fonds, lit les
+    pièces sensibles et vise les destructions ; lui refuser de numériser ou de coter une boîte ne protège rien, et la
+    seule séparation utile (proposer et viser une destruction) est tenue par personne dans `document-service`, pas
+    par rôle. Deux rôles par membre ou une surcharge par membre seraient un mécanisme neuf pour un seul cas.
+    **B code** : les quatre lignes de la table, le test qui compare la liste exacte des rôles porteurs, le PRD §2.3
+    corrigé dans la même PR docs ; à vérifier par le test de la borne que ces droits restent hors du jeton (la fiche
+    1310 range `ged` parmi les droits lus par `GET /moi/droits`). **Pour un collaborateur** : pas par défaut. Le
+    cabinet lui compose un rôle (collaborateur et ces quatre droits) plutôt que de surcharger `CAB_COLLABORATEUR`,
+    qui les donnerait à tous ; l'écran propose ce geste. Condition, non vérifiée dans `document-service` : ces droits
+    y restent bornés au portefeuille du collaborateur, et `ged:sensible:consulter` n'en fait pas partie.
+25. **Ce que l'archiviste lit d'un dossier** — **[T]** CONFIRME la recommandation de B, **en plus étroit** : tous les
+    dossiers du cabinet, sans être contributeur, mais par une lecture à part qui ne rend que **cinq champs** : `id`,
+    `raisonSociale`, `statut`, `archiveLe`, `estLeCabinet`, les mêmes dans la liste et dans la fiche. Raison : c'est
+    tout ce que l'écran de A emploie, et l'archiviste range des boîtes, il ne tient pas le dossier (D-am-k, D-av-2).
+    **Ni NIF ni RCCM** : la cote est une adresse physique (local, travée, tablette, boîte, rang, PRD FR-10), elle ne
+    dépend d'aucun identifiant du client, et le NIF d'une entreprise individuelle est celui d'une personne. Sigle,
+    forme juridique et exercices ne sont pas servis non plus : un champ s'ajoute le jour où un écran le demande.
+    Le choix rendu chez A (« identité du client et onglet des archives ») n'est pas contredit, il est précisé :
+    l'identité, pour ce rôle, est le nom et l'état du dossier. **B code**, dans `dossier-service` : une liste et une
+    fiche réduites, ouvertes par `ged:fonds:gerer` (aucun droit neuf), dossiers archivés compris ; une projection
+    écrite à part, pas le DTO complet filtré ; un test qui compare la liste exacte des clés rendues ; la fiche
+    complète reste fermée à l'archiviste (404), « Mon cabinet » reste à l'administrateur. B corrige la phrase de
+    STORY-1087 §4 : « ne lit du dossier que son nom, son état et ses archives ». Avant la fusion de FE-143 : oui.
+
 ## Ce qui change dans le code
 
 | Point | Dépôt | Changement | Avant l'ouverture |
@@ -267,6 +300,8 @@ dirigeant d'un cabinet » (`origin/main` `46f7efc`). Code non lu : les deux poin
 | 18 | `prospera-comptabilite-service` (1315), écran FE-169 | `contrePassee { ecritureId, statut }`, aussi dans les détails de `ECRITURE_DEJA_IMPORTEE_AUTREMENT` ; compte à part à l'aperçu ; section « Contre-passées » à l'écran | oui |
 | 19 | docs (procédure du support) | délai et appel même si l'ancien dirigeant est parti ou suspendu ; 72 h (refus) ou 7 jours (silence) ; procès-verbal et récépissé hors conflit, attestation de l'ONECCA ; cas rendus à l'utilisateur | oui (avant le geste) |
 | 20 | `prospera-auth-service` (1316), docs | le refus nommé dit que le geste ne vaut que pour un cabinet, sans citer le contrat (réserve du coordinateur) ; critères de la story du premier distributeur | oui (message) |
+| 24 | `prospera-auth-service` (table d'accès), PRD §2.3 | quatre droits `ged:*` de rangement à `CAB_ASSOCIE` ; test de la liste des rôles porteurs ; rôle composé proposé pour un collaborateur | oui (avant FE-143) |
+| 25 | `prospera-dossier-service`, STORY-1087 §4 | liste et fiche réduites à cinq champs pour l'archiviste (`ged:fonds:gerer`), test des clés exactes ; fiche complète toujours fermée | oui (avant FE-143) |
 | 2 | docs | écart écrit dans AD-13 | non |
 
 ## Questions pour le juriste et l'expert-comptable ([P])

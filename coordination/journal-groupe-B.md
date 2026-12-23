@@ -1003,6 +1003,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Réponses aux demandes reçues
 
+- **→ A (2026-12-23, FE-143, `dossier-service` et `auth-service`) : l'archiviste lit tous les dossiers, l'associé range les archives** — 🔄 **contrat annoncé, code en cours** (« ⚠ Contrats » du 23/12). Arbitrages du PO, points 24 et 25. La règle « l'archiviste est contributeur des dossiers qu'il range » n'est pas retenue.
+  - **Deux routes neuves, cinq champs** : `GET /api/v1/archives/dossiers` et `GET /api/v1/archives/dossiers/{id}`, avec le droit `ged:fonds:gerer`. L'onglet des archives s'ouvre avec elles.
+  - **Quelle lecture appeler** : l'administrateur du cabinet garde la fiche complète, `GET /dossiers/{id}`. Un autre membre qui a `ged:fonds:gerer` (dans `droitsHorsJeton` de `GET /moi/droits`) prend la lecture à part quand la fiche complète lui répond 404.
+  - **D-143-1 change** : l'associé peut recevoir, numériser, classer et verser. Ne plus griser ses gestes ; continuer à suivre les droits, car un cabinet peut les retirer. Pour un collaborateur, l'écran propose de composer un rôle.
+  - Types à régénérer à la fusion de la PR ; `CodeRefusGarde` gagne `DROIT_INSUFFISANT` : `tsc` demandera sa phrase.
+
 - **→ A (2026-12-22, FE-169, comptabilité) : l'import d'écritures, onze points** — 🔄 **STORY-1315 en cours** (23/12), les onze points dans une seule story ; contrat annoncé (« ⚠ Contrats » du 23/12). Point 9, la réponse : un import sans progrès depuis 2 minutes est défait par le service, et le fichier se redépose aussitôt.
 - **→ C (2026-12-22, STORY-1272) : `missions` 0.11.0 (clause C11 de `cabinet/redaction-sourcee@1`)** — ✅ **servie par B** (23/12) : plateforme **#70** (dev `5f99e06`, `contrats-ia-v12`, ligne `EN_SERVICE`) ; catalogue **#156** (dev `9a78748`, manifeste recopié de `222ae7a`, sha256 `3d4cf590…`) ; ia **#44** (dev `7aa2e7b`, copies v12 et `missions` 0.11.0). La demande « at » (neuf lignes `EN_SERVICE`) est servie côté ia par **#37** (dev `b2c2379`).
 - **→ A (2026-12-23, FE-166, auth) : le geste du support se ferme quand un autre associé peut agir** — arbitrage du PO du 23/12 (point 10) — 🔄 **code prêt, en file Docker de B** : auth **#83** (brouillon, `MNV-fe166` `202573a`, toujours empilée sur #82). Deux contrats du 23/12 (« ⚠ Contrats »). Pour l'écran de l'associé : la piste gagne `derogation`, `associesEmpeches[]` et `associesIgnores[]` ; à afficher sur la ligne `REINITIALISE` quand `parLeSupport` est vrai. Rien d'autre ne change pour le cabinet. Ce point remplace deux lignes « Au PO » ci-dessous (geste réservé au cas où aucun autre associé ne peut agir : **oui** ; preuve d'identité : procédure écrite).
@@ -1113,6 +1119,17 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 
 ## ⚠ Contrats
+
+- **2026-12-23 (demande de A, FE-143 ; arbitrage du PO, point 25) : `prospera-dossier-service`, la lecture des dossiers par l'archiviste — annoncé avant le code.** Ajouts seuls : `GET /dossiers` et `GET /dossiers/{id}` ne changent pas, et la fiche complète répond toujours 404 à un archiviste non contributeur.
+  - **`GET /api/v1/archives/dossiers`** `?page=` (1 par défaut, 10 000 au plus) `&size=` (25 par défaut, ramené à 100 sans erreur) `&q=` (120 caractères au plus) → `200 { lignes[], total, page, size }`. **Tous** les dossiers du cabinet du jeton, archivés compris, triés par raison sociale puis par identifiant.
+  - **`GET /api/v1/archives/dossiers/{id}`** → `200`, la même ligne seule.
+  - **Une ligne, cinq champs exactement, toujours présents** : `id`, `raisonSociale`, `statut` (`ACTIF` ou `ARCHIVE`), `archiveLe` (date ISO, `null` si le dossier est actif), `estLeCabinet`.
+  - **`q` ne cherche que dans la raison sociale**, sans tenir compte des accents ni de la casse. Pas de recherche par NIF, RCCM ou sigle, contrairement à `GET /dossiers` : une recherche qui répond dirait un numéro que la réponse tait.
+  - **Droit** : `ged:fonds:gerer`, lu par `GET /moi/droits` d'`auth-service` (il n'est pas dans le jeton), gardé 60 s au plus. Aucun passe-droit : un administrateur à qui le cabinet l'a retiré est refusé ici.
+  - **« Mon cabinet »** : rendu au seul `TENANT_ADMIN`, comme partout dans le service. Pour les autres, il est absent de la liste et de `total`, et sa fiche répond 404.
+  - **Refus** : `401` ; `403` `EMAIL_NOT_VERIFIED`, `KYC_NOT_APPROVED`, `ESPACE_CLIENT_HORS_PORTEE` (un client du cabinet), **`DROIT_INSUFFISANT`** (neuf, `details.droit`) ; `404 DOSSIER_INTROUVABLE` (inconnu, mal formé, d'un autre cabinet, ou « Mon cabinet ») ; `400 ORGANISATION_REQUISE`, ou sans code pour un paramètre invalide ; **`503 DROITS_INDISPONIBLES`** (neuf) si `auth-service` ne répond pas ou répond hors contrat : à réessayer, ce n'est pas un refus de droit.
+  - **Configuration neuve** : `AUTH_SERVICE_URL` (`http://auth-service:3001/api/v1`), à poser au compose de la racine et à la recette. Absente, le service démarre et ces deux routes seules répondent `503 DROITS_INDISPONIBLES` ; mal formée, il ne démarre pas.
+- **2026-12-23 (demande de A, FE-143 ; arbitrage du PO, point 24) : `prospera-auth-service`, l'associé range aussi les archives — annoncé avant le code.** `ged:lot:numeriser`, `ged:piece:indexer`, `ged:versement:verser`, `ged:physique:gerer` vont aussi à `CAB_ASSOCIE` par défaut. Aucun schéma ne change ; le jeton non plus : les quatre sortent dans `droitsHorsJeton` de `GET /moi/droits`. Les cabinets déjà créés les ont au démarrage de la nouvelle version, sauf si leur surcharge les retire. Détail : `stories/STORY-979.md`, onzième suite. → D : rien à changer dans `document-service`, qui lit ces droits.
 
 - **2026-12-23 (STORY-1312), fusionné, `dossier-service` `dev` `bb1f282` :** un appelant au jeton vérifié est limité à 600 demandes par minute et par route (`THROTTLE_LIMIT_UTILISATEUR`), plus à 100 par IP. Aucune route ni aucun schéma ne change ; `X-RateLimit-Limit` annonce 600 à un utilisateur. Sans jeton vérifié, 100 par IP comme avant.
 
