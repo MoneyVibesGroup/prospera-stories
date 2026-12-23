@@ -4558,6 +4558,29 @@
   [data-arc-root] .arc-ligne-bt { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; gap: 0.4rem; align-items: center; }
   [data-arc-root] .arc-gap { display: flex; gap: 0.5rem; align-items: flex-start; margin-top: 0.5rem; font-size: 0.78rem; }
   [data-arc-root] .arc-gap .arc-pill { flex: none; }
+  /* FE-143 · l'archiviste qui ne suit pas le client : tous les clients du cabinet, et la fiche réduite */
+  [data-arr] { display: none; min-width: 0; }
+  .page.arr-on [data-arr] { display: flex; flex-direction: column; gap: 0.9rem; }
+  .page.arr-on .dc-sub[data-dc="portfolio"] > :not([data-arr]),
+  .page.arr-on .dc-sub[data-dc="open"] > .dc-crumbs, .page.arr-on .dc-sub[data-dc="open"] > .dc-head,
+  .page.arr-on .dc-sub[data-dc="open"] .fin-tabs button:not([data-dc-tab="archives"]) { display: none !important; }
+  [data-arr] h2 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+  [data-arr] p { margin: 0.2rem 0 0; font-size: 0.82rem; color: var(--muted-fg); line-height: 1.45; }
+  [data-arr] .states-demo { flex-wrap: wrap; border-radius: 1.1rem; width: fit-content; max-width: 100%; }
+  [data-arr] .dc-crumbs { margin: 0; }
+  [data-arr] .dc-search { flex: none; }
+  [data-arr] .arr-tete { display: flex; gap: 0.8rem; align-items: flex-start; }
+  [data-arr] .arr-tete > div:nth-child(2) { flex: 1; min-width: 0; }
+  [data-arr] .arr-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: 1rem 1.1rem; margin-bottom: 1rem; }
+  [data-arr] .arr-arch { margin-top: 0.75rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--hover-surface); padding: 0.6rem 0.75rem; color: var(--foreground); }
+  [data-arr] .arr-list { border: 1px solid var(--border); border-radius: 0.7rem; background: var(--card); overflow: hidden; }
+  [data-arr] .arr-list button { display: flex; gap: 0.4rem 0.75rem; align-items: center; width: 100%; font: inherit; text-align: left; color: inherit; background: transparent; border: 0; border-top: 1px solid var(--border); padding: 0.6rem 0.8rem; cursor: pointer; }
+  [data-arr] .arr-list button:first-child { border-top: 0; }
+  [data-arr] .arr-list button:hover { background: var(--hover-surface); }
+  [data-arr] .arr-list .n { display: flex; flex: 1; min-width: 0; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: center; }
+  [data-arr] .arr-list .n b { flex: 1 1 10rem; font-size: 0.88rem; font-weight: 600; overflow-wrap: anywhere; }
+  [data-arr] .arr-vide { padding: 2rem 1rem; text-align: center; }
+  [data-arr] .dc-badge { background: var(--hover-surface); color: var(--muted-fg); border-color: var(--border); }
   /* ═══ Lot 8 · FE-144 : les missions et les factures d'honoraires du cabinet ═══ */
   .jr-acte.t-mission .dot { background: #0d9488; }
   [data-mis-root] { display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.88rem; min-width: 0; }
@@ -8834,6 +8857,7 @@
 
               <!-- ══════════════ SOUS-VUE 1 : PORTEFEUILLE ══════════════ -->
               <div class="dc-sub show" data-dc="portfolio">
+                <div data-arr="liste"></div>
                 <div class="welcome">
                   <div class="welcome-band" aria-hidden="true"></div>
                   <div class="welcome-body">
@@ -9001,6 +9025,7 @@
 
               <!-- ══════════════ SOUS-VUE 2 : DOSSIER OUVERT ══════════════ -->
               <div class="dc-sub" data-dc="open">
+                <div data-arr="fiche"></div>
                 <div class="dc-crumbs">
                   <button type="button" data-dc-go="portfolio">Dossiers clients</button>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
@@ -9504,6 +9529,7 @@
   <li><b>Boîtes</b> : <code>POST …/fonds/{n}/receptions</code> (1 à 500 boîtes, <code>BON|ABIME|INCOMPLET</code>), <code>PUT …/boites/{id}/cote</code> (<code>409 COTE_PRISE</code>), <code>GET …/boites/{id}/etiquette</code> (PDF + QR, <code>409 COTE_ABSENTE</code>), <code>PUT …/pieces/{id}/original</code>, <code>POST …/boites/{id}/sorties</code> (<code>409 DEJA_SORTIE</code>, <code>PIECE_HORS_BOITE</code>), <code>POST …/sorties/{id}/retour</code> (<code>409 DEJA_RENTREE</code>), <code>GET …/sorties?enRetard=true</code>, <code>POST …/recolements</code> (écarts <code>MANQUANTE</code>, <code>EN_TROP</code>, <code>SORTIE_NON_RENTREE</code>), <code>POST …/restitutions</code> (<code>409 BOITE_SORTIE</code>).</li>
   <li><b>Numériser et classer</b> : <code>POST …/lots</code>, <code>POST …/lots/{id}/etat</code> (<code>409 LOT_NON_CONTROLE</code> avec les pièces nommées, <code>400 MOTIF_D_ANOMALIE</code>, <code>409 TRANSITION_INTERDITE</code>, <code>409 LOT_FERME</code>), <code>POST …/pieces/{id}/indexation</code> et <code>/controle</code>, <code>POST …/fonds/{n}/versements</code> (<code>409 AUCUNE_PIECE_NOUVELLE</code>, <code>409 FONDS_FERME</code>), <code>POST …/bordereaux/{rang}/scellement</code> (<code>409 SCELLE_PRECEDENT_ABSENT</code>, <code>DEJA_SCELLE</code>), <code>POST …/verification</code>. <b>Rejeter, puis remplacer</b> (D-143-3) : <code>POST …/pieces/{id}/controle</code> avec <code>issue: REJETEE</code> et un motif (<code>400 MOTIF_DE_REJET</code>), puis <code>POST …/pieces/{id}/versions</code> (fichier et motif, <code>400 MOTIF_DE_REMPLACEMENT</code>) : la pièce repasse au contrôle, l’ancienne copie est gardée. « Tout valider » ne touche jamais une copie rejetée. « Garder ce que la machine a lu » n’apparaît que s’il reste une pièce lue à classer.</li>
   <li><b>Le fonds</b> : durée de conservation lue du référentiel <code>ged-cabinet-2026.3</code> (10 ans après la fin de l’exercice, ou de la mission pour le dossier permanent ; D-1088-7), jamais saisie ; <code>GET …/quota</code> (alerte seulement, jamais un blocage) ; contrôle des empreintes, certificat d’intégrité, attestation de numérisation (STORY-1119) ; <code>POST …/fonds/{n}/fermeture</code> et exports (STORY-1120). <b>Le client revient</b> (D-143-2) : quand aucun fonds n’est ouvert, <code>POST …/dossiers/{id}/fonds</code> avec le même code et la période qui suit ; un seul fonds ouvert à la fois à l’écran. <b>Pièce réservée sortie</b> : <code>GET …/sorties</code> rend <code>accesReserve: true</code>, sans pièce ni motif ; la boîte, l’emprunteur et les dates restent.</li>
+  <li><b>L’archiviste ne suit pas le client</b> (<code>dossier-service</code>, arbitrage 25 du 23/12) : la fiche complète, <code>GET /dossiers/{id}</code>, lui répond <code>404</code> ; l’écran lit alors <code>GET /archives/dossiers/{id}</code> (droit <code>ged:fonds:gerer</code>, cinq champs : <code>id</code>, <code>raisonSociale</code>, <code>statut</code>, <code>archiveLe</code>, <code>estLeCabinet</code>) et ne montre que cet onglet. <code>404</code> aux deux : « Dossier introuvable ». La page des dossiers gagne la vue « Archives de tous les clients », <code>GET /archives/dossiers?page&amp;size&amp;q</code> (<code>q</code> : le nom seul), pour qui a le droit et n’est pas administrateur. <code>503 DROITS_INDISPONIBLES</code> : « Réessayer », jamais un refus.</li>
   </ul></div>
                 <div class="dc-note dc-gap" data-note><b>Écarts, avec leur porteur.</b>
   <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
@@ -9519,7 +9545,10 @@
                     <button class="btn btn-ghost btn-sm" type="button" data-arc-bench="quota">Quota dépassé</button>
                     <button class="btn btn-ghost btn-sm" type="button" data-arc-bench="ferme">Fonds fermé</button>
                     <button class="btn btn-ghost btn-sm" type="button" data-arc-bench="rejet">Une copie rejetée</button>
-                    <button class="btn btn-ghost btn-sm" type="button" data-arc-bench="reservee">Une pièce réservée est sortie (à voir en « Collaborateur »)</button></div></div>
+                    <button class="btn btn-ghost btn-sm" type="button" data-arc-bench="reservee">Une pièce réservée est sortie (à voir en « Collaborateur »)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-arr-bench="fiche">L’archiviste ne suit pas ce client</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-arr-bench="archive">… et le dossier est archivé</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-arr-bench="liste">Archives de tous les clients</button></div></div>
                 <div class="dc-note" data-note><b>FE-151 · le classement suggéré.</b> Greffé sur l’onglet « Archives du client » (FE-143), sans le défaire : section « Numériser et classer » (le lot « Courrier du 16/11 » : trois pièces arrivent déjà classées et marquées ; la facture venue de la comptabilité), section « Mon classement habituel » (la liste et « Oublier »), et, pour le cabinet, Profil › Choix mémorisés (bloc « Classement d’archives »). Routes de <code>document-service</code> (STORY-1100, <code>ged</code> 1.3.0), sous <code>/api/v1/ged/cabinet</code> :
   <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
   <li><b>Suggérer</b> : <code>GET pieces/{pieceId}/suggestion</code> (<code>ged:piece:indexer</code> : l’archiviste ; le collaborateur ne la demande pas) → <code>{ suggestion: { nature, tiers, nifTiers?, conservationAns?, boiteId?, cote?, source: { origine: MEMOIRE_FONDS | MEMOIRE_CABINET, memoireId, pieceRef, choisiLe, choisiPar } } | null }</code>. Le fonds d’abord, puis le cabinet ; rien n’est appliqué. Une pièce pas encore indexée est reconnue quand le NIF ou le nom de l’émetteur se lit dans son texte lu (jamais pour une nature sensible) ; un nom de moins de 4 lettres (UTB, DGI) n’est jamais reconnu : ces pièces arrivent « Lues par la machine ». <code>404 PIECE_INCONNUE</code>, <code>403 DROIT_INSUFFISANT</code>.</li>
@@ -36256,6 +36285,64 @@
       window.__lot8sug = { verifier: verifierSug, suggerer: suggerer, memoire: function () { return { fonds: S.memoires, cabinet: CAB.memoires, oublis: CAB.oublis }; }, autreCabinet: entrerB, retour: sortirB, apprendre: apprendre };
 
       window.__lot8arc = { etat: function () { return S; }, dossiers: function () { return ETATS; }, mesures: function () { return S ? mesures() : null; }, verifier: verifier, rejouer: remettre, aller: function (s) { U.sec = s; rend(); }, resultats: function () { return resultats().length; }, gestes: GESTES };
+    })();
+    /* ═══════════════ FE-143 · l'archiviste qui ne suit pas le client : tous les clients, et la fiche réduite ═══════════════
+       Rien que le nom et l'état : ce que rend GET /archives/dossiers. Les noms sont lus des cartes du portefeuille. */
+    (function () {
+      var page = document.querySelector('.page[data-page="dossiers"]'), liste = document.querySelector('[data-arr="liste"]'), fiche = document.querySelector('[data-arr="fiche"]');
+      if (!page || !liste || !fiche) return;
+      var q = '', vue = 'archives', cur = null;
+      function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function plat(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+      function clients() {
+        return [].filter.call(document.querySelectorAll('.dc-card[data-dc-go="open"]'), function (c) { return !c.classList.contains('dc-mine'); }).map(function (c) {
+          var d = /Archivé le (\d\d\/\d\d\/\d{4})/.exec(c.textContent);
+          return { carte: c, nom: c.querySelector('h3').textContent.trim(), ini: c.querySelector('.dc-av').textContent.trim(), archiveLe: d ? d[1] : null };
+        }).sort(function (a, b) { return a.nom.localeCompare(b.nom, 'fr'); });
+      }
+      function trouves() { return clients().filter(function (c) { return plat(c.nom).indexOf(plat(q.trim())) >= 0; }); }
+      function lignes() {
+        var l = trouves();
+        if (!l.length) return '<div class="arr-vide"><b>Aucun client ne correspond</b><p>La recherche porte sur le nom de tous les clients du cabinet. Essayez un autre nom.</p></div>';
+        return '<div class="arr-list">' + l.map(function (c) { return '<button type="button" data-arr-ouvrir="' + esc(c.nom) + '"><span class="dc-av" style="width:2rem;height:2rem;font-size:.75rem">' + esc(c.ini) + '</span><span class="n"><b>' + esc(c.nom) + '</b>' + (c.archiveLe ? '<span class="dc-badge">Archivé le ' + c.archiveLe + '</span>' : '') + '</span></button>'; }).join('') + '</div><p>1–' + l.length + ' sur ' + l.length + '</p>';
+      }
+      function onglet(k, t) { return '<button type="button" role="tab" aria-selected="' + (vue === k) + '" data-arr-vue="' + k + '">' + t + '</button>'; }
+      function rendListe() {
+        var h = '<div class="states-demo" role="tablist" aria-label="Quels dossiers">' + onglet('miens', 'Mes dossiers') + onglet('archives', 'Archives de tous les clients') + '</div>';
+        if (vue === 'miens') h += '<div class="arr-vide"><b>Aucun dossier pour le moment</b><p>Les dossiers que vous suivez apparaîtront ici.</p></div>';
+        else h += '<div><h2>Archives de tous les clients</h2><p>Vous gérez les archives du cabinet : ouvrez un client pour ranger ou retrouver ses pièces. Les dossiers archivés y sont aussi.</p></div>'
+          + '<label class="dc-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" data-arr-q placeholder="Chercher un client par son nom" aria-label="Chercher un client par son nom" value="' + esc(q) + '"></label><div data-arr-res>' + lignes() + '</div>';
+        liste.innerHTML = h;
+      }
+      function rendFiche() {
+        if (!cur) { fiche.innerHTML = ''; return; }
+        fiche.innerHTML = '<div class="dc-crumbs"><button type="button" data-arr-retour>← Archives de tous les clients</button></div><div class="arr-card"><div class="arr-tete"><div class="dc-av">' + esc(cur.ini) + '</div><div><h2>' + esc(cur.nom) + '</h2><p>Vous voyez de ce client son nom, son état et ses archives. Le reste du dossier est réservé aux personnes qui le suivent.</p></div>'
+          + (cur.archiveLe ? '<span class="dc-badge">Archivé</span>' : '') + '</div>' + (cur.archiveLe ? '<p class="arr-arch">Ce dossier est <b>archivé</b> depuis le ' + cur.archiveLe + ' : ses archives restent consultables.</p>' : '') + '</div>';
+      }
+      function entrer() { var a = document.querySelector('#roleSeg [data-role="admin"]'); if (a) a.click(); page.classList.add('arr-on'); }
+      function sortir() { if (!page.classList.contains('arr-on')) return; page.classList.remove('arr-on'); cur = null; rendFiche(); }
+      function voirListe() { entrer(); vue = 'archives'; q = ''; rendListe(); dcShow('portfolio'); }
+      function ouvrir(nom, archiveLe) {
+        var c = clients().filter(function (x) { return x.nom === nom; })[0]; if (!c) return;
+        entrer(); c.carte.click(); cur = { nom: c.nom, ini: c.ini, archiveLe: archiveLe || c.archiveLe }; rendFiche();
+        var t = document.querySelector('[data-dc-tab="archives"]'); if (t) t.click();
+      }
+      document.addEventListener('click', function (ev) {
+        var t = ev.target.closest && ev.target.closest('[data-arr-bench], [data-arr-ouvrir], [data-arr-retour], [data-arr-vue], #roleSeg [data-role], [data-arc-bench="rejouer"]'); if (!t) return;
+        if (t.dataset.arrBench === 'liste' || t.hasAttribute('data-arr-retour')) return voirListe();
+        if (t.dataset.arrBench) return ouvrir('Ets Kossi Distribution', t.dataset.arrBench === 'archive' ? '28/11/2026' : null);
+        if (t.dataset.arrOuvrir) return ouvrir(t.dataset.arrOuvrir);
+        if (t.dataset.arrVue) { vue = t.dataset.arrVue; return rendListe(); }
+        if (ev.isTrusted || t.dataset.arcBench) sortir();
+      });
+      liste.addEventListener('input', function (ev) { if (!ev.target.matches('[data-arr-q]')) return; q = ev.target.value; liste.querySelector('[data-arr-res]').innerHTML = lignes(); });
+      /* [] si la liste a tous les clients (archivés compris, sans « Mon cabinet ») et si rien d'autre que le nom et l'état ne s'écrit */
+      window.__arr = { liste: voirListe, ouvrir: ouvrir, sortir: sortir, verifier: function () {
+        var e = [], txt = liste.textContent + fiche.textContent;
+        if (/NIF|RCCM|Mon cabinet/.test(txt)) e.push('fiche réduite : un champ de trop');
+        if (page.classList.contains('arr-on') && vue === 'archives' && !q && liste.querySelectorAll('[data-arr-ouvrir]').length !== clients().length) e.push('liste : des clients manquent');
+        return e;
+      } };
     })();
     /* ═══════════════ LOT 8 · FE-144 : les missions et les factures d'honoraires du cabinet ═══════════════
        Données : #misData, produites et vérifiées par prototypes/exemples/generer-honoraires-fe144.py. Le JS recalcule
