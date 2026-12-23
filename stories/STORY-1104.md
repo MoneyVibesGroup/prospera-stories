@@ -428,6 +428,24 @@ un refus et une raison (D-1104-26, D-1104-27).
   **Restent nommés** pour la mise en service : l'isolation de la conversion (Gotenberg ou bac à sable, D-1213-10) et une
   passe de reprise sur la base réelle (le journal de la reprise en donne les comptes).
 
+## Correctif du 2026-12-23 (trouvé en codant FE-152) — l'apport d'un crédit de trésorerie et le repère servi
+
+Codé dans `prospera-bilan-service`, branche `c-financement-fe152` (contrat annoncé dans « ⚠ Contrats » du journal de C).
+
+- **D-1104-31 — L'apport d'un crédit de trésorerie est nul par défaut, sans repère** (amende D-1104-5, D-1104-12 et
+  D-1104-18, comme la maquette validée : besoin 25 000 000 = demandé 25 000 000). Un projet `TRESORERIE` naît avec un apport
+  de 0 % ; `APPORT_SOUS_REPERE` ne s'y applique jamais, la crédibilité rend l'apport sans repère, et le dossier pour la banque
+  n'en fait ni un point fort ni un point de vigilance. `INVESTISSEMENT` et `CREDIT_BAIL` gardent 20 %.
+  - Un apport **jamais saisi** suit le type quand il change (20 % ou 0) : le projet range `apportParDefaut` (interne, non publié).
+    Un apport **saisi** ne change jamais.
+  - Un dossier écrit avant se lit « jamais saisi » seulement si son projet n'a jamais été enregistré (`revision` 0). Un dossier de
+    trésorerie déjà enregistré à 20 % garde ses 20 % : rien ne dit s'ils ont été saisis.
+- **D-1104-32 — Le repère d'apport est servi avec le projet** : `repereApport { minPct, maxPct }`, 20 à 30 % pour une société
+  établie, 30 à 40 % pour une jeune société, `null` pour un crédit de trésorerie ; présent même sans avertissement.
+  L'avertissement ne change pas de forme.
+- **AC-8** : trésorerie, besoin 25 000 000 ⇒ apport 0, demandé 25 000 000, aucun avertissement, `repereApport: null` ; un apport
+  saisi reste après un changement de type, un apport par défaut suit le type.
+
 ## Hors périmètre
 
 - La lecture automatique (OCR) du pro forma : nommée, sans fiche (journal de A).

@@ -209,6 +209,32 @@ données** (dans le dossier de C, lancée au démarrage). Aucune dépendance, au
   **placée en STORY-1144 de B** (juste après sa 1143, non bloquante) ; recopie de `financement` 0.4.0 au catalogue → **B** (à
   l'annonce de la fusion, depuis 0.3.0 : #99, `16c9995`) ; le retrait d'une banque suivie se branchera sur STORY-1107.
 
+## Correctif du 2026-12-23 (trouvé en codant FE-152) — les banques connues, la création sans banque, le conflit
+
+Codé dans `prospera-bilan-service`, branche `c-financement-fe152` (contrat annoncé dans « ⚠ Contrats » du journal de C).
+
+- **D-1105-21 — Le cabinet lit les banques connues** : `GET …/{financementId}/banques/connues` (droit `consulter`) rend
+  `{ version, banques: [{ code, nom, pays }] }`, la version des exigences en vigueur ce jour, **sans** la banque générique.
+  Avant, seule la console lisait ces codes : toute banque saisie à l'écran était lue comme générique. Une banque saisie à la main
+  (sans `code`) reste possible. Le chemin suit `…/garanties/types` ; sous `/financements/banques-connues`, il serait pris
+  pour un identifiant de dossier.
+- **D-1105-22 — `banques` est facultatif au `POST`** (amende D-1105-18) : absent ⇒ liste vide, la banque se choisit à
+  l'étape 2. Une liste vide envoyée reste refusée `422 AUCUNE_BANQUE`, comme au `PUT` (1 à 3) ; `BROUILLON → PRET` exige toujours une
+  banque. Sans banque, `GET …/exigences` rend `complet: false` (rendait `true`).
+- **D-1105-23 — La reprise des fausses banques** : au démarrage, après la migration de D-1105-17. L'écran de FE-140 écrivait
+  « Banque à choisir » (générique) ou `A-DEFINIR` faute de choix, et cette ligne passait la garde `AUCUNE_BANQUE`. Elle est
+  retirée si elle est telle que l'écran l'a écrite : libellé et code d'origine, relation non saisie, sans note. Tout autre
+  libellé, code, relation saisie ou note la garde. **Brouillons seulement**, et jamais une banque suivie ou dont un dossier a été
+  figé ; versions archivées intactes. Écriture conditionnelle (état, version, `revisionBanques`), rejouable, journal : dossiers
+  changés, dossiers laissés.
+- **D-1105-24 — `PUT …/banques` exige la `revision` lue** (amende D-1105-16) : `GET` et `PUT …/banques` rendent `revision` ; une autre
+  valeur ⇒ `409 CONFLIT_CONCURRENT`, rien n'est écrit, jugé avant les refus de la liste ; absente ⇒ 400. Même modèle que le brouillon
+  des exigences de la console (STORY-1265). Avant, la liste d'un collègue était écrasée sans avertissement.
+- **D-1105-25 — Le manifeste M49 passe en 0.13.0** : une lecture de plus (`GET …/banques/connues`) ; aucun droit, aucun fait.
+- **AC-7** : trois banques connues en 1.0, jamais la générique ; un dossier créé sans banque ne passe pas `PRET`.
+- **AC-8** : la reprise ne retire qu'une fausse banque non retouchée d'un brouillon ; la seconde passe ne change rien.
+- **AC-9** : deux lectures, deux écritures : la seconde est refusée `409`, la liste de la première reste.
+
 ## Hors périmètre
 
 - Les exigences de chaque banque et leur calcul (STORY-1085, AP-50).
