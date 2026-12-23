@@ -142,6 +142,7 @@ Money Vibes n'en garde qu'une copie signée.
 ## Nommé pour plus tard
 
 - La route `POST /api/instance/v1/commandes` (partie A) et son fait ; l'appel de la route `dirigeant` d'auth par la partie A.
+  Placé le 23/12 : critère de la story du premier distributeur en service, groupe B (`stories/STORY-1316.md`).
 - La garde de lecture du compte de service IA (`CONSENTEMENT_ABSENT`, EPIC-158) et l'envoi de la file d'export.
 - Une clause retirée par un avenant du contrat : le retrait automatique de la ligne.
 - Les écrans : coque (consentement du DG et registre), console (lecture du registre).

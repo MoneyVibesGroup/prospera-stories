@@ -279,6 +279,9 @@ programme.
 | Distributeur au 19/02 sur le **parcours « facture juste »** et la tournée sur le web ; **sans** l'application mobile (234★), le recouvrement IA, ni les modules 236 → 243 | 19/02 (distributeur) | les 22 modules attendus moins `approvisionnement`, `equipe`, `controle-gestion`, `marketing`, `studio-social`, `finance-transactions`, `automatisations`, `dashboard` |
 | IA commune : 258, 259, 260 après février | — | l'IA de l'assurance et du cabinet, le Copilot en texte |
 
+**À la recette du distributeur (C, S13), ajouté le 23/12** : reprendre les trois critères de `stories/STORY-1316.md` (qui peut être dirigeant chez un
+distributeur ; l'appel de la route `dirigeant` par la partie A, groupe B ; la preuve de bout en bout).
+
 **Repoussé au retour de Dev A (après le 19/02)** : la microfinance entière (180 → 199, 160 IMF ; 200 avec B), 234★,
 088, 089, 090, 094, 236 → 243, 258 → 260, les restes de 038 et 042, la GED et l'OCR de lot, Connecteurs (inchangé).
 Total ≈ 1 000 points hors écrans.

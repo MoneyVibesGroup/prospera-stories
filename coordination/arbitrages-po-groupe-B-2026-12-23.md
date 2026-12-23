@@ -1,6 +1,6 @@
 # Arbitrages du PO, groupe B : quatrième lot (23/12, sous-agent Fable, consigne de l'utilisateur du 16/12)
 
-12 points lus sur `origin/main` (`f498274`) : `stories/STORY-1255.md`, `coordination/journal-groupe-B.md` (lignes 202,
+21 points (1 à 12, 14 à 20, 24 et 25) lus sur `origin/main` (`f498274`) : `stories/STORY-1255.md`, `coordination/journal-groupe-B.md` (lignes 202,
 203, 915, 916, contrats du 22/12), `frontend-stories/FE-183.md` (arbitrages de A, commit `c3868d8`), et le code de
 `_wt-b-auth-fe166` (`aefe90b`, PR auth #83 en brouillon). Aucun dépôt modifié, Docker non lancé.
 
@@ -9,9 +9,11 @@ Trois natures :
 - **[P]** tranché mais PROVISOIRE : un juriste ou un expert-comptable doit confirmer (question en fin de fichier) ;
 - **[U]** réservé à l'utilisateur (dépense, engagement juridique) : non tranché, recommandation seulement.
 
-Bilan : 12 points tranchés (9 [T], 2 [P], 1 mixte [T]/[P] au point 7) ; 9 CONFIRMÉS, dont 5 avec un ajout (2, 3, 6,
-8, 11) ; **3 CHANGÉS** (points 7 et 10, FE-166 ; point 12, STORY-1282, ajouté le 23/12 à la demande de B et D), tous à
-faire avant l'ouverture ; 2 suites [U] nommées (points 3 et 5) ; aucun arbitrage de A pour FE-183 n'est contredit.
+Bilan : 21 points tranchés (17 [T], 2 [P], 2 mixtes [T]/[P] aux points 7 et 19) ; 15 CONFIRMÉS, dont 9 avec un ajout (2, 3, 6,
+8, 11, 14, 18, 20, 25) ; **6 CHANGÉS** (points 7 et 10, FE-166 ; 12, STORY-1282 ; 16, STORY-1310 ; 19, STORY-1316 ; 24, FE-143 ;
+points 12, 14 à 20, 24 et 25 ajoutés le 23/12 à la demande de A, B et D), tous à faire avant l'ouverture ; 2 suites [U] nommées (points 3 et 5) ;
+aucun arbitrage de A pour FE-183 n'est contredit. Les points 13 (moteur d'installation) et
+21 à 23 (STORY-1274) seront publiés avec leur propre story.
 
 ## STORY-1255 (apprentissage des modèles sous accord du client)
 
@@ -138,6 +140,152 @@ membre part vers cette même boîte. Le compte visé est celui d'un associé : t
     Avant l'ouverture : oui, avant les gestes Accepter / Écarter de FE-192. L'autre voie (attendre le module `assistant`)
     est écartée : elle livre une file morte, et ce module n'a pas de date.
 
+## STORY-1310 (droits des agents sous mandat ; `automatisations:autorite:fixer`)
+
+Lu : `stories/STORY-1310.md` (`origin/main` `02989d3`, D-1310-1 à -3) et `_wt-b-auth-1281-droits` (`d88979f`, auth #85).
+
+14. **D-1310-2** (ni dirigeant enregistré ni fondateur connu : personne n'a le droit, pas même un associé unique) —
+    **[T]** CONFIRME, avec un ajout à coder. Raison : ce droit fixe ce que l'automatisation peut faire ; le donner au
+    « seul associé présent » serait deviner le dirigeant, et un compte associé pris suffirait. L'issue existe déjà et
+    n'est pas dans auth : le dirigeant s'enregistre par le contrat du client (son signataire devient le DG enregistré,
+    STORY-1199, D-1199-12), que le moteur pose par `PUT /interne/organisations/{id}/dirigeant` ; un cabinet né d'une
+    inscription a son fondateur (`createdBy`). Le cas vide est donc celui d'un cabinet né du moteur sans contrat posé,
+    ou d'un dirigeant parti. Ce qui manque : l'écran ne peut pas le dire, `GET /moi/droits` ne rend que des listes de
+    droits. **À coder par B (auth #85)** : `GET /moi/droits` rend `dirigeant { etat, nom? }`, `etat` ∈ `ENREGISTRE`,
+    `FONDATEUR`, `INCONNU`, `HORS_DU_CABINET` (désigné mais plus membre actif), `SANS_LE_ROLE` (désigné, ramené à
+    collaborateur) ; tiré de `dirigeantDe`, sans seconde définition ; cliché `openapi.json`, test par état. L'écran
+    (FE-192, → D et A) dit alors « Seul le dirigeant du cabinet, Prénom Nom, fixe ce que l'automatisation peut
+    faire » ou « Aucun dirigeant n'est enregistré pour ce cabinet : demandez-le au support de Prospera ». Avant
+    l'ouverture de l'écran de l'autorité : oui.
+    **Précisé par B le 23/12** : aucun service n'appelle encore la route interne (STORY-1199, « Nommé pour plus tard »),
+    et la console n'a pas de geste. « Demandez-le au support » suppose donc la route du support, story suivante de B,
+    livrée avant l'ouverture de l'écran de l'autorité.
+15. **Un dirigeant ramené à collaborateur perd le droit** (D-1310-1) — **[T]** CONFIRME. Raison : un collaborateur qui
+    fixerait l'autorité des agents aurait plus de pouvoir que son rôle ; le droit revient seul s'il redevient associé,
+    et personne ne le reçoit à sa place (un autre associé ne se l'attribue pas en le rétrogradant). Rien à coder de
+    plus : l'état `SANS_LE_ROLE` du point 14 suffit à le dire. Pas de refus de la rétrogradation du dirigeant : le
+    cabinet reste maître de ses rôles, et le coût ne vaut pas le cas.
+16. **D-1310-3** (après un changement de dirigeant, l'ancien garde le droit jusqu'à la fin de son jeton, 15 minutes) —
+    **[T]** **CHANGE : le délai n'est pas accepté pour ce droit, mais fermer les sessions n'est pas le remède.**
+    Raison : fermer les sessions empêche de rafraîchir, pas d'user d'un jeton d'accès déjà émis (c'est la limite
+    écrite pour FE-166 : « un jeton déjà émis vit jusqu'à 15 minutes ») ; ce serait une déconnexion sans effet sur le
+    risque. Le dirigeant change le plus souvent à un départ ou à un conflit : c'est le moment où l'ancien ne doit plus
+    pouvoir élargir l'autorité des agents. Correction à la source, pour ce seul droit : la garde qui protège
+    « fixer l'autorité » dans `prospera-ia-service` ne se fie pas à `perms[]` ; elle lit `GET /moi/droits` (résolution
+    à l'instant, déjà lue par `financement` et `ged`) avec le jeton de l'appelant, et refuse si le droit n'y est pas
+    ou si auth ne répond pas (fermé). Coût : un appel sur un geste rare. Les autres droits gardent le délai de 15
+    minutes, comme partout. **À faire** : B corrige D-1310-3 dans la fiche et l'annonce au contrat (→ D, STORY-1281 /
+    ia #41 : la garde et son test, ancien dirigeant refusé avec un jeton encore valide) ; rien à changer dans auth
+    #85 (`dv` avance déjà dans la transaction). Avant l'ouverture du geste : oui.
+
+## STORY-1315 (import d'écritures, reconnu pièce par pièce)
+
+Lu : `stories/STORY-1315.md` (`origin/main` `300bfaa`), D-1173-4, demande de A (journal du groupe A, `import-ecritures`,
+point 10). Code non lu : les deux points sont des règles de contrat.
+
+17. **D-1315-7** (même journal et même numéro, date ou montant changé : l'import est bloqué, sauf retrait de l'ancienne
+    ou « à importer quand même ») — **[T]** CONFIRME. Raison : c'est le fichier corrigé, le cas même où le doublon
+    naît ; laisser entrer la nouvelle à côté de l'ancienne fausserait le journal sans que personne l'ait décidé.
+    Cohérent avec « tout ou rien » (D-1173-4) : un problème nommé, réglé à l'écran par une décision, sans retoucher
+    le fichier. Deux conditions déjà tenues par le contrat, à ne pas perdre : `nouvelles` nomme chaque écriture
+    (aucun « tout importer quand même »), et les détails donnent l'ancienne valeur. Rien à changer chez B, sauf le
+    détail du point 18. À l'écran (→ A, FE-169) : l'issue proposée d'abord est « Retirer l'import d'alors, puis
+    redéposer » quand l'ancienne est au brouillard ; quand elle est validée, la phrase dit que les deux compteront
+    tant que l'ancienne n'est pas contre-passée.
+18. **D-1315-8** (une écriture contre-passée compte encore comme « déjà là » ; elle se réimporte par `nouvelles`) —
+    **[T]** CONFIRME, avec un ajout à coder. Raison : la règle laisse au comptable les deux choix sans retoucher le
+    fichier (la laisser, ou la réimporter par `nouvelles`), alors que la tenir pour absente ferait revenir seule,
+    à chaque fichier redéposé, une écriture qu'il a annulée exprès. Le risque de la règle est l'inverse du doublon :
+    une écriture annulée par erreur, laissée de côté sans bruit, manque au journal. D'où :
+    - **à coder par B** : `contrePassee` dit l'écriture de contre-passation et son statut (`{ ecritureId, statut }`,
+      si ce n'est aujourd'hui qu'un booléen), parce que réimporter pendant que la contre-passation n'est qu'au
+      brouillard, puis l'abandonner, laisse deux écritures ; le même champ entre dans les détails de
+      `ECRITURE_DEJA_IMPORTEE_AUTREMENT` (point 17), où « contre-passée puis redéposée corrigée » est la correction
+      attendue d'une écriture validée, pas un doublon ; l'aperçu compte à part les contre-passées (`dejaPresentes[]`
+      les porte déjà) ; un test par cas (contre-passation validée, au brouillard, abandonnée ensuite) ;
+    - **à l'écran** (→ A) : les contre-passées ne sont pas mêlées aux « déjà là » ; une section « Contre-passées :
+      elles ne seront pas réimportées », avec « Réimporter » ligne par ligne, et un avertissement si la
+      contre-passation n'est pas validée.
+    Avant l'ouverture : oui, dans la PR de 1315.
+
+## STORY-1316 (changer le dirigeant d'un cabinet par le support)
+
+Lu : `stories/STORY-1316.md` et `coordination/procedure-support-second-facteur-2026-12-23.md`, section « Changer le
+dirigeant d'un cabinet » (`origin/main` `46f7efc`). Code non lu : les deux points sont de procédure et de périmètre.
+
+19. **Les preuves du changement de dirigeant** (proposition de B : rappel, pièce, extrait du RCCM de moins de trois
+    mois, 72 heures si l'ancien refuse ou ne répond pas) — **[T] pour la règle, [P] pour la liste des actes.**
+    CONFIRME les trois preuves, **CHANGE quatre choses**. Raison : la proposition prouve bien la fonction, mais elle
+    laisse passer sans délai le cas qu'un associé en conflit peut fabriquer lui-même.
+    - **« Parti ou suspendu » ne dispense plus du délai.** Un administrateur peut suspendre ou retirer le dirigeant,
+      puis demander sa place. Le délai et l'appel valent dès que l'ancien dirigeant est vivant, qu'il soit encore
+      membre ou non. Sans délai seulement : son accord écrit, ou son décès prouvé par l'acte de décès.
+    - **Délais** : il refuse, 72 heures après l'e-mail d'annonce (il sait, il peut produire un acte contraire) ; il ne
+      répond pas, **7 jours** et deux appels à deux jours différents. Attendre ne coûte rien au cabinet : il travaille,
+      seule l'autorité de l'automatisation reste figée. Dans ces deux cas, seul l'extrait du RCCM compte, pas le
+      procès-verbal.
+    - **Ce qu'un cabinet togolais peut fournir** : la modification du RCCM après une nomination peut prendre des
+      semaines. Hors conflit (accord de l'ancien, ou décès), le procès-verbal de nomination avec le récépissé de dépôt
+      suffit, et l'extrait à jour est versé au dossier KYC dans les trois mois. S'y ajoute, pour un cabinet,
+      l'attestation d'inscription au tableau de l'ONECCA-Togo au nom du nouveau dirigeant. Une copie de l'acte est
+      gardée au dossier KYC (document public) ; « précision » cite sa date et sa nature, jamais un numéro de pièce.
+    - **Cas que le support ne règle pas seul** : l'associé unique décédé (personne à désigner : AC-2 exige un membre
+      associé ou administrateur, et personne ne peut en inviter un) ; le cabinet en nom propre dont l'expert-comptable
+      est décédé ou radié ; le litige porté devant la justice ou devant l'Ordre. Le support s'arrête et prévient
+      l'utilisateur ; il n'agit que sur une décision de justice ou une désignation de l'Ordre (administrateur
+      provisoire). Ce n'est pas un changement de dirigeant, c'est une reprise de cabinet.
+    Gardés tels quels : le rappel au numéro du dossier, le dossier KYC mis à jour avant le geste, l'alerte si l'ancien
+    conteste. **B change** la procédure seulement (quatre retouches ci-dessus) ; rien dans le code de 1316. [P] : la
+    liste des actes (question au juriste ci-dessous).
+20. **D-1316-3** (route réservée aux cabinets ; l'ouvrir aux distributeurs maintenant ?) — **[T]** CONFIRME : non
+    maintenant. Raison : la règle « qui peut être désigné » d'un distributeur n'est pas écrite, et l'écrire sans
+    distributeur en service serait deviner ; ouvrir la route sans elle laisserait désigner n'importe quel membre
+    actif. Le distributeur n'est pas sans issue : la route interne du moteur reste ouverte à toute organisation
+    (D-1316-1, D-1316-7), donc le changement passe par le contrat du client, dont le signataire devient le DG
+    enregistré (STORY-1199). Pour que ce ne soit pas une limite empilée : **B change** le message du refus nommé, qui
+    dit cette issue, et ajoute une ligne à la procédure (« distributeur : mettre le contrat à jour ») ; la règle et
+    l'ouverture de la route deviennent un AC de la story qui met le premier distributeur en service, pas une note.
+    Non vérifié : que le chemin par le contrat aboutit de bout en bout pour un distributeur ; à prouver par un test
+    avant de l'écrire dans la procédure.
+    **Réserve du coordinateur (23/12), qui l'emporte sur ce point** : le chemin par le contrat n'existe pas aujourd'hui. B a
+    vérifié que la route interne du moteur n'a aucun appelant (STORY-1199, « Nommé pour plus tard »). Ni le message du refus
+    ni la procédure ne le citent : le refus dit que ce geste ne vaut que pour un cabinet, et la procédure que le support
+    s'arrête. La règle « qui peut être désigné chez un distributeur » et l'appel manquant (partie A du moteur,
+    `platform-catalog-service`, **groupe B**) sont des critères de la story du premier distributeur en service, écrits dans
+    `stories/STORY-1316.md`.
+
+## FE-143 (archives du client), demandes de A à B
+
+Lu : `_wt-b-auth-1316/src/modules/rbac/table-d-acces-cabinet.ts` (lignes 98 à 111), `stories/STORY-1087.md` (§4, ligne
+72), PRD des services du cabinet (FR-10, définition de la cote), journal du groupe A (ligne 507), D-am-k (17/12) et
+D-av-2 (22/12). Précisions de A reçues par le coordinateur.
+
+24. **L'associé d'un petit cabinet qui range lui-même les archives** — **[T]** **CHANGE la table (option a)** :
+    `ged:lot:numeriser`, `ged:piece:indexer`, `ged:versement:verser` et `ged:physique:gerer` vont par défaut à
+    `CAB_ASSOCIE`, en plus de `CAB_ARCHIVISTE` ; A est d'accord. Raison : l'associé gère déjà les fonds, lit les
+    pièces sensibles et vise les destructions ; lui refuser de numériser ou de coter une boîte ne protège rien, et la
+    seule séparation utile (proposer et viser une destruction) est tenue par personne dans `document-service`, pas
+    par rôle. Deux rôles par membre ou une surcharge par membre seraient un mécanisme neuf pour un seul cas.
+    **B code** : les quatre lignes de la table, le test qui compare la liste exacte des rôles porteurs, le PRD §2.3
+    corrigé dans la même PR docs ; à vérifier par le test de la borne que ces droits restent hors du jeton (la fiche
+    1310 range `ged` parmi les droits lus par `GET /moi/droits`). **Pour un collaborateur** : pas par défaut. Le
+    cabinet lui compose un rôle (collaborateur et ces quatre droits) plutôt que de surcharger `CAB_COLLABORATEUR`,
+    qui les donnerait à tous ; l'écran propose ce geste. Condition, non vérifiée dans `document-service` : ces droits
+    y restent bornés au portefeuille du collaborateur, et `ged:sensible:consulter` n'en fait pas partie.
+25. **Ce que l'archiviste lit d'un dossier** — **[T]** CONFIRME la recommandation de B, **en plus étroit** : tous les
+    dossiers du cabinet, sans être contributeur, mais par une lecture à part qui ne rend que **cinq champs** : `id`,
+    `raisonSociale`, `statut`, `archiveLe`, `estLeCabinet`, les mêmes dans la liste et dans la fiche. Raison : c'est
+    tout ce que l'écran de A emploie, et l'archiviste range des boîtes, il ne tient pas le dossier (D-am-k, D-av-2).
+    **Ni NIF ni RCCM** : la cote est une adresse physique (local, travée, tablette, boîte, rang, PRD FR-10), elle ne
+    dépend d'aucun identifiant du client, et le NIF d'une entreprise individuelle est celui d'une personne. Sigle,
+    forme juridique et exercices ne sont pas servis non plus : un champ s'ajoute le jour où un écran le demande.
+    Le choix rendu chez A (« identité du client et onglet des archives ») n'est pas contredit, il est précisé :
+    l'identité, pour ce rôle, est le nom et l'état du dossier. **B code**, dans `dossier-service` : une liste et une
+    fiche réduites, ouvertes par `ged:fonds:gerer` (aucun droit neuf), dossiers archivés compris ; une projection
+    écrite à part, pas le DTO complet filtré ; un test qui compare la liste exacte des clés rendues ; la fiche
+    complète reste fermée à l'archiviste (404), « Mon cabinet » reste à l'administrateur. B corrige la phrase de
+    STORY-1087 §4 : « ne lit du dossier que son nom, son état et ses archives ». Avant la fusion de FE-143 : oui.
+
 ## Ce qui change dans le code
 
 | Point | Dépôt | Changement | Avant l'ouverture |
@@ -147,6 +295,13 @@ membre part vers cette même boîte. Le compte visé est celui d'un associé : t
 | 7 | docs (B), console (D) | procédure du support ; phrase d'aide sous « précision » | oui (procédure) |
 | 8 | `prospera-auth-service`, notification (D) | e-mail aux autres opérateurs (`second-facteur-reinitialise-support-operateur`) | oui (avancé du lot 11, #83) |
 | 12 | `prospera-ia-service` (module `automatisations`, balayage) | route de décision unique, droit `automatisations:arbitrage:decider`, bornes 25 / 100, effet au `statut.change`, exception exacte de `route-ecriture-statut` et son test ; AD-41, D-1282-7, -10, -11, Q-1282-5 corrigés | oui (avant FE-192) |
+| 14 | `prospera-auth-service` (#85), écran FE-192 | `GET /moi/droits` rend `dirigeant { etat, nom? }` ; l'écran dit qui fixe l'autorité, ou qu'aucun dirigeant n'est enregistré | oui (avant l'écran) |
+| 16 | `prospera-ia-service` (1281, ia #41), fiche 1310 | la garde de « fixer l'autorité » lit `GET /moi/droits` à l'instant, fermée si auth se tait ; D-1310-3 corrigé | oui |
+| 18 | `prospera-comptabilite-service` (1315), écran FE-169 | `contrePassee { ecritureId, statut }`, aussi dans les détails de `ECRITURE_DEJA_IMPORTEE_AUTREMENT` ; compte à part à l'aperçu ; section « Contre-passées » à l'écran | oui |
+| 19 | docs (procédure du support) | délai et appel même si l'ancien dirigeant est parti ou suspendu ; 72 h (refus) ou 7 jours (silence) ; procès-verbal et récépissé hors conflit, attestation de l'ONECCA ; cas rendus à l'utilisateur | oui (avant le geste) |
+| 20 | `prospera-auth-service` (1316), docs | le refus nommé dit que le geste ne vaut que pour un cabinet, sans citer le contrat (réserve du coordinateur) ; critères de la story du premier distributeur | oui (message) |
+| 24 | `prospera-auth-service` (table d'accès), PRD §2.3 | quatre droits `ged:*` de rangement à `CAB_ASSOCIE` ; test de la liste des rôles porteurs ; rôle composé proposé pour un collaborateur | oui (avant FE-143) |
+| 25 | `prospera-dossier-service`, STORY-1087 §4 | liste et fiche réduites à cinq champs pour l'archiviste (`ged:fonds:gerer`), test des clés exactes ; fiche complète toujours fermée | oui (avant FE-143) |
 | 2 | docs | écart écrit dans AD-13 | non |
 
 ## Questions pour le juriste et l'expert-comptable ([P])
@@ -160,6 +315,9 @@ membre part vers cette même boîte. Le compte visé est celui d'un associé : t
 - Point 7 : le support peut-il consulter la pièce du dossier KYC pour cette vérification (finalité annoncée à la
   collecte) ? Faut-il le dire dans les conditions du service ?
 - Point 3 (avec [U]) : relecture du texte de l'accord et de la clause du cabinet avant toute version `VALIDE`.
+- Point 19 : au Togo, quels actes prouvent qu'une personne dirige un cabinet d'expertise comptable (extrait du RCCM,
+  procès-verbal et récépissé de dépôt, inscription au tableau de l'ONECCA) ? Pour un cabinet en nom propre ? Qui
+  représente le cabinet après le décès de son dirigeant, et sur quel acte ? Peut-on garder une copie de l'acte ?
 
 ## Réservé à l'utilisateur ([U])
 

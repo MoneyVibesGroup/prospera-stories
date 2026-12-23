@@ -93,14 +93,20 @@ Les droits sont déclarés au manifeste de chaque module, attribués aux rôles 
 
 | Rôle | `financement` | `ged` (archives du client) | `missions` | `paie` | Portée |
 |---|---|---|---|---|---|
-| `CAB_ASSOCIE` | `financement:dossier:preparer`, `:valider`, `:consulter` | `ged:fonds:gerer`, `ged:piece:consulter`, `ged:sensible:consulter` | `missions:catalogue:gerer`, `missions:mission:gerer`, `missions:facture:emettre`, `missions:encaissement:saisir`, `missions:consulter` | `paie:salarie:gerer`, `paie:periode:preparer`, `paie:periode:cloturer`, `paie:consulter` | tous les dossiers du cabinet |
+| `CAB_ASSOCIE` | `financement:dossier:preparer`, `:valider`, `:consulter` | `ged:fonds:gerer`, `ged:lot:numeriser`, `ged:piece:indexer`, `ged:versement:verser`, `ged:physique:gerer`, `ged:piece:consulter`, `ged:sensible:consulter` | `missions:catalogue:gerer`, `missions:mission:gerer`, `missions:facture:emettre`, `missions:encaissement:saisir`, `missions:consulter` | `paie:salarie:gerer`, `paie:periode:preparer`, `paie:periode:cloturer`, `paie:consulter` | tous les dossiers du cabinet |
 | `CAB_COLLABORATEUR` | `:preparer`, `:consulter` | `ged:piece:consulter` | `missions:consulter` | `paie:salarie:gerer`, `paie:periode:preparer`, `paie:consulter` | son portefeuille |
-| `CAB_ARCHIVISTE` (neuf) | — | `ged:fonds:gerer`, `ged:lot:numeriser`, `ged:piece:indexer`, `ged:versement:verser`, `ged:physique:gerer`, `ged:piece:consulter`, `ged:sensible:consulter` | — | — | les fonds d'archives de tous les dossiers du cabinet ; **rien d'autre** du dossier |
+| `CAB_ARCHIVISTE` (neuf) | — | `ged:fonds:gerer`, `ged:lot:numeriser`, `ged:piece:indexer`, `ged:versement:verser`, `ged:physique:gerer`, `ged:piece:consulter`, `ged:sensible:consulter` | — | — | les fonds d'archives de tous les dossiers du cabinet ; du dossier, **son nom et son état, rien d'autre** |
 
 - **Natures sensibles** (bulletins de paie, contrats de travail, pièces médicales, pièces d'identité) : lisibles
   seulement avec `ged:sensible:consulter` ; leur texte lu **n'entre pas** dans la recherche plein texte (seules leurs
   métadonnées sont cherchables) ; l'OCR reste interne au service.
 - Un collaborateur hors portefeuille reçoit 404 ; l'archiviste ne lit ni la paie, ni les missions, ni le financement.
+- **L'associé range aussi les archives** (arbitrage du PO, point 24, 23/12) : un petit cabinet n'a pas d'archiviste. Proposer et
+  viser une destruction restent deux personnes. Pour un collaborateur, le cabinet compose un rôle ; il ne surcharge pas
+  `CAB_COLLABORATEUR`, qui donnerait ces droits à tous.
+- **Ce que l'archiviste lit d'un dossier** (point 25, 23/12) : `id`, `raisonSociale`, `statut`, `archiveLe`, `estLeCabinet`, par une
+  lecture à part de `dossier-service` (`GET /archives/dossiers`). Ni NIF, ni RCCM, ni fiche complète. « Mon cabinet » reste à
+  l'administrateur.
 
 ### 2.4 Hors public au jour 1
 
