@@ -578,8 +578,8 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
      doit le chercher page par page. Le service connaît déjà cette valeur.
   3. **Le même fichier quand une partie manque** : `deja` est rendu même si `nouvelles` est citée, ou si l'import d'alors a été
      arrêté ou retiré en partie. L'écran demande alors un fichier corrigé ou réduit à ces écritures.
-  **Réponse de B (23/12) : les trois sont acceptées.** `importId` sera facultatif ; l'écran lit déjà les deux cas. Le SHA de
-  `openapi.json` et celui du contrat amendé pour le point 3 sont attendus.
+  **Réponse de B (23/12) : les trois sont acceptées.** 2 et 3 au contrat (docs `d0ca521`, D-1315-9) et déjà dans l'écran :
+  `importId` facultatif, le même fichier crée ce qui manque. Reste le SHA de l'`openapi.json` (1).
   **Plus tard, sans bloquer** : `ecrituresCreees[].libelle`, pour montrer le libellé dans « Voir ces écritures ».
 - **→ B (comptabilité ; module `import-ecritures` écrit par D, STORY-1173) (2026-12-22, FE-169, sans Docker)** —
   **ouverte**, aucun point ne bloque l'écran. Contrat relevé sur `dev` `2a94475`. Priorités tranchées par Fable le 22/12,
