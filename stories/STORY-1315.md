@@ -73,6 +73,10 @@ Une écriture retirée ne compte plus. Une écriture déjà là est laissée de 
 - **Même journal, même numéro, et la date ou le montant seul a changé** : problème `ECRITURE_DEJA_IMPORTEE_AUTREMENT`, colonne
   `date` ou `debit`, détails `ecritureId`, `statut`, `date`, `montant`, `numeroProvisoire?`, `numero?` (ceux de l'écriture en place).
   Il se règle en retirant l'ancienne, ou par `nouvelles`.
+  Détail `contrePassee?` aussi, même forme que ci-dessous : contre-passer puis redéposer corrigé est la correction attendue d'une
+  validée.
+- **`contrePassee { ecritureId, statut }`** : l'écriture est contre-passée par `ecritureId`, `BROUILLARD` ou `VALIDEE`. Elle compte encore
+  comme déjà là. Si la contre-passation est abandonnée, le champ disparaît.
 - **Tout est déjà là** : `409 ECRITURES_DEJA_IMPORTEES` à l'import, détail `total` ; `pret: false` et `aCreer: 0` à l'aperçu.
 
 ### L'aperçu (`POST …/apercu`), champs ajoutés
@@ -81,6 +85,7 @@ Une écriture retirée ne compte plus. Une écriture déjà là est laissée de 
 |---|---|
 | `aCreer` | le nombre d'écritures que l'import créerait |
 | `dejaPresentes[]` | `ecriture`, `enregistrement`, `journal`, `numero`, `date`, `montant`, `ecritureId`, `statut`, `numeroProvisoire?`, `numeroDefinitif?`, `importId?`, `contrePassee?` |
+| `contrePassees` | le nombre de `dejaPresentes[]` qui portent `contrePassee` : à compter à part |
 | `referencesDePiece[]` | les textes de la colonne `piece` qui ne sont pas une pièce du dossier : gardés comme références |
 | `reportees[]` | `ecriture`, `date`, `dateEcriture` : les écritures que les décisions reportent |
 | `deviseDuDossier` | `XOF`, `XAF`… ou `null` si le dossier n'en dit pas |
@@ -140,6 +145,13 @@ alors (`404`) et le fichier peut être redéposé. Un seul import ou retrait à 
 8. `nomLisible` (le nom relu en UTF-8) : le nom est juste. Les imports d'avant gardent l'ancien nom abîmé.
 9. `FormatDImport` écrit à la main : le type de l'OpenAPI.
 
+## Pour l'écran FE-169 : deux consignes du PO
+
+1. **`ECRITURE_DEJA_IMPORTEE_AUTREMENT`** : proposer d'abord « Retirer l'import d'alors, puis redéposer » quand l'ancienne est au
+   brouillard. Quand elle est validée, dire que les deux compteront tant que l'ancienne n'est pas contre-passée.
+2. **Les contre-passées ne se mêlent pas aux « déjà là »** : une section « Contre-passées : elles ne seront pas réimportées », avec
+   « Réimporter » ligne par ligne, et un avertissement si la contre-passation n'est pas validée.
+
 ## Décisions
 
 - **D-1315-1 — L'import retiré en entier est effacé**, comme un import qui échoue (D-1173-11). La piste d'audit garde son nom, son
@@ -150,10 +162,13 @@ alors (`404`) et le fichier peut être redéposé. Un seul import ou retrait à 
 - **D-1315-4 — Une transaction par écriture, pas une pour tout le fichier.** 500 écritures dépasseraient la durée d'une transaction
   de MongoDB et bloqueraient toute saisie du dossier.
 - **D-1315-5 — Un seul import à la fois par dossier.** Sans cela, deux fichiers corrigés déposés ensemble se doubleraient.
-- **D-1315-6 — L'abandon d'une reprise porte le nom de qui a lancé l'import**, avec le motif `IMPORT_INTERROMPU`.
+- **D-1315-6 — Une reprise signe du nom du système** (`import-ecritures:reprise`), jamais de celui d'un membre. La piste dit
+  pourquoi (`IMPORT_INTERROMPU`, ou `IMPORT_RETIRE` pour un retrait coupé que le service finit) et qui avait lancé le geste.
 
-## Au PO
+## Arbitrages du PO (Fable, 23/12, points 17 et 18 : `coordination/arbitrages-po-groupe-B-2026-12-23.md`)
 
 - **D-1315-7 — Une date ou un montant changé bloque**, jusqu'au retrait de l'ancienne écriture ou au choix « à importer quand même ».
   C'est le cas du fichier corrigé : sans ce blocage, l'écriture corrigée entrerait à côté de l'ancienne.
+  **Confirmé**, tant que `nouvelles` nomme chaque écriture : jamais un « tout importer quand même ».
 - **D-1315-8 — Une écriture contre-passée compte encore comme déjà là**, avec `contrePassee`. Le comptable la réimporte par `nouvelles`.
+  **Confirmé, avec un ajout** : `contrePassee` nomme la contre-passation et son statut, et l'aperçu compte ces écritures à part.
