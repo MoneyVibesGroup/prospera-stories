@@ -497,13 +497,18 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 - **→ B (`dossier-service`) et → C (`balance-service`) (2026-12-23, zone d'implantation en zone franche)** — **acceptée par B
   et C**, pas encore codée. À livrer avant qu'un cabinet ouvre un vrai dossier en zone franche.
   - **Défaut** : la zone n'est enregistrée nulle part ; `liquidation.service.ts` (461 et 781) la laisse vide et calcule tout
-    dossier comme en zone I. En zones II à V, l'IS et le minimum forfaitaire sont exonérés 10 ou 15 ans (loi 2011-018,
-    art. 22) : l'impôt affiché y est trop élevé.
+    dossier comme en zone I. L'IS et le minimum forfaitaire sont à 0 % les années 1 à 5 en zone I (loi 2011-018, art. 21), 1 à 10
+    en zones II et III, 1 à 15 en zones IV et V (art. 22). L'impôt affiché n'est donc trop élevé qu'**en zones II à V, de la
+    6e année à la 10e (II, III) ou à la 15e (IV, V)** ; il est juste en zone I, et partout les années 1 à 5.
+  - **La zone I par défaut est voulue** : décision de l'utilisateur du 16/12, écrite dans le paquet (`parDefautMotif`), l'hypothèse
+    qui ne sous-impose pas. Elle reste ; c'est l'absence du champ qu'on corrige.
   - **B** : `zoneImplantation` dans la décision d'axes, à côté de `dateAgrement` et `numeroAgrement` ; code publié par le
     paquet du pays (`I` à `V` au Togo), sinon 422 ; seulement si `regimeDerogatoire` ≠ `AUCUN` ; facultatif, absent =
     « non renseigné », jamais « zone I » ; daté comme les autres axes ; porté par `dossier.axes.*`, `schemaVersion` inchangé.
     Une nouvelle décision qui tait une zone en vigueur est refusée. Codes de refus et PR à venir.
   - **C** : lire le champ et l'employer au calcul ; garder l'avertissement `ZONE_IMPLANTATION_NON_RENSEIGNEE` quand il manque.
+    Relayer `avertissementsRegimeDerogatoire` et `zoneImplantation` dans `GET …/fiscal/regime-derogatoire`, aperçu compris : en
+    attendant, la fiche relit la liquidation, et l'aperçu ne dit rien.
   - **A** : l'avertissement à l'écran (FE-102), puis le champ dans la fiche (complément de FE-118).
 - **→ C (`fiscal-service`, `balance-service`) (2026-12-22, FE-102, sans Docker)** — **ouverte**, rien ne bloque l'écran ; priorités
   arbitrées par Fable le 23/12, par délégation de l'utilisateur. Contrat relevé sur `dev` (fiscal `64ee7ae`, balance `836a23c`).
@@ -522,13 +527,6 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   5. **La version dans le tampon de `balance-service`**, et de quoi lire le statut sans le module « Déclarations ».
   6. **Un intitulé français par section** du paquet.
   7. **Valideur et date d'un référentiel comptable `certifie`** ; aucun ne l'est aujourd'hui.
-
-  **Avant l'ouverture aux dossiers en zone franche : la zone d'implantation.** Elle n'est enregistrée nulle part ; le calcul retient
-  la zone I (`liquidation.service.ts`, `zone = undefined`). En zones II à V, l'exonération dure 10 ou 15 ans au lieu de 5.
-  - **→ B (`dossier-service`)** : porter la zone (I à V) dans la décision du régime dérogatoire, et la publier.
-  - **→ C (`balance-service`)** : calculer avec cette zone ; relayer `avertissementsRegimeDerogatoire` et `zoneImplantation` dans
-    `GET …/fiscal/regime-derogatoire`, aperçu compris. En attendant, la fiche relit la liquidation, et l'aperçu ne dit rien.
-  - **A** : ajouter le champ au formulaire de FE-118 dès que B le sert.
 - **→ C (`balance-service`, `bilan-service`) (2026-12-22, FE-183)** — **ouverte**. Tranché par Fable le 22/12, par délégation de
   l'utilisateur : **le code NAEMA du dossier est la seule source**.
   1. **Avant l'ouverture : le `codeNaema` du profil suit celui du dossier et ne s'écrit plus par le profil.** Aujourd'hui les deux
