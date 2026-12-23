@@ -221,7 +221,7 @@ LETT = [
     {"id": "p-9114", "compte": "401", "tiers": "M. AMEGAN", "origine": "REGLE", "explication": MONTANT,
      "gauche": [["Loyer boutique de Bè, décembre 2026", "2026-12-01", 75000]], "droite": [["Caisse boutique Bè, sortie", "2026-12-02", 75000]]},
     {"id": "p-9115", "compte": "411", "tiers": "Supermarché Champion Kara", "origine": "MODELE", "confiance": 0.6,
-     "gauche": [["Facture FV-2026-290", "2026-11-10", 450000]], "droite": [["BOA, virement reçu", "2026-12-11", 450000]], "reste": 50000},
+     "gauche": [["Facture FV-2026-290", "2026-11-10", 450000, 500000]], "droite": [["BOA, virement reçu", "2026-12-11", 450000]], "reste": 50000},
 ]
 LCLES = {"p-9111": ["FAC:FV-2026-311", "MM:FLOOZ-2026-12-10"], "p-9112": ["FAC:FV-2026-301", "FAC:FV-2026-305", "BQ:ORA-2026-12-15-HOTEL"],
          "p-9113": ["FAC:TOGOCOM-2026-11", "MM:TMONEY-2026-12-04"], "p-9114": ["FAC:AMEGAN-LOYER-2026-12", "CA:BE-2026-12-02"],
