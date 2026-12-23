@@ -286,6 +286,29 @@ D-av-2 (22/12). Précisions de A reçues par le coordinateur.
     complète reste fermée à l'archiviste (404), « Mon cabinet » reste à l'administrateur. B corrige la phrase de
     STORY-1087 §4 : « ne lit du dossier que son nom, son état et ses archives ». Avant la fusion de FE-143 : oui.
 
+## Réglages appliqués par défaut (STORY-1317)
+
+27. **`LLM_DELAI_MS` de 8 s à 90 s** (STORY-1317) — **[T]** CONFIRME 90 s, **un seul délai par machine**, avec trois
+    conditions. Raison : sans carte graphique une demande complète prend 75 s ; un délai court « pour l'écran »
+    ferait échouer toutes les demandes d'écran sur ces instances et gaspillerait le calcul déjà fait. Le délai suit
+    donc la machine (9 s sur un serveur à carte graphique), pas l'usage. Conditions :
+    - dès 3 secondes, l'écran dit « L'assistant rédige. Sur cette installation, cela peut prendre jusqu'à une minute
+      et demie. » et offre **« Continuer sans l'assistant »**, qui rend le gabarit aussitôt ;
+    - ce geste **arrête vraiment la demande** : l'abandon du client va jusqu'au serveur du modèle, sinon la machine
+      calcule 75 s pour rien et la demande suivante attend. **B code** et prouve cette propagation dans `ia` (elle
+      n'est pas établie par la fiche) ; un modèle `PRET` n'est pas déchargé par une coupure ;
+    - l'attente ne bloque ni l'enregistrement ni le reste de l'écran : aucun geste de validation n'attend l'IA.
+    Non mesuré, à mesurer à la passe : deux personnes qui demandent en même temps sur une machine sans carte
+    graphique (la seconde peut dépasser 90 s et recevoir `DELAI_DEPASSE`). Écrans : → A, C, D.
+28. **D-1317-4** (une demande d'un jeton après 4 minutes sans appel, pour garder le modèle chargé) — **[T]** CONFIRME :
+    oui, réglable, 0 = jamais. Raison : un jeton toutes les quatre minutes ne pèse rien, et sans lui la première
+    personne de la matinée attend un rechargement de plusieurs minutes ; le vrai coût est la mémoire que le modèle
+    occupe en permanence, et il est voulu (c'est déjà la règle du serveur). Le texte est fixe, sans donnée de
+    client, hors du registre (D-1317-3). Ajout : la vérification ne vise que le modèle de l'instance. Vers un
+    modèle hébergé et facturé à l'usage, elle serait un appel payant toutes les quatre minutes, pour rien :
+    **B vérifie** que `ia-service.heberge.env.exemple` pose `LLM_VERIFICATION_MS=0`, ou que le code ne vérifie pas
+    un fournisseur distant, et l'écrit dans la fiche (non vérifié de mon côté).
+
 ## Ce qui change dans le code
 
 | Point | Dépôt | Changement | Avant l'ouverture |
@@ -302,6 +325,8 @@ D-av-2 (22/12). Précisions de A reçues par le coordinateur.
 | 20 | `prospera-auth-service` (1316), docs | le refus nommé dit que le geste ne vaut que pour un cabinet, sans citer le contrat (réserve du coordinateur) ; critères de la story du premier distributeur | oui (message) |
 | 24 | `prospera-auth-service` (table d'accès), PRD §2.3 | quatre droits `ged:*` de rangement à `CAB_ASSOCIE` ; test de la liste des rôles porteurs ; rôle composé proposé pour un collaborateur | oui (avant FE-143) |
 | 25 | `prospera-dossier-service`, STORY-1087 §4 | liste et fiche réduites à cinq champs pour l'archiviste (`ged:fonds:gerer`), test des clés exactes ; fiche complète toujours fermée | oui (avant FE-143) |
+| 27 | `prospera-ia-service` (1317), écrans A, C, D | message dès 3 s, « Continuer sans l'assistant », abandon propagé jusqu'au serveur du modèle, test | oui |
+| 28 | `prospera-ia-service` (1317) | pas de vérification vers un modèle hébergé (`LLM_VERIFICATION_MS=0` dans l'exemple hébergé, ou garde dans le code) | oui |
 | 2 | docs | écart écrit dans AD-13 | non |
 
 ## Questions pour le juriste et l'expert-comptable ([P])
@@ -323,3 +348,6 @@ D-av-2 (22/12). Précisions de A reçues par le coordinateur.
 
 - Point 3 : publier le texte `VALIDE` (engagement juridique). Recommandation : après l'avis écrit du juriste.
 - Point 5 : contribution des cabinets sur site. Recommandation : non en 1.0.
+- Point 27 : vendre les capacités de langage sur une instance sans carte graphique (75 s par texte, mesuré). C'est un
+  choix de matériel et d'offre, donc une dépense. Recommandation : ne pas les présenter comme immédiates sur ce
+  palier, et ne citer aucun délai dans un devis avant la mesure sur la machine vendue (même règle que D-1269-1).

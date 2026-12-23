@@ -81,6 +81,7 @@
     "SANTE_IMPLICITE": "La pièce porte des mots de santé et le modèle est hors de l'instance : la pièce n'est pas envoyée et reste à saisir.",
     "MODELE_INDISPONIBLE": "Le modèle de lecture ne répond pas : la pièce reste à saisir.",
     "MODELE_EN_CHARGEMENT": "Le modèle de lecture se prépare encore : la pièce reste à saisir pour l'instant.",
+    "ABANDONNEE_PAR_L_APPELANT": "La lecture a été arrêtée avant la réponse du modèle : la pièce reste à saisir.",
     "DELAI_DEPASSE": "Le modèle de lecture a dépassé le délai : la pièce reste à saisir.",
     "REPONSE_INVALIDE": "La réponse du modèle n'est pas exploitable : la pièce reste à saisir.",
     "JOURNAL_INDISPONIBLE": "Le journal des envois est indisponible, donc rien n'est envoyé : la pièce reste à saisir.",
