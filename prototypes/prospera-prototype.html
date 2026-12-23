@@ -37838,7 +37838,7 @@
       function calcul(r) {
         var h = '';
         if (r.nature === 'CHARGE_AVANCE' || r.nature === 'PRODUIT_AVANCE') {
-          h = 'Sur ' + (r.nature === 'CHARGE_AVANCE' ? 'la prime' : 'le montant encaissé') + ' de <b>' + fcfa(r.base) + '</b> hors taxes, du ' + jjmmaa(r.du) + ' au ' + jjmmaa(r.au) + ' (' + r.joursTotal + ' jours) : ' + r.joursEcoules + ' jours sont ' + de(r.mois) + ', ' + fcfa(r.consomme) + ' restent ' + (r.nature === 'CHARGE_AVANCE' ? 'en charges' : 'en produits') + ' ; ' + r.joursRestants + ' jours concernent les mois suivants, <b>' + fcfa(r.montant) + '</b> sont reportés. <small style="display:inline;color:var(--muted-fg)">Calcul : ' + fr(r.base) + ' × ' + r.joursRestants + ' ÷ ' + r.joursTotal + ' = ' + fr(r.montant) + '</small>';
+          h = 'Sur ' + (r.nature === 'CHARGE_AVANCE' ? '' : 'le montant encaissé de ') + '<b>' + fcfa(r.base) + '</b> hors taxes, du ' + jjmmaa(r.du) + ' au ' + jjmmaa(r.au) + ' (' + r.joursTotal + ' jours) : ' + r.joursEcoules + ' jours sont ' + de(r.mois) + ', ' + fcfa(r.consomme) + ' restent ' + (r.nature === 'CHARGE_AVANCE' ? 'en charges' : 'en produits') + ' ; ' + r.joursRestants + ' jours concernent les mois suivants, <b>' + fcfa(r.montant) + '</b> sont reportés. <small style="display:inline;color:var(--muted-fg)">Calcul : ' + fr(r.base) + ' × ' + r.joursRestants + ' ÷ ' + r.joursTotal + ' = ' + fr(r.montant) + '</small>';
         } else if (r.nature === 'FACTURE_NON_PARVENUE') h = 'Estimée à <b>' + fcfa(r.ttc) + '</b> : ' + fr(r.ht) + ' hors taxes + ' + fr(r.tva) + ' de TVA à ' + D0.txTva + ' %. Quand la vraie facture arrive, elle se lettre avec cette écriture.';
         else h = 'À facturer : <b>' + fcfa(r.ttc) + '</b> : ' + fr(r.ht) + ' hors taxes + ' + fr(r.tva) + ' de TVA à ' + D0.txTva + ' %.';
         return h;
@@ -37868,11 +37868,13 @@
       }
 
       /* ── Le formulaire « Ajouter une régularisation » ── */
-      function formDefaut(m) { return { nature: 'CHARGE_AVANCE', lib: '', montant: '', du: ym(m) + '-01', au: '', compte: D0.choixCharge[0] }; }
+      function formDefaut(m) { return { nature: 'CHARGE_AVANCE', lib: '', montant: '', du: ym(m) + '-01', au: '', compte: '' }; }
       function calculForm(f, m) {
         var base = parseInt(f.montant, 10), fin = finMois(m), r = { id: 'R-MAN-' + (S.regul[U.compta].length + 1) + '-' + ym(m), compta: U.compta, mois: m, nature: f.nature, libelle: (f.lib || '').trim(), source: { texte: 'Saisie par vous', type: 'manuel' }, manuel: true, date: fin, statut: 'PROPOSEE', contre: { date: new Date(Date.UTC(D0.annee, m, 1)).toISOString().slice(0, 10), lignes: [], statut: null } };
         if (!(base > 0)) return { ok: false, t: 'Écrivez le montant hors taxes.' };
         if (!r.libelle) return { ok: false, t: 'Dites en quelques mots ce que c’est.' };
+        /* aucun compte d'office : le premier de la liste serait un mauvais compte (FE-160, 23/12) */
+        if (!f.compte) return { ok: false, t: 'Choisissez un compte.' };
         var L, tva;
         if (f.nature === 'CHARGE_AVANCE' || f.nature === 'PRODUIT_AVANCE') {
           if (!f.du || !f.au || f.au < f.du) return { ok: false, t: 'Écrivez le début et la fin du service, dans cet ordre.' };
@@ -37897,14 +37899,16 @@
         var av = f.nature === 'CHARGE_AVANCE' || f.nature === 'PRODUIT_AVANCE', choix = (f.nature === 'CHARGE_AVANCE' || f.nature === 'FACTURE_NON_PARVENUE') ? D0.choixCharge : D0.choixProduit;
         h += '</div><div class="row"><label>Ce que c’est<input type="text" data-clm-f="lib" value="' + esc(f.lib) + '" placeholder="Ex. : abonnement annuel, loyer du trimestre"></label><label>Montant hors taxes (FCFA)<input type="number" min="1" inputmode="numeric" data-clm-f="montant" value="' + esc(f.montant) + '"></label>';
         if (av) h += '<label>Le service commence le<input type="date" data-clm-f="du" value="' + esc(f.du) + '"></label><label>et finit le<input type="date" data-clm-f="au" value="' + esc(f.au) + '"></label>';
-        h += '<label>Compte<select data-clm-f="compte">' + choix.map(function (k) { return '<option value="' + k + '"' + (k === f.compte ? ' selected' : '') + '>' + k + ' · ' + esc(D0.plan[k]) + '</option>'; }).join('') + '</select></label></div>';
-        h += '<div class="clm-note" data-clm-prev></div><div class="clm-acts"><button type="button" class="btn btn-primary btn-sm" data-clm-act="proposer">Proposer cette régularisation</button><button type="button" class="btn btn-ghost btn-sm" data-clm-act="annuler">Annuler</button></div></div>';
+        h += '<label>Compte<select data-clm-f="compte"><option value="">Choisissez un compte</option>' + choix.map(function (k) { return '<option value="' + k + '"' + (k === f.compte ? ' selected' : '') + '>' + k + ' · ' + esc(D0.plan[k]) + '</option>'; }).join('') + '</select></label></div>';
+        h += '<div class="clm-note" data-clm-prev></div><div class="clm-acts"><button type="button" class="btn btn-primary btn-sm" data-clm-act="proposer">Proposer cette régularisation</button><button type="button" class="btn btn-ghost btn-sm" data-clm-act="annuler">Annuler</button></div><small data-clm-raison style="color:var(--muted-fg)"></small></div>';
         return h;
       }
       function majPrev() {
         var p = root.querySelector('[data-clm-prev]'); if (!p || !U.form) return;
         var r = calculForm(U.form, U.m);
-        p.innerHTML = IC.info + '<span>' + (r.ok ? r.t + ' La contrepassation sera proposée le ' + jjmmaa(r.r.contre.date) + '.' : esc(r.t)) + '</span>';
+        p.hidden = !r.ok; p.style.display = r.ok ? '' : 'none';
+        p.innerHTML = r.ok ? IC.info + '<span>' + r.t + ' La contrepassation sera proposée le ' + jjmmaa(r.r.contre.date) + '.</span>' : '';
+        var ra = root.querySelector('[data-clm-raison]'); if (ra) ra.textContent = r.ok ? '' : r.t;
         var b = root.querySelector('[data-clm-act="proposer"]'); if (b) b.disabled = !r.ok || !droitPrep();
       }
 
@@ -37928,9 +37932,10 @@
         return h + '</div>';
       }
       function lignesOk(x) {
-        var h = '<div data-clm-ctl="' + x.id + '">' + IC.ok + '<span><b style="font-weight:600">' + esc(x.t) + '</b>' + (x.d ? '<br><small style="color:var(--muted-fg)">' + esc(x.d) + '</small>' : '');
-        if (x.leve) h += '<br><small style="color:var(--muted-fg)">Expliqué par ' + esc(x.leve.par) + ' le ' + jjmmaa(x.leve.le) + ' : « ' + esc(x.leve.motif) + ' » <button type="button" class="clm-lien" data-clm-act="reprendre" data-id="' + x.id + '">Reprendre</button></small>';
-        if (x.det) h += '<details class="clm-det in" style="border:0"><summary style="padding-left:0">' + esc(x.detLib) + '</summary>' + x.det + '</details>';
+        /* un point levé n'est pas un contrôle réussi : le constat reste dit, sans conseil ni détail (FE-160, 23/12) */
+        var h = '<div data-clm-ctl="' + x.id + '">' + (x.leve ? '<span style="display:contents;color:var(--muted-fg)">' + IC.info.replace('<svg ', '<svg style="color:var(--muted-fg)" ') + '</span>' : IC.ok) + '<span><b style="font-weight:600">' + esc(x.t) + '</b>' + (x.d && !x.leve ? '<br><small style="color:var(--muted-fg)">' + esc(x.d) + '</small>' : '');
+        if (x.leve) h += '<br><small style="color:var(--muted-fg)">Expliqué par ' + esc(x.leve.par) + ' le ' + jjmmaa(x.leve.le) + ' : « ' + esc(x.leve.motif) + ' »</small>';
+        if (x.det && !x.leve) h += '<details class="clm-det in" style="border:0"><summary style="padding-left:0">' + esc(x.detLib) + '</summary>' + x.det + '</details>';
         return h + '</span></div>';
       }
       function piste(c, m) {
@@ -37999,12 +38004,12 @@
         return h;
       }
       function vueOuvrable(c, m) {
-        var ctl = controles(c, m), bq = ctl.filter(function (x) { return x.g === 'BLOQ' && !x.ok; }), ex = ctl.filter(function (x) { return x.g === 'EXPL' && !x.ok; }), ok = ctl.filter(function (x) { return x.ok; });
+        var ctl = controles(c, m), bq = ctl.filter(function (x) { return x.g === 'BLOQ' && !x.ok; }), ex = ctl.filter(function (x) { return x.g === 'EXPL' && !x.ok; }), ok = ctl.filter(function (x) { return x.ok && !x.leve; }), lv = ctl.filter(function (x) { return x.leve; });
         var br = brouillard(c, m), nE = br.filter(function (x) { return x.k === 'ecr'; }).length, nReg = nbARegler(c, m), pret = !bq.length && !ex.length, s = stat(c, m);
         var h = '', prim, sec = '', droitC = droitClore();
         var btnClore = '<button type="button" class="btn ' + (pret ? 'btn-primary' : 'btn-ghost') + '" data-clm-act="clore"' + (pret && droitC ? '' : ' disabled') + (pret && !droitC ? ' title="Clore un mois est réservé à l’associé"' : (!pret ? ' title="Il reste des points à régler"' : '')) + '>Clore le mois ' + de(m) + '</button>';
         if (pret) {
-          h += '<div class="clm-hero ok"><div><b>' + IC.ok + ' ' + cap(nom(m)) + ' est prêt à être clos</b><span class="sub">Rien ne bloque, rien n’est à expliquer. Une fois clos, plus personne ne peut y dater une écriture sans que l’associé le rouvre.</span></div><div class="clm-acts">' + btnClore + '</div></div>';
+          h += '<div class="clm-hero ok"><div><b>' + IC.ok + ' ' + cap(nom(m)) + ' est prêt à être clos</b><span class="sub">Rien ne bloque, ' + (lv.length ? 'tout est expliqué' : 'rien n’est à expliquer') + '. Une fois clos, plus personne ne peut y dater une écriture sans que l’associé le rouvre.</span></div><div class="clm-acts">' + btnClore + '</div></div>';
         } else {
           if (nE) prim = '<button type="button" class="btn btn-primary" data-clm-act="aller" data-id="ecritures">Aller passer ' + (nE > 1 ? 'les ' + nE + ' écritures ' + de(m) : 'l’écriture ' + de(m)) + '</button>';
           else if (nReg) prim = '<button type="button" class="btn btn-primary" data-clm-act="regulTout"' + (!droitPrep() ? ' disabled' : '') + '>' + (nReg > 1 ? 'Passer les ' + nReg + ' régularisations' : 'Passer la régularisation') + '</button>';
@@ -38019,6 +38024,7 @@
         if (s.statut === 'ROUVERT') h += '<div class="clm-note warn">' + IC.warn + '<span>' + cap(nom(m)) + ' a été rouvert le ' + jjmmaa(s.rouvertLe) + ' par ' + esc(s.rouvertPar) + ' : « ' + esc(s.motif) + ' ». Il faut le reclore, puis les mois suivants dans l’ordre.</span></div>';
         if (bq.length) h += '<div data-clm-bloc="bloq"><h4 class="clm-h">Ce qui bloque</h4><div class="clm-list">' + bq.map(function (x) { return carteCtl(x, c, m); }).join('') + '</div></div>';
         if (ex.length) h += '<div data-clm-bloc="expl"><h4 class="clm-h">À expliquer avant de clore</h4><div class="clm-list">' + ex.map(function (x) { return carteCtl(x, c, m); }).join('') + '</div></div>';
+        if (lv.length) h += '<div data-clm-bloc="expliques"><h4 class="clm-h">Points expliqués · ' + lv.length + '</h4><div class="clm-ok">' + lv.map(lignesOk).join('') + '</div></div>';
         h += '<div data-clm-bloc="ok"><h4 class="clm-h">Tout est en ordre · ' + ok.length + '</h4><div class="clm-ok">' + ok.map(lignesOk).join('') + '</div></div>';
         /* les régularisations */
         var R = regs(c, m), CD = contresDues(c, m);
@@ -38027,7 +38033,7 @@
         CD.forEach(function (r) { h += carteContre(r); });
         R.forEach(function (r) { h += carteRegul(r); });
         h += '</div>';
-        if (R.length || CD.length) h += '<div><button type="button" class="bro-vers" data-bro-vers="' + c + '">Valider en masse dans le Brouillard</button></div>';
+        if (nReg) h += '<div><button type="button" class="bro-vers" data-bro-vers="' + c + '">Valider en masse dans le Brouillard</button></div>';
         if (U.form) h += formulaire(c, m);
         else h += '<div><button type="button" class="btn btn-ghost btn-sm" data-clm-act="ajouter"' + (!droitPrep() ? ' disabled' : '') + '>Ajouter une régularisation</button></div>';
         h += '</div>';
@@ -38084,11 +38090,10 @@
           U.msg = cap(nom(m)) + ' est clos, le suivi fiscal en est prévenu. ' + (p <= 12 ? cap(nom(p)) + ' est le prochain mois à clore.' : 'Les douze mois sont clos.');
           notify('success', cap(nom(m)) + ' est clos', 'Plus rien ne s’y écrit sans que l’associé le rouvre.');
           U.m = Math.min(p, 12); U.form = null;
-        } else if (a === 'regulTout') { if (!droitPrep()) return; n = passerRegs(c, m); U.msg = pl(n, 'régularisation passée', 'régularisations passées') + '. Chacune garde la mention « proposé par Prospera » et son annulation est prévue au premier jour du mois suivant.'; notify('success', pl(n, 'régularisation passée', 'régularisations passées'), 'Leur contrepassation arrive au brouillard du mois suivant.'); }
+        } else if (a === 'regulTout') { if (!droitPrep()) return; var nb1 = regs(c, m).filter(function (x) { return x.statut === 'PROPOSEE'; }).length; n = passerRegs(c, m); U.msg = pl(n, 'régularisation passée', 'régularisations passées') + '. Chacune garde la mention « proposé par Prospera » et son annulation est prévue au premier jour du mois suivant.'; notify('success', pl(n, 'régularisation passée', 'régularisations passées'), nb1 ? (n > 1 ? 'Leur' : 'Sa') + ' contrepassation arrive au brouillard du mois suivant.' : ''); }
         else if (a === 'regul1') { r = S.regul[c].filter(function (x) { return x.id === id; })[0]; if (!r || !droitPrep() || r.statut !== 'PROPOSEE') return; r.statut = 'PASSEE'; r.validePar = qui(); r.valideLe = D0.auj; r.contre.statut = 'PROPOSEE'; U.msg = 'Régularisation passée : ' + r.libelle + '.'; }
         else if (a === 'contre1') { r = S.regul[c].filter(function (x) { return x.id === id; })[0]; if (!r || !droitPrep() || r.contre.statut !== 'PROPOSEE') return; r.contre.statut = 'PASSEE'; r.contre.validePar = qui(); r.contre.valideLe = D0.auj; U.msg = 'Contrepassation passée : ' + r.libelle + '.'; }
         else if (a === 'lever') { if (!droitPrep()) return; var cat = null; controles(c, m).forEach(function (x) { if (x.id === id) cat = x.motifs; }); if (!cat) return; var mo = motifChoisi(id, cat); if (!mo) return; lever(c, m, id, mo); U.msg = null; }
-        else if (a === 'reprendre') { delete S.leves[cle(c, m, id)]; U.msg = null; }
         else if (a === 'aller') { aller(id, c); return; }
         else if (a === 'voir') { var el = root.querySelector('[data-clm-bloc="' + id + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); return; }
         else if (a === 'prochain') { U.m = Math.min(premier(c), 12); U.msg = null; U.rouvrir = false; U.refus = null; U.form = null; }
@@ -38112,7 +38117,7 @@
         var mo = ev.target.closest('[data-clm-mois]'), co = ev.target.closest('[data-clm-compta]'), na = ev.target.closest('[data-clm-nat]'), b = ev.target.closest('[data-clm-act]');
         if (mo) { U.m = +mo.dataset.clmMois; U.msg = null; U.rouvrir = false; U.refus = null; U.form = null; return rend(); }
         if (co) { U.compta = co.dataset.clmCompta; U.m = Math.min(premier(U.compta), 12); U.msg = null; U.rouvrir = false; U.refus = null; U.form = null; return rend(); }
-        if (na) { var f = U.form; if (f) { f.nature = na.dataset.clmNat; f.compte = (f.nature === 'CHARGE_AVANCE' || f.nature === 'FACTURE_NON_PARVENUE') ? D0.choixCharge[0] : D0.choixProduit[0]; } return rend(); }
+        if (na) { var f = U.form; if (f) { f.nature = na.dataset.clmNat; var ch = (f.nature === 'CHARGE_AVANCE' || f.nature === 'FACTURE_NON_PARVENUE') ? D0.choixCharge : D0.choixProduit; if (ch.indexOf(f.compte) < 0) f.compte = ''; } return rend(); }
         if (b && !b.disabled) agir(b.dataset.clmAct, b.dataset.id);
       });
       root.addEventListener('toggle', function (ev) { var d = ev.target; if (d.getAttribute && d.hasAttribute('data-clm-det')) U.ouv[d.getAttribute('data-clm-det')] = d.open; }, true);
@@ -38206,6 +38211,7 @@
           if (/\b[A-Z]{2,}(?:_[A-Z0-9]+)+\b/.test(root.textContent)) bad.push('écran : un code de refus ou de contrôle s’affiche');
           if (root.querySelectorAll('[data-clm-mois]').length !== 12) bad.push('écran : le calendrier n’a pas douze mois');
           if (s.statut !== 'CLOS' && m === pr && fini(m)) {
+            if (root.querySelectorAll('[data-clm-bloc="expliques"] [data-clm-ctl]').length !== controles(c, m).filter(function (x) { return x.leve; }).length) bad.push('écran : un point levé n’est pas rangé dans « Points expliqués »');
             var ctl = controles(c, m), nk = ctl.filter(function (x) { return !x.ok; }).length;
             if (root.querySelectorAll('[data-clm-ctl]').length !== ctl.length) bad.push('écran : ' + root.querySelectorAll('[data-clm-ctl]').length + ' contrôles pour ' + ctl.length);
             if (!bt) bad.push('écran : pas de bouton pour clore ' + nom(m));
