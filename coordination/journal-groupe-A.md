@@ -494,6 +494,17 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ B (`dossier-service`) et → C (`balance-service`) (2026-12-23, zone d'implantation en zone franche)** — **acceptée par B
+  et C**, pas encore codée. À livrer avant qu'un cabinet ouvre un vrai dossier en zone franche.
+  - **Défaut** : la zone n'est enregistrée nulle part ; `liquidation.service.ts` (461 et 781) la laisse vide et calcule tout
+    dossier comme en zone I. En zones II à V, l'IS et le minimum forfaitaire sont exonérés 10 ou 15 ans (loi 2011-018,
+    art. 22) : l'impôt affiché y est trop élevé.
+  - **B** : `zoneImplantation` dans la décision d'axes, à côté de `dateAgrement` et `numeroAgrement` ; code publié par le
+    paquet du pays (`I` à `V` au Togo), sinon 422 ; seulement si `regimeDerogatoire` ≠ `AUCUN` ; facultatif, absent =
+    « non renseigné », jamais « zone I » ; daté comme les autres axes ; porté par `dossier.axes.*`, `schemaVersion` inchangé.
+    Une nouvelle décision qui tait une zone en vigueur est refusée. Codes de refus et PR à venir.
+  - **C** : lire le champ et l'employer au calcul ; garder l'avertissement `ZONE_IMPLANTATION_NON_RENSEIGNEE` quand il manque.
+  - **A** : l'avertissement à l'écran (FE-102), puis le champ dans la fiche (complément de FE-118).
 - **→ C (`fiscal-service`, `balance-service`) (2026-12-22, FE-102, sans Docker)** — **ouverte**, rien ne bloque l'écran ; priorités
   arbitrées par Fable le 23/12, par délégation de l'utilisateur. Contrat relevé sur `dev` (fiscal `64ee7ae`, balance `836a23c`).
 
