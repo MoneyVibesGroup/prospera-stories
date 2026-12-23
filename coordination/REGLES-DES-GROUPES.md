@@ -64,6 +64,11 @@
   `index.ts` non suivis : les supprimer avant `tsc`, avant un build d'image et avant chaque commit (repérage par
   `git ls-files --others --exclude-standard`, jamais par un `find -delete`).
 - On ne réécrit jamais un historique déjà poussé sur `dev` ou `main`.
+- **Fusionner sans `--delete-branch`, puis supprimer la branche distante à part** (`git push origin --delete <branche>`). Une
+  jonction `node_modules` est permise si l'on suit cette règle et si l'on ôte la jonction seule (`cmd //c rmdir node_modules`)
+  avant de retirer un worktree ; sinon, `npm ci` propre au worktree.
+  *Pourquoi : le 23/12, une fusion avec `--delete-branch` a retiré le worktree où la branche était ouverte, et la suppression a
+  suivi la jonction : un dossier `node_modules` partagé par 21 worktrees a été vidé.*
 
 ### 1.4 Le tracker et les journaux (plan §8, §9)
 
