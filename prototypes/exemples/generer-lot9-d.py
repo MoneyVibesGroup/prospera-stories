@@ -81,6 +81,7 @@ LEXIQUE = {
     "fournitures de bureau": ("6055", "Fournitures de bureau non stockables", "RECUPERABLE", "TVA à 18 % récupérable sur achats"),
     "carburant": ("6053", "Fournitures non stockables, autres énergies", "NON_RECUPERABLE",
                   "TVA à 18 % non déductible : les produits pétroliers sont exclus du droit à déduction (CGI Togo, art. 197, 7°)"),
+    "loyer": ("622300", "Loyer boutique Bè", "RECUPERABLE", "TVA à 18 % récupérable sur achats"),
     "gasoil": ("6053", "Fournitures non stockables, autres énergies", "NON_RECUPERABLE",
                "TVA à 18 % non déductible : les produits pétroliers sont exclus du droit à déduction (CGI Togo, art. 197, 7°)"),
 }
@@ -129,7 +130,7 @@ def ia(pid, mot, libelle, **k):
         stop("le mot « %s » n'est pas dans le libellé « %s »" % (mot, libelle))
     compte, intitule, tva, motif = LEXIQUE[mot]
     d = {"id": pid, "origine": "MODELE", "compte": compte, "tva": tva, "axe": None, "confiance": CONF_LEXIQUE,
-         "explication": "Le libellé contient « %s » : %s (compte %s) ; %s%s." % (mot, intitule, compte, motif, " (compte 4452)" if tva == "RECUPERABLE" else ""),
+         "explication": "Le libellé contient « %s » : %s (compte %s) ; %s%s." % (mot, intitule, compte, motif, " (compte %s)" % k.get("compteDeTva", "4452") if tva == "RECUPERABLE" else ""),
          "article": "SYSCOHADA révisé, compte " + compte + (" ; CGI Togo, art. 197, 7°" if mot in ("carburant", "gasoil") else ""),
          "calculeLe": CALC, "expireLe": EXP}
     if tva == "RECUPERABLE":
@@ -143,10 +144,11 @@ L02 = "CEET : facture 12/2026"
 L04 = "TOTAL TOGO : carburant, bon 4471"
 L05 = "STATION CAP : gasoil du groupe électrogène, bon 812"
 L06 = "LIBRAIRIE DU GOLFE : fournitures de bureau, facture LG-5521"
+L09 = "M. AMEGAN : loyer boutique de Bè, janvier 2027"
 ecriture("e-02", "2026-12-05", L02, "Facture déposée", "ACH", ["FAC:CEET-2026-12"], regle(1, "p-9102"), achat(90000, "RECUPERABLE", "CEET"))
 ecriture("e-01", "2026-12-10", L01, "Facture déposée", "ACH", ["FAC:SODIGAZ-G-1212"], regle(5, "p-9101"), achat(80000, "RECUPERABLE", "SODIGAZ"))
 ecriture("e-06", "2026-12-11", L06, "Facture déposée", "ACH", ["FAC:LIBGOLFE-LG-5521"],
-         ia("p-9106", "fournitures de bureau", L06), achat(40000, "RECUPERABLE", "LIBRAIRIE DU GOLFE"))
+         ia("p-9106", "fournitures de bureau", L06, compteDeTva="4454"), achat(40000, "RECUPERABLE", "LIBRAIRIE DU GOLFE"))
 ecriture("e-04", "2026-12-12", L04, "Facture déposée", "ACH", ["FAC:TOTAL-4471"],
          ia("p-9104", "carburant", L04), achat(45000, "NON_RECUPERABLE", "TOTAL TOGO"))
 ecriture("e-08", "2026-12-12", "T-Money : paiement marchand « TMONEY 228 90 12 34 56 »", "Import du 14/12/2026", "MM",
@@ -155,6 +157,10 @@ ecriture("e-05", "2026-12-14", L05, "Facture déposée", "ACH", ["FAC:STATIONCAP
          ia("p-9105", "gasoil", L05), achat(30000, "NON_RECUPERABLE", "STATION CAP"))
 ecriture("e-07", "2026-12-15", "Orabank : « FRAIS TENUE CPTE NOV »", "Import du 15/12/2026", "BQ", ["BQ:ORA-2026-12-15-FRAIS"],
          regle(3, "p-9107"), [["471", lib("471"), 7500, 0], ["521200", lib("521200"), 0, 7500]])
+# D-191-14 : une TVA récupérable annoncée, aucune ligne de TVA sur l'écriture (le loyer) : « à relire » par le serveur.
+ecriture("e-09", "2026-12-15", L09, "Facture déposée", "ACH", ["FAC:AMEGAN-LOYER-2027-01"],
+         ia("p-9108", "loyer", L09, axe="Boutique de Bè"), achat(75000, "NON_RECUPERABLE", "M. AMEGAN"))
+TVA_ABSENTE = "L’assistant attend une TVA récupérable, mais l’écriture n’en porte pas. Accepter n’ajoute aucune TVA : vérifiez la facture."
 
 # L'ordre de l'écran : par date d'écriture (le tri reste stable pour une même date).
 if [e["date"] for e in ECR] != sorted(e["date"] for e in ECR):
@@ -169,8 +175,10 @@ for e in ECR:
     if p["origine"] == "MODELE" and not (p.get("confiance") and p.get("explication") and p.get("article")):
         stop("proposition IA sans confiance, explication ou article : " + e["id"])
     a_tva = any(l[0] == "4452" for l in e["attente"])
-    if (p["tva"] == "RECUPERABLE") != a_tva:
-        stop("TVA récupérable sans ligne 4452, ou l'inverse : " + e["id"])
+    if p["tva"] == "RECUPERABLE" and not a_tva:
+        p["aRelire"] = [TVA_ABSENTE]  # D-191-14 : la réserve TVA_ABSENTE_DE_L_ECRITURE du serveur
+    elif p["tva"] != "RECUPERABLE" and a_tva:
+        stop("ligne 4452 sans TVA récupérable proposée : " + e["id"])
     # la proposition remplace 471 par son compte : l'écriture sort du compte d'attente, équilibrée
     e["lignes"] = [[p["compte"], lib(p["compte"])] + l[2:] if l[0] == "471" else list(l) for l in e["attente"]]
     p["total"] = e["montant"]
