@@ -66,7 +66,9 @@ dossier inconnu. Le dirigeant lirait « rien à payer » alors que personne n'a 
   "lignes": [
     { "obligationId": "…", "redevableId": "entreprise", "implantationId": "principale", "pays": "TG",
       "taxe": "TVA", "libelle": "Taxe sur la valeur ajoutée", "periode": "2026-12",
-      "echeance": "2027-01-15", "statut": "DEPOSEE", "deposee": true, "payee": false }
+      "echeance": "2027-01-15", "statut": "DEPOSEE", "deposee": true, "payee": false,
+      "reglement": { "etat": "RIEN_A_REGLER", "miseEnEvidence": false, "rapproche": 0, "nombre": 0, "reste": null, "proposition": null,
+                     "chemin": "/api/v1/obligations/…/reglements" } }
   ],
   "sansDate": { "nombre": 0, "lignes": [] },
   "ecartees": 0,
@@ -91,6 +93,22 @@ dossier inconnu. Le dirigeant lirait « rien à payer » alors que personne n'a 
   ne doit pas montrer la déclaration personnelle d'un gérant.**
 - `pays` : celui de l'implantation ; `null` s'il n'est pas connu.
 - `deposee` et `payee` : deux faits distincts, les mêmes que sur le calendrier du portefeuille.
+- `reglement` (ajouté le 24/12, demande de STORY-1318) : la situation du règlement, la même que sur le calendrier du portefeuille
+  (STORY-343), avec `etat` et `reste` :
+
+| `reglement.etat` | Sens | `reste` | Ce que l'appelant peut écrire |
+|---|---|---|---|
+| `NON_DEPOSEE` | la version courante n'est pas déposée | `null` | à déclarer |
+| `RIEN_A_REGLER` | déposée, montant déclaré nul | `null` | déposée, rien à payer |
+| `SANS_MONTANT` | déclaration qui ne porte pas de montant | `null` | déposée, rien à payer |
+| `DEPOSEE_SANS_REGLEMENT` | déposée, aucun règlement enregistré | `null` | déposée, aucun règlement enregistré |
+| `REGLEMENT_PARTIEL` | un règlement ne couvre pas tout | le reste, en unités mineures | déposée, reste X à payer |
+| `REGLEE_A_CONFIRMER` | les règlements enregistrés couvrent le dû | `0` | déposée, réglée |
+| `RESTE_A_RELIRE` | réglée sur une version antérieure de la déclaration | `null` | déposée, règlement à vérifier |
+| `PAYEE` | le cabinet l'a marquée payée | selon les règlements | payée |
+
+  **`DEPOSEE_SANS_REGLEMENT` ne prouve pas qu'il reste un dû** : des acomptes peuvent le couvrir, ou le paiement n'a pas été enregistré.
+  Ne pas écrire « à payer » dessus. Le montant exact, acomptes déduits, se lit obligation par obligation (STORY-340).
 - `sansDate` : les obligations dont la date n'est pas connue (« date à confirmer »), mêmes champs, `echeance: null`. Sont rendues celles qui
   peuvent tomber dans la plage : une période mensuelle ou trimestrielle, du premier jour de son dernier mois à la fin du mois suivant ; toute
   autre période (annuelle, acompte), pendant son année et l'année suivante. Une même ligne revient donc sur plusieurs mois tant que sa date
