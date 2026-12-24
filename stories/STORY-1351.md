@@ -40,7 +40,8 @@ Aucun client réel n'utilise la plateforme : aucune donnée à migrer.
 
 - **D-1351-1** — Le registre avance toujours d'un rang à la signature : il porte le DG enregistré, qui peut avoir changé.
 - **D-1351-2** — Un accord en vigueur reste, même si le nouveau contrat ne reprend plus sa clause ou nomme un autre DG. Le nouveau DG
-  peut le retirer. *À confirmer par B : arrêter l'accord quand sa clause disparaît serait plus protecteur.*
+  peut le retirer. *Tranché par B le 24/12 : l'arrêt d'un accord dont la clause a disparu se fera avec STORY-1275 ; un changement de DG ne coupe
+  pas l'accord.*
 - **D-1351-3** — `agent-0.17.0` ne change pas : cette version n'est pas encore fusionnée (PR agent #19).
 
 ## Ce qui change pour les autres
