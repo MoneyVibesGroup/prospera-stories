@@ -476,7 +476,7 @@ reserved_ranges:
       sur `pdv.point-de-vente.changed@1` (charge attendue à figer par pdv/reseau). Manifeste recouvrement 1.0.2. Reste au poste 1 :
       docker compose up, un vrai broker, catalogue de faits (recouvrement consommateur). Fiche : stories/STORY-1327.md.
   - range: "STORY-1328"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe D, distributeur (EPIC-235, FR-117) — la prévision d'encaissement et la provision, règles avec provenance ; prospera-recouvrement-service"
     source_doc: "prospera-stories/stories/STORY-1328.md"
     reserved_on: "2026-12-24"
@@ -485,6 +485,11 @@ reserved_ranges:
       sans Docker, sans toucher à paiement-service) : prise le 2026-12-24 par le poste 2, backend seul, codée sans Docker
       (chaîne recouvrement 1327 → 1328, sur MNV-1304, PR empilées sur 1327), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le
       poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire juste avant le code.
+      🖥 poste 2 : CODÉE sans Docker le 2026-12-24 ; PR prospera-recouvrement-service #9 (`MNV-1328`, base `MNV-1327`, tête 854d284), NON
+      fusionnée, à intégrer par le groupe D sur le poste 1 après #8. Prouvé : eslint, tsc, build, unitaires 949/949, e2e 15/15,
+      `test:int` 87/87 sur MongoDB local sans Docker, mutations 25/25. Probabilité de 1301 réutilisée ; prévision par jour, horizon et zone
+      lue à l'instant ; provision = pourcentage saisi sinon barème par organisation (versionné, défaut de la fiche) ; aucune écriture
+      comptable ni fait publié, manifeste recouvrement inchangé (1.0.2). Reste au poste 1 : docker compose up, vrai broker. Fiche : stories/STORY-1328.md.
   - range: "STORY-1329"
     status: "code"
     owner: "Groupe D, distributeur (EPIC-233, suite de 1306) — le terrain apprend les commerciaux et l'état des tiers, et propose le plan chaque soir ; prospera-terrain-service (lit des faits de reseau et de paiement, sans toucher paiement)"
