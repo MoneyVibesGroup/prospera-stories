@@ -261,6 +261,12 @@ passe par son service (`BrouillardService.imputer`), jamais par une écriture di
   Personne ne l'a décidée : elle ne sort ni dans la liste, ni dans les comptes, ni dans les rejets, ne se décide pas (404
   `PROPOSITION_INTROUVABLE`) et ne dépose aucun fait `ia.proposition.decidee@1`. `ECARTEE` n'est pas un statut du contrat
   servi. Pas de migration.
+- **D-1279-22** — *#88, pas encore fusionnée.* **Une écriture que l'IA ne sait pas traiter ne prive pas les suivantes.** Un
+  échec propre à un objet (proposition sans source, données refusées en 400, 413 ou 422, réponse illisible) laisse demander les
+  objets suivants ; au lettrage, de même, compte par compte. Adresse absente, délai dépassé, réseau coupé, droit refusé, 429,
+  5xx, module ou capacité fermés : la demande s'arrête, comme avant. L'état rendu est « disponible » dès que l'IA a répondu pour
+  un objet ; si aucun n'a eu de réponse, l'échec se dit, pour qu'un contrat rompu ne passe pas pour « rien à proposer ». Le
+  contrat servi ne change pas.
 
 ## Contrat (annoncé avant le code)
 
