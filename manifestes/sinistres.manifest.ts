@@ -331,6 +331,8 @@ export const MANIFESTE_SINISTRES = {
     'GET /api/v1/sinistres/controle/revues/{periode}', // STORY-1346 : la revue mensuelle et ses visas, figée
     'GET /api/v1/sinistres/controle/piste-audit', // STORY-1346 : la piste d’audit (AUD), figée
     'GET /api/v1/sinistres/controle/piste-audit/export', // STORY-1346 : la piste d’audit en CSV (FR-138), figée
+    'GET /api/v1/sinistres/crca/completude', // STORY-1347 : ce qui manque au dossier de contrôle CRCA, figée
+    'GET /api/v1/sinistres/crca/export', // STORY-1347 : le dossier de contrôle CRCA (document et tableur), figée
     'GET /api/v1/instance/sinistres/{organisationId}/export',
   ],
 
