@@ -214,3 +214,15 @@ commentaire « Preuves locales (sans CI GitHub) » sur la PR. Rebase `git -c cor
 - **Reste** : STORY-1263 (bilan #237, base `dev` depuis le 20/12, ouverte) était empilée sur l'ancienne `MNV-1264` : à rebaser par
   `git rebase --onto origin/dev b99d5f9` ; compteurs attendus après 1239, 1262 et 1264 : 47/41 et 41/29. FE-189 lit la note 1
   et `smigHoraire.version` à ces routes.
+
+## Amendement du 24/12/2026 : texte du SMIG et phrases de refus
+
+Écrit par A pour C, à la demande de C, en écrivant l'écran FE-189. bilan-service #251 (`c-ebnl-suivi-corrections`,
+**brouillon** : lot de tests déposé, résultat non connu ; vrai MongoDB et recette réelle à jouer par C). C remet la PR sur
+`dev` après #250 et régénère `openapi.json`. L'écran (front #162) se fusionne après elle.
+
+- **Texte du SMIG** : milliers et « F » séparés par une espace insécable (U+00A0), deux décimales dès qu'il y a des centimes
+  (« 302,10 F », et non « 302,1 F »).
+- **Refus** : les phrases disent « un montant positif, en francs », et non plus « unités mineures ». Les descriptions
+  d'OpenAPI gardent le terme.
+- La surcharge du SMIG par dossier ne change pas : pas de version attendue (une seule valeur, visible, avec auteur et historique).
