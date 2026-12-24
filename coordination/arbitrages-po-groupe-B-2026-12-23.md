@@ -14,8 +14,8 @@ Trois natures :
 Bilan : 21 points tranchés (17 [T], 2 [P], 2 mixtes [T]/[P] aux points 7 et 19) ; 15 CONFIRMÉS, dont 9 avec un ajout (2, 3, 6,
 8, 11, 14, 18, 20, 25) ; **6 CHANGÉS** (points 7 et 10, FE-166 ; 12, STORY-1282 ; 16, STORY-1310 ; 19, STORY-1316 ; 24, FE-143 ;
 points 12, 14 à 20, 24 et 25 ajoutés le 23/12 à la demande de A, B et D), tous à faire avant l'ouverture ; 2 suites [U] nommées (points 3 et 5) ;
-aucun arbitrage de A pour FE-183 n'est contredit. Les points 13 (moteur d'installation) et
-21 à 23 (STORY-1274) seront publiés avec leur propre story.
+aucun arbitrage de A pour FE-183 n'est contredit. Le point 13 (moteur d'installation) sera publié avec
+sa propre story. Les points 21 à 23 (STORY-1274), tranchés le 23/12, ont été ajoutés le 24/12, après ce bilan, qui ne les compte pas.
 
 ## STORY-1255 (apprentissage des modèles sous accord du client)
 
@@ -311,6 +311,30 @@ D-av-2 (22/12). Précisions de A reçues par le coordinateur.
     **B vérifie** que `ia-service.heberge.env.exemple` pose `LLM_VERIFICATION_MS=0`, ou que le code ne vérifie pas
     un fournisseur distant, et l'écrit dans la fiche (non vérifié de mon côté).
 
+## STORY-1274 (boucle locale : écarts, « qui avait raison », calibration de nuit) — ajouté le 24/12
+
+21. **Qui peut changer la confiance affichée** (architecture muette ; règle prudente de B) — **[T]** CONFIRME la règle, et
+    tranche le rôle : **l'associé du cabinet**. Raison : au-dessus de 0,80, balance coche d'avance ; une hausse change donc ce
+    que le collaborateur valide sans le lire, et c'est l'associé qui répond des comptes. Une baisse ne fait que rendre l'outil
+    plus prudent : elle s'active seule. Ni le dirigeant seul (ce n'est pas l'autorité des agents, point 14), ni un opérateur
+    de la plateforme (rien ne sort de l'instance). Les quatre droits de la story vont à `CAB_ASSOCIE`, hors du jeton et lus
+    par `GET /moi/droits` ; la calibration qui attend montre de quoi décider : effectif, score avant et après sur la part de
+    validation, et combien de propositions de plus auraient été cochées d'avance.
+22. **Délai avant de tenir une proposition non corrigée pour bonne** (90 / 90 / 365 jours) — **[P]** **CHANGE.** Raison : dans un
+    cabinet de l'espace OHADA, beaucoup de dossiers sont révisés une fois l'an, entre janvier et avril ; une imputation de
+    février est corrigée treize mois plus tard. Quatre-vingt-dix jours de silence y disent « pas encore relu », pas « juste ».
+    - une **correction compte dès qu'elle a lieu** ;
+    - le **silence** ne vaut confirmation qu'au plus tard des deux : l'horizon de la capacité (gardé comme minimum), et la
+      clôture de la période qui porte l'objet (mois clos, sinon exercice clos ; sans clôture, six mois après la fin de
+      l'exercice) ; d'ici là, « en attente » ;
+    - une correction tardive refait le classement.
+    Conséquence assumée : pour un dossier annuel, la première calibration attend la première clôture.
+23. **Quantité minimale avant la première calibration** (200 écarts et 60 jours) — **[T]**, valeur à revoir à la première mesure
+    sur un vrai cabinet. CONFIRME 200, sans seuil réduit pour les petits cabinets : en dessous, la calibration suivrait le
+    hasard. Ils se comptent par capacité et par version, sans fenêtre de douze mois ; les 60 jours sont absorbés par le point
+    22. Un cabinet qui n'y arrive pas garde la confiance brute, et l'écran le dit : « 64 corrections jugées sur 200 : pas
+    encore de calibration ».
+
 ## STORY-1318 (reporting mensuel envoyé au dirigeant, corrections pour FE-165) — ajouté le 24/12
 
 Lu : `stories/STORY-1318.md` (contrat, aucun code écrit) et l'arbitrage rendu chez A le 24/12,
@@ -376,6 +400,9 @@ maquette n'a pas été relue : la recherche de « et aux organismes » dans le p
 | 27 | `prospera-ia-service` (1317), écrans A, C, D | message dès 3 s, « Continuer sans l'assistant », abandon propagé jusqu'au serveur du modèle, test | oui |
 | 28 | `prospera-ia-service` (1317) | pas de vérification vers un modèle hébergé (`LLM_VERIFICATION_MS=0` dans l'exemple hébergé, ou garde dans le code) | oui |
 | 2 | docs | écart écrit dans AD-13 | non |
+| 21 | `prospera-auth-service`, `prospera-ia-service` (1274) | quatre droits `ia:*` à `CAB_ASSOCIE`, hors du jeton ; une hausse attend l'associé | oui |
+| 22 | pack cabinet, `ia` (1274) ; comptabilité (B), balance (C) | `attendLaCloture` ; `realite.constatee` publiée à la correction et à la clôture | non |
+| 23 | `prospera-ia-service` (1274) | 200 cas jugés par capacité et par version, compte affiché en dessous | oui |
 | 31 | fiche 1318 § 6, `prospera-comptabilite-service` | phrase du PDF réécrite pour le dirigeant | oui |
 | 33 | fiche 1318 § 8, maquette (C), FE-165 (A) | phrase de A sous la prévision, avec « ni les remboursements d'emprunt », la même à l'écran et dans le PDF ; « et aux organismes » retiré ; story de la prévision complète au lot suivant | oui |
 | 34 | fiche 1318 § 8, maquette (C) | titre « À retenir ce mois-ci » ; deux libellés alignés | oui (titre) |
