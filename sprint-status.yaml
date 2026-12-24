@@ -906,14 +906,16 @@ reserved_ranges:
       poste 2 arrêté après 1295). Plus réservée au poste 2 ; aucune fiche écrite. Le groupe C la prend sur le poste 1,
       dans l'ordre du dossier, après l'intégration de la pile 1290 → 1295 (sinistres #34 → …).
   - range: "STORY-1326"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-213, FR-156) — les réclamations des assurés : enregistrées et rattachées au dossier, accusé J+5, réponse J+30, escalade J+60 au DG, verdict fondée / non fondée avec preuve, plan d'action de la qualité à 3 réclamations sur un motif en 365 jours ; le dossier n'est jamais modifié ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1326.md"
     reserved_on: "2026-12-24"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 7 : réservée le 2026-12-24 sur consigne de l'utilisateur, sans
-      Docker, sans toucher au paiement. Branche `MNV-1326` de prospera-sinistres-service, base `MNV-1325` (PR
-      empilées, la première sur la pile #34 → #39 du lot 6). Fiche écrite juste avant le code.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 7 : **code** le 2026-12-24, sans Docker, sans toucher au paiement.
+      prospera-sinistres-service PR #47 (`MNV-1326`, tête `f69c41a`, base `MNV-1325`), non fusionnée. Les réclamations :
+      J+5, J+30, J+60 par l'échéancier, verdict avec preuve, plan d'action ; rien n'est écrit au dossier. Reste au
+      poste 1 : `docker compose up`, suites de câblage et Kafka, jalon réel sur Redis, rebase de la pile. Clôt le lot 7
+      sinistres (1322 → 1326).
   - range: "STORY-1325"
     status: "code"
     owner: "Groupe C, assurance (EPIC-213, FR-152, FR-153, AD-8, AD-26) — la fiche « répondre pendant l'appel » : identité, étape, pièces x sur y, cinq montants distincts, dernière et prochaine action, fraîcheur du LC, origine, échanges ; provision et santé selon le rôle ; téléphone masqué et révélé par un geste tracé ; prospera-sinistres-service"
