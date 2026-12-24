@@ -80,7 +80,9 @@ neuve à D sur ce dépôt chez A, B, C.
   des recettes restent sans fait.
 - **D-1189-6 — Les paiements saisis de la PME ne publient pas de fait** (Q-D-55) : 1144 lit les encaissements de
   `paiement`, que la PME n'emploie pas (Q-D-53) ; un fait de paiement de `ventes` serait un topic neuf (catalogue des
-  faits) et un consommateur neuf chez B. Le cabinet saisit l'encaissement au vu du reste dû. Nommé.
+  faits) et un consommateur neuf chez B. Le cabinet saisit l'encaissement au vu du reste dû. Nommé. L'annulation d'un
+  paiement saisi (D-1188-15, 24/12) n'a donc rien à défaire en comptabilité ; le jour où ces paiements publieront un
+  fait, elle publiera le fait inverse.
 - **D-1189-7 — Pas de `facturation.serie.changed`** pour la série d'une PME (`factures@<dossierId>`) : ses lecteurs
   suivent la série de l'organisation ; nommé avec le contrôle de numérotation de la PME.
 

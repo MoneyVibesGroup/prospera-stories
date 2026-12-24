@@ -114,7 +114,10 @@ servie par ventes **#20** (`dev` `7261d5e`). Aucune autre demande neuve à D che
   (`EtatDesModules`, comme la garde : `ACTIVE` et non expirée) ; sinon l'échéance est retenue `SAUTEE`
   (`FACTURATION_INACTIVE`) — rien ne se crée pour une offre coupée, et rien ne se rattrape à son retour.
 - **D-1187-11 — Une facture source, un modèle vivant** : une facture de la PME n'a qu'un modèle actif ou en pause à la
-  fois (`409 MODELE_DEJA_PROGRAMME`, index unique partiel) ; arrêté, on peut en programmer un autre.
+  fois (`409 MODELE_DEJA_PROGRAMME`, index unique partiel) ; arrêté, on peut en programmer un autre. Un modèle qui ne
+  produira plus rien (terminé, ou en pause et sa fin passée) lâche sa facture quand on la reprogramme ; il ne change pas
+  autrement. *Amendée le 24/12 (prospera-ventes-service #28, brouillon) : un modèle terminé la retenait, il fallait
+  l'arrêter d'abord.*
 - **D-1187-12 — Aucun fait neuf, aucune Créance** : comme 1185 et 1186, la facture de la PME ne publie rien et n'ouvre
   pas de Créance (1188 : relances et lien de paiement ; 1189 : faits portant le dossier). La facture garde son origine
   (`brouillonId`, `modeleId`, `echeanceDuModele`).
