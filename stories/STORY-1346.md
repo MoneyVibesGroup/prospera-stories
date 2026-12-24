@@ -1,8 +1,8 @@
 # STORY-1346 : le plan de contrôle exécuté sur les données
 
-Status: in-progress (poste 2). Fiche et contrat écrits le 2026-12-24, avant le premier commit de code.
+Status: code (poste 2). Fiche et contrat écrits le 2026-12-24, avant le premier commit de code.
 
-**Complexité :** forte (treize tests sur les données, des constats qui ne disparaissent jamais, un export de la piste d'audit)
+**Complexité :** forte (quatorze tests sur les données, des constats qui ne disparaissent jamais, un export de la piste d'audit)
 
 **Épic :** EPIC-216 (le pilotage et le contrôle interne). **Dépôt :** `prospera-sinistres-service` (dossier neuf `controle/`). Aucune modification du paiement, de Docker, ni de la table des transitions.
 **Lot :** lot 9 du poste 2, n° 2, PR empilée sur `MNV-1345`. **Dépend de :** 1291 (constats de séparation), 1003 (délégation), 999 (silence, agents), 1068 (provision lue), 1002 (registre), 1004 (portée), 1324 (journal), 1345 (cockpit).
@@ -84,3 +84,27 @@ Routes sous `/api/v1/sinistres/controle`. `roleExerce` obligatoire (requête ou 
 ## Reste (hors 1346)
 
 Écrans (`prospera-app`) ; exécution planifiée et alertes poussées (`notification`) ; conclusion écrite par dossier de l'échantillon ; file de revue de fraude (1348, 1349) et graphe des liens ; valeurs avant et après des champs sensibles dans la piste d'audit (FR-138 : la ligne ne les garde pas) ; trous de la série des numéros officiels (format du LC inconnu).
+
+## Livraison (poste 2)
+
+**Statut : `code`** (2026-12-24). Sinistres PR #49 (`MNV-1346`, tête `4876a66`, base `MNV-1345`), non fusionnée.
+
+**Ce qui est livré** (`src/modules/sinistres/controle/`) : quatorze tests, dont neuf exécutés et cinq
+`NON_DISPONIBLE` (`SEP-02`, concentration d'émission, coordonnées modifiées, doublon de règlement, veille avant
+règlement) ; les constats, jamais supprimés ; les files de `AUD` ; l'échantillon de 12, tiré une fois par mois ; la
+revue mensuelle visée par `RESP` ; la piste d'audit listée et exportée en CSV ; douze routes, quatre collections,
+un index. Corrigé à la source : les écritures du système ne comptent plus comme celles d'un agent.
+
+**Preuves** (sans Docker, `mongod` 7.0.14 local en jeu de répliques, arrêté ensuite) : 138 tests du dossier
+`controle/` ; 46 règles mutées, 46 rouges ; suite complète une fois : 2 250 passés, 35 en échec, 1 sauté sur
+2 286, les échecs étant des délais de 5 s sous charge (les 3 suites relancées seules : 397/397) et les 2 suites
+de câblage faute de module Kafka natif (avec une doublure hors dépôt : 5/5) ; e2e avec la même doublure : 55/55 ;
+`tsc`, eslint, prettier et `nest build` propres.
+
+**Reste au poste 1** : `docker compose up` (câblage `ControleController`, `ControleService`, `DepotControleMongo`,
+`TirageAleatoire`, quatre modèles) ; suites de câblage et Kafka sans doublure ; une exécution réelle du plan sur la
+pile et sa mesure à volume ; rebase de la pile jusqu'à #48 puis #49 (l'empreinte du manifeste change).
+
+**Limites** : le plan charge tous les dossiers (refus `PERIMETRE_TROP_VASTE` au-delà de 50 000) ; la provision est
+lue dossier par dossier ; la piste d'audit ne garde pas les valeurs avant et après (FR-138) ; aucune exécution
+planifiée ni alerte poussée ; le fractionnement est cherché par dossier seulement.
