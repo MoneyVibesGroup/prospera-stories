@@ -51,7 +51,7 @@
 - **Sessions** : groupe D `65016d` ; A = f3, B = ef, C = 17.
 - **Pause levée par l'utilisateur le 21/12** ; ordre fixé, une story à la fois : **FE-191 → FE-176 → FE-177 → FE-173 →
   FE-174 → FE-175 → STORY-1281 en dernier**.
-- **FE-191** (imputation et lettrage proposés dans le brouillard) 🚧 — 21/12 : comptabilité #69 (`MNV-191`, écarts 1 et
+- **FE-191** (imputation et lettrage proposés dans le brouillard) ✅ **FAITE le 24/12** : front #132 (`dev` `fee0c5b`), comptabilité #69, #77, #80 (`2501492`), docs #1778 ; suites #147 (tests lents) et #148 (empreinte, après comptabilité #83). — 21/12 : comptabilité #69 (`MNV-191`, écarts 1 et
   6 à la source : le 471 reçoit un compte proposé, rejet non refait, `enAttente` servi) ; front `fe-191` (cartes,
   marques de la liste, lot, refus en phrases ; gate `e2e/gate/brouillard-propositions.spec.ts`) ; maquette réalignée
   (PR de docs `fe-191-docs`). Avec elle, le correctif de FE-172 demandé par A (geste « Faire revenir » retiré des
@@ -2288,7 +2288,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
-- **ANNONCÉ (2026-12-22, FE-191, D-191-13 tranché par Fable : choix A, périmètre étroit)** — `prospera-comptabilite-service`,
+- **FUSIONNÉ (#77, `9ac42c7`) — ANNONCÉ (2026-12-22, FE-191, D-191-13 tranché par Fable : choix A, périmètre étroit)** — `prospera-comptabilite-service`,
   `POST …/ecritures/{e}/validation` (et la validation en masse, STORY-1205, qui la reprend) : **deux refus neufs, 422**,
   en phrase : `COMPTE_EN_ATTENTE` (`details` : `ligne`, `compte`) — une ligne sans tiers d'une écriture venue d'une machine
   (import, règle, modèle, récurrente) est encore au 471 ; `PROPOSITION_A_DECIDER` (`details` : `ligne`) — un compte proposé
@@ -2302,7 +2302,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **Corrigé (relevé de B le 22/12)** : à la correction, la marque ne se reporte que si le nombre de lignes est inchangé,
   sinon elle est perdue. Elle passait par rang de ligne, d'une ligne supprimée à une autre au même 471. PR comptabilité
   **#77**, qui remplace #72.
-- **ANNONCÉ (2026-12-21, FE-191, avant la fusion de comptabilité #69)** — `prospera-comptabilite-service`,
+- **FUSIONNÉ (#69, `fa74a86`) — ANNONCÉ (2026-12-21, FE-191, avant la fusion de comptabilité #69)** — `prospera-comptabilite-service`,
   `GET /api/v1/comptabilite/dossiers/{d}/exercices/{x}/imputations-proposees` : champ neuf **`enAttente`** (les lignes du
   brouillard en attente : `ecritureId`, `numeroProvisoire`, `ligne`, `compteActuel`, `propositionId` ou null),
   additif ; la forme du lettrage proposé ne change pas (promis à A pour #70). Le 471 peut recevoir un compte proposé ;
