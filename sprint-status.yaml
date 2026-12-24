@@ -915,14 +915,16 @@ reserved_ranges:
       Docker, sans toucher au paiement. Branche `MNV-1326` de prospera-sinistres-service, base `MNV-1325` (PR
       empilées, la première sur la pile #34 → #39 du lot 6). Fiche écrite juste avant le code.
   - range: "STORY-1325"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-213, FR-152, FR-153, AD-8, AD-26) — la fiche « répondre pendant l'appel » : identité, étape, pièces x sur y, cinq montants distincts, dernière et prochaine action, fraîcheur du LC, origine, échanges ; provision et santé selon le rôle ; téléphone masqué et révélé par un geste tracé ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1325.md"
     reserved_on: "2026-12-24"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 7 : réservée le 2026-12-24 sur consigne de l'utilisateur, sans
-      Docker, sans toucher au paiement. Branche `MNV-1325` de prospera-sinistres-service, base `MNV-1324` (PR
-      empilées, la première sur la pile #34 → #39 du lot 6). Fiche écrite juste avant le code.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 7 : **code** le 2026-12-24, sans Docker, sans toucher au paiement.
+      prospera-sinistres-service PR #46 (`MNV-1325`, tête `6886da8`, base `MNV-1324`), non fusionnée. La fiche
+      « répondre pendant l'appel » ; téléphone masqué partout et révélé par un geste tracé ; santé masquée selon AD-8.
+      Payé et reste à payer « non disponibles » : ils dépendent de la chaîne paiement (1296, 1297, 1311). Reste au
+      poste 1 : `docker compose up`, suites de câblage et Kafka, rebase de la pile. Suite : STORY-1326.
   - range: "STORY-1324"
     status: "code"
     owner: "Groupe C, assurance (EPIC-213, FR-158, FR-153, AD-17, AD-8) — le journal des consultations : chaque ouverture de dossier, de fiche ou de résultat tracée (qui, quand, écran, donnée sensible lue), refus tracés, ajout seul et chaîné, lu par AUD seul, « mon historique », export ; prospera-sinistres-service"
