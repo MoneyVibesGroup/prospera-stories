@@ -69,7 +69,11 @@ Réponse `200 { "resultat": "CONFIRMEE" | "DIFFERENTE" | "INCONNUE" }`.
 surcharge) : variables `nom` (l'opérateur), `membre`, `motif`. **Aucune adresse, aucun lien** : l'ancienne adresse se lit sur la fiche.
 Le compte dont l'adresse a changé n'est jamais destinataire, même s'il est opérateur.
 
-**`motif` est écrit par auth** : une phrase courte, dans la langue de l'envoi, jamais le code technique (celui-ci ne se lit que dans `derniereAlerte`).
+**`membre` est un nom, jamais une adresse** : prénom et nom du compte ; s'il n'en a pas, un libellé neutre (fr : « un utilisateur sans nom » ;
+en : « an unnamed user »).
+
+**`motif` est écrit par auth** : une phrase courte, dans la langue de l'envoi, **sans point final** (le modèle le met), jamais le code technique
+(celui-ci ne se lit que dans `derniereAlerte`).
 
 | Code | fr | en |
 |---|---|---|
@@ -99,7 +103,8 @@ phrase anglaise est prête, la même valeur de `langue` choisit le modèle et le
     travaux déjà en file au déploiement. Les cinq essais, `derniereRemise` (invitations) et les 72 heures de l'alerte marchent comme avant.
     **À livrer avant le reste de la story** : une petite correction à part.
 11. **AC-11** — L'e-mail aux opérateurs dit le motif en clair. Essai : chaque code du type a sa phrase en fr et en en, un code neuf sans phrase ne
-    compile pas, et la variable envoyée ne contient aucun code (ni majuscules soulignées, ni nom de service), en fr comme en en.
+    compile pas, et la variable envoyée ne contient aucun code (ni majuscules soulignées, ni nom de service) ni point final, en fr comme en en.
+    `membre` ne contient jamais d'adresse, même pour un compte sans nom.
 
 ## 5. Décisions
 
@@ -120,6 +125,8 @@ phrase anglaise est prête, la même valeur de `langue` choisit le modèle et le
   BullMQ n'applique une durée qu'au passage du travail suivant. La règle se pose une fois, sur l'exécutant de la file, pas à chaque mise en
   file ; au démarrage, il efface les travaux finis et en échec déjà là. Rien n'est perdu : aucun code ne relit un travail en échec, l'état des
   remises vit dans Mongo, l'alerte se reprend depuis `alertes_compte`, et le `warn` garde le nom, l'identifiant et la cause.
+- **D-1321-9 — les 72 heures et les 30 jours se règlent par configuration**, avec ces valeurs par défaut : si le juriste demande autre chose, on
+  change un réglage, pas le code.
 - **D-1321-7 — pas de SMS de secours** : décision après un mois d'échecs comptés (**[U]**, dépense).
 
 ## 6. Au déploiement
@@ -130,8 +137,11 @@ s'efface au démarrage (AC-10), sans geste à la main.
 
 ## 7. Points ouverts
 
+- **À ajouter après la réunion de #83, #85 et #86** (suite d'AC-10) : la ligne de journal « Envoi abandonné » nomme le compte ou l'accès concerné, sauf
+  pour les e-mails du second facteur réinitialisé et ceux du changement de dirigeant (STORY-1316). Leurs travaux ne portent pas encore
+  `compteId` : la ligne dit l'organisation, ou « compte non précisé » pour un opérateur.
 - **Q-1321-1 (juriste, point 36)** — garder 30 jours l'ancienne adresse se justifie-t-il au regard de la loi 2019-014, et faut-il le dire dans la politique de confidentialité ?
 - **Q-1321-2 (juriste)** — la règle des 30 jours ne vaut que dans auth. Lu par D dans le code de notification : le journal `envois` garde l'adresse
   13 mois par défaut, réglable ; la preuve `audit_envois` la garde en clair et sans fin. **Question** : une durée de 3 ans après la fin de la
-  relation, 5 ans au plus, convient-elle, et faut-il plus court pour l'ancienne adresse d'un compte dont l'e-mail a changé ? Rien n'est codé
-  avant sa réponse.
+  relation, 5 ans au plus, convient-elle, et faut-il plus court pour l'ancienne adresse d'un compte dont l'e-mail a changé ? Sa réponse ne
+  bloque que la purge d'`audit_envois`, chez D. **Le code d'auth ne l'attend pas** : 72 heures et 30 jours (point 36), réglables (D-1321-9).
