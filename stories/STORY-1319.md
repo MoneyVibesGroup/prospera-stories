@@ -42,6 +42,7 @@ dossier inconnu. Le dirigeant lirait « rien à payer » alors que personne n'a 
 - **Le jour ouvrable des obligations sociales.** Elles naissent à la date du texte (le 15), sans report au jour ouvrable ; la publication des
   jours fériés les reporte ensuite, et une base réécrite les ramène au 15. Question de droit à trancher d'abord : l'article 5 du LPF vaut-il
   pour les cotisations de la CNSS ? D'ici là, la route rend la date en base, comme le calendrier du portefeuille.
+  → Corrigé à la source par **STORY-1320**.
 
 ## Contrat
 
@@ -81,6 +82,8 @@ dossier inconnu. Le dirigeant lirait « rien à payer » alors que personne n'a 
 - **`echeance` : la date à montrer, déjà calculée.** B n'a rien à recalculer. C'est elle que le filtre lit : un report qui change de mois
   déplace la ligne, dans les deux sens. L'année de l'obligation ne compte pas : la TVA de décembre 2026 est dans janvier 2027.
   - Sans report de l'administration : la date du texte, repoussée au premier jour ouvrable quand cette règle s'applique.
+    La retenue d'IRPP se reporte ; **les cotisations sociales, non : toujours la date du texte, le 15**, même un samedi ou un jour férié
+    (STORY-1320, à confirmer avant la mise en service).
   - Avec un report de l'administration : la date accordée, **telle quelle**. Le jour ouvrable n'est pas recalculé dessus. Si la date
     légale (jour ouvrable compris) devient plus tardive que la date accordée, c'est elle qui vaut.
 - `lignes` : triées par date. Les obligations écartées par le cabinet n'y sont pas ; `ecartees` dit combien il y en avait.
