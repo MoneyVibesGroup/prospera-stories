@@ -59,7 +59,7 @@ devis (lien et code) et pour la facture (envoi et relance). Aucune autre demande
 - **AC-5 — La relance planifiée** : chaque étape active part **une fois par facture**, le jour de l'échéance plus
   l'étape, avec le reste dû de ce moment et le même lien ; **jamais** pour une facture soldée, non envoyée, d'un client
   coupé, d'une PME aux relances coupées ou d'une offre hors service (l'étape est retenue sautée et ne se rattrape
-  pas) ; un planificateur arrêté n'envoie à sa reprise que la plus récente des étapes échues ; rejoué, redémarré ou
+  pas), ni le jour même de l'envoi (24/12) ; un planificateur arrêté n'envoie à sa reprise que la plus récente des étapes échues ; rejoué, redémarré ou
   sur deux répliques, il n'envoie rien de plus.
 - **AC-6 — Relancer maintenant** : une fois par jour et par facture, pour une facture envoyée et non soldée.
 - **AC-7 — Qui me doit de l'argent** : le total restant dû, les factures en retard d'abord puis à venir, par facture le
@@ -110,22 +110,25 @@ devis (lien et code) et pour la facture (envoi et relance). Aucune autre demande
 - **D-1188-7 — Une relance, une ligne** : `facturation_relances_pme`, clé unique `(organisationId, factureId, cle)` —
   `cle` = le code de l'étape, ou `MANUELLE:<jour>`. La ligne s'écrit **avant** l'envoi (`A_ENVOYER`) : seul celui qui
   l'a écrite envoie ; puis son issue (`ENVOYEE`, `ECHEC`, `NON_CONFIGUREE`, avec l'issue par canal) ; ou `SAUTEE` avec
-  son motif (`RATTRAPAGE`, `RELANCES_COUPEES`, `CLIENT_COUPE`, `CLIENT_INJOIGNABLE`, `FACTURATION_INACTIVE`). Elle garde
-  le reste relancé. **Une ligne dont rien n'est parti se reprend** (`ECHEC`, `NON_CONFIGUREE`, ou restée `A_ENVOYER` plus
-  de cinq minutes après un arrêt du service) : la même ligne, la même clé d'idempotence — un `ECHEC` couvre un délai
+  son motif (`RATTRAPAGE`, `RELANCES_COUPEES`, `CLIENT_COUPE`, `CLIENT_INJOIGNABLE`, `FACTURATION_INACTIVE`,
+  `FACTURE_ENVOYEE_CE_JOUR`). Elle garde le reste relancé. **Une ligne dont rien n'est parti se reprend** (`ECHEC`,
+  `NON_CONFIGUREE`, ou restée `A_ENVOYER` plus de cinq minutes après un arrêt du service) : la même ligne, la même clé d'idempotence — un `ECHEC` couvre un délai
   dépassé, donc un message peut-être parti —, le reste du moment, un seul gagnant. Une étape planifiée se réessaie **une
   fois par jour** (à chaque passage, un numéro invalide serait réessayé chaque heure pendant 120 jours) ; elle est
   sautée (`RATTRAPAGE`) dès qu'une étape plus tardive ou un « Relancer maintenant » parti la remplace. Un `200` de
   `notification` dont l'envoi est `echoue` ou `ecarte` se lit `ECHEC`. *Amendée le 24/12 (relais) : elle disait « ne se
-  réessaie pas seule », et la relance du jour ratée était bloquée jusqu'au lendemain.*
+  réessaie pas seule », et la relance du jour ratée était bloquée jusqu'au lendemain. L'essai quotidien d'une étape
+  planifiée, jusqu'à l'étape suivante et sous la même clé d'envoi, est confirmé par l'arbitrage du 24/12.*
 - **D-1188-8 — Le planificateur des relances** : un balayage par heure (`FACTURATION_RELANCES_INTERVALLE_MS`,
   3 600 000 par défaut ; 0 : arrêté), un passage à la fois par instance, sans verrou entre répliques (la clé unique
   tranche) ; « aujourd'hui » est le jour UTC (Lomé). Il envoie d'abord les factures `aEnvoyer`, puis, pour chaque
   facture envoyée, non soldée, d'échéance entre aujourd'hui − 120 et aujourd'hui + 30 jours : les étapes **dues** sont
-  les étapes actives dont la date (échéance + jours) est entre le jour de l'envoi et aujourd'hui et qui n'ont pas de
-  ligne, ou une ligne dont rien n'est parti (D-1188-7) ; la plus récente part si aucune étape plus tardive n'est déjà
+  les étapes actives dont la date (échéance + jours) est **strictement après** le jour de l'envoi (`envoyeeLe`, par
+  message ou à la main), au plus tard aujourd'hui, et qui n'ont pas de ligne, ou une ligne dont rien n'est parti (D-1188-7) ; la plus récente part si aucune étape plus tardive n'est déjà
   faite, les autres sont retenues `SAUTEE` (`RATTRAPAGE`). Relances coupées, client coupé ou injoignable, offre hors
-  service (lue comme 1187, D-1187-10) : toutes les dues sont retenues `SAUTEE` avec leur motif.
+  service (lue comme 1187, D-1187-10) : toutes les dues sont retenues `SAUTEE` avec leur motif. L'étape dont la date
+  est le jour même de l'envoi est retenue `SAUTEE` (`FACTURE_ENVOYEE_CE_JOUR`) et ne se rattrape pas : le client vient de
+  recevoir la facture. *Arbitrage du 24/12 : avant, elle partait le jour même.*
   Le balayage examine toutes les factures de la fenêtre, sans plafond, à tour de rôle entre organisations, une fois
   par jour chacune ; une facture dont l'examen a échoué est reprise au passage suivant. *Amendée le 24/12.*
 - **D-1188-9 — Relancer maintenant** : `POST …/factures/{factureId}/relances` : `409 FACTURE_NON_ENVOYEE`,
@@ -154,11 +157,12 @@ Les trois suivantes viennent de l'arbitrage de FE-177 (24/12), code en relais de
   `MAUVAISE_FACTURE`, `REVENU_IMPAYE`, `AUTRE` et sa phrase). La ligne reste, marquée ; dans la même transaction le payé
   baisse et `soldeeLe` se vide. Une facture **soldée** ainsi rouverte garde le jour (`rouverteLe`) : ses étapes jusqu'à
   ce jour compris ne se rattrapent pas, aucun message ne part, la suivante part pour le nouveau reste. Une facture
-  jamais soldée garde son calendrier. La clé d'idempotence du paiement annulé ne rend plus « noté » : `409
-  PAIEMENT_ANNULE`. La piste garde le code du motif, la phrase d'`AUTRE` reste sur la ligne.
+  jamais soldée garde son calendrier. *La reprise à l'étape suivante est confirmée par l'arbitrage du 24/12.*
+  La clé d'idempotence du paiement annulé ne rend plus « noté » : `409 PAIEMENT_ANNULE`. La piste garde le code du motif, la phrase d'`AUTRE` reste sur la ligne.
 - **D-1188-16 — « Je l'ai transmise »** : pose `envoyeeLe` et sa trace (`transmiseLe`, `transmisePar`), aucun message ne
   part, les relances suivent le calendrier. Ne se retire pas ; refait, rend le premier geste. Une facture partie par
-  message n'en a pas besoin (`409 FACTURE_DEJA_ENVOYEE`). Transmise le jour d'une étape, cette étape est due ce jour-là.
+  message n'en a pas besoin (`409 FACTURE_DEJA_ENVOYEE`). Transmise le jour d'une étape, cette étape ne part pas
+  (`FACTURE_ENVOYEE_CE_JOUR`, D-1188-8) ; la suivante part. *Arbitrage du 24/12.*
 
 ## Contrat (annoncé avant le code)
 
@@ -180,7 +184,8 @@ son dossier), toutes `facturation:facture:emettre` ; refus de la garde inchangé
   joignable }` ; `joignable: false` : aucune relance ne partira.
 - **`GET /factures/{factureId}/relances`** (les lignes, les plus récentes d'abord) ; **`POST
   /factures/{factureId}/relances`** — 201 la ligne `{ relanceId, factureId, cle, etape, jour, issue, motif, canaux,
-  resteDuMineur, le }` ; *24/12 :* refaite après un échec, la même `relanceId`.
+  resteDuMineur, le }` ; *24/12 :* refaite après un échec, la même `relanceId` ; motifs neufs d'une
+  étape `SAUTEE` : `CLIENT_INJOIGNABLE`, `FACTURE_ENVOYEE_CE_JOUR`.
 - **`GET /relances`**, **`PUT /relances`** — les réglages (D-1188-5), 200 `+ revision`.
 - **`PUT /relances/clients/{clientCle}`** `{ actif }` — 200 `{ clientCle, actif }`.
 - **`GET /impayes`** — `{ devise, resteDuTotalMineur, factures, enRetard: [...], aVenir: [...] }`, chaque ligne
@@ -221,6 +226,8 @@ modèles système. Aucun manifeste, aucune migration (index Mongoose), aucune d�
 
 - **→ A** (24/12) : la clé d'idempotence d'un paiement ne doit pas revenir après une annulation. Formée de la facture et
   du déjà payé, elle reprend sa valeur d'avant et reçoit `409 PAIEMENT_ANNULE` : y ajouter le nombre de paiements lus.
+- **→ A** (24/12, écran de FE-177) : deux motifs neufs à écrire. `FACTURE_ENVOYEE_CE_JOUR` : « non envoyée : votre
+  client a eu la facture ce jour-là » ; `CLIENT_INJOIGNABLE` : « non envoyée : aucun moyen d'écrire à ce client ».
 - **`notification`** (D, constaté le 24/12 sur `262bf1d`) : après un `422` ou un `429`, rien n'est écrit et la même clé
   envoie vraiment. Après un délai dépassé, elle rend l'envoi déjà écrit. Il manque : (a) dire qu'une réponse est un rejeu
   (`rejeu: true`) : le message parti portait l'ancien reste, la ligne garde le nouveau ; (b) remettre en file un envoi
@@ -241,6 +248,11 @@ modèles système. Aucun manifeste, aucune migration (index Mongoose), aucune d�
 Branche `MNV-suivi-ventes`, empilée sur `MNV-sms-pret-ventes` : D-1188-2, 7, 8 et 9 amendées, D-1188-14 à 16, et
 D-1187-11. À fusionner après relecture par D, le lot déposé et les `int-spec` sous MongoDB (`relances-pme-http`,
 `recurrentes-pme-http`, `devis-pme-http`).
+
+Arbitrage du 24/12 (Fable, par délégation de l'utilisateur) : (1) une étape planifiée ratée se réessaie une fois par
+jour jusqu'à l'étape suivante, sous la même clé d'envoi (D-1188-7) ; (2) l'étape du jour de l'envoi ou de la transmission
+ne part pas et ne se rattrape pas (D-1188-8, 16) ; (3) une facture rouverte par une annulation reprend à l'étape suivante
+(D-1188-15).
 
 ## Livré (2026-12-08)
 
