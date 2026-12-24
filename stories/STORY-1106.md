@@ -131,7 +131,7 @@ gage (le matériel financé) n'est **jamais ajoutée d'office**.
 - **D-1106-11 — La décote.** `decotePct` envoyé ⇒ surchargée (`decoteSurchargee = true`) ; absent ou `null` ⇒ la décote par
   défaut (D-1106-3), recalculée à chaque écriture : un `PUT` sans `decotePct` est le **retour au défaut**. 0 à 100, une
   décimale au plus, sinon `422 DECOTE_INVALIDE`. Source des défauts : la **table de repli** du code (`source: REPLI`) ; le
-  référentiel AP-50 la remplacera.
+  référentiel AP-50 la remplacera. **Remplacée par D-1106-25 pour le `PUT` sans `decotePct`** (AP-50, E5).
 - **D-1106-12 — La valeur selon le type.** `FONDS_GARANTIE` : `pourcentageCouverture` exigé, `valeurDeclaree` calculée
   (envoyée : `422 VALEUR_HORS_TYPE`, **code neuf**). `ASSURANCE_DELEGATION` : `valeurDeclaree` absente ou 0 (sinon
   `422 VALEUR_HORS_TYPE`), décote 0. Les autres : `valeurDeclaree` exigée (`422 VALEUR_OU_POURCENTAGE_REQUIS`). Un
@@ -235,6 +235,21 @@ gage (le matériel financé) n'est **jamais ajoutée d'office**.
 - **Ouvert** : recopie de `financement` 0.5.0 au catalogue → **B** (SHA de bilan envoyé à la fusion) ; à **A** (FE-152, FE-154) :
   la forme de D-1106-18 et un texte d'écran pour `MOUVEMENTS_NON_AUTORISES` ; le référentiel AP-50 remplacera la table de repli
   des décotes ; STORY-1213 de D rangera les pièces des garanties avec les autres documents du financement.
+
+## Amendement du 2026-12-24 (AP-50, E5 ; décision de C)
+
+Avec AP-50, la décote proposée vient des exigences publiées des banques du dossier : elle change quand une banque ou une
+version change. Un `PUT` qui ne parle pas de la décote ne doit donc plus la recalculer en silence.
+
+- **D-1106-25 — La décote au remplacement** (`PUT …/garanties/{garantieId}`) :
+  - `decotePct` **absent** : la décote enregistrée est **gardée**, et `decoteSurchargee` avec elle ;
+  - elle est **recalculée** (proposée du moment, non surchargée) si le **type** change ; et, pour une **caution non
+    surchargée**, si `valeurDeclaree` ou `patrimoineDeclare` change (sa décote se calcule sur eux) ;
+  - `decotePct: null` : **retour à la décote proposée** du moment, `decoteSurchargee = false` ;
+  - `decotePct` envoyé : surchargée, comme avant. Au `POST`, absent ou `null` : la décote proposée, comme avant.
+  - **Écran (FE-154)** : « revenir à la décote proposée » envoie `decotePct: null` ; omettre le champ ne suffit plus.
+- **AC-2, précisé** : le retour à la valeur par défaut se fait par `decotePct: null`.
+- Code : `prospera-bilan-service` #249 (non fusionnée au moment d'écrire).
 
 ## Hors périmètre
 
