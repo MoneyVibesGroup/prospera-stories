@@ -502,7 +502,7 @@ reserved_ranges:
       poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire juste avant le code.
       **code (24/12)** : terrain PR #9 (base `MNV-1309`, tête e052d61, non fusionnée) ; à intégrer par le poste 1 après #8. Preuves et reste au poste 1 : fiche, « Livraison (poste 2) ».
   - range: "STORY-1330"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe D, distributeur (EPIC-238, FR-76, FR-77) — les zones non couvertes, le recensement et le carnet de prospects ; prospera-terrain-service (module conquete-objectifs)"
     source_doc: "prospera-stories/stories/STORY-1330.md"
     reserved_on: "2026-12-24"
@@ -511,6 +511,7 @@ reserved_ranges:
       sans Docker, sans toucher à paiement-service) : prise le 2026-12-24 par le poste 2, backend seul, codée sans Docker
       (chaîne terrain 1329 → 1335, sur MNV-1309, PR empilées sur 1329), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le
       poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire juste avant le code.
+      **code (24/12)** : terrain PR #10 (base `MNV-1329`, non fusionnée) ; à intégrer par le poste 1 après #9. Preuves et reste au poste 1 : fiche, « Livraison (poste 2) ».
   - range: "STORY-1331"
     status: "in-progress"
     owner: "Groupe D, distributeur (EPIC-238, FR-78, FR-79) — l'entonnoir et son goulot, les garde-fous de la première commande et du carnet ; prospera-terrain-service (module conquete-objectifs)"
