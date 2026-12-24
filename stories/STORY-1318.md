@@ -1,6 +1,8 @@
 # STORY-1318 : Le reporting mensuel, corrigé pour le dirigeant
 
-Status: ready-for-dev — contrat publié le 2026-12-24, points au PO tranchés le même jour (§ 14), **aucun code écrit**.
+Status: in-progress — contrat publié le 2026-12-24, points au PO tranchés le même jour (§ 14). **Code écrit le 24/12**
+(relais de A pour B), en brouillon : auth-service #89, comptabilité (branche `MNV-1318-reporting`, sur #81). Décisions du
+code : § 17. Rien n'est joué sur une vraie base ni un vrai Kafka.
 
 **Épic :** EPIC-276 · **Points :** 8 · **Dépôts :** `prospera-comptabilite-service` ; `prospera-auth-service` (une petite
 lecture, § 7) ; `prospera-stories`. **Corrige :** STORY-1164 (livrée), à la demande de A pour FE-165.
@@ -110,7 +112,9 @@ celui de `echeancier` dans ce tableau.
   cotisations non suivies), `INCONNU` (on ne peut pas le savoir), `INDISPONIBLE` (source muette ou refus).
 - `complet` : vrai seulement si `fiscal` et `social` sont `DISPONIBLE` et qu'aucun plafond n'a été atteint.
 - `statut` (conservé) : `INDISPONIBLE` si les deux le sont, `DISPONIBLE` sinon.
-- `echeances[]` : `{taxe, libelle, etat, periode, date, statut, deposee, payee}` (`etat` = le libellé, gardé) ;
+- `echeances[]` : `{taxe, libelle, etat, periode, date, statut, deposee, payee}` (`etat` = le libellé, gardé ; `statut` =
+  l'état de la déclaration chez fiscal-service, `A_PREPARER` … `CLOTUREE`, et non plus la constante `CALCULEE` ; `periode` =
+  `{debut, fin}`, ou `null` pour un acompte) ;
   `sansDate[]` : les mêmes sans `date`, « date à confirmer ».
 
 **Règle : jamais « aucune échéance » tant que `complet` n'est pas vrai.** Phrases du PDF et de l'écran :
@@ -125,7 +129,12 @@ celui de `echeancier` dans ce tableau.
 Une ligne `payee`, ou déposée sans rien à payer, n'est pas rappelée. Une ligne déposée non payée reste, « déclarée, à
 payer ».
 
-**La source, aujourd'hui** (réponse de C) : `GET {fiscal}/obligations/calendrier?dossierId=` au jeton du membre ; on ne la
+**La source** : le code lit la lecture unique de C, `GET {fiscal}/dossiers/{id}/obligations/echeances?echeanceDu=&echeanceAu=`
+(STORY-1319, fiscal-service #116), et elle seule. Tant qu'elle n'est pas déployée, fiscal-service répond 404 :
+« Échéances non disponibles : voyez-les avec votre cabinet. » Correspondance des états : `ETABLI` → `DISPONIBLE`,
+`A_CONFIRMER` → `INCONNU`, `NON_ETABLI` → `NON_ETABLI`. Ce qui suit, écrit avant elle, n'est **pas codé**.
+
+**La source, avant cette lecture** (réponse de C) : `GET {fiscal}/obligations/calendrier?dossierId=` au jeton du membre ; on ne la
 cumule **pas** avec `GET /echeances` (la DSF y serait en double), qui n'est plus lu.
 1. `annee` est l'année de l'obligation, pas de l'échéance : pour un mois de l'année N, lire N et N-1, puis filtrer sur la date.
 2. Date = `echeance` si `reportee` ; sinon `echeanceOuvrable.dateEffective` s'il y en a une ; sinon `echeance`. Le mois se
@@ -290,7 +299,7 @@ gardent leurs identifiants internes (arbitrage 35).
   "obligations": {
     "statut": "DISPONIBLE", "mois": "2026-11", "raison": null, "complet": false,
     "fiscal": {"etat": "DISPONIBLE"}, "social": {"etat": "NON_ETABLI"},
-    "echeances": [{"taxe": "TVA", "libelle": "TVA d'octobre 2026", "etat": "TVA", "periode": {"debut": "2026-10-01", "fin": "2026-10-31"}, "date": "2026-11-16", "statut": "CALCULEE", "deposee": false, "payee": false}],
+    "echeances": [{"taxe": "TVA", "libelle": "TVA d'octobre 2026", "etat": "TVA", "periode": {"debut": "2026-10-01", "fin": "2026-10-31"}, "date": "2026-11-16", "statut": "A_PREPARER", "deposee": false, "payee": false}],
     "sansDate": []
   },
   "mot": {"faitsMarquants": "Nouveau client grossiste à Kara.", "decisionsAttendues": "", "ecritPar": "665f1c2e9b1d4a0012340009", "ecritLe": "2026-11-06T08:10:00.000Z"},
@@ -319,7 +328,7 @@ interne (§ 16) : `JETON_DE_SERVICE_INVALIDE` 401, `IDENTIFIANT_INVALIDE` 400, `
 - AC-3 : les champs du § 3, avec un test de chaque égalité (lignes = total ; répartition = disponible).
 - AC-4 : l'aperçu n'écrit rien.
 - AC-5 : envoi refusé sans dirigeant actif (même avec des salariés actifs) ou sans réponse d'auth, sans rien figer.
-- AC-7 : la remise (§ 15) : doublon sans effet, fait plus ancien ignoré, autre cabinet ignoré et journalisé ; sans fait, « Remise inconnue ».
+- AC-7 : la remise (§ 15) : doublon sans effet, fait de `rang` plus petit ignoré, autre cabinet ignoré et journalisé ; sans fait, « Remise inconnue ».
 - AC-8 : la route interne (§ 16) ne rend que le PDF figé de l'envoi demandé, au seul secret de notification.
 - AC-6 : une marge, un disponible ou des ventes négatifs gardent leur signe ; aucun sous-titre vide.
 
@@ -338,11 +347,12 @@ savoir avant d'envoyer », état du rapprochement bancaire.
 
 ## 15. La remise, dans l'historique des envois
 
-Comptabilité consomme **`notification.reporting.remise@1`** (contrat écrit par D) : `{eventId, schemaVersion, occurredAt,
+Comptabilité consomme **`notification.reporting.remise@1`** (contrat écrit par D) : `{eventId, schemaVersion, rang, occurredAt,
 organisationId, dossierId, envoiId, etat, destinataires, confies, echecs}`.
 
-- Idempotent sur `eventId`. Par envoi, on garde le fait **le plus récent par `occurredAt`** ; un plus ancien arrivé après
-  est ignoré. Un `envoiId` inconnu, ou dont le cabinet ou le dossier ne correspondent pas, est **ignoré et journalisé**.
+- Idempotent. Par envoi, on garde le fait du **plus grand `rang`** ; un `rang` égal ou plus petit, arrivé après, est sans
+  effet. `occurredAt` ne sert qu'à l'affichage : il ne départage rien. `eventId` n'est pas un UUID
+  (`reporting-remise:<envoiId>:<rang>`). Un `envoiId` inconnu, ou dont le cabinet ou le dossier ne correspondent pas, est **ignoré et journalisé**.
 - La remise se garde à côté de l'envoi : le PDF, l'empreinte et le reste de l'envoi figé ne changent pas.
 - `GET …/reporting/envois` et `envoi` de `GET …/mois/{periode}` gagnent `remise` :
   `{etat, constateLe, destinataires, confies, echecs}` (`constateLe` = `occurredAt`), ou **`null`**.
@@ -379,3 +389,24 @@ La maquette validée prévoit l'envoi « par e-mail, en pièce jointe ». Notifi
   notification contrôle l'empreinte et la taille reçues. **Aucun changement du fait.**
 
 **Lot suivant** : le dirigeant ouvre ce PDF dans son espace client (route chez B, page chez A).
+
+## 17. Décisions du code (24/12, relais de A pour B)
+
+| N° | Décision |
+|---|---|
+| D-1318-1 | Les périodes de fiscal-service (`2026-12`, `2026-T4`, `2026`) deviennent `{debut, fin}` ; un acompte (`2026-E1`) rend `null`. |
+| D-1318-2 | Seules les lignes de l'entreprise (`redevableId` = `entreprise`) entrent : pas l'impôt personnel d'un gérant. |
+| D-1318-3 | « Déposée sans rien à payer » : fiscal-service ne le dit pas. Seule la DSF, qui ne se paie jamais, est reconnue. **Une TVA déposée à zéro reste « déclarée, à payer »** : demande à C d'un champ qui dise s'il reste à payer. |
+| D-1318-4 | La série de N-1 est servie pour chaque mois clos, même si le mois comparé ne l'est pas. |
+| D-1318-5 | Le cumul de N-1 s'intitule « Depuis le début de l'exercice précédent » si cet exercice ne commence pas en janvier. |
+| D-1318-6 | « Reporting d'août 2026 », « d'avril » : l'élision est faite. La devise s'écrit `XOF`, comme dans les données. |
+| D-1318-7 | Sans aucune charge, « Où part l'argent » ne montre que « Total : 0 ». |
+| D-1318-8 | Ventes et disponible : pourcentage seulement si les deux valeurs sont strictement positives. Marge : valeur ≥ 0 et référence > 0. |
+| D-1318-9 | Le PDF montre le mois d'avant ; le JSON ne le porte pas (§ 3). |
+| D-1318-10 | « œ » s'écrit désormais. Une lettre hors de l'alphabet du PDF perd son accent ; un autre signe devient « ? ». |
+| D-1318-11 | La remise est gardée dans le document de l'envoi : aucune migration, les anciens envois rendent `remise: null` et `arrete: null`. |
+| D-1318-12 | Une remise illisible (état inconnu, nombres incohérents) est ignorée et journalisée ; la consommation continue. |
+
+Le manifeste passe à 0.34.0 : la lecture `…/apercu` et le fait consommé `notification.reporting.remise@1`. **À déployer
+dans cet ordre** : auth-service, puis comptabilité (sans la route d'auth, tout envoi est refusé, 503
+`DESTINATAIRES_INDISPONIBLES`).
