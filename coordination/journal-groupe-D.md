@@ -2401,6 +2401,15 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   trace unique `(organisationId, jour)` dans `terrain_propositions_du_soir`, écrite à la fin) ; auteur **`SYSTEME`**. Groupes Kafka `terrain-service.commerciaux`, `terrain-service.creances`.
   **Manifeste `terrain` amendé** (`consomme` + `paiement.creance.changed@1`), recopié à l'octet. Collections neuves au plan d'effacement C13. Aucune route neuve. → **poste 1** : `docker compose up`, vrai broker
   avec les deux topics, la tâche sur plusieurs instances. → **1330** (conquête) : base `MNV-1329`. Hors story : `pdv.point-de-vente.changed@1` (zones et positions des points de vente), segment / réclamation / lancement.
+- **ANNONCÉ (2026-12-24, STORY-1330, poste 2, avant le code, lot 7 groupe 2) — la conquête : les zones non couvertes, le recensement et le carnet de prospects**
+  (fiche `stories/STORY-1330.md`, D-1330-1 → 15 ; réalise **FR-76** et **FR-77**) : `prospera-terrain-service`, module `conquete-objectifs`, empilée sur `MNV-1329`. **Faits LUS** (groupe `terrain-service.conquete`) :
+  `reseau.noeud.created@1` (zones), `pdv.point-de-vente.changed@1` (contenu attendu `{schemaVersion:1, organisationId, pointDeVenteId, noeudId|null, revision}`, à confirmer par `pdv`), `reseau.commercial.changed@1` (manifeste amendé : `consomme` +
+  ce fait, prospera-stories #1857). **Fait PUBLIÉ** (état complet, outbox du module `conquete-objectifs_evenements_sortants`, relais au poste 1) : `conquete-objectifs.prospect.changed@1` (clé `organisationId:prospectId`, téléphone en clair
+  pour `pdv` seul, position, `revision` monotone). Zone **non couverte** = aucun commercial `EN_POSTE` affecté `MEMBRE` en vigueur ; **blanche** = en plus aucun point de vente ni prospect ; le module ne crée jamais de zone. Recensement idempotent
+  par `Idempotency-Key` ; doublon : même téléphone = refus dur, nom proche + lieu proche (30 m ou même adresse) = signalé et confirmable ; **positions 90 jours** (TTL, jamais dans le dossier, A-2) ; téléphone **masqué** à tout affichage.
+  Étapes `RECENSE → QUALIFIE → PREMIER_CONTACT → OFFRE_ENVOYEE` à la main, `PREMIERE_COMMANDE` jamais à la main (1332), `PERDU` et retrait avec motif ; bloqué à 21 jours. Routes sous `/api/v1/conquete-objectifs/` (zones, recensements,
+  prospects, parametres). Collections `conquete-objectifs_*` ; **leur plan d'effacement C13 est dû quand les routes C13 du module seront servies**. → **poste 1** : relais Kafka de l'outbox du module, `docker compose up`, broker avec les trois topics.
+  → **1331** : base `MNV-1330`. Hors story : proforma à l'offre, tournée, score, carte, coût de desserte.
 - **ANNONCÉ (2026-12-19, STORY-1207, poste 2, avant le code, lot 10) — la lecture d'une pièce par le modèle quand l'OCR échoue**
   (fiche `stories/STORY-1207.md`, D-1207-1 → 9) : `prospera-ocr-service` (`document-service`), module neuf `lecture-assistant` :
   `POST /api/v1/piece-extractions/{id}/lecture-assistant` (corps facultatif `{ relancer }`, `TENANT_ADMIN` | `TENANT_USER`, portée du dossier gardée), qui relaie
