@@ -4,6 +4,12 @@
 
 ## État
 
+- 🖥 **Poste 2, lot 9 (24/12) — STORY-1345 → 1350 réservées** (EPIC-216 : cockpit et indicateurs, plan de contrôle,
+  dossier CRCA ; volet fraude d'EPIC-212 : signaux et score, revue humaine, dossier `BLOQUE`), sans Docker, sans
+  paiement, sans recours. `prospera-sinistres-service`, dossiers neufs du module `sinistres` (`pilotage/`, `controle/`,
+  `crca/`, `fraude/`), branches `MNV-1345` → `MNV-1350` empilées sur `MNV-1326`. La table des transitions n'est pas
+  modifiée ; seule 1350 écrit au dossier (`signauxBloquants`, constats de la revue) : collision possible avec
+  1296, 1297, 1311 et 1298 sur `dossiers/`, à résoudre au rebase. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 **Poste 2, lot 7 groupe 1 suite (24/12) — STORY-1337 → 1340 réservées** (EPIC-215 : réassurance par traité et
   millésime, coassurance, état PSAP, export comptable des provisions et cessions), sans Docker, sans paiement.
   `prospera-assurance-service` (module `assurance`, hors de la comptabilité CIMA éteinte), branches `MNV-1337` →
@@ -564,6 +570,13 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ C (24/12, poste 2, lot 9) : ce que le pilotage et la fraude attendent de la chaîne paiement** — (1) STORY-1350 :
+  quand un dossier devient `BLOQUE` ou `FRAUDE_SUSPECTEE` alors qu'un ordre existe, publier
+  `sinistres.ordre.suspendu@1` (et la reprise après écartement), suspendre la remise, mettre un chèque émis en
+  opposition (FR-125, FR-130, FR-101, AD-22), et vérifier `AUCUN_SIGNAL_BLOQUANT` sur les chemins d'ordre et de
+  chèque de 1296, 1297, 1311 et 1298 ; (2) 1345 à 1347 rendent « non disponible » ce qui lit les montants payés, les
+  quittances et les chèques (délais jusqu'au règlement, SEP-02, décaissements, engagements à décaisser) : à
+  brancher une fois ces données au dossier. — ouverte
 - **→ B (24/12, STORY-1326) : `notification` envoie les courriers d'une réclamation** (accusé, réponse signée, avec preuve de remise) et pousse les termes dépassés au `RESP` puis au `DG` (J+60). `sinistres` ne fait que constater l'envoi ; `sinistres.reclamation.changed@1` sera publié avec son schéma quand B le prendra.
 - **→ D (24/12, STORY-1324) : le journal des consultations du module `expertises`** (AD-17 « par service » ; FR-158 « les accès
   d'un cabinet sont tracés comme ceux d'un agent ») : les lectures de missions et de dossiers par `EXPE`, `EXPI` et `MED` ne
