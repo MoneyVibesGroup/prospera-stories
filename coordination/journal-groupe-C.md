@@ -1168,6 +1168,8 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-24, STORY-1326 — les réclamations des assurés (`prospera-sinistres-service`, poste 2, annoncé avant le code ; → B pour l'envoi).** Routes neuves `/api/v1/sinistres/dossiers/{id}/reclamations` (saisir, lire, `accuse`, `reponse`, `cloture`, `traitant`) et `/api/v1/sinistres/reclamations` (registre, `alertes` pour `RESP` et `DG`, `plan-action` pour `RESP`, `DG`, `AUD`). Collection `sinistres_reclamations` ; rien n'est écrit au dossier ; aucun fait publié. Fiche `stories/STORY-1326.md`.
+
 - **2026-12-24, STORY-1340 — l'export comptable des provisions et des cessions (`prospera-assurance-service`, annoncé avant le code ; poste 2).** Routes neuves `/api/v1/assurance/export-comptable` : `POST /` `{du, au}` (`CPT`), `GET /`, `GET /:numero`, `GET /:numero/csv`, `GET table`, `POST table` (`CPT`) ; lecture `CPT`, `DT`, `DG`, `AUD`. Collections `assurance_compta_exports|export_lignes|tables`. Propositions de mouvements, jamais une écriture ; une clé d'origine sort une seule fois ; débits = crédits. Aucun fait neuf, rien de `paiement` (les règlements s'exportent par lui, AD-11). Fiche : `stories/STORY-1340.md`. — poste 2
 - **2026-12-24, STORY-1339 — l'état des provisions (PSAP) à une date d'arrêté (`prospera-assurance-service`, poste 2 ; → `sinistres`).** Routes neuves `/api/v1/assurance/psap/` : `GET etat?arrete=`, `GET export?arrete=` (CSV), `POST ibnr` (`DT`, `CPT`), `GET ibnr?arrete=` ; lecture `DT`, `DG`, `CPT`, `AUD`. Collection `assurance_psap_ibnr` (ajout seul) ; `assurance_dossiers_contexte` gagne `volet` et `statut`. Aucun fait neuf. **Demande à `sinistres`** : le motif `RISQUE_PENALITE` dans l'énumération de `sinistres.provision.revisee` (additif). Fiche : `stories/STORY-1339.md`. — poste 2
 
