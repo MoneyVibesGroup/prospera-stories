@@ -18,6 +18,7 @@
   sans paiement. `prospera-sinistres-service`, dossiers neufs du module `sinistres` (`recherche/`, `consultations/`,
   `fiche/`, `reclamations/`), branches `MNV-1322` → `MNV-1326` empilées sur `MNV-1295` (pile du lot 6). Aucune
   transition de la table touchée : pas de collision voulue avec 1311 → 1298. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1326 — **code** : sinistres PR #47 (`MNV-1326`, tête `f69c41a`, base `MNV-1325`), non fusionnée, à intégrer par le poste 1 (après #46). Les réclamations des assurés : accusé J+5, réponse J+30, escalade J+60 au DG par l'échéancier, verdict avec preuve du dossier, plan d'action de la qualité, santé masquée ; le dossier n'est jamais modifié. **Reste à prouver sur le poste 1** : `docker compose up`, suites de câblage et Kafka, un jalon réel sur Redis, rebase de la pile. Fiche : `stories/STORY-1326.md`. **EPIC-213 : le lot 7 sinistres du poste 2 (1322 → 1326) est rendu en `code` ; intégrer #43 → #47 dans l'ordre, après #34 → #39.**
 - 🖥 STORY-1325 — **code** : sinistres PR #46 (`MNV-1325`, tête `6886da8`, base `MNV-1324`), non fusionnée, à intégrer par le poste 1 (après #45). La fiche « répondre pendant l'appel », son impression et le téléphone révélé par un geste tracé ; santé masquée selon AD-8 dans toute vue du dossier. ⚠ `declaration.telephone` devient `telephoneMasque`. **Demandes au groupe C (poste 1)** : (a) la chaîne 1296/1297/1311 range au dossier « payé », « reste à payer » et le motif d'un ordre non émis, puis `fiche/fiche.ts` les lit ; (b) `liaison-assureur` publie la date de dernière lecture aussi tant que la donnée reste fraîche. **Reste à prouver sur le poste 1** : `docker compose up`, suites de câblage et Kafka, rebase de la pile. Fiche : `stories/STORY-1325.md`.
 - 🖥 STORY-1324 — **code** : sinistres PR #45 (`MNV-1324`, tête `7fe5319`, base `MNV-1323`), non fusionnée, à intégrer par le poste 1 (après #44). Journal des consultations (AD-17) : toute lecture de dossier, résultat de recherche ouvert et refus tracés, santé en ligne distincte sans aucune valeur, pas de trace = pas de donnée, `AUD` seul, « mon historique », export, contrôle de chaîne. **Reste à prouver sur le poste 1** : `docker compose up`, suites de câblage et Kafka, index sur la pile, rebase de la pile. Fiche : `stories/STORY-1324.md`.
 
@@ -563,6 +564,7 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ B (24/12, STORY-1326) : `notification` envoie les courriers d'une réclamation** (accusé, réponse signée, avec preuve de remise) et pousse les termes dépassés au `RESP` puis au `DG` (J+60). `sinistres` ne fait que constater l'envoi ; `sinistres.reclamation.changed@1` sera publié avec son schéma quand B le prendra.
 - **→ D (24/12, STORY-1324) : le journal des consultations du module `expertises`** (AD-17 « par service » ; FR-158 « les accès
   d'un cabinet sont tracés comme ceux d'un agent ») : les lectures de missions et de dossiers par `EXPE`, `EXPI` et `MED` ne
   sont tracées nulle part. Patron prêt : `modules/sinistres/journal/` (sinistres #45), à ne pas importer d'un module à l'autre.

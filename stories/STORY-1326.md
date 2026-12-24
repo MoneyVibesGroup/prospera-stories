@@ -1,6 +1,6 @@
 # STORY-1326 : les réclamations des assurés
 
-Status: in-progress (poste 2). Fiche et contrat écrits le 2026-12-24, avant le premier commit de code.
+Status: code (poste 2). Fiche et contrat écrits le 2026-12-24, avant le premier commit de code (docs #1886) ; code rendu le 2026-12-24 : sinistres PR **#47** (`MNV-1326`, base `MNV-1325`), non fusionnée, à intégrer par le poste 1 après #46.
 
 **Complexité :** forte (un objet neuf à côté du dossier, des délais, des alertes et une donnée de santé possible dans le texte libre)
 
@@ -81,3 +81,30 @@ Sous `/api/v1/sinistres`, rôles lus du jeton, portée de STORY-1004 :
 ## Reste (hors 1326)
 
 Projet de réponse par l'IA (FR-157, EPIC-217), envoi des courriers (`notification`), paramètres modifiables par la compagnie, réclamations hors dossier, les réclamations sur la fiche de 1325, tout écran.
+
+---
+
+## Livraison (poste 2)
+
+**2026-12-24** : `prospera-sinistres-service` **#47** (`MNV-1326`, tête `f69c41a`, base `MNV-1325`, non fusionnée, empilée sur #46) :
+
+- `reclamations/` (neuf) : `reclamation.ts` (règles pures : dates, termes, preuves, masquage, plan d'action), `parametres.ts` et `reclamations-2026.1.json` (empreinte testée), dépôts mémoire et MongoDB, `reclamations.service.ts`, `echeances-des-reclamations.ts`, DTO et deux contrôleurs.
+- `echeances/` : port `SourceDeJalons` ; la tâche porte un `objetId` ; même file BullMQ, même balayage, même époque.
+- `journal/` : écrans `RECLAMATIONS`, `RECLAMATION`, `RECLAMATIONS_REGISTRE`, donnée `SANTE_RECLAMATION`.
+- Manifeste : cinq lectures neuves, source au commit `8412a4a0` (prospera-stories #1886), copie à l'octet.
+- En plus : cinq assertions inutiles laissées par la pile (1295, 1322) faisaient rougir eslint sur le dépôt ; corrigées ici.
+- **Prouvé sans Docker** : suite complète avec un `mongod` 7.0.14 local en jeu de répliques (hors dépôt, arrêté ensuite) : 2053 tests verts, 5 rouges, 1 ignoré, 100 suites vertes sur 104. Les suites `app.module.invariant` et `app-cablage.invariant` (prébuild Kafka absent sous win32) passent 5/5 avec une doublure **hors dépôt** ; `declaration-rapide.service`, rouge sous charge, passe 12/12 seule. E2e avec la même doublure : 51/51. `nest build`, `tsc`, eslint (tout le dépôt) et prettier propres. **28 règles mutées : 27 rouges à la première passe ; la survivante (un terme arrêté reposé au balayage) a reçu son test.**
+
+**Précisions après le code**
+- Le plan d'action porte sur toute l'organisation, sans personne nommée ; le registre et les alertes suivent la portée.
+- Un rôle sans portée d'écriture sur le dossier (`CPT`, `ADMIN`) reçoit `DOSSIER_INTROUVABLE`, comme partout.
+- Une réception antérieure à l'époque de l'échéancier est notée `NON_REJOUE` ; l'alerte reste dans la liste, calculée des termes.
+- Le registre rend au plus 500 lignes et dit le total ; le plan et le registre lisent toutes les réclamations de l'organisation (à paginer si le volume l'exige).
+
+**Reste à prouver sur le poste 1**
+- `docker compose up` du service (câblage Nest : `ReclamationsService`, `EcheancesDesReclamations`, `SourceDeJalons`) ; suites de câblage et Kafka sans doublure.
+- Un jalon réel sur Redis (terme échu, constat unique) ; `echeancier.redis.spec` sur la pile.
+- Les index de `sinistres_reclamations` créés au démarrage.
+- Rebase de la pile #34 → #39, #43 → #46, puis #47 (l'empreinte du manifeste change).
+
+**Demande au groupe B (`notification`)** : envoyer l'accusé et la réponse d'une réclamation avec preuve de remise, et pousser au `RESP` puis au `DG` les termes dépassés. `sinistres.reclamation.changed@1` sera publié avec son schéma quand B le prendra.
