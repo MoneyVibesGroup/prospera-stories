@@ -52941,6 +52941,9 @@
 
   bloc("bro", rendu191, { v: "servie", o: "brouillard", dec: {}, b: {}, focus: null, edit: null, mode: null, motif: null, mot: "", val: {}, msg: null, res: null, confirm: null }, geste191, apres191);
   bloc("agents", rendu192, { v: "servie", o: "mandats", coupe: null, revoque: {}, annule: {}, sel: {}, arb: {}, arbMsg: null, modes: {}, nouveaux: [], form: null, confirmRev: null, confirmMarche: null, remis: null, sansAutorite: false, dirigeant: null }, geste192, compte192);
+  /* la saisie se garde sans redessiner : un clic sur « Enregistrer » ne se perd pas */
+  $$('[data-d9="delegation"]').forEach(function (r) { r.addEventListener("input", function (ev) { if (ev.target.closest("[data-d9-montant]")) BLOCS.delegation.s.montant = ev.target.value; }); });
+  bloc("delegation", renduDel, { v: "fixe", qui: null, montant: "", err: null, confirme: null, res: null, perdu: false }, gesteDel);
 
   /* le brouillard de FE-171 change de comptabilité, le rôle change : on relit */
   document.addEventListener("click", function (ev) {
@@ -53017,6 +53020,7 @@
       if (/a été prévenu|est prévenu|\b[A-Z]{2,}_|undefined|NaN/.test(q0)) bad.push("délégation : texte faux ou code à l'écran");
       PLAF = P0; SUSP = S0; PARTI = R0; dessine("agents");
     }
+    $$("[data-d9]").forEach(function (r) { if (!BLOCS[r.dataset.d9] || !r.innerHTML) bad.push("écran non branché : " + r.dataset.d9); });
     /* l'autorité de délégation : le reste délégable affiché est le calcul du cumul */
     var au = A.autorite["Awa Diallo"]; if (au && au.plafond - A.delegue !== A.resteDelegable) bad.push("reste délégable faux");
     if (A.arbitrage.filter(function (x) { return x.proposition; }).length !== 1) bad.push("la file d'arbitrage n'a pas sa proposition de l'assistant");
