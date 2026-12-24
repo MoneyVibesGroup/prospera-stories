@@ -49,6 +49,13 @@
   Fable (consigne de l'utilisateur du 16/12), ses choix appliqués puis listés à l'utilisateur ; **D-L9D-4** prototype
   pris par D le 16/12 après la FE-189 de C (main `6102c83`), A et C prévenus.
 - **Sessions** : groupe D `65016d` ; A = f3, B = ef, C = 17.
+- **Pause levée par l'utilisateur le 21/12** ; ordre fixé, une story à la fois : **FE-191 → FE-176 → FE-177 → FE-173 →
+  FE-174 → FE-175 → STORY-1281 en dernier**.
+- **FE-191** (imputation et lettrage proposés dans le brouillard) ✅ **FAITE le 24/12** : front #132 (`dev` `fee0c5b`), comptabilité #69, #77, #80 (`2501492`), docs #1778 ; suites #147 (tests lents) et #148 (empreinte, après comptabilité #83). — 21/12 : comptabilité #69 (`MNV-191`, écarts 1 et
+  6 à la source : le 471 reçoit un compte proposé, rejet non refait, `enAttente` servi) ; front `fe-191` (cartes,
+  marques de la liste, lot, refus en phrases ; gate `e2e/gate/brouillard-propositions.spec.ts`) ; maquette réalignée
+  (PR de docs `fe-191-docs`). Avec elle, le correctif de FE-172 demandé par A (geste « Faire revenir » retiré des
+  écritures de flux). Fiche `frontend-stories/FE-191.md`, « Livraison en cours ». Reprise : `.reprise-groupe-D/etat-FE-191.md`.
 - **STORY-1279** (imputation proposée, voie IA n° 1) ✅ — livrée le 17/12 : comptabilité #63 (`dev` `9404242`),
   ia-service #8 (`dev` `d2d2021`), sans CI GitHub sur preuves locales (fiche, « Preuves »). Capacité ouverte par 1248
   (ia #14, `458feda`). Restent : N0 `rienAProposer` côté ia (PR relue par B) ; la preuve « langage » (vrai modèle) dans
@@ -95,6 +102,9 @@
   lignes dans « Prête à revenir », boutons longs à la ligne à 360). Passe : 31 verts, 3 échecs hors FE-172 (FE-116 et
   FE-118 `anneeExploitation` servie 4 au lieu de 3 par fiscal-service → A ; CORRECTIFS-1 pièce de test absente du
   poste). D-172-12 : le doublon d'un modèle n'est empêché qu'à l'écran (refus côté comptabilité à proposer au lot 10).
+  **21/12 (constat de A)** : « Faire revenir chaque mois » retiré des écritures de flux (écran et maquette, avec FE-191) ;
+  **refus serveur à prévoir au lot 10 avec D-172-12** : la création d'un modèle ne connaît pas l'écriture source
+  (`ecritureSource` facultatif à ajouter, puis refuser une source `FLUX` et un doublon).
   Partie « assistant » au lot 10. Suivante : FE-176 et FE-177. Fiche `frontend-stories/FE-172.md`, « Livraison ».
 - **22/12 : ordre réel de D, décision de l'utilisateur** : FE-191 → FE-173 → FE-174 → FE-175 → STORY-1281, puis FE-176 et FE-177 à la fusion de FE-168 (A avance FE-167 et FE-168 après FE-160).
 
@@ -1566,6 +1576,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Réponses aux demandes reçues
 
+- **← A (21/12, FE-159 / FE-172) : « Faire revenir chaque mois » offert sur une écriture d'origine FLUX — servie pour
+  l'écran** (front `fe-191`, commit `fix(FE-172)` à part ; maquette dans la PR de docs `fe-191-docs`) : l'écriture de
+  flux sort de la liste de l'onglet « Récurrentes », qui le dit ; `vientDUnFlux` (`features/automatisation/recurrentes/
+  presentation.ts`) est à employer par le geste du Brouillard de FE-159. Le refus serveur reste à faire (lot 10, avec
+  D-172-12).
+
 - **← A (22/12, #1713 / #1717, FE-168) : nom, logo et couleur du cabinet au jeton client : SERVIE ET FUSIONNÉE
   (24/12)** : `prospera-admin-panel-service` **#57** (`dev` `7acab75`), `GET /api/v1/espace-client/cabinet`. Forme et
   décisions dans « ⚠ Contrats » (entrée du 22/12). Prouvée sur la vraie pile, 5 tests sur 5.
@@ -2272,6 +2288,25 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+- **FUSIONNÉ (#77, `9ac42c7`) — ANNONCÉ (2026-12-22, FE-191, D-191-13 tranché par Fable : choix A, périmètre étroit)** — `prospera-comptabilite-service`,
+  `POST …/ecritures/{e}/validation` (et la validation en masse, STORY-1205, qui la reprend) : **deux refus neufs, 422**,
+  en phrase : `COMPTE_EN_ATTENTE` (`details` : `ligne`, `compte`) — une ligne sans tiers d'une écriture venue d'une machine
+  (import, règle, modèle, récurrente) est encore au 471 ; `PROPOSITION_A_DECIDER` (`details` : `ligne`) — un compte proposé
+  encore ouvert sur la ligne. Le 471 saisi par un humain, ou gardé par « Changer le compte » (`POST …/imputation` vers un
+  compte d'attente), se valide : la ligne porte alors **`attenteAssumee`** (`par`, `le`), quitte `enAttente` et ne reçoit
+  plus de proposition. **→ B** : relecture (validation, brouillard) ; aucun appelant à changer, la phrase du serveur est
+  montrée telle quelle par FE-171 et FE-191. **Mis à jour le 2026-12-22 après la relecture de B (accord)** : le champ
+  **`attenteAssumee` { `par`, `le` } se lit** sur chaque ligne de `EcritureDto` (`LigneDEcritureDto`, facultatif, additif) ;
+  `PUT …/ecritures/{e}` (corriger) le garde si la ligne garde son compte, l'efface sinon. Consommateur : le front de D
+  (FE-171 / FE-191, « Gardée au compte d’attente par Prénom Nom, le … »).
+  **Corrigé (relevé de B le 22/12)** : à la correction, la marque ne se reporte que si le nombre de lignes est inchangé,
+  sinon elle est perdue. Elle passait par rang de ligne, d'une ligne supprimée à une autre au même 471. PR comptabilité
+  **#77**, qui remplace #72.
+- **FUSIONNÉ (#69, `fa74a86`) — ANNONCÉ (2026-12-21, FE-191, avant la fusion de comptabilité #69)** — `prospera-comptabilite-service`,
+  `GET /api/v1/comptabilite/dossiers/{d}/exercices/{x}/imputations-proposees` : champ neuf **`enAttente`** (les lignes du
+  brouillard en attente : `ecritureId`, `numeroProvisoire`, `ligne`, `compteActuel`, `propositionId` ou null),
+  additif ; la forme du lettrage proposé ne change pas (promis à A pour #70). Le 471 peut recevoir un compte proposé ;
+  un rejet n'est pas refait. Consommateur : le front de D (FE-191).
 - **FUSIONNÉ le 24/12 (annoncé le 22/12, FE-173, `prospera-cabinet-service` #18, `dev` `800f1ba`) — le temps passé décrit dans l'OpenAPI** : les 15
   routes de `/api/v1/cabinet/temps` (et `PUT …/missions/{id}/budget-heures`) ont leurs réponses décrites (`src/modules/temps/
   dto/vues.dto.ts`) ; `GET /cabinet/temps/equipe` : chaque `membres[]` gagne `envoyeeLe`, `valideeLe` (ISO) et `valideePar`
