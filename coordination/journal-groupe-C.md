@@ -14,6 +14,7 @@
   sans paiement. `prospera-sinistres-service`, dossiers neufs du module `sinistres` (`recherche/`, `consultations/`,
   `fiche/`, `reclamations/`), branches `MNV-1322` → `MNV-1326` empilées sur `MNV-1295` (pile du lot 6). Aucune
   transition de la table touchée : pas de collision voulue avec 1311 → 1298. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1322 — **code** : sinistres PR #43 (`MNV-1322`, base `MNV-1295`), non fusionnée, à intégrer par le poste 1 (après #34 → #39). L'index `sinistres_recherche` écrit au seul point `inserer`/`remplacer` de la transaction du dépôt, la recherche unique `GET …/recherche` (sept critères, accents/casse/ponctuation, préfixe, mots cumulés, téléphone et pièce par index aveugle, portée du rôle, 3 caractères, « aucun résultat pour … »), la reconstruction idempotente. **Reste à prouver sur le poste 1** : `docker compose up`, suites de câblage et Kafka, banc MongoDB réel, rebase de la pile. Fiche : `stories/STORY-1322.md`.
 - **STORY-1263, correctif Q-PO-1263-7 — FUSIONNÉ le 23/12** : bilan-service #238 (`dev` `c98dddc`), `gate-1263` 31/31. Un
   suffixe fait de zéros est refusé au registre des bailleurs et n'est plus nommé dans « suffixes non déclarés ». Fiche :
   `stories/STORY-1263.md`.

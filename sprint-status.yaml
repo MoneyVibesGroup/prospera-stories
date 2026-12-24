@@ -884,7 +884,7 @@ reserved_ranges:
       Docker, sans toucher au paiement. Branche `MNV-1323` de prospera-sinistres-service, base `MNV-1322` (PR
       empilées, la première sur la pile #34 → #39 du lot 6). Fiche écrite juste avant le code.
   - range: "STORY-1322"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-213, FR-150, FR-151, AD-24) — l'index de recherche `sinistres_recherche` et la recherche unique : sept critères (nom, police, téléphone, immatriculation, numéro de sinistre, `DEC-`, `ARC-`), accents et casse ignorés, repli par préfixe, mots cumulés, téléphone à l'égalité par index aveugle, portée du rôle, 3 caractères au moins ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1322.md"
     reserved_on: "2026-12-24"
@@ -892,6 +892,10 @@ reserved_ranges:
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 7 : réservée le 2026-12-24 sur consigne de l'utilisateur, sans
       Docker, sans toucher au paiement. Branche `MNV-1322` de prospera-sinistres-service, base `MNV-1295` (PR
       empilées, la première sur la pile #34 → #39 du lot 6). Fiche écrite juste avant le code.
+      🖥 poste 2 : **code** le 2026-12-24 — sinistres PR #43 (`MNV-1322`, base `MNV-1295`, empilée sur #34 → #39), non fusionnée.
+      Index `sinistres_recherche` (écrit au seul point `inserer`/`remplacer` du dépôt), recherche unique `GET …/recherche`,
+      reconstruction idempotente `POST …/recherche/reconstruction` (ADMIN) ; aucun fait neuf, manifeste inchangé. Reste au
+      poste 1 : `docker compose up`, suites de câblage et Kafka, banc MongoDB réel, rebase de la pile. Suite : STORY-1323.
   - range: "STORY-1321"
     status: "ready-for-dev"
     owner: "Groupe B (3 pts) — l'alerte à l'ancienne adresse lors d'un changement d'e-mail : écrite dans la transaction, réessayée 72 h, échec visible du support seul ; prospera-auth-service"
