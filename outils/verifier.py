@@ -104,6 +104,12 @@ HORS_SEQUENCE = OrderedDict([
 
 
 # =============================================================== 1. TRACKER
+def rang_de_sprint(paire):
+    """Un sprint peut ne pas porter de numero (Rail E) : il passe apres les autres."""
+    n = paire[0]
+    return (n is None, n or 0)
+
+
 def controler_tracker():
     """sprint-status.yaml : la source de verite du planning."""
     try:
@@ -171,7 +177,7 @@ def controler_tracker():
 
     # T5 — somme != engagement. Silencieux par nature : S20 et S28 pris ainsi.
     ecarts = []
-    for n, s in sorted(par_sprint.items()):
+    for n, s in sorted(par_sprint.items(), key=rang_de_sprint):
         somme = sum(x.get('points') or 0 for x in s.get('stories') or [])
         cp = s.get('committed_points')
         if cp is not None and somme != cp:
@@ -185,7 +191,7 @@ def controler_tracker():
 
     # T6 — completed_points qui decroche des stories done (constate 4 fois sur le compteur).
     decroches = []
-    for n, s in sorted(par_sprint.items()):
+    for n, s in sorted(par_sprint.items(), key=rang_de_sprint):
         faits = sum(x.get('points') or 0 for x in s.get('stories') or [] if x.get('status') == 'done')
         cp = s.get('completed_points')
         if cp is not None and faits != cp:
