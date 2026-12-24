@@ -23,7 +23,8 @@ prévenu, et personne ne le sait.
 | Le défi du second facteur | Survit cinq minutes : une connexion commencée avant la bascule ouvre une session après elle. |
 | Changer son mot de passe | **N'annule pas** une demande de changement d'adresse en cours. Réinitialiser le mot de passe, si. |
 | Un journal garde-t-il l'ancienne adresse ? | **Oui : `outbox_events`**, la boîte d'envoi d'auth. Chaque `identity.user.registered` et `identity.user.updated` y reste, adresse en clair, **sans aucune limite de durée**. |
-| Les autres traces dans auth | `admin_audit_logs` ne tient que des identifiants. Un travail d'e-mail en échec reste dans Redis avec l'adresse (aucun `removeOnFail`). |
+| Les autres traces dans auth | `admin_audit_logs` ne tient que des identifiants. Un travail d'e-mail en échec reste dans Redis, sans limite, avec l'adresse (aucun `removeOnFail`). |
+| Un travail en échec garde-t-il un lien **encore valable** ? | **Oui.** Le travail s'arrête après un peu plus d'une minute, ou au premier refus définitif, et le lien y reste en clair : 7 jours pour l'invitation d'un client, 72 h pour celle d'un membre, 24 h pour la vérification d'adresse, 1 h pour le mot de passe oublié et le changement d'adresse. Une invitation ou un lien de mot de passe suffit à prendre le compte. Mongo n'en garde que l'empreinte. |
 | Hors d'auth | Notification garde l'adresse d'un envoi pris en charge : 13 mois par défaut au journal, sans limite dans `audit_envois` (la preuve d'envoi). |
 
 ## 3. Le contrat
@@ -80,6 +81,9 @@ Le compte dont l'adresse a changé n'est jamais destinataire, même s'il est op�
 7. **AC-7** — Un marketeur, un auditeur, un membre du cabinet et l'auteur du changement ne voient rien.
 8. **AC-8** — Après la bascule, un lien « mot de passe oublié » demandé avant rend 400, et un défi de second facteur ouvert avant est refusé.
 9. **AC-9** — Changer son mot de passe annule la demande de changement d'adresse en cours et le lien « mot de passe oublié » en cours.
+10. **AC-10** — Aucun travail d'e-mail fini ou définitivement en échec ne reste dans Redis, ni adresse ni lien, y compris le stock d'avant et les
+    travaux déjà en file au déploiement. Les cinq essais, `derniereRemise` (invitations) et les 72 heures de l'alerte marchent comme avant.
+    **À livrer avant le reste de la story** : une petite correction à part.
 
 ## 5. Décisions
 
@@ -96,16 +100,19 @@ Le compte dont l'adresse a changé n'est jamais destinataire, même s'il est op�
 - **D-1321-5 — l'e-mail aux opérateurs passe par la même table** (`type: ECHEC_AUX_OPERATEURS`, une ligne par opérateur, son `userId` et non son
   adresse), avec les mêmes essais. Son propre échec s'écrit en `error`, sans adresse, et n'en déclenche pas d'autre. Ce type ne se lit pas dans `derniereAlerte`.
 - **D-1321-6 — les liens de l'ancienne adresse meurent avec elle** (AC-8, AC-9), dans la transaction : même défaut, corrigé à la source.
+- **D-1321-8 — un travail en échec définitif est effacé aussitôt** (AC-10), pas gardé quelques jours : une durée laisserait un lien valable, et
+  BullMQ n'applique une durée qu'au passage du travail suivant. La règle se pose une fois, sur l'exécutant de la file, pas à chaque mise en
+  file ; au démarrage, il efface les travaux finis et en échec déjà là. Rien n'est perdu : aucun code ne relit un travail en échec, l'état des
+  remises vit dans Mongo, l'alerte se reprend depuis `alertes_compte`, et le `warn` garde le nom, l'identifiant et la cause.
 - **D-1321-7 — pas de SMS de secours** : décision après un mois d'échecs comptés (**[U]**, dépense).
 
 ## 6. Au déploiement
 
 Ordre : le modèle de D, puis auth, puis la console. Sans le modèle, l'e-mail aux opérateurs échoue et se réessaie ; la fiche dit déjà l'échec.
-Le premier passage du relais nettoie les anciennes adresses déjà présentes dans la boîte d'envoi. Les travaux `send-email-change-alert`
-en échec dans Redis sont à purger une fois.
+Le premier passage du relais nettoie les anciennes adresses déjà présentes dans la boîte d'envoi. Le stock de travaux en échec
+s'efface au démarrage (AC-10), sans geste à la main.
 
 ## 7. Points ouverts
 
 - **Q-1321-1 (juriste, point 36)** — garder 30 jours l'ancienne adresse se justifie-t-il au regard de la loi 2019-014, et faut-il le dire dans la politique de confidentialité ?
 - **Q-1321-2 (PO, juriste)** — la règle des 30 jours ne vaut que dans auth : notification garde l'adresse de l'alerte prise en charge, 13 mois au journal et sans limite dans la preuve d'envoi (§ 2).
-- **Hors de cette story** — tout travail d'e-mail en échec reste sans limite dans Redis, avec l'adresse et parfois un lien (expiré) : à corriger pour toute la file.
