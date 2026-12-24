@@ -636,7 +636,7 @@ reserved_ranges:
     reserved_on: "2026-12-24"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 9, codée le 2026-12-24 sans Docker : prospera-sinistres-service PR #49
-      (`MNV-1346`, tête `4876a66`, base `MNV-1345`), non fusionnée. Quatorze tests dont cinq non disponibles (paiement
+      (`MNV-1346`, tête `9350b58`, base `MNV-1345`), non fusionnée. Quatorze tests dont cinq non disponibles (paiement
       intact), constats jamais supprimés, export de la piste d'audit ; 46 mutations rouges. À intégrer par le poste 1 après #48.
   - range: "STORY-1345"
     status: "code"

@@ -87,7 +87,7 @@ Routes sous `/api/v1/sinistres/controle`. `roleExerce` obligatoire (requête ou 
 
 ## Livraison (poste 2)
 
-**Statut : `code`** (2026-12-24). Sinistres PR #49 (`MNV-1346`, tête `4876a66`, base `MNV-1345`), non fusionnée.
+**Statut : `code`** (2026-12-24). Sinistres PR #49 (`MNV-1346`, tête `9350b58`, base `MNV-1345`), non fusionnée.
 
 **Ce qui est livré** (`src/modules/sinistres/controle/`) : quatorze tests, dont neuf exécutés et cinq
 `NON_DISPONIBLE` (`SEP-02`, concentration d'émission, coordonnées modifiées, doublon de règlement, veille avant
