@@ -199,6 +199,56 @@ passe par son service (`BrouillardService.imputer`), jamais par une écriture di
   dossier**, la proposition **cite** sa source, et la **validation est humaine**. D'ici là, `comptabilite/imputation@1`
   reste une règle N0 : un libellé hors lexique n'atteint jamais le modèle (constaté par la preuve réelle du 17/12 ; le
   modèle de langage n'y est prouvé que par `essai/redaction@1`).
+- **D-1279-17** — *#80, fusionnée.* **Une TVA annoncée sans sa ligne dans l'écriture est une réserve.** Accepter
+  n'écrit que le compte (AC-9, D-1279-4) : une proposition qui annonce une TVA `RECUPERABLE` ou `FACTUREE` sur une
+  écriture sans ligne de cette TVA (racine 445 ou 443) laisserait croire que la TVA est passée. Elle porte la réserve
+  `TVA_ABSENTE_DE_L_ECRITURE` (`code`, `message` ; ni `regle` ni `valeurDeLaRegle`, désormais facultatifs) et `prete =
+  false`, quelle que soit sa source (règle, mémoire, IA). L'acceptation en lot la refuse côté serveur
+  (`PROPOSITION_NON_PRETE`) sans arrêter le lot ; l'acceptation une par une reste possible et n'écrit toujours que le
+  compte. La réserve se calcule à chaque lecture et au moment du geste, sur l'écriture telle qu'elle est : elle n'est
+  pas gardée, vaut pour les propositions déjà faites, et tombe quand la ligne de TVA est ajoutée. Elle ne se sert plus
+  une fois la proposition décidée, échue ou caduque. Toute subdivision de 445 convient : le choix entre 4452 et 4454
+  n'est pas jugé ici (question réservée à un expert). Référentiel sans racine de TVA déclarée (CIMA, SFD-BCEAO) : le
+  compte de TVA annoncé par la proposition fait foi ; sans lui, à relire. Exemple d'origine : « Loyer dépôt », 150 000
+  FCFA, 6222 et 401100.
+- **D-1279-18** — *#82, pas encore fusionnée.* **La décision garde les réserves présentes au moment du geste.**
+  `decision.reservesAuGeste` : les codes des réserves de la proposition, calculés par le serveur sur l'écriture relue,
+  avant que le geste ne la change ; jamais reçus du client (un corps qui les porte est refusé, 400). Vaut pour
+  accepter, modifier et rejeter, seul ou en lot, et pour le lettrage proposé (`ECART_A_SOLDER`, `LETTRAGE_PARTIEL`).
+  Pour une proposition modifiée, ce sont les réserves de la valeur proposée, celles que la personne avait sous les
+  yeux. Liste vide : aucune réserve ; champ absent : non connu (décision antérieure). Pas de migration. Servi à la
+  lecture après la décision. Le fait `ia.proposition.decidee@1` et la piste d'audit ne changent pas : la piste cite la
+  proposition, qui porte la décision.
+  **Une proposition décidée ne disparaît pas**, compte ou lettrage : ni TTL, ni purge, ni suppression ; tout
+  remplacement (`REMPLACEE`) et toute décision ne touchent qu'une proposition encore `PROPOSEE`. Corriger, abandonner
+  ou contrepasser l'écriture, délettrer, rouvrir l'exercice : la proposition et sa décision restent. Seule exception,
+  l'effacement C13 de fin d'essai, qui efface aussi la piste. Cette garde est tenue par les services, pas par le
+  schéma (la collection n'est pas en ajout seul). Limites connues, sans code : cette garde n'est pas dans le schéma ;
+  la lecture des propositions est bornée à 500 et n'a pas de route par identifiant.
+- **D-1279-19** — *#83, pas encore fusionnée.* **La décision et son geste s'écrivent dans une seule transaction.**
+  Accepter ou modifier une proposition de compte, accepter un rapprochement : la prise de la proposition (seulement si
+  elle est encore `PROPOSEE`), le geste de B (imputer, lettrer), sa piste, la décision et le fait à l'outbox sont
+  validés ensemble, ou rien ne l'est. Ce qui lit le réseau ou crée le verrou du compte de tiers se fait avant ;
+  caducité et réserves se rejugent dans la transaction ; les identifiants et le fait sont fixés avant, une reprise
+  n'en crée pas d'autres. Deux gestes simultanés : un gagne, l'autre reçoit 409 `PROPOSITION_DEJA_DECIDEE`. Un code de
+  lettrage en double rejoue le tout, trois tentatives.
+  **Une ligne qui a changé n'est jamais imputée à la place d'une autre** : la ligne est relue dans la transaction ;
+  différente, 409 `LIGNE_CHANGEE` (details.ligne, première ligne = 1), rien n'est écrit ; la réimputation en masse
+  envoie l'empreinte de la ligne lue par le lot : changée depuis, l'écriture est REFUSEE et le lot continue. Chaque
+  ligne d'une écriture au brouillard sert son `empreinte`, une valeur opaque (compte, libellé, montants, tiers,
+  échéance, référence, 471 gardé par « Changer le compte ») ; le client la renvoie telle quelle à l'imputation,
+  facultative, pour couvrir aussi le temps entre l'affichage et le clic ; périmée, elle est refusée avant
+  `LIGNE_INCONNUE` et `LIGNE_DE_TIERS`, qui parleraient d'une autre ligne. Elle n'est pas celle qui juge une
+  proposition, gardée en base et inchangée.
+- **D-1279-20** — *#83, pas encore fusionnée.* **Une proposition garde le tiers sur lequel elle s'appuie.**
+  L'identifiant du tiers de l'écriture (sa première ligne de tiers), quelle que soit la source : règle, mémoire, IA.
+  Un autre tiers, un tiers ajouté ou retiré : la proposition est caduque, comme si la ligne avait changé ; elle ne se
+  décide plus, se refait pour le nouveau tiers (autre clé d'idempotence, sans l'identifiant du tiers) et ne bloque
+  plus la validation. Un rejet ne vaut que pour le même tiers. `null` : pas de tiers alors, jugé ; champ absent
+  (proposition d'avant) : non connu, non jugé. Acceptable parce que rien n'est en service ; à revoir si une instance
+  ouvre avant cette livraison. Pas de migration.
+  **Voulu** : une ligne encore au 471 d'une écriture venue d'une machine reste refusée par `COMPTE_EN_ATTENTE`, même
+  si sa proposition est caduque. Rien ne se valide sans compte choisi.
 
 ## Contrat (annoncé avant le code)
 
