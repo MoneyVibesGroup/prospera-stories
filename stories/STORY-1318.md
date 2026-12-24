@@ -165,20 +165,25 @@ Vérifiez les chiffres avant d'envoyer. » L'envoi garde ces trois valeurs
 (`envoi.arrete`, `null` sur les envois d'avant). `GET /mois` continue de recalculer : après un envoi, seul le PDF figé
 dit ce que le dirigeant a reçu.
 
-## 7. Envoi refusé sans compte client
+## 7. Envoi refusé sans dirigeant actif
 
 Ordre de `POST …/envoi` : canal → mois clos → envoi déjà fait pour cette clôture (rendu tel quel, comme aujourd'hui) →
 **comptes clients** → noms → figement.
 
-- aucun compte actif : **422 `REPORTING_SANS_DESTINATAIRE`**, « Aucune personne de cette entreprise n'a encore activé son
-  accès : invitez-la, puis envoyez. » ;
+- `dirigeantsActifs` = 0, même s'il y a des salariés actifs : **422 `REPORTING_SANS_DIRIGEANT`**, « Aucun dirigeant de cette
+  entreprise n'a encore activé son accès : invitez-le, puis envoyez. » ;
 - auth muet ou hors contrat : **503 `DESTINATAIRES_INDISPONIBLES`**, « Réessayez dans un instant. » Jamais un envoi.
 
 Aucune voie existante ne convient : `interne/acces-client/destinataires` est réservée à notification, et
 `GET organizations/me/acces-client` au `TENANT_ADMIN` (un rôle composé peut porter `periode:cloturer` sans l'être).
-**Demande à auth** : `GET /organizations/me/acces-client/actifs?dossierId=` → `200 {"actifs": 2}` ; tout membre du cabinet
-(jeton client refusé, 403) ; l'organisation est celle du jeton ; « actif » = la règle de `DestinatairesDuDossierService`
-(accès `INVITE` et compte `ACTIVE`) ; ni nom, ni adresse ; dossier inconnu → `0`.
+
+**Demande à auth** : `GET /organizations/me/acces-client/actifs?dossierId=` → `200 {"actifs": 3, "dirigeantsActifs": 1}`.
+- **Qui lit** : tout membre du cabinet, sans rôle ni droit exigé, pour que quiconque peut envoyer puisse le lire. Un jeton
+  client (audience `espace-client`) est refusé ; un test le prouve.
+- L'organisation est celle du jeton ; ni nom, ni adresse ; dossier inconnu → deux zéros.
+- **Une seule fonction** pour les deux routes, celle de `interne/acces-client/destinataires`
+  (`DestinatairesDuDossierService`) : accès `INVITE`, compte `ACTIVE` ; `dirigeantsActifs` = ceux de rôle
+  `CLIENT_DIRIGEANT`. Son plafond (50, par date d'invitation) ne doit jamais écarter le dirigeant.
 
 ## 8. Les mots du PDF (liste unique)
 
@@ -303,7 +308,8 @@ gardent leurs identifiants internes (arbitrage 35).
 
 ## 12. Refus ajoutés
 
-`REPORTING_SANS_DESTINATAIRE` 422 · `DESTINATAIRES_INDISPONIBLES` 503 · `REPORTING_NOM_INDISPONIBLE` 503. Le fait
+`REPORTING_SANS_DIRIGEANT` 422 · `DESTINATAIRES_INDISPONIBLES` 503 · `REPORTING_NOM_INDISPONIBLE` 503. Route
+interne (§ 16) : `JETON_DE_SERVICE_INVALIDE` 401, `IDENTIFIANT_INVALIDE` 400, `REPORTING_ENVOI_INTROUVABLE` 404. Le fait
 `comptabilite.reporting.envoye@1` ne change pas. Aucun droit neuf.
 
 ## 13. Critères d'acceptation
@@ -312,7 +318,9 @@ gardent leurs identifiants internes (arbitrage 35).
 - AC-2 : avec une TVA due au mois suivant, elle est dans le PDF ; source muette, partielle ou vide → jamais « aucune » ni « rien à payer ».
 - AC-3 : les champs du § 3, avec un test de chaque égalité (lignes = total ; répartition = disponible).
 - AC-4 : l'aperçu n'écrit rien.
-- AC-5 : envoi refusé sans compte actif ou sans réponse d'auth, sans rien figer.
+- AC-5 : envoi refusé sans dirigeant actif (même avec des salariés actifs) ou sans réponse d'auth, sans rien figer.
+- AC-7 : la remise (§ 15) : doublon sans effet, fait plus ancien ignoré, autre cabinet ignoré et journalisé ; sans fait, « Remise inconnue ».
+- AC-8 : la route interne (§ 16) ne rend que le PDF figé de l'envoi demandé, au seul secret de notification.
 - AC-6 : une marge, un disponible ou des ventes négatifs gardent leur signe ; aucun sous-titre vide.
 
 ## 14. Arbitrages du PO (24/12 ; `coordination/arbitrages-po-groupe-B-2026-12-23.md`, points 31 à 35)
@@ -327,3 +335,47 @@ gardent leurs identifiants internes (arbitrage 35).
 
 Non repris de la maquette, non demandés : montants des cotisations et de la TVA dans « Ce qui vous attend », encart « À
 savoir avant d'envoyer », état du rapprochement bancaire.
+
+## 15. La remise, dans l'historique des envois
+
+Comptabilité consomme **`notification.reporting.remise@1`** (contrat écrit par D) : `{eventId, schemaVersion, occurredAt,
+organisationId, dossierId, envoiId, etat, destinataires, confies, echecs}`.
+
+- Idempotent sur `eventId`. Par envoi, on garde le fait **le plus récent par `occurredAt`** ; un plus ancien arrivé après
+  est ignoré. Un `envoiId` inconnu, ou dont le cabinet ou le dossier ne correspondent pas, est **ignoré et journalisé**.
+- La remise se garde à côté de l'envoi : le PDF, l'empreinte et le reste de l'envoi figé ne changent pas.
+- `GET …/reporting/envois` et `envoi` de `GET …/mois/{periode}` gagnent `remise` :
+  `{etat, constateLe, destinataires, confies, echecs}` (`constateLe` = `occurredAt`), ou **`null`**.
+
+| `remise.etat` | Ce que l'écran dit |
+|---|---|
+| `null` | « Remise inconnue » |
+| `CONFIE_AU_SERVEUR` | « Confié au serveur de messagerie » |
+| `PARTIEL` | « Confié au serveur pour {confies} sur {destinataires} » |
+| `ECHEC` | « L'e-mail n'est pas parti » |
+| `SANS_DIRIGEANT` | « Aucun dirigeant à qui l'envoyer » |
+| `TROP_TARD` | « Non parti par e-mail : demande traitée trop tard » |
+| `DOCUMENT_ILLISIBLE` | « Aucun e-mail parti : le document n'a pas pu être lu » (notification prévient par une cloche le membre qui a envoyé) |
+
+**Jamais « envoyé » sur la seule foi de la demande d'envoi**, ni sans fait. « Confié au serveur » ne veut dire **ni remis
+ni lu** : aucune phrase ne le laisse entendre.
+
+## 16. Le PDF figé, lu par notification
+
+La maquette validée prévoit l'envoi « par e-mail, en pièce jointe ». Notification n'a pas de jeton de membre.
+
+`GET /api/v1/interne/reporting/envois/{envoiId}/pdf?organisationId=&dossierId=`
+
+- **Secret propre à notification**, valable pour cette seule route : `REPORTING_JETON_NOTIFICATION`, en `Authorization:
+  Bearer`, 32 caractères au moins, comparé par empreinte en temps constant ; absent ou trop court : la route est fermée
+  (patron de `JetonNotificationGuard` d'auth). Aucun jeton d'utilisateur ne passe.
+- `200`, `Content-Type: application/pdf`, `Content-Length`, `X-Empreinte-Sha256`, `Cache-Control: private, no-store` ;
+  le corps = **les octets figés de cet envoi**, sans recalcul, et aucun autre PDF.
+- `404 REPORTING_ENVOI_INTROUVABLE` si l'envoi est inconnu, ou n'est pas de ce cabinet **et** de ce dossier.
+- La route n'est pas exposée hors du réseau des services (à vérifier à la passerelle au code).
+- **Taille : 5 Mo (5 × 1 024 × 1 024 octets) au plus**, la borne d'une pièce jointe de notification (10 Mo pour le message
+  entier). Un PDF en texte reste très en dessous ; un test tient la borne au mot et aux échéances les plus longs.
+- Le fait `comptabilite.reporting.envoye@1` porte déjà `envoiId` et `document {sha256, octets}` (vérifié dans le schéma) :
+  notification contrôle l'empreinte et la taille reçues. **Aucun changement du fait.**
+
+**Lot suivant** : le dirigeant ouvre ce PDF dans son espace client (route chez B, page chez A).

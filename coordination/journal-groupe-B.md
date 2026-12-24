@@ -493,8 +493,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
   - Le premier titre : « À retenir ce mois-ci » au lieu de « Les trois choses à retenir ».
 - **Lot suivant (B) : story « prévision complète » du reporting** (salaires, cotisations, impôts, emprunts, sur des montants sûrs) — à écrire et à numéroter au plan du lot (arbitrage 33).
 
-- **→ auth-service (2026-12-24, STORY-1318) : combien de comptes clients actifs sur un dossier.** — ouverte ; B peut la coder avec 1318.
-  - `GET /api/v1/organizations/me/acces-client/actifs?dossierId=` → `200 {"actifs": 2}` ; tout membre du cabinet (jeton client : 403) ; organisation du jeton ; « actif » = accès `INVITE` et compte `ACTIVE` (règle de `DestinatairesDuDossierService`) ; ni nom ni adresse ; dossier inconnu → `0`.
+- **→ auth-service (2026-12-24, STORY-1318) : combien de comptes clients et de dirigeants actifs sur un dossier.** — ouverte ; B peut la coder avec 1318.
+  - `GET /api/v1/organizations/me/acces-client/actifs?dossierId=` → `200 {"actifs": 3, "dirigeantsActifs": 1}` ; tout membre du cabinet (jeton client refusé) ; même fonction que `interne/acces-client/destinataires` (accès `INVITE`, compte `ACTIVE`, dirigeant = `CLIENT_DIRIGEANT`), son plafond de 50 n'écartant jamais le dirigeant ; ni nom ni adresse ; dossier inconnu → zéros.
+- **→ D (2026-12-24, STORY-1318) : le PDF figé du reporting, pour la pièce jointe, et la remise.** — ouverte.
+  - `GET /api/v1/interne/reporting/envois/{envoiId}/pdf?organisationId=&dossierId=` chez comptabilité, secret `REPORTING_JETON_NOTIFICATION` (32 caractères au moins), 5 Mo au plus, `X-Empreinte-Sha256` (§ 16) ; la variable est à poser au compose de la racine pour les deux services.
+  - Comptabilité consomme `notification.reporting.remise@1`, état `DOCUMENT_ILLISIBLE` compris (§ 15). `comptabilite.reporting.envoye@1` porte déjà `envoiId` et `document {sha256, octets}` : inchangé.
+- **→ A (2026-12-24, STORY-1318) : le refus sans compte s'appelle `REPORTING_SANS_DIRIGEANT`** (il porte sur le dirigeant actif) ; chaque envoi porte `remise` ou `null` = « Remise inconnue », jamais « envoyé » (§ 15). — information.
+- **Lot suivant (B et A) : le dirigeant ouvre le PDF du reporting dans son espace client** (route chez B, page chez A) — à numéroter au plan du lot.
 
 - **→ D (2026-12-23, STORY-1317, document-service) : la lecture d'une pièce pendant que le modèle se charge.** — ouverte ; à prendre avec la copie de `contrats-ia-v19`.
   - `PHRASE_PAR_MOTIF` : ajouter `MODELE_EN_CHARGEMENT` (proposition : « L'assistant se prépare : la pièce reste à saisir, vous pouvez réessayer dans quelques minutes. »). Sans elle, l'écran montre `PHRASE_PAR_DEFAUT` : rien ne casse, mais personne ne sait qu'il suffit d'attendre.
@@ -1133,7 +1138,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## ⚠ Contrats
 
-- **2026-12-24 (demandes de A, FE-165) : STORY-1318, le reporting mensuel corrigé — `prospera-comptabilite-service`, annoncé avant le code.** Contrat complet et exemple JSON : `stories/STORY-1318.md`. Ajouts seuls au JSON de `GET …/reporting/mois/{periode}` : `entete`, `arrete`, `charges`, `chiffres.*.charges`, `serieChiffreAffaires`, `echeancier`, `tresorerie.repartition`, `tresorerie.a30JoursSansRetards`, `obligations.{fiscal,social,complet,sansDate}` (états `DISPONIBLE`, `NON_ETABLI`, `INCONNU`, `INDISPONIBLE`). Route neuve `…/mois/{periode}/apercu`. Refus neufs à l'envoi : 422 `REPORTING_SANS_DESTINATAIRE`, 503 `DESTINATAIRES_INDISPONIBLES`, 503 `REPORTING_NOM_INDISPONIBLE`.
+- **2026-12-24 (demandes de A, FE-165) : STORY-1318, le reporting mensuel corrigé — `prospera-comptabilite-service`, annoncé avant le code.** Contrat complet et exemple JSON : `stories/STORY-1318.md`. Ajouts seuls au JSON de `GET …/reporting/mois/{periode}` : `entete`, `arrete`, `charges`, `chiffres.*.charges`, `serieChiffreAffaires`, `echeancier`, `tresorerie.repartition`, `tresorerie.a30JoursSansRetards`, `obligations.{fiscal,social,complet,sansDate}` (états `DISPONIBLE`, `NON_ETABLI`, `INCONNU`, `INDISPONIBLE`). Route neuve `…/mois/{periode}/apercu`. Refus neufs à l'envoi : 422 `REPORTING_SANS_DIRIGEANT`, 503 `DESTINATAIRES_INDISPONIBLES`, 503 `REPORTING_NOM_INDISPONIBLE`. Complété le 24/12 : `envois[].remise` (consommation de `notification.reporting.remise@1`, § 15) et la route interne du PDF figé pour notification (§ 16).
   → A : l'envoi recalcule tout et fige les chiffres du moment de l'envoi, pas ceux de la clôture (§ 6) ; pas de « chiffres du mois précédent » (relire le mois d'avant). → C : notre sortie ne changera pas quand ta lecture unique remplacera le calendrier (§ 4).
 
 - **2026-12-23 (demande de A, FE-143 ; arbitrage du PO, point 25) : `prospera-dossier-service`, la lecture des dossiers par l'archiviste — annoncé avant le code.** Ajouts seuls : `GET /dossiers` et `GET /dossiers/{id}` ne changent pas, et la fiche complète répond toujours 404 à un archiviste non contributeur.
