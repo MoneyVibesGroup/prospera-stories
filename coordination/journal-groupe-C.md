@@ -1142,6 +1142,13 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-24, STORY-1086, 1105 et 1109, correctif demandé par FE-142 — `bilan-service` (module `financement`), annoncé AVANT le code** (après celui de FE-155).
+  **Ajouté** : `raisonsPeremption` sur chaque génération du dossier pour la banque (code, étape, ce qui a changé ; vide sur une version d'avant ce correctif) ;
+  `banques[].etatDossier` et `banques[].versionFigee` sur la demande ; `details.textes` sur `409 BLOCS_A_COMPLETER`.
+  **Refus neuf** : figer un dossier dont un texte contient encore « [à préciser : …] » → `409 TEXTE_A_PRECISER`.
+  **Changement de comportement** : un tel texte saisi laisse son bloc `A_COMPLETER` ; l'anniversaire de l'entreprise ne périme plus une version.
+  **Manifeste inchangé**, aucune migration. **→ FE-142 (portée par C)**. Fiches : D-1086-26 → 28, D-1105-27, D-1109-29.
+
 - **2026-12-23, STORY-1086, 1104, 1105, 1107, 1108 et 1241, correctif demandé par FE-155 — `bilan-service` (module `financement`), annoncé AVANT le code** (après celui de FE-153).
   **Cibles de document neuves** : `COMPLEMENT` (`cibleId` = le complément) et `ACCUSE_DEPOT` (`cibleId` = la banque, plusieurs fichiers, en `BROUILLON`, `PRET`, `REMIS`).
   **Écritures neuves** (`valider`) : `PUT …/suivi/{banqueId}/remise` et `PUT …/suivi/{banqueId}/reponse`, un pas « corrigé » gardant l'ancienne et la nouvelle valeur ;

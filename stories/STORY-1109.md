@@ -306,6 +306,15 @@ range, lit, retire et convertit un DOCX ou un XLSX en PDF pour l'aperçu, mais *
   - STORY-1085 remplacera la liste des pièces jointes (D-1109-24).
   - STORY-1086 figera les versions courantes (D-1109-11).
 
+## Correctif du 2026-12-24 (trouvé en codant FE-142) — un texte à trous n'est pas complet
+
+Codé dans `prospera-bilan-service`, branche `c-financement-fe142` (contrat annoncé dans « ⚠ Contrats » du journal de C).
+
+- **D-1109-29** (amende D-1109-20) — Un texte saisi qui contient encore « [à préciser : …] » est gardé, mais son bloc reste `A_COMPLETER`
+  et compte dans `aCompleter`. Avant, tout texte saisi rendait le bloc complet : le document se validait et la phrase à trous partait
+  à la banque. La validation refuse `409 BLOCS_A_COMPLETER` comme avant et dit en plus `details.textes` (le texte, le bloc, la ligne). Un
+  bloc déjà rangé `COMPLETE` avec un trou est rendu `A_COMPLETER`, sans réécriture en base.
+
 ## Hors périmètre
 
 - Une aide à la rédaction par IA (option à décider par l'utilisateur, PRD assistant IA FR-IA07 et FR-IA09).

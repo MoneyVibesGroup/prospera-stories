@@ -242,6 +242,13 @@ Codé dans `prospera-bilan-service`, branche `c-financement-fe155` (contrat anno
 - **D-1105-26** — `banques[].etatSuivi` sur la demande (liste, lecture, toute réponse `DossierFinancementDto`) : l'état du suivi de 1107,
   `A_REMETTRE` tant que rien n'est remis. Les versions ne le portent pas.
 
+## Correctif du 2026-12-24 (trouvé en codant FE-142) — l'état du dossier de chaque banque avec la demande
+
+Codé dans `prospera-bilan-service`, branche `c-financement-fe142` (contrat annoncé dans « ⚠ Contrats » du journal de C).
+
+- **D-1105-27** — `banques[].etatDossier` (`A_GENERER`, `GENERE`, `FIGE`) et `banques[].versionFigee` (la dernière, ou `null`) sur la demande,
+  lus en base sans calcul : la péremption reste dite par la route du dossier de la banque. Les versions ne les portent pas.
+
 ## Hors périmètre
 
 - Les exigences de chaque banque et leur calcul (STORY-1085, AP-50).
