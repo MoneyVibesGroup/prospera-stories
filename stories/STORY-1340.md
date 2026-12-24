@@ -1,6 +1,6 @@
 # STORY-1340 : l'export pour la comptabilité des provisions et des cessions
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-24 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-24 **avant le code** ; code rendu le 2026-12-24 : assurance PR **#31** (`MNV-1340`, tête `95039e4`, base `MNV-1339`), non fusionnée, à intégrer par le poste 1 après #28, #29 et #30.
 
 **Complexité :** forte (des mouvements proposés depuis les mouvements de provision et de cession ; une idempotence par clé d'origine tenue par un index unique ; débits = crédits ; une table de comptes de la compagnie)
 
@@ -54,3 +54,15 @@ La comptabilité de la compagnie reste hors de Prospera. Elle a besoin que Prosp
 **Refus :** `DROIT_INSUFFISANT_EXPORT_COMPTABLE` 403, `EXPORT_PERIODE_INVALIDE` 400, `TABLE_DES_COMPTES_INVALIDE` 400, `EXPORT_INCONNU` 404, `EXPORT_SANS_MOUVEMENT` 409, `EXPORT_TROP_LARGE` 409, `EXPORT_DESEQUILIBRE` 409, `ECRITURE_CONCURRENTE_EXPORT` 409.
 **Collections :** `assurance_compta_exports` (unique `(organisationId, numero)`), `assurance_compta_export_lignes` (unique `(organisationId, cleOrigine, sens)`), `assurance_compta_tables` (ajout seul, unique `(organisationId, version)`).
 **Aucun fait neuf**, rien de `paiement`.
+
+---
+
+## Livraison (poste 2)
+
+**Préalable (dette de 1339) :** suite complète rejouée sur `origin/MNV-1339` (`2d79ed6`) avant tout code, module Kafka natif doublé hors dépôt : 135 suites, 132 vertes ; 2510 tests verts, 55 rouges, dans les trois seules suites CRLF connues (`provisions.service.spec` pour un test d'empreintes de schémas, `referentiel-assets-coherence`, `bundled-artifact-source`). Rien à corriger de 1339. Sans la doublure, quatre suites d'invariants ne se chargent pas (pas de binaire Kafka win32).
+
+**Prouvé (sans Docker) :** `tsc --noEmit` et `npm run build` verts ; ESLint sur les fichiers touchés (hors `␍`) ; deux suites unitaires neuves dans `export-comptable/` (26 tests) ; e2e neuf `assurance-export-comptable` 11/11 et les sept suites e2e d'assurance 198/198 ; suite complète : 137 suites, 134 vertes, 2544 tests verts, 55 rouges dans les trois mêmes suites CRLF (un premier passage avait rougi `devise-absente` par la devise en dur de mes deux specs : lue des règles depuis). **Dix-sept mutations rougies** : niveau cédé au lieu de la variation, « sans traité » cédé à zéro, brut nul sans reprise, `avant` ignoré, reprise lue comme dotation, dossier illisible non signalé, clés déjà exportées reprises, crédit déséquilibré, contrôle sur le seul total, `DT` produit, période à venir, export tronqué, fin de période à minuit, table de la compagnie ignorée, table identique reversionnée, même compte au débit et au crédit, formule non neutralisée.
+
+**Décisions** : D-1340-1 → 8 (ci-dessus) ; en plus, **D-1340-9** : le fichier CSV n'a aucune ligne de total (il s'importe en comptabilité ; les totaux sont dans la réponse JSON) ; au-delà de 20 000 mouvements de provision ou de cession, la période est refusée ; deux index de lecture ajoutés (`mouvements_par_periode`, `cessions_par_periode`). Q-PO-1340-1 → 3 : défauts appliqués. Aucun fait neuf, aucun schéma copié, aucun manifeste changé, rien de `paiement`.
+
+**Reste au poste 1** : `docker compose up` ; e2e sur vrai MongoDB (transaction export + lignes, index uniques `un_numero_par_export`, `une_fois_par_cle_d_origine`, `une_ligne_par_rang`, `une_version_par_table`, `distinct` des clés exportées, temps d'un export au volume de H-201, moins de 2 minutes) ; rebase de la pile sur #28, #29 et #30. **À la mise en service** : la compagnie saisit son plan (`POST table`). **Demandes** : aucune.
