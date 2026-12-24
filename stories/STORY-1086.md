@@ -260,6 +260,12 @@ Codé dans `prospera-bilan-service`, branche `c-financement-fe142` (contrat anno
 - **D-1086-28** — Figer refuse `409 TEXTE_A_PRECISER` si un texte imprimé dans le dossier de la banque contient encore « [à préciser : …] » ;
   `details.textes` dit lequel, dans quel bloc et sur quelle ligne. Un Word déposé par le cabinet n'est pas relu : le dossier le cite
   sans l'imprimer.
+  La même règle vaut pour **viser** et pour **remettre** une version figée avant elle. On le sait sans deviner : à jour, une version imprime
+  les textes d'aujourd'hui, que son empreinte couvre ; périmée, le visa et la remise étaient déjà refusés. La version n'est pas modifiée et
+  reste lisible, même déjà remise (elle ne se vise alors plus). Le remède : corriger le texte dans la demande en brouillon, régénérer, figer.
+- **D-1086-29** — Un bloc resté vide s'imprime « [À compléter : …] ». Cela arrive quand le profil a changé : le plan d'affaires commencé pour
+  une jeune société reste imprimé une fois la société établie, où la banque ne l'exige plus (et l'inverse pour la note). Figer, viser et
+  remettre refusent alors `409 BLOCS_A_COMPLETER` ; `details.documents` dit quel document, quelle section et quel bloc.
 
 ## Hors périmètre
 
