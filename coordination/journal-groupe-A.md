@@ -15,6 +15,9 @@
   rapprochement est fait, sans écart », alors qu'il est seulement expliqué. Le prototype le rangeait aussi dans « Tout est en ordre » (corrigé). Règle :
   un point levé garde le titre du constat, à part, avec qui, quand et pourquoi. Écrans voisins relus dans le code : obligations (C) et anomalies du journal (FE-163, A)
   n'ont pas ce défaut ; à respecter par FE-161, FE-165 et tout écran qui lira `GET …/periodes/{p}/controles`.
+- ✅ **FE-167 et FE-168 DONE (24/12)** : front #163 (dev `DEV_SHA`, remplace #119 et #121), notification #116 (dev `262bf1d`, D-1179-10 révisée) ; fiches, « Livraison ».
+  **Pour D** : FE-176 et FE-177 se rebasent par `git rebase --onto origin/dev da332c0`. L'espace est sous `/espace` ; « Avec le client » est un onglet de la fiche dossier, avant « Journal ».
+  Restent hors de #163 : `a-corps-json` (compte : corps partis en texte et non en JSON) et `a-relance-assistant` (FE-191). **Pour B** : les messages de compte d'auth au client disent encore « Prospera ».
 - ⚠ **Pour tous (23/12) : pas de `gh pr merge --delete-branch` quand la branche est ouverte dans un worktree dont `node_modules` est une jonction.** gh 2.104
   retire ce worktree, et la suppression suit la jonction : le `node_modules` commun de A a été vidé ainsi. Fusionner sans l'option, puis `git push origin --delete <branche>`.
 

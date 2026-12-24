@@ -111,6 +111,12 @@ depuis l'OpenAPI vivant) ; FE-167 (ce que le cabinet voit de ce que le client fa
   (`403 ESPACE_CLIENT_HORS_PORTEE`) ; seules les trois routes de la cloche le sont, et un invariant les liste. La
   lecture reste celle de la cloche : (organisation du jeton, destinataire = `sub`) ; le message d'un autre : `404`. La
   porte du module (droit d'usage du cabinet, KYC) s'applique telle quelle. Manifeste `notification` inchangé (1.3.0).
+  - ⚠ **Révisée le 24/12/2026 (FE-168), arbitrée par Fable le 24/12, par délégation de l'utilisateur** : sur les seules
+    routes ouvertes au client (la cloche), le droit au module `notification` n'est **plus exigé du client** (avant : `403
+    NOTIFICATION_NOT_ENTITLED` quand le cabinet n'avait pas le module). E-mail vérifié et KYC approuvé restent exigés ;
+    un membre du cabinet garde la règle actuelle, et le client reste refusé partout ailleurs. La phrase « s'applique telle
+    quelle » ne vaut plus, pour le client, que pour le KYC. Livré par `notification` **#116** (dev `262bf1d`),
+    `envoi-access.guard.ts`.
 - **D-1179-11 — Journaux** : méthode, chemin et paramètres (des identifiants), statut, durée ; jamais le jeton, le nom
   ni le contenu d'un fichier, le texte d'un commentaire, l'objet ni le corps d'un message.
 - **D-1179-12 — `X-Forwarded-For` relayé** (trouvé sur la pile) : tous les clients de l'API mobile arrivent aux services
