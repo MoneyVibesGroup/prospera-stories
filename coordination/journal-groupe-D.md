@@ -2386,6 +2386,17 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   (`CRITERE_INCONNU`, `CRITERE_EN_DOUBLE`, `RELEVE_EXECUTION_REQUIS`) ; paramètres : clé `tournee` (seuils, couleurs, critères d'exécution). **Aucune collection, aucun droit, aucun fait neuf, aucune touche ailleurs ; manifeste inchangé.** 
   **FR-108 (disponibilité sans quantités) n'est pas codée** : c'est la route `/disponibilite` du module `commande` qui lira `stock`, et `stock` n'existe pas encore. → **groupe D, écran « Tournées »** : appeler ces trois routes. 
   → **poste 1** : alertes poussées (`notification`) = consommateurs de `terrain.visite.changed@1` et `terrain.remise.declaree@1`.
+- **ANNONCÉ (2026-12-24, STORY-1329, poste 2, avant le code, lot 7 groupe 2) — le terrain apprend les commerciaux et l'état des tiers, et propose le plan chaque soir**
+  (fiche `stories/STORY-1329.md`, D-1329-1 → 14 ; réalise **FR-173** et la part « son compte » de **FR-100**) : `prospera-terrain-service`, module `terrain`, empilée sur `MNV-1309`. **Faits LUS, aucun publié,
+  `paiement` et `reseau` non touchés** : `reseau.commercial.changed@1` (état absolu **sans révision** : l'ordre est `occurredAt`, le plus récent gagne ; zone = affectation `MEMBRE` en vigueur,
+  `RESPONSABLE` n'en donne pas ; recalculée au jour du plan) → `terrain_commerciaux` (`userId`, `etat`, `affectations`, `faitLe`) ; `paiement.creance.changed@1` (lecture copiée de `recouvrement`,
+  source `FACTURE` seule : le `tiersId` d'une facture de `ventes` est le `pointDeVenteId`) → `terrain_creances_lues` (révision la plus haute gagne) puis **`plusAncienneEcheanceLe`** du Tiers dans
+  `terrain_etat_des_tiers` (écriture partielle : ni segment, ni réclamation, ni lancement ; révision de l'échéance = somme des révisions des créances du Tiers). **Tâche du soir dans le processus**
+  (`PLAN_DU_SOIR_INTERVALLE_MS`, 5 min, `0` la coupe) : par organisation au module `terrain` ACTIF et non expiré, à `soir.heure` (clé de paramètres neuve `soir { active, heure }`, défaut 19:00, heure de Lomé),
+  propose le plan du **prochain jour ouvré** (calendrier de 1060) pour chaque agent EN_POSTE avec une zone ; **une proposition par agent et par jour** (identifiant déterministe + index unique,
+  trace unique `(organisationId, jour)` dans `terrain_propositions_du_soir`, écrite à la fin) ; auteur **`SYSTEME`**. Groupes Kafka `terrain-service.commerciaux`, `terrain-service.creances`.
+  **Manifeste `terrain` amendé** (`consomme` + `paiement.creance.changed@1`), recopié à l'octet. Collections neuves au plan d'effacement C13. Aucune route neuve. → **poste 1** : `docker compose up`, vrai broker
+  avec les deux topics, la tâche sur plusieurs instances. → **1330** (conquête) : base `MNV-1329`. Hors story : `pdv.point-de-vente.changed@1` (zones et positions des points de vente), segment / réclamation / lancement.
 - **ANNONCÉ (2026-12-19, STORY-1207, poste 2, avant le code, lot 10) — la lecture d'une pièce par le modèle quand l'OCR échoue**
   (fiche `stories/STORY-1207.md`, D-1207-1 → 9) : `prospera-ocr-service` (`document-service`), module neuf `lecture-assistant` :
   `POST /api/v1/piece-extractions/{id}/lecture-assistant` (corps facultatif `{ relancer }`, `TENANT_ADMIN` | `TENANT_USER`, portée du dossier gardée), qui relaie
