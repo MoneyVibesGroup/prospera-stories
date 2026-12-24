@@ -4,12 +4,33 @@
 
 ## État
 
+- **STORY-1263, correctif Q-PO-1263-7 — FUSIONNÉ le 23/12** : bilan-service #238 (`dev` `c98dddc`), `gate-1263` 31/31. Un
+  suffixe fait de zéros est refusé au registre des bailleurs et n'est plus nommé dans « suffixes non déclarés ». Fiche :
+  `stories/STORY-1263.md`.
+- **FE-091 (lot 9, 5 pts) — DONE le 23/12** : liasse au système minimal de trésorerie, onglets pilotés par le référentiel,
+  frontend-expert-comptable #136 (`dev` `e1c28ac`), sans Docker ; fiche `frontend-stories/FE-091.md` (done), captures
+  validées (28, 1280/360). Vitest complet : 42 échecs sous charge, rejoués à part (296/296), suite non relancée d'un bloc.
+  Rien vérifié contre un service déployé. **Non tenus** : notes du SMT (absentes de `smt-togo@1.1`), comparaison au seuil
+  de l'art. 13 (publié nulle part). **Tâche backend de C n° 8** (`bilan-service`, prioritaire, après #238) : (c) l'axe SN/SMT
+  d'une entreprise n'est pas lu (409 `REFERENTIEL_AMBIGU`, ou liasse au SN pour une balance au SMT) ; (a) notes du SMT ;
+  (b) seuils de l'art. 13 ; (d) CRD/CRE/CRF à 0 sans « non calculé » ; (e) libellés de contrôles et mots internes.
+- **FE-033 (lot 9, 5 pts) — DONE le 22/12** : TFT, notes annexes et contrôles de cohérence, frontend-expert-comptable #129
+  (`dev` `2e13b3b`), sans Docker ; fiche `frontend-stories/FE-033.md` (done), captures validées (32, 1280/360). Hors
+  story : « Aller à une note » → FE-092 (A), intermontants DSF → FE-078 (A), compléments → FE-080. Écart du TFT de démo à
+  300 000 (STORY-434). Défaut non bloquant du mock e2e : sans comparatif, `ZA` reste à 700 000 (tuile « non calculable »).
 - **FE-032 (lot 9, 3 pts) — DONE le 22/12** : compte de résultat N/N-1, frontend-expert-comptable #118 (`dev` `f695359`),
   sans Docker ; fiche `frontend-stories/FE-032.md` (done), captures validées (22, 1280/360). Rendus sans maquette validés,
   à porter au prototype : encart « balance après détermination du résultat », tableau à 360 px (libellé figé, montants
   défilants). Export → FE-038 ; contrôles 3 et 5 attendus de FE-078 (→ A) ; repères CA/VA/EBE sur `XB`/`XC`/`XD` (SYSCOHADA).
-- 🖥 STORY-1297 en cours (sans Docker) : la quittance, le chèque émis (17), remis (20), opposé (21), le chèque non retiré ;
-  branche `MNV-1297` sur `MNV-1296` (#40). Fiche : `stories/STORY-1297.md`.
+- 🖥 STORY-1311 — **en cours (sans Docker)** : l'amendement `2026.3` de la table des sinistres (arbitrages de Fable
+  Q-PO-1296-4 et Q-PO-1297-3) : ligne 14b `EN_VALIDATION → ORDRE_EMIS` (l'accord rangé repris après un rejet, sans
+  nouvelle offre) ; la quittance d'un ordre électronique séparée de sa libération, dans les deux sens. Branche `MNV-1311`,
+  base `MNV-1297`. Fiche : `stories/STORY-1311.md`.
+- 🖥 STORY-1297 — **code** : sinistres #41, à intégrer sous Docker (`MNV-1297`, tête `32e1387`, base `MNV-1296`, après
+  #34 → #40). La quittance née avec l'ordre, signée avant tout paiement électronique ; le chèque émis (17), remis au
+  guichet (20), opposé (21), paliers du chèque non retiré ; statut écrit = statut dérivé ; route `quittance` ; deux faits
+  (schémas à publier dans la plateforme). Suite 90/91 (1 ignorée), 32 mutations rouges. Suivante : 1298 sur `MNV-1297`.
+  Fiche : `stories/STORY-1297.md`.
 - 🖥 STORY-1296 — **code** : sinistres #40, à intégrer sous Docker (`MNV-1296`, tête `d827081`, base `MNV-1295`, après
   #34 → #39). L'ordre de règlement né de l'accord (transition 14), identité `REG-…` et empreinte, libération 24 h,
   suspension, rejet par la comptabilité (19), vue `reglements`, quatre faits (schémas à publier dans la plateforme).
@@ -523,12 +544,18 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ A (FE-102, FE-123), pour information (23/12, FE-091, front #136)** : le badge du référentiel du Bilan
+  (`referentiel-badge.tsx`) affiche maintenant le statut de validation et la provenance (norme, zone, pays, devise).
+
 - **→ D (22/12, STORY-1296, amendement `paiement` « règlements de sinistres » du 2026-11-13, après le reste d'EPIC-231) : le côté paiement de l'ordre de règlement**
   dans `prospera-paiement-service` (rien n'y existe sur `origin/dev` `2de87a2`) : (1) consommateurs de `sinistres.reglement.ordonne@1`, `.libere@1`, `.annule@1`
   et `sinistres.ordre.suspendu@1` (schémas : `prospera-sinistres-service` #40, `contrat/schemas/`, à publier dans la plateforme) ; (2) registre des règlements
   sortants tenu par l'`ordreId` de `sinistres` (`ORDRE_MODIFIE_REFUSE` sur une autre empreinte ; états `A_PAYER` → `ANNULE`) ; (3) refus d'exécuter un ordre
   non libéré, suspendu ou dont `valideJusqua` est passé ; (4) chèque enregistré et opposition ; (5) le fait `paiement.reglement.changed@1` et son schéma ;
-  (6) second contrôle SEP-04 et doublon sur 30 jours. Détail : `stories/STORY-1296.md`, « Ce qui manque côté `paiement` ». — ouverte
+  (6) second contrôle SEP-04 et doublon sur 30 jours. Détail : `stories/STORY-1296.md`, « Ce qui manque côté `paiement` ».
+  **Complément 23/12, STORY-1297** (sinistres #41) : (7) consommer `sinistres.remise.constatee@1` (poser `PAYE` sur le chèque
+  remis, par `ordreId` et tentative) ; (8) tenir le chèque par tentative du même `ordreId` (`EMIS`, `REMIS`, `ENCAISSE`, `CHEQUE_EN_OPPOSITION`), la série des
+  numéros par banque et ses trous ; (9) porter l'état du chèque et sa tentative dans `paiement.reglement.changed@1`. Détail : `stories/STORY-1297.md`. — ouverte
 
 - **→ B (22/12, clause C11 de 1273, demande de B) : passer `dossier/sante@1` de BIENTOT à EN_SERVICE** dans `contrats/ia/packs/cabinet.pack.json` (module `comptabilite`), et **recopier le manifeste `comptabilite` 0.29.0** (catalogue, `prospera-ia-service`). **Le manifeste qui fait foi** : `prospera-stories` `main` après la PR #1707 (sha256 `manifestes/comptabilite.manifest.ts` `956a37b763789befa0290e603b456d4542b9939669386b8a44e03bc05cec9c07`). — ouverte
 
@@ -1114,6 +1141,17 @@ seulement.
   PR empilée sur `MNV-1240` (D-1285-11).
 
 ## ⚠ Contrats
+
+- **2026-12-23, STORY-1311 — la table des transitions `2026.3` (`prospera-sinistres-service`, annoncé avant le code).** Tout
+  nouveau dossier s'ouvre sous `2026.3` ; `2026.1` et `2026.2` restent, inchangées, pour les dossiers déjà ouverts. Ligne
+  neuve **`14b`** (route unique, champ `ordre` de la 14) : `EN_VALIDATION → ORDRE_EMIS`, `ACC`, conditions
+  `VALIDATION_ACQUISE`, `ACCORD_ENREGISTRE`, `MONTANT_VALIDE`, `SEPARATION_DES_TACHES`, `AUCUN_SIGNAL_BLOQUANT` : après un
+  rejet (19) et une revalidation (10a) au plus égale à l'accepté, l'accord rangé fait naître un nouvel ordre sans nouvelle
+  offre (raisons de refus neuves `AUCUN_ORDRE_REJETE`, `NOUVELLE_OFFRE_REQUISE`). Paramètre de séparation `2026.2`
+  (`14b` → `ENREGISTRER_ACCORD`). `…/liberation` et `…/quittance` (`SIGNER`) refusent `SEPARATION_DES_TACHES` (cumul 15)
+  sur un ordre électronique : qui signe ne libère pas, qui libère ne signe pas. Vue : `reglements.ordres[].reprise?`.
+  **Aucun fait neuf, manifeste inchangé.** Pour les écrans (A) : la 14b apparaît dans `transitionsPossibles` de `ACC` en
+  `EN_VALIDATION`. Fiche : `stories/STORY-1311.md`.
 
 - **2026-12-22, STORY-1297 — la quittance et le chèque (`prospera-sinistres-service`, annoncé avant le code).** Deux faits publiés
   pour la première fois (déjà au manifeste `sinistres`, aucun changement de manifeste) : `sinistres.quittance.changed@1` (état

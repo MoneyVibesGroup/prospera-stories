@@ -9,7 +9,14 @@
 
 - **Ordre (décision de l'utilisateur, 22/12)** : FE-159 → FE-160 → **FE-167 → FE-168** → 161 → 162 → 163 → 164 → 166 → 169 → 183 → 102 → 143 → 151 → 165 → 178 → AP-50 → AP-52 → AP-53 → AP-63 → FE-094 → FE-078, puis FE-181, FE-182, FE-157 (serveur incomplet). FE-167 et FE-168 avancent pour débloquer FE-176 et FE-177 de **D** (bandeau cabinet dans « Avec le client », « Mes ventes » du dirigeant) ; D ne reprend pas FE-168. À la fusion de FE-167 puis de FE-168, A écrit à D le dépôt et le chemin de l'app de la PME et l'endroit de l'onglet « Avec le client ».
 - **Sans Docker en attendant (décision de l'utilisateur, 22/12)** : pendant qu'une story de A intègre, la suivante se prépare sans pile (PR `[attend Docker]` non fusionnée), puis prend place **au bout de la file Docker commune** des groupes. File du 22/12 : A FE-159 → D FE-191 → C bilan #238 → B (at, puis 1272) → A FE-160 → B 1273.
-- 🔄 **FE-159** : intègre sous Docker (comptabilité #71, front #115). 🔄 **FE-160** : se prépare sans Docker.
+- ✅ **FE-159 DONE (22/12)** : comptabilité #71 (dev `2a94475`), front #115 (dev `58ed19f`), docs (cette PR) ; écarts arbitrés par Fable et dettes dans la fiche (« Livraison »). Signalé à D par la session de groupe : le socle lettrage-propose AC-7 de comptabilité est rouge sur dev (outbox partagée, antérieur à #71).
+- ✅ **FE-160 DONE (23/12)** : front #145 (dev `a3fe2e6`), avec #146 (déconnexion, dev `a7de2df`) et #144 (corrige FE-150, dev `76c7caa`) ; fiche, « Livraison ».
+  **Leçon pour tous : une proposition ne doit pas mentir sur un point levé.** Un contrôle « expliqué » (`LEVE`) prenait le titre du contrôle réussi : « Le
+  rapprochement est fait, sans écart », alors qu'il est seulement expliqué. Le prototype le rangeait aussi dans « Tout est en ordre » (corrigé). Règle :
+  un point levé garde le titre du constat, à part, avec qui, quand et pourquoi. Écrans voisins relus dans le code : obligations (C) et anomalies du journal (FE-163, A)
+  n'ont pas ce défaut ; à respecter par FE-161, FE-165 et tout écran qui lira `GET …/periodes/{p}/controles`.
+- ⚠ **Pour tous (23/12) : pas de `gh pr merge --delete-branch` quand la branche est ouverte dans un worktree dont `node_modules` est une jonction.** gh 2.104
+  retire ce worktree, et la suppression suit la jonction : le `node_modules` commun de A a été vidé ainsi. Fusionner sans l'option, puis `git push origin --delete <branche>`.
 
 ### Lot 7 du groupe A (2026-11-25) — FE-150 ✅, FE-158 ✅
 
@@ -494,6 +501,256 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
 
 ## Demandes aux autres groupes
 
+- **→ D (`document-service`) (2026-12-23, FE-143, sans Docker)** — **ouverte**, rien ne bloque l'écran. Contrat relevé sur `dev` `b97c613`.
+  1. **Les valeurs lues par la machine** (tiers, date, montant, numéro) sur la pièce ou son suivi de lot : seul le texte brut est servi. Une
+     pièce déposée à l'écran n'a donc rien à « garder » ; elle se classe à la main.
+  2. **Dire combien de pièces réservées sont omises** dans `GET fonds/{n}/pieces` et dans la recherche, comme `lignesMasquees` d'un
+     bordereau. Sans cela, l'écran écrit seulement que la liste « peut » être incomplète.
+  3. **`lotId` et `original { boiteId, cote, presence }`** dans `GET fonds/{n}/pieces`, et `presence` dans la recherche : aujourd'hui l'écran
+     feuillette la recherche pour compter le papier, et renonce au-delà de 1 000 pièces.
+  4. **Des réponses typées dans l'OpenAPI** (fonds, pièces, boîtes, réceptions, sorties, récolements, restitutions, suivi d'un lot, quota) :
+     le front les écrit à la main (AC-5).
+  5. **Plus tard** : qui a ouvert le fonds (`ouvertPar`).
+  - **Priorité, arbitrage du 23/12** : le point 1 au lot en cours, puis les points 2 à 4. Deux demandes neuves, au lot en cours aussi :
+  6. **`GET sorties?fonds=`**, et pour un membre non administrateur les seules sorties des dossiers qu'il suit : aujourd'hui celles des
+     autres clients passent sur le réseau, l'écran les filtre.
+  7. **Le nombre de factures de la comptabilité en attente d'un fonds** dans `GET dossiers/{id}/fonds`.
+  - **Contrat confirmé par D, PR à fusionner** : la sortie d'une pièce réservée porte `accesReserve: true`, sans `pieceId` ni `motif` (absent sinon,
+    jamais `false`), même forme au retour. Le front a un type provisoire à remplacer à la fusion.
+- **→ B (`dossier-service`) (2026-12-23, FE-143)** — **ouverte**. L'archiviste (`CAB_ARCHIVISTE`) n'ouvre que la fiche des dossiers dont il est
+  contributeur ; les archives des autres clients lui restent fermées. Demande : la lecture de la fiche pour ce rôle, ou la règle écrite
+  « l'archiviste est contributeur des dossiers qu'il range ». Recommandé : la lecture de la fiche pour ce rôle.
+  **Tranché le 23/12** : une liste et une fiche réduites de tous les dossiers du cabinet (`id`, `raisonSociale`, `statut`, `archiveLe`,
+  `estLeCabinet`), ouvertes par `ged:fonds:gerer` ; la fiche complète reste en 404. **Écran écrit le 23/12** sur le contrat annoncé (front #142) ; le gate de
+  FE-143 exige ces routes et `AUTH_SERVICE_URL` chez `dossier-service`. À la fusion de B : donner le SHA, A régénère les types.
+- **→ B (`auth-service`) (2026-12-23, FE-143)** — **acceptée**. L'associé reçoit par défaut les quatre droits de rangement (`ged:lot:numeriser`,
+  `ged:piece:indexer`, `ged:versement:verser`, `ged:physique:gerer`), rendus par `GET /moi/droits`. Le gate de FE-143 l'exige : à livrer avant sa passe Docker.
+- **→ B (`dossier-service`) et → C (`balance-service`) (2026-12-23, zone d'implantation en zone franche)** — **acceptée par B
+  et C**, pas encore codée. À livrer avant qu'un cabinet ouvre un vrai dossier en zone franche.
+  - **Défaut** : la zone n'est enregistrée nulle part ; `liquidation.service.ts` (461 et 781) la laisse vide et calcule tout
+    dossier comme en zone I. L'IS et le minimum forfaitaire sont à 0 % les années 1 à 5 en zone I (loi 2011-018, art. 21), 1 à 10
+    en zones II et III, 1 à 15 en zones IV et V (art. 22). L'impôt affiché n'est donc trop élevé qu'**en zones II à V, de la
+    6e année à la 10e (II, III) ou à la 15e (IV, V)** ; il est juste en zone I, et partout les années 1 à 5.
+  - **La zone I par défaut est voulue** : décision de l'utilisateur du 16/12, écrite dans le paquet (`parDefautMotif`), l'hypothèse
+    qui ne sous-impose pas. Elle reste ; c'est l'absence du champ qu'on corrige.
+  - **B** : `zoneImplantation` dans la décision d'axes, à côté de `dateAgrement` et `numeroAgrement` ; code publié par le
+    paquet du pays (`I` à `V` au Togo), sinon 422 ; seulement si `regimeDerogatoire` ≠ `AUCUN` ; facultatif, absent =
+    « non renseigné », jamais « zone I » ; daté comme les autres axes ; porté par `dossier.axes.*`, `schemaVersion` inchangé.
+    Une nouvelle décision qui tait une zone en vigueur est refusée. Codes de refus et PR à venir.
+  - **C** : lire le champ et l'employer au calcul ; garder l'avertissement `ZONE_IMPLANTATION_NON_RENSEIGNEE` quand il manque.
+    Relayer `avertissementsRegimeDerogatoire` et `zoneImplantation` dans `GET …/fiscal/regime-derogatoire`, aperçu compris : en
+    attendant, la fiche relit la liquidation, et l'aperçu ne dit rien.
+  - **A** : l'avertissement à l'écran (FE-102), puis le champ dans la fiche (complément de FE-118).
+- **→ C (`fiscal-service`, `balance-service`) (2026-12-22, FE-102, sans Docker)** — **ouverte**, rien ne bloque l'écran ; priorités
+  arbitrées par Fable le 23/12, par délégation de l'utilisateur. Contrat relevé sur `dev` (fiscal `64ee7ae`, balance `836a23c`).
+
+  **Avant l'ouverture :**
+  1. **Le paquet 2027**, droit commun et zone franche : `balance-service` ne porte que 2024 à 2026. Et la réponse des deux services
+     pour un exercice 2027 tant qu'il manque. L'assistant de création prend `404` ou `422` pour « aucun barème publié » et montre
+     alors 2026 ; un exercice clos en 2026 n'est pas touché.
+  2. **Des mises en garde lisibles** : un texte court pour le comptable, distinct de la note interne. L'écran tait celles
+     d'aujourd'hui, qui citent des numéros de story et des constantes.
+  3. **Zone franche : confirmer `type=entreprise-zone-franche`** dans `…/statut`. L'écran s'en sert ; rien au contrat ne le promet.
+
+  **Plus tard :**
+  4. **Le statut d'une version précise**, par version ou par empreinte, avant la première validation consignée : `…/statut` ne rend
+     que la version octroyée pour l'année.
+  5. **La version dans le tampon de `balance-service`**, et de quoi lire le statut sans le module « Déclarations ».
+  6. **Un intitulé français par section** du paquet.
+  7. **Valideur et date d'un référentiel comptable `certifie`** ; aucun ne l'est aujourd'hui.
+- **→ C (`balance-service`, `bilan-service`) (2026-12-22, FE-183)** — **ouverte**. Tranché par Fable le 22/12, par délégation de
+  l'utilisateur : **le code NAEMA du dossier est la seule source**.
+  1. **Avant l'ouverture : le `codeNaema` du profil suit celui du dossier et ne s'écrit plus par le profil.** Aujourd'hui les deux
+     peuvent diverger, et le bilan classe sur celui du dossier. C dit comment cela s'accorde avec « activité reprise en bloc ».
+     Corriger aussi le journal de C et STORY-1239, qui parlent du profil. Une fois livré, A retire le champ du formulaire du
+     profil pour les dossiers clients ; d'ici là, l'écran signale l'écart.
+  2. **Avant tout premier calcul de repères : la nomenclature NAEMA** (codes, libellés, version) et le refus nommé d'un code
+     inconnu. Rien ne la sert et rien ne vérifie le code ; l'écran le dit.
+- **→ B (`dossier-service`) (2026-12-22, FE-183)** — **ouverte, plus tard** ; l'écran reste exact sans.
+  1. **STORY-1255 dans la forme annoncée.** L'écran lit `accord.etat`, `donneLe`, `retireLe`, `versionTexte`, `cabinet.etat`, `le`,
+     `par`, `texte.version`, `statut`, `corps`, et `contribue`. Il écrit « par le dirigeant de l'entreprise » parce que D-1255-2 le
+     garantit, et « aucun chiffre partagé » seulement si `contribue` vaut `false` : prévenir A si cela change.
+  2. **`codeNaema` hors de `CHAMPS_OPTIONNELS_DOSSIER`** (`GET /dossiers/{id}/completude`). Pas urgent : le front n'appelle pas cette
+     route, il lit la complétude de `balance-service`, déjà corrigée par 1239.
+  3. **Une route pour demander l'accord et la page du dirigeant.** Ce jour-là, prévenir A : l'écran dit en dur que cette page n'est
+     pas encore ouverte.
+- **→ utilisateur (2026-12-22, FE-183)** : faire relire par un juriste le texte de l'accord, la clause du contrat d'abonnement et les
+  seuils (10 entreprises, 3 cabinets, 30 %).
+
+- **→ B (comptabilité ; module `import-ecritures` écrit par D, STORY-1173) (2026-12-22, FE-169, sans Docker)** —
+  **ouverte**, aucun point ne bloque l'écran. Contrat relevé sur `dev` `2a94475`. Priorités tranchées par Fable le 22/12,
+  par délégation de l'utilisateur. **Avant l'ouverture aux cabinets, dans cet ordre : 1, 2, 10, 9, 6. Plus tard : 3, 4, 5,
+  7, 8, 11.**
+  1. **Retirer un import et pouvoir le refaire.** Aucune route ne défait un import. L'écran passe par
+     `POST …/actions-en-masse/suppression` (200 écritures par appel), mais l'empreinte reste réservée : après un retrait,
+     le même fichier ne s'importe plus jamais. Demande : `DELETE …/imports/ecritures/{importId}` (les brouillards partent,
+     les validées restent et sont nommées), qui libère l'empreinte quand plus aucune écriture n'en reste.
+  2. **La référence de pièce d'un autre logiciel.** La colonne `piece` n'accepte qu'un `pieceId` des archives du dossier ;
+     un vrai fichier y porte « FA-0188 » et il est refusé (`PIECE_JUSTIFICATIVE_INCONNUE`). Demande : garder ce texte comme
+     référence de l'écriture et laisser la pièce de l'import la justifier.
+  3. **La devise du fichier n'est pas comparée à celle du dossier** : un fichier en XAF entre dans un dossier tenu en XOF.
+     Demande : un refus nommé. En attendant, l'écran bloque l'import.
+  4. **Une ligne illisible fausse l'équilibre** : elle est écartée avant le contrôle, et son écriture est aussi dite
+     `PIECE_DESEQUILIBREE`. Demande : ne pas juger l'équilibre d'une écriture dont une ligne n'est pas lue.
+  5. **Le report est global** (`reporter: true` pour toutes les écritures de mois clos). Demande : par écriture.
+  6. **`GET …/ecritures?origine=IMPORT` rend 200 écritures au plus, sans suite** : au-delà, l'écran ne sait plus dire ce
+     qui est validé ou retiré. Demande : le statut de chaque écriture dans la vue de l'import, ou une pagination.
+  7. **Le nom du fichier est lu en latin1** (« Ã©critures.csv » : `defParamCharset` de multer) ; l'écran le répare.
+  8. **La réponse de `GET …/imports/ecritures/format` n'est pas décrite à l'OpenAPI.**
+  9. **Un import interrompu reste `EN_COURS`** si le processus meurt : dire au bout de combien de temps le même fichier peut
+     être redéposé, ou défaire l'import au redémarrage. L'écriture est notée dans l'import juste après sa saisie : la
+     dernière peut être au brouillard sans y figurer. En attendant, l'écran propose le retrait après dix minutes, si deux
+     lectures espacées n'ont rien vu bouger.
+  10. **La reconnaissance par pièce** (journal, numéro, date, montant), promise par l'AC-3 de FE-169. Seul le fichier entier
+     est reconnu : un fichier modifié d'une ligne double tout. En attendant, l'écran compare avec les 200 derniers imports de
+     l'exercice et prévient, sans bloquer. Va avec le point 1 : tant qu'il manque, l'écran dit de déposer un fichier modifié.
+  11. **L'export porte l'identifiant de pièce du dossier source** : dans un autre dossier, il est refusé et il faut vider la
+     colonne. Demande : une référence de pièce lisible dans l'export.
+  Constat voisin (document-service, sans priorité donnée) : les documents de la fiche du dossier (statuts, lettre de mission,
+  autre) n'ont pas de `pieceId` et ne peuvent donc justifier aucune écriture. Un grand livre ne se choisit comme pièce de
+  l'import que s'il passe par Factures, où il attend comme une facture à inscrire ; l'écran le dit.
+
+- **→ B (auth-service, STORY-1172) (2026-12-22, FE-166 ; complétée après l'arbitrage de Fable du 22/12, par délégation de
+  l'utilisateur)** — **ouverte ; le point 1 est IMPORTANT**, les autres ne bloquent pas l'écran.
+  1. **⚠ IMPORTANT : l'associé UNIQUE d'un cabinet qui perd son téléphone et sa feuille n'a aucune issue.** La
+     réinitialisation est réservée aux `TENANT_ADMIN`, la sienne lui est refusée (`REINITIALISATION_DE_SOI`), et aucune
+     route de la plateforme n'existe. Demande : une réinitialisation par le support (compte de la plateforme), avec un
+     motif obligatoire, une trace dans la piste du cabinet et l'e-mail au membre. D'ici là l'écran ne promet rien : il
+     dit « Si vous êtes le seul associé, personne ne pourra le faire ».
+  2. **La nature du membre manque dans `MembreSecondFacteurDto`** (`GET /organizations/me/second-facteur`) : un compte
+     d'une entreprise cliente (rôles `CLIENT_*`) y figure comme un membre du cabinet, et rien ne le dit. Demande : un
+     champ qui le dit, `cabinet` ou `espace-client` (comme `audience` d'auth #82 pour `EnrolementRequisDto`), et le même
+     sur les entrées de la piste. En attendant, l'écran dit « Associé » et ne donne aucun rôle aux autres.
+  3. **Pagination de `GET /organizations/me/second-facteur/piste`** : la route ne rend que les dernières lignes
+     (`limite`, 200 au plus) ; les plus anciennes sont gardées mais illisibles. Demande : un curseur (ou une date
+     « avant »). En attendant, l'écran le dit sous une piste de 200 lignes.
+  4. **`aActiver` est vrai pour un membre suspendu**, que personne ne conduira à activer : il ne peut pas se connecter.
+     Demande : `false` quand `statut` vaut `SUSPENDU`. En attendant, l'écran l'écarte lui-même.
+  Pour information : le front garde le défi en cookie `HttpOnly` et ne l'envoie pas au navigateur (la note « → A
+  (01/12, ordre « e ») » proposait de l'y envoyer). `audience` d'auth #82 est lu dès qu'il est servi.
+
+- **→ D (document) (2026-12-22, FE-164)** — **retirée le 22/12, sans rien demander à D**. Elle disait qu'aucune route ne
+  liste les pièces d'un dossier avec leur version : c'était faux. `GET /api/v1/ged/cabinet/recherche` (STORY-1122,
+  `origin/dev` `b97c613`) prend `dossierId` et `q`, rend `pieceId` et la version courante, et ne rend jamais une pièce
+  détruite ou retirée. FE-164 a maintenant son sélecteur de pièces, pour les feuilles et pour les travaux dont la preuve
+  est une pièce (arbitré par Fable le 22/12, par délégation de l'utilisateur).
+
+- **→ C (balance-service, revue analytique, STORY-1159) (2026-12-22, FE-164, sans Docker)** — **ouverte, non
+  bloquante**. Le prototype propose une explication pour chaque compte signalé (« Garder les N explications
+  proposées ») ; le serveur n'en propose aucune (D-1159-11). Demande : servir, par compte signalé de
+  `GET …/revue-analytique`, une explication proposée (texte et source : écritures de l'exercice qui portent la
+  variation), que le collaborateur garde ou réécrit. En attendant, FE-164 n'a pas ce bouton : chaque explication s'écrit.
+
+- **→ C (balance-service, feuilles de travail, STORY-1160) (2026-12-22, FE-164, sans Docker)** — **ouverte, non
+  bloquante**. Une feuille `A_PREPARER` arrive sans élément : le collaborateur saisit lui-même chaque justification.
+  Demande : pré-remplir la feuille d'un cycle avec le détail non lettré du compte (ou les éléments de N-1 reconduits)
+  pour qu'il ne reste qu'à pointer. En attendant, FE-164 ajoute un élément à la main (tableau d'une ligne) et
+  « Retirer » vaut pour tout élément.
+
+- **→ D (notification) (2026-12-22, FE-162 ; arbitré par Fable le 22/12, par délégation de l'utilisateur)** —
+  **ouverte**. Quand le caissier a signé l'arrêté de caisse (`POST …/arretes/{id}/signatures`, rôle `CAISSIER`,
+  STORY-1154), le contrôleur n'est prévenu de rien : il doit ouvrir l'onglet « Caisse et mobile money » de lui-même.
+  Demande : une notification « un arrêté de caisse attend votre signature de contrôleur » aux membres du cabinet
+  affectés au dossier qui peuvent signer, sauf le caissier, avec le lien `/atelier/caisse?dossier={d}`. En attendant,
+  FE-162 dit au caissier qu'une autre personne ouvre l'onglet depuis sa session et signe.
+
+- **→ B (comptabilité, auteur de STORY-1154) (2026-12-22, FE-162 ; arbitré par Fable le 22/12, par délégation de
+  l'utilisateur)** — **ouverte, dette mineure**. La décision d'un manquant de caisse (`POST …/arretes/{id}/decision`)
+  n'admet que la classe 4 ou 6 (`DeciderDto`, `origin/dev` `2a94475`) : un manquant par **vol**, charge hors activités
+  ordinaires (HAO, classe 8), est refusé. Demande : admettre en face d'un manquant les comptes HAO de classe 8 que
+  le référentiel du dossier déclare pour les pertes exceptionnelles. En attendant, FE-162 propose la perte (6588),
+  le caissier (4211, avec le salarié) ou un autre motif sur un compte de classe 4 ou 6.
+
+- **→ C (balance-service, relevé de l'opérateur, STORY-1156), copie B (2026-12-22, FE-162, sans Docker)** — **ouverte**.
+  Le rapprochement de balance-service apparie le relevé d'un compte de trésorerie avec les **cahiers** seulement. Pour
+  un dossier tenu en comptabilité (tenue JOURNAL), le relevé d'un portefeuille (compte de trésorerie `MOBILE_MONEY`,
+  `compteComptable` 5520xx) n'est rapproché de rien : ni lignes appariées, ni suspens, ni l'égalité « relevé + suspens
+  = journal ». Demande : rapprocher le relevé du **journal du sous-compte 5520xx de la comptabilité** (les mouvements
+  de `GET /compta/dossiers/{d}/exercices/{e}/grand-livre/comptes/{compte}`, règle REFERENCE contre la référence des
+  lignes d'écriture, puis montant et date), et servir pour ce compte : les lignes appariées, les suspens des deux
+  côtés et l'égalité vérifiée. Une route de lecture côté B est peut-être à ouvrir (copie B). En attendant, FE-162 dit
+  en phrase que le rapprochement de ce relevé avec le journal du portefeuille n'est pas encore servi, et montre
+  seulement l'import, le contrôle de solde et les lots importés.
+
+- **→ B (comptabilité, auteur de STORY-1155) (2026-12-22, FE-162, sans Docker)** — **ouverte**. Ce que le relevé
+  importé montre seul (lignes `FRAIS` et `COMMISSION` de STORY-1156, opérations sans écriture) n'arrive pas au
+  Brouillard. Demande : proposer au Brouillard, dans le journal MMxx du portefeuille, les écritures de ces lignes avec
+  l'imputation déjà servie par `PortefeuilleDto.imputation` (frais 6317, commissions 7072) et le compte d'attente 471
+  pour une opération à identifier, la pièce étant le relevé importé. En attendant, FE-162 ne calcule aucun frais
+  (D-1155-11, D-L8-12) et dit qu'ils « se lisent sur le relevé, sur une ligne à part ».
+
+- **→ B (comptabilité, auteur de STORY-1158) (2026-12-22, FE-163, sans Docker)** — **ouverte**. Avant d'exporter, le
+  fichier des écritures ne se décrit pas : la maquette validée dit « Il portera 1 écriture validée, 3 lignes, débit =
+  crédit = 94 400 FCFA », et aucune route ne le donne sans écrire l'export à la piste (`POST …/fichiers-des-ecritures`
+  seulement, `origin/dev` `2a94475`). Demande : un aperçu en lecture seule, `GET …/exercices/{e}/fichiers-des-ecritures/apercu`
+  → `{ perimetre, du, au, exerciceClos, ecritures, lignes, totalDebit, totalCredit }` (mêmes règles que l'export,
+  D-1158-3 et 4, sans piste ni fichier gardé ; 409 `AUCUNE_PERIODE_CLOSE` repris). En attendant, FE-163 dit seulement
+  à quoi sert le fichier et ce qu'il portera en mois (« de janvier à juillet »), sans compte.
+
+- **→ B (comptabilité, auteur de STORY-964 et 1158) (2026-12-22, FE-163, sans Docker)** — **ouverte, dette mineure**.
+  La maquette montre « Les dernières lignes de l'historique (19 en tout) » : l'acte, son objet, l'auteur et la date des
+  dernières entrées de la piste. Seule `GET …/piste/verification` existe (le nombre et la tête). Demande : lire les
+  entrées de la piste d'un exercice, les plus récentes d'abord, `GET …/exercices/{e}/piste?limite=` → `{ entrees: [{ rang,
+  acte, objet, auteurId, le }], total }` (droit `comptabilite:piste:consulter`, sans les données). En attendant, FE-163
+  ne montre que la vérification, en phrase.
+
+- **→ B (comptabilité, auteur de STORY-1157) (2026-12-22, FE-163, sans Docker)** — **ouverte, dette mineure**. La phrase
+  servie par anomalie ne nomme ni le tiers ni la devise (« La facture SG-5521 du même fournisseur est inscrite 2 fois
+  (94 400 la dernière fois, le 2026-04-15) ») quand la maquette dit « La facture SG-5521 de SODIGAZ est inscrite deux
+  fois, chaque fois pour 94 400 FCFA » ; seul `tiersId` est servi, et l'écran n'a pas de quoi le nommer. Demande :
+  nommer le tiers (son nom au registre des tiers du dossier) et la devise dans `phrase`, ou servir `tiersNom` et
+  `devise` à côté. Et, pour l'écran qui réunit l'exercice : lire les anomalies de l'exercice en une fois
+  (`GET …/exercices/{e}/anomalies`, chaque point avec son mois) plutôt qu'un appel par mois commencé. En attendant,
+  FE-163 montre la phrase du serveur, dates en jj/mm/aaaa, et lit chaque mois commencé.
+  *Complément du 22/12 (arbitré par Fable le 22/12, par délégation de l'utilisateur)* : priorité **normale**. La route
+  `GET /dossiers/{d}/tiers/{tiersId}` existe : FE-163 lit désormais le nom depuis `tiersId` et remplace « de ce tiers »
+  dans la phrase et sur les lignes de « Voir l'écriture » ; la demande reste pour la phrase servie (une seule source,
+  aussi pour assistant-service). Et sur « tiers à l'envers », la phrase dit « de ce tiers » même pour une ligne de
+  collectif sans tiers (`tiersId` nul) : dire alors « Le compte 401 est débiteur… », sans « de ce tiers ».
+
+- **→ B (comptabilité, auteur de STORY-1157) (2026-12-22, FE-163 ; arbitré par Fable le 22/12, par délégation de
+  l'utilisateur)** — **ouverte**. Le libellé de `SANS_PIECE` (« Une écriture n'a aucune pièce rattachée ») dit
+  « aucune pièce » alors que la règle ne juge que les écritures importées (celles qui n'ont que la pièce de l'import).
+  Demande : corriger le libellé (« Une écriture importée n'a que la pièce de son import »), ou étendre la règle aux
+  écritures saisies et de caisse sans pièce. En attendant, FE-163 écrit « seulement la pièce de l'import » sur ce point,
+  jamais « pièce rattachée », et propose le motif « Pièces restées dans l'ancien logiciel, disponibles sur demande ».
+
+- **→ B (comptabilité, auteur de STORY-1157) (2026-12-22, FE-163 ; arbitré par Fable le 22/12, par délégation de
+  l'utilisateur)** — **ouverte**. `PAIEMENT_PORTEFEUILLE_NEUF` : la fiche vise le paiement **vers** un compte neuf
+  (fraude au bénéficiaire) ; le serveur juge le paiement **depuis** un compte ou portefeuille neuf du dossier
+  (« Un paiement part d'un portefeuille ou d'un compte ouvert dans le mois »). Demande : faire valider ce sens par
+  l'expert-comptable, ou requalifier la règle en `A_VERIFIER` tant qu'il ne l'est pas (et, si la fraude au
+  bénéficiaire est voulue, la juger sur le compte du tiers payé). En attendant, FE-163 propose le motif « Nouveau compte
+  ou portefeuille du dossier, ouvert par le gérant ».
+
+- **→ D (session du front) (2026-12-22, FE-163 ; arbitré par Fable le 22/12, par délégation de l'utilisateur)** —
+  **ouverte**. La session du front n'expose aucun droit (`comptabilite:ecriture:valider`,
+  `comptabilite:ecritures:exporter`…) : l'écran devine par le rôle (`TENANT_ADMIN` pour l'export) ou attend le 403.
+  Demande : servir les droits effectifs de l'utilisateur dans la session (ou une route `GET …/mes-droits` par dossier),
+  pour griser un geste avant qu'il soit tenté. En attendant, FE-163 ouvre le motif de « C'est normal » sans rien
+  perdre : au 403, le motif écrit reste à l'écran, tous les gestes se grisent et une phrase le dit.
+
+- **→ B (comptabilité, auteur de STORY-1150 et 1151), (2026-12-22, FE-161 ; complétée le 22/12 après l'arbitrage de
+  Fable, par délégation de l'utilisateur)** — **ouverte, non prioritaire**.
+  1. **Le calcul des dépréciations** : `GET …/exercices/{e}/depreciations/creances` (`CalculDesDepreciationsDto`,
+     `origin/dev` `2a94475`) ne sert, par client, que ses montants par tranche du barème. La maquette de FE-161 montre,
+     sous chaque client, ses factures (numéro, échéance, retard en jours, restant dû) et leur nombre, et, pour un client
+     en procédure, qui a fixé le taux, quand, avec quel motif et quelle pièce. Demande : ajouter à chaque client (a) ses
+     lignes ouvertes au `au` du calcul (pièce ou numéro, échéance, retard, HT et TTC restants, tranche) et (b) dans
+     `procedure`, le motif, la pièce, l'auteur et la date déjà gardés par
+     `PUT /dossiers/{d}/depreciations/procedures/{tiersId}`. En attendant, l'écran montre « Voir le calcul par retard »,
+     le retard le plus ancien en phrase et « X % fixé à la main : client en procédure ».
+  2. **Une route de lecture de la piste de l'exercice** : les déclarations des travaux, la validation du barème, la
+     revue des risques et les versions du registre, **avec les créances passées en perte (motif, pièce, auteur, date)
+     et les procédures**. Aujourd'hui aucune route ne la lit : FE-161 reconstruit sa piste avec ce qui est servi, et
+     le motif et la pièce d'une créance perdue sont dits « gardés avec l'écriture », pas « à la piste ».
+
+- **Notes de FE-161 (2026-12-22, arbitré par Fable le 22/12, par délégation de l'utilisateur), sans demande** :
+  l'écran de clôture de l'exercice (STORY-970, serveur B) est à A, à venir ; FE-161 grise la centralisation et dit ce
+  qui manque. Le geste « passer l'écriture d'impôt » appartient à Impôts et taxes (écran de A) : le montant liquidé est
+  déjà servi par C (balance-service `GET …/fiscal/liquidation`, `impotDu`, `origin/dev` `836a23c`, lu par FE-051) et la
+  route `POST …/travaux-inventaire/impot` de B existe ; il ne manque que le geste à l'écran. Rien à demander à C.
+
 - **→ B (BFF `prospera-admin-panel-service`, réglage commun), copie D (2026-12-22, FE-168, arbitré par Fable le 22/12)** —
   **ouverte**. L'espace du dirigeant est une page web du front cabinet (`/espace`) qui appelle
   `/api/v1/espace-client/…` du BFF depuis le navigateur (jeton client en `Authorization`). Ajouter l'origine **exacte**
@@ -513,6 +770,27 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   et la forme (par exemple le cabinet du dossier dans `GET /espace-client/dossiers/{id}`, ou une lecture à part), avec
   le logo en URL de lecture comme dans `auth`, la couleur `#RRGGBB` facultative, et rien d'autre du cabinet. En
   attendant, l'écran de FE-168 montre la barre aux initiales et à la couleur par défaut de l'application.
+
+- **→ D (2026-12-22, FE-168, points 2 et 8, arbitré par Fable le 22/12, par délégation de l'utilisateur) : deux dettes
+  de l'API de l'espace client** — **ouverte, non prioritaire**.
+  1. **Auteur côté cabinet dans un fil** : servir le **prénom seul** du collaborateur qui écrit (jamais son nom, son
+     e-mail ni son rôle) dans les commentaires de `/api/v1/espace-client/fils/{filId}` ; l'auteur ne porte aujourd'hui
+     que `{ userId, cote }`. En attendant, l'espace écrit « Le cabinet » (le prototype écrit « Awa »).
+  2. **Plusieurs dossiers pour un client** : plus tard, un choix du dossier quand `GET /espace-client/dossiers` en rend
+     plusieurs (forme à proposer par D). En attendant, l'espace ouvre le premier (STORY-1174 : un dossier par client).
+
+- **→ B (auth), copie D (auteur de STORY-1174) (2026-12-22, FE-168, points 4 et 5, arbitré par Fable le 22/12, par
+  délégation de l'utilisateur)** — **ouverte**.
+  1. **Point 4, l'audience dans `EnrolementRequisDto`** : `/auth/accept-invitation` et `/auth/login` rendent
+     `{ enrolementRequis, defi, expireDans }` sans dire si le compte est un client (audience `espace-client`) ou un
+     membre du cabinet. Le front envoie donc tout invité dont le cabinet exige la double authentification vers
+     `/espace/activation`, collaborateur compris, et ne refuse le collaborateur qu'à la fin (« Votre double
+     authentification est activée », ses codes de secours, puis `/login`). Demande : ajouter l'audience (ou un champ
+     `espaceClient: boolean`) à `EnrolementRequisDto`, pour que le collaborateur s'enrôle dans le cabinet.
+  2. **Point 5, le lien de l'e-mail d'invitation d'un `CLIENT_DIRIGEANT`** : il pointe aujourd'hui vers
+     `${APP_PUBLIC_URL}/auth/accept-invitation?token=…` (habillage et marque du cabinet, contraire à AC-P1-1). Il doit
+     pointer vers **`${APP_PUBLIC_URL}/espace/invitation?token=…`**, la page à l'habillage du téléphone livrée par FE-168
+     (même POST `/auth/accept-invitation`). Les invitations des membres du cabinet ne changent pas.
 
 - **→ B (auth), copie D (auteur de STORY-1174) (2026-12-22, FE-167, points 1, 10 et 12, arbitré par Fable le 22/12, par délégation de l'utilisateur)** — **ouverte**.
   1. **Prioritaire** : `GET /organizations/me/acces-client` ouvert au collaborateur, sur les dossiers de sa portée.
@@ -740,13 +1018,14 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
     de D `src/features/ventes/espace/mes-ventes.tsx` (stub de A qui rend une place vide, fichier à D), qui reçoit
     `{ session, dossier }` : la session du client (jeton en mémoire, client d'API de l'espace) et le dossier de la PME
     ouvert (`EspaceClientDossierDto` du BFF). La pastille de l'onglet vient d'une fonction exportée du même fichier
-    (`pastilleMesVentes`, 0 par défaut). D écrit dans `src/features/ventes/` sans toucher au reste ; la barre d'onglets,
+    (`pastilleMesVentes`, 0 par défaut). **L'onglet reste masqué tant que ce fichier est le stub** (point 7, arbitré par
+    Fable le 22/12) : `MES_VENTES_OUVERT`, exporté du même fichier, vaut `false` ; D le passe à `true` avec FE-176. D écrit dans `src/features/ventes/` sans toucher au reste ; la barre d'onglets,
     le layout et les routes `/espace` restent à A (D-L8-1). Les chemins définitifs sont confirmés à l'ouverture de la PR
     front de FE-168 ; D est prévenu à sa fusion.
 
 ## ⚠ Contrats
 
-- 🟡 **FE-159 (21/12, `prospera-comptabilite-service`, titulaire B) — les écritures nées des flux disent un peu plus à
+- ✅ **FE-159 (21/12, fusionné le 22/12, `prospera-comptabilite-service`, titulaire B) — les écritures nées des flux disent un peu plus à
   l'écran.** Ajouts **facultatifs** aux réponses `EcritureDto` de `GET …/ecritures`, `GET …/ecritures/{id}` et de
   l'imputation ; aucune route, aucun droit, aucun champ d'entrée nouveaux ; un lecteur d'aujourd'hui n'a rien à changer.
   - `lettrageAttendu { reference, mode: TOTAL | PARTIEL, reste? }` (annoncé d'abord `lettragePropose`, renommé le 21/12 avant
@@ -758,7 +1037,7 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   - `fait.paie.clotureeLe` : le jour où la paie a été clôturée. Les écritures déjà gardées n'ont ni ce champ ni le rôle.
   - Libellés neufs seulement : « Encaissement … (espèces) », « Frais de l'encaissement … » (la référence n'est plus mise en
     minuscules), « Paie d'octobre 2026 ».
-  - Branche `fe-159-compta`, `prospera-comptabilite-service` #70, à fusionner **après #69** (D, FE-191). Rien à recopier au catalogue (manifeste inchangé).
+  - `prospera-comptabilite-service` **#71** (branche `fe-159-compta-2`, rebasée sur #69 de D), **fusionnée le 22/12 : dev `2a94475`** ; #70 (branche `fe-159-compta`) fermée et remplacée par #71. Rien à recopier au catalogue (manifeste inchangé).
 
 - **2026-12-17 (écarts du lot 9 de A, FE-092 ; recopie de `syscohada-revise@2.7`, feu vert de l'utilisateur du 17/12 ; session A, coordinateur f3)** : `prospera-balance-service` **#218**, branche `a-recopie-2-7`. **balance sert `@2.7` en tête au tag SN, 45 notes** : le paquet de bilan-service #234 (C, dev `ddbe076`) est recopié à l'octet (sha256 `552faefa1e533e4defca616aacbb9d6a21149a6c62db955f001c8842483fb36e`). La note 2 « informations obligatoires » (trame A → D, masse `FISCAL_SYNTHESE`) se place entre la 1 et la 3A ; le reste est celui de `@2.6`. Le pont `SN` sert `['2.7', '2.6', '2.5', '2.4', '2.3', '2.2', '2.1']` : l'habilitation choisit, et un octroi `@2.6` reste servi `@2.6`. Sans route neuve ; `openapi.json` et `MasseNote` inchangés. Suite hors PR : l'octroi de `@2.7` au catalogue (B), relayé par f3. Pour FE-092 (45 notes) : une organisation habilitée `@2.7`.
   - **Fusionné le 18/12** (preuves locales, sans CI GitHub) : balance #218 (dev `f24fbec`, 18/12 ; preuves : référentiel 768/768 sous Node 24, `verification` Docker unit 6874/6874 et e2e 2661/2661, `openapi.json` inchangé).
@@ -1171,11 +1450,11 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   (maquette validée le 29/11) : (1) ranger la pièce exportée au dossier de révision : aucune route ni écran ne la reçoit
   (classement d'archives FE-151 bloqué) — l'écran le dit « pas encore disponible » ; (2) le moteur d'export ne lit ni le logo
   ni la couleur du cabinet (comme pour FE-038). Détail dans `frontend-stories/FE-077.md`.
-- → B (29/11, FE-143, `document-service`, circuit des lots) — **ouverte, à servir avant le code de FE-143** (maquette validée le
+- → B (29/11, FE-143, `document-service`, circuit des lots) — ✅ **close : servie le 01/12** (document-service #45, `GET lots?fonds=` et `fondsNumero` à `POST lots` ; vérifié le 23/12). Demande d'origine (maquette validée le
   29/11) : aucune route ne liste les lots (seuls `POST /lots`, `GET /lots/{id}`, `POST /lots/{id}/etat`) et un lot n'est rattaché
   à aucun client à sa création. Demande : un `dossierId` ou `fondsNumero` facultatif à `POST /lots` et un `GET …/lots?fonds=`.
   Sans cela l'écran ne montre que les lots dont une pièce est déjà au fonds. Détail dans `frontend-stories/FE-143.md` (écart 1).
-- → D (29/11, FE-143, `notification-service`) — **ouverte, non bloquante** : les rappels par e-mail d'un original sorti et rendu
+- → D (29/11, FE-143, `notification-service`) — ✅ **close : servie par STORY-1166** (cloche et e-mail). Demande d'origine : les rappels par e-mail d'un original sorti et rendu
   en retard ne partent pas (le fait n'est pas consommé) ; à couvrir par STORY-1166 du lot 8 (cloche et e-mail des faits `ged.*`)
   si le fait du retard en fait partie. L'écran dit « bientôt », sans rien promettre. Détail dans `frontend-stories/FE-143.md` (écart 4).
 - → B (29/11, FE-151, `document-service`, mémoire de classement, STORY-1100) — **ouverte ; points 2 et 3 à corriger avant le code**
