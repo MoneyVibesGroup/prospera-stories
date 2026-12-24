@@ -28,7 +28,7 @@
 
 export const MANIFESTE_IA = {
   code: 'ia',
-  version: '1.1.0', // 2026-12-23, STORY-1314 : `ia.proposition.decision.refusee@1`
+  version: '1.2.0', // 2026-12-24, STORY-1274 : réalités de `comptabilite` et `balance` ; 1.1.0 : `ia.proposition.decision.refusee@1`
 
   // C1 : aucune dépendance dure (socle de la plateforme seulement). Les quatre logiciels consomment l'IA par la
   // clause C11, sans dépendance dure (FR-40, FR-43) : un module sans IA rend `NON_INSTALLE` ou `INDISPONIBLE`.
@@ -47,6 +47,7 @@ export const MANIFESTE_IA = {
     'ia:journal:lire', // AUD, DPD
     'ia:capacite:consulter', // UM, RM, DSI, DG
     'ia:capacite:couper', // RM pour son périmètre, DG pour toute l'organisation
+    // STORY-1274 (PO, point 21) : pour un cabinet, `CAB_ASSOCIE` a rapport, désaccord, promouvoir et retirer, hors du jeton.
     'ia:rapport:lire', // RM, DSI
     'ia:desaccord:lire', // RM ; l'agent pour ses propres désaccords seulement (FR-75)
     'ia:observation:enregistrer', // UM, pour la personne concernée (FR-22)
@@ -77,6 +78,8 @@ export const MANIFESTE_IA = {
     'ia.proposition.decidee@1', // AD-41 : fait d'intention du module consommateur ; `ia` est le seul écrivain du statut
     // AD-14 : `<module>.realite.constatee@1` (`definitive`, `echeance`), produit par le module qui sait. Noms retenus
     // à ce jour, un par module qui constate la réalité (chaque module les déclare à son manifeste, C5) :
+    'comptabilite.realite.constatee@1', // STORY-1274 : pas encore publié
+    'balance.realite.constatee@1', // STORY-1274 : pas encore publié
     'approvisionnement.realite.constatee@1',
     'caisse.realite.constatee@1',
     'coeur-sfd.realite.constatee@1',

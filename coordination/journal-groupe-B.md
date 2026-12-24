@@ -491,6 +491,13 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ C, et à faire par B (2026-12-24, STORY-1274) : publier la réalité, sans quoi l'IA n'apprend rien.** — ouverte.
+  - `balance.realite.constatee@1` (**C** : `balance/rattachement@1`) et `comptabilite.realite.constatee@1` (**B** : `comptabilite/imputation@1`, `comptabilite/lettrage@1`), un fait par proposition décidée. Schéma : `prospera-plateforme/contrats/ia/faits/realite.constatee.v1.schema.json` ; règles : fiche 1274, « Contrat ».
+  - **À une correction**, aussitôt, `definitive: false`. **À la clôture** du mois, sinon de l'exercice (sans clôture, fin d'exercice + 6 mois), `definitive: true` pour chaque proposition de la période, corrigée ou non. Aucune valeur, aucun nom, aucun montant.
+  - Ajouter le fait à `publie` de vos manifestes le jour où il part.
+- **→ D (2026-12-24, STORY-1274 pour 1288) : l'enveloppe de `GET /api/v1/lectures/corrections`.** — ouverte. Lecture codée pour `{ corrections: [{ lectureId, champ, typeDocument, moteur, versionMoteur, confiance, statut, le }], suivant: "<curseur>" | null }`, tout autre champ ignoré. Dites-nous si vos noms diffèrent. Et il faudra une identité de service pour `ia` dans auth (B, 948).
+- **→ A (2026-12-24, STORY-1274) : l'écran « L'IA a-t-elle raison ? »**, pour l'associé seul (droits par `GET /moi/droits`). — ouverte ; quatre routes et phrases proposées dans la fiche 1274.
+
 - **→ D (2026-12-24, STORY-1321) : un modèle d'e-mail et un champ de la console.** — ouverte ; le modèle avant le code d'auth, le champ à votre prochaine passe de console.
   - **Notification** : modèle `alerte-changement-email-echec`, e-mail, fr et en, sans surcharge, `auth-service` seul appelant ; variables `nom`, `membre`, `motif` ; aucune adresse, aucun lien. `motif` est une phrase courte écrite par auth, dans la langue de l'envoi (fiche, § 3.3) : le modèle la recopie. Proposition : objet « Une alerte de sécurité n'a pas pu être envoyée » ; texte « {{membre}} a changé d'adresse e-mail. L'alerte envoyée à son ancienne adresse n'est pas partie après 72 heures. Motif : {{motif}}. Joignez cette personne autrement : son ancienne adresse est sur sa fiche, dans la console. »
   - **Console** : `derniereAlerte` sur la fiche du compte. `EN_COURS` : « Alerte en cours d'envoi » ; `ACCEPTEE` : « Alerte remise au service d'envoi », jamais « reçue » ; `ECHOUEE` : « Alerte non envoyée », le motif et l'ancienne adresse. Et la vérification d'une ancienne adresse (route ci-dessus) : tracée et limitée à 5 essais par heure, par opérateur et par compte ; au-delà, `429 TROP_DE_VERIFICATIONS`, `Retry-After`, `debloqueLe` ; `503 VERIFICATION_INDISPONIBLE` sans trace possible. Le BFF doit relayer ces codes (fiche, § 3.2 et § 6).
@@ -1146,6 +1153,14 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 
 ## ⚠ Contrats
+
+- **2026-12-24 : STORY-1274, la boucle locale de l'IA — `prospera-plateforme`, `prospera-ia-service`, `prospera-auth-service`, `prospera-agent-instance`, annoncé avant le code.** Contrat complet : `stories/STORY-1274.md`. Ajouts seuls ; étiquette `contrats-ia` à poser par B.
+  - **Fait neuf `<module>.realite.constatee@1`** : `propositionId`, `issue` (`PROPOSITION_CONFIRMEE`, `DECISION_CONFIRMEE`, `AUTRE_VALEUR`, `NON_OBSERVABLE`), `definitive`. `propositionId` remplace l'`objetRef` d'AD-14.
+  - **Pack cabinet 2026.12** : ligne `apprentissage` `{ horizonJours, attendLaCloture, regle }` sur l'imputation (90 j), le lettrage (90 j) et le rattachement (365 j). Règle publiée avec ses cas d'essai : `qui-avait-raison.json`.
+  - **Proposition** : `provenance.empreinteCalibration` facultatif ; présent, `maturite` vaut `N2`. Le contenu ne change jamais, seule `confiance` bouge.
+  - **Routes neuves d'`ia`** : `GET …/apprentissage/qui-avait-raison`, `GET …/apprentissage/calibrations`, `POST …/calibrations/{empreinte}/activer`, `POST …/calibrations/revenir`. Refus : `404 INTROUVABLE`, `409 PROMOTION_REFUSEE`, `503 DROITS_INDISPONIBLES`.
+  - **Quatre droits à `CAB_ASSOCIE`, hors du jeton** : `ia:version:promouvoir`, `ia:version:retirer`, `ia:desaccord:lire`, `ia:rapport:lire`. À lire par `GET /moi/droits`.
+  - **Réglages** : `IA_CALIBRATION_HEURE`, `IA_CALIBRATION_FENETRE`, `IA_ROLE`, `AUTH_SERVICE_URL` sur `ia` ; `AGENT_IA_CALIBRATION_FENETRE` sur l'agent.
 
 - **2026-12-24 : STORY-1321, `auth-service`, l'alerte à l'ancienne adresse quand un compte change d'e-mail — annoncé avant le code** (après la branche des invitations). Contrat complet et exemple JSON : `stories/STORY-1321.md`, § 3. Ajouts seuls.
   - **Champ neuf `derniereAlerte: { type, etat, motif, le, changementLe, ancienneAdresse } | null`** sur `members[]` de `GET /admin/organizations/{id}` et sur `GET /admin/users`, pour `PLATFORM_ADMIN` et `PLATFORM_SUPPORT` ; clé absente pour tout autre rôle et sur son propre compte. `ancienneAdresse` : `null` sauf si l'alerte a échoué.

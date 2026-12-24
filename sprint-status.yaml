@@ -933,6 +933,15 @@ reserved_ranges:
     note: >-
       Demande de A pour FE-165 (amende STORY-1164). Contrat publié avant le code, aucun code écrit ; points au PO
       31 à 35 tranchés le 24/12 (§ 14 de la fiche). Fiche : stories/STORY-1318.md.
+  - range: "STORY-1274"
+    status: "in-progress"
+    owner: "Groupe B, lot 10 (13 pts), code écrit par A en relais — la boucle locale de l'IA : écarts, « qui avait raison », calibration de nuit de la confiance ; prospera-ia-service, prospera-plateforme, prospera-auth-service, prospera-agent-instance"
+    source_doc: "prospera-stories/stories/STORY-1274.md"
+    reserved_on: "2026-12-24"
+    note: >-
+      EPIC-256. Contrat `realite.constatee@1`, ligne `apprentissage` du pack et `empreinteCalibration` annoncés avant le
+      code ; étiquette `contrats-ia` à poser par B. Points au PO 21 à 23 tranchés le 23/12. Bloque STORY-1275. Fiche :
+      stories/STORY-1274.md.
   - range: "STORY-1317"
     status: "in-progress"
     owner: "Groupe B, lot 10 (5 pts) — le modèle d'IA prêt : chauffe au démarrage, état prêt / en chargement / absent, motif propre, délai adapté à la machine ; prospera-ia-service, prospera-plateforme"
