@@ -59,7 +59,8 @@ de financement lit la version en vigueur sans changer d'appel.
   décote d'une garantie, seuil de la générique ou d'une banque. Chaque ligne : `chemin`, `phrase`, `avant`, `apres`.
 - **D-1265-10 — La relecture** (AP-50 §6, question 4) : une banque (2 à 120 caractères) et une date (pas dans le futur),
   une seule fois par version (`EXIGENCES_DEJA_RELUE`), qui la note et quand. La 1.0 se relit aussi. Une version relue
-  perd la mention « à relire par une banque » ; une nouvelle version naît « à relire ».
+  perd la mention « à relire par une banque » ; une nouvelle version naît « à relire ». *Remplacée par l'amendement 2 du 24/12 :
+  une relecture par banque.*
 - **D-1265-11 — La lecture par le dossier ne change pas d'appel** : le port `SourceDesExigencesBancaires` (`enVigueur`,
   `lire`) lit la 1.0 du code et les versions en base ; la version programmée n'est jamais en vigueur avant sa date ; un
   dossier garde la version lue à l'ajout de la banque (STORY-1105, inchangé).
@@ -80,6 +81,25 @@ de financement lit la version en vigueur sans changer d'appel.
   ressert jamais, même après un abandon ou une publication.
 - **D-1265-10, étendu** : la relecture rend qui l'a saisie et quand.
 
+## Amendement 2 du 2026-12-24 (AP-50, arbitrage e du PO, contrat de C ; code posé sur `bilan-service` #249, non fusionné au moment d'écrire)
+
+- **D-1265-10, remplacée : une relecture par banque.** Elle ne couvre que la liste de la banque qui a relu, dans la version relue.
+  `POST /versions/{version}/relecture` : `{banque, date, origine}`. `banque` est le **code** d'une banque de la version, jamais la
+  générique, qui ne se relit pas ; `origine` dit qui a confirmé et comment (3 à 500 caractères, obligatoire). Valeur fautive ou
+  absente : 422 `EXIGENCES_VALEUR_HORS_LIMITES`, `details.chemin` = `banque`, `date` ou `origine`. La même banque une seconde fois : 409
+  `EXIGENCES_DEJA_RELUE`, `details` = `{version, banque}`.
+- **La console** rend par version `relectures[]` (`banque`, `nom`, `date`, `origine`, `saisiePar`, `saisieLe`) et `banquesARelire[]`
+  (`code`, `nom`, sans la générique). `relecture`, `aRelire` et `mention` n'y sont plus.
+- **Le dossier du cabinet** (`GET …/exigences`) : `banques[]` reçoit `generique`, `aRelire` et `relueLe` (la date de la banque, ou
+  `null`). `referentiel.versions[].aRelire` reste, vrai si une banque rendue garde cette version sans l'avoir relue (la générique compte
+  comme non relue) ; `mention` disparaît. Ni l'origine ni l'opérateur n'y sortent.
+- **Rangement** : collection neuve `exigences_bancaires_relectures_par_banque`, index unique `{version, banque}`. L'ancienne garde en base
+  un index unique sur `version` ; ses relectures, sans origine, ne se lisent plus. Rien à migrer.
+- **D-1265-2, D-1265-6 et D-1265-7 : la révision est obligatoire.** `DELETE /brouillon?revision=N` et `POST /versions` (`revision`) :
+  absente, vide, répétée ou non numérique, 400. Brouillon réécrit, publié ou abandonné entre-temps : 409 `CONFLIT_CONCURRENT`, rien
+  n'est effacé ni publié. À l'abandon, le 409 vient de l'écriture elle-même. Publier sans brouillon rend donc `CONFLIT_CONCURRENT` ;
+  `EXIGENCES_RIEN_A_PUBLIER` reste pour un brouillon identique à la version en vigueur.
+
 ## Critères d'acceptation
 
 1. **Étant donné** un porteur de `catalog:read` **quand** il lit la route **alors** il voit la 1.0 en vigueur (« à relire
@@ -98,8 +118,15 @@ de financement lit la version en vigueur sans changer d'appel.
 7. **Différences** : celles de la 1.1 avec la 1.0 = une ligne, « La validité de « Attestation CNSS » passe de 3 mois à
    6 mois. » ; une banque ajoutée, une décote et un seuil changés en donnent chacun une.
 8. **Relecture** : « BOA Togo », hier ⇒ la version n'est plus « à relire » ; une seconde ⇒ `EXIGENCES_DEJA_RELUE` ; une
-   date future ⇒ `EXIGENCES_VALEUR_HORS_LIMITES` ; une version inconnue ⇒ 404 `VERSION_INTROUVABLE`.
+   date future ⇒ `EXIGENCES_VALEUR_HORS_LIMITES` ; une version inconnue ⇒ 404 `VERSION_INTROUVABLE`. *(Remplacé par 10.)*
 9. **Figée** : aucune route ne réécrit le contenu d'une version publiée (balayage des routes du contrôleur).
+10. **Relecture par banque** (amendement 2) : BOA Togo relit la 1.0 ⇒ BOA n'est plus « à relire », Orabank et Ecobank le restent ;
+    Orabank relit ensuite la même version ; BOA une seconde fois ⇒ `EXIGENCES_DEJA_RELUE` ; un nom au lieu du code, la générique, une date
+    future, une origine absente ou trop courte ⇒ 422 avec le chemin.
+11. **Le dossier** (amendement 2) : une demande chez Orabank (relue) et Ecobank (non relue) rend la date pour la première, `null` pour la
+    seconde, et la version « à relire » ; l'origine et l'opérateur n'apparaissent nulle part dans la réponse.
+12. **Abandon** (amendement 2) : à la révision lue ⇒ effacé ; réécrit par un autre, déjà publié ou déjà abandonné ⇒ 409, rien n'est
+    effacé ; sans révision valable ⇒ 400.
 
 ## Contrat (annoncé avant le code, journal de C « ⚠ Contrats »)
 
@@ -111,7 +138,7 @@ du droit dans `permission.enum.ts` du catalogue.
 ## Hors périmètre
 
 L'écran (AP-50, A), le relais du BFF (B), le droit dans auth (D) ; la notification des cabinets quand une exigence
-change ; l'import d'un fichier ; l'historique des relectures par banque (une seule par version) ; les règles de
+change ; l'import d'un fichier ; l'historique des relectures (une seule par banque et par version) ; les règles de
 crédibilité des hypothèses (STORY-1111, non éditables).
 
 ## Preuves attendues
