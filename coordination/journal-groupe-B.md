@@ -487,6 +487,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ auth-service (2026-12-24, STORY-1318) : combien de comptes clients actifs sur un dossier.** — ouverte ; B peut la coder avec 1318.
+  - `GET /api/v1/organizations/me/acces-client/actifs?dossierId=` → `200 {"actifs": 2}` ; tout membre du cabinet (jeton client : 403) ; organisation du jeton ; « actif » = accès `INVITE` et compte `ACTIVE` (règle de `DestinatairesDuDossierService`) ; ni nom ni adresse ; dossier inconnu → `0`.
+
 - **→ D (2026-12-23, STORY-1317, document-service) : la lecture d'une pièce pendant que le modèle se charge.** — ouverte ; à prendre avec la copie de `contrats-ia-v19`.
   - `PHRASE_PAR_MOTIF` : ajouter `MODELE_EN_CHARGEMENT` (proposition : « L'assistant se prépare : la pièce reste à saisir, vous pouvez réessayer dans quelques minutes. »). Sans elle, l'écran montre `PHRASE_PAR_DEFAUT` : rien ne casse, mais personne ne sait qu'il suffit d'attendre.
   - Le motif arrive tout de suite et rien n'est parti au modèle : la même demande peut être refaite telle quelle, la pièce non lue n'est pas gardée.
@@ -1123,6 +1126,9 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 
 ## ⚠ Contrats
+
+- **2026-12-24 (demandes de A, FE-165) : STORY-1318, le reporting mensuel corrigé — `prospera-comptabilite-service`, annoncé avant le code.** Contrat complet et exemple JSON : `stories/STORY-1318.md`. Ajouts seuls au JSON de `GET …/reporting/mois/{periode}` : `entete`, `arrete`, `charges`, `chiffres.*.charges`, `serieChiffreAffaires`, `echeancier`, `tresorerie.repartition`, `tresorerie.a30JoursSansRetards`, `obligations.{fiscal,social,complet,sansDate}` (états `DISPONIBLE`, `NON_ETABLI`, `INCONNU`, `INDISPONIBLE`). Route neuve `…/mois/{periode}/apercu`. Refus neufs à l'envoi : 422 `REPORTING_SANS_DESTINATAIRE`, 503 `DESTINATAIRES_INDISPONIBLES`, 503 `REPORTING_NOM_INDISPONIBLE`.
+  → A : l'envoi recalcule tout et fige les chiffres du moment de l'envoi, pas ceux de la clôture (§ 6) ; pas de « chiffres du mois précédent » (relire le mois d'avant). → C : notre sortie ne changera pas quand ta lecture unique remplacera le calendrier (§ 4).
 
 - **2026-12-23 (demande de A, FE-143 ; arbitrage du PO, point 25) : `prospera-dossier-service`, la lecture des dossiers par l'archiviste — annoncé avant le code.** Ajouts seuls : `GET /dossiers` et `GET /dossiers/{id}` ne changent pas, et la fiche complète répond toujours 404 à un archiviste non contributeur.
   - **`GET /api/v1/archives/dossiers`** `?page=` (1 par défaut, 10 000 au plus) `&size=` (25 par défaut, ramené à 100 sans erreur) `&q=` (120 caractères au plus) → `200 { lignes[], total, page, size }`. **Tous** les dossiers du cabinet du jeton, archivés compris, triés par raison sociale puis par identifiant.

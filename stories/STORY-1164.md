@@ -5,6 +5,9 @@ Status: done — **livrée le 2026-12-07** : prospera-comptabilite-service **#47
 (stories **#1295**, `main` `c6f9054`) ; voir « Livraison ». Lot 8 de B, n° 22, `coordination/PLAN-LOT-8-2026-11-27.md`
 §2.1 ligne 22 ; identifiant réservé le 26/11, D-L8B-1.
 
+> **Amendée le 2026-12-24 par [STORY-1318](STORY-1318.md)** (demandes de A pour FE-165) : noms et libellés du PDF,
+> échéances, champs ajoutés, aperçu, refus d'envoi, signes. Le contrat à coder est celui de 1318.
+
 **Épic :** EPIC-276 · **Points :** 5 · **Dépôts :** `prospera-comptabilite-service` (tout sauf `import-ecritures` et
 `automatisation`, à D) ; `platform-catalog-service` (recopie du manifeste `comptabilite` 0.21.0) ; `prospera-stories`
 (source du manifeste). **Dépend de :** STORY-1147 (livrée).
