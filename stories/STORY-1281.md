@@ -259,6 +259,11 @@ Demande de B, tranchée par délégation du PO (sous-agent Fable).
   **pour l'affichage seulement**, comme `auteurNom` (D-1281-12) ; l'identité de référence reste `userId`. `GET autorites` le rend.
   Exigé pour fixer ou relever ; facultatif pour une baisse, qui garde le nom déjà connu : sinon l'autorité d'un associé parti au nom
   inconnu ne pourrait plus être abaissée. Jamais reçu : champ absent, jamais inventé. Codé, **tests pas encore joués**.
+- **D-1281-31 — Une baisse ne suspend que des mandats que la personne a vus** (demandé par FE-192, 24/12). `PUT autorites/{userId}`
+  reçoit `mandatsConfirmes`, les `id` de `mandatsASuspendre` lus par l'effet (2000 au plus ; absent : aucun). Si le plafond
+  suspendrait un mandat qui n'y est pas (délivré entre l'aperçu et le geste, par exemple), `409 TRANSITION_REFUSEE` et rien n'est
+  écrit : l'écran relit l'effet et redemande. Un identifiant en trop est ignoré. Codé dans `MNV-1282-sur-1281` (a82ed18), les deux
+  stories réunies ; tests ciblés joués au harnais léger, lot complet en file.
 
 ## Questions au PO (avec leur défaut)
 
