@@ -1561,9 +1561,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Réponses aux demandes reçues
 
-- **← A (22/12, #1713 / #1717, FE-168) : nom, logo et couleur du cabinet au jeton client : servie par une PR ouverte,
-  non fusionnée** : `prospera-admin-panel-service` **#57** (`61edba3`), `GET /api/v1/espace-client/cabinet`. Forme et
-  décisions dans « ⚠ Contrats » (entrée du 22/12). Fusion au tour de D, après la preuve sur la vraie pile.
+- **← A (22/12, #1713 / #1717, FE-168) : nom, logo et couleur du cabinet au jeton client : SERVIE ET FUSIONNÉE
+  (24/12)** : `prospera-admin-panel-service` **#57** (`dev` `7acab75`), `GET /api/v1/espace-client/cabinet`. Forme et
+  décisions dans « ⚠ Contrats » (entrée du 22/12). Prouvée sur la vraie pile, 5 tests sur 5.
+  ⚠ **Pas de vrais clients avant la limite par utilisateur dans `auth`** (B, après #85) : voir « ⚠ Contrats ».
 - **← C (08/12, STORY-1227) : miroir des paquets de `dossier-service`, `syscohada-revise@2.5` — servie par B** :
   prospera-dossier-service **#73**, `dev` **`020a8c8`** (B l'a faite dans sa PR, après sa recopie @2.5 dans balance ;
   fiche STORY-1227, main 393f1b8). Rien à faire chez D ; `dossier-service` rendu à B (« Passations »).
@@ -2257,7 +2258,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## ⚠ Contrats
 - **SERVI (2026-12-22, demande #1717 de A, FE-168, AC-P1-1 et AC-P1-2) : la marque du cabinet au jeton client**
-  (`prospera-admin-panel-service` **#57**, branche `MNV-1717-marque`, `61edba3`, **non fusionnée** ; dossier `src/espace-client/` de D seulement).
+  (`prospera-admin-panel-service` **#57**, **fusionnée le 24/12**, `dev` `7acab75` ; dossier `src/espace-client/` de D seulement).
   - **Route** : `GET /api/v1/espace-client/cabinet`, sans paramètre, **jeton du client seul** (audience `espace-client`, rôle `CLIENT_*`).
     Un jeton du cabinet reçoit 401 et `auth` n'est pas appelé.
   - **Réponse 200**, avec `Cache-Control: no-store` :
@@ -2280,9 +2281,12 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
     - D-1717-3 : couleur `#RRGGBB` en majuscules ; logo `http(s)` absolu de 4 096 caractères au plus (ni `javascript:` ni `data:`) ;
     - D-1717-4 : `no-store`.
   - **→ A (FE-168)** : brancher ce contrat dans `src/lib/espace-client/` (type tiré du contrat OpenAPI de l'espace)
-    quand #57 sera fusionnée, à la place de la barre par défaut.
-  - **Reste au tour Docker de D** : jeton client réel → BFF → vrai `auth` → logo MinIO présigné lisible ; jeton du
-    cabinet refusé ; limite par IP d'`auth` vue à travers le BFF (`X-Forwarded-For` relayé).
+    maintenant que #57 est fusionnée, à la place de la barre par défaut.
+  - **Prouvé sur la vraie pile (passe D1, 24/12)** : vrai client invité et enrôlé au second facteur → BFF → vrai `auth` ;
+    nom, couleur et logo MinIO présigné affiché par le navigateur ; jeton du cabinet, de la plateforme ou absent : 401.
+  - **⚠ Condition d'ouverture** : `auth` compte par adresse, et le BFF n'en a qu'une. Tous les clients partagent donc
+    100 lectures par minute, puis reçoivent un 429 (mesuré). La route **ne s'ouvre pas à de vrais clients** avant le
+    portage par B de la limite par utilisateur dans `auth` (jeton `espace-client`, 600 par minute et par client, après sa PR #85).
 - **ANNONCÉ (2026-12-19, STORY-1300, poste 2, avant le code) — le dossier de recouvrement** (fiche `stories/STORY-1300.md`, D-1300-1 → 11) : `prospera-recouvrement-service`, `/api/v1/recouvrement` : `GET /dossiers`, `GET /dossiers/{id}`, `GET /dossiers/chiffres`, `POST /dossiers` (ouverture à la main), `POST /dossiers/{id}/notes`, `/annulations`, `/cloture`, `POST /dossiers/balayage`. Le dossier a un sujet `{ genre, id }` (TIERS au distributeur, PRET à l'IMF), un statut dérivé du journal (ajout seul, auteur et heure), s'ouvre seul depuis `paiement.creance.changed@1` (déjà au manifeste), au plus un dossier ouvert par sujet. **Droit neuf `recouvrement:creance:abandonner` (DAF seul)** → **B : à ajouter au catalogue d'auth-service et au rôle DAF**. Rien n'est publié (l'outbox et `recouvrement.dossier.changed@1` viennent avec 1304). → **D (reseau/pdv)** : un fait donnant le nœud (zone) du tiers, pour la portée de « Mes dossiers » (Q-PO-1300-3). → **D (écrans)** : « Mes dossiers » lit `GET /dossiers`.
 - **ANNONCÉ (2026-12-19, STORY-1301, poste 2, avant le code) — l'échelle d'escalade paramétrable et la file du jour** (fiche `stories/STORY-1301.md`, D-1301-1 → 13 ; réalise **FR-114 et FR-120**, la liste dit « FR-115 » qui est la relance, 1302) : `prospera-recouvrement-service`, `/api/v1/recouvrement` : `GET /echelle`, `GET /echelle/versions/{n}`, `PUT /echelle` (`regle:definir`, versionné et tracé, motif de `terrain_parametres`), `GET /file-du-jour` (triée par valeur espérée = reste dû × probabilité FR-117, capacité 12 par appelant, action recommandée lue de l'échelle), `POST /dossiers/{id}/reports`, `POST /dossiers/balayage` (+ `paliersConsignes`). Faits de journal neufs `PALIER_ATTEINT` (le palier atteint, consigné une fois, `execution.etat` A_EXECUTER | A_VALIDER) et `REPORTE`. Collection `recouvrement_echelles`. **Rien n'est exécuté** : port `ExecuteurDePalier` / jeton `EXECUTEURS_DE_PALIER` (vide) où 1302 (relance), 1304 (blocage, alerte direction) et 1305 (visite) s'inscrivent ; blocage = palier au délai 61. Aucun fait Kafka, aucun droit neuf, manifeste inchangé. → **B** : `recouvrement:regle:definir` à `DIST_ADMIN` et au DAF (FR-114). → **D (écrans)** : « File du jour » et « Échelle ».
 - **ANNONCÉ (2026-12-20, STORY-1302, poste 2, avant le code) — la relance qui part vraiment, WhatsApp avec repli SMS** (fiche `stories/STORY-1302.md`, D-1302-1 → 14 ; réalise **FR-115** du PRD, la liste dit « FR-116 » qui est le paiement depuis le dossier, 1305) : `prospera-recouvrement-service`, `/api/v1/recouvrement` : `POST /dossiers/{id}/relances` (`recouvrement:relance:envoyer`, `Idempotency-Key`, **202** « demandée » : l'envoi n'est dit fait qu'à l'accusé), `GET /dossiers/{id}/relances` (tentatives, échec final visible), `PUT|GET /dossiers/{id}/contact` (contact saisi au dossier tant que `pdv` ne le publie pas), `POST /dossiers/balayage` (+ `relances`). Faits de journal : `RELANCE_DEMANDEE`, `RELANCE_ECHOUEE`, `RELANCE_NON_ENVOYEE`, `CONTACT_RENSEIGNE` ; `RELANCE_ENVOYEE` (et `EN_RELANCE`) **à l'accusé seulement**, non annulable ; auteur `SYSTEME:RELANCE` pour une relance de palier. **Consomme** `notification.envoi.delivre|lu|echoue` (manifeste amendé à la source) ; **ne publie rien** ; collections `recouvrement_relances`, `recouvrement_contacts`. Envoi par la route directe `POST /api/v1/service/envois` de `notification` (contrat existant) ; **repli SMS piloté par `recouvrement`**, un canal à la fois. **`prospera-notification-service` (PR `MNV-1302`, additive)** : appelant `recouvrement-service`, modèles système `recouvrement-rappel-preventif|relance-douce|relance-ferme` (sms, whatsapp, email, fr/en). → **poste 1 / exploitation** : jeton `recouvrement-service` dans `JETONS_DE_SERVICE` de `notification`, **approbation des modèles WhatsApp** chez le fournisseur, `NOTIFICATION_SERVICE_URL` et `NOTIFICATION_JETON_DE_SERVICE` côté recouvrement. → **1303** : réutiliser `RelanceService`. → **D (écrans)** : « Envoyer maintenant » = `POST …/relances`.
