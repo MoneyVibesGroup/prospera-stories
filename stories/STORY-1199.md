@@ -3,6 +3,9 @@
 Status: done — livrée le 2026-12-09 (plateforme #55 (dev 02fa2a0, contrats-agent-v1.10), agent #14 (dev fdd23f3, agent-0.12.0), centrale #15 (dev 47b5ebd), paiement #138 (dev 6954331), auth #71 (dev 7d4d3c1)) ; fiche écrite juste avant de coder (lot 8, n° 33 de B ; `coordination/PLAN-LOT-8-2026-11-27.md` §2.2,
 ligne 33 ; identifiant réservé par le plan).
 
+> **Amendée le 2026-12-24 par STORY-1351 :** la signature d'un abonnement n'écrit plus aucune ligne de consentement. Le point 6
+> des critères et D-1199-10 ne valent plus que pour le DG et les clauses.
+
 **Épic :** EPIC-157 (consentements et indicateurs de niveau 0) · FR-27 · FR-35 · AD-13 (les consentements vivent sur
 l'instance ; Money Vibes n'en a qu'une copie signée), AD-4 (le registre dans l'état de confiance), AD-22 (le DG enregistré,
 transmis par l'état voulu), AD-37 (la commande revérifiée par l'agent), AD-36 (l'exécuteur applique, le contact parle), AD-17

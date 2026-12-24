@@ -1147,6 +1147,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## ⚠ Contrats
 
+- **2026-12-24 : STORY-1351, signer un abonnement n'est plus consentir — `prospera-plateforme` (`contrats/agent/consentements.json`), `agent-instance`.** Fiche : `stories/STORY-1351.md`. Étiquette à poser par B : la suivante de `contrats-agent-v1.15`.
+  - `paiement.abonnement.contrat.signe` donne toujours le DG et les clauses à l'agent de la plateforme ; **il n'écrit plus aucune ligne au registre**, pour aucune des quatre finalités. Le fait lui-même ne change pas.
+  - `plateforme.regleDuNiveau` : le niveau devient le **plafond** de la clause. Aucun schéma, aucun code, aucun événement ne change ; `CONSENTEMENT_DONNE` n'est plus journalisé à la signature.
+  - Un contrat neuf ne redonne pas un accord retiré et ne change pas un accord en vigueur.
+  - **Tant qu'aucun écran ne dépose `CONSENTEMENT_DONNER`, aucun cabinet de la plateforme n'a d'accord en vigueur** : ni repères de secteur (1255), ni export (1201, 1202, 1275).
+
 - **2026-12-24 : STORY-1321, `auth-service`, l'alerte à l'ancienne adresse quand un compte change d'e-mail — annoncé avant le code** (après la branche des invitations). Contrat complet et exemple JSON : `stories/STORY-1321.md`, § 3. Ajouts seuls.
   - **Champ neuf `derniereAlerte: { type, etat, motif, le, changementLe, ancienneAdresse } | null`** sur `members[]` de `GET /admin/organizations/{id}` et sur `GET /admin/users`, pour `PLATFORM_ADMIN` et `PLATFORM_SUPPORT` ; clé absente pour tout autre rôle et sur son propre compte. `ancienneAdresse` : `null` sauf si l'alerte a échoué.
   - **Route neuve** : `POST /admin/users/{id}/ancienne-adresse/verification` `{ adresse }` → `{ resultat: "CONFIRMEE" | "DIFFERENTE" | "INCONNUE" }`, mêmes rôles.

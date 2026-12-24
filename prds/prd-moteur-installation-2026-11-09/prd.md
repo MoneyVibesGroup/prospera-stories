@@ -1400,8 +1400,10 @@ passe par la garde du registre (FR-27). La validation juridique de ces clauses e
   une désignation écrite est un document signé par lui, dont la référence est rangée au registre.
 - Chaque don et chaque retrait sont journalisés ; le client consulte ce journal.
 - Sans contrat client signé portant la clause correspondante, aucun consentement ne s'enregistre.
-- **Sur la plateforme**, les clauses du contrat d'abonnement s'enregistrent au registre **à la signature**,
-  une ligne de niveau 3 par finalité (décision du PO, 2026-11-10) ; elles se retirent comme les autres.
+- **Sur la plateforme**, la signature de l'abonnement enregistre le dirigeant et les clauses, **jamais un
+  consentement** : l'accord est un geste séparé du dirigeant, jamais coché d'avance, et le refuser ne change ni le
+  prix ni le service. (Arbitrage du 2026-12-24, STORY-1351 ; remplace la décision du PO du 2026-11-10, qui écrivait
+  une ligne de niveau 3 par finalité à la signature.)
 - Le registre vit sur l'instance (sur site) ou sur la plateforme ; il fait partie de l'**état de
   confiance** (NFR-11) : une sauvegarde ne le restaure jamais, et un retrait tient même après une
   restauration.
