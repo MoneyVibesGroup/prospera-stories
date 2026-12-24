@@ -321,6 +321,9 @@ export const MANIFESTE_SINISTRES = {
     'GET /api/v1/sinistres/dossiers/{id}/delais-legaux', // STORY-1294 : le chronomètre légal du corporel automobile, ses suspensions et la pénalité de 5 % par mois exposée (FR-85), figée
     'GET /api/v1/sinistres/offres/a-envoyer', // STORY-1293 : l'alerte des offres validées non envoyées, terme en heures ouvrées et retard (FR-84), figée
     'GET /api/v1/sinistres/dossiers/{id}/decision', // STORY-1290 : la fiche de décision figée à l'envoi en validation, ses tolérances et les renvois motivés (FR-77, FR-80), figée
+    'GET /api/v1/sinistres/pilotage/cockpit', // STORY-1345 : le cockpit du rôle, calculé à la lecture (FR-206, FR-207, FR-228), figée
+    'GET /api/v1/sinistres/pilotage/indicateurs/{code}/lignes', // STORY-1345 : la liste qu'un nombre du cockpit compte (FR-212), figée
+    'GET /api/v1/sinistres/pilotage/indicateurs/{code}/export', // STORY-1345 : la même liste en tableur (FR-213), figée
     'GET /api/v1/instance/sinistres/{organisationId}/export',
   ],
 
