@@ -294,6 +294,9 @@ export const MANIFESTE_SINISTRES = {
     'GET /api/v1/sinistres/dossiers/{id}', // [proposition]
     'GET /api/v1/sinistres/recherche', // [proposition, FR-150]
     'GET /api/v1/sinistres/journal', // [proposition, `sinistres:journal:consulter`]
+    'GET /api/v1/sinistres/journal/mon-historique', // STORY-1324 : les consultations de l'agent du jeton (FR-158), figée
+    'GET /api/v1/sinistres/journal/export', // STORY-1324 : l'export JSON ou CSV du journal, AUD (FR-158, FR-211), figée
+    'GET /api/v1/sinistres/journal/integrite', // STORY-1324 : la chaîne d'un agent est-elle intacte, AUD (AD-17), figée
     'GET /api/v1/sinistres/files/{file}', // STORY-998 : les files de travail par rôle (FR-147, FR-148), figée
     'GET /api/v1/sinistres/activite/agents-inactifs', // STORY-999 : les agents sans écriture depuis 10 jours ouvrés (FR-144), figée
     'GET /api/v1/sinistres/gestionnaires', // STORY-1002 : le registre des gestionnaires et leur charge pondérée (FR-51), figée
