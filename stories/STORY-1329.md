@@ -1,6 +1,6 @@
 # STORY-1329 : le terrain apprend les commerciaux et l'état des tiers, et propose le plan chaque soir
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-24 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-24 **avant le code**.
 
 **Épic :** EPIC-233 (le terrain). **Exigences :** FR-173 (le serveur propose chaque soir, pour le lendemain ouvré, le plan de chaque agent ; le
 superviseur le valide ou le retouche), FR-100 (l'agent lit **son** plan : il faut donc relier un commercial à son compte). **Dépôt :**
@@ -53,7 +53,7 @@ lance la proposition du soir (FR-173). Cette story branche les deux faits et la 
   `plusAncienneEcheanceLe` et sa propre révision `echeanceRevision`, jamais `segment`, `reclamationOuverte`, `lancementEnCours` (que d'autres faits
   poseront ; la ligne neuve naît `ACTIF_FIDELE`, sans réclamation ni lancement, révision 0). `poserEtatDuTiers` (pose complète de 1306) **n'est donc plus
   l'écrivain de l'échéance** : il reste réservé à ces trois dimensions, et la story qui les consommera le restreindra à elles.
-- **D-1329-7 — La révision de l'échéance d'un Tiers est la somme des révisions de ses créances.** Chaque fait appliqué fait monter exactement la révision
+- **D-1329-7 — La révision de l'échéance d'un Tiers est la somme des révisions de ses créances (amendé à la livraison).** Chaque fait appliqué fait monter exactement la révision de l'échéance ; l'ordre d'arrivée n'y change rien. **Une créance qui change de Tiers n'est pas recalculée sur les deux Tiers : elle est ÉCARTÉE (motif `TIERS_CHANGE`)**, le Tiers étant l'identité de la facture.
   d'une créance : la somme croît **strictement** à chaque fait appliqué et ne bouge pas à un rejeu ; deux faits du même Tiers traités en même temps
   calculent chacun une somme, la plus haute gagne (mise à jour conditionnelle `echeanceRevision < somme`), et le dernier fait appliqué calcule après sa propre
   écriture : l'état final est celui de toutes les créances. Une créance qui **change de Tiers** met à jour les deux Tiers. Rejouer tout le topic reconstruit
@@ -123,7 +123,7 @@ lance la proposition du soir (FR-173). Cette story branche les deux faits et la 
   demain ne compte pas aujourd'hui ; sans affectation en vigueur le dernier nœud reste.
 - **AC-3 (la créance)** : un fait de facture est projeté ; un fait de révision plus basse ou égale est ignoré ; une source inconnue, un périmètre autre que la
   société, une échéance illisible sont écartés avec leur motif.
-- **AC-4 (l'état du Tiers)** : la plus ancienne échéance **due** du Tiers ; payée ou clôturée, elle sort ; sans créance due : nul ; deux créances : la plus
+- **AC-4 (l'état du Tiers)** : la plus ancienne échéance **due** du Tiers ; payée ou clôturée, elle sort ; sans créance due : nul ; deux créances : la plus Une créance dont le Tiers change est écartée (`TIERS_CHANGE`), pas recalculée sur les deux Tiers.
   ancienne ; la ligne du Tiers ne perd ni son segment, ni sa réclamation, ni son lancement ; un fait rejoué ou désordonné ne régresse pas ; une créance qui
   change de Tiers met les deux à jour.
 - **AC-5 (le motif)** : une créance échue depuis 8 jours (seuil 7), lue de Kafka, fait passer le Tiers en `RELANCE_IMPAYE` dans le plan du soir ; depuis
@@ -143,3 +143,11 @@ lance la proposition du soir (FR-173). Cette story branche les deux faits et la 
 Lint, `tsc`, build, unitaires (règles pures, projections et tâche sur dépôts en mémoire), e2e (câblage), intégration sur un vrai MongoDB 7 en jeu de répliques
 lancé localement, mutations. **À prouver sur le poste 1** : `docker compose up` (câblage Nest des deux consommateurs et de la tâche), vrai broker Kafka avec
 les deux topics (création avant abonnement, rattrapage depuis le début), la tâche sur plusieurs instances, un aller-retour réel avec `reseau` et `paiement`.
+
+## Livraison (poste 2)
+
+- **PR de code** : `MoneyVibesGroup/prospera-terrain-service` #9, branche `MNV-1329` (base `MNV-1309`, tête e052d61), non fusionnée. Ordre : #5 → #6 → #7 → #8 → #9. Manifeste `terrain` recopié (stories #1850, commit `cf2d194`).
+- **Prouvé sans pile** : eslint, `tsc`, build propres ; unitaires 674/674 (doublure locale du binding Kafka) ; e2e 53/53 ; `test:int` sur MongoDB 7 local en jeu de répliques 9 suites / 66 tests ; mutations : 79 unitaires tués (1 équivalent), 11 sur le dépôt Mongo tués ; garde de câblage Nest verte.
+- **Écarts** : (1) `EtatDesModulesModule` importé dans `TerrainModule` (trouvé par la garde de câblage) ; (2) créance changeant de Tiers = ÉCARTÉE `TIERS_CHANGE` (D-1329-7, AC-4 amendés) ; (3) `EtatDuTiersLu.revision` accepte 0 et porte `echeanceRevision` ; (4) `parametres.soir` optionnel à la proposition, complété par défaut pour les versions anciennes.
+- **Reste au poste 1** : `docker compose up` ; vrai broker Kafka avec `reseau.commercial.changed` et `paiement.creance.changed` (création avant abonnement, rattrapage) ; tâche du soir sur plusieurs instances ; aller-retour réel avec `reseau` et `paiement` ; `openapi.json` à régénérer si besoin. Le consommateur `pdv.point-de-vente.changed@1` et les faits segment, réclamation et lancement restent hors story.
+
