@@ -583,7 +583,7 @@ reserved_ranges:
       l'utilisateur, sans Docker, sans toucher au paiement. Branche `MNV-1338` de prospera-assurance-service, base
       `MNV-1337` (PR empilées). Fiche écrite juste avant le code.
   - range: "STORY-1337"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-215, FR-190, AD-11, AD-12) — les traités de réassurance par millésime (quote-part, excédent de sinistre), versionnés sans écraser, saisis par DT ou DG ; la cession de chaque dossier au traité en vigueur à sa date de survenance, recalculée en mouvement à chaque provision, « sans traité » jamais cédé à zéro ; le seuil de sinistre majeur repéré ; prospera-assurance-service"
     source_doc: "prospera-stories/stories/STORY-1337.md"
     reserved_on: "2026-12-24"
@@ -591,6 +591,10 @@ reserved_ranges:
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 7 groupe 1 (suite) : réservée le 2026-12-24 sur consigne de
       l'utilisateur, sans Docker, sans toucher au paiement. Branche `MNV-1337` de prospera-assurance-service, base
       `origin/dev` (PR empilées). Fiche écrite juste avant le code.
+      🖥 poste 2 : **code** le 2026-12-24 — assurance PR #28 (`MNV-1337`, tête `5ea3538`, base `dev`), non fusionnée.
+      Traités par millésime versionnés, cession rangée en mouvement à chaque mouvement de provision effectif (dans sa
+      transaction), avis « à aviser » au seuil majeur, contexte lu de `sinistres.dossier.changed` ; aucun fait neuf.
+      Reste au poste 1 : `docker compose up`, e2e sur vrai MongoDB, consommateur Kafka réel, rebase de la pile 1338 → 1340.
   - range: "STORY-1336"
     status: "in-progress"
     owner: "Groupe D, distributeur (EPIC-235, FR-121 ; EPIC-233, FR-102) — la visite de recouvrement : planifiée depuis le dossier, son résultat « promesse » revient au dossier ; prospera-recouvrement-service et prospera-terrain-service"
