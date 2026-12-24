@@ -1152,6 +1152,8 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-24, STORY-1322 — l'index `sinistres_recherche` et la recherche unique (`prospera-sinistres-service`, poste 2, annoncé avant le code ; → 1323 → 1326).** `GET /api/v1/sinistres/recherche?q&roleExerce&limite` (déjà au manifeste), `POST …/recherche/reconstruction` (`ADMIN`, idempotent). Collection `sinistres_recherche` (mots, identifiants, index aveugles `telephones[]` et `pieces[]` par `champs-sensibles`, volet, statut, nœud, gestionnaire, pièces manquantes, hors délai pour 1323), écrite **au seul point `inserer`/`remplacer` de la transaction du dépôt** (tout écrivain futur du dossier l'alimente sans y penser). Aucun fait neuf. La police du LC n'est pas lisible dans `sinistres` : ligne `POLICE_LC` au modèle, non alimentée (Q-PO-1322-1, défaut appliqué). Fiche : `stories/STORY-1322.md`. — poste 2
+
 - **2026-12-24, STORY-1320 — les échéances de la paie et le jour ouvrable (`prospera-fiscal-service` ; → B pour STORY-1318, → D).** Le contrat
   de 1319 ne change pas de forme. La retenue d'IRPP se reporte au jour ouvrable (LPF Art. 5 et 19) ; les cotisations sociales gardent la date
   du texte, le 15, même un samedi ou un jour férié. Champ ajouté sur l'obligation : `reportJourNonOuvrable`
