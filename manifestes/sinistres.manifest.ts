@@ -296,6 +296,11 @@ export const MANIFESTE_SINISTRES = {
     'GET /api/v1/sinistres/dossiers/{id}/fiche', // STORY-1325 : la fiche « répondre pendant l’appel » (FR-152), figée
     'GET /api/v1/sinistres/dossiers/{id}/fiche/impression', // STORY-1325 : la fiche à imprimer, heure et auteur (FR-152), figée
     'GET /api/v1/sinistres/dossiers/{id}/telephone', // STORY-1325 : le téléphone révélé par un geste tracé (FR-153), figée
+    'GET /api/v1/sinistres/dossiers/{id}/reclamations', // STORY-1326 : les réclamations du dossier (FR-156), figée
+    'GET /api/v1/sinistres/dossiers/{id}/reclamations/{reclamationId}', // STORY-1326 : une réclamation, figée
+    'GET /api/v1/sinistres/reclamations', // STORY-1326 : le registre des réclamations, sans texte libre, figée
+    'GET /api/v1/sinistres/reclamations/alertes', // STORY-1326 : les termes dépassés (RESP, DG), figée
+    'GET /api/v1/sinistres/reclamations/plan-action', // STORY-1326 : les motifs récurrents (RESP, DG, AUD), figée
     'GET /api/v1/sinistres/journal', // [proposition, `sinistres:journal:consulter`]
     'GET /api/v1/sinistres/journal/mon-historique', // STORY-1324 : les consultations de l'agent du jeton (FR-158), figée
     'GET /api/v1/sinistres/journal/export', // STORY-1324 : l'export JSON ou CSV du journal, AUD (FR-158, FR-211), figée
