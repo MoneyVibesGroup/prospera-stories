@@ -1,6 +1,6 @@
 # STORY-1338 : la clé de coassurance et la charge nette après coassurance puis réassurance
 
-Status: en cours (poste 2) — fiche écrite le 2026-12-24 **avant le code** ; code attendu dans `prospera-assurance-service` (branche `MNV-1338`, base `MNV-1337`, PR vers `MNV-1337`).
+Status: code (poste 2) — fiche écrite le 2026-12-24 **avant le code** ; code rendu le 2026-12-24 : assurance PR **#29** (`MNV-1338`, tête `fea270f`, base `MNV-1337`), non fusionnée, à intégrer par le poste 1 après #28.
 
 **Complexité :** forte (une clé lue du LC ou saisie, versionnée sans écraser ; un rattachement dossier → police que aucun fait ne porte ; l'ordre coassurance puis réassurance rejoué dans le point unique de la cession de 1337 ; trois parts qui doivent faire le brut au franc près)
 
@@ -66,3 +66,15 @@ Une police en coassurance partage le risque entre plusieurs compagnies. Sur un s
 ## Reste (hors 1338)
 
 - La part des coassureurs sur les règlements et la ligne « à réclamer aux coassureurs » (attend `paiement`) ; l'information des coassureurs (B) ; le recours ; 1339 (PSAP), 1340 (export).
+
+---
+
+## Livraison (poste 2)
+
+**Prouvé (sans Docker) :** `tsc --noEmit` et `npm run build` verts ; ESLint sur les fichiers touchés (hors `␍` des fichiers CRLF) ; deux suites unitaires neuves dans `coassurance/` (49 tests : paramètre figé, jugement d'une clé, clé du LC lisible ou illisible, ordre clé puis réassurance, arrondi, propriété `brut = coassureurs + cédé + net`, services, rôles, LC prioritaire sur une saisie antérieure, point unique) ; e2e neuf `assurance-coassurance` 11/11 (module Kafka natif doublé par un stub hors dépôt) ; invariants du service mis à jour (14 contrôleurs gardés, portée `assurance/coassurance`, inventaire des codes de refus) ; suite complète : 2476 verts avant la correction du balayage des codes de refus (`CLE_SOMME_INCORRECTE` levé par une variable : levé en toutes lettres, suite rejouée verte). **Treize mutations rougies** : cession sur le brut, arrondi non absorbé, somme non vérifiée, pièce non requise, `GEST` saisit, LC sans foi (saisie permise), LC sans priorité, clé illisible lue comme 100 %, version de clé écrasée, sans recalcul au rattachement et à la saisie, seuil majeur sur la part de la compagnie, calcul qui ignore la clé (second chemin), rôle de la compagnie perdu.
+
+**Trois suites restent rouges et l'étaient avant** (vérifié : aucun fichier de `src/modules/referentiel` ni de `contrat/` ne diffère entre `origin/dev` et la pile, l'index Git est en LF, la copie de travail en CRLF sur ce poste) : `provisions.service.spec` (un seul test, les empreintes des schémas de `contrat/`), `referentiel-assets-coherence`, `bundled-artifact-source`. Aucune n'est due à 1337 ni à 1338.
+
+**Décisions** : D-1338-1 → 10 (fiche) ; en plus, `ILLISIBLE` ne fait pas retomber sur 100 % compagnie, et le LC lisible reprend la main sur une saisie antérieure à la lecture suivante. Q-PO-1338-1 → 4 : défauts appliqués. Aucun fait neuf, aucun schéma copié.
+
+**Reste au poste 1** : `docker compose up` ; e2e sur vrai MongoDB (index uniques `une_version_par_cle` et `une_version_par_rattachement`, l'agrégat `dossiersDeLaPolice`, le champ `coassurance` rangé sur la cession) ; rebase de la pile 1338 → 1340 sur #28. **Demandes** : à `sinistres`, porter le numéro de police du LC dans `sinistres.dossier.changed` (supprime le rattachement à la main) ; à B, informer les coassureurs à l'ouverture du dossier (FR-191) en lisant `GET /api/v1/assurance/coassurance/cles/{numeroPolice}`.

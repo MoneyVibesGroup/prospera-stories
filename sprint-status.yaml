@@ -580,7 +580,7 @@ reserved_ranges:
       l'utilisateur, sans Docker, sans toucher au paiement. Branche `MNV-1339` de prospera-assurance-service, base
       `MNV-1338` (PR empilées). Fiche écrite juste avant le code.
   - range: "STORY-1338"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-215, FR-191, AD-11) — la clé de coassurance : lue du LC ou saisie avec pièce (« saisie »), somme 100 %, apériteur ou coassureur ; appliquée à la provision et à la cession ; la charge nette après coassurance puis réassurance ; prospera-assurance-service"
     source_doc: "prospera-stories/stories/STORY-1338.md"
     reserved_on: "2026-12-24"
@@ -588,6 +588,10 @@ reserved_ranges:
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 7 groupe 1 (suite) : réservée le 2026-12-24 sur consigne de
       l'utilisateur, sans Docker, sans toucher au paiement. Branche `MNV-1338` de prospera-assurance-service, base
       `MNV-1337` (PR empilées). Fiche écrite juste avant le code.
+      🖥 poste 2 : **code** le 2026-12-24 — assurance PR #29 (`MNV-1338`, tête `fea270f`, base `MNV-1337`), non fusionnée.
+      Clé de coassurance lue du LC ou saisie (RESP/DT, pièce, somme 100 %), rattachement dossier → police, cession
+      calculée sur la part de la compagnie après la clé (point unique de 1337), charge nette lisible ; aucun fait neuf.
+      Reste au poste 1 : `docker compose up`, e2e sur vrai MongoDB, rebase de la pile 1338 → 1340 sur #28.
   - range: "STORY-1337"
     status: "code"
     owner: "Groupe C, assurance (EPIC-215, FR-190, AD-11, AD-12) — les traités de réassurance par millésime (quote-part, excédent de sinistre), versionnés sans écraser, saisis par DT ou DG ; la cession de chaque dossier au traité en vigueur à sa date de survenance, recalculée en mouvement à chaque provision, « sans traité » jamais cédé à zéro ; le seuil de sinistre majeur repéré ; prospera-assurance-service"
