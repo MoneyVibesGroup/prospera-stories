@@ -667,13 +667,15 @@ reserved_ranges:
     note: >-
       Annoncée d'abord entre groupes sous le numéro 1324, pris par les sinistres. Contrat relu par B avant le code.
   - range: "STORY-1342"
-    status: "proposed"
-    owner: "Groupe B (code écrit par le groupe A, relais) — le droit `kyc:read` et ce que lisent les rôles support et auditeur ; prospera-auth-service, prospera-kyc-service"
+    status: "code"
+    owner: "Groupe B (code écrit par le groupe A, relais) — qui ouvre les pièces d'un dossier KYC : une route réservée à qui décide, chaque ouverture et chaque refus tracés, la fiche sans lien ni valeur lue ; prospera-kyc-service, prospera-admin-panel-service, frontend-admin-panel"
     source_doc: "prospera-stories/stories/STORY-1342.md"
     reserved_on: "2026-12-24"
     note: >-
-      Tant qu'elle n'est pas livrée, on n'invite personne aux rôles support et auditeur. Annoncée d'abord entre groupes
-      sous le numéro 1323, pris par les sinistres. Contrat relu par B avant le code.
+      **code** le 2026-12-24, quatre PR en brouillon, à fusionner dans cet ordre : kyc #38, BFF #62, console #44, kyc #39
+      (jamais #39 avant la console). Pas de droit `kyc:read` en 1.0. Tant que #39 n'est pas livrée, on n'invite personne
+      aux rôles support et auditeur. Restent : les lots de tests, la passe Docker de B avec un vrai MinIO, la relecture de
+      la console par D. Annoncée d'abord sous le numéro 1323, pris par les sinistres.
   - range: "STORY-1341"
     status: "proposed"
     owner: "Groupe B — les clés de l'IdP : dix jetons portant une clé inconnue suffisent à épuiser le quota d'appels aux clés de l'IdP (`jwksRequestsPerMinute: 10`) et à refuser les jetons valides ; à reproduire d'abord, puis à corriger à la source"
