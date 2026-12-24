@@ -630,14 +630,14 @@ reserved_ranges:
       Docker, sans toucher au paiement. Branche `MNV-1346` de prospera-sinistres-service, base `MNV-1345` (PR
       empilées). Fiche écrite juste avant le code.
   - range: "STORY-1345"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-216, FR-206, FR-207, FR-212, FR-213, FR-228, AD-27) — le cockpit des sinistres par rôle et par portée : dossiers par statut et branche, bloqués et pourquoi, sans action depuis 30 jours, charge, pièces attendues, validations en attente, délais qui expirent, indicateurs de délai et de qualité recalculés depuis les faits, chaque nombre menant à sa liste ; ce qui dépend du paiement est « non disponible » ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1345.md"
     reserved_on: "2026-12-24"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 9 : réservée le 2026-12-24 sur consigne de l'utilisateur, sans
-      Docker, sans toucher au paiement. Branche `MNV-1345` de prospera-sinistres-service, base `MNV-1326` (PR
-      empilées). Fiche écrite juste avant le code.
+      🖥 poste 2 : **code** le 2026-12-24. prospera-sinistres-service PR #48 (branche `MNV-1345`, tête `ece7d1d`, base
+      `MNV-1326`), non fusionnée ; docs #1890 (fiche et contrat avant le code). Reste au poste 1 : `docker compose up`,
+      suites de câblage et Kafka sans doublure, mesure du cockpit à volume, rebase de la pile (après #47).
   - range: "STORY-1344"
     status: "proposed"
     owner: "Groupe B — le raccordement des services métier d'une instance cliente : sa base, Kafka, les clés d'auth, ses secrets et ses réseaux ; agent-instance (EPIC-148)"
