@@ -1,6 +1,6 @@
 # STORY-1318 : Le reporting mensuel, corrigé pour le dirigeant
 
-Status: ready-for-dev — contrat publié le 2026-12-24, **aucun code écrit**.
+Status: ready-for-dev — contrat publié le 2026-12-24, points au PO tranchés le même jour (§ 14), **aucun code écrit**.
 
 **Épic :** EPIC-276 · **Points :** 8 · **Dépôts :** `prospera-comptabilite-service` ; `prospera-auth-service` (une petite
 lecture, § 7) ; `prospera-stories`. **Corrige :** STORY-1164 (livrée), à la demande de A pour FE-165.
@@ -156,10 +156,12 @@ tête « APERÇU — non envoyé ». **Rien n'est écrit, figé, numéroté, ran
 - un **lettrage** saisi après la clôture entre des lignes du mois change le retard et la prévision, sans toucher la balance ;
 - échéances, mot et N-1 sont lus au moment de l'envoi ; un mois rouvert n'est plus envoyable avant d'être reclos.
 
-On garde ce comportement (PO 1) et on le **dit** : champ `arrete` = `{calculeLe, ecrituresDepuisLaCloture,
+On garde ce comportement (PO 1, tranché) et on le **dit** : champ `arrete`, servi à la lecture et calculé de même pour l'aperçu et l'envoi, = `{calculeLe, ecrituresDepuisLaCloture,
 lettragesDepuisLaCloture}` — `ecritures…` = `!concordeAvecLaCloture` ; `lettrages…` = un lettrage ou un délettrage créé
-après `cloture.clotureLe` et daté au plus tard `au`. Le PDF écrit « Chiffres arrêtés le {date} » et, si l'un des deux est
-vrai, « Des écritures ou des rapprochements ont été saisis depuis la clôture du mois. » L'envoi garde ces trois valeurs
+après `cloture.clotureLe` et daté au plus tard `au`. Le PDF (aperçu compris) écrit « Chiffres arrêtés le {date} » et, si l'un des deux est
+vrai, « Depuis la clôture du mois, des écritures ou des paiements rattachés à leurs factures sont arrivés : ce document
+en tient compte. » L'écran, lui, avertit avant l'envoi : « Des écritures sont arrivées depuis la clôture de ce mois.
+Vérifiez les chiffres avant d'envoyer. » L'envoi garde ces trois valeurs
 (`envoi.arrete`, `null` sur les envois d'avant). `GET /mois` continue de recalculer : après un envoi, seul le PDF figé
 dit ce que le dirigeant a reçu.
 
@@ -185,10 +187,10 @@ Titres et lignes, ceux de la maquette validée, dans cet ordre :
 
 | Titre | Lignes et colonnes |
 |---|---|
-| Les trois choses à retenir | `messages[]` |
+| À retenir ce mois-ci | `messages[]` (une à trois phrases) |
 | Vos chiffres de {mois} | « Ce que vous avez vendu », « Ce qu'il reste après les achats », « Vos charges », « Le résultat » ; colonnes : {mois}, {mois d'avant} (omise au premier mois), {mois} {N-1}, « Depuis janvier », « Depuis janvier {N-1} » (« Depuis le début de l'exercice » si l'exercice ne commence pas en janvier) |
 | Où part l'argent | les libellés du § 3.1, « Total » |
-| L'argent dont vous disposez | « En tout », « À la banque », « Dans la caisse », « Sur le mobile money », « Autres » ; « Dans 30 jours » (« si les clients paient ce qui est échu »), « Dans 60 jours », « Dans 30 jours, sans les clients en retard » ; « Ce sont des prévisions, pas des faits : on ajoute ce que les clients doivent payer, on retire ce que vous devez aux fournisseurs. Les salaires, les cotisations et les impôts n'y sont pas. » |
+| L'argent dont vous disposez | « En tout », « À la banque », « Dans la caisse », « Sur le mobile money », « Autres » ; « Dans 30 jours » (« si les clients paient ce qui est échu »), « Dans 60 jours », « Dans 30 jours, sans les clients en retard » ; Sous les lignes, la même à l'écran et dans le PDF : « Prévision faite avec ce que vos clients doivent et ce que vous devez à vos fournisseurs. Elle ne compte ni les salaires, ni les cotisations, ni les impôts, ni les remboursements d'emprunt. » |
 | Ce que les clients vous doivent, ce que vous devez | « Les clients vous doivent », « Vous devez aux fournisseurs » ; « Au total », « Déjà dû », « Dans 30 jours », « Plus tard » ; « En moyenne, vos clients vous paient en {n} jours et vous payez vos fournisseurs en {n} jours. » (la moitié sans valeur est omise) |
 | Ce qui vous attend en {mois} | § 4 |
 | Le mot de votre cabinet | « Faits marquants », « Décisions attendues » ; **un sous-titre sans texte (après suppression des blancs) n'est pas écrit** ; les deux vides = « Aucun mot ce mois-ci. » |
@@ -219,7 +221,7 @@ déjà « perte » ou « bénéfice » : inchangé.
 
 Ils restent lisibles **tels quels** : le PDF est stocké en octets et resservi sans recalcul, son empreinte tient. Aucune
 version de contenu n'est nécessaire pour les lire ; la mention `reporting-du-mois@2` distingue les nouveaux. Les anciens
-gardent leurs identifiants internes (PO 5).
+gardent leurs identifiants internes (arbitrage 35).
 
 ## 11. Exemple complet — `GET …/reporting/mois/2026-10`
 
@@ -313,13 +315,15 @@ gardent leurs identifiants internes (PO 5).
 - AC-5 : envoi refusé sans compte actif ou sans réponse d'auth, sans rien figer.
 - AC-6 : une marge, un disponible ou des ventes négatifs gardent leur signe ; aucun sous-titre vide.
 
-## 14. Points au PO (défaut appliqué tant qu'il n'a pas tranché)
+## 14. Arbitrages du PO (24/12 ; `coordination/arbitrages-po-groupe-B-2026-12-23.md`, points 31 à 35)
 
-1. Figer les chiffres de l'envoi ou ceux de la clôture ? **Recommandé : l'envoi**, et le dire (§ 6) ; ceux de la clôture omettraient les à-nouveaux et les rapprochements tardifs.
-2. Nom du cabinet illisible à l'envoi : **recommandé : refuser** plutôt que figer un PDF sans lui.
-3. Prévisions sans salaires, cotisations ni impôts (la maquette dit « et aux organismes ») : **recommandé : les laisser dehors et l'écrire**, faute de montants sûrs ; story à part ensuite.
-4. PDF limité aux quatre lignes de la maquette, sans graphique ; « Intérêts et frais bancaires » au lieu de « Intérêts de l'emprunt », et une ligne « matières et fournitures » : **recommandé : oui**.
-5. PDF déjà figés avec identifiants : **recommandé : les laisser** (un envoi figé ne se réécrit pas).
+| Point | Décision |
+|---|---|
+| 31 (PO 1) | Figer les chiffres **de l'envoi**, avec `arrete` (§ 6). |
+| 32 (PO 2) | Nom du cabinet illisible à l'envoi : **refus 503**, rien n'est figé (§ 2). |
+| 33 (PO 3) | Calcul gardé, sans salaires, cotisations, impôts ni emprunts ; la phrase du § 8 le dit, à l'écran et dans le PDF. **Provisoire** : question à l'expert-comptable. La prévision complète est une story du lot suivant. |
+| 34 (PO 4) | Quatre lignes, sans graphique ; « Intérêts et frais bancaires », « Les matières et fournitures » ; titre « À retenir ce mois-ci ». |
+| 35 (arbitrage 35) | Les PDF déjà figés sont laissés tels quels (§ 10). |
 
 Non repris de la maquette, non demandés : montants des cotisations et de la TVA dans « Ce qui vous attend », encart « À
 savoir avant d'envoyer », état du rapprochement bancaire.

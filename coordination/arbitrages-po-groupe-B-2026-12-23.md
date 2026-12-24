@@ -4,6 +4,8 @@
 203, 915, 916, contrats du 22/12), `frontend-stories/FE-183.md` (arbitrages de A, commit `c3868d8`), et le code de
 `_wt-b-auth-fe166` (`aefe90b`, PR auth #83 en brouillon). Aucun dépôt modifié, Docker non lancé.
 
+Les points 31 à 35 (STORY-1318) ont été ajoutés le 24/12, après le bilan ci-dessous, qui ne les compte pas.
+
 Trois natures :
 - **[T]** tranché ;
 - **[P]** tranché mais PROVISOIRE : un juriste ou un expert-comptable doit confirmer (question en fin de fichier) ;
@@ -309,6 +311,52 @@ D-av-2 (22/12). Précisions de A reçues par le coordinateur.
     **B vérifie** que `ia-service.heberge.env.exemple` pose `LLM_VERIFICATION_MS=0`, ou que le code ne vérifie pas
     un fournisseur distant, et l'écrit dans la fiche (non vérifié de mon côté).
 
+## STORY-1318 (reporting mensuel envoyé au dirigeant, corrections pour FE-165) — ajouté le 24/12
+
+Lu : `stories/STORY-1318.md` (contrat, aucun code écrit) et l'arbitrage rendu chez A le 24/12,
+`_passation-groupe-A/arbitrage-FE-165.md` (questions 1 à 7, « oublis » 1 à 11), que ces cinq points suivent. La
+maquette n'a pas été relue : la recherche de « et aux organismes » dans le prototype n'a rien rendu.
+
+31. **Chiffres du PDF : ceux de l'envoi ou ceux de la clôture** — **[T]** CONFIRME : ceux de l'envoi, avec le champ
+    `arrete`. Raison : un paiement rattaché après la clôture est vrai, et annoncer en retard un client qui a payé
+    décrédibilise tout le document ; le PDF figé reste la preuve de ce que le dirigeant a reçu. C'est la réponse à la
+    question que l'« oubli » 7 de A posait à B (ce que le serveur fige pour un mois pas encore envoyé) : `arrete`, servi
+    à la lecture et à l'aperçu, permet à l'écran d'afficher sa phrase « Des écritures sont arrivées depuis la clôture
+    de ce mois. Vérifiez les chiffres avant d'envoyer. » sans rien calculer. Effet sur le contrat (§ 6) : la phrase du
+    PDF parle au dirigeant, avec les mots de A : « Depuis la clôture du mois, des écritures ou des paiements rattachés
+    à leurs factures sont arrivés : ce document en tient compte. » (« rapprochements » n'est pas un mot de dirigeant).
+32. **Nom du cabinet illisible à l'envoi** — **[T]** CONFIRME : refuser (503 `REPORTING_NOM_INDISPONIBLE`), rien n'est
+    figé. Raison : un envoi est définitif et part chez le client du cabinet ; un document sans le nom de celui qui le
+    signe ne se rattrape pas, un nouvel essai coûte quelques secondes. Cohérent avec A (question 5 : « on n'envoie pas
+    à l'aveugle un envoi définitif » ; question 6, phrase du refus). Contrat inchangé.
+33. **Le solde prévu à 30 jours sans salaires, cotisations ni impôts** — **[P]** CONFIRME la recommandation (le garder
+    et le dire), **avec le texte arbitré chez A**. Raison : oui, un dirigeant peut être trompé par un solde trop beau
+    (dans l'exemple de la fiche, 7,4 millions « dans 30 jours » oublient 1,4 million de salaires et la TVA) ; le
+    retirer supprimerait la seule ligne qui parle des clients en retard, et y ajouter une estimation des salaires et
+    des impôts présenterait un calcul peu sûr comme un fait. La protection est donc la phrase, sous les lignes, la
+    même à l'écran et dans le PDF (« oubli » 3 de A) :
+    « Prévision faite avec ce que vos clients doivent et ce que vous devez à vos fournisseurs. Elle ne compte ni les
+    salaires, ni les cotisations, ni les impôts, ni les remboursements d'emprunt. »
+    C'est la phrase de A, version de ce jour (avec « ni les salaires »). **Seul écart, et sa raison** : j'ajoute « ni
+    les remboursements d'emprunt », parce que le contrat (§ 3.5) les laisse dehors aussi et que la phrase doit dire
+    tout ce qui manque. Je renonce à renommer les lignes et à chiffrer les salaires dans la phrase : la maquette
+    validée garde ses mots, et le bloc « Où part l'argent » montre déjà ce montant. Effet sur le contrat : § 8, la
+    phrase « Ce sont des prévisions, pas des faits : … n'y sont pas. » est remplacée par celle-ci ; « et aux
+    organismes » sort de la maquette (→ C). La prévision complète (salaires, cotisations, impôts, emprunts sur des
+    montants sûrs) est une story nommée du lot suivant, pas une note. [P] : question à l'expert-comptable ci-dessous.
+34. **PDF limité aux quatre lignes de la maquette, sans graphique, deux libellés retouchés** — **[T]** CONFIRME.
+    Raison : `RM` et `RN` portent plus que les intérêts d'un emprunt, donc « Intérêts et frais bancaires » est le
+    libellé vrai ; sans la ligne « matières et fournitures », les lignes ne feraient pas le total, que le contrat
+    exige. L'« oubli » 3 de A (mêmes mots à l'écran et dans le document) est tenu, puisque l'écran affiche les
+    `libelle` servis ; la maquette s'aligne (→ C). **Un effet sur le contrat, tiré de l'arbitrage de A (« oubli » 8)** :
+    le premier titre du § 8, « Les trois choses à retenir », devient « À retenir ce mois-ci », sans chiffre (il peut
+    y avoir une, deux ou trois phrases).
+35. **Anciens PDF déjà envoyés avec des identifiants internes** — **[T]** CONFIRME : les laisser. Raison : un envoi figé
+    est une preuve, son empreinte ne tient que s'il n'est jamais réécrit ; les identifiants qu'il montre ne donnent
+    accès à rien. Cohérent avec A (question 1, condition 2 : le PDF est corrigé avant le premier vrai envoi ;
+    « oubli » 6 : une nouvelle clôture donne une « version 2 »). Contrat inchangé. Non vérifié : qu'aucun de ces PDF
+    n'est parti chez un vrai client.
+
 ## Ce qui change dans le code
 
 | Point | Dépôt | Changement | Avant l'ouverture |
@@ -328,6 +376,9 @@ D-av-2 (22/12). Précisions de A reçues par le coordinateur.
 | 27 | `prospera-ia-service` (1317), écrans A, C, D | message dès 3 s, « Continuer sans l'assistant », abandon propagé jusqu'au serveur du modèle, test | oui |
 | 28 | `prospera-ia-service` (1317) | pas de vérification vers un modèle hébergé (`LLM_VERIFICATION_MS=0` dans l'exemple hébergé, ou garde dans le code) | oui |
 | 2 | docs | écart écrit dans AD-13 | non |
+| 31 | fiche 1318 § 6, `prospera-comptabilite-service` | phrase du PDF réécrite pour le dirigeant | oui |
+| 33 | fiche 1318 § 8, maquette (C), FE-165 (A) | phrase de A sous la prévision, avec « ni les remboursements d'emprunt », la même à l'écran et dans le PDF ; « et aux organismes » retiré ; story de la prévision complète au lot suivant | oui |
+| 34 | fiche 1318 § 8, maquette (C) | titre « À retenir ce mois-ci » ; deux libellés alignés | oui (titre) |
 
 ## Questions pour le juriste et l'expert-comptable ([P])
 
@@ -343,6 +394,10 @@ D-av-2 (22/12). Précisions de A reçues par le coordinateur.
 - Point 19 : au Togo, quels actes prouvent qu'une personne dirige un cabinet d'expertise comptable (extrait du RCCM,
   procès-verbal et récépissé de dépôt, inscription au tableau de l'ONECCA) ? Pour un cabinet en nom propre ? Qui
   représente le cabinet après le décès de son dirigeant, et sur quel acte ? Peut-on garder une copie de l'acte ?
+
+- Point 33 (expert-comptable) : un cabinet peut-il envoyer à son client, sous son nom, une prévision de trésorerie
+  qui ne compte ni salaires, ni cotisations, ni impôts, ni emprunts, si le document le dit sous le chiffre ? La phrase
+  retenue suffit-elle au regard de son devoir de conseil ?
 
 ## Réservé à l'utilisateur ([U])
 

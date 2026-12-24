@@ -712,8 +712,8 @@ reserved_ranges:
     source_doc: "prospera-stories/stories/STORY-1318.md"
     reserved_on: "2026-12-24"
     note: >-
-      Demande de A pour FE-165 (amende STORY-1164). Contrat publié avant le code, aucun code écrit ; 5 points au PO
-      (§ 14 de la fiche). Fiche : stories/STORY-1318.md.
+      Demande de A pour FE-165 (amende STORY-1164). Contrat publié avant le code, aucun code écrit ; points au PO
+      31 à 35 tranchés le 24/12 (§ 14 de la fiche). Fiche : stories/STORY-1318.md.
   - range: "STORY-1317"
     status: "in-progress"
     owner: "Groupe B, lot 10 (5 pts) — le modèle d'IA prêt : chauffe au démarrage, état prêt / en chargement / absent, motif propre, délai adapté à la machine ; prospera-ia-service, prospera-plateforme"
