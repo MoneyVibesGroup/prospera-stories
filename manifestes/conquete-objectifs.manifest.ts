@@ -1,3 +1,4 @@
+// Amendé le 2026-12-24 : STORY-1330 — `reseau.commercial.changed@1` en `consomme` (couverture d'une zone).
 // Amendé le 2026-11-14 : faits de l'IA commune (spine de l'IA commune, AD-14, AD-39, AD-47) : clause `ia` en `capacites` (`secteur/code@majeure`), fait `<module>.realite.constatee@1`, consommation de `ia.proposition.statut.change@1` et `ia.capacite.changed@1`.
 // Manifeste M13 — Conquête, territoires, objectifs et quotas (format du contrat de module, clause C1, amendée
 // le 2026-11-10, le 2026-11-11 et le 2026-11-12).
@@ -106,9 +107,10 @@ export const MANIFESTE_CONQUETE_OBJECTIFS = {
     'pdv.point-de-vente.changed@1', // état `PROSPECT`, affectation, nature
     'commande.commande.validee@1', // première commande, réachat M+1 et M+3 (FR-80, FR-81)
     'facturation.facture.emise@1', // chiffre d'affaires réalisé, marge, mix (FR-82, FR-85, FR-86)
-    // Proposition, à confirmer avec les manifestes de commande, terrain et reseau : la LIVRAISON de la
-    // première commande (FR-80 : « livrée », pas « saisie »), la visite clôturée (FR-77) et le commercial
-    // destinataire d'une passation (FR-83, `reseau.commercial.changed@1`) n'ont pas de fait dans la liste de
+    // STORY-1330 : le commercial et ses affectations (couverture d'une zone, FR-76) ; `reseau` le publie, ce n'est plus une proposition.
+    'reseau.commercial.changed@1',
+    // Proposition, à confirmer avec les manifestes de commande et terrain : la LIVRAISON de la première commande
+    // (FR-80 : « livrée », pas « saisie ») et la visite clôturée (FR-77) n'ont pas de fait dans la liste de
     // l'annexe A.5 ; ils s'ajoutent en version mineure quand ces manifestes les nomment.
     'ia.proposition.statut.change@1', // [AD-5, AD-41 de la spine IA] statut écrit par `ia` (expiration comprise), pour l'affichage
     'ia.capacite.changed@1', // [AD-32 de la spine IA] état absolu d'une capacité : coupée, dégradée, en service
