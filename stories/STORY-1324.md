@@ -1,6 +1,6 @@
 # STORY-1324 : le journal des consultations (qui a lu quoi, et quand)
 
-Status: in-progress — fiche écrite le 2026-12-24 **avant le code** (poste 2).
+Status: code (poste 2) — fiche écrite le 2026-12-24 **avant le code** ; code rendu le 2026-12-24 : sinistres PR **#45** (`MNV-1324`, base `MNV-1323`), non fusionnée, à intégrer par le poste 1 après #44.
 
 **Complexité :** forte (une trace que rien ne doit modifier, branchée sur les lectures sans les réécrire)
 
@@ -65,3 +65,19 @@ Un auditeur doit pouvoir répondre, des mois après : « qui a ouvert ce dossier
 ## Reste (hors 1324)
 
 1325 (fiche, révélation du téléphone par `JournalDesConsultations`), 1326 (réclamations) ; la remise quotidienne des têtes de chaîne hors du serveur (AD-17, moteur) : sans elle, la suppression des **dernières** lignes d'une chaîne directement en base ne se voit pas.
+
+---
+
+## Livraison (poste 2)
+
+**2026-12-24** — `prospera-sinistres-service` **#45** (`MNV-1324`, tête `7fe5319`, base `MNV-1323`, non fusionnée, empilée sur #44) :
+
+- `journal/` (neuf) : `journal.ts` (scellement, vérification de chaîne, données lues, CSV), port et dépôts mémoire et Mongo, `schema-journal.ts`, `journal.service.ts`, `journal.interceptor.ts`, `consultation.decorator.ts`, `journal.controller.ts` ; `@Consultation` posé sur les lectures existantes (dossiers, candidats à l'affectation, recherche, files, offres à envoyer) ; aucun service de lecture modifié.
+- Manifeste : trois lectures neuves, source `manifestes/sinistres.manifest.ts` au commit `205e3213` (prospera-stories #1878), copie à l'octet.
+- **Prouvé sans Docker** : suite complète 2014 tests verts, 5 rouges, 1 ignoré (95 suites vertes ; les 2 rouges, `app.module.invariant` et `app-cablage.invariant`, viennent du prébuild `@confluentinc/kafka-javascript` absent sous win32 : rejouées avec une doublure Kafka **hors dépôt**, 5/5) ; e2e avec la même doublure 46/46, dont 8 du journal par HTTP avec la vraie chaîne de gardes ; journal sur un `mongod` 7.0.14 local en jeu de répliques, hors dépôt, arrêté ensuite (relecture à l'octet, deux écrivains, altération et suppression détectées, mises à jour et suppressions refusées) ; `nest build`, `tsc`, eslint, prettier propres ; **19 règles mutées, 19 rouges, 0 survivante** (quatre refaites : leur première forme ne compilait pas).
+- **Limites nommées** : le refus des files et des offres à envoyer n'est prouvé que par l'invariant de branchement (le refus de la recherche l'est par HTTP) ; la suppression des **dernières** lignes d'une chaîne directement en base ne se voit pas sans la remise de la tête hors du serveur (AD-17, non codée) ; le registre `classification-sante` (AD-23) n'existe pas.
+
+**Reste à prouver sur le poste 1**
+- `docker compose up` du service (câblage Nest : `JournalController`, `JournalInterceptor`, `JournalDesConsultations`, `DepotJournalMongo`, modèle `SinistresJournal`) ; suites de câblage et Kafka sans doublure.
+- Index de `sinistres_journal` sur le replica set de la pile ; une lecture réelle donne sa ligne, `GET …/journal/integrite` la dit intacte.
+- Rebase de la pile #34 → #39, #43, #44, puis #45 (l'empreinte du manifeste change : `socle/manifestes/sources-des-manifestes.ts`).
