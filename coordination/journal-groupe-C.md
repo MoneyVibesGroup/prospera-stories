@@ -18,6 +18,8 @@
   sans paiement. `prospera-sinistres-service`, dossiers neufs du module `sinistres` (`recherche/`, `consultations/`,
   `fiche/`, `reclamations/`), branches `MNV-1322` → `MNV-1326` empilées sur `MNV-1295` (pile du lot 6). Aucune
   transition de la table touchée : pas de collision voulue avec 1311 → 1298. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1324 — **code** : sinistres PR #45 (`MNV-1324`, tête `7fe5319`, base `MNV-1323`), non fusionnée, à intégrer par le poste 1 (après #44). Journal des consultations (AD-17) : toute lecture de dossier, résultat de recherche ouvert et refus tracés, santé en ligne distincte sans aucune valeur, pas de trace = pas de donnée, `AUD` seul, « mon historique », export, contrôle de chaîne. **Reste à prouver sur le poste 1** : `docker compose up`, suites de câblage et Kafka, index sur la pile, rebase de la pile. Fiche : `stories/STORY-1324.md`.
+
 - 🖥 STORY-1323 — **code** : sinistres PR #44 (`MNV-1323`, tête `b7b9e06`, base `MNV-1322`), non fusionnée, à intégrer par le poste 1 (après #43). Filtres cumulables (volet, étape, gestionnaire, sans gestionnaire, pièces manquantes, hors délai, chèque à remettre lu du statut du dossier : rien du paiement), regroupement sous la police, ligne de résultat (origine, étape + phase, dernière action et auteur, cote affichée jamais cherchée), index 2026.2. **Défaut de 1322 corrigé** : en Mongo la portée du rôle était écrasée par la saisie à deux mots (un `GEST` voyait un autre volet). Mesure réelle sur 50 000 lignes : pire p95 294 ms en mémoire, 625 ms sur MongoDB 7.0.14 local. **Reste à prouver sur le poste 1** : `docker compose up`, suites Kafka et de câblage, banc sur la pile, rebase, `POST …/recherche/reconstruction`. Fiche : `stories/STORY-1323.md`.
 - 🖥 STORY-1322 — **code** : sinistres PR #43 (`MNV-1322`, base `MNV-1295`), non fusionnée, à intégrer par le poste 1 (après #34 → #39). L'index `sinistres_recherche` écrit au seul point `inserer`/`remplacer` de la transaction du dépôt, la recherche unique `GET …/recherche` (sept critères, accents/casse/ponctuation, préfixe, mots cumulés, téléphone et pièce par index aveugle, portée du rôle, 3 caractères, « aucun résultat pour … »), la reconstruction idempotente. **Reste à prouver sur le poste 1** : `docker compose up`, suites de câblage et Kafka, banc MongoDB réel, rebase de la pile. Fiche : `stories/STORY-1322.md`.
 - **STORY-1263, correctif Q-PO-1263-7 — FUSIONNÉ le 23/12** : bilan-service #238 (`dev` `c98dddc`), `gate-1263` 31/31. Un
@@ -559,6 +561,13 @@ seulement.
   l'a fait) et demande à D toute modification, ici.
 
 ## Demandes aux autres groupes
+
+- **→ D (24/12, STORY-1324) : le journal des consultations du module `expertises`** (AD-17 « par service » ; FR-158 « les accès
+  d'un cabinet sont tracés comme ceux d'un agent ») : les lectures de missions et de dossiers par `EXPE`, `EXPI` et `MED` ne
+  sont tracées nulle part. Patron prêt : `modules/sinistres/journal/` (sinistres #45), à ne pas importer d'un module à l'autre.
+- **→ moteur / B (24/12, STORY-1324, AD-17) : la remise quotidienne des têtes de chaîne hors du serveur** (journal des
+  consultations, comme la piste d'audit) : `GET /api/v1/sinistres/journal/integrite` rend la tête par agent ; sans remise, la
+  suppression en base des dernières lignes ne se voit pas.
 
 - **→ A (FE-102, FE-123), pour information (23/12, FE-091, front #136)** : le badge du référentiel du Bilan
   (`referentiel-badge.tsx`) affiche maintenant le statut de validation et la provenance (norme, zone, pays, devise).

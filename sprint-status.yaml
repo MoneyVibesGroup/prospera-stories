@@ -924,7 +924,7 @@ reserved_ranges:
       Docker, sans toucher au paiement. Branche `MNV-1325` de prospera-sinistres-service, base `MNV-1324` (PR
       empilées, la première sur la pile #34 → #39 du lot 6). Fiche écrite juste avant le code.
   - range: "STORY-1324"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-213, FR-158, FR-153, AD-17, AD-8) — le journal des consultations : chaque ouverture de dossier, de fiche ou de résultat tracée (qui, quand, écran, donnée sensible lue), refus tracés, ajout seul et chaîné, lu par AUD seul, « mon historique », export ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1324.md"
     reserved_on: "2026-12-24"
@@ -932,6 +932,10 @@ reserved_ranges:
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 7 : réservée le 2026-12-24 sur consigne de l'utilisateur, sans
       Docker, sans toucher au paiement. Branche `MNV-1324` de prospera-sinistres-service, base `MNV-1323` (PR
       empilées, la première sur la pile #34 → #39 du lot 6). Fiche écrite juste avant le code.
+      🖥 poste 2 : **code** le 2026-12-24 — sinistres PR #45 (`MNV-1324`, tête `7fe5319`, base `MNV-1323` = PR #44), non fusionnée.
+      Journal des consultations (`sinistres_journal`, ajout seul, une chaîne par agent), lectures branchées, refus tracés, santé en
+      ligne distincte, pas de trace = 503, lu par AUD seul, « mon historique », export, contrôle de chaîne ; manifeste `205e3213`.
+      Reste au poste 1 : `docker compose up`, suites de câblage et Kafka, index sur la pile, rebase de la pile. Suite : STORY-1325.
   - range: "STORY-1323"
     status: "code"
     owner: "Groupe C, assurance (EPIC-213, FR-150, FR-151, FR-250) — les filtres cumulables de la recherche, le regroupement sous la police, la ligne de résultat (origine, étape, dernière action, cote physique affichée), et la mesure de volume : 5 s au 95e centile sur 50 000 dossiers ; prospera-sinistres-service"
