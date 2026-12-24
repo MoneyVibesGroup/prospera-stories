@@ -910,7 +910,8 @@ console, coque (dossier `instance`).
   clause ; vocabulaire des finalités fermé et versionné.
 - **Copie signée** du registre jointe au contact à **chaque changement**, retrait compris ; la centrale la garde.
 - **Retrait** : la file d'export de la finalité est vidée **avant** d'écrire le retrait.
-- **Plateforme** : registre alimenté par `abonnement.contrat.signe` de `paiement-service` ; l'IA lit par un compte de service
+- **Plateforme** : `abonnement.contrat.signe` de `paiement-service` donne le DG et les clauses, jamais un accord
+  (amendé le 2026-12-24, STORY-1351) ; l'IA lit par un compte de service
   dédié dont toute lecture passe par la garde du registre (`CONSENTEMENT_ABSENT`).
 - **Niveau 0** (FR-26) : indicateurs agrégés sur `instance.indicateurs`, portés par le signal au **schéma fermé** ; un test
   échoue si un champ non déclaré ou un identifiant de personne sort.

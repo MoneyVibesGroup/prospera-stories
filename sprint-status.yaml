@@ -578,7 +578,7 @@ reserved_ranges:
     note: >-
       Annoncée d'abord entre groupes sous le numéro 1346, pris par les sinistres (docs #1889, à renuméroter).
   - range: "STORY-1351"
-    status: "proposed"
+    status: "in-progress"
     owner: "Groupe B (code écrit par le groupe A, relais) — signer un abonnement n'est pas consentir ; prospera-plateforme, agent-instance"
     source_doc: "prospera-stories/stories/STORY-1351.md"
     reserved_on: "2026-12-24"
