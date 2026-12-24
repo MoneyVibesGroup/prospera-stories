@@ -141,6 +141,9 @@ Contrat : « ⚠ Contrats » du journal de B (2026-12-24). Code : `auth-service`
   seul l'envoi en cours peut changer l'état.
 - **D-1174-16 — trois renvois partis au plus** (précise D-1174-8) : un envoi échoué rend sa place.
 - **D-1174-17 — un renvoi peut passer du SMS à l'e-mail**, seule issue d'un cabinet sans passerelle.
+- **D-1174-18 — la même règle pour toute invitation** (membre, opérateur, administrateur d'une organisation) : un seul
+  mécanisme, la remise vit sur le compte invité et se tait dès qu'il est activé. Un opérateur gagne son renvoi, qui
+  n'existait pas. La mise en service par le moteur n'est jamais refusée pour un canal ; elle laisse la trace.
 
 ## Livré
 
