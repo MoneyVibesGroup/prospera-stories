@@ -431,12 +431,26 @@ for m in MANDATS:
     if m["id"] == "m-3" and "Ets Kossi Distribution" in m["perimetre"]:
         stop("frais bancaires d'Ets Kossi : FE-191 les propose déjà (règle n° 3)")
 
+# STORY-1310, « Qui fixe l'autorité » : les phrases des cinq états de `dirigeant`, mot pour mot, et celle du champ absent.
+DIRIGEANT = {"nom": "Awa Diallo", "phrases": {
+    "ENREGISTRE": "Seul le dirigeant du cabinet, {nom}, fixe jusqu'où chaque associé peut déléguer à l'automatisation. Demandez-lui.",
+    "FONDATEUR": "Seul {nom}, qui a ouvert le compte du cabinet, fixe jusqu'où chaque associé peut déléguer à l'automatisation. Demandez-lui.",
+    "INCONNU": "Aucun dirigeant n'est enregistré pour ce cabinet. Demandez au support de Prospera de l'enregistrer.",
+    "HORS_DU_CABINET": "Le dirigeant du cabinet n'a plus accès à Prospera. Un administrateur du cabinet peut lui rendre son accès. S'il est parti, demandez au support de Prospera d'enregistrer le nouveau.",
+    "SANS_LE_ROLE": "{nom}, dirigeant du cabinet, n'est plus associé. Un administrateur du cabinet peut lui rendre ce rôle. Si le dirigeant a changé, demandez au support de Prospera d'enregistrer le nouveau.",
+    "ABSENT": "Seul le dirigeant du cabinet fixe jusqu'où chaque associé peut déléguer à l'automatisation.",
+}}
+for etat_, phrase_ in DIRIGEANT["phrases"].items():
+    if ("{nom}" in phrase_) != (etat_ in ("ENREGISTRE", "FONDATEUR", "SANS_LE_ROLE")):
+        stop("dirigeant : le nom n'est servi que pour ENREGISTRE, FONDATEUR et SANS_LE_ROLE (" + etat_ + ")")
+
 F192 = {"types": TYPES, "mandats": MANDATS, "executions": EXECS, "regles": REGLES192, "arbitrage": ARB, "borne": BORNE,
         "interrupteur": {"coupePar": "Awa Diallo", "coupeLe": "2026-12-16T10:52"}, "acceptation30j": 96,
         "dossiers": ["Ets Kossi Distribution", "Pharmacie du Golfe", "Menuiserie Togblé", "Boutique Adjo", "Boulangerie Tokoin"],
         "autorite": {"Awa Diallo": {"plafond": 5000000, "fixePar": "Awa Diallo", "fixeLe": "2026-11-20"}},
         "delegue": DELEGUE, "resteDelegable": 5000000 - DELEGUE,
-        "charges": {"Kofi Santos": ["Ets Kossi Distribution", "Menuiserie Togblé", "Boulangerie Tokoin"]}}
+        "charges": {"Kofi Santos": ["Ets Kossi Distribution", "Menuiserie Togblé", "Boulangerie Tokoin"]},
+        "dirigeant": DIRIGEANT}
 
 DATA = {"auj": AUJ, "cabinet": CAB, "f191": F191, "f192": F192}
 out = json.dumps(DATA, ensure_ascii=False, separators=(",", ":"))

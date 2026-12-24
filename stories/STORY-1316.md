@@ -8,7 +8,7 @@ Status: in-progress (2026-12-23) — contrat écrit avant le code. Lot 10 de B, 
 
 ## Pourquoi
 
-Le dirigeant d'un cabinet fixe seul ce que l'automatisation peut faire, et attribue seul le droit de consentir. Rien ne permet d'en
+Le dirigeant d'un cabinet fixe seul jusqu'où chaque associé peut déléguer à l'automatisation, et attribue seul le droit de consentir. Rien ne permet d'en
 changer : la route interne (`PUT /interne/organisations/{id}/dirigeant`, STORY-1199) n'a encore aucun appelant, et la console n'a pas de
 geste. Quand le fondateur part, le cabinet est bloqué, et l'écran lui dit « demandez au support ». Il faut que le support puisse répondre.
 
