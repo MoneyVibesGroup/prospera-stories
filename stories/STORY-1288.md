@@ -225,6 +225,16 @@ boucle locale relie les deux par le `pieceId` (la ligne du brouillard issue d'un
     ligne `{ organisationId, lectureId, effaceeLe }`, sans pièce, sans champ et sans valeur ; elle prend un rang neuf au curseur.
   - Un seul curseur pour les corrections et les effacements : un effacement ne passe jamais avant une correction de la même
     lecture. Une correction enregistrée après l'effacement est refusée.
+  - **Garantie 1, le rang suit l'ordre des validations en base** (demande de A, 24/12, ia #49), pas l'ordre des créations : un
+    effacement encore en cours d'écriture ne doit jamais apparaître derrière un curseur déjà rendu. Le rang vient d'un compteur par
+    organisation, augmenté **dans la même transaction** que la correction ou l'effacement : deux écritures du même cabinet se
+    suivent, la seconde rejoue avec un rang plus grand. Ni date, ni `ObjectId`, ni compteur pris hors transaction. Lecture en
+    `majority`.
+  - **Garantie 2, une correction d'une lecture effacée n'est plus jamais servie** après son effacement, même en relisant depuis le
+    début : ia ne garde pas trace des lectures effacées, il la reprendrait. Les corrections partent dans la transaction de
+    l'effacement, et l'enregistrement d'une correction relit l'effacement après avoir pris son rang.
+  - Tests, sur une vraie base : deux transactions croisées (la première ouverte valide en dernier) et une lecture entre les deux,
+    rien n'est sauté ; une correction et un effacement simultanés de la même lecture, aucune correction servie ensuite.
   - `prospera-ia-service` supprime toutes ses lignes `(organisationId, lectureId, *)`, puis seulement garde le curseur : un rejeu ne
     change rien. Il applique `effacements` **après** `corrections` d'une même page.
   - **Ne pas remplir `IA_CORRECTIONS_URL`, `IA_JETONS_URL` et `IA_JETON_SERVICE`** avant que les deux côtés soient en place.
