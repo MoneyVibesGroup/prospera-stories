@@ -1,3 +1,4 @@
+// Amendé le 2026-12-24 : STORY-1331 — droit `conquete-objectifs:parametres:modifier` (FR-79), lectures des alertes et des paramètres.
 // Amendé le 2026-12-24 : STORY-1330 — `reseau.commercial.changed@1` en `consomme` (couverture d'une zone).
 // Amendé le 2026-11-14 : faits de l'IA commune (spine de l'IA commune, AD-14, AD-39, AD-47) : clause `ia` en `capacites` (`secteur/code@majeure`), fait `<module>.realite.constatee@1`, consommation de `ia.proposition.statut.change@1` et `ia.capacite.changed@1`.
 // Manifeste M13 — Conquête, territoires, objectifs et quotas (format du contrat de module, clause C1, amendée
@@ -83,6 +84,9 @@ export const MANIFESTE_CONQUETE_OBJECTIFS = {
     'conquete-objectifs:passation:declarer', // « Transférer » une ouverture au commercial du secteur, l'annuler (FR-83)
     'conquete-objectifs:objectif:definir', // fixer et répartir objectifs et quotas par zone, commercial, point de vente (FR-84)
     'conquete-objectifs:objectif:consulter', // objectifs, atterrissage, mix, marge ; un commercial lit les siens (FR-84 → FR-86)
+    // STORY-1331 (D-1331-6 ; absent de l'annexe B.2, comme terrain:parametres:modifier) : régler les garde-fous de conquête,
+    // réservé à l'administrateur (FR-79) : DG et DIST_ADMIN par défaut.
+    'conquete-objectifs:parametres:modifier',
   ],
 
   // C5 : faits publiés et consommés. Noms de l'annexe A.5, à figer par la story de publication. Chaque fait
@@ -164,6 +168,8 @@ export const MANIFESTE_CONQUETE_OBJECTIFS = {
     'GET /api/v1/conquete-objectifs/zones', // zones de conquête, statut, recensement, conversion (FR-76)
     'GET /api/v1/conquete-objectifs/prospects', // carnet, sous portée (FR-77)
     'GET /api/v1/conquete-objectifs/entonnoir', // entonnoir et goulot (FR-78)
+    'GET /api/v1/conquete-objectifs/alertes', // alertes des garde-fous (FR-79)
+    'GET /api/v1/conquete-objectifs/parametres', // les garde-fous en vigueur (FR-79)
     'GET /api/v1/conquete-objectifs/ouvertures', // survie M+1 et M+3, valeur nette (FR-81, FR-82)
     'GET /api/v1/conquete-objectifs/passations', // file de passation, orphelines (FR-83)
     'GET /api/v1/conquete-objectifs/objectifs', // objectifs et historique (FR-84)
