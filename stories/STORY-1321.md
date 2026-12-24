@@ -69,6 +69,20 @@ Réponse `200 { "resultat": "CONFIRMEE" | "DIFFERENTE" | "INCONNUE" }`.
 surcharge) : variables `nom` (l'opérateur), `membre`, `motif`. **Aucune adresse, aucun lien** : l'ancienne adresse se lit sur la fiche.
 Le compte dont l'adresse a changé n'est jamais destinataire, même s'il est opérateur.
 
+**`motif` est écrit par auth** : une phrase courte, dans la langue de l'envoi, jamais le code technique (celui-ci ne se lit que dans `derniereAlerte`).
+
+| Code | fr | en |
+|---|---|---|
+| `CANAL_NON_CONFIGURE` | l'envoi d'e-mails n'est pas configuré | e-mail sending is not configured |
+| `PASSERELLE_NON_CONFIGUREE` | la passerelle d'envoi n'est pas configurée | the sending gateway is not configured |
+| `PASSERELLE_DESACTIVEE` | la passerelle d'envoi est désactivée | the sending gateway is disabled |
+| `DOMAINE_NON_VERIFIE` | le domaine d'envoi n'est pas vérifié | the sending domain is not verified |
+| `NOTIFICATION_INDISPONIBLE` | le service d'envoi n'a pas répondu | the sending service did not respond |
+| `ENVOI_REFUSE` | le service d'envoi a refusé le message | the sending service refused the message |
+
+Auth envoie aujourd'hui tous ses messages en français (`langue: 'fr'` dans `notification.client.ts`) : aucun compte ne porte de langue. La
+phrase anglaise est prête, la même valeur de `langue` choisit le modèle et le motif.
+
 ## 4. Ce qui doit être vrai à la fin
 
 1. **AC-1** — L'alerte est écrite dans la transaction du changement. Transaction annulée : aucune alerte. Redis arrêté : l'alerte part quand même.
@@ -84,6 +98,8 @@ Le compte dont l'adresse a changé n'est jamais destinataire, même s'il est op�
 10. **AC-10** — Aucun travail d'e-mail fini ou définitivement en échec ne reste dans Redis, ni adresse ni lien, y compris le stock d'avant et les
     travaux déjà en file au déploiement. Les cinq essais, `derniereRemise` (invitations) et les 72 heures de l'alerte marchent comme avant.
     **À livrer avant le reste de la story** : une petite correction à part.
+11. **AC-11** — L'e-mail aux opérateurs dit le motif en clair. Essai : chaque code du type a sa phrase en fr et en en, un code neuf sans phrase ne
+    compile pas, et la variable envoyée ne contient aucun code (ni majuscules soulignées, ni nom de service), en fr comme en en.
 
 ## 5. Décisions
 
@@ -115,4 +131,7 @@ s'efface au démarrage (AC-10), sans geste à la main.
 ## 7. Points ouverts
 
 - **Q-1321-1 (juriste, point 36)** — garder 30 jours l'ancienne adresse se justifie-t-il au regard de la loi 2019-014, et faut-il le dire dans la politique de confidentialité ?
-- **Q-1321-2 (PO, juriste)** — la règle des 30 jours ne vaut que dans auth : notification garde l'adresse de l'alerte prise en charge, 13 mois au journal et sans limite dans la preuve d'envoi (§ 2).
+- **Q-1321-2 (juriste)** — la règle des 30 jours ne vaut que dans auth. Lu par D dans le code de notification : le journal `envois` garde l'adresse
+  13 mois par défaut, réglable ; la preuve `audit_envois` la garde en clair et sans fin. **Question** : une durée de 3 ans après la fin de la
+  relation, 5 ans au plus, convient-elle, et faut-il plus court pour l'ancienne adresse d'un compte dont l'e-mail a changé ? Rien n'est codé
+  avant sa réponse.
