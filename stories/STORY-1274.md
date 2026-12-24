@@ -5,7 +5,7 @@ Status: in-progress (2026-12-24) — lot 10, groupe B. Conception de B, code éc
 
 **Points :** 13 · **Dépôts :** `prospera-ia-service` (`MNV-1274-calibration`, empilée sur `MNV-modele-pret`),
 `prospera-plateforme` (`MNV-1274-realite`, étiquette `contrats-ia` à poser par B), `prospera-auth-service`
-(`MNV-1274-droits-ia`), `prospera-agent-instance` (`MNV-1274-fenetre`, empilée sur `MNV-1255`)
+(`MNV-1274-droits-ia`), `agent-instance` (`MNV-1274-fenetre`, empilée sur `MNV-1255`)
 **Source :** EPIC-256 ; spine de l'IA commune AD-9, AD-13, AD-14, AD-15, AD-17, AD-43, AD-50 ; PRD FR-56 à FR-60, FR-74, FR-75.
 **Arbitrages :** PO, points 21 à 23 (`coordination/arbitrages-po-groupe-B-2026-12-23.md`).
 **Dépend de :** STORY-1248 (catalogue), STORY-1317 (`MNV-modele-pret`), STORY-1255 (agent). **Débloque :** STORY-1275 (export consenti).
@@ -41,7 +41,7 @@ réalité est connue, et ajuste chaque nuit la confiance affichée. Tout reste s
 10. **AC-10** — Une capacité qui touche une personne n'est jamais calibrée.
 11. **AC-11** — Une nuit coupée reprend où elle en était ; deux répliques ne calculent pas la même organisation en même temps.
 12. **AC-12** — Seul qui a le droit et voit tout le portefeuille lit ou agit. Droits illisibles : `503`, jamais ouvert par défaut.
-13. **AC-13** — Un modèle appelé qui n'a rien à proposer laisse une ligne au registre (PO du 17/12, point 11).
+13. **AC-13** — Une capacité servie par un modèle et qui n'a rien à proposer laisse une ligne au registre (PO du 17/12, point 11).
 14. **AC-14** — Rien de tout cela ne sort de l'instance.
 
 ## Contrat annoncé avant le code
@@ -71,7 +71,7 @@ Publié par le module qui sait ce qui s'est passé. Le module du topic est celui
 | `issue` | Quand le module la publie |
 | --- | --- |
 | `PROPOSITION_CONFIRMEE` | ce qui est dans les comptes est ce que la proposition disait |
-| `DECISION_CONFIRMEE` | ce que la personne avait retenu, différent de la proposition, est resté |
+| `DECISION_CONFIRMEE` | ce que la personne avait retenu, différent de la proposition, est resté ; pour un rejet, c'est ce qu'elle a saisi à la place |
 | `AUTRE_VALEUR` | ni l'un ni l'autre : corrigé en une troisième valeur |
 | `NON_OBSERVABLE` | on ne pourra jamais savoir (pièce supprimée, dossier parti) |
 
@@ -139,8 +139,9 @@ se lisent par `GET /moi/droits`, à l'instant du geste, sans cache.
 | --- | --- | --- | --- |
 | `IA_CALIBRATION_HEURE` | `02:00` | `HH:MM` | l'heure de la nuit, à Lomé |
 | `IA_CALIBRATION_FENETRE` | vide | `dim 02:00-05:00` (jour `lun` à `dim`) | quand une baisse s'active seule ; vide : jamais |
-| `IA_ROLE` | `TOUT` | `TOUT`, `API`, `TRAVAILLEUR` | `API` : aucun travail de fond ; `TRAVAILLEUR` : travaux et santé, aucune route métier (AD-50) |
+| `IA_ROLE` | `TOUT` | `TOUT`, `API`, `TRAVAILLEUR` | `API` : aucun travail de fond ; `TRAVAILLEUR` : travaux et santé, `404` sur toute autre route (AD-50). Il faut les deux, ou `TOUT` |
 | `AUTH_SERVICE_URL` | vide | adresse http(s) | lecture des droits ; vide : les quatre routes rendent `503` |
+| `AUTH_SERVICE_DELAI_MS` | `3000` | millisecondes | attente de la lecture des droits, puis `503` |
 | `IA_CORRECTIONS_URL`, `IA_JETONS_URL`, `IA_JETON_SERVICE` | vides | les trois ou aucune | corrections des lectures de `document-service` (STORY-1288) |
 | `AGENT_IA_CALIBRATION_FENETRE` (agent) | vide | même forme | l'agent la pose sur `ia` ; mal écrite, l'agent ne démarre pas |
 
@@ -154,6 +155,9 @@ se lisent par `GET /moi/droits`, à l'instant du geste, sans cache.
 4. Score de Brier avant et après sur la part de validation. Gain de moins de 0,001 : rien n'est retenu.
 5. Aucun cas jugé depuis la dernière nuit : rien n'est recalculé.
 
+Le service regarde tous les quarts d'heure si la nuit est à faire. Une nuit manquée ou coupée se reprend dans les cinq heures qui
+suivent `IA_CALIBRATION_HEURE` ; au-delà, elle attend le lendemain.
+
 ## Décisions
 
 - **D-1274-1 — La réalité désigne la proposition, pas l'objet.** AD-14 demandait `objetRef` ; `propositionId` évite de publier la référence
@@ -163,7 +167,8 @@ se lisent par `GET /moi/droits`, à l'instant du geste, sans cache.
 - **D-1274-3 — Les écarts se lisent dans le registre, par rang.** Une décision et sa ligne de registre sont dans la même transaction et le
   rang n'a pas de trou : aucune décision n'est sautée, même écrite pendant la nuit.
 - **D-1274-4 — AD-17 ne dit rien des hausses.** La règle prudente (une hausse attend l'associé) vient du PO, point 21. Le plafond est tenu
-  par tranche ; il part de zéro et redescend quand l'associé revient en arrière.
+  par tranche ; il part de zéro et redescend quand l'associé revient en arrière. Après un retour en arrière, plus rien ne s'active
+  seul, même une baisse, jusqu'à ce que l'associé valide une calibration.
 - **D-1274-5 — Une version nouvelle de la capacité repart de la confiance brute**, avec ses propres 200 cas.
 - **D-1274-6 — Les corrections des lectures (STORY-1288) sont rangées, pas calibrées.** La confiance d'un champ lu est affichée par
   `document-service`, pas par `ia` : une calibration ici ne serait appliquée par personne. Elles serviront à STORY-1275 et à la mesure.
@@ -171,6 +176,9 @@ se lisent par `GET /moi/droits`, à l'instant du geste, sans cache.
 - **D-1274-7 — Le désaccord se compte sur 12 mois glissants, la calibration sur toute la vie de la version** (PO, point 23).
 - **D-1274-8 — Un taux de moins de 100 cas est rendu avec `significatif: false`** et son intervalle de Wilson à 95 %.
 - **D-1274-9 — Pas de vue par agent** (AD-15, J-IA-03) : le décideur reste dans l'écart, aucune route ne le rend.
+- **D-1274-10 — Une règle calibrée reste une « Règle ».** Une calibration sert la maturité `N2`, mais le moteur affiché est `REGLE` dès que
+  l'origine de la proposition est une règle, ou que la maturité est `N0` ; `IA` sinon.
+- **D-1274-11 — Une calibration active illisible se dit** : la confiance brute est servie et la lecture porte `activeIllisible: true`.
 
 ## Hors de la story
 
