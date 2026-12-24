@@ -1,6 +1,6 @@
 # STORY-1346 : un message accepté puis perdu ne laisse ni la relance ni la facture « envoyées »
 
-Status: code — fiche et code écrits le 2026-12-24 par la session A en relais du groupe D ; non fusionnés. Code : ventes, branche `MNV-suivi-ventes-echec`, empilée sur `MNV-suivi-ventes` (PR #28).
+Status: code — fiche et code écrits le 2026-12-24 par la session A en relais du groupe D ; non fusionnés. Code : ventes, branche `MNV-suivi-ventes-echec`, empilée sur `MNV-suivi-ventes` (PR #28), PR **#30** (tête `e2cf228`).
 
 **Dépôt :** `prospera-ventes-service` (module `facturation`, factures de la PME). **Dépend de :** 1186 (port d'envoi), 1188 (envoi, relances), 1185 (manifeste). **Lit :** `notification.envoi.echoue` (`prospera-notification-service`).
 
