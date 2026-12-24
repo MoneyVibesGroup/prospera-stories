@@ -1142,6 +1142,12 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-24, STORY-1320 — les échéances de la paie et le jour ouvrable (`prospera-fiscal-service` ; → B pour STORY-1318, → D).** Le contrat
+  de 1319 ne change pas de forme. La retenue d'IRPP se reporte au jour ouvrable (LPF Art. 5 et 19) ; les cotisations sociales gardent la date
+  du texte, le 15, même un samedi ou un jour férié. Champ ajouté sur l'obligation : `reportJourNonOuvrable`
+  `{ applicable, articles, motif, statut }`, `null` pour une obligation du catalogue. Paquets `fiscal-tg-entreprise@2024.2`, `@2025.2`,
+  `@2026.3` (surcouches inchangées) : à déposer et à octroyer. Fiche : `stories/STORY-1320.md`.
+
 - **2026-12-24, STORY-1319 — les échéances d'un dossier sur un mois (`prospera-fiscal-service`, annoncé avant le code ; → B pour STORY-1318).**
   Route neuve `GET /api/v1/dossiers/{dossierId}/obligations/echeances?echeanceDu&echeanceAu` (62 jours au plus), au jeton du membre, mêmes
   gardes que `obligations/calendrier`. Rend `lignes[]` avec la date à montrer déjà calculée, `sansDate {nombre, lignes}`, `ecartees`, `complet`,
@@ -1635,6 +1641,11 @@ seulement.
 
 ## Questions à l'utilisateur ou au PO
 
+- **❓ 2026-12-24 — STORY-1320 : à confirmer AVANT LA MISE EN SERVICE, le report au jour ouvrable des échéances de la paie.** Appliqué en
+  attendant : les cotisations sociales restent au 15, la retenue d'IRPP se reporte. **Q-PO-1320-1** — loi n° 2011-006, Art. 17 (délai de
+  versement, report éventuel ; texte non lu) ; **Q-PO-1320-2** — arrêté n° 002/2012, Art. 50 et 51 (texte non lu) ; **Q-PO-1320-3** — la
+  pratique de la CNSS quand le 15 n'est pas un jour ouvrable ; **Q-PO-1320-4** — l'Art. 5 du LPF appliqué au reversement de la retenue sur
+  les salaires (Art. 27). Une réponse contraire se règle au paquet fiscal, sans code.
 - **❓ 2026-12-18 — STORY-1286 : le modèle de base 2027.1 à variantes (poste 2).** **Choix par défaut appliqués** (fiche
   `stories/STORY-1286.md`) : **Q-PO-1286-1** — annexe B : aucune répartition client/cabinet proposée d'avance, le cabinet coche
   (défaut : oui) ; **Q-PO-1286-2** — préavis de dénonciation 3 mois par défaut, par mission (défaut) ; **Q-PO-1286-3** —
