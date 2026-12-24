@@ -249,6 +249,18 @@ passe par son service (`BrouillardService.imputer`), jamais par une écriture di
   ouvre avant cette livraison. Pas de migration.
   **Voulu** : une ligne encore au 471 d'une écriture venue d'une machine reste refusée par `COMPTE_EN_ATTENTE`, même
   si sa proposition est caduque. Rien ne se valide sans compte choisi.
+- **D-1279-21** — *#84, pas encore fusionnée.* **Une proposition de l'IA déjà décidée, échue ou écartée ne bloque ni sa
+  ligne ni les suivantes.** Pour une clé d'idempotence, l'IA rend toujours la même proposition, à son statut du moment.
+  La clé porte donc, dans son condensé, la dernière proposition de l'IA qui ne vaut plus pour la même ligne (ou le même
+  compte de tiers) ; un statut déjà fermé se lit « rien à proposer », jamais comme une panne. Le contrat de l'IA ne
+  change pas.
+  **Une proposition écartée ici dès sa réception est gardée**, au statut `ECARTEE`, une seule fois par proposition de
+  l'IA, même en demandes simultanées : sa cible, son échéance et son motif (`VALEUR_ILLISIBLE`, `HORS_DU_PLAN`,
+  `COLLECTIF`, `COMPTE_INCHANGE`, `DEJA_REJETEE` ; au lettrage `CONTENU_VIDE`, `VALEUR_ILLISIBLE`, `DEJA_REJETEE`). Avant
+  l'échéance, la clé reste la même : l'IA ne recalcule pas une valeur déjà écartée. Après, la demande suivante est neuve.
+  Personne ne l'a décidée : elle ne sort ni dans la liste, ni dans les comptes, ni dans les rejets, ne se décide pas (404
+  `PROPOSITION_INTROUVABLE`) et ne dépose aucun fait `ia.proposition.decidee@1`. `ECARTEE` n'est pas un statut du contrat
+  servi. Pas de migration.
 
 ## Contrat (annoncé avant le code)
 
