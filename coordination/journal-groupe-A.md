@@ -9,7 +9,14 @@
 
 - **Ordre (décision de l'utilisateur, 22/12)** : FE-159 → FE-160 → **FE-167 → FE-168** → 161 → 162 → 163 → 164 → 166 → 169 → 183 → 102 → 143 → 151 → 165 → 178 → AP-50 → AP-52 → AP-53 → AP-63 → FE-094 → FE-078, puis FE-181, FE-182, FE-157 (serveur incomplet). FE-167 et FE-168 avancent pour débloquer FE-176 et FE-177 de **D** (bandeau cabinet dans « Avec le client », « Mes ventes » du dirigeant) ; D ne reprend pas FE-168. À la fusion de FE-167 puis de FE-168, A écrit à D le dépôt et le chemin de l'app de la PME et l'endroit de l'onglet « Avec le client ».
 - **Sans Docker en attendant (décision de l'utilisateur, 22/12)** : pendant qu'une story de A intègre, la suivante se prépare sans pile (PR `[attend Docker]` non fusionnée), puis prend place **au bout de la file Docker commune** des groupes. File du 22/12 : A FE-159 → D FE-191 → C bilan #238 → B (at, puis 1272) → A FE-160 → B 1273.
-- ✅ **FE-159 DONE (22/12)** : comptabilité #71 (dev `2a94475`), front #115 (dev `58ed19f`), docs (cette PR) ; écarts arbitrés par Fable et dettes dans la fiche (« Livraison »). Signalé à D par la session de groupe : le socle lettrage-propose AC-7 de comptabilité est rouge sur dev (outbox partagée, antérieur à #71). 🔄 **FE-160** : se prépare sans Docker.
+- ✅ **FE-159 DONE (22/12)** : comptabilité #71 (dev `2a94475`), front #115 (dev `58ed19f`), docs (cette PR) ; écarts arbitrés par Fable et dettes dans la fiche (« Livraison »). Signalé à D par la session de groupe : le socle lettrage-propose AC-7 de comptabilité est rouge sur dev (outbox partagée, antérieur à #71).
+- ✅ **FE-160 DONE (23/12)** : front #145 (dev `a3fe2e6`), avec #146 (déconnexion, dev `a7de2df`) et #144 (corrige FE-150, dev `76c7caa`) ; fiche, « Livraison ».
+  **Leçon pour tous : une proposition ne doit pas mentir sur un point levé.** Un contrôle « expliqué » (`LEVE`) prenait le titre du contrôle réussi : « Le
+  rapprochement est fait, sans écart », alors qu'il est seulement expliqué. Le prototype le rangeait aussi dans « Tout est en ordre » (corrigé). Règle :
+  un point levé garde le titre du constat, à part, avec qui, quand et pourquoi. Écrans voisins relus dans le code : obligations (C) et anomalies du journal (FE-163, A)
+  n'ont pas ce défaut ; à respecter par FE-161, FE-165 et tout écran qui lira `GET …/periodes/{p}/controles`.
+- ⚠ **Pour tous (23/12) : pas de `gh pr merge --delete-branch` quand la branche est ouverte dans un worktree dont `node_modules` est une jonction.** gh 2.104
+  retire ce worktree, et la suppression suit la jonction : le `node_modules` commun de A a été vidé ainsi. Fusionner sans l'option, puis `git push origin --delete <branche>`.
 
 ### Lot 7 du groupe A (2026-11-25) — FE-150 ✅, FE-158 ✅
 
@@ -514,7 +521,8 @@ ni `prospera-auth-service` : tous deux sont cédés à B (voir Passations).
   contributeur ; les archives des autres clients lui restent fermées. Demande : la lecture de la fiche pour ce rôle, ou la règle écrite
   « l'archiviste est contributeur des dossiers qu'il range ». Recommandé : la lecture de la fiche pour ce rôle.
   **Tranché le 23/12** : une liste et une fiche réduites de tous les dossiers du cabinet (`id`, `raisonSociale`, `statut`, `archiveLe`,
-  `estLeCabinet`), ouvertes par `ged:fonds:gerer` ; la fiche complète reste en 404. A attend le contrat publié pour l'écrire à l'écran.
+  `estLeCabinet`), ouvertes par `ged:fonds:gerer` ; la fiche complète reste en 404. **Écran écrit le 23/12** sur le contrat annoncé (front #142) ; le gate de
+  FE-143 exige ces routes et `AUTH_SERVICE_URL` chez `dossier-service`. À la fusion de B : donner le SHA, A régénère les types.
 - **→ B (`auth-service`) (2026-12-23, FE-143)** — **acceptée**. L'associé reçoit par défaut les quatre droits de rangement (`ged:lot:numeriser`,
   `ged:piece:indexer`, `ged:versement:verser`, `ged:physique:gerer`), rendus par `GET /moi/droits`. Le gate de FE-143 l'exige : à livrer avant sa passe Docker.
 - **→ B (`dossier-service`) et → C (`balance-service`) (2026-12-23, zone d'implantation en zone franche)** — **acceptée par B

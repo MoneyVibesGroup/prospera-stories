@@ -5,6 +5,9 @@ Status: done — **livrée le 2026-12-07** : prospera-comptabilite-service **#47
 (stories **#1295**, `main` `c6f9054`) ; voir « Livraison ». Lot 8 de B, n° 22, `coordination/PLAN-LOT-8-2026-11-27.md`
 §2.1 ligne 22 ; identifiant réservé le 26/11, D-L8B-1.
 
+> **Amendée le 2026-12-24 par [STORY-1318](STORY-1318.md)** (demandes de A pour FE-165) : noms et libellés du PDF,
+> échéances, champs ajoutés, aperçu, refus d'envoi, signes. Le contrat à coder est celui de 1318.
+
 **Épic :** EPIC-276 · **Points :** 5 · **Dépôts :** `prospera-comptabilite-service` (tout sauf `import-ecritures` et
 `automatisation`, à D) ; `platform-catalog-service` (recopie du manifeste `comptabilite` 0.21.0) ; `prospera-stories`
 (source du manifeste). **Dépend de :** STORY-1147 (livrée).
@@ -204,3 +207,79 @@ l'entreprise, à A.
 
 L'écran (FE-165, à A) ; l'app de l'entreprise ; l'accusé de remise de `notification-service` ; WhatsApp ; un reporting
 de groupe ; le commentaire proposé par l'assistant.
+
+## Côté `notification-service` (groupe D, contrat du 2026-12-24, avant la fusion du code)
+
+Branche `MNV-1164-notif`, **pas encore fusionnée ni prouvée**. S'accorde avec STORY-1318, § 15 et § 16.
+
+### Ce qui part
+
+- À la lecture de `comptabilite.reporting.envoye@1` : chaque **dirigeant** (`CLIENT_DIRIGEANT`) dont l'accès au dossier est
+  `INVITE` et le compte `ACTIVE` reçoit un **e-mail avec le PDF figé en pièce jointe**, et une cloche sans document.
+  Un salarié (`CLIENT_MEMBRE`) ne reçoit rien.
+- Le PDF est lu à la route du § 16 de 1318 **au moment de la remise**, à chaque essai. Ses octets ne sont écrits ni en
+  base, ni dans la file, ni au journal. Empreinte et taille sont comparées à `document {sha256, octets}` du fait ; un
+  écart, ou plus de 5 Mo, et l'e-mail ne part pas.
+- Document toujours illisible après les essais : **aucun e-mail**, et une cloche au membre qui a envoyé, qui lui dit de
+  télécharger le document et de le remettre lui-même. Un e-mail de reporting ne se rejoue pas à la main, pour la même raison.
+- Rien pour un envoi d'avant la mise en service (`REPORTING_MENSUEL_DEPUIS`), ni de plus de 30 jours.
+
+### Fait publié : `notification.reporting.remise@1`
+
+Topic `notification.reporting.remise`, par l'outbox, dans la transaction qui constate le dernier résultat. Clé de partition :
+`organisationId`. En-têtes `eventId` et `schemaVersion`.
+
+| Champ | Forme |
+|---|---|
+| `eventId` | chaîne non vide, **pas un UUID** : `reporting-remise:<envoiId>:<rang>`, fixé quand le fait est écrit dans l'outbox ; une republication garde le même. Livraison au moins une fois : c'est lui qui dédoublonne |
+| `rang` | entier ≥ 1 : 1 pour le premier état final de l'envoi, 2 pour le suivant, sans trou |
+| `schemaVersion` | `1` |
+| `occurredAt` | ISO 8601 UTC, l'instant du dernier résultat ; **pour l'affichage seulement** |
+| `organisationId`, `dossierId`, `envoiId` | recopiés tels quels du fait reçu (`envoiId` = l'envoi de comptabilité) |
+| `etat` | voir le tableau |
+| `destinataires`, `confies`, `echecs` | entiers ≥ 0 ; `confies + echecs = destinataires`, toujours |
+| `orgId` | égal à `organisationId` : l'enveloppe commune à tous les topics `notification.*` l'exige |
+
+Le schéma est **ouvert** (`additionalProperties: true`, règle de tous les contrats de ce service) : le consommateur ignore un
+champ qu'il ne connaît pas. Ni nom, ni adresse, ni identifiant de personne.
+
+| `etat` | `destinataires` | `confies` | `echecs` | Quand |
+|---|---|---|---|---|
+| `CONFIE_AU_SERVEUR` | N ≥ 1 | N | 0 | tous les e-mails acceptés par le serveur de messagerie |
+| `PARTIEL` | N ≥ 2 | 1 à N − 1 | N − `confies` | au moins un accepté et un échoué, quelle que soit la cause |
+| `ECHEC` | N ≥ 1 | 0 | N | aucun accepté, et le document n'est en cause pour aucun |
+| `DOCUMENT_ILLISIBLE` | N ≥ 1 | 0 | N | aucun accepté, et le document était illisible pour au moins un |
+| `SANS_DIRIGEANT` | 0 | 0 | 0 | aucun dirigeant actif à la lecture du fait |
+| `TROP_TARD` | 0 | 0 | 0 | fait lu plus de 30 jours après l'envoi ; les comptes ne sont pas lus |
+
+- Les nombres comptent des **e-mails**, un par dirigeant. La cloche n'y entre pas.
+- **Un seul fait par envoi en temps normal** (`rang` 1), quand chaque e-mail a son résultat définitif, essais compris. Un
+  second fait (`rang` 2) n'est publié que si l'état final change : un e-mail compté en échec, puis accepté. Il porte un
+  état complet.
+- **Entre deux faits d'un même envoi, le lecteur garde le plus grand `rang`**, quel que soit l'ordre d'arrivée. `occurredAt`
+  ne départage rien.
+- **Aucun fait**, donc « Remise inconnue » : envoi d'avant la mise en service, consommateur non réglé, ou remise en cours.
+- `confies` veut dire accepté par le serveur de messagerie : **ni remis, ni lu**.
+
+```json
+{
+  "eventId": "reporting-remise:6720aa0e9b1d4a0012340077:1",
+  "schemaVersion": 1,
+  "rang": 1,
+  "occurredAt": "2026-11-06T08:31:12.480Z",
+  "orgId": "665f1c2e9b1d4a0012340000",
+  "organisationId": "665f1c2e9b1d4a0012340000",
+  "dossierId": "665f1c2e9b1d4a0012345678",
+  "envoiId": "6720aa0e9b1d4a0012340077",
+  "etat": "PARTIEL",
+  "destinataires": 2,
+  "confies": 1,
+  "echecs": 1
+}
+```
+
+### Réglages à la livraison (compose racine)
+
+`REPORTING_MENSUEL_DEPUIS` (avant le premier envoi), `AUTH_BASE_URL`, `AUTH_JETON_ACCES_CLIENT`, `COMPTABILITE_BASE_URL` et
+`REPORTING_JETON_NOTIFICATION` (32 caractères au moins, le même des deux côtés). S'il en manque un, le consommateur ne
+démarre pas et le dit au journal ; les faits attendent dans Kafka, le temps de sa rétention.
