@@ -1,6 +1,6 @@
 # STORY-1352 : un message accepté puis perdu ne laisse ni la relance ni la facture « envoyées »
 
-Status: code — fiche et code écrits le 2026-12-24 par la session A en relais du groupe D ; non fusionnés. Code : ventes, branche `MNV-suivi-ventes-echec`, empilée sur `MNV-suivi-ventes` (PR #28), PR **#30** ; catalogue des faits, prospera-plateforme, branche `MNV-1352-facture-non-remise`. Annoncée d'abord sous un autre numéro, pris depuis par les sinistres.
+Status: code — fiche et code écrits le 2026-12-24 par la session A en relais du groupe D ; non fusionnés. Code : ventes, branche `MNV-suivi-ventes-echec`, empilée sur `MNV-suivi-ventes` (PR #28), PR **#30**, puis l'étage `MNV-suivi-ventes-refaire` (PR **#31**, D-1352-10) ; catalogue des faits, prospera-plateforme, branche `MNV-1352-facture-non-remise`. Annoncée d'abord sous un autre numéro, pris depuis par les sinistres.
 
 **Dépôt :** `prospera-ventes-service` (module `facturation`, factures de la PME). **Dépend de :** 1186 (port d'envoi), 1188 (envoi, relances), 1185 (manifeste). **Lit :** `notification.envoi.echoue` (`prospera-notification-service`). **Publie :** `facturation.facture.non-remise`.
 
@@ -26,6 +26,8 @@ Status: code — fiche et code écrits le 2026-12-24 par la session A en relais 
 | AC-10 | ⛔ Une étape de relance acceptée puis perdue n'est jamais renvoyée par le planificateur ; une étape que rien n'a acceptée se réessaie chaque jour (D-1352-7) | spec, mutation |
 | AC-11 | ⛔ La facture qui redevient non envoyée publie un fait, un seul : ni au premier canal perdu, ni au rejeu ; renvoyée puis perdue de nouveau, un autre (D-1352-8) | spec, mutation |
 | AC-12 | ⛔ La facture, sa trace et son fait s'écrivent dans une transaction : le fait manqué, rien n'est écrit, et le rejeu rattrape tout | spec, mutation |
+| AC-13 | ⛔ Le dirigeant renvoie une facture, ou refait la relance du jour, dont le message s'est perdu : un nouveau message part, avec toutes ses variables, et l'état suit ce nouvel envoi ; le planificateur ne le demande jamais (D-1352-10) | spec, mutation |
+| AC-14 | ⛔ Un message déjà en route ou arrivé n'est ni renvoyé, ni présenté comme reparti ; un renvoi refusé se dit comme une première demande refusée | spec, mutation |
 
 ## Décisions (contestables)
 
@@ -35,9 +37,10 @@ Status: code — fiche et code écrits le 2026-12-24 par la session A en relais 
 - **D-1352-4 — Une facture dont tous les messages sont perdus redevient non envoyée** (arbitré le 2026-12-24 par Fable, par délégation de l'utilisateur : choix gardé, avec ses trois exceptions, plus un avis au dirigeant dans la cloche, sans SMS ni e-mail)**.** `envoyeeLe` est la date du premier message parti (D-1188-1) ; s'il n'y en a aucun, elle redevient `null`, avec une trace `ENVOI_DE_LA_FACTURE_ECHOUE`. Donc : plus aucune relance pour une facture que le client n'a pas reçue ; elle ne repart pas seule ; le dirigeant la renvoie ou la transmet à la main. Elle ne change pas si elle a été transmise à la main, si une relance est partie (même lien), si un autre canal est parti, ou si son premier envoi date d'avant ce suivi. La règle tient dans une fonction, `envoyeeLeApresEchec`.
 - **D-1352-5 — Les devis sont hors périmètre** : le lien et le code d'un devis ne sont pas suivis.
 - **D-1352-6 — `joignable` et `relancesClientActives`, une seule règle chacun** (`relances-du-client.ts`, où passe aussi `RelancesDesFacturesPme.joignable`). Sur chaque impayé : sans lui, l'écran laisse activer des rappels pour un client sans téléphone ni e-mail utilisable, ou dont les canaux sont coupés dans les réglages. Sur la facture et l'annulation d'un paiement : `GET /impayes` ne liste pas une facture payée, l'écran ne pouvait donc pas savoir que « les relances reprendront » est faux.
-- **D-1352-7 — Le planificateur ne refait jamais une étape que `notification` a acceptée**, même perdue ensuite : elle a pu être payée. La ligne garde `envois` ; l'étape compte comme traitée, et la suivante part à sa date. Une étape que rien n'a acceptée reste due et se réessaie une fois par jour (D-1188-7). Seul un geste du dirigeant (« Envoyer », « Réessayer le rappel ») refait un message perdu. **Quand `notification` saura refaire un envoi `echoue` sous la même clé** : ce champ ne partira que de ces gestes ; la réponse rendra l'id du **nouvel** envoi, à suivre à la place de l'ancien ; et toutes les variables sont à renvoyer, le lien compris.
+- **D-1352-7 — Le planificateur ne refait jamais une étape que `notification` a acceptée**, même perdue ensuite : elle a pu être payée. La ligne garde `envois` ; l'étape compte comme traitée, et la suivante part à sa date. Une étape que rien n'a acceptée reste due et se réessaie une fois par jour (D-1188-7). Seul un geste du dirigeant (« Envoyer », « Réessayer le rappel ») refait un message perdu. Voir D-1352-10.
 - **D-1352-8 — `ventes` publie un fait, `notification` prévient.** `facturation.facture.non-remise` part dans la transaction qui remet `envoyeeLe` à `null` : avant, la facture s'écrivait sans transaction, et un arrêt aurait perdu l'avis. Un fait **par envoi perdu**, pas par canal ni par facture : un second envoi perdu est une nouvelle à dire. `eventId` est dérivé de `factureId` et de l'`envoiId` du dernier message de la facture, perdu comme les autres : stable au rejeu. Le choix du dirigeant et le texte de la cloche appartiennent à `notification`.
 - **D-1352-9 — La cloche part sans lien vers la facture pour la 1.0** (arbitré le 2026-12-24 par Fable) ; le lien est une story d'après la 1.0. Le fait porte déjà `dossierId` et `factureId`, de quoi le construire.
+- **D-1352-10 — Un message perdu repart sous la même clé, à la seule demande du dirigeant** (étage à part, ventes `MNV-suivi-ventes-refaire`). « Envoyer » et « Relancer maintenant » posent `refaireSiEchoue: true` ; les relances manuelles suivent la même règle, puisque c'est un geste humain. `notification` ne crée un envoi que si le dernier est `echoue` ; sinon elle rend l'envoi existant (`rejeu: true`). `ventes` traduit ce `rejeu` par canal dans `partisMaintenant` : l'écran ne dit « reparti » que s'il vaut `true`. Le client d'une facture émise ne change pas, donc une clé désigne toujours la même personne.
 
 ## Contrat
 
@@ -47,6 +50,7 @@ Status: code — fiche et code écrits le 2026-12-24 par la session A en relais 
 - **`GET /impayes`**, chaque ligne : `+ envoiEchoueLe`, `+ joignable` (booléen).
 - **`GET /factures/{factureId}`**, payée ou non : `+ relancesClientActives`, `+ joignable` (booléens). La liste `GET /factures` et l'émission ne les portent pas.
 - **`POST /factures/{factureId}/paiements/{paiementId}/annulation`** : `facture` porte aussi `relancesClientActives` et `joignable`.
+- **`POST /factures/{factureId}/envoi`** et **`POST /factures/{factureId}/relances`** : `+ partisMaintenant: { sms, email }` (booléens). `true` : un message est parti par ce canal à cette demande. `canaux.sms` à `ENVOYE` et `partisMaintenant.sms` à `false` : le message d'avant est toujours en route ou arrivé. `GET …/relances` ne le porte pas.
 - **« N choses à faire »** : rien de neuf à servir. `envoiEchoueLe` non `null` marque chaque facture à renvoyer, dans `GET /impayes` (200 lignes au plus) et `GET /factures` (100 au plus).
 - `relancesClientActives` ne dit que la coupure de ce client ; l'arrêt de toutes les relances de la PME reste `actives` de `GET /relances`.
 - **`GET /factures/{factureId}/relances`** : pas de champ neuf ; `issue` et `canaux` peuvent passer d'`ENVOYEE` / `ENVOYE` à `ECHEC` après coup.
@@ -57,10 +61,11 @@ Status: code — fiche et code écrits le 2026-12-24 par la session A en relais 
 - **→ B** : recopier le manifeste `facturation` 1.4.0 au catalogue.
 - **→ D (`notification`)** : consommer `facturation.facture.non-remise` (depuis le début, `eventId` pour ne prévenir qu'une fois), choisir le dirigeant de la PME et écrire la cloche.
 - **→ D (`plateforme`)** : poser l'étiquette `contrats-distributeur-v3` sur le commit fusionné, puis aligner `src/socle/contrats-distributeur/source.ts` de `ventes` sur ce commit.
-- **→ D (`notification`)** : le champ qui refait un envoi `echoue` sous la même clé. Son nom n'est pas connu : rien n'est inventé ici. D'ici là, renvoyer la facture le même jour, ou refaire une relance, rend l'échec déjà connu ; la facture repart le lendemain, sous une clé neuve.
+- **→ D (`notification`)** : déployer `MNV-pile-10-demandes-ventes` (`refaireSiEchoue`, `rejeu`) **avant** l'étage `MNV-suivi-ventes-refaire` de `ventes`. Une version plus ancienne refuse un champ inconnu (400) : chaque envoi du dirigeant serait en `ECHEC`.
+- **→ A (FE-177)** : après « Envoyer » ou « Relancer maintenant », ne dire « reparti » que pour un canal à `true` dans `partisMaintenant`.
 - **→ D (ventes #25)** : `CLIENTS_KAFKA` passe de 10 à **11** quand les deux branches se rencontrent (un consommateur de plus).
 
 ## Ce qui n'est pas prouvé
 
 - L'essai sur MongoDB réel (`relances-pme-http.int-spec.ts`, scénario STORY-1352) est écrit, pas joué : il demande Docker.
-- Aucun essai avec un vrai broker, ni avec un vrai fait publié par `notification`.
+- Aucun essai avec un vrai broker, ni avec un vrai fait publié par `notification`, ni avec sa route `refaireSiEchoue` (doublée d'après `dfaf084`).
