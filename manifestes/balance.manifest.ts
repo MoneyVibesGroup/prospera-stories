@@ -61,7 +61,9 @@ export const MANIFESTE_BALANCE = {
   // 1.6.0 (2026-12-21, STORY-1250 et 1251, B) : la clause C11 — `ia` déclare `balance/controle-explique@1`,
   // `balance/rattachement@1` et `balance/rattachement-recalcule@1` (portée `DOSSIER`, propositions, jamais opposables).
   // Aucune route, aucun droit, aucun fait neuf.
-  version: '1.6.0',
+  // 1.7.0 (2026-12-24, B, constat de A pour FE-189) : la famille `sycebnl` (associations, ordres, projets). Le service la
+  // sert depuis STORY-1231 ; sans elle, son octroi était refusé (422). Aucun droit, aucune route, aucun fait neuf.
+  version: '1.7.0',
 
   // Le module est la source : il ne dépend d'aucun autre module. Le référentiel comptable et le paquet
   // fiscal sont des artefacts du catalogue (STORY-078), pas des modules.
@@ -77,7 +79,7 @@ export const MANIFESTE_BALANCE = {
   enrichiPar: ['microfinance', 'stock', 'assurance'],
 
   // Les familles que le pont `ReferentielRegistry.PONT_TAG` sait servir (seed STORY-366).
-  referentielFamilies: ['syscohada-revise', 'smt-togo', 'sfd-bceao', 'cima-assurances'],
+  referentielFamilies: ['syscohada-revise', 'smt-togo', 'sfd-bceao', 'cima-assurances', 'sycebnl'],
 
   // C7 : droits de tenant proposés (format `<module>:<objet>:<action>`, vérifié contre
   // TENANT_PERMISSION_FORMAT). L'export de l'organisation reste réservé à instance:donnees:exporter (C2).

@@ -38,7 +38,9 @@ export const MANIFESTE_BILAN = {
   code: 'bilan',
   // 1.1.0 (2026-12-21, STORY-1254, B) : la clause C11 — `ia` déclare `bilan/langage-clair@1` (portée `DOSSIER`, proposition,
   // jamais opposable). Aucune route, aucun droit, aucun fait neuf.
-  version: '1.1.0',
+  // 1.2.0 (2026-12-24, B, constat de A pour FE-189) : la famille `sycebnl` (associations, ordres, projets). Le service la
+  // sert depuis STORY-1230 à 1234 ; sans elle, son octroi était refusé (422). Aucun droit, aucune route, aucun fait neuf.
+  version: '1.2.0',
 
   // C1 : balance est une dépendance DURE. Le bilan n'ingère que des soldes, et les soldes viennent de la
   // balance validée (`balance.created`, D14) : « balance va partout où bilan va » (seed, STORY-366).
@@ -55,7 +57,7 @@ export const MANIFESTE_BILAN = {
   // jamais « non déposée ».
   enrichiPar: ['declarations'],
 
-  referentielFamilies: ['syscohada-revise', 'sfd-bceao', 'cima-assurances'],
+  referentielFamilies: ['syscohada-revise', 'sfd-bceao', 'cima-assurances', 'sycebnl'],
 
   // C7 : droits de tenant proposés. L'export de l'organisation reste réservé à instance:donnees:exporter.
   droits: [
