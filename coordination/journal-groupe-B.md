@@ -493,7 +493,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 - **→ C, et à faire par B (2026-12-24, STORY-1274) : publier la réalité, sans quoi l'IA n'apprend rien.** — ouverte.
   - `balance.realite.constatee@1` (**C** : `balance/rattachement@1`) et `comptabilite.realite.constatee@1` (**B** : `comptabilite/imputation@1`, `comptabilite/lettrage@1`), un fait par proposition décidée. Schéma : `prospera-plateforme/contrats/ia/faits/realite.constatee.v1.schema.json` ; règles : fiche 1274, « Contrat ».
-  - **À une correction**, aussitôt, `definitive: false`. **À la clôture** du mois, sinon de l'exercice (sans clôture, fin d'exercice + 6 mois), `definitive: true` pour chaque proposition de la période, corrigée ou non. Aucune valeur, aucun nom, aucun montant.
+  - **À une correction**, aussitôt, `definitive: false`. **À la clôture** du mois, sinon de l'exercice (sans clôture, fin d'exercice + 6 mois), `definitive: true` pour chaque proposition de la période, corrigée ou non : la calibration n'apprend que de celles-là (D-1274-12). Aucune valeur, aucun nom, aucun montant.
   - Ajouter le fait à `publie` de vos manifestes le jour où il part.
 - **→ D (2026-12-24, STORY-1274 pour 1288) : l'enveloppe de `GET /api/v1/lectures/corrections`.** — ouverte. Lecture codée pour `{ corrections: [{ lectureId, champ, typeDocument, moteur, versionMoteur, confiance, statut, le }], suivant: "<curseur>" | null }`, tout autre champ ignoré. Dites-nous si vos noms diffèrent. Et il faudra une identité de service pour `ia` dans auth (B, 948).
 - **→ A (2026-12-24, STORY-1274) : l'écran « L'IA a-t-elle raison ? »**, pour l'associé seul (droits par `GET /moi/droits`). — ouverte ; quatre routes et phrases proposées dans la fiche 1274.
@@ -1156,7 +1156,7 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 - **2026-12-24 : STORY-1274, la boucle locale de l'IA — `prospera-plateforme`, `prospera-ia-service`, `prospera-auth-service`, `prospera-agent-instance`, annoncé avant le code.** Contrat complet : `stories/STORY-1274.md`. Ajouts seuls ; étiquette `contrats-ia` à poser par B.
   - **Fait neuf `<module>.realite.constatee@1`** : `propositionId`, `issue` (`PROPOSITION_CONFIRMEE`, `DECISION_CONFIRMEE`, `AUTRE_VALEUR`, `NON_OBSERVABLE`), `definitive`. `propositionId` remplace l'`objetRef` d'AD-14.
-  - **Pack cabinet 2026.12** : ligne `apprentissage` `{ horizonJours, attendLaCloture, regle }` sur l'imputation (90 j), le lettrage (90 j) et le rattachement (365 j). Règle publiée avec ses cas d'essai : `qui-avait-raison.json`.
+  - **Pack cabinet 2026.12** : ligne `apprentissage` `{ horizonJours, attendLaCloture, regle }` sur l'imputation (90 j), le lettrage (90 j) et le rattachement (365 j). Règle publiée avec ses cas d'essai : `qui-avait-raison.json` ; chaque cas dit s'il est `calibrable` (horizon passé et clôture reçue, corrigé ou non ; relecture de B du 24/12, avant l'étiquette).
   - **Proposition** : `provenance.empreinteCalibration` facultatif ; présent, `maturite` vaut `N2`. Le contenu ne change jamais, seule `confiance` bouge.
   - **Routes neuves d'`ia`** : `GET …/apprentissage/qui-avait-raison`, `GET …/apprentissage/calibrations`, `POST …/calibrations/{empreinte}/activer`, `POST …/calibrations/revenir`. Refus : `404 INTROUVABLE`, `409 PROMOTION_REFUSEE`, `503 DROITS_INDISPONIBLES`.
   - **Quatre droits à `CAB_ASSOCIE`, hors du jeton** : `ia:version:promouvoir`, `ia:version:retirer`, `ia:desaccord:lire`, `ia:rapport:lire`. À lire par `GET /moi/droits`.

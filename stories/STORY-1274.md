@@ -24,13 +24,14 @@ réalité est connue, et ajuste chaque nuit la confiance affichée. Tout reste s
 
 1. **AC-1** — Chaque décision, et chaque expiration, donne un écart et un seul. Rejouer la nuit n'en ajoute aucun. Aucun écart ne porte la
    valeur proposée, la valeur retenue ni un texte libre.
-2. **AC-2** — Une correction compte dès qu'elle a lieu. Le silence ne vaut confirmation qu'avec une réalité définitive (publiée à la
+2. **AC-2** — Dans « qui avait raison », une correction compte dès qu'elle a lieu. Le silence ne vaut confirmation qu'avec une réalité définitive (publiée à la
    clôture) et une fois l'horizon passé. D'ici là, l'écart est « en attente ».
 3. **AC-3** — Une réalité tardive ajoute une nouvelle version du classement. L'ancienne reste lisible.
 4. **AC-4** — « Qui avait raison » rend, par capacité, version et sens (modification, rejet), l'effectif, les indécidables, les cas en
    attente, le taux et son intervalle. Les deux sens ne sont jamais additionnés. Un moteur N0 est nommé « règle », jamais « IA ».
-5. **AC-5** — Sous 200 cas jugés pour une capacité et une version, aucune calibration : la confiance brute est servie, et la lecture dit
-   combien il y en a sur 200.
+5. **AC-5** — La calibration n'apprend d'un cas, corrigé ou non, qu'une fois l'horizon passé et une réalité définitive reçue. Sous 200 de
+   ces cas pour une capacité et une version, aucune calibration : la confiance brute est servie, et la lecture dit combien il y en a
+   sur 200. Des corrections d'avant la clôture, même par milliers, ne la font jamais baisser.
 6. **AC-6** — Une calibration n'est retenue que si elle est meilleure que l'active sur les cas les plus récents, gardés à part. Elle
    bouge de 5 points au plus par nuit et de 30 au plus en tout.
 7. **AC-7** — Une hausse au-dessus de ce que l'associé a déjà validé attend sa validation. Une baisse s'active seule, dans la fenêtre du
@@ -75,9 +76,10 @@ Publié par le module qui sait ce qui s'est passé. Le module du topic est celui
 | `AUTRE_VALEUR` | ni l'un ni l'autre : corrigé en une troisième valeur |
 | `NON_OBSERVABLE` | on ne pourra jamais savoir (pièce supprimée, dossier parti) |
 
-- **À une correction** : publier aussitôt, `definitive: false`. Elle compte dès sa réception.
+- **À une correction** : publier aussitôt, `definitive: false`. Elle compte dès sa réception dans « qui avait raison », pas encore dans la calibration.
 - **À la clôture** de la période qui porte l'objet (mois clos, sinon exercice clos ; sans clôture, six mois après la fin de l'exercice) :
-  publier `definitive: true` pour chaque proposition décidée de la période.
+  publier `definitive: true` pour chaque proposition décidée de la période, **y compris celles déjà corrigées**, avec leur issue d'alors.
+  Ne publier que les corrections, ou que les confirmations, fausserait la calibration.
 - `echeance` et `evenementSource` : pour la trace, jamais pour le calcul. **Aucune valeur, aucun nom, aucun montant.**
 
 ### Le pack
@@ -101,8 +103,10 @@ Fichier de données `contrats/ia/qui-avait-raison.json`, avec ses cas d'essai, r
 | modifiée, rejetée | **l'IA avait raison**, juste ⚡ | **l'humain avait raison**, faux ⏳ | **indécidable**, faux ⚡ | **indécidable** ⏳ |
 | expirée | juste ⏳ | rien ⏳ | faux ⚡ | rien ⏳ |
 
-⚡ : une correction, qui compte tout de suite. ⏳ : un silence, qui compte avec une réalité définitive et l'horizon passé.
-« Juste » et « faux » nourrissent la calibration ; le gras nourrit le taux de désaccord. Une proposition modifiée sans qu'aucun
+⚡ : une correction, jugée tout de suite. ⏳ : un silence, jugé avec une réalité définitive et l'horizon passé.
+Le gras nourrit le taux de désaccord. « Juste » et « faux » nourrissent la calibration, mais seulement quand le cas est
+`calibrable` : horizon passé et, si la capacité attend la clôture, une réalité définitive déjà reçue (pas forcément la plus récente).
+Chaque cas d'essai du fichier dit s'il l'est. Une proposition modifiée sans qu'aucun
 champ comparé ait changé se juge comme acceptée.
 
 ### La proposition
@@ -115,7 +119,7 @@ champ comparé ait changé se juge comme acceptée.
 | Route | Droit | Rend |
 | --- | --- | --- |
 | `GET /apprentissage/qui-avait-raison` | `ia:desaccord:lire` | par capacité, version et sens, sur 12 mois glissants |
-| `GET /apprentissage/calibrations` | `ia:rapport:lire` | par capacité : cas jugés sur 200, calibration active, calibration en attente et de quoi décider |
+| `GET /apprentissage/calibrations` | `ia:rapport:lire` | par capacité : cas calibrables sur 200 (`juges`), ce qui attend la clôture ou l'horizon (`enAttenteDeJugement`), calibration active, calibration en attente et de quoi décider |
 | `POST /apprentissage/calibrations/{empreinte}/activer` | `ia:version:promouvoir` | la même ligne, à jour |
 | `POST /apprentissage/calibrations/revenir` `{ "capacite": "comptabilite/imputation@1" }` | `ia:version:retirer` | la même ligne, à jour |
 
@@ -125,7 +129,8 @@ calibration n'est plus celle qui attend, ou il n'y a rien avant), `503 DROITS_IN
 **De quoi décider**, sur une calibration `A_VALIDER` : `effectif`, `scoreAvant` et `scoreApres` (score de Brier sur la part de
 validation, plus bas est meilleur), et `cocheesEnPlus` : combien de propositions de cette part passeraient en plus au-dessus de 0,80.
 
-Phrases proposées à l'écran : « 64 corrections jugées sur 200 : pas encore de calibration » ; « En attente de votre validation : la
+Phrases proposées à l'écran : « 64 propositions jugées sur 200 : pas encore de calibration » (toutes, pas
+seulement les corrigées) ; « En attente de votre validation : la
 confiance affichée monterait » ; « Baisse prête, elle s'activera dans votre fenêtre » ; « Règle » et non « IA » pour un moteur N0.
 
 ### Les quatre droits (`auth-service`)
@@ -147,13 +152,13 @@ se lisent par `GET /moi/droits`, à l'instant du geste, sans cache.
 
 ## Le calcul, en clair
 
-1. Les cas jugés d'une capacité et d'une version, par date de décision. Les 30 % les plus récents (30 au moins) sont mis de côté pour
+1. Les cas **calibrables** d'une capacité et d'une version, par date de décision : justes ou faux, horizon passé, clôture reçue. Les 30 % les plus récents (30 au moins) sont mis de côté pour
    la validation.
 2. Sur le reste, dix tranches de confiance brute. Une tranche de moins de 20 cas ne bouge pas. Sinon, taux de justes lissé
    vers la confiance moyenne de la tranche (poids 20), et décalage visé = taux lissé − confiance moyenne, en points entiers.
 3. Le décalage servi avance vers ce but de 5 points au plus par nuit, dans ±30.
 4. Score de Brier avant et après sur la part de validation. Gain de moins de 0,001 : rien n'est retenu.
-5. Aucun cas jugé depuis la dernière nuit : rien n'est recalculé.
+5. Aucun cas calibrable de plus, ni étiquette changée, depuis la dernière nuit : rien n'est recalculé.
 
 Le service regarde tous les quarts d'heure si la nuit est à faire. Une nuit manquée ou coupée se reprend dans les cinq heures qui
 suivent `IA_CALIBRATION_HEURE` ; au-delà, elle attend le lendemain.
@@ -179,6 +184,11 @@ suivent `IA_CALIBRATION_HEURE` ; au-delà, elle attend le lendemain.
 - **D-1274-10 — Une règle calibrée reste une « Règle ».** Une calibration sert la maturité `N2`, mais le moteur affiché est `REGLE` dès que
   l'origine de la proposition est une règle, ou que la maturité est `N0` ; `IA` sinon.
 - **D-1274-11 — Une calibration active illisible se dit** : la confiance brute est servie et la lecture porte `activeIllisible: true`.
+- **D-1274-12 — La calibration n'apprend d'un cas que si son entrée ne dépend pas de son issue** (relecture de B, 24/12). Avant la
+  première clôture, les seuls cas jugés sont des corrections. Avec 5 000 imputations acceptées et 200 corrigées, elle aurait vu
+  200 cas, tous faux, et baissé de 5 points par nuit une confiance méritée à 96 %. Une correction attend donc l'horizon et la
+  clôture comme un silence. Conséquence (PO, point 22) : pour un dossier annuel, la première calibration attend la première
+  clôture. « Qui avait raison » ne change pas.
 
 ## Hors de la story
 
@@ -199,3 +209,7 @@ suivent `IA_CALIBRATION_HEURE` ; au-delà, elle attend le lendemain.
 2. Vrai MongoDB : la suite `test/mongo` de l'apprentissage (transactions, comparer-et-échanger, bail).
 3. Deux conteneurs, `IA_ROLE=API` et `IA_ROLE=TRAVAILLEUR` : la nuit tourne une fois, `GET /health` répond pendant la nuit.
 4. `auth-service` coupé : les quatre routes rendent `503`, le port de proposition continue.
+5. `ia` démarrée alors que `comptabilite.realite.constatee` et `balance.realite.constatee` n'existent pas : `GET /health` reste sain, et une
+   réalité publiée ensuite est reçue. Le code crée les sujets absents avant de s'abonner et réessaie toutes les 5 secondes ; à prouver
+   aussi quand le compte de Kafka n'a pas le droit de les créer et qu'ils apparaissent plus tard.
+6. Vrai MongoDB : la calibration ne lit que les cas `calibrable` (le dépôt en mémoire est seul joué sans Docker).
