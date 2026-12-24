@@ -778,6 +778,11 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
 
 ## Demandes aux autres groupes
 
+- **→ C (2026-12-22, FE-173) : trois points du cabinet** — (1) la réponse de `GET /cabinet/dossiers/{id}/missions` n'est
+  pas décrite dans l'OpenAPI de cabinet-service (le front la type à la main, D-173-11) ; (2) le menu de l'app n'a pas de
+  section Clients : « Temps » est rangé après « Dossiers clients » (D-173-1), à déplacer si la coque crée la section ;
+  (3) l'onglet « Mission et factures » (FE-144) recevra le rappel du temps (budget en une phrase, « Démarrer le chrono sur
+  ce dossier ») : D l'ajoutera quand l'onglet existera (D-173-2). Relire aussi le socle touché (« ⚠ Communs », 22/12).
 - **→ D (2026-12-20, STORY-1309, poste 2) : FR-108, la route de disponibilité de `commande`** — trois états seulement (`DISPONIBLE`, `LIMITE`, `RUPTURE`), jamais un nombre de stock, calculés sur l'entrepôt source du Tiers, « non installé » sans `stock` ; elle lira `stock.disponible.changed@1`. Rien à coder tant que `stock` n'existe pas (aucun dépôt, aucune route) ; à écrire avec lui, avec un test de non-fuite sur les clés de la réponse. — ouverte
 - **→ C (2026-12-19, vu aux captures de FE-170, hors FE-170) : coque à 360 px** — sur une page dossier, l'en-tête
   avec la pastille « Dossier actif » portait la page à environ 452 px de large, et le nom du dossier était coupé en « E… »
@@ -1745,6 +1750,16 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   seul** sur chacun (squash et commit de fusion encore permis), comme sur `reseau-service`.
 
 ## ⚠ Communs
+- **ANNONCÉ (2026-12-22, FE-173 « temps passé ») ; FUSIONNÉ le 24/12 (front #120, `dev` `f0ebade` ; cabinet #18, `dev` `800f1ba`)** —
+  `prospera-frontend-expert-comptable`, branche `fe-173` : `src/components/layout/nav-config.ts` (entrée « Temps » après
+  « Dossiers clients », section Cabinet ; `badge?: "activiteNonLus" | "temps"`), `src/components/layout/app-sidebar.tsx`
+  (`NavBadge` aiguille `temps` vers `PastilleDuTemps`) et son test (mock de la pastille), `src/lib/api/services.ts` (préfixe
+  `/cabinet`, `strip:false`, avant `/kyc`), `src/lib/env.ts`, `.env.example`, `vitest.config.ts` (`NEXT_PUBLIC_CABINET_URL`),
+  `scripts/gen-api.mjs` (service `cabinet`), `.github/workflows/ci.yml` (variable, secret `VOISIN_CLE_CABINET`, clone du
+  voisin), `src/i18n/messages/fr.json` (`nav.temps`, `pages.temps`). Ajouts seulement ; le reste dans `src/features/temps`
+  (dossier de D). `prospera-cabinet-service`, branche `MNV-173` : socle de C touché — `package.json` (script
+  `openapi:snapshot`), `openapi.json` (cliché neuf, 82 chemins), `src/openapi.spec.ts`, `test/openapi/construire-document.ts`,
+  `scripts/openapi-snapshot.mjs` (mécanisme copié de comptabilite-service). → A, C : information ; → C : relire le socle.
 - **ANNONCÉ (2026-12-22, FE-176 et FE-177, → A pour FE-167 et FE-168) — les places que D occupera** — D livrera FE-176 et FE-177
   dans deux endroits que A construit. (1) Côté cabinet, un bandeau « Facturation de l'entreprise » **en tête de l'onglet « Avec
   le client »** (FE-167) : offre installée ou non, bouton « Installer » (réservé à l'associé), besoins du client, accès à ses
@@ -2257,6 +2272,10 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
+- **FUSIONNÉ le 24/12 (annoncé le 22/12, FE-173, `prospera-cabinet-service` #18, `dev` `800f1ba`) — le temps passé décrit dans l'OpenAPI** : les 15
+  routes de `/api/v1/cabinet/temps` (et `PUT …/missions/{id}/budget-heures`) ont leurs réponses décrites (`src/modules/temps/
+  dto/vues.dto.ts`) ; `GET /cabinet/temps/equipe` : chaque `membres[]` gagne `envoyeeLe`, `valideeLe` (ISO) et `valideePar`
+  (identifiant), ajouts seulement. Aucune route ni lecture neuve : manifeste `missions` inchangé. → C, B : information.
 - **SERVI (2026-12-22, demande #1717 de A, FE-168, AC-P1-1 et AC-P1-2) : la marque du cabinet au jeton client**
   (`prospera-admin-panel-service` **#57**, **fusionnée le 24/12**, `dev` `7acab75` ; dossier `src/espace-client/` de D seulement).
   - **Route** : `GET /api/v1/espace-client/cabinet`, sans paramètre, **jeton du client seul** (audience `espace-client`, rôle `CLIENT_*`).
