@@ -889,7 +889,7 @@ reserved_ranges:
       Docker, sans toucher au paiement. Branche `MNV-1324` de prospera-sinistres-service, base `MNV-1323` (PR
       empilées, la première sur la pile #34 → #39 du lot 6). Fiche écrite juste avant le code.
   - range: "STORY-1323"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-213, FR-150, FR-151, FR-250) — les filtres cumulables de la recherche, le regroupement sous la police, la ligne de résultat (origine, étape, dernière action, cote physique affichée), et la mesure de volume : 5 s au 95e centile sur 50 000 dossiers ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1323.md"
     reserved_on: "2026-12-24"
@@ -897,6 +897,13 @@ reserved_ranges:
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 7 : réservée le 2026-12-24 sur consigne de l'utilisateur, sans
       Docker, sans toucher au paiement. Branche `MNV-1323` de prospera-sinistres-service, base `MNV-1322` (PR
       empilées, la première sur la pile #34 → #39 du lot 6). Fiche écrite juste avant le code.
+      🖥 poste 2 : **code** le 2026-12-24 — sinistres PR #44 (`MNV-1323`, tête `b7b9e06`, base `MNV-1322` = PR #43), non fusionnée.
+      Filtres cumulables (volet, étape, gestionnaire, sans gestionnaire, pièces manquantes, hors délai, chèque à remettre lu
+      du statut du dossier), regroupement sous la police, ligne de résultat, index 2026.2, script `npm run mesure:recherche`
+      (50 000 lignes : pire p95 294 ms en mémoire, 625 ms sur MongoDB 7.0.14 local). Défaut de 1322 corrigé (la portée du rôle
+      était écrasée par la saisie à deux mots dans la requête Mongo). Reste au poste 1 : `docker compose up`, suites de câblage
+      et Kafka, banc sur la pile (replica set de production), rebase de la pile, `POST …/recherche/reconstruction` (index 2026.2).
+      Suite : STORY-1324.
   - range: "STORY-1322"
     status: "code"
     owner: "Groupe C, assurance (EPIC-213, FR-150, FR-151, AD-24) — l'index de recherche `sinistres_recherche` et la recherche unique : sept critères (nom, police, téléphone, immatriculation, numéro de sinistre, `DEC-`, `ARC-`), accents et casse ignorés, repli par préfixe, mots cumulés, téléphone à l'égalité par index aveugle, portée du rôle, 3 caractères au moins ; prospera-sinistres-service"
