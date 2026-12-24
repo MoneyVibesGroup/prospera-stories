@@ -1750,7 +1750,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   seul** sur chacun (squash et commit de fusion encore permis), comme sur `reseau-service`.
 
 ## ⚠ Communs
-- **ANNONCÉ (2026-12-22, FE-173 « temps passé », avant toute fusion ; PR ouvertes, non fusionnées)** —
+- **ANNONCÉ (2026-12-22, FE-173 « temps passé ») ; FUSIONNÉ le 24/12 (front #120, `dev` `f0ebade` ; cabinet #18, `dev` `800f1ba`)** —
   `prospera-frontend-expert-comptable`, branche `fe-173` : `src/components/layout/nav-config.ts` (entrée « Temps » après
   « Dossiers clients », section Cabinet ; `badge?: "activiteNonLus" | "temps"`), `src/components/layout/app-sidebar.tsx`
   (`NavBadge` aiguille `temps` vers `PastilleDuTemps`) et son test (mock de la pastille), `src/lib/api/services.ts` (préfixe
@@ -2272,7 +2272,7 @@ Lots 1 à 7 : voir `journal-groupe-D-archives.md` (archivé le 2026-12-01, §1.1
   **→ C** : rien à faire ; un rebase de C après la fusion ne rencontre que ces lignes.
 
 ## ⚠ Contrats
-- **ANNONCÉ (2026-12-22, FE-173, `prospera-cabinet-service` `MNV-173`) — le temps passé décrit dans l'OpenAPI** : les 15
+- **FUSIONNÉ le 24/12 (annoncé le 22/12, FE-173, `prospera-cabinet-service` #18, `dev` `800f1ba`) — le temps passé décrit dans l'OpenAPI** : les 15
   routes de `/api/v1/cabinet/temps` (et `PUT …/missions/{id}/budget-heures`) ont leurs réponses décrites (`src/modules/temps/
   dto/vues.dto.ts`) ; `GET /cabinet/temps/equipe` : chaque `membres[]` gagne `envoyeeLe`, `valideeLe` (ISO) et `valideePar`
   (identifiant), ajouts seulement. Aucune route ni lecture neuve : manifeste `missions` inchangé. → C, B : information.
