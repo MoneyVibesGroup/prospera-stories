@@ -131,6 +131,17 @@ Voir « ⚠ Contrats » du journal de D (2026-12-01, STORY-1174) : rôles, route
 et claim `dossiersClient`, garde du client dans `dossier-service`, refus `ROLE_CLIENT_PAR_INVITATION`, modèle
 `invitation-espace-client`. Fichiers communs : « ⚠ Communs » (dépôts prêtés, D-L8-1).
 
+## Complément du 24/12 : une invitation qui ne part pas se voit (demande de D)
+
+Contrat : « ⚠ Contrats » du journal de B (2026-12-24). Code : `auth-service`, branche `MNV-invitation-sms-b`.
+
+- **D-1174-14 — le canal est lu avant le geste**, pour l'e-mail comme pour le SMS. Pas prêt : `422 CANAL_PAS_PRET`, rien
+  n'est écrit. Pas de réponse lisible : on laisse passer, l'échec sera marqué après.
+- **D-1174-15 — la dernière remise vit sur l'accès**, écrite par l'exécutant de la file. Chaque envoi a une référence :
+  seul l'envoi en cours peut changer l'état.
+- **D-1174-16 — trois renvois partis au plus** (précise D-1174-8) : un envoi échoué rend sa place.
+- **D-1174-17 — un renvoi peut passer du SMS à l'e-mail**, seule issue d'un cabinet sans passerelle.
+
 ## Livré
 
 - **`notification-service`** (#97, `dev` `db5f1f5`) : modèle système `invitation-espace-client` — e-mail et SMS, fr et
