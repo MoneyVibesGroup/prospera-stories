@@ -108,9 +108,17 @@ cabinet). Aucune autre demande neuve à D chez A, B, C sur ces dépôts. La dema
 - **D-1186-9 — Le SMS passe par `notification`** (route directe, appelant `ventes-service`, jeton de service) : modèles
   système `facturation-devis-lien` (SMS : `emetteur`, `document`, `numero`, `lien`, `expireLe`) et
   `facturation-devis-code` (SMS : `code`, `minutes`), fr et en, **porteurs de secret** (jamais par le bus, jamais au
-  journal des variables). Sans configuration (`NOTIFICATION_SERVICE_URL`, `NOTIFICATION_JETON_DE_SERVICE`) : le devis
-  s'envoie (`sms: NON_CONFIGURE`, le lien rendu au dirigeant) ; le code, lui, ne part pas : `503
-  ENVOI_DU_CODE_INDISPONIBLE` (aucun code gardé).
+  journal des variables).
+  Quand le SMS de l'organisation n'est pas réglé (aucune configuration : `NOTIFICATION_SERVICE_URL`,
+  `NOTIFICATION_JETON_DE_SERVICE` ; ou `notification` répond `422 CANAL_NON_CONFIGURE`, `PASSERELLE_NON_CONFIGUREE`,
+  `PASSERELLE_DESACTIVEE` ou `DOMAINE_NON_VERIFIE`), le devis s'envoie quand même : numéro consommé, devis figé, `sms:
+  NON_CONFIGURE`, lien rendu au dirigeant, qui le transmet lui-même. La réponse l'avertit (`acceptationEnLigne:
+  false`, `avertissement: { code: SMS_NON_PRET, canal: sms, motif? }`). Le client peut lire et refuser le devis, pas
+  l'accepter en ligne tant que le SMS n'est pas réglé ; le même lien permet d'accepter dès qu'il l'est. Sa demande de
+  code rend `422 CODE_NON_REMIS` (contacter l'entreprise, ne pas réessayer) ; `503 ENVOI_DU_CODE_INDISPONIBLE` reste
+  réservé à une panne. Dans les deux cas aucun code n'est gardé ni décompté. Un état que `notification` ne permet pas
+  de vérifier ne vaut pas « non réglé ».
+  *Amendée le 24/12 : arbitrage PO, décision gardée avec un avertissement.*
 - **D-1186-10 — Les routes publiques sont une exemption nommée** : l'invariant d'accès admet, pour `facturation`, la
   liste exacte des routes publiques (le lien de facture de 1065 et les quatre routes du lien de devis), au lieu de « GET
   seulement ».
@@ -135,7 +143,9 @@ son dossier) ; refus de la garde inchangés. `devis` désigne le devis comme la 
 - **`PUT /devis/{devisId}`** (même corps ; brouillon seul) — 200 ; **`DELETE /devis/{devisId}`** (brouillon seul) — 204.
 - **`GET /devis`** (les plus récents d'abord, 100 au plus) et **`GET /devis/{devisId}`** — `facturation:proforma:gerer`.
 - **`POST /devis/{devisId}/envoi`** — `facturation:proforma:gerer`. 200 `{ devis, lien: { lienId, adresse, expireLe },
-  sms: ENVOYE | NON_CONFIGURE | ECHEC }`.
+  sms: ENVOYE | NON_CONFIGURE | ECHEC, acceptationEnLigne: boolean, avertissement?: { code: SMS_NON_PRET, canal: sms,
+  motif?: CANAL_NON_CONFIGURE | PASSERELLE_NON_CONFIGUREE | PASSERELLE_DESACTIVEE | DOMAINE_NON_VERIFIE } }`.
+  `avertissement` n'est présent que si `acceptationEnLigne` est `false`.
 - **`POST /devis/{devisId}/liens`** — `facturation:proforma:gerer` ; devis `ENVOYE` et encore valable ; l'ancien lien
   est remplacé. Même réponse.
 - **`POST /devis/{devisId}/annulation`** — `facturation:proforma:gerer` ; devis `ENVOYE` ou `ACCEPTE` ; le lien se
@@ -150,13 +160,14 @@ son dossier) ; refus de la garde inchangés. `devis` désigne le devis comme la 
   FICHE_DU_DOSSIER_INDISPONIBLE` (aucun numéro consommé).
 - **Routes publiques** `/api/v1/facturation/devis-publics/{jeton}` (sans compte ; 20 requêtes par minute et par
   adresse ; `Cache-Control: no-store`) : `GET` (le devis figé : type, numéro, émetteur, client, lignes, TVA, totaux,
-  validité, signataire déclaré et téléphone masqué, état du lien) ; `POST /code` (202 `{ telephoneMasque, expireLe,
-  essaisRestants }`) ; `POST /acceptation` `{ code, nom }` (200 `{ statut: ACCEPTE, acceptation: { nomDeclare,
+  validité, signataire déclaré et téléphone masqué, état du lien, `acceptationEnLigne: boolean` : `false` quand le SMS
+  de l'entreprise n'est pas réglé, sans le motif, état relu une fois par minute au plus) ; `POST /code` (202
+  `{ telephoneMasque, expireLe, essaisRestants }`) ; `POST /acceptation` `{ code, nom }` (200 `{ statut: ACCEPTE, acceptation: { nomDeclare,
   accepteLe, canal: CODE_SMS, telephoneMasque, empreinteDuDevis, empreinteDeLAcceptation } }`) ; `POST /refus`
   `{ motif? }` (200). Refus : `404 LIEN_INCONNU` (inconnu ou mal formé : la même réponse) ; `410 LIEN_EXPIRE`,
   `LIEN_REMPLACE`, `LIEN_DEJA_UTILISE`, `LIEN_BLOQUE`, `DEVIS_ANNULE`, `DEVIS_PLUS_VALABLE` ; `422 CODE_FAUX`
-  (`details.essaisRestants`), `CODE_EXPIRE`, `CODE_NON_DEMANDE`, `ACCEPTATION_INVALIDE` ; `409 CODES_EPUISES` ; `503
-  ENVOI_DU_CODE_INDISPONIBLE`.
+  (`details.essaisRestants`), `CODE_EXPIRE`, `CODE_NON_DEMANDE`, `CODE_NON_REMIS`,
+  `ACCEPTATION_INVALIDE` ; `409 CODES_EPUISES` ; `503 ENVOI_DU_CODE_INDISPONIBLE`.
 - **Vue de la PME** (`GET /facturation/pme/{dossierId}`, 1185) : `+ devisEnAttente`, `devisATransformer` (champs
   ajoutés, rien ne change ni ne disparaît).
 - **Facture de la PME** (1185) : `+ devisId`, `devisNumero` (`null` pour une facture émise directement).

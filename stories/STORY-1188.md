@@ -75,7 +75,9 @@ devis (lien et code) et pour la facture (envoi et relance). Aucune autre demande
   premier envoi dont un canal est `ENVOYE`, sinon rien. Renvoyer est permis : la clé d'idempotence de `notification`
   est `facture-envoi:<factureId>:<jour>`, deux envois le même jour ne font partir qu'un message par canal. Une facture
   du mode « émise et envoyée » de 1187 est marquée `aEnvoyer` à son émission ; le planificateur des relances l'envoie
-  (clé `facture-envoi:<factureId>:auto`), et réessaie au passage suivant tant qu'aucun canal n'est parti.
+  (clé `facture-envoi:<factureId>:auto`), et réessaie au passage suivant après une panne. Une facture dont aucun canal
+  n'est réglé attend hors de la file, et part au premier passage où un de ses canaux est prêt. Chaque passage prend les
+  factures à tour de rôle entre organisations. *Amendée le 24/12.*
 - **D-1188-2 — Le lien de la facture, un pour sa vie** : le jeton (128 bits, base64url, 22 caractères, la forme de
   1065) est **dérivé** : HMAC-SHA256 de `FACTURATION_FACTURES_LIENS_SECRET` (32 caractères au moins) sur
   `facture-pme|<organisationId>|<factureId>`. Il se recalcule à chaque message (rien de secret n'est gardé en base),
@@ -116,7 +118,9 @@ devis (lien et code) et pour la facture (envoi et relance). Aucune autre demande
   les étapes actives dont la date (échéance + jours) est entre le jour de l'envoi et aujourd'hui et qui n'ont pas de
   ligne ; la plus récente part si aucune étape plus tardive n'a déjà sa ligne, les autres sont retenues `SAUTEE`
   (`RATTRAPAGE`). Relances coupées, client coupé, offre hors service (lue comme 1187, D-1187-10) : toutes les dues sont
-  retenues `SAUTEE` avec leur motif. Cinq cents factures par passage, les plus anciennes échéances d'abord.
+  retenues `SAUTEE` avec leur motif.
+  Le balayage examine toutes les factures de la fenêtre, sans plafond, à tour de rôle entre organisations, une fois
+  par jour chacune ; une facture dont l'examen a échoué est reprise au passage suivant. *Amendée le 24/12.*
 - **D-1188-9 — Relancer maintenant** : `POST …/factures/{factureId}/relances` : `409 FACTURE_NON_ENVOYEE`,
   `409 FACTURE_SOLDEE`, `409 RELANCE_DEJA_FAITE_AUJOURD_HUI` ; permise pour un client coupé (le geste est explicite).
 - **D-1188-10 — Les messages** (`notification`, route directe, appelant `ventes-service`) : `facturation-facture-lien`
