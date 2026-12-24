@@ -461,7 +461,7 @@ reserved_ranges:
       conformité MongoDB réel statut-paquet 4/4 (+ rattachements-paquet 5/5, versions 10/10), docker compose up,
       gate-1243 14/14. Aucun défaut. → A : FE-102 lit la route. #111 (1284) repassée en base dev.
   - range: "STORY-1327"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe D, distributeur (EPIC-235, suite de 1300) — la zone du tiers : le dossier de recouvrement entre dans la portée réseau ; prospera-recouvrement-service (lit un fait de reseau)"
     source_doc: "prospera-stories/stories/STORY-1327.md"
     reserved_on: "2026-12-24"
@@ -470,6 +470,11 @@ reserved_ranges:
       sans Docker, sans toucher à paiement-service) : prise le 2026-12-24 par le poste 2, backend seul, codée sans Docker
       (chaîne recouvrement 1327 → 1328, sur MNV-1304, PR empilées sur 1304), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le
       poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire juste avant le code.
+      🖥 poste 2 : CODÉE sans Docker le 2026-12-24 ; PR prospera-recouvrement-service #8 (`MNV-1327`, base `MNV-1304`, tête e859778), NON
+      fusionnée, à intégrer par le groupe D sur le poste 1 après #7. Prouvé : eslint, tsc, unitaires 847/847, invariants 30/30, e2e 15/15,
+      `test:int` 80/80 sur MongoDB local sans Docker, mutations 17/17. Aucun fait publié ne donne la zone d'un tiers : consommateur posé
+      sur `pdv.point-de-vente.changed@1` (charge attendue à figer par pdv/reseau). Manifeste recouvrement 1.0.2. Reste au poste 1 :
+      docker compose up, un vrai broker, catalogue de faits (recouvrement consommateur). Fiche : stories/STORY-1327.md.
   - range: "STORY-1328"
     status: "in-progress"
     owner: "Groupe D, distributeur (EPIC-235, FR-117) — la prévision d'encaissement et la provision, règles avec provenance ; prospera-recouvrement-service"
