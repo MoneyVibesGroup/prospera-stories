@@ -571,7 +571,7 @@ reserved_ranges:
       l'utilisateur, sans Docker, sans toucher au paiement. Branche `MNV-1340` de prospera-assurance-service, base
       `MNV-1339` (PR empilées). Fiche écrite juste avant le code.
   - range: "STORY-1339"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-215, FR-189, AD-11, J-22) — l'état des provisions (PSAP) à une date d'arrêté choisie, par exercice de survenance : brut, part cédée, part des coassureurs, net, dernier mouvement ; reconstruit des mouvements, total = somme des dossiers au franc près ; colonne IBNR importée, jamais calculée ; export tableur ; prospera-assurance-service"
     source_doc: "prospera-stories/stories/STORY-1339.md"
     reserved_on: "2026-12-24"
@@ -579,6 +579,10 @@ reserved_ranges:
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 7 groupe 1 (suite) : réservée le 2026-12-24 sur consigne de
       l'utilisateur, sans Docker, sans toucher au paiement. Branche `MNV-1339` de prospera-assurance-service, base
       `MNV-1338` (PR empilées). Fiche écrite juste avant le code.
+      🖥 poste 2 : **code** le 2026-12-24 — assurance PR #30 (`MNV-1339`, tête `2d79ed6`, base `MNV-1338`), non fusionnée.
+      État PSAP reconstruit des mouvements à une date d'arrêté (exercice de survenance, brut, cédé, coassureurs, net),
+      IBNR renseigné ou importé (jamais calculé), export CSV ; aucun fait neuf. Reste au poste 1 : `docker compose up`,
+      e2e sur vrai MongoDB, rebase de la pile 1339 → 1340 sur #28 et #29. Demande à `sinistres` : motif `RISQUE_PENALITE`.
   - range: "STORY-1338"
     status: "code"
     owner: "Groupe C, assurance (EPIC-215, FR-191, AD-11) — la clé de coassurance : lue du LC ou saisie avec pièce (« saisie »), somme 100 %, apériteur ou coassureur ; appliquée à la provision et à la cession ; la charge nette après coassurance puis réassurance ; prospera-assurance-service"

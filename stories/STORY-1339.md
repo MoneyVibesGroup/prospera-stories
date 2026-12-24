@@ -1,6 +1,6 @@
 # STORY-1339 : l'état des provisions (PSAP) à une date d'arrêté choisie
 
-Status: en cours (poste 2) — fiche écrite le 2026-12-24 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-24 **avant le code** ; code rendu le 2026-12-24 : assurance PR **#30** (`MNV-1339`, tête `2d79ed6`, base `MNV-1338`), non fusionnée, à intégrer par le poste 1 après #28 et #29.
 
 **Complexité :** forte (un état reconstruit des mouvements de provision et de cession, sans recalcul ; un total qui doit tomber au franc près ; un exercice de survenance jamais pris ailleurs ; une colonne IBNR qui n'est jamais calculée ; un export tableur)
 
@@ -61,3 +61,13 @@ Status: en cours (poste 2) — fiche écrite le 2026-12-24 **avant le code**.
 ## Reste (hors 1339)
 
 - Triangle, boni/mali, note de synthèse, parapheur (montants payés) ; CRCA ; 1340 (export comptable).
+
+---
+
+## Livraison (poste 2)
+
+**Prouvé (sans Docker) :** `tsc --noEmit` et `npm run build` verts ; ESLint sur les fichiers touchés (hors `␍` des fichiers CRLF) ; deux suites unitaires neuves dans `psap/` (25 tests : exercice de survenance, reconstruction à une date passée malgré un traité et un mouvement postérieurs, propriété « total = somme des dossiers » sur 200 tirages, aucun zéro silencieux, cession décalée écartée, IBNR ajout seul et jamais calculé, rôles, arrêté invalide, export CSV et formules neutralisées) ; e2e neuf `assurance-psap` 11/11 (module Kafka natif doublé par un stub hors dépôt) ; invariants du service mis à jour (15 contrôleurs gardés, portée `assurance/psap`, devise lue des règles). Suite complète rejouée : 2508 verts, 5 suites rouges — les trois d'avant la pile (`provisions.service.spec`, `referentiel-assets-coherence`, `bundled-artifact-source`, fins de ligne CRLF de ce poste) et deux que cette story avait fait naître (invariant de portée de `assurance/psap`, constante de devise dans une spec), corrigées puis rejouées vertes seules. **Quinze mutations rougies** : exercice pris à l'ouverture, cession décalée acceptée, arrêté ignoré (état recalculé du dernier mouvement), coassureurs ignorés, IBNR absent valant 0, dossiers soldés listés, IBNR importé sans pièce, `AUD` renseigne l'IBNR, formule CSV non neutralisée, version d'IBNR écrasée, arrêté à venir accepté, « sans traité » cédé à zéro, risque de pénalité invisible, `GEST` lit l'état, total brut sans les dossiers non décomposés.
+
+**Décisions** : D-1339-1 → 8 (fiche : sous-catégorie = volet ; arrêté = fin de journée UTC ; lecture à l'instant d'enregistrement ; soldés comptés pas listés ; exercice du contexte tenu ; IBNR par exercice ; motif de pénalité attendu de `sinistres` ; CSV seul). Q-PO-1339-1 → 3 : défauts appliqués. En plus : une ligne de cession d'avant la story 1338 (sans champ `coassurance`) vaut « 100 % compagnie » (0 coassureur), jamais un manque. Aucun fait neuf, aucun schéma copié, rien de `paiement`.
+
+**Reste au poste 1** : `docker compose up` ; e2e sur vrai MongoDB (les agrégations `$group`/`$last` de `DepotProvisions.alArrete`, `contextesDe`, l'index unique `une_version_par_ibnr`, les champs `volet` et `statut` du contexte) ; rebase de la pile 1339 → 1340 sur #28 et #29. **Demandes** : à `sinistres`, ajouter le motif `RISQUE_PENALITE` à l'énumération de `sinistres.provision.revisee` (additif) pour que l'état montre le « risque de pénalité 5 % » ; à `paiement`, rien (les montants payés du triangle et du boni/mali restent hors lot).
