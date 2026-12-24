@@ -2,7 +2,7 @@
 // clause C1, amendée le 2026-11-10, le 2026-11-11 et le 2026-11-12).
 // Source : prospera-stories, `manifestes/missions.manifest.ts` (STORY-1089, 2026-12-02 ; 0.2.0 : STORY-1090, 2026-12-02 ; 0.3.0 : STORY-1181
 // de D, 2026-12-08, le temps passé ; 0.4.0 : STORY-1182 de D, 2026-12-08, la facture au temps passé ;
-// 0.5.0 : STORY-1183 de D, 2026-12-08, la rentabilité ; 0.6.0 : STORY-1184 de D, 2026-12-08, les prospects ; 0.7.0 : STORY-1184 de D, partie 2, 2026-12-09, la proposition ; 0.8.0 : STORY-1240 de C, 2026-12-16, les missions clés en main et le compteur ; 0.9.0 : STORY-1285 de C, 2026-12-17, la lettre adaptée pour un client ; 0.10.0 : STORY-1286 de C, 2026-12-18, le modèle de base 2027.1 à variantes par famille de mission ; 0.11.0 : STORY-1272 de B, 2026-12-22, la clause C11 de la rédaction sourcée). Le service porteur en garde une
+// 0.5.0 : STORY-1183 de D, 2026-12-08, la rentabilité ; 0.6.0 : STORY-1184 de D, 2026-12-08, les prospects ; 0.7.0 : STORY-1184 de D, partie 2, 2026-12-09, la proposition ; 0.8.0 : STORY-1240 de C, 2026-12-16, les missions clés en main et le compteur ; 0.9.0 : STORY-1285 de C, 2026-12-17, la lettre adaptée pour un client ; 0.10.0 : STORY-1286 de C, 2026-12-18, le modèle de base 2027.1 à variantes par famille de mission ; 0.11.0 : STORY-1272 de B, 2026-12-22, la clause C11 de la rédaction sourcée ; 0.12.0 : C, 2026-12-24, l'état du SMS et du courriel du cabinet). Le service porteur en garde une
 // copie à l'octet dans `src/vendor/manifestes/missions.manifest.ts`, gardée par son empreinte (`ORIGINE.json`).
 // Références : prds/prd-services-cabinet-2026-11-18/prd.md (FR-12, FR-13, FR-18, §2.3, NFR-1 → NFR-5, D-SC-7, D-SC-8,
 //              D-SC-9) ; epics-services-cabinet-2026-11-18.md (EPIC-268, lot M1 : STORY-1089, 1090, FE-144, AP-52) ;
@@ -110,13 +110,17 @@ export const MANIFESTE_MISSIONS = {
   code: 'missions',
   // 0.11.0 (2026-12-22, STORY-1272, B) : la clause C11 — `ia` déclare `cabinet/redaction-sourcee@1` (portée `DOSSIER`, proposition,
   // jamais appliquée seule). Aucune route, aucun droit, aucun fait neuf.
-  version: '0.11.0',
+  // 0.12.0 (2026-12-24, C) : une lecture de plus, `GET /cabinet/canaux/{canal}` (`sms` ou `email`), sous `missions:mission:envoyer` :
+  // le canal du cabinet peut-il remettre un message ? Aucun droit neuf, aucun fait neuf.
+  version: '0.12.0',
 
   // C1 : aucune dépendance dure. dossier-service est du socle : il n'entre pas dans `depends`.
   depends: [],
 
   // C4 : sans `notification`, le lien d'acceptation est rendu au cabinet seul (à transmettre lui-même) et la demande du
   // code par SMS répond 503 `ENVOI_DU_CODE_INDISPONIBLE` : la signature par scan reste possible. Jamais bloquant.
+  // `notification` joignable, mais SMS (ou courriel) du cabinet non réglé : la lettre ne part pas avec un lien (422
+  // `SMS_DU_CABINET_NON_PRET`, `COURRIEL_DU_CABINET_NON_PRET`), et un code demandé répond 422 `CODE_NON_REMIS`.
   // Sans `paiement` (créance, comptes, lien) : les factures s'émettent et le paiement se saisit à la main ; la demande
   // d'un lien répond 409 `COMPTE_ENCAISSEMENT_ABSENT` ou 503 `LIEN_DE_PAIEMENT_INDISPONIBLE`. Jamais bloquant.
   enrichiPar: ['notification', 'paiement'],
@@ -176,6 +180,7 @@ export const MANIFESTE_MISSIONS = {
     'GET /api/v1/cabinet/reglages-facturation',
     'GET /api/v1/cabinet/modele-lettre',
     'GET /api/v1/cabinet/modele-lettre/informations',
+    'GET /api/v1/cabinet/canaux/{canal}',
     'GET /api/v1/cabinet/dossiers/{dossierId}/missions',
     'GET /api/v1/cabinet/dossiers/{dossierId}/missions/{missionId}',
     'GET /api/v1/cabinet/dossiers/{dossierId}/missions/{missionId}/lettre',
