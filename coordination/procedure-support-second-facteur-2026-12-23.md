@@ -69,7 +69,7 @@ réinitialisé (suspension) avant de chercher à comprendre.
 Tranché par le PO le 23/12 (point 19). **PROVISOIRE, en attendant le juriste** : la liste des actes acceptés, et le droit d'en garder
 une copie. Le geste ne vaut que pour un **cabinet** : la console le refuse pour toute autre organisation, et le support s'arrête.
 
-Le dirigeant fixe seul ce que l'automatisation peut faire et donne seul le droit de consentir. Le risque n'est pas un téléphone perdu, c'est
+Le dirigeant fixe seul jusqu'où chaque associé peut déléguer à l'automatisation, et donne seul le droit de consentir. Le risque n'est pas un téléphone perdu, c'est
 un **conflit entre associés** : la bonne identité ne suffit pas, il faut la preuve de la fonction.
 
 ### Les trois preuves, toujours

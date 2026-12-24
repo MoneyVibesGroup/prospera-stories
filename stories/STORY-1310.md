@@ -48,14 +48,14 @@ Pour un cabinet, `GET /moi/droits` ajoute `dirigeant: { etat, nom? }`. L'écran 
 
 | `etat` | Ce qu'il veut dire | `nom` | Phrase d'écran |
 |---|---|---|---|
-| `ENREGISTRE` | un dirigeant est enregistré, et il peut fixer l'autorité | oui | « Seul le dirigeant du cabinet, {nom}, fixe ce que l'automatisation peut faire. Demandez-lui. » |
-| `FONDATEUR` | aucun dirigeant enregistré : la personne qui a ouvert le compte en tient lieu | oui | « Seul {nom}, qui a ouvert le compte du cabinet, fixe ce que l'automatisation peut faire. Demandez-lui. » |
+| `ENREGISTRE` | un dirigeant est enregistré, et il peut fixer l'autorité | oui | « Seul le dirigeant du cabinet, {nom}, fixe jusqu'où chaque associé peut déléguer à l'automatisation. Demandez-lui. » |
+| `FONDATEUR` | aucun dirigeant enregistré : la personne qui a ouvert le compte en tient lieu | oui | « Seul {nom}, qui a ouvert le compte du cabinet, fixe jusqu'où chaque associé peut déléguer à l'automatisation. Demandez-lui. » |
 | `INCONNU` | ni dirigeant enregistré, ni fondateur connu : personne ne peut | non | « Aucun dirigeant n'est enregistré pour ce cabinet. Demandez au support de Prospera de l'enregistrer. » |
 | `HORS_DU_CABINET` | le dirigeant (ou le fondateur qui en tient lieu) n'est plus membre actif : parti, suspendu ou compte supprimé ; personne ne peut | non | « Le dirigeant du cabinet n'a plus accès à Prospera. Un administrateur du cabinet peut lui rendre son accès. S'il est parti, demandez au support de Prospera d'enregistrer le nouveau. » |
 | `SANS_LE_ROLE` | il est membre actif, mais n'est plus ni associé ni administrateur ; personne ne peut | oui | « {nom}, dirigeant du cabinet, n'est plus associé. Un administrateur du cabinet peut lui rendre ce rôle. Si le dirigeant a changé, demandez au support de Prospera d'enregistrer le nouveau. » |
 
 - **Champ absent** : organisation qui n'est pas un cabinet, compte `CLIENT_*`, ou version d'auth plus ancienne. L'écran dit alors
-  « Seul le dirigeant du cabinet fixe ce que l'automatisation peut faire. »
+  « Seul le dirigeant du cabinet fixe jusqu'où chaque associé peut déléguer à l'automatisation. »
 - **D-1310-10 — le nom ne sort que pour un membre du cabinet.** Un compte `CLIENT_*` ne reçoit rien du tout, ni nom ni état ; une autre
   organisation que celle du jeton est refusée avant toute lecture. Le nom d'une personne partie n'est pas rendu : il n'aide pas à agir.
 - **Dépendance : la phrase « demandez au support » n'est vraie que si le support a un geste.** Aujourd'hui aucun écran ne change le
