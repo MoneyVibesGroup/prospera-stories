@@ -69,9 +69,16 @@
 | 59 | STORY-1334 les objectifs par zone, par commercial et par point de vente ; l'atterrissage et la projection de fin de mois (lot 7, EPIC-238) | D | `prospera-terrain-service (module conquete-objectifs)` (empilée sur 1333) | réservée (24/12), codée dans l'ordre du lot 7 | — |
 | 60 | STORY-1335 le mix produit, la marge et la distribution numérique (lot 7, EPIC-238) | D | `prospera-terrain-service (module conquete-objectifs)` (empilée sur 1334) | réservée (24/12), codée dans l'ordre du lot 7 | — |
 | 61 | STORY-1336 la visite de recouvrement : planifiée depuis le dossier, son résultat « promesse » revient au dossier (lot 7, EPIC-235) | D | `prospera-recouvrement-service et prospera-terrain-service` (empilée sur 1328 et 1335) | réservée (24/12), codée dans l'ordre du lot 7 | — |
+| 62 | STORY-1337 les traités de réassurance par millésime (quote-part, excédent de sinistre), versionnés sans écraser, saisis par DT ou DG ; la cession de chaque dossier au traité en vigueur à sa date de survenance, recalculée en mouvement à chaque provision, « sans traité » jamais cédé à zéro ; le seuil de sinistre majeur repéré (lot 7 groupe 1 suite, EPIC-215) | C | `prospera-assurance-service` (base `dev`) | en cours (24/12) | — |
+| 63 | STORY-1338 la clé de coassurance : lue du LC ou saisie avec pièce (« saisie »), somme 100 %, apériteur ou coassureur ; appliquée à la provision et à la cession ; la charge nette après coassurance puis réassurance (lot 7 groupe 1 suite, EPIC-215) | C | `prospera-assurance-service` (empilée sur 1337) | prévue (24/12) | — |
+| 64 | STORY-1339 l'état des provisions (PSAP) à une date d'arrêté choisie, par exercice de survenance : brut, part cédée, part des coassureurs, net, dernier mouvement ; reconstruit des mouvements, total = somme des dossiers au franc près ; colonne IBNR importée, jamais calculée ; export tableur (lot 7 groupe 1 suite, EPIC-215) | C | `prospera-assurance-service` (empilée sur 1338) | prévue (24/12) | — |
+| 65 | STORY-1340 l'export pour la comptabilité des provisions et des cessions (dotations, reprises, cessions) : proposition de mouvements numérotée, par période, idempotente par clé d'origine, débits = crédits, table nature → compte de la compagnie ; jamais une écriture au grand livre ; les règlements restent à paiement (lot 7 groupe 1 suite, EPIC-215) | C | `prospera-assurance-service` (empilée sur 1339) | prévue (24/12) | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
+
+**24/12 : lot 7 groupe 1 suite réservé** : STORY-1337 → 1340 (EPIC-215, `prospera-assurance-service`), en parallèle
+de 1322 → 1326 (autre dépôt), une sous-session par story, PR empilées sur `dev`.
 
 **24/12 : lot 7 réservé (consigne de l'utilisateur : « fais évoluer le backend des sinistres sans toucher au paiement
 ni à Docker »).** STORY-1322 → 1326 (EPIC-213), une sous-session par story, PR empilées sur `MNV-1295`.
