@@ -1,3 +1,4 @@
+// Amendé le 2026-12-24 (STORY-1346) : C5, + `notification.envoi.echoue` consommé (un message accepté puis perdu : la relance et la facture ne restent pas « envoyées ») ; version 1.3.0 → 1.4.0 (un ajout, une mineure).
 // Amendé le 2026-12-02 (STORY-1185) : C1, les trois dépendances dures (`catalogue`, `pdv`, `paiement`) passent en `enrichiPar` : l'offre « facturation » s'installe SEULE par le moteur, sans le reste du distributeur (la PME cliente d'un cabinet, CH-P5, EPIC-280 ; Q-D-50) ; C13, critères de `numerotation-continue` (séries des PME) et de `creances-concordantes` (ce qui se mesure sans `paiement`) ; version 1.2.0 → 1.3.0 (le graphe se desserre, aucun format stocké ne change, D-1185-2).
 // Amendé le 2026-11-24 (STORY-1073) : C5, + `dossier.created`, `dossier.updated` consommés (le dossier propre de l'organisation : l'identité légale imprimée, Q-D-12, D-Q12-1) et + `paiement.compte.changed@1` consommé (les comptes d'encaissement : les coordonnées de paiement imprimées) ; version 1.1.0 → 1.2.0 (des ajouts, une mineure).
 // Amendé le 2026-11-24 (STORY-1066) : C7, + `facturation:avoir:valider` (la validation du DAF d'un avoir au-delà du seuil, FR-48, AD-6 ; D-1066-9) ; version 1.0.0 → 1.1.0 (un ajout, une mineure ; elle porte aussi le droit de STORY-1065, D-1065-15).
@@ -67,7 +68,7 @@
 
 export const MANIFESTE_FACTURATION = {
   code: 'facturation',
-  version: '1.3.0',
+  version: '1.4.0',
 
   // C1 : AUCUNE dépendance dure depuis STORY-1185 (D-1185-2, Q-D-50). Les trois dépendances validées par le PO le
   // 2026-11-12 (`catalogue`, `pdv`, `paiement`) installaient tout le distributeur avec la facture ; une PME cliente
@@ -151,6 +152,7 @@ export const MANIFESTE_FACTURATION = {
     'paiement.compte.changed@1', // [STORY-1073] l'état imprimable d'un compte d'encaissement : les coordonnées de paiement de la facture, jamais un secret (FR-44, D-Q12-1)
     'dossier.created', // [STORY-1073] topic de `dossier-service`, sans suffixe : le dossier propre (`estLeCabinet`) porte l'identité légale imprimée (FR-44, D-Q12-1)
     'dossier.updated', // [STORY-1073] son état absolu à chaque changement ; un dossier client est ignoré
+    'notification.envoi.echoue', // [STORY-1346] topic de `notification-service`, sans suffixe : l'échec d'un message accepté (facture, relance d'une PME cliente)
     'catalogue.grille.publiee@1', // prix résolus pour les lignes et les proformas
     'pdv.plafond.changed@1', // plafond de crédit, y compris sa suspension (FR-V33) ; seul chemin du blocage de crédit
     'connecteurs.domaine.changed@1', // propriétaire du domaine facturation.factures, plus tard (spine de Connecteurs, AD-3)
