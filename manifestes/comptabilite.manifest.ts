@@ -190,7 +190,9 @@
 //   échéances fiscales du mois suivant (fiscal-service, au jeton du membre) ; mot du cabinet. L'envoi fige le PDF
 //   (SHA-256), publie `comptabilite.reporting.envoye` et range le PDF à la GED. Lire : `comptabilite:dossier:consulter` ;
 //   le mot : `comptabilite:ecriture:saisir` ; envoyer : `comptabilite:periode:cloturer`. Collections
-//   `mots_du_reporting` (ajout seul) et `envois_de_reporting`.
+//   `mots_du_reporting` (ajout seul) et `envois_de_reporting`. Corrigé par STORY-1318 : les noms de l'entreprise et du
+//   cabinet (auth-service, au jeton du membre), les charges, l'aperçu avant l'envoi, l'envoi refusé sans dirigeant actif,
+//   la remise de l'e-mail (`notification.reporting.remise@1`) à côté de l'envoi.
 // - L'imputation proposée (STORY-1279, D, EPIC-117) : à une ligne à imputer d'une écriture du brouillard, un compte, une
 //   TVA et un axe proposés, avec leur provenance — « Règle » (règle d'affectation, mémoire des choix) ou « IA »
 //   (`comptabilite/imputation@1` de `prospera-ia-service`, au jeton du membre, jamais bloquante) et l'article cité.
@@ -294,7 +296,11 @@ export const MANIFESTE_COMPTABILITE = {
   // chez balance-service au jeton du membre, `BALANCE_SERVICE_URL` facultative) ; une route d'écriture propose ses lignes
   // au brouillard (droit `comptabilite:ecriture:saisir`). Un manquant de caisse admet aussi 831 (`arretes-de-caisse@1`
   // 1.1.0). Aucun droit neuf, aucun fait neuf, aucune collection neuve.
-  version: '0.33.0',
+  // 0.34.0 (2026-12-24, STORY-1318, demande FE-165 de A, B) : le reporting du mois corrigé pour le dirigeant — une route
+  // de lecture (l'aperçu du PDF avant l'envoi) ; un fait consommé, `notification.reporting.remise@1` (la remise de l'e-mail,
+  // gardée à côté de l'envoi). Champs ajoutés à la lecture du mois ; l'envoi est refusé sans dirigeant actif. Aucun droit
+  // neuf, aucun fait publié neuf, aucune collection neuve.
+  version: '0.34.0',
 
   // La comptabilité est une source : elle n'a besoin d'aucun autre module pour enregistrer. La balance qu'elle
   // publie (STORY-967) est ingérée par `balance` si `balance` est installé (origine `comptabilite` du hub, A-921).
@@ -351,6 +357,7 @@ export const MANIFESTE_COMPTABILITE = {
     'paiement.encaissement.annule', // STORY-1144 : retire le brouillard, ou propose la contre-passation
     'immobilisations.inventaire.publie@1', // STORY-1146 : dotations et cessions du registre
     'paie.periode.cloturee@1', // STORY-1145 : la paie clôturée d'une période ⇒ l'écriture de paie proposée au journal OD
+    'notification.reporting.remise@1', // STORY-1318 : ce que notification a fait de l'e-mail du reporting, gardé sur l'envoi
   ],
 
   profilCompose: 'comptabilite',
@@ -451,6 +458,7 @@ export const MANIFESTE_COMPTABILITE = {
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/reporting/mois/{periode}', // STORY-1164 : le reporting d'un mois clos
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/reporting/envois', // STORY-1164 : l'historique des envois
     'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/reporting/mois/{periode}/pdf', // STORY-1164 : le PDF figé
+    'GET /api/v1/dossiers/{dossierId}/exercices/{exerciceId}/reporting/mois/{periode}/apercu', // STORY-1318 : l'aperçu, avant l'envoi
     'GET /api/v1/cabinet/regles-d-affectation', // STORY-1203 : les règles d'affectation du cabinet
     'GET /api/v1/cabinet/regles-d-affectation/{numero}', // STORY-1203 : une règle du cabinet et ses versions
     'GET /api/v1/dossiers/{dossierId}/regles-d-affectation', // STORY-1203 : les règles du dossier, et celles du cabinet
