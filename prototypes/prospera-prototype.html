@@ -4651,6 +4651,16 @@
   [data-mis-root] .mis-pub .btn-primary { min-height: 3rem; font-size: 1rem; }
   [data-mis-root] .mis-pub .msg { padding: 0.6rem 0.8rem; border-radius: 0.5rem; background: #fee2e2; color: #991b1b; font-size: 0.9rem; }
   [data-mis-root] .mis-pub .msg.ok { background: #dcfce7; color: #166534; }
+  [data-mis-root] .mis-pub .etape { background: #fff; border: 1px solid #e2e8f0; border-radius: 0.6rem; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.7rem; box-sizing: border-box; }
+  [data-mis-root] .mis-pub .etape h3 { margin: 0; font-size: 1rem; color: #0f172a; display: flex; gap: 0.5rem; align-items: center; }
+  [data-mis-root] .mis-pub .etape h3 i { font-style: normal; font-size: 0.78rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #1e293b; color: #fff; display: grid; place-items: center; flex: none; }
+  [data-mis-root] .mis-pub .corps .btn-ghost { background: #fff; color: #0f172a; border: 1px solid #94a3b8; min-height: 2.8rem; height: auto; font-size: 0.95rem; }
+  [data-mis-root] .mis-pub .corps .btn { width: 100%; white-space: normal; }
+  @media (max-width: 40rem) { [data-mis-root] .mis-pub .etape .mis-doc { display: none; } }
+  [data-mis-root] .mis-pub small.g { font-size: 0.8rem; color: #64748b; }
+  [data-mis-root] .mis-id { margin-top: 0.9rem; border-top: 1px solid var(--border); padding-top: 0.8rem; }
+  [data-mis-root] .mis-f .aide { font-size: 0.72rem; font-weight: 400; }
+  [data-mis-root] .mis-f .aide.ko { color: var(--danger); }
   [data-mis-root] .mis-sms { align-self: flex-end; max-width: 16rem !important; background: #e2e8f0; border-radius: 1rem 1rem 0.2rem 1rem; padding: 0.6rem 0.8rem; font-size: 0.8rem; color: #0f172a; }
   [data-mis-root] .mis-sms small { display: block; color: #64748b; font-size: 0.68rem; margin-bottom: 0.2rem; }
   @media (max-width: 40rem) {
@@ -9561,7 +9571,9 @@
   <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
   <li><b>Catalogue et réglages</b> : <code>GET|POST /catalogue</code>, <code>PUT /catalogue/{id}</code>, <code>POST /catalogue/{id}/retrait</code> et <code>/retablissement</code>, <code>DELETE /catalogue/{id}</code> (refusé si la prestation a une ligne de facture émise), <code>GET|PUT /reglages-facturation</code> (TVA par défaut, délai, abonnement en brouillon ou direct, compte d’encaissement choisi parmi <b>les comptes déclarés du cabinet</b>).</li>
   <li><b>Mission et lettre</b> : <code>GET /dossiers/{d}/mission</code>, <code>POST /dossiers/{d}/missions</code> (états <code>BROUILLON</code> → <code>ENVOYEE</code> → <code>SIGNEE</code> → <code>TERMINEE</code> | <code>RESILIEE</code>), <code>PUT /missions/{id}</code> (brouillon seulement), <code>GET /missions/{id}/lettre</code> (PDF figé, copie du modèle du cabinet, lui-même copie du modèle de base de la console, AP-52 ; le modèle dit qu’aucun modèle de l’Ordre n’a été trouvé, Q-SC-2), <code>POST /missions/{id}/envoi</code> (signataire déclaré), <code>POST /missions/{id}/lien/annulation</code>, <code>POST /missions/{id}/signature</code> (scan, multipart), <code>POST /missions/{id}/avenants</code> (une lettre signée est immuable).</li>
-  <li><b>Page du client, sans compte</b> : <code>GET /acceptation/{jeton}</code> (état seulement, jamais la lettre avant le code), <code>POST /acceptation/{jeton}/code</code> (6 chiffres, SMS, <b>trois essais</b> puis blocage), <code>POST /acceptation/{jeton}/acceptation</code> (enregistre signataire déclaré, horodatage, empreinte de la lettre, canal du code). Lien à usage unique, <b>7 jours</b>, annulable. Refus nommés : <code>LIEN_EXPIRE</code>, <code>LIEN_DEJA_UTILISE</code>, <code>LIEN_ANNULE</code>, <code>CODE_FAUX</code>, <code>LIEN_BLOQUE</code> ; l’écran du client dit une phrase, jamais le code.</li>
+  <li><b>Identité du cabinet</b> (24/12) : <code>PUT /reglages-facturation</code> porte <code>identite</code> (nom, adresse, NIF, RCCM, inscription à l’Ordre). Le refus <code>422 IDENTITE_DU_CABINET_INCOMPLETE</code> nomme ce qui manque ; l’écran l’ouvre au-dessus du geste, qui garde sa saisie. Ce que Prospera connaît (dossier « Mon cabinet », profil) est proposé, jamais enregistré sans le bouton.</li>
+  <li><b>SMS du cabinet</b> (24/12) : <code>GET /canaux/sms</code> rend <code>pret</code> vrai, faux, ou inconnu (l’envoi reste alors permis) ; refus <code>422 SMS_DU_CABINET_NON_PRET</code> à l’envoi, <code>CODE_NON_REMIS</code> sur la page du client. Aucun écran ne règle encore la passerelle (FE-111) : la phrase nomme l’administrateur, sans lien. À côté, le cabinet peut choisir le <b>papier</b> (<code>lienAcceptation: false</code>) : la lettre se fige, rien ne part au client, et <code>POST …/signature</code> (dépôt du PDF ou de la photo) la passe à « signée ». Même choix quand l’e-mail n’est pas prêt.</li>
+  <li><b>Page du client, sans compte</b> : <code>GET /acceptation/{jeton}</code> (état, signataire, numéro masqué), <code>GET /acceptation/{jeton}/lettre</code> (PDF, <b>avant</b> le code ; plus servi une fois la lettre acceptée : la page le garde pour « Garder la lettre »), <code>POST /acceptation/{jeton}/code</code> (6 chiffres, SMS, <b>trois essais</b> puis blocage), <code>POST /acceptation/{jeton}/acceptation</code> (enregistre signataire déclaré, horodatage, empreinte de la lettre, canal du code). Lien à usage unique, <b>7 jours</b>, annulable. Refus nommés : <code>LIEN_EXPIRE</code>, <code>LIEN_DEJA_UTILISE</code>, <code>LIEN_ANNULE</code>, <code>CODE_FAUX</code>, <code>LIEN_BLOQUE</code> ; l’écran du client dit une phrase, jamais le code.</li>
   <li><b>Factures</b> : <code>GET /factures?client&amp;statut</code>, <code>POST /missions/{id}/factures</code> (brouillon <b>pré-rempli</b> depuis la mission : forfait pas encore facturé, échéance d’abonnement du mois qui vient), <code>PUT|DELETE /factures/{id}</code> (brouillon seulement), <code>POST /factures/{id}/emission</code> et <code>POST /factures/emissions</code> (lot, numéros consécutifs, <b>attribués à l’émission</b>, <code>HON-AAAA-NNNNNN</code>), <code>GET /factures/{id}/pdf</code> (figé), <code>POST /factures/{id}/avoirs</code> (<code>AVO-AAAA-NNNNNN</code>, cite sa facture), <code>POST /factures/{id}/paiements</code>, <code>GET /factures/{id}/lien-de-paiement</code> (404 sans compte d’encaissement), <code>GET /facturation/synthese?client</code> (facturé, encaissé, reste dû, en retard, crédit). Chaque facture émise devient une créance de <code>paiement-service</code> (bénéficiaire : l’organisation du cabinet ; <code>moduleAppelant: missions</code>).</li>
   <li><b>Droits</b> (catalogue de permissions, à servir par D) : <code>missions:catalogue:gerer</code> (associé), <code>missions:mission:preparer</code> et <code>missions:facture:preparer</code> (associé et collaborateur), <code>missions:mission:envoyer</code>, <code>missions:facture:emettre</code>, <code>missions:paiement:saisir</code> (associé). Refus d’un droit : <code>403 DROIT_INSUFFISANT</code> → « Réservé à l’associé du cabinet. » Module non ouvert : <code>403 MISSIONS_NOT_ENTITLED</code> → « Les missions et les factures ne sont pas encore ouvertes pour votre cabinet » (aucun code à l’écran).</li>
   <li><b>Phrases à la place des refus</b> : facture émise modifiée (<code>FACTURE_EMISE_IMMUABLE</code>) → l’écran ne propose que « Faire un avoir » ; avoir trop grand (<code>AVOIR_SUPERIEUR_A_LA_FACTURE</code>) → « Cet avoir dépasse ce qui reste à corriger… » ; paiement trop grand (<code>PAIEMENT_SUPERIEUR_AU_RESTE_DU</code>) → « Ce client ne doit que… » ; prestation déjà facturée supprimée (<code>PRESTATION_DEJA_FACTUREE</code>) → pas de bouton « Supprimer », seulement « Retirer » ; lien de paiement sans compte (<code>COMPTE_ENCAISSEMENT_ABSENT</code>) → pas de bouton ; compte de Money Vibes (<code>COMPTE_NON_AUTORISE</code>) → il n’est jamais proposé.</li>
@@ -9594,6 +9606,31 @@
                     <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="ferme">Module non ouvert (bascule)</button>
                     <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="collab">Rôle collaborateur</button>
                     <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="associe">Rôle associé</button></div>
+                  <div class="dp-rig" style="margin-top:0.5rem"><b>Identité du cabinet et SMS (FE-144).</b>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="identite">Identité à remplir (Catalogue)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="refus-lettre">Lettre refusée faute d’identité</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="refus-facture">Facture refusée faute d’identité</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="sms">SMS du cabinet non configuré (avant l’envoi)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="papier">Lettre à signer sur papier</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="sms-client">Code demandé par le client, jamais reçu</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="courriel">E-mail du cabinet non prêt (à l’envoi)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="courriel-lien">E-mail non parti (nouveau lien)</button></div>
+                  <div class="dp-rig" style="margin-top:0.5rem"><b>Page du client (FE-144, AC-7).</b>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-lettre">Lire la lettre</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-envoye">Code envoyé</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-faux">Code faux</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-perime">Code périmé</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-nonremis">Code non remis (SMS du cabinet pas prêt)</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-panne">Code en panne</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-sanslettre">Lettre non chargée</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-reseau">Réseau coupé</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-doute">Réseau coupé pendant l’accord</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-fait">Acceptée</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-inconnu">Lien inconnu</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-expire">Lien expiré</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-annule">Lien annulé</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-bloque">Lien bloqué</button>
+                    <button class="btn btn-ghost btn-sm" type="button" data-mis-bench="pub-deja">Déjà acceptée</button></div>
                 </div>
               </div>
 
@@ -36359,7 +36396,7 @@
       function pillMission(m) {
         var c = m.courante, le = lienEtat(m);
         if (c.etat === 'BROUILLON') return pill('mute', 'Brouillon');
-        if (c.etat === 'ENVOYEE') return pill('info', 'Envoyée au client');
+        if (c.etat === 'ENVOYEE') return le === 'EXPIRE' ? pill('warn', 'Lien expiré') : le === 'BLOQUE' ? pill('warn', 'Lien bloqué') : le === 'ANNULE' ? pill('warn', 'Lien annulé') : pill('info', c.papier ? 'À signer sur papier' : 'Envoyée au client');
         if (c.etat === 'SIGNEE') return pill('ok', 'Signée le ' + jjmmaa(c.signeLe));
         return pill('mute', ETAPE_LIB[c.etat]);
       }
@@ -36376,9 +36413,11 @@
         var c = m.courante, le = lienEtat(m), sg = c.signataire;
         if (c.etat === 'BROUILLON') return { txt: 'La lettre est prête. Le lien d’acceptation de ' + esc(sg.nom) + ' s’affichera ici, à lui transmettre ; le code de signature lui arrive par SMS.', main: btnG('m-envoyer', 'Créer le lien pour ' + esc(sg.nom), m.id, !a), alt: btn('m-modif', 'Changer les prestations', 'btn-ghost', m.id) + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : 'L’associé l’envoie.' };
         if (c.etat === 'ENVOYEE') {
-          if (le === 'ACTIF') { var reste = 7 - ecartJours(c.envoyeLe, AUJ); return { txt: 'En attente de ' + esc(sg.nom) + ' : le lien est valable jusqu’au ' + jjmmaa(plusJours(c.envoyeLe, 7)) + (reste >= 0 ? ' (encore ' + pl(reste, 'jour', 'jours') + ')' : '') + '.', main: btnG('m-scan', 'Déposer la lettre signée', m.id, !a), alt: btn('m-page', 'Voir ce que reçoit le client', 'btn-ghost', m.id) + btn('m-annuler', 'Annuler le lien', 'btn-ghost', m.id, !a) + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : REFUS }; }
+          if (le === 'ACTIF') { var reste = 7 - ecartJours(c.envoyeLe, AUJ); return { txt: 'En attente de ' + esc(sg.nom) + ' : le lien est valable jusqu’au ' + jjmmaa(plusJours(c.envoyeLe, 7)) + (reste >= 0 ? ' (encore ' + pl(reste, 'jour', 'jours') + ')' : '') + '.', main: btnG('m-scan', 'Déposer la lettre signée', m.id, !a), alt: btn('m-page', 'Voir ce que reçoit le client', 'btn-ghost', m.id) + btn('m-annuler', 'Annuler le lien', 'btn-ghost', m.id, !a) + btn('m-nouveau', 'Créer un nouveau lien', 'btn-ghost', m.id, !a) + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : REFUS }; }
+          /* figée sans lien : rien n'est parti au client, le dépôt vaut signature */
+          if (c.papier) return { txt: 'La lettre est à faire signer sur papier par ' + esc(sg.nom) + '. Ouvrez-la, imprimez-la et faites-la signer, puis déposez-la ici.', main: btnG('m-scan', 'Déposer la lettre signée', m.id, !a), alt: (sg.tel ? btn('m-nouveau', 'Créer un lien d’acceptation', 'btn-ghost', m.id, !a) : '') + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : 'L’associé dépose la lettre signée.' };
           var why = 'Le lien envoyé à ' + esc(sg.nom) + (le === 'EXPIRE' ? ' a expiré.' : le === 'BLOQUE' ? ' est bloqué après trois codes faux.' : ' est annulé.') + ' Créez-en un nouveau, ou déposez la lettre signée.';
-          return { txt: why, late: true, main: btnG('m-envoyer', 'Créer un nouveau lien', m.id, !a), alt: btn('m-scan', 'Déposer la lettre signée', 'btn-ghost', m.id, !a) + btn('m-page', 'Voir ce que verrait le client', 'btn-ghost', m.id), phrase: a ? '' : REFUS };
+          return { txt: why, late: true, main: btnG('m-nouveau', 'Créer un nouveau lien', m.id, !a), alt: btn('m-scan', 'Déposer la lettre signée', 'btn-ghost', m.id, !a) + btn('m-page', 'Voir ce que verrait le client', 'btn-ghost', m.id), phrase: a ? '' : REFUS };
         }
         if (c.etat === 'SIGNEE') {
           var pf = prochaineFacture(m), br = S.factures.filter(function (f) { return f.mission === m.id && f.etat === 'BROUILLON'; });
@@ -36402,6 +36441,7 @@
         if (m) {
           var c = m.courante;
           if (c.etat === 'ENVOYEE' && c.lien && c.lien.annonce && lienEtat(m) === 'ACTIF') { c.lien.url = c.lien.url || 'https://acceptation.prospera.example/a/' + hash(m.id + '-' + c.lien.code).slice(0, 8); h += '<div class="mis-note">' + IC.info + '<span>' + c.lien.annonce + ' Il est valable jusqu’au ' + jjmmaa(plusJours(c.envoyeLe, 7)) + ' et ne sert qu’une fois ; le code arrive par SMS.<br><span style="word-break:break-all">' + c.lien.url + '</span><br>' + btn('m-copier', 'Copier le lien', 'btn-ghost', m.id) + '</span></div>'; }
+          if (c.etat === 'ENVOYEE' && c.lien && c.lien.nonRemis && lienEtat(m) === 'ACTIF') h += '<div class="mis-note warn">' + IC.warn + '<span>Le ' + jjmmaa(c.lien.nonRemis) + ', ' + esc(c.signataire.nom) + ' a demandé son code et ne l’a pas reçu : l’envoi de SMS de votre cabinet n’est pas configuré. L’administrateur du cabinet doit d’abord le configurer.</span></div>';
           h += '<div class="mis-card"><div class="mis-head"><div><h3 style="font-size:0.95rem">Ce que le client a accepté</h3></div>' + (c.etat === 'SIGNEE' ? btn('m-avenant', 'Faire un avenant', 'btn-ghost', m.id, !admin()) : (c.etat === 'BROUILLON' ? btn('m-modif', 'Modifier', 'btn-ghost', m.id) : '')) + '</div>';
           h += '<div class="mis-list" style="margin-top:0.5rem"><div class="cap">Prestations</div>' + m.lignes.map(function (l) { var t = ligneCalc(l); return '<div class="mis-row pres"><div class="t">' + esc(l.lib) + '<small>' + esc(TYPES[l.type]) + (l.periodicite ? ', ' + PERIO[l.periodicite] : '') + (l.type === 'VOLUME' ? ' · ' + l.qte + ' ' + (l.unite || 'unité') + (l.qte > 1 ? 's' : '') + ' prévues' : '') + '</small></div><div class="m">' + fr(l.pu) + ' HT' + (l.type === 'VOLUME' ? ' / ' + esc(l.unite || 'unité') : '') + '</div><div class="m">TVA ' + l.tva + ' %</div><div class="m">' + fr(t.ttc) + ' TTC</div><span></span></div>'; }).join('') + '</div>';
           h += '<p style="margin:0.6rem 0 0" class="mis-total">' + esc(honoraires(m)) + '</p>';
@@ -36491,20 +36531,55 @@
         });
         h += '</div><p style="margin:0.6rem 0 0;font-size:0.8rem;color:var(--muted-fg)">« Retirer » cache la prestation des nouvelles missions ; elle reste sur les factures déjà émises. Une prestation déjà facturée ne se supprime pas.</p></div>';
         var R = S.reglages;
-        h += '<div class="mis-card"><div class="mis-head"><div><h3>Mes réglages de facturation</h3><div class="sub">Posés une fois, repris partout. Chaque changement s’enregistre tout de suite.</div></div></div><div class="mis-g2" style="margin-top:0.7rem">' +
+        h += '<div class="mis-card"><div class="mis-head"><div><h3>Mes réglages de facturation</h3><div class="sub">Posés une fois, repris partout. Ces quatre réglages s’enregistrent tout de suite.</div></div></div><div class="mis-g2" style="margin-top:0.7rem">' +
           '<label class="mis-f">TVA par défaut (%)<input type="number" min="0" max="100" step="1" data-mis-set="tva" value="' + R.tva + '"' + (a ? '' : ' disabled') + '></label>' +
           '<label class="mis-f">Délai de paiement (jours)<input type="number" min="0" max="120" step="1" data-mis-set="delai" value="' + R.delai + '"' + (a ? '' : ' disabled') + '></label>' +
           '<label class="mis-f">Facture d’un abonnement<select data-mis-set="abonnement"' + (a ? '' : ' disabled') + '><option value="BROUILLON"' + (R.abonnement === 'BROUILLON' ? ' selected' : '') + '>Je la valide avant l’envoi</option><option value="DIRECT"' + (R.abonnement === 'DIRECT' ? ' selected' : '') + '>Elle est émise toute seule</option></select></label>' +
           '<label class="mis-f">Où arrive l’argent des liens de paiement<select data-mis-set="compte"' + (a ? '' : ' disabled') + '>' + S.comptes.map(function (c) { return '<option value="' + c.id + '"' + (R.compte === c.id ? ' selected' : '') + '>' + esc(c.libelle) + '</option>'; }).join('') + '<option value=""' + (!R.compte ? ' selected' : '') + '>Aucun : je saisis les paiements à la main</option></select></label></div>' +
-          '<p style="margin:0.6rem 0 0;font-size:0.8rem;color:var(--muted-fg)">L’argent des honoraires va toujours sur <b>votre</b> compte, jamais chez Money Vibes.</p></div>';
+          '<p style="margin:0.6rem 0 0;font-size:0.8rem;color:var(--muted-fg)">L’argent des honoraires va toujours sur <b>votre</b> compte, jamais chez Money Vibes.</p>' +
+          '<div class="mis-id" data-mis-idform><h4 style="margin:0">Identité du cabinet</h4><p style="margin:0.2rem 0 0.6rem;font-size:0.84rem;color:var(--muted-fg)">Elle s’écrit sur vos lettres de mission et vos factures. Celles déjà parties ne changent pas.</p>' +
+          (a && manqueId().length ? '<div class="mis-note warn" style="margin-bottom:0.6rem">' + IC.warn + '<span>Il manque ' + enPhrase(manqueId()) + '. Sans cela, ni lettre ni facture ne peut partir.</span></div>' : '') + formId([], U.ident) +
+          (a ? '<div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;margin-top:0.7rem">' + btnG('id-enreg', 'Enregistrer l’identité') + '<span style="font-size:0.84rem;color:var(--muted-fg)">' + (U.ident.ok ? 'Identité enregistrée.' : '') + '</span></div>'
+            : '<p style="margin:0.6rem 0 0;font-size:0.84rem;color:var(--muted-fg)">' + (manqueId().length ? 'Il manque ' + enPhrase(manqueId()) + '. ' : '') + 'Seul l’associé du cabinet peut remplir ces informations.</p>') + '</div></div>';
         el.innerHTML = h;
       }
+
+      /* — l'identité du cabinet : le même formulaire dans les réglages et au-dessus d'un geste refusé — */
+      var CHAMPS_ID = [['nom', 'Nom du cabinet', 'le nom', 160], ['adresse', 'Adresse', 'l’adresse', 300], ['nif', 'NIF', 'le NIF', 40], ['rccm', 'RCCM', 'le RCCM', 60], ['inscription', 'N° d’inscription à l’Ordre', 'le numéro d’inscription à l’Ordre', 60]];
+      function manqueId() { return CHAMPS_ID.filter(function (c) { return c[0] !== 'inscription' && !S.cabinet[c[0]]; }); }
+      function enPhrase(L) { var n = L.map(function (c) { return c[2]; }); return n.length < 2 ? (n[0] || '') : n.slice(0, -1).join(', ') + ' et ' + n[n.length - 1]; }
+      function valeurId(k, I) { return I.v[k] != null ? I.v[k] : (S.cabinet[k] || S.connu[k] || ''); }
+      function formId(exiges, I) {
+        var a = admin(), prop = function (k) { return a && I.v[k] == null && !S.cabinet[k] && S.connu[k]; };
+        return (CHAMPS_ID.some(function (c) { return prop(c[0]); }) ? '<div class="mis-note" style="margin-bottom:0.6rem">' + IC.info + '<span>Prospera connaît déjà une partie de ces informations. Vérifiez-les, puis enregistrez : elles ne le sont pas encore.</span></div>' : '') +
+          '<div class="mis-g2">' + CHAMPS_ID.map(function (c) {
+            var k = c[0], e = I.err[k], n = e || (prop(k) ? 'Proposé, pas encore enregistré.' : k === 'inscription' ? 'Demandé seulement si votre lettre de mission le cite.' : '');
+            return '<label class="mis-f"' + (k === 'adresse' ? ' style="grid-column:1/-1"' : '') + '>' + c[1] + '<input data-mis-id="' + k + '" value="' + esc(a ? valeurId(k, I) : S.cabinet[k] || '') + '"' + (a ? '' : ' disabled') + (e ? ' aria-invalid="true" style="border-color:var(--danger)"' : '') + '>' + (n ? '<span class="aide' + (e ? ' ko' : '') + '">' + n + '</span>' : '') + '</label>';
+          }).join('') + '</div>';
+      }
+      function neufId() { return { v: {}, err: {}, ok: false }; }
+      function enregId(hote, I, exiges) {
+        I.err = {}; I.ok = false;
+        hote.querySelectorAll('[data-mis-id]').forEach(function (e) { I.v[e.dataset.misId] = e.value; });
+        CHAMPS_ID.forEach(function (c) { var v = (I.v[c[0]] || '').trim(); if (!v && exiges.indexOf(c[0]) >= 0) I.err[c[0]] = 'À renseigner.'; if (v.length > c[3]) I.err[c[0]] = 'Trop long : ' + c[3] + ' caractères au plus, vous en avez ' + v.length + '.'; });
+        if (Object.keys(I.err).length) return false;
+        CHAMPS_ID.forEach(function (c) { S.cabinet[c[0]] = I.v[c[0]].trim(); }); I.ok = true; return true;
+      }
+      /* le refus, sous le geste qui l'a reçu : ce qui manque, et le bouton qui l'ouvre sur place */
+      function refusId(o) {
+        if (o.idFait) return '<div class="mis-note ok">' + IC.info + '<span>L’identité de votre cabinet est enregistrée. Vous pouvez reprendre : votre saisie est restée en place.</span></div>';
+        return o.idRefus ? '<div class="mis-note ko">' + IC.warn + '<span>L’identité de votre cabinet est incomplète : il manque ' + enPhrase(manqueId()) + '.<br><button class="btn btn-ghost btn-sm" type="button" data-mis-act="id-ouvrir" style="margin-top:0.4rem;border:1px solid var(--border)">Compléter l’identité du cabinet</button></span></div>' : '';
+      }
+      function refuserId() { if (!manqueId().length) return false; U.ov.idRefus = true; U.ov.idFait = false; rendOv(); return true; }
+      /* le papier : proposé à côté de l'explication, choisi par le cabinet, jamais enclenché tout seul */
+      function choixPapier(nom, m) { return '<div class="mis-note" style="display:block"><p style="margin:0 0 0.5rem"><b>Vous pouvez aussi faire signer la lettre sur papier.</b> Prospera n’enverra rien à ' + esc(nom || 'votre client') + ' : à vous d’imprimer la lettre, de la lui faire signer, puis de la déposer ici, en PDF ou en photo. Ce dépôt vaudra signature. Ensuite, la lettre ne se modifie plus.</p><button class="btn btn-ghost btn-sm" type="button" data-mis-act="m-papier-ok" data-id="' + m.id + '" style="border:1px solid var(--border);white-space:normal;height:auto;min-height:2.2rem">Envoyer sans lien, pour une signature papier</button></div>'; }
+      function smsNonPret(nom) { return '<div class="mis-note warn">' + IC.warn + '<span>L’envoi de SMS de votre cabinet n’est pas configuré : ' + esc(nom) + ' ne recevrait pas son code. L’administrateur du cabinet doit d’abord le configurer.</span></div>'; }
 
       /* ═════ Fenêtres ═════ */
       var OV = null;
       function boite(titre, sous, corps, pied, large) { return '<div class="mis-box"' + (large ? ' style="width:min(46rem,100%)"' : '') + ' role="dialog" aria-modal="true" aria-label="' + esc(titre) + '"><header><div><b>' + esc(titre) + '</b>' + (sous ? '<small>' + sous + '</small>' : '') + '</div><button class="btn btn-ghost btn-sm" type="button" data-mis-act="ov-fermer" aria-label="Fermer">' + IC.x + '</button></header><div class="bd">' + corps + '</div><footer>' + (pied || '') + '</footer></div>'; }
       function ouvrir(o) { U.ov = o; rendOv(); }
-      function fermer() { U.ov = null; rendOv(); }
+      function fermer() { if (U.ov && U.ov.ident) U.ov.ident = null; else U.ov = null; rendOv(); }
       function totalCompo(el) {
         var t = 0, un = 0, p = 0;
         el.querySelectorAll('[data-mis-pk]').forEach(function (r) { var c = r.querySelector('input[type="checkbox"]'); if (!c.checked) return; var pu = +r.querySelector('[data-mis-pu]').value || 0, q = r.querySelector('[data-mis-q]'), qte = q ? (+q.value || 0) : 1; t += ligneCalc({ qte: qte, pu: pu, tva: +r.dataset.tva }).ttc; });
@@ -36516,6 +36591,11 @@
         if (!o) { el.hidden = true; el.innerHTML = ''; return; }
         var h = '', cl = o.cid ? clientDe(o.cid) : null, m = o.mid ? parId(S.missions, o.mid) : null, f = o.fid ? parId(S.factures, o.fid) : null;
         if (m && !cl) cl = clientDe(m.client); if (f && !cl) cl = clientDe(f.client);
+        if (o.ident) {
+          var mq = manqueId();
+          el.innerHTML = boite('Identité du cabinet', '', '<p style="margin:0">' + (mq.length ? 'Il manque ' + enPhrase(mq) + '. ' : '') + 'Ces informations s’écrivent sur vos lettres de mission et vos factures. Vous reviendrez ensuite à votre saisie.</p>' + formId(o.exiges, o.ident), btn('id-retour', 'Annuler', 'btn-ghost') + btnG('id-enreg', 'Enregistrer l’identité'));
+          el.hidden = false; return;
+        }
         if (o.k === 'compo') {
           var ed = m ? m.lignes : null, pref = {};
           if (ed) ed.forEach(function (l) { pref[l.prest] = l; });
@@ -36529,8 +36609,12 @@
           var live = el.querySelector('[data-mis-live]'); if (live) live.textContent = 'Total : ' + fcfa(totalCompo(el)) + ' TTC (une seule fois pour les forfaits, à chaque échéance pour les abonnements)'; return;
         }
         if (o.k === 'envoi') {
-          var sg = m.courante.signataire;
-          h = boite('Créer le lien d’acceptation', esc(cl.nom), '<p style="margin:0">Le lien s’affichera ici dès sa création : <b>vous le transmettez</b> à ' + esc(sg.nom || 'le signataire') + '. Avec son e-mail, Prospera essaie aussi de le lui envoyer et vous dit si c’est parti. Le <b>code à 6 chiffres arrive par SMS</b> sur son téléphone. Le lien vaut <b>7 jours</b> et ne sert qu’une fois.</p><div class="mis-g2"><label class="mis-f">Nom du signataire<input data-mis-sg="nom" value="' + esc(sg.nom) + '"></label><label class="mis-f">Fonction<input data-mis-sg="fonction" value="' + esc(sg.fonction) + '"></label><label class="mis-f">E-mail (facultatif)<input data-mis-sg="email" value="' + esc(sg.email) + '"></label><label class="mis-f">Téléphone du SMS<input data-mis-sg="tel" value="' + esc(sg.tel) + '"></label></div>', btn('ov-fermer', 'Annuler', 'btn-ghost') + '<button class="btn btn-primary" type="button" data-mis-act="m-envoi-ok" data-id="' + m.id + '"' + (sg.nom.trim().length < 2 || !sg.tel.trim() ? ' disabled' : '') + '>Créer le lien</button>');
+          var sg = o.sg || m.courante.signataire, smsOk = S.sms !== false;
+          h = boite('Créer le lien d’acceptation', esc(cl.nom), '<p style="margin:0">Le lien s’affichera ici dès sa création : <b>vous le transmettez</b> à ' + esc(sg.nom || 'le signataire') + '. Avec son e-mail, Prospera essaie aussi de le lui envoyer et vous dit si c’est parti. Le <b>code à 6 chiffres arrive par SMS</b> sur son téléphone. Le lien vaut <b>7 jours</b> et ne sert qu’une fois.</p><div class="mis-g2"><label class="mis-f">Nom du signataire<input data-mis-sg="nom" value="' + esc(sg.nom) + '"></label><label class="mis-f">Fonction<input data-mis-sg="fonction" value="' + esc(sg.fonction) + '"></label><label class="mis-f">E-mail (facultatif)<input data-mis-sg="email" value="' + esc(sg.email) + '"></label><label class="mis-f">Téléphone du SMS<input data-mis-sg="tel" value="' + esc(sg.tel) + '"></label></div>' + (smsOk ? '' : smsNonPret(sg.nom || 'le signataire')) + (o.mel ? '<div class="mis-note ko">' + IC.warn + '<span>L’envoi d’e-mails de votre cabinet n’est pas prêt. Retirez l’e-mail du signataire : le lien s’affichera ici, à lui transmettre vous-même.</span></div>' : '') + refusId(o) + (!smsOk || o.mel || o.papier ? choixPapier(sg.nom, m) : ''), btn('ov-fermer', 'Annuler', 'btn-ghost') + '<button class="btn btn-primary" type="button" data-mis-act="m-envoi-ok" data-id="' + m.id + '"' + (!smsOk || sg.nom.trim().length < 2 || !sg.tel.trim() ? ' disabled' : '') + '>Créer le lien</button>');
+        } else if (o.k === 'nouveau-lien') {
+          h = boite('Créer un nouveau lien ?', esc(cl.nom), '<p style="margin:0">Le lien déjà transmis à ' + esc(m.courante.signataire.nom) + ' ne marchera plus. Il faudra lui transmettre le nouveau.</p>', btn('ov-fermer', 'Garder le lien actuel', 'btn-ghost') + btnG('m-nouveau-ok', 'Créer le nouveau lien', m.id));
+        } else if (o.k === 'annuler-lien') {
+          h = boite('Annuler le lien ?', esc(cl.nom), '<p style="margin:0">' + esc(m.courante.signataire.nom) + ' ne pourra plus accepter la lettre avec ce lien. Vous pourrez en créer un nouveau, ou déposer la lettre signée.</p>', btn('ov-fermer', 'Garder le lien', 'btn-ghost') + '<button class="btn btn-danger" type="button" data-mis-act="m-annuler-ok" data-id="' + m.id + '">Annuler le lien</button>');
         } else if (o.k === 'scan') {
           h = boite('Déposer la lettre signée', esc(cl.nom), '<p style="margin:0">Choisissez la photo ou le PDF de la lettre signée par ' + esc(m.courante.signataire.nom) + '.</p><label class="mis-f">La lettre signée<input type="file" accept="application/pdf,image/*" data-mis-file></label><div data-mis-fileinfo style="font-size:0.84rem;color:var(--muted-fg)">Aucun fichier choisi.</div>', btn('ov-fermer', 'Annuler', 'btn-ghost') + '<button class="btn btn-primary" type="button" data-mis-act="m-scan-ok" data-id="' + m.id + '" disabled data-mis-scan-ok>Enregistrer la lettre signée</button>');
         } else if (o.k === 'lettre') {
@@ -36541,7 +36625,12 @@
           var av = parId(S.avoirs, o.aid), ff = parId(S.factures, av.facture);
           h = boite('Avoir ' + av.numero, esc(clientDe(ff.client).nom), docAvoir(av, clientDe(ff.client)), btn('ov-fermer', 'Fermer', 'btn-primary'), 1);
         } else if (o.k === 'emettre') {
-          h = boite('Émettre cette facture ?', esc(cl.nom), '<p style="margin:0"><b>' + esc(f.objet) + '</b> : ' + fcfa(f.ttc) + ' TTC.</p><div class="mis-note warn">' + IC.warn + '<span>Elle prendra le prochain numéro (HON-' + AUJ.slice(0, 4) + '-' + pad6(dernierNumero('HON', AUJ.slice(0, 4)) + 1) + ') et ne se modifiera plus. Pour la corriger, vous ferez un avoir.</span></div>' + (bilan(f.client).credit > 0 ? '<div class="mis-note ok">' + IC.info + '<span>Le client a ' + fcfa(bilan(f.client).credit) + ' de crédit : il sera déduit de cette facture.</span></div>' : ''), btn('ov-fermer', 'Pas maintenant', 'btn-ghost') + btnG('f-emettre-ok', 'Émettre la facture', f.id));
+          h = boite('Émettre cette facture ?', esc(cl.nom), '<p style="margin:0">' + esc(cl.nom) + ' : ' + fcfa(f.ttc) + ' TTC. Elle recevra son numéro définitif et ne se modifiera plus. Pour la corriger, il faudra faire un avoir.</p>' + (bilan(f.client).credit > 0 ? '<div class="mis-note ok">' + IC.info + '<span>Le client a ' + fcfa(bilan(f.client).credit) + ' de crédit : il sera déduit de cette facture.</span></div>' : '') + refusId(o), btn('ov-fermer', 'Pas maintenant', 'btn-ghost') + btnG('f-emettre-ok', 'Émettre la facture', f.id));
+        } else if (o.k === 'tout') {
+          h = boite('Émettre ces ' + o.ids.length + ' factures ?', '', '<p style="margin:0">' + o.ids.length + ' factures, pour un total de ' + fcfa(somme(o.ids, function (i) { return parId(S.factures, i).ttc; })) + ' TTC. Elles recevront leur numéro définitif et ne se modifieront plus. Pour en corriger une, il faudra faire un avoir.</p>' + refusId(o), btn('ov-fermer', 'Pas maintenant', 'btn-ghost') + btnG('f-tout-ok', 'Émettre les ' + o.ids.length + ' factures'));
+        } else if (o.k === 'confirme') {
+          /* une question avant d'effacer : ce qui sera perdu, puis deux boutons qui disent ce qu'ils font */
+          h = boite(o.titre, o.sous || '', '<p style="margin:0">' + o.texte + '</p>', btn('ov-fermer', o.garder, 'btn-ghost') + '<button class="btn btn-danger" type="button" data-mis-act="confirme-ok">' + o.faire + '</button>');
         } else if (o.k === 'lot') {
           h = boite(o.ids.length === 1 ? 'Facture émise' : o.ids.length + ' factures émises', '', '<div class="mis-note ok">' + IC.info + '<span>' + o.ids.map(function (i) { var x = parId(S.factures, i); return '<b>' + esc(x.numero) + '</b> · ' + esc(clientDe(x.client).nom); }).join('<br>') + '</span></div><p style="margin:0">Les numéros se suivent, sans trou. Pour corriger l’une d’elles, faites un avoir.</p>', btn('ov-fermer', 'Terminé', 'btn-primary'));
         } else if (o.k === 'paiement') {
@@ -36580,30 +36669,64 @@
         el.innerHTML = '<div class="mis-note">' + IC.info + '<span>Avoir de <b>' + fcfa(ttc) + '</b> TTC sur ' + esc(f.numero) + (m.reste ? ' (reste dû avant : ' + fcfa(m.reste) + ')' : '') + '.' + (cred > 0 ? '<br><b>Le client a déjà payé : ' + fcfa(cred) + ' de crédit seront déduits de sa prochaine facture</b> (Prospera ne rembourse jamais).' : '') + '</span></div>';
       }
 
-      /* — la page que voit le client : sans compte, sans autre donnée du cabinet — */
+      /* — la page que voit le client : sans compte, sans autre donnée du cabinet. Lire, recevoir le code, accepter ;
+           rien ne s'accepte avant que la lettre soit chargée. Un lien sans effet ferme la page, en disant quoi faire. — */
+      var FINS = {
+        inconnu: ['Ce lien ne marche pas', 'L’adresse est peut-être incomplète. Ouvrez à nouveau le lien reçu. S’il ne marche toujours pas, demandez-en un nouveau à votre cabinet.'],
+        expire: ['Ce lien n’est plus valable', 'Sa date limite est passée. Demandez un nouveau lien à votre cabinet.'],
+        annule: ['Ce lien a été annulé', 'Si votre cabinet vous a envoyé un lien plus récent, ouvrez celui-là. Sinon, demandez-lui un nouveau lien.'],
+        bloque: ['Ce lien est bloqué', 'Trois codes faux ont été saisis. Pour vous protéger, la lettre ne peut plus être acceptée avec ce lien. Demandez un nouveau lien à votre cabinet.'],
+        deja: ['Cette lettre est déjà acceptée', 'Vous n’avez plus rien à faire. Pour avoir la lettre, demandez-la à votre cabinet.']
+      };
+      function neufPub() { return { etape: 'lire', msg: '', msgCode: '', attente: 0, cas: '', nonRemis: false }; }
+      function masque(t) { var x = String(t), d = x.replace(/\D/g, ''); return (/^\+\d+/.exec(x) || [''])[0] + ' •• •• •• ' + d.slice(-2); }
       function rendPublic(o) {
-        var m = parId(S.missions, o.mid), cl = clientDe(m.client), c = m.courante, P = U.pub, h = '', le = lienEtat(m), sg = c.signataire;
-        var refus = null;
-        if (c.etat === 'SIGNEE') refus = 'Cette lettre a déjà été acceptée. Merci.'; else if (!c.lien) refus = 'Ce lien n’est plus valable. Demandez-en un nouveau au cabinet.'; else if (le === 'EXPIRE') refus = 'Ce lien a expiré. Demandez-en un nouveau au cabinet.'; else if (le === 'ANNULE') refus = 'Ce lien n’est plus valable. Demandez-en un nouveau au cabinet.'; else if (le === 'BLOQUE') refus = 'Ce lien est bloqué après trois codes faux. Demandez-en un nouveau au cabinet.';
-        var corps;
-        if (P.etape === 'fait') corps = '<h2>Merci, la lettre est acceptée.</h2><div class="msg ok">Acceptée par ' + esc(sg.nom) + ' le ' + jjmmaa(c.signeLe) + ' à ' + hhmm(c.signeLe) + '. Le cabinet en a été informé. Vous pouvez fermer cette page.</div>';
-        else if (refus) corps = '<h2>Lettre de mission</h2><div class="msg">' + refus + '</div>';
-        else if (P.etape === 'code') corps = '<h2>Lettre de mission à accepter</h2><p>Pour vérifier que c’est bien vous, saisissez le code à 6 chiffres reçu par SMS au <b>' + esc(sg.tel) + '</b>.</p><input class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" data-mis-pub-code placeholder="••••••" aria-label="Code reçu par SMS">' + (P.msg ? '<div class="msg">' + esc(P.msg) + '</div>' : '') + '<button class="btn btn-primary" type="button" data-mis-act="p-code-ok">Continuer</button>';
-        else corps = '<h2>Lettre de mission à accepter</h2>' + docLettre(m, cl) + '<button class="btn btn-primary" type="button" data-mis-act="p-accepter">J’accepte cette lettre de mission</button><p style="font-size:0.78rem;color:#64748b;text-align:center">Aucun compte à créer. Votre acceptation est enregistrée avec la date, l’heure et l’empreinte de la lettre.</p>';
-        var sms = (!refus && P.etape !== 'fait') ? '<div class="mis-sms"><small>Simulation du SMS reçu au ' + esc(sg.tel) + '</small>Prospera : votre code pour accepter la lettre de mission est <b>' + esc(c.lien.code) + '</b>. Ne le donnez à personne.</div>' : '';
+        var m = parId(S.missions, o.mid), cl = clientDe(m.client), c = m.courante, P = U.pub, le = lienEtat(m), sg = c.signataire, fin = null, corps, sms = '';
+        if (P.etape !== 'fait') fin = P.cas === 'inconnu' || !c.lien ? 'inconnu' : c.etat === 'SIGNEE' ? 'deja' : { EXPIRE: 'expire', ANNULE: 'annule', BLOQUE: 'bloque' }[le] || null;
+        var et = function (n, t, x) { return '<section class="etape"><h3><i>' + n + '</i>' + t + '</h3>' + x + '</section>'; }, msg = function (t) { return t ? '<div class="msg" role="alert">' + esc(t) + '</div>' : ''; };
+        if (P.etape === 'fait') corps = '<section class="etape"><h2>La lettre est acceptée</h2><p>Par ' + esc(sg.nom) + ', ' + esc(sg.fonction) + ', le ' + jjmmaa(c.signeLe) + ' à ' + hhmm(c.signeLe) + '. Votre cabinet le voit aussi.</p><button class="btn btn-primary" type="button" data-mis-act="p-garder">Garder la lettre</button><small class="g">Gardez-la maintenant : ce lien ne pourra plus l’ouvrir. Votre cabinet en garde aussi un exemplaire.</small></section>';
+        else if (fin) corps = '<section class="etape"><h2>' + FINS[fin][0] + '</h2><p>' + FINS[fin][1] + '</p></section>';
+        else if (P.cas === 'reseau') corps = '<section class="etape"><h2>La page ne s’ouvre pas</h2><p>Pas de connexion. Vérifiez votre réseau, puis réessayez.</p><button class="btn btn-primary" type="button" data-mis-act="p-reessayer">Réessayer</button></section>';
+        else {
+          corps = '<div><h2>Votre lettre de mission</h2><p>Bonjour ' + esc(sg.nom) + '. Votre cabinet comptable vous propose cette lettre. Lisez-la, puis acceptez-la avec un code reçu par SMS.</p><small class="g">Vous pouvez le faire jusqu’au ' + jjmmaa(plusJours(c.envoyeLe, 7)) + '.</small></div>';
+          if (P.cas === 'sanslettre') corps += et(1, 'Lisez la lettre', msg('La lettre ne s’est pas chargée. Pas de connexion. Vérifiez votre réseau, puis réessayez.') + '<button class="btn btn-primary" type="button" data-mis-act="p-reessayer">Charger la lettre à nouveau</button>');
+          else {
+            corps += et(1, 'Lisez la lettre', docLettre(m, cl) + '<button class="btn btn-ghost" type="button" data-mis-act="p-garder">Ouvrir la lettre</button>');
+            var env = P.etape === 'code';
+            corps += et(2, 'Recevez votre code', (env ? '<p>Code envoyé au ' + esc(masque(sg.tel)) + '. Il est valable 15 minutes. Seul le dernier code reçu marche.</p>' : P.nonRemis ? '' : '<p>Il arrive par SMS sur votre téléphone, ' + esc(masque(sg.tel)) + '.</p>') + msg(P.msgCode) +
+              (P.nonRemis ? '' : '<button class="btn ' + (env ? 'btn-ghost' : 'btn-primary') + '" type="button" data-mis-act="p-code"' + (env && P.attente ? ' disabled' : '') + ' data-mis-renvoi>' + (env ? (P.attente ? 'Recevoir un autre code dans ' + P.attente + ' s' : 'Recevoir un autre code') : 'Recevoir mon code par SMS') + '</button>'));
+            if (env) {
+              corps += et(3, 'Acceptez la lettre', '<label style="font-size:0.88rem;font-weight:600">Code à 6 chiffres reçu par SMS<input class="code" inputmode="numeric" autocomplete="one-time-code" data-mis-pub-code value="' + esc(P.saisie || '') + '" style="margin-top:0.3rem"></label>' + msg(P.msg) + '<p>Vous acceptez cette lettre en tant que <b>' + esc(sg.nom) + ', ' + esc(sg.fonction) + '</b>. Si ce n’est pas vous, n’acceptez pas et prévenez votre cabinet.</p><button class="btn btn-primary" type="button" data-mis-act="p-accepter"' + ((P.saisie || '').length === 6 ? '' : ' disabled') + '>J’accepte cette lettre</button>');
+              sms = '<div class="mis-sms"><small>Simulation du SMS reçu au ' + esc(sg.tel) + '</small>Prospera : votre code pour accepter la lettre de mission est <b>' + esc(c.lien.code) + '</b>. Ne le donnez à personne.</div>';
+            }
+          }
+        }
         OV.innerHTML = '<div class="mis-pub" role="dialog" aria-modal="true" aria-label="Page du client"><div class="ruban"><span>Page du client : sans compte, rien d’autre que la lettre</span><button class="btn btn-ghost btn-sm" type="button" data-mis-act="p-fermer">Quitter la démonstration</button></div><div class="corps">' + corps + sms + '</div></div>'; OV.hidden = false;
       }
-      function essaiCode() {
-        var m = parId(S.missions, U.ov.mid), l = m.courante.lien, v = (OV.querySelector('[data-mis-pub-code]') || {}).value || '';
-        if (v.trim() === l.code) { U.pub.etape = 'lettre'; U.pub.msg = ''; }
-        else { l.essais++; if (l.essais >= 3) { l.etat = 'BLOQUE'; } else U.pub.msg = 'Ce code n’est pas le bon. Il vous reste ' + pl(3 - l.essais, 'essai', 'essais') + '.'; }
-        rendOv(); rendTout(true);
+      /* Renvoi du code : une minute d'attente, tenue sur l'horloge. */
+      function compter(P, fin) {
+        if (U.pub !== P || !U.ov || U.ov.k !== 'public') return;
+        P.attente = Math.max(0, Math.ceil((fin - Date.now()) / 1000));
+        var b = OV.querySelector('[data-mis-renvoi]'); if (b && P.etape === 'code') { b.disabled = P.attente > 0; b.textContent = P.attente ? 'Recevoir un autre code dans ' + P.attente + ' s' : 'Recevoir un autre code'; }
+        if (P.attente) setTimeout(function () { compter(P, fin); }, 500);
       }
+      function demanderCode() { var P = U.pub; P.msgCode = ''; P.msg = ''; P.saisie = '';
+        if (S.sms === false) { P.etape = 'lire'; P.nonRemis = true; P.msgCode = 'Le code n’a pas pu être envoyé. Contactez votre cabinet.'; parId(S.missions, U.ov.mid).courante.lien.nonRemis = AUJ; rendOv(); rendTout(true); return; }
+        P.etape = 'code'; P.attente = 60; rendOv(); compter(P, Date.now() + 60000); }
       function accepter() {
-        var m = parId(S.missions, U.ov.mid), c = m.courante;
-        c.etat = 'SIGNEE'; c.signeLe = maintenant(); c.mode = 'LIEN'; c.canalCode = 'SMS'; c.lien.etat = 'UTILISE'; c.empreinte = hash(m.id + '-v' + c.n + '-' + c.signeLe);
-        U.pub.etape = 'fait'; rendOv(); rendTout(true);
+        var m = parId(S.missions, U.ov.mid), c = m.courante, l = c.lien, P = U.pub, v = (OV.querySelector('[data-mis-pub-code]') || {}).value || '';
+        if (v !== l.code) {
+          l.essais++; P.saisie = '';
+          if (l.essais >= 3) l.etat = 'BLOQUE';
+          else P.msg = 'Ce code n’est pas le bon. ' + (l.essais === 2 ? 'Il vous reste un seul essai : après, le lien sera bloqué.' : 'Il vous reste ' + (3 - l.essais) + ' essais.');
+          rendOv(); rendTout(true); return;
+        }
+        c.etat = 'SIGNEE'; c.signeLe = maintenant(); c.mode = 'LIEN'; c.canalCode = 'SMS'; c.lien.etat = 'UTILISE'; c.lien.nonRemis = null; c.empreinte = hash(m.id + '-v' + c.n + '-' + c.signeLe);
+        P.etape = 'fait'; rendOv(); rendTout(true);
       }
+
+      function lienNeuf(email) { return { etat: 'ACTIF', code: String(100000 + Math.floor(Math.random() * 899999)), essais: 0, annonce: email ? 'Le lien est aussi parti par e-mail.' : 'Le signataire n’a pas d’e-mail : transmettez ce lien vous-même.' }; }
+      function nouveauLien(m) { if (S.sms === false) { notify('error', 'Lien non créé', 'L’envoi de SMS de votre cabinet n’est pas configuré. L’administrateur du cabinet doit d’abord le configurer.'); return; } m.courante.papier = false; m.courante.envoyeLe = AUJ; m.courante.lien = lienNeuf(m.courante.signataire.email); fermer(); rendTout(); }
 
       /* ═════ Actions ═════ */
       function lireCompo() {
@@ -36616,6 +36739,14 @@
         var a = admin(), m, f, cl;
         switch (act) {
           case 'ov-fermer': fermer(); break;
+          /* identité du cabinet : dans les réglages, ou au-dessus du geste refusé (la saisie du geste attend dessous) */
+          case 'id-ouvrir': if (U.ov.k === 'envoi') { U.ov.sg = {}; OV.querySelectorAll('[data-mis-sg]').forEach(function (e) { U.ov.sg[e.dataset.misSg] = e.value; }); } U.ov.exiges = manqueId().map(function (c) { return c[0]; }); U.ov.ident = neufId(); rendOv(); break;
+          case 'id-retour': U.ov.ident = null; rendOv(); break;
+          case 'id-enreg':
+            if (!a) return;
+            if (U.ov && U.ov.ident) { if (enregId(OV, U.ov.ident, U.ov.exiges)) { U.ov.ident = null; U.ov.idRefus = false; U.ov.idFait = true; U.ident = neufId(); rendTout(true); } rendOv(); }
+            else { enregId(document.querySelector('[data-mis-idform]'), U.ident, []); rendCat(); }
+            break;
           case 'demander-ouverture': notify('success', 'Demande envoyée', 'Money Vibes ouvre le module pour votre cabinet et vous prévient.'); break;
           /* catalogue */
           case 'cat-ajouter': if (!a) return; U.form = { id: null, lib: '', type: 'FORFAIT', periodicite: 'MENSUELLE', unite: 'unité', pu: '', tva: S.reglages.tva, err: '' }; rendCat(); break;
@@ -36629,7 +36760,8 @@
             U.form = null; rendTout(); break;
           case 'cat-retirer': parId(S.prestations, id).etat = 'RETIREE'; notify('success', 'Prestation retirée', nbFacturee(id) ? 'Elle reste sur les factures déjà émises.' : 'Elle n’est plus proposée.'); rendTout(); break;
           case 'cat-retablir': parId(S.prestations, id).etat = 'ACTIVE'; rendTout(); break;
-          case 'cat-suppr': if (nbFacturee(id)) { notify('error', 'Prestation déjà facturée', 'On ne la supprime pas : retirez-la.'); return; } S.prestations = S.prestations.filter(function (x) { return x.id !== id; }); rendTout(); break;
+          case 'cat-suppr': if (nbFacturee(id)) { notify('error', 'Prestation déjà facturée', 'On ne la supprime pas : retirez-la.'); return; }
+            var ps = parId(S.prestations, id); ouvrir({ k: 'confirme', titre: 'Supprimer cette prestation ?', texte: '« ' + esc(ps.libelle) + ' » sera effacée de votre catalogue, sans retour possible.' + (ps.etat === 'ACTIVE' ? ' Pour la cacher des nouvelles missions sans la perdre, choisissez plutôt « Retirer ».' : ''), garder: 'Garder la prestation', faire: 'Supprimer la prestation', fait: function () { S.prestations = S.prestations.filter(function (x) { return x.id !== id; }); rendTout(); } }); break;
           /* mission */
           case 'm-compo': ouvrir({ k: 'compo', cid: id }); break;
           case 'm-modif': ouvrir({ k: 'compo', mid: id }); break;
@@ -36640,21 +36772,35 @@
             fermer(); notify('success', 'Lettre prête', 'La lettre de mission est générée depuis votre modèle.'); rendTout(); ouvrir({ k: 'lettre', mid: m.id }); break;
           case 'm-lettre': ouvrir({ k: 'lettre', mid: id }); break;
           case 'm-envoyer': if (!a) return; ouvrir({ k: 'envoi', mid: id }); break;
+          case 'm-papier-ok':
+            if (!a) return; m = parId(S.missions, id); var sp = {}; OV.querySelectorAll('[data-mis-sg]').forEach(function (e) { sp[e.dataset.misSg] = e.value.trim(); });
+            if (sp.nom.length < 2) return;
+            U.ov.sg = sp; U.ov.papier = true; U.ov.mel = false; if (refuserId()) return;
+            Object.assign(m.courante.signataire, sp); m.courante.etat = 'ENVOYEE'; m.courante.envoyeLe = AUJ; m.courante.lien = null; m.courante.papier = true;
+            fermer(); rendTout(); break;
           case 'm-envoi-ok':
             m = parId(S.missions, id); var sv = {}; OV.querySelectorAll('[data-mis-sg]').forEach(function (e) { sv[e.dataset.misSg] = e.value.trim(); });
-            if (sv.nom.length < 2 || !sv.tel) return;
+            if (sv.nom.length < 2 || !sv.tel || S.sms === false) return;
+            U.ov.sg = sv; if (refuserId()) return;
+            U.ov.mel = S.courriel === false && !!sv.email; if (U.ov.mel) { rendOv(); return; }
             Object.assign(m.courante.signataire, sv);
-            m.courante.etat = 'ENVOYEE'; m.courante.envoyeLe = AUJ; m.courante.lien = { etat: 'ACTIF', code: String(100000 + Math.floor(Math.random() * 899999)), essais: 0, annonce: sv.email ? 'Le lien est aussi parti par e-mail.' : 'Le signataire n’a pas d’e-mail : transmettez ce lien vous-même.' };
+            m.courante.etat = 'ENVOYEE'; m.courante.envoyeLe = AUJ; m.courante.lien = lienNeuf(sv.email);
             fermer(); rendTout(); break;
           case 'm-copier': var lu = parId(S.missions, id).courante.lien.url; try { navigator.clipboard.writeText(lu); } catch (e) { } notify('success', 'Lien copié', lu); break;
-          case 'm-annuler': if (!a) return; m = parId(S.missions, id); m.courante.lien.etat = 'ANNULE'; notify('success', 'Lien annulé', 'Il ne s’ouvre plus.'); rendTout(); break;
+          case 'm-annuler': if (!a) return; ouvrir({ k: 'annuler-lien', mid: id }); break;
+          case 'm-annuler-ok': if (!a) return; m = parId(S.missions, id); m.courante.lien.etat = 'ANNULE'; fermer(); rendTout(); break;
+          /* un lien actif est peut-être déjà chez le client, et le nouveau l'annule : on prévient d'abord */
+          case 'm-nouveau': if (!a) return; if (lienEtat(parId(S.missions, id)) === 'ACTIF') { ouvrir({ k: 'nouveau-lien', mid: id }); break; } nouveauLien(parId(S.missions, id)); break;
+          case 'm-nouveau-ok': if (!a) return; nouveauLien(parId(S.missions, id)); break;
           case 'm-scan': if (!a) return; ouvrir({ k: 'scan', mid: id }); break;
           case 'm-scan-ok':
             m = parId(S.missions, id); var fi = OV.querySelector('[data-mis-file]').files[0]; if (!fi) return;
             m.courante.etat = 'SIGNEE'; m.courante.mode = 'SCAN'; m.courante.signeLe = maintenant(); m.courante.canalCode = null; m.courante.fichier = { nom: fi.name, taille: Math.max(1, Math.round(fi.size / 1024)) + ' Ko', url: URL.createObjectURL(fi) }; m.courante.empreinte = hash(m.id + '-v' + m.courante.n + '-' + fi.name + fi.size); if (m.courante.lien && m.courante.lien.etat === 'ACTIF') m.courante.lien.etat = 'ANNULE';
             fermer(); notify('success', 'Lettre signée enregistrée', 'La preuve du mandat s’ajoute au journal du dossier.'); rendTout(); break;
-          case 'm-page': m = parId(S.missions, id); U.pub = { etape: 'code', msg: '' }; ouvrir({ k: 'public', mid: id }); break;
-          case 'p-code-ok': essaiCode(); break;
+          case 'm-page': m = parId(S.missions, id); U.pub = neufPub(); ouvrir({ k: 'public', mid: id }); break;
+          case 'p-code': demanderCode(); break;
+          case 'p-reessayer': U.pub.cas = ''; rendOv(); break;
+          case 'p-garder': m = parId(S.missions, U.ov.mid); telecharger('lettre-de-mission.html', '<!doctype html><meta charset="utf-8"><title>Lettre de mission</title>' + docLettre(m, clientDe(m.client))); break;
           case 'p-accepter': accepter(); break;
           case 'p-fermer': fermer(); break;
           case 'm-avenant': if (!a) return; m = parId(S.missions, id); var cc = m.courante; m.historique.push({ n: cc.n, etat: 'SIGNEE', signeLe: cc.signeLe, mode: cc.mode, empreinte: cc.empreinte, signataire: cc.signataire }); m.courante = { n: cc.n + 1, etat: 'BROUILLON', envoyeLe: null, signataire: copie(cc.signataire), lien: null, signeLe: null, mode: null, canalCode: null, empreinte: null, fichier: null }; notify('success', 'Avenant n° ' + m.courante.n + ' en brouillon', 'La version signée ne bouge pas.'); rendTout(); ouvrir({ k: 'compo', mid: id }); break;
@@ -36667,12 +36813,15 @@
             fermer(); notify('success', 'Brouillon préparé', 'Il attend l’associé.'); rendTout(); break;
           case 'f-modif': ouvrir({ k: 'modif', fid: id }); break;
           case 'f-modif-ok': f = parId(S.factures, id); OV.querySelectorAll('[data-mis-lq]').forEach(function (e) { f.lignes[+e.dataset.misLq].qte = Math.max(1, Math.floor(+e.value) || 1); }); recalc(f); fermer(); rendTout(); break;
-          case 'f-suppr': S.factures = S.factures.filter(function (x) { return x.id !== id || x.etat !== 'BROUILLON'; }); notify('success', 'Brouillon supprimé', 'Il n’avait pas de numéro : rien n’est perdu dans la série.'); rendTout(); break;
+          case 'f-suppr': f = parId(S.factures, id); ouvrir({ k: 'confirme', titre: 'Supprimer ce brouillon ?', texte: 'La facture préparée pour ' + esc(clientDe(f.client).nom) + ' (' + fcfa(f.ttc) + ' TTC) sera effacée. Vous pourrez en préparer une autre depuis la mission.', garder: 'Garder le brouillon', faire: 'Supprimer le brouillon', fait: function () { S.factures = S.factures.filter(function (x) { return x.id !== id || x.etat !== 'BROUILLON'; }); rendTout(); } }); break;
           case 'f-emettre': if (!a) return; ouvrir({ k: 'emettre', fid: id }); break;
-          case 'f-emettre-ok': f = parId(S.factures, id); if (f.etat !== 'BROUILLON') return; emettre(f); fermer(); notify('success', 'Facture émise', f.numero); rendTout(); break;
+          case 'f-emettre-ok': f = parId(S.factures, id); if (f.etat !== 'BROUILLON') return; if (refuserId()) return; emettre(f); fermer(); notify('success', 'Facture émise', f.numero); rendTout(); break;
           case 'f-tout':
             if (!a) return; var ids = S.factures.filter(function (x) { return x.etat === 'BROUILLON' && (!id || x.mission === id); }).sort(function (x, y) { return x.creeLe < y.creeLe ? -1 : 1; }).map(function (x) { return x.id; });
-            if (!ids.length) return; ids.forEach(function (i) { emettre(parId(S.factures, i)); }); rendTout(); ouvrir({ k: 'lot', ids: ids }); break;
+            if (!ids.length) return; ouvrir(ids.length === 1 ? { k: 'emettre', fid: ids[0] } : { k: 'tout', ids: ids }); break;
+          case 'f-tout-ok':
+            if (!a || !U.ov || U.ov.k !== 'tout') return; if (refuserId()) return; var idt = U.ov.ids; idt.forEach(function (i) { emettre(parId(S.factures, i)); }); rendTout(); ouvrir({ k: 'lot', ids: idt }); break;
+          case 'confirme-ok': if (!U.ov || U.ov.k !== 'confirme') return; var fait = U.ov.fait; fermer(); fait(); break;
           case 'f-voir': ouvrir({ k: 'facture', fid: id }); break;
           case 'a-voir': ouvrir({ k: 'avoirdoc', aid: id }); break;
           case 'f-dl': f = parId(S.factures, id); telecharger((f.numero || 'brouillon') + '.html', '<!doctype html><meta charset="utf-8"><title>' + esc(f.numero || 'Brouillon') + '</title>' + OV.querySelector('.mis-doc').outerHTML); break;
@@ -36720,7 +36869,9 @@
         if (t.matches('[data-mis-pu], [data-mis-q], [data-mis-pk] input[type="checkbox"]')) { var lv = OV.querySelector('[data-mis-live]'); if (lv) lv.textContent = 'Total : ' + fcfa(totalCompo(OV)) + ' TTC (une seule fois pour les forfaits, à chaque échéance pour les abonnements)'; }
         if (t.matches('[data-mis-pay="montant"]')) majAlloc();
         if (t.matches('[data-mis-av="ht"]')) { U.ov.ht = t.value; majAvoir(); }
-        if (t.matches('[data-mis-sg]')) { var lk = OV.querySelector('[data-mis-act="m-envoi-ok"]'); if (lk) lk.disabled = OV.querySelector('[data-mis-sg="nom"]').value.trim().length < 2 || !OV.querySelector('[data-mis-sg="tel"]').value.trim(); }
+        if (t.dataset.misId) { var Id = U.ov && U.ov.ident ? U.ov.ident : U.ident; Id.v[t.dataset.misId] = t.value; Id.ok = false; }
+        if (t.matches('[data-mis-pub-code]')) { t.value = t.value.replace(/\D/g, '').slice(0, 6); var pa = OV.querySelector('[data-mis-act="p-accepter"]'); if (pa) pa.disabled = t.value.length !== 6; }
+        if (t.matches('[data-mis-sg]')) { var lk = OV.querySelector('[data-mis-act="m-envoi-ok"]'); if (lk) lk.disabled = S.sms === false || OV.querySelector('[data-mis-sg="nom"]').value.trim().length < 2 || !OV.querySelector('[data-mis-sg="tel"]').value.trim(); }
         if (t.matches('[data-mis-file]')) { var fi = t.files[0], ok = OV.querySelector('[data-mis-scan-ok]'), inf = OV.querySelector('[data-mis-fileinfo]'); if (fi) { inf.innerHTML = esc(fi.name) + ' · ' + Math.max(1, Math.round(fi.size / 1024)) + ' Ko'; ok.disabled = false; } }
       });
       document.addEventListener('change', function (ev) {
@@ -36734,9 +36885,10 @@
       var tabM = document.querySelector('[data-dc-tab="mission"]'); if (tabM) tabM.addEventListener('click', function () { setTimeout(rendTout, 0); });
       document.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('.dc-card[data-dc-go="open"], .nav-item[data-page]')) setTimeout(function () { if (S) rendTout(); }, 0); });
 
-      function remettre() { S = copie(D0); S.ouvert = true; U = { fil: 'tous', form: null, ov: null, seq: 1000, pub: { etape: 'code', msg: '' } }; rendTout(); if (window.__lot8e175 && window.__lot8e175.surReset) window.__lot8e175.surReset(); }
+      function remettre() { S = copie(D0); S.ouvert = true; S.connu = {}; U = { fil: 'tous', form: null, ov: null, seq: 1000, pub: neufPub(), ident: neufId() }; rendTout(); if (window.__lot8e175 && window.__lot8e175.surReset) window.__lot8e175.surReset(); }
 
       /* ═════ Banc d'essai ═════ */
+      function lienValable() { var m = parId(S.missions, 'M-MUTUELLE'); m.courante.etat = 'ENVOYEE'; m.courante.envoyeLe = AUJ; m.courante.lien = { etat: 'ACTIF', code: '731905', essais: 0 }; return m; }
       function banc(k) {
         var m;
         if (k === 'neuf') { remettre(); return; }
@@ -36751,6 +36903,33 @@
         else if (k === 'ferme') { S.ouvert = !S.ouvert; rendTout(); notify('success', S.ouvert ? 'Module ouvert' : 'Module non ouvert', S.ouvert ? 'Les écrans reviennent.' : 'Les trois écrans disent que le module n’est pas ouvert.'); }
         else if (k === 'collab') { var r = document.querySelector('#roleSeg [data-role="user"]') || document.querySelector('#roleSeg [data-role]:not([data-role="admin"])'); if (r) r.click(); }
         else if (k === 'associe') { var r2 = document.querySelector('#roleSeg [data-role="admin"]'); if (r2) r2.click(); }
+        else if (k === 'identite' || k === 'refus-lettre' || k === 'refus-facture') {
+          remettre(); S.connu = { adresse: S.cabinet.adresse, nif: S.cabinet.nif }; S.cabinet.adresse = S.cabinet.nif = S.cabinet.rccm = '';
+          if (k === 'identite') { var nc = document.querySelector('.nav-item[data-page="catalogue"]'); if (nc) nc.click(); rendTout(); }
+          else if (k === 'refus-lettre') { allerDossier('Menuiserie Togblé'); m = missionDe(S.clients.filter(function (c) { return c.nom === 'Menuiserie Togblé'; })[0].id); ouvrir({ k: 'envoi', mid: m.id }); refuserId(); }
+          else { var fb = S.factures.filter(function (x) { return x.etat === 'BROUILLON'; })[0]; allerDossier(clientDe(fb.client).nom); ouvrir({ k: 'emettre', fid: fb.id }); refuserId(); }
+        }
+        else if (k === 'sms') { remettre(); S.sms = false; allerDossier('Menuiserie Togblé'); m = missionDe(S.clients.filter(function (c) { return c.nom === 'Menuiserie Togblé'; })[0].id); ouvrir({ k: 'envoi', mid: m.id }); }
+        else if (k === 'papier') { remettre(); S.sms = false; m = missionDe(S.clients.filter(function (c) { return c.nom === 'Menuiserie Togblé'; })[0].id); m.courante.etat = 'ENVOYEE'; m.courante.envoyeLe = AUJ; m.courante.lien = null; m.courante.papier = true; allerDossier('Menuiserie Togblé'); }
+        else if (k === 'courriel') { remettre(); S.courriel = false; allerDossier('Menuiserie Togblé'); m = missionDe(S.clients.filter(function (c) { return c.nom === 'Menuiserie Togblé'; })[0].id); m.courante.signataire.email = m.courante.signataire.email || 'signataire@exemple.tg'; ouvrir({ k: 'envoi', mid: m.id, mel: true }); }
+        else if (k === 'courriel-lien') { remettre(); S.courriel = false; lienValable().courante.lien.annonce = 'L’envoi d’e-mails de votre cabinet n’est pas prêt : transmettez ce lien vous-même.'; allerDossier('Mutuelle d\'Épargne Bè'); }
+        else if (k === 'sms-client') { remettre(); S.sms = false; lienValable().courante.lien.nonRemis = AUJ; allerDossier('Mutuelle d\'Épargne Bè'); }
+        else if (k.indexOf('pub-') === 0) {
+          remettre(); m = lienValable(); k = k.slice(4); var P = U.pub, L = m.courante.lien;
+          if (k === 'expire') m.courante.envoyeLe = '2026-11-20'; else if (k === 'annule') L.etat = 'ANNULE'; else if (k === 'bloque') { L.etat = 'BLOQUE'; L.essais = 3; }
+          else if (k === 'fait' || k === 'deja') { m.courante.etat = 'SIGNEE'; m.courante.signeLe = AUJ + 'T09:12'; m.courante.mode = 'LIEN'; m.courante.canalCode = 'SMS'; L.etat = 'UTILISE'; m.courante.empreinte = hash(m.id + '-v1'); if (k === 'fait') P.etape = 'fait'; }
+          else if (k === 'perime') P.msgCode = 'Ce code n’est plus valable. Demandez-en un nouveau.';
+          else if (k === 'nonremis') { P.nonRemis = true; P.msgCode = 'Le code n’a pas pu être envoyé. Contactez votre cabinet.'; }
+          else if (k === 'panne') P.msgCode = 'Le code n’est pas parti. Réessayez dans quelques minutes.';
+          else P.cas = k;
+          allerDossier('Mutuelle d\'Épargne Bè'); ouvrir({ k: 'public', mid: m.id });
+          if (k === 'envoye' || k === 'faux' || k === 'doute') {
+            demanderCode();
+            if (k === 'faux') { L.essais = 1; P.msg = 'Ce code n’est pas le bon. Il vous reste 2 essais.'; }
+            if (k === 'doute') { P.saisie = L.code; P.msg = 'La connexion a coupé : nous ne savons pas si votre accord est arrivé. Appuyez à nouveau sur le bouton, avec le même code.'; }
+            rendOv();
+          }
+        }
         else if (k === 'dix') {
           var cl = S.clients.filter(function (c) { return missionDe(c.id) && missionDe(c.id).courante.etat === 'SIGNEE'; }), i;
           for (i = 0; i < 10; i++) { var mm = missionDe(cl[i % cl.length].id); nouvelleFacture(mm, { objet: 'Archivage (essai ' + (i + 1) + ')', lignes: [{ prest: 'P06', lib: 'Archivage à la boîte', qte: 3 + i, pu: 2575, tva: 18 }] }); }
@@ -36781,7 +36960,7 @@
         Object.keys(sc).forEach(function (k) { ok(sc[k] === tot[k], 'cabinet : ' + k + ' ≠ somme des clients'); });
         ok(tot.facture - tot.avoirs - tot.encaisse === tot.resteDu - tot.credit, 'cabinet : identité des totaux');
         /* le générateur : un état neuf redonne exactement ses totaux */
-        var gard = S, grd = U; S = copie(D0); U = { fil: 'tous', form: null, ov: null, seq: 1000, pub: { etape: 'code', msg: '' } };
+        var gard = S, grd = U; S = copie(D0); U = { fil: 'tous', form: null, ov: null, seq: 1000, pub: neufPub(), ident: neufId() };
         Object.keys(D0.totaux).forEach(function (k) { var x = k === 'cabinet' ? bilan(null) : bilan(k), g = D0.totaux[k]; Object.keys(g).forEach(function (q) { if (x[q] !== g[q]) b.push('générateur : ' + k + '.' + q + ' (' + x[q] + ' ≠ ' + g[q] + ')'); }); });
         S = gard; U = grd;
         /* missions et liens */
@@ -36789,7 +36968,7 @@
           var c = m.courante; ok(['BROUILLON', 'ENVOYEE', 'SIGNEE', 'TERMINEE', 'RESILIEE'].indexOf(c.etat) >= 0, m.id + ' : état inconnu');
           if (c.etat === 'SIGNEE') { ok(!!c.signeLe && !!c.empreinte, m.id + ' : signée sans date ni empreinte'); if (c.mode === 'LIEN') ok(!!c.canalCode && !!c.signataire && !!c.signataire.nom && c.lien && c.lien.etat === 'UTILISE', m.id + ' : acceptation sans signataire, canal ou lien utilisé'); else ok(c.mode === 'SCAN' && !!c.fichier, m.id + ' : signée sans scan'); }
           if (c.lien) { ok(/^\d{6}$/.test(c.lien.code), m.id + ' : code à 6 chiffres'); ok(c.lien.essais <= 3, m.id + ' : plus de 3 essais'); if (c.lien.etat === 'ACTIF' && c.etat === 'ENVOYEE') ok(lienEtat(m) === (ecartJours(c.envoyeLe, AUJ) > 7 ? 'EXPIRE' : 'ACTIF'), m.id + ' : expiration à 7 jours'); }
-          if (c.etat === 'ENVOYEE') ok(!!c.lien || !!c.fichier, m.id + ' : envoyée sans lien');
+          if (c.etat === 'ENVOYEE') ok(!!c.lien || !!c.fichier || !!c.papier, m.id + ' : envoyée sans lien');
         });
         /* le journal du dossier porte une preuve de plus pour une mission signée du dossier ouvert */
         var cl = S.clients.filter(function (c) { return c.nom === nomOuvert(); })[0], mo = cl && missionDe(cl.id);
@@ -51131,7 +51310,7 @@
     kossi: { nom: "Ets Kossi Distribution", sg: "Komlan Kossi", fn: "gérant", forme: "SARL", fams: "tenue et présentation, social", resp: "Awa Diallo" },
     zio: { nom: "Association Lumière du Zio (exemple)", sg: "Akossiwa Mensah", fn: "présidente", forme: "association (EBNL)", fams: "tenue et présentation", resp: "Kofi Santos" }
   };
-  var ST = { v: "compo", ecart: true, motif: "", menu: false, mandat: false, prop: { duree: null, predecesseur: null } };
+  var ST = { v: "compo", ecart: true, motif: "", menu: false, mandat: false, prop: { duree: null, predecesseur: null }, efface: {} };
   var REG = { mode: "rl", apercu: false };
   var root = null;
 
@@ -51147,7 +51326,7 @@
     var avant = 'La mission prend effet le ' + pa("01/01/2027") + ' pour ' + pa("12") + ' mois. Elle se renouvelle ensuite par tacite reconduction pour la même durée, sauf dénonciation par l\'une des parties, par écrit, au moins ' + pa("3") + ' mois avant son terme.';
     var apres = 'La mission prend effet le ' + pa("01/01/2027") + ' pour ' + pa("24") + ' mois<ins>, soit les exercices 2027 et 2028</ins>. Elle se renouvelle ensuite par tacite reconduction pour <del>la même durée</del><ins>douze mois</ins>, sauf dénonciation par l\'une des parties, par écrit, au moins ' + pa("3") + ' mois avant son terme.';
     var marque = adapte ? pill("info", "Adaptée pour ce client") : (prop ? propPill("duree") : "");
-    var acts = adapte ? act("ecart", ST.ecart ? "Masquer l'écart" : "Voir l'écart") + act("rien", "Revenir au modèle") : (prop ? "" : act("rien", "Adapter pour ce client"));
+    var acts = adapte ? act("ecart", ST.ecart ? "Masquer l'écart" : "Voir l'écart") + act("q-modele", "Revenir au modèle") : (prop ? "" : act("rien", "Adapter pour ce client"));
     var h = '<div class="l144-cl' + (adapte ? ' adaptee' : '') + (prop ? ' prop' : '') + '">' + tete(9, "Durée de la mission", "O", marque, acts);
     if (adapte && ST.ecart || prop) h += '<div class="l144-diff"><div><span class="cap">Modèle du cabinet</span>' + avant.replace(/<ins>.*?<\/ins>/g, "") + '</div><div><span class="cap">' + (prop ? "Adaptation de la version 1" : "Pour " + c.nom) + '</span>' + apres + '</div></div>';
     else h += '<p class="l144-tx">' + (adapte ? apres.replace(/<del>.*?<\/del>/g, "").replace(/<\/?ins>/g, "") : avant) + '</p>';
@@ -51201,13 +51380,13 @@
   }
   function cPredecesseur(mode) {
     var prop = mode === "prop";
-    return '<div class="l144-cl ' + (prop ? 'prop' : 'adaptee') + '">' + tete(18, "Reprise du dossier", "F", prop ? propPill("predecesseur") : pill("info", "Ajoutée pour ce client"), prop ? "" : act("rien", "Modifier") + act("rien", "Retirer")) +
+    return '<div class="l144-cl ' + (prop ? 'prop' : 'adaptee') + '">' + tete(18, "Reprise du dossier", "F", prop ? propPill("predecesseur") : pill("info", "Ajoutée pour ce client"), prop ? "" : act("rien", "Modifier") + act("q-retirer:predecesseur", "Retirer")) +
       '<p class="l144-tx">Votre dossier était tenu par ' + pa("le Cabinet Agbéko Conseil (exemple)") + '. Conformément aux règles de notre Ordre, nous l\'informons de notre intervention avant de commencer.</p>' +
       '<p class="l144-meta">Ajoutée par Awa Diallo le ' + (prop ? "14/01/2026" : "16/12/2026") + ' · motif : « Reprise d\'un dossier tenu par un confrère jusqu\'au 31/12/2026. »</p>' + (prop ? propActs("predecesseur") : "") + '</div>';
   }
   function cMandat() {
     var c = CLI.zio;
-    return '<div class="l144-cl adaptee">' + tete("17 bis", "Mandat pour le registre des donateurs", "F", pill("info", "Ajoutée pour ce client") + pill("mute", "Clients EBNL"), act("rien", "Modifier") + act("rien", "Retirer")) +
+    return '<div class="l144-cl adaptee">' + tete("17 bis", "Mandat pour le registre des donateurs", "F", pill("info", "Ajoutée pour ce client") + pill("mute", "Clients EBNL"), act("rien", "Modifier") + act("q-retirer:mandat", "Retirer")) +
       '<p class="l144-tx">Par une pièce distincte, référence ' + pa("MAND-2025-001") + ' du ' + pa("06/01/2025") + ', ' + c.sg + ', ' + c.fn + ', nous donne mandat de signer dans Prospera, pour le compte de l\'' + c.nom.replace(" (exemple)", "") + ', les écritures du registre des donateurs (Acte uniforme SYCEBNL, art. 17). Ce mandat se révoque ou se renouvelle par une nouvelle pièce.</p>' +
       '<p class="l144-meta"><b>Référence du mandat</b> : information obligatoire de cette clause. La référence et la date de la pièce entrent dans l\'empreinte de la lettre.</p>' +
       note("", "info", 'Le mandat reste une pièce à part : le révoquer ou le renouveler n\'impose pas d\'avenant.') + '</div>';
@@ -51248,6 +51427,7 @@
   }
   function propActs(k) {
     var p = ST.prop[k];
+    if (p === "non") return "";
     if (p) return '<div class="l144-acts">' + act("p-annule:" + k, "Changer d\'avis") + '</div>';
     return '<div class="l144-acts"><button class="btn btn-primary btn-sm" type="button" data-l144-a="p-oui:' + k + '">Reprendre cette adaptation</button>' + act("p-non:" + k, "Ne pas reprendre") + '</div>';
   }
@@ -51261,7 +51441,7 @@
   function rend() {
     if (!root) return;
     var c = cli(), v = ST.v, avenant = v === "avenant", ebnl = v === "ebnl";
-    var nAd = avenant ? 0 : (ebnl ? (ST.mandat ? 1 : 0) : 2);
+    var nAd = avenant ? 0 : (ebnl ? (ST.mandat ? 1 : 0) : 2 - (ST.efface.duree ? 1 : 0) - (ST.efface.predecesseur ? 1 : 0));
     var nProp = (ST.prop.duree === "oui" ? 1 : 0) + (ST.prop.predecesseur === "oui" ? 1 : 0);
     var h = '<div class="mis-card"><div class="l144-head"><div><h3>' + (avenant ? "Avenant n° 2 · " : "Composer la mission · ") + c.nom + '</h3>' +
       '<div class="sub">Modèle du cabinet (version 3, sur la base 2027.1) · ' + c.sg + ', ' + c.fn + ' · prestations : ' + c.fams + '</div></div>' +
@@ -51276,14 +51456,14 @@
         '<span style="color:var(--muted-fg);font-size:0.8rem">Une adaptation ne vaut que pour ' + c.nom + ' ; votre modèle ne change pas.</span></div>';
     }
     h += '<div class="l144-list">' + plie("1 → 8", "En-tête, lieu et date, destinataire, titre, ouverture, votre entité, notre mission, prestations");
-    h += cDuree(c, avenant ? "prop" : (ebnl ? "" : "adaptee"));
+    h += cDuree(c, avenant ? "prop" : (ebnl || ST.efface.duree ? "" : "adaptee"));
     h += v === "nature" ? cNatureEdit() : cNature();
     h += cTravaux();
     h += plie("12 → 15", "Exécution, modalités relationnelles, honoraires, secret professionnel");
     h += cVigilance(v === "motif");
     h += cAssurance();
     if (ebnl && ST.mandat) h += cMandat();
-    if (!ebnl) h += cPredecesseur(avenant ? "prop" : "");
+    if (!ebnl && (avenant || !ST.efface.predecesseur)) h += cPredecesseur(avenant ? "prop" : "");
     h += ajout();
     h += plie("19 → 20", "Acceptation, bon pour accord");
     h += cPied() + cAnnexes(c) + '</div>';
@@ -51292,6 +51472,10 @@
     root.innerHTML = h;
   }
 
+  /* Un texte écrit pour ce client ne se retrouve pas une fois effacé : on demande avant (fenêtre de FE-144). */
+  function demander(titre, texte, garder, faire, fait) {
+    window.__lot8mis.ouvrir({ k: "confirme", titre: titre, texte: texte, garder: garder, faire: faire, fait: function () { fait(); rend(); } });
+  }
   function surClic(ev) {
     var b = ev.target.closest("[data-l144-v],[data-l144-a]");
     if (!b || !root.contains(b) || b.disabled) return;
@@ -51304,7 +51488,9 @@
     else if (a === "menu") ST.menu = !ST.menu;
     else if (a === "mandat") { ST.mandat = true; ST.menu = false; }
     else if (a.indexOf("p-oui:") === 0) ST.prop[k] = "oui";
-    else if (a.indexOf("p-non:") === 0) ST.prop[k] = "non";
+    else if (a.indexOf("p-non:") === 0) { demander("Ne pas reprendre cette adaptation ?", "La proposition disparaîtra de cette lettre. Pour revenir en arrière, il faudra refaire l’adaptation à la main.", "Garder la proposition", "Ne pas la reprendre", function () { ST.prop[k] = "non"; }); return; }
+    else if (a === "q-modele") { demander("Revenir au modèle ?", "Le texte écrit pour " + cli().nom + " dans la clause « Durée de la mission » sera effacé. La clause reprendra le texte de votre modèle.", "Garder mon texte", "Revenir au modèle", function () { ST.efface.duree = true; }); return; }
+    else if (a.indexOf("q-retirer:") === 0) { demander("Retirer cette clause ?", "La clause « " + (k === "mandat" ? "Mandat pour le registre des donateurs" : "Reprise du dossier") + " », écrite pour " + cli().nom + ", sera effacée de la lettre. Pour la remettre, il faudra la réécrire.", "Garder la clause", "Retirer la clause", function () { if (k === "mandat") ST.mandat = false; else ST.efface[k] = true; }); return; }
     else if (a.indexOf("p-annule:") === 0) ST.prop[k] = null;
     else return;
     rend();
@@ -51319,7 +51505,7 @@
     if (court) ev.target.setAttribute("aria-invalid", "true"); else ev.target.removeAttribute("aria-invalid");
   }
   function etat(v, o) {
-    ST.v = v || ST.v; ST.menu = false; ST.motif = ""; ST.ecart = true;
+    ST.v = v || ST.v; ST.menu = false; ST.motif = ""; ST.ecart = true; ST.efface = {};
     ST.mandat = v === "ebnl" ? !(o && o.menu) : false;
     if (o && o.menu) ST.menu = true;
     if (v === "avenant") ST.prop = { duree: o && o.reprise ? "oui" : null, predecesseur: null };
