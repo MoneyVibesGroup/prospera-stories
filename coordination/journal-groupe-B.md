@@ -487,6 +487,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ C (2026-12-24, STORY-1318, arbitrages 33 et 34) : aligner la maquette du reporting mensuel.** — ouverte.
+  - Sous la prévision : « Prévision faite avec ce que vos clients doivent et ce que vous devez à vos fournisseurs. Elle ne compte ni les salaires, ni les cotisations, ni les impôts, ni les remboursements d'emprunt. » ; retirer « et aux organismes ».
+  - Les deux libellés des charges : « Intérêts et frais bancaires » (au lieu de « Intérêts de l'emprunt ») et la ligne « Les matières et fournitures ».
+  - Le premier titre : « À retenir ce mois-ci » au lieu de « Les trois choses à retenir ».
+- **Lot suivant (B) : story « prévision complète » du reporting** (salaires, cotisations, impôts, emprunts, sur des montants sûrs) — à écrire et à numéroter au plan du lot (arbitrage 33).
+
 - **→ auth-service (2026-12-24, STORY-1318) : combien de comptes clients actifs sur un dossier.** — ouverte ; B peut la coder avec 1318.
   - `GET /api/v1/organizations/me/acces-client/actifs?dossierId=` → `200 {"actifs": 2}` ; tout membre du cabinet (jeton client : 403) ; organisation du jeton ; « actif » = accès `INVITE` et compte `ACTIVE` (règle de `DestinatairesDuDossierService`) ; ni nom ni adresse ; dossier inconnu → `0`.
 
