@@ -1,6 +1,6 @@
 # STORY-1328 : la prévision d'encaissement et la provision — des règles avec provenance, sur la probabilité de 1301
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-24 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-24 **avant le code** (docs #1854) ; codée le 2026-12-24, PR non fusionnée (voir « Livraison »).
 
 **Épic :** EPIC-235 (`epics-distributeur-2026-11-13.md`). **Exigences :** FR-117 (probabilité, prévision d'encaissement, provision), FR-16 (provenance d'une règle), FR-118 (une promesse en cours compte), FR-129 (l'écriture de provision, **hors de cette story**), AD-16 (portée), AD-9. **Dépôt :** `prospera-recouvrement-service` (module `recouvrement`, sous-dossier `prevision/`, et `file-du-jour/`). **Dépend de :** STORY-1301 (la probabilité, l'échelle, la file), STORY-1303 (les promesses), STORY-1304 (le blocage ; sans lien de calcul), STORY-1327 (la zone du tiers sur le dossier). **Empilée sur `MNV-1327`** (recouvrement #8, sur #7, #6, #5, #4, #3 ; rien n'est fusionné). **Suivie de** 1336 (visite de recouvrement, base `MNV-1328`). **Backend seul, sans Docker, sans toucher à `prospera-paiement-service`** (consigne du 24/12).
 
@@ -58,3 +58,13 @@ Status: in-progress (poste 2) — fiche écrite le 2026-12-24 **avant le code**.
 ## Preuves attendues (poste 2, sans Docker)
 
 `eslint --max-warnings 0`, `tsc --noEmit`, build ; unitaires (règles pures, services sur dépôts en mémoire, HTTP avec les vraies gardes) ; **contrat du dépôt du barème et de la lecture des promesses des dossiers** joué sur la copie en mémoire **et sur un `mongod` local en jeu de répliques** (`test:int`, arrêté après) ; **mutations rouges** (frontières du barème, arrondi, plafond des promesses, jour de la promesse, portée, devises, source unique de la probabilité). **À prouver sur le poste 1** : `docker compose up` (câblage Nest réel des nouveaux services), un vrai broker pour le reste de la chaîne.
+
+## Livraison (poste 2, 2026-12-24)
+
+- **PR de code** (non fusionnée) : `prospera-recouvrement-service` **#9** (`MNV-1328`, base `MNV-1327`, tête `854d284`), empilée sur #8, #7, #6, #5, #4, #3. Docs : prospera-stories #1854 (fiche, contrat annoncé) et la PR de livraison.
+- **Prouvé sans pile** : eslint `--max-warnings 0`, `tsc`, build, unitaires **949/949** (102 neufs : barème, répartition de la valeur espérée, prévision, provision, services, HTTP avec les vraies gardes), e2e socle 15/15 et invariants de câblage avec une doublure locale du binding Kafka hors dépôt, `test:int` **87/87** sur MongoDB 7.0.14 en jeu de répliques lancé localement sans Docker (arrêté ensuite par son PID : contrat du dépôt du barème, lecture des promesses en cours, index unique), **mutations 25/25 tuées**.
+- **Écarts à la fiche** : aucun sur les décisions. La route de saisie répond avec le pourcentage **enregistré** (un rejeu de la même clé rend la première saisie). Les droits de lecture de la prévision et de la provision incluent `recouvrement:balance:consulter` (le DAF et le comptable lisent la balance âgée sans traiter de dossier).
+- **Constats** : aucun barème de provision par ancienneté n'existe au PRD, à la spine ni au référentiel (l'art. 102 du CGI ne déduit que les provisions « nettement précisées » : le barème est un outil de gestion). La file du jour **ne dit plus** « provision non servie » en bloc : la provision saisie y entre, et chaque ligne nomme encore l'ajustement quand il manque.
+- **Reste au poste 1** : `docker compose up` (câblage Nest réel de `PrevisionService`, `BaremeService`, `PrevisionController`) ; un vrai broker pour le reste de la chaîne ; **`finance-transactions`** lira `GET /recouvrement/provisions` quand il existera (demande au journal D).
+- **Pour 1336 (visite de recouvrement)** : base `MNV-1328` ; le dossier, ses promesses (`DepotDesPromesses`, `enCoursDesDossiers` neuf) et son journal sont inchangés ; le type de journal `PROVISION_SAISIE` est sans effet sur le statut.
+- **Ordre de fusion** : notification #108, recouvrement #3, #4, #5, #6, #7, #8, puis #9 (paiement #141 après #6).
