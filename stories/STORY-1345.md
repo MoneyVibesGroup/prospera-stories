@@ -1,8 +1,8 @@
 # STORY-1345 : le cockpit des sinistres par rôle et par portée
 
-Status: in-progress (poste 2). Fiche et contrat écrits le 2026-12-24, avant le premier commit de code.
+Status: code (poste 2). Fiche et contrat écrits le 2026-12-24, avant le premier commit de code (docs #1890) ; code rendu le 2026-12-24 : sinistres PR **#48** (`MNV-1345`, base `MNV-1326`), non fusionnée, à intégrer par le poste 1 après #47.
 
-**Complexité :** forte (dix-sept indicateurs, une seule source pour le nombre et pour sa liste, des droits différents par rôle)
+**Complexité :** forte (dix-neuf indicateurs, une seule source pour le nombre et pour sa liste, des droits différents par rôle)
 
 **Épic :** EPIC-216 (le pilotage et le contrôle interne). **Dépôt :** `prospera-sinistres-service` (dossier neuf `pilotage/`). Aucune modification du paiement, de Docker, de la table des transitions ni de `dossiers/`.
 **Lot :** lot 9 du poste 2, n° 1 (1345 → 1350), PR empilée sur `MNV-1326`. **Dépend de :** 998 (files), 999 (silence), 989 (échéances), 1002 (registre des gestionnaires), 1003 et 1291 (délégation), 1004 (portée), 1324 (journal).
@@ -80,3 +80,25 @@ Trois routes `GET`, sous `/api/v1/sinistres/pilotage`, en lecture seule, `Cache-
 ## Reste (hors 1345)
 
 Affichage (`dashboard-service`, `prospera-app`) ; état hebdomadaire des déclarations avec visa (FR-206) et des recours ; vue finance et exploitation (FR-229) ; le brief (FR-208) ; honoraires à viser et experts surchargés (module `expertises`) ; alertes poussées (`notification`).
+
+## Livraison (poste 2)
+
+**2026-12-24** : `prospera-sinistres-service` **#48** (`MNV-1345`, tête `ece7d1d`, base `MNV-1326`, non fusionnée, empilée sur #47) :
+
+- `pilotage/` (neuf) : `indicateurs.ts` (pur : éléments, résumé, filtres), `vues.ts`, `parametres.ts` et `pilotage-2026.1.json` (empreinte testée), `pilotage.service.ts`, `pilotage.controller.ts`.
+- `files/` : `REGLE` dans les files de silence (D-1345-4) ; cumul anti-fractionnement dans les gestes de « à valider » (D-1345-5).
+- `journal/` : écrans `PILOTAGE`, `PILOTAGE_EXPORT`. Manifeste : trois lectures neuves, source `75b0c376`, copie à l'octet.
+- **Prouvé sans Docker** : suite complète avec un `mongod` 7.0.14 local en jeu de répliques (hors dépôt, arrêté ensuite) : 2142 tests verts, 5 rouges, 1 ignoré, 106 suites vertes sur 109. Les suites `app.module.invariant` et `app-cablage.invariant` (prébuild Kafka absent sous win32) sont les 2 rouges ; avec une doublure **hors dépôt** elles passent. E2e avec la même doublure : 53/53. Cockpit identique sur MongoDB réel et en mémoire (`pilotage.mongo.spec`). `nest build`, `tsc`, eslint et prettier (tout le dépôt) propres. **34 règles mutées, 34 rouges** (trois survivaient à la première passe : leurs tests sont ajoutés).
+
+**Limites nommées**
+
+- Chaque lecture charge tous les dossiers de la portée (jusqu'à 50 000) : aucune mesure de volume faite ici.
+- Le compte des dossiers « sans action » suit les files de silence : l'exception de FR-144 (tiers attendu avec relance faite) n'est appliquée ni ici ni là.
+- L'alerte « sans action » au gestionnaire puis au `RESP` (FR-206) n'est pas poussée : la liste la montre.
+- La date de dernière lecture du LC n'est pas affichée : aucun des dix-neuf indicateurs n'en dépend.
+
+**Reste à prouver sur le poste 1**
+
+- `docker compose up` du service (câblage Nest : `PilotageController`, `PilotageService`) ; suites de câblage et Kafka sans doublure.
+- Le cockpit sur la pile avec des dossiers créés par les vraies commandes ; mesure du temps de réponse à volume.
+- Rebase de la pile #34 → #39, #43 → #47, puis #48 (l'empreinte du manifeste change).
