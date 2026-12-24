@@ -63,6 +63,39 @@ Réponse `200 { "resultat": "CONFIRMEE" | "DIFFERENTE" | "INCONNUE" }`.
 - `INCONNUE` : aucune ancienne adresse à comparer (aucun changement récent, ou compte semé au démarrage, qui n'a pas d'événement).
 - La réponse ne donne jamais l'adresse. Son corps ne va dans aucun journal. `404` : compte inconnu ; `403` sur son propre compte.
 
+**Chaque essai laisse une ligne dans `admin_audit_logs`**, écrite avant la réponse :
+
+| Champ | Valeur |
+|---|---|
+| `actorId` | l'opérateur |
+| `targetUserId` | le compte interrogé |
+| `at` | l'heure de l'essai |
+| `action` | `MEMBER_OLD_EMAIL_CHECKED` (valeur neuve) |
+| `resultat` (champ neuf) | `CONFIRMEE`, `DIFFERENTE`, `INCONNUE`, ou `REFUSEE` quand la limite est atteinte |
+| `organizationId` | l'organisation que la connexion du compte retient ; **absent** pour un compte sans appartenance active (un opérateur) |
+
+- **Jamais l'adresse essayée ni l'adresse gardée**, ni leur empreinte, ni dans la ligne ni dans un journal technique.
+- **Limite : 5 essais par heure pour un même opérateur sur un même compte.** L'heure part du premier essai ; un essai refusé ne la prolonge pas.
+  Au-delà, `429` avec l'en-tête `Retry-After` (secondes restantes) et ce corps :
+
+```json
+{
+  "statusCode": 429,
+  "error": "Too Many Requests",
+  "message": "Trop de vérifications pour ce compte. Réessayez plus tard.",
+  "code": "TROP_DE_VERIFICATIONS",
+  "debloqueLe": "2026-12-24T10:12:00.000Z"
+}
+```
+
+- Un essai refusé est tracé (`REFUSEE`) et ne compare rien : la réponse ne dit pas si l'adresse était la bonne.
+- **Pas de trace, pas de réponse** : si la ligne ne peut pas s'écrire, ou si la limite ne peut pas se vérifier, `503 VERIFICATION_INDISPONIBLE`,
+  sans `resultat`. Cela vaut aussi pour un essai refusé.
+- Un corps mal formé (`400`), un compte inconnu ou le sien (`404`, `403`) ne compare rien : ni compté, ni tracé. La garde de 10 appels par
+  minute reste devant ; son `429` à elle n'a pas de `code` et n'est pas tracé.
+- **Qui lit ces lignes** : `GET /admin/organizations/{id}/audit` les rend aux rôles `PLATFORM_ADMIN` et `PLATFORM_SUPPORT` seuls, jamais au
+  compte interrogé. Pour les autres, elles sont absentes, du `total` aussi : `CONFIRMEE` leur apprendrait le changement (AC-7).
+
 ### 3.3 E-mail aux opérateurs à l'échec définitif
 
 À 72 heures, chaque `PLATFORM_ADMIN` actif reçoit le modèle neuf `alerte-changement-email-echec` (D, e-mail, fr et en, sans
@@ -105,6 +138,16 @@ phrase anglaise est prête, la même valeur de `langue` choisit le modèle et le
 11. **AC-11** — L'e-mail aux opérateurs dit le motif en clair. Essai : chaque code du type a sa phrase en fr et en en, un code neuf sans phrase ne
     compile pas, et la variable envoyée ne contient aucun code (ni majuscules soulignées, ni nom de service) ni point final, en fr comme en en.
     `membre` ne contient jamais d'adresse, même pour un compte sans nom.
+12. **AC-12** — Chaque vérification laisse une ligne et une seule : opérateur, compte, heure, `resultat` égal à la réponse. Essais : les trois
+    réponses, et un compte sans organisation.
+13. **AC-13** — **Aucune adresse dans la trace ni au journal.** Essai de bout en bout, avec une adresse gardée et une adresse essayée reconnaissables,
+    pour les trois réponses, le 429, le 400 et les deux 503 : ni l'une ni l'autre, ni leur empreinte SHA-256, en minuscules comme dans la casse
+    saisie, dans le document brut de `admin_audit_logs` ni dans toute la sortie du journal. L'essai est rouge si l'adresse est ajoutée à la ligne ou à un message.
+14. **AC-14** — Le 6e essai de l'heure rend `429 TROP_DE_VERIFICATIONS`, `Retry-After` entre 1 et 3600 et `debloqueLe`, laisse une ligne `REFUSEE`
+    et ne lit pas l'ancienne adresse. Essais : une bonne adresse au 6e essai n'est pas confirmée ; un autre opérateur, ou un autre compte, n'est pas
+    bloqué ; six appels en même temps donnent cinq réponses et un refus ; après une heure, la vérification reprend.
+15. **AC-15** — Écriture de la trace en échec, ou Redis muet : `503 VERIFICATION_INDISPONIBLE`, aucun `resultat` dans le corps. Essai aussi au 6e appel.
+16. **AC-16** — Un auditeur, un marketeur et le compte interrogé ne trouvent pas ces lignes dans le journal de l'organisation, et leur `total` ne les compte pas.
 
 ## 5. Décisions
 
@@ -127,6 +170,17 @@ phrase anglaise est prête, la même valeur de `langue` choisit le modèle et le
   remises vit dans Mongo, l'alerte se reprend depuis `alertes_compte`, et le `warn` garde le nom, l'identifiant et la cause.
 - **D-1321-9 — les 72 heures et les 30 jours se règlent par configuration**, avec ces valeurs par défaut : si le juriste demande autre chose, on
   change un réglage, pas le code.
+- **D-1321-10 — la trace entre dans `admin_audit_logs` tel qu'il est, à deux ajouts près** : `resultat`, et `organizationId` facultatif, car un
+  opérateur n'a pas toujours d'organisation. Le type d'écriture ne permet cette absence qu'à `MEMBER_OLD_EMAIL_CHECKED` ; les autres actes l'exigent
+  toujours. `AdminAuditService.record` demande une session : la ligne est écrite dans une transaction, et la réponse part après son `commit`.
+  Les lignes sans organisation ne se lisent aujourd'hui qu'en base : aucune route ne rend le journal par compte.
+- **D-1321-11 — la limite reprend le compteur Redis des renvois d'invitation** (`incr`, puis `expire` au premier essai), clé
+  `ancienne-adresse:verification:{opérateur}:{compte}`, identifiants seuls. `@Throttle` ne peut pas la porter : il compte par IP, et toute la
+  console passe par la même. **Trois écarts avec l'existant** : `Retry-After` et `debloqueLe` se lisent dans la durée restante de la clé (aucun quota
+  Redis d'auth ne les donne aujourd'hui) ; une clé restée sans échéance la reçoit à l'essai suivant, sinon le blocage serait sans fin ; Redis muet
+  **refuse** au lieu de laisser passer, parce que cette limite protège une donnée. `debloqueLe` est déjà relayé par le filtre d'erreurs.
+- **D-1321-12 — `req.body.adresse` s'ajoute à la liste `redact` du journal**, à côté de `password`, `token` et `code` : le corps n'y va pas
+  aujourd'hui, la règle tient si cela change.
 - **D-1321-7 — pas de SMS de secours** : décision après un mois d'échecs comptés (**[U]**, dépense).
 
 ## 6. Au déploiement
@@ -134,6 +188,10 @@ phrase anglaise est prête, la même valeur de `langue` choisit le modèle et le
 Ordre : le modèle de D, puis auth, puis la console. Sans le modèle, l'e-mail aux opérateurs échoue et se réessaie ; la fiche dit déjà l'échec.
 Le premier passage du relais nettoie les anciennes adresses déjà présentes dans la boîte d'envoi. Le stock de travaux en échec
 s'efface au démarrage (AC-10), sans geste à la main.
+
+**Console (D)** : le BFF `admin-panel` remplace aujourd'hui tout `429` d'auth par un message générique, sans `code` ni `Retry-After`
+(`rethrowUpstreamError`). Pour cette route, il doit relayer `code`, `debloqueLe` et `Retry-After`, et le `503 VERIFICATION_INDISPONIBLE`. L'écran du journal reçoit une
+action neuve, `MEMBER_OLD_EMAIL_CHECKED`, et son `resultat`.
 
 ## 7. Points ouverts
 
