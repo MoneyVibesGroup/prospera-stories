@@ -262,7 +262,7 @@ Demande de B, tranchée par délégation du PO (sous-agent Fable).
 - **D-1281-31 — Une baisse ne suspend que des mandats que la personne a vus** (demandé par FE-192, 24/12). `PUT autorites/{userId}`
   reçoit `mandatsConfirmes`, les `id` de `mandatsASuspendre` lus par l'effet (2000 au plus ; absent : aucun). Si le plafond
   suspendrait un mandat qui n'y est pas (délivré entre l'aperçu et le geste, par exemple), `409 TRANSITION_REFUSEE` et rien n'est
-  écrit : l'écran relit l'effet et redemande. Un identifiant en trop est ignoré. Codé dans `MNV-1282-sur-1281` (a82ed18), les deux
+  écrit : l'écran relit l'effet et redemande. Un identifiant en trop est ignoré. Codé dans `MNV-1282-sur-1281` (6deb417), les deux
   stories réunies ; tests ciblés joués au harnais léger, lot complet en file.
 
 ## Questions au PO (avec leur défaut)
