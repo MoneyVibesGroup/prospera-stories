@@ -68,7 +68,7 @@
 
 export const MANIFESTE_RECOUVREMENT = {
   code: 'recouvrement',
-  version: '1.0.1',
+  version: '1.0.2',
 
   // C1 : aucune dépendance dure vers un module d'une seule verticale (annexe A.17 point 8 du PRD distributeur).
   depends: [
@@ -164,6 +164,7 @@ export const MANIFESTE_RECOUVREMENT = {
     'notification.envoi.lu',
     'notification.envoi.echoue', // l'échec d'un canal : le repli SMS part, ou l'échec final est écrit au dossier
     'pdv.plafond.changed@1', // blocage au-dessus du plafond (distributeur)
+    'pdv.point-de-vente.changed@1', // [STORY-1327] la zone du tiers (nœud du réseau) : le dossier entre dans la portée ; charge attendue { pointDeVenteId, noeudId, revision }, à figer par pdv
     // Microfinance (A.10, noms corrigés par le catalogue d'AD-9) :
     'credit.dossier.changed@1', // prêt EN_GESTION, clôture, nouveau cycle (FR-225)
     'coeur-sfd.pret.changed@1',
