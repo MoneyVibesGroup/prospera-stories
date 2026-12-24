@@ -10,6 +10,7 @@
   `crca/`, `fraude/`), branches `MNV-1345` → `MNV-1350` empilées sur `MNV-1326`. La table des transitions n'est pas
   modifiée ; seule 1350 écrit au dossier (`signauxBloquants`, constats de la revue) : collision possible avec
   1296, 1297, 1311 et 1298 sur `dossiers/`, à résoudre au rebase. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1346 — **code** : sinistres PR #49 (`MNV-1346`, tête `4876a66`, base `MNV-1345`), non fusionnée, à intégrer par le poste 1 (après #48). Le plan de contrôle interne : quatorze tests sur les données (cinq « non disponibles » tant que les règlements n'y sont pas), constats jamais supprimés, files de `AUD`, échantillon tiré au sort, revue mensuelle visée, export de la piste d'audit. Fiche : `stories/STORY-1346.md`.
 - 🖥 STORY-1345 — **code** : sinistres PR #48 (`MNV-1345`, tête `ece7d1d`, base `MNV-1326`), non fusionnée, à intégrer par le poste 1 (après #47). Le cockpit des sinistres par rôle et par portée : dix-neuf indicateurs recalculés à la lecture, chaque nombre menant à sa liste, export ; ce qui dépend du paiement est « non disponible » ; corrigé : `REGLE` dans les files de silence, cumul dans les gestes de « à valider ». **Reste à prouver sur le poste 1** : `docker compose up`, suites de câblage et Kafka, mesure à volume, rebase de la pile. Fiche : `stories/STORY-1345.md`.
 - 🖥 **Poste 2, lot 7 groupe 1 suite (24/12) — STORY-1337 → 1340 réservées** (EPIC-215 : réassurance par traité et
   millésime, coassurance, état PSAP, export comptable des provisions et cessions), sans Docker, sans paiement.
@@ -571,6 +572,7 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ B (24/12, STORY-1346) : `paiement` publie les faits d'un règlement sortant** (qui l'a émis, qui l'a validé, moyen, coordonnées du bénéficiaire et date de leur dernier changement, date et échéance). Cinq tests du plan de contrôle (`SEP-02`, concentration d'émission, coordonnées modifiées, doublon, veille avant règlement) rendent « non disponible » tant que ces faits manquent. — ouverte
 - **→ B (24/12, STORY-1345) : `ged` dit la date de réception d'une pièce avant son contrôle et la file des pièces à rattacher** (FR-213 : délai réception → contrôle, pièces à rattacher ; « non disponible » au cockpit). Le cockpit est prêt à être affiché par `dashboard` et `prospera-app` : trois routes au contrat de la fiche `stories/STORY-1345.md`. — ouverte
 - **→ C (24/12, poste 2, lot 9) : ce que le pilotage et la fraude attendent de la chaîne paiement** — (1) STORY-1350 :
   quand un dossier devient `BLOQUE` ou `FRAUDE_SUSPECTEE` alors qu'un ordre existe, publier
