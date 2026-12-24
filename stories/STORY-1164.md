@@ -231,9 +231,10 @@ Topic `notification.reporting.remise`, par l'outbox, dans la transaction qui con
 
 | Champ | Forme |
 |---|---|
-| `eventId` | chaîne non vide, **pas un UUID** : `reporting-remise:<envoiId>`. Livraison au moins une fois : c'est lui qui dédoublonne |
+| `eventId` | chaîne non vide, **pas un UUID** : `reporting-remise:<envoiId>:<rang>`, fixé quand le fait est écrit dans l'outbox ; une republication garde le même. Livraison au moins une fois : c'est lui qui dédoublonne |
+| `rang` | entier ≥ 1 : 1 pour le premier état final de l'envoi, 2 pour le suivant, sans trou |
 | `schemaVersion` | `1` |
-| `occurredAt` | ISO 8601 UTC, l'instant du dernier résultat |
+| `occurredAt` | ISO 8601 UTC, l'instant du dernier résultat ; **pour l'affichage seulement** |
 | `organisationId`, `dossierId`, `envoiId` | recopiés tels quels du fait reçu (`envoiId` = l'envoi de comptabilité) |
 | `etat` | voir le tableau |
 | `destinataires`, `confies`, `echecs` | entiers ≥ 0 ; `confies + echecs = destinataires`, toujours |
@@ -252,15 +253,19 @@ champ qu'il ne connaît pas. Ni nom, ni adresse, ni identifiant de personne.
 | `TROP_TARD` | 0 | 0 | 0 | fait lu plus de 30 jours après l'envoi ; les comptes ne sont pas lus |
 
 - Les nombres comptent des **e-mails**, un par dirigeant. La cloche n'y entre pas.
-- **Un seul fait par envoi**, quand chaque e-mail a son résultat définitif, essais compris. Un fait ultérieur, s'il en
-  fallait un, porterait un état complet, un autre `eventId` et un `occurredAt` plus récent.
+- **Un seul fait par envoi en temps normal** (`rang` 1), quand chaque e-mail a son résultat définitif, essais compris. Un
+  second fait (`rang` 2) n'est publié que si l'état final change : un e-mail compté en échec, puis accepté. Il porte un
+  état complet.
+- **Entre deux faits d'un même envoi, le lecteur garde le plus grand `rang`**, quel que soit l'ordre d'arrivée. `occurredAt`
+  ne départage rien.
 - **Aucun fait**, donc « Remise inconnue » : envoi d'avant la mise en service, consommateur non réglé, ou remise en cours.
 - `confies` veut dire accepté par le serveur de messagerie : **ni remis, ni lu**.
 
 ```json
 {
-  "eventId": "reporting-remise:6720aa0e9b1d4a0012340077",
+  "eventId": "reporting-remise:6720aa0e9b1d4a0012340077:1",
   "schemaVersion": 1,
+  "rang": 1,
   "occurredAt": "2026-11-06T08:31:12.480Z",
   "orgId": "665f1c2e9b1d4a0012340000",
   "organisationId": "665f1c2e9b1d4a0012340000",
