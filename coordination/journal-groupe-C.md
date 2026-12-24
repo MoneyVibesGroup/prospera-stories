@@ -4,6 +4,11 @@
 
 ## État
 
+- 🖥 **Poste 2, lot 7 groupe 1 suite (24/12) — STORY-1337 → 1340 réservées** (EPIC-215 : réassurance par traité et
+  millésime, coassurance, état PSAP, export comptable des provisions et cessions), sans Docker, sans paiement.
+  `prospera-assurance-service` (module `assurance`, hors de la comptabilité CIMA éteinte), branches `MNV-1337` →
+  `MNV-1340` empilées sur `dev`. Le triangle de liquidation, le boni/mali et les données CRCA (FR-189 fin, FR-192)
+  attendent les montants payés de `paiement` : non pris. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 **Poste 2, lot 7 (24/12) — STORY-1322 → 1326 réservées** (EPIC-213 : la recherche unique, ses filtres et sa
   mesure de volume, le journal des consultations, la fiche « répondre pendant l'appel », les réclamations), sans Docker,
   sans paiement. `prospera-sinistres-service`, dossiers neufs du module `sinistres` (`recherche/`, `consultations/`,
