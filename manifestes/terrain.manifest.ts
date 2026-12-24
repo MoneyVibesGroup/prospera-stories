@@ -1,3 +1,4 @@
+// Amendé le 2026-12-24 (STORY-1329, poste 2) : `consomme` gagne `paiement.creance.changed@1` (l'échéance due la plus ancienne d'un point de vente oriente le motif « relance d'impayé » du plan de journée) ; `reseau.commercial.changed@1` n'est plus une proposition (`reseau` le publie : STORY-1034, 1050).
 // Amendé le 2026-11-14 : faits de l'IA commune (spine de l'IA commune, AD-14, AD-39, AD-47) : clause `ia` en `capacites` (`secteur/code@majeure`), fait `<module>.realite.constatee@1`, consommation de `ia.proposition.statut.change@1` et `ia.capacite.changed@1`.
 // Manifeste M12 — Commercial terrain & application mobile (Terrain & Tournées ; Agents terrain) (format du
 // contrat de module, clause C1, amendée le 2026-11-10, le 2026-11-11 et le 2026-11-12).
@@ -155,9 +156,10 @@ export const MANIFESTE_TERRAIN = {
     'microfinance.client.changed@1', // [proposition, A.9 C4 « clients, prospects, groupes » ; nom du catalogue d'AD-9] clients visités (IMF)
     'risque-par.par.calcule@1', // [proposition, A.9 C4 « PAR de zone » (FR-208) ; nom du catalogue d'AD-9, affichage seul]
     // ⚠️ Le PRD microfinance (A.9 C5) fait consommer `reseau.affectation.changed@1`, que le manifeste `reseau`
-    // ne publie pas (il publie `reseau.commercial.changed@1` et `reseau.portee.changed@1`). À trancher avec
-    // l'amendement `reseau` de la microfinance (2026-11-13) [À CONFIRMER] :
-    'reseau.commercial.changed@1', // [proposition, à la place de `reseau.affectation.changed@1`] agent ↔ zone
+    // ne publie pas (il publie `reseau.commercial.changed@1` et `reseau.portee.changed@1`). Tranché : `terrain`
+    // lit `reseau.commercial.changed@1` (STORY-1329) :
+    'reseau.commercial.changed@1', // agent ↔ compte (`userId`) ↔ zone (affectation `MEMBRE` en vigueur), état absolu daté (`occurredAt`)
+    'paiement.creance.changed@1', // [STORY-1329] échéance due la plus ancienne d'un point de vente (source FACTURE seule) : le motif « relance d'impayé » du plan ; lu, jamais recalculé (AD-6)
     'ia.proposition.statut.change@1', // [AD-5, AD-41 de la spine IA] statut écrit par `ia` (expiration comprise), pour l'affichage
     'ia.capacite.changed@1', // [AD-32 de la spine IA] état absolu d'une capacité : coupée, dégradée, en service
   ],
