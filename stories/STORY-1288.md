@@ -98,7 +98,8 @@ mesure de bascule de Q-D-59 (Tesseract ou PaddleOCR) sur des corrections réelle
 - **Boucle locale (STORY-1274)** : `GET /api/v1/lectures/corrections?depuis=<curseur>&limite=<≤ 500>`, jeton de
   service (agent de l'instance, `prospera-ia-service`), curseur stable, valeurs comprises (elles restent dans le
   cabinet). Chaque ligne est une paire prédiction / réalité (AD-13) sous une clé stable (`lectureId`, `champ`) ; une
-  ligne `NON_RETENU` porte `etiquette: false` (jamais une étiquette négative).
+  ligne `NON_RETENU` porte `etiquette: false` (jamais une étiquette négative). Réponse : `{ corrections: [...],
+  effacements: [{ lectureId, effaceeLe }], suivant: "<curseur>" | null }` (D-1288-12).
 - **Boucle locale sans consentement** (Q-D-66, tranché par Fable (PO délégué), 17/12), à trois conditions : une
   mention dans le contrat du cabinet et dans la notice d'information ; des données bornées à l'organisation (AC-8) ;
   l'effacement avec la pièce (AC-7). Ces mentions sont à écrire avant la mise en service.
@@ -183,7 +184,9 @@ boucle locale relie les deux par le `pieceId` (la ligne du brouillard issue d'un
   - la purge à échéance ne vise que les champs `personnel` (`dirigeant`, `adresse`) : `valeurLue`, `brut` et
     `valeurRetenue` effacés après une durée qui est un **paramètre d'instance** (`CORRECTIONS_PERSONNEL_DUREE_MOIS`,
     12 par défaut) ; statut, écart, moteur, type et champ restent pour la mesure ; tâche de purge quotidienne testée ;
-  - la suppression d'une pièce efface ses lectures et corrections ;
+  - la suppression d'une pièce efface ses lectures et corrections, et l'annonce à la boucle locale (D-1288-12) : après
+    la destruction exécutée, la page suivante rend chaque `lectureId` effacé, et plus aucune de ses corrections, même
+    en relisant depuis le début ;
   - **droit à l'effacement par tiers** : `POST /api/v1/lectures/effacements-tiers` (administrateur du cabinet ;
     `{ nif }` ou `{ nom }` normalisé) efface les valeurs des champs `personnel` et `selon-tiers` de toutes les lectures
     du cabinet où ce tiers est lu ou retenu ; statut et écart restent ; l'effacement est tracé (qui, quand, combien),
@@ -216,6 +219,16 @@ boucle locale relie les deux par le `pieceId` (la ligne du brouillard issue d'un
   raisonnable (un index, une route, un test) ; aucune story de suite.
 - **D-1288-11 — La personne morale avérée** se lit sur `formeJuridiqueTiers` envoyé par le service qui valide (ou sur
   `formeJuridique` retenue des Statuts) ; sans forme connue, le tiers est présumé personne physique.
+- **D-1288-12 — L'effacement d'une pièce s'annonce par la même route** (24/12, demande de B, STORY-1274). `ged.destruction.changed@1`
+  ne suffit pas : il porte le nombre de pièces, pas leurs identifiants, et `prospera-ia-service` ne connaît que `lectureId`.
+  - À l'exécution de la destruction, dans la transaction qui marque les pièces, chaque lecture d'une pièce détruite devient une
+    ligne `{ organisationId, lectureId, effaceeLe }`, sans pièce, sans champ et sans valeur ; elle prend un rang neuf au curseur.
+  - Un seul curseur pour les corrections et les effacements : un effacement ne passe jamais avant une correction de la même
+    lecture. Une correction enregistrée après l'effacement est refusée.
+  - `prospera-ia-service` supprime toutes ses lignes `(organisationId, lectureId, *)`, puis seulement garde le curseur : un rejeu ne
+    change rien. Il applique `effacements` **après** `corrections` d'une même page.
+  - **Ne pas remplir `IA_CORRECTIONS_URL`, `IA_JETONS_URL` et `IA_JETON_SERVICE`** avant que les deux côtés soient en place.
+  - L'effacement par tiers (D-1288-10) n'est pas annoncé : il n'efface que des valeurs, et ia n'en garde aucune.
 
 ## Questions au PO — tranchées par Fable (PO délégué), 17/12
 
