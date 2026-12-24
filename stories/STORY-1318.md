@@ -69,7 +69,8 @@ Le total des lignes égale `charges.total`. Le résultat n'égale pas « marge �
 `serieChiffreAffaires[]` : une entrée par mois de l'exercice, dans l'ordre : `{periode, montant, periodeN1, montantN1}`.
 `montant` suit la règle de `chiffres.mois.chiffreAffaires` ; `null` après le mois demandé. `montantN1` : le même mois de
 l'exercice précédent **s'il est tenu ici et clos** (règle de `leMemeMoisDeN1`, D-1164-4) ; sinon `null`. Un mois clos sans
-vente vaut `0` ; `null` veut dire « pas de chiffre », jamais zéro.
+vente vaut `0` ; `null` veut dire « pas de chiffre », jamais zéro. Un mois dont `montantN1` est `null` laisse un trou dans la
+courbe de l'an dernier ; il n'est ni tracé à zéro, ni relié à ses voisins.
 
 ### 3.3 Trésorerie par nature
 
@@ -112,7 +113,7 @@ celui de `echeancier` dans ce tableau.
   cotisations non suivies), `INCONNU` (on ne peut pas le savoir), `INDISPONIBLE` (source muette ou refus).
 - `complet` : vrai seulement si `fiscal` et `social` sont `DISPONIBLE` et qu'aucun plafond n'a été atteint.
 - `statut` (conservé) : `INDISPONIBLE` si les deux le sont, `DISPONIBLE` sinon.
-- `echeances[]` : `{taxe, libelle, etat, periode, date, statut, deposee, payee}` (`etat` = le libellé, gardé ; `statut` =
+- `echeances[]` : `{taxe, libelle, etat, periode, date, statut, deposee, payee, aRappeler, mention}` (`etat` = le libellé, gardé ; `statut` =
   l'état de la déclaration chez fiscal-service, `A_PREPARER` … `CLOTUREE`, et non plus la constante `CALCULEE` ; `periode` =
   `{debut, fin}`, ou `null` pour un acompte) ;
   `sansDate[]` : les mêmes sans `date`, « date à confirmer ».
@@ -121,13 +122,27 @@ celui de `echeancier` dans ce tableau.
 
 | Cas | Phrase (après les lignes connues, s'il y en a) |
 |---|---|
-| `complet` et aucune ligne à payer | « Rien de particulier à payer en {mois} pour ce dossier. » |
+| `complet` et aucune ligne `aRappeler` | « Rien de particulier à payer en {mois} pour ce dossier. » |
 | `fiscal` `NON_ETABLI` | « Calendrier fiscal non établi : échéances fiscales non disponibles. » |
 | `social` `NON_ETABLI` | « Cotisations non suivies ici : voyez-les avec votre cabinet. » |
-| `INCONNU`, `INDISPONIBLE`, ou `complet: false` sans autre phrase | « Échéances non disponibles : voyez-les avec votre cabinet. » |
+| `INCONNU`, `INDISPONIBLE`, ou `complet: false` sans autre phrase ; **aucune ligne écrite** | « Échéances non disponibles : voyez-les avec votre cabinet. » |
+| Le même cas, **après au moins une ligne écrite** | « D'autres échéances sont possibles : voyez-les avec votre cabinet. » |
 
-Une ligne `payee`, ou déposée sans rien à payer, n'est pas rappelée. Une ligne déposée non payée reste, « déclarée, à
-payer ».
+**`aRappeler` et `mention`**, servis sur chaque ligne d'`echeances[]` et de `sansDate[]`. L'écran et le PDF ne listent que
+les lignes `aRappeler`, et écrivent « {libelle} ({période}) : au plus tard le {date} ({mention}) », ou « : date à confirmer
+({mention}) » ; `mention: null` : pas de parenthèse. Ils viennent de `reglement` (fiscal-service, STORY-1319) ; sans lui, rien
+n'est affirmé sur le paiement.
+
+| `reglement.etat` | `aRappeler` | `mention` |
+|---|---|---|
+| `NON_DEPOSEE` | `true` | `null` |
+| `REGLEMENT_PARTIEL` | `true` | « déclarée ; reste {montant} FCFA à payer » (« 150 000 ») ; `reste` absent : « déclarée ; reste un montant à payer » |
+| `DEPOSEE_SANS_REGLEMENT` | `true` | « déclarée ; aucun règlement enregistré » |
+| `RESTE_A_RELIRE` | `true` | « déclarée ; règlement à vérifier » |
+| `SANS_MONTANT` | `true` | « déclarée » |
+| `RIEN_A_REGLER`, `REGLEE_A_CONFIRMER`, `PAYEE`, ou `payee: true` | `false` | `null` |
+| absent ou inconnu, `deposee: true` | `true` | « déclarée ; à payer s'il reste un montant dû » |
+| absent ou inconnu, `deposee: false` | `true` | `null` |
 
 **La source** : le code lit la lecture unique de C, `GET {fiscal}/dossiers/{id}/obligations/echeances?echeanceDu=&echeanceAu=`
 (STORY-1319, fiscal-service #116), et elle seule. Tant qu'elle n'est pas déployée, fiscal-service répond 404 :
@@ -196,14 +211,16 @@ Aucune voie existante ne convient : `interne/acces-client/destinataires` est ré
 
 ## 8. Les mots du PDF (liste unique)
 
-En-tête : « Reporting de {mois} {année} » · entreprise · « Préparé par {cabinet} » · « Du … au …, en {devise} ».
+En-tête : « Reporting de {mois} {année} » · entreprise · « Préparé par {cabinet} » · « Du … au …, en {devise} »
+(`XOF` s'écrit « FCFA », tout autre code tel quel ; de même dans les phrases de `messages[]`, « 830 000 FCFA » ; le champ
+`devise` du JSON garde `XOF`).
 Titres et lignes, ceux de la maquette validée, dans cet ordre :
 
 | Titre | Lignes et colonnes |
 |---|---|
 | À retenir ce mois-ci | `messages[]` (une à trois phrases) |
 | Vos chiffres de {mois} | « Ce que vous avez vendu », « Ce qu'il reste après les achats », « Vos charges », « Le résultat » ; colonnes : {mois}, {mois d'avant} (omise au premier mois), {mois} {N-1}, « Depuis janvier », « Depuis janvier {N-1} » (« Depuis le début de l'exercice » si l'exercice ne commence pas en janvier) |
-| Où part l'argent | les libellés du § 3.1, « Total » |
+| Où part l'argent | les libellés du § 3.1, « Total » ; sans aucune ligne : « Aucune charge enregistrée en {mois}. », le mois sans l'année, ni ligne ni « Total » |
 | L'argent dont vous disposez | « En tout », « À la banque », « Dans la caisse », « Sur le mobile money », « Autres » ; « Dans 30 jours » (« si les clients paient ce qui est échu »), « Dans 60 jours », « Dans 30 jours, sans les clients en retard » ; Sous les lignes, la même à l'écran et dans le PDF : « Prévision faite avec ce que vos clients doivent et ce que vous devez à vos fournisseurs. Elle ne compte ni les salaires, ni les cotisations, ni les impôts, ni les remboursements d'emprunt. » |
 | Ce que les clients vous doivent, ce que vous devez | « Les clients vous doivent », « Vous devez aux fournisseurs » ; « Au total », « Déjà dû », « Dans 30 jours », « Plus tard » ; « En moyenne, vos clients vous paient en {n} jours et vous payez vos fournisseurs en {n} jours. » (la moitié sans valeur est omise) |
 | Ce qui vous attend en {mois} | § 4 |
@@ -299,7 +316,7 @@ gardent leurs identifiants internes (arbitrage 35).
   "obligations": {
     "statut": "DISPONIBLE", "mois": "2026-11", "raison": null, "complet": false,
     "fiscal": {"etat": "DISPONIBLE"}, "social": {"etat": "NON_ETABLI"},
-    "echeances": [{"taxe": "TVA", "libelle": "TVA d'octobre 2026", "etat": "TVA", "periode": {"debut": "2026-10-01", "fin": "2026-10-31"}, "date": "2026-11-16", "statut": "A_PREPARER", "deposee": false, "payee": false}],
+    "echeances": [{"taxe": "TVA", "libelle": "TVA d'octobre 2026", "etat": "TVA", "periode": {"debut": "2026-10-01", "fin": "2026-10-31"}, "date": "2026-11-16", "statut": "DEPOSEE", "deposee": true, "payee": false, "aRappeler": true, "mention": "déclarée ; reste 150 000 FCFA à payer"}],
     "sansDate": []
   },
   "mot": {"faitsMarquants": "Nouveau client grossiste à Kara.", "decisionsAttendues": "", "ecritPar": "665f1c2e9b1d4a0012340009", "ecritLe": "2026-11-06T08:10:00.000Z"},
@@ -395,17 +412,18 @@ La maquette validée prévoit l'envoi « par e-mail, en pièce jointe ». Notifi
 | N° | Décision |
 |---|---|
 | D-1318-1 | Les périodes de fiscal-service (`2026-12`, `2026-T4`, `2026`) deviennent `{debut, fin}` ; un acompte (`2026-E1`) rend `null`. |
-| D-1318-2 | Seules les lignes de l'entreprise (`redevableId` = `entreprise`) entrent : pas l'impôt personnel d'un gérant. |
-| D-1318-3 | « Déposée sans rien à payer » : fiscal-service ne le dit pas. Seule la DSF, qui ne se paie jamais, est reconnue. **Une TVA déposée à zéro reste « déclarée, à payer »** : demande à C d'un champ qui dise s'il reste à payer. |
-| D-1318-4 | La série de N-1 est servie pour chaque mois clos, même si le mois comparé ne l'est pas. |
+| D-1318-2 | Seules les lignes de l'entreprise (`redevableId` = `entreprise`) entrent : pas l'impôt personnel d'un gérant. **Confirmée** (arbitrage du 24/12). Question à C : où fiscal-service range l'impôt d'une entreprise individuelle. |
+| D-1318-3 | « Déposée sans rien à payer » se lit dans `reglement` : voir D-1318-13. La demande à C est servie (fiscal-service #116) ; sans ce champ, une déclaration déposée s'écrit « (déclarée ; à payer s'il reste un montant dû) ». |
+| D-1318-4 | La série de N-1 est servie pour chaque mois clos, même si le mois comparé ne l'est pas. **Confirmée** (arbitrage du 24/12) ; le trou de la courbe : § 3.2. |
 | D-1318-5 | Le cumul de N-1 s'intitule « Depuis le début de l'exercice précédent » si cet exercice ne commence pas en janvier. |
-| D-1318-6 | « Reporting d'août 2026 », « d'avril » : l'élision est faite. La devise s'écrit `XOF`, comme dans les données. |
-| D-1318-7 | Sans aucune charge, « Où part l'argent » ne montre que « Total : 0 ». |
+| D-1318-6 | « Reporting d'août 2026 », « d'avril » : l'élision est faite. La devise s'écrit « FCFA » dans le document et dans les messages ; le JSON garde `XOF` (arbitrage du 24/12). |
+| D-1318-7 | Sans aucune ligne de charge, « Où part l'argent » écrit « Aucune charge enregistrée en {mois}. » ; des lignes dont le total vaut 0 gardent lignes et « Total » (arbitrage du 24/12). |
 | D-1318-8 | Ventes et disponible : pourcentage seulement si les deux valeurs sont strictement positives. Marge : valeur ≥ 0 et référence > 0. |
 | D-1318-9 | Le PDF montre le mois d'avant ; le JSON ne le porte pas (§ 3). |
 | D-1318-10 | « œ » s'écrit désormais. Une lettre hors de l'alphabet du PDF perd son accent ; un autre signe devient « ? ». |
 | D-1318-11 | La remise est gardée dans le document de l'envoi : aucune migration, les anciens envois rendent `remise: null` et `arrete: null`. |
 | D-1318-12 | Une remise illisible (état inconnu, nombres incohérents) est ignorée et journalisée ; la consommation continue. |
+| D-1318-13 | Chaque échéance porte `aRappeler` et `mention` (§ 4), pour que l'écran et le PDF disent les mêmes mots sans recalcul. `DEPOSEE_SANS_REGLEMENT` n'est pas la preuve d'un dû : jamais « à payer » dessus. Une DSF déposée (`SANS_MONTANT`) reste listée, « (déclarée) ». `reste` est en unités mineures, le franc pour les devises tenues (XOF, XAF). |
 
 Le manifeste passe à 0.34.0 : la lecture `…/apercu` et le fait consommé `notification.reporting.remise@1`. **À déployer
 dans cet ordre** : auth-service, puis comptabilité (sans la route d'auth, tout envoi est refusé, 503
