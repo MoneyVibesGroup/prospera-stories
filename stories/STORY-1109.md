@@ -314,6 +314,10 @@ Codé dans `prospera-bilan-service`, branche `c-financement-fe142` (contrat anno
   et compte dans `aCompleter`. Avant, tout texte saisi rendait le bloc complet : le document se validait et la phrase à trous partait
   à la banque. La validation refuse `409 BLOCS_A_COMPLETER` comme avant et dit en plus `details.textes` (le texte, le bloc, la ligne). Un
   bloc déjà rangé `COMPLETE` avec un trou est rendu `A_COMPLETER`, sans réécriture en base.
+- **D-1109-30** — `renduAJour` est faux quand le document a été validé après son rendu : le Word et le PDF portaient encore la mention
+  « Projet — informations à compléter ». Chaque rendu garde s'il a été fait sur un document validé.
+- **D-1109-31** — « de » et « que » s'élident devant un nom du dossier (« auprès d'Orabank Togo ») ; les lettres disent « la demande d'un
+  crédit de… » et « pour la durée du crédit de… ».
 
 ## Hors périmètre
 
