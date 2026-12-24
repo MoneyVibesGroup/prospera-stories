@@ -4,7 +4,7 @@ Status: in-progress — correction exigée dans la 1.0 ; code écrit par le grou
 
 **Épic :** EPIC-157 (consentements) · FR-27 · AD-13, AD-17 du moteur · **Points :** 2
 **Dépôts :** `prospera-plateforme` (contrat), `agent-instance` (code). **Dépend de :** 1199 (livrée), 1255 et 1274 (PR en brouillon).
-**Source :** arbitrage de STORY-1275, point 4 (Fable, par délégation de l'utilisateur, 24/12) : une case à part, jamais cochée
+**PR (brouillon) :** plateforme #79, agent #21. **Source :** arbitrage de STORY-1275, point 4 (Fable, par délégation de l'utilisateur, 24/12) : une case à part, jamais cochée
 d'avance, hors de la signature ; signer n'écrit aucune ligne ; refuser ne change ni le prix ni le service.
 
 ## Le défaut
@@ -55,5 +55,5 @@ Aucun client réel n'utilise la plateforme : aucune donnée à migrer.
 
 - Agent : zéro ligne pour les quatre finalités ; le DG consent ensuite, sous le plafond ; retrait puis nouvelle signature ; accord en
   vigueur puis nouvelle signature, clause reprise ou non ; repères fermés quand seules les clauses sont signées.
-- Neuf mutants, dont six sur les critères 1, 3 et 4.
+- Neuf mutants : deux refont le défaut du critère 1, quatre celui des critères 3 et 4, trois le DG, le plafond et le journal.
 - Plateforme : la règle du niveau, et le contrat régénéré à l'identique.
