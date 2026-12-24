@@ -1,7 +1,7 @@
 # STORY-979 : les droits de la facture et des archives du cabinet au catalogue de tenant d'auth
 
 Status: done (rouverte et refermée dix fois pour ses suites, en fin de fiche, la dernière : « Dixième suite
-(2026-12-01) » ; avant : « Suite du 2026-11-24 », « Suite du 2026-11-24 (soir) », « Suite du 2026-11-25 », « Quatrième
+(2026-12-01) » ; onzième suite du 23/12 en cours ; avant : « Suite du 2026-11-24 », « Suite du 2026-11-24 (soir) », « Suite du 2026-11-25 », « Quatrième
 suite (2026-11-25) », « Cinquième suite (2026-11-26) », « Sixième suite (2026-11-27) », « Septième suite (2026-11-27) »
 et « Huitième suite (2026-12-01) »)
 
@@ -937,3 +937,17 @@ Catalogue `origin/dev` `19b9763` : seize couples ; aucun test ne fixe leur nombr
   `referentiels-packages.snapshot.ts` et `referentiels-cites.spec.ts` (`@1.0` et `@1.1` packagés).
 - Tests `src/modules/catalog` et `src/modules/packs` : **24 suites, 486 tests verts** ; lint 0 ; `nest build` 0.
 - **C prévenue** à la fusion (`moneyvibes-apps-d5`).
+
+## Onzième suite (2026-12-23) : l'associé range aussi les archives (demande de A, FE-143 ; arbitrage du PO, point 24)
+
+**En cours.** `ged:lot:numeriser`, `ged:piece:indexer`, `ged:versement:verser` et `ged:physique:gerer` vont par défaut à
+`CAB_ASSOCIE`, en plus de `CAB_ARCHIVISTE`. L'associé a donc les neuf droits `ged:*`. Branche `MNV-archives-auth`, empilée sur
+auth #85.
+
+- **D-979-58 — Hors du jeton.** Les quatre droits sont dans `DROITS_HORS_JETON` depuis le début : `perms[]` ne change pas, la borne
+  non plus. L'associé les lit dans `droitsHorsJeton` de `GET /moi/droits`.
+- **D-979-59 — Aucune migration.** Un rôle du socle vaut pour tous les cabinets et n'est écrit qu'une fois en base ;
+  `TenantRolesSeedService` le réécrit à chaque démarrage. Un cabinet déjà créé a les droits dès que la nouvelle version démarre,
+  sans se reconnecter ; un service qui garde les droits en cache les voit en 60 s au plus.
+- **D-979-60 — La surcharge du cabinet l'emporte.** Elle est gardée en écart (`retraits`), jamais en copie du rôle : un cabinet qui
+  retire un de ces droits à ses associés ne le retrouve pas au démarrage suivant. Un rôle composé par le cabinet ne change pas.

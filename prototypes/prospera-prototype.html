@@ -9572,7 +9572,7 @@
   <li><b>2 · PDF figés</b> (<b>B</b> ou <b>C</b>, à décider) : la lettre et la facture sont rendues par <code>document-service</code> ou par <code>cabinet-service</code> ? La maquette montre l’aperçu et télécharge une page imprimable ; le serveur rendra le PDF figé et son empreinte.</li>
   <li><b>3 · Règles de calcul à publier</b> (<b>C</b>) : arrondi de la TVA (par ligne, au franc, demi vers le haut), imputation d’un paiement unique sur plusieurs factures (la plus ancienne d’abord, la facture choisie en tête), imputation du crédit à l’émission de la facture suivante, période d’une échéance d’abonnement portée par la facture, émission en lot atomique (dix émissions simultanées : dix numéros consécutifs).</li>
   <li><b>4 · Journal du dossier</b> (<b>C</b>, avec <code>dossier-service</code>) : la mission signée ajoute une preuve de mandat au journal (<code>MANDAT_ATTESTE</code> reste valable) ; il faut un fait <code>mission.signee</code> consommé par <code>dossier-service</code>, ou une route d’ajout de preuve. La maquette montre la ligne « Preuve de mandat ajoutée » dans le journal du dossier.</li>
-  <li><b>5 · Message du lien et code SMS</b> (<b>D</b>, <code>notification-service</code>) : e-mail avec lien et SMS avec code sont deux envois liés à un jeton ; la route d’envoi, le gabarit sans donnée du cabinet et la preuve de livraison du SMS sont à demander. Les rappels automatiques de retard ne sont <b>pas promis</b> (voir le bandeau du bas). Les droits <code>missions:*</code> sont à servir par D en attendant l’<code>auth-service</code> du lot 8.</li>
+  <li><b>5 · Message du lien et code SMS</b> (<b>D</b>, <code>notification-service</code>) : le cabinet reçoit le lien et le transmet lui-même ; l’e-mail est facultatif et seulement tenté, le code part par SMS au téléphone du signataire (requis). Le gabarit sans donnée du cabinet et la preuve de livraison du SMS sont à demander. Les rappels automatiques de retard ne sont <b>pas promis</b> (voir le bandeau du bas). Les droits <code>missions:*</code> sont à servir par D en attendant l’<code>auth-service</code> du lot 8.</li>
   <li><b>6 · La page publique du client</b> (<b>A</b>) : route de l’app cabinet hors de la garde de session (ou petite app à part), sans cookie ni donnée du cabinet ; à décider avec D (domaine, délai d’expiration, jeton). La maquette la montre dans une fenêtre.</li>
   <li><b>7 · « Tout émettre » et le paiement unique</b> (<b>A</b>) : si C ne publie pas de route en lot, l’écran boucle une émission après l’autre (numéros non garantis consécutifs sous concurrence) ; si le paiement unique n’a pas de route de répartition, l’écran répartit lui-même (c’est ce que fait la maquette).</li>
   <li><b>8 · Bientôt, rien de promis</b> : relances automatiques des factures en retard, temps passé et facture au temps (lot suivant, FR-16), envoi de la facture par e-mail, rapprochement automatique avec un relevé de banque.</li>
@@ -36359,7 +36359,7 @@
       function pillMission(m) {
         var c = m.courante, le = lienEtat(m);
         if (c.etat === 'BROUILLON') return pill('mute', 'Brouillon');
-        if (c.etat === 'ENVOYEE') return le === 'ACTIF' ? pill('info', 'Envoyée au client') : pill('ko', le === 'EXPIRE' ? 'Lien expiré' : le === 'BLOQUE' ? 'Lien bloqué' : 'Lien annulé');
+        if (c.etat === 'ENVOYEE') return pill('info', 'Envoyée au client');
         if (c.etat === 'SIGNEE') return pill('ok', 'Signée le ' + jjmmaa(c.signeLe));
         return pill('mute', ETAPE_LIB[c.etat]);
       }
@@ -36374,11 +36374,11 @@
         var a = admin();
         if (!m) return { txt: 'Ce client n’a pas encore de mission. Choisissez ses prestations : la lettre se prépare toute seule.', main: btnG('m-compo', 'Composer la mission', cl.id) };
         var c = m.courante, le = lienEtat(m), sg = c.signataire;
-        if (c.etat === 'BROUILLON') return { txt: 'La lettre est prête à partir. ' + esc(sg.nom) + ' recevra un lien par e-mail et un code par SMS.', main: btnG('m-envoyer', 'Envoyer la lettre à ' + esc(sg.nom), m.id, !a), alt: btn('m-modif', 'Changer les prestations', 'btn-ghost', m.id) + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : 'Votre brouillon attend l’associé : seul l’associé envoie la lettre.' };
+        if (c.etat === 'BROUILLON') return { txt: 'La lettre est prête. Le lien d’acceptation de ' + esc(sg.nom) + ' s’affichera ici, à lui transmettre ; le code de signature lui arrive par SMS.', main: btnG('m-envoyer', 'Créer le lien pour ' + esc(sg.nom), m.id, !a), alt: btn('m-modif', 'Changer les prestations', 'btn-ghost', m.id) + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : 'L’associé l’envoie.' };
         if (c.etat === 'ENVOYEE') {
           if (le === 'ACTIF') { var reste = 7 - ecartJours(c.envoyeLe, AUJ); return { txt: 'En attente de ' + esc(sg.nom) + ' : le lien est valable jusqu’au ' + jjmmaa(plusJours(c.envoyeLe, 7)) + (reste >= 0 ? ' (encore ' + pl(reste, 'jour', 'jours') + ')' : '') + '.', main: btnG('m-scan', 'Déposer la lettre signée', m.id, !a), alt: btn('m-page', 'Voir ce que reçoit le client', 'btn-ghost', m.id) + btn('m-annuler', 'Annuler le lien', 'btn-ghost', m.id, !a) + btn('m-lettre', 'Voir la lettre', 'btn-ghost', m.id), phrase: a ? '' : REFUS }; }
-          var why = le === 'EXPIRE' ? 'Le lien a expiré le ' + jjmmaa(plusJours(c.envoyeLe, 7)) + ' : ' + esc(sg.nom) + ' ne peut plus l’ouvrir.' : le === 'BLOQUE' ? 'Trois codes faux : le lien est bloqué.' : 'Vous avez annulé le lien.';
-          return { txt: why, late: true, main: btnG('m-envoyer', 'Envoyer un nouveau lien', m.id, !a), alt: btn('m-scan', 'Déposer la lettre signée', 'btn-ghost', m.id, !a) + btn('m-page', 'Voir ce que verrait le client', 'btn-ghost', m.id), phrase: a ? '' : REFUS };
+          var why = 'Le lien envoyé à ' + esc(sg.nom) + (le === 'EXPIRE' ? ' a expiré.' : le === 'BLOQUE' ? ' est bloqué après trois codes faux.' : ' est annulé.') + ' Créez-en un nouveau, ou déposez la lettre signée.';
+          return { txt: why, late: true, main: btnG('m-envoyer', 'Créer un nouveau lien', m.id, !a), alt: btn('m-scan', 'Déposer la lettre signée', 'btn-ghost', m.id, !a) + btn('m-page', 'Voir ce que verrait le client', 'btn-ghost', m.id), phrase: a ? '' : REFUS };
         }
         if (c.etat === 'SIGNEE') {
           var pf = prochaineFacture(m), br = S.factures.filter(function (f) { return f.mission === m.id && f.etat === 'BROUILLON'; });
@@ -36401,6 +36401,7 @@
         h += '<div class="mis-next"><b>Prochaine étape</b><div class="mis-todo' + (st.late ? ' late' : '') + '"><span>' + st.txt + (st.phrase ? '<br><small style="color:var(--muted-fg);font-weight:400">' + IC.lock + ' ' + st.phrase + '</small>' : '') + '</span>' + (st.main || '') + '</div>' + (st.alt ? '<div class="mis-acts">' + st.alt + '</div>' : '') + '</div>';
         if (m) {
           var c = m.courante;
+          if (c.etat === 'ENVOYEE' && c.lien && c.lien.annonce && lienEtat(m) === 'ACTIF') { c.lien.url = c.lien.url || 'https://acceptation.prospera.example/a/' + hash(m.id + '-' + c.lien.code).slice(0, 8); h += '<div class="mis-note">' + IC.info + '<span>' + c.lien.annonce + ' Il est valable jusqu’au ' + jjmmaa(plusJours(c.envoyeLe, 7)) + ' et ne sert qu’une fois ; le code arrive par SMS.<br><span style="word-break:break-all">' + c.lien.url + '</span><br>' + btn('m-copier', 'Copier le lien', 'btn-ghost', m.id) + '</span></div>'; }
           h += '<div class="mis-card"><div class="mis-head"><div><h3 style="font-size:0.95rem">Ce que le client a accepté</h3></div>' + (c.etat === 'SIGNEE' ? btn('m-avenant', 'Faire un avenant', 'btn-ghost', m.id, !admin()) : (c.etat === 'BROUILLON' ? btn('m-modif', 'Modifier', 'btn-ghost', m.id) : '')) + '</div>';
           h += '<div class="mis-list" style="margin-top:0.5rem"><div class="cap">Prestations</div>' + m.lignes.map(function (l) { var t = ligneCalc(l); return '<div class="mis-row pres"><div class="t">' + esc(l.lib) + '<small>' + esc(TYPES[l.type]) + (l.periodicite ? ', ' + PERIO[l.periodicite] : '') + (l.type === 'VOLUME' ? ' · ' + l.qte + ' ' + (l.unite || 'unité') + (l.qte > 1 ? 's' : '') + ' prévues' : '') + '</small></div><div class="m">' + fr(l.pu) + ' HT' + (l.type === 'VOLUME' ? ' / ' + esc(l.unite || 'unité') : '') + '</div><div class="m">TVA ' + l.tva + ' %</div><div class="m">' + fr(t.ttc) + ' TTC</div><span></span></div>'; }).join('') + '</div>';
           h += '<p style="margin:0.6rem 0 0" class="mis-total">' + esc(honoraires(m)) + '</p>';
@@ -36452,7 +36453,7 @@
         var b = bilan(null);
         h += '<div class="mis-card"><div class="mis-head"><div><h3>Facturation des clients</h3><div class="sub">Les honoraires de votre cabinet : ce que vous avez facturé, ce qui est arrivé, ce qu’il reste à encaisser. L’abonnement de votre cabinet à Prospera est ailleurs (menu Abonnement).</div></div></div><div style="margin-top:0.7rem">' + tiles(b, true) + '</div></div>';
         var cp = compte();
-        h += '<div class="mis-note ' + (cp ? '' : 'warn') + '">' + IC.info + '<span>' + (cp ? 'Les liens de paiement arrivent sur <b>votre</b> compte : ' + esc(cp.libelle) + '.' : 'Aucun compte d’encaissement n’est déclaré : pas de lien de paiement. Vous saisissez les paiements à la main, ou vous déclarez votre compte dans Catalogue › Réglages.') + '</span></div>';
+        h += '<div class="mis-note ' + (cp ? '' : 'warn') + '">' + IC.info + '<span>' + (cp ? 'Les liens de paiement arrivent sur <b>votre</b> compte : ' + esc(cp.libelle) + '.' : 'Aucun compte d’encaissement choisi : les paiements se saisissent à la main. Choisir le compte : Catalogue › Réglages.') + '</span></div>';
         var todo = [];
         if (br.length) todo.push('<div class="mis-todo"><span>' + (br.length === 1 ? 'Une facture est préparée et attend d’être émise.' : br.length + ' factures sont préparées et attendent d’être émises.') + (a ? ' Les numéros seront attribués maintenant, à la suite.' : '') + '</span>' + btnG('f-tout', br.length === 1 ? 'Émettre la facture' : 'Tout émettre', null, !a) + '</div>');
         if (late.length) todo.push('<div class="mis-todo late"><span>' + (late.length === 1 ? 'Une facture est en retard' : late.length + ' factures sont en retard') + ' : ' + fcfa(somme(late, function (f) { return mesF(f).reste; })) + ' à relancer.</span>' + btn('fil', 'Voir les retards', 'btn-ghost', 'retard') + '</div>');
@@ -36529,7 +36530,7 @@
         }
         if (o.k === 'envoi') {
           var sg = m.courante.signataire;
-          h = boite('Envoyer la lettre', esc(cl.nom), '<p style="margin:0">' + esc(sg.nom) + ' recevra un <b>lien par e-mail</b> et un <b>code à 6 chiffres par SMS</b>. Le lien est valable <b>7 jours</b> et ne sert qu’une fois. Tout est déjà rempli : vérifiez et envoyez.</p><div class="mis-g2"><label class="mis-f">Nom du signataire<input data-mis-sg="nom" value="' + esc(sg.nom) + '"></label><label class="mis-f">Fonction<input data-mis-sg="fonction" value="' + esc(sg.fonction) + '"></label><label class="mis-f">E-mail<input data-mis-sg="email" value="' + esc(sg.email) + '"></label><label class="mis-f">Téléphone du SMS<input data-mis-sg="tel" value="' + esc(sg.tel) + '"></label></div>', btn('ov-fermer', 'Annuler', 'btn-ghost') + btnG('m-envoi-ok', 'Envoyer le lien', m.id));
+          h = boite('Créer le lien d’acceptation', esc(cl.nom), '<p style="margin:0">Le lien s’affichera ici dès sa création : <b>vous le transmettez</b> à ' + esc(sg.nom || 'le signataire') + '. Avec son e-mail, Prospera essaie aussi de le lui envoyer et vous dit si c’est parti. Le <b>code à 6 chiffres arrive par SMS</b> sur son téléphone. Le lien vaut <b>7 jours</b> et ne sert qu’une fois.</p><div class="mis-g2"><label class="mis-f">Nom du signataire<input data-mis-sg="nom" value="' + esc(sg.nom) + '"></label><label class="mis-f">Fonction<input data-mis-sg="fonction" value="' + esc(sg.fonction) + '"></label><label class="mis-f">E-mail (facultatif)<input data-mis-sg="email" value="' + esc(sg.email) + '"></label><label class="mis-f">Téléphone du SMS<input data-mis-sg="tel" value="' + esc(sg.tel) + '"></label></div>', btn('ov-fermer', 'Annuler', 'btn-ghost') + '<button class="btn btn-primary" type="button" data-mis-act="m-envoi-ok" data-id="' + m.id + '"' + (sg.nom.trim().length < 2 || !sg.tel.trim() ? ' disabled' : '') + '>Créer le lien</button>');
         } else if (o.k === 'scan') {
           h = boite('Déposer la lettre signée', esc(cl.nom), '<p style="margin:0">Choisissez la photo ou le PDF de la lettre signée par ' + esc(m.courante.signataire.nom) + '.</p><label class="mis-f">La lettre signée<input type="file" accept="application/pdf,image/*" data-mis-file></label><div data-mis-fileinfo style="font-size:0.84rem;color:var(--muted-fg)">Aucun fichier choisi.</div>', btn('ov-fermer', 'Annuler', 'btn-ghost') + '<button class="btn btn-primary" type="button" data-mis-act="m-scan-ok" data-id="' + m.id + '" disabled data-mis-scan-ok>Enregistrer la lettre signée</button>');
         } else if (o.k === 'lettre') {
@@ -36553,7 +36554,8 @@
           el.innerHTML = h; el.hidden = false; majAvoir(); return;
         } else if (o.k === 'lien') {
           var cp = compte();
-          h = boite('Lien de paiement', esc(f.numero) + ' · ' + esc(cl.nom), '<p style="margin:0">Envoyez ce lien à ' + esc(cl.nom) + ' : il règle <b>' + fcfa(mesF(f).reste) + '</b>, et l’argent arrive sur <b>votre</b> compte.</p><div class="mis-note">' + IC.info + '<span data-mis-url>https://paiement.prospera.example/l/' + hash(f.numero).slice(0, 8) + '</span></div><p style="margin:0;font-size:0.8rem;color:var(--muted-fg)">Compte : ' + esc(cp ? cp.libelle : '') + '</p>', btn('ov-fermer', 'Fermer', 'btn-ghost') + btnG('f-copier', 'Copier le lien', f.id));
+          var lp = o.cree ? '<p style="margin:0">Lien de ' + fcfa(mesF(f).reste) + ', valable jusqu’au ' + jjmmaa(plusJours(AUJ, 7)) + '. Envoyez-le à votre client :</p><div class="mis-note">' + IC.info + '<span data-mis-url>https://paiement.prospera.example/l/' + hash(f.numero).slice(0, 8) + '</span></div>' : '<p style="margin:0">L’argent arrive sur le compte d’encaissement choisi dans vos réglages de facturation.</p>';
+          h = boite('Lien de paiement', esc(f.numero) + ' · ' + fcfa(mesF(f).reste) + ' restent dus', lp, btn('ov-fermer', 'Fermer', 'btn-ghost') + (o.cree ? btnG('f-copier', 'Copier le lien', f.id) : btnG('f-lien-creer', 'Créer le lien', f.id)));
         } else if (o.k === 'autre') {
           h = boite('Facturer autre chose', esc(cl.nom), '<p style="margin:0">Choisissez la prestation de la mission à facturer ; le brouillon se prépare tout seul.</p>' + m.lignes.filter(function (l) { return l.type !== 'ABONNEMENT'; }).map(function (l, i) { return '<label class="mis-f" style="flex-direction:row;align-items:center;gap:0.6rem;font-weight:400;color:var(--foreground)"><input type="radio" name="mis-aut" value="' + l.prest + '"' + (i === 0 ? ' checked' : '') + ' style="width:1.1rem;height:1.1rem">' + esc(l.lib) + (l.type === 'VOLUME' ? ' <input type="number" min="1" step="1" data-mis-aq="' + l.prest + '" value="' + l.qte + '" style="width:5rem;min-height:2rem;font:inherit"> ' + esc(l.unite || 'unité') + 's' : '') + '</label>'; }).join(''), btn('ov-fermer', 'Annuler', 'btn-ghost') + btnG('f-autre-ok', 'Préparer le brouillon', m.id));
         } else if (o.k === 'modif') {
@@ -36639,9 +36641,12 @@
           case 'm-lettre': ouvrir({ k: 'lettre', mid: id }); break;
           case 'm-envoyer': if (!a) return; ouvrir({ k: 'envoi', mid: id }); break;
           case 'm-envoi-ok':
-            m = parId(S.missions, id); OV.querySelectorAll('[data-mis-sg]').forEach(function (e) { m.courante.signataire[e.dataset.misSg] = e.value; });
-            m.courante.etat = 'ENVOYEE'; m.courante.envoyeLe = AUJ; m.courante.lien = { etat: 'ACTIF', code: String(100000 + Math.floor(Math.random() * 899999)), essais: 0 };
-            fermer(); notify('success', 'Lettre envoyée', m.courante.signataire.nom + ' reçoit le lien par e-mail et le code par SMS.'); rendTout(); break;
+            m = parId(S.missions, id); var sv = {}; OV.querySelectorAll('[data-mis-sg]').forEach(function (e) { sv[e.dataset.misSg] = e.value.trim(); });
+            if (sv.nom.length < 2 || !sv.tel) return;
+            Object.assign(m.courante.signataire, sv);
+            m.courante.etat = 'ENVOYEE'; m.courante.envoyeLe = AUJ; m.courante.lien = { etat: 'ACTIF', code: String(100000 + Math.floor(Math.random() * 899999)), essais: 0, annonce: sv.email ? 'Le lien est aussi parti par e-mail.' : 'Le signataire n’a pas d’e-mail : transmettez ce lien vous-même.' };
+            fermer(); rendTout(); break;
+          case 'm-copier': var lu = parId(S.missions, id).courante.lien.url; try { navigator.clipboard.writeText(lu); } catch (e) { } notify('success', 'Lien copié', lu); break;
           case 'm-annuler': if (!a) return; m = parId(S.missions, id); m.courante.lien.etat = 'ANNULE'; notify('success', 'Lien annulé', 'Il ne s’ouvre plus.'); rendTout(); break;
           case 'm-scan': if (!a) return; ouvrir({ k: 'scan', mid: id }); break;
           case 'm-scan-ok':
@@ -36672,6 +36677,7 @@
           case 'a-voir': ouvrir({ k: 'avoirdoc', aid: id }); break;
           case 'f-dl': f = parId(S.factures, id); telecharger((f.numero || 'brouillon') + '.html', '<!doctype html><meta charset="utf-8"><title>' + esc(f.numero || 'Brouillon') + '</title>' + OV.querySelector('.mis-doc').outerHTML); break;
           case 'f-lien': ouvrir({ k: 'lien', fid: id }); break;
+          case 'f-lien-creer': U.ov.cree = true; rendOv(); break;
           case 'f-copier': var u = OV.querySelector('[data-mis-url]').textContent; try { navigator.clipboard.writeText(u); } catch (e) { } notify('success', 'Lien copié', 'Collez-le dans un message au client.'); break;
           case 'f-payer': if (!a) return; f = parId(S.factures, id); ouvrir({ k: 'paiement', cid: f ? f.client : id, premiere: f ? f.id : null }); break;
           case 'f-payer-ok':
@@ -36714,6 +36720,7 @@
         if (t.matches('[data-mis-pu], [data-mis-q], [data-mis-pk] input[type="checkbox"]')) { var lv = OV.querySelector('[data-mis-live]'); if (lv) lv.textContent = 'Total : ' + fcfa(totalCompo(OV)) + ' TTC (une seule fois pour les forfaits, à chaque échéance pour les abonnements)'; }
         if (t.matches('[data-mis-pay="montant"]')) majAlloc();
         if (t.matches('[data-mis-av="ht"]')) { U.ov.ht = t.value; majAvoir(); }
+        if (t.matches('[data-mis-sg]')) { var lk = OV.querySelector('[data-mis-act="m-envoi-ok"]'); if (lk) lk.disabled = OV.querySelector('[data-mis-sg="nom"]').value.trim().length < 2 || !OV.querySelector('[data-mis-sg="tel"]').value.trim(); }
         if (t.matches('[data-mis-file]')) { var fi = t.files[0], ok = OV.querySelector('[data-mis-scan-ok]'), inf = OV.querySelector('[data-mis-fileinfo]'); if (fi) { inf.innerHTML = esc(fi.name) + ' · ' + Math.max(1, Math.round(fi.size / 1024)) + ' Ko'; ok.disabled = false; } }
       });
       document.addEventListener('change', function (ev) {
@@ -37448,7 +37455,8 @@
         var passee = e.statut === 'PASSEE', manque = !passee && !complete(e), clos = passee, c;
         var h = '<article class="ecr-card' + (manque ? ' att' : '') + (passee ? ' passee' : '') + '" data-ecr-card="' + esc(e.id) + '">';
         h += '<div class="ecr-top"><div><div class="t">' + esc(e.libelle) + '</div><small>' + jjmmaa(e.date) + ' · ' + JOURNAL[e.journal] + (e.exercice ? ' · exercice ' + e.exercice : '') + '</small>';
-        h += '<small><button type="button" class="ecr-lien" data-ecr-act="source" data-id="' + esc(e.id) + '">' + esc(e.source.texte) + '</button></small>';
+        /* FE-159, livraison (22/12, Fable) : pas de lien sans cible. Seul le plan d'amortissement a un écran côté cabinet ; la facture, l'encaissement et la paie se disent en texte. */
+        h += '<small>' + (e.source.type === 'plan' ? '<button type="button" class="ecr-lien" data-ecr-act="source" data-id="' + esc(e.id) + '">' + esc(e.source.texte) + '</button>' : esc(e.source.texte)) + '</small>';
         if (e.lettrage) h += '<small>' + (e.lettrage.mode === 'TOTAL' ? 'Réglée en entier : elle sera lettrée avec la facture.' : 'Réglée en partie : elle sera lettrée en partie, il reste ' + fcfa(e.lettrage.reste) + ' à payer.') + '</small>';
         if (e.liee) h += '<small>' + (e.partiel ? 'Avoir partiel : seul son montant est repris sur la facture ' + esc(e.liee) + '.' : 'Annule la facture ' + esc(e.liee) + '.') + '</small>';
         h += '</div><div class="m">' + fcfa(e.total) + '<br>' + (passee ? '<span class="ecr-pill ok">' + IC.ok + ' Passée</span>' : manque ? '<span class="ecr-pill warn">Il manque un compte</span>' : '<span class="ecr-pill info">À passer</span>') + '</div></div>';
@@ -37461,15 +37469,16 @@
             h += '<select data-ecr-cpt="' + esc(cle) + '" aria-label="Compte de la ligne ' + esc(l.lib) + '"><option value="">Choisir le compte…</option>' + choixPour(l.compte, l, e.compta).map(function (k) { return '<option value="' + k + '"' + (k === l.compte ? ' selected' : '') + '>' + esc(libCompte(k)) + '</option>'; }).join('') + '</select>';
             if (nu) h += ' <button type="button" class="btn btn-ghost btn-sm" data-ecr-act="prendre" data-id="' + esc(cle) + '">Prendre ' + esc(libCompte(D0.choixProduit[0])) + '</button>';
           } else {
-            h += '<span class="cpt">' + esc(l.compte) + '</span> ' + esc(D0.plan[l.compte] || '') + (l.modifie ? ' <span class="ecr-pill mute">changé</span>' : '');
+            h += '<span class="cpt">' + esc(l.compte) + '</span> ' + esc(D0.plan[l.compte] || '') + (l.modifie && l.avant !== '471' ? ' <span class="ecr-pill mute">changé</span>' : '');
             if (!clos) h += ' <button type="button" class="ecr-lien" data-ecr-act="changer" data-id="' + esc(cle) + '">Changer</button>';
           }
+          if (!nu && !edit && l.avant === '471') h += '<br><small style="color:var(--muted-fg)">Était au compte d’attente (471).</small>';
           h += '<br><small style="color:var(--muted-fg)">' + esc(l.lib) + (l.aux ? ' · compte client' : '') + '</small></td><td class="n">' + (l.debit ? fr(l.debit) : '') + '</td><td class="n">' + (l.credit ? fr(l.credit) : '') + '</td></tr>';
         });
         h += '<tr class="tot"><td>Total</td><td class="n">' + fr(e.total) + '</td><td class="n">' + fr(e.total) + '</td></tr></tbody></table></details>';
         h += '<div class="ecr-foot">';
         h += '<span class="ecr-pill info">Proposé par Prospera</span>';
-        if (passee) h += '<span class="ecr-pill ok">' + IC.ok + ' Passé par ' + esc(e.validePar) + ' le ' + jjmmaa(e.valideLe) + '</span><span class="grow" style="flex:1"></span><button type="button" class="bro-vers" data-rec-revenir="F159:' + esc(e.id) + '">Faire revenir chaque mois</button>';
+        if (passee) h += '<span class="ecr-pill ok">' + IC.ok + ' Passé par ' + esc(e.validePar) + ' le ' + jjmmaa(e.valideLe) + '</span>';
         else {
           h += '<span class="grow" style="flex:1"></span>';
           h += '<button type="button" class="btn btn-ghost btn-sm" data-ecr-act="une" data-id="' + esc(e.id) + '"' + (!droit() || manque ? ' disabled' : '') + '>Passer celle-ci</button>';
@@ -37479,13 +37488,13 @@
       function rend() {
         if (!S) return;
         pastille();
-        if (!S.ouvert) { root.innerHTML = '<div class="ecr-head"><div><h3>Écritures proposées</h3></div></div><div class="ecr-empty"><p style="margin:0 0 0.6rem">Les écritures proposées ne sont pas encore ouvertes pour votre cabinet.</p><button type="button" class="btn btn-ghost" data-ecr-act="demander">Demander l’ouverture à Money Vibes</button></div>'; return; }
+        if (!S.ouvert) { root.innerHTML = '<div class="ecr-head"><div><h3>Écritures proposées</h3></div></div><div class="ecr-empty"><p style="margin:0 0 0.6rem">Les écritures proposées ne sont pas encore ouvertes pour votre cabinet.</p><button type="button" class="btn btn-ghost" data-plan-goto="home" data-ecr-modules>Voir les modules du cabinet</button></div>'; return; }
         var mes = S.ecritures.filter(deLaCompta), prop = mes.filter(function (e) { return e.statut === 'PROPOSEE'; }), pas = mes.filter(function (e) { return e.statut === 'PASSEE'; });
         var vis = prop.filter(dansFiltre), nPret = pretes().length, nMq = prop.filter(function (e) { return !complete(e); }).length;
         var cc = compta(U.compta), h = '<div class="ecr-head"><div><h3>Écritures proposées</h3><p>' + (U.compta === 'kossi' ? 'Prospera a préparé ces écritures à partir de la paie, du registre des immobilisations et des cessions de ' + esc(cc.nom) + '. ' : 'Prospera a préparé ces écritures à partir des factures, des avoirs et des encaissements d’honoraires du cabinet. ') + 'Rien n’est passé tant que vous ne l’avez pas décidé.</p></div>';
         h += '<div class="ecr-who" role="group" aria-label="Quelle comptabilité">' + D0.comptas.map(function (c) { var n = S.ecritures.filter(function (e) { return e.compta === c.id && e.statut === 'PROPOSEE'; }).length; return '<button type="button" class="ecr-chip" data-ecr-compta="' + c.id + '" aria-pressed="' + (c.id === U.compta) + '">' + esc(c.court) + (n ? ' · ' + n : '') + '</button>'; }).join('') + '</div></div>';
         if (U.msg) h += '<div class="ecr-note" role="status">' + IC.ok + '<span>' + esc(U.msg) + '</span></div>';
-        if (!droit()) h += '<div class="ecr-note warn">' + IC.warn + '<span>Passer les écritures est réservé à l’associé du cabinet. Vous pouvez tout relire et choisir les comptes. <button type="button" class="ecr-lien" data-ecr-act="prevenir">Prévenir l’associé</button></span></div>';
+        if (!droit()) h += '<div class="ecr-note warn">' + IC.warn + '<span>Passer les écritures est réservé à l’associé du cabinet. Vous pouvez tout relire et choisir les comptes.</span></div>';
         h += '<div class="ecr-stat"><div>Prêtes à passer<b>' + prop.filter(prete).length + '</b></div><div>Attendent un compte<b>' + nMq + '</b></div><div>Déjà passées<b>' + pas.length + '</b></div></div>';
         if (nPret) h += '<div class="ecr-hero"><div><b>' + pl(nPret, 'écriture est prête', 'écritures sont prêtes') + '</b><span class="sub">' + (nMq && (U.filtre === 'ALL' || vis.some(function (e) { return !complete(e); })) ? 'Chacune est équilibrée et complète. ' + (nMq > 1 ? pl(nMq, 'autre attend', 'autres attendent') : 'Une autre attend') + ' un compte : elle reste là, en jaune.' : 'Chacune est équilibrée et complète.') + '</span></div><div class="ecr-acts"><button type="button" class="btn btn-primary btn-lg" data-ecr-act="passer"' + (droit() ? '' : ' disabled') + '>' + IC.ok + ' Passer les ' + nPret + ' écritures</button><button type="button" class="bro-vers" data-bro-vers="' + U.compta + '">Valider en masse dans le Brouillard</button></div></div>';
         else if (vis.length) h += '<div class="ecr-hero"><div><b>Il reste une écriture à compléter</b><span class="sub">Choisissez le compte qui manque : le reste est déjà rempli.</span></div></div>';
@@ -37541,7 +37550,7 @@
       function appliquer(cle, compte) {
         var p = cle.split(':'), e = ecr(p[0]); if (!e || e.statut !== 'PROPOSEE') return;
         var l = e.lignes[+p[1]]; if (!l) return;
-        if (compte && D0.plan[compte]) { if (l.compte && l.compte !== compte) l.modifie = true; if (!l.compte) l.modifie = false; l.compte = compte; l.aChoisir = false; }
+        if (compte && D0.plan[compte]) { if (l.compte && l.compte !== compte) { l.modifie = true; if (l.compte === '471') l.avant = '471'; } if (!l.compte) l.modifie = false; l.compte = compte; l.aChoisir = false; }
         U.edit = null; U.msg = null;
       }
       root.addEventListener('click', function (ev) {
@@ -37830,7 +37839,7 @@
       function calcul(r) {
         var h = '';
         if (r.nature === 'CHARGE_AVANCE' || r.nature === 'PRODUIT_AVANCE') {
-          h = 'Sur ' + (r.nature === 'CHARGE_AVANCE' ? 'la prime' : 'le montant encaissé') + ' de <b>' + fcfa(r.base) + '</b> hors taxes, du ' + jjmmaa(r.du) + ' au ' + jjmmaa(r.au) + ' (' + r.joursTotal + ' jours) : ' + r.joursEcoules + ' jours sont ' + de(r.mois) + ', ' + fcfa(r.consomme) + ' restent ' + (r.nature === 'CHARGE_AVANCE' ? 'en charges' : 'en produits') + ' ; ' + r.joursRestants + ' jours concernent les mois suivants, <b>' + fcfa(r.montant) + '</b> sont reportés. <small style="display:inline;color:var(--muted-fg)">Calcul : ' + fr(r.base) + ' × ' + r.joursRestants + ' ÷ ' + r.joursTotal + ' = ' + fr(r.montant) + '</small>';
+          h = 'Sur ' + (r.nature === 'CHARGE_AVANCE' ? '' : 'le montant encaissé de ') + '<b>' + fcfa(r.base) + '</b> hors taxes, du ' + jjmmaa(r.du) + ' au ' + jjmmaa(r.au) + ' (' + r.joursTotal + ' jours) : ' + r.joursEcoules + ' jours sont ' + de(r.mois) + ', ' + fcfa(r.consomme) + ' restent ' + (r.nature === 'CHARGE_AVANCE' ? 'en charges' : 'en produits') + ' ; ' + r.joursRestants + ' jours concernent les mois suivants, <b>' + fcfa(r.montant) + '</b> sont reportés. <small style="display:inline;color:var(--muted-fg)">Calcul : ' + fr(r.base) + ' × ' + r.joursRestants + ' ÷ ' + r.joursTotal + ' = ' + fr(r.montant) + '</small>';
         } else if (r.nature === 'FACTURE_NON_PARVENUE') h = 'Estimée à <b>' + fcfa(r.ttc) + '</b> : ' + fr(r.ht) + ' hors taxes + ' + fr(r.tva) + ' de TVA à ' + D0.txTva + ' %. Quand la vraie facture arrive, elle se lettre avec cette écriture.';
         else h = 'À facturer : <b>' + fcfa(r.ttc) + '</b> : ' + fr(r.ht) + ' hors taxes + ' + fr(r.tva) + ' de TVA à ' + D0.txTva + ' %.';
         return h;
@@ -37860,11 +37869,13 @@
       }
 
       /* ── Le formulaire « Ajouter une régularisation » ── */
-      function formDefaut(m) { return { nature: 'CHARGE_AVANCE', lib: '', montant: '', du: ym(m) + '-01', au: '', compte: D0.choixCharge[0] }; }
+      function formDefaut(m) { return { nature: 'CHARGE_AVANCE', lib: '', montant: '', du: ym(m) + '-01', au: '', compte: '' }; }
       function calculForm(f, m) {
         var base = parseInt(f.montant, 10), fin = finMois(m), r = { id: 'R-MAN-' + (S.regul[U.compta].length + 1) + '-' + ym(m), compta: U.compta, mois: m, nature: f.nature, libelle: (f.lib || '').trim(), source: { texte: 'Saisie par vous', type: 'manuel' }, manuel: true, date: fin, statut: 'PROPOSEE', contre: { date: new Date(Date.UTC(D0.annee, m, 1)).toISOString().slice(0, 10), lignes: [], statut: null } };
         if (!(base > 0)) return { ok: false, t: 'Écrivez le montant hors taxes.' };
         if (!r.libelle) return { ok: false, t: 'Dites en quelques mots ce que c’est.' };
+        /* aucun compte d'office : le premier de la liste serait un mauvais compte (FE-160, 23/12) */
+        if (!f.compte) return { ok: false, t: 'Choisissez un compte.' };
         var L, tva;
         if (f.nature === 'CHARGE_AVANCE' || f.nature === 'PRODUIT_AVANCE') {
           if (!f.du || !f.au || f.au < f.du) return { ok: false, t: 'Écrivez le début et la fin du service, dans cet ordre.' };
@@ -37889,14 +37900,16 @@
         var av = f.nature === 'CHARGE_AVANCE' || f.nature === 'PRODUIT_AVANCE', choix = (f.nature === 'CHARGE_AVANCE' || f.nature === 'FACTURE_NON_PARVENUE') ? D0.choixCharge : D0.choixProduit;
         h += '</div><div class="row"><label>Ce que c’est<input type="text" data-clm-f="lib" value="' + esc(f.lib) + '" placeholder="Ex. : abonnement annuel, loyer du trimestre"></label><label>Montant hors taxes (FCFA)<input type="number" min="1" inputmode="numeric" data-clm-f="montant" value="' + esc(f.montant) + '"></label>';
         if (av) h += '<label>Le service commence le<input type="date" data-clm-f="du" value="' + esc(f.du) + '"></label><label>et finit le<input type="date" data-clm-f="au" value="' + esc(f.au) + '"></label>';
-        h += '<label>Compte<select data-clm-f="compte">' + choix.map(function (k) { return '<option value="' + k + '"' + (k === f.compte ? ' selected' : '') + '>' + k + ' · ' + esc(D0.plan[k]) + '</option>'; }).join('') + '</select></label></div>';
-        h += '<div class="clm-note" data-clm-prev></div><div class="clm-acts"><button type="button" class="btn btn-primary btn-sm" data-clm-act="proposer">Proposer cette régularisation</button><button type="button" class="btn btn-ghost btn-sm" data-clm-act="annuler">Annuler</button></div></div>';
+        h += '<label>Compte<select data-clm-f="compte"><option value="">Choisissez un compte</option>' + choix.map(function (k) { return '<option value="' + k + '"' + (k === f.compte ? ' selected' : '') + '>' + k + ' · ' + esc(D0.plan[k]) + '</option>'; }).join('') + '</select></label></div>';
+        h += '<div class="clm-note" data-clm-prev></div><div class="clm-acts"><button type="button" class="btn btn-primary btn-sm" data-clm-act="proposer">Proposer cette régularisation</button><button type="button" class="btn btn-ghost btn-sm" data-clm-act="annuler">Annuler</button></div><small data-clm-raison style="color:var(--muted-fg)"></small></div>';
         return h;
       }
       function majPrev() {
         var p = root.querySelector('[data-clm-prev]'); if (!p || !U.form) return;
         var r = calculForm(U.form, U.m);
-        p.innerHTML = IC.info + '<span>' + (r.ok ? r.t + ' La contrepassation sera proposée le ' + jjmmaa(r.r.contre.date) + '.' : esc(r.t)) + '</span>';
+        p.hidden = !r.ok; p.style.display = r.ok ? '' : 'none';
+        p.innerHTML = r.ok ? IC.info + '<span>' + r.t + ' La contrepassation sera proposée le ' + jjmmaa(r.r.contre.date) + '.</span>' : '';
+        var ra = root.querySelector('[data-clm-raison]'); if (ra) ra.textContent = r.ok ? '' : r.t;
         var b = root.querySelector('[data-clm-act="proposer"]'); if (b) b.disabled = !r.ok || !droitPrep();
       }
 
@@ -37920,9 +37933,10 @@
         return h + '</div>';
       }
       function lignesOk(x) {
-        var h = '<div data-clm-ctl="' + x.id + '">' + IC.ok + '<span><b style="font-weight:600">' + esc(x.t) + '</b>' + (x.d ? '<br><small style="color:var(--muted-fg)">' + esc(x.d) + '</small>' : '');
-        if (x.leve) h += '<br><small style="color:var(--muted-fg)">Expliqué par ' + esc(x.leve.par) + ' le ' + jjmmaa(x.leve.le) + ' : « ' + esc(x.leve.motif) + ' » <button type="button" class="clm-lien" data-clm-act="reprendre" data-id="' + x.id + '">Reprendre</button></small>';
-        if (x.det) h += '<details class="clm-det in" style="border:0"><summary style="padding-left:0">' + esc(x.detLib) + '</summary>' + x.det + '</details>';
+        /* un point levé n'est pas un contrôle réussi : le constat reste dit, sans conseil ni détail (FE-160, 23/12) */
+        var h = '<div data-clm-ctl="' + x.id + '">' + (x.leve ? '<span style="display:contents;color:var(--muted-fg)">' + IC.info.replace('<svg ', '<svg style="color:var(--muted-fg)" ') + '</span>' : IC.ok) + '<span><b style="font-weight:600">' + esc(x.t) + '</b>' + (x.d && !x.leve ? '<br><small style="color:var(--muted-fg)">' + esc(x.d) + '</small>' : '');
+        if (x.leve) h += '<br><small style="color:var(--muted-fg)">Expliqué par ' + esc(x.leve.par) + ' le ' + jjmmaa(x.leve.le) + ' : « ' + esc(x.leve.motif) + ' »</small>';
+        if (x.det && !x.leve) h += '<details class="clm-det in" style="border:0"><summary style="padding-left:0">' + esc(x.detLib) + '</summary>' + x.det + '</details>';
         return h + '</span></div>';
       }
       function piste(c, m) {
@@ -37991,12 +38005,12 @@
         return h;
       }
       function vueOuvrable(c, m) {
-        var ctl = controles(c, m), bq = ctl.filter(function (x) { return x.g === 'BLOQ' && !x.ok; }), ex = ctl.filter(function (x) { return x.g === 'EXPL' && !x.ok; }), ok = ctl.filter(function (x) { return x.ok; });
+        var ctl = controles(c, m), bq = ctl.filter(function (x) { return x.g === 'BLOQ' && !x.ok; }), ex = ctl.filter(function (x) { return x.g === 'EXPL' && !x.ok; }), ok = ctl.filter(function (x) { return x.ok && !x.leve; }), lv = ctl.filter(function (x) { return x.leve; });
         var br = brouillard(c, m), nE = br.filter(function (x) { return x.k === 'ecr'; }).length, nReg = nbARegler(c, m), pret = !bq.length && !ex.length, s = stat(c, m);
         var h = '', prim, sec = '', droitC = droitClore();
         var btnClore = '<button type="button" class="btn ' + (pret ? 'btn-primary' : 'btn-ghost') + '" data-clm-act="clore"' + (pret && droitC ? '' : ' disabled') + (pret && !droitC ? ' title="Clore un mois est réservé à l’associé"' : (!pret ? ' title="Il reste des points à régler"' : '')) + '>Clore le mois ' + de(m) + '</button>';
         if (pret) {
-          h += '<div class="clm-hero ok"><div><b>' + IC.ok + ' ' + cap(nom(m)) + ' est prêt à être clos</b><span class="sub">Rien ne bloque, rien n’est à expliquer. Une fois clos, plus personne ne peut y dater une écriture sans que l’associé le rouvre.</span></div><div class="clm-acts">' + btnClore + '</div></div>';
+          h += '<div class="clm-hero ok"><div><b>' + IC.ok + ' ' + cap(nom(m)) + ' est prêt à être clos</b><span class="sub">Rien ne bloque, ' + (lv.length ? 'tout est expliqué' : 'rien n’est à expliquer') + '. Une fois clos, plus personne ne peut y dater une écriture sans que l’associé le rouvre.</span></div><div class="clm-acts">' + btnClore + '</div></div>';
         } else {
           if (nE) prim = '<button type="button" class="btn btn-primary" data-clm-act="aller" data-id="ecritures">Aller passer ' + (nE > 1 ? 'les ' + nE + ' écritures ' + de(m) : 'l’écriture ' + de(m)) + '</button>';
           else if (nReg) prim = '<button type="button" class="btn btn-primary" data-clm-act="regulTout"' + (!droitPrep() ? ' disabled' : '') + '>' + (nReg > 1 ? 'Passer les ' + nReg + ' régularisations' : 'Passer la régularisation') + '</button>';
@@ -38011,6 +38025,7 @@
         if (s.statut === 'ROUVERT') h += '<div class="clm-note warn">' + IC.warn + '<span>' + cap(nom(m)) + ' a été rouvert le ' + jjmmaa(s.rouvertLe) + ' par ' + esc(s.rouvertPar) + ' : « ' + esc(s.motif) + ' ». Il faut le reclore, puis les mois suivants dans l’ordre.</span></div>';
         if (bq.length) h += '<div data-clm-bloc="bloq"><h4 class="clm-h">Ce qui bloque</h4><div class="clm-list">' + bq.map(function (x) { return carteCtl(x, c, m); }).join('') + '</div></div>';
         if (ex.length) h += '<div data-clm-bloc="expl"><h4 class="clm-h">À expliquer avant de clore</h4><div class="clm-list">' + ex.map(function (x) { return carteCtl(x, c, m); }).join('') + '</div></div>';
+        if (lv.length) h += '<div data-clm-bloc="expliques"><h4 class="clm-h">Points expliqués · ' + lv.length + '</h4><div class="clm-ok">' + lv.map(lignesOk).join('') + '</div></div>';
         h += '<div data-clm-bloc="ok"><h4 class="clm-h">Tout est en ordre · ' + ok.length + '</h4><div class="clm-ok">' + ok.map(lignesOk).join('') + '</div></div>';
         /* les régularisations */
         var R = regs(c, m), CD = contresDues(c, m);
@@ -38019,7 +38034,7 @@
         CD.forEach(function (r) { h += carteContre(r); });
         R.forEach(function (r) { h += carteRegul(r); });
         h += '</div>';
-        if (R.length || CD.length) h += '<div><button type="button" class="bro-vers" data-bro-vers="' + c + '">Valider en masse dans le Brouillard</button></div>';
+        if (nReg) h += '<div><button type="button" class="bro-vers" data-bro-vers="' + c + '">Valider en masse dans le Brouillard</button></div>';
         if (U.form) h += formulaire(c, m);
         else h += '<div><button type="button" class="btn btn-ghost btn-sm" data-clm-act="ajouter"' + (!droitPrep() ? ' disabled' : '') + '>Ajouter une régularisation</button></div>';
         h += '</div>';
@@ -38076,11 +38091,10 @@
           U.msg = cap(nom(m)) + ' est clos, le suivi fiscal en est prévenu. ' + (p <= 12 ? cap(nom(p)) + ' est le prochain mois à clore.' : 'Les douze mois sont clos.');
           notify('success', cap(nom(m)) + ' est clos', 'Plus rien ne s’y écrit sans que l’associé le rouvre.');
           U.m = Math.min(p, 12); U.form = null;
-        } else if (a === 'regulTout') { if (!droitPrep()) return; n = passerRegs(c, m); U.msg = pl(n, 'régularisation passée', 'régularisations passées') + '. Chacune garde la mention « proposé par Prospera » et son annulation est prévue au premier jour du mois suivant.'; notify('success', pl(n, 'régularisation passée', 'régularisations passées'), 'Leur contrepassation arrive au brouillard du mois suivant.'); }
+        } else if (a === 'regulTout') { if (!droitPrep()) return; var nb1 = regs(c, m).filter(function (x) { return x.statut === 'PROPOSEE'; }).length; n = passerRegs(c, m); U.msg = pl(n, 'régularisation passée', 'régularisations passées') + '. Chacune garde la mention « proposé par Prospera » et son annulation est prévue au premier jour du mois suivant.'; notify('success', pl(n, 'régularisation passée', 'régularisations passées'), nb1 ? (n > 1 ? 'Leur' : 'Sa') + ' contrepassation arrive au brouillard du mois suivant.' : ''); }
         else if (a === 'regul1') { r = S.regul[c].filter(function (x) { return x.id === id; })[0]; if (!r || !droitPrep() || r.statut !== 'PROPOSEE') return; r.statut = 'PASSEE'; r.validePar = qui(); r.valideLe = D0.auj; r.contre.statut = 'PROPOSEE'; U.msg = 'Régularisation passée : ' + r.libelle + '.'; }
         else if (a === 'contre1') { r = S.regul[c].filter(function (x) { return x.id === id; })[0]; if (!r || !droitPrep() || r.contre.statut !== 'PROPOSEE') return; r.contre.statut = 'PASSEE'; r.contre.validePar = qui(); r.contre.valideLe = D0.auj; U.msg = 'Contrepassation passée : ' + r.libelle + '.'; }
         else if (a === 'lever') { if (!droitPrep()) return; var cat = null; controles(c, m).forEach(function (x) { if (x.id === id) cat = x.motifs; }); if (!cat) return; var mo = motifChoisi(id, cat); if (!mo) return; lever(c, m, id, mo); U.msg = null; }
-        else if (a === 'reprendre') { delete S.leves[cle(c, m, id)]; U.msg = null; }
         else if (a === 'aller') { aller(id, c); return; }
         else if (a === 'voir') { var el = root.querySelector('[data-clm-bloc="' + id + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); return; }
         else if (a === 'prochain') { U.m = Math.min(premier(c), 12); U.msg = null; U.rouvrir = false; U.refus = null; U.form = null; }
@@ -38104,7 +38118,7 @@
         var mo = ev.target.closest('[data-clm-mois]'), co = ev.target.closest('[data-clm-compta]'), na = ev.target.closest('[data-clm-nat]'), b = ev.target.closest('[data-clm-act]');
         if (mo) { U.m = +mo.dataset.clmMois; U.msg = null; U.rouvrir = false; U.refus = null; U.form = null; return rend(); }
         if (co) { U.compta = co.dataset.clmCompta; U.m = Math.min(premier(U.compta), 12); U.msg = null; U.rouvrir = false; U.refus = null; U.form = null; return rend(); }
-        if (na) { var f = U.form; if (f) { f.nature = na.dataset.clmNat; f.compte = (f.nature === 'CHARGE_AVANCE' || f.nature === 'FACTURE_NON_PARVENUE') ? D0.choixCharge[0] : D0.choixProduit[0]; } return rend(); }
+        if (na) { var f = U.form; if (f) { f.nature = na.dataset.clmNat; var ch = (f.nature === 'CHARGE_AVANCE' || f.nature === 'FACTURE_NON_PARVENUE') ? D0.choixCharge : D0.choixProduit; if (ch.indexOf(f.compte) < 0) f.compte = ''; } return rend(); }
         if (b && !b.disabled) agir(b.dataset.clmAct, b.dataset.id);
       });
       root.addEventListener('toggle', function (ev) { var d = ev.target; if (d.getAttribute && d.hasAttribute('data-clm-det')) U.ouv[d.getAttribute('data-clm-det')] = d.open; }, true);
@@ -38198,6 +38212,7 @@
           if (/\b[A-Z]{2,}(?:_[A-Z0-9]+)+\b/.test(root.textContent)) bad.push('écran : un code de refus ou de contrôle s’affiche');
           if (root.querySelectorAll('[data-clm-mois]').length !== 12) bad.push('écran : le calendrier n’a pas douze mois');
           if (s.statut !== 'CLOS' && m === pr && fini(m)) {
+            if (root.querySelectorAll('[data-clm-bloc="expliques"] [data-clm-ctl]').length !== controles(c, m).filter(function (x) { return x.leve; }).length) bad.push('écran : un point levé n’est pas rangé dans « Points expliqués »');
             var ctl = controles(c, m), nk = ctl.filter(function (x) { return !x.ok; }).length;
             if (root.querySelectorAll('[data-clm-ctl]').length !== ctl.length) bad.push('écran : ' + root.querySelectorAll('[data-clm-ctl]').length + ' contrôles pour ' + ctl.length);
             if (!bt) bad.push('écran : pas de bouton pour clore ' + nom(m));
