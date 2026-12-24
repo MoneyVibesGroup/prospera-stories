@@ -274,3 +274,17 @@ depuis `dev` `9fc92a3`. `balance-service` : rien (la décomposition ne change pa
 - tests neufs rouges sur l'ancien code (3), verts après ;
 - pile réelle, `gate-1263` **31/31** : POST `00` et PATCH `0000` → 422 `SUFFIXE_FORME` ; `521100` non affecté mais pas nommé,
   `521199` nommé ; bailleurs + non affecté = combiné sur 37 lignes.
+
+## Amendement du 24/12/2026 : les bailleurs du jour du gel sont scellés dans la liasse
+
+Écrit par A pour C, à la demande de C, en écrivant l'écran FE-189. bilan-service #251 (`c-ebnl-suivi-corrections`,
+**brouillon** : lot de tests déposé, résultat non connu ; vrai MongoDB et recette réelle à jouer par C). C remet la PR sur
+`dev` après #250 et régénère `openapi.json`. L'écran (front #162) se fusionne après elle.
+
+- **Le défaut** : la vue par bailleur d'une liasse figée lisait le registre du jour. Changer un nom ou un suffixe, ou ajouter
+  un bailleur, changeait le tableau d'une liasse déjà validée.
+- **Au gel**, la liste `{ code, nom, suffixe }` est rangée dans la liasse figée, à côté de l'exécution budgétaire : l'empreinte
+  la couvre. SYCEBNL seulement. Elle est lue avant la transaction, par un port (`bilan` n'importe pas `ebnl`).
+- **`GET …/par-bailleur`** lit cette liste quand la liasse en porte une (liste vide : `AUCUN_BAILLEUR`), sinon le registre.
+  Rouvrir la liasse revient au registre du jour. Une liasse figée avant ce changement lit le registre, comme avant.
+- **Pas de `409` sur le registre** : un bailleur appartient au dossier, pas à un exercice ; il reste modifiable.
