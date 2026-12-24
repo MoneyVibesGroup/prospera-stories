@@ -1142,6 +1142,14 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-24, STORY-1319 — les échéances d'un dossier sur un mois (`prospera-fiscal-service`, annoncé avant le code ; → B pour STORY-1318).**
+  Route neuve `GET /api/v1/dossiers/{dossierId}/obligations/echeances?echeanceDu&echeanceAu` (62 jours au plus), au jeton du membre, mêmes
+  gardes que `obligations/calendrier`. Rend `lignes[]` avec la date à montrer déjà calculée, `sansDate {nombre, lignes}`, `ecartees`, `complet`,
+  et `etabli.{fiscal,social}.etat` : `ETABLI`, `A_CONFIRMER`, `NON_ETABLI`, avec des motifs nommés par année et par mois de paie.
+  Dossier inconnu, d'ailleurs, hors portée, archivé ou pas encore projeté : **404 `DOSSIER_INTROUVABLE`**, jamais une liste vide.
+  Rien d'existant ne change. Les calculs faits avant cette story rendent `A_CONFIRMER` jusqu'à la dérivation suivante. Fiche et exemples :
+  `stories/STORY-1319.md`.
+
 - **2026-12-23, STORY-1311 — la table des transitions `2026.3` (`prospera-sinistres-service`, annoncé avant le code).** Tout
   nouveau dossier s'ouvre sous `2026.3` ; `2026.1` et `2026.2` restent, inchangées, pour les dossiers déjà ouverts. Ligne
   neuve **`14b`** (route unique, champ `ordre` de la 14) : `EN_VALIDATION → ORDRE_EMIS`, `ACC`, conditions
