@@ -24,7 +24,7 @@
 | 14 | STORY-1282 automatisations planifiées (lot 4) | D | `prospera-ia-service` (`src/modules/automatisations`, après 1281) | **code** (17/12) : à intégrer par le poste 1 (après #16) | ia #18 |
 | 15 | STORY-1285 lettre adaptée pour un client (lot 4) | C | `prospera-cabinet-service` (module `missions`, empilée sur #15) | **done** (20/12) : intégrée par le poste 1, dev `af8b6d1` | cabinet #16 |
 | 16 | STORY-1286 modèle de base 2027.1 à variantes (lot 4) | C | `prospera-cabinet-service` (module `missions`, après 1285) | **done** (20/12) : intégrée par le poste 1, dev `46fbd80` | cabinet #17 |
-| 17 | STORY-1273 score de santé du dossier (lot 4) | B | `prospera-ia-service` (module propre `sante-dossier`) | **code** (18/12) : à intégrer par le poste 1 | ia #19 |
+| 17 | STORY-1273 score de santé du dossier (lot 4) | B | `prospera-ia-service` (module propre `sante-dossier`) | **done** (24/12) : intégrée par le poste 1, dev `8b12b24` | ia #19, puis #45 |
 | 18 | STORY-1251 contrôle de balance qui explique (lot 5, lot 9 du plan) | B | `prospera-ia-service` (module propre `controle-balance`) | **done** (21/12) : intégrée par le poste 1, dev `16730b5` | ia #20 |
 | 19 | STORY-1250 rattachement d'un compte inconnu, écart annoncé / recalculé (lot 5, lot 9 du plan) | B | `prospera-ia-service` | **done** (21/12) : intégrée par le poste 1, dev `0e61638` | ia #21 |
 | 20 | STORY-1252 trésorerie à 13 semaines et dossiers fragiles (lot 5, lot 9 du plan) | B | `prospera-ia-service` | **done** (21/12) : intégrée par le poste 1, dev `36699a3` | ia #22 |
@@ -112,7 +112,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 3 | STORY-1276 aide au contrôle fiscal | ia #10 | #5 fusionnée ; inscription au pack cabinet (1248) | ✅ fusionnée le 21/12 (#28), dev `eac061e` |
 | 4 | STORY-1277 optimisation fiscale légale | ia #11 | #10 fusionnée ; inscription au pack cabinet (1248) | ✅ fusionnée le 21/12 (#29), dev `800efcc` |
 | 5 | STORY-1254 bilan en langage clair | ia #13 | 1248 fusionnée ; inscription au pack cabinet | ✅ fusionnée le 21/12 (#30), dev `f47296f` |
-| 6 | STORY-1273 score de santé du dossier | ia #19 | 1248 fusionnée ; inscription au pack cabinet (ligne `dossier/sante@1`, module à confirmer) ; conflit trivial possible avec #13 (`ia.module.ts`) | |
+| 6 | STORY-1273 score de santé du dossier | ia #19 | 1248 fusionnée ; inscription au pack cabinet (ligne `dossier/sante@1`, module à confirmer) ; conflit trivial possible avec #13 (`ia.module.ts`) | ✅ fusionnée le 24/12 (#45), dev `8b12b24` ; plateforme #71, #72, catalogue #157 |
 | 7 | STORY-1251 contrôle de balance qui explique | ia #20 | 1248 fusionnée ; inscription au pack cabinet (ligne `balance/controle-explique@1`, module `balance`) ; conflit trivial possible avec #13 et #19 (`ia.module.ts`) | ✅ fusionnée le 21/12 (#31), dev `16730b5` |
 | 8 | STORY-1250 rattachement d'un compte inconnu | ia #21 | 1248 fusionnée ; inscription au pack cabinet (lignes `balance/rattachement@1` et `balance/rattachement-recalcule@1`, module `balance`) ; conflit trivial possible avec #13, #19, #20 (`ia.module.ts`) | ✅ fusionnée le 21/12 (#32), dev `0e61638` |
 | 9 | STORY-1252 trésorerie à 13 semaines et dossiers fragiles | ia #22 | 1248 fusionnée ; inscription au pack cabinet (ligne `cabinet/tresorerie-13-semaines@1`, module `comptabilite`) ; conflit trivial possible avec #13, #19, #20, #21 (`ia.module.ts`) | ✅ fusionnée le 21/12 (#33), dev `36699a3` |

@@ -1125,11 +1125,14 @@ reserved_ranges:
       execution:demander, portee:portefeuille) ; exécutant assistant + faits ia.execution.* ; portée des dossiers par public.ts d'ia.
       1282 part de la branche MNV-1281.
   - range: "STORY-1273"
-    status: "code"
+    status: "done"
     owner: "Groupe B, lot 10 n° 17 (EPIC-249, 8 pts) — score de santé du dossier client : note expliquée, variables fermées, jamais bloquant ; prospera-ia-service (module propre)"
     source_doc: "prospera-stories/stories/STORY-1273.md"
     reserved_on: "2026-12-08"
     note: >-
+      DONE le 2026-12-24 : intégrée par le poste 1, prospera-ia-service #45 (dev 8b12b24, remplace #38 et #19), prospera-plateforme #71
+      (contrats-ia-v13 : pack 2026.8) et #72 (contrats-ia-v14 : pack 2026.9, ligne EN_SERVICE, clause C11 de comptabilite 0.29.0),
+      catalogue #157 (comptabilite 0.29.0) ; pas de livraison à un cabinet avant ia #42 ; détail dans la fiche (D-1273-12, -13).
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : prise le 2026-12-17 par le poste 2, codée sans Docker, rendue en `code`
       (PR non fusionnée) pour intégration par le groupe B sur le poste 1. Aucune session du poste 1 ne la prend.
       CODE le 2026-12-18 : prospera-ia-service PR #19 (base dev, NON fusionnée, tête 126e5f3), docs #1584 ; eslint 0, tsc 0, build OK,
