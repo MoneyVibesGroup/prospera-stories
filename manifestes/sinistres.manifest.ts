@@ -324,6 +324,13 @@ export const MANIFESTE_SINISTRES = {
     'GET /api/v1/sinistres/pilotage/cockpit', // STORY-1345 : le cockpit du rôle, calculé à la lecture (FR-206, FR-207, FR-228), figée
     'GET /api/v1/sinistres/pilotage/indicateurs/{code}/lignes', // STORY-1345 : la liste qu'un nombre du cockpit compte (FR-212), figée
     'GET /api/v1/sinistres/pilotage/indicateurs/{code}/export', // STORY-1345 : la même liste en tableur (FR-213), figée
+    'GET /api/v1/sinistres/controle/plan', // STORY-1346 : le plan de contrôle et ses verdicts, figée
+    'GET /api/v1/sinistres/controle/constats', // STORY-1346 : les constats, datés et référencés, figée
+    'GET /api/v1/sinistres/controle/files', // STORY-1346 : les files de l’auditeur, figée
+    'GET /api/v1/sinistres/controle/echantillons/{periode}', // STORY-1346 : l’échantillon tiré au sort du mois, figée
+    'GET /api/v1/sinistres/controle/revues/{periode}', // STORY-1346 : la revue mensuelle et ses visas, figée
+    'GET /api/v1/sinistres/controle/piste-audit', // STORY-1346 : la piste d’audit (AUD), figée
+    'GET /api/v1/sinistres/controle/piste-audit/export', // STORY-1346 : la piste d’audit en CSV (FR-138), figée
     'GET /api/v1/instance/sinistres/{organisationId}/export',
   ],
 
