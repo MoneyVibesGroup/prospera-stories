@@ -139,8 +139,7 @@ n'est affirmé sur le paiement.
 | `REGLEMENT_PARTIEL` | `true` | « déclarée ; reste {montant} FCFA à payer » (« 150 000 ») ; `reste` absent : « déclarée ; reste un montant à payer » |
 | `DEPOSEE_SANS_REGLEMENT` | `true` | « déclarée ; aucun règlement enregistré » |
 | `RESTE_A_RELIRE` | `true` | « déclarée ; règlement à vérifier » |
-| `SANS_MONTANT` | `true` | « déclarée » |
-| `RIEN_A_REGLER`, `REGLEE_A_CONFIRMER`, `PAYEE`, ou `payee: true` | `false` | `null` |
+| `RIEN_A_REGLER`, `SANS_MONTANT`, `REGLEE_A_CONFIRMER`, `PAYEE`, ou `payee: true` | `false` | `null` |
 | absent ou inconnu, `deposee: true` | `true` | « déclarée ; à payer s'il reste un montant dû » |
 | absent ou inconnu, `deposee: false` | `true` | `null` |
 
@@ -423,7 +422,7 @@ La maquette validée prévoit l'envoi « par e-mail, en pièce jointe ». Notifi
 | D-1318-10 | « œ » s'écrit désormais. Une lettre hors de l'alphabet du PDF perd son accent ; un autre signe devient « ? ». |
 | D-1318-11 | La remise est gardée dans le document de l'envoi : aucune migration, les anciens envois rendent `remise: null` et `arrete: null`. |
 | D-1318-12 | Une remise illisible (état inconnu, nombres incohérents) est ignorée et journalisée ; la consommation continue. |
-| D-1318-13 | Chaque échéance porte `aRappeler` et `mention` (§ 4), pour que l'écran et le PDF disent les mêmes mots sans recalcul. `DEPOSEE_SANS_REGLEMENT` n'est pas la preuve d'un dû : jamais « à payer » dessus. Une DSF déposée (`SANS_MONTANT`) reste listée, « (déclarée) ». `reste` est en unités mineures, le franc pour les devises tenues (XOF, XAF). |
+| D-1318-13 | Chaque échéance porte `aRappeler` et `mention` (§ 4), pour que l'écran et le PDF disent les mêmes mots sans recalcul. `DEPOSEE_SANS_REGLEMENT` n'est pas la preuve d'un dû : jamais « à payer » dessus. Une DSF déposée (`SANS_MONTANT`) n'a rien à payer : elle n'est pas rappelée. `reste` est en unités mineures, le franc pour les devises tenues (XOF, XAF). |
 
 Le manifeste passe à 0.34.0 : la lecture `…/apercu` et le fait consommé `notification.reporting.remise@1`. **À déployer
 dans cet ordre** : auth-service, puis comptabilité (sans la route d'auth, tout envoi est refusé, 503
