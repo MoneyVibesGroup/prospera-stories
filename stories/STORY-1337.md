@@ -1,6 +1,6 @@
 # STORY-1337 : les traités de réassurance par millésime et la cession de chaque dossier
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-24 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-24 **avant le code** ; code rendu le 2026-12-24 : assurance PR **#28** (`MNV-1337`, tête `5ea3538`, base `dev`), non fusionnée, à intégrer par le poste 1.
 
 **Complexité :** forte (traités versionnés sans écrasement, deux sources — saisie et LC —, un calcul de cession rejoué à chaque mouvement de provision et rangé en mouvement, un contexte de dossier lu d'un fait de `sinistres`, un seuil de sinistre majeur qui range un avis « à aviser »)
 
@@ -70,3 +70,13 @@ Une provision de 30 millions sur un sinistre incendie de 2026 n'est pas à la ch
 
 - 1338 : la clé de coassurance ; 1339 : l'état PSAP ; 1340 : l'export comptable.
 - L'envoi physique et l'accusé de l'avis au réassureur (B, notification) ; le recalcul d'office d'un portefeuille à une nouvelle version de traité ; la cession des règlements (`paiement`).
+
+---
+
+## Livraison (poste 2)
+
+**Prouvé (sans Docker) :** `tsc --noEmit` et `npm run build` verts ; ESLint sur les fichiers touchés (hors `␍` des fichiers CRLF) ; quatre suites neuves dans `traites/` (82 tests : pur, services, rôles, démonstration, LC, contexte tardif, avis unique, écriture concurrente) ; e2e neuf `assurance-traites` 12/12 et `assurance-provisions` 7/7 (le module Kafka natif, sans prébuild win32, doublé par un stub hors dépôt) ; `app.module.injection`, `app-cablage` et `app.module.invariant` verts avec ce stub (câblage Nest du nouveau contrôleur, des services et du consommateur) ; suite complète 2419 verts. Invariants du service mis à jour : 8 consommateurs, 13 contrôleurs gardés, portée (`assurance/reassurance`), devise lue des paramètres (jamais en dur). **Dix mutations rougies** : millésime pris au mouvement, « sans traité » cédé à zéro, excédent lu sur le brut, avis en double, décision sans cession, seuil strict, `GEST` saisit, contexte sans recalcul, version écrasée, LC sans priorité. Les 4 suites restantes rouges (`provisions.service.spec` empreintes des schémas, `referentiel-assets`, `bundled-artifact-source`) sont les empreintes de fichiers CRLF de ce poste, déjà rouges avant.
+
+**Décisions** : D-1337-1 → 11 (fiche) ; en plus, `TRAITE_INCHANGE` (une saisie identique à la version en vigueur est refusée) et `TRAITE_TENU_PAR_LE_LC` ; un traité du LC sans devise lisible est ignoré. Q-PO-1337-1 → 4 : défauts appliqués. **Copie de schéma** : `sinistres.dossier.changed` copié à l'octet dans `contrat/consommes` (plateforme dev `66f0651`, empreinte `9016e53d…`), aucun schéma publié neuf.
+
+**Reste au poste 1** : `docker compose up` ; e2e sur vrai MongoDB (la transaction mouvement + cession + avis, les index uniques `une_cession_par_numero`, `un_avis_par_dossier_et_traite`, `une_version_par_traite`, `un_contexte_par_dossier`) ; consommateur Kafka réel du groupe `assurance.sinistres-dossier` ; rebase de la pile 1338 → 1340 sur #28. **Demande à B** : l'envoi de l'avis au réassureur (`GET /api/v1/assurance/reassurance/avis?etat=A_AVISER`).

@@ -9,6 +9,7 @@
   `prospera-assurance-service` (module `assurance`, hors de la comptabilité CIMA éteinte), branches `MNV-1337` →
   `MNV-1340` empilées sur `dev`. Le triangle de liquidation, le boni/mali et les données CRCA (FR-189 fin, FR-192)
   attendent les montants payés de `paiement` : non pris. Suivi : `coordination/journal-poste-2.md`.
+- 🖥 STORY-1337 — **code** : assurance PR #28 (`MNV-1337`, base `dev`), non fusionnée, à intégrer par le poste 1. Les traités de réassurance par millésime (quote-part, excédent de sinistre ; versionnés sans écraser ; `DT`/`DG` saisissent, `GEST`/`CPT` lisent ; démonstration marquée ; LC reçu), la cession de chaque dossier rangée en mouvement à chaque mouvement de provision effectif, l'avis « à aviser » au seuil majeur ; 10 mutations rouges. Reste au poste 1 : `docker compose up`, e2e MongoDB, consommateur Kafka. Demande à B : envoyer l'avis au réassureur (notification).
 - 🖥 **Poste 2, lot 7 (24/12) — STORY-1322 → 1326 réservées** (EPIC-213 : la recherche unique, ses filtres et sa
   mesure de volume, le journal des consultations, la fiche « répondre pendant l'appel », les réclamations), sans Docker,
   sans paiement. `prospera-sinistres-service`, dossiers neufs du module `sinistres` (`recherche/`, `consultations/`,
