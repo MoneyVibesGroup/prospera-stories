@@ -487,6 +487,10 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 ## Demandes aux autres groupes
 
+- **→ D (2026-12-24, STORY-1321) : un modèle d'e-mail et un champ de la console.** — ouverte ; le modèle avant le code d'auth, le champ à votre prochaine passe de console.
+  - **Notification** : modèle `alerte-changement-email-echec`, e-mail, fr et en, sans surcharge, `auth-service` seul appelant ; variables `nom`, `membre`, `motif` ; aucune adresse, aucun lien. Proposition : objet « Une alerte de sécurité n'a pas pu être envoyée » ; texte « {{membre}} a changé d'adresse e-mail. L'alerte envoyée à son ancienne adresse n'est pas partie après 72 heures. Motif : {{motif}}. Joignez cette personne autrement : son ancienne adresse est sur sa fiche, dans la console. »
+  - **Console** : `derniereAlerte` sur la fiche du compte. `EN_COURS` : « Alerte en cours d'envoi » ; `ACCEPTEE` : « Alerte remise au service d'envoi », jamais « reçue » ; `ECHOUEE` : « Alerte non envoyée », le motif et l'ancienne adresse. Et la vérification d'une ancienne adresse (route ci-dessus).
+
 - **→ C (2026-12-24, STORY-1318, arbitrages 33 et 34) : aligner la maquette du reporting mensuel.** — ouverte.
   - Sous la prévision : « Prévision faite avec ce que vos clients doivent et ce que vous devez à vos fournisseurs. Elle ne compte ni les salaires, ni les cotisations, ni les impôts, ni les remboursements d'emprunt. » ; retirer « et aux organismes ».
   - Les deux libellés des charges : « Intérêts et frais bancaires » (au lieu de « Intérêts de l'emprunt ») et la ligne « Les matières et fournitures ».
@@ -1137,6 +1141,12 @@ STORY-1073 le 24/11, **sont rendus à B le 25/11** (passation ci-dessous).
 
 
 ## ⚠ Contrats
+
+- **2026-12-24 : STORY-1321, `auth-service`, l'alerte à l'ancienne adresse quand un compte change d'e-mail — annoncé avant le code** (après la branche des invitations). Contrat complet et exemple JSON : `stories/STORY-1321.md`, § 3. Ajouts seuls.
+  - **Champ neuf `derniereAlerte: { type, etat, motif, le, changementLe, ancienneAdresse } | null`** sur `members[]` de `GET /admin/organizations/{id}` et sur `GET /admin/users`, pour `PLATFORM_ADMIN` et `PLATFORM_SUPPORT` ; clé absente pour tout autre rôle et sur son propre compte. `ancienneAdresse` : `null` sauf si l'alerte a échoué.
+  - **Route neuve** : `POST /admin/users/{id}/ancienne-adresse/verification` `{ adresse }` → `{ resultat: "CONFIRMEE" | "DIFFERENTE" | "INCONNUE" }`, mêmes rôles.
+  - **L'auteur du changement n'apprend jamais un échec.** Rien ne change dans ses réponses ni dans `GET /users`.
+  - **Effet neuf** : changer d'adresse annule le lien « mot de passe oublié » en cours ; changer son mot de passe annule la demande de changement d'adresse en cours.
 
 - **2026-12-24 (suite) : `auth-service`, l'invitation d'un membre ou d'un opérateur qui ne part pas se voit aussi — annoncé avant le code.** Même défaut, même mécanisme et mêmes mots que l'entrée du même jour sur les clients (`CANAL_PAS_PRET`, `derniereRemise`). Ici, tout part par e-mail.
   - **Refus neuf, avant toute écriture** : `422 CANAL_PAS_PRET` (`canal: "EMAIL"`, `motif`) sur `POST /users`, `POST /users/{id}/resend-invitation`, `POST /admin/users`, `POST /admin/organizations/{id}/resend-invitation`. Aucun compte créé ; au renvoi, le lien en cours reste valable et le quota de 3 renvois par heure n'est pas entamé. Pour un opérateur, l'état lu est celui de la plateforme. Notification muette, en panne ou ancienne : on laisse passer.
