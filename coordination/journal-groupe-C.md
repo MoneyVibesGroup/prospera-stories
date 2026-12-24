@@ -4,6 +4,11 @@
 
 ## État
 
+- 🖥 **Poste 2, lot 7 (24/12) — STORY-1322 → 1326 réservées** (EPIC-213 : la recherche unique, ses filtres et sa
+  mesure de volume, le journal des consultations, la fiche « répondre pendant l'appel », les réclamations), sans Docker,
+  sans paiement. `prospera-sinistres-service`, dossiers neufs du module `sinistres` (`recherche/`, `consultations/`,
+  `fiche/`, `reclamations/`), branches `MNV-1322` → `MNV-1326` empilées sur `MNV-1295` (pile du lot 6). Aucune
+  transition de la table touchée : pas de collision voulue avec 1311 → 1298. Suivi : `coordination/journal-poste-2.md`.
 - **STORY-1263, correctif Q-PO-1263-7 — FUSIONNÉ le 23/12** : bilan-service #238 (`dev` `c98dddc`), `gate-1263` 31/31. Un
   suffixe fait de zéros est refusé au registre des bailleurs et n'est plus nommé dans « suffixes non déclarés ». Fiche :
   `stories/STORY-1263.md`.

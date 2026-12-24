@@ -54,9 +54,17 @@
 | 44 | STORY-1307 la visite : « Y aller », clôture à moins de 200 m ou avec un motif, une seule visite comptée (lot 6 groupe 2, EPIC-233) | D | `prospera-terrain-service (module terrain)` (empilée sur 1306) | **code** (19/12) : à intégrer par le poste 1 (après #5) | terrain #6 |
 | 45 | STORY-1308 la commande et l'encaissement d'espèces en visite, la remise de caisse et son écart (lot 6 groupe 2, EPIC-233) | D | `prospera-terrain-service (vers commande et paiement)` (empilée sur 1307) | **code** (20/12) : à intégrer par le poste 1 (après #5, #6) | terrain #7 |
 | 46 | STORY-1309 la vue du superviseur : la tournée telle qu'elle s'est passée (backend seul ; l'écran de prospera-app reste à D) (lot 6 groupe 2, EPIC-233) | D | `prospera-terrain-service (module terrain)` (empilée sur 1308) | **code** (20/12) : terrain #8 (`MNV-1309`, base `MNV-1308`, tête 9283f67, non fusionnée) : à intégrer par le poste 1 (après #5, #6, #7) | — |
+| 47 | STORY-1322 l'index de recherche `sinistres_recherche` et la recherche unique : sept critères (nom, police, téléphone, immatriculation, numéro de sinistre, `DEC-`, `ARC-`), accents et casse ignorés, repli par préfixe, mots cumulés, téléphone à l'égalité par index aveugle, portée du rôle, 3 caractères au moins (lot 7, EPIC-213) | C | `prospera-sinistres-service` (empilée sur 1295) | en cours (24/12) | — |
+| 48 | STORY-1323 les filtres cumulables de la recherche, le regroupement sous la police, la ligne de résultat (origine, étape, dernière action, cote physique affichée), et la mesure de volume : 5 s au 95e centile sur 50 000 dossiers (lot 7, EPIC-213) | C | `prospera-sinistres-service` (empilée sur 1322) | prévue (24/12) | — |
+| 49 | STORY-1324 le journal des consultations : chaque ouverture de dossier, de fiche ou de résultat tracée (qui, quand, écran, donnée sensible lue), refus tracés, ajout seul et chaîné, lu par AUD seul, « mon historique », export (lot 7, EPIC-213) | C | `prospera-sinistres-service` (empilée sur 1323) | prévue (24/12) | — |
+| 50 | STORY-1325 la fiche « répondre pendant l'appel » : identité, étape, pièces x sur y, cinq montants distincts, dernière et prochaine action, fraîcheur du LC, origine, échanges ; provision et santé selon le rôle ; téléphone masqué et révélé par un geste tracé (lot 7, EPIC-213) | C | `prospera-sinistres-service` (empilée sur 1324) | prévue (24/12) | — |
+| 51 | STORY-1326 les réclamations des assurés : enregistrées et rattachées au dossier, accusé J+5, réponse J+30, escalade J+60 au DG, verdict fondée / non fondée avec preuve, plan d'action de la qualité à 3 réclamations sur un motif en 365 jours ; le dossier n'est jamais modifié (lot 7, EPIC-213) | C | `prospera-sinistres-service` (empilée sur 1325) | prévue (24/12) | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
+
+**24/12 : lot 7 réservé (consigne de l'utilisateur : « fais évoluer le backend des sinistres sans toucher au paiement
+ni à Docker »).** STORY-1322 → 1326 (EPIC-213), une sous-session par story, PR empilées sur `MNV-1295`.
 
 🏁 lot 6 terminé (1290 → 1295 en `code`, pile #34 → #39 à intégrer dans l'ordre)
 
