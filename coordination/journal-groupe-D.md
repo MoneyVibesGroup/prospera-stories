@@ -5,6 +5,14 @@
 
 ## État
 
+- 🖥 **poste 2 : STORY-1327 → 1336 réservées (24/12), backend seul, sans toucher à `paiement-service`** (lot 7 du
+  poste 2, distributeur suite, consigne de l'utilisateur du 24/12). Recouvrement (sur MNV-1304) : 1327 zone du tiers et
+  portée du dossier, 1328 prévision d'encaissement et provision (FR-117). Terrain (sur MNV-1309) : 1329 consommateurs
+  des commerciaux et de l'état des tiers, plan proposé chaque soir ; conquête EPIC-238 (`conquete-objectifs`) : 1330
+  zones non couvertes et prospects (FR-76, 77), 1331 entonnoir et garde-fous (FR-78, 79), 1332 ouverture, survie,
+  valeur nette (FR-80 → 82), 1333 passation (FR-83), 1334 objectifs, atterrissage (FR-84, 85), 1335 mix, marge,
+  distribution numérique (FR-86). En dernier : 1336 visite de recouvrement aller-retour (FR-121, FR-102). Écrans à D.
+  **Aucune session du poste 1 ne les prend.** Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1300 — **code** (19/12) : recouvrement PR #3 (base dev, non fusionnée, tête 12c5d27), à intégrer par le poste 1 : le dossier de recouvrement par tiers, ouvert depuis les créances échues (EPIC-235), `prospera-recouvrement-service`. Prouvé : eslint, tsc, build, 127 tests neufs (434 verts, 2 suites Kafka rouges aussi sur dev), mutations 30/30. Reste au poste 1 : `docker compose up`, `test:int` sur vrai MongoDB, droit `recouvrement:creance:abandonner` (→ B). 1301 → 1305 s'empilent sur `MNV-1300`. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1301 — **code** (19/12) : recouvrement PR #4 (base `MNV-1300`, non fusionnée, tête d0bdf2b), à intégrer par le poste 1 après #3 : l'échelle d'escalade paramétrable (versionnée, tracée) et la file du jour triée par valeur espérée (EPIC-235, FR-114 et FR-120), `prospera-recouvrement-service`. Prouvé : eslint, tsc, build, 80 tests neufs (514 verts, 2 suites Kafka rouges aussi sur dev), mutations 40/40. Rien n'est exécuté : port `EXECUTEURS_DE_PALIER` pour 1302/1304/1305. Reste au poste 1 : `docker compose up`, `test:int`, `regle:definir` à DIST_ADMIN et au DAF (→ B). 1302 → 1305 s'empilent sur `MNV-1301`. Suivi : `coordination/journal-poste-2.md`.
 - 🖥 STORY-1302 — **code** (20/12) : recouvrement PR #5 (base `MNV-1301`, non fusionnée, tête b791e79) et notification PR #108 (additive), à intégrer par le poste 1 après #3, #4 : la relance qui part vraiment, WhatsApp avec repli SMS, dite envoyée au seul accusé de `notification` (EPIC-235, FR-115 du PRD), `prospera-recouvrement-service`. Prouvé : eslint, tsc, build, 53 suites vertes sur 56 (2 suites Kafka rouges aussi sur dev), contrats de dépôt sur copies en mémoire, HTTP avec les vraies gardes, mutations 26/26. Reste au poste 1 : `docker compose up`, `test:int` (`relances.int-spec.ts`), Kafka, jeton `recouvrement-service` chez notification, un envoi réel. 1303 → 1305 s'empilent sur `MNV-1302`. Suivi : `coordination/journal-poste-2.md`.
