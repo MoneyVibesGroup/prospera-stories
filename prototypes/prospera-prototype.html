@@ -8574,10 +8574,10 @@
               <script type="application/json" id="prrData">{"auj":"2026-11-30","prix":25000,"programme":{"version":1,"depuis":"2026-06-01","prefixe":"FONDATEUR","moisParrain":3,"moisFilleul":1,"delaiJours":30,"plafondAn":12},"jourRenouvellement":15,"echeance":"2026-12-15","cabinets":[{"id":"moi","nom":"Cabinet Diallo & Associés","court":"Diallo","nif":"4000000001","code":"FONDATEUR-DIALLO"},{"id":"c2","nom":"Cabinet Mensah Conseil","court":"Mensah","nif":"4000000002","code":"FONDATEUR-MENSAH"},{"id":"c3","nom":"Agbeko Compta & Audit","court":"Agbeko","nif":"4000000003","code":"FONDATEUR-AGBEKO"},{"id":"c4","nom":"Diallo Conseil","court":"Diallo","nif":"4000000001","code":"FONDATEUR-DIALLO-2"}],"moi":{"paye":true,"premierPaiementLe":"2026-01-12","parrain":null,"impaye":false},"filleuls":[{"id":"f1","nom":"Cabinet Mensah Conseil","inscritLe":"2026-01-28","paiementLe":"2026-02-10","remboursementLe":null,"resiliationLe":null,"annule":null,"appliqueLe":"2026-04-15","programme":1},{"id":"f2","nom":"Agbeko Compta & Audit","inscritLe":"2026-04-20","paiementLe":"2026-05-04","remboursementLe":null,"resiliationLe":null,"annule":null,"appliqueLe":"2026-07-15","programme":1},{"id":"f3","nom":"Cabinet Amouzou & Fils","inscritLe":"2026-10-05","paiementLe":"2026-10-21","remboursementLe":null,"resiliationLe":null,"annule":null,"appliqueLe":null,"programme":1},{"id":"f4","nom":"Cabinet Lawson Expertise","inscritLe":"2026-10-20","paiementLe":"2026-11-12","remboursementLe":null,"resiliationLe":null,"annule":null,"appliqueLe":null,"programme":1},{"id":"f5","nom":"Cabinet Tévi Gestion","inscritLe":"2026-11-24","paiementLe":null,"remboursementLe":null,"resiliationLe":null,"annule":null,"appliqueLe":null,"programme":1},{"id":"f6","nom":"Cabinet Adjovi Compta","inscritLe":"2026-09-20","paiementLe":"2026-10-02","remboursementLe":"2026-10-20","resiliationLe":null,"annule":null,"appliqueLe":null,"programme":1}],"lien":{"hote":"https://app.prospera.example/inscription?code="},"plus":{"f7":{"id":"f7","nom":"Cabinet Gbadamassi","inscritLe":"2026-11-02","paiementLe":"2026-11-14","remboursementLe":null,"resiliationLe":null,"annule":null,"appliqueLe":null,"programme":1}},"attendu":{"gagnes2026":9,"aAppliquer":3,"nouvelleDate":"2027-03-15","le1212":12,"nouvelleDate1212":"2027-06-15"}}</script>
               <div class="dc-note" data-note><b>FE-178 · le parrainage entre cabinets, côté cabinet (STORY-1208 → 1211, EPIC-282).</b> Écrans pour <code>prospera-paiement-service</code> (dossier <code>parrainage</code>, lot 8 de C : <b>1208, 1209, 1210 et 1211 non commencées</b>) ; la console commerciale est AP-63. <b>Où.</b> Sur la page « Abonnement » qui existe déjà (sa carte « Essentiel cabinet » ne change pas), parce que l’abonnement, son prix et sa date de renouvellement sont là, et que c’est là que le parrain voit ce que le parrainage change pour lui. Le champ du code est dans <b>l’inscription</b> (onglet « Enveloppe publique (auth) », « Créer votre cabinet »).
   <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
-  <li><b>Un geste, en tête</b> : « Parrainer un confrère » montre le code (<code>FONDATEUR-DIALLO</code>), le lien qui le remplit, et deux boutons qui envoient le lien déjà rédigé : <b>WhatsApp</b> (un simple lien <code>wa.me</code>, aucune intégration) et <b>e-mail</b> (<code>mailto:</code>). Copier le code, copier le lien. Une phrase dit ce que gagne chacun : <b>3 mois pour vous</b> quand le confrère a payé et gardé son abonnement 30 jours, <b>1 mois offert pour lui</b> à son premier paiement.</li>
+  <li><b>Un geste, en tête</b> : « Parrainer un confrère » montre le code (<code>FONDATEUR-DIALLO</code>), le lien qui le remplit, et deux boutons qui envoient le lien déjà rédigé : <b>WhatsApp</b> (un simple lien <code>wa.me</code>, aucune intégration) et <b>e-mail</b> (<code>mailto:</code>). Copier le code, copier le lien. Une phrase dit ce que gagne chacun : <b>3 mois pour vous</b> quand le confrère a payé et gardé son abonnement 30 jours, <b>1 mois offert pour lui</b>, ajouté à son abonnement 30 jours après son premier paiement, s’il le garde.</li>
   <li><b>Mes mois gagnés</b> : la jauge (« 9 mois gagnés sur 12 cette année », soit 225 000 F d’abonnement offerts au prix de la page) et la <b>nouvelle date de renouvellement</b> (« se renouvelle normalement le 15/12/2026 ; avec vos 3 mois gagnés, il passe au 15/03/2027 : rien à payer d’ici là »). Le plafond atteint est dit en toutes lettres ; un abonnement impayé <b>garde</b> les mois gagnés (ils s’ajoutent à la régularisation).</li>
   <li><b>Mes filleuls</b> : une ligne par cabinet parrainé, un statut en un mot (<b>En attente</b>, <b>Validé</b>, <b>Annulé</b>) et <b>une phrase</b> qui dit pourquoi et quand (« En attente : sera validé le 12/12 si son premier paiement n’est pas remboursé et s’il ne résilie pas. Vous gagnerez alors 3 mois. »). Un parrainage n’est <b>jamais validé à la création du compte</b> : tant que le filleul n’a pas payé, la ligne le dit (« Rien n’est validé avant son premier paiement »).</li>
-  <li><b>À l’inscription</b> : un champ « Code de parrainage (facultatif) », <b>rempli quand on arrive par le lien du parrain</b> (« Vous venez de la part du Cabinet Diallo &amp; Associés : 1 mois vous est offert à votre premier paiement »). Un code faux, inconnu ou celui de son propre cabinet <b>ne bloque jamais</b> : une phrase claire et « Continuer sans code » ; le compte se crée, et l’écran de confirmation dit si le code a été retenu.</li>
+  <li><b>À l’inscription</b> : un champ « Code de parrainage (facultatif) », <b>rempli quand on arrive par le lien du parrain</b> (« Vous venez de la part d’un confrère, avec le code FONDATEUR-DIALLO : il sera ajouté à votre cabinet à votre première connexion » ; le nom du parrain n’est connu qu’après). Un code faux, inconnu ou celui de son propre cabinet <b>ne bloque jamais</b> : une phrase claire et « Continuer sans code » ; le compte se crée, et l’écran de confirmation dit si le code a été retenu.</li>
   <li><b>« Ajouter un code » jusqu’au premier paiement</b>, depuis « Mon propre parrain » ; après le premier paiement, la phrase « C’est trop tard : le code s’ajoutait jusqu’à votre premier paiement ». Un cabinet déjà rattaché ne peut en avoir qu’un.</li>
   <li><b>Qui le voit</b> : <b>l’associé seulement</b> (rôle « Administrateur » de la matrice du cabinet : Awa Diallo, Emmanuel Koffi). Raison : le parrainage touche le prix de l’abonnement du cabinet, que seul l’associé gère ; un collaborateur voit une phrase qui le renvoie aux associés. La console (AP-63) peut, elle, rattacher un code à la place d’un cabinet jusqu’à son premier paiement (droit <code>parrainage:gerer</code>, motif tracé).</li>
   <li><b>Proposé pour STORY-1208 → 1211</b> (contrat à confirmer, rien n’existe sur <code>origin/dev</code> de <code>prospera-paiement-service</code>) : <code>GET /parrainage/mon-code</code> <code>{ code, lien, programme: { version, depuis, moisParrain, moisFilleul, delaiJours, plafondAn } }</code> ; <code>POST /parrainage/rattachement</code> <code>{ code }</code> (jusqu’au premier paiement ; refus nommés <code>PARRAINAGE_TROP_TARD</code>, <code>AUTO_PARRAINAGE</code> pour son propre code ou un cabinet de même NIF, <code>PARRAINAGE_DEJA_RATTACHE</code> : l’écran les traduit en phrases) ; <code>GET /parrainage/filleuls</code> <code>[{ cabinet, inscritLe, statut: EN_ATTENTE|VALIDE|ANNULE, valideLe?, annuleMotif?, moisCredites, plafondAtteint }]</code> ; <code>GET /parrainage/mes-mois</code> <code>{ gagnesCetteAnnee, plafondAn, aAjouterAuRenouvellement, nouvelleEcheance }</code>. Le rattachement se fait <b>après</b> la création du compte (D-L8-14 : la route d’inscription d’<code>auth-service</code>, <code>POST /auth/register</code>, n’est pas touchée) : le champ ne porte rien dans ce premier appel.</li>
@@ -48090,7 +48090,7 @@
       if (r.s === 'ANNULE') {
         if (r.m === 'remb') return 'Annulé : son premier paiement a été remboursé le ' + jjmmaa(r.le) + ', avant la fin des ' + P.delaiJours + ' jours. Aucun mois pour vous.';
         if (r.m === 'resil') return 'Annulé : il a résilié son abonnement le ' + jjmmaa(r.le) + ', avant la fin des ' + P.delaiJours + ' jours. Aucun mois pour vous.';
-        return 'Annulé par l’équipe Money Vibes le ' + jjmmaa(r.le) + ' : ' + fi.annule.motif + '. Aucun mois pour vous.';
+        return 'Annulé par l’équipe Money Vibes le ' + jjmmaa(r.le) + '. Pour en connaître la raison, écrivez à l’équipe Money Vibes. Aucun mois pour vous.';
       }
       if (r.s === 'VALIDE') {
         var q = r.mois === 0 ? 'le plafond de ' + P.plafondAn + ' mois est atteint cette année, aucun mois ajouté' : '+' + pl(r.mois, 'mois', 'mois') + ' pour vous' + (r.mois < P.moisParrain ? ' (le plafond de ' + P.plafondAn + ' mois est atteint)' : '');
@@ -48103,6 +48103,23 @@
     }
     var LIB = { ATTENTE: 'En attente', VALIDE: 'Validé', ANNULE: 'Annulé' };
 
+    /* le mois du filleul s'ajoute à la validation, pas au premier paiement (D-1211-7) */
+    function offertApres() {
+      return pl(P.moisFilleul, 'mois vous est offert : il s’ajoutera', 'mois vous sont offerts : ils s’ajouteront') + ' à votre abonnement ' + P.delaiJours + ' jours après votre premier paiement, si vous gardez votre abonnement jusque-là.';
+    }
+    function cadeauFilleul(r) {
+      if (r.s === 'ANNULE') return '';
+      var un = P.moisFilleul === 1, sien = un ? 'Son mois offert' : 'Ses mois offerts', est = un ? ' est acquis' : ' sont acquis', aj = un ? ' s’ajoutera' : ' s’ajouteront';
+      if (r.s === 'VALIDE') return sien + est + '.';
+      return r.f.paiementLe ? sien + est + (un ? ' : il' : ' : ils') + aj + ' à son abonnement à la validation.' : sien + aj + ' à son abonnement après son premier paiement, à la validation.';
+    }
+    function monMois(m) {
+      if (!m.paye) return offertApres();
+      var un = P.moisFilleul === 1, v = un ? 'Votre mois offert' : 'Vos ' + P.moisFilleul + ' mois offerts', le = plus(m.premierPaiementLe, P.delaiJours);
+      if (le <= R.auj) return v + (un ? ' a été ajouté' : ' ont été ajoutés') + ' à votre abonnement le ' + jjmmaa(le) + '.';
+      return v + (un ? ' est acquis' : ' sont acquis') + ' depuis votre premier paiement du ' + jjmmaa(m.premierPaiementLe) + (un ? ' : il s’ajoutera' : ' : ils s’ajouteront') + ' à votre abonnement le ' + jjmmaa(le) + ', si vous le gardez jusque-là.';
+    }
+
     /* ── un code saisi : à l'inscription (ctx 'insc') ou plus tard depuis l'abonnement (ctx 'ajout') ── */
     function verifCode(code, ctx) {
       var k = String(code || '').trim().toUpperCase();
@@ -48112,20 +48129,21 @@
       if (ctx === 'insc') {
         var org = document.getElementById('r-org');
         if (org && org.value.trim() && normal(org.value) === normal(c.nom)) return { kind: 'auto', c: c, msg: 'Ce code est celui de votre propre cabinet : un cabinet ne peut pas se parrainer lui-même. Continuez sans code.' };
-        return { kind: 'ok', c: c, msg: 'Code reconnu : ' + c.nom + '. ' + pl(P.moisFilleul, 'mois vous est offert', 'mois vous sont offerts') + ' à votre premier paiement.' };
+        return { kind: 'ok', c: c, msg: 'Nous vérifierons ce code à votre première connexion.' };
       }
       if (R.moi.parrain) return { kind: 'deja', c: c, msg: 'Votre cabinet est déjà rattaché à ' + (parCode(R.moi.parrain) || { nom: 'un parrain' }).nom + ' : on ne peut avoir qu’un seul parrain.' };
       if (R.moi.paye) return { kind: 'tard', c: c, msg: 'C’est trop tard : le code s’ajoutait jusqu’à votre premier paiement.' };
       if (c.id === 'moi') return { kind: 'auto', c: c, msg: 'C’est le code de votre propre cabinet : un cabinet ne peut pas se parrainer lui-même.' };
       if (c.nif === monCab().nif) return { kind: 'auto', c: c, msg: 'Ce code appartient à un cabinet qui a le même numéro fiscal que le vôtre : un cabinet ne peut pas se parrainer lui-même.' };
-      return { kind: 'ok', c: c, msg: 'Code ajouté : ' + c.nom + ' vous parraine. ' + pl(P.moisFilleul, 'mois vous est offert', 'mois vous sont offerts') + ' à votre premier paiement.' };
+      return { kind: 'ok', c: c, msg: 'Code ajouté : ' + c.nom + ' vous parraine. ' + offertApres() };
     }
 
     /* ── l'écran ── */
     function badge(s) { return '<span class="badge prr-b-' + s + '">' + LIB[s] + '</span>'; }
+    function cadeau() { return pl(P.moisFilleul, 'mois d’abonnement vous est offert', 'mois d’abonnement vous sont offerts'); }
     function message() {
       var c = monCab();
-      return 'Bonjour, j’utilise Prospera pour mon cabinet. Inscrivez-vous avec mon lien : votre premier mois est offert. ' + monLien();
+      return 'Bonjour, j’utilise Prospera pour mon cabinet. Inscrivez-vous avec mon lien : ' + cadeau() + ' après votre premier paiement. ' + monLien();
     }
     function carteCode() {
       var c = monCab(), msg = message();
@@ -48133,8 +48151,8 @@
         '<div class="prr-ligne"><span class="prr-k">Votre code</span><b class="prr-mono" data-prr-moncode>' + esc(c.code) + '</b><button type="button" class="btn btn-ghost btn-sm" data-prr-act="copier-code">' + IC.copy + ' Copier le code</button></div>' +
         '<div class="prr-ligne"><span class="prr-k">Votre lien</span><code class="prr-lien" data-prr-monlien>' + esc(monLien()) + '</code><button type="button" class="btn btn-ghost btn-sm" data-prr-act="copier-lien">' + IC.copy + ' Copier le lien</button></div>' +
         '<div class="prr-envoi"><a class="btn btn-primary" data-prr-wa target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">' + IC.wa + ' Envoyer par WhatsApp</a>' +
-        '<a class="btn btn-ghost" data-prr-mail href="mailto:?subject=' + encodeURIComponent('Prospera : votre premier mois est offert') + '&body=' + encodeURIComponent(msg) + '">' + IC.mail + ' Envoyer par e-mail</a></div>' +
-        '<p class="prr-gain" data-prr-gain>' + IC.gift + '<span><b>Vous gagnez ' + pl(P.moisParrain, 'mois', 'mois') + '</b> d’abonnement quand le cabinet que vous parrainez a payé et gardé son abonnement ' + P.delaiJours + ' jours. <b>Lui reçoit ' + pl(P.moisFilleul, 'mois offert', 'mois offerts') + '</b> à son premier paiement. <small>Programme en vigueur depuis le ' + jjmmaa(P.depuis) + ' (version ' + P.version + ').</small></span></p></section>';
+        '<a class="btn btn-ghost" data-prr-mail href="mailto:?subject=' + encodeURIComponent('Prospera : ' + pl(P.moisFilleul, 'mois d’abonnement offert', 'mois d’abonnement offerts')) + '&body=' + encodeURIComponent(msg) + '">' + IC.mail + ' Envoyer par e-mail</a></div>' +
+        '<p class="prr-gain" data-prr-gain>' + IC.gift + '<span><b>Vous gagnez ' + pl(P.moisParrain, 'mois', 'mois') + '</b> d’abonnement quand le cabinet que vous parrainez a payé et gardé son abonnement ' + P.delaiJours + ' jours. <b>Lui reçoit ' + pl(P.moisFilleul, 'mois offert', 'mois offerts') + '</b>, ajouté' + (P.moisFilleul > 1 ? 's' : '') + ' à son abonnement ' + P.delaiJours + ' jours après son premier paiement, s’il le garde. <small>Programme en vigueur depuis le ' + jjmmaa(P.depuis) + ' (version ' + P.version + ').</small></span></p></section>';
     }
     function carteMois(C) {
       var pct = Math.min(100, Math.round(100 * C.gagnes / P.plafondAn)), v = C.gagnes * D0.prix, h;
@@ -48154,7 +48172,7 @@
       if (!rows.length) return h + '<p class="prr-vide" data-prr-vide>Vous n’avez encore parrainé personne. Envoyez votre lien à un confrère : c’est tout ce qu’il y a à faire, le reste se calcule.</p></section>';
       h += '<ul class="prr-liste">';
       rows.forEach(function (r) {
-        var off = r.s === 'ANNULE' ? '' : (r.f.paiementLe ? 'Il a reçu son mois offert à son premier paiement.' : 'Il recevra son mois offert à son premier paiement.');
+        var off = cadeauFilleul(r);
         h += '<li class="prr-fil prr-' + r.s + '" data-prr-fil="' + r.f.id + '" data-prr-statut="' + r.s + '"><div class="prr-fil-t"><b>' + esc(r.f.nom) + '</b><small>inscrit le ' + jjmmaa(r.f.inscritLe) + '</small>' + badge(r.s) + '</div>' +
           '<p class="prr-fil-p" data-prr-phrase>' + esc(phrase(r)) + '</p>' + (off ? '<p class="prr-fil-o">' + off + '</p>' : '') + '</li>';
       });
@@ -48164,7 +48182,7 @@
       var m = R.moi, h = '<section class="card-surface prr-card prr-mien" data-prr-parrain><div class="panel-head"><div><h2>Mon propre parrain</h2><p>Un confrère vous a-t-il donné son code ?</p></div></div>';
       if (m.parrain) {
         var c = parCode(m.parrain);
-        h += '<p class="prr-ok" data-prr-rattache>' + IC.ok + '<span>Vous avez été parrainé par <b>' + esc(c ? c.nom : m.parrain) + '</b>. ' + (m.paye ? 'Votre mois offert est passé sur votre premier paiement du ' + jjmmaa(m.premierPaiementLe) + '.' : pl(P.moisFilleul, 'mois vous est offert', 'mois vous sont offerts') + ' à votre premier paiement.') + '</span></p>';
+        h += '<p class="prr-ok" data-prr-rattache>' + IC.ok + '<span>Vous avez été parrainé par <b>' + esc(c ? c.nom : m.parrain) + '</b>. ' + monMois(m) + '</span></p>';
       } else if (!m.paye) {
         h += '<p class="prr-p">Ajoutez-le <b>avant votre premier paiement</b> : ' + pl(P.moisFilleul, 'mois vous est offert', 'mois vous sont offerts') + '.</p>' +
           '<div class="prr-ajout"><label class="prr-k" for="prrAjout">Code de parrainage</label><input id="prrAjout" data-prr-ajout type="text" autocomplete="off" autocapitalize="characters" placeholder="FONDATEUR-…" value="' + esc(R.ajoutVal) + '"><button type="button" class="btn btn-primary" data-prr-act="ajouter">Ajouter le code</button></div>' +
@@ -48199,13 +48217,13 @@
       var res = verifCode(inp.value, 'insc'), via = R.insc.via && inp.value.trim().toUpperCase() === R.insc.via && res.kind === 'ok';
       R.insc.res = res;
       var txt = res.msg || '';
-      if (via) txt = 'Code reconnu.';
+      if (via) txt = 'C’est le code du lien de votre confrère.';
       if (R.insc.sans && res.kind === 'vide') txt = 'D’accord : vous pourrez ajouter un code plus tard, jusqu’à votre premier paiement, dans « Abonnement ».';
       fb.textContent = txt; fb.className = 'prr-fb' + (res.kind === 'ok' ? ' prr-fb-ok' : (res.kind === 'vide' ? '' : ' prr-fb-ko')); fb.hidden = !txt;
       if (sans) sans.hidden = !(res.kind !== 'vide' && res.kind !== 'ok');
       if (band) {
         band.hidden = !via || !R.ouvert;
-        if (via) band.innerHTML = IC.gift + '<span>Vous venez de la part du <b>' + esc(res.c.nom) + '</b> : ' + pl(P.moisFilleul, 'mois vous est offert', 'mois vous sont offerts') + ' à votre premier paiement.</span>';
+        if (via) band.innerHTML = IC.gift + '<span>Vous venez de la part d’un confrère, avec le code <b>' + esc(res.c.code) + '</b> : il sera ajouté à votre cabinet à votre première connexion.</span>';
       }
     }
     function creerCompte() {
@@ -48218,7 +48236,7 @@
       done.hidden = false;
       done.className = 'prr-done ' + (res.kind === 'ok' ? 'prr-fb-ok' : 'prr-fb-ko');
       done.textContent = res.kind === 'ok'
-        ? 'Parrainage enregistré : ' + res.c.nom + ' vous parraine. ' + pl(P.moisFilleul, 'mois vous est offert', 'mois vous sont offerts') + ' à votre premier paiement.'
+        ? 'Votre code de parrainage ' + res.c.code + ' est gardé sur cet appareil : il sera ajouté à votre première connexion. Depuis un autre appareil, ajoutez-le dans « Abonnement », avant votre premier paiement.'
         : 'Votre compte est bien créé. Le code saisi n’a pas été retenu : vous pouvez en ajouter un autre dans « Abonnement », jusqu’à votre premier paiement.';
     }
     function arriverParLien(code) {
