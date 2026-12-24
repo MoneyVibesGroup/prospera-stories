@@ -97,6 +97,9 @@ demandes 1142 de B et 1168 de C sur le miroir des paquets sont servies, #64 et #
   Un accès d'une autre organisation répond comme un inconnu (`404 ACCES_CLIENT_INTROUVABLE`, lecture croisée).
   `auth-service` ne connaît pas les dossiers : il garde l'identifiant tel quel (24 hexadécimaux) ; c'est
   `dossier-service` qui borne à l'organisation du jeton (un identifiant d'un autre cabinet ne donne rien : AC-5).
+  ⚡ **Amendée le 24/12 (demande « av » de A, auth #81, dev `5c152c6`)** : la lecture, l'invitation et le renvoi sont ouverts
+  au collaborateur du cabinet, sur les dossiers de sa portée (lue chez `dossier-service` avec son jeton) ; le retrait reste
+  à l'associé seul.
 - **D-1174-8 — Expiration 7 jours, renvoi, retrait** (patron 569 et FE-167 AC-3) : 7 jours fixes pour un client
   (`INVITATION_TTL` reste celui des membres) ; un renvoi = un lien neuf, l'empreinte remplacée, l'échéance repoussée,
   trois au plus (`409 RENVOIS_EPUISES`), refusé sur un accès actif ou retiré (`409 ACCES_NON_EN_ATTENTE`) ; le retrait
