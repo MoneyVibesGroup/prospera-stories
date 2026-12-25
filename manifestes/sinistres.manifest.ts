@@ -333,6 +333,8 @@ export const MANIFESTE_SINISTRES = {
     'GET /api/v1/sinistres/controle/piste-audit/export', // STORY-1346 : la piste d’audit en CSV (FR-138), figée
     'GET /api/v1/sinistres/crca/completude', // STORY-1347 : ce qui manque au dossier de contrôle CRCA, figée
     'GET /api/v1/sinistres/crca/export', // STORY-1347 : le dossier de contrôle CRCA (document et tableur), figée
+    'GET /api/v1/sinistres/fraude/dossiers/{dossierId}', // STORY-1348 : le score d’un dossier, ses signaux et son historique, figée
+    'GET /api/v1/sinistres/fraude/parametres', // STORY-1348 : les signaux, les poids et les seuils en vigueur, figée
     'GET /api/v1/instance/sinistres/{organisationId}/export',
   ],
 
