@@ -78,6 +78,8 @@ Prénom inconnu : « Un membre du cabinet ». Dossier inconnu : « un dossier »
 
 - **D-1355-8 — La cloche ne sait ni remplacer ni retirer un avis** : un arrêté recompté puis signé à nouveau en donne deux, et
   l'avis reste après la signature du contrôleur. Accepté pour la 1.0.
+- **Écran de la cloche** : l'application du cabinet n'a pas encore de liste d'avis, le bouton de l'en-tête n'ouvre rien. Le
+  groupe C l'écrit après FE-145. D'ici là, aucun associé ne voit ces avis. Le lien de la caisse demande aussi FE-162.
 - **D-1355-9 — Le dossier de la caisse n'est pas nommé** : ni le fait ni notification ne connaissent son nom. Le lien y mène.
 - **D-1355-10 — Les taux préviennent les organisations qui ont le module `paie` actif à ce moment.** Celle qui le prend plus tard
   ne l'est pas. Une organisation en panne laisse passer les autres, puis le fait est relu, sans doublon.
