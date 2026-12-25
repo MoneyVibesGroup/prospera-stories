@@ -233,3 +233,4 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 
 - **STORY-1362 (25/12)** : fiche et contrat posés. 95 droits `sinistres:*` au manifeste `sinistres` (version inchangée). La correction de
   `droitsEffectifs` (`platform-catalog-service`) est faite dans la story et non plus demandée à B.
+- **STORY-1363 (25/12)** : fiche et contrat posés. 4 droits `expertises:*` neufs au manifeste `expertises` (version inchangée) : `historique:consulter`, `mission:creer`, `mission:consulter`, `mission:arbitrer`.

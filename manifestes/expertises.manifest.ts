@@ -105,6 +105,10 @@ export const MANIFESTE_EXPERTISES = {
   droits: [
     'expertises:expert:gerer', // RESP, DT (FR-177)
     'expertises:expert:consulter',
+    'expertises:historique:consulter', // RESP, DT, DG, AUD (STORY-1363)
+    'expertises:mission:creer', // GEST, RESP (STORY-1363)
+    'expertises:mission:consulter', // GEST, GREC, RESP, DG, DT, AUD (STORY-1363)
+    'expertises:mission:arbitrer', // RESP, DG, DT (STORY-1363)
     'expertises:mission:suggerer',
     'expertises:mission:designer', // GEST
     'expertises:mission:accepter', // EXPE, EXPI, MED
