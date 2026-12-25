@@ -3912,7 +3912,7 @@ reserved_ranges:
       pra-109, non fusionnée) ; à intégrer par le poste 1 après #13 et la pile sinistres.
 
   - range: "PRA-104"
-    status: "in-progress"
+    status: "code"
     owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écran déclarer et recevoir les pièces (premier écran `ged`) ; prospera-app"
     source_doc: "prospera-stories/frontend-stories/PRA-104.md"
     reserved_on: "2026-12-25"
@@ -3923,6 +3923,8 @@ reserved_ranges:
       ⛔ Aucun code avant la validation par le PO du bloc 3 de la maquette modulaire assurance (DP-9 révisé le 25/12 : la
       démo prospera-assurance n’est pas une maquette ; source d’idées, à ne pas recopier).
       Fiche écrite juste avant le code.
+      CODE le 25/12 : app #15 (base `pra-103`), non fusionnée ; vitest 726, build, budget, Playwright ; Integration Gate au
+      poste 1. La maquette est validée en entier (25/12), la réserve ci-dessus est levée.
 
   - range: "PRA-105"
     status: "in-progress"
