@@ -219,6 +219,8 @@ export const MANIFESTE_SINISTRES = {
     'sinistres:controle:viser', // Viser un contrôle
     'sinistres:crca:preparer', // Préparer le dossier CRCA
     'sinistres:recherche:reindexer', // Réindexer la recherche
+    'sinistres:livre:consulter', // Lire le registre des sinistres (art. 415, STORY-1366)
+    'sinistres:livre:exporter', // Exporter le registre des sinistres
   ],
 
   // C5 : faits publiés et consommés. Source : catalogue de la spine, AD-16 (qui corrige l'annexe A.1, C5). Chaque fait
@@ -398,6 +400,8 @@ export const MANIFESTE_SINISTRES = {
     'GET /api/v1/sinistres/pilotage/cockpit', // STORY-1345 : le cockpit du rôle, calculé à la lecture (FR-206, FR-207, FR-228), figée
     'GET /api/v1/sinistres/pilotage/indicateurs/{code}/lignes', // STORY-1345 : la liste qu'un nombre du cockpit compte (FR-212), figée
     'GET /api/v1/sinistres/pilotage/indicateurs/{code}/export', // STORY-1345 : la même liste en tableur (FR-213), figée
+    'GET /api/v1/sinistres/livre', // STORY-1366 : le registre des sinistres, liste mensuelle et annuelle (FR-265), figée
+    'GET /api/v1/sinistres/livre/export', // STORY-1366 : le même en tableur, avec son auteur, sa date et son périmètre, figée
     'GET /api/v1/sinistres/controle/plan', // STORY-1346 : le plan de contrôle et ses verdicts, figée
     'GET /api/v1/sinistres/controle/constats', // STORY-1346 : les constats, datés et référencés, figée
     'GET /api/v1/sinistres/controle/files', // STORY-1346 : les files de l’auditeur, figée
