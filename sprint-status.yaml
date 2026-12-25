@@ -643,7 +643,8 @@ reserved_ranges:
       Docker, sans toucher au paiement. Branche `MNV-1381` de prospera-sinistres-service, base `MNV-1350` (PR empilée, non
       fusionnée). Fiche écrite juste avant le code.
       🖥 poste 2 : **code** le 2026-12-25 — sinistres PR #57 (`MNV-1381`, tête `6e4898e`, base `MNV-1350`), non fusionnée.
-      Unitaires 2889, e2e 79, 37 mutations rouges. Reste au poste 1 : auth #92 sans `GEST` sur `sinistres:fraude:consulter`,
+      Volet auth-service : PR #95 (`MNV-1381-auth`, tête `91c629d`, base `MNV-1363`), non fusionnée.
+      Unitaires 2889, e2e 79, 37 mutations rouges. Reste au poste 1 : auth #92 puis #93 puis #95,
       plateforme #84 puis #85, `docker compose up`, suites Kafka, rebase de la pile.
   - range: "STORY-1380"
     status: "code"
