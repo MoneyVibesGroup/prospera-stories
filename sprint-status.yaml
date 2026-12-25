@@ -563,13 +563,13 @@ reserved_ranges:
       (chaîne terrain 1329 → 1335, sur MNV-1309, PR empilées sur 1334), rendue en `code` (PR non fusionnée) pour intégration par le groupe D sur le
       poste 1. Aucune session du poste 1 ne la prend. Fiche à écrire juste avant le code.
   - range: "STORY-1387"
-    status: "proposed"
+    status: "code"
     owner: "Groupe C — le paquet fiscal du Togo 2027 (droit commun et zone franche) ; balance, dossier, catalogue, puis paie"
     source_doc: "prospera-stories/stories/STORY-1387.md"
     reserved_on: "2026-12-25"
     note: >-
       Sans paquet 2027, la paie de janvier et un exercice clos en 2027 sont refusés. Valeurs de l’édition 2025, « à valider »
-      tant que la loi de finances 2027 n’est pas fournie. À livrer avant les premières paies de janvier 2027.
+      tant que la loi de finances 2027 n’est pas fournie. À livrer avant les premières paies de janvier 2027. CODE le 2026-12-25 : fiscal #122 (bee5a37), balance à sa suite ; tests en file.
   - range: "STORY-1386"
     status: "proposed"
     owner: "Groupe C (code écrit par le groupe A, relais ; relu par C) — l’exemplaire signé d’une lettre de mission est gardé et ne se réimprime plus ; prospera-cabinet-service"
