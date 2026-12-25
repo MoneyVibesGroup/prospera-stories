@@ -89,15 +89,15 @@
 | 77 | STORY-1367 les états trimestriels T1 et T2 (ouverts, clos, prestations payées, recours entre compagnies et carte brune) ; ce qui lit le payé « non disponible » (lot 10) | C | `prospera-assurance-service` | réservée (25/12) ; `MNV-1367` sur `MNV-1340` | — |
 | 78 | STORY-1368 le procès-verbal : réception qui arrête le suivi, relance en un geste à l’unité de police ou de gendarmerie, procès-verbal rectificatif sans écraser, dossier qui avance sans lui (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1368` sur `MNV-1366` | — |
 | 79 | STORY-1369 la notification numérique admise avec preuve de réception : mention de dénonciation de l’offre en nouvelle version, dénonciation reçue par voie numérique, moyens en paramètre (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1369` sur `MNV-1368` | — |
-| 80 | PRA-100 écran : socle `sinistres` : descripteur, droits, « Ma journée », emplacements | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
-| 81 | PRA-101 écran : la recherche unique | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
-| 82 | PRA-102 écran : la fiche « répondre pendant l’appel » | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
-| 83 | PRA-103 écran : ma file et le dossier : gestes ouverts et fermés avec motif | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
-| 84 | PRA-104 écran : déclarer et recevoir les pièces (premier écran `ged`) | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
-| 85 | PRA-105 écran : les réclamations | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
-| 86 | PRA-106 écran : la décision et l’offre | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
-| 87 | PRA-107 écran : le cockpit | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
-| 88 | PRA-108 écran : le contrôle et le dossier CRCA | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
+| 80 | PRA-100 écran : socle `sinistres` : descripteur, droits, « Ma journée », emplacements | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 1 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 81 | PRA-101 écran : la recherche unique | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 2 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 82 | PRA-102 écran : la fiche « répondre pendant l’appel » | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 2 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 83 | PRA-103 écran : ma file et le dossier : gestes ouverts et fermés avec motif | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 3 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 84 | PRA-104 écran : déclarer et recevoir les pièces (premier écran `ged`) | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 3 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 85 | PRA-105 écran : les réclamations | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 4 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 86 | PRA-106 écran : la décision et l’offre | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 4 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 87 | PRA-107 écran : le cockpit | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 88 | PRA-108 écran : le contrôle et le dossier CRCA | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -107,8 +107,10 @@ la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
   1348 → 1362 → 1363 → 1364 → 1349 → 1350 → 1365 → 1366 → 1368 → 1369. 1349 repart de `MNV-1364`. STORY-1367 est dans
   `prospera-assurance-service`, sur `MNV-1340`.
 - **Écrans PRA-100 → 108** dans `prospera-app`, dans cet ordre. Le §1.11 point 1 dit « pas d'écran » pour le poste 2 :
-  **la consigne du PO du 25/12 l'emporte**. La démo `prospera-assurance` est en lecture seule et sert de maquette aux
-  écrans repris ; « Ma journée », les emplacements et les écrans neufs attendent une maquette validée (DP-9).
+  **la consigne du PO du 25/12 l'emporte**. **DP-9 révisé le 25/12** : la démo `prospera-assurance` n'est **pas** une
+  maquette (source d'idées, à ne pas recopier). Une maquette modulaire se dessine dans `prospera-stories` et se valide par
+  blocs : 1 (PRA-100), 2 (101, 102), 3 (103, 104), 4 (105, 106), 5 (107, 108). **Aucun écran ne se code avant la
+  validation de son bloc.**
 
 **24/12 : lot 9 réservé** : STORY-1345 → 1350 (EPIC-216 et fraude d'EPIC-212, `prospera-sinistres-service`), une
 sous-session à la fois, PR empilées sur `MNV-1326`. Hors lot : le recours (il naît d'un paiement), la vue finance
