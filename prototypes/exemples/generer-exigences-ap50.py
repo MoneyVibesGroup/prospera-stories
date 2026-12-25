@@ -4,7 +4,7 @@
 
 Le script LIT, dans le prototype du cabinet (FE-140, étapes 3, 4 et 5) : #finPiecesData (les pièces, leur profil, leur règle selon la relation avec la
 banque, les trois banques) et #finGarData (les types de garantie et leur décote par défaut), et contrôle les repères chiffrés (couverture 1,20,
-autonomie 33 %, apport 20 à 30 %, taux indicatif 12 %, assurance 0,30 %, marge brute 25 %) dans le texte du prototype et dans l'épic
+autonomie 33 %, apport 20 à 30 %, taux indicatif 12 %, assurance 0,30 %, marge brute 25 %) dans #finReperesData, le texte du prototype et l'épic
 `epics-services-cabinet-2026-11-18.md` (amendement du 21/11, AC-6 à AC-10). La console ne réinvente RIEN : elle publie exactement ce que le cabinet affiche.
 Il FABRIQUE : la version 1.0 du référentiel `exigences-bancaires-uemoa` (banque générique + BOA Togo, Orabank Togo, Ecobank Togo), les validités (3 mois :
 extrait RCCM, attestation de régularité fiscale, attestation CNSS, justificatif de domicile) et la piste. Tout est marqué « à relire par une banque ».
@@ -91,8 +91,7 @@ def main():
 
     # --- repères chiffrés, à la source ---
     reperes = [
-        (plat, 'couverture à 1,20 ou plus'), (plat, 'autonomie à 33 % ou plus'), (plat, 'dans le repère de 20 à 30 %'),
-        (plat, 'Assurance estimée (0,30 % du montant par an)'), (plat, 'Marge brute (25 %)'),
+        (plat, 'dans le repère de 20 à 30 %'), (plat, 'Marge brute (25 %)'),
         (epic, 'couverture du service de la dette (1,20)'), (epic, 'autonomie financière (33 %)'),
         (epic, '(20 à 30 % établie, 30 à 40 % jeune)'), (epic, '(100 % établie, 150 % jeune)'),
         (epic, '`tauxIndicatifPct` (12 %)'), (epic, '`assurance.tauxAnnuelPct` (0,30 %)'), (epic, '(25 %)'),
@@ -170,9 +169,13 @@ def main():
         'apportEtabliMin': 20, 'apportEtabliMax': 30, 'apportJeuneMin': 30, 'apportJeuneMax': 40,
         'garEtabli': 100, 'garJeune': 150, 'taux': 12, 'assurance': 0.3, 'marge': 25,
     }
+    # STORY-1357 : le cabinet lit ses repères généraux dans #finReperesData, plus dans son texte
+    for k, v in json_de(t, 'finReperesData')['general'].items():
+        if seuils.get(k) != v:
+            stop('repère général %s : %s dans le cabinet, %s ici' % (k, v, seuils.get(k)))
     banques = [{'code': 'GEN', 'nom': 'Banque générique UEMOA', 'pays': 'UEMOA', 'generique': True}] + [
         {'code': b, 'nom': noms[b], 'pays': 'Togo', 'generique': False} for b in ('BOA', 'ORA', 'ECO')]
-    note = 'Valeur de démonstration reprise du dossier de financement du cabinet (FE-140, maquette validée le 21/11/2026). À relire par une banque avant la première vente.'
+    note = 'Valeurs de départ préparées par Prospera, à faire relire par une banque.'
     donnees = {
         'auj': '2026-11-30',
         'famille': 'exigences-bancaires-uemoa',
@@ -180,13 +183,13 @@ def main():
         'banques': banques,
         'v1': {
             'v': '1.0', 'statut': 'EN_VIGUEUR', 'effet': '2026-11-27', 'publieLe': '2026-11-27',
-            'publiePar': 'Équipe financement (version 1, livrée avec le service)', 'source': note, 'relu': None,
+            'publiePar': 'Équipe Prospera', 'source': note, 'relu': None,
             'contenu': {
                 'pieces': dict([('GEN', gen)] + list(par_banque.items())),
                 'garanties': garanties, 'seuils': seuils, 'ov': {'BOA': {}, 'ORA': {}, 'ECO': {}},
             },
         },
-        'trace': [{'le': '2026-11-27', 'par': 'Équipe financement', 'geste': 'VERSION_PUBLIEE', 'cible': 'Exigences des banques, version 1.0', 'motif': note}],
+        'trace': [{'le': '2026-11-27', 'par': 'Équipe Prospera', 'geste': 'VERSION_PUBLIEE', 'cible': 'Exigences des banques, version 1.0', 'motif': note}],
         'attendu': {
             'pieces': attendu, 'exercices': exercices, 'nbPieces': len(gen),
             'seuils': {'couverture': 1.2, 'autonomie': 33, 'taux': 12, 'assurance': 0.3},
