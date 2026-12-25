@@ -581,10 +581,10 @@ seulement.
 
 ## Demandes aux autres groupes
 
-- **→ B (25/12, STORY-1362, `platform-catalog-service`) : l'état publié calcule `droitsEffectifs` depuis
-  `GET /moi/droits`**, et non depuis le seul `perms` du jeton (ADR « droits hors du jeton »). Sans cela, **aucun menu
-  sinistres n'apparaît** dans la coque (bloque les écrans PRA-100 → 108 sur la vraie pile). **B relit aussi la PR
-  `auth-service` de 1362** (catalogue des droits hors jeton, profils du vertical assurance, vertical actif). — ouverte
+- **→ B (25/12, STORY-1362) : relire les PR `auth-service` (droits hors jeton `sinistres:*` et `expertises:*`, profils du
+  vertical assurance, vertical actif) et `platform-catalog-service` (`droitsEffectifs` ajoute les droits hors jeton lus de
+  `/moi/droits`, sans quoi aucun menu sinistres n'apparaît ; recopie du manifeste `sinistres` 1.1.0).** Corrigé par la
+  story, non fusionné. — ouverte
 - **→ C (25/12, STORY-1366, 1367) : les montants payés, les honoraires et les recours** manquent au registre des
   sinistres et aux états T1/T2 ; ils s'affichent « non disponibles » jusqu'à la chaîne de paiement (1296 → 1299) et au
   recours. — ouverte
