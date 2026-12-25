@@ -862,12 +862,15 @@ reserved_ranges:
       première instance installée chez un client ; la version hébergée n'est pas concernée. Fiche écrite juste avant le
       code.
   - range: "STORY-1343"
-    status: "proposed"
-    owner: "Groupe B (code écrit par le groupe A, relais) — la reprise d'une installation interrompue ; agent-instance"
+    status: "code"
+    owner: "Groupe B (code écrit par le groupe A, relais) — une installation interrompue par une panne reprend seule : six essais sur une heure, « Réessayer » par la console ou l'administrateur, levée d'une sanction, suivi ; prospera-platform-catalog-service, puis prospera-balance-service, prospera-fiscal-service, prospera-comptabilite-service, prospera-bilan-service (503 au lieu de ROUGE ou de 500)"
     source_doc: "prospera-stories/stories/STORY-1343.md"
     reserved_on: "2026-12-24"
     note: >-
-      Annoncée d'abord entre groupes sous le numéro 1324, pris par les sinistres. Contrat relu par B avant le code.
+      **code** le 2026-12-25, cinq PR en brouillon : catalogue #163 (après #160), balance #228, fiscal #119, comptabilité
+      #90, bilan #253 (après #241, relue par C). Restent : les lots de tests, l'intégration sur un vrai MongoDB (passe
+      Docker), les écrans du cabinet (A) et de la console (D). Annoncée d'abord sous le numéro 1324, pris par les
+      sinistres. N'est pas dans agent-instance, comme il était écrit ici.
   - range: "STORY-1342"
     status: "proposed"
     owner: "Groupe B (code écrit par le groupe A, relais) — le droit `kyc:read` et ce que lisent les rôles support et auditeur ; prospera-auth-service, prospera-kyc-service"
