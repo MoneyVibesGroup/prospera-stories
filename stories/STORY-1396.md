@@ -1,6 +1,6 @@
 # STORY-1396 : la déclaration complète et les pièces demandées
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-25 **avant le code**.
+Status: code (poste 2, 2026-12-25) — à intégrer par le poste 1.
 
 **Complexité :** moyenne. **Épic :** EPIC-212 — **Dépôt :** `prospera-sinistres-service`.
 **Lot :** poste 2 (demandes nées de PRA-104). **Dépend de :** 1000, 1001, 1368, 1392 (tête de pile `MNV-1392`).
@@ -46,3 +46,11 @@ L'écran « Déclarer » écrit le délit de fuite et l'état du constat dans le
 - `GET /api/v1/sinistres/pieces-demandees?typeSinistre&volet&gravite&delitDeFuite&constat&constatConteste&carteBrune` et `GET /api/v1/sinistres/dossiers/{id}/pieces-demandees` : `{versionDesPieces, typeSinistre, pieces:[{code, libelle, obligatoire, demandeA, demandeALibelle, exigeePour?, etat?, recueLe?, motif?}], rapportDePolice:{exige, raisons}}`. Droit `sinistres:declaration:saisir` ou `sinistres:dossier:consulter`.
 - Refus neufs : `CONSTAT_INCOHERENT_AVEC_LA_FUITE` (400).
 - Aucune collection, aucun index, aucun fait neuf.
+
+## Livraison (poste 2)
+
+- **Code :** `prospera-sinistres-service` PR #65, branche `MNV-1396` (tête `30c919e`), base `MNV-1392`. Non fusionnée.
+- **Remplace le défaut de Q-PO-1368-1** : le rapport de police n'est plus exigé à toute collision automobile.
+- **Corrigé à la source :** un booléen reçu en texte (`"false"`, `"oui"`) valait `true` (conversion implicite) ; décorateur `BooleenStrict` sur les booléens des corps de `dossiers` et des gestionnaires.
+- **Preuves :** référence sur la base 3 261 verts et 1 sauté ; après : `tsc` 0, lint 0, build, unitaires 3 281 verts et 1 sauté (mongod local, doublure Kafka), e2e 110/110, 26 mutations rouges.
+- **Reste au poste 1 :** `docker compose up`, MongoDB et Kafka réels, suites de câblage, rebase de la pile.
