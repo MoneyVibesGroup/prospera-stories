@@ -4022,9 +4022,8 @@ reserved_ranges:
       🖥 poste 2 : réservée le 2026-12-25 sur décision du PO (note architecture-modules-sinistres §6.3, ordre PRA-100 →
       108). Plage PRA-100 → 199 = Dev B ; la consigne du PO l'emporte sur « le poste 2 ne prend pas d'écran »
       (§1.11 point 1). Branche de base `origin/dev` de prospera-app, PR non fusionnée, Integration Gate au poste 1.
-      ⛔ Aucun code avant la validation par le PO du bloc 5 de la maquette modulaire assurance (DP-9 révisé le 25/12 : la
-      démo prospera-assurance n’est pas une maquette ; source d’idées, à ne pas recopier).
-      Fiche écrite juste avant le code.
+      Maquette validée en entier par le PO le 25/12.
+      Fiche fusionnée avant le code ; branche pra-108 sur pra-107.
 
   - range: "PRA-109"
     status: "code"
