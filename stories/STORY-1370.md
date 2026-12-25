@@ -1,11 +1,11 @@
 # STORY-1370 : une réponse de renouvellement perdue ne ferme plus la session
 
-Status: code. Fiche écrite le 2026-12-25 par A en relais, **après le code**, d'après l'arbitrage du 2026-12-25, le contrat accepté par B et ce qui est livré. À relire par B. Rien n'est fusionné.
+Status: code. Fiche écrite le 2026-12-25 par A en relais, **après le code**, d'après l'arbitrage du 2026-12-25, le contrat accepté par B et ce qui est livré. Code approuvé par B (auth #102, front #199, console #70). Rien n'est fusionné.
 
 **Complexité :** moyenne dans `auth-service`, petite dans les deux écrans.
 
 **Épic :** EPIC-002. **Dépôts :** `auth-service`, `prospera-frontend-expert-comptable`, `frontend-admin-panel`, puis une ligne dans `prospera-plateforme`.
-**Livré dans :** auth #101, front #199, console #70. **Exigée avant la 1.0**, avec STORY-1372.
+**Livré dans :** auth #101, reprise dans la chaîne auth #102 ; front #199, console #70. **Exigée avant la 1.0**, avec STORY-1372.
 **Aucune migration.** Aucun évènement ne change. Un paramètre facultatif s'ajoute au contrat public (AC-9).
 
 ---
@@ -59,13 +59,17 @@ L'écran se déconnecte en deux temps : il renouvelle le jeton du cookie pour ob
 
 **Risque accepté** (arbitrage) : un voleur qui rejoue l'ancien jeton dans les 120 s obtient une session de 15 minutes au plus. Au renouvellement suivant de la personne, son jeton remplacé ferme la session, et le voleur est dehors.
 
+## Limite connue : deux onglets
+
+Deux onglets renouvellent ensemble avec le même jeton, et la réponse du premier arrive en **dernier**. Les deux sont servis, mais le navigateur garde un jeton déjà remplacé : la session se ferme au renouvellement suivant, et la personne se reconnecte. C'est rare, et mieux qu'avant, où la session pouvait se fermer tout de suite. Le verrou commun aux onglets l'évite, quand le navigateur l'offre (en HTTPS).
+
 ## Écarts entre le contrat et le code
 
 1. **Délai à 0.** Le contrat disait « exactement le comportement actuel ». Une seule différence : de deux renouvellements **simultanés** du même jeton, un seul passe ; l'autre reçoit 401 et la session reste ouverte. Avant, les deux recevaient un jeton, et l'un des deux était déjà mort.
 2. **Réglage vide.** Le contrat ne parlait que des valeurs hors bornes. Une variable présente mais vide aurait valu 0, donc coupé le délai sans le dire : le service refuse de démarrer. Variable absente : 120.
 3. **Journal, « inconnu ».** L'arbitrage prévoyait oui ou non. Quand l'adresse ou le navigateur manque d'un côté, la ligne dit « inconnu » : « non » aurait été faux.
 4. **Contrat public.** Le contrat disait qu'il ne changeait pas. Il gagne `deconnexion`, facultatif, ajouté après coup avec l'accord de B (AC-9).
-5. **Le verrou commun aux onglets** (`navigator.locks`), prévu avec cette story, est livré à part, dans les PR des écrans qui gardent la session quand auth est en panne. Sans lui, deux onglets qui renouvellent ensemble passent tous les deux, mais le cookie peut garder le jeton remplacé ; la session se ferme alors au renouvellement suivant.
+5. **Le verrou commun aux onglets** (`navigator.locks`), prévu avec cette story, est livré à part, dans les PR des écrans qui gardent la session quand auth est en panne. Ce qui reste sans lui : voir « Limite connue ».
 6. **L'adresse est peu sûre** : derrière un écran, auth voit celle de son serveur. La ligne de journal le dit.
 
 ## Repères
@@ -76,8 +80,9 @@ L'écran se déconnecte en deux temps : il renouvelle le jeton du cookie pour ob
 
 ## À la livraison
 
-1. Fusionner les écrans (front #199, console #70) **avant ou avec** auth #101. Un écran d'avant n'envoie pas `deconnexion` : sa déconnexion marche, mais garde le défaut d'AC-8.
-2. Dans `prospera-plateforme`, avec l'image d'auth qui porte ce code : `raccordements/auth.json`, premier bloc de `omises`, ajouter `"REFRESH_GRACE_S"` entre `"PASSWORD_RESET_TTL"` et `"THROTTLE_LIMIT"`, et mettre `lu.commit` au commit d'auth publié. Sinon la publication refuse l'image (`VARIABLE_NON_DECLAREE`).
+1. **D'abord le modèle d'e-mail `alerte-changement-email-echec`**, écrit par D, sur `dev` de `prospera-notification-service`, **avant** auth #102 : la chaîne porte aussi STORY-1321, qui l'emploie pour prévenir les opérateurs.
+2. **Les écrans (front #199, console #70) avant l'image d'auth, ou avec elle. JAMAIS après** : un écran d'avant n'envoie pas `deconnexion`, et une déconnexion dont la fermeture échoue laisserait l'ancien jeton admis 120 secondes. Dans l'autre sens, rien à craindre : une auth d'avant ignore ce paramètre.
+3. Dans `prospera-plateforme`, avec l'image d'auth qui porte ce code : `raccordements/auth.json`, premier bloc de `omises`, ajouter `"REFRESH_GRACE_S"` entre `"PASSWORD_RESET_TTL"` et `"THROTTLE_LIMIT"`, et mettre `lu.commit` au commit d'auth publié. Sinon la publication refuse l'image (`VARIABLE_NON_DECLAREE`).
 
 ## Reste ouvert
 
