@@ -86,7 +86,7 @@
 | 74 | STORY-1364 les délais CIMA 004/2021 en nouvelle version datée (6 mois, 1 mois après pièces complètes, 2 mois, 15 jours, 15 jours, procès-verbal 2 mois), l’ancienne version gardée, date d’effet paramétrable à confirmer par un juriste (lot 10) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 (après #53) | sinistres #54 |
 | 75 | STORY-1365 les victimes non conductrices indemnisées même fautives, et les exceptions de garantie non opposables à la victime : qualité de la victime, refus et exclusion bloqués, réserve « recours contre l’assuré » (lot 10) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1365` sur `MNV-1381` | sinistres #58 |
 | 76 | STORY-1366 le registre des sinistres : numéro continu sans trou, par exercice de survenance, évaluations jamais écrasées, liste mensuelle et annuelle exportable ; payé et recours « non disponibles » (lot 10) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1366` sur `MNV-1365` | sinistres #59 |
-| 77 | STORY-1367 les états trimestriels T1 et T2 (ouverts, clos, prestations payées, recours entre compagnies et carte brune) ; ce qui lit le payé « non disponible » (lot 10) | C | `prospera-assurance-service` | en cours (25/12) ; `MNV-1367` sur `MNV-1340` | — |
+| 77 | STORY-1367 les états trimestriels T1 et T2 (ouverts, clos, prestations payées, recours entre compagnies et carte brune) ; ce qui lit le payé « non disponible » (lot 10) | C | `prospera-assurance-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1367` sur `MNV-1380` | assurance #33 |
 | 78 | STORY-1368 le procès-verbal : réception qui arrête le suivi, relance en un geste à l’unité de police ou de gendarmerie, procès-verbal rectificatif sans écraser, dossier qui avance sans lui (lot 10) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1368` sur `MNV-1388` | sinistres #62 ; stories #1987 |
 | 79 | STORY-1369 la notification numérique admise avec preuve de réception : mention de dénonciation de l’offre en nouvelle version, dénonciation reçue par voie numérique, moyens en paramètre (lot 10) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 (après #62) ; `MNV-1369` sur `MNV-1368` | sinistres #63 |
 | 80 | PRA-100 écran : socle `sinistres` : descripteur, droits, « Ma journée », emplacements | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (avec sinistres #52, #53, auth #92, #93, catalogue #164) ; base `dev` | app #10 |
@@ -245,6 +245,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1388 appels et visites | sinistres #61 (base `MNV-1385`) | sinistres jusqu’à `MNV-1385` ; les deux droits `sinistres:contact:*` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1368 le procès-verbal | sinistres #62 (base `MNV-1388`) | sinistres jusqu’à `MNV-1388` ; le droit `sinistres:proces-verbal:suivre` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1369 la notification numérique | sinistres #63 (base `MNV-1368`) | #62 fusionnée ; le droit `sinistres:denonciation:recevoir` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
+| STORY-1367 les états trimestriels T1 et T2 | assurance #33 (base `MNV-1380`, codée sans Docker sur le poste 2) | pile assurance jusqu’à #32 d’abord ; rebase ; `AUTH_SERVICE_URL` au compose ; droits `assurance:etats:*` dans `auth-service` ; `docker compose up`, suites Kafka et de câblage, e2e sur la pile | |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 
@@ -282,6 +283,20 @@ hors jeton du module `sinistres` : `['sinistres:contact:noter', ['ACC', 'GEST', 
 La demande « nommer un auteur hors registre » (STORY-1385) pèse plus lourd : l’accueil note les contacts et reste sans nom.
 
 ✅ Le point (1) de PRA-102 (appel reçu) est **fait** : STORY-1388 (sinistres #61).
+
+## Demande à `auth-service` (C, ou le poste 1 à l’intégration de #92) — ouvrir les états T1 et T2 (STORY-1367, 25/12)
+
+**Bloquante avant la mise en service des états** : sans ces droits, `GET /api/v1/assurance/etats/…` répond 403 à tous.
+Déclarer deux droits hors jeton du module `assurance` et les donner aux rôles par défaut :
+`['assurance:etats:consulter', ['DG', 'DT', 'RESP', 'AUD', 'CPT']]` et `['assurance:etats:exporter', ['DG', 'DT', 'RESP', 'AUD']]`.
+`GET /moi/droits` doit les rendre à un jeton appelé par `assurance-service`. Poste 1 : `AUTH_SERVICE_URL` au compose d’`assurance`.
+
+## Demande à `sinistres` — ce que l’état T2 attend (STORY-1367, FR-269, 25/12)
+
+Non bloquante : d’ici là, T2 affiche « non disponible ». (a) Le marquage **carte brune** (CEDEAO) avec le bureau gestionnaire
+et le pays ; (b) la **compagnie adverse** d’un dossier de recours. Tous deux en champs facultatifs de
+`sinistres.dossier.changed@1` (ou d’un fait au choix). Et : `sinistres.dossier.ouvert@1`, `.cloture@1`, `.rouvert@1` sont au
+manifeste `sinistres` mais jamais émis : les émettre ou les retirer.
 
 ## Demandes reçues du poste 1
 

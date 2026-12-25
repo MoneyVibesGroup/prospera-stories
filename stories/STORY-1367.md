@@ -1,11 +1,11 @@
 # STORY-1367 : les états trimestriels T1 et T2
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-25 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-25 **avant le code** ; code rendu le 2026-12-25 : assurance PR **#33** (`MNV-1367`, tête `bffad3e`, base `MNV-1380`), non fusionnée.
 
 **Complexité :** moyenne (historique des statuts à reconstruire depuis les faits ; premiers droits fins du service)
 
 **Épic :** EPIC-216 — **Dépôt :** `prospera-assurance-service` (module `assurance`).
-**Lot :** poste 2, lot 10. **Dépend de :** 991 (`sinistres.dossier.changed@1`), 1337 (consommation du fait), 1339 (état daté et export), 1362 (patron des droits).
+**Lot :** poste 2, lot 10. **Dépend de :** 991 (`sinistres.dossier.changed@1`), 1337 (consommation du fait), 1339 (état daté et export), 1362 (patron des droits). Empilée sur 1380 (`MNV-1380`).
 **Ancrage :** FR-266 (amendement du 25/12, §4), FR-189, FR-192 ; CIMA art. 422-2, 425-2 ; règlement 010/2024 ; FR-269 (marquage « carte brune », sans story) ; AD-2, AD-3, AD-11, AD-16, AD-26.
 **Hors story :** `paiement` (aucun fait consommé), le marquage carte brune (FR-269), la compagnie adverse d'un recours, la remise électronique à la CRCA, tout écran, tout fichier Docker.
 
@@ -66,3 +66,20 @@ La compagnie remet chaque trimestre les états T1 (sinistres ouverts, clos, pres
 Refus : `TRIMESTRE_INVALIDE`, `TRIMESTRE_A_VENIR` (400), `DROIT_INSUFFISANT_ETATS` (403), plus ceux de la garde.
 Collections : `assurance_etats_dossiers` (unique `{organisationId, dossierId}` ; `{organisationId, premiereLe}`), `assurance_etats_productions` (`{organisationId, trimestre, produitLe}`).
 Réglages neufs : `AUTH_SERVICE_URL` (sans lui, les états sont refusés), `DROITS_DELAI_MS`.
+
+---
+
+## Livraison (poste 2)
+
+**Base :** `origin/MNV-1380` (tête de la pile assurance). Référence avant le code : 138 suites, 2 638 tests (module Kafka natif doublé hors dépôt).
+
+**Prouvé (sans Docker) :** `tsc` 0, lint 0, `nest build` ; unitaires 139 suites, 2 696 tests ; e2e 18 suites, 432 tests (dont `assurance-etats-trimestriels`, OpenAPI des cinq routes comprise) ; 35 mutations sur 35 rouges ; `DepotEtatsMongo` sur un mongod 7.0.14 local en jeu de répliques (rejeu, premières versions concurrentes, borne stricte, journal cloisonné : 7/7, essai jetable hors dépôt) ; démarrage réel de `dist/main.js` (cinq routes montées, 401 sans jeton) ; mongod arrêté.
+
+**Écarts**
+
+- T1 et T2 comptent des dossiers, en nombre : aucun montant n'y figure.
+- Les dossiers de recours sont donnés en stock et flux à part ; ils ne valent pas « recours entre compagnies » (Q-PO-1367-3).
+- L'auteur porte `nom: null` (D-1367-8).
+- Les invariants du service sont complétés (10 consommateurs, dix-sept contrôleurs, exception de portée dossier `assurance/etats`).
+
+**Reste au poste 1 :** rebase de la pile 1337 → 1340 → 1380 → 1367 ; `AUTH_SERVICE_URL` (et `DROITS_DELAI_MS`) dans `docker-compose.yml` ; droits `assurance:etats:*` dans `auth-service`, et `GET /moi/droits` joué avec un jeton d'audience `assurance-service` ; `docker compose up` ; suites Kafka sans doublure ; relecture depuis le début par le groupe neuf sur une base existante ; e2e sur la pile ; mesure à volume (les dossiers sont parcourus un à un à chaque production).

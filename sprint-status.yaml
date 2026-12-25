@@ -762,14 +762,15 @@ reserved_ranges:
       PR prospera-sinistres-service #62, branche `MNV-1368`, tête `396e9ae`, base `MNV-1388` (#61), non fusionnée. Reste au poste 1 :
       la pile, le droit `sinistres:proces-verbal:suivre` dans auth-service, `docker compose up`, suites Kafka et câblage, pièce `ged` et jalons réels.
   - range: "STORY-1367"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (FR-266 (amendement §4) ; art. 422-2, 425-2) — les états trimestriels T1 et T2 (ouverts, clos, prestations payées, recours entre compagnies et carte brune) ; ce qui lit le payé « non disponible » ; prospera-assurance-service"
     source_doc: "prospera-stories/stories/STORY-1367.md"
     reserved_on: "2026-12-25"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 10 : réservée le 2026-12-25 sur décision du PO, sans Docker, sans
-      toucher au paiement. Branches : `MNV-1367` sur `MNV-1340` (PR empilées, non fusionnées). Ordre de la pile sinistres : 1348 → 1362 → 1363 → 1364 → 1349 → 1350 → 1365 → 1366 → 1368 → 1369.
-      Fiche écrite juste avant le code.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 10 : **code** le 2026-12-25, sans Docker ni paiement. assurance PR #33
+      (`MNV-1367`, tête `bffad3e`, base `MNV-1380`), non fusionnée. 2 696 verts, e2e 432/432, 35 mutations. Reste au poste 1 :
+      rebase de la pile, `AUTH_SERVICE_URL` au compose, droits `assurance:etats:*` dans auth-service, `docker compose up`,
+      suites Kafka et de câblage, e2e sur la pile.
   - range: "STORY-1366"
     status: "code"
     owner: "Groupe C, assurance (FR-265 (amendement §3) ; art. 415, 416 ; règlement 010/2024) — le registre des sinistres : numéro continu sans trou, par exercice de survenance, évaluations jamais écrasées, liste mensuelle et annuelle exportable ; payé et recours « non disponibles » ; prospera-sinistres-service"
