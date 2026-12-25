@@ -1228,6 +1228,7 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-25, poste 2 — STORY-1367 (`prospera-assurance-service`, les états T1 et T2 ; annoncé avant le code ; → `prospera-app`, `auth-service`).** Routes `GET /api/v1/assurance/etats/{t1,t2}[/export]?trimestre=AAAA-Tn` et `…/etats/productions` ; droits `assurance:etats:consulter` et `:exporter` ; consomme `sinistres.dossier.changed@1` dans un groupe neuf `assurance.etats-dossier` (contrat inchangé) ; réglage neuf `AUTH_SERVICE_URL`.
 - **2026-12-25, poste 2 — STORY-1369 (`prospera-sinistres-service`, la notification numérique ; annoncé avant le code ; → `prospera-app`, `auth-service`, 1296/1297).** Routes `GET` et `POST /api/v1/sinistres/dossiers/{id}/denonciation` ; droit `sinistres:denonciation:recevoir` ; offre : état `DENONCEE`, champ `denonciations` ; paramètre `offre` `2026.2`. Fiche : `stories/STORY-1369.md`.
 - **2026-12-25, poste 2 — STORY-1368 (`prospera-sinistres-service`, le procès-verbal ; annoncé avant le code ; → `prospera-app`, `auth-service`).** Routes `GET` et `POST /api/v1/sinistres/dossiers/{id}/proces-verbal`, `POST …/proces-verbal/relance`, `POST …/proces-verbal/a-corriger` ; droit neuf `sinistres:proces-verbal:suivre` ; champ `procesVerbal` du dossier. Au corporel automobile, le PV ne bloque plus la complétude du dossier. Aucun fait Kafka neuf.
 
