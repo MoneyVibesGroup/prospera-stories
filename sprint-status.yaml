@@ -931,8 +931,8 @@ reserved_ranges:
       `MNV-1326`), non fusionnée ; docs #1890 (fiche et contrat avant le code). Reste au poste 1 : `docker compose up`,
       suites de câblage et Kafka sans doublure, mesure du cockpit à volume, rebase de la pile (après #47).
   - range: "STORY-1344"
-    status: "proposed"
-    owner: "Groupe B — le raccordement des services métier d'une instance cliente : sa base, Kafka, les clés d'auth, ses secrets et ses réseaux ; agent-instance (EPIC-148)"
+    status: "in-progress"
+    owner: "Groupe B (code écrit par le groupe A, relais) — le raccordement des services métier d'une instance cliente : sa base, Kafka, les clés d'auth, ses secrets et ses réseaux ; prospera-plateforme, agent-instance (EPIC-148)"
     source_doc: "prospera-stories/stories/STORY-1344.md"
     reserved_on: "2026-12-24"
     note: >-
@@ -940,8 +940,9 @@ reserved_ranges:
       `PROSPERA_ESPACE`. `composition()` (src/executeur/executant.ts) ne pose ni réseau, ni base, ni bus, ni secret ; le
       gabarit de l'espace ne contient que l'infrastructure, auth et catalogue ; aucun des sept secrets n'est pour un
       service métier. STORY-1135 et STORY-1190 renvoyaient ce raccordement à plus tard sans numéro. À livrer AVANT la
-      première instance installée chez un client ; la version hébergée n'est pas concernée. Fiche écrite juste avant le
-      code.
+      première instance installée chez un client ; la version hébergée n'est pas concernée. 2026-12-25 : contrat approuvé
+      sous conditions par B, fiche écrite. Quatre livraisons : L1 plateforme (prospera-plateforme PR #82, brouillon, non
+      fusionnée), puis L2 et L3 agent fusionnées ensemble, puis L5 sur vrai Docker. L4 est devenue STORY-1373.
   - range: "STORY-1343"
     status: "proposed"
     owner: "Groupe B (code écrit par le groupe A, relais) — la reprise d'une installation interrompue ; agent-instance"
