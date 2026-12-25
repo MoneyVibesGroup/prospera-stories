@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prospera Assurance — maquette modulaire</title>
 <meta name="claude:search" content="Maquette cliquable d'un logiciel de gestion des sinistres d'assurance (IARD, zone CIMA) : ma journée, file de travail et dossier, qui se recomposent selon le profil de démonstration et les modules installés. Barre latérale bleu nuit, tuiles claires, dossier à onglets. Données fictives.">
-<style>
-  /* Langage visuel de la démo prospera-assurance : bleu nuit, sarcelle, ardoise claire, cartes blanches ; marque Prospera.
+<style>  /* Langage visuel de la démo prospera-assurance : bleu nuit, sarcelle, ardoise claire, cartes blanches ; marque Prospera.
      Mise en page : ruban de démonstration, barre latérale composée, tuiles puis deux colonnes ; dossier = bandeau d'identité, frise, action, onglets. */
   :root{
     --nuit:#0f172a; --nuit-2:#1e293b; --nuit-3:#334155;
@@ -31,9 +30,6 @@
   .ribbon{flex:none;display:flex;align-items:center;gap:.75rem;padding:.4rem 1rem;background:#fff;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted);position:relative;z-index:30}
   .ribbon .tag{background:var(--amber-1);color:#92400e;border-radius:999px;padding:.15rem .65rem;font-weight:600;white-space:nowrap}
   .ribbon .lbl{white-space:nowrap}
-  .seg{display:flex;gap:2px;background:var(--line-s);border-radius:9px;padding:3px;overflow-x:auto;min-width:0;scrollbar-width:none}
-  .seg button{border:0;background:none;color:var(--muted);cursor:pointer;padding:.25rem .7rem;border-radius:7px;white-space:nowrap}
-  .seg button[aria-pressed="true"]{background:#fff;color:var(--teal-7);font-weight:600;box-shadow:var(--shadow)}
   .ribbon .sp{flex:1}
   .btn-r,.ribbon summary{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:#fff;border-radius:8px;padding:.25rem .65rem;cursor:pointer;color:var(--txt);white-space:nowrap;list-style:none}
   .ribbon summary::-webkit-details-marker{display:none}
@@ -179,6 +175,8 @@
   .action .btn{width:100%;margin-top:.7rem;white-space:normal}
   .action .t{font-weight:600;color:#115e59;font-size:15px}
   .action select{width:100%;margin-top:.7rem}
+  input.saisie{width:8rem;border:1px solid #cbd5e1;border-radius:10px;padding:.65rem .8rem;font-size:15px}
+  small.par{display:block;font-weight:400;font-size:11px;color:var(--muted)}
   .wait{display:flex;gap:.7rem;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:.8rem}
   .wait svg{color:var(--faint);margin-top:.1rem}
   .closed{margin-top:.9rem}
@@ -219,7 +217,6 @@
   @media (max-width:860px){
     body{display:block;height:auto}
     .ribbon{flex-wrap:wrap;gap:.45rem;padding:.5rem .75rem}
-    .ribbon .seg{order:5;width:100%}
     .ribbon .btn-r span,.ribbon summary span{display:none}
     .pop{right:-3rem}
     .app{display:block}
@@ -314,17 +311,169 @@
     table.mini tbody tr{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center;padding:.65rem 1rem;border-bottom:1px solid var(--line-s)}
     table.mini tbody td,table.mini tbody td:first-child,table.mini tbody td:last-child{display:block;padding:0;border:0;text-align:left}
     table.mini td:first-child{flex:1 0 100%}
-    table.cartes td:not(:first-child)::before{content:attr(data-l) " : ";color:var(--faint);font-size:11px}
+    table.cartes td[data-l]:not(:first-child)::before{content:attr(data-l) " : ";color:var(--faint);font-size:11px}
     .scroll{overflow-x:visible}
+  }
+
+  /* sélecteur de profil groupé */
+  .ribbon #profMenu summary{padding:.2rem .7rem .2rem .25rem;gap:.55rem;border-color:#99f6e4;background:var(--teal-0)}
+  .who2{display:grid;line-height:1.15;text-align:left}
+  .who2 b{color:var(--fg);font-size:12.5px}.who2 small{color:var(--muted);font-size:11px}
+  .av.sm{width:26px;height:26px;border-radius:8px;font-size:10px}
+  #profPop{left:0;right:auto;width:min(44rem,calc(100vw - 2rem));max-height:calc(100vh - 5rem);overflow:auto;padding:.75rem}
+  #profPop .groupes{columns:3;column-gap:.75rem}
+  #profPop .g{break-inside:avoid;margin-bottom:.75rem}
+  #profPop .gt{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;padding:0 .4rem .25rem}
+  #profPop button{display:flex;gap:.55rem;align-items:center;width:100%;border:1px solid transparent;background:none;border-radius:9px;padding:.3rem .4rem;cursor:pointer;text-align:left;color:var(--txt)}
+  #profPop button>span:nth-child(2){flex:1;display:grid;line-height:1.2}
+  #profPop button b{font-weight:600;font-size:12.5px}#profPop button small{color:var(--muted);font-size:11px}
+  #profPop button:hover{background:var(--bg)}
+  #profPop button[aria-pressed="true"]{background:var(--teal-0);border-color:var(--teal);color:var(--teal-7)}
+  .pnote{margin:0;font-size:12px;color:#1d4ed8;background:#eff6ff;border-radius:8px;padding:.5rem .7rem}
+  nav a .bl{font-size:10px;font-weight:600;color:#64748b;border:1px solid var(--nuit-3);border-radius:5px;padding:0 .3rem}
+  /* geste du matin */
+  .hacts{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+  .hacts select{max-width:15rem;padding:.6rem}
+  .hero.chaud{border-color:#fed7aa;background:linear-gradient(100deg,var(--orange-0),#fff 65%);box-shadow:0 6px 20px rgb(234 88 12/.12)}
+  .hero.chaud .ico{background:linear-gradient(135deg,#ea580c,#fb923c)}
+  .hero.chaud .eyebrow{color:#c2410c}
+  .hero.calme .ico{background:linear-gradient(135deg,#475569,#94a3b8)}
+  .hero .art{font-size:12px;background:#fff;border:1px solid #fed7aa;color:#9a3412;border-radius:6px;padding:0 .45rem}
+  .bare{border:0;background:none;padding:0;cursor:pointer;font:inherit}
+  .action .meta{margin-top:.3rem}
+  .action select{width:100%;margin-top:.7rem}
+  /* tuiles : libellé, valeur, écart à la semaine, courbe de huit semaines */
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:.75rem}
+  .kpis.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .kpis.n6{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .kpi{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab ico" "val val" "st sp";gap:.2rem .5rem;padding:.75rem .85rem;text-decoration:none;color:inherit;align-content:start;position:relative;font:inherit}
+  a.kpi:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgb(15 23 42/.09)}
+  div.kpi{cursor:default}
+  .kpi .lab{grid-area:lab;font-size:11px;min-height:2.5em;line-height:1.25}
+  .kpi .ico{grid-area:ico;width:28px;height:28px;border-radius:9px}.kpi .ico svg.i{width:15px;height:15px}
+  .kpi .val{grid-area:val;font-size:1.65rem;white-space:nowrap}
+  .kpi .val small{font-size:11px;font-weight:600;color:var(--muted)}
+  .kpi .st{grid-area:st;display:flex;flex-wrap:wrap;gap:0 .4rem;font-size:11.5px;align-self:end;margin:0}
+  .delta{font-weight:700;font-size:11px;white-space:nowrap}
+  .delta.good{color:#15803d}.delta.bad{color:#b91c1c}.delta.eq{color:var(--muted)}
+  .spark{grid-area:sp;width:56px;height:20px;align-self:end;overflow:visible}
+  .spark polyline{fill:none;stroke:var(--t);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .spark circle{fill:var(--t);stroke:#fff;stroke-width:1.5}
+  .def{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;border:1px solid #cbd5e1;font:600 9px var(--font);text-transform:none;color:var(--faint);margin-left:.25rem;vertical-align:1px;cursor:help;font-style:normal}
+  #bulle{position:fixed;z-index:60;max-width:15rem;background:var(--nuit);color:#fff;border-radius:8px;padding:.45rem .65rem;font-size:12px;line-height:1.35;pointer-events:none;box-shadow:0 8px 20px rgb(15 23 42/.25)}
+  /* graphiques */
+  .hbars{padding:.55rem .75rem .7rem;display:grid;gap:.15rem}
+  .hb{display:grid;grid-template-columns:minmax(6.5rem,38%) minmax(0,1fr) auto;gap:.6rem;align-items:center;border:0;background:none;padding:.28rem .5rem;border-radius:7px;text-align:left;font:inherit;font-size:12.5px;color:var(--txt)}
+  button.hb{cursor:pointer}button.hb:hover{background:var(--teal-0)}
+  .hb .n small{display:block;color:var(--muted);font-size:11px}
+  .hb .piste{display:flex;gap:2px;height:10px;background:var(--line-s);border-radius:3px;position:relative}
+  .hb .piste i{display:block;height:100%;background:var(--teal);border-radius:0 4px 4px 0}
+  .hb .piste i.rouge{background:#dc2626}.hb .piste i.orange{background:#ea580c}
+  .hb .piste i.a1{background:#5eead4}.hb .piste i.a2{background:#14b8a6}.hb .piste i.a3{background:#0f766e}.hb .piste i.a4{background:#134e4a}
+  .hb .v{font-weight:700;color:var(--fg);text-align:right;min-width:2.6rem;white-space:nowrap}
+  .hb .v small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+  .hb.cible .piste u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--nuit)}
+  .legende{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:12px;color:var(--muted);padding:0 1.25rem .7rem}
+  .cb .legende{padding:.45rem 0 0}
+  .legende i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:.35rem}
+  .legende .le{background:#2563eb}.legende .ls{background:#0d9488}.legende .lr{background:#dc2626}
+  .legende .sp{margin-left:auto}
+  .cols-svg{width:100%;height:auto;max-height:11rem;display:block}
+  .cols-svg .grille{stroke:var(--line-s);stroke-width:1}.cols-svg .base{stroke:#cbd5e1}
+  .cols-svg .axe{font-size:9px;fill:var(--muted)}
+  .cols-svg .be{fill:#2563eb}.cols-svg .bs{fill:#0d9488}
+  .cols-svg path:hover{opacity:.75}
+  .echl{padding:.35rem .5rem .5rem}
+  .ech1{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(3rem,1fr) 6.2rem;gap:.75rem;align-items:center;padding:.45rem .75rem;border-radius:8px;text-decoration:none;color:var(--txt);font-size:13px}
+  .ech1:hover{background:var(--teal-0)}
+  .ech1 b{color:var(--teal-7);font-weight:600}
+  .ech1 small{display:block;color:var(--muted);font-size:11.5px}
+  .ech1 .piste{height:8px;background:var(--line-s);border-radius:3px}
+  .ech1 .piste i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--teal)}
+  .ech1 .piste i.rouge{background:#dc2626}.ech1 .piste i.orange{background:#ea580c}
+  .ech1 .fin{text-align:right}
+  .off-mod{display:flex;gap:.55rem;align-items:center;border:1px dashed #cbd5e1;border-radius:12px;padding:.6rem .9rem;font-size:12.5px;color:var(--muted)}
+  .off-mod b{color:var(--txt);font-weight:600}
+  .ia{border-color:var(--violet-1)}
+  .filtre{display:flex;gap:.6rem;align-items:center;font-size:12.5px;color:var(--muted)}
+  .filtre .chip svg{margin-left:.15rem}
+  table.registre td,table.registre th{white-space:nowrap;padding-inline:.6rem}
+  .fina{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:.6rem .5rem}
+  .fina div{padding:0 .75rem;border-left:1px solid var(--line-s)}.fina div:first-child{border-left:0}
+  .fina span{display:block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .fina b{font-size:1.15rem}
+  /* panneaux du dossier : ouverts au bureau, repliables sur téléphone */
+  details.pan>summary{list-style:none;cursor:default}
+  details.pan>summary::-webkit-details-marker{display:none}
+  .xr{display:flex;gap:.5rem;align-items:center}
+  .chev{display:none;font-style:normal;color:var(--faint)}
+  .mhead{display:none}
+  .pc small{display:block;color:#6d28d9;font-weight:400;font-size:11px}
+  @media (max-width:1300px){ .kpis.n6{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:1180px){ .kpis.n5,.kpis.n4{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:860px){
+    .ribbon{position:relative}
+    .ribbon details{position:static}
+    .ribbon .tag{font-size:11px;padding:.15rem .5rem}
+    .ribbon{gap:.35rem}
+    .ribbon .tag .long{display:none}.ribbon .tag .court{display:inline}
+    .pop,#profPop{left:.5rem;right:.5rem;top:100%;width:auto}
+    #profPop{max-height:70vh}
+    #profPop .groupes{columns:2}
+    .who2 small{display:none}
+    .ribbon #profMenu summary .av{display:grid}
+    .ribbon #profMenu summary .who2{display:grid}
+    .ribbon #profMenu summary .who2 b{display:block}
+    table.pieces.cartes tbody td[data-l]::before{content:none}
+    table.pieces.cartes tbody tr{gap:.15rem .55rem;padding:.5rem .9rem}
+    table.pieces.cartes td:first-child{flex:1 1 60%!important}
+    table.pieces.cartes td:nth-child(2){margin-left:auto}
+    table.pieces.cartes td:nth-child(n+3){font-size:11.5px;color:var(--muted)}
+    table.pieces .pc .ico{display:none}
+    table.pieces.cartes .pill.sky{display:none}
+    nav a .bl{display:none}
+    .kpis,.kpis.n4,.kpis.n5,.kpis.n6{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+    .kpi{padding:.6rem .7rem}.kpi .ico{display:none}.kpi{grid-template-areas:"lab lab" "val val" "st sp"}
+    .kpi .val{font-size:1.4rem}.spark{width:40px}
+    .kpis>:last-child:nth-child(odd){grid-column:1/-1}
+    .hero .hacts{width:100%}.hacts .btn,.hacts select{width:100%;max-width:none}
+    .hb{grid-template-columns:minmax(5.5rem,36%) minmax(0,1fr) auto}
+    .ech1{grid-template-columns:minmax(0,1fr) auto}.ech1 .piste{display:none}
+    .mhead{display:flex;gap:.7rem;align-items:center;position:sticky;top:var(--nav-h,0px);z-index:19;margin:-1rem -.8rem 0;padding:.45rem .8rem;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 10px rgb(15 23 42/.07)}
+    .mhead>a{color:var(--muted);display:grid;place-items:center;width:30px;height:30px}
+    .mhead>div{flex:1;min-width:0}.mhead b{display:block;font-size:13.5px}.mhead small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mh-r{display:grid;gap:.2rem;justify-items:end}
+    .ph.dh{display:none}
+    .fina{padding:.45rem .25rem}.fina div{padding:0 .45rem}.fina span{font-size:9.5px}.fin b{font-size:.95rem}
+    .frise{padding:.5rem .7rem}
+    .sur-dossier .alert{display:none}
+    .pa>.ch{display:none}
+    details.pan>summary{cursor:pointer}
+    details.pan:not([open])>summary{border-bottom:0}
+    .chev{display:grid}
+    details.pan[open] .chev{transform:rotate(180deg)}
+    .strip.sm{border-top:0;border-bottom:1px solid var(--line-s)}
+    .pa .action>.btn[data-faire],.pa .action>.btn[data-tache],.pa .action>#attr1,.pa .action>.btn[data-reattr],.pan .action>.btn{position:fixed;left:.8rem;right:.8rem;bottom:.8rem;width:auto;z-index:25;box-shadow:0 8px 24px rgb(15 23 42/.3)}
+  }
+  @media print{.ribbon,aside{display:none}}
+  .tag .court{display:none}
+  @media (max-width:860px){.ribbon .tag .court{display:inline}}
+  @media (max-width:860px){
+    .ribbon{flex-wrap:nowrap}
+    .ribbon .sp{flex:1}
+    .ribbon #profMenu{min-width:0}
+    .ribbon #profMenu summary{max-width:100%;overflow:hidden}
+    .who2 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:11rem}
+    .ribbon .btn-r,.ribbon #modMenu summary{padding:.25rem .45rem}
+    input.saisie{width:100%}
   }
 </style>
 </head>
 <body>
 
 <div class="ribbon">
-  <span class="tag">Maquette · données fictives</span>
-  <span class="lbl">Profil de démonstration</span>
-  <div class="seg" id="profils" role="group" aria-label="Profil de démonstration"></div>
+  <span class="tag"><span class="long">Maquette · données fictives</span><span class="court">Fictif</span></span>
+  <details id="profMenu"><summary id="profSum" aria-label="Changer de profil de démonstration"></summary><div class="pop" id="profPop"></div></details>
   <span class="sp"></span>
   <details id="modMenu"><summary aria-label="Modules installés"><i id="modIc" style="display:contents"></i><span>Modules installés</span></summary><div class="pop" id="modPop"></div></details>
   <button class="btn-r" id="notesBtn" type="button" aria-pressed="false" aria-label="Notes de conception"><i id="noteIc" style="display:contents"></i><span>Notes de conception</span></button>
@@ -346,29 +495,6 @@
 <script>
 (function(){
 "use strict";
-
-/* ---------- Profils : un rôle = des droits + une portée + des plafonds (jamais un nom testé) ---------- */
-var LIRE="sinistres:dossier:lire", DECL="sinistres:declaration:creer", OUVRIR="sinistres:dossier:ouvrir", INSTR="sinistres:dossier:instruire",
-    ATTR="sinistres:dossier:attribuer", VALID="sinistres:decision:valider", RELANCE="sinistres:dossier:relancer", TEL="sinistres:telephone:reveler",
-    PROV="sinistres:provision:lire", SANTE="sinistres:sante:lire", PILOT="sinistres:pilotage:lire", RECLA="sinistres:reclamation:traiter",
-    CONTROLE="sinistres:controle:lire", PIECE_L="ged:piece:lire", PIECE_D="ged:piece:deposer", EXP="expertises:mission:gerer",
-    POLICE="assurance:police:lire", ADMIN="instance:role:gerer";
-var PROFILS={
-  accueil:{label:"Accueil",nom:"Akouvi Démo",titre:"Chargée d'accueil",portee:"Tous les dossiers, sans montants ni santé",plafond:"Aucun",volet:null,max:0,
-    droits:[LIRE,DECL,OUVRIR,RELANCE,TEL,PIECE_L,PIECE_D,POLICE]},
-  materiel:{label:"Gestionnaire matériel",nom:"Kodjo Démo",titre:"Gestionnaire, volet matériel",portee:"Volet matériel",plafond:"Chiffrer jusqu'à 1 500 000 FCFA",volet:"Matériel",max:0,
-    droits:[LIRE,INSTR,RELANCE,TEL,PROV,PIECE_L,PIECE_D,EXP,POLICE]},
-  responsable:{label:"Responsable",nom:"Afi Démo",titre:"Responsable des sinistres",portee:"Tous les volets",plafond:"Valider jusqu'à 5 000 000 FCFA",volet:null,max:5000000,
-    droits:[LIRE,OUVRIR,ATTR,VALID,RELANCE,TEL,PROV,SANTE,PILOT,RECLA,CONTROLE,PIECE_L,EXP,POLICE]},
-  dg:{label:"DG",nom:"Essi Démo",titre:"Directrice générale",portee:"Toute la compagnie",plafond:"Viser au-delà de 5 000 000 FCFA",volet:null,max:Infinity,
-    droits:[LIRE,VALID,PROV,PILOT,CONTROLE,PIECE_L,ADMIN]},
-  petit:{label:"Petit assureur : une personne fait tout",nom:"Yawo Démo",titre:"Sinistres, seul au poste",portee:"Tout",plafond:"Sans limite",volet:null,max:Infinity,
-    droits:[LIRE,DECL,OUVRIR,INSTR,ATTR,VALID,RELANCE,TEL,PROV,SANTE,PILOT,RECLA,CONTROLE,PIECE_L,PIECE_D,EXP,POLICE,ADMIN]}
-};
-var MODULES={ged:{nom:"Pièces et archives",on:true,fixe:true},expertises:{nom:"Expertises",on:true},assurance:{nom:"Contrats et provisions",on:true},
-  notification:{nom:"Messages",on:true},liaison:{nom:"Liaison avec le logiciel de la compagnie",on:true},paiement:{nom:"Paiement",on:false},ia:{nom:"Assistant IA",on:false}};
-var CHARGE=[["Kodjo Démo","Matériel",12],["Mawuli Démo","Matériel",19],["Sena Démo","Corporel",9]];
-
 /* ---------- Statuts : les 11 du circuit et les 4 sorties (PRD FR-30, FR-31) ---------- */
 var S={DECLARE:["Déclaré",0],PIECES_ATTENDUES:["Pièces attendues",1],OUVERT:["Ouvert",2],EN_INSTRUCTION:["En instruction",3],EVALUE:["Évalué",4],
   EN_VALIDATION:["En validation",5],OFFRE_ENVOYEE:["Offre envoyée",5],ORDRE_EMIS:["Ordre émis",6],CHEQUE_A_REMETTRE:["Chèque à remettre",6],REGLE:["Réglé",6],CLOTURE:["Clos",8],
@@ -566,6 +692,8 @@ function actif(d){return FINIS.indexOf(d.st)<0;}
 
 /* ---------- Icônes au trait, style lucide ---------- */
 var IC={
+  chev:'<path d="m6 9 6 6 6-6"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
   home:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
   inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>',
   search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
@@ -601,210 +729,653 @@ var IC={
 };
 function ic(n,c){return '<svg class="i '+(c||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';}
 function ini(n){return n.split(" ").map(function(x){return x[0];}).join("").slice(0,2).toUpperCase();}
-var LOOK={accueil:["#059669","Accueil et guichet sinistres","Accueil"],materiel:["#2563eb","Sinistres, volet matériel","Mon poste"],responsable:["#4f46e5","Service des sinistres","Pilotage"],dg:["#7c3aed","Direction générale","Pilotage"],petit:["#ea580c","Toute la compagnie","Mon poste"]};
-var TONE={DECLARE:"blue",PIECES_ATTENDUES:"warn",OUVERT:"sky",EN_INSTRUCTION:"blue",EVALUE:"violet",EN_VALIDATION:"amber",OFFRE_ENVOYEE:"teal",ORDRE_EMIS:"teal",CHEQUE_A_REMETTRE:"teal",REGLE:"ok",CLOTURE:"",REJETE:"red",SANS_SUITE:"",LITIGE:"red",FRAUDE_SUSPECTEE:"red"};
-function stade(d){var k=d.st==="FRAUDE_SUSPECTEE"&&!(a(INSTR)||a(PILOT))?"EN_INSTRUCTION":d.st;return '<span class="pill '+TONE[k]+'">'+S[k][0]+'</span>';}
-function urg(d){return !d.ech?"calme":d.ech.j<0?"retard":d.ech.j<=3?"proche":d.ech.j<=7?"semaine":"calme";}
-function volet(d){return '<span class="pill '+(d.volet==="Corporel"?"violet":d.volet==="Divers"?"":"sky")+'">'+d.volet+'</span>';}
-function quand(d){return d.ech?d.ech.date:"";}
-function vierge(icone,teinte,titre,texte){return '<div class="card blank"><span class="ico '+teinte+'">'+ic(icone)+'</span><b>'+titre+'</b><span>'+texte+'</span></div>';}
+/* ---------- Droits et profils : un rôle = des droits + une portée + des limites. Aucun écran ne teste un nom de rôle. ---------- */
+var LIRE="sinistres:dossier:lire", DECL="sinistres:declaration:creer", OUVRIR="sinistres:dossier:ouvrir", INSTR="sinistres:dossier:instruire",
+    ATTR="sinistres:dossier:attribuer", VALID="sinistres:decision:valider", VISAT="sinistres:visa:technique", VISAD="sinistres:visa:direction",
+    RELANCE="sinistres:dossier:relancer", TEL="sinistres:telephone:reveler", PROV="sinistres:provision:lire", SANTE="sinistres:sante:lire",
+    PILOT="sinistres:pilotage:lire", RECLA="sinistres:reclamation:traiter", CONTROLE="sinistres:controle:lire", REGISTRE="sinistres:registre:lire",
+    RECOURS="sinistres:recours:suivre", AVIS="expertises:avis-medical:rendre", RAPPORT="expertises:rapport:deposer", EXP="expertises:mission:gerer",
+    EMETTRE="sinistres:reglement:emettre", REMETTRE="sinistres:cheque:remettre", PIECE_L="ged:piece:lire", PIECE_D="ged:piece:deposer",
+    SCAN="ged:lot:numeriser", VERSER="ged:fonds:verser", POLICE="assurance:police:lire", COMPTE="instance:role:gerer";
+var GROUPES=[["a","Accueil, guichet et documents"],["g","Gestion"],["e","Encadrement et direction"],["f","Finance, contrôle et administration"],["x","Externes"],["p","Petit assureur"]];
+function prof(groupe,court,nom,titre,color,service,droits,o){var p=o||{};p.groupe=groupe;p.court=court;p.nom=nom;p.titre=titre;p.color=color;p.service=service;p.droits=droits;return p;}
+var PROFILS={
+  acc:prof("a","Accueil","Akouvi Démo","Chargée d'accueil","#059669","Accueil et guichet",[LIRE,DECL,OUVRIR,RELANCE,TEL,REMETTRE,PIECE_L,PIECE_D,POLICE],{plafond:"Aucune décision",portee:"Tous les dossiers, sans montants ni santé"}),
+  num:prof("a","Numérisation","Délali Démo","Opérateur de numérisation","#0369a1","Mon poste",[LIRE,PIECE_L,PIECE_D,SCAN],{plafond:"Aucune décision",portee:"Les lots de numérisation"}),
+  arch:prof("a","Archiviste","Mawusi Démo","Archiviste","#475569","Mon poste",[LIRE,PIECE_L,VERSER],{plafond:"Aucune décision",portee:"Le fonds d'archives"}),
+  corp:prof("g","Gestionnaire corporel","Sena Démo","Gestionnaire, volet corporel","#7c3aed","Sinistres corporels",[LIRE,OUVRIR,INSTR,RELANCE,TEL,PROV,SANTE,PIECE_L,PIECE_D,EXP,POLICE],{plafond:"Chiffre, ne valide pas",portee:"Volet corporel",volet:"Corporel"}),
+  mat:prof("g","Gestionnaire matériel","Kodjo Démo","Gestionnaire, volet matériel","#2563eb","Sinistres matériels",[LIRE,OUVRIR,INSTR,RELANCE,TEL,PROV,PIECE_L,PIECE_D,EXP,POLICE],{plafond:"Chiffre, ne valide pas",portee:"Volet matériel",volet:"Matériel"}),
+  div:prof("g","Gestionnaire risques divers","Ama Démo","Gestionnaire, risques divers","#b45309","Sinistres risques divers",[LIRE,OUVRIR,INSTR,RELANCE,TEL,PROV,PIECE_L,PIECE_D,EXP,POLICE],{plafond:"Chiffre, ne valide pas",portee:"Volet risques divers",volet:"Divers"}),
+  grec:prof("g","Gestionnaire recours","Kokoè Démo","Gestionnaire recours","#0f766e","Pôle recours",[LIRE,DECL,RECOURS,RELANCE,PIECE_L,PIECE_D,POLICE],{plafond:"Ne valide pas",portee:"Les dossiers en recours"}),
+  med:prof("g","Médecin-conseil","Dr Lawson Démo","Médecin-conseil","#be185d","Avis médicaux",[LIRE,SANTE,AVIS,PIECE_L],{plafond:"Aucun montant",portee:"Les dossiers corporels confiés"}),
+  expi:prof("g","Expert interne","Yaovi Démo","Expert interne","#9333ea","Expertise",[LIRE,RAPPORT,PIECE_L],{plafond:"Dépose ses rapports",portee:"Ses missions"}),
+  resp:prof("e","Responsable sinistres","Afi Démo","Responsable du service sinistres","#0d9488","Direction des sinistres",[LIRE,OUVRIR,ATTR,VALID,RELANCE,TEL,PROV,SANTE,PILOT,RECLA,CONTROLE,REGISTRE,PIECE_L,EXP,POLICE],{plafond:"Valide jusqu'à 1 000 000 FCFA",portee:"Tous les volets"}),
+  dt:prof("e","Directeur technique","Komi Démo","Directeur technique","#1d4ed8","Direction technique",[LIRE,VISAT,PROV,PILOT,REGISTRE,PIECE_L,POLICE],{plafond:"Visa au-delà de 1 000 000 FCFA",portee:"Tous les dossiers"}),
+  dg:prof("e","Directrice générale","Essi Démo","Directrice générale","#0f172a","Direction générale",[LIRE,VISAD,PROV,PILOT,REGISTRE,CONTROLE,PIECE_L],{plafond:"Visas réservés à la direction",portee:"Toute la compagnie"}),
+  cpt:prof("f","Comptable règlements","Folly Démo","Comptable des règlements","#ca8a04","Comptabilité règlements",[LIRE,EMETTRE,REMETTRE],{plafond:"Ne décide jamais",portee:"Ordres et paiements, sans santé"}),
+  aud:prof("f","Contrôle interne","Enyo Démo","Contrôleuse interne","#dc2626","Contrôle interne",[LIRE,CONTROLE,PILOT,REGISTRE,PROV,PIECE_L],{plafond:"Lecture seule",portee:"Tous les dossiers"}),
+  adm:prof("f","Administrateur","Selom Démo","Administrateur informatique","#334155","Informatique",[COMPTE],{plafond:"Aucune donnée métier",portee:"Comptes et paramètres"}),
+  expe:prof("x","Expert externe","Cabinet Expertise Démo","Cabinet d'expertise, portail","#ea580c","Portail expert",[RAPPORT],{plafond:"Dépose ses rapports",portee:"Ses seules missions"}),
+  petit:prof("p","Une personne fait tout","Yawo Démo","Sinistres, seul au poste","#0d9488","Service sinistres",[LIRE,DECL,OUVRIR,INSTR,ATTR,VALID,RELANCE,TEL,PROV,SANTE,PILOT,RECLA,CONTROLE,REGISTRE,REMETTRE,PIECE_L,PIECE_D,EXP,POLICE,COMPTE],{plafond:"Jamais instruire et valider le même dossier",portee:"Tout"})
+};
+var MODULES={ged:{nom:"Pièces et archives",on:true,fixe:true},expertises:{nom:"Expertises",on:true},assurance:{nom:"Contrats et provisions",on:true},
+  notification:{nom:"Messages",on:true},liaison:{nom:"Liaison avec le logiciel de la compagnie",on:true},paiement:{nom:"Paiement",on:false},ia:{nom:"Assistant IA",on:false}};
+var TONE={DECLARE:"blue",PIECES_ATTENDUES:"warn",OUVERT:"sky",EN_INSTRUCTION:"blue",EVALUE:"violet",EN_VALIDATION:"violet",OFFRE_ENVOYEE:"teal",ORDRE_EMIS:"teal",CHEQUE_A_REMETTRE:"teal",REGLE:"ok",CLOTURE:"",REJETE:"",SANS_SUITE:"",LITIGE:"bad",FRAUDE_SUSPECTEE:"bad"};
 
 /* ---------- État ---------- */
-var st={etape:"",gest:"",tri:null,gardee:-1,retard:false,legal:false,min:0,tab:"pieces",dos:0,p:"accueil",vue:"faire",volet:"",tiers:"",q:"",sel:{},tel:{},done:{}};
+var st={p:"acc",vue:"faire",liste:null,volet:"",etape:"",gest:"",tiers:"",q:"",tri:null,sel:{},tel:{},done:{},tab:"pieces",dos:0,histTout:false,acc:""};
 function P(){return PROFILS[st.p];}
-/* petit assureur : une seule personne, donc un seul nom partout */
-function qn(n){return n&&st.p==="petit"?P().nom:n;}
-function charge(){return st.p==="petit"?[[P().nom,"Tous",DOSSIERS.filter(actif).length]]:[["K","Matériel"],["M","Matériel"],["S","Corporel"],["A","Divers"]].map(function(x){return [G[x[0]],x[1],DOSSIERS.filter(function(d){return d.gest===G[x[0]]&&actif(d);}).length];});}
 function a(d){return P().droits.indexOf(d)>=0;}
 function on(m){return MODULES[m].on;}
+/* petit assureur : une seule personne, donc un seul nom partout */
+function qn(n){return n&&st.p==="petit"&&/Démo/.test(n)&&!/Cabinet|Dr /.test(n)?P().nom:n;}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function money(n){return n.toLocaleString("fr-FR")+" FCFA";}
+function money(n){return fm(n)+" FCFA";}
+function mil(n){return n>=1e6?(n/1e6).toLocaleString("fr-FR",{maximumFractionDigits:1})+" M":n>=1e3?Math.round(n/1e3)+" k":String(n);}
+function byName(n){return DOSSIERS.filter(function(d){return d.victime.indexOf(n)===0;})[0];}
+function byId(i){return DOSSIERS.filter(function(d){return d.id===i;})[0];}
+function somme(l,f){return l.reduce(function(s,x){return s+(f(x)||0);},0);}
+function age(d){return ecart(TODAY,d.hist[0].le);}
 function visibles(){return DOSSIERS.filter(function(d){return !P().volet||d.volet===P().volet;});}
-/* le geste que CETTE personne peut faire maintenant (droit, module, plafond) */
-var DROIT={I:INSTR,O:OUVRIR,A:ATTR,R:RELANCE,V:VALID};
+function enCours(l){return (l||visibles()).filter(actif);}
+function enRetard(d){return actif(d)&&!!d.ech&&d.ech.j<0;}
+function legal(d){return actif(d)&&!!d.ech&&!!d.ech.penalite;}
+function muet(d){return actif(d)&&ecart(TODAY,d.last[1])>=8;}
+function voitFraude(){return a(INSTR)||a(PILOT)||a(CONTROLE);}
+function stade(d){var k=d.st==="FRAUDE_SUSPECTEE"&&!voitFraude()?"EN_INSTRUCTION":d.st;return '<span class="pill '+TONE[k]+'">'+S[k][0]+'</span>';}
+function volet(d){return '<span class="pill '+(d.volet==="Corporel"?"violet":d.volet==="Divers"?"":"sky")+'">'+d.volet+'</span>';}
+function ech(j,date,fini){
+  if(j===null||j===undefined) return '<span class="pill">'+(fini||"Sans échéance")+'</span>';
+  var c=j<0?"bad":j<=7?"warn":"", t=j<0?(-j)+" j de retard":j===0?"Aujourd'hui":"J-"+j;
+  return '<span class="pill '+c+'"'+(date?' title="'+date+'"':'')+'>'+t+'</span>';
+}
+function urg(d){return !d.ech?"calme":d.ech.j<0?"retard":d.ech.j<=3?"proche":d.ech.j<=7?"semaine":"calme";}
+function delai(d){return d.ech?ech(d.ech.j,d.ech.date):ech(null);}
+function vierge(icone,teinte,titre,texte){return '<div class="card blank"><span class="ico '+teinte+'">'+ic(icone)+'</span><b>'+titre+'</b><span>'+(texte||"")+'</span></div>';}
+function lienD(d,txt){return '<a class="lnk" href="#dossier-'+d.id+'">'+(txt||esc(d.victime))+'</a>';}
+function qui(n){return '<span class="qui"><span class="dot">'+ini(qn(n))+'</span>'+esc(qn(n))+'</span>';}
+
+/* Qui retient, qui signe : la délégation du PRD (FR-8). Niveau 1 jusqu'à 1 000 000 ; au-delà, comité puis visa. */
+["Sitsofé","Abla"].forEach(function(n){byName(n).visa="D";});
+["Novissi","Sélom"].forEach(function(n){byName(n).visa="T";});
+function signature(d){return d.montant<=1000000?VALID:d.visa==="D"?VISAD:VISAT;}
+var DROIT={I:INSTR,O:OUVRIR,A:ATTR,R:RELANCE,M:REMETTRE};
+DOSSIERS.forEach(function(d){if(d.st==="CHEQUE_A_REMETTRE")d.geste={droit:"M",label:"Remettre le chèque",court:"Remettre",fait:"Chèque remis contre pièce d'identité",vers:"REGLE"};});
 function geste(d){
-  var g=d.geste; if(!g||st.done[d.id]||!a(DROIT[g.droit])) return null;
-  if(g.module&&!on(g.module)) return null;
-  if(g.droit==="V"&&d.montant){
-    if(d.montant>P().max) return null;
-    if(P().max===Infinity&&!a(INSTR)&&d.montant<=5000000) return null;
+  var g=d.geste; if(!g||st.done[d.id]) return null;
+  if(g.droit==="V"){
+    var s=signature(d);
+    if(!a(s)||(s===VALID&&st.p==="petit")) return null;
+    var v=s===VALID?"Valider":"Viser";
+    return {label:v+" "+money(d.montant),court:v,fait:s===VALID?"Montant validé":"Visa posé",vers:"OFFRE_ENVOYEE"};
   }
+  if(!a(DROIT[g.droit])) return null;
   if(g.droit==="I"&&P().volet&&d.gest!==P().nom) return null;
   return g;
 }
-function urgence(d){return d.ech?(d.ech.penalite?d.ech.j-100:d.ech.j):999;}
 function aFaire(){return visibles().filter(function(d){return geste(d);}).sort(function(x,y){
-  var lx=x.ech&&x.ech.penalite&&x.ech.j<=10?0:1, ly=y.ech&&y.ech.penalite&&y.ech.j<=10?0:1;
-  return lx-ly||x.ech.j-y.ech.j;});}
-function delai(d){
-  if(!d.ech) return '<span class="pill">Sans échéance</span>';
-  var j=d.ech.j, c=j<0?"bad":j<=7?"warn":"";
-  var t=j<0?"En retard de "+(-j)+" j":j===0?"Aujourd'hui":"Dans "+j+" j";
-  return '<span class="pill '+c+'">'+t+'</span>';
-}
-function quoi(d){return d.ech?esc(d.ech.nom)+" · "+d.ech.date+(d.ech.penalite?" · pénalité 5 % par mois au-delà":""):"";}
+  var lx=legal(x)&&x.ech.j<=10?0:1, ly=legal(y)&&y.ech.j<=10?0:1;
+  return lx-ly||(x.ech?x.ech.j:99)-(y.ech?y.ech.j:99);});}
 function toast(m){var t=document.getElementById("toast");t.innerHTML=ic("checkc")+'<span>'+esc(m)+'</span>';t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},3200);}
-
+function acte(d,x){d.last=[x,TODAY,P().nom];d.hist.push({x:x,le:TODAY,par:P().nom});if(d.hist.length>10)d.hist.splice(2,1);}
 function faire(id,cible){
-  var d=DOSSIERS.filter(function(x){return x.id===id;})[0], g=geste(d); if(!g) return false;
-  var qui=cible?" à "+cible:"";
-  st.done[id]={quoi:g.fait+qui,par:P().nom};
-  d.last=[g.fait+qui,TODAY,P().nom];d.hist.push({x:g.fait+qui,le:TODAY,par:P().nom});if(d.hist.length>10)d.hist.splice(2,1);
+  var d=byId(id), g=geste(d); if(!g) return false;
+  var q=cible?" à "+cible:"";
+  st.done[id]={quoi:g.fait+q,par:P().nom};
+  acte(d,g.fait+q);
   if(g.vers) d.st=g.vers;
   if(g.attribuer){d.gest=cible;d.geste={droit:"I",label:"Prendre en instruction",court:"Instruire",fait:"Instruction commencée",vers:"EN_INSTRUCTION"};delete st.done[id];d.ech={j:2,date:"06/01/2027",nom:"Instruction à commencer",legal:"Délai interne"};}
   if(g.relance){d.ech={j:8,date:"12/01/2027",nom:"Réponse attendue à la relance",legal:"Délai interne"};}
   return true;
 }
 function btnGeste(d,cls,court){
-  cls=cls||"";
   var g=geste(d);
   if(!g) return '<a class="btn sm" href="#dossier-'+d.id+'">Voir</a>';
-  if(g.attribuer) return '<a class="btn '+cls+'" href="#dossier-'+d.id+'">'+g.label+'</a>';
-  return '<button type="button" class="btn '+cls+'" data-faire="'+d.id+'" title="'+g.label+'">'+(court?g.court:g.label)+'</button>';
+  if(g.attribuer) return '<a class="btn '+(cls||"")+'" href="#dossier-'+d.id+'">'+g.label+'</a>';
+  return '<button type="button" class="btn '+(cls||"")+'" data-faire="'+d.id+'" title="'+g.label+'">'+(court?g.court:g.label)+'</button>';
 }
-function note(titre,module,droits,routes,manque){
-  return '<div class="note" data-note><h3>Notes de conception : '+titre+'</h3><ul><li><b>Module porteur :</b> '+module+'</li><li><b>Droits (proposés, à inscrire au catalogue) :</b> '+droits+
-  '</li><li><b>Routes du backend déjà écrites (PR non fusionnées pour une partie) :</b> '+routes+'</li><li><b>Manque :</b> '+manque+'</li></ul></div>';
+function note(titre,texte){return '<div class="note" data-note><h3>Notes de conception : '+titre+'</h3>'+texte+'</div>';}
+/* ---------- Les tâches propres à chaque métier (fictives, rattachées aux dossiers) ---------- */
+function T(cle,nom,j,etat,tone,geste,fait,o){var t=o||{};t.cle=cle;t.d=byName(nom);t.j=j;t.date=j===null?"":plus(TODAY,j);t.etat=etat;t.tone=tone;t.geste=geste;t.fait=fait;return t;}
+var RECS=[
+ T("r1","Akpéné",-2,"À relancer","warn","Relancer","Relance envoyée, lettre jointe",{adv:"Assureur adverse Démo A",m:310000,et:"Mise en cause"}),
+ T("r2","Ekoué",0,"À relancer","warn","Relancer","Relance envoyée, lettre jointe",{adv:"Assureur adverse Démo B",m:185000,et:"Relance 1"}),
+ T("r3","Messan",-9,"Mise en demeure","bad","Mettre en demeure","Mise en demeure prête à imprimer",{adv:"Conducteur non assuré",m:95000,et:"Relance 2"}),
+ T("r4","Dogbéda",4,"À ouvrir","blue","Ouvrir le recours","Recours ouvert, mise en cause prête",{adv:"Transporteur Démo",m:2600000,et:"Détecté à l'ouverture"}),
+ T("r5","Novissi",9,"À ouvrir","blue","Ouvrir le recours","Recours ouvert, mise en cause prête",{adv:"Assureur adverse Démo C",m:6300000,et:"Tiers responsable"}),
+ T("r6","Amévi",11,"En attente","","Relancer","Relance envoyée",{adv:"Assureur adverse Démo A",m:480000,et:"Mise en cause"}),
+ T("r7","Kangni",13,"En attente","","Relancer","Relance envoyée",{adv:"Assureur adverse Démo B",m:390000,et:"Négociation"}),
+ T("r8","Ayaba",5,"Encaissement","ok","Enregistrer l'encaissement","Encaissement enregistré",{adv:"Assureur adverse Démo C",m:430000,et:"Accord reçu"})];
+var AVISM=[
+ T("m1","Kodzo",-2,"Rapport à rendre","bad","Déposer l'avis","Avis déposé sur le dossier",{quoi:"Consolidation"}),
+ T("m2","Yawa",3,"Rapport à rendre","warn","Déposer l'avis","Avis déposé sur le dossier",{quoi:"Lésions et incapacité"}),
+ T("m3","Togbé",9,"Rapport à rendre","","Déposer l'avis","Avis déposé sur le dossier",{quoi:"Contre-expertise"}),
+ T("m4","Enyonam",6,"À convoquer","blue","Convoquer","Convocation envoyée (15 jours avant l'examen)",{quoi:"Premier examen"}),
+ T("m5","Houefa",17,"Examen prévu","teal","Ouvrir","Dossier médical ouvert, lecture tracée",{quoi:"Examen le 21/01"}),
+ T("m6","Kossiwa",12,"À convoquer","blue","Convoquer","Convocation envoyée (15 jours avant l'examen)",{quoi:"Premier examen"})];
+var MISSI=[
+ T("i1","Dédé",-3,"Rapport à rendre","bad","Rédiger le rapport","Rapport déposé sur le dossier",{quoi:"Choc latéral",ou:"Garage Démo, Kégué"}),
+ T("i2","Mensah",2,"Rapport à rendre","warn","Rédiger le rapport","Rapport déposé sur le dossier",{quoi:"Capot et optiques",ou:"Garage Démo, Agbalépédogan"}),
+ T("i3","Ablavi",5,"À accepter","blue","Accepter","Mission acceptée",{quoi:"Aile et portière",ou:"Sokodé"}),
+ T("i4","Kwami",6,"À accepter","blue","Accepter","Mission acceptée",{quoi:"Collision à un carrefour",ou:"Lomé, Hédzranawoé"}),
+ T("i5","Edoh",9,"Visite prévue","teal","Saisir la visite","Visite enregistrée, photos attendues",{quoi:"Pare-chocs",ou:"Garage Démo, Cassablanca"})];
+var MISSX=[
+ T("x1","Yao",-4,"Rapport à rendre","bad","Déposer le rapport","Rapport déposé sur le portail",{quoi:"Collision à un rond-point",hon:85000}),
+ T("x2","Akuvi",-1,"Rapport à rendre","bad","Déposer le rapport","Rapport déposé sur le portail",{quoi:"Incendie du moteur",hon:120000}),
+ T("x3","Senyo",4,"Rapport à rendre","warn","Déposer le rapport","Rapport déposé sur le portail",{quoi:"Sortie de route",hon:90000}),
+ T("x4","Foli",8,"Complément demandé","warn","Répondre","Complément envoyé",{quoi:"Collision à un feu",hon:60000}),
+ T("x5","Ahouefa",12,"À accepter","blue","Accepter","Mission acceptée",{quoi:"Deux chocs rapprochés",hon:75000}),
+ T("x6","Sélom",null,"Honoraires au visa","violet","Voir","",{quoi:"Véhicule irréparable",hon:110000}),
+ T("x7","Kafui Exemple",null,"Honoraires payés","ok","Voir","",{quoi:"Bris de glace",hon:35000})];
+var ORDRES=[
+ T("o1","Kangni",-3,"Chèque à émettre","bad","Saisir le n° de chèque","Numéro de chèque saisi",{m:390000,qui:"Préparé par un collègue, contrôlé"}),
+ T("o2","Dogbéda",6,"À contrôler","warn","Contrôler l'ordre","Ordre contrôlé, second comptable",{m:2600000,qui:"Préparé par Mawuko Démo"}),
+ T("o3","Ekoué",9,"À contrôler","warn","Contrôler l'ordre","Ordre contrôlé, second comptable",{m:185000,qui:"Préparé par Mawuko Démo"}),
+ T("o4","Kafui Exemple",-34,"Non retiré","bad","Signaler au guichet","Bénéficiaire à rappeler, liste du guichet",{m:120000,qui:"Émis le 01/12/2026 par Folly Démo"}),
+ T("o5","Akpéné",-12,"Non retiré","warn","Signaler au guichet","Bénéficiaire à rappeler, liste du guichet",{m:310000,qui:"Émis le 23/12/2026 par Folly Démo"}),
+ T("o6","Houefa",-8,"Écart de rapprochement","warn","Rapprocher","Écart levé, ligne de relevé liée",{m:650000,qui:"Absent du relevé"}),
+ T("o7","Messan",-21,"Écart de rapprochement","bad","Rapprocher","Écart levé, ligne de relevé liée",{m:95000,qui:"Montant différent au relevé"})];
+var LOTS=[
+ T("n1","Yao",0,"À rattacher","blue","Confirmer","Pièce rattachée au dossier",{quoi:"Devis du garage",src:"Guichet",pg:3,sur:"98 %"}),
+ T("n2","Kokou",0,"À rattacher","blue","Confirmer","Pièce rattachée au dossier",{quoi:"Déclaration signée",src:"Courtier",pg:2,sur:"96 %"}),
+ T("n3","Mawunyo",0,"À rattacher","blue","Confirmer","Pièce rattachée au dossier",{quoi:"Constat amiable",src:"Courrier",pg:2,sur:"91 %"}),
+ T("n4","Afiwa",-1,"À rattacher","blue","Confirmer","Pièce rattachée au dossier",{quoi:"Photos des dégâts",src:"WhatsApp",pg:6,sur:"74 %"}),
+ T("n5","Koffi",-2,"Image à refaire","bad","Refaire le scan","Nouveau scan demandé",{quoi:"Carte grise floue",src:"WhatsApp",pg:1}),
+ T("n6","Elom",-3,"Image à refaire","bad","Refaire le scan","Nouveau scan demandé",{quoi:"Page coupée",src:"Numérisation",pg:4}),
+ T("n7","Sitsofé",-8,"À contrôler","warn","Contrôler","Pièces contrôlées, prêtes à archiver",{quoi:"Lot de 18 pièces",src:"Numérisation",pg:41})];
+var FONDS=[
+ T("a1","Messan",-12,"À verser","warn","Verser","Versé au fonds, cote attribuée",{quoi:"Clos le 23/12/2026 par Mawuli Démo"}),
+ T("a2","Ayaba",-6,"À verser","warn","Verser","Versé au fonds, cote attribuée",{quoi:"Clos le 29/12/2026 par Ama Démo"}),
+ T("a3","Gbénou",-4,"À verser","warn","Verser","Versé au fonds, cote attribuée",{quoi:"Rejeté, délai de contestation passé"}),
+ T("a4","Togbé",-9,"Chemise non rendue","bad","Réclamer","Rappel envoyé au détenteur",{quoi:"Chez Sena Démo depuis le 26/12"}),
+ T("a5","Sélom",-2,"Chemise non rendue","warn","Réclamer","Rappel envoyé au détenteur",{quoi:"Chez Mawuli Démo depuis le 02/01"}),
+ T("a6","Kayi",10,"Reconstitution","violet","Compléter","Pièce retrouvée ajoutée",{quoi:"2 pièces sur 5 retrouvées"})];
+var FRAUDES=[
+ T("f1","Ahouefa",-6,"Avis à rendre","bad","Rendre l'avis","Avis écrit déposé",{quoi:"Deux sinistres rapprochés, même garage"}),
+ T("f2","Elom",4,"Avis à rendre","warn","Rendre l'avis","Avis écrit déposé",{quoi:"Police souscrite 9 jours avant l'incendie"}),
+ T("f3","Akuvi",11,"À revoir","blue","Revoir","Revue enregistrée",{quoi:"Photo déjà utilisée sur un autre devis"})];
+var COMPTES=[
+ ["Ablam Démo","Gestionnaire matériel","Compte à créer","warn","Créer le compte","Compte créé, envoyé en validation",-1],
+ ["Mawuko Démo","Comptable règlements","En attente de la direction","violet","Relancer","Rappel envoyé à la direction",-3],
+ ["Kossiwa Démo","Accueil","Jamais connecté","","Renvoyer l'accès","Accès renvoyé",-9],
+ ["Kodjo Démo","Gestionnaire matériel","Actif","ok","","",0],["Sena Démo","Gestionnaire corporel","Actif, absente jusqu'au 11/01","amber","","",0],
+ ["Afi Démo","Responsable sinistres","Actif","ok","","",0],["Folly Démo","Comptable règlements","Actif","ok","","",0]];
+var ABSENTS={"Sena Démo":"11/01/2027"};
+function tacheFaire(liste,cle){var t=liste.filter(function(x){return x.cle===cle;})[0];if(!t||st.done[cle])return null;st.done[cle]={quoi:t.fait,par:P().nom};if(t.d&&actif(t.d))acte(t.d,t.fait);return t;}
+var JEUX={grec:RECS,med:AVISM,expi:MISSI,expe:MISSX,cpt:ORDRES,num:LOTS,arch:FONDS};
+function taches(){return JEUX[st.p]||[];}
+function ouvertes(f){return taches().filter(function(t){return !st.done[t.cle]&&(!f||f(t));});}
+/* ---------- Indicateurs : une définition par indicateur, la même sur tous les profils ---------- */
+var DEF={
+  cours:"Dossiers ni réglés, ni clos, ni sortis.",
+  retard:"Échéance interne de l'étape dépassée. Les délais légaux sont comptés à part.",
+  legal:"Échéance du Code CIMA (art. 231). Au-delà : pénalité de 5 % par mois.",
+  legal30:"Délais légaux (CIMA art. 231) à 30 jours ou moins.",
+  muet:"Aucun acte depuis 8 jours ou plus.",
+  orphelin:"Dossier ouvert sans gestionnaire.",
+  prov:"Somme des dernières provisions des dossiers en cours, brute.",
+  paye:"Chèques remis contre quittance signée.",
+  rap:"Montant accepté ou ordonné, moins le payé.",
+  age:"Jours depuis la déclaration.",
+  delai:"Part des dossiers clos sur 30 jours sans retard.",
+  reglt:"Jours entre la déclaration et la remise du chèque, moyenne sur 30 jours."
+};
+var LISTES=[];
+function liste(nom,l){LISTES.push({nom:nom,ids:l.map(function(x){return x.cle||x.id;})});return LISTES.length-1;}
+/* historique fictif mais stable : huit semaines qui se terminent sur la valeur du jour */
+function serie(cle,v){
+  var h=7,i,s=[v],x=v,pas=Math.max(1,Math.round(Math.abs(v)*0.09));
+  for(i=0;i<cle.length;i++) h=(h*31+cle.charCodeAt(i))%2147483647;
+  for(i=0;i<7;i++){h=(h*48271)%2147483647;x=Math.max(0,x+((h>>5)%3-1)*pas);s.unshift(x);}
+  return s;
 }
-function ligne(d){
-  var g=geste(d);
-  return '<div class="it"><div class="g"><div class="top"><a class="lnk" href="#dossier-'+d.id+'">'+esc(d.victime)+'</a>'+delai(d)+volet(d)+'</div><small>'+esc(d.objet)+'</small><small><span class="mono">'+esc(d.num||d.ref)+'</span> · '+esc(d.police)+' · '+esc(d.ech?d.ech.nom:"")+(d.ech&&d.ech.penalite?" · pénalité de 5 % par mois au-delà":"")+'</small></div><div class="end"><small class="num">'+quand(d)+'</small>'+btnGeste(d,g?"sm":"")+'</div></div>';
+function spark(s){
+  var mx=Math.max.apply(null,s), mn=Math.min.apply(null,s), W=64,H=22, r=mx-mn||1;
+  var p=s.map(function(v,i){return (i*W/(s.length-1)).toFixed(1)+","+(H-2-(v-mn)/r*(H-4)).toFixed(1);});
+  var fin=p[p.length-1].split(",");
+  return '<svg class="spark" viewBox="0 0 '+(W+3)+' '+H+'" role="img" aria-label="Huit dernières semaines : '+s.map(function(v){return Math.round(v*10)/10;}).join(", ")+'"><title>8 semaines : '+s.map(function(v){return mil(v);}).join(" · ")+'</title><polyline points="'+p.join(" ")+'"/><circle cx="'+fin[0]+'" cy="'+fin[1]+'" r="2.5"/></svg>';
 }
-
-/* ---------- Menu composé ---------- */
-function menu(){
-  var h="", route=location.hash||"#accueil", p=P(), look=LOOK[st.p];
-  function e(hash,label,droit,icone,n){
-    if(droit&&!a(droit)) return "";
-    var cur=route===hash||(hash==="#accueil"&&route==="")||(hash==="#file"&&route.indexOf("#dossier")===0);
-    return '<a href="'+hash+'"'+(cur?' aria-current="page"':'')+'>'+ic(icone)+'<span class="t">'+label+'</span>'+(n?'<span class="n">'+n+'</span>':'')+'</a>';
+/* tuile : libellé, valeur, {def, sub, serie, sens (-1 = baisser est bon), l (indice de liste), href, ton, icone, unite, fmt} */
+function kpi(lab,v,o){
+  o=o||{};var f=o.fmt||mil, delta="", sp="";
+  if(typeof v==="number"&&o.serie!==false){
+    var s=serie(st.p==="petit"?lab:(P().volet||"")+lab,v), dv=Math.round((v-s[6])*10)/10;
+    var cls=!dv||!o.sens?"eq":(dv*o.sens>0?"good":"bad");
+    delta='<span class="delta '+cls+'" title="Écart avec il y a 7 jours">'+(dv>0?"▲ "+f(dv):dv<0?"▼ "+f(-dv):"=")+'</span>';
+    sp=spark(s);
   }
-  function g(nom,items){if(items) h+='<div class="grp">'+nom+'</div>'+items;}
-  g(look[2],e("#accueil","Ma journée",null,"home",aFaire().length));
-  g("Sinistres",e("#file","Ma file",LIRE,"inbox")+e("#recherche","Recherche",LIRE,"search")+e("#declarer","Déclarer",DECL,"fileplus")+e("#reclamations","Réclamations",RECLA,"msg")+e("#pilotage","Pilotage",PILOT,"gauge")+e("#controle","Contrôle",CONTROLE,"shield"));
-  if(on("expertises")) g("Expertises",e("#missions","Missions",EXP,"wrench"));
-  g("Pièces et archives",e("#pieces","Recevoir des pièces",PIECE_D,"files"));
-  if(on("assurance")) g("Contrats",e("#polices","Polices lues",POLICE,"book"));
-  g("Administration",e("#admin","Rôles et droits",ADMIN,"users"));
-  document.getElementById("menu").innerHTML=h;
-  document.getElementById("me").innerHTML='<div class="who"><span class="av" style="background:'+look[0]+'">'+ini(p.nom)+'</span><div><b>'+esc(p.nom)+'</b>'+esc(p.titre)+'</div></div>'+
-    '<div class="svc">'+ic("building","s")+esc(look[1])+'</div><div class="svc">'+ic("sliders","s")+'Plafond : '+esc(p.plafond)+'</div>'+
-    '<div data-note style="margin-top:.6rem;overflow-wrap:anywhere">Portée : '+esc(p.portee)+'<br>Droits : '+p.droits.join(", ")+'</div>';
+  var tag=o.l!==undefined?'button type="button" data-l="'+o.l+'"':o.href?'a href="'+o.href+'"':'div';
+  var fin=tag.split(" ")[0];
+  return '<'+tag+' class="kpi c-'+(o.ton||"teal")+'"><span class="lab">'+lab+(o.def?'<i class="def" tabindex="0" data-def="'+esc(o.def)+'">i</i>':'')+'</span><span class="ico">'+ic(o.icone||"gauge")+'</span><span class="val num">'+(typeof v==="number"?f(v):v)+(o.unite?'<small>'+o.unite+'</small>':'')+'</span><span class="st">'+delta+'<span>'+(o.sub||"")+'</span></span>'+sp+'</'+fin+'>';
 }
+function carte(titre,icone,corps,extra,cls){return '<section class="card '+(cls||"")+'"><div class="ch"><h2>'+ic(icone)+titre+'</h2>'+(extra||'')+'</div>'+corps+'</section>';}
+/* barres horizontales : [libellé, valeur, liste, ton, texte à droite, part rouge] */
+function barres(l,opts){
+  opts=opts||{};var mx=Math.max.apply(null,l.map(function(x){return x[1];}).concat([1]));
+  return '<div class="hbars">'+l.map(function(x){
+    var r=x[5]||0, t=x[2]!==null&&x[2]!==undefined?'button type="button" data-l="'+x[2]+'"':'div';
+    return '<'+t+' class="hb" title="'+esc(x[0])+' : '+x[1]+(r?', dont '+r+' en retard':'')+'"><span class="n">'+x[0]+'</span><span class="piste">'+(x[1]-r>0?'<i class="'+(x[3]||"")+'" style="width:'+((x[1]-r)/mx*100).toFixed(1)+'%"></i>':'')+(r?'<i class="rouge" style="width:'+(r/mx*100).toFixed(1)+'%"></i>':'')+'</span><span class="v num">'+(x[4]!==undefined&&x[4]!==null?x[4]:x[1])+'</span></'+t.split(" ")[0]+'>';
+  }).join("")+'</div>'+(opts.legende?'<div class="legende">'+opts.legende+'</div>':'');
+}
+/* colonnes groupées : entrées et sorties */
+function colonnes(lab,e,s,noms){
+  var mx=Math.ceil(Math.max.apply(null,e.concat(s))/2)*2, W=360,H=120,n=lab.length,g=W/n,bw=Math.min(13,g/2-4);
+  var out='<svg class="cols-svg" viewBox="0 0 '+W+' '+(H+18)+'" role="img" aria-label="'+noms[0]+' et '+noms[1]+'">';
+  [0.5,1].forEach(function(q){out+='<line class="grille" x1="0" x2="'+W+'" y1="'+(H-q*(H-14))+'" y2="'+(H-q*(H-14))+'"/><text class="axe" x="0" y="'+(H-q*(H-14)-3)+'">'+Math.round(mx*q)+'</text>';});
+  lab.forEach(function(l,i){
+    [[e[i],"e",-bw-1],[s[i],"s",1]].forEach(function(b){
+      var h=b[0]/mx*(H-14), x=i*g+g/2+b[2], y=H-h, r=Math.min(4,h);
+      out+='<path class="b'+b[1]+'" d="M'+x+' '+H+'V'+(y+r)+'q0 -'+r+' '+r+' -'+r+'h'+(bw-2*r)+'q'+r+' 0 '+r+' '+r+'V'+H+'Z"><title>'+l+' · '+noms[b[1]==="e"?0:1]+' : '+b[0]+'</title></path>';
+    });
+    out+='<text class="axe" text-anchor="middle" x="'+(i*g+g/2)+'" y="'+(H+13)+'">'+l+'</text>';
+  });
+  out+='<line class="base" x1="0" x2="'+W+'" y1="'+H+'" y2="'+H+'"/></svg>';
+  var se=e.reduce(function(p,v){return p+v;},0), ss=s.reduce(function(p,v){return p+v;},0);
+  return '<div class="cb">'+out+'<div class="legende"><span><i class="le"></i>'+noms[0]+' <b>'+se+'</b></span><span><i class="ls"></i>'+noms[1]+' <b>'+ss+'</b></span><span class="sp">Solde <b>'+(se-ss>0?"+":"")+(se-ss)+'</b></span></div></div>';
+}
+/* délais moyens contre la cible */
+function delais(l){
+  var mx=Math.max.apply(null,l.map(function(x){return Math.max(x[1],x[2]);}));
+  return '<div class="hbars">'+l.map(function(x){var ok=x[1]<=x[2];
+    return '<div class="hb cible" title="'+x[0]+' : '+x[1]+' jours, cible '+x[2]+' jours"><span class="n">'+x[0]+'</span><span class="piste"><i class="'+(ok?"":"orange")+'" style="width:'+(x[1]/mx*100).toFixed(1)+'%"></i><u style="left:'+(x[2]/mx*100).toFixed(1)+'%"></u></span><span class="v num">'+x[1]+' j<small>cible '+x[2]+'</small></span></div>';}).join("")+'</div>';
+}
+function cadence(cle){return [["Ouverture",cle==="x"?2:3,2],["Instruction",cle==="x"?14:19,15],["Règlement complet",cle==="x"?28:41,30]];}
+function ancien(l,titre){
+  var tr=[["0 à 30 j",0,30,"a1"],["31 à 60 j",31,60,"a2"],["61 à 90 j",61,90,"a3"],["Plus de 90 j",91,1e9,"a4"]];
+  return barres(tr.map(function(t){var x=l.filter(function(d){var g=age(d);return g>=t[1]&&g<=t[2];});
+    var m=somme(x,function(d){return d.prov;});
+    return [t[0],x.length,liste(titre+" · "+t[0],x),t[3],x.length+(a(PROV)&&m?'<small>'+mil(m)+'</small>':'')];}));
+}
+function parVolet(l){
+  return ["Corporel","Matériel","Divers"].map(function(v){var x=l.filter(function(d){return d.volet===v;});
+    return [v,x.length,liste("Volet "+v.toLowerCase(),x),null,x.length+(a(PROV)?'<small>'+mil(somme(x,function(d){return d.prov;}))+'</small>':''),x.filter(enRetard).length];});
+}
+var LEG_RET='<span><i class="ls"></i>À jour</span><span><i class="lr"></i>En retard</span>';
+var MOIS=["fév","mar","avr","mai","juin","juil","août","sep","oct","nov","déc","jan"], M_IN=[9,11,8,10,12,13,11,14,12,15,13,3], M_OUT=[7,8,9,8,9,10,12,9,11,10,12,2];
+var SEM=["S46","S47","S48","S49","S50","S51","S52","S1"], S_IN=[3,4,2,5,3,4,3,3], S_OUT=[2,3,3,2,4,3,2,1];
+/* ---------- Ma journée : chaque profil a son geste, ses indicateurs, ses listes ---------- */
+function hero(titre,meta,btns,icone,ton,eyebrow){
+  return '<section class="hero '+(ton||"")+'"><span class="ico">'+ic(icone||"checkc")+'</span><div class="txt"><div class="eyebrow">'+(eyebrow||"À faire maintenant")+'</div><div class="what">'+titre+'</div><div class="meta">'+meta+'</div></div><div class="hacts">'+btns+'</div></section>';
+}
+function fini(){return hero("Tout est fait","<span>Rien n'attend votre geste.</span>","","checkc","calme");}
+function ligne(d,o){
+  o=o||{};
+  return '<div class="it"><div class="g"><div class="top">'+lienD(d)+delai(d)+(o.volet?volet(d):"")+'</div><small>'+(o.sous||esc(d.ech?d.ech.nom:S[d.st][0]))+'</small></div><div class="end">'+(o.bouton!==undefined?o.bouton:btnGeste(d,"sm",true))+'</div></div>';
+}
+function lignes(l,n,o){return l.length?l.slice(0,n).map(function(d){return ligne(d,typeof o==="function"?o(d):o);}).join(""):'<div class="blank"><span class="ico c-teal">'+ic("checkc")+'</span><b>Rien à signaler</b></div>';}
+function voirTout(i,n){return '<button type="button" class="lnk bare" data-l="'+i+'">Voir les '+n+'</button>';}
+function btnT(t,cls,court){return t.geste==="Voir"?'<a class="btn sm" href="#dossier-'+t.d.id+'">Voir</a>':'<button type="button" class="btn '+(cls||"sm")+'" data-tache="'+t.cle+'">'+(court?t.geste.split(" ")[0]:t.geste)+'</button>';}
+function nomT(t){return st.p==="expe"?"Mission "+t.cle.toUpperCase()+" · "+t.d.immat:esc(t.d.victime);}
+function ligneT(t,sous){
+  return '<div class="it"><div class="g"><div class="top"><a class="lnk" href="#dossier-'+t.d.id+'">'+nomT(t)+'</a>'+(t.j===null?"":ech(t.j,t.date))+'<span class="pill '+t.tone+'">'+t.etat+'</span></div><small>'+sous+'</small></div><div class="end">'+btnT(t)+'</div></div>';
+}
+function lignesT(l,n,sous){return l.length?l.slice(0,n).map(function(t){return ligneT(t,sous(t));}).join(""):'<div class="blank"><span class="ico c-teal">'+ic("checkc")+'</span><b>Rien à signaler</b></div>';}
+function parJ(l){return l.slice().sort(function(x,y){return (x.j===null?99:x.j)-(y.j===null?99:y.j);});}
+function heroT(t,titre,meta,icone,ton){return hero(titre,meta,btnT(t,"pri lg")+'<a class="lnk" href="#dossier-'+t.d.id+'">'+(st.p==="expe"?"Voir la mission":"Voir le dossier")+'</a>',icone,ton);}
+function veille(l){
+  if(!on("ia")) return '<div class="off-mod">'+ic("spark","s")+'<span>Veille de l\'assistant : <b>module IA non installé</b></span></div>';
+  return carte("Veille de l'assistant","spark",l.map(function(x){var d=byName(x[0]);return '<div class="it"><div class="g">'+lienD(d)+'<small>'+x[1]+'</small></div></div>';}).join(""),'<span class="pill violet">Signal, pas décision</span>',"ia");
+}
+function echeancier(l){
+  var L=l.filter(legal).sort(function(x,y){return x.ech.j-y.ech.j;});
+  return L.length?'<div class="echl">'+L.slice(0,6).map(function(d){
+    var p=Math.max(4,Math.min(100,100-d.ech.j*1.6));
+    return '<a class="ech1" href="#dossier-'+d.id+'" title="'+esc(d.ech.legal)+'"><span><b>'+esc(d.victime)+'</b><small>'+esc(d.ech.nom)+(P().volet?"":" · "+esc(d.gest?qn(d.gest):"Sans titulaire"))+'</small></span><span class="piste"><i class="'+(d.ech.j<=7?"rouge":d.ech.j<=15?"orange":"")+'" style="width:'+p+'%"></i></span><span class="fin">'+delai(d)+'<small class="num">'+d.ech.date+'</small></span></a>';}).join("")+'</div>'
+    :'<div class="cb sub">Aucun délai légal en cours.</div>';
+}
+function retient(l){
+  var groupes=[["L'assuré ou la victime",function(d){return d.tiers==="Assuré";},"Assuré"],["La police",function(d){return d.tiers==="Police";},"Police"],["L'expert",function(d){return d.missions.length&&d.missions[0].statut==="Cours"&&!d.tiers;},"Expert"],["Moi",function(d){return !d.tiers&&!(d.missions.length&&d.missions[0].statut==="Cours");},"Moi"]];
+  return barres(groupes.map(function(g){var x=l.filter(actif).filter(g[1]);return [g[0],x.length,liste("Retenu par : "+g[2].toLowerCase(),x),g[2]==="Moi"?"":"orange",null,0];}));
+}
+function reclames(l){
+  var c={},ds={};
+  l.filter(actif).forEach(function(d){d.pieces.forEach(function(p){if(!p.ok){c[p.n]=(c[p.n]||0)+1;(ds[p.n]=ds[p.n]||[]).push(d);}});});
+  var k=Object.keys(c).sort(function(x,y){return c[y]-c[x];}).slice(0,5);
+  return k.length?barres(k.map(function(n){return [n,c[n],liste("Il manque : "+n.toLowerCase(),ds[n]),"orange"];})):'<div class="cb sub">Aucune pièce ne manque.</div>';
+}
+function reclam(){return carte("Réclamations","msg",RECLAMATIONS.map(function(r){return '<div class="it"><div class="g"><a class="lnk" href="#dossier-'+r.id+'">'+r.texte+'</a><small>'+r.ech+'</small></div>'+ech(r.j)+'</div>';}).join(""));}
+function chargeBarres(){
+  return barres(["Kodjo Démo","Mawuli Démo","Sena Démo","Ama Démo"].map(function(n){var x=enCours(DOSSIERS).filter(function(d){return d.gest===n;});
+    return [n+(ABSENTS[n]?'<small>absente jusqu\'au '+ABSENTS[n].slice(0,5)+'</small>':''),x.length,liste("Dossiers de "+n,x),"",x.length,x.filter(enRetard).length];}),{legende:LEG_RET});
+}
+function visasTable(l){
+  return l.length?'<div class="scroll"><table class="mini cartes visas"><thead><tr><th>Dossier</th><th class="r">Montant</th><th class="r">Provision</th><th class="r">Déclaré depuis</th><th>Échéance</th><th></th></tr></thead><tbody>'+l.map(function(d){
+    return '<tr><td>'+lienD(d)+'<small>'+d.volet+' · '+esc(qn(d.gest))+'</small></td><td class="r num" data-l="Montant"><b>'+fm(d.montant)+'</b></td><td class="r num" data-l="Provision">'+fm(d.prov)+'</td><td class="r num" data-l="Déclaré depuis">'+age(d)+' j</td><td data-l="Échéance">'+delai(d)+'</td><td class="r">'+btnGeste(d,"sm",true)+'</td></tr>';}).join("")+'</tbody></table></div>':'<div class="blank"><span class="ico c-teal">'+ic("checkc")+'</span><b>Aucun visa en attente</b></div>';
+}
+function regles(){return visibles().filter(function(d){return d.st==="REGLE"||d.st==="CLOTURE";});}
+function kpis(l){return '<div class="kpis n'+l.length+'">'+l.join("")+'</div>';}
+function duo(g,d){return '<div class="duo"><div class="stack">'+g.join("")+'</div><div class="stack">'+d.join("")+'</div></div>';}
+function rech(){return '<form class="card search" id="guichet"><label class="field">'+ic("search")+'<input id="gq" placeholder="Qui appelle ? Nom, référence, numéro ou police" aria-label="Rechercher un dossier"><kbd>/</kbd></label><button class="btn pri" type="submit">Trouver</button></form>';}
+var JOUR={};
 
-/* ---------- Ma journée ---------- */
-function carte(titre,module,icone,corps,lien){
-  return '<section class="card"><div class="ch"><h2>'+ic(icone)+titre+'</h2>'+(lien||'')+'</div><span class="slotname" data-note>Bloc déposé par « '+module+' » dans l\'emplacement accueil</span>'+corps+'</section>';
-}
-/* tuile : [libellé, valeur, sous-texte, icône, teinte, vue] ; sans vue = lecture seule */
-function tuile(t){
-  var corps='<span><span class="lab">'+t[0]+'</span><span class="val num">'+t[1]+'</span><span class="st">'+t[2]+'</span></span><span class="ico">'+ic(t[3])+'</span>';
-  return t[5]?'<button type="button" class="kpi c-'+t[4]+'" data-vue="'+t[5]+'">'+corps+'</button>':'<div class="kpi na c-'+t[4]+'">'+corps+'</div>';
-}
-function legaux(){return visibles().filter(function(d){return d.ech&&d.ech.penalite&&!st.done[d.id];}).sort(function(x,y){return x.ech.j-y.ech.j;});}
-function retards(l){return l.filter(function(d){return d.ech&&d.ech.j<0&&actif(d);}).length;}
-function millions(n){return (n/1e6).toLocaleString("fr-FR",{maximumFractionDigits:1})+" M";}
-function tuiles(leg){
-  var v=visibles(), f=aFaire().length, retard=retards(v), s30=leg.filter(function(d){return d.ech.j<=30;}).length;
-  var LEG=["Délais légaux sous 30 jours",s30,leg.length?"Le plus proche : "+leg[0].ech.date:"Aucun","clock","red","legaux"];
-  if(st.p==="accueil") return [["À ouvrir",compte("traiter"),"Pas encore ouverts","inbox","blue","traiter"],["Pièces à réclamer",compte("pieces"),"Dossiers en attente","files","orange","pieces"],["Chèques à remettre",compte("cheques"),"À signaler à l'assuré","coins","teal","cheques"],["En retard",retard,"Échéance dépassée","alert","red","retard"]];
-  if(st.p==="materiel") return [["À faire",f,"Vous attendent","checkc","teal","faire"],["Mes dossiers",compte("mes"),"En cours","car","blue","mes"],["En retard",retard,"Volet matériel","alert","red","retard"],["Rapports d'expert",v.filter(function(d){return d.gest===P().nom&&d.missions.length&&d.missions[0].statut!=="Valide"&&actif(d);}).length,on("expertises")?"Attendus ou à valider":"Module non installé","wrench","violet",""]];
-  if(st.p==="responsable") return [["À valider",compte("valider"),"Décisions en attente","checkc","teal","valider"],["À attribuer",compte("attribuer"),"Sans titulaire","users","blue","attribuer"],LEG,["En retard",retard,"Tous les volets","alert","orange","retard"]];
-  if(st.p==="dg") return [["Dossiers en cours",v.filter(actif).length,"Toute la compagnie","inbox","blue","tous"],["Provisions en cours",millions(v.filter(actif).reduce(function(s,d){return s+(d.prov||0);},0)),"FCFA","wallet","violet","tous"],LEG,["Sans action",compte("silence"),"Depuis plus de 10 jours","alert","orange","silence"]];
-  return [["À faire",f,"Vous attendent","checkc","teal","faire"],["À ouvrir",compte("traiter"),"Déclarés au guichet","inbox","blue","traiter"],LEG,["En retard",retard,"Échéance dépassée","alert","orange","retard"]];
-}
-function lienD(d){return '<a class="lnk" href="#dossier-'+d.id+'">'+esc(d.victime)+'</a>';}
-function carteLegale(leg,titre){
-  return carte(titre,"sinistres","clock",leg.slice(0,5).map(function(d){
-    return '<div class="it"><div class="g"><div class="top">'+lienD(d)+delai(d)+(d.gest?'<span class="sub">'+esc(qn(d.gest))+'</span>':'')+'</div><small><b>'+esc(d.ech.nom)+'</b> · '+esc(d.ech.legal)+'</small></div><div class="end"><small class="num">'+d.ech.date+'</small></div></div>';}).join(""));
-}
-/* décisions en attente, avec le montant et qui doit signer */
-function carteValidations(liste,titre){
-  return carte(titre,"sinistres","checkc",liste.length?'<div class="scroll"><table class="mini"><thead><tr><th>Dossier</th><th>Instruit par</th><th>Échéance</th><th class="r">Montant FCFA</th><th></th></tr></thead><tbody>'+liste.map(function(d){
-    return '<tr><td>'+lienD(d)+'<small><span class="mono">'+d.num+'</span></small></td><td>'+esc(qn(d.gest))+'</td><td>'+delai(d)+'</td><td class="r num"><b>'+fm(d.montant)+'</b></td><td class="r">'+(geste(d)?btnGeste(d,"sm",true):'<span class="pill amber">Visa direction</span>')+'</td></tr>';}).join("")+'</tbody></table></div>':'<div class="blank"><span class="ico c-teal">'+ic("checkc")+'</span><b>Rien à signer</b></div>');
-}
-function carteCharge(){
-  var lignes=charge(), max=Math.max.apply(null,lignes.map(function(c){return c[2];}).concat([1]));
-  return carte("Charge des gestionnaires","sinistres","users",'<div class="scroll"><table class="mini"><thead><tr><th>Gestionnaire</th><th>Dossiers en cours</th><th class="r">En retard</th><th class="r">Sans action</th><th>Prochaine échéance</th></tr></thead><tbody>'+lignes.map(function(c){
-    var sien=DOSSIERS.filter(function(d){return actif(d)&&(st.p==="petit"||d.gest===c[0]);}), pro=sien.filter(function(d){return d.ech&&d.ech.j>=0;}).sort(function(x,y){return x.ech.j-y.ech.j;})[0], r=retards(sien);
-    return '<tr><td><span class="qui"><span class="dot">'+ini(c[0])+'</span><span>'+esc(c[0])+'<small>'+c[1]+'</small></span></span></td><td class="jauge"><b class="num">'+c[2]+'</b><div class="bar"><i style="width:'+Math.round(c[2]/max*100)+'%"></i></div></td><td class="r">'+(r?'<span class="pill bad">'+r+'</span>':'<span class="sub">0</span>')+'</td><td class="r num">'+sien.filter(function(d){return d.silence;}).length+'</td><td>'+(pro?delai(pro)+'<small>'+esc(pro.victime)+'</small>':'—')+'</td></tr>';}).join("")+'</tbody></table></div>','<button type="button" class="btn sm" data-vue="attribuer">À attribuer : '+compte("attribuer")+'</button>');
-}
-function carteReclamations(){
-  return carte("Réclamations","sinistres","msg",RECLAMATIONS.map(function(r){return '<div class="it"><div class="g"><a class="lnk" href="#dossier-'+r.id+'">'+r.texte+'</a><small>'+r.ech+'</small></div><span class="pill '+(r.j<=3?"warn":"amber")+'">Dans '+r.j+' j</span></div>';}).join(""));
-}
-function carteDernieres(n){
-  var cle=function(d){return d.last[1].split("/").reverse().join("");};
-  var der=visibles().slice().sort(function(x,y){return cle(y).localeCompare(cle(x));}).slice(0,n);
-  return carte("Dernières actions","sinistres","clock",der.map(function(d){return '<div class="it"><span class="dot">'+ini(qn(d.last[2]))+'</span><div class="g">'+lienD(d)+'<small>'+esc(d.last[0])+'</small><small>le '+d.last[1]+' par '+esc(qn(d.last[2]))+'</small></div></div>';}).join(""));
-}
-function accueil(){
-  var p=P(), f=aFaire(), h="", leg=legaux();
-  h+='<div class="ph"><div><h1>Bonjour, '+esc(p.nom.split(" ")[0])+'</h1><p class="sub">'+esc(p.titre)+' · lundi 04/01/2027 · '+f.length+' geste'+(f.length>1?'s':'')+' à faire</p></div>'+(a(DECL)?'<div class="acts"><a class="btn" href="#declarer">'+ic("fileplus")+'Déclarer un sinistre</a></div>':'')+'</div>';
-  if(a(DECL)) h+='<form class="card search" id="guichet"><label class="field">'+ic("search")+'<input id="gq" placeholder="Qui appelle ? Nom, référence, numéro ou police" aria-label="Rechercher un dossier"><kbd>/</kbd></label><button class="btn" type="submit">Trouver</button></form>';
-  if(f.length){
-    var d=f[0];
-    h+='<section class="hero"><span class="ico">'+ic(d.geste.relance?"send":d.geste.attribuer?"users":"checkc")+'</span><div class="txt"><div class="eyebrow">À faire maintenant</div><div class="what">'+esc(d.geste.label)+' · '+esc(d.victime)+'</div><div class="meta">'+delai(d)+'<span>'+quoi(d)+'</span><a class="lnk mono" href="#dossier-'+d.id+'">'+esc(d.num||d.ref)+'</a><span>Police '+esc(d.police)+'</span></div></div>'+btnGeste(d,"pri lg")+'</section>';
-  } else h+=vierge("checkc","c-teal","Tout est fait","Rien n'attend votre geste.");
-  h+='<div class="kpis">'+tuiles(leg).map(tuile).join("")+'</div>';
-  var urg=f.length>1?carte("Mes urgences","sinistres","alert",f.slice(1,7).map(ligne).join(""),'<a class="lnk" href="#file">Toute ma file</a>'):"";
-  var val=visibles().filter(function(d){return d.st==="EN_VALIDATION"&&!st.done[d.id];}).sort(function(x,y){return x.ech.j-y.ech.j;});
-  var g="", dr="";
-  if(st.p==="responsable"){
-    g=carteValidations(val,"Validations en attente")+carteCharge()+urg;
-    dr=carteLegale(leg,"Délais légaux de l'équipe")+carteReclamations()+carteDernieres(5);
-  } else if(st.p==="dg"){
-    g=carteValidations(val.filter(function(d){return d.montant>5000000;}),"Visas au-delà de 5 000 000 FCFA")+carteLegale(leg,"Délais légaux les plus proches");
-    dr=carteReclamations()+carteDernieres(5);
+JOUR.acc=function(){
+  var v=visibles(), chq=v.filter(function(d){return d.st==="CHEQUE_A_REMETTRE";}).sort(function(x,y){return ecart(TODAY,y.last[1])-ecart(TODAY,x.last[1]);}),
+    pcs=v.filter(function(d){return d.st==="PIECES_ATTENDUES";}), ouv=v.filter(function(d){return d.st==="DECLARE";}), sem=v.filter(function(d){return ecart(TODAY,d.hist[0].le)<=7;});
+  var h=rech(), d=chq[0];
+  h+=d?hero("Remettre le chèque à "+esc(d.victime),'<span class="mono">'+(d.num||d.ref)+'</span><span>Prêt depuis '+ecart(TODAY,d.last[1])+' jours</span><span>Contre pièce d\'identité et quittance signée</span>',btnGeste(d,"pri lg")+'<button type="button" class="lnk bare" data-tel="'+d.id+'">'+(st.tel[d.id]?"+228 00 00 00 "+d.tel:"Afficher le téléphone")+'</button>',"coins"):fini();
+  h+=kpis([kpi("Chèques à remettre",chq.length,{icone:"coins",l:liste("Chèques à remettre",chq),sub:"à signaler",sens:-1,def:"Chèques émis, pas encore remis contre pièce d'identité."}),
+    kpi("Pièces à réclamer",pcs.length,{icone:"files",ton:"orange",l:liste("Pièces à réclamer",pcs),sub:somme(pcs,function(d){return d.pieces.filter(function(p){return !p.ok;}).length;})+" pièces",sens:-1,def:"Dossiers en attente d'au moins une pièce obligatoire."}),
+    kpi("À ouvrir",ouv.length,{icone:"inbox",ton:"blue",l:liste("À ouvrir",ouv),sub:"déclarés",sens:-1,def:"Déclarations enregistrées, pas encore ouvertes."}),
+    kpi("Déclarations",sem.length,{icone:"fileplus",ton:"violet",l:liste("Déclarés depuis 7 jours",sem),sub:"sur 7 jours",def:"Sinistres déclarés depuis 7 jours, tous canaux."})]);
+  var appels=chq.concat(pcs.filter(function(d){return d.tiers!=="Police";}));
+  var tab='<div class="scroll"><table class="mini cartes"><thead><tr><th>À appeler</th><th>Pour</th><th>Téléphone</th><th class="r">Attend depuis</th></tr></thead><tbody>'+appels.slice(0,7).map(function(d){
+    return '<tr><td>'+lienD(d)+'<small class="mono">'+(d.num||d.ref)+'</small></td><td data-l="Pour">'+(d.st==="CHEQUE_A_REMETTRE"?'<span class="pill teal">Chèque prêt</span>':'<span class="pill warn">'+d.pieces.filter(function(p){return !p.ok;}).length+' pièce(s)</span>')+'</td><td data-l="Téléphone" class="num">'+(st.tel[d.id]?"+228 00 00 00 "+d.tel:'<button type="button" class="btn sm" data-tel="'+d.id+'">•• •• '+d.tel+' · Voir</button>')+'</td><td class="r num" data-l="Depuis">'+ecart(TODAY,d.last[1])+' j</td></tr>';}).join("")+'</tbody></table></div>';
+  h+=duo([carte("Appels du matin","msg",tab,'<span class="pill">'+appels.length+'</span>')],
+    [carte("À ouvrir","inbox",lignes(ouv,5,function(d){return {sous:esc(d.objet)+" · "+d.canal};}),voirTout(liste("À ouvrir",ouv),ouv.length))]);
+  return h;
+};
+
+function gestionnaire(kind){
+  var v=visibles(), miens=v.filter(function(d){return d.gest===P().nom&&actif(d);}), f=aFaire(), ret=miens.filter(enRetard), mu=miens.filter(muet);
+  var rap=miens.filter(function(d){return d.missions.length&&d.missions[0].statut==="Cours";}), recu=miens.filter(function(d){return d.missions.length&&d.missions[0].statut==="Recu";});
+  var prov=somme(miens,function(d){return d.prov;}), rp=somme(miens.filter(function(d){return d.montant;}),function(d){return d.montant;});
+  var pcs=miens.filter(function(d){return d.pieces.some(function(p){return !p.ok;})&&d.st==="PIECES_ATTENDUES";});
+  var clos=v.filter(function(x){return x.gest===P().nom&&(x.st==="REGLE"||x.st==="CLOTURE");});
+  var h="", d=f[0], meta=function(d){return delai(d)+(d.ech?'<span>'+esc(d.ech.nom)+' · '+d.ech.date+'</span>':'')+'<span class="mono">'+(d.num||d.ref)+'</span>';};
+  if(kind==="div"){var m=f.filter(function(x){return x.geste&&x.geste.relance;}).sort(function(x,y){return ecart(TODAY,y.last[1])-ecart(TODAY,x.last[1]);})[0];if(m)d=m;}
+  if(kind==="mat"){var r=f.filter(function(x){return /rapport/i.test(x.geste.label);})[0];if(r)d=r;}
+  if(d){
+    var g=geste(d), art=d.ech&&d.ech.penalite;
+    h+=hero(esc(g.label)+" · "+esc(d.victime),meta(d)+(art?'<span class="art">'+esc(d.ech.legal.split(" : ")[0])+' · 5 % par mois au-delà</span>':'')+(g.relance?'<span>Retenu par : '+(d.tiers||"l\'assuré")+' depuis '+ecart(TODAY,d.last[1])+' j</span>':''),btnGeste(d,"pri lg")+'<a class="lnk" href="#dossier-'+d.id+'">Voir le dossier</a>',g.relance?"send":art?"clock":"checkc",art&&d.ech.j<=15?"chaud":"");
+  } else h+=fini();
+  var K=[];
+  if(kind==="corp"){
+    var l30=miens.filter(function(d){return legal(d)&&d.ech.j<=30;}), av=AVISM.filter(function(t){return !st.done[t.cle]&&t.d.gest===P().nom&&t.etat!=="Examen prévu";});
+    K=[kpi("Légaux à 30 jours",l30.length,{icone:"clock",ton:"red",l:liste("Délais légaux à 30 jours",l30),sub:l30.length?"prochain : "+l30.sort(function(x,y){return x.ech.j-y.ech.j;})[0].ech.date.slice(0,5):"aucun",sens:-1,def:DEF.legal30}),
+      kpi("En retard",ret.length,{icone:"alert",ton:"orange",l:liste("Mes retards",ret),sub:"délai interne",sens:-1,def:DEF.retard}),
+      kpi("Avis médicaux",av.length,{icone:"heart",ton:"violet",l:liste("Avis médicaux attendus",av.map(function(t){return t.d;})),sub:"attendus",sens:-1,def:"Dossiers corporels dont l'avis du médecin-conseil n'est pas rendu."}),
+      kpi("Muets",mu.length,{icone:"msg",ton:"blue",l:liste("Mes dossiers muets",mu),sub:"8 j et plus",sens:-1,def:DEF.muet}),
+      kpi("Provision",prov,{icone:"wallet",l:liste("Mes dossiers",miens),sub:miens.length+" dossiers",unite:" FCFA",def:DEF.prov})];
+  } else if(kind==="mat"){
+    K=[kpi("Rapports à valider",recu.length,{icone:"checkc",l:liste("Rapports à valider",recu),sub:"reçus",sens:-1,def:"Rapports d'expert reçus, pas encore validés."}),
+      kpi("Rapports attendus",rap.length,{icone:"wrench",ton:"violet",l:liste("Rapports attendus",rap),sub:rap.filter(function(d){return ecart(TODAY,d.missions[0].ech)>0;}).length+" en retard",sens:-1,def:"Missions désignées sans rapport."}),
+      kpi("En retard",ret.length,{icone:"alert",ton:"red",l:liste("Mes retards",ret),sub:"sur "+miens.length+" dossiers",sens:-1,def:DEF.retard}),
+      kpi("Reste à payer",rp,{icone:"coins",ton:"orange",l:liste("Montants arrêtés",miens.filter(function(d){return d.montant;})),sub:"FCFA arrêtés",def:DEF.rap}),
+      kpi("Clos",clos.length,{icone:"car",ton:"blue",l:liste("Mes dossiers clos",clos),serie:false,sub:"réglés ou clos",sens:1,def:"Mes dossiers réglés ou clos."})];
   } else {
-    g=urg+(leg.length&&a(INSTR)?carteLegale(leg,"Délais légaux du corporel"):"");
-    var signer=val.filter(function(d){return geste(d);}).slice(0,4);
-    if(a(VALID)&&signer.length) dr+=carte("À signer","sinistres","checkc",signer.map(function(d){return '<div class="it"><div class="g"><div class="top">'+lienD(d)+delai(d)+'</div><small class="num">'+money(d.montant)+'</small></div>'+btnGeste(d,"sm",true)+'</div>';}).join(""));
-    if(a(RECLA)) dr+=carteReclamations();
-    dr+=carteDernieres(6);
+    K=[kpi("Muets",mu.length,{icone:"msg",ton:"red",l:liste("Mes dossiers muets",mu),sub:"8 j et plus",sens:-1,def:DEF.muet}),
+      kpi("En retard",ret.length,{icone:"alert",ton:"orange",l:liste("Mes retards",ret),sub:"sur "+miens.length+" dossiers",sens:-1,def:DEF.retard}),
+      kpi("Pièces attendues",pcs.length,{icone:"files",ton:"blue",l:liste("Mes pièces attendues",pcs),sub:"dossiers",sens:-1,def:"Dossiers en attente d'une pièce obligatoire."}),
+      kpi("Rapports attendus",rap.length,{icone:"wrench",ton:"violet",l:liste("Rapports attendus",rap),sub:"missions",sens:-1,def:"Missions désignées sans rapport."}),
+      kpi("Provision",prov,{icone:"wallet",l:liste("Mes dossiers",miens),sub:miens.length+" dossiers",unite:" FCFA",def:DEF.prov})];
   }
-  h+='<div class="duo"><div class="stack">'+g+'</div><div class="stack">'+dr+'</div></div>';
-  h+=note("Ma journée","la coque (/accueil) ; chaque module y dépose ses blocs, filtrés par droit","chaque bloc porte le sien ; aucun nom de rôle","<code>GET sinistres/files/:file</code>, <code>GET sinistres/dossiers/:id/delais-legaux</code>, <code>GET sinistres/reclamations/alertes</code>, <code>GET sinistres/pilotage/cockpit</code>",
-    "<code>GET sinistres/mon-poste</code> (mes files, mes compteurs, ma prochaine urgence) ; les files demandent encore <code>roleExerce</code> ; le catalogue doit calculer les droits depuis <code>/moi/droits</code>, sinon aucun menu ; délais 004/2021 : STORY-1364 ; montant de pénalité non affiché tant que le serveur ne le donne pas");
+  h+=kpis(K);
+  var ordre=miens.slice().sort(function(x,y){return (legal(x)?x.ech.j-100:x.ech?x.ech.j:99)-(legal(y)?y.ech.j-100:y.ech?y.ech.j:99);});
+  var file=carte("Ensuite, dans cet ordre","inbox",lignes(ordre.filter(function(x){return !d||x.id!==d.id;}),5,function(x){return {sous:(x.st==="EN_VALIDATION"?"Au visa · ":"")+esc(x.ech?x.ech.nom:S[x.st][0])+(x.tiers?" · retenu par : "+x.tiers.toLowerCase():"")};}),'<a class="lnk" href="#file">Ma file ('+miens.length+')</a>');
+  var cad=carte("Mes délais moyens","gauge",delais(cadence(kind==="mat"?"x":"")),'<span class="pill">objectif interne</span>');
+  var cab=carte("Rapports attendus","wrench",rap.concat(recu).length?rap.concat(recu).slice(0,4).map(function(d){var m=d.missions[0];return '<div class="it"><div class="g"><div class="top">'+lienD(d)+'<span class="pill '+(m.statut==="Recu"?"amber":"blue")+'">'+(m.statut==="Recu"?"Reçu":"Attendu")+'</span></div><small>'+esc(m.expert)+'</small></div>'+ech(ecart(m.ech,TODAY),m.ech)+'</div>';}).join(""):'<div class="cb sub">Aucun rapport attendu.</div>');
+  var qr=carte("Qui retient mes dossiers","users",retient(miens));
+  var ag=carte("Ancienneté","clock",ancien(miens,"Ancienneté"));
+  var man=carte("Pièces les plus réclamées","files",reclames(miens));
+  var ia=veille(kind==="corp"?[["Edem","Offre à chiffrer : consolidation reçue depuis 6 jours"],["Kossiwa","Procès-verbal en retard sur 2 mois"]]:kind==="mat"?[["Yao","Devis supérieur de 18 % au rapport"],["Mawunyo","Silence de 12 jours, relance suggérée"]]:[["Mivi","Silence de 11 jours, relance suggérée"],["Sitsofé","Montant hors des dossiers comparables"]]);
+  if(kind==="corp") h+=duo([carte("Échéancier légal","clock",echeancier(miens),'<span class="pill">CIMA 004/2021</span>'),file],[qr,cab,cad,ia]);
+  else if(kind==="mat") h+=duo([file,carte("Où en sont mes "+miens.length+" dossiers","car",phases(miens))],[cab,qr,ag,man,cad,ia]);
+  else h+=duo([carte("Qui retient mes dossiers","users",retient(miens)),file],[man,ag,cab,cad,ia]);
   return h;
 }
-/* ---------- Ma file : une seule liste, des vues et des filtres ---------- */
+function phases(l){return barres([["À instruire",["OUVERT","PIECES_ATTENDUES"]],["En instruction",["EN_INSTRUCTION"]],["Évalués",["EVALUE"]],["En validation",["EN_VALIDATION"]],["Offre envoyée",["OFFRE_ENVOYEE"]],["À payer",["ORDRE_EMIS","CHEQUE_A_REMETTRE","REGLE"]]].map(function(p){var x=l.filter(function(d){return p[1].indexOf(d.st)>=0;});return [p[0],x.length,liste(p[0],x)];}));}
+JOUR.corp=function(){return gestionnaire("corp");};
+JOUR.mat=function(){return gestionnaire("mat");};
+JOUR.div=function(){return gestionnaire("div");};
+
+JOUR.resp=function(){
+  var v=visibles(), en=enCours(v), att=v.filter(function(d){return d.st==="OUVERT"&&!d.gest;}), val=v.filter(function(d){return d.st==="EN_VALIDATION"&&d.montant<=1000000&&!st.done[d.id];}),
+    haut=v.filter(function(d){return d.st==="EN_VALIDATION"&&d.montant>1000000;}).sort(function(x,y){return x.ech.j-y.ech.j;}), leg=en.filter(legal).sort(function(x,y){return x.ech.j-y.ech.j;}), l30=leg.filter(function(d){return d.ech.j<=30;}), ret=en.filter(enRetard);
+  var h="", d=leg.filter(function(d){return !st.done["m"+d.id]&&d.st!=="EN_VALIDATION";})[0];
+  if(d){
+    var abs=ABSENTS[d.gest]&&ecart(ABSENTS[d.gest],d.ech.date)>=0, muetd=ecart(TODAY,d.last[1])>=8, btn;
+    var voir='<a class="lnk" href="#dossier-'+d.id+'">Voir le dossier</a>';
+    if(!d.gest||abs) btn='<select id="reqQui" aria-label="Réattribuer à">'+["Mawuli Démo","Kodjo Démo","Ama Démo"].map(function(n){return '<option value="'+n+'">'+n+' ('+enCours(DOSSIERS).filter(function(x){return x.gest===n;}).length+' dossiers)</option>';}).join("")+'</select><button type="button" class="btn pri lg" data-reattr="'+d.id+'">'+ic("users")+'Réattribuer</button>'+voir;
+    else if(muetd) btn='<button type="button" class="btn pri lg" data-rgest="'+d.id+'">'+ic("send")+'Relancer le gestionnaire</button>'+voir;
+    else btn='<a class="btn pri lg" href="#dossier-'+d.id+'">'+ic("arrow")+'Voir le dossier</a>';
+    h+=hero(esc(d.ech.nom)+" · "+esc(d.victime),delai(d)+'<span><b>'+d.ech.date+'</b></span><span>'+(d.gest?esc(d.gest)+(abs?" absente jusqu'au "+ABSENTS[d.gest].slice(0,5):""):"Sans titulaire")+'</span><span class="art">'+esc(d.ech.legal.split(" : ")[0])+' · 5 % par mois au-delà</span><span class="mono">'+d.num+'</span>',btn,"clock","chaud","Délai légal le plus proche de l'équipe");
+  } else h+=fini();
+  h+=kpis([kpi("À attribuer",att.length,{icone:"users",ton:"blue",l:liste("Sans titulaire",att),sub:"sans titulaire",sens:-1,def:DEF.orphelin}),
+    kpi("À valider",val.length,{icone:"checkc",l:liste("À valider",val),sub:mil(somme(val,function(d){return d.montant;}))+" FCFA",sens:-1,def:"Montants jusqu'à 1 000 000 FCFA qui attendent votre validation."}),
+    kpi("Légaux à 30 jours",l30.length,{icone:"clock",ton:"red",l:liste("Délais légaux à 30 jours",l30),sub:leg.length+" en cours",sens:-1,def:DEF.legal30}),
+    kpi("En retard",ret.length,{icone:"alert",ton:"orange",l:liste("En retard",ret),sub:Math.round(ret.length/en.length*100)+" % des "+en.length,sens:-1,def:DEF.retard}),
+    kpi("Dans le délai",72,{icone:"gauge",ton:"violet",l:liste("Dossiers réglés ou clos",regles()),sub:"des clos, 30 j",sens:1,unite:" %",def:DEF.delai}),
+    kpi("Réclamations",RECLAMATIONS.length,{icone:"msg",ton:"orange",l:liste("Réclamations",RECLAMATIONS.map(function(r){return byId(r.id);})),sub:"ouvertes",sens:-1,def:"Réclamations sans réponse envoyée."})]);
+  var vals=carte("À valider et au comité","checkc",lignes(val,3,function(d){return {sous:money(d.montant)+" · instruit par "+esc(d.gest)};})+(haut.length?'<h3 class="st3">Au-delà de 1 000 000 FCFA : comité, puis visa</h3>'+lignes(haut,4,function(d){return {sous:money(d.montant)+" · visa "+(d.visa==="D"?"de la direction":"du directeur technique"),bouton:'<a class="btn sm" href="#dossier-'+d.id+'">Voir</a>'};}):""));
+  h+=duo([carte("Charge et retards par gestionnaire","users",chargeBarres(),'<button type="button" class="btn sm" data-l="'+liste("Sans titulaire",att)+'">Attribuer ('+att.length+')</button>'),carte("Échéancier légal de l'équipe","clock",echeancier(en),'<span class="pill">CIMA 004/2021</span>'),vals],
+    [carte("Entrées et clôtures, 8 semaines","gauge",colonnes(SEM,S_IN,S_OUT,["Déclarés","Clos"])),carte("Ancienneté des dossiers","clock",ancien(en,"Ancienneté")),reclam(),carte("Délais moyens","gauge",delais(cadence(""))),veille([["Sitsofé","Montant au-dessus des dossiers comparables"],["Ahouefa","Deux chocs rapprochés, même garage"]])]);
+  return h;
+};
+
+function partCedee(d){return d.prov>=3000000?0.4:0.15;}
+JOUR.dt=function(){
+  var en=enCours(), visa=en.filter(function(d){return d.st==="EN_VALIDATION"&&d.visa==="T"&&!st.done[d.id];}).sort(function(x,y){return x.ech.j-y.ech.j;}),
+    gros=en.filter(function(d){return d.prov>=10000000;}), gr=en.filter(function(d){return d.prov>=3000000;}).sort(function(x,y){return y.prov-x.prov;}), brute=somme(en,function(d){return d.prov;}), cede=somme(en,function(d){return d.prov?d.prov*partCedee(d):0;}), leg=en.filter(legal);
+  var d=visa[0], h=d?hero("Viser "+money(d.montant)+" · "+esc(d.victime),delai(d)+'<span>Comité du 30/12, présidé par Afi Démo · 3 sur 4</span><span>Provision '+fm(d.prov)+'</span><span class="mono">'+d.num+'</span>',btnGeste(d,"pri lg")+'<a class="lnk" href="#dossier-'+d.id+'">Voir la fiche de décision</a>',"checkc"):fini();
+  h+=kpis([kpi("Visas en attente",visa.length,{icone:"checkc",l:liste("Visas techniques",visa),sub:mil(somme(visa,function(d){return d.montant;}))+" FCFA",sens:-1,def:"Montants sortis du comité qui attendent votre visa."}),
+    kpi("Provision brute",brute,{icone:"wallet",ton:"violet",l:liste("Provisions en cours",en.filter(function(d){return d.prov;})),sub:"FCFA",def:DEF.prov}),
+    kpi("Nette de réassurance",on("assurance")?Math.round(brute-cede):"—",{icone:"shield",ton:"blue",l:liste("Provisions en cours",en.filter(function(d){return d.prov;})),sub:on("assurance")?"cédé : "+mil(cede):"module non installé",def:"Provision brute moins la part des traités lue au module Contrats et provisions."}),
+    kpi("Évalués à ±15 %",64,{icone:"gauge",l:liste("Dossiers évalués",en.filter(function(d){return ["EVALUE","EN_VALIDATION","OFFRE_ENVOYEE"].indexOf(d.st)>=0;})),sens:1,unite:" %",sub:"de la provision",def:"Part des évaluations dont l'écart avec la provision tient dans 15 %."}),
+    kpi("Gros dossiers",gros.length,{icone:"alert",ton:"orange",l:liste("10 000 000 FCFA et plus",gros),sub:"10 M et plus",def:"Provision d'au moins 10 000 000 FCFA. Seuil de l'état C10d à confirmer."}),
+    kpi("Délais légaux tenus",100,{icone:"clock",l:liste("Délais légaux en cours",leg),ton:"red",unite:" %",sens:1,sub:leg.length+" en cours",def:DEF.legal})]);
+  h+=duo([carte("Visas et comité","checkc",visasTable(visa),'<span class="pill">Prochain comité : 06/01</span>'),carte("Les plus grosses provisions","wallet",barres(gr.slice(0,6).map(function(d){return [esc(d.victime)+'<small>'+d.volet+'</small>',d.prov,null,null,mil(d.prov)];}))),carte("Charge par volet","car",barres(parVolet(en),{legende:LEG_RET}))],
+    [carte("De la charge brute au net","shield",on("assurance")?barres([["Provision brute",brute,null,"",mil(brute)],["Cédé aux réassureurs",cede,null,"a2",mil(cede)],["Reste à notre charge",brute-cede,null,"a4",mil(brute-cede)]]):'<div class="cb sub">Module Contrats et provisions non installé.</div>'),
+     carte("Ce que les révisions coûtent","gauge",'<div class="cb">'+kv("Boni de liquidation, 12 mois",'<span class="pill ok">+ 18,4 M</span>')+kv("Mali de liquidation, 12 mois",'<span class="pill bad">− 11,2 M</span>')+kv("Révisions de 2 M et plus à suivre","3")+'</div>'),carte("Ancienneté des provisions","clock",ancien(en,"Ancienneté"))]);
+  return h;
+};
+
+JOUR.dg=function(){
+  var en=enCours(), visa=en.filter(function(d){return d.st==="EN_VALIDATION"&&d.visa==="D"&&!st.done[d.id];}).sort(function(x,y){return x.ech.j-y.ech.j;}),
+    brute=somme(en,function(d){return d.prov;}), pay=en.filter(function(d){return ["EN_VALIDATION","OFFRE_ENVOYEE","ORDRE_EMIS","CHEQUE_A_REMETTRE"].indexOf(d.st)>=0;}), rap=somme(pay,function(d){return d.prov;}),
+    ret=en.filter(enRetard), l30=en.filter(function(d){return legal(d)&&d.ech.j<=30;}), nr=ORDRES.filter(function(t){return t.etat==="Non retiré"&&!st.done[t.cle];});
+  var d=visa[0], h=d?hero("Viser "+money(d.montant)+" · "+esc(d.victime),delai(d)+'<span>'+esc(d.ech.nom)+' · '+d.ech.date+'</span><span>Le DT a voté au comité : visa à vous seule</span><span class="mono">'+d.num+'</span>',btnGeste(d,"pri lg")+'<a class="lnk" href="#dossier-'+d.id+'">Voir la fiche de décision</a>',"checkc","chaud","Visa que vous seule pouvez donner"):fini();
+  h+=kpis([kpi("Reste à payer",rap,{icone:"coins",ton:"orange",l:liste("Reste à payer",pay),sub:pay.length+" dossiers",sens:-1,unite:" FCFA",def:DEF.rap}),
+    kpi("Provision",brute,{icone:"wallet",ton:"violet",l:liste("Provisions en cours",en.filter(function(d){return d.prov;})),sub:en.length+" en cours",unite:" FCFA",def:DEF.prov}),
+    kpi("En retard",ret.length,{icone:"alert",ton:"orange",l:liste("En retard",ret),sub:Math.round(ret.length/en.length*100)+" % des dossiers",sens:-1,def:DEF.retard}),
+    kpi("Légaux à 30 jours",l30.length,{icone:"clock",ton:"red",l:liste("Délais légaux à 30 jours",l30),sub:"pénalité 5 %/mois",sens:-1,def:DEF.legal30}),
+    kpi("Règlement moyen",41,{icone:"gauge",l:liste("Dossiers réglés ou clos",regles()),ton:"blue",unite:" j",sub:"cible 30 j",sens:-1,def:DEF.reglt}),
+    kpi("Dans le délai",72,{icone:"checkc",l:liste("Dossiers réglés ou clos",regles()),unite:" %",sub:"des clos, 30 j",sens:1,def:DEF.delai})]);
+  h+=duo([carte("Vos visas","checkc",visasTable(visa)),carte("Sinistres déclarés et clos, 12 mois","gauge",colonnes(MOIS,M_IN,M_OUT,["Déclarés","Clos"])),carte("Charge par volet","car",barres(parVolet(en),{legende:LEG_RET}))],
+    [carte("Ancienneté des dossiers","clock",ancien(en,"Ancienneté")),carte("Délais moyens","gauge",delais(cadence(""))),reclam(),carte("Argent qui attend","coins",'<div class="cb">'+kv("Chèques non retirés",'<b class="num">'+nr.length+'</b>')+kv("Montant",money(somme(nr,function(t){return t.m;})))+'</div>','<button type="button" class="btn sm" data-bientot="1">Note de synthèse</button>'),veille([["Sitsofé","Plus gros dossier du mois, au-dessus des comparables"],["Sewa","Offre sans réponse depuis 5 jours de trop"]])]);
+  return h;
+};
+
+function heroCpt(d,meta){
+  var btn=(d.etat==="Chèque à émettre"?'<input class="num saisie" aria-label="Numéro du chèque" value="0045871">':"")+btnT(d,"pri lg")+'<a class="lnk" href="#dossier-'+d.d.id+'">Voir le dossier</a>';
+  return hero(esc(d.geste)+" · "+esc(d.d.victime),meta,btn,"coins",d.j<0?"chaud":"");
+}
+JOUR.cpt=function(){
+  var o=ouvertes(), par=function(e){return o.filter(function(t){return t.etat===e;});}, em=par("Chèque à émettre"), ct=par("À contrôler"), nr=par("Non retiré"), ec=par("Écart de rapprochement");
+  var d=parJ(em)[0]||parJ(ct)[0]||parJ(o)[0], h=d?heroCpt(d,ech(d.j,d.date)+'<span><b>'+money(d.m)+'</b></span><span>'+d.qui+'</span><span class="art">Paiement sous 15 jours (art. 236)</span>',"coins",d.j<0?"chaud":""):fini();
+  var tl=function(n,l){return liste(n,l);}, sm=function(l){return somme(l,function(t){return t.m;});};
+  h+=kpis([kpi("Chèques à émettre",em.length,{icone:"coins",ton:"red",l:tl("Chèques à émettre",em),sub:mil(sm(em))+" FCFA",sens:-1,def:"Ordres contrôlés sans numéro de chèque."}),
+    kpi("Ordres à contrôler",ct.length,{icone:"checkc",ton:"orange",l:tl("Ordres à contrôler",ct),sub:mil(sm(ct))+" FCFA",sens:-1,def:"Ordres préparés par un autre comptable : second contrôle."}),
+    kpi("Non retirés",nr.length,{icone:"clock",ton:"violet",l:tl("Chèques non retirés",nr),sub:mil(sm(nr))+" FCFA",sens:-1,def:"Chèques émis que le bénéficiaire n'a pas retirés."}),
+    kpi("Écarts",ec.length,{icone:"alert",ton:"orange",l:tl("Écarts de rapprochement",ec),sub:mil(sm(ec))+" FCFA",sens:-1,def:"Chèques remis qui ne concordent pas avec le relevé."}),
+    kpi("Décaissé",6840000,{icone:"wallet",sub:"30 jours, FCFA",def:DEF.paye}),
+    kpi("Doublons",0,{icone:"shield",ton:"blue",sub:"à écarter",serie:false,def:"Même bénéficiaire et même montant à quelques jours."})]);
+  var tab='<div class="scroll"><table class="mini cartes"><thead><tr><th>Bénéficiaire</th><th class="r">Montant</th><th>État</th><th>Échéance</th><th></th></tr></thead><tbody>'+parJ(o).map(function(t){return '<tr><td><a class="lnk" href="#dossier-'+t.d.id+'">'+esc(t.d.victime)+'</a><small>'+t.qui+'</small></td><td class="r num" data-l="Montant"><b>'+fm(t.m)+'</b></td><td data-l="État"><span class="pill '+t.tone+'">'+t.etat+'</span></td><td data-l="Échéance">'+ech(t.j,t.date)+'</td><td class="r">'+btnT(t,"sm",true)+'</td></tr>';}).join("")+'</tbody></table></div>';
+  var traj=barres([["Ordres préparés",9],["Contrôlés",7],["Chèques émis",6],["Remis au bénéficiaire",4],["Rapprochés",3]].map(function(x,i){return [x[0],x[1],null,["a1","a2","a2","a3","a4"][i]];}));
+  h+=duo([carte("Ordres et chèques","coins",tab),carte("Décaissements et ordres, 8 semaines","gauge",colonnes(SEM,[3,2,4,3,5,2,4,2],[2,3,3,3,4,3,3,2],["Ordres reçus","Chèques remis"]))],
+    [carte("Le trajet de l'indemnité, ce mois","arrow",traj),carte("Moyens de paiement","wallet",'<div class="cb">'+kv("Chèque",'<span class="pill ok">Utilisé</span>')+kv("Virement",'<span class="pill">Module Paiement non installé</span>')+kv("Mobile Money",'<span class="pill">Module Paiement non installé</span>')+'</div>'),veille([["Messan","Montant au relevé différent de la quittance"]])]);
+  return h;
+};
+
+JOUR.aud=function(){
+  var o=ouvertes().filter(function(){return false;}), fr=FRAUDES.filter(function(t){return !st.done[t.cle];}), av=fr.filter(function(t){return t.etat==="Avis à rendre";}), en=enCours();
+  var d=parJ(av)[0]||parJ(fr)[0], h=d?heroT(d,esc(d.geste)+" · "+esc(d.d.victime),ech(d.j,d.date)+'<span>'+d.quoi+'</span><span class="art">Avis écrit obligatoire avant toute confirmation</span>',"shield",d.j<0?"chaud":""):fini();
+  var fl=FRAUDES[0].d, depas=en.filter(function(d){return legal(d)&&d.ech.j<0;}), sans=DOSSIERS.filter(function(d){return !d.num&&d.st!=="DECLARE";});
+  h+=kpis([kpi("Cumuls interdits",0,{icone:"shield",sub:"16 règles contrôlées",sens:-1,serie:false,def:"Même personne sur deux actes qui doivent être séparés. Tolérance zéro."}),
+    kpi("Avis à rendre",av.length,{icone:"alert",ton:"orange",l:liste("Avis à rendre",av.map(function(t){return t.d;})),sub:"suspicions",sens:-1,def:"Suspicions de fraude sans avis écrit du contrôle."}),
+    kpi("Payés sous signal",1,{icone:"coins",ton:"red",l:liste("Payés sous signal",[byName("Akpéné")]),sub:"310 k FCFA",sens:-1,def:"Règlements versés sur un dossier portant un signal."}),
+    kpi("Délais légaux dépassés",depas.length,{icone:"clock",ton:"violet",l:liste("Délais légaux dépassés",depas),sub:"en cours",sens:-1,def:DEF.legal}),
+    kpi("Sans réponse à 60 j",0,{icone:"msg",ton:"blue",sub:"réclamations",serie:false,def:"Réclamations sans réponse depuis 60 jours."}),
+    kpi("Registre",100,{icone:"book",unite:" %",href:"#registre",sub:sans.length?sans.length+" à compléter":"numéros complets",serie:false,def:"Dossiers ouverts portant un numéro continu (art. 415)."})]);
+  var cum=[["L'instructeur a validé",0],["Le décideur a émis le règlement",0],["Ordre sans second comptable",0],["Accord enregistré par l'instructeur",0],["Attribution à soi-même",0]];
+  var jour=[["Dossier médical lu","Dr Lawson Démo","Kodzo Exemple","03/01/2027"],["Téléphone affiché","Akouvi Démo","Akpéné Exemple","04/01/2027"],["Provision révisée","Sena Démo","Yawa Exemple","02/01/2027"],["Montant validé","Afi Démo","Abla Exemple","02/01/2027"]];
+  h+=duo([carte("Suspicions à traiter","alert",lignesT(parJ(fr),4,function(t){return t.quoi;})),carte("Journal des actes et consultations","clock",'<div class="scroll"><table class="mini cartes"><thead><tr><th>Acte</th><th>Dossier</th><th>Par</th><th class="r">Le</th></tr></thead><tbody>'+jour.map(function(x){return '<tr><td>'+x[0]+'</td><td data-l="Dossier">'+x[2]+'</td><td data-l="Par">'+qui(x[1])+'</td><td class="r num" data-l="Le">'+x[3]+'</td></tr>';}).join("")+'</tbody></table></div>','<button type="button" class="btn sm" data-bientot="1">Exporter</button>')],
+    [carte("Séparation des tâches","shield",'<div class="cb">'+cum.map(function(c){return kv(c[0],'<span class="pill ok">'+c[1]+'</span>');}).join("")+'</div>'),
+     carte("États CIMA","book",'<div class="cb">'+kv("Registre des sinistres","<a class=\"lnk\" href=\"#registre\">Ouvrir</a>")+kv("C10, C10a, C10b, C10d",'<span class="pill">avant le 01/06</span>')+kv("T1 et T2 trimestriels",'<span class="pill warn">à produire avant le 31/01</span>')+'</div>','<button type="button" class="btn sm" data-bientot="1">Dossier CRCA</button>'),carte("Délais légaux proches","clock",echeancier(en))]);
+  return h;
+};
+
+JOUR.grec=function(){
+  var o=ouvertes(), rel=o.filter(function(t){return t.j<=0;}), cr=somme(o,function(t){return t.m;});
+  var d=parJ(o.filter(function(t){return t.etat!=="En attente";}))[0], h=d?heroT(d,esc(d.geste)+" · "+esc(d.d.victime),ech(d.j,d.date)+'<span><b>'+money(d.m)+'</b></span><span>'+d.adv+'</span><span>Lettre pré-remplie</span>',"send",d.j<0?"chaud":""):fini();
+  h+=kpis([kpi("Créance ouverte",cr,{icone:"coins",ton:"orange",l:liste("Recours ouverts",o),sub:o.length+" recours",sens:-1,unite:" FCFA",def:"Sommes payées pour un tiers responsable, pas encore récupérées."}),
+    kpi("Encaissé",4250000,{icone:"wallet",sub:"12 mois, FCFA",sens:1,def:"Encaissements de recours sur 12 mois."}),
+    kpi("Taux de récupération",62,{icone:"gauge",ton:"violet",unite:" %",sub:"des recours clos",sens:1,def:"Encaissé divisé par la créance des recours clos sur 12 mois."}),
+    kpi("À relancer",rel.length,{icone:"send",ton:"red",l:liste("À relancer",rel),sub:"aujourd'hui",sens:-1,def:"Relance à 15 jours échue."}),
+    kpi("Prescription proche",1,{icone:"alert",ton:"blue",l:liste("Prescription proche",[byName("Messan")]),sub:"moins de 6 mois",sens:-1,def:"Recours dont l'action se prescrit dans moins de 6 mois."})]);
+  var et=["Détecté à l'ouverture","Tiers responsable","Mise en cause","Relance 1","Relance 2","Négociation","Accord reçu"];
+  var parAdv={};o.forEach(function(t){(parAdv[t.adv]=parAdv[t.adv]||[]).push(t);});
+  h+=duo([carte("Recours à mener","send",lignesT(parJ(o),7,function(t){return t.adv+" · "+fm(t.m)+" FCFA · "+t.et;})),carte("Recours ouverts et encaissés, 8 semaines","gauge",colonnes(SEM,[1,0,2,1,1,2,0,1],[1,1,1,0,2,1,1,0],["Nouveaux recours","Encaissés"]))],
+    [carte("Où en sont les recours","arrow",barres(et.map(function(e){var x=o.filter(function(t){return t.et===e;});return [e,x.length,liste(e,x)];}))),carte("Qui doit","building",barres(Object.keys(parAdv).map(function(k){var x=parAdv[k];return [k,somme(x,function(t){return t.m;}),liste(k,x),"orange",mil(somme(x,function(t){return t.m;}))];})))]);
+  return h;
+};
+
+JOUR.med=function(){
+  var o=ouvertes(), ar=o.filter(function(t){return t.etat==="Rapport à rendre";}), cv=o.filter(function(t){return t.etat==="À convoquer";}), ret=ar.filter(function(t){return t.j<0;});
+  var d=parJ(ar)[0]||parJ(o)[0], h=d?heroT(d,esc(d.geste)+" · "+esc(d.d.victime),ech(d.j,d.date)+'<span>'+d.quoi+'</span><span class="art">Rapport sous 20 jours après l\'examen (art. 245)</span>',"heart",d.j<0?"chaud":""):fini();
+  h+=kpis([kpi("Avis à rendre",ar.length,{icone:"file",ton:"violet",l:liste("Avis à rendre",ar),sub:"rapports",sens:-1,def:"Examens faits, rapport non déposé."}),
+    kpi("En retard",ret.length,{icone:"alert",ton:"red",l:liste("Avis en retard",ret),sub:"échéance passée",sens:-1,def:"Rapport attendu après son échéance."}),
+    kpi("À convoquer",cv.length,{icone:"msg",ton:"blue",l:liste("À convoquer",cv),sub:"15 j avant l'examen",sens:-1,def:"Victimes à convoquer pour un examen."}),
+    kpi("Délai de remise",17,{icone:"gauge",unite:" j",sub:"cible 20 j",sens:-1,def:"Jours entre l'examen et le dépôt, moyenne sur 90 jours."})]);
+  h+=duo([carte("Mes missions","heart",lignesT(parJ(o),8,function(t){return t.quoi+" · "+t.d.objet;}))],
+    [carte("Échéances à venir","clock",barres([["En retard",-99,-1,"orange"],["7 jours",0,7,""],["8 à 14 jours",8,14,""],["Au-delà",15,99,""]].map(function(x){var l=o.filter(function(t){return t.j>=x[1]&&t.j<=x[2];});return [x[0],l.length,liste("Échéance : "+x[0],l),x[3]];}))),carte("Ma tenue des délais","gauge",delais([["Convocation à examen",15,15],["Examen à rapport",17,20]])),'<div class="off-mod">'+ic("lock","s")+'<span>Vos lectures sont <b>tracées</b></span></div>']);
+  return h;
+};
+
+function expert(ext){
+  var o=ouvertes(function(t){return t.etat.indexOf("Honoraires")<0;}), ar=o.filter(function(t){return t.etat==="Rapport à rendre";}), ret=o.filter(function(t){return t.j<0;}), ac=o.filter(function(t){return t.etat==="À accepter";});
+  var d=parJ(ar)[0]||parJ(o)[0], h=d?heroT(d,esc(d.geste)+" · "+(ext?"mission "+d.cle.toUpperCase():esc(d.d.victime)),ech(d.j,d.date)+'<span>'+d.quoi+'</span>'+(ext?'<span class="num">'+d.d.immat+'</span>':'<span>'+d.ou+'</span>'),"wrench",d.j<0?"chaud":""):fini();
+  var hon=taches().filter(function(t){return t.etat==="Honoraires au visa"&&!st.done[t.cle];});
+  var K=[kpi("Rapports à rendre",ar.length,{icone:"file",ton:"violet",l:liste("Rapports à rendre",ar),sub:"missions",sens:-1,def:"Missions acceptées sans rapport déposé."}),
+    kpi("En retard",ret.length,{icone:"alert",ton:"red",l:liste("En retard",ret),sub:"échéance passée",sens:-1,def:"Rapport non déposé à la date attendue."}),
+    kpi("À accepter",ac.length,{icone:"inbox",ton:"blue",l:liste("À accepter",ac),sub:"nouvelles",sens:-1,def:"Missions reçues, pas encore acceptées."}),
+    kpi("Dans les délais",ext?78:86,{icone:"checkc",unite:" %",sub:"rapports rendus",sens:1,def:"Part des rapports déposés à la date attendue, sur 90 jours."})];
+  K.push(ext?kpi("Honoraires au visa",somme(hon,function(t){return t.hon;}),{icone:"coins",ton:"orange",l:liste("Honoraires au visa",hon),sub:"FCFA",def:"Notes d'honoraires en attente du visa de la compagnie."}):kpi("Délai moyen",11,{icone:"gauge",unite:" j",sub:"cible 21 j",sens:-1,def:"Jours entre la désignation et le dépôt."}));
+  h+=kpis(K);
+  h+=duo([carte("Mes missions","wrench",lignesT(parJ(o),8,function(t){return t.quoi+(ext?"":" · "+t.ou);}))],
+    [carte("Tenue des délais","gauge",delais([["Désignation à visite",ext?5:3,4],["Visite à rapport",ext?19:11,21]])),
+     ext?carte("Honoraires","coins",lignesT(taches().filter(function(t){return /Honoraires/.test(t.etat);}),4,function(t){return fm(t.hon)+" FCFA · "+t.quoi;})):carte("Rapports, 8 semaines","gauge",colonnes(SEM,[2,3,2,4,3,3,2,3],[2,2,3,3,3,2,3,2],["Missions","Rapports"]))]);
+  return h;
+}
+JOUR.expi=function(){return expert(false);};
+JOUR.expe=function(){return expert(true);};
+
+JOUR.num=function(){
+  var o=ouvertes(), ra=o.filter(function(t){return t.etat==="À rattacher";}), rf=o.filter(function(t){return t.etat==="Image à refaire";}), pg=somme(o,function(t){return t.pg;});
+  var d=ra[0]||rf[0]||o[0], h=d?heroT(d,esc(d.geste)+" · "+d.quoi,'<span>Proposé : <b>'+esc(d.d.victime)+'</b></span><span class="mono">'+(d.d.num||d.d.ref)+'</span><span>'+d.src+(d.sur?' · sûr à '+d.sur:'')+'</span>',"files",""):fini();
+  h+=kpis([kpi("À rattacher",ra.length,{icone:"files",ton:"blue",l:liste("À rattacher",ra),sub:"propositions",sens:-1,def:"Pièces reçues sans dossier confirmé."}),
+    kpi("À refaire",rf.length,{icone:"alert",ton:"red",l:liste("Images à refaire",rf),sub:"illisibles",sens:-1,def:"Images rejetées au contrôle de lisibilité."}),
+    kpi("Pages à traiter",pg,{icone:"file",ton:"violet",sub:"en attente",sens:-1,def:"Pages reçues non encore archivées."}),
+    kpi("Plus vieux lot",8,{icone:"clock",ton:"orange",unite:" j",sub:"Sitsofé",sens:-1,l:liste("Plus vieux lot",o.filter(function(t){return t.j<=-8;})),def:"Âge du lot le plus ancien non archivé."}),
+    kpi("Pages archivées",214,{icone:"checkc",sub:"cette semaine",sens:1,def:"Pages versées dans la GED sur 7 jours."})]);
+  h+=duo([carte("La pile du jour","files",lignesT(o,7,function(t){return t.quoi+" · "+t.src+" · "+t.pg+" page"+(t.pg>1?"s":"");}))],
+    [carte("Canaux d'arrivée, 7 jours","send",barres([["Guichet",31],["Courtier",22],["WhatsApp",17],["Courrier",12],["Téléversement",9]].map(function(x){return [x[0],x[1]];}))),carte("La chaîne","arrow",barres([["Reçues",96],["Lues",91],["Rattachées",83],["Contrôlées",70]].map(function(x,i){return [x[0],x[1],null,["a1","a2","a3","a4"][i]];}))),carte("Pages par semaine","gauge",barres(SEM.map(function(s,i){return [s,[180,205,160,232,221,198,240,214][i]];}))),veille([["Kokou","Deux pièces du même lot semblent être le même document"]])]);
+  return h;
+};
+
+JOUR.arch=function(){
+  var o=ouvertes(), vs=o.filter(function(t){return t.etat==="À verser";}), so=o.filter(function(t){return t.etat==="Chemise non rendue";}), rc=o.filter(function(t){return t.etat==="Reconstitution";});
+  var d=parJ(vs)[0]||parJ(o)[0], h=d?heroT(d,esc(d.geste)+" · "+esc(d.d.victime),'<span>'+d.quoi+'</span><span class="mono">'+d.d.num+'</span><span>Cote proposée : A-26-'+(100+d.d.id)+'</span>',"files",""):fini();
+  h+=kpis([kpi("À verser",vs.length,{icone:"files",ton:"orange",l:liste("À verser",vs),sub:"dossiers clos",sens:-1,def:"Dossiers clos ou rejetés, pas encore versés au fonds."}),
+    kpi("Chemises dehors",so.length,{icone:"alert",ton:"red",l:liste("Chemises non rendues",so),sub:"non rendues",sens:-1,def:"Chemises papier sorties et non revenues à la date prévue."}),
+    kpi("Reconstitutions",rc.length,{icone:"search",ton:"violet",l:liste("Reconstitutions",rc),sub:"en cours",sens:-1,def:"Dossiers perdus en cours de reconstitution."}),
+    kpi("Archivés",81,{icone:"checkc",unite:" %",sub:"des dossiers clos",sens:1,def:"Part des dossiers clos versés au fonds avec une cote."})]);
+  h+=duo([carte("À traiter","files",lignesT(parJ(o),8,function(t){return t.quoi;}))],
+    [carte("Le fonds, par année","book",barres([["2023",412],["2024",486],["2025",531],["2026",207]].map(function(x){return [x[0],x[1]];}))),'<div class="off-mod">'+ic("book","s")+'<span>Conservation : <b>10 ans au moins</b> (art. 404)</span></div>']);
+  return h;
+};
+
+JOUR.adm=function(){
+  var c=COMPTES.filter(function(x){return x[4]&&!st.done["c"+x[0]];}), cr=c.filter(function(x){return x[2]==="Compte à créer";}), att=COMPTES.filter(function(x){return x[2]==="En attente de la direction";}), mods=Object.keys(MODULES).filter(on).length;
+  var d=cr[0], h=d?hero("Créer le compte de "+d[0],'<span>'+d[1]+'</span><span>Demandé hier par la responsable</span><span>Actif après validation de la direction</span>','<button type="button" class="btn pri lg" data-compte="'+d[0]+'">'+ic("users")+'Créer le compte</button>',"users"):fini();
+  h+=kpis([kpi("Comptes à créer",cr.length,{icone:"users",ton:"orange",href:"#comptes",sub:"demandés",sens:-1,serie:false,def:"Demandes de comptes non traitées."}),
+    kpi("À valider",att.length,{icone:"checkc",ton:"violet",href:"#comptes",sub:"par la direction",sens:-1,serie:false,def:"Comptes à rôle décisionnel, inactifs tant que la direction n'a pas validé."}),
+    kpi("Actions à un seul",2,{icone:"alert",ton:"red",sub:"risque d'absence",sens:-1,serie:false,def:"Actions qu'un seul compte actif peut faire."}),
+    kpi("Sauvegarde","cette nuit",{icone:"shield",ton:"blue",sub:"testée le 28/12 par Selom Démo",def:"Dernière sauvegarde complète. Test et copie hors site demandés par le règlement 010/2024."}),
+    kpi("Modules",mods+" / 7",{icone:"sliders",sub:"installés",def:"Modules installés sur cette instance."})]);
+  h+=duo([carte("Comptes","users",'<div class="scroll"><table class="mini cartes"><thead><tr><th>Compte</th><th>Profil</th><th>État</th><th></th></tr></thead><tbody>'+COMPTES.map(function(x){var f=st.done["c"+x[0]];return '<tr><td>'+qui(x[0])+'</td><td data-l="Profil">'+x[1]+'</td><td data-l="État"><span class="pill '+(f?"ok":x[3])+'">'+(f?"Fait":x[2])+'</span></td><td class="r">'+(x[4]&&!f?'<button type="button" class="btn sm" data-compte="'+x[0]+'">'+x[4]+'</button>':"")+'</td></tr>';}).join("")+'</tbody></table></div>','<button type="button" class="btn sm" data-bientot="1">Créer un rôle</button>')],
+    [carte("Qui peut faire quoi","shield",barres([["Instruire un dossier",4],["Contrôler un ordre",2],["Émettre un règlement",2],["Attribuer",1],["Valider au-delà du seuil",1]].map(function(x){return [x[0],x[1],null,x[1]<2?"orange":""];}))),
+     carte("Modules","sliders",'<div class="cb">'+Object.keys(MODULES).map(function(k){return kv(MODULES[k].nom,'<span class="pill '+(on(k)?"ok":"")+'">'+(on(k)?"Installé":"Non installé")+'</span>');}).join("")+'</div>'),
+     '<div class="off-mod">'+ic("lock","s")+'<span>Ce profil ne lit <b>aucune donnée métier</b></span></div>']);
+  return h;
+};
+
+JOUR.petit=function(){
+  var v=visibles(), en=enCours(v), f=aFaire(), leg=en.filter(legal).sort(function(x,y){return x.ech.j-y.ech.j;}), ret=en.filter(enRetard), l30=leg.filter(function(d){return d.ech.j<=30;}), chq=v.filter(function(d){return d.st==="CHEQUE_A_REMETTRE";}), prov=somme(en,function(d){return d.prov;});
+  var sig=en.filter(function(d){return d.st==="EN_VALIDATION";});
+  var d=f[0], g=d&&geste(d), h=d?hero(esc(g.label)+" · "+esc(d.victime),delai(d)+'<span>'+esc(d.ech.nom)+'</span><span class="mono">'+(d.num||d.ref)+'</span>',btnGeste(d,"pri lg")+'<a class="lnk" href="#dossier-'+d.id+'">Voir le dossier</a>',"clock",legal(d)?"chaud":""):fini();
+  h+=rech();
+  h+=kpis([kpi("À faire",f.length,{icone:"checkc",l:liste("À faire",f),sub:"vous attendent",sens:-1,def:"Gestes que vous pouvez faire maintenant."}),
+    kpi("Légaux à 30 jours",l30.length,{icone:"clock",ton:"red",l:liste("Délais légaux à 30 jours",l30),sub:"CIMA",sens:-1,def:DEF.legal30}),
+    kpi("En retard",ret.length,{icone:"alert",ton:"orange",l:liste("En retard",ret),sub:"sur "+en.length,sens:-1,def:DEF.retard}),
+    kpi("Chèques à remettre",chq.length,{icone:"coins",ton:"blue",l:liste("Chèques à remettre",chq),sub:"à appeler",sens:-1,def:"Chèques émis, pas encore remis."}),
+    kpi("Provision",prov,{icone:"wallet",ton:"violet",unite:" FCFA",l:liste("Provisions en cours",en.filter(function(d){return d.prov;})),sub:en.length+" en cours",def:DEF.prov})]);
+  h+=duo([carte("Ensuite, dans cet ordre","inbox",lignes(f.slice(1),6,{volet:true}),'<a class="lnk" href="#file">Ma file</a>'),carte("Échéancier légal","clock",echeancier(en)),carte("Entrées et clôtures, 8 semaines","gauge",colonnes(SEM,S_IN,S_OUT,["Déclarés","Clos"]))],
+    [carte("Signature par une autre personne","shield",lignes(sig,3,function(d){return {sous:money(d.montant)+" · vous l'avez instruit",bouton:'<span class="pill amber">2e personne</span>'};})),carte("Ancienneté","clock",ancien(en,"Ancienneté")),carte("Charge par volet","car",barres(parVolet(en),{legende:LEG_RET}))]);
+  return h;
+};
+
+function accueil(){
+  var p=P(), d=(JOUR[st.p]||JOUR.petit)();
+  var nom=st.p==="expe"?p.nom:p.nom.replace(/^Dr /,"Dr ").split(" ")[st.p==="med"?1:0];
+  var h='<div class="ph"><div><h1>Bonjour, '+esc(st.p==="med"?"Dr "+nom:nom)+'</h1><p class="sub">'+esc(p.titre)+' · lundi 04/01/2027</p></div><div class="acts">'+(a(DECL)?'<a class="btn" href="#declarer">'+ic("fileplus")+'Déclarer un sinistre</a>':'')+(a(REGISTRE)?'<a class="btn" href="#registre">'+ic("book")+'Registre</a>':'')+'</div></div>';
+  return h+d+note("Ma journée de « "+p.court+" »","<ul><li>Chaque bloc vient d'un module et ne s'affiche que si le droit est là.</li><li>Droits : "+p.droits.join(", ")+"</li><li>Chiffres fictifs ; courbes et écarts à la semaine simulés pour la démonstration.</li></ul>");
+}
+/* ---------- Ma file : une seule liste, qui suit le métier ---------- */
+var FILE_NOM={grec:"Mes recours",med:"Mes avis",expi:"Mes missions",expe:"Mes missions",cpt:"Ordres et chèques",num:"Les lots",arch:"Le fonds"};
 var VUES=[
  ["faire","À faire",LIRE,function(d){return !!geste(d);}],
  ["mes","Mes dossiers",INSTR,function(d){return qn(d.gest)===P().nom&&actif(d);}],
  ["traiter","À ouvrir",DECL,function(d){return d.st==="DECLARE";}],
  ["pieces","Pièces à réclamer",DECL,function(d){return d.st==="PIECES_ATTENDUES";}],
- ["cheques","Chèques à remettre",DECL,function(d){return d.st==="CHEQUE_A_REMETTRE";}],
+ ["cheques","Chèques à remettre",REMETTRE,function(d){return d.st==="CHEQUE_A_REMETTRE";}],
  ["attribuer","À attribuer",ATTR,function(d){return d.st==="OUVERT"&&!d.gest;}],
- ["valider","À valider",VALID,function(d){return d.st==="EN_VALIDATION";}],
- ["silence","Sans action",RELANCE,function(d){return !!d.silence&&actif(d);}],
+ ["valider","À valider",VALID,function(d){return d.st==="EN_VALIDATION"&&d.montant<=1000000;}],
+ ["visa","À viser",VISAT,function(d){return d.st==="EN_VALIDATION"&&d.visa==="T";}],
+ ["visad","À viser",VISAD,function(d){return d.st==="EN_VALIDATION"&&d.visa==="D";}],
+ ["signaux","Sous signal",CONTROLE,function(d){return d.st==="FRAUDE_SUSPECTEE"||FRAUDES.some(function(t){return t.d===d;});}],
+ ["silence","Muets",RELANCE,muet],
+ ["encours","En cours",PILOT,actif],
  ["tous","Tous",LIRE,function(){return true;}]
 ];
-function compte(v){var x=VUES.filter(function(q){return q[0]===v;})[0];return visibles().filter(x[3]).length;}
-var GARDEES=[{nom:"Corporel en retard",volet:"Corporel",retard:true},{nom:"Procès-verbaux attendus",tiers:"Police"},{nom:"Provisions de 3 M et plus",min:3000000},{nom:"Offres sans réponse",etape:"Offre envoyée"}];
-function vuesGardees(){return GARDEES.map(function(v,i){return {nom:v.nom,i:i,v:v};}).filter(function(x){return (!x.v.min||a(PROV))&&(!x.v.volet||!P().volet||x.v.volet===P().volet);});}
-function razFiltres(){st.volet="";st.tiers="";st.etape="";st.gest="";st.q="";st.retard=false;st.legal=false;st.min=0;st.sel={};}
+function vues(){return VUES.filter(function(q){return a(q[2])&&!(q[0]==="faire"&&!visibles().some(function(d){return geste(d);}))&&!(q[0]==="mes"&&!visibles().some(q[3]));});}
+function vueActive(){var v=vues(),x=v.filter(function(q){return q[0]===st.vue;})[0];return x||v[0];}
+var GARDEES=[{nom:"Corporel en retard",volet:"Corporel",vue:"retard"},{nom:"Procès-verbaux attendus",tiers:"Police"},{nom:"Provisions de 3 M et plus",min:3000000},{nom:"Offres sans réponse",etape:"Offre envoyée"}];
+function razFiltres(){st.volet="";st.tiers="";st.etape="";st.gest="";st.q="";st.liste=null;st.sel={};}
 var CLE={nom:function(d){return d.victime;},ech:function(d){return d.ech?d.ech.j:999;},etape:function(d){return phase(d);},der:function(d){return d.last[1].split("/").reverse().join("");},prov:function(d){return d.prov||0;}};
 function lignesFile(){
-  var v=VUES.filter(function(q){return q[0]===st.vue&&a(q[2]);})[0]||VUES[0];
-  var l=visibles().filter(v[3]).filter(function(d){
-    return (!st.volet||d.volet===st.volet)&&(!st.tiers||d.tiers===st.tiers)&&(!st.etape||S[d.st][0]===st.etape)&&(!st.gest||d.gest===st.gest)&&(!st.retard||(d.ech&&d.ech.j<0))&&(!st.legal||(d.ech&&d.ech.penalite&&d.ech.j<=30))&&(!st.min||d.prov>=st.min)&&
-      (!st.q||(d.victime+d.ref+(d.num||"")+d.police).toLowerCase().indexOf(st.q.toLowerCase())>=0);
-  });
+  var q=vueActive(), base=visibles();
+  var l=st.liste?base.filter(function(d){return st.liste.ids.indexOf(d.id)>=0;}):base.filter(q[3]);
+  l=l.filter(function(d){return (!st.volet||d.volet===st.volet)&&(!st.tiers||d.tiers===st.tiers)&&(!st.etape||S[d.st][0]===st.etape)&&(!st.gest||d.gest===st.gest)&&
+    (!st.q||(d.victime+d.ref+(d.num||"")+d.police).toLowerCase().indexOf(st.q.toLowerCase())>=0);});
   var k=st.tri?st.tri[0]:"ech", sens=st.tri?st.tri[1]:1;
-  l.sort(function(x,y){var p=CLE[k](x), q=CLE[k](y);return (p<q?-1:p>q?1:x.id-y.id)*sens;});
-  return {vue:v[0],l:l};
+  l.sort(function(x,y){var p=CLE[k](x), r=CLE[k](y);return (p<r?-1:p>r?1:x.id-y.id)*sens;});
+  return {vue:q[0],l:l};
 }
 function sel(id,label,opts,val){return '<select id="'+id+'" aria-label="'+label+'"><option value="">'+label+'</option>'+opts.map(function(o){return '<option'+(o===val?' selected':'')+'>'+o+'</option>';}).join("")+'</select>';}
+function puceListe(){return st.liste?'<div class="filtre"><span>Filtre</span><button type="button" class="chip" aria-pressed="true" data-raz="1">'+esc(st.liste.nom)+ic("x","s")+'</button></div>':'';}
+function fileTaches(){
+  var toutes=taches(), etats=[];toutes.forEach(function(t){if(etats.indexOf(t.etat)<0)etats.push(t.etat);});
+  var l=st.liste?toutes.filter(function(t){return st.liste.ids.indexOf(t.cle)>=0||st.liste.ids.indexOf(t.d.id)>=0;}):etats.indexOf(st.vue)>=0?toutes.filter(function(t){return t.etat===st.vue;}):toutes;
+  l=parJ(l);
+  var mnt=l.some(function(t){return t.m||t.hon;});
+  var h='<div class="ph"><div><h1>'+FILE_NOM[st.p]+'</h1><p class="sub">'+l.length+' ligne'+(l.length>1?'s':'')+(mnt?' · '+fm(somme(l,function(t){return t.m||t.hon;}))+' FCFA':'')+'</p></div></div>'+puceListe();
+  h+='<section class="card"><div class="tabs" role="group" aria-label="Vues"><button type="button" data-vue="tout" aria-pressed="'+(!st.liste&&etats.indexOf(st.vue)<0)+'">Tout<em>'+toutes.length+'</em></button>'+etats.map(function(e){return '<button type="button" data-vue="'+e+'" aria-pressed="'+(!st.liste&&st.vue===e)+'">'+e+'<em>'+toutes.filter(function(t){return t.etat===e;}).length+'</em></button>';}).join("")+'</div>';
+  h+='<div class="scroll"><table class="mini cartes taches"><thead><tr><th>'+(st.p==="expe"?"Mission":"Dossier")+'</th><th>Objet</th>'+(mnt?'<th class="r">'+(st.p==="expe"?"Honoraires":"Montant")+' FCFA</th>':'')+'<th>État</th><th>Échéance</th><th></th></tr></thead><tbody>'+
+    l.map(function(t){var f=st.done[t.cle];return '<tr><td><a class="lnk" href="#dossier-'+t.d.id+'">'+nomT(t)+'</a><small class="mono">'+(st.p==="expe"?"Lomé":t.d.num||t.d.ref)+'</small></td><td data-l="Objet">'+esc(t.quoi||t.adv||t.qui||"")+'</td>'+(mnt?'<td class="r num" data-l="Montant">'+fm(t.m||t.hon||0)+'</td>':'')+'<td data-l="État"><span class="pill '+(f?"ok":t.tone)+'">'+(f?"Fait":t.etat)+'</span></td><td data-l="Échéance">'+(t.j===null?"—":ech(t.j,t.date))+'</td><td class="r">'+(f?'<small>'+esc(f.par)+'</small>':btnT(t,"sm",true))+'</td></tr>';}).join("")+'</tbody></table></div></section>';
+  return h+note("Ma file","<p>Mêmes composants que la file des dossiers ; les lignes sont les tâches du métier, dans la limite de sa portée.</p>");
+}
 function file(){
+  if(FILE_NOM[st.p]) return fileTaches();
   var r=lignesFile(), batch=a(RELANCE)||a(ATTR), mnt=a(PROV)&&on("assurance");
-  var tot=r.l.reduce(function(s,d){return s+(d.prov||0);},0);
-  var h='<div class="ph"><div><h1>Ma file</h1><p class="sub">'+r.l.length+' dossier'+(r.l.length>1?'s':'')+(mnt?' · '+fm(tot)+' FCFA provisionnés':'')+' · '+retards(r.l)+' en retard</p></div></div>';
-  h+='<div class="saved" role="group" aria-label="Vues enregistrées"><span class="sub">Vues enregistrées</span>'+vuesGardees().map(function(v){return '<button type="button" class="chip" data-saved="'+v.i+'" aria-pressed="'+(st.gardee===v.i)+'">'+ic("star","s")+esc(v.nom)+'</button>';}).join("")+'<button type="button" class="chip add" data-garder="1">'+ic("plus","s")+'Enregistrer cette vue</button></div>';
-  h+='<section class="card"><div class="tabs" role="group" aria-label="Vues">'+VUES.filter(function(q){return a(q[2]);}).map(function(q){return '<button type="button" data-vue="'+q[0]+'" aria-pressed="'+(q[0]===r.vue)+'">'+q[1]+'<em>'+compte(q[0])+'</em></button>';}).join("")+'</div>';
+  var tot=somme(r.l,function(d){return d.prov;});
+  var h='<div class="ph"><div><h1>Ma file</h1><p class="sub">'+r.l.length+' dossier'+(r.l.length>1?'s':'')+(mnt?' · '+fm(tot)+' FCFA provisionnés':'')+' · '+r.l.filter(enRetard).length+' en retard</p></div><div class="acts">'+(a(REGISTRE)?'<a class="btn" href="#registre">'+ic("book")+'Registre</a>':'')+'</div></div>'+puceListe();
+  var gardees=GARDEES.map(function(v,i){return {v:v,i:i};}).filter(function(x){return (!x.v.min||a(PROV))&&(!x.v.volet||!P().volet||x.v.volet===P().volet);});
+  h+='<div class="saved" role="group" aria-label="Vues enregistrées"><span class="sub">Vues enregistrées</span>'+gardees.map(function(x){return '<button type="button" class="chip" data-saved="'+x.i+'" aria-pressed="'+(st.liste&&st.liste.nom===x.v.nom?"true":"false")+'">'+ic("star","s")+esc(x.v.nom)+'</button>';}).join("")+'<button type="button" class="chip add" data-garder="1">'+ic("plus","s")+'Enregistrer cette vue</button></div>';
+  h+='<section class="card"><div class="tabs" role="group" aria-label="Vues">'+vues().map(function(q){return '<button type="button" data-vue="'+q[0]+'" aria-pressed="'+(!st.liste&&q[0]===r.vue)+'">'+q[1]+'<em>'+visibles().filter(q[3]).length+'</em></button>';}).join("")+'</div>';
   h+='<div class="tools"><label class="field">'+ic("search")+'<input id="fq" placeholder="Nom, référence, police, puis Entrée" aria-label="Filtrer" value="'+esc(st.q)+'"><kbd>/</kbd></label>'+(P().volet?'':sel("fv","Tous les volets",["Corporel","Matériel","Divers"],st.volet))+
-    sel("fe","Toutes les étapes",Object.keys(S).filter(function(k){return k!=="FRAUDE_SUSPECTEE"||a(INSTR)||a(PILOT);}).map(function(k){return S[k][0];}),st.etape)+
+    sel("fe","Toutes les étapes",Object.keys(S).filter(function(k){return k!=="FRAUDE_SUSPECTEE"||voitFraude();}).map(function(k){return S[k][0];}),st.etape)+
     (a(ATTR)||a(PILOT)?sel("fg","Tous les gestionnaires",Object.keys(G).map(function(k){return G[k];}),st.gest):'')+sel("ft","Retenu par : peu importe",["Assuré","Police"],st.tiers)+
-    (st.volet||st.etape||st.gest||st.tiers||st.q||st.retard||st.min||st.legal?'<button type="button" class="btn sm" data-raz="1">Effacer les filtres</button>':'')+'</div>';
+    (st.volet||st.etape||st.gest||st.tiers||st.q||st.liste?'<button type="button" class="btn sm" data-raz="1">Effacer les filtres</button>':'')+'</div>';
   var ids=r.l.filter(function(d){return st.sel[d.id];}).map(function(d){return d.id;});
   if(ids.length){
     h+='<div class="batch">'+ids.length+' choisi'+(ids.length>1?'s':'')+(a(RELANCE)?'<button type="button" class="btn sm pri" id="lotRelance">'+ic("send","s")+'Relancer</button>':'')+
@@ -814,27 +1385,30 @@ function file(){
   if(!r.l.length) h+='<div class="blank"><span class="ico c-teal">'+ic("inbox")+'</span><b>Rien dans cette vue</b><span>Changez de vue ou effacez les filtres.</span></div>';
   else h+='<div class="scroll'+(batch?'':' nocheck')+'"><table class="file"><thead><tr>'+(batch?'<th><input type="checkbox" id="all" aria-label="Tout choisir"'+(r.l.every(function(d){return st.sel[d.id];})?' checked':'')+'></th>':'')+th("nom","Dossier")+'<th class="c-obj">Sinistre</th>'+th("ech","Échéance")+th("etape","Étape")+th("der","Dernière action","c-last")+(mnt?th("prov","Provision FCFA","r"):'')+'<th></th></tr></thead><tbody>'+
     r.l.map(function(d){return '<tr class="u-'+urg(d)+'">'+(batch?'<td class="c-chk"><input type="checkbox" data-sel="'+d.id+'" id="s'+d.id+'" aria-label="Choisir '+esc(d.victime)+'"'+(st.sel[d.id]?' checked':'')+'></td>':'')+
-      '<td class="c-dos">'+lienD(d)+'<small class="mono">'+esc(d.num||d.ref)+'</small><small>'+d.police+'</small></td><td class="c-obj">'+esc(d.objet)+'<small>'+d.volet+' · '+esc(d.lieu.split(",")[0])+'</small></td><td class="c-ech">'+delai(d)+'<small class="num">'+quand(d)+'</small></td><td class="c-et">'+stade(d)+'<small>'+(d.tiers?'Retenu par : '+d.tiers:(d.gest?esc(qn(d.gest)):'Sans titulaire'))+'</small></td><td class="c-last">'+esc(d.last[0])+'<small>le '+d.last[1]+' par '+esc(qn(d.last[2]))+'</small></td>'+(mnt?'<td class="r c-mnt num">'+(d.prov===null?'—':fm(d.prov))+'</td>':'')+'<td class="c-act">'+btnGeste(d,"sm",true)+'</td></tr>';}).join("")+'</tbody></table></div>';
+      '<td class="c-dos">'+lienD(d)+'<small class="mono">'+esc(d.num||d.ref)+'</small><small>'+d.police+'</small></td><td class="c-obj">'+esc(d.objet)+'<small>'+d.volet+' · '+esc(d.lieu.split(",")[0])+'</small></td><td class="c-ech">'+delai(d)+'<small class="num">'+(d.ech?d.ech.date:"")+'</small></td><td class="c-et">'+stade(d)+'<small>'+(d.tiers?'Retenu par : '+d.tiers:(d.gest?esc(qn(d.gest)):'Sans titulaire'))+'</small></td><td class="c-last">'+esc(d.last[0])+'<small>le '+d.last[1]+' par '+esc(qn(d.last[2]))+'</small></td>'+(mnt?'<td class="r c-mnt num">'+(d.prov===null?'—':fm(d.prov))+'</td>':'')+'<td class="c-act">'+btnGeste(d,"sm",true)+'</td></tr>';}).join("")+'</tbody></table></div>';
   h+='</section>';
-  h+=note("Ma file (remplace corbeille, pipeline, mes-attentes, mes-délais, listes filtrées, guichet)","<code>sinistres</code>","chaque vue a son droit ; la portée et le volet viennent du rôle composé dans <code>auth-service</code>, pas du navigateur",
-    "<code>GET sinistres/files/:file</code> (corbeille, service, a-attribuer, validation, guichet-a-traiter, guichet-pieces, a-relancer, muets…), gestes ouverts ou fermés avec motif par ligne ; <code>POST dossiers/:id/affectation</code>, <code>POST dossiers/:id/relances</code>",
-    "gestes en lot : aucune route ; la maquette suppose un appel par dossier avec un compte rendu, ou une route de lot à demander ; recherche du téléphone et du tiers côté serveur à confirmer");
-  return h;
+  return h+note("Ma file","<p>Une seule file ; chaque vue a son droit. Elle remplace corbeille, pipeline, mes-attentes, mes-délais et guichet. Gestes en lot : aucune route au serveur à ce jour.</p>");
 }
-
+function registre(){
+  var l=visibles().slice().sort(function(x,y){return (x.num||"~").localeCompare(y.num||"~");});
+  var paye=function(d){return d.st==="REGLE"||d.st==="CLOTURE"?d.prov||0:0;};
+  return '<div class="ph"><div><h1>Registre des sinistres</h1><p class="sub">Exercice de survenance 2026 · '+l.length+' lignes · art. 415</p></div><div class="acts"><button type="button" class="btn" data-bientot="1">'+ic("print")+'Exporter la liste du mois</button></div></div>'+
+    '<section class="card"><div class="scroll"><table class="mini registre"><thead><tr><th>Numéro</th><th>Survenance</th><th>Déclaré</th><th>Victime ou assuré</th><th>Volet</th><th class="r">Évaluation</th><th class="r">Payé</th><th>Recours</th><th>État</th></tr></thead><tbody>'+l.map(function(d){
+      var rc=RECS.some(function(t){return t.d===d;});
+      return '<tr><td class="mono">'+(d.num||d.ref)+'</td><td class="num">'+d.accident+'</td><td class="num">'+d.hist[0].le+'<small>par '+esc(qn(d.hist[0].par))+'</small></td><td>'+lienD(d)+'</td><td>'+d.volet+'</td><td class="r num">'+(d.prov?fm(d.prov):"—")+'</td><td class="r num">'+(paye(d)?fm(paye(d)):"—")+'</td><td>'+(rc?"Oui":"—")+'</td><td>'+stade(d)+'</td></tr>';}).join("")+'</tbody></table></div></section>'+
+    note("Registre","<p>Art. 415 et 416 du Code CIMA : numérotation continue, évaluations et paiements historisés. Non spécifié au PRD : à décider (tenu par Prospera ou par le logiciel de la compagnie).</p>");
+}
 /* ---------- Le dossier et ses emplacements ---------- */
-function panneau(titre,icone,corps,extra){
-  return '<section class="card"><div class="ch"><h2>'+ic(icone)+titre+'</h2>'+(extra||'')+'</div>'+corps+'</section>';
+var mobile=window.matchMedia("(max-width:860px)");
+function panneau(titre,icone,corps,extra,open,cle){
+  var m=mobile.matches;
+  return '<details class="card pan" '+(m?'name="acc"':'')+(!m||open?' open':'')+' data-pan="'+(cle||titre)+'"><summary class="ch"><h2>'+ic(icone)+titre+'</h2><span class="xr">'+(extra||'')+'<i class="chev">'+ic("chev","s")+'</i></span></summary>'+corps+'</details>';
 }
-/* un emplacement = le contenu d'un module, ou la raison de son absence */
 function slot(titre,module,droit,icone,corps){
   var tag='<span class="slotname" data-note>Emplacement rempli par « '+module+' »</span>';
   if(!on(module)) return tag+'<div class="blank"><span class="ico c-slate">'+ic("lock")+'</span><b>'+titre+'</b><span>Module « '+MODULES[module].nom+' » non installé.</span></div>';
   if(droit&&!a(droit)) return tag+'<div class="blank"><span class="ico c-slate">'+ic("lock")+'</span><b>'+titre+'</b><span>Vous n\'avez pas accès à cette partie.</span></div>';
   return tag+corps;
-}
-function attente(titre,icone,texte,module,info){
-  return '<span class="slotname" data-note>'+info+'</span><div class="blank"><span class="ico c-slate">'+ic(icone)+'</span><b>'+titre+'</b><span>'+texte+'</span></div>';
 }
 function tab_(tetes,lignes){
   return '<div class="scroll"><table class="mini cartes"><thead><tr>'+tetes.map(function(t){return '<th'+(t[0]==="~"?' class="r">'+t.slice(1):'>'+t)+'</th>';}).join("")+'</tr></thead><tbody>'+
@@ -842,6 +1416,7 @@ function tab_(tetes,lignes){
 }
 function kv(k,v){return '<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>';}
 function ssTitre(t){return '<h3 class="st3">'+t+'</h3>';}
+function charge(){return st.p==="petit"?[[P().nom,"Tous",DOSSIERS.filter(actif).length]]:[["K","Matériel"],["M","Matériel"],["S","Corporel"],["A","Divers"]].map(function(x){return [G[x[0]],x[1],DOSSIERS.filter(function(d){return d.gest===G[x[0]]&&actif(d);}).length];});}
 function garanties(d,chiffres){
   var g=d.volet==="Divers"?[["Incendie et risques annexes","25 000 000","100 000"],["Dégât des eaux","5 000 000","50 000"],["Vol avec effraction","8 000 000","150 000"]]
     :[["Responsabilité civile automobile",d.volet==="Corporel"?"Illimitée":"100 000 000","—"],["Dommages tous accidents","12 000 000","100 000"],["Bris de glace","600 000","25 000"],["Vol et incendie","12 000 000","150 000"]];
@@ -851,139 +1426,222 @@ function garanties(d,chiffres){
 function revisions(d){
   if(d.prov===null) return '<div class="cb sub">Pas encore évaluée.</div>';
   var l=[], ouv=d.hist.filter(function(h){return /Provision d'ouverture/.test(h.x);})[0], rang=phase(d);
-  var debut=ouv?ouv.le:d.hist[0].le;
-  l.push([debut,"Ouverture : barème « "+d.volet.toLowerCase()+" »",fm(Math.round(d.prov*(rang>=3?0.6:1)/5000)*5000),esc(qn(ACC))]);
+  l.push([ouv?ouv.le:d.hist[0].le,"Ouverture, barème « "+d.volet.toLowerCase()+" »",fm(Math.round(d.prov*(rang>=3?0.6:1)/5000)*5000),esc(qn(ACC))]);
   if(rang>=3&&d.gest){var m=d.missions[0]; var ins=d.hist.filter(function(h){return /^Instruction/.test(h.x);})[0];
-    l.push([m?m.le:ins?ins.le:d.last[1],m?"Expert désigné : première estimation":"Pièces reçues et devis",fm(Math.round(d.prov*0.85/5000)*5000),esc(qn(d.gest))]);
-    l.push([d.last[1],rang>=4?"Évaluation arrêtée":m&&m.statut!=="Cours"?"Rapport d'expert":"Révision de suivi",fm(d.prov),esc(qn(d.gest))]);}
+    l.push([m?m.le:ins?ins.le:d.last[1],m?"Première estimation":"Pièces et devis",fm(Math.round(d.prov*0.85/5000)*5000),esc(qn(d.gest))]);
+    l.push([d.last[1],rang>=4?"Évaluation arrêtée":"Révision de suivi",fm(d.prov),esc(qn(d.gest))]);}
   return tab_(["Date","Motif","~Provision FCFA","Par"],l.reverse());
 }
 function messages(d){
-  var l=[[d.hist[0].le,"Victime","Reçu de déclaration "+d.ref,"SMS",ACC,"Remis"]];
-  if(S[d.st][1]!==0) l.push([d.hist[Math.min(4,d.hist.length-1)].le,d.victime,"Accusé de réception du dossier","Courrier",ACC,"Remis"]);
+  var l=[[d.hist[0].le,d.victime,"Reçu de déclaration","SMS",ACC,"Remis"]];
+  if(S[d.st][1]!==0) l.push([d.hist[Math.min(4,d.hist.length-1)].le,d.victime,"Accusé du dossier","Courrier",ACC,"Remis"]);
   d.hist.forEach(function(h){
     if(/demand/.test(h.x)&&/Pièces|Devis|Procès/.test(h.x)) l.push([h.le,d.pv||d.tiers==="Police"?"Brigade":"Assuré","Demande de pièces",d.tiers==="Police"?"Courrier":"SMS",h.par,"Remis"]);
     if(/^Relance/.test(h.x)) l.push([h.le,d.tiers==="Police"?"Brigade":"Assuré","Relance","SMS",h.par,"En attente"]);
     if(/Offre envoyée/.test(h.x)) l.push([h.le,d.victime,"Offre d'indemnité","Courrier",h.par,d.st==="OFFRE_ENVOYEE"?"Sans réponse":"Acceptée"]);
-    if(/Refus de prise/.test(h.x)) l.push([h.le,d.victime,"Courrier de refus motivé","Courrier",h.par,"Remis"]);
   });
   if(d.missions.length) l.push([d.missions[0].le,d.missions[0].expert,"Ordre de mission","E-mail",d.gest,"Remis"]);
   l.sort(function(x,y){return ecart(y[0],x[0]);});
-  return l.map(function(x){return [x[0],esc(x[1]),esc(x[2]),x[3],esc(qn(x[4])),'<span class="pill '+(x[5]==="En attente"||x[5]==="Sans réponse"?"amber":"ok")+'">'+x[5]+'</span>'];});
+  return l.map(function(x){return [x[0],esc(x[1]),esc(x[2])+'<small>'+x[3]+'</small>',esc(qn(x[4])),'<span class="pill '+(x[5]==="En attente"||x[5]==="Sans réponse"?"amber":"ok")+'">'+x[5]+'</span>'];});
 }
+function portee(d){
+  if(!a(LIRE)) return MISSX.some(function(t){return t.d===d;});
+  if(P().volet) return d.volet===P().volet;
+  if(st.p==="grec") return RECS.some(function(t){return t.d===d;});
+  if(st.p==="med") return AVISM.some(function(t){return t.d===d;});
+  if(st.p==="expi") return MISSI.some(function(t){return t.d===d;});
+  var sienne=function(l){return l.some(function(t){return t.d===d;});};
+  if(st.p==="cpt") return sienne(ORDRES)||["ORDRE_EMIS","CHEQUE_A_REMETTRE","REGLE"].indexOf(d.st)>=0;
+  if(st.p==="num") return sienne(LOTS)||d.st==="DECLARE";
+  if(st.p==="arch") return sienne(FONDS)||FINIS.indexOf(d.st)>=0;
+  return true;
+}
+function mission(d){
+  var t=(st.p==="expe"?MISSX:MISSI).filter(function(x){return x.d===d;})[0]; var f=st.done[t.cle];
+  var h='<div class="mhead"><a href="#file" aria-label="Retour">'+ic("back")+'</a><div><b>Mission '+t.cle.toUpperCase()+'</b><small>'+esc(t.quoi)+'</small></div>'+(t.j===null?"":ech(t.j,t.date))+'</div>';
+  h+='<div class="ph dh"><div><h1>Mission '+t.cle.toUpperCase()+'</h1><p class="sub">'+esc(t.quoi)+(st.p==="expi"?' · '+esc(d.victime):'')+'</p></div><div class="acts"><a class="btn" href="#file">'+ic("back")+'Mes missions</a></div></div>';
+  var act=f?'<div class="wait">'+ic("checkc")+'<div><b>'+esc(f.quoi)+'</b><div class="meta">le '+TODAY+' par '+esc(f.par)+'</div></div></div>':t.geste==="Voir"?'<div class="wait">'+ic("clock")+'<div><b>'+t.etat+'</b></div></div>':'<div class="action"><div class="t">'+t.geste+'</div><div class="meta">'+(t.j===null?"":ech(t.j,t.date))+'<span>attendu le '+t.date+'</span></div><button type="button" class="btn pri lg" data-tache="'+t.cle+'">'+ic("arrow")+t.geste+'</button></div>';
+  var g1='<section class="card pa"><div class="ch"><h2>'+ic("send")+'Prochaine action</h2></div><div class="cb">'+act+'</div></section>'+panneau("Ordre de mission","file",'<div class="cb">'+kv("Véhicule",'<span class="num">'+(d.immat||"—")+'</span>')+kv("Lieu de visite",t.ou||esc(d.lieu))+kv("Accident",d.accident)+kv("Demandé par","Kodjo Démo")+(t.hon?kv("Honoraires",fm(t.hon)+" FCFA"):"")+'</div>');
+  var g2=panneau("Pièces de la mission","files",tab_(["Pièce","Statut"],[["Photos des dommages","Jointe"],["Devis du garage","Jointe"],["Constat amiable","Jointe"]].map(function(x){return ['<span class="pc"><span class="ico c-teal">'+ic("file")+'</span>'+x[0]+'</span>','<span class="pill ok">'+x[1]+'</span>'];}))+'<a class="drop" href="#file">'+ic("fileplus")+'Glisser le rapport et les photos ici</a>',"",true)+
+    panneau("Historique","clock",tab_(["Date","Acte","Par"],[[plus(t.date||TODAY,-21),"Mission désignée","Kodjo Démo"],[plus(t.date||TODAY,-19),"Mission acceptée",esc(P().nom)]].reverse()));
+  return h+'<div class="cols"><div class="stack">'+g1+'</div><div class="stack">'+g2+'</div></div>'+note("Portail expert","<p>L'expert ne voit que sa mission : ni provision, ni victime, ni reste du dossier, ni santé.</p>");
+}
+var MEDICALE=/médical|soins|consolidation|genre de mort/i;
 function dossier(id){
-  var d=DOSSIERS.filter(function(x){return x.id===id;})[0];
-  if(!d||(P().volet&&d.volet!==P().volet)) return vierge("lock","c-slate","Dossier hors de votre portée",'<a class="lnk" href="#file">Retour à ma file</a>');
-  if(st.dos!==id){st.dos=id;st.tab="pieces";}
-  var g=geste(d), ph=phase(d), sortie=S[d.st][1]===null&&!(d.st==="FRAUDE_SUSPECTEE"&&!(a(INSTR)||a(PILOT))), recu=d.pieces.filter(function(x){return x.ok;}).length;
-  var h='<div class="ph"><div><h1 class="num">'+esc(d.num||d.ref)+'</h1><p class="sub">'+esc(d.victime)+' · '+esc(d.objet)+(d.num?' · déclaration '+esc(d.ref):' · numéro officiel à venir')+'</p></div><div class="acts"><a class="btn" href="#file">'+ic("back")+'Ma file</a><button type="button" class="btn" data-bientot="1">'+ic("print")+'Imprimer la fiche</button></div></div>';
+  var d=byId(id);
+  if(!d||a(COMPTE)&&!a(LIRE)) return vierge("lock","c-slate","Aucune donnée métier à ce profil",'<a class="lnk" href="#accueil">Ma journée</a>');
+  if(!portee(d)) return vierge("lock","c-slate","Dossier hors de votre portée",'<a class="lnk" href="#file">Retour à ma file</a>');
+  if(st.p==="expe"||st.p==="expi") return mission(d);
+  if(st.dos!==id){st.dos=id;st.tab=a(EMETTRE)?"reglement":a(SANTE)&&d.sante&&st.p==="med"?"sante":"pieces";st.histTout=false;}
+  var m=mobile.matches, g=geste(d), ph=phase(d), sortie=S[d.st][1]===null&&!(d.st==="FRAUDE_SUSPECTEE"&&!voitFraude()), recu=d.pieces.filter(function(x){return x.ok;}).length;
+  var nom=esc(d.num||d.ref);
+  var h='<div class="mhead"><a href="#file" aria-label="Retour à ma file">'+ic("back")+'</a><div><b>'+nom+'</b><small>'+esc(d.victime)+'</small></div><span class="mh-r">'+stade(d)+delai(d)+'</span></div>';
+  h+='<div class="ph dh"><div><h1 class="num">'+nom+'</h1><p class="sub">'+esc(d.victime)+' · '+esc(d.objet)+(d.num?' · déclaration '+esc(d.ref):' · numéro officiel à venir')+'</p></div><div class="acts"><a class="btn" href="#file">'+ic("back")+'Ma file</a><button type="button" class="btn" data-bientot="1">'+ic("print")+'Imprimer la fiche</button></div></div>';
   if(d.ech&&d.ech.j<0) h+='<div class="alert">'+ic("clock")+'<span>En retard de '+(-d.ech.j)+' jour'+(d.ech.j<-1?'s':'')+' : '+esc(d.ech.nom.toLowerCase())+'.</span></div>';
-  else if(d.ech&&d.ech.penalite&&d.ech.j<=15) h+='<div class="alert">'+ic("alert")+'<span>Offre à faire avant le '+d.ech.date+' : pénalité de 5 % par mois au-delà.</span></div>';
+  else if(d.ech&&d.ech.penalite&&d.ech.j<=15) h+='<div class="alert">'+ic("alert")+'<span>Offre avant le '+d.ech.date+' : pénalité de 5 % par mois au-delà.</span></div>';
   var tel=st.tel[d.id]?'+228 00 00 00 '+d.tel:'+228 •• •• •• '+d.tel;
-  h+='<section class="card strip" aria-label="Identité du dossier">'+
-    '<div><span>Police</span><b><span class="mono">'+d.police+'</span></b><small>'+(d.volet==="Divers"?"Multirisque":"Automobile")+'</small></div>'+
+  var ident='<div><span>Police</span><b><span class="mono">'+d.police+'</span></b><small>'+(d.volet==="Divers"?"Multirisque":"Automobile")+'</small></div>'+
     '<div><span>Assuré ou victime</span><b>'+esc(d.victime)+'</b><small>'+(d.immat||d.lieu.split(",")[0])+'</small></div>'+
-    '<div><span>Téléphone</span><b class="num">'+tel+(!st.tel[d.id]&&a(TEL)?' <button type="button" class="btn sm" data-tel="'+d.id+'">Afficher</button>':'')+'</b>'+(st.tel[d.id]?'<small>Affiché par '+esc(st.tel[d.id])+', 04/01/2027</small>':'')+'</div>'+
+    '<div><span>Téléphone</span><b class="num">'+tel+(!st.tel[d.id]&&a(TEL)?' <button type="button" class="btn sm" data-tel="'+d.id+'">Afficher</button>':'')+'</b>'+(st.tel[d.id]?'<small>Affiché par '+esc(P().nom)+', 04/01/2027</small>':'')+'</div>'+
     '<div><span>Accident</span><b class="num">'+d.accident+'</b><small>'+esc(d.lieu)+'</small></div>'+
     '<div><span>Volet · statut</span><b>'+volet(d)+stade(d)+'</b></div>'+
-    '<div><span>Échéance</span><b>'+delai(d)+'</b><small class="num">'+quand(d)+'</small></div></section>';
+    '<div><span>Échéance</span><b>'+delai(d)+'</b><small class="num">'+(d.ech?d.ech.date:"")+'</small></div>';
+  if(!m) h+='<section class="card strip" aria-label="Identité du dossier">'+ident+'</section>';
+  if(a(PROV)&&on("assurance")){
+    var paye=d.st==="REGLE"||d.st==="CLOTURE"?d.prov||0:0, du=["EN_VALIDATION","OFFRE_ENVOYEE","ORDRE_EMIS","CHEQUE_A_REMETTRE"].indexOf(d.st)>=0?d.prov||0:0, rc=RECS.filter(function(t){return t.d===d;})[0];
+    h+='<section class="card fina" aria-label="Finances du dossier">'+[["Provision",d.prov?fm(d.prov):"—"],["Payé",paye?fm(paye):"0"],["Reste à payer",du?fm(du):"0"],["Recours",rc?fm(rc.m):"Aucun"]].map(function(x){return '<div><span>'+x[0]+'</span><b class="num">'+x[1]+'</b></div>';}).join("")+'</section>';
+  }
   h+='<ol class="card frise" aria-label="Étapes">'+PHASES.map(function(n,i){var c=i<ph?"done":i===ph?(sortie?"cur stop":"cur"):"";return '<li class="'+c+'"'+(i===ph?' aria-current="step"':'')+'><span>'+(i<ph?ic("check","s"):i===ph&&sortie?ic("lock","s"):'')+n+(i===ph&&d.st==="PIECES_ATTENDUES"&&d.gest?' · pièces attendues':'')+(i===ph&&sortie?' · '+S[d.st][0].toLowerCase():'')+'</span></li>';}).join("")+'</ol>';
-
-  /* colonne de gauche : ce qu'il y a à faire, les délais, le dossier */
-  var act="";
-  if(g){
-    act='<div class="action"><div class="t">'+g.label+'</div><div class="meta" style="margin-top:.3rem">'+delai(d)+'<span>'+esc(d.ech?d.ech.nom:"")+'</span></div>'+
+  var act="", absent=a(ATTR)&&d.gest&&ABSENTS[d.gest]&&actif(d)&&d.ech&&d.ech.penalite&&ecart(ABSENTS[d.gest],d.ech.date)>=0&&d.st!=="EN_VALIDATION";
+  if(absent){
+    act='<div class="action"><div class="t">Réattribuer</div><div class="meta">'+delai(d)+'<span>'+esc(d.gest)+' absente jusqu\'au '+ABSENTS[d.gest].slice(0,5)+'</span></div><select id="reqQui" aria-label="Réattribuer à">'+["Mawuli Démo","Kodjo Démo","Ama Démo"].map(function(n){return '<option>'+n+'</option>';}).join("")+'</select><button type="button" class="btn pri lg" data-reattr="'+d.id+'">'+ic("users")+'Réattribuer</button></div>';
+  } else if(g){
+    act='<div class="action"><div class="t">'+g.label+'</div><div class="meta">'+delai(d)+'<span>'+esc(d.ech?d.ech.nom:"")+'</span></div>'+
       (g.attribuer?'<select id="qui" aria-label="Attribuer à">'+charge().filter(function(c){return c[1]===d.volet||c[1]==="Tous";}).map(function(c){return '<option value="'+c[0]+'">'+c[0]+' ('+c[2]+' dossiers)</option>';}).join("")+'</select><button type="button" class="btn pri lg" id="attr1" data-id="'+d.id+'">'+ic("users")+'Attribuer</button>':'<button type="button" class="btn pri lg" data-faire="'+d.id+'">'+ic("arrow")+g.label+'</button>')+'</div>';
   } else {
-    var paie=["ORDRE_EMIS","CHEQUE_A_REMETTRE"].indexOf(d.st)>=0;
-    var qui=paie?"Règlement : non disponible ici":!actif(d)?"Dossier terminé":d.geste&&!st.done[d.id]?"En attente d'une autre personne : "+d.geste.label.charAt(0).toLowerCase()+d.geste.label.slice(1):d.ech?d.ech.nom:"Aucune action de votre part";
-    act='<div class="wait">'+ic(actif(d)?"clock":"checkc")+'<div><b>'+esc(qui)+'</b>'+(d.ech?'<div class="meta" style="margin-top:.3rem">'+delai(d)+'<span>'+d.ech.date+'</span></div>':'')+'</div></div>';
+    var t=taches().filter(function(x){return x.d===d&&!st.done[x.cle]&&x.geste!=="Voir";})[0]||(a(CONTROLE)&&FRAUDES.filter(function(x){return x.d===d&&!st.done[x.cle]&&st.p==="aud";})[0]);
+    if(t) act='<div class="action"><div class="t">'+t.geste+'</div><div class="meta">'+(t.j===null?"":ech(t.j,t.date))+'<span>'+(t.m?money(t.m):t.quoi||t.etat)+'</span></div><button type="button" class="btn pri lg" data-tache="'+t.cle+'">'+ic("arrow")+t.geste+'</button></div>';
+    else { var lbl=!actif(d)?"Dossier terminé":d.geste&&!st.done[d.id]?"Chez "+(d.geste.droit==="A"?"la responsable":d.gest?qn(d.gest):"l'accueil")+" : "+d.geste.label.charAt(0).toLowerCase()+d.geste.label.slice(1):d.ech?d.ech.nom:"Aucune action de votre part";
+    act='<div class="wait">'+ic(actif(d)?"clock":"checkc")+'<div><b>'+esc(lbl)+'</b>'+(d.ech?'<div class="meta">'+delai(d)+'<span>'+d.ech.date+'</span></div>':'')+'</div></div>'; }
   }
   var ferm="";
-  if(d.montant&&a(VALID)&&d.montant>P().max) ferm+='<div class="c">'+ic("lock")+'<div>Valider '+money(d.montant)+'<small>Au-delà de votre plafond : la direction doit viser.</small></div></div>';
+  if(d.st==="EN_VALIDATION"&&st.p==="resp"&&d.montant>1000000) ferm+='<div class="c">'+ic("lock")+'<div>Valider '+money(d.montant)+'<small>Au-delà de 1 000 000 FCFA : comité, puis visa.</small></div></div>';
+  if(d.st==="EN_VALIDATION"&&st.p==="petit") ferm+='<div class="c">'+ic("lock")+'<div>Valider<small>Vous avez instruit ce dossier : une seconde personne signe.</small></div></div>';
   if(a(INSTR)&&d.st==="PIECES_ATTENDUES") ferm+='<div class="c">'+ic("lock")+'<div>'+(d.gest?"Enregistrer l'évaluation":"Reprendre le circuit")+'<small>Il manque '+(d.pieces.length-recu)+' pièce'+(d.pieces.length-recu>1?'s':'')+'.</small></div></div>';
   if(a(INSTR)&&d.st==="EN_INSTRUCTION"&&d.missions.length&&d.missions[0].statut==="Cours") ferm+='<div class="c">'+ic("lock")+'<div>Envoyer en validation<small>Le rapport d\'expert n\'est pas validé.</small></div></div>';
   if(ferm) act+='<div class="closed"><div class="h">Actions fermées</div>'+ferm+'</div>';
-  var g1=panneau("Prochaine action","send",'<div class="cb">'+act+'</div>');
+  var actionCard='<section class="card pa"><div class="ch"><h2>'+ic("send")+'Prochaine action</h2></div><div class="cb">'+act+'</div></section>';
   var pct=Math.round(recu/d.pieces.length*100);
-  g1+=panneau("Complétude du dossier","checkc",'<div class="cb"><div class="bar" style="margin:0"><i style="width:'+pct+'%;background:'+(pct===100?'#16a34a':'#ea580c')+'"></i></div><div class="meta" style="margin-top:.5rem">'+recu+' pièce'+(recu>1?'s':'')+' sur '+d.pieces.length+' reçue'+(recu>1?'s':'')+'</div></div>','<b class="num" style="color:'+(pct===100?'var(--green)':'#c2410c')+'">'+pct+' %</b>');
-  var delais='<div class="cb">'+kv("Reçu de déclaration",'<span class="pill ok">Envoyé le '+d.hist[0].le+'</span>')+
+  var delaisC='<div class="cb">'+kv("Reçu de déclaration",'<span class="pill ok">Envoyé le '+d.hist[0].le.slice(0,5)+'</span><small class="par">par '+esc(qn(ACC))+'</small>')+
     (d.ech?kv(esc(d.ech.nom),delai(d))+(d.ech.legal!=="Délai interne"?'<p class="ref">'+esc(d.ech.legal)+'</p>':''):'')+
-    (d.pv?kv("Procès-verbal",'<span class="pill warn">Attendu</span>'):'')+kv("Déclaré depuis",ecart(TODAY,d.hist[0].le)+" jours")+kv("Relances envoyées",d.hist.filter(function(h){return /^Relance/.test(h.x);}).length)+'</div>';
-  g1+=panneau("Délais","clock",delais);
-  g1+=panneau("Dossier","file",'<div class="cb">'+kv("Gestionnaire",d.gest?esc(qn(d.gest)):"Sans titulaire")+kv("Canal de déclaration",d.canal)+(d.immat?kv("Immatriculation",'<span class="num">'+d.immat+'</span>'):'')+kv("Tiers impliqué",d.volet==="Divers"?"Aucun":d.id%3?"Conducteur adverse":"Société de transport")+'</div>'+
-    slot("Logiciel de la compagnie","liaison",null,"link",'<div class="cb" style="padding-top:0">'+kv("Logiciel de la compagnie",'<span class="pill '+(d.num?"ok":"warn")+'">'+(d.num?"À jour":"En attente du numéro")+'</span>')+'</div>'));
+    (d.pv?kv("Procès-verbal",'<span class="pill warn">Attendu</span>'):'')+kv("Déclaré depuis",age(d)+" jours")+kv("Relances",d.hist.filter(function(h){return /^Relance/.test(h.x);}).length)+
+    kv("Pièces",'<span class="num">'+recu+' / '+d.pieces.length+'</span>')+'<div class="bar"><i style="width:'+pct+'%;background:'+(pct===100?'#16a34a':'#ea580c')+'"></i></div></div>';
+  var infos='<div class="cb">'+kv("Gestionnaire",d.gest?esc(qn(d.gest)):"Sans titulaire")+kv("Canal",d.canal)+(d.immat?kv("Immatriculation",'<span class="num">'+d.immat+'</span>'):'')+kv("Tiers impliqué",d.volet==="Divers"?"Aucun":d.id%3?"Conducteur adverse":"Société de transport")+
+    (on("liaison")?kv("Logiciel de la compagnie",'<span class="pill '+(d.num?"ok":"warn")+'">'+(d.num?"À jour":"Attend le numéro")+'</span>'):'')+'</div>';
 
-  /* colonne de droite : un onglet par emplacement */
-  var expDroit=a(EXP)?null:(a(PILOT)?null:EXP), msg=messages(d);
-  var tabs=[["pieces","Pièces","files",on("ged")&&a(PIECE_L),recu+"/"+d.pieces.length],
-    ["police","Police et provision","book",on("assurance")&&a(POLICE)],
-    ["expertise","Expertises","wrench",on("expertises")&&(!expDroit||a(expDroit)),d.missions.length]];
+  var msg=messages(d);
+  var tabs=[["pieces","Pièces","files",on("ged")&&a(PIECE_L),recu+"/"+d.pieces.length]];
+  if(a(POLICE)) tabs.push(["police","Police","book",on("assurance")]);
+  if(a(EXP)||a(PILOT)) tabs.push(["expertise","Expertises","wrench",on("expertises"),d.missions.length]);
   if(d.sante&&a(SANTE)) tabs.push(["sante","Santé","heart",true]);
-  tabs.push(["messages","Messages","msg",on("notification"),msg.length],["reglement","Règlement","coins",false],["ia","Assistant","spark",false]);
-  if(!tabs.some(function(t){return t[0]===st.tab;})) st.tab="pieces";
+  if(a(RELANCE)||a(CONTROLE)) tabs.push(["messages","Messages","msg",on("notification"),msg.length]);
+  if(a(EMETTRE)||a(REMETTRE)||a(PROV)) tabs.push(["reglement","Règlement","coins",true]);
+  tabs.push(["ia","Assistant","spark",on("ia")]);
+  if(!tabs.some(function(t){return t[0]===st.tab;})) st.tab=tabs[0][0];
   var c="";
-  if(st.tab==="pieces") c=slot("Pièces du dossier","ged",PIECE_L,"files",tab_(["Pièce","Statut","Reçue le","Par","Source","Lecture OCR"],d.pieces.map(function(x){
-      return ['<span class="pc"><span class="ico c-'+(x.ok?"teal":"orange")+'">'+ic("file")+'</span>'+x.n+'</span>','<span class="pill '+(x.ok?"ok":"warn")+'">'+(x.ok?"Reçue":"Attendue")+'</span>',x.ok?'<span class="num">'+x.le+'</span>':'<span class="sub">—</span>',x.ok?esc(qn(x.par)):'<span class="sub">De : '+esc(x.attendu)+'</span>',x.ok?x.src:'<span class="sub">—</span>',
-        x.ocr==="lu"?'<span class="pill sky">Texte lu</span>':x.ocr==="verifier"?'<span class="pill amber">À vérifier</span>':'<span class="sub">—</span>'];}))+(a(PIECE_D)?'<a class="drop" href="#pieces">'+ic("fileplus")+'Déposer des pièces, plusieurs à la fois</a>':''));
-  if(st.tab==="police") c=slot("Police et garanties","assurance",POLICE,"book",'<div class="cb facts">'+kv("Police",'<span class="mono">'+d.police+'</span>')+kv("Prime",'<span class="pill ok">Payée à la date de l\'accident</span>')+kv("Effet","01/01/2026 au 31/12/2026")+kv("Lu le",TODAY)+'</div>'+garanties(d,a(PROV)))+
-    slot("Provision","assurance",PROV,"wallet",ssTitre("Provision et ses révisions")+(d.prov===null?'':'<div class="cb" style="padding-bottom:.3rem"><span class="money">'+fm(d.prov)+' FCFA</span></div>')+revisions(d));
-  if(st.tab==="expertise") c=slot("Expertises","expertises",expDroit,"wrench",d.missions.length?tab_(["Mission","Expert","Désigné le","Rapport attendu le","Rapport","~Proposé FCFA"],d.missions.map(function(m){
-      return [m.type,esc(m.expert),'<span class="num">'+m.le+'</span>','<span class="num">'+m.ech+'</span>','<span class="pill '+(m.statut==="Valide"?"ok":m.statut==="Recu"?"amber":"blue")+'">'+(m.statut==="Valide"?"Validé":m.statut==="Recu"?"Reçu, à valider":"En cours")+'</span>',m.propose?fm(m.propose):"—"];}))
-    :'<div class="blank"><span class="ico c-violet">'+ic("wrench")+'</span><b>Aucune mission sur ce dossier</b><span>Le devis du garage peut suffire sous le seuil d\'expertise.</span>'+(a(EXP)&&actif(d)?'<button type="button" class="btn" data-bientot="1">Désigner un expert</button>':'')+'</div>');
-  if(st.tab==="sante") c='<div class="cb"><span class="pill violet">'+ic("lock","s")+'Accès restreint</span><p>'+esc(d.sante)+'</p><span class="slotname" data-note style="padding:0">Rendu seulement si le serveur envoie les champs médicaux (ici '+SANTE+', ou gestionnaire corporel affecté)</span></div>';
-  if(st.tab==="reglement") c=on("paiement")?attente("Règlement non disponible","coins","Les paiements sortants ne sont pas encore prêts.","paiement","Emplacement « paiement », installé, service non prêt"):slot("Règlement","paiement",null,"coins","");
-  if(st.tab==="messages") c=slot("Messages et relances","notification",null,"msg",tab_(["Date","Destinataire","Objet","Canal","Par","État"],msg));
-  if(st.tab==="ia") c=on("ia")?attente("Aide de l'assistant","spark","Non disponible pour l'instant.","ia","Emplacement « ia »"):slot("Aide de l'assistant","ia",null,"spark","");
-  var g2='<section class="card"><div class="tabs" role="tablist" aria-label="Parties du dossier">'+tabs.map(function(t){return '<button type="button" role="tab" data-tab="'+t[0]+'" aria-selected="'+(t[0]===st.tab)+'"'+(t[3]?'':' class="off"')+'>'+(t[3]?'':ic("lock","s"))+t[1]+(t[3]&&t[4]!==undefined?'<em>'+t[4]+'</em>':'')+'</button>';}).join("")+'</div>'+c+'</section>';
-  var actes=d.hist.filter(function(x){return a(INSTR)||a(PILOT)||!/Suspicion/.test(x.x);}).slice().reverse();
-  g2+=panneau("Historique","clock",tab_(["Date","Acte","Par"],actes.map(function(x){return ['<span class="num">'+x.le+'</span>',esc(x.x),'<span class="qui"><span class="dot">'+ini(qn(x.par))+'</span>'+esc(qn(x.par))+'</span>'];})),'<span class="pill">'+actes.length+' actes</span>');
-  h+='<div class="cols"><div class="stack">'+g1+'</div><div class="stack">'+g2+'</div></div>';
-  h+=note("Le dossier (remplace la fiche à onglets, urgences-corporelles, expertise-médicale, consolidation, décès)","<code>sinistres</code> offre les emplacements ; <code>ged</code>, <code>expertises</code>, <code>assurance</code>, <code>notification</code>, <code>liaison-assureur</code>, <code>paiement</code>, <code>ia</code> les remplissent en ne recevant que l'identifiant du dossier",
-    "lecture du dossier, puis un droit par geste ; santé et provision masquées par le serveur",
-    "<code>GET dossiers/:id</code>, <code>/fiche</code>, <code>/fiche/impression</code>, <code>/telephone</code>, <code>/echeances</code>, <code>/delais-legaux</code>, <code>/instruction</code>, <code>/evaluations</code>, <code>/decision</code>, <code>/offre</code>, <code>/audit</code>, <code>POST /transitions</code>, <code>/affectation</code>, <code>/relances</code> ; <code>GET expertises/missions</code>",
-    "noms (et non identifiants) des auteurs à vérifier sur chaque route ; règlement, quittance, recours non disponibles ; santé pour le DG : accès par dossier non codé ; responsabilité par victime : STORY-1365 ; relance du procès-verbal : STORY-1368");
-  return h;
+  if(st.tab==="pieces") c=slot("Pièces du dossier","ged",PIECE_L,"files",tab_(["Pièce","Statut","Reçue le","Par","Source","Lecture"],d.pieces.map(function(x){
+      var med=MEDICALE.test(x.n)&&!a(SANTE);
+      return ['<span class="pc"><span class="ico c-'+(x.ok?"teal":"orange")+'">'+ic(med?"lock":"file")+'</span><span>'+x.n+(med?'<small>contenu non visible à ce profil</small>':'')+'</span></span>','<span class="pill '+(x.ok?"ok":"warn")+'">'+(x.ok?"Reçue":"Attendue")+'</span>',x.ok?'<span class="num">'+x.le+'</span>':'—',x.ok?esc(qn(x.par)):'<span class="sub">De : '+esc(x.attendu)+'</span>',x.ok?x.src:'—',
+        med?'—':x.ocr==="lu"?'<span class="pill sky">Texte lu</span>':x.ocr==="verifier"?'<span class="pill amber">À vérifier</span>':'—'];})).replace('mini cartes','mini cartes pieces')+(a(PIECE_D)?'<a class="drop" href="#pieces">'+ic("fileplus")+'Déposer des pièces, plusieurs à la fois</a>':''));
+  if(st.tab==="police") c=slot("Police et garanties","assurance",POLICE,"book",'<div class="cb facts">'+kv("Police",'<span class="mono">'+d.police+'</span>')+kv("Prime",'<span class="pill ok">Payée à la date de l\'accident</span>')+kv("Effet","01/01/2026 au 31/12/2026")+kv("Lu le",TODAY)+'</div>'+garanties(d,a(PROV)||st.p==="acc")+
+    (a(PROV)?ssTitre("Provision et révisions")+revisions(d):''));
+  if(st.tab==="expertise") c=slot("Expertises","expertises",null,"wrench",d.missions.length?tab_(["Mission","Expert","Désigné le","Attendu le","Rapport","~Proposé FCFA"],d.missions.map(function(x){
+      return [x.type,esc(x.expert),'<span class="num">'+x.le+'</span>','<span class="num">'+x.ech+'</span>','<span class="pill '+(x.statut==="Valide"?"ok":x.statut==="Recu"?"amber":"blue")+'">'+(x.statut==="Valide"?"Validé":x.statut==="Recu"?"Reçu, à valider":"En cours")+'</span>',x.propose?fm(x.propose):"—"];}))
+    :'<div class="blank"><span class="ico c-violet">'+ic("wrench")+'</span><b>Aucune mission</b>'+(a(EXP)&&actif(d)?'<button type="button" class="btn" data-bientot="1">Désigner un expert</button>':'')+'</div>');
+  if(st.tab==="sante") c='<div class="cb"><span class="pill violet">'+ic("lock","s")+'Accès restreint et tracé</span><p>'+esc(d.sante)+'</p><p class="ref">Lecture enregistrée : '+esc(P().nom)+', '+TODAY+'</p></div>';
+  if(st.tab==="reglement") c='<div class="cb">'+(d.st==="ORDRE_EMIS"||d.st==="CHEQUE_A_REMETTRE"||d.st==="REGLE"||d.st==="CLOTURE"?kv("Ordre de règlement",'<span class="pill ok">Émis</span>')+kv("Chèque",d.st==="ORDRE_EMIS"?'<span class="pill warn">À émettre</span>':d.st==="CHEQUE_A_REMETTRE"?'<span class="pill teal">À remettre</span>':'<span class="pill ok">Remis contre pièce d\'identité</span>')+(d.prov?kv("Montant",money(d.prov)):""):'<p class="sub">Pas encore d\'ordre de règlement.</p>')+kv("Virement, Mobile Money",'<span class="pill">Module Paiement '+(on("paiement")?"non disponible":"non installé")+'</span>')+'</div>';
+  if(st.tab==="messages") c=slot("Messages et relances","notification",null,"msg",tab_(["Date","Destinataire","Objet","Par","État"],msg));
+  if(st.tab==="ia") c=on("ia")?'<div class="cb"><span class="pill violet">'+ic("spark","s")+'Signal, pas décision</span><p>'+(d.tiers?"Relance suggérée : "+d.tiers.toLowerCase()+" sans réponse.":"Pièces cohérentes entre elles. Montant dans la moyenne des dossiers comparables.")+'</p></div>':slot("Aide de l'assistant","ia",null,"spark","");
+  var parties='<div class="tabs" role="tablist" aria-label="Parties du dossier">'+tabs.map(function(t){return '<button type="button" role="tab" data-tab="'+t[0]+'" aria-selected="'+(t[0]===st.tab)+'"'+(t[3]?'':' class="off"')+'>'+(t[3]?'':ic("lock","s"))+t[1]+(t[3]&&t[4]!==undefined?'<em>'+t[4]+'</em>':'')+'</button>';}).join("")+'</div>'+c;
+  var actes=d.hist.filter(function(x){return voitFraude()||!/Suspicion/.test(x.x);}).slice().reverse(), vus=m&&!st.histTout?actes.slice(0,3):actes;
+  var hist=tab_(["Date","Acte","Par"],vus.map(function(x){return ['<span class="num">'+x.le+'</span>',esc(x.x),qui(x.par)];}))+(m&&actes.length>3?'<div class="cb" style="padding-top:.4rem"><button type="button" class="btn sm" data-histtout="1">'+(st.histTout?"Réduire":"Voir tout ("+actes.length+")")+'</button></div>':'');
+  var o=st.pan||(st.p==="arch"?"Dossier":"parties");
+  var P1=panneau("Pièces et détails","files",parties,'<span class="pill">'+recu+'/'+d.pieces.length+'</span>',o==="parties","parties"),
+      P2=panneau("Délais","clock",delaisC,delai(d),o==="Délais"),
+      P3=panneau("Dossier","file",m?'<div class="strip sm">'+ident+'</div>'+infos:infos,"",o==="Dossier"),
+      P4=panneau("Historique","clock",hist,'<span class="pill">'+actes.length+' actes</span>',o==="Historique");
+  h+=m?'<div class="stack">'+actionCard+P1+P2+P3+P4+'</div>':'<div class="cols"><div class="stack">'+actionCard+P2+P3+'</div><div class="stack">'+P1.replace("Pièces et détails","Détails du dossier")+P4+'</div></div>';
+  return h+note("Le dossier","<p><code>sinistres</code> offre les emplacements ; <code>ged</code>, <code>expertises</code>, <code>assurance</code>, <code>notification</code>, <code>paiement</code>, <code>ia</code> les remplissent. Santé et provision masquées par le serveur. Manque : accès santé par dossier pour le DG et le DT, responsabilité par victime (STORY-1365).</p>");
 }
-var PLUS_TARD={recherche:["Recherche","bloc 2"],declarer:["Déclarer un sinistre","bloc 3"],reclamations:["Réclamations","bloc 4"],pilotage:["Pilotage","bloc 5"],controle:["Contrôle et dossier CRCA","bloc 5"],
-  missions:["Missions d'expertise","un bloc ultérieur"],pieces:["Recevoir des pièces","bloc 3"],polices:["Polices lues","un bloc ultérieur"],admin:["Rôles et droits","hors de ces blocs : écran commun d'administration"]};
+/* ---------- Menu composé par les droits ---------- */
+var PLUS_TARD={recherche:["Recherche","bloc 2",LIRE],declarer:["Déclarer un sinistre","bloc 3",DECL],reclamations:["Réclamations","bloc 4",RECLA],recours:["Recours","bloc 6",RECOURS],
+  pilotage:["Pilotage","bloc 5",PILOT],controle:["Contrôle et dossier CRCA","bloc 5",CONTROLE],missions:["Missions d'expertise","un bloc ultérieur",EXP],pieces:["Recevoir des pièces","bloc 3",PIECE_D],
+  numeriser:["Numérisation","bloc 3",SCAN],archives:["Archives et cotes","bloc 7",VERSER],reglements:["Règlements et rapprochement","bloc 7",EMETTRE],honoraires:["Honoraires","un bloc ultérieur",RAPPORT],polices:["Polices lues","un bloc ultérieur",POLICE],roles:["Rôles et réglages","hors de ces blocs : écran commun d'administration",COMPTE]};
+var BADGE=function(){return st.p==="adm"?COMPTES.filter(function(x){return x[4]&&!st.done["c"+x[0]];}).length:st.p==="aud"?FRAUDES.filter(function(t){return !st.done[t.cle]&&t.etat==="Avis à rendre";}).length:FILE_NOM[st.p]?ouvertes(function(t){return t.geste!=="Voir";}).length:aFaire().length;};
+function menu(){
+  var h="", route=location.hash||"#accueil", p=P();
+  function e(hash,label,droit,icone,n,bloc){
+    if(droit&&!a(droit)) return "";
+    var cur=route===hash||(hash==="#file"&&route.indexOf("#dossier")===0);
+    var later=PLUS_TARD[hash.slice(1)];
+    return '<a href="'+hash+'"'+(cur?' aria-current="page"':'')+(later?' title="Pas encore dessiné, '+later[1]+'"':'')+'>'+ic(icone)+'<span class="t">'+label+'</span>'+(n?'<span class="n">'+n+'</span>':'')+(later?'<span class="bl">à venir</span>':'')+'</a>';
+  }
+  function g(nom,items){if(items) h+='<div class="grp">'+nom+'</div>'+items;}
+  if(st.p==="expe") g("Portail expert",e("#accueil","Ma journée",null,"home",BADGE())+e("#file","Mes missions",RAPPORT,"wrench")+e("#honoraires","Honoraires",RAPPORT,"coins"));
+  else if(st.p==="adm") g("Administration",e("#accueil","Ma journée",null,"home",BADGE())+e("#comptes","Comptes",COMPTE,"users")+e("#roles","Rôles et réglages",COMPTE,"sliders"));
+  else {
+    g(p.service,e("#accueil","Ma journée",null,"home",BADGE())+e("#file",FILE_NOM[st.p]||"Ma file",LIRE,"inbox"));
+    var tache=!!FILE_NOM[st.p];
+    g("Sinistres",(tache?"":e("#recherche","Recherche",LIRE,"search"))+e("#declarer","Déclarer",DECL,"fileplus")+e("#registre","Registre",REGISTRE,"book")+e("#reclamations","Réclamations",RECLA,"msg")+e("#recours","Recours",RECOURS,"send")+e("#pilotage","Pilotage",PILOT,"gauge")+e("#controle","Contrôle",CONTROLE,"shield")+e("#reglements","Règlements",EMETTRE,"coins"));
+    if(on("expertises")) g("Expertises",e("#missions","Missions",EXP,"wrench"));
+    g("Pièces et archives",e("#pieces","Recevoir des pièces",PIECE_D,"files")+e("#numeriser","Numérisation",SCAN,"print")+e("#archives","Archives et cotes",VERSER,"book"));
+    if(on("assurance")) g("Contrats",e("#polices","Polices lues",POLICE,"book"));
+    g("Administration",e("#comptes","Comptes",COMPTE,"users")+e("#roles","Rôles et réglages",COMPTE,"sliders"));
+  }
+  document.getElementById("menu").innerHTML=h;
+  document.getElementById("me").innerHTML='<div class="who"><span class="av" style="background:'+p.color+'">'+ini(p.nom)+'</span><div><b>'+esc(p.nom)+'</b>'+esc(p.titre)+'</div></div>'+
+    '<div class="svc">'+ic("shield","s")+esc(p.plafond)+'</div><div class="svc">'+ic("building","s")+esc(p.portee)+'</div>';
+}
+function comptes(){
+  var t=document.createElement("div");t.innerHTML=JOUR.adm();
+  var c=t.querySelector(".duo .card");
+  return '<div class="ph"><div><h1>Comptes</h1><p class="sub">'+COMPTES.length+' comptes · aucune donnée métier</p></div></div>'+c.outerHTML;
+}
 function render(){
   var h=location.hash.slice(1)||"accueil", m=/^dossier-(\d+)$/.exec(h), v=document.getElementById("view");
-  var droits={recherche:LIRE,declarer:DECL,reclamations:RECLA,pilotage:PILOT,controle:CONTROLE,missions:EXP,pieces:PIECE_D,polices:POLICE,admin:ADMIN};
+  LISTES=[];
   if(m) v.innerHTML=dossier(+m[1]);
-  else if(h==="file") v.innerHTML=file();
-  else if(PLUS_TARD[h]) v.innerHTML=(droits[h]&&!a(droits[h]))?vierge("lock","c-slate","Écran non ouvert à ce profil",'<a class="lnk" href="#accueil">Ma journée</a>'):'<div class="ph"><h1>'+PLUS_TARD[h][0]+'</h1></div>'+vierge("note","c-teal","Pas encore dessiné","Prévu : "+PLUS_TARD[h][1]+".");
+  else if(h==="file"&&a(LIRE)||h==="file"&&st.p==="expe") v.innerHTML=file();
+  else if(h==="registre"&&a(REGISTRE)) v.innerHTML=registre();
+  else if(h==="comptes"&&a(COMPTE)) v.innerHTML=comptes();
+  else if(PLUS_TARD[h]) v.innerHTML=a(PLUS_TARD[h][2])?'<div class="ph"><h1>'+PLUS_TARD[h][0]+'</h1></div>'+vierge("note","c-teal","Pas encore dessiné","Prévu : "+PLUS_TARD[h][1]+"."):vierge("lock","c-slate","Écran non ouvert à ce profil",'<a class="lnk" href="#accueil">Ma journée</a>');
+  else if(h!=="accueil") v.innerHTML=vierge("lock","c-slate","Écran non ouvert à ce profil",'<a class="lnk" href="#accueil">Ma journée</a>');
   else v.innerHTML=accueil();
   v.insertAdjacentHTML("beforeend",'<div class="foot">'+ic("shield","s")+'Maquette · aucune donnée réelle</div>');
-  menu();
+  document.body.classList.toggle("sur-dossier",!!m&&!!v.querySelector(".mhead"));
+  menu(); selecteur();
   var c=v.querySelector(".frise .cur"); if(c){var f=c.parentNode;f.scrollLeft=c.offsetLeft-f.offsetLeft-(f.clientWidth-c.offsetWidth)/2;}
   v.querySelectorAll('.tabs').forEach(function(t){var s=t.querySelector('[aria-pressed="true"],[aria-selected="true"]');if(s)t.scrollLeft=s.offsetLeft-t.offsetLeft-40;});
-  var n=document.querySelector('nav [aria-current]'); if(n&&innerWidth<=860){n.parentNode.scrollLeft=n.offsetLeft-60;}
+  var n=document.querySelector('nav [aria-current]'); if(n&&mobile.matches){n.parentNode.scrollLeft=n.offsetLeft-60;}
+  var nv=document.querySelector("nav"); document.documentElement.style.setProperty("--nav-h",(mobile.matches?nv.offsetHeight:0)+"px");
 }
 
 /* ---------- Gestes ---------- */
-document.getElementById("view").addEventListener("click",function(ev){
+var view=document.getElementById("view");
+view.addEventListener("click",function(ev){
+  var sum=ev.target.closest("summary");
+  if(sum&&sum.parentNode.classList.contains("pan")){
+    if(!mobile.matches){ev.preventDefault();return;}
+    st.pan=sum.parentNode.open?"aucun":sum.parentNode.getAttribute("data-pan");return;
+  }
   var t=ev.target.closest("button"); if(!t) return;
-  if(t.dataset.faire){var d=DOSSIERS.filter(function(x){return x.id===+t.dataset.faire;})[0], g=geste(d); if(faire(+t.dataset.faire)){render();toast(g.fait+" · le "+TODAY+" par "+P().nom);}}
-  else if(t.dataset.vue){razFiltres();st.gardee=-1;var w=t.dataset.vue;if(w==="retard"){st.vue="tous";st.retard=true;}else if(w==="legaux"){st.vue="tous";st.legal=true;}else st.vue=w;st.sel={};if(location.hash==="#file")render();else location.hash="#file";}
-  else if(t.dataset.tab){st.tab=t.dataset.tab;render();}
-  else if(t.dataset.tri){var k=t.dataset.tri;st.tri=st.tri&&st.tri[0]===k?[k,-st.tri[1]]:[k,1];render();}
-  else if(t.dataset.saved){var i=+t.dataset.saved, v=GARDEES[i];razFiltres();if(st.gardee!==i){st.gardee=i;st.vue="tous";st.volet=P().volet?"":v.volet||"";st.tiers=v.tiers||"";st.etape=v.etape||"";st.retard=!!v.retard;st.min=v.min||0;st.q=v.q||"";if(v.vue)st.vue=v.vue;}else st.gardee=-1;render();}
-  else if(t.dataset.garder){var nom=[st.volet,st.etape,st.tiers&&("retenu par "+st.tiers.toLowerCase()),st.gest,st.q].filter(Boolean).join(", ")||VUES.filter(function(q){return q[0]===st.vue;})[0][1];GARDEES.push({nom:nom,vue:st.vue,volet:st.volet,etape:st.etape,tiers:st.tiers,q:st.q});st.gardee=GARDEES.length-1;render();toast("Vue enregistrée : "+nom);}
-  else if(t.dataset.raz){razFiltres();st.gardee=-1;render();}
-  else if(t.dataset.desel){st.sel={};render();}
-  else if(t.dataset.tel){st.tel[t.dataset.tel]=P().nom;render();}
-  else if(t.dataset.bientot){toast("Dessiné dans un bloc ultérieur.");}
-  else if(t.id==="attr1"){var q=document.getElementById("qui").value;if(faire(+t.dataset.id,q)){render();toast("Attribué à "+q+" · le "+TODAY+" par "+P().nom);}}
+  var D=t.dataset;
+  if(D.faire){var d=byId(+D.faire), g=geste(d); if(faire(d.id)){render();toast(g.fait+" · le "+TODAY+" par "+P().nom);}}
+  else if(D.tache){var x=tacheFaire([].concat(RECS,AVISM,MISSI,MISSX,ORDRES,LOTS,FONDS,FRAUDES),D.tache);if(x){render();toast(x.fait+" · le "+TODAY+" par "+P().nom);}}
+  else if(D.compte){st.done["c"+D.compte]={par:P().nom};render();toast("Fait pour "+D.compte+" · le "+TODAY+" par "+P().nom);}
+  else if(D.reattr){var q=document.getElementById("reqQui").value, r=byId(+D.reattr);r.gest=q;acte(r,"Dossier réattribué à "+q);st.done["m"+r.id]=true;render();toast("Réattribué à "+q+" · le "+TODAY+" par "+P().nom);}
+  else if(D.rgest){var r2=byId(+D.rgest);acte(r2,"Gestionnaire relancé sur le délai légal");st.done["m"+r2.id]=true;render();toast(r2.gest+" relancé · le "+TODAY+" par "+P().nom);}
+  else if(D.l!==undefined){var L=LISTES[+D.l];razFiltres();st.liste=L;st.vue="tous";if(location.hash==="#file")render();else location.hash="#file";}
+  else if(D.vue){razFiltres();st.vue=D.vue;if(location.hash==="#file")render();else location.hash="#file";}
+  else if(D.tab){st.tab=D.tab;st.pan="parties";render();}
+  else if(D.tri){var k=D.tri;st.tri=st.tri&&st.tri[0]===k?[k,-st.tri[1]]:[k,1];render();}
+  else if(D.saved){var i=+D.saved, v=GARDEES[i], same=st.liste&&st.liste.nom===v.nom;razFiltres();
+    if(!same){st.liste={nom:v.nom,ids:visibles().filter(function(d){return (!v.volet||d.volet===v.volet)&&(!v.tiers||d.tiers===v.tiers)&&(!v.etape||S[d.st][0]===v.etape)&&(!v.min||d.prov>=v.min)&&(!v.vue||enRetard(d))&&(!v.ids||v.ids.indexOf(d.id)>=0);}).map(function(d){return d.id;})};}render();}
+  else if(D.garder){var nom=[st.volet,st.etape,st.tiers&&("retenu par "+st.tiers.toLowerCase()),st.gest,st.q].filter(Boolean).join(", ")||(st.liste?st.liste.nom:vueActive()[1]);GARDEES.push({nom:nom,ids:lignesFile().l.map(function(d){return d.id;})});render();toast("Vue enregistrée : "+nom);}
+  else if(D.raz){razFiltres();render();}
+  else if(D.desel){st.sel={};render();}
+  else if(D.tel){st.tel[D.tel]=P().nom;render();toast("Téléphone affiché · consultation tracée");}
+  else if(D.histtout){st.histTout=!st.histTout;st.pan="Historique";render();}
+  else if(D.bientot){toast("Dessiné dans un bloc ultérieur.");}
+  else if(t.id==="attr1"){var qq=document.getElementById("qui").value;if(faire(+D.id,qq)){render();toast("Attribué à "+qq+" · le "+TODAY+" par "+P().nom);}}
   else if(t.id==="lotRelance"||t.id==="lotAttr"){
-    var qui=t.id==="lotAttr"?document.getElementById("lotQui").value:null, ok=0, non=0;
-    lignesFile().l.filter(function(d){return st.sel[d.id];}).forEach(function(d){
-      var g=geste(d); if(g&&(qui?g.attribuer:g.relance)&&faire(d.id,qui)) ok++; else non++;});
+    var qui_=t.id==="lotAttr"?document.getElementById("lotQui").value:null, ok=0, non=0;
+    lignesFile().l.filter(function(d){return st.sel[d.id];}).forEach(function(d){var g=geste(d); if(g&&(qui_?g.attribuer:g.relance)&&faire(d.id,qui_)) ok++; else non++;});
     st.sel={};render();
-    toast(ok+(qui?" attribué(s)":" relancé(s)")+(non?" · "+non+" laissé(s) : ce geste ne s'y applique pas":""));
+    toast(ok+(qui_?" attribué(s)":" relancé(s)")+(non?" · "+non+" laissé(s) : ce geste ne s'y applique pas":""));
   }
 });
-document.getElementById("view").addEventListener("change",function(ev){
+view.addEventListener("change",function(ev){
   var t=ev.target;
   if(t.dataset.sel){st.sel[t.dataset.sel]=t.checked;render();}
   else if(t.id==="all"){lignesFile().l.forEach(function(d){st.sel[d.id]=t.checked;});render();}
@@ -993,21 +1651,27 @@ document.getElementById("view").addEventListener("change",function(ev){
   else if(t.id==="fg"){st.gest=t.value;render();}
   else if(t.id==="fq"){st.q=t.value;render();}
 });
-document.getElementById("view").addEventListener("submit",function(ev){
+view.addEventListener("submit",function(ev){
   ev.preventDefault();
-  if(ev.target.id==="guichet"){st.q=document.getElementById("gq").value;st.vue="tous";location.hash="#file";}
+  if(ev.target.id==="guichet"){var q=document.getElementById("gq").value;razFiltres();st.q=q;st.vue="tous";location.hash="#file";}
 });
 
-/* ---------- Ruban ---------- */
+/* ---------- Ruban : profils groupés, modules, notes ---------- */
 document.getElementById("modIc").innerHTML=ic("sliders","s");document.getElementById("noteIc").innerHTML=ic("note","s");
-var prof=document.getElementById("profils");
-prof.innerHTML=Object.keys(PROFILS).map(function(k){return '<button type="button" data-p="'+k+'" aria-pressed="'+(k===st.p)+'">'+PROFILS[k].label+'</button>';}).join("");
-prof.addEventListener("click",function(ev){
-  var b=ev.target.closest("button"); if(!b) return;
-  st.p=b.dataset.p;st.vue="faire";razFiltres();st.gardee=-1;st.tri=null;st.sel={};st.tel={};
-  prof.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});
-  render();
+var pm=document.getElementById("profMenu");
+function selecteur(){
+  var p=P();
+  document.getElementById("profSum").innerHTML='<span class="av sm" style="background:'+p.color+'">'+ini(p.nom)+'</span><span class="who2"><b>'+p.court+'</b><small>'+esc(p.nom)+'</small></span>'+ic("chev","s");
+  document.getElementById("profPop").innerHTML='<div class="groupes">'+GROUPES.map(function(g){return '<div class="g"><div class="gt">'+g[1]+'</div>'+Object.keys(PROFILS).filter(function(k){return PROFILS[k].groupe===g[0];}).map(function(k){var q=PROFILS[k];return '<button type="button" data-p="'+k+'" aria-pressed="'+(k===st.p)+'"><span class="av sm" style="background:'+q.color+'">'+ini(q.nom)+'</span><span><b>'+q.court+'</b><small>'+esc(q.nom)+'</small></span>'+(k===st.p?ic("check","s"):"")+'</button>';}).join("")+'</div>';}).join("")+
+    '</div><p class="pnote" data-note>Profils par défaut, que la compagnie renomme, fusionne ou crée dans ses réglages. Les quatorze rôles du PRD (le gestionnaire en trois volets) et le petit assureur.</p>';
+}
+pm.addEventListener("click",function(ev){
+  var b=ev.target.closest("button[data-p]"); if(!b) return;
+  st.p=b.dataset.p;st.vue="faire";razFiltres();st.tri=null;st.tel={};st.pan=null;st.done={};pm.open=false;
+  if(location.hash&&location.hash!=="#accueil") location.hash="#accueil"; else render();
+  document.querySelector("main").scrollTop=0;window.scrollTo(0,0);
 });
+document.addEventListener("click",function(ev){["profMenu","modMenu"].forEach(function(i){var d=document.getElementById(i);if(d.open&&!d.contains(ev.target)&&document.contains(ev.target))d.open=false;});});
 var pop=document.getElementById("modPop");
 pop.innerHTML=Object.keys(MODULES).map(function(k){var m=MODULES[k];return '<label><input type="checkbox" id="mod-'+k+'" data-m="'+k+'"'+(m.on?' checked':'')+(m.fixe?' disabled':'')+'>'+m.nom+(m.fixe?' <small>(requis)</small>':'')+'</label>';}).join("");
 pop.addEventListener("change",function(ev){MODULES[ev.target.dataset.m].on=ev.target.checked;render();});
@@ -1016,13 +1680,19 @@ function notes(v){document.documentElement.classList.toggle("notes-on",v);nb.set
 try{notes(localStorage.getItem("prospera.assurance.notes")==="1");}catch(e){}
 nb.addEventListener("click",function(){var v=!document.documentElement.classList.contains("notes-on");notes(v);try{localStorage.setItem("prospera.assurance.notes",v?"1":"0");}catch(e){}});
 document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"){pm.open=false;document.getElementById("modMenu").open=false;return;}
   if(ev.key!=="/"||/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)) return;
   ev.preventDefault();
   if(!document.getElementById("gq")&&!document.getElementById("fq")){if(!a(LIRE))return;location.hash="#file";render();}
   var f=document.getElementById("gq")||document.getElementById("fq"); if(f) f.focus();
 });
-window.addEventListener("hashchange",function(){render();document.querySelector("main").scrollTop=0;});
+mobile.addEventListener("change",function(){render();});
+window.addEventListener("hashchange",function(){st.pan=null;render();document.querySelector("main").scrollTop=0;window.scrollTo(0,0);});
 render();
+document.addEventListener("mouseover",bulle);document.addEventListener("focusin",bulle);
+function bulle(ev){var b=document.getElementById("bulle"),t=ev.target.closest&&ev.target.closest("[data-def]");if(!t){if(b)b.remove();return;}
+  if(!b){b=document.createElement("div");b.id="bulle";b.setAttribute("role","tooltip");document.body.appendChild(b);}
+  b.textContent=t.getAttribute("data-def");var r=t.getBoundingClientRect();b.style.top=(r.bottom+8)+"px";b.style.left=Math.max(8,Math.min(r.left-20,innerWidth-b.offsetWidth-8))+"px";}
 })();
 </script>
 </body>
