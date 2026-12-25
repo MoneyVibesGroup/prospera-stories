@@ -579,14 +579,14 @@ reserved_ranges:
       Aujourd’hui, une lettre envoyée puis signée après une mise à jour du service peut s’imprimer autrement. À livrer avant la
       première donnée réelle.
   - range: "STORY-1385"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (FR-150, FR-151 ; demandes de PRA-100 et PRA-101) — les données dont les écrans ont besoin : nom de l'assuré et contexte sur les lignes de recherche et des files, noms à côté des identifiants, échéancier, charge par gestionnaire, dossier suspendu, schémas OpenAPI ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1385.md"
     reserved_on: "2026-12-25"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : réservée le 2026-12-25, sans Docker, sans toucher au paiement. Amende
       l'AC-12 de STORY-1323 (le nom de l'assuré entre dans les lignes). Branche `MNV-1385` de prospera-sinistres-service,
-      base `MNV-1366` (PR empilée, non fusionnée). Fiche écrite avant le code.
+      base `MNV-1366` (PR empilée, non fusionnée). Fiche écrite avant le code. CODE le 2026-12-25 : PR prospera-sinistres-service #60 (f2a8111), avec les champs de la fiche d'appel (PRA-102) ; 3090 verts, 1 sauté ; à intégrer par le poste 1.
   - range: "STORY-1384"
     status: "proposed"
     owner: "Groupe B — la veille mensuelle des failles des images livrées chez un client (MinIO, mc, Traefik, MongoDB, Kafka, Redis) ; prospera-plateforme"
