@@ -80,6 +80,51 @@ Un sous-document facultatif `lectureAssistant` sur la pièce (`piece_extractions
 Aucun écran (FE-172) ; aucun fait émis ; aucune consommation de `ia.proposition.decidee@1` ; aucun jeton de service ; aucune écriture comptable ;
 aucune lecture du texte OCR. Preuve avec un vrai `ia-service` (#24) et de vrais PDF : poste 1.
 
+## Côté comptabilité : ce que l'écran déclare, le lot rendu, la mémoire (relais de A pour D, 25/12)
+
+Trois corrections demandées après la relecture de FE-172 « assistant ». Dépôt `prospera-comptabilite-service`, branche
+`MNV-1207-factures-provenance`, PR **#89** (brouillon, NON fusionnée), posée sur #88. **Ordre de fusion** : #82 → #83 → #84 → #88 → #89.
+Vérifié avant d'écrire : `inscrire` ne gardait aucune origine de valeur ; `pieces-du-dossier` créait un lot à chaque appel ; pour une
+pièce `ECHEC`, `document-service` ne rend aucun `champsLus`, donc la mémoire des choix n'avait pas de clé.
+
+**1. L'origine des valeurs est une DÉCLARATION de l'écran** (`POST …/factures/lots/{lot}/inscrire`, champ facultatif `declaration`) :
+
+```json
+"declaration": { "propositionId": "…", "champs": { "dateEcriture": "LU_PAR_L_ASSISTANT", "montantTTC": "SAISI" } }
+```
+
+Rendue telle quelle par la lecture du lot (`pieces[].inscription.declaration`) ; absente = rien n'a été déclaré.
+Corps mal formé : `400`. Déclaration qui se contredit : la pièce est `REFUSEE`, `DECLARATION_INCOHERENTE`
+(`details.raison` : `AUCUN_CHAMP`, `CHAMP_SANS_VALEUR`, `PROPOSITION_ABSENTE`), rien n'est écrit.
+
+- **D-1207-20** — La comptabilité ne lit pas la proposition de l'assistant : elle ne peut pas dire si la valeur envoyée est celle qui a
+  été lue. Le code, l'API et l'écran parlent donc d'une déclaration, jamais d'une vérification. Elle ne change ni l'écriture, ni la
+  décision `ACCEPTEE` / `MODIFIEE`, ni la mémoire, ni la piste d'audit, ni le fait `comptabilite.facture.inscrite`.
+- **D-1207-21** — Liste fermée : `dateEcriture`, `numeroFacture`, `montantHT`, `montantTVA`, `montantTTC`. Le tiers, le compte et le journal
+  n'en sont pas : l'assistant lit un nom, la personne choisit la fiche.
+- **D-1207-22** — La déclaration vit avec l'inscription de la pièce dans son lot, et part avec elle si le brouillard est abandonné.
+  L'écriture lue seule ne la porte pas : l'écran passe par le lot.
+
+**2. `POST …/factures/lots/pieces-du-dossier` rend le lot encore ouvert** au lieu d'en créer un à chaque appel, même pour deux
+demandes simultanées (index unique partiel `un_lot_ouvert_par_demande`).
+
+- **D-1207-23** — Ouvert = aucune pièce inscrite. Un lot n'a pas d'état « fermé » ni « annulé ». Le même lot = le même ensemble de
+  pièces, le même sens, le même avoir, la même devise, dans l'exercice. Un lot déposé avec ces seuls fichiers répond aussi, sauf si un
+  dépôt a échoué. L'abandon du brouillard rouvre le lot.
+
+**3. La mémoire des choix d'une pièce illisible, à l'achat.** Les règles d'affectation répondaient déjà dès que le tiers est choisi
+(prouvé par un essai). La mémoire prend maintenant la clé du tiers retenu, pour suggérer et pour apprendre.
+
+- **D-1207-24** — Rien de lu : le NIF de la fiche, puis son nom, sous les mêmes types de clé que la lecture, avant le libellé corrigé.
+  L'inscription apprend sous la première clé ; la suggestion les essaie toutes, le dossier avant le cabinet. Jamais à la vente (D-1098-1).
+- **Limites connues** : le choix ne passe pas d'une pièce à l'autre si la facture porte un NIF que la fiche du tiers n'a pas, ni
+  d'une pièce illisible apprise par NIF vers une facture où seul le nom est lu. Compléter la fiche du tiers suffit dans le premier cas.
+
+**Preuves au 25/12** : avec l'outil léger (sans vérification des types), 71 essais verts sur les quatre fichiers touchés et des cassures
+volontaires toutes vues ; cliché OpenAPI régénéré. En file (lot `1798160765-1097106-D`) : types, eslint, suite complète, build. **Non
+joué** : `test/socle/factures` et `test/socle/memoire` sur un vrai MongoDB (Docker arrêté), dont dix demandes simultanées
+contre l'index unique. Contrat exact pour l'écran : le corps ci-dessus et l'OpenAPI du service (`DeclarationDesChampsDto`).
+
 ## Livraison (poste 2)
 
 **PR de code** : `prospera-ocr-service` **#58** (`MNV-1207`, tête `b7384f1`, base `dev`, **NON fusionnée**). Aucun Docker, aucun vrai `ia-service` (client HTTP simulé).
