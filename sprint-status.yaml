@@ -579,12 +579,14 @@ reserved_ranges:
       Aujourd’hui, une lettre envoyée puis signée après une mise à jour du service peut s’imprimer autrement. À livrer avant la
       première donnée réelle.
   - range: "STORY-1394"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 (demandes de STORY-1392) — T2 : carte brune et recours par compagnie ; provision à zéro à la clôture, rétablie à la réouverture ; prospera-assurance-service"
     source_doc: "prospera-stories/stories/STORY-1394.md"
     reserved_on: "2026-12-25"
     note: >-
-      En cours (poste 2). Base assurance `MNV-1367` (PR #33). Sans Docker, sans paiement, PR de code non fusionnée.
+      CODE (poste 2, 25/12) : assurance PR #34 (`MNV-1394`, tête `2fe63f1`, base `MNV-1367`), non fusionnée. Reste au poste 1 :
+      plateforme #84 puis #88, pile assurance jusqu’à #33 puis #34, sujets Kafka et schémas, docker compose up, suites Kafka et
+      de câblage, e2e. Demandes : motif REOUVERTURE au contrat (plateforme, sinistres), manifeste assurance (dossier.rouvert).
   - range: "STORY-1393"
     status: "proposed"
     owner: "Service fiscal (groupe C ; qui écrit, A ou C, reste à dire par C) — format de dépôt annuel TG × DSF 1.5 : accepter syscohada-revise 2.4 à 2.7 ; prospera-fiscal-service, essai croisé avec platform-catalog-service"
