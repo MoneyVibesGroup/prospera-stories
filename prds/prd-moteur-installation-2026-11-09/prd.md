@@ -638,6 +638,11 @@ dans SM-3 (décision du PO, 2026-11-10). Tout changement de **code ou de schéma
 - Un chemin 2 à 6 qui trouve un module jamais installé ne crée **aucun** droit : le module est noté
   « acquis, à installer » dans la console, et son état publié reste `NON_INSTALLE`. Test : solder
   l'échéance d'un contrat dont un module n'est pas installé ; aucun droit n'apparaît.
+- **Amendement (2026-12-25, STORY-1382, chemin 6).** Dans l'**essai d'une instance chez le client**, un module neuf de la
+  licence **s'installe de lui-même** : personne n'y a de compte de Money Vibes pour cliquer. C'est une installation (chemin 1),
+  avec son plan, ses étapes et ses refus ; seule son origine change. Dans le **réel**, il reste « acquis, à installer » jusqu'à
+  l'ordre de mise en service signé (STORY-1383). Une instance hébergée ne change pas. Test : déposer une licence avec un module
+  de plus ; il s'ouvre dans l'essai, et le réel ne bouge pas.
 - Les chemins 2 et 3 sont des consommateurs d'événements : un refus n'y a personne à qui répondre. Il
   devient un **écart nommé**, journalisé, visible dans la supervision et au bilan du client.
 - Le point de décision est le même sur la plateforme et sur site (détail : addendum §A-6).
@@ -1096,6 +1101,11 @@ ses interrupteurs de changement quand elle est prête (FR-17).
   précédente.
 - Un module absent de la licence ne s'installe pas : `MODULE_HORS_LICENCE` (422). Un module que la licence
   ajoute est « acquis, à installer » : il ne s'ouvre que par une installation (FR-4).
+- **Amendement (2026-12-25, STORY-1382).** Chez le client, cette installation part d'elle-même dans l'essai (FR-4, chemin 6).
+- **Amendement (2026-12-25, STORY-1382).** Un module **retiré par avenant**, perpétuel compris, reste dans la licence avec une
+  **date signée** : utilisable jusque-là (30 jours, sauf autre date à l'avenant), puis lecture et export, comme une fin
+  d'abonnement. Rejouer la licence ou la recevoir en retard ne déplace pas la date. Test : la même licence déposée deux fois, à
+  dix jours d'écart, donne la même date. Un impayé, lui, suit toujours l'échéance de l'abonnement.
 - Une sanction (`SUSPENDU`) ou un ajout de module arrive par une **nouvelle licence**, au contact suivant.
 - La licence est **dérivée automatiquement du contrat** : le contrat fait foi sur la plateforme, la
   licence sur site, et une modification du contrat produit la nouvelle licence sans geste manuel.
