@@ -27,6 +27,7 @@ Status: in-progress — approuvée par C (bilan) et B (BFF) le 25/12/2026. Au 25
 | --- | --- | --- |
 | 403 `DROIT_INSUFFISANT` | sans le droit | `refus.interdit` (AP-50) |
 | 404 `VERSION_INTROUVABLE` | version inconnue | « Cette version n'existe pas. » |
+| tout autre 404, avec ou sans `code` | relecture non trouvée, ou service sans la route | « Cette relecture n'a pas été retrouvée. La page a été relue. » |
 | 422 `EXIGENCES_VALEUR_HORS_LIMITES` (`details.chemin`) | `banque` inconnue ou générique ; `saisieLe` absent ou illisible, **jamais** pris pour « sans contrôle » | `refus.inconnu` (l'écran ne peut pas les produire) |
 | | `motif` hors de 3 à 500 caractères | « Dites pourquoi vous annulez cette relecture, en 3 à 500 caractères. » |
 | 409 `EXIGENCES_RELECTURE_ABSENTE` (neuf) | plus de relecture en cours | « Cette relecture n'est plus en cours : la banque est à relire. » |
@@ -57,6 +58,8 @@ Status: in-progress — approuvée par C (bilan) et B (BFF) le 25/12/2026. Au 25
   - Ni l'un ni l'autre : cas du 409.
   - Page impossible à relire : la fenêtre reste, même phrase, rien ne repart.
   - L'autre bouton dit alors « Fermer » : « Garder la relecture » promettrait ce qu'on ne sait plus. Fermer relit la page ; si elle ne se relit pas, aucun geste ne part avant « Relire la page ».
+- **404** (arbitré par Fable le 25/12/2026) **:** avec ou sans `code`, la fenêtre se ferme, la page se relit seule et la ligne dit « Cette relecture n'a pas été retrouvée. La page a été relue. » Pas de « Réessayer ». `VERSION_INTROUVABLE` se ferme de même et garde sa phrase. Page impossible à relire après un 404 autre que `VERSION_INTROUVABLE` : ne jamais la dire relue, c'est le cas du 503.
+- **Annulée puis notée de nouveau :** deux lignes, l'annulée avec sa pastille, la nouvelle avec son bouton.
 - **Service pas à jour** (`relecturesAnnulees` absent) **:** ni bouton, ni phrase ; la piste reste celle d'AP-50.
 - **À 1280 :** fenêtre centrée, deux boutons côte à côte. **À 360 :** boutons l'un sous l'autre, fenêtre qui défile, motif et origine longs coupés, aucun défilement de côté.
 - **Pièges dans #42 :** la clé d'une ligne (`version-relecture-nom`) serait en double : prendre `saisieLe` ; `Relecture` perd le code de la banque : le garder ; ajouter `annuleePar` aux auteurs de `useNoms`.
@@ -90,7 +93,7 @@ Après #250 → #61 → #42 : bilan, puis BFF, puis écran. Bilan #252 (garantie
 ## Précisions de B (BFF approuvé le 25/12)
 - **Où :** route dans `AdminExigencesBancairesController`, méthode dans `ExigencesBancairesProxyService`, appel dans `BilanServiceClient`, jamais dans les trois classes de base. `relayer` de `ConsoleReferentielProxy` passe en `protected`.
 - **403 :** la garde du BFF refuse la première, SANS `code` : l'écran se fie au statut 403.
-- **404 :** « Cette version n'existe pas. » seulement si `code` = `VERSION_INTROUVABLE` ; sinon phrase générale (bilan pas encore à jour).
+- **404 :** « Cette version n'existe pas. » seulement si `code` = `VERSION_INTROUVABLE` ; sinon la phrase du 404 de la partie Console (remplace la phrase générale, 25/12).
 - **503 :** corriger le commentaire faux de `relais-console.ts` (« rien n'a été écrit »). L'écran relit la page avant de proposer de recommencer.
 - **Auteur :** `annuleePar` vient du jeton ; `annuleePar` ou `annuleeLe` dans le corps n'est jamais pris en compte (test bilan).
 - **Tests BFF en plus :** même URL sur `modele-lettre-mission` et `social-tg` = 404 sans appel ; `saisieLe` absent ou vide relayé tel quel (422 du bilan) ; délai dépassé = 503 et un seul appel ; route dans l'OpenAPI ; 201.
