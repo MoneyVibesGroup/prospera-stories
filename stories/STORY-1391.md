@@ -58,7 +58,9 @@ Sans la seconde, un cabinet installé en 2027 ne pourrait clore aucun exercice 2
 - **Le cas dur** : un exercice commencé sur 2.8 entre-temps. On ne le rejuge jamais sur 2.7 tout seul. Aujourd'hui `bilan` répondrait 500 `REFERENTIEL_UNAVAILABLE` et `balance` `REFERENTIEL_NON_PACKAGE` : à remplacer par un 409 à part. Texte : voir « Arbitrages du 2026-12-25 », (b).
 - Après une vraie **restauration** de la base, le droit et les exercices reviennent ensemble : rien à faire.
 
-### Arbitrages du 2026-12-25 (Fable, par délégation)
+### Arbitrages du 2026-12-25
+
+Arbitré par Fable le 2026-12-25, par délégation de l'utilisateur. Les textes de l'administrateur sont ceux de l'arbitrage de 1399, qui remplacent les premiers.
 
 **(a) Avant toute annonce de l'agent, l'installation prend la plus haute version active.** « Active » exclut une version dépréciée ou retirée. Un exercice commencé garde la sienne.
 
@@ -67,12 +69,12 @@ Sans la seconde, un cabinet installé en 2027 ne pourrait clore aucun exercice 2
 - **Données** : l'exercice reste, avec sa version. Rien n'est effacé, rien n'est recalculé sur une version plus ancienne. Ni saisie, ni calcul, ni dépôt.
 - **Déjà produit** (liasse figée, fichiers, PDF) : lisible seulement si le service le rend sans relire le plan manquant (C le vérifie, service par service). Dans le doute, fermé.
 - **Écran du cabinet (AC-13)** : « Cet exercice a été commencé avec un plan comptable plus récent que celui installé ici. Il est fermé pour le moment : vos données sont gardées, rien n'est recalculé. Il se rouvrira quand Prospera sera remis à jour. » et, sur la même page, « Vos autres exercices ne sont pas touchés. »
-- **Avant le retour, à l'administrateur** : « Cette version de Prospera ne sait pas lire le plan comptable 2027.1. Les exercices commencés avec lui seront fermés jusqu'à la prochaine mise à jour : ni saisie, ni calcul, ni dépôt. Les données sont gardées. Prévenez le cabinet avant de continuer, surtout si un dépôt est proche. » Boutons : « Revenir à la version d'avant » / « Rester sur cette version ».
-- **Après** : « Retour fait. Exercices fermés jusqu'à la mise à jour : ceux du plan comptable 2027.1. »
+- **Avant le retour, à l'administrateur** : « Cette version de Prospera ne sait pas lire le plan comptable 2027.1. Les exercices commencés avec lui, s'il y en a, seront fermés jusqu'à la prochaine mise à jour : ni saisie, ni calcul, ni dépôt. Les données sont gardées. Prévenez les personnes qui s'en servent avant de continuer, surtout si un dépôt est proche. » Boutons : « Revenir à la version d'avant » / « Rester sur cette version ».
+- **Après** : « Retour fait. Fermés jusqu'à la mise à jour : les exercices commencés avec le plan comptable 2027.1, s'il y en a. » Les autres cas (on ne sait pas, rien ne se ferme) : STORY-1399.
 - ⛔ L'agent nomme la version. Il ne voit pas les exercices : il n'en donne jamais le nombre.
 - **Retour automatique** (mise à jour ratée) : pas de confirmation. L'avis va au journal de l'installation et à l'administrateur.
 
-**(c) Un retour ne ramène ni un code sorti de la licence, ni une version dépréciée.** Si l'ancien programme ne connaît que la version dépréciée, c'est le cas (b), et le même avertissement. Texte : « Cette version de Prospera ne connaît que des règles fiscales retirées depuis. Les déclarations de cette année seront fermées jusqu'à la prochaine mise à jour. »
+**(c) Un retour ne ramène ni un code sorti de la licence, ni une version dépréciée.** Si l'ancien programme ne connaît que la version dépréciée, c'est le cas (b), et le même avertissement. Texte : « Cette version de Prospera ne connaît que des règles fiscales retirées depuis. Les déclarations de cette année, s'il y en a, seront fermées jusqu'à la prochaine mise à jour. »
 
 **Où cela se passe.** L'agent compare ce que les deux manifestes signés disent servir. Avant : l'attente `RETOUR_PROPOSE` de `GET /promotion` nomme les versions. Après : le journal de l'installation, et `fermetures` de `GET /promotion`, par espace, jusqu'à la version qui les sert. Un code dont l'ancien manifeste ne dit rien est donné à part : on ne sait pas s'il se ferme.
 
