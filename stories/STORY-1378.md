@@ -24,7 +24,7 @@ Aucun de ces faits ne s'oppose aux choix de C (§3 de sa demande) : ils sont tou
 
 ## Règles
 - **R1.** Un nom proposé vient d'une liste officielle, avec sa source et sa date. Rien d'inventé, rien de complété de mémoire.
-- **R2.** Une liste est complète ou absente. Si le nombre chargé diffère du nombre écrit dans la source, la liste n'est pas livrée, et l'écran dit qu'elle manque.
+- **R2.** Une liste est complète, partielle **et dite**, ou absente. « Partielle » se déclare dans le fichier, avec la liste ; elle ne se déduit jamais du nombre. Si le nombre chargé diffère du nombre écrit dans la source, la liste n'est pas servie, et l'écran dit qu'elle manque.
 - **R3.** Pays inconnu : aucune liste avant le choix. Jamais le Togo par défaut.
 - **R4.** Changer de pays change ce qui est proposé, jamais ce qui est choisi.
 - **R5.** Un prêteur choisi garde son nom, son type et son pays, même si l'annuaire change ensuite.
@@ -90,13 +90,15 @@ Aucun de ces faits ne s'oppose aux choix de C (§3 de sa demande) : ils sont tou
 ## L'annuaire
 ```json
 { "version": "2026-12",
-  "listes": [{ "pays": "TG", "groupe": "BANQUES", "source": "…", "url": "…", "dateListe": "…", "dateConsultation": "…", "nombreAnnonce": 17, "numerotation": null, "doublons": [] }],
+  "listes": [{ "pays": "TG", "groupe": "BANQUES", "source": "…", "url": "…", "etat": "COMPLETE", "dateListe": "…", "dateConsultation": "…", "nombreAnnonce": 17, "numerotation": null, "doublons": [] }],
   "institutions": [{ "id": "tg-…", "pays": "TG", "type": "BANQUE", "nom": "…", "sigle": null, "numeroAgrement": null, "reseau": null, "codeExigences": null, "ajout": null, "retrait": null, "exclusion": null }] }
 ```
-- `id` ne change jamais et ne resert jamais. Une institution livrée n'est jamais supprimée : elle reçoit `retrait`.
+- `id` est écrit dans le fichier, gardé d'une publication à l'autre même si le nom change, et ne resert jamais. Ni le numéro d'agrément (absent au Niger, partagé à Nyèsigiso) ni le sigle (CPEC-CMS : huit caisses) n'identifient personne. Une institution livrée n'est jamais supprimée : elle reçoit `retrait`.
 - Deux cas de `retrait`. `RETIRE` : une décision publiée, `le` est sa date, `source` la nomme. `ABSENTE_DE_LA_LISTE` : aucune décision trouvée, `le` est la date de la nouvelle liste, `source` son éditeur.
-- `source` d'une liste = son éditeur, avec l'article (« la BCEAO ») : l'écran écrit « Liste de la BCEAO du … ».
-- Livré **vide** d'abord : tout pays et tout groupe rendus `ABSENTE`, jamais `COMPLETE` avec `nombre: 0`.
+- `source` d'une liste = son éditeur, avec l'article (« la BCEAO ») : l'écran écrit « Liste de la BCEAO du … », et contracte « de le » en « du » (« Liste du ministère… »).
+- Chaque liste du fichier déclare son `etat` : `COMPLETE` ou `PARTIELLE`. `ABSENTE` est rendu pour un pays et un groupe sans liste, jamais `COMPLETE` avec `nombre: 0`. L'état est une énumération : l'écran traite une valeur inconnue comme `ABSENTE`.
+- `PARTIELLE` et `ancienne` sont indépendants : au Niger, les deux sont vrais.
+- Livré rempli le 25/12, sources vérifiées, par `scripts/preteurs/annuaire.mjs` (dans bilan-service) à partir du relevé ; les PDF restent hors du dépôt, chaque source garde son adresse, sa date, sa date de consultation et son empreinte.
 - `ancienne` : la liste a plus de 13 mois le jour de la lecture (13 mois juste : non ; le lendemain : oui). Avertissement au journal du service au démarrage (pays, groupe, date).
 - `nombreAnnonce: null` (la source n'écrit aucun total) : `numerotation` porte alors le dernier numéro de chaque série de la source (`[72, 43, 8, …]`), et le nombre chargé doit être leur somme.
 - `doublons` nomme ce que la source répète : `{ "nom", "rangs": [83, 100] }`. Chargés + répétitions = nombre annoncé.
@@ -106,25 +108,26 @@ Aucun de ces faits ne s'oppose aux choix de C (§3 de sa demande) : ils sont tou
 - Reliées dès la livraison : BOA Togo, Orabank Togo, Ecobank Togo, à leur nom officiel.
 
 ## Listes trouvées, pays par pays
-Relevé du 25/12/2026. Détail, adresses et doutes : `_passation-groupe-A/preteurs/LISEZ-MOI.md` ; données : `preteurs/annuaire.json`. **L'annuaire du service reste vide tant que les sources ne sont pas vérifiées** : la dernière colonne dit ce qui sera livré ensuite.
+Relevé du 25/12/2026. Détail, adresses et doutes : `_passation-groupe-A/preteurs/LISEZ-MOI.md` ; données : `preteurs/annuaire.json`. Sources vérifiées le 25/12 (certificats, empreintes, seconde lecture du Burkina) : l'annuaire est livré rempli.
 
 Banques et établissements financiers : listes de la BCEAO et de la Commission bancaire au 29/06/2026, une par pays, toutes complètes.
 
-| Pays | Banques + établ. financiers | Microfinances trouvées / annoncées | Date de la liste | Microfinance, à livrer |
+| Pays | Banques + établ. financiers | Microfinances trouvées / annoncées | Date de la liste | État de la microfinance |
 | --- | --- | --- | --- | --- |
-| Bénin | 14 + 1 | 103 / 103 | 31/12/2025 | oui |
-| Burkina Faso | 17 + 3 | 120 / 120 | 31/03/2026 | oui |
-| Côte d'Ivoire | 29 + 3 | 46 / 46 | 30/06/2026 | oui |
-| Guinée-Bissau | 6 + 0 | 0 / aucune liste (2 selon la BCEAO) | — | **non, `ABSENTE`** |
-| Mali | 14 + 3 | 245 / 246, « ASSOCIATION SABUYUMA » y est deux fois (n° 83 et 100) | 31/12/2024 | oui, ancienne |
-| Niger | 14 + 1 | 4 grands seulement (37 selon la BCEAO) | 31/12/2024 | **non, `ABSENTE`** |
-| Sénégal | 29 + 2 (3 annoncés) | 298 / 298, plus 2 arrêtés hors registre | sans date | oui, sans date |
-| Togo | 14 + 3 | 157 / aucun total, numérotation sans trou | 09/01/2025 | oui, ancienne |
+| Bénin | 14 + 1 | 103 / 103 | 31/12/2025 | complète |
+| Burkina Faso | 17 + 3 | 120 / 120 | 31/03/2026 | complète |
+| Côte d'Ivoire | 29 + 3 | 46 / 46 | 30/06/2026 | complète |
+| Guinée-Bissau | 6 + 0 | 0 / aucune liste (2 selon la BCEAO) | — | **absente** |
+| Mali | 14 + 3 | 245 / 246, « ASSOCIATION SABUYUMA » y est deux fois (n° 83 et 100) | 31/12/2024 | complète, ancienne |
+| Niger | 14 + 1 | 4 grandes seulement (37 selon la BCEAO) | 31/12/2024 | **partielle, et ancienne** (choix de C) |
+| Sénégal | 29 + 3, dont LOCAFRIQUE retirée | 298 / 298, plus 2 arrêtés hors registre | sans date | complète, sans date |
+| Togo | 14 + 3 | 157 / aucun total, numérotation sans trou | 09/01/2025 | complète, ancienne |
 
-**Pays sans liste officielle complète de microfinances : Niger et Guinée-Bissau.** L'écran le dit et laisse écrire le nom.
+**Guinée-Bissau : aucune liste officielle de microfinances. Niger : une liste partielle.** L'écran le dit et laisse écrire le nom.
 - **LOCAFRIQUE** (Sénégal, K 0029 W) : retrait confirmé au 01/07/2026 par la 154e session de la Commission bancaire. Premier `retrait` du fichier ; il compte dans les 3 annoncés.
 - **Homonymes** (Mali) : « UNION NYESIGISO » et « Caisse Nyèsigiso de Segou » portent le même numéro 4/I.04.0563 dans la source. Le numéro d'agrément n'identifie donc rien : seul `id` compte (D12).
-- **Fonds de garantie et de refinancement** (Fable, 25/12), à vérifier à une source officielle avant de les exclure : AFGC (BJ), SOFIGIB (BF), SGPME (CI), FGHM et FGSP (ML), African Guarantee Fund et CRRH-UEMOA (TG).
+- **Huit organismes exclus** (garantie ou refinancement, sources vérifiées, raison gardée dans le fichier) : SOFIGIB (BF), SGPME (CI), FGHM et FGSP (ML), SAHFI (NE), LA FINAO (SN), African Guarantee Fund et CRRH-UEMOA (TG). AFGC (BJ), Fidelis, Alios et African Lease prêtent ou font du crédit-bail : proposés.
+- **Noms longs** : quinze noms officiels dépassent 100 caractères (169 au plus). La borne du nom d'un prêteur passe donc de 100 à 200.
 
 ## Ce que lit le cabinet (étape Banques)
 Le titre de l'étape devient « Banques et microfinances ».
@@ -139,6 +142,9 @@ Le titre de l'étape devient « Banques et microfinances ».
 | Groupes | « Banques et établissements financiers (17) », « Microfinance (42) » ; mention « établissement financier » près du nom concerné |
 | Source, sous chaque groupe | « Liste de la BCEAO du 31/12/2025. », ou l'éditeur réel de la liste. Jamais « agréé » sans cette date (P2, P3) |
 | Liste de plus de 13 mois (`ancienne`) | sous la source : « Cette liste a plus d'un an : vérifiez l'agrément auprès du prêteur. » |
+| Liste partielle (`PARTIELLE`) | sous la source : « Cette liste ne contient que les 4 plus grandes microfinances du Niger, au 31 décembre 2024. Si la vôtre n'y est pas, écrivez son nom. » Nombre et date viennent des données ; le nombre ne suit pas la recherche. La phrase d'une liste ancienne s'ajoute si elle vaut aussi |
+| Nom et sigle | le nom entier, toujours (la ville est dans le nom), jamais le sigle seul |
+| Numéro d'agrément | affiché seulement s'il existe : ni « null », ni tiret |
 | Liste sans date (`dateListe` nulle) | à la place de la source (texte de C) : « Registre officiel du Sénégal, consulté le 25/12/2026. Il ne porte pas de date et peut être incomplet : vérifiez l'agrément auprès du prêteur. » |
 | Réseau | après le nom, quand il existe, sur la ligne et sous le prêteur choisi |
 | Longue liste | huit noms par groupe, puis « Afficher les 28 autres » ; une recherche filtre toute la liste ; le nombre de résultats se lit : « 3 résultats. » |
@@ -172,12 +178,12 @@ Accord avec le pays, à écrire une seule fois : au et du Bénin, Burkina Faso, 
 - **Noms du code** (`banque…`, `BANQUES_MAX`, routes) : inchangés.
 
 ## Maquette
-Une seule, au cabinet, étape 2 de l'onglet Financement (moments 61 à 86 du banc d'essai, contrôle `window.__fin1378.verifier()`), dans `prototypes/prospera-prototype.html`, 1280 et 360. États : pays du dossier ; pays changé ; pays inconnu ; pays sans liste officielle ; recherche sans résultat ; saisie à la main ; microfinance sans exigences ; prêteur d'un autre pays gardé ; agrément retiré ; plus sur la liste ; liste de plus de 13 mois ; liste sans date ; nom écrit d'un fonds de garantie, d'une institution retirée ; trois prêteurs choisis ; panne de lecture ; pays non enregistré ; demande d'avant, sans pays ; demande prête en lecture seule, pays figé ; longue liste (36 microfinances). Noms : institutions officielles seulement ; d'ici là, les trois banques du Togo et des noms visiblement fictifs.
+Une seule, au cabinet, étape 2 de l'onglet Financement (moments 61 à 87 du banc d'essai, contrôle `window.__fin1378.verifier()`), dans `prototypes/prospera-prototype.html`, 1280 et 360. États : pays du dossier ; pays changé ; pays inconnu ; pays sans liste officielle ; recherche sans résultat ; saisie à la main ; microfinance sans exigences ; prêteur d'un autre pays gardé ; agrément retiré ; plus sur la liste ; liste de plus de 13 mois ; liste sans date ; liste partielle et ancienne ; nom écrit d'un fonds de garantie, d'une institution retirée ; trois prêteurs choisis ; panne de lecture ; pays non enregistré ; demande d'avant, sans pays ; demande prête en lecture seule, pays figé ; longue liste (36 microfinances). Noms : institutions officielles seulement ; d'ici là, les trois banques du Togo et des noms visiblement fictifs.
 
 ## Critères d'acceptation
 1. Togo : seulement des institutions du Togo ; Bénin : seulement celles du Bénin.
 2. Pays inconnu ou hors UEMOA : aucune liste avant le choix. Le choix se garde après rechargement.
-3. Liste absente : la phrase et la saisie, jamais une liste partielle.
+3. Liste absente : la phrase et la saisie. Liste partielle : ses noms, la phrase qui le dit et la saisie ; jamais une liste partielle sans le dire.
 4. Microfinance sans exigences : liste et repères communs, phrase affichée. Avec exigences reliées : les siennes.
 5. Changer de pays : les prêteurs choisis gardent id, relation, note, pays et exigences.
 6. Demande d'avant la story : lue sans écriture ni migration, mêmes banques, mêmes pièces, aucun document périmé.
