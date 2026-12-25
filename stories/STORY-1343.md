@@ -29,7 +29,12 @@ Quand un service ne répondait pas pendant quelques secondes, l'installation d'u
 | AC-10 | Le cabinet ne lit aucun texte technique ; l'opérateur lit la raison, le statut et le détail | tests |
 | AC-11 | Une vérification qu'une panne empêche de mesurer rend 503, jamais ROUGE ni 500, dans balance, conseil, declarations, comptabilité, bilan et consolidation | tests, mutations |
 | AC-12 | Un plan qui a attendu ne reprend ni un module qu'un autre plan a ouvert, ni un module désinstallé depuis sa demande | tests, mutations, MongoDB réel |
-| AC-13 | Redis n'est jamais appelé dans une transaction : muet, il ne retient ni une ouverture ni une réponse à la console ; les tâches non posées le sont au démarrage suivant | tests, mutations |
+| AC-13 | Redis n'est jamais appelé dans une transaction : muet, il ne retient ni une ouverture ni une réponse à la console, ni l'ouverture d'un essai ; les tâches non posées le sont au démarrage suivant | tests, mutations |
+| AC-14 | Suspendre un droit, puis lever la sanction, ne perd ni sa configuration ni ses référentiels | tests, mutations |
+| AC-15 | Une installation sans objet (module désinstallé depuis, ou installé par un autre plan) sort seule de « à suivre » et reste dans l'historique avec sa raison ; elle ne cache aucune autre ligne | tests, mutations, MongoDB réel |
+| AC-16 | Un module tenu par une autre installation : la ligne attend, sans « Réessayer » ; l'autre échoue, « Réessayer » reprend le module et l'ouvre | tests, mutations, MongoDB réel |
+| AC-17 | « Classer » : administrateur de la plateforme seul, motif obligatoire, tracé (qui, quand, motif), sans effet sur le module ni le droit ; 409 si le plan tient un module `EN_INSTALLATION` ; un plan classé n'empêche plus un `DELETE` | tests, e2e, mutations, MongoDB réel |
+| AC-18 | Un plan arrêté faute d'heure de référence paraît dans « à suivre », et en sort quand il repart | tests, mutations |
 
 ## Décisions
 
@@ -65,6 +70,21 @@ Après la relecture de C (25/12) :
 
 - **D-1343-16** (bilan #253, balance #229) : une seule sonde Kafka par service. `HealthModule` l'exporte, le module C13 l'importe. `/health`, la santé C13 et `consommateurs-actifs` partagent ainsi son client et sa vérification.
 
+Seconde relecture de B (25/12), dans #163 :
+
+- **D-1343-17** : la sanction et sa levée gardent la configuration et les référentiels que la demande ne porte pas, module installé compris. `config: {}` explicite vide la configuration. `ACTIVE` sur un droit `ACTIVE` reste un état absolu.
+- **D-1343-18** : ouvrir, prolonger ou signer un essai n'attend pas Redis. L'effacement l'attend cinq secondes au plus ; le journal dit `TACHES_RETIREES` ou `TACHES_NON_RETIREES`.
+
+Sortir de « à suivre » : textes et règles arbitrés par Fable (point 4 du PO, 25/12), conditions de B. Choix faits en écrivant :
+
+- **D-1343-19** : la sortie automatique se **calcule à la lecture**, sur l'axe 2 et le plan qui tient le module ; rien n'est écrit sur le plan arrêté. L'axe 2 garde la date de la dernière désinstallation, même quand le module se réinstalle : une demande plus ancienne reste sans objet.
+- **D-1343-20** : « redevient à réessayer si l'autre échoue » demandait un changement du moteur. Jusque-là, « Réessayer » s'arrêtait de nouveau sur `MODULE_TENU_PAR_UN_AUTRE_PLAN`. Il **reprend** maintenant le module, si l'autre plan est arrêté sur ce module et seulement après le geste d'un humain : jamais par un essai automatique, jamais à une installation qui avance. L'autre plan, relancé ensuite, trouve le module tenu.
+- **D-1343-21** : si le module sans objet en portait un autre dans le même plan, cet autre ne s'ouvrira plus par ce plan. Il paraît alors à sa place (`DEPENDANCE_SANS_OBJET`), au lieu de disparaître sans être installé. Une nouvelle demande l'installe, et la ligne sort.
+- **D-1343-22** : « Classer » demande le rôle `PLATFORM_ADMIN`, et non `entitlement:grant`, que porte aussi la Direction générale. Aucune permission existante ne désigne l'administrateur seul.
+- **D-1343-23** : un plan qui avance encore seul ne se classe pas (409 `INSTALLATION_EN_COURS`). Classé deux fois, il garde le premier motif. Sans heure de référence, 503 : le classement ne se date pas sur l'horloge du serveur.
+- **D-1343-24** : la même demande, faite après un classement et sans clef fournie, crée un plan neuf. Sinon elle rendrait le plan classé, qui ne repart plus. Avec une clef fournie, le plan classé est rendu.
+- **D-1343-25** : un plan classé quitte aussi le suivi du cabinet.
+
 ## Constat par module
 
 | Module | Une panne rendait | Corrigé | Clef `planId:numero` |
@@ -87,14 +107,17 @@ Après la relecture de C (25/12) :
 | Route | Qui | Rend |
 |---|---|---|
 | `POST /api/v1/installations/{planId}/reprendre` | console `entitlement:grant`, ou membre `instance:mise-a-jour:planifier` de l'organisation du plan | 202, le plan |
-| `GET /api/v1/installations/a-suivre` | `org:read` | les étapes arrêtées : incidents, puis arrêts de fond, puis essais programmés |
+| `GET /api/v1/installations/a-suivre` | `org:read` | les étapes arrêtées : incidents, arrêts de fond, plans sans heure de référence, puis essais programmés ; par ligne `attend` (`AUTRE_INSTALLATION` et `autrePlanId`, ou `HEURE_DE_REFERENCE`), `peutReessayer`, `peutClasser` |
+| `POST /api/v1/installations/{planId}/classer`, corps `{ motif }` (1 à 500 caractères) | rôle `PLATFORM_ADMIN` | 200, le plan et `classement: { le, auteurId, motif }` |
+| `GET /api/v1/installations/{planId}` et `?organisationId=` | `org:read` | en plus : `classement`, `sansObjet: [{ module, raison, le, planId }]`, `attendLHeure` |
 | `GET /api/v1/installations/suivi/{organisationId}` | console `org:read`, ou membre `instance:bilan:consulter` de l'organisation | par module : `voyant`, `etat`, essai et heure du prochain, `action` du module, `peutReessayer` |
 
 `etat` : `EN_COURS`, `NOUVEL_ESSAI`, `ATTEND_UN_MODULE`, `ACTION_REQUISE`, `INCIDENT_PROSPERA`, `ATTEND_PROSPERA`, `TERMINE`.
 
-**Refus :** `DROIT_REPRISE_REQUIS`, `DROIT_BILAN_REQUIS`, `ORGANISATION_HORS_JETON` (403) ; `PLAN_INCONNU` (404) ; `PLAN_TERMINE`, `ESSAI_CLOS`, `REPRISE_PAR_LA_PLATEFORME`, `INSTALLATION_EN_COURS` (409).
+**Refus :** `DROIT_REPRISE_REQUIS`, `DROIT_BILAN_REQUIS`, `ORGANISATION_HORS_JETON` (403) ; `PLAN_INCONNU` (404) ; `PLAN_TERMINE`, `ESSAI_CLOS`, `PLAN_CLASSE`, `MODULE_EN_INSTALLATION` (`modules: [{ module, planId }]`), `REPRISE_PAR_LA_PLATEFORME`, `INSTALLATION_EN_COURS` (409) ; `HORLOGE_INDISPONIBLE` (503).
 **Console, changé** : `DELETE /catalog/entitlements/{org}/{module}` rend 409 `INSTALLATION_EN_COURS` (`modules: [{ module, planId }]`) quand un plan ouvrira le module ; `PUT … SUSPENDED` y est accepté, même sur un droit `REVOKED`.
-**Raisons neuves d'une étape arrêtée :** `MODULE_TENU_PAR_UN_AUTRE_PLAN`, `MODULE_DESINSTALLE_DEPUIS`, `MODULE_DEPENDANCE_MANQUANTE`.
+**Raisons neuves d'une étape arrêtée :** `MODULE_TENU_PAR_UN_AUTRE_PLAN`, `MODULE_DESINSTALLE_DEPUIS`, `MODULE_DEPENDANCE_MANQUANTE`, `DEPENDANCE_SANS_OBJET`.
+**Raisons de `sansObjet` :** `MODULE_DESINSTALLE_DEPUIS`, `MODULE_INSTALLE_PAR_UN_AUTRE_PLAN`.
 **Codes neufs des modules (503) :** `DEPENDANCE_INDISPONIBLE`, `BILAN_INDISPONIBLE` ; `REFERENTIEL_UNAVAILABLE_TRANSIENT` existait.
 **Réglage :** `INSTALLATION_BALAYAGE_MS` (5 000 par défaut). Aucune migration : champs facultatifs.
 
@@ -102,20 +125,21 @@ Après la relecture de C (25/12) :
 
 | PR (en brouillon) | Tête | Relue par |
 |---|---|---|
-| catalogue #163, base `dev` | `19206f7` | B |
+| catalogue #163, base `dev` | `62deeeb` | B |
+| catalogue #165, base `MNV-1343-reprise-installation` (#163) | `1554746` | B |
 | balance #228, base `dev` | `2b45b5d` | B |
 | fiscal #119, base `dev` | `5e54af3` | B |
 | comptabilité #90, base `dev` | `b2dcd65` | B |
 | bilan #253, base `c-debit-et-kafka` (#241) | `8d856b2` | C |
 | balance #229, base `MNV-1343-panne-en-503` (#228) | `b6164fe` | C |
 
-**Ordre de fusion :** catalogue #160, puis catalogue #163 ; bilan #241, puis bilan #253 ; balance #228, puis balance #229. Balance, fiscal et comptabilité quand elles sont prêtes, avant ou après le catalogue : sans elles, une panne d'un module s'arrête comme aujourd'hui.
+**Ordre de fusion :** catalogue #160, puis catalogue #163, puis catalogue #165 ; bilan #241, puis bilan #253 ; balance #228, puis balance #229. Balance, fiscal et comptabilité quand elles sont prêtes, avant ou après le catalogue : sans elles, une panne d'un module s'arrête comme aujourd'hui.
 
-**Joué** avec l'outil léger, sans types ni e2e : les tests purs de la story et 80 mutations, toutes tuées (catalogue 53, bilan 15, comptabilité 5, fiscal 4, balance 3). **Pas encore joué** : types, eslint, suites complètes, e2e et builds (lots déposés) ; `test/installation.integration-spec.ts` du catalogue sur un vrai MongoDB (écrit, Docker arrêté pour maintenance).
+**Joué** avec l'outil léger, sans types ni e2e : les tests purs de la story et 118 mutations, toutes tuées (catalogue 91, bilan 15, comptabilité 5, fiscal 4, balance 3). **Pas encore joué** : types, eslint, suites complètes, e2e et builds (lots déposés) ; `test/installation.integration-spec.ts` du catalogue sur un vrai MongoDB (écrit, Docker arrêté pour maintenance).
 
 ## Reste, hors de cette fiche
 
-- Un plan arrêté sur `MODULE_TENU_PAR_UN_AUTRE_PLAN` ou `MODULE_DESINSTALLE_DEPUIS` reste dans « à suivre » : aucun geste ne l'en retire.
-- Les avis et l'effacement d'un essai attendent encore Redis (hors transaction) : ouvrir ou prolonger un essai reste pendu si Redis est muet.
-- Les écrans : le cabinet (« Nouvel essai à 14 h 32 », « Réessayer »), par A ; la console et son BFF (liste « à suivre », levée d'une sanction), par D.
+- L'installation d'ouverture d'un essai, une fois classée, ne se relance plus par l'ordre d'ouverture (409 `PLAN_CLASSE` gardé sur l'essai) : elle se refait par `POST /installations`.
+- Un module en attente d'une dépendance sans objet se lit encore « attend un module » dans le suivi du cabinet, jusqu'à la nouvelle demande.
+- Les écrans : le cabinet (« Nouvel essai à 14 h 32 », « Réessayer »), par A ; la console et son BFF (liste « à suivre », « Classer », levée d'une sanction), par D.
 - Une alerte à l'opérateur (e-mail ou notification) : le catalogue n'a aucun canal. D'ici là, l'écran ne dit pas « l'équipe est prévenue ».
