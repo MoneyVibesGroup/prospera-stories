@@ -381,5 +381,7 @@ Toutes fusionnées en « Rebase and merge », `merged = true`, `head.sha` = SHA 
   réinitialisation) partent par la notification de l'essai sans passer par la liste blanche (D-1112-13) : auth n'est pas
   un module C13 qui intercepte. À trancher si la démo l'exige (une demande d'auth à `verifier`, ou la notification
   d'essai qui intercepte elle-même).
+  **Tranché le 25/12 par STORY-1354 (D-1354-5)** : la notification d'essai intercepte elle-même tout ce qui sort ; seules
+  l'invitation, la vérification d'adresse et la réinitialisation, demandées par auth, partent pour de vrai, en e-mail.
 - **La notification d'un espace d'essai déployé** : la pile la remplace par la sortie que tient la recette (D-1112-17).
 - **STORY-1116** (cinq essais) peut ouvrir chaque essai par la console et y faire entrer son administrateur par le lien.
