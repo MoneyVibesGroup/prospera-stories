@@ -1,6 +1,6 @@
 # STORY-1394 : la carte brune et les recours par compagnie au T2 ; la provision à la clôture et à la réouverture
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-25 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-25 **avant le code** ; code rendu le 2026-12-25 : assurance PR **#34** (`MNV-1394`, tête `2fe63f1`, base `MNV-1367`), non fusionnée.
 
 **Complexité :** moyenne (deux faits sans ordre entre eux, idempotence par fait).
 
@@ -45,3 +45,28 @@ Depuis 1392, `sinistres` émet `dossier.cloture` et `.rouvert` et porte `carteBr
 ## Contrat
 
 Aucune route neuve. Consommés : `sinistres.dossier.cloture@1`, `.rouvert@1` (neufs), `dossier.changed@1` (`compagnieAdverse?`, `carteBrune?`). Collection neuve `assurance_provisions_cycles` (unique `{organisationId, eventId}` ; `{organisationId, reference, versionEtat}`). T2 : `recoursEntreCompagnies` = `{etat: 'DISPONIBLE', lignes: [{compagnie, …comptes}], total, sansCompagnie, montants: NON_DISPONIBLE}` ou `NON_DISPONIBLE` ; `carteBrune` = `{etat: 'DISPONIBLE', lignes: [{pays, bureau, …comptes}], total, dossiersSansInformation, mention}` ou `NON_DISPONIBLE`.
+
+---
+
+## Livraison (poste 2)
+
+**Base :** `origin/MNV-1367` (tête `bffad3e`). Référence avant le code : 139 suites, 2 700 tests (client Kafka doublé hors dépôt).
+
+**Prouvé (sans Docker) :** `tsc` 0, lint 0, `nest build` ; unitaires 141 suites, 2 753 tests ; e2e 19 suites, 434 tests (dont `assurance-cycle`) ; 34 mutations sur 34 rouges ; `DepotProvisionsMongo.ecrireLEtape` et `DepotEtatsMongo` sur un mongod 7.0.14 local en jeu de répliques (rejeu, dernière étape par version, séquence prise sans rien écrire, carte brune relue), essai jetable hors dépôt, mongod arrêté.
+
+**Écarts**
+
+- `assurance` ne faisait **rien** à la clôture : `dossier.changed` n'alimentait que la cession et les états, et la remise à zéro de 1380 ne vise que la fraude. Le seul autre chemin est la proposition `CLOTURE` de `sinistres`, saisie à la main : si elle est passée, rien n'est écrit une seconde fois.
+- `REOUVERTURE` part sur le fil en `REGULARISATION` (D-1394-4).
+- Un groupe neuf lit depuis le début : sur une base existante, les dossiers déjà clôturés sont soldés à la date de la relecture.
+- Sur un bus rejoué à neuf, une proposition lue après la clôture de son dossier est rejetée sans mouvement (même choix que la fraude, D-1380-3).
+- Les messages `dossier.changed` d'avant 1392 ne portent ni carte brune ni compagnie : l'état le dit, sans pouvoir distinguer « sans carte brune » de « non transmis ».
+- Des `index.ts` sont apparus seuls dans le worktree à la création de fichiers : supprimés, jamais commités.
+
+**Demandes**
+
+- `plateforme` puis `sinistres` : ajouter `REOUVERTURE` au motif d'`assurance.provision.changed@1` et aux motifs lus ; `assurance` retirera alors la traduction (`motifPublie`).
+- `sinistres` : refuser une proposition de provision hors `CLOTURE` sur un dossier clôturé (PRD §5.9 : un dossier clos est à zéro).
+- Manifeste `assurance` : ajouter `sinistres.dossier.rouvert@1` aux faits consommés (`cloture` y est ; `dossier.changed`, consommé depuis 1337, n'y est pas non plus).
+
+**Reste au poste 1 :** plateforme #84 puis #88 ; rebase de la pile assurance jusqu'à #33 puis #34 ; recopier les schémas à l'étiquette fusionnée ; sujets `sinistres.dossier.cloture|rouvert-value` ; `docker compose up`, suites Kafka et de câblage sans doublure, relecture depuis le début par le groupe neuf, e2e sur la pile.
