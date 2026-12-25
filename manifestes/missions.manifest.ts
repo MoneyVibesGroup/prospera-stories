@@ -2,7 +2,7 @@
 // clause C1, amendée le 2026-11-10, le 2026-11-11 et le 2026-11-12).
 // Source : prospera-stories, `manifestes/missions.manifest.ts` (STORY-1089, 2026-12-02 ; 0.2.0 : STORY-1090, 2026-12-02 ; 0.3.0 : STORY-1181
 // de D, 2026-12-08, le temps passé ; 0.4.0 : STORY-1182 de D, 2026-12-08, la facture au temps passé ;
-// 0.5.0 : STORY-1183 de D, 2026-12-08, la rentabilité ; 0.6.0 : STORY-1184 de D, 2026-12-08, les prospects ; 0.7.0 : STORY-1184 de D, partie 2, 2026-12-09, la proposition ; 0.8.0 : STORY-1240 de C, 2026-12-16, les missions clés en main et le compteur ; 0.9.0 : STORY-1285 de C, 2026-12-17, la lettre adaptée pour un client ; 0.10.0 : STORY-1286 de C, 2026-12-18, le modèle de base 2027.1 à variantes par famille de mission ; 0.11.0 : STORY-1272 de B, 2026-12-22, la clause C11 de la rédaction sourcée ; 0.12.0 : C, 2026-12-24, l'état du SMS et du courriel du cabinet). Le service porteur en garde une
+// 0.5.0 : STORY-1183 de D, 2026-12-08, la rentabilité ; 0.6.0 : STORY-1184 de D, 2026-12-08, les prospects ; 0.7.0 : STORY-1184 de D, partie 2, 2026-12-09, la proposition ; 0.8.0 : STORY-1240 de C, 2026-12-16, les missions clés en main et le compteur ; 0.9.0 : STORY-1285 de C, 2026-12-17, la lettre adaptée pour un client ; 0.10.0 : STORY-1286 de C, 2026-12-18, le modèle de base 2027.1 à variantes par famille de mission ; 0.11.0 : STORY-1272 de B, 2026-12-22, la clause C11 de la rédaction sourcée ; 0.12.0 : C, 2026-12-24, l'état du SMS et du courriel du cabinet ; 0.13.0 : STORY-1386, 2026-12-25, l'exemplaire signé part de la lettre envoyée). Le service porteur en garde une
 // copie à l'octet dans `src/vendor/manifestes/missions.manifest.ts`, gardée par son empreinte (`ORIGINE.json`).
 // Références : prds/prd-services-cabinet-2026-11-18/prd.md (FR-12, FR-13, FR-18, §2.3, NFR-1 → NFR-5, D-SC-7, D-SC-8,
 //              D-SC-9) ; epics-services-cabinet-2026-11-18.md (EPIC-268, lot M1 : STORY-1089, 1090, FE-144, AP-52) ;
@@ -28,13 +28,15 @@
 //   dossier (409 `MISSION_EN_COURS`) ; un avenant d'une mission signée crée la version n+1 en brouillon, la précédente
 //   reste lisible et signée ; à la signature de l'avenant, elle garde son état et reçoit `remplaceeParId`.
 // - La lettre (FR-13, FR-18) : rendue en PDF par le service depuis le modèle du cabinet, copie de la version de base lue
-//   (2026.1, AP-52 ; « Aucun modèle de l'Ordre n'a été trouvé », Q-SC-2) ; figée à l'envoi (octets et SHA-256), puis
-//   figée signée à la signature (mention de signature et empreinte de la lettre envoyée). Une lettre figée ne se
-//   réécrit jamais.
+//   (2026.1, AP-52 ; « Aucun modèle de l'Ordre n'a été trouvé », Q-SC-2) ; figée à l'envoi (octets et SHA-256). La
+//   signer ne la réimprime pas : l'exemplaire signé, figé à son tour, est fait des octets de la lettre envoyée, intacts,
+//   puis d'une page d'acceptation (STORY-1386). Une lettre figée ne se réécrit jamais.
 // - La signature (FR-13, D-SC-9) : dépôt du scan (PDF, JPEG ou PNG, 10 Mo au plus), ou lien d'acceptation sans compte
 //   (`/api/v1/cabinet/acceptation/{jeton}`, route PUBLIQUE, hors garde de module) : signataire déclaré, code à six
 //   chiffres par SMS, usage unique, expiration à 7 jours, annulable, trois codes faux puis blocage. Refus nommés :
 //   `LIEN_INCONNU`, `LIEN_EXPIRE`, `LIEN_ANNULE`, `LIEN_DEJA_UTILISE`, `LIEN_BLOQUE`, `CODE_FAUX`, `CODE_EXPIRE`.
+//   Par scan comme par lien, si la lettre envoyée est absente ou différente de son empreinte, rien n'est signé : 409
+//   `LETTRE_ENVOYEE_ILLISIBLE`.
 // - Droits (C7) : déclarés ici, attribués dans `auth-service` (catalogue de tenant, HORS du jeton) : `CAB_ASSOCIE` (et
 //   `TENANT_ADMIN`) les quatre ; `CAB_COLLABORATEUR` (et `TENANT_USER`) consulter et préparer (FE-144 : le
 //   collaborateur prépare, l'associé envoie et dépose la signature). Le service les lit par `GET /moi/droits`
@@ -112,7 +114,9 @@ export const MANIFESTE_MISSIONS = {
   // jamais appliquée seule). Aucune route, aucun droit, aucun fait neuf.
   // 0.12.0 (2026-12-24, C) : une lecture de plus, `GET /cabinet/canaux/{canal}` (`sms` ou `email`), sous `missions:mission:envoyer` :
   // le canal du cabinet peut-il remettre un message ? Aucun droit neuf, aucun fait neuf.
-  version: '0.12.0',
+  // 0.13.0 (2026-12-25, STORY-1386) : l'exemplaire signé part de la lettre envoyée, et un refus de plus, 409
+  // `LETTRE_ENVOYEE_ILLISIBLE`. Aucune route, aucun droit, aucun fait neuf.
+  version: '0.13.0',
 
   // C1 : aucune dépendance dure. dossier-service est du socle : il n'entre pas dans `depends`.
   depends: [],
