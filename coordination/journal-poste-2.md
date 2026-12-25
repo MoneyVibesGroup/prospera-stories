@@ -96,7 +96,7 @@
 | 84 | PRA-104 écran : déclarer et recevoir les pièces (premier écran `ged`) | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #14) ; base `pra-103` | app #15 |
 | 85 | PRA-105 écran : les réclamations | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #15) ; base `pra-104` | app #16 |
 | 86 | PRA-106 écran : la décision et l’offre | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #16) ; base `pra-105` | app #17 |
-| 87 | PRA-107 écran : le cockpit | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 87 | PRA-107 écran : le cockpit | C (écran) | `prospera-app` | en cours (25/12) ; base `pra-106` | — |
 | 88 | PRA-108 écran : le contrôle et le dossier CRCA | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 89 | STORY-1380 la provision à zéro à la confirmation de fraude (FR-133, AD-11 ; demande de 1350), corporel signalé (EPIC-215) | C | `prospera-assurance-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1380` sur `MNV-1340` | assurance #32, plateforme #85 |
 | 90 | STORY-1381 lire la provision remise à zéro pour fraude ; le gestionnaire ne voit pas la fraude (demande de 1380, Q-PO-1348-3) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1381` sur `MNV-1350` ; volet auth : `MNV-1381-auth` sur `MNV-1363` | sinistres #57, auth #95 |
