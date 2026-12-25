@@ -153,7 +153,7 @@ Le titre de l'étape devient « Banques et microfinances ».
 | Déjà choisi | le nom reste dans la liste, inactif, « déjà dans la demande » : les nombres restent ceux de la liste |
 | Liste absente | « Prospera n'a pas encore la liste officielle des microfinances du Togo. Écrivez le nom de celle que vous cherchez. » (de même : « des banques et établissements financiers du Togo. Écrivez le nom de celui que vous cherchez. ») |
 | Sans résultat | « Aucun prêteur du Togo ne correspond à « … ». » et le bouton « Écrire son nom » |
-| Saisie à la main | « Nom du prêteur », puis « C'est… » : « une banque », « un établissement financier », « une microfinance ». Aide : « Prospera lui demandera les pièces communes à toutes les banques. » |
+| Saisie à la main | « Nom du prêteur », puis « C'est… » : « une banque », « un établissement financier », « une microfinance ». Aide : « Prospera demandera au client les pièces communes à toutes les banques. » |
 | Nom déjà dans la liste | « … est dans la liste du Togo. » et le bouton « Choisir dans la liste » |
 | Nom écrit d'une institution retirée | la phrase d'agrément ci-dessous, dès la saisie ; « Ajouter » reste possible, la phrase suit le prêteur |
 | Nom écrit d'un fonds de garantie | « Cet organisme garantit ou refinance des prêts. Il ne prête pas directement aux entreprises. » ; de même sans bloquer |

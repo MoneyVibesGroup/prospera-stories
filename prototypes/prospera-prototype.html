@@ -10096,7 +10096,7 @@
           <label><input type="radio" name="prType" value="BANQUE" data-pr-type><span>une banque</span></label>
           <label><input type="radio" name="prType" value="ETABLISSEMENT_FINANCIER" data-pr-type><span>un établissement financier</span></label>
           <label><input type="radio" name="prType" value="MICROFINANCE" data-pr-type><span>une microfinance</span></label></div></fieldset>
-        <p class="fin-sub">Prospera lui demandera les pièces communes à toutes les banques.</p>
+        <p class="fin-sub">Prospera demandera au client les pièces communes à toutes les banques.</p>
       </div>
       <div class="fin-pr-b">
         <p class="fin-sub" data-pr-exig></p>
@@ -29147,7 +29147,7 @@
           /* le prêteur coché reste visible, même si la recherche ou le repli le cacherait */
           var premiers = vus.slice(0, n), montres = l.filter(function (x) { return premiers.indexOf(x) !== -1 || coche.indexOf(x) !== -1; });
           var caches = vus.filter(function (x) { return montres.indexOf(x) === -1; }).length, dit = (liste && liste[3]) || {}, vieille = (PR.vieille && g[0] === 'BANQUES') || dit.ancienne;
-          html += '<fieldset data-pr-groupe="' + g[0] + '"><legend>' + g[1] + (vus.length ? ' (' + vus.length + ')' : '') + '</legend>' +
+          html += '<fieldset data-pr-groupe="' + g[0] + '"><legend>' + g[1] + (vus.length ? '\u00a0(' + vus.length + ')' : '') + '</legend>' +
             (liste && !liste[1] ? '<p data-pr-sans-date>Registre officiel ' + prDu(PR.pays) + ', consulté le ' + liste[2] + '. Il ne porte pas de date et peut être incomplet : vérifiez l’agrément auprès du prêteur.</p>'
               : liste ? '<p class="fin-sub">Liste ' + liste[0] + ' du ' + (g[0] === 'BANQUES' && PR.vieille || liste[1]) + '.</p>' +
                 /* partielle : déclarée avec la liste, jamais déduite du nombre ; indépendante de son âge */
@@ -29682,7 +29682,7 @@
           moment('pr-micro'); saisir('q', 'orabank'); vrai('coché, il reste visible', ids().join() === 'ORA,tg-mf-01' && root.querySelector('[value="tg-mf-01"]').checked && !prz('ajouter').disabled); dit('coché hors recherche', '1 résultat.');
           moment('pr-deja-liste'); dit('déjà dans la liste', 'Orabank Togo est dans la liste du Togo. Choisir dans la liste'); vrai('pas de doublon écrit', prz('ajouter').disabled);
           root.querySelector('[data-pr-prendre]').click(); dit('pris dans la liste', 'Ajouter cette banque'); prz('ajouter').click(); vrai('Orabank ajoutée', choisis() === 'BOA,ORA' && S.bq.join() === 'BOA,ORA');
-          moment('pr-manuel'); dit('à la main', 'Prospera lui demandera les pièces communes à toutes les banques.'); prz('ajouter').click(); dit('à la main, ajoutée', 'Mutuelle de mon quartier (exemple) Microfinance, Togo');
+          moment('pr-manuel'); dit('à la main', 'Prospera demandera au client les pièces communes à toutes les banques.'); prz('ajouter').click(); dit('à la main, ajoutée', 'Mutuelle de mon quartier (exemple) Microfinance, Togo');
           PD.institutions.pop();
           var RIEN = 'Prospera n’a pas encore les exigences de cette microfinance : les repères affichés sont ceux des banques.';
           moment('pr-micro'); dit('microfinance choisie', RIEN); dit('bouton', 'Ajouter cette microfinance'); prz('ajouter').click();
