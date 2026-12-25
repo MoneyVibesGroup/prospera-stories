@@ -354,7 +354,7 @@ reserved_ranges:
       Livrée le 2026-12-19 : prospera-ocr-service PR #57 → dev b97c613 (preuves locales, sans CI GitHub ; mesure
       comparative et mémoire dans la fiche ; Q-D-59 → 61 choix du PO, Q-D-62 tranchée par l'utilisateur).
   - range: "STORY-1288"
-    status: "ready-for-dev"
+    status: "code"
     owner: "Groupe D, lot 10 (EPIC-281, 8 pts) — les corrections des lectures, la donnée d'apprentissage : chaque lecture figée sous un lectureId (valeur lue, zone, page, confiance, moteur et version), validation envoyée côté serveur par le service qui valide (lectureId + { champ, valeurRetenue }, événement document.lecture.validee@1 ou PUT idempotent), statuts ACCEPTEE / MODIFIEE / AJOUTEE / NON_RETENU calculés par document-service, lecture pour la boucle locale, mesure par moteur (prospera-ocr-service)"
     source_doc: "prospera-stories/stories/STORY-1288.md"
     reserved_on: "2026-12-17"
