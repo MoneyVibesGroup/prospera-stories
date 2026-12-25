@@ -94,7 +94,8 @@ L4 du contrat est devenue STORY-1373.
 - Chemins des adresses publiques provisoires : ils se fixent en STORY-1374.
 - **Le premier administrateur** d'une instance neuve : STORY-1379, bloquante avant la première installation.
 - Un secret renouvelé sous le même nom ne relance pas les services qui le lisent (STORY-1373).
-- Aucun gabarit ne pose `AGENT_BUS_KAFKA` : sur site, l'agent ne lit encore aucun indicateur (à poser avec STORY-1376, `kafka-reel:9094`).
+- Aucun gabarit ne pose `AGENT_BUS_KAFKA` : sur site, l'agent ne lit encore aucun indicateur (à poser avec STORY-1382, pour les deux espaces : `kafka-essai:9094` et `kafka-reel:9094`).
+- Paiement sans destination déclarée : le paiement en ligne ne marche pas sur site. Le bilan de l'instance doit le dire avant qu'on vende ce module.
 - L'écran (la coque) arrive avec STORY-1374. Écrans, BFF, kyc, assurance et distribution n'ont pas de raccordement : une version qui les porterait est refusée.
 
 ## À reporter dans les fiches 1373, 1374 et 1375
