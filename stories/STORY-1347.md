@@ -1,6 +1,6 @@
 # STORY-1347 : le dossier prêt pour la CRCA en un geste
 
-Status: in-progress (poste 2). Fiche et contrat écrits le 2026-12-24, avant le premier commit de code.
+Status: code (poste 2). Fiche et contrat écrits le 2026-12-24, avant le premier commit de code.
 
 **Complexité :** forte (rassembler sans reconstituer, dire ce qui manque, ne rien laisser sortir de santé)
 
@@ -55,7 +55,7 @@ Critères communs : `numero` **ou** au moins un de `exercice` (AAAA), `branche`,
 | Route | Rend |
 |---|---|
 | `GET completude` | `demande {reference, le, par {id, nom, role}, criteres}`, `total`, `complets`, `dossiers[{dossierId, reference, numero?, verdict: COMPLET\|A_VERIFIER\|INCOMPLET, points[{code, etat: MANQUANT\|NON_VERIFIABLE, libelle, detail?}]}]` |
-| `GET export` | `application/zip` : `dossier-de-controle.html`, `tableur/{dossiers,completude,pieces,decisions,provision,piste-audit}.csv`, `tableur/journal.csv` (`AUD` seul), `empreintes.txt` (SHA-256 de chaque fichier) ; en-tête `X-Empreinte-SHA256` (l'archive) |
+| `GET export` | `application/zip` : `dossier-de-controle.html`, `tableur/{dossiers,completude,pieces,decisions,echanges,provision,piste-audit}.csv`, `tableur/journal.csv` (`AUD` seul), `empreintes.txt` (SHA-256 de chaque fichier) ; en-tête `X-Empreinte-SHA256` (l'archive) |
 
 **Refus :** `DROIT_INSUFFISANT` (403), `DOSSIER_INTROUVABLE`, `AUCUN_DOSSIER` (404), `SELECTION_EXIGEE`, `SELECTION_AMBIGUE`, `PERIODE_INVALIDE` (400), `LOT_TROP_VASTE`, `PERIMETRE_TROP_VASTE` (409), `JOURNAL_INDISPONIBLE` (503).
 
@@ -74,3 +74,37 @@ Critères communs : `numero` **ou** au moins un de `exercice` (AAAA), `branche`,
 ## Reste (hors 1347)
 
 Écran (`prospera-app`) ; contenu des pièces (les fichiers restent dans `ged`) ; contenu médical par accès par dossier (AD-26) ; production en file pour un lot au-delà de la borne.
+
+## Livraison (poste 2)
+
+**Statut : `code`** (2026-12-25). Sinistres PR #50 (`MNV-1347`, tête `929f7ce`, base `MNV-1346`), non fusionnée.
+
+**Ce qui est livré** (`src/modules/sinistres/crca/`) : les deux lectures `completude` et `export` ; l'archive (document
+HTML, tableurs, `empreintes.txt`) ; deux écrans au journal des consultations ; aucune collection ni fait neuf. La
+période de la piste d'audit et celle du dossier de contrôle se lisent par la même fonction (`lirePeriode`).
+
+**Preuves** (sans Docker, `mongod` 7.0.14 local en jeu de répliques, arrêté ensuite) :
+
+- suite complète après le dernier changement : 2 380 passés, 5 en échec, 1 sauté sur 2 386 (99 s) ; les 5 échecs sont les
+  2 suites de câblage, faute du module Kafka natif sous win32 (avec une doublure hors dépôt : 5/5) ;
+- e2e avec la même doublure : 57/57, dont 2 du dossier CRCA avec la vraie chaîne de gardes ;
+- sur MongoDB réel, l'archive est identique à l'octet à celle produite en mémoire, aucune empreinte en faute ; lot de
+  100 dossiers : export en 1,7 s seul, 4,5 s pendant la suite complète (cible H-164 : 30 minutes ; dossiers de banc
+  à cinq lignes d'audit, sans la charge d'une pile) ;
+- 57 règles mutées, 57 rouges (deux survivaient à la première passe, leurs tests sont ajoutés) ;
+- l'archive s'ouvre avec `unzip` et avec .NET ; `tsc`, eslint, prettier et `nest build` propres.
+
+**Suite de 1346 relancée avant le code** (`MNV-1346`, tête `9350b58`, poste peu chargé) : 2 280 passés, 5 en échec
+(les 2 mêmes suites Kafka), 1 sauté sur 2 286, en 149 s. **Aucun délai dépassé** : les 35 échecs notés en 1346 venaient
+de la charge du poste ; rien à corriger.
+
+**Reste au poste 1** : `docker compose up` (câblage `CrcaController`, `CrcaService`) ; suites de câblage et Kafka sans
+doublure ; un export sur la pile avec des dossiers créés par les vraies commandes, ouvert dans un tableur et un
+navigateur ; mesure à volume réel ; rebase de la pile jusqu'à #49 puis #50 (l'empreinte du manifeste change).
+
+**Limites**
+
+- Le document est en HTML (PDF par impression) ; les fichiers des pièces restent dans `ged`.
+- Le journal est vérifié ligne par ligne : une ligne supprimée en base ne se voit pas ici (voir `journal/…/integrite`).
+- L'archive est construite en mémoire et rendue dans la requête : au volume réel, un lot de 500 reste à mesurer.
+- Les noms des acteurs ne sont connus que des gestionnaires du registre : le reste est désigné par son identifiant.
