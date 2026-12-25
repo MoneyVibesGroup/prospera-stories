@@ -88,7 +88,7 @@
 | 76 | STORY-1366 le registre des sinistres : numéro continu sans trou, par exercice de survenance, évaluations jamais écrasées, liste mensuelle et annuelle exportable ; payé et recours « non disponibles » (lot 10) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1366` sur `MNV-1365` | sinistres #59 |
 | 77 | STORY-1367 les états trimestriels T1 et T2 (ouverts, clos, prestations payées, recours entre compagnies et carte brune) ; ce qui lit le payé « non disponible » (lot 10) | C | `prospera-assurance-service` | en cours (25/12) ; `MNV-1367` sur `MNV-1340` | — |
 | 78 | STORY-1368 le procès-verbal : réception qui arrête le suivi, relance en un geste à l’unité de police ou de gendarmerie, procès-verbal rectificatif sans écraser, dossier qui avance sans lui (lot 10) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1368` sur `MNV-1388` | sinistres #62 ; stories #1987 |
-| 79 | STORY-1369 la notification numérique admise avec preuve de réception : mention de dénonciation de l’offre en nouvelle version, dénonciation reçue par voie numérique, moyens en paramètre (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1369` sur `MNV-1368` (tête `396e9ae`) | — |
+| 79 | STORY-1369 la notification numérique admise avec preuve de réception : mention de dénonciation de l’offre en nouvelle version, dénonciation reçue par voie numérique, moyens en paramètre (lot 10) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 (après #62) ; `MNV-1369` sur `MNV-1368` | sinistres #63 |
 | 80 | PRA-100 écran : socle `sinistres` : descripteur, droits, « Ma journée », emplacements | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (avec sinistres #52, #53, auth #92, #93, catalogue #164) ; base `dev` | app #10 |
 | 81 | PRA-101 écran : la recherche unique | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #10) ; base `pra-100` | app #11 |
 | 82 | PRA-102 écran : la fiche « répondre pendant l’appel » | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #11) ; base `pra-101` | app #12 |
@@ -244,6 +244,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | PRA-102 la fiche d’appel | app #12 (base `pra-101`) | #11 fusionnée ; sinistres jusqu’à `MNV-1381` (puis `MNV-1385` pour les noms) ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1388 appels et visites | sinistres #61 (base `MNV-1385`) | sinistres jusqu’à `MNV-1385` ; les deux droits `sinistres:contact:*` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1368 le procès-verbal | sinistres #62 (base `MNV-1388`) | sinistres jusqu’à `MNV-1388` ; le droit `sinistres:proces-verbal:suivre` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
+| STORY-1369 la notification numérique | sinistres #63 (base `MNV-1368`) | #62 fusionnée ; le droit `sinistres:denonciation:recevoir` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 
@@ -336,3 +337,9 @@ Aucun autre rôle. Les rôles composés et les surcharges restent intacts.
 **Bloquante avant la mise en service du procès-verbal** : sans ce droit, les écritures de `…/dossiers/{id}/proces-verbal` répondent 403 à tous.
 Dans `src/modules/rbac/table-d-acces-assurance.ts`, déclarer un droit hors jeton du module `sinistres` :
 `['sinistres:proces-verbal:suivre', ['ACC', 'GEST', 'GREC', 'RESP']]`. Aucun autre rôle. Rôles composés et surcharges intacts.
+
+## Demande à `auth-service` (C, ou le poste 1 à l’intégration de #92) — noter la dénonciation (STORY-1369, 25/12)
+
+**Bloquante avant la mise en service de la dénonciation** : sans ce droit, `POST …/dossiers/{id}/denonciation` répond 403 à tous.
+Dans `src/modules/rbac/table-d-acces-assurance.ts`, déclarer un droit hors jeton du module `sinistres` :
+`['sinistres:denonciation:recevoir', ['ACC', 'GEST', 'RESP']]`. Aucun autre rôle. Rôles composés et surcharges intacts.
