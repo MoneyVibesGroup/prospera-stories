@@ -104,7 +104,7 @@
 | 92 | STORY-1388 noter un appel ou une visite (« Noter l’appel », demande de PRA-102, Q-102-2) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1388` sur `MNV-1385` | sinistres #61 ; stories #1977, #1978, #1979 |
 | 93 | STORY-1392 les faits `dossier.ouvert`, `.cloture`, `.rouvert` émis ; carte brune CEDEAO et compagnie adverse au dossier et au fait (demandes de 1367) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 (après #63 et plateforme #84) ; `MNV-1392` sur `MNV-1369` | sinistres #64 ; plateforme #88 |
 | 94 | PRA-109 jetons de marque et marque blanche dans la coque ; PRA-100 à 102 au style v2 | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #12) ; base `pra-102` | app #13 |
-| 95 | STORY-1394 T2 : carte brune et recours par compagnie ; provision à zéro à `dossier.cloture`, rétablie à `.rouvert` (demandes de 1392) | C | `prospera-assurance-service` | **code** (25/12) : à intégrer par le poste 1 (après #33 et plateforme #88) ; `MNV-1394` sur `MNV-1367` | assurance #34 |
+| 95 | STORY-1394 T2 : carte brune et recours par compagnie ; provision à zéro à `dossier.cloture`, rétablie à `.rouvert` (demandes de 1392) | C | `prospera-assurance-service` | **code** (25/12, corrigé : provision rouverte « à confirmer ») : à intégrer par le poste 1 (après #33 et plateforme #88) ; `MNV-1394` sur `MNV-1367` | assurance #34 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
