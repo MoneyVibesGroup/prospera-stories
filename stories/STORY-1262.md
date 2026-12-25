@@ -262,3 +262,23 @@ GitHub) » sur la PR. Rebase sur `dev` `8b34b8d` (1237 et ses correctifs #233/#2
   `dossier-scope.invariant.spec` sur un checkout en LF ; `openapi.json` à régénérer après rebase ; **conflit probable avec
   bilan #227** sur `instance-c13/plan-d-effacement.ts`, `plan-d-export.ts` et leurs specs (garder les deux côtés) ; l'expert
   qui valide le paquet relit Q-PO-1262-2 (soldes au lieu de mouvements) et Q-PO-1262-3.
+
+## Amendement du 24/12/2026 : version attendue du budget, retrait, refus d'un engagement par champ
+
+Écrit par A pour C, à la demande de C, en écrivant l'écran FE-189. bilan-service #251 (`c-ebnl-suivi-corrections`,
+**brouillon** : lot de tests déposé, résultat non connu ; vrai MongoDB et recette réelle à jouer par C). C remet la PR sur
+`dev` après #250 et régénère `openapi.json`. L'écran (front #162) se fusionne après elle.
+
+- **Le défaut** : `remplacer` relisait la version puis rejouait. La seconde saisie écrasait donc la première sans le dire.
+- **`PUT …/budgets/{exercice}`** porte `versionAttendue` (entier ou `null`, obligatoire ; `null` : aucun budget vu, jamais saisi
+  ou retiré). Différente de la version en vigueur, ou course en base (E11000) : `409 BUDGET_CONCURRENT`, `details:
+  { versionAttendue, versionCourante }`. Rien n'est rejoué.
+- **`DELETE …/budgets/{exercice}?versionAttendue=n`** → `204`. Rien n'est effacé : la version n + 1, marquée retirée, porte
+  l'auteur et l'instant. Une version retirée vaut « aucun budget » partout (lecture, exécution, gel, engagements).
+  `409 BUDGET_FIGE | BUDGET_CONCURRENT`, et `409 BUDGET_ENGAGE { exercice, engagements }` s'il reste des engagements.
+- **Une liste vide est refusée** : `422 BUDGET_LIGNE_INVALIDE`, détail `AUCUNE_LIGNE`. Elle valait « un budget existe », et
+  une association ne pouvait plus figer sa liasse.
+- **`422 ENGAGEMENT_INVALIDE`** rend tous les refus d'un coup, `details: [{ champ, code, raison }]`. `details.raison` disparaît.
+- Les phrases de montant du budget et de l'engagement parlent de francs.
+- **Limite connue** : un engagement saisi à l'instant même du retrait peut passer entre le contrôle et l'écriture, comme pour
+  une ligne retirée.
