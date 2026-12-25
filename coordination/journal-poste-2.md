@@ -98,6 +98,7 @@
 | 86 | PRA-106 écran : la décision et l’offre | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 4 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 87 | PRA-107 écran : le cockpit | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 88 | PRA-108 écran : le contrôle et le dossier CRCA | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 89 | STORY-1380 la provision à zéro à la confirmation de fraude (FR-133, AD-11 ; demande de 1350), corporel signalé (EPIC-215) | C | `prospera-assurance-service` | **in-progress** (25/12) ; `MNV-1380` sur `MNV-1340` | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
