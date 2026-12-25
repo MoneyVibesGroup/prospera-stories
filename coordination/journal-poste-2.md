@@ -381,3 +381,9 @@ plusieurs dossiers »).
 
 `sonner` injecte sa feuille de style sans nonce : la CSP la refuse sur chaque page (console du navigateur). Antérieur à
 PRA-109, non corrigé ; à traiter dans une story de coque.
+
+## Demande à `sinistres` — le geste et la place du gestionnaire (PRA-109, revue du 25/12)
+
+Non bloquant. (1) Dans chaque ligne de `GET /sinistres/echeancier` : les `gestes` du rôle exercé (ou le geste suivant)
+et la `prochaineAction` de la fiche (relance comprise) : aujourd'hui l'écran les rapproche des files, bornées à 200.
+(2) « Ma place dans le volet » : charge et délais du gestionnaire comparés à ceux du volet, sans nommer les autres.
