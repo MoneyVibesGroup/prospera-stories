@@ -31,12 +31,11 @@ Sans la seconde, un cabinet installé en 2027 ne pourrait clore aucun exercice 2
 | AC-7 | Module suspendu, retiré, ou désinstallé par une personne : son droit ne se rouvre pas parce qu'un référentiel arrive | un essai par cas |
 | AC-8 | Le droit, l'état publié et l'accusé s'écrivent dans une seule transaction ; une licence ou une version rejouée ne change rien et n'émet rien | essai, vrai MongoDB |
 | AC-9 | Un code qui **disparaît** d'une licence ne ferme rien : aucune date n'est signée, comme pour un module. Il reste dans le droit avec les versions déjà ouvertes, ne reçoit plus d'année nouvelle ni d'édition corrigée, et l'accusé le dit (`REFERENTIEL_RETIRE_SANS_DATE`). S'il revient dans une licence, il se complète | essai : disparu, version neuve livrée, revenu |
-
 | AC-10 | **Une seule version par code dans un droit**, partout, plateforme hébergée comprise : la nouvelle version d'un plan comptable REMPLACE l'ancienne. Un exercice déjà commencé garde la sienne ; seule une personne peut l'en changer. `smt-togo` et `syscohada-revise` sont deux codes : un cabinet peut porter les deux | essais du catalogue (octroi, package, offre qui réunit plusieurs packages : la plus récente reste ; les deux codes ensemble) |
-| AC-11 | **Le droit suit la version de Prospera en service.** Il porte, pour chaque code, la plus haute version que TOUS les services du code savent servir (`balance`, `bilan`, `declarations`). Il n'avance pas au démarrage du catalogue seul, mais quand la promotion est `PROMUE` | essai avec un bilan pas encore à jour : le droit ne bouge pas |
+| AC-11 | **Le droit suit la version de Prospera en service.** Il porte, pour chaque code, la plus haute version que TOUS les services du code savent servir (`balance`, `bilan`, `declarations`). Il n'avance pas au démarrage du catalogue seul, mais quand la version est en service **dans son espace** : l'essai après sa vérification de santé, le réel à `PROMUE`. L'essai reçoit donc la version nouvelle avant le réel, sans rien changer au réel | essai avec un bilan pas encore à jour : le droit ne bouge pas ; essai et réel en deux versions : deux droits |
 | AC-12 | **Le retour en arrière ramène le droit**, par la même règle : la version de Prospera en service a changé, le droit se recalcule dans l'autre sens. Rejouer ne change rien | essai : promue, puis revenue sans restauration de la base ; un exercice neuf s'ouvre |
 | AC-13 | Un exercice commencé sur une version que l'instance n'a plus (après un retour) n'est ni perdu, ni jugé sur une autre version : lecture et calcul refusés en 409, avec un code à part, et l'écran le dit | essais de `balance` et de `bilan`, écran à 1280 et 360 |
-| AC-14 | Une version de plan comptable n'est octroyée que si le **dépôt** l'accepte aussi (voir « declarations », plus bas) | essai croisé : chaque version octroyée par un pack est acceptée par le format de dépôt actif |
+| AC-14 | Aucun pack ne cite une version de plan comptable que le **dépôt** n'accepte pas (voir « declarations », plus bas). C'est un contrôle **à la fabrication**, pas un refus à l'octroi : sinon 2.7 cesserait d'être octroyée dès aujourd'hui, et le bilan avec elle | essai croisé : chaque version octroyée par un pack est acceptée par le format de dépôt actif |
 
 ## Le plan comptable, resté sans règle (trouvé le 2026-12-25)
 
@@ -64,7 +63,7 @@ Sans la seconde, un cabinet installé en 2027 ne pourrait clore aucun exercice 2
 - Le service ne lit pas la version du droit : il lit celle de la **liasse figée**, et la compare au couple exact `code@version` accepté par le format de dépôt.
 - Le format actif, `TG × DSF` 1.4, n'accepte que `syscohada-revise` **2.1, 2.2 et 2.3** (notes : 2.3 et 2.2). Toute autre est refusée : `REFERENTIEL_NON_ACCEPTE`, pour le fichier à déposer et pour le contrôle de complétude.
 - Or les packs octroient **2.7** aux nouveaux cabinets depuis le 18/12 (2.6 depuis le 17/12). **Un cabinet neuf ne pourrait donc pas produire son fichier de déclaration annuelle**, hébergé compris. Lu, pas rejoué.
-- **Correction, à part et avant la recette de la 1.0** : un format 1.5 qui accepte 2.4 à 2.7, après avoir mesuré ce que chaque version change aux postes et aux notes ; et l'essai croisé d'AC-14, pour que cela ne revienne pas.
+- **Correction, à part et avant la recette de la 1.0 : STORY-1393** (réservée le 2026-12-25). Un format 1.5 qui accepte 2.4 à 2.7, après avoir mesuré ce que chaque version change aux postes et aux notes ; et l'essai croisé d'AC-14, pour que cela ne revienne pas.
 
 ## Ce que fait le service fiscal aujourd'hui (lu sur `dev`, 64ee7ae)
 
@@ -79,5 +78,5 @@ Sans la seconde, un cabinet installé en 2027 ne pourrait clore aucun exercice 2
 2. **B** : AC-9, un code retiré d'une licence. **Tranché (B, 2026-12-25)** : rien ne se ferme, même à l'échéance du module ; le code cesse seulement d'avancer.
 3. **C** (service fiscal) : qui corrige AC-6. **Tranché (C, 2026-12-25)** : A, dans une PR à part du service fiscal, sans attendre cette story. **B demande** qu'elle soit fusionnée avant qu'une édition corrigée (2024.2, 2025.2, 2026.3 : STORY-1387) remplace l'ancienne dans le droit d'un cabinet.
 4. **C** : le plan comptable. **Répondu (C) et tranché (B), 2026-12-25** : AC-10 à AC-14.
-5. **C** : qui écrit le format de dépôt 1.5, et sous quel numéro (B).
-6. **B** : dans AC-11, qui dit au catalogue que la version est `PROMUE` : l'agent, par un fait signé de l'exécuteur, ou le catalogue qui le lit ? Proposition : la même voie que la licence de 1382.
+5. **C** : qui écrit le format de dépôt 1.5. Numéro : **STORY-1393**.
+6. **B** : dans AC-11, qui dit au catalogue que la version est `PROMUE` : l'agent, par un fait signé de l'exécuteur, ou le catalogue qui le lit ? Proposition : la même voie que la licence de 1382. **Tranché (B, 2026-12-25)** : l'agent, par la même voie, mais dans un message à part, `instance.version.en-service@1` : l'espace, la version, et son **manifeste signé** (`manifeste-version@1`), que le catalogue revérifie comme il revérifie la licence. État absolu, topic compacté, redit au démarrage et chaque jour. Le catalogue n'appelle pas l'agent et ne suppose rien : sans ce message, le droit ne bouge pas. Ce que chaque service sait servir se lit dans ce manifeste, rempli à la fabrication depuis les listes des services, jamais à la main ; ce champ est à ajouter, facultatif.
