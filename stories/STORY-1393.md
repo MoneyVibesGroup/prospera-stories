@@ -50,7 +50,7 @@ Les packs octroient `syscohada-revise` 2.7 depuis le 2026-12-18. Le format de d�
 - **D-1393-3 : le système minimal reste hors de ce format.** Le classeur relevé est celui du système normal. Aucun formulaire de dépôt du système minimal n'est relevé à ce jour.
 - **D-1393-4 : la copie datée des packs** se refait par `scripts/referentiels/relever-versions.mjs`. `npm run referentiels:verifier` la compare aux dépôts voisins. Limite : la CI du service fiscal ne voit pas ces dépôts. Un pack qui passe en 2.8 ne la fait donc rougir qu'une fois la copie refaite.
 - **D-1393-5 : un dépôt fait hors de Prospera a sa propre route**, `POST /v1/depots/hors-prospera`. `POST /v1/depots` ne change pas. La règle porte sur le code du plan comptable, dans tous les formats publiés, actifs ou archivés. Conséquence à connaître : la zone franche du Togo, le SYCEBNL, les SFD et la CIMA n'ont pas non plus de format, donc la voie leur est ouverte côté service.
-- **D-1393-6 : la référence du dépôt est obligatoire**, en texte libre de 120 caractères au plus. Prospera ne connaît pas le guichet, il n'impose donc aucun format. Seul le fichier est facultatif.
+- **D-1393-6 : la référence du dépôt est obligatoire**, en texte libre de 500 caractères au plus : sans numéro, le comptable écrit où et comment il a déposé, et ce qu'il a reçu. Prospera ne connaît pas le guichet, il n'impose donc aucun format. Seul le fichier est facultatif.
 
 ### Lecteurs de `referenceFormat`
 
