@@ -695,14 +695,14 @@ reserved_ranges:
       toucher au paiement. Branches : `MNV-1366` sur `MNV-1365` (PR empilées, non fusionnées). Ordre de la pile sinistres : 1348 → 1362 → 1363 → 1364 → 1349 → 1350 → 1365 → 1366 → 1368 → 1369.
       Fiche écrite juste avant le code.
   - range: "STORY-1365"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (FR-267 (amendement §2) ; FR-41, FR-54, FR-121 ; art. 210, 227, 228, 237) — les victimes non conductrices indemnisées même fautives, et les exceptions de garantie non opposables à la victime : qualité de la victime, refus et exclusion bloqués, réserve « recours contre l’assuré » ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1365.md"
     reserved_on: "2026-12-25"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 10 : réservée le 2026-12-25 sur décision du PO, sans Docker, sans
-      toucher au paiement. Branches : `MNV-1365` sur `MNV-1350` (PR empilées, non fusionnées). Ordre de la pile sinistres : 1348 → 1362 → 1363 → 1364 → 1349 → 1350 → 1365 → 1366 → 1368 → 1369.
-      Fiche écrite juste avant le code.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 10 : **code** le 2026-12-25, sans Docker ni paiement. sinistres PR #58
+      (`MNV-1365`, tête `fe7acd8`, base `MNV-1381`), non fusionnée. 2 920 verts, e2e 80/80, 44 mutations. Reste au poste 1 :
+      rebase de la pile, `docker compose up`, suites Kafka et de câblage, e2e sur la pile. Fiche : `stories/STORY-1365.md`.
   - range: "STORY-1364"
     status: "code"
     owner: "Groupe C, assurance (EPIC-205 ; FR-14, FR-85, FR-141 ; AD-12 ; amendement 2026-12-25 §1) — les délais CIMA 004/2021 en nouvelle version datée (6 mois, 1 mois après pièces complètes, 2 mois, 15 jours, 15 jours, procès-verbal 2 mois), l’ancienne version gardée, date d’effet paramétrable à confirmer par un juriste ; prospera-sinistres-service"
