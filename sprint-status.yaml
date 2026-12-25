@@ -688,14 +688,15 @@ reserved_ranges:
       toucher au paiement. Branches : `MNV-1364` sur `MNV-1363` (PR empilées, non fusionnées). Ordre de la pile sinistres : 1348 → 1362 → 1363 → 1364 → 1349 → 1350 → 1365 → 1366 → 1368 → 1369.
       Fiche écrite juste avant le code.
   - range: "STORY-1363"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (transverse ; note architecture §2.3) — les droits, partie (b) : le module `expertises` et le reste du service passent par `peut()`, plus aucun code de rôle sur un chemin d’autorisation ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1363.md"
     reserved_on: "2026-12-25"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 10 : réservée le 2026-12-25 sur décision du PO, sans Docker, sans
       toucher au paiement. Branches : `MNV-1363` sur `MNV-1362` (PR empilées, non fusionnées). Ordre de la pile sinistres : 1348 → 1362 → 1363 → 1364 → 1349 → 1350 → 1365 → 1366 → 1368 → 1369.
-      Fiche écrite juste avant le code.
+      Fiche écrite juste avant le code. Codée le 2026-12-25 : sinistres #53 (`ac63fb2`), auth #93
+      (`5a3a60c`), non fusionnées. À intégrer par le poste 1 : `docker compose up`, lecture réelle de `/moi/droits`, rôles semés.
   - range: "STORY-1362"
     status: "code"
     owner: "Groupe C, assurance (transverse sinistres ; FR-9, FR-10, AD-26 ; note architecture §2.3 A et B) — les droits à la place des rôles codés en dur, partie (a) : droits hors jeton `sinistres:*` et `expertises:*` et profils par défaut du vertical assurance dans `auth-service`, `peut()` lu de `GET /moi/droits` et module `sinistres` ; prospera-auth-service et prospera-sinistres-service"
