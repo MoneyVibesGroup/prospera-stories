@@ -203,6 +203,7 @@ export const MANIFESTE_SINISTRES = {
     'sinistres:portee:reglements', // Voir les dossiers à régler
     'sinistres:contact:noter', // Noter un appel ou une visite (STORY-1388)
     'sinistres:contact:consulter', // Lire les appels et les visites (STORY-1388)
+    'sinistres:proces-verbal:suivre', // Suivre le procès-verbal d’accident (STORY-1368)
     'sinistres:reclamation:saisir', // Saisir une réclamation
     'sinistres:reclamation:affecter', // Affecter une réclamation
     'sinistres:reclamation:alerter', // Recevoir toutes les alertes de réclamation
@@ -377,6 +378,7 @@ export const MANIFESTE_SINISTRES = {
     'GET /api/v1/sinistres/contacts', // STORY-1388 : les appels et visites d’un jour, figée
     'GET /api/v1/sinistres/contacts/parametres', // STORY-1388 : les listes de la saisie, figée
     'GET /api/v1/sinistres/dossiers/{id}/contacts', // STORY-1388 : les contacts du dossier, figée
+    'GET /api/v1/sinistres/dossiers/{id}/proces-verbal', // STORY-1368 : le procès-verbal, ses versions et relances, figée
     'GET /api/v1/sinistres/dossiers/{id}/reclamations', // STORY-1326 : les réclamations du dossier (FR-156), figée
     'GET /api/v1/sinistres/dossiers/{id}/reclamations/{reclamationId}', // STORY-1326 : une réclamation, figée
     'GET /api/v1/sinistres/reclamations', // STORY-1326 : le registre des réclamations, sans texte libre, figée
