@@ -3957,17 +3957,14 @@ reserved_ranges:
       le code. La maquette est validée en entier (25/12), la réserve ci-dessus est levée.
 
   - range: "PRA-106"
-    status: "in-progress"
+    status: "code"
     owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écran la décision et l’offre ; prospera-app"
     source_doc: "prospera-stories/frontend-stories/PRA-106.md"
     reserved_on: "2026-12-25"
     note: >-
-      🖥 poste 2 : réservée le 2026-12-25 sur décision du PO (note architecture-modules-sinistres §6.3, ordre PRA-100 →
-      108). Plage PRA-100 → 199 = Dev B ; la consigne du PO l'emporte sur « le poste 2 ne prend pas d'écran »
-      (§1.11 point 1). Branche de base `origin/dev` de prospera-app, PR non fusionnée, Integration Gate au poste 1.
-      ⛔ Aucun code avant la validation par le PO du bloc 4 de la maquette modulaire assurance (DP-9 révisé le 25/12 : la
-      démo prospera-assurance n’est pas une maquette ; source d’idées, à ne pas recopier).
-      Fiche écrite juste avant le code.
+      🖥 poste 2 : CODE le 2026-12-25 (app #17, base pra-105, non fusionnée). La réserve « bloc 4 à valider » est levée :
+      maquette validée en entier par le PO. tsc 0, lint 0, vitest 765, build, budget, Playwright 35/17.
+      Integration Gate au poste 1, après #16.
 
   - range: "PRA-107"
     status: "in-progress"

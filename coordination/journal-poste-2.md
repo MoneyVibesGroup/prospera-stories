@@ -95,7 +95,7 @@
 | 83 | PRA-103 écran : ma file et le dossier : gestes ouverts et fermés avec motif | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #13) ; base `pra-109` | app #14 |
 | 84 | PRA-104 écran : déclarer et recevoir les pièces (premier écran `ged`) | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #14) ; base `pra-103` | app #15 |
 | 85 | PRA-105 écran : les réclamations | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #15) ; base `pra-104` | app #16 |
-| 86 | PRA-106 écran : la décision et l’offre | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 4 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 86 | PRA-106 écran : la décision et l’offre | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #16) ; base `pra-105` | app #17 |
 | 87 | PRA-107 écran : le cockpit | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 88 | PRA-108 écran : le contrôle et le dossier CRCA | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 89 | STORY-1380 la provision à zéro à la confirmation de fraude (FR-133, AD-11 ; demande de 1350), corporel signalé (EPIC-215) | C | `prospera-assurance-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1380` sur `MNV-1340` | assurance #32, plateforme #85 |
@@ -250,6 +250,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | PRA-103 ma file et le dossier | app #14 (base `pra-109`) | #13 fusionnée ; pile sinistres jusqu’à `MNV-1392` ; Integration Gate (fiche « Livraison ») | — |
 | PRA-104 déclarer et recevoir les pièces | app #15 (base `pra-103`) | #14 fusionnée ; `ged` (document-service) et sinistres jusqu’à `MNV-1392` ; Integration Gate (fiche « Livraison ») | — |
 | PRA-105 les réclamations | app #16 (base `pra-104`) | #15 fusionnée ; sinistres jusqu’à `MNV-1392` (routes de STORY-1326) ; droits `sinistres:reclamation:*` ; Integration Gate (fiche « Livraison ») | — |
+| PRA-106 la décision et l’offre | app #17 (base `pra-105`) | #16 fusionnée ; sinistres jusqu’à `MNV-1392` ; droits `sinistres:decision:valider`, `comite:consulter`, `offre:*`, `accord:enregistrer`, `denonciation:recevoir` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1388 appels et visites | sinistres #61 (base `MNV-1385`) | sinistres jusqu’à `MNV-1385` ; les deux droits `sinistres:contact:*` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1368 le procès-verbal | sinistres #62 (base `MNV-1388`) | sinistres jusqu’à `MNV-1388` ; le droit `sinistres:proces-verbal:suivre` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1369 la notification numérique | sinistres #63 (base `MNV-1368`) | #62 fusionnée ; le droit `sinistres:denonciation:recevoir` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
@@ -429,3 +430,11 @@ et la `prochaineAction` de la fiche (relance comprise) : aujourd'hui l'écran le
 - La part accusée sous 5 jours et répondue sous 30 sur 12 mois, et les fondées sur la même période.
 - Publier les schémas de RÉPONSE (registre, réclamation, alertes, plan d'action).
 - `notification` : l'envoi de l'accusé et de la réponse (aujourd'hui constaté par l'agent).
+
+## Demande à `sinistres` — la décision et l'offre (PRA-106, 25/12)
+
+- Rendre le NOM à côté de chaque identifiant d'auteur (fiche, visas, renvois, offre, envoi) : qui signe n'a pas toujours
+  le droit de lire le registre des gestionnaires.
+- File `validation` : provision, écart, expert et terme de l'offre sur chaque ligne (maquette du poste du DT).
+- Séances du comité : le nom de la victime sur chaque dossier inscrit, et le droit d'écrire distinct de `comite:consulter`.
+- Publier les schémas de RÉPONSE (décision, offre, dénonciation, séances).
