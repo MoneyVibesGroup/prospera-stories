@@ -85,6 +85,13 @@ Sortir de « à suivre » : textes et règles arbitrés par Fable (point 4 du PO
 - **D-1343-24** : la même demande, faite après un classement et sans clef fournie, crée un plan neuf. Sinon elle rendrait le plan classé, qui ne repart plus. Avec une clef fournie, le plan classé est rendu.
 - **D-1343-25** : un plan classé quitte aussi le suivi du cabinet.
 
+Les écrans (textes tranchés par Fable, 25/12) :
+
+- **D-1343-26** : un module dont la dépendance n'arrivera plus se lit `DEPENDANCE_NON_INSTALLEE` chez le cabinet, et non plus « attend un module ». Si une autre installation a installé cette dépendance, rien ne manque : il se lit `ATTEND_PROSPERA`, et la phrase « il lui manque un autre module » ne se dit pas.
+- **D-1343-27** : la ligne `DEPENDANCE_SANS_OBJET` de « à suivre » nomme le module manquant (`dependance`), le premier de la chaîne.
+- **D-1343-28** : le BFF ajoute les noms que le catalogue ne connaît pas (organisation, personne qui a classé) et retire l'identifiant de la personne. Un nom non lu est absent, et ne fait pas échouer la lecture. Une liste illisible rend 503, jamais une liste vide.
+- **D-1343-29** : sur un droit suspendu, la console propose « Lever la suspension » à la place de « Réessayer », qui s'arrêterait de nouveau.
+
 ## Constat par module
 
 | Module | Une panne rendait | Corrigé | Clef `planId:numero` |
@@ -107,17 +114,18 @@ Sortir de « à suivre » : textes et règles arbitrés par Fable (point 4 du PO
 | Route | Qui | Rend |
 |---|---|---|
 | `POST /api/v1/installations/{planId}/reprendre` | console `entitlement:grant`, ou membre `instance:mise-a-jour:planifier` de l'organisation du plan | 202, le plan |
-| `GET /api/v1/installations/a-suivre` | `org:read` | les étapes arrêtées : incidents, arrêts de fond, plans sans heure de référence, puis essais programmés ; par ligne `attend` (`AUTRE_INSTALLATION` et `autrePlanId`, ou `HEURE_DE_REFERENCE`), `peutReessayer`, `peutClasser` |
+| `GET /api/v1/installations/a-suivre` | `org:read` | les étapes arrêtées : incidents, arrêts de fond, plans sans heure de référence, puis essais programmés ; par ligne `attend` (`AUTRE_INSTALLATION` et `autrePlanId`, ou `HEURE_DE_REFERENCE`), `dependance: { module, raison, le, planId }` avec `DEPENDANCE_SANS_OBJET`, `peutReessayer`, `peutClasser` |
 | `POST /api/v1/installations/{planId}/classer`, corps `{ motif }` (1 à 500 caractères) | rôle `PLATFORM_ADMIN` | 200, le plan et `classement: { le, auteurId, motif }` |
 | `GET /api/v1/installations/{planId}` et `?organisationId=` | `org:read` | en plus : `classement`, `sansObjet: [{ module, raison, le, planId }]`, `attendLHeure` |
 | `GET /api/v1/installations/suivi/{organisationId}` | console `org:read`, ou membre `instance:bilan:consulter` de l'organisation | par module : `voyant`, `etat`, essai et heure du prochain, `action` du module, `peutReessayer` |
 
-`etat` : `EN_COURS`, `NOUVEL_ESSAI`, `ATTEND_UN_MODULE`, `ACTION_REQUISE`, `INCIDENT_PROSPERA`, `ATTEND_PROSPERA`, `TERMINE`.
+`etat` : `EN_COURS`, `NOUVEL_ESSAI`, `ATTEND_UN_MODULE`, `DEPENDANCE_NON_INSTALLEE`, `ACTION_REQUISE`, `INCIDENT_PROSPERA`, `ATTEND_PROSPERA`, `TERMINE`.
 
 **Refus :** `DROIT_REPRISE_REQUIS`, `DROIT_BILAN_REQUIS`, `ORGANISATION_HORS_JETON` (403) ; `PLAN_INCONNU` (404) ; `PLAN_TERMINE`, `ESSAI_CLOS`, `PLAN_CLASSE`, `MODULE_EN_INSTALLATION` (`modules: [{ module, planId }]`), `REPRISE_PAR_LA_PLATEFORME`, `INSTALLATION_EN_COURS` (409) ; `HORLOGE_INDISPONIBLE` (503).
 **Console, changé** : `DELETE /catalog/entitlements/{org}/{module}` rend 409 `INSTALLATION_EN_COURS` (`modules: [{ module, planId }]`) quand un plan ouvrira le module ; `PUT … SUSPENDED` y est accepté, même sur un droit `REVOKED`.
 **Raisons neuves d'une étape arrêtée :** `MODULE_TENU_PAR_UN_AUTRE_PLAN`, `MODULE_DESINSTALLE_DEPUIS`, `MODULE_DEPENDANCE_MANQUANTE`, `DEPENDANCE_SANS_OBJET`.
 **Raisons de `sansObjet` :** `MODULE_DESINSTALLE_DEPUIS`, `MODULE_INSTALLE_PAR_UN_AUTRE_PLAN`.
+**BFF de la console :** `GET /admin/installations/a-suivre` (`org:read`, avec `organisationNom`) ; `POST /admin/orgs/{orgId}/installations/{planId}/classer` (`PLATFORM_ADMIN`) ; `classement.auteurNom` dans l'historique et le plan.
 **Codes neufs des modules (503) :** `DEPENDANCE_INDISPONIBLE`, `BILAN_INDISPONIBLE` ; `REFERENTIEL_UNAVAILABLE_TRANSIENT` existait.
 **Réglage :** `INSTALLATION_BALAYAGE_MS` (5 000 par défaut). Aucune migration : champs facultatifs.
 
@@ -127,19 +135,22 @@ Sortir de « à suivre » : textes et règles arbitrés par Fable (point 4 du PO
 |---|---|---|
 | catalogue #163, base `dev` | `62deeeb` | B |
 | catalogue #165, base `MNV-1343-reprise-installation` (#163) | `1554746` | B |
+| catalogue #166, base `MNV-1343-classer-et-sorties` (#165) | `dc5f655` | B |
+| BFF de la console #65, base `dev` | `fe4267a` | B |
+| maquettes : prospera-stories #1960, base `main` | `9707470` | |
 | balance #228, base `dev` | `2b45b5d` | B |
 | fiscal #119, base `dev` | `5e54af3` | B |
 | comptabilité #90, base `dev` | `b2dcd65` | B |
 | bilan #253, base `c-debit-et-kafka` (#241) | `8d856b2` | C |
 | balance #229, base `MNV-1343-panne-en-503` (#228) | `b6164fe` | C |
 
-**Ordre de fusion :** catalogue #160, puis catalogue #163, puis catalogue #165 ; bilan #241, puis bilan #253 ; balance #228, puis balance #229. Balance, fiscal et comptabilité quand elles sont prêtes, avant ou après le catalogue : sans elles, une panne d'un module s'arrête comme aujourd'hui.
+**Ordre de fusion :** catalogue #160, puis catalogue #163, puis catalogue #165, puis catalogue #166, puis le BFF #65 et l'écran de la console ; bilan #241, puis bilan #253 ; balance #228, puis balance #229. Balance, fiscal et comptabilité quand elles sont prêtes, avant ou après le catalogue : sans elles, une panne d'un module s'arrête comme aujourd'hui.
 
-**Joué** avec l'outil léger, sans types ni e2e : les tests purs de la story et 118 mutations, toutes tuées (catalogue 91, bilan 15, comptabilité 5, fiscal 4, balance 3). **Pas encore joué** : types, eslint, suites complètes, e2e et builds (lots déposés) ; `test/installation.integration-spec.ts` du catalogue sur un vrai MongoDB (écrit, Docker arrêté pour maintenance).
+**Joué** avec l'outil léger, sans types ni e2e : les tests purs de la story et 150 mutations, toutes tuées (catalogue 98, BFF 25, bilan 15, comptabilité 5, fiscal 4, balance 3). **Pas encore joué** : types, eslint, suites complètes, e2e et builds (lots déposés) ; `test/installation.integration-spec.ts` du catalogue sur un vrai MongoDB (écrit, Docker arrêté pour maintenance).
 
 ## Reste, hors de cette fiche
 
 - L'installation d'ouverture d'un essai, une fois classée, ne se relance plus par l'ordre d'ouverture (409 `PLAN_CLASSE` gardé sur l'essai) : elle se refait par `POST /installations`.
-- Un module en attente d'une dépendance sans objet se lit encore « attend un module » dans le suivi du cabinet, jusqu'à la nouvelle demande.
-- Les écrans : le cabinet (« Nouvel essai à 14 h 32 », « Réessayer »), par A ; la console et son BFF (liste « à suivre », « Classer », levée d'une sanction), par D.
+- Les écrans, par A, après accord sur les maquettes (#1960) : la console (« Installations », historique) ; le cabinet (« Bilan d'installation » de `prospera-app`, carte du module à l'accueil de l'espace cabinet).
+- Une ligne « à suivre » ne dit pas depuis quand l'installation est arrêtée : le catalogue ne le rend pas.
 - Une alerte à l'opérateur (e-mail ou notification) : le catalogue n'a aucun canal. D'ici là, l'écran ne dit pas « l'équipe est prévenue ».
