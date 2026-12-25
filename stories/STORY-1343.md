@@ -23,11 +23,13 @@ Quand un service ne répondait pas pendant quelques secondes, l'installation d'u
 | AC-4 | « Réessayer » rouvre six essais et ne rejoue que les étapes arrêtées ; une étape finie au même instant n'est jamais rejouée | tests, mutations, MongoDB réel |
 | AC-5 | « Réessayer » : la console (`entitlement:grant`), ou un membre qui détient `instance:mise-a-jour:planifier`, pour sa seule organisation ; un plan d'une autre organisation est un 404 | e2e, mutations |
 | AC-6 | Une réinstallation coupée pendant l'ouverture garde sa configuration et ses référentiels, avec un seul `entitlement.changed` | tests, mutation, MongoDB réel |
-| AC-7 | Un droit suspendu pendant l'installation l'arrête (`DROIT_SUSPENDU`) ; seule la console lève la sanction ; une nouvelle sanction arrête de nouveau | tests, mutations, MongoDB réel |
+| AC-7 | Un droit suspendu pendant l'installation l'arrête (`DROIT_SUSPENDU`), réinstallation comprise ; seule la console lève la sanction ; une nouvelle sanction arrête de nouveau ; un `DELETE` pendant l'installation est refusé (409 `INSTALLATION_EN_COURS`) | tests, mutations, MongoDB réel |
 | AC-8 | Un module sorti de l'offre et des acquis ne s'ouvre pas (`MODULE_HORS_OFFRE`) | tests, mutation |
 | AC-9 | L'effacement d'un essai arrête ses plans pour de bon (`ESSAI_CLOS`) | tests, mutations |
 | AC-10 | Le cabinet ne lit aucun texte technique ; l'opérateur lit la raison, le statut et le détail | tests |
 | AC-11 | Une vérification qu'une panne empêche de mesurer rend 503, jamais ROUGE ni 500, dans balance, conseil, declarations, comptabilité, bilan et consolidation | tests, mutations |
+| AC-12 | Un plan qui a attendu ne reprend ni un module qu'un autre plan a ouvert, ni un module désinstallé depuis sa demande | tests, mutations, MongoDB réel |
+| AC-13 | Redis n'est jamais appelé dans une transaction : muet, il ne retient ni une ouverture ni une réponse à la console ; les tâches non posées le sont au démarrage suivant | tests, mutations |
 
 ## Décisions
 
@@ -44,11 +46,24 @@ Retenues par défaut (contestables) :
 - **D-1343-2** : le plan porte une `revision`. « Réessayer », la levée et la clôture relisent et recommencent si le plan a changé entre-temps.
 - **D-1343-3** : la levée d'une sanction est notée au plan avec la date du droit suspendu. `OUVRIR` relit cette date dans sa transaction. Une nouvelle sanction change la date : elle arrête de nouveau.
 - **D-1343-4** : le `PUT … ACTIVE` de la console lève la sanction et attend le résultat du plan. Si le plan ne finit pas, il rend 409 `INSTALLATION_INACHEVEE` et la levée reste acquise.
-- **D-1343-5** : un cabinet ne relance pas un arrêt que la console décide (`DROIT_SUSPENDU`, `MODULE_HORS_OFFRE`, `ESSAI_CLOS`) : 409 `REPRISE_PAR_LA_PLATEFORME` s'il ne reste que cela.
+- **D-1343-5** : un cabinet ne relance pas un arrêt que la console décide (`DROIT_SUSPENDU`, `MODULE_HORS_OFFRE`, `ESSAI_CLOS`, puis les deux codes de D-1343-11) : 409 `REPRISE_PAR_LA_PLATEFORME` s'il ne reste que cela.
 - **D-1343-6** : une coupure de la base est reconnue par le nom de l'erreur. S'y ajoute l'abandon d'une commande que mongoose gardait en attendant la connexion, reconnu par son message : il n'a pas de nom à lui.
 - **D-1343-7** (bilan) : `consommateurs-actifs` demande d'abord à Kafka s'il répond ; sinon 503, un consommateur bloqué compris. Au retour de Kafka, l'essai suivant dit ROUGE.
-- **D-1343-8** (bilan) : le registre des consommateurs garde l'heure du premier arrêt, relances ratées comprises. Hors de son groupe depuis moins de **deux minutes**, un consommateur est en train de revenir : 503. Au-delà : ROUGE. Deux minutes couvrent quatre relances au recul maximal (30 s). Le code s'y prêtait : une table de plus dans le registre.
+- **D-1343-8** (bilan) : hors de son groupe depuis moins de **deux minutes**, un consommateur est en train de revenir : 503. Au-delà : ROUGE. Le registre garde l'heure du premier arrêt, et les deux minutes ne comptent que le temps où **Kafka répond** (relecture de C) : après une longue panne, le consommateur a encore deux minutes pour revenir. Tant qu'un consommateur est arrêté, le broker est interrogé toutes les 15 s, et son silence fait repartir le compte. Les relances ratées ne suffisaient pas : sans broker, un seul essai de connexion du client de Confluent 1.11 peut durer plus d'une minute.
 - **D-1343-9** (declarations) : bilan injoignable, trop lent, en 429/502/503/504 ou dégradé rend 503 `BILAN_INDISPONIBLE`. Un jeton refusé, un 404, un 500 ou un corps hors contrat restent ROUGE. Limite : un consommateur de bilan bloqué pour de bon le rend aussi « dégradé » ; l'installation attend alors un humain au bout d'une heure, au lieu de tout de suite.
+
+Après la relecture de B (25/12) :
+
+- **D-1343-10** : le moteur n'annule jamais un geste de la console. Un module qu'un plan ouvrira encore (inscrit ou non, plan en jeu, en attente ou relançable) refuse le `DELETE` (409 `INSTALLATION_EN_COURS`, avec le plan) et accepte `PUT … SUSPENDED`, même sur un droit `REVOKED`. La sanction garde la configuration et les référentiels qu'elle ne porte pas.
+- **D-1343-11** : un plan s'arrête (`MODULE_TENU_PAR_UN_AUTRE_PLAN`) si un autre plan a ouvert ou installe le module, et (`MODULE_DESINSTALLE_DEPUIS`) si le module a été désinstallé après sa demande. Un cabinet ne relance ni l'un ni l'autre.
+- **D-1343-12** : à chaque `INSCRIRE` et `OUVRIR`, les dépendances sont relues dans la transaction, celles du plan et celles installées avant lui. Absente : `MODULE_DEPENDANCE_MANQUANTE` ; réinstallée, « Réessayer » finit.
+- **D-1343-13** : le `detail` d'une vérification refusée porte le code et le message du module. Adresses, URL et jetons en sont retirés. Le cabinet ne lit toujours pas `detail`.
+- **D-1343-14** : une réponse 200 coupée pendant sa lecture est une panne passagère ; un 401 du module aussi (le jeton gardé est oublié, l'essai suivant en présente un neuf). Un 401 d'auth reste de fond.
+- **D-1343-15** : les tâches d'échéance (Redis) se posent après la validation de la transaction, sans être attendues. Un échec va au journal, sans adresse. Le démarrage les repose toutes ; un module illisible n'y arrête plus les autres.
+
+Après la relecture de C (25/12) :
+
+- **D-1343-16** (bilan #253, balance #229) : une seule sonde Kafka par service. `HealthModule` l'exporte, le module C13 l'importe. `/health`, la santé C13 et `consommateurs-actifs` partagent ainsi son client et sa vérification.
 
 ## Constat par module
 
@@ -78,6 +93,8 @@ Retenues par défaut (contestables) :
 `etat` : `EN_COURS`, `NOUVEL_ESSAI`, `ATTEND_UN_MODULE`, `ACTION_REQUISE`, `INCIDENT_PROSPERA`, `ATTEND_PROSPERA`, `TERMINE`.
 
 **Refus :** `DROIT_REPRISE_REQUIS`, `DROIT_BILAN_REQUIS`, `ORGANISATION_HORS_JETON` (403) ; `PLAN_INCONNU` (404) ; `PLAN_TERMINE`, `ESSAI_CLOS`, `REPRISE_PAR_LA_PLATEFORME`, `INSTALLATION_EN_COURS` (409).
+**Console, changé** : `DELETE /catalog/entitlements/{org}/{module}` rend 409 `INSTALLATION_EN_COURS` (`modules: [{ module, planId }]`) quand un plan ouvrira le module ; `PUT … SUSPENDED` y est accepté, même sur un droit `REVOKED`.
+**Raisons neuves d'une étape arrêtée :** `MODULE_TENU_PAR_UN_AUTRE_PLAN`, `MODULE_DESINSTALLE_DEPUIS`, `MODULE_DEPENDANCE_MANQUANTE`.
 **Codes neufs des modules (503) :** `DEPENDANCE_INDISPONIBLE`, `BILAN_INDISPONIBLE` ; `REFERENTIEL_UNAVAILABLE_TRANSIENT` existait.
 **Réglage :** `INSTALLATION_BALAYAGE_MS` (5 000 par défaut). Aucune migration : champs facultatifs.
 
@@ -85,17 +102,20 @@ Retenues par défaut (contestables) :
 
 | PR (en brouillon) | Tête | Relue par |
 |---|---|---|
-| catalogue #163, base `dev` | `601c4dd` | B |
+| catalogue #163, base `dev` | `19206f7` | B |
 | balance #228, base `dev` | `2b45b5d` | B |
 | fiscal #119, base `dev` | `5e54af3` | B |
 | comptabilité #90, base `dev` | `b2dcd65` | B |
-| bilan #253, base `c-debit-et-kafka` (#241) | `3458d5d` | C |
+| bilan #253, base `c-debit-et-kafka` (#241) | `8d856b2` | C |
+| balance #229, base `MNV-1343-panne-en-503` (#228) | `b6164fe` | C |
 
-**Ordre de fusion :** catalogue #160, puis catalogue #163 ; bilan #241, puis bilan #253. Balance, fiscal et comptabilité quand elles sont prêtes, avant ou après le catalogue : sans elles, une panne d'un module s'arrête comme aujourd'hui.
+**Ordre de fusion :** catalogue #160, puis catalogue #163 ; bilan #241, puis bilan #253 ; balance #228, puis balance #229. Balance, fiscal et comptabilité quand elles sont prêtes, avant ou après le catalogue : sans elles, une panne d'un module s'arrête comme aujourd'hui.
 
-**Joué** avec l'outil léger, sans types ni e2e : les tests purs de la story et 41 mutations, toutes tuées (catalogue 21, bilan 8, comptabilité 5, fiscal 4, balance 3). **Pas encore joué** : types, eslint, suites complètes, e2e et builds (lots déposés) ; `test/installation.integration-spec.ts` du catalogue sur un vrai MongoDB (écrit, Docker arrêté pour maintenance).
+**Joué** avec l'outil léger, sans types ni e2e : les tests purs de la story et 80 mutations, toutes tuées (catalogue 53, bilan 15, comptabilité 5, fiscal 4, balance 3). **Pas encore joué** : types, eslint, suites complètes, e2e et builds (lots déposés) ; `test/installation.integration-spec.ts` du catalogue sur un vrai MongoDB (écrit, Docker arrêté pour maintenance).
 
 ## Reste, hors de cette fiche
 
+- Un plan arrêté sur `MODULE_TENU_PAR_UN_AUTRE_PLAN` ou `MODULE_DESINSTALLE_DEPUIS` reste dans « à suivre » : aucun geste ne l'en retire.
+- Les avis et l'effacement d'un essai attendent encore Redis (hors transaction) : ouvrir ou prolonger un essai reste pendu si Redis est muet.
 - Les écrans : le cabinet (« Nouvel essai à 14 h 32 », « Réessayer »), par A ; la console et son BFF (liste « à suivre », levée d'une sanction), par D.
 - Une alerte à l'opérateur (e-mail ou notification) : le catalogue n'a aucun canal. D'ici là, l'écran ne dit pas « l'équipe est prévenue ».
