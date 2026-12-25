@@ -90,7 +90,7 @@
 | 78 | STORY-1368 le procès-verbal : réception qui arrête le suivi, relance en un geste à l’unité de police ou de gendarmerie, procès-verbal rectificatif sans écraser, dossier qui avance sans lui (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1368` sur `MNV-1366` | — |
 | 79 | STORY-1369 la notification numérique admise avec preuve de réception : mention de dénonciation de l’offre en nouvelle version, dénonciation reçue par voie numérique, moyens en paramètre (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1369` sur `MNV-1368` | — |
 | 80 | PRA-100 écran : socle `sinistres` : descripteur, droits, « Ma journée », emplacements | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (avec sinistres #52, #53, auth #92, #93, catalogue #164) ; base `dev` | app #10 |
-| 81 | PRA-101 écran : la recherche unique | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 2 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 81 | PRA-101 écran : la recherche unique | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #10) ; base `pra-100` | app #11 |
 | 82 | PRA-102 écran : la fiche « répondre pendant l’appel » | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 2 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 83 | PRA-103 écran : ma file et le dossier : gestes ouverts et fermés avec motif | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 3 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 84 | PRA-104 écran : déclarer et recevoir les pièces (premier écran `ged`) | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 3 de la maquette modulaire (à valider) ; base `origin/dev` | — |
@@ -236,6 +236,14 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | Story | PR de code | Préalable | Intégrée |
 |---|---|---|---|
 | PRA-100 module d’écran `sinistres` | app #10 (base `dev`) | sinistres #52, #53 ; auth #92, #93 ; catalogue #164 ; `sinistres-service` au compose racine ; Integration Gate (fiche « Livraison ») | — |
+| PRA-101 la recherche unique | app #11 (base `pra-100`) | #10 fusionnée ; sinistres #43 → #45 et la pile jusqu’à `MNV-1381` ; reconstruction de l’index ; Integration Gate (fiche « Livraison ») | — |
+
+## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
+
+Non bloquant ; l’écran dit « non disponible ». Dans la ligne de `GET /sinistres/recherche` : assuré (NOM Prénom, arbitrage
+PO : AC-12 de STORY-1323 l’exclut), date de survenance, immatriculation, libellé de la dernière action, total des pièces
+obligatoires ; noms du gestionnaire et de l’auteur (ou une liste `id + nom` lisible avec `sinistres:dossier:rechercher`) ;
+dans `journal/mon-historique` : numéro, assuré, statut ; schémas de réponse dans l’OpenAPI.
 
 ## Demandes reçues du poste 1
 
