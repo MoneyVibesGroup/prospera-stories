@@ -85,8 +85,8 @@
 | 73 | STORY-1363 les droits, partie (b) : le module `expertises` et le reste du service passent par `peut()`, plus aucun code de rôle sur un chemin d’autorisation (lot 10) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 (après #52) | sinistres #53, auth #93 |
 | 74 | STORY-1364 les délais CIMA 004/2021 en nouvelle version datée (6 mois, 1 mois après pièces complètes, 2 mois, 15 jours, 15 jours, procès-verbal 2 mois), l’ancienne version gardée, date d’effet paramétrable à confirmer par un juriste (lot 10) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 (après #53) | sinistres #54 |
 | 75 | STORY-1365 les victimes non conductrices indemnisées même fautives, et les exceptions de garantie non opposables à la victime : qualité de la victime, refus et exclusion bloqués, réserve « recours contre l’assuré » (lot 10) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1365` sur `MNV-1381` | sinistres #58 |
-| 76 | STORY-1366 le registre des sinistres : numéro continu sans trou, par exercice de survenance, évaluations jamais écrasées, liste mensuelle et annuelle exportable ; payé et recours « non disponibles » (lot 10) | C | `prospera-sinistres-service` | en cours (25/12) ; `MNV-1366` sur `MNV-1365` | — |
-| 77 | STORY-1367 les états trimestriels T1 et T2 (ouverts, clos, prestations payées, recours entre compagnies et carte brune) ; ce qui lit le payé « non disponible » (lot 10) | C | `prospera-assurance-service` | réservée (25/12) ; `MNV-1367` sur `MNV-1340` | — |
+| 76 | STORY-1366 le registre des sinistres : numéro continu sans trou, par exercice de survenance, évaluations jamais écrasées, liste mensuelle et annuelle exportable ; payé et recours « non disponibles » (lot 10) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1366` sur `MNV-1365` | sinistres #59 |
+| 77 | STORY-1367 les états trimestriels T1 et T2 (ouverts, clos, prestations payées, recours entre compagnies et carte brune) ; ce qui lit le payé « non disponible » (lot 10) | C | `prospera-assurance-service` | en cours (25/12) ; `MNV-1367` sur `MNV-1340` | — |
 | 78 | STORY-1368 le procès-verbal : réception qui arrête le suivi, relance en un geste à l’unité de police ou de gendarmerie, procès-verbal rectificatif sans écraser, dossier qui avance sans lui (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1368` sur `MNV-1366` | — |
 | 79 | STORY-1369 la notification numérique admise avec preuve de réception : mention de dénonciation de l’offre en nouvelle version, dénonciation reçue par voie numérique, moyens en paramètre (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1369` sur `MNV-1368` | — |
 | 80 | PRA-100 écran : socle `sinistres` : descripteur, droits, « Ma journée », emplacements | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (avec sinistres #52, #53, auth #92, #93, catalogue #164) ; base `dev` | app #10 |
@@ -191,6 +191,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 34 | STORY-1380 la provision à zéro à la fraude confirmée | assurance #32 (base `MNV-1340`), plateforme #85 (codées sans Docker sur le poste 2) | pile assurance 1337 → 1340 d’abord ; plateforme #84 puis #85 (recaler `ORIGINE-DES-SCHEMAS.json`) ; le lecteur de `sinistres` AVANT le déploiement (demande ci-dessous) ; `npm run schemas:enregistrer`, `docker compose up`, suites Kafka et de câblage | |
 | 35 | STORY-1381 provision à zéro pour fraude lue ; le gestionnaire ne voit pas la fraude | sinistres #57 (base `MNV-1350`, codée sans Docker sur le poste 2) | #56 d'abord ; auth #92 → #93 → #95 (le gestionnaire perd `sinistres:fraude:consulter`) ; plateforme #85 ; `docker compose up`, suites Kafka et de câblage | |
 | 36 | STORY-1365 les victimes non conductrices | sinistres #58 (base `MNV-1381`, codée sans Docker sur le poste 2) | #57 d'abord ; rebase (`dossiers.service.ts`) ; `docker compose up`, suites Kafka et de câblage, e2e sur la pile | |
+| 37 | STORY-1366 le registre des sinistres | sinistres #59 (base `MNV-1365`, codée sans Docker sur le poste 2) | #58 d'abord ; rebase ; `docker compose up` (collection et index neufs, rattrapage des dossiers existants), suites Kafka et de câblage, e2e sur la pile ; droits `sinistres:livre:*` dans auth-service ; manifeste `sinistres` au SHA `7ad46e02` | |
 
 **Groupe B**
 
@@ -284,3 +285,12 @@ Dans `src/modules/rbac/table-d-acces-assurance.ts` (branches `MNV-1362`/`MNV-136
 le droit. Si le rôle par défaut a déjà été semé sur une base, retirer le droit du rôle gestionnaire existant.
 
 La demande à `sinistres` de STORY-1380 (lire le mouvement de la fraude) est **faite** : sinistres #57.
+
+## Demande à `auth-service` (C, ou le poste 1 à l'intégration de #92) — ouvrir le registre des sinistres (STORY-1366, 25/12)
+
+**Bloquante avant la mise en service du registre** : sans ces droits, `GET /api/v1/sinistres/livre` répond 403 à tous.
+Dans `src/modules/rbac/table-d-acces-assurance.ts` (branches `MNV-1362`/`MNV-1363`/`MNV-1381-auth`, PR #92/#93/#95),
+déclarer deux droits hors jeton du module `sinistres` et les donner aux rôles par défaut directeur général, directeur
+technique, responsable des sinistres et auditeur :
+`['sinistres:livre:consulter', ['DG', 'DT', 'RESP', 'AUD']]` et `['sinistres:livre:exporter', ['DG', 'DT', 'RESP', 'AUD']]`.
+Aucun autre rôle. Les rôles composés et les surcharges restent intacts.

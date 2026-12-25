@@ -709,14 +709,15 @@ reserved_ranges:
       toucher au paiement. Branches : `MNV-1367` sur `MNV-1340` (PR empilées, non fusionnées). Ordre de la pile sinistres : 1348 → 1362 → 1363 → 1364 → 1349 → 1350 → 1365 → 1366 → 1368 → 1369.
       Fiche écrite juste avant le code.
   - range: "STORY-1366"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (FR-265 (amendement §3) ; art. 415, 416 ; règlement 010/2024) — le registre des sinistres : numéro continu sans trou, par exercice de survenance, évaluations jamais écrasées, liste mensuelle et annuelle exportable ; payé et recours « non disponibles » ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1366.md"
     reserved_on: "2026-12-25"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 10 : réservée le 2026-12-25 sur décision du PO, sans Docker, sans
-      toucher au paiement. Branches : `MNV-1366` sur `MNV-1365` (PR empilées, non fusionnées). Ordre de la pile sinistres : 1348 → 1362 → 1363 → 1364 → 1349 → 1350 → 1365 → 1366 → 1368 → 1369.
-      Fiche écrite juste avant le code.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 10 : **code** le 2026-12-25, sans Docker ni paiement. sinistres PR #59
+      (`MNV-1366`, tête `c27a267`, base `MNV-1365`), non fusionnée. 2 983 verts, e2e 83/83, 31 mutations. Reste au poste 1 :
+      rebase de la pile, `docker compose up`, suites Kafka et de câblage, e2e sur la pile, droits `sinistres:livre:*` dans
+      auth-service. Fiche : `stories/STORY-1366.md`.
   - range: "STORY-1365"
     status: "code"
     owner: "Groupe C, assurance (FR-267 (amendement §2) ; FR-41, FR-54, FR-121 ; art. 210, 227, 228, 237) — les victimes non conductrices indemnisées même fautives, et les exceptions de garantie non opposables à la victime : qualité de la victime, refus et exclusion bloqués, réserve « recours contre l’assuré » ; prospera-sinistres-service"

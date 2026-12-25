@@ -1,6 +1,6 @@
 # STORY-1366 : le registre des sinistres
 
-Status: in-progress (poste 2) — fiche et contrat écrits le 2026-12-25 **avant le code**.
+Status: code (poste 2) — fiche et contrat écrits le 2026-12-25 **avant le code** (docs #1962) ; code rendu le 2026-12-25 : sinistres PR **#59** (`MNV-1366`, tête `c27a267`, base `MNV-1365`), non fusionnée.
 
 **Complexité :** moyenne (un numéro neuf au dossier, une lecture et un export)
 
@@ -57,3 +57,31 @@ La compagnie doit tenir un registre des sinistres : numéro continu, inscription
 ## Hors story
 
 Paiements, frais, recours (modules non branchés), saisie des actes de justice, états T1/T2 (1367), écran `prospera-app`.
+
+---
+
+## Livraison (poste 2)
+
+**Prouvé (sans Docker, `mongod` 7.0.14 local en jeu de répliques arrêté ensuite, Kafka doublé hors dépôt) :**
+
+- au départ, sur `MNV-1365` : 138 suites, 2 920 tests verts, 1 sauté ;
+- à la fin : 139 suites, **2 983 tests verts, 1 sauté** (`--maxWorkers=2`) ; e2e **83/83** (15 suites, `--maxWorkers=2`) ; le numéro du registre est aussi joué sur le vrai MongoDB (déclarations simultanées, abandon, index unique) ;
+- **31 mutations sur 31 rouges** ;
+- `tsc` 0, lint 0, `nest build`.
+
+**Ajouts aux décisions**
+
+- **D-1366-9 : les trous se jugent sur tous les numéros**, avant la portée réseau ; les sinistres hors portée sont comptés (`horsPortee`).
+- **D-1366-10 : la provision à zéro d'une fraude** ne nomme son auteur qu'à qui lit la fraude (suite de STORY-1381).
+- **D-1366-11 : la première estimation** portée à la déclaration est montrée à part des évaluations arrêtées.
+
+**Écarts**
+
+- Le nom de l'auteur vient du registre des gestionnaires ; un DG, un DT ou un auditeur qui n'y est pas sort par son identifiant.
+- Le journal dit qu'on a lu ou exporté le registre, pas pour quelle période (il ne porte aucune valeur).
+- Le journal marque « santé » tout export qui contient un dossier corporel, même sans montant.
+- La provision n'est historisée que depuis STORY-1381 : un mouvement reçu avant ne figure pas, sauf le dernier.
+- La liste annuelle charge tout l'exercice avant de paginer ; aucune mesure de volume.
+- Un export de plus de 20 000 sinistres est refusé ; la liste mensuelle reste possible.
+
+**Reste au poste 1 :** rebase de la pile (`dossiers.service.ts`, `depot-dossiers*.ts`) ; `docker compose up` du service (nouvelle collection, index uniques, rattrapage des dossiers existants au démarrage) ; e2e sur la pile ; suites Kafka et de câblage sans doublure ; les droits `sinistres:livre:*` dans `auth-service` (demande au journal du poste 2), sans lesquels le registre est fermé à tous.
