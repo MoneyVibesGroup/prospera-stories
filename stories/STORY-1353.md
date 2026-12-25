@@ -23,6 +23,9 @@ La story porte aussi un défaut trouvé par le groupe D dans le même module : r
 5. **AC-5** — Le nombre de lectures en base ne dépend pas du nombre de membres.
 6. **AC-6** — Réactiver un membre émet `identity.user.updated` avec le statut `ACTIVE`, une fois, dans la transaction du geste. Après une
    suspension puis une réactivation, le dernier fait du compte dit `ACTIVE`.
+7. **AC-7** — Un invité qui n'a pas encore accepté n'est jamais activé par un administrateur : suspendu puis réactivé, ou passé directement à
+   `ACTIVE`, il redevient `INVITED`. Son lien, ou une relance, lui permet d'entrer.
+8. **AC-8** — Accepter une invitation n'écrase jamais une suspension ou une suppression passée entre-temps : même refus qu'un lien mort.
 
 ## Contrat
 
@@ -63,17 +66,20 @@ transaction. notification-service applique ce fait comme les autres faits du com
 - `userId` ici, `id` dans le type `Associe` de l'écran.
 - `nom` peut être `null`. L'écran afficherait alors « Ancien associé », ce qui serait faux pour une personne en place.
 
-## Vu en passant, pas traité ici
+## Deux défauts voisins, corrigés ici
 
-- **Un invité suspendu puis réactivé reste bloqué.** Le compte passe à `ACTIVE` sans mot de passe : son invitation est refusée (il n'est plus
-  `INVITED`) et « mot de passe oublié » ne lui envoie rien. Un `PATCH` à `ACTIVE` sur un invité fait la même chose.
-- **Accepter une invitation pendant une suspension.** `activateUser` écrit `ACTIVE` sans revérifier le statut lu avant la transaction. La fenêtre
-  est courte.
+- **Un invité suspendu puis réactivé restait bloqué.** Le compte passait à `ACTIVE` sans mot de passe : son invitation était refusée (il
+  n'était plus `INVITED`) et « mot de passe oublié » ne lui envoyait rien. **D-1353-9** : on reconnaît l'invité à son lien d'invitation, que
+  seule l'activation retire. L'absence de mot de passe ne suffit pas : les comptes de démonstration n'en ont pas non plus. La réponse et le
+  fait émis disent `INVITED`.
+- **Une suspension pouvait être écrasée par une acceptation simultanée.** **D-1353-10** : la condition « encore invité, pas supprimé » est dans
+  l'écriture elle-même (`activateUser`), et l'acceptation échoue si rien n'a été écrit.
 
 ## Preuves
 
 Joué le 25/12 avec l'outil léger, qui ne vérifie pas les types : les essais des deux routes, de la règle
 des associés, de la gestion des membres et de l'écran du support, verts ; l'e2e `moi-droits-dirigeant` (21/21) et l'e2e du contrat OpenAPI
-(15/15), verts ; 27 mutants sur 28 tués. Le dernier (E7, l'acceptation d'une invitation) attend Jest.
+(15/15), verts ; 27 mutants sur 28 tués. Le dernier (E7, l'acceptation d'une invitation) attend Jest. Après l'ajout des
+AC-7 et AC-8 : gestion des membres 19/19, comptes 38/38, authentification 92/92, verts à l'outil léger.
 
 **Pas encore joué** : types, lint, build, `openapi.json` régénéré, Jest complet, e2e complets, mutations par Jest. Le lot : `_wt-b-auth-1353.etapes.txt`.
