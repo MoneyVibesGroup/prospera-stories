@@ -54,14 +54,20 @@ L4 du contrat est devenue STORY-1373.
 - **D-1344-5** : la garde joue la **validation** et la **configuration** de l'image, pas son démarrage. Un refus qui vient à la construction d'un module se voit en L5.
 - **D-1344-6** : la publication refuse aussi une version où un service en exige un autre, absent (`DEPENDANCE_ABSENTE`), et un correctif dont le raccordement change (`RACCORDEMENT_DIFFERENT`).
 - **D-1344-7** (pour L3) : les scripts de comptes de fiscal, paiement et notification **créent un compte de maintenance**. L'instance n'en garde aucun : il est créé avec un mot de passe jeté, puis supprimé dans le même conteneur.
+- **D-1344-9** : `notification` est du socle, et auth l'exige : sans elle, ni mot de passe oublié, ni invitation, ni vérification d'adresse. `ORGANISATION_PLATEFORME_ID` y vaut l'organisation du client ; `ORGANISATION_PLATEFORME` de paiement est omise (le registre des encaissements de Money Vibes n'existe pas chez un client).
+- **D-1344-10** : chaque variable que lit une image est posée, ou rangée dans `omises` avec sa raison ; la garde refuse le reste (`VARIABLE_NON_DECLAREE`).
+- **D-1344-11** : `MAIL_HOST` et `MAIL_FROM` sont dits par le client à l'installation, qui n'est pas finie sans eux. Les services démarrent quand même.
+- **D-1344-12** : `--docker` (une fausse commande pour les essais) n'est acceptée qu'avec une clé de signature de test.
 - **D-1344-8** : un agent d'avant `contrats-agent-v1.16` refuse un manifeste qui porte un raccordement. Les agents se mettent à jour d'abord ; aucun client n'est installé.
 
 ## Limites dites en 1.0
 
 - Les secrets passent dans l'environnement du processus : l'administrateur du serveur peut les lire (README du gabarit).
 - Kafka et Redis n'ont pas de mot de passe ; la séparation tient aux réseaux, un par espace (écart à AD-34).
-- Mémoires et chemins des adresses publiques provisoires : les premières se mesurent en L5, les seconds se fixent en STORY-1374.
-- Écrans, BFF, kyc, assurance et distribution n'ont pas de raccordement : une version qui les porterait est refusée.
+- **Mémoire, à mesurer en L5** : la somme des limites est de 7 296 Mio par espace pour les quatorze services, soit 14,6 Go pour l'essai et le réel, sans Mongo, Kafka, Karapace, MinIO ni l'agent, alors que le minimum annoncé est de 16 Gio. Si la mesure ne tient pas : l'essai s'arrête hors des mises à jour, ou le minimum monte.
+- Chemins des adresses publiques provisoires : ils se fixent en STORY-1374.
+- **Le premier administrateur** d'une instance neuve n'a pas de chemin écrit : le catalogue fait naître une organisation à la demande d'un administrateur de la plateforme, qui n'existe pas chez un client. À décider avant la première installation.
+- L'écran (la coque) arrive avec STORY-1374. Écrans, BFF, kyc, assurance et distribution n'ont pas de raccordement : une version qui les porterait est refusée.
 
 ## Questions au PO, arbitrées par délégation le 2026-12-25
 
