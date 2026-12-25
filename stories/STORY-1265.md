@@ -66,6 +66,20 @@ de financement lit la version en vigueur sans changer d'appel.
 - **D-1265-12 — La trace** : la version porte qui l'a publiée et quand, sa source ; le brouillon, qui l'a modifié et
   quand ; la relecture, qui l'a saisie et quand.
 
+## Amendement du 2026-12-24 (AP-50, `bilan-service` #248, non fusionnée au moment d'écrire)
+
+- **D-1265-3, précisé** : le droit est porté par l'administrateur plateforme seul (Q-B-L8-6 ; il n'y a pas d'« opérateur catalogue »).
+- **D-1265-8, étendu** : une banque peut avoir ses réglages d'une pièce de sa liste (`propres`) et ses décotes (`decotes`), comme ses `seuils` ;
+  absents, elle reprend la générique, qui n'en porte jamais. Une valeur propre sur une pièce qu'elle ne demande pas :
+  `EXIGENCES_PIECE_NON_DEMANDEE`. Chaque seuil a ses bornes (plus « 0 à 1 000 »), « de » reste sous « à » pour les apports, et le
+  refus rend `details: {chemin, min, max}`. Tant que le nom d'une pièce contient « de moins de N mois », sa validité ne change pas :
+  `EXIGENCES_LIBELLE_PORTE_LA_DUREE`.
+- **D-1265-9, étendu** : l'état rend `brouillon.differences`, avec des libellés au lieu des codes ; une différence de la générique porte
+  `touche` et `garde` (les banques qui la reprennent, celles qui ont la leur).
+- **D-1265-6 et D-1265-7, étendus** : `POST /versions` accepte la `revision` relue (autre : 409 `CONFLIT_CONCURRENT`) ; une révision ne
+  ressert jamais, même après un abandon ou une publication.
+- **D-1265-10, étendu** : la relecture rend qui l'a saisie et quand.
+
 ## Critères d'acceptation
 
 1. **Étant donné** un porteur de `catalog:read` **quand** il lit la route **alors** il voit la 1.0 en vigueur (« à relire
