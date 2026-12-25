@@ -108,6 +108,8 @@
 | 96 | STORY-1395 la charge et la réassurance pour la direction (demande de PRA-109) | C | `prospera-assurance-service` | **code** (25/12) : à intégrer par le poste 1 (après #34) ; `MNV-1395` sur `MNV-1394` | assurance #35 |
 | 97 | STORY-1396 la déclaration complète et les pièces demandées (demandes de PRA-104) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 (après #64) ; `MNV-1396` sur `MNV-1392` | sinistres #65 |
 | 98 | STORY-1397 files paginées, gestes du dossier, schémas de réponse, libellés (demandes de PRA-103) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 (après #65) ; `MNV-1397` sur `MNV-1396` | sinistres #66 |
+| 99 | STORY-1400 la portée de l’art. 231 : délais et pénalité au corporel automobile seul (défaut vu à PRA-106) | C | `prospera-sinistres-service` | en cours (25/12) | — |
+| 100 | STORY-1401 registre des réclamations et file de décision (demandes de PRA-105 et PRA-106) | C | `prospera-sinistres-service` | réservée (25/12) | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.

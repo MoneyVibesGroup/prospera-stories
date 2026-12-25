@@ -12,6 +12,7 @@
   1366 → 1368 → 1369** ; 1367 repart de `MNV-1340`. Écrans (`prospera-app`) : PRA-100 → 108. PRD amendé :
   `prds/prd-assurance-2026-11-13/amendement-2026-12-25-recherche-cima.md`. Sans Docker, sans paiement. Suivi :
   `coordination/journal-poste-2.md`.
+- 🖥 STORY-1400 et 1401 — réservées par le poste 2 (25/12) : portée de l’art. 231, puis registre des réclamations et file de décision (`prospera-sinistres-service`).
 - 🖥 STORY-1397 — **code** : sinistres PR #66 (`MNV-1397`, tête `66cb72f`, base `MNV-1396`), non fusionnée, à intégrer par le poste 1 (après #65). Files paginées, gestes ouverts et fermés, schémas de réponse, libellés. **Reste à prouver sur le poste 1** : Docker, pile réelle, rebase. Fiche : `stories/STORY-1397.md`.
 - 🖥 STORY-1396 — **code** : sinistres PR #65 (`MNV-1396`, tête `30c919e`, base `MNV-1392`), non fusionnée, à intégrer par le poste 1 (après #64). Circonstances de la déclaration, pièces demandées, rapport de police conditionnel. **Reste à prouver sur le poste 1** : Docker, MongoDB et Kafka réels, rebase. Fiche : `stories/STORY-1396.md`.
 - 🖥 STORY-1395 — **code** : assurance PR #35 (`MNV-1395`, tête `b492f12`, base `MNV-1394`), non fusionnée, à intégrer par le poste 1 (après #34). La charge et la réassurance pour la direction : `GET /api/v1/assurance/charge`, lecture seule ; payé, recours, primes « non disponibles ». **Reste à prouver sur le poste 1** : droit `assurance:etats:consulter` dans `auth-service`, `docker compose up`, e2e sur la pile. Fiche : `stories/STORY-1395.md`.
