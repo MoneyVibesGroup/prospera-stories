@@ -103,7 +103,7 @@
 | 91 | STORY-1385 les données dont les écrans ont besoin (demandes de PRA-100 et PRA-101 ; AC-12 de 1323 amendé ; `1382` était prise par B) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1385` sur `MNV-1366` ; porte aussi les champs de la fiche d’appel (PRA-102) | sinistres #60 ; stories #1966, #1968, #1971 |
 | 92 | STORY-1388 noter un appel ou une visite (« Noter l’appel », demande de PRA-102, Q-102-2) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1388` sur `MNV-1385` | sinistres #61 ; stories #1977, #1978, #1979 |
 | 93 | STORY-1392 les faits `dossier.ouvert`, `.cloture`, `.rouvert` émis ; carte brune CEDEAO et compagnie adverse au dossier et au fait (demandes de 1367) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 (après #63 et plateforme #84) ; `MNV-1392` sur `MNV-1369` | sinistres #64 ; plateforme #88 |
-| 94 | PRA-109 jetons de marque et marque blanche dans la coque ; PRA-100 à 102 au style v2 | C (écran) | `prospera-app` | en cours (25/12) ; base `pra-102` | — |
+| 94 | PRA-109 jetons de marque et marque blanche dans la coque ; PRA-100 à 102 au style v2 | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #12) ; base `pra-102` | app #13 |
 | 95 | STORY-1394 T2 : carte brune et recours par compagnie ; provision à zéro à `dossier.cloture`, rétablie à `.rouvert` (demandes de 1392) | C | `prospera-assurance-service` | en cours (25/12) ; `MNV-1394` sur `MNV-1367` | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
@@ -245,6 +245,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | PRA-101 la recherche unique | app #11 (base `pra-100`) | #10 fusionnée ; sinistres #43 → #45 et la pile jusqu’à `MNV-1381` ; reconstruction de l’index ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1385 données des écrans | sinistres #60 (base `MNV-1366`) | sinistres jusqu’à `MNV-1366` ; `ASSURANCE_URL` pour la police de la fiche ; Integration Gate (fiche « Livraison ») | — |
 | PRA-102 la fiche d’appel | app #12 (base `pra-101`) | #11 fusionnée ; sinistres jusqu’à `MNV-1381` (puis `MNV-1385` pour les noms) ; Integration Gate (fiche « Livraison ») | — |
+| PRA-109 marque et style v2 | app #13 (base `pra-102`) | #12 fusionnée ; sinistres jusqu’à `MNV-1385` (échéancier) ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1388 appels et visites | sinistres #61 (base `MNV-1385`) | sinistres jusqu’à `MNV-1385` ; les deux droits `sinistres:contact:*` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1368 le procès-verbal | sinistres #62 (base `MNV-1388`) | sinistres jusqu’à `MNV-1388` ; le droit `sinistres:proces-verbal:suivre` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1369 la notification numérique | sinistres #63 (base `MNV-1368`) | #62 fusionnée ; le droit `sinistres:denonciation:recevoir` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
@@ -362,3 +363,21 @@ Dans `src/modules/rbac/table-d-acces-assurance.ts`, déclarer un droit hors jeto
 **Bloquante avant la mise en service de la dénonciation** : sans ce droit, `POST …/dossiers/{id}/denonciation` répond 403 à tous.
 Dans `src/modules/rbac/table-d-acces-assurance.ts`, déclarer un droit hors jeton du module `sinistres` :
 `['sinistres:denonciation:recevoir', ['ACC', 'GEST', 'RESP']]`. Aucun autre rôle. Rôles composés et surcharges intacts.
+
+## Demande au groupe B — réglages de marque de l’organisation (PRA-109, 25/12)
+
+Non bloquant ; sans eux la coque applique la marque Prospera. L’`accueil` de l’état publié porte nom, logo et deux
+couleurs (`additionalProperties: false`). Il manque : `couleurs.barre`, `police` (`montserrat` | `source-sans` |
+`work-sans`), `propulseParProspera` ; un logo servi à la **même origine** (l’URL présignée de MinIO est refusée par la
+CSP) ; et une route de réglage de la marque, que le moteur d’installation dépose à la pose.
+
+## Demande à `sinistres` — la page de la direction et le gestionnaire (PRA-109, 25/12)
+
+Non bloquant ; l’écran dit « non disponible ». Historique sur 4 et 12 mois ; charge par contrat et part des
+réassureurs ; synthèse pour l’autorité de contrôle (CRCA) ; pièces attendues groupées par type (« une relance,
+plusieurs dossiers »).
+
+## Constat de la coque — CSP et `sonner` (PRA-109, 25/12)
+
+`sonner` injecte sa feuille de style sans nonce : la CSP la refuse sur chaque page (console du navigateur). Antérieur à
+PRA-109, non corrigé ; à traiter dans une story de coque.
