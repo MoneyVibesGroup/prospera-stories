@@ -1,6 +1,6 @@
 # STORY-1389 : sur site, les échéances suivent l'horloge scellée de l'agent
 
-Status: proposed. Fiche écrite le 2026-12-25 par A en relais, à relire par B. Aucun code.
+Status: proposed. Fiche écrite le 2026-12-25 par A en relais, acceptée par B le même jour. Aucun code.
 
 **Complexité :** moyenne (trois dépôts, un chemin réseau, peu de code)
 
@@ -19,11 +19,11 @@ Sur site, le catalogue lit l'horloge de la machine (`HorlogeDeLaPlateforme`). Re
 | # | Critère d'acceptation | Preuve attendue |
 |:--:|---|---|
 | AC-1 | L'exécuteur ouvre une **seconde écoute**, sur un autre port que 3403, qui ne sert **que** `GET /heure`. Toute autre route ou méthode y rend 404, `/decision`, `/support`, `/confiance` et `/health` compris | essai de chaque route de l'exécuteur sur la seconde écoute |
-| AC-2 | Le gabarit relie le catalogue de chaque espace, et lui seul, à cette écoute. Il ne joint pas le port 3403 ; l'essai et le réel ne se voient pas ; aucun port n'est publié sur la machine | juge, et vrai Docker |
+| AC-2 | Le gabarit relie le catalogue de chaque espace, et lui seul, à cette écoute. **Le port 3403 ne répond pas sur ce réseau-là** : l'exécuteur l'ouvre aujourd'hui sans adresse, donc sur tous ses réseaux. L'essai et le réel ne se voient pas ; aucun port n'est publié sur la machine | vrai Docker, depuis le conteneur du catalogue (le juge ne peut pas voir le port 3403) |
 | AC-3 | Le juge refuse tout autre service sur ce chemin, et un catalogue qui n'y est pas | un gabarit fautif par cas |
 | AC-4 | L'adresse est posée par le raccordement du catalogue. Sur site sans adresse, **le service refuse de démarrer** ; sur la plateforme, une adresse posée est refusée aussi | essais de démarrage |
-| AC-5 | Sur site, `HORLOGE_DE_REFERENCE` lit l'agent, délai court, et rend `horlogeId: SCELLEE` et le numéro de l'heure de référence. Une réponse hors contrat vaut une panne | essais, réponses fausses comprises |
-| AC-6 | Agent injoignable, heure lue depuis plus de 5 minutes, ou anomalie : `HORLOGE_INDISPONIBLE`. Aucune échéance ne tombe ni ne se reporte, l'état publié courant est gardé. **Jamais de repli sur l'horloge de la machine** | essais, et une mutation qui remet `new Date()` |
+| AC-5 | Sur site, `HORLOGE_DE_REFERENCE` lit l'agent, délai court, et rend `horlogeId: SCELLEE` et le numéro de l'heure de référence. Entre deux lectures, l'heure avance au **temps mesuré** (`performance.now()`), et les 5 minutes d'AC-6 se comptent de même : avec `Date.now()`, reculer la date du poste rajeunirait la dernière lecture. Une réponse hors contrat, champ `anomalie` absent compris, vaut une panne | essais, réponses fausses comprises ; mutation vers `Date.now()` |
+| AC-6 | Agent injoignable, heure lue depuis plus de 5 minutes, ou anomalie : `HORLOGE_INDISPONIBLE`. Aucune échéance ne tombe ni ne se reporte, l'état publié se calcule sur la **dernière heure scellée lue**, gardée en base (instant et numéro) et rendue comme `dernierInstantConnu`, même après un redémarrage. Jamais aucune heure lue : 503 `HORLOGE_INDISPONIBLE`, jamais « expiré » par défaut. **Jamais de repli sur l'horloge de la machine** | essais, et une mutation qui remet `new Date()` |
 | AC-7 | Une correction signée de l'heure annule puis recalcule les tâches en attente, sans nouvelle action de personne, en avant comme en arrière. Une heure rejouée ne crée rien | essai avec correction dans les deux sens |
 | AC-8 | Au redémarrage du catalogue, les échéances manquées sont rejouées à l'heure scellée, une seule fois | essai |
 | AC-9 | Plus aucune décision d'échéance sur l'horloge de la machine (voir Repères) : une garde refuse un appel sans heure | garde, et mutation |
@@ -38,7 +38,7 @@ Sur site, le catalogue lit l'horloge de la machine (`HorlogeDeLaPlateforme`). Re
 - L'avance de recette (`RECETTE_HORLOGE_AVANCE_JOURS`) ne s'applique pas sur site.
 - Ne pas confondre avec la base restaurée (STORY-1382), qui n'a pas besoin de l'époque.
 
-## Reste à trancher par B
+## Tranché par B (2026-12-25)
 
-1. **« En anomalie »** : `GET /heure` ne dit aujourd'hui aucune anomalie. Proposition de A : ajouter un champ `anomalie` (`null` ou un code). Seuls comptent un journal de l'agent retouché et un magasin illisible. Une horloge en arrière après un long arrêt n'en est **pas** une : AD-5 l'accepte jusqu'au prochain contact.
-2. **Lecture d'un module pendant une panne de l'agent**, quand le catalogue vient de redémarrer et n'a encore lu aucune heure. Proposition de A : rendre l'état publié gardé en base ; s'il n'y en a pas, 503 `HORLOGE_INDISPONIBLE`, comme aujourd'hui. Jamais « expiré » par défaut.
+1. **`anomalie`** : champ toujours rendu par `GET /heure`, `null` ou `JOURNAL_RETOUCHE`. C'est un ajout au contrat de l'agent (`contrats-agent-v1.19`). Un magasin illisible ne peut pas répondre : c'est une panne, pas un code. `RECUL_LOCAL` n'en est pas une, l'heure vient alors du miroir ; une horloge en arrière après un long arrêt non plus (AD-5). La chaîne du journal n'est pas relue à chaque appel : résultat gardé une minute au plus.
+2. **Redémarrage du catalogue pendant une panne de l'agent** : la dernière heure scellée lue (AC-6), et non l'état gardé dans `etats_emis`, qui n'est que la mémoire de l'émetteur, sans interrupteurs ni droits. Le type et `lecture-etat-publie.service.ts` savent déjà calculer avec `dernierInstantConnu`. Même règle pour `projects.service.ts` et `entitlement-response.dto.ts`.
