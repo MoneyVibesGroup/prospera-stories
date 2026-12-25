@@ -20,7 +20,8 @@ Des champs et des pièces sont chiffrés en base par des clés nées sur la mach
 |:--:|---|---|
 | AC-1 | Chaque jeu du réel, **incrément horaire compris**, porte une pièce `cles` chiffrée, prise au même instant que la base | essai : une clé née entre deux jeux est dans le suivant |
 | AC-2 | Un jeu sans cette pièce, ou dont la pièce ne s'ouvre pas, n'est pas restaurable et le dit ; il n'est jamais proposé comme point de restauration | essai par faute |
-| AC-3 | Une clé neuve du réel est sur le second support **avant** que son service démarre avec elle ; second support absent : le service attend, et le bilan le dit | essai : coupure entre les deux gestes |
+| AC-3 | Une clé neuve du réel est sur le second support **avant** que son service démarre avec elle ; second support absent : **refus, pour le réel seulement**, l'essai n'attend pas | essai : coupure entre les deux gestes, support absent |
+| AC-3 bis | Le second support est un prérequis **vérifié avant de commencer** l'installation (monté, inscriptible, distinct du disque), avec les autres motifs du montage | essai du montage |
 | AC-4 | Restaurer remet les clés du jeu, services arrêtés, avant tout redémarrage, et réécrit la liste des clés nées ; une coupure au milieu se rejoue | essai, coupure à chaque geste |
 | AC-5 | Le test mensuel relit au moins une valeur chiffrée avec la clé restaurée, dans le projet jetable ; aucune clé n'en sort | essai, vraie passe |
 | AC-6 | Les comptes et les jetons entre services ne sont pas dans la pièce : ils se recréent. Aucune clé du réel n'entre dans l'essai | essai |
@@ -44,4 +45,4 @@ La rotation d'une clé de données (rechiffrer la base). Le chiffrement du disqu
 ## Reste à trancher
 
 - **Au juriste** : le texte de l'écrit signé à la remise de la clé de secours. Le principe est arbitré (fiche 1344).
-- **À B** : AC-3 sans second support monté. Proposé : refuser, car une clé qui n'existe qu'à un endroit est une donnée déjà perdue.
+- Tranché par B : sans second support, on refuse, pour le réel seulement (AC-3).

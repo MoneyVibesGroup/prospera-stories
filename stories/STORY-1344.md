@@ -100,7 +100,7 @@ L4 du contrat est devenue STORY-1373.
 
 ## À reporter dans les fiches 1373, 1374 et 1375
 
-Ces fiches n'existent pas encore ; leurs numéros sont réservés au tracker. À recopier quand elles s'écrivent.
+Écrites le 2026-12-25, dans la même PR : ces points y sont repris.
 
 - **STORY-1373** : l'étiquette `prospera.recette` dit quels secrets lit un service, pas leur valeur. Un secret renouvelé sous le même nom ne le recrée donc pas : le renouvellement devra le faire lui-même. S'y ajoute I6 : la restauration remplace les clés, services arrêtés, refuse un jeu sans sa pièce de clés et réécrit la liste des clés nées.
 - **STORY-1374** : Traefik est fixé en v3.3.7, qui date de mai 2025. Choisir une version encore corrigée avant la première instance.

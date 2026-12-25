@@ -18,9 +18,9 @@ L'agent refuse une version dont une image manque (`IMAGE_ABSENTE`), et rien n'en
 
 | # | Critère d'acceptation | Preuve attendue |
 |:--:|---|---|
-| AC-1 | L'agent obtient les images d'une version, socle et agent compris, par le contact ; sur un site coupé, par l'archive déposée (FR-22). Seul le contact sort | essais des deux chemins |
+| AC-1 | L'agent obtient les images d'une version, socle et agent compris, **une archive par image, au format OCI**, tirée de la centrale en mTLS par le contact ; sur un site coupé, les mêmes archives déposées (FR-22). Une seule façon de les lire ensuite | essais des deux chemins |
 | AC-2 | Chaque image est comparée à l'empreinte du manifeste signé **avant** d'être utilisable ; une image fausse est effacée et dite | essai, image retouchée |
-| AC-3 | L'image chargée se retrouve par la référence que l'agent emploie, empreinte comprise (`docker load` peut la perdre) | vrai Docker |
+| AC-3 | L'image chargée se retrouve par la référence que l'agent emploie, empreinte comprise (l'archive OCI garde l'index et l'empreinte ; `docker load` peut les perdre) | vrai Docker |
 | AC-4 | Une coupure reprend où elle en était ; le disque est mesuré avant de commencer (`DISQUE_INSUFFISANT`) | essais |
 | AC-5 | **Une image inchangée garde la même référence d'une version à l'autre** ; sinon Compose recrée un service qui n'a pas changé | garde de publication |
 | AC-6 | Les images de la version en service et de la précédente ne sont jamais effacées ; les plus anciennes le sont | essai |
@@ -38,5 +38,5 @@ L'agent refuse une version dont une image manque (`IMAGE_ABSENTE`), et rien n'en
 
 ## Reste à trancher
 
-- **À B** : le transport en ligne. Proposé : une archive par image, tirée de la centrale en mTLS et reprise par morceaux ; un registre serait une unité de plus à tenir.
+- Tranché par B : pas de registre, un seul chemin pour les sites en ligne et coupés. AD-9 est amendée (prospera-stories #1970).
 - **Au juriste** : la forme de l'offre du code source (AGPL-3.0), dans l'archive ou par une adresse.
