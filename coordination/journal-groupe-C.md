@@ -1225,6 +1225,7 @@ seulement.
 
 ## ⚠ Contrats
 
+- **2026-12-25, poste 2 — STORY-1369 (`prospera-sinistres-service`, la notification numérique ; annoncé avant le code ; → `prospera-app`, `auth-service`, 1296/1297).** Routes `GET` et `POST /api/v1/sinistres/dossiers/{id}/denonciation` ; droit `sinistres:denonciation:recevoir` ; offre : état `DENONCEE`, champ `denonciations` ; paramètre `offre` `2026.2`. Fiche : `stories/STORY-1369.md`.
 - **2026-12-25, poste 2 — STORY-1368 (`prospera-sinistres-service`, le procès-verbal ; annoncé avant le code ; → `prospera-app`, `auth-service`).** Routes `GET` et `POST /api/v1/sinistres/dossiers/{id}/proces-verbal`, `POST …/proces-verbal/relance`, `POST …/proces-verbal/a-corriger` ; droit neuf `sinistres:proces-verbal:suivre` ; champ `procesVerbal` du dossier. Au corporel automobile, le PV ne bloque plus la complétude du dossier. Aucun fait Kafka neuf.
 
 - **2026-12-25, PRA-101 — la recherche unique (`prospera-app` #11, poste 2 ; → `sinistres`, B).** Consomme `GET sinistres/recherche` (tous les filtres), `sinistres/gestionnaires`, `journal/mon-historique`, `/moi/droits`. Aucune route neuve. Demandes à `sinistres-service` : assuré, date de survenance, immatriculation, libellé de la dernière action et total des pièces dans la ligne de résultat ; noms à côté des identifiants ; numéro, assuré et statut dans « mon historique » (journal du poste 2). Coque : descripteur `rechercheGlobale` (bouton et « / »). Fiche : `frontend-stories/PRA-101.md`. — poste 2
