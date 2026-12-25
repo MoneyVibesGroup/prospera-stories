@@ -1,6 +1,6 @@
 # STORY-1395 : la charge et la réassurance pour la direction
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-25 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-25 **avant le code** ; code rendu le 2026-12-25 : assurance PR **#35** (`MNV-1395`, tête `b492f12`, base `MNV-1394`), non fusionnée.
 
 **Complexité :** moyenne (lecture seule sur les mouvements et les cessions).
 
@@ -41,3 +41,23 @@ Status: in-progress (poste 2) — fiche écrite le 2026-12-25 **avant le code**.
 ## Contrat
 
 `GET /api/v1/assurance/charge[?mois=AAAA-MM]` → `{periode: {type, du, au, arrete, provisoire}, devise, produitLe, charge: {brute, dossiers, partielle, paye, repartition: {base, conservee, reassureurs: {montant, pourcent, parTraite}, coassureurs: {montant, pourcent, parCompagnie}}, nonDecomposee: {montant, dossiers}, source}, provisionsOuvertes: {brutes, dossiers, partCoassureurs, recuperableTraites, nettes, nonDecomposees, automobile: {montant, pourcent, sansBranche}, source}, recoursAEncaisser, evolution: [{mois, arrete, provisoire, brute, nette, brutSansDecomposition, ecartBrute, ecartNette, source}], sinistresSurPrimes, sansSurvenance: {dossiers, brut}, tronque}`. Aucune collection, aucun fait.
+
+---
+
+## Livraison (poste 2)
+
+**Base :** `origin/MNV-1394` (tête `e033509`).
+
+**Prouvé (sans Docker) :** `tsc` 0, lint 0, `nest build` ; unitaires 143 suites, 2 806 tests (client Kafka doublé hors dépôt) ; e2e 20 suites, 437 tests (dont `assurance-charge`) ; 31 mutations sur 31 rouges. Aucune collection ni requête Mongo neuve (`alArrete`, `contextesDe` de 1337 et 1339) : pas de mongod pour cette story.
+
+**Écarts**
+
+- La maquette montre « recours à encaisser » : `assurance` n'en reçoit aucun montant, la lecture le dit.
+- « 3 509 sinistres » de la maquette : `charge.dossiers` compte les sinistres de la période qui ont une provision ; un sinistre jamais provisionné n'est pas connu ici.
+- Les pourcentages portent sur la base décomposée : avec des lignes sans traité, ils ne somment pas la charge entière (`nonDecomposee` le dit).
+- Un mois passé n'a de chiffres que depuis que les mouvements sont tenus par Prospera.
+- Les trois invariants du service (portée dossier, périmètre `compta-cima`, devise) ont été complétés pour le contrôleur neuf.
+
+**Demande à `auth-service`** (déjà au journal pour STORY-1367, non livrée) : `assurance:etats:consulter` pour `DG`, `DT`, `RESP`, `AUD`, `CPT`. **Bloquante** : sans elle, la route répond 403 à tous.
+
+**Reste au poste 1 :** pile assurance jusqu'à #34 ; rebase ; droits dans `auth-service` ; `docker compose up` (câblage de `ChargeService`), e2e sur vrai MongoDB, temps de réponse à volume (cinq arrêtés au plus, 20 000 dossiers chacun).

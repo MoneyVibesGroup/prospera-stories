@@ -105,7 +105,7 @@
 | 93 | STORY-1392 les faits `dossier.ouvert`, `.cloture`, `.rouvert` émis ; carte brune CEDEAO et compagnie adverse au dossier et au fait (demandes de 1367) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 (après #63 et plateforme #84) ; `MNV-1392` sur `MNV-1369` | sinistres #64 ; plateforme #88 |
 | 94 | PRA-109 jetons de marque et marque blanche dans la coque ; PRA-100 à 102 au style v2 | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #12) ; base `pra-102` | app #13 |
 | 95 | STORY-1394 T2 : carte brune et recours par compagnie ; provision à zéro à `dossier.cloture`, rétablie à `.rouvert` (demandes de 1392) | C | `prospera-assurance-service` | **code** (25/12, corrigé : provision rouverte « à confirmer ») : à intégrer par le poste 1 (après #33 et plateforme #88) ; `MNV-1394` sur `MNV-1367` | assurance #34 |
-| 96 | STORY-1395 la charge et la réassurance pour la direction (demande de PRA-109) | C | `prospera-assurance-service` | en cours (25/12) ; `MNV-1395` sur `MNV-1394` | — |
+| 96 | STORY-1395 la charge et la réassurance pour la direction (demande de PRA-109) | C | `prospera-assurance-service` | **code** (25/12) : à intégrer par le poste 1 (après #34) ; `MNV-1395` sur `MNV-1394` | assurance #35 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -255,6 +255,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1367 les états trimestriels T1 et T2 | assurance #33 (base `MNV-1380`, codée sans Docker sur le poste 2) | pile assurance jusqu’à #32 d’abord ; rebase ; `AUTH_SERVICE_URL` au compose ; droits `assurance:etats:*` dans `auth-service` ; `docker compose up`, suites Kafka et de câblage, e2e sur la pile | |
 | STORY-1392 faits du cycle, carte brune | sinistres #64 (base `MNV-1369`) ; plateforme #88 (base `MNV-1350`) | plateforme #84 puis #88 ; sinistres jusqu’à #63 ; sujets Kafka et schémas ; Integration Gate (fiche « Livraison ») | |
 | STORY-1394 T2 et provision au cycle | assurance #34 (base `MNV-1367`, codée sans Docker sur le poste 2) | plateforme #84 puis #88 ; pile assurance jusqu’à #33 ; rebase ; sujets Kafka et schémas ; Integration Gate (fiche « Livraison ») | |
+| STORY-1395 charge et réassurance pour la direction | assurance #35 (base `MNV-1394`, codée sans Docker sur le poste 2) | pile assurance jusqu’à #34 ; rebase ; `assurance:etats:consulter` dans `auth-service` ; `docker compose up`, e2e sur la pile | |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 
@@ -412,3 +413,8 @@ et la `prochaineAction` de la fiche (relance comprise) : aujourd'hui l'écran le
   un blessé, un délit de fuite, ou un constat absent ou contesté.
 - `sinistres` : « qui déclare » et l'unité du procès-verbal au corps de déclaration (présents dans la maquette).
 - `ged` : les sources `TELEPHONE` et `COURTIER`.
+
+## Demande à `auth-service` — la charge pour la direction (STORY-1395, 25/12)
+
+**Bloquante avant la mise en service** : `GET /api/v1/assurance/charge` se juge sur `assurance:etats:consulter`
+(`DG`, `DT`, `RESP`, `AUD`, `CPT`), demandé par STORY-1367 et pas encore au catalogue. Aucun code neuf.

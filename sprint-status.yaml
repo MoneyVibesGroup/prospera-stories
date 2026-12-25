@@ -579,12 +579,14 @@ reserved_ranges:
       Aujourd’hui, une lettre envoyée puis signée après une mise à jour du service peut s’imprimer autrement. À livrer avant la
       première donnée réelle.
   - range: "STORY-1395"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 (demande de PRA-109) — la charge et la réassurance pour la direction ; prospera-assurance-service"
     source_doc: "prospera-stories/stories/STORY-1395.md"
     reserved_on: "2026-12-25"
     note: >-
-      La page « La compagnie » dit « Qui porte la charge : non disponible ». Lecture seule, sans paiement ni Docker.
+      CODE (poste 2, 25/12) : assurance PR #35 (`MNV-1395`, tête `b492f12`, base `MNV-1394`), non fusionnée. GET
+      /api/v1/assurance/charge. Reste au poste 1 : pile jusqu’à #34, droit assurance:etats:consulter dans auth-service,
+      docker compose up, e2e sur la pile.
   - range: "STORY-1394"
     status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 (demandes de STORY-1392) — T2 : carte brune et recours par compagnie ; provision à zéro à la clôture, rétablie à la réouverture ; prospera-assurance-service"
