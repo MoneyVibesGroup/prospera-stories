@@ -85,11 +85,11 @@ La revue humaine et sa file (1349) ; `signauxBloquants`, suspension, escalade (1
 
 ## Livraison (poste 2)
 
-**Statut : `code`** (2026-12-25). Sinistres PR #51 (`MNV-1348`, tête `1d5a2d6`, base `MNV-1347`), non fusionnée.
+**Statut : `code`** (2026-12-25). Sinistres PR #51 (`MNV-1348`, tête `5bb2aea`, base `MNV-1347`), non fusionnée.
 
 **Ce qui est livré** (`src/modules/sinistres/fraude/`) : les neuf signaux en règles paramétrées, le score plafonné et ses
 quatre niveaux, l'historique, les quatre routes, la version des paramètres par compagnie, la lecture de la police, le
-balayage de nuit, le recalcul après écriture, trois collections. Hors du dossier neuf : module, manifeste (`c9d62f82`),
+balayage de nuit, le recalcul après écriture, trois collections. Hors du dossier neuf : module, manifeste (`4c7f67d3`),
 écran `FRAUDE`, file `sinistres-fraude`, `DepotDossiers.organisationsAvecDossiers()`.
 
 **Trouvé et corrigé à la source pendant le code :**
@@ -106,6 +106,8 @@ balayage de nuit, le recalcul après écriture, trois collections. Hors du dossi
 - 87 tests neufs dans `fraude/*.spec.ts` (MongoDB compris) et 3 dans `test/fraude.e2e-spec.ts` ; la suite en compte 192
   de plus, car trois de ces fichiers importent `recherche.spec` et rejouent ses 35 tests ;
 - sur MongoDB réel, les scores sont identiques à ceux calculés en mémoire ; balayage de 200 dossiers en 2,0 s ;
+- après le dernier commit (commit du manifeste cité) : 2 576 passés, 1 en échec, 1 sauté ; l'échec est un délai dépassé de
+  `dossiers.service.spec` sous charge, rejouée seule : 300/300 ;
 - 62 mutations, 62 rouges (trois survivaient à la première passe : détail changé à score égal, refus d'`assurance`,
   heure de nuit ; leurs tests sont ajoutés) ;
 - `tsc`, eslint, prettier sur les fichiers touchés et `nest build` propres.
