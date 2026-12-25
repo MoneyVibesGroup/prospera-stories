@@ -244,6 +244,10 @@ Codé dans `prospera-bilan-service`, branche `c-financement-fe153`, empilée sur
   devient `dateDocument` et `dateDepot` ; le document rendu porte `dateDocument`.
 - **D-1085-24 — Une seule banque** : `banqueId` facultatif sur la lecture du message et sur la demande enregistrée
   (`404 BANQUE_INTROUVABLE`) ; la demande garde la banque visée.
+- **D-1085-25 — La version du cabinet fournit la pièce** (D-156-8, point du PO arbitré le 24/12/2026) : la note de présentation ou le plan
+  d'affaires est `FOURNIE` dès que la version courante est celle que le cabinet a déposée, textes de l'écran ni complétés ni validés :
+  c'est ce fichier qui part à la banque. `source` porte alors `dateDepot` et `par`. Un nouveau rendu confirmé rend la règle d'avant.
+  Les lettres à signer ne changent pas.
 - **AC-15** : un extrait RCCM déposé sans date est refusé ; un extrait déjà là sans date n'est jamais `FOURNIE` et bloque `PRET`.
 - **AC-16** : trois relevés déposés l'un après l'autre restent tous les trois ; en remplacer ou en retirer un ne touche pas les deux autres.
 - **AC-17** : sur trois banques, aucune pièce n'est écrite deux fois dans le message ; la demande d'une banque ne porte que ses pièces.

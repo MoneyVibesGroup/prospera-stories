@@ -244,6 +244,29 @@ Codé dans `prospera-bilan-service`, branche `c-financement-fe155` (contrat anno
   Un dossier touché, pas encore remis, devient périmé : il se régénère. Pour une banque **déjà remise**, rien ne se régénère : une
   version figée sur l'ancienne lecture reste à jour et son visa n'est pas caduc.
 
+## Correctif du 2026-12-24 (trouvé en codant FE-142) — la raison d'une version périmée, l'ancienneté, un texte à trous
+
+Codé dans `prospera-bilan-service`, branche `c-financement-fe142` (contrat annoncé dans « ⚠ Contrats » du journal de C).
+
+- **D-1086-26** — `raisonsPeremption` sur chaque génération : `{ code, etape, changements: [{ libelle, nature }] }`. Une génération garde
+  désormais l'empreinte de chaque élément montré à la banque (un montant, un pro forma, une garantie, une pièce, un texte), pas
+  seulement l'empreinte de l'ensemble ; la lecture compare élément par élément. Codes : `PROJET`, `CHIFFRES`, `GARANTIES`, `PIECES`,
+  `TEXTES`, `ENTREPRISE`, `BANQUE`, `PIECE_EXPIREE`. Une génération d'avant ce correctif n'a que l'empreinte de l'ensemble : périmée,
+  elle rend une liste vide, « raison inconnue ». Rien n'est deviné, aucune migration.
+- **D-1086-27** — L'ancienneté de l'entreprise (en années) entrait dans l'empreinte au jour de la lecture : à la date anniversaire, une version
+  figée devenait périmée, son visa caduc et la remise refusée, sans que rien ait changé. Une génération se compare maintenant avec
+  l'ancienneté au jour où elle a été générée. L'empreinte elle-même ne change pas : la retirer aurait périmé toutes les versions figées.
+  Une pièce ou un pro forma qui expire périme toujours : la banque lirait « fournie » pour une pièce qui ne l'est plus.
+- **D-1086-28** — Figer refuse `409 TEXTE_A_PRECISER` si un texte imprimé dans le dossier de la banque contient encore « [à préciser : …] » ;
+  `details.textes` dit lequel, dans quel bloc et sur quelle ligne. Un Word déposé par le cabinet n'est pas relu : le dossier le cite
+  sans l'imprimer.
+  La même règle vaut pour **viser** et pour **remettre** une version figée avant elle. On le sait sans deviner : à jour, une version imprime
+  les textes d'aujourd'hui, que son empreinte couvre ; périmée, le visa et la remise étaient déjà refusés. La version n'est pas modifiée et
+  reste lisible, même déjà remise (elle ne se vise alors plus). Le remède : corriger le texte dans la demande en brouillon, régénérer, figer.
+- **D-1086-29** — Un bloc resté vide s'imprime « [À compléter : …] ». Cela arrive quand le profil a changé : le plan d'affaires commencé pour
+  une jeune société reste imprimé une fois la société établie, où la banque ne l'exige plus (et l'inverse pour la note). Figer, viser et
+  remettre refusent alors `409 BLOCS_A_COMPLETER` ; `details.documents` dit quel document, quelle section et quel bloc.
+
 ## Hors périmètre
 
 - AC-3 (D-1086-14), **livré le 02/12 (amendement ci-dessus)** ; la remise banque par banque, les compléments et la réponse (STORY-1107, 1108) ; l'écran (FE-142).
