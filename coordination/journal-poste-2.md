@@ -89,7 +89,7 @@
 | 77 | STORY-1367 les états trimestriels T1 et T2 (ouverts, clos, prestations payées, recours entre compagnies et carte brune) ; ce qui lit le payé « non disponible » (lot 10) | C | `prospera-assurance-service` | réservée (25/12) ; `MNV-1367` sur `MNV-1340` | — |
 | 78 | STORY-1368 le procès-verbal : réception qui arrête le suivi, relance en un geste à l’unité de police ou de gendarmerie, procès-verbal rectificatif sans écraser, dossier qui avance sans lui (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1368` sur `MNV-1366` | — |
 | 79 | STORY-1369 la notification numérique admise avec preuve de réception : mention de dénonciation de l’offre en nouvelle version, dénonciation reçue par voie numérique, moyens en paramètre (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1369` sur `MNV-1368` | — |
-| 80 | PRA-100 écran : socle `sinistres` : descripteur, droits, « Ma journée », emplacements | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 1 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 80 | PRA-100 écran : socle `sinistres` : descripteur, droits, « Ma journée », emplacements | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (avec sinistres #52, #53, auth #92, #93, catalogue #164) ; base `dev` | app #10 |
 | 81 | PRA-101 écran : la recherche unique | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 2 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 82 | PRA-102 écran : la fiche « répondre pendant l’appel » | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 2 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 83 | PRA-103 écran : ma file et le dossier : gestes ouverts et fermés avec motif | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 3 de la maquette modulaire (à valider) ; base `origin/dev` | — |
@@ -223,6 +223,12 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 
 Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `paie` 0.4.0 (1169) et `missions` 0.8.0
 (1240) ; publication des six paquets fiscaux de 1284 dans `balance-service`.
+
+**Écrans (poste 2)**
+
+| Story | PR de code | Préalable | Intégrée |
+|---|---|---|---|
+| PRA-100 module d’écran `sinistres` | app #10 (base `dev`) | sinistres #52, #53 ; auth #92, #93 ; catalogue #164 ; `sinistres-service` au compose racine ; Integration Gate (fiche « Livraison ») | — |
 
 ## Demandes reçues du poste 1
 
