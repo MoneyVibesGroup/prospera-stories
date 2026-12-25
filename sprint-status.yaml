@@ -744,7 +744,7 @@ reserved_ranges:
     reserved_on: "2026-12-24"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 9, codée le 2026-12-25 sans Docker : prospera-sinistres-service PR
-      #51 (`MNV-1348`, tête `1d5a2d6`, base `MNV-1347`), non fusionnée. Neuf signaux paramétrés, score à quatre niveaux,
+      #51 (`MNV-1348`, tête `5bb2aea`, base `MNV-1347`), non fusionnée. Neuf signaux paramétrés, score à quatre niveaux,
       historique, nuit ; aucun effet sur le dossier ; 62 mutations rouges. À intégrer par le poste 1 après #50 : reste
       `docker compose up`, suites Kafka et de câblage, balayage sur vrai Redis, police lue chez `assurance`, volume.
   - range: "STORY-1347"
