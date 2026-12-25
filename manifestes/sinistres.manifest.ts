@@ -408,6 +408,8 @@ export const MANIFESTE_SINISTRES = {
     'GET /api/v1/sinistres/crca/export', // STORY-1347 : le dossier de contrôle CRCA (document et tableur), figée
     'GET /api/v1/sinistres/fraude/dossiers/{dossierId}', // STORY-1348 : le score d’un dossier, ses signaux et son historique, figée
     'GET /api/v1/sinistres/fraude/parametres', // STORY-1348 : les signaux, les poids et les seuils en vigueur, figée
+    'GET /api/v1/sinistres/fraude/revues', // STORY-1349 : la file de revue de fraude, ordonnée (FR-131), figée
+    'GET /api/v1/sinistres/fraude/revues/{dossierId}', // STORY-1349 : les cycles de revue d’un dossier (FR-129), figée
     'GET /api/v1/instance/sinistres/{organisationId}/export',
   ],
 
