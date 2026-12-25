@@ -48,7 +48,7 @@ Les services gardent l'identifiant de la personne qui a agi, jamais son nom, et 
 |---|---|
 | La personne connectée | « par vous », calculé par l'écran sur l'identifiant |
 | Nom lu | « par Jean Sow » |
-| Compte fermé | « par Jean Sow (compte fermé) » : **proposition, à trancher par Fable** |
+| Compte fermé | « par Jean Sow (compte inactif) » : arbitré par Fable le 25/12, par délégation de l'utilisateur |
 | Nom non lu, absent ou `null` | « par un opérateur dont le nom n'a pas pu être lu » (tranché le 2026-12-25), sauf sur les installations (point 1 ci-dessous) |
 
 Écrans qui en profitent : le référentiel social du Togo (AP-53) et les installations (STORY-1343) d'abord, puis les exigences des banques (AP-50), dont l'écran lit aujourd'hui lui-même la liste des opérateurs (`useNoms`), et le taux des prêteurs.
@@ -76,9 +76,9 @@ Lus sur `origin/dev` d'auth, `aa2b525`.
 - Un rôle retiré reste dans le jeton 15 minutes au plus, comme partout.
 - `firstName` et `lastName` sont obligatoires en base, mais un espace passe la validation : d'où `nom: null`.
 
-## À trancher
+## Tranché
 
-1. **Installations (A, puis Fable)** : un membre du cabinet peut relancer un plan. Il est absent de la réponse, comme un inconnu : dire « un opérateur » serait faux. Proposition pour cet écran : « par une personne dont le nom n'a pas pu être lu ».
-2. **Compte fermé (Fable)** : « par Jean Sow (compte fermé) ».
+1. **Installations** : un membre du cabinet peut relancer un plan. Il est absent de la réponse, comme un inconnu : dire « un opérateur » serait faux. Pour cet écran : « par une personne dont le nom n'a pas pu être lu ». Arbitré par Fable le 25/12, par délégation de l'utilisateur.
+2. **Compte fermé** : « par Jean Sow (compte inactif) », arbitré par Fable le 25/12, par délégation de l'utilisateur.
 3. **Cabinet de démonstration (B)** : le semis retire le rôle à son propriétaire. **Tranché (B, 2026-12-25)** : il retire aussi la trace, ce compte n'étant jamais un opérateur.
 4. **Nom de la route et de la trace (B)** : **Tranché (B, 2026-12-25)** : `GET /admin/operateurs/noms` et `aEteOperateur`.
