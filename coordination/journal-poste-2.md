@@ -101,7 +101,7 @@
 | 89 | STORY-1380 la provision à zéro à la confirmation de fraude (FR-133, AD-11 ; demande de 1350), corporel signalé (EPIC-215) | C | `prospera-assurance-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1380` sur `MNV-1340` | assurance #32, plateforme #85 |
 | 90 | STORY-1381 lire la provision remise à zéro pour fraude ; le gestionnaire ne voit pas la fraude (demande de 1380, Q-PO-1348-3) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1381` sur `MNV-1350` ; volet auth : `MNV-1381-auth` sur `MNV-1363` | sinistres #57, auth #95 |
 | 91 | STORY-1385 les données dont les écrans ont besoin (demandes de PRA-100 et PRA-101 ; AC-12 de 1323 amendé ; `1382` était prise par B) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1385` sur `MNV-1366` ; porte aussi les champs de la fiche d’appel (PRA-102) | sinistres #60 ; stories #1966, #1968, #1971 |
-| 92 | STORY-1388 noter un appel ou une visite (« Noter l’appel », demande de PRA-102, Q-102-2) | C | `prospera-sinistres-service` | **en cours** (25/12) : fiche puis code ; `MNV-1388` sur `MNV-1385` | — |
+| 92 | STORY-1388 noter un appel ou une visite (« Noter l’appel », demande de PRA-102, Q-102-2) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1388` sur `MNV-1385` | sinistres #61 ; stories #1977, #1978, #1979 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -242,6 +242,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | PRA-101 la recherche unique | app #11 (base `pra-100`) | #10 fusionnée ; sinistres #43 → #45 et la pile jusqu’à `MNV-1381` ; reconstruction de l’index ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1385 données des écrans | sinistres #60 (base `MNV-1366`) | sinistres jusqu’à `MNV-1366` ; `ASSURANCE_URL` pour la police de la fiche ; Integration Gate (fiche « Livraison ») | — |
 | PRA-102 la fiche d’appel | app #12 (base `pra-101`) | #11 fusionnée ; sinistres jusqu’à `MNV-1381` (puis `MNV-1385` pour les noms) ; Integration Gate (fiche « Livraison ») | — |
+| STORY-1388 appels et visites | sinistres #61 (base `MNV-1385`) | sinistres jusqu’à `MNV-1385` ; les deux droits `sinistres:contact:*` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 
@@ -268,6 +269,17 @@ remasque à partir des chiffres et perd l’indicatif : afficher la valeur du se
 Non bloquant. `sinistres` ne nomme que les personnes de son registre des gestionnaires et des affectations : l’accueil, la
 direction ou l’auditeur restent « auteur non disponible ». Il faudrait un contrat qui rende « Prénom Nom » pour une liste
 d’identifiants de la même organisation, lisible avec le jeton de l’agent. Aucun appel n’est fait sans ce contrat.
+
+## Demande à `auth-service` (C, ou le poste 1 à l’intégration de #92) — ouvrir les appels et visites (STORY-1388, 25/12)
+
+**Bloquante avant la mise en service de « Noter l’appel »** : sans ces droits, les routes `sinistres/contacts` répondent 403 à tous.
+Dans `src/modules/rbac/table-d-acces-assurance.ts` (branches `MNV-1362`/`MNV-1363`/`MNV-1381-auth`, PR #92/#93/#95), déclarer deux droits
+hors jeton du module `sinistres` : `['sinistres:contact:noter', ['ACC', 'GEST', 'GREC', 'RESP']]` et
+`['sinistres:contact:consulter', ['ACC', 'GEST', 'GREC', 'RESP']]`. Aucun autre rôle. Rôles composés et surcharges intacts.
+
+La demande « nommer un auteur hors registre » (STORY-1385) pèse plus lourd : l’accueil note les contacts et reste sans nom.
+
+✅ Le point (1) de PRA-102 (appel reçu) est **fait** : STORY-1388 (sinistres #61).
 
 ## Demandes reçues du poste 1
 

@@ -588,13 +588,13 @@ reserved_ranges:
       moteur le prévoient déjà, le gabarit ne le fait pas. À livrer AVANT la première instance installée chez un client ; la version
       hébergée ne change pas.
   - range: "STORY-1388"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (demande de PRA-102, Q-102-2 ; écran Guichet de la maquette) — noter un appel ou une visite, ses suites (tâche, rappel, réclamation proposée), les contacts du jour et du dossier ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1388.md"
     reserved_on: "2026-12-25"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : réservée le 2026-12-25, sans Docker, sans toucher au paiement. Branche `MNV-1388` de
-      prospera-sinistres-service, base `MNV-1385` (PR empilée, non fusionnée). Fiche écrite avant le code.
+      prospera-sinistres-service, base `MNV-1385` (PR empilée, non fusionnée). Fiche écrite avant le code. CODE le 2026-12-25 : PR prospera-sinistres-service #61 ; à intégrer par le poste 1.
   - range: "STORY-1385"
     status: "code"
     owner: "Groupe C, assurance (FR-150, FR-151 ; demandes de PRA-100 et PRA-101) — les données dont les écrans ont besoin : nom de l'assuré et contexte sur les lignes de recherche et des files, noms à côté des identifiants, échéancier, charge par gestionnaire, dossier suspendu, schémas OpenAPI ; prospera-sinistres-service"
