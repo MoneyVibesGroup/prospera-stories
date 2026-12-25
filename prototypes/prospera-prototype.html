@@ -3398,6 +3398,31 @@
   .fin-offre { margin-top: 0.6rem; }
   .fin-conds { margin-top: 0.8rem; display: flex; flex-direction: column; gap: 0.4rem; padding: 0.7rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--content-bg); font-size: 0.84rem; }
   .fin-bank .dc-field select { height: 2.4rem; }
+  /* STORY-1378 : les prêteurs du pays */
+  .fin-bank .bk { display: flex; flex-direction: column; gap: 0.15rem; flex: 1 1 18rem; min-width: 0; font-size: 0.84rem; overflow-wrap: anywhere; }
+  .fin-bank .bk small, .fin-pr small, .fin-pr-l small { color: var(--muted-fg); font-size: 0.76rem; }
+  .fin-bank .dr { display: flex; gap: 0.6rem; align-items: flex-end; flex-wrap: wrap; flex: 0 1 auto; max-width: 100%; }
+  .fin-bank .dr .dc-field { min-width: min(15rem, 100%); }
+  .fin-bank .fin-notice { flex: 1 1 100%; }
+  .fin-pr { margin-top: 1rem; border: 1px solid var(--border); border-radius: 0.6rem; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.8rem; min-width: 0; }
+  .fin-pr h4 { margin: 0; font-size: 0.9rem; }
+  .fin-pr p { margin: 0; font-size: 0.82rem; }
+  .fin-pr .dc-field { max-width: 24rem; }
+  .fin-pr .dc-field select, .fin-pr .dc-field input { width: 100%; height: 2.6rem; }
+  .fin-pr fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .fin-pr legend { font-size: 0.82rem; font-weight: 700; padding: 0; }
+  .fin-pr [hidden] { display: none !important; }
+  .fin-pr-r { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+  .fin-pr-g { display: flex; flex-direction: column; gap: 1rem; }
+  .fin-pr-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 0.35rem; margin: 0.5rem 0; }
+  .fin-pr-l label { display: flex; gap: 0.55rem; align-items: flex-start; min-height: 2.75rem; padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: 0.5rem; font-size: 0.84rem; cursor: pointer; overflow-wrap: anywhere; }
+  .fin-pr-l label:hover { background: var(--hover-surface); }
+  .fin-pr-l label:has(input:checked) { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
+  .fin-pr-l label:has(input:disabled) { color: var(--muted-fg); cursor: default; background: var(--hover-surface); }
+  .fin-pr-l label span { display: flex; flex-direction: column; min-width: 0; }
+  .fin-pr-l input { margin-top: 0.2rem; flex: none; }
+  .fin-pr-b { border-top: 1px solid var(--border); padding-top: 0.8rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .fin-pr .btn { white-space: normal; height: auto; min-height: 2.2rem; }
   .fin-pc .t .fin-tag, .fin-pf .t .fin-tag { align-self: flex-start; margin-left: 0; margin-bottom: 0.1rem; }
   .fin-conds .fin-chk { flex: 0 0 auto; }
   table.fin-gar .fin-chk { flex: 1 1 auto; }
@@ -9972,7 +9997,7 @@
                   <p class="fin-def">Coût 31&nbsp;250&nbsp;000 FCFA TTC − apport 6&nbsp;250&nbsp;000 (20&nbsp;%) = <b>25&nbsp;000&nbsp;000</b> FCFA demandés · prêt d’investissement · 48&nbsp;mois, sans différé · chiffres de l’exercice 2025, le dernier exercice validé.</p>
                   <div class="dc-edit-foot"><span class="grow"></span>
                     <button class="btn btn-ghost" type="button" data-fin-go="liste">Annuler</button>
-                    <button class="btn btn-primary" type="button" data-fin-save>Enregistrer et choisir les banques</button></div>
+                    <button class="btn btn-primary" type="button" data-fin-save>Enregistrer et choisir les prêteurs</button></div>
                 </div>
 
                 <!-- ─── DÉTAIL ─── -->
@@ -9989,7 +10014,7 @@
                       <button class="btn btn-ghost btn-sm" type="button" data-fin-motif="abandon" data-fin-if="etat=brouillon|pret admin=1">Abandonner la demande</button>
                       <button class="btn btn-ghost btn-sm" type="button" data-fin-motif="brouillon" data-fin-if="etat=pret admin=1">Revenir au brouillon</button></div>
                     <p class="fin-meta"><b>25&nbsp;000&nbsp;000</b>&nbsp;FCFA demandés (coût 31&nbsp;250&nbsp;000 TTC − apport 6&nbsp;250&nbsp;000) · prêt d’investissement · 48&nbsp;mois · chiffres de l’exercice 2025</p>
-                    <nav class="fin-stepper" aria-label="Étapes de la demande"><button type="button" data-fin-step="projet"><i>1</i><span>Le projet</span><small data-fin-pill="projet"></small></button><button type="button" data-fin-step="banques"><i>2</i><span>Les banques</span><small data-fin-pill="banques"></small></button><button type="button" data-fin-step="pieces"><i>3</i><span>Les pièces</span><small data-fin-pill="pieces"></small></button><button type="button" data-fin-step="chiffres"><i>4</i><span>Les chiffres</span><small data-fin-pill="chiffres"></small></button><button type="button" data-fin-step="garanties"><i>5</i><span>Les garanties</span><small data-fin-pill="garanties"></small></button><button type="button" data-fin-step="dossier"><i>6</i><span>Le dossier</span><small data-fin-pill="dossier"></small></button><button type="button" data-fin-step="suivi"><i>7</i><span>Le suivi</span><small data-fin-pill="suivi"></small></button></nav>
+                    <nav class="fin-stepper" aria-label="Étapes de la demande"><button type="button" data-fin-step="projet"><i>1</i><span>Le projet</span><small data-fin-pill="projet"></small></button><button type="button" data-fin-step="banques"><i>2</i><span>Banques et microfinances</span><small data-fin-pill="banques"></small></button><button type="button" data-fin-step="pieces"><i>3</i><span>Les pièces</span><small data-fin-pill="pieces"></small></button><button type="button" data-fin-step="chiffres"><i>4</i><span>Les chiffres</span><small data-fin-pill="chiffres"></small></button><button type="button" data-fin-step="garanties"><i>5</i><span>Les garanties</span><small data-fin-pill="garanties"></small></button><button type="button" data-fin-step="dossier"><i>6</i><span>Le dossier</span><small data-fin-pill="dossier"></small></button><button type="button" data-fin-step="suivi"><i>7</i><span>Le suivi</span><small data-fin-pill="suivi"></small></button></nav>
                     <div class="fin-motif" data-fin-motifbox hidden>
                       <label for="finMotifTxt" data-fin-motif-label>Pourquoi abandonner cette demande&nbsp;?</label>
                       <textarea id="finMotifTxt" placeholder="Une phrase suffit"></textarea>
@@ -10032,21 +10057,48 @@
     <div class="dc-field"><label for="pjMontant">Montant demandé à la banque (FCFA) <span class="dc-tag todo">calculé : coût − apport</span></label><input id="pjMontant" data-fin-montant-demande inputmode="numeric" value="25&nbsp;000&nbsp;000"></div>
   </div>
   <p class="fin-def" data-fin-rep="apport"></p>
-  <div class="fin-act"><span class="grow"></span><button class="btn btn-primary" type="button" data-fin-step="banques" data-fin-save-projet>Enregistrer et continuer : les banques <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <div class="fin-act"><span class="grow"></span><button class="btn btn-primary" type="button" data-fin-step="banques" data-fin-save-projet>Enregistrer et continuer : banques et microfinances <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   <p class="dc-note" data-note><b>Servi aujourd’hui (STORY-1083)</b> : objet, montant demandé, type, durée, différé, exercice de référence. <b>À venir</b> : factures pro forma rattachées au dossier (matériel, fournisseur, n° et date, <b>date de validité</b>, HT / TVA 18 % / TTC, pièce jointe), obligatoires et bloquantes pour un crédit d’investissement, d’équipement ou un crédit-bail, sans objet pour un crédit de trésorerie ; coût du projet = somme des pro forma TTC (calculé, non saisi) ; apport (montant et %) ; montant demandé = coût − apport. <b>Décision de l’utilisateur, 20/11 : la banque finance le TTC</b>, retenu partout (coût, montant demandé, gage, investissement du plan). Durées de validité d’un pro forma (30 à 90 jours) et dates : <b>valeurs de démonstration</b>. Les <b>frais annexes</b> (carte grise, assurance de la 1re année, mise en route : valeurs de démonstration) sont facultatifs, décochés par défaut pour garder le cas de référence ; cochés, ils entrent dans le coût total (moment « Projet : frais annexes »). Le moment « 2 pro forma » fait varier le coût et le montant demandé ; les autres étapes gardent le cas de référence 25&nbsp;000&nbsp;000.</p>
 </div>
                   
-<div class="fin-card" data-fin-if="vue=detail step=banques">
-  <h3>2 · Les banques</h3>
-  <p class="fin-sub">Une demande se remet souvent à plusieurs banques en même temps. Choisissez-en une à trois et dites si le client les connaît déjà : la liste des pièces s’adapte à chacune.</p>
-  <div class="fin-banks">
-    <div class="fin-bank"><label class="fin-chk"><input type="checkbox" data-fin-bank="BOA" checked><span class="bk"><b>BOA Togo</b><small>Compte ouvert récemment, peu de mouvements.</small><small data-rel-txt="deja">La banque voit déjà les mouvements du compte.</small><small data-rel-txt="nouveau">Connaissance client complète, relevés de l’autre banque, domiciliation des recettes souvent demandée.</small></span></label><div class="dc-field" style="min-width:15rem"><label>Relation avec la banque</label><select data-fin-rel="BOA"><option value="deja">Déjà client, compte mouvementé</option><option value="nouveau" selected>Nouveau client ou compte récent</option></select></div></div>
-    <div class="fin-bank"><label class="fin-chk"><input type="checkbox" data-fin-bank="ORA" checked><span class="bk"><b>Orabank Togo</b><small>Compte depuis 2019, recettes domiciliées ; banque de l’entrepôt de Kara.</small><small data-rel-txt="deja">La banque voit déjà les mouvements et connaît le client : relevés et pièces d’identification inutiles.</small><small data-rel-txt="nouveau">Connaissance client complète, relevés de l’autre banque, domiciliation des recettes souvent demandée.</small></span></label><div class="dc-field" style="min-width:15rem"><label>Relation avec la banque</label><select data-fin-rel="ORA"><option value="deja" selected>Déjà client, compte mouvementé</option><option value="nouveau">Nouveau client ou compte récent</option></select></div></div>
-    <div class="fin-bank"><label class="fin-chk"><input type="checkbox" data-fin-bank="ECO" checked><span class="bk"><b>Ecobank Togo</b><small>Pas encore cliente · exigences inconnues : on applique celles d’une banque générique de l’UEMOA.</small><small data-rel-txt="deja">La banque voit déjà les mouvements du compte.</small><small data-rel-txt="nouveau">Connaissance client complète, relevés de l’autre banque, domiciliation des recettes souvent demandée.</small></span></label><div class="dc-field" style="min-width:15rem"><label>Relation avec la banque</label><select data-fin-rel="ECO"><option value="deja">Déjà client, compte mouvementé</option><option value="nouveau" selected>Nouveau client ou compte récent</option></select></div></div>
+<div class="fin-card" data-fin-if="vue=detail step=banques" data-fin-preteurs>
+  <h3>2 · Banques et microfinances</h3>
+  <p class="fin-sub">Une demande se remet souvent à plusieurs prêteurs en même temps. Choisissez-en un à trois et dites si le client les connaît déjà : la liste des pièces s’adapte à chacun.</p>
+  <div class="fin-banks" data-pr-cartes></div>
+  <div class="fin-pr">
+    <h4 data-pr-titre></h4>
+    <div data-pr-fige><p data-pr-fige-txt></p></div>
+    <div data-pr-zone-pays style="display:flex;flex-direction:column;gap:0.5rem">
+      <div class="dc-field"><label for="prPays" data-pr-pays-lib>Pays de l’emprunt</label><select id="prPays" data-pr-pays aria-describedby="prPaysAide"></select></div>
+      <p class="fin-sub" id="prPaysAide" data-pr-pays-aide></p>
+      <div class="fin-notice ko" role="alert" data-pr-pays-refus><span>Le pays n’a pas été enregistré.</span><button class="btn btn-ghost btn-sm" type="button" data-pr-pays-encore>Réessayer</button></div>
+    </div>
+    <p data-pr-max>Trois prêteurs au plus, banques et microfinances ensemble. Pour en choisir un autre, retirez-en un.</p>
+    <div class="fin-pr-g" data-pr-ajout>
+      <div class="fin-notice warn" role="alert" data-pr-panne><span>La liste des prêteurs n’a pas pu être lue. Réessayez, ou écrivez le nom.</span><button class="btn btn-ghost btn-sm" type="button" data-pr-relire>Réessayer</button></div>
+      <div class="dc-field" data-pr-zone-q><label for="prCherche">Chercher par le nom ou le sigle</label><input id="prCherche" type="search" autocomplete="off" data-pr-q></div>
+      <p class="fin-sub" role="status" data-pr-combien></p>
+      <div class="fin-pr-g" data-pr-listes></div>
+      <div class="fin-pr-g" data-pr-manuel>
+        <div class="dc-field"><label for="prNom">Nom du prêteur</label><input id="prNom" maxlength="100" autocomplete="off" data-pr-nom></div>
+        <div class="fin-notice" data-pr-deja><span></span><button class="btn btn-ghost btn-sm" type="button" data-pr-prendre>Choisir dans la liste</button></div>
+        <fieldset><legend>C’est…</legend><div class="fin-pr-l">
+          <label><input type="radio" name="prType" value="BANQUE" data-pr-type><span>une banque</span></label>
+          <label><input type="radio" name="prType" value="ETABLISSEMENT_FINANCIER" data-pr-type><span>un établissement financier</span></label>
+          <label><input type="radio" name="prType" value="MICROFINANCE" data-pr-type><span>une microfinance</span></label></div></fieldset>
+        <p class="fin-sub">Prospera lui demandera les pièces communes à toutes les banques.</p>
+      </div>
+      <div class="fin-pr-b">
+        <p class="fin-sub" data-pr-exig></p>
+        <div class="fin-pr-r"><button class="btn btn-primary" type="button" data-pr-ajouter disabled>Ajouter</button>
+          <button class="btn btn-ghost" type="button" data-pr-main></button></div>
+      </div>
+    </div>
   </div>
-  <p class="fin-def">Trois banques au plus. Les pièces communes ne sont demandées qu’une fois au client.</p>
+  <p class="fin-def">Les pièces communes ne sont demandées qu’une fois au client.</p>
   <div class="fin-act"><span class="grow"></span><button class="btn btn-primary" type="button" data-fin-step="pieces">Continuer : les pièces <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-  <p class="dc-note" data-note><b>Servi aujourd’hui</b> : une seule banque cible par dossier (<code>banque.code</code>, STORY-1083). <b>À venir</b> : 1 à 3 banques par demande, chacune avec ses exigences au référentiel (STORY-1085, AP-50) et son suivi ; « banque générique UEMOA » si la banque est inconnue ; <b>relation du client avec chaque banque</b> (déjà client à compte mouvementé, ou nouveau / compte récent), préremplie quand elle est connue : <b>nouvelle story backend</b>. Les relations d’Orabank Togo, BOA Togo et Ecobank Togo sont des valeurs de démonstration.</p>
+  <p class="dc-note" data-note><b>STORY-1378, à construire.</b> <code>GET …/financements/{id}/preteurs?pays=TG</code> rend les institutions du pays, depuis un annuaire livré avec bilan-service, à part des exigences. Le pays se garde dans la demande (<code>paysEmprunt</code>)&nbsp;; absent, c’est celui du dossier client. Il se fige quand la demande passe à « Prêt ». Une banque publiée par la console et absente de l’annuaire reste proposée dans son pays, sans type : elle se range dans « Banques et établissements financiers ». <b>Valeurs de démonstration</b> : BOA, Orabank et Ecobank du Togo sont réelles&nbsp;; tout nom qui porte « fictif », « fictive » ou « exemple » est inventé, comme les nombres et l’éditeur de la liste des microfinances. Aucune de ces listes n’est officielle. Les relations avec les banques sont des exemples. Dans cette maquette, seules les trois banques du Togo alimentent les étapes suivantes. Contrôle : <code>window.__fin1378.verifier()</code>.</p>
+  <script type="application/json" id="finPreteursData">{"pays": {"BJ": ["Bénin", "au ", "du "], "BF": ["Burkina Faso", "au ", "du "], "CI": ["Côte d’Ivoire", "en ", "de "], "GW": ["Guinée-Bissau", "en ", "de "], "ML": ["Mali", "au ", "du "], "NE": ["Niger", "au ", "du "], "SN": ["Sénégal", "au ", "du "], "TG": ["Togo", "au ", "du "]}, "listes": {"BJ": {"BANQUES": ["BCEAO", "31/12/2025"], "MICROFINANCE": ["l’éditeur officiel (exemple)", "30/09/2025"]}, "BF": {"BANQUES": ["BCEAO", "31/12/2025"], "MICROFINANCE": null}, "CI": {"BANQUES": ["BCEAO", "31/12/2025"], "MICROFINANCE": ["l’éditeur officiel (exemple)", "30/09/2025"]}, "GW": {"BANQUES": null, "MICROFINANCE": null}, "ML": {"BANQUES": ["BCEAO", "31/12/2025"], "MICROFINANCE": ["l’éditeur officiel (exemple)", "30/09/2025"]}, "NE": {"BANQUES": ["BCEAO", "31/12/2025"], "MICROFINANCE": ["l’éditeur officiel (exemple)", "30/09/2025"]}, "SN": {"BANQUES": ["BCEAO", "31/12/2025"], "MICROFINANCE": ["l’éditeur officiel (exemple)", "30/09/2025"]}, "TG": {"BANQUES": ["BCEAO", "31/12/2025"], "MICROFINANCE": ["l’éditeur officiel (exemple)", "30/09/2025"]}}, "institutions": [{"id": "BOA", "nom": "BOA Togo", "sigle": "BOA", "type": "BANQUE", "pays": "TG", "exigences": 1, "note": "Compte ouvert récemment, peu de mouvements."}, {"id": "ORA", "nom": "Orabank Togo", "sigle": null, "type": "BANQUE", "pays": "TG", "exigences": 1, "note": "Compte depuis 2019, recettes domiciliées ; banque de l’entrepôt de Kara."}, {"id": "ECO", "nom": "Ecobank Togo", "sigle": null, "type": "BANQUE", "pays": "TG", "note": "Pas encore cliente."}, {"id": "tg-bq-01", "nom": "Banque fictive du Fleuve", "sigle": "BFF", "type": "BANQUE", "pays": "TG"}, {"id": "tg-bq-02", "nom": "Crédit-bail fictif Alpha", "sigle": "CBF", "type": "ETABLISSEMENT_FINANCIER", "pays": "TG"}, {"id": "tg-mf-01", "nom": "Caisse fictive Alpha", "sigle": "CF-01", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-02", "nom": "Caisse fictive Bêta", "sigle": "CF-02", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-03", "nom": "Caisse fictive Gamma", "sigle": "CF-03", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-04", "nom": "Caisse fictive Delta", "sigle": "CF-04", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-05", "nom": "Caisse fictive Epsilon", "sigle": "CF-05", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-06", "nom": "Caisse fictive Zêta", "sigle": "CF-06", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-07", "nom": "Caisse fictive Êta", "sigle": "CF-07", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-08", "nom": "Caisse fictive Thêta", "sigle": "CF-08", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-09", "nom": "Caisse fictive Iota", "sigle": "CF-09", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-10", "nom": "Caisse fictive Kappa", "sigle": "CF-10", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-11", "nom": "Caisse fictive Lambda", "sigle": "CF-11", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-12", "nom": "Caisse fictive Mu", "sigle": "CF-12", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-13", "nom": "Mutuelle fictive Alpha", "sigle": "MF-01", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-14", "nom": "Mutuelle fictive Bêta", "sigle": "MF-02", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-15", "nom": "Mutuelle fictive Gamma", "sigle": "MF-03", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-16", "nom": "Mutuelle fictive Delta", "sigle": "MF-04", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-17", "nom": "Mutuelle fictive Epsilon", "sigle": "MF-05", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-18", "nom": "Mutuelle fictive Zêta", "sigle": "MF-06", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-19", "nom": "Mutuelle fictive Êta", "sigle": "MF-07", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-20", "nom": "Mutuelle fictive Thêta", "sigle": "MF-08", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-21", "nom": "Mutuelle fictive Iota", "sigle": "MF-09", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-22", "nom": "Mutuelle fictive Kappa", "sigle": "MF-10", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-23", "nom": "Mutuelle fictive Lambda", "sigle": "MF-11", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-24", "nom": "Mutuelle fictive Mu", "sigle": "MF-12", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-25", "nom": "Coopérative fictive Alpha", "sigle": "PF-01", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-26", "nom": "Coopérative fictive Bêta", "sigle": "PF-02", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-27", "nom": "Coopérative fictive Gamma", "sigle": "PF-03", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-28", "nom": "Coopérative fictive Delta", "sigle": "PF-04", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-29", "nom": "Coopérative fictive Epsilon", "sigle": "PF-05", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-30", "nom": "Coopérative fictive Zêta", "sigle": "PF-06", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-31", "nom": "Coopérative fictive Êta", "sigle": "PF-07", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-32", "nom": "Coopérative fictive Thêta", "sigle": "PF-08", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-33", "nom": "Coopérative fictive Iota", "sigle": "PF-09", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-34", "nom": "Coopérative fictive Kappa", "sigle": "PF-10", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-35", "nom": "Coopérative fictive Lambda", "sigle": "PF-11", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-mf-36", "nom": "Coopérative fictive Mu", "sigle": "PF-12", "type": "MICROFINANCE", "pays": "TG"}, {"id": "tg-ef-retrait", "nom": "Affacturage fictif Oméga", "sigle": "AFO", "type": "ETABLISSEMENT_FINANCIER", "pays": "TG", "retrait": 1}, {"id": "bj-bq-01", "nom": "Banque fictive du Lac", "sigle": "BFL", "type": "BANQUE", "pays": "BJ"}, {"id": "bj-bq-02", "nom": "Banque fictive des Palmiers", "sigle": "BFP", "type": "BANQUE", "pays": "BJ"}, {"id": "bj-bq-03", "nom": "Crédit-bail fictif Bêta", "sigle": "CBB", "type": "ETABLISSEMENT_FINANCIER", "pays": "BJ"}, {"id": "bj-mf-01", "nom": "Caisse fictive Alpha", "sigle": "CF-01", "type": "MICROFINANCE", "pays": "BJ"}, {"id": "bj-mf-02", "nom": "Caisse fictive Bêta", "sigle": "CF-02", "type": "MICROFINANCE", "pays": "BJ"}, {"id": "bj-mf-03", "nom": "Caisse fictive Gamma", "sigle": "CF-03", "type": "MICROFINANCE", "pays": "BJ"}, {"id": "bj-mf-04", "nom": "Caisse fictive Delta", "sigle": "CF-04", "type": "MICROFINANCE", "pays": "BJ"}, {"id": "bj-mf-05", "nom": "Caisse fictive Epsilon", "sigle": "CF-05", "type": "MICROFINANCE", "pays": "BJ"}, {"id": "bj-mf-06", "nom": "Caisse fictive Zêta", "sigle": "CF-06", "type": "MICROFINANCE", "pays": "BJ"}, {"id": "bj-console", "nom": "Banque fictive publiée par la console", "sigle": null, "type": null, "pays": "BJ", "exigences": 1, "horsListe": 1}, {"id": "ci-bq-01", "nom": "Banque fictive du Marché", "sigle": "BFM", "type": "BANQUE", "pays": "CI"}, {"id": "ci-bq-02", "nom": "Banque fictive du Port", "sigle": "BPO", "type": "BANQUE", "pays": "CI"}, {"id": "ci-mf-01", "nom": "Caisse fictive Alpha", "sigle": "CF-01", "type": "MICROFINANCE", "pays": "CI"}, {"id": "ci-mf-02", "nom": "Caisse fictive Bêta", "sigle": "CF-02", "type": "MICROFINANCE", "pays": "CI"}, {"id": "ci-mf-03", "nom": "Caisse fictive Gamma", "sigle": "CF-03", "type": "MICROFINANCE", "pays": "CI"}, {"id": "ci-mf-04", "nom": "Caisse fictive Delta", "sigle": "CF-04", "type": "MICROFINANCE", "pays": "CI"}, {"id": "ml-bq-01", "nom": "Banque fictive du Marché", "sigle": "BFM", "type": "BANQUE", "pays": "ML"}, {"id": "ml-bq-02", "nom": "Banque fictive du Port", "sigle": "BPO", "type": "BANQUE", "pays": "ML"}, {"id": "ml-mf-01", "nom": "Caisse fictive Alpha", "sigle": "CF-01", "type": "MICROFINANCE", "pays": "ML"}, {"id": "ml-mf-02", "nom": "Caisse fictive Bêta", "sigle": "CF-02", "type": "MICROFINANCE", "pays": "ML"}, {"id": "ml-mf-03", "nom": "Caisse fictive Gamma", "sigle": "CF-03", "type": "MICROFINANCE", "pays": "ML"}, {"id": "ml-mf-04", "nom": "Caisse fictive Delta", "sigle": "CF-04", "type": "MICROFINANCE", "pays": "ML"}, {"id": "ne-bq-01", "nom": "Banque fictive du Marché", "sigle": "BFM", "type": "BANQUE", "pays": "NE"}, {"id": "ne-bq-02", "nom": "Banque fictive du Port", "sigle": "BPO", "type": "BANQUE", "pays": "NE"}, {"id": "ne-mf-01", "nom": "Caisse fictive Alpha", "sigle": "CF-01", "type": "MICROFINANCE", "pays": "NE"}, {"id": "ne-mf-02", "nom": "Caisse fictive Bêta", "sigle": "CF-02", "type": "MICROFINANCE", "pays": "NE"}, {"id": "ne-mf-03", "nom": "Caisse fictive Gamma", "sigle": "CF-03", "type": "MICROFINANCE", "pays": "NE"}, {"id": "ne-mf-04", "nom": "Caisse fictive Delta", "sigle": "CF-04", "type": "MICROFINANCE", "pays": "NE"}, {"id": "sn-bq-01", "nom": "Banque fictive du Marché", "sigle": "BFM", "type": "BANQUE", "pays": "SN"}, {"id": "sn-bq-02", "nom": "Banque fictive du Port", "sigle": "BPO", "type": "BANQUE", "pays": "SN"}, {"id": "sn-mf-01", "nom": "Caisse fictive Alpha", "sigle": "CF-01", "type": "MICROFINANCE", "pays": "SN"}, {"id": "sn-mf-02", "nom": "Caisse fictive Bêta", "sigle": "CF-02", "type": "MICROFINANCE", "pays": "SN"}, {"id": "sn-mf-03", "nom": "Caisse fictive Gamma", "sigle": "CF-03", "type": "MICROFINANCE", "pays": "SN"}, {"id": "sn-mf-04", "nom": "Caisse fictive Delta", "sigle": "CF-04", "type": "MICROFINANCE", "pays": "SN"}, {"id": "bf-bq-01", "nom": "Banque fictive du Marché", "sigle": "BFM", "type": "BANQUE", "pays": "BF"}, {"id": "bf-bq-02", "nom": "Banque fictive du Plateau", "sigle": "BPL", "type": "BANQUE", "pays": "BF"}, {"id": "ancienne", "nom": "Banque écrite à la main (exemple)", "sigle": null, "type": null, "pays": null, "horsListe": 1, "manuel": 1}]}</script>
 </div>
                   
 <div data-fin-if="vue=detail step=pieces" style="display:flex;flex-direction:column;gap:1rem">
@@ -10348,6 +10400,7 @@
                   <div class="row"><button class="btn btn-ghost" type="button" data-fin-m="vide">1 · Liste vide</button><button class="btn btn-ghost" type="button" data-fin-m="liste">2 · Liste de 2 demandes</button><button class="btn btn-ghost" type="button" data-fin-m="creation">3 · Création</button><button class="btn btn-ghost" type="button" data-fin-m="projet">4 · Le projet</button><button class="btn btn-ghost" type="button" data-fin-m="projet2">5 · Projet : 2 pro forma</button><button class="btn btn-ghost" type="button" data-fin-m="pfexpire">6 · Projet : pro forma expiré</button><button class="btn btn-ghost" type="button" data-fin-m="treso">7 · Projet : crédit de trésorerie</button><button class="btn btn-ghost" type="button" data-fin-m="banques">8 · Les banques</button><button class="btn btn-ghost" type="button" data-fin-m="nouveau">9 · Banques : nouveau client partout</button><button class="btn btn-ghost" type="button" data-fin-m="deja">10 · Banques : déjà client partout</button><button class="btn btn-ghost" type="button" data-fin-m="pieces">11 · Pièces manquantes et expirées</button><button class="btn btn-ghost" type="button" data-fin-m="demande">12 · Pièces : demande au client</button><button class="btn btn-ghost" type="button" data-fin-m="jeune">13 · Pièces : jeune société</button><button class="btn btn-ghost" type="button" data-fin-m="complet">14 · Pièces complètes</button><button class="btn btn-ghost" type="button" data-fin-m="ef23-valide">14 bis · Exercice 2023 validé</button><button class="btn btn-ghost" type="button" data-fin-m="bk-boa">15 · Pièces : onglet BOA Togo</button><button class="btn btn-ghost" type="button" data-fin-m="bk-ora">16 · Pièces : onglet Orabank Togo</button><button class="btn btn-ghost" type="button" data-fin-m="pieces-sans-projection">17 · Pièces : sans projection retenue</button><button class="btn btn-ghost" type="button" data-fin-m="voir-ef">18 · Pièces : voir les états financiers</button><button class="btn btn-ghost" type="button" data-fin-m="voir-doc">19 · Pièces : voir un document</button><button class="btn btn-ghost" type="button" data-fin-m="chiffres">20 · Les chiffres</button><button class="btn btn-ghost" type="button" data-fin-m="frais">21 · Projet : frais annexes cochés</button><button class="btn btn-ghost" type="button" data-fin-m="note">22 · Pièces : note de présentation (3 à compléter)</button><button class="btn btn-ghost" type="button" data-fin-m="note-complete">23 · Pièces : note de présentation complétée</button><button class="btn btn-ghost" type="button" data-fin-m="plan-jeune">24 · Pièces : plan d’affaires, jeune société</button><button class="btn btn-ghost" type="button" data-fin-m="assistant">25 · Chiffres : assistant de projection</button><button class="btn btn-ghost" type="button" data-fin-m="tresmens">26 · Chiffres : trésorerie mensuelle, société établie</button><button class="btn btn-ghost" type="button" data-fin-m="tresmens-jeune">27 · Chiffres : trésorerie mensuelle, jeune société</button><button class="btn btn-ghost" type="button" data-fin-m="garvide">28 · Garanties : aucune saisie</button><button class="btn btn-ghost" type="button" data-fin-m="garanties">29 · Garanties saisies</button><button class="btn btn-ghost" type="button" data-fin-m="dossier">30 · Dossier à générer</button><button class="btn btn-ghost" type="button" data-fin-m="fige">31 · Dossier figé</button><button class="btn btn-ghost" type="button" data-fin-m="remis">32 · Suivi : remis, compléments demandés</button><button class="btn btn-ghost" type="button" data-fin-m="accord">33 · Suivi : accord de la banque</button><button class="btn btn-ghost" type="button" data-fin-m="comparatif">34 · Suivi : deux offres à comparer</button><button class="btn btn-ghost" type="button" data-fin-m="conditions">35 · Suivi : levée des conditions</button><button class="btn btn-ghost" type="button" data-fin-m="decaisse">36 · Décaissé</button><button class="btn btn-ghost" type="button" data-fin-m="refus">37 · Suivi : refus et contre-proposition</button><button class="btn btn-ghost" type="button" data-fin-m="collab">38 · Collaborateur</button><button class="btn btn-ghost" type="button" data-fin-m="nonmod">39 · Refus : plus modifiable</button><button class="btn btn-ghost" type="button" data-fin-m="conflit">40 · Refus : modifié par un collègue</button><button class="btn btn-ghost" type="button" data-fin-m="inc-brouillon">41 · Incalculable : brouillon</button><button class="btn btn-ghost" type="button" data-fin-m="inc-aucune">42 · Incalculable : aucune projection</button><button class="btn btn-ghost" type="button" data-fin-m="inc-pret">43 · Incalculable : prêt</button><button class="btn btn-ghost" type="button" data-fin-m="dos-encours">44 · Dossier : génération en cours</button><button class="btn btn-ghost" type="button" data-fin-m="dos-fiche">45 · Dossier : fiche de l’entreprise et prêt manquants</button><button class="btn btn-ghost" type="button" data-fin-m="dos-pieces">46 · Dossier : pièces manquantes</button><button class="btn btn-ghost" type="button" data-fin-m="dos-relire">47 · Dossier : à relire</button><button class="btn btn-ghost" type="button" data-fin-m="dos-textes">48 · Dossier : textes à compléter</button><button class="btn btn-ghost" type="button" data-fin-m="dos-perime">49 · Dossier : version à refaire, et pourquoi</button><button class="btn btn-ghost" type="button" data-fin-m="dos-lecture">50 · Dossier : lecture seule</button><button class="btn btn-ghost" type="button" data-fin-m="dos-erreur">51 · Dossier : erreur</button><button class="btn btn-ghost" type="button" data-fin-m="dos-refus">52 · Dossier : texte à préciser, figement refusé</button><button class="btn btn-ghost" type="button" data-fin-m="dos-vide">53 · Dossier : texte jamais écrit, figement refusé</button></div>
                   <div class="row"><b style="flex:1 0 100%">STORY-1357 · d’où viennent les repères (l’étape affichée ne change pas)</b><button class="btn btn-ghost" type="button" data-fin-o="trois">Trois banques, repères généraux</button><button class="btn btn-ghost" type="button" data-fin-o="trois-propre">Trois banques, repères propres à BOA Togo</button><button class="btn btn-ghost" type="button" data-fin-o="une">Une banque, repères généraux</button><button class="btn btn-ghost" type="button" data-fin-o="une-propre">Une banque, repères propres</button><button class="btn btn-ghost" type="button" data-fin-o="aucune">Aucune banque</button><button class="btn btn-ghost" type="button" data-fin-o="inconnue">Origine inconnue</button><button class="btn btn-ghost" type="button" data-fin-o="perdue">Version d’une banque introuvable</button></div>
                   <div class="row"><button class="btn btn-ghost" type="button" data-fin-m="gar-propose">54 · Garanties : décotes proposées, propres et générales</button><button class="btn btn-ghost" type="button" data-fin-m="gar-cabinet">55 · Garanties : décote du cabinet</button><button class="btn btn-ghost" type="button" data-fin-m="gar-avant">56 · Garanties : décote d’avant</button><button class="btn btn-ghost" type="button" data-fin-m="gar-form">57 · Garanties : nouvelle hypothèque</button><button class="btn btn-ghost" type="button" data-fin-m="gar-sans-patrimoine">58 · Garanties : caution sans patrimoine</button><button class="btn btn-ghost" type="button" data-fin-m="gar-lecture">59 · Garanties : dossier non modifiable</button><button class="btn btn-ghost" type="button" data-fin-m="ass-saisi">60 · Suivi : taux d’assurance saisi</button></div>
+                  <div class="row"><b style="flex:1 0 100%">STORY-1378 · les prêteurs du pays</b><button class="btn btn-ghost" type="button" data-fin-m="pr-dossier">61 · Pays du dossier</button><button class="btn btn-ghost" type="button" data-fin-m="pr-change">62 · Pays changé</button><button class="btn btn-ghost" type="button" data-fin-m="pr-inconnu">63 · Pays inconnu</button><button class="btn btn-ghost" type="button" data-fin-m="pr-hors">64 · Dossier hors UEMOA</button><button class="btn btn-ghost" type="button" data-fin-m="pr-sans-micro">65 · Pas de liste des microfinances</button><button class="btn btn-ghost" type="button" data-fin-m="pr-sans-liste">66 · Aucune liste officielle</button><button class="btn btn-ghost" type="button" data-fin-m="pr-cherche">67 · Recherche</button><button class="btn btn-ghost" type="button" data-fin-m="pr-rien">68 · Recherche sans résultat</button><button class="btn btn-ghost" type="button" data-fin-m="pr-manuel">69 · Nom écrit à la main</button><button class="btn btn-ghost" type="button" data-fin-m="pr-deja-liste">70 · Nom déjà dans la liste</button><button class="btn btn-ghost" type="button" data-fin-m="pr-micro">71 · Microfinance choisie, sans exigences</button><button class="btn btn-ghost" type="button" data-fin-m="pr-ajoutee">72 · Microfinance ajoutée</button><button class="btn btn-ghost" type="button" data-fin-m="pr-autre-pays">73 · Prêteur d’un autre pays gardé</button><button class="btn btn-ghost" type="button" data-fin-m="pr-retrait">74 · Agrément perdu</button><button class="btn btn-ghost" type="button" data-fin-m="pr-perdue">75 · Exigences introuvables</button><button class="btn btn-ghost" type="button" data-fin-m="pr-trois">76 · Trois prêteurs choisis</button><button class="btn btn-ghost" type="button" data-fin-m="pr-panne">77 · Liste illisible</button><button class="btn btn-ghost" type="button" data-fin-m="pr-pays-refus">78 · Pays non enregistré</button><button class="btn btn-ghost" type="button" data-fin-m="pr-ancienne">79 · Demande d’avant, sans pays</button><button class="btn btn-ghost" type="button" data-fin-m="pr-pret">80 · Demande prête, pays figé</button><button class="btn btn-ghost" type="button" data-fin-m="pr-longue">81 · Longue liste ouverte</button></div>
                 </details>
 
                 <div class="dc-note" data-note><b>Ce que valide cette maquette (FE-140).</b> L’onglet <b>Financement</b> de la fiche du dossier client suit le parcours d’une demande de prêt monté par le cabinet, en sept étapes : le projet, les banques, les pièces, les chiffres, les garanties, le dossier pour la banque, le suivi banque par banque. Chaque bloc dit en note ce que le backend sert aujourd’hui (STORY-1083, STORY-1084) et ce qui viendra. L’onglet n’est visible que si le module <code>financement</code> est ouvert (<code>FINANCEMENT_NOT_ENTITLED</code> le masque). Un collaborateur prépare et consulte (<code>preparer</code> / <code>consulter</code>)&nbsp;; figer, marquer prêt, remettre et abandonner relèvent de <code>valider</code>, réservé à l’associé.</div>
@@ -28270,11 +28323,11 @@
         decaisse: ['Décaissé', 'ok'], abandonne: ['Abandonné', 'fin-mute']
       };
       var STEPS = ['projet', 'banques', 'pieces', 'chiffres', 'garanties', 'dossier', 'suivi'];
-      var STEP_LIB = { projet: 'Le projet', banques: 'Les banques', pieces: 'Les pièces', chiffres: 'Les chiffres', garanties: 'Les garanties', dossier: 'Le dossier', suivi: 'Le suivi' };
+      var STEP_LIB = { projet: 'Le projet', banques: 'Banques et microfinances', pieces: 'Les pièces', chiffres: 'Les chiffres', garanties: 'Les garanties', dossier: 'Le dossier', suivi: 'Le suivi' };
       var PILL_SUIVI = { avant: 'à remettre', remis: 'en cours', accord: 'accord reçu', comparatif: 'offres à comparer', conditions: 'conditions', decaisse: 'décaissé', refus: 'réponses reçues' };
       var BASE = { vue: 'detail', vide: 0, step: 'projet', prog: 0, etat: 'brouillon', suivi: 'avant', fige: 0, pieces: 'incomplet', asked: 0,
         profil: 'etabli', type: 'invest', pf: 'ok', pf2: 0, scen: 1, dette: 1, proj: 'dispo', banner: '', admin: 1, manque: 1, relAll: '', cond: -1, bank: 'all', ajuste: 0, differe: 0, assist: 0, dos: '',
-        bq: ['BOA', 'ORA', 'ECO'], v11: 0, refs: 'ok', pret: 'enregistre', sansPat: 0, assSaisi: 0 };
+        bq: ['BOA', 'ORA', 'ECO'], prt: ['BOA', 'ORA', 'ECO'], v11: 0, refs: 'ok', pret: 'enregistre', sansPat: 0, assSaisi: 0 };
       var S = JSON.parse(JSON.stringify(BASE));
       S.vue = 'liste'; S.vide = 1;
       S.rel = JSON.parse(JSON.stringify(DATA.rel0));
@@ -28939,7 +28992,6 @@
       }
       function rendreReperes() {
         var perdu = S.refs === 'perdu', ko = S.refs === 'ko';
-        root.querySelectorAll('[data-fin-bank]').forEach(function (c) { c.checked = S.bq.indexOf(c.dataset.finBank) !== -1; });
         root.querySelector('[data-fin-perdu]').innerHTML = perdue();
         var tx = retenu('taux'), mg = retenu('marge'), v = S.v11 ? '1.1' : '1.0';
         poser('taux', esc('Taux proposé : ' + tx.v + ' %' + (ko ? '. Son origine n’a pas pu être lue' : ', ' + (tx.propre ? 'taux ' : '') + deQui(tx, 'taux général de Prospera')) + '. À ajuster selon l’offre de la banque.'));
@@ -28989,12 +29041,175 @@
         if (ev.target.closest('[data-fin-relire-ori]')) { S.refs = 'ok'; appliquer(); if (!garForm.hidden) { if (fDec.value === '') fDec.value = decoteDeDepart(); majOrigineForm(); } return; }
         if (ev.target.closest('[data-fin-aller-banques]')) { S.step = 'banques'; appliquer(); }
       });
-      root.addEventListener('change', function (ev) {
-        if (!ev.target.matches('[data-fin-bank]')) return;
-        S.bq = [].filter.call(root.querySelectorAll('[data-fin-bank]'), function (c) { return c.checked; }).map(function (c) { return c.dataset.finBank; });
-        /* la banque introuvable est retirée : ce qui reste se lit */
-        if (S.refs === 'perdu' && S.bq.indexOf('BOA') === -1) S.refs = 'ok';
+      /* ── STORY-1378 : les prêteurs du pays ──
+         L'annuaire propose, la demande garde : changer de pays ne retire personne. Pays inconnu : rien avant le choix.
+         Une liste est complète ou absente. La recherche ignore les accents, les majuscules et les points des sigles. */
+      var PD = JSON.parse(root.querySelector('#finPreteursData').textContent), PR = {}, VUS = 8;
+      var GROUPES = [['BANQUES', 'Banques et établissements financiers', 'des banques et établissements financiers '], ['MICROFINANCE', 'Microfinance', 'des microfinances ']];
+      var TYPES = {
+        BANQUE: { lib: 'Banque', ce: 'cette banque', la: 'la banque', fait: 'Banque ajoutée', ote: 'Banque retirée' },
+        ETABLISSEMENT_FINANCIER: { lib: 'Établissement financier', ce: 'cet établissement', la: 'l’établissement', fait: 'Établissement ajouté', ote: 'Établissement retiré' },
+        MICROFINANCE: { lib: 'Microfinance', ce: 'cette microfinance', la: 'la microfinance', fait: 'Microfinance ajoutée', ote: 'Microfinance retirée' }
+      };
+      function prz(k) { return root.querySelector('[data-pr-' + k + ']'); }
+      function prNorme(x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim(); }
+      function prInst(id) { return PD.institutions.filter(function (x) { return x.id === id; })[0]; }
+      function prMots(x) { return TYPES[x.type || 'BANQUE']; }
+      function prMaj(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
+      function prAu(p) { return PD.pays[p][1] + PD.pays[p][0]; }
+      function prDu(p) { return PD.pays[p][2] + PD.pays[p][0]; }
+      function prGroupe(x) { return x.type === 'MICROFINANCE' ? 'MICROFINANCE' : 'BANQUES'; }
+      function prDuPays() { return PD.institutions.filter(function (x) { return x.pays === PR.pays && !x.retrait && !x.manuel; }); }
+      function prTrouve(x, q) {
+        var mots = prNorme(String(q).replace(/\./g, '')).split(' ').filter(Boolean);
+        if (mots.length > 1 && mots.every(function (m) { return m.length === 1; })) mots = [mots.join('')];
+        var dans = prNorme(x.nom + ' ' + (x.sigle || '')).split(' ').concat(prNorme(x.sigle).replace(/ /g, ''));
+        return mots.every(function (m) { return dans.some(function (d) { return d.indexOf(m) === 0; }); });
+      }
+      function prMemeNom(nom) {
+        var n = prNorme(nom); if (n.length < 2 || PR.panne) return null;
+        return prDuPays().filter(function (x) { return prNorme(x.nom) === n || (x.sigle && prNorme(x.sigle).replace(/ /g, '') === n.replace(/ /g, '')); })[0] || null;
+      }
+      function prSansExigences(x) {
+        if (x.exigences) return '';
+        if (x.type === 'MICROFINANCE') return 'Prospera n’a pas encore les exigences de cette microfinance : les repères affichés sont ceux des banques.';
+        return 'Prospera n’a pas encore les exigences de ' + prMots(x).ce + ' : ' + (x.type === 'ETABLISSEMENT_FINANCIER' ? 'il' : 'elle') + ' suit les pièces et les repères communs à toutes les banques.';
+      }
+      function poserPreteurs(p) {
+        PR = { pays: 'TG', dossier: 'TG', q: '', choix: '', manuel: 0, nom: '', type: '', panne: 0, refus: '', tout: {} };
+        p = p || {};
+        Object.keys(p).forEach(function (k) { if (k !== 'prt' && k !== 'tout') PR[k] = p[k]; });
+        if (p.tout) PR.tout = { BANQUES: 1, MICROFINANCE: 1 };
+        S.prt = p.prt || S.bq.slice(); S.bq = prBanques();
+        prz('q').value = PR.q; prz('nom').value = PR.nom;
+        root.querySelectorAll('[data-pr-type]').forEach(function (r) { r.checked = r.value === PR.type; });
+      }
+      function prBanques() { return S.prt.filter(function (k) { return DATA.banques[k]; }); }
+      function prCarte(id, libre) {
+        var x = prInst(id), m = prMots(x), rel = S.rel[id] || 'nouveau', bq = m === TYPES.BANQUE;
+        var qui = [m.lib, x.pays ? PD.pays[x.pays][0] : ''].filter(Boolean).join(', '), sujet = bq ? 'La banque' : prMaj(m.ce);
+        var effet = rel === 'deja' ? sujet + ' voit déjà les mouvements du compte : ' + (m === TYPES.ETABLISSEMENT_FINANCIER ? 'il' : 'elle') + ' demande moins de pièces.'
+          : sujet + ' demandera la connaissance client complète, les relevés de l’autre banque et souvent la domiciliation des recettes.';
+        var raison = x.note || (x.type === 'MICROFINANCE' ? 'Proposé par défaut : aucun compte de banque n’est à son nom. Prospera ne cherche pas encore dans les autres comptes : vérifiez si la société y est déjà cliente.'
+          : 'Proposé par défaut : la comptabilité du client n’a aucun compte au nom de ' + m.ce + '.');
+        var libRel = rel === 'deja' ? 'Déjà client, compte mouvementé' : 'Nouveau client ou compte récent';
+        var h = '<div class="fin-bank" data-pr-carte="' + id + '"><div class="bk"><b>' + esc(x.nom) + '</b><small data-pr-qui>' + esc(qui) + '</small>' +
+          (libre && !S.rel[id + ':choisi'] ? '<small>' + esc(raison) + '</small>' : '') + '<small>' + esc(effet) + '</small>' + (prSansExigences(x) ? '<small data-pr-sans>' + esc(prSansExigences(x)) + '</small>' : '') + '</div><div class="dr">';
+        h += libre ? '<div class="dc-field"><label for="prRel-' + id + '">Relation avec ' + esc(x.nom) + '</label><select id="prRel-' + id + '" data-fin-rel="' + id + '"><option value="deja"' + (rel === 'deja' ? ' selected' : '') + '>Déjà client, compte mouvementé</option><option value="nouveau"' + (rel === 'nouveau' ? ' selected' : '') + '>Nouveau client ou compte récent</option></select></div>'
+          : '<span class="dc-badge fin-mute">' + libRel + '</span>';
+        if (libre && S.prt.length > 1) h += '<button class="btn btn-ghost btn-sm" type="button" data-pr-retirer="' + id + '" aria-label="' + esc('Retirer ' + m.la + ' ' + x.nom) + '">Retirer</button>';
+        h += '</div>';
+        if (x.retrait) h += '<div class="fin-notice warn" data-pr-retrait><span>D’après la liste de la BCEAO du ' + PD.listes[x.pays].BANQUES[1] + ', cet établissement n’a plus son agrément. Vérifiez auprès de lui avant d’aller plus loin.</span></div>';
+        if (S.refs === 'perdu' && id === 'BOA') h += '<div class="fin-notice ko" role="alert" data-pr-introuvable><span>Les exigences de ' + m.ce + ' n’ont pas pu être retrouvées. Retirez-' + (m === TYPES.ETABLISSEMENT_FINANCIER ? 'le' : 'la') + ', puis ajoutez-' + (m === TYPES.ETABLISSEMENT_FINANCIER ? 'le' : 'la') + ' de nouveau.</span></div>';
+        return h + '</div>';
+      }
+      function prLigne(x) {
+        var pris = S.prt.indexOf(x.id) !== -1;
+        var d = [pris ? 'déjà dans la demande' : '', x.sigle && prNorme(x.nom).split(' ').indexOf(prNorme(x.sigle)) === -1 ? x.sigle : '', x.type === 'ETABLISSEMENT_FINANCIER' ? 'établissement financier' : ''].filter(Boolean).join(' · ');
+        return '<label><input type="radio" name="prChoix" value="' + x.id + '"' + (pris ? ' disabled' : '') + (PR.choix === x.id ? ' checked' : '') + '><span>' + esc(x.nom) + (d ? '<small>' + esc(d) + '</small>' : '') + '</span></label>';
+      }
+      function prListes() {
+        var html = '', total = 0, cherche = !!prNorme(PR.q), tous = prDuPays(), sans = 0;
+        GROUPES.forEach(function (g) {
+          var liste = PD.listes[PR.pays][g[0]], l = tous.filter(function (x) { return prGroupe(x) === g[0]; });
+          var vus = cherche ? l.filter(function (x) { return prTrouve(x, PR.q); }) : l;
+          total += vus.length;
+          if (!liste) sans++;
+          if (!vus.length && (cherche || liste)) return;
+          var n = PR.tout[g[0]] || vus.length <= VUS + 2 ? vus.length : VUS;
+          /* le prêteur choisi reste visible, même au-delà des premiers */
+          var montres = vus.filter(function (x, i) { return i < n || x.id === PR.choix; });
+          html += '<fieldset data-pr-groupe="' + g[0] + '"><legend>' + g[1] + (vus.length ? ' (' + vus.length + ')' : '') + '</legend>' +
+            (liste ? '<p class="fin-sub">Liste de ' + (liste[0] === 'BCEAO' ? 'la BCEAO' : liste[0]) + ' du ' + liste[1] + '.</p>'
+              : '<p data-pr-absente>Prospera n’a pas encore la liste officielle ' + g[2] + prDu(PR.pays) + '. Écrivez le nom de celui que vous cherchez.</p>'.replace('celui', g[0] === 'MICROFINANCE' ? 'celle' : 'celui')) +
+            (vus.length ? '<div class="fin-pr-l">' + montres.map(prLigne).join('') + '</div>' : '') +
+            (montres.length < vus.length ? '<button class="btn btn-ghost btn-sm" type="button" data-pr-tout="' + g[0] + '">Afficher les ' + (vus.length - montres.length) + ' autres</button>' : '') + '</fieldset>';
+        });
+        prz('listes').innerHTML = html;
+        prz('zone-q').hidden = !tous.length;
+        prz('combien').textContent = !cherche ? '' : total ? total + ' résultat' + (total > 1 ? 's' : '') + '.' : 'Aucun prêteur ' + prDu(PR.pays) + ' ne correspond à « ' + PR.q.trim() + ' ».';
+      }
+      function prPied() {
+        var x = PR.choix && !prManuel() ? prInst(PR.choix) : null, meme = prManuel() ? prMemeNom(PR.nom) : null;
+        var type = x ? x.type || 'BANQUE' : prManuel() ? PR.type : '';
+        prz('exig').textContent = x ? 'Choix : ' + x.nom + '. ' + prSansExigences(x) : '';
+        prz('exig').hidden = !x;
+        var b = prz('ajouter');
+        b.textContent = type ? 'Ajouter ' + TYPES[type].ce : 'Ajouter';
+        b.disabled = !(x || (prManuel() && PR.type && PR.nom.trim().length > 1 && !meme));
+        prz('main').textContent = prManuel() ? 'Revenir à la liste' : 'Écrire son nom';
+        prz('main').hidden = prManuel() && (PR.panne || !prDuPays().length);
+        var pris = meme && S.prt.indexOf(meme.id) !== -1;
+        prz('deja').hidden = !meme; prz('prendre').hidden = !!pris;
+        if (meme) prz('deja').querySelector('span').textContent = meme.nom + (pris ? ' est déjà dans la demande.' : ' est dans la liste ' + prDu(PR.pays) + '.');
+      }
+      function prManuel() { return !!(PR.manuel || PR.panne || (PR.pays && !prDuPays().length)); }
+      function rendrePreteurs() {
+        var libre = S.etat === 'brouillon', plein = S.prt.length >= 3, d = PR.dossier, uemoa = !!PD.pays[d];
+        prz('cartes').innerHTML = S.prt.map(function (id) { return prCarte(id, libre); }).join('');
+        prz('titre').textContent = !libre || plein ? 'Pays de l’emprunt' : S.prt.length ? 'Ajouter un prêteur' : 'Choisir un prêteur';
+        prz('fige').hidden = libre;
+        prz('fige-txt').innerHTML = libre || !PR.pays ? '' : '<b>' + esc(PD.pays[PR.pays][0]) + '</b><br>' + esc('Le pays ne change plus tant que la demande n’est pas revenue au brouillon.' + (uemoa && d !== PR.pays ? ' Le dossier client est maintenant ' + prAu(d) + ' : cette demande garde le ' + PD.pays[PR.pays][0] + '.' : '')).replace(/garde le (Côte|Guinée)/, 'garde la $1');
+        prz('zone-pays').hidden = !libre;
+        prz('pays-lib').textContent = PR.pays || uemoa ? 'Pays de l’emprunt' : 'Dans quel pays la société veut-elle emprunter ?';
+        prz('pays').innerHTML = (PR.pays ? '' : '<option value="">Choisir un pays…</option>') + Object.keys(PD.pays).map(function (k) { return '<option value="' + k + '"' + (k === PR.pays ? ' selected' : '') + '>' + esc(PD.pays[k][0]) + '</option>'; }).join('');
+        prz('pays-aide').innerHTML = !uemoa ? (d ? 'Prospera propose des prêteurs dans les huit pays de l’UEMOA.' : PR.pays ? 'Ce pays est gardé avec la demande.' : '')
+          : PR.pays === d ? 'C’est le pays du dossier client. Changez-le si la société emprunte ailleurs.'
+          : 'Le dossier client est ' + esc(prAu(d)) + '. <button class="btn btn-ghost btn-sm" type="button" data-pr-revenir>Revenir ' + esc(prAu(d)) + '</button>';
+        prz('pays-refus').hidden = !PR.refus;
+        prz('max').hidden = !libre || !plein;
+        prz('ajout').hidden = !libre || plein || !PR.pays;
+        if (!libre || plein || !PR.pays) return;
+        var man = prManuel(), aucune = !prDuPays().length;
+        prz('panne').hidden = !PR.panne;
+        prz('manuel').hidden = !man;
+        prListes();
+        prz('listes').hidden = !!PR.panne || (man && !aucune);
+        if (man) prz('zone-q').hidden = true;
+        prz('combien').hidden = man || !prz('combien').textContent;
+        prPied();
+      }
+      function prChangerPays(p) { PR.pays = p || null; PR.refus = ''; PR.choix = ''; PR.q = ''; PR.tout = {}; PR.manuel = 0; prz('q').value = ''; appliquer(); }
+      function prAjouter() {
+        var id = PR.choix;
+        if (prManuel()) {
+          id = 'main-' + (PD.institutions.length + 1);
+          PD.institutions.push({ id: id, nom: PR.nom.trim(), sigle: null, type: PR.type, pays: PR.pays, manuel: 1 });
+        }
+        if (!id || S.prt.length >= 3 || S.prt.indexOf(id) !== -1) return;
+        S.prt = S.prt.concat(id); S.bq = prBanques();
+        notify('success', prMots(prInst(id)).fait, prInst(id).nom);
+        PR.choix = ''; PR.manuel = 0; PR.nom = ''; PR.type = ''; prz('nom').value = '';
+        root.querySelectorAll('[data-pr-type]').forEach(function (r) { r.checked = false; });
         appliquer();
+      }
+      poserPreteurs();
+      root.addEventListener('click', function (ev) {
+        var z = ev.target.closest('[data-fin-preteurs] button'); if (!z) return;
+        var a = z.dataset;
+        if (a.prRetirer !== undefined) {
+          S.prt = S.prt.filter(function (k) { return k !== a.prRetirer; }); S.bq = prBanques();
+          /* la banque introuvable est retirée : ce qui reste se lit */
+          if (S.refs === 'perdu' && S.bq.indexOf('BOA') === -1) S.refs = 'ok';
+          notify('success', prMots(prInst(a.prRetirer)).ote, prInst(a.prRetirer).nom); appliquer();
+        } else if (a.prRevenir !== undefined) prChangerPays(PR.dossier);
+        else if (a.prPaysEncore !== undefined) prChangerPays(PR.refus);
+        else if (a.prRelire !== undefined) { PR.panne = 0; appliquer(); }
+        else if (a.prTout !== undefined) { PR.tout[a.prTout] = 1; prListes(); }
+        else if (a.prMain !== undefined) { PR.manuel = PR.manuel ? 0 : 1; if (PR.manuel) PR.choix = ''; rendrePreteurs(); if (PR.manuel) prz('nom').focus(); }
+        else if (a.prPrendre !== undefined) { var x = prMemeNom(PR.nom); PR.manuel = 0; PR.q = ''; prz('q').value = ''; if (x) PR.choix = x.id; rendrePreteurs(); }
+        else if (a.prAjouter !== undefined) prAjouter();
+      });
+      root.addEventListener('change', function (ev) {
+        var e = ev.target;
+        if (e.matches('[data-fin-rel]')) { S.rel[e.dataset.finRel] = e.value; S.rel[e.dataset.finRel + ':choisi'] = 1; appliquer(); }
+        else if (e.matches('[data-pr-pays]')) prChangerPays(e.value);
+        else if (e.name === 'prChoix') { PR.choix = e.value; prPied(); }
+        else if (e.matches('[data-pr-type]')) { PR.type = e.value; prPied(); }
+      });
+      root.addEventListener('input', function (ev) {
+        if (ev.target.matches('[data-pr-q]')) { PR.q = ev.target.value; PR.choix = ''; prListes(); prz('combien').hidden = !prz('combien').textContent; prPied(); }
+        else if (ev.target.matches('[data-pr-nom]')) { PR.nom = ev.target.value; prPied(); }
       });
 
       var box = root.querySelector('[data-fin-motifbox]');
@@ -29030,10 +29245,7 @@
         rendreReperes();
         root.querySelectorAll('[data-fin-if]').forEach(function (el) { el.classList.toggle('fin-off', !visible(el)); });
         recalcProjet();
-        root.querySelectorAll('[data-rel-txt]').forEach(function (el) {
-          var k = el.closest('.fin-bank').querySelector('[data-fin-rel]').value;
-          el.hidden = el.dataset.relTxt !== k;
-        });
+        rendrePreteurs();
         root.querySelectorAll('[data-fin-badge]').forEach(function (b) { var e = ETATS[S.etat]; b.textContent = e[0]; b.className = 'dc-badge ' + e[1]; });
         // stepper
         var drap = { projet: !(S.pf === 'expire' && S.type !== 'treso'), banques: true, pieces: !S.manque, chiffres: !!S.scen, garanties: true, dossier: S.fige === 2 && S.dos !== 'perime', suivi: S.suivi === 'decaisse' };
@@ -29118,13 +29330,33 @@
         conflit: { step: 'chiffres', prog: 3, pieces: 'complet', dette: 1, banner: 'conflit' },
         'inc-brouillon': { step: 'chiffres', prog: 3, pieces: 'complet', scen: 0, proj: 'dispo' },
         'inc-aucune': { step: 'chiffres', prog: 3, pieces: 'complet', scen: 0, proj: 'aucune' },
-        'inc-pret': { step: 'chiffres', prog: 5, pieces: 'complet', fige: 2, etat: 'pret', scen: 0 }
+        'inc-pret': { step: 'chiffres', prog: 5, pieces: 'complet', fige: 2, etat: 'pret', scen: 0 },
+        /* STORY-1378 */
+        'pr-dossier': { step: 'banques', prog: 1, dette: 0, p: { prt: ['BOA'] } },
+        'pr-change': { step: 'banques', prog: 1, dette: 0, p: { pays: 'BJ', prt: ['BOA'] } },
+        'pr-inconnu': { step: 'banques', prog: 1, dette: 0, p: { pays: null, dossier: null, prt: [] } },
+        'pr-hors': { step: 'banques', prog: 1, dette: 0, p: { pays: null, dossier: 'FR', prt: [] } },
+        'pr-sans-micro': { step: 'banques', prog: 1, dette: 0, p: { pays: 'BF', prt: ['BOA'] } },
+        'pr-sans-liste': { step: 'banques', prog: 1, dette: 0, p: { pays: 'GW', prt: ['BOA'] } },
+        'pr-cherche': { step: 'banques', prog: 1, dette: 0, p: { prt: ['BOA'], q: 'theta fict' } },
+        'pr-rien': { step: 'banques', prog: 1, dette: 0, p: { prt: ['BOA'], q: 'zanzibar' } },
+        'pr-manuel': { step: 'banques', prog: 1, dette: 0, p: { prt: ['BOA'], manuel: 1, nom: 'Mutuelle de mon quartier (exemple)', type: 'MICROFINANCE' } },
+        'pr-deja-liste': { step: 'banques', prog: 1, dette: 0, p: { prt: ['BOA'], manuel: 1, nom: 'ORABANK togo' } },
+        'pr-micro': { step: 'banques', prog: 1, dette: 0, p: { prt: ['BOA'], choix: 'tg-mf-01' } },
+        'pr-ajoutee': { step: 'banques', prog: 1, dette: 0, p: { prt: ['BOA', 'tg-mf-01'] } },
+        'pr-autre-pays': { step: 'banques', prog: 1, dette: 0, p: { prt: ['BOA', 'bj-mf-02'] } },
+        'pr-retrait': { step: 'banques', prog: 1, dette: 0, p: { prt: ['BOA', 'tg-ef-retrait'] } },
+        'pr-perdue': { step: 'banques', prog: 1, dette: 0, ori: 'perdue', p: { prt: ['BOA', 'ORA'] } },
+        'pr-trois': { step: 'banques', prog: 1, dette: 0, p: { prt: ['BOA', 'tg-mf-01', 'bj-bq-01'] } },
+        'pr-panne': { step: 'banques', prog: 1, dette: 0, p: { prt: ['BOA', 'tg-mf-01'], panne: 1 } },
+        'pr-pays-refus': { step: 'banques', prog: 1, dette: 0, p: { prt: ['BOA'], refus: 'BJ' } },
+        'pr-ancienne': { step: 'banques', prog: 1, dette: 0, p: { prt: ['BOA', 'ancienne'] } },
+        'pr-pret': { step: 'banques', prog: 5, pieces: 'complet', gar: 1, fige: 2, etat: 'pret', p: { prt: ['BOA', 'tg-mf-01'], dossier: 'BJ' } },
+        'pr-longue': { step: 'banques', prog: 1, dette: 0, p: { prt: ['BOA'], tout: 1 } }
       };
       function appliquerRel(all) {
-        root.querySelectorAll('[data-fin-rel]').forEach(function (s) {
-          var b = s.dataset.finRel;
-          S.rel[b] = all || DATA.rel0[b]; s.value = S.rel[b];
-        });
+        S.rel = {};
+        Object.keys(DATA.rel0).forEach(function (b) { S.rel[b] = all || DATA.rel0[b]; });
       }
       var ORIS = {
         trois: {}, 'trois-propre': { v11: 1 }, une: { bq: ['BOA'] }, 'une-propre': { bq: ['BOA'], v11: 1 },
@@ -29138,9 +29370,10 @@
         Object.keys(BASE).forEach(function (k) { S[k] = BASE[k]; });
         S.vide = 0; S.over = {}; S.refus = {}; S.pfFile = {}; modal.hidden = true; ap.hidden = true;
         root.querySelectorAll('[data-fin-cond-file]').forEach(function (e) { e.hidden = true; e.textContent = ''; });
-        Object.keys(m).forEach(function (k) { if (['askOpen', 'gar', 'voir', 'frais', 'doc', 'ef23v', 'hyp', 'form', 'ori'].indexOf(k) === -1) S[k] = m[k]; });
+        Object.keys(m).forEach(function (k) { if (['askOpen', 'gar', 'voir', 'frais', 'doc', 'ef23v', 'hyp', 'form', 'ori', 'p'].indexOf(k) === -1) S[k] = m[k]; });
         if (m.ef23v) S.over.ef23 = { st: 'F', src: 'Exercice 2023 validé dans l’Atelier le ' + DATA.dates.demande + ' · repris de la balance Sage importée', act: null };
         var o = ORIS[ori || m.ori || 'trois']; Object.keys(o).forEach(function (k) { S[k] = o[k]; });
+        poserPreteurs(m.p);
         S.gar = m.gar ? JSON.parse(JSON.stringify(GD.preset)) : []; garForm.hidden = true;
         if (S.sansPat) S.gar.forEach(function (g) { if (g.type === 'caution') g.decote = REP.cautionSansPatrimoine; });
         if (m.hyp) {
@@ -29356,10 +29589,87 @@
         return e;
       }
 
+      /* ── contrôle de la maquette STORY-1378 ── */
+      function verifier1378() {
+        var e = [], garde = JSON.stringify(S), role = estAdmin(), av = courant;
+        function txt(x) { return x.textContent.replace(/[\u00a0\u202f]/g, ' ').replace(/\s+/g, ' ').trim(); }
+        /* ce qui se lit : les blocs cachés ne comptent pas */
+        function lu() {
+          var c = root.querySelector('[data-fin-preteurs]').cloneNode(true);
+          c.querySelectorAll('[hidden], .fin-off, [data-note], script').forEach(function (x) { x.remove(); });
+          var w = document.createTreeWalker(c, 4), l = [], n; while ((n = w.nextNode())) l.push(n.textContent);
+          return l.join(' ').replace(/[\u00a0\u202f]/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+        function dit(nom, attendu, interdit) {
+          var x = lu();
+          if (attendu && x.indexOf(attendu) === -1) e.push(nom + ' : « ' + attendu + ' » absent');
+          if (interdit && interdit.test(x)) e.push(nom + ' : ne devrait pas dire ' + x.match(interdit)[0]);
+        }
+        function ids() { return [].map.call(root.querySelectorAll('[data-pr-ajout]:not([hidden]) [data-pr-listes]:not([hidden]) [name="prChoix"]'), function (i) { return i.value; }); }
+        function choisis() { return [].map.call(root.querySelectorAll('[data-pr-carte]'), function (c) { return c.dataset.prCarte; }).join(); }
+        function vrai(nom, c) { if (!c) e.push(nom); }
+        function saisir(k, v) { var i = prz(k); i.value = v; i.dispatchEvent(new Event(k === 'pays' ? 'change' : 'input', { bubbles: true })); }
+        function dePays(p) { return ids().length > 0 && ids().every(function (i) { return prInst(i).pays === p; }); }
+        try {
+          vrai('noms inventés visibles', PD.institutions.every(function (x) { return DATA.banques[x.id] === x.nom || /ficti|exemple/.test(x.nom); }));
+          moment('pr-dossier');
+          dit('pays du dossier', 'C’est le pays du dossier client. Changez-le si la société emprunte ailleurs.');
+          dit('groupe des banques', 'Banques et établissements financiers (5) Liste de la BCEAO du 31/12/2025.', /agréé/);
+          dit('groupe des microfinances', 'Microfinance (36)');
+          dit('suite repliée', 'Afficher les 28 autres');
+          vrai('Togo : seulement le Togo', dePays('TG') && ids().indexOf('tg-ef-retrait') === -1);
+          vrai('la dernière banque ne se retire pas', !root.querySelector('[data-pr-retirer]'));
+          vrai('rien de choisi : Ajouter inactif', prz('ajouter').disabled && txt(prz('ajouter')) === 'Ajouter');
+          saisir('pays', 'BJ');
+          vrai('Bénin : seulement le Bénin, BOA gardée', dePays('BJ') && choisis() === 'BOA');
+          dit('pays changé', 'Le dossier client est au Togo. Revenir au Togo');
+          dit('pays du prêteur gardé', 'BOA Togo Banque, Togo');
+          vrai('banque de la console sans type, dans les banques', !!root.querySelector('[data-pr-groupe="BANQUES"] [value="bj-console"]'));
+          root.querySelector('[data-pr-revenir]').click(); vrai('revenir au pays du dossier', dePays('TG'));
+          moment('pr-inconnu');
+          dit('pays inconnu', 'Dans quel pays la société veut-elle emprunter ?'); vrai('pays inconnu : rien avant le choix', !ids().length && prz('ajout').hidden && prz('pays').value === '');
+          saisir('pays', 'SN'); vrai('pays choisi : ses prêteurs', dePays('SN')); dit('pays gardé', 'Ce pays est gardé avec la demande.');
+          moment('pr-hors'); dit('hors UEMOA', 'Prospera propose des prêteurs dans les huit pays de l’UEMOA.'); vrai('hors UEMOA : rien avant le choix', prz('ajout').hidden);
+          moment('pr-sans-micro'); dit('sans liste de microfinances', 'Prospera n’a pas encore la liste officielle des microfinances du Burkina Faso. Écrivez le nom de celle que vous cherchez.');
+          vrai('la liste des banques reste', dePays('BF'));
+          moment('pr-sans-liste'); dit('aucune liste', 'la liste officielle des banques et établissements financiers de Guinée-Bissau. Écrivez le nom de celui que vous cherchez.');
+          vrai('aucune liste : la saisie est ouverte', !prz('manuel').hidden && !ids().length && prz('main').hidden);
+          moment('pr-cherche'); dit('recherche sans accents', '3 résultats.'); vrai('recherche, dans tout ordre', ids().join() === 'tg-mf-08,tg-mf-20,tg-mf-32');
+          saisir('q', 'c.f.-01'); vrai('recherche par sigle', ids().join() === 'tg-mf-01');
+          saisir('q', 'B.O.A.'); vrai('B.O.A. trouve BOA', ids().join() === 'BOA' && root.querySelector('[value="BOA"]').disabled);
+          moment('pr-rien'); dit('sans résultat', 'Aucun prêteur du Togo ne correspond à « zanzibar ».'); dit('sans résultat, saisie', 'Écrire son nom');
+          moment('pr-deja-liste'); dit('déjà dans la liste', 'Orabank Togo est dans la liste du Togo. Choisir dans la liste'); vrai('pas de doublon écrit', prz('ajouter').disabled);
+          root.querySelector('[data-pr-prendre]').click(); dit('pris dans la liste', 'Ajouter cette banque'); prz('ajouter').click(); vrai('Orabank ajoutée', choisis() === 'BOA,ORA' && S.bq.join() === 'BOA,ORA');
+          moment('pr-manuel'); dit('à la main', 'Prospera lui demandera les pièces communes à toutes les banques.'); prz('ajouter').click(); dit('à la main, ajoutée', 'Mutuelle de mon quartier (exemple) Microfinance, Togo');
+          PD.institutions.pop();
+          var RIEN = 'Prospera n’a pas encore les exigences de cette microfinance : les repères affichés sont ceux des banques.';
+          moment('pr-micro'); dit('microfinance choisie', RIEN); dit('bouton', 'Ajouter cette microfinance'); prz('ajouter').click();
+          dit('microfinance ajoutée', 'Caisse fictive Alpha Microfinance, Togo'); dit('microfinance ajoutée, repères', RIEN); dit('microfinance, relation', 'Prospera ne cherche pas encore dans les autres comptes');
+          vrai('jamais « banque » pour une microfinance', !/cette banque|La banque/.test(txt(root.querySelector('[data-pr-carte="tg-mf-01"]'))));
+          moment('pr-autre-pays'); dit('autre pays gardé', 'Caisse fictive Bêta Microfinance, Bénin'); vrai('autre pays, pas d’alerte', !root.querySelector('[data-pr-carte] .fin-notice'));
+          moment('pr-retrait'); dit('agrément perdu', 'D’après la liste de la BCEAO du 31/12/2025, cet établissement n’a plus son agrément. Vérifiez auprès de lui avant d’aller plus loin.');
+          moment('pr-perdue'); dit('exigences introuvables', 'Les exigences de cette banque n’ont pas pu être retrouvées. Retirez-la, puis ajoutez-la de nouveau.');
+          root.querySelector('[data-pr-retirer="BOA"]').click(); vrai('introuvable retirée', S.refs === 'ok' && choisis() === 'ORA');
+          moment('pr-trois'); dit('trois prêteurs', 'Trois prêteurs au plus, banques et microfinances ensemble. Pour en choisir un autre, retirez-en un.'); vrai('trois : rien à ajouter', prz('ajout').hidden && !prz('zone-pays').hidden);
+          root.querySelector('[data-pr-retirer="tg-mf-01"]').click(); vrai('un retiré : on peut ajouter', !prz('ajout').hidden && choisis() === 'BOA,bj-bq-01');
+          moment('pr-panne'); dit('panne', 'La liste des prêteurs n’a pas pu être lue. Réessayez, ou écrivez le nom.'); vrai('panne : choisis gardés, saisie ouverte', choisis() === 'BOA,tg-mf-01' && !prz('manuel').hidden && !ids().length);
+          root.querySelector('[data-pr-relire]').click(); vrai('relue', dePays('TG'));
+          moment('pr-pays-refus'); dit('pays non enregistré', 'Le pays n’a pas été enregistré.'); vrai('l’ancien pays revient', prz('pays').value === 'TG');
+          root.querySelector('[data-pr-pays-encore]').click(); vrai('réessayé', prz('pays').value === 'BJ' && prz('pays-refus').hidden);
+          moment('pr-ancienne'); vrai('sans pays : rien d’écrit', txt(root.querySelector('[data-pr-carte="ancienne"] [data-pr-qui]')) === 'Banque');
+          moment('pr-pret'); dit('pays figé', 'Togo Le pays ne change plus tant que la demande n’est pas revenue au brouillon. Le dossier client est maintenant au Bénin : cette demande garde le Togo.', /Retirer|Ajouter|Chercher/);
+          vrai('lecture seule', prz('zone-pays').hidden && prz('ajout').hidden && !root.querySelector('[data-pr-carte] select, [data-pr-carte] button'));
+          moment('pr-longue'); vrai('longue liste entière', ids().length === 41);
+        } catch (x) { e.push('erreur : ' + x.message); }
+        moment(av); S = JSON.parse(garde); choisirRole(role); appliquer();
+        return e;
+      }
+
       /* ── câblage ── */
       root.querySelectorAll('[data-fin-m]').forEach(function (b) { b.addEventListener('click', function () { moment(b.dataset.finM); }); });
       root.querySelectorAll('[data-fin-o]').forEach(function (b) { b.addEventListener('click', function () { moment(courant, b.dataset.finO); }); });
       window.__fin1357 = { rejouer: moment, verifier: verifier1357 };
+      window.__fin1378 = { rejouer: moment, verifier: verifier1378 };
       root.querySelectorAll('[data-fin-go]').forEach(function (b) {
         b.addEventListener('click', function () { S.vue = b.dataset.finGo; S.banner = ''; fermerMotif(); appliquer(); });
       });
@@ -29372,9 +29682,9 @@
         b.addEventListener('click', function () { S.step = b.dataset.finStep; S.prog = Math.max(S.prog, STEPS.indexOf(S.step)); appliquer(); root.scrollIntoView({ block: 'start' }); });
       });
       root.querySelector('[data-fin-save]').addEventListener('click', function () {
-        notify('success', 'Demande enregistrée', 'Brouillon créé : pro forma, apport et projection retenue d’office. Choisissez maintenant les banques.');
+        notify('success', 'Demande enregistrée', 'Brouillon créé : pro forma, apport et projection retenue d’office. Choisissez maintenant les banques et les microfinances.');
         Object.keys(BASE).forEach(function (k) { S[k] = BASE[k]; });
-        S.vide = 0; S.step = 'banques'; S.prog = 1; S.dette = 0; S.over = {}; S.gar = [];
+        S.vide = 0; S.step = 'banques'; S.prog = 1; S.dette = 0; S.over = {}; S.gar = []; poserPreteurs();
         appliquerRel(''); appliquer();
       });
       root.querySelector('[data-fin-save-projet]').addEventListener('click', function () {
@@ -29385,7 +29695,6 @@
       root.querySelectorAll('[data-fin-frais-cb]').forEach(function (c) { c.addEventListener('change', recalcProjet); });
       iCout.addEventListener('input', recalcProjet);
       root.querySelector('[data-fin-profil]').addEventListener('change', function (e) { S.profil = e.target.value; appliquer(); });
-      root.querySelectorAll('[data-fin-rel]').forEach(function (s) { s.addEventListener('change', function () { S.rel[s.dataset.finRel] = s.value; appliquer(); }); });
 
       // pièces et gestes à effet immédiat (délégation : la liste est reconstruite à chaque changement)
       root.addEventListener('click', function (ev) {
