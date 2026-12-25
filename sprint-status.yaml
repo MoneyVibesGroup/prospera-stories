@@ -733,14 +733,16 @@ reserved_ranges:
       non fusionnées. Unitaires 2638, e2e 414, 34 mutations rouges. Reste au poste 1 : plateforme #84 puis #85, `sinistres`
       accepte le motif et l'origine neufs AVANT le déploiement, `docker compose up`, suites Kafka, rebase de la pile.
   - range: "STORY-1369"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (amendement §5 (J-39 levé) ; règlement 006/2024 ; art. 235) — la notification numérique admise avec preuve de réception : mention de dénonciation de l’offre en nouvelle version, dénonciation reçue par voie numérique, moyens en paramètre ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1369.md"
     reserved_on: "2026-12-25"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 10 : réservée le 2026-12-25 sur décision du PO, sans Docker, sans
       toucher au paiement. Branches : `MNV-1369` sur `MNV-1368` (PR empilées, non fusionnées). Ordre de la pile sinistres : 1348 → 1362 → 1363 → 1364 → 1349 → 1350 → 1365 → 1366 → 1368 → 1369.
-      Fiche écrite juste avant le code.
+      Fiche écrite juste avant le code. CODE le 2026-12-25 : sinistres PR #63 (`MNV-1369`, tête `edc9c2d`, base `MNV-1368`),
+      non fusionnée. Unitaires 3245, e2e 102, 42 mutations rouges. Reste au poste 1 : pile jusqu’à `MNV-1368`, droit
+      `sinistres:denonciation:recevoir` dans `auth-service`, `docker compose up`, suites Kafka, gardes de 1296/1297.
   - range: "STORY-1368"
     status: "code"
     owner: "Groupe C, assurance (FR-268 (amendement §6) ; FR-44, FR-141 ; art. 230) — le procès-verbal : réception qui arrête le suivi, relance en un geste à l’unité de police ou de gendarmerie, procès-verbal rectificatif sans écraser, dossier qui avance sans lui ; prospera-sinistres-service"

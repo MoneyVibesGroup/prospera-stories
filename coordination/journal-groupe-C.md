@@ -12,6 +12,7 @@
   1366 → 1368 → 1369** ; 1367 repart de `MNV-1340`. Écrans (`prospera-app`) : PRA-100 → 108. PRD amendé :
   `prds/prd-assurance-2026-11-13/amendement-2026-12-25-recherche-cima.md`. Sans Docker, sans paiement. Suivi :
   `coordination/journal-poste-2.md`.
+- 🖥 STORY-1369 — **code** : sinistres PR #63 (`MNV-1369`, tête `edc9c2d`, base `MNV-1368`), non fusionnée, à intégrer par le poste 1 (après #62). La notification numérique : dénonciation de la transaction par tout moyen qui fait foi, preuve de réception exigée, transition 42 enfin praticable, offre `2026.2`. **Reste à prouver sur le poste 1** : `docker compose up`, suites Kafka et de câblage, e2e sur vrai MongoDB, rebase de la pile. Fiche : `stories/STORY-1369.md`.
 - 🖥 STORY-1368 — **code** : sinistres PR #62 (`MNV-1368`, tête `396e9ae`, base `MNV-1388`), non fusionnée, à intégrer par le poste 1 (après #61). Le procès-verbal : réception qui arrête le suivi, relance à l'unité avec courrier prêt, rectificatif sans écraser, dossier qui avance sans lui au corporel automobile. **Reste à prouver sur le poste 1** : `docker compose up`, suites Kafka et de câblage, pièce `ged` réelle, jalons sur Redis, droit dans `auth-service`, rebase de la pile. Fiche : `stories/STORY-1368.md`.
 - 🖥 **Poste 2, lot 9 (24/12) — STORY-1345 → 1350 réservées** (EPIC-216 : cockpit et indicateurs, plan de contrôle,
   dossier CRCA ; volet fraude d'EPIC-212 : signaux et score, revue humaine, dossier `BLOQUE`), sans Docker, sans
@@ -587,6 +588,8 @@ seulement.
   l'a fait) et demande à D toute modification, ici.
 
 ## Demandes aux autres groupes
+
+- **2026-12-25, poste 2, STORY-1369 (→ C, à l’intégration de STORY-1296/1297, `prospera-sinistres-service`).** Une offre porte maintenant `denonciations` et l’état `DENONCEE`. L’ordre et l’émission doivent refuser dès qu’une dénonciation dans le délai existe (même après le 15e jour), la transition 42 doit passer les ordres différés et les règlements non remis à `ANNULE` (FR-135), et le constat `AUCUN_REGLEMENT_REMIS` est à poser par le règlement (il prime sur le statut). La condition `DELAI_DENONCIATION_ECOULE` calculée par 1297 ne doit pas écraser ce blocage. — poste 2
 
 - **→ B (25/12, STORY-1363) : relire la PR `auth-service` #93 (4 droits `expertises:*` et attributions, empilée sur #92) et recopier le
   manifeste `expertises` au catalogue (version inchangée).** — ouverte
