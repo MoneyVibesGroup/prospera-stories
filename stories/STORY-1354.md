@@ -1,6 +1,6 @@
 # STORY-1354 : notification s'installe, et l'espace d'essai n'envoie rien
 
-Status: in-progress (2026-12-25) — groupe D, hors lot. Fiche écrite juste avant le code. **Code écrit** (tête `dec01e8`, onze
+Status: in-progress (2026-12-25) — groupe D, hors lot. Fiche écrite juste avant le code. **Code écrit** (tête `dec01e8`, neuf
 commits depuis `dfaf084`), specs ciblées vertes ; suite complète, e2e, build et mutations attendent la file.
 
 **Points :** 8 · **Dépôt :** `prospera-notification-service` (branche `MNV-pile-11-installation`, au-dessus de l'étage 10).
@@ -121,7 +121,7 @@ Communs : 401 (jeton absent, ou `JETON_DE_SERVICE_INVALIDE`), 403 `IDENTITE_DE_S
 
 - **D-1354-23 — Le manifeste reste en 1.4.0** : le service sert maintenant ce qu'il déclare. `etatPublie` est servi par la
   partie A, pas par ce service. La copie du manifeste est à l'octet dans `src/vendor/manifeste/` ; `openapi.spec.ts` compare les
-  routes dans les deux sens, et `app-cablage.invariant.spec.ts` exige que chaque contrôleur écrit soit servi par l'application.
+  routes dans les deux sens, `verifications.spec.ts` les codes des vérifications, et `app-cablage.invariant.spec.ts` exige que chaque contrôleur écrit soit servi par l'application.
 
 ## Deux défauts trouvés en route
 
@@ -133,8 +133,9 @@ Communs : 401 (jeton absent, ou `JETON_DE_SERVICE_INVALIDE`), 403 `IDENTITE_DE_S
 ## Preuves
 
 - **Joué** (specs ciblées, une à la fois) : interception, identité, routes, export, effacement, vérifications, câblage de
-  l'application entière, contrat OpenAPI ; types et eslint des fichiers touchés. 57 mutants écrits pour le lot ; tous
-  s'appliquent, et tous sauf un (`efface-tout`) ont été vus tués hors de la file, seuls ou à plusieurs dans un même passage.
+  l'application entière, contrat OpenAPI ; types et eslint des fichiers touchés. 57 mutants écrits pour le lot, tous
+  vus tués hors de la file, seuls ou à plusieurs dans un même passage. Presque tout le module `instance-c13` a été vert dès
+  son premier essai : ce sont ces mutants, et non un rouge d'avant le code, qui prouvent que ses essais mordent.
 - **Pas joué** : suite complète, e2e, build, `schemas:verifier`, mutations dans la file, image Docker.
 - **Pas prouvé** : l'effacement, sa transaction, les index et la file sur un vrai MongoDB et un vrai Redis (doublures
   seulement) ; un appel réel par le moteur ou le catalogue.
