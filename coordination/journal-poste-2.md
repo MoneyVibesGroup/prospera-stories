@@ -92,7 +92,7 @@
 | 80 | PRA-100 écran : socle `sinistres` : descripteur, droits, « Ma journée », emplacements | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (avec sinistres #52, #53, auth #92, #93, catalogue #164) ; base `dev` | app #10 |
 | 81 | PRA-101 écran : la recherche unique | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #10) ; base `pra-100` | app #11 |
 | 82 | PRA-102 écran : la fiche « répondre pendant l’appel » | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #11) ; base `pra-101` | app #12 |
-| 83 | PRA-103 écran : ma file et le dossier : gestes ouverts et fermés avec motif | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 3 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 83 | PRA-103 écran : ma file et le dossier : gestes ouverts et fermés avec motif | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #13) ; base `pra-109` | app #14 |
 | 84 | PRA-104 écran : déclarer et recevoir les pièces (premier écran `ged`) | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 3 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 85 | PRA-105 écran : les réclamations | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 4 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 86 | PRA-106 écran : la décision et l’offre | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 4 de la maquette modulaire (à valider) ; base `origin/dev` | — |
@@ -246,6 +246,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1385 données des écrans | sinistres #60 (base `MNV-1366`) | sinistres jusqu’à `MNV-1366` ; `ASSURANCE_URL` pour la police de la fiche ; Integration Gate (fiche « Livraison ») | — |
 | PRA-102 la fiche d’appel | app #12 (base `pra-101`) | #11 fusionnée ; sinistres jusqu’à `MNV-1381` (puis `MNV-1385` pour les noms) ; Integration Gate (fiche « Livraison ») | — |
 | PRA-109 marque et style v2 | app #13 (base `pra-102`) | #12 fusionnée ; sinistres jusqu’à `MNV-1385` (échéancier) ; Integration Gate (fiche « Livraison ») | — |
+| PRA-103 ma file et le dossier | app #14 (base `pra-109`) | #13 fusionnée ; pile sinistres jusqu’à `MNV-1392` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1388 appels et visites | sinistres #61 (base `MNV-1385`) | sinistres jusqu’à `MNV-1385` ; les deux droits `sinistres:contact:*` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1368 le procès-verbal | sinistres #62 (base `MNV-1388`) | sinistres jusqu’à `MNV-1388` ; le droit `sinistres:proces-verbal:suivre` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1369 la notification numérique | sinistres #63 (base `MNV-1368`) | #62 fusionnée ; le droit `sinistres:denonciation:recevoir` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
@@ -388,3 +389,13 @@ PRA-109, non corrigé ; à traiter dans une story de coque.
 Non bloquant. (1) Dans chaque ligne de `GET /sinistres/echeancier` : les `gestes` du rôle exercé (ou le geste suivant)
 et la `prochaineAction` de la fiche (relance comprise) : aujourd'hui l'écran les rapproche des files, bornées à 200.
 (2) « Ma place dans le volet » : charge et délais du gestionnaire comparés à ceux du volet, sans nommer les autres.
+
+## Demande à `sinistres` — la page d’un dossier (PRA-103, 25/12)
+
+- Publier les schémas de RÉPONSE à l’OpenAPI (dossier, files, audit, échéances, instruction, évaluations, candidats) :
+  `prospera-app` les recopie à la main, seuls les corps de requête sont générés.
+- `GET dossiers/{id}` : rendre les gestes OUVERTS ou FERMÉS avec leur phrase, comme les files. Aujourd’hui la page les
+  lit sur la ligne de file, donc pas pour qui consulte le dossier sans droit de file.
+- Audit : un libellé en toutes lettres par commande et par transition (l’écran dit « Acte sur le dossier »).
+- Instruction : un libellé par valeur d’un champ `CHOIX` (l’écran met le code en mots).
+- Montants de la page : payé, reste à payer et recours, quand `paiement` et les recours les tiendront.
