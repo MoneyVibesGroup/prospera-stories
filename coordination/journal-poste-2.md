@@ -96,7 +96,7 @@
 | 84 | PRA-104 écran : déclarer et recevoir les pièces (premier écran `ged`) | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #14) ; base `pra-103` | app #15 |
 | 85 | PRA-105 écran : les réclamations | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #15) ; base `pra-104` | app #16 |
 | 86 | PRA-106 écran : la décision et l’offre | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #16) ; base `pra-105` | app #17 |
-| 87 | PRA-107 écran : le cockpit | C (écran) | `prospera-app` | en cours (25/12) ; base `pra-106` | — |
+| 87 | PRA-107 écran : le cockpit | C (écran) | `prospera-app` | **code** (25/12) ; base `pra-106` | app #18 |
 | 88 | PRA-108 écran : le contrôle et le dossier CRCA | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 89 | STORY-1380 la provision à zéro à la confirmation de fraude (FR-133, AD-11 ; demande de 1350), corporel signalé (EPIC-215) | C | `prospera-assurance-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1380` sur `MNV-1340` | assurance #32, plateforme #85 |
 | 90 | STORY-1381 lire la provision remise à zéro pour fraude ; le gestionnaire ne voit pas la fraude (demande de 1380, Q-PO-1348-3) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1381` sur `MNV-1350` ; volet auth : `MNV-1381-auth` sur `MNV-1363` | sinistres #57, auth #95 |
@@ -255,6 +255,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | PRA-104 déclarer et recevoir les pièces | app #15 (base `pra-103`) | #14 fusionnée ; `ged` (document-service) et sinistres jusqu’à `MNV-1392` ; Integration Gate (fiche « Livraison ») | — |
 | PRA-105 les réclamations | app #16 (base `pra-104`) | #15 fusionnée ; sinistres jusqu’à `MNV-1392` (routes de STORY-1326) ; droits `sinistres:reclamation:*` ; Integration Gate (fiche « Livraison ») | — |
 | PRA-106 la décision et l’offre | app #17 (base `pra-105`) | #16 fusionnée ; sinistres jusqu’à `MNV-1392` ; droits `sinistres:decision:valider`, `comite:consulter`, `offre:*`, `accord:enregistrer`, `denonciation:recevoir` ; Integration Gate (fiche « Livraison ») | — |
+| PRA-107 le cockpit | app #18 (base `pra-106`) | #17 fusionnée ; assurance `MNV-1395` (`GET /assurance/charge`) ; sinistres `pilotage/*` ; droit `assurance:etats:consulter` ; module Assurance installé |
 | STORY-1388 appels et visites | sinistres #61 (base `MNV-1385`) | sinistres jusqu’à `MNV-1385` ; les deux droits `sinistres:contact:*` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1368 le procès-verbal | sinistres #62 (base `MNV-1388`) | sinistres jusqu’à `MNV-1388` ; le droit `sinistres:proces-verbal:suivre` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1369 la notification numérique | sinistres #63 (base `MNV-1368`) | #62 fusionnée ; le droit `sinistres:denonciation:recevoir` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
