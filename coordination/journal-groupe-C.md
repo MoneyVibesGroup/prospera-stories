@@ -583,7 +583,7 @@ seulement.
 
 - **→ B (25/12, STORY-1362) : relire les PR `auth-service` (droits hors jeton `sinistres:*` et `expertises:*`, profils du
   vertical assurance, vertical actif) et `platform-catalog-service` (`droitsEffectifs` ajoute les droits hors jeton lus de
-  `/moi/droits`, sans quoi aucun menu sinistres n'apparaît ; recopie du manifeste `sinistres` 1.1.0).** Corrigé par la
+  `/moi/droits`, sans quoi aucun menu sinistres n'apparaît ; recopie du manifeste `sinistres`).** Corrigé par la
   story, non fusionné. — ouverte
 - **→ C (25/12, STORY-1366, 1367) : les montants payés, les honoraires et les recours** manquent au registre des
   sinistres et aux états T1/T2 ; ils s'affichent « non disponibles » jusqu'à la chaîne de paiement (1296 → 1299) et au

@@ -81,7 +81,7 @@
 
 export const MANIFESTE_SINISTRES = {
   code: 'sinistres',
-  version: '1.1.0',
+  version: '1.0.0',
 
   // C1 : `ged` est une dépendance DURE, PROPOSÉE par l'annexe A.1, à valider par le PO (la spine ne la contredit pas).
   depends: [

@@ -36,7 +36,7 @@ Les rôles sont de la **configuration** : la compagnie les compose dans `auth-se
 
 **Refus :** inchangés (`DROIT_INSUFFISANT`, 403, et les codes des conditions de la machine).
 
-**Droits (95)**, forme `sinistres:<objet>:<action>`, au plus 40 caractères, sans tiret dans l'action (schéma du manifeste) : liste et libellés dans `src/modules/sinistres/droits/droits-sinistres.ts` ; les mêmes au manifeste `sinistres` **1.1.0** et dans `auth-service`. Les 15 droits `expertises:*` du manifeste `expertises` entrent au catalogue d'`auth-service` ; le module les lira en 1363.
+**Droits (95)**, forme `sinistres:<objet>:<action>`, au plus 40 caractères, sans tiret dans l'action (schéma du manifeste) : liste et libellés dans `src/modules/sinistres/droits/droits-sinistres.ts` ; les mêmes au manifeste `sinistres` (version `1.0.0` inchangée, comme les amendements précédents) et dans `auth-service`. Les 15 droits `expertises:*` du manifeste `expertises` entrent au catalogue d'`auth-service` ; le module les lira en 1363.
 
 **Données versionnées** (empreinte contrôlée, comme `perimetres`) :
 
@@ -56,6 +56,8 @@ Les rôles sont de la **configuration** : la compagnie les compose dans `auth-se
 - **D-1362-5** : le premier dirigeant d'une organisation d'assurance (`TENANT_ADMIN`) reçoit `ASS_ADMIN` ; un `TENANT_USER` sans rôle métier n'a **aucun** droit.
 - **D-1362-6** : le vertical `assurance-cima` devient actif (inscription toujours fermée), sans quoi ses rôles par défaut ne sont pas servis.
 - **D-1362-7** : le catalogue ajoute les droits hors jeton à `droitsEffectifs` en les lisant de `/moi/droits` ; indisponible : les droits du jeton seuls.
+
+- **D-1362-8** : un rôle exercé inconnu n'est plus une erreur de forme (400) mais un refus de droit (403) : la liste des rôles est celle de la compagnie.
 
 ## Questions au PO (défaut appliqué)
 
