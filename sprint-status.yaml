@@ -634,7 +634,7 @@ reserved_ranges:
     note: >-
       Demande du groupe A. Exigée avant la 1.0 (arbitrage du 2026-12-25). Après STORY-1316.
   - range: "STORY-1381"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (FR-133, FR-128, FR-130) — lire la provision remise à zéro pour fraude (motif FRAUDE_CONFIRMEE, origine SYSTEME) ; le gestionnaire et l’accueil ne voient ni score ni signaux, seulement « Dossier suspendu » (Q-PO-1348-3 tranchée) ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1381.md"
     reserved_on: "2026-12-25"
@@ -642,6 +642,9 @@ reserved_ranges:
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : réservée le 2026-12-25 (demande de STORY-1380 et décision du PO), sans
       Docker, sans toucher au paiement. Branche `MNV-1381` de prospera-sinistres-service, base `MNV-1350` (PR empilée, non
       fusionnée). Fiche écrite juste avant le code.
+      🖥 poste 2 : **code** le 2026-12-25 — sinistres PR #57 (`MNV-1381`, tête `6e4898e`, base `MNV-1350`), non fusionnée.
+      Unitaires 2889, e2e 79, 37 mutations rouges. Reste au poste 1 : auth #92 sans `GEST` sur `sinistres:fraude:consulter`,
+      plateforme #84 puis #85, `docker compose up`, suites Kafka, rebase de la pile.
   - range: "STORY-1380"
     status: "code"
     owner: "Groupe C, assurance (EPIC-215, FR-133, AD-11) — la provision remise à zéro quand la fraude est confirmée : consommer sinistres.fraude.confirmee@1, mouvement daté motif FRAUDE_CONFIRMEE par le système, idempotent, cession et coassureurs recalculés ; corporel intouché et signalé ; prospera-assurance-service"
