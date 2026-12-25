@@ -1,6 +1,7 @@
 # STORY-1354 : notification s'installe, et l'espace d'essai n'envoie rien
 
-Status: in-progress (2026-12-25) — groupe D, hors lot. Fiche écrite juste avant le code.
+Status: in-progress (2026-12-25) — groupe D, hors lot. Fiche écrite juste avant le code. **Code écrit** (tête `dec01e8`, onze
+commits depuis `dfaf084`), specs ciblées vertes ; suite complète, e2e, build et mutations attendent la file.
 
 **Points :** 8 · **Dépôt :** `prospera-notification-service` (branche `MNV-pile-11-installation`, au-dessus de l'étage 10).
 **Sources :** contrat de module `CONTRAT-DE-MODULE-2026-11-09.md` (C2, C12, C13), manifeste `notification` 1.4.0, PRD de
@@ -35,12 +36,12 @@ Toutes sous `/api/v1/instance/notification`, jeton de service `MOTEUR`, sans lim
 |---|---|---|
 | `GET /{organisationId}/export?format=json\|csv&objet=` | `export-c13-reponse@1`, ou un objet en CSV (`export-c13-csv@1`) | 400 `FORMAT_NON_SERVI`, 400 `OBJET_REQUIS`, 422 `OBJET_INCONNU`, 403 `NOTIFICATION_NOT_ENTITLED` |
 | `POST /{organisationId}/import` | jamais (aucun objet) | 403 `ESPACE_REEL_REFUSE`, 422 `SCHEMA_NON_CONFORME`, 400 `ORGANISATION_INCOHERENTE`, 422 `SOURCE_NON_SERVIE`, 422 `OBJET_INCONNU` |
-| `POST /{organisationId}/effacement` | `effacement-c13-accuse@1` | 403 `ESPACE_REEL_REFUSE`, 422 `SCHEMA_NON_CONFORME`, 400 `ORGANISATION_INCOHERENTE`, 422 `MOTIF_NON_SERVI` |
+| `POST /{organisationId}/effacement` | `effacement-c13-accuse@1` | 403 `ESPACE_REEL_REFUSE`, 422 `SCHEMA_NON_CONFORME`, 400 `ORGANISATION_INCOHERENTE`, 422 `MOTIF_NON_SERVI`, 409 `ENVOIS_EN_COURS` |
 | `POST /{organisationId}/verifications/{code}` | `verification-installation@1` | 404 `VERIFICATION_INCONNUE` |
 | `GET /{organisationId}/sante` | `sante@1` | — |
 | `POST /migrer` | `{schemaVersion: 1, module, statut: 'MIGRE', migrations}` | 409 `MIGRATION_INCOMPLETE` |
 
-Communs : 401 (jeton absent ou illisible), 403 `IDENTITE_DE_SERVICE_REQUISE` (un utilisateur), 403
+Communs : 401 (jeton absent, ou `JETON_DE_SERVICE_INVALIDE`), 403 `IDENTITE_DE_SERVICE_REQUISE` (un utilisateur), 403
 `IDENTITE_DE_SERVICE_REFUSEE` (une autre identité, ou `MOTEUR` ailleurs qu'ici), 403 `ORGANISATION_HORS_JETON`.
 
 ## Décisions
@@ -83,28 +84,34 @@ Communs : 401 (jeton absent ou illisible), 403 `IDENTITE_DE_SERVICE_REQUISE` (un
   rapports de purge, l'habilitation et l'état publié. L'accusé ne compte que ce qui est parti.
 - **D-1354-12 — Les personnes** (copie de l'IdP) partent si elles n'appartiennent à aucune autre organisation.
 - **D-1354-13 — Les messages encore en file sont retirés avant l'effacement.** Sans cela une cloche programmée réécrirait dans
-  l'organisation effacée.
+  l'organisation effacée. Un message déjà en cours de remise ne se retire pas : 409 `ENVOIS_EN_COURS`, rien n'est effacé, et le
+  moteur rejoue une minute plus tard. Redis muet fait échouer l'appel. Le reste se fait en une seule transaction.
 - **D-1354-14 — L'export suit l'état publié** (absent ou `NON_INSTALLE` : 403). Les autres routes ne le lisent pas, comme
   dans les autres services : l'effacement doit passer dans tout état.
 - **D-1354-15 — Aucun secret à l'export.** Retirés : secrets de passerelle et de signature, jetons de webhook, de
   désabonnement et de domaine, charge brute des accusés, variables d'envoi (elles portent des liens et des codes). En plus,
-  toute valeur chiffrée rencontrée est retirée où qu'elle soit. `nonExportes` n'existe pas dans le contrat : la liste et ses
+  toute valeur chiffrée et toute variable nommée comme un lien ou un code est retirée où qu'elle soit. **Deux choses sortent
+  telles quelles** : l'adresse des webhooks du client (un jeton écrit dans l'adresse sortirait avec elle) et le texte des
+  messages de la cloche. L'export est monté en mémoire. `nonExportes` n'existe pas dans le contrat : la liste et ses
   raisons sont dans le code, gardées par un essai.
 - **D-1354-16 — `migrer` construit les index de la base métier.** Le service n'a pas d'autre migration. Mongoose les demande
   déjà au démarrage, mais un échec y reste muet : ici il rend 409 avec le nom des collections. `un_seul_renvoi` (étage 10) est
   le premier qui peut échouer sur des données en double.
 - **D-1354-17 — La santé reprend les sondes de `/health`.**
 - **D-1354-18 — Corps reçus validés à la main.** `ajv` n'est pas une dépendance du service et la story n'en ajoute pas ; un
-  essai rejoue les mêmes corps contre les schémas copiés à l'octet.
+  essai rejoue les mêmes corps contre les schémas copiés à l'octet. Plus strict en un point : une date qui n'existe pas
+  (30 février) est refusée.
 
 ### Les vérifications
 
 - **D-1354-19 — `canal-utilisable`** compte les canaux qui ont une passerelle : celle de l'organisation, saine, ou à défaut
-  celle de Money Vibes. La cloche ne compte pas. Une passerelle refusée, à vérifier ou en quarantaine ne compte pas.
+  celle de Money Vibes. La cloche ne compte pas. Une passerelle refusée, à vérifier ou en quarantaine ne compte pas, ni une
+  passerelle saine que la remise refuserait : les deux règles doivent dire oui.
 - **D-1354-20 — `sorties-interceptees-en-essai`** pousse une épreuve par chaque canal sortant et par la remise des faits, à
   travers la vraie barrière. Le manifeste dit « vers un destinataire réel » : l'épreuve vise une adresse réservée
   (`.invalid`) et une passerelle sans réglage, pour qu'une barrière cassée soit vue **sans** écrire à quelqu'un. Seule
-  l'interception vaut vert. Une ligne de journal par canal, à clef fixe : rejouée, rien de plus.
+  l'interception vaut vert. Une ligne de journal par canal, à clef fixe : rejouée, rien de plus. Une épreuve ratée garde sa
+  ligne en échec et la suivante prend le rang d'après, sinon la vérification resterait rouge une fois la barrière réparée.
 - **D-1354-21 — `purge-a-jour`** compte ce qui était déjà échu il y a plus d'un jour. La purge passe une fois par jour :
   compter à la seconde rendrait orange chaque après-midi. **CONTESTABLE** : le critère écrit ne donne pas ce délai.
 - **D-1354-22 — « Sans objet »** n'existe pas dans `verification-installation@1` : on répond `VERT` avec `Sans objet` en
@@ -113,10 +120,29 @@ Communs : 401 (jeton absent ou illisible), 403 `IDENTITE_DE_SERVICE_REQUISE` (un
 ### Le manifeste
 
 - **D-1354-23 — Le manifeste reste en 1.4.0** : le service sert maintenant ce qu'il déclare. `etatPublie` est servi par la
-  partie A, pas par ce service.
+  partie A, pas par ce service. La copie du manifeste est à l'octet dans `src/vendor/manifeste/` ; `openapi.spec.ts` compare les
+  routes dans les deux sens, et `app-cablage.invariant.spec.ts` exige que chaque contrôleur écrit soit servi par l'application.
+
+## Deux défauts trouvés en route
+
+- **Tout message d'essai (essai de canal, essai de modèle) répondait 500** depuis l'étage 9 ou 10 : la ligne du journal était
+  créée sans `expireLe`, que le schéma exige. Corrigé : elle expire à la durée du journal de l'organisation.
+- **Une garde de l'étage 10 était rouge** (`modeles.service.spec.ts`, STORY-1352, `550a5bc`) : elle prenait le mot « client »
+  d'une variable pour un lien. Corrigée ici ; **l'étage 10 seul reste rouge** sur ce point.
+
+## Preuves
+
+- **Joué** (specs ciblées, une à la fois) : interception, identité, routes, export, effacement, vérifications, câblage de
+  l'application entière, contrat OpenAPI ; types et eslint des fichiers touchés. 57 mutants écrits pour le lot ; tous
+  s'appliquent, et tous sauf un (`efface-tout`) ont été vus tués hors de la file, seuls ou à plusieurs dans un même passage.
+- **Pas joué** : suite complète, e2e, build, `schemas:verifier`, mutations dans la file, image Docker.
+- **Pas prouvé** : l'effacement, sa transaction, les index et la file sur un vrai MongoDB et un vrai Redis (doublures
+  seulement) ; un appel réel par le moteur ou le catalogue.
 
 ## À signaler aux autres
 
 - L'agent joue `migrer` par `docker compose run <service> migrer`, pas par la route HTTP. L'image de notification n'a pas
-  cette commande.
+  cette commande : `migrer` ne marchera pas à l'installation tant que l'un des deux n'a pas changé.
 - Le catalogue ne nomme pas notification dans l'essai ; il peut le faire une fois D-1354-5 tranchée.
+- Une facture envoyée depuis l'essai est interceptée ; son document est suivi comme un échec d'envoi.
+- Un travail déjà terminé garde son contenu dans Redis jusqu'à la fin de sa conservation : l'effacement ne l'y retire pas.
