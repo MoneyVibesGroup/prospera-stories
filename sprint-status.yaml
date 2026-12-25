@@ -3943,7 +3943,7 @@ reserved_ranges:
       poste 1. La maquette est validée en entier (25/12), la réserve ci-dessus est levée.
 
   - range: "PRA-105"
-    status: "in-progress"
+    status: "code"
     owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écran les réclamations ; prospera-app"
     source_doc: "prospera-stories/frontend-stories/PRA-105.md"
     reserved_on: "2026-12-25"
@@ -3953,7 +3953,8 @@ reserved_ranges:
       (§1.11 point 1). Branche de base `origin/dev` de prospera-app, PR non fusionnée, Integration Gate au poste 1.
       ⛔ Aucun code avant la validation par le PO du bloc 4 de la maquette modulaire assurance (DP-9 révisé le 25/12 : la
       démo prospera-assurance n’est pas une maquette ; source d’idées, à ne pas recopier).
-      Fiche écrite juste avant le code.
+      CODE le 25/12 : app #16 (base `pra-104`), non fusionnée ; vitest 745, build, budget, Playwright ; fiche écrite APRÈS
+      le code. La maquette est validée en entier (25/12), la réserve ci-dessus est levée.
 
   - range: "PRA-106"
     status: "in-progress"

@@ -94,7 +94,7 @@
 | 82 | PRA-102 écran : la fiche « répondre pendant l’appel » | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #11) ; base `pra-101` | app #12 |
 | 83 | PRA-103 écran : ma file et le dossier : gestes ouverts et fermés avec motif | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #13) ; base `pra-109` | app #14 |
 | 84 | PRA-104 écran : déclarer et recevoir les pièces (premier écran `ged`) | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #14) ; base `pra-103` | app #15 |
-| 85 | PRA-105 écran : les réclamations | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 4 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 85 | PRA-105 écran : les réclamations | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #15) ; base `pra-104` | app #16 |
 | 86 | PRA-106 écran : la décision et l’offre | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 4 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 87 | PRA-107 écran : le cockpit | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 88 | PRA-108 écran : le contrôle et le dossier CRCA | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
@@ -249,6 +249,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | PRA-109 marque et style v2 | app #13 (base `pra-102`) | #12 fusionnée ; sinistres jusqu’à `MNV-1385` (échéancier) ; Integration Gate (fiche « Livraison ») | — |
 | PRA-103 ma file et le dossier | app #14 (base `pra-109`) | #13 fusionnée ; pile sinistres jusqu’à `MNV-1392` ; Integration Gate (fiche « Livraison ») | — |
 | PRA-104 déclarer et recevoir les pièces | app #15 (base `pra-103`) | #14 fusionnée ; `ged` (document-service) et sinistres jusqu’à `MNV-1392` ; Integration Gate (fiche « Livraison ») | — |
+| PRA-105 les réclamations | app #16 (base `pra-104`) | #15 fusionnée ; sinistres jusqu’à `MNV-1392` (routes de STORY-1326) ; droits `sinistres:reclamation:*` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1388 appels et visites | sinistres #61 (base `MNV-1385`) | sinistres jusqu’à `MNV-1385` ; les deux droits `sinistres:contact:*` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1368 le procès-verbal | sinistres #62 (base `MNV-1388`) | sinistres jusqu’à `MNV-1388` ; le droit `sinistres:proces-verbal:suivre` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1369 la notification numérique | sinistres #63 (base `MNV-1368`) | #62 fusionnée ; le droit `sinistres:denonciation:recevoir` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
@@ -420,3 +421,11 @@ et la `prochaineAction` de la fiche (relance comprise) : aujourd'hui l'écran le
 
 **Bloquante avant la mise en service** : `GET /api/v1/assurance/charge` se juge sur `assurance:etats:consulter`
 (`DG`, `DT`, `RESP`, `AUD`, `CPT`), demandé par STORY-1367 et pas encore au catalogue. Aucun code neuf.
+
+## Demande à `sinistres` — les réclamations (PRA-105, 25/12)
+
+- Au registre : le nom du réclamant, le numéro officiel du dossier, les trois termes et les jours de retard (les alertes ne
+  vont qu'au responsable et à la direction).
+- La part accusée sous 5 jours et répondue sous 30 sur 12 mois, et les fondées sur la même période.
+- Publier les schémas de RÉPONSE (registre, réclamation, alertes, plan d'action).
+- `notification` : l'envoi de l'accusé et de la réponse (aujourd'hui constaté par l'agent).
