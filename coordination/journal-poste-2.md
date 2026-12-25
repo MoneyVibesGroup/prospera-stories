@@ -101,6 +101,7 @@
 | 89 | STORY-1380 la provision à zéro à la confirmation de fraude (FR-133, AD-11 ; demande de 1350), corporel signalé (EPIC-215) | C | `prospera-assurance-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1380` sur `MNV-1340` | assurance #32, plateforme #85 |
 | 90 | STORY-1381 lire la provision remise à zéro pour fraude ; le gestionnaire ne voit pas la fraude (demande de 1380, Q-PO-1348-3) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1381` sur `MNV-1350` ; volet auth : `MNV-1381-auth` sur `MNV-1363` | sinistres #57, auth #95 |
 | 91 | STORY-1385 les données dont les écrans ont besoin (demandes de PRA-100 et PRA-101 ; AC-12 de 1323 amendé ; `1382` était prise par B) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1385` sur `MNV-1366` ; porte aussi les champs de la fiche d’appel (PRA-102) | sinistres #60 ; stories #1966, #1968, #1971 |
+| 92 | STORY-1388 noter un appel ou une visite (« Noter l’appel », demande de PRA-102, Q-102-2) | C | `prospera-sinistres-service` | **en cours** (25/12) : fiche puis code ; `MNV-1388` sur `MNV-1385` | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
