@@ -35,7 +35,7 @@ Aucun de ces faits ne s'oppose aux choix de C (§3 de sa demande) : ils sont tou
 ## Décisions (recommandations de A, à confirmer par C)
 | N° | Question | Choix et raison |
 | --- | --- | --- |
-| D1 | Où vit l'annuaire ? | Dans `bilan-service`, un fichier de données livré avec le service (`src/modules/financement/preteurs/annuaire.json`, à ajouter aux `assets` de `nest-cli.json`), comme les plans comptables. Il a sa propre version. Le mettre à jour = une PR qui ne touche que ce fichier : aucune version d'exigences n'est réécrite, aucun document ne se périme. Contrepartie : il faut livrer le service. Acceptable, la liste des banques étant annuelle |
+| D1 | Où vit l'annuaire ? | Dans `bilan-service`, un fichier de données livré avec le service (`src/modules/financement/preteurs/preteurs-uemoa.json`, à ajouter aux `assets` de `nest-cli.json`), comme les plans comptables. Il a sa propre version. Le mettre à jour = une PR qui ne touche que ce fichier : aucune version d'exigences n'est réécrite, aucun document ne se périme. Contrepartie : il faut livrer le service. Acceptable, la liste des banques étant annuelle |
 | D2 | Un écran de console en 1.0 ? | Non. Un écran permettrait de taper un nom sans source, et le rythme ne le justifie pas. À revoir si les microfinances changent chaque trimestre |
 | D3 | Où se garde le pays de l'emprunt ? | Dans la demande : `paysEmprunt`, facultatif, versionné et archivé avec elle. Absent = le pays du dossier client, relu à chaque fois **tant que la demande est un brouillon** ; figé ensuite (D15). Aucune migration |
 | D4 | Lien avec les exigences | L'institution porte `codeExigences`, facultatif. Le **serveur** pose alors le code et la version en vigueur ; sans lien, ou si ce code n'est pas dans la version en vigueur : `UEMOA_GENERIQUE` |
@@ -58,19 +58,20 @@ Aucun de ces faits ne s'oppose aux choix de C (§3 de sa demande) : ils sont tou
 {
   "pays": "TG", "versionExigences": "1.0", "versionAnnuaire": "2026-12",
   "listes": [
-    { "groupe": "BANQUES", "etat": "COMPLETE", "nombre": 17, "source": "la BCEAO", "url": "https://…", "dateListe": "AAAA-MM-JJ", "dateConsultation": "AAAA-MM-JJ", "ancienne": false },
+    { "groupe": "BANQUES", "etat": "COMPLETE", "nombre": 17, "source": "de la BCEAO", "url": "https://…", "dateListe": "AAAA-MM-JJ", "dateConsultation": "AAAA-MM-JJ", "ancienne": false },
     { "groupe": "MICROFINANCE", "etat": "ABSENTE", "nombre": null, "source": null, "url": null, "dateListe": null, "dateConsultation": null, "ancienne": null }
   ],
   "preteurs": [
     { "institutionId": "tg-…", "nom": "…", "sigle": "BOA", "type": "BANQUE", "pays": "TG", "numeroAgrement": null, "reseau": null, "code": "BOA-TG", "exigencesPubliees": true }
   ],
   "nonProposes": [
-    { "nom": "…", "sigle": null, "type": "ETABLISSEMENT_FINANCIER", "retrait": null, "exclusion": { "motif": "GARANTIE_OU_REFINANCEMENT", "raison": "…", "source": "…" } }
+    { "nom": "…", "sigle": null, "type": "ETABLISSEMENT_FINANCIER", "retrait": null, "exclusion": { "motif": "GARANTIE", "raison": "…" } }
   ]
 }
 ```
 - `type` : `BANQUE`, `ETABLISSEMENT_FINANCIER`, `MICROFINANCE`. `pays` : obligatoire, un des huit codes de l'UEMOA, sinon 400.
 - Une banque de la console non reliée (D5) a `institutionId: null` et reste rendue même si la liste de son pays est absente ; elle ne compte pas dans `nombre`.
+- `exclusion.motif` : `GARANTIE` ou `REFINANCEMENT`.
 - Tout le pays en une réponse, trié par nom ; les institutions retirées ou exclues sont dans `nonProposes`, jamais dans `preteurs` : l'écran y cherche un nom écrit à la main pour dire la bonne phrase.
 - `dateListe` peut être `null` (registre sans date) : `ancienne` vaut alors `null`, et `dateConsultation` est toujours là. `reseau` : facultatif, le réseau ou la faîtière d'une caisse.
 
@@ -95,11 +96,12 @@ Aucun de ces faits ne s'oppose aux choix de C (§3 de sa demande) : ils sont tou
 ```
 - `id` est écrit dans le fichier, gardé d'une publication à l'autre même si le nom change, et ne resert jamais. Ni le numéro d'agrément (absent au Niger, partagé à Nyèsigiso) ni le sigle (CPEC-CMS : huit caisses) n'identifient personne. Une institution livrée n'est jamais supprimée : elle reçoit `retrait`.
 - Deux cas de `retrait`. `RETIRE` : une décision publiée, `le` est sa date, `source` la nomme. `ABSENTE_DE_LA_LISTE` : aucune décision trouvée, `le` est la date de la nouvelle liste, `source` son éditeur.
-- `source` d'une liste = son éditeur, avec l'article (« la BCEAO ») : l'écran écrit « Liste de la BCEAO du … », et contracte « de le » en « du » (« Liste du ministère… »).
+- `source` d'une liste = son éditeur, tel qu'il suit « Liste » : « de la BCEAO », « du ministère… ». L'écran n'accorde rien. De même pour `retrait.source` dans le cas `ABSENTE_DE_LA_LISTE` ; dans le cas `RETIRE`, c'est le nom de la décision.
+- Mise à jour : `scripts/preteurs/annuaire.mjs` écrit, liste par liste, les noms arrivés et disparus. Absente d'une liste complète, une institution reçoit `ABSENTE_DE_LA_LISTE` ; absente d'une liste **partielle**, le script s'arrête et la réponse (garder, retirer, renommée) s'écrit dans `scripts/preteurs/decisions.json`.
 - Chaque liste du fichier déclare son `etat` : `COMPLETE` ou `PARTIELLE`. `ABSENTE` est rendu pour un pays et un groupe sans liste, jamais `COMPLETE` avec `nombre: 0`. L'état est une énumération : l'écran traite une valeur inconnue comme `ABSENTE`.
 - `PARTIELLE` et `ancienne` sont indépendants : au Niger, les deux sont vrais.
 - Livré rempli le 25/12, sources vérifiées, par `scripts/preteurs/annuaire.mjs` (dans bilan-service) à partir du relevé ; les PDF restent hors du dépôt, chaque source garde son adresse, sa date, sa date de consultation et son empreinte.
-- `ancienne` : la liste a plus de 13 mois le jour de la lecture (13 mois juste : non ; le lendemain : oui). Avertissement au journal du service au démarrage (pays, groupe, date).
+- `ancienne` : la liste a plus de 13 mois le jour de la lecture (13 mois juste : non ; le lendemain : oui). Avertissement au journal du service au démarrage (pays, groupe, date). Aucune date : `null`.
 - `nombreAnnonce: null` (la source n'écrit aucun total) : `numerotation` porte alors le dernier numéro de chaque série de la source (`[72, 43, 8, …]`), et le nombre chargé doit être leur somme.
 - `doublons` nomme ce que la source répète : `{ "nom", "rangs": [83, 100] }`. Chargés + répétitions = nombre annoncé.
 - `ajout` (`{ "le", "source" }`) : institution agréée par une décision hors de la liste. Elle est proposée, mais ne compte pas dans le nombre annoncé.
@@ -160,7 +162,7 @@ Le titre de l'étape devient « Banques et microfinances ».
 | Banque sans exigences | « Prospera n'a pas encore les exigences de cette banque : elle suit les pièces et les repères communs à toutes les banques. » |
 | Prêteur choisi | type et pays sous le nom : « Microfinance, Bénin » ; ancienne demande sans pays : rien |
 | Agrément retiré (`RETIRE`) | « Cet établissement a perdu son agrément le {date} (source : {source}). Vérifiez auprès de lui avant d'aller plus loin. » |
-| Plus sur la liste (`ABSENTE_DE_LA_LISTE`) | « Cet établissement n'est plus sur la liste de {éditeur} du {date}. Vérifiez son agrément auprès de lui avant d'aller plus loin. » |
+| Plus sur la liste (`ABSENTE_DE_LA_LISTE`) | « Cet établissement n'est plus sur la liste {source} du {date}. Vérifiez son agrément auprès de lui avant d'aller plus loin. » |
 | Exigences introuvables | « Les exigences de cette microfinance n'ont pas pu être retrouvées. Retirez-la, puis ajoutez-la de nouveau. » |
 | Trois choisis | « Trois prêteurs au plus, banques et microfinances ensemble. Pour en choisir un autre, retirez-en un. » |
 | Panne | « La liste des prêteurs n'a pas pu être lue. Réessayez, ou écrivez le nom. » et le bouton « Réessayer » ; les prêteurs choisis restent affichés |
