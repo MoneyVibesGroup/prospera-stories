@@ -41,6 +41,7 @@ Le score et la revue ne touchaient à rien. Un dossier bloqué pouvait encore ê
 - **D-1350-8** : la décision d'escalade est à la direction (`sinistres:fraude:confirmer`, aucun droit neuf) ; elle s'ajoute à la revue.
 - **D-1350-9** : la conservation longue est un constat du dossier jamais retiré (`CONSERVATION_LONGUE`), lisible par l'archivage.
 - **D-1350-10** : `sinistres.fraude.signalee@1` et `sinistres.realite.constatee@1` ne sont pas publiés : aucun schéma dans `contrat/` (demande à la plateforme).
+- **D-1350-12** : la confirmation publie `sinistres.fraude.confirmee@1`, une seule fois par dossier, dans la transaction qui pose `CONSERVATION_LONGUE` (marque jamais retirée) ; des clés, la branche, la date et la version, ni motif, ni montant, ni acteur. Contrat : plateforme PR #84.
 - **D-1350-11** : le calcul du score suit l'écriture sans que la commande l'attende. Avant tout geste qui exige l'absence de suspension (transitions 10a, 10b, 14, 17, 18, 20 ; offre ; accord ; accord du comité), la garde refait le calcul elle-même, sur les dossiers et non sur l'index, et refuse au moindre doute (échec, résultat non rangé, dossier qui a bougé) : `VERIFICATION_EN_COURS`, « Dossier en cours de vérification, réessayez dans un instant. ». Table des transitions intacte.
 
 ## Questions au PO (défaut appliqué)
@@ -64,22 +65,22 @@ Suspension d'un ordre de règlement, opposition d'un chèque, quittance annulée
 
 ## Livraison (poste 2)
 
-**Statut : `code`** (2026-12-25). Sinistres PR #56 (`MNV-1350`, tête `a996a0b`, base `MNV-1349`), non fusionnée.
+**Statut : `code`** (2026-12-25). Sinistres PR #56 (`MNV-1350`, tête `ece0a34`, base `MNV-1349`), non fusionnée.
 
 **Ce qui est livré** : `src/modules/sinistres/suspension/` (ce que la revue porte au dossier, seul écrivain ; la garde des mots), `revue/escalade.ts`, la route de décision d'escalade. Hors des dossiers neufs : `dossiers.service.ts` (vue « suspendu », constats retirés au signalement, `MOT_INTERDIT` à la relance), la fiche d'appel, la réponse aux réclamations, la dimension `escalade` du cockpit.
 
 **Preuves** (sans Docker, `mongod` 7.0.14 local en jeu de répliques, arrêté ensuite ; doublure Kafka hors dépôt) :
 
 - au départ, sur `MNV-1349` : 133 suites sur 134 exécutées, 2 810 tests verts, 1 sauté ; e2e 67/67 ;
-- à la fin : 136 suites sur 137, 2 870 tests verts, 1 sauté (`--maxWorkers=2`) ; e2e 70/70 ;
-- mutations des règles neuves : 54 sur 54 rouges à la livraison, puis 15 sur 15 pour la garde de vérification (D-1350-11) ;
+- à la fin : 136 suites sur 137, 2 874 tests verts, 1 sauté (`--maxWorkers=2`) ; e2e 70/70 ;
+- mutations des règles neuves : 54 sur 54 rouges à la livraison, puis 15 sur 15 pour la garde de vérification (D-1350-11) et 2 sur 2 pour le fait de confirmation (D-1350-12) ;
 - `tsc` 0 erreur, lint 0, `nest build`.
 
 **Écarts avec le brief et le PRD**
 
 - La fiche d'appel disait « dossier en cours d’examen » pour `FRAUDE_SUSPECTEE` ; elle dit « dossier en cours d’instruction » (FR-125). Le paramètre `fiche-2026.1.json`, figé par empreinte, n'est pas modifié.
 - Un geste sensible relit le portefeuille et recalcule le score (au-delà de ce qui se lit en une fois, l'index fait foi). Reste hors garde : une écriture voisine validée entre la vérification et la fin de la commande, rattrapée par le calcul de ce voisin et au geste suivant.
-- La provision à zéro à la confirmation (FR-133) n'est pas faite : par AD-11 `assurance` l'écrit, et aucun fait ne lui dit aujourd'hui la confirmation (demande au journal poste 2).
+- La provision à zéro à la confirmation (FR-133) n'est pas faite ici : par AD-11 `assurance` l'écrit, à partir de `sinistres.fraude.confirmee@1` (demande au journal poste 2).
 
-**Reste au poste 1** : `docker compose up` (câblage `SuspensionDuDossier`, `VerificationDuDossier`), mesure du temps d'un geste sensible à volume, suites Kafka et de câblage sans doublure, rattrapage des dossiers existants par le balayage de nuit (vrai Redis), rebase de la pile (`dossiers.service.ts` : 1296, 1297, 1311, 1298).
+**Reste au poste 1** : fusionner la plateforme PR #84 avant #56 puis recaler `ORIGINE-DES-SCHEMAS.json` sur le SHA de `dev`, enregistrer le schéma au registre (`npm run schemas:enregistrer`), réenregistrer le manifeste `sinistres` au catalogue ; `docker compose up` (câblage `SuspensionDuDossier`, `VerificationDuDossier`), mesure du temps d'un geste sensible à volume, suites Kafka et de câblage sans doublure, rattrapage des dossiers existants par le balayage de nuit (vrai Redis), rebase de la pile (`dossiers.service.ts` : 1296, 1297, 1311, 1298).
 

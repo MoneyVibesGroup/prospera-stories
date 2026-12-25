@@ -185,7 +185,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 30 | STORY-1363 les droits, partie (b) : `expertises` et tout `src/` | sinistres #53 (base `MNV-1362`), auth #93 (codées sans Docker sur le poste 2) | #52 et #92 d'abord ; `docker compose up`, lecture réelle de `/moi/droits` avec un rôle composé, rôles par défaut resemés sur une base existante ; manifeste `expertises` au SHA `07d8e32c` | |
 | 31 | STORY-1364 les délais CIMA 004/2021 (`2026.2`) | sinistres #54 (base `MNV-1363`, codée sans Docker sur le poste 2) | #53 d'abord ; rebase ; `docker compose up`, suites Kafka et de câblage, recalcul sur une base existante, jalons sur vrai Redis | |
 | 32 | STORY-1349 la revue humaine de la fraude | sinistres #55 (base `MNV-1364`, codée sans Docker sur le poste 2) | #54 d'abord ; rebase ; `docker compose up`, suites Kafka et de câblage, rattrapage des revues sur une base existante (balayage de nuit) ; manifeste `sinistres` au SHA `335e834c` | |
-| 33 | STORY-1350 le dossier BLOQUE | sinistres #56 (base `MNV-1349`, codée sans Docker sur le poste 2) | #55 d'abord ; rebase (`dossiers.service.ts`) ; `docker compose up`, suites Kafka et de câblage, rattrapage des dossiers existants (balayage de nuit) | |
+| 33 | STORY-1350 le dossier BLOQUE | sinistres #56 (base `MNV-1349`, codée sans Docker sur le poste 2) | #55 d'abord ; plateforme #84 d'abord (recaler `ORIGINE-DES-SCHEMAS.json`) ; rebase (`dossiers.service.ts`) ; `docker compose up`, suites Kafka et de câblage, schéma au registre, manifeste `sinistres` au SHA `a9beeeb8`, rattrapage des dossiers existants (balayage de nuit) | |
 
 **Groupe B**
 
@@ -248,9 +248,9 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 
 ## Demande à `assurance` — provision à zéro à la confirmation de fraude (FR-133, AD-11 ; STORY-1350, 25/12)
 
-**Constat** : aucun fait ne porte la confirmation. `sinistres.dossier.changed@1` ne dit que le statut (la transition 38 donne `REJETE`, comme tout refus, et conclure la revue ne change pas le statut) ; `sinistres.fraude.signalee@1` n'est pas publié. `assurance` ne peut donc rien mettre à zéro aujourd'hui. **Rien n'est codé des deux côtés.**
+**Côté `sinistres` : fait** (PR #56, contrat plateforme PR #84, non fusionnées). **Côté `assurance` : à coder.**
 
-1. **Côté `sinistres`** (à coder avec la suite) : publier `sinistres.fraude.confirmee@1`, une fois, dans la transaction qui pose `REVUE_CONFIRME` (`suspension/suspension-du-dossier.ts`) ; charge : `eventId`, `schemaVersion`, `occurredAt`, `organisationId`, `dossierId`, `reference`, `volet`, `branche`, `confirmeeLe`, `versionEtat` ; ni texte libre, ni auteur, ni montant. Schéma à ajouter à `contrat/schemas/` et à `ORIGINE-DES-SCHEMAS.json`.
+1. **Le fait** : `sinistres.fraude.confirmee@1`, une fois par dossier, par l'outbox, avec `dossierId`, `reference`, `organisationId`, `volet`, `branche` (facultative), `confirmeeLe`, `versionEtat`.
 2. **Côté `assurance`** : consommer ce fait et écrire le mouvement qui ramène à zéro la provision du dossier (motif dédié `FRAUDE_CONFIRMEE`, auteur système), idempotent par dossier ; sans provision, rien.
-3. **Exception** (FR-121, art. 237) : ne pas mettre à zéro un dossier `CORPOREL` tant que l'offre légale à la victime reste due. *Défaut : tout `CORPOREL` est laissé en l'état et signalé à la direction.*
+3. **Exception** (FR-121, art. 237) : ne pas mettre à zéro un dossier `CORPOREL` tant que l'offre légale à la victime reste due. *Défaut retenu : on ne touche à aucun dossier `CORPOREL`, on le signale à la direction.*
 4. **À décider** : une proposition de provision reçue après la confirmation. *Défaut : `assurance` l'écrit, une personne l'ayant proposée.*
