@@ -29,6 +29,7 @@ pour recevoir les liens du RCCM et de la carte CFE, avec ce que la lecture autom
 | AC-8 | Le BFF relaie avec sa garde `org:read` ; le 403 de kyc revient tel quel ; aucune nouvelle tentative automatique | e2e, mutation |
 | AC-9 | La console n'ouvre une pièce qu'au clic ; « Consultation tracée » n'apparaît qu'une fois la pièce ouverte ; un lien expiré se redemande au clic | tests d'écran, parcours simulé, mutation |
 | AC-10 | La console marche avant et après le retrait du lien dans le détail de kyc | tests |
+| AC-11 | Une pièce que la lecture automatique n'a pas su lire s'ouvre et se trace comme les autres, avec un avertissement avant le bouton | tests d'écran, parcours simulé, mutation |
 
 ## Décisions
 
@@ -45,6 +46,7 @@ Retenues par défaut (contestables) :
 - **D-1342-6** : dans la console, choisir une pièce ne l'ouvre pas : un bouton le fait. Charger le document à l'arrivée sur l'écran enregistrerait des lectures que personne n'a faites.
 - **D-1342-7** : revenir sur une pièce dont le lien vit encore la remontre sans nouvelle ouverture. Passé l'expiration, elle se referme quand on la quitte ; le document déjà affiché reste lisible.
 - **D-1342-8** : si une pièce est remplacée pendant la revue, le dossier se recharge d'un clic et la marque posée sur l'ancienne n'est pas envoyée.
+- **D-1342-9** (arbitrée par Fable le 2026-12-25, par délégation de l'utilisateur) : une pièce que la lecture automatique n'a pas su lire s'ouvre au clic, avec la même trace que les autres. Avant le bouton, l'écran dit : « Prospera n'a pas su lire cette pièce. Ouvrez-la et vérifiez-la vous-même. » `unreadable` veut dire « confiance sous le seuil ou aucun champ lu », pas « fichier abîmé » : la console seule la fermait, avec une phrase fausse (« en-tête invalide »). L'état « fichier abîmé » de l'écran est retiré, rien ne le produit. Une pièce absente ou remplacée reste fermée.
 
 **Défaut corrigé à la source (console)** : un écart de lecture est un objet `{field, declared, read, kind}` ; l'écran le
 lisait comme un nom de champ. La comparaison « déclaré / lu » disparaissait donc justement quand il y avait un écart.
@@ -71,12 +73,12 @@ migration, aucune purge. Droits et catalogue inchangés.
 |:--:|---|---|
 | 1 | kyc #38, `090cc07` | la route, le droit, la trace |
 | 2 | BFF #62, `e86a421` | le relais ; la fiche sans contenu |
-| 3 | console #44, `45594cc` | l'écran de revue ouvre par le BFF |
+| 3 | console #44, `89ab8ad` | l'écran de revue ouvre par le BFF |
 | 4 | kyc #39, `c75452e` | le détail sans lien ni valeur lue |
 
 ⛔ **#39 avant la console** : l'écran de revue ne montrerait plus aucune pièce. #39 est à rebaser sur `dev` après #38.
 
-**Preuves au moment de l'écriture** (outil léger, sans Docker) : kyc #38 : 107 essais, 5 mutations tuées ; kyc #39 : 145 essais, 2 mutations ; BFF : 160 essais, 4 mutations ; console : 101 essais d'écran et de client, 7 mutations. Toutes les mutations sont tuées.
+**Preuves au moment de l'écriture** (outil léger, sans Docker) : kyc #38 : 107 essais, 5 mutations tuées ; kyc #39 : 145 essais, 2 mutations ; BFF : 160 essais, 4 mutations ; console : 110 essais d'écran et de client, 9 mutations. Toutes les mutations sont tuées.
 
 **Pas encore prouvé** : types, eslint, suites complètes et build (lots déposés), parcours simulé et captures de la console,
 et tout ce qui demande la pile.
@@ -93,12 +95,13 @@ et tout ce qui demande la pile.
 6. Redéposer le RCCM pendant que la revue est ouverte : « Pièce remplacée », puis « Recharger le dossier » montre la v2.
 7. Arrêter MinIO : 503 et « Ouverture impossible pour le moment ». Le relancer : « Réessayer » ouvre la pièce.
 8. Journaux de kyc et du BFF pendant la passe : chercher `X-Amz` et la dénomination lue ; aucune occurrence.
-9. Après #39 seulement : avec le compte SUPPORT, le détail de kyc et la fiche du BFF ne contiennent ni `X-Amz` ni valeur lue.
+9. Déposer une photo floue ou un PDF sans texte : l'avertissement s'affiche, la pièce s'ouvre et une ligne `DONNEE` s'ajoute.
+10. Après #39 seulement : avec le compte SUPPORT, le détail de kyc et la fiche du BFF ne contiennent ni `X-Amz` ni valeur lue.
 
 ## Points du PO
 
 1. Combien de temps garder la trace des ouvertures ? À poser au juriste. *Défaut : aucune purge.*
-2. Une pièce que la lecture automatique n'arrive pas à lire est affichée « Impossible d'ouvrir cette pièce », alors qu'une personne pourrait peut-être la lire. Comportement d'avant cette story. *Défaut : inchangé ; recommandation : laisser ouvrir la pièce, avec un avertissement.*
+2. Tranché le 2026-12-25 : une pièce que la lecture automatique n'a pas su lire s'ouvre, avec un avertissement (D-1342-9).
 3. Pour information : dans un cabinet, tout membre ouvre les pièces KYC de son cabinet, anciennes versions comprises. *Défaut : inchangé.*
 
 ## Reste (hors 1342)
