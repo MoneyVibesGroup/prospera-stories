@@ -681,7 +681,7 @@ Une flèche = « peut appeler ou écrire vers ». Aucune flèche ne va du poste 
 | Docker Compose (binaire) | 5.7.x |
 | cosign | 3.1.x |
 | SQLite (magasin de l'agent, chiffré) | 3.x, bibliothèque épinglée à la première story de l'agent |
-| Traefik | 3.7.x |
+| Traefik | ~~3.7.x~~ 3.8.x, à empreinte ; revue à chaque veille (STORY-1384) (amendement 2026-12-25, STORY-1374 : la 3.7 ne reçoit plus que des correctifs de sécurité) |
 
 ## Structural Seed
 
