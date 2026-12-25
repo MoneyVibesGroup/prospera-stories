@@ -3956,6 +3956,16 @@ reserved_ranges:
       démo prospera-assurance n’est pas une maquette ; source d’idées, à ne pas recopier).
       Fiche écrite juste avant le code.
 
+  - range: "PRA-109"
+    status: "in-progress"
+    owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — jetons de marque et marque blanche dans la coque ; PRA-100 à 102 remis à la direction visuelle v2 ; prospera-app"
+    source_doc: "prospera-stories/frontend-stories/PRA-109.md"
+    reserved_on: "2026-12-25"
+    note: >-
+      🖥 poste 2 : réservée le 2026-12-25 sur décision du PO (maquette modulaire assurance validée en entier, direction
+      visuelle v2 et module IA). Branche de base `origin/pra-102` de prospera-app, PR non fusionnée, Integration Gate au
+      poste 1. Fiche écrite avant le code.
+
   - range: "AP-38 → AP-99"
     status: "RÉSERVÉ"
     owner: "Dev B — console frontend-admin-panel devenue CRM interne Money Vibes (module n°8)"
