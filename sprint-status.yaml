@@ -3890,7 +3890,7 @@ reserved_ranges:
       après #11.
 
   - range: "PRA-103"
-    status: "in-progress"
+    status: "code"
     owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écran ma file et le dossier : gestes ouverts et fermés avec motif ; prospera-app"
     source_doc: "prospera-stories/frontend-stories/PRA-103.md"
     reserved_on: "2026-12-25"
@@ -3901,6 +3901,8 @@ reserved_ranges:
       ⛔ Aucun code avant la validation par le PO du bloc 3 de la maquette modulaire assurance (DP-9 révisé le 25/12 : la
       démo prospera-assurance n’est pas une maquette ; source d’idées, à ne pas recopier).
       Fiche écrite juste avant le code.
+      CODÉE le 2026-12-25 (maquette validée en entier, réserve ci-dessus levée) : prospera-app #14 (branche pra-103, base
+      pra-109, non fusionnée) ; à intégrer par le poste 1 après #13 et la pile sinistres.
 
   - range: "PRA-104"
     status: "in-progress"
