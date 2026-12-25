@@ -2,6 +2,8 @@
 
 Status: code (poste 2) — fiche écrite le 2026-12-24 **avant le code** ; code rendu le 2026-12-24 : sinistres PR **#44** (`MNV-1323`, base `MNV-1322`), non fusionnée, à intégrer par le poste 1 après #43.
 
+> **Amendée par STORY-1385 (2026-12-25, décision du PO) :** l'AC-12 ne vaut plus pour le **nom de l'assuré**, qui entre dans les lignes de résultat et dans les files. Le téléphone et la santé restent masqués.
+
 **Complexité :** moyenne à forte (des filtres qui doivent dire la même chose en mémoire et en MongoDB ; une mesure qui doit donner des chiffres réels)
 
 **Épic :** EPIC-213 (retrouver un dossier) — **Dépôt :** `prospera-sinistres-service` (module `sinistres`, dossier `recherche/`, dépôts `dossiers/`) ; aucun fait neuf, aucune modification du paiement, de Docker ni de la table des transitions.
