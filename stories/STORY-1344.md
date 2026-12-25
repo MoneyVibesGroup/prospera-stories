@@ -89,6 +89,7 @@ L4 du contrat est devenue STORY-1373.
 ## Limites dites en 1.0
 
 - Les secrets passent dans l'environnement du processus : l'administrateur du serveur peut les lire (README du gabarit).
+- **Écart à D-1197-4** (accepté par B le 25/12) : après la restauration d'un réel arrêté à mi-migration, les parties A ne redémarrent pas sur leurs conteneurs, qui sont ceux de la version neuve. L'agent repose aussitôt la version de ces données.
 - Kafka et Redis n'ont pas de mot de passe ; la séparation tient aux réseaux, un par espace (écart à AD-34).
 - **Mémoire, à mesurer en L5** : la somme des limites est de 7 296 Mio par espace pour les quatorze services, soit 14,6 Go pour l'essai et le réel, sans Mongo, Kafka, Karapace, MinIO ni l'agent, alors que le minimum annoncé est de 16 Gio. Si la mesure ne tient pas : l'essai s'arrête hors des mises à jour, ou le minimum monte.
 - Chemins des adresses publiques provisoires : ils se fixent en STORY-1374.

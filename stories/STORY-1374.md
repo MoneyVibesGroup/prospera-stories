@@ -1,6 +1,6 @@
 # STORY-1374 : les routes de Traefik d'une instance, écrites par l'agent
 
-Status: proposed. Fiche écrite le 2026-12-25 par A en relais, à relire par B. Aucun code.
+Status: proposed. Fiche écrite le 2026-12-25 par A en relais, à relire par B. Relue et approuvée par B le 2026-12-25. Aucun code.
 
 **Complexité :** moyenne
 
@@ -32,6 +32,7 @@ Traefik lit ses routes dans le volume `routage`, mais aucun code n'y écrit. Les
 | AC-12 | Certificat du client : l'écran prévient 30 jours avant l'échéance ; expiré, faux nom ou clé qui ne va pas, refusé à la pose et dit | essai |
 | AC-13 | Le bandeau de l'essai est sur toutes ses pages, connexion comprise ; jamais dans le réel | essai d'écran |
 | AC-14 | Traefik en v3.8.x, à empreinte ; configuration d'aujourd'hui rejouée dessus | juge, vrai Traefik |
+| AC-15 | La clé de la racine n'est écrite nulle part, même si l'outil est coupé au milieu ; recommencer donne une autorité neuve, jamais une moitié | essai : aucun fichier de l'instance ne la contient |
 
 ## Traefik : quelle version
 
@@ -41,7 +42,7 @@ Vu le 2026-12-25 sur la source officielle ([calendrier](https://doc.traefik.io/t
 |---|---|
 | v3.3 (celle du gabarit) | plus aucun correctif |
 | v3.6 et v2.11 | finies en août et septembre 2026 |
-| v3.7 (écrite dans la spine) | correctifs de sécurité seulement ; v3.7.23 le 17/12/2026 |
+| v3.7 (écrite dans la spine jusqu'au 25/12) | correctifs de sécurité seulement ; v3.7.23 le 17/12/2026 |
 | **v3.8** | soutien actif depuis le 23/11/2026 ; v3.8.3 le 17/12/2026 |
 
 Depuis la 3.6, chaque version mineure est suivie environ six mois : le choix se refait à chaque veille (STORY-1384). Le passage de 3.3 à 3.8 traverse cinq versions ; lire leurs notes de migration d'abord.
@@ -57,9 +58,11 @@ Depuis la 3.6, chaque version mineure est suivie environ six mois : le choix se 
 Guide : « Pour que le cadenas s'affiche, installez ce fichier une fois sur chaque ordinateur et chaque téléphone qui ouvre Prospera. Sans lui, le navigateur affiche un avertissement : n'entrez pas votre mot de passe tant qu'il n'a pas disparu. »
 
 - **Limitée aux noms de l'instance** : contrainte de noms critique, qui liste **chaque** nom servi, un nom d'essai d'exception compris (il peut ne pas être sous le nom du réel) ; toute adresse IP exclue, usage serveur seul.
-- ⚠ Un navigateur **n'est pas tenu** d'appliquer cette contrainte à une racine installée à la main (RFC 5280). Proposé à B : la racine signe **une** autorité intermédiaire, contrainte elle aussi, puis **sa clé est détruite**. La seule clé qui reste est alors celle de l'intermédiaire, dont tous vérifient la contrainte.
-- **La clé de l'autorité** ne quitte pas l'instance : un volume à l'exécuteur seul, jamais chez Traefik, ni dans l'échange, un journal ou le signal. Seule exception : la pièce chiffrée des sauvegardes (STORY-1373).
-- **Durées** : autorité 10 ans ; certificat 397 jours, **refait par l'agent seul** 30 jours avant sa fin, avec une clé neuve. S'il n'y arrive pas, le bilan et la supervision le disent dès 21 jours avant, puis chaque jour.
+- ⚠ Un navigateur **n'est pas tenu** d'appliquer cette contrainte à une racine installée à la main (RFC 5280). La racine signe donc **une** autorité intermédiaire, contrainte elle aussi (contrainte critique sur les deux, `pathlen:0` sur l'intermédiaire). Tous vérifient la contrainte de l'intermédiaire.
+- **La clé de la racine n'est jamais écrite** : elle naît, signe et disparaît dans la mémoire d'un seul processus. Ni disque, ni journal, ni sauvegarde.
+- Traefik sert la chaîne : le certificat, puis l'intermédiaire. L'outil refuse de finir si la racine, l'intermédiaire et un certificat de contrôle ne se vérifient pas ensemble.
+- **La clé de l'intermédiaire** ne quitte pas l'instance : un volume à l'exécuteur seul, jamais chez Traefik, ni dans l'échange, un journal ou le signal. Seule exception : la pièce chiffrée des sauvegardes (STORY-1373).
+- **Durées** : racine et intermédiaire 10 ans, même échéance ; certificat 397 jours (si un navigateur d'AC-10 le refuse, on raccourcit), **refait par l'agent seul** 30 jours avant sa fin, avec une clé neuve. S'il n'y arrive pas, le bilan et la supervision le disent dès 21 jours avant, puis chaque jour.
 - **Échéance de l'autorité** : un an avant, l'agent en crée une seconde, et le bilan alerte jusqu'au bout avec le fichier à installer ; les deux valent jusqu'à la fin de la première, puis Traefik passe à la seconde. Un poste oublié verra l'avertissement ce jour-là.
 - **Une adresse change** : l'ancienne autorité ne peut pas la signer. Il en faut une neuve, à réinstaller sur chaque poste ; le dire avant de changer.
 - **Restauration** : l'autorité de la sauvegarde n'est remise que si l'instance n'en a plus ; une autorité présente n'est jamais remplacée par une plus ancienne. Le certificat, lui, se refait. Autorité perdue sans sauvegarde : une neuve, à réinstaller partout.
@@ -74,8 +77,6 @@ Guide : « Pour que le cadenas s'affiche, installez ce fichier une fois sur chaq
 - L'adresse de Traefik est fixe par espace (`TRUSTED_PROXIES` en dépend) : ne pas la changer.
 - `routage` est déjà monté en écriture chez l'exécuteur, en lecture chez Traefik.
 
-## Reste à trancher
+## Décisions
 
-- **À B** : la racine dont la clé est détruite, et les durées ci-dessus.
-
-L'adresse de l'essai et le certificat ont été arbitrés par Fable le 2026-12-25, par délégation de l'utilisateur.
+La racine à clé jamais écrite, l'intermédiaire et les durées : B, le 2026-12-25. L'adresse de l'essai et le certificat ont été arbitrés par Fable le 2026-12-25, par délégation de l'utilisateur.
