@@ -44,7 +44,7 @@ Retenues par défaut (contestables) :
 - **D-1342-4** : 404 et 409 opposés à qui a le droit d'ouvrir ne sont pas tracés : rien n'a été montré.
 - **D-1342-5** : le BFF relaie 403, 409 et 503 par leur code, et rend un 404 neutre, pour qu'une adresse interne ne sorte pas.
 - **D-1342-6** : dans la console, choisir une pièce ne l'ouvre pas : un bouton le fait. Charger le document à l'arrivée sur l'écran enregistrerait des lectures que personne n'a faites.
-- **D-1342-7** : revenir sur une pièce dont le lien vit encore la remontre sans nouvelle ouverture. Passé l'expiration, elle se referme quand on la quitte ; le document déjà affiché reste lisible.
+- **D-1342-7** : revenir sur une pièce dont le lien vit encore la remontre sans nouvelle ouverture. Passé l'expiration, elle se referme quand on la quitte ; le document déjà affiché reste lisible. Il reste aussi quand le nouveau lien ne vient pas (panne), avec l'échec à côté du bouton ; il se ferme sur 403, 404 ou 409.
 - **D-1342-8** : si une pièce est remplacée pendant la revue, le dossier se recharge d'un clic et la marque posée sur l'ancienne n'est pas envoyée.
 - **D-1342-9** (arbitrée par Fable le 2026-12-25, par délégation de l'utilisateur) : une pièce que la lecture automatique n'a pas su lire s'ouvre au clic, avec la même trace que les autres. Avant le bouton, l'écran dit : « Prospera n'a pas su lire cette pièce. Ouvrez-la et vérifiez-la vous-même. » `unreadable` veut dire « confiance sous le seuil ou aucun champ lu », pas « fichier abîmé » : la console seule la fermait, avec une phrase fausse (« en-tête invalide »). L'état « fichier abîmé » de l'écran est retiré, rien ne le produit. Une pièce absente ou remplacée reste fermée.
 
@@ -73,12 +73,12 @@ migration, aucune purge. Droits et catalogue inchangés.
 |:--:|---|---|
 | 1 | kyc #38, `090cc07` | la route, le droit, la trace |
 | 2 | BFF #62, `e86a421` | le relais ; la fiche sans contenu |
-| 3 | console #44, `89ab8ad` | l'écran de revue ouvre par le BFF |
+| 3 | console #44, `5a20306` | l'écran de revue ouvre par le BFF |
 | 4 | kyc #39, `c75452e` | le détail sans lien ni valeur lue |
 
 ⛔ **#39 avant la console** : l'écran de revue ne montrerait plus aucune pièce. #39 est à rebaser sur `dev` après #38.
 
-**Preuves au moment de l'écriture** (outil léger, sans Docker) : kyc #38 : 107 essais, 5 mutations tuées ; kyc #39 : 145 essais, 2 mutations ; BFF : 160 essais, 4 mutations ; console : 110 essais d'écran et de client, 9 mutations. Toutes les mutations sont tuées.
+**Preuves au moment de l'écriture** (outil léger, sans Docker) : kyc #38 : 107 essais, 5 mutations tuées ; kyc #39 : 145 essais, 2 mutations ; BFF : 160 essais, 4 mutations ; console : 115 essais d'écran et de client, 11 mutations. Toutes les mutations sont tuées.
 
 **Pas encore prouvé** : types, eslint, suites complètes et build (lots déposés), parcours simulé et captures de la console,
 et tout ce qui demande la pile.
