@@ -1,6 +1,6 @@
 # STORY-1378 : Choisir ses prêteurs parmi les banques et les microfinances du pays
 
-Status: approuvée par C le 25/12/2026, points du PO arbitrés par Fable ; maquette à valider par C sur les captures ; aucun code
+Status: approuvée par C le 25/12/2026, points du PO arbitrés par Fable ; maquette à valider par C sur les captures ; partie service en cours
 
 **Épic :** AP-EPIC-005 (suite de FE-140 et d'AP-50). **Points :** 8 (proposition).
 **Dépôts :** `bilan-service` (C relit), `prospera-frontend-expert-comptable` (C relit), `prospera-stories` (manifeste `financement`). `frontend-admin-panel`, `comptabilite-service`, BFF : rien.
@@ -57,8 +57,8 @@ Aucun de ces faits ne s'oppose aux choix de C (§3 de sa demande) : ils sont tou
 {
   "pays": "TG", "versionExigences": "1.0", "versionAnnuaire": "2026-12",
   "listes": [
-    { "groupe": "BANQUES", "etat": "COMPLETE", "nombre": 0, "source": "BCEAO, …", "url": "https://…", "dateListe": "AAAA-MM-JJ" },
-    { "groupe": "MICROFINANCE", "etat": "ABSENTE", "nombre": null, "source": null, "url": null, "dateListe": null }
+    { "groupe": "BANQUES", "etat": "COMPLETE", "nombre": 0, "source": "la BCEAO", "url": "https://…", "dateListe": "AAAA-MM-JJ", "ancienne": false },
+    { "groupe": "MICROFINANCE", "etat": "ABSENTE", "nombre": null, "source": null, "url": null, "dateListe": null, "ancienne": false }
   ],
   "preteurs": [
     { "institutionId": "tg-…", "nom": "…", "sigle": "BOA", "type": "BANQUE", "pays": "TG", "numeroAgrement": null, "code": "BOA-TG", "exigencesPubliees": true }
@@ -73,12 +73,12 @@ Aucun de ces faits ne s'oppose aux choix de C (§3 de sa demande) : ils sont tou
 
 **3. `GET` et `PUT …/banques`.**
 - La liste rend en plus `pays: { "code": "TG", "source": "DEMANDE" | "DOSSIER" | "INCONNU", "paysDossier": "TG" }`. Hors UEMOA : `code: null`, `INCONNU`, et `paysDossier` garde le code lu. Pays figé : `code` et `source` sont ceux du passage à `PRET`, `paysDossier` reste celui du jour.
-- Chaque banque rendue porte en plus `institutionId`, `type`, `pays`, `retrait` (`{ "le", "source" }`), tous à `null` si inconnus.
+- Chaque banque rendue porte en plus `institutionId`, `type`, `pays`, `retrait` (`{ "cas": "RETIRE" | "ABSENTE_DE_LA_LISTE", "le", "source" }`), tous à `null` si inconnus.
 - À l'ajout, le client envoie `institutionId` **ou** (`type`, `pays`) avec le nom. Avec `institutionId`, le serveur pose nom, type, pays, code et version ; ceux du client sont ignorés. Un corps d'aujourd'hui (`code`, `libelle`, `versionReferentiel`) reste accepté.
 - Une banque gardée (`id`) garde ses champs neufs, même si le client ne les renvoie pas : un ancien écran n'efface rien.
 - Champs neufs à écrire dans `BanqueDuDossier`, `banqueLue`, `construireBanques`, le schéma, les DTO et `contenuDe`.
 
-**4. Deux refus neufs (422)** : `PRETEUR_INTROUVABLE` (institution absente de l'annuaire), `PRETEUR_RETIRE` (agrément retiré, à l'ajout seulement).
+**4. Deux refus neufs (422)** : `PRETEUR_INTROUVABLE` (institution absente de l'annuaire), `PRETEUR_RETIRE` (retrait, quel que soit le cas, à l'ajout seulement).
 
 **5. Manifeste** `financement` : une route de lecture de plus, dans `prospera-stories/manifestes/`, et sa copie à l'octet dans le service. Aucun droit neuf, aucun fait neuf.
 
@@ -89,8 +89,11 @@ Aucun de ces faits ne s'oppose aux choix de C (§3 de sa demande) : ils sont tou
   "institutions": [{ "id": "tg-…", "pays": "TG", "type": "BANQUE", "nom": "…", "sigle": null, "numeroAgrement": null, "codeExigences": null, "retrait": null }] }
 ```
 - `id` ne change jamais et ne resert jamais. Une institution livrée n'est jamais supprimée : elle reçoit `retrait`.
-- Une institution absente de la nouvelle liste sans décision publiée : `retrait` avec la date et la source de cette liste.
-- Contrôle au démarrage et en test : nombre chargé (hors retraits) = `nombreAnnonce`, par liste ; `id` uniques ; chaque `codeExigences` existe dans la version livrée.
+- Deux cas de `retrait`. `RETIRE` : une décision publiée, `le` est sa date, `source` la nomme. `ABSENTE_DE_LA_LISTE` : aucune décision trouvée, `le` est la date de la nouvelle liste, `source` son éditeur.
+- `source` d'une liste = son éditeur, avec l'article (« la BCEAO ») : l'écran écrit « Liste de la BCEAO du … ».
+- Livré **vide** d'abord : tout pays et tout groupe rendus `ABSENTE`, jamais `COMPLETE` avec `nombre: 0`.
+- `ancienne` : la liste a plus de 13 mois le jour de la lecture (13 mois juste : non ; le lendemain : oui). Avertissement au journal du service au démarrage (pays, groupe, date).
+- Contrôle au démarrage et en test : nombre chargé, **retraits postérieurs à la liste compris**, = `nombreAnnonce`, par liste ; `id` uniques ; chaque `codeExigences` existe dans la version livrée.
 - Reliées dès la livraison : BOA Togo, Orabank Togo, Ecobank Togo, à leur nom officiel.
 
 ## Listes trouvées, pays par pays
@@ -122,6 +125,7 @@ Le titre de l'étape devient « Banques et microfinances ».
 | Recherche | « Chercher par le nom ou le sigle » |
 | Groupes | « Banques et établissements financiers (17) », « Microfinance (42) » ; mention « établissement financier » près du nom concerné |
 | Source, sous chaque groupe | « Liste de la BCEAO du 31/12/2025. », ou l'éditeur réel de la liste. Jamais « agréé » sans cette date (P2, P3) |
+| Liste de plus de 13 mois (`ancienne`) | sous la source : « Cette liste a plus d'un an : vérifiez l'agrément auprès du prêteur. » |
 | Longue liste | huit noms par groupe, puis « Afficher les 28 autres » ; une recherche filtre toute la liste ; le nombre de résultats se lit : « 3 résultats. » |
 | Déjà choisi | le nom reste dans la liste, inactif, « déjà dans la demande » : les nombres restent ceux de la liste |
 | Liste absente | « Prospera n'a pas encore la liste officielle des microfinances du Togo. Écrivez le nom de celle que vous cherchez. » (de même : « des banques et établissements financiers du Togo. Écrivez le nom de celui que vous cherchez. ») |
@@ -132,7 +136,8 @@ Le titre de l'étape devient « Banques et microfinances ».
 | Microfinance sans exigences | « Prospera n'a pas encore les exigences de cette microfinance : les repères affichés sont ceux des banques. » (texte de C) |
 | Banque sans exigences | « Prospera n'a pas encore les exigences de cette banque : elle suit les pièces et les repères communs à toutes les banques. » |
 | Prêteur choisi | type et pays sous le nom : « Microfinance, Bénin » ; ancienne demande sans pays : rien |
-| Agrément perdu | « D'après la liste de la BCEAO du 31/12/2025, cet établissement n'a plus son agrément. Vérifiez auprès de lui avant d'aller plus loin. » (P2), même phrase pour les trois types |
+| Agrément retiré (`RETIRE`) | « Cet établissement a perdu son agrément le {date} (source : {source}). Vérifiez auprès de lui avant d'aller plus loin. » |
+| Plus sur la liste (`ABSENTE_DE_LA_LISTE`) | « Cet établissement n'est plus sur la liste de {éditeur} du {date}. Vérifiez son agrément auprès de lui avant d'aller plus loin. » |
 | Exigences introuvables | « Les exigences de cette microfinance n'ont pas pu être retrouvées. Retirez-la, puis ajoutez-la de nouveau. » |
 | Trois choisis | « Trois prêteurs au plus, banques et microfinances ensemble. Pour en choisir un autre, retirez-en un. » |
 | Panne | « La liste des prêteurs n'a pas pu être lue. Réessayez, ou écrivez le nom. » et le bouton « Réessayer » ; les prêteurs choisis restent affichés |
@@ -150,7 +155,7 @@ Accord avec le pays, à écrire une seule fois : au et du Bénin, Burkina Faso, 
 - **Noms du code** (`banque…`, `BANQUES_MAX`, routes) : inchangés.
 
 ## Maquette
-Une seule, au cabinet, étape 2 de l'onglet Financement (moments 61 à 81 du banc d'essai, contrôle `window.__fin1378.verifier()`), dans `prototypes/prospera-prototype.html`, 1280 et 360. États : pays du dossier ; pays changé ; pays inconnu ; pays sans liste officielle ; recherche sans résultat ; saisie à la main ; microfinance sans exigences ; prêteur d'un autre pays gardé ; agrément perdu ; trois prêteurs choisis ; panne de lecture ; pays non enregistré ; demande d'avant, sans pays ; demande prête en lecture seule, pays figé ; longue liste (36 microfinances). Noms : institutions officielles seulement ; d'ici là, les trois banques du Togo et des noms visiblement fictifs.
+Une seule, au cabinet, étape 2 de l'onglet Financement (moments 61 à 83 du banc d'essai, contrôle `window.__fin1378.verifier()`), dans `prototypes/prospera-prototype.html`, 1280 et 360. États : pays du dossier ; pays changé ; pays inconnu ; pays sans liste officielle ; recherche sans résultat ; saisie à la main ; microfinance sans exigences ; prêteur d'un autre pays gardé ; agrément retiré ; plus sur la liste ; liste de plus de 13 mois ; trois prêteurs choisis ; panne de lecture ; pays non enregistré ; demande d'avant, sans pays ; demande prête en lecture seule, pays figé ; longue liste (36 microfinances). Noms : institutions officielles seulement ; d'ici là, les trois banques du Togo et des noms visiblement fictifs.
 
 ## Critères d'acceptation
 1. Togo : seulement des institutions du Togo ; Bénin : seulement celles du Bénin.
@@ -184,11 +189,11 @@ Trois corrections portées : le pays se fige (D15), le type d'une banque de la c
 
 ## Points du PO : arbitrés par Fable le 25/12/2026, par délégation de l'utilisateur
 - **P1.** Oui, dans le même groupe, dont le titre devient « **Banques et établissements financiers** ». La mention « établissement financier » reste sur la ligne (D10).
-- **P2.** Oui, prévenir sans bloquer : « D'après la liste de la BCEAO du {date de la liste}, cet établissement n'a plus son agrément. Vérifiez auprès de lui avant d'aller plus loin. » L'écran ne dit jamais « agréé » sans la date de la liste.
+- **P2.** Oui, prévenir sans bloquer : « D'après la liste de la BCEAO du {date de la liste}, cet établissement n'a plus son agrément. Vérifiez auprès de lui avant d'aller plus loin. » L'écran ne dit jamais « agréé » sans la date de la liste. *Précisé par C le 25/12 : deux phrases, selon qu'une décision est publiée ou non.*
 - **P3.** Relecture à chaque liste annuelle de la BCEAO et à chaque retrait connu, par une personne nommée (à désigner par l'utilisateur). L'écran montre la date : « Liste de la BCEAO du … » (ou l'éditeur réel de la liste, pour une microfinance). Signal à la console quand la liste a plus de 13 mois : la 1.0 n'a pas d'écran de console (D2), C dit où le poser.
 
-## Choix de la maquette, à relire par C
-- **M1.** Des boutons ronds, pas une liste déroulante : 36 noms ne se cherchent pas dans une liste déroulante, et la mention « établissement financier » doit se lire.
+## Choix de la maquette, acceptés par C sous réserve des captures
+- **M1.** Des boutons ronds, pas une liste déroulante : 36 noms ne se cherchent pas dans une liste déroulante, et la mention « établissement financier » doit se lire. Le prêteur coché reste visible, même si la recherche ou le repli le cacherait.
 - **M2.** Les prêteurs choisis se retirent par « Retirer », comme dans l'écran livré ; les cases à cocher de l'ancienne maquette partent.
 - **M3.** « Écrire son nom » est toujours là, sous les listes ; il s'ouvre seul si aucune liste n'existe ou si la lecture échoue.
 - **M4.** Un nom écrit qui est déjà dans la liste ne s'ajoute pas : « Choisir dans la liste ».
