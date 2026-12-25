@@ -571,7 +571,7 @@ reserved_ranges:
       La naissance et l'invitation existent (STORY-938, 948, 974, 1112), mais leur ordre demande un compte de plateforme, et une
       instance neuve n'en a aucun. Jamais de mot de passe par défaut. À livrer avant la première instance installée.
   - range: "STORY-1378"
-    status: "proposed"
+    status: "in-progress"
     owner: "Groupe C (code écrit par le groupe A, relais ; relu par C) — les prêteurs par pays : les banques et les microfinances du pays où la société emprunte ; bilan-service, et son écran au cabinet"
     source_doc: "prospera-stories/stories/STORY-1378.md"
     reserved_on: "2026-12-25"
