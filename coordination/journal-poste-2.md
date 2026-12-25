@@ -229,3 +229,6 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 
 - Le checkout `prospera-frontend-expert-comptable` du poste 2 porte 21 fichiers modifiés du 27/11 et 118 commits de
   retard : ne jamais y travailler, partir d'un worktree sur `origin/dev`.
+
+- **STORY-1362 (25/12)** : fiche et contrat posés. 95 droits `sinistres:*`, manifeste `sinistres` 1.1.0. La correction de
+  `droitsEffectifs` (`platform-catalog-service`) est faite dans la story et non plus demandée à B.

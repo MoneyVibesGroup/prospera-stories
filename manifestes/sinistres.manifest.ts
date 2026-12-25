@@ -81,7 +81,7 @@
 
 export const MANIFESTE_SINISTRES = {
   code: 'sinistres',
-  version: '1.0.0',
+  version: '1.1.0',
 
   // C1 : `ged` est une dépendance DURE, PROPOSÉE par l'annexe A.1, à valider par le PO (la spine ne la contredit pas).
   depends: [
@@ -146,6 +146,79 @@ export const MANIFESTE_SINISTRES = {
     'sinistres:parametre:administrer',
     'sinistres:journal:consulter', // AUD : journal des consultations (AD-17)
     'sinistres:ia:decider', // décision humaine sur une Proposition (AD-10)
+    // STORY-1362 : un droit par capacité métier ; les rôles sont composés par la compagnie dans `auth-service` (DP-1).
+    'sinistres:dossier:ouvrir', // Ouvrir un dossier et l’orienter
+    'sinistres:dossier:rechercher', // Rechercher un dossier
+    'sinistres:recevabilite:demander', // Demander la recevabilité
+    'sinistres:instruction:consulter', // Lire l’instruction, la fiche de décision et la piste
+    'sinistres:dossier:soumettre', // Envoyer en validation
+    'sinistres:dossier:controler', // Contrôler un dossier au niveau 1
+    'sinistres:validation:responsable', // Signer au niveau du responsable
+    'sinistres:validation:technique', // Signer au niveau technique
+    'sinistres:validation:direction', // Signer au niveau de la direction
+    'sinistres:dossier:refuser', // Refuser la prise en charge
+    'sinistres:dossier:classer', // Classer un dossier sans suite
+    'sinistres:corporel:classer', // Classer sans suite un dossier corporel
+    'sinistres:litige:tenir', // Constater et résoudre un litige
+    'sinistres:dossier:suspendre', // Saisir une suspension de délai
+    'sinistres:delegation:surveiller', // Lire le contrôle interne des délégations
+    'sinistres:offre:reprendre', // Reprendre après une réponse à l’offre
+    'sinistres:offre:consulter', // Lire les offres
+    'sinistres:offre:suivre', // Voir les offres à envoyer
+    'sinistres:portefeuille-offres:suivre', // Voir les offres à envoyer de tous les agents
+    'sinistres:retour-offre:noter', // Noter un pli revenu
+    'sinistres:delais:saisir', // Saisir un fait des délais légaux
+    'sinistres:delais:rectifier', // Rectifier un fait des délais légaux
+    'sinistres:penalite:reduire', // Réduire une pénalité
+    'sinistres:provision:proposer', // Proposer une provision
+    'sinistres:provision:arbitrer', // Proposer une provision en responsable
+    'sinistres:provision:consulter', // Lire la provision d’un dossier
+    'sinistres:fiche-provision:voir', // Voir la provision sur la fiche d’appel
+    'sinistres:relance:envoyer', // Relancer
+    'sinistres:relance:deroger', // Relancer avant le délai, avec motif
+    'sinistres:sante-affectee:consulter', // Lire la santé de ses dossiers corporels
+    'sinistres:telephone:reveler', // Afficher le téléphone de l’assuré
+    'sinistres:comite:composer', // Publier la composition du comité
+    'sinistres:comite:consulter', // Lire le comité et ses séances
+    'sinistres:registre:tenir', // Tenir le registre des gestionnaires
+    'sinistres:registre:consulter', // Lire le registre et la charge
+    'sinistres:file:corbeille', // Ouvrir sa corbeille et ses dossiers à surveiller
+    'sinistres:file:service', // Ouvrir la corbeille de service
+    'sinistres:file:responsable', // Ouvrir les files du responsable
+    'sinistres:file:validation', // Ouvrir la file à valider
+    'sinistres:file:guichet', // Ouvrir les files du guichet
+    'sinistres:file:muets', // Ouvrir les dossiers muets
+    'sinistres:activite:consulter', // Voir les agents sans écriture
+    'sinistres:cockpit:direction', // Cockpit de la direction
+    'sinistres:cockpit:responsable', // Cockpit du responsable
+    'sinistres:cockpit:controle', // Cockpit du contrôle interne
+    'sinistres:cockpit:gestionnaire', // Cockpit de ses propres dossiers
+    'sinistres:cockpit:recours', // Cockpit des recours
+    'sinistres:cockpit:guichet', // Cockpit du guichet
+    'sinistres:cockpit:comptabilite', // Cockpit de la comptabilité
+    'sinistres:portee:tout', // Voir tous les dossiers
+    'sinistres:portee:registre', // Voir les dossiers de son volet au registre
+    'sinistres:portee:recours', // Voir les dossiers en recours
+    'sinistres:portee:corporel', // Voir les dossiers corporels
+    'sinistres:portee:reglements', // Voir les dossiers à régler
+    'sinistres:reclamation:saisir', // Saisir une réclamation
+    'sinistres:reclamation:affecter', // Affecter une réclamation
+    'sinistres:reclamation:alerter', // Recevoir toutes les alertes de réclamation
+    'sinistres:reclamation:escalader', // Recevoir les réclamations escaladées
+    'sinistres:reclamation:piloter', // Tenir le plan d’action des réclamations
+    'sinistres:fraude:signaler', // Signaler une suspicion de fraude
+    'sinistres:fraude:ecarter', // Écarter une suspicion
+    'sinistres:fraude:confirmer', // Confirmer une fraude
+    'sinistres:fraude:consulter', // Voir le score de fraude
+    'sinistres:regles-fraude:consulter', // Voir les règles des signaux
+    'sinistres:fraude:parametrer', // Publier les règles des signaux
+    'sinistres:signal:consulter', // Voir le motif d’un dossier suspendu pour signal
+    'sinistres:controle:piloter', // Lire et lancer le plan de contrôle
+    'sinistres:controle:echantillonner', // Tirer l’échantillon de contrôle
+    'sinistres:controle:executer', // Constater et clore un contrôle
+    'sinistres:controle:viser', // Viser un contrôle
+    'sinistres:crca:preparer', // Préparer le dossier CRCA
+    'sinistres:recherche:reindexer', // Réindexer la recherche
   ],
 
   // C5 : faits publiés et consommés. Source : catalogue de la spine, AD-16 (qui corrige l'annexe A.1, C5). Chaque fait
