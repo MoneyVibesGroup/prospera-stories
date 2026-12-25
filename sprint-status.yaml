@@ -684,12 +684,13 @@ reserved_ranges:
     note: >-
       Exigée avant la 1.0. Après AP-52, sur le modèle de STORY-1356. Fiche écrite juste avant le code.
   - range: "STORY-1356"
-    status: "proposed"
+    status: "in-progress"
     owner: "Groupe A — annuler une relecture notée par erreur sur les exigences d'une banque (AP-50, point f) ; prospera-bilan-service, BFF, console"
     source_doc: "prospera-stories/stories/STORY-1356.md"
     reserved_on: "2026-12-25"
     note: >-
-      Exigée avant la 1.0. Le groupe C relit la fiche avant le code, le groupe B relit le BFF.
+      Exigée avant la 1.0. Le groupe C relit la fiche avant le code, le groupe B relit le BFF. 25/12 : fiche approuvée par B et C ;
+      BFF (admin-panel-service #63) et écran (frontend-admin-panel #45) écrits en brouillon, tests non joués ; rien n'est fusionné.
   - range: "STORY-1357"
     status: "proposed"
     owner: "Groupe A — dire d'où viennent les repères et les décotes dans les écrans du cabinet et la console ; la donnée est servie par prospera-bilan-service #249"
