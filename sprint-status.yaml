@@ -790,16 +790,16 @@ reserved_ranges:
     note: >-
       Annoncée d'abord entre groupes sous le numéro 1345, pris par les sinistres (docs #1881, à renuméroter).
   - range: "STORY-1350"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-212, FR-125, FR-130, FR-133, AD-4, AD-5, AD-22) — le dossier BLOQUE : le score écrit les signaux bloquants que la machine lit déjà, les constats de la revue ouvrent les transitions 37 et 38, l'escalade du corporel sous 3 jours ouvrés, aucun message à l'assuré ne dit « fraude » ; la suspension côté paiement est une demande au groupe C ; aucune ligne de la table des transitions modifiée ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1350.md"
     reserved_on: "2026-12-24"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 9 : réservée le 2026-12-24 sur consigne de l'utilisateur, sans
-      Docker, sans toucher au paiement. Branche `MNV-1350` de prospera-sinistres-service, base `MNV-1349` (PR
-      empilées). Fiche écrite juste avant le code.
-      ⚠ Ordre changé le 2026-12-25 (PO) : la pile est 1348 → 1362 → 1363 → 1364 → 1349 → 1350 ; utilise les droits, pas
-      les codes de rôle.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 9, codée le 2026-12-25 sans Docker : prospera-sinistres-service PR
+      #56 (`MNV-1350`, tête `ed8db46`, base `MNV-1349`), non fusionnée. Le dossier BLOQUE est suspendu, 37 et 38 ouvertes
+      par la revue, escalade du corporel, jamais « fraude » vers l'extérieur ; table intacte ; 54 mutations rouges. À
+      intégrer par le poste 1 après #55 : reste `docker compose up`, suites Kafka et de câblage, rattrapage des dossiers
+      existants, rebase de la pile. Fiche : stories/STORY-1350.md.
   - range: "STORY-1349"
     status: "code"
     owner: "Groupe C, assurance (EPIC-212, FR-129, FR-131, FR-133, AD-17) — la revue humaine obligatoire et motivée (NON_REVU, EN_REVUE, ECARTE ou CONFIRME), l'avis écrit de AUD, la séparation des fonctions, la confirmation par la direction, la file priorisée par exposition, score et ancienneté ; prospera-sinistres-service"
