@@ -4,6 +4,7 @@
 
 ## État
 
+- 🖥 PRA-102 (poste 2, 25/12) — **code** : `prospera-app` #12 (base `pra-101`), à intégrer par le poste 1 après #11.
 - 🖥 **Poste 2, lot 10 (25/12) — STORY-1362 → 1369 et PRA-100 → 108 réservées** (décisions du PO du 25/12). Backend : les
   droits à la place des rôles codés en dur (1362, 1363), les délais CIMA 004/2021 (1364), les victimes (1365), le
   registre des sinistres (1366), les états T1/T2 (1367, `assurance`), les procès-verbaux (1368), la notification
