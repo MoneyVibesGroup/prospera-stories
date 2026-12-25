@@ -28,6 +28,7 @@ Des champs et des pièces sont chiffrés en base par des clés nées sur la mach
 | AC-8 | Les parties d'un jeu et sa copie hors machine sont sur le disque (`fsync`) avant d'être dites faites | essai du port d'écriture |
 | AC-9 | La clé de secours se remet contre un écrit signé, et une vérification prouve une fois que le client la détient, sans l'afficher de nouveau | essai de la commande |
 | AC-10 | Aucune clé dans un argument, un journal, le signal ou le bilan | valeur témoin cherchée partout |
+| AC-11 | L'autorité de certificats de l'instance (STORY-1374) est dans la même pièce ; à la restauration, remise seulement si l'instance n'en a plus | essai des deux cas |
 
 ## Repères
 

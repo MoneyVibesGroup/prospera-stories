@@ -5,7 +5,7 @@ Status: proposed. Fiche écrite le 2026-12-25 par A en relais, à relire par B. 
 **Complexité :** moyenne
 
 **Épic :** EPIC-148. **Dépôts :** `agent-instance`, `prospera-plateforme`.
-**Dépend de :** 1344. **Avant :** la première instance ; le lien d'invitation de 1379 mène à une page de l'essai.
+**Dépend de :** 1344 ; 1373 pour sauvegarder l'autorité. **Avant :** la première instance ; le lien d'invitation de 1379 mène à une page de l'essai.
 **Ancrage :** AD-10, AD-36, NFR-2 ; amendement du 2026-12-25.
 
 ---
@@ -26,8 +26,12 @@ Traefik lit ses routes dans le volume `routage`, mais aucun code n'y écrit. Les
 | AC-6 | La coque a son raccordement : écran et API sous la même adresse, celle de l'espace | essai, page ouverte |
 | AC-7 | Les adresses publiques des liens (réinitialisation, invitation, logos, factures) mènent à une page qui existe, dans le bon espace | parcours en L5 |
 | AC-8 | Un lien présigné de MinIO s'ouvre depuis le navigateur sans publier MinIO entier : lecture seule, buckets déclarés seulement | essai ; écriture et liste refusées |
-| AC-9 | Certificat TLS de l'instance : posé par le client ou son autorité ; absent ou expiré, le bilan le dit | essai |
-| AC-10 | Traefik en v3.8.x, à empreinte ; configuration d'aujourd'hui rejouée dessus | juge, vrai Traefik |
+| AC-9 | Sans rien demander au client, l'instance a son certificat, signé par une **autorité propre à elle** ; un certificat du client peut le remplacer | essai |
+| AC-10 | Cette autorité ne peut signer **que** pour les noms de l'instance ; un certificat pour un autre nom est refusé par les navigateurs | essai sur Chrome, Edge, Firefox, Safari, Android |
+| AC-11 | Un certificat renouvelé est servi **sans arrêter Traefik** ni couper une connexion en cours | vrai Traefik |
+| AC-12 | Certificat du client : l'écran prévient 30 jours avant l'échéance ; expiré, faux nom ou clé qui ne va pas, refusé à la pose et dit | essai |
+| AC-13 | Le bandeau de l'essai est sur toutes ses pages, connexion comprise ; jamais dans le réel | essai d'écran |
+| AC-14 | Traefik en v3.8.x, à empreinte ; configuration d'aujourd'hui rejouée dessus | juge, vrai Traefik |
 
 ## Traefik : quelle version
 
@@ -42,13 +46,36 @@ Vu le 2026-12-25 sur la source officielle ([calendrier](https://doc.traefik.io/t
 
 Depuis la 3.6, chaque version mineure est suivie environ six mois : le choix se refait à chaque veille (STORY-1384). Le passage de 3.3 à 3.8 traverse cinq versions ; lire leurs notes de migration d'abord.
 
+## Les adresses (tranché)
+
+- L'essai est `essai.<nom du réel>`. Si le réseau du client l'interdit, Money Vibes en fixe une autre à l'installation, toujours avec « essai » dedans.
+- Bandeau : « Essai : rien de ce que vous saisissez ici n'est réel. »
+- Guide : « Créez deux adresses dans votre réseau : prospera.votre-cabinet.tg pour le réel, essai.prospera.votre-cabinet.tg pour l'essai. »
+
+## Le certificat (tranché : autorité de l'instance par défaut, certificat du client permis)
+
+Guide : « Pour que le cadenas s'affiche, installez ce fichier une fois sur chaque ordinateur et chaque téléphone qui ouvre Prospera. Sans lui, le navigateur affiche un avertissement : n'entrez pas votre mot de passe tant qu'il n'a pas disparu. »
+
+- **Limitée aux noms de l'instance** : contrainte de noms critique, les deux adresses seules, toute adresse IP exclue, usage serveur seul.
+- ⚠ Un navigateur **n'est pas tenu** d'appliquer cette contrainte à une racine installée à la main (RFC 5280). Proposé à B : la racine signe **une** autorité intermédiaire, contrainte elle aussi, puis **sa clé est détruite**. La seule clé qui reste est alors celle de l'intermédiaire, dont tous vérifient la contrainte.
+- **La clé de l'autorité** ne quitte pas l'instance : un volume à l'exécuteur seul, jamais chez Traefik, ni dans l'échange, un journal ou le signal. Seule exception : la pièce chiffrée des sauvegardes (STORY-1373).
+- **Durées** : autorité 10 ans ; certificat 397 jours, refait seul 30 jours avant sa fin, avec une clé neuve.
+- **Échéance de l'autorité** : un an avant, l'agent en crée une seconde et le bilan donne le fichier à installer ; les deux valent jusqu'à la fin de la première, puis Traefik passe à la seconde. Un poste oublié verra l'avertissement ce jour-là.
+- **Une adresse change** : l'ancienne autorité ne peut pas la signer. Il en faut une neuve, à réinstaller sur chaque poste ; le dire avant de changer.
+- **Restauration** : l'autorité de la sauvegarde n'est remise que si l'instance n'en a plus ; une autorité présente n'est jamais remplacée par une plus ancienne. Le certificat, lui, se refait. Autorité perdue sans sauvegarde : une neuve, à réinstaller partout.
+- **Clé volée** : une autorité neuve, et l'ancienne à retirer de chaque poste ; rien ne la révoque à distance.
+- ⚠ **Application mobile** : une application Android ne croit pas, par défaut, une autorité ajoutée par l'utilisateur ([source](https://android-developers.googleblog.com/2016/07/changes-to-trusted-certificate.html)). La nôtre devra l'accepter, ou le client fournir un certificat public.
+
+**Traefik le peut** (vu le 2026-12-25). Les certificats sont dans la configuration dynamique et s'ajoutent « même quand Traefik tourne déjà » ([documentation](https://doc.traefik.io/traefik/reference/routing-configuration/http/tls/tls-certificates/)). Dans le [code de la v3.8](https://github.com/traefik/traefik/blob/v3.8/pkg/provider/file/file.go), leur contenu est lu à chaque chargement, mais seuls le dossier et ses fichiers de configuration sont surveillés, pas un sous-dossier. L'agent écrit donc le certificat et sa clé sous un **nom neuf**, puis le fichier de routes qui les nomme, en dernier.
+
 ## Repères
 
-- `adresseDe` (`src/executeur/raccordement.ts`) rend `essai.<nom>` : provisoire, se fixe ici.
+- `adresseDe` (`src/executeur/raccordement.ts`) rend déjà `essai.<nom>` : reste à permettre l'autre nom, refusé sans « essai » dedans.
 - L'adresse de Traefik est fixe par espace (`TRUSTED_PROXIES` en dépend) : ne pas la changer.
 - `routage` est déjà monté en écriture chez l'exécuteur, en lecture chez Traefik.
 
 ## Reste à trancher
 
-- **Au PO** : le nom de l'essai (`essai.<nom>`, ou un nom choisi par le client) ; le client doit créer deux noms dans son réseau.
-- **Au PO** : le certificat, fourni par le client ou par une autorité propre à l'instance à installer sur ses postes.
+- **À B** : la racine dont la clé est détruite, et les durées ci-dessus.
+
+L'adresse de l'essai et le certificat ont été arbitrés par Fable le 2026-12-25, par délégation de l'utilisateur.
