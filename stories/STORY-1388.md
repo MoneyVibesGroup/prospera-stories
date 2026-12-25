@@ -1,6 +1,6 @@
 # STORY-1388 : noter un appel ou une visite (« Noter l'appel »)
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-25 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-25 **avant le code** ; code rendu le même jour : `prospera-sinistres-service` #61 (base `MNV-1385`), non fusionnée, à intégrer par le poste 1.
 
 **Épic :** EPIC-213 (retrouver un dossier, répondre) — **Dépôt :** `prospera-sinistres-service` — **Groupe :** C (poste 2).
 **Branche :** `MNV-1388`, base `MNV-1385` (PR #60), PR `[poste 2]` non fusionnée.
@@ -38,3 +38,15 @@ Status: in-progress (poste 2) — fiche écrite le 2026-12-25 **avant le code**.
 - **Q-PO-1388-1** — La liste d'objets convient-elle ? Défaut : D-1388-1.
 - **Q-PO-1388-2** — La direction et l'audit doivent-ils lire les contacts ? Défaut : non (accueil, gestionnaires, responsable).
 - **Q-PO-1388-3** — Un appel doit-il compter comme action sur un dossier muet ? Défaut : non (D-1388-2).
+
+## Livraison (poste 2)
+
+**Routes** (préfixe `/api/v1/sinistres`) : `GET contacts/parametres`, `POST contacts`, `GET contacts?jour=&miens=`, `POST contacts/{contactId}/suite/faite`, `GET dossiers/{id}/contacts` ; `GET echeancier` porte un bloc `contacts` ; la fiche d'appel a des échanges de nature `CONTACT`.
+
+**Droits :** `sinistres:contact:noter`, `sinistres:contact:consulter` (ACC, GEST, GREC, RESP ; profils par défaut 2026.4). Manifeste `sinistres` : origine prospera-stories #1979.
+
+**Preuves :** `tsc` 0, lint 0, build ; suite complète sur `mongod` local (MongoDB 7.0.14 à un nœud, doublure Kafka hors dépôt) : 144 suites, 3 163 verts, 1 sauté (avant la story : 3 090, 1 sauté) ; e2e 17 suites, 97 verts ; 42 mutations des règles neuves, toutes rouges (deux survivaient à la première passe : tests ajoutés) ; schémas OpenAPI publiés et réponses réelles validées par `ajv` ; huit saisies simultanées : piste intègre.
+
+**Écarts :** le nom d'un agent hors du registre des gestionnaires (l'accueil) reste absent ; l'accueil ne relit pas le texte d'un contact d'un dossier corporel (santé) ; aucun filtre de mots de santé à la saisie (avertissement et masquage) ; une ligne de piste interrompue ne se rattrape qu'au rejeu de la même clé ; le GREC ne note que sur les dossiers de sa portée (les recours).
+
+**Reste au poste 1 (Integration Gate) :** pile jusqu'à `MNV-1385` puis `MNV-1388` ; nouvelle collection `sinistres_contacts` et ses index ; les deux droits dans `auth-service` (journal) ; `docker compose up` ; suites Kafka et de câblage sans doublure ; écran : « Noter l'appel », Guichet, et la nature `CONTACT` des échanges (`prospera-app`).
