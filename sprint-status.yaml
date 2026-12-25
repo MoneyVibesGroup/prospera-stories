@@ -634,7 +634,7 @@ reserved_ranges:
     note: >-
       Demande du groupe A. Exigée avant la 1.0 (arbitrage du 2026-12-25). Après STORY-1316.
   - range: "STORY-1380"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-215, FR-133, AD-11) — la provision remise à zéro quand la fraude est confirmée : consommer sinistres.fraude.confirmee@1, mouvement daté motif FRAUDE_CONFIRMEE par le système, idempotent, cession et coassureurs recalculés ; corporel intouché et signalé ; prospera-assurance-service"
     source_doc: "prospera-stories/stories/STORY-1380.md"
     reserved_on: "2026-12-25"
@@ -642,6 +642,9 @@ reserved_ranges:
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11) : réservée le 2026-12-25 (demande de STORY-1350), sans Docker, sans toucher
       au paiement. Branche `MNV-1380` de prospera-assurance-service, base `MNV-1340` (PR empilée, non fusionnée). Fiche
       écrite juste avant le code.
+      🖥 poste 2 : **code** le 2026-12-25 — assurance PR #32 (`MNV-1380`, tête `3b33b5c`, base `MNV-1340`), plateforme PR #85,
+      non fusionnées. Unitaires 2638, e2e 414, 34 mutations rouges. Reste au poste 1 : plateforme #84 puis #85, `sinistres`
+      accepte le motif et l'origine neufs AVANT le déploiement, `docker compose up`, suites Kafka, rebase de la pile.
   - range: "STORY-1369"
     status: "in-progress"
     owner: "Groupe C, assurance (amendement §5 (J-39 levé) ; règlement 006/2024 ; art. 235) — la notification numérique admise avec preuve de réception : mention de dénonciation de l’offre en nouvelle version, dénonciation reçue par voie numérique, moyens en paramètre ; prospera-sinistres-service"

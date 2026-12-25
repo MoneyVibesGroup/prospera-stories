@@ -1,6 +1,6 @@
 # STORY-1380 : la provision à zéro quand la fraude est confirmée
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-25 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-25 **avant le code** ; code rendu le 2026-12-25 : assurance PR **#32** (`MNV-1380`, tête `3b33b5c`, base `MNV-1340`), contrat plateforme PR **#85**, non fusionnées.
 
 **Complexité :** moyenne à forte (première écriture de provision par le système ; idempotence et ordre d'arrivée entre deux topics ; cession et coassurance recalculées ; exception du corporel)
 
@@ -44,3 +44,20 @@ Une fraude confirmée laisse aujourd'hui sa provision dans la PSAP et dans les c
 - **Q-PO-1380-1 — Un corporel peut-il être remis à zéro, et par quel geste ?** Défaut : jamais par le système ; la direction le fait par une révision ordinaire proposée dans `sinistres`.
 - **Q-PO-1380-2 — Une proposition de provision postérieure à la confirmation ?** Défaut : écrite (défaut de la demande de 1350).
 - **Q-PO-1380-3 — Le volet `RECOURS` est-il remis à zéro ?** Défaut : oui (tout ce qui n'est pas `CORPOREL`).
+
+---
+
+## Livraison (poste 2)
+
+**Préalable :** sur `origin/MNV-1340`, module Kafka natif doublé hors dépôt : 137 suites, 134 vertes, 2 544 tests verts, 55 rouges (fins de ligne CRLF du poste Windows). Corrigé à la source par `.gitattributes` (LF) : 137/137, 2 599 verts ; le même fichier ramène le lint de 66 111 erreurs à une, une assertion inutile de `traite.ts` (STORY-1337), retirée.
+
+**Prouvé (sans Docker) :** `tsc` 0, lint 0, `nest build` ; unitaires 138 suites, 2 638 tests ; e2e 17 suites, 414 tests (dont `assurance-fraude`) ; 34 mutations sur 34 rouges sur le comportement ; le dépôt Mongo sur un mongod 7.0.14 local en jeu de répliques (transaction confirmation + mouvement + fait, séquence prise, lecture à date, deux écritures simultanées : 4/4, essai jetable hors dépôt), arrêté ensuite. Plateforme : 1 029 tests, typecheck 0.
+
+**Écarts**
+
+- Le contrat `assurance.provision.changed@1` avait des listes fermées : motif `FRAUDE_CONFIRMEE` et origine `SYSTEME` ajoutés (plateforme #85). Le lecteur de `sinistres` écarte aujourd'hui ces valeurs : demande au journal, à livrer **avant** le déploiement.
+- Le signal d'un corporel est dans la réponse JSON de l'export, pas dans son CSV d'écritures (D-1380-7).
+- Sans provision, la confirmation est gardée : une ouverture antérieure qui arrive ensuite est rejetée (`ANTERIEURE_A_LA_FRAUDE`).
+- La direction n'est pas notifiée : elle lit le signal dans l'état PSAP et l'export (notification : demande à B).
+
+**Reste au poste 1 :** plateforme #84 puis #85 et recaler `ORIGINE-DES-SCHEMAS.json` sur `dev` ; `npm run schemas:enregistrer` ; `docker compose up` ; suites Kafka sans doublure ; rejeu d'une base existante (le groupe neuf lit depuis le début) ; rebase de la pile 1337 → 1340 → 1380 (et 1367, même base, si elle arrive avant).

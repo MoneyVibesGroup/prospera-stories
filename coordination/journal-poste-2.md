@@ -98,7 +98,7 @@
 | 86 | PRA-106 écran : la décision et l’offre | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 4 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 87 | PRA-107 écran : le cockpit | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 88 | PRA-108 écran : le contrôle et le dossier CRCA | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
-| 89 | STORY-1380 la provision à zéro à la confirmation de fraude (FR-133, AD-11 ; demande de 1350), corporel signalé (EPIC-215) | C | `prospera-assurance-service` | **in-progress** (25/12) ; `MNV-1380` sur `MNV-1340` | — |
+| 89 | STORY-1380 la provision à zéro à la confirmation de fraude (FR-133, AD-11 ; demande de 1350), corporel signalé (EPIC-215) | C | `prospera-assurance-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1380` sur `MNV-1340` | assurance #32, plateforme #85 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -187,6 +187,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 31 | STORY-1364 les délais CIMA 004/2021 (`2026.2`) | sinistres #54 (base `MNV-1363`, codée sans Docker sur le poste 2) | #53 d'abord ; rebase ; `docker compose up`, suites Kafka et de câblage, recalcul sur une base existante, jalons sur vrai Redis | |
 | 32 | STORY-1349 la revue humaine de la fraude | sinistres #55 (base `MNV-1364`, codée sans Docker sur le poste 2) | #54 d'abord ; rebase ; `docker compose up`, suites Kafka et de câblage, rattrapage des revues sur une base existante (balayage de nuit) ; manifeste `sinistres` au SHA `335e834c` | |
 | 33 | STORY-1350 le dossier BLOQUE | sinistres #56 (base `MNV-1349`, codée sans Docker sur le poste 2) | #55 d'abord ; plateforme #84 d'abord (recaler `ORIGINE-DES-SCHEMAS.json`) ; rebase (`dossiers.service.ts`) ; `docker compose up`, suites Kafka et de câblage, schéma au registre, manifeste `sinistres` au SHA `a9beeeb8`, rattrapage des dossiers existants (balayage de nuit) | |
+| 34 | STORY-1380 la provision à zéro à la fraude confirmée | assurance #32 (base `MNV-1340`), plateforme #85 (codées sans Docker sur le poste 2) | pile assurance 1337 → 1340 d’abord ; plateforme #84 puis #85 (recaler `ORIGINE-DES-SCHEMAS.json`) ; le lecteur de `sinistres` AVANT le déploiement (demande ci-dessous) ; `npm run schemas:enregistrer`, `docker compose up`, suites Kafka et de câblage | |
 
 **Groupe B**
 
@@ -249,9 +250,16 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 
 ## Demande à `assurance` — provision à zéro à la confirmation de fraude (FR-133, AD-11 ; STORY-1350, 25/12)
 
-**Côté `sinistres` : fait** (PR #56, contrat plateforme PR #84, non fusionnées). **Côté `assurance` : à coder.**
+**Côté `sinistres` : fait** (PR #56, contrat plateforme PR #84, non fusionnées). **Côté `assurance` : fait** (STORY-1380, PR #32, contrat plateforme PR #85, non fusionnées).
 
 1. **Le fait** : `sinistres.fraude.confirmee@1`, une fois par dossier, par l'outbox, avec `dossierId`, `reference`, `organisationId`, `volet`, `branche` (facultative), `confirmeeLe`, `versionEtat`.
 2. **Côté `assurance`** : consommer ce fait et écrire le mouvement qui ramène à zéro la provision du dossier (motif dédié `FRAUDE_CONFIRMEE`, auteur système), idempotent par dossier ; sans provision, rien.
 3. **Exception** (FR-121, art. 237) : ne pas mettre à zéro un dossier `CORPOREL` tant que l'offre légale à la victime reste due. *Défaut retenu : on ne touche à aucun dossier `CORPOREL`, on le signale à la direction.*
 4. **À décider** : une proposition de provision reçue après la confirmation. *Défaut : `assurance` l'écrit, une personne l'ayant proposée.*
+
+## Demande à `sinistres` — lire le mouvement de la fraude (STORY-1380, 25/12)
+
+**Bloquante avant le déploiement d'`assurance` #32.** `assurance.provision.changed@1` porte désormais le motif `FRAUDE_CONFIRMEE` et l'origine `SYSTEME` (plateforme #85). `provisionDuFait` (`src/modules/sinistres/provision/provision-en-vigueur.ts`) écarte tout motif ou origine qu'il ne connaît pas : le dossier continuerait de montrer l'ancienne provision. À faire : recopier le schéma, accepter les deux valeurs à la LECTURE seulement (jamais dans les motifs que `sinistres` propose). Si le fait a été écarté avant la correction, repositionner le groupe `sinistres-service.provision`.
+
+**À `B` (notification), non bloquant :** prévenir la direction d'un corporel à fraude confirmée ; aujourd'hui il se lit dans l'état PSAP (`fraudesAArbitrer`) et l'export comptable.
+
