@@ -588,12 +588,14 @@ reserved_ranges:
       Un cabinet neuf ne pourrait pas produire son fichier de déclaration annuelle (REFERENTIEL_NON_ACCEPTE). Lu, pas rejoué.
       À livrer AVANT la recette de la 1.0. Trouvé par A en écrivant STORY-1391.
   - range: "STORY-1392"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (demandes de STORY-1367, états T1/T2) — les faits sinistres.dossier.ouvert, cloture et rouvert émis ; carte brune CEDEAO et compagnie adverse au dossier et dans dossier.changed ; prospera-sinistres-service, prospera-plateforme"
     source_doc: "prospera-stories/stories/STORY-1392.md"
     reserved_on: "2026-12-25"
     note: >-
-      Codée par le poste 2 (sans Docker), PR ouverte jamais fusionnée ; base MNV-1369. Aucun paiement touché.
+      CODE (poste 2, 25/12) : sinistres PR #64 (`MNV-1392`, base `MNV-1369`) et plateforme PR #88 (`MNV-1392`, base
+      `MNV-1350`), non fusionnées. Reste au poste 1 : plateforme #84 puis #88, pile sinistres jusqu’à #63 puis #64,
+      sujets Kafka et schémas, docker compose up, suites Kafka et de câblage, e2e.
   - range: "STORY-1391"
     status: "proposed"
     owner: "Groupe B (code écrit par le groupe A, relais ; relu par B) — sur site, un module déjà installé reçoit les référentiels de la licence et leurs nouvelles versions ; platform-catalog-service, prospera-plateforme"
