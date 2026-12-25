@@ -1,6 +1,6 @@
 # STORY-1365 : les victimes non conductrices (conducteur, passager, piéton)
 
-Status: in-progress (poste 2) — fiche et contrat écrits le 2026-12-25 **avant le code**.
+Status: code (poste 2) — fiche et contrat écrits le 2026-12-25 **avant le code** (docs #1959) ; code rendu le 2026-12-25 : sinistres PR **#58** (`MNV-1365`, tête `fe7acd8`, base `MNV-1381`), non fusionnée.
 
 **Complexité :** moyenne (une donnée neuve au dossier et des gardes sur trois chemins existants)
 
@@ -58,3 +58,29 @@ Au corporel automobile, la responsabilité se juge par victime. Le passager ou l
 ## Hors story
 
 Barème corporel (FR-70), courrier de recours, écran `prospera-app`, `auth-service`, `assurance-service`, paiement, table des transitions.
+
+---
+
+## Livraison (poste 2)
+
+**Prouvé (sans Docker, `mongod` 7.0.14 local en jeu de répliques arrêté ensuite, Kafka doublé hors dépôt) :**
+
+- au départ, sur `MNV-1381` : 137 suites, 2 889 tests verts, 1 sauté ;
+- à la fin : 138 suites, **2 920 tests verts, 1 sauté** (`--maxWorkers=2`) ; e2e **80/80** (14 suites) ; les tests de la story jouent aussi sur le vrai MongoDB ;
+- **44 mutations sur 44 rouges** ;
+- `tsc` 0, lint 0, `nest build`.
+
+**Ajouts aux décisions**
+
+- **D-1365-11 : l'envoi (10b) rejuge** la validation et l'offre : une victime qualifiée ou corrigée après coup bloque l'envoi d'un montant baissé. La cause est gardée sur la décision et sur l'offre.
+- **D-1365-12 : le motif et le nom d'une victime** ne vont ni dans la piste d'audit ni dans un fait ; ils suivent le masque de santé.
+
+**Écarts**
+
+- L'évaluation (montant arrêté) n'est pas gardée : sans barème corporel, il n'y a pas de montant de départ contre lequel juger une baisse.
+- La cause d'une baisse est déclarée par l'agent : « autre raison » passe, sous son motif écrit et son nom.
+- Les transitions 4, 13 et 24 restent listées dans « transitions possibles » ; elles sont refusées avec leur phrase. L'écran (PRA) montre `protectionDesVictimes.phrase`.
+- L'auteur est gardé par identifiant et rôle, comme la décision de garantie.
+- Aucune victime n'apparaît sur la fiche d'appel ni au dossier CRCA.
+
+**Reste au poste 1 :** rebase de la pile (`dossiers.service.ts`) ; `docker compose up` du service ; e2e/banc sur la pile ; suites Kafka et de câblage sans doublure ; les dossiers corporels automobiles déjà en cours devront recevoir la qualité de leurs victimes avant un refus, et une validation baissée d'avant devra être refaite avant l'envoi de l'offre.
