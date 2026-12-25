@@ -399,3 +399,5 @@ et la `prochaineAction` de la fiche (relance comprise) : aujourd'hui l'écran le
 - Audit : un libellé en toutes lettres par commande et par transition (l’écran dit « Acte sur le dossier »).
 - Instruction : un libellé par valeur d’un champ `CHOIX` (l’écran met le code en mots).
 - Montants de la page : payé, reste à payer et recours, quand `paiement` et les recours les tiendront.
+- Files : une page suivante (au-delà de `limite` = 200, l’écran ne peut pas montrer la suite).
+- Échéances d’un dossier : rendre la part écoulée d’un délai, pour que l’horloge se remplisse.
