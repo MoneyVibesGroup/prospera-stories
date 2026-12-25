@@ -70,3 +70,19 @@ Le lecteur écarte le motif et l'origine neufs : le dossier garde l'ancienne pro
 **Demande à `auth-service`** (au journal) : retirer `GEST` de `sinistres:fraude:consulter`. Tant que ce n'est pas fait, **en service le gestionnaire lit toujours la fraude** : les droits viennent de `GET /moi/droits`.
 
 **Reste au poste 1 :** auth #92/#93 amendées avant la mise en service ; plateforme #84 puis #85 et recaler `ORIGINE-DES-SCHEMAS.json` sur `dev` ; rebase de la pile (`dossiers.service.ts`) ; `docker compose up` (modèle `SinistresProvisionHistorique`) ; suites Kafka et de câblage sans doublure ; si un fait `FRAUDE_CONFIRMEE` a été écarté avant #57, ou pour remplir l'historique, repositionner le groupe `sinistres-service.provision`.
+
+---
+
+## auth-service
+
+PR **#95** (`MNV-1381-auth`, tête `91c629d`, base `MNV-1363`), non fusionnée, `[poste 2]`.
+
+- **Table** (`table-d-acces-assurance.ts`) : `sinistres:fraude:consulter` à `DG`, `DT`, `RESP`, `AUD`. Le gestionnaire le perd, l'accueil ne l'avait pas, `sinistres:fraude:signaler` ne change pas. Empreinte des attributions recalée.
+- **Rôles déjà semés** : aucune migration à part. L'amorce du démarrage (`TenantRolesSeedService`, STORY-166) réécrit les permissions des rôles du socle à chaque boot : elle est la migration, et elle est idempotente. Un rôle composé par la compagnie (`PERSO_*`, avec `organizationId`) et ses surcharges sont dans des lignes distinctes, qu'elle ne touche pas.
+- **D-1381-9** : un droit de fraude qu'une compagnie a ajouté elle-même à son gestionnaire (surcharge) reste, chez elle seule (DP-1).
+
+**Prouvé (sans Docker, Node 24.22.3, binding Kafka réel) :** référence sur `MNV-1363` 116 suites, 1 817 tests verts ; après, **117 suites, 1 823 tests verts** ; `GET /moi/droits` par la route, la résolution et l'amorce réelles sur les 14 profils ; premier passage, rejeu, rôle composé et surcharge intacts ; **10 mutations sur 10 rouges** ; `tsc` 0, lint 0, `nest build`.
+
+**Écarts :** les collections Mongo sont simulées en mémoire. Le lint a été passé avec `endOfLine: auto` (copie Windows en CRLF).
+
+**Reste au poste 1 :** #92, #93 puis #95 ; `docker compose up` sur une base déjà semée et relire `GET /moi/droits` d'un gestionnaire.
