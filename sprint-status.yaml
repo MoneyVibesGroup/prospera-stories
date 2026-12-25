@@ -738,14 +738,15 @@ reserved_ranges:
       ⚠ Ordre changé le 2026-12-25 (PO) : passe APRÈS 1362, 1363 et 1364 (droits, délais), base `MNV-1364` et non
       plus `MNV-1348` ; utilise les droits, pas les codes de rôle.
   - range: "STORY-1348"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-212, FR-127, FR-128, AD-4, AD-8) — les neuf signaux de fraude et leurs poids paramétrables, le score plafonné à 100 sur quatre niveaux, expliqué, daté et historisé, recalculé sur événement et chaque nuit, « non calculé » quand la source manque ; aucun effet sur le dossier ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1348.md"
     reserved_on: "2026-12-24"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 9 : réservée le 2026-12-24 sur consigne de l'utilisateur, sans
-      Docker, sans toucher au paiement. Branche `MNV-1348` de prospera-sinistres-service, base `MNV-1347` (PR
-      empilées). Fiche écrite juste avant le code.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 9, codée le 2026-12-25 sans Docker : prospera-sinistres-service PR
+      #51 (`MNV-1348`, tête `1d5a2d6`, base `MNV-1347`), non fusionnée. Neuf signaux paramétrés, score à quatre niveaux,
+      historique, nuit ; aucun effet sur le dossier ; 62 mutations rouges. À intégrer par le poste 1 après #50 : reste
+      `docker compose up`, suites Kafka et de câblage, balayage sur vrai Redis, police lue chez `assurance`, volume.
   - range: "STORY-1347"
     status: "code"
     owner: "Groupe C, assurance (EPIC-216, FR-211, AD-8, AD-17) — le dossier de contrôle pour la CRCA en un geste (un numéro ou un lot) : contrôle de complétude avant l'export, document et tableur, empreintes, journal ; pièces médicales par type seulement ; règlements et quittances « non disponibles » ; prospera-sinistres-service"

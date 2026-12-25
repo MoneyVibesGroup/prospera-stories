@@ -1,6 +1,6 @@
 # STORY-1348 : les signaux de fraude et le score à quatre niveaux
 
-Status: in-progress (poste 2). Fiche et contrat écrits le 2026-12-25, avant le premier commit de code.
+Status: code (poste 2). Fiche et contrat écrits le 2026-12-25, avant le premier commit de code.
 
 **Complexité :** forte (dire ce qui n'a pas pu être calculé, paramétrer sans code, ne rien changer au dossier)
 
@@ -38,6 +38,9 @@ La détection est un filet, pas un juge : le serveur calcule un score et l'expli
 - **D-1348-8** : « dossiers vivants » = tous les statuts non terminaux, `REGLE` compris. La nuit : 02 h au fuseau de la compagnie.
 - **D-1348-9** : le détail d'un signal ne porte que des comptes, des jours et des montants : ni nom, ni téléphone, ni référence d'un autre dossier, aucune donnée de santé.
 - **D-1348-10** : le fait `sinistres.fraude.signalee@1`, déclaré au manifeste, n'est pas publié : son schéma n'existe pas et personne ne le lit avant la revue (1349).
+
+- **D-1348-11** : les clés rapprochées sont tenues dans une collection à la détection (`sinistres_fraude_traits`) ; avant tout compte à l'unité, les dossiers jamais indexés le sont. Après une écriture, au plus 100 dossiers liés sont recalculés tout de suite ; la nuit reprend le reste.
+- **D-1348-12** : le recalcul après écriture passe par le port de planification des échéances (`PlanificationAvecSignaux`) : `dossiers/` n'est pas modifié pour cela. La commande n'attend pas le calcul.
 
 ## Questions au PO (défaut appliqué)
 
@@ -79,3 +82,46 @@ Routes sous `/api/v1/sinistres/fraude`, `roleExerce` obligatoire et présent dan
 ## Hors story
 
 La revue humaine et sa file (1349) ; `signauxBloquants`, suspension, escalade (1350) ; bandeau de la fiche et écrans (`prospera-app`) ; graphe de liens (FR-132) ; publication du fait.
+
+## Livraison (poste 2)
+
+**Statut : `code`** (2026-12-25). Sinistres PR #51 (`MNV-1348`, tête `1d5a2d6`, base `MNV-1347`), non fusionnée.
+
+**Ce qui est livré** (`src/modules/sinistres/fraude/`) : les neuf signaux en règles paramétrées, le score plafonné et ses
+quatre niveaux, l'historique, les quatre routes, la version des paramètres par compagnie, la lecture de la police, le
+balayage de nuit, le recalcul après écriture, trois collections. Hors du dossier neuf : module, manifeste (`c9d62f82`),
+écran `FRAUDE`, file `sinistres-fraude`, `DepotDossiers.organisationsAvecDossiers()`.
+
+**Trouvé et corrigé à la source pendant le code :**
+
+- le rattrapage du portefeuille indexait le dossier neuf avant la comparaison de ses clés : ses voisins n'étaient pas
+  recalculés ;
+- la conversion implicite de la validation transformait chaque signal publié en tableau : la route refusait tout
+  (vu par l'e2e seul, `@Type(() => Object)`).
+
+**Preuves** (sans Docker, `mongod` 7.0.14 local en jeu de répliques, arrêté ensuite) :
+
+- suite complète après le dernier correctif, avec une doublure hors dépôt du module Kafka natif : 2 577 passés, 0 échec,
+  1 sauté sur 2 578 (119 suites sur 119 exécutées) ; e2e avec la même doublure : 60/60 ;
+- 87 tests neufs dans `fraude/*.spec.ts` (MongoDB compris) et 3 dans `test/fraude.e2e-spec.ts` ; la suite en compte 192
+  de plus, car trois de ces fichiers importent `recherche.spec` et rejouent ses 35 tests ;
+- sur MongoDB réel, les scores sont identiques à ceux calculés en mémoire ; balayage de 200 dossiers en 2,0 s ;
+- 62 mutations, 62 rouges (trois survivaient à la première passe : détail changé à score égal, refus d'`assurance`,
+  heure de nuit ; leurs tests sont ajoutés) ;
+- `tsc`, eslint, prettier sur les fichiers touchés et `nest build` propres.
+
+Sans la doublure (`npm test`, sous charge), 4 suites rouges : les 2 de câblage (module Kafka absent sous win32) et
+`dossiers.service.spec` et `recherche.mongo.spec` (délais dépassés ; vertes dans la passe avec doublure).
+
+**Reste au poste 1** : `docker compose up` (câblage `FraudeController`, `FraudeService`, `BalayageDeNuit`,
+`PlanificationAvecSignaux`, trois modèles, la file `sinistres-fraude`) ; suites de câblage et Kafka sans doublure ; le
+balayage sur un vrai Redis ; un recalcul avec une police lue chez `assurance` ; mesure à volume ; rebase de la pile
+jusqu'à #50 puis #51 (l'empreinte du manifeste change).
+
+**Limites**
+
+- Sans recalcul demandé par un agent, la prise d'effet n'est pas connue : `SINISTRE_PRECOCE` reste « non calculé ».
+- `MONTANT_ATYPIQUE` des autres dossiers d'une branche ne bouge qu'à la nuit.
+- Au-delà de 50 000 dossiers, la détection ne compte plus (refus `PERIMETRE_TROP_VASTE`, journalisé).
+- La santé de la file `sinistres-fraude` n'est pas suivie par la sonde (seule `sinistres-echeances` l'est).
+
