@@ -629,14 +629,15 @@ reserved_ranges:
       Docker, sans toucher au paiement. Branche `MNV-1348` de prospera-sinistres-service, base `MNV-1347` (PR
       empilées). Fiche écrite juste avant le code.
   - range: "STORY-1347"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-216, FR-211, AD-8, AD-17) — le dossier de contrôle pour la CRCA en un geste (un numéro ou un lot) : contrôle de complétude avant l'export, document et tableur, empreintes, journal ; pièces médicales par type seulement ; règlements et quittances « non disponibles » ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1347.md"
     reserved_on: "2026-12-24"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 9 : réservée le 2026-12-24 sur consigne de l'utilisateur, sans
-      Docker, sans toucher au paiement. Branche `MNV-1347` de prospera-sinistres-service, base `MNV-1346` (PR
-      empilées). Fiche écrite juste avant le code.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 9, codée le 2026-12-25 sans Docker : prospera-sinistres-service PR
+      #50 (`MNV-1347`, tête `929f7ce`, base `MNV-1346`), non fusionnée. Complétude et export CRCA (ZIP : document et
+      tableurs), santé par type seulement, non détenu « non disponible » ; 57 mutations rouges. À intégrer par le
+      poste 1 après #49 : câblage, suites Kafka sans doublure, export sur la pile.
   - range: "STORY-1346"
     status: "code"
     owner: "Groupe C, assurance (EPIC-216, FR-210, FR-149, FR-138, AD-17) — le plan de contrôle exécuté sur les données (SEP-01, SEP-03, fractionnement, échantillon tiré au sort, dossiers sensibles, silences, agents sans trace, trous de la série DEC-, revue mensuelle visée), les constats qualifiés puis justifiés ou corrigés sans jamais être supprimés, les files de AUD et l'export de la piste d'audit ; prospera-sinistres-service"
