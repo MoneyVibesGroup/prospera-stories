@@ -1,6 +1,6 @@
 # STORY-1349 : la revue humaine de la fraude
 
-Status: in-progress (poste 2). Fiche et contrat écrits le 2026-12-25, avant le premier commit de code.
+Status: code (poste 2). Fiche et contrat écrits le 2026-12-25, avant le premier commit de code ; code rendu le 2026-12-25 : sinistres PR **#55** (`MNV-1349`, base `MNV-1364`), non fusionnée, à intégrer par le poste 1 après #54.
 
 **Complexité :** forte (séparation des fonctions, cycle de revue, file priorisée ; aucune écriture au dossier)
 
@@ -75,3 +75,32 @@ Argent versé (tête de la file), « paiements sans revue », montant à payer :
 ## Hors story
 
 `signauxBloquants`, constats `REVUE_ECARTE` / `REVUE_CONFIRME` / `AVIS_AUD_REQUIS`, escalade, « dossier suspendu », conservation longue, alerte LBC, « indu à examiner », messages (1350) ; écrans ; graphe des liens ; paiement.
+
+## Livraison (poste 2)
+
+**Statut : `code`** (2026-12-25). Sinistres PR #55 (`MNV-1349`, tête `183bb55`, base `MNV-1364`), non fusionnée.
+
+**Ce qui est livré** (`src/modules/sinistres/revue/`) : le cycle de revue et ses gardes, l'avis, la conclusion, la file et
+ses indicateurs, cinq routes, la collection `sinistres_revues_de_fraude`. Hors du dossier neuf : le port `SuiteDuScore`
+de la détection (la revue suit chaque calcul), l'indicateur `REVUES_DE_FRAUDE` et l'onglet `FRAUDE` au cockpit (DG, DT,
+RESP, AUD, seulement pour qui a un droit de revue), le test `REVUE_BLOCAGES` au plan de contrôle, le résumé aux files du
+contrôle interne, l'écran `REVUE_FRAUDE` au journal, le manifeste (prospera-stories `335e834c`).
+
+**Preuves** (sans Docker, `mongod` 7.0.14 local en jeu de répliques, arrêté ensuite ; doublure Kafka hors dépôt) :
+
+- au départ, sur `MNV-1364` : 128 suites sur 129 exécutées, 2 771 tests verts, 1 sauté ; e2e 65/65 ;
+- à la fin : 133 suites sur 134 exécutées, 2 810 tests verts, 1 sauté (`--maxWorkers=2`) ; e2e 67/67 ;
+- MongoDB réel : les revues comme en mémoire, cycle unique, écriture périmée refusée ;
+- mutations des règles neuves : 70 sur 70 rouges (la survivante de la première passe, les signalements comptés pendant la
+  revue, a reçu son test) ;
+- `tsc` 0 erreur, lint 0, `nest build`.
+
+**Reste au poste 1** : `docker compose up` (câblage `RevueController`, `RevueService`, `DepotRevuesMongo`,
+`SuiviDesRevues` injecté dans `FraudeService`, `DepotRevues` dans le cockpit et le contrôle), suites Kafka et de câblage
+sans doublure, rattrapage des revues sur une base existante par le balayage de nuit (vrai Redis), rebase de la pile.
+
+**Limites**
+
+- Les auteurs sont gardés par identifiant et rôle exercé : le jeton ne porte pas de nom ; le nom est à résoudre à l'affichage.
+- La revue s'ouvre après le calcul du score, que la commande n'attend pas.
+
