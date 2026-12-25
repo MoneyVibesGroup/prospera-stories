@@ -1,6 +1,6 @@
 # STORY-1344 : raccorder les services d'une instance installée chez un client
 
-Status: in-progress. Contrat approuvé sous conditions par B le 2026-12-25. L1 (prospera-plateforme PR #82, complétée par #83), L2 et L3 (agent-instance PR #22) sont écrites, en brouillon, leurs lots attendent ; L5 n'est pas commencée.
+Status: in-progress. Contrat approuvé sous conditions par B le 2026-12-25. L1 (prospera-plateforme PR #82, complétée par #83), L2 et L3 (agent-instance PR #22, approuvée par B sous réserve de son lot) sont écrites, en brouillon, leurs lots attendent. Ce qui doit être réglé avant la première instance est dans deux PR de suite : prospera-plateforme #86 et agent-instance, branche `STORY-1344-avant-premiere-instance`. L5 n'est pas commencée.
 
 **Complexité :** forte (quatorze services, leurs secrets, leurs bases, leurs réseaux, dans deux espaces)
 
@@ -39,8 +39,9 @@ L'agent sait lancer les images d'une version, mais pas leur dire où sont la bas
 | | Contenu | État |
 |---|---|---|
 | **L1** plateforme | quatorze raccordements, schéma, garde de publication, gabarit corrigé, juge étendu | PR #82, acceptée par B sous réserve de son lot ; complément PR #83 (préparation d'un espace) |
-| **L2** agent | le poseur de secrets, les volumes par service, le lanceur, le masque des journaux | agent-instance PR #22, à relire |
+| **L2** agent | le poseur de secrets, les volumes par service, le lanceur, le masque des journaux | agent-instance PR #22, approuvée par B sous réserve de son lot |
 | **L3** agent | la composition unique, le choix par la licence, comptes, buckets, réseaux, sondes | **fusionnée avec L2** (même PR #22), jamais l'une sans l'autre |
+| **Suite** | images du gabarit à empreinte, adresse fixe de Traefik, points I1 à I5, I7 et I8 de la relecture de B, secrets d'ia et d'auth | deux PR de suite, à relire ; **avant toute instance**. I6 est dans STORY-1373 |
 | **L5** preuve | vraies images sur vrai Docker, en plusieurs passes, après celles de l'expert-comptable en ligne | — |
 
 L4 du contrat est devenue STORY-1373.
@@ -65,6 +66,12 @@ L4 du contrat est devenue STORY-1373.
 - **D-1344-16** : `ia` n'est lancée que lorsqu'auth connaît l'organisation du contrat ; l'agent le vérifie à chaque tour de sonde (15 minutes) et la lève alors, à la même version.
 - **D-1344-17** : les réglages de courrier vont aux **deux** espaces, et l'installation n'est finie que lorsque les deux tournent avec eux (demande de B pour STORY-1379). L'essai n'a toujours aucune sortie.
 - **D-1344-18** : MinIO n'a ni sonde ni outil dans son image. L'agent emploie `mc`, l'outil officiel, copié dans son image depuis celle de Chainguard à empreinte fixée (MinIO a archivé `mc` et retiré ses images et ses binaires) : il attend MinIO (2 minutes au plus), pose les buckets et les comptes, puis liste chaque bucket sous le compte du service. Aucun secret en argument, dans le Compose ni au journal.
+- **D-1344-19** : toute image du gabarit porte l'empreinte de son index multi-architecture, version lisible à côté ; un juge refuse le reste (`IMAGE_SANS_EMPREINTE`). MongoDB reste en 8.0.
+- **D-1344-20** : une première **installation** en échec se rejoue seule (5, 10, 20, 40, puis 60 minutes). Une **mise à jour** en échec ne se rejoue que sur la demande de l'administrateur (`agent-montage reprendre`) ; un réel arrêté à mi-migration se restaure d'abord.
+- **D-1344-21** : l'agent garde par espace les NOMS des clés de données déjà nées. Une clé qu'une version ajoute naît donc sur un service qui a des données ; une clé née puis absente, ou une liste absente, est un refus, dit dès `VERIFIER`.
+- **D-1344-22** : un service « malsain » s'attend jusqu'au délai de santé ; seul un conteneur arrêté ou absent échoue tout de suite.
+- **D-1344-23** : l'installation reste « à finir » tant qu'un service de la licence attend (`SERVICES_RETENUS`) ou que le courrier n'a aucune destination au contrat (`SANS_DESTINATION`). Le bilan dit tous les motifs à la fois.
+- **D-1344-24** (demande de B) : `IA_JETON_SERVICE` (STORY-1361) et `ASSOCIES_JETON_IA` (STORY-1316) sont **deux** secrets partagés par ia et auth ; le même secret sous deux noms d'un service est refusé (`SECRETS_CONFONDUS`). ia veut ses trois variables de corrections, ou aucune : elles sont posées quand document est lancé.
 
 ## À prouver en L5, sur vrais Docker, MongoDB et MinIO
 
@@ -73,7 +80,11 @@ L4 du contrat est devenue STORY-1373.
 - **Mongo** : les comptes sous `mongosh --nodb`, les quatre scripts, la question « quelles bases ont des données ».
 - **C5** : lever la version sur un socle qui tourne ne recrée ni mongo, ni kafka, ni minio.
 - **Fichiers** : chacun lisible par l'utilisateur de son image, et par lui seul ; le service démarre avec ses secrets.
-- **Adresse de Traefik** : ce que voient les services après un redémarrage de Traefik. Elle se fixe en STORY-1374.
+- **Adresse de Traefik** : fixe après un redémarrage de Traefik, puis du serveur ; un sous-réseau déjà pris chez le client se change par variable.
+- **MongoDB 8.0** (demande de B) : une passe entière, avec les scripts de comptes de paiement, fiscal et notification, avant la première instance.
+- **MinIO, version** : comparer celle que la pile de test a vraiment en cache avec celle du gabarit (la pile de test suit `latest`).
+- **Le poseur** avec ses trois seules capacités (`CHOWN`, `DAC_OVERRIDE`, `FOWNER`) ; l'écoute `kafka-<espace>:9094` sur le réseau `raccord`.
+- **Empreintes** : `docker image inspect <nom>:<version>@sha256…` après un `docker load`, qui peut perdre l'empreinte.
 
 ## Limites dites en 1.0
 
@@ -82,8 +93,20 @@ L4 du contrat est devenue STORY-1373.
 - **Mémoire, à mesurer en L5** : la somme des limites est de 7 296 Mio par espace pour les quatorze services, soit 14,6 Go pour l'essai et le réel, sans Mongo, Kafka, Karapace, MinIO ni l'agent, alors que le minimum annoncé est de 16 Gio. Si la mesure ne tient pas : l'essai s'arrête hors des mises à jour, ou le minimum monte.
 - Chemins des adresses publiques provisoires : ils se fixent en STORY-1374.
 - **Le premier administrateur** d'une instance neuve : STORY-1379, bloquante avant la première installation.
-- Une clé de données **nouvelle**, ajoutée par une version à un service qui a déjà des données, est refusée comme une clé perdue : il faudra le dire dans le raccordement le jour où une version en a besoin.
+- Un secret renouvelé sous le même nom ne relance pas les services qui le lisent (STORY-1373).
+- Aucun gabarit ne pose `AGENT_BUS_KAFKA` : sur site, l'agent ne lit encore aucun indicateur (à poser avec STORY-1376, `kafka-reel:9094`).
 - L'écran (la coque) arrive avec STORY-1374. Écrans, BFF, kyc, assurance et distribution n'ont pas de raccordement : une version qui les porterait est refusée.
+
+## À reporter dans les fiches 1373, 1374 et 1375
+
+Ces fiches n'existent pas encore ; leurs numéros sont réservés au tracker. À recopier quand elles s'écrivent.
+
+- **STORY-1373** : l'étiquette `prospera.recette` dit quels secrets lit un service, pas leur valeur. Un secret renouvelé sous le même nom ne le recrée donc pas : le renouvellement devra le faire lui-même. S'y ajoute I6 : la restauration remplace les clés, services arrêtés, refuse un jeu sans sa pièce de clés et réécrit la liste des clés nées.
+- **STORY-1374** : Traefik est fixé en v3.3.7, qui date de mai 2025. Choisir une version encore corrigée avant la première instance.
+- **STORY-1375** (décision transmise par B le 2026-12-25) : `minio` et `mc` seront bâtis par nous depuis les sources, à commit fixé, licence et code source joints (AGPL-3.0) ; l'image de Chainguard à empreinte ne sert qu'en développement.
+  - Le `mc` copié dans l'image de l'agent est concerné aussi (`Dockerfile` d'agent-instance).
+  - À chaque changement de l'un ou de l'autre : relire une **ancienne sauvegarde**, et rejouer la pose des comptes (`mc admin policy attach` doit accepter une politique déjà attachée).
+  - Détail : `_passation-groupe-B/lot10-etats/arbitrage-stockage-s3.md`.
 
 ## Questions au PO, arbitrées par délégation le 2026-12-25
 
