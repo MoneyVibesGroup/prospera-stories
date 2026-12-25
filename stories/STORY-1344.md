@@ -64,12 +64,12 @@ L4 du contrat est devenue STORY-1373.
 - **D-1344-15** : l'agent porte une copie de ces scripts, un fichier par empreinte. Une version qui en nomme un autre est refusée (`PROVISIONNEMENT_INCONNU`) : l'agent se met à jour d'abord.
 - **D-1344-16** : `ia` n'est lancée que lorsqu'auth connaît l'organisation du contrat ; l'agent le vérifie à chaque tour de sonde (15 minutes) et la lève alors, à la même version.
 - **D-1344-17** : les réglages de courrier vont aux **deux** espaces, et l'installation n'est finie que lorsque les deux tournent avec eux (demande de B pour STORY-1379). L'essai n'a toujours aucune sortie.
-- **D-1344-18** : MinIO n'a ni sonde ni outil dans son image. L'agent attend sa route de santé (2 minutes au plus), signe lui-même ses requêtes, puis relit chaque bucket sous le compte du service.
+- **D-1344-18** : MinIO n'a ni sonde ni outil dans son image. L'agent emploie `mc`, l'outil officiel, copié dans son image depuis celle de Chainguard à empreinte fixée (MinIO a archivé `mc` et retiré ses images et ses binaires) : il attend MinIO (2 minutes au plus), pose les buckets et les comptes, puis liste chaque bucket sous le compte du service. Aucun secret en argument, dans le Compose ni au journal.
 
 ## À prouver en L5, sur vrais Docker, MongoDB et MinIO
 
 - **Compte de maintenance** (demande de D) : posé, puis un redémarrage avec `AUCUN` ; le compte a disparu, et le service écrit toujours. Pour notification, paiement et fiscal.
-- **MinIO** : créer un compte (le corps est chiffré ; aucun exemple officiel n'a été trouvé), ses droits, un bucket refusé à un autre service.
+- **MinIO** : `mc` contre le MinIO du gabarit : créer un compte, le rejouer, ses droits, lister un dossier absent sans erreur, un bucket refusé à un autre service.
 - **Mongo** : les comptes sous `mongosh --nodb`, les quatre scripts, la question « quelles bases ont des données ».
 - **C5** : lever la version sur un socle qui tourne ne recrée ni mongo, ni kafka, ni minio.
 - **Fichiers** : chacun lisible par l'utilisateur de son image, et par lui seul ; le service démarre avec ses secrets.
