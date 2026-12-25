@@ -45,6 +45,7 @@ Aucun refus neuf, aucun droit neuf.
 | Le projet | apport | « de 25 % (propre à BOA Togo) à 40 % du coût (repère général…) » si les deux bornes n'ont pas la même origine ; sinon une seule fois |
 | Les chiffres | sous les indicateurs | les trois repères, puis : « Calculé avec les repères les plus exigeants de vos banques. Le document de chaque banque utilise ses propres repères. » (dès 2 banques) |
 | | taux du prêt à créer | « Taux proposé : 12 %, taux général de Prospera. À ajuster selon l'offre de la banque. » Un prêt enregistré : son taux, sans origine |
+| Bilan › Analyse | « Si le prêt est accordé » (FE-141) | le verdict et les repères servis y sont depuis le front #178 ; 1357 y ajoute l'origine, avec les phrases de « sous les indicateurs » |
 | Questionnaire | marge | « Marge proposée : 25 %, repère général de Prospera (version 1.0). » |
 | Suivi | assurance estimée | « Estimée à 0,30 % du montant par an, le taux que Prospera retient pour BOA Togo. » (un taux par banque s'ils diffèrent) ; taux saisi par le cabinet : « au taux que vous avez saisi » |
 | Pièces | sous la liste, par banque | les trois phrases de l'arbitrage AP-50 (e) : « Liste confirmée par… », « Liste préparée par Prospera, pas encore confirmée par… », « Liste générale UEMOA… » |
