@@ -103,6 +103,7 @@
 | 91 | STORY-1385 les données dont les écrans ont besoin (demandes de PRA-100 et PRA-101 ; AC-12 de 1323 amendé ; `1382` était prise par B) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1385` sur `MNV-1366` ; porte aussi les champs de la fiche d’appel (PRA-102) | sinistres #60 ; stories #1966, #1968, #1971 |
 | 92 | STORY-1388 noter un appel ou une visite (« Noter l’appel », demande de PRA-102, Q-102-2) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1388` sur `MNV-1385` | sinistres #61 ; stories #1977, #1978, #1979 |
 | 93 | STORY-1392 les faits `dossier.ouvert`, `.cloture`, `.rouvert` émis ; carte brune CEDEAO et compagnie adverse au dossier et au fait (demandes de 1367) | C | `prospera-sinistres-service` | en cours (25/12) ; base `MNV-1369` | — |
+| 94 | PRA-109 jetons de marque et marque blanche dans la coque ; PRA-100 à 102 au style v2 | C (écran) | `prospera-app` | en cours (25/12) ; base `pra-102` | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
