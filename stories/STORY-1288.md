@@ -1,6 +1,6 @@
 # STORY-1288 : Les corrections des lectures : la donnée d'apprentissage
 
-Status: ready-for-dev — fiche écrite avant le code le 2026-12-17 (demande de l’utilisateur du 17/12) ; lot 10 ; Q-D-63 → 66 tranchées par Fable (PO délégué) le 17/12
+Status: code — écrit le 2026-12-25 (relais de A pour D) : `prospera-ocr-service` PR #63, brouillon empilé sur #60 ; lot en file, passe MongoDB et Kafka réels à faire. Fiche écrite avant le code le 2026-12-17 (demande de l’utilisateur du 17/12) ; lot 10 ; Q-D-63 → 66 tranchées par Fable (PO délégué) le 17/12
 
 **Demande :** l'utilisateur, 17/12 : chaque correction d'un comptable sur ce que l'OCR a lu devient une donnée
 d'entraînement, enregistrée dès le départ. C'est le but même du socle « documents et lots »
@@ -239,6 +239,52 @@ boucle locale relie les deux par le `pieceId` (la ligne du brouillard issue d'un
     change rien. Il applique `effacements` **après** `corrections` d'une même page.
   - **Ne pas remplir `IA_CORRECTIONS_URL`, `IA_JETONS_URL` et `IA_JETON_SERVICE`** avant que les deux côtés soient en place.
   - L'effacement par tiers (D-1288-10) n'est pas annoncé : il n'efface que des valeurs, et ia n'en garde aucune.
+
+## Décisions d'écriture (25/12, relais de A)
+
+- **D-1288-13 — Lecture en échec** : aucun champ n'y est figé, même si le parseur en a rendu sous le seuil. Le comptable n'a
+  rien vu : tout ce qu'il saisit est `AJOUTEE`.
+- **D-1288-14 — Pièce au fichier introuvable** : pas d'empreinte, donc pas de lecture ni de `lectureId`. Aucune destruction ne
+  saurait la retrouver.
+- **D-1288-15 — Le fait `document.lecture.corrigee@1` tait la différence d'un montant** : sur un montant lu « 0 », elle est le
+  montant. La route `corrections` la garde.
+- **D-1288-16 — Moteur `inconnu`, version `inconnue`** quand rien n'est rendu : ia attend des chaînes non vides. Une lecture KYC
+  n'a ni zone ni page.
+- **D-1288-17 — L'empreinte d'un envoi part avec la première valeur effacée** : elle permettrait de retrouver la valeur par
+  essais. Un rejeu est alors acquitté sans rien réécrire.
+- **D-1288-18 — Une lecture purgée, ou dont un tiers est effacé, reste fermée** : une valeur reçue ensuite pour ces champs donne
+  son statut, jamais sa valeur.
+- **D-1288-19 — La durée de garde se compte depuis la date de lecture**, validée ou non.
+- **D-1288-20 — L'effacement par tiers cherche le nom ou le numéro entier**, normalisé, dirigeant compris, jamais l'adresse.
+  La trace est posée avant la première valeur effacée et close à la fin : un effacement interrompu se voit.
+- **D-1288-21 — Une lecture sans dossier connu part avec la pièce** : dans le doute, la donnée s'efface.
+- **D-1288-22 — Les formes admises** ajoutent `SCI`, `SCOOP` et `SARLU` aux exemples du §2 ; une forme hors liste fait refuser
+  l'envoi entier.
+- **D-1288-23 — La forme normalisée d'une valeur retenue n'est pas gardée** (écart avec D-1288-4) : elle se recalcule, et une
+  copie de moins est à effacer.
+- **D-1288-24 — Pas de métrique des rejets** (écart avec AC-4) : le service n'expose aucune métrique. Le journal
+  `lectures_rejets` et une ligne d'avertissement sans valeur en tiennent lieu.
+- **D-1288-25 — La zone reste en pixels** : la taille de la page n'est pas figée. 1275 omet la zone, ou demande la taille.
+- **Identités de service** : `corrections` s'ouvre à `IA` seule, la validation à `BALANCE`, `DOSSIER` et `COMPTABILITE`.
+
+### À trancher (la recommandation est appliquée en attendant)
+
+1. Créer chez auth une identité `IA` neuve, plutôt que d'ouvrir les valeurs à `MOTEUR`. **Sans elle, ia reçoit 403.** (B)
+2. Ne créer `BALANCE`, `DOSSIER` et `COMPTABILITE` chez auth que pour un service sans outbox. (B)
+3. **Étendre l'effacement aux copies d'origine.** Après une purge ou un effacement par tiers, les mêmes valeurs restent dans
+   `piece_extractions`, `profil_extractions`, `document_extractions`, dans l'outbox et dans le fichier de la pièce. Cette story
+   n'efface que les lectures. Recommandé : une story de suite, avant la mise en service.
+4. **Une lecture KYC n'est effacée par aucune destruction** : la GED ne détruit pas ces pièces. Recommandé : la même story.
+5. Deux pièces aux octets identiques dans un même dossier partagent leur empreinte : détruire l'une efface les lectures des
+   deux. Recommandé : l'accepter, la donnée part plutôt que de rester.
+
+### Preuves au 25/12
+
+- Joué avec l'outil léger (ni types, ni base) : tests unitaires du module, des gardes, des extractions et de la destruction, e2e
+  à jetons RS256, 48 cassures volontaires toutes attrapées.
+- En file : `tsc`, eslint, suite complète, e2e, build. **À jouer à la passe Docker** : `test/mongo/corrections.mongo.spec.ts`
+  (les deux garanties de D-1288-12) et le parcours Kafka.
+- Reste chez les autres : l'envoi de `document.lecture.validee` par balance, dossier (1289) et comptabilité.
 
 ## Questions au PO — tranchées par Fable (PO délégué), 17/12
 
