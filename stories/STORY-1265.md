@@ -127,15 +127,3 @@ module de démarrage ni Dockerfile ne change (§1.5).
 - Écarts à la fiche : invariant dossier-scope porté à 41 contrôleurs (le nouveau, hors `modules/bilan`, n'est pas
   niché) ; `seuils` propres facultatifs par banque ; `perms` projeté dans l'utilisateur courant s'il est porté. Docker
   non utilisé.
-
-## Amendement du 2026-12-25 (STORY-1356 : annuler une relecture)
-
-La relecture par banque est écrite dans l'amendement 2 du 24/12 (PR #1868).
-
-- **D-1265-10, étendue : une relecture s'annule.** `POST /versions/{version}/relecture/annulation` : `{banque, saisieLe, motif}`, même droit
-  que la relecture. `saisieLe` dit laquelle on a vue. La relecture sort de `relectures[]`, la banque revient dans `banquesARelire[]` et
-  peut être relue ; la trace entière, avec le motif, qui et quand, se lit dans `relecturesAnnulees[]`. « Une seule fois par version »
-  (`EXIGENCES_DEJA_RELUE`) vaut donc pour la relecture en cours, pas pour celles qui ont été annulées.
-- **Refus neufs** : 409 `EXIGENCES_RELECTURE_ABSENTE` (plus de relecture en cours) et `EXIGENCES_RELECTURE_CHANGEE` (annulée, puis notée de
-  nouveau). Rien n'est écrit.
-- **Le dossier du cabinet** relit `aRelire: true` et `relueLe: null` ; il ne dit rien de l'annulation. Contrat complet : `STORY-1356.md`.
