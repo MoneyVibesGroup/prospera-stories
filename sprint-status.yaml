@@ -8903,7 +8903,6 @@ sprints:
         story_path: "stories/STORY-303.md"
         completed_date: "2026-08-19"
         assigned_to: "vivianMoneyVibesGroupes"
-        assigned_to: null
       - story_id: "STORY-359"
         title: "Le portefeuille se lit - pagination, recherche, compteurs et prochaine échéance"
         epic: "EPIC-043"
