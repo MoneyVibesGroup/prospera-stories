@@ -91,6 +91,10 @@ Les écrans (textes tranchés par Fable, 25/12) :
 - **D-1343-27** : la ligne `DEPENDANCE_SANS_OBJET` de « à suivre » nomme le module manquant (`dependance`), le premier de la chaîne.
 - **D-1343-28** : le BFF ajoute les noms que le catalogue ne connaît pas (organisation, personne qui a classé) et retire l'identifiant de la personne. Un nom non lu est absent, et ne fait pas échouer la lecture. Une liste illisible rend 503, jamais une liste vide.
 - **D-1343-29** : sur un droit suspendu, la console propose « Lever la suspension » à la place de « Réessayer », qui s'arrêterait de nouveau.
+- **D-1343-30** : `arreteeDepuis`, sur chaque ligne de « à suivre », est l'heure de référence du **premier** échec de l'étape, écrite une seule fois. Ni un essai automatique ni « Réessayer » ne la changent ; une étape qui réussit la perd, et un échec suivant aurait sa propre heure. Plan d'avant ce champ : la fin de son dernier essai. `DEPENDANCE_SANS_OBJET` : l'heure où la dépendance est devenue sans objet. Aucune heure connue : champ absent, jamais une heure inventée.
+- **D-1343-31** : dans chaque rang de « à suivre », la demande la plus ancienne vient en premier, pour que la coupe à 200 ne la cache pas. L'ordre des rangs ne change pas. Aucun rang ne contient de plan terminé.
+- **D-1343-32** : le BFF ne rend aucun identifiant de personne d'un plan : qui a lancé (`auteurNom`), relancé (`etapes[].historique[].auteurNom`) et classé (`classement.auteurNom`), dans l'historique, le plan, et les réponses de lancer, réessayer et classer. Un membre du cabinet n'est pas un opérateur : il reste sans nom.
+- **D-1343-33** : dans la console, le module à côté de `DEPENDANCE_SANS_OBJET` s'annonce « Module dont il dépend », et non « Module manquant » : il peut être installé, par une autre demande.
 
 ## Constat par module
 
@@ -125,7 +129,7 @@ Les écrans (textes tranchés par Fable, 25/12) :
 **Console, changé** : `DELETE /catalog/entitlements/{org}/{module}` rend 409 `INSTALLATION_EN_COURS` (`modules: [{ module, planId }]`) quand un plan ouvrira le module ; `PUT … SUSPENDED` y est accepté, même sur un droit `REVOKED`.
 **Raisons neuves d'une étape arrêtée :** `MODULE_TENU_PAR_UN_AUTRE_PLAN`, `MODULE_DESINSTALLE_DEPUIS`, `MODULE_DEPENDANCE_MANQUANTE`, `DEPENDANCE_SANS_OBJET`.
 **Raisons de `sansObjet` :** `MODULE_DESINSTALLE_DEPUIS`, `MODULE_INSTALLE_PAR_UN_AUTRE_PLAN`.
-**BFF de la console :** `GET /admin/installations/a-suivre` (`org:read`, avec `organisationNom`) ; `POST /admin/orgs/{orgId}/installations/{planId}/classer` (`PLATFORM_ADMIN`) ; `classement.auteurNom` dans l'historique et le plan.
+**BFF de la console :** `GET /admin/installations/a-suivre` (`org:read`, avec `organisationNom`) ; `POST /admin/orgs/{orgId}/installations/{planId}/classer` (`PLATFORM_ADMIN`) ; `auteurNom` à la place de chaque identifiant de personne (D-1343-32).
 **Codes neufs des modules (503) :** `DEPENDANCE_INDISPONIBLE`, `BILAN_INDISPONIBLE` ; `REFERENTIEL_UNAVAILABLE_TRANSIENT` existait.
 **Réglage :** `INSTALLATION_BALAYAGE_MS` (5 000 par défaut). Aucune migration : champs facultatifs.
 
@@ -135,9 +139,9 @@ Les écrans (textes tranchés par Fable, 25/12) :
 |---|---|---|
 | catalogue #163, base `dev` | `62deeeb` | B |
 | catalogue #165, base `MNV-1343-reprise-installation` (#163) | `1554746` | B |
-| catalogue #166, base `MNV-1343-classer-et-sorties` (#165) | `dc5f655` | B |
-| BFF de la console #65, base `dev` | `fe4267a` | B |
-| maquettes : prospera-stories #1960, base `main` | `9707470` | |
+| catalogue #166, base `MNV-1343-classer-et-sorties` (#165) | `c3e13f9` | B |
+| BFF de la console #65, base `dev` | `0b344a0` | B |
+| maquettes : prospera-stories #1960, base `main` | `96efdb2` | |
 | balance #228, base `dev` | `2b45b5d` | B |
 | fiscal #119, base `dev` | `5e54af3` | B |
 | comptabilité #90, base `dev` | `b2dcd65` | B |
@@ -146,11 +150,10 @@ Les écrans (textes tranchés par Fable, 25/12) :
 
 **Ordre de fusion :** catalogue #160, puis catalogue #163, puis catalogue #165, puis catalogue #166, puis le BFF #65 et l'écran de la console ; bilan #241, puis bilan #253 ; balance #228, puis balance #229. Balance, fiscal et comptabilité quand elles sont prêtes, avant ou après le catalogue : sans elles, une panne d'un module s'arrête comme aujourd'hui.
 
-**Joué** avec l'outil léger, sans types ni e2e : les tests purs de la story et 150 mutations, toutes tuées (catalogue 98, BFF 25, bilan 15, comptabilité 5, fiscal 4, balance 3). **Pas encore joué** : types, eslint, suites complètes, e2e et builds (lots déposés) ; `test/installation.integration-spec.ts` du catalogue sur un vrai MongoDB (écrit, Docker arrêté pour maintenance).
+**Joué** avec l'outil léger, sans types ni e2e : les tests purs de la story et 172 mutations, toutes tuées (catalogue 109, BFF 36, bilan 15, comptabilité 5, fiscal 4, balance 3). **Pas encore joué** : types, eslint, suites complètes, e2e et builds (lots déposés) ; `test/installation.integration-spec.ts` du catalogue sur un vrai MongoDB (écrit, Docker arrêté pour maintenance).
 
 ## Reste, hors de cette fiche
 
 - L'installation d'ouverture d'un essai, une fois classée, ne se relance plus par l'ordre d'ouverture (409 `PLAN_CLASSE` gardé sur l'essai) : elle se refait par `POST /installations`.
 - Les écrans, par A, après accord sur les maquettes (#1960) : la console (« Installations », historique) ; le cabinet (« Bilan d'installation » de `prospera-app`, carte du module à l'accueil de l'espace cabinet).
-- Une ligne « à suivre » ne dit pas depuis quand l'installation est arrêtée : le catalogue ne le rend pas.
 - Une alerte à l'opérateur (e-mail ou notification) : le catalogue n'a aucun canal. D'ici là, l'écran ne dit pas « l'équipe est prévenue ».
