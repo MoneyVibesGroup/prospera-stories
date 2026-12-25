@@ -44,6 +44,7 @@ Aucun refus neuf, aucun droit neuf.
 | | origine inconnue | « Repère : au moins 1,20 fois. Son origine n'a pas pu être lue. » |
 | Le projet | apport | « de 25 % (propre à BOA Togo) à 40 % du coût (repère général…) » si les deux bornes n'ont pas la même origine ; sinon une seule fois |
 | Les chiffres | sous les indicateurs | les trois repères, puis : « Calculé avec les repères les plus exigeants de vos banques. Le document de chaque banque utilise ses propres repères. » (dès 2 banques) |
+| | hypothèse « Apport du client » | « Retenu : 20 % du coût. Repère : 25 à 30 %. », puis « En dessous du repère. » : les mêmes données et le même jugement qu'à l'étape « Le projet », jamais une phrase figée |
 | | taux du prêt à créer | « Taux proposé : 12 %, taux général de Prospera. À ajuster selon l'offre de la banque. » Un prêt enregistré : son taux, sans origine |
 | Bilan › Analyse | « Si le prêt est accordé » (FE-141) | le verdict et les repères servis y sont depuis le front #178 ; 1357 y ajoute l'origine, avec les phrases de « sous les indicateurs » |
 | Questionnaire | marge | « Marge proposée : 25 %, repère général de Prospera (version 1.0). » |
@@ -60,6 +61,7 @@ Aucun refus neuf, aucun droit neuf.
 - Types non lus : la décote, et « L'origine des décotes n'a pas pu être lue. » avec « Réessayer ».
 
 **Version d'une banque introuvable** (`seuilsRetenus: null`) : « Les repères de cette banque n'ont pas été retrouvés : retirez-la ou remplacez-la. » Les calculs restent refusés, comme aujourd'hui.
+« Continuer : les garanties » reste ouvert, parce que rien n'est calculé avec un repère absent. Vérifié dans bilan-service : les indicateurs, la liste des garanties, leurs types, la suggestion de gage et le document de la banque passent tous par `seuilsPour`, qui répond 422 `REFERENTIEL_INTROUVABLE` avant tout calcul. À l'écran : aucun indicateur, aucun taux proposé (« Le taux proposé n'a pas pu être lu : indiquez celui de la banque »), aucune garantie ni couverture, seulement la phrase et « Aller aux banques ». Un prêt déjà enregistré garde son échéancier : il ne dépend d'aucun repère.
 
 **À corriger à la source, dans le même écran** (`fe-154`, 2bc7e56) :
 - « Les chiffres » juge avec 1,20 et 33 % écrits dans l'écran (`verdictIndicateur`) et ignore le `verdict` servi. Dès une 1.1, l'écran et le document de la banque se contrediraient. Lire `verdict.mot` (« Fragile » remplace « Insuffisante »).
@@ -134,3 +136,11 @@ Ce que les maquettes ont dû décider (à relire par C sur les captures) :
 - **D-1357-M5** : plusieurs banques, version d'une seule introuvable : la phrase est précédée du nom de cette banque, avec « Aller aux banques ».
 - **D-1357-M6** : « L'apport actuel (20 %) est en dessous. » se dit dès que l'apport passe sous le repère retenu, pour toute société (la maquette ne le disait que pour une jeune société).
 - **D-1357-M7** : console, `publieePar` de la 1.0 = « Équipe Prospera ».
+
+## Au téléphone (demandé par C sur les captures, 25/12/2026)
+Aucune valeur ne se cache à droite. L'écran et la maquette suivent la même règle :
+- **Indicateurs de dette** : sous 1024 px, une fiche par indicateur, l'année devant chaque valeur (`financement-chiffres.tsx` a aujourd'hui `min-w-[36rem]` : 2027 et 2028 y sont cachés à 360). Le tableau du scénario prudent suit la même règle.
+- **Garanties** : sous 1280 px, une fiche par garantie, comme l'écran déjà écrit.
+- **Comparer les offres**, « Montant soutenable » et « Un différé de 6 mois » : sous 640 px, le libellé de la ligne au-dessus, les colonnes côte à côte.
+- Un long bouton passe à la ligne ; une étiquette (« Obligatoires ») passe sous son titre au lieu de le recouvrir.
+- **Console** : la source se lit en entier, sans « Lire la suite » ; une source qui finit déjà par un point n'en reçoit pas un second ; « Les valeurs de départ de Prospera restent à confirmer par une banque. »
