@@ -1,6 +1,6 @@
 # STORY-1392 : les faits « ouvert », « clôturé », « rouvert » ; la carte brune et la compagnie adverse
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-25 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-25 **avant le code** ; code rendu le 2026-12-25 : sinistres PR **#64** (`MNV-1392`, base `MNV-1369`) et plateforme PR **#88** (`MNV-1392`, base `MNV-1350`), non fusionnées.
 
 **Complexité :** moyenne. **Épic :** EPIC-216 — **Dépôts :** `prospera-sinistres-service`, `prospera-plateforme`.
 **Lot :** poste 2, lot 10 (demandes de STORY-1367). **Dépend de :** 991, 1000, 1350, 1367, 1369 (tête de pile `MNV-1369`).
@@ -51,3 +51,22 @@ Les états T1 et T2 (1367) ne peuvent ni compter la carte brune, ni nommer la co
 Vue du dossier : `adverse?: {compagnie?, carteBrune?, par?, roleExerce?, le?}`. Refus : `CARTE_BRUNE_PAYS_INCONNU`, `CARTE_BRUNE_HORS_AUTOMOBILE`, `AUCUNE_CORRECTION` (400), `DOSSIER_CLOS` (409).
 Faits : `sinistres.dossier.ouvert@1` (`ouvertLe`), `.cloture@1` (`clotureLe`), `.rouvert@1` (`rouvertLe`, `statutAvant`) ; tous avec `dossierId`, `reference`, `volet`, `branche?`, `numeroOfficiel?`, `survenuLe`, `versionEtat` (celle du `.changed` de la même transaction), `auteurId`, `roleExerce`.
 Aucune collection ni index neuf (champ `adverse` du dossier).
+
+---
+
+## Livraison (poste 2)
+
+**Base :** `origin/MNV-1369` (tête de la pile sinistres). Référence avant le code, sans MongoDB : 143 suites, 2 988 tests (22 sautés, specs MongoDB).
+
+**Prouvé (sans Docker) :** `tsc` 0, lint 0, `nest build` ; suite complète avec un mongod 7.0.14 local en jeu de répliques : 148 suites passées, 1 sautée ; 3 261 tests verts, 1 sauté ; e2e 19 suites, 103 tests ; 28 mutations sur 28 rouges (une garde redondante retirée) ; contrats et registre de classification de la plateforme : 162/162 ; mongod arrêté.
+
+**Écarts**
+
+- « Les faits portent `nom: null` » : aucun fait de `sinistres` ne porte de champ `nom`, et AD-16 l'interdit. Les faits neufs donnent `auteurId` et `roleExerce` ; les lectures nomment l'auteur connu du registre (`adverse.parNom`). La réponse d'une commande ne le nomme pas, comme les autres commandes.
+- Aucun référentiel des compagnies : la compagnie adverse est un texte (D-1392-5).
+- Les dossiers ouverts avant cette story n'émettent rien rétroactivement.
+- `sinistres.sortie.decidee@1` et d'autres faits du manifeste restent non émis (hors story).
+- Un test du registre (1366, déclarations simultanées sur MongoDB) a rougi une fois sous charge (`ETAT_PERIME`), vert rejoué seul (50/50) : à surveiller.
+- Le `npm test` complet de `prospera-plateforme` rougit ici sur `kit-cible` (modules du worktree non résolus) et ses mutations réécrivent des `src/index.ts`, restaurés.
+
+**Reste au poste 1 :** fusionner plateforme #84 puis #88, rebaser la pile sinistres jusqu'à #63 puis #64 ; recopier les schémas à l'étiquette fusionnée (`contrat/ORIGINE-DES-SCHEMAS.json`) ; enregistrer les sujets `sinistres.dossier.ouvert|cloture|rouvert-value` ; `docker compose up`, suites Kafka et de câblage, e2e sur la pile.
