@@ -1,0 +1,68 @@
+# STORY-1344 : raccorder les services d'une instance installée chez un client
+
+Status: in-progress. Contrat approuvé sous conditions par B le 2026-12-25. L1 est écrite (prospera-plateforme PR #82, en brouillon) ; L2, L3 et L5 ne sont pas commencées.
+
+**Complexité :** forte (quatorze services, leurs secrets, leurs bases, leurs réseaux, dans deux espaces)
+
+**Épic :** EPIC-148 (l'instance sur site). **Dépôts :** `prospera-plateforme` (L1), `agent-instance` (L2, L3), aucun service modifié.
+**Lot :** lot 10 de B, écrite par A en relais. **Dépend de :** 1190 (gabarit), 1193 (publication), 1196 et 1197 (sauvegarde, restauration), 1269 (modèle local), 1274, 1351.
+**Ancrage :** FR-25, FR-40, NFR-2, NFR-7 ; AD-10, AD-16, AD-34, AD-36, amendées le 2026-12-25.
+**Suites :** 1373 (clés de données dans la sauvegarde), 1374 (routes de Traefik), 1375 (images chargées), 1376 (`migrer`), 1377 (`module.installer`). 1373, 1374 et 1375 précèdent toute donnée réelle.
+
+---
+
+## Pourquoi
+
+L'agent sait lancer les images d'une version, mais pas leur dire où sont la base, le bus et les fichiers, ni leur donner leurs secrets. Aucun service métier ne démarre chez un client. Pire : aucun service ne lit la variable d'espace que l'agent pose aujourd'hui, donc l'essai se croirait dans le réel et ses envois partiraient vraiment.
+
+## Ce qui doit être vrai à la fin
+
+| # | Critère d'acceptation | Livraison | Preuve attendue |
+|:--:|---|:--:|---|
+| AC-1 | Un service déclare ce qu'il lui faut dans **un** fichier au schéma fermé, relu dans son code ; jamais une valeur secrète | L1 | essais, un raccordement fautif par faute |
+| AC-2 | Chaque service reçoit son espace, `ESSAI` ou `REEL` ; un raccordement qui ne dit pas où l'écrire est refusé à la publication **et** par l'agent (`VERIFIER`) ; l'essai prouve la valeur prise | L1, L3, L5 | garde, essais, vraie image |
+| AC-3 | Une version dont une image refuse sa déclaration n'est pas signée ; aucune option ne passe la garde | L1 | images d'essai fautives, puis vraies images en L5 |
+| AC-4 | Une variable qui retomberait sur une valeur connue (`minioadmin`) est exigée | L1 | garde (`REPLI_DANGEREUX`) |
+| AC-5 | Aucun secret en argument, dans le Compose, dans `docker inspect` ou dans un journal | L1, L2, L5 | juge, valeur témoin cherchée partout |
+| AC-6 | Un service ne voit que ses secrets : un volume par service, des fichiers en `0400` à l'utilisateur de son image, relus sous cet utilisateur | L1, L2, L5 | juge, essai, vraie image |
+| AC-7 | Les secrets naissent dans l'instance, dans un conteneur sans réseau ; un secret présent est gardé ; l'essai et le réel n'en partagent aucun, clés de données comprises | L2 | essais, rejeu |
+| AC-8 | Une clé de données absente alors que la base a des données, ou que la base ne se lit pas : refus `CLE_DE_DONNEES_ABSENTE`, jamais une clé neuve | L2, L3 | essais, L5 |
+| AC-9 | Un projet Compose par espace : le socle, les services des modules de la licence, ceux qu'ils exigent ; un module hors licence n'est pas lancé | L3 | essais, faux Docker |
+| AC-10 | Poser la première composition sur une instance où le socle tourne déjà ne supprime ni mongo, ni kafka, ni auth | L3, L5 | essai depuis le projet d'aujourd'hui, socle levé |
+| AC-11 | Un service de l'essai ne joint ni le Kafka, ni le Redis, ni le Mongo, ni le MinIO du réel | L1, L5 | réseaux résolus, puis essai de connexion |
+| AC-12 | Un compte Mongo et un compte MinIO par service, limités à ses bases et à ses buckets ; le journal d'audit ne se modifie pas | L3, L5 | essai sur vraie base |
+| AC-13 | Une coupure à n'importe quel geste se rejoue ; un retour arrière rend l'ancienne composition sans toucher aux secrets ni aux bases | L3, L5 | coupures, mise à jour puis retour |
+| AC-14 | La commande de l'image vient de l'image, écrite au raccordement ; aucune commande supposée | L1, L3 | garde, essai |
+
+## Livraisons
+
+| | Contenu | État |
+|---|---|---|
+| **L1** plateforme | quatorze raccordements, schéma, garde de publication, gabarit corrigé, juge étendu | PR #82, en relecture chez B |
+| **L2** agent | le poseur de secrets, les volumes par service, le lanceur, le masque des journaux | après la relecture de L1 |
+| **L3** agent | la composition unique, le choix par la licence, comptes, buckets, réseaux, sondes | **fusionnée avec L2**, jamais l'une sans l'autre |
+| **L5** preuve | vraies images sur vrai Docker, en plusieurs passes, après celles de l'expert-comptable en ligne | — |
+
+L4 du contrat est devenue STORY-1373.
+
+## Décisions retenues par défaut (contestables)
+
+- **D-1344-1** : la source des raccordements est `prospera-plateforme`, pas chaque dépôt de service (B, Q1). La garde de publication est obligatoire en contrepartie.
+- **D-1344-2** : auth et catalogue quittent le gabarit ; ils sont des services du manifeste comme les autres. Le gabarit ne garde que Kafka, Karapace, Mongo, Redis et MinIO.
+- **D-1344-3** : tous les comptes Mongo des services sont dans la base `admin` (`authSource=admin`). Fiscal, paiement et notification l'imposent par leur validation, avec le nom de leur compte.
+- **D-1344-4** : quand un service facultatif n'est pas lancé, la variable qui le nomme est omise, ou porte la valeur que le lecteur attend pour « aucun » (`-` chez bilan).
+- **D-1344-5** : la garde joue la **validation** et la **configuration** de l'image, pas son démarrage. Un refus qui vient à la construction d'un module se voit en L5.
+- **D-1344-6** : la publication refuse aussi une version où un service en exige un autre, absent (`DEPENDANCE_ABSENTE`), et un correctif dont le raccordement change (`RACCORDEMENT_DIFFERENT`).
+- **D-1344-7** (pour L3) : les scripts de comptes de fiscal, paiement et notification **créent un compte de maintenance**. L'instance n'en garde aucun : il est créé avec un mot de passe jeté, puis supprimé dans le même conteneur.
+- **D-1344-8** : un agent d'avant `contrats-agent-v1.16` refuse un manifeste qui porte un raccordement. Les agents se mettent à jour d'abord ; aucun client n'est installé.
+
+## Limites dites en 1.0
+
+- Les secrets passent dans l'environnement du processus : l'administrateur du serveur peut les lire (README du gabarit).
+- Kafka et Redis n'ont pas de mot de passe ; la séparation tient aux réseaux, un par espace (écart à AD-34).
+- Mémoires et chemins des adresses publiques provisoires : les premières se mesurent en L5, les seconds se fixent en STORY-1374.
+- Écrans, BFF, kyc, assurance et distribution n'ont pas de raccordement : une version qui les porterait est refusée.
+
+## Questions au PO, arbitrées par délégation le 2026-12-25
+
+Perte de la clé de secours (le dire, le faire signer, vérifier une fois que le client la détient) et renouvellement d'un secret (à la demande, par l'informaticien du client). Elles se réalisent en STORY-1373. Le texte signé attend le juriste.
