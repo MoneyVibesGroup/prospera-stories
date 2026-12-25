@@ -120,7 +120,7 @@ gage (le matériel financé) n'est **jamais ajoutée d'office**.
 État hérité : 1104 et 1105 livrées (bilan `dev` `5969124`, manifeste 0.4.0). Le manifeste passe donc en **0.5.0** (et non
 0.3.0 comme l'écrivait D-1106-9), avec **trois** lectures neuves.
 
-- **D-1106-10 — Le rangement.** Sur le dossier, `garantiesSaisies[]` (20 au plus) et un compteur `revisionGaranties` (une
+- **D-1106-10 — Le rangement** (amendée le 24/12, voir plus bas)**.** Sur le dossier, `garantiesSaisies[]` (20 au plus) et un compteur `revisionGaranties` (une
   saisie ne s'applique que sur le compteur lu : deux saisies simultanées, la seconde est refusée `409 CONFLIT_CONCURRENT`).
   Les garanties font partie du **contenu de la version** : archivées avec elle, gardées par la correction n+1, figées avec
   le dossier hors `BROUILLON`. Une garantie rangée : `id`, `type`, `garant`, `description`, `valeurDeclaree` (`null` pour un
@@ -235,6 +235,19 @@ gage (le matériel financé) n'est **jamais ajoutée d'office**.
 - **Ouvert** : recopie de `financement` 0.5.0 au catalogue → **B** (SHA de bilan envoyé à la fusion) ; à **A** (FE-152, FE-154) :
   la forme de D-1106-18 et un texte d'écran pour `MOUVEMENTS_NON_AUTORISES` ; le référentiel AP-50 remplacera la table de repli
   des décotes ; STORY-1213 de D rangera les pièces des garanties avec les autres documents du financement.
+
+## Amendement du 2026-12-24 — la révision que la personne a lue (bilan #252, demande de FE-154)
+
+D-1106-10 ne protégeait que deux écritures qui se croisent : le service relisait lui-même le compteur juste avant d'écrire. De deux personnes devant la même
+liste, la seconde effaçait donc le travail de la première sans le savoir.
+
+- **La liste rend `revision`** (`revisionGaranties`, 0 pour un dossier d'avant) sur `GET`, `POST` et `PUT` : D-1106-18 gagne ce champ.
+- **Les trois écritures l'exigent** : dans le corps pour `POST` et `PUT`, en `?revision=` pour `DELETE`. Absente, vide, répétée ou non numérique : `400`.
+- **Une autre révision : `409 CONFLIT_CONCURRENT`**, rien d'écrit. Jugée après `DOSSIER_FINANCEMENT_NON_MODIFIABLE`, avant `GARANTIE_INTROUVABLE`,
+  `GARANTIES_TROP_NOMBREUSES` et la saisie. L'écriture est filtrée par la révision reçue : comparer et écrire se font en une seule opération.
+- `DELETE` rend toujours `204` : la liste passe à la révision envoyée, plus 1.
+- Déposer une pièce ne change pas la révision.
+- **⚠ Contrats** : changement cassant, à annoncer avant la fusion. Seul appelant : le front de FE-154 (#166), livré juste après.
 
 ## Hors périmètre
 
