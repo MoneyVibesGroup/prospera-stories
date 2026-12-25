@@ -1,6 +1,6 @@
 # STORY-1362 : les droits à la place des rôles codés en dur, partie (a)
 
-Status: in-progress (poste 2). Fiche et contrat écrits le 2026-12-25, avant le premier commit de code.
+Status: code (poste 2, 2026-12-25). Fiche et contrat écrits avant le premier commit de code ; PR non fusionnées.
 
 **Complexité :** très forte (changer qui décide sans changer une seule décision, sur trois dépôts)
 
@@ -54,7 +54,7 @@ Les rôles sont de la **configuration** : la compagnie les compose dans `auth-se
 - **D-1362-3** : les colonnes « rôle » des tables versionnées restent des données de **niveau** ; une correspondance les traduit en droits.
 - **D-1362-4** : le niveau de signature d'une décision est celui que les droits du rôle exercé portent ; il est gardé à côté du rôle exercé quand ils diffèrent (contrôle des limites).
 - **D-1362-5** : le premier dirigeant d'une organisation d'assurance (`TENANT_ADMIN`) reçoit `ASS_ADMIN` ; un `TENANT_USER` sans rôle métier n'a **aucun** droit.
-- **D-1362-6** : le vertical `assurance-cima` devient actif (inscription toujours fermée), sans quoi ses rôles par défaut ne sont pas servis.
+- **D-1362-6** (corrigée pendant le code) : le vertical `assurance-cima` n'est **pas** activé : aucun service ne filtre les rôles par défaut sur l'état du vertical, ils sont servis tels quels.
 - **D-1362-7** : le catalogue ajoute les droits hors jeton à `droitsEffectifs` en les lisant de `/moi/droits` ; indisponible : les droits du jeton seuls.
 
 - **D-1362-8** : un rôle exercé inconnu n'est plus une erreur de forme (400) mais un refus de droit (403) : la liste des rôles est celle de la compagnie.
@@ -66,8 +66,42 @@ Les rôles sont de la **configuration** : la compagnie les compose dans `auth-se
 
 ## Demandes aux autres groupes
 
-- **→ B** : relire les PR `auth-service` et `platform-catalog-service`.
+- **→ B** : relire les PR `auth-service` #92 et `platform-catalog-service` #164 ; recopier le manifeste `sinistres` au
+  catalogue (version inchangée, `1.0.0`).
 
 ## Hors story
 
 Le module `expertises` (1363) ; l'écran des rôles (`prospera-app`) ; le paiement ; la table des transitions.
+
+## Livraison (poste 2)
+
+**Statut : `code`** (2026-12-25). Trois PR non fusionnées : `prospera-sinistres-service` #52 (`MNV-1362`, tête `31bf675`,
+base `MNV-1348`), `prospera-auth-service` #92 (tête `dff489e`, base `dev`), `prospera-platform-catalog-service` #164
+(tête `406a88c`, base `dev`).
+
+**Ce qui est livré**
+
+- `sinistres` : intercepteur qui lit `GET /moi/droits` (60 s, relu si `dv` monte, échec fermé), 95 droits
+  `sinistres:*`, tout le module (fraude comprise) jugé par droit, tables versionnées inchangées et traduites en droits,
+  portée par droits `sinistres:portee:*`, variable `AUTH_SERVICE_URL`. `machine/table.ts` inchangé.
+- `auth-service` : 95 droits `sinistres:*` et 15 `expertises:*` hors jeton, 14 rôles par défaut `ASS_*` (seul
+  `TENANT_ADMIN` a un défaut, `ASS_ADMIN`), `MAX_DROITS_PAR_ECRITURE` à 384, `openapi.json` régénéré.
+- `platform-catalog-service` : `droitsEffectifs` ajoute les droits hors jeton, filtrés par les modules ouverts.
+  Contrat publié inchangé. Aucune copie à recopier dans `kyc-service` ni `admin-panel`.
+
+**Un seul changement d'attente** : un rôle exercé inconnu donne 403 et non plus 400 (D-1362-8,
+`test/dossiers.e2e-spec.ts`).
+
+**Preuves** (sans Docker, `mongod` 7.0.14 local en jeu de répliques, arrêté ensuite ; doublure Kafka hors dépôt) :
+
+- sinistres, après le dernier commit : suite complète 2 682 passés, 0 échec, 1 sauté sur 2 683 (122 suites sur 122 exécutées, `--maxWorkers=2` ; à pleine charge, seuls des délais dépassés) ; e2e 64/64 ; équivalence avec les listes de rôles d'origine, test de
+  présence et sa contre-preuve, rôle inventé qui agit ;
+- auth : 116 suites, 1 817 tests verts ; aucun écart entre les attributions d'`auth-service` et celles de `sinistres` ;
+- catalogue : 1 956 tests verts en suite complète, les 3 suites à binaire Kafka vertes avec la doublure ;
+- mutations sur les règles neuves : toutes rouges (les survivantes de la première passe ont reçu leur test).
+
+**Reste pour STORY-1363** : le module `expertises` juge encore par codes de rôle.
+
+**Reste au poste 1** : `docker compose up` (câblage `DroitsModule`, `AUTH_SERVICE_URL`), `NAISSANCE_AUTH_URL` renseignée
+au catalogue (sans elle, aucun menu hors jeton), lecture réelle de `/moi/droits`, rôles par défaut semés sur une base
+existante, menus vérifiés dans la coque.
