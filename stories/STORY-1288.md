@@ -74,12 +74,10 @@ mesure de bascule de Q-D-59 (Tesseract ou PaddleOCR) sur des corrections réelle
   `personneMoraleAveree` (forme connue et différente de `EI`) ; absente ⇒ personne physique présumée.
 - L'envoi se fait **côté serveur, après la validation métier**, jamais sur un clic du front. **Un échec de
   l'enregistrement ne fait jamais tomber la validation du comptable** (demande 2 de A).
-- **Voie par défaut : l'événement.** `document.lecture.validee@1`, schéma publié par `document-service`
+- **Seule voie : l'événement** (D-1288-26). `document.lecture.validee@1`, schéma publié par `document-service`
   (`contrat/consommes`), écrit par l'outbox du service qui valide dans la même transaction que sa validation, rejoué
   jusqu'au succès. Clé Kafka : `lectureId`.
-- **Voie HTTP, pour un service sans outbox et pour les tests** : `PUT /api/v1/lectures/{lectureId}/validation`, jeton
-  de service seulement (aucune route du front). Même traitement que l'événement. **200** sur un rejeu identique ;
-  **409** `LECTURE_DEJA_VALIDEE` sur un rejeu différent pour le même `lectureId`.
+- **Pas de voie HTTP** (D-1288-26) : la route `PUT /api/v1/lectures/{lectureId}/validation`, prévue d'abord, est retirée.
 - `document-service` **calcule lui-même**, champ par champ, après la normalisation propre au champ :
   - `ACCEPTEE` : valeur retenue = valeur lue ;
   - `MODIFIEE` : valeur retenue ≠ valeur lue ;
@@ -165,12 +163,12 @@ boucle locale relie les deux par le `pieceId` (la ligne du brouillard issue d'un
   (aucun parseur ne lit un champ absent de la liste).
 - **AC-2 — Statuts calculés par le serveur** : `ACCEPTEE`, `MODIFIEE`, `AJOUTEE`, `NON_RETENU` et l'écart sont calculés
   par `document-service` depuis la lecture figée ; un envoi qui porte une valeur lue, un statut ou un écart est refusé
-  (400, schéma fermé).
-- **AC-3 — Idempotence** : sur `lectureId`, par appel comme par événement. Même contenu (empreinte du corps canonique,
-  champs triés) : aucune nouvelle écriture, 200 ou événement acquitté. Contenu différent : 409
-  `LECTURE_DEJA_VALIDEE`, ou événement rangé au journal des rejets, sans rien écraser.
-- **AC-4 — Refus** : un `lectureId` inconnu ou d'un autre cabinet donne la **même** réponse (404 `LECTURE_INCONNUE`,
-  aucune fuite) ; un `champ` hors de la liste du type : 400 `CHAMP_INCONNU`, rien n'est écrit. Un refus d'événement
+  (`ENVOI_INVALIDE`, schéma fermé).
+- **AC-3 — Idempotence** : sur `lectureId`. Même contenu (empreinte du corps canonique, champs triés) : aucune nouvelle
+  écriture, événement acquitté. Contenu différent : rangé au journal des rejets (`LECTURE_DEJA_VALIDEE`), sans rien
+  écraser.
+- **AC-4 — Refus** : un `lectureId` inconnu ou d'un autre cabinet donne le **même** rejet (`LECTURE_INCONNUE`, aucune
+  fuite) ; un `champ` hors de la liste du type : `CHAMP_INCONNU`, rien n'est écrit. Un refus d'événement
   est définitif (journal des rejets, métrique), jamais rejoué ; une panne passagère (base) est rejouée. Test de lecture
   croisée entre deux organisations.
 - **AC-5 — Jamais bloquant** : le service qui valide n'attend pas `document-service` ; démontré par un test où
@@ -202,8 +200,7 @@ boucle locale relie les deux par le `pieceId` (la ligne du brouillard issue d'un
 
 - **D-1288-1 — `lectureId` neuf par résultat** plutôt que l'identifiant d'extraction existant : une extraction profil
   de A réunit deux pièces, et une relecture doit se distinguer de la première.
-- **D-1288-2 — L'événement d'abord** (demande 2 de A) ; la route HTTP existe pour un service sans outbox et pour les
-  tests, avec le même traitement.
+- **D-1288-2 — L'événement d'abord** (demande 2 de A). La route HTTP prévue à côté est retirée (D-1288-26).
 - **D-1288-3 — `NON_RETENU`** pour un champ lu que le comptable n'a pas repris : gardé, hors taux de modification.
 - **D-1288-4 — La comparaison passe par le normaliseur du champ** (le même que l'extracteur) ; la valeur retenue
   brute est gardée à côté de sa forme normalisée.
@@ -265,25 +262,38 @@ boucle locale relie les deux par le `pieceId` (la ligne du brouillard issue d'un
 - **D-1288-24 — Pas de métrique des rejets** (écart avec AC-4) : le service n'expose aucune métrique. Le journal
   `lectures_rejets` et une ligne d'avertissement sans valeur en tiennent lieu.
 - **D-1288-25 — La zone reste en pixels** : la taille de la page n'est pas figée. 1275 omet la zone, ou demande la taille.
-- **Identités de service** : `corrections` s'ouvre à `IA` seule, la validation à `BALANCE`, `DOSSIER` et `COMPTABILITE`.
+- **D-1288-26 — Une validation n'entre que par `document.lecture.validee`** (B et D, 25/12). Balance, dossier et comptabilité
+  ont une outbox : la route `PUT …/validation` et les identités `BALANCE`, `DOSSIER` et `COMPTABILITE` sont retirées, dans un
+  commit à part (`53993df`), facile à annuler. Les codes `ENVOI_INVALIDE`, `LECTURE_INCONNUE`, `LECTURE_DEJA_VALIDEE` et
+  `CHAMP_INCONNU` ne sont plus que ceux du journal `lectures_rejets`.
+- **D-1288-27 — Le jeton de service, tel qu'auth l'émet** (B, 25/12) : RS256, `sub` exactement `service:` suivi de l'identité en
+  minuscules (`service:ia`), `identite`, `organisationId`, ni rôle ni permission. Toute autre combinaison : 401
+  `JETON_DE_SERVICE_INVALIDE`. La route `corrections` s'ouvre à `IA` seule.
+- **D-1288-28 — Limite connue : la lecture d'une pièce comptable ne se relance pas.** Redéposer la même pièce rend la lecture
+  existante ; seul un dépôt dans un autre lot en crée une neuve. Si une pièce perd sa lecture avec son double (point 5), ses
+  champs restent affichés, mais sa correction n'est plus enregistrée. La relance est renvoyée à **STORY-1371** (effacement).
+  D'ici là, aucun écran ne propose de relancer la lecture.
 
-### À trancher (la recommandation est appliquée en attendant)
+### Points tranchés le 25/12
 
-1. Créer chez auth une identité `IA` neuve, plutôt que d'ouvrir les valeurs à `MOTEUR`. **Sans elle, ia reçoit 403.** (B)
-2. Ne créer `BALANCE`, `DOSSIER` et `COMPTABILITE` chez auth que pour un service sans outbox. (B)
-3. **Étendre l'effacement aux copies d'origine.** Après une purge ou un effacement par tiers, les mêmes valeurs restent dans
+1. **Oui** : auth crée une identité `IA` neuve (B). Tant qu'elle n'est pas livrée, ia n'obtient pas de jeton.
+2. **Non** : ni `BALANCE`, ni `DOSSIER`, ni `COMPTABILITE` (D-1288-26).
+3. **STORY-1371**, exigée avant le premier client réel ; elle ne bloque pas la fusion de 1288 (Fable). Après une purge ou un effacement par tiers, les mêmes valeurs restent dans
    `piece_extractions`, `profil_extractions`, `document_extractions`, dans l'outbox et dans le fichier de la pièce. Cette story
-   n'efface que les lectures. Recommandé : une story de suite, avant la mise en service.
-4. **Une lecture KYC n'est effacée par aucune destruction** : la GED ne détruit pas ces pièces. Recommandé : la même story.
+   n'efface que les lectures : d'ici STORY-1371, aucun écran ne dit « effacé » sans cette réserve.
+4. **Une lecture KYC n'est effacée par aucune destruction** : la GED ne détruit pas ces pièces. STORY-1371 la traite en premier.
 5. Deux pièces aux octets identiques dans un même dossier partagent leur empreinte : détruire l'une efface les lectures des
-   deux. Recommandé : l'accepter, la donnée part plutôt que de rester.
+   deux. **Accepté** par Fable, à condition que la pièce restante puisse se relire sur demande et que l'écran le dise. Cette
+   condition n'est pas remplie aujourd'hui (D-1288-28) : STORY-1371.
 
 ### Preuves au 25/12
 
 - Joué avec l'outil léger (ni types, ni base) : tests unitaires du module, des gardes, des extractions et de la destruction, e2e
-  à jetons RS256, 48 cassures volontaires toutes attrapées.
+  à jetons RS256, 52 cassures volontaires toutes attrapées.
 - En file : `tsc`, eslint, suite complète, e2e, build. **À jouer à la passe Docker** : `test/mongo/corrections.mongo.spec.ts`
-  (les deux garanties de D-1288-12) et le parcours Kafka.
+  (les deux garanties de D-1288-12) et `test/mongo/corrections-kafka.mongo.spec.ts` (livraison répétée, rejet qui ne bloque
+  pas, panne puis relecture, rejeu après destruction). Une seule commande, `npx jest --ci --runInBand --config
+  test/jest-mongo.json`, avec `MONGODB_URI_TEST` et `PILE_KAFKA`.
 - Reste chez les autres : l'envoi de `document.lecture.validee` par balance, dossier (1289) et comptabilité.
 
 ## Questions au PO — tranchées par Fable (PO délégué), 17/12
