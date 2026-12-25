@@ -81,9 +81,34 @@
 | 69 | STORY-1348 les neuf signaux de fraude et leurs poids paramétrables, le score plafonné à 100 sur quatre niveaux, expliqué, daté et historisé, recalculé sur événement et chaque nuit, « non calculé » quand la source manque ; aucun effet sur le dossier (lot 9, EPIC-212) | C | `prospera-sinistres-service` (empilée sur 1347) | en cours (25/12) | — |
 | 70 | STORY-1349 la revue humaine obligatoire et motivée (NON_REVU, EN_REVUE, ECARTE ou CONFIRME), l'avis écrit de AUD, la séparation des fonctions, la confirmation par la direction, la file priorisée par exposition, score et ancienneté (lot 9, EPIC-212) | C | `prospera-sinistres-service` (empilée sur 1348) | prévue (24/12) | — |
 | 71 | STORY-1350 le dossier BLOQUE : le score écrit les signaux bloquants que la machine lit déjà, les constats de la revue ouvrent les transitions 37 et 38, l'escalade du corporel sous 3 jours ouvrés, aucun message à l'assuré ne dit « fraude » ; la suspension côté paiement est une demande au groupe C ; aucune ligne de la table des transitions modifiée (lot 9, EPIC-212) | C | `prospera-sinistres-service` (empilée sur 1349) | prévue (24/12) | — |
+| 72 | STORY-1362 les droits à la place des rôles codés en dur, partie (a) : droits hors jeton `sinistres:*` et `expertises:*` et profils par défaut du vertical assurance dans `auth-service`, `peut()` lu de `GET /moi/droits` et module `sinistres` (lot 10) | C | `prospera-auth-service et prospera-sinistres-service` | réservée (25/12) ; sinistres : `MNV-1362` sur `MNV-1348` ; auth : `MNV-1362` sur `origin/dev` | — |
+| 73 | STORY-1363 les droits, partie (b) : le module `expertises` et le reste du service passent par `peut()`, plus aucun code de rôle sur un chemin d’autorisation (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1363` sur `MNV-1362` | — |
+| 74 | STORY-1364 les délais CIMA 004/2021 en nouvelle version datée (6 mois, 1 mois après pièces complètes, 2 mois, 15 jours, 15 jours, procès-verbal 2 mois), l’ancienne version gardée, date d’effet paramétrable à confirmer par un juriste (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1364` sur `MNV-1363` | — |
+| 75 | STORY-1365 les victimes non conductrices indemnisées même fautives, et les exceptions de garantie non opposables à la victime : qualité de la victime, refus et exclusion bloqués, réserve « recours contre l’assuré » (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1365` sur `MNV-1350` | — |
+| 76 | STORY-1366 le registre des sinistres : numéro continu sans trou, par exercice de survenance, évaluations jamais écrasées, liste mensuelle et annuelle exportable ; payé et recours « non disponibles » (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1366` sur `MNV-1365` | — |
+| 77 | STORY-1367 les états trimestriels T1 et T2 (ouverts, clos, prestations payées, recours entre compagnies et carte brune) ; ce qui lit le payé « non disponible » (lot 10) | C | `prospera-assurance-service` | réservée (25/12) ; `MNV-1367` sur `MNV-1340` | — |
+| 78 | STORY-1368 le procès-verbal : réception qui arrête le suivi, relance en un geste à l’unité de police ou de gendarmerie, procès-verbal rectificatif sans écraser, dossier qui avance sans lui (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1368` sur `MNV-1366` | — |
+| 79 | STORY-1369 la notification numérique admise avec preuve de réception : mention de dénonciation de l’offre en nouvelle version, dénonciation reçue par voie numérique, moyens en paramètre (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1369` sur `MNV-1368` | — |
+| 80 | PRA-100 écran : socle `sinistres` : descripteur, droits, « Ma journée », emplacements | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
+| 81 | PRA-101 écran : la recherche unique | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
+| 82 | PRA-102 écran : la fiche « répondre pendant l’appel » | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
+| 83 | PRA-103 écran : ma file et le dossier : gestes ouverts et fermés avec motif | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
+| 84 | PRA-104 écran : déclarer et recevoir les pièces (premier écran `ged`) | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
+| 85 | PRA-105 écran : les réclamations | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
+| 86 | PRA-106 écran : la décision et l’offre | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
+| 87 | PRA-107 écran : le cockpit | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
+| 88 | PRA-108 écran : le contrôle et le dossier CRCA | C (écran) | `prospera-app` | réservée (25/12) ; base `origin/dev` | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
+
+**25/12 : lot 10 réservé (décisions du PO du 25/12, note « architecture des modules sinistres »).**
+- **⚠ Changement d'ordre.** Les droits et les délais passent **juste après 1348, avant 1349 et 1350** : pile sinistres
+  1348 → 1362 → 1363 → 1364 → 1349 → 1350 → 1365 → 1366 → 1368 → 1369. 1349 repart de `MNV-1364`. STORY-1367 est dans
+  `prospera-assurance-service`, sur `MNV-1340`.
+- **Écrans PRA-100 → 108** dans `prospera-app`, dans cet ordre. Le §1.11 point 1 dit « pas d'écran » pour le poste 2 :
+  **la consigne du PO du 25/12 l'emporte**. La démo `prospera-assurance` est en lecture seule et sert de maquette aux
+  écrans repris ; « Ma journée », les emplacements et les écrans neufs attendent une maquette validée (DP-9).
 
 **24/12 : lot 9 réservé** : STORY-1345 → 1350 (EPIC-216 et fraude d'EPIC-212, `prospera-sinistres-service`), une
 sous-session à la fois, PR empilées sur `MNV-1326`. Hors lot : le recours (il naît d'un paiement), la vue finance

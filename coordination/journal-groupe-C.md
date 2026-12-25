@@ -4,6 +4,13 @@
 
 ## État
 
+- 🖥 **Poste 2, lot 10 (25/12) — STORY-1362 → 1369 et PRA-100 → 108 réservées** (décisions du PO du 25/12). Backend : les
+  droits à la place des rôles codés en dur (1362, 1363), les délais CIMA 004/2021 (1364), les victimes (1365), le
+  registre des sinistres (1366), les états T1/T2 (1367, `assurance`), les procès-verbaux (1368), la notification
+  numérique (1369). **⚠ Changement d'ordre : la pile sinistres est 1348 → 1362 → 1363 → 1364 → 1349 → 1350 → 1365 →
+  1366 → 1368 → 1369** ; 1367 repart de `MNV-1340`. Écrans (`prospera-app`) : PRA-100 → 108. PRD amendé :
+  `prds/prd-assurance-2026-11-13/amendement-2026-12-25-recherche-cima.md`. Sans Docker, sans paiement. Suivi :
+  `coordination/journal-poste-2.md`.
 - 🖥 **Poste 2, lot 9 (24/12) — STORY-1345 → 1350 réservées** (EPIC-216 : cockpit et indicateurs, plan de contrôle,
   dossier CRCA ; volet fraude d'EPIC-212 : signaux et score, revue humaine, dossier `BLOQUE`), sans Docker, sans
   paiement, sans recours. `prospera-sinistres-service`, dossiers neufs du module `sinistres` (`pilotage/`, `controle/`,
@@ -573,6 +580,16 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ B (25/12, STORY-1362, `platform-catalog-service`) : l'état publié calcule `droitsEffectifs` depuis
+  `GET /moi/droits`**, et non depuis le seul `perms` du jeton (ADR « droits hors du jeton »). Sans cela, **aucun menu
+  sinistres n'apparaît** dans la coque (bloque les écrans PRA-100 → 108 sur la vraie pile). **B relit aussi la PR
+  `auth-service` de 1362** (catalogue des droits hors jeton, profils du vertical assurance, vertical actif). — ouverte
+- **→ C (25/12, STORY-1366, 1367) : les montants payés, les honoraires et les recours** manquent au registre des
+  sinistres et aux états T1/T2 ; ils s'affichent « non disponibles » jusqu'à la chaîne de paiement (1296 → 1299) et au
+  recours. — ouverte
+- **→ C (25/12, PRA-100) : `sinistres` dans la pile locale** (`docker-compose`) et, au proxy de la coque, les routes
+  `sinistres`, `ged`, `assurance` ; et une route `GET /sinistres/mon-poste` (mes files, mes compteurs, ma prochaine
+  urgence) à la place de `roleExerce`. — ouverte
 - **→ B (25/12, STORY-1347) : `ged` publie, par pièce, sa version, son empreinte SHA-256 et sa cote papier, puis le numéro d'archivage et les sorties d'archive** (FR-211, FR-171) ; le dossier CRCA les dit « non disponibles ». Les règlements, quittances et chèques attendent les faits de `paiement` demandés en 1346.
 - **→ C (25/12, STORY-1347) : `assurance` permet de lire l'historique des mouvements de provision d'un dossier** (FR-211) ; `sinistres` n'en garde que le dernier.
 
