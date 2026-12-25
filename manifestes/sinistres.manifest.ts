@@ -245,6 +245,7 @@ export const MANIFESTE_SINISTRES = {
     'sinistres.dossier.rouvert@1',
     'sinistres.sortie.decidee@1', // rejet, sans suite, litige
     'sinistres.fraude.signalee@1', // jamais vers l'assuré ni le courtier
+    'sinistres.fraude.confirmee@1', // une fois par dossier, pour la provision tenue par `assurance` ; canal interne
     'sinistres.recours.changed@1',
     'sinistres.recours.encaisse@1',
     'sinistres.acces-sante.accorde@1', // dossier, bénéficiaire, motif, échéance, sans contenu (AD-26)
