@@ -91,7 +91,7 @@
 | 79 | STORY-1369 la notification numérique admise avec preuve de réception : mention de dénonciation de l’offre en nouvelle version, dénonciation reçue par voie numérique, moyens en paramètre (lot 10) | C | `prospera-sinistres-service` | réservée (25/12) ; `MNV-1369` sur `MNV-1368` | — |
 | 80 | PRA-100 écran : socle `sinistres` : descripteur, droits, « Ma journée », emplacements | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (avec sinistres #52, #53, auth #92, #93, catalogue #164) ; base `dev` | app #10 |
 | 81 | PRA-101 écran : la recherche unique | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #10) ; base `pra-100` | app #11 |
-| 82 | PRA-102 écran : la fiche « répondre pendant l’appel » | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 2 de la maquette modulaire (à valider) ; base `origin/dev` | — |
+| 82 | PRA-102 écran : la fiche « répondre pendant l’appel » | C (écran) | `prospera-app` | **en cours** (25/12) ; bloc 2 validé (#1943) ; `pra-102` sur `pra-101` ; fiche avant le code | — |
 | 83 | PRA-103 écran : ma file et le dossier : gestes ouverts et fermés avec motif | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 3 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 84 | PRA-104 écran : déclarer et recevoir les pièces (premier écran `ged`) | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 3 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 85 | PRA-105 écran : les réclamations | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 4 de la maquette modulaire (à valider) ; base `origin/dev` | — |
