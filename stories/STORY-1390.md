@@ -1,6 +1,6 @@
 # STORY-1390 : auth rend le nom des opérateurs de la plateforme
 
-Status: proposed. Fiche écrite le 2026-12-25 par A en relais, à relire par B. Aucun code.
+Status: proposed. Fiche écrite le 2026-12-25 par A en relais, relue et acceptée par B le même jour. Aucun code.
 
 **Complexité :** petite dans `auth-service`, petite dans le BFF.
 
@@ -24,7 +24,7 @@ Les services gardent l'identifiant de la personne qui a agi, jamais son nom, et 
 
 | # | Critère d'acceptation | Preuve attendue |
 |:--:|---|---|
-| AC-1 | `GET /api/v1/admin/operateurs/noms?ids=` rend `{ operateurs: [{ id, nom, compteFerme }] }` et **rien d'autre** : ni e-mail, ni rôle, ni statut, ni date. `ids` suit la règle de `GET /admin/organizations?ids=` : 100 au plus, 400 au-delà, jamais tronqué ; un identifiant mal formé rend 400 | e2e sur les clés exactes de la réponse ; 100, puis 101 identifiants |
+| AC-1 | `GET /api/v1/admin/operateurs/noms?ids=` rend `{ operateurs: [{ id, nom, compteFerme }] }` et **rien d'autre** : ni e-mail, ni rôle, ni statut, ni date. `ids` suit la règle de `GET /admin/organizations?ids=` : 100 au plus, 400 au-delà, jamais tronqué ; un identifiant mal formé rend 400 ; un identifiant répété n'est rendu qu'une fois | e2e sur les clés exactes de la réponse ; 100, puis 101 identifiants |
 | AC-2 | Ouverte à **tout opérateur** : un jeton qui porte au moins un droit de la plateforme, quel qu'il soit. Un membre de cabinet, ou un compte à l'e-mail non vérifié : 403. Un client de l'espace client : refusé. Sans jeton : 401 | e2e, un jeton par cas ; un rôle qui n'a qu'un seul droit passe |
 | AC-3 | Un identifiant inconnu et celui d'un membre de cabinet sont absents **exactement de la même façon** : la réponse ne les compte pas et ne les nomme pas. Même statut, mêmes en-têtes, même corps | e2e : les deux réponses comparées entre elles |
 | AC-4 | Une personne à qui le rôle de plateforme a été retiré **garde son nom**. Le compte porte une trace durable, `aEteOperateur`, posée à chaque écriture du rôle (voir Repères). Le filtre est : rôle présent **ou** trace présente. La trace ne sort d'aucune route ni d'aucun évènement | e2e : rôle donné, retiré, nom toujours rendu ; une mutation par endroit qui écrit le rôle |
@@ -80,5 +80,5 @@ Lus sur `origin/dev` d'auth, `aa2b525`.
 
 1. **Installations (A, puis Fable)** : un membre du cabinet peut relancer un plan. Il est absent de la réponse, comme un inconnu : dire « un opérateur » serait faux. Proposition pour cet écran : « par une personne dont le nom n'a pas pu être lu ».
 2. **Compte fermé (Fable)** : « par Jean Sow (compte fermé) ».
-3. **Cabinet de démonstration (B)** : le semis retire le rôle à son propriétaire. Proposition : il retire aussi la trace, ce compte n'étant jamais un opérateur.
-4. **Nom de la route et de la trace (B)** : `GET /admin/operateurs/noms` et `aEteOperateur` sont des propositions.
+3. **Cabinet de démonstration (B)** : le semis retire le rôle à son propriétaire. **Tranché (B, 2026-12-25)** : il retire aussi la trace, ce compte n'étant jamais un opérateur.
+4. **Nom de la route et de la trace (B)** : **Tranché (B, 2026-12-25)** : `GET /admin/operateurs/noms` et `aEteOperateur`.
