@@ -1,6 +1,6 @@
 # STORY-1364 : les délais CIMA 004/2021 en nouvelle version datée
 
-Status: in-progress (poste 2, 2026-12-25). Fiche et contrat écrits avant le premier commit de code.
+Status: code (poste 2, 2026-12-25). Fiche et contrat écrits avant le premier commit de code ; PR non fusionnée.
 
 **Complexité :** forte (le choix de version change, des dossiers ouverts sont recalculés)
 
@@ -58,6 +58,8 @@ Le serveur juge avec une édition du Code antérieure au règlement 004/CIMA/PCM
 - **D-1364-3** — Des deux lignes du décès, la plus proche est due, l'autre est « remplacée » : la pénalité n'est comptée qu'une fois.
 - **D-1364-4** — Recalcul : au démarrage du service, dossiers non terminaux (ni `CLOTURE`, ni `REJETE`, ni `SANS_SUITE`) ; les termes des échéances déjà arrêtées sont recalculés aussi (le droit suit la date de l'accident) ; les dates de départ, d'arrêt et les suspensions sont gardées. La dernière action d'un agent n'est pas touchée.
 - **D-1364-5** — Le recalcul vaut dans les deux sens : reculer la date d'effet ramène les dossiers concernés en `2026.1`, avec la même trace.
+- **D-1364-6** — Défaut corrigé au passage : la rectification d'un décès ou d'une consolidation ne déplaçait que le chronomètre ; elle déplace aussi l'échéance rangée et ses jalons.
+- **D-1364-7** — Une pièce demandée **après** l'ouverture de la ligne « pièces complètes » ne la fait pas repartir : elle suspend (art. 249 et 250).
 
 ## Questions au PO (défaut appliqué)
 
@@ -71,3 +73,19 @@ Aucune. Le délai de paiement est une échéance du module `sinistres` : rien ch
 ## Hors story
 
 L'arrêt du suivi du procès-verbal (STORY-1368) ; la prescription à 5 ou 10 ans (art. 256, J-48, non calculée aujourd'hui) ; le paiement ; l'écran.
+
+## Livraison (poste 2)
+
+**Statut : `code`** (2026-12-25). PR non fusionnée : `prospera-sinistres-service` #54 (`MNV-1364`, tête `52ed158`, base `MNV-1363`).
+
+**Délais livrés** (date d'effet 01/08/2023, réglable, à confirmer par un juriste) : le tableau du contrat, plus les paramètres des délais légaux `2026.2` (la ligne « pièces complètes » entre dans la pénalité).
+
+**Preuves** (sans Docker, `mongod` 7.0.14 local en jeu de répliques, arrêté ensuite ; doublure Kafka hors dépôt), après le dernier commit, `--maxWorkers=2` :
+
+- 128 suites sur 129, 2 771 tests verts, 1 sauté ; e2e 65/65 ; lint, types et build verts ;
+- chaque ligne du tableau la veille et le jour de la date d'effet ; la date réglée autrement déplace la frontière ; recalcul rejoué sans effet, aller-retour sur MongoDB réel ;
+- mutations sur les règles neuves : 28 sur 28 rouges (quatre survivantes à la première passe ont reçu leur test).
+
+**Attentes de tests changées, voulues** : les suites de 989 attendent les termes de `2026.2` ; les critères de 1294 se jouent explicitement sur `2026.1`.
+
+**Reste au poste 1** : rebase de la pile, `docker compose up`, suites Kafka et de câblage sans doublure, recalcul au démarrage sur une base existante et reprise des jalons sur vrai Redis (un jalon déjà constaté n'est pas reposé).
