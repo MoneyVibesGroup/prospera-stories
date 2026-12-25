@@ -1,6 +1,6 @@
 # STORY-1363 : les droits à la place des rôles codés en dur, partie (b)
 
-Status: in-progress (poste 2, 2026-12-25). Fiche et contrat écrits avant le premier commit de code.
+Status: code (poste 2, 2026-12-25). Fiche et contrat écrits avant le premier commit de code ; PR non fusionnées.
 
 **Complexité :** forte (le module `expertises` change de juge sans changer une décision ; la garde s'étend à tout `src/`)
 
@@ -81,3 +81,25 @@ Après 1362, le module `expertises` juge encore par codes de rôle : en producti
 ## Hors story
 
 L'écran des rôles (`prospera-app`) ; le paiement ; la table des transitions ; les droits d'honoraires, de suggestion et de santé des expertises, déclarés et pas encore lus (fonctions non livrées).
+
+## Livraison (poste 2)
+
+**Statut : `code`** (2026-12-25). Deux PR non fusionnées : `prospera-sinistres-service` #53 (`MNV-1363`, tête `ac63fb2`, base `MNV-1362`) et `prospera-auth-service` #93 (tête `5a3a60c`, base `MNV-1362`).
+
+**Ce qui est livré**
+
+- `expertises` : experts, agrément, désignation, missions et actes jugés par droit ; profils et correspondance acte → droit en données versionnées.
+- Tout `src/` : test de présence (`droits-presence.invariant.spec.ts`), qui échoue sur toute décision par code de rôle et sur toute occurrence d'un code non admise avec sa raison. Admis : des données (colonnes des tables, niveaux de signature, sièges, genres, propriétaires d'indicateurs) et l'appartenance du rôle exercé. `machine/table.ts` est exclue et inchangée.
+- `roleExerce` : 1 à 60 caractères sur toutes les routes.
+- `auth-service` : 4 droits hors jeton et les attributions `expertises:*` alignées.
+
+**Changement de comportement assumé** : un `roleExerce` d'un seul caractère ou de 11 à 60 caractères n'est plus un 400 ; il est jugé au droit. Aucune attente de test existant n'a changé côté sinistres. Côté `auth-service`, les comptes de droits et l'empreinte des attributions sont mis à jour.
+
+**Preuves** (sans Docker, `mongod` 7.0.14 local en jeu de répliques, arrêté ensuite ; doublure Kafka hors dépôt), après le dernier commit, `--maxWorkers=2` :
+
+- sinistres : 124 suites sur 125 exécutées, 2 696 tests verts, 1 sauté ; e2e 65/65 ; lint, types et build verts ;
+- auth : 116 suites, 1 817 tests verts avec la doublure (sans elle, 4 suites ne chargent pas le binaire Kafka) ;
+- équivalence contre les listes d'origine (tous les rôles, tous les actes, avec et sans compte d'expert), rôle inventé qui agit, e2e par l'intercepteur ;
+- mutations sur les règles neuves : 22 sur 22 rouges (la survivante de la première passe a reçu son test).
+
+**Reste au poste 1** : `docker compose up`, lecture réelle de `/moi/droits` avec un rôle composé, rôles par défaut semés sur une base existante (les attributions `expertises:*` changent), menus de la coque.

@@ -581,6 +581,8 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ B (25/12, STORY-1363) : relire la PR `auth-service` #93 (4 droits `expertises:*` et attributions, empilée sur #92) et recopier le
+  manifeste `expertises` au catalogue (version inchangée).** — ouverte
 - **→ B (25/12, STORY-1362) : relire les PR `auth-service` (droits hors jeton `sinistres:*` et `expertises:*`, profils du
   vertical assurance ; le vertical n'est pas activé, c'est inutile) et `platform-catalog-service` (`droitsEffectifs` ajoute les droits hors jeton lus de
   `/moi/droits`, sans quoi aucun menu sinistres n'apparaît ; recopie du manifeste `sinistres`).** Corrigé par la
