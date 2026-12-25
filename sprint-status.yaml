@@ -742,14 +742,14 @@ reserved_ranges:
       toucher au paiement. Branches : `MNV-1369` sur `MNV-1368` (PR empilées, non fusionnées). Ordre de la pile sinistres : 1348 → 1362 → 1363 → 1364 → 1349 → 1350 → 1365 → 1366 → 1368 → 1369.
       Fiche écrite juste avant le code.
   - range: "STORY-1368"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (FR-268 (amendement §6) ; FR-44, FR-141 ; art. 230) — le procès-verbal : réception qui arrête le suivi, relance en un geste à l’unité de police ou de gendarmerie, procès-verbal rectificatif sans écraser, dossier qui avance sans lui ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1368.md"
     reserved_on: "2026-12-25"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 10 : réservée le 2026-12-25 sur décision du PO, sans Docker, sans
-      toucher au paiement. Branches : `MNV-1368` sur `MNV-1366` (PR empilées, non fusionnées). Ordre de la pile sinistres : 1348 → 1362 → 1363 → 1364 → 1349 → 1350 → 1365 → 1366 → 1368 → 1369.
-      Fiche écrite juste avant le code.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 10 : réservée le 2026-12-25, sans Docker, sans toucher au paiement. CODE le 2026-12-25 :
+      PR prospera-sinistres-service #62, branche `MNV-1368`, tête `396e9ae`, base `MNV-1388` (#61), non fusionnée. Reste au poste 1 :
+      la pile, le droit `sinistres:proces-verbal:suivre` dans auth-service, `docker compose up`, suites Kafka et câblage, pièce `ged` et jalons réels.
   - range: "STORY-1367"
     status: "in-progress"
     owner: "Groupe C, assurance (FR-266 (amendement §4) ; art. 422-2, 425-2) — les états trimestriels T1 et T2 (ouverts, clos, prestations payées, recours entre compagnies et carte brune) ; ce qui lit le payé « non disponible » ; prospera-assurance-service"

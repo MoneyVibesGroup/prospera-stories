@@ -12,6 +12,7 @@
   1366 → 1368 → 1369** ; 1367 repart de `MNV-1340`. Écrans (`prospera-app`) : PRA-100 → 108. PRD amendé :
   `prds/prd-assurance-2026-11-13/amendement-2026-12-25-recherche-cima.md`. Sans Docker, sans paiement. Suivi :
   `coordination/journal-poste-2.md`.
+- 🖥 STORY-1368 — **code** : sinistres PR #62 (`MNV-1368`, tête `396e9ae`, base `MNV-1388`), non fusionnée, à intégrer par le poste 1 (après #61). Le procès-verbal : réception qui arrête le suivi, relance à l'unité avec courrier prêt, rectificatif sans écraser, dossier qui avance sans lui au corporel automobile. **Reste à prouver sur le poste 1** : `docker compose up`, suites Kafka et de câblage, pièce `ged` réelle, jalons sur Redis, droit dans `auth-service`, rebase de la pile. Fiche : `stories/STORY-1368.md`.
 - 🖥 **Poste 2, lot 9 (24/12) — STORY-1345 → 1350 réservées** (EPIC-216 : cockpit et indicateurs, plan de contrôle,
   dossier CRCA ; volet fraude d'EPIC-212 : signaux et score, revue humaine, dossier `BLOQUE`), sans Docker, sans
   paiement, sans recours. `prospera-sinistres-service`, dossiers neufs du module `sinistres` (`pilotage/`, `controle/`,
