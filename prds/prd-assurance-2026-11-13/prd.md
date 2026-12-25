@@ -12,6 +12,8 @@ mode: rapide
 
 # PRD — Prospera Assurance (chaîne sinistres)
 
+> ⚠ **Amendé le 2026-12-25** (délais CIMA 004/2021, registre et états T1/T2, victimes, notification numérique, procès-verbaux) : [`amendement-2026-12-25-recherche-cima.md`](amendement-2026-12-25-recherche-cima.md). En cas d’écart, l’amendement fait foi.
+
 *PRD final (2026-11-13), rédigé en mode rapide puis corrigé : passe de cohérence (`coherence.md`), cinq relectures (`reconcile-*.md`, `review-*.md`), arbitrages R1-R15 (`arbitrages-relectures.md`) et 160 corrections (`corrections.md`), tri des hypothèses, passe de style. Sources : récit du PO (`brain-dump-po-2026-11-13.md`), plan et décisions D1-D21 (`plan-redaction.md`), cinq extraits (`extract-*.md`) ; décisions et raisons dans `.memlog.md`. Les défauts retenus sur recommandation (H-nnn) se confirment à la séance d'immersion ; les points juridiques (J-nn) à la revue juridique obligatoire avant la mise en service (§13).*
 
 ---
