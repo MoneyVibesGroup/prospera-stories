@@ -1,6 +1,6 @@
 # STORY-1344 : raccorder les services d'une instance installée chez un client
 
-Status: in-progress. Contrat approuvé sous conditions par B le 2026-12-25. L1 est écrite (prospera-plateforme PR #82, en brouillon) ; L2, L3 et L5 ne sont pas commencées.
+Status: in-progress. Contrat approuvé sous conditions par B le 2026-12-25. L1 (prospera-plateforme PR #82, complétée par #83), L2 et L3 (agent-instance PR #22) sont écrites, en brouillon, leurs lots attendent ; L5 n'est pas commencée.
 
 **Complexité :** forte (quatorze services, leurs secrets, leurs bases, leurs réseaux, dans deux espaces)
 
@@ -38,9 +38,9 @@ L'agent sait lancer les images d'une version, mais pas leur dire où sont la bas
 
 | | Contenu | État |
 |---|---|---|
-| **L1** plateforme | quatorze raccordements, schéma, garde de publication, gabarit corrigé, juge étendu | PR #82, en relecture chez B |
-| **L2** agent | le poseur de secrets, les volumes par service, le lanceur, le masque des journaux | après la relecture de L1 |
-| **L3** agent | la composition unique, le choix par la licence, comptes, buckets, réseaux, sondes | **fusionnée avec L2**, jamais l'une sans l'autre |
+| **L1** plateforme | quatorze raccordements, schéma, garde de publication, gabarit corrigé, juge étendu | PR #82, acceptée par B sous réserve de son lot ; complément PR #83 (préparation d'un espace) |
+| **L2** agent | le poseur de secrets, les volumes par service, le lanceur, le masque des journaux | agent-instance PR #22, à relire |
+| **L3** agent | la composition unique, le choix par la licence, comptes, buckets, réseaux, sondes | **fusionnée avec L2** (même PR #22), jamais l'une sans l'autre |
 | **L5** preuve | vraies images sur vrai Docker, en plusieurs passes, après celles de l'expert-comptable en ligne | — |
 
 L4 du contrat est devenue STORY-1373.
@@ -59,6 +59,21 @@ L4 du contrat est devenue STORY-1373.
 - **D-1344-11** : `MAIL_HOST` et `MAIL_FROM` sont dits par le client à l'installation, qui n'est pas finie sans eux. Les services démarrent quand même.
 - **D-1344-12** : `--docker` (une fausse commande pour les essais) n'est acceptée qu'avec une clé de signature de test.
 - **D-1344-8** : un agent d'avant `contrats-agent-v1.16` refuse un manifeste qui porte un raccordement. Les agents se mettent à jour d'abord ; aucun client n'est installé.
+- **D-1344-13** : `COMPTE_DE_MAINTENANCE=AUCUN` est posé par l'agent. Les trois services l'acceptent : paiement PR #145, fiscal #120, notification #117 (approuvée par D). Les empreintes de leurs scripts changent : ces trois PR d'abord.
+- **D-1344-14** (corrige L1) : un raccordement porte une **liste** de scripts de comptes (`mongo.provisionnements`). paiement en a deux ; sans le second (l'index de son journal d'audit), il refuse de démarrer.
+- **D-1344-15** : l'agent porte une copie de ces scripts, un fichier par empreinte. Une version qui en nomme un autre est refusée (`PROVISIONNEMENT_INCONNU`) : l'agent se met à jour d'abord.
+- **D-1344-16** : `ia` n'est lancée que lorsqu'auth connaît l'organisation du contrat ; l'agent le vérifie à chaque tour de sonde (15 minutes) et la lève alors, à la même version.
+- **D-1344-17** : les réglages de courrier vont aux **deux** espaces, et l'installation n'est finie que lorsque les deux tournent avec eux (demande de B pour STORY-1379). L'essai n'a toujours aucune sortie.
+- **D-1344-18** : MinIO n'a ni sonde ni outil dans son image. L'agent attend sa route de santé (2 minutes au plus), signe lui-même ses requêtes, puis relit chaque bucket sous le compte du service.
+
+## À prouver en L5, sur vrais Docker, MongoDB et MinIO
+
+- **Compte de maintenance** (demande de D) : posé, puis un redémarrage avec `AUCUN` ; le compte a disparu, et le service écrit toujours. Pour notification, paiement et fiscal.
+- **MinIO** : créer un compte (le corps est chiffré ; aucun exemple officiel n'a été trouvé), ses droits, un bucket refusé à un autre service.
+- **Mongo** : les comptes sous `mongosh --nodb`, les quatre scripts, la question « quelles bases ont des données ».
+- **C5** : lever la version sur un socle qui tourne ne recrée ni mongo, ni kafka, ni minio.
+- **Fichiers** : chacun lisible par l'utilisateur de son image, et par lui seul ; le service démarre avec ses secrets.
+- **Adresse de Traefik** : ce que voient les services après un redémarrage de Traefik. Elle se fixe en STORY-1374.
 
 ## Limites dites en 1.0
 
@@ -66,7 +81,8 @@ L4 du contrat est devenue STORY-1373.
 - Kafka et Redis n'ont pas de mot de passe ; la séparation tient aux réseaux, un par espace (écart à AD-34).
 - **Mémoire, à mesurer en L5** : la somme des limites est de 7 296 Mio par espace pour les quatorze services, soit 14,6 Go pour l'essai et le réel, sans Mongo, Kafka, Karapace, MinIO ni l'agent, alors que le minimum annoncé est de 16 Gio. Si la mesure ne tient pas : l'essai s'arrête hors des mises à jour, ou le minimum monte.
 - Chemins des adresses publiques provisoires : ils se fixent en STORY-1374.
-- **Le premier administrateur** d'une instance neuve n'a pas de chemin écrit : le catalogue fait naître une organisation à la demande d'un administrateur de la plateforme, qui n'existe pas chez un client. À décider avant la première installation.
+- **Le premier administrateur** d'une instance neuve : STORY-1379, bloquante avant la première installation.
+- Une clé de données **nouvelle**, ajoutée par une version à un service qui a déjà des données, est refusée comme une clé perdue : il faudra le dire dans le raccordement le jour où une version en a besoin.
 - L'écran (la coque) arrive avec STORY-1374. Écrans, BFF, kyc, assurance et distribution n'ont pas de raccordement : une version qui les porterait est refusée.
 
 ## Questions au PO, arbitrées par délégation le 2026-12-25
