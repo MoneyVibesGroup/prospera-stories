@@ -99,7 +99,7 @@
 | 87 | PRA-107 écran : le cockpit | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 88 | PRA-108 écran : le contrôle et le dossier CRCA | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 89 | STORY-1380 la provision à zéro à la confirmation de fraude (FR-133, AD-11 ; demande de 1350), corporel signalé (EPIC-215) | C | `prospera-assurance-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1380` sur `MNV-1340` | assurance #32, plateforme #85 |
-| 90 | STORY-1381 lire la provision remise à zéro pour fraude ; le gestionnaire ne voit pas la fraude (demande de 1380, Q-PO-1348-3) | C | `prospera-sinistres-service` | **in-progress** (25/12) ; `MNV-1381` sur `MNV-1350` | — |
+| 90 | STORY-1381 lire la provision remise à zéro pour fraude ; le gestionnaire ne voit pas la fraude (demande de 1380, Q-PO-1348-3) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1381` sur `MNV-1350` | sinistres #57 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -189,6 +189,7 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 32 | STORY-1349 la revue humaine de la fraude | sinistres #55 (base `MNV-1364`, codée sans Docker sur le poste 2) | #54 d'abord ; rebase ; `docker compose up`, suites Kafka et de câblage, rattrapage des revues sur une base existante (balayage de nuit) ; manifeste `sinistres` au SHA `335e834c` | |
 | 33 | STORY-1350 le dossier BLOQUE | sinistres #56 (base `MNV-1349`, codée sans Docker sur le poste 2) | #55 d'abord ; plateforme #84 d'abord (recaler `ORIGINE-DES-SCHEMAS.json`) ; rebase (`dossiers.service.ts`) ; `docker compose up`, suites Kafka et de câblage, schéma au registre, manifeste `sinistres` au SHA `a9beeeb8`, rattrapage des dossiers existants (balayage de nuit) | |
 | 34 | STORY-1380 la provision à zéro à la fraude confirmée | assurance #32 (base `MNV-1340`), plateforme #85 (codées sans Docker sur le poste 2) | pile assurance 1337 → 1340 d’abord ; plateforme #84 puis #85 (recaler `ORIGINE-DES-SCHEMAS.json`) ; le lecteur de `sinistres` AVANT le déploiement (demande ci-dessous) ; `npm run schemas:enregistrer`, `docker compose up`, suites Kafka et de câblage | |
+| 35 | STORY-1381 provision à zéro pour fraude lue ; le gestionnaire ne voit pas la fraude | sinistres #57 (base `MNV-1350`, codée sans Docker sur le poste 2) | #56 d'abord ; auth #92 sans `GEST` sur `sinistres:fraude:consulter` (demande ci-dessous) ; plateforme #85 ; `docker compose up`, suites Kafka et de câblage | |
 
 **Groupe B**
 
@@ -264,3 +265,11 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 
 **À `B` (notification), non bloquant :** prévenir la direction d'un corporel à fraude confirmée ; aujourd'hui il se lit dans l'état PSAP (`fraudesAArbitrer`) et l'export comptable.
 
+## Demande à `auth-service` (C, ou le poste 1 à l'intégration de #92) — le gestionnaire ne lit pas la fraude (STORY-1381, 25/12)
+
+**Bloquante avant la mise en service des droits.** Décision du PO (Q-PO-1348-3) : le gestionnaire voit seulement « Dossier suspendu ».
+Dans `src/modules/rbac/table-d-acces-assurance.ts` (branches `MNV-1362`/`MNV-1363`, PR #92/#93), la ligne devient
+`['sinistres:fraude:consulter', ['DG', 'DT', 'RESP', 'AUD']]`. `sinistres:fraude:signaler` ne change pas. L'accueil n'a déjà pas
+le droit. Si le rôle par défaut a déjà été semé sur une base, retirer le droit du rôle gestionnaire existant.
+
+La demande à `sinistres` de STORY-1380 (lire le mouvement de la fraude) est **faite** : sinistres #57.
