@@ -597,19 +597,21 @@ reserved_ranges:
       Aujourd’hui, une lettre envoyée puis signée après une mise à jour du service peut s’imprimer autrement. À livrer avant la
       première donnée réelle.
   - range: "STORY-1397"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, sinistres, codée par le poste 2 (demandes de PRA-103 et PRA-109) — files paginées, gestes ouverts et fermés du dossier, schémas de réponse et libellés des choix ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1397.md"
     reserved_on: "2026-12-25"
     note: >-
-      poste 2 : en cours (25/12). Fiche écrite juste avant le code. Après STORY-1396.
+      poste 2 : code (25/12). PR sinistres #66, branche MNV-1397 (tête 66cb72f), base MNV-1396, non fusionnée ; à intégrer par le
+      poste 1. Sans Docker.
   - range: "STORY-1396"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, sinistres, codée par le poste 2 (demandes de PRA-104) — délit de fuite, constat, qui déclare, unité du PV ; pièces demandées selon le type et les circonstances ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1396.md"
     reserved_on: "2026-12-25"
     note: >-
-      poste 2 : en cours (25/12). Fiche écrite juste avant le code. Base MNV-1392.
+      poste 2 : code (25/12). PR sinistres #65, branche MNV-1396 (tête 30c919e), base MNV-1392, non fusionnée ; à intégrer par le
+      poste 1. Sans Docker.
   - range: "STORY-1395"
     status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 (demande de PRA-109) — la charge et la réassurance pour la direction ; prospera-assurance-service"

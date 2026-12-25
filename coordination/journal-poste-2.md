@@ -106,6 +106,8 @@
 | 94 | PRA-109 jetons de marque et marque blanche dans la coque ; PRA-100 à 102 au style v2 | C (écran) | `prospera-app` | **code** (25/12) : à intégrer par le poste 1 (après #12) ; base `pra-102` | app #13 |
 | 95 | STORY-1394 T2 : carte brune et recours par compagnie ; provision à zéro à `dossier.cloture`, rétablie à `.rouvert` (demandes de 1392) | C | `prospera-assurance-service` | **code** (25/12, corrigé : provision rouverte « à confirmer ») : à intégrer par le poste 1 (après #33 et plateforme #88) ; `MNV-1394` sur `MNV-1367` | assurance #34 |
 | 96 | STORY-1395 la charge et la réassurance pour la direction (demande de PRA-109) | C | `prospera-assurance-service` | **code** (25/12) : à intégrer par le poste 1 (après #34) ; `MNV-1395` sur `MNV-1394` | assurance #35 |
+| 97 | STORY-1396 la déclaration complète et les pièces demandées (demandes de PRA-104) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 (après #64) ; `MNV-1396` sur `MNV-1392` | sinistres #65 |
+| 98 | STORY-1397 files paginées, gestes du dossier, schémas de réponse, libellés (demandes de PRA-103) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 (après #65) ; `MNV-1397` sur `MNV-1396` | sinistres #66 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -258,6 +260,8 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1392 faits du cycle, carte brune | sinistres #64 (base `MNV-1369`) ; plateforme #88 (base `MNV-1350`) | plateforme #84 puis #88 ; sinistres jusqu’à #63 ; sujets Kafka et schémas ; Integration Gate (fiche « Livraison ») | |
 | STORY-1394 T2 et provision au cycle | assurance #34 (base `MNV-1367`, codée sans Docker sur le poste 2) | plateforme #84 puis #88 ; pile assurance jusqu’à #33 ; rebase ; sujets Kafka et schémas ; Integration Gate (fiche « Livraison ») | |
 | STORY-1395 charge et réassurance pour la direction | assurance #35 (base `MNV-1394`, codée sans Docker sur le poste 2) | pile assurance jusqu’à #34 ; rebase ; `assurance:etats:consulter` dans `auth-service` ; `docker compose up`, e2e sur la pile | |
+| STORY-1396 déclaration complète, pièces demandées | sinistres #65 (base `MNV-1392`, codée sans Docker sur le poste 2) | pile sinistres jusqu’à #64 ; rebase ; `docker compose up` ; Integration Gate (fiche « Livraison ») | |
+| STORY-1397 files, gestes, schémas | sinistres #66 (base `MNV-1396`) | #65 fusionnée ; rebase ; `prospera-app` régénère ses types ; Integration Gate (fiche « Livraison ») | |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 
@@ -397,6 +401,8 @@ et la `prochaineAction` de la fiche (relance comprise) : aujourd'hui l'écran le
 
 ## Demande à `sinistres` — la page d’un dossier (PRA-103, 25/12)
 
+> Servi par STORY-1397 (25/12) : schémas de réponse, `gestes` au dossier, libellés d’audit et de `CHOIX`, page suivante des files (`page`). Restent : les montants payés et de recours, la part écoulée d’un délai, les schémas des évaluations et des candidats.
+
 - Publier les schémas de RÉPONSE à l’OpenAPI (dossier, files, audit, échéances, instruction, évaluations, candidats) :
   `prospera-app` les recopie à la main, seuls les corps de requête sont générés.
 - `GET dossiers/{id}` : rendre les gestes OUVERTS ou FERMÉS avec leur phrase, comme les files. Aujourd’hui la page les
@@ -408,6 +414,8 @@ et la `prochaineAction` de la fiche (relance comprise) : aujourd'hui l'écran le
 - Échéances d’un dossier : rendre la part écoulée d’un délai, pour que l’horloge se remplisse.
 
 ## Demande à `sinistres` et `ged` — déclarer et recevoir les pièces (PRA-104, 25/12)
+
+> Servi par STORY-1396 (25/12) : délit de fuite, constat, qui déclare, unité du PV, pièces demandées. Restent : la lecture d’une police (ci-dessous) et les sources `ged`.
 
 - `sinistres` : **une lecture de police par numéro** (`GET /sinistres/polices/{numero}`, droit `sinistres:declaration:saisir`),
   au schéma publié à l'OpenAPI : assuré, période de validité, produit, véhicule (immatriculation) et téléphone masqué ;
@@ -438,3 +446,13 @@ et la `prochaineAction` de la fiche (relance comprise) : aujourd'hui l'écran le
 - File `validation` : provision, écart, expert et terme de l'offre sur chaque ligne (maquette du poste du DT).
 - Séances du comité : le nom de la victime sur chaque dossier inscrit, et le droit d'écrire distinct de `comite:consulter`.
 - Publier les schémas de RÉPONSE (décision, offre, dénonciation, séances).
+
+## Recommandation — lire une police par son numéro (suite de PRA-104, 25/12)
+
+**Les polices vivent dans `assurance`** (`prospera-assurance-service`) : la copie de lecture du LC, reçue par
+`liaison-assureur` (contrats C-1 assuré, C-2 police, C-4 produit). `sinistres` n'en tient aucune. La route existe :
+`GET /api/v1/assurance/polices/{numero}` (module `assurance`, `POLICE_INCONNUE_DU_LC`), sans nom d'assuré, sans schéma
+de réponse, et brute.
+Proposé pour une prochaine story, **dans `assurance`** : `GET /api/v1/assurance/polices/{numero}/declaration` — nom et
+téléphone masqué de l'assuré (C-1), période, statut, libellé du produit, `immatriculation` (C-2), état de lecture ;
+schéma publié ; `prospera-app` l'appelle directement. Pas de recopie dans `sinistres`.
