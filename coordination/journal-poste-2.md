@@ -100,6 +100,7 @@
 | 88 | PRA-108 écran : le contrôle et le dossier CRCA | C (écran) | `prospera-app` | réservée (25/12) ; attend le bloc 5 de la maquette modulaire (à valider) ; base `origin/dev` | — |
 | 89 | STORY-1380 la provision à zéro à la confirmation de fraude (FR-133, AD-11 ; demande de 1350), corporel signalé (EPIC-215) | C | `prospera-assurance-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1380` sur `MNV-1340` | assurance #32, plateforme #85 |
 | 90 | STORY-1381 lire la provision remise à zéro pour fraude ; le gestionnaire ne voit pas la fraude (demande de 1380, Q-PO-1348-3) | C | `prospera-sinistres-service` | **code** (25/12) : à intégrer par le poste 1 ; `MNV-1381` sur `MNV-1350` ; volet auth : `MNV-1381-auth` sur `MNV-1363` | sinistres #57, auth #95 |
+| 91 | STORY-1385 les données dont les écrans ont besoin (demandes de PRA-100 et PRA-101 ; AC-12 de 1323 amendé ; `1382` était prise par B) | C | `prospera-sinistres-service` | **en cours** (25/12) ; `MNV-1385` sur `MNV-1366` | — |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
