@@ -407,7 +407,9 @@ et la `prochaineAction` de la fiche (relance comprise) : aujourd'hui l'écran le
 
 ## Demande à `sinistres` et `ged` — déclarer et recevoir les pièces (PRA-104, 25/12)
 
-- `sinistres` : publier le schéma de la police lue (assuré, véhicule, période, produit) pour préremplir la déclaration.
+- `sinistres` : **une lecture de police par numéro** (`GET /sinistres/polices/{numero}`, droit `sinistres:declaration:saisir`),
+  au schéma publié à l'OpenAPI : assuré, période de validité, produit, véhicule (immatriculation) et téléphone masqué ;
+  refus dit quand le numéro est inconnu ou le contrat illisible. Elle préremplit la déclaration (saisie à la main en attendant).
 - `sinistres` : des champs pour le délit de fuite et l'état du constat (aujourd'hui écrits dans les circonstances).
 - `sinistres` : une route « pièces demandées » par type et circonstances, et le rapport de police exigé seulement s'il y a
   un blessé, un délit de fuite, ou un constat absent ou contesté.
