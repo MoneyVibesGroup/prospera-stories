@@ -1,6 +1,6 @@
 # STORY-1368 : le procès-verbal (réception, relance à l'unité, rectificatif)
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-25 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-25 **avant le code** ; code rendu le même jour : `prospera-sinistres-service` #62 (base `MNV-1388`), non fusionnée, à intégrer par le poste 1.
 
 **Épic :** EPIC-216 (lot 10) — **Dépôt :** `prospera-sinistres-service` — **Groupe :** C (poste 2).
 **Branche :** `MNV-1368`, base `MNV-1388` (PR #61), PR `[poste 2]` non fusionnée.
@@ -44,3 +44,15 @@ L'échéance `PROCES_VERBAL_ACCIDENT` attend l'événement `PROCES_VERBAL_RECU`,
 ## Contrat
 
 Routes (préfixe `/api/v1/sinistres/dossiers/{id}`) : `GET proces-verbal`, `POST proces-verbal` (réception ou version), `POST proces-verbal/relance`, `POST proces-verbal/a-corriger`. Champ neuf du dossier `procesVerbal` (versions et relances, en ajout seul) ; aucune collection, aucun index, aucun fait Kafka neuf.
+
+## Livraison (poste 2)
+
+**PR :** sinistres #62, branche `MNV-1368`, tête `396e9ae`, base `MNV-1388`. Manifeste `sinistres` : origine prospera-stories #1987.
+
+**Fait :** les quatre routes ; le droit `sinistres:proces-verbal:suivre` (profils par défaut 2026.5) ; l'échéance `PROCES_VERBAL_ACCIDENT` s'arrête enfin, par la saisie ou par la pièce de la `ged` ; vue du dossier (`procesVerbal`) ; vigilance `PROCES_VERBAL` à la fiche de décision.
+
+**Preuves :** `tsc` 0, lint 0, build ; suite complète sur `mongod` local (MongoDB 7.0.14 à un nœud, doublure Kafka hors dépôt) : 3 208 verts, 1 sauté (base : 3 163) ; e2e 18 suites, 100 verts ; 53 mutations des règles neuves, toutes rouges (six survivaient à la première passe : tests ajoutés) ; réponses réelles validées contre les schémas OpenAPI par `ajv`. `mongod` arrêté.
+
+**Écarts :** une réception notée par un agent ne marque pas la pièce « reçue » (cela reste à la `ged`) : la liste des pièces manquantes garde le rapport de police tant que le scan n'est pas validé, sans rien bloquer au corporel automobile ; la lecture et l'écriture passent d'abord par la portée (la comptabilité reçoit « dossier introuvable ») ; un dossier déjà ouvert dont seul le PV manquait n'est marqué complet qu'au prochain fait de pièce ; le courrier n'est ni envoyé ni imprimé par le service.
+
+**Reste au poste 1 (Integration Gate) :** pile jusqu'à `MNV-1388` puis `MNV-1368` ; le droit dans `auth-service` (journal du poste 2) ; `docker compose up` ; suites Kafka et de câblage sans doublure ; une pièce `RAPPORT_POLICE` réellement validée par la `ged` (le fait `ged.piece.controlee`) ; les jalons réels sur Redis (arrêt puis réouverture) ; l'écran (`prospera-app`).
