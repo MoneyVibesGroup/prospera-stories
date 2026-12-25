@@ -379,6 +379,7 @@ export const MANIFESTE_SINISTRES = {
     'GET /api/v1/sinistres/contacts', // STORY-1388 : les appels et visites d’un jour, figée
     'GET /api/v1/sinistres/contacts/parametres', // STORY-1388 : les listes de la saisie, figée
     'GET /api/v1/sinistres/dossiers/{id}/contacts', // STORY-1388 : les contacts du dossier, figée
+    'GET /api/v1/sinistres/libelles', // STORY-1397 : les libellés des valeurs de choix, figée
     'GET /api/v1/sinistres/pieces-demandees', // STORY-1396 : les pièces qu’exigerait une déclaration, figée
     'GET /api/v1/sinistres/dossiers/{id}/pieces-demandees', // STORY-1396 : les pièces du dossier, figée
     'GET /api/v1/sinistres/dossiers/{id}/proces-verbal', // STORY-1368 : le procès-verbal, ses versions et relances, figée
