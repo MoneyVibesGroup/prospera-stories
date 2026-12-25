@@ -801,16 +801,15 @@ reserved_ranges:
       ⚠ Ordre changé le 2026-12-25 (PO) : la pile est 1348 → 1362 → 1363 → 1364 → 1349 → 1350 ; utilise les droits, pas
       les codes de rôle.
   - range: "STORY-1349"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (EPIC-212, FR-129, FR-131, FR-133, AD-17) — la revue humaine obligatoire et motivée (NON_REVU, EN_REVUE, ECARTE ou CONFIRME), l'avis écrit de AUD, la séparation des fonctions, la confirmation par la direction, la file priorisée par exposition, score et ancienneté ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1349.md"
     reserved_on: "2026-12-24"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 9 : réservée le 2026-12-24 sur consigne de l'utilisateur, sans
-      Docker, sans toucher au paiement. Branche `MNV-1349` de prospera-sinistres-service, base `MNV-1364` (PR
-      empilées). Fiche écrite juste avant le code.
-      ⚠ Ordre changé le 2026-12-25 (PO) : passe APRÈS 1362, 1363 et 1364 (droits, délais), base `MNV-1364` et non
-      plus `MNV-1348` ; utilise les droits, pas les codes de rôle.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 9, codée le 2026-12-25 sans Docker : prospera-sinistres-service PR
+      #55, branche `MNV-1349`, tête `183bb55`, base `MNV-1364`, NON fusionnée. Reste au poste 1 : #54 d'abord, rebase,
+      `docker compose up`, suites Kafka et de câblage, rattrapage des revues sur une base existante. Aucun droit neuf,
+      rien dans auth-service, rien au dossier (STORY-1350). Fiche : stories/STORY-1349.md.
   - range: "STORY-1348"
     status: "code"
     owner: "Groupe C, assurance (EPIC-212, FR-127, FR-128, AD-4, AD-8) — les neuf signaux de fraude et leurs poids paramétrables, le score plafonné à 100 sur quatre niveaux, expliqué, daté et historisé, recalculé sur événement et chaque nuit, « non calculé » quand la source manque ; aucun effet sur le dossier ; prospera-sinistres-service"
