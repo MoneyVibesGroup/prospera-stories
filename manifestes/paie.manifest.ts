@@ -1,8 +1,9 @@
 // Manifeste M41 — La paie du cabinet : les salariés d'un client et les éléments du mois (format du contrat de module,
 // clause C1, amendée le 2026-11-10, le 2026-11-11 et le 2026-11-12).
 // Source : prospera-stories, `manifestes/paie.manifest.ts` (STORY-1091, 2026-12-02 ; 0.2.0 : STORY-1092, 2026-12-02 ;
-// 0.3.0 : STORY-1170, 2026-12-02 ; 0.4.0 : STORY-1169, 2026-12-16 ; 0.5.0 : FE-145, 2026-12-23). Le service porteur en
-// garde une copie à l'octet dans `src/vendor/manifestes/paie.manifest.ts`, gardée par son empreinte (`ORIGINE.json`).
+// 0.3.0 : STORY-1170, 2026-12-02 ; 0.4.0 : STORY-1169, 2026-12-16 ; 0.5.0 : FE-145, 2026-12-23 ; 0.6.0 : STORY-1355,
+// 2026-12-25 ; 0.7.0 : AP-53, 2026-12-25). Le service porteur en garde une copie à l'octet dans `src/vendor/manifestes/paie.manifest.ts`, gardée par
+// son empreinte (`ORIGINE.json`).
 // Références : prds/prd-services-cabinet-2026-11-18/prd.md (FR-20 → FR-22, §2.3, §5) ; epics-services-cabinet-2026-11-18.md
 //              (EPIC-269, lot P1 : STORY-1091, 1092, FE-145, AP-53) ; plan du lot 8, D-L8-4 (le référentiel social lu
 //              au paquet fiscal du Togo) ; spine du moteur AD-17, AD-24 (état publié) ; stories/STORY-1091.md,
@@ -40,6 +41,13 @@
 // - 0.5.0 (FE-145, demande de FE-167) : une lecture de plus, les salariés EN POSTE et leur téléphone EN CLAIR (identifiant,
 //   prénoms, nom, téléphone ; rien d'autre de la fiche), pour inviter un salarié. Droit `paie:salarie:gerer`, geste tracé
 //   (un par numéro servi, sans valeur), réponse `no-store`. Aucun fait, aucun droit neuf.
+// - 0.6.0 (STORY-1355) : deux faits pour la cloche, lus par notification-service. `paie.periode.cloture-demandee@1` : le
+//   geste « Prévenir l'associé » (`POST …/periodes/{periode}/demande-de-cloture`, droit `paie:periode:preparer`), au plus
+//   une fois par jour et par période, sans rien clôturer ; aucun montant, aucun salarié. `paie.referentiel-social.publie@1` :
+//   la publication d'une version du référentiel social du Togo, fait de la PLATEFORME (aucune organisation, clé : le code
+//   du référentiel). Aucun droit neuf, aucune lecture neuve.
+// - 0.7.0 (AP-53) : un fait de plus. `paie.referentiel-social.retire@1` : la console retire une version programmée avant son
+//   effet ; fait de la PLATEFORME, à la même clé que sa publication. Aucun droit neuf, aucune lecture neuve.
 // - Droits (C7) : déclarés ici, attribués dans `auth-service` (catalogue de tenant, HORS du jeton) : `CAB_ASSOCIE` (et
 //   `TENANT_ADMIN`) les quatre ; `CAB_COLLABORATEUR` (et `TENANT_USER`) tous sauf `paie:periode:cloturer` (FE-145 : le
 //   collaborateur prépare, l'associé clôture). Aucun au client. Le service les lit par `GET /moi/droits`.
@@ -49,7 +57,7 @@
 
 export const MANIFESTE_PAIE = {
   code: 'paie',
-  version: '0.5.0',
+  version: '0.7.0',
 
   // C1 : aucune dépendance dure. dossier-service est du socle : il n'entre pas dans `depends`.
   depends: [],
@@ -71,6 +79,9 @@ export const MANIFESTE_PAIE = {
   // C5 : faits publiés et consommés.
   publie: [
     'paie.periode.cloturee@1', // la clôture d'une période : totaux par rubrique du livre de paie (STORY-1092 ; lu par 1145)
+    'paie.periode.cloture-demandee@1', // « Prévenir l'associé » : la paie du mois est prête à clôturer (STORY-1355)
+    'paie.referentiel-social.publie@1', // une version du référentiel social du Togo, fait de la plateforme (STORY-1355)
+    'paie.referentiel-social.retire@1', // une version programmée retirée avant son effet, fait de la plateforme (AP-53)
   ],
   consomme: [
     'etat-publie.changed.essai@1', // la garde (AD-24), dans l'espace d'essai
