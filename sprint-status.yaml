@@ -3801,7 +3801,7 @@ reserved_ranges:
       (#1943) ; à intégrer par le poste 1 après #10.
 
   - range: "PRA-102"
-    status: "in-progress"
+    status: "code"
     owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écran la fiche « répondre pendant l’appel » ; prospera-app"
     source_doc: "prospera-stories/frontend-stories/PRA-102.md"
     reserved_on: "2026-12-25"
@@ -3811,7 +3811,9 @@ reserved_ranges:
       (§1.11 point 1). Branche de base `origin/dev` de prospera-app, PR non fusionnée, Integration Gate au poste 1.
       ⛔ Aucun code avant la validation par le PO du bloc 2 de la maquette modulaire assurance (DP-9 révisé le 25/12 : la
       démo prospera-assurance n’est pas une maquette ; source d’idées, à ne pas recopier).
-      Fiche écrite juste avant le code.
+      Fiche écrite avant le code (#1972).
+      CODÉE le 2026-12-25 : prospera-app #12 (branche pra-102, base pra-101, non fusionnée) ; à intégrer par le poste 1
+      après #11.
 
   - range: "PRA-103"
     status: "in-progress"
