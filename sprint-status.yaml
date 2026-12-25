@@ -796,8 +796,8 @@ reserved_ranges:
     reserved_on: "2026-12-24"
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), lot 9, codée le 2026-12-25 sans Docker : prospera-sinistres-service PR
-      #56 (`MNV-1350`, tête `ed8db46`, base `MNV-1349`), non fusionnée. Le dossier BLOQUE est suspendu, 37 et 38 ouvertes
-      par la revue, escalade du corporel, jamais « fraude » vers l'extérieur ; table intacte ; 54 mutations rouges. À
+      #56 (`MNV-1350`, tête `a996a0b`, base `MNV-1349`), non fusionnée. Le dossier BLOQUE est suspendu, 37 et 38 ouvertes
+      par la revue, escalade du corporel, jamais « fraude » vers l'extérieur ; table intacte ; la garde recalcule le score avant tout geste sensible ; 69 mutations rouges. À
       intégrer par le poste 1 après #55 : reste `docker compose up`, suites Kafka et de câblage, rattrapage des dossiers
       existants, rebase de la pile. Fiche : stories/STORY-1350.md.
   - range: "STORY-1349"

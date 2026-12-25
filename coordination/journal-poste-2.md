@@ -245,3 +245,12 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
   `droitsEffectifs` (`platform-catalog-service`) est faite dans la story et non plus demandée à B.
 - **STORY-1363 (25/12)** : fiche et contrat posés. 4 droits `expertises:*` neufs au manifeste `expertises` (version inchangée) : `historique:consulter`, `mission:creer`, `mission:consulter`, `mission:arbitrer`.
 - **STORY-1364 (25/12)** : code. Une version publiée après coup ne se trie pas par date d'effet : la dernière publiée applicable gagne (D-1364-1).
+
+## Demande à `assurance` — provision à zéro à la confirmation de fraude (FR-133, AD-11 ; STORY-1350, 25/12)
+
+**Constat** : aucun fait ne porte la confirmation. `sinistres.dossier.changed@1` ne dit que le statut (la transition 38 donne `REJETE`, comme tout refus, et conclure la revue ne change pas le statut) ; `sinistres.fraude.signalee@1` n'est pas publié. `assurance` ne peut donc rien mettre à zéro aujourd'hui. **Rien n'est codé des deux côtés.**
+
+1. **Côté `sinistres`** (à coder avec la suite) : publier `sinistres.fraude.confirmee@1`, une fois, dans la transaction qui pose `REVUE_CONFIRME` (`suspension/suspension-du-dossier.ts`) ; charge : `eventId`, `schemaVersion`, `occurredAt`, `organisationId`, `dossierId`, `reference`, `volet`, `branche`, `confirmeeLe`, `versionEtat` ; ni texte libre, ni auteur, ni montant. Schéma à ajouter à `contrat/schemas/` et à `ORIGINE-DES-SCHEMAS.json`.
+2. **Côté `assurance`** : consommer ce fait et écrire le mouvement qui ramène à zéro la provision du dossier (motif dédié `FRAUDE_CONFIRMEE`, auteur système), idempotent par dossier ; sans provision, rien.
+3. **Exception** (FR-121, art. 237) : ne pas mettre à zéro un dossier `CORPOREL` tant que l'offre légale à la victime reste due. *Défaut : tout `CORPOREL` est laissé en l'état et signalé à la direction.*
+4. **À décider** : une proposition de provision reçue après la confirmation. *Défaut : `assurance` l'écrit, une personne l'ayant proposée.*
