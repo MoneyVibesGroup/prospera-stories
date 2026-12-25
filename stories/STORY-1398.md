@@ -1,10 +1,10 @@
 # STORY-1398 : sur site, le catalogue dépose lui-même les règles et les plans livrés avec la version signée
 
-Status: proposed. Fiche écrite le 2026-12-25 par A en relais, à relire par B avant le code. Rien n'est joué.
+Status: proposed. Fiche écrite le 2026-12-25 par A en relais, relue par B le même jour : d'accord pour coder.
 
 **Complexité :** moyenne (le catalogue, plus la fabrication)
 
-**Épic :** EPIC-148. **Dépôts :** `platform-catalog-service` ; `prospera-plateforme` (garde de publication) ; `prospera-fiscal-service` (une liste).
+**Épic :** EPIC-148. **Dépôts :** `platform-catalog-service` ; `prospera-plateforme` (garde de publication) ; `prospera-fiscal-service` et `balance-service` (la liste des paquets fiscaux).
 **Dépend de :** 1391 (le droit suit la version en service). **Avant :** la première installation chez un client.
 **Remplace :** la part « référentiels » de l'AC-9 de STORY-1375.
 
@@ -36,19 +36,20 @@ Le catalogue porte un dossier `referentiels-livres/` et son index, écrits par u
 | AC-8 | ⛔ **Le dépôt n'empêche jamais le catalogue de démarrer.** Stockage absent ou disque plein : le service démarre, la santé le dit, le dépôt se retente (1 minute, puis de plus en plus tard, 1 heure au plus) | essais des deux pannes, puis reprise |
 | AC-9 | **Un dépôt n'avance aucun droit** : 1391 seule en décide. Mais après un dépôt neuf, la projection de la licence est relancée tout de suite, sans attendre l'annonce du lendemain | essai : version annoncée d'abord, dépôt ensuite |
 | AC-10 | **Un retour en arrière ne retire rien** : l'ancienne image livre moins, ce qui est posé reste | essai |
-| AC-11 | **À la fabrication** : chaque couple dit par `referentielsServis()` de balance, bilan et fiscal a ses octets dans l'image du catalogue ; sinon la publication est refusée, `REFERENTIEL_NON_LIVRE`, avec le service, le code et la version | garde de publication |
+| AC-11 | **À la fabrication** : chaque couple dit par `referentielsServis()` de balance, bilan et fiscal a ses octets dans l'image du catalogue ; sinon la publication est refusée, `REFERENTIEL_NON_LIVRE`, avec le service, le code et la version. Balance et fiscal disent tous deux les paquets `fiscal-*` : un couple dit par un seul des deux est refusé, `REFERENTIEL_FISCAL_EN_DESACCORD` | garde de publication |
 | AC-12 | **À la fabrication** : un couple déjà livré ne change jamais d'octets sous le même numéro | essai du catalogue, empreintes gelées |
-| AC-13 | **Preuve entière** : base et stockage vides, le catalogue démarre, un module s'installe, un exercice 2027 charge son paquet fiscal par `artifactUri` | vrai MongoDB et vrai MinIO, étape à part, Docker |
+| AC-13 | **Retirer une version reconnue fausse.** L'index porte une liste de retraits, écrite à la main et relue : code, version, motif. Au démarrage, sur site, la version passe `DEPRECATED` par le chemin existant. Rejouable, et jamais de retour à `ACTIVE`, même par une image plus ancienne. Un droit ou un exercice qui l'a déjà la garde | essais : version posée puis retirée ; retirée puis rejouée ; image d'avant |
+| AC-14 | **Preuve entière** : base et stockage vides, le catalogue démarre, un module s'installe, un exercice 2027 charge son paquet fiscal par `artifactUri` | vrai MongoDB et vrai MinIO, étape à part, Docker |
 
 La santé dit `referentiels` : `DEPOSES`, `EN_ATTENTE` ou `EN_CONFLIT`, avec les couples en cause. Elle reste à 200 : un 503 ferait tomber les services qui attendent le catalogue, donc l'installation entière.
 
-## Quatre points à relire par B
+## Quatre points, acceptés par B le 2026-12-25
 
 1. **Personne ne dit servir les paquets `fiscal-*`.** Balance et bilan listent leurs plans ; le fiscal liste `syscohada-revise`, le seul code que ses formats de dépôt nomment, et lit les `fiscal-*` au stockage. Deux conséquences : AC-11 ne les couvre pas, et un code que personne ne dit ne bouge pas (règle de 1391), donc **une nouvelle année fiscale n'arriverait jamais chez un client déjà installé**.
-   Proposé : le fiscal, qui fabrique ces paquets (`scripts/paquets-lf/construire.mjs`), en écrit aussi la liste (code et version), embarquée dans son image et rendue par `referentielsServis()`. Un essai relit chaque paquet listé avec le vrai lecteur. Les octets se copient depuis balance, qui les publie ; les deux dépôts doivent porter la même empreinte.
+   Retenu : balance et fiscal les disent tous deux, avec les mêmes codes et versions. Balance les tire de son registre (`paquet-fiscal-registry.ts`). Le fiscal, qui fabrique ces paquets (`scripts/paquets-lf/construire.mjs`), en écrit la liste, embarquée dans son image et rendue par `referentielsServis()`. Un essai relit chaque paquet listé avec le vrai lecteur. Les octets se copient depuis balance, qui les publie ; les deux dépôts doivent porter la même empreinte.
 2. **Le chemin de STORY-149 a un piège ici.** Il donne à chaque objet un nom tiré au hasard, et l'efface si la fiche existe déjà. Pour AC-5 et AC-6, l'objet livré porte son empreinte dans son nom (`referentiels/<code>/<version>/<sha256>.json`) : la réécriture tombe au même endroit. Mais alors l'effacement du perdant détruirait l'objet du gagnant : il ne se fait pas pour un dépôt livré. Le dépôt par la console ne change pas.
-3. **`publishedBy` ne peut pas dire le numéro de Prospera au premier démarrage** : le catalogue l'apprend de l'agent, après. Une variable qui le porterait ferait recréer le service à chaque version (AC-5 de 1375). Proposé : `livraison:<empreinte de l'index>`. L'index est dans l'image, l'image est au manifeste signé : on remonte à la version. Le journal dit les deux dès que la version est connue.
-4. **Déprécier sur site n'existe pas.** Rien ne peut y retirer des règles reconnues fausses : la console est fermée. Hors de cette story ; l'index pourrait le porter plus tard. À prévoir avant la première correction de ce genre.
+3. **`publishedBy` ne peut pas dire le numéro de Prospera au premier démarrage** : le catalogue l'apprend de l'agent, après. Une variable qui le porterait ferait recréer le service à chaque version (AC-5 de 1375). Retenu : `livraison:<empreinte de l'index>`. L'index est dans l'image, l'image est au manifeste signé : on remonte à la version. Le journal dit les deux dès que la version est connue.
+4. **Déprécier sur site n'existe pas.** Rien ne peut y retirer des règles reconnues fausses : la console est fermée. Ajouté à cette story par B : AC-13.
 
 ## Hors de cette story
 
