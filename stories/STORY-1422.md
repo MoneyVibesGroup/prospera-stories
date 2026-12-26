@@ -1,6 +1,6 @@
 # STORY-1422 : ne pas figer une liasse en silence quand l’impôt n’a pas été contrôlé
 
-Status: ready-for-dev (groupe A) — fiche écrite le 2026-12-26 **avant le code**.
+Status: in-progress (groupe A) — fiche écrite le 2026-12-26 **avant le code**.
 
 **Nature :** contrat, puis écran. **Complexité :** moyenne.
 **Dépôts :** `prospera-bilan-service`, puis `prospera-frontend-expert-comptable` avec FE-078.
@@ -8,7 +8,7 @@ Status: ready-for-dev (groupe A) — fiche écrite le 2026-12-26 **avant le code
 **Accords :** demandé par Fable le 26/12 par délégation de l’utilisateur ; mis à part et délimité par C, responsable de bilan (26/12).
 C relit avant tout dépôt de lot.
 **Quand :** après STORY-1413. ⛔ **Serveur et écran livrés ensemble** : l’écran d’aujourd’hui ne sait pas envoyer la confirmation, et le
-figement répondrait `422`.
+figement répondrait `422`. La PR du bilan et celle de FE-078 se fusionnent et se déploient dans la même livraison, jamais l’une sans l’autre.
 
 ---
 
@@ -40,7 +40,21 @@ service qu’il n’a pas demandé.
 
 - « Prospera n’a pas calculé l’impôt de cet exercice : ce contrôle n’a pas été fait. Faites-le vous-même avant de figer. »
 - Case : « Je fige cette liasse sans le contrôle de l’impôt par Prospera. »
-- Restent à arbitrer : les textes d’AC-2 et d’AC-3.
+- AC-2, AC-3 et les autres motifs : arbitrés par Fable le 26/12. Dans le code, ils sont tous dans `impot-non-controle.ts` (bilan).
+
+## Précisions acceptées par C (26/12)
+
+- **Abonnement expiré** : une confirmation est demandée. Ce cabinet avait le calcul, le contrôle aurait dû être fait.
+- **La raison reste avec la liasse** (`raisonSansImpot`, `motif`), confirmation ou non : la version figée dit d’elle-même que les contrôles
+  nº 3 et nº 5 n’ont pas été faits. Une version figée avant cette story garde son empreinte et n’en porte pas.
+- **Jeton absent, ou refusé par balance (`401`)** : une panne (`503`), pas un droit manquant.
+- **Deux lectures refusées pour des motifs différents** : le refus le plus exigeant décide (il bloque, il se confirme, il se dit).
+- **Dossier pas encore connu de balance** : confirmation demandée, et la phrase dit d’attendre quelques minutes avant de cocher.
+
+## Limite connue
+
+`BALANCE_NOT_ENTITLED` sort aussi tant que l’état du module n’est pas encore arrivé chez balance. Pendant ce court moment, la phrase
+« ne fait pas partie de l’abonnement de votre cabinet » peut être fausse, et la liasse se fige sans geste. La raison reste avec elle.
 
 ## Preuves attendues
 
