@@ -50958,7 +50958,7 @@
     PAYS_SANS_REGLES: ["Pays sans règles", "Les règles de dépôt de ce pays ({pays}) ne sont pas encore publiées dans Prospera. Ce dossier peut avoir des échéances : suivez-les hors de Prospera.", ""],
     ANNEE_SANS_REGLES: ["Année sans règles", "Les règles de dépôt du {pays} pour {annee} ne sont pas encore publiées dans Prospera. Les échéances de l'exercice {annee} ne sont donc pas calculées ; elles le seront quand ces règles seront publiées. D'ici là, suivez-les hors de Prospera. Les échéances des autres exercices sont plus bas.", ""]
   };
-  var GROUPES094 = [["retard", "En retard"], ["nonconsigne", "Dépôts non consignés"], ["sansdate", "Sans date"], ["avenir", "À venir"]];
+  var GROUPES094 = [["retard", "En retard"], ["nonconsigne", "Dépôts non notés"], ["sansdate", "Sans date"], ["avenir", "À venir"]];
   function periode094(p) { var m = p.split("-"); return m[1] ? MOIS094[Number(m[1]) - 1] + " " + m[0] : "exercice " + p; }
   function groupe094(o) { return o.depotNonConsigne ? "nonconsigne" : !o.echeance ? "sansdate" : o.etatEcheance === "ECHEANCE_DEPASSEE" ? "retard" : "avenir"; }
   function pl094(n, un, des) { return n + "\u00a0" + (n > 1 ? des : un); }
@@ -50996,10 +50996,10 @@
   function situation094(o, g) {
     var p = function (cls, mot, sous) { return '<span class="a9-st ' + cls + '">' + mot + '</span>' + (sous ? '<br><span class="f188-mute">' + sous + '</span>' : ""); };
     if (o.depot) return 'Dépôt noté le ' + d(o.depot.le) + (o.depot.par ? ' par ' + esc(o.depot.par) : "");
-    if (g === "nonconsigne") return p("A_VALIDER", "Dépôt non consigné", "Échéance passée avant l'arrivée de ce dossier dans Prospera. Si la déclaration a été déposée, consignez le dépôt. Sinon, elle est en retard.");
+    if (g === "nonconsigne") return p("A_VALIDER", "Dépôt non noté", "Échéance passée avant l'arrivée de ce dossier dans Prospera. Si la déclaration a été déposée, notez le dépôt. Sinon, elle est en retard.");
     if (g === "sansdate") return '<span class="f188-mute">' + (o.motifNonDerivable === "CLOTURE_NON_CALENDAIRE" ? "Prospera n'a pas de règle confirmée pour un exercice clos à une autre date que le 31 décembre." : "Prospera n'a pas de règle confirmée pour une entreprise individuelle au régime réel.") +
       " Cette déclaration reste à déposer : vérifiez sa date auprès de l'administration fiscale et suivez-la hors de Prospera.</span>";
-    if (g === "retard") return p("INCONNU", "En retard", "depuis " + pl094(-o.joursRestants, "jour", "jours") + (o.rejet ? " · dépôt rejeté le " + d(o.rejet.rejeteLe) + ", à redéposer" : " · aucun dépôt consigné dans Prospera"));
+    if (g === "retard") return p("INCONNU", "En retard", "depuis " + pl094(-o.joursRestants, "jour", "jours") + (o.rejet ? " · dépôt rejeté le " + d(o.rejet.rejeteLe) + ", à redéposer" : " · aucun dépôt noté dans Prospera"));
     var E = { PREPAREE: ["VALIDE", "Préparée"], EN_RETARD_DE_PREPARATION: ["PARTIEL", "Préparation en retard"], PAS_ENCORE_PREPAREE: ["A_VALIDER", "Pas encore préparée"] }[o.etatEcheance];
     return p(E[0], E[1], o.joursRestants === 0 ? "<b>à déposer aujourd'hui</b>" : "dans " + pl094(o.joursRestants, "jour", "jours"));
   }
@@ -51012,7 +51012,7 @@
     var T = ["Dossier", "Obligation", "Échéance", "Situation", "Geste"];
     return '<div class="a9-x"><table class="tbl a9-t ins-pile a9-t094"><thead><tr>' + T.map(function (t) { return "<th>" + t + "</th>"; }).join("") + "</tr></thead><tbody>" + L.map(function (o) {
       var ouvert = s.risque === o.obligationId;
-      var geste = o.depot ? btn("Voir le dépôt", 'data-a9-goto="bilan"') : g === "nonconsigne" ? (droit ? btn("Consigner le dépôt", 'data-a9-goto="atelier"') : "") :
+      var geste = o.depot ? btn("Voir le dépôt", 'data-a9-goto="bilan"') : g === "nonconsigne" ? (droit ? btn("Noter le dépôt", 'data-a9-goto="atelier"') : "") :
         g === "retard" ? btn("Voir le risque estimé", 'data-a9-a="risque" data-a9-id="' + o.obligationId + '" aria-expanded="' + ouvert + '"') + btn("Ouvrir", 'data-a9-goto="atelier"') : btn("Ouvrir", 'data-a9-goto="atelier"');
       var c = ["<b>" + esc(o.raisonSociale) + "</b>", esc(o.libelle) + '<br><span class="f188-mute">' + periode094(o.periode) + "</span>", date094(o), situation094(o, g), geste && '<span class="a9-gestes">' + geste + "</span>"];
       return '<tr' + (g === "retard" ? ' class="a9-urg"' : "") + ">" + c.map(function (v, i) { return '<td class="' + (i === 0 ? "tete" : i === 4 ? "nolab" : "") + '" data-th="' + T[i] + '">' + (v ? '<span class="a9-cv">' + v + "</span>" : "") + "</td>"; }).join("") + "</tr>" +
@@ -51040,13 +51040,13 @@
       h += '<div class="a9-tools">' + choix + "<label>Année déclarée " + sel("annee", [["2026", "2026"], ["2025", "2025"]], s.annee) + "</label></div>";
       var D094 = duDossier.filter(function (o) { return o.periode.slice(0, 4) === s.annee; });
       return h + (D094.length ? lignes094(D094, s, "depot", droit) : etat("empty", "vide", "Aucun dépôt noté", "Aucun dépôt n'est noté pour " + s.annee + " dans ce choix.", "")) +
-        '<p class="f188-mute a9-pied">Un dépôt noté dit qu\'une personne du cabinet l\'a consigné, pas que l\'administration l\'a accepté.</p>';
+        '<p class="f188-mute a9-pied">Un dépôt est noté par une personne du cabinet : cela ne dit pas que l\'administration l\'a accepté.</p>';
     }
     var par = { retard: [], nonconsigne: [], sansdate: [], avenir: [] };
     duDossier.forEach(function (o) { par[groupe094(o)].push(o); });
     if (!L.length) return h + etat("empty", "vide", "Aucune échéance à déposer dans ce calendrier", s.v === "vide" ? "Les dossiers listés plus haut peuvent en avoir : leur calendrier n'est pas complet." : "", btn("Ouvrir les dossiers clients", 'data-a9-goto="dossiers"'));
     var jour = par.avenir.filter(function (o) { return o.joursRestants === 0; }).length, k = function (n, t) { return '<div class="wstat"><b>' + n + "</b><span>" + t + "</span></div>"; };
-    h += '<div class="f188-kpis">' + k(par.retard.length, "en retard") + k(jour, "à déposer aujourd'hui") + (par.sansdate.length ? k(par.sansdate.length, "sans date") : "") + (par.nonconsigne.length ? k(par.nonconsigne.length, par.nonconsigne.length > 1 ? "dépôts anciens non consignés" : "dépôt ancien non consigné") : "") + "</div>";
+    h += '<div class="f188-kpis">' + k(par.retard.length, "en retard") + k(jour, "à déposer aujourd'hui") + (par.sansdate.length ? k(par.sansdate.length, "sans date") : "") + (par.nonconsigne.length ? k(par.nonconsigne.length, par.nonconsigne.length > 1 ? "dépôts anciens non notés" : "dépôt ancien non noté") : "") + "</div>";
     h += '<div class="a9-tools">' + choix + "<label>Voir " + sel("filtre", [["", "Toutes les échéances"]].concat(GROUPES094), s.filtre) + "</label></div>";
     var corps = GROUPES094.filter(function (g) { return par[g[0]].length && (!s.filtre || s.filtre === g[0]); }).map(function (g) {
       return '<section aria-label="' + g[1] + '"><h4 class="a9-h4 a9-grp">' + g[1] + ' <span class="f188-mute">' + par[g[0]].length + "</span></h4>" + lignes094(par[g[0]], s, g[0], droit) + "</section>";
