@@ -41,16 +41,27 @@ avant de reprendre. Aucune perte de données attendue : un fait non parti reste 
 | AC-4 | Le signal est écouté dès la première ligne du démarrage : un service qui attend encore MongoDB s'arrête aussitôt (relevé par B) ; un essai garde cet ordre dans `main.ts` |
 | AC-5 | Prouvé sur la vraie image : `docker stop` ne finit jamais par le code 137, Kafka en marche, Kafka coupé, ou MongoDB absent au démarrage |
 | AC-6 | Un seul code pour tous : le paquet commun, pas une copie par dépôt |
+| AC-7 | Chaque composition écrit son délai d'arrêt (`stop_grace_period: 15s`) : celui de la machine varie (10 s sur un serveur Linux, 3 s mesurées sur Docker Desktop) |
 
 ## Le correctif
 
 `src/arret-propre.ts` et ses essais, écrits dans `prospera-notification-service`, commit `563c7b1` : `ecouterLArret()` en première
 ligne de `bootstrap()`, puis `arret.confier(app, journal)` dès que l'application existe ; limite de 8 s. Il remplace `enableShutdownHooks()` là où il est posé : les deux ensemble fermeraient deux fois.
 
+## Preuve sur la vraie image (notification, 26/12/2026, 10 s accordées)
+
+| Cas | Avant (`69fca18`) | Après (`563c7b1`) |
+|---|---|---|
+| Kafka en marche, 14 groupes | tué, code 137 | code 0 en 5,6 s |
+| Kafka coupé | non joué | code 0, `ARRET_COUPE après 8000 ms` |
+| MongoDB absent au démarrage | non joué | code 0 en 1,1 s |
+
+⚠️ Sur un poste, jouer cette preuve avec `docker run --stop-timeout 10` ou `docker stop -t 10` : sans cela, Docker Desktop tue à 3 s.
+
 ## Répartition proposée
 
 - **B :** le mettre dans le paquet commun ; comptabilité, ia, dossier, admin-panel, expert-comptable.
 - **A :** auth, platform-catalog, balance, bilan, kyc, cabinet. **C :** fiscal, paie.
 - **Accord du 26/12 :** B publie le paquet après la preuve sur la vraie image ; A, C et D raccordent alors leurs services, sans copie.
-- **D :** notification (écrite, à prouver sur l'image), document, ventes, pilotage, microfinance.
+- **D :** notification (écrite, prouvée sur l'image), document, ventes, pilotage, microfinance.
 - **Pas maintenant :** assurance, sinistres, liaison-assureur, terrain, recouvrement, croissance, reseau, assureur-fictif, paiement.
