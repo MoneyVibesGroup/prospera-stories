@@ -21,10 +21,10 @@ Status: in-progress — fiche écrite le 2026-12-26 par C. Dossier et première 
 | # | Critère d'acceptation | État |
 |:--:|---|---|
 | AC-1 | Deux exercices qui se suivent n'ont jamais le même nom. Un exercice qui finit avant le 31 décembre nomme son dernier jour (« 2025 au 30-06 ») ; les autres noms ne changent pas | écrit, dossier #87 |
-| AC-2 | Chacun des deux exercices a sa liasse, son budget EBNL et sa garde d'exercice clos | par AC-1 ; à prouver sur MongoDB |
+| AC-2 | Chacun des deux exercices a sa liasse, son budget EBNL et sa garde d'exercice clos | par AC-1 ; la liasse est prouvée sur MongoDB (bilan #265, 2/2) ; le budget et la garde restent à y prouver |
 | AC-3 | La comparaison et la consultation du bilan suivent les dates, pas les noms | écrit, bilan |
-| AC-4 | Dans la balance, les six lignes rangées par année se rangent par exercice du dossier ; la limite d'imputation du premier exercice ne s'applique pas au second | à écrire |
-| AC-5 | Le financement trouve un exercice à cheval ou court par ses dates, et ne compare pas 6 mois à 12 comme deux années pleines | à écrire |
+| AC-4 | Dans la balance, les six lignes rangées par année se rangent par exercice du dossier ; la limite d'imputation du premier exercice ne s'applique pas au second. Les écrans qui rangent par année suivent ce contrat : pertes, déficits et impôt de l'atelier (`fiscal-pertes.tsx`, `fiscal-deficits.tsx`, `fiscal-impot.tsx`), clôture du mois (`blocs.tsx`), régime dérogatoire du dossier. L'année y sert aussi au report des pertes | serveur à écrire par C, après balance #233 et #234 ; écrans par A, après le contrat |
+| AC-5 | Le financement trouve un exercice à cheval ou court par ses dates, et ne compare pas 6 mois à 12 comme deux années pleines. Le plan mensuel paie les acomptes d'impôt au bon mois, et une année sans clôture couverte par un exercice long n'est pas réclamée à la banque | écrit, bilan, pas encore passé au lot |
 | AC-6 | L'écran des états EBNL trie sur les dates (`src/features/bilan/lib/ebnl.ts`) | pris par A, branche `fe-seconde-liasse` |
 
 ## Choix faits par C

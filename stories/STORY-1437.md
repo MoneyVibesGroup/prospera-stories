@@ -32,7 +32,7 @@ Status: proposed — fiche écrite le 2026-12-26 par C, relue par A, choix et te
 | AC-10 | L'écran travaille en deux temps : dates et motif, puis « Ce qui va changer », calculé par le serveur sans rien écrire, avec TOUS les refus d'un coup. La confirmation revérifie tout |
 | AC-11 | Un exercice ouvert par erreur et resté vide se supprime : même contrôle « rien ne s'appuie dessus », sans motif, tracé au journal. Livré en dernier ; c'est le morceau qui glisse si la story déborde |
 | AC-12 | La balance validée reste dans l'historique, sur ses anciennes dates, et une nouvelle est à valider. Dès la correction, plus aucun lecteur ne la choisit : nouvelle liasse, à-nouveaux de l'exercice suivant, fiscal, colonne N-1. Partout, les dates de la balance se comparent à celles de l'exercice ; un essai par lecteur |
-| AC-13 | Une liasse en brouillon montée sur cette balance passe « à revoir ». `bilan-service` refuse de la figer tant qu'elle n'est pas sur une balance validée aux nouvelles dates. Jamais figée : elle se supprime puis se refait. Déjà figée une fois, puis rouverte : elle reprend la nouvelle balance, geste livré par la story « une liasse rouverte reprend la balance corrigée » (fiche de C du 26/12), qui passe AVANT celle-ci |
+| AC-13 | Une liasse en brouillon montée sur cette balance passe « à revoir ». `bilan-service` refuse de la figer tant qu'elle n'est pas sur une balance validée aux nouvelles dates. En brouillon, jamais figée ou rouverte : elle reprend la nouvelle balance, geste livré par STORY-1438, qui passe AVANT celle-ci |
 | AC-14 | Tant qu'aucune balance n'est validée sur les nouvelles dates, un rappel reste sur l'écran des exercices et sur celui des balances |
 
 ## Lu dans le code après l'arbitrage (26/12/2026)
@@ -126,9 +126,7 @@ Entre accolades : ce que l'écran remplace. Les dates s'écrivent en toutes lett
 | État | Geste suivant |
 |---|---|
 | Aucune balance validée sur les nouvelles dates | « Validez d'abord une balance sur les nouvelles dates ({début} → {fin}). » |
-| Balance validée, liasse jamais figée, administrateur du cabinet | « Une balance est validée sur les nouvelles dates. Supprimez ce brouillon, puis préparez la liasse sur cette balance, dans l'onglet « Validation ». » |
-| Balance validée, liasse jamais figée, autre personne | « Une balance est validée sur les nouvelles dates. Demandez à l'administrateur du cabinet de supprimer ce brouillon, puis préparez la liasse sur cette balance. » |
-| Balance validée, liasse déjà figée une fois | « Une balance est validée sur les nouvelles dates. Reprenez-la dans cette liasse, puis figez. » |
+| Balance validée sur les nouvelles dates (tout le monde, liasse jamais figée ou rouverte) | « Une balance est validée sur les nouvelles dates. Choisissez-la dans « Balance source », puis reprenez-la dans cette liasse. » |
 
 ### Suppression d'un exercice vide
 
