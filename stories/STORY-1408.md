@@ -61,7 +61,7 @@ Ce qui est déjà écrit, à ne pas refaire : STORY-1379, front `98e3a1a` (branc
 | AC-14 | L'image tourne sans être racine, en lecture seule, sans secret dedans ni dans sa composition | garde de publication, `docker inspect` |
 | AC-15 | ⛔ **Un cabinet neuf peut vraiment travailler** : du premier administrateur (1379) à un bilan ouvert, dans l'essai **et dans le réel**. ⛔ **Bloqué par STORY-1410** | parcours entier, vrai Docker |
 | AC-16 | **Rien ne change sur l'hébergé** pour qui s'en sert ; seuls les noms des réglages changent (AC-2) | les mêmes parcours en `PLATEFORME`, suite entière du front |
-| AC-17 | **À la racine de l'adresse, l'application du cabinet** (1374, AC-6 amendé). Le choix entre elle et la coque se lit dans le **manifeste signé**, jamais dans un réglage posé chez le client ; une installation n'a qu'une des deux | essai : manifeste avec l'une, avec l'autre, avec les deux (refusé) |
+| AC-17 | **À la racine de l'adresse, l'application du cabinet** (1374, AC-6 amendé). Le choix entre elle et la coque se lit dans ce qui est **signé**, jamais dans un réglage posé chez le client ; une installation n'a qu'une des deux. ⚠ Le manifeste de version est le même pour tous les clients : il dit **quels modules** chaque écran sert (`raccordement.modules`), et la licence signée dit lesquels sont ouverts | essai : la licence d'un cabinet, celle d'un autre métier ; l'application du cabinet lancée, la coque ne l'est pas |
 
 ## Comment (proposé)
 
@@ -78,7 +78,7 @@ Ce qui est déjà écrit, à ne pas refaire : STORY-1379, front `98e3a1a` (branc
 |:--:|---|---|
 | 1 | Le dossier de conformité, dans l'espace réel | **kyc-service n'est pas exigé sur site, mais le verrou reste** : il s'ouvre sur une attestation de contrôle portée par l'ordre de naissance signé. Une story à part, **STORY-1410**, qui bloque l'AC-15 |
 | 2 | expert-comptable-service | **On s'en passe sur site.** « Conformité » et « Abonnement » ne sont pas au menu. Une adresse tapée à la main ne donne ni page blanche ni erreur, mais le texte ci-dessous |
-| 3 | Qui répond à la racine | **L'application du cabinet.** Une installation n'a qu'une des deux, et le choix est dans le manifeste signé. STORY-1374, AC-6, est amendée |
+| 3 | Qui répond à la racine | **L'application du cabinet.** Une installation n'a qu'une des deux, et le choix est dans le manifeste signé (AC-17 dit comment). STORY-1374, AC-6, est amendée |
 | 4 | L'espace du client du cabinet (`/espace`) | **Pas dans la première installation** : il ouvrirait l'installation à des personnes de dehors, par internet. Sa story viendra. Retirer l'entrée du menu ne suffit pas : voir AC-10 et AC-12 |
 
 Textes, au mot près :
