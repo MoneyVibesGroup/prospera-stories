@@ -42,9 +42,9 @@ L'ordre part **en entier** chez le client : tout ce qu'on y mettrait de plus, il
 | AC-3 | L'ordre ne porte que les quatre valeurs du tableau. Ni le nom de qui a contrôlé, ni une pièce, ni sa référence ne sortent de la centrale : ni ordre, ni journal, ni bilan, ni réponse à l'agent. **Le nombre tiré au hasard de l'attestation y reste aussi** : parti avec l'ordre, il ne protégerait plus rien | essai à valeur témoin, de la centrale au catalogue |
 | AC-4 | Les deux approbateurs voient l'attestation entière. L'empreinte qu'ils approuvent la couvre : une attestation changée entre-temps fait refuser l'approbation (`ORDRE_DIFFERENT`). Qui a contrôlé peut être l'un des deux ; la règle des deux personnes ne bouge pas | essai, mutation |
 | AC-5 | Le catalogue publie `kyc.status.changed` v1, `APPROVED`, **par son outbox, dans la même transaction que l'issue de l'ordre**, dans l'essai comme dans le réel. Pas d'attestation signée : **pas d'événement, tout reste fermé** | essai ; coupure entre les deux gestes |
-| AC-6 | `eventId` tiré de l'instance et du numéro d'ordre, `occurredAt` = la date de l'ordre (`emisLe`) : les mêmes à chaque répétition. Aucun nom dans l'événement (`reviewedBy` absent) | essai : deux répétitions, octets identiques |
+| AC-6 | `eventId` tiré de l'instance et du numéro d'ordre, `occurredAt` = la date de l'ordre signé (`emisLe`). ⛔ **Une répétition garde les deux, ceux d'origine**, jamais la date du jour ni un identifiant neuf : sinon chaque répétition passerait pour un vrai changement, et les règles d'envoi partiraient à chaque fois. Aucun nom dans l'événement (`reviewedBy` absent) | essai : **deux passes de répétition**, à des jours différents, un redémarrage entre les deux : mêmes `eventId` et `occurredAt`, octets identiques ; une mutation par champ |
 | AC-7 | Le fait est **redit** au démarrage du catalogue et avec l'annonce régulière de l'agent (toutes les 24 h) | essai ; un module posé six mois plus tard s'ouvre |
-| AC-8 | Une répétition est sans effet pour les six services : marqueur d'`eventId` présent, ou oublié après 30 jours | essai sur chaque projection, avant et après l'oubli |
+| AC-8 | Une répétition est sans effet pour les six services : marqueur d'`eventId` présent, ou oublié après 30 jours. **Une base recréée la relit** et s'ouvre : le marqueur est dans la même base que le statut | essai sur chaque projection : avant l'oubli, après l'oubli, puis base vidée avec un groupe déjà avancé sur le bus |
 | AC-9 | ⛔ **Passé 72 heures, une répétition n'envoie aucun message.** Vrai seulement une fois notification corrigée (section plus bas). Avant, une personne ajoutée pendant ces 72 heures peut recevoir le message : accepté par B | essai : une règle sur `kyc.status.changed`, une personne ajoutée après 72 heures, puis une répétition : rien ne part |
 | AC-10 | **Hébergé : le catalogue ne publie jamais ce sujet**, et kyc-service reste le seul à le faire. Le réglage est `INSTANCE_HEBERGEMENT`, imposé par la plateforme (1379) | essai en `PLATEFORME`, attestation présente : rien ne sort |
 | AC-11 | **Réel sur site, avec attestation : le cabinet travaille**, d'un dossier à un bilan. Sans elle, l'ordre est refusé | parcours entier, vrai Docker |
@@ -67,13 +67,15 @@ L'ordre part **en entier** chez le client : tout ce qu'on y mettrait de plus, il
 - **Le catalogue ne garde aujourd'hui de l'ordre que numéro, empreinte et état** (`ordres_traites`). Pour redire le fait, il garde aussi `emisLe` et les quatre valeurs : aucune n'est le nom d'une personne. Son outbox exige une transaction ; `finir` écrit aujourd'hui sans : à changer. ⚠ L'`eventId` y est **unique** et les lignes envoyées y restent : une répétition ne s'insère pas une seconde fois, elle remet la même ligne à envoyer.
 - **`previousStatus`** est obligatoire au contrat v1 : `PENDING_DOCUMENTS`, le même à chaque répétition. **`eventId`** y est dit « UUID v4 » : lui donner la forme d'un UUID ; aucune des six lectures n'en vérifie la version.
 - **Pourquoi redire (AC-7).** Les six services lisent déjà ce sujet depuis le début (`fromBeginning: true`, écrit à chaque abonnement ; le `false` par défaut de la supervision commune n'est donc pas la cause). Mais le bus de l'espace n'a **aucune durée réglée** : celle de Kafka par défaut, sept jours. Un module posé plus tard ne trouverait plus rien.
+- **Un `eventId` déjà vu ne gêne aucun des six services** (dossier, balance, bilan, fiscal, paiement, notification). Chacun écrit le marqueur et le statut dans **une seule transaction** : déjà vu, il l'ignore sans erreur et passe au message suivant ; base recréée, les deux manquent ensemble, et le fait s'applique. Dans ce dernier cas, le groupe a déjà avancé sur le bus : c'est la répétition qui rouvre, pas la relecture.
+- **`emisLe`, et non le jour où l'ordre est appliqué** : cette date est dans le document signé, la même dans les deux espaces. Le jour d'application, lui, changerait si le catalogue réappliquait l'ordre après une base perdue.
 - **L'annonce régulière existe** : l'agent redit la licence toutes les 24 h (`republicationHeures`), et le catalogue la reçoit. S'y accrocher, sans horloge de plus.
 - **Bus sans mot de passe** : confirmé (`PLAINTEXT`), et l'état publié y passe déjà sans signature. Qui pourrait forger ce fait pourrait déjà ouvrir un module : **pas un trou de plus**. Le catalogue, lui, ne croit que l'ordre signé.
 - **AD-17** : `kyc.status.changed` **n'est pas** dans le tableau des contrats nommés. C'est une ligne à ajouter, pas à changer : producteur kyc-service sur l'hébergé, le catalogue de chaque espace sur site, **jamais les deux au même endroit**. À écrire dans la spine avec le code.
 
 ## La correction de notification, à part
 
-⚠ **Le défaut existe déjà, sur l'hébergé aussi.** Ce n'est pas le travail de 1410 : 1410 la **suppose faite**, et D peut la prendre avant.
+⚠ **Le défaut existe déjà, sur l'hébergé aussi.** Ce n'est pas le travail de 1410 : 1410 la **suppose faite**. **Prise par D (chaîne notification).**
 
 **Le défaut.** Le lecteur qui déclenche les règles n'a aucun marqueur d'`eventId` (`declenchement-consumer.bootstrap.ts` le dit). Seule l'unicité de l'envoi protège, par règle et par destinataire. Un fait relu envoie donc le message à qui ne l'avait pas eu : une personne ajoutée depuis, une règle créée depuis, et tout le monde une fois le journal des envois purgé. Sur l'hébergé, il suffit d'un groupe recréé, qui relit le bus depuis le début ; sur site, la répétition de 1410 le ferait chaque jour.
 
@@ -87,7 +89,7 @@ L'ordre part **en entier** chez le client : tout ce qu'on y mettrait de plus, il
 | N-4 | Une panne d'un week-end ne perd rien : arrêté le vendredi soir, repris le lundi matin, tout part | essai |
 | N-5 | Les projections, elles, lisent toujours tout : un vieux fait ouvre encore un droit | essai |
 
-**Repère.** Réemployer la fonction qui existe, pas en écrire une de plus : la règle des 72 heures est déjà écrite deux fois, sur une seule constante, `DELAI_DE_PEREMPTION_MS` (`estPerimee` dans `alerte-echeance.ts`, `estAlertePerimee` dans `alertes-archives.ts`). La seconde ne demande que la date du fait : c'est elle qui sert ici. Ne pas prendre `estPerimee` de `demandes-de-pieces.ts` : même nom, autre règle (les relances seulement). La date arrive du bus en texte, déjà jugée valide par la lecture de l'enveloppe.
+**Repère.** Réemployer la règle des 72 heures qui existe, pas en écrire une de plus. La date arrive du bus en texte, déjà jugée valide par la lecture de l'enveloppe.
 
 ## Reste à l'utilisateur, ou à un juriste
 
