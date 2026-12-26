@@ -7083,6 +7083,7 @@
   .ins-porteur .un b { font-family: inherit; }
   .ins-porteur .un .ins-sub { font-family: var(--font-sans); white-space: normal; overflow: visible; }
   .ins-porteur .un .badge.ins-vous { display: inline-flex; font-family: var(--font-sans); font-size: 0.7rem; color: var(--foreground); }
+  .ins-adresse { font-size: 0.84rem; color: var(--foreground); margin: 0.35rem 0 0; line-height: 1.45; overflow-wrap: anywhere; }
   .ins-aide { font-size: 0.8rem; color: var(--muted-fg); margin: 0; line-height: 1.45; }
   .u-cell .un .ins-dg { display: inline-block; font-family: inherit; font-size: 0.68rem; color: var(--neutral-100); }
   .page[data-page="instance"] .badge-admin .d { background: var(--orange-500); }
@@ -7605,6 +7606,8 @@
                 <div class="states-demo" role="tablist" aria-label="Qui administre l'installation (démo)" data-ins-ctl="cas">
                   <button role="tab" data-v="plusieurs" aria-selected="true">Plusieurs</button>
                   <button role="tab" data-v="seul" aria-selected="false">Un seul</button>
+                  <button role="tab" data-v="invitee" aria-selected="false">Une invitée</button>
+                  <button role="tab" data-v="suspendue" aria-selected="false">Une suspendue</button>
                   <button role="tab" data-v="mixte" aria-selected="false">Invité et suspendu</button>
                   <button role="tab" data-v="noms" aria-selected="false">Noms manquants</button>
                   <button role="tab" data-v="personne" aria-selected="false">Personne</button>
@@ -7637,9 +7640,9 @@
 
               <div class="dc-note" data-note><b>STORY-1379 · le rôle « Administrateur de l'installation » (sur site seulement).</b> Une section à part dans « Rôles et droits », sous les membres : ce rôle ne remplace pas le rôle métier. <b>Hébergée</b> (par défaut, <code>instance.hebergement = PLATEFORME</code>) : rien ne change. Ruban « Sur site » pour la voir.
   <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
-  <li><b>Lecture</b> : <code>GET /api/v1/organizations/me/installation/administrateurs</code> rend <code>surSite</code>, <code>nom</code>, <code>explication</code>, <code>peutNommer</code>, <code>administrateurs[{userId, nom, etat, vous}]</code>, <code>rappel</code> (absent s'il n'a pas lieu d'être) et, si <code>peutNommer</code>, <code>candidats[{userId, nom, etat, email?}]</code> : <code>email</code> seulement quand le nom manque ou se répète. Titre, explication, rappel et refus sont les textes du serveur, montrés tels quels.</li>
+  <li><b>Lecture</b> : <code>GET /api/v1/organizations/me/installation/administrateurs</code> rend <code>surSite</code>, <code>nom</code>, <code>explication</code>, <code>peutNommer</code>, <code>administrateurs[{userId, nom, etat, vous}]</code>, <code>rappel</code> (tant qu'une seule personne est active ; la phrase dépend de <code>peutNommer</code> et de la seconde personne, invitée ou suspendue) et, si <code>peutNommer</code>, <code>candidats[{userId, nom, etat, email?}]</code> : <code>email</code> seulement quand le nom manque ou se répète. Titre, explication, rappel et refus sont les textes du serveur, montrés tels quels.</li>
   <li><b>Gestes</b> : donner (<code>PUT …/{userId}</code>), retirer (<code>DELETE …/{userId}</code>), si <code>peutNommer</code> seulement, et jamais sur la ligne « Vous ». Ils ne passent pas par le rôle métier : un collaborateur qui porte ce rôle nomme et retire comme les autres.</li>
-  <li><b>Refus</b>, dans la fenêtre : 409 <code>DERNIER_ADMINISTRATEUR_DE_L_INSTALLATION</code>, 403 <code>SON_PROPRE_COMPTE</code>, 403 <code>RESERVE_A_L_ADMINISTRATEUR_DE_L_INSTALLATION</code> (aussi en composant ou en attribuant un rôle qui contient un des six droits), 409 <code>MEMBRE_SUSPENDU</code>, 404 <code>MEMBRE_INTROUVABLE</code>. Dans « Utilisateurs », suspendre ou supprimer la dernière personne donne le même refus.</li>
+  <li><b>Refus</b>, dans la fenêtre, avec « Fermer » seul quand refaire le geste ne peut que refuser encore ; pour un compte suspendu ou une personne introuvable, le bouton reste éteint tant qu'une autre personne n'est pas choisie : 409 <code>DERNIER_ADMINISTRATEUR_DE_L_INSTALLATION</code>, 403 <code>SON_PROPRE_COMPTE</code>, 403 <code>RESERVE_A_L_ADMINISTRATEUR_DE_L_INSTALLATION</code> (aussi en composant ou en attribuant un rôle qui contient un des six droits), 409 <code>MEMBRE_SUSPENDU</code>, 404 <code>MEMBRE_INTROUVABLE</code>. Dans « Utilisateurs », suspendre ou supprimer la dernière personne donne le même refus.</li>
   <li><b>Réponse perdue</b> : la fenêtre se ferme, la liste est relue, et la section dit qu'on ne sait pas si c'est enregistré. Liste en attente ou illisible : jamais « personne ».</li>
   <li><b>Un collaborateur qui porte ce rôle</b> ouvre « Bilan d'installation » et « Rôles et droits » (<code>instance:bilan:consulter</code>). Les membres et les rôles restent aux administrateurs de l'organisation : l'écran le dit, au lieu d'une erreur.</li>
   </ul></div>
@@ -49409,7 +49412,7 @@
     var LIB = {
       "instance:bilan:consulter": "Consulter le bilan d'installation", "instance:donnees:exporter": "Exporter les données",
       "instance:consentement:donner": "Donner le consentement",
-      "instance:fichier:deposer": "Déposer un fichier sur l’instance", "instance:support:ouvrir": "Ouvrir le support à distance",
+      "instance:fichier:deposer": "Déposer un fichier sur l’installation", "instance:support:ouvrir": "Ouvrir le support à distance",
       "instance:mise-a-jour:consulter": "Voir les mises à jour disponibles", "instance:mise-a-jour:planifier": "Planifier une mise à jour",
       "instance:mise-a-jour:revenir": "Revenir à la version précédente",
       "comptabilite:dossier:consulter": "Consulter un dossier", "comptabilite:ecriture:saisir": "Saisir une écriture",
@@ -49504,9 +49507,11 @@
     var INSTALLATION = {
       nom: "Administrateur de l'installation",
       explication: "S'occupe de l'installation de Prospera : mises à jour, retour à la version d'avant, fichiers à déposer, appel à l'assistance. Ce rôle seul n'ouvre aucun dossier.",
-      rappel: "Une seule personne administre cette installation. Nommez-en une seconde : si elle part, il faudra un courrier de votre dirigeant à Money Vibes pour la remplacer.",
+      rappel: "Une seule personne administre cette installation. Nommez-en une seconde : si elle n'est plus là, seul le dirigeant pourra la remplacer ; s'il ne le peut pas, il faudra une demande écrite à Money Vibes et plusieurs jours d'attente.",
+      rappelSansNommer: "Une seule personne administre cette installation. Si elle n'est plus là, seul le dirigeant pourra la remplacer ; s'il ne le peut pas, il faudra une demande écrite à Money Vibes et plusieurs jours d'attente. Un administrateur de l'installation ou le dirigeant peut en nommer une seconde.",
+      pourLeMoment: "Une seule personne administre cette installation pour le moment.",
       refus: {
-        DERNIER: "C'est la dernière personne qui administre cette installation. Nommez-en une autre avant de lui retirer ce rôle ou de suspendre son compte.",
+        DERNIER: "C'est la dernière personne qui administre cette installation. Nommez-en une autre avant de lui retirer ce rôle, de suspendre son compte ou de le supprimer.",
         SOI: "C'est votre compte. Un autre administrateur de l'installation, ou votre dirigeant, peut changer votre rôle.",
         DONNER: "Seuls un administrateur de l'installation ou le dirigeant peuvent donner ce rôle.",
         RETIRER: "Seuls un administrateur de l'installation ou le dirigeant peuvent retirer ce rôle.",
@@ -49521,7 +49526,7 @@
       { id: "sans1", nom: null, mail: "stagiaire@cabinet-diallo.tg", statut: "invited" },
       { id: "sans2", nom: null, mail: "informatique@cabinet-diallo.tg", statut: "active" }
     ];
-    var PORTEURS0 = { plusieurs: ["emmanuel", "kofi"], seul: ["kofi"], mixte: ["kofi", "mariam", "fatou"], noms: ["kofi", "sans2"], personne: [] };
+    var PORTEURS0 = { plusieurs: ["emmanuel", "kofi"], seul: ["kofi"], mixte: ["kofi", "mariam", "fatou"], invitee: ["kofi", "mariam"], suspendue: ["kofi", "fatou"], noms: ["kofi", "sans2"], personne: [] };
     var PORTEURS = PORTEURS0.plusieurs.slice(), REFUS_PREVU = "", INCERTAIN = false;
 
     function roles0() { var r = JSON.parse(JSON.stringify(ROLES0)); if (V.site === "site") r.push(JSON.parse(JSON.stringify(ROLE_SITE))); return r; }
@@ -49533,13 +49538,22 @@
     function personnes() { return MEMBRES.concat(V.cas === "noms" ? EN_PLUS : []); }
     function personne(id) { return personnes().filter(function (u) { return u.id === id; })[0]; }
     function enPlace(id) { var u = personne(id); return PORTEURS.indexOf(id) !== -1 && u.statut === "active"; }
+    /* Le rappel que compose auth-service, tant qu'une seule personne qui porte le rôle est ACTIVE. */
+    function rappelDUnSeul(l, peut) {
+      if (l.filter(function (a) { return a.etat === "ACTIF"; }).length !== 1) return "";
+      var autres = l.filter(function (a) { return a.etat !== "ACTIF"; }), a = autres[0];
+      if (!a) return peut ? INSTALLATION.rappel : INSTALLATION.rappelSansNommer;
+      if (autres.length > 1) return INSTALLATION.pourLeMoment + " Les autres personnes nommées n'ont pas encore accepté leur invitation, ou leur compte est suspendu : d'ici là, elles n'administrent rien.";
+      var compte = a.nom ? "Le compte " + (/^[aeiouàâéèêëîïôûü]/i.test(a.nom) ? "d'" : "de ") + a.nom : "Le compte d'une seconde personne";
+      return INSTALLATION.pourLeMoment + " " + (a.etat === "INVITE" ? (a.nom || "Une seconde personne") + " n'a pas encore accepté son invitation" : compte + " est suspendu") + " : d'ici là, cette personne n'administre rien.";
+    }
     /* Ce que rend GET …/installation/administrateurs. */
     function lireInstallation() {
       if (V.site !== "site") return { surSite: false, peutNommer: false, administrateurs: [] };
       var E = { active: "ACTIF", invited: "INVITE", suspended: "SUSPENDU" }, qui = moi(), peut = qui === "awa" || enPlace(qui);
       var l = PORTEURS.map(function (id) { var u = personne(id); return { userId: id, nom: u.nom, etat: E[u.statut], vous: id === qui }; });
       var r = { surSite: true, nom: INSTALLATION.nom, explication: INSTALLATION.explication, peutNommer: peut, administrateurs: l };
-      if (l.filter(function (a) { return a.etat !== "SUSPENDU"; }).length === 1) r.rappel = INSTALLATION.rappel;
+      var rappel = rappelDUnSeul(l, peut); if (rappel) r.rappel = rappel;
       if (peut) {
         var c = personnes().filter(function (u) { return PORTEURS.indexOf(u.id) === -1 && u.statut !== "suspended" && u.id !== qui; });
         r.candidats = c.map(function (u) {
@@ -49665,7 +49679,7 @@
       if (V.rep === "attente") return h + '<div role="status" aria-label="Chargement en cours"><div class="sk-row"><span class="sk sk-av"></span><span class="sk sk-line" style="width:34%"></span><span class="sk sk-line" style="width:14%;margin-left:auto"></span></div><div class="sk-row"><span class="sk sk-av"></span><span class="sk sk-line" style="width:28%"></span><span class="sk sk-line" style="width:14%;margin-left:auto"></span></div></div></div>';
       if (V.rep === "illisible") return h + '<div class="state error" role="alert"><span class="glyph">' + ico(I.alerte, 24) + "</span><h3>Impossible de lire qui administre l'installation</h3><p>La liste n'a pas pu être lue. Réessayez dans un instant.</p><button class=\"btn btn-ghost btn-sm\" type=\"button\" data-ins-relire>" + ico(I.retry) + " Réessayer</button></div></div>";
       if (L.rappel) h += '<div class="ins-refus ins-rappel" role="note">' + ico(I.alerte) + "<span>" + esc(L.rappel) + "</span></div>";
-      if (!L.administrateurs.length) h += '<div class="state empty"><span class="glyph">' + ico(I.cadenas, 24) + "</span><h3>Personne n'administre cette installation</h3><p>Le dirigeant peut nommer la première personne.</p></div>";
+      if (!L.administrateurs.length) h += '<div class="state empty"><span class="glyph">' + ico(I.cadenas, 24) + "</span><h3>Personne n'administre cette installation</h3><p>Le dirigeant peut nommer une personne. S'il ne le peut pas, il faut une demande écrite à Money Vibes.</p></div>";
       else {
         var ETAT = { ACTIF: "active", INVITE: "invited", SUSPENDU: "suspended" }, gestes = L.peutNommer;
         h += '<div class="tbl-wrap"><table class="tbl ins-tbl ins-pile"><thead><tr><th>Personne</th><th>Statut</th>' + (gestes ? '<th style="text-align:right">Actions</th>' : "") + "</tr></thead><tbody>";
@@ -49682,7 +49696,7 @@
       return h + "</div>";
     }
     function reserveAuxAdministrateurs() {
-      return '<div class="card-surface"><div class="panel-head"><div><h2>Membres et rôles de l\'organisation</h2></div></div><div class="ins-pied" style="border-top:0">' + ico(I.cadenas) + "<span>Réservés aux administrateurs de votre organisation.</span></div></div>";
+      return '<div class="card-surface"><div class="panel-head"><div><h2>Membres et rôles de l\'organisation</h2></div></div><div class="ins-pied" style="border-top:0">' + ico(I.cadenas) + "<span>Réservés aux personnes qui ont le rôle Administrateur dans votre organisation.</span></div></div>";
     }
     function ecranRoles(mods) {
       var declares = droitsDeclares(mods), section = sectionInstallation();
@@ -49785,6 +49799,7 @@
     function ouvrirDlg(titre, sous, corps, ok, action, danger) {
       var b = document.getElementById("insDlgOk");
       b.disabled = false; b.className = "btn " + (danger ? "btn-danger" : "btn-primary");
+      b.style.display = ""; dlg.querySelector("[data-ins-fermer]").textContent = "Annuler";
       document.getElementById("insDlgIco").className = "dh-ico" + (danger ? " danger" : "");
       document.getElementById("insDlgTitre").textContent = titre;
       document.getElementById("insDlgSous").textContent = sous;
@@ -49853,7 +49868,14 @@
       INCERTAIN = false;
       if (V.rep === "envoi") { var b = document.getElementById("insDlgOk"); b.disabled = true; b.textContent = "Envoi…"; return; }
       var r = REFUS_PREVU || refus;
-      if (r) { document.getElementById("insRefus").innerHTML = refusHtml(INSTALLATION.refus[r]); return; }
+      if (r) {
+        document.getElementById("insRefus").innerHTML = refusHtml(INSTALLATION.refus[r]);
+        /* Refaire le même geste ne peut que refuser encore : « Fermer » seul, ou une autre personne à choisir. */
+        var ok = document.getElementById("insDlgOk"), choix = document.getElementById("insPersonne");
+        ok.disabled = true;
+        if (r !== "SUSPENDU" && r !== "INTROUVABLE") { ok.style.display = "none"; dlg.querySelector("[data-ins-fermer]").textContent = "Fermer"; if (choix) choix.disabled = true; }
+        return;
+      }
       if (V.rep === "perdue") { INCERTAIN = true; fermerDlg(); rendre(); return; }
       faire(); fermerDlg(); rendre(); toast(fait[0], fait[1]);
     }
@@ -49861,7 +49883,7 @@
       var L = lireInstallation(), c = L.candidats;
       var lib = function (x) { return (x.nom ? x.nom + (x.email ? " · " + x.email : "") : x.email) + (x.etat === "INVITE" ? " (invitation en attente)" : ""); };
       var corps = c.length
-        ? '<div class="field"><label for="insPersonne">Personne</label><div class="control"><select id="insPersonne"><option value="">Choisir une personne</option>' + c.map(function (x) { return '<option value="' + x.userId + '">' + esc(lib(x)) + "</option>"; }).join("") + '</select><svg class="sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div></div><p class="ins-aide" id="insConsequence">Son rôle dans l\'organisation ne change pas.</p><div id="insRefus"></div>'
+        ? '<div class="field"><label for="insPersonne">Personne</label><div class="control"><select id="insPersonne"><option value="">Choisir une personne</option>' + c.map(function (x) { return '<option value="' + x.userId + '">' + esc(lib(x)) + "</option>"; }).join("") + '</select><svg class="sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div><p class="ins-adresse" id="insAdresse" hidden></p></div><p class="ins-aide" id="insConsequence">Son rôle dans l\'organisation ne change pas.</p><div id="insRefus"></div>'
         : '<p class="ins-aide">Personne d\'autre ne peut recevoir ce rôle pour le moment. Invitez d\'abord un membre dans votre organisation, ou réactivez un compte suspendu.</p><div id="insRefus"></div>';
       ouvrirDlg("Nommer une personne", "Rôle «\u00a0" + INSTALLATION.nom + "\u00a0». " + INSTALLATION.explication, corps, "Donner ce rôle", function () {
         var x = c.filter(function (y) { return y.userId === document.getElementById("insPersonne").value; })[0]; if (!x) return;
@@ -49873,7 +49895,9 @@
       if (s) s.addEventListener("change", function () {
         var x = c.filter(function (y) { return y.userId === s.value; })[0];
         b.disabled = !x; document.getElementById("insRefus").innerHTML = "";
-        document.getElementById("insConsequence").textContent = (x && x.etat === "INVITE" ? "Cette personne n'a pas encore accepté son invitation : le rôle prendra effet à ce moment-là. " : "") + "Son rôle dans l'organisation ne change pas.";
+        /* La liste coupe l'adresse sur un téléphone, or elle seule distingue deux homonymes : en entier sous le champ. */
+        var ad = document.getElementById("insAdresse"); ad.textContent = (x && x.email) || ""; ad.hidden = !(x && x.email);
+        document.getElementById("insConsequence").textContent = (x && x.etat === "INVITE" ? "Cette personne n'a pas encore accepté son invitation : le rôle prendra effet quand elle l'aura acceptée. " : "") + "Son rôle dans l'organisation ne change pas.";
       });
     }
     function retirer(id) {
@@ -49947,10 +49971,22 @@
             if (!!s.querySelector("[data-ins-nommer]") !== L.peutNommer) err.push(ou + " : bouton Nommer");
             if (!L.peutNommer && s.querySelector("[data-ins-retirer]")) err.push(ou + " : Retirer sans le droit");
             if (s.querySelector('[data-ins-retirer="' + moi() + '"]')) err.push(ou + " : Retirer sur sa propre ligne");
-            if ((s.textContent.indexOf(INSTALLATION.rappel) !== -1) !== !!L.rappel) err.push(ou + " : rappel");
+            var actifs = L.administrateurs.filter(function (a) { return a.etat === "ACTIF"; }).length;
+            if (!!L.rappel !== (actifs === 1) || /Une seule personne administre/.test(s.textContent) !== (actifs === 1) || (L.rappel && s.textContent.indexOf(L.rappel) === -1)) err.push(ou + " : rappel");
+            if (!L.peutNommer && /Nommez-en/.test(s.textContent)) err.push(ou + " : ordre de nommer sans le droit");
           });
         });
-        ["attente", "illisible"].forEach(function (r) { T.rejouer({ rep: r }); if (/Personne n'administre|Nommer une personne/.test(sec().textContent)) err.push(r + " : un fait montré sans lecture"); });
+        ["attente", "illisible"].forEach(function (r) { T.rejouer({ rep: r }); if (/Personne n'administre|Une seule personne|Nommer une personne/.test(sec().textContent)) err.push(r + " : un fait montré sans lecture"); });
+        ["DERNIER", "SOI", "RETIRER", "DONNER", "SUSPENDU", "INTROUVABLE"].forEach(function (k) {
+          var donner = /^(DONNER|SUSPENDU|INTROUVABLE)$/.test(k), rester = /^(SUSPENDU|INTROUVABLE)$/.test(k), ok = document.getElementById("insDlgOk"), f = dlg.querySelector("[data-ins-fermer]");
+          T.rejouer({ refus: k, cas: donner ? "seul" : "plusieurs" }); (sec().querySelector(donner ? "[data-ins-nommer]" : '[data-ins-retirer="kofi"]')).click();
+          var s = document.getElementById("insPersonne");
+          if (donner) { s.value = "mariam"; s.dispatchEvent(new Event("change")); }
+          ok.click();
+          if (!ok.disabled || (ok.style.display === "none") !== !rester || f.textContent !== (rester ? "Annuler" : "Fermer")) err.push(k + " : boutons après le refus");
+          if (rester) { s.value = s.options[1].value === "mariam" ? s.options[2].value : s.options[1].value; s.dispatchEvent(new Event("change")); if (ok.disabled || document.getElementById("insRefus").textContent) err.push(k + " : autre personne choisie"); }
+          fermerDlg();
+        });
         T.rejouer({ cas: "seul" }); if (T.refusDuMembre("Kofi Santos") !== INSTALLATION.refus.DERNIER || T.refusDuMembre("Emmanuel Koffi")) err.push("refus du dernier, dans Utilisateurs");
         V = JSON.parse(sauve[0]); PORTEURS = sauve[1]; ROLES = sauve[2]; INCERTAIN = sauve[3]; rendre();
         return err;
