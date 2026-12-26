@@ -111,7 +111,7 @@
 | 99 | STORY-1400 la portée de l’art. 231 : délais et pénalité au corporel automobile seul (défaut vu à PRA-106) | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #66) ; base `MNV-1397` | sinistres #67 |
 | 100 | STORY-1401 registre des réclamations et file de décision (demandes de PRA-105 et PRA-106) | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #67) ; base `MNV-1400` | sinistres #68 |
 | 101 | STORY-1404 lire une police par son numéro pour pré-remplir la déclaration (suite de PRA-104) | C | `prospera-assurance-service` | **code** (26/12) : à intégrer par le poste 1 (après #35) ; base `MNV-1395` | assurance #36 |
-| 102 | STORY-1407 droits en attente des sinistres et de l’assurance, et nom des personnes pour les services | C | `prospera-auth-service` | en cours (26/12) ; base `MNV-1381-auth` | |
+| 102 | STORY-1407 droits en attente des sinistres et de l’assurance, et nom des personnes pour les services | C | `prospera-auth-service` | **code** (26/12) : à intégrer par le poste 1 (après #95) ; `MNV-1407` sur `MNV-1381-auth` | auth #106 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -271,6 +271,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1400 portée de l’art. 231 | sinistres #67 (base `MNV-1397`, codée sans Docker sur le poste 2) | #66 fusionnée ; rebase ; rattrapage des dossiers ouverts sur MongoDB réel ; Integration Gate (fiche « Livraison ») | |
 | STORY-1401 réclamations et décision | sinistres #68 (base `MNV-1400`) | #67 fusionnée ; rebase ; droits `sinistres:comite:*` dans `auth-service` ; `prospera-app` régénère ses types ; Integration Gate (fiche « Livraison ») | |
 | STORY-1404 police pour la déclaration | assurance #36 (base `MNV-1395`, codée sans Docker sur le poste 2) | pile assurance jusqu’à #35 ; rebase ; `LIAISON_ASSUREUR_SERVICE_URL` et audience de l’IdP au compose ; droit `assurance:police:consulter` ; Integration Gate (fiche « Livraison ») | |
+| STORY-1407 droits en attente et nom des personnes | auth #106 (base `MNV-1381-auth`, codée sans Docker sur le poste 2) | #92 → #93 → #95 d’abord ; rebase ; `NOMS_JETON_SINISTRES` et `NOMS_JETON_ASSURANCE` au compose ; `docker compose up` | |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 
@@ -294,11 +295,15 @@ remasque à partir des chiffres et perd l’indicatif : afficher la valeur du se
 
 ## Demande à `auth-service` (C, ou le poste 1) — nommer un auteur hors registre (STORY-1385, 25/12)
 
+> ✅ **Servie par STORY-1407** (auth #106, non fusionnée) : contrat au bas de la fiche ; la consommation reste à réserver (`sinistres`, `assurance`).
+
 Non bloquant. `sinistres` ne nomme que les personnes de son registre des gestionnaires et des affectations : l’accueil, la
 direction ou l’auditeur restent « auteur non disponible ». Il faudrait un contrat qui rende « Prénom Nom » pour une liste
 d’identifiants de la même organisation, lisible avec le jeton de l’agent. Aucun appel n’est fait sans ce contrat.
 
 ## Demande à `auth-service` (C, ou le poste 1 à l’intégration de #92) — ouvrir les appels et visites (STORY-1388, 25/12)
+
+> ✅ **Servie par STORY-1407** (auth #106, non fusionnée) : `sinistres:contact:noter` et `:consulter`.
 
 **Bloquante avant la mise en service de « Noter l’appel »** : sans ces droits, les routes `sinistres/contacts` répondent 403 à tous.
 Dans `src/modules/rbac/table-d-acces-assurance.ts` (branches `MNV-1362`/`MNV-1363`/`MNV-1381-auth`, PR #92/#93/#95), déclarer deux droits
@@ -310,6 +315,8 @@ La demande « nommer un auteur hors registre » (STORY-1385) pèse plus lourd : 
 ✅ Le point (1) de PRA-102 (appel reçu) est **fait** : STORY-1388 (sinistres #61).
 
 ## Demande à `auth-service` (C, ou le poste 1 à l’intégration de #92) — ouvrir les états T1 et T2 (STORY-1367, 25/12)
+
+> ✅ **Servie par STORY-1407** (auth #106, non fusionnée) : `assurance:etats:consulter` et `:exporter`. Au poste 1 : `AUTH_SERVICE_URL` au compose d’`assurance`.
 
 **Bloquante avant la mise en service des états** : sans ces droits, `GET /api/v1/assurance/etats/…` répond 403 à tous.
 Déclarer deux droits hors jeton du module `assurance` et les donner aux rôles par défaut :
@@ -365,6 +372,8 @@ La demande à `sinistres` de STORY-1380 (lire le mouvement de la fraude) est **f
 
 ## Demande à `auth-service` (C, ou le poste 1 à l'intégration de #92) — ouvrir le registre des sinistres (STORY-1366, 25/12)
 
+> ✅ **Servie par STORY-1407** (auth #106, non fusionnée) : `sinistres:livre:consulter` et `:exporter`.
+
 **Bloquante avant la mise en service du registre** : sans ces droits, `GET /api/v1/sinistres/livre` répond 403 à tous.
 Dans `src/modules/rbac/table-d-acces-assurance.ts` (branches `MNV-1362`/`MNV-1363`/`MNV-1381-auth`, PR #92/#93/#95),
 déclarer deux droits hors jeton du module `sinistres` et les donner aux rôles par défaut directeur général, directeur
@@ -374,11 +383,15 @@ Aucun autre rôle. Les rôles composés et les surcharges restent intacts.
 
 ## Demande à `auth-service` (C, ou le poste 1 à l’intégration de #92) — ouvrir le procès-verbal (STORY-1368, 25/12)
 
+> ✅ **Servie par STORY-1407** (auth #106, non fusionnée) : `sinistres:proces-verbal:suivre`.
+
 **Bloquante avant la mise en service du procès-verbal** : sans ce droit, les écritures de `…/dossiers/{id}/proces-verbal` répondent 403 à tous.
 Dans `src/modules/rbac/table-d-acces-assurance.ts`, déclarer un droit hors jeton du module `sinistres` :
 `['sinistres:proces-verbal:suivre', ['ACC', 'GEST', 'GREC', 'RESP']]`. Aucun autre rôle. Rôles composés et surcharges intacts.
 
 ## Demande à `auth-service` (C, ou le poste 1 à l’intégration de #92) — noter la dénonciation (STORY-1369, 25/12)
+
+> ✅ **Servie par STORY-1407** (auth #106, non fusionnée) : `sinistres:denonciation:recevoir`.
 
 **Bloquante avant la mise en service de la dénonciation** : sans ce droit, `POST …/dossiers/{id}/denonciation` répond 403 à tous.
 Dans `src/modules/rbac/table-d-acces-assurance.ts`, déclarer un droit hors jeton du module `sinistres` :
@@ -437,6 +450,8 @@ et la `prochaineAction` de la fiche (relance comprise) : aujourd'hui l'écran le
 
 ## Demande à `auth-service` — la charge pour la direction (STORY-1395, 25/12)
 
+> ✅ **Servie par STORY-1407** (auth #106, non fusionnée) : `assurance:etats:consulter`.
+
 **Bloquante avant la mise en service** : `GET /api/v1/assurance/charge` se juge sur `assurance:etats:consulter`
 (`DG`, `DT`, `RESP`, `AUD`, `CPT`), demandé par STORY-1367 et pas encore au catalogue. Aucun code neuf.
 
@@ -462,11 +477,15 @@ et la `prochaineAction` de la fiche (relance comprise) : aujourd'hui l'écran le
 
 ## Demande à `auth-service` (C, ou le poste 1 à l’intégration de #92) — ouvrir le comité sinistres (STORY-1401, 26/12)
 
+> ✅ **Servie par STORY-1407** (auth #106, non fusionnée) : rien à ajouter : les trois droits sont au catalogue depuis 1362 (`:decider` sans rôle de base, Q-PO-1407-3).
+
 Droits au catalogue et attribuables : `sinistres:comite:composer` (`DG`), `sinistres:comite:consulter` (`RESP`, `DT`,
 `DG`, `AUD`) et `sinistres:comite:decider` (« siéger »). La présidence se juge sur les droits de signature du `RESP`,
 à défaut du `DG`. Rien de neuf au manifeste.
 
 ## Recommandation — lire une police par son numéro (suite de PRA-104, 25/12)
+
+> ✅ **Servie par STORY-1407** (auth #106, non fusionnée) : `assurance:police:consulter` (ACC, GEST, GREC, RESP, DG).
 
 > Servi par STORY-1404 (assurance #36) : `GET /api/v1/assurance/polices/{numero}/declaration[?date=]`, droit `assurance:police:consulter` (demandé à `auth-service`). Nom et téléphone se lisent chez `liaison-assureur`.
 
@@ -477,3 +496,10 @@ de réponse, et brute.
 Proposé pour une prochaine story, **dans `assurance`** : `GET /api/v1/assurance/polices/{numero}/declaration` — nom et
 téléphone masqué de l'assuré (C-1), période, statut, libellé du produit, `immatriculation` (C-2), état de lecture ;
 schéma publié ; `prospera-app` l'appelle directement. Pas de recopie dans `sinistres`.
+
+## Demande à `sinistres` et `assurance` — nommer les auteurs hors registre (STORY-1407, 26/12)
+
+Non bloquante ; une story par service à réserver. Appeler `POST {AUTH_SERVICE_URL}/interne/personnes/noms` (secret `AUTH_JETON_NOMS`)
+pour les seuls identifiants que le registre ne nomme pas : `{organisationId (du jeton), userIds[1..200]}` rend
+`personnes: {id: {prenom, nom} | null}`. Lot unique par réponse, cache de 5 minutes, échec ou `null` : la mention actuelle reste.
+Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
