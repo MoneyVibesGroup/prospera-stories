@@ -115,7 +115,7 @@
 | 103 | STORY-1409 les données de l’assuré derrière des droits, lecture réduite pour la déclaration (défaut relevé par 1404) | C | `prospera-liaison-assureur-service` | **code** (26/12) : à intégrer par le poste 1 ; base `dev` | liaison-assureur #11 |
 | 104 | PRA-104 à 108, retouches : branche envoyée, contrat prérempli (STORY-1404), champs de 1400 et 1401 | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #19) ; `pra-108-suite` | app #20 |
 | 105 | PRA-110 écran : l’accueil (Ma journée du guichet, Guichet et pièces) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #20) ; base `pra-108-suite` | app #21 |
-| 106 | STORY-1411 les gestes de l’échange derrière des droits, envois tracés (Q-PO-1409-3) | C | `prospera-liaison-assureur-service` | en cours (26/12) ; base `MNV-1409` | |
+| 106 | STORY-1411 les gestes de l’échange derrière des droits, envois tracés (Q-PO-1409-3) | C | `prospera-liaison-assureur-service` | **code** (26/12) : à intégrer par le poste 1 (après #11) ; `MNV-1411` sur `MNV-1409` | liaison-assureur #12 |
 | 107 | PRA-111 écran : le responsable (affectation, retards, revue de fraude, expertises) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #21) ; base `pra-110` | app #22 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
@@ -281,6 +281,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1404 police pour la déclaration | assurance #36 (base `MNV-1395`, codée sans Docker sur le poste 2) | pile assurance jusqu’à #35 ; rebase ; `LIAISON_ASSUREUR_SERVICE_URL` et audience de l’IdP au compose ; droit `assurance:police:consulter` ; Integration Gate (fiche « Livraison ») | |
 | STORY-1407 droits en attente et nom des personnes | auth #106 (base `MNV-1381-auth`, codée sans Docker sur le poste 2) | #92 → #93 → #95 d’abord ; rebase ; `NOMS_JETON_SINISTRES` et `NOMS_JETON_ASSURANCE` au compose ; `docker compose up` | |
 | STORY-1409 données de l’assuré derrière des droits | liaison-assureur #11 (base `dev`, codée sans Docker sur le poste 2) | aucune PR avant ; rebase ; `AUTH_SERVICE_URL` et `LIAISON_JETON_ASSURANCE` au compose ; droits `liaison-assureur:*` dans `auth-service` ; `docker compose up` | |
+| STORY-1411 gestes de l’échange derrière des droits | liaison-assureur #12 (base `MNV-1409`, codée sans Docker sur le poste 2) | après #11 : rebase, `docker compose up`, droits dans `auth-service`, trace sur un vrai MongoDB, suites Kafka avec le vrai client. | |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 

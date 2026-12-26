@@ -4,7 +4,7 @@
 
 ## État
 
-- 🖥 STORY-1411 — **in-progress** (poste 2, 26/12) : les gestes de l’échange derrière des droits, envois tracés (Q-PO-1409-3) (`prospera-liaison-assureur-service`). Fiche : `stories/STORY-1411.md`.
+- 🖥 STORY-1411 — **code** : liaison-assureur PR #12 (`MNV-1411`, tête `063d6fa`, base `MNV-1409`), non fusionnée, à intégrer par le poste 1 (après #11). Envoyer (règlement à part), relever, reporter et marquer « saisie » derrière des droits ; chaque envoi tracé. **Reste à prouver sur le poste 1** : après #11 : rebase, `docker compose up`, droits dans `auth-service`, trace sur un vrai MongoDB, suites Kafka avec le vrai client. Fiche : `stories/STORY-1411.md`.
 - 🖥 STORY-1409 — **code** : liaison-assureur PR #11 (`MNV-1409`, tête `1642c12`, base `dev`), non fusionnée, à intégrer par le poste 1. Les données de l’assuré derrière des droits, lecture réduite pour la déclaration, journal des consultations. **Reste à prouver sur le poste 1** : rebase, compose, `/moi/droits` réel, journal sur vrai MongoDB. Fiche : `stories/STORY-1409.md`.
 - 🖥 PRA-102 (poste 2, 25/12) — **code** : `prospera-app` #12 (base `pra-101`), à intégrer par le poste 1 après #11.
 - 🖥 **Poste 2, lot 10 (25/12) — STORY-1362 → 1369 et PRA-100 → 108 réservées** (décisions du PO du 25/12). Backend : les
@@ -601,6 +601,7 @@ seulement.
 
 ## Demandes aux autres groupes
 
+- **→ B (26/12, STORY-1411) : recopier le manifeste `liaison-assureur` au catalogue (trois droits neufs, version inchangée).** — ouverte
 - **2026-12-26, poste 2, STORY-1409 (→ C ou le poste 1 ; `auth-service`, `assurance`, B).** (1) `auth-service` : ouvrir hors jeton `liaison-assureur:assure:consulter` (ACC, GEST, GREC, RESP, DG), `:assure:reveler` (ACC, GEST, GREC, RESP), `:identite:consulter` (RESP, DG), `:echange:consulter` et `:ecart:consulter` (RESP, GEST, CPT, AUD), `:ecart:resoudre` (RESP, GEST, CPT), **bloquant**. (2) `assurance` (story à réserver) : appeler `GET /liaison-assureur/echange/declaration/polices/{numeroPolice}` au lieu des trois projections ; la projection `assure` répond désormais 403 à qui déclare. (3) → B : recopier le manifeste `liaison-assureur` au catalogue. (4) À réserver : les écritures de l’échange (`POST envois`, relevé, report de numéro) sont ouvertes à tout membre (Q-PO-1409-3). — ouverte
 - **→ B (26/12, STORY-1407) : recopier le manifeste `assurance` au catalogue (`assurance:etat:*` devient `assurance:etats:*`, version inchangée), sans quoi le menu des états ne suit pas le droit.** — ouverte
 - **2026-12-26, poste 2, STORY-1404 (→ C ou le poste 1, `auth-service`, `liaison-assureur`).** (1) Droit `assurance:police:consulter` au catalogue (`ACC`, `GEST`, `GREC`, `RESP`, `DG`), **bloquant**. (2) `GET /liaison-assureur/echange/projections/assure/{cle}` rend l’assuré entier (pièce d’identité, naissance) à tout membre : la juger sur un droit, à donner aussi à qui déclare. (3) Compose : `LIAISON_ASSUREUR_SERVICE_URL` à `assurance` ; audience de l’IdP.
