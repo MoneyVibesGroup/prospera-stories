@@ -4,6 +4,7 @@
 
 ## État
 
+- 🖥 STORY-1428 et 1429 — **in-progress** (poste 2, 26/12) : module `expertises` de `prospera-sinistres-service` (PRA-114). Fiches : `stories/STORY-1428.md`, `STORY-1429.md`.
 - 🖥 STORY-1426 et 1427 — **in-progress** (poste 2, 26/12) : `ged` (`prospera-document-service`). Fiches : `stories/STORY-1426.md`, `STORY-1427.md`.
 - 🖥 STORY-1424 — **code** : sinistres PR #71 (`MNV-1424`, tête `015a075`, base `MNV-1419`), non fusionnée, à intégrer par le poste 1 (après #70). Le recours : liste, mise en demeure, négociation, contentieux, machine propre. **Reste à prouver sur le poste 1** : `docker compose up` et e2e sur la pile.
 - 🖥 STORY-1417 — **code** : sinistres PR #69 (`MNV-1417`, tête `f753a89`, base `MNV-1401`), non fusionnée, à intégrer par le poste 1 (après #68). Listes par métier paginées sans ouverture au journal (victimes, réparations, sinistres majeurs, offres à envoyer). **Reste à prouver sur le poste 1** : `docker compose up`, e2e sur la pile. Fiche : `stories/STORY-1417.md`.
