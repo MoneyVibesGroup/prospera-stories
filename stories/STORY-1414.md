@@ -122,6 +122,8 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
   jamais celle servie ce jour : une édition publiée ensuite ne change ni la date ni la version citée. Une nouvelle dérivation change
   les deux ensemble, sauf si la déclaration est déposée. `null` : l’obligation enregistrée ne porte pas de version ; la réponse ne
   met pas l’édition du jour à la place.
+- **D-1414-21** — le classeur d’un dépôt se télécharge sous son extension (`.xlsx`). Elle vient du format qui a produit le fichier,
+  jamais du nom donné par le client. Un dépôt déjà noté garde sa clé sans extension et se relit comme avant.
 
 ## Limite connue, et le geste
 
