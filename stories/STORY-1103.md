@@ -207,6 +207,21 @@ backend. Le renvoi, lui, a besoin de cette story.
   `test/fixtures/kyc-renvoi/` (corps produits par le code de kyc de la story, `ORIGINE.json` dit d'où).
 - Aucun module, contrôleur, fournisseur, dépendance ni Dockerfile neuf ; `permission.enum.ts` intact (`kyc:reject`).
 
+## Règle pour l'écran qui renverra (AP-62), relevée le 2026-12-26
+
+- **Renvoyer seulement si toutes les marques « à corriger » sont enregistrées.** Sinon le cabinet recevrait une demande
+  incomplète. Une validation refusée à celui qui a déposé la pièce (STORY-1342) n'empêche pas le renvoi.
+- **Relire le dossier entre les marques et le renvoi.** Chaque marque change l'ETag : celui de la lecture affichée
+  donnerait un 409. Avant de renvoyer avec le nouvel ETag, vérifier que les pièces et leurs verdicts sont bien ceux que
+  la personne a voulus.
+- **Comparer aussi le motif.** Depuis STORY-1342, la console n'envoie que les marques changées, et ne compare que le
+  verdict. Dès que le motif part avec la marque, un motif modifié doit la faire partir.
+- **Reste ouvert dans `kyc-service`** : une marque de pièce n'a pas de précondition, la dernière reçue remplace la
+  précédente. La console relit juste avant d'envoyer, ce qui laisse un court instant sans protection. Seul le service
+  peut le fermer, par exemple avec le verdict attendu dans la requête.
+
+---
+
 ## Preuves
 
 | AC | Preuve |
