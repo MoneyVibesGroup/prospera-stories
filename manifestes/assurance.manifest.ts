@@ -70,7 +70,7 @@
 //   `/assurance/etats/psap`, `/assurance/etats/crca` (mention « données de base pour l'état réglementaire »),
 //   `/assurance/reassurance`, `/assurance/coassurance`, `/assurance/export-comptable`, `/assurance/correspondances`,
 //   `/assurance/parametres`. Aucun écran de création ou de modification de contrat. Entrées de menu par droit
-//   (`assurance:police:consulter`, `assurance:etat:consulter`, `assurance:traite:gerer`). Boutons non branchés : « bientôt ».
+//   (`assurance:police:consulter`, `assurance:etats:consulter`, `assurance:traite:gerer`). Boutons non branchés : « bientôt ».
 // - Droits existants : à la lecture du code de `prospera-assurance-service` (2026-11-13), AUCUN droit `assurance:*` n'existe
 //   encore (seul le gate `ASSURANCE_NOT_ENTITLED`, 17 usages) : tous les droits ci-dessous sont à créer, une PR `auth-service`
 //   par droit.
@@ -114,8 +114,8 @@ export const MANIFESTE_ASSURANCE = {
     'assurance:provision:reporter', // GEST, motif : report de reprise
     'assurance:traite:gerer', // DT, DG
     'assurance:coassurance:saisir', // RESP, DT, avec pièce
-    'assurance:etat:consulter', // DT, DG, CPT, AUD
-    'assurance:etat:exporter',
+    'assurance:etats:consulter', // DT, DG, CPT, AUD
+    'assurance:etats:exporter',
     'assurance:export:produire', // CPT : export comptable
     'assurance:parametre:administrer',
   ],
