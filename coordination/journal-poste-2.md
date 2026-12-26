@@ -123,6 +123,7 @@
 | 111 | PRA-113 écran : le poste des recours | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #23) ; base `pra-112` | app #24 |
 | 112 | STORY-1417 listes par métier sans ouvrir les dossiers (PRA-112) | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #68) ; `MNV-1417` sur `MNV-1401` | sinistres #69 |
 | 113 | PRA-114 écran : les postes de l'expert | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #24) ; base `pra-113` | app #25 |
+| 114 | STORY-1419 les noms des personnes et « rappelé par » | C | `prospera-sinistres-service` | en cours (26/12) ; base `MNV-1417` | |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
