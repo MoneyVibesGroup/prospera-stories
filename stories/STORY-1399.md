@@ -46,7 +46,9 @@ Quand la version visée est plus ancienne que celle en service, l'agent dit `RET
 | AC-26 | **Une réponse tombée dit pourquoi**, dans une liste fermée : `DELAI_PASSE`, `PROPOSITION_CHANGEE`, `RESTAURATION`, `REMPLACEE`. La cause est dans `GET /retour` et au contact : Money Vibes sait qu'un client voulait revenir et n'a pas pu. Pour les deux premières, chaque administrateur reçoit le courrier `retour-non-fait`, une fois par réponse ; pour les deux autres, personne : quelqu'un d'ici vient d'agir | un essai par cause ; courrier : une fois, même après un redémarrage ; un texte trop long se coupe et ne retient rien |
 | AC-27 | **Une centrale d'avant v1.23 ne coupe pas le contact** : la licence et les faits de paiement arrivent, sans `retour` ; à jour, elle le reçoit au contact d'essai suivant | essais : elle refuse `retour` ; un autre refus (aucun second envoi) ; second envoi refusé ; mise à jour ensuite ; mêmes faits de paiement dans les deux corps |
 | AC-28 | ⛔ **Une sauvegarde restaurée ne laisse dire à personne que les données sont gardées.** `dernierRetour` de `GET /retour` porte `restaureAu` (la sauvegarde) et `restaureLe` (quand on l'a restaurée), ensemble ou pas du tout, ni au bus ni au contact. `restaureLe` au plus tard à la date du retour : la restauration l'a précédé. Après : elle est postérieure, le même retour le dit, et aucun courrier ne part. Une restauration sans aucun retour noté n'annonce rien | essais : avant, au même instant, après ; retour demandé ou automatique ; restauration arrivée avant l'envoi du courrier |
-| AC-29 | ⛔ **L'agent muet, ou qui parle d'un autre retour, ne veut jamais dire « pas de restauration ».** Muet un jour entier : un courrier neutre, d'après l'annonce, un par jour au plus pour l'installation, et aucun second quand il reparle. Un autre identifiant un jour entier : aucun courrier, une ligne au journal, `NON_ENVOYE` dans l'accusé et à l'écran | essais : muet puis revenu ; muet un jour ; coupure au milieu ; deux retours le même jour ; autre identifiant |
+| AC-29 | ⛔ **L'agent muet, ou qui parle d'un autre retour, ne veut jamais dire « pas de restauration ».** Muet un jour entier (288 tours du minuteur du catalogue, comptés en base : l'heure, elle, vient de l'agent et s'arrête avec lui) : un courrier neutre, d'après l'annonce, un par jour au plus pour l'installation, et aucun second quand il reparle. Un autre identifiant un jour entier : aucun courrier, une ligne au journal, `NON_ENVOYE` dans l'accusé et à l'écran | essais : muet puis revenu ; muet un jour ; coupure au milieu ; deux retours le même jour ; autre identifiant |
+| AC-30 | ⛔ **Un plan qui attend ne prive personne de sauvegarde.** Tant qu'il n'a pas touché le réel, un plan qui attend sa date (ou la fin du gel) ne retient ni les sauvegardes programmées, ni une restauration. À son heure il se rejuge : réel remis à une autre version par la restauration, il est abandonné et un plan neuf repart, essai compris ; restauration entamée sans aller au bout, rien ne part et rien du réel ne se sauvegarde avant une restauration réussie | essais : attente de date, gel, plan au travail ; restauré à la même version, à une autre, à moitié ; sauvegarde après une restauration coupée |
+| AC-31 | **Le courrier d'un retour ne repart pas quand la base du catalogue est restaurée.** L'agent garde, par retour, les vingt derniers accusés ; `ENVOYE` est définitif, et ce retour ne s'annonce plus. Jamais accusé : il s'annonce encore, un doublon rare vaut mieux qu'un silence | essais : accusé reçu puis base restaurée ; aucun accusé ; deux retours du même message |
 
 ## Les textes
 
@@ -216,9 +218,11 @@ Pendant `MISE_A_JOUR_FERMEE`, la commande montre aussi le texte de l'empêchemen
 - retour demandé (écran ou machine) : « Les données sont gardées. »
 - retour automatique, tant que B n'a pas prouvé qu'aucune saisie ne peut manquer : « Les données d'avant la mise à
   jour sont gardées. Si une saisie récente manque, prévenez Money Vibes. » Si B le prouve : la première phrase.
-- après une restauration : « Les données sont celles de la sauvegarde du 11 janvier 2027 à 23 h 40 : ce qui a été saisi après elle est perdu. Prévenez les personnes qui travaillent dans Prospera : il faudra le saisir de nouveau. »
+- après une restauration : « Les données sont celles de la sauvegarde du 11 janvier 2027 à 23 h 40 (heure de Lomé) : ce qui a été saisi après elle est perdu. Prévenez les personnes qui travaillent dans Prospera : il faudra le saisir de nouveau. »
 - sauvegarde restaurée après le retour, avant l'envoi de son courrier : la phrase de l'écran, « Une sauvegarde a été restaurée depuis, le 13 janvier 2027. … »
 - courrier neutre : « Prospera ne sait pas dire ici si des saisies ont été perdues. Vérifiez vos dernières saisies ; s'il en manque, prévenez Money Vibes. » ; `fermetures` y dit « Prospera ne sait pas si des exercices sont fermés… »
+
+Toute heure écrite dans un courrier dit « (heure de Lomé) » : le catalogue ne connaît pas le pays de l'installation, et le Bénin et le Niger ont une heure de plus.
 
 **En anglais**, traduit par D (`notification-service`, 5a215c2). D ne contrôle pas les longueurs : le catalogue les tient, surtout le nom tapé sur la machine et la liste des plans.
 
@@ -271,7 +275,7 @@ Ils portent le rôle système **« Administrateur de l'installation »**, posé 
 | Ce qui le déclenche | L'agent dit à chaque espace qu'un retour a eu lieu, et lequel. Un retour automatique dans le réel se fait **avant** l'annonce de la version ratée : l'annonce de 1391 ne change pas, le catalogue ne le verrait donc pas. Un champ de plus, facultatif (accepté par B), dans `instance.version.en-service@1` : `dernierRetour { id, de, vers, automatique, le }` |
 | Le message n'est pas signé | Seul l'espace réel envoie l'avis. Il ne reprend du message que `de` et `vers`, contrôlés par motif |
 | Une seule fois | Clé d'idempotence : l'identifiant du retour. Gardé en base avec l'issue. Trois avis au plus par jour ; au-delà, l'écran et la supervision seulement |
-| L'envoi échoue | Le retour n'est jamais bloqué ni défait. L'envoi se rejoue ; après 24 heures, l'issue est `NON_ENVOYE`, l'écran de l'Administration montre l'avis à la prochaine connexion, et la supervision le dit à la centrale. Jamais d'adresse dans un journal |
+| L'envoi échoue | Le retour n'est jamais bloqué ni défait. L'envoi se rejoue ; après un jour d'essais (288 tours, service en marche), l'issue est `NON_ENVOYE`, l'écran de l'Administration montre l'avis à la prochaine connexion, et la supervision le dit à la centrale. Jamais d'adresse dans un journal |
 | Courrier non configuré | Même chose, tout de suite : l'écran et la supervision |
 
 ## Où en est le code
@@ -279,6 +283,8 @@ Ils portent le rôle système **« Administrateur de l'installation »**, posé 
 Déjà écrit pour 1391, dans une PR à part : la comparaison des deux manifestes, les versions nommées dans `RETOUR_PROPOSE`, et l'avis au journal de l'agent et dans `GET /promotion`. Cette story les emploie, et ajoute la réponse, l'écran et l'envoi.
 
 ⚠ La comparaison écrite pour 1391 n'est pas limitée aux codes du droit : l'agent ne les connaît pas. Elle peut nommer un code que ce client n'a pas ; l'écran, servi par le catalogue, applique la limite d'AC-7.
+
+**Part avec l'écran** (`prospera-app`, maquette d'abord) : l'issue du courrier `retour-non-fait`. `GET /api/v1/mises-a-jour/retour` ne donne à ce jour que celle du dernier retour FAIT ; l'écran doit aussi pouvoir dire « le courrier n'est pas parti, prévenez-les » pour une réponse tombée.
 
 ## Le chemin d'une réponse
 
