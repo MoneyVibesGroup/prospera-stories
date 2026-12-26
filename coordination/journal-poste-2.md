@@ -123,7 +123,7 @@
 | 111 | PRA-113 écran : le poste des recours | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #23) ; base `pra-112` | app #24 |
 | 112 | STORY-1417 listes par métier sans ouvrir les dossiers (PRA-112) | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #68) ; `MNV-1417` sur `MNV-1401` | sinistres #69 |
 | 113 | PRA-114 écran : les postes de l'expert | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #24) ; base `pra-113` | app #25 |
-| 114 | STORY-1419 les noms des personnes et « rappelé par » | C | `prospera-sinistres-service` | en cours (26/12) ; base `MNV-1417` | |
+| 114 | STORY-1419 les noms des personnes et « rappelé par » | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #69) ; `MNV-1419` sur `MNV-1417` | sinistres #70 |
 | 115 | PRA-115 écran : la numérisation et l'archiviste | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #25) ; base `pra-114` | app #26 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
@@ -297,6 +297,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1412 droits de liaison-assureur | auth #107 (base `MNV-1407`, codée sans Docker sur le poste 2) | après #106 : rebase sur `dev`, `docker compose up`, `/moi/droits` réel. | |
 | STORY-1415 lecture réduite et noms des auteurs | assurance #37 (base `MNV-1404`, codée sans Docker sur le poste 2) | `AUTH_JETON_NOMS` (= `NOMS_JETON_ASSURANCE`) et `AUTH_SERVICE_URL` au compose ; `docker compose up`, appel réel des noms et de la lecture réduite (après liaison-assureur #11). | |
 | STORY-1417 listes par métier | sinistres #69 (base `MNV-1401`, codée sans Docker sur le poste 2) | #68 fusionnée ; rebase ; `docker compose up` ; `prospera-app` régénère ses types et lit les listes | |
+| STORY-1419 noms des personnes | sinistres #70 (base `MNV-1417`, codée sans Docker sur le poste 2) | #69 fusionnée ; rebase ; `AUTH_JETON_NOMS` (= `NOMS_JETON_SINISTRES`) au compose ; `docker compose up` ; appel réel des noms ; `prospera-app` régénère ses types | |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 
@@ -582,3 +583,9 @@ Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
 - La numérisation (`NUM`) n'a aucun droit `sinistres:` : elle ne peut pas retrouver un dossier pour rattacher. Lui ouvrir une recherche par numéro, ou le rattachement par numéro dans `ged`.
 - `ged` garde ses gestes par rôles du jeton (`acces.ts`) et non par les droits `ged:*` que l'écran lit : à aligner.
 - Un aperçu de la pièce avec ses droits, pour le contrôle à l'écran.
+
+## Demandes de STORY-1419 (poste 2, 26/12)
+
+- **Poste 1 :** `AUTH_JETON_NOMS` et `AUTH_SERVICE_URL` au compose de `sinistres`.
+- **`prospera-app` :** afficher les champs `…Nom` après régénération des types.
+- **PO :** noms dans les exports journal, piste d'audit et archive CRCA (Q-PO-1419-1, défaut : non, identifiants).

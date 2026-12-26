@@ -213,12 +213,12 @@ reserved_ranges:
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), codée le 2026-12-26 sans Docker : sinistres PR #69, branche `MNV-1417` (tête `f753a89`), base `MNV-1401`, non fusionnée ; manifeste stories #2089. Reste au poste 1 : `docker compose up`, e2e sur la pile, rebase, `prospera-app` sur les listes.
   - range: "STORY-1419"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — les auteurs rendus « Prénom Nom » (contrat de STORY-1407) et « rappelé par » ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1419.md"
     reserved_on: "2026-12-26"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), sans Docker. Branche `MNV-1419` sur `MNV-1417`. Non fusionnée.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), codée le 2026-12-26 sans Docker : sinistres PR #70, branche `MNV-1419` (tête `2b42e74`), base `MNV-1417`, non fusionnée. Reste au poste 1 : compose (`AUTH_JETON_NOMS`), `docker compose up`, appel réel des noms, rebase, types de `prospera-app`.
   - range: "STORY-1415"
     status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — la police lue par la lecture réduite de liaison-assureur et les auteurs nommés « Prénom Nom » ; prospera-assurance-service"
