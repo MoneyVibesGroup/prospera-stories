@@ -117,7 +117,7 @@
 | 105 | PRA-110 écran : l’accueil (Ma journée du guichet, Guichet et pièces) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #20) ; base `pra-108-suite` | app #21 |
 | 106 | STORY-1411 les gestes de l’échange derrière des droits, envois tracés (Q-PO-1409-3) | C | `prospera-liaison-assureur-service` | **code** (26/12) : à intégrer par le poste 1 (après #11) ; `MNV-1411` sur `MNV-1409` | liaison-assureur #12 |
 | 107 | PRA-111 écran : le responsable (affectation, retards, revue de fraude, expertises) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #21) ; base `pra-110` | app #22 |
-| 108 | STORY-1412 les droits de liaison-assureur au catalogue d’auth | C | `prospera-auth-service` | en cours (26/12) ; base `MNV-1407` | |
+| 108 | STORY-1412 les droits de liaison-assureur au catalogue d’auth | C | `prospera-auth-service` | **code** (26/12) : à intégrer par le poste 1 (après #106) ; `MNV-1412` sur `MNV-1407` | auth #107 |
 | 109 | PRA-112 écran : les gestionnaires spécialisés (victimes, devis, majeurs, qui me retient, offres) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #22) ; base `pra-111` | app #23 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
@@ -285,6 +285,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1407 droits en attente et nom des personnes | auth #106 (base `MNV-1381-auth`, codée sans Docker sur le poste 2) | #92 → #93 → #95 d’abord ; rebase ; `NOMS_JETON_SINISTRES` et `NOMS_JETON_ASSURANCE` au compose ; `docker compose up` | |
 | STORY-1409 données de l’assuré derrière des droits | liaison-assureur #11 (base `dev`, codée sans Docker sur le poste 2) | aucune PR avant ; rebase ; `AUTH_SERVICE_URL` et `LIAISON_JETON_ASSURANCE` au compose ; droits `liaison-assureur:*` dans `auth-service` ; `docker compose up` | |
 | STORY-1411 gestes de l’échange derrière des droits | liaison-assureur #12 (base `MNV-1409`, codée sans Docker sur le poste 2) | après #11 : rebase, `docker compose up`, droits dans `auth-service`, trace sur un vrai MongoDB, suites Kafka avec le vrai client. | |
+| STORY-1412 droits de liaison-assureur | auth #107 (base `MNV-1407`, codée sans Docker sur le poste 2) | après #106 : rebase sur `dev`, `docker compose up`, `/moi/droits` réel. | |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 

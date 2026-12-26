@@ -169,12 +169,13 @@ reserved_ranges:
       Conception de C (26/12). Branches `STORY-1413-balance-de-la-liasse` (balance, sur #232) et `STORY-1413-figer-balance-provisionnee`
       (bilan, sur #260). ⛔ Balance déployée AVANT bilan. C relit avant tout dépôt et joue le parcours réel. Non fusionnées.
   - range: "STORY-1412"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — ouvrir les droits de liaison-assureur (STORY-1409 et 1411) au catalogue et aux profils ; prospera-auth-service"
     source_doc: "prospera-stories/stories/STORY-1412.md"
     reserved_on: "2026-12-26"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), sans Docker. Branche `MNV-1412` sur `MNV-1407` (PR auth #106). Non fusionnée.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), codée le 2026-12-26 sans Docker : auth PR #107, branche `MNV-1412` (tête
+      `fcf85d7`), base `MNV-1407`, non fusionnée. Reste au poste 1 : après #106 : rebase sur `dev`, `docker compose up`, `/moi/droits` réel.
   - range: "STORY-1411"
     status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — sécurité : envoyer, relever et reporter un numéro derrière des droits, chaque envoi tracé (Q-PO-1409-3) ; prospera-liaison-assureur-service"
