@@ -304,12 +304,12 @@ reserved_ranges:
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), codée le 2026-12-26 sans Docker : document-service PR #69, branche `MNV-1427` (tête `63210ca`), base `MNV-1426`, non fusionnée. Reste au poste 1 : après #68, compose (`SINISTRES_SERVICE_URL`), `docker compose up`, appel réel à expertises, e2e sur la pile, rebase, types de `prospera-app`.
   - range: "STORY-1428"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — expertises : mission avec dossier et visite, missions médicales, avis du médecin-conseil ; prospera-sinistres-service"
     source_doc: "prospera-stories/stories/STORY-1428.md"
     reserved_on: "2026-12-26"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), sans Docker. Branche `MNV-1428` sur `MNV-1424`. Non fusionnée.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), sans Docker. Codée le 2026-12-26 : sinistres PR #72, branche `MNV-1428` (tête `53f607a`), base `MNV-1424` ; auth PR #110 (tête `6a07719`, base `MNV-1412`). Non fusionnées. Reste au poste 1 : rebase, `docker compose up` (`SINISTRES_TROUSSEAU`), e2e sur la pile, suites Kafka, `/moi/droits` réel.
   - range: "STORY-1429"
     status: "in-progress"
     owner: "Groupe C, assurance, codée par le poste 2 — expertises : barèmes datés et notes d’honoraires comparées au convenu ; prospera-sinistres-service"

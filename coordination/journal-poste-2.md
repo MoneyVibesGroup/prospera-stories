@@ -129,7 +129,7 @@
 | 116 | STORY-1424 le recours : liste, mise en demeure, négociation, contentieux | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #70) ; `MNV-1424` sur `MNV-1419` | sinistres #71 |
 | 117 | STORY-1426 `ged` autorise selon les droits `ged:*` | C | `prospera-document-service` | **code** (26/12) : à intégrer par le poste 1 (après les droits chez `auth-service`) ; PR #68 | |
 | 118 | STORY-1427 `ged` : dépôt de l’expert, recherche par numéro, listes | C | `prospera-document-service` | **code** (26/12) : à intégrer par le poste 1 (après #68) ; PR #69, base `MNV-1426` | |
-| 119 | STORY-1428 expertises : dossier et visite sur la mission, missions médicales, avis du médecin-conseil | C | `prospera-sinistres-service`, `prospera-auth-service` | en cours (26/12) ; base `MNV-1424` (auth : `MNV-1412`) | |
+| 119 | STORY-1428 expertises : dossier et visite sur la mission, missions médicales, avis du médecin-conseil | C | `prospera-sinistres-service`, `prospera-auth-service` | **code** (26/12) : à intégrer par le poste 1 (après #71 ; auth après #107) ; `MNV-1428` sur `MNV-1424` | sinistres #72, auth #110 |
 | 120 | STORY-1429 expertises : barèmes datés, notes d’honoraires | C | `prospera-sinistres-service` | en cours (26/12) ; base `MNV-1428` | |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
@@ -308,6 +308,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | STORY-1417 listes par métier | sinistres #69 (base `MNV-1401`, codée sans Docker sur le poste 2) | #68 fusionnée ; rebase ; `docker compose up` ; `prospera-app` régénère ses types et lit les listes | |
 | STORY-1419 noms des personnes | sinistres #70 (base `MNV-1417`, codée sans Docker sur le poste 2) | #69 fusionnée ; rebase ; `AUTH_JETON_NOMS` (= `NOMS_JETON_SINISTRES`) au compose ; `docker compose up` ; appel réel des noms ; `prospera-app` régénère ses types | |
 | STORY-1424 le recours | sinistres #71 (base `MNV-1419`, codée sans Docker sur le poste 2) | #70 fusionnée ; rebase ; `docker compose up` ; e2e sur la pile ; droits chez `auth-service` ; `prospera-app` régénère ses types | |
+| STORY-1428 mission médicale et médecin-conseil | sinistres #72 (base `MNV-1424`) puis auth #110 (base `MNV-1412`), codées sans Docker sur le poste 2 | #71 et #107 fusionnées ; rebase ; `SINISTRES_TROUSSEAU` au compose ; `docker compose up` ; e2e sur la pile ; `prospera-app` régénère ses types | |
 
 ## Demande à `sinistres` — ce que la recherche ne rend pas (PRA-101, 25/12)
 
@@ -628,3 +629,11 @@ Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
 - **`prospera-app` (PRA-114, PRA-115) :** régénérer les types et brancher les routes de STORY-1427.
 - **`ged`, à planifier :** chemises sorties et reconstitutions (FR-170, 171, 173 : aucune écriture n'existe) ; sources `TELEPHONE` et `COURTIER`.
 - **PO :** Q-PO-1427-1 (sorties et reconstitutions dans une story à part, défaut oui), Q-PO-1427-2 (l'expert ne relit pas son dépôt, défaut oui).
+
+## Demandes de STORY-1428 (poste 2, 26/12)
+
+- **Poste 1 :** `SINISTRES_TROUSSEAU` doit être au compose de `sinistres` pour rendre un avis médical.
+- **`prospera-app` (PRA-114) :** régénérer les types (`dossier`, `visite`, `avisMedical`) et brancher les trois routes neuves.
+- **`ged` (STORY-1426, 1427) :** le médecin-conseil doit pouvoir lire les pièces médicales de ses missions, et l'expert y déposer son rapport.
+- **Plateforme :** aucun fait neuf pour la visite ni l'avis ; le portail `relais` de l'expert reste à faire.
+- **PO :** Q-PO-1428-1 (les trois conclusions visibles sur le rapport, défaut oui), -2 (le gestionnaire affecté lit le détail de l'avis, défaut oui), -3 (avis exigé pour valider une mission médicale, défaut oui).
