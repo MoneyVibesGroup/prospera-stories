@@ -4,6 +4,7 @@
 
 ## État
 
+- 🖥 STORY-1415 — **in-progress** (poste 2, 26/12) : lecture réduite de la police et noms des auteurs (`prospera-assurance-service`). Fiche : `stories/STORY-1415.md`.
 - 🖥 STORY-1412 — **code** : auth PR #107 (`MNV-1412`, tête `fcf85d7`, base `MNV-1407`), non fusionnée, à intégrer par le poste 1 (après #106). Dix droits `liaison-assureur:*` au catalogue et aux profils. **Reste à prouver sur le poste 1** : après #106 : rebase sur `dev`, `docker compose up`, `/moi/droits` réel. Fiche : `stories/STORY-1412.md`.
 - 🖥 STORY-1411 — **code** : liaison-assureur PR #12 (`MNV-1411`, tête `063d6fa`, base `MNV-1409`), non fusionnée, à intégrer par le poste 1 (après #11). Envoyer (règlement à part), relever, reporter et marquer « saisie » derrière des droits ; chaque envoi tracé. **Reste à prouver sur le poste 1** : après #11 : rebase, `docker compose up`, droits dans `auth-service`, trace sur un vrai MongoDB, suites Kafka avec le vrai client. Fiche : `stories/STORY-1411.md`.
 - 🖥 STORY-1409 — **code** : liaison-assureur PR #11 (`MNV-1409`, tête `1642c12`, base `dev`), non fusionnée, à intégrer par le poste 1. Les données de l’assuré derrière des droits, lecture réduite pour la déclaration, journal des consultations. **Reste à prouver sur le poste 1** : rebase, compose, `/moi/droits` réel, journal sur vrai MongoDB. Fiche : `stories/STORY-1409.md`.
@@ -1248,6 +1249,8 @@ seulement.
   PR empilée sur `MNV-1240` (D-1285-11).
 
 ## ⚠ Contrats
+
+**2026-12-26, STORY-1415 (poste 2), `assurance` :** champs neufs `auteurNom`, `parNom`, `saisiParNom`, `par.nom` (`string | null`) à côté des identifiants d’auteur ; `GET /assurance/polices/{numero}/declaration` inchangé. Configuration neuve `AUTH_JETON_NOMS` (= `NOMS_JETON_ASSURANCE` d’`auth-service`).
 
 **2026-12-26, STORY-1412 (poste 2), `auth-service` :** dix droits `liaison-assureur:*` au catalogue, hors du jeton, lus par `GET /moi/droits` : `assure:consulter`, `assure:reveler`, `identite:consulter`, `echange:consulter`, `ecart:consulter`, `ecart:resoudre`, `envoi:transmettre`, `reglement:transmettre`, `releve:declencher`, `numero:reporter`.
 
