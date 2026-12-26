@@ -17,6 +17,8 @@ faisait avancer la déclaration de 2026. L'écran est corrigé, mais **le servic
 
 Le port existe déjà : `SourceLiasseDeposee.lireJeu` rend `exerciceId`.
 
+Ajout du 26/12/2026 (relevé par C en écrivant STORY-1438) : le visa enregistré sur l'obligation garde qui et quand (`obligation.schema.ts`, `visa: { par, nom, le }`), sans la liasse ni sa version. Une liasse rouverte puis figée de nouveau garde donc le visa donné à l'ancienne version. D'où AC-9.
+
 ## Ce qui doit être vrai à la fin
 
 | # | Critère d'acceptation |
@@ -29,6 +31,7 @@ Le port existe déjà : `SourceLiasseDeposee.lireJeu` rend `exerciceId`.
 | AC-6 | La liasse visée est gardée avec l'obligation et au journal : on sait quelle liasse et quelle version ont été visées |
 | AC-7 | L'écran « Dépôt » et la page des déclarations envoient la liasse ; la page des déclarations, qui n'en connaît pas, mène à « Dépôt » sur la liasse de cet exercice |
 | AC-8 | Les autres déclarations (TVA, retenues…) ne changent pas |
+| AC-9 | Le visa vaut pour UNE version de la liasse. Si la liasse est rouverte puis figée de nouveau, ou reprise sur une autre balance (STORY-1438), l'ancien visa reste au journal, mais ne permet plus de passer à « À déposer » ni à « Déposée » : refus nommé, le geste suivant est de viser la nouvelle version. Une déclaration déjà déposée ne bouge pas |
 
 ## Ordre
 
