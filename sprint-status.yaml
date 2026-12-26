@@ -4134,7 +4134,7 @@ reserved_ranges:
       du PO l'emporte sur « le poste 2 ne prend pas d'écran ». PR empilées, non fusionnées ; Integration Gate au poste 1.
 
   - range: "PRA-111"
-    status: "in_progress"
+    status: "code"
     owner: "Poste 2 pour le groupe C, assurance (EPIC-265, coque) — écrans, série 2 : Le responsable ; prospera-app"
     source_doc: "prospera-stories/frontend-stories/PRA-111.md"
     reserved_on: "2026-12-26"

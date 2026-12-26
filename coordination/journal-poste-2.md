@@ -116,6 +116,7 @@
 | 104 | PRA-104 à 108, retouches : branche envoyée, contrat prérempli (STORY-1404), champs de 1400 et 1401 | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #19) ; `pra-108-suite` | app #20 |
 | 105 | PRA-110 écran : l’accueil (Ma journée du guichet, Guichet et pièces) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #20) ; base `pra-108-suite` | app #21 |
 | 106 | STORY-1411 les gestes de l’échange derrière des droits, envois tracés (Q-PO-1409-3) | C | `prospera-liaison-assureur-service` | en cours (26/12) ; base `MNV-1409` | |
+| 107 | PRA-111 écran : le responsable (affectation, retards, revue de fraude, expertises) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #21) ; base `pra-110` | app #22 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -265,6 +266,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | PRA-108 le contrôle et le dossier CRCA | app #19 (base `pra-107`) | #18 fusionnée ; sinistres `controle/*`, `journal*`, `crca/*`, `livre*` ; droits `sinistres:controle:*`, `journal:consulter`, `crca:preparer`, `livre:consulter/exporter`, `registre:consulter` |
 | PRA-104 à 108 retouches | app #20 (base `pra-108`) | #19 fusionnée ; sinistres jusqu’à `MNV-1401` ; assurance `MNV-1404` ; droit `assurance:police:consulter` | — |
 | PRA-110 l’accueil | app #21 (base `pra-108-suite`) | #20 fusionnée ; sinistres jusqu’à `MNV-1401` ; droits `sinistres:contact:*`, `file:guichet`, `proces-verbal:suivre` | — |
+| PRA-111 le responsable | app #22 (base `pra-110`) | #21 fusionnée ; droits `sinistres:dossier:attribuer`, `file:responsable`, `fraude:consulter/revoir/ecarter/confirmer` | — |
 | STORY-1388 appels et visites | sinistres #61 (base `MNV-1385`) | sinistres jusqu’à `MNV-1385` ; les deux droits `sinistres:contact:*` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1368 le procès-verbal | sinistres #62 (base `MNV-1388`) | sinistres jusqu’à `MNV-1388` ; le droit `sinistres:proces-verbal:suivre` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1369 la notification numérique | sinistres #63 (base `MNV-1368`) | #62 fusionnée ; le droit `sinistres:denonciation:recevoir` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
@@ -520,3 +522,11 @@ Non bloquante ; une story par service à réserver. Appeler `POST {AUTH_SERVICE_
 pour les seuls identifiants que le registre ne nomme pas : `{organisationId (du jeton), userIds[1..200]}` rend
 `personnes: {id: {prenom, nom} | null}`. Lot unique par réponse, cache de 5 minutes, échec ou `null` : la mention actuelle reste.
 Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
+
+## Demande à `sinistres` — le responsable (PRA-111, 26/12)
+
+- Publier les schémas de réponse des revues de fraude et de la lecture de la fraude ; nom de l’assuré sur chaque ligne.
+- Montant et « ce qui retient » sur les lignes de l’échéancier.
+- La version du dossier sur les lignes de la file `a-attribuer` (sinon le dossier est relu avant chaque affectation).
+- Contacts : `action.faiteParNom` (le serveur garde `faite.par` mais ne sert que `faiteLe`), pour « Rappelé le … par Prénom Nom ».
+- Un service `expertises` (missions, rapports, honoraires).
