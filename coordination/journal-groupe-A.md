@@ -24,6 +24,7 @@
 - **STORY-1413 et STORY-1414 réservées par A (26/12), en code.** 1413 : figer la liasse d'une balance qui porte la provision d'impôt (balance, puis
   bilan). 1414 : un seul calendrier fiscal (fiscal-service), annoncé d'abord sous le numéro 1412, que le poste 2 a pris ; il reprend 1319 et 1320 de C.
   C relit les deux avant tout dépôt.
+- **STORY-1416 réservée par A (26/12)** : un portefeuille SFD validé n'annonce plus « balance validée » (balance-service, après 1413).
 
 ### Lot 7 du groupe A (2026-11-25) — FE-150 ✅, FE-158 ✅
 
