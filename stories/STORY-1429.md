@@ -1,6 +1,6 @@
 # STORY-1429 : les barèmes d'honoraires datés, et les notes d'honoraires comparées au convenu
 
-Status: in-progress (poste 2, 2026-12-26).
+Status: code (poste 2, 2026-12-26).
 
 **Complexité :** moyenne. **Épic :** EPIC-215 (expertises) — **Dépôt :** `prospera-sinistres-service`.
 **Lot :** poste 2. **Dépend de :** 1428 (tête de pile `MNV-1428`). **Écran :** PRA-114.
@@ -48,3 +48,21 @@ au catalogue, sans route. Aucun barème, aucune note.
 
 - **Q-PO-1429-1** : quel tarif des experts de la compagnie remplace les valeurs de la démo ? *Défaut appliqué : les
   valeurs de la démo, marquées « à confirmer ».*
+
+## Livraison (poste 2)
+
+PR **sinistres #73** (`MNV-1429`, tête `8f29bf3`, base `MNV-1428`). Non fusionnée.
+
+**Prouvé sans Docker** : `tsc` 0, lint 0, build ; suite unitaire 3 506 verts et 1 sauté ; e2e 134 verts ; un test par
+règle avec sa contre-preuve ; 14 mutations rouges sur 14 (une restée verte au premier passage, le test a été renforcé).
+
+**Précisions de l'écrit :** le signal d'écart (`ECART_AU_CONVENU`) se lève au-delà de la référence et de la tolérance,
+sur le cumul des notes de l'expert sur la mission ; le tarif de la fiche ne sert de référence qu'au forfait ou au barème
+(une vacation est un prix à l'unité) et il est figé à la désignation. La note se rattache à un expert externe qui a
+accepté ; la saisie vaut aussi pour un cabinet à compte.
+
+**Écarts :** pas de visa des honoraires (FR-182) ni de fait `expertises.honoraires.vises@1` ; pas de budget calculé par
+mission (le barème est publié, l'enjeu du dossier n'est pas lu) ; la liste lit au plus 500 missions.
+
+**Reste à prouver sur le poste 1 :** `docker compose up`, e2e sur la pile réelle, suites Kafka, rebase, régénération
+des types de `prospera-app`.
