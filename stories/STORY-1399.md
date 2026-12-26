@@ -45,6 +45,8 @@ Quand la version visée est plus ancienne que celle en service, l'agent dit `RET
 | AC-25 | **On peut changer d'avis** tant qu'aucun plan n'est ouvert : « Rester » remplace un « revenir » gardé, à l'écran ou sur la machine (`agent-montage rester`, qui montre d'abord la réponse gardée et un code tiré d'elle, puis `rester --par "<nom>" --confirmer <code>` : si la réponse a changé entre les deux, elle tient, et la demande est refusée). Une restauration fait aussi tomber la réponse | essais, par les deux voies |
 | AC-26 | **Une réponse tombée dit pourquoi**, dans une liste fermée : `DELAI_PASSE`, `PROPOSITION_CHANGEE`, `RESTAURATION`, `REMPLACEE`. La cause est dans `GET /retour` et au contact : Money Vibes sait qu'un client voulait revenir et n'a pas pu. Pour les deux premières, chaque administrateur reçoit le courrier `retour-non-fait`, une fois par réponse ; pour les deux autres, personne : quelqu'un d'ici vient d'agir | un essai par cause ; courrier : une fois, même après un redémarrage ; un texte trop long se coupe et ne retient rien |
 | AC-27 | **Une centrale d'avant v1.23 ne coupe pas le contact** : la licence et les faits de paiement arrivent, sans `retour` ; à jour, elle le reçoit au contact d'essai suivant | essais : elle refuse `retour` ; un autre refus (aucun second envoi) ; second envoi refusé ; mise à jour ensuite ; mêmes faits de paiement dans les deux corps |
+| AC-28 | ⛔ **Une sauvegarde restaurée ne laisse dire à personne que les données sont gardées.** `dernierRetour` de `GET /retour` porte `restaureAu` (la sauvegarde) et `restaureLe` (quand on l'a restaurée), ensemble ou pas du tout, ni au bus ni au contact. `restaureLe` au plus tard à la date du retour : la restauration l'a précédé. Après : elle est postérieure, le même retour le dit, et aucun courrier ne part. Une restauration sans aucun retour noté n'annonce rien | essais : avant, au même instant, après ; retour demandé ou automatique ; restauration arrivée avant l'envoi du courrier |
+| AC-29 | ⛔ **L'agent muet, ou qui parle d'un autre retour, ne veut jamais dire « pas de restauration ».** Muet un jour entier : un courrier neutre, d'après l'annonce, un par jour au plus pour l'installation, et aucun second quand il reparle. Un autre identifiant un jour entier : aucun courrier, une ligne au journal, `NON_ENVOYE` dans l'accusé et à l'écran | essais : muet puis revenu ; muet un jour ; coupure au milieu ; deux retours le même jour ; autre identifiant |
 
 ## Les textes
 
@@ -100,6 +102,8 @@ Arbitrés par Fable le 2026-12-26, par délégation de l'utilisateur.
 | Échoué dans le réel | « Le retour n'a pas abouti. Ne saisissez rien pour le moment. [Prévenez Money Vibes] » |
 | Échoué dans le réel, après une sauvegarde échouée | après ce texte : « La sauvegarde d'avant ce retour n'avait pas réussi. Dernière sauvegarde réussie : le 5 janvier 2027 à 1 h 30. » |
 | Retour fait tout seul | « La mise à jour vers la version 2027.4 n'a pas marché le 12 janvier 2027 à 2 h 10. Prospera est revenu tout seul à la version 2027.3. » puis la phrase « Après », puis la phrase `donnees` du courrier |
+| Retour fait après une restauration | « La mise à jour vers la version 2027.4 n'a pas marché le 12 janvier 2027 à 2 h 10. Une sauvegarde a été restaurée sur la machine où Prospera est installé, et Prospera est revenu à la version 2027.3. » puis la phrase « Après », puis la phrase `donnees` du courrier, en alerte. ⛔ Ni « tout seul », ni « gardées » |
+| Une sauvegarde restaurée après un retour | la phrase du retour, puis : « Une sauvegarde a été restaurée depuis, le 13 janvier 2027. Les données sont celles de la sauvegarde du 11 janvier 2027 à 23 h 40 : ce qui a été saisi entre cette sauvegarde et la restauration est perdu. Prévenez les personnes qui travaillent dans Prospera : il faudra le saisir de nouveau. » à la place de la phrase `donnees`. L'alerte reste jusqu'à ce qu'un administrateur l'ait vue |
 | Le courrier n'est pas parti | « Le courrier qui annonce ce retour n'est pas parti. Prévenez vous-même les autres administrateurs de l'installation. » |
 | Proposition changée (409) | « Ce retour a changé depuis que vous avez ouvert cette page. Relisez-le avant de répondre. » |
 | Mise à jour ou restauration en cours | « Une mise à jour ou une restauration est en cours. Répondez quand elle sera finie. » |
@@ -194,6 +198,8 @@ Pendant `MISE_A_JOUR_FERMEE`, la commande montre aussi le texte de l'empêchemen
 - lancé sur la machine : « Il a été lancé sur la machine où Prospera est installé, par une personne qui a donné le
   nom « K. Adjo ». »
 - automatique : « La mise à jour n'a pas marché ; Prospera est revenu tout seul à la version d'avant. »
+- après une restauration : « La mise à jour n'a pas marché. Une sauvegarde a été restaurée sur la machine où Prospera est installé, et Prospera est revenu à la version d'avant. »
+- courrier neutre (AC-29) : « Ce courrier ne peut pas dire pourquoi : Prospera n'a pas pu le lire. »
 
 **Valeurs de `fermetures`** :
 - des versions se ferment : « Fermés tant qu'une version qui sait le lire n'est pas installée, sans saisie, calcul ni
@@ -210,12 +216,15 @@ Pendant `MISE_A_JOUR_FERMEE`, la commande montre aussi le texte de l'empêchemen
 - retour demandé (écran ou machine) : « Les données sont gardées. »
 - retour automatique, tant que B n'a pas prouvé qu'aucune saisie ne peut manquer : « Les données d'avant la mise à
   jour sont gardées. Si une saisie récente manque, prévenez Money Vibes. » Si B le prouve : la première phrase.
+- après une restauration : « Les données sont celles de la sauvegarde du 11 janvier 2027 à 23 h 40 : ce qui a été saisi après elle est perdu. Prévenez les personnes qui travaillent dans Prospera : il faudra le saisir de nouveau. »
+- sauvegarde restaurée après le retour, avant l'envoi de son courrier : la phrase de l'écran, « Une sauvegarde a été restaurée depuis, le 13 janvier 2027. … »
+- courrier neutre : « Prospera ne sait pas dire ici si des saisies ont été perdues. Vérifiez vos dernières saisies ; s'il en manque, prévenez Money Vibes. » ; `fermetures` y dit « Prospera ne sait pas si des exercices sont fermés… »
 
 **En anglais**, traduit par D (`notification-service`, 5a215c2). D ne contrôle pas les longueurs : le catalogue les tient, surtout le nom tapé sur la machine et la liste des plans.
 
-- `circonstance` : « Afi Mensah, administrator of the installation, requested it. » ; « An administrator of the installation requested it. » ; « It was started on the machine where Prospera is installed, by a person who gave the name “K. Adjo”. » ; « The update did not work; Prospera went back to the previous version on its own. »
+- `circonstance` : « Afi Mensah, administrator of the installation, requested it. » ; « An administrator of the installation requested it. » ; « It was started on the machine where Prospera is installed, by a person who gave the name “K. Adjo”. » ; « The update did not work; Prospera went back to the previous version on its own. » ; « The update did not work. A backup was restored on the machine where Prospera is installed, and Prospera went back to the previous version. » ; « This message cannot say why: Prospera could not read the reason. »
 - `fermetures` : « Closed until a version that can read it is installed, with no entry, calculation or filing: fiscal years started with chart of accounts 2027.1, if any. Tell the people who use them, especially if a filing is due soon. » ; « returns prepared with tax rules 2027.1 » ; « and 1 more version », « and 3 more versions », « The full list is in Prospera: Administration, then Updates. » ; « Prospera does not know whether any fiscal years are closed: open the ones in progress to check. » ; « No fiscal year is closed. »
-- `donnees` : « The data is kept. » ; « The data from before the update is kept. If a recent entry is missing, tell Money Vibes. »
+- `donnees` : « The data is kept. » ; « The data from before the update is kept. If a recent entry is missing, tell Money Vibes. » ; « The data is that of the backup of 11 January 2027 at 23:40: anything entered after it is lost. Tell the people who work in Prospera: it will have to be entered again. » ; « A backup has been restored since, on 13 January 2027. The data is that of the backup of 11 January 2027 at 23:40: anything entered between that backup and the restoration is lost. Tell the people who work in Prospera: it will have to be entered again. » ; « Prospera cannot tell here whether any entries were lost. Check your latest entries; if any are missing, contact Money Vibes. »
 
 **Le courrier `retour-non-fait`** : mêmes règles d'envoi et mêmes destinataires, pour `DELAI_PASSE` et `PROPOSITION_CHANGEE` seulement. Clé d'idempotence : `retour-non-fait:<id de la réponse>:<identifiant de la personne>`. D écrit le modèle (cc0788a).
 
