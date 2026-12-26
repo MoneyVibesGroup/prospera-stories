@@ -1,10 +1,10 @@
 # STORY-1399 : sur site, répondre à un retour en arrière proposé
 
-Status: proposed. Fiche écrite le 2026-12-25 par A en relais, relue par B le même jour : d'accord pour coder, après 1398 et 1379. Aucun code.
+Status: proposed. Fiche écrite le 2026-12-25 par A en relais, relue par B le même jour : d'accord pour coder, après 1398 et 1379. Conception acceptée par B le 2026-12-26. Code en cours.
 
-**Complexité :** forte (quatre dépôts, un écran)
+**Complexité :** forte (sept dépôts, un écran)
 
-**Épic :** EPIC-151. **Dépôts :** `agent-instance`, `prospera-plateforme` (contrats), `platform-catalog-service`, le front de l'Administration.
+**Épic :** EPIC-151. **Dépôts :** `agent-instance`, `prospera-plateforme` (contrats), `platform-catalog-service`, `auth-service` (les administrateurs de l'installation), `notification-service` (le modèle, écrit par D), `prospera-app` (la coque : l'Administration, `/m/instance`), `prospera-stories` (la spine).
 **Dépend de :** 1391, 1398, 1379. **Avant :** STORY-1402, et le premier client installé sur site (`arbitrage-1391.md`). La limite technique est la première **mise à jour** livrée ; si la story glissait après la première installation, repasser par Fable.
 **Ancrage :** AD-11, AD-22, AD-37, FR-17, FR-18, FR-35.
 
@@ -18,9 +18,9 @@ Quand la version visée est plus ancienne que celle en service, l'agent dit `RET
 
 | # | Critère d'acceptation | Preuve attendue |
 |:--:|---|---|
-| AC-1 | **La voie principale est l'écran** (AD-37) : `POST /api/instance/v1/commandes` de la partie A, droit `instance:mise-a-jour:revenir` (rôle « Administrateur de l'installation », voir « Qui peut répondre »), commande idempotente qui porte le jeton. L'agent revérifie ce jeton (signature, durée, droit), comme pour le support (1198) | essais : jeton faux, expiré, sans droit, administrateur nommé ; commande rejouée |
-| AC-2 | **Le secours est sur la machine** : `agent-montage revenir --version <version>+<niveau>`, sur le modèle de `agent-montage reprendre` (demande marquée par la clé des sauvegardes, une seule fois). Il montre le même avertissement et exige la même confirmation. Il sert quand l'écran ne répond plus | essais |
-| AC-3 | **La réponse vaut pour un couple exact** : version en service, version visée. Si l'une change, elle tombe et l'agent repropose | essai |
+| AC-1 | **La voie principale est l'écran** (AD-37) : `POST /api/instance/v1/commandes` de la partie A, droit `instance:mise-a-jour:revenir` (rôle « Administrateur de l'installation », voir « Qui peut répondre »), commande idempotente. Le catalogue du réel la remet à l'exécuteur avec le jeton, dans l'en-tête `Authorization`. L'agent rejuge ce jeton (AC-14) ; il ne le garde ni ne le journalise | essais : jeton faux, expiré, sans droit, administrateur nommé ; commande rejouée |
+| AC-2 | **Le secours est sur la machine** : `agent-montage revenir --version <version>+<niveau>`, sur le modèle de `agent-montage reprendre` (demande marquée par la clé des sauvegardes, une seule fois). Il montre le même avertissement et exige la même confirmation. Il sert quand l'écran ne répond plus, donc **sans auth ni catalogue** : il ne lit que le magasin de l'agent. Une première exécution montre l'avertissement et un code ; la seconde le confirme (`--par "<nom>" --confirmer <code>`). Ce qui prouve la demande est l'accès à la machine (la clé des sauvegardes la marque) ; le nom est déclaré, pas prouvé. Il fait 80 caractères au plus, sans retour à la ligne ni caractère de contrôle, car il part dans un courrier. Les deux vont au journal scellé, voie `MACHINE` | essais : auth et catalogue **arrêtés** ; code périmé ; demande non marquée ; rejouée |
+| AC-3 | **La réponse vaut pour un couple exact** : version en service, version visée. Si l'une change, elle tombe et l'agent repropose. Elle porte aussi l'empreinte de ce que l'écran a montré (codes fermés, `AVEC_PERTE`, date limite) : l'état a changé, 409, et l'écran relit | essais : chaque champ qui change |
 | AC-4 | **« Rester sur cette version »** se garde au journal, se dit à la centrale, et ne se redemande pas pour le même couple | essai |
 | AC-5 | ⛔ **Rien n'est contourné** : `RESTAURER_D_ABORD`, l'état de confiance et le verrou de composition passent d'abord. Une sauvegarde est forcée avant le retour ; si elle échoue, le retour attend | un essai par cas |
 | AC-6 | ⛔ **Un « oui » ne suffit pas**, trois refus, qui renvoient à la restauration : `RETOUR_AVEC_PERTE` quand la version qu'on **quitte** est `AVEC_PERTE` (c'est elle qui a transformé les données, pas la version visée) ; `RETOUR_TROP_TARD` après `retourArriereJusquau` ; `RETOUR_D_UN_SEUL_PAS` si la version visée n'est pas `versionPrecedente` | un essai par refus, dont une version quittée `SANS_PERTE` et une visée `AVEC_PERTE` : admis |
@@ -31,6 +31,12 @@ Quand la version visée est plus ancienne que celle en service, l'agent dit `RET
 | AC-11 | L'écran marche au clavier et à 360 pixels ; le bouton du retour n'a jamais le focus à l'ouverture | captures à 1280 et 360 |
 | AC-12 | **La route des commandes sert plusieurs types.** `POST /api/instance/v1/commandes` prend une liste FERMÉE de types, chacun avec **son** droit : la réponse à un retour (`instance:mise-a-jour:revenir`), l'assistance de Money Vibes (`commande-support@1`, `instance:support:ouvrir`, écran en STORY-1402). ⛔ Le droit de l'un n'ouvre pas l'autre ; un type inconnu est refusé avant tout dépôt | essais : chaque type avec son droit, avec le droit de l'autre, sans droit ; un type inconnu |
 | AC-13 | **L'agent peut vérifier un jeton.** Le gabarit d'installation renseigne `AGENT_AUTH_JWKS`, l'adresse des clés de l'`auth-service` du réel. Il est vide par défaut aujourd'hui (`gabarits/instance/agent.compose.json`) : l'agent refuserait toutes les commandes, `DROIT_INVERIFIABLE`. ⛔ Une installation sans cette adresse ne démarre pas en silence | essai du gabarit ; essai de l'agent, sur l'adresse composée, avec un jeton du réel admis et un jeton de l'essai refusé |
+| AC-14 | **Le jeton est jugé en entier, pour toutes les commandes** (retour, support, consentements) : signature RS256, échéance, émetteur, audience, organisation de l'instance, droit. Sans `org`, ou d'une autre organisation : refusé. L'audience est `platform-catalog-service` ; l'accord d'un client garde `espace-client` | un essai par champ, sur chacun des vérificateurs |
+| AC-15 | **Les clés se lisent dans le conteneur d'auth** (`docker compose exec`), après une première lecture du jeton **sans le croire** : ce qui est refusable l'est avant tout `exec`. Un `exec` à la fois, 10 secondes et 64 Ko au plus ; tout champ de clé privée refusé. Pendant une promotion ou une restauration : refus avant l'`exec`. Clés illisibles : `DROIT_INVERIFIABLE`, jamais une acceptation | essais : aucun `exec` pour un jeton refusable ; clé tournée, admise ; clé révoquée, refusée ; sortie trop longue, champ privé, délai |
+| AC-16 | ⛔ **`GET /heure` est servi quoi qu'il arrive.** Une commande à la fois, 429 au-delà ; la lecture du corps est bornée en taille et en temps. `POST /commandes` et `GET /retour` ne répondent qu'à l'adresse `heure-reel` : 404 à `heure-essai` | essais sur les deux écoutes ; l'heure lue pendant un flot de commandes et un corps qui n'arrive pas |
+| AC-17 | **Un identifiant vaut un contenu.** Même identifiant, même contenu : même réponse. Autre contenu : 409. Le jeton est jugé avant de regarder l'identifiant. La décision est au magasin avant la réponse, qui dit « noté », jamais « fait » | essais, dont une coupure entre les deux |
+| AC-18 | ⛔ **Aucun jeton dans un journal ou une erreur**, ni chez l'agent, ni chez le catalogue | essais à valeur témoin, des deux côtés |
+| AC-19 | **La sauvegarde d'avant la mise à jour se retrouve.** L'agent garde l'identifiant et l'instant du jeu pris avant de migrer, et la purge l'épargne jusqu'à `retourArriereJusquau`. `GET /retour` en donne la date, ou rien s'il n'existe pas : l'écran dit alors « n'arrive pas à dire » | essais : après la promotion, après un correctif, après la purge, délai passé, capture ratée |
 
 ## Les textes
 
@@ -40,9 +46,9 @@ Arbitré par Fable le 2026-12-25, par délégation de l'utilisateur. Ils remplac
 
 | Cas | Avant le retour | Après |
 |---|---|---|
-| Des versions se ferment | « Cette version de Prospera ne sait pas lire le plan comptable 2027.1. Les exercices commencés avec lui, s'il y en a, seront fermés jusqu'à la prochaine mise à jour : ni saisie, ni calcul, ni dépôt. Les données sont gardées. Prévenez les personnes qui s'en servent avant de continuer, surtout si un dépôt est proche. » | « Retour fait. Fermés jusqu'à la mise à jour : les exercices commencés avec le plan comptable 2027.1, s'il y en a. » |
-| L'ancienne version ne connaît que des règles retirées | « Cette version de Prospera ne connaît que des règles fiscales retirées depuis. Les déclarations de cette année, s'il y en a, seront fermées jusqu'à la prochaine mise à jour. » | comme ci-dessus, la version nommée |
-| On ne sait pas | « Prospera ne sait pas si cette version sait lire toutes les règles et tous les plans comptables utilisés ici. Des exercices pourraient être fermés jusqu'à la prochaine mise à jour : ni saisie, ni calcul, ni dépôt. Les données sont gardées. Prévenez les personnes qui s'en servent avant de continuer, surtout si un dépôt est proche. » | « Retour fait. Prospera ne sait pas si des exercices sont fermés : ouvrez ceux en cours pour le vérifier. » |
+| Des versions se ferment | « Cette version de Prospera ne sait pas lire le plan comptable 2027.1. Les exercices commencés avec lui, s'il y en a, seront fermés tant qu'une version de Prospera qui sait lire ce plan n'est pas installée : ni saisie, ni calcul, ni dépôt. Les données sont gardées. Prévenez les personnes qui s'en servent avant de continuer, surtout si un dépôt est proche. » | « Retour fait. Fermés tant qu'une version de Prospera qui sait lire ce plan n'est pas installée : les exercices commencés avec le plan comptable 2027.1, s'il y en a. » |
+| L'ancienne version ne connaît que des règles retirées | « Cette version de Prospera ne connaît que des règles fiscales retirées depuis. Les déclarations de cette année, s'il y en a, seront fermées tant qu'une version de Prospera qui connaît les règles en vigueur n'est pas installée. » | comme ci-dessus, la version nommée |
+| On ne sait pas | « Prospera ne sait pas si cette version sait lire toutes les règles et tous les plans comptables utilisés ici. Des exercices pourraient être fermés tant qu'une version de Prospera qui sait les lire n'est pas installée : ni saisie, ni calcul, ni dépôt. Les données sont gardées. Prévenez les personnes qui s'en servent avant de continuer, surtout si un dépôt est proche. » | « Retour fait. Prospera ne sait pas si des exercices sont fermés : ouvrez ceux en cours pour le vérifier. » |
 | Rien ne se ferme | « Cette version de Prospera sait lire toutes les règles et tous les plans comptables ouverts ici. Aucun exercice ne sera fermé. » | « Retour fait. Aucun exercice n'est fermé. » |
 
 ⛔ « Aucun exercice » ne s'affiche que sur preuve : les deux manifestes portent leur liste, et la différence d'AC-7 est vide. Une liste absente : on ne sait pas.
@@ -56,6 +62,122 @@ Arbitré par Fable le 2026-12-25, par délégation de l'utilisateur. Ils remplac
 - `RETOUR_D_UN_SEUL_PAS`, avec le nom de la seule version possible : « Prospera ne revient que d'une version à la fois, vers celle juste avant (2027.3). Pour revenir à une version plus ancienne, il faut restaurer une sauvegarde : tout ce qui a été saisi après elle sera perdu. »
 
 **Sans le droit :** « Seul un administrateur de l'installation peut revenir à la version d'avant. »
+
+## Les textes de l'écran et du courrier
+
+Arbitrés par Fable le 2026-12-26, par délégation de l'utilisateur.
+
+**[Prévenez Money Vibes]** : « Prévenez Money Vibes au 22 00 00 00. » quand `SUPPORT_TELEPHONE` est réglé ; sinon « Prévenez Money Vibes, aux coordonnées de votre contrat. »
+
+| Endroit | Texte final |
+|---|---|
+| Onglet et titre | « Mises à jour » |
+| Version en service | « Version en service : 2027.4, depuis le 5 janvier 2027. » |
+| Rien à décider | « Aucune décision à prendre. » |
+| Proposition, titre | « Revenir à la version d'avant ? » |
+| Proposition, introduction | « Money Vibes propose de revenir de la version 2027.4 à la version 2027.3. Rien ne change tant que vous n'avez pas répondu. » |
+| Date limite | « Vous pouvez revenir à cette version jusqu'au 12 janvier 2027. Après, il faudra restaurer une sauvegarde. » |
+| Ce qui se passera | « Prospera fait d'abord une sauvegarde, puis essaie l'ancienne version dans l'espace d'essai. Si l'essai échoue, rien ne change. S'il réussit, Prospera s'arrête le temps d'installer l'ancienne version, puis revient. » |
+| Case à cocher | « J'ai lu ce qui sera fermé. » / « J'ai lu que des exercices pourraient être fermés. » |
+| Réponse reçue, retour demandé | « C'est noté. Prospera prépare le retour à la version 2027.3. Suivez-le sur cette page. » |
+| Réponse reçue, on reste | « C'est noté. Prospera reste en version 2027.4 et ne vous reposera pas la question pour ce retour. » |
+| Sauvegarde qui échoue | « Le retour attend : la sauvegarde qui doit le précéder n'a pas réussi. Prospera réessaie. Prospera est toujours en version 2027.4. » |
+| En cours, dans l'essai | « Retour en cours : l'ancienne version est essayée dans l'espace d'essai. Prospera reste ouvert pendant cet essai, puis s'arrêtera. Évitez les longues saisies d'ici là. » |
+| En cours, dans le réel | « Retour en cours : Prospera s'arrête le temps d'installer l'ancienne version, puis revient. » |
+| Fait | la phrase « Après » du 25/12 |
+| Échoué dans l'essai | « Le retour n'a pas eu lieu : l'ancienne version n'a pas marché dans l'espace d'essai. Prospera est toujours en version 2027.4, rien n'a changé. [Prévenez Money Vibes] » |
+| Échoué dans le réel | « Le retour n'a pas abouti. Ne saisissez rien pour le moment. [Prévenez Money Vibes] » |
+| Retour fait tout seul | « La mise à jour vers la version 2027.4 n'a pas marché le 12 janvier 2027 à 2 h 10. Prospera est revenu tout seul à la version 2027.3. » puis la phrase « Après », puis la phrase `donnees` du courrier |
+| Le courrier n'est pas parti | « Le courrier qui annonce ce retour n'est pas parti. Prévenez vous-même les autres administrateurs de l'installation. » |
+| Proposition changée (409) | « Ce retour a changé depuis que vous avez ouvert cette page. Relisez-le avant de répondre. » |
+| Mise à jour ou restauration en cours | « Une mise à jour ou une restauration est en cours. Répondez quand elle sera finie. » |
+| Autre réponse au même moment (429) | « Une autre réponse est en cours. Réessayez dans un instant. » |
+| `DROIT_INVERIFIABLE` | « Prospera n'arrive pas à vérifier que vous avez le droit de répondre. Rien n'a changé. Réessayez dans quelques minutes. » |
+| Session trop ancienne | « Votre connexion est trop ancienne pour ce geste. Reconnectez-vous, puis répondez de nouveau. » |
+| Compte Money Vibes | « Seul un administrateur de l'installation peut répondre. Money Vibes ne répond pas à sa place. » |
+| L'agent ne répond pas | « Prospera n'arrive pas à lire l'état des mises à jour. On ne sait pas s'il y a une décision à prendre. Réessayez dans un instant. » |
+| Un réel à restaurer d'abord | « La dernière mise à jour s'est arrêtée en cours de route. Il faut d'abord restaurer une sauvegarde. [Prévenez Money Vibes] » avec « Voir la restauration » |
+
+La case à cocher n'existe que si des versions se ferment, ou si on ne sait pas. Tant que l'agent ne répond pas, « Aucune décision à prendre » ne s'affiche jamais.
+
+**« Voir la restauration »** ouvre un panneau, sans action :
+
+> **Restaurer une sauvegarde**
+> Prospera ne restaure pas depuis cet écran. La restauration se fait sur la machine où Prospera est installé, par la
+> personne qui s'en occupe dans votre entreprise, ou par Money Vibes si vous le demandez.
+> Sauvegarde qui serait reprise : celle du 5 janvier 2027 à 1 h 30. Tout ce qui a été saisi après elle sera perdu.
+> Avant de la demander : prévenez les personnes qui travaillent dans Prospera, et faites la liste de ce qui a été
+> saisi depuis cette date. Il faudra le saisir de nouveau.
+
+Date illisible : « Prospera n'arrive pas à dire quelle sauvegarde serait reprise. La personne qui s'occupe de
+la machine le verra. »
+
+**Le secours sur la machine** :
+
+> Retour de 2027.4+0 à 2027.3+2, sans l'écran.
+> (l'avertissement déjà arbitré, le même qu'à l'écran)
+> Le nom donné avec --par sera écrit au journal et dans le courrier aux administrateurs.
+> Pour confirmer, relancez avec : --par "<votre nom>" --confirmer 7f3a-91c2
+
+« L'état a changé : relisez l'avertissement, le code de confirmation est neuf. »
+
+**Le courrier `retour-de-version`** : e-mail seulement, `fr` et `en`, un envoi par administrateur actif de l'installation, par le catalogue seul (`POST /api/v1/service/envois`). Clé d'idempotence : `retour-de-version:<id du retour>:<identifiant de la personne>`. Ni lien, ni code. D écrit le modèle ; les valeurs de `circonstance`, `fermetures` et `donnees`, en français et en anglais, sont dans le catalogue.
+
+**Variables** : toutes des textes, obligatoires, mis en forme par le catalogue.
+
+| Nom | Exemple | Longueur au plus |
+|---|---|---|
+| `versionQuittee` | `2027.4` | 32 |
+| `versionRevenue` | `2027.3` | 32 |
+| `dateRetour` | `12 janvier 2027 à 2 h 10` | 40 |
+| `circonstance` | une des quatre phrases ci-dessous | 300 |
+| `fermetures` | une des trois phrases ci-dessous | 600 |
+| `donnees` | une des deux phrases ci-dessous | 300 |
+
+**Objet (fr)** : « Prospera est revenu à la version {{versionRevenue}} »
+
+**Corps (fr)** :
+> Bonjour,
+>
+> Prospera est revenu de la version {{versionQuittee}} à la version {{versionRevenue}} le {{dateRetour}}. {{circonstance}}
+>
+> {{fermetures}}
+>
+> {{donnees}}
+>
+> Pour en savoir plus, ouvrez Prospera : Administration, puis Mises à jour. Ce message ne contient aucun lien.
+
+**Objet (en)** : « Prospera went back to version {{versionRevenue}} »
+
+**Corps (en)** :
+> Hello,
+>
+> Prospera went back from version {{versionQuittee}} to version {{versionRevenue}} on {{dateRetour}}. {{circonstance}}
+>
+> {{fermetures}}
+>
+> {{donnees}}
+>
+> To learn more, open Prospera: Administration, then Updates. This message contains no link.
+
+**Valeurs de `circonstance`** (choisies par le catalogue) :
+- demandé à l'écran, nom lu : « Afi Mensah, administrateur de l'installation, l'a demandé. »
+- demandé à l'écran, nom illisible : « Un administrateur de l'installation l'a demandé. »
+- lancé sur la machine : « Il a été lancé sur la machine où Prospera est installé, par une personne qui a donné le
+  nom « K. Adjo ». »
+- automatique : « La mise à jour n'a pas marché ; Prospera est revenu tout seul à la version d'avant. »
+
+**Valeurs de `fermetures`** :
+- des versions se ferment : « Fermés tant qu'une version de Prospera qui sait lire ce plan n'est pas installée, sans
+  saisie, calcul ni dépôt : les exercices commencés avec le plan comptable 2027.1, s'il y en a. Prévenez les
+  personnes qui s'en servent, surtout si un dépôt est proche. »
+- on ne sait pas : « Prospera ne sait pas si des exercices sont fermés : ouvrez ceux en cours pour le vérifier. »
+- rien ne se ferme, sur preuve seulement : « Aucun exercice n'est fermé. »
+
+**Valeurs de `donnees`** :
+- retour demandé (écran ou machine) : « Les données sont gardées. »
+- retour automatique, tant que B n'a pas prouvé qu'aucune saisie ne peut manquer : « Les données d'avant la mise à
+  jour sont gardées. Si une saisie récente manque, prévenez Money Vibes. » Si B le prouve : la première phrase.
 
 ## Qui peut répondre
 
@@ -81,6 +203,18 @@ Ils portent le rôle système **« Administrateur de l'installation »**, posé 
 Déjà écrit pour 1391, dans une PR à part : la comparaison des deux manifestes, les versions nommées dans `RETOUR_PROPOSE`, et l'avis au journal de l'agent et dans `GET /promotion`. Cette story les emploie, et ajoute la réponse, l'écran et l'envoi.
 
 ⚠ La comparaison écrite pour 1391 n'est pas limitée aux codes du droit : l'agent ne les connaît pas. Elle peut nommer un code que ce client n'a pas ; l'écran, servi par le catalogue, applique la limite d'AC-7.
+
+## Le chemin d'une réponse
+
+Écran → catalogue du réel → `POST /commandes` de l'exécuteur (`agent-instance`), port 3404, à la seule adresse `heure-reel`. **L'exécuteur juge tout, puis range** ; le catalogue a jugé avant lui, mais l'exécuteur ne s'y fie pas. `prospera-plateforme` ne porte que les contrats et le gabarit. `GET /retour`, au même endroit, rend la proposition, la décision et l'issue.
+
+Le bus a été écarté : le jeton d'un administrateur y serait lisible par tout service de l'espace. AD-37 et AD-17 sont amendés dans la spine. `instance.commande.deposee` et `instance.commande.executee` sont retirés. Cherché le 2026-12-26 dans les 40 dépôts de l'organisation (branche par défaut, recette, gabarits et infrastructure compris), dans les têtes de la seconde chaîne d'installation et dans les compose de la racine : **aucun producteur, aucun consommateur, aucun topic créé d'avance**. Le manifeste du catalogue les déclare (`src/module.manifest.ts`, repris dans `copies.json`) : cette story les en ôte, sa version monte, et ses copies suivent. `prospera-plateforme` cite `instance.commande.deposee` dans trois descriptions de schémas (support, consentements, exports), corrigées ici.
+
+**La sauvegarde forcée** d'un retour se prend après l'essai, et la bascule la suit aussitôt : ce qui est saisi pendant l'essai est dans la sauvegarde et dans la base. Un retour, demandé ou automatique, relance l'ancienne version et ne restaure rien.
+
+⚠ **Pas couvert ici :** restaurer le jeu d'avant une mise à jour **réussie**. Aujourd'hui, l'agent ne repose l'ancienne version qu'après une mise à jour interrompue ; restaurer ce jeu à la main remettrait d'anciennes données sous la version neuve. Le refuser, et l'écrire en entier : en attente de B.
+
+Après un retour lancé sur la machine, la centrale vise encore la version quittée. L'agent ne la réinstalle pas seul : elle reste écartée jusqu'à une autre version visée, ou `agent-montage reprendre`.
 
 ## Reste ouvert
 
