@@ -126,6 +126,7 @@
 | 114 | STORY-1419 les noms des personnes et « rappelé par » | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #69) ; `MNV-1419` sur `MNV-1417` | sinistres #70 |
 | 115 | PRA-115 écran : la numérisation et l'archiviste | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #25) ; base `pra-114` | app #26 |
 | 116 | PRA-116 écran : le directeur technique (provisions, gros sinistres, réassurance, états CIMA, experts) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #26) ; base `pra-115` | app #27 |
+| 116 | STORY-1424 le recours : liste, mise en demeure, négociation, contentieux | C | `prospera-sinistres-service` | en cours (26/12) ; base `MNV-1419` | |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
