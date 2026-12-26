@@ -7075,6 +7075,15 @@
   .ins-essai p b { color: var(--foreground); font-weight: 600; }
   .ins-refus { display: flex; gap: 0.55rem; align-items: flex-start; padding: 0.7rem 0.85rem; border-radius: calc(var(--radius) - 2px); background: var(--danger-soft); color: var(--danger); font-size: 0.84rem; line-height: 1.45; }
   .ins-refus svg { width: 1.05rem; height: 1.05rem; flex: none; margin-top: 0.1rem; }
+  .ins-refus.ins-rappel { background: var(--warning-soft); color: var(--foreground); margin: 1rem 1.15rem; }
+  .ins-refus.ins-rappel svg { color: #b45309; }
+  :root[data-theme="dark"] .ins-refus.ins-rappel svg { color: var(--warning); }
+  .ins-vous { margin-left: 0.4rem; vertical-align: 0.1em; }
+  .ins-porteur .avatar { flex: none; }
+  .ins-porteur .un b { font-family: inherit; }
+  .ins-porteur .un .ins-sub { font-family: var(--font-sans); white-space: normal; overflow: visible; }
+  .ins-porteur .un .badge.ins-vous { display: inline-flex; font-family: var(--font-sans); font-size: 0.7rem; color: var(--foreground); }
+  .ins-adresse { font-size: 0.84rem; color: var(--foreground); margin: 0.35rem 0 0; line-height: 1.45; overflow-wrap: anywhere; }
   .ins-aide { font-size: 0.8rem; color: var(--muted-fg); margin: 0; line-height: 1.45; }
   .u-cell .un .ins-dg { display: inline-block; font-family: inherit; font-size: 0.68rem; color: var(--neutral-100); }
   .page[data-page="instance"] .badge-admin .d { background: var(--orange-500); }
@@ -7082,6 +7091,7 @@
   .ins-mob { display: none; }
   #insDlg .field select { padding-left: 0.85rem; }
   #insDlg .dialog { max-width: 30rem; }
+  #insDlgOk:disabled { opacity: 0.5; cursor: not-allowed; }
   @media (max-width: 40rem) {
     .ins-col-opt { display: none; }
     .ins-mob { display: block; margin-top: 0.35rem; }
@@ -7587,6 +7597,26 @@
                 <div class="states-demo" role="tablist" aria-label="Personne connectée (démo)" data-ins-ctl="qui">
                   <button role="tab" data-v="dg" aria-selected="true">Awa (dirigeante)</button>
                   <button role="tab" data-v="admin" aria-selected="false">Emmanuel (administrateur)</button>
+                  <button role="tab" data-v="kofi" aria-selected="false">Kofi (collaborateur)</button>
+                </div>
+                <div class="states-demo" role="tablist" aria-label="Où Prospera est installé (démo)" data-ins-ctl="site">
+                  <button role="tab" data-v="heberge" aria-selected="true">Hébergée</button>
+                  <button role="tab" data-v="site" aria-selected="false">Sur site</button>
+                </div>
+                <div class="states-demo" role="tablist" aria-label="Qui administre l'installation (démo)" data-ins-ctl="cas">
+                  <button role="tab" data-v="plusieurs" aria-selected="true">Plusieurs</button>
+                  <button role="tab" data-v="seul" aria-selected="false">Un seul</button>
+                  <button role="tab" data-v="invitee" aria-selected="false">Une invitée</button>
+                  <button role="tab" data-v="suspendue" aria-selected="false">Une suspendue</button>
+                  <button role="tab" data-v="mixte" aria-selected="false">Invité et suspendu</button>
+                  <button role="tab" data-v="noms" aria-selected="false">Noms manquants</button>
+                  <button role="tab" data-v="personne" aria-selected="false">Personne</button>
+                </div>
+                <div class="states-demo" role="tablist" aria-label="Réponse du serveur pour l'installation (démo)" data-ins-ctl="rep">
+                  <button role="tab" data-v="ok" aria-selected="true">Réponse normale</button>
+                  <button role="tab" data-v="attente" aria-selected="false">Liste en attente</button>
+                  <button role="tab" data-v="illisible" aria-selected="false">Liste illisible</button>
+                  <button role="tab" data-v="perdue" aria-selected="false">Réponse perdue</button>
                 </div>
               </div>
               <div class="fin-tabs ins-tabs" role="tablist" aria-label="Sections de l'Administration" id="insTabs"></div>
@@ -7608,11 +7638,20 @@
   <li><b>3 · Pas de droit <code>instance:roles:*</code></b> au catalogue de tenant : « Rôles et droits » s'ouvre avec <code>instance:bilan:consulter</code>, et <code>auth-service</code> exige en plus le rôle <code>TENANT_ADMIN</code> (Q-PO, défaut).</li>
   </ul></div>
 
+              <div class="dc-note" data-note><b>STORY-1379 · le rôle « Administrateur de l'installation » (sur site seulement).</b> Une section à part dans « Rôles et droits », sous les membres : ce rôle ne remplace pas le rôle métier. <b>Hébergée</b> (par défaut, <code>instance.hebergement = PLATEFORME</code>) : rien ne change. Ruban « Sur site » pour la voir.
+  <ul style="margin:0.4rem 0 0 1.1rem;padding:0">
+  <li><b>Lecture</b> : <code>GET /api/v1/organizations/me/installation/administrateurs</code> rend <code>surSite</code>, <code>nom</code>, <code>explication</code>, <code>peutNommer</code>, <code>administrateurs[{userId, nom, etat, vous}]</code>, <code>rappel</code> (tant qu'une seule personne est active ; la phrase dépend de <code>peutNommer</code> et de la seconde personne, invitée ou suspendue) et, si <code>peutNommer</code>, <code>candidats[{userId, nom, etat, email?}]</code> : <code>email</code> seulement quand le nom manque ou se répète. Titre, explication, rappel et refus sont les textes du serveur, montrés tels quels.</li>
+  <li><b>Gestes</b> : donner (<code>PUT …/{userId}</code>), retirer (<code>DELETE …/{userId}</code>), si <code>peutNommer</code> seulement, et jamais sur la ligne « Vous ». Ils ne passent pas par le rôle métier : un collaborateur qui porte ce rôle nomme et retire comme les autres.</li>
+  <li><b>Refus</b>, dans la fenêtre, avec « Fermer » seul quand refaire le geste ne peut que refuser encore ; pour un compte suspendu ou une personne introuvable, le bouton reste éteint tant qu'une autre personne n'est pas choisie : 409 <code>DERNIER_ADMINISTRATEUR_DE_L_INSTALLATION</code>, 403 <code>SON_PROPRE_COMPTE</code>, 403 <code>RESERVE_A_L_ADMINISTRATEUR_DE_L_INSTALLATION</code> (aussi en composant ou en attribuant un rôle qui contient un des six droits : le bouton reste alors éteint tant que le rôle ou le droit choisi n'a pas changé), 409 <code>MEMBRE_SUSPENDU</code>, 404 <code>MEMBRE_INTROUVABLE</code>. Dans « Utilisateurs », suspendre ou supprimer la dernière personne donne le même refus.</li>
+  <li><b>Réponse perdue</b> : la fenêtre se ferme, la liste est relue, et la section dit qu'on ne sait pas si c'est enregistré. Liste en attente ou illisible : jamais « personne ».</li>
+  <li><b>Un collaborateur qui porte ce rôle</b> ouvre « Bilan d'installation » et « Rôles et droits » (<code>instance:bilan:consulter</code>). Les membres et les rôles restent aux administrateurs de l'organisation : l'écran le dit, au lieu d'une erreur.</li>
+  </ul></div>
+
               <!-- Fenêtre « Donner un droit » / « Changer de rôle » -->
               <div class="overlay" id="insDlg" data-open="false">
                 <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="insDlgTitre">
                   <div class="dialog-head">
-                    <span class="dh-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
+                    <span class="dh-ico" id="insDlgIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
                     <div>
                       <h3 id="insDlgTitre"></h3>
                       <p id="insDlgSous"></p>
@@ -25572,7 +25611,11 @@
           title: "Suspendre l'accès", danger: true,
           desc: "Suspendre l'accès de " + name + " ? Il ne pourra plus se connecter jusqu'à réactivation.",
           actionLabel: "Suspendre",
-          onConfirm: function () { tr.dataset.status = "suspended"; renderStatus(tr); notify("success", "Accès suspendu", name + " ne peut plus se connecter."); }
+          onConfirm: function () {
+            /* STORY-1379 : la dernière personne qui administre l'installation ; message du serveur tel quel. */
+            var refus = window.__s1379 && window.__s1379.refusDuMembre(name);
+            if (refus) { notify("error", "Action refusée", refus); return; }
+            tr.dataset.status = "suspended"; renderStatus(tr); notify("success", "Accès suspendu", name + " ne peut plus se connecter."); }
         });
         return;
       }
@@ -25590,6 +25633,8 @@
             : "Supprimer " + name + " du cabinet ? Cette action est définitive (suppression logique).",
           actionLabel: invited ? "Annuler l'invitation" : "Supprimer",
           onConfirm: function () {
+            var refus = window.__s1379 && window.__s1379.refusDuMembre(name);
+            if (refus) { notify("error", "Action refusée", refus); return; }
             if (tr.dataset.role === "admin" && tr.dataset.status === "active" && activeAdminCount() <= 1) {
               notify("error", "Action refusée (409)", "Impossible de supprimer le dernier administrateur actif du cabinet.");
               return;
@@ -49367,6 +49412,9 @@
     var LIB = {
       "instance:bilan:consulter": "Consulter le bilan d'installation", "instance:donnees:exporter": "Exporter les données",
       "instance:consentement:donner": "Donner le consentement",
+      "instance:fichier:deposer": "Déposer un fichier sur l’installation", "instance:support:ouvrir": "Ouvrir le support à distance",
+      "instance:mise-a-jour:consulter": "Voir les mises à jour disponibles", "instance:mise-a-jour:planifier": "Planifier une mise à jour",
+      "instance:mise-a-jour:revenir": "Revenir à la version précédente",
       "comptabilite:dossier:consulter": "Consulter un dossier", "comptabilite:ecriture:saisir": "Saisir une écriture",
       "comptabilite:ecriture:valider": "Valider une écriture", "comptabilite:ecritures:exporter": "Exporter les écritures",
       "missions:mission:preparer": "Préparer une mission", "missions:facture:emettre": "Émettre une facture",
@@ -49452,8 +49500,71 @@
     ];
     var STATUT = { active: ["badge-active", "Actif"], invited: ["badge-invited", "Invité"], suspended: ["badge-suspended", "Suspendu"] };
 
-    var ROLES = JSON.parse(JSON.stringify(ROLES0));
-    var V = { espace: "reel", etat: "data", qui: "dg", onglet: "bilan", voirNonInstalles: false };
+    /* ── STORY-1379 : le rôle « Administrateur de l'installation », sur site seulement ── */
+    var SIX = ["instance:bilan:consulter", "instance:fichier:deposer", "instance:support:ouvrir", "instance:mise-a-jour:consulter", "instance:mise-a-jour:planifier", "instance:mise-a-jour:revenir"];
+    var ROLE_SITE = { name: "PERSO_TECH", lib: "Responsable technique", origine: "personnalise", droits: ["comptabilite:dossier:consulter", "instance:fichier:deposer", "instance:mise-a-jour:consulter"] };
+    /* Les textes du serveur (auth-service), arbitrage 1399 C1. */
+    var INSTALLATION = {
+      nom: "Administrateur de l'installation",
+      explication: "S'occupe de l'installation de Prospera : mises à jour, retour à la version d'avant, fichiers à déposer, appel à l'assistance. Ce rôle seul n'ouvre aucun dossier.",
+      rappel: "Une seule personne administre cette installation. Nommez-en une seconde : si elle n'est plus là, seul le dirigeant pourra la remplacer ; s'il ne le peut pas, il faudra une demande écrite à Money Vibes et plusieurs jours d'attente.",
+      rappelSansNommer: "Une seule personne administre cette installation. Si elle n'est plus là, seul le dirigeant pourra la remplacer ; s'il ne le peut pas, il faudra une demande écrite à Money Vibes et plusieurs jours d'attente. Un administrateur de l'installation ou le dirigeant peut en nommer une seconde.",
+      pourLeMoment: "Une seule personne administre cette installation pour le moment.",
+      refus: {
+        DERNIER: "C'est la dernière personne qui administre cette installation. Nommez-en une autre avant de lui retirer ce rôle, de suspendre son compte ou de le supprimer.",
+        SOI: "C'est votre compte. Un autre administrateur de l'installation, ou votre dirigeant, peut changer votre rôle.",
+        DONNER: "Seuls un administrateur de l'installation ou le dirigeant peuvent donner ce rôle.",
+        RETIRER: "Seuls un administrateur de l'installation ou le dirigeant peuvent retirer ce rôle.",
+        ROLE: "Ce rôle contient un droit d'administration de l'installation. Seuls un administrateur de l'installation ou le dirigeant peuvent le donner.",
+        SUSPENDU: "Ce compte est suspendu : réactivez-le avant de lui donner ce rôle.",
+        INTROUVABLE: "Cette personne n’est pas membre de votre organisation."
+      }
+    };
+    var EN_PLUS = [
+      { id: "ama1", nom: "Ama Mensah", mail: "ama.mensah@cabinet-diallo.tg", statut: "active" },
+      { id: "ama2", nom: "Ama Mensah", mail: "a.mensah@cabinet-diallo.tg", statut: "active" },
+      { id: "sans1", nom: null, mail: "stagiaire@cabinet-diallo.tg", statut: "invited" },
+      { id: "sans2", nom: null, mail: "informatique@cabinet-diallo.tg", statut: "active" }
+    ];
+    var PORTEURS0 = { plusieurs: ["emmanuel", "kofi"], seul: ["kofi"], mixte: ["kofi", "mariam", "fatou"], invitee: ["kofi", "mariam"], suspendue: ["kofi", "fatou"], noms: ["kofi", "sans2"], personne: [] };
+    var PORTEURS = PORTEURS0.plusieurs.slice(), REFUS_PREVU = "", INCERTAIN = false;
+
+    function roles0() { var r = JSON.parse(JSON.stringify(ROLES0)); if (V.site === "site") r.push(JSON.parse(JSON.stringify(ROLE_SITE))); return r; }
+    var ROLES = JSON.parse(JSON.stringify(ROLES0)), ROLE_DE = {};
+    MEMBRES.forEach(function (u) { ROLE_DE[u.id] = u.role; });
+    var V = { espace: "reel", etat: "data", qui: "dg", onglet: "bilan", voirNonInstalles: false, site: "heberge", cas: "plusieurs", rep: "ok" };
+
+    function moi() { return V.qui === "dg" ? "awa" : V.qui === "kofi" ? "kofi" : "emmanuel"; }
+    function personnes() { return MEMBRES.concat(V.cas === "noms" ? EN_PLUS : []); }
+    function personne(id) { return personnes().filter(function (u) { return u.id === id; })[0]; }
+    function enPlace(id) { var u = personne(id); return PORTEURS.indexOf(id) !== -1 && u.statut === "active"; }
+    /* Le rappel que compose auth-service, tant qu'une seule personne qui porte le rôle est ACTIVE. */
+    function rappelDUnSeul(l, peut) {
+      if (l.filter(function (a) { return a.etat === "ACTIF"; }).length !== 1) return "";
+      var autres = l.filter(function (a) { return a.etat !== "ACTIF"; }), a = autres[0];
+      if (!a) return peut ? INSTALLATION.rappel : INSTALLATION.rappelSansNommer;
+      if (autres.length > 1) return INSTALLATION.pourLeMoment + " Les autres personnes nommées n'ont pas encore accepté leur invitation, ou leur compte est suspendu : d'ici là, elles n'administrent rien.";
+      var compte = a.nom ? "Le compte " + (/^[aeiouàâéèêëîïôûü]/i.test(a.nom) ? "d'" : "de ") + a.nom : "Le compte d'une seconde personne";
+      return INSTALLATION.pourLeMoment + " " + (a.etat === "INVITE" ? (a.nom || "Une seconde personne") + " n'a pas encore accepté son invitation" : compte + " est suspendu") + " : d'ici là, cette personne n'administre rien.";
+    }
+    /* Ce que rend GET …/installation/administrateurs. */
+    function lireInstallation() {
+      if (V.site !== "site") return { surSite: false, peutNommer: false, administrateurs: [] };
+      var E = { active: "ACTIF", invited: "INVITE", suspended: "SUSPENDU" }, qui = moi(), peut = qui === "awa" || enPlace(qui);
+      var l = PORTEURS.map(function (id) { var u = personne(id); return { userId: id, nom: u.nom, etat: E[u.statut], vous: id === qui }; });
+      var r = { surSite: true, nom: INSTALLATION.nom, explication: INSTALLATION.explication, peutNommer: peut, administrateurs: l };
+      var rappel = rappelDUnSeul(l, peut); if (rappel) r.rappel = rappel;
+      if (peut) {
+        var c = personnes().filter(function (u) { return PORTEURS.indexOf(u.id) === -1 && u.statut !== "suspended" && u.id !== qui; });
+        r.candidats = c.map(function (u) {
+          var x = { userId: u.id, nom: u.nom, etat: E[u.statut] };
+          if (!u.nom || c.filter(function (y) { return y.nom === u.nom; }).length > 1) x.email = u.mail;
+          return x;
+        }).sort(function (a, b) { return !a.nom ? 1 : !b.nom ? -1 : a.nom.localeCompare(b.nom, "fr"); });
+      }
+      return r;
+    }
+    function refusHtml(t) { return '<div class="ins-refus" role="alert">' + ico(I.alerte) + "<span>" + esc(t) + "</span></div>"; }
 
     function lecture() {
       var L = ESPACES[V.espace];
@@ -49466,7 +49577,10 @@
     /* Les droits que la lecture déclare : `modules[].droits` des modules OUVERTS, et `instance:*` (AC-3). */
     function droitsDeclares(mods) {
       var d = [];
-      mods.forEach(function (m) { if (m.code === "instance" || ouvert(m)) d = d.concat(m.droits); });
+      mods.forEach(function (m) {
+        if (m.code === "instance" || ouvert(m)) d = d.concat(m.droits);
+        if (m.code === "instance" && V.site === "site") d = d.concat(SIX.slice(1));
+      });
       return d;
     }
     function moduleDuDroit(droit) { return droit.split(":")[0]; }
@@ -49481,6 +49595,7 @@
       e.push({ id: "bilan", t: "Bilan d'installation" }, { id: "roles", t: "Rôles et droits" }, { id: "donnees", t: "Données" });
       var reprise = mods.filter(function (m) { return m.code === "reprise"; })[0];
       if (reprise && ouvert(reprise)) e.push({ id: "reprise", t: "Reprise des données", lien: true });
+      if (V.qui === "kofi") e = e.filter(function (x) { return x.id === "bilan" || x.id === "roles"; });
       return e;
     }
 
@@ -49523,7 +49638,7 @@
       var nSurv = installes.filter(function (m) { return m.sante === "DEGRADE" || m.etat === "PREAVIS" || m.etat === "LECTURE_SEULE"; }).length;
       var nFermes = installes.length - nOuverts;
       var nNon = mods.length - installes.length + AUTRES_NON_INSTALLES;
-      var h = '<div class="card-surface"><div class="panel-head"><div><h2>Bilan d\'installation</h2><p>' + installes.length + " modules installés · version de la plateforme 2026.12.1 · hébergée par Money Vibes</p></div></div>";
+      var h = '<div class="card-surface"><div class="panel-head"><div><h2>Bilan d\'installation</h2><p>' + installes.length + " modules installés · version de la plateforme 2026.12.1 · " + (V.site === "site" ? "installée sur site" : "hébergée par Money Vibes") + "</p></div></div>";
       var st = etatsCommuns("Impossible de lire le bilan d'installation", "L'état de vos modules n'a pas pu être lu. Réessayez dans un instant.");
       if (st) return h + st + "</div>";
       h += '<div class="ins-stats">'
@@ -49552,12 +49667,44 @@
       }).join("") + "</div>";
     }
     function badgeRole(u, r) { return '<span class="badge ' + (u.role === "TENANT_ADMIN" ? "badge-admin" : "badge-user") + '">' + esc(r.lib) + "</span>"; }
+    function nomDe(a) { return a.nom || "Nom non renseigné"; }
+    /* La section, à part du rôle métier. Rien du tout sur l'instance hébergée. */
+    function sectionInstallation() {
+      var L = lireInstallation();
+      if (!L.surSite) return "";
+      var lue = V.rep !== "attente" && V.rep !== "illisible";
+      var h = '<div class="card-surface" id="insInstallation"><div class="panel-head"><div><h2>' + esc(INSTALLATION.nom) + "</h2>" + (lue ? "<p>" + esc(L.explication) + "</p>" : "") + '</div><span class="grow"></span>'
+        + (lue && L.peutNommer ? '<button class="btn btn-ghost btn-sm" type="button" data-ins-nommer>' + ico(I.plus) + " Nommer une personne</button>" : "") + "</div>";
+      if (INCERTAIN) h += '<div class="ins-refus ins-rappel" role="alert" data-ins-incertain>' + ico(I.alerte) + "<span>On ne sait pas si c'est enregistré. Vérifiez avant de recommencer.</span></div>";
+      if (V.rep === "attente") return h + '<div role="status" aria-label="Chargement en cours"><div class="sk-row"><span class="sk sk-av"></span><span class="sk sk-line" style="width:34%"></span><span class="sk sk-line" style="width:14%;margin-left:auto"></span></div><div class="sk-row"><span class="sk sk-av"></span><span class="sk sk-line" style="width:28%"></span><span class="sk sk-line" style="width:14%;margin-left:auto"></span></div></div></div>';
+      if (V.rep === "illisible") return h + '<div class="state error" role="alert"><span class="glyph">' + ico(I.alerte, 24) + "</span><h3>Impossible de lire qui administre l'installation</h3><p>La liste n'a pas pu être lue. Réessayez dans un instant.</p><button class=\"btn btn-ghost btn-sm\" type=\"button\" data-ins-relire>" + ico(I.retry) + " Réessayer</button></div></div>";
+      if (L.rappel) h += '<div class="ins-refus ins-rappel" role="note">' + ico(I.alerte) + "<span>" + esc(L.rappel) + "</span></div>";
+      if (!L.administrateurs.length) h += '<div class="state empty"><span class="glyph">' + ico(I.cadenas, 24) + "</span><h3>Personne n'administre cette installation</h3><p>Le dirigeant peut nommer une personne. S'il ne le peut pas, il faut une demande écrite à Money Vibes.</p></div>";
+      else {
+        var ETAT = { ACTIF: "active", INVITE: "invited", SUSPENDU: "suspended" }, gestes = L.peutNommer;
+        h += '<div class="tbl-wrap"><table class="tbl ins-tbl ins-pile"><thead><tr><th>Personne</th><th>Statut</th>' + (gestes ? '<th style="text-align:right">Actions</th>' : "") + "</tr></thead><tbody>";
+        L.administrateurs.forEach(function (a) {
+          var u = personne(a.userId), s = STATUT[ETAT[a.etat]];
+          var sous = a.etat === "INVITE" ? "Invitation pas encore acceptée : cette personne n'administre rien pour le moment." : a.etat === "SUSPENDU" ? "Compte suspendu : cette personne n'administre rien pour le moment." : "";
+          h += '<tr data-porteur="' + a.userId + '"><td><div class="u-cell ins-porteur"><span class="avatar"' + (u.c ? ' style="background:' + u.c + '"' : "") + ">" + (a.nom ? a.nom.split(" ").map(function (m) { return m[0]; }).join("") : "?") + '</span><span class="un"><b>' + esc(nomDe(a)) + (a.vous ? '<span class="badge badge-user ins-vous">Vous</span>' : "") + "</b>" + (sous ? '<span class="ins-sub">' + sous + "</span>" : "") + "</span></div></td>"
+            + '<td><span class="badge ' + s[0] + '"><span class="d"></span>' + s[1] + "</span></td>"
+            + (gestes ? '<td class="ins-act">' + (a.vous ? "" : '<button class="btn btn-ghost btn-sm" type="button" data-ins-retirer="' + a.userId + '" aria-label="Retirer ce rôle : ' + esc(nomDe(a)) + '">Retirer ce rôle</button>') + "</td>" : "") + "</tr>";
+        });
+        h += "</tbody></table></div>";
+      }
+      if (!L.peutNommer) h += '<div class="ins-pied">' + ico(I.cadenas) + "<span>" + esc(INSTALLATION.refus.DONNER) + "</span></div>";
+      return h + "</div>";
+    }
+    function reserveAuxAdministrateurs() {
+      return '<div class="card-surface"><div class="panel-head"><div><h2>Membres et rôles de l\'organisation</h2></div></div><div class="ins-pied" style="border-top:0">' + ico(I.cadenas) + "<span>Réservés aux personnes qui ont le rôle Administrateur dans votre organisation.</span></div></div>";
+    }
     function ecranRoles(mods) {
-      var declares = droitsDeclares(mods);
+      var declares = droitsDeclares(mods), section = sectionInstallation();
+      if (V.qui === "kofi") return section + reserveAuxAdministrateurs();
       var h = '<div class="card-surface"><div class="panel-head"><div><h2>Membres de l\'organisation</h2><p>' + MEMBRES.length + ' membres · le rôle de chacun donne ses droits</p></div><span class="grow"></span>'
         + '<button class="btn btn-primary btn-sm" type="button" data-ins-donner>' + ico(I.plus) + " Donner un droit</button></div>";
       var st = etatsCommuns("Impossible de charger les membres", "Une erreur est survenue côté serveur. Vérifiez votre connexion et réessayez.");
-      if (st) return h + st + "</div>";
+      if (st) return h + st + "</div>" + section;
       h += '<div class="tbl-wrap"><table class="tbl ins-tbl"><thead><tr><th>Membre</th><th class="ins-col-opt">Rôle</th><th class="ins-col-opt">Droits</th><th class="ins-col-opt">Statut</th><th style="text-align:right">Actions</th></tr></thead><tbody>';
       MEMBRES.forEach(function (u) {
         var r = ROLES.filter(function (x) { return x.name === u.role; })[0];
@@ -49568,7 +49715,7 @@
           + '<td class="ins-col-opt"><span class="badge ' + STATUT[u.statut][0] + '"><span class="d"></span>' + STATUT[u.statut][1] + "</span></td>"
           + '<td><div class="row-actions"><button type="button" data-ins-changer="' + u.id + '" aria-label="Changer le rôle de ' + esc(u.nom) + '" title="Changer de rôle">' + ico(I.menu) + "</button></div></td></tr>";
       });
-      h += "</tbody></table></div></div>";
+      h += "</tbody></table></div></div>" + section;
       var fermes = mods.filter(function (m) { return m.etat !== "NON_INSTALLE" && m.code !== "instance" && !ouvert(m) && m.droits.length; });
       h += '<div class="card-surface"><div class="panel-head"><div><h2>Rôles de l\'organisation</h2><p>Les droits de chaque rôle, par module ouvert</p></div></div>'
         + '<div class="tbl-wrap"><table class="tbl ins-tbl ins-pile"><thead><tr><th>Rôle</th><th>Droits</th><th class="ins-col-opt">Porteurs</th></tr></thead><tbody>';
@@ -49622,7 +49769,10 @@
 
     function rendre() {
       var mods = lecture();
-      if (roleSegRole() !== "admin") { tabs.hidden = true; body.innerHTML = accesNonAccorde(); return; }
+      page.querySelectorAll("[data-ins-ctl]").forEach(function (g) {
+        g.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", String(V[g.dataset.insCtl] === b.dataset.v)); });
+      });
+      if (roleSegRole() !== "admin" || (V.qui === "kofi" && !(V.site === "site" && enPlace("kofi")))) { tabs.hidden = true; body.innerHTML = accesNonAccorde(); return; }
       tabs.hidden = false;
       var es = entrees(mods);
       if (!es.some(function (e) { return e.id === V.onglet && !e.lien; })) V.onglet = es[0].id;
@@ -49633,9 +49783,6 @@
       }).join("");
       var f = { bilan: ecranBilan, roles: ecranRoles, donnees: ecranDonnees, essai: ecranEssai }[V.onglet];
       body.innerHTML = '<div style="display:flex;flex-direction:column;gap:1.25rem;margin-top:1rem">' + f(mods) + "</div>";
-      page.querySelectorAll("[data-ins-ctl]").forEach(function (g) {
-        g.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", String(V[g.dataset.insCtl] === b.dataset.v)); });
-      });
     }
 
     function toast(titre, texte, erreur) {
@@ -49649,7 +49796,11 @@
 
     /* ── Fenêtres ── */
     var dlgOk = null;
-    function ouvrirDlg(titre, sous, corps, ok, action) {
+    function ouvrirDlg(titre, sous, corps, ok, action, danger) {
+      var b = document.getElementById("insDlgOk");
+      b.disabled = false; b.className = "btn " + (danger ? "btn-danger" : "btn-primary");
+      b.style.display = ""; dlg.querySelector("[data-ins-fermer]").textContent = "Annuler";
+      document.getElementById("insDlgIco").className = "dh-ico" + (danger ? " danger" : "");
       document.getElementById("insDlgTitre").textContent = titre;
       document.getElementById("insDlgSous").textContent = sous;
       document.getElementById("insDlgCorps").innerHTML = corps;
@@ -49677,14 +49828,18 @@
         + '</select><svg class="sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div></div>'
         + '<p class="ins-aide">Seuls les droits des modules ouverts sont proposés. Les membres qui portent ce rôle le recevront dans quelques minutes.</p><div id="insRefus"></div>';
     }
+    /* Le même choix serait encore refusé : le bouton s'éteint, et se rallume dès que le rôle ou le droit change. */
+    function refuserLeChoix(h) { document.getElementById("insRefus").innerHTML = h; document.getElementById("insDlgOk").disabled = true; }
+    function autreChoix() { document.getElementById("insRefus").innerHTML = ""; document.getElementById("insDlgOk").disabled = false; }
     function donner() {
       ouvrirDlg("Donner un droit", "Le droit s'ajoute à un rôle : tous ceux qui le portent le reçoivent.", corpsDonner("TENANT_USER"), "Donner ce droit", function () {
         var nomRole = document.getElementById("insRole").value, droit = document.getElementById("insDroit").value;
         if (!droit) return;
         if (RESERVES[droit] && V.qui !== "dg") {
-          document.getElementById("insRefus").innerHTML = '<div class="ins-refus" role="alert">' + ico(I.alerte) + "<span>" + REFUS[RESERVES[droit]] + "</span></div>";
+          refuserLeChoix('<div class="ins-refus" role="alert">' + ico(I.alerte) + "<span>" + REFUS[RESERVES[droit]] + "</span></div>");
           return;
         }
+        if (V.site === "site" && SIX.indexOf(droit) !== -1 && !lireInstallation().peutNommer) { refuserLeChoix(refusHtml(INSTALLATION.refus.ROLE)); return; }
         var role = ROLES.filter(function (r) { return r.name === nomRole; })[0];
         role.droits.push(droit);
         fermerDlg(); rendre();
@@ -49693,26 +49848,84 @@
       dlg.querySelector("#insRole").addEventListener("change", function (e) {
         var r = ROLES.filter(function (x) { return x.name === e.target.value; })[0];
         document.getElementById("insDroit").innerHTML = optionsDroits(r);
-        document.getElementById("insRefus").innerHTML = "";
+        autreChoix();
       });
-      dlg.querySelector("#insDroit").addEventListener("change", function () { document.getElementById("insRefus").innerHTML = ""; });
+      dlg.querySelector("#insDroit").addEventListener("change", autreChoix);
     }
     function changer(id) {
       var u = MEMBRES.filter(function (x) { return x.id === id; })[0];
       ouvrirDlg("Changer de rôle", u.nom + " recevra les droits du nouveau rôle dans quelques minutes.",
         '<div class="field"><label for="insRoleM">Rôle</label><div class="control"><select id="insRoleM">'
         + ROLES.map(function (r) { return '<option value="' + r.name + '"' + (r.name === u.role ? " selected" : "") + ">" + esc(r.lib) + "</option>"; }).join("")
-        + '</select><svg class="sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div></div>',
+        + '</select><svg class="sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div id="insRefus"></div>',
         "Enregistrer", function () {
+          var choisi = ROLES.filter(function (r) { return r.name === document.getElementById("insRoleM").value; })[0];
+          if (V.site === "site" && choisi.origine === "personnalise" && choisi.droits.some(function (d) { return SIX.indexOf(d) !== -1; }) && !lireInstallation().peutNommer) { refuserLeChoix(refusHtml(INSTALLATION.refus.ROLE)); return; }
           u.role = document.getElementById("insRoleM").value; fermerDlg(); rendre();
           toast("Rôle changé", u.nom + " : " + ROLES.filter(function (r) { return r.name === u.role; })[0].lib + ".");
         });
+      dlg.querySelector("#insRoleM").addEventListener("change", autreChoix);
+    }
+
+    /* Le serveur répond : un refus reste dans la fenêtre ; une réponse perdue la ferme et relit la liste. */
+    function envoyer(refus, faire, fait) {
+      INCERTAIN = false;
+      if (V.rep === "envoi") { var b = document.getElementById("insDlgOk"); b.disabled = true; b.textContent = "Envoi…"; return; }
+      var r = REFUS_PREVU || refus;
+      if (r) {
+        document.getElementById("insRefus").innerHTML = refusHtml(INSTALLATION.refus[r]);
+        /* Refaire le même geste ne peut que refuser encore : « Fermer » seul, ou une autre personne à choisir. */
+        var ok = document.getElementById("insDlgOk"), choix = document.getElementById("insPersonne");
+        ok.disabled = true;
+        if (r !== "SUSPENDU" && r !== "INTROUVABLE") { ok.style.display = "none"; dlg.querySelector("[data-ins-fermer]").textContent = "Fermer"; if (choix) choix.disabled = true; }
+        return;
+      }
+      if (V.rep === "perdue") { INCERTAIN = true; fermerDlg(); rendre(); return; }
+      faire(); fermerDlg(); rendre(); toast(fait[0], fait[1]);
+    }
+    function nommer() {
+      var L = lireInstallation(), c = L.candidats;
+      var lib = function (x) { return (x.nom ? x.nom + (x.email ? " · " + x.email : "") : x.email) + (x.etat === "INVITE" ? " (invitation en attente)" : ""); };
+      var corps = c.length
+        ? '<div class="field"><label for="insPersonne">Personne</label><div class="control"><select id="insPersonne"><option value="">Choisir une personne</option>' + c.map(function (x) { return '<option value="' + x.userId + '">' + esc(lib(x)) + "</option>"; }).join("") + '</select><svg class="sel-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div><p class="ins-adresse" id="insAdresse" hidden></p></div><p class="ins-aide" id="insConsequence">Son rôle dans l\'organisation ne change pas.</p><div id="insRefus"></div>'
+        : '<p class="ins-aide">Personne d\'autre ne peut recevoir ce rôle pour le moment. Invitez d\'abord un membre dans votre organisation, ou réactivez un compte suspendu.</p><div id="insRefus"></div>';
+      ouvrirDlg("Nommer une personne", "Rôle «\u00a0" + INSTALLATION.nom + "\u00a0». " + INSTALLATION.explication, corps, "Donner ce rôle", function () {
+        var x = c.filter(function (y) { return y.userId === document.getElementById("insPersonne").value; })[0]; if (!x) return;
+        var n = x.nom || x.email;
+        envoyer("", function () { PORTEURS.push(x.userId); }, ["Rôle donné", x.etat === "INVITE" ? n + " administrera l'installation une fois l'invitation acceptée." : n + " administre maintenant l'installation."]);
+      });
+      var b = document.getElementById("insDlgOk"); b.disabled = true;
+      var s = document.getElementById("insPersonne");
+      if (s) s.addEventListener("change", function () {
+        var x = c.filter(function (y) { return y.userId === s.value; })[0];
+        b.disabled = !x; document.getElementById("insRefus").innerHTML = "";
+        /* La liste coupe l'adresse sur un téléphone, or elle seule distingue deux homonymes : en entier sous le champ. */
+        var ad = document.getElementById("insAdresse"); ad.textContent = (x && x.email) || ""; ad.hidden = !(x && x.email);
+        document.getElementById("insConsequence").textContent = (x && x.etat === "INVITE" ? "Cette personne n'a pas encore accepté son invitation : le rôle prendra effet quand elle l'aura acceptée. " : "") + "Son rôle dans l'organisation ne change pas.";
+      });
+    }
+    function retirer(id) {
+      var a = lireInstallation().administrateurs.filter(function (x) { return x.userId === id; })[0], n = a.nom || "Cette personne";
+      ouvrirDlg("Retirer ce rôle", a.nom ? n + " n'administrera plus l'installation. Son rôle dans l'organisation ne change pas." : "Cette personne n'administrera plus l'installation. Son rôle dans l'organisation ne change pas.", '<div id="insRefus"></div>', "Retirer ce rôle", function () {
+        var dernier = enPlace(id) && !PORTEURS.some(function (p) { return p !== id && enPlace(p); });
+        envoyer(dernier ? "DERNIER" : "", function () { PORTEURS = PORTEURS.filter(function (p) { return p !== id; }); }, ["Rôle retiré", n + " n'administre plus l'installation."]);
+      }, true);
     }
 
     page.addEventListener("click", function (ev) {
       var t = ev.target.closest("button, a"); if (!t) return;
       var g = t.closest("[data-ins-ctl]");
-      if (g) { V[g.dataset.insCtl] = t.dataset.v; if (g.dataset.insCtl === "espace") { V.onglet = V.espace === "reel" ? "bilan" : "essai"; ROLES = JSON.parse(JSON.stringify(ROLES0));
+      if (g && /^(site|cas|rep)$/.test(g.dataset.insCtl)) {
+        V[g.dataset.insCtl] = t.dataset.v; INCERTAIN = false; REFUS_PREVU = "";
+        if (g.dataset.insCtl === "cas") PORTEURS = PORTEURS0[V.cas].slice();
+        if (g.dataset.insCtl === "site") { ROLES = roles0(); MEMBRES.forEach(function (u) { u.role = ROLE_DE[u.id]; }); }
+        if (V.site === "site") V.onglet = "roles";
+        rendre(); return;
+      }
+      if (t.hasAttribute("data-ins-relire")) { V.rep = "attente"; rendre(); setTimeout(function () { V.rep = "ok"; rendre(); }, 1200); return; }
+      if (t.hasAttribute("data-ins-nommer")) { nommer(); return; }
+      if (t.dataset.insRetirer) { retirer(t.dataset.insRetirer); return; }
+      if (g) { V[g.dataset.insCtl] = t.dataset.v; if (g.dataset.insCtl === "espace") { V.onglet = V.espace === "reel" ? "bilan" : "essai"; ROLES = roles0();
         /* L'espace d'essai porte le ruban « Mode démo » (PRA-07) : la bascule du tableau de bord suit. */
         var ruban = document.querySelector('[data-app-tdb="demo"] [data-v="' + (V.espace === "reel" ? "0" : "1") + '"]');
         if (ruban && ruban.getAttribute("aria-selected") !== "true") ruban.click(); } rendre(); return; }
@@ -49734,6 +49947,64 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && dlg.getAttribute("data-open") === "true") fermerDlg(); });
     document.querySelectorAll("#roleSeg [data-role]").forEach(function (b) { b.addEventListener("click", function () { setTimeout(rendre, 0); }); });
     rendre();
+
+    /* STORY-1379 : rejouer un état, le refus de « Utilisateurs », et le contrôle des règles. */
+    window.__s1379 = {
+      rejouer: function (o) {
+        fermerDlg();
+        V = Object.assign({ espace: "reel", etat: "data", qui: "dg", onglet: "roles", voirNonInstalles: false, site: "site", cas: "plusieurs", rep: "ok" }, o);
+        REFUS_PREVU = o.refus || ""; INCERTAIN = false; PORTEURS = PORTEURS0[V.cas].slice(); ROLES = roles0();
+        MEMBRES.forEach(function (u) { u.role = ROLE_DE[u.id]; });
+        rendre();
+      },
+      /* Suspendre ou supprimer un membre depuis « Utilisateurs » : le message du serveur, ou rien. */
+      refusDuMembre: function (nom) {
+        var u = MEMBRES.filter(function (x) { return x.nom === nom; })[0];
+        return V.site === "site" && u && enPlace(u.id) && !PORTEURS.some(function (p) { return p !== u.id && enPlace(p); }) ? INSTALLATION.refus.DERNIER : "";
+      },
+      verifier: function () {
+        var err = [], sauve = [JSON.stringify(V), PORTEURS, ROLES, INCERTAIN], T = window.__s1379;
+        var sec = function () { return document.getElementById("insInstallation"); };
+        ["dg", "admin"].forEach(function (q) { T.rejouer({ site: "heberge", qui: q }); if (sec()) err.push("section montrée sur l'instance hébergée"); });
+        if (ROLES.some(function (r) { return r.name === "PERSO_TECH"; })) err.push("rôle du site montré sur l'instance hébergée");
+        Object.keys(PORTEURS0).forEach(function (cas) {
+          ["dg", "admin", "kofi"].forEach(function (q) {
+            T.rejouer({ cas: cas, qui: q }); var s = sec(), L = lireInstallation(), ou = cas + "/" + q;
+            if (q === "kofi" && !enPlace("kofi")) { if (s) err.push(ou + " : écran ouvert sans droit"); return; }
+            if (!s) { err.push(ou + " : section absente"); return; }
+            if (!!s.querySelector("[data-ins-nommer]") !== L.peutNommer) err.push(ou + " : bouton Nommer");
+            if (!L.peutNommer && s.querySelector("[data-ins-retirer]")) err.push(ou + " : Retirer sans le droit");
+            if (s.querySelector('[data-ins-retirer="' + moi() + '"]')) err.push(ou + " : Retirer sur sa propre ligne");
+            var actifs = L.administrateurs.filter(function (a) { return a.etat === "ACTIF"; }).length;
+            if (!!L.rappel !== (actifs === 1) || /Une seule personne administre/.test(s.textContent) !== (actifs === 1) || (L.rappel && s.textContent.indexOf(L.rappel) === -1)) err.push(ou + " : rappel");
+            if (!L.peutNommer && /Nommez-en/.test(s.textContent)) err.push(ou + " : ordre de nommer sans le droit");
+          });
+        });
+        ["attente", "illisible"].forEach(function (r) { T.rejouer({ rep: r }); if (/Personne n'administre|Une seule personne|Nommer une personne/.test(sec().textContent)) err.push(r + " : un fait montré sans lecture"); });
+        ["DERNIER", "SOI", "RETIRER", "DONNER", "SUSPENDU", "INTROUVABLE"].forEach(function (k) {
+          var donner = /^(DONNER|SUSPENDU|INTROUVABLE)$/.test(k), rester = /^(SUSPENDU|INTROUVABLE)$/.test(k), ok = document.getElementById("insDlgOk"), f = dlg.querySelector("[data-ins-fermer]");
+          T.rejouer({ refus: k, cas: donner ? "seul" : "plusieurs" }); (sec().querySelector(donner ? "[data-ins-nommer]" : '[data-ins-retirer="kofi"]')).click();
+          var s = document.getElementById("insPersonne");
+          if (donner) { s.value = "mariam"; s.dispatchEvent(new Event("change")); }
+          ok.click();
+          if (!ok.disabled || (ok.style.display === "none") !== !rester || f.textContent !== (rester ? "Annuler" : "Fermer")) err.push(k + " : boutons après le refus");
+          if (rester) { s.value = s.options[1].value === "mariam" ? s.options[2].value : s.options[1].value; s.dispatchEvent(new Event("change")); if (ok.disabled || document.getElementById("insRefus").textContent) err.push(k + " : autre personne choisie"); }
+          fermerDlg();
+        });
+        [["[data-ins-donner]", "insDroit", "instance:mise-a-jour:planifier"], ['[data-ins-changer="mariam"]', "insRoleM", "PERSO_TECH"]].forEach(function (g) {
+          T.rejouer({ cas: "seul", qui: "admin" }); page.querySelector(g[0]).click();
+          var s = document.getElementById(g[1]), ok = document.getElementById("insDlgOk"), refus = function () { return document.getElementById("insRefus").textContent; };
+          s.value = g[2]; s.dispatchEvent(new Event("change")); ok.click();
+          if (refus() !== INSTALLATION.refus.ROLE || !ok.disabled) err.push(g[1] + " : bouton après le refus");
+          s.value = [].filter.call(s.options, function (o) { return o.value !== g[2]; })[0].value; s.dispatchEvent(new Event("change"));
+          if (refus() || ok.disabled) err.push(g[1] + " : autre choix");
+          fermerDlg();
+        });
+        T.rejouer({ cas: "seul" }); if (T.refusDuMembre("Kofi Santos") !== INSTALLATION.refus.DERNIER || T.refusDuMembre("Emmanuel Koffi")) err.push("refus du dernier, dans Utilisateurs");
+        V = JSON.parse(sauve[0]); PORTEURS = sauve[1]; ROLES = sauve[2]; INCERTAIN = sauve[3]; rendre();
+        return err;
+      }
+    };
 
     /* Contrôle : chaque règle de la fiche, rejouée sur les trois lectures. */
     window.__pra09 = {
