@@ -51,6 +51,11 @@ La santé dit `referentiels` : `DEPOSES`, `EN_ATTENTE` ou `EN_CONFLIT`, avec les
 3. **`publishedBy` ne peut pas dire le numéro de Prospera au premier démarrage** : le catalogue l'apprend de l'agent, après. Une variable qui le porterait ferait recréer le service à chaque version (AC-5 de 1375). Retenu : `livraison:<empreinte de l'index>`. L'index est dans l'image, l'image est au manifeste signé : on remonte à la version. Le journal dit les deux dès que la version est connue.
 4. **Déprécier sur site n'existe pas.** Rien ne peut y retirer des règles reconnues fausses : la console est fermée. Ajouté à cette story par B : AC-13.
 
+## Deux limites connues, sans code (relecture de B, 2026-12-26)
+
+1. **Deux catalogues sur un même site.** Si l'un reçoit l'annonce de la licence et que l'autre fait le dépôt, aucun des deux ne relance la projection : elle attend l'annonce suivante, au plus tard le lendemain. Sans effet aujourd'hui : un site n'a qu'un catalogue. À reprendre avant d'en mettre deux.
+2. **Avant la première version publiée**, un dépôt peut encore changer les octets d'un paquet sous le même numéro. La copie le refuse (AC-12), et c'est voulu. Pour repartir, dans un seul commit relu : supprimer `index.json` et `octets/`, relancer `npm run referentiels:copier` sur les nouveaux commits, puis refaire à la main les empreintes gelées de `livraison.spec.ts`. ⛔ Permis seulement tant qu'aucune version n'est publiée. Après, des octets corrigés prennent un nouveau numéro, et l'ancien va aux retraits (AC-13).
+
 ## Hors de cette story
 
 - Livrer des règles sans nouvelle version de Prospera. Un correctif qui change l'image du catalogue les porte déjà.
