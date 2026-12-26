@@ -31959,7 +31959,7 @@
       var POURQUOI_AC = 'Chaque acompte de 2026 vaut le quart de l’impôt 2025 du Bilan (' + String(IMPOT_N1).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' F), arrondi au millier.';
       window.__lot7p3acompte = { impotN1: IMPOT_N1, acompte: ACOMPTE, echeances: ECH_AC.length };
 
-      /* ── le jeu d'essai : onze obligations de l'exercice ── */
+      /* ── le jeu d'essai : treize obligations de l'exercice (FE-094 : une rejetée, une d'avant l'arrivée du dossier) ── */
       function ano(code, grav, expl, action, bloque, levable) { return { code: code, gravite: grav, etat: 'OUVERTE', explication: expl, action: action, bloque: bloque, levable: levable, levee: null }; }
       function jeu() {
         return [
@@ -31968,6 +31968,10 @@
           { id: 'irpp', court: 'IRPP de Kossi Mensah', lib: 'Déclaration d’IRPP de Kossi Mensah (gérant)', ech: '2026-03-31', st: 'A_PREPARER', active: true, red: 'Kossi Mensah, personne physique',
             pourquoi: 'Le gérant est imposable à titre personnel sur sa rémunération.', canal: 'téléservice de l’administration', montants: null, visa: null, anomalies: [],
             blocage: { motif: 'Le mandat de Kossi Mensah n’est pas attesté.', manque: 'Il faut déposer le mandat signé dans la fiche de cette personne.' } },
+          { id: 'tvar', court: 'TVA avril 2026', lib: 'TVA d’avril 2026', ech: '2026-05-15', st: 'DEPOSEE', rejet: '20/05/2026', active: true, red: 'L’entreprise', pourquoi: 'Le dossier est assujetti à la TVA : une déclaration par mois.', canal: 'téléservice de l’administration',
+            montants: { calcule: 1210000, origine: 'MOTEUR', declare: 1210000, paye: null }, visa: { nom: 'Awa Diallo', le: '12/05/2026' }, coh: 'TVA', anomalies: [], blocage: null },
+          { id: 'tvaa', court: 'TVA janvier 2026', lib: 'TVA de janvier 2026', ech: '2026-02-16', nonNotee: true, st: 'A_PREPARER', active: true, red: 'L’entreprise', pourquoi: 'Le dossier est assujetti à la TVA : une déclaration par mois.', canal: 'téléservice de l’administration',
+            montants: { calcule: null, origine: null, declare: null, paye: null }, visa: null, coh: 'TVA', anomalies: [], blocage: null },
           { id: 'tvaj', court: 'TVA juin 2026', lib: 'TVA de juin 2026', ech: '2026-07-15', st: 'A_VALIDER', active: true, red: 'L’entreprise', pourquoi: 'Le dossier est assujetti à la TVA : une déclaration par mois.', canal: 'téléservice de l’administration',
             montants: { calcule: 1482000, origine: 'MOTEUR', declare: null, paye: null }, visa: null, coh: 'TVA',
             anomalies: [ano('BASE_PROVISOIRE', 'BLOQUANTE', 'Les montants reposent sur une balance encore en brouillon (version 3).', 'Validez la balance de l’exercice, ou levez ce point en motivant de poursuivre sur une balance provisoire.', ['VALIDEE'], true)], blocage: null },
@@ -31997,7 +32001,8 @@
         var n = suivant(r.st);
         return ouvertes(r).filter(function (a) { return a.gravite === 'BLOQUANTE' && a.bloque.indexOf(n) >= 0; })[0] || null;
       }
-      function retard(r) { return r.active && r.ech && idx(r.st) < idx('DEPOSEE') && jours(r.ech) < 0; }
+      /* l'écran réel lit la situation du serveur (etatEcheance, depotNonConsigne, rejet), au jour du serveur */
+      function retard(r) { return r.active && r.ech && !r.nonNotee && (r.rejet || idx(r.st) < idx('DEPOSEE')) && jours(r.ech) < 0; }
       /* le geste de la ligne : une seule chose à faire, ou une raison claire de ne pas pouvoir */
       function geste(r) {
         if (!r.active) return { k: 'ecartee' };
@@ -32005,6 +32010,7 @@
         if (!n) return { k: 'fini' };
         if (r.blocage) return { k: 'bloque' };
         if (r.liasse && idx(r.st) >= idx('A_DEPOSER')) return { k: 'depot', label: 'Ouvrir le dépôt' };
+        if (r.rejet) return { k: 'aredeposer' };
         if (bloquantePourSuivante(r)) return { k: 'lever', label: 'Régler le point' };
         if (!has(DROIT[n])) return { k: 'attente', vers: n };
         return { k: 'transition', vers: n, label: VERBE[n] };
@@ -32013,9 +32019,11 @@
         if (!r.active) return 'ecartees';
         if (r.st === 'CLOTUREE') return 'terminees';
         if (!r.ech) return 'sansdate';
+        if (r.nonNotee) return 'nonnotee';
         return retard(r) ? 'retard' : 'avenir';
       }
-      function pill(st) {
+      function pill(st, rejet) {
+        if (rejet) return '<span class="dp-pill ko">Dépôt rejeté</span>';
         var i = idx(st), c = i >= idx('DEPOSEE') ? 'done' : (st === 'A_CONTROLER' || st === 'A_VALIDER' || st === 'A_DEPOSER' || st === 'A_PAYER') ? 'todo' : '';
         return '<span class="dp-pill ' + c + '">' + (c === 'done' ? IC.ok + ' ' : '') + LIB[st] + '</span>';
       }
@@ -32029,8 +32037,9 @@
         if (!r.ech) return 'Date à confirmer : ' + esc(r.motifNonDatee);
         var j = jours(r.ech);
         if (r.st === 'CLOTUREE') return 'Échéance du ' + fr(r.ech) + ' · clôturée';
-        if (idx(r.st) >= idx('DEPOSEE')) return 'Échéance du ' + fr(r.ech) + ' · déposée';
-        if (j < 0) return 'Échéance du ' + fr(r.ech) + ' · ' + (-j) + ' jour' + (-j > 1 ? 's' : '') + ' de retard';
+        if (idx(r.st) >= idx('DEPOSEE') && !r.rejet) return 'Échéance du ' + fr(r.ech) + ' · déposée';
+        if (r.nonNotee) return 'Échéance du ' + fr(r.ech) + ' · dépôt non noté';
+        if (j < 0) return 'Échéance du ' + fr(r.ech) + ' · ' + (-j) + ' jour' + (-j > 1 ? 's' : '') + ' de retard' + (r.rejet ? ' · dépôt rejeté le ' + r.rejet + ', à redéposer' : '');
         if (j === 0) return 'Échéance aujourd’hui';
         return 'Échéance du ' + fr(r.ech) + ' · dans ' + j + ' jour' + (j > 1 ? 's' : '');
       }
@@ -32042,7 +32051,7 @@
       function ligne(r) {
         var g = geste(r), late = retard(r), h = '<li class="ob-row' + (late ? ' late' : '') + (!r.active ? ' off' : '') + '" data-ob-id="' + r.id + '">';
         h += '<div class="ob-top"><div class="ob-t"><b>' + esc(r.lib) + '</b><small' + (late ? ' class="late"' : '') + '>' + echeanceTxt(r) + '</small></div>';
-        if (r.active) h += pill(r.st);
+        if (r.active) h += pill(r.st, r.rejet);
         h += '<div class="ob-act">';
         if (g.k === 'transition') h += '<button class="btn btn-ghost btn-sm" type="button" data-ob-act="go" data-ob-id="' + r.id + '"' + dis() + '>' + g.label + '</button>';
         else if (g.k === 'depot') h += '<button class="btn btn-ghost btn-sm" type="button" data-ob-act="depot" data-ob-id="' + r.id + '">' + g.label + '</button>';
@@ -32119,7 +32128,7 @@
         var elig = lotDe();
         var memeVerbe = elig.length > 0 && elig.every(function (r) { return geste(r).vers === geste(elig[0]).vers; });
         var prem = null;
-        ['retard', 'avenir', 'sansdate'].forEach(function (gr) { O.rows.forEach(function (r) { if (!prem && groupe(r) === gr && ['transition', 'depot', 'lever'].indexOf(geste(r).k) >= 0) prem = r; }); });
+        ['retard', 'avenir', 'sansdate', 'nonnotee'].forEach(function (gr) { O.rows.forEach(function (r) { if (!prem && groupe(r) === gr && ['transition', 'depot', 'lever'].indexOf(geste(r).k) >= 0) prem = r; }); });
         var attente = O.rows.filter(function (r) { return r.active && geste(r).k === 'attente' && retard(r); })[0];
         /* la carte du geste principal */
         h += '<div class="dp-card' + (prem && retard(prem) ? ' warn' : '') + '">';
@@ -32139,11 +32148,11 @@
         }
         h += '<p class="dp-sub">' + act.length + ' obligation' + (act.length > 1 ? 's' : '') + ' ouverte' + (act.length > 1 ? 's' : '') + (nRet ? ', dont ' + nRet + ' en retard' : '') + '.</p></div>';
         /* les groupes */
-        var G = [['retard', 'En retard'], ['avenir', 'À venir'], ['sansdate', 'Sans date']];
+        var G = [['retard', 'En retard'], ['nonnotee', 'Dépôts non notés'], ['avenir', 'À venir'], ['sansdate', 'Sans date']];
         G.forEach(function (g) {
           var l = O.rows.filter(function (r) { return groupe(r) === g[0]; });
           if (!l.length) return;
-          h += '<p class="ob-grp' + (g[0] === 'retard' ? ' late' : '') + '">' + g[1] + ' · ' + l.length + '</p><ul class="ob-list">' + l.map(ligne).join('') + '</ul>';
+          h += '<p class="ob-grp' + (g[0] === 'retard' ? ' late' : '') + '">' + g[1] + ' · ' + l.length + '</p>' + (g[0] === 'nonnotee' ? '<p class="dp-sub">Échéance passée avant l’arrivée de ce dossier dans Prospera. Si la déclaration a été déposée, ' + (has('deposer') ? 'notez le dépôt.' : 'demandez à une personne qui dépose les déclarations de ce dossier de noter le dépôt.') + ' Sinon, elle est en retard.</p>' : '') + '<ul class="ob-list">' + l.map(ligne).join('') + '</ul>';
         });
         [['terminees', 'Terminées'], ['ecartees', 'Écartées']].forEach(function (g) {
           var l = O.rows.filter(function (r) { return groupe(r) === g[0]; });
