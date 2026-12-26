@@ -4,6 +4,7 @@
 
 ## État
 
+- 🖥 STORY-1412 — **in-progress** (poste 2, 26/12) : les droits de liaison-assureur au catalogue d’auth (`prospera-auth-service`). Fiche : `stories/STORY-1412.md`.
 - 🖥 STORY-1411 — **code** : liaison-assureur PR #12 (`MNV-1411`, tête `063d6fa`, base `MNV-1409`), non fusionnée, à intégrer par le poste 1 (après #11). Envoyer (règlement à part), relever, reporter et marquer « saisie » derrière des droits ; chaque envoi tracé. **Reste à prouver sur le poste 1** : après #11 : rebase, `docker compose up`, droits dans `auth-service`, trace sur un vrai MongoDB, suites Kafka avec le vrai client. Fiche : `stories/STORY-1411.md`.
 - 🖥 STORY-1409 — **code** : liaison-assureur PR #11 (`MNV-1409`, tête `1642c12`, base `dev`), non fusionnée, à intégrer par le poste 1. Les données de l’assuré derrière des droits, lecture réduite pour la déclaration, journal des consultations. **Reste à prouver sur le poste 1** : rebase, compose, `/moi/droits` réel, journal sur vrai MongoDB. Fiche : `stories/STORY-1409.md`.
 - 🖥 PRA-102 (poste 2, 25/12) — **code** : `prospera-app` #12 (base `pra-101`), à intégrer par le poste 1 après #11.
@@ -1247,6 +1248,8 @@ seulement.
   PR empilée sur `MNV-1240` (D-1285-11).
 
 ## ⚠ Contrats
+
+**2026-12-26, STORY-1412 (poste 2), `auth-service` :** dix droits `liaison-assureur:*` au catalogue, hors du jeton, lus par `GET /moi/droits` : `assure:consulter`, `assure:reveler`, `identite:consulter`, `echange:consulter`, `ecart:consulter`, `ecart:resoudre`, `envoi:transmettre`, `reglement:transmettre`, `releve:declencher`, `numero:reporter`.
 
 **2026-12-26, STORY-1411 (poste 2), `liaison-assureur` :** `POST /liaison-assureur/echange/{envois,releves,numeros,a-saisir/{id}/saisie}` jugent désormais un droit (403 `DROIT_INSUFFISANT`) : `liaison-assureur:envoi:transmettre`, `:reglement:transmettre` (objet `reglement`), `:releve:declencher`, `:numero:reporter`. Corps et réponses inchangés. À ouvrir dans `auth-service`.
 
