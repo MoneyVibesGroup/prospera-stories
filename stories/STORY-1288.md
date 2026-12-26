@@ -81,7 +81,7 @@ mesure de bascule de Q-D-59 (Tesseract ou PaddleOCR) sur des corrections réelle
 - `document-service` **calcule lui-même**, champ par champ, après la normalisation propre au champ :
   - `ACCEPTEE` : valeur retenue = valeur lue ;
   - `MODIFIEE` : valeur retenue ≠ valeur lue ;
-  - `AJOUTEE` : champ de la liste du type, non lu (une lecture `ECHEC` saisie à la main donne une étiquette complète,
+  - `AJOUTEE` : champ de la liste du type, non lu (une lecture `ECHEC` sans champ, saisie à la main, donne une étiquette complète,
     tout en `AJOUTEE`) ;
   - `NON_RETENU` : champ lu mais absent de l'envoi (le comptable ne l'a pas repris : rien ne dit que la lecture était
     fausse ; compté à part, hors taux de modification, et **jamais une étiquette négative** : Q-D-65, tranché par
@@ -239,8 +239,11 @@ boucle locale relie les deux par le `pieceId` (la ligne du brouillard issue d'un
 
 ## Décisions d'écriture (25/12, relais de A)
 
-- **D-1288-13 — Lecture en échec** : aucun champ n'y est figé, même si le parseur en a rendu sous le seuil. Le comptable n'a
-  rien vu : tout ce qu'il saisit est `AJOUTEE`.
+- **D-1288-13 — Lecture en échec** (révisée le 26/12) : les champs rendus y sont figés comme les autres. Une lecture sous le
+  seuil publie ses champs, et `balance-service` les propose au comptable : statuts du dossier, création d'un dossier, import
+  de cahier par photos. Les taire aurait compté `AJOUTEE` une valeur acceptée ou corrigée, et caché à la mesure les plus
+  mauvaises lectures. Seule une lecture sans aucun champ donne tout en `AJOUTEE`. (Première écriture, fausse : « le comptable
+  n'a rien vu ».)
 - **D-1288-14 — Pièce au fichier introuvable** : pas d'empreinte, donc pas de lecture ni de `lectureId`. Aucune destruction ne
   saurait la retrouver.
 - **D-1288-15 — Le fait `document.lecture.corrigee@1` tait la différence d'un montant** : sur un montant lu « 0 », elle est le
