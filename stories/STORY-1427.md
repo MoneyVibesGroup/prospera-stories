@@ -1,6 +1,6 @@
 # STORY-1427 : `ged` — dépôt du rapport par l'expert désigné, recherche d'un dossier par numéro, listes paginées
 
-Status: in-progress (poste 2, 2026-12-26 06:42).
+Status: code (poste 2, 2026-12-26).
 
 **Complexité :** grande. **Dépôt :** `prospera-document-service` (module `ged`). **Lot :** poste 2.
 **Dépend de :** STORY-1426 (empilée). Appelle `expertises` (`prospera-sinistres-service`), sans le modifier.
@@ -35,3 +35,11 @@ Status: in-progress (poste 2, 2026-12-26 06:42).
 
 - **Q-PO-1427-1** — Sorties de chemises et reconstitutions : aucune écriture n'existe, donc aucune liste. **Défaut appliqué** : une story à part (FR-170, 171, 173).
 - **Q-PO-1427-2** — L'expert relit-il ce qu'il a déposé ? **Défaut appliqué** : non (dépôt seul).
+
+## Livraison (poste 2)
+
+`prospera-document-service` PR #69 (`MNV-1427`, tête `63210ca`, base `MNV-1426`), **non fusionnée**.
+
+- Routes : `POST /ged/expertises/missions/{missionId}/pieces`, `GET /ged/dossiers?reference=`, `GET /ged/lots`, `GET /ged/lots/{lotId}/controles`, `GET /ged/fonds`, `GET /ged/fonds/a-verser` ; manifeste `ged` 1.14.0.
+- **Preuves** : suite unitaire 145 suites, 1904 verts, 9 ignorés ; e2e 307/310 au passage complet, puis recensement des routes (STORY-695) corrigé et 2 échecs de charge (délai, ECONNRESET) verts : 82/82 sur les deux fichiers ; tsc 0, lint 0, build ; mutations rouges (deux survivantes tuées par deux assertions ajoutées) ; nouvelles requêtes prouvées sur un mongod jetable, arrêté.
+- **Reste au poste 1** : après #68, `SINISTRES_SERVICE_URL` et `AUTH_SERVICE_URL` au compose, `docker compose up`, appel réel à `expertises`, e2e sur la pile, rebase.

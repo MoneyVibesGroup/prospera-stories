@@ -1,6 +1,6 @@
 # STORY-1426 : `ged` autorise selon les droits `ged:*`, plus selon les rôles du jeton
 
-Status: in-progress (poste 2, 2026-12-26 06:42).
+Status: code (poste 2, 2026-12-26).
 
 **Complexité :** grande. **Dépôt :** `prospera-document-service` (module `ged`). **Lot :** poste 2.
 **Dépend de :** rien dans le code (`origin/dev`) ; **à fusionner seulement quand `auth-service` attribue les droits** (voir plus bas).
@@ -48,3 +48,12 @@ ses propres rôles : aucune de ces listes ne suit ses réglages, et les droits `
 - **D-1426-2** — Le port des droits rend aussi le rôle métier : il sert à tracer et à accepter `roleExerce`, jamais à autoriser.
 - **D-1426-3** — La règle « au guichet, on contrôle ce qu'on a reçu » devient l'absence de `ged:controle:tous`.
 - **D-1426-4** — ⛔ **Ordre de fusion** : `auth-service` attribue d'abord les droits, sinon tous les comptes de l'assurance perdent `ged`. Pas de repli par rôle (il remettrait le défaut).
+
+## Livraison (poste 2)
+
+`prospera-document-service` PR #68 (`MNV-1426`, tête `8d32156`, base `dev`), **non fusionnée**.
+
+- Un seul contrôle par droits `ged:*` (`ged/acces.ts`), lus chez `auth-service` ; aucun code de rôle dans les sources de `ged` (test d'invariant).
+- Schémas de réponse publiés à l'OpenAPI ; manifeste `ged` 1.13.0.
+- **Preuves** : droit sans rôle passe, rôle sans droit refusé ; e2e `ged` 7/7 ; 8 mutations rouges sur 8 ; tsc et lint propres ; suite complète au sommet de la pile (1427) : 145 suites, 1904 verts, 9 ignorés.
+- **Reste au poste 1** : attribuer les droits chez `auth-service` **avant** la fusion (D-1426-4), `AUTH_SERVICE_URL` au compose, `docker compose up`, e2e sur la pile, rebase.

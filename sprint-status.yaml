@@ -290,19 +290,19 @@ reserved_ranges:
     note: >-
       🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), codée le 2026-12-26 sans Docker : sinistres PR #69, branche `MNV-1417` (tête `f753a89`), base `MNV-1401`, non fusionnée ; manifeste stories #2089. Reste au poste 1 : `docker compose up`, e2e sur la pile, rebase, `prospera-app` sur les listes.
   - range: "STORY-1426"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — ged autorise selon les droits ged:*, plus selon les rôles du jeton ; prospera-document-service"
     source_doc: "prospera-stories/stories/STORY-1426.md"
     reserved_on: "2026-12-26"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), sans Docker. Branche `MNV-1426` sur `dev`. Non fusionnée.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), codée le 2026-12-26 sans Docker : document-service PR #68, branche `MNV-1426` (tête `8d32156`), base `dev`, non fusionnée. ⛔ Fusion seulement après attribution des droits `ged:*` par auth-service. Reste au poste 1 : compose (`AUTH_SERVICE_URL`), `docker compose up`, e2e sur la pile, rebase.
   - range: "STORY-1427"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — ged : dépôt du rapport par l’expert désigné, recherche d’un dossier par numéro, listes paginées ; prospera-document-service"
     source_doc: "prospera-stories/stories/STORY-1427.md"
     reserved_on: "2026-12-26"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), sans Docker. Branche `MNV-1427` sur `MNV-1426`. Non fusionnée.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), codée le 2026-12-26 sans Docker : document-service PR #69, branche `MNV-1427` (tête `63210ca`), base `MNV-1426`, non fusionnée. Reste au poste 1 : après #68, compose (`SINISTRES_SERVICE_URL`), `docker compose up`, appel réel à expertises, e2e sur la pile, rebase, types de `prospera-app`.
   - range: "STORY-1428"
     status: "in-progress"
     owner: "Groupe C, assurance, codée par le poste 2 — expertises : mission avec dossier et visite, missions médicales, avis du médecin-conseil ; prospera-sinistres-service"

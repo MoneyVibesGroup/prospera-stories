@@ -127,8 +127,8 @@
 | 115 | PRA-115 écran : la numérisation et l'archiviste | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #25) ; base `pra-114` | app #26 |
 | 116 | PRA-116 écran : le directeur technique (provisions, gros sinistres, réassurance, états CIMA, experts) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #26) ; base `pra-115` | app #27 |
 | 116 | STORY-1424 le recours : liste, mise en demeure, négociation, contentieux | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #70) ; `MNV-1424` sur `MNV-1419` | sinistres #71 |
-| 117 | STORY-1426 `ged` autorise selon les droits `ged:*` | C | `prospera-document-service` | en cours (26/12) ; base `dev` | |
-| 118 | STORY-1427 `ged` : dépôt de l’expert, recherche par numéro, listes | C | `prospera-document-service` | en cours (26/12) ; base `MNV-1426` | |
+| 117 | STORY-1426 `ged` autorise selon les droits `ged:*` | C | `prospera-document-service` | **code** (26/12) : à intégrer par le poste 1 (après les droits chez `auth-service`) ; PR #68 | |
+| 118 | STORY-1427 `ged` : dépôt de l’expert, recherche par numéro, listes | C | `prospera-document-service` | **code** (26/12) : à intégrer par le poste 1 (après #68) ; PR #69, base `MNV-1426` | |
 | 119 | STORY-1428 expertises : dossier et visite sur la mission, missions médicales, avis du médecin-conseil | C | `prospera-sinistres-service`, `prospera-auth-service` | en cours (26/12) ; base `MNV-1424` (auth : `MNV-1412`) | |
 | 120 | STORY-1429 expertises : barèmes datés, notes d’honoraires | C | `prospera-sinistres-service` | en cours (26/12) ; base `MNV-1428` | |
 
@@ -223,6 +223,8 @@ Le groupe titulaire prend **la première ligne de sa file dont les préalables s
 | 35 | STORY-1381 provision à zéro pour fraude lue ; le gestionnaire ne voit pas la fraude | sinistres #57 (base `MNV-1350`, codée sans Docker sur le poste 2) | #56 d'abord ; auth #92 → #93 → #95 (le gestionnaire perd `sinistres:fraude:consulter`) ; plateforme #85 ; `docker compose up`, suites Kafka et de câblage | |
 | 36 | STORY-1365 les victimes non conductrices | sinistres #58 (base `MNV-1381`, codée sans Docker sur le poste 2) | #57 d'abord ; rebase (`dossiers.service.ts`) ; `docker compose up`, suites Kafka et de câblage, e2e sur la pile | |
 | 37 | STORY-1366 le registre des sinistres | sinistres #59 (base `MNV-1365`, codée sans Docker sur le poste 2) | #58 d'abord ; rebase ; `docker compose up` (collection et index neufs, rattrapage des dossiers existants), suites Kafka et de câblage, e2e sur la pile ; droits `sinistres:livre:*` dans auth-service ; manifeste `sinistres` au SHA `7ad46e02` | |
+| 38 | STORY-1426 `ged` par les droits `ged:*` | document-service #68 (base `dev`, codée sans Docker sur le poste 2) | `auth-service` attribue les droits `ged:*` AVANT | |
+| 39 | STORY-1427 `ged` : expert, numéro, listes | document-service #69 (base `MNV-1426`, codée sans Docker sur le poste 2) | #68 fusionnée ; `SINISTRES_SERVICE_URL` au compose | |
 
 **Groupe B**
 
@@ -613,3 +615,16 @@ Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
 - **Plateforme :** le fait `sinistres.recours.changed@1` n'est pas publié.
 - **PO :** Q-PO-1424-1 (constat à la main du paiement de l'assuré suffisant, défaut oui), -2 (`GEST` lit et note « aucun tiers », défaut oui), -3 (arbitrage entre assureurs actif, défaut oui), -4 (négociation au corporel chiffrée à la main, défaut oui).
 
+## Demandes de STORY-1426 et 1427 (poste 2, 26/12)
+
+- **`auth-service` (C, ou le poste 1), AVANT de fusionner document-service #68** — attribuer les droits `ged:*` (aucun rôle de l'assurance n'en a sur `MNV-1412` ; sans eux, tout `ged` est fermé ; `ADMIN` et `TENANT_ADMIN` d'une compagnie : aucun) :
+  - `ged:piece:consulter` ACC NUM GEST GREC RESP DT DG CPT AUD MED ARCH ; `ged:sante:consulter` GEST GREC RESP DT MED ;
+  - `ged:piece:recevoir` ACC NUM GEST GREC RESP ; `ged:piece:rattacher` NUM GEST RESP ; `ged:piece:controler` ACC NUM GEST GREC RESP ;
+  - `ged:controle:tous` (neuf) NUM GEST GREC RESP ; `ged:lot:numeriser` NUM RESP ;
+  - `ged:fonds:verser` et `ged:fonds:sceller` ARCH ; `ged:fonds:verifier` ARCH AUD ; `ged:fonds:consulter` (neuf) ARCH AUD GEST GREC RESP DT DG ;
+  - `ged:dossier:retrouver` (neuf) ACC NUM GEST GREC RESP ; `ged:rapport:deposer` (neuf) EXPI EXPE MED ;
+  - `expertises:mission:accepter` pour `MED` (sinon `expertises` lui refuse sa mission).
+- **Poste 1 :** `AUTH_SERVICE_URL` et `SINISTRES_SERVICE_URL` au compose de `document-service`.
+- **`prospera-app` (PRA-114, PRA-115) :** régénérer les types et brancher les routes de STORY-1427.
+- **`ged`, à planifier :** chemises sorties et reconstitutions (FR-170, 171, 173 : aucune écriture n'existe) ; sources `TELEPHONE` et `COURTIER`.
+- **PO :** Q-PO-1427-1 (sorties et reconstitutions dans une story à part, défaut oui), Q-PO-1427-2 (l'expert ne relit pas son dépôt, défaut oui).
