@@ -117,6 +117,8 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
 - **D-1414-18** — chaque ligne déposée porte `depot` : le jour, et le **nom** de la personne qui l’a noté, jamais son identifiant ;
   `null` si le nom n’est pas connu.
 - **D-1414-19** — chaque année incomplète porte ses exercices (`exerciceIds`) : l’écran recalcule sur place, sans les chercher.
+- **D-1414-20** — chaque ligne porte `paquet { code, version }`, la version des règles qui l’a datée : l’écran cite sa source,
+  comme l’arbitrage le demande (« version 1.5 »). L’empreinte ne sort pas ; `null` si la version est inconnue.
 
 ## Limite connue, et le geste
 
