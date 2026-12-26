@@ -111,6 +111,7 @@
 | 99 | STORY-1400 la portée de l’art. 231 : délais et pénalité au corporel automobile seul (défaut vu à PRA-106) | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #66) ; base `MNV-1397` | sinistres #67 |
 | 100 | STORY-1401 registre des réclamations et file de décision (demandes de PRA-105 et PRA-106) | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #67) ; base `MNV-1400` | sinistres #68 |
 | 101 | STORY-1404 lire une police par son numéro pour pré-remplir la déclaration (suite de PRA-104) | C | `prospera-assurance-service` | **code** (26/12) : à intégrer par le poste 1 (après #35) ; base `MNV-1395` | assurance #36 |
+| 102 | STORY-1407 droits en attente des sinistres et de l’assurance, et nom des personnes pour les services | C | `prospera-auth-service` | en cours (26/12) ; base `MNV-1381-auth` | |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
