@@ -72,13 +72,16 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
 
 - **D-1412-1** — aucune date de remplacement pour une clôture hors du 31/12 : le corpus ne donne pas la règle, et
   balance-service refuse déjà ce cas sous le même code.
-- **D-1412-2** — la garde de AC-1 est dans l’écriture (`MongoRegistreObligations.enregistrer`) et dans son filtre, pas chez les
+- **D-1412-2** — la garde de AC-1 est dans l’écriture (`MongoRegistreObligations.enregistrer`), dans sa transaction, pas chez les
   appelants : tout futur déclencheur en profite.
 - **D-1412-3** — les alertes portent sur les échéances datées, non déposées, non écartées, dépassées de 31 jours au plus. Phrase
   de l’écran : « Les alertes du cabinet portent sur les échéances qui ont une date. Elles s’arrêtent 31 jours après cette date. »
 - **D-1412-4** — les éditions 2024.2, 2025.2 et 2026.3 du paquet fiscal sont publiées et figées par leur empreinte dans balance,
   dossier et le catalogue : elles ne sont **pas** reconstruites. Sans la règle `reportJourNonOuvrable`, une échéance de la paie
   n’est pas reportée, et l’obligation le dit (`NON_DECLARE`).
+- **D-1412-5** — un rejet consigné se recopie sur l’obligation dans la même transaction, sans changer son étape. Il vaut pour la
+  version courante d’une déclaration « Déposée », et cesse de valoir dès que la suivante est ouverte. Un rejet consigné avant cette
+  story n’est pas repris : aucun client n’a encore utilisé le service.
 
 ## Suites
 
@@ -86,6 +89,8 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
   comprise, avec les réponses de l’expert-comptable et la loi de finances 2027. D’ici là, la retenue d’IRPP garde la date du texte.
 - **Une troisième date** : `dossier-service` calcule `prochaineEcheance` (`src/modules/portefeuille/echeance`, acomptes d’IS),
   montrée dans la liste des dossiers. À remplacer par ce calendrier.
+- **Une déclaration rejetée garde son règlement et son risque estimé d’avant** : le montant à régler et l’estimation des
+  pénalités (344) lisent toujours le premier dépôt. Ce que vaut un dépôt rejeté pour le délai est la question 6 ci-dessous.
 - **FE-094** : l’écran, réécrit sur ce contrat.
 
 ## Pour l’expert-comptable (rien n’est tranché ici)
@@ -95,3 +100,4 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
 3. Le 31 mars lié au régime synthétique (LPF Art. 56), et non à la forme juridique.
 4. Le samedi compté comme non ouvrable.
 5. Le taux d’un simple retard et sa base, pour estimer le risque.
+6. Un dépôt fait dans les délais puis rejeté par l’administration : le nouveau dépôt, fait après l’échéance, est-il en retard ?
