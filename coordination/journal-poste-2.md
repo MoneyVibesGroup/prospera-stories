@@ -124,6 +124,7 @@
 | 112 | STORY-1417 listes par métier sans ouvrir les dossiers (PRA-112) | C | `prospera-sinistres-service` | **code** (26/12) : à intégrer par le poste 1 (après #68) ; `MNV-1417` sur `MNV-1401` | sinistres #69 |
 | 113 | PRA-114 écran : les postes de l'expert | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #24) ; base `pra-113` | app #25 |
 | 114 | STORY-1419 les noms des personnes et « rappelé par » | C | `prospera-sinistres-service` | en cours (26/12) ; base `MNV-1417` | |
+| 115 | PRA-115 écran : la numérisation et l'archiviste | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #25) ; base `pra-114` | app #26 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -277,6 +278,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | PRA-112 les gestionnaires | app #23 (base `pra-111`) | #22 fusionnée ; droits `sinistres:sante-affectee:consulter`, `file:corbeille`, `relance:envoyer`, `offre:suivre`, `expertises:mission:consulter` | — |
 | PRA-113 les recours | app #24 (base `pra-112`) | #23 fusionnée ; droits `sinistres:recours:gerer`, `file:corbeille`, `relance:envoyer` | — |
 | PRA-114 les expertises | app #25 (base `pra-113`) | #24 fusionnée ; module `expertises` publié, droits `expertises:mission:accepter`, `rapport:deposer`, `ged:piece:recevoir` | — |
+| PRA-115 les documents | app #26 (base `pra-114`) | #25 fusionnée ; module `ged` publié, droits `ged:piece:recevoir/rattacher/controler`, `ged:fonds:verifier/verser/sceller`, `sinistres:dossier:rechercher` pour rattacher | — |
 | STORY-1388 appels et visites | sinistres #61 (base `MNV-1385`) | sinistres jusqu’à `MNV-1385` ; les deux droits `sinistres:contact:*` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1368 le procès-verbal | sinistres #62 (base `MNV-1388`) | sinistres jusqu’à `MNV-1388` ; le droit `sinistres:proces-verbal:suivre` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1369 la notification numérique | sinistres #63 (base `MNV-1368`) | #62 fusionnée ; le droit `sinistres:denonciation:recevoir` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
@@ -572,3 +574,11 @@ Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
 - **`prospera-app` :** remplacer les lectures dossier par dossier de PRA-112 par `sinistres/listes/*` et `offres/a-envoyer`.
 - **`expertises` :** la mission médicale (avis du médecin-conseil demandé, rendu) n'est pas servie ; les honoraires à viser restent à lister.
 - **PO :** seuil des sinistres majeurs (Q-PO-1417-1, défaut : aucun).
+
+## Demande à `document-service` (`ged`) et `auth-service` — les documents (PRA-115, 26/12)
+
+- Listes : pièces à contrôler, lots de numérisation, dossiers terminés à verser, chemises sorties, reconstitutions, échéances de conservation (rien de tout cela hors du cabinet comptable).
+- Publier les schémas de réponse de `ged` dans l'OpenAPI.
+- La numérisation (`NUM`) n'a aucun droit `sinistres:` : elle ne peut pas retrouver un dossier pour rattacher. Lui ouvrir une recherche par numéro, ou le rattachement par numéro dans `ged`.
+- `ged` garde ses gestes par rôles du jeton (`acces.ts`) et non par les droits `ged:*` que l'écran lit : à aligner.
+- Un aperçu de la pièce avec ses droits, pour le contrôle à l'écran.
