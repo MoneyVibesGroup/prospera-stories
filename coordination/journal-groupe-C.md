@@ -12,6 +12,7 @@
   1366 → 1368 → 1369** ; 1367 repart de `MNV-1340`. Écrans (`prospera-app`) : PRA-100 → 108. PRD amendé :
   `prds/prd-assurance-2026-11-13/amendement-2026-12-25-recherche-cima.md`. Sans Docker, sans paiement. Suivi :
   `coordination/journal-poste-2.md`.
+- 🖥 STORY-1404 — **en cours** (poste 2, 26/12) : `prospera-assurance-service`, base `MNV-1395` ; lire une police par son numéro pour pré-remplir la déclaration.
 - 🖥 STORY-1401 — **code** : sinistres PR #68 (`MNV-1401`, tête `d8cec22`, base `MNV-1400`), non fusionnée, à intégrer par le poste 1 (après #67). Registre des réclamations (réclamant, retards, parts sur 12 mois), bloc « À valider », auteurs nommés, victime et gestes au comité, schémas de réponse. **Reste à prouver sur le poste 1** : Docker, pile réelle, rebase. Fiche : `stories/STORY-1401.md`.
 - 🖥 STORY-1400 — **code** : sinistres PR #67 (`MNV-1400`, tête `9a2daf7`, base `MNV-1397`), non fusionnée, à intégrer par le poste 1 (après #66). Art. 231 et pénalité au corporel automobile seul ; la branche se déduit d'un type `AUTO_*` (sans elle, un corporel auto n'avait ni délai ni pénalité). **Reste à prouver sur le poste 1** : rattrapage sur MongoDB réel, Docker, rebase. Fiche : `stories/STORY-1400.md`.
 - 🖥 STORY-1397 — **code** : sinistres PR #66 (`MNV-1397`, tête `66cb72f`, base `MNV-1396`), non fusionnée, à intégrer par le poste 1 (après #65). Files paginées, gestes ouverts et fermés, schémas de réponse, libellés. **Reste à prouver sur le poste 1** : Docker, pile réelle, rebase. Fiche : `stories/STORY-1397.md`.
