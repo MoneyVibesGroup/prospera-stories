@@ -37,6 +37,7 @@ banques et de la lettre de mission. L'alerte de quota d'archives existait déjà
 | `comptabilite.arrete-de-caisse.signe@1` | comptabilité | à chaque signature | `role` (`CAISSIER`, `CONTROLEUR`), arrêté, compte, jour, signataire |
 | `paie.periode.cloture-demandee@1` | paie | au geste « Prévenir l'associé » | dossier et son nom, mois, auteur, nombre de bulletins |
 | `paie.referentiel-social.publie@1` | paie | à la publication d'une version | version, date d'effet ; **aucune organisation** : fait de la plateforme |
+| `paie.referentiel-social.retire@1` | paie | au retrait d'une version pas encore appliquée (paie #13, groupe A) | version, date d'effet ; aucune organisation |
 
 Les schémas sont fermés (`additionalProperties: false`) et vivent dans `contrat/schemas/` du producteur.
 
@@ -57,6 +58,7 @@ Les schémas sont fermés (`additionalProperties: false`) et vivent dans `contra
 | Caisse | Arrêté de caisse à contrôler | {Prénom} a signé l'arrêté de caisse du {date} d'un dossier. Il attend votre signature de contrôleur. | `/atelier/caisse?dossier={d}` |
 | Paie | Paie de {mois} prête à clôturer | {Prénom} a calculé les {n} bulletins de {dossier}. Il reste à clôturer la paie. | `/dossiers/{d}?onglet=paie&mois=AAAA-MM` |
 | Taux | Les taux de paie changent le {date d'effet} | Money Vibes a publié de nouveaux taux sociaux pour le Togo. Ils s'appliquent aux bulletins à partir du {date d'effet}. Les paies déjà clôturées ne changent pas. | aucun |
+| Taux annulés | Taux de paie : le changement du {date d'effet} est annulé | Money Vibes a retiré les nouveaux taux sociaux du Togo annoncés pour le {date d'effet}. Ils ne s'appliqueront pas. Tout autre changement de taux vous est annoncé par un message à part. | aucun |
 
 Prénom inconnu : « Un membre du cabinet ». Dossier inconnu : « un dossier ».
 
@@ -86,6 +88,9 @@ Prénom inconnu : « Un membre du cabinet ». Dossier inconnu : « un dossier »
 - **D-1355-11 — Au-delà de 30 jours, un fait ne prévient plus.** C'est aussi ce qui arrête une relecture sans fin.
 - **D-1355-12 — Le lien est posé par notification seule** : une demande venue d'un autre service ou d'un utilisateur ne peut pas en
   donner un.
+- **D-1355-13 — L'annulation ne se dit qu'à ceux qui ont reçu l'annonce**, s'ils sont encore associés et actifs. Publication et
+  retrait arrivent par deux topics, sans ordre : notification retient les deux par version. Un retrait lu en premier empêche
+  l'annonce ; lu pendant, il l'arrête et prévient ceux qu'elle a déjà touchés.
 
 ## Défauts trouvés en route
 
@@ -106,6 +111,7 @@ Prénom inconnu : « Un membre du cabinet ». Dossier inconnu : « un dossier »
 | Relais | `prospera-admin-panel-service` #64 | dev |
 | Écran | `prospera-frontend-expert-comptable` #179 | dev, après document et relais |
 | Cloche | `prospera-notification-service` #119 | #118 (STORY-1354) |
+| Annulation des taux | `prospera-notification-service`, branche `MNV-pile-14-faits-anciens` | la pile de notification ; fait de paie #13 |
 | Bouton « Prévenir l'associé », lien de la cloche | front, groupe C | après paie #10 et notification #119 |
 
 À la fusion : manifestes `comptabilite` 0.35.0, `paie` 0.6.0 (après la 0.5.0 de FE-145) et `notification` 1.5.0 recopiés ici à
