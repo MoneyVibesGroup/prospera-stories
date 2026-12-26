@@ -135,12 +135,13 @@ reserved_ranges:
       L’agent lit le nouveau dirigeant (dgEnregistre), mais rien ne le porte à auth après la naissance, et la route du support
       est refusée en SITE par STORY-1379 : aucun chemin ne reste. Avant le premier client sur site ; après STORY-1379.
   - range: "STORY-1404"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — lire une police par son numéro pour pré-remplir la déclaration (suite de PRA-104) ; prospera-assurance-service"
     source_doc: "prospera-stories/stories/STORY-1404.md"
     reserved_on: "2026-12-26"
     note: >-
-      poste 2 : en cours. Base MNV-1395 ; sans Docker.
+      poste 2 : code (26/12). PR assurance #36, branche MNV-1404 (tête 1ef641d), base MNV-1395, non fusionnée ; à intégrer par le
+      poste 1 (après #35). Sans Docker. Reste : compose (LIAISON_ASSUREUR_SERVICE_URL, audience), droit assurance:police:consulter.
   - range: "STORY-1403"
     status: "proposed"
     owner: "Groupe B, écrite par A en relais — la centrale reconnaît les personnes de Money Vibes : jeton de la console vérifié, un droit par geste, l’auteur lu dans le jeton ; le nom de l’opérateur transmis à l’installation ; centrale-service, prospera-auth-service (droits), prospera-plateforme (contrats), agent-instance"

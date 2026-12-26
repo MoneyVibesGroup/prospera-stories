@@ -1,6 +1,6 @@
 # STORY-1404 : lire une police par son numéro pour pré-remplir la déclaration
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-26 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-26 **avant le code** ; code rendu le 2026-12-26 : assurance PR **#36** (`MNV-1404`, tête `1ef641d`, base `MNV-1395`), non fusionnée.
 
 **Complexité :** moyenne (lecture seule ; une lecture d'un service voisin).
 
@@ -55,3 +55,26 @@ Le nom, le téléphone et l'immatriculation **ne peuvent pas** être dans la cop
 `{numeroPolice, source: 'LC', lueLe, etatDeLecture, dateSinistre, couverture: {etat, phrase}, periode: {dateEffet?, dateEcheance?}, produit?: {code, libelle?}, branche?, garanties: [{code, libelle?, statut, delaiDeclarationJours?}], assure: {etat, nom?, type?, telephoneMasque?, motif?, message?}, vehicule?: {etat, immatriculation?, motif?, message?}, courtier?: {etat, nom?, motif?, message?}}`.
 
 Refus : `POLICE_INCONNUE_DU_LC` (404), `DROIT_INSUFFISANT_POLICE` (403), `DATE_SINISTRE_INVALIDE` (400). Aucune collection, aucun index, aucun fait.
+
+---
+
+## Livraison (poste 2)
+
+**Base :** `origin/MNV-1395` (tête `b492f12`). Référence avant de coder : 143 suites, 2 806 tests.
+
+**Prouvé (sans Docker) :** `tsc` 0, lint 0, `nest build` ; unitaires 146 suites, 2 850 tests (client Kafka doublé hors dépôt) ; e2e 21 suites, 462 tests (dont `assurance-declaration-police`, qui vérifie le schéma publié à l’OpenAPI) ; 29 mutations sur 29 rouges.
+
+**Écarts**
+
+- Le nom, le téléphone et le véhicule ne viennent pas de la copie de lecture : ils se lisent chez `liaison-assureur`. Sans ce module (police reprise ou saisie), ils sont « non disponibles ».
+- Le nom de l’assuré est en un seul champ (`nom` du contrat C-1) : pas de NOM et Prénom séparés.
+- Aucune route de révélation du téléphone ici, donc aucune trace ajoutée.
+- L’invariant `compta-cima` du service a été complété pour le contrôleur neuf.
+
+**Demandes**
+
+- `auth-service` : `assurance:police:consulter` au catalogue, pour `ACC`, `GEST`, `GREC`, `RESP`, `DG`. **Bloquante** : sans elle, 403 à tous.
+- `liaison-assureur` : juger la route des projections sur un droit (Q-PO-1404-3).
+- `prospera-app` (PRA-104) : appeler la route, régénérer les types, porter `branche` à la déclaration.
+
+**Reste au poste 1 :** pile assurance jusqu’à #35 ; rebase ; `LIAISON_ASSUREUR_SERVICE_URL` au compose ; audience de l’IdP couvrant `assurance-service` et `liaison-assureur-service` (le jeton est transmis) ; `docker compose up` (câblage) ; e2e sur la pile avec `liaison-assureur` réel (forme de la projection, refus du module).
