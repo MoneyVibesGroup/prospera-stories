@@ -1,6 +1,6 @@
 # STORY-1419 : les noms des personnes, et « rappelé par »
 
-Status: in-progress (poste 2, 2026-12-26).
+Status: code (poste 2, 2026-12-26).
 
 **Complexité :** moyenne. **Épic :** EPIC-214 / 216 — **Dépôt :** `prospera-sinistres-service`.
 **Lot :** poste 2 (suite de STORY-1407). **Dépend de :** 1407 (contrat), 1401, 1417 (tête de pile `MNV-1417`).
@@ -42,3 +42,12 @@ Status: in-progress (poste 2, 2026-12-26).
 
 - **Q-PO-1419-1** : faut-il des noms dans les exports du journal, de la piste d'audit et de l'archive CRCA ? *Défaut
   appliqué : non.*
+
+## Livraison (poste 2)
+
+- `prospera-sinistres-service` PR #70, branche `MNV-1419`, tête `2b42e74`, base `MNV-1417`, non fusionnée.
+- Aucune route nouvelle, manifeste inchangé. Les réponses portent des champs compagnons `…Nom` (nuls si inconnus).
+- **Prouvé :** `tsc` 0, lint 0, build ; 156 suites + 1 sautée, 3 442 verts + 1 sauté (MongoDB en jeu de répliques hors
+  dépôt) ; e2e 23 suites, 128/128 ; 14 mutations rouges. Sans Docker, Kafka et auth-service doublés.
+- **Reste au poste 1 :** `AUTH_JETON_NOMS` (= `NOMS_JETON_SINISTRES`) et `AUTH_SERVICE_URL` au compose ;
+  `docker compose up` ; appel réel à auth-service ; rebase ; `prospera-app` régénère ses types.
