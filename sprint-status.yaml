@@ -144,12 +144,14 @@ reserved_ranges:
       L’agent lit le nouveau dirigeant (dgEnregistre), mais rien ne le porte à auth après la naissance, et la route du support
       est refusée en SITE par STORY-1379 : aucun chemin ne reste. Avant le premier client sur site ; après STORY-1379.
   - range: "STORY-1407"
-    status: "in-progress"
+    status: "code"
     owner: "Groupe C, assurance (transverse ; FR-9, FR-10, AD-26) — les droits en attente des sinistres et de l’assurance, et le nom des personnes pour les services ; prospera-auth-service"
     source_doc: "prospera-stories/stories/STORY-1407.md"
     reserved_on: "2026-12-26"
     note: >-
-      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), sans Docker. Branche `MNV-1407` sur `MNV-1381-auth` (PR auth #95). Non fusionnée.
+      🖥 poste 2 (REGLES-DES-GROUPES.md §1.11), codée le 2026-12-26 sans Docker : auth PR #106, branche `MNV-1407` (tête
+      `897bf74`), base `MNV-1381-auth`, non fusionnée. Reste au poste 1 : après #92, #93, #95, rebase sur `dev`,
+      `NOMS_JETON_SINISTRES` et `NOMS_JETON_ASSURANCE` au compose, `docker compose up`, lecture réelle de `/moi/droits`.
   - range: "STORY-1404"
     status: "code"
     owner: "Groupe C, assurance, codée par le poste 2 — lire une police par son numéro pour pré-remplir la déclaration (suite de PRA-104) ; prospera-assurance-service"

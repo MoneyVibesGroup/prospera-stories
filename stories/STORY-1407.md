@@ -1,6 +1,6 @@
 # STORY-1407 : les droits en attente des sinistres et de l’assurance, et le nom des personnes pour les services
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-26 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-26 **avant le code** ; code rendu le 2026-12-26 : auth PR **#106** (`MNV-1407`, tête `897bf74`, base `MNV-1381-auth`), non fusionnée.
 
 **Complexité :** moyenne (neuf droits au catalogue et aux profils ; une route interne neuve)
 
@@ -79,3 +79,24 @@ Réponse 200, `Cache-Control: no-store` :
 ## Hors story (à réserver ensuite)
 
 Une story de consommation par service (`sinistres`, `assurance`) pour remplacer « agent non identifié ».
+
+## Consommer le nom des personnes (`sinistres`, `assurance`)
+
+1. Configuration : `AUTH_SERVICE_URL` (déjà là) et un secret neuf côté service (`AUTH_JETON_NOMS`), égal à `NOMS_JETON_SINISTRES` ou `NOMS_JETON_ASSURANCE` d’`auth-service`. Absent : on n’appelle pas, l’écran reste comme aujourd’hui.
+2. N’appeler que pour les identifiants que le registre du service ne nomme pas, en un seul lot par réponse (200 au plus, découper au-delà), avec l’`organisationId` du jeton de l’utilisateur.
+3. Garder chaque nom en cache 5 minutes, clé (organisation, identifiant) : la limite est de 100 appels par minute et par adresse.
+4. Échec, délai ou `null` : la mention actuelle (« agent non identifié ») reste. La lecture du dossier n’échoue jamais pour un nom.
+5. Aucun nom dans un fait Kafka ni dans un journal technique (AD-16).
+
+## Livraison (poste 2)
+
+**Prouvé (sans Docker ; Kafka doublé hors dépôt, pas de prébuild win32 ; aucun `mongod` démarré, le dépôt teste sur collections en mémoire) :**
+
+- au départ, sur `MNV-1381-auth` : 117 suites, **1 823 tests verts** ;
+- à la fin : 119 suites, **1 846 tests verts** (`--maxWorkers=2`) ;
+- **24 mutations de comportement sur 24 rouges** ;
+- `tsc` 0, lint 0 (`endOfLine: auto`, les fichiers du poste sont en CRLF), `nest build`, `openapi.json` régénéré ;
+- invariant de 1363 (`droits-presence.invariant.spec.ts`, dans `sinistres`, inchangé) : 6/6 ;
+- attributions d’avant inchangées : sans les neuf droits, l’empreinte est celle de 1381.
+
+**Reste au poste 1 :** auth #92 → #93 → #95 → #106 ; rebase sur `dev` (conflits vus dès #95 dans `tenant-permission.enum.spec.ts` et `organization-roles.service.spec.ts`, comptes à recaler, `openapi.json` à régénérer) ; `NOMS_JETON_SINISTRES` et `NOMS_JETON_ASSURANCE` au compose ; `docker compose up` ; `GET /moi/droits` et les requêtes du nom sur un vrai MongoDB, rôles de base déjà semés.
