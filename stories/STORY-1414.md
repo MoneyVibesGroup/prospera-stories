@@ -44,9 +44,9 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
 | AC-7 | Elle reste dans les alertes, aux mêmes seuils qu’une obligation à déposer |
 | AC-8 | Le geste humain reste : consigner un rejet ne change pas l’obligation d’étape à lui seul |
 | **d — le calendrier dit ce qui lui manque** | |
-| AC-9 | `GET /obligations/calendrier` rend `dossiersIncomplets[]` : dossier, motif (`AUCUN_EXERCICE`, `JAMAIS_CALCULE`, `CALCUL_ECHOUE`, `PAYS_SANS_REGLES`, `REGIME_INCONNU`), depuis le constat de STORY-1319, dans la portée de l’appelant, hors pagination et hors filtres d’affichage |
+| AC-9 | `GET /obligations/calendrier` rend `dossiersIncomplets[]` : dossier, motif (`AUCUN_EXERCICE`, `JAMAIS_CALCULE`, `CALCUL_ECHOUE`, `PAYS_SANS_REGLES`, `REGIME_INCONNU`, `CALCUL_INCOMPLET`), depuis le constat de STORY-1319, dans la portée de l’appelant, hors pagination et hors filtres d’affichage |
 | AC-10 | Chaque ligne sans date porte `motifNonDerivable` et son détail |
-| AC-11 | Un filtre rend tout ce qui n’est pas déposé, toutes années confondues |
+| AC-11 | Un filtre (`aDeposer=true`) rend tout ce qui n’est pas déposé, toutes années confondues ; une déclaration rejetée, à redéposer, y est |
 | **e — le taux de 80 %** | |
 | AC-12 | L’édition `tg-dsf-1.6` ne porte plus le 80 %. `tg-dsf-1.5` garde ses octets |
 | AC-13 | Une déclaration restée en 1.5 ne le voit plus non plus : il est retiré à la lecture |
@@ -82,6 +82,16 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
 - **D-1414-5** — un rejet consigné se recopie sur l’obligation dans la même transaction, sans changer son étape. Il vaut pour la
   version courante d’une déclaration « Déposée », et cesse de valoir dès que la suivante est ouverte. Un rejet consigné avant cette
   story n’est pas repris : aucun client n’a encore utilisé le service.
+- **D-1414-6** — une échéance de la paie suit la seule règle de report recopiée de son paquet sur l’obligation. Le code de la taxe
+  ne sert qu’à reconnaître une obligation de la paie qui n’a pas cette copie : elle garde la date du texte, et le dit
+  (`NON_DECLARE`).
+- **D-1414-7** — un dépôt rejeté n’est plus lu comme le premier dépôt : le montant à régler et le risque de pénalités sont dits
+  « non calculables », avec leur raison (`DECLARATION_REJETEE`, `DEPOT_REJETE`), jamais un montant.
+- **D-1414-8** — `CALCUL_INCOMPLET` : le calcul a abouti, mais une partie n’a pas pu être établie (une implantation, un associé, une
+  entrée du catalogue illisible, un type d’entité changé depuis). Ce n’est ni un calcul jamais fait, ni un échec : sans ce
+  sixième motif, le dossier passerait pour complet.
+- **D-1414-9** — le format `tg-dsf-1.6` est le 1.5 sans la majoration de 80 %, qui vise une dissimulation (LPF Art. 121, 3e phrase).
+  Elle s’écarte aussi à la lecture des accusés et des rejets déjà consignés ; rien n’est récrit en base.
 
 ## Suites
 
@@ -89,8 +99,9 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
   comprise, avec les réponses de l’expert-comptable et la loi de finances 2027. D’ici là, la retenue d’IRPP garde la date du texte.
 - **Une troisième date** : `dossier-service` calcule `prochaineEcheance` (`src/modules/portefeuille/echeance`, acomptes d’IS),
   montrée dans la liste des dossiers. À remplacer par ce calendrier.
-- **Une déclaration rejetée garde son règlement et son risque estimé d’avant** : le montant à régler et l’estimation des
-  pénalités (344) lisent toujours le premier dépôt. Ce que vaut un dépôt rejeté pour le délai est la question 6 ci-dessous.
+- **Une taxe d’année civile (patente, taxe foncière) ajoutée plus tard devra le dire au catalogue** : sinon la règle de clôture de
+  AC-3 lui retirerait sa date à tort, pour un exercice clos hors du 31 décembre.
+- **Le risque estimé lit encore les paliers 30, 40 et 80 %** du paquet fiscal, publié et figé. À revoir avec sa prochaine édition.
 - **FE-094** : l’écran, réécrit sur ce contrat.
 
 ## Pour l’expert-comptable (rien n’est tranché ici)
@@ -100,4 +111,4 @@ personne n’a calculé et ne le dit pas, et une date peut encore changer sous u
 3. Le 31 mars lié au régime synthétique (LPF Art. 56), et non à la forme juridique.
 4. Le samedi compté comme non ouvrable.
 5. Le taux d’un simple retard et sa base, pour estimer le risque.
-6. Un dépôt fait dans les délais puis rejeté par l’administration : le nouveau dépôt, fait après l’échéance, est-il en retard ?
+6. (Voir D-1414-7.) Un dépôt fait dans les délais puis rejeté par l’administration : le nouveau dépôt, fait après l’échéance, est-il en retard ?
