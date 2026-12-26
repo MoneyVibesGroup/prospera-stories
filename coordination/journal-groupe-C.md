@@ -4,6 +4,7 @@
 
 ## État
 
+- 🖥 STORY-1411 — **in-progress** (poste 2, 26/12) : les gestes de l’échange derrière des droits, envois tracés (Q-PO-1409-3) (`prospera-liaison-assureur-service`). Fiche : `stories/STORY-1411.md`.
 - 🖥 STORY-1409 — **code** : liaison-assureur PR #11 (`MNV-1409`, tête `1642c12`, base `dev`), non fusionnée, à intégrer par le poste 1. Les données de l’assuré derrière des droits, lecture réduite pour la déclaration, journal des consultations. **Reste à prouver sur le poste 1** : rebase, compose, `/moi/droits` réel, journal sur vrai MongoDB. Fiche : `stories/STORY-1409.md`.
 - 🖥 PRA-102 (poste 2, 25/12) — **code** : `prospera-app` #12 (base `pra-101`), à intégrer par le poste 1 après #11.
 - 🖥 **Poste 2, lot 10 (25/12) — STORY-1362 → 1369 et PRA-100 → 108 réservées** (décisions du PO du 25/12). Backend : les
@@ -1245,6 +1246,8 @@ seulement.
   PR empilée sur `MNV-1240` (D-1285-11).
 
 ## ⚠ Contrats
+
+**2026-12-26, STORY-1411 (poste 2), `liaison-assureur` :** `POST /liaison-assureur/echange/{envois,releves,numeros,a-saisir/{id}/saisie}` jugent désormais un droit (403 `DROIT_INSUFFISANT`) : `liaison-assureur:envoi:transmettre`, `:reglement:transmettre` (objet `reglement`), `:releve:declencher`, `:numero:reporter`. Corps et réponses inchangés. À ouvrir dans `auth-service`.
 
 - **2026-12-26, poste 2 — STORY-1409 (`prospera-liaison-assureur-service`, annoncé avant le code ; → `assurance`, `auth-service`, `prospera-app`).** Les routes qui rendent une donnée personnelle jugent un droit ; la projection `assure` exige `liaison-assureur:identite:consulter` (journalisée). Lecture réduite neuve `GET /api/v1/liaison-assureur/echange/declaration/polices/{numeroPolice}` (droit `liaison-assureur:assure:consulter`), que `assurance` doit appeler à la place des trois projections. Fiche : `stories/STORY-1409.md`.
 - **2026-12-26, poste 2 — STORY-1407 (`prospera-auth-service`, annoncé avant le code ; → `sinistres`, `assurance`).** Route interne `POST /api/v1/interne/personnes/noms` (`{organisationId, userIds[1..200]}` → `personnes: {id: {prenom, nom} | null}`), secrets `NOMS_JETON_SINISTRES` et `NOMS_JETON_ASSURANCE` ; neuf droits hors jeton ouverts (contact, procès-verbal, dénonciation, livre, états, police). Manifeste `assurance` : `assurance:etat:*` devient `assurance:etats:*`. Fiche : `stories/STORY-1407.md`.
