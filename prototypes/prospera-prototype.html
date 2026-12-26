@@ -3680,6 +3680,7 @@
   .dp-steps span.done { color: var(--success); background: var(--success-soft); border-color: transparent; }
   .dp-steps span.stop { color: var(--danger); background: var(--danger-soft); border-color: transparent; }
   .dp-pill { display: inline-flex; gap: 0.35rem; align-items: center; font-size: 0.76rem; font-weight: 700; padding: 0.22rem 0.65rem; border-radius: 999px; background: var(--hover-surface); border: 1px solid var(--border); white-space: nowrap; }
+  @media (max-width: 640px) { .dp-pill, .dp-go .btn { white-space: normal; } .dp-pill svg { flex: none; } .dp-go .btn { height: auto; max-width: 100%; } }
   .dp-pill.todo { background: var(--warning-soft); border-color: transparent; }
   .dp-pill.done { background: var(--success-soft); border-color: transparent; color: var(--success); }
   .dp-pill.ko { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
@@ -10572,6 +10573,9 @@
                 </div>
                 <button class="btn btn-ghost btn-sm" type="button" data-goto-page="dossiers">Changer de dossier</button>
               </div>
+
+              <div data-s91-banc="atelier"></div><!-- STORY-1391 : banc d'essai, puis le message en tête de page -->
+              <div data-s91-tete></div>
 
               <div class="card-surface">
                 <div class="panel-head">
@@ -17632,6 +17636,9 @@
                 <button class="btn btn-ghost btn-sm" type="button" data-goto-page="dossiers">Changer de dossier</button>
               </div>
 
+              <div data-s91-banc="bilan"></div><!-- STORY-1391 : banc d'essai, puis le message en tête de page -->
+              <div data-s91-tete></div>
+
               <div class="card-surface">
                 <div class="panel-head">
                   <div>
@@ -22391,7 +22398,7 @@
 
 
               <!-- ═══ Ce que valide cette maquette, et ce qu'elle n'invente pas ═══ -->
-              <div class="card-surface" style="padding:1.15rem;display:flex;flex-direction:column;gap:0.8rem">
+              <div class="card-surface" data-note style="padding:1.15rem;display:flex;flex-direction:column;gap:0.8rem">
                 <div class="dc-note" data-note><b>Ce que valide cette maquette (FE-028).</b> L'<b>ossature</b> du module Bilan : sa place dans la navigation, sa sous-navigation (les 4 onglets à venir sont montrés désactivés, chacun nommant sa story), le <b>gate d'accès</b> avec ses trois motifs nommés, les états chargement / erreur / vide, et le <b>choix de la balance source</b> — restreint aux balances <b>validées du dossier ouvert</b>. Aucun calcul comptable : les états eux-mêmes arrivent à partir de FE-030.</div>
 
                 <div class="dc-note dc-gap" data-note><b>⚠️ Le gate est de niveau CABINET, la balance de niveau DOSSIER.</b> <code>@RequiresBilanAccess</code> vérifie <code>emailVerified</code> + KYC <code>APPROVED</code> + entitlement <code>bilan</code> <code>ACTIVE</code> — trois propriétés de l'<b>organisation</b>. Les déplacer sur le dossier « par symétrie » avec la balance ferait redemander un octroi par client. La sélection de la balance, elle, est bien dossier-scopée : elle disparaît au changement de dossier.</div>
@@ -31663,7 +31670,7 @@
           h += '<div><p class="dp-motif-k">Motif, tel que l’administration l’a écrit</p><pre class="dp-motif">' + esc(D.rejMotif) + '</pre></div>'
             + (D.rejCorr ? '<div data-dp-correction><p class="dp-motif-k">Correction proposée par l’administration</p><pre class="dp-motif">' + esc(D.rejCorr) + '</pre></div>' : '')
             + (D.rejRef ? '<p class="dp-sub">Référence du rejet : <b>' + esc(D.rejRef) + '</b></p>' : '')
-            + '<div class="fin-notice ko" style="margin:0">' + IC.warn + '<span><b>Ce n’est pas terminé.</b> L’échéance reste ouverte : le retard court et la pénalité continue de croître.</span></div>'
+            + '<div class="fin-notice ko" style="margin:0">' + IC.warn + '<span><b>Ce n’est pas terminé.</b> L’échéance reste ouverte : le retard continue de courir.</span></div>'
             + '<p class="dp-sub">Prospera garde le motif tel quel. La version 2 reste figée : la correction fera une version 3.</p>';
         }
         if (go) h += '<div class="dp-go">' + go + '</div>';
@@ -53037,5 +53044,235 @@
     reimputer: function (o, i, cpt, q, d0) { majB(o, { cpt: cpt, i: i, cptPar: q, cptLe: quand(d0), phrase: null, etat: null }); dessine("bro"); },
     retirer: function (o, q, d0) { majB(o, { retiree: { par: q, le: quand(d0) }, phrase: null, etat: null }); dessine("bro"); } };
   try { if (window.__lot8d171 && window.__lot8d171.rend) window.__lot8d171.rend(); } catch (x) { /* le brouillard de FE-171 n'est pas là */ }
+})();
+</script>
+
+<!-- ═════════ STORY-1391 (AC-13) · l'exercice dont le plan comptable n'est plus connu ici, dans « Espace applicatif » ═════════
+     Aucune page à part : l'Atelier et le Bilan existants, avec un message en tête, des gestes grisés ou retirés, et la
+     liasse figée qui se lit encore. Les textes sont ceux de l'arbitrage du 26/12 (Complément 2), au mot près, puis du Complément 3 (titre, à qui s'adresser, ligne tapée gardée). -->
+<style>
+  .s91 { display: flex; gap: 0.75rem; align-items: flex-start; margin: 1rem 0; padding: 0.9rem 1rem; border: 1px solid var(--warning); border-radius: var(--radius); background: var(--warning-soft); font-size: 0.88rem; line-height: 1.5; }
+  .s91 > svg { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; }
+  .s91 > div { min-width: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  .s91 p { margin: 0; }
+  .s91 .t { font-size: 0.95rem; font-weight: 700; }
+  .s91 details { font-size: 0.78rem; color: var(--muted-fg); overflow-wrap: anywhere; }
+  .s91 summary { cursor: pointer; }
+  .s91 .btn { align-self: flex-start; }
+  .s91-raison { flex-basis: 100%; margin: 0; font-size: 0.8rem; color: var(--muted-fg); }
+  .s91-saisi { margin: 0 0 0.6rem; font-size: 0.84rem; font-weight: 600; }
+  .s91-figee { margin: -0.25rem 0 1rem; padding: 0.7rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); font-size: 0.86rem; line-height: 1.5; }
+  .s91-urgent { color: var(--fg); font-size: 0.86rem; }
+  .btn.s91-gris { opacity: 0.45; cursor: not-allowed; }
+  .s91-off { display: none !important; }
+  .s91-banc { margin: 0 0 1rem; }
+  .s91-banc .btn[aria-pressed="true"] { outline: 2px solid var(--ring); }
+  .s91-banc table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.8rem; }
+  .s91-banc th, .s91-banc td { text-align: left; vertical-align: top; padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--border); }
+</style>
+<script>
+/* STORY-1391 : `rejouer(vue)` pose une vue, `rejouer(null)` rend les écrans tels qu'ils étaient. Rien n'est calculé ici. */
+(function () {
+  "use strict";
+  var at = document.querySelector('.page[data-page="atelier"]'), bi = document.querySelector('.page[data-page="bilan"]');
+  if (!at || !bi) return;
+  var LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+  var FERME = "Cet exercice a été commencé avec un plan comptable que la version installée de Prospera ne connaît pas. Il est fermé pour le moment : vos données sont gardées, rien n'est recalculé. Il se rouvrira quand une version de Prospera qui connaît ce plan sera installée.";
+  var AUTRES = "Vos autres exercices ne sont pas touchés.";
+  var ANALYSE = "Analyse non disponible : cette liasse a été arrêtée avec un plan comptable que la version installée de Prospera ne connaît pas. Les états arrêtés restent lisibles et ne sont pas recalculés. L'export partira sans l'analyse. Elle redeviendra disponible quand une version de Prospera qui connaît ce plan sera installée.";
+  var SAISI = "Voici ce que vous aviez saisi. Rien n'a été enregistré, et cette page ne le gardera pas : notez-le ailleurs pour le saisir quand l'exercice sera rouvert.";
+  var ADRESSES = { heberge: "Prévenez Money Vibes.", site: "Prévenez la personne qui administre Prospera dans votre entreprise." }, site = false;
+  function adresse() { return site ? ADRESSES.site : ADRESSES.heberge; }
+  var PLANS = { "syscohada-revise": "SYSCOHADA révisé" };
+  var FIGEE = "Cette liasse est figée : vous pouvez encore préparer son fichier à déposer, l'exporter, et noter un dépôt ou un accusé. Rien n'est recalculé. Vous ne pouvez ni la rouvrir ni la corriger tant que l'exercice est fermé.";
+  var NON_ACCEPTE = "Le fichier à déposer n'a pas pu être préparé : le format de dépôt installé ne correspond pas au plan comptable de cette liasse. Rien n'a été produit. L'export de la liasse reste possible.";
+  var URGENT = "le retard continue de courir. Si seul le fichier était en cause, vous pouvez redéposer la même version. Si la liasse doit être corrigée, c'est impossible tant que l'exercice est fermé :";
+  function minuscule(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
+  /** Sous le bandeau : ce qui reste permis sur une liasse figée. */
+  function figee() { tete(bi, '<p class="s91-figee s91-garde">' + esc(FIGEE) + "</p>"); }
+  var RAISON = "impossible tant que l'exercice est fermé.";
+  /* Le corps du refus, tel que `balance-service` et `bilan-service` le rendent (version inventée pour l'exemple). */
+  function refus(annee) {
+    return { code: "REFERENTIEL_VERSION_NON_SERVIE", details: { referentiel: { code: "syscohada-revise", version: "2.99" }, versionsServies: ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7"], dossierId: "d-kossi",
+      exercice: annee ? { exerciceId: "e-" + annee, debut: annee + "-01-01T00:00:00.000Z", fin: annee + "-12-31T00:00:00.000Z" } : null } };
+  }
+  function jour(iso) { return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso)).replace(/^1 /, "1er "); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function technique(r) {
+    var d = r.details, v = d.versionsServies;
+    return '<details><summary>Détails techniques</summary><p>Plan demandé : ' + esc(d.referentiel.code + " " + d.referentiel.version) + ". Versions connues ici : " + esc(v[0] + " à " + v[v.length - 1]) + ". Réponse du serveur : 409 " + r.code + ".</p></details>";
+  }
+  /** Le message en tête de page. `perdu` : le geste qui vient d'être refusé, dit en premier. */
+  function message(r, perdu) {
+    var d = r.details, x = d.exercice;
+    return '<div class="s91 s91-garde" role="' + (perdu ? "alert" : "status") + '">' + LOCK + "<div>" + (perdu ? "<p><b>" + esc(perdu) + "</b></p>" : "")
+      + (x ? '<p class="t">Exercice du ' + jour(x.debut) + " au " + jour(x.fin) + " : fermé pour le moment</p><p>" + esc(FERME + " " + adresse()) + "</p><p>" + esc(AUTRES) + "</p>"
+        + '<button class="btn btn-ghost btn-sm" type="button" data-goto-page="dossiers">Ouvrir la fiche du dossier</button>'
+        : '<p class="t">Rien ne se calcule pour ce dossier pour le moment</p><p>Le plan comptable ' + esc(PLANS[d.referentiel.code] + ", version " + d.referentiel.version) + ", de ce dossier n'est pas connu de la version installée de Prospera. Rien n'est calculé avec un autre plan, et vos données sont gardées. Il faut installer une version de Prospera qui connaît ce plan. " + esc(adresse()) + "</p>")
+      + technique(r) + "</div></div>";
+  }
+  function analyse() { return '<div class="s91 s91-garde" role="status">' + LOCK + "<div><p>" + esc(ANALYSE) + "</p></div></div>"; }
+
+  /* ── poser et défaire : chaque retouche garde de quoi revenir ── */
+  var defaire = [];
+  function retoucher(e, faire, rendre) { if (!e) return; faire(e); defaire.push(function () { rendre(e); }); }
+  function classe(e, c) { retoucher(e, function (x) { x.classList.add(c); }, function (x) { x.classList.remove(c); }); }
+  function griser(e) { if (e && !e.disabled) retoucher(e, function (x) { x.disabled = true; x.classList.add("s91-gris"); }, function (x) { x.disabled = false; x.classList.remove("s91-gris"); }); }
+  function texte(e, t) { if (!e) return; var a = e.innerHTML; retoucher(e, function (x) { x.innerHTML = t; }, function (x) { x.innerHTML = a; }); }
+  function inserer(ref, ou, html) { if (!ref) return null; ref.insertAdjacentHTML(ou, html); var n = ou === "beforebegin" ? ref.previousElementSibling : ou === "afterend" ? ref.nextElementSibling : ou === "afterbegin" ? ref.firstElementChild : ref.lastElementChild; defaire.push(function () { n.remove(); }); return n; }
+  function raison(e, geste) { inserer(e, "beforeend", '<p class="s91-raison s91-garde">' + geste + " : " + RAISON + "</p>"); }
+  function tete(p, html) { inserer(p.querySelector("[data-s91-tete]"), "beforeend", html); }
+  function onglet(p, attr, nom) { var b = p.querySelector("[" + attr + '="' + nom + '"]'); if (b) b.click(); }
+  function panneau(p, attr, nom) { return p.querySelector("[" + attr + '="' + nom + '"]'); }
+
+  /* ── les vues ── */
+  function cahier(perdu) {
+    var pan = panneau(at, "data-atl-panel", "cahiers"), slot = panneau(at, "data-cah-slot", "cahier");
+    tete(at, message(refus("2026"), perdu));
+    var etat = pan.querySelector(".cah-ctx .badge"); texte(etat, '<span class="d"></span>Fermé pour le moment');
+    retoucher(etat, function (x) { x.className = "badge badge-invited"; }, function (x) { x.className = "badge badge-active"; });
+    texte(at.querySelector(".onboarding .otxt b"), "Dossier : Ets Kossi Distribution · exercice 2026");
+    pan.querySelectorAll("[data-iv-banner] .btn").forEach(griser);
+    griser(pan.querySelector('.cah-bar [data-cah-goto="import"]')); raison(pan.querySelector(".cah-bar"), "Importer");
+    slot.querySelectorAll("tbody .btn").forEach(function (b) { classe(b, "s91-off"); });
+    var repli = slot.querySelector(".cah-repli");
+    if (!perdu) { classe(repli, "s91-off"); return; }
+    /* La ligne tapée reste lisible, sans aucun bouton d'envoi : c'est la seule chose que cet écran peut faire perdre. */
+    inserer(repli.querySelector("summary"), "afterend", '<p class="s91-saisi s91-garde">' + esc(SAISI) + "</p>");
+    repli.querySelectorAll("input, select, textarea").forEach(function (c) { if (!c.disabled) retoucher(c, function (x) { x.disabled = true; }, function (x) { x.disabled = false; }); });
+    repli.querySelectorAll("button").forEach(function (b) { classe(b, "s91-off"); });
+  }
+  function ouvrirCahier() { onglet(at, "data-atl-tab", "cahiers"); onglet(at, "data-cah-livre", "recettes"); onglet(at, "data-cah", "cahier"); }
+  function seul(nom) { onglet(bi, "data-bil-tab", nom); tete(bi, message(refus("2025"))); classe(panneau(bi, "data-bil-panel", nom), "s91-off"); }
+  function validation(perdu) {
+    onglet(bi, "data-bil-tab", "validation"); onglet(bi, "data-bil-val-state", "v2");
+    tete(bi, message(refus("2025"), perdu)); figee();
+    var go = panneau(bi, "data-bil-val-slot", "v2").querySelector(".vact .go");
+    griser(go.querySelector('[data-val-open="rouvrir"]')); raison(go, "Rouvrir");
+  }
+  function depot(moment) {
+    onglet(bi, "data-bil-tab", "depot"); onglet(bi, "data-dp-m", moment);
+    tete(bi, message(refus("2025"))); figee();
+    var root = bi.querySelector("[data-dp-root]"), go = root.querySelector(".dp-card .dp-go"), g = root.querySelector('[data-dp-act="corriger"]');
+    if (g) {
+      griser(g); raison(go, "Corriger demande de rouvrir la liasse");
+      inserer(go, "beforeend", '<p class="s91-raison s91-urgent s91-garde"><b>C\'est urgent :</b> ' + esc(URGENT + " " + minuscule(adresse())) + "</p>");
+    }
+    if (moment !== "rejetee") inserer(go, "beforebegin", '<p class="dp-sub s91-garde">' + (moment === "transmise" ? "Vous pouvez noter ici un accusé déjà reçu : c'est un constat, rien n'est recalculé." : "Si vous avez déjà déposé, vous pouvez le noter : c'est un constat, rien n'est recalculé.") + "</p>");
+  }
+  var VUES = {
+    "cahier": { page: "atelier", nom: "Cahier : exercice fermé", pose: function () { ouvrirCahier(); cahier(); } },
+    "cahier-clic": { page: "atelier", nom: "Cahier : refus au clic", pose: function () { ouvrirCahier(); panneau(at, "data-cah-slot", "cahier").querySelector(".cah-repli").open = true; } },
+    "sans-exercice": { page: "atelier", nom: "Aucun exercice connu", pose: function () { onglet(at, "data-atl-tab", "sources"); texte(at.querySelector(".onboarding .otxt b"), "Dossier : Ets Kossi Distribution"); tete(at, message(refus(null))); var p = panneau(at, "data-atl-panel", "sources"); p.querySelectorAll(".src-cta .btn").forEach(griser); p.querySelectorAll(".src-card .badge").forEach(function (b) { classe(b, "s91-off"); }); classe(p.querySelector("[data-ref-slot]").parentElement, "s91-off"); } },
+    "etats-brouillon": { page: "bilan", nom: "États d'un brouillon", pose: function () { seul("etats"); } },
+    "validation-brouillon": { page: "bilan", nom: "Validation d'un brouillon", pose: function () { seul("validation"); } },
+    "validation-figee": { page: "bilan", nom: "Liasse figée, lisible", pose: function () { validation(); } },
+    "rouvrir-clic": { page: "bilan", nom: "Rouvrir : refus au clic", pose: function () { onglet(bi, "data-bil-tab", "validation"); onglet(bi, "data-bil-val-state", "v2"); } },
+    "export": { page: "bilan", nom: "Export sans l'analyse", pose: function () { onglet(bi, "data-bil-tab", "export"); onglet(bi, "data-ex-bench", "fige"); inserer(bi.querySelector("[data-ex-root] .dp-card .dp-go"), "beforebegin", analyse()); } },
+    "analyse": { page: "bilan", nom: "Onglet Analyse", pose: function () { onglet(bi, "data-bil-tab", "analyse"); var r = bi.querySelector("[data-ana-root]"); classe(r, "s91-off"); inserer(r, "beforebegin", analyse()); inserer(r, "beforebegin", '<div class="s91-garde"><button class="btn btn-primary" type="button" data-dp-goto="export">Aller à l\'export</button></div>'); } },
+    "classeur": { page: "bilan", nom: "Fichier à déposer : brouillon, fermé", pose: function () {
+      onglet(bi, "data-bil-tab", "classeur"); onglet(bi, "data-cl-bench", "brouillon"); tete(bi, message(refus("2025")));
+      var go = bi.querySelector("[data-cl-root] .dp-card .dp-go"); go.querySelectorAll("button").forEach(griser); raison(go, "Préparer le fichier");
+    } },
+    "classeur-figee": { page: "bilan", nom: "Fichier à déposer : refus au clic", pose: function () { onglet(bi, "data-bil-tab", "classeur"); onglet(bi, "data-cl-bench", "pret"); tete(bi, message(refus("2025"))); figee(); } },
+    "depot-pret": { page: "bilan", nom: "Dépôt : le fichier se prépare encore", pose: function () { depot("pret"); } },
+    "depot-accuse": { page: "bilan", nom: "Dépôt : noter un accusé", pose: function () { depot("transmise"); } },
+    "depot-rejete": { page: "bilan", nom: "Dépôt rejeté", pose: function () { depot("rejetee"); } },
+  };
+  var vue = null;
+  function rejouer(nom) {
+    while (defaire.length) defaire.pop()();
+    /* « vue@site » : la même vue, chez un client qui a installé Prospera chez lui. */
+    site = /@site$/.test(nom || ""); if (site) nom = nom.slice(0, -5);
+    vue = nom && VUES[nom] ? nom : null;
+    var ro = document.getElementById("rouOverlay"); if (ro) ro.dataset.open = "false";
+    if (vue) { var n = document.querySelector('.nav-item[data-page="' + VUES[vue].page + '"]'); if (n) n.click(); VUES[vue].pose(); }
+    document.querySelectorAll("[data-s91-vue]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.s91Vue === (vue || "") + (site ? "@site" : ""))); });
+  }
+
+  /* ── le refus reçu au moment du clic, alors que l'écran était ouvert ── */
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("button"); if (!b) return;
+    if (b.dataset.s91Vue !== undefined) { rejouer(b.dataset.s91Vue); return; }
+    if (vue === "cahier-clic" && b.matches('[data-cah-slot="cahier"] .cah-repli .btn-primary') && !defaire.length) {
+      cahier("La recette n'a pas été enregistrée.");
+      var t = at.querySelector("[data-s91-tete]"); if (t.scrollIntoView) t.scrollIntoView({ block: "center" });
+    }
+    if (vue === "rouvrir-clic" && b.matches("[data-rou-confirm]") && !defaire.length) {
+      ev.stopPropagation(); ev.preventDefault();
+      validation("La liasse n'a pas été rouverte : la version 2 reste figée.");
+      var corps = document.querySelector("#rouForm"), r = refus("2025");
+      inserer(corps, "beforeend", message(r, "La liasse n'a pas été rouverte : la version 2 reste figée.").replace(/<button[\s\S]*?<\/button>/, ""));
+      griser(b);
+      if (corps.lastElementChild.scrollIntoView) corps.lastElementChild.scrollIntoView({ block: "end" });
+    }
+  }, true);
+
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-cl-act="remplir"]'); if (!b || vue !== "classeur-figee" || bi.querySelector(".s91-refus")) return;
+    ev.stopPropagation(); ev.preventDefault();
+    inserer(bi.querySelector("[data-cl-root] .dp-card"), "beforeend", '<div class="s91 s91-refus s91-garde" role="alert" style="margin:0">' + LOCK + "<div><p>" + esc(NON_ACCEPTE + " " + adresse()) + "</p>"
+      + "<details><summary>Détails techniques</summary><p>Réponse du serveur : 422 REFERENTIEL_NON_ACCEPTE.</p></details></div></div>");
+  }, true);
+
+  /* ── le banc d'essai et la note, sur les deux pages ── */
+  document.querySelectorAll("[data-s91-banc]").forEach(function (z) {
+    var p = z.dataset.s91Banc;
+    z.innerHTML = '<div class="dc-note s91-banc" data-note><b>Banc d’essai (STORY-1391, AC-13) : l’exercice commencé avec un plan que ce Prospera ne connaît pas.</b><div class="dp-rig"><button class="btn btn-ghost btn-sm" type="button" data-s91-vue="">Aucun (écran normal)</button>'
+      + Object.keys(VUES).filter(function (k) { return VUES[k].page === p; }).map(function (k) { return '<button class="btn btn-ghost btn-sm" type="button" data-s91-vue="' + k + '">' + VUES[k].nom + "</button>"; }).join("")
+      + '<button class="btn btn-ghost btn-sm" type="button" data-s91-vue="' + (p === "atelier" ? "sans-exercice" : "depot-rejete") + '@site">' + (p === "atelier" ? "Aucun exercice connu" : "Dépôt rejeté") + " : installé chez le client</button></div>"
+      + "<details><summary>Ce que l’écran reçoit, et ce qui se ferme</summary><p><code>409 REFERENTIEL_VERSION_NON_SERVIE</code>, <code>details { referentiel, versionsServies, dossierId, exercice { exerciceId, debut, fin } | null }</code>, de <code>balance-service</code> et de <code>bilan-service</code>. Les dates viennent de <code>details.exercice</code>, jamais du sélecteur. <code>exercice: null</code> : pas de date, pas de « Vos autres exercices… » (le serveur ne sait pas lesquels sont touchés).</p>"
+      + "<table><thead><tr><th>Geste</th><th>À l’écran</th></tr></thead><tbody>"
+      + "<tr><td>Saisir, modifier ou supprimer une ligne de cahier</td><td>Retiré, comme pour un exercice clos ; après un refus, la ligne tapée reste lisible, sans envoi</td></tr>"
+      + "<tr><td>Importer, valider ou rejeter une balance, rouvrir ou corriger la liasse, préparer le fichier à déposer d’un brouillon</td><td>Grisé, avec sa raison dessous</td></tr>"
+      + "<tr><td>Brouillon : états, analyse, validation</td><td>Le message seul : aucun chiffre d’une autre version</td></tr>"
+      + "<tr><td>Liasse figée : lire, comparer, exporter, préparer son fichier à déposer</td><td>Ouvert ; l’export part sans l’analyse, le fichier se remplit depuis la version figée</td></tr>"
+      + "<tr><td>Noter un dépôt déjà fait, un accusé ou un rejet déjà reçu</td><td>Permis : c’est un constat, aucun plan n’est lu</td></tr></tbody></table>"
+      + '<div class="dp-gap" style="margin-top:0.5rem"><span class="dp-pill">écart</span><span><b>Une seule lecture prévient d’avance, et pour un seul exercice :</b> <code>GET …/referentiels/actifs</code> refuse quand l’exercice qui contient aujourd’hui est fermé. Un exercice passé ou à venir attend son premier geste refusé, tant que le serveur ne sert pas <code>planServi</code>.</span></div>'
+      + '</details></div>';
+  });
+
+  /** Rend la liste des fautes : textes au mot près, dates du refus, gestes fermés, constat permis, retour à l'identique. */
+  function verifier() {
+    var bad = [], avant = { a: at.querySelectorAll("button:disabled").length, b: bi.querySelectorAll("button:disabled").length };
+    function ok(c, m) { if (!c) bad.push(m); }
+    function lu(e) { return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; }
+    function haut(p) { return lu(p.querySelector("[data-s91-tete]")); }
+    ["cahier", "etats-brouillon", "validation-brouillon", "validation-figee", "classeur", "depot-pret", "depot-accuse", "depot-rejete"].forEach(function (k) {
+      rejouer(k); var p = VUES[k].page === "atelier" ? at : bi, h = haut(p), an = p === at ? "2026" : "2025";
+      ok(h.indexOf(FERME + " " + ADRESSES.heberge) >= 0 && h.indexOf(AUTRES) >= 0, k + " : le texte arbitré manque");
+      ok(h.indexOf("Exercice du 1er janvier " + an + " au 31 décembre " + an + " : fermé pour le moment") >= 0, k + " : dates");
+    });
+    rejouer("cahier"); var sl = panneau(at, "data-cah-slot", "cahier");
+    ok(sl.querySelector(".cah-repli").classList.contains("s91-off") && at.querySelector('.cah-bar [data-cah-goto="import"]').disabled, "cahier : un geste d'écriture reste offert");
+    ok(!sl.hidden && !sl.classList.contains("s91-off"), "cahier : il ne se lit plus");
+    rejouer("validation-figee"); ok(panneau(bi, "data-bil-val-slot", "v2").querySelector('[data-val-open="rouvrir"]').disabled, "figée : rouvrir reste offert");
+    rejouer("export"); var c = bi.querySelector("[data-ex-root] .dp-card"), t = lu(c);
+    ok(t.indexOf(ANALYSE) >= 0 && t.indexOf(ANALYSE) < t.indexOf("Télécharger le PDF"), "export : le texte n'est pas avant le bouton");
+    ok(!c.querySelector('[data-ex-act="pdf"]').disabled, "export : le bouton est éteint");
+    rejouer("analyse"); ok(lu(panneau(bi, "data-bil-panel", "analyse")).indexOf(ANALYSE) >= 0, "analyse : texte");
+    rejouer("depot-accuse"); ok(!bi.querySelector('[data-dp-act="reponse"]').disabled, "dépôt : l'accusé ne se note plus");
+    rejouer("depot-pret"); ok(!bi.querySelector('[data-dp-act="preparer"]').disabled && !bi.querySelector('[data-dp-act="transmettre"]').disabled && lu(bi).indexOf("Préparer le fichier : ") < 0, "dépôt : préparer ou constater fermé sur une liasse figée");
+    rejouer("classeur"); ok(!bi.querySelector("[data-cl-root] .dp-card button:not(:disabled)") && lu(bi.querySelector("[data-cl-root]")).indexOf("Préparer le fichier : " + RAISON) >= 0, "classeur : un brouillon se prépare encore");
+    rejouer("classeur-figee"); var rem = bi.querySelector('[data-cl-act="remplir"]'); ok(rem && !rem.disabled, "classeur : une liasse figée ne se prépare plus"); if (rem) rem.click();
+    ok(lu(bi.querySelector(".s91-refus")).indexOf(NON_ACCEPTE + " " + ADRESSES.heberge) === 0, "classeur : le refus du format");
+    ["validation-figee", "classeur-figee", "depot-pret", "depot-accuse", "depot-rejete"].forEach(function (k) { rejouer(k); ok(haut(bi).indexOf(FIGEE) >= 0, k + " : la phrase de la liasse figée"); });
+    ["etats-brouillon", "validation-brouillon", "classeur"].forEach(function (k) { rejouer(k); ok(haut(bi).indexOf(FIGEE) < 0, k + " : un brouillon n'est pas figé"); });
+    rejouer("depot-rejete"); ok(bi.querySelector('[data-dp-act="corriger"]').disabled && !bi.querySelector('[data-dp-act="redeposer"]').disabled, "dépôt rejeté : corriger offert, ou redéposer fermé");
+    rejouer("sans-exercice"); var n = haut(at); ok(n.indexOf("SYSCOHADA révisé, version 2.99,") >= 0 && n.indexOf(ADRESSES.heberge) >= 0 && n.indexOf(AUTRES) < 0 && !/@|janvier|null|undefined/.test(n), "sans exercice : texte");
+    ["cahier", "sans-exercice", "depot-rejete"].forEach(function (k) {
+      rejouer(k + "@site"); var p = VUES[k].page === "atelier" ? at : bi;
+      ok(haut(p).indexOf(ADRESSES.site) >= 0 && haut(p).indexOf(ADRESSES.heberge) < 0, k + " : l'adresse chez le client");
+    });
+    ok(lu(bi.querySelector(".s91-urgent")) === "C'est urgent : " + URGENT + " prévenez la personne qui administre Prospera dans votre entreprise.", "dépôt rejeté : l'urgence");
+    rejouer("cahier-clic"); at.querySelector('[data-cah-slot="cahier"] .cah-repli .btn-primary').click(); var rp = at.querySelector('[data-cah-slot="cahier"] .cah-repli');
+    ok(!rp.classList.contains("s91-off") && lu(rp).indexOf(SAISI) >= 0 && !rp.querySelector("button:not(.s91-off), input:not(:disabled)"), "cahier : la ligne tapée doit rester lisible, sans envoi");
+    rejouer(null);
+    ok(!document.querySelector(".s91, .s91-off, .s91-raison"), "une retouche reste après le retour à l'écran normal");
+    ok(at.querySelectorAll("button:disabled").length === avant.a, "atelier : un bouton est resté éteint");
+    return bad;
+  }
+  window.__s1391 = { rejouer: rejouer, verifier: verifier, vues: Object.keys(VUES) };
+  rejouer(null);
 })();
 </script>
