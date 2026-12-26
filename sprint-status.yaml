@@ -4390,6 +4390,8 @@ reserved_ranges:
     note: >-
       Prise dans la plage AP-38 → AP-99. Après STORY-1403 (la centrale reconnaît les personnes de Money Vibes) ;
       avant la première installation chez un client : sans elle, ces gestes se feraient par des appels à la main.
+      Montre aussi en rouge les alertes de la centrale (STORY-1433 : arrêt, réouverture, restauration en échec), avec le nom
+      du client et, d'abord, celles dont un courrier n'est pas parti : ni la console ni le BFF ne les lisent aujourd'hui.
   - range: "AP-38 → AP-99"
     status: "RÉSERVÉ"
     owner: "Dev B — console frontend-admin-panel devenue CRM interne Money Vibes (module n°8)"
