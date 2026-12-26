@@ -716,8 +716,8 @@ AD-3, AD-9, AD-10, AD-19, AD-29, AD-34, AD-36, AD-37, AD-40 · Dépôts : `agent
 - **Contact** sortant en mTLS sur le 443, vers deux noms seulement ; vérification quotidienne et squelette du signal
   hebdomadaire (son contenu de niveau 0 arrive avec EPIC-157) ; `GET /heure` servi par l'exécuteur et branché au port
   d'heure de la partie A.
-- **Commandes** (AD-37) : `POST /api/instance/v1/commandes`, `instance.commande.deposee` qui porte le jeton, revérifié par
-  l'agent, puis `instance.commande.executee`.
+- **Commandes** (AD-37, amendé par STORY-1399) : `POST /api/instance/v1/commandes`, remise directement à l'agent avec le jeton,
+  qu'il rejuge ; l'issue se lit chez lui. Rien ne passe par le bus.
 - **Supervision** (FR-16) : parc, dernier contact, version, santé, niveau d'ancrage ; alerte de silence à **J+7** au DSI et à
   Money Vibes ; « agent muet » distinct de « centrale muette » (AD-40) ; sonde des empreintes lancées (SM-3).
 - La **plateforme** est une instance comme les autres, sauf les sept points d'AD-19.
