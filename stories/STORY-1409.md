@@ -1,6 +1,6 @@
 # STORY-1409 : les données de l’assuré lues chez `liaison-assureur` passent derrière des droits
 
-Status: in-progress (poste 2) — fiche écrite le 2026-12-26 **avant le code**.
+Status: code (poste 2) — fiche écrite le 2026-12-26 **avant le code** ; code rendu le 2026-12-26 : liaison-assureur PR **#11** (`MNV-1409`, tête `1642c12`, base `dev`), non fusionnée.
 
 **Nature :** sécurité (loi togolaise 2019-014, données à caractère personnel).
 **Complexité :** moyenne.
@@ -105,3 +105,21 @@ Aucun autre consommateur trouvé dans les dépôts frères.
 ## Hors story
 
 La bascule d’`assurance`, l’ouverture des droits dans `auth-service`, la recopie du manifeste au catalogue, le compose.
+
+## Livraison (poste 2)
+
+**Prouvé (sans Docker ; client Kafka doublé hors dépôt, pas de prébuild win32 ; aucun `mongod` démarré, le dépôt teste sur dépôts en mémoire) :**
+
+- au départ, sur `dev` (`5ba3256`) : 44 suites, 498 tests verts (4 ignorés) ; e2e 2 suites, 21 ;
+- à la fin : 46 suites, **536 tests verts** (4 ignorés) ; e2e 3 suites, **64** ;
+- **28 mutations sur 28 rouges** ;
+- `tsc` 0, lint 0, `nest build`.
+
+**Reste au poste 1 :** rebase sur `dev` (la PR brouillon #10 touche le filtre d’erreurs) ; `docker compose up` (modèle `ConsultationDeDonneesPersonnelles`, deux contrôleurs neufs) ; `AUTH_SERVICE_URL` et `LIAISON_JETON_ASSURANCE` au compose ; audience de l’IdP ; `GET /moi/droits` réel avec les six droits ouverts ; l’écriture du journal sur un vrai MongoDB ; suites Kafka et de câblage avec le vrai client.
+
+## Ce que chacun doit faire
+
+- **`auth-service`** : ouvrir hors jeton, avec les rôles du tableau, `liaison-assureur:assure:consulter`, `:assure:reveler`, `:identite:consulter`, `:echange:consulter`, `:ecart:consulter`, `:ecart:resoudre`. **Bloquant** : sans eux, les routes répondent 403 à tous.
+- **`assurance`** (story à réserver) : remplacer les trois lectures de projection par `GET /api/v1/liaison-assureur/echange/declaration/polices/{numeroPolice}` (même jeton) ; `telephoneMasque` arrive déjà masqué : **ne pas le remasquer** (les deux derniers chiffres se perdraient) ; `vehicule` et `courtier` se lisent dans la même réponse.
+- **Catalogue** : recopier le manifeste `liaison-assureur` (trois droits neufs, version inchangée).
+- **`prospera-app`** (écrans `/echange`) : une valeur `•••` se rend telle quelle ; 403 `DROIT_INSUFFISANT` porte le droit manquant.
