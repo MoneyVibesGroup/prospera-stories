@@ -113,6 +113,9 @@ export const MANIFESTE_LIAISON_ASSUREUR = {
   // C7 : droits de tenant (annexe A.5). Le code a un tiret : le format `^[a-z]+:[a-z-]+:[a-z]+$` n'est tenu qu'APRÈS
   // l'élargissement du format de droits d'`auth-service` ; tant qu'il n'est pas fait, ces droits sont déclarés et NON ATTRIBUABLES.
   droits: [
+    'liaison-assureur:assure:consulter', // STORY-1409 : lecture réduite pour la déclaration (nom, téléphone masqué, immatriculation, courtier)
+    'liaison-assureur:assure:reveler', // STORY-1409 : montrer le téléphone de l’assuré, geste tracé
+    'liaison-assureur:identite:consulter', // STORY-1409 : droit fort, fiche complète (pièce, naissance), lecture journalisée
     'liaison-assureur:echange:consulter',
     'liaison-assureur:echange:configurer', // ADMIN : transport, fréquences, répertoire d'échange
     'liaison-assureur:ecart:consulter',
