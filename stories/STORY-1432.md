@@ -42,13 +42,20 @@ L’émetteur n’est donc pas à changer.
 
 | # | Critère d’acceptation |
 |:--:|---|
-| AC-1 | Un message dont la `version` est inférieure ou égale à celle déjà projetée ne change rien ; il est marqué traité et journalisé |
+| AC-1 | Un message de `version` inférieure ne change rien ; à version égale, la date de l’acte départage, et une date absente d’un côté s’applique comme aujourd’hui. Le message ignoré est marqué traité et journalisé |
 | AC-2 | Une projection déjà en base sans `version` accepte le premier message versionné, sauf s’il est plus ancien qu’elle |
 | AC-3 | Deux messages du même objet traités en même temps : le plus récent gagne, sans `E11000` ni message bloqué |
 | AC-4 | Les commentaires « aucune garde de version » sont remplacés par la règle vraie |
+| AC-6 | L’état en place se lit DANS la transaction, après le marqueur ; un conflit d’écriture ou un `E11000` remonte pour que Kafka rejoue, et le marqueur s’annule avec le reste |
+| AC-7 | Balance : un message ignoré ne touche pas non plus `occurredAt` ; un essai passe par `estClos` après `rouvert` puis `clos` en retard |
 | AC-5 | Essais, rouges avant : `clos` après `rouvert`, `rouvert` après `clos`, `created` après `updated`, doublon ; joués aussi sur un vrai MongoDB |
 
 ⚠️ Le piège signalé par le commentaire actuel est réel : un `upsert` filtré par `version` tente une insertion et heurte l’index unique. Reprendre
 la forme de `prospera-fiscal-service` #133 ou de cabinet, qui le traitent.
 
 ⛔ Services de l’assurance et de la microfinance : à traiter par leur groupe, pas ici.
+
+## Relecture de C (26/12/2026)
+
+Bilan porte déjà `version`, obligatoire pour les exercices ; à vérifier dans balance, où l’AC-2 serait alors presque sans objet. A écrit, C relit balance et
+bilan et joue les essais MongoDB dans une de ses passes. Ordre : après la fusion des chaînes, avant la suite serveur de STORY-1391 (`planServi`).
