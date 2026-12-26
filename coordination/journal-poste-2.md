@@ -118,6 +118,7 @@
 | 106 | STORY-1411 les gestes de l’échange derrière des droits, envois tracés (Q-PO-1409-3) | C | `prospera-liaison-assureur-service` | **code** (26/12) : à intégrer par le poste 1 (après #11) ; `MNV-1411` sur `MNV-1409` | liaison-assureur #12 |
 | 107 | PRA-111 écran : le responsable (affectation, retards, revue de fraude, expertises) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #21) ; base `pra-110` | app #22 |
 | 108 | STORY-1412 les droits de liaison-assureur au catalogue d’auth | C | `prospera-auth-service` | en cours (26/12) ; base `MNV-1407` | |
+| 109 | PRA-112 écran : les gestionnaires spécialisés (victimes, devis, majeurs, qui me retient, offres) | C (écran) | `prospera-app` | **code** (26/12) : à intégrer par le poste 1 (après #22) ; base `pra-111` | app #23 |
 
 Une story « prévue » n'est **pas** réservée : seule la ligne « en cours » d'un journal de groupe et l'entrée du tracker
 la réservent. Si le poste 1 en a besoin avant, il la prend et l'écrit ici.
@@ -268,6 +269,7 @@ Demandes mécaniques à B qui accompagnent ces PR : recopie au catalogue de `pai
 | PRA-104 à 108 retouches | app #20 (base `pra-108`) | #19 fusionnée ; sinistres jusqu’à `MNV-1401` ; assurance `MNV-1404` ; droit `assurance:police:consulter` | — |
 | PRA-110 l’accueil | app #21 (base `pra-108-suite`) | #20 fusionnée ; sinistres jusqu’à `MNV-1401` ; droits `sinistres:contact:*`, `file:guichet`, `proces-verbal:suivre` | — |
 | PRA-111 le responsable | app #22 (base `pra-110`) | #21 fusionnée ; droits `sinistres:dossier:attribuer`, `file:responsable`, `fraude:consulter/revoir/ecarter/confirmer` | — |
+| PRA-112 les gestionnaires | app #23 (base `pra-111`) | #22 fusionnée ; droits `sinistres:sante-affectee:consulter`, `file:corbeille`, `relance:envoyer`, `offre:suivre`, `expertises:mission:consulter` | — |
 | STORY-1388 appels et visites | sinistres #61 (base `MNV-1385`) | sinistres jusqu’à `MNV-1385` ; les deux droits `sinistres:contact:*` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1368 le procès-verbal | sinistres #62 (base `MNV-1388`) | sinistres jusqu’à `MNV-1388` ; le droit `sinistres:proces-verbal:suivre` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
 | STORY-1369 la notification numérique | sinistres #63 (base `MNV-1368`) | #62 fusionnée ; le droit `sinistres:denonciation:recevoir` dans `auth-service` ; Integration Gate (fiche « Livraison ») | — |
@@ -532,3 +534,10 @@ Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
 - La version du dossier sur les lignes de la file `a-attribuer` (sinon le dossier est relu avant chaque affectation).
 - Contacts : `action.faiteParNom` (le serveur garde `faite.par` mais ne sert que `faiteLe`), pour « Rappelé le … par Prénom Nom ».
 - `expertises` : les missions sont servies (correction du 26/12) ; il manque la lecture des honoraires à viser, et le numéro du dossier sur chaque mission.
+
+## Demande à `sinistres` — les gestionnaires spécialisés (PRA-112, 26/12)
+
+- Des listes pour mes dossiers (victimes, attentes et relances, évaluation et provision) : l’écran lit les dossiers un à un,
+  40 au plus, et chaque lecture s’inscrit au journal des consultations.
+- Certificat médical et avis du médecin-conseil par victime (états seulement) ; devis et garage ; capital déclaré.
+- Nom de l’assuré sur les lignes de `offres/a-envoyer`.
