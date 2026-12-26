@@ -1,8 +1,8 @@
 # STORY-1353 : le dirigeant lit la liste des associés de son cabinet
 
-Status: in-progress (2026-12-25) — **code écrit, non vérifié** : le lot de tests est préparé, pas encore joué. Aucune PR de code ouverte.
+Status: done (2026-12-26) — fusionnée sur `dev` de `prospera-auth-service` (`30d0308`), PR #109. L'image n'est pas encore livrée.
 
-**Points :** 2 · **Dépôt :** `prospera-auth-service` (branche `MNV-1353`, locale, posée sur les invitations par SMS `948e9ed`)
+**Points :** 2 · **Dépôt :** `prospera-auth-service` (PR #109, avec les invitations par SMS)
 **Dépend de :** STORY-1310 (le droit du dirigeant), STORY-1316 (la règle de l'associé), les invitations par SMS (elles fusionnent avant).
 **Débloque :** FE-192 (groupe A), l'onglet « Délégation » pour un dirigeant qui n'est pas administrateur.
 
@@ -82,4 +82,5 @@ des associés, de la gestion des membres et de l'écran du support, verts ; l'e2
 (15/15), verts ; 27 mutants sur 28 tués. Le dernier (E7, l'acceptation d'une invitation) attend Jest. Après l'ajout des
 AC-7 et AC-8 : gestion des membres 19/19, comptes 38/38, authentification 92/92, verts à l'outil léger.
 
-**Pas encore joué** : types, lint, build, `openapi.json` régénéré, Jest complet, e2e complets, mutations par Jest. Le lot : `_wt-b-auth-1353.etapes.txt`.
+Le 26/12, sur la tête fusionnée : types, build, lint, `openapi.json` régénéré, Jest complet et e2e complets verts ; 35 mutations sur 35 tuées, E7 comprise.
+Quatre étapes rouges au premier passage (lint et essais fautifs) ont été corrigées dans les essais, puis rejouées vertes. Pas joué : la pile Docker complète.

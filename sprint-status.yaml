@@ -1246,13 +1246,13 @@ reserved_ranges:
       Ordre : notification, puis catalogue #161 (groupe B, qui donne aussi l'adresse dans INSTALLATION_SERVICES), puis
       console #43. Fiche écrite juste avant le code.
   - range: "STORY-1353"
-    status: "in-progress"
+    status: "done"
     owner: "Groupe B — la liste des associés du cabinet, pour son dirigeant : sans être administrateur, il ne peut pas lire `GET /users`, donc ne peut pas fixer un premier plafond de délégation (FE-192) ; prospera-auth-service"
     source_doc: "prospera-stories/stories/STORY-1353.md"
     reserved_on: "2026-12-24"
     note: >-
-      Demande du groupe A en écrivant FE-192. Suite de STORY-1316. Code écrit le 2026-12-25 (branche locale `MNV-1353`), non vérifié :
-      le lot de tests reste à jouer. Porte aussi la réactivation d'un membre, qui ne se disait pas aux autres services. Fiche :
+      Demande du groupe A en écrivant FE-192. Suite de STORY-1316. Fusionnée le 2026-12-26 : prospera-auth-service#109
+      (dev 30d0308). Porte aussi la réactivation d'un membre, qui ne se disait pas aux autres services. Fiche :
       stories/STORY-1353.md.
   - range: "STORY-1352"
     status: "proposed"
