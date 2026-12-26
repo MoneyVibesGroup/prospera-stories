@@ -23,14 +23,17 @@ Le chemin, lui, est bon : agent, centrale, puis service d’envoi de Money Vibes
 
 | # | Critère d’acceptation |
 |:--:|---|
-| AC-1 | Le contact dit `supervision.sauvegardes.restaurationEntamee` avec sa date ; c’est un état, redit à chaque contact, donc une coupure ne le perd pas |
-| AC-2 | L’agent prend contact tout de suite quand cet état commence ou finit, sans attendre le contact du jour ; en échec, il réessaie sans se bloquer |
+| AC-1 | Contrat de contact **v1.24** (pas un ajout à v1.23) : `supervision.sauvegardes.restaurationEntameeLe`, date ou `null`, facultatif ; absent = agent plus ancien. C’est un état, redit à chaque contact, donc une coupure ne le perd pas |
+| AC-2 | L’agent prend contact tout de suite quand une restauration a **échoué**, quand il redémarre et trouve la marque, et quand l’état finit ; **jamais** à l’instant où une restauration normale vide les données. En échec, il réessaie sans se bloquer |
 | AC-3 | La centrale ouvre une alerte propre, visible en rouge dans la console, avec l’heure et le nom du client ; elle se ferme quand l’état finit |
 | AC-4 | Un courrier part au responsable informatique du client et à Money Vibes, une seule fois par restauration : ce qui est arrêté, depuis quand, quoi faire |
-| AC-5 | Les mêmes chemins servent à DEMARRAGE_EN_ECHEC (données remises, un service qui ne repart pas), avec leur propre texte |
+| AC-5 | Second état daté, dans le même v1.24 : des conteneurs du réel sont arrêtés par une restauration et ne repartent pas (Docker muet avant de rien vider, ou démarrage en échec après). `CLE_ARRETES` garde donc sa date. Texte propre : les données sont saines, le cabinet est arrêté |
 | AC-6 | Un agent muet reste signalé par son silence, comme aujourd’hui ; une ancienne version d’agent, sans ce champ, est acceptée par la centrale |
 
 ## Ordre
 
 Contrat, puis centrale, puis modèles de courrier, puis agent. La centrale déployée doit connaître le champ avant que l’agent 0.22.0 l’envoie.
 Textes à faire arbitrer avant le code.
+
+Contrat relu par le groupe B le 26/12/2026. L’objet est en `additionalProperties: false` : la centrale se déploie d’abord. STORY-1399 se fusionne sans cette
+story ; l’agent 0.22.0 ne se publie pas sans elle.
