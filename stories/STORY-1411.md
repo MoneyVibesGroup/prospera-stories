@@ -32,7 +32,7 @@ Préfixe `/api/v1/liaison-assureur/echange`.
 
 | Route | Droit (`liaison-assureur:` devant) | Trace | Rôles de base |
 |---|---|---|---|
-| `POST /envois`, objet `declaration`, `evaluation-provision`, `recours-encaisse`, `cloture` | `envoi:transmettre` (neuf) | `ENVOI` | RESP, GEST |
+| `POST /envois`, objet `declaration`, `evaluation`, `recours`, `decision` | `envoi:transmettre` (neuf) | `ENVOI` | RESP, GEST |
 | `POST /envois`, objet `reglement` | `reglement:transmettre` (neuf) | `ENVOI` | RESP, CPT |
 | `POST /releves` | `releve:declencher` (neuf) | `RELEVE_DEMANDE` | RESP, GEST |
 | `POST /numeros` | `numero:reporter` (déjà au manifeste) | `NUMERO_REPORTE` | RESP, GEST, ACC |

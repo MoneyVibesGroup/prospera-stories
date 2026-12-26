@@ -122,6 +122,9 @@ export const MANIFESTE_LIAISON_ASSUREUR = {
     'liaison-assureur:ecart:resoudre', // RESP, GEST concerné, CPT pour les règlements
     'liaison-assureur:liste-a-saisir:exporter',
     'liaison-assureur:numero:reporter', // l'agent qui saisit dans le LC : clôt la voie `SAISIE_MANUELLE`
+    'liaison-assureur:envoi:transmettre', // STORY-1411 : déclaration, évaluation, recours, décision ; chaque envoi tracé
+    'liaison-assureur:reglement:transmettre', // STORY-1411 : le règlement seul
+    'liaison-assureur:releve:declencher', // STORY-1411 : relever les fichiers déposés par le LC
   ],
 
   // C5 : faits publiés et consommés. Source : catalogue de la spine, AD-16 (qui corrige l'annexe A.5, C5). Les faits reçus ne
