@@ -529,4 +529,4 @@ Détail : `stories/STORY-1407.md`, « Consommer le nom des personnes ».
 - Montant et « ce qui retient » sur les lignes de l’échéancier.
 - La version du dossier sur les lignes de la file `a-attribuer` (sinon le dossier est relu avant chaque affectation).
 - Contacts : `action.faiteParNom` (le serveur garde `faite.par` mais ne sert que `faiteLe`), pour « Rappelé le … par Prénom Nom ».
-- Un service `expertises` (missions, rapports, honoraires).
+- `expertises` : les missions sont servies (correction du 26/12) ; il manque la lecture des honoraires à viser, et le numéro du dossier sur chaque mission.
